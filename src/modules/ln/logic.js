@@ -140,10 +140,13 @@ export function mapStatus(rec, planX = false) {
 // ------------------------------------------------------------
 /** true si ce Mitarbeiter tient une fonction Sakra sur au moins une Schicht :
  *  seul ce cas ouvre le Bereich Leistungsnachweis dans son Konto. */
+// n°94 : « est-il Sakra ? » sert ici à ouvrir le Bereich LN du Mitarbeiter.
+// Un BÜP porte le même Nachweis (`traegtLn`) — lui fermer l'écran revenait à
+// lui réclamer un justificatif qu'il ne pouvait pas déposer.
 export function istSakra(data, name) {
   if (!data || !name) return false;
   return (data.weeks || []).some((week) =>
-    weekEinsaetze(week).some((e) => e.name === name && isSakraFn(e.funktion)));
+    weekEinsaetze(week).some((e) => e.name === name && traegtLn(e.funktion)));
 }
 
 /** Wortlaut 24.07 : « c'est le Sakra qui est responsable ; s'il n'y a pas de
@@ -151,8 +154,10 @@ export function istSakra(data, name) {
  *  alors les 2 sont responsables. »
  *  Ces deux fonctions sont la SEULE définition de la responsabilité LN côté
  *  client — miroir exact de ln_zustaendig() en base (migration P9l). */
+// n°94 : le BÜP répond du LN au même titre. « 2 Sakras → les 2 sont
+// responsables » (Wortlaut 24.07) vaut donc aussi pour Sakra + BÜP.
 export function sakrasDesTeams(team) {
-  return (team || []).filter((e) => isSakraFn(e.funktion));
+  return (team || []).filter((e) => traegtLn(e.funktion));
 }
 
 export function istLnZustaendig(team, name) {

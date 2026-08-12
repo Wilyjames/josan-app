@@ -1,6 +1,12 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "SAKRA-KANAL — GRUPPE MIT ALLEN SAKRAS UND BÜPS": "CANAL SAKRA — GROUPE AVEC TOUS LES SAKRAS ET BÜP",
+    "Gemeinsamer Kanal des LN-Managements mit allen, die einen Leistungsnachweis tragen — Sakras UND BÜPs (325/350). Geschäftsführung, Administrator und Teamleitung sind Mitglieder und können mitschreiben.": "Canal commun du LN-Management avec tous ceux qui portent un justificatif de prestation — Sakras ET BÜP (325/350). Direction, administrateur et chefs d'équipe en sont membres et peuvent y écrire.",
+    "Sakras & BÜPs": "Sakras & BÜP",
+    "Noch niemand mit Leistungsnachweis im Plan.": "Personne au plan ne porte encore de justificatif.",
+    "Noch keine Nachrichten — starte die Unterhaltung mit den Sakras und BÜPs.": "Pas encore de message — commence la conversation avec les Sakras et les BÜP.",
+    "Nachricht an alle Sakras und BÜPs … (Strg/⌘ + Enter zum Senden)": "Message à tous les Sakras et BÜP … (Ctrl/⌘ + Entrée pour envoyer)",
     "Jede Baustellenbox trägt EINEN Leistungsnachweis über ihren Leistungszeitraum (von→bis) — wie eine Rechnung. Die App schlägt den Zeitraum vor; annehmen oder manuell anpassen. Beim Akzeptieren wird der LN auf allen Schichten des Zeitraums gesetzt — außer stornierten: eine Schicht, die nie stattgefunden hat, braucht keinen Nachweis. Ausfallschichten dagegen bleiben nachweispflichtig.": "Chaque case de chantier porte UN justificatif de prestation couvrant sa période (de→à), comme une facture. L'application propose la période ; l'accepter ou l'ajuster à la main. À l'acceptation, le justificatif est posé sur toutes les missions de la période — sauf les annulées : une mission qui n'a jamais eu lieu n'a pas besoin de justificatif. Les vacations manquées, elles, restent à justifier.",
     "ersatzweise": "à défaut",
     "nach den direkten Kosten": "au prorata des coûts directs",
@@ -4079,6 +4085,12 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "SAKRA-KANAL — GRUPPE MIT ALLEN SAKRAS UND BÜPS": "SAKRA CHANNEL — GROUP WITH ALL SAKRAS AND BÜPS",
+    "Gemeinsamer Kanal des LN-Managements mit allen, die einen Leistungsnachweis tragen — Sakras UND BÜPs (325/350). Geschäftsführung, Administrator und Teamleitung sind Mitglieder und können mitschreiben.": "Shared channel of LN management with everyone who carries a performance record — Sakras AND BÜPs (325/350). Management, administrator and team leads are members and can write here.",
+    "Sakras & BÜPs": "Sakras & BÜPs",
+    "Noch niemand mit Leistungsnachweis im Plan.": "Nobody in the plan carries a performance record yet.",
+    "Noch keine Nachrichten — starte die Unterhaltung mit den Sakras und BÜPs.": "No messages yet — start the conversation with the Sakras and BÜPs.",
+    "Nachricht an alle Sakras und BÜPs … (Strg/⌘ + Enter zum Senden)": "Message to all Sakras and BÜPs … (Ctrl/⌘ + Enter to send)",
     "Jede Baustellenbox trägt EINEN Leistungsnachweis über ihren Leistungszeitraum (von→bis) — wie eine Rechnung. Die App schlägt den Zeitraum vor; annehmen oder manuell anpassen. Beim Akzeptieren wird der LN auf allen Schichten des Zeitraums gesetzt — außer stornierten: eine Schicht, die nie stattgefunden hat, braucht keinen Nachweis. Ausfallschichten dagegen bleiben nachweispflichtig.": "Each site box carries ONE performance record covering its service period (from→to), like an invoice. The app proposes the period; accept it or adjust it by hand. On acceptance the record is set on all shifts of the period — except cancelled ones: a shift that never happened needs no record. Missed shifts, however, still require one.",
     "ersatzweise": "failing that",
     "nach den direkten Kosten": "by direct costs",
@@ -8157,6 +8169,12 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "SAKRA-KANAL — GRUPPE MIT ALLEN SAKRAS UND BÜPS": "SAKRA KANALI — TÜM SAKRA VE BÜP GRUBU",
+    "Gemeinsamer Kanal des LN-Managements mit allen, die einen Leistungsnachweis tragen — Sakras UND BÜPs (325/350). Geschäftsführung, Administrator und Teamleitung sind Mitglieder und können mitschreiben.": "LN yönetiminin, hizmet belgesi taşıyan herkesle ortak kanalı — Sakralar VE BÜP'ler (325/350). Yönetim, yönetici ve ekip liderleri üyedir ve yazabilir.",
+    "Sakras & BÜPs": "Sakra & BÜP",
+    "Noch niemand mit Leistungsnachweis im Plan.": "Planda henüz hizmet belgesi taşıyan kimse yok.",
+    "Noch keine Nachrichten — starte die Unterhaltung mit den Sakras und BÜPs.": "Henüz mesaj yok — Sakra ve BÜP'lerle sohbeti başlat.",
+    "Nachricht an alle Sakras und BÜPs … (Strg/⌘ + Enter zum Senden)": "Tüm Sakra ve BÜP'lere mesaj … (Ctrl/⌘ + Enter ile gönder)",
     "Jede Baustellenbox trägt EINEN Leistungsnachweis über ihren Leistungszeitraum (von→bis) — wie eine Rechnung. Die App schlägt den Zeitraum vor; annehmen oder manuell anpassen. Beim Akzeptieren wird der LN auf allen Schichten des Zeitraums gesetzt — außer stornierten: eine Schicht, die nie stattgefunden hat, braucht keinen Nachweis. Ausfallschichten dagegen bleiben nachweispflichtig.": "Her şantiye kutusu, kendi hizmet dönemini (başlangıç→bitiş) kapsayan TEK bir hizmet belgesi taşır — bir fatura gibi. Uygulama dönemi önerir; kabul edin veya elle ayarlayın. Kabul edildiğinde belge dönemdeki tüm vardiyalara işlenir — iptal edilenler hariç: hiç gerçekleşmemiş bir vardiya belge gerektirmez. Buna karşılık iptal olmayan boş vardiyalar belge ister.",
     "ersatzweise": "onun yerine",
     "nach den direkten Kosten": "doğrudan maliyetlere göre",
@@ -12235,6 +12253,12 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "SAKRA-KANAL — GRUPPE MIT ALLEN SAKRAS UND BÜPS": "KANAŁ SAKRA — GRUPA ZE WSZYSTKIMI SAKRAMI I BÜP",
+    "Gemeinsamer Kanal des LN-Managements mit allen, die einen Leistungsnachweis tragen — Sakras UND BÜPs (325/350). Geschäftsführung, Administrator und Teamleitung sind Mitglieder und können mitschreiben.": "Wspólny kanał zarządzania LN ze wszystkimi, którzy noszą dowód wykonania — Sakrowie ORAZ BÜP (325/350). Zarząd, administrator i kierownicy zespołów są członkami i mogą pisać.",
+    "Sakras & BÜPs": "Sakrowie i BÜP",
+    "Noch niemand mit Leistungsnachweis im Plan.": "W planie nikt jeszcze nie nosi dowodu wykonania.",
+    "Noch keine Nachrichten — starte die Unterhaltung mit den Sakras und BÜPs.": "Brak wiadomości — zacznij rozmowę z Sakrami i BÜP.",
+    "Nachricht an alle Sakras und BÜPs … (Strg/⌘ + Enter zum Senden)": "Wiadomość do wszystkich Sakrów i BÜP … (Ctrl/⌘ + Enter, aby wysłać)",
     "Jede Baustellenbox trägt EINEN Leistungsnachweis über ihren Leistungszeitraum (von→bis) — wie eine Rechnung. Die App schlägt den Zeitraum vor; annehmen oder manuell anpassen. Beim Akzeptieren wird der LN auf allen Schichten des Zeitraums gesetzt — außer stornierten: eine Schicht, die nie stattgefunden hat, braucht keinen Nachweis. Ausfallschichten dagegen bleiben nachweispflichtig.": "Każda skrzynka budowy nosi JEDEN dowód wykonania obejmujący jej okres świadczenia (od→do), jak faktura. Aplikacja proponuje okres; przyjmij go lub popraw ręcznie. Przy akceptacji dowód zostaje ustawiony na wszystkich zmianach okresu — poza anulowanymi: zmiana, która nigdy się nie odbyła, nie wymaga dowodu. Zmiany przepadłe natomiast nadal go wymagają.",
     "ersatzweise": "zamiast tego",
     "nach den direkten Kosten": "wg kosztów bezpośrednich",
@@ -16313,6 +16337,12 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "SAKRA-KANAL — GRUPPE MIT ALLEN SAKRAS UND BÜPS": "CANAL SAKRA — GRUP CU TOȚI SAKRA ȘI BÜP",
+    "Gemeinsamer Kanal des LN-Managements mit allen, die einen Leistungsnachweis tragen — Sakras UND BÜPs (325/350). Geschäftsführung, Administrator und Teamleitung sind Mitglieder und können mitschreiben.": "Canal comun al managementului LN cu toți cei care poartă un document de prestație — Sakra ȘI BÜP (325/350). Conducerea, administratorul și șefii de echipă sunt membri și pot scrie.",
+    "Sakras & BÜPs": "Sakra & BÜP",
+    "Noch niemand mit Leistungsnachweis im Plan.": "Nimeni din plan nu poartă încă un document de prestație.",
+    "Noch keine Nachrichten — starte die Unterhaltung mit den Sakras und BÜPs.": "Încă niciun mesaj — începe conversația cu Sakra și BÜP.",
+    "Nachricht an alle Sakras und BÜPs … (Strg/⌘ + Enter zum Senden)": "Mesaj către toți Sakra și BÜP … (Ctrl/⌘ + Enter pentru trimitere)",
     "Jede Baustellenbox trägt EINEN Leistungsnachweis über ihren Leistungszeitraum (von→bis) — wie eine Rechnung. Die App schlägt den Zeitraum vor; annehmen oder manuell anpassen. Beim Akzeptieren wird der LN auf allen Schichten des Zeitraums gesetzt — außer stornierten: eine Schicht, die nie stattgefunden hat, braucht keinen Nachweis. Ausfallschichten dagegen bleiben nachweispflichtig.": "Fiecare cutie de șantier poartă UN singur document de prestație pentru perioada sa (de la→până la), ca o factură. Aplicația propune perioada; acceptaț-o sau ajustaț-o manual. La acceptare, documentul se aplică tuturor turelor din perioadă — în afara celor anulate: o tură care nu a avut loc nu are nevoie de document. Turele ratate, în schimb, rămân de justificat.",
     "ersatzweise": "în lipsa acesteia",
     "nach den direkten Kosten": "după costurile directe",

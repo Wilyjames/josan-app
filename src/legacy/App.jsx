@@ -5310,9 +5310,14 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
       const reQuellen=(r,{nr,rechnungen})=>{
         const anrArr=[...r.anrs];const q=[];
         const kn=clean(nr);
-        if(kn){const z=(F.regZeit||{})[kn]||{};const rg=regByNr[kn];
-          q.push({von:z.von||(rg&&rg.von?isoDay(new Date(rg.von)):null),
-            bis:z.bis||(rg&&rg.bis?isoDay(new Date(rg.bis)):null)});}
+        // Un numéro tapé qui ne correspond à AUCUNE ligne du registre n'est pas
+        // une facture — mesuré le 12.08 : « 99999 » fermait la box pendant que
+        // l'écran d'à côté affichait « Nr. 99999 nicht im Register ». Deux
+        // écrans qui se contredisent, et cette fois par ma faute.
+        const rg=kn?regByNr[kn]:null;
+        if(kn&&rg){const z=(F.regZeit||{})[kn]||{};
+          q.push({von:z.von||(rg.von?isoDay(new Date(rg.von)):null),
+            bis:z.bis||(rg.bis?isoDay(new Date(rg.bis)):null)});}
         for(const m of (rechnungen||F.rechnungen))
           if((m.baustelle===r.title)||(m.anr&&anrArr.includes(clean(m.anr))))q.push({von:m.von,bis:m.bis});
         return q;};

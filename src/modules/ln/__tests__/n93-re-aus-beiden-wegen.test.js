@@ -87,3 +87,37 @@ describe("n°93 · une facture ferme la box, par l'une ou l'autre porte", () => 
       .toEqual([0, 1, 3, 4]);
   });
 });
+
+// ============================================================
+//  LA SUITE, MESURÉE LE MÊME JOUR — ET CELLE-CI ÉTAIT DE MOI.
+//
+//  Question de Wilfrid : « que se passe-t-il si on enlève le Rechnungsausgang ?
+//  les Zuordnungen faites disparaissent-elles ? parfois on doit pouvoir mettre
+//  la version à jour sans que la Zuordnung saute ».
+//
+//  Réponse mesurée : **non, elles survivent** — elles vivent dans `state:plan`
+//  (`rechnr`, `re`) et `state:finanzen` (`reglinks`, `regZeit`, manuelles),
+//  jamais dans `state:rechnreg` que l'import remplace. Un numéro absent de la
+//  nouvelle version reste rattaché, et l'app le DIT : « Nr. 99999 nicht im
+//  Register ».
+//
+//  Mais la simulation a montré un défaut que ma propre correction venait
+//  d'introduire : ce numéro fantôme **fermait la box** (« 2/4 KOMPLETT »)
+//  pendant que l'écran voisin le déclarait introuvable. Un numéro qui ne
+//  correspond à aucune ligne n'est pas une facture — il ne prouve rien.
+// ============================================================
+describe("n°93 bis · un numéro absent du registre ne prouve aucune facture", () => {
+  it("⑪ une source SANS période couvre le bloc — c'est le cas d'une vraie facture", () => {
+    expect(T([{ von: null, bis: null }])).toEqual([0, 1, 3, 4]);
+  });
+
+  it("⑫ …mais une source ABSENTE ne doit jamais être passée : aucune couverture", () => {
+    // Le garde-fou vit chez l'appelant : un numéro introuvable au registre ne
+    // devient pas une `quelle`. Sans source, la box continue de réclamer.
+    expect(T([])).toEqual([]);
+  });
+
+  it("⑬ la facture manuelle, elle, n'a pas besoin du registre — elle EST la facture", () => {
+    expect(T([{ von: "2026-08-10", bis: "2026-08-11" }])).toEqual([0, 1]);
+  });
+});

@@ -26,7 +26,13 @@ import { weekEinsaetze } from "../../lib/woche.js";
 import { statusWirkung, isSakraFn, maByName } from "../../lib/lohn.js";
 import { isX, clean } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
-import { lnKey, mapStatus } from "./logic.js";
+import { lnKey, mapStatus, traegtLn } from "./logic.js";
+
+// n°94 : désigner UNE personne pour une box — le Sakra d'abord, le BÜP à
+// défaut. Les deux portent le Nachweis (`traegtLn`) ; quand il faut n'en
+// nommer qu'un, le Sakra reste le premier appelé.
+const traegerVor = (liste = []) => (liste || []).find((e) => isSakraFn(e && e.funktion))
+  || (liste || []).find((e) => traegtLn(e && e.funktion)) || null;
 
 // ------------------------------------------------------------
 //  Motifs de rejet standardisés (ln_ablehnungsgruende / PLAN-V2 §2.4)
@@ -104,7 +110,7 @@ export function lnManagementListe(week, lnState = {}, sd = null) {
       const D = (b.days && b.days[d]) || {};
       if (!(D.uhrzeit || D.kunde || D.anr)) continue;
       const team = eins.filter((e) => e.block === bi && e.tag === d);
-      const sak = team.find((e) => isSakraFn(e.funktion)) || null;
+      const sak = traegerVor(team);
       const sakM = sak && sd ? maByName(sd, sak.name) : null;
       const wirk = statusWirkung(D.status);
       const key = lnKey(week.tag, bi, d);
@@ -226,7 +232,7 @@ export const entscheidungGesperrt = (e, gelesen) => ungeleseneDateien(e, gelesen
 
 export function sakraZiele(e) {
   const fns = (e && e.teamFns) || [];
-  let sakras = [...new Set(fns.filter((m) => isSakraFn(m.funktion)).map((m) => m.name).filter(Boolean))];
+  let sakras = [...new Set(fns.filter((m) => traegtLn(m.funktion)).map((m) => m.name).filter(Boolean))];
   // Fallback rétrocompatible : teamFns absent mais un Sakra désigné est connu.
   if (!sakras.length && !fns.length && e && e.sakra) sakras = [e.sakra];
   if (sakras.length) return { ziele: sakras, sakras, anTeam: false };
@@ -324,7 +330,7 @@ export function lnBaustellenboxen(week, lnState = {}, sd = null) {
     // Sakra désigné de la box (1er trouvé par ordre de jour).
     let sak = null;
     for (const d of aktiveTage) {
-      const s = eins.find((e) => e.block === bi && e.tag === d && isSakraFn(e.funktion));
+      const s = traegerVor(eins.filter((e) => e.block === bi && e.tag === d));
       if (s) { sak = s; break; }
     }
     const sakM = sak && sd ? maByName(sd, sak.name) : null;

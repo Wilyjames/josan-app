@@ -67,12 +67,12 @@ export default function SakraKanal({ data, mich, toast }) {
 
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">💬</span><span className="sec-t">{tt("SAKRA-KANAL — GRUPPE MIT ALLEN SAKRAS")}</span></div>
-      <div className="sec-sub">{tt("Gemeinsamer Kanal des LN-Managements mit allen Sakras des Unternehmens. Geschäftsführung, Administrator und Teamleitung sind Mitglieder und können mitschreiben.")}</div>
+      <div className="sec-h"><span className="sec-n">💬</span><span className="sec-t">{tt("SAKRA-KANAL — GRUPPE MIT ALLEN SAKRAS UND BÜPS")}</span></div>
+      <div className="sec-sub">{tt("Gemeinsamer Kanal des LN-Managements mit allen, die einen Leistungsnachweis tragen — Sakras UND BÜPs (325/350). Geschäftsführung, Administrator und Teamleitung sind Mitglieder und können mitschreiben.")}</div>
       <div className="sec-b">
         <div className="kanal">
           <div className="kanal-head">
-            <b>{kanal.mitglieder.length}</b> {tt("Sakras")}
+            <b>{kanal.mitglieder.length}</b> {tt("Sakras & BÜPs")}
             <button className="linkbtn" style={{ marginLeft: 10 }} onClick={() => setZeigeMitglieder((v) => !v)}>
               {zeigeMitglieder ? tt("Mitglieder ausblenden ▴") : tt("Mitglieder & Kontakt ▾")}
             </button>
@@ -96,7 +96,7 @@ export default function SakraKanal({ data, mich, toast }) {
                         : <span className="fns">{tt("keine Kontaktdaten")}</span>}
                     </div>
                   ))
-                : <div className="empty">{tt("Noch keine Sakras im Plan.")}</div>}
+                : <div className="empty">{tt("Noch niemand mit Leistungsnachweis im Plan.")}</div>}
             </div>
           )}
 
@@ -150,7 +150,7 @@ export default function SakraKanal({ data, mich, toast }) {
                         <div>{m.text}</div>
                       </div>);
                   })
-                : <div className="empty">{tt("Noch keine Nachrichten — starte die Unterhaltung mit den Sakras.")}</div>}
+                : <div className="empty">{tt("Noch keine Nachrichten — starte die Unterhaltung mit den Sakras und BÜPs.")}</div>}
               <div ref={endRef} />
             </div>
             <div className="kanal-compose no-print">
@@ -174,7 +174,7 @@ export default function SakraKanal({ data, mich, toast }) {
                 </select>
               </div>
               <textarea className="inp" rows={2} value={txt} onChange={(e) => setTxt(e.target.value)} onKeyDown={onKey}
-                placeholder={tt("Nachricht an alle Sakras … (Strg/⌘ + Enter zum Senden)")} />
+                placeholder={tt("Nachricht an alle Sakras und BÜPs … (Strg/⌘ + Enter zum Senden)")} />
               <button className="btn-mini" disabled={!txt.trim()} onClick={senden}>{tt("Senden")}</button>
             </div>
           </div>

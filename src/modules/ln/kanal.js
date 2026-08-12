@@ -14,7 +14,9 @@
 //  Le fil vit dans state:sakrakanal ; ces fonctions sont pures/testables.
 // ============================================================
 import { weekEinsaetze } from "../../lib/woche.js";
-import { isSakraFn, maByName } from "../../lib/lohn.js";
+import { maByName } from "../../lib/lohn.js";
+// n°94 : « Sakra » signifie ici « responsable du Nachweis » — donc BÜP compris.
+import { traegtLn } from "./logic.js";
 
 // Rôles Dispo membres du canal (au-delà des Sakras). Wortlaut §14 : la Chefin/GF,
 // l'Administrator et le Teamleiter en sont membres et peuvent interagir. Le rôle
@@ -32,12 +34,28 @@ export const KANAL_ROLLEN = [
 /** true si ce rôle Dispo peut écrire dans le canal (membres non-Sakra). */
 export const istKanalRolle = (drole) => KANAL_ROLLEN.some((r) => r.drole === drole);
 
-/** Tous les Sakras de l'entreprise (fonction Sakra sur ≥1 Schicht), dédupliqués
- *  et enrichis du tel/mail des Stammdaten quand disponible. Triés par nom. */
+/** ============================================================
+ *  12.08 · DÉFAUT n°94 — LE CANAL EXCLUAIT CEUX QUI PORTENT LE MÊME LN.
+ *
+ *  `traegtLn` affirme depuis toujours : « Le BÜP porte le LN comme le Sakra
+ *  (codes 325 BÜP / 350 HBÜP). » Le canal, lui, ne rassemblait que
+ *  `isSakraFn` — 150 SA et 175 HSA.
+ *
+ *  Un BÜP à qui l'app RÉCLAME un Leistungsnachweis n'avait donc aucun accès
+ *  au fil où l'on parle de ces mêmes justificatifs : ni pour lire la consigne,
+ *  ni pour répondre. La règle était écrite, et un seul des deux lecteurs la
+ *  suivait.
+ *
+ *  `isSakraFn` reste la fonction de PAIE (la Zulage Sakra n'est pas due au
+ *  BÜP) : on ne la touche pas. Ici, « Sakra » veut dire « responsable du
+ *  Nachweis » — c'est `traegtLn` qu'il faut lire.
+ *  ============================================================ */
+/** Tous ceux qui portent un Leistungsnachweis (Sakra ET BÜP/HBÜP, ≥1 Schicht),
+ *  dédupliqués et enrichis du tel/mail des Stammdaten. Triés par nom. */
 export function sakraKanalMitglieder(data) {
   const namen = new Set();
   (data && data.weeks || []).forEach((week) =>
-    weekEinsaetze(week).forEach((e) => { if (isSakraFn(e.funktion)) namen.add(e.name); }));
+    weekEinsaetze(week).forEach((e) => { if (traegtLn(e.funktion)) namen.add(e.name); }));
   const sd = (data && data.stammdaten) || { mitarbeiter: [] };
   return [...namen].sort((a, b) => a.localeCompare(b)).map((name) => {
     const m = maByName(sd, name);

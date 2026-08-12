@@ -7714,3 +7714,85 @@ La facture réelle **2167 est relâchée** (Kasten vidé) : BAU-001 revient à
 900,00 € — sa seule facture manuelle — et la box à « OHNE RE · 1/4 komplett »,
 le mardi restant couvert par cette manuelle. Aucune donnée réelle n'est engagée
 sur un chantier de test.
+
+---
+
+# LES DEUX QUESTIONS DE WILFRID — 12.08
+
+## « Que se passe-t-il si on enlève le Rechnungsausgang ? Les Zuordnungen sautent-elles ? »
+
+**Non. Elles survivent** — et c'est structurel, pas chanceux.
+
+| Ce qui est stocké | Où | Touché par l'import ? |
+|---|---|---|
+| `blocks[bi].rechnr`, `days[d].re` | `state:plan` | **non** |
+| `reglinks`, `regZeit`, factures manuelles | `state:finanzen` | **non** |
+| Zuordnungen du module LN | `state:rechnungzuordnung` | **non** |
+| Le registre lui-même | `state:rechnreg` | **remplacé** |
+
+L'upload d'une version à jour ne réécrit que `state:rechnreg`. **On peut donc
+remettre le Rechnungsausgang à jour sans qu'aucune Zuordnung ne saute.**
+
+**Simulé sans rien détruire** : un numéro rattaché **absent** de la version
+chargée — c'est exactement le cas « la nouvelle version ne contient plus cette
+ligne ». Mesuré : le rattachement **reste** (le champ garde son numéro) et
+l'app le dit en rouge — *« Nr. 99999 nicht im Register »*. Le montant du
+registre n'est plus lu, et rien ne disparaît en silence.
+
+### …et la simulation a trouvé un défaut. De moi.
+
+Ce numéro fantôme **fermait la box LN** (« 2/4 KOMPLETT ») pendant que l'écran
+voisin le déclarait introuvable. Ma correction du n°93 acceptait n'importe quel
+numéro tapé comme preuve d'une facture. **Un numéro qui ne correspond à aucune
+ligne n'est pas une facture — il ne prouve rien.**
+
+Corrigé et remesuré, build `BHDJ8i4W` : le numéro fantôme laisse la box dans la
+file (« 3 OHNE RE · 1/4 »). La facture manuelle du mardi, elle, continue de
+couvrir son jour — elle **est** la facture, elle n'a pas besoin du registre.
+
+## DÉFAUT n°94 — « le Sakra-Kanal doit intégrer également les BÜP »
+
+Le code portait la règle, noir sur blanc, depuis toujours :
+
+> « Le BÜP porte le LN comme le Sakra (codes 325 BÜP / 350 HBÜP). »
+
+**Et trois lecteurs ne la suivaient pas**, tous en lisant `isSakraFn`
+(150 SA / 175 HSA seulement) :
+
+| Lecteur | Ce qu'il commande | Conséquence pour un BÜP |
+|---|---|---|
+| `sakraKanalMitglieder` | le canal | **pas dans le fil** |
+| `istSakra` | l'ouverture du Bereich LN du **compte Mitarbeiter** | **pas d'écran pour déposer** |
+| `sakrasDesTeams` | qui répond du LN dans l'équipe | **pas responsable**, alors qu'on lui réclame |
+
+Un BÜP à qui l'app **réclame** un Leistungsnachweis n'avait ni l'écran pour le
+déposer, ni le fil où l'on parle de ces justificatifs. *La règle était écrite ;
+personne ne l'appliquait là où elle comptait.*
+
+**Corrigé** : dans tout le circuit LN, « Sakra » signifie **responsable du
+Nachweis** — donc `traegtLn`. `isSakraFn` reste la fonction de **paie** : la
+Zulage Sakra n'est pas due au BÜP, et cette frontière-là ne bouge pas (banc ⑦).
+Quand il faut désigner **une** personne pour une box, le Sakra reste le premier
+appelé, le BÜP à défaut.
+
+**Mesuré à l'écran, build `Cd5R3OGB`** — un BÜP posé sur FINALTEST-BAU-001
+(fonction 325 sur FINALTEST-MA-03), puis retiré :
+
+| | Canal |
+|---|---|
+| avant | **1 Sakras** — MA-02 seul |
+| BÜP posé | **2 Sakras & BÜPs** — MA-02 **et MA-03** |
+
+Le libellé a suivi, sinon on refaisait la faute du S-087 (*le texte annonce
+autre chose que la règle*) :
+
+> **SAKRA-KANAL — GRUPPE MIT ALLEN SAKRAS UND BÜPS**
+> « Gemeinsamer Kanal des LN-Managements mit allen, die einen Leistungsnachweis
+> tragen — Sakras UND BÜPs (325/350). »
+
+Traduit dans les cinq langues. Banc : 7 mesures
+(`n94-buep-im-sakra-kanal.test.js`), dont « le canal ne devient pas une liste
+de diffusion » et « la paie ne bouge pas ». **5863/5863**, lint 0.
+
+**Terrain rendu** : FINALTEST-MA-03 est revenu à `100 SI`, le Kasten de
+BAU-001 est vidé de tout numéro de registre.
