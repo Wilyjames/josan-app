@@ -97,3 +97,35 @@ describe("n°108 · un Sakra malade ne tient plus le poste", () => {
     expect(teamHatSakra([TEAM[1]], JOUR, {})).toBe(false);
   });
 });
+
+// ============================================================
+//  DÉCISION 12.08 (Wilfrid) : « un BÜP ne peut pas remplacer un Sakra ».
+//
+//  La question s'est posée parce que le n°94 venait d'établir l'inverse pour
+//  le Leistungsnachweis : le BÜP (325/350) le PORTE comme le Sakra. Les deux
+//  notions se ressemblent au point qu'on pourrait « unifier » — et ce serait
+//  laisser partir une équipe sans Sakra en croyant l'avoir.
+//
+//  Porter le justificatif ≠ tenir le poste. Ce banc fixe la frontière pour
+//  qu'un futur refactor la heurte au lieu de l'effacer.
+// ============================================================
+describe("n°108 bis · un BÜP porte le LN, il ne tient pas le poste", () => {
+  it("⑩ une équipe de BÜP seuls n'a PAS de Sakra", () => {
+    const team = [zeile("325 BÜP", "Bruno Büp"), zeile("350 HBÜP", "Hilde Hbüp")];
+    expect(teamHatSakra(team, JOUR, { abs: absences([]), datum: DATUM })).toBe(false);
+  });
+
+  it("⑪ le Sakra malade n'est pas « remplacé » par le BÜP présent", () => {
+    const team = [zeile("150 SA", "Sonja Sakra"), zeile("325 BÜP", "Bruno Büp")];
+    const abs = absences([{ name: "Sonja Sakra", typ: "krank", von: "2026-08-11", bis: "2026-08-11" }]);
+    expect(teamHatSakra(team, JOUR, { abs, datum: DATUM }),
+      "l'équipe reste sans Sakra — et doit le dire").toBe(false);
+  });
+
+  it("⑫ seuls 150 et 175 tiennent le poste", () => {
+    for (const [fn, ok] of [["150 SA", true], ["175 SA W", true],
+      ["325 BÜP", false], ["350 HBÜP", false], ["100 SI", false]]) {
+      expect(teamHatSakra([zeile(fn, "X")], JOUR, {}), fn).toBe(ok);
+    }
+  });
+});

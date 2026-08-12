@@ -464,7 +464,15 @@ export const isAbsent=(abs,name,date)=>date?abs.get(`${name}|${isoDay(date)}`):n
 //  Un Ersatz déjà saisi rend donc son Sakra à l'équipe, sans rien réclamer.
 // ============================================================
 /** L'équipe d'un jour a-t-elle un Sakra RÉELLEMENT présent ?
- *  `abs` : la map des absences ; `datum` : le jour concerné (Date|null). */
+ *  `abs` : la map des absences ; `datum` : le jour concerné (Date|null).
+ *
+ *  DÉCISION 12.08 (Wilfrid) : « **un BÜP ne peut pas remplacer un Sakra** ».
+ *  On lit donc `isSakraFn` — codes 150 / 175 — et surtout PAS `traegtLn`, qui
+ *  englobe les BÜP 325/350. Les deux notions se ressemblent et ne sont pas la
+ *  même : le n°94 a établi que le BÜP PORTE le Leistungsnachweis comme le
+ *  Sakra ; il n'en TIENT pas le poste pour autant. Élargir ici mettrait un BÜP
+ *  en Sakra-fähig et laisserait partir une équipe sans Sakra en croyant
+ *  l'avoir. */
 export function teamHatSakra(team,d,{abs=null,datum=null}={}){
   return (team||[]).some(p=>{
     const pd=(p&&p.perDay&&p.perDay[d])||{};

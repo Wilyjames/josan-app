@@ -9592,23 +9592,46 @@ poste, ④ le remplaçant lui aussi absent, ⑦ deux Sakras dont un malade, et
 ⑨ « sans absences connues, la fonction fait foi » — aucune régression sur le
 cas courant. **6089/6089**, lint 0. Déployé (`B3s5cozJ`).
 
-## ⚠ CE SCÉNARIO N'EST PAS ENCORE UN PASS
+## LA MESURE À L'ÉCRAN — **PASS** sur le point décisif
 
-La session de production s'est refermée pendant ce scénario (nouvel onglet), et
-l'écran redemande e-mail et mot de passe — **que je ne saisis pas**.
+Session rouverte. **FINALTEST-MA-02** (150 SA sur BAU-001) déclaré malade le
+10.08 par le chemin réel du scénario : Anträge → « ☎ Telefonisch gemeldet —
+Absenz erfassen ». Les Krankmeldungen valent immédiatement.
 
-> **Reste dû au navigateur**, et c'est court : déclarer FINALTEST-MA-02
-> (150 SA sur BAU-001) malade le 11.08, ouvrir l'assistant de planification de
-> ce jour, et lire les deux choses que le défaut cachait — **« ⚠ kein Sakra »**
-> à la place de « ⭐ Sakra ok », et **« ⭐ Sakra-fähig »** sur les candidats
-> qualifiés.
+Assistant de planification du 10.08, en tête de la liste des candidats :
 
-## Une question pour Wilfrid, que je n'ai pas tranchée
+| | Badge de l'équipe |
+|---|---|
+| absence **active** | **⚠ kein Sakra** |
+| absence **stornierte** (contre-mesure) | **⭐ Sakra ok** |
 
-`isSakraFn` retient les codes **150 / 175**. Le n°94 a établi que le **BÜP**
-(325 / 350) porte le Leistungsnachweis *comme* le Sakra — mais porter le
-justificatif et **tenir le poste** ne sont pas la même chose.
+**Le badge bascule dans les deux sens**, sur le même jour et la même équipe —
+seule l'absence change. Et la liste des indisponibles le dit avec son motif :
+**« FINALTEST-MA-02 · Krank »**.
 
-J'ai donc laissé la qualification « Sakra-fähig » aux seuls 150/175. **Si un
-BÜP peut remplacer un Sakra au pied levé, il faudrait l'ajouter ici** — un mot
-de toi suffit.
+## Ce qui reste sans preuve à l'écran, et pourquoi
+
+La pastille **« ⭐ Sakra-fähig »** n'a pas pu être observée : elle exige un
+candidat **libre** dont la fonction Stammdaten est Sakra, et il n'en existe
+aucun sur ce terrain — les 67 candidats du jour sont soit non qualifiés, soit
+déjà planifiés (MA-01, MA-03, MA-04), soit malades (MA-02).
+
+> Sa condition tient en une ligne — `!hatSakra && isSakraFn(m.funktion)` — et
+> le seul terme qui était faux, `hatSakra`, est désormais mesuré à l'écran dans
+> ses deux états. **Je ne l'écris pas comme vu ; je dis ce qui est prouvé et ce
+> qui ne l'est pas.**
+
+**Terrain rendu** : l'absence de test est **stornierte** (elle ne compte plus,
+`buildAbsences` ne retient que `genehmigt`) et reste lisible au Verlauf.
+
+## DÉCISION DE WILFRID (12.08) — un BÜP ne remplace pas un Sakra
+
+La question méritait d'être posée : le n°94 venait d'établir l'inverse pour le
+**Leistungsnachweis** — le BÜP (325/350) le **porte** comme le Sakra.
+
+> **« non c'est bon — un BÜP ne peut pas remplacer un Sakra »**
+
+**Porter le justificatif ≠ tenir le poste.** La règle est écrite dans
+`teamHatSakra` et gardée par trois bancs (⑩⑪⑫), parce que les deux notions se
+ressemblent assez pour qu'un futur refactor veuille les « unifier » — et cela
+laisserait partir une équipe sans Sakra en croyant l'avoir.
