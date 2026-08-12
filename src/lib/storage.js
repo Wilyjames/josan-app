@@ -1,5 +1,27 @@
 // ---------- Storage (Team via window.storage / Lokal) ----------
-export const HAS_WS=typeof window!=="undefined"&&!!window.storage;
+// ============================================================
+//  12.08 · DÉFAUT n°98 — L'APP ENTIÈRE ÉTAIT RETOMBÉE SUR LE localStorage.
+//
+//  `window.storage` est installé par supabase.js, dans le CORPS du chunk
+//  d'entrée. Ce module-ci a été découpé par le bundler dans un chunk SÉPARÉ —
+//  donc importé, donc **évalué avant** ce corps (ESM évalue toutes les
+//  dépendances avant l'importateur). Répondre à la question « le magasin
+//  d'équipe est-il là ? » UNE FOIS, au chargement, c'était donc répondre
+//  « non » pour toute la vie de la page.
+//
+//  Conséquence mesurée en production (bundle `index-CkM0vqUb.js`) : `Modus:
+//  Lokal`, 2 entrées dans le localStorage, l'app vide à l'écran pendant que
+//  Supabase gardait 71 Mitarbeiter, deux semaines de plan et l'Unterkunft.
+//  Chaque saisie partait sur l'appareil et n'existait pour personne d'autre.
+//
+//  Le commentaire de main.jsx (« supabase.js d'abord ») était une précaution
+//  d'ordre de SOURCE ; le découpage en chunks la rend inopérante. On ne fige
+//  donc plus la réponse : on la REDEMANDE à chaque appel. Aucun ordre de
+//  chargement ne peut plus la fausser.
+// ============================================================
+export const istTeamModus=()=>typeof window!=="undefined"&&!!window.storage;
+/** "team" | "lokal" — à appeler, jamais à capturer dans une constante. */
+export const modus=()=>istTeamModus()?"team":"lokal";
 export const MEM={};
 // Mode DÉMO : tout se passe en mémoire — aucune lecture/écriture vers Supabase.
 export let DEMO=false;
@@ -55,7 +77,7 @@ export const schreibFehlerText=(e)=>istKollision(e)
 
 export async function sGet(rohKey,fb){const key=echteKey(rohKey);
   if(DEMO)return withFallback(MEM[key],fb);
-  if(HAS_WS){
+  if(istTeamModus()){
     try{const r=await window.storage.get(key,true);
       versionen.set(key,{da:!!r,v:r&&r.version!=null?r.version:null});
       if(r&&r.value!=null){spiegel(key,r.value);return withFallback(JSON.parse(r.value),fb);}
@@ -118,7 +140,7 @@ export function kuerzlichGeschrieben(rohKey,fensterMs=1600){
 export async function sSet(rohKey,val){const key=echteKey(rohKey);MEM[key]=val;
   LETZTE_LOKALE_SCHREIBUNG[key]=Date.now();
   if(DEMO){meldeSchreiben(key);return;}
-  if(HAS_WS){
+  if(istTeamModus()){
     const json=JSON.stringify(val);
     try{const r=await window.storage.set(key,json,versionen.get(key));
       // Notre écriture devient la nouvelle référence : deux écritures de suite
@@ -142,7 +164,6 @@ export async function sSet(rohKey,val){const key=echteKey(rohKey);MEM[key]=val;
     meldeSchreiben(key);return;}
   try{localStorage.setItem(key,JSON.stringify(val));}catch{}
   meldeSchreiben(key);}
-export const MODE=HAS_WS?"team":"lokal";
 
 // ---------- FILE D'ATTENTE HORS LIGNE (P8) ----------
 //  Sur un chantier, le réseau tombe. Ce qui est saisi doit survivre au tunnel,
@@ -191,7 +212,7 @@ export function ausstehendeSchreibungen(){
 /** Rejouer la file. Rendu : { gesendet, offen }. Un échec ne vide jamais la
  *  file — ce qui n'est pas parti reste, et repartira au prochain essai. */
 export async function ausstandSenden(){
-  if(DEMO||!HAS_WS)return{gesendet:0,offen:0};
+  if(DEMO||!istTeamModus())return{gesendet:0,offen:0};
   const o=ausstandLesen();
   const keys=Object.keys(o);
   if(!keys.length)return{gesendet:0,offen:0};

@@ -1,5 +1,5 @@
 // ============================================================
-//  12.08 · DÉFAUT n°85 — « NIEMAND UNTERGEBRACHT » SUR UNE MAISON DONT TROIS
+//  12.08 · DÉFAUT n°97 — « NIEMAND UNTERGEBRACHT » SUR UNE MAISON DONT TROIS
 //  PLACES SONT RÉSERVÉES.
 //
 //  Trouvé au premier écran de la famille Unterkunft — la seule des 150 qui
@@ -31,7 +31,7 @@ const UK = { id: "u1", name: "FINALTEST-UK-01", plaetze: 12, kostenMonat: 3000, 
 const zuo = (geplant, tatsaechlich) => [{ id: "z1", unterkunftId: "u1",
   baustelle: "BAU-1", von: "2026-08-11", bis: "", geplant, tatsaechlich, beendet: false }];
 
-describe("n°85 · réservé n'est pas occupé, et les deux se disent", () => {
+describe("n°97 · réservé n'est pas occupé, et les deux se disent", () => {
   it("① le bilan garde bien les deux faits séparés", () => {
     const b = kapazitaetsBilanz(UK, zuo(3, 0), HEUTE);
     expect(b.geplant).toBe(3);

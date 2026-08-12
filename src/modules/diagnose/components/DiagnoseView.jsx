@@ -13,7 +13,7 @@ import { useEffect, useMemo, useState } from "react";
 import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { C } from "../../../styles.js";
-import { MEM, DEMO, MODE, dualSchreiben } from "../../../lib/storage.js";
+import { MEM, DEMO, modus, dualSchreiben } from "../../../lib/storage.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 // Bloc 6 (Wortlaut 41/42) : les deux interrupteurs du master.
 import { istGlobalDemo } from "../../../lib/storage.js";
@@ -203,7 +203,7 @@ export default function DiagnoseView(props) {
     try { return dualSchreiben() ? "dual" : "kv"; } // le drapeau de recette est purgé au démarrage
     catch { return "kv"; }
   })();
-  const sync = synchroStatus({ mode: MODE, demo: DEMO, backend, letzteMessung: new Date().toISOString() });
+  const sync = synchroStatus({ mode: modus(), demo: DEMO, backend, letzteMessung: new Date().toISOString() });
 
   const anzahlAnomalien = anomalienGesamt(anomalien);
   const warnStufe = schlimmsteStufe(anomalien.map((k) => k.stufe));
@@ -556,7 +556,7 @@ export default function DiagnoseView(props) {
         <StatusKarte stufe={sync.stufe} ic="🔄" titel="Synchronisation / Echtzeit"
           wert={sync.modeLabel}
           hint={sync.demo ? "Demo-Modus: Änderungen bleiben im Speicher (Bench), keine echte Synchro." : "Aktive Datenquelle der App."}>
-          <div className="dg-kv"><span>{tt("Modus")}</span><b>{MODE === "team" ? tt("Team") : tt("Lokal")}</b></div>
+          <div className="dg-kv"><span>{tt("Modus")}</span><b>{modus() === "team" ? tt("Team") : tt("Lokal")}</b></div>
           <div className="dg-kv"><span>{tt("Datenquelle")}</span><b>{sync.backendLabel}</b></div>
           <div className="dg-kv"><span>{tt("Demo aktiv")}</span><b>{sync.demo ? tt("ja") : tt("nein")}</b></div>
           <div className="dg-kv"><span>{tt("Letzte Messung")}</span><b>{tsLabel(sync.letzteMessung)}</b></div>

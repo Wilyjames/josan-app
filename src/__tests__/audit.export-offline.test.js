@@ -126,7 +126,7 @@ describe("C) hors ligne : l'app garde ce qu'elle a déjà vu", () => {
       get: async () => ({ value: JSON.stringify({ tage: 5 }) }),
       set: async () => {},
     };
-    // réimport frais : HAS_WS est figé au chargement du module
+    // réimport frais (n°98 : le mode d'équipe se redemande, il n'est plus figé)
     const { sGet: frischerGet } = await import("../lib/storage.js?spiegel1");
     const wert = await frischerGet("state:test", null);
     expect(wert).toEqual({ tage: 5 });

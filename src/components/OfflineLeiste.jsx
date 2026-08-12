@@ -14,7 +14,7 @@
 import { useEffect, useState } from "react";
 import { tt } from "../i18n.js";
 import { C } from "../styles.js";
-import { ausstehendeSchreibungen, ausstandSenden, aufSchreiben, MODE } from "../lib/storage.js";
+import { ausstehendeSchreibungen, ausstandSenden, aufSchreiben, modus } from "../lib/storage.js";
 
 export default function OfflineLeiste() {
   const [online, setOnline] = useState(
@@ -23,7 +23,7 @@ export default function OfflineLeiste() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    if (MODE !== "team") return undefined;
+    if (modus() !== "team") return undefined;
     const zaehlen = () => setOffen(ausstehendeSchreibungen().length);
     zaehlen();
     const auf = () => { setOnline(true); zaehlen(); };
@@ -41,7 +41,7 @@ export default function OfflineLeiste() {
     };
   }, []);
 
-  if (MODE !== "team") return null;
+  if (modus() !== "team") return null;
   if (online && !offen) return null;          // rien à dire : on se tait
 
   const senden = async () => {

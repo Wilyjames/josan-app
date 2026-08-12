@@ -59,7 +59,7 @@ export function koepfeAm(u, datum, zuordnungen = null) {
   return belegungAm(u, heute).length;
 }
 
-/** n°85 — le nombre rendu par `koepfeAm` vient-il des places RÉSERVÉES plutôt
+/** n°97 — le nombre rendu par `koepfeAm` vient-il des places RÉSERVÉES plutôt
  *  que des personnes réellement là ? Les deux se disent différemment : on ne
  *  laisse pas « belegt » nommer une réservation. */
 export function belegtIstGeplant(u, datum, zuordnungen = null) {
@@ -123,7 +123,7 @@ export function verschwendung(unterkuenfte, { datum = new Date(), baustellenAkti
     else if (quote != null && quote < 0.5 && belegt > 0)
       funde.push({ typ: "unterbelegt", unterkunftId: u.id, name: u.name,
         belegt, plaetze: +u.plaetze, kostenJeKopf: kostenJeKopf(u, heute, zuordnungen),
-        // n°85 : `belegt` vient de `koepfeAm` = max(geplant, tatsächlich).
+        // n°97 : `belegt` vient de `koepfeAm` = max(geplant, tatsächlich).
         // Écrire « 3/12 belegt » quand les 3 sont seulement RÉSERVÉES faisait
         // croire à trois personnes sur place — pendant que le panneau voisin
         // annonçait « niemand untergebracht ». On dit ce qu'on compte.
@@ -632,7 +632,7 @@ export function auslastungsScore(u, zuordnungen = [], datum = new Date(), regeln
     : koepfe === 0 ? "kritisch_leer"
       : quote < (+R.warnAuslastung || 0.5) ? "unterbelegt" : "optimal";
   // ============================================================
-  //  12.08 · DÉFAUT n°85 — « NIEMAND UNTERGEBRACHT » SUR UNE MAISON DONT
+  //  12.08 · DÉFAUT n°97 — « NIEMAND UNTERGEBRACHT » SUR UNE MAISON DONT
   //  TROIS PLACES SONT RÉSERVÉES.
   //
   //  `geplant` et `tatsächlich` sont DEUX FAITS DIFFÉRENTS, et le modèle les

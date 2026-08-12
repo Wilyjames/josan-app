@@ -17,7 +17,7 @@ import { emLow, tsLabel, clean, isX, euro, parseHM, fmtH, initials, normTel, waL
 import { planNachricht, planNachrichtenAlle } from "../lib/planNachricht.js";
 import { urlaubsAnspruchStandard } from "../lib/vertrag.js";
 import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, urlaubRest, urlaubAnspruchAnzeige, uebertragGueltig } from "../modules/verwaltung/logic.js";
-import { HAS_WS, DEMO, setDemo, sGet, sSet, istKollision, MODE, schreibFehlerText } from "../lib/storage.js";
+import { istTeamModus, DEMO, setDemo, sGet, sSet, istKollision, modus, schreibFehlerText } from "../lib/storage.js";
 import { distanceKm, naehe } from "../lib/geo.js";
 import { demoData } from "../lib/demoData.js";
 import { verwaltungRepository } from "../modules/verwaltung/repository.js";
@@ -551,7 +551,7 @@ export default function App({account,onSignOut}={}){
     })();}
     })();},[]);
 
-  useEffect(()=>{if(!HAS_WS||DEMO)return;   // pas de sync temps réel en mode démo (sinon écrase les données de démonstration)
+  useEffect(()=>{if(!istTeamModus()||DEMO)return;   // pas de sync temps réel en mode démo (sinon écrase les données de démonstration)
     let rtTimer=null;
     const refresh=async(change={})=>{
       const key=change&&change.key||"";const tout=!key;
@@ -958,7 +958,7 @@ function Login({data,onFile,onDemo,onDispo,onMA,ui,setUi,onSharePoint}){
         <div className="lg-logo"><LogoChip h={56}/></div>
         <h1>{tt("Einsatz­planung")}</h1>
         <p>{tt("Planen · Bestätigen · Erinnern · Auswerten.")}<br/>{tt("Excel bleibt verbunden — Import & Export in beide Richtungen.")}</p>
-        <div className={"mode-badge "+MODE}>{MODE==="team"?tt("● Team-Modus · geteilte Daten (für alle Nutzer dieser App sichtbar)"):tt("● Lokaler Modus · Daten bleiben auf diesem Gerät")}</div>
+        <div className={"mode-badge "+modus()}>{modus()==="team"?tt("● Team-Modus · geteilte Daten (für alle Nutzer dieser App sichtbar)"):tt("● Lokaler Modus · Daten bleiben auf diesem Gerät")}</div>
         {G&&<div className="lg-kpis">
           <div><b>{G.w}</b><span>{tt("Wochen")}</span></div><div><b>{G.ma}</b><span>{tt("Mitarbeiter")}</span></div>
           <div><b>{G.s}</b><span>{tt("Einsätze")}</span></div><div><b>{G.h}</b><span>{tt("Netto h")}</span></div></div>}
@@ -1396,7 +1396,7 @@ function Dispo(props){
         <select className="lang-sel no-print" value={ui.lang||"de"} title={tt("Sprache / Language")}
           onChange={e=>setUi({...ui,lang:e.target.value})}>
           {LANGS.map(([k,l])=><option key={k} value={k}>{l}</option>)}</select>
-        <div className={"mode-pill "+MODE}>{tt(MODE==="team"?"Team-Modus":"Lokal")}</div>
+        <div className={"mode-pill "+modus()}>{tt(modus()==="team"?"Team-Modus":"Lokal")}</div>
         {/* Wortlaut 23.07 : un compte MULTI-PROFILS change de profil SANS se
             abmelden — retour direct à la page de choix, session conservée. */}
         {props.onProfilwahl&&<button className="side-out side-wechsel" onClick={()=>{setMenuOpen(false);props.onProfilwahl();}}>🔀<span>{tt("Profil wechseln")}</span></button>}

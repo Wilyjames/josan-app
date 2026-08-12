@@ -531,7 +531,7 @@ describe("17D — le réseau tombe : ce qu'on voit encore, et ce qu'on ne perd p
     vi.resetModules();
     const S = await import("../lib/storage.js");
     try {
-      expect(S.MODE, "① l'app se sait en mode équipe").toBe("team");
+      expect(S.modus(), "① l'app se sait en mode équipe").toBe("team");
 
       // ② en ligne : on lit, donc on miroite
       server.set("state:plan", JSON.stringify({ woche: "KW30", schichten: 3 }));

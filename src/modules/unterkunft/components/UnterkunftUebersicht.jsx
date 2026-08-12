@@ -170,7 +170,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
       <div className="kpis" style={{ marginBottom: 14 }}>
         <div className="kpi"><div className="ka" style={{ background: "#3C6598" }} />
           <div className="kpi-row"><span className="lbl">{tt("Kapazität gesamt")}</span></div>
-          {/* n°85 : le numérateur lisait `tatsächlich`, les places libres
+          {/* n°97 : le numérateur lisait `tatsächlich`, les places libres
               `kapazität − max(geplant, tatsächlich)`. Sur 12 places dont 3
               réservées et 0 occupées, cela donnait « 0/12 · 9 frei » — et
               0 + 9 ne fait pas 12. Les places RÉSERVÉES sont prises : elles
