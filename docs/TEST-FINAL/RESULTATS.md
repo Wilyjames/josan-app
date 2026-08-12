@@ -9263,3 +9263,104 @@ Mesuré sur le champ `wie gemeldet` (= `abgerechnet`) : **même refus, même
 phrase**. La porte est fermée des deux côtés.
 
 **Terrain rendu** : MA-05 retiré du plan, l'Antrag d'essai supprimé.
+
+---
+
+# 12.08 · S-019 ET S-015 — ET LE DÉFAUT n°110
+
+## S-019 · l'Abwesenheit vue par le Lohn ET la Verwaltung — **PASS**
+
+Le même écran, ouvert sous les deux profils, porte les mêmes faits :
+
+```
+🏖 URLAUB (GENEHMIGT) (1)    FINALTEST-MA-01 · 17.08.26 – 19.08.26 · kommend
+🤒 KRANK (BESTÄTIGT) (1)     FINALTEST-MA-01 · 20.08.26 – 21.08.26 · kommend
+⛔ NICHT VERFÜGBAR (0)
+```
+
+La décision du 08.08 est tenue : ni « la Verwaltung saisit, le Lohn devine »,
+ni deux listes qui divergent.
+
+## S-015 · Urlaub approuvé chevauchant une Schicht confirmée — **PASS**
+
+**Terrain** : `b2:t2:p1 = bestaetigt 2026-08-12` — la Schicht de
+FINALTEST-MA-04 du 12.08 est bel et bien **confirmée**. Geste : approuver un
+Urlaub 12→13.08 depuis la Geschäftsführung.
+
+Trois messages, aucun silence :
+
+```
+Antrag genehmigt
+⚠ 1 geplante Schicht(en) — Einsatzleitung muss freigeben
+🏖 2 Urlaubstag(e) vom Konto abgezogen
+```
+
+Et l'arbitrage existe vraiment, avec ses deux issues nommées :
+
+> ⚖ **EINSATZ FREIGEBEN — GENEHMIGTER URLAUB TRIFFT GEPLANTE SCHICHT (1)**
+> *Der Urlaub ist genehmigt (Verwaltung, Tage abgezogen). Ob der Mitarbeiter
+> WIRKLICH aus seinen geplanten Schichten geht, entscheidet die
+> Einsatzleitung — sie weiß, ob die Baustelle ohne ihn hält. Bis dahin bleibt
+> die Schicht unverändert stehen.*
+> `✓ Freigeben — er geht aus der Schicht` · `✕ Ablehnen — Schicht bleibt`
+
+## DÉFAUT n°110 — l'arbitrage ne disait pas ce qu'il faisait arbitrer
+
+La ligne que lisait l'Einsatzleitung disait `FINALTEST-BAU-007 · 12.08.26`.
+Rien de plus. **Deux situations très différentes s'y présentaient à
+l'identique** : une Schicht seulement prévue, et une Schicht que le
+Mitarbeiter avait **confirmée** — engagement pris, heures comptées, §3.4 qui
+veut qu'une Schicht déplacée se re-confirme.
+
+On lui demandait *« ob die Baustelle ohne ihn hält »* en lui cachant ce qui
+distingue les deux camps.
+
+### Deux raccourcis qui mentent — et pourquoi je ne les ai pas pris
+
+| Raccourci | Ce qu'il aurait fait dire |
+|---|---|
+| `!unbestaetigt` | une Schicht **stornierte** passe pour confirmée (le drapeau ne se pose que sur ce qui compte) |
+| `torBestaetigt` seul | « confirmée » sur un jour antérieur à l'obligation (*Bestand geschützt*) |
+
+*Sur un écran de DÉCISION, une étiquette fausse est pire que pas d'étiquette.*
+D'où trois états, dont `null` = **on ne sait pas, on n'écrit rien**.
+
+### Et l'erreur que le banc n'a PAS vue
+
+Premier essai : `if(!unbestaetigt && !wirk.zaehlt) return null`. **Six mesures
+vertes** — ma semaine synthétique avait un statut comptant. À l'écran, une
+Schicht confirmée dont le `wirk` ne compte pas sortait `null` : l'arbitrage
+n'affichait plus que les **non** confirmées.
+
+> Un écran qui ne sait montrer que la mauvaise nouvelle n'est pas neutre.
+> Et c'est la production, pas le banc, qui me l'a appris — encore une fois.
+
+Corrigé à la racine : la porte elle-même pose `zusagePflicht`
+(`!nd && !ausfallBezahlt && basis.zaehlt`), là où `basis`, `nd` et
+`ausfallBezahlt` existent. **Aucun second calcul de la même règle** — c'est la
+faute que ce journal traque depuis le n°97.
+
+## Mesuré après correction — bundle `index-IrhEY8bm.js`
+
+```
+FINALTEST-BAU-001 · 10.08.26 · ⏳ nicht bestätigt
+FINALTEST-BAU-001 · 11.08.26 · ✓ bestätigt
+FINALTEST-BAU-007 · 12.08.26            ← conflit figé AVANT la correction
+```
+
+Le `⏳` du 10.08 n'est pas un hasard, et il vaut mieux que l'étiquette : `conf2`
+donne cette Schicht `bestaetigt`, **mais sur la version `20:00-05:00`** ; le
+plan porte aujourd'hui `22:00 - 05:00`. La Schicht a bougé depuis la promesse,
+donc l'engagement ne vaut plus — la règle de S-005 tient jusque dans cette
+étiquette.
+
+**Portée, dite franchement** : les Schichten d'un conflit sont figées à
+l'approbation. La correction ne vaut donc que pour les conflits **à venir** ;
+la troisième ligne ci-dessus le montre et restera muette.
+
+7 mesures (`n110-arbitrage-kennt-die-zusage.test.js`), dont les deux pièges et
+le cas que le banc avait manqué. **6051/6051**, lint 0.
+
+**Terrain rendu** : trois Anträge d'essai supprimés, leurs conflits retirés,
+les comptes d'Urlaub remis à l'état initial (seul `22zxqsj` conserve ses 3
+jours d'origine).

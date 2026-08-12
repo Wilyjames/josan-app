@@ -118,6 +118,29 @@ function torBestaetigt(weekTag,e,monday){
   return true;
 }
 
+/** n°110 — l'état de confirmation **positivement constaté** d'un Einsatz, pour
+ *  les écrans qui font DÉCIDER quelqu'un.
+ *
+ *  `true`  le Mitarbeiter a confirmé CETTE version de la Schicht ;
+ *  `false` la confirmation est due et n'est pas venue ;
+ *  `null`  la question ne se pose pas — pas de porte configurée, jour
+ *          antérieur à l'obligation (Bestand geschützt), Schicht stornierte
+ *          ou Ausfall payé (leur poids ne vient pas d'un engagement).
+ *
+ *  Le `null` est le cœur de cette fonction : sans lui on afficherait
+ *  « bestätigt » sur des Schichten que personne n'a jamais eu à confirmer. */
+export function bestaetigungsStand(e){
+  if(!TOR||!e||!e.monday)return null;
+  const dd=dayDate(e.monday,e.tag);
+  if(!dd||isoDay(dd)<(TOR.ab||BESTAETIGUNG_PFLICHT_AB))return null;
+  // `zusagePflicht` vient de la porte elle-même (weekEinsaetze) : storniert,
+  // Ausfall payé et « nicht durchgeführt » n'attendent aucune promesse. On ne
+  // le recalcule pas — un deuxième calcul de la même règle est la faute que ce
+  // journal traque depuis le n°97.
+  if(!e.zusagePflicht)return null;
+  return torBestaetigt(e.weekTag||"",e,e.monday);
+}
+
 // Wortlaut 25.07 : « toutes les fonctions doivent avoir les numéro comme dans
 // ce pdf ». La liste vit désormais dans lib/funktionen.js, avec son catalogue
 // officiel (code + kürzel) et la reconnaissance des anciennes orthographes —
@@ -263,7 +286,15 @@ export function weekEinsaetze(week){const out=[];if(!week)return out;
       // gouverne. La Schicht reste confirmable (son `zaehlt` la garde dans
       // `wochenStatus`) : on ne lui retire rien, on cesse de la punir.
       const ausfallBezahlt=!nd&&basis.lohn&&!basis.zuschl;
-      if(!nd&&!ausfallBezahlt&&basis.zaehlt&&!torBestaetigt(week.tag,e,week.monday)){e.wirk=NICHT_BESTAETIGT;e.unbestaetigt=true;}
+      // n°110 : la question « cette Schicht devait-elle être confirmée ? » ne
+      // se répond QU'ICI — `basis`, `nd` et `ausfallBezahlt` n'existent nulle
+      // part ailleurs, et `e.wirk` est remplacé deux lignes plus bas quand la
+      // promesse manque. Sans ce drapeau, un lecteur en aval doit deviner, et
+      // il devine mal : mon premier essai ne savait montrer que les Schichten
+      // NON confirmées — l'écran d'arbitrage n'affichait alors que la mauvaise
+      // nouvelle, et taisait la bonne.
+      e.zusagePflicht=!nd&&!ausfallBezahlt&&basis.zaehlt;
+      if(e.zusagePflicht&&!torBestaetigt(week.tag,e,week.monday)){e.wirk=NICHT_BESTAETIGT;e.unbestaetigt=true;}
       else e.wirk=basis;
       out.push(e);});}});
   return out;}
@@ -330,7 +361,34 @@ export function einsaetzeImZeitraum(data,name,von,bis){
   return allEinsaetze(data)
     .map(x=>({...x,_d:dayDate(x.monday,x.tag)}))
     .filter(x=>clean(x.name)===n&&x._d&&isoDay(x._d)>=a&&isoDay(x._d)<=b)
-    .map(x=>({weekTag:x.weekTag||x.tagLabel||"",baustelle:x.baustelle,datum:isoDay(x._d)}));
+    // ============================================================
+    //  12.08 · DÉFAUT n°110 — L'ARBITRAGE NE DISAIT PAS CE QU'IL FAISAIT
+    //  ARBITRER.
+    //
+    //  S-015 : « Urlaub approuvé qui chevauche une Schicht CONFIRMÉE ». Le
+    //  conflit était bien nommé (n°33), et l'écran d'arbitrage demande à
+    //  l'Einsatzleitung : « ob die Baustelle ohne ihn hält ». Mais la ligne
+    //  qu'elle lisait disait seulement `FINALTEST-BAU-007 · 12.08.26`.
+    //
+    //  Deux situations très différentes s'y présentaient à l'identique :
+    //    · une Schicht seulement PRÉVUE — personne ne s'est engagé ;
+    //    · une Schicht que le Mitarbeiter a CONFIRMÉE — il s'est engagé, ses
+    //      heures comptent, et §3.4 veut qu'une Schicht qui bouge se
+    //      re-confirme.
+    //
+    //  Libérer l'une n'est pas libérer l'autre. **On ne demande pas un
+    //  arbitrage en cachant à l'arbitre ce qui distingue les deux camps.**
+    //
+    //  ATTENTION au raccourci que j'ai failli prendre : `!unbestaetigt` n'est
+    //  PAS « confirmé ». Ce drapeau ne se pose que sur les Schichten qui
+    //  comptent — une STORNIERTE ou un Ausfall payé ne le portent pas et
+    //  seraient passés pour confirmés. `torBestaetigt` a le défaut inverse :
+    //  il répond « vrai » quand la question ne se pose pas (Bestand
+    //  geschützt). Coller une étiquette fausse sur un écran de DÉCISION
+    //  serait pire que de n'en coller aucune. On ne rapporte donc que ce qui
+    //  est positivement constaté ; `null` dit « on ne sait pas ».
+    .map(x=>({weekTag:x.weekTag||x.tagLabel||"",baustelle:x.baustelle,datum:isoDay(x._d),
+      bestaetigt:bestaetigungsStand(x)}));
 }
 export function weekIndexForDate(data,date){const t=date.getTime();
   return data.weeks.findIndex(w=>{const m=revDate(w.monday);if(!m)return false;

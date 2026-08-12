@@ -112,8 +112,18 @@ function EinsatzFreigaben({ darfEntscheiden, akteur }) {
               {" · "}<b>{(f.schichten || []).length}</b> {tt("geplante Schicht(en) betroffen")}</div>
             {!!(f.schichten || []).length && (
               <div className="hint" style={{ marginTop: 2 }}>
+                {/* n°110 : cette ligne disait `Baustelle · date`, et rien
+                    d'autre. L'Einsatzleitung devait décider « ob die
+                    Baustelle ohne ihn hält » sans savoir si le Mitarbeiter
+                    s'était ENGAGÉ sur cette Schicht. Une confirmée et une
+                    simplement prévue s'affichaient à l'identique.
+                    `bestaetigt === null` = la question ne se pose pas : on
+                    n'écrit alors rien plutôt qu'une demi-vérité. */}
                 {f.schichten.map((s, i) => (
-                  <span key={i} className="abw-chip">{s.baustelle || "—"} · {tagLabel(s.datum)}</span>))}
+                  <span key={i} className="abw-chip">{s.baustelle || "—"} · {tagLabel(s.datum)}
+                    {s.bestaetigt === true && <b> · ✓ {tt("bestätigt")}</b>}
+                    {s.bestaetigt === false && <> · ⏳ {tt("nicht bestätigt")}</>}
+                  </span>))}
               </div>)}
             {darfEntscheiden ? (
               <div className="fgrid no-print" style={{ marginTop: 6 }}>
