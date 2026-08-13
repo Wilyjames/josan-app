@@ -10168,3 +10168,48 @@ venait de retirer à cette alerte. Elle se lit désormais comme la ligne
 
 **Vérifié en production** : `◔ 80 % des Budgets erreicht: 2400,00 € von
 3000,00 €`, couleur `rgb(176, 125, 43)`, et un seul candidat — l'Ausfallschicht.
+
+---
+
+# ÉTAT DES SCÉNARIOS AU 13.08 — CE QUI RESTE, ET RIEN D'AUTRE
+
+Recompté ligne à ligne contre les sections du journal, comme le 11.08 — pour
+la raison qui y est écrite : *« une liste de restes qui ment fait refaire ce
+qui est fait, et masque ce qui ne l'est pas »*.
+
+## Fait depuis le dernier recomptage
+
+| | |
+|---|---|
+| **13.08** | S-091 · S-096 · S-097 · S-098 · S-099 · S-100 — **F10 close à l'écran** |
+| | 4 défauts : n°113 (Abzüge au Lohn-Monat), n°114 (le cadre), n°115 (refus sans motif), n°116 (le budget-candidat) |
+| depuis le 11.08 | S-087, S-090, S-117 sont passés **PASS** ; S-013, S-015, S-017 → S-020, S-045 → S-057 joués |
+
+## Ce qui reste — 10 scénarios
+
+| Scénario | Ce qu'il vérifie | Note |
+|---|---|---|
+| **S-110** | Correction dans un mois **clôturé** — motif obligatoire, Nachtrag si ça touche l'argent | jamais ouvert à l'écran |
+| **S-141** | Le MA confirme, réseau coupé — bandeau offline, action conservée | |
+| **S-142** | Le réseau revient — **une** confirmation, pas deux | |
+| **S-143** | Le MA confirme deux fois — une seule décision | |
+| **S-144** | Deux profils touchent le même objet — une passe, l'autre averti | |
+| **S-148** | Un chargement d'écran échoue — l'app ne blanchit pas | |
+| **S-150** | Archivage / suppression des données de test **par les chemins normaux** | à jouer en dernier |
+| **S-135** | Un profil tente un Bereich qu'il n'a pas — refusé côté écran | ⚠ **réserve serveur** |
+| **S-136** | Le même essai **côté serveur** — sinon FAIL critique | ⚠ **réserve serveur** |
+| **S-139** | Un compte est désactivé | **PARTIEL** — limite éthique |
+
+**Sept sont jouables** tels quels : S-110, S-141 → S-144, S-148, S-150.
+
+**S-135 et S-136 gardent leur réserve** et ne seront jamais déclarés PASS par
+cette voie : la vue `Mitarbeiter-Ansicht` prouve l'écran, pas le verrou. Il y
+faut une vraie session authentifiée — donc un compte de test que Wilfrid seul
+peut créer.
+
+**S-139 reste partiel** : désactiver un compte, ce sont onze personnes réelles
+en Disposition. On ne coupe pas l'accès de quelqu'un pour un test.
+
+**S-150 vient en dernier**, par construction : il efface les données que les
+autres scénarios utilisent — `FINALTEST-PROJEKT-001` et `-002`, `N-003`
+refusé, la facture `FT-2026-S091`, les Baustellen `FINALTEST-BAU-*`.
