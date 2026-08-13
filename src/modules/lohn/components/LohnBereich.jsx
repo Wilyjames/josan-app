@@ -57,6 +57,7 @@ import {
   PERIODEN, periodeLabel, periodenKey, periodenTitel,
   berechneLohnMonat, maVerlauf, maMonatDetail, monateVerfuegbar,
   statusMapAlle, csvMonat, csvDatev, csvVerlauf, normLohnKonfig,
+  abzuegeJeMitarbeiter, mitAbzuegen,
 } from "../logic.js";
 // §8.2 — le Prüfassistent alimente AUSSI le contrôle de clôture (08.08).
 import { lohnZeilenAus, lohnAnomalien, lohnBlocker as lohnBlockerVon } from "../pruefassistent.js";
@@ -72,6 +73,12 @@ const sucheTrifft = (suche, name) =>
   !suche || String(name || "").toLowerCase().includes(String(suche).toLowerCase());
 
 const eur = (x) => euro(Math.round((+x || 0) * 100) / 100);
+/** n°113 — un seul signe moins dans une colonne de paie.
+ *  `euro()` rend le trait d'union ASCII, et la retenue voisine portait le
+ *  vrai signe « − » (U+2212) : deux caractères pour la même idée, côte à
+ *  côte. On aligne tout sur le signe typographique, celui qu'attend un
+ *  document allemand. */
+const minus = (s) => String(s).replace("-", "−");
 function ladeCsv(name, text) {
   const blob = new Blob([text], { type: "text/csv;charset=utf-8" });
   const url = URL.createObjectURL(blob);
@@ -159,6 +166,17 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // l'onglet Abzüge, jamais un second calcul.
   const az = useLohnabzuege({ monat: mk, bearbeiter: tt("Lohnbuchhaltung") });
   const kraftstoffOffen = useMemo(() => (az.offen || []), [az.offen]);
+
+  // n°113 — ce qui a DÉJÀ été coupé sur ce mois entre ici, une seule fois.
+  // `res` en ressort avec `abzuege` et `auszahlung` sur chaque ligne : le
+  // tableau, le PDF, l'Excel, le CSV et le DATEV lisent tous celui-là. Le
+  // Prüfassistent, lui, garde `res` brut — il simule ce qui reste OUVERT
+  // avant clôture, ce qui n'est pas la même question.
+  const resA = useMemo(
+    () => mitAbzuegen(res, abzuegeJeMitarbeiter({
+      antraege: ((vorQ.data || {}).antraege) || [], kraftstoff: az.liste || [], monat: mk })),
+    [res, vorQ.data, az.liste, mk]
+  );
   // Les anomalies GRAVES + les vacations payées zéro euro : c'est cela qui
   // doit empêcher de fermer un mois. Mêmes lignes que le panneau §8.2.
   // Le 3ᵉ argument est la date du jour : c'est ici qu'on connaît le calendrier,
@@ -207,11 +225,14 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   }, [vwQ.data, sd]);
 
   // n°102 : sd voyage avec — la Steuerklasse sort dans le CSV du mois.
-  const csv = () => { ladeCsv(`Josan_Lohn_${mk}.csv`, csvMonat(res, sd)); toast && toast(tt("Lohn-CSV exportiert")); };
-  const datev = () => { ladeCsv(`Josan_DATEV_Lohn_${mk}.csv`, csvDatev(res, sd)); toast && toast(tt("DATEV-Export erstellt")); };
+  const csv = () => { ladeCsv(`Josan_Lohn_${mk}.csv`, csvMonat(resA, sd)); toast && toast(tt("Lohn-CSV exportiert")); };
+  const datev = () => { ladeCsv(`Josan_DATEV_Lohn_${mk}.csv`, csvDatev(resA, sd)); toast && toast(tt("DATEV-Export erstellt")); };
 
   // --- Modèle commun PDF + Excel premium (gabarit navy/or, §11/§24) ---
-  const lohnKopf = [tt("Mitarbeiter"), tt("Einsätze"), tt("Netto-Std"), tt("Grundlohn"), tt("Zuschläge"), tt("Brutto")];
+  // n°113 : le gabarit porte les deux montants. Il est commun au PDF et à
+  // l'Excel — les deux gagnent la colonne du même geste.
+  const lohnKopf = [tt("Mitarbeiter"), tt("Einsätze"), tt("Netto-Std"), tt("Grundlohn"), tt("Zuschläge"), tt("Brutto"),
+    tt("Abzüge"), tt("Auszahlung €")];
   const brutto = (A) => (A.bruttoGerundet != null ? A.bruttoGerundet : A.brutto);
   const pdf = async () => {
     try {
@@ -227,12 +248,15 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
           ]),
           tabelleBlock({
             titel: tt("LOHN-MONAT — AUTOMATISCH"),
-            kopf: lohnKopf, ausrichtung: ["l", "r", "r", "r", "r", "r"],
-            zeilen: res.rows.map((A) => [A.name, A.count, exStundenDez(A.netMin),
-              exEuro(A.grund), exEuro(A.zuschlagSum), exEuro(brutto(A))]),
-            summe: [tt("Summe"), res.summe.count, exStundenDez(res.summe.netMin),
-              exEuro(res.summe.grund), exEuro(res.summe.zuschlagSum),
-              exEuro(res.summe.bruttoGerundet != null ? res.summe.bruttoGerundet : res.summe.brutto)],
+            kopf: lohnKopf, ausrichtung: ["l", "r", "r", "r", "r", "r", "r", "r"],
+            zeilen: resA.rows.map((A) => [A.name, A.count, exStundenDez(A.netMin),
+              exEuro(A.grund), exEuro(A.zuschlagSum), exEuro(brutto(A)),
+              A.abzuege ? "−" + exEuro(A.abzuege) : "–", exEuro(A.auszahlung)]),
+            summe: [tt("Summe"), resA.summe.count, exStundenDez(resA.summe.netMin),
+              exEuro(resA.summe.grund), exEuro(resA.summe.zuschlagSum),
+              exEuro(resA.summe.bruttoGerundet != null ? resA.summe.bruttoGerundet : resA.summe.brutto),
+              resA.summe.abzuege ? "−" + exEuro(resA.summe.abzuege) : "–",
+              exEuro(resA.summe.auszahlung)],
           }),
           textBlock(tt("Grundlohn = Netto-Stunden × Stundensatz je Funktion · Zuschläge nach den Regeln. Storniert & unbezahlter Ausfall zählen nicht.") +
             (konfig.nurBestaetigt ? " " + tt("Es zählen nur bestätigte Stunden (grün).") : ""), "hinweis"),
@@ -248,12 +272,14 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
         titel: tt("Lohn-Monat"), untertitel: monthLabel(mk), dateiname: dateiName("Lohn", "xlsx", mk),
         blaetter: [{
           name: tt("Lohn"), titel: tt("Lohn-Monat"), untertitel: monthLabel(mk),
-          kopf: lohnKopf, format: ["text", "int", "num2", "euro", "euro", "euro"],
-          breiten: [28, 10, 12, 14, 14, 14],
-          zeilen: res.rows.map((A) => [A.name, A.count, +(A.netMin / 60).toFixed(2), A.grund, A.zuschlagSum, brutto(A)]),
-          summe: [tt("Summe"), res.summe.count, +(res.summe.netMin / 60).toFixed(2),
-            res.summe.grund, res.summe.zuschlagSum,
-            res.summe.bruttoGerundet != null ? res.summe.bruttoGerundet : res.summe.brutto],
+          kopf: lohnKopf, format: ["text", "int", "num2", "euro", "euro", "euro", "euro", "euro"],
+          breiten: [28, 10, 12, 14, 14, 14, 14, 16],
+          zeilen: resA.rows.map((A) => [A.name, A.count, +(A.netMin / 60).toFixed(2), A.grund, A.zuschlagSum,
+            brutto(A), -A.abzuege, A.auszahlung]),
+          summe: [tt("Summe"), resA.summe.count, +(resA.summe.netMin / 60).toFixed(2),
+            resA.summe.grund, resA.summe.zuschlagSum,
+            resA.summe.bruttoGerundet != null ? resA.summe.bruttoGerundet : resA.summe.brutto,
+            -resA.summe.abzuege, resA.summe.auszahlung],
         }],
       });
       toast && toast(tt("Excel exportiert"));
@@ -307,10 +333,15 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
                 <thead><tr>
                   <th>{tt("Mitarbeiter")}</th><th className="r">{tt("Einsätze")}</th>
                   <th className="r">{tt("Netto h")}</th><th className="r">{tt("Grundlohn")}</th>
-                  <th className="r">{tt("Zuschläge")}</th><th className="r">{tt("Brutto €")}</th><th />
+                  <th className="r">{tt("Zuschläge")}</th><th className="r">{tt("Brutto €")}</th>
+                  {/* n°113 — Wilfrid, 11.08 : « le montant SANS Abzüge, après
+                      le montant AVEC Abzüge », et « ça doit être dans Lohn ».
+                      Le Verlauf l'avait ; ce tableau-ci, celui de tout le
+                      mois, s'arrêtait au Brutto. */}
+                  <th className="r">{tt("Abzüge")}</th><th className="r">{tt("Auszahlung €")}</th><th />
                 </tr></thead>
                 <tbody>
-                  {res.rows.filter((A) => sucheTrifft(suche, A.name)).map((A) => (
+                  {resA.rows.filter((A) => sucheTrifft(suche, A.name)).map((A) => (
                     <FragmentRow key={A.name} A={A} offen={!!open[A.name]} kats={katsJeMa.get(A.name)}
                       onToggle={() => setOpen({ ...open, [A.name]: !open[A.name] })} />
                   ))}
@@ -320,7 +351,10 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
                     <td className="r"><b>{fmtH(res.summe.netMin)}</b></td>
                     <td className="r"><b>{eur(res.summe.grund)}</b></td>
                     <td className="r"><b>{res.summe.zuschlagSum ? eur(res.summe.zuschlagSum) : "–"}</b></td>
-                    <td className="r"><b>{eur(res.summe.brutto)}</b></td><td />
+                    <td className="r"><b>{eur(res.summe.brutto)}</b></td>
+                    <td className="r"><b>{resA.summe.abzuege ? minus(eur(-resA.summe.abzuege)) : "–"}</b></td>
+                    <td className={"r" + (resA.summe.auszahlung < 0 ? " red" : "")}>
+                      <b>{minus(eur(resA.summe.auszahlung))}</b></td><td />
                   </tr>
                 </tbody>
               </table>
@@ -352,6 +386,13 @@ function FragmentRow({ A, offen, onToggle, kats }) {
         <td className="r tnum">{eur(A.grund)}</td>
         <td className="r tnum">{A.zuschlagSum ? eur(A.zuschlagSum) : "–"}</td>
         <td className="r tnum b">{eur(A.brutto)}</td>
+        {/* n°113 : ce qui a été coupé sur CE mois, et ce qu'il reste à virer.
+            Un versement négatif veut dire qu'on a retenu plus que le mois ne
+            produit — il se montre en rouge au lieu d'être arrondi à zéro. */}
+        <td className="r tnum">{A.abzuege ? minus(eur(-A.abzuege)) : "–"}</td>
+        <td className={"r tnum b" + (A.auszahlung < 0 ? " red" : "")}
+          title={A.auszahlung < 0 ? tt("Die Abzüge übersteigen den Lohn dieses Monats") : ""}>
+          {minus(eur(A.auszahlung))}</td>
         <td className="r">{offen ? "▴" : "▾"}</td>
       </tr>
       {offen && A.rows.map((r, i) => (
@@ -364,7 +405,10 @@ function FragmentRow({ A, offen, onToggle, kats }) {
           <td className="r fns">{r.uhrzeit || "—"} · {fmtH(r.L.netMin)}</td>
           <td className="r fns">{r.L.rate ? eur(r.L.grund) : tt("kein Satz")}</td>
           <td className="r fns">{(r.L.zuschlaege.list || []).map((z) => `${z.name.split(" ")[0]} ${eur(z.eur)}`).join(" · ") || "–"}</td>
-          <td className="r fns">{eur(r.L.brutto)}</td><td />
+          {/* n°113 : une retenue porte un MOIS de paie, pas une vacation. Elle
+              reste donc à la ligne du Mitarbeiter et ne s'éclate pas ici — deux
+              cases vides valent mieux qu'un montant réparti au hasard. */}
+          <td className="r fns">{eur(r.L.brutto)}</td><td /><td /><td />
         </tr>
       ))}
     </>
@@ -521,14 +565,14 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
                       <td className="r tnum">{eur(g.grund)}</td>
                       <td className="r tnum">{g.zuschlagSum ? eur(g.zuschlagSum) : "–"}</td>
                       <td className="r tnum b">{eur(g.brutto)}</td>
-                      <td className="r tnum">{g.abzuege ? "−" + eur(g.abzuege) : "–"}</td>
+                      <td className="r tnum">{g.abzuege ? minus(eur(-g.abzuege)) : "–"}</td>
                       {/* Un versement NÉGATIF est arithmétiquement juste et
                           pratiquement impossible : on a retenu plus que le
                           mois ne produit. Il ne se présente donc pas comme un
                           nombre ordinaire — le reste à devoir se voit. */}
                       <td className={"r tnum b" + (g.auszahlung < 0 ? " red" : "")}
                         title={g.auszahlung < 0 ? tt("Die Abzüge übersteigen den Lohn dieses Monats") : ""}>
-                        {eur(g.auszahlung)}</td>
+                        {minus(eur(g.auszahlung))}</td>
                       {periode === "woche" && (
                         <td className={"r tnum " + (g.netMin >= zielMin ? "st-gruen" : "muted")}>
                           {g.netMin >= zielMin ? "+" : ""}{fmtH(Math.abs(g.netMin - zielMin))}
@@ -543,9 +587,9 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
                     <td className="r"><b>{eur(verlauf.summe.grund)}</b></td>
                     <td className="r"><b>{verlauf.summe.zuschlagSum ? eur(verlauf.summe.zuschlagSum) : "–"}</b></td>
                     <td className="r"><b>{eur(verlauf.summe.brutto)}</b></td>
-                    <td className="r"><b>{verlauf.summe.abzuege ? "−" + eur(verlauf.summe.abzuege) : "–"}</b></td>
+                    <td className="r"><b>{verlauf.summe.abzuege ? minus(eur(-verlauf.summe.abzuege)) : "–"}</b></td>
                     <td className={"r" + (verlauf.summe.auszahlung < 0 ? " red" : "")}>
-                      <b>{eur(verlauf.summe.auszahlung)}</b></td>
+                      <b>{minus(eur(verlauf.summe.auszahlung))}</b></td>
                     {periode === "woche" && <td />}
                   </tr>
                 </tbody>

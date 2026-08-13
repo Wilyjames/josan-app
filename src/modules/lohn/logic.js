@@ -290,6 +290,97 @@ export function zuschlagNamen(sd) {
 }
 
 // ============================================================
+//  6 bis) LES RETENUES DU MOIS — par Mitarbeiter.
+//
+//  DÉFAUT n°113 (13.08). Wilfrid, le 11.08 : « on doit voir le montant SANS
+//  Abzüge, après le montant AVEC Abzüge », et « ça doit être dans Lohn ».
+//  Le n°72 l'a posé — mais dans le SEUL Mitarbeiter-Verlauf, un employé à la
+//  fois. Le tableau qu'on lit vraiment, le Lohn-Monat, s'arrêtait au Brutto :
+//  à l'écran, au PDF, à l'Excel, au CSV et au DATEV.
+//
+//  Mesuré en production : FINALTEST-MA-01, août 2026, deux Vorschüsse
+//  « ✂ ABGEZOGEN · 2026-08 » (150 € + 300 €) et une retenue carburant
+//  « ✓ ABGEZOGEN » (0,12 €). Le Lohn-Monat affichait « 333,28 € Brutto » et
+//  pas un mot des 450,12 € coupés. On ne pouvait donc pas savoir ce qu'il
+//  fallait virer — le seul chiffre qui compte le jour de la paie.
+//
+//  Même famille que le n°96 : une règle juste, corrigée à UN endroit
+//  seulement. La leçon est appliquée ici — les retenues n'entrent pas cinq
+//  fois, elles entrent UNE fois dans `res`, et les cinq sorties le lisent.
+// ============================================================
+
+/** Les retenues effectivement COUPÉES sur un mois de paie, par Mitarbeiter.
+ *
+ *  Deux sources, celles-là mêmes qu'affiche l'onglet Abzüge — jamais un
+ *  second calcul : les Vorschüsse (`sonstige_antraege`, typ `vorschuss`) et
+ *  les différences de carburant confirmées.
+ *
+ *  On ne compte QUE ce qui porte le mois demandé : une avance coupée en
+ *  septembre n'a rien à faire dans la paie d'août, même si elle appartient à
+ *  la même personne.
+ *
+ *  @returns {Map<string, number>} nom → total retenu, en euros.
+ */
+export function abzuegeJeMitarbeiter({ antraege = [], kraftstoff = [], monat } = {}) {
+  const m = String(monat || "").slice(0, 7);
+  const out = new Map();
+  if (!m) return out;
+  const zu = (name, betrag) => {
+    const n = String(name || "").trim();
+    const b = +betrag || 0;
+    if (!n || !b) return;
+    out.set(n, rund2((out.get(n) || 0) + b));
+  };
+  for (const a of antraege || []) {
+    if (!a || a.typ !== "vorschuss") continue;
+    // Une avance peut être coupée en PLUSIEURS fois (`abzuege`). Quand cette
+    // liste manque, un statut `abgezogen` vaut une coupe unique — c'est la
+    // lecture que fait déjà le Verlauf, on ne s'en écarte pas.
+    const liste = Array.isArray(a.abzuege) && a.abzuege.length
+      ? a.abzuege
+      : (a.status === "abgezogen"
+        ? [{ monat: a.abzugMonat, betrag: a.abzugBetrag != null ? a.abzugBetrag : a.betrag }]
+        : []);
+    for (const z of liste) {
+      if (String((z && z.monat) || "").slice(0, 7) !== m) continue;
+      zu(a.name, z.betrag);
+    }
+  }
+  for (const l of kraftstoff || []) {
+    if (!l || l.status !== "bestaetigt") continue;
+    if (String(l.monat || "").slice(0, 7) !== m) continue;
+    zu(l.maName, l.betrag);
+  }
+  return out;
+}
+
+/** Fait entrer les retenues dans le résultat du mois — UNE fois, pour tous.
+ *
+ *  Chaque ligne gagne `abzuege` et `auszahlung`, et la somme aussi. Tout ce
+ *  qui lit `res` (écran, PDF, Excel, CSV, DATEV) les voit du même coup : la
+ *  prochaine sortie qu'on ajoutera les aura sans qu'on y pense.
+ *
+ *  `auszahlung` peut être NÉGATIF : on a retenu plus que le mois ne produit.
+ *  C'est arithmétiquement juste et cela doit se voir — l'écran le montre en
+ *  rouge plutôt que de le cacher derrière un zéro rassurant.
+ */
+export function mitAbzuegen(res, jeMa) {
+  if (!res || !res.rows) return res;
+  const map = jeMa instanceof Map ? jeMa : new Map();
+  const brutto = (x) => (x && x.bruttoGerundet != null ? x.bruttoGerundet : (x && x.brutto) || 0);
+  const rows = res.rows.map((A) => {
+    const abz = rund2(map.get(A.name) || 0);
+    return { ...A, abzuege: abz, auszahlung: rund2(brutto(A) - abz) };
+  });
+  const summeAbz = rund2(rows.reduce((s, A) => s + A.abzuege, 0));
+  return {
+    ...res, rows,
+    summe: { ...res.summe, abzuege: summeAbz,
+      auszahlung: rund2(brutto(res.summe) - summeAbz) },
+  };
+}
+
+// ============================================================
 //  7) Exports — builders PURS (le composant écrit le fichier).
 //     Gabarit CSV « alle Mitarbeiter », DATEV (une ligne par Lohnart),
 //     Verlauf Tag/Woche/Monat. Format aux normes Steuerberater (§11).
@@ -305,13 +396,22 @@ export function csvMonat(res, sd) {
     const ma = sd && Array.isArray(sd.mitarbeiter) ? maByName(sd, name) : null;
     return (ma && ma.steuerklasse) || "";
   };
-  let out = "Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;Brutto\n";
+  // n°113 : les deux mêmes montants que l'écran et que le CSV du Verlauf.
+  // Le commentaire de `csvVerlauf` le disait déjà — « un export qui s'arrête
+  // au Brutto oblige le Steuerberater à demander le reste par téléphone » —
+  // pendant que CE csv, celui de tout le mois, s'y arrêtait.
+  const abz = (x) => rund2((x && x.abzuege) || 0).toFixed(2);
+  const aus = (x) => rund2(x && x.auszahlung != null ? x.auszahlung
+    : ((x && x.bruttoGerundet != null ? x.bruttoGerundet : (x && x.brutto) || 0))).toFixed(2);
+  let out = "Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;Brutto;Abzuege;Auszahlung\n";
   for (const A of res.rows) {
     out += [esc(A.name), stkl(A.name), A.count, h2(A.netMin), rund2(A.grund).toFixed(2),
-      rund2(A.zuschlagSum).toFixed(2), rund2(A.brutto).toFixed(2)].join(";") + "\n";
+      rund2(A.zuschlagSum).toFixed(2), rund2(A.brutto).toFixed(2),
+      abz(A), aus(A)].join(";") + "\n";
   }
   out += [esc("Summe"), "", res.summe.count, h2(res.summe.netMin), rund2(res.summe.grund).toFixed(2),
-    rund2(res.summe.zuschlagSum).toFixed(2), rund2(res.summe.brutto).toFixed(2)].join(";") + "\n";
+    rund2(res.summe.zuschlagSum).toFixed(2), rund2(res.summe.brutto).toFixed(2),
+    abz(res.summe), aus(res.summe)].join(";") + "\n";
   return out;
 }
 
@@ -331,6 +431,16 @@ export function datevZeilen(res, sd) {
     for (const z of Object.values(A.zuschlaege)) {
       zeilen.push({ personalnr: pnr, name: A.name, steuerklasse: stkl, monat: res.monat, lohnart: laFor(z.name),
         bezeichnung: z.name, stunden: rund2(z.h), betrag: rund2(z.eur) });
+    }
+    // n°113 — la retenue part chez le Steuerberater avec le reste, sous une
+    // Lohnart à elle (2000, stable) et en NÉGATIF : c'est un montant qu'on
+    // retire, et un export qui ne le dit pas fait virer le brut entier.
+    // Aucune ligne quand il n'y a rien à retenir — on n'ajoute pas des zéros
+    // dans un fichier que quelqu'un doit relire.
+    if (A.abzuege) {
+      zeilen.push({ personalnr: pnr, name: A.name, steuerklasse: stkl, monat: res.monat,
+        lohnart: 2000, bezeichnung: "Abzuege (Vorschuss/Kraftstoff)",
+        stunden: 0, betrag: rund2(-A.abzuege) });
     }
   }
   return zeilen;

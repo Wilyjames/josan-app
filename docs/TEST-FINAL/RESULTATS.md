@@ -9750,3 +9750,86 @@ Offene Differenz, wird mit der nächsten Freigabe verrechnet »**, et l'historiq
 *« 0,12 € wurden mit deinem Lohn verrechnet (2026-08) — bestätigt von
 Lohnbuchhaltung »*. **La personne voit ce qu'on lui retient, et par qui c'est
 décidé.**
+
+---
+
+## 13.08 · DÉFAUT n°113 — LE MOIS DE PAIE S'ARRÊTAIT AU BRUTTO
+
+**Trouvé par Wilfrid**, pas par un scénario : « dans le Lohn je ne vois pas de
+Abzüge et de montant avant et après les Abzüge comme je l'ai demandé ». Sa
+demande du 11.08 était écrite mot pour mot dans le code, en commentaire :
+
+> « on doit voir le montant SANS Abzüge, après le montant AVEC Abzüge » — et
+> « ça doit être dans Lohn »
+
+Le n°72 y avait répondu. **Dans le seul `Mitarbeiter-Verlauf`** — celui qui
+montre UN employé à la fois. Le tableau qu'on lit le jour de la paie, le
+`Lohn-Monat`, s'arrêtait à la colonne Brutto.
+
+### Mesuré à l'écran, des deux côtés, avant correction
+
+| Onglet Abzüge — FINALTEST-MA-01 | | |
+|---|---|---|
+| Vorschuss | 150,00 € | ✂ ABGEZOGEN · 2026-08 |
+| Vorschuss | 300,00 € | ✂ ABGEZOGEN · 2026-08 |
+| Kraftstoff | 0,12 € | ✓ ABGEZOGEN |
+
+| Onglet Lohn-Monat — même personne, même mois |
+|---|
+| `333,28 € Brutto` — **et rien d'autre** |
+
+**450,12 € coupés sur août, et le tableau d'août n'en disait pas un mot.** Le
+montant réellement dû — ici NÉGATIF, un reste à devoir — n'était calculé nulle
+part. On ne pouvait pas savoir quoi virer.
+
+### Cinq sorties, pas une
+
+Le défaut ne tenait pas à une colonne oubliée mais à un **chemin** : l'écran,
+le PDF, l'Excel, le CSV et le DATEV lisaient tous un `res` qui ignorait les
+retenues. Le CSV du Verlauf portait pourtant ce commentaire, écrit le 11.08 :
+
+> « un export qui s'arrête au Brutto oblige le Steuerberater à demander le
+> reste par téléphone »
+
+…pendant que `csvMonat`, celui de **tout le mois**, s'y arrêtait.
+
+**Même famille que le n°96** (« le n°50 n'avait été corrigé qu'à un endroit »).
+D'où la forme de la correction : `abzuegeJeMitarbeiter` lit les deux sources —
+celles de l'onglet Abzüge, jamais un second calcul — et `mitAbzuegen` les fait
+entrer **une seule fois** dans `res`. Les cinq sorties le lisent ; la sixième
+qu'on ajoutera l'aura sans qu'on y pense.
+
+### Deux défauts DANS la correction, trouvés en la vérifiant
+
+1. **La classe `red` ne colorait rien sur une cellule de tableau.** Elle
+   n'existe que pour `.wchip`, `.kf-zahl b` et `.btn-mini`. Un versement de
+   −116,84 € — un salarié qui doit de l'argent à la maison — s'affichait dans
+   le même bleu marine que les montants ordinaires. **Le n°72 l'avait déjà
+   posée ainsi dans le Verlauf : jamais rouge depuis.** Une règle `td.red`
+   répare les deux écrans.
+2. **Deux signes moins différents** côte à côte (`−450,12` en U+2212,
+   `-116,84` en ASCII). Uniformisés — puis j'ai cassé le signe de la colonne
+   Abzüge en le faisant (`minus()` sur un nombre positif ne trouve rien à
+   remplacer), mesuré à l'écran, et corrigé.
+
+### Vérifié en production après déploiement
+
+```
+EINSÄTZE  NETTO H  GRUNDLOHN  ZUSCHLÄGE  BRUTTO €   ABZÜGE      AUSZAHLUNG €
+   2      15:00    270,00 €    63,28 €   333,28 €  −450,12 €    −116,84 €   ← rouge
+   1       7:30      0,00 €        –       0,00 €      –           0,00 €
+   2      15:00      0,00 €        –       0,00 €      –           0,00 €
+   5      37:30    270,00 €    63,28 €   333,28 €  −450,12 €    −116,84 €   ← Summe
+```
+
+Couleur mesurée : `rgb(162, 51, 47)` = `C.red`. **PASS à l'écran.**
+
+### Un choix à valider
+
+La ligne DATEV de la retenue part sous la **Lohnart 2000**, en négatif,
+libellée `Abzuege (Vorschuss/Kraftstoff)`. Aucune ligne quand il n'y a rien à
+retenir. **À confirmer avec le Steuerberater** — c'est une convention que j'ai
+choisie, pas une règle qu'on m'a donnée.
+
+**Bancs :** `src/modules/lohn/__tests__/n113-abzuege-lohn-monat.test.js` — 15
+cas, dont les cinq sorties et le mois voisin qui ne doit pas déborder.

@@ -2258,6 +2258,13 @@ button.kf-item-z-klick:hover .kf-spring{opacity:.9}
 .kf-zahl b{font-size:var(--fs-xl);font-weight:800;color:${C.ink};line-height:1.15;
   font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .kf-zahl b.green{color:${C.green}}.kf-zahl b.red{color:${C.red}}.kf-zahl b.amber{color:${C.amber}}
+/* n°113 — « red » ne colorait que les chips et les KPI. Sur une CELLULE de
+   tableau, la classe ne faisait rien : le Lohn affichait « −116,84 € » de
+   versement, c'est-à-dire un salarié qui doit de l'argent à la maison, dans
+   le même bleu marine que les montants ordinaires. Le n°72 l'avait déjà posée
+   ainsi dans le Verlauf — jamais rouge depuis. Une seule règle répare les
+   deux écrans, et toutes les cellules qui la porteront plus tard. */
+td.red,td.red b{color:${C.red}}
 .kf-zahl>span{font-size:var(--fs-xs);font-weight:700;color:${C.slate};
   letter-spacing:.2px;line-height:1.35}
 .kf-lt-betraege{display:flex;gap:10px;flex-wrap:wrap}
