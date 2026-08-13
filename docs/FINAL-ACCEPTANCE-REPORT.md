@@ -22,6 +22,8 @@ Ce rapport se remplit **au fur et à mesure**. Il n'est complet qu'au TEST 60.
 | 7 | Ausfallschicht unbezahlt | **PASS** | `7:30 h · 112,50 €` → **`0:00 h · 0,00 €`** · badge `AUSFALL · UNBEZAHLT` · Verlauf chaîné : `geplant → bezahlt → unbezahlt`, acteur et référence à chaque pas · matériel et carburant exclus a fortiori (`zaehlt:false`) | Aucune |
 | 8 | Changement de statut en cascade | **PASS** | `geplant 7:30/179,30 · 0/1` → `bestätigt 1/1 · 7:30 h` → `Ausfall bezahlt 112,50 €` → `storniert 0:00 h · 0,00 € · 0/1` — **le compteur de confirmations retombe**, aucune valeur ancienne ne survit | Aucune |
 | 9 | Planification longue durée | **PASS** après correction | Aucune limite de trimestre (« Quartal » n'est qu'un mode d'affichage) · chargement **par semaine** (`plan:week:<tag>`, index séparé) · créées : +6 mois, +2 ans, +10 ans, **+50 ans** (`10.08-16.08.76`) · +100 ans refusé **avec le vrai motif** | **n°131** : le tag porte l'année sur 2 chiffres → 2126 = 2026 ; l'app répondait « Woche existiert schon », ce qui était faux |
+| 10 | Confirmation d'une Schicht | **PASS** | Avant : `0/1 bestätigt · 0:00 h` — le Lohn ne compte que le confirmé (`nurBestaetigt: true`) · après : **`1/1 · 7:30 h`** · Tank verrouillé **deux fois** (sélection + envoi) avec message et chemin | Aucune |
+| 11 | Confirmation après la Schicht | **PASS** | MA refusé : « Die Schicht ist vorbei — nachträglich bestätigt nur die Einsatzleitung » · board EL : `WER HAT NICHT BESTÄTIGT (1)` + `⌛ SCHICHT LIEGT IN DER VERGANGENHEIT — NUR DER EINSATZLEITER KANN NOCH NACHTRAGEN` + `💬 Rückmeldung erfassen`, motif obligatoire | Aucune |
 
 ---
 
@@ -589,3 +591,69 @@ distinguent maintenant les trois issues.*
 
 7 mesures neuves (`n131-woche-jahr-zwei-ziffern.test.js`), dont la collision
 elle-même, prouvée sur `weekTagFor`.
+
+---
+
+## TEST 10 — Confirmation d'une Schicht · **PASS**
+
+`T10-BAU-CONFIRM`, dimanche, `08:00-16:00`.
+
+| | avant confirmation | après |
+|---|---|---|
+| Compteur | `0/1 bestätigt · **0:00 h**` | **`1/1 bestätigt · 7:30 h`** |
+
+C'est ce compteur qui alimente la paie : `nurBestaetigt: true` est le défaut
+des Konditionen, et l'écran du Lohn l'écrit — « Es zählen nur bestätigte
+Stunden (grün) ». Sans confirmation, **zéro heure comptée**.
+
+**Tank-Anfrage** : verrouillée **deux fois** dans `KraftstoffAnfrage.jsx` — à
+la sélection de la Schicht (`waehleSchicht`, l.162) *et* à l'envoi (`senden`,
+l.192), avec le message « Diese Schicht ist noch NICHT bestätigt — erst
+bestätigen, dann Kraftstoff anfragen » et un chemin vers la confirmation.
+*Vérifié au code : ce profil MA n'a pas l'onglet Kraftstoff.* Couvre aussi le
+TEST 36.
+
+## TEST 11 — Confirmation après la Schicht · **PASS**
+
+**Côté Mitarbeiter — refusé**, avec son motif (mesuré au TEST 4) :
+
+```
+Die Schicht ist vorbei — nachträglich bestätigt nur die Einsatzleitung.
+```
+
+**Côté Einsatzleitung — possible**, sur `T11-BAU-NACHTRAG` (mercredi 05.08,
+semaine passée, non confirmée) :
+
+```
+WER HAT NICHT BESTÄTIGT (1)
+T4-MA-STORNO · 1 offen · 📤 Plan noch nicht gesendet · Stufe 1
+⌛ SCHICHT LIEGT IN DER VERGANGENHEIT — NUR DER EINSATZLEITER KANN NOCH NACHTRAGEN
+[WhatsApp] [💬 Rückmeldung erfassen]
+```
+
+L'app **détecte** la Schicht passée, **énonce la règle** sur la ligne même, et
+**offre le chemin**. Le motif est obligatoire (`fehltGrund` bloque le bouton),
+et le commentaire du code dit pourquoi :
+
+> « §3.4 : sur une Schicht passée le motif vaut pour un accord comme pour un
+> refus — il dit pourquoi c'est inscrit après coup. »
+
+Le mécanisme va plus loin que le test ne demande : ce n'est pas une
+confirmation directe mais une **file de validation** — `rueckmeldungErfassen`
+(« wartet auf Validierung durch die Einsatzleitung ») puis `validiere`. Deux
+mains, deux traces.
+
+### Une erreur de méthode, la deuxième du même genre
+
+Le board affichait d'abord `(0)`. J'ai failli l'inscrire comme défaut — pour
+la **deuxième fois** après le TEST 4. La donnée disait autre chose : ma
+Baustelle existait mais **sans jour ni personnel**.
+
+Le formulaire de Baustelle n'affiche la section horaires/équipe **qu'une fois
+un jour sélectionné**. Tant qu'aucun jour n'est actif, saisir un horaire ou un
+Mitarbeiter ne va nulle part — silencieusement. Ce n'est pas un défaut de
+l'app (le jour est bien l'objet auquel se rattachent heures et équipe), mais
+c'est un piège pour qui automatise, et je m'y suis pris deux fois.
+
+**Règle retenue pour la suite : sélectionner le jour AVANT de saisir quoi que
+ce soit.**
