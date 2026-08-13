@@ -10634,3 +10634,72 @@ famille 08 réaligné. **6163/6163**, lint 0.
 **Terrain rendu** : août rouvert par l'écran avec son motif, puis
 `state:monatsabschluss` et `state:durchfuehrung` restaurés à l'instantané —
 0 mois clos, 3 constats, aucune trace `S-110`.
+
+---
+
+# 13.08 · S-148 — UN CHARGEMENT D'ÉCRAN ÉCHOUE · **PASS**, sans défaut
+
+**Exigence** : *« tous — l'app ne blanchit pas. »*
+
+Le filet existe depuis le 08.08 (`components/FaulerBildschirm.jsx`), né d'un
+incident réel de production : sans barrière, `React.lazy` fait remonter
+l'échec jusqu'à la racine et React démonte l'application entière — écran
+blanc, aucun message, aucune issue.
+
+## Comment j'ai fait échouer un écran pour de bon
+
+Je ne peux pas couper le téléchargement d'un chunk depuis cette console, et
+appeler la barrière à la main ne prouverait rien de l'app réelle. J'ai donc
+provoqué **une vraie erreur de rendu**, qui passe par le même filet : la
+donnée que lit l'écran Unterkunft, corrompue au magasin.
+
+Premier essai : `{"unterkuenfte": "kaputt"}` — **l'écran a tenu**, il affiche
+`0/0 · 0 frei`. Le module est défensif (`Array.isArray` partout) et dégrade au
+lieu de jeter. Bonne nouvelle, mais la barrière n'était pas atteinte.
+
+Deuxième essai : `{"unterkuenfte": [null, null]}`. Là, ça casse pour de vrai.
+
+## Mesuré à l'écran
+
+```
+☰ | Unterkunft | 34 | 🔎 | 🌙 | Deutsch … | 🔑
+Dieser Bereich konnte nicht geladen werden.
+Cannot read properties of null (reading 'vertragsEnde')
+[ Neu laden ]
+```
+
+| SOLL | Mesuré |
+|---|---|
+| ① aucun écran blanc | un message lisible, la page est debout |
+| ② message en langue humaine | *« Dieser Bereich konnte nicht geladen werden. »* |
+| ③ un bouton offre la sortie | `Neu laden` |
+| ④ le reste de l'app reste debout | l'en-tête entier survit ; **le Wochenplan s'ouvre normalement** (`KW 32 · KW 33`) |
+| ⑤ pas de boucle de rechargement | aucun rechargement — l'erreur n'étant pas un chunk périmé, `versucheNeuLaden` refuse à juste titre |
+| ⑥ revenir sur l'écran fautif n'emporte pas le reste | la barrière réaffiche son message ; l'app continue |
+
+**La panne est contenue à l'écran qui l'a produite.** C'est exactement ce que
+le scénario demande, et la barrière est par écran, pas globale.
+
+## Ce que cette mesure NE prouve PAS — dit d'avance, et tenu
+
+Le cas ① du filet — **le chunk vraiment absent après un déploiement**, celui
+qui recharge une fois toute seule — demande de couper le réseau sur un fichier
+précis, ce que je n'ai pas ici. Il reste couvert par son banc et par
+l'incident du 08.08 qui l'a fait naître. **Réserve nommée, pas un PASS
+silencieux.**
+
+## Une observation, pas un défaut
+
+La ligne technique (`Cannot read properties of null …`) s'affiche telle quelle
+sous le message humain. C'est le choix assumé du cas ③ : le titre parle à
+l'utilisateur, la seconde ligne donne à quelqu'un de quoi diagnostiquer. Je
+ne le compte pas comme un défaut — mais si un jour l'app s'ouvre à des
+utilisateurs externes, c'est la ligne à masquer.
+
+Et pendant la corruption, l'alerte de contrat affichait l'`id` de la maison au
+lieu de son nom (`60bc9282-… — kündbar bis 2026-08-16`) : un repli qui ne
+survient **que** sur des données corrompues, puisque la liste des maisons
+était vide. Rien à corriger ; noté parce que je l'ai vu.
+
+**Terrain rendu** : `state:unterkunft` restauré à l'instantané — les quatre
+maisons sont là, l'écran affiche `0/22 · 3 geplant · 19 frei`.
