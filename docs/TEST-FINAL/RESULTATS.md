@@ -9833,3 +9833,74 @@ choisie, pas une règle qu'on m'a donnée.
 
 **Bancs :** `src/modules/lohn/__tests__/n113-abzuege-lohn-monat.test.js` — 15
 cas, dont les cinq sorties et le mois voisin qui ne doit pas déborder.
+
+---
+
+## 13.08 · S-097 joué à l'écran — DÉFAUT n°114 : LE CADRE N'AUGMENTAIT JAMAIS
+
+Reprise de la série **S-091 → S-150**, celle que ce journal reconnaît n'avoir
+jamais ouverte dans l'app. `FINALTEST-PROJEKT-001` portait déjà l'état laissé
+par S-092 → S-097 : le Nachtrag est `genehmigt`. C'est justement ce que
+S-097 demande de vérifier. Le Wortlaut (Grand scénario n°11) dit :
+
+> Après `genehmigt` : **cadre contractuel augmenté** · Statistik reçoit la
+> nouvelle recette · LN/Facturation peut la traiter
+
+### Mesuré avant correction
+
+| | |
+|---|---|
+| BUDGET (€, VOM KUNDEN) | 600,00 € |
+| Ist (70 h corrigées) | 1 750,00 € |
+| NACHTRÄGE | N-001 **950 €** · N-002 **500 €** — les deux `GENEHMIGT` |
+| Écran | `292 % · Rest: −1150,00 €` · `BUDGET ÜBERSCHRITTEN: 1150,00 €` |
+
+**Le client avait signé 1 450 € de plus, et l'app annonçait un dépassement de
+1 150 € sur le cadre du premier jour.** Le vrai cadre vaut 2 050 € : 85 %
+consommés, 300 € de reste. Un chef de projet qui lit « dépassé de 1 150 € »
+arrête un chantier qui se porte bien — ou réclame un avenant déjà signé.
+
+Et l'app l'écrivait elle-même, deux centimètres plus bas :
+
+> « Genehmigte Nachträge zählen zum Erlös des Projekts »
+
+Elle le disait. Elle ne le faisait pas. `nachtragErloesCt` existait et servait
+déjà au forecast ; **personne ne l'appelait dans `budgetStand`**.
+
+### Le deuxième défaut — celui qui a fait échouer ma première correction
+
+Bancs verts, **production inchangée** : toujours 292 %. La cause tient en une
+ligne : un Nachtrag **enregistré** porte `betrag`, en euros. `betragCt`
+n'existe que sur les candidats détectés et sur les copies converties à la volée
+par l'écran (`{...n, betragCt: betrag * 100}` — deux fois dans
+`ProjekteBereich`). Toute fonction lisant `betragCt` sur des Nachträge venant
+du stockage lisait donc **zéro, silencieusement**.
+
+Mes fixtures portaient `betragCt`. La réalité non. **Un banc vert n'est pas un
+PASS** — la règle de ce test final, vérifiée sur mon propre travail.
+
+Une troisième conversion à l'appel aurait marché ; la quatrième aurait été
+oubliée. `betragCtVon()` lit les deux formes, une fois pour toutes, et les
+quatre lecteurs de `betragCt` de `nachtrag.js` passent par elle.
+
+### Vérifié en production après déploiement
+
+```
+85 % · Rest: 300,00 €
+Rahmen: 2050,00 € (600,00 € + 1450,00 € genehmigte Nachträge)
+MARGE GESICHERT: -300,00 €
+```
+
+`BUDGET ÜBERSCHRITTEN` a **disparu** — vérifié à l'écran, liste ET vue ouverte.
+La marge reste à −300 € : 1 450 € acquis contre 1 750 € de coûts. C'est un
+autre fait, et il ne fallait pas l'effacer en corrigeant le cadre.
+
+**Le candidat Nachtrag change de nature au lieu de se taire** : `bd:100`
+(« dépassé, réclame un avenant ») devient `bd:80` (« 85 % du cadre »). Le
+projet n'est plus en faute, mais il approche de son plafond élargi — et le
+message nomme le nouveau cadre, décomposé.
+
+**PASS à l'écran pour S-097.**
+
+**Bancs :** `src/modules/projekte/__tests__/n114-nachtrag-rahmen.test.js` —
+15 cas, dont la forme réelle des données et les deux formes côte à côte.

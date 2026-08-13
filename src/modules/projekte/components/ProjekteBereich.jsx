@@ -48,11 +48,21 @@ function BudgetBalken({ stand }) {
   if (!stand.gesamt) return <span className="fns">{tt("Kein Budget gesetzt")}</span>;
   const pct = Math.round((stand.quote || 0) * 100);
   const breite = Math.min(100, Math.max(0, pct)); // la barre, elle, reste dans son cadre
+  // n°114 — quand des avenants ont élargi le cadre, le pourcentage change de
+  // dénominateur. On dit alors D'OÙ il vient : un chiffre qui bouge sans
+  // raison visible se fait soupçonner, et à juste titre.
+  const herkunft = stand.nachtrag
+    ? ` (${euro(stand.basis)} + ${euro(stand.nachtrag)} ${tt("genehmigte Nachträge")})` : "";
   return (
-    <div className="pj-balken" title={`${euro(stand.verbraucht)} / ${euro(stand.gesamt)}`}>
-      <div className={"pj-fuell " + stand.stufe} style={{ width: breite + "%" }} />
-      <span className="pj-balken-t">{pct} % · {tt("Rest")}: {euro(stand.rest)}</span>
-    </div>
+    <>
+      <div className="pj-balken" title={`${euro(stand.verbraucht)} / ${euro(stand.gesamt)}${herkunft}`}>
+        <div className={"pj-fuell " + stand.stufe} style={{ width: breite + "%" }} />
+        <span className="pj-balken-t">{pct} % · {tt("Rest")}: {euro(stand.rest)}</span>
+      </div>
+      {!!stand.nachtrag && (
+        <div className="fns">{tt("Rahmen")}: {euro(stand.gesamt)}{herkunft}</div>
+      )}
+    </>
   );
 }
 
@@ -109,12 +119,16 @@ export default function ProjekteBereich({ data, drole, toast }) {
   // (budget, candidats, en-têtes) suit la valeur CORRIGÉE.
   const ist = useMemo(() => planIst ? mitIstKorrektur(planIst, projekt, katalog) : null,
     [planIst, projekt, katalog]);
-  const stand = useMemo(() => projekt ? budgetStand(projekt, ist) : null, [projekt, ist]);
+  const projektNachtraege = useMemo(() => nachtraege.filter((n) => projekt && n.projektId === projekt.id)
+    .sort((a, b) => String(b.ts).localeCompare(String(a.ts))), [nachtraege, projekt]);
+  // n°114 : le cadre du jour, avenants accordés compris — pas celui du
+  // premier jour. Sans eux, l'écran criait « dépassé » sur un projet que le
+  // client venait justement d'élargir.
+  const stand = useMemo(() => projekt ? budgetStand(projekt, ist, projektNachtraege) : null,
+    [projekt, ist, projektNachtraege]);
   const kandidaten = useMemo(() => projekt
     ? nachtragKandidaten({ projekt, ist, katalogKunde: katalog, vorhandene: nachtraege }) : [],
     [projekt, ist, katalog, nachtraege]);
-  const projektNachtraege = useMemo(() => nachtraege.filter((n) => projekt && n.projektId === projekt.id)
-    .sort((a, b) => String(b.ts).localeCompare(String(a.ts))), [nachtraege, projekt]);
   const vorschlaege = useMemo(() => unbekannteNummern({ weeks, projekte }), [weeks, projekte]);
   // n°108 : le REGISTRE — toutes les Baustellen classées Kunde → Nummern.
   const register = useMemo(() => baustellenRegister({ weeks }), [weeks]);
@@ -260,7 +274,9 @@ export default function ProjekteBereich({ data, drole, toast }) {
             // l'écran. La correction s'applique désormais aux deux endroits.
             const pIstRoh = projektIst({ weeks, projekt: p, katalogKunde: kataloge[p.kunde] || {} });
             const pIst = mitIstKorrektur(pIstRoh, p, kataloge[p.kunde] || {});
-            const pStand = budgetStand(p, pIst);
+            // n°114 : la LISTE lit le même cadre que la vue ouverte — la leçon
+            // du n°109(b) juste au-dessus vaut aussi pour les avenants.
+            const pStand = budgetStand(p, pIst, nachtraege.filter((n) => n.projektId === p.id));
             const offenN = nachtraege.filter((n) => n.projektId === p.id && ["erfasst", "eingereicht"].includes(n.status)).length;
             const genehmigtEur = nachtraege.filter((n) => n.projektId === p.id && ["genehmigt", "abgerechnet"].includes(n.status))
               .reduce((s, n) => s + (n.betrag || 0), 0);

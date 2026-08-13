@@ -15,6 +15,9 @@
 import { weekEinsaetze } from "../../lib/woche.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { clean, euro } from "../../lib/format.js";
+// n°114 : la règle « seul un Nachtrag accordé compte » vit déjà là — on la
+// réutilise plutôt que d'en écrire une seconde qui divergerait un jour.
+import { nachtragErloesCt } from "./nachtrag.js";
 
 export const PROJEKTE_KEY = "state:projekte";
 export const NACHTRAG_KEY = "state:nachtraege";
@@ -223,12 +226,45 @@ export function mitIstKorrektur(ist, projekt, katalogKunde = {}) {
   return { ...ist, stunden, gesamtStunden, verbraucht, korrigiert };
 }
 
-/** L'état du budget — global d'abord, le détail vit dans le Soll. */
-export function budgetStand(projekt, ist) {
-  const gesamt = +((projekt && projekt.budget && projekt.budget.gesamt) || 0);
+/** L'état du budget — global d'abord, le détail vit dans le Soll.
+ *
+ *  ============================================================
+ *  13.08 · DÉFAUT n°114 — LE CADRE N'AUGMENTAIT JAMAIS.
+ *
+ *  Wortlaut, Grand scénario n°11, après `genehmigt` :
+ *
+ *      « cadre contractuel augmenté
+ *        Statistik reçoit la nouvelle recette
+ *        LN/Facturation peut la traiter »
+ *
+ *  Mesuré en production sur FINALTEST-PROJEKT-001 : budget client 600 €,
+ *  consommé 1 750 €, et DEUX Nachträge **genehmigt** pour 1 450 € (N-001
+ *  950 € + N-002 500 €). L'écran affichait :
+ *
+ *      292 % · Rest: −1150,00 €      BUDGET ÜBERSCHRITTEN: 1150,00 €
+ *
+ *  Le client a signé 1 450 € de plus, et l'app annonçait toujours un
+ *  dépassement de 1 150 € sur le cadre du premier jour. Un chef de projet
+ *  qui lit ça arrête un chantier qui, en vérité, a 300 € de marge.
+ *
+ *  La donnée était là — `nachtragErloesCt` existe et sert déjà au forecast.
+ *  Personne ne l'appelait ICI. Troisième forme de défaut de ce projet : la
+ *  règle est écrite, la donnée est présente, rien ne les met en présence.
+ *
+ *  `basis` et `nachtrag` restent lisibles séparément : un cadre qui grandit
+ *  sans dire de combien ni pourquoi ne serait qu'un autre chiffre opaque.
+ *  ============================================================
+ */
+export function budgetStand(projekt, ist, nachtraege = []) {
+  const basis = +((projekt && projekt.budget && projekt.budget.gesamt) || 0);
+  // Seuls les Nachträge ACCORDÉS élargissent le cadre — un avenant en
+  // attente n'est pas une commande. (`nachtragErloesCt` compte `genehmigt`
+  // et `abgerechnet`, et rien d'autre.)
+  const nachtrag = R2((nachtraege || []).reduce((s, n) => s + nachtragErloesCt(n), 0) / 100);
+  const gesamt = R2(basis + nachtrag);
   const verbraucht = (ist && ist.verbraucht) || 0;
   const quote = gesamt > 0 ? verbraucht / gesamt : null;
-  return { gesamt, verbraucht: R2(verbraucht), rest: R2(gesamt - verbraucht), quote,
+  return { gesamt, basis, nachtrag, verbraucht: R2(verbraucht), rest: R2(gesamt - verbraucht), quote,
     stufe: quote == null ? "offen" : quote >= 1 ? "ueber" : quote >= 0.8 ? "warnung" : "ok" };
 }
 
@@ -284,10 +320,15 @@ export function nachtragKandidaten({ projekt, ist, katalogKunde = {}, vorhandene
     mach("af:" + a.id, "ausfall",
       `${a.datum || "?"} · ${a.baustelle} · ${a.name} — Ausfallschicht ${a.bezahlt ? "bezahlt" : "unbezahlt"}`,
       a.stunden, "h", a.betrag, a.datum);
-  // 5 · Le budget approche du mur.
-  const b = budgetStand(projekt, ist);
+  // 5 · Le budget approche du mur — celui d'AUJOURD'HUI, Nachträge accordés
+  //     compris (n°114). Sans cela, un projet dont le client vient de signer
+  //     un avenant continuait de réclamer… un avenant.
+  const b = budgetStand(projekt, ist,
+    (vorhandene || []).filter((n) => n && n.projektId === projekt.id));
   if (b.stufe === "ueber")
-    mach("bd:100", "budget", `Budget überschritten: ${euro(b.verbraucht)} von ${euro(b.gesamt)}`, 0, "", 0);
+    mach("bd:100", "budget",
+      `Budget überschritten: ${euro(b.verbraucht)} von ${euro(b.gesamt)}`
+      + (b.nachtrag ? ` (${euro(b.basis)} + ${euro(b.nachtrag)} Nachträge)` : ""), 0, "", 0);
   else if (b.stufe === "warnung")
     mach("bd:80", "budget", `80 % des Budgets erreicht: ${euro(b.verbraucht)} von ${euro(b.gesamt)}`, 0, "", 0);
 

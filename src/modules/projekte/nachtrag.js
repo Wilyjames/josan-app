@@ -163,11 +163,31 @@ export function nachtragUebergangFehler(von, nach, { istGf = false } = {}) {
  * prévision de se nourrir d'espoirs : tant que le client n'a pas dit oui,
  * le montant est une DEMANDE, pas une recette.
  */
+/** Le montant d'un Nachtrag, en CENTIMES, quelle que soit sa forme.
+ *
+ *  n°114 (b) — un Nachtrag ENREGISTRÉ porte `betrag`, en euros. `betragCt`
+ *  n'existe que sur les candidats détectés et sur les copies converties à la
+ *  volée par l'écran (`{...n, betragCt: betrag*100}`, deux fois dans
+ *  ProjekteBereich). Toute fonction qui lisait `betragCt` sur des Nachträge
+ *  venant du stockage lisait donc **zéro** — silencieusement.
+ *
+ *  C'est ce qui a fait échouer ma première correction du n°114 : le cadre
+ *  restait à 600 € en production alors que les bancs étaient verts, parce que
+ *  mes fixtures portaient `betragCt` et la réalité non. Une troisième
+ *  conversion à l'appel aurait marché ; la quatrième aurait été oubliée.
+ *  On lit les deux formes ICI, une fois pour toutes.
+ */
+export function betragCtVon(nachtrag) {
+  const n = nachtrag || {};
+  if (n.betragCt != null && n.betragCt !== "") return Math.round(+n.betragCt || 0);
+  return Math.round((+n.betrag || 0) * 100);
+}
+
 export function nachtragErloesCt(nachtrag) {
   const n = nachtrag || {};
   // « abgerechnet » est un genehmigt qui a été facturé : il compte aussi.
   return (n.status === "genehmigt" || n.status === "abgerechnet")
-    ? Math.round(+n.betragCt || 0) : 0;
+    ? betragCtVon(n) : 0;
 }
 
 /**
@@ -190,7 +210,7 @@ export function forecast({ budgetCt = 0, istKostenCt = 0, restKostenCt = 0,
   const nachtragGenehmigtCt = (nachtraege || []).reduce((s, n) => s + nachtragErloesCt(n), 0);
   const nachtragOffenCt = (nachtraege || [])
     .filter((n) => n && n.status !== "abgelehnt" && !nachtragErloesCt(n))
-    .reduce((s, n) => s + Math.round(+n.betragCt || 0), 0);
+    .reduce((s, n) => s + betragCtVon(n), 0);   // n°114(b) : euros OU centimes
 
   // ce qui est ACQUIS, et rien d'autre
   const erloesSicherCt = Math.round(+erloesGesichertCt || 0) + nachtragGenehmigtCt;
@@ -200,11 +220,17 @@ export function forecast({ budgetCt = 0, istKostenCt = 0, restKostenCt = 0,
   const margeSicherCt = erloesSicherCt - kostenGesamt;
   const margeMoeglichCt = (erloesSicherCt + erloesMoeglichCt) - kostenGesamt;
 
+  // n°114 — le CADRE d'aujourd'hui : la commande initiale plus tout ce que le
+  // client a accordé depuis. `budgetCt` garde la commande d'origine, sans
+  // quoi on ne saurait plus d'où vient le cadre ; le dépassement, lui, se
+  // juge sur ce qui a vraiment été commandé.
+  const rahmenCt = B + nachtragGenehmigtCt;
+
   return {
-    budgetCt: B, istKostenCt: ist, restKostenCt: rest, kostenGesamtCt: kostenGesamt,
-    budgetRestCt: B ? B - kostenGesamt : null,
-    budgetQuote: B ? R2((kostenGesamt / B) * 100) : null,
-    ueberBudget: B > 0 && kostenGesamt > B,
+    budgetCt: B, rahmenCt, istKostenCt: ist, restKostenCt: rest, kostenGesamtCt: kostenGesamt,
+    budgetRestCt: rahmenCt ? rahmenCt - kostenGesamt : null,
+    budgetQuote: rahmenCt ? R2((kostenGesamt / rahmenCt) * 100) : null,
+    ueberBudget: rahmenCt > 0 && kostenGesamt > rahmenCt,
     erloesSicherCt, erloesMoeglichCt,
     nachtragGenehmigtCt, nachtragOffenCt,
     margeSicherCt, margeMoeglichCt,
@@ -213,7 +239,8 @@ export function forecast({ budgetCt = 0, istKostenCt = 0, restKostenCt = 0,
       + (erloesMoeglichCt
         ? ` — bis ${euro(R2(margeMoeglichCt / 100))}, wenn ${euro(R2(erloesMoeglichCt / 100))} offene Erlöse kommen`
         : "")
-      + (B > 0 && kostenGesamt > B ? ` · Budget um ${euro(R2((kostenGesamt - B) / 100))} überschritten` : ""),
+      + (rahmenCt > 0 && kostenGesamt > rahmenCt
+        ? ` · Budget um ${euro(R2((kostenGesamt - rahmenCt) / 100))} überschritten` : ""),
     hinweis: nachtragOffenCt
       ? `${euro(R2(nachtragOffenCt / 100))} Nachträge sind noch nicht genehmigt — sie zählen erst mit dem Ja des Kunden.`
       : "",
@@ -233,7 +260,7 @@ export function nachtragUebersicht(nachtraege = [], { heute = new Date(), altAbT
     zaehler[n.status] += 1;
     const erloes = nachtragErloesCt(n);
     if (erloes) genehmigtCt += erloes;
-    else if (n.status !== "abgelehnt") offenCt += Math.round(+n.betragCt || 0);
+    else if (n.status !== "abgelehnt") offenCt += betragCtVon(n);
     // Test final 10.08 · S-099 — LE OUI DU CLIENT NE SE FACTURAIT PAS TOUT SEUL.
     //
     // Ne dormaient officiellement que `erfasst` et `pruefung` — des brouillons.
@@ -251,7 +278,7 @@ export function nachtragUebersicht(nachtraege = [], { heute = new Date(), altAbT
       const tage = Math.round((new Date(h + "T12:00:00") - new Date(seit + "T12:00:00")) / 86400000);
       const schwelle = n.status === "genehmigt" ? Math.max(1, Math.round(altAbTagen / 2)) : altAbTagen;
       if (tage >= schwelle)
-        liegenGeblieben.push({ id: n.id, betragCt: Math.round(+n.betragCt || 0), tage,
+        liegenGeblieben.push({ id: n.id, betragCt: betragCtVon(n), tage,
           status: n.status,
           text: n.status === "genehmigt"
             ? `Vom Kunden genehmigt, seit ${tage} Tagen nicht abgerechnet`
