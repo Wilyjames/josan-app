@@ -17,7 +17,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import {
-  nachtragKandidaten, budgetStand, naechsteNachtragNr,
+  nachtragKandidaten, budgetStand, budgetHinweis, naechsteNachtragNr,
 } from "../modules/projekte/logic.js";
 import {
   nachtragUebergangFehler, nachtragErloesCt, forecast, nachtragUebersicht,
@@ -182,11 +182,30 @@ describe("S-100 · rouge, et sans issue par le Nachtrag", () => {
       .toHaveLength(0);
   });
 
-  it("③ …mais l'alerte budget est bien là, à 0 € — c'est un avertissement, pas une créance", () => {
+  // ------------------------------------------------------------
+  //  13.08 · n°116 — CE BANC A CHANGÉ D'AVIS, ET C'EST LE SUJET.
+  //
+  //  Il vérifiait que l'alerte budget figurait parmi les CANDIDATS, « à 0 €,
+  //  donc inoffensive ». En jouant S-100 dans l'app, on a vu ce que le banc
+  //  ne pouvait pas voir : chaque ligne de cette liste porte un bouton
+  //  « ⚖ Als Nachtrag erfassen ». Un montant à zéro n'empêche personne de
+  //  cliquer — et un projet à 80 h sur 100 se retrouvait proposé à la
+  //  facturation alors que rien n'était au-dessus du Soll.
+  //
+  //  Décision de Wilfrid le 13.08 : l'alerte informe, elle ne propose plus.
+  //  L'information ne se perd pas — elle change de place et de nature.
+  //  Encore un cas où un banc vert cachait ce que l'écran montrait.
+  // ------------------------------------------------------------
+  it("③ l'alerte budget a QUITTÉ les candidats — plus de bouton à cliquer", () => {
     const k = nachtragKandidaten({ projekt: P2, ist: ist2 });
-    const bd = k.find((x) => x.typ === "budget");
-    expect(bd, "le mur est annoncé").toBeTruthy();
-    expect(bd.betrag, "et il ne promet aucun euro").toBe(0);
+    expect(k.find((x) => x.typ === "budget"), "un 0 € n'empêche pas de cliquer").toBeUndefined();
+  });
+
+  it("③ bis …et elle vit toujours, comme avertissement de pilotage", () => {
+    const h = budgetHinweis({ projekt: P2, ist: ist2 });
+    expect(h, "le mur est toujours annoncé").toBeTruthy();
+    expect(["warnung", "ueber"]).toContain(h.stufe);
+    expect(h.text).toMatch(/Budget/);
   });
 
   it("④ la marge reste rouge même en comptant TOUS les espoirs", () => {

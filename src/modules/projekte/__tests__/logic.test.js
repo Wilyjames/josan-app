@@ -2,7 +2,7 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import {
-  projektIst, budgetStand, nachtragKandidaten, gehoertZuProjekt,
+  projektIst, budgetStand, budgetHinweis, nachtragKandidaten, gehoertZuProjekt,
   preisVon, naechsteNachtragNr, unbekannteNummern, fnCode, mitIstKorrektur,
   baustellenRegister, baustellenVorschlaegeFuerProjekt,
 } from "../logic.js";
@@ -90,11 +90,16 @@ describe("les candidats Nachtrag — la machine détecte", () => {
       vorhandene: [{ projektId: "pj1", ref: zt.ref, status: "erfasst" }] });
     expect(k.some((x) => x.ref === zt.ref)).toBe(false);
   });
-  it("le budget alerte à 80 % puis à 100 %", () => {
+  // n°116 (13.08) : le budget alerte TOUJOURS — mais plus comme candidat
+  // Nachtrag. « Le budget se remplit » se pilote ; ça ne se facture pas.
+  it("le budget alerte à 80 % — hors de la liste des candidats", () => {
     const klein = { ...projekt, budget: { gesamt: 500 }, sollStunden: { 100: 99 } };
     const ist = projektIst({ weeks: [woche()], projekt: klein, katalogKunde: {} });
     const k = nachtragKandidaten({ projekt: klein, ist, katalogKunde: {}, vorhandene: [] });
-    expect(k.some((x) => x.ref === "bd:80")).toBe(true);
+    expect(k.some((x) => x.typ === "budget"), "plus de bouton « Als Nachtrag erfassen »").toBe(false);
+    const h = budgetHinweis({ projekt: klein, ist });
+    expect(h, "mais l'information ne se perd pas").toBeTruthy();
+    expect(h.stufe).toBe("warnung");
   });
 });
 

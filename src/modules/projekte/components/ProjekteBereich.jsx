@@ -18,7 +18,7 @@ import { FUNKTIONEN, weekEinsaetze } from "../../../lib/woche.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
 import { projekteRepository, PROJEKTE_QK } from "../repository.js";
 import {
-  projektIst, budgetStand, nachtragKandidaten, unbekannteNummern, fnCode, mitIstKorrektur,
+  projektIst, budgetStand, budgetHinweis, nachtragKandidaten, unbekannteNummern, fnCode, mitIstKorrektur,
   baustellenRegister, baustellenVorschlaegeFuerProjekt,
 } from "../logic.js";
 // §9.3 : le chemin des statuts et la vue d'ensemble vivent ici — une seule
@@ -132,6 +132,12 @@ export default function ProjekteBereich({ data, drole, toast }) {
   const kandidaten = useMemo(() => projekt
     ? nachtragKandidaten({ projekt, ist, katalogKunde: katalog, vorhandene: nachtraege }) : [],
     [projekt, ist, katalog, nachtraege]);
+  // n°116 : le budget se PILOTE, il ne se facture pas. L'alerte vit à côté de
+  // la barre — là où on lit déjà le budget — et non dans une liste dont chaque
+  // ligne porte un bouton « Als Nachtrag erfassen ».
+  const budgetWarnung = useMemo(() => projekt
+    ? budgetHinweis({ projekt, ist, nachtraege: projektNachtraege }) : null,
+    [projekt, ist, projektNachtraege]);
   const vorschlaege = useMemo(() => unbekannteNummern({ weeks, projekte }), [weeks, projekte]);
   // n°108 : le REGISTRE — toutes les Baustellen classées Kunde → Nummern.
   const register = useMemo(() => baustellenRegister({ weeks }), [weeks]);
@@ -398,6 +404,19 @@ export default function ProjekteBereich({ data, drole, toast }) {
               <span>📆 {projekt.zeitraum.von || "…"} → {projekt.zeitraum.bis || "…"}</span>}
           </div>
           <div style={{ marginTop: 8 }}><BudgetBalken stand={stand} /></div>
+          {/* n°116 — l'alerte de PILOTAGE, à côté du budget qu'elle commente.
+              Elle informe ; elle ne propose plus de facturer un avenant.
+              (Décision Wilfrid du 13.08, en jouant S-100.) */}
+          {budgetWarnung && (
+            /* Pas un `wchip` : celui-ci passe la phrase en CAPITALES, et une
+               ligne entière de majuscules crie — précisément ce qu'on vient de
+               retirer à cette alerte. Elle se lit comme la ligne « Rahmen »
+               au-dessus, avec la seule couleur pour dire son degré. */
+            <div className="fns" style={{ marginTop: 4, fontWeight: 700,
+              color: budgetWarnung.stufe === "ueber" ? "#A2332F" : "#B07D2B" }}>
+              {budgetWarnung.stufe === "ueber" ? "⚠" : "◔"} {tt(budgetWarnung.text)}
+            </div>
+          )}
           {/* §9.4 FORECAST — la marge ACQUISE et la marge possible ne se
               confondent pas. Un Nachtrag non accordé n'est pas de la
               recette : il attend le oui du client. */}

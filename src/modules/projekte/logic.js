@@ -320,19 +320,56 @@ export function nachtragKandidaten({ projekt, ist, katalogKunde = {}, vorhandene
     mach("af:" + a.id, "ausfall",
       `${a.datum || "?"} · ${a.baustelle} · ${a.name} — Ausfallschicht ${a.bezahlt ? "bezahlt" : "unbezahlt"}`,
       a.stunden, "h", a.betrag, a.datum);
-  // 5 · Le budget approche du mur — celui d'AUJOURD'HUI, Nachträge accordés
-  //     compris (n°114). Sans cela, un projet dont le client vient de signer
-  //     un avenant continuait de réclamer… un avenant.
-  const b = budgetStand(projekt, ist,
-    (vorhandene || []).filter((n) => n && n.projektId === projekt.id));
-  if (b.stufe === "ueber")
-    mach("bd:100", "budget",
-      `Budget überschritten: ${euro(b.verbraucht)} von ${euro(b.gesamt)}`
-      + (b.nachtrag ? ` (${euro(b.basis)} + ${euro(b.nachtrag)} Nachträge)` : ""), 0, "", 0);
-  else if (b.stufe === "warnung")
-    mach("bd:80", "budget", `80 % des Budgets erreicht: ${euro(b.verbraucht)} von ${euro(b.gesamt)}`, 0, "", 0);
-
+  // 5 · Le budget ? PAS ICI — voir `budgetHinweis` juste en dessous (n°116).
   return out.sort((x, y) => y.betrag - x.betrag);
+}
+
+/** L'état du budget comme ALERTE DE PILOTAGE — jamais comme candidat.
+ *
+ *  ============================================================
+ *  13.08 · DÉFAUT n°116 — LE BUDGET QUI SE REMPLIT N'EST PAS UN AVENANT.
+ *
+ *  Trouvé en jouant S-100 (« faux Nachtrag interdit », scénario bloquant du
+ *  Wortlaut). Mesuré en production sur FINALTEST-PROJEKT-002 : Soll 100 h à
+ *  30 €/h, budget 3 000 €, Ist 80 h. L'écran affichait :
+ *
+ *      NACHTRAG-KANDIDATEN (1)
+ *      BUDGET-SCHWELLE ERREICHT — 80 % des Budgets erreicht: 2400,00 € von 3000,00 €
+ *                                                [⚖ Als Nachtrag erfassen]
+ *
+ *  Un projet qui a fait 80 % de ses heures et consommé 80 % de son budget
+ *  avance exactement au rythme prévu. RIEN n'est au-dessus du Soll — et l'app
+ *  proposait d'en faire un avenant à facturer au client.
+ *
+ *  La raison tient au calcul : `verbraucht` vaut Σ(heures × prix). Quand le
+ *  budget saisi égale Soll × prix, la quote budgétaire et l'avancement des
+ *  heures sont MÉCANIQUEMENT le même nombre. Le seuil ne disait alors rien
+ *  que `Stunden über Soll` ne dise mieux — et il le disait trop tôt.
+ *
+ *  Deux natures qu'on ne mélange plus :
+ *    · un CANDIDAT = « on a fait plus que convenu », ça se facture ;
+ *    · une ALERTE  = « le budget se remplit », ça se pilote.
+ *
+ *  DÉCISION DU 13.08 (Wilfrid, option 1) : « garder l'alerte, hors de la
+ *  liste des candidats — elle informe, elle ne propose plus d'avenant ».
+ *  L'information ne se perd pas ; c'est le bouton qui disparaît.
+ *  ============================================================
+ *
+ *  @returns {{stufe, text, verbraucht, gesamt}|null} null = rien à signaler.
+ */
+export function budgetHinweis({ projekt, ist, nachtraege = [] } = {}) {
+  if (!projekt || !ist) return null;
+  const b = budgetStand(projekt, ist,
+    (nachtraege || []).filter((n) => n && n.projektId === projekt.id));
+  if (b.stufe !== "ueber" && b.stufe !== "warnung") return null;
+  const herkunft = b.nachtrag ? ` (${euro(b.basis)} + ${euro(b.nachtrag)} Nachträge)` : "";
+  return {
+    stufe: b.stufe,
+    verbraucht: b.verbraucht, gesamt: b.gesamt,
+    text: b.stufe === "ueber"
+      ? `Budget überschritten: ${euro(b.verbraucht)} von ${euro(b.gesamt)}${herkunft}`
+      : `80 % des Budgets erreicht: ${euro(b.verbraucht)} von ${euro(b.gesamt)}${herkunft}`,
+  };
 }
 
 /** Numéro du prochain Nachtrag d'un projet : N-001, N-002 … */

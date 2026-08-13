@@ -10109,3 +10109,62 @@ sie werden hier nicht gewertet und nicht als Fehler gezählt.
 ```
 
 **F-Nachtrag (S-091 → S-100) est close, jouée dans l'app** — plus au banc.
+
+---
+
+## 13.08 · DÉFAUT n°116 — LE BUDGET QUI SE REMPLIT N'EST PAS UN AVENANT
+
+**Décision de Wilfrid** sur la réserve laissée par S-100, option 1 : « garder
+l'alerte, hors de la liste des candidats — elle informe, elle ne propose plus
+d'avenant ».
+
+Le cas mesuré, `FINALTEST-PROJEKT-002`, budget 3 000 € (= Soll 100 h × 30 €),
+Ist 80 h :
+
+```
+avant   NACHTRAG-KANDIDATEN (1)
+        BUDGET-SCHWELLE ERREICHT — 80 % des Budgets erreicht: 2400,00 € von 3000,00 €
+                                                    [⚖ Als Nachtrag erfassen]
+
+après   NACHTRAG-KANDIDATEN (1)
+        AUSFALLSCHICHT (BEZAHLT) · 225,00 €        ← le seul, et il est légitime
+        ◔ 80 % des Budgets erreicht: 2400,00 € von 3000,00 €   ← à côté de la barre
+```
+
+Deux natures qu'on ne mélange plus :
+
+| | Ce que ça dit | Ce qu'on en fait |
+|---|---|---|
+| **Candidat** | « on a fait plus que convenu » | ça se facture |
+| **Alerte** | « le budget se remplit » | ça se pilote |
+
+`budgetHinweis()` remplace les entrées `bd:80` / `bd:100` de
+`nachtragKandidaten`. L'information ne se perd pas : elle change de place et de
+nature. Elle connaît toujours le cadre élargi du n°114 et le décompose.
+
+### Ce que ce défaut apprend sur la méthode
+
+Le banc `audit.projekte-nachtrag.test.js` **validait explicitement l'ancien
+comportement** : « l'alerte budget est bien là, à 0 € — c'est un avertissement,
+pas une créance ». Le raisonnement semblait solide : un montant à zéro ne
+promet rien.
+
+Ce que le banc ne pouvait pas voir, et que l'écran montre : **chaque ligne de
+cette liste porte un bouton « ⚖ Als Nachtrag erfassen »**. Un zéro n'empêche
+personne de cliquer. Le banc mesurait le montant ; le défaut était dans le
+bouton d'à côté.
+
+Encore un banc vert sur un défaut visible — le troisième de cette journée
+(n°114 en avait donné un autre). La règle tient : *un banc vert n'est jamais un
+PASS*.
+
+### Une correction dans la correction
+
+Mon premier rendu utilisait un `wchip`, qui applique `text-transform:
+uppercase` : l'alerte s'affichait « 80 % DES BUDGETS ERREICHT: 2400,00 € VON
+3000,00 € ». Une ligne entière de capitales **crie** — exactement ce qu'on
+venait de retirer à cette alerte. Elle se lit désormais comme la ligne
+« Rahmen » au-dessus, la couleur seule portant le degré.
+
+**Vérifié en production** : `◔ 80 % des Budgets erreicht: 2400,00 € von
+3000,00 €`, couleur `rgb(176, 125, 43)`, et un seul candidat — l'Ausfallschicht.

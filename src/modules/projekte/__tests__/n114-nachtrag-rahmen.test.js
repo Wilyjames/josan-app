@@ -32,7 +32,7 @@
 //  projet : la règle est écrite, la donnée est là, rien ne les met en présence.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { budgetStand, nachtragKandidaten } from "../logic.js";
+import { budgetStand, budgetHinweis, nachtragKandidaten } from "../logic.js";
 import { forecast } from "../nachtrag.js";
 
 const PROJEKT = { id: "p1", titel: "FINALTEST-PROJEKT-001", budget: { gesamt: 600 } };
@@ -125,31 +125,37 @@ describe("n°114 · un avenant accordé élargit le cadre", () => {
 //  LES CONSÉQUENCES — ce qui LISAIT le mauvais cadre.
 // ------------------------------------------------------------
 describe("n°114 bis · plus personne ne réclame un avenant déjà signé", () => {
-  it("⑧ l'ACCUSATION de dépassement s'éteint — la vigilance reste", () => {
-    const avec = nachtragKandidaten({ projekt: PROJEKT, ist: IST, vorhandene: GENEHMIGT })
-      .filter((k) => k.typ === "budget");
-    // Le candidat ne disparaît pas : il change de nature. On passe de
-    // « bd:100 — dépassé, réclame un avenant » à « bd:80 — 85 % du cadre ».
-    // C'est la bonne réponse, et elle vaut mieux que le silence : le projet
-    // n'est plus en faute, mais il approche de son plafond élargi.
-    expect(avec.map((k) => k.ref), "plus d'accusation de dépassement").toEqual(["bd:80"]);
-    expect(avec[0].betreff).toContain("80 %");
-    expect(avec[0].betreff, "et le cadre nommé est bien le nouveau").toContain("2050,00 €");
+  // n°116 (13.08, décision Wilfrid) : le budget a QUITTÉ la liste des
+  // candidats. Ces trois cas gardent la frontière — l'alerte survit, le
+  // bouton « Als Nachtrag erfassen » a disparu.
+  it("⑧ le budget ne fabrique plus de candidat, élargi ou pas", () => {
+    for (const v of [[], GENEHMIGT]) {
+      const k = nachtragKandidaten({ projekt: PROJEKT, ist: IST, vorhandene: v });
+      expect(k.some((x) => x.typ === "budget"), JSON.stringify(v.length)).toBe(false);
+    }
   });
 
-  it("⑨ …et il reste allumé tant que rien n'est accordé", () => {
-    const sans = nachtragKandidaten({ projekt: PROJEKT, ist: IST, vorhandene: [] })
-      .filter((k) => k.typ === "budget");
-    expect(sans.length, "600 € de budget, 1750 € consommés").toBe(1);
-    expect(sans[0].betreff).toContain("Budget überschritten");
+  it("⑨ l'alerte de pilotage, elle, connaît le cadre élargi", () => {
+    const h = budgetHinweis({ projekt: PROJEKT, ist: IST, nachtraege: GENEHMIGT });
+    expect(h.stufe, "85 % du cadre : on surveille").toBe("warnung");
+    expect(h.text).toContain("2050,00 €");
+    expect(h.text, "et elle dit d'où vient le cadre").toContain("600,00 € + 1450,00 €");
   });
 
-  it("⑩ quand il crie encore, il dit de quel cadre il parle", () => {
-    // 3 000 € consommés sur un cadre de 2 050 € : le dépassement est réel.
-    const k = nachtragKandidaten({ projekt: PROJEKT, ist: { verbraucht: 3000 }, vorhandene: GENEHMIGT })
-      .find((x) => x.typ === "budget");
-    expect(k.betreff).toContain("2050,00 €");
-    expect(k.betreff, "la décomposition, pas un total opaque").toContain("600,00 € + 1450,00 €");
+  it("⑩ sans avenants, elle crie le vrai dépassement", () => {
+    const h = budgetHinweis({ projekt: PROJEKT, ist: IST, nachtraege: [] });
+    expect(h.stufe).toBe("ueber");
+    expect(h.text).toContain("Budget überschritten");
+  });
+
+  it("⑩bis un projet au rythme prévu ne déclenche RIEN — le cas de S-100", () => {
+    // 80 h sur 100 contractées, budget = Soll × prix : 80 % de budget pour
+    // 80 % d'heures. C'est l'avancement normal, pas un avenant.
+    const p = { id: "p9", budget: { gesamt: 3000 }, sollStunden: { 100: 100 } };
+    const k = nachtragKandidaten({ projekt: p, ist: { verbraucht: 2400, stunden: { 100: 80 } },
+      katalogKunde: {}, vorhandene: [] });
+    expect(k.some((x) => x.typ === "budget"),
+      "l'écran proposait « Als Nachtrag erfassen » sur un projet sain").toBe(false);
   });
 
   it("⑪ le forecast juge le dépassement sur le cadre, pas sur la commande", () => {
