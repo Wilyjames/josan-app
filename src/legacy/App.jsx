@@ -2221,7 +2221,29 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     try{
       // n°77 : feedback immédiat — la cascade travaille, l'écran le dit.
       toast(`⏳ ${titel} ${tt("wird gelöscht …")}`);
-      const erg=await baustelleSidecarsLoeschen(plan,{wer:drole||"Disposition",grund:"Baustelle im Einsatzplan gelöscht"});
+      // ============================================================
+      //  13.08 · DÉFAUT n°130 — LE JOURNAL NOMMAIT UN RÔLE, PAS UNE PERSONNE.
+      //
+      //  Mesuré au TEST 5 : la suppression de `T5-BAU-DELETE` s'inscrivait
+      //  « 👤 master · Administrator ». Le même journal, quarante minutes plus
+      //  tôt, portait « 👤 wilfried_r@yahoo.fr · Administrator » pour un simple
+      //  changement de statut. Deux actes de la même session, deux identités.
+      //
+      //  On passait `drole` — l'identifiant du PROFIL. Or un profil n'est pas
+      //  quelqu'un : plusieurs personnes partagent `master`. Sur l'acte le plus
+      //  destructeur de l'app, « qui » redevenait « lequel d'entre eux ».
+      //
+      //  L'ironie : la suppression de TOUT le plan (ligne ~830) passait déjà
+      //  `account?.email`. C'est le geste le plus fréquent qui était le moins
+      //  traçable.
+      //
+      //  Même source que le n°128 : `verlaufAkteur()` — le NOM, jamais l'objet.
+      // ============================================================
+      //  (`account` n'est pas en scope ici — le lint l'a dit avant moi ;
+      //   `verlaufAkteur()` porte déjà le nom de la session, c'est sa raison
+      //   d'être.)
+      const werLoescht=verlaufAkteur()?.name||drole||"Disposition";
+      const erg=await baustelleSidecarsLoeschen(plan,{wer:werLoescht,grund:"Baustelle im Einsatzplan gelöscht"});
       const proWoche={};plan.refs.forEach(r=>(proWoche[r.weekTag]||(proWoche[r.weekTag]=new Set())).add(r.bi));
       data.weeks.forEach((w,i)=>{const ids=proWoche[w.tag];if(ids)updateWeek(i,nw=>{nw.blocks=nw.blocks.filter((_,idx)=>!ids.has(idx));});});
       setHinweise(await sGet("state:hinweise",{}));

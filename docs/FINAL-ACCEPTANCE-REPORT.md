@@ -17,6 +17,7 @@ Ce rapport se remplit **au fur et à mesure**. Il n'est complet qu'au TEST 60.
 | 2 | Authentification & permissions | **PASS** après correction | PGlite sous vrais JWT : 7 rôles ne lisent plus `state:lohn`, 3 autorisés le lisent, écriture interdite = 0 ligne touchée · prod : `lohn.select` accordé à 3 rôles, `app_state_lesbar` installée, aucune régression d'écran | Permission `lohn.select` créée + policies `app_state` par clé (migration `20260813120000`) |
 | 3 | Verlauf global | **PASS** après correction | 139 entrées / 13 domaines · 0 champ manquant, 0 horodatage invalide · les 8 verbes exigés présents · écran rouvert sans barrière ni `[object Object]` · `ts=14:08 UTC` → « 13.08.2026, 16:08 » (UTC+2) | Écran d'audit **cassé en production** (React #31) : l'émetteur passait un objet là où un nom est attendu → émetteur corrigé **et** afficheur rendu incassable |
 | 4 | Schicht storniert | **PASS** | Bandeau semaine `7:30 h · 112,50 €` → **`0:00 h · 0,00 €`** · Statistik : `0,00 €` partout · Lohn-Monat : « Keine Einsätze » · Verlauf : `geplant → Storniert` avec acteur, rôle, horodatage et référence · carte conservée avec badge `STORNIERT` | Aucune — la règle tient. Une fausse alerte de ma part écartée (voir section) |
+| 5 | Schicht gelöscht | **PASS** après correction | Bandeau `112,50 € → 0,00 €` · Statistik et Wochenbilanz : absente · seuls `baustelle_delete_audit`, `eventlog` et `notifv2` conservent la trace · Verlauf après correction : `👤 wilfried_r@yahoo.fr` + `🗑 T5-VERIF-129 — 1 Kasten · 41 Bereiche` | **n°129** : l'afficheur ne lisait pas `details.geloescht` — la suppression ne disait pas QUOI · **n°130** : on journalisait `drole` (le profil) au lieu de la personne |
 
 ---
 
@@ -306,3 +307,85 @@ même endroit pour tous. **Leur exclusion est vérifiée au code** — les douze
 consommateurs de `statusWirkung` incluent `material/logic.js`,
 `kraftstoff/hooks.js` et `ln/logic.js` — **et non à l'écran.** C'est écrit ici
 plutôt que présenté comme une mesure.
+
+---
+
+## TEST 5 — Schicht gelöscht · **PASS** après correction
+
+### Le geste et sa mesure
+
+`T5-BAU-DELETE`, lundi 10.08, `06:00-14:00`, `T4-MA-STORNO` à 15 €/h →
+**7:30 h · 112,50 €**. Supprimée par le bouton `×` du Wochenplan.
+
+Le dialogue est exemplaire — il nomme, liste les domaines, avertit de la
+portée et de l'irréversibilité, et exige le mot :
+
+```
+T5-BAU-DELETE
+1 Baustellenkasten · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen
+Diese Löschung betrifft die ganze Anwendung und kann nur über ein Backup wiederhergestellt werden.
+Zum Bestätigen dieses Wort eingeben: LÖSCHEN
+```
+
+### Ce qui part, ce qui reste — la séparation exigée
+
+| Plus rien d'actif | Historique technique conservé |
+|---|---|
+| plan : la Schicht n'existe plus | `state:baustelle_delete_audit` |
+| bandeau `112,50 €` → **`0,00 €`** | `state:eventlog` (le Verlauf) |
+| Statistik : **absente** | `state:notifv2` (l'avis) |
+| Wochenbilanz : **absente** | |
+
+C'est exactement le partage demandé : *« aucune donnée encore considérée comme
+active »* d'un côté, *« l'historique technique reste disponible »* de l'autre.
+
+### DÉFAUT n°129 — le journal ne disait pas QUOI avait été supprimé
+
+L'entrée produite était :
+
+```
+baustelle geloescht · 👤 master · Administrator · 💬 Baustelle im Einsatzplan gelöscht
+```
+
+Le nom manquait. Il était pourtant dans la donnée :
+
+```json
+details: { geloescht: ["T5-BAU-DELETE"], kaesten: 1, bereiche: 41, dateien: 0 }
+```
+
+L'émetteur le range depuis toujours, et explique même pourquoi le champ
+s'appelle `geloescht` et non `baustelle` — une cascade ultérieure d'un homonyme
+purgerait sinon ce protocole. **Le défaut était côté afficheur** : troisième
+forme de ce projet, la donnée existe, personne ne la lit.
+
+Conséquence : trois suppressions donnaient trois lignes identiques. **Un
+journal d'audit qui ne distingue pas ses actes n'en est pas un** — et il
+s'agit de l'acte le plus destructeur de l'application.
+
+### DÉFAUT n°130 — le journal nommait un rôle, pas une personne
+
+On passait `drole` : l'identifiant du **profil**. Or plusieurs personnes
+partagent `master`. Le même journal portait, quarante minutes plus tôt,
+« wilfried_r@yahoo.fr · Administrator » pour un simple changement de statut :
+deux actes de la même session, deux identités.
+
+L'ironie : supprimer **tout** le plan passait déjà `account?.email`. C'était le
+geste le plus **fréquent** qui était le moins traçable.
+
+*Le lint m'a repris au passage : `account` n'est pas en scope à cet endroit.
+`verlaufAkteur()` l'est — et c'est sa raison d'être.*
+
+### Vérifié en production, sur une suppression neuve
+
+```
+🗓 Einsatzplanung · baustelle geloescht · 13.08.2026, 20:16
+👤 wilfried_r@yahoo.fr · Administrator
+💬 Baustelle im Einsatzplan gelöscht
+🗑 T5-VERIF-129 — 1 Kasten/Kästen · 41 Bereiche
+```
+
+10 mesures neuves (`n129-n130-loeschung-nennt-ihr-objekt.test.js`), dont
+« **incassable : la fonction ne lève jamais, quoi qu'elle lise** » — la leçon
+du n°128 appliquée d'emblée, le journal étant append-only.
+
+**Porte** : `build 0` · `lint 0` · `vitest 6225` · déployé.

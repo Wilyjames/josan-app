@@ -75,6 +75,39 @@ const personText = (v) => {
   if (typeof v === "object") return String(v.name || v.email || v.akteur || v.id || JSON.stringify(v));
   return String(v);
 };
+/** n°129 — CE QUE L'ACTE A EMPORTÉ, nommé.
+ *
+ *  `details.geloescht` porte les noms des objets détruits ; `kaesten`,
+ *  `bereiche` et `dateien` en disent l'ampleur. L'émetteur les range depuis
+ *  toujours (`baustelleCascade.js`) — cette fonction est ce qui manquait pour
+ *  les lire.
+ *
+ *  Comme `personText` (n°128), elle ne doit JAMAIS tomber : le journal est
+ *  append-only et contiendra toujours ce que d'anciennes versions y ont écrit.
+ *  Elle rend `null` plutôt que de lever, quoi qu'elle lise.
+ */
+function betroffenText(details) {
+  try {
+    if (!details || typeof details !== "object") return null;
+    const noms = Array.isArray(details.geloescht)
+      ? details.geloescht.map((x) => (typeof x === "string" ? x : personText(x))).filter(Boolean)
+      : [];
+    const n = (v) => (Number.isFinite(+v) && +v > 0 ? +v : 0);
+    const masse = [
+      n(details.kaesten) && `${n(details.kaesten)} ${tt("Kasten/Kästen")}`,
+      n(details.bereiche) && `${n(details.bereiche)} ${tt("Bereiche")}`,
+      n(details.dateien) && `${n(details.dateien)} ${tt("Dateien")}`,
+    ].filter(Boolean).join(" · ");
+    if (!noms.length && !masse) return null;
+    return (
+      <div className="vlf-grund">
+        🗑 {noms.length ? <b>{noms.join(" · ")}</b> : tt("ohne Namen")}
+        {masse ? ` — ${masse}` : ""}
+      </div>
+    );
+  } catch { return null; }
+}
+
 export default function VerlaufView({ toast }) {
   const [alle, setAlle] = useState([]);
   const [archiv, setArchiv] = useState([]);
@@ -230,6 +263,24 @@ export default function VerlaufView({ toast }) {
                   {e.demo && <span className="wchip amber">{tt("Demo")}</span>}
                 </div>
                 {e.grund && <div className="vlf-grund">💬 {e.grund}</div>}
+                {/* ============================================================
+                    13.08 · DÉFAUT n°129 — LE JOURNAL NE DISAIT PAS QUOI AVAIT
+                    ÉTÉ SUPPRIMÉ.
+                    Mesuré au TEST 5. La suppression d'une Baustelle — l'acte le
+                    plus destructeur de l'app, « betrifft die ganze Anwendung
+                    und kann nur über ein Backup wiederhergestellt werden » —
+                    laissait cette ligne :
+                        baustelle geloescht · 👤 master · 💬 Baustelle im
+                        Einsatzplan gelöscht
+                    Le nom manquait. Il était pourtant là, dans la donnée :
+                        details: { geloescht: ["T5-BAU-DELETE"], kaesten: 1,
+                                   bereiche: 41, dateien: 0 }
+                    Troisième forme de défaut de ce projet : la donnée existe,
+                    l'émetteur la range bien, personne ne l'affiche. Trois
+                    suppressions donnaient trois lignes identiques — un journal
+                    d'audit qui ne distingue pas ses actes n'en est pas un.
+                    ============================================================ */}
+                {betroffenText(e.details)}
                 {/* §12.3 — CE QUE ÇA A ENTRAÎNÉ. « Uhrzeit geändert » ne
                     sert qu'à prouver qu'on a changé quelque chose ; la
                     suite sert à comprendre pourquoi six personnes n'ont
