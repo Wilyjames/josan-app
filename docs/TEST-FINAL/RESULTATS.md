@@ -10360,3 +10360,129 @@ trois fois le tour de la semaine.
 **Vérifié en production** sur `FINALTEST-BAU-S143B`, même rafale de trois
 clics : une écriture par clé, **une** ligne de journal, et la Schicht bien
 `✓ bestätigt`.
+
+---
+
+# 13.08 · S-144 — DEUX PROFILS SUR LE MÊME OBJET · **PASS après correction** · DÉFAUT n°119
+
+**Exigence** : *« EL · Verwaltung — une seule passe, l'autre reçoit un refus
+explicite. »*
+
+## D'abord, deux fausses pistes que j'ai suivies — et ce qu'elles coûtent
+
+**① Ma sonde a failli me faire écrire que le verrou n'existait pas.**
+J'ai testé le compare-and-swap en passant la version comme un nombre :
+
+```
+version de depart = 14
+ecriture avec version PERIMEE (14) -> ACCEPTEE  ⚠
+```
+
+J'étais à une phrase d'annoncer que tout l'étage de verrouillage optimiste
+était inerte en production. La lecture du code m'a arrêté : l'API attend
+`{da, v}`, pas un nombre —
+
+```js
+const kannCas = versionSpalteDa === true && erwartung && erwartung.v != null && erwartung.da;
+```
+
+`erwartung.v` valait `undefined`, donc `kannCas` était faux et **ma propre
+sonde empruntait le chemin inconditionnel**. Refaite correctement :
+
+```
+BONNE version {da:true,v:14}  -> OK, version devient 15
+version PERIMEE               -> REFUSEE · kollision=true · "Kollision: state:antraege"
+```
+
+**Le verrou fonctionne.** C'est l'instrument qui était faux, pas la machine.
+
+**② Et la même erreur invalidait ma première mesure du scénario.** Mon « autre
+appareil » écrivait sans version : chemin inconditionnel, **version inchangée**,
+donc aucune collision possible. J'avais mesuré une situation qui ne peut pas
+se produire entre deux vrais clients.
+
+> *Une mesure ne vaut que si l'instrument emprunte le même chemin que la vie
+> réelle.* Deux fois de suite, mon outil contournait ce qu'il prétendait
+> éprouver.
+
+## La vraie mesure — deux écrivains, versions 17 → 18
+
+La Verwaltung refuse le congé ; l'Einsatzleitung l'accorde sur sa version
+devenue périmée. Le magasin garde **`abgelehnt`** : *une seule passe*, comme
+le scénario l'exige. Mais l'écran de l'Einsatzleitung a dit **trois choses à
+la fois** :
+
+```
+Antrag genehmigt
+Ein anderes Gerät hat gerade gespeichert — deine Ansicht wird aktualisiert.
+🏖 2 Urlaubstag(e) vom Konto abgezogen
+```
+
+| | Mesuré |
+|---|---|
+| `state:antraege` | `abgelehnt` — la décision de la Verwaltung tient |
+| écran | l'Antrag classé sous **GENEHMIGT** |
+| `urlaubKonto` MA-05 | **2 jours décomptés** |
+
+## DÉFAUT n°119 — l'effet partait avant que la décision soit acquise
+
+Le refus ÉTAIT signalé — le scénario est donc à moitié satisfait. Mais :
+
+- le message de succès annonçait ce qui n'avait pas eu lieu ;
+- le message de collision parlait d'un **rafraîchissement**, pas d'une
+  **perte** : *« deine Ansicht wird aktualisiert »* laisse croire à une
+  synchronisation, jamais à une saisie jetée ;
+- et surtout **le décompte est parti quand même**. Deux jours retirés du
+  compte d'un Mitarbeiter pour un congé refusé — parce que le compte vit sur
+  une AUTRE clé, avec son propre verrou, et que cette écriture-là a réussi.
+
+L'écran se rattrapait au filet de 15 s (mesuré : l'Antrag repasse sous
+`ABGELEHNT (1)`). **Les jours de congé, non.**
+
+> **Ce que le rattrapage ne répare pas, il ne faut pas le déclencher.**
+
+## La correction
+
+`spiegelSchreiben` **rend le verdict** de l'écriture. L'affichage reste
+optimiste — c'est lui que le filet rattrape — mais tout ce qui a des
+conséquences attend de savoir : message de succès, décompte de congés,
+notification, Verlauf.
+
+Et le message dit maintenant ce qui s'est passé :
+*« Ein anderes Gerät war schneller — deine Änderung wurde **NICHT
+gespeichert**. Die Ansicht wird aktualisiert. »*
+
+## Mesuré après correction — bundle `index-DbmsIgX4.js`
+
+Même collision rejouée (versions 19 → 20) :
+
+| | avant | après |
+|---|---|---|
+| messages | 3, dont un faux succès | **1**, et il est franc |
+| `urlaubKonto` MA-05 | 2 jours | **aucun décompte** |
+| `state:antraege` | `abgelehnt` | `abgelehnt` |
+
+Et le chemin **normal**, rejoué pour vérifier qu'il n'a pas été cassé :
+`Antrag genehmigt` + `🏖 2 Urlaubstag(e) vom Konto abgezogen`, statut
+`genehmigt`, 2 jours au compte. Intact.
+
+## Ce qui était déjà bon, et qu'il fallait mesurer pour le savoir
+
+7 mesures neuves (`s144-gleichzeitig-schreiben.test.js`) sur un mécanisme que
+rien ne couvrait : le rejeu sur l'état frais, la sérialisation par clé, le
+fait qu'un échec ne bloque pas la file, et qu'un vrai bug ne soit pas rejoué
+dix fois. **Pour les modules (`seriellesRepository`), l'app fait MIEUX que le
+scénario ne demande** : deux profils qui touchent des objets différents
+survivent tous les deux, sans que personne voie d'erreur. Exiger là un « refus
+explicite » serait faire perdre du travail pour rien.
+
+Le trou était dans le chemin legacy, qui ne rejoue pas — et le vrai dégât
+n'était pas le refus, c'était **l'effet parti sans lui**.
+
+**6156/6156**, lint 0.
+
+> **Au passage** : le lint était **déjà rouge sur HEAD** avant cette manche
+> (`betragCt is defined but never used`, introduit par le n°116). C'est ce qui
+> avait laissé partir un build rouge en production le 12.08. Réparé.
+
+**Terrain rendu** : `FT-S144` supprimé, l'entrée de compte de MA-05 effacée.

@@ -1,6 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert.": "Un autre appareil a été plus rapide — ta modification n’a PAS été enregistrée. La vue va être actualisée.",
     "AU-Bescheinigung fehlt noch": "Le certificat d’arrêt de travail manque encore",
     "Bitte reiche die Arbeitsunfähigkeitsbescheinigung nach.": "Merci de transmettre le certificat d’arrêt de travail.",
     "AU-Bescheinigung seit einer Woche offen": "Certificat d’arrêt de travail en attente depuis une semaine",
@@ -4113,6 +4114,7 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert.": "Another device was faster — your change was NOT saved. The view will be refreshed.",
     "AU-Bescheinigung fehlt noch": "Sick note still missing",
     "Bitte reiche die Arbeitsunfähigkeitsbescheinigung nach.": "Please submit your sick note.",
     "AU-Bescheinigung seit einer Woche offen": "Sick note outstanding for a week",
@@ -8225,6 +8227,7 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert.": "Başka bir cihaz daha hızlıydı — değişikliğin KAYDEDİLMEDİ. Görünüm yenilenecek.",
     "AU-Bescheinigung fehlt noch": "İş göremezlik belgesi hâlâ eksik",
     "Bitte reiche die Arbeitsunfähigkeitsbescheinigung nach.": "Lütfen iş göremezlik belgeni ilet.",
     "AU-Bescheinigung seit einer Woche offen": "İş göremezlik belgesi bir haftadır bekliyor",
@@ -12337,6 +12340,7 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert.": "Inne urządzenie było szybsze — Twoja zmiana NIE została zapisana. Widok zostanie odświeżony.",
     "AU-Bescheinigung fehlt noch": "Brakuje jeszcze zwolnienia lekarskiego",
     "Bitte reiche die Arbeitsunfähigkeitsbescheinigung nach.": "Prosimy o dostarczenie zwolnienia lekarskiego.",
     "AU-Bescheinigung seit einer Woche offen": "Zwolnienie lekarskie zaległe od tygodnia",
@@ -16449,6 +16453,7 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert.": "Alt dispozitiv a fost mai rapid — modificarea ta NU a fost salvată. Vizualizarea va fi reîmprospătată.",
     "AU-Bescheinigung fehlt noch": "Certificatul medical lipsește încă",
     "Bitte reiche die Arbeitsunfähigkeitsbescheinigung nach.": "Vă rugăm să transmiteți certificatul medical.",
     "AU-Bescheinigung seit einer Woche offen": "Certificat medical în așteptare de o săptămână",

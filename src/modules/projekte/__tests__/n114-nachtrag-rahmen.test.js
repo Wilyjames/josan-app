@@ -108,8 +108,13 @@ describe("n°114 · un avenant accordé élargit le cadre", () => {
 
   it("⑧ les deux formes donnent le même cadre — jamais l'une contre l'autre", () => {
     const enCt = budgetStand(PROJEKT, IST, GENEHMIGT).gesamt;
-    const enEur = budgetStand(PROJEKT, IST,
-      GENEHMIGT.map(({ betragCt, ...reste }) => reste)).gesamt;
+    // `betragCt` retiré sans le destructurer : la forme
+    // `({ betragCt, ...reste }) => reste` disait la même chose mais laissait
+    // une variable jamais lue — lint rouge sur HEAD depuis le n°116.
+    const ohneCt = GENEHMIGT.map((n) => {
+      const kopie = { ...n }; delete kopie.betragCt; return kopie;
+    });
+    const enEur = budgetStand(PROJEKT, IST, ohneCt).gesamt;
     expect(enEur).toBe(enCt);
   });
 

@@ -649,20 +649,51 @@ export default function App({account,onSignOut}={}){
   //  Alors on ne tranche pas à la place des gens : on le DIT, et on rapatrie la
   //  version fraîche. L'utilisateur refait son geste sur des données à jour.
   //  Une seconde de gêne vaut mieux qu'une modification disparue sans un mot.
-  const spiegelSchreiben=useCallback((key,v)=>{
-    Promise.resolve(sSet(key,v)).catch(e=>{
-      if(!istKollision(e)){console.warn("[storage]",key,e);return;}
-      toast(tt("Ein anderes Gerät hat gerade gespeichert — deine Ansicht wird aktualisiert."),"warn");
+  // ============================================================
+  //  13.08 · DÉFAUT n°119 — L'EFFET PARTAIT AVANT QUE LA DÉCISION SOIT
+  //  ACQUISE (S-144).
+  //
+  //  Mesuré à l'écran, deux écrivains sur `state:antraege` : la Verwaltung
+  //  refuse un congé (version 17 → 18), l'Einsatzleitung l'accorde sur sa
+  //  version devenue périmée. Le compare-and-swap fait son travail —
+  //  l'écriture EST refusée, le magasin garde `abgelehnt`. Mais l'écran, lui,
+  //  a dit trois choses en même temps :
+  //
+  //      « Antrag genehmigt »
+  //      « Ein anderes Gerät hat gerade gespeichert — deine Ansicht wird
+  //        aktualisiert. »
+  //      « 🏖 2 Urlaubstag(e) vom Konto abgezogen »
+  //
+  //  Le message de succès annonçait ce qui n'avait pas eu lieu, et surtout
+  //  **le décompte est parti quand même** : deux jours retirés du compte d'un
+  //  Mitarbeiter pour un congé REFUSÉ. Le compte vit sur une autre clé, avec
+  //  son propre verrou — son écriture, elle, a réussi.
+  //
+  //  L'écran se rattrapait au filet de 15 s (l'Antrag repassait sous
+  //  ABGELEHNT). Les jours de congé, non. **Ce que le rattrapage ne répare
+  //  pas, il ne faut pas le déclencher.**
+  //
+  //  `spiegelSchreiben` RETOURNE désormais si l'écriture a tenu. Les appelants
+  //  qui déclenchent quelque chose derrière peuvent — et doivent — attendre.
+  // ============================================================
+  const spiegelSchreiben=useCallback((key,v)=>
+    Promise.resolve(sSet(key,v)).then(()=>true).catch(e=>{
+      if(!istKollision(e)){console.warn("[storage]",key,e);return false;}
+      toast(tt("Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert."),"err");
       queryClient.invalidateQueries();
-    });
-  },[toast]);
+      return false;
+    }),[toast]);
   // Urlaub/Krank vivent dans state:antraege, qui n'a pas de repository : ce
   // setter est leur SEUL écrivain. Sans invalidation ciblée ici, les écrans qui
   // les lisent (Lohn → « antraege », Verwaltung) attendaient le balayage global
   // des 15 s. Le n°39 veut l'effet immédiat, et le n°96 veut que Verwaltung et
   // Lohn voient la décision — pas quinze secondes plus tard.
-  const setAntraege=(v)=>{setAntraegeS(v);spiegelSchreiben("state:antraege",v);
-    queryClient.invalidateQueries({queryKey:["antraege"]});};
+  // n°119 : rend le VERDICT de l'écriture. L'affichage reste optimiste (c'est
+  // ce qui donne une app vive), mais tout ce qui a des conséquences —
+  // décompte de congés, notification, message de succès — attend de savoir.
+  const setAntraege=(v)=>{setAntraegeS(v);
+    const ok=spiegelSchreiben("state:antraege",v);
+    queryClient.invalidateQueries({queryKey:["antraege"]});return ok;};
   const setHinweise=(v)=>{setHinweiseS(v);spiegelSchreiben("state:hinweise",v);};
   const setConf=(v)=>{setConfS(v);spiegelSchreiben("state:conf",v);
     setBestaetigungsTor({conf:v}); // la porte voit la projection v1 fraîche
@@ -3508,8 +3539,14 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
     if(a.typ==="tausch"||a.typ==="vorschuss")return false;
     return limited?(a.typ==="urlaub"||a.typ==="krank"):true;
   };
-  const setStatus=(id,status)=>{const a=antraege.find(x=>x.id===id);
-    setAntraege(antraege.map(x=>x.id===id?{...x,status,entschieden:new Date().toISOString()}:x));
+  // n°119 (S-144) : TOUT ce qui suit attend que l'écriture ait tenu. Sans
+  // cette attente, une collision laissait passer « Antrag genehmigt » ET le
+  // décompte de deux jours de congé, pour une demande que le magasin venait
+  // de garder REFUSÉE. L'affichage, lui, reste optimiste : c'est lui que le
+  // filet de 15 s rattrape — pas un compte de congés.
+  const setStatus=async(id,status)=>{const a=antraege.find(x=>x.id===id);
+    const ok=await setAntraege(antraege.map(x=>x.id===id?{...x,status,entschieden:new Date().toISOString()}:x));
+    if(!ok)return;   // le refus a déjà été dit, et il a été dit franchement
     toast(status==="genehmigt"?"Antrag genehmigt":status==="in_pruefung"?"Antrag in Prüfung":status==="abgelehnt"?"Antrag abgelehnt":status==="storniert"?"Antrag storniert — Tage zurückgebucht":"Antrag wieder offen");
     // Bloc 2 (mission 48) : validation/refus TRACÉS — qui, rôle, ancien→nouveau
     // statut, entité concernée, documents. L'acteur/rôle viennent de la session.
