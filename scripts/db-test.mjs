@@ -2507,51 +2507,78 @@ await alsServer();
 
 
 // ===========================================================================
-// X. TEST 2 (13.08) — LE KV `app_state` ET LES DONNÉES SENSIBLES
+// X. TEST 2 (13.08) — LA PAIE EST CLOISONNÉE PAR RÔLE, CÔTÉ SERVEUR.
 //
 // TEST 2 exige : « Un simple masquage frontend n'est pas suffisant. Les
-// permissions doivent être appliquées côté serveur » — nommément pour Lohn,
-// Lohnsteuer, Krank, documents médicaux, Aufenthaltstitel, Arbeitserlaubnis.
+// permissions doivent être appliquées côté serveur. »
 //
-// Les documents médicaux vivent en TABLES et sont correctement protégés
-// (section U : l'Einsatzleiter est refusé, la Verwaltung passe, l'accès est
-// journalisé Art. 9 DSGVO). Mais la paie, les Anträge (Krank) et les dossiers
-// Verwaltung vivent dans le KV `app_state`, dont la policy est
-// `to authenticated using (true)`.
-//
-// La migration 20260807000000 le DIT elle-même : « CE QU'ELLE NE PRÉTEND PAS
-// FAIRE. Séparer les rôles PAR LIGNE… ce cloisonnement-là reste celui de
-// l'écran. » Cette section ne juge pas ce choix : elle le REND MESURÉ, pour
-// qu'il soit décidé et non subi.
+// Cette section a d'abord ÉPINGLÉ le défaut : la policy de app_state était
+// `to authenticated using (true)`, et materialwirtschaft, kraftstoff, fuhrpark
+// et même mitarbeiter lisaient state:lohn. Elle prouve maintenant la
+// fermeture — et surtout que les AUTORISÉS passent toujours, ce qui est la
+// moitié qu'on oublie quand on ferme une porte.
 // ===========================================================================
-abschnitt("X. TEST 2 — app_state : ce que le serveur cloisonne, et ce qu'il ne cloisonne pas");
+abschnitt("X. TEST 2 — app_state : la paie cloisonnée par rôle");
 
 await alsServer();
-// En production, `authenticated` et `anon` reçoivent leurs GRANT du
+// En production, `authenticated` et `anon` tiennent leurs GRANT du
 // provisionnement Supabase (pas des migrations) — PGlite ne les a pas. On les
-// pose ici pour reproduire FIDÈLEMENT les conditions de production : sinon on
-// mesurerait un refus de GRANT là où c est la RLS qu on veut éprouver.
+// pose pour reproduire FIDÈLEMENT la production : sinon on mesurerait un refus
+// de GRANT là où c'est la RLS qu'on veut éprouver.
 await db.query(`grant select, insert, update on public.app_state to authenticated`);
 await db.query(`grant select on public.app_state to anon`);
 await db.query(`insert into public.app_state (key, value) values
    ('state:lohn', '{"geheim":"salaires de tout le monde"}'),
-   ('state:antraege', '[{"typ":"krank","name":"Anna"}]')
+   ('state:nachweis', '{"m1|2026-08":{}}'),
+   ('state:material', '{"bewegungen":[]}')
  on conflict (key) do update set value = excluded.value`);
 
-// Le plancher, et il tient : sans session connectée, rien.
+// Le plancher : sans session, rien.
 await db.query(`reset role`);
 await db.query(`select set_config('request.jwt.claims', '', false)`);
 await db.query(`set role anon`);
-await erwarte("anon ne lit AUCUNE clé du KV (plancher tenu)",
+await erwarte("anon ne lit AUCUNE clé du KV",
   `select count(*) from public.app_state`, [], "0");
 await alsServer();
 
-// Le plafond, et il ne tient pas : n'importe quel rôle CONNECTÉ lit tout.
-for (const r of ["materialwirtschaft", "kraftstoff", "fuhrpark", "mitarbeiter"]) {
+// CE QUI EST FERMÉ : la paie, pour qui n'a pas lohn.select.
+for (const r of ["materialwirtschaft", "kraftstoff", "fuhrpark", "mitarbeiter",
+                 "einsatzleiter", "teamleiter", "statistiker"]) {
   await als(r, U.ma1);
-  await erwarte(`⚠ ${r} connecté LIT state:lohn (cloison seulement à l'écran)`,
-    `select count(*) from public.app_state where key = 'state:lohn'`, [], "1");
+  await erwarte(`${r} ne lit PAS state:lohn`,
+    `select count(*) from public.app_state where key = 'state:lohn'`, [], "0");
 }
+await alsServer();
+
+// CE QUI RESTE OUVERT, et doit le rester : le reste du KV.
+await als("materialwirtschaft", U.ma1);
+await erwarte("… mais il lit toujours state:material (on n'a fermé que la paie)",
+  `select count(*) from public.app_state where key = 'state:material'`, [], "1");
+await alsServer();
+
+// LES AUTORISÉS PASSENT — la moitié qu'on oublie en fermant une porte.
+for (const r of ["lohn", "geschaeftsfuehrung", "administrator"]) {
+  await als(r, U.ma1);
+  await erwarte(`${r} lit state:lohn (son métier)`,
+    `select count(*) from public.app_state where key = 'state:lohn'`, [], "1");
+  await erwarte(`${r} lit aussi state:nachweis`,
+    `select count(*) from public.app_state where key = 'state:nachweis'`, [], "1");
+}
+await alsServer();
+
+// L'ÉCRITURE suit la lecture : protéger l'une en laissant l'autre serait pire
+// que de ne rien faire — on pourrait écraser une paie sans l'avoir lue.
+await als("mitarbeiter", U.ma1);
+// Sous RLS, un UPDATE dont la ligne est invisible ne LÈVE PAS d erreur : il
+// ne touche AUCUNE ligne. C est la vraie propriete de securite — la donnee ne
+// bouge pas — et c est elle qu on assertit, plutot qu une exception que
+// Postgres ne produit pas.
+await erwarteAffected("un mitarbeiter ecrit state:lohn : 0 ligne touchee",
+  `update public.app_state set value = '{"pirate":1}' where key = 'state:lohn'`, [], 0);
+await alsServer();
+await erwarte("… et la valeur est intacte",
+  `select value::text like '%salaires%' from public.app_state where key = 'state:lohn'`, [], "true");
+await als("mitarbeiter", U.ma1);
 await alsServer();
 // ---------------------------------------------------------------------------
 // Bilan
