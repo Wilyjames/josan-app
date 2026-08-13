@@ -10,6 +10,9 @@
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { unterkunftZuordnungRepository } from "../repository.js";
+// n°124 : la boîte de la maison remplace la fenêtre système —
+// invisible en WebView native, et validée d'un geste distrait.
+import { frage } from "../../../lib/frage.js";
 import { bedarfJeBaustelle, kapazitaetsBilanz,
   zuordnungLage, zuordnungenJeUnterkunft } from "../logic.js";
 
@@ -42,8 +45,10 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
     } catch (e) { toast && toast(e.message, "err"); }
   };
   const beenden = async (z) => {
-    const grund = prompt(tt("Grund der Beendigung? (optional)"));
-    if (grund === null) return;
+    const a = await frage({ titel: tt("Zuordnung beenden?"), text: z.name || z.id,
+      eingabe: { label: tt("Grund (optional)"), pflicht: false }, okLabel: tt("Beenden") });
+    if (!a || !a.ok) return;
+    const grund = a.text;
     try {
       await unterkunftZuordnungRepository.beenden(z.id, heute(), akteur, grund || null);
       toast && toast(tt("Zuordnung beendet ✓"));

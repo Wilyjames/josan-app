@@ -77,13 +77,70 @@ const _roh = {
 
   /** Suppression = cascade documentée (Wortlaut 40) : le logement part avec
    *  ses occupations ; seul le Verlauf garde l'acte, motivé. */
+  /** ============================================================
+   *  13.08 · DÉFAUT n°125 — LA MAISON PARTAIT SEULE.
+   *
+   *  Mesuré en finissant S-150 : après avoir supprimé les quatre
+   *  `FINALTEST-UK-*` par l'écran, `state:unterkunft_vertraege` gardait
+   *  quatre références. Des contrats de location rattachés à un logement qui
+   *  n'existe plus — la définition même d'un orphelin, et précisément ce que
+   *  ce scénario cherche.
+   *
+   *  Le dialogue du n°124 promettait pourtant « Verträge & Zuordnungen dieser
+   *  Unterkunft gehen mit ». **La promesse était de moi, et le code ne la
+   *  tenait pas** — la faute exacte que ce journal traque depuis le S-087 :
+   *  un libellé qui annonce plus que la règle.
+   *
+   *  CE QUI PART, ET POURQUOI. Un contrat de location n'a pas d'existence
+   *  sans son logement : il loue CE bien. Une affectation non plus : elle
+   *  loge quelqu'un ICI. Les échéances de paiement suivent leur contrat.
+   *  Rien de tout cela ne survit à la maison — contrairement au Verlauf,
+   *  qui reste : ce qui a eu lieu ne cesse pas d'avoir eu lieu.
+   *  ============================================================ */
   async loeschen(id, akteur, grund) {
     const alt = await _roh.liste();
     const u = alt.find((x) => x.id === id);
     if (!u) return false;
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.filter((x) => x.id !== id) });
+
+    // La cascade — on compte ce qui part, pour le dire au Verlauf.
+    //
+    // n°125 (b) : ces trois magasins sont des ENVELOPPES — `{vertraege:[…]}`,
+    // `{zuordnungen:[…]}`, `{zahlungen:[…]}` — et non des tableaux. Ma
+    // première cascade appelait `.filter()` dessus, et mon banc, écrit sur la
+    // même supposition, le confirmait joyeusement. **Cinquième fois dans ce
+    // journal qu'un banc recopie l'hypothèse au lieu de lire la donnée**
+    // (n°53, n°109, n°120, n°121 — et celle-ci).
+    //
+    // On passe donc par les accesseurs canoniques `_vertraege.liste()` &
+    // consorts : ils SAVENT déballer, et le jour où la forme changera, elle
+    // ne changera qu'à un endroit.
+    const vertraegeAlt = await _vertraege.liste();
+    const meineVertraege = vertraegeAlt.filter((v) => v && v.unterkunftId === id);
+    if (meineVertraege.length)
+      await sSet(UNTERKUNFT_VERTRAG_KEY,
+        { vertraege: vertraegeAlt.filter((v) => !v || v.unterkunftId !== id) });
+
+    const zuordAlt = await _zuordnungen.liste();
+    const meineZuord = zuordAlt.filter((z) => z && z.unterkunftId === id);
+    if (meineZuord.length)
+      await sSet(UNTERKUNFT_ZUORDNUNG_KEY,
+        { zuordnungen: zuordAlt.filter((z) => !z || z.unterkunftId !== id) });
+
+    // Les échéances suivent leur contrat OU portent l'unterkunftId en direct.
+    const vertragIds = new Set(meineVertraege.map((v) => v.id));
+    const zahlAlt = await _zahlungenNeu.liste();
+    const meineZahl = zahlAlt.filter((z) => z
+      && (z.unterkunftId === id || vertragIds.has(z.vertragId)));
+    if (meineZahl.length)
+      await sSet(UNTERKUNFT_ZAHLUNG_KEY, { zahlungen: zahlAlt.filter((z) => !z
+        || (z.unterkunftId !== id && !vertragIds.has(z.vertragId))) });
+
     await logEreignis({ domaene: "unterkunft", aktion: "geloescht", akteur,
-      grund: grund || null, details: { geloescht: [u.name], belegungen: (u.belegungen || []).length } });
+      grund: grund || null,
+      details: { geloescht: [u.name], belegungen: (u.belegungen || []).length,
+        vertraege: meineVertraege.length, zuordnungen: meineZuord.length,
+        zahlungen: meineZahl.length } });
     invalidiere();
     return true;
   },

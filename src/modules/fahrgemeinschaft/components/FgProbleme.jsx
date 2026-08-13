@@ -5,6 +5,9 @@
 // ============================================================
 import { tt } from "../../../i18n.js";
 import { fgProblemRepository } from "../repository.js";
+// n°124 : la boîte de la maison remplace la fenêtre système —
+// invisible en WebView native, et validée d'un geste distrait.
+import { frage } from "../../../lib/frage.js";
 
 const TYP_WORT = {
   fahrer_ausgefallen: "Fahrer ausgefallen", fahrzeug_problem: "Fahrzeug-Problem",
@@ -18,8 +21,10 @@ export default function FgProbleme({ probleme = [], fahrgemeinschaften = [], toa
   const fgVon = (id) => fahrgemeinschaften.find((f) => f.id === id);
 
   const klaeren = async (p) => {
-    const grund = prompt(tt("Wie wurde es gelöst? (bleibt im Verlauf)"));
-    if (grund == null) return;
+    const a = await frage({ titel: tt("Wie wurde es gelöst? (bleibt im Verlauf)"),
+      eingabe: { label: tt("Lösung"), pflicht: true }, okLabel: tt("Geklärt") });
+    if (!a || !a.ok) return;
+    const grund = a.text;
     try {
       await fgProblemRepository.geklaert(p.id, akteur, grund || null);
       toast && toast(tt("Geklärt ✓"));

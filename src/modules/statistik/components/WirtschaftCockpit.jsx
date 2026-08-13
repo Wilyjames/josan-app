@@ -20,6 +20,9 @@ import { pilotUebersicht, wirtschaftsAlarme, ursachenAusVergleich, simulation,
   projektZeitraeume } from "../wirtschaft.js";
 import { defizitAnalyse } from "../logic.js";
 import { notificationsRepository } from "../../notifications/repository.js";
+// n°124 : la boîte de la maison remplace la fenêtre système —
+// invisible en WebView native, et validée d'un geste distrait.
+import { frage } from "../../../lib/frage.js";
 
 const STATUS_FARBE = { rot: "#A2332F", orange: "#B06A22", unvollstaendig: "#6b7280", gruen: "#3E7A4C" };
 const STATUS_WORT = { rot: "Rot", orange: "Orange", unvollstaendig: "Unvollständig", gruen: "Grün" };
@@ -374,8 +377,13 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
   };
   const statusWechsel = async (e, status) => {
     try {
-      const notiz = status === "Abgelehnt" ? prompt(tt("Grund der Ablehnung? (Pflicht)")) : null;
-      if (status === "Abgelehnt" && notiz == null) return;
+      let notiz = null;
+      if (status === "Abgelehnt") {
+        const a = await frage({ titel: tt("Grund der Ablehnung? (Pflicht)"),
+          eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Ablehnen") });
+        if (!a || !a.ok) return;
+        notiz = a.text;
+      }
       const { auswirkungen } = await entscheidungUmsetzen({ id: e.id, status, akteur, notiz, drole });
       const z = auswirkungen.find((a) => a.was === "zyklus");
       toast && toast(tt("Status gesetzt ✓") + (z ? " · " + tt(z.text) : ""));
@@ -387,9 +395,15 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
     return t === "" || isNaN(+t) ? null : +t;
   };
   const wirkung = async (e) => {
-    const k = zahlAus(prompt(tt("Erreichte ERSPARNIS in € (nach Messzeitraum)?"), "0"));
+    const a1 = await frage({ titel: tt("Erreichte ERSPARNIS in € (nach Messzeitraum)?"),
+      eingabe: { label: tt("Ersparnis €"), vorgabe: "0" }, okLabel: tt("Weiter") });
+    if (!a1 || !a1.ok) return;
+    const k = zahlAus(a1.text);
     if (k == null) return;
-    const er = zahlAus(prompt(tt("Erreichter MEHRERLÖS in €?"), "0"));
+    const a2 = await frage({ titel: tt("Erreichter MEHRERLÖS in €?"),
+      eingabe: { label: tt("Mehrerlös €"), vorgabe: "0" }, okLabel: tt("Erfassen") });
+    if (!a2 || !a2.ok) return;
+    const er = zahlAus(a2.text);
     if (er == null) return;
     try {
       const fertig = await entscheidungRepository.wirkungErfassen(e.id, k + er, akteur, null,

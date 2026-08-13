@@ -10927,3 +10927,121 @@ technique.
 ce qui est mesuré ici est le comportement de l'ÉCRAN, sous un profil choisi
 dans l'app. Une vraie session authentifiée sous un compte restreint reste
 nécessaire — **S-136 n'est pas PASS, et ne le sera pas par cette voie.**
+
+---
+
+# 13.08 · S-150, SECONDE PASSE — EFFACER *TOUT* FINALTEST
+
+Décision de Wilfrid : « tu effaces tout de finaltest ». Le journal du matin
+avait laissé 545 références en place pour garder le terrain de S-135/S-136 ;
+S-135 étant joué, la porte s'ouvre.
+
+**Inventaire d'abord** — c'est la leçon du n°122, on ne détruit pas sans
+montrer l'ampleur :
+
+| | |
+|---|---|
+| 8 Baustellen | BAU-001, 002, 005, 006, 007, S141, S143, S143B |
+| 4 Unterkünfte · 5 Mitarbeiter · 2 Projekte | |
+| **545 références** | dans **25 magasins** |
+
+Les 8 Baustellen supprimées par l'écran, une par une, chaque dialogue **relu
+avant de confirmer** (garde-fou : ne jamais valider un dialogue qui ne nomme
+pas un `FINALTEST`). **545 → 299 références.**
+
+Puis la suite a buté trois fois. Chaque butée était un défaut.
+
+## DÉFAUT n°123 — un projet ne pouvait pas être supprimé
+
+`projekteRepository.loeschen(id, akteur, grund)` existe depuis toujours, et
+bien fait : motif obligatoire, écriture sérialisée, journalisation. **Aucun
+écran ne l'appelait.**
+
+```
+grep "\.loeschen(" → aucun appelant pour projekte
+```
+
+Deuxième famille de ce journal — une fonction complète, et personne pour
+l'appeler. Une Maßnahme créée par erreur, un doublon, un projet de test :
+rien ne pouvait en sortir.
+
+**Corrigé** : bouton `🗑 Löschen`, mot `LÖSCHEN`, motif obligatoire. Le
+dialogue dit ce qui part (les Nachträge) **et ce qui reste** (les Baustellen —
+un chantier existe indépendamment de la Maßnahme qui le regroupe, leçon du
+n°121). Mesuré en production :
+
+```
+FINALTEST-PROJEKT-001
+3 Nachtrag/Nachträge · 0 zugeordnete Baustelle(n) bleiben bestehen
+Die Löschung wird im Verlauf protokolliert.
+[Grund (Pflicht)]  [Zum Bestätigen: LÖSCHEN]
+```
+
+Les deux projets supprimés **par ce bouton neuf**.
+
+## DÉFAUT n°124 — les fenêtres système étaient revenues
+
+Cliquer « 🗑 Löschen » sur un logement ne faisait **RIEN**. Le `prompt()` ne
+s'ouvrait pas, et rien ne le disait. Sur une suppression, c'est le pire des
+silences : on clique, on réessaie, on croit l'app cassée.
+
+Décision du 10.08, écrite dans App.jsx : la boîte de la maison « remplace les
+fenêtres système — invisibles en WebView native, incapables de dire ce qu'on
+perd, et validées d'un geste distrait ». **Quatorze survivaient** :
+
+| | |
+|---|---|
+| 10 `prompt()` | Unterkunft, Fahrgemeinschaft, Material, Statistik |
+| 10 `alert()` | App.jsx — dont **trois validations d'Antrag côté Mitarbeiter** |
+
+Les modules Unterkunft et Fahrgemeinschaft sont nés les 07 et 08.08, **après**
+que la règle a été posée ailleurs. **Même motif que le n°121** : un module né
+après la règle ne l'apprend pas tout seul.
+
+Les trois `alert()` de l'`AntragModal` sont les pires : un Mitarbeiter sur son
+téléphone appuyait sur « Senden », rien ne partait, et **rien ne le lui
+disait**. Le refus se lit désormais dans le formulaire, à côté du bouton.
+
+**Attention au remède** : `prompt(message, défaut)` savait PRÉ-REMPLIR — le
+Treffpunkt actuel, le montant dû. Remplacer sans porter `vorgabe` aurait fait
+retaper ces valeurs. *Une correction qui dégrade est une correction ratée.*
+
+Un banc interdit désormais toute fenêtre système dans `src/` — il en a
+d'ailleurs trouvé quatre que mon premier `grep` avait manquées.
+
+## DÉFAUT n°125 — la maison partait seule
+
+Les 4 logements supprimés, l'inventaire montrait :
+
+```
+state:unterkunft            → 0   ✓
+state:unterkunft_vertraege  → 4   ✗
+```
+
+Des contrats de location rattachés à un logement qui n'existe plus : **la
+définition même d'un orphelin**, et exactement ce que S-150 cherche.
+
+Et le dialogue le promettait — « Verträge & Zuordnungen dieser Unterkunft
+gehen mit ». **La promesse était de moi, écrite une heure plus tôt dans le
+n°124, et le code ne la tenait pas.**
+
+**Corrigé** : la suppression emporte contrats, affectations et échéances de
+CETTE maison. Pas celles des autres. Le Verlauf, lui, reste.
+
+### Une cinquième fois la même faute — encore la mienne
+
+Ma première cascade appelait `.filter()` sur `state:unterkunft_vertraege`. La
+production dit autre chose : ces magasins sont des **enveloppes**
+(`{vertraege:[…]}`), pas des tableaux. Et mon banc, écrit sur la même
+supposition, le confirmait joyeusement.
+
+> Après les n°53, n°109, n°120 et n°121, c'est la **cinquième fois** dans ce
+> journal qu'un banc recopie l'hypothèse au lieu de lire la donnée. La
+> quatrième était déjà la mienne. Celle-ci aussi.
+
+La cascade passe désormais par les accesseurs canoniques (`_vertraege.liste()`
+& consorts) : ils savent déballer, et le jour où la forme changera, elle ne
+changera qu'à un endroit. Un banc ⑧ vérifie que les enveloppes restent des
+enveloppes — les réécrire à plat aurait fait lire zéro contrat le lendemain.
+
+**6194/6194**, lint 0.

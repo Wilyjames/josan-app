@@ -18,6 +18,9 @@ import { fahrzeugNutzungssperre } from "../../fuhrpark/logic.js";
 // n°64 : un Treffpunkt peut être un lien de carte très long — texte d'un côté,
 // lien court de l'autre, partout où il s'affiche.
 import { treffpunktTeile, treffpunktLinkLabel } from "../../../lib/treffpunkt.js";
+// n°124 : la boîte de la maison remplace la fenêtre système —
+// invisible en WebView native, et validée d'un geste distrait.
+import { frage } from "../../../lib/frage.js";
 
 const STATUS_FARBE = { Vorschlag: "blue", "Bestätigt": "green", Abgelehnt: "red",
   "Änderung erforderlich": "amber", Problem: "red", Beendet: "slate" };
@@ -131,8 +134,10 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
     } catch (e) { toast && toast(e.message, "err"); }
   };
   const ablehnen = async (v) => {
-    const grund = prompt(tt("Grund der Ablehnung? (Pflicht — bleibt dokumentiert)"));
-    if (grund == null) return;
+    const a = await frage({ titel: tt("Grund der Ablehnung? (Pflicht — bleibt dokumentiert)"),
+      eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Ablehnen") });
+    if (!a || !a.ok) return;
+    const grund = a.text;
     try {
       await fahrgemeinschaftAblehnen({ vorschlag: v, grund, akteur, drole });
       toast && toast(tt("Abgelehnt — dokumentiert, neue Analyse möglich"));
@@ -270,18 +275,26 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                   {f.status === "Bestätigt" &&
                     <button className="btn-ghost sm" title={tt("Treffpunkt / Abfahrt ändern — Beteiligte werden informiert")}
                       onClick={async () => {
-                        const treff = prompt(tt("Neuer Treffpunkt?"), f.treffpunkt || "");
-                        if (treff == null) return;
-                        const zeit = prompt(tt("Neue Abfahrtszeit?"), f.abfahrtZeit || f.uhrzeit || "");
-                        if (zeit == null) return;
+                        const t1 = await frage({ titel: tt("Neuer Treffpunkt?"),
+                          eingabe: { label: tt("Treffpunkt"), vorgabe: f.treffpunkt || "" },
+                          okLabel: tt("Weiter") });
+                        if (!t1 || !t1.ok) return;
+                        const treff = t1.text;
+                        const t2 = await frage({ titel: tt("Neue Abfahrtszeit?"),
+                          eingabe: { label: tt("Abfahrtszeit"), vorgabe: f.abfahrtZeit || f.uhrzeit || "" },
+                          okLabel: tt("Ändern") });
+                        if (!t2 || !t2.ok) return;
+                        const zeit = t2.text;
                         try { await fahrgemeinschaftenRepository.aendern(f.id, { treffpunkt: treff, abfahrtZeit: zeit }, akteur);
                           toast && toast(tt("Geändert — Beteiligte informiert")); }
                         catch (e) { toast && toast(e.message, "err"); }
                       }}>✏ {tt("ändern")}</button>}
                   {f.status === "Bestätigt" &&
                     <button className="btn-ghost sm" onClick={async () => {
-                      const text = prompt(tt("Was ist das Problem? (Pflicht)"));
-                      if (text == null || !text.trim()) return;
+                      const a = await frage({ titel: tt("Was ist das Problem? (Pflicht)"),
+                        eingabe: { label: tt("Problem"), pflicht: true }, okLabel: tt("Melden") });
+                      if (!a || !a.ok || !String(a.text).trim()) return;
+                      const text = a.text;
                       try {
                         await fgProblemRepository.melden({ fgId: f.id, typ: "sonstiges", text }, akteur);
                         await fahrgemeinschaftenRepository.statusSetzen(f.id, "Problem", akteur, text);

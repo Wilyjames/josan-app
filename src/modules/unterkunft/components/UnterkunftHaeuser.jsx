@@ -11,6 +11,23 @@ import { euro } from "../../../lib/format.js";
 import { monthKey } from "../../../lib/dates.js";
 import { unterkunftRepository } from "../repository.js";
 import { unterkunftZuordnen } from "../../../lib/befehle.metier.js";
+// ============================================================
+//  13.08 · DÉFAUT n°124 — LES FENÊTRES SYSTÈME ÉTAIENT REVENUES.
+//
+//  Décision du 10.08, écrite dans App.jsx : la boîte de la maison « remplace
+//  les fenêtres système — invisibles en WebView native, incapables de dire ce
+//  qu'on perd, et validées d'un geste distrait ».
+//
+//  Trouvé en finissant S-150 : dix `prompt()` subsistaient, TOUS dans
+//  Unterkunft et Fahrgemeinschaft — les deux modules nés les 07 et 08.08,
+//  après que la règle a été posée ailleurs. Même motif que le n°121 : un
+//  module né après la règle ne l'apprend pas tout seul.
+//
+//  Mesuré : cliquer « 🗑 Löschen » sur un logement ne faisait RIEN. Le
+//  `prompt()` ne s'ouvrait pas, et rien ne le disait. Sur une suppression,
+//  c'est le pire des silences.
+// ============================================================
+import { frage } from "../../../lib/frage.js";
 import { belegungAm, auslastungAm, kostenJeKopf, zahlungsStand,
   unterkunftStatus, UNTERKUNFT_STATUS, UNTERKUNFT_TYPEN, kapazitaetsBilanz,
   belegungsAnzeige, monatsKostenAm } from "../logic.js";
@@ -199,10 +216,23 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                   {UNTERKUNFT_STATUS.map((s) => <option key={s} value={s}>{tt(s)}</option>)}
                 </select>
                 <button className="btn-ghost sm" onClick={async () => {
-                  const grund = prompt(tt("Grund der Löschung?"));
-                  if (grund == null) return;
-                  await unterkunftRepository.loeschen(u.id, akteur, grund);
-                  toast && toast(tt("Gelöscht — Akt im Verlauf dokumentiert."));
+                  // n°124 : on NOMME la maison, on dit ce qu'elle emporte, et
+                  // on exige le mot — comme pour une Baustelle. Un logement
+                  // supprimé emmène ses contrats et ses affectations.
+                  const a = await frage({
+                    titel: tt("Unterkunft wirklich löschen?"), text: u.name || u.id, gefahr: true,
+                    details: `${u.plaetze || 0} ${tt("Plätze")} · `
+                      + tt("Verträge & Zuordnungen dieser Unterkunft gehen mit.") + "\n\n"
+                      + tt("Die Löschung wird im Verlauf protokolliert."),
+                    wort: tt("LÖSCHEN"), okLabel: tt("OK, löschen"),
+                    eingabe: { label: tt("Grund (Pflicht)"), pflicht: true,
+                      platzhalter: tt("z. B. Testdaten") },
+                  });
+                  if (!a || !a.ok) return;
+                  try {
+                    await unterkunftRepository.loeschen(u.id, akteur, a.text);
+                    toast && toast(tt("Gelöscht — Akt im Verlauf dokumentiert."));
+                  } catch (err) { toast && toast(err.message, "err"); }
                 }}>🗑 {tt("Löschen")}</button>
               </div>
               {beleg && beleg.unterkunftId === u.id &&

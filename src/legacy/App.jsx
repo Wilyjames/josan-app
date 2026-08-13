@@ -2949,7 +2949,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       {!nurLesen&&<button className="btn-dark" onClick={addB}>{I.plus}<span>{tt("Baustelle")}</span></button>}
       {!nurLesen&&<button className="btn-ghost" onClick={()=>copyWeek(wi)}>{I.copy}<span>{tt("Woche kopieren → +7")} {tt("Tage")}</span></button>}
       <button className="btn-ghost" onClick={()=>window.print()}>{I.print}<span>{tt("Drucken")}</span></button>
-      <button className="btn-ghost" onClick={()=>printEinsatzplan(week)}>📄<span>{tt("Plan als PDF")}</span></button>
+      <button className="btn-ghost" onClick={()=>printEinsatzplan(week,toast)}>📄<span>{tt("Plan als PDF")}</span></button>
       {!nurLesen&&<button className="btn-ghost" onClick={async()=>{const {exportBaukastenExcel}=await import("../lib/excel.js");exportBaukastenExcel(data,toast);}}>📊<span>{tt("Excel (Baukasten)")}</span></button>}
       <div className="conf-pill" title={tt("Nur grün bestätigte Schichten zählen in die bestätigten Stunden")}>✓ {best.bilanz.gruen}/{withE.length} {tt("bestätigt")} · {fmtH(best.bilanz.minuten)} h</div>
       {!nurLesen&&<div className="addweek"><input type="date" className="inp" value={newMon} onChange={e=>setNewMon(e.target.value)}/>
@@ -4897,8 +4897,11 @@ function ZuschlagConfig({sd,setStammdaten}){
   </div>);
 }
 // Prestige-Dokument: Einsatzplan der Woche als brandiertes PDF (Baukasten-Format)
-function printEinsatzplan(week){
-  if(!week||!(week.blocks||[]).length){alert("Keine Baustellen in dieser Woche.");return;}
+// n°124 : `sagen` porte le message à l'écran (toast) au lieu d'une fenêtre
+// système. Repli sur console si l'appelant n'en fournit pas — jamais `alert`.
+function printEinsatzplan(week,sagen){
+  const dire=(m)=>{ if(sagen)sagen(m,"warn"); else console.warn("[pdf]",m); };
+  if(!week||!(week.blocks||[]).length){dire(tt("Keine Baustellen in dieser Woche."));return;}
   const mon=revDate(week.monday);const kw=mon?isoWeek(mon):"";
   const dstr=mon?mon.toLocaleDateString(activeLocale())+" – "+new Date(mon.getTime()+6*86400000).toLocaleDateString(activeLocale()):week.tag;
   const cards=(week.blocks||[]).map(b=>{
@@ -4937,13 +4940,14 @@ function printEinsatzplan(week){
     +"<div class=head><div class=bl><img class=logo src=\""+LOGO+"\"><div class=brand>JOSAN<small>BAHNBETRIEB</small></div></div><div class=doc><h1>Einsatzplan · KW "+kw+"</h1><div>"+dstr+"</div></div></div>"
     +cards
     +"<div class=foot>Erstellt am "+now+" · Josan-Bahnbetrieb · Disposition</div></body></html>";
-  const w=window.open("","_blank");if(!w){alert("Bitte Pop-ups erlauben, um die PDF zu erzeugen.");return;}
+  const w=window.open("","_blank");if(!w){dire(tt("Bitte Pop-ups erlauben, um die PDF zu erzeugen."));return;}
   w.document.write(html);w.document.close();setTimeout(()=>{try{w.focus();w.print();}catch{}},400);
 }
 // Prestige-Dokument: Lohnabrechnung als brandiertes PDF (Druck → als PDF speichern)
-function printLohnabrechnung(data,sd,name,mk,ist){
+function printLohnabrechnung(data,sd,name,mk,ist,sagen){
+  const dire=(m)=>{ if(sagen)sagen(m,"warn"); else console.warn("[pdf]",m); };
   const all=allEinsaetze(data).map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date&&e.wirk.zaehlt&&e.name===name&&monthKey(e.date)===mk).sort((a,b)=>a.date-b.date);
-  if(!all.length){alert("Keine Einsätze für "+name+" in "+monthLabel(mk)+".");return;}
+  if(!all.length){dire(tt("Keine Einsätze für")+" "+name+" "+tt("in")+" "+monthLabel(mk)+".");return;}
   const eF=(n)=>(n||0).toLocaleString(activeLocale(),{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
   const hF=(min)=>((min||0)/60).toLocaleString(activeLocale(),{minimumFractionDigits:2,maximumFractionDigits:2});
   let grund=0,zusum=0,brutto=0,neth=0;const zuAgg={};
@@ -4974,7 +4978,7 @@ function printLohnabrechnung(data,sd,name,mk,ist){
     +"<div class=sum><div class='srow h'><span>Abrechnung</span><span></span></div><div class=srow><span>Grundlohn</span><span>"+eF(grund)+"</span></div>"+zuBreak+"<div class=srow><span><b>Zuschläge gesamt</b></span><span><b>"+eF(zusum)+"</b></span></div><div class='srow big'><span>Brutto gesamt</span><span>"+eF(brutto)+"</span></div></div>"
     +"<div class=foot>Erstellt am "+now+" · Josan-Bahnbetrieb · Grundlage: Einsatzplanung, Stundenlöhne und Zuschlagsregeln (Nacht/Sonntag/Feiertag). Diese Aufstellung dient der Kalkulation und ersetzt keine amtliche Lohn- und Gehaltsabrechnung.</div>"
     +"</body></html>";
-  const w=window.open("","_blank");if(!w){alert("Bitte Pop-ups erlauben, um die PDF zu erzeugen.");return;}
+  const w=window.open("","_blank");if(!w){dire(tt("Bitte Pop-ups erlauben, um die PDF zu erzeugen."));return;}
   w.document.write(html);w.document.close();setTimeout(()=>{try{w.focus();w.print();}catch{}},400);
 }
 function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist}){
@@ -5127,7 +5131,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
     <div className="plan-toolbar no-print">
       <select className="inp" style={{maxWidth:260}} value={selMa} onChange={e=>setSelMa(e.target.value)}>
         {sd.mitarbeiter.map(m=><option key={m.id} value={m.name}>{m.name}</option>)}</select>
-      <button className="btn-dark sm" onClick={()=>printLohnabrechnung(data,sd,selMa,mk,ist)}>📄 <span>{tt("Lohnabrechnung als PDF")}</span></button>
+      <button className="btn-dark sm" onClick={()=>printLohnabrechnung(data,sd,selMa,mk,ist,toast)}>📄 <span>{tt("Lohnabrechnung als PDF")}</span></button>
     </div>
     <Sec n="W" t={`WOCHEN-VERLAUF — ${selMa.toUpperCase()}`} sub="Alle Wochen, in denen der Mitarbeiter gearbeitet hat.">
       {Object.keys(maWochen).length?<div className="table-scroll"><table className="tbl">
@@ -7366,15 +7370,21 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts}){
   const[detail,setDetail]=useState("");const[betrag,setBetrag]=useState("");
   const[art,setArt]=useState("Urlaub");
   const fRef=useRef();const[fname,setFname]=useState("");const[busy,setBusy]=useState(false);
+  // n°124 : ces trois refus passaient par `alert()` — invisible en WebView
+  // native. Un Mitarbeiter sur son téléphone appuyait sur « Senden », rien ne
+  // partait, et RIEN ne le lui disait. Le message vit maintenant DANS le
+  // formulaire, à côté du bouton qui vient d'être refusé.
+  const[fehler,setFehler]=useState("");
   const ok=async()=>{
-    if((typ==="urlaub"||typ==="krank")&&!von)return alert(tt("Bitte Datum wählen."));
-    if(typ==="vorschuss"&&!betrag)return alert(tt("Bitte Betrag angeben."));
-    if(typ==="tausch"&&!von)return alert(tt("Bitte Schicht wählen."));
+    setFehler("");
+    if((typ==="urlaub"||typ==="krank")&&!von)return setFehler(tt("Bitte Datum wählen."));
+    if(typ==="vorschuss"&&!betrag)return setFehler(tt("Bitte Betrag angeben."));
+    if(typ==="tausch"&&!von)return setFehler(tt("Bitte Schicht wählen."));
     let fileAtt;
     const f=fRef.current?.files?.[0];
     if((typ==="krank"||typ==="urlaub")&&f){setBusy(true);
       try{fileAtt=await prepFile(f,1400);}
-      catch(err){setBusy(false);return alert(err.message);}}
+      catch(err){setBusy(false);return setFehler(err.message);}}
     onSubmit(typ,{von:typ==="tausch"?undefined:(von||undefined),bis:typ==="tausch"?undefined:(bis||von||undefined),
       art:typ==="urlaub"?art:undefined,
       betrag:betrag?+betrag:undefined,fileAtt,
@@ -7392,7 +7402,7 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts}){
             re-téléverse ci-dessous (3), envoie (4) et suit le statut (5). */}
         {vorlage&&<button type="button" className="linkbtn no-print" style={{marginBottom:6}}
           onClick={async()=>{const f=await getFile(vorlage.fileId);
-            if(!f)return alert(tt("Datei nicht gefunden"));
+            if(!f)return setFehler(tt("Datei nicht gefunden"));
             downloadDataUrl(vorlage.fname||"Urlaubsantrag-Vorlage",f.data);}}>
           📥 {tt("Offizielle Vorlage herunterladen")} ({vorlage.fname})</button>}
         {/* Cahier §12 (Bloc 4.5) : le MODÈLE téléchargeable — rempli des
@@ -7457,6 +7467,12 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts}){
         <label className="lbl">{tt("Tausch-Wunsch (mit wem / warum)")}</label>
         <textarea className="inp ta" rows={3} value={detail} onChange={e=>setDetail(e.target.value)} placeholder={tt("z. B. mit Saad tauschen — Familientermin")}/>
         <div className="hint" style={{marginTop:8}}>{tt("Die Einsatzleitung entscheidet und trägt den Plan um — die Antwort siehst du hier unter „Anträge“.")}</div></>}
+      {/* n°124 : le refus se lit LÀ, juste au-dessus du bouton qui vient
+          d'être appuyé. L'`alert()` d'avant ne s'ouvrait pas en WebView
+          native : le Mitarbeiter appuyait, rien ne partait, rien ne le
+          disait. Un refus muet vaut une panne. */}
+      {fehler&&<div className="hint" role="alert"
+        style={{marginTop:10,color:C.red,fontWeight:800}}>⚠ {fehler}</div>}
       <div className="m-actions">
         <button className="btn-ghost" onClick={onClose} disabled={busy}>{tt("Abbrechen")}</button>
         <button className="btn-prim" style={{width:"auto"}} onClick={ok} disabled={busy}>{busy?tt("Wird gesendet …"):tt("Senden")}</button></div>

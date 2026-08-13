@@ -25,6 +25,9 @@ import {
 // source pour l'écran et le repository.
 import { NACHTRAG_UEBERGANG, nachtragUebersicht, forecast, nachtragErkennen } from "../nachtrag.js";
 import { rechteDienst } from "../../../lib/dienste.js";
+// n°123 : la boîte de la maison — jamais `window.confirm`, invisible en
+// WebView native et incapable de dire ce qu'on perd.
+import { frage } from "../../../lib/frage.js";
 import { nachtragEinreichen } from "../../../lib/befehle.metier.js";
 
 const CODES = FUNKTIONEN.map(fnCode);
@@ -198,6 +201,33 @@ export default function ProjekteBereich({ data, drole, toast }) {
   const sollSetzen = async (patch) => {
     try { await projekteRepository.aendern(projekt.id, patch, akteur); }
     catch (e) { toast && toast(e.message, "err"); }
+  };
+  /** n°123 — la porte de sortie d'une Maßnahme.
+   *
+   *  On NOMME le projet et ce qu'il emporte (ses Nachträge), on exige le mot
+   *  LÖSCHEN comme pour une Baustelle, et on demande le MOTIF — que le
+   *  repository réclame déjà et qui part au Verlauf. Une suppression sans
+   *  raison consignée est une trace qui ne sert à personne six mois plus tard.
+   *
+   *  Ce qui NE part pas : les Baustellen du projet. Un chantier existe
+   *  indépendamment de la Maßnahme qui le regroupe — c'est la leçon du n°121,
+   *  où confondre les deux aurait détruit ce que personne n'avait demandé. */
+  const projektLoeschen = async () => {
+    const nomme = projekt.titel || projekt.pnr || projekt.id;
+    const a = await frage({
+      titel: tt("Projekt wirklich löschen?"), text: nomme, gefahr: true,
+      details: `${projektNachtraege.length} ${tt("Nachtrag/Nachträge")} · `
+        + `${(projekt.baustellen || []).length} ${tt("zugeordnete Baustelle(n) bleiben bestehen")}\n\n`
+        + tt("Die Löschung wird im Verlauf protokolliert."),
+      wort: tt("LÖSCHEN"), okLabel: tt("OK, löschen"),
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, platzhalter: tt("z. B. Testdaten") },
+    });
+    if (!a || !a.ok) return;
+    try {
+      await projekteRepository.loeschen(projekt.id, akteur, a.text);
+      setOffenId(null); setAufgeklappt(null);
+      toast && toast(tt("Projekt gelöscht ✓"));
+    } catch (e) { toast && toast(e.message, "err"); }
   };
   const erfassen = async (k) => {
     try {
@@ -391,6 +421,23 @@ export default function ProjekteBereich({ data, drole, toast }) {
           <span className="sec-t">{projekt.titel || projekt.pnr}</span>
           <span className="grow" />
           <button className="btn-ghost sm no-print" style={{ margin: "0 6px" }} onClick={projektPdf}>📄 {tt("PDF")}</button>
+          {/* ============================================================
+              13.08 · DÉFAUT n°123 — UN PROJET NE POUVAIT PAS ÊTRE SUPPRIMÉ.
+
+              Trouvé en finissant S-150 : `projekteRepository.loeschen()`
+              existe depuis toujours — motif obligatoire, journalisation,
+              écriture sérialisée — et **aucun écran ne l'appelait**. Une
+              Maßnahme créée par erreur, un doublon, un projet de test :
+              rien ne pouvait en sortir. Deuxième famille de ce journal :
+              une fonction complète, et personne pour l'appeler.
+
+              Le garde-fou est celui des Baustellen — le mot LÖSCHEN — plus
+              le MOTIF, que le repository exige déjà et qui part au Verlauf.
+              ============================================================ */}
+          {darfSchreiben && (
+            <button className="btn-ghost sm no-print danger" style={{ marginRight: 6 }}
+              onClick={projektLoeschen}>🗑 {tt("Löschen")}</button>
+          )}
           <button className="btn-ghost sm no-print" style={{ marginRight: 10 }} onClick={() => { setOffenId(null); setAufgeklappt(null); }}>← {tt("Alle Projekte")}</button>
         </div>
         <div className="sec-b">

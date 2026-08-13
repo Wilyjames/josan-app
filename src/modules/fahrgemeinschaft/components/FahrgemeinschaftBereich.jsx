@@ -28,6 +28,9 @@ import FgVorschlaege from "./FgVorschlaege.jsx";
 import FgNichtOptimiert from "./FgNichtOptimiert.jsx";
 import FgProbleme from "./FgProbleme.jsx";
 import FgStatistik from "./FgStatistik.jsx";
+// n°124 : la boîte de la maison remplace la fenêtre système —
+// invisible en WebView native, et validée d'un geste distrait.
+import { frage } from "../../../lib/frage.js";
 
 const heute = () => new Date().toISOString().slice(0, 10);
 
@@ -240,10 +243,18 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
                     onClick={async () => { await fahrgemeinschaftRepository.aussteigen(f.id, m.maId || m.name, akteur); toast && toast(tt("Ausgestiegen")); }}>
                     ↩ {m.name || m.maId}</button>))}
                 <button className="btn-ghost sm" onClick={async () => {
-                  const grund = prompt(tt("Grund der Löschung?"));
-                  if (grund == null) return;
-                  await fahrgemeinschaftRepository.loeschen(f.id, akteur, grund);
-                  toast && toast(tt("Fahrt gelöscht — Akt im Verlauf."));
+                  const a = await frage({
+                    titel: tt("Fahrt wirklich löschen?"),
+                    text: `${f.datum || ""} · ${f.fahrer || f.id}`, gefahr: true,
+                    details: `${(f.mitfahrer || []).length} ${tt("Mitfahrer")} · `
+                      + tt("Die Löschung wird im Verlauf protokolliert."),
+                    wort: tt("LÖSCHEN"), okLabel: tt("OK, löschen"),
+                    eingabe: { label: tt("Grund (Pflicht)"), pflicht: true } });
+                  if (!a || !a.ok) return;
+                  try {
+                    await fahrgemeinschaftRepository.loeschen(f.id, akteur, a.text);
+                    toast && toast(tt("Fahrt gelöscht — Akt im Verlauf."));
+                  } catch (err) { toast && toast(err.message, "err"); }
                 }}>🗑</button>
               </div>
             </div>))}

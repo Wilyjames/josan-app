@@ -36,7 +36,10 @@ export default function Bestaetigen({
 }) {
   const okRef = useRef();
   const [wortEingabe, setWortEingabe] = useState("");
-  const [freitext, setFreitext] = useState("");
+  // n°124 : `prompt(message, défaut)` savait pré-remplir. En remplaçant les
+  // fenêtres système, on aurait fait retaper le Treffpunkt actuel ou le
+  // montant dû — une correction qui dégrade est une correction ratée.
+  const [freitext, setFreitext] = useState((eingabe && eingabe.vorgabe) || "");
   const [kopiert, setKopiert] = useState(false);
   // Un texte OBLIGATOIRE bloque aussi le bouton — c'est la leçon du n°19 :
   // un motif que l'on peut sauter n'est pas un motif.

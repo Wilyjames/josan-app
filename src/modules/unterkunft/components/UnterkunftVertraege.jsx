@@ -14,6 +14,9 @@ import { monthKey } from "../../../lib/dates.js";
 import { unterkunftVertragRepository, unterkunftZahlungRepository,
   unterkunftRegelnRepository } from "../repository.js";
 import { zahlungStatus, zahlungDifferenz, kuendigungsDeadline, VERTRAG_ZYKLEN } from "../logic.js";
+// n°124 : la boîte de la maison remplace la fenêtre système —
+// invisible en WebView native, et validée d'un geste distrait.
+import { frage } from "../../../lib/frage.js";
 
 const heute = () => new Date().toISOString().slice(0, 10);
 const FORM_LEER = { unterkunftId: "", partner: "", von: "", bis: "", betrag: "",
@@ -39,8 +42,11 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
     } catch (e) { toast && toast(e.message, "err"); }
   };
   const beenden = async (v) => {
-    const grund = prompt(tt("Grund der Beendigung?"));
-    if (grund == null) return;
+    const a = await frage({ titel: tt("Vertrag beenden?"), text: v.name || v.id,
+      details: tt("Der Vertrag bleibt dokumentiert — nur die Laufzeit endet."),
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true }, okLabel: tt("Beenden") });
+    if (!a || !a.ok) return;
+    const grund = a.text;
     try {
       await unterkunftVertragRepository.beenden(v.id, heute(), akteur, grund);
       toast && toast(tt("Vertrag beendet — bleibt dokumentiert."));
@@ -53,16 +59,25 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
     } catch (e) { toast && toast(e.message, "err"); }
   };
   const erfassen = async (z) => {
-    const betrag = prompt(tt("Gezahlter Betrag €?"), String(zahlungDifferenz(z) || z.betragSoll));
-    if (betrag == null || !(+betrag > 0)) return;
+    const a = await frage({ titel: tt("Gezahlter Betrag €?"), text: z.monat || "",
+      eingabe: { label: tt("Betrag €"), pflicht: true,
+        vorgabe: String(zahlungDifferenz(z) || z.betragSoll) }, okLabel: tt("Erfassen") });
+    if (!a || !a.ok) return;
+    const betrag = String(a.text).replace(",", ".");
+    if (!(+betrag > 0)) return;
     try {
       await unterkunftZahlungRepository.erfassen(z.id, { betrag: +betrag }, akteur);
       toast && toast(tt("Zahlung erfasst ✓"));
     } catch (e) { toast && toast(e.message, "err"); }
   };
   const klaerung = async (z, an) => {
-    const grund = an ? prompt(tt("Was ist zu klären? (Pflicht)")) : null;
-    if (an && (grund == null || !grund.trim())) return;
+    let grund = null;
+    if (an) {
+      const a = await frage({ titel: tt("Was ist zu klären? (Pflicht)"), text: z.monat || "",
+        eingabe: { label: tt("Klärungsgrund"), pflicht: true }, okLabel: tt("In Klärung setzen") });
+      if (!a || !a.ok || !String(a.text).trim()) return;
+      grund = a.text;
+    }
     try {
       await unterkunftZahlungRepository.klaerung(z.id, an, akteur, grund);
       toast && toast(an ? tt("In Klärung gesetzt") : tt("Klärung aufgehoben"));

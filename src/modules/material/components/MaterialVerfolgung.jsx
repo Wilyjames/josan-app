@@ -741,7 +741,10 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                       {admin&&<td className="no-print">
                         {b.typ === "ausgabe" && !b.storniert &&
                           <button className="linkbtn no-print" title={tt("Ausgabe stornieren — Menge kehrt ins Lager zurück, die Buchung bleibt dokumentiert")}
-                            onClick={async()=>{const grund=prompt(tt("Grund des Stornos?"));if(grund==null||!grund.trim())return;
+                            onClick={async()=>{const a=await frage({titel:tt("Grund des Stornos?"),
+                              text:`${b.artikel||""} · ${b.menge||""}`,
+                              eingabe:{label:tt("Grund"),pflicht:true},okLabel:tt("Stornieren")});
+                              if(!a||!a.ok||!String(a.text).trim())return;const grund=a.text;
                               try{await mat.ausgabeStornieren(b.id, wer, grund);toast&&toast(tt("Storniert — Menge zurück im Lager ✓"));}
                               catch(err){toast&&toast(err.message,"err");}}}>↩ {tt("Storno")}</button>}
                         {" "}<button className="linkbtn del" onClick={()=>journalLoeschen(b)}>🗑</button></td>}
