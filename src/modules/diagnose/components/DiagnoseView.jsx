@@ -26,7 +26,7 @@ import { lnManagementListe, arbeitsliste } from "../../ln/management.js";
 import { getFehler, clearFehler, DIAG_MAX } from "../errorLog.js";
 import { backupHerunterladen, backupWiederherstellen, backupPruefen, dashboardsZuruecksetzen, dashboardResetAudit,
   letztesResetBackup, letztesResetBackupWiederherstellen, adminProtokolleLoeschen } from "../../../lib/backup.js";
-import { verwaisteBaustellendatenBereinigen } from "../../../lib/baustelleCascade.js";
+import { verwaisteBaustellendatenBereinigen, verwaisteBaustellenFinden } from "../../../lib/baustelleCascade.js";
 import {
   STUFE, schlimmsteStufe, speicherStatistik, fmtBytes,
   anomalienKarten, anomalienGesamt, fehlerZusammenfassung, hatSpeicherWarnung, synchroStatus,
@@ -412,8 +412,20 @@ export default function DiagnoseView(props) {
   };
 
   const baustellenWaisenLeeren = async () => {
-    if (!await frage({ titel: tt("Alle Daten zu Baustellen löschen, die nicht mehr im realen Einsatzplan vorkommen?"),
-      details: tt("Fuhrpark, Material/QR, Kosten, Kraftstoff, Dateien und Benachrichtigungen werden bereinigt.")
+    // n°122 : ON MONTRE AVANT DE DEMANDER. Ce dialogue exigeait le mot
+    // LÖSCHEN sans dire ni combien ni lesquels — alors que supprimer UN
+    // chantier, cent fois moins grave, nomme le sien. Mesuré en production :
+    // il aurait effacé les données de 215 chantiers réels, dont un seul de
+    // test. On ne fait pas taper un mot magique pour un acte dont on cache
+    // l'ampleur.
+    const namen = await verwaisteBaustellenFinden(props.data?.weeks || []);
+    if (!namen.length) { toast && toast(tt("Keine verwaisten Baustellendaten gefunden")); return; }
+    const liste = namen.slice(0, 12).join(" · ")
+      + (namen.length > 12 ? ` … (+${namen.length - 12})` : "");
+    if (!await frage({ titel: `${namen.length} ${tt("Baustellen werden vollständig bereinigt")}`,
+      details: liste
+        + "\n\n" + tt("Fuhrpark, Material/QR, Kosten, Kraftstoff, Dateien und Benachrichtigungen werden bereinigt.")
+        + "\n" + tt("Betroffen ist ALLES, was nicht in den geladenen Planwochen steht — auch alte, echte Baustellen.")
         + "\n" + tt("Vorher wird automatisch ein Backup erstellt."),
       wort: tt("LÖSCHEN") })) return;
     setBkBusy(true);

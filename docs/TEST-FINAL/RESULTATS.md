@@ -10703,3 +10703,136 @@ survient **que** sur des données corrompues, puisque la liste des maisons
 
 **Terrain rendu** : `state:unterkunft` restauré à l'instantané — les quatre
 maisons sont là, l'écran affiche `0/22 · 3 geplant · 19 frei`.
+
+---
+
+# 13.08 · S-150 — SUPPRESSION PAR LES CHEMINS NORMAUX · DÉFAUTS n°121 ET n°122
+
+**Exigence** : *« Admin · EL · Verwaltung · Fuhrpark — le nettoyage est
+lui-même une conséquence métier — **aucun orphelin**. »*
+
+## « Aucun orphelin » ≠ « tout effacé »
+
+Écrit avant de mesurer, parce que c'est ce qui décide du scénario : ce qui
+**pointe** vers l'objet disparu doit partir ; le **Verlauf** doit rester — ce
+qui a eu lieu ne cesse pas d'avoir eu lieu parce qu'on supprime. Un Verlauf
+qui garde le nom d'un chantier supprimé n'est pas un orphelin, c'est une
+trace. Un coût rattaché à un chantier qui n'existe plus, si.
+
+## Le geste : `FINALTEST-BAU-003`, supprimé par l'écran
+
+Le garde-fou est exemplaire — il **nomme** le chantier, liste les domaines
+touchés (*« Material/QR · Rückgaben · LN · Dateien · Zuordnungen ·
+Benachrichtigungen »*), avertit que la portée est l'app entière, et exige de
+taper `LÖSCHEN`.
+
+| Magasin | avant | après |
+|---|---|---|
+| plan | 1 | **0** ✓ |
+| `state:finanzen` | 1 | **0** ✓ |
+| `state:notifv2` | 11 | **2** ✓ — et les 2 restantes *annoncent* la suppression |
+| `state:eventlog` | 4 | 1 — la trace de la suppression |
+| **`state:unterkunft`** | 1 | **1** ✗ |
+| **`state:unterkunft_zuordnungen`** | 2 | **2** ✗ |
+
+## DÉFAUT n°121 — les modules nés après la cascade n'y sont jamais entrés
+
+Le dialogue promet « Zuordnungen ». Les Zuordnungen d'Unterkunft sont restées.
+
+La cause n'est pas un oubli de logique : le module Unterkunft est né le 07.08,
+**la cascade ne l'a jamais appris**. Comptage : 38 clés lues par la cascade,
+38 clés du backup jamais lues. Six d'entre elles portent réellement un nom de
+chantier — `unterkunft`, `unterkunft_zuordnungen`, les trois clés plurielles
+de Fahrgemeinschaft, et `projekte`.
+
+**Et la sémantique n'est pas la même pour toutes** — c'est le cœur de la
+correction. Une maison SURVIT au chantier : on efface son rattachement, on ne
+la supprime pas. Un projet aussi. Une réservation de lits pour un chantier
+disparu, elle, n'a plus d'objet. Confondre les deux détruirait ce que
+personne n'a demandé de détruire.
+
+### Une quatrième fois la même faute — la mienne, cette fois
+
+Mon premier correctif traitait `projekte` comme portant un champ `baustelle`.
+La production dit autre chose : un Projekt porte `baustellen`, **un tableau**.
+Et mon banc, écrit sur la même supposition, le confirmait joyeusement.
+
+> Après les n°53, n°109 et n°120, c'est la quatrième fois dans ce journal
+> qu'un banc **recopie l'hypothèse au lieu de lire la donnée**. Les trois
+> premières fois, c'était le code d'un autre. Celle-ci était la mienne.
+
+Corrigé : les deux formes sont traitées, et le banc lit la vraie structure.
+
+### Mesuré après correction — bundle `index-CKoZhhV9.js`
+
+`FINALTEST-BAU-004` supprimé par l'écran (il portait une Zuordnung Unterkunft
+**et** une référence Projekt) :
+
+| Magasin | Réfs BAU-004 |
+|---|---|
+| `unterkunft_zuordnungen` · `projekte` · `finanzen` · `fahrgemeinschaft*` | **0** |
+| `notifv2` · `eventlog` | 1 chacun — l'avis et la trace **de la suppression** |
+
+Et le projet **survit** : `FINALTEST-PROJEKT-002`, budget `3 000 €` intact,
+`baustellen: []`. Ce qui n'a plus d'objet part ; ce qui vit reste, moins le
+lien mort.
+
+## DÉFAUT n°122 — la plus dangereuse des deux suppressions était la moins bavarde
+
+Le SOLL ⑥ faisait du détecteur d'orphelins de l'app le juge : *« s'il trouve
+quelque chose après une suppression normale, c'est que la cascade a laissé un
+trou »*. Le détecteur avait **le même angle mort** — il balayait `STATE_KEYS`,
+qui ne contient pas les clés Unterkunft. Élargi à `BACKUP_KEYS`.
+
+**Et c'est en l'élargissant que j'ai vu bien pire.** Avant de cliquer, j'ai
+calculé ce que le bouton effacerait :
+
+> **215 chantiers réels** — Frankfurt Hbf, Mainz, Saarbrücken, Koblenz,
+> Würzburg… — parce que « actif » veut dire « présent dans les semaines du
+> plan », et que le plan n'en contient plus que **deux**. Un seul des noms
+> était un artefact de test.
+
+Comparons les deux dialogues :
+
+| Action | Ce qu'elle annonce | Portée réelle |
+|---|---|---|
+| supprimer UN chantier | le **nomme**, liste les domaines, exige `LÖSCHEN` | 1 |
+| « Verwaiste Baustellendaten löschen » | ni nom, ni nombre — exige `LÖSCHEN` | **231** |
+
+> **On ne fait pas taper un mot magique pour un acte dont on cache
+> l'ampleur.** Le mécanisme n'était pas faux au sens de sa définition : il
+> était aveugle.
+
+**Corrigé** : `verwaisteBaustellenFinden` calcule la liste **sans rien
+détruire**, et l'écran la montre AVANT de demander. Mesuré sur
+`index-CtqmfyHG.js` :
+
+```
+🗑 231 Baustellen werden vollständig bereinigt
+Altenglan · Aschaffenburg · Auto · Babenhausen · Bacharach · … (+219)
+Betroffen ist ALLES, was nicht in den geladenen Planwochen steht
+— auch alte, echte Baustellen.
+```
+
+**Annulé.** Rien n'a été détruit — et c'est le résultat que je voulais : le
+dialogue m'a permis de refuser en connaissance de cause, ce qui était
+impossible une heure plus tôt.
+
+## Ce que j'ai réparé à la main, et pourquoi je le dis
+
+Les deux orphelins que mon propre test avait créés sur BAU-003 (le
+rattachement de `FINALTEST-UK-02` et ses deux Zuordnungen) ont été remis à
+zéro **directement au magasin** — exactement ce que la cascade corrigée aurait
+fait. Ce n'est pas une mesure du scénario, c'est une réparation de mon
+passage. Les quatre maisons sont intactes.
+
+## Portée du scénario, assumée
+
+Je n'ai pas effacé les 766 références `FINALTEST`. La question de S-150 est
+*« la suppression laisse-t-elle des orphelins ? »* — elle se prouve sur des
+cas riches, pas sur du volume. Et l'effacement massif aurait détruit le
+terrain dont les réserves S-135/S-136 auront besoin le jour où un compte de
+test existera.
+
+7 mesures neuves (`n121-kaskade-kennt-die-neuen-module.test.js`).
+**6170/6170**, lint 0.

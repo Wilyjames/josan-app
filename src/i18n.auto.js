@@ -1,6 +1,8 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Baustellen werden vollständig bereinigt": "chantiers vont être entièrement nettoyés",
+    "Betroffen ist ALLES, was nicht in den geladenen Planwochen steht — auch alte, echte Baustellen.": "Cela concerne TOUT ce qui n’est pas dans les semaines de plan chargées — y compris d’anciens chantiers bien réels.",
     "Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert.": "Un autre appareil a été plus rapide — ta modification n’a PAS été enregistrée. La vue va être actualisée.",
     "AU-Bescheinigung fehlt noch": "Le certificat d’arrêt de travail manque encore",
     "Bitte reiche die Arbeitsunfähigkeitsbescheinigung nach.": "Merci de transmettre le certificat d’arrêt de travail.",
@@ -4114,6 +4116,8 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Baustellen werden vollständig bereinigt": "construction sites will be completely purged",
+    "Betroffen ist ALLES, was nicht in den geladenen Planwochen steht — auch alte, echte Baustellen.": "This affects EVERYTHING not present in the loaded plan weeks — including old, genuine construction sites.",
     "Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert.": "Another device was faster — your change was NOT saved. The view will be refreshed.",
     "AU-Bescheinigung fehlt noch": "Sick note still missing",
     "Bitte reiche die Arbeitsunfähigkeitsbescheinigung nach.": "Please submit your sick note.",
@@ -8227,6 +8231,8 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Baustellen werden vollständig bereinigt": "şantiye tamamen temizlenecek",
+    "Betroffen ist ALLES, was nicht in den geladenen Planwochen steht — auch alte, echte Baustellen.": "Yüklenen plan haftalarında olmayan HER ŞEY etkilenir — eski, gerçek şantiyeler dâhil.",
     "Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert.": "Başka bir cihaz daha hızlıydı — değişikliğin KAYDEDİLMEDİ. Görünüm yenilenecek.",
     "AU-Bescheinigung fehlt noch": "İş göremezlik belgesi hâlâ eksik",
     "Bitte reiche die Arbeitsunfähigkeitsbescheinigung nach.": "Lütfen iş göremezlik belgeni ilet.",
@@ -12340,6 +12346,8 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Baustellen werden vollständig bereinigt": "budowy zostaną całkowicie wyczyszczone",
+    "Betroffen ist ALLES, was nicht in den geladenen Planwochen steht — auch alte, echte Baustellen.": "Dotyczy WSZYSTKIEGO, czego nie ma w załadowanych tygodniach planu — także starych, prawdziwych budów.",
     "Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert.": "Inne urządzenie było szybsze — Twoja zmiana NIE została zapisana. Widok zostanie odświeżony.",
     "AU-Bescheinigung fehlt noch": "Brakuje jeszcze zwolnienia lekarskiego",
     "Bitte reiche die Arbeitsunfähigkeitsbescheinigung nach.": "Prosimy o dostarczenie zwolnienia lekarskiego.",
@@ -16453,6 +16461,8 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Baustellen werden vollständig bereinigt": "șantiere vor fi curățate complet",
+    "Betroffen ist ALLES, was nicht in den geladenen Planwochen steht — auch alte, echte Baustellen.": "Afectează TOT ce nu se află în săptămânile de plan încărcate — inclusiv șantiere vechi, reale.",
     "Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert.": "Alt dispozitiv a fost mai rapid — modificarea ta NU a fost salvată. Vizualizarea va fi reîmprospătată.",
     "AU-Bescheinigung fehlt noch": "Certificatul medical lipsește încă",
     "Bitte reiche die Arbeitsunfähigkeitsbescheinigung nach.": "Vă rugăm să transmiteți certificatul medical.",

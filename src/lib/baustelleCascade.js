@@ -8,7 +8,7 @@ import { logEreignis } from "./verlauf.js";
 import { clean, slug } from "./format.js";
 import { queryClient } from "../data/queryClient.js";
 import { blockHatEinsatz, aktiveBaustellenNamen } from "./woche.js";
-import { STATE_KEYS, sammleBackup, AUTO_RESET_BACKUP_KEY } from "./backup.js";
+import { BACKUP_KEYS, sammleBackup, AUTO_RESET_BACKUP_KEY } from "./backup.js";
 import { planungRepository } from "../data/repositories/planung.js";
 
 export const BAUSTELLE_DELETE_AUDIT_KEY = "state:baustelle_delete_audit";
@@ -183,6 +183,35 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
     "state:eventlog", "state:planungsfaelle", "state:dispomsgs", "state:msgs", "state:antraege",
     "state:showroom", "state:lohn", "state:finanzen", "state:verwaltung", "state:statistik",
     "state:fuhrpark", "app:stammdaten", "state:notation", "state:notifv2", "state:notifstatus",
+    // ============================================================
+    //  13.08 · DÉFAUT n°121 (S-150) — LES MODULES NÉS APRÈS LA CASCADE
+    //  N'Y SONT JAMAIS ENTRÉS.
+    //
+    //  Le dialogue de suppression PROMET, mot pour mot : « Material/QR ·
+    //  Rückgaben · LN · Dateien · **Zuordnungen** · Benachrichtigungen ».
+    //  Mesuré en supprimant FINALTEST-BAU-003 par l'écran :
+    //
+    //      plan            0     ✓
+    //      finanzen    1 → 0     ✓
+    //      notifv2    11 → 2     ✓ (les 2 restantes ANNONCENT la suppression)
+    //      unterkunft  1 → 1     ✗ une maison pointe encore le chantier
+    //      unterkunft_zuordnungen 2 → 2  ✗ des lits restent réservés pour lui
+    //
+    //  La cause n'est pas un oubli de logique : le module Unterkunft est né
+    //  le 07.08, la cascade ne l'a jamais appris. Six magasins portent un nom
+    //  de chantier et aucun n'était lu ici — Unterkunft (×2), les trois clés
+    //  plurielles de Fahrgemeinschaft, et Projekte.
+    //
+    //  ET LA SÉMANTIQUE N'EST PAS LA MÊME POUR TOUS. Une maison SURVIT au
+    //  chantier : on efface son rattachement, on ne la supprime pas. Une
+    //  réservation de lits pour un chantier disparu, elle, n'a plus d'objet.
+    //  Un projet survit aussi ; c'est sa ligne vers ce chantier qui part.
+    //  Confondre les deux détruirait des données que personne n'a demandé
+    //  de détruire.
+    // ============================================================
+    "state:unterkunft", "state:unterkunft_zuordnungen",
+    "state:fahrgemeinschaften", "state:fahrgemeinschaft_vorschlaege",
+    "state:fahrgemeinschaft_probleme", "state:projekte",
     BAUSTELLE_DELETE_AUDIT_KEY];
   const geladen = new Map(await Promise.all(LESE_KEYS.map(async (k) => [k, await sGet(k, null)])));
   const lese = (k, def) => { const v = geladen.get(k); return (v === null || v === undefined) ? def : v; };
@@ -356,6 +385,56 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
     for (const [feld, value] of Object.entries(neu)) if (Array.isArray(value)) neu[feld] = filterListe(value, plan, removed);
     await schreibe(key, neu);
   }
+  // n°121 — les trois clés PLURIELLES de Fahrgemeinschaft (nées après la
+  // cascade, à côté de `state:fahrgemeinschaft` qui, lui, y était déjà) : un
+  // covoiturage, une proposition ou un incident attachés à un chantier
+  // supprimé n'ont plus de destination.
+  for (const key of ["state:fahrgemeinschaften", "state:fahrgemeinschaft_vorschlaege",
+    "state:fahrgemeinschaft_probleme", "state:unterkunft_zuordnungen"]) {
+    const alt = lese(key, null);
+    if (alt == null) continue;                      // module jamais utilisé
+    if (Array.isArray(alt)) { await schreibe(key, filterListe(alt, plan, removed)); continue; }
+    const neu = { ...alt };
+    for (const [feld, value] of Object.entries(neu))
+      if (Array.isArray(value)) neu[feld] = filterListe(value, plan, removed);
+    await schreibe(key, neu);
+  }
+
+  // n°121 — CE QUI SURVIT AU CHANTIER. Une maison existait avant lui et
+  // existera après : on efface son RATTACHEMENT, jamais la maison. Même
+  // chose pour un projet. Les supprimer serait détruire ce que personne n'a
+  // demandé de détruire — le contraire exact d'un nettoyage.
+  //  DEUX FORMES, et il a fallu la production pour le voir : une Unterkunft
+  //  porte `baustelle` (une chaîne), un Projekt porte `baustellen` (un
+  //  TABLEAU). Mon premier correctif ne connaissait que la première — et mon
+  //  banc, écrit sur la même supposition, le confirmait joyeusement. Un banc
+  //  qui recopie l'hypothèse au lieu de lire la donnée ne prouve rien : c'est
+  //  la faute des n°53, n°109 et n°120, refaite une quatrième fois le même
+  //  jour. Ici, les deux formes sont traitées, et le banc lit la vraie.
+  const entkoppeln = (key, sammlung) => {
+    const alt = lese(key, null);
+    if (alt == null) return;                        // module jamais utilisé
+    const liste = Array.isArray(alt) ? alt : (alt[sammlung] || null);
+    if (!Array.isArray(liste)) return;
+    let beruehrt = 0;
+    const neu = liste.map((x) => {
+      if (!x || typeof x !== "object") return x;
+      let y = x;
+      if (typeof x.baustelle === "string" && istBaustelle(x.baustelle, plan)) {
+        y = { ...y, baustelle: "" }; beruehrt += 1;
+      }
+      if (Array.isArray(x.baustellen)) {
+        const reste = x.baustellen.filter((b) => !istBaustelle(b, plan));
+        if (reste.length !== x.baustellen.length) { y = { ...y, baustellen: reste }; beruehrt += 1; }
+      }
+      return y;
+    });
+    if (!beruehrt) return;                          // rien à découpler : on n'écrit pas
+    schreibe(key, Array.isArray(alt) ? neu : { ...alt, [sammlung]: neu });
+  };
+  entkoppeln("state:unterkunft", "unterkuenfte");
+  entkoppeln("state:projekte", "projekte");
+
   // state:lohn : corrections manuelles de paie — celles qui NOMMENT le chantier
   // supprimé partent avec lui (le reste, indexé par MA, ne bouge pas).
   for (const key of ["state:eventlog", "state:planungsfaelle", "state:dispomsgs", "state:msgs", "state:antraege", "state:showroom", "state:lohn"]) {
@@ -477,6 +556,41 @@ function sammleBaustellenWerte(value, out = new Set()) {
 /** Nettoyage admin des données déjà orphelines. La vérité est le contenu réel
  * de l'Einsatzplanung ; un bloc qui ne contient plus aucun Einsatz et toute
  * référence à un nom absent sont supprimés partout après backup automatique. */
+// ============================================================
+//  13.08 · DÉFAUT n°122 (S-150) — LA PLUS DANGEREUSE DES DEUX SUPPRESSIONS
+//  ÉTAIT LA MOINS BAVARDE.
+//
+//  Supprimer UN chantier ouvre un dialogue qui le NOMME, liste les domaines
+//  touchés (« Material/QR · Rückgaben · LN · Dateien · Zuordnungen ») et
+//  exige de taper LÖSCHEN. Portée : un chantier.
+//
+//  « Verwaiste Baustellendaten löschen » exige aussi LÖSCHEN — mais n'annonce
+//  ni nom, ni NOMBRE. Mesuré sur cette instance de production : il aurait
+//  effacé les données de **215 chantiers réels** — Frankfurt Hbf, Mainz,
+//  Saarbrücken, Koblenz, Würzburg… — parce que « actif » veut dire « présent
+//  dans les semaines du plan », et que le plan n'en contient plus que deux.
+//  Un seul des 215 noms était un artefact de test.
+//
+//  Le mécanisme n'est pas faux au sens de sa définition. Il est AVEUGLE :
+//  il demande une confirmation sans dire sur quoi elle porte. On ne fait pas
+//  taper un mot magique pour un acte dont on cache l'ampleur.
+//
+//  `verwaisteBaustellenFinden` calcule la liste SANS rien détruire, pour que
+//  l'écran puisse la montrer AVANT de demander.
+// ============================================================
+export async function verwaisteBaustellenFinden(weeks = []) {
+  const aktiv = new Set(aktiveBaustellenNamen(weeks).map(norm));
+  const kandidaten = new Set();
+  for (const w of weeks || []) for (const b of w.blocks || []) {
+    const titel = blockTitel(b);
+    if (titel && !blockHatEinsatz(b)) kandidaten.add(titel);
+  }
+  (await Promise.all(BACKUP_KEYS.map((key) => sGet(key, null))))
+    .forEach((v) => sammleBaustellenWerte(v, kandidaten));
+  kandidaten.forEach((name) => { if (aktiv.has(norm(name))) kandidaten.delete(name); });
+  return [...kandidaten].filter(Boolean).sort((a, b) => a.localeCompare(b));
+}
+
 export async function verwaisteBaustellendatenBereinigen(weeks = [], { wer = "Administrator" } = {}) {
   const aktiv = new Set(aktiveBaustellenNamen(weeks).map(norm));
   const kandidaten = new Set();
@@ -485,7 +599,16 @@ export async function verwaisteBaustellendatenBereinigen(weeks = [], { wer = "Ad
     if (titel && !blockHatEinsatz(b)) kandidaten.add(titel);
   }
   // n°77 : lecture de TOUS les stores en parallèle (avant : un par un).
-  (await Promise.all(STATE_KEYS.map((key) => sGet(key, null))))
+  //
+  // n°121 (13.08) : « TOUS » disait `STATE_KEYS` — qui n'est PAS la liste de
+  // tout ce qui existe. Les six magasins nés après (Unterkunft ×2, les trois
+  // clés plurielles de Fahrgemeinschaft, Projekte) vivent dans
+  // `ZUSATZ_BACKUP_KEYS`. Le détecteur d'orphelins avait donc exactement le
+  // même angle mort que la cascade qu'il est censé rattraper : il ne pouvait
+  // pas voir un chantier dont la dernière trace était une réservation de
+  // lits. On balaie `BACKUP_KEYS` — l'union, c'est-à-dire ce qui contient
+  // vraiment des données.
+  (await Promise.all(BACKUP_KEYS.map((key) => sGet(key, null))))
     .forEach((v) => sammleBaustellenWerte(v, kandidaten));
   kandidaten.forEach((name)=>{ if (aktiv.has(norm(name))) kandidaten.delete(name); });
   const namen = [...kandidaten].filter(Boolean).sort((a,b)=>a.localeCompare(b));
