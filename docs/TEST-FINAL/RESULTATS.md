@@ -11261,3 +11261,67 @@ production AVANT d'écrire, précisément parce que le n°125 (b) m'a appris à 
 plus le supposer.
 
 **PASS à l'écran.**
+
+---
+
+# 13.08 · S-139 — UN COMPTE EST DÉSACTIVÉ · **PASS** après DÉFAUT n°127
+
+Ce scénario était classé **PARTIEL — limite éthique** depuis le 10.08 : je ne
+voulais couper l'accès de personne. Wilfrid a tranché en désignant un compte :
+*« teste la desactivation sur le compte de asaph »*. Et l'acte est
+**réversible**, ce qui lève l'objection — le compte a été rétabli aussitôt.
+
+## Mesuré, sur `asaphnana@yahoo.fr`
+
+| | |
+|---|---|
+| avant | `✓ Aktiv` · [Reset] [Deaktivieren] [Löschen] |
+| après | `⛔ Deaktiviert` · [Reset] [**Aktivieren**] [Löschen] |
+| **Verlauf** | **zéro ligne** ✗ |
+
+La première moitié du SOLL tenait : le statut bascule, le bouton s'inverse, les
+rôles restent. **La seconde ne tenait pas.**
+
+## DÉFAUT n°127 — les actes sur les comptes ne laissaient aucune trace
+
+> S-139 : « il ne peut plus rien, **et on sait quand** ».
+
+On ne savait pas. `toggleActive` appelait l'Edge Function et n'écrivait rien —
+ni Verlauf, ni même un toast. Personne ne pouvait dire qui avait coupé
+l'accès, ni à quelle heure.
+
+Le trou touchait **les trois actes les plus lourds de l'application** — ceux
+qui décident *qui entre* :
+
+| Acte | Trace avant |
+|---|---|
+| `setActive` — désactiver / réactiver | aucune |
+| `delete` — supprimer un accès | aucune |
+| `resetPassword` — remettre un mot de passe à zéro | aucune |
+
+**Un acte de sécurité sans trace, c'est une porte qu'on ferme sans dire qui
+tenait la clé.**
+
+**Corrigé** : les trois passent par le Verlauf, avec l'e-mail concerné et
+l'auteur. Deux garde-fous dans la correction :
+
+- la trace part **après** que le serveur a accepté — journaliser avant
+  écrirait un acte qui n'a peut-être pas eu lieu (la faute du n°119) ;
+- **le mot de passe temporaire n'entre JAMAIS au Verlauf** : on trace le
+  geste, pas le secret.
+
+## Vérifié en production, puis rétabli
+
+```
+zugang_deaktiviert · domaine « zugaenge »
+akteur : wilfried_r@yahoo.fr (master)
+ts     : 2026-08-13T14:07:53
+toast  : « Zugang deaktiviert — im Verlauf dokumentiert »
+```
+
+Puis réactivé : `✓ Aktiv`, rôles LN-Management et Statistiker intacts, et le
+Verlauf porte les **deux** actes — `zugang_deaktiviert` puis
+`zugang_aktiviert`. Le compte d'Asaph est exactement dans l'état où je l'ai
+trouvé.
+
+**S-139 : PASS.** Il ne reste plus que **S-136** (réserve serveur).

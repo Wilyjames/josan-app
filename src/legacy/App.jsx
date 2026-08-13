@@ -5832,15 +5832,48 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
         ? tt("Einladung an den E-Mail-Server übergeben. Bitte auch den Spam-Ordner prüfen.")
         : tt("Einladung gesendet"));
       setNrEmail("");await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
-  const toggleActive=async(p)=>{setBusyK(p.id);try{await callAdmin({action:"setActive",userId:p.id,aktiv:p.aktiv===false});await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
+  // ============================================================
+  //  13.08 · DÉFAUT n°127 — LES ACTES SUR LES COMPTES NE LAISSAIENT AUCUNE
+  //  TRACE.
+  //
+  //  S-139 : « un compte est désactivé → il ne peut plus rien, ET ON SAIT
+  //  QUAND ». Joué en production sur un compte réel : le statut bascule bien
+  //  (`✓ Aktiv` → `⛔ Deaktiviert`), mais le Verlauf n'en garde RIEN.
+  //  Mesuré : zéro ligne pour ce compte.
+  //
+  //  Or couper l'accès de quelqu'un, supprimer son entrée, remettre son mot
+  //  de passe à zéro sont les trois actes les plus lourds de l'application :
+  //  ils décident qui entre. Un acte de sécurité sans trace, c'est une porte
+  //  qu'on ferme sans dire qui tenait la clé.
+  //
+  //  Les trois passent désormais par le Verlauf, avec l'e-mail concerné et
+  //  l'auteur. Le mot de passe, lui, n'y figure JAMAIS — on trace le geste,
+  //  pas le secret.
+  // ============================================================
+  const toggleActive=async(p)=>{setBusyK(p.id);
+    const an=p.aktiv===false;
+    try{await callAdmin({action:"setActive",userId:p.id,aktiv:an});
+      await logEreignis({domaene:"zugaenge",aktion:an?"zugang_aktiviert":"zugang_deaktiviert",
+        akteur:verlaufAkteur(),ref:{userId:p.id},vorher:p.email||"",
+        details:{email:p.email||"",rollen:(p.droles||[]).join(", ")||p.drole||""}});
+      toast&&toast(an?tt("Zugang aktiviert ✓"):tt("Zugang deaktiviert — im Verlauf dokumentiert"));
+      await loadKonten();}
+    catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
   const deleteAcc=async(p)=>{if(!p||!p.id||mine(p))return;
     if(!await frage({titel:tt("Diesen Zugang endgültig löschen?"),text:p&&p.email,
       details:tt("Die Person kann sich danach nicht mehr anmelden."),wort:tt("LÖSCHEN")}))return;
-    setBusyK(p.id);try{await callAdmin({action:"delete",userId:p.id});toast&&toast(tt("Zugang gelöscht"));await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
+    setBusyK(p.id);try{await callAdmin({action:"delete",userId:p.id});
+      await logEreignis({domaene:"zugaenge",aktion:"zugang_geloescht",akteur:verlaufAkteur(),
+        ref:{userId:p.id},vorher:p.email||"",details:{email:p.email||""}});
+      toast&&toast(tt("Zugang gelöscht"));await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
   const resetPw=async(acc)=>{if(!acc||!acc.id){toast&&toast("Noch kein Konto — zuerst einladen.","warn");return;}
     const temp="J"+Math.random().toString(36).slice(2,8)+Math.floor(10+Math.random()*89);
     setBusyK(acc.email);
     try{await callAdmin({action:"resetPassword",userId:acc.id,newPassword:temp});
+      // On trace le GESTE, jamais le secret : le mot de passe temporaire
+      // n'entre pas au Verlauf.
+      await logEreignis({domaene:"zugaenge",aktion:"passwort_zurueckgesetzt",
+        akteur:verlaufAkteur(),ref:{userId:acc.id},details:{email:acc.email||""}});
       // Le mot de passe est DÉJÀ posé sur le serveur quand cette ligne
       // s'exécute. L'`alert()` qui l'affichait se refermait d'un doigt, et
       // rien ne permettait de le retrouver : la personne restait dehors
@@ -6111,6 +6144,10 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
     const temp="J"+Math.random().toString(36).slice(2,8)+Math.floor(10+Math.random()*89);
     setBusyK(acc.email);
     try{await callAdmin({action:"resetPassword",userId:acc.id,newPassword:temp});
+      // On trace le GESTE, jamais le secret : le mot de passe temporaire
+      // n'entre pas au Verlauf.
+      await logEreignis({domaene:"zugaenge",aktion:"passwort_zurueckgesetzt",
+        akteur:verlaufAkteur(),ref:{userId:acc.id},details:{email:acc.email||""}});
       await frage({titel:tt("Neues Passwort"),gefahr:false,text:acc.email,
         geheimnis:{label:"Neues Passwort — jetzt notieren oder kopieren",wert:temp},
         details:tt("Bitte der Person mitteilen. Sie kann es danach im Profil unter „Passwort ändern“ selbst ändern.")});}
