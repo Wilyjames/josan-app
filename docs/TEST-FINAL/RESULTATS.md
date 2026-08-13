@@ -10280,3 +10280,83 @@ actif**, alors que la règle le refusera toujours. L'app explique clairement
 quand on clique — mais elle ouvre une porte qu'elle sait fermée. Faut-il
 masquer le bouton après la fin de la Schicht, ou garder le refus expliqué
 (qui a le mérite d'enseigner la règle) ?
+
+---
+
+## 13.08 · S-141, S-142, S-143 joués à l'écran — et le DÉFAUT n°118
+
+Pour jouer ces trois scénarios il a fallu **planifier des Schichten futures** :
+les données ne contenaient que KW 32 et 33, et la seule Schicht de
+`FINALTEST-MA-01` était le 10.08 — passée, donc refusée par §3.4 à juste
+titre. Trois Baustellen créées au Wochenplan : `FINALTEST-BAU-S141` (Fr 14),
+`-S143` (Sa 15), `-S143B` (So 16).
+
+### S-141 — le MA confirme, réseau coupé · **PASS**
+
+Coupure simulée au plus près du réel : l'écriture échoue, comme dans un
+tunnel. Clic sur « ✓ Bestätigen » :
+
+```
+4 écritures tentées : state:conf2 · state:eventlog · state:conf · state:notifv2
+4 mises en file     : aucune perdue
+bandeau : Kein Netz — 4 Änderungen warten — nichts geht verloren,
+                      sie werden automatisch gesendet.
+toast   : Schicht bestätigt ✓
+```
+
+Le bandeau **compte** ce qui attend et **nomme** la promesse. L'écran confirme
+au Mitarbeiter que son geste est pris. C'est exactement « action conservée ».
+
+### S-142 — le réseau revient · **PASS**
+
+```
+bandeau : Wieder online — … — [Jetzt senden]
+4 envois spontanés, une fois chacun · file vidée · bandeau disparu de lui-même
+occurrences « BESTÄTIGT » : 1
+```
+
+Et la preuve croisée, côté Wochenplan : le vendredi affiche **`✓ 1/1`**. La
+confirmation faite hors ligne est arrivée jusqu'au planificateur, **une seule
+fois**.
+
+### S-143 — le MA confirme deux fois · **PASS après correction**
+
+Deux mesures. D'abord la porte : une fois décidé, le bouton « Bestätigen »
+**disparaît** (`✓ bestätigt` prend sa place, seul « Ablehnen » reste — on peut
+changer d'avis). On ne confirme donc pas deux fois par l'écran.
+
+Mais le vrai risque est la **rafale** : trois clics avant que l'écran ne se
+redessine. Mesuré sur `FINALTEST-BAU-S143` :
+
+| | avant | après |
+|---|---|---|
+| `state:conf2` | 3 écritures | **1** |
+| `state:eventlog` | **3 lignes** | **1** |
+| `state:notifv2` | 3 écritures (4 traces) | **1** |
+
+### DÉFAUT n°118 — un geste, trois traces
+
+La DÉCISION restait unique : l'écran affichait bien un seul « ✓ bestätigt ».
+**Ce n'était donc pas la donnée qui était fausse — c'était le journal.**
+L'Einsatzleitung recevait trois cloches pour une seule confirmation, et le
+Verlauf, dont le seul métier est de dire *qui a fait quoi*, montrait trois
+actes là où il n'y en avait eu qu'un. Un journal qui compte mal est pire qu'un
+journal vide : on s'y fie.
+
+Le bouton portait pourtant déjà `disabled={busy}`. Mais `setBstBusy(true)` est
+un état **React** : il ne s'applique qu'au rendu suivant, et les trois clics
+partent dans le même tick, tous avant ce rendu. **Un verrou qui s'arme trop
+tard ne garde rien — et il rassure, ce qui est pire.**
+
+Le garde-fou est désormais **synchrone** (`useRef`), posé à la première ligne
+du gestionnaire, avant le moindre `await`, et relâché dans un `finally` : un
+vrai second geste — changer d'avis, refuser après avoir confirmé — reste
+possible. **Ce verrou ferme la rafale, pas la porte.** La clé porte jour,
+bloc, Baustelle et statut, pour ne bloquer que le geste identique.
+
+« Ganze Woche bestätigen » est protégé de même : trois clics y auraient fait
+trois fois le tour de la semaine.
+
+**Vérifié en production** sur `FINALTEST-BAU-S143B`, même rafale de trois
+clics : une écriture par clé, **une** ligne de journal, et la Schicht bien
+`✓ bestätigt`.

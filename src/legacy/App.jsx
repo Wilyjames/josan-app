@@ -6643,7 +6643,40 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
     else if(!alleGruen&&conf[k]){const n={...conf};delete n[k];setConf(n);}
   }});
   const[bstBusy,setBstBusy]=useState(false);
-  const antworte=async(e2,status,grund)=>{setBstBusy(true);
+  // n°118 : le verrou SYNCHRONE des réponses en cours. `bstBusy` sert à
+  // griser le bouton ; celui-ci empêche la rafale. Un `useRef` se met à jour
+  // dans le tick même du clic — un `useState` attend le rendu suivant, et
+  // c'est précisément l'intervalle où passaient les doublons.
+  const bstLaufend=useRef(new Set());
+  // ============================================================
+  //  13.08 · DÉFAUT n°118 — UN GESTE, TROIS TRACES.
+  //
+  //  S-143 mesuré en production : trois clics rapides sur « ✓ Bestätigen »
+  //  (FINALTEST-BAU-S143, samedi 15.08) ont produit TROIS écritures de
+  //  `state:conf2`, `state:eventlog` et `state:notifv2`. Relevé après coup :
+  //
+  //      state:eventlog  → 3 lignes pour la même Schicht
+  //      state:notifv2   → 4 notifications
+  //
+  //  La DÉCISION, elle, restait unique — l'écran affichait bien un seul
+  //  « ✓ bestätigt ». Ce n'est donc pas la donnée qui est fausse : c'est le
+  //  JOURNAL. L'Einsatzleitung recevait trois cloches pour une confirmation,
+  //  et le Verlaufs — dont le seul métier est de dire qui a fait quoi —
+  //  montrait trois actes là où il n'y en avait eu qu'un.
+  //
+  //  `disabled={busy}` existait déjà sur le bouton et ne suffisait pas :
+  //  `setBstBusy(true)` est un état REACT, appliqué au rendu suivant. Les
+  //  trois clics partent dans le même tick, tous avant ce rendu. Un verrou
+  //  qui s'arme trop tard ne garde rien.
+  //
+  //  Le garde-fou doit donc être SYNCHRONE — posé à la première ligne du
+  //  gestionnaire, avant le moindre `await`.
+  // ============================================================
+  const antworte=async(e2,status,grund)=>{
+    const schluessel=`${e2&&e2.tag}|${e2&&e2.block}|${e2&&e2.baustelle}|${status}`;
+    if(bstLaufend.current.has(schluessel))return;   // même geste, déjà parti
+    bstLaufend.current.add(schluessel);
+    setBstBusy(true);
     try{await best.antworten(e2,status,grund);
       if(status==="abgelehnt"){const dd2=dayDate(week.monday,e2.tag);
         setMsgs([...msgs,{id:uid(),maId:me?.id,name,from:"ma",topic:"allgemein",
@@ -6653,12 +6686,21 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
         :status==="abgelehnt"?tt("Schicht abgelehnt — Einsatzleitung ist informiert")
         :tt("Als unsicher gespeichert"));}
     catch(err){toast(err.message,"err");}
-    setBstBusy(false);};
-  const wocheOk=async()=>{setBstBusy(true);
+    // On relâche la clé : un vrai second geste (changer d'avis, refuser après
+    // avoir confirmé) doit rester possible. Ce verrou ferme la rafale, pas la
+    // porte.
+    finally{bstLaufend.current.delete(schluessel);setBstBusy(false);}};
+  // n°118 : même rafale possible ici — « Ganze Woche bestätigen » touche
+  // toutes les Schichten ouvertes d'un coup, donc trois clics feraient trois
+  // fois le tour de la semaine.
+  const wocheOk=async()=>{
+    if(bstLaufend.current.has("woche"))return;
+    bstLaufend.current.add("woche");
+    setBstBusy(true);
     try{const n=await best.wocheBestaetigen();
       if(n)toast(tt("Alle offenen Schichten bestätigt ✓"));}
     catch(err){toast(err.message,"err");}
-    setBstBusy(false);};
+    finally{bstLaufend.current.delete("woche");setBstBusy(false);}};
   const[open,setOpen]=useState({});
   const[prob,setProb]=useState(null);const[ptxt,setPtxt]=useState("");
   const sendProblem=()=>{const t=clean(ptxt);if(!t||!me||!prob)return;
