@@ -20,6 +20,7 @@ Ce rapport se remplit **au fur et à mesure**. Il n'est complet qu'au TEST 60.
 | 5 | Schicht gelöscht | **PASS** après correction | Bandeau `112,50 € → 0,00 €` · Statistik et Wochenbilanz : absente · seuls `baustelle_delete_audit`, `eventlog` et `notifv2` conservent la trace · Verlauf après correction : `👤 wilfried_r@yahoo.fr` + `🗑 T5-VERIF-129 — 1 Kasten · 41 Bereiche` | **n°129** : l'afficheur ne lisait pas `details.geloescht` — la suppression ne disait pas QUOI · **n°130** : on journalisait `drole` (le profil) au lieu de la personne |
 | 6 | Ausfallschicht bezahlt | **PASS** | Lohn `137,11 € → 112,50 €` : le Grundlohn reste, le Nachtzuschlag de **24,61 €** tombe · heures inchangées `7:30 h` · badge `AUSFALL · BEZAHLT` · absente du module Kraftstoff (mesuré) · exclue du matériel (`material/logic.js:479`) · motif porté au Verlauf | Aucune — la règle tient au centime |
 | 7 | Ausfallschicht unbezahlt | **PASS** | `7:30 h · 112,50 €` → **`0:00 h · 0,00 €`** · badge `AUSFALL · UNBEZAHLT` · Verlauf chaîné : `geplant → bezahlt → unbezahlt`, acteur et référence à chaque pas · matériel et carburant exclus a fortiori (`zaehlt:false`) | Aucune |
+| 8 | Changement de statut en cascade | **PASS** | `geplant 7:30/179,30 · 0/1` → `bestätigt 1/1 · 7:30 h` → `Ausfall bezahlt 112,50 €` → `storniert 0:00 h · 0,00 € · 0/1` — **le compteur de confirmations retombe**, aucune valeur ancienne ne survit | Aucune |
 
 ---
 
@@ -495,3 +496,33 @@ qu'un audit demande d'un cycle de vie.
 
 Matériel et carburant sont exclus *a fortiori* : `zaehlt:false` coupe avant
 même le test de label.
+
+---
+
+## TEST 8 — Changement de statut en cascade · **PASS**
+
+`T8-BAU-KASKADE`, 22:00-06:00, `T4-MA-STORNO` — parcours
+`geplant → bestätigt → Ausfallschicht bezahlt → storniert`, **mesuré après
+chaque pas**.
+
+| Étape | Bandeau semaine | Compteur de confirmations |
+|---|---|---|
+| 1 · `geplant` | `7:30 h · 179,30 €` | `0/1 · 0:00 h` |
+| 2 · `bestätigt` | `7:30 h · 179,30 €` | **`1/1 · 7:30 h`** |
+| 3 · `Ausfall bezahlt` | **`7:30 h · 112,50 €`** | `1/1 · 7:30 h` |
+| 4 · `storniert` | **`0:00 h · 0,00 €`** | **`0/1 · 0:00 h`** |
+
+### Ce que la quatrième ligne prouve
+
+L'exigence du test est : *« Aucune ancienne valeur ne doit rester dans un
+calcul actif. »* C'est le **compteur de confirmations** qui le démontre, mieux
+que le Lohn : la confirmation acquise à l'étape 2 (`1/1 · 7:30 h`) **retombe à
+`0/1 · 0:00 h`** dès la stornierung.
+
+Une implémentation naïve aurait gardé la confirmation — elle avait bien eu
+lieu. L'app comprend qu'une Schicht annulée n'a plus de confirmation *active*,
+tout en gardant l'acte au Verlauf. La distinction entre « ce qui a eu lieu »
+et « ce qui compte aujourd'hui » est tenue des deux côtés.
+
+L'étape 3 confirme au passage la règle du TEST 6 sur ce nouveau terrain :
+`179,30 − 112,50 = 66,80 €` de Zuschläge tombent, les heures restent.
