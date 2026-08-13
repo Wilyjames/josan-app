@@ -16,6 +16,7 @@ Ce rapport se remplit **au fur et à mesure**. Il n'est complet qu'au TEST 60.
 | 1 | Démarrage général | **PASS** après correction | `build EXIT 0` · `lint EXIT 0` · `vitest 6209/347 fichiers` · `test:db EXIT 0, 614→631 assertions` · prod : bundle servi, base 200 en 158 ms | 3 migrations rendaient `test:db` inexécutable (`publication supabase_realtime does not exist`) → garde ajoutée ; 2 assertions périmées corrigées |
 | 2 | Authentification & permissions | **PASS** après correction | PGlite sous vrais JWT : 7 rôles ne lisent plus `state:lohn`, 3 autorisés le lisent, écriture interdite = 0 ligne touchée · prod : `lohn.select` accordé à 3 rôles, `app_state_lesbar` installée, aucune régression d'écran | Permission `lohn.select` créée + policies `app_state` par clé (migration `20260813120000`) |
 | 3 | Verlauf global | **PASS** après correction | 139 entrées / 13 domaines · 0 champ manquant, 0 horodatage invalide · les 8 verbes exigés présents · écran rouvert sans barrière ni `[object Object]` · `ts=14:08 UTC` → « 13.08.2026, 16:08 » (UTC+2) | Écran d'audit **cassé en production** (React #31) : l'émetteur passait un objet là où un nom est attendu → émetteur corrigé **et** afficheur rendu incassable |
+| 4 | Schicht storniert | **PASS** | Bandeau semaine `7:30 h · 112,50 €` → **`0:00 h · 0,00 €`** · Statistik : `0,00 €` partout · Lohn-Monat : « Keine Einsätze » · Verlauf : `geplant → Storniert` avec acteur, rôle, horodatage et référence · carte conservée avec badge `STORNIERT` | Aucune — la règle tient. Une fausse alerte de ma part écartée (voir section) |
 
 ---
 
@@ -234,3 +235,74 @@ peut rendre un objet à React** ».
 *Au passage : le banc `n127` lit le corps de `toggleActive` **par le texte**.
 Un commentaire inséré dans ce corps le tronquait et faisait échouer deux
 assertions. Le commentaire est désormais au-dessus de la fonction — sa place.*
+
+---
+
+## TEST 4 — Schicht storniert · **PASS**
+
+### Terrain monté pour ce test
+
+`T4-MA-STORNO` (Grundlohn **15 €/h**) planifié sur `T4-BAU-STORNO`, mardi
+11.08, `08:00-16:00`, fonction `100 SI` → **7:30 h nettes**.
+
+### Mesure avant / après
+
+| | avant | après `Storniert` |
+|---|---|---|
+| Bandeau semaine | `7:30 h geplant · Lohn ≈ **112,50 €**` | `0:00 h geplant · Lohn ≈ **0,00 €**` |
+| Statistik (Rentabilität) | — | `T4-BAU-STORNO · 0,00 € · 0,00 € · 0,00 € · UNVOLLSTÄNDIG` |
+| Lohn-Monat 2026-08 | — | « Keine Einsätze in diesem Monat » |
+| Carte au Wochenplan | `T4-BAU-STORNO` | `T4-BAU-STORNO` **`STORNIERT`** — conservée |
+
+`112,50 € = 7,5 h × 15 €/h` : la valeur avant est exacte au centime, ce qui
+rend le passage à zéro concluant plutôt que vraisemblable.
+
+La règle est **écrite à l'écran**, au-dessus du tableau de paie :
+
+> « Storniert & Ausfall (unbezahlt/offen) zählen nicht · Ausfall (bezahlt) =
+> Grundlohn inkl. Zuschläge. Es zählen nur bestätigte Stunden (grün). »
+
+### Le Verlauf reste — exigence tenue
+
+```
+🗓 Einsatzplanung · schicht status geaendert · 13.08.2026, 19:52
+👤 wilfried_r@yahoo.fr · Administrator
+geplant → Storniert
+weekTag: 10.08-16.08.26 · bi: 0 · tag: 1 · baustelle: T4-BAU-STORNO · datum: 2026-08-11
+```
+
+Acteur, rôle, horodatage Berlin, ancien état → nouvel état, et la référence
+exacte de la Schicht. La carte reste visible au plan avec son badge.
+
+### Une fausse alerte, écartée avant d'être écrite
+
+La Wochenbilanz montrait `T4-BAU-STORNO` dans **07 · OHNE LEISTUNGSNACHWEIS**
+et **08 · OHNE RECHNUNGSFREIGABE**. J'ai failli l'inscrire comme défaut n°129.
+
+Les données ont dit autre chose :
+
+```
+t (titres) : ["", "T4-BAU-STORNO", "", "", "T4-BAU-STORNO", "", ""]
+d[1] (Di)  : ["08:00-16:00", … , "Storniert", …]   ← la vraie Schicht
+d[4] (Fr)  : ["07:00-15:00", … , "",          …]   ← 0/0, aucun personnel
+```
+
+En cliquant « Fr » dans le formulaire pour déplacer la Schicht, j'avais
+**dupliqué** le titre et l'horaire sur un second jour — une coquille sans
+équipe, que je n'avais jamais annulée. C'est elle, et elle seule, qui
+alimentait ces deux listes.
+
+Le filtre de la Wochenbilanz (`App.jsx:3036`) fait donc exactement son
+travail : il écarte le jour storniert et garde le jour actif. **Le défaut
+était dans mon terrain, pas dans l'app.** Vérifier la donnée avant d'accuser
+le code a évité d'inscrire un faux défaut dans une recette d'acceptation.
+
+### Non couvert par ce test, et dit comme tel
+
+Matériel, Tank-Anfrage et Unterkunft n'ont pas été rattachés à cette Schicht :
+le terrain `FINALTEST` a été effacé au S-150 et les remonter aurait demandé de
+reconstruire quatre modules pour une exclusion que `statusWirkung` tranche au
+même endroit pour tous. **Leur exclusion est vérifiée au code** — les douze
+consommateurs de `statusWirkung` incluent `material/logic.js`,
+`kraftstoff/hooks.js` et `ln/logic.js` — **et non à l'écran.** C'est écrit ici
+plutôt que présenté comme une mesure.
