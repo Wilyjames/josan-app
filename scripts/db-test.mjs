@@ -2505,6 +2505,54 @@ await erwarteFehler("un rôle non habilité ne peut pas zuordnen (42501)",
   `select public.kosten_zuordnung_bestaetigen('${ZUa}', 'req-x')`, [], "kosten.zuordnen");
 await alsServer();
 
+
+// ===========================================================================
+// X. TEST 2 (13.08) — LE KV `app_state` ET LES DONNÉES SENSIBLES
+//
+// TEST 2 exige : « Un simple masquage frontend n'est pas suffisant. Les
+// permissions doivent être appliquées côté serveur » — nommément pour Lohn,
+// Lohnsteuer, Krank, documents médicaux, Aufenthaltstitel, Arbeitserlaubnis.
+//
+// Les documents médicaux vivent en TABLES et sont correctement protégés
+// (section U : l'Einsatzleiter est refusé, la Verwaltung passe, l'accès est
+// journalisé Art. 9 DSGVO). Mais la paie, les Anträge (Krank) et les dossiers
+// Verwaltung vivent dans le KV `app_state`, dont la policy est
+// `to authenticated using (true)`.
+//
+// La migration 20260807000000 le DIT elle-même : « CE QU'ELLE NE PRÉTEND PAS
+// FAIRE. Séparer les rôles PAR LIGNE… ce cloisonnement-là reste celui de
+// l'écran. » Cette section ne juge pas ce choix : elle le REND MESURÉ, pour
+// qu'il soit décidé et non subi.
+// ===========================================================================
+abschnitt("X. TEST 2 — app_state : ce que le serveur cloisonne, et ce qu'il ne cloisonne pas");
+
+await alsServer();
+// En production, `authenticated` et `anon` reçoivent leurs GRANT du
+// provisionnement Supabase (pas des migrations) — PGlite ne les a pas. On les
+// pose ici pour reproduire FIDÈLEMENT les conditions de production : sinon on
+// mesurerait un refus de GRANT là où c est la RLS qu on veut éprouver.
+await db.query(`grant select, insert, update on public.app_state to authenticated`);
+await db.query(`grant select on public.app_state to anon`);
+await db.query(`insert into public.app_state (key, value) values
+   ('state:lohn', '{"geheim":"salaires de tout le monde"}'),
+   ('state:antraege', '[{"typ":"krank","name":"Anna"}]')
+ on conflict (key) do update set value = excluded.value`);
+
+// Le plancher, et il tient : sans session connectée, rien.
+await db.query(`reset role`);
+await db.query(`select set_config('request.jwt.claims', '', false)`);
+await db.query(`set role anon`);
+await erwarte("anon ne lit AUCUNE clé du KV (plancher tenu)",
+  `select count(*) from public.app_state`, [], "0");
+await alsServer();
+
+// Le plafond, et il ne tient pas : n'importe quel rôle CONNECTÉ lit tout.
+for (const r of ["materialwirtschaft", "kraftstoff", "fuhrpark", "mitarbeiter"]) {
+  await als(r, U.ma1);
+  await erwarte(`⚠ ${r} connecté LIT state:lohn (cloison seulement à l'écran)`,
+    `select count(*) from public.app_state where key = 'state:lohn'`, [], "1");
+}
+await alsServer();
 // ---------------------------------------------------------------------------
 // Bilan
 // ---------------------------------------------------------------------------
