@@ -11325,3 +11325,111 @@ Verlauf porte les **deux** actes — `zugang_deaktiviert` puis
 trouvé.
 
 **S-139 : PASS.** Il ne reste plus que **S-136** (réserve serveur).
+
+---
+
+# 13.08 · S-136 — LE VERROU CÔTÉ SERVEUR, MESURÉ AUTANT QU'IL PEUT L'ÊTRE
+
+**Exigence** : *« Le même essai côté serveur — sinon FAIL critique. »*
+
+La réserve disait, depuis le 12.08 : *« la vue prouve ce qu'une PERSONNE voit,
+pas ce que le SERVEUR autorise »*. C'était juste, mais c'était une **opinion
+sur ce qu'on ignorait**. Voici ce qu'on peut en savoir sans compte de test —
+et c'est beaucoup plus que je ne croyais.
+
+## ① Le sélecteur de profil ne change PAS d'identité — mesuré
+
+| | |
+|---|---|
+| écran | profil basculé sur **Einsatzleitung** |
+| jeton | `user_role` : **`administrator`** |
+
+C'est la démonstration, et non plus la supposition, de pourquoi le PASS
+d'écran de S-135 ne peut pas devenir un PASS serveur. **Le sélecteur de profil
+est une vue, pas une frontière.** Quiconque testerait les droits en basculant
+de profil croirait éprouver un verrou alors que le serveur voit toujours le
+même compte.
+
+## ② Le serveur refuse l'anonyme — mesuré
+
+Requêtes REST directes, clé publiable seule, sans jeton utilisateur :
+
+| Table | anonyme | authentifié (`administrator`) |
+|---|---|---|
+| `app_state` | **401 · 42501 refusé** | 200, 1 ligne |
+| `profiles` | 200, **0 ligne** | 200, 1 ligne |
+| `event_log` | 200, **0 ligne** | 200, 1 ligne |
+| `mitarbeiter` | 200, 0 ligne | 403 · 42501 |
+
+Deux mécaniques distinctes, et les deux tiennent : le magasin principal est
+fermé au niveau des DROITS ; `profiles` et `event_log` sont ouverts mais **la
+RLS ne rend aucune ligne** — un refus par ligne, sans fuite d'information sur
+ce qui existe.
+
+## ③ La matrice de droits est réellement installée — mesuré
+
+`role_permissions` : **229 règles, 12 rôles**. Et `authorize()` s'exécute
+côté serveur, lisant le claim du jeton.
+
+| Rôle | Droits | | Rôle | Droits |
+|---|---|---|---|---|
+| administrator | 50 | | einsatzleiter · verwaltung | 22 |
+| geschaeftsfuehrung | 39 | | statistiker · einsatzplaner | 12 |
+| teamleiter | 34 | | kraftstoff · fuhrpark · lohn · ln_manager | 8 |
+| | | | materialwirtschaft | 6 |
+
+**L'asymétrie est réelle**, pas décorative : 28 permissions que
+l'administrateur a et que l'Einsatzleiter n'a pas — `kosten.select`,
+`kosten.write`, `fuhrpark.write`, `dokumente.medizinisch.select`,
+`dsgvo.export`… Et le Lohn n'en a que huit, toutes en lecture sauf les
+Anträge.
+
+## ④ Ce qui reste, et pourquoi — la réserve, enfin précise
+
+`profiles` compte **exactement une ligne** (`content-range: 0-0/1`, contre
+`0-0/229` pour le témoin sur `role_permissions`). **Il n'existe aucune session
+non-administrateur à ouvrir.**
+
+La réserve n'est donc plus *« on ne sait pas si le serveur protège »*. Elle
+est :
+
+> La machinerie est **installée, active et asymétrique** — mesurée sur les
+> quatre points ci-dessus. Ce qui manque est un **second compte** pour tirer
+> le coup de feu : une session `einsatzleiter` qui demande `kosten.select` et
+> se fait refuser.
+
+**S-136 n'est toujours pas PASS** — et il ne le sera pas sans ce compte. Mais
+il n'est plus dans le noir : le « FAIL critique » qu'il redoutait (aucun
+verrou côté serveur) est **écarté par la mesure**.
+
+## Ce qu'il faudrait, exactement
+
+Un compte de test avec `drole = "einsatzleiter"`, que Wilfrid seul peut créer.
+Trois requêtes suffiraient alors, et elles sont déjà écrites :
+
+```
+GET /rest/v1/app_state            → doit répondre selon ses droits
+POST /rest/v1/rpc/authorize {p_permission:"kosten.select"}   → doit dire false
+GET  la table des coûts           → doit refuser
+```
+
+Le jour où ce compte existe, S-136 se joue en trois minutes.
+
+## Une alerte pendant la mesure, et ce qu'elle enseigne
+
+Wilfrid a vu Material, Lohn-Monat et la plupart des modules disparaître de son
+écran, et m'a demandé ce que j'avais effacé. **Rien** : cette manche n'a
+produit que des lectures (jeton, `GET` REST, matrice). Ce qu'il voyait était le
+menu du profil **Einsatzleitung**, sur lequel j'avais basculé l'app pour
+mesurer le point ① — et qui, par construction, n'a ni Material ni Lohn-Monat.
+
+Vérifié ensuite, base à l'appui : le compte porte toujours ses **quatorze**
+`droles` (`master, statistiker, material, lnb, fuhrpark, kraftstoff, lohn,
+chefin, teamleiter, einsatzleiter, unterkunft, fahrgemeinschaft,
+projektmanager, verwaltung`) et le menu complet compte **160 entrées**.
+
+> **La leçon, et elle vaut pour la suite du test** : un test qui bascule le
+> profil de production laisse l'utilisateur devant une app amputée sans
+> explication. Le geste était juste, son effet de bord ne l'était pas. À
+> l'avenir : annoncer la bascule, et revenir au profil d'origine dans la
+> foulée — comme on rend un terrain.
