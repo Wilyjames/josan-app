@@ -19,6 +19,7 @@ Ce rapport se remplit **au fur et à mesure**. Il n'est complet qu'au TEST 60.
 | 4 | Schicht storniert | **PASS** | Bandeau semaine `7:30 h · 112,50 €` → **`0:00 h · 0,00 €`** · Statistik : `0,00 €` partout · Lohn-Monat : « Keine Einsätze » · Verlauf : `geplant → Storniert` avec acteur, rôle, horodatage et référence · carte conservée avec badge `STORNIERT` | Aucune — la règle tient. Une fausse alerte de ma part écartée (voir section) |
 | 5 | Schicht gelöscht | **PASS** après correction | Bandeau `112,50 € → 0,00 €` · Statistik et Wochenbilanz : absente · seuls `baustelle_delete_audit`, `eventlog` et `notifv2` conservent la trace · Verlauf après correction : `👤 wilfried_r@yahoo.fr` + `🗑 T5-VERIF-129 — 1 Kasten · 41 Bereiche` | **n°129** : l'afficheur ne lisait pas `details.geloescht` — la suppression ne disait pas QUOI · **n°130** : on journalisait `drole` (le profil) au lieu de la personne |
 | 6 | Ausfallschicht bezahlt | **PASS** | Lohn `137,11 € → 112,50 €` : le Grundlohn reste, le Nachtzuschlag de **24,61 €** tombe · heures inchangées `7:30 h` · badge `AUSFALL · BEZAHLT` · absente du module Kraftstoff (mesuré) · exclue du matériel (`material/logic.js:479`) · motif porté au Verlauf | Aucune — la règle tient au centime |
+| 7 | Ausfallschicht unbezahlt | **PASS** | `7:30 h · 112,50 €` → **`0:00 h · 0,00 €`** · badge `AUSFALL · UNBEZAHLT` · Verlauf chaîné : `geplant → bezahlt → unbezahlt`, acteur et référence à chaque pas · matériel et carburant exclus a fortiori (`zaehlt:false`) | Aucune |
 
 ---
 
@@ -451,3 +452,46 @@ vérifiées qu'au code et par l'absence de la Schicht dans le module Kraftstoff.
 Rattacher réellement du matériel et une demande de carburant aurait demandé de
 remonter deux modules pour une exclusion que `statusWirkung` tranche au même
 endroit. **C'est écrit ici plutôt que présenté comme une mesure d'écran.**
+
+---
+
+## TEST 7 — Ausfallschicht unbezahlt · **PASS**
+
+Même Schicht que le TEST 6, basculée de `bezahlt` à `unbezahlt`.
+
+| | avant | après |
+|---|---|---|
+| Heures | `7:30 h` | **`0:00 h`** |
+| Lohn | `112,50 €` | **`0,00 €`** |
+| Badge | `AUSFALL · BEZAHLT` | **`AUSFALL · UNBEZAHLT`** |
+
+### L'échelle complète des statuts, mesurée sur la même Schicht
+
+C'est le vrai résultat de la série 4 → 7 : les quatre statuts se distinguent,
+et chacun pour la bonne raison.
+
+| Statut | Heures | Lohn | Ce que la règle dit |
+|---|---|---|---|
+| normal (nuit) | `7:30 h` | `137,11 €` | Grundlohn **+** Zuschläge |
+| `Ausfall bezahlt` | `7:30 h` | `112,50 €` | Grundlohn **sans** Zuschläge |
+| `Ausfall unbezahlt` | `0:00 h` | `0,00 €` | rien |
+| `Storniert` | `0:00 h` | `0,00 €` | rien |
+
+Les deux derniers donnent le même chiffre, et ce n'est pas une confusion : ils
+se distinguent par le **label** — et le matériel s'en sert, comme le TEST 6 l'a
+montré (`/Ausfall/.test(w.label)`).
+
+### L'historique est chaîné
+
+```
+20:36 · geplant → Ausfallschicht bezahlt              👤 wilfried_r@yahoo.fr · Administrator
+20:42 · Ausfallschicht bezahlt → Ausfallschicht unbezahlt   👤 wilfried_r@yahoo.fr · Administrator
+        weekTag: 10.08-16.08.26 · bi: 1 · tag: 0 · baustelle: T6-BAU-AUSFALL · datum: 2026-08-10
+```
+
+Chaque pas porte son `vorher → nachher`, son acteur et sa référence exacte :
+**le parcours complet du statut se reconstitue**, ce qui est précisément ce
+qu'un audit demande d'un cycle de vie.
+
+Matériel et carburant sont exclus *a fortiori* : `zaehlt:false` coupe avant
+même le test de label.
