@@ -11177,3 +11177,36 @@ Zum Bestätigen dieses Wort eingeben: LÖSCHEN
 
 `FINALTEST-MA-01` → `-05` : **supprimés**. Le tableau des Stammdaten n'en
 porte plus aucun.
+
+## n°125 — VÉRIFIÉ À L'ÉCRAN, sur un cas créé pour ça
+
+La correction avait été déployée sans mesure d'écran : les quatre maisons
+étaient déjà supprimées, il n'y avait plus rien à observer. **Un banc vert
+n'est pas un PASS** — j'ai donc rebâti le cas.
+
+`FINALTEST-UK-VERIF125` créée (2 places), puis une Zuordnung vers
+`FINALTEST-BAU-VERIF`. Terrain : 1 maison, 1 affectation, 4 contrats.
+
+Le dialogue, corrigé, dit désormais les **deux** moitiés :
+
+```
+FINALTEST-UK-VERIF125
+2 Plätze · Zuordnungen dieser Unterkunft gehen mit.
+Verträge & Zahlungen bleiben lesbar — sie sind Buchhaltung.
+Die Löschung wird im Verlauf protokolliert.
+```
+
+Mesuré après suppression :
+
+| | avant | après |
+|---|---|---|
+| maisons | 1 | **0** ✓ |
+| zuordnungen | 1 | **0** ✓ — elle logeait quelqu'un ICI, elle ne décrit plus rien |
+| contrats | 4 | **4** ✓ — « Ein Vertrag wird nie gelöscht » |
+
+Et les magasins sont restés des **enveloppes** (`{vertraege:…}`,
+`{zuordnungen:…}`) — c'est le point du n°125 (b) : les réécrire à plat aurait
+fait lire zéro contrat le lendemain.
+
+**PASS à l'écran.** Ce que le dialogue promet, le code le fait — et rien de
+plus.
