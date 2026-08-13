@@ -24,6 +24,7 @@ Ce rapport se remplit **au fur et à mesure**. Il n'est complet qu'au TEST 60.
 | 9 | Planification longue durée | **PASS** après correction | Aucune limite de trimestre (« Quartal » n'est qu'un mode d'affichage) · chargement **par semaine** (`plan:week:<tag>`, index séparé) · créées : +6 mois, +2 ans, +10 ans, **+50 ans** (`10.08-16.08.76`) · +100 ans refusé **avec le vrai motif** | **n°131** : le tag porte l'année sur 2 chiffres → 2126 = 2026 ; l'app répondait « Woche existiert schon », ce qui était faux |
 | 10 | Confirmation d'une Schicht | **PASS** | Avant : `0/1 bestätigt · 0:00 h` — le Lohn ne compte que le confirmé (`nurBestaetigt: true`) · après : **`1/1 · 7:30 h`** · Tank verrouillé **deux fois** (sélection + envoi) avec message et chemin | Aucune |
 | 11 | Confirmation après la Schicht | **PASS** | MA refusé : « Die Schicht ist vorbei — nachträglich bestätigt nur die Einsatzleitung » · board EL : `WER HAT NICHT BESTÄTIGT (1)` + `⌛ SCHICHT LIEGT IN DER VERGANGENHEIT — NUR DER EINSATZLEITER KANN NOCH NACHTRAGEN` + `💬 Rückmeldung erfassen`, motif obligatoire | Aucune |
+| 12 | Confirmation de toute la semaine | **PASS** | 3 Schichten → `✓✓ Ganze Woche bestätigen` → **`1/1 · 22:30 h`** · 4ᵉ ajoutée après → **`0/1 · 22:30 h`** et `30:00 h geplant` : les 22:30 h confirmées **ne bougent pas**, la nouvelle reste à confirmer | Aucune |
 
 ---
 
@@ -657,3 +658,36 @@ c'est un piège pour qui automatise, et je m'y suis pris deux fois.
 
 **Règle retenue pour la suite : sélectionner le jour AVANT de saisir quoi que
 ce soit.**
+
+---
+
+## TEST 12 — Confirmation de toute la semaine · **PASS**
+
+Terrain neuf : `KW 07 · 15.02-21.02.27` (semaine future créée au TEST 9),
+trois Schichten `T12-A`, `T12-B`, `T12-C` pour `T4-MA-STORNO`.
+
+| Étape | Compteur | Bandeau |
+|---|---|---|
+| 3 Schichten planifiées | `0/1 · 0:00 h` | `22:30 h · 337,50 €` |
+| `✓✓ Ganze Woche bestätigen` | **`1/1 · 22:30 h`** | idem |
+| **4ᵉ Schicht ajoutée après** | **`0/1 · 22:30 h`** | `30:00 h · 450,00 €` |
+
+### Ce que la troisième ligne prouve
+
+L'exigence est : *« La confirmation ancienne ne doit jamais confirmer
+automatiquement une nouvelle planification. »*
+
+Les **22:30 h confirmées ne bougent pas** — les trois anciennes gardent leur
+accord, ce qui serait perdu si l'app recalculait tout. Et le compteur de
+personnes retombe à **`0/1`** : `T4-MA-STORNO` n'est plus *entièrement*
+confirmé, puisqu'une Schicht attend.
+
+Deux informations distinctes, tenues ensemble : **ce qui est acquis** (les
+heures) et **ce qui reste dû** (le compteur). Une implémentation qui n'aurait
+qu'un booléen « semaine confirmée » aurait dû choisir — et aurait menti dans
+un sens ou dans l'autre.
+
+C'est cohérent avec la commande : `wocheBestaetigen` reçoit `faellige`, la
+liste **explicite** des Schichten calculée au moment du clic. Une Schicht
+créée après ne peut pas y figurer : la règle n'est pas un garde-fou ajouté,
+elle découle de la forme de la commande.
