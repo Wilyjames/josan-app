@@ -171,7 +171,24 @@ abschnitt("Application des migrations + seed (prérequis)");
   }
 }
 
-await erwarte("enum rolle : 13 profils", `select count(*) from pg_enum e join pg_type t on t.oid = e.enumtypid where t.typname = 'rolle'`, [], 13);
+// TEST 1 (13.08) — cette assertion attendait le NOMBRE 13 et gelait donc un
+// état périmé : la migration 20260809000000 a ajouté unterkunft,
+// fahrgemeinschaft et projektmanager. Elle échouait « 13 attendu, 16 obtenu »
+// depuis le 09.08 — sans que personne le voie, la suite entière ne tournant
+// plus (publication supabase_realtime absente sous PGlite).
+//
+// On NOMME désormais les profils au lieu de les compter : un ajout futur fait
+// apparaître lequel, et une suppression aussi. Un nombre ne dit ni l'un ni
+// l'autre — c'est la faute que ce dépôt a payée quatre fois (n°53, n°109,
+// n°120, n°121) : un test qui recopie une valeur au lieu de citer la source.
+await erwarte("enum rolle : les profils attendus, nommés",
+  `select string_agg(e.enumlabel, ',' order by e.enumlabel)
+     from pg_enum e join pg_type t on t.oid = e.enumtypid where t.typname = 'rolle'`,
+  [],
+  ["administrator", "einsatzleiter", "einsatzplaner", "fahrgemeinschaft", "fuhrpark",
+    "geschaeftsfuehrung", "kraftstoff", "ln_manager", "lohn", "materialwirtschaft",
+    "mitarbeiter", "projektmanager", "statistiker", "teamleiter", "unterkunft",
+    "verwaltung"].join(","));
 await erwarte("app_config seedée", `select count(*) >= 10 from public.app_config`, [], "true");
 await erwarte("partitions event_log préparées (12 mois + default)", `select count(*) >= 13 from pg_tables where tablename like 'event_log_%'`, [], "true");
 
@@ -1053,8 +1070,23 @@ const SK1 = await wert(`insert into public.schichten (baustelle_id, datum, von, 
 const ZK1 = await wert(`insert into public.zuweisungen (schicht_id, mitarbeiter_id) values ($1, $2) returning id`, [SK1, M1]);
 await db.query(`update public.erinnerungen set naechste_am = now() - interval '1 hour' where typ = 'bestaetigung' and ref_id = $1`, [ZK1]);
 
+// TEST 1 (13.08) — cette assertion attendait « exactement 1 » et supposait
+// donc qu'AUCUNE autre relance n'était échue dans toute la base. C'était vrai
+// quand la section a été écrite ; la suite a grossi depuis, d'autres sections
+// laissent des relances échues derrière elles, et le scan en traitait 12.
+//
+// Le scan a raison : sa fonction est de traiter TOUT ce qui est échu
+// (`where aktiv and naechste_am <= now()`). Une relance naît à now()+24h, donc
+// rien n'est échu par accident — les onze autres l'étaient pour de bon.
+//
+// On remplace le nombre magique par une assertion PLUS forte et indépendante
+// des fixtures voisines : le scan traite EXACTEMENT les échues, ni plus ni
+// moins. Elle dirait « 12 attendu, 11 obtenu » si une seule était oubliée.
+const faellig = await wert(
+  `select count(*)::int from public.erinnerungen where aktiv and naechste_am <= now()`);
 await als("teamleiter", U.tl);
-await erwarte("scan : exactement 1 erinnerung échue traitée", `select public.erinnerungen_verarbeiten()`, [], 1);
+await erwarte(`scan : traite exactement les ${faellig} relances échues, ni plus ni moins`,
+  `select public.erinnerungen_verarbeiten()`, [], Number(faellig));
 await alsServer();
 await erwarte(
   "échue en stufe 1 → passe stufe 2, reste active",

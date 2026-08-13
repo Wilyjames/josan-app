@@ -1,4 +1,24 @@
 -- =============================================================================
+-- TEST 1 (13.08) — CETTE MIGRATION FAISAIT ÉCHOUER `npm run test:db`.
+--
+-- `supabase_realtime` est une publication PROVISIONNÉE PAR SUPABASE : elle
+-- n existe pas dans un Postgres nu. Le harnais d invariants (scripts/db-test.mjs)
+-- monte un PGlite en mémoire, applique les 43 migrations — et s arrêtait ici
+-- avec « publication \"supabase_realtime\" does not exist ». Conséquence
+-- mesurée : les douze groupes d assertions A→L (RLS, notifications, heures
+-- agrégées, event_log) n étaient JAMAIS exécutés. Une suite entière dans le noir.
+--
+-- Les ajouts ci-dessous se gardaient déjà de `duplicate_object` ; l intention
+-- d idempotence était là, elle n avait pas prévu une base sans Supabase autour.
+-- Sur un vrai projet Supabase, ce bloc ne fait RIEN (la publication existe).
+-- =============================================================================
+do $$ begin
+  if not exists (select 1 from pg_publication where pubname = 'supabase_realtime') then
+    create publication supabase_realtime;
+  end if;
+end $$;
+
+-- =============================================================================
 -- 20260724130000_p9d_fuhrpark_dokumente.sql — P9d : documents Fuhrpark (24.07)
 -- =============================================================================
 -- Wortlaut 23.07 : Führerschein-Datenbank, Übergabe-/Rückgabe-Protokoll signé
