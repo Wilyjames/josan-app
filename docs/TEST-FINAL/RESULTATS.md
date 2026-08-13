@@ -10060,3 +10060,52 @@ ce scénario n°12, une invitation au faux Nachtrag.
 
 **Je n'ai rien changé** : retirer une alerte est une décision commerciale, pas
 un correctif technique. La question est posée à Wilfrid.
+
+---
+
+## 13.08 · S-091 joué à l'écran — L'ERLÖS APPARAÎT · **PASS**
+
+« La facture est rattachée à la Baustelle → l'Erlös apparaît, et n'existait pas
+avant. » Joué sur `FINALTEST-BAU-003`, la seule Baustelle d'août sans recette.
+
+L'écran `Kosten & Erlöse` nomme lui-même les deux chemins — ceux que Wilfrid
+avait demandé de tester tous les deux :
+
+> « Erlös zuordnen: **AUTOMATISCH** — Rechnungs-Nr. am Kasten … holt die
+> Beträge aus der stillen Rechnungsausgang-Datenbank. Oder **MANUELL** — Nr. +
+> Betrag für den Einsatzzeitraum. Verteilung pro-rata der Netto-Stunden je Tag »
+
+Chemin **manuel** ici : `FT-2026-S091`, 1 200,00 € net, 03.08 → 03.08, payé.
+
+### Mesuré avant / après, sur le même écran
+
+| | avant | après |
+|---|---|---|
+| MIT ERLÖS | 4 | **5** |
+| NOCH OHNE ERLÖS | **1** | **0** |
+| ERLÖS DER PERIODE | 5 800,00 € | **7 000,00 €** |
+| BAU-003 | `NOCH OHNE ERLÖS` · ⬇ – | ⬇ **1 200,00 €** · GEWINN 1 200,00 € |
+
+### …et la traversée jusqu'au Statistiker
+
+| FINALTEST-BAU-003 | Erlöse | Kosten | Ergebnis | Marge | Statut |
+|---|---|---|---|---|---|
+| avant | 0,00 € | 4 568,26 € | −4 568,26 € | — | `UNVOLLSTÄNDIG` |
+| après | **1 200,00 €** | 4 568,26 € | −3 368,26 € | **−280,7 %** | `ROT` |
+
+Pilotage : `🔴 4 · ⚪ 3` devient `🔴 5 · ⚪ 2`.
+
+Le passage `UNVOLLSTÄNDIG → ROT` est le vrai résultat du scénario, et il dit
+quelque chose que le SOLL n'écrivait pas : **sans Erlös, la Baustelle n'était
+pas « saine », elle était INJUGEABLE.** Une marge à « — » n'est pas un zéro,
+c'est une absence de verdict. La facture ne rend pas le chantier meilleur —
+elle le rend jugeable, et le jugement tombe aussitôt.
+
+Au passage, la correction n°83 est visible sur ce même écran :
+
+```
+323 bezahlte Rechnung(en) betreffen Zeiträume, für die keine Woche geladen ist —
+sie werden hier nicht gewertet und nicht als Fehler gezählt.
+```
+
+**F-Nachtrag (S-091 → S-100) est close, jouée dans l'app** — plus au banc.
