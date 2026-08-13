@@ -10836,3 +10836,94 @@ test existera.
 
 7 mesures neuves (`n121-kaskade-kennt-die-neuen-module.test.js`).
 **6170/6170**, lint 0.
+
+---
+
+# 13.08 · S-135 — UN PROFIL TENTE UN BEREICH QU'IL N'A PAS · **PASS (écran)**
+
+Joué en production sur le profil que le scénario nomme : **Materialwirtschaft**
+(« nur Material je Woche »), puis **Fahrgemeinschaft** en contrôle.
+
+## Trois portes, trois refus — tous mesurés
+
+### ① Le menu ne propose pas ce qui est interdit
+
+| Profil | Entrées | Lohn | Projekte | Zahlen-Cockpit | Fuhrpark |
+|---|---|---|---|---|---|
+| Administrator | ~80 | ✓ | ✓ | ✓ | ✓ |
+| Fahrgemeinschaft | 29 | **✗** | **✗** | **✗** | ✓ (lecture) |
+| Materialwirtschaft | **17** | **✗** | **✗** | **✗** | **✗** |
+
+Le refus le plus solide est celui qui ne se tente pas : `NAV` est filtré par
+`allow` à chaque rendu.
+
+### ② Le deep-link vers un Bereich interdit n'ouvre rien
+
+`?fz=…` (QR véhicule scanné) en profil **Materialwirtschaft**, qui n'a pas
+`fzzuord` :
+
+```
+URL après : ""            ← l'effet a tourné (c'est lui qui nettoie)
+vue        : Wochenplan   ← la Fahrzeug-Zuordnung ne s'est PAS ouverte
+```
+
+Idem `?mat=…` en **Fahrgemeinschaft** : resté sur Fahrgemeinschaft.
+
+### ③ Et là où la vue est permise, l'ÉCRITURE est refusée avec son motif
+
+Capture du Wochenplan en Materialwirtschaft :
+
+```
+🔒 Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt.
+   Änderungen nimmst du in deinem eigenen Bereich vor.
+```
+
+C'est plus qu'un refus : la phrase dit **qui** tient cet écran et **où** la
+personne doit agir. Un « accès refusé » sec aurait fermé la porte sans indiquer
+laquelle est la bonne.
+
+## Ce que je n'ai PAS pu photographier — et je le dis
+
+Le code émet aussi un toast sur le deep-link refusé (« Fahrzeug-Zuordnung —
+Diese Ansicht ist für dein Profil nicht freigegeben »). **Je ne l'ai pas
+capturé** : un toast vit 2 600 ms, et un rechargement de page place tous mes
+relevés après son extinction. Trois tentatives, dont un échantillonnage à
+100 ms — l'outil arrive trop tard, pas l'app.
+
+Ce qui EST mesuré : l'URL nettoyée prouve que l'effet a tourné, et la vue
+inchangée prouve que la branche du refus a été prise. Le message est sur ce
+chemin, mais **je ne l'ai pas vu de mes yeux, et je ne l'écris donc pas comme
+observé.**
+
+## L'audit de code — et un point qui attend Wilfrid
+
+Les cinq chemins vers `setView` ont été tracés : `go()` (le seul chemin de
+navigation, qui vérifie et **nomme** la vue refusée), les deux deep-links QR
+(qui vérifient), le garde au changement de rôle, et le menu (déjà filtré).
+Aucune fuite.
+
+Mais [roles.js:215](src/lib/roles.js) porte ceci :
+
+```js
+return out.length ? out : ["master"];
+```
+
+**Un compte sans aucun rôle connu reçoit `master`** — tous les droits. C'est
+atteignable si un rôle est renommé, supprimé, mal saisi, ou après migration.
+Ce n'est pas un oubli : c'est documenté (« repli sur [drole] puis ["master"] »)
+et **figé par un banc qui l'appelle « repli sûr »**.
+
+C'est le mot *sûr* qui est en cause. Pour un contrôle d'accès, la règle
+habituelle est l'inverse : un compte dont on ne sait pas ce qu'il peut faire ne
+devrait **rien** pouvoir, pas **tout** pouvoir.
+
+**Je n'y touche pas** — fermer ce repli verrouillerait dehors tout compte réel
+qui serait dans ce cas. C'est une décision de Wilfrid, pas une correction
+technique.
+
+## S-136 garde sa réserve, entière
+
+« Le même essai **côté serveur** » n'est pas prouvé par ce qui précède : tout
+ce qui est mesuré ici est le comportement de l'ÉCRAN, sous un profil choisi
+dans l'app. Une vraie session authentifiée sous un compte restreint reste
+nécessaire — **S-136 n'est pas PASS, et ne le sera pas par cette voie.**
