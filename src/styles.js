@@ -3193,10 +3193,13 @@ td.red,td.red b{color:${C.red}}
   .side-foot:has(.side-wechsel) .side-out:not(.side-wechsel){grid-column:2/3;padding:9px 6px;font-size:var(--fs-sm);gap:6px}
 }
 
-/* -- P8 offline : bandeau réseau coupé -- */
-.offline-banner{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(66px + env(safe-area-inset-bottom));z-index:9999;
-  background:#3A2F16;color:#E4C98D;border:1px solid #8E7135;border-radius:999px;padding:9px 16px;
-  font-size:var(--fs-sm);font-weight:800;box-shadow:0 10px 28px rgba(0,0,0,.45);max-width:92vw;text-align:center}
+/* -- n°117 : la classe .offline-banner vivait ici. Son composant promettait
+      que rien ne serait enregistré hors ligne, pendant que .off-leiste
+      promettait le contraire — et c'est .off-leiste qui dit vrai. La classe
+      part avec lui : laissée seule, elle aurait fini par être réutilisée par
+      un futur écran, qui aurait hérité de la promesse fausse sans le savoir.
+      (Ce fichier est un template literal : pas de backtick dans un
+      commentaire — le mien a fermé la chaîne et cassé cinq bancs.) -- */
 
 /* -- Multi-profils : « Profil wechseln » dans le pied du tiroir (sans Abmelden) -- */
 .side-wechsel{border-color:rgba(194,154,75,.4)!important;color:#E4C98D!important}

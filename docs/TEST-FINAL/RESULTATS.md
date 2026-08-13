@@ -10213,3 +10213,70 @@ en Disposition. On ne coupe pas l'accès de quelqu'un pour un test.
 **S-150 vient en dernier**, par construction : il efface les données que les
 autres scénarios utilisent — `FINALTEST-PROJEKT-001` et `-002`, `N-003`
 refusé, la facture `FT-2026-S091`, les Baustellen `FINALTEST-BAU-*`.
+
+---
+
+## 13.08 · S-141 entamé — DÉFAUT n°117 : DEUX BANDEAUX, DEUX PROMESSES OPPOSÉES
+
+Réseau coupé sur `FINALTEST-MA-01`, en mode team. Les **deux** bandeaux hors
+ligne se sont affichés en même temps, sur le même écran :
+
+```
+.off-leiste      Kein Netz — Deine Eingaben werden gespeichert und später gesendet.
+.offline-banner  📴 Offline — letzter bekannter Stand. Änderungen erst wieder
+                 mit Internet speichern.
+```
+
+L'un promet que la saisie partira plus tard ; l'autre annonce qu'elle ne sera
+pas enregistrée. Un Mitarbeiter dans un tunnel lit les deux et ne sait pas
+s'il doit refaire sa saisie — **le doute exact que la file P8 avait été
+construite pour supprimer**.
+
+C'est `OfflineLeiste` qui dit vrai : `sSet` met bien l'écriture en attente
+(`ausstandMerken`) et elle repart au retour du réseau. L'ancien bandeau
+décrivait un état antérieur à la file — et **son propre commentaire de code
+disait « les écritures attendront le retour »**, l'exact contraire de son
+texte affiché. Un composant dont le commentaire contredit l'affichage a menti
+deux fois.
+
+Supprimé, avec sa classe CSS : laissée seule, elle aurait fini par être
+reprise par un futur écran qui aurait hérité de la promesse fausse sans le
+savoir.
+
+**Vérifié en production** (bundle `index-BG-edG0q.js`) : `nbBandeaux: 1`.
+
+### Deux erreurs de ma part, consignées
+
+1. **Le backtick dans un commentaire CSS.** `styles.js` est un template
+   literal : mes backticks ont fermé la chaîne et cassé cinq bancs de design.
+   `ReferenceError: banner is not defined` — le message ne disait rien du
+   vrai problème.
+2. **Le toast que je ne voyais pas.** J'ai d'abord cru que le bouton
+   « Neu bestätigen » ne faisait *rien* : aucune écriture, aucun changement,
+   aucun message. En observant le DOM en continu, le message était là :
+
+   ```
+   Die Schicht ist vorbei — nachträglich bestätigt nur die Einsatzleitung.
+   ```
+
+   Il disparaît avant mes relevés à 3,5 s. **L'app avait raison, mon
+   instrument mesurait trop tard.** §3.4 est appliqué, et il est *dit*.
+
+## S-141 → S-143 : ce qui bloque
+
+Le SOLL est « le MA confirme, réseau coupé → action conservée ». Il faut donc
+une Schicht **confirmable**. Or les données ne contiennent que KW 32 et KW 33,
+et l'unique Schicht de `FINALTEST-MA-01` est le **10.08** — passée, donc
+refusée par §3.4, à juste titre.
+
+**Ces trois scénarios exigent une Schicht planifiée dans le futur.** Elle sera
+créée au Wochenplan avant de les jouer — sans quoi on mesurerait le refus
+§3.4, pas la file hors ligne.
+
+### Une question pour Wilfrid
+
+Sur une Schicht passée, le bouton **« ✓ Neu bestätigen » reste proposé et
+actif**, alors que la règle le refusera toujours. L'app explique clairement
+quand on clique — mais elle ouvre une porte qu'elle sait fermée. Faut-il
+masquer le bouton après la fin de la Schicht, ou garder le refus expliqué
+(qui a le mérite d'enseigner la règle) ?

@@ -928,22 +928,39 @@ export default function App({account,onSignOut}={}){
     <input ref={fileRef} type="file" accept=".xlsx" style={{display:"none"}}
       onChange={(e)=>{if(e.target.files[0])loadFile(e.target.files[0]);e.target.value="";}}/>
     <div className="toasts">{toasts.map(t=><div key={t.id} className={"toast "+t.type}>{t.msg}</div>)}</div>
-    <OfflineBanner/>
+    {/* n°117 : `OfflineBanner` était ICI, et disait le CONTRAIRE de la
+        `OfflineLeiste` montée 45 lignes plus haut. Voir le composant en bas
+        du fichier — il ne se monte plus nulle part. */}
   </div>);
 }
 
-// P8 OFFLINE : bandeau global quand le réseau est coupé — l'app reste lisible
-// (dernier état connu via le miroir storage), les écritures attendront le retour.
-function OfflineBanner(){
-  const[off,setOff]=useState(typeof navigator!=="undefined"&&!navigator.onLine);
-  useEffect(()=>{
-    const on=()=>setOff(false),aus=()=>setOff(true);
-    window.addEventListener("online",on);window.addEventListener("offline",aus);
-    return()=>{window.removeEventListener("online",on);window.removeEventListener("offline",aus);};
-  },[]);
-  if(!off)return null;
-  return<div className="offline-banner no-print">📴 {tt("Offline — letzter bekannter Stand. Änderungen erst wieder mit Internet speichern.")}</div>;
-}
+// ============================================================
+//  13.08 · DÉFAUT n°117 — DEUX BANDEAUX HORS LIGNE, DEUX PROMESSES OPPOSÉES.
+//
+//  Ici vivait `OfflineBanner`. Mesuré en production pendant S-141, réseau
+//  coupé : les DEUX bandeaux s'affichaient EN MÊME TEMPS, sur le même écran.
+//
+//      .off-leiste      « Kein Netz — Deine Eingaben werden gespeichert
+//                         und später gesendet. »
+//      .offline-banner  « Offline — letzter bekannter Stand. Änderungen
+//                         erst wieder mit Internet speichern. »
+//
+//  L'un promet que la saisie part plus tard ; l'autre annonce qu'elle ne
+//  sera pas enregistrée. Un Mitarbeiter dans un tunnel lit les deux et ne
+//  sait pas s'il doit refaire sa saisie — le doute exact que la file P8
+//  avait été construite pour supprimer.
+//
+//  C'est `OfflineLeiste` qui dit vrai : `sSet` met bien l'écriture en attente
+//  (`ausstandMerken`) et elle repart au retour du réseau. Le bandeau supprimé
+//  ici décrivait un état antérieur à la file — son propre commentaire disait
+//  d'ailleurs « les écritures attendront le retour », l'inverse de son texte.
+//  Un composant dont le commentaire contredit l'affichage a menti deux fois.
+//
+//  `OfflineLeiste` le remplace en tout point : elle dit la coupure, COMPTE ce
+//  qui attend, et offre de forcer l'envoi. Elle ne paraît qu'en mode team —
+//  et c'est juste : en mode local, une écriture ne dépend d'aucun réseau,
+//  donc il n'y a rien à annoncer.
+// ============================================================
 
 // ================================================================
 // LOGIN
