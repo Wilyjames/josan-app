@@ -68,6 +68,31 @@ export const projekteRepository = {
     invalidiere();
   },
 
+  /** ============================================================
+   *  13.08 · DÉFAUT n°126 — LE PROJET PARTAIT SANS SES AVENANTS.
+   *
+   *  Mesuré une heure après avoir créé ce bouton (n°123) : les projets
+   *  supprimés, `state:nachtraege` gardait N-001, N-002 et N-003, tous
+   *  rattachés à un `projektId` qui n'existe plus. **Trois orphelins.**
+   *
+   *  Et le dialogue les annonçait — « 3 Nachtrag/Nachträge ». Deuxième fois
+   *  dans la même journée qu'un dialogue de MA main promet une destruction
+   *  qui n'a pas lieu (n°125 pour les Unterkünfte).
+   *
+   *  POURQUOI ILS PARTENT, alors que les contrats de logement restent : un
+   *  Nachtrag n'existe QUE par son projet — c'est un avenant à CE contrat-là,
+   *  il ne veut plus rien dire sans lui. Un contrat de location, lui, lie
+   *  l'entreprise à un bailleur extérieur et documente des loyers versés : il
+   *  survit à l'objet loué. La frontière n'est pas « est-ce un montant ? »
+   *  mais « cet objet a-t-il encore un sens seul ? ».
+   *
+   *  Le montant, lui, ne se perd pas : le Verlauf garde la trace de chaque
+   *  avenant accordé, avec sa somme et sa date.
+   *
+   *  FORME DU MAGASIN : `state:nachtraege` est un TABLEAU NU — vérifié en
+   *  production avant d'écrire, précisément parce que le n°125 (b) m'a appris
+   *  à ne plus le supposer.
+   *  ============================================================ */
   async loeschen(id, akteur, grund) {
     if (!clean(grund)) throw new Error("Grund angeben — die Löschung wird protokolliert");
     let titel = "";
@@ -77,8 +102,16 @@ export const projekteRepository = {
       titel = (p && (p.titel || p.pnr)) || id;
       await sSet(PROJEKTE_KEY, alle.filter((x) => x.id !== id));
     });
+    let weg = 0;
+    await sSeriell(NACHTRAG_KEY, async () => {
+      const alle = await sGet(NACHTRAG_KEY, []);
+      const bleiben = alle.filter((n) => !n || n.projektId !== id);
+      weg = alle.length - bleiben.length;
+      if (weg) await sSet(NACHTRAG_KEY, bleiben);
+    });
     await logEreignis({ domaene: "projekte", aktion: "projekt_geloescht", akteur,
-      grund: clean(grund), ref: { projektId: id }, vorher: titel });
+      grund: clean(grund), ref: { projektId: id }, vorher: titel,
+      details: { nachtraege: weg } });
     invalidiere();
   },
 

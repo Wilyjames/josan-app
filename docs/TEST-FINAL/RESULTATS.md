@@ -11210,3 +11210,54 @@ fait lire zéro contrat le lendemain.
 
 **PASS à l'écran.** Ce que le dialogue promet, le code le fait — et rien de
 plus.
+
+---
+
+## 13.08 · DÉFAUT n°126 — LE PROJET PARTAIT SANS SES AVENANTS
+
+Trouvé **une heure après avoir créé le bouton du n°123**, en inventoriant ce
+que mes propres tests avaient laissé. Les deux projets supprimés,
+`state:nachtraege` gardait encore :
+
+```
+N-001  genehmigt    projektId: bhauh35 → n'existe plus
+N-002  abgerechnet  projektId: bhauh35 → n'existe plus
+N-003  abgelehnt    projektId: bhauh35 → n'existe plus
+```
+
+Trois orphelins. **Et le dialogue les annonçait** — « 3 Nachtrag/Nachträge ».
+
+> Deuxième fois dans la même journée qu'un dialogue de ma main promet une
+> destruction qui n'a pas lieu (n°125 pour les Unterkünfte). La leçon ne passe
+> pas en l'écrivant : elle passe en la vérifiant.
+
+### Pourquoi ils partent, alors que les contrats de logement restent
+
+Un Nachtrag n'existe **que** par son projet : c'est un avenant à CE contrat-là,
+il ne veut plus rien dire sans lui. Un contrat de location lie l'entreprise à
+un bailleur extérieur et documente des loyers versés : il survit à l'objet
+loué.
+
+**La frontière n'est pas « est-ce un montant ? » mais « cet objet a-t-il
+encore un sens seul ? »** Le montant ne se perd pas : le Verlauf garde chaque
+avenant accordé, avec sa somme et sa date.
+
+### Vérifié à l'écran, sur un cas créé pour ça
+
+`VERIF126` créé avec un avenant. Terrain : 4 Nachträge.
+
+```
+VERIF126 · 1 Nachtrag/Nachträge · 0 zugeordnete Baustelle(n) bleiben bestehen
+```
+
+| | avant | après |
+|---|---|---|
+| Nachträge | 4 | **3** — celui du projet est parti |
+| les 3 autres | | **intacts** |
+| forme du magasin | tableau nu | **tableau nu** |
+
+`state:nachtraege` est un **tableau nu**, pas une enveloppe — vérifié en
+production AVANT d'écrire, précisément parce que le n°125 (b) m'a appris à ne
+plus le supposer.
+
+**PASS à l'écran.**
