@@ -11140,3 +11140,40 @@ Trois défauts (n°123, 124, 125) et une correction de correction, tous trouvés
 **parce qu'on a voulu effacer**. Le nettoyage n'était pas un rangement : c'est
 le seul geste qui parcourt toutes les portes de sortie de l'application, et
 elles étaient trois à ne pas s'ouvrir.
+
+## ⚠ RECTIFICATION — J'AI AFFIRMÉ UNE ABSENCE QUE JE N'AVAIS PAS VÉRIFIÉE
+
+J'ai écrit plus haut, et dans un message à Wilfrid :
+
+> « Il n'existe dans l'app **ni suppression ni archivage** d'un Mitarbeiter …
+> pas même un `Austritt` … personne ne peut marquer qu'un employé a quitté la
+> maison. »
+
+**C'est faux, et Wilfrid l'a relevé** : *« il y a l'archivage non… il y a un
+système de suppression… prüfen »*. Il avait raison sur les deux points.
+
+| Ce qui existe | Où |
+|---|---|
+| **Suppression du Mitarbeiter** | `App.jsx:6085` — bouton `×` dans les Stammdaten, boîte de la maison, mot `LÖSCHEN`, la personne est **nommée** |
+| **Désactivation du compte** | `App.jsx:5785` — `setActive`, le mécanisme même de S-139 |
+
+Mon `grep` cherchait `maLoeschen` et `"Mitarbeiter löschen"`. Le code dit
+`del(i)` et « Mitarbeiter entfernen? ». **L'instrument était trop étroit — et
+j'ai transformé « je n'ai pas trouvé » en « ça n'existe pas ».**
+
+C'est exactement le travers que ce journal traque depuis cent défauts, commis
+dans le rapport qui les recense. Une absence ne se constate pas au premier
+grep : elle se prouve, ou elle ne s'écrit pas.
+
+### Les 5 Mitarbeiter, supprimés par ce chemin
+
+Chaque dialogue relu avant confirmation :
+
+```
+FINALTEST-MA-01
+Der Eintrag verschwindet aus den Stammdaten.
+Zum Bestätigen dieses Wort eingeben: LÖSCHEN
+```
+
+`FINALTEST-MA-01` → `-05` : **supprimés**. Le tableau des Stammdaten n'en
+porte plus aucun.
