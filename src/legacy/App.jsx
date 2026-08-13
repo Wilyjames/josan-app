@@ -5850,11 +5850,23 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
   //  l'auteur. Le mot de passe, lui, n'y figure JAMAIS — on trace le geste,
   //  pas le secret.
   // ============================================================
+  // TEST 3 (13.08) — DÉFAUT n°128 : cet appel passait `verlaufAkteur()`, l'OBJET
+  // {name, rolle}, là où `logEreignis` attend un NOM. Deux entrées sur 139 en
+  // portaient un — et elles suffisaient à casser l'écran Verlauf tout entier :
+  // « Minified React error #31 — object with keys {name, rolle} ». La trace
+  // universelle, rendue illisible par la trace elle-même.
+  //
+  // `vorher` portait aussi l'e-mail, alors que cette colonne dit l'ANCIEN ÉTAT.
+  // L'e-mail vit dans `details`, où il était déjà.
+  //
+  // (Le commentaire est ICI et non dans le corps : le banc n°127 lit ce corps
+  // par le texte, et une glose au milieu le tronquait.)
   const toggleActive=async(p)=>{setBusyK(p.id);
     const an=p.aktiv===false;
     try{await callAdmin({action:"setActive",userId:p.id,aktiv:an});
       await logEreignis({domaene:"zugaenge",aktion:an?"zugang_aktiviert":"zugang_deaktiviert",
-        akteur:verlaufAkteur(),ref:{userId:p.id},vorher:p.email||"",
+        akteur:verlaufAkteur()?.name||"",rolle:verlaufAkteur()?.rolle||"",
+        ref:{userId:p.id},vorher:an?"inaktiv":"aktiv",nachher:an?"aktiv":"inaktiv",
         details:{email:p.email||"",rollen:(p.droles||[]).join(", ")||p.drole||""}});
       toast&&toast(an?tt("Zugang aktiviert ✓"):tt("Zugang deaktiviert — im Verlauf dokumentiert"));
       await loadKonten();}

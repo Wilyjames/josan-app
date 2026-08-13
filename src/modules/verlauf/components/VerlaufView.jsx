@@ -51,6 +51,30 @@ const dIc = (d) => DOMAENE_IC[d] || "•";
 // « schicht_status_geaendert » → « schicht status geaendert » : lisible sans
 // dictionnaire, et aucune action ne peut manquer à l'appel.
 const aktionLabel = (a) => String(a || "").replace(/_/g, " ");
+
+// ============================================================
+//  TEST 3 (13.08) — DÉFAUT n°128, SECONDE MOITIÉ : L'ÉCRAN D'AUDIT NE DOIT
+//  PAS TOMBER À CAUSE D'UNE SEULE ENTRÉE.
+//
+//  Deux entrées sur 139 portaient un OBJET dans `akteur` (`{name, rolle}`) au
+//  lieu d'un nom. Elles ont suffi à casser tout l'écran Verlauf en
+//  production : « Minified React error #31 — object with keys {name, rolle} ».
+//  La trace universelle, rendue illisible par la trace elle-même.
+//
+//  L'émetteur est corrigé (App.jsx). Mais le journal est APPEND-ONLY : il
+//  contiendra toujours ce que d'anciennes versions y ont écrit, et une
+//  version future pourra se tromper de la même façon. **Un écran d'audit qui
+//  dépend de la propreté de son historique n'est pas un écran d'audit.**
+//
+//  On rend donc TOUT lisible : un nom reste un nom, un objet se dit par son
+//  champ le plus parlant plutôt que de faire tomber la page.
+// ============================================================
+const personText = (v) => {
+  if (v == null) return "";
+  if (typeof v === "string" || typeof v === "number") return String(v);
+  if (typeof v === "object") return String(v.name || v.email || v.akteur || v.id || JSON.stringify(v));
+  return String(v);
+};
 export default function VerlaufView({ toast }) {
   const [alle, setAlle] = useState([]);
   const [archiv, setArchiv] = useState([]);
@@ -131,7 +155,7 @@ export default function VerlaufView({ toast }) {
     const esc = (x) => '"' + String(x == null ? "" : x).replace(/"/g, '""') + '"';
     const kopf = ["Zeitpunkt", "Bereich", "Aktion", "Person", "Rolle", "Vorher", "Nachher", "Grund", "Bezug"];
     const zeilen = gefiltert.map((e) => [berlinZeit(e.ts), dLabel(e.domaene), aktionLabel(e.aktion),
-      e.akteur, e.rolle ? tt(DROLE_LABEL[e.rolle] || e.rolle) : "", e.vorher, e.nachher, e.grund, refText(e.ref)]);
+      personText(e.akteur), e.rolle ? tt(DROLE_LABEL[e.rolle] || e.rolle) : "", personText(e.vorher), personText(e.nachher), e.grund, refText(e.ref)]);
     downloadText(`Verlauf_${new Date().toISOString().slice(0, 10)}.csv`,
       [kopf, ...zeilen].map((r) => r.map(esc).join(";")).join("\n"));
     toast && toast("✓ " + tt("Verlauf exportiert"));
@@ -199,9 +223,9 @@ export default function VerlaufView({ toast }) {
                   <span className="vlf-zeit">{berlinZeit(e.ts)}</span>
                 </div>
                 <div className="vlf-e-m fns">
-                  <span>👤 <b>{e.akteur || tt("System")}</b>{e.rolle ? ` · ${tt(DROLE_LABEL[e.rolle] || e.rolle)}` : ""}</span>
+                  <span>👤 <b>{personText(e.akteur) || tt("System")}</b>{e.rolle ? ` · ${tt(DROLE_LABEL[e.rolle] || e.rolle)}` : ""}</span>
                   {(e.vorher != null || e.nachher != null) &&
-                    <span className="vlf-wandel">{String(e.vorher ?? "—")} <em>→</em> <b>{String(e.nachher ?? "—")}</b></span>}
+                    <span className="vlf-wandel">{personText(e.vorher) || "—"} <em>→</em> <b>{personText(e.nachher) || "—"}</b></span>}
                   {Array.isArray(e.dateien) && e.dateien.length > 0 && <span>📎 {e.dateien.length}</span>}
                   {e.demo && <span className="wchip amber">{tt("Demo")}</span>}
                 </div>
