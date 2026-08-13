@@ -9904,3 +9904,86 @@ message nomme le nouveau cadre, décomposé.
 
 **Bancs :** `src/modules/projekte/__tests__/n114-nachtrag-rahmen.test.js` —
 15 cas, dont la forme réelle des données et les deux formes côte à côte.
+
+---
+
+## 13.08 · S-098 et S-099 à l'écran — DÉFAUT n°115 : UN REFUS SANS UN MOT
+
+### S-099 — `abgerechnet` · **PASS**
+
+N-002 (500 €) passé à `ABGERECHNET` d'un clic. Son bouton disparaît ensuite —
+c'est un état terminal (`NACHTRAG_UEBERGANG.abgerechnet = []`). Le cadre reste
+à **2 050 €** : un accord facturé reste un accord.
+
+### S-097 — « Statistik reçoit la nouvelle recette » · **PASS**
+
+Mesuré dans `Rentabilität je Baustelle` :
+
+```
+⚖ Nachträge (genehmigt): 1450,00 € — FINALTEST-PROJEKT-001 (DB Netz): 1450,00 € · 2×
+  — zusätzlicher Erlös der Maßnahmen (Modul Projekte)
+```
+
+Le pont existe (n°108 de la session parallèle) et il est **volontairement à
+part** des colonnes Baustellen, pour que « Erlöse = Rechnungen » reste vrai.
+Décision assumée, pas un défaut — et le bandeau compte bien N-002 devenu
+`abgerechnet`.
+
+### S-096 — « avant genehmigt, aucune recette acquise » · **PASS**
+
+N-003 créé à 200 € : l'en-tête affiche « 1450,00 € genehmigt, **200,00 € noch
+offen** » et le cadre **ne bouge pas**. Une demande n'est pas une commande.
+
+### S-098 — un non-GF ne décide pas · **PASS**
+
+Joué en changeant réellement de profil.
+
+| Profil | Entrées de menu | Boutons sur N-003 `eingereicht` |
+|---|---|---|
+| **Projektmanager** | 19 | `→ zur Prüfung geben` seulement |
+| **Administrator** | 147 | `→ genehmigt (Kunde)` · `→ abgelehnt (Kunde)` · `→ zur Prüfung geben` |
+
+Et la règle ne tient pas qu'à l'écran — vérifié dans le code, elle vit à trois
+niveaux : le droit `nachtrag_entscheiden`, puis `nachtragUebergangFehler(…,
+{ istGf })`, puis `istGf` repassé au repository qui revérifie. La fiche du
+profil le dit aussi : « Nachträge erkennen, **einreichen**, exportieren » —
+jamais *genehmigen*.
+
+### Le défaut, trouvé en refermant le dossier
+
+Pour rendre l'état propre, j'ai refusé N-003. **Un clic, et c'était fait.**
+Aucun dialogue — `prompt`, `confirm` et `alert` étaient interceptés pendant la
+mesure, rien n'est venu. 200 € que la maison renonce à facturer au client, et
+pas une ligne pour dire pourquoi.
+
+**Toute la plomberie existait** : la commande accepte `notiz`, le repository
+l'écrit dans le `verlauf` du Nachtrag *et* dans l'événement (`grund`). Seul
+l'écran ne la produisait jamais — il appelait la commande sans elle. **Une
+valeur sans PRODUCTEUR**, le pendant exact des « valeurs sans consommateur »
+que ce test final trouve partout ailleurs.
+
+Décision du 09.08 : « un refus exige son motif ». Et la leçon de S-098, jouée
+deux heures plus tôt : la règle vit dans la **commande**, pas dans le
+formulaire — un garde-fou que l'écran est seul à tenir n'en est pas un.
+
+### Vérifié en production après déploiement
+
+Sans motif, le refus est refusé — N-003 **reste `EINGEREICHT`** :
+
+```
+Eine Ablehnung braucht ihren Grund — er steht im Verlauf und geht an den Projektmanager
+```
+
+Avec son motif, il passe **et se lit sur la carte** :
+
+```
+N-003  ABGELEHNT  200,00 €
+⚖ Abgelehnt · Administrator — Kunde verweist auf den Pauschalpreis vom 02.08.
+```
+
+Accorder n'exige aucun motif : le client a dit oui, c'est le fait. Le champ
+reste offert (un numéro de commande client y a sa place), mais rien n'oblige.
+
+**Bancs :** `src/lib/__tests__/n115-nachtrag-ablehnung-grund.test.js` — 10 cas,
+dont « le motif ne rachète pas un droit manquant » (S-098 tient) et « ni un pas
+interdit par le circuit ».

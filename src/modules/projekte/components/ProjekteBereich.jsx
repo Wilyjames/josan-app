@@ -103,6 +103,9 @@ export default function ProjekteBereich({ data, drole, toast }) {
   const [form, setForm] = useState({ titel: "", kunde: "", pnr: "", shareId: "", sap: "", anrs: "", von: "", bis: "", budget: "" });
   const [katalogKunde, setKatalogKunde] = useState("");
   const [begruendung, setBegruendung] = useState({}); // ref -> texte
+  // n°115 : le motif de la DÉCISION — id du Nachtrag -> texte. Il part dans
+  // le `verlauf` et dans l'événement ; sans lui, un refus reste inexplicable.
+  const [entscheidGrund, setEntscheidGrund] = useState({});
   const [registerSuche, setRegisterSuche] = useState("");
   const [registerKunde, setRegisterKunde] = useState(null); // Kunde déplié
   // n°108 : un Nachtrag que la machine ne voit pas — saisie LIBRE.
@@ -201,10 +204,14 @@ export default function ProjekteBereich({ data, drole, toast }) {
   const statusSetzen = async (n, status) => {
     // §14.1 : l'écran ne fait que proposer les pas possibles — la commande
     // vérifie le droit, le circuit, et dit ce que le pas entraîne.
+    // n°115 : …et le MOTIF part avec. La commande refuse une Ablehnung sans
+    // lui ; le message revient par le `catch` et s'affiche tel quel.
+    const notiz = (entscheidGrund[n.id] || "").trim();
     try {
-      const { auswirkungen } = await nachtragEinreichen({ nachtrag: n, status, akteur, drole });
+      const { auswirkungen } = await nachtragEinreichen({ nachtrag: n, status, akteur, drole, notiz });
       const erloes = auswirkungen.find((a) => a.was === "erloes");
       toast && toast(tt("Gespeichert ✓") + (erloes ? " · " + tt(erloes.text) : ""));
+      setEntscheidGrund((g) => ({ ...g, [n.id]: "" }));
     } catch (e) { toast && toast(e.message, "err"); }
   };
   const pdf = async (n) => {
@@ -691,11 +698,34 @@ export default function ProjekteBereich({ data, drole, toast }) {
                   {n.begruendung && <span>💬 {n.begruendung}</span>}
                   {n.menge > 0 && <span>{n.menge} {n.einheit}</span>}
                 </div>
+                {/* n°115 — la décision porte son motif. Il est OBLIGATOIRE
+                    pour une Ablehnung (décision du 09.08 : « un refus exige
+                    son motif ») et bienvenu pour un accord : le numéro de
+                    commande du client a sa place ici. Le texte rejoint le
+                    `verlauf` du Nachtrag et l'événement, et il part au
+                    Projektmanager avec la notification. */}
+                {darfSchreiben && naechste.some((s) => s === "genehmigt" || s === "abgelehnt") && (
+                  <label className="fns" style={{ display: "block", marginTop: 6 }}>
+                    {tt("Grund der Entscheidung (Pflicht bei Ablehnung)")}
+                    <input type="text" value={entscheidGrund[n.id] || ""}
+                      onChange={(e) => setEntscheidGrund((g) => ({ ...g, [n.id]: e.target.value }))} />
+                  </label>
+                )}
                 <div className="uk-akt no-print">
                   <button className="btn-ghost sm" onClick={() => pdf(n)}>📄 {tt("PDF (für den Kunden)")}</button>
                   {darfSchreiben && naechste.map((s) => (
                     <button key={s} className="btn-ghost sm" onClick={() => statusSetzen(n, s)}>→ {tt(AKTION_LABEL[s] || s)}</button>))}
                 </div>
+                {/* Et une fois décidé, le motif se LIT — sinon on l'aurait
+                    écrit pour un journal que personne n'ouvre. */}
+                {(() => {
+                  const d = [...(n.verlauf || [])].reverse()
+                    .find((v) => (v.nach === "abgelehnt" || v.nach === "genehmigt") && String(v.notiz || "").trim());
+                  return d ? (
+                    <div className="fns">⚖ {tt(d.nach === "abgelehnt" ? "Abgelehnt" : "Genehmigt")}
+                      {d.akteur ? ` · ${d.akteur}` : ""} — {d.notiz}</div>
+                  ) : null;
+                })()}
               </div>);
           })}
           <div className="hint" style={{ marginTop: 8 }}>{tt("Genehmigte Nachträge zählen zum Erlös des Projekts — die Rentabilität des Statistikers wird wahr.")}</div>

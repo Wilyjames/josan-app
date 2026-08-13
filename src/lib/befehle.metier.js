@@ -205,8 +205,28 @@ export const nachtragEinreichen = befehlDefinieren("nachtragEinreichen", {
       return rechte.fehler("nachtrag_entscheiden", drole);
     return rechte.fehler("nachtrag", drole);
   },
-  pruefen: ({ nachtrag, status, drole }, ) => {
+  pruefen: ({ nachtrag, status, drole, notiz }, ) => {
     if (!nachtrag || !nachtrag.id) return "Nachtrag fehlt";
+    // ============================================================
+    //  13.08 · DÉFAUT n°115 — UN REFUS SANS MOTIF.
+    //
+    //  Mesuré en production (S-098) : un clic sur « → abgelehnt (Kunde) »
+    //  faisait passer N-003 à ABGELEHNT immédiatement. Aucun dialogue —
+    //  `prompt` et `confirm` étaient interceptés, rien n'est venu. 200 € que
+    //  la maison renonce à facturer, et pas une ligne pour dire pourquoi.
+    //
+    //  La plomberie existait TOUTE : la commande accepte `notiz`, le
+    //  repository l'écrit dans le `verlauf` du Nachtrag ET dans l'événement
+    //  (`grund`). Seul l'écran ne la produisait jamais. Une valeur sans
+    //  producteur — le pendant exact des « valeurs sans consommateur » que
+    //  ce test final trouve partout.
+    //
+    //  Décision du 09.08, Wilfrid : « un refus exige son motif ». Elle vit
+    //  ICI, dans la commande, et pas seulement dans le formulaire : un
+    //  garde-fou que l'écran est seul à tenir n'en est pas un (S-098).
+    // ============================================================
+    if (status === "abgelehnt" && !String(notiz || "").trim())
+      return "Eine Ablehnung braucht ihren Grund — er steht im Verlauf und geht an den Projektmanager";
     return nachtragUebergangFehler(nachtrag.status, status,
       { istGf: ["master", "chefin"].includes(drole) });
   },
