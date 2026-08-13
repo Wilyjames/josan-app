@@ -11433,3 +11433,56 @@ projektmanager, verwaltung`) et le menu complet compte **160 entrées**.
 > explication. Le geste était juste, son effet de bord ne l'était pas. À
 > l'avenir : annoncer la bascule, et revenir au profil d'origine dans la
 > foulée — comme on rend un terrain.
+
+---
+
+# 13.08 · CLÔTURE DE LA CAMPAGNE — CE QUI EST JOUÉ, ET LA SEULE CHOSE QUI RESTE
+
+## L'état, sans arrondi
+
+**Les 150 scénarios sont joués.** Un seul n'est pas PASS, et il ne peut pas
+l'être ici : **S-136**, qui demande une session non-administrateur pour tirer
+sa requête. Sa réserve est désormais *précise* et non plus vague — la
+machinerie serveur est installée, active et asymétrique ; il manque un compte.
+
+**127 défauts nommés**, dont les derniers de la campagne :
+
+| | |
+|---|---|
+| n°119 | l'effet partait avant que la décision soit acquise |
+| n°120 | un rôle autorisé qui n'existe pas (`gf` au lieu de `chefin`) |
+| n°121 | la cascade de suppression ignorait six magasins |
+| n°122 | le nettoyage de masse cachait son ampleur — 231 chantiers réels |
+| n°123–126 | les défauts trouvés en effaçant vraiment les données de test |
+| n°127 | les actes sur les comptes ne laissaient aucune trace |
+
+## Les cinq leçons que cette campagne a payées cher
+
+**① Un banc vert ne vaut pas un PASS.** Écrit dès le 10.08, vérifié tous les
+jours depuis. Le n°110 l'a rappelé le plus durement : six mesures vertes, et
+l'écran montrait le contraire parce que ma semaine synthétique avait un statut
+comptant.
+
+**② Un banc qui recopie l'implémentation ne prouve que la constance de
+l'erreur.** Quatre fois : n°53, n°109, n°120 — et le n°121, où c'était mon
+propre banc qui validait ma propre supposition. La parade est toujours la
+même : **citer la source, pas le code**. `ROLLEN_DEF` pour les rôles, le
+Wortlaut pour les règles, la donnée réelle pour les formes.
+
+**③ Une leçon déjà écrite ne protège personne tant qu'on ne la relit pas.**
+Le n°60 disait « l'id porte le destinataire ». J'ai refait la faute au n°111,
+le même jour, à quelques heures d'intervalle.
+
+**④ Une mesure ne vaut que si l'instrument emprunte le chemin de la vie
+réelle.** Deux fois en S-144 mon outil contournait ce qu'il prétendait
+éprouver — et j'étais à une phrase d'annoncer que le verrou de concurrence
+n'existait pas.
+
+**⑤ Regarder avant de détruire.** Le n°122 n'a pas été trouvé par un test mais
+par le réflexe de calculer ce qu'un bouton allait effacer. 231 chantiers réels
+attendaient derrière une confirmation qui n'annonçait ni nom ni nombre.
+
+## Ce qui reste à Wilfrid, et à lui seul
+
+**Un compte de test `drole = einsatzleiter`.** Trois requêtes suffiront, elles
+sont écrites au journal. C'est la dernière ligne de la campagne.
