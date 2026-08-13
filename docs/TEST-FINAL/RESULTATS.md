@@ -11094,3 +11094,49 @@ contrats ne peuvent pas être supprimés par un chemin normal — ils peuvent
 seulement être **beendet**. Les effacer demanderait soit de violer la règle,
 soit d'écrire au magasin en contournant l'app. **Je ne fais ni l'un ni
 l'autre sans décision explicite.**
+
+## S-150 seconde passe — l'état final, et ce qui ne peut pas partir
+
+```
+545 → 291 références FINALTEST
+```
+
+**Ce qui est parti** : 8 Baustellen, 2 Projekte, 4 Unterkünfte — toutes par
+les chemins normaux, chaque dialogue relu avant confirmation. Avec elles :
+le plan, les confirmations, les finances, les LN, les Zuordnungen, les
+Belegungen, les Fahrgemeinschaften.
+
+**Ce qui reste, et pourquoi** — la question de S-150 n'est pas « reste-t-il
+quelque chose ? » mais « reste-t-il des ORPHELINS ? » :
+
+| Magasin | Réfs | Nature |
+|---|---|---|
+| `state:eventlog` | 110 | **le Verlauf** — ce qui a eu lieu ne cesse pas d'avoir eu lieu |
+| `state:notifv2` | 102 | avis, dont ceux **annonçant les suppressions** |
+| `state:baustelle_delete_audit` | 10 | **la trace des suppressions elles-mêmes** |
+| `state:unterkunft_vertraege` | 4 | « Ein Vertrag wird nie gelöscht » — comptabilité |
+| `app:stammdaten` | 5 | les 5 Mitarbeiter |
+| autres | 60 | messages, demandes, notation, matériel |
+
+Aucun de ces magasins ne porte de **pointeur mort** : ce sont des traces, ou
+des objets vivants.
+
+### Les 5 Mitarbeiter : aucun chemin, et c'est à trancher
+
+Il n'existe dans l'app **ni suppression ni archivage** d'un Mitarbeiter.
+`FINALTEST-MA-01` à `-05` resteront donc dans les Stammdaten.
+
+Ce n'est pas absurde — on ne supprime pas un salarié d'un système de paie, les
+obligations de conservation l'interdisent. Mais **il n'y a pas non plus de
+sortie (`Austritt`)** : personne ne peut marquer qu'un employé a quitté la
+maison. Un Wochenplan continuera de le proposer.
+
+**Constat, pas correction.** Ajouter une suppression d'employé sur un système
+qui tient la paie serait risqué, et ce n'est pas à moi de le décider.
+
+### Ce que « effacer tout » a coûté — et rapporté
+
+Trois défauts (n°123, 124, 125) et une correction de correction, tous trouvés
+**parce qu'on a voulu effacer**. Le nettoyage n'était pas un rangement : c'est
+le seul geste qui parcourt toutes les portes de sortie de l'application, et
+elles étaient trois à ne pas s'ouvrir.
