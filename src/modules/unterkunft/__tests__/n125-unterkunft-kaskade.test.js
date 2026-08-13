@@ -16,10 +16,21 @@
 //  était de MOI, et le code ne la tenait pas — la faute exacte que ce journal
 //  traque depuis le S-087 : un libellé qui annonce plus que la règle.
 //
-//  CE QUI PART, ET POURQUOI : un contrat de location n'existe pas sans son
-//  logement — il loue CE bien. Une affectation non plus : elle loge quelqu'un
-//  ICI. Les échéances suivent leur contrat. Rien de cela ne survit à la
-//  maison — contrairement au Verlauf, qui reste (n°121).
+//  CE QUI PART, ET CE QUI RESTE — corrigé APRÈS coup, et c'est le sujet.
+//
+//  Ma première cascade emportait aussi les CONTRATS et les PAIEMENTS. L'écran
+//  Verträge énonce pourtant la règle, noir sur blanc :
+//
+//      « Ein Vertrag wird nie gelöscht — er wird beendet und bleibt lesbar. »
+//
+//  Un contrat porte un bailleur et des montants ; une échéance porte un loyer
+//  versé. Ce sont des TRACES FINANCIÈRES, au même titre que le Verlauf : ce
+//  qui a été engagé ne cesse pas de l'avoir été parce que la maison sort du
+//  parc. Les effacer aurait détruit une comptabilité — précisément ce que le
+//  n°121 interdit de faire par confusion, et je l'ai refait dans l'autre sens.
+//
+//  Seule l'AFFECTATION s'en va : elle logeait quelqu'un ICI, pour un chantier.
+//  La maison partie, elle ne décrit plus rien.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo } from "../../../lib/storage.js";
@@ -61,40 +72,40 @@ const reste = (k) => {
 };
 
 describe("n°125 · supprimer une maison emporte ce qui n'a plus d'objet", () => {
-  it("① le défaut, reproduit : les contrats de CETTE maison partent", async () => {
+  it("① le défaut, reproduit : l'affectation de CETTE maison part", async () => {
     await unterkunftRepository.loeschen("u-a", "Test", "Testdaten");
-    expect(reste(UNTERKUNFT_VERTRAG_KEY).filter((v) => v.unterkunftId === "u-a"),
-      "des contrats sur un logement disparu — l'orphelin de S-150").toEqual([]);
+    expect(reste(UNTERKUNFT_ZUORDNUNG_KEY).filter((z) => z.unterkunftId === "u-a"),
+      "elle logeait quelqu'un ICI — la maison partie, elle ne décrit plus rien").toEqual([]);
   });
 
-  it("② …et les affectations aussi", async () => {
+  it("② LES CONTRATS RESTENT — « Ein Vertrag wird nie gelöscht »", async () => {
     await unterkunftRepository.loeschen("u-a", "Test", "Testdaten");
-    expect(reste(UNTERKUNFT_ZUORDNUNG_KEY).filter((z) => z.unterkunftId === "u-a")).toEqual([]);
+    const ids = reste(UNTERKUNFT_VERTRAG_KEY).map((v) => v.id);
+    expect(ids, "un contrat porte un bailleur et des montants : c'est de la comptabilité")
+      .toEqual(["v1", "v2", "v3"]);
   });
 
-  it("③ les échéances suivent leur contrat", async () => {
+  it("③ les paiements restent aussi — un loyer versé l'a été", async () => {
     await unterkunftRepository.loeschen("u-a", "Test", "Testdaten");
     const ids = reste(UNTERKUNFT_ZAHLUNG_KEY).map((z) => z.id);
-    expect(ids, "l'échéance du contrat v1").not.toContain("uz:v1:2026-08");
-    expect(ids, "et celle rattachée en direct à la maison").not.toContain("p-direct");
+    expect(ids).toContain("uz:v1:2026-08");
+    expect(ids).toContain("p-direct");
   });
 
   it("④ L'AUTRE MAISON N'EST PAS TOUCHÉE — le point qui compte", async () => {
     await unterkunftRepository.loeschen("u-a", "Test", "Testdaten");
-    expect(reste(UNTERKUNFT_VERTRAG_KEY).map((v) => v.id), "le contrat de UK-B reste").toEqual(["v3"]);
-    expect(reste(UNTERKUNFT_ZUORDNUNG_KEY).map((z) => z.id)).toEqual(["z2"]);
-    expect(reste(UNTERKUNFT_ZAHLUNG_KEY).map((z) => z.id)).toEqual(["uz:v3:2026-08"]);
+    expect(reste(UNTERKUNFT_ZUORDNUNG_KEY).map((z) => z.id), "l'affectation de UK-B reste").toEqual(["z2"]);
     expect((MEM[UNTERKUNFT_KEY].unterkuenfte || []).map((u) => u.id)).toEqual(["u-b"]);
   });
 
-  it("⑤ ce que le dialogue promet, le code le fait — la leçon du n°124", async () => {
-    // « Verträge & Zuordnungen dieser Unterkunft gehen mit. »
+  it("⑤ ce que le dialogue promet, le code le fait — ET RIEN DE PLUS", async () => {
+    // Le texte annonce « Zuordnungen … gehen mit » et « Verträge & Zahlungen
+    // bleiben lesbar ». Les deux moitiés doivent être vraies : un dialogue qui
+    // promet une destruction qui n'a pas lieu est aussi faux que l'inverse.
     await unterkunftRepository.loeschen("u-a", "Test", "Testdaten");
-    const orphelins = [
-      ...reste(UNTERKUNFT_VERTRAG_KEY).filter((v) => v.unterkunftId === "u-a"),
-      ...reste(UNTERKUNFT_ZUORDNUNG_KEY).filter((z) => z.unterkunftId === "u-a"),
-    ];
-    expect(orphelins, "aucun orphelin — l'exigence de S-150").toEqual([]);
+    expect(reste(UNTERKUNFT_ZUORDNUNG_KEY).filter((z) => z.unterkunftId === "u-a")).toEqual([]);
+    expect(reste(UNTERKUNFT_VERTRAG_KEY).filter((v) => v.unterkunftId === "u-a").length,
+      "les deux contrats de u-a sont toujours lisibles").toBe(2);
   });
 
   it("⑥ supprimer une maison SANS contrat ne casse rien", async () => {
@@ -107,15 +118,13 @@ describe("n°125 · supprimer une maison emporte ce qui n'a plus d'objet", () =>
     // Si la cascade réécrivait un tableau nu, tout le reste du module —
     // `_vertraege.liste()` et consorts — lirait zéro contrat le lendemain.
     await unterkunftRepository.loeschen("u-a", "Test", "Testdaten");
-    expect(Array.isArray(MEM[UNTERKUNFT_VERTRAG_KEY]), "jamais un tableau nu").toBe(false);
-    expect(Array.isArray(MEM[UNTERKUNFT_VERTRAG_KEY].vertraege)).toBe(true);
+    expect(Array.isArray(MEM[UNTERKUNFT_ZUORDNUNG_KEY]), "jamais un tableau nu").toBe(false);
     expect(Array.isArray(MEM[UNTERKUNFT_ZUORDNUNG_KEY].zuordnungen)).toBe(true);
-    expect(Array.isArray(MEM[UNTERKUNFT_ZAHLUNG_KEY].zahlungen)).toBe(true);
   });
 
   it("⑦ une maison inconnue ne détruit rien au passage", async () => {
-    const avant = JSON.stringify(MEM[UNTERKUNFT_VERTRAG_KEY]);
+    const avant = JSON.stringify(MEM[UNTERKUNFT_ZUORDNUNG_KEY]);
     expect(await unterkunftRepository.loeschen("u-inconnue", "Test", "x")).toBe(false);
-    expect(JSON.stringify(MEM[UNTERKUNFT_VERTRAG_KEY])).toBe(avant);
+    expect(JSON.stringify(MEM[UNTERKUNFT_ZUORDNUNG_KEY])).toBe(avant);
   });
 });

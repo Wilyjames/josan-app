@@ -11045,3 +11045,52 @@ changera qu'à un endroit. Un banc ⑧ vérifie que les enveloppes restent des
 enveloppes — les réécrire à plat aurait fait lire zéro contrat le lendemain.
 
 **6194/6194**, lint 0.
+
+## n°125 (c) — MA CORRECTION DÉTRUISAIT UNE COMPTABILITÉ
+
+Arrêt net devant l'écran `Verträge & Zahlungen`, qui énonce la règle en tête
+de page :
+
+> **« Ein Vertrag wird nie gelöscht — er wird beendet und bleibt lesbar. »**
+
+Ma cascade du n°125 emportait les contrats **et** les paiements. Or un contrat
+porte un bailleur et des montants (`FINALTEST-VERMIETER-01`, 1 200 € +
+150 €) ; une échéance porte un loyer versé. Ce sont des **traces
+financières**, au même titre que le Verlauf : ce qui a été engagé ne cesse pas
+de l'avoir été parce que la maison sort du parc.
+
+C'est exactement la distinction du n°121 — « ce qui n'a plus d'objet part ; ce
+qui vit reste » — et **je l'ai refaite dans l'autre sens** : j'ai détruit ce
+qui devait rester, après avoir corrigé l'inverse le matin même.
+
+**Corrigé** : seule l'**affectation** s'en va (elle logeait quelqu'un ICI, pour
+un chantier ; la maison partie, elle ne décrit plus rien). Contrats et
+paiements restent. Le dialogue le dit désormais dans les deux sens :
+
+```
+Zuordnungen dieser Unterkunft gehen mit.
+Verträge & Zahlungen bleiben lesbar — sie sind Buchhaltung.
+```
+
+**Un dialogue qui promet une destruction qui n'a pas lieu est aussi faux que
+l'inverse.** Le banc ⑤ garde les deux moitiés.
+
+### Ce qui a été détruit entre-temps : rien
+
+Vérifié en production après correction :
+
+```
+maisons 0 · zuordnungen 0 · contrats 4 (intacts) · zahlungen 0
+```
+
+Aucune maison n'a été supprimée entre le déploiement de la mauvaise cascade et
+sa correction. **Les quatre contrats sont là.** Je l'ai vérifié avant de le
+dire.
+
+### Une conséquence pour la demande de Wilfrid
+
+« Efface tout de FINALTEST » se heurte ici à une règle de l'app : ces quatre
+contrats ne peuvent pas être supprimés par un chemin normal — ils peuvent
+seulement être **beendet**. Les effacer demanderait soit de violer la règle,
+soit d'écrire au magasin en contournant l'app. **Je ne fais ni l'un ni
+l'autre sans décision explicite.**

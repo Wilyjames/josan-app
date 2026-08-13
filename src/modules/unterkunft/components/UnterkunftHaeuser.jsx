@@ -221,8 +221,14 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                   // supprimé emmène ses contrats et ses affectations.
                   const a = await frage({
                     titel: tt("Unterkunft wirklich löschen?"), text: u.name || u.id, gefahr: true,
+                    // n°125 (c) : le texte disait « Verträge & Zuordnungen
+                    // gehen mit ». Les contrats NE partent pas — l'écran
+                    // Verträge le dit lui-même : « Ein Vertrag wird nie
+                    // gelöscht ». Un dialogue qui promet une destruction qui
+                    // n'a pas lieu est aussi faux que l'inverse.
                     details: `${u.plaetze || 0} ${tt("Plätze")} · `
-                      + tt("Verträge & Zuordnungen dieser Unterkunft gehen mit.") + "\n\n"
+                      + tt("Zuordnungen dieser Unterkunft gehen mit.") + "\n"
+                      + tt("Verträge & Zahlungen bleiben lesbar — sie sind Buchhaltung.") + "\n\n"
                       + tt("Die Löschung wird im Verlauf protokolliert."),
                     wort: tt("LÖSCHEN"), okLabel: tt("OK, löschen"),
                     eingabe: { label: tt("Grund (Pflicht)"), pflicht: true,

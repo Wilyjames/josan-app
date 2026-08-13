@@ -105,36 +105,41 @@ const _roh = {
 
     // La cascade — on compte ce qui part, pour le dire au Verlauf.
     //
-    // n°125 (b) : ces trois magasins sont des ENVELOPPES — `{vertraege:[…]}`,
-    // `{zuordnungen:[…]}`, `{zahlungen:[…]}` — et non des tableaux. Ma
-    // première cascade appelait `.filter()` dessus, et mon banc, écrit sur la
-    // même supposition, le confirmait joyeusement. **Cinquième fois dans ce
-    // journal qu'un banc recopie l'hypothèse au lieu de lire la donnée**
-    // (n°53, n°109, n°120, n°121 — et celle-ci).
+    // n°125 (b) : ces magasins sont des ENVELOPPES — `{zuordnungen:[…]}`,
+    // `{vertraege:[…]}` — et non des tableaux. Ma première cascade appelait
+    // `.filter()` dessus, et mon banc, écrit sur la même supposition, le
+    // confirmait joyeusement. **Cinquième fois dans ce journal qu'un banc
+    // recopie l'hypothèse au lieu de lire la donnée** (n°53, n°109, n°120,
+    // n°121 — et celle-ci). On passe donc par les accesseurs canoniques
+    // `_zuordnungen.liste()` & consorts : ils SAVENT déballer, et le jour où
+    // la forme changera, elle ne changera qu'à un endroit.
     //
-    // On passe donc par les accesseurs canoniques `_vertraege.liste()` &
-    // consorts : ils SAVENT déballer, et le jour où la forme changera, elle
-    // ne changera qu'à un endroit.
-    const vertraegeAlt = await _vertraege.liste();
-    const meineVertraege = vertraegeAlt.filter((v) => v && v.unterkunftId === id);
-    if (meineVertraege.length)
-      await sSet(UNTERKUNFT_VERTRAG_KEY,
-        { vertraege: vertraegeAlt.filter((v) => !v || v.unterkunftId !== id) });
-
+    // n°125 (c) — CE QUI PART, ET CE QUI RESTE. Ma première cascade emportait
+    // AUSSI les contrats et les paiements. L'écran Verträge énonce pourtant la
+    // règle, noir sur blanc :
+    //
+    //     « Ein Vertrag wird nie gelöscht — er wird beendet und bleibt lesbar. »
+    //
+    // Un contrat porte un bailleur et des montants ; les échéances portent des
+    // loyers versés. Ce sont des TRACES FINANCIÈRES, au même titre que le
+    // Verlauf : ce qui a été engagé ne cesse pas de l'avoir été parce que la
+    // maison sort du parc. Les effacer aurait détruit une comptabilité —
+    // exactement ce que le n°121 interdit de faire par confusion.
+    //
+    // Une AFFECTATION, elle, n'a plus d'objet : elle logeait quelqu'un ICI,
+    // pour un chantier. La maison partie, elle ne décrit plus rien. Elle seule
+    // s'en va.
     const zuordAlt = await _zuordnungen.liste();
     const meineZuord = zuordAlt.filter((z) => z && z.unterkunftId === id);
     if (meineZuord.length)
       await sSet(UNTERKUNFT_ZUORDNUNG_KEY,
         { zuordnungen: zuordAlt.filter((z) => !z || z.unterkunftId !== id) });
 
-    // Les échéances suivent leur contrat OU portent l'unterkunftId en direct.
+    // Comptés pour le Verlauf — pas supprimés.
+    const meineVertraege = (await _vertraege.liste()).filter((v) => v && v.unterkunftId === id);
     const vertragIds = new Set(meineVertraege.map((v) => v.id));
-    const zahlAlt = await _zahlungenNeu.liste();
-    const meineZahl = zahlAlt.filter((z) => z
+    const meineZahl = (await _zahlungenNeu.liste()).filter((z) => z
       && (z.unterkunftId === id || vertragIds.has(z.vertragId)));
-    if (meineZahl.length)
-      await sSet(UNTERKUNFT_ZAHLUNG_KEY, { zahlungen: zahlAlt.filter((z) => !z
-        || (z.unterkunftId !== id && !vertragIds.has(z.vertragId))) });
 
     await logEreignis({ domaene: "unterkunft", aktion: "geloescht", akteur,
       grund: grund || null,
