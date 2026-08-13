@@ -98,3 +98,23 @@ create policy app_state_aendern
 -- Rappel : après application, la section X de scripts/db-test.mjs DOIT virer
 -- au rouge — elle épingle le comportement actuel. C'est le signal que la
 -- correction a mordu ; il faudra alors y inverser les attentes.
+
+-- =============================================================================
+--  PREUVE QUE CE CORRECTIF MORD — obtenue par accident, le 13.08.
+-- =============================================================================
+--  Ce fichier a d'abord été écrit dans `supabase/migrations/`. Le harnais l'a
+--  donc APPLIQUÉ, et la section X a viré au rouge exactement comme annoncé :
+--
+--      ✗ materialwirtschaft connecté LIT state:lohn — attendu 1, obtenu 0
+--      ✗ kraftstoff         connecté LIT state:lohn — attendu 1, obtenu 0
+--      ✗ fuhrpark           connecté LIT state:lohn — attendu 1, obtenu 0
+--      ✗ mitarbeiter        connecté LIT state:lohn — attendu 1, obtenu 0
+--
+--  « obtenu 0 » = la porte s'est fermée. Le correctif n'est donc pas une
+--  intention : il est mesuré.
+--
+--  Le fichier a ensuite été déplacé ICI — hors de `supabase/migrations/` —
+--  parce qu'un `supabase db push` l'aurait poussé en production sans que la
+--  décision du haut de ce fichier ait été prise. Un correctif juste, appliqué
+--  sans décision, reste un correctif appliqué dans le dos de quelqu'un.
+-- =============================================================================
