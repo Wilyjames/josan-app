@@ -21,6 +21,7 @@ Ce rapport se remplit **au fur et à mesure**. Il n'est complet qu'au TEST 60.
 | 6 | Ausfallschicht bezahlt | **PASS** | Lohn `137,11 € → 112,50 €` : le Grundlohn reste, le Nachtzuschlag de **24,61 €** tombe · heures inchangées `7:30 h` · badge `AUSFALL · BEZAHLT` · absente du module Kraftstoff (mesuré) · exclue du matériel (`material/logic.js:479`) · motif porté au Verlauf | Aucune — la règle tient au centime |
 | 7 | Ausfallschicht unbezahlt | **PASS** | `7:30 h · 112,50 €` → **`0:00 h · 0,00 €`** · badge `AUSFALL · UNBEZAHLT` · Verlauf chaîné : `geplant → bezahlt → unbezahlt`, acteur et référence à chaque pas · matériel et carburant exclus a fortiori (`zaehlt:false`) | Aucune |
 | 8 | Changement de statut en cascade | **PASS** | `geplant 7:30/179,30 · 0/1` → `bestätigt 1/1 · 7:30 h` → `Ausfall bezahlt 112,50 €` → `storniert 0:00 h · 0,00 € · 0/1` — **le compteur de confirmations retombe**, aucune valeur ancienne ne survit | Aucune |
+| 9 | Planification longue durée | **PASS** après correction | Aucune limite de trimestre (« Quartal » n'est qu'un mode d'affichage) · chargement **par semaine** (`plan:week:<tag>`, index séparé) · créées : +6 mois, +2 ans, +10 ans, **+50 ans** (`10.08-16.08.76`) · +100 ans refusé **avec le vrai motif** | **n°131** : le tag porte l'année sur 2 chiffres → 2126 = 2026 ; l'app répondait « Woche existiert schon », ce qui était faux |
 
 ---
 
@@ -526,3 +527,65 @@ et « ce qui compte aujourd'hui » est tenue des deux côtés.
 
 L'étape 3 confirme au passage la règle du TEST 6 sur ce nouveau terrain :
 `179,30 − 112,50 = 66,80 €` de Zuschläge tombent, les heures restent.
+
+---
+
+## TEST 9 — Planification longue durée · **PASS** après correction
+
+### Plus de limite de trimestre
+
+`Quartal` ne subsiste que comme **mode d'affichage** (`Wochen-Übersicht`,
+`Monat & Statistik`). Aucune borne de planification.
+
+### Le chargement n'est pas massif — l'exigence du test
+
+Chaque semaine est une clé à part : `plan:week:<tag>`, avec un index séparé
+(`plan:index`). `readWeek(tag)` en charge **une**. Cent ans de données ne
+peuvent donc pas arriver en une requête : l'architecture l'interdit par
+construction, pas par précaution.
+
+### Horizons créés en production
+
+| Horizon | Tag obtenu |
+|---|---|
+| +6 mois | `15.02-21.02.27` |
+| +2 ans | `14.08-20.08.28` |
+| +10 ans | `11.08-17.08.36` |
+| **+50 ans** | `10.08-16.08.76` |
+| +100 ans | **refusé** — voir ci-dessous |
+
+### DÉFAUT n°131 — « elle existe déjà », et c'était faux
+
+À +100 ans, rien ne se créait et l'écran répondait **« Woche existiert
+schon »**. Mesuré, puis prouvé au banc :
+
+```js
+weekTagFor(new Date(2026, 7, 10))  →  "10.08-16.08.26"
+weekTagFor(new Date(2126, 7, 10))  →  "10.08-16.08.26"   // le même
+```
+
+Le tag porte l'année sur **deux chiffres**, et ce tag est la **clé du
+magasin**. L'app ne voyait pas une année lointaine : elle voyait la semaine de
+2026, déjà là. Son refus était donc exact dans les faits et **faux dans son
+motif** — ce qui envoie chercher le problème là où il n'est pas.
+
+**Le vrai risque n'est pas de planifier en 2126** — personne ne le fera. C'est
+qu'une faute de frappe sur l'année mène silencieusement sur une **autre**
+semaine, celle-là bien réelle et pleine de monde.
+
+**Corrigé sans changer le format** : ce tag est l'identité de toutes les
+semaines déjà stockées, et migrer pour un cas centenaire coûterait plus que ça
+ne protège. L'app refuse ce qu'elle ne sait pas représenter, et le dit :
+
+```
+Nur Jahre von 2000 bis 2099 — die Wochen-Nummer trägt zwei Ziffern.
+```
+
+*Au passage, ma correction a failli en créer une autre : `addWeek` rendait un
+booléen et rend désormais un code. Un second appelant faisait
+`addWeek(...) && toast("angelegt")` — toute chaîne étant truthy, le premier
+écran de l'app aurait annoncé « angelegt » sur un refus. Les deux boutons
+distinguent maintenant les trois issues.*
+
+7 mesures neuves (`n131-woche-jahr-zwei-ziffern.test.js`), dont la collision
+elle-même, prouvée sur `weekTagFor`.

@@ -741,7 +741,33 @@ export default function App({account,onSignOut}={}){
     const w=JSON.parse(JSON.stringify(weeks[i]));mut(w);weeks[i]=w;saveWeekDebounced(w);
     return{...d,weeks};});},[]);
   const setStammdaten=(sd)=>{setData(d=>({...d,stammdaten:sd}));spiegelSchreiben("app:stammdaten",sd);};
+  // ============================================================
+  //  13.08 · DÉFAUT n°131 — « ELLE EXISTE DÉJÀ », ET C'ÉTAIT FAUX.
+  //
+  //  TEST 9 (planification longue durée) demande d'aller jusqu'à cent ans.
+  //  À +50 ans tout passe : `10.08-16.08.76` s'ajoute proprement. À +100 ans,
+  //  rien ne se crée et l'écran répond « Woche existiert schon ».
+  //
+  //  C'est faux, et c'est ce qui compte : le tag d'une semaine porte l'année
+  //  sur DEUX chiffres (`dateTagLabel` → `slice(2)`). Une semaine de 2126
+  //  produit exactement le tag d'une semaine de 2026 — et ce tag est la CLÉ
+  //  du magasin (`plan:week:<tag>`). L'app ne voyait pas une année lointaine :
+  //  elle voyait la semaine de 2026, déjà là.
+  //
+  //  Le risque n'est pas de planifier en 2126 — personne ne le fera. C'est
+  //  qu'une faute de frappe sur l'année (2126 pour 2026) mène silencieusement
+  //  sur une AUTRE semaine, celle-là bien réelle et pleine de monde.
+  //
+  //  On ne change pas le format : ce tag est l'identité de toutes les semaines
+  //  déjà stockées, et une migration pour un cas centenaire coûterait plus
+  //  qu'elle ne protège. On REFUSE ce qu'on ne sait pas représenter, et on dit
+  //  pourquoi — « un refus exige son motif », et le motif doit être vrai.
+  // ============================================================
+  const JAHR_MIN=2000,JAHR_MAX=2099;   // ce que deux chiffres désignent sans ambiguïté
   const addWeek=(mondayStr)=>{const m=new Date(mondayStr);m.setHours(0,0,0,0);
+    if(isNaN(m))return "ungueltig";
+    const j=m.getFullYear();
+    if(j<JAHR_MIN||j>JAHR_MAX)return "jahr";
     const w={tag:weekTagFor(m),monday:m.toISOString(),blocks:[]};
     let created=false;
     setData(d=>{if((d?.weeks||[]).some(x=>x.tag===w.tag))return d;
@@ -751,7 +777,7 @@ export default function App({account,onSignOut}={}){
       // vierge démarre vide (les Mitarbeiter s'ajoutent dans Stammdaten).
       const nd={weeks,stammdaten:d?.stammdaten||normSd({mitarbeiter:[]})};persistAll(nd);
       setWi(weeks.findIndex(x=>x.tag===w.tag));return nd;});
-    return created;};
+    return created?"ok":"existiert";};
   // n°105 : « ce n'est plus nécessaire d'importer le Einsatzplan — la
   // Disposition se fait directement dans l'application. » Le démarrage à
   // vide : la semaine COURANTE est créée, les Stammdaten existants (ou
@@ -2050,7 +2076,16 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     <p style={{marginTop:0,fontWeight:700}}>{tt("Noch keine Woche vorhanden.")}</p>
     <div className="row2" style={{maxWidth:380,margin:"0 auto"}}>
       <input type="date" className="inp" value={newMon} onChange={e=>setNewMon(e.target.value)}/>
-      <button className="btn-prim" disabled={!newMon} onClick={()=>addWeek(newMon)&&toast(tt("Woche angelegt"))}>{tt("Woche anlegen")}</button></div>
+      {/* n°131 : `addWeek` rend désormais un CODE, pas un booléen — toute
+          chaîne étant truthy, un `&&` annoncerait « angelegt » même sur un
+          refus. Le premier écran de l'app dirait le contraire de ce qui
+          s'est passé. */}
+      <button className="btn-prim" disabled={!newMon} onClick={()=>{
+        const r=addWeek(newMon);
+        if(r==="ok")toast(tt("Woche angelegt"));
+        else if(r==="jahr")toast(tt("Nur Jahre von 2000 bis 2099 — die Wochen-Nummer trägt zwei Ziffern."),"warn");
+        else if(r==="ungueltig")toast(tt("Kein gültiges Datum"),"warn");
+        else toast(tt("Woche existiert schon"),"warn");}}>{tt("Woche anlegen")}</button></div>
     <div className="hint" style={{marginTop:12}}>{tt("Datum = Montag. Die Planung geschieht direkt in der App — ein Excel-Import bleibt optional.")}</div></Empty>);
 
   const E=weekEinsaetze(week);
@@ -2975,7 +3010,16 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       {!nurLesen&&<button className="btn-ghost" onClick={async()=>{const {exportBaukastenExcel}=await import("../lib/excel.js");exportBaukastenExcel(data,toast);}}>📊<span>{tt("Excel (Baukasten)")}</span></button>}
       <div className="conf-pill" title={tt("Nur grün bestätigte Schichten zählen in die bestätigten Stunden")}>✓ {best.bilanz.gruen}/{withE.length} {tt("bestätigt")} · {fmtH(best.bilanz.minuten)} h</div>
       {!nurLesen&&<div className="addweek"><input type="date" className="inp" value={newMon} onChange={e=>setNewMon(e.target.value)}/>
-        <button className="btn-ghost" disabled={!newMon} onClick={()=>{addWeek(newMon)?toast(tt("Woche angelegt")):toast(tt("Woche existiert schon"),"warn");setNewMon("");}}>{tt("+ Woche")}</button></div>}
+        {/* n°131 : trois issues, trois messages. « existiert schon » était
+            servi aussi quand l'année n'était pas représentable — un refus au
+            motif faux envoie chercher le problème là où il n'est pas. */}
+        <button className="btn-ghost" disabled={!newMon} onClick={()=>{
+          const r=addWeek(newMon);
+          if(r==="ok")toast(tt("Woche angelegt"));
+          else if(r==="jahr")toast(tt("Nur Jahre von 2000 bis 2099 — die Wochen-Nummer trägt zwei Ziffern."),"warn");
+          else if(r==="ungueltig")toast(tt("Kein gültiges Datum"),"warn");
+          else toast(tt("Woche existiert schon"),"warn");
+          setNewMon("");}}>{tt("+ Woche")}</button></div>}
     </div>
     {nurLesen&&<div className="hint no-print" style={{margin:"0 0 10px"}}>🔒 {kannAuto
       ?tt("Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt. Deine Spalte: „mit Auto“ 🚗 (im Kasten-Detail änderbar).")
