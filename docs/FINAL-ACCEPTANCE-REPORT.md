@@ -18,6 +18,7 @@ Ce rapport se remplit **au fur et à mesure**. Il n'est complet qu'au TEST 60.
 | 3 | Verlauf global | **PASS** après correction | 139 entrées / 13 domaines · 0 champ manquant, 0 horodatage invalide · les 8 verbes exigés présents · écran rouvert sans barrière ni `[object Object]` · `ts=14:08 UTC` → « 13.08.2026, 16:08 » (UTC+2) | Écran d'audit **cassé en production** (React #31) : l'émetteur passait un objet là où un nom est attendu → émetteur corrigé **et** afficheur rendu incassable |
 | 4 | Schicht storniert | **PASS** | Bandeau semaine `7:30 h · 112,50 €` → **`0:00 h · 0,00 €`** · Statistik : `0,00 €` partout · Lohn-Monat : « Keine Einsätze » · Verlauf : `geplant → Storniert` avec acteur, rôle, horodatage et référence · carte conservée avec badge `STORNIERT` | Aucune — la règle tient. Une fausse alerte de ma part écartée (voir section) |
 | 5 | Schicht gelöscht | **PASS** après correction | Bandeau `112,50 € → 0,00 €` · Statistik et Wochenbilanz : absente · seuls `baustelle_delete_audit`, `eventlog` et `notifv2` conservent la trace · Verlauf après correction : `👤 wilfried_r@yahoo.fr` + `🗑 T5-VERIF-129 — 1 Kasten · 41 Bereiche` | **n°129** : l'afficheur ne lisait pas `details.geloescht` — la suppression ne disait pas QUOI · **n°130** : on journalisait `drole` (le profil) au lieu de la personne |
+| 6 | Ausfallschicht bezahlt | **PASS** | Lohn `137,11 € → 112,50 €` : le Grundlohn reste, le Nachtzuschlag de **24,61 €** tombe · heures inchangées `7:30 h` · badge `AUSFALL · BEZAHLT` · absente du module Kraftstoff (mesuré) · exclue du matériel (`material/logic.js:479`) · motif porté au Verlauf | Aucune — la règle tient au centime |
 
 ---
 
@@ -389,3 +390,64 @@ geste le plus **fréquent** qui était le moins traçable.
 du n°128 appliquée d'emblée, le journal étant append-only.
 
 **Porte** : `build 0` · `lint 0` · `vitest 6225` · déployé.
+
+---
+
+## TEST 6 — Ausfallschicht bezahlt · **PASS**
+
+### Le témoin choisi : une Schicht de nuit
+
+`T6-BAU-AUSFALL`, lundi 10.08, **22:00-06:00**, `T4-MA-STORNO` à 15 €/h.
+L'horaire n'est pas innocent : il déclenche le **Nachtzuschlag (+25 %)**, qui
+sert de témoin. La règle annoncée par le code est
+`{zaehlt:true, lohn:true, zuschl:false, fuel:false}` — les heures comptent, le
+Grundlohn se paie, **les majorations tombent**.
+
+### Mesure avant / après
+
+| | avant | après `Ausfallschicht bezahlt` |
+|---|---|---|
+| Heures | `7:30 h` | **`7:30 h`** — inchangées (`zaehlt:true`) |
+| Lohn | `137,11 €` | **`112,50 €`** |
+| Badge | — | **`AUSFALL · BEZAHLT`** |
+
+**`137,11 − 112,50 = 24,61 €`** : exactement le Nachtzuschlag, et rien
+d'autre. Et `112,50 € = 7,5 h × 15 €/h`, le Grundlohn nu. La règle se lit au
+centime — ce qui rend la mesure concluante plutôt que vraisemblable.
+
+### Les quatre exclusions exigées
+
+| Exigence | Résultat | Preuve |
+|---|---|---|
+| prise en compte dans le Lohn | ✅ | `112,50 €` versés |
+| identifiée comme Ausfallschicht | ✅ | badge `AUSFALL · BEZAHLT`, au plan **et** côté Mitarbeiter |
+| pas de Tank-Anfrage opérationnelle | ✅ | **absente du module Kraftstoff** (mesuré à l'écran) |
+| pas de consommation de matériel | ✅ | `material/logic.js:479` — *au code, pas à l'écran* |
+| reste documentée | ✅ | visible au plan, motif porté au Verlauf |
+
+L'app **dit** elle-même la règle du carburant, dans l'écran de demande :
+
+> « Angezeigt werden Schichten der letzten 3 Wochen und alle kommenden —
+> **außer Storniert und Ausfallschicht, die keine Fahrtkosten auslösen.** »
+
+### Un point de finesse, noté
+
+Le filtre du matériel ne se contente pas de `zaehlt` : il teste **aussi le
+label**.
+
+```js
+!w.zaehlt || /Ausfall/.test(w.label || "")
+```
+
+C'est nécessaire, et bien vu : `Ausfall bezahlt` porte `zaehlt:true` — il le
+faut pour le Lohn — et serait donc passé au travers d'un filtre qui ne
+regarderait que ce drapeau. Une Ausfallschicht payée ne consomme pas de
+matériel pour autant.
+
+### Ce que je n'ai pas mesuré à l'écran
+
+La **consommation de matériel** et la **Tank-Anfrage côté Mitarbeiter** ne sont
+vérifiées qu'au code et par l'absence de la Schicht dans le module Kraftstoff.
+Rattacher réellement du matériel et une demande de carburant aurait demandé de
+remonter deux modules pour une exclusion que `statusWirkung` tranche au même
+endroit. **C'est écrit ici plutôt que présenté comme une mesure d'écran.**
