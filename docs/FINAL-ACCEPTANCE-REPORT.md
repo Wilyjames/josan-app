@@ -15,6 +15,7 @@ Ce rapport se remplit **au fur et à mesure**. Il n'est complet qu'au TEST 60.
 |---|---|---|---|---|
 | 1 | Démarrage général | **PASS** après correction | `build EXIT 0` · `lint EXIT 0` · `vitest 6209/347 fichiers` · `test:db EXIT 0, 614→631 assertions` · prod : bundle servi, base 200 en 158 ms | 3 migrations rendaient `test:db` inexécutable (`publication supabase_realtime does not exist`) → garde ajoutée ; 2 assertions périmées corrigées |
 | 2 | Authentification & permissions | **PASS** après correction | PGlite sous vrais JWT : 7 rôles ne lisent plus `state:lohn`, 3 autorisés le lisent, écriture interdite = 0 ligne touchée · prod : `lohn.select` accordé à 3 rôles, `app_state_lesbar` installée, aucune régression d'écran | Permission `lohn.select` créée + policies `app_state` par clé (migration `20260813120000`) |
+| 3 | Verlauf global | **PASS** après correction | 139 entrées / 13 domaines · 0 champ manquant, 0 horodatage invalide · les 8 verbes exigés présents · écran rouvert sans barrière ni `[object Object]` · `ts=14:08 UTC` → « 13.08.2026, 16:08 » (UTC+2) | Écran d'audit **cassé en production** (React #31) : l'émetteur passait un objet là où un nom est attendu → émetteur corrigé **et** afficheur rendu incassable |
 
 ---
 
@@ -159,3 +160,77 @@ journalisé** (Art. 9 DSGVO).
 ---
 
 *Rapport en cours — tests 3 à 60 à venir.*
+
+---
+
+## TEST 3 — Verlauf global · **PASS** après correction
+
+### Le défaut, trouvé en ouvrant l'écran pour le test
+
+L'écran d'audit était **cassé en production**. Ouvert pour ce test, il rendait :
+
+```
+Dieser Bereich konnte nicht geladen werden.
+Minified React error #31 — object with keys {name, rolle}
+```
+
+`toggleActive` passait `verlaufAkteur()` — l'**objet** `{name, rolle}` — là où
+`logEreignis` attend un **nom**. **Deux entrées sur 139** en portaient un, et
+elles suffisaient à emporter tout l'écran.
+
+> L'ironie mérite d'être notée : la seule chose qui cassait la trace
+> universelle était **la trace des accès elle-même**.
+
+### Deux niveaux de correction — le second est le plus important
+
+1. **L'émetteur** envoie le nom, et le rôle dans son propre champ. `vorher`
+   portait l'e-mail alors que cette colonne dit l'**ancien état** : corrigé en
+   `aktiv`/`inaktiv`, l'e-mail vit dans `details` où il était déjà.
+2. **L'afficheur** ne tombe plus, quoi qu'il lise (`personText`). Le journal
+   est *append-only* : il contiendra toujours ce que d'anciennes versions y ont
+   écrit. **Un écran d'audit qui dépend de la propreté de son historique n'est
+   pas un écran d'audit.**
+
+### Preuves — production, bundle `index-Bdflwj6t.js`
+
+| Mesure | Résultat |
+|---|---|
+| Volume | **139 entrées**, 13 domaines, 50 aujourd'hui |
+| Champs `ts` · `domaene` · `aktion` · `akteur` · `rolle` | **0 manquant**, 0 horodatage invalide |
+| Traçabilité | 69 entrées `vorher→nachher` · 35 avec un `Grund` |
+| Les 8 verbes exigés | modification 19 · validation 27 · confirmation 1 · refus 3 · annulation 3 · suppression 20 · Umbuchung 1 · correction manuelle 2 |
+| Écran rouvert | aucune barrière, **aucun `[object Object]`** ; les deux entrées fautives s'affichent complètes |
+
+**Europe/Berlin, prouvé à l'écran** : l'entrée `ts = 14:08 UTC` s'affiche
+« 13.08.2026, 16:08 » — exactement UTC+2. `berlinZeit` force
+`timeZone: Europe/Berlin` avec l'année complète ; ses bancs couvrent l'heure
+d'hiver, l'heure d'été et l'entrée invalide.
+
+**Action fraîche, de bout en bout** : création puis suppression d'une
+Unterkunft par l'écran. La suppression exige un **motif** et le mot `LÖSCHEN`,
+et annonce « Die Löschung wird im Verlauf protokolliert ». Entrée produite :
+
+```
+unterkunft · geloescht · akteur "Geschäftsführung" (chaîne) · rolle chefin
+· grund renseigné · 16:02 Berlin
+```
+
+### Non bloquant, et dit comme tel
+
+**Material QR** — « aucune entrée ne doit afficher uniquement le nom d'une
+Baustelle sans date complète » : tenu **par construction**. Chaque ligne
+d'historique du module porte `zeitLang()` = `berlinZeit`
+(`MaterialVerfolgung.jsx`, lignes 571, 709, 736, 754) ; là où la Baustelle
+apparaît, l'horodatage est à côté. Les mouvements de production sont vides —
+S-150 a effacé le terrain — donc **la mesure est au code, pas sur données**, et
+c'est écrit ici plutôt que présenté comme une mesure d'écran.
+
+### Porte
+
+`build EXIT 0` · `lint EXIT 0` · `vitest 6215` · déployé `index-Bdflwj6t.js`.
+6 mesures neuves (`n128-audit-tient-debout.test.js`), dont « **aucune entrée ne
+peut rendre un objet à React** ».
+
+*Au passage : le banc `n127` lit le corps de `toggleActive` **par le texte**.
+Un commentaire inséré dans ce corps le tronquait et faisait échouer deux
+assertions. Le commentaire est désormais au-dessus de la fonction — sa place.*
