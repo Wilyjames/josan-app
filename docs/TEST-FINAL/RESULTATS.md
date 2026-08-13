@@ -10486,3 +10486,43 @@ n'était pas le refus, c'était **l'effet parti sans lui**.
 > avait laissé partir un build rouge en production le 12.08. Réparé.
 
 **Terrain rendu** : `FT-S144` supprimé, l'entrée de compte de MA-05 effacée.
+
+## 13.08 · S-144 rejoué PROPREMENT — pourquoi, et ce que ça change
+
+La première passe s'est faite pendant que Wilfrid modifiait `state:antraege`
+en direct, et après deux sondes fautives de ma part. **Une mesure prise sur un
+terrain qui bouge n'est pas une mesure** — je l'ai donc entièrement rejouée
+sur un terrain stable, bundle `index-DbmsIgX4.js`, avec un instantané de
+référence pris avant et restauré après.
+
+**Base** : `a1786299903423:urlaub:genehmigt` · `a1786299919209:krank:storniert`
+· `qpunsyo:krank:eingereicht` · un seul compte d'Urlaub (`22zxqsj`).
+
+### Branche A — collision (versions 28 → 29)
+
+La Verwaltung refuse ; l'Einsatzleitung accorde sur sa version périmée.
+
+| | Mesuré |
+|---|---|
+| messages | **un seul** : *« Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert. »* |
+| `state:antraege` | `abgelehnt` · notiz *« Verwaltung: abgelehnt »* — **une seule passe** |
+| `urlaubKonto` | **inchangé** — aucun décompte parasite |
+| écran | `ABGELEHNT (1)` **immédiatement**, et toujours 17 s après |
+
+Ce dernier point est meilleur que ce que j'avais consigné : l'écran ne ment
+plus du tout, même pas quinze secondes. Le temps réel rapporte l'écriture de
+l'autre appareil avant que le filet n'ait à intervenir.
+
+### Branche B — chemin normal, sans interférence
+
+`Antrag genehmigt` + `🏖 2 Urlaubstag(e) vom Konto abgezogen` · magasin
+`genehmigt` · compte **2 jours**. Rien n'a été cassé par le garde-fou.
+
+### Terrain
+
+Restauré à l'identique de l'instantané, modifications de Wilfrid comprises.
+
+> **Ce que cette reprise m'apprend, au-delà du scénario** : j'avais déjà écrit
+> le verdict. Il se trouve qu'il tenait — mais je ne pouvais pas le savoir, et
+> le rejouer était le seul moyen de le dire. *Un résultat juste obtenu sur un
+> terrain instable reste un résultat qu'on ne peut pas défendre.*
