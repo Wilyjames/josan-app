@@ -9987,3 +9987,76 @@ reste offert (un numéro de commande client y a sa place), mais rien n'oblige.
 **Bancs :** `src/lib/__tests__/n115-nachtrag-ablehnung-grund.test.js` — 10 cas,
 dont « le motif ne rachète pas un droit manquant » (S-098 tient) et « ni un pas
 interdit par le circuit ».
+
+---
+
+## 13.08 · S-100 joué à l'écran — LE FAUX NACHTRAG INTERDIT · **PASS**
+
+Wortlaut, Grand scénario n°12, **bloquant** : 100 h contractées, 80 h faites —
+« donc aucun dépassement contractuel » — mais Unterkunft chère, Kraftstoff
+élevé, Fuhrpark trop cher, Lohn élevé. Attendu : `Statistik → chantier
+potentiellement Rot` **et** `Projekte → KEIN NACHTRAG`.
+
+`FINALTEST-PROJEKT-002` créé en production : DB Netz, P-002, budget 4 000 €,
+Soll **100 h** à 30 €/h sur le code 100, Ist corrigé à **80 h**. Puis
+`FINALTEST-BAU-004` rattachée à la main — la Baustelle déficitaire mesurée le
+matin même (400 € d'Erlöse contre 3 803,28 € de coûts, **−3 403,28 €**, ROT).
+
+### Les deux lectures cohabitent sans se confondre
+
+```
+60 % · Rest: 1600,00 €              ← barre VERTE, côté contrat
+MARGE GESICHERT: -2400,00 €         ← rouge, côté argent
+FINALTEST-BAU-004 · ROT · -3403,28 €  ← Statistik
+```
+
+Et côté Projekte, avant rattachement :
+
+```
+NACHTRAG-KANDIDATEN — DIE MASCHINE ERKENNT, DER MENSCH ENTSCHEIDET (0)
+Nichts über dem Soll — alles im Rahmen.
+```
+
+**Aucun des coûts élevés n'a fabriqué de candidat.** Ni le Lohn, ni le
+matériel, ni les Sonstige Kosten de BAU-004. C'est précisément ce que le
+scénario protège : on ne facture pas au client sa propre mauvaise rentabilité.
+
+Après rattachement, **un** candidat paraît — et il ne vient pas des coûts :
+
+```
+AUSFALLSCHICHT (BEZAHLT)
+2026-08-04 · FINALTEST-BAU-004 · FINALTEST-MA-01 — Ausfallschicht bezahlt   225,00 €
+```
+
+Une journée payée non travaillée est un FAIT contractuel, pas un coût de
+structure : selon qui a annulé, elle se facture ou non. La liste le dit dans
+son titre — « la machine reconnaît, l'homme décide » — et le texte au-dessus
+insiste : « was hier steht, ist noch kein Nachtrag ». **Légitime.**
+
+### Une réserve, trouvée en route — à trancher par Wilfrid
+
+Mon premier essai portait un budget de 3 000 € (100 h × 30 €). Avec 80 h
+faites, l'écran affichait :
+
+```
+NACHTRAG-KANDIDATEN (1)
+BUDGET-SCHWELLE ERREICHT — 80 % des Budgets erreicht: 2400,00 € von 3000,00 €
+                                                        [⚖ Als Nachtrag erfassen]
+```
+
+Un projet qui a fait **80 % de ses heures** et consommé **80 % de son budget**
+avance exactement au rythme prévu. Rien n'est au-dessus du Soll. Pourtant l'app
+propose d'en faire un avenant.
+
+Le `verbraucht` du budget vaut Σ(heures × prix) : quand le budget saisi égale
+Soll × prix, la quote budgétaire et l'avancement des heures sont
+**mécaniquement le même nombre**. Le seuil ne dit alors rien que
+`Stunden über Soll` ne dise déjà mieux — et il le dit trop tôt.
+
+Une alerte de PILOTAGE (« le budget se remplit ») n'a pas la même nature qu'un
+CANDIDAT d'avenant (« on a fait plus que convenu »). Les mélanger dans une
+liste munie d'un bouton « Als Nachtrag erfassen » est, dans l'esprit exact de
+ce scénario n°12, une invitation au faux Nachtrag.
+
+**Je n'ai rien changé** : retirer une alerte est une décision commerciale, pas
+un correctif technique. La question est posée à Wilfrid.
