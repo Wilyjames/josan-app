@@ -79,7 +79,25 @@ export const KORREKTUR_WORT = { normal: "Korrektur", spaet: "Späte Korrektur",
  */
 export function korrekturPruefen({ rolle = "", grund = "", schichtDatum = "",
   monatsabschlussBis = "", betrifftGeld = true,
-  erlaubteRollen = ["einsatzleiter", "master", "gf", "teamleiter"] } = {}) {
+  // ============================================================
+  //  13.08 · DÉFAUT n°120 — UNE LISTE DE RÔLES ÉCRITE DANS UN VOCABULAIRE
+  //  QUE L'APP NE PARLE PAS (S-110).
+  //
+  //  Cette liste portait `"gf"`. Ce rôle N'EXISTE PAS : `ROLLEN_DEF`
+  //  (lib/roles.js) connaît `chefin`, jamais `gf`. Conséquence mesurée à
+  //  l'écran, profil Geschäftsführung, mois d'août clos :
+  //
+  //      « dieses Profil darf eine abgeschlossene Schicht nicht ändern »
+  //
+  //  Un fantôme autorisé — personne ne peut être `"gf"` — et la personne
+  //  visée verrouillée dehors, alors que sa propre fiche de poste dans cette
+  //  app dit « voller Zugriff (wie Master) ».
+  //
+  //  Même famille que le n°109 : une règle de droits que rien ne confronte au
+  //  vocabulaire réel. Le banc `n120-rollen-die-es-gibt` le fait désormais —
+  //  toute entrée qui ne correspond à aucun rôle connu le fait échouer.
+  // ============================================================
+  erlaubteRollen = ["einsatzleiter", "master", "chefin", "teamleiter"] } = {}) {
   const fehler = [];
   if (!erlaubteRollen.includes(clean(rolle).toLowerCase()))
     fehler.push("dieses Profil darf eine abgeschlossene Schicht nicht ändern");

@@ -450,7 +450,14 @@ describe("S198 · mauvais profil tente de clôturer", () => {
     expect(k.fehler[0]).toMatch(/dieses Profil darf/);
   });
   it("les quatre profils autorisés sont nommés, pas devinés", () => {
-    for (const r of ["einsatzleiter", "master", "gf", "teamleiter"])
+    // n°120 (13.08) : ce banc attendait `"gf"` — un rôle que l'app ne connaît
+    // pas (`ROLLEN_DEF` dit `chefin`). Il GELAIT donc un fantôme : personne ne
+    // pouvait être `"gf"`, et la Geschäftsführung était refusée à l'écran.
+    // Son titre était juste — « nommés, pas devinés » — mais l'un des quatre
+    // noms ne désignait personne. Troisième fois dans ce journal qu'un banc
+    // recopie l'implémentation au lieu de citer la source ; le banc
+    // `n120-rollen-die-es-gibt` confronte désormais la liste au vocabulaire.
+    for (const r of ["einsatzleiter", "master", "chefin", "teamleiter"])
       expect(korrekturPruefen({ rolle: r, grund: "x", schichtDatum: "2026-07-12",
         monatsabschlussBis: "2026-07-31" }).erlaubt, r).toBe(true);
     for (const r of ["mitarbeiter", "lohn", "kraftstoff", "material", ""])

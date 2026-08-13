@@ -10526,3 +10526,111 @@ Restauré à l'identique de l'instantané, modifications de Wilfrid comprises.
 > le verdict. Il se trouve qu'il tenait — mais je ne pouvais pas le savoir, et
 > le rejouer était le seul moyen de le dire. *Un résultat juste obtenu sur un
 > terrain instable reste un résultat qu'on ne peut pas défendre.*
+
+---
+
+# 13.08 · S-110 — CORRECTION DANS UN MOIS CLÔTURÉ · **PASS après correction** · DÉFAUT n°120
+
+**Exigence** : *« EL · Lohn — motif obligatoire, Nachtrag si ça touche
+l'argent. »* Jamais ouvert à l'écran jusqu'ici.
+
+## D'abord, compter les portes
+
+Le déclencheur avait déjà manqué une fois ici — `korrektur.test.js` porte
+encore la phrase : *« `korrekturPruefen` existait, écrite et testée, mais
+AUCUN chemin de… »*. Trois portes mènent aujourd'hui à un constat de
+Durchführung, et **les trois sont gardées** :
+
+| Porte | Garde |
+|---|---|
+| `setzen` (repository) | `korrekturKontext` → `istGeschlossen` → `korrekturPruefen`, **throw** si non recevable |
+| commande §14 `durchfuehrungAbschliessen` | refuse dans `pruefen`, AVANT d'écrire, et annonce l'`art` dans `auswirkungen` |
+| `alleDurchgefuehrt` (geste de masse) | les mois clos **sortent du lot**, et on **dit** lesquels — *« les laisser passer en silence rendrait la clôture décorative »* |
+
+## Mesuré à l'écran — août 2026 clôturé pour l'occasion
+
+La clôture prend sa photo : `3 MITARBEITER · 67:30 · 940,78 €`, avec
+`⚠ Beim Schließen waren noch 23 Punkte offen.`
+
+Puis, sur l'écran Durchführung :
+
+> 🔒 **Abgeschlossener Monat: August 2026.** Eine Änderung daran ist eine
+> Korrektur: Grund ist Pflicht, sie wird im Verlauf als späte Korrektur bzw.
+> Nachtrag geführt — und „Alle als durchgeführt“ lässt diese Schichten aus.
+
+| SOLL | Mesuré |
+|---|---|
+| ② motif obligatoire | le bouton **`✓ Korrektur speichern` est désactivé** tant que le champ est vide ; l'écran demande AVANT d'écrire |
+| ③ nommé `Nachtrag` | Verlauf : `aktion: korrektur_nachtrag` · `wort: "Nachtrag nötig"` · `hinweis: "…als Nachtrag einreichen, nicht still korrigieren."` |
+| ⑤ au Verlauf sous son nom | idem, avec `akteur`, `grund` et `wirktAuf: [Lohn, Statistik, Verlauf]` |
+| ⑥ réouverture | `Öffnen` **désactivé** sans motif ; avec motif : `status: offen`, `wiedergeoeffnetGrund` conservé, **`schnappschuss` gardé**, `verlauf: [geschlossen, geoeffnet(…)]` |
+
+## DÉFAUT n°120 — une liste de rôles écrite dans un vocabulaire que l'app ne parle pas
+
+En rejouant le geste **sous le profil Geschäftsführung** :
+
+```
+dieses Profil darf eine abgeschlossene Schicht nicht ändern
+```
+
+La liste disait :
+
+```js
+erlaubteRollen = ["einsatzleiter", "master", "gf", "teamleiter"]
+```
+
+**`"gf"` n'existe pas.** `ROLLEN_DEF` connaît `chefin` — jamais `gf`. Un
+fantôme autorisé, que personne ne peut endosser, et la personne visée
+verrouillée dehors — alors que sa fiche de poste, dans cette même app, dit
+*« voller Zugriff (wie Master) »*.
+
+### Et pour la TROISIÈME fois, un banc gelait l'erreur
+
+`lauf500.familie08` contenait :
+
+```js
+it("les quatre profils autorisés sont nommés, pas devinés", () => {
+  for (const r of ["einsatzleiter", "master", "gf", "teamleiter"])
+```
+
+Le titre était juste — *« nommés, pas devinés »* — mais l'un des quatre noms
+ne désignait personne. Après le n°53 et le n°109, c'est la troisième fois dans
+ce journal qu'un banc **recopie l'implémentation au lieu de citer la source**,
+et ne prouve donc que la constance de l'erreur.
+
+Le nouveau banc ne recopie plus : il confronte la liste au **vocabulaire
+réel** (`ROLLEN_DEF`). N'importe quelle entrée inventée le fait tomber.
+
+## Mesuré après correction — bundle `index-BC3kN9f7.js`
+
+Même geste, même profil :
+
+```
+✓ Durchgeführt
+Verlauf : korrektur_nachtrag · akteur « Geschäftsführung »
+          grund « FINALTEST S-110b — correction par la Geschaeftsfuehrung. »
+          wort  « Nachtrag nötig »
+```
+
+## Une vérification qui aurait pu passer pour un défaut
+
+Après deux corrections, le panneau affichait toujours
+`✓ Unverändert seit dem Abschluss` — alors que la clôture promet
+*« danach ist jede Abweichung sichtbar statt unbemerkt »*. J'ai comparé les
+chiffres vivants à la photo plutôt que de conclure :
+
+| | photo | vivant |
+|---|---|---|
+| Netto-Stunden | 67:30 | **67:30** |
+| Brutto | 940,78 € | **940,78 €** |
+
+Identiques. Le bandeau dit vrai : marquer une Schicht « effectuée » ne crée
+pas d'heures, et les deux Schichten touchées appartiennent à des Mitarbeiter
+`OHNE SATZ`. **Aucun défaut** — mais je ne pouvais pas le savoir sans mesurer.
+
+7 mesures neuves (`n120-rollen-die-es-gibt.test.js`) + le banc du n°53 de la
+famille 08 réaligné. **6163/6163**, lint 0.
+
+**Terrain rendu** : août rouvert par l'écran avec son motif, puis
+`state:monatsabschluss` et `state:durchfuehrung` restaurés à l'instantané —
+0 mois clos, 3 constats, aucune trace `S-110`.
