@@ -578,13 +578,41 @@ export function bedarfJeBaustelle({ baustelle, von, bis, eintraege = [], baustel
     mitBedarf, pruefen, ohneBedarf, gedeckt, freieKapazitaet: frei, fehlt, zuviel };
 }
 
-/** §7 — l'état 🏠 d'un Mitarbeiter pour l'Einsatztabelle. Quatre valeurs
+/** n°149 — le logement est-il celui de CETTE Baustelle ?
+ *
+ *  Chaque Unterkunft porte SA Baustelle (`u.baustelle`) ; c'est déjà sur quoi
+ *  `unterkunftFuerBaustelle` s'appuie. Mais l'état 🏠 ne la regardait jamais :
+ *  dès qu'un Mitarbeiter avait un lit quelque part, l'écran affichait le même
+ *  vert « vorhanden », qu'il travaille sur le chantier du logement ou sur un
+ *  autre. Mesuré au TEST 50 : même vert sur T12-B, T12-C et T12-D-APRES pour
+ *  un logement rattaché à T12-C.
+ *
+ *  ON NOMME, ON NE CONDAMNE PAS (leçon du n°145). Un logement peut
+ *  légitimement servir deux chantiers voisins — c'est même son intérêt. Ce
+ *  n'est donc pas une faute, c'est un fait à montrer : la décision reste à la
+ *  Verwaltung. Sans l'une des deux Baustellen, rien à comparer : on n'invente
+ *  pas un doute. */
+export function unterkunftPasstZuBaustelle(unterkunft, baustelle) {
+  const sienne = clean(unterkunft && unterkunft.baustelle).toLowerCase();
+  const jour = clean(baustelle).toLowerCase();
+  if (!sienne || !jour) return true;
+  return sienne === jour;
+}
+
+/** §7 — l'état 🏠 d'un Mitarbeiter pour l'Einsatztabelle. CINQ valeurs
  *  qui ne sont PAS des statuts de Schicht : information Unterkunft.
- *  vorhanden · fehlt · pruefung · nicht_notwendig. */
+ *  vorhanden · andere_baustelle · fehlt · pruefung · nicht_notwendig.
+ *  `baustelle` est optionnel : sans lui, le comportement d'hier est intact. */
 export function maHausStatus({ maStart, baustellenAdr, unterkuenfte = [], maIdOderName,
-  datum, regeln = null } = {}) {
+  datum, baustelle = "", regeln = null } = {}) {
   const hat = maUnterkunftAm(unterkuenfte, maIdOderName, datum);
-  if (hat) return { stufe: "vorhanden", unterkunft: hat.unterkunft, belegung: hat.belegung };
+  if (hat) {
+    // n°149 : avoir un lit ne veut pas dire en avoir un ICI.
+    if (!unterkunftPasstZuBaustelle(hat.unterkunft, baustelle))
+      return { stufe: "andere_baustelle", unterkunft: hat.unterkunft, belegung: hat.belegung,
+        eigeneBaustelle: clean(hat.unterkunft && hat.unterkunft.baustelle) };
+    return { stufe: "vorhanden", unterkunft: hat.unterkunft, belegung: hat.belegung };
+  }
   const bedarf = maBedarfStufe(maStart, baustellenAdr, regeln);
   if (bedarf === "kein") return { stufe: "nicht_notwendig" };
   if (bedarf === "pruefen") return { stufe: "pruefung" };

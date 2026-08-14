@@ -14,7 +14,7 @@ export {
   UNTERKUNFT_STATUS, UNTERKUNFT_TYPEN, ZAHLUNG_STATUS, VERTRAG_ZYKLEN,
   REGELN_STANDARD, regelnMitStandard, zeitraumUeberlappt, naechteImMonat,
   kapazitaetsBilanz, unterkunftStatus, maBedarfStufe, bedarfJeBaustelle,
-  maHausStatus, vertragAktivAm, sollKostenMonat, sollIstLeerstand,
+  maHausStatus, unterkunftPasstZuBaustelle, vertragAktivAm, sollKostenMonat, sollIstLeerstand,
   kostenProNacht, aufteilungJeBaustelle, zahlungStatus, zahlungDifferenz,
   kuendigungsDeadline, zuordnungFehler, vertragFehler, zahlungFehler,
 } from "./logic.js";

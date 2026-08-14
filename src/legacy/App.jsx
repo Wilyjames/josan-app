@@ -64,7 +64,7 @@ import { FuhrparkWaechter, FahrzeugProtokollSheet, useFuhrpark, fuehrerscheinSta
 import { seedeDemoVerwaltung, useVerwaltung, maPlanbar, nichtPlanbar, funktionenVon, PRUEF_LABEL } from "../modules/verwaltung/index.js";
 // Cahier §9 (Bloc 3) : les deux modules qui n'existaient pas.
 import { unterkunftRepository, UNTERKUNFT_QK, maUnterkunftAm, maHausStatus,
-  unterkunftFuerBaustelle,
+  unterkunftFuerBaustelle, unterkunftPasstZuBaustelle,
   unterkunftRegelnRepository, unterkunftProblemMelden, UNTERKUNFT_PROBLEM_EMPFAENGER, REGELN_STANDARD,
   unterkunftZuordnungRepository, kapazitaetsBilanz } from "../modules/unterkunft/index.js";
 import { fahrgemeinschaftenRepository, fgProblemRepository, fgVorschlagRepository, maFgStatusAm, kraftstoffKonflikte, FG_PROBLEM_EMPFAENGER } from "../modules/fahrgemeinschaft/index.js";
@@ -1982,7 +1982,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // nicht notwendig. Le seuil de « loin » vient des Regeln réglables.
   const ukRegelnQ=useQuery({queryKey:["unterkunft","regeln"],queryFn:()=>unterkunftRegelnRepository.lesen()});
   const ukRegeln=ukRegelnQ.data||REGELN_STANDARD;
-  const HAUS_FARBE={vorhanden:"#3E7A4C",fehlt:"#A2332F",pruefung:"#B0893C",nicht_notwendig:"#6b7280"};
+  // n°149 : `andere_baustelle` en AMBRE — ni vert (tout va bien), ni rouge
+  // (il manque un lit). Il en a un ; il est ailleurs. C'est un fait à voir,
+  // pas une faute à sanctionner : un logement peut servir deux chantiers
+  // voisins, et c'est la Verwaltung qui tranche.
+  const HAUS_FARBE={vorhanden:"#3E7A4C",andere_baustelle:"#B0893C",fehlt:"#A2332F",pruefung:"#B0893C",nicht_notwendig:"#6b7280"};
   // UNE SEULE FOIS LA RÈGLE (inventaire 08.08). Cette fonction RÉÉCRIVAIT ici
   // ce que `maHausStatus` (unterkunft/logic.js) dit déjà — et qui, du coup,
   // n'était appelée par personne. Deux calculs pour un même objet finissent
@@ -1990,8 +1994,13 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // change dans le module, cet écran garderait l'ancien.
   // Les appelants ont déjà résolu « il en a un » (`uh`) ; on ne redemande donc
   // pas la liste des Unterkünfte, on ne juge ici que le BESOIN.
-  const hausStufeVon=(nmw,uh,bAdr)=>{
-    if(uh)return "vorhanden";
+  // n°149 : `if(uh) return "vorhanden"` était UNE PORTE DE TROP — elle rendait
+  // « tout va bien » sans jamais regarder OÙ le logement se trouve. Mesuré au
+  // TEST 50 : le même vert sur T12-B, T12-C et T12-D-APRES pour un logement
+  // rattaché à T12-C. La règle de comparaison vit dans le module (une seule
+  // fois, `unterkunftPasstZuBaustelle`) ; on ne la réécrit pas ici.
+  const hausStufeVon=(nmw,uh,bAdr,bName)=>{
+    if(uh)return unterkunftPasstZuBaustelle(uh.unterkunft,bName)?"vorhanden":"andere_baustelle";
     return maHausStatus({maStart:startVon(nmw),baustellenAdr:bAdr,regeln:ukRegeln}).stufe;
   };
   // Konzept FG 07.08 §20 : l'indicateur Fahrgemeinschaft par Mitarbeiter —
@@ -2886,9 +2895,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                   // Konzept 07.08 §7 : QUATRE états, pas deux — vorhanden ·
                   // fehlt (loin, sans lit) · Prüfung (adresse inconnue) ·
                   // nicht notwendig (habite à côté).
-                  const stufe=nmw?hausStufeVon(nmw,uh,b.addr):null;
+                  const stufe=nmw?hausStufeVon(nmw,uh,b.addr,title):null;
                   const stufeText={fehlt:tt("Wohnt weit — Unterkunft fehlt"),
                     pruefung:tt("Adresse prüfen — Bedarf unklar"),
+                    // n°149 : le fait, nommé. Pas un verdict.
+                    andere_baustelle:tt("Unterkunft gehört zu einer anderen Baustelle"),
                     nicht_notwendig:tt("Wohnt nah — keine Unterkunft notwendig")}[stufe]||"";
                   // Bloc 24 : la colonne 🏠 dit TOUT — Unterkunft, période,
                   // Baustelle, date de fin, problèmes éventuels.
@@ -2902,6 +2913,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                       +` · ${tt("Zeitraum")}: ${b.von||"?"} – ${b.bis||tt("offen")}`
                       +` · ${tt("Baustelle")}: ${u.baustelle||"—"}`
                       +` · ${tt("Vertragsende")}: ${u.vertragsEnde||"—"}`
+                      // n°149 : l'écart de Baustelle était DÉJÀ dans cette
+                      // infobulle — « Baustelle: T12-C » — et personne ne
+                      // pouvait le voir : une infobulle n'existe pas au doigt.
+                      // Il est dit maintenant, en clair et en couleur.
+                      +(stufe==="andere_baustelle"?` · ⚠ ${stufeText}`:"")
                       +(problem?` · ⚠ ${problem}`:"");})();
                   return(<select className="k2-in cell"
                     style={{minWidth:78,...(stufe&&stufe!=="nicht_notwendig"
@@ -2916,7 +2932,14 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                     }catch(err){toast(err.message,"err");}}}>
                     <option value="">{tt("—")}</option>
                     {unterkuenfte.map(u=><option key={u.id} value={u.id}>🏠 {u.name}</option>)}
-                  </select>);})()}</td>
+                  </select>);})()}
+                  {/* n°149 : la couleur ne suffit pas — elle disparaît à
+                      l'impression et n'existe pas pour un daltonien. Le fait
+                      se lit aussi en toutes lettres. */}
+                  {(()=>{const uh2=nmw&&dd?maUnterkunftAm(unterkuenfte,nmw,dd):null;
+                    if(!uh2||unterkunftPasstZuBaustelle(uh2.unterkunft,title))return null;
+                    return<span className="wchip amber" style={{marginLeft:3}}
+                      title={tt("Unterkunft gehört zu einer anderen Baustelle")}>⚠ {uh2.unterkunft.baustelle}</span>;})()}</td>
                 <td className="c"><input type="checkbox" checked={isX(pd.auto)} disabled={nurLesen&&!kannAuto} onChange={e=>setP(bi,pi,d,"auto",e.target.checked?"X":"")}/>{(()=>{
                   // Konzept FG §20 : Fahrer / Mitfahrer / Problem, à côté du Auto-Häkchen.
                   const c=fgChipVon(nmw,dd);

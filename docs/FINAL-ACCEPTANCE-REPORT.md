@@ -2867,3 +2867,77 @@ fois de suite j'ai cru voir un défaut :
 Dans cette application, les valeurs vivent dans des champs, pas dans le texte.
 Toute mesure d'écran doit lire `input.value` / `select.selectedIndex`, et
 déplier avant de compter.
+
+---
+
+## TEST 50 — Modification du planning et Unterkunft · **PASS-JOUÉ** · défaut n°149
+
+*Wortlaut :* « Déplace un Mitarbeiter vers une autre Baustelle. Vérifie que
+l'application : met à jour l'affectation pertinente ; **ou** signale clairement
+que l'Unterkunft existante n'est plus adaptée. »
+
+**Le « ou » est le cœur du test.** Deux issues sont acceptables — mettre à jour,
+ou avertir. Une seule ne l'est pas : ne rien faire, en silence. C'est donc le
+silence qu'il fallait chercher, pas l'erreur.
+
+**Terrain** (hérité du TEST 49, sans rien fabriquer) : `P-TEST49-Unterkunft`,
+Bahnhofstr. 12 Speyer, **rattachée à T12-C**, Belegung T4-MA-STORNO
+2027-02-01 → 2027-03-31. Le même Mitarbeiter est planifié la même semaine sur
+T12-B, T12-C et T12-D-APRES : le « déplacement » est déjà dans les données.
+
+**Mesure AVANT — bordure du select 🏠, style calculé, trois cartes dépliées :**
+
+| carte | bordure | affiché |
+|---|---|---|
+| T12-B | `rgb(62,122,76)` **vert** | 🏠 P-TEST49-Unterkunft |
+| T12-C | `rgb(62,122,76)` **vert** | 🏠 P-TEST49-Unterkunft |
+| T12-D-APRES | `rgb(62,122,76)` **vert** | 🏠 P-TEST49-Unterkunft |
+
+**Identiques.** Ni mise à jour, ni signal : le même vert rassurant sur le
+chantier du logement et sur deux autres.
+
+### n°149 — un lit ailleurs s'affichait comme un lit ici
+
+*Cause, famille (i) — une porte de trop en amont, et la MÊME à deux étages :*
+
+    // App.jsx
+    const hausStufeVon=(nmw,uh,bAdr)=>{ if(uh)return "vorhanden"; … }
+    // unterkunft/logic.js — maHausStatus
+    const hat = maUnterkunftAm(…); if (hat) return { stufe:"vorhanden", … }
+
+Dès qu'un lit existe quelque part, le jugement s'arrête. `baustellenAdr`
+n'était consulté que lorsqu'il N'Y AVAIT PAS de logement — précisément quand
+il n'y a rien à juger.
+
+*Et l'information était déjà là :* l'infobulle disait « … · Baustelle: T12-C ·
+… ». Écrite, juste, et invisible — une infobulle n'existe pas sous un doigt.
+
+*La règle existait aussi :* `unterkunftFuerBaustelle` (logic.js ~236) compare
+déjà `u.baustelle` à la Baustelle visée. L'état 🏠 ne l'appelait pas.
+
+*Correctif.* Une seule fonction porte la comparaison —
+`unterkunftPasstZuBaustelle` — et les deux étages l'appellent ; l'écran ne
+réécrit pas la règle (son propre commentaire dit pourquoi : « deux calculs
+pour un même objet finissent toujours par ne plus dire pareil »). Cinquième
+état `andere_baustelle`, en **ambre** : ni vert (tout va bien), ni rouge (il
+manque un lit). Il en a un ; il est ailleurs.
+
+**On nomme, on ne condamne pas** (leçon du n°145) : un logement à Speyer peut
+légitimement servir deux chantiers voisins — c'est même son intérêt. Le fait
+est montré, la décision reste à la Verwaltung. Et il se lit **sans la
+couleur** : un chip `⚠ T12-C` en toutes lettres, parce qu'une couleur
+disparaît à l'impression et n'existe pas pour un daltonien.
+
+*Le paramètre `baustelle` est optionnel : sans lui, le comportement d'hier est
+intact — et le banc le vérifie (④).*
+
+**Re-mesure APRÈS déploiement (`index-CnjyIjEo.js`) — les trois mêmes cartes :**
+
+| carte | bordure | marqueur |
+|---|---|---|
+| T12-B | `rgb(176,137,60)` **ambre** | `⚠ T12-C` · « Unterkunft gehört zu einer anderen Baustelle » |
+| T12-C | `rgb(62,122,76)` **vert** | aucun — c'est SA Baustelle |
+| T12-D-APRES | `rgb(176,137,60)` **ambre** | `⚠ T12-C` |
+
+Le vert ne subsiste que là où il est mérité, et T12-C prouve la
+non-régression au même écran, dans la même mesure.
