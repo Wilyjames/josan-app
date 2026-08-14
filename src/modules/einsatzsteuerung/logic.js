@@ -26,6 +26,9 @@ import { clean } from "../../lib/format.js";
 // U0.2 : la regle des documents vit dans verwaltung et y RESTE. La porte
 // l'appelle — la dupliquer ici recreerait le probleme qu'elle ferme.
 import { maPlanbar, funktionenVon, PRUEF_LABEL } from "../verwaltung/logic.js";
+// U1.1 : le Befund APPELLE ce qui existe. `maUnterkunftAm` reste chez elle.
+import { maUnterkunftAm } from "../unterkunft/logic.js";
+import { slug } from "../../lib/format.js";
 
 // Deux champs portent un nom, donc deux portent un identifiant. La
 // convention de `weekEinsaetze` est reprise telle quelle : `abgerechnet`
@@ -472,6 +475,134 @@ export function lageText(s, { einheit = "", tt = (x) => x, dezimalen = 0 } = {})
   const namen = s.fehlend.map((f) => f.name).filter(Boolean).join(", ");
   const gruende = [...new Set(s.fehlend.map((f) => f.grund).filter(Boolean))].join(", ");
   return `${kopf}, ${tt("ohne")} ${namen}${gruende ? ` — ${gruende}` : ""}`;
+}
+
+// ============================================================
+//  E1 · U1.1 — LE BEFUND : TROIS COUCHES, JAMAIS FONDUES.
+//
+//  §6 étape 1 du concept : « le Befund en lecture seule — ne touche à rien,
+//  et révèle immédiatement si la donnée est assez bonne pour le reste ».
+//
+//    A · les INTERDITS      — viennent de la porte (U0.2). Ils bloquent.
+//    B · les AVERTISSEMENTS — ArbZG, repos, certificat périmé, pas de lit.
+//                             Ils ne bloquent JAMAIS.
+//    D · la DATENLAGE       — ce que l'app ne sait pas.
+//
+//  Pourquoi la séparation EST l'invariant, et pas un détail de présentation :
+//   · fondre B dans A ferait refuser ce que la maison accepte — un
+//     certificat en cours de renouvellement, une Doppelschicht assumée.
+//     Le concept est explicite : « l'app avertit, elle ne décide pas à la
+//     place de l'Einsatzleiter — il peut avoir une raison » ;
+//   · fondre D dans B ferait passer « je ne sais pas » pour « c'est
+//     mauvais ». C'est le retournement que tout ce cockpit combat : ne rien
+//     savoir de quelqu'un ne doit jamais devenir un jugement sur lui.
+//
+//  Chaque item porte son motif ET SA RÉPARATION. Un constat sans réparation
+//  est une plainte : il dit au planificateur qu'il a un problème, pas quoi
+//  en faire. C'est cette clause qui fait de E1 le moteur de qualité des
+//  données de toute la campagne.
+// ============================================================
+/** Les certificats PÉRIMÉS ce jour-là. Vient de `planungsAssistent.js`, où
+ *  il vivait depuis le 06.08 — il déménage ici parce que le Befund le
+ *  consomme et qu'un import retour créerait un cycle. Le fichier d'origine
+ *  le RÉ-EXPORTE : aucun appelant ne change, et il n'existe toujours qu'une
+ *  implémentation. Un certificat périmé AVERTIT, il ne bloque jamais. */
+export function expiredCerts(qualis, name, dd) {
+  if (!qualis || !name || !dd) return [];
+  const id = slug(name), today = isoVon(dd);
+  return qualis.filter((q) => q.maId === id && q.ablauf && String(q.ablauf) < today)
+    .map((q) => q.name || "Zertifikat");
+}
+
+export const EBENE = { A: "verboten", B: "warnung", D: "datenlage" };
+
+export const HINWEIS = {
+  ARBZG: "arbzg",
+  RUHEZEIT: "ruhezeit",
+  ZERTIFIKAT: "zertifikat",
+  KEIN_BETT: "kein_bett",
+  KEINE_ADRESSE: "keine_adresse",
+  PERSON_UNKLAR: "person_unklar",
+};
+
+/** La réparation de chaque constat. Une par code, en un seul endroit —
+ *  sinon la même situation recevrait deux conseils différents selon
+ *  l'écran qui la montre. */
+export const REPARATUR = {
+  [SPERRE.DOKUMENT]: "Nachweis erneuern oder prüfen lassen",
+  [SPERRE.ABWESEND]: "Abwesenheit prüfen oder andere Person wählen",
+  [SPERRE.SCHULUNG]: "Schulung verschieben oder andere Person wählen",
+  [SPERRE.NICHT_VERFUEGBAR]: "Verfügbarkeit klären",
+  [HINWEIS.ARBZG]: "Schicht kürzen oder Person tauschen",
+  [HINWEIS.RUHEZEIT]: "Schicht kürzen oder Person tauschen",
+  [HINWEIS.ZERTIFIKAT]: "Nachweis erneuern oder prüfen lassen",
+  [HINWEIS.KEIN_BETT]: "Unterkunft buchen",
+  [HINWEIS.KEINE_ADRESSE]: "Adresse in den Stammdaten hinterlegen",
+  [HINWEIS.PERSON_UNKLAR]: "Person im Namensfeld eindeutig auswählen",
+};
+
+const item = (ebene, code, wer, text, zusatz = {}) => ({
+  ebene, code, wer, text, fix: REPARATUR[code] || "", ...zusatz,
+});
+
+/** Le Befund d'un brouillon de Schicht. PUR : ni réseau, ni KV, ni React.
+ *  `entwurf` : { datum, tag, baustelle, posten:[{ma, funktion, zelle}] }
+ *  Rend `{a, b, d, erlaubt, zahlen}` — et `erlaubt` ne regarde QUE la
+ *  couche A. C'est la seule chose qui bloque. */
+export function befund(kontext, entwurf) {
+  const k = kontext || {};
+  const e = entwurf || {};
+  const posten = (e.posten || []).filter((p) => p && (p.ma || p.zelle));
+  const a = [], b = [], d = [];
+  const iso = isoVon(e.datum);
+
+  for (const p of posten) {
+    // La personne est celle que U0.1 sait résoudre — jamais une chaîne.
+    const pers = p.ma ? { ma: p.ma, quelle: "id", eindeutig: true }
+      : personDerZelle(k.stammdaten, p.zelle);
+    const ma = pers.ma;
+    const wer = (ma && clean(ma.name)) || pers.name || "";
+
+    // ---- D : la personne elle-même n'est pas sûre --------------------
+    if (!ma || !pers.eindeutig) {
+      d.push(item(EBENE.D, HINWEIS.PERSON_UNKLAR, wer || "—",
+        pers.grund || "Kein Mitarbeiter mit diesem Namen"));
+      if (!ma) continue;            // sans personne, rien d'autre n'est jugeable
+    }
+
+    // ---- A : LA PORTE. Le Befund ne rejuge rien, il rapporte. --------
+    const tuer = darfEingeplantWerden(ma, { datum: e.datum, funktion: p.funktion }, k);
+    for (const g of tuer.gruende) {
+      a.push(item(EBENE.A, g.code, wer, g.text, { von: g.von, bis: g.bis, thema: g.thema }));
+    }
+
+    // ---- B : les avertissements. Ils ne bloquent jamais. -------------
+    for (const w of ((k.arbzg || {})[`${wer}|${e.tag}`] || [])) {
+      const ruhe = String(w).toLowerCase().includes("ruhe");
+      b.push(item(EBENE.B, ruhe ? HINWEIS.RUHEZEIT : HINWEIS.ARBZG, wer, w));
+    }
+    for (const z of expiredCerts(k.qualis, wer, e.datum)) {
+      b.push(item(EBENE.B, HINWEIS.ZERTIFIKAT, wer, z));
+    }
+    // Pas de lit : seulement quand la Baustelle en demande un. Signaler
+    // « pas d'Unterkunft » sur un chantier de proximité serait du bruit,
+    // et le bruit finit par masquer les vrais manques.
+    if (e.unterkunftNoetig
+      && !maUnterkunftAm(k.unterkuenfte, ma.id, e.datum)
+      && !maUnterkunftAm(k.unterkuenfte, wer, e.datum)) {
+      b.push(item(EBENE.B, HINWEIS.KEIN_BETT, wer, "Keine Unterkunft für diesen Tag"));
+    }
+
+    // ---- D : ce que l'app ne sait pas de lui -------------------------
+    // `wert: null` explicite — la Datenlage ne remplit JAMAIS par un zéro.
+    if (!clean(ma.start)) {
+      d.push(item(EBENE.D, HINWEIS.KEINE_ADRESSE, wer,
+        "Keine Startadresse hinterlegt", { wert: null }));
+    }
+  }
+
+  void iso;
+  return { a, b, d, erlaubt: a.length === 0, zahlen: { a: a.length, b: b.length, d: d.length } };
 }
 
 // La cellule vide, en un seul endroit. Elle était écrite à la main dans six

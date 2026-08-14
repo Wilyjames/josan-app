@@ -20,17 +20,17 @@ import { weekEinsaetze } from "./woche.js";
 import { naehe, NAEHE_BONUS } from "./geo.js";
 import { funktionsCode } from "./funktionen.js";
 // U0.2 : LA porte de la couche A. L'assistant ne rejuge rien — il demande.
-import { darfEingeplantWerden } from "../modules/einsatzsteuerung/logic.js";
+import { darfEingeplantWerden, expiredCerts } from "../modules/einsatzsteuerung/logic.js";
 
 // ------------------------------------------------------------
 //  Avertissements (JAMAIS bloquants) : certificats expirés + ArbZG
 // ------------------------------------------------------------
-export function expiredCerts(qualis, name, dd) {
-  if (!qualis || !name || !dd) return [];
-  const id = slug(name), today = isoDay(dd);
-  return qualis.filter((q) => q.maId === id && q.ablauf && String(q.ablauf) < today)
-    .map((q) => q.name || "Zertifikat");
-}
+// U1.1 : `expiredCerts` a DEMENAGE dans le module einsatzsteuerung, parce que
+// le Befund le consomme et qu'un import retour d'ici creerait un cycle
+// (planungsAssistent -> logic -> planungsAssistent). Il est re-exporte tel
+// quel : App.jsx et les quatre bancs qui l'importent ne changent pas d'une
+// ligne, et il n'existe toujours qu'UNE implementation.
+export { expiredCerts } from "../modules/einsatzsteuerung/logic.js";
 
 /** Carte `nom|jour` → avertissements ArbZG (>10 h le même jour, <11 h de repos). */
 export function arbzgMap(week) {

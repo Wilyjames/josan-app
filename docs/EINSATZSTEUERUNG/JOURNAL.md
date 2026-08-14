@@ -516,3 +516,91 @@ existent mais ne protègent personne — ce sont des promesses, pas des gardes.
 
 **Aucun objet `P-*` en production.** Tout le travail de mesure a eu lieu en
 mode démo, dont les écritures vivent en mémoire.
+
+---
+
+## E1 · U1.1 — le Befund : trois couches, jamais fondues
+
+**Ce que l'unité devait poser.** §6 étape 1 : « le Befund en lecture seule —
+ne touche à rien, et révèle immédiatement si la donnée est assez bonne pour
+le reste ». Trois couches : **A** les interdits (de la porte, U0.2) · **B**
+les avertissements (ArbZG, repos, certificat périmé, pas de lit) · **D** la
+Datenlage. Et : « chaque item porte son motif ET SA RÉPARATION ».
+
+### Pourquoi la séparation EST l'invariant
+
+Ce n'est pas une question de présentation.
+
+· **Fondre B dans A** ferait refuser ce que la maison accepte — un certificat
+en cours de renouvellement, une Doppelschicht assumée. Le concept est
+explicite : *« l'app avertit, elle ne décide pas à la place de
+l'Einsatzleiter — il peut avoir une raison »*. Donc `erlaubt` ne regarde
+QUE la couche A.
+
+· **Fondre D dans B** ferait passer « je ne sais pas » pour « c'est
+mauvais ». C'est le retournement que tout ce cockpit combat : ne rien savoir
+de quelqu'un ne doit jamais devenir un jugement sur lui.
+
+### La réparation, pas seulement le motif
+
+Un constat sans réparation est une plainte : il dit au planificateur qu'il a
+un problème, pas quoi en faire. Les dix réparations vivent dans **une table
+unique** (`REPARATUR`, clée par code) — sinon la même situation recevrait
+deux conseils différents selon l'écran qui la montre. Banc F4 : aucun item
+ne sort sans `text`, sans `fix` et sans `wer`.
+
+### La faute d'E0, attrapée avant la revue cette fois
+
+J'avais injecté `expiredCerts` et `maUnterkunftAm` **par le contexte** —
+donc oubliables en silence, exactement ce que la revue d'E0 m'avait reproché
+pour le prédicat de l'assistant. Corrigé sur-le-champ :
+
+· `maUnterkunftAm` est importée directement depuis `unterkunft/logic.js` ;
+· `expiredCerts` créait un **cycle d'import** (`planungsAssistent → logic →
+  planungsAssistent`). Elle a donc DÉMÉNAGÉ dans le module, et
+  `planungsAssistent.js` la **ré-exporte** : `App.jsx` et les quatre bancs
+  qui l'importent ne changent pas d'une ligne, et il n'existe toujours
+  qu'une implémentation.
+
+### Un choix de dosage, assumé
+
+« Pas de lit » n'est signalé que si la Baustelle en demande un
+(`entwurf.unterkunftNoetig`). Signaler l'absence d'Unterkunft sur un chantier
+de proximité serait du bruit — et le bruit finit par masquer les vrais
+manques. De même, la Datenlage ne dit RIEN quand tout va bien : on ne
+signale pas ce qui est en ordre, sinon la liste cesse d'être lisible.
+
+### Porte (GATE)
+
+| | Mesure |
+|---|---|
+| g1 banc | `u1-1-befund-drei-schichten.test.js`, 7 familles F1→F7 |
+| g2 eslint | `LINT_EXIT=0` |
+| g3 suite | **374 fichiers · 6 485 tests · 0 échec** · `VITEST_EXIT=0` lu nu |
+| I6 | 10 réparations × 5 langues |
+
+### g6 · g8 — build `Yh2gD5pk`, sur les DONNÉES RÉELLES
+
+`https://josan-cockpit.de/?cb=Yh2gD5pk` · chunk chargé : `index-Yh2gD5pk.js`.
+Hors mode démo, profil `master`.
+
+Pour une unité pure, la non-régression qui compte est celle du **graphe de
+modules** : `expiredCerts` a changé de fichier et `planungsAssistent` la
+ré-exporte. Si le cycle avait été mal résolu, l'app ne se chargerait pas.
+
+| sonde | résultat |
+|---|---|
+| l'app charge et rend le Wochenplan | oui |
+| liste de noms (données RÉELLES) | six premiers noms, **tous nus** — aucun discriminant |
+| console | aucune erreur |
+
+**Fait mesuré et utile pour la suite :** sur les données réelles, **aucun
+homonyme n'existe aujourd'hui**. La correction du n°152 est donc *armée mais
+dormante* — elle ne se déclenchera qu'au premier doublon de nom. C'est
+exactement pour ce jour-là qu'elle a été écrite, et c'est la raison pour
+laquelle il fallait la mesurer en démo : la production ne pouvait pas la
+prouver.
+
+**Verdict U1.1 : PASS-MESURE.** Unité pure ; le Befund n'a pas encore
+d'écran — le tiroir est U1.3, le bandeau U1.4. E1 devra fermer avec au moins
+un `PASS-JOUE`, et il viendra de là.
