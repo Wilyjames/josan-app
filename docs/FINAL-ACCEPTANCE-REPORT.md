@@ -3033,3 +3033,65 @@ P-TEST51-TEILBELEGT (1000 × 3/4) — la tuile compte 1000. Attendu : 800 + 500 
 750 = 2 050 €. La tuile semble ignorer l'occupation partielle, là où la ligne
 de détail la calcule. À mesurer avant de lui donner un numéro : la tuile
 mesure peut-être délibérément « capacité payée » et non « part vide ».
+
+---
+
+## TEST 52 — Fahrgemeinschaft · **PARTIEL** — six champs mesurés, une synchro non établie
+
+*Wortlaut :* « Crée une Schicht avec plusieurs Mitarbeiter. Crée une
+Fahrgemeinschaft. Teste : conducteur ; passagers ; véhicule ; places
+disponibles ; Baustelle ; horaires. Vérifie la synchronisation entre
+Einsatzplanung et Fuhrpark. »
+
+L'écran annonce lui-même le contrat : « Fahrer, Mitfahrer, Fahrzeug, Plätze,
+Abfahrt, Ziel — geführt von Einsatzplanung UND Fuhrpark, gegen Doppelfahrten
+und leere Autos. »
+
+**Les six champs, joués et mesurés :**
+
+| Wortlaut | Mesure à l'écran |
+|---|---|
+| conducteur | `👤 Fahrer: Daniel Hebinger` |
+| passagers | `🧑‍🤝‍🧑 noch niemand` → après embarquement `🧑‍🤝‍🧑 Alex Nguefack` + `↩` pour descendre |
+| véhicule | `🚙 DA-AB 1070` |
+| places disponibles | `4 PLATZ/PLÄTZE FREI` → **`3`** après embarquement |
+| Baustelle | `🚗 T10-BAU-CONFIRM` (liste fermée : 10 Baustellen du plan) |
+| horaires | `06:00` |
+
+**La synchronisation Einsatzplanung → Fahrgemeinschaft est démontrée**, et elle
+est prudente. Dès la création, l'app a signalé d'elle-même :
+
+    🚫 Schicht findet nicht statt — niemand aus dieser Fahrt ist noch für
+       diese Baustelle eingeplant. Fahrt prüfen — automatisch entfernt
+       wird nichts.
+
+Elle nomme le fait et ne supprime rien : la même doctrine que le n°145.
+
+### Ce qui n'est PAS établi — et pourquoi je ne conclus pas
+
+`Fahrten je Fahrzeug` (Fuhrpark) affiche `DA-AB 1070 · (0) — Keine Fahrten in
+diesem Zeitraum`, alors qu'un covoiturage du jour utilise ce véhicule. Mais
+cette vue **annonce sa propre source** : « Rekonstruiert aus dem Einsatzplan
+(Einsätze „mit Auto" → zugeordnetes Fahrzeug) und den genehmigten
+Kraftstoff-Anfragen ». Elle mesure donc des trajets *réalisés*, pas des
+*planifications*.
+
+Et mon terrain est dégradé : personne n'est planifié sur cette Baustelle ce
+jour-là — l'app le dit elle-même. **Je ne peux donc pas distinguer « la
+Fahrgemeinschaft ne remonte pas au Fuhrpark » de « il n'y a pas de trajet réel
+à remonter ».** Les deux expliquent la même mesure.
+
+*Action exacte pour la suite :* construire le cas propre — une Schicht à ≥ 2
+Mitarbeiter le même jour sur la même Baustelle, cochés « mit Auto » avec un
+véhicule attribué, puis une Fahrgemeinschaft sur eux. Alors seulement la
+question « le véhicule du covoiturage remonte-t-il au Fuhrpark ? » a une
+réponse mesurable.
+
+### Observation vérifiée, qui n'est pas un défaut
+
+`PLÄTZE` reste vide après le choix d'un véhicule. Vérifié avant d'accuser : le
+Fuhrpark **ne stocke aucun nombre de places** — champs du véhicule :
+`id, typ, name, notiz, status, tuevBis, verbrauch, halterName, hersteller,
+fahrzeugart, kennzeichen, mitarbeiterId, versicherungsnummer`. Aucun `sitze`,
+`plaetze` ni `kapazitaet`. Il n'y a rien à synchroniser : la donnée n'existe
+pas. Ce serait une évolution du Fuhrpark, pas la correction d'un défaut.
