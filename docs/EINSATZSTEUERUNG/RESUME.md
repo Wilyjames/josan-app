@@ -6,7 +6,10 @@
 
 ## CURSEUR
 
-**E0 ✅ · E1 ✅ · E2 ✅ (`83e6bbb`) · E3 ✅ CLOSE → ENTRER DANS E4.**
+**E0 ✅ · E1 ✅ · E2 ✅ (`83e6bbb`) · E3 ✅ CLOSE (`e91679c`) · E4 EN COURS.**
+
+**U4.1 ✅ (`9843f75`) · U4.2 ✅ (`f74906f`) → U4.3 est la prochaine**, puis
+**ETAPE_CLOSE E4**.
 
 **E4 = DISTANZMATRIX.** Le contrat : « without it, §11 §12 §17 print invented
 numbers. » Trois unités :
@@ -77,10 +80,10 @@ d'événement (producteurs dans `App.jsx` et ailleurs), puis brancher
 
 | | |
 |---|---|
-| Suite | **6581 tests / 387 fichiers, 0 échec** · `LINT_EXIT=0` |
+| Suite | **6600 tests / 389 fichiers, 0 échec** · `LINT_EXIT=0` |
 | i18n | 8/8, ni trou ni doublon |
 | Prod | build **`BYnYdtt1`**, `https://josan-cockpit.de` (version `8b28fdf0`) |
-| Commit | **E3 close** · branche `v2-socle` · arbre propre |
+| Commit | `f74906f` (U4.2) · branche `v2-socle` · arbre propre |
 | Défauts | **n155 libre** (n152, n153, n154 consommés) |
 | Profil | `master` / Administrator — **jamais changé** |
 | `P-*` | **aucun objet** créé en production |
