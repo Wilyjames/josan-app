@@ -2096,3 +2096,55 @@ le QR la remplit. La clause « Einsatztabelle » du TEST 42 est donc servie par
 Wochenplan, vérifier qu'elle affiche « QR · … » sans saisie, puis poser
 Standort `T12-B` + statut `umgebucht` et mesurer les clauses restantes
 (historique, date, heure, responsable).
+
+### TEST 42 — RECTIFICATION : l'Umbuchung existe, elle s'appelle `transferBuchen`
+
+**J'ai écrit deux fois que l'Umbuchung se jouait au Wochenplan. C'est faux.**
+Wilfrid a insisté (« regarde le umbuchung c'est très wichtig »), et il avait
+raison de le faire.
+
+La cause de mon erreur est exactement le piège **P5 — « not found » ≠
+« absent »** : j'avais cherché `grep umbuch src/modules/material/`, obtenu zéro
+résultat, et conclu qu'il n'y avait pas de fonction. **Le code dit
+« Transfer », pas « Umbuchung ».** La fonction est
+`materialRepository.transferBuchen` (`repository.js:415`), appelée depuis
+`MaterialVerfolgung.jsx:277` et `:675` — écran **Material → 📷 QR-Verfolgung**.
+
+*Sur « Bedarf aus der Historie » :* ce n'est pas l'Umbuchung non plus.
+`bedarfVorschlag` (`App.jsx:4712`) parcourt les semaines **passées de la même
+Baustelle** et propose le matériel qui y avait servi, ajusté au nombre de jours
+et à la taille de l'équipe — c'est le §6.1 « prévision du besoin », et le code
+le dit : « Proposition, jamais imposition. »
+
+### Les huit clauses du TEST 42, couvertes par une seule fonction
+
+| Clause | Mécanisme mesuré dans `transferBuchen` |
+|---|---|
+| **stock** | `if (m > draussen) throw "Auf der Quell-Baustelle liegt nicht so viel"` |
+| **emplacement** | `rueck.baustelle = vonBaustelle` · `aus.baustelle = nachBaustelle` |
+| **Baustelle** | audit : `vorher:{baustelle}` → `nachher:{baustelle}` |
+| **Einsatztabelle** | `gueltigeBaustellen` → « Ziel-Baustelle existiert nicht mehr in der Einsatzplanung » |
+| **historique** | `audit` : `aktion: "material_transfer"`, avec les deux mouvements dans `daten` |
+| **date · heure** | un seul `ts` ISO partagé par le retour et la sortie |
+| **responsable** | `wer` (qui remet) **et** `empfaenger` (qui reçoit — **Pflicht**) |
+
+**La mécanique est un retour + une sortie liés par un `transferId` commun.**
+Le stock ne peut donc pas diverger : ce qui quitte A est exactement ce qui
+arrive en B, en une seule écriture.
+
+**Quatre refus nommés**, tous obligatoires :
+
+    Beide Baustellen angeben
+    Quelle und Ziel sind identisch
+    Der Grund des Transfers ist Pflicht
+    Empfänger ist Pflicht — wer nimmt das Material auf der Ziel-Baustelle an?
+
+…et un cinquième, plus fin : si le receveur **n'est pas planifié** sur la
+Baustelle cible, `empfaengerGeplant === false` exige un `abweichungGrund` —
+« Empfänger ist nicht auf der Ziel-Baustelle eingeplant — ein Grund ist
+Pflicht ». Le commentaire du Bloc 20 le pose : « Le destinataire est
+normalement PLANIFIÉ sur la Baustelle B ; sinon le Material-Manager choisit une
+autre personne — avec Grund OBLIGATOIRE. »
+
+Reste à **jouer le transfert à l'écran** sur les 4 `P-TEST40-Kegel` de `T12-A`
+vers `T12-B`, et à mesurer l'audit produit.
