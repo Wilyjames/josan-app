@@ -1709,3 +1709,90 @@ masqué. C'est faux : le volet répond. La vraie raison est que l'outil rend
 l'image **dans la conversation, pas sur le disque**. La preuve écran de
 cette campagne est donc consignée en **extraits de texte** — vérifiables et
 greppables, ce qui vaut mieux qu'une image pour ce type d'affirmation.
+
+---
+
+# E3 — FALL + AUFGABEN
+
+## U3.1 — le Fall, et sa clé qui ne se dédouble pas
+
+### Ce que j'ai trouvé avant d'écrire
+
+Le contrat dit « the store `state:planungsfaelle` exists and is empty ».
+Le store existe bien — mais il n'est **pas** sans producteur :
+`bestaetigung/repository.js:437` y écrit déjà des cas d'absence.
+
+Leur forme : `{ id: uid(), tag, name, schichtKey, day, beschreibung,
+status, quelle, created_at }`. Donc :
+
+- **l'`id` est un UUID aléatoire** — rien de dérivé ;
+- l'anti-doublon existe, mais c'est une chaîne ad-hoc
+  `` `${tag}|${name}|${schichtKey}` `` construite **dans** une fonction et
+  filtrée sur `quelle === "abwesenheit"`.
+
+Deux conséquences, et la seconde est la vraie :
+
+1. **Toute autre source de Fall devra réinventer sa déduplication.** C'est
+   la famille « la règle recopiée » (n≈75) — celle que U0.2 a fermée en
+   posant *une* porte. Un anti-doublon par producteur, c'est quatre copies
+   qui divergeront.
+2. **La clé existante est par PERSONNE.** Le contrat la veut par
+   **Baustelle + date**, avec `betroffene[]` au pluriel. Quatre personnes
+   sans logement sur un chantier un jour donné, c'est **un** cas à remettre
+   au service Unterkunft — pas quatre cas identiques à quatre exemplaires.
+   La différence n'est pas cosmétique : elle décide de ce que le service
+   reçoit.
+
+### Le danger que le contrat ne nomme pas
+
+Une clé **dérivée d'un texte libre** peut faire l'inverse du doublon : elle
+peut **fusionner**. Deux chantiers dont les noms se normalisent pareil
+donneraient un seul cas — portant des gens de deux sites, et le service
+destinataire n'en verrait jamais qu'un.
+
+C'est le défaut **n152 vu à l'envers** : là, le discriminant n'était pas
+garanti unique et on écrivait le mauvais identifiant *avec confiance*.
+
+> **Fusionner est pire que dupliquer : un doublon se voit et s'agace,
+> une fusion se tait et perd des gens.**
+
+D'où trois décisions, prises **contre** le réflexe de normaliser fort :
+
+- normalisation **minimale et déclarée** — espaces, casse, séparateur, rien
+  d'autre. Chaque règle en plus est une occasion de fusionner ;
+- le **libellé d'origine est conservé** dans le cas ;
+- `schluesselKonflikt()` **détecte** deux libellés distincts sous une même
+  clé. On ne se contente pas d'espérer qu'il n'y en ait pas.
+
+Le `:` est **réservé** : un nom qui en contient casserait la lecture de la
+clé en segments. Il est remplacé — pas ignoré — et le remplacement fait
+partie de la normalisation déclarée, donc reproductible.
+
+### Ce qui est posé
+
+| | |
+|---|---|
+| `fallSchluessel` | `fall:<art>:<baustelle>:<datum>` — pure, dérivée, `""` si un segment manque |
+| `fallAnlegen` | le cas complet ; **`id` EST la clé**, pas un `uid()` à re-tirer |
+| `fallEinordnen` | idempotent : dix ouvertures d'écran, **un** cas |
+| `schluesselKonflikt` | rend visible la fusion silencieuse |
+| `FALL_ART` | **deux** valeurs seulement — celles qui ont un producteur (leçon U0.3 : pas de constante sans son usage) |
+| `FALL_STATUS` | `offen · uebernommen · geloest · hinfaellig` |
+| `istFallStatus` | un statut inconnu est **refusé**, pas promu « ouvert » ni « résolu » |
+
+Ce que la fusion **n'écrase pas** quand le cas existe déjà : le statut, la
+reprise, la réponse. Sinon rouvrir un écran effacerait le travail d'un
+service. Ce qu'elle **fusionne** : les `betroffene` — une personne de plus
+concernée par le même problème enrichit le cas.
+
+`betroffene` porte des **identifiants**, jamais des noms : la leçon n152
+vaut ici aussi, un cas qui désigne « Müller » désigne peut-être deux
+personnes.
+
+**Banc `u3-1` : 12 cas, verts.** F2 est la propriété que le contrat demande
+mot pour mot — dix `fallEinordnen` successifs, un seul cas.
+
+**PASS-MESURE** — logique pure, sans surface d'écran. Rien n'appelle encore
+`fallEinordnen` : le raccordement au producteur existant (`bestaetigung`)
+est une décision de U3.2/U3.4, et le faire ici mélangerait la pose de la
+clé avec la reprise d'un flux vivant qui touche de vraies personnes (I4).

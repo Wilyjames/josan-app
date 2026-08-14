@@ -1141,3 +1141,151 @@ export function bascheVergleich(kandidaten, { alteNoten = {} } = {}) {
 // retrouver six littéraux.
 export const leereZelle = () => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "", maId: "", abMaId: "" });
 export const leereZeile = () => ({ perDay: Array(7).fill(null).map(() => leereZelle()) });
+
+// ============================================================
+//  E3 · U3.1 — LE FALL, ET SA CLÉ QUI NE SE DÉDOUBLE PAS.
+//
+//  Contrat : « DERIVED STABLE KEY (fall:<art>:<baustelle>:<datum>) —
+//  reopening a screen never creates a second one. »
+//
+//  CE QUI EXISTE DÉJÀ, ET POURQUOI ÇA NE SUFFIT PAS.
+//  `bestaetigung/repository.js` crée des Fälle depuis 2026 :
+//      { id: uid(), tag, name, schichtKey, … }
+//  L'`id` est un UUID ALÉATOIRE. L'anti-doublon existe, mais c'est une
+//  chaîne ad-hoc `tag|name|schichtKey` construite DANS une fonction et
+//  filtrée sur `quelle === "abwesenheit"`. Deux conséquences :
+//
+//   ① toute autre source de Fall devra réinventer sa déduplication —
+//      c'est la famille « la règle recopiée » (n≈75), celle que U0.2 a
+//      fermée en posant UNE porte ;
+//   ② la clé est par PERSONNE. Le contrat la veut par BAUSTELLE + DATE,
+//      avec `betroffene[]` au pluriel. Quatre personnes sans logement sur
+//      un chantier un jour donné, c'est UN cas à remettre au service
+//      Unterkunft — pas quatre cas identiques à quatre exemplaires.
+//
+//  LE DANGER QUE LE CONTRAT NE NOMME PAS, ET QUE E1 M'A APPRIS.
+//  Une clé dérivée d'un TEXTE LIBRE peut faire l'inverse du doublon : elle
+//  peut FUSIONNER. Deux chantiers différents dont les noms se normalisent
+//  pareil produiraient un seul cas — portant des gens de deux sites, remis
+//  à un service qui ne verrait jamais le second. C'est exactement le défaut
+//  n152 vu à l'envers : là le discriminant n'était pas garanti unique et on
+//  écrivait le mauvais identifiant AVEC CONFIANCE.
+//
+//  Fusionner est PIRE que dupliquer : un doublon se voit et s'agace, une
+//  fusion se tait et perd des gens. Donc :
+//   · la normalisation est minimale et déclarée (espaces, casse, séparateur) ;
+//   · le libellé D'ORIGINE est conservé dans le cas ;
+//   · `schluesselKonflikt` DÉTECTE deux libellés distincts sous une même
+//     clé. On ne se contente pas d'espérer qu'il n'y en ait pas.
+//
+//  Le séparateur `:` est réservé : un nom qui en contient casserait la
+//  lecture de la clé. Il est remplacé, pas ignoré — et le remplacement fait
+//  partie de la normalisation déclarée, donc reproductible.
+// ------------------------------------------------------------
+
+/** Les `art` qui ont un PRODUCTEUR aujourd'hui. On n'en pose pas d'autres :
+ *  « poser une constante sans son usage, c'est poser une décision que
+ *  personne ne relira au moment où elle comptera » (leçon U0.3). */
+export const FALL_ART = {
+  ABWESENHEIT: "abwesenheit", // producteur : bestaetigung/abwesenheitAbgleichen
+  UNTERKUNFT: "unterkunft",   // producteur : U3.2 (cas nommé par le contrat)
+};
+
+export const FALL_STATUS = {
+  OFFEN: "offen",
+  UEBERNOMMEN: "uebernommen",
+  GELOEST: "geloest",
+  HINFAELLIG: "hinfaellig",
+};
+
+const FALL_STATUS_WERTE = Object.values(FALL_STATUS);
+
+/** Normalisation DÉCLARÉE d'un segment de clé. Minimale par choix : chaque
+ *  règle en plus est une occasion de fusionner deux choses distinctes. */
+export function schluesselTeil(v) {
+  return String(v == null ? "" : v)
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, " ")   // « T4  BAU » et « T4 BAU » sont le meme chantier
+    .replace(/:/g, "-");    // le separateur est RESERVE, jamais ignore
+}
+
+/** `fall:<art>:<baustelle>:<datum>` — pure, dérivée, stable.
+ *  Rend "" si un segment manque : une clé à trou n'est pas une clé, et un
+ *  cas sans clé ne doit pas se ranger à côté des autres comme s'il en
+ *  avait une. */
+export function fallSchluessel({ art, baustelle, datum } = {}) {
+  const a = schluesselTeil(art);
+  const b = schluesselTeil(baustelle);
+  const d = isoVon(datum);
+  if (!a || !b || !d) return "";
+  return `fall:${a}:${b}:${d}`;
+}
+
+/** Deux libellés d'origine DIFFÉRENTS sous une même clé : la normalisation
+ *  a fusionné deux chantiers. On le rend visible plutôt que de l'espérer
+ *  absent. */
+export function schluesselKonflikt(faelle = []) {
+  const gesehen = new Map();
+  const konflikte = [];
+  for (const f of faelle || []) {
+    if (!f || !f.schluessel) continue;
+    const alt = gesehen.get(f.schluessel);
+    if (alt == null) { gesehen.set(f.schluessel, f.baustelle); continue; }
+    if (alt !== f.baustelle && !konflikte.some((k) => k.schluessel === f.schluessel))
+      konflikte.push({ schluessel: f.schluessel, labels: [alt, f.baustelle] });
+  }
+  return konflikte;
+}
+
+/** Le cas, dans la forme que le contrat impose. `betroffene` est un TABLEAU
+ *  d'identifiants — jamais de noms : la leçon n152 vaut ici aussi, un cas
+ *  qui désigne « Müller » désigne peut-être deux personnes. */
+export function fallAnlegen(entwurf = {}) {
+  const { art, baustelle, datum, ref = null, betroffene = [],
+    zielBereich = "", frist = "", antwort = "", beschreibung = "" } = entwurf;
+  const schluessel = fallSchluessel({ art, baustelle, datum });
+  return {
+    id: schluessel,            // l'id EST la cle : pas d'UUID a re-tirer
+    schluessel,
+    art: schluesselTeil(art),
+    baustelle: baustelle == null ? "" : String(baustelle), // libelle D'ORIGINE
+    datum: isoVon(datum),
+    ref,
+    betroffene: [...new Set((betroffene || []).filter(Boolean).map(String))],
+    zielBereich,
+    status: FALL_STATUS.OFFEN,
+    frist,
+    antwort,
+    beschreibung,
+  };
+}
+
+/** Poser un cas dans le stock SANS jamais en créer un second pour le même
+ *  fait. Rouvrir un écran dix fois donne dix appels et un seul cas.
+ *
+ *  Ce qui est FUSIONNÉ quand le cas existe déjà : les `betroffene` (une
+ *  personne de plus concernée par le même problème enrichit le cas, elle
+ *  n'en ouvre pas un autre). Ce qui n'est PAS écrasé : le statut, la reprise,
+ *  la réponse — sinon rouvrir un écran effacerait le travail d'un service. */
+export function fallEinordnen(bestand = [], entwurf = {}) {
+  const neu = fallAnlegen(entwurf);
+  if (!neu.schluessel) return { faelle: [...(bestand || [])], fall: null, neu: false };
+  const i = (bestand || []).findIndex((f) => f && f.schluessel === neu.schluessel);
+  if (i < 0) return { faelle: [...(bestand || []), neu], fall: neu, neu: true };
+  const alt = bestand[i];
+  const zusammen = {
+    ...alt,
+    betroffene: [...new Set([...(alt.betroffene || []), ...neu.betroffene])],
+    // le libelle d'origine du PREMIER est garde : `schluesselKonflikt` doit
+    // pouvoir voir la divergence, pas la lisser.
+  };
+  const faelle = [...bestand];
+  faelle[i] = zusammen;
+  return { faelle, fall: zusammen, neu: false };
+}
+
+/** Un statut inconnu n'est pas « ouvert par défaut » : il est REFUSÉ, avec
+ *  son motif. Un cas dont le statut ne se lit pas ne doit pas se déguiser en
+ *  cas résolu — ni en cas ouvert de plus. */
+export const istFallStatus = (s) => FALL_STATUS_WERTE.includes(s);

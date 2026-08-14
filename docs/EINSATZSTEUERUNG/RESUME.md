@@ -1,87 +1,128 @@
-# CAPSULE — Einsatzsteuerung 360°
+# CAPSULE — Dynamische Einsatzsteuerung 360°
 
-**E0 CLOSE · E1 CLOSE · E2 : U2.1 → U2.3 closes** · **Curseur → U2.4**
-Prochain défaut libre : **n154** · Build prod : `JnbjELS-`
-Suite : **6529 tests / 0 échec**
+> Réécrite à chaque tick. Une fenêtre neuve doit pouvoir reprendre **avec ce
+> seul fichier** + `docs/PROMPT-EINSATZSTEUERUNG-360.md` (le contrat) +
+> `docs/KONZEPT-EINSATZSTEUERUNG-360-2026-08-14.md` (le fond).
 
-## Acquis
-**E0** — U0.1 (**n152**) · U0.2 (**G1**) · U0.3 · revue 6 trouvailles.
-**E1** — U1.1 · U1.2 · U1.3 (**n153**) · U1.4 · U1.5 · revue 4 trouvailles.
-**G11 VERTE** par la branche de repli du concept (bandeau gelé pendant
-l'édition + mention « Aktualisiert beim Schließen »). Médiane 24,4 ms.
-**E2 · U2.1** — `scoreBeitraege` : 9 contributions nommées, somme == scalaire
-au centième (F1). **Aucun poids modifié**, F4 les fige.
-**E2 · U2.2** — D1 posée : `NOTE_GEWICHT_PRO_PUNKT = 0.4` (amplitude 40 pts
-conservée au point près), `ALT_BEWERTUNG_STICHTAG = "2026-08-14"`.
-**AUCUNE conversion des ★ n'existe — absence délibérée.**
-Build IDENTIQUE à U2.1 (`CYdPAZTG`) : rien n'importe encore ces constantes,
-le tree-shaking les élimine. **U2.2 ne débranche rien.**
-**F5 CONSTATE le danger ③** (sur la note brute) : inconnu 40 pts vs
-documenté 38 pts.
-**E2 · U2.3 — GARDE G2 ARMÉE.** `zuverlaessigkeitsDimension` :
-seuil 50 %, dimension éteinte en dessous, et un inconnu prend la **MÉDIANE**
-du groupe (jamais 100, jamais 0). Mesuré : inconnu 85 → 34 pts, documenté
-(−5) 95 → 38, chargé (−25) 75 → 30. **Le danger est refermé.**
-U2.2/F5 et U2.3/F4 se contredisent DÉLIBÉRÉMENT : F5 mesure la note brute,
-F4 la valeur après couverture. Ils encadrent la bascule.
+## CURSEUR
 
-## U2.4 — DERNIÈRE UNITÉ DE E2, puis CLÔTURE E2
-**Bascule MESURÉE avant d'être faite.** Sur UNE semaine réelle déjà planifiée :
-afficher les DEUX classements côte à côte — ancien (★ × 8) et nouveau
-(note 0-100 × 0,4 + règle de couverture) — **consigner les divergences dans
-le journal, PUIS basculer**.
-Wortlaut : « S'ils divergent partout, ce n'est pas le nouveau qui est faux :
-c'est que l'ancien pilotait la maison depuis des mois. Il faut le savoir
-AVANT de basculer, pas le découvrir dans le premier planning raté. »
-Donc : si divergence massive → **c'est un constat sur le passé, à écrire, pas
-à cacher**. Le FINAL exige ce chiffre.
-Outils prêts : `scoreBeitraege` (U2.1) · `notenBeitrag` (U2.2) ·
-`zuverlaessigkeitsDimension` (U2.3). Il reste à comparer et à consigner.
-**F4 de u2-1 fige `GEWICHT.note = 8`** : s'il tombe, c'est que la bascule a
-eu lieu — le mettre à jour EN NOMMANT le changement, jamais en le supprimant.
+**E0 ✅ · E1 ✅ · E2 ✅ (close, commit `83e6bbb`) → ENTRER DANS E3.**
 
-## Après U2.4 → CLÔTURE E2 (même réveil)
-`Skill{code-review}` sur `633d57a..HEAD` · `Skill{security-review}` ·
-rejeu des gardes **G1, G2, G8, G11** · table d'étape · commit · **entrer en E3**.
+E3 = **FALL + AUFGABEN**. `state:planungsfaelle` existe et est **vide** ; il
+faut le remplir. Quatre unités, dans l'ordre :
 
-## DETTES INSCRITES (ne pas maquiller)
-· ~~Console non concluante~~ — **DETTE LEVÉE** le 14.08 : onglet neuf sur la
-  production, **zéro erreur**. C'était bien un résidu de l'épisode service
-  worker, pas un défaut de déploiement. Vérifié, pas supposé.
-· **G11 sous surveillance** : pic 51,1 ms sur une frappe (médiane 24,4).
-  Plus une violation du budget, mais grandira avec la taille des équipes.
-· **U1.5 non joué** : vue Mitarbeiter inatteignable (clics sans effet).
-  Reprendre en ouvrant la barre latérale d'abord.
-· **U1.5 partiel** : Scheine/absences non affichés — `qualis`/`antraege` pas
-  chargés dans l'app Mitarbeiter (changement d'ACCÈS, hors I1).
-· **Chantier nommé** : re-cléer `qualis` et `arbzg` par identifiant (touche
-  `planungsAssistent`, `App.jsx`, 4 bancs). En attendant : on ne prête rien.
-· `shots/` **vide** — volet navigateur masqué, captures impossibles.
+- **U3.1** — objet Fall `{id, art, ref(schicht), betroffene[], zielBereich,
+  status offen|uebernommen|geloest|hinfaellig, frist, antwort}`.
+  **Clé stable DÉRIVÉE** : `fall:<art>:<baustelle>:<datum>`. Rouvrir un écran
+  ne doit **jamais** créer un second cas.
+- **U3.2** — un Fall se ferme quand **le FAIT change**, jamais sur un clic.
+  Le cas Unterkunft se ferme quand une Belegung couvre ces gens à ces dates.
+  Même doctrine que la cloche : « disparaît quand le problème est RÉSOLU —
+  pas quand elle a été lue ».
+- **U3.3** — les Aufgaben sont **proposées** (motif `autoTodos`), reprises par
+  un propriétaire nommé. Échéance calculée depuis la **date de la Schicht**,
+  jamais depuis aujourd'hui. La proposition meurt quand sa cause meurt. Une
+  proposition non reprise **escalade** après N jours — elle ne meurt jamais
+  en silence.
+- **U3.4** — l'Abteilung répond **dans** le cas. La réponse ne le ferme pas
+  (c'est U3.2 qui ferme).
 
-## Pièges déjà payés (14.08)
-· Banc qui **s'excuse en commentaire** de ne pas déclencher la règle.
-· Dépendance injectée « par le contexte » = oubliable en silence.
-· Vérifier la famille sur le cas FACILE et conclure sur tous.
-· eslint « import inutilisé » peut cacher une **collision de nom**.
-· Texte JSX brut casse `i18n.coverage` — même un `×`.
-· **i18n : vérifier qu'une clé n'existe pas AVANT de l'insérer.**
-· **g6 : le SW sert l'ANCIEN chunk** — naviguer avec un paramètre NEUF
-  (`?cb=X&v=N`), jamais `location.reload()`.
-· Cycle d'import : le banc ne prouve rien, **lancer `npx vite build`**.
-· Volet masqué : `requestAnimationFrame` et captures gelés.
-· `planung.test.js` fragile sous charge — relancer seul.
+## ÉTAT VÉRIFIÉ (pas supposé)
 
-## Navigateur
-Onglet `seed`, `https://josan-cockpit.de`, connecté (`wilfried_r@yahoo.fr`).
-Profil `master` — JAMAIS changé. Mode démo : **ACTIF, à éteindre** →
-`sessionStorage.removeItem("josan_demo")` + reload.
-Kasten = cliquer le texte du titre · congé Teddy Noumsi **2026-08-20** (démo).
-Aucun objet `P-*` en production.
+| | |
+|---|---|
+| Suite | **6535 tests / 382 fichiers, 0 échec** · `LINT_EXIT=0` |
+| i18n | 8/8, ni trou ni doublon |
+| Prod | build **`JnbjELS-`**, `https://josan-cockpit.de` |
+| Commit | `83e6bbb` · branche `v2-socle` · arbre propre |
+| Défauts | **n154 libre** (n152, n153 consommés) |
+| Profil | `master` / Administrator — **jamais changé** |
+| `P-*` | **aucun objet** créé en production |
 
-## Tâches de fond
-Aucune. Arbre propre au commit `6febc45`.
+## LES INVARIANTS QUI ONT DÉJÀ COÛTÉ CHER
 
-## Trois derniers commits
-6febc45 E2 U2.1 : le score rend ses contributions, pas seulement son total
-31456b8 G11 verte par la branche de repli — correction de mon propre verdict
-633d57a etape E1 close — le Befund, et une garde que j avais cassee moi-meme
+- **I9 · fil unique.** Pas d'Agent, pas de Workflow, pas de sous-agent.
+  La revue de sécurité se fait à la main, dans le fil.
+- **I3 · jamais taper un identifiant de connexion.** Pas une fois.
+- **I1 · `src/legacy/App.jsx`** n'est touché que par la surface
+  *appel + rendu* jusqu'à E6.
+- **I2 · tout code neuf dans `mod/`**, jamais dans `src/lib/`.
+- **I6 · une chaîne allemande neuve part avec ses 5 traductions**
+  (fr/en/tr/pl/ro) — et on **vérifie qu'elle n'existe pas déjà** avant
+  d'insérer : un doublon a déjà été créé en préfixant à l'aveugle.
+- **I8 · balayage de famille** sur chaque défaut : on grep le **motif**,
+  pas le fichier.
+- **g4 · lire le code de sortie À NU**, jamais à travers un tube.
+  `; echo EXIT=$?` a déjà masqué une suite à 6 échecs **et** un déploiement
+  en échec réseau. Rediriger vers un fichier, lire `EXIT=` dedans.
+
+## DETTES OUVERTES — à ne jamais habiller en « fait »
+
+1. **G11 non rejouée à la clôture E2.** Le champ de saisie du Kasten n'a pas
+   été atteint. Ce qui est vrai : E2 ne touche aucun chemin de rendu et le
+   build est identique à celui mesuré (médiane 24,4 ms, delta réseau 0).
+   **Ce n'est pas un PASS.**
+2. **G11 · point de veille** : un pic à 51,1 ms sur une frappe (médiane 24,4).
+3. **U1.5 partielle** : `qualis` et `antraege` ne sont pas chargés dans l'app
+   Mitarbeiter (écran : « Noch keine Nachweise hinterlegt »). `meineAngaben`
+   n'y signale donc que l'adresse manquante. Changement d'accès aux données,
+   hors I1.
+4. **Chantier nommé** : re-clé de `qualis` et `arbzg` par identifiant au lieu
+   du nom (touche `planungsAssistent`, `App.jsx`, 4 bancs).
+5. **`kandidatScore` lit toujours l'★ inerte** — c'est le chemin que
+   l'application utilise réellement.
+6. **Deux implémentations du score coexistent** (`scoreBeitraege` neuve et
+   inerte, `kandidatScore` vivante). Le banc `u2-1 F7` garde leur égalité sur
+   7 formes d'options ; **si elles doivent diverger un jour, ce sera une
+   décision, pas un accident.**
+7. **Droit de lecture** : le jour où `scoreBeitraege`/`notenBeitrag` seront
+   branchées à un écran, elles exposeront la note d'une personne poste par
+   poste. Le droit d'accès se pose **en même temps** que l'affichage, pas
+   après. Condition d'entrée de l'unité qui les branchera.
+
+## CE QUE E2 A LAISSÉ, ET CE QUE ÇA VEUT DIRE
+
+Les quatre fonctions de E2 (`scoreBeitraege`, `notenBeitrag`,
+`zuverlaessigkeitsDimension`, `bascheVergleich`) ne sont **appelées par
+personne** hors module et bancs — mesuré, pas supposé. D'où le hash de build
+inchangé quatre fois de suite. E2 est **posée et mesurée, pas appliquée**.
+
+La mesure décisive de U2.4, sur les données réelles : **69 Mitarbeiter,
+0 ★ ancienne renseignée (0 %), 3 événements de notation (4,3 %)**.
+`GEWICHT.note = 8` multiplie zéro pour tout le monde. La divergence D1 vaut
+donc **0** — et la raison n'est pas la concordance : **aucune des deux notes
+ne pilote quoi que ce soit**. La bascule est sans risque aujourd'hui ; le
+blocage est une question de **données, pas de code**.
+
+## MÉTHODE — ce que le navigateur a appris
+
+- **Un banc n'est pas un navigateur.** `PASS-JOUE` seulement si c'est prouvé
+  à l'écran ; `PASS-MESURE` sinon, et écrit comme tel.
+- **Après déploiement, naviguer avec un paramètre NEUF** (`?cb=X&v=N`).
+  `location.reload()` sert l'ancien chunk depuis le service worker.
+- **Ne pas faire `import('/src/...')` dans la page** : ça crée une 2ᵉ
+  instance. Sonder avant d'écrire, sinon le vrai KV encaisse.
+- **`shots/` reste vide** — non pas parce que le volet est masqué (il
+  répond), mais parce que l'outil rend l'image *dans la conversation, pas sur
+  le disque*. La preuve écran est consignée en **extraits de texte**.
+- **Route vers l'Einsatzplanung** : `Profil wählen` → 👑Administrator →
+  ☰ → `Wochenplan` → `✎ Bearbeiten`. La vue Mitarbeiter s'ouvre en cliquant
+  le **nom d'une personne** sur une carte. Attention : le `×` des cartes
+  **supprime** — ne jamais cliquer à l'aveugle dans la grille.
+
+## LES TROIS FAMILLES DE DÉFAUTS DÉJÀ RENCONTRÉES
+
+1. **La règle recopiée** (n≈75, U0.2) — quatre copies divergentes d'une même
+   règle. Fermée par **une seule porte**, `darfEingeplantWerden`.
+2. **L'identifiant écrit à contretemps** (n152) — il était écrit quand il ne
+   servait à rien et jamais quand il fallait. Fermé par une liste qui
+   distingue les homonymes **et seulement eux**.
+3. **Le déclencheur manquant** (n153) — la règle est juste, calculée, lue…
+   et rien ne l'appelle quand le fait arrive. Le tiroir vivait dans un
+   panneau replié.
+
+À quoi s'ajoute, découverte à la clôture E2 :
+
+4. **Le commentaire qui ment.** Un commentaire au présent décrivant du code
+   supprimé (`planbarGrund`/`absenzGrund`, morts depuis U0.2). Se grep comme
+   du code, se croit comme du code.
