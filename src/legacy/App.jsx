@@ -34,7 +34,7 @@ import MaSearch from "../components/MaSearch.jsx";
 import { faul } from "../components/FaulerBildschirm.jsx";
 import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataUrl } from "../lib/files.js";
 import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, DISPO_ALLOW, darfSchreiben, DARF_RECHTE_AENDERN, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe } from "../lib/roles.js";
-import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, normSd, isSakraFn, netMinutes, maByName, rateFor } from "../lib/lohn.js";
+import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, normSd, isSakraFn, netMinutes, maByName, rateFor, zusatzFuer } from "../lib/lohn.js";
 import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFor, safeFor } from "../lib/psa.js";
 import { FUNKTIONEN, STATUS, statusLabel, einsaetzeImZeitraum, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, problemSchichten, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, teamHatSakra, nextShifts, buildICS, weekAuslastung, auslastungStufe, ruheVerstoesse, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, setDurchfuehrung, setBestaetigungsTor } from "../lib/woche.js";
 // n°64 : le Treffpunkt est un champ libre — parfois une adresse, parfois un
@@ -3950,6 +3950,10 @@ function LohnView({data,lohn,setLohn,toast}){
 }
 
 // ---------- STUNDENLÖHNE (Stammdaten & eigene Ansicht für Rolle Lohnbüro) ----------
+/** Un montant à l'allemande, sans zéros inutiles : 15 → « 15 », 16.5 → « 16,5 ».
+ *  Sert aux placeholders du n°133, où la place tient dans une cellule. */
+const eurKurz=(n)=>{const v=Math.round((Number(n)||0)*100)/100;
+  return (v%1===0?String(v):v.toFixed(2).replace(/0$/,"")).replace(".",",");};
 function LohnSaetze({data,setStammdaten}){
   const sd=data.stammdaten;
   // Bloc 11 (mission 48) : recherche globale par Mitarbeiter + barème
@@ -4051,8 +4055,20 @@ function LohnSaetze({data,setStammdaten}){
               {UEBERZEIT_REGELN.map(r=><option key={r} value={r}>{tt(ueberzeitRegelLabel(r))}</option>)}</select></td>
             <td className="r"><input className="inp cell lohn" type="number" step="0.5" value={L.std??""}
               placeholder="—" onChange={e=>setLohnSatz(m.id,"std",e.target.value)}/></td>
-            {FUNKTIONEN.map(f=><td key={f} className="r"><input className="inp cell lohn" type="number" step="0.5"
-              value={L[f]??""} placeholder="·" onChange={e=>setLohnSatz(m.id,f,e.target.value)}/></td>)}
+            {/* n°133 : un champ vide HÉRITE (Grundlohn + Funktions-Zusatz) — et
+                jusqu'ici il ne disait pas de quoi. `rateFor` calcule déjà, pour
+                ce Mitarbeiter et cette fonction, le taux que la paie versera :
+                on l'affiche là où il se règle, au lieu d'un point muet. Le
+                title porte l'addition, en chiffres — donc sans phrase à
+                traduire. Sans Grundlohn il n'y a rien à hériter : le point
+                reste, car afficher « 0 » ferait croire à un taux de zéro. */}
+            {FUNKTIONEN.map(f=>{const gesetzt=L[f]!=null&&L[f]!=="";
+              const erbt=(!gesetzt&&Number(L.std||0))?rateFor(sd,m.id,f):null;
+              const zu=erbt!=null?zusatzFuer(f,L,sd):0;
+              return(<td key={f} className="r"><input className="inp cell lohn" type="number" step="0.5"
+                value={L[f]??""} placeholder={erbt!=null?eurKurz(erbt):"·"}
+                title={erbt!=null?`${eurKurz(Number(L.std))} € ${zu<0?"−":"+"} ${eurKurz(Math.abs(zu))} € = ${eurKurz(erbt)} €/h`:f}
+                onChange={e=>setLohnSatz(m.id,f,e.target.value)}/></td>);})}
           </tr>
           {(alleZ||zOffen===m.id)&&<tr className="lm-det"><td colSpan={5} className="fns" style={{textAlign:"right"}}>
               ± {tt("Zusätze dieses Mitarbeiters (€/h) — leer = Ausgangswert oben")}:</td>
