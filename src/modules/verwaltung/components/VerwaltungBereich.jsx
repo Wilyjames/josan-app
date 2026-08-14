@@ -563,7 +563,8 @@ function SchulungenTab({ vw, mitarbeiter, toast }) {
 }
 
 // ============================================================
-//  3) URLAUB-VERWALTUNG — Übertrag verfällt 31.03
+//  3) URLAUB-VERWALTUNG — Übertrag verfällt 30.03 (n°132 : ce commentaire
+//     disait 31.03 ; `uebertragGueltig` a toujours tranché au 30.03)
 // ============================================================
 function UrlaubTab({ vw, mitarbeiter, toast }) {
   const now = new Date();

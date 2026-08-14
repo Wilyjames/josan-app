@@ -171,7 +171,7 @@ export const DISPO_ALLOW={
  // + Wochenplan (Lesen, colonne fahrzeug) & pack stats de base (§3.4).
  fuhrpark:["fahrgemeinschaft",...STATS_BASE,"fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","msgs","todos","konto","showroom"],
  // Verwaltung (P5) : cinq menus DÉTAILLÉS — Dokumente/Scheine (pilote le blocage
- // planbar J-30/J-7), Ausbildung/Schulungen, Urlaub-Verwaltung (Übertrag 31.03),
+ // planbar J-30/J-7), Ausbildung/Schulungen, Urlaub-Verwaltung (Übertrag verfällt 30.03),
  // Kosten (remontent au Statistiker P7), medizinische Unterlagen (accès loggé
  // DSGVO). + Stammdaten, Anträge (Urlaub/Krank), stats de base & Wochenplan.
  // DÉCISION 08.08 (Wilfrid) : « le module kfz versicherung et kfz kosten doit

@@ -7182,7 +7182,23 @@ function MaStunden({data,name}){
         return(<>
           <div className="drow"><span className="grow b">{tt("Urlaubsanspruch")} {yr}</span><span className="mono">{total} {tt("Tage")}</span></div>
           <div className="drow"><span className="grow b">{tt("Genommen")} {yr}</span><span className="mono">{usedThis} {tt("Tage")}</span></div>
-          {uebertrag>0&&<div className="drow"><span className="grow b">{tt("Übertrag aus")} {yr-1} <span className="fns">({tt("verfällt")} 31.03.{yr})</span></span><span className="mono" style={{color:C.amber}}>+{uebertrag} {tt("Tage")}</span></div>}
+          {/* ============================================================
+              14.08 · DÉFAUT n°132 — DEUX DATES POUR LE MÊME DROIT, SUR LE
+              MÊME ÉCRAN.
+              Cette ligne annonçait « verfällt 31.03 » ; la note quatre lignes
+              plus bas dit « verfällt am 30.03 ». La logique, elle, ne connaît
+              qu'une date :
+                  uebertragGueltig → now < `${jahr}-03-30T00:00:00`
+              Le report expire donc le 30 mars AU MATIN. Un Mitarbeiter qui lit
+              « 31.03 » sur SON écran peut poser un jour le 30 en croyant son
+              report encore valable, et découvrir qu'il a été décompté de son
+              droit courant. Sur un solde de congés, un jour d'écart est un
+              litige, pas une coquille.
+              Le code le savait — le commentaire du §7165 note déjà : « le
+              Verfall tombait au 31.03, le Cahier dit le 30.03 ». La logique a
+              été corrigée, l'affichage du Mitarbeiter ne l'a pas suivi.
+              ============================================================ */}
+          {uebertrag>0&&<div className="drow"><span className="grow b">{tt("Übertrag aus")} {yr-1} <span className="fns">({tt("verfällt")} 30.03.{yr})</span></span><span className="mono" style={{color:C.amber}}>+{uebertrag} {tt("Tage")}</span></div>}
           <div className="drow"><span className="grow b">{tt("Resturlaub verfügbar")}</span><span className="b" style={{color:rest<5?C.amber:C.green}}>{rest} {tt("Tage")}</span></div>
           <div className="drow" style={{marginTop:6,borderTop:"1px solid "+C.lineSoft,paddingTop:8}}>
             <span className="grow b">{tt("Stundenkonto —")} {data.weeks.length} {tt("Wochen ×")} {ziel} {tt("h Ziel")}</span>

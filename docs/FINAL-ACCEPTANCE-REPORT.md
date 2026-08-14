@@ -32,6 +32,7 @@ Ce rapport se remplit **au fur et à mesure**. Il n'est complet qu'au TEST 60.
 | 17 | Documents Verwaltung | **PASS** | Cycle complet mesuré : expiré → `GESPERRT (abgelaufen)` · renouvelé → `GESPERRT (noch nicht kontrolliert)` · `✓ geprüft` → **libre** · planification refusée : `⛔ T14-MA-B kann nicht eingeplant werden — Bahnarzt-Untersuchung (abgelaufen)`, champ vidé · l'ancien exemplaire périmé **reste au dossier sans bloquer** · *non mesuré : blocage de la Freigabe du Lohn* | Aucune |
 | 18 | Krank | **PASS** | Arrêt saisi (`2026-08-17 → 21`, `GENEHMIGT`, « gilt sofort ») · **dans** la période : `⛔ T14-MA-C kann nicht eingeplant werden — Krank · 17.08.26 – 21.08.26`, champ vidé · **hors** période (dimanche 23) : nom accepté et conservé · *non joué : la tentative par API directe* | Aucune |
 | 19 | Urlaub | **PASS** sur le blocage · circuit Vorlage vérifié au code | `🏖 T14-MA-B · Urlaub · 2026-08-24 → 28 · GENEHMIGT` puis planification refusée : `⛔ … Urlaub genehmigt · 24.08.26 – 28.08.26`, champ vidé, jour actif unique · Vorlage : téléchargement (1) → remplissage (2) → re-téléversement (3) → envoi (4) → suivi (5) présents en code | Aucune |
+| 20 | Reset des Urlaubstage | **PASS** après correction | Bascule au **30.03 au matin** : le 29 le report compte (`29 Tage`), le 30 il est échu (`24 Tage`) · **double exécution impossible par construction** — le verfall est *dérivé à la lecture*, pas exécuté · documenté au Verlauf une fois l'an, marque anti-double | **n°132** : l'écran du Mitarbeiter annonçait `verfällt 31.03` — un jour de plus que la règle |
 
 ---
 
@@ -1098,3 +1099,59 @@ Le commentaire du module garde une leçon qui dépasse ce test :
 
 C'est le bon sens du défaut : une liste de « ce qu'il reste à faire » doit
 pécher par excès, jamais par défaut.
+
+
+## TEST 20 — Reset des Urlaubstage · **PASS** après correction
+
+### La non-double-exécution, résolue par construction
+
+Le scénario demande : *« exécution automatique · absence de double exécution ·
+comportement si le job est lancé deux fois »*. La réponse de l'app est plus
+solide qu'un verrou :
+
+> « le verfall lui-même est **DÉRIVÉ à la lecture** (`urlaubRest` : idempotent
+> par construction, rien ne s'exécute deux fois) ; ICI on le **DOCUMENTE** au
+> Verlauf, UNE seule fois par année (marque anti-double dans le magasin). »
+
+**Il n'y a rien à exécuter.** Le solde n'est pas un champ qu'un job remet à
+zéro — c'est un calcul. Un job qui tournerait mille fois ne pourrait pas
+décompter deux fois un report qui n'est jamais écrit. Seule la *trace* au
+Verlauf est écrite une fois, avec sa marque.
+
+Mesuré : `urlaubRest` appelé trois fois de suite rend `24 · 24 · 24`, et le
+`konto` n'est **jamais muté par la lecture**.
+
+### DÉFAUT n°132 — deux dates pour le même droit, sur le même écran
+
+L'écran du Mitarbeiter portait, **à quatre lignes d'écart** :
+
+```
+Übertrag aus 2025 (verfällt 31.03.2026)          ← la ligne du report
+Resturlaub aus dem Vorjahr verfällt am 30.03.    ← la note en dessous
+```
+
+La logique ne connaît qu'une date :
+
+```js
+uebertragGueltig → now < `${jahr}-03-30T00:00:00`
+```
+
+Le report expire **le 30 mars au matin** — le 29 est le dernier jour où il
+compte. Mesuré au banc : `29.03 → 29 Tage`, `30.03 09:00 → 24 Tage`.
+
+**Pourquoi ce jour compte.** Un Mitarbeiter qui lit « 31.03 » sur *son* écran
+peut poser un congé le 30 en croyant son report encore valable, et le voir
+décompté de son droit courant. Sur un solde de congés, un jour d'écart est un
+**litige**, pas une coquille.
+
+Le projet le savait : `logic.js` porte « CORRECTION 04.08 : le code disait
+31.03 — le Wortlaut fait foi (30.03) ». **La logique a été corrigée ce
+jour-là ; l'affichage du Mitarbeiter ne l'a pas suivi**, et deux commentaires
+ont continué de propager l'ancienne date (`roles.js`, `VerwaltungBereich.jsx`)
+— d'où le risque qu'un futur écran la reprenne de bonne foi.
+
+Même famille que le n°107 et le S-087 : le libellé et la règle divergent. Ici
+c'est le libellé qui **promet un jour de plus que la règle n'accorde**.
+
+9 mesures neuves (`n132-verfall-eine-einzige-datum.test.js`), dont une qui
+refuse toute date `31.03` servie comme règle ailleurs dans l'écran.
