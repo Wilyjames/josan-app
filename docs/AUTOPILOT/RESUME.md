@@ -1,123 +1,99 @@
 # RESUME — capsule autopilot · réécrite à chaque tick
 
     phase    P1 (acceptation 60 tests)
-    cursorA  42          # 1..35, 37..41 clos · TEST 36 NON CONCLU
-    nextN    141         # n133..n140 pris
-    tick     TEST 42 EN COURS — moitié jouée, à finir en premier
+    cursorA  44          # 1..35, 37..43 clos · TEST 36 NON CONCLU
+    nextN    144         # n133..n143 pris
+    tick     TEST 43 CLOS · PASS (3 cas joués)
 
-## À REPRENDRE EN PREMIER — TEST 42 (moitié faite)
+## Unité en cours — TEST 44 (Refus du matériel)
 
-FAIT : `P-TEST40-Kegel` (M-DAFD86) sorti du lager vers **T12-A**, 4 pièces,
-porteur `T4-MA-STORNO`. Stock mesuré : **10/0 → 6 im Lager · 4 draußen**.
-Trois clauses déjà couvertes — Einsatztabelle (la Baustelle vient du plan),
-stock, responsable.
+    spec : awk '/# TEST 44/,/# TEST 45/' $SCRATCH/spec60.txt
+    (si le fichier a disparu : ré-extraire du .jsonl de session — plus long
+     message utilisateur contenant « TEST 60 »)
 
-RESTE : le transfert **T12-A → T12-B**, puis emplacement, Baustelle,
-historique, date, heure.
+    TERRAIN DÉJÀ EN PLACE, tout est prêt pour ce test :
+      · `uebergabeBestaetigen` accepte voll / teilweise / **abgelehnt**,
+        motif OBLIGATOIRE pour les deux derniers, reliquat renvoyé au Lager.
+      · depuis le n°142, un transfert naît en `uebergabeArt: "depot"` → il
+        ATTEND une confirmation, donc il est refusable.
+      · 4 `P-TEST40-Kegel` sont sur **T12-C** au nom d'**Alex Nguefack**
+        (transfert du TEST 43, non planifié + motif d'écart) → c'est LE cas
+        à refuser depuis sa vue Mitarbeiter.
+    écran : vue Mitarbeiter d'Alex Nguefack → Material → la carte en attente.
 
-    chemin connu : Material → 📷 QR-Verfolgung → 📦 Artikel →
-                   carte P-TEST40-Kegel → « Ausgeben / Zurücknehmen »
-    ETABLI (App.jsx:2932) : chaque Baustelle du Wochenplan porte son tableau
-             de materiel — Material | Mg. | Einheit | STATUS | STANDORT.
-             STATUS est un select alimente par MAT_STATUS (25 statuts, dont
-             'umgebucht'). Rebooker A -> B = changer le STANDORT et poser
-             'umgebucht' sur cette ligne. Pas de bouton « transferer ».
-    LE LIEN QR->PLAN EXISTE (App.jsx:2937) : tant qu'aucun statut n'est pose
-             a la main, la ligne du plan affiche le statut venant du QR, avec
-             la mention « QR · … ». Une saisie humaine l'emporte.
-    ACTION EXACTE : Wochenplan KW 07/2027 -> Baustelle T12-A -> ajouter une
-             ligne materiel « P-TEST40-Kegel » -> verifier qu'elle affiche
-             « QR · … » SANS saisie (clause Einsatztabelle) -> puis poser
-             STANDORT = T12-B et STATUS = umgebucht -> mesurer historique,
-             date, heure, responsable.
-    piège        : le menu latéral se déploie par-dessus l'écran après
-                   certains clics — scroll to top et re-cibler.
+## À REPRENDRE AUSSI — TEST 36 (non conclu)
 
-## Puis — TEST 36
-
-La règle EXISTE (`KraftstoffAnfrage.jsx:221`) : Schicht non confirmée →
-blocage + message + retour étape ①. Je n'ai pas pu l'ATTEINDRE.
+Règle correcte (`KraftstoffAnfrage.jsx:221`) : Schicht non confirmée →
+blocage + message + retour étape ①. Jamais ATTEINTE.
 
     action : créer une Schicht NEUVE (elle naît « offen ») via Wochenplan →
-    « + Schicht », puis vue Mitarbeiter → Anträge → Kraftstoff → Neue Anfrage
-    → la choisir → « Anfrage senden ». Le blocage doit apparaître.
-
-    à établir : pourquoi la Schicht non confirmée de T14-MA-C (23.08,
-    T18-BAU-NACH-KRANK) n'apparaît PAS dans l'assistant. Piste : `e.wirk.fuel`
-    (hooks.js:181) exclut Storniert/Ausfall — vérifier son statut réel AVANT
-    de conclure.
-
-## Ensuite
-
-    TEST 43  destinataire du matériel. Puis 44..60.
-
-    spec = $SCRATCH/spec60.txt · lire : awk '/# TEST 43/,/# TEST 44/' …
-    (si disparu : ré-extraire du .jsonl de session, plus long message
-     utilisateur contenant « TEST 60 »)
+    « + Schicht », puis vue Mitarbeiter → Anträge → Kraftstoff → Neue Anfrage.
+    à établir : pourquoi la Schicht non confirmée de T14-MA-C (23.08) n'est PAS
+    proposée dans l'assistant. Piste : `e.wirk.fuel` (hooks.js:181) exclut
+    Storniert/Ausfall — vérifier son statut réel AVANT de conclure.
 
 ## Défauts corrigés cette session
 
-    n133  le taux hérité était invisible (placeholder « · »)   → 15/16/17 €/h
-    n134  la paie changeait sans trace au Verlauf (8 portes)   → « 1 → 15 »
-    n135  « Ist 7.5 h » au lieu de « 7,5 » sur le Stundenzettel
-    n136  le journal affichait un UUID au lieu du sujet (38 émissions, 7 fichiers)
-    n137  un ID s'affichait comme un nom sur la paie Büro      → ⚠ UNBEKANNT
-    n138  un zéro de paie ne disait pas pourquoi il l'était
-    n139  une Tank-Anfrage n'acceptait qu'un seul document     → 3 PDF + garde (0/3)
-    n140  le repli de géocodage rouvrait la frontière          → REFUSÉ pays FR
+    n133 taux hérité invisible → 15/16/17 €/h    n134 paie sans trace au Verlauf
+    n135 « 7.5 » au lieu de « 7,5 »              n136 UUID au lieu du sujet (38 émissions)
+    n137 un ID affiché comme un nom sur la paie  n138 zéro de paie sans motif
+    n139 Tank-Anfrage : un seul document         n140 le repli géo rouvrait la frontière
+    n141 statut auto sans dire « QR · »          n142 transfert sans confirmation NI notification
+    n143 transfert enfermé dans un écran de rapport
 
 ## État navigateur
 
-    url      https://josan-cockpit.de   onglet « seed »
+    url      https://josan-cockpit.de · onglet « seed » · chunk index-CdEzriSi.js
     profil   Master / Administrator — profil D'ORIGINE, jamais changé
     session  ouverte, aucun identifiant saisi (I1 respecté)
-    PIÈGE    service worker : après deploy, getRegistrations() → r.update() →
+    PIÈGE    service worker : après deploy → getRegistrations() → r.update() →
              location.reload(true), puis VÉRIFIER le nom du chunk chargé.
+    PIÈGE    un toast disparaît avant d'être lu → le capturer dans la MÊME
+             évaluation que le clic (boucle de ~3 s), sinon le refus est muet.
 
 ## Objets de test en production (nettoyage de fin de campagne)
 
-    P-TEST40-Kegel       article lager, 10 Stück, Mindest 3 — dont 4 SORTIES
-                         sur T12-A au nom de T4-MA-STORNO, a rentrer
-    Kraftstoff           1 Anfrage en attente (T10-BAU-CONFIRM, 6,98 €, 3 PDF
-                         TEST34-beleg-*) · 1 Rückzahlung erledigte en
-                         « fehlendes Geld » 6,98 € · compte T4-MA-STORNO à −6,98 €
-    T4-MA-STORNO         Teilzeit 80 h · Grundlohn 15 · Zusatz 100 SI +7 ·
-                         4 h de bureau validées · Schicht T12-A passée STORNIERT
-    T14-MA-B             Büro Fixgehalt 3000 € · Soll 168 h · 6 h validées ·
-                         Urlaub 24→28.08 · AUCUN Grundlohn (le cas du n°138)
-    T14-MA-C             Grundlohn 15 · Zusätze 100:0 150:1 400:2 · StKl 5
-    Baustellen           T4-* T6-* T8-* T10-* T11-* T12-* T14-* T18-* T19-*
-    semaines             KW32/33/34/35, KW07-2027, 2028, 2036, 2076
-    divers               4 contrats FINALTEST · 1 Fall Klärung libéré ·
-                         1 entrée Büro orpheline (maId 22zxqsj, 7,5 h, 135,00 €)
+    P-TEST40-Kegel   article lager, 10 Stück — 6 au Lager, **4 sur T12-C au nom
+                     d'Alex Nguefack**, en attente de confirmation (depot)
+    ligne plan       1 position matériel `P-TEST40-Kegel` sur T12-A, KW 07/2027
+    Kraftstoff       1 Anfrage en attente (T10-BAU-CONFIRM, 6,98 €, 3 PDF) ·
+                     1 Rückzahlung « fehlendes Geld » · compte T4-MA-STORNO −6,98 €
+    T4-MA-STORNO     Teilzeit 80 h · Grundlohn 15 · Zusatz 100 SI +7 · 4 h bureau ·
+                     Schicht T12-A passée STORNIERT
+    T14-MA-B         Büro Fixgehalt 3000 € · 6 h validées · Urlaub 24→28.08 ·
+                     AUCUN Grundlohn (le cas du n°138)
+    T14-MA-C         Grundlohn 15 · Zusätze 100:0 150:1 400:2 · StKl 5
+    Baustellen       T4-* T6-* T8-* T10-* T11-* T12-* T14-* T18-* T19-*
+    semaines         KW32/33/34/35, KW07-2027, 2028, 2036, 2076
+    divers           4 contrats FINALTEST · 1 Fall Klärung libéré ·
+                     1 entrée Büro orpheline (maId 22zxqsj, 7,5 h, 135,00 €)
 
 ## Réserves ouvertes (jamais PASS)
 
-    T26  pas de Monatsabschluss : un taux changé rejoue les mois déjà payés.
+    T26  pas de Monatsabschluss : un taux changé rejoue les mois payés.
     T30  la question de Klärung part au RÔLE, pas à une personne choisie.
     T32  « Gesamt » absent VOLONTAIREMENT (Wortlaut n°143, BueroTab.jsx:258).
-    T35  PASS-MESURE : l'OCR de bout en bout demande une vraie photo de Beleg.
+    T35  PASS-MESURE : l'OCR de bout en bout demande une vraie photo.
     T38  PASS-MESURE : l'écran demande une transaction carburant complète.
-    T41  PASS-MESURE : attribution/transfert/retour/refus/défaut non joués.
+    T41  PASS-MESURE : attribution/retour/refus/défaut non joués sur le workflow.
     S-135 / S-136  réserve serveur.
 
 ## Trois derniers commits
 
-    21224bd  TEST 42 : premiere moitie jouee — sortie vers Baustelle A
-    1ab1fd6  capsule autopilot : curseur 42
-    64e3814  TEST 40 : PASS — preuve ecran, et deux rectifications
+    1491190  TEST 43 (destinataire du materiel) : PASS — les trois cas joues
+    cfad640  ledger : TEST 42, les deux defauts trouves par Wilfrid apres le PASS
+    d468f5a  DEFAUT n143 : le transfert n est plus enferme dans un ecran de rapport
 
 ## Leçons
 
-1. **Vérifier AVANT d'accuser.** Trois fois cette nuit : la colonne « Gesamt »
-   retirée volontairement (T32), une Anfrage légitime que je croyais fautive
-   (T36, le Wochenplan disait « ✓ 1/1 »), et `angekommen`/`angenommen` que
-   l'app n'écrit pas sous ces noms (T40).
-2. **Lire ce que l'app ÉCRIT, pas ce que le test nomme.** Les noms de la spec
-   ne sont pas ceux du code.
-3. **Ne pas généraliser depuis le début d'une liste.** J'ai écrit « les 24
-   articles sont à 0 » en n'ayant lu que les ATWS. C'était faux.
-4. **Le voisin qui parle déjà.** n°133 et n°138 : la bonne correction existait
-   à quelques lignes.
-5. **Quatre fois le même défaut** (n°129, n°134 v1, n°136, n°137) : une donnée
-   rangée dans un champ que personne ne rend. Vérifier QUEL champ est lu.
+1. **« not found » ≠ « absent ».** J'ai conclu qu'aucun bouton d'Umbuchung
+   n'existait parce que `grep umbuch` ne rendait rien. La fonction s'appelle
+   `transferBuchen`. Chercher le CONCEPT, pas le mot.
+2. **Vérifier avant d'accuser** — « Gesamt » retiré volontairement (T32), une
+   Anfrage légitime (T36), `angekommen` que l'app n'écrit pas (T40).
+3. **Ne pas généraliser depuis le début d'une liste** — « les 24 articles à 0 »
+   était faux, je n'avais lu que les ATWS.
+4. **Ne pas bâcler une extraction JSX.** La première tentative a cassé le
+   fichier ; `git checkout` puis reprise méthodique.
+5. **Quand le propriétaire ne trouve pas sa fonction, elle est mal placée**
+   (n°143) — l'ergonomie est un défaut mesurable, pas une opinion.
