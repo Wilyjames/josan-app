@@ -79,16 +79,32 @@ describe("n°147 · le bouton storne vraiment", () => {
       .not.toMatch(/notiz: tt\("Ausgabe storniert"\) \+ " — "/);
   });
 
-  it("③ une ligne agrège plusieurs Ausgaben — elles sont toutes visées", () => {
-    // Clé de la liste : artikelId + "|" + baustelle. Storner la première
-    // seulement laisserait le reste dehors.
+  it("③ une ligne agrège plusieurs Ausgaben — le geste vise les BONNES", () => {
     expect(HANDLER).toMatch(/b\.typ === "ausgabe" && b\.artikelId === o\.artikelId/);
     expect(HANDLER).toMatch(/normName\(b\.baustelle\) === normName\(o\.baustelle\)/);
     expect(HANDLER, "ni les déjà stornées ni les échouées").toMatch(/!b\.storniert && !b\.fehlgeschlagen/);
-    expect(HANDLER, "la plus ancienne d'abord").toMatch(/\.sort\(\(x, y\) =>/);
   });
 
-  it("④ le motif reste obligatoire, comme avant", () => {
+  it("④ LES PLUS RÉCENTES D'ABORD — mesuré en production, l'inverse ment", () => {
+    // Trier du plus ancien au plus récent a marqué un transfert du TEST 42
+    // (09:04, 4 pièces) en lui collant le motif tapé pour du matériel sorti
+    // à 10:38. `!storniert && !fehlgeschlagen` ne veut pas dire « dehors » :
+    // les retours sont des écritures compensatoires séparées, donc TOUTE
+    // Ausgabe jamais faite passe ce filtre. Les récentes sont celles qui ont
+    // réellement déposé ce qui est dehors maintenant.
+    expect(HANDLER, "ordre décroissant : y avant x")
+      .toMatch(/\.sort\(\(x, y\) => String\(y\.ts \|\| ""\)\.localeCompare\(String\(x\.ts \|\| ""\)\)\)/);
+    expect(HANDLER, "l'ordre croissant est interdit ici")
+      .not.toMatch(/String\(x\.ts \|\| ""\)\.localeCompare\(String\(y\.ts \|\| ""\)\)/);
+  });
+
+  it("⑤ on s'arrête dès que ce qui est dehors est couvert", () => {
+    // Sans ce frein, la boucle remonterait dans l'histoire du chantier.
+    expect(HANDLER).toMatch(/if \(rest <= 0\) break;/);
+    expect(HANDLER).toMatch(/rest -= Number\(/);
+  });
+
+  it("⑥ le motif reste obligatoire, comme avant", () => {
     expect(HANDLER).toMatch(/pflicht: true/);
     expect(REPO).toMatch(/if \(!clean\(grund\)\) throw new Error\("Der Grund des Stornos ist Pflicht"\)/);
   });

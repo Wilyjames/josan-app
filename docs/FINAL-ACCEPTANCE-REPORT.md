@@ -2535,3 +2535,50 @@ visible » sans être marquée « annulée », ce n'est pas rester : c'est menti
 « Sorunu iptal et » (tr), « Anuluj problem » (pl) : *Ausgabe* (sortie de
 matériel) a été confondu avec *issue/problème* par la traduction automatique.
 Relevé dans `i18n.auto.js`, à mesurer à l'écran puis corriger.
+
+### TEST 46 — RECTIFICATION : le n°148 n'existe pas, l'erreur était la mienne
+
+La réserve ouverte au tick précédent — « l'Ausgabe stornée ne porte pas sa
+marque, je n'ai pas établi pourquoi » — est levée. **La marque était bien
+écrite. Elle était posée sur le mauvais mouvement, par mon propre correctif.**
+
+Établi en lisant l'état SERVEUR par le pont de l'application
+(`window.storage.get("state:material", true)`, lecture pure, version 48) —
+Ausgaben sur T12-B, horodatages UTC :
+
+| Ausgabe | menge | `storniert` |
+|---|---|---|
+| 07:04Z — « Transfer T12-A → T12-B — **TEST 42** » | 4 | **true** · von `wilfried_r@yahoo.fr` · Grund « Nicht abgeholt — TEST 46 re-mesure » |
+| 08:25Z — « P-TEST46 » | 2 | absent |
+| 08:38Z — « P-TEST46b » | 2 | absent |
+
+Mon correctif triait les Ausgaben candidates **de la plus ancienne à la plus
+récente**. Il a donc storné un transfert du TEST 42 en lui collant le motif
+que je venais de taper pour du matériel sorti quatre-vingt-dix minutes plus
+tard. Le repository, lui, a fait exactement son travail : marquage, motif,
+auteur, horodatage, lien `stornoVon`, audit `ausgabe_storniert` (1 entrée),
+Ereignis « auf Baustelle → storniert ». Tout est là — sur le mauvais objet.
+
+*La faute de raisonnement, nommée :* le filtre `!b.storniert &&
+!b.fehlgeschlagen` ne veut pas dire « encore dehors ». Les retours sont des
+écritures compensatoires **séparées** — donc TOUTE Ausgabe jamais faite sur ce
+chantier passe ce filtre, y compris celles dont le matériel est revenu depuis
+longtemps. J'ai appliqué l'invariant I7 (« vérifier QUEL OBJET l'entrée a
+réellement touché ») à l'application, et pas à mon propre code.
+
+*Correctif du correctif :* tri **décroissant** — les Ausgaben les plus
+récentes sont celles qui ont réellement déposé ce qui est dehors maintenant.
+Le repository plafonne chaque appel à `draussen` et refuse quand il ne reste
+rien, donc la boucle s'arrête sur les écritures du jour et ne remonte jamais
+dans l'histoire du chantier. Le banc n°147 verrouille désormais l'ordre
+lui-même (⑤ décroissant, ordre croissant explicitement interdit) et le frein
+`if (rest <= 0) break`.
+
+*Ce que cet épisode a aussi prouvé, gratuitement :* le mécanisme d'affichage
+fonctionne. Le chip `storniert` ne manquait pas — il n'y avait rien à
+afficher sur les lignes que je regardais.
+
+*Objet de test abîmé, à consigner :* le mouvement de transfert TEST 42
+(T12-B, 4 pièces) porte désormais un `storniert` avec un motif qui ne le
+concerne pas. Il appartient entièrement à l'article P-TEST40-Kegel, créé par
+cette campagne — aucune donnée métier réelle n'est touchée.

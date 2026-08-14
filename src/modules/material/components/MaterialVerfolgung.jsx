@@ -283,15 +283,23 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
     // qu'il annulait (`quelle: "storno"`, `stornoVon`), l'audit
     // `ausgabe_storniert` et son Ereignis ne partaient pas, et le geste
     // n'était plus idempotent. `ausgabeStornieren` fait les cinq.
-    // Une ligne de cette liste AGRÈGE (clé artikel|baustelle) : on storne
-    // les Ausgaben ouvertes, de la plus ancienne à la plus récente, jusqu'à
-    // couvrir ce qui est encore dehors. Le repository recalcule `draussen`
-    // à chaque appel — il ne peut donc pas sur-rembourser.
+    // Une ligne de cette liste AGRÈGE (clé artikel|baustelle) : il faut donc
+    // choisir QUELLE Ausgabe on storne — et ce choix se paie.
+    // Première version : la PLUS ANCIENNE d'abord. Faux, et mesuré comme tel
+    // en production : `!b.storniert && !b.fehlgeschlagen` ne veut PAS dire
+    // « encore dehors ». Les retours sont des écritures compensatoires
+    // séparées — toute Ausgabe jamais faite satisfait ce filtre. Le geste a
+    // donc marqué un transfert du TEST 42 (09:04, 4 pièces) en lui collant le
+    // motif tapé pour un tout autre matériel sorti à 10:38.
+    // Les PLUS RÉCENTES d'abord : ce sont elles qui ont réellement déposé ce
+    // qui est dehors maintenant. Le repository plafonne chaque appel à
+    // `draussen` et refuse quand il ne reste rien — donc on s'arrête sur les
+    // écritures du jour et on ne remonte jamais dans l'histoire.
     const ziele = (bewegungen || [])
       .filter((b) => b.typ === "ausgabe" && b.artikelId === o.artikelId
         && normName(b.baustelle) === normName(o.baustelle)
         && !b.storniert && !b.fehlgeschlagen)
-      .sort((x, y) => String(x.ts || "").localeCompare(String(y.ts || "")));
+      .sort((x, y) => String(y.ts || "").localeCompare(String(x.ts || "")));
     if (!ziele.length) return toast && toast(tt("Keine offene Ausgabe zu dieser Position."), "warn");
     let rest = offenJetzt;
     try {
