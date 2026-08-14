@@ -8,7 +8,19 @@
 
 **E0 ✅ · E1 ✅ · E2 ✅ (close, `83e6bbb`) · E3 EN COURS.**
 
-**U3.1 ✅ faite** (`e6a46d9`) → **U3.2 est la prochaine.**
+**U3.1 ✅** (`e6a46d9`) · **U3.2 ✅** → **U3.3 est la prochaine** :
+les Aufgaben sont *proposées* (motif `autoTodos`), reprises par un
+propriétaire nommé, échéance calculée depuis la **date de la Schicht** et
+jamais depuis aujourd'hui ; la proposition meurt quand sa cause meurt, et
+une proposition non reprise **escalade** après N jours — elle ne meurt
+jamais en silence.
+
+⚠️ Leçon de U3.2 à ne pas réapprendre : **ne jamais garder une règle par un
+`grep` sur le code source.** Le mien est tombé sur ma propre chaîne « nicht
+angeklickt » — le texte qui *énonce* la doctrine. Un grep confond ce qui est
+dit avec ce qui est fait. Garder par le comportement (déterminisme, absence
+de mutation, point fixe), et faire des motifs des **codes** rendus par `tt`,
+jamais des phrases allemandes dans la logique (sinon I6 saute).
 
 E3 = **FALL + AUFGABEN**. ⚠️ Le contrat dit `state:planungsfaelle` « exists
 and is empty » — c'est **inexact** : le store a déjà un producteur vivant,
@@ -26,10 +38,16 @@ anti-doublon ad-hoc par `quelle`). Vérifié, pas supposé.
   `schluesselKonflikt`, qui rend la fusion visible.
   **Non raccordé** au producteur existant : le faire touche de vraies
   personnes (I4) et relève de U3.2/U3.4.
-- **U3.2** — un Fall se ferme quand **le FAIT change**, jamais sur un clic.
-  Le cas Unterkunft se ferme quand une Belegung couvre ces gens à ces dates.
-  Même doctrine que la cloche : « disparaît quand le problème est RÉSOLU —
-  pas quand elle a été lue ».
+- **U3.2 ✅** — `FAKT` / `fallFakt` / `faelleAbgleichen` / `gegenstandslos` /
+  `jugeableArten` / `FALL_GRUND` / `fallGrundText`. Banc `u3-2` : 12 cas.
+  Doctrine héritée de `lib/aktionen.js` (la cloche), pas réinventée.
+  **`geloest` ≠ `hinfaellig`** : résolu vs devenu sans objet — les confondre
+  dirait à un service « vous avez réglé ça » alors que la Schicht a sauté.
+  **TOUS ou personne** : 3 logés sur 4 ne ferme rien. **Réversible**, pas à
+  cliquet ; seul `uebernommen` survit tant que le fait tient.
+  ⚠️ **Trou NOMMÉ, volontaire** : pas de vérificateur pour `abwesenheit` —
+  producteur vivant, vraies personnes (I4), fait non lisible d'ici. Ces cas
+  ne se ferment **jamais** tout seuls. F8 le fige.
 - **U3.3** — les Aufgaben sont **proposées** (motif `autoTodos`), reprises par
   un propriétaire nommé. Échéance calculée depuis la **date de la Schicht**,
   jamais depuis aujourd'hui. La proposition meurt quand sa cause meurt. Une

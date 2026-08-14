@@ -1,6 +1,9 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Die Schicht gibt es nicht mehr — nicht gelöst, gegenstandslos.": "Le service n'existe plus — non résolu, devenu sans objet.",
+    "Der Grund ist weg — nicht angeklickt, gelöst.": "La cause a disparu — non pas cliqué, résolu.",
+    "Der Grund besteht wieder.": "La cause est de retour.",
     "Zuverlässigkeit nicht berücksichtigt": "Fiabilité non prise en compte",
     "Hat sich gemeldet": "S'est déclaré disponible",
     "Schein für die Funktion": "Habilitation pour la fonction",
@@ -4203,6 +4206,9 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Die Schicht gibt es nicht mehr — nicht gelöst, gegenstandslos.": "The shift no longer exists — not solved, no longer applicable.",
+    "Der Grund ist weg — nicht angeklickt, gelöst.": "The cause is gone — not clicked away, solved.",
+    "Der Grund besteht wieder.": "The cause is back.",
     "Zuverlässigkeit nicht berücksichtigt": "Reliability not taken into account",
     "Hat sich gemeldet": "Volunteered for the day",
     "Schein für die Funktion": "Certificate for the role",
@@ -8405,6 +8411,9 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Die Schicht gibt es nicht mehr — nicht gelöst, gegenstandslos.": "Vardiya artık yok — çözülmedi, konusuz kaldı.",
+    "Der Grund ist weg — nicht angeklickt, gelöst.": "Sebep ortadan kalktı — tıklanarak değil, çözülerek.",
+    "Der Grund besteht wieder.": "Sebep yeniden ortaya çıktı.",
     "Zuverlässigkeit nicht berücksichtigt": "Güvenilirlik dikkate alınmadı",
     "Hat sich gemeldet": "Müsait olduğunu bildirdi",
     "Schein für die Funktion": "Görev için belge",
@@ -12607,6 +12616,9 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Die Schicht gibt es nicht mehr — nicht gelöst, gegenstandslos.": "Zmiana już nie istnieje — nie rozwiązano, stała się bezprzedmiotowa.",
+    "Der Grund ist weg — nicht angeklickt, gelöst.": "Przyczyna zniknęła — nie kliknięto, rozwiązano.",
+    "Der Grund besteht wieder.": "Przyczyna powróciła.",
     "Zuverlässigkeit nicht berücksichtigt": "Rzetelność nieuwzględniona",
     "Hat sich gemeldet": "Zgłosił gotowość",
     "Schein für die Funktion": "Uprawnienie do funkcji",
@@ -16809,6 +16821,9 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Die Schicht gibt es nicht mehr — nicht gelöst, gegenstandslos.": "Tura nu mai există — nu a fost rezolvată, a rămas fără obiect.",
+    "Der Grund ist weg — nicht angeklickt, gelöst.": "Cauza a dispărut — nu a fost bifată, ci rezolvată.",
+    "Der Grund besteht wieder.": "Cauza a reapărut.",
     "Zuverlässigkeit nicht berücksichtigt": "Fiabilitate neluată în calcul",
     "Hat sich gemeldet": "S-a anunțat disponibil",
     "Schein für die Funktion": "Certificat pentru funcție",

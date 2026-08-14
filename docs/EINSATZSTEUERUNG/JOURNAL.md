@@ -1826,3 +1826,85 @@ qu'il l'est.
 la fuite par `grep -c "uebernommen"` dans le bundle. Ce probe ne prouvait
 rien — le mot était déjà là, c'est le vocabulaire de statut du module
 `bestaetigung`. **C'est le hash qui prouve, pas la chaîne.**
+
+## U3.2 — un Fall se ferme quand le fait change, jamais sur un clic
+
+### La doctrine existait déjà : on l'hérite, on ne la réinvente pas
+
+`lib/aktionen.js` la tient pour les notifications, et sa ligne la plus
+importante est celle-ci :
+
+```js
+if (!clean(m.typ) || !clean(m.refId)) return true;  // sans référence, on ne juge pas
+```
+
+Un item qu'on ne sait pas juger **survit**. C'est **G2 vu depuis les cas** :
+l'inconnu n'obtient jamais le bénéfice. Et l'enjeu est plus lourd que pour
+une cloche — fermer un cas à tort, c'est dire à un service « c'est réglé »
+alors que quelqu'un dort dans sa voiture.
+
+### Une distinction qui n'est pas cosmétique
+
+| statut | ce qu'il dit |
+|---|---|
+| `geloest` | le problème **a été résolu** |
+| `hinfaellig` | le problème **a cessé de s'appliquer** — la Schicht a sauté, personne n'a rien réglé |
+
+Les confondre dirait à un service « vous avez réglé ça » alors que la
+Schicht a simplement disparu. C'est le même mensonge tranquille que le zéro
+de U0.3 : un chiffre exact qui raconte autre chose que le fait.
+
+### Trois décisions, et ce qu'elles coûteraient si on les prenait autrement
+
+- **TOUS ou personne.** Le cas Unterkunft ne se ferme que si *tous* les
+  `betroffene` sont couverts. Trois logés sur quatre ne ferme rien : la
+  quatrième personne est toujours dehors. **C'est la raison d'être de la
+  liste** — un cas qui se fermerait à 3/4 laisserait quelqu'un dehors sans
+  que le service le sache jamais.
+- **Réversible, pas à cliquet.** Le statut est *recalculé* depuis les faits.
+  Belegung annulée → le cas se **rouvre**. C'est la conséquence directe de
+  « se ferme quand le fait change » : ça vaut dans les deux sens. Seule
+  exception : `uebernommen` survit tant que le fait tient — quelqu'un s'en
+  occupe, l'app n'a pas à défaire son engagement.
+- **`UNKLAR` ne touche à rien.** Ni pour fermer, ni pour rouvrir.
+
+### Ce que je n'ai PAS écrit, et pourquoi c'est la bonne décision
+
+**Il n'y a pas de vérificateur pour la famille `abwesenheit`.** Elle a un
+producteur vivant (`bestaetigung`) qui traite de vraies personnes (I4), et
+son fait — « une affectation confirmée entre en conflit avec une absence
+approuvée » — dépend d'un état que ce module ne lit pas.
+
+Un vérificateur deviné fermerait ces cas **à tort**. Sans quoi juger, on ne
+juge pas : ces cas restent ouverts, et `jugeableArten()` **nomme** le trou au
+lieu de le laisser silencieux. Un banc (F8) le fige : si quelqu'un ajoute un
+vérificateur `abwesenheit` un jour, il devra le faire exprès.
+
+### Deux corrections que le banc m'a forcé à faire
+
+**① Un banc qui grepait le mot « klick » dans le code source.** Il est tombé
+— sur **ma propre chaîne** « nicht angeklickt, gelöst », c'est-à-dire le
+texte qui *énonce* la doctrine. Un grep sur du code confond **ce qui est dit
+avec ce qui est fait**. Remplacé par trois vérifications qui prouvent la même
+chose sans se tromper de cible : déterminisme, absence de mutation, et point
+fixe (rejouer sur sa propre sortie ne raconte pas un second changement).
+
+*Première version, aussi fausse :* `expect(faelleAbgleichen.length).toBe(2)`.
+`Function.length` rend 0 dès que les paramètres ont des valeurs par défaut.
+Mais surtout : **compter des paramètres ne prouve rien** sur ce qui ferme un
+cas.
+
+**② Les motifs étaient de l'allemand brut dans la logique.** Le grep raté l'a
+révélé. La convention du dépôt (`sperrText(gruende, tt, …)`) veut un **code**
+stable rendu par l'écran ; sinon la phrase échappe à `tt()` et **I6 est
+violée** le jour où un écran l'affiche. Devenus `FALL_GRUND.{GEGENSTANDSLOS,
+FAKT_WEG, WIEDER_DA}` + `fallGrundText(code, tt)`.
+
+Effet secondaire utile : un banc qui vérifie `grund === "gegenstandslos"` ne
+casse pas quand on reformule la phrase, et casse quand on change le sens.
+C'est l'inverse d'un grep.
+
+**Banc `u3-2` : 11 cas (F1–F11), verts.** I6 : 3 chaînes × 5 langues = 15 insérées,
+existence vérifiée avant insertion, couverture 8/8 sans doublon.
+
+**PASS-MESURE** — logique pure. Rien n'appelle encore `faelleAbgleichen`.

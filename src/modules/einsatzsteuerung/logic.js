@@ -1298,3 +1298,160 @@ export function fallEinordnen(bestand = [], entwurf = {}) {
  *  son motif. Un cas dont le statut ne se lit pas ne doit pas se déguiser en
  *  cas résolu — ni en cas ouvert de plus. */
 export const istFallStatus = (s) => Object.values(FALL_STATUS).includes(s);
+
+// ============================================================
+//  E3 · U3.2 — UN FALL SE FERME QUAND LE FAIT CHANGE, JAMAIS SUR UN CLIC.
+//
+//  Contrat : « a Fall closes when the FACT changes, never on a click. the
+//  Unterkunft case closes when a Belegung covers those people on those
+//  dates. same doctrine as the bell: "disparait quand le probleme est
+//  RESOLU — pas quand elle a ete lue". »
+//
+//  LA DOCTRINE EXISTE DÉJÀ DANS L'APP, on ne la réinvente pas.
+//  `lib/aktionen.js` la tient pour les notifications, et sa ligne la plus
+//  importante est celle-ci :
+//
+//      if (!clean(m.typ) || !clean(m.refId)) return true;  // sans référence,
+//                                                          // on ne juge pas
+//
+//  Un item qu'on ne sait pas juger SURVIT. C'est G2 vu depuis les cas :
+//  l'inconnu n'obtient jamais le bénéfice. Ici l'enjeu est plus lourd que
+//  pour une cloche — fermer un cas à tort, c'est dire à un service « c'est
+//  réglé » alors que quelqu'un dort dans sa voiture.
+//
+//  QUATRE STATUTS, ET UNE DISTINCTION QUI N'EST PAS COSMÉTIQUE.
+//  `geloest` = le problème a été RÉSOLU.
+//  `hinfaellig` = le problème a cessé de S'APPLIQUER (la Schicht est
+//                 annulée : personne n'a rien réglé, l'objet a disparu).
+//  Les confondre dirait à un service « vous avez réglé ça » alors que la
+//  Schicht a simplement sauté. C'est le même mensonge tranquille que le
+//  zéro de U0.3 — un chiffre exact qui raconte autre chose que le fait.
+//
+//  RÉVERSIBILITÉ. Le statut est RECALCULÉ depuis les faits, ce n'est pas un
+//  cliquet. Si la Belegung est annulée, le problème revient et le cas se
+//  rouvre : c'est la conséquence directe de « se ferme quand le fait
+//  change ». Une seule chose n'est jamais effacée par un recalcul :
+//  `uebernommen` tant que le fait tient — quelqu'un s'en occupe, et l'app
+//  n'a pas à défaire son engagement.
+//
+//  CE QUE JE N'ÉCRIS PAS, ET POURQUOI.
+//  Il n'y a PAS de vérificateur pour la famille `abwesenheit`. Elle a un
+//  producteur vivant (`bestaetigung`) qui traite de vraies personnes (I4),
+//  et son fait — « une affectation confirmée entre en conflit avec une
+//  absence approuvée » — dépend d'un état que ce module ne lit pas. Un
+//  vérificateur deviné fermerait ces cas à tort. Sans quoi juger, on ne
+//  juge pas : ces cas restent OUVERTS, et le trou est nommé ici plutôt que
+//  silencieux.
+// ------------------------------------------------------------
+
+/** Trois réponses, jamais deux. `UNKLAR` n'est pas « non » : c'est
+ *  « je ne sais pas », et ça ne ferme rien. */
+export const FAKT = { BESTEHT: "besteht", WEG: "weg", UNKLAR: "unklar" };
+
+/** Unterkunft : le cas se ferme quand une Belegung couvre CES gens-là à CETTE
+ *  date-là. TOUS : si trois personnes sur quatre sont logées, le problème
+ *  n'est pas résolu — il reste entier pour la quatrième. Un cas qui se
+ *  fermerait à 3/4 laisserait quelqu'un dehors, et le service ne le saurait
+ *  jamais. C'est pour ça que `betroffene` est une LISTE. */
+function unterkunftFakt(fall, ktx) {
+  const uk = ktx && ktx.unterkuenfte;
+  if (!Array.isArray(uk)) return FAKT.UNKLAR;      // pas de donnee -> pas de jugement
+  const ids = (fall && fall.betroffene) || [];
+  if (!ids.length || !fall.datum) return FAKT.UNKLAR;
+  const ohne = ids.filter((id) => !maUnterkunftAm(uk, id, fall.datum));
+  return ohne.length ? FAKT.BESTEHT : FAKT.WEG;
+}
+
+/** Le registre : UN endroit où l'on sait juger, pas un par producteur.
+ *  Une `art` absente d'ici n'est pas jugeable — ses cas restent ouverts. */
+export const FALL_FAKT_PRUEFER = {
+  [FALL_ART.UNTERKUNFT]: unterkunftFakt,
+  // [FALL_ART.ABWESENHEIT] : volontairement ABSENT — voir l'en-tete.
+};
+
+/** Le fait tient-il encore ? Sans vérificateur pour cette `art`, la réponse
+ *  est `UNKLAR` — jamais `WEG`. */
+export function fallFakt(fall, kontext = {}) {
+  const pruefer = FALL_FAKT_PRUEFER[fall && fall.art];
+  if (typeof pruefer !== "function") return FAKT.UNKLAR;
+  return pruefer(fall, kontext);
+}
+
+/** L'objet du cas existe-t-il encore ? `aktiveSchichten` absent = on ne
+ *  juge pas : une liste manquante ne doit pas faire passer tous les cas
+ *  pour caducs d'un coup. */
+export function gegenstandslos(fall, kontext = {}) {
+  const aktiv = kontext.aktiveSchichten;
+  const key = fall && fall.ref && fall.ref.schichtKey;
+  if (!key) return false;                          // sans reference, pas caduc
+  if (!(aktiv instanceof Set) && !Array.isArray(aktiv)) return false;
+  const set = aktiv instanceof Set ? aktiv : new Set(aktiv);
+  return !set.has(key);
+}
+
+/** Les motifs sont des CODES, pas des phrases. La convention du depot
+ *  (`sperrText(gruende, tt, …)`) veut que la logique produise un code stable
+ *  et que l'ecran le rende — sinon la phrase allemande vit dans la logique,
+ *  echappe a `tt()`, et I6 est violee le jour ou un ecran l'affiche.
+ *
+ *  Un code se teste aussi par ce qu'il EST, pas par sa prose : un banc qui
+ *  verifie `grund === "gegenstandslos"` ne casse pas quand on reformule la
+ *  phrase, et casse quand on change le sens. C'est l'inverse d'un grep. */
+export const FALL_GRUND = {
+  GEGENSTANDSLOS: "gegenstandslos",  // la Schicht a saute : rien n'a ete resolu
+  FAKT_WEG: "fakt_weg",              // le probleme a disparu : resolu
+  WIEDER_DA: "wieder_da",            // le probleme est revenu : rouvert
+};
+
+const FALL_GRUND_TEXT = {
+  [FALL_GRUND.GEGENSTANDSLOS]: "Die Schicht gibt es nicht mehr — nicht gelöst, gegenstandslos.",
+  [FALL_GRUND.FAKT_WEG]: "Der Grund ist weg — nicht angeklickt, gelöst.",
+  [FALL_GRUND.WIEDER_DA]: "Der Grund besteht wieder.",
+};
+
+/** Le motif, pour l'écran. `tt` vient de l'appelant, comme `sperrText`. */
+export const fallGrundText = (code, tt = (x) => x) =>
+  (FALL_GRUND_TEXT[code] ? tt(FALL_GRUND_TEXT[code]) : "");
+
+/** Recalcule les statuts DEPUIS LES FAITS, et dit pourquoi chacun a bougé.
+ *  Aucun clic n'entre ici : la signature ne prend que des faits.
+ *
+ *  Rend `{ faelle, aenderungen }` — `aenderungen` porte le MOTIF de chaque
+ *  bascule. Un statut qui change sans motif est une décision que personne
+ *  ne pourra relire (même exigence que pour un refus). */
+export function faelleAbgleichen(faelle = [], kontext = {}) {
+  const aenderungen = [];
+  const neu = (faelle || []).map((f) => {
+    if (!f || !f.schluessel) return f;
+    const von = f.status;
+    let nach = von, grund = "";
+
+    if (gegenstandslos(f, kontext)) {
+      nach = FALL_STATUS.HINFAELLIG;
+      grund = FALL_GRUND.GEGENSTANDSLOS;
+    } else {
+      const fakt = fallFakt(f, kontext);
+      if (fakt === FAKT.WEG) {
+        nach = FALL_STATUS.GELOEST;
+        grund = FALL_GRUND.FAKT_WEG;
+      } else if (fakt === FAKT.BESTEHT) {
+        // le probleme tient : `uebernommen` survit (quelqu'un s'en occupe),
+        // tout le reste redevient ouvert — y compris un `geloest` d'hier,
+        // parce que le probleme est REVENU.
+        nach = von === FALL_STATUS.UEBERNOMMEN ? von : FALL_STATUS.OFFEN;
+        if (nach !== von) grund = FALL_GRUND.WIEDER_DA;
+      }
+      // FAKT.UNKLAR : on ne touche a RIEN. « sans reference, on ne juge pas »
+    }
+
+    if (nach === von) return f;
+    aenderungen.push({ schluessel: f.schluessel, von, nach, grund });
+    return { ...f, status: nach, grund };
+  });
+  return { faelle: neu, aenderungen };
+}
+
+/** Les `art` que l'app sait juger aujourd'hui. Sert à l'écrire à l'écran
+ *  plutôt qu'à le laisser deviner : un cas d'une autre famille ne se
+ *  fermera pas tout seul, et c'est voulu. */
+export const jugeableArten = () => Object.keys(FALL_FAKT_PRUEFER);
