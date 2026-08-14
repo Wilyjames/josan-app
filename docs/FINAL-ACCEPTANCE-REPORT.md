@@ -2148,3 +2148,34 @@ autre personne — avec Grund OBLIGATOIRE. »
 
 Reste à **jouer le transfert à l'écran** sur les 4 `P-TEST40-Kegel` de `T12-A`
 vers `T12-B`, et à mesurer l'audit produit.
+
+### TEST 42 — **PASS** · transfert joué à l'écran, les huit clauses mesurées
+
+4 `P-TEST40-Kegel` transférés de `T12-A` vers `T12-B`, par le vrai chemin.
+
+**Le bilan par Baustelle bascule immédiatement** — le mécanisme « retour +
+sortie » est visible à l'œil :
+
+    🚧 T12-B   ➡ 4   ↩ 0   OFFEN 4          ← arrivé
+    🚧 T12-A   ➡ 4   ↩ 4   OFFEN 0 · ✓ alles zurück   ← parti
+
+**Le Journal, lui, porte tout** :
+
+| WANN | AKTION | MENGE | BAUSTELLE | EMPFÄNGER | DOKUMENTATION |
+|---|---|---|---|---|---|
+| 14.08.2026, **09:04** | ↩ Rückgabe | 4 | **T12-A** | Lager | Transfer T12-A → T12-B — TEST 42 · erfasst von wilfried_r@… **⇄ TRANSFER** |
+| 14.08.2026, **09:04** | ➡ Ausgabe | 4 | **T12-B** | **T4-MA-STORNO** | idem **⇄ TRANSFER** |
+
+| Clause | Mesure |
+|---|---|
+| stock | 4 pièces, rien perdu — `OFFEN 0` en A, `OFFEN 4` en B |
+| emplacement | `T12-A` → `T12-B` |
+| Baustelle | les deux lignes du journal la portent |
+| Einsatztabelle | vue Mosaik : « live aus QR-Bewegungen **UND Einsatzplan** » |
+| historique | deux écritures liées, marquées `⇄ TRANSFER` |
+| date | 14.08.2026 |
+| heure | **09:04 sur les deux** — donc une seule transaction, pas deux gestes |
+| responsable | `erfasst von wilfried_r@yahoo.fr` **et** Empfänger `T4-MA-STORNO` |
+
+Le sélecteur d'Empfänger porte même un **✓** devant les Mitarbeiter *planifiés
+sur la Baustelle cible* — `empfaengerGeplant` rendu visible, avant le choix.
