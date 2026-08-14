@@ -1,47 +1,42 @@
 # RESUME — capsule autopilot · réécrite à chaque tick
 
     phase    P1 (acceptation 60 tests)
-    cursorA  52          # 1..35, 37..51 clos · TEST 36 NON CONCLU
-    nextN    151
-    tick     TEST 52 EN COURS · six champs mesures, synchro Fuhrpark a trancher
+    cursorA  53          # 1..35, 37..52 clos · TEST 36 NON CONCLU
+    nextN    152
+    tick     TEST 52 CLOS · PASS-JOUE · defaut n151 corrige et deploye
 
-## ⭐ Unité EN COURS — TEST 52 · six champs OK, UNE synchro à trancher
+## Unité en cours — TEST 53 (Utilisation abusive des vehicules)
 
-    Wortlaut : « … Teste : conducteur ; passagers ; véhicule ; places
-    disponibles ; Baustelle ; horaires. Vérifie la synchronisation entre
-    Einsatzplanung et Fuhrpark. »
+    Wortlaut : « Cree un scenario ou plusieurs vehicules sont utilises alors
+    qu un seul suffirait. Verifie que l application peut signaler ou aider a
+    detecter cette situation. Teste egalement le changement de vehicule et de
+    conducteur. »
 
-    DÉJÀ MESURÉ ET CONFORME — les six champs :
-      Fahrer Daniel Hebinger · Mitfahrer Alex Nguefack (embarqué) ·
-      Fahrzeug DA-AB 1070 · Plätze 4 → **3** à l'embarquement ·
-      Ziel T10-BAU-CONFIRM · Abfahrt 06:00
-    ET la synchro Einsatzplanung → Fahrgemeinschaft est démontrée :
-      « 🚫 Schicht findet nicht statt — niemand aus dieser Fahrt ist noch für
-        diese Baustelle eingeplant. Fahrt prüfen — automatisch entfernt wird
-        nichts. »
+    TERRAIN DEJA EN PLACE — le TEST 52 l a fabrique sans le vouloir :
+      2 Fahrgemeinschaften du **2026-08-16** vers **T10-BAU-CONFIRM** :
+        1) 07:00 · Fahrer T4-MA-STORNO · DA-AB 1100 · Mitfahrer Daniel Hebinger
+        2) 08:00 · Fahrer T4-MA-STORNO · DA-AB 1130 · Grund « Zweites
+           Fahrzeug — TEST 52 Nachmessung »
+      DEUX vehicules pour UNE Baustelle le meme jour : c est exactement le
+      scenario demande, deja en production.
 
-    ⭐ CE QUI RESTE, ET POURQUOI JE N'AI PAS CONCLU :
-    `Fahrten je Fahrzeug` (Fuhrpark) affiche `DA-AB 1070 (0) — Keine Fahrten`
-    alors qu'un covoiturage du jour l'utilise. MAIS cette vue annonce sa
-    source : « Rekonstruiert aus dem Einsatzplan (Einsätze „mit Auto") und
-    den genehmigten Kraftstoff-Anfragen » — donc des trajets RÉALISÉS. Et mon
-    terrain est dégradé : personne n'est planifié sur cette Baustelle.
-    Les deux explications rendent la MÊME mesure. P5 : ne pas trancher.
+    DEJA VU A L ECRAN, a re-mesurer proprement :
+      · le repository EXIGE deja un Grund pour le second vehicule
+        (« Fuer diese Baustelle faehrt an dem Tag schon ein Fahrzeug —
+        Grund fuer das weitere Fahrzeug ist Pflicht ») — mesure au TEST 52
+      · l onglet « Nicht optimiert » existe (doublons, voitures vides,
+        conflit Kraftstoff) — `zusammenlegungsVorschlaege`, `leerfahrten`,
+        `doppelFahrer` dans fahrgemeinschaft/logic.js
+      · `doppelFahrer` : le MEME Fahrer sur deux trajets le meme jour —
+        c est le cas 2) ci-dessus, T4-MA-STORNO conduit DEUX fois a 07:00
+        et 08:00. A verifier : l app le signale-t-elle ?
 
-    ACTION EXACTE :
-    1. Wochenplan KW 33 (10.08-16.08.26), Baustelle T10-BAU-CONFIRM au
-       14.08 : y planifier DEUX Mitarbeiter (Daniel Hebinger + Alex
-       Nguefack), cocher « mit Auto » et leur attribuer un véhicule.
-    2. Rouvrir Fahrgemeinschaft → 🚗 Fahrten : le drapeau « Schicht findet
-       nicht statt » doit DISPARAÎTRE (première mesure différentielle).
-    3. Fuhrpark → « Fahrten je Fahrzeug » : le véhicule du covoiturage
-       remonte-t-il ? C'est LA question du Wortlaut.
-
-    OBSERVATION DÉJÀ VÉRIFIÉE, PAS UN DÉFAUT : `PLÄTZE` reste vide après le
-    choix d'un véhicule parce que le Fuhrpark ne stocke AUCUN nombre de
-    places (champs : id, typ, name, notiz, status, tuevBis, verbrauch,
-    halterName, hersteller, fahrzeugart, kennzeichen, mitarbeiterId,
-    versicherungsnummer). Rien à synchroniser — ce serait une évolution.
+    HYPOTHESE ADVERSE : la regle du Grund existe et se declenche (mesuree).
+    Le risque est donc ailleurs — l onglet « Nicht optimiert » pourrait
+    compter sans nommer, ou ne pas voir le doublon de CONDUCTEUR (une
+    personne ne peut pas conduire deux voitures a la fois). Et le
+    « changement de vehicule et de conducteur » : existe-t-il seulement un
+    geste pour changer l un ou l autre APRES creation ?
 
 ## TERRAIN — chemins rejoués 9×, fiables
 
@@ -81,6 +76,7 @@
     n148 l’échec ne pouvait ni se déclarer, ni se voir
     n149 un lit ailleurs s’affichait comme un lit ici
     n150 un loyer compté avant que le contrat n’existe
+    n151 un conducteur sans permis, accepté sans un mot
 
 ## État navigateur
 
@@ -126,9 +122,15 @@
       P-TEST51-FRIST-NAH           T12-B · 2 pl · 500 € · 2026-06→2026-09-15
       P-TEST51-TEILBELEGT          T12-D-APRES · 4 pl · 1000 € ·
                                    2026-08→2026-12 · Belegung T14-MA-B
-    TEST 52 : 1 Fahrgemeinschaft du 14.08.2026 — T10-BAU-CONFIRM, 06:00,
-      Fahrer Daniel Hebinger, Fahrzeug DA-AB 1070, Mitfahrer Alex Nguefack.
-      Elle porte le drapeau « Schicht findet nicht statt ». À nettoyer.
+    TEST 52 — TROIS Fahrgemeinschaften à nettoyer :
+      14.08 · T10-BAU-CONFIRM · 06:00 · Fahrer Daniel Hebinger · DA-AB 1070 ·
+             Mitfahrer Alex Nguefack — porte « Schicht findet nicht statt »
+      16.08 · T10-BAU-CONFIRM · 07:00 · Fahrer T4-MA-STORNO · DA-AB 1100 ·
+             Mitfahrer Daniel Hebinger
+      16.08 · T10-BAU-CONFIRM · 08:00 · Fahrer T4-MA-STORNO · DA-AB 1130 ·
+             Grund « Zweites Fahrzeug — TEST 52 Nachmessung »
+    TEST 52 : Daniel Hebinger AJOUTÉ au plan sur T10-BAU-CONFIRM le
+      dimanche 16.08.2026 (KW33) — retirer en fin de campagne.
     ligne plan       1 position matériel P-TEST40-Kegel sur T12-A, KW 07/2027
     ligne vide       1 position matériel VIDE ouverte sur T12-A (KW07/2027)
     Kraftstoff       1 Anfrage en attente (T10-BAU-CONFIRM, 6,98 €, 3 PDF) ·
@@ -162,9 +164,9 @@
 
 ## Trois derniers commits
 
+    9ab6311  DEFAUT n151 : un conducteur sans permis, accepte sans un mot
+    801e767  capsule : TEST 52 en cours, les trois pas exacts pour trancher la synchro
     905b633  TEST 52 : six champs mesures, une synchro que je ne peux pas encore trancher
-    c488bd3  capsule autopilot : TEST 51 clos, curseur 52, TEST 52 arme
-    786e58d  DEFAUT n150 : un loyer compte avant que le contrat n existe
 
 ## Leçons
 
