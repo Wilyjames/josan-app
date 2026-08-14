@@ -2112,3 +2112,75 @@ rien ne lève, l'écran affiche quelque chose de plausible. Ce sont les pires,
 et aucun des trois ne se serait vu à la relecture : il a fallu **exécuter une
 sonde**. C'est la même leçon que « un banc n'est pas un navigateur », d'un cran
 plus bas : **une lecture n'est pas une exécution**.
+
+---
+
+# E4 — DISTANZMATRIX
+
+## U4.1 — la matrice, et son état de donnée
+
+### Le nombre inventé existe déjà, et il est dans `lib/geo.js`
+
+Le contrat motive l'étape par « without it, §11 §12 §17 print invented
+numbers ». Le nombre inventé est là, mesuré au code — `routeKm(a, b)`
+interroge OSRM, et quand l'appel échoue :
+
+```js
+if (km == null) km = Math.round(hav(a, b) * 1.3 * 10) / 10;
+```
+
+Une distance **à vol d'oiseau majorée de 30 %**, rendue comme un nombre
+ordinaire. À l'écran, « 47,3 km » mesuré sur route et « 47,3 km » deviné
+s'écrivent des mêmes caractères — **et le second sert à calculer un
+remboursement de carburant**.
+
+Le repli n'est pas le défaut : il est raisonnable, et sans lui l'écran
+n'afficherait rien. **Le défaut est qu'il ne se déclare pas.** C'est
+exactement l'échelle posée par U0.3 — `gemessen | berechnet | geschaetzt |
+unbekannt` — et E4 est l'endroit où elle sert enfin à quelque chose. On
+réutilise `LAGE` et `darfRanken`, on ne réinvente rien.
+
+### Deux décisions de clé, et ce qu'elles coûtent
+
+**① Baustelle×Baustelle est symétrique — par décision déclarée.** Une route
+A→B et B→A diffèrent (sens uniques), mais de quelques centaines de mètres
+sur des trajets de dizaines de kilomètres. Trier la paire **divise par deux**
+le nombre d'appels — et à 1 appel / 1100 ms, ça se compte en heures.
+L'approximation est assumée et écrite, pas subie.
+MA×Baustelle, elle, **n'est pas** symétrique : le trajet part du domicile.
+
+**② La clé porte les adresses normalisées, pas des coordonnées.** `routeKm`
+cache par `lat,lon` — donc un géocodage raté ou décalé produit une entrée
+**introuvable depuis l'adresse**. La matrice doit se relire depuis ce que
+l'humain a saisi, sinon on ne peut pas l'invalider quand l'adresse change,
+et U4.2 devient impossible.
+
+### La règle qui compte
+
+**Une case absente rend `unbekannt` et `km: null`. Jamais zéro.** Un zéro
+voudrait dire « le chantier est à la porte » — et il se multiplierait par un
+tarif kilométrique sans que personne ne le voie. C'est G2 sous sa
+**quatrième** forme, après U0.3 (le total troué), U2.3 (la note absente) et
+U3.2 (le cas qu'on ne sait pas juger).
+
+Et le corollaire, F11 : **une distance devinée s'affiche mais ne départage
+personne.** `darfRanken(geschaetzt)` est `false` — le repli `hav × 1.3` ne
+peut pas décider qui part sur le chantier.
+
+### Deux détails qui auraient dérivé en silence
+
+- **La file redemande ce qu'on a essayé sans savoir.** « On n'a pas su »
+  n'est pas « on sait » : sans ça, un échec réseau ponctuel gèlerait la case
+  pour toujours.
+- **`GEO_PAUSE_MS` est vérifiée contre `lib/geo.js`, pas recopiée.** F9 relit
+  la source et compare. Une constante recopiée dérive sans bruit — et ici la
+  dérive voudrait dire cogner Nominatim plus vite qu'il ne tolère.
+
+Enfin, **la file n'a pas d'horloge cachée** : l'appelant fournit `jetzt` et
+`letzterAufruf`. Une file qui tient sa propre horloge ne se teste pas, et se
+met à tourner toute seule quand l'écran se ferme.
+
+**Banc `u4-1` : 11 cas, verts.** Module : 146 cas.
+
+**PASS-MESURE** — logique pure. Aucun appel réseau n'a été émis : `routeKm`
+n'est pas touchée, et rien n'appelle encore la matrice.

@@ -11,9 +11,17 @@
 **E4 = DISTANZMATRIX.** Le contrat : « without it, §11 §12 §17 print invented
 numbers. » Trois unités :
 
-- **U4.1** — son propre store : Startadresse(MA) × Baustelle, plus
-  Baustelle × Baustelle. Remplissage en tâche de fond **au rythme que
-  Nominatim tolère** (1 appel / 1100 ms, `geoPause`).
+- **U4.1 ✅** — `MATRIX_ART` / `GEO_PAUSE_MS` / `distanzSchluessel` /
+  `distanzEintrag` / `matrixLesen` / `matrixSchreiben` / `fehlendeStrecken` /
+  `darfGeoAufrufen`. Banc `u4-1` : 11 cas.
+  **Le nombre inventé du contrat est identifié** : `lib/geo.js:routeKm` rend
+  `hav(a,b) × 1.3` quand OSRM échoue — un vol d'oiseau majoré de 30 %, rendu
+  comme un nombre ordinaire, qui sert à calculer un remboursement de
+  carburant. Le repli est raisonnable ; **le défaut est qu'il ne se déclare
+  pas**. D'où `LAGE` sur chaque case.
+  Décisions : Baustelle×Baustelle **symétrique** (assumée, ÷2 les appels) ;
+  MA×Baustelle **non** ; la clé porte les **adresses**, pas des `lat,lon`,
+  sinon U4.2 ne peut pas invalider.
 - **U4.2** — invalidée quand une adresse change. **Jamais reconstruite en
   bloc à l'ouverture d'un écran.**
 - **U4.3** — une case manquante est `unbekannt`, **JAMAIS zéro**, jamais un

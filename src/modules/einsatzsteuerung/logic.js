@@ -1703,3 +1703,130 @@ export const letzteAntwort = (fall) => {
 export const beantwortetAberOffen = (fall) =>
   !!(fall && Array.isArray(fall.antwort) && fall.antwort.length
     && (fall.status === FALL_STATUS.OFFEN || fall.status === FALL_STATUS.UEBERNOMMEN));
+
+// ============================================================
+//  E4 · U4.1 — LA MATRICE DES DISTANCES, ET SON ÉTAT DE DONNÉE.
+//
+//  Contrat : « its own store: Startadresse(MA) x Baustelle, plus Baustelle x
+//  Baustelle. background fill at the rate Nominatim tolerates (1 call /
+//  1100 ms, geoPause). » Et le motif de l'étape : « without it, §11 §12 §17
+//  print invented numbers. »
+//
+//  LE NOMBRE INVENTÉ EXISTE DÉJÀ, ET IL EST DANS `lib/geo.js`.
+//  `routeKm(a, b)` interroge OSRM. Quand l'appel échoue :
+//
+//      if (km == null) km = Math.round(hav(a, b) * 1.3 * 10) / 10;
+//
+//  …une distance à VOL D'OISEAU majorée de 30 %, retournée comme un nombre
+//  ordinaire. À l'écran, « 47,3 km » mesuré sur route et « 47,3 km » deviné
+//  s'écrivent des mêmes caractères. Le second sert à calculer un
+//  remboursement de carburant.
+//
+//  Ce n'est pas un bug de `routeKm` : le repli est RAISONNABLE. Le défaut est
+//  qu'il ne se DÉCLARE pas. C'est exactement ce que U0.3 a posé — `LAGE` :
+//  `gemessen | berechnet | geschaetzt | unbekannt` — et E4 est l'endroit où
+//  cette échelle sert enfin à quelque chose. On réutilise, on ne réinvente
+//  pas.
+//
+//  DEUX DÉCISIONS DE CLÉ, ET CE QU'ELLES COÛTENT.
+//
+//  ① MA×Baustelle n'est PAS symétrique et le reste : le trajet part du
+//     domicile. Baustelle×Baustelle l'EST, par décision déclarée — une route
+//     A→B et B→A diffèrent (sens uniques), mais de quelques centaines de
+//     mètres sur des trajets de dizaines de kilomètres. Trier la paire divise
+//     par deux le nombre d'appels, et à 1 appel / 1100 ms ça se compte en
+//     heures. L'approximation est donc ASSUMÉE et écrite, pas subie.
+//
+//  ② La clé porte les ADRESSES normalisées, pas des coordonnées. `routeKm`
+//     cache par `lat,lon` — donc un géocodage raté ou décalé produit une
+//     entrée introuvable depuis l'adresse. La matrice doit se relire depuis
+//     ce que l'humain a saisi, sinon on ne peut pas l'invalider quand
+//     l'adresse change (c'est U4.2).
+// ------------------------------------------------------------
+
+export const MATRIX_ART = { MA_BAU: "ma_bau", BAU_BAU: "bau_bau" };
+
+/** Le rythme que Nominatim tolère. La constante vit ICI, à côté de son
+ *  usage, mais elle DOIT rester d'accord avec `geoPause` de `lib/geo.js` —
+ *  un banc le vérifie plutôt que de l'espérer. */
+export const GEO_PAUSE_MS = 1100;
+
+/** Clé stable, dérivée des ADRESSES normalisées. Même normalisation déclarée
+ *  qu'en U3.1 : espaces, casse, séparateur réservé. */
+export function distanzSchluessel({ art, von, nach } = {}) {
+  const a = schluesselTeil(art), v = schluesselTeil(von), n = schluesselTeil(nach);
+  if (!a || !v || !n) return "";
+  if (a === MATRIX_ART.BAU_BAU) {
+    // symetrie ASSUMEE (voir l'en-tete) : la paire est triee, donc A→B et
+    // B→A tombent sur la meme case et ne consomment qu'un appel.
+    const [x, y] = [v, n].sort();
+    return `dist:${a}:${x}:${y}`;
+  }
+  return `dist:${a}:${v}:${n}`;
+}
+
+/** Une case de la matrice PORTE SON ÉTAT. Un kilométrage sans sa `lage` est
+ *  exactement le nombre inventé que cette étape existe pour empêcher. */
+export function distanzEintrag({ km, lage, quelle = "", am = "" } = {}) {
+  const wert = (km == null || Number.isNaN(+km)) ? null : Math.round(+km * 10) / 10;
+  return {
+    km: wert,
+    // sans valeur il n'y a pas de `lage` a choisir : c'est `unbekannt`.
+    lage: wert == null ? LAGE.UNBEKANNT : (lage || LAGE.UNBEKANNT),
+    quelle,
+    am: isoVon(am) || "",
+  };
+}
+
+/** LA RÈGLE DE U4.3, POSÉE ICI PARCE QU'UN STORE SANS LECTURE N'EN EST PAS
+ *  UN : une case absente rend `unbekannt` avec `km: null`. **Jamais zéro.**
+ *  Un zéro voudrait dire « le chantier est à la porte » — et il se
+ *  multiplierait par un tarif kilométrique sans que personne ne le voie. */
+export function matrixLesen(matrix, kriterien) {
+  const k = distanzSchluessel(kriterien);
+  const e = k && matrix ? matrix[k] : null;
+  if (!e || e.km == null) return { km: null, lage: LAGE.UNBEKANNT, quelle: "", am: "" };
+  return { km: e.km, lage: e.lage || LAGE.UNBEKANNT, quelle: e.quelle || "", am: e.am || "" };
+}
+
+export function matrixSchreiben(matrix, kriterien, eintrag) {
+  const k = distanzSchluessel(kriterien);
+  if (!k) return { ...(matrix || {}) };
+  return { ...(matrix || {}), [k]: distanzEintrag(eintrag) };
+}
+
+/** Les trajets qui MANQUENT — la file de remplissage en tâche de fond.
+ *  Une case déjà connue n'y revient pas ; une case `unbekannt` y revient,
+ *  parce que « on a essayé et on n'a pas su » n'est pas « on sait ». */
+export function fehlendeStrecken(matrix, { mitarbeiter = [], baustellen = [] } = {}) {
+  const m = matrix || {};
+  const offen = [], gesehen = new Set();
+  const pruefen = (art, von, nach) => {
+    const k = distanzSchluessel({ art, von, nach });
+    if (!k || gesehen.has(k)) return;
+    gesehen.add(k);
+    const e = m[k];
+    if (e && e.km != null) return;          // deja connue
+    offen.push({ schluessel: k, art, von, nach });
+  };
+  for (const ma of mitarbeiter || []) {
+    const start = ma && (ma.start || ma.adresse);
+    if (!start) continue;                    // sans adresse, rien a calculer
+    for (const b of baustellen || []) if (b) pruefen(MATRIX_ART.MA_BAU, start, b);
+  }
+  const liste = (baustellen || []).filter(Boolean);
+  for (let i = 0; i < liste.length; i++)
+    for (let j = i + 1; j < liste.length; j++)
+      pruefen(MATRIX_ART.BAU_BAU, liste[i], liste[j]);
+  return offen;
+}
+
+/** Le rythme, décidé sans horloge cachée : l'appelant fournit `jetzt` et la
+ *  date du dernier appel. Rend `{ darf, wartenMs }`.
+ *
+ *  Pourquoi pas un `setTimeout` ici : une file qui tient sa propre horloge
+ *  ne se teste pas, et se met à tourner toute seule quand l'écran se ferme. */
+export function darfGeoAufrufen({ letzterAufruf = 0, jetzt = 0, pauseMs = GEO_PAUSE_MS } = {}) {
+  const warten = Math.max(0, (+letzterAufruf || 0) + pauseMs - (+jetzt || 0));
+  return { darf: warten === 0, wartenMs: warten };
+}
