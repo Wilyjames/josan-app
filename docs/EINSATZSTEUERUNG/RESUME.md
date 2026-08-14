@@ -1,50 +1,53 @@
 # CAPSULE — Einsatzsteuerung 360°
 
-**Étape** E0 SOCLE · **Unité** U0.1 (l'identifiant sur la Schicht) · **TICK OUVERT**
-Prochain défaut libre : **n152** (la série vient du dépôt, elle ne repart pas de 1)
+**Étape** E0 SOCLE · **Unité close** U0.1 · **Curseur → U0.2**
+Prochain défaut libre : **n153** (n152 consommé, série globale du dépôt)
 
-## Ce que U0.1 doit prouver
-Deux Mitarbeiter portant le même nom : le coût et la note tombent sur le bon.
-Écrire les deux (nom + `maId`), lire l'identifiant d'abord, retomber sur le nom
-pour les semaines anciennes. **Aucune migration** des semaines enregistrées.
+## U0.1 — CLOS, PASS-JOUE (build `HWChQlnZ`)
+La Schicht porte le `maId` à côté du nom. Écrit par `setP`, transporté par les
+trois chemins de sérialisation, lu par `personDerZelle` (identifiant d'abord,
+nom ensuite pour les semaines anciennes, **aucune migration**).
+Défaut **n152** trouvé À L'ÉCRAN : le datalist rendait « Daniel Hebinger »
+deux fois → l'identifiant s'écrivait quand il ne sert à rien et jamais quand
+il sert. `namensListe` distingue les homonymes, et eux seuls.
+Chiffres : liste 5 noms nus inchangée · `★ 4.6` disparaît quand on désigne
+l'autre Daniel · Teddy Noumsi garde `★ 3.2` · console 0 · réseau 0 4xx/5xx ·
+suite 371 fichiers / 6456 tests / 0 échec.
+**Garde G8 armée** (bancs F1, F3, F5, F9, F10).
 
-## Déjà prouvé (chiffres, pas adjectifs)
-- `src/modules/einsatzsteuerung/logic.js` écrit — pur, 119 lignes.
-- Banc `__tests__/u0-1-maid-auf-der-schicht.test.js` — 8 familles F1→F8.
-- eslint sur les 7 fichiers touchés : **EXIT=0** (lu nu, pas au travers d'un tube).
-- Suite, tentative 1 : **ROUGE, 6 échecs** — 2 trouvailles réelles, corrigées :
-  ① `unpackWeek` inventait `maId:""`/`abMaId:""` sur des cellules qui n'en
-     avaient jamais eu → cassait l'invariant « aller-retour sans perte ».
-     Corrigé : les identifiants ne sont restitués que si `x.length>4`.
-  ② trois motifs allemands neufs sans leurs 5 traductions (I6) → ajoutés
-     dans `src/i18n.auto.js` (fr/en/tr/pl/ro), et la phrase interpolée
-     « N Mitarbeiter heißen so » est devenue une phrase FIXE + `anzahl`.
-- Tentative 2 en cours (tâche `bcnwcyfoc`).
-
-## Fichiers modifiés, non commités
-`src/modules/einsatzsteuerung/logic.js` (neuf) · `.../__tests__/u0-1-…test.js` (neuf)
-`src/lib/woche.js` (pack/unpack, index 4-5) · `src/lib/vortag.js` (2e porte d'écriture)
-`src/lib/demoData.js` · `src/data/repositories/planung.js` (3e chemin, sidecar backend)
-`src/i18n.auto.js` · `src/legacy/App.jsx` (appel seulement : setP, delP, Tag leeren,
-addP, noteChip, teamKost)
+## U0.2 — L'UNITÉ SUIVANTE, à ouvrir maintenant
+UNE porte pour la couche A : `darfEingeplantWerden(ma, schicht) -> {erlaubt, gruende[]}`
+dans `src/modules/einsatzsteuerung/logic.js`, appelée par l'écran ET par `setP`.
+Elle doit **absorber** les verrous existants, pas les dupliquer :
+`planbarGrund` (App.jsx ~2536) · `absenzGrund` (App.jsx ~2552) · `inSchulung`
+(dans absenzGrund) · `isAbsent` · `verfuegbar!=nein` · `busy`.
+PREUVE EXIGÉE : retirer un verrou DANS la porte → l'écran et `setP` changent
+ENSEMBLE. Garde **G1**.
+Note utile : `setP` résout déjà l'identifiant en tête (fait en U0.1) — la porte
+doit recevoir la personne RÉSOLUE, pas une chaîne.
 
 ## Action suivante exacte
-1. lire `$SCRATCH/vitest.log` — le code de sortie **nu**, jamais au travers d'un tube.
-2. si vert : `npm run deploy` en tâche de fond, puis g6 (`?cb=<BUILD>`, vérifier que
-   le chunk chargé est bien `index-<BUILD>.js`), puis g7 mesure à l'écran.
-3. commit d'une seule unité, français sans accents.
+1. lire `planbarGrund` + `absenzGrund` dans `src/legacy/App.jsx` (~2536-2570)
+   et `kandidatenBefund`/`gesperrt` dans `src/lib/planungsAssistent.js`.
+2. écrire le banc `__tests__/u0-2-eine-tuer.test.js` AVANT le code.
+3. `npx eslint …` puis `npx vitest run > $SCRATCH/vitest.log; echo EXIT=$?`
+   — **lire le code de sortie dans le fichier, jamais la valeur annoncée par
+   le harness** : `; echo` en fin de ligne rend toujours 0 (piège vécu 2×
+   aujourd'hui, et déjà vécu le 12.08 en production).
 
-## Navigateur
-Aucun onglet ouvert. Profil d'origine à restaurer : **aucun changement de profil
-n'a encore été fait**. Cible : https://josan-cockpit.de
+## Navigateur — état à reprendre tel quel
+Onglet `seed` sur `https://josan-cockpit.de`, **connecté** (`wilfried_r@yahoo.fr`).
+Profil `master` — JAMAIS changé, donc rien à restaurer.
+Mode démo : **éteint** (vérifié `sessionStorage.josan_demo === null`).
+Pour mesurer un homonyme : Stammdaten → `+ Mitarbeiter` → nom identique +
+adresse différente, EN DEUX FRAPPES (la tabulation dans `type` ne change pas
+de champ — elle atterrit dans le nom).
+Aucun objet `P-*` en production : la démo vit en mémoire.
 
-## Gardes armées par cette unité
-**G8** (l'homonyme reçoit le coût/lit/note d'un autre) — banc F1, F3, F5.
-Effet de bord assumé : `teamKost` lisait `gemeldet ∥ abgerechnet`, à l'envers de la
-convention maison (`weekEinsaetze` : `abgerechnet ∥ gemeldet`). Aligné en passant,
-à mesurer à l'écran avant d'en faire un défaut numéroté.
+## Tâches de fond / fichiers
+Aucune tâche en cours. Arbre propre au commit `43e17a9`.
 
 ## Trois derniers commits
+43e17a9 E0 U0.1 : la Schicht porte le maId, et l ecran sait dire lequel
 a5bc798 capsule autopilot : TEST 52 clos, curseur 53, TEST 53 arme
 9ab6311 DEFAUT n151 : un conducteur sans permis, accepte sans un mot
-801e767 capsule : TEST 52 en cours, les trois pas exacts pour trancher la synchro
