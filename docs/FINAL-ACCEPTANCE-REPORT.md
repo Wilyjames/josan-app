@@ -27,6 +27,7 @@ Ce rapport se remplit **au fur et à mesure**. Il n'est complet qu'au TEST 60.
 | 12 | Confirmation de toute la semaine | **PASS** | 3 Schichten → `✓✓ Ganze Woche bestätigen` → **`1/1 · 22:30 h`** · 4ᵉ ajoutée après → **`0/1 · 22:30 h`** et `30:00 h geplant` : les 22:30 h confirmées **ne bougent pas**, la nouvelle reste à confirmer | Aucune |
 | 13 | Team vom Vortag | **PASS** | Modifs posées (`08:00-16:00 → 05:00-13:00`, `100 SI → 150 SA`, `abgerechnet als`) · `Team vom Vortag` appliqué : **rien écrasé** · après rechargement, les trois valeurs identiques en base | Aucune |
 | 14 | Présence réelle | **PASS** sur son point central · circuit SAKRA→LNB→EL non parcouru | 3 cas saisis : présent `✓ DURCHGEFÜHRT`, absent `⛔ Nicht erschienen`, remplacé `⛔ Durch andere Person ersetzt` — chacun avec acteur et date · **Lohn : les deux non-effectués n'y figurent pas** (`168,75 €` pour le seul présent) · Prüfassistent : « 1 Schicht mit Stunden, aber ohne Durchführungs-Nachweis » | Aucune |
+| 15 | Leistungsnachweis | **PASS** | `T8` **storniert → absente** du LN · `T6` **Ausfall unbezahlt → présente** (LN dû) · `T10` normale → présente · alerte `🚨 3 Schicht(en) OHNE Leistungsnachweis` qui remonte jusqu'au Mitarbeiter · personne effective = `abgerechnet ∥ gemeldet` | Aucune |
 
 ---
 
@@ -840,3 +841,50 @@ lecture du miroir était périmée**. Après le toast trop rapide (TEST 5) et
 l'`innerText` en retard (TEST 12), c'est la troisième fois que mon instrument
 ment et non l'app. La règle qui s'impose : **quand la donnée et l'écran
 divergent, c'est l'écran qui fait foi pour un test d'écran.**
+
+
+## TEST 15 — Leistungsnachweis · **PASS**
+
+Mesuré sur la semaine KW 33, avec les quatre statuts déjà en place :
+
+| Schicht | statut | au périmètre LN |
+|---|---|---|
+| `T8-BAU-KASKADE` | **storniert** | **absente** |
+| `T6-BAU-AUSFALL` | **Ausfall unbezahlt** | **présente** |
+| `T10-BAU-CONFIRM` | normale, confirmée | présente |
+| `T4-BAU-STORNO` | mardi storniert, vendredi actif | présente — par son vendredi |
+
+La discrimination est exactement celle qu'il faut : **une vacation annulée ne
+doit aucun justificatif ; une Ausfallschicht, si.** Elle a eu lieu au sens
+contractuel — quelqu'un doit dire pourquoi elle n'a pas produit de prestation.
+
+```
+🚨 3 Schicht(en) OHNE Leistungsnachweis — solange nicht bearbeitet,
+   warnt es auch beim Mitarbeiter (Sakra/BÜP).
+```
+
+L'alerte ne reste pas chez le gestionnaire : elle **remonte jusqu'à la personne
+qui doit fournir le document**.
+
+### La règle, et le défaut qu'elle porte en mémoire
+
+```js
+export const lnRelevant = (e) =>
+  !!(e && ((e.wirk && (e.wirk.zaehlt || e.unbestaetigt))
+    || /^Ausfallschicht/i.test(clean(e.status))));
+```
+
+Le `|| e.unbestaetigt` mérite son commentaire, qui dit un défaut passé :
+
+> « la confirmation commande la PAIE du Mitarbeiter, pas la FACTURE au client :
+> le travail a été fait. Sans ce drapeau, un simple oubli de clic sortait la
+> Schicht du périmètre LN — plus personne ne réclamait son justificatif, et
+> **le chantier devenait non facturable sans que rien ne l'annonce**. »
+
+Deux questions distinctes — « faut-il payer ? » et « faut-il facturer ? » — que
+le même clic aurait autrement tranchées ensemble.
+
+**Personnes et heures réelles** : la personne effective d'une ligne est
+`abgerechnet ∥ gemeldet` (`lib/woche.js`), donc le remplaçant prime sur le
+remplacé — vérifié au code, et cohérent avec le TEST 14 où `T14-MA-C` porte le
+motif « Durch andere Person ersetzt ».
