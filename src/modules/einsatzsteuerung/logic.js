@@ -313,6 +313,104 @@ export const sperrText = (gruende, tt = (x) => x, datumLabel = null) => {
   }).join(", ");
 };
 
+// ============================================================
+//  U0.3 — L'ÉTAT DE DONNÉE SUR CHAQUE NOMBRE.
+//
+//  Prérequis 3 du concept (C3). Le problème qu'il ferme est déjà dans
+//  l'app : `calcFuelWeek` compte ses échecs (`fails`) — il SAIT donc qu'il
+//  ne sait pas — mais son total sort comme un nombre ordinaire. À l'écran,
+//  un zéro qui veut dire « je n'ai pas la donnée » et un zéro qui veut dire
+//  « ça ne coûte rien » s'écrivent exactement pareil. Le premier fait
+//  budgéter dans le vide.
+//
+//  Quatre états, et une règle d'agrégation qui ne ment pas :
+//   · un poste inconnu SORT du calcul — il n'est jamais compté zéro ;
+//   · il est NOMMÉ dans le total, avec son motif ;
+//   · un total dont tout est inconnu vaut `null`, pas 0 ;
+//   · un total ne peut pas être plus sûr que la moins sûre de ses parties.
+//
+//  Et la règle de D2 : `geschätzt` s'AFFICHE mais ne DÉPARTAGE jamais.
+//  « Un écart de 3 € calculé sur une moyenne d'entreprise n'est pas un
+//  écart : c'est du bruit qu'on habille en décision. »
+// ============================================================
+export const LAGE = {
+  GEMESSEN: "gemessen",       // relevé sur cette chose-là. Peut départager.
+  BERECHNET: "berechnet",     // déduit de données saisies. Peut départager.
+  GESCHAETZT: "geschaetzt",   // moyenne maison. S'affiche, ne départage pas.
+  UNBEKANNT: "unbekannt",     // on ne sait pas. N'est ni 0 ni 100.
+};
+
+// L'ordre de force. C'est lui qui décide de tout : le total prend le rang
+// du plus faible de ses postes.
+export const LAGE_RANG = {
+  [LAGE.GEMESSEN]: 3,
+  [LAGE.BERECHNET]: 2,
+  [LAGE.GESCHAETZT]: 1,
+  [LAGE.UNBEKANNT]: 0,
+};
+
+/** Départager deux candidats sur ce nombre est-il honnête ?
+ *  Non dès qu'on descend sous `berechnet` — D2. */
+export const darfRanken = (lage) => (LAGE_RANG[lage] || 0) >= LAGE_RANG[LAGE.BERECHNET];
+
+/** Un poste du total. `betrag` est `null` quand l'état est `unbekannt` —
+ *  et on le force, pour qu'un appelant distrait ne puisse pas glisser un 0
+ *  sous une étiquette « inconnu ». */
+export function posten(name, betrag, lage = LAGE.UNBEKANNT, grund = "") {
+  const unbekannt = lage === LAGE.UNBEKANNT || betrag == null || !Number.isFinite(Number(betrag));
+  return {
+    name: clean(name),
+    betrag: unbekannt ? null : Number(betrag),
+    lage: unbekannt ? LAGE.UNBEKANNT : lage,
+    grund: clean(grund),
+  };
+}
+
+/** Le total, et ce qu'il sait de lui-même.
+ *  `vollstaendig` : aucun poste ne manque.
+ *  `vergleichbar` : ce total a le droit d'être opposé à un autre — donc
+ *    complet ET assez solide pour départager. Un total troué qui se
+ *    compare est le retournement le plus dangereux de tout ce cockpit :
+ *    celui dont on ignore l'Unterkunft passerait pour le moins cher. */
+export function summe(postenListe) {
+  const liste = (postenListe || []).filter(Boolean);
+  const bekannt = liste.filter((p) => p.lage !== LAGE.UNBEKANNT && p.betrag != null);
+  const fehlend = liste.filter((p) => p.lage === LAGE.UNBEKANNT)
+    .map((p) => ({ name: p.name, grund: p.grund }));
+
+  // Rien de connu → `null`. Surtout pas 0 : « ça ne coûte rien » et « je ne
+  // sais pas » ne doivent jamais s'écrire du même caractère.
+  const betrag = bekannt.length ? bekannt.reduce((s, p) => s + p.betrag, 0) : null;
+
+  // Le maillon le plus faible commande — y compris les postes manquants,
+  // qui tirent l'ensemble vers `unbekannt`.
+  const rang = liste.length
+    ? Math.min(...liste.map((p) => LAGE_RANG[p.lage] ?? 0))
+    : LAGE_RANG[LAGE.UNBEKANNT];
+  const lage = Object.keys(LAGE_RANG).find((k) => LAGE_RANG[k] === rang) || LAGE.UNBEKANNT;
+
+  const vollstaendig = fehlend.length === 0;
+  return {
+    betrag, lage, vollstaendig, fehlend, posten: liste,
+    vergleichbar: vollstaendig && betrag != null && darfRanken(lage),
+  };
+}
+
+/** La phrase du concept : « ca. 274 EUR, ohne Unterkunft — Adresse fehlt ».
+ *  Un total sûr et complet ne dit rien de plus : si tout nombre s'affichait
+ *  « ca. », l'avertissement cesserait de vouloir dire quoi que ce soit. */
+export function lageText(s, { einheit = "", tt = (x) => x, dezimalen = 0 } = {}) {
+  if (!s) return "";
+  const zahl = s.betrag == null ? "—" : s.betrag.toFixed(dezimalen);
+  const kopf = s.betrag == null
+    ? `${tt("unbekannt")}${einheit ? ` (${einheit})` : ""}`
+    : `${s.lage === LAGE.GEMESSEN && s.vollstaendig ? "" : `${tt("ca.")} `}${zahl}${einheit ? ` ${einheit}` : ""}`;
+  if (!s.fehlend.length) return kopf;
+  const namen = s.fehlend.map((f) => f.name).filter(Boolean).join(", ");
+  const gruende = [...new Set(s.fehlend.map((f) => f.grund).filter(Boolean))].join(", ");
+  return `${kopf}, ${tt("ohne")} ${namen}${gruende ? ` — ${gruende}` : ""}`;
+}
+
 // La cellule vide, en un seul endroit. Elle était écrite à la main dans six
 // fichiers ; deux d'entre eux servent à EFFACER une case (`delP`, « Tag
 // leeren ») et auraient laissé l'identifiant derrière eux — une case sans

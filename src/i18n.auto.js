@@ -1,6 +1,9 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "ca.": "env.",
+    "ohne": "sans",
+    "unbekannt": "inconnu",
     "Mitarbeiter nicht mehr vorhanden": "Ce collaborateur n'existe plus",
     "Kein Mitarbeiter mit diesem Namen": "Aucun collaborateur de ce nom",
     "Mehrere Mitarbeiter mit diesem Namen": "Plusieurs collaborateurs portent ce nom",
@@ -4173,6 +4176,9 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "ca.": "approx.",
+    "ohne": "without",
+    "unbekannt": "unknown",
     "Mitarbeiter nicht mehr vorhanden": "Employee no longer exists",
     "Kein Mitarbeiter mit diesem Namen": "No employee with this name",
     "Mehrere Mitarbeiter mit diesem Namen": "Several employees share this name",
@@ -8345,6 +8351,9 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "ca.": "yakl.",
+    "ohne": "hariç",
+    "unbekannt": "bilinmiyor",
     "Mitarbeiter nicht mehr vorhanden": "Çalışan artık mevcut değil",
     "Kein Mitarbeiter mit diesem Namen": "Bu isimde çalışan yok",
     "Mehrere Mitarbeiter mit diesem Namen": "Bu isimde birden fazla çalışan var",
@@ -12517,6 +12526,9 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "ca.": "ok.",
+    "ohne": "bez",
+    "unbekannt": "nieznane",
     "Mitarbeiter nicht mehr vorhanden": "Pracownik już nie istnieje",
     "Kein Mitarbeiter mit diesem Namen": "Brak pracownika o tym nazwisku",
     "Mehrere Mitarbeiter mit diesem Namen": "Kilku pracowników o tym samym nazwisku",
@@ -16689,6 +16701,9 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "ca.": "aprox.",
+    "ohne": "fără",
+    "unbekannt": "necunoscut",
     "Mitarbeiter nicht mehr vorhanden": "Angajatul nu mai există",
     "Kein Mitarbeiter mit diesem Namen": "Niciun angajat cu acest nume",
     "Mehrere Mitarbeiter mit diesem Namen": "Mai mulți angajați cu acest nume",

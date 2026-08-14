@@ -320,3 +320,79 @@ connecté). Les valeurs sont relevées `verbatim` à l'écran.
 **Garde armée : G1** — le cockpit montre vert, l'écriture refuse.
 Bancs F3 (symétrie) et F4 (retirer un verrou change les deux côtés).
 Aucun objet `P-*` en production : la démo vit en mémoire.
+
+---
+
+## E0 · U0.3 — l'état de donnée sur chaque nombre
+
+**Ce que l'unité devait poser.** Prérequis 3 (C3) : `gemessen |
+berechnet | geschaetzt | unbekannt`, et la règle d'agrégation — « un total
+qui contient un `unbekannt` LE DIT : *ca. 274 EUR, ohne Unterkunft —
+Adresse fehlt*. `unbekannt` n'est jamais 0, jamais 100, jamais silencieux. »
+
+**Le mensonge que ça ferme, et il existe déjà.** `calcFuelWeek`
+(`src/lib/geld.js:124`) compte ses échecs dans `fails` — il SAIT donc qu'il
+ne sait pas — mais son total sort comme un nombre ordinaire. À l'écran, un
+zéro qui veut dire « je n'ai pas la donnée » et un zéro qui veut dire « ça
+ne coûte rien » s'écrivent du même caractère. Le premier fait budgéter dans
+le vide.
+
+### Les quatre règles
+
+1. un poste `unbekannt` **sort du calcul** — jamais compté zéro ;
+2. il est **nommé** dans le total, avec son motif ;
+3. un total dont tout est inconnu vaut **`null`**, pas 0 ;
+4. un total ne peut pas être **plus sûr** que la moins sûre de ses parties
+   (`LAGE_RANG`, le minimum commande).
+
+Et la règle de D2, posée ici parce qu'elle est une propriété du type :
+`darfRanken(lage)` — `gemessen` et `berechnet` peuvent départager,
+`geschaetzt` et `unbekannt` non.
+
+### `vergleichbar` — la distinction qui compte
+
+Deux totaux affichent `300 €` : l'un est complet, l'autre ignore
+l'Unterkunft. S'ils se comparent, **celui dont on sait le moins gagne**.
+C'est la garde **G2** vue depuis les nombres au lieu des notes, et c'est le
+retournement que le concept nomme « le plus dangereux de toute cette
+refonte ». D'où deux drapeaux distincts : `vollstaendig` (rien ne manque) et
+`vergleichbar` (complet **et** assez solide pour départager). Un total troué
+s'affiche ; il refuse d'être opposé à un autre.
+
+### Ce que j'ai gardé HORS de cette unité
+
+Le seuil de discernabilité de 10 % (D2, « sous 10 % de l'estimation le
+cockpit écrit *gleichwertig* »). Il appartient à U5.2 : ici il n'aurait rien
+à comparer. Poser une constante sans son usage, c'est poser une décision que
+personne ne relira au moment où elle comptera.
+
+### Porte (GATE)
+
+| | Mesure |
+|---|---|
+| g1 banc | `u0-3-datenlage.test.js`, 8 familles F1→F8 |
+| g2 eslint | `LINT_EXIT=0` |
+| g3 suite | **373 fichiers · 6 471 tests · 0 échec** · `VITEST_EXIT=0` lu nu |
+| I6 | `ca.` · `ohne` · `unbekannt` ajoutés en fr/en/tr/pl/ro |
+
+**Verdict U0.3 : PASS-MESURE.** Unité de logique pure, sans surface d'écran :
+son premier affichage réel arrive à **U5.4**, quand un total composé
+s'affiche pour de bon. C'est la forme que la porte autorise (g7) et l'étape
+E0 porte déjà deux `PASS-JOUE` (U0.1, U0.2). Ce n'est pas « joué » et ce
+n'est pas écrit comme tel — un banc n'est pas un navigateur.
+
+### g6 · g8 — build `DeJDf5Ye` vérifié en production
+
+`https://josan-cockpit.de/?cb=DeJDf5Ye` · chunk chargé : `index-DeJDf5Ye.js`.
+Profil `master` (non modifié), démo entrée puis sortie.
+
+Une unité pure n'a pas de dispense de **non-régression**. Les deux sondes
+voisines rejouées sur le nouveau build :
+
+| sonde | résultat |
+|---|---|
+| n°152 — liste de noms | `["Daniel Hebinger","Teddy Noumsi","Franck Nami","Mesut Akbas","Bertan Bogazkaya"]` — 5 noms nus, inchangée |
+| U0.2 — la porte | `⛔ Teddy Noumsi kann nicht eingeplant werden — Urlaub genehmigt · 20.08.26`, cellule restée vide |
+
+Console : aucune erreur. Le fichier `logic.js` a grossi de trois unités sans
+que les deux gardes déjà armées (G8, G1) ne bougent d'un caractère.
