@@ -28,6 +28,8 @@ import { clean } from "../../lib/format.js";
 import { maPlanbar, funktionenVon, PRUEF_LABEL } from "../verwaltung/logic.js";
 // U1.1 : le Befund APPELLE ce qui existe. `maUnterkunftAm` reste chez elle.
 import { maUnterkunftAm } from "../unterkunft/logic.js";
+// U2.3 : la note evenementielle vient du module Notation et y RESTE.
+import { zuverlaessigkeitWert } from "../notation/logic.js";
 // U2.1 : les POIDS restent ou ils sont — cette unite ouvre le scalaire,
 // elle ne deplace pas un seul chiffre.
 import { GEWICHT, SCHEIN_GEWICHT, qualifikationFuer } from "../../lib/planungsAssistent.js";
@@ -1012,6 +1014,76 @@ export const ALT_BEWERTUNG_LABEL = "alte Bewertung (bis 14.08.2026)";
 export function notenBeitrag(note) {
   const n = note == null || !Number.isFinite(Number(note)) ? 100 : Number(note);
   return Math.max(0, Math.min(100, n)) * NOTE_GEWICHT_PRO_PUNKT;
+}
+
+// ------------------------------------------------------------
+//  E2 · U2.3 — LA RÈGLE DE COUVERTURE. GARDE G2.
+//
+//  D1-③ : « `zuverlaessigkeitWert` part de 100. Sans événement, tout le
+//  monde est à 100 — donc celui dont on n'a rien enregistré passerait DEVANT
+//  celui qui a un incident documenté. C'est le retournement le plus
+//  dangereux de toute cette refonte : ne rien savoir de quelqu'un
+//  deviendrait un avantage. »
+//
+//  La règle n'est pas inventée pour l'occasion : c'est la garde déjà écrite
+//  pour les Scheine (`planungsAssistent.js:72-79`) — « si personne n'a le
+//  titre enregistré, on garde tout le monde et on dit que le fichier est
+//  muet ». Même situation, même réponse : **quand la donnée est trop rare
+//  pour départager, on ne départage pas, et on l'annonce.**
+//
+//  Pourquoi la MÉDIANE et pas 100, ni 0 :
+//   · 100 ferait de l'ignorance un mérite — le danger lui-même ;
+//   · 0 ferait de l'ignorance une faute, ce qui est aussi faux et bien plus
+//     injuste : personne ne choisit de n'avoir aucun dossier ;
+//   · la médiane place l'inconnu AU MILIEU du groupe comparé. C'est la seule
+//     position qui n'affirme rien — ni mérite, ni reproche.
+// ------------------------------------------------------------
+export const ABDECKUNG_SCHWELLE = 0.5;
+export const ABDECKUNG_AUS_TEXT = "Zuverlässigkeit nicht berücksichtigt";
+export const ABDECKUNG_UNBEKANNT = "unbekannt";
+
+const median = (zahlen) => {
+  const a = [...zahlen].sort((x, y) => x - y);
+  if (!a.length) return null;
+  const m = Math.floor(a.length / 2);
+  return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+};
+
+/** La dimension « fiabilité » pour UNE comparaison.
+ *  `kandidaten` : [{ maId, ereignisse }] — les événements de notation de
+ *  chacun, tels que le module Notation les tient.
+ *  Rend `{aktiv, mitDaten, ohneDaten, gesamt, text, werte:Map}` — et `werte`
+ *  marque chaque inconnu comme tel. */
+export function zuverlaessigkeitsDimension(kandidaten) {
+  const liste = (kandidaten || []).filter((k) => k && k.maId);
+  const gesamt = liste.length;
+  const mit = liste.filter((k) => (k.ereignisse || []).length > 0);
+  const mitDaten = mit.length;
+  const ohneDaten = gesamt - mitDaten;
+
+  const werte = new Map();
+  // Une comparaison sans candidat ne compare rien : dimension éteinte, et
+  // ce n'est pas une exception.
+  const aktiv = gesamt > 0 && (mitDaten / gesamt) >= ABDECKUNG_SCHWELLE;
+
+  if (!aktiv) {
+    for (const k of liste) werte.set(k.maId, { wert: null, unbekannt: true });
+    return { aktiv, mitDaten, ohneDaten, gesamt, werte,
+      text: gesamt ? ABDECKUNG_AUS_TEXT : "" };
+  }
+
+  const bekannt = mit.map((k) => zuverlaessigkeitWert(k.ereignisse));
+  const mitte = median(bekannt);
+  liste.forEach((k, i) => {
+    const hat = (k.ereignisse || []).length > 0;
+    werte.set(k.maId, hat
+      ? { wert: zuverlaessigkeitWert(k.ereignisse), unbekannt: false }
+      // JAMAIS 100 : la médiane du groupe comparé, qui n'affirme rien.
+      : { wert: mitte, unbekannt: true });
+    void i;
+  });
+
+  return { aktiv, mitDaten, ohneDaten, gesamt, werte, text: "" };
 }
 
 // La cellule vide, en un seul endroit. Elle était écrite à la main dans six

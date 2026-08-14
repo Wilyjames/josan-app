@@ -1,6 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Zuverlässigkeit nicht berücksichtigt": "Fiabilité non prise en compte",
     "Hat sich gemeldet": "S'est déclaré disponible",
     "Schein für die Funktion": "Habilitation pour la fonction",
     "Nähe zur Baustelle": "Proximité du chantier",
@@ -4202,6 +4203,7 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Zuverlässigkeit nicht berücksichtigt": "Reliability not taken into account",
     "Hat sich gemeldet": "Volunteered for the day",
     "Schein für die Funktion": "Certificate for the role",
     "Nähe zur Baustelle": "Distance to the site",
@@ -8403,6 +8405,7 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Zuverlässigkeit nicht berücksichtigt": "Güvenilirlik dikkate alınmadı",
     "Hat sich gemeldet": "Müsait olduğunu bildirdi",
     "Schein für die Funktion": "Görev için belge",
     "Nähe zur Baustelle": "Şantiyeye yakınlık",
@@ -12604,6 +12607,7 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Zuverlässigkeit nicht berücksichtigt": "Rzetelność nieuwzględniona",
     "Hat sich gemeldet": "Zgłosił gotowość",
     "Schein für die Funktion": "Uprawnienie do funkcji",
     "Nähe zur Baustelle": "Bliskość budowy",
@@ -16805,6 +16809,7 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Zuverlässigkeit nicht berücksichtigt": "Fiabilitate neluată în calcul",
     "Hat sich gemeldet": "S-a anunțat disponibil",
     "Schein für die Funktion": "Certificat pentru funcție",
     "Nähe zur Baustelle": "Apropierea de șantier",

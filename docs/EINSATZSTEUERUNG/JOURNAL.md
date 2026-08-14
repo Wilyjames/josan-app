@@ -1382,3 +1382,87 @@ deux classements côte à côte sur une semaine réelle, divergences consignées
 **Verdict U2.2 : PASS-MESURE.** Unité de doctrine et de conversion, sans
 surface d'écran ni effet en production à ce stade. Il n'y a rien à jouer :
 prétendre le contraire serait maquiller un hash identique en livraison.
+
+---
+
+## E2 · U2.3 — la règle de couverture. **GARDE G2 ARMÉE.**
+
+**D1-③ du concept, cité :** « `zuverlaessigkeitWert` part de 100. Sans
+événement, tout le monde est à 100 — donc celui dont on n'a rien enregistré
+passerait DEVANT celui qui a un incident documenté. **C'est le retournement
+le plus dangereux de toute cette refonte** : ne rien savoir de quelqu'un
+deviendrait un avantage. »
+
+### La règle n'est pas inventée pour l'occasion
+
+C'est la garde déjà écrite pour les Scheine (`planungsAssistent.js:72-79`) :
+« si personne n'a le titre enregistré, on garde tout le monde et on dit que
+le fichier est muet ». Même situation, même réponse — **quand la donnée est
+trop rare pour départager, on ne départage pas, et on l'annonce.**
+
+Seuil : **moins de 50 %** des candidats porteurs d'au moins un événement →
+dimension **éteinte** pour cette comparaison, et le tiroir le dit.
+
+### Pourquoi la MÉDIANE, et ni 100 ni 0
+
+· **100** ferait de l'ignorance un **mérite** — le danger lui-même ;
+· **0** en ferait une **faute**, ce qui est aussi faux et bien plus injuste :
+  personne ne choisit de n'avoir aucun dossier ;
+· **la médiane** place l'inconnu AU MILIEU du groupe comparé. C'est la seule
+  position qui **n'affirme rien** — ni mérite, ni reproche.
+
+### La garde G2, mesurée
+
+| | note | contribution |
+|---|---|---|
+| inconnu **avant** U2.3 | 100 | **40 pts** — battait tout le monde |
+| inconnu **après** | médiane **85** | **34 pts** |
+| dossier documenté (−5) | 95 | 38 pts |
+| dossier chargé (−25) | 75 | 30 pts |
+
+L'inconnu ne bat plus le bon dossier, et ne tombe pas sous le mauvais.
+
+### Deux bancs qui se contredisent — délibérément
+
+**U2.2/F5** constate qu'un inconnu bat un dossier documenté.
+**U2.3/F4** vérifie que ce n'est plus vrai.
+Ils encadrent la bascule : F5 mesure `zuverlaessigkeitWert` **brut**, F4
+mesure la valeur **après** la règle de couverture. La contradiction apparente
+est exactement la frontière que U2.3 installe. Si les deux portaient sur le
+même périmètre, l'un des deux mentirait.
+
+### Porte (GATE)
+
+| | Mesure |
+|---|---|
+| g1 banc | `u2-3-abdeckung.test.js`, 6 familles F1→F6 — vertes du premier coup |
+| g2 eslint | `LINT_EXIT=0` |
+| g3 suite | **6 529 tests · 0 échec** · `VITEST_EXIT=0` lu nu |
+| I6 | `Zuverlässigkeit nicht berücksichtigt` × 5 langues — existence vérifiée **par assertion** avant insertion, pas par coup d'œil |
+
+Le motif compte en **nombres** (`mitDaten`, `ohneDaten`, `gesamt`), jamais en
+pourcentage — même doctrine que le bandeau de U1.4. La phrase « für 5 von 7
+Kandidaten keine Daten » se compose de ces nombres côté écran ; le texte
+allemand reste **fixe** et traduisible, les chiffres voyagent à côté (leçon
+du n°152 : une phrase interpolée ne se traduit pas).
+
+### g5 · g6 — build `JnbjELS-`, et pourquoi il DIFFÈRE cette fois
+
+Contrairement à U2.2 (hash identique), le build change :
+`zuverlaessigkeitsDimension` importe `zuverlaessigkeitWert` du module
+Notation, donc le **graphe de dépendances a réellement changé** et le
+tree-shaking ne peut plus tout éliminer.
+
+La différence compte pour l'honnêteté du verdict : à U2.2 rien n'entrait
+dans le bundle et je l'ai écrit ; ici quelque chose entre vraiment dans le
+code livré, **même si aucun écran ne l'appelle encore**.
+
+Vérifié sur l'**onglet neuf** (`tab-1`, pas celui qui traîne depuis le
+matin) : chunk `index-JnbjELS-.js`, **console sans erreur**. Le nouvel import
+inter-modules ne casse rien au chargement — c'est précisément ce qu'un banc
+ne peut pas dire.
+
+**Verdict U2.3 : PASS-MESURE.** La règle de couverture n'a pas encore de
+surface d'écran (le tiroir l'affichera quand E2 branchera la dimension) ;
+elle est prouvée au banc et son chargement est vérifié en production.
+**Garde G2 armée.**
