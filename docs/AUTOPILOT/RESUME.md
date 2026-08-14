@@ -17,20 +17,19 @@ historique, date, heure.
 
     chemin connu : Material → 📷 QR-Verfolgung → 📦 Artikel →
                    carte P-TEST40-Kegel → « Ausgeben / Zurücknehmen »
-    TROUVE : il n'y a PAS de bouton Umbuchen dans Material — grep umbuch
-             src/modules/material/ ne rend rien, et c'est normal.
-             'umgebucht' est un STATUT posable dans l'Einsatzplanung
-             (catalogue MAT_STATUS, lib/woche.js:187). Le transfert A -> B
-             se joue donc au WOCHENPLAN, sur la ligne de materiel de la
-             Baustelle : changer la Baustelle et poser 'umgebucht'.
-    PREMIERE ACTION DE LA REPRISE : au Wochenplan KW 07/2027, la sortie QR
-             des 4 Kegel vers T12-A N'APPARAIT PAS dans la vue de la semaine,
-             et aucun select de statut materiel n'y est visible. Deux lectures,
-             NON TRANCHEES : (a) normal — le materiel se PLANIFIE au plan,
-             le QR enregistre les mouvements, deux objets distincts ;
-             (b) defaut de synchronisation, et alors la clause « Einsatztabelle »
-             du TEST 42 tombe. Trancher : planifier une ligne materiel sur
-             T12-A au Wochenplan, puis regarder si la sortie QR s'y rattache.
+    ETABLI (App.jsx:2932) : chaque Baustelle du Wochenplan porte son tableau
+             de materiel — Material | Mg. | Einheit | STATUS | STANDORT.
+             STATUS est un select alimente par MAT_STATUS (25 statuts, dont
+             'umgebucht'). Rebooker A -> B = changer le STANDORT et poser
+             'umgebucht' sur cette ligne. Pas de bouton « transferer ».
+    LE LIEN QR->PLAN EXISTE (App.jsx:2937) : tant qu'aucun statut n'est pose
+             a la main, la ligne du plan affiche le statut venant du QR, avec
+             la mention « QR · … ». Une saisie humaine l'emporte.
+    ACTION EXACTE : Wochenplan KW 07/2027 -> Baustelle T12-A -> ajouter une
+             ligne materiel « P-TEST40-Kegel » -> verifier qu'elle affiche
+             « QR · … » SANS saisie (clause Einsatztabelle) -> puis poser
+             STANDORT = T12-B et STATUS = umgebucht -> mesurer historique,
+             date, heure, responsable.
     piège        : le menu latéral se déploie par-dessus l'écran après
                    certains clics — scroll to top et re-cibler.
 
