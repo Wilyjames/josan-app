@@ -28,7 +28,7 @@ import OfflineLeiste from "../components/OfflineLeiste.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";
 // U0.1 — l'identifiant sur la Schicht. Le monolithe n'appelle que : il ne
 // décide ni quel identifiant écrire, ni comment lire une cellule ancienne.
-import { ID_FELD, namensPatch, namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText } from "../modules/einsatzsteuerung/logic.js";
+import { ID_FELD, namensPatch, namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext } from "../modules/einsatzsteuerung/logic.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";
@@ -2086,6 +2086,21 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // (règle des hooks) ; openKasten est résolu à l'exécution du callback.
   useEffect(()=>{if(planZiel&&planZiel.bi!=null&&week&&week.blocks[planZiel.bi])openKasten(planZiel.bi);
   },[planZiel&&planZiel.t]);
+  // U1.2 — LE CONTEXTE DE PLANIFICATION, CONSTRUIT UNE FOIS.
+  // Place ICI, au-dessus du retour anticipe : c'est le dernier endroit ou un
+  // hook est legal dans ce composant. La version precedente reconstruisait
+  // l'objet a CHAQUE rendu — donc a chaque frappe — et chaque personne de
+  // chaque jour rebalayait tous les Antraege. La garde anti-echo de
+  // storage.js existe parce que des relectures effacaient les caracteres que
+  // les gens tapaient : un cockpit qui recalcule en permanence est une
+  // machine a relire. Le contexte est gele et porte ses index (G11).
+  const planKontext=useMemo(()=>planungsKontext({
+    stammdaten:data.stammdaten,
+    maDokumente:vw.maDokumente,dokumentTypen:vw.dokumentTypen,maFunktionen:vw.maFunktionen,
+    antraege,schulungen:vw.schulungen,verfuegbarkeit:verf,
+    qualis,arbzg,unterkuenfte,
+  }),[data.stammdaten,vw.maDokumente,vw.dokumentTypen,vw.maFunktionen,
+    antraege,vw.schulungen,verf,qualis,arbzg,unterkuenfte]);
   if(!week)return nurLesen?<Empty>{tt("Noch keine Woche vorhanden.")}</Empty>:(<Empty>
     <p style={{marginTop:0,fontWeight:700}}>{tt("Noch keine Woche vorhanden.")}</p>
     <div className="row2" style={{maxWidth:380,margin:"0 auto"}}>
@@ -2150,12 +2165,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // U0.2 — LE CONTEXTE DE LA PORTE UNIQUE. Un seul objet, deux appelants :
   // l'ecran (`gesperrt`) et l'ecriture (`setP`). Retirer un verrou ici le
   // retire des deux cotes — c'est tout l'objet de la garde G1.
-  // Pas de useMemo ici : ce composant a un retour anticipe au-dessus, un hook
-  // a cet endroit ne serait pas appele au meme rang a chaque rendu.
-  const tuerKontext={stammdaten:data.stammdaten,
-    maDokumente:vw.maDokumente||[],dokumentTypen:vw.dokumentTypen||[],
-    maFunktionen:vw.maFunktionen,antraege:antraege||[],
-    schulungen:vw.schulungen||[],verfuegbarkeit:verf||{}};
+  // U1.2 : plus d'objet neuf a chaque rendu — c'est LE contexte memoise
+  // ci-dessus, gele et indexe. Un seul objet pour l'ecran et l'ecriture.
+  const tuerKontext=planKontext;
   // La porte, figee sur ce contexte. `ma` est la personne RESOLUE (U0.1) :
   // deux homonymes ont chacun SES documents et SES formations.
   const tuer=(ma,dd,funktion)=>darfEingeplantWerden(ma,{datum:dd,funktion},tuerKontext);

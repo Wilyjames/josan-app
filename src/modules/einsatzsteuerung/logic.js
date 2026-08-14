@@ -261,8 +261,17 @@ const isoVon = (d) => {
  *  On applique donc ici la MÊME doctrine que pour les cellules :
  *  l'identifiant d'abord, le nom seulement pour les enregistrements qui
  *  n'en portent pas — les anciens, et ceux saisis par téléphone. */
-export function abwesenheitAm(antraege, ma, iso) {
+export function abwesenheitAm(quelle, ma, iso) {
   if (!ma || !iso) return null;
+  // U1.2 : un contexte construit porte son index. C'est une OPTIMISATION,
+  // jamais une deuxième règle — le banc F3 vérifie que l'index et le
+  // balayage disent exactement la même chose, sinon les deux divergeraient
+  // un jour et personne ne saurait laquelle fait foi.
+  if (quelle && quelle.__index) {
+    const l = quelle.__index.abw.get(ma.id) || quelle.__index.abwName.get(norm(ma.name)) || [];
+    return l.find((a) => imZeitraum(iso, a.von, a.bis)) || null;
+  }
+  const antraege = Array.isArray(quelle) ? quelle : (quelle && quelle.antraege);
   const n = norm(ma.name);
   return ((antraege || []).find((a) => {
     if (!a || !(a.typ === "urlaub" || a.typ === "krank") || a.status !== "genehmigt") return false;
@@ -276,8 +285,13 @@ export function abwesenheitAm(antraege, ma, iso) {
 
 /** La formation qui couvre ce jour, ou null. UNE implémentation, celle qui
  *  gère les périodes (`von`..`bis`) — la variante Map ne voyait qu'un jour. */
-export function schulungAm(schulungen, ma, iso) {
+export function schulungAm(quelle, ma, iso) {
   if (!ma || !iso) return null;
+  if (quelle && quelle.__index) {
+    const l = quelle.__index.sch.get(ma.id) || [];
+    return l.find((s) => imZeitraum(iso, s.von || s.datum, s.bis || s.von || s.datum)) || null;
+  }
+  const schulungen = Array.isArray(quelle) ? quelle : (quelle && quelle.schulungen);
   return ((schulungen || []).find((s) => s && s.mitarbeiterId === ma.id
     && imZeitraum(iso, s.von || s.datum, s.bis || s.von || s.datum))) || null;
 }
@@ -297,7 +311,7 @@ export function darfEingeplantWerden(ma, schicht, kontext) {
   // mais elle le DIT, pour que le Befund de E1 puisse le compter.
   if (!ma) return { erlaubt: true, gruende: [], unbekannt: true };
 
-  const abw = abwesenheitAm(k.antraege, ma, iso);
+  const abw = abwesenheitAm(k, ma, iso);
   if (abw) {
     gruende.push({
       code: SPERRE.ABWESEND,
@@ -306,7 +320,7 @@ export function darfEingeplantWerden(ma, schicht, kontext) {
     });
   }
 
-  const sch = schulungAm(k.schulungen, ma, iso);
+  const sch = schulungAm(k, ma, iso);
   if (sch) {
     gruende.push({
       code: SPERRE.SCHULUNG, text: "in Schulung", thema: sch.thema || "",
@@ -603,6 +617,92 @@ export function befund(kontext, entwurf) {
 
   void iso;
   return { a, b, d, erlaubt: a.length === 0, zahlen: { a: a.length, b: b.length, d: d.length } };
+}
+
+// ============================================================
+//  E1 · U1.2 — LE CONTEXTE SE CHARGE UNE FOIS.
+//
+//  Risque n°11 du registre §8 : « le glisser-déposer rame et la saisie
+//  s'efface ». Et le motif, qui n'est pas théorique dans cette maison :
+//  la garde anti-écho de `storage.js:126-138` existe parce que des
+//  relectures pendant la frappe EFFAÇAIENT LES CARACTÈRES QUE LES GENS
+//  TAPAIENT. Un cockpit qui recalcule en permanence est, par nature, une
+//  machine à relire.
+//
+//  D'où trois propriétés, et pas une de plus :
+//   · le contexte est une VALEUR — gelée, sans fonction, sans promesse.
+//     Rien dedans ne peut partir lire quoi que ce soit plus tard ;
+//   · il porte ses INDEX, construits une fois. Sans eux, chaque personne
+//     de chaque jour rebalayait tous les Anträge : sept jours × dix
+//     personnes × N demandes, à chaque frappe ;
+//   · l'index ne remplace pas la règle, il remplace le balayage. Le banc
+//     F3 vérifie que les deux disent la même chose — un index qui peut
+//     répondre autrement que le balayage est une deuxième règle qui
+//     s'ignore, et les deux finiront par diverger.
+// ============================================================
+export function planungsKontext(roh) {
+  const r = roh || {};
+  const abw = new Map(), abwName = new Map(), sch = new Map();
+
+  for (const a of (r.antraege || [])) {
+    if (!a || !(a.typ === "urlaub" || a.typ === "krank") || a.status !== "genehmigt") continue;
+    // Doctrine U0.1 : l'identifiant d'abord, le nom pour les enregistrements
+    // qui n'en portent pas (les anciens, et ceux saisis par téléphone).
+    const id = clean(a.mitarbeiterId);
+    if (id) { if (!abw.has(id)) abw.set(id, []); abw.get(id).push(a); }
+    else { const n = norm(a.name); if (!abwName.has(n)) abwName.set(n, []); abwName.get(n).push(a); }
+  }
+  for (const s of (r.schulungen || [])) {
+    const id = clean(s && s.mitarbeiterId);
+    if (!id) continue;
+    if (!sch.has(id)) sch.set(id, []);
+    sch.get(id).push(s);
+  }
+
+  return Object.freeze({
+    stammdaten: r.stammdaten || { mitarbeiter: [] },
+    maDokumente: r.maDokumente || [], dokumentTypen: r.dokumentTypen || [],
+    maFunktionen: r.maFunktionen, antraege: r.antraege || [],
+    schulungen: r.schulungen || [], verfuegbarkeit: r.verfuegbarkeit || {},
+    qualis: r.qualis || [], arbzg: r.arbzg || {}, unterkuenfte: r.unterkuenfte || [],
+    __index: Object.freeze({ abw, abwName, sch }),
+  });
+}
+
+/** Le Befund de TOUTE une semaine, à partir du contexte SEUL.
+ *  C'est la mesure du budget : si ceci dépasse 50 ms, le tiroir ne
+ *  recalcule plus que la Schicht ouverte — et il le dit. */
+export function wochenBefund(kontext, week) {
+  const schichten = [];
+  const zahlen = { a: 0, b: 0, d: 0 };
+  const w = week || {};
+  (w.blocks || []).forEach((b, bi) => {
+    if (!b) return;
+    for (let d = 0; d < 7; d++) {
+      const D = (b.days && b.days[d]) || {};
+      const titel = (b.titles && (b.titles[d] || b.titles.find(Boolean))) || "";
+      if (!(D.uhrzeit || D.kunde || D.anr || titel)) continue;
+      const posten = (b.pers || [])
+        .map((p) => (p && p.perDay && p.perDay[d]) || null)
+        .filter((z) => z && (clean(z.gemeldet) || clean(z.abgerechnet)))
+        .map((z) => ({ zelle: z, funktion: z.funktion }));
+      if (!posten.length) continue;
+      const r = befund(kontext, { datum: dayDateVon(w.monday, d), tag: d, baustelle: titel, posten });
+      schichten.push({ bi, tag: d, baustelle: titel, ...r });
+      zahlen.a += r.zahlen.a; zahlen.b += r.zahlen.b; zahlen.d += r.zahlen.d;
+    }
+  });
+  return { schichten, zahlen };
+}
+
+// Le lundi + n jours, sans dépendre de `lib/dates.js` (qui tire d'autres
+// modules) : ce fichier reste pur et sans surprise à l'import.
+function dayDateVon(monday, tag) {
+  if (!monday) return null;
+  const m = monday instanceof Date ? new Date(monday) : new Date(monday);
+  if (Number.isNaN(m.getTime())) return null;
+  m.setDate(m.getDate() + tag);
+  return m;
 }
 
 // La cellule vide, en un seul endroit. Elle était écrite à la main dans six

@@ -604,3 +604,90 @@ prouver.
 **Verdict U1.1 : PASS-MESURE.** Unité pure ; le Befund n'a pas encore
 d'écran — le tiroir est U1.3, le bandeau U1.4. E1 devra fermer avec au moins
 un `PASS-JOUE`, et il viendra de là.
+
+---
+
+## E1 · U1.2 — le contexte se charge une fois. Zéro E/S pendant le geste.
+
+**Garde G11**, risque n°11 du registre §8 : « le glisser-déposer rame et la
+saisie s'efface ». Le motif n'est pas théorique ici — la garde anti-écho de
+`storage.js:126-138` existe parce que des relectures pendant la frappe
+**effaçaient les caractères que les gens tapaient**. Un cockpit qui
+recalcule en permanence est, par nature, une machine à relire.
+
+### Ce qui n'allait pas, et que j'avais moi-même écrit à U0.2
+
+`tuerKontext` était un objet neuf **à chaque rendu** — donc à chaque frappe.
+Faute de pouvoir poser un `useMemo` à cet endroit (retour anticipé de
+`PlanEdit` au-dessus), je l'avais laissé tel quel avec un commentaire. Chaque
+personne de chaque jour rebalayait alors **tous** les Anträge : sept jours ×
+dix personnes × N demandes, par caractère tapé.
+
+Corrigé au bon endroit : le `useMemo` est posé **juste au-dessus du retour
+anticipé**, le dernier point où un hook est légal dans ce composant.
+
+### Trois propriétés, pas une de plus
+
+1. le contexte est une **valeur** — `Object.freeze`, aucune fonction, aucune
+   promesse. Rien dedans ne peut partir lire quoi que ce soit plus tard (F2) ;
+2. il porte ses **index** (absences et formations par identifiant),
+   construits une fois ;
+3. **l'index ne remplace pas la règle, il remplace le balayage.** Un index
+   capable de répondre autrement que le balayage qu'il remplace est une
+   deuxième règle qui s'ignore — et deux règles finissent toujours par
+   diverger. Le banc **F3** vérifie l'égalité des deux chemins, jour par
+   jour, personne par personne.
+
+L'index applique la doctrine U0.1 : les Anträge porteurs de `mitarbeiterId`
+sont indexés par identifiant, les autres par nom. Le repli est réservé aux
+enregistrements qui n'ont pas mieux.
+
+### Porte (GATE)
+
+| | Mesure |
+|---|---|
+| g1 banc | `u1-2-kontext-einmal.test.js`, 5 familles F1→F5 |
+| g2 eslint | `LINT_EXIT=0` |
+| g3 suite | **375 fichiers · 6 490 tests · 0 échec** · `VITEST_EXIT=0` lu nu |
+
+### g6 · g7 — mesure à l'écran, build `Df2tJExu`
+
+`https://josan-cockpit.de/?cb=Df2tJExu` · chunk chargé : `index-Df2tJExu.js`.
+Mode démo, Kasten « Kaiserslautern Hbf » ouvert (26 cellules).
+
+**① Le budget de temps — frappe réelle, pas fonction isolée.**
+Onze caractères tapés dans une cellule de nom, chronomètre autour du chemin
+SYNCHRONE complet (`setP` → `namensPatch` → porte → mutation → rendu) :
+
+```
+frappes 11 · min 0,10 ms · médiane 10,70 ms · max 14,40 ms
+```
+
+Budget du concept : **< 50 ms**. Tenu avec plus du triple de marge. J'ai
+mesuré le geste plutôt qu'une fonction isolée parce que c'est le geste qui
+rame, et c'est le geste que la garde protège.
+
+**② Zéro E/S pendant le geste — la moitié qui compte.**
+
+```
+requêtes avant 59 · après 59 · delta 0   (11 frappes)
+valeur finale : « Mesut Akbas » — 11 caractères tapés, 11 présents
+```
+
+Aucune requête déclenchée par la frappe, et **aucun caractère mangé**. C'est
+la propriété anti-écho mesurée au lieu d'être promise : la garde de
+`storage.js` existe parce que des relectures effaçaient ce que les gens
+tapaient ; ici la relecture n'a pas lieu.
+
+Console : aucune erreur.
+
+**Verdict U1.2 : PASS-JOUE.**
+
+*Réserve honnête :* la capture PNG a échoué — le volet navigateur était
+masqué, donc la page ne compose plus d'images. Pour la même raison, la
+première tentative de mesure (par `requestAnimationFrame`) s'est bloquée :
+rAF est gelé sur un onglet non affiché. La mesure retenue est purement
+synchrone et ne dépend pas du compositeur. Les chiffres ci-dessus sont
+relevés à l'exécution, dans la page, sur le build déployé.
+
+**Garde armée : G11.**
