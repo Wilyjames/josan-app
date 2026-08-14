@@ -1628,3 +1628,46 @@ PASS-JOUÉ : un banc vert n'est pas un écran.
 
 Pour le clore complètement il faudrait déposer une vraie photo de Tankbeleg
 dans l'app — c'est une minute de manipulation humaine, avec un ticket réel.
+
+---
+
+## TEST 36 — Tank-Anfrage sans confirmation · **NON CONCLU**
+
+La règle existe et elle est exacte — `KraftstoffAnfrage.jsx:221` :
+
+```js
+// Bloc 17 : la porte de CONFIRMATION — pas de Tank-Anfrage pour une
+// Schicht non confirmée (blocage + notification + chemin étape ①).
+if (s && !s.bestaetigt) {
+  setFehler("Diese Schicht ist noch NICHT bestätigt — erst bestätigen, dann Kraftstoff anfragen.");
+  toast("Schicht zuerst bestätigen (Meine Schichten)", "warn");
+  setSchritt(1); return;
+}
+```
+
+Blocage, message qui dit quoi faire, et retour à l'étape ① : exactement ce que
+le test demande. La source de `bestaetigt` est propre
+(`hooks.js:190` — `bst === "bestaetigt"`).
+
+**Mais je n'ai pas pu l'ATTEINDRE à l'écran, et je ne la déclare donc pas PASS.**
+
+Deux tentatives, deux impasses :
+
+1. `T14-MA-C` a bien une Schicht non confirmée (23.08, `T18-BAU-NACH-KRANK`,
+   listée comme candidate au TEST 30). Mais l'assistant lui répond **« Keine
+   anstehende Schicht gefunden »** — aucune Schicht ne lui est proposée, donc
+   la porte n'est jamais franchie. *Pourquoi cette Schicht est absente de la
+   liste reste à établir* : `wirk.fuel`, fenêtre de dates, ou semaine non
+   chargée — je ne l'ai pas déterminé et je ne l'invente pas.
+
+2. `T4-MA-STORNO` : l'Anfrage sur `T12-A` (15.02.27) est **passée**
+   (EINGEREICHT · 04:52). Vérification faite au Wochenplan avant de crier au
+   défaut : `T12-A · T4-MA-STORNO · **✓ 1/1**` — **la Schicht est confirmée**,
+   l'Anfrage devait donc passer. Aucun défaut ici.
+
+**Ce qu'il reste à faire :** planifier une Schicht neuve (elle naît « offen »)
+et tenter l'Anfrage dessus — c'est littéralement l'énoncé du test, « planifie un
+Mitarbeiter sans confirmation ». Une manipulation, deux minutes.
+
+*Objets créés par cette tentative :* deux Anfragen `T4-MA-STORNO` en attente de
+Freigabe (`T10-BAU-CONFIRM` et `T12-A`, 6,98 € chacune), à nettoyer.
