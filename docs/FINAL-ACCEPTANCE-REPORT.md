@@ -2941,3 +2941,95 @@ intact — et le banc le vérifie (④).*
 
 Le vert ne subsiste que là où il est mérité, et T12-C prouve la
 non-régression au même écran, dans la même mesure.
+
+---
+
+## TEST 51 — Unterkunft inutile · **PASS-JOUÉ** · défaut n°150
+
+*Wortlaut :* « Teste la détection : logement vide ; logement sous-utilisé ;
+aucune Baustelle associée ; contrat bientôt terminé. L'application doit
+signaler clairement ces cas. »
+
+**Hypothèse adverse, inversée.** Le module SAIT déjà crier « inutile » — il
+signalait notre logement du TEST 49 avant même qu'on l'interroge. Le risque
+n'était donc pas le silence mais le **faux positif**.
+
+Terrain construit pour couvrir les quatre cas (P-TEST51-*, plus le logement du
+TEST 49 comme témoin) :
+
+| Unterkunft | Baustelle | Plätze | €/mois | contrat | occupé |
+|---|---|---|---|---|---|
+| P-TEST49-Unterkunft | T12-C | 4 | 900 | **2027-02-01 → 2027-03-31** | 0 |
+| P-TEST51-LEER-OHNE-BAUSTELLE | *aucune* | 4 | 800 | 2026-08-01 → 2026-12-31 | 0 |
+| P-TEST51-FRIST-NAH | T12-B | 2 | 500 | 2026-06-01 → **2026-09-15** | 0 |
+| P-TEST51-TEILBELEGT | T12-D-APRES | 4 | 1000 | 2026-08-01 → 2026-12-31 | **1** |
+
+**Les quatre détections répondent, toutes chiffrées :**
+
+| Cas du Wortlaut | Signal mesuré |
+|---|---|
+| logement vide | `KRITISCH LEER` ×3 · `LEER — 800,00 €/Monat für niemanden` |
+| sous-utilisé | `UNTERBELEGT : 1/4 belegt — 1000,00 € je Kopf · 750,00 €/Monat für 3 leere Plätze` |
+| aucune Baustelle | `NUTZLOS : nutzlos — leer und ohne aktive Baustelle (800,00 €/Monat)` |
+| contrat bientôt terminé | `VERTRAG ENDET : Vertrag endet in 32 Tagen (2026-09-15)` |
+
+L'app va au-delà du Wortlaut : elle propose des regroupements **chiffrés**
+(`ZUSAMMENLEGEN? … spart 1000,00 €/Monat`) et dit d'elle-même que ce sont
+« Vorschläge, keine Entscheidungen — die Verwaltung entscheidet ».
+
+### n°150 — un loyer compté avant que le contrat n'existe
+
+Le faux positif prédit était là. `P-TEST49-Unterkunft`, contrat du 2027-02-01
+au 2027-03-31, affichait **le 14.08.2026** :
+
+    MIETE GESAMT / MONAT              900,00 €
+    LEERSTAND (BEZAHLT, UNBEWOHNT)    900,00 €
+    ⚠ LEER · P-TEST49-Unterkunft: leer — 900,00 €/Monat für niemanden
+
+« **BEZAHLT** ». « **kostet für nichts** ». Rien n'était payé : l'engagement
+commençait cinq mois et demi plus tard.
+
+*Cause, famille (ii) — une valeur que personne ne lit.* `monatsKostenAm`
+reçoit bien `datum`, s'en sert pour le contrat FORMEL (`vertragAktivAm`), et
+son repli legacy le jette :
+
+    if (v) return R2(v.betrag + v.nebenkosten);   // borné par la date
+    return R2(+(u && u.kostenMonat) || 0);        // aucune date lue
+
+*Et la règle existait déjà :* `aktivAb(u)` dit depuis toujours quand la maison
+commence à vivre — `vertragsBeginn` d'abord, sinon la première occupation,
+sinon le premier paiement — et `monateVon` borne même par `vertragsEnde`.
+**C'est pourquoi les « MIETE OFFEN » étaient justes pendant que les tuiles
+mentaient** : deux chemins, un seul lisait les dates.
+
+*Correctif :* le repli lit `aktivAb` et `vertragsEnde`. Hors de sa vie, une
+maison rend 0.
+
+*Pourquoi 0 est la bonne réponse et non un contournement :* le fichier porte
+l'avertissement inverse en tête — « une alerte qui chiffre à 0 € ne se lit pas
+comme une alerte ». Il vaut pour une maison **en vie** dont on ignore le
+loyer. Hors de sa vie, il n'y a pas d'alerte à sauver : il n'y a rien qui
+coûte. Faire taire une alarme fausse n'est pas perdre une alarme — et le banc
+⑨/⑩ l'exige explicitement.
+
+**Re-mesure après déploiement (`index-Cfm5FfxP.js`) :**
+
+| | avant | après |
+|---|---|---|
+| MIETE GESAMT / MONAT | 3 200,00 € | **2 300,00 €** (−900, exactement le contrat de 2027) |
+| `KOSTET FÜR NICHTS` | 9 entrées | **8** |
+| `LEER · P-TEST49 — 900 €/Monat für niemanden` | présent | **disparu** |
+| `LEER-OHNE-BAUSTELLE 800 €` · `FRIST-NAH 500 €` · `UNTERBELEGT 750 €` | présents | **présents** |
+| `KRITISCH LEER · P-TEST49` | présent | **présent** |
+
+La granularité est exactement la bonne : l'application cesse de dire « ça coûte
+pour rien » et continue de dire « il est vide ».
+
+### Constat ouvert — la tuile Leerstand et son détail ne s'accordent pas
+
+`LEERSTAND (BEZAHLT, UNBEWOHNT)` affiche **2 300,00 €**, soit le total des
+loyers, alors que le détail dit `750,00 €/Monat für 3 leere Plätze` pour
+P-TEST51-TEILBELEGT (1000 × 3/4) — la tuile compte 1000. Attendu : 800 + 500 +
+750 = 2 050 €. La tuile semble ignorer l'occupation partielle, là où la ligne
+de détail la calcule. À mesurer avant de lui donner un numéro : la tuile
+mesure peut-être délibérément « capacité payée » et non « part vide ».

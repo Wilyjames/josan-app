@@ -114,6 +114,21 @@ export function maUnterkunftAm(unterkuenfte, maIdOderName, datum) {
 export function monatsKostenAm(u, vertraege = null, datum = new Date()) {
   const v = vertragAktivAm(vertraege || [], u && u.id, datum);
   if (v) return R2((+v.betrag || 0) + (+v.nebenkosten || 0));
+  // n°150 : le repli legacy ne lisait AUCUNE date. Mesuré au TEST 51 — une
+  // Unterkunft dont le contrat court du 2027-02-01 au 2027-03-31 était comptée
+  // 900,00 €/Monat le 14.08.2026, cinq mois et demi AVANT son début, et
+  // l'écran en tirait « LEERSTAND (BEZAHLT, UNBEWOHNT) » puis
+  // « leer — 900,00 €/Monat für niemanden ». Rien n'était payé.
+  // `aktivAb` sait depuis toujours quand la maison commence à vivre
+  // (vertragsBeginn, sinon la première occupation, sinon le premier
+  // paiement) ; on le lit enfin. Hors de sa vie, une maison ne coûte rien —
+  // et c'est bien 0 qu'il faut dire, pas un montant qui déclenche une alerte
+  // « ça coûte pour rien » sur un engagement qui n'a pas commencé.
+  const mois = tag(datum).slice(0, 7);
+  const ab = aktivAb(u);
+  if (ab && mois < ab) return 0;
+  const ende = u && u.vertragsEnde ? String(u.vertragsEnde).slice(0, 7) : null;
+  if (ende && mois > ende) return 0;
   return R2(+(u && u.kostenMonat) || 0);   // repli legacy — compat sans perte
 }
 
