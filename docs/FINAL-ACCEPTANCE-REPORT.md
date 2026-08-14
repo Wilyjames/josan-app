@@ -2582,3 +2582,40 @@ afficher sur les lignes que je regardais.
 (T12-B, 4 pièces) porte désormais un `storniert` avec un motif qui ne le
 concerne pas. Il appartient entièrement à l'article P-TEST40-Kegel, créé par
 cette campagne — aucune donnée métier réelle n'est touchée.
+
+### TEST 46 — **CLOS · PASS-JOUÉ** après rectification
+
+Re-joué avec l'ordre corrigé. Ausgabe « P-TEST46c » de 2 pièces vers T12-B à
+**10:59**, stornée immédiatement avec le motif « TEST 46 — cible correcte ».
+
+Vérifié à la source (état serveur, version 50) — **seule la bonne écriture
+est touchée** :
+
+| Ausgabe T12-B | `storniert` |
+|---|---|
+| **10:59 · P-TEST46c** | **true** · Grund « TEST 46 — cible correcte » |
+| 10:38 · 10:25 · 10:12 · 10:06 · 09:55 | intactes |
+
+Puis à l'écran, au Journal :
+
+    10:59  ➡ Ausgabe   chip STORNIERT [TEST 46 — cible correcte
+                                       · wilfried_r@yahoo.fr]
+    10:38  ➡ Ausgabe   aucun chip
+    10:25  ➡ Ausgabe   aucun chip
+
+**Les sept clauses du Wortlaut :**
+
+| Clause | Mesure |
+|---|---|
+| matériel réintégré au Lager | ✔ mouvement compensatoire « Storno der Ausgabe — … » |
+| stock corrigé | ✔ `GESAMT 10 · DRAUSSEN 6 · VERFÜGBAR 4`, retour exact |
+| Ausgabe toujours visible | ✔ la ligne demeure **et porte** son chip `STORNIERT` |
+| date | ✔ 14.08.2026 |
+| heure | ✔ 10:59 |
+| Grund | ✔ dans le chip **et** dans la note du mouvement compensatoire |
+| utilisateur | ✔ `wilfried_r@yahoo.fr` |
+
+*Note d'ergonomie, sans gravité :* le Grund et l'auteur du storno vivent dans
+l'attribut `title` du chip — donc dans une infobulle, invisible au doigt sur
+un téléphone. L'exigence du Wortlaut reste satisfaite : les deux figurent en
+clair dans la colonne Documentation du mouvement compensatoire.
