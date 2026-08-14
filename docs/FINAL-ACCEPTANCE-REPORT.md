@@ -2036,3 +2036,22 @@ matériel ; le **QR** enregistre les mouvements physiques.
 **Le transfert A → B se joue donc au Wochenplan**, sur la ligne de matériel de
 la Baustelle, en changeant la Baustelle et en posant `umgebucht`. C'est le
 chemin à prendre à la reprise.
+
+**Observation à établir (pas un verdict).** Au Wochenplan KW 07/2027, après la
+sortie QR de 4 `P-TEST40-Kegel` vers `T12-A` : l'article **n'apparaît pas** dans
+la vue de la semaine, et aucun sélecteur de statut matériel n'y est visible.
+
+Deux lectures possibles, et je n'ai pas tranché :
+
+1. **Normal** — le matériel se *planifie* dans le Wochenplan (une ligne
+   matériel par Baustelle, à créer), tandis que le QR enregistre les
+   *mouvements physiques*. Deux objets distincts, comme le pose l'architecture
+   du TEST 41. Il faudrait donc planifier du matériel avant de pouvoir le
+   rebooker.
+2. **Défaut de synchronisation** — le TEST 42 demande explicitement de vérifier
+   l'« Einsatztabelle » après transfert ; si une sortie QR ne s'y reflète
+   jamais, la clause tombe.
+
+Trancher demande de planifier une ligne matériel sur `T12-A` au Wochenplan et
+de regarder si la sortie QR s'y rattache. **C'est la première action de la
+reprise**, avant même l'Umbuchung.
