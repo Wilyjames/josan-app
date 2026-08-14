@@ -1,9 +1,9 @@
 # RESUME — capsule autopilot · réécrite à chaque tick
 
     phase    P1 (acceptation 60 tests)
-    cursorA  37          # TEST 1..35 clos · TEST 36 NON CONCLU, à reprendre
-    nextN    140         # n133..n139 pris
-    tick     TEST 36 laissé ouvert, honnêtement
+    cursorA  38          # 1..35 + 37 clos · TEST 36 NON CONCLU
+    nextN    141         # n133..n140 pris
+    tick     TEST 37 CLOS · PASS après n°140 (la frontière)
 
 ## À REPRENDRE EN PREMIER — TEST 36
 
@@ -23,10 +23,7 @@ blocage + message + retour étape ①. Je n'ai pas pu l'ATTEINDRE.
 
 ## Ensuite
 
-    TEST 37  adresses Tank — 6 variantes (réelle / faute / inexistante /
-             hors Allemagne / ville seule / incomplète). Le code est prêt :
-             `lib/geo.js adressePruefen`, Nominatim, DE seulement, et
-             l'écran annonce « n°76 : Straße UND Ort sind Pflicht ».
+    TEST 38  Belegverlust — puis 39..60.
     TEST 38+ Belegverlust, puis la suite jusqu'à 60.
 
     spec = $SCRATCH/spec60.txt · lire : awk '/# TEST 37/,/# TEST 38/' …
@@ -40,6 +37,7 @@ blocage + message + retour étape ①. Je n'ai pas pu l'ATTEINDRE.
     n137  un ID s'affichait comme un nom sur la paie Büro         → ⚠ UNBEKANNT
     n138  un zéro de paie ne disait pas pourquoi il était zéro
     n139  une Tank-Anfrage n'acceptait qu'un seul document        → 3 PDF + garde (0/3)
+    n140  le repli de geocodage rouvrait la frontiere (Paris, Zurich) → REFUSE pays FR
 
 ## État navigateur
 
