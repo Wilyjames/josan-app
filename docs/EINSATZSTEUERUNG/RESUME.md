@@ -80,13 +80,13 @@ d'observation, `überfällig` faux avant / **vrai** après. Banc
 `n154-frist-am-ereignis` : 7 cas. Repli **déclaré** (`fristAusEreignis:
 false`) si un producteur oublie sa date — jamais silencieux.
 
-**Prochain défaut libre : n156.**
+**Prochain défaut libre : n157.**
 
 ## ÉTAT VÉRIFIÉ (pas supposé)
 
 | | |
 |---|---|
-| Suite | **6600 tests / 389 fichiers, 0 échec** · `LINT_EXIT=0` |
+| Suite | **6631 tests / 391 fichiers, 0 échec** · `LINT_EXIT=0` |
 | i18n | 8/8, ni trou ni doublon |
 | Prod | build **`BYnYdtt1`**, `https://josan-cockpit.de` (version `8b28fdf0`) |
 | Commit | `f74906f` (U4.2) · branche `v2-socle` · arbre propre |
@@ -113,11 +113,19 @@ false`) si un producteur oublie sa date — jamais silencieux.
 
 ## DETTES OUVERTES — à ne jamais habiller en « fait »
 
-1. **G11 non rejouée aux clôtures E2 NI E3.** Le champ de saisie du Kasten
-   n'a pas été atteint. Ce qui est vrai : ni E2 ni E3 ne touchent un chemin
-   de rendu, et leurs bundles sont byte-identiques à celui mesuré (médiane
-   24,4 ms, delta réseau 0). **Ce n'est pas un PASS — c'est la plus vieille
-   dette ouverte de la campagne.**
+1. **G11 — REJOUÉE le 14.08, et elle a trouvé n°156.**
+   Route : `Wochenplan` → **clic sur le TITRE du chantier** (pas sur une
+   personne, qui ouvre la vue Mitarbeiter).
+   · **pas d'E/S pendant la frappe → TIENT** (0 requête)
+   · **latence de frappe → ROMPUE** : ~**1000 ms** de fil principal bloqué,
+     reproductible sur deux passes, pas au même caractère (donc un
+     **minuteur**, pas un seuil de longueur).
+   Instrument contrôlé avant de conclure : six `setTimeout(0)` seuls →
+   `[0,0,0,0,0,0]` ms. Le temps vient bien de l'app.
+   ⚠️ **DÉFAUT n°156** — piste NON VÉRIFIÉE : `spiegelSchreiben` sérialise la
+   semaine entière dans `localStorage`, écriture synchrone débouncée ~1 s.
+   **Le fait mesuré est le gel, pas son origine.** Un profil tranchera.
+   **Le prochain tick commence par là.**
 2. **G11 · point de veille** : un pic à 51,1 ms sur une frappe (médiane 24,4).
 3. **U1.5 — ~~partielle~~ COMPLÈTE (14.08).** La dette inscrite ici était
    **fausse** : `qualis` et `verf` sont des props de `MaProfil` lui-même, et
