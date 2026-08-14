@@ -1,9 +1,9 @@
 # RESUME — capsule autopilot · réécrite à chaque tick
 
     phase    P1 (acceptation 60 tests)
-    cursorA  38          # 1..35 + 37 clos · TEST 36 NON CONCLU
+    cursorA  39          # 1..35, 37, 38 clos · TEST 36 NON CONCLU
     nextN    141         # n133..n140 pris
-    tick     TEST 37 CLOS · PASS après n°140 (la frontière)
+    tick     TEST 38 CLOS · PASS-MESURE (écran non joué)
 
 ## À REPRENDRE EN PREMIER — TEST 36
 
@@ -23,9 +23,19 @@ blocage + message + retour étape ①. Je n'ai pas pu l'ATTEINDRE.
 
 ## Ensuite
 
-    TEST 38  Belegverlust — puis 39..60.
+    TEST 39  argent à rembourser : avance carburant, puis Schicht passée en
+             statut « non exécutée » → remboursement demandé, montant ouvert,
+             statut, et argent manquant si non remboursé. Un Belegverlust ne
+             suit PAS cette logique (déjà vérifié au TEST 38 : erzeugtSchuld
+             est false). Point d'entrée : `vorschussFehlend`
+             (repository.js:505) — « Fehlendes Geld bucht NUR der
+             Kraftstoff-Manager ».
+    TEST 40  14 statuts de matériel, chaque changement visible immédiatement.
+    TEST 41  QR scan. Puis 42..60.
 
-    spec = $SCRATCH/spec60.txt · lire : awk '/# TEST 38/,/# TEST 39/' …
+    spec = $SCRATCH/spec60.txt · lire : awk '/# TEST 39/,/# TEST 40/' …
+    (si le fichier a disparu : ré-extraire du .jsonl de session, c'est le plus
+     long message utilisateur contenant « TEST 60 »)
 
 ## Défauts trouvés et corrigés cette session
 
@@ -65,14 +75,16 @@ blocage + message + retour étape ①. Je n'ai pas pu l'ATTEINDRE.
     T26  pas de Monatsabschluss : un taux changé rejoue les mois déjà payés.
     T30  la question de Klärung part au RÔLE, pas à une personne choisie.
     T32  « Gesamt » absent VOLONTAIREMENT (Wortlaut n°143, BueroTab.jsx:258).
-    T35  PASS-MESURE seulement : l'OCR de bout en bout demande une vraie photo.
+    T35  PASS-MESURE : l'OCR de bout en bout demande une vraie photo de Beleg.
+    T38  PASS-MESURE : l'écran demande une transaction carburant complète
+         (Anfrage → Freigabe → Auszahlung → Beleg).
     S-135 / S-136  réserve serveur.
 
 ## Trois derniers commits
 
-    6e87574  capsule autopilot : curseur 38, n140 consigne
+    9297b35  TEST 38 (Belegverlust) : PASS-MESURE
+    c10043e  capsule : doublon retire, derniers commits a jour
     e19e3e2  DEFAUT n140 : le repli de geocodage rouvrait la frontiere
-    f3a5d36  TEST 36 : NON CONCLU — la regle existe, je n ai pas pu l atteindre
 
 ## Leçons
 
