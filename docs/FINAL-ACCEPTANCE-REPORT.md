@@ -2216,3 +2216,32 @@ Et il garde son geste de sortie : « ↩ Ins Lager zurückbringen ».
 
 **L'Umbuchung est donc complète sur les quatre niveaux** : stock du lager,
 plan (Mosaik), journal d'audit, et compte du Mitarbeiter.
+
+### TEST 42 — deux défauts trouvés PAR WILFRID, après le PASS
+
+Le test était clos. Deux questions l'ont rouvert, et les deux étaient justes.
+
+**n°142 — « personne n'a rien confirmé, ce n'est pas normal ».**
+Le transfert écrivait `uebergabeArt: "direkt"` **en dur**, et
+`uebergabeBestaetigen` ne s'ouvre que pour `"depot"` : la confirmation du
+receveur était **impossible**. Or c'est ici qu'elle compte le plus — sur une
+sortie du Lager « direkt » se défend (remise en main propre), mais sur un
+transfert **le receveur est sur l'autre chantier par définition**.
+*Seconde face, trouvée au balayage :* `bewegungBuchen` notifie le destinataire
+d'une Ausgabe, `transferBuchen` ne notifiait **personne**. L'intéressé
+découvrait le matériel dans « NOCH BEI MIR ». Les deux sont corrigés.
+Famille (i) : une porte de trop annule la règle en amont.
+
+**n°143 — « c'est une faute, pourquoi c'est à Bericht ? ».**
+Le seul geste qui déplace du matériel vivait sous « BERICHT JE BAUSTELLE (für
+Teamleitung & Geschäftsführung) » — un écran de lecture — sous un « ⇄ » sans
+libellé. *La preuve que c'était une faute :* Wilfrid, qui a conçu l'app,
+cherchait l'Umbuchung dans « Bedarf aus der Historie » ; et moi, code sous les
+yeux, j'avais conclu qu'aucun bouton n'existait (`grep umbuch` ne rend rien —
+la fonction s'appelle `transferBuchen`). Le formulaire est extrait et rendu
+**aux deux endroits**, avec un vrai libellé, dans la liste opérationnelle à
+côté de « ↩ Zurücknehmen » et « ✕ Ausgabe stornieren ».
+
+*Note de méthode :* la première tentative d'extraction a cassé la structure
+JSX. Annulée par `git checkout`, refaite proprement — le fichier n'a jamais été
+déployé dans cet état.
