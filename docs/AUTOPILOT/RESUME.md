@@ -23,6 +23,14 @@ historique, date, heure.
              (catalogue MAT_STATUS, lib/woche.js:187). Le transfert A -> B
              se joue donc au WOCHENPLAN, sur la ligne de materiel de la
              Baustelle : changer la Baustelle et poser 'umgebucht'.
+    PREMIERE ACTION DE LA REPRISE : au Wochenplan KW 07/2027, la sortie QR
+             des 4 Kegel vers T12-A N'APPARAIT PAS dans la vue de la semaine,
+             et aucun select de statut materiel n'y est visible. Deux lectures,
+             NON TRANCHEES : (a) normal — le materiel se PLANIFIE au plan,
+             le QR enregistre les mouvements, deux objets distincts ;
+             (b) defaut de synchronisation, et alors la clause « Einsatztabelle »
+             du TEST 42 tombe. Trancher : planifier une ligne materiel sur
+             T12-A au Wochenplan, puis regarder si la sortie QR s'y rattache.
     piège        : le menu latéral se déploie par-dessus l'écran après
                    certains clics — scroll to top et re-cibler.
 

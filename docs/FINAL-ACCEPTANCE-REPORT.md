@@ -2055,3 +2055,44 @@ Deux lectures possibles, et je n'ai pas tranché :
 Trancher demande de planifier une ligne matériel sur `T12-A` au Wochenplan et
 de regarder si la sortie QR s'y rattache. **C'est la première action de la
 reprise**, avant même l'Umbuchung.
+
+### TEST 42 — l'observation est tranchée : c'est la lecture (1), et le lien existe
+
+Question de Wilfrid : « l'Umbuchung se joue dans le Wochenplan, ça veut dire
+quoi ? » — ma formulation précédente était une **déduction** (le catalogue
+`MAT_STATUS` vit dans `lib/woche.js`, donc j'ai supposé le Wochenplan). Mesuré
+maintenant, `App.jsx:2932` :
+
+Chaque **Baustelle du Wochenplan porte son tableau de matériel** :
+
+| Material | Mg. | Einheit | **Status** | **Standort** |
+|---|---|---|---|---|
+
+La colonne **Status** est un `<select>` alimenté par `MAT_STATUS` — les 25
+statuts, dont `umgebucht`. La colonne **Standort** porte l'emplacement.
+**Rebooker A → B, c'est donc changer le Standort et poser `umgebucht` sur la
+ligne matériel de la Baustelle.** Il n'existe pas de bouton « transférer », et
+c'est cohérent : le plan dit où va le matériel.
+
+**Et le lien QR ↔ plan existe, explicitement** (App.jsx:2937-2938) :
+
+```jsx
+<option value="">Automatisch : {auto.status}</option>
+…
+{!m.status && <span className="fns">QR · {auto.status}</span>}
+```
+
+Tant qu'aucun statut n'est posé à la main, **la ligne du plan affiche le statut
+venant du QR**, et l'écran le dit (« QR · … »). Dès qu'un humain choisit, le
+sien l'emporte.
+
+**Donc l'observation précédente est tranchée : lecture (1), pas de défaut.** Le
+matériel sorti par QR n'apparaissait pas au Wochenplan parce qu'**aucune ligne
+matériel n'y était planifiée** sur `T12-A` — la ligne du plan est le porteur,
+le QR la remplit. La clause « Einsatztabelle » du TEST 42 est donc servie par
+`auto.status`, reste à la mesurer à l'écran.
+
+**Reprise :** ajouter une ligne matériel `P-TEST40-Kegel` sur `T12-A` au
+Wochenplan, vérifier qu'elle affiche « QR · … » sans saisie, puis poser
+Standort `T12-B` + statut `umgebucht` et mesurer les clauses restantes
+(historique, date, heure, responsable).
