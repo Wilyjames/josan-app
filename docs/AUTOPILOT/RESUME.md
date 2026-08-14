@@ -1,34 +1,42 @@
 # RESUME — capsule autopilot · réécrite à chaque tick
 
     phase    P1 (acceptation 60 tests)
-    cursorA  49          # 1..35, 37..48 clos · TEST 36 NON CONCLU
+    cursorA  50          # 1..35, 37..49 clos · TEST 36 NON CONCLU
     nextN    149
-    tick     TEST 48 CLOS · PASS-JOUE (les quatre clauses, preuve differentielle)
+    tick     TEST 49 CLOS · PASS-JOUE (huit champs + le lien entre deux ecrans)
 
-## Unité en cours — TEST 49 (Unterkunft)
+## Unité en cours — TEST 50 (Modification du planning et Unterkunft)
 
-    Wortlaut : « Crée une Unterkunft. Configure : adresse ; Baustelle ;
-    capacité ; Mitarbeiter ; période ; coût ; paiement ; Auslauf. Vérifie la
-    colonne Unterkunft avec symbole maison dans l'Einsatzplanung. »
+    Wortlaut : « Déplace un Mitarbeiter vers une autre Baustelle. Vérifie que
+    l'application : met à jour l'affectation pertinente ; OU signale clairement
+    que l'Unterkunft existante n'est plus adaptée. »
 
-    spec : awk '/# TEST 49/,/# TEST 50/' <spec60.txt>
-    spec60.txt vit dans le scratchpad d'une AUTRE session :
-    /c/Users/wilfr/AppData/Local/Temp/claude/C--Users-wilfr-josan-app/
-      04f05188-586d-4b6d-941a-041b071f59b2/scratchpad/spec60.txt
+    LE « OU » EST LE CŒUR DU TEST. Deux issues sont acceptables — mettre à
+    jour, ou avertir. Une seule ne l'est pas : ne rien faire, en silence.
+    C'est donc un test sur la CONSÉQUENCE d'un déplacement, pas sur le
+    déplacement lui-même.
 
-    ÉCRAN : barre latérale → « Unterkunft » (module `unterkunft`, déjà
-    éprouvé par les bancs n100..n106, n125). Composants connus :
-    UnterkunftHaeuser, UnterkunftZuordnungen, UnterkunftVertraege,
-    UnterkunftUebersicht.
-    ⚠ PIÈGE CONSIGNÉ : `window.prompt` survit dans
-    `UnterkunftVertraege.beenden` — le stubber, sinon le bouton paraît mort.
+    TERRAIN DÉJÀ EN PLACE (TEST 49, ne pas défaire) :
+      Unterkunft `P-TEST49-Unterkunft` · Wohnung · 4 Plätze · 900 €/Monat
+      adresse Bahnhofstr. 12, 67346 Speyer · **liée à la Baustelle T12-C**
+      Belegung : T4-MA-STORNO (maId 74mhuf0) du 2027-02-01 au 2027-03-31
+      Paiement : 2027-02 · 900 €
+      → et T4-MA-STORNO est planifié en KW 07/2027 sur T12-A (Mo, STORNIERT),
+        T12-B (Di), T12-C (Mi, STORNIERT par le TEST 48), T12-D-APRES (Do)
 
-    HYPOTHÈSE ADVERSE : huit champs à configurer, donc huit occasions qu'un
-    champ soit saisi et jamais relu (famille ii). Et la clause finale porte
-    sur un AUTRE écran que celui de la saisie — la colonne maison dans
-    l'Einsatzplanung : c'est là que le lien peut se rompre sans bruit.
-    Nommer chaque champ SOLL avant de saisir, puis vérifier les huit à
-    l'écran, PUIS le report dans le Wochenplan.
+    GESTE À JOUER : déplacer T4-MA-STORNO d'une Baustelle vers une autre dans
+    le Wochenplan KW 07/2027 — p. ex. le mardi de T12-B vers T12-D-APRES —
+    puis regarder la colonne 🏠 de sa ligne et chercher un avertissement.
+
+    HYPOTHÈSE ADVERSE : l'Unterkunft est liée à **T12-C**. Si le Mitarbeiter
+    va ailleurs, soit l'app le dit, soit la 🏠 continue d'afficher
+    `P-TEST49-Unterkunft` comme si de rien n'était — un logement à Speyer
+    pour un chantier qui n'est plus le sien. C'est le silence qu'il faut
+    chercher, pas l'erreur.
+    Piste code : `unterkunftFuerBaustelle` et `maHausStatus` (unterkunft/
+    logic.js) sont importés par App.jsx:66-69 — vérifier CE QUI les appelle
+    au moment du déplacement (les 4 derniers ticks : la règle existe, le
+    déclencheur manque).
 
 ## TERRAIN — chemins rejoués 9×, fiables
 
@@ -104,6 +112,10 @@
     TEST 48 : Schicht T12-C du **Mi 17.02.27** (KW07/2027) laissée en
       `Storniert`, avec sa position matériel `P-TEST40-Kegel · 3` — les deux
       sont les pièces du test, à nettoyer en fin de campagne.
+    TEST 49 : Unterkunft `P-TEST49-Unterkunft` (Wohnung, 4 Plätze, 900 €/mois,
+      Bahnhofstr. 12 Speyer, liée à T12-C) · Belegung T4-MA-STORNO
+      2027-02-01→2027-03-31 · 1 paiement 2027-02 de 900 €. Sert de terrain aux
+      TESTS 50 et 51 — NE PAS SUPPRIMER avant.
     ligne plan       1 position matériel P-TEST40-Kegel sur T12-A, KW 07/2027
     ligne vide       1 position matériel VIDE ouverte sur T12-A (KW07/2027)
     Kraftstoff       1 Anfrage en attente (T10-BAU-CONFIRM, 6,98 €, 3 PDF) ·
@@ -137,9 +149,9 @@
 
 ## Trois derniers commits
 
+    8a865b9  TEST 49 CLOS : PASS-JOUE, huit champs et le lien entre deux ecrans
+    460c33e  capsule autopilot : TEST 48 clos, curseur 49, TEST 49 arme
     a354951  TEST 48 CLOS : PASS-JOUE, les quatre clauses mesurees, curseur 49
-    14237a5  capsule : TEST 48 en cours, terrain pose et action suivante en tete
-    170bd9b  TEST 48 : terrain pose, etat AVANT mesure, action suivante nommee
 
 ## Leçons
 
@@ -169,6 +181,16 @@
 13. **⭐ AVANT DE CORRIGER, DEMANDER : QUI PEUT DÉCLENCHER CETTE RÈGLE ?**
     Trois défauts d'affilée (n°147, n°148 ×2) étaient des règles justes,
     testées, et hors de portée de la personne que le Wortlaut désigne.
-14. **Un banc qui punit l'explication pousse à ne plus expliquer.** Le n°148
+14. **⭐ `innerText` NE MONTRE JAMAIS LA VALEUR D'UN CHAMP.** Trois faux
+    positifs dans le seul TEST 49 : des dates « vides » qui étaient dans des
+    `input[type=date]`, un « zéro symbole maison » sur une carte repliée, et
+    une ligne qui rendait toutes les options d'un `select`. Dans cette app les
+    valeurs vivent dans des champs : lire `input.value` /
+    `select.selectedIndex`, et DÉPLIER avant de compter.
+15. **Un zéro vérifié n'est pas un zéro mort.** `0/4 BELEGT` et `FRIST IM
+    BLICK 0` étaient tous deux corrects — le premier parce que la période
+    court en 2027, le second parce qu'il compte des contrats formels. Avant
+    d'appeler un compteur cassé, lire ce qu'il compte.
+16. **Un banc qui punit l'explication pousse à ne plus expliquer.** Le n°148
     a cassé quand j'ai commenté le code qu'il protège : ses fenêtres se
     mesuraient en caractères. Mesurer par STRUCTURE, jamais par distance.
