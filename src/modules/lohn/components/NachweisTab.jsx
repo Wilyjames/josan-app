@@ -329,6 +329,19 @@ export default function NachweisTab({ einsaetze, sd, toast, suche }) {
                     <td className="r b">{euro(n.lohnkosten.gesamt)}</td></tr>
                 </tbody></table>
                 </div>
+                {/* ============================================================
+                    n°138 : UN ZÉRO QUI NE DIT PAS POURQUOI IL EST ZÉRO.
+                    Mesuré au TEST 33 sur T14-MA-B : 40 h d'Urlaub, et le
+                    Stundenzettel annonçait « Grundlohn 40 h × 0,00 € » puis
+                    « Lohnkosten-Gesamt 0,00 € ». Le calcul est juste — ce
+                    Mitarbeiter n'a aucun Grundlohn réglé — mais sur un document
+                    qui part au Mitarbeiter et au Steuerberater, un zéro sans
+                    motif ne se distingue pas d'un calcul qui vaut zéro.
+                    Le panneau AZK, à DROITE DE CELUI-CI, dit déjà exactement
+                    cela quand il lui manque un contrat. Le Lohn se taisait.
+                    ============================================================ */}
+                {n.lohnkosten.grundlohn.stunden > 0 && !n.lohnkosten.gesamt &&
+                  <div className="hint">{tt("Kein Stundensatz hinterlegt — die Stunden stehen, der Lohn rechnet erst, wenn der Grundlohn (Stundenlöhne) gesetzt ist.")}</div>}
               </div>
               <div className="ln-panel" style={{ flex: "0 1 260px" }}>
                 <div className="ln-panel-t">{tt("AZK")}</div>

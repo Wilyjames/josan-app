@@ -1,6 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Kein Stundensatz hinterlegt — die Stunden stehen, der Lohn rechnet erst, wenn der Grundlohn (Stundenlöhne) gesetzt ist.": "Aucun taux horaire enregistre — les heures sont la, le salaire ne se calcule qu une fois le Grundlohn (Stundenloehne) defini.",
     "Unbekannt": "Inconnu",
     "Nicht mehr in den Stammdaten — die erfassten Stunden bleiben, der Name fehlt.": "Ne figure plus dans les donnees de base — les heures saisies restent, le nom manque.",
     "Baustellen werden vollständig bereinigt": "chantiers vont être entièrement nettoyés",
@@ -4149,6 +4150,7 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Kein Stundensatz hinterlegt — die Stunden stehen, der Lohn rechnet erst, wenn der Grundlohn (Stundenlöhne) gesetzt ist.": "No hourly rate on file — the hours are there; pay is calculated only once the base wage (Stundenloehne) is set.",
     "Unbekannt": "Unknown",
     "Nicht mehr in den Stammdaten — die erfassten Stunden bleiben, der Name fehlt.": "No longer in the master data — the recorded hours remain, the name is missing.",
     "Baustellen werden vollständig bereinigt": "construction sites will be completely purged",
@@ -8297,6 +8299,7 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Kein Stundensatz hinterlegt — die Stunden stehen, der Lohn rechnet erst, wenn der Grundlohn (Stundenlöhne) gesetzt ist.": "Kayitli saat ucreti yok — saatler duruyor, ucret ancak temel ucret (Stundenloehne) girilince hesaplanir.",
     "Unbekannt": "Bilinmiyor",
     "Nicht mehr in den Stammdaten — die erfassten Stunden bleiben, der Name fehlt.": "Ana verilerde artik yok — kaydedilen saatler kaliyor, isim eksik.",
     "Baustellen werden vollständig bereinigt": "şantiye tamamen temizlenecek",
@@ -12445,6 +12448,7 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Kein Stundensatz hinterlegt — die Stunden stehen, der Lohn rechnet erst, wenn der Grundlohn (Stundenlöhne) gesetzt ist.": "Brak zapisanej stawki godzinowej — godziny sa, wynagrodzenie liczy sie dopiero po ustawieniu stawki podstawowej (Stundenloehne).",
     "Unbekannt": "Nieznany",
     "Nicht mehr in den Stammdaten — die erfassten Stunden bleiben, der Name fehlt.": "Nie ma juz w danych podstawowych — zapisane godziny pozostaja, brakuje nazwiska.",
     "Baustellen werden vollständig bereinigt": "budowy zostaną całkowicie wyczyszczone",
@@ -16593,6 +16597,7 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Kein Stundensatz hinterlegt — die Stunden stehen, der Lohn rechnet erst, wenn der Grundlohn (Stundenlöhne) gesetzt ist.": "Niciun tarif orar inregistrat — orele exista, salariul se calculeaza doar dupa ce este setat salariul de baza (Stundenloehne).",
     "Unbekannt": "Necunoscut",
     "Nicht mehr in den Stammdaten — die erfassten Stunden bleiben, der Name fehlt.": "Nu mai figureaza in datele de baza — orele inregistrate raman, numele lipseste.",
     "Baustellen werden vollständig bereinigt": "șantiere vor fi curățate complet",

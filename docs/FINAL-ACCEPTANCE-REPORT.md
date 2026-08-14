@@ -1459,3 +1459,67 @@ Wilfrid pour satisfaire un test. Aucune modification n'a été faite.
 **Arbitrage attendu :** soit le TEST 32 accepte que « Gesamt » n'existe pas
 (et la clause tombe), soit le n°143 est révisé — mais c'est un choix métier,
 et il n'appartient pas à cette campagne de le trancher seule.
+
+---
+
+## TEST 33 — Vorlage-Nachweis · **PASS** après correction (n°138)
+
+Comparé à `docs/VORLAGE-NACHWEIS.md`, sur **deux configurations opposées**.
+
+### Config A — `T4-MA-STORNO` (chantier, dimanche, contrat 80 h)
+
+| §1 En-tête | mesuré |
+|---|---|
+| Mitarbeiter / Monat / Jahr | `T4-MA-STORNO` · `August 2026` · `2026` |
+| Stand – Arbeitsvertrag | **Teilzeit 80 h** (suit la Vertragsart posée) |
+
+**§2 Damier** — 18 colonnes : les 13 codes + UP · KRANK · URLAUB · FEIERTAG ·
+BÜRO. `7,5` sous `100 SI`, le reste à `—`.
+
+**§3 Tableau journalier** — `So · 16.08. · 100 SI · 08:00 · 16:00 · Pause 0,5 ·
+Std. 7,5 · SZ 7,5 · T10-BAU-CONFIRM · VMA —`. Fonction jamais sans son code
+(Wortlaut 35), Pause appliquée, part de Zuschlag ventilée dans la bonne colonne.
+
+**§4 Lohnkosten** — et l'arithmétique se recompose entièrement :
+
+    Grundlohn      7,5 × 15,00 €  =  112,50 €
+    100 – SI       7,5 ×  7,00 €  =   52,50 €   ← le Funktionszusatz, sur sa propre ligne
+                                      165,00 €
+    SZ – 50 %      7,5            =   82,50 €   ← 50 % de 165,00
+    Lohnkosten-Gesamt                 247,50 €
+
+**AZK** — Soll 80 · Ist 7,5 · Abbau 72,5 · NEU −72,5 · Unterdeckung signalée,
+plus le journal du n°135.
+
+### Config B — `T14-MA-B` (que des congés, aucun taux)
+
+Cinq jours d'Urlaub (24→28.08), 40 h, colonne URLAUB du damier = 40, chaque
+ligne portant `Urlaub` en Baustelle et **aucun Zuschlag** — le TEST 24 reconfirmé
+sur pièce.
+
+**Défaut n°138 — un zéro qui ne disait pas pourquoi il était zéro.** Ce
+Stundenzettel officiel annonçait `Grundlohn 40 h × 0,00 € = 0,00 €` puis
+`Lohnkosten-Gesamt 0,00 €`. Le calcul est juste — ce Mitarbeiter n'a aucun
+Grundlohn réglé — mais sur un document qui part au Mitarbeiter et au
+Steuerberater, quarante heures de congés payées à néant se lisent comme une
+erreur de paie, ou ne se lisent pas du tout.
+
+Ce qui le rendait indéfendable : **le panneau AZK, à droite de celui-ci, sur la
+même page**, dit déjà exactement cela quand il lui manque un contrat. Deux
+panneaux voisins, deux traitements du même silence.
+
+*Balayage de famille* : un compteur existait — `ohneSatz` (`logic.js:198`),
+affiché au Lohn-Monat — mais il compte les **Einsätze**. `T14-MA-B` n'a que des
+catégories : aucune vacation, donc aucun signalement. Personne ne couvrait les
+catégories payées (Urlaub, Krank, Feiertag, UP) sans taux, et le Nachweis se
+taisait dans les deux cas. La correction porte sur le document et regarde le
+**total**, pas l'origine des heures — elle couvre donc les deux.
+
+Vérifié à l'écran (chunk `index-h3fYqMKh.js`, service worker forcé) :
+
+    Lohnkosten-Gesamt                 0,00 €
+    Kein Stundensatz hinterlegt — die Stunden stehen, der Lohn rechnet erst,
+    wenn der Grundlohn (Stundenlöhne) gesetzt ist.
+
+Non-régression mesurée : `T4-MA-STORNO`, payé 247,50 €, n'affiche **aucun**
+avertissement.
