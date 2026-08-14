@@ -2388,3 +2388,69 @@ le champ sans le couvrir). Trois cas ajoutés :
 | Scheine + expiration | **PASS-MESURE** — 0 quali en production |
 | disponibilité | **PASS-MESURE** — 0 déclaration en production |
 | jamais note ni rang | **PASS structurel** — `meineAngaben` ne reçoit pas `noten` |
+
+---
+
+## DÉFAUT n°155 — les Scheine s'écrivent avec une clé que personne ne lit
+
+Trouvé en cherchant à prouver le chemin « Scheine » de U1.5 à l'écran.
+
+**Les deux points de saisie écrivent l'identifiant réel :**
+
+```js
+ZertPflege (Disposition) : { maId, ... }        // maId = sd.mitarbeiter[x].id
+addQuali   (Mitarbeiter) : { maId: me.id, ... }
+```
+
+**Les trois lecteurs lisent un slug de nom :**
+
+| lecteur | clé cherchée |
+|---|---|
+| `expiredCerts` | `slug(name)` |
+| `qualifikationFuer` | `slug(name)` |
+| `meineAngaben` | `slug(ma.name)` |
+
+### La mesure, avant l'affirmation
+
+J'allais écrire « aucun Schein n'est jamais lu ». **Faux.** Mesure sur les 69
+Mitarbeiter de production :
+
+| | |
+|---|---|
+| `id === slug(nom)` | **64** — d'anciennes fiches dont l'identifiant EST le slug |
+| `id !== slug(nom)` | **5** — identifiants aléatoires (`6so0i53`, `qj97n7h`…) |
+
+Pour 64 personnes, **ça tombe juste par accident**. Pour 5, non — et **deux
+sont de vraies personnes** : Michel Noute et Danel. Leur identifiant a le
+format des fiches récentes, donc **toute fiche créée désormais tombera du
+mauvais côté**. Le défaut s'aggrave avec le temps, il ne se résorbe pas.
+
+*Je note que j'ai failli l'affirmer sans mesurer — la même erreur que celles
+que je venais de corriger. C'est la mesure qui m'a arrêté.*
+
+### Ce que ça casse, et ce que ça ne casse pas
+
+**Pas la porte de planification.** `maPlanbar` lit `maDokumente`, clé
+`mitarbeiterId` — l'identifiant réel. Personne n'est planifié malgré un
+**document** périmé.
+
+**Mais le Schein de la fonction, oui.** `qualifikationFuer` rendrait
+`unbekannt` → `SCHEIN_GEWICHT.unbekannt = 0`, au lieu de `fehlt: -400`. Or le
+code dit lui-même de cette règle : « le TITRE d'abord. Son poids écrase tout
+le reste ». **L'assistant proposerait quelqu'un sans le Schein requis, à
+plein score.** Et `expiredCerts` ne déclencherait jamais son −30.
+
+### Corrigé ici, et ce qui reste
+
+`meineAngaben` accepte désormais **les deux clés** — l'identifiant d'abord,
+le slug ensuite (doctrine U0.1). Banc **F11** : un Schein écrit avec
+l'identifiant est vu, et l'ancienne clé continue de fonctionner.
+
+**Reste le chantier de fond** : `expiredCerts` et `qualifikationFuer` sont
+appelées depuis **11 sites**, tous avec un *nom*. Les re-clés par identifiant
+demande de leur donner accès à l'id.
+
+Fait mesuré qui le rend abordable, et que je vérifie plutôt que de le
+supposer : **`state:qualis` est VIDE en production (0 entrée).** Il n'y a
+aucune donnée à migrer — seulement du code. C'est le bon moment pour le
+faire, et il ne le restera pas.

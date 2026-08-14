@@ -180,6 +180,32 @@ describe("U1.5 — Meine Angaben : ses faits, jamais son rang", () => {
     expect(zero.stunden.lage).not.toBe(LAGE.UNBEKANNT);
   });
 
+  it("F11 · n°155 : un Schein écrit avec l'IDENTIFIANT est vu, pas seulement le slug", () => {
+    // Mesure du 14.08 : les deux formulaires ecrivent `maId = ma.id`, les
+    // lecteurs cherchent `slug(nom)`. Sur 69 Mitarbeiter de production, 64
+    // ont `id === slug(nom)` — ca tombe juste PAR ACCIDENT. Les 5 autres ont
+    // un identifiant aleatoire, dont deux vraies personnes ; et toute fiche
+    // creee desormais tombera du mauvais cote.
+    const CARLA = { id: "7xk29ab", name: "Carla Meier" };   // id != slug(nom)
+    const ctx = planungsKontext({
+      stammdaten: { mitarbeiter: [CARLA] },
+      qualis: [{ maId: "7xk29ab", name: "BÜP-Schein", ablauf: "2020-01-01" }],
+    });
+    const r = meineAngaben(ctx, CARLA, { heute: HEUTE });
+    expect(r.scheine, "ecrit avec l'identifiant, donc il doit se voir").toHaveLength(1);
+    expect(r.scheine[0].abgelaufen).toBe(true);
+    expect(r.luecken.some((l) => l.text === "BÜP-Schein"),
+      "…et son expiration remonte comme un trou").toBe(true);
+
+    // …et l'ancienne cle (slug) continue de fonctionner : les 64 fiches
+    // historiques ne doivent pas casser.
+    const ctxSlug = planungsKontext({
+      stammdaten: { mitarbeiter: [CARLA] },
+      qualis: [{ maId: "carla-meier", name: "ATWS-Schein", ablauf: "2026-12-01" }],
+    });
+    expect(meineAngaben(ctxSlug, CARLA, { heute: HEUTE }).scheine).toHaveLength(1);
+  });
+
   it("F6 · un dossier complet ne produit aucun trou", () => {
     const propre = meineAngaben(planungsKontext({ stammdaten: SD }), ANNA, { heute: HEUTE });
     expect(propre.luecken).toEqual([]);

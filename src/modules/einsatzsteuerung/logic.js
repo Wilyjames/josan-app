@@ -902,9 +902,29 @@ export function meineAngaben(kontext, ma, { heute = new Date() } = {}) {
   // RIEN quand le nom est partage — et on le dit.
   const nameGeteilt = maSuchen(k.stammdaten, ma.name).length > 1;
 
-  // Ses titres, avec LEUR DATE — c'est elle qui fait agir, pas l'alerte seule.
+  // DÉFAUT n°155, mesuré le 14.08 — LES SCHEINE S'ÉCRIVENT AVEC UNE CLÉ QUE
+  // PERSONNE NE LIT.
+  //
+  // Les DEUX points de saisie écrivent l'identifiant réel :
+  //   ZertPflege (Disposition) : maId = sd.mitarbeiter[x].id
+  //   addQuali   (Mitarbeiter) : maId = me.id
+  // Les TROIS lecteurs lisent un slug de nom :
+  //   expiredCerts · qualifikationFuer · meineAngaben  ->  slug(name)
+  //
+  // Mesure sur les 69 Mitarbeiter de production : 64 ont `id === slug(nom)`
+  // — d'anciennes fiches dont l'identifiant EST le slug, donc ça tombe juste
+  // par accident. Les 5 autres ont un identifiant aleatoire (`6so0i53`,
+  // `qj97n7h`…), le format des fiches recentes — dont DEUX vraies personnes,
+  // Michel Noute et Danel. Toute fiche creee desormais tombera du mauvais
+  // cote : le defaut s'aggrave avec le temps, il ne se resorbe pas.
+  //
+  // Ici on accepte les DEUX cles — l'identifiant d'abord, le slug ensuite
+  // (doctrine U0.1). Ce n'est pas la reparation de fond : `expiredCerts` et
+  // `qualifikationFuer` restent aveugles pour ces gens, et c'est un chantier
+  // de 11 sites d'appel. Fait mesure qui le rend abordable : `state:qualis`
+  // est VIDE en production — aucune donnee a migrer, seulement du code.
   const scheine = nameGeteilt ? [] : (k.qualis || [])
-    .filter((q) => q && q.maId === id)
+    .filter((q) => q && (q.maId === ma.id || q.maId === id))
     .map((q) => ({
       name: q.name || "Zertifikat",
       ablauf: q.ablauf || "",
