@@ -528,10 +528,22 @@ export function lageText(s, { einheit = "", tt = (x) => x, dezimalen = 0 } = {})
  *  consomme et qu'un import retour créerait un cycle. Le fichier d'origine
  *  le RÉ-EXPORTE : aucun appelant ne change, et il n'existe toujours qu'une
  *  implémentation. Un certificat périmé AVERTIT, il ne bloque jamais. */
-export function expiredCerts(qualis, name, dd) {
+// DEFAUT n155 — les Scheine s ecrivent avec l IDENTIFIANT et se lisaient par
+// slug(nom). Sur 69 Mitarbeiter de production, 64 ont `id === slug(nom)` :
+// ca tombait juste PAR ACCIDENT. Les 5 autres ont un identifiant aleatoire —
+// dont deux vraies personnes — et c est le format de toute fiche creee
+// desormais. Le defaut s aggravait avec le temps.
+//
+// L identifiant D ABORD, le slug ensuite (doctrine U0.1) : les 64 fiches
+// historiques continuent de fonctionner, les nouvelles aussi.
+export function expiredCerts(qualis, name, dd, maId = "") {
   if (!qualis || !name || !dd) return [];
-  const id = slug(name), today = isoVon(dd);
-  return qualis.filter((q) => q.maId === id && q.ablauf && String(q.ablauf) < today)
+  const id = slug(name), today = isoVon(dd), mid = String(maId || "");
+  // `mid` VIDE ne matche rien : sinon un certificat sans identifiant serait
+  // attribue a quiconque appelle sans identifiant. Trou trouve par le banc
+  // F4 de n155 — la correction ne doit pas devenir une passoire.
+  return qualis.filter((q) => q && ((mid && q.maId === mid) || q.maId === id)
+    && q.ablauf && String(q.ablauf) < today)
     .map((q) => q.name || "Zertifikat");
 }
 
@@ -625,7 +637,7 @@ export function befund(kontext, entwurf) {
         const ruhe = String(w).toLowerCase().includes("ruhe");
         b.push(item(EBENE.B, ruhe ? HINWEIS.RUHEZEIT : HINWEIS.ARBZG, wer, w));
       }
-      for (const z of expiredCerts(k.qualis, wer, e.datum)) {
+      for (const z of expiredCerts(k.qualis, wer, e.datum, zellenMaId(e) || (e && e.maId) || "")) {
         b.push(item(EBENE.B, HINWEIS.ZERTIFIKAT, wer, z));
       }
     }
@@ -1012,9 +1024,9 @@ export function scoreBeitraege(name, ctx = {}, opt = {}) {
   const wl = monatsMinuten[name] || 0;
   const wh = wochenMinuten[name] || 0;
   const nh = adresse ? (NAEHE_BONUS[naehe((m && m.start) || "", adresse).stufe] || 0) : 0;
-  const exp = datum ? expiredCerts(qualis, name, datum).length : 0;
+  const exp = datum ? expiredCerts(qualis, name, datum, m && m.id).length : 0;
   const az = tag != null ? ((arbzg[`${name}|${tag}`] || []).length) : 0;
-  const scheinStand = qualifikationFuer(qualis, name, funktion, datum);
+  const scheinStand = qualifikationFuer(qualis, name, funktion, datum, m && m.id);
 
   // L'ORDRE EST FIXE : on compare deux candidats ligne a ligne.
   const beitraege = [

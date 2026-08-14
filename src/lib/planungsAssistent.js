@@ -108,11 +108,30 @@ const gross = (s) => String(s || "").toUpperCase();
 /** Le Mitarbeiter porte-t-il le titre exigé par cette fonction, ce jour-là ?
  *  → "ja" | "abgelaufen" | "fehlt" | "unbekannt" (fonction sans exigence
  *  connue, ou aucun titre enregistré pour personne). */
-export function qualifikationFuer(qualis, name, funktion, dd) {
+// DEFAUT n155 : l identifiant D ABORD, le slug ensuite (doctrine U0.1).
+//
+// Les deux formulaires de saisie ecrivent `maId = ma.id` ; ce lecteur ne
+// cherchait que `slug(nom)`. Sur 69 Mitarbeiter de production, 64 ont
+// `id === slug(nom)` — ca tombait juste PAR ACCIDENT. Les 5 autres ont un
+// identifiant aleatoire, dont deux vraies personnes, et c est le format de
+// toute fiche creee desormais.
+//
+// LE SENS DE LA PANNE (je l avais d abord ecrit A L ENVERS). `unbekannt`
+// n arrive QUE si la fonction n a pas d exigence repertoriee. Quand `meine`
+// est vide, cette fonction rend `fehlt` = -400. Donc pour ces gens, un
+// titre VALABLE en poche devenait « fehlt » :
+//   · -400 au score, alors qu ils sont qualifies ;
+//   · et `freieKandidaten` filtre sur `=== "ja"` : ils DISPARAISSENT
+//     purement et simplement de la liste des propositions.
+// Le danger n est pas de proposer un non-qualifie — c est d effacer un
+// qualifie, en silence, et de le faire passer pour le contraire.
+export function qualifikationFuer(qualis, name, funktion, dd, maId = "") {
   const noetig = FUNKTION_SCHEIN[funktionsCode(funktion)];
   if (!noetig || !noetig.length) return "unbekannt";   // fonction sans exigence répertoriée
-  const id = slug(name);
-  const meine = (qualis || []).filter((q) => q && q.maId === id);
+  const id = slug(name), mid = String(maId || "");
+  // `mid` VIDE ne matche rien : sinon un certificat sans identifiant serait
+  // attribue a quiconque appelle sans identifiant (banc F4 de n155).
+  const meine = (qualis || []).filter((q) => q && ((mid && q.maId === mid) || q.maId === id));
   if (!meine.length) return "fehlt";
   const passt = meine.filter((q) => noetig.some((n) => gross(q.name).includes(n)));
   if (!passt.length) return "fehlt";
@@ -156,13 +175,13 @@ export function kandidatScore(name, ctx = {}, { datum = null, tag = null, funkti
   const satz = m ? rateFor(sd, m.id, funktion) : 0;
   const wl = monatsMinuten[name] || 0;
   const nh = adresse ? (NAEHE_BONUS[naehe(startVon(sd, name), adresse).stufe] || 0) : 0;
-  const exp = datum ? expiredCerts(qualis, name, datum).length : 0;
+  const exp = datum ? expiredCerts(qualis, name, datum, m && m.id).length : 0;
   const az = tag != null ? ((arbzg[name + "|" + tag] || []).length) : 0;
   const wh = wochenMinuten[name] || 0;
   // Wortlaut (30) : le TITRE d'abord. Son poids écrase tout le reste — aucune
   // addition de bonne note, de bas tarif et de proximité ne doit faire passer
   // devant quelqu'un qui n'a pas le Schein de la fonction.
-  const schein = SCHEIN_GEWICHT[qualifikationFuer(qualis, name, funktion, datum)] || 0;
+  const schein = SCHEIN_GEWICHT[qualifikationFuer(qualis, name, funktion, datum, m && m.id)] || 0;
   return (verfuegbar(name) === "plus" ? GEWICHT.willArbeiten : 0)
     + schein
     + nh
@@ -231,7 +250,8 @@ export function freieKandidaten(week, tag, ctx = {}, { funktion = null, adresse 
   // mensonge (les Scheine ne sont pas tous saisis), alors on garde tout le
   // monde et c'est le score qui trie.
   const mitSchein = funktion
-    ? frei.filter((n) => qualifikationFuer(qualis, n, funktion, datum) === "ja")
+    ? frei.filter((n) => qualifikationFuer(qualis, n, funktion, datum,
+      (maByName(sd, n) || {}).id) === "ja")
     : [];
   const basis = (!alleZeigen && mitSchein.length) ? mitSchein : frei;
 
@@ -246,8 +266,9 @@ export function kandidatenBefund(week, tag, ctx = {}, { funktion = null, adresse
   const mitFilter = freieKandidaten(week, tag, ctx, { funktion, adresse });
   const ohneFilter = freieKandidaten(week, tag, ctx, { funktion, adresse, alleZeigen: true });
   const datum = week && week.monday ? dayDate(week.monday, tag) : null;
-  const { qualis = [] } = ctx;
-  const stand = (n) => qualifikationFuer(qualis, n, funktion, datum);
+  const { qualis = [], sd = {} } = ctx;
+  const stand = (n) => qualifikationFuer(qualis, n, funktion, datum,
+    (maByName(sd, n) || {}).id);
   return {
     kandidaten: mitFilter,
     gefiltert: ohneFilter.length - mitFilter.length,

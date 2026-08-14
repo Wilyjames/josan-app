@@ -1871,9 +1871,10 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
     // repli sur l'ancien state:conf (semaine entière) sans le module.
     const team=b.pers.map((p,pi)=>({pd:p.perDay[d],pi})).filter(({pd})=>clean(pd.gemeldet)||clean(pd.abgerechnet)||clean(pd.funktion))
       .map(({pd,pi})=>({fn:clean(pd.funktion),nm:clean(pd.gemeldet||pd.abgerechnet),auto:isX(pd.auto),
+        maId:clean(pd.maId)||clean(pd.abMaId),   // n155 : l identifiant voyage avec le nom
         farbe:bestVon?bestVon(bi,d,pi):null}));
     const names=team.map(t=>t.nm).filter(Boolean);const dd=dayDate(week.monday,d);
-    const warn=team.some(t=>t.nm&&((qualis?expiredCerts(qualis,t.nm,dd).length:0)||((arbzg&&arbzg[t.nm+"|"+d])||[]).length));
+    const warn=team.some(t=>t.nm&&((qualis?expiredCerts(qualis,t.nm,dd,t.maId).length:0)||((arbzg&&arbzg[t.nm+"|"+d])||[]).length));
     return{bi,cls:wbStatus(D),status:clean(D.status),title:clean(b.titles[d])||b.titles.find(Boolean)||"—",kunde:clean(D.kunde),anr:clean(D.anr),uhrzeit:clean(D.uhrzeit),warn,
       team,multi:sp.length>=2,from:sp[0],to:sp[sp.length-1],names:names.length,
       confd:bestVon?team.filter(t=>t.nm&&t.farbe==="gruen").length
@@ -2738,7 +2739,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                   nichtPlanbar:(()=>{const u=tuer(personDerZelle(data.stammdaten,pd).ma,dd,pd.funktion);
                     return u.erlaubt?null:sperrText(u.gruende,tt,dateLabel);})(),
                   abwesend:dd?isAbsent(abs,nmw,dd):null,
-                  warnung:dd&&expiredCerts(qualis,nmw,dd).length?tt("Zert. abgelaufen"):null,
+                  warnung:dd&&expiredCerts(qualis,nmw,dd,clean(pd.maId)||clean(pd.abMaId)).length?tt("Zert. abgelaufen"):null,
                   doppelt:!!(pd.gemeldet&&dayCount[pd.gemeldet+"|"+d]>1)};});
               const mitAuto=leute.some(({pd})=>isX(pd.auto));
               const fgStatus=(()=>{
@@ -2869,7 +2870,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               .map(n=>({n,grund:isAbsent(abs,n,dd)||(busy.has(n)?tt("schon eingeplant"):tt("nicht verfügbar"))})).slice(0,6);
             const row=(n)=>{const m=maByName(data.stammdaten,n);const nh=naeheVon(n,bAddr);
               const satz=kandidatSatz(n);const st=m&&noteStufe(noten[m.id]);
-              const exp=m?expiredCerts(qualis,n,dd):[];const az=(arbzg[n+"|"+d])||[];const wl=monthH[n]||0;
+              const exp=m?expiredCerts(qualis,n,dd,m.id):[];const az=(arbzg[n+"|"+d])||[];const wl=monthH[n]||0;
               return(<div key={n} className="team-pill" style={{alignItems:"center"}}>
                 {vOf(n)==="plus"&&<b style={{color:C.green,marginRight:3}} title={tt("möchte arbeiten")}>✋</b>}
                 <b style={{marginRight:2}}>{n}</b>
@@ -2942,7 +2943,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               return offen?<span className="wchip amber" title={tt("noch nicht organisiert — keine Fahrgemeinschaft, kein Vorschlag")} style={{marginLeft:3}}>{offen}</span>:null;})()}</th><th className="c"/></tr></thead>
             <tbody>{b.pers.map((p,pi)=>{const pd=p.perDay[d];const has=clean(pd.gemeldet)||clean(pd.abgerechnet)||clean(pd.funktion);if(!has)return null;
               const nmw=pd.gemeldet||pd.abgerechnet;const a=isAbsent(abs,nmw,dd);const dbl=pd.gemeldet&&dayCount[pd.gemeldet+"|"+d]>1;const dblWo=dbl?[...(dayWo[pd.gemeldet+"|"+d]||[])].join(", "):"";
-              const exp=expiredCerts(qualis,nmw,dd);const az=(arbzg[nmw+"|"+d])||[];
+              const exp=expiredCerts(qualis,nmw,dd,clean(pd.maId)||clean(pd.abMaId));const az=(arbzg[nmw+"|"+d])||[];
               const nmC=clean(pd.abgerechnet)||clean(pd.gemeldet); // Auslastung/Note: gleiche Konvention wie weekEinsaetze
               // Système de couleur Bestätigung AUSSI pendant la planification (Wortlaut 18.07 :
               // « ça doit aussi se montrer sur la grosse carte pendant qu'il planifie ») — live via statusMap.

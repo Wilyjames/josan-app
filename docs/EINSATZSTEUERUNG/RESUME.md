@@ -125,19 +125,20 @@ false`) si un producteur oublie sa date — jamais silencieux.
    sans l'exécuter. Les quatre sont câblés ; Scheine, absences, jours
    déclarés et heures s'affichent. Les heures sont **lues** de
    `allEinsaetze` (source unique), `unbekannt` si absentes — jamais 0.
-4. **DÉFAUT n°155 — chantier de fond, MESURÉ.** Les Scheine s'écrivent avec
-   l'identifiant (`ZertPflege`, `addQuali`) et se lisent par `slug(nom)`
-   (`expiredCerts`, `qualifikationFuer`, `meineAngaben`). Sur 69 Mitarbeiter :
-   **64 concordent par accident**, **5 non** — dont deux vraies personnes
-   (Michel Noute, Danel), au format d'identifiant des fiches récentes. **Toute
-   fiche créée désormais tombera du mauvais côté.**
-   Ne casse PAS la porte (`maPlanbar` lit `maDokumente`, clé réelle) — mais
-   `qualifikationFuer` rendrait `unbekannt` (poids 0) au lieu de `fehlt`
-   (−400) : **l'assistant proposerait quelqu'un sans le Schein requis, à plein
-   score.**
-   `meineAngaben` accepte déjà les deux clés (banc F11). Reste **11 sites
-   d'appel** à re-clé. Fait mesuré qui le rend abordable : **`state:qualis`
-   est VIDE en production — aucune donnée à migrer, seulement du code.**
+4. **DÉFAUT n°155 — FAIT (14.08), les 11 sites.** Les Scheine s'écrivaient
+   avec l'identifiant et se lisaient par `slug(nom)`. Sur 69 Mitarbeiter :
+   64 concordaient **par accident**, 5 non — dont deux vraies personnes, au
+   format d'identifiant des fiches récentes.
+   ⚠️ **J'avais écrit le sens de la panne à l'envers.** `unbekannt` n'arrive
+   que si la fonction n'a pas d'exigence ; liste vide → **`fehlt` = −400**.
+   Donc un titre **valable** devenait « fehlt » : −400 au score **et**
+   disparition de la liste (`freieKandidaten` filtre `=== "ja"`).
+   *Le danger n'était pas de proposer un non-qualifié — c'était d'effacer un
+   qualifié, en silence.*
+   Corrigé : identifiant d'abord, slug ensuite (U0.1), 11 sites. U0.1 a payé —
+   l'identifiant était déjà sur la cellule de Schicht. Banc `n°155` : 5 cas,
+   dont **F4 qui a trouvé une passoire que je venais de créer** (`maId: ""`
+   matchait tout le monde).
 5. **`kandidatScore` lit toujours l'★ inerte** — c'est le chemin que
    l'application utilise réellement.
 6. **Deux implémentations du score coexistent** (`scoreBeitraege` neuve et

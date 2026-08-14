@@ -14,7 +14,7 @@ import { normSd } from "../lohn.js";
 import { emptyBlock } from "../woche.js";
 import {
   qualifikationFuer, freieKandidaten, kandidatScore, kandidatenBefund,
-  FUNKTION_SCHEIN, SCHEIN_GEWICHT,
+  FUNKTION_SCHEIN, SCHEIN_GEWICHT, expiredCerts,
 } from "../planungsAssistent.js";
 
 const TAG = "20.07-26.07";
@@ -160,5 +160,67 @@ describe("Ce que l'assistant DOIT dire — un filtre silencieux est dangereux", 
     expect(b.keinScheinHinterlegt,
       "dire « aucun Schein enregistré » vaut mieux que laisser croire à une habilitation").toBe(true);
     expect(b.gefiltert, "…et personne n'est écarté sur une base vide").toBe(0);
+  });
+});
+
+// ============================================================
+//  DÉFAUT n°155 — LE TITRE VALABLE QUI DEVENAIT « FEHLT ».
+//
+//  Les deux formulaires de saisie écrivent `maId = ma.id` ; les lecteurs
+//  cherchaient `slug(nom)`. Sur 69 Mitarbeiter de production, 64 ont
+//  `id === slug(nom)` — ça tombait juste PAR ACCIDENT. Les 5 autres ont un
+//  identifiant aléatoire, dont DEUX vraies personnes, et c'est le format de
+//  toute fiche créée désormais : le défaut s'aggrave avec le temps.
+//
+//  LE SENS DE LA PANNE — que j'avais d'abord écrit à l'envers, dans le code,
+//  le journal ET le commit. `unbekannt` n'arrive QUE si la fonction n'a pas
+//  d'exigence répertoriée. Quand la liste est vide, `qualifikationFuer` rend
+//  `fehlt` = **−400**.
+//
+//  Donc pour ces gens, un titre VALABLE en poche devenait « fehlt » :
+//    · −400 au score, alors qu'ils sont qualifiés ;
+//    · et `freieKandidaten` filtre sur `=== "ja"` : ils DISPARAISSENT de la
+//      liste des propositions.
+//
+//  Le danger n'est pas de proposer un non-qualifié. C'est d'EFFACER un
+//  qualifié, en silence, et de le faire passer pour le contraire.
+// ============================================================
+describe("n°155 — l'identifiant d'abord, le slug ensuite", () => {
+  const CARLA = { id: "7xk29ab", name: "Carla Meier" };      // id != slug(nom)
+  const ALT = { id: "tom-berg", name: "Tom Berg" };          // id == slug(nom)
+  const heute = new Date(2026, 7, 14);
+
+  it("F1 · un Schein écrit avec l'IDENTIFIANT est reconnu", () => {
+    const q = [{ maId: "7xk29ab", name: "BÜP-Schein", ablauf: "2027-01-01" }];
+    expect(qualifikationFuer(q, CARLA.name, "325 BÜP", heute, CARLA.id)).toBe("ja");
+  });
+
+  it("F2 · sans l'identifiant, le même Schein devenait « fehlt » — pas « unbekannt »", () => {
+    // C'est le sens EXACT de la panne, celui que j'avais inverse.
+    const q = [{ maId: "7xk29ab", name: "BÜP-Schein", ablauf: "2027-01-01" }];
+    expect(qualifikationFuer(q, CARLA.name, "325 BÜP", heute)).toBe("fehlt");
+    expect(SCHEIN_GEWICHT.fehlt, "-400, pas 0").toBe(-400);
+    expect(SCHEIN_GEWICHT.unbekannt).toBe(0);
+  });
+
+  it("F3 · l'ancienne clé (slug) continue de fonctionner — 64 fiches en dépendent", () => {
+    const q = [{ maId: "tom-berg", name: "BÜP-Schein", ablauf: "2027-01-01" }];
+    expect(qualifikationFuer(q, ALT.name, "325 BÜP", heute, ALT.id)).toBe("ja");
+    expect(qualifikationFuer(q, ALT.name, "325 BÜP", heute)).toBe("ja");
+  });
+
+  it("F4 · un titre d'autrui ne devient jamais le sien", () => {
+    // La correction accepte DEUX cles ; elle ne doit pas devenir une passoire.
+    const q = [{ maId: "quelquun-dautre", name: "BÜP-Schein", ablauf: "2027-01-01" }];
+    expect(qualifikationFuer(q, CARLA.name, "325 BÜP", heute, CARLA.id)).toBe("fehlt");
+    // …et un identifiant vide ne matche pas un `maId` vide non plus
+    const q2 = [{ maId: "", name: "BÜP-Schein", ablauf: "2027-01-01" }];
+    expect(qualifikationFuer(q2, CARLA.name, "325 BÜP", heute, "")).toBe("fehlt");
+  });
+
+  it("F5 · expiredCerts suit la même règle", () => {
+    const q = [{ maId: "7xk29ab", name: "ATWS-Schein", ablauf: "2020-01-01" }];
+    expect(expiredCerts(q, CARLA.name, heute, CARLA.id)).toEqual(["ATWS-Schein"]);
+    expect(expiredCerts(q, CARLA.name, heute), "sans l'identifiant : invisible").toEqual([]);
   });
 });

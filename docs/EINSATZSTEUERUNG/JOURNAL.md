@@ -2454,3 +2454,59 @@ Fait mesuré qui le rend abordable, et que je vérifie plutôt que de le
 supposer : **`state:qualis` est VIDE en production (0 entrée).** Il n'y a
 aucune donnée à migrer — seulement du code. C'est le bon moment pour le
 faire, et il ne le restera pas.
+
+## n°155 — CHANTIER FAIT (11 sites), et une correction de ce que j'en avais dit
+
+### ⚠️ J'avais écrit le sens de la panne À L'ENVERS
+
+Dans le commentaire du code, dans le journal, dans le commit `ee45c16` et
+dans la capsule, j'ai écrit :
+
+> `qualifikationFuer` rendrait `unbekannt` (poids 0) au lieu de `fehlt`
+> (−400) : l'assistant proposerait quelqu'un **sans** le Schein requis, à
+> plein score.
+
+**C'est faux.** `unbekannt` n'arrive **que** si la fonction n'a pas
+d'exigence répertoriée. Quand la liste est vide, la fonction rend
+**`fehlt` = −400**.
+
+Donc pour les Mitarbeiter à identifiant aléatoire, un titre **valable en
+poche** devenait « fehlt » :
+
+- **−400** au score, alors qu'ils sont qualifiés ;
+- et `freieKandidaten` filtre sur `=== "ja"` : **ils disparaissent
+  purement et simplement de la liste des propositions.**
+
+> Le danger n'est pas de proposer un non-qualifié. C'est d'**effacer un
+> qualifié**, en silence, et de le faire passer pour le contraire.
+
+C'est plus grave que ce que j'avais décrit, pas moins.
+
+### Ce qui est fait
+
+`expiredCerts` et `qualifikationFuer` prennent un `maId` optionnel et
+matchent **l'identifiant d'abord, le slug ensuite** (doctrine U0.1). **Onze
+sites d'appel** mis à jour :
+
+| fichier | sites | d'où vient l'identifiant |
+|---|---|---|
+| `einsatzsteuerung/logic.js` | 2 | `zellenMaId(e)` (U0.1) · `m.id` |
+| `lib/planungsAssistent.js` | 4 | `m.id` · `maByName(sd, n).id` |
+| `legacy/App.jsx` | 4 | `pd.maId ‖ pd.abMaId` (U0.1) · `m.id` |
+| *(la définition elle-même)* | 1 | — |
+
+U0.1 paie ici : l'identifiant est **déjà** sur la cellule de Schicht, donc
+les quatre sites d'`App.jsx` n'avaient rien à aller chercher.
+
+### Un trou que mon propre banc a trouvé
+
+`F4` a échoué du premier coup : avec `maId: ""` côté certificat **et** `""`
+côté appelant, `"" === ""` était vrai — **un certificat sans identifiant
+aurait été attribué à n'importe qui.** Une correction qui devient une
+passoire est pire que le défaut qu'elle répare. Fermé : `mid` vide ne matche
+plus rien.
+
+**Banc `n°155` : 5 cas** — le titre reconnu par identifiant · le sens exact
+de la panne (`fehlt`, pas `unbekannt`) · l'ancienne clé qui continue de
+marcher pour les 64 fiches historiques · le titre d'autrui qui ne devient
+jamais le sien · `expiredCerts` qui suit la même règle.
