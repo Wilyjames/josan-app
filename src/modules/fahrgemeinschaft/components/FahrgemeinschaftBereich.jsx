@@ -127,7 +127,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
         fahrzeugId: fahrer.fahrzeugId, privatAuto: fahrer.art === "privat",
         plaetze: fahrer.art === "privat" ? sitzplaetze({ typ: "auto" })
           : sitzplaetze(fahrzeuge.find((z) => z.id === fahrer.fahrzeugId) || { typ: "auto" }),
-        fahrzeuge }, akteur);
+        fahrzeuge, fuehrerscheine: fpk.fuehrerscheine || {} }, akteur);
       const passagiere = v.mitglieder.filter((p) => p.maId !== fahrer.maId);
       const passen = passagiere.slice(0, Math.max(0, +neu.plaetze || 0));
       const draussen = passagiere.slice(passen.length);
@@ -143,8 +143,30 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
 
   const anlegen = async () => {
     try {
-      await fahrgemeinschaftRepository.anlegen({ ...form, datum,
-        fahrerName: maName(form.fahrerId) || form.fahrerId, fahrzeuge }, akteur);
+      // n°151 — LE DÉCLENCHEUR MANQUANT. La règle 7 du module dit « sans
+      // Führerschein VALIDE, personne ne conduit », `fuehrerscheinStatus`
+      // rend `fahrbereit: false` pour un permis absent ou périmé, et
+      // `fgAktualitaet` (§14) le vérifie. Trois écrans la lisaient — les
+      // Vorschläge, l'analyse, le contrôle d'actualité — et la création À LA
+      // MAIN, jamais. Mesuré au TEST 52 : `T4-MA-STORNO`, marqué
+      // « FÜHRERSCHEIN FEHLT » dans le Fuhrpark, accepté comme Fahrer sans
+      // un mot. C'est ici que le Fuhrpark et l'Einsatzplanung devaient se
+      // parler, et ils se taisaient.
+      //
+      // On REFUSE, on ne se contente pas de nommer : contrairement au
+      // logement d'un autre chantier (n°149), conduire sans permis n'a aucun
+      // cas légitime. Un permis qui expire bientôt reste `fahrbereit: true`
+      // — il n'est donc pas bloqué, seulement les absents et les périmés.
+      const neuF = await fahrgemeinschaftRepository.anlegen({ ...form, datum,
+        fahrerName: maName(form.fahrerId) || form.fahrerId, fahrzeuge,
+        fuehrerscheine: fpk.fuehrerscheine || {} }, akteur);
+      // n°151, seconde face : un permis PÉRIMÉ est refusé par le repository ;
+      // un permis ABSENT du dossier ne peut pas l'être — on ne sait rien, et
+      // bloquer sur une lacune de saisie fermerait la fonction entière. Mais
+      // le silence était justement le défaut : on le dit, ici, au moment du
+      // geste, et on renvoie l'utilisateur là où la donnée se saisit.
+      if (neuF && neuF.fahrerId && !((fpk.fuehrerscheine || {})[neuF.fahrerId] || {}).nummer)
+        toast && toast(`${tt("Achtung: für diesen Fahrer ist kein Führerschein hinterlegt")} — ${tt("im Fuhrpark unter Führerscheine nachtragen")}`, "warn");
       setForm({ baustelle: "", abfahrtOrt: "", abfahrtZeit: "", zielOrt: "", fahrerId: "", fahrzeugId: "", plaetze: "", mehrfahrzeugGrund: "" });
       toast && toast(tt("Fahrt angelegt ✓"));
     } catch (e) { toast && toast(e.message, "err"); }

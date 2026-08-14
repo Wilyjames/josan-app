@@ -8,7 +8,7 @@ import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { clean } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
-import { fahrtFehler, freiePlaetze, fahrzeugEinsatzFehler } from "./logic.js";
+import { fahrtFehler, freiePlaetze, fahrzeugEinsatzFehler, fuehrerscheinPruefen } from "./logic.js";
 // La règle du TÜV vit chez le Fuhrpark : on l'importe, on ne la recopie pas.
 import { fahrzeugNutzungssperre } from "../fuhrpark/logic.js";
 
@@ -43,6 +43,11 @@ const _roh = {
     const fehler = fahrtFehler(daten);
     if (fehler) throw new Error(fehler);
     fahrzeugPruefen(daten.fahrzeugId, daten.fahrzeuge);
+    // n°151 : la regle 7 du module — « sans Fuehrerschein VALIDE, personne ne
+    // conduit » — vivait dans l analyse et le controle d actualite, et AUCUN
+    // des deux ne gardait la porte de la creation. Ici, TOUT chemin passe :
+    // l ecran manuel comme la reprise d un Vorschlag.
+    fuehrerscheinPruefen(daten.fahrerId, daten.fuehrerscheine, daten.datum);
     const alt = await _roh.liste();
     // Bloc 25 : « justification si plusieurs véhicules sont utilisés » —
     // un DEUXIÈME véhicule vers la même Baustelle le même jour exige un

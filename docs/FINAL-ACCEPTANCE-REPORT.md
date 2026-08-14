@@ -3036,62 +3036,105 @@ mesure peut-être délibérément « capacité payée » et non « part vide ».
 
 ---
 
-## TEST 52 — Fahrgemeinschaft · **PARTIEL** — six champs mesurés, une synchro non établie
+## TEST 52 — Fahrgemeinschaft · **PASS-JOUÉ** · défaut n°151
 
 *Wortlaut :* « Crée une Schicht avec plusieurs Mitarbeiter. Crée une
 Fahrgemeinschaft. Teste : conducteur ; passagers ; véhicule ; places
 disponibles ; Baustelle ; horaires. Vérifie la synchronisation entre
 Einsatzplanung et Fuhrpark. »
 
-L'écran annonce lui-même le contrat : « Fahrer, Mitfahrer, Fahrzeug, Plätze,
-Abfahrt, Ziel — geführt von Einsatzplanung UND Fuhrpark, gegen Doppelfahrten
-und leere Autos. »
+**Terrain construit, pas emprunté.** Le 14.08 personne n'était planifié ; le
+dimanche 16.08, T10-BAU-CONFIRM portait une Schicht confirmée. J'y ai ajouté
+un second Mitarbeiter (Daniel Hebinger) pour satisfaire « plusieurs
+Mitarbeiter », puis créé la Fahrgemeinschaft sur ce jour-là.
 
 **Les six champs, joués et mesurés :**
 
 | Wortlaut | Mesure à l'écran |
 |---|---|
-| conducteur | `👤 Fahrer: Daniel Hebinger` |
-| passagers | `🧑‍🤝‍🧑 noch niemand` → après embarquement `🧑‍🤝‍🧑 Alex Nguefack` + `↩` pour descendre |
-| véhicule | `🚙 DA-AB 1070` |
-| places disponibles | `4 PLATZ/PLÄTZE FREI` → **`3`** après embarquement |
-| Baustelle | `🚗 T10-BAU-CONFIRM` (liste fermée : 10 Baustellen du plan) |
-| horaires | `06:00` |
+| conducteur | `👤 Fahrer: T4-MA-STORNO` |
+| passagers | `🧑‍🤝‍🧑 noch niemand` → `🧑‍🤝‍🧑 Daniel Hebinger` + `↩` pour descendre |
+| véhicule | `🚙 DA-AB 1100` |
+| places disponibles | `4 PLATZ/PLÄTZE FREI` → **`3`** à l'embarquement |
+| Baustelle | `🚗 T10-BAU-CONFIRM` |
+| horaires | `07:00` |
 
-**La synchronisation Einsatzplanung → Fahrgemeinschaft est démontrée**, et elle
-est prudente. Dès la création, l'app a signalé d'elle-même :
+**La synchronisation Einsatzplanung ↔ Fahrgemeinschaft est prouvée par le
+va-et-vient**, pas par un état :
 
-    🚫 Schicht findet nicht statt — niemand aus dieser Fahrt ist noch für
-       diese Baustelle eingeplant. Fahrt prüfen — automatisch entfernt
-       wird nichts.
+| trajet | terrain | drapeau |
+|---|---|---|
+| 14.08 | personne planifié sur la Baustelle | `🚫 Schicht findet nicht statt — niemand aus dieser Fahrt ist noch für diese Baustelle eingeplant. Fahrt prüfen — automatisch entfernt wird nichts.` |
+| **16.08** | les deux participants planifiés | **aucun** |
 
-Elle nomme le fait et ne supprime rien : la même doctrine que le n°145.
+### Deux observations vérifiées qui ne sont PAS des défauts
 
-### Ce qui n'est PAS établi — et pourquoi je ne conclus pas
+**① `PLÄTZE` ne se remplit pas au choix du véhicule.** Le Fuhrpark ne stocke
+aucun nombre de places — champs réels : `id, typ, name, notiz, status,
+tuevBis, verbrauch, halterName, hersteller, fahrzeugart, kennzeichen,
+mitarbeiterId, versicherungsnummer`. Il n'y a rien à synchroniser.
 
-`Fahrten je Fahrzeug` (Fuhrpark) affiche `DA-AB 1070 · (0) — Keine Fahrten in
-diesem Zeitraum`, alors qu'un covoiturage du jour utilise ce véhicule. Mais
-cette vue **annonce sa propre source** : « Rekonstruiert aus dem Einsatzplan
-(Einsätze „mit Auto" → zugeordnetes Fahrzeug) und den genehmigten
-Kraftstoff-Anfragen ». Elle mesure donc des trajets *réalisés*, pas des
-*planifications*.
+**② Le covoiturage n'apparaît pas dans « Fahrten je Fahrzeug ».** Cet écran
+annonce sa source : « Rekonstruiert aus dem Einsatzplan (Einsätze mit Auto →
+**zugeordnetes** Fahrzeug) und den genehmigten Kraftstoff-Anfragen ». Or
+`Auto ↔ Mitarbeiter` montre `T4-MA-STORNO — — —` : **aucun véhicule ne lui est
+attribué**. La chaîne documentée ne peut donc rien produire. Ce serait une
+évolution — faire du covoiturage une troisième source — pas la correction d'un
+défaut.
 
-Et mon terrain est dégradé : personne n'est planifié sur cette Baustelle ce
-jour-là — l'app le dit elle-même. **Je ne peux donc pas distinguer « la
-Fahrgemeinschaft ne remonte pas au Fuhrpark » de « il n'y a pas de trajet réel
-à remonter ».** Les deux expliquent la même mesure.
+### n°151 — un conducteur sans permis, accepté sans un mot
 
-*Action exacte pour la suite :* construire le cas propre — une Schicht à ≥ 2
-Mitarbeiter le même jour sur la même Baustelle, cochés « mit Auto » avec un
-véhicule attribué, puis une Fahrgemeinschaft sur eux. Alors seulement la
-question « le véhicule du covoiturage remonte-t-il au Fuhrpark ? » a une
-réponse mesurable.
+La même mesure a révélé autre chose. `Auto ↔ Mitarbeiter`, même personne :
 
-### Observation vérifiée, qui n'est pas un défaut
+    T4-MA-STORNO   —   —   —   FÜHRERSCHEIN FEHLT   —   ✎
 
-`PLÄTZE` reste vide après le choix d'un véhicule. Vérifié avant d'accuser : le
-Fuhrpark **ne stocke aucun nombre de places** — champs du véhicule :
-`id, typ, name, notiz, status, tuevBis, verbrauch, halterName, hersteller,
-fahrzeugart, kennzeichen, mitarbeiterId, versicherungsnummer`. Aucun `sitze`,
-`plaetze` ni `kapazitaet`. Il n'y a rien à synchroniser : la donnée n'existe
-pas. Ce serait une évolution du Fuhrpark, pas la correction d'un défaut.
+Le Fuhrpark le sait. L'Einsatzplanung l'a laissé conduire, **en silence**.
+
+*Cause, famille (iii) — le déclencheur manquant.* La règle existe sous le nom
+que le module lui donne : « Règle 7 : sans Führerschein VALIDE, personne ne
+conduit ». `fuehrerscheinStatus` rend `fahrbereit: false`, `fgAktualitaet`
+(§14) le vérifie, `planVorschlaege` l'applique aux candidats conducteurs.
+**Trois lectures** — et aucune ne gardait la porte de la création :
+
+    await fahrgemeinschaftRepository.anlegen({ ...form, datum,
+      fahrerName: maName(form.fahrerId) || form.fahrerId, fahrzeuge }, akteur);
+    //                                  ^ pas de fuehrerscheine, pas de contrôle
+
+*Où le correctif vit :* au **repository**, qui porte déjà les autres règles du
+même geste (`fahrtFehler`, `fahrzeugPruefen`, le Grund du second véhicule).
+Tout chemin y passe — création manuelle **et** reprise d'un Vorschlag — et la
+règle n'est écrite qu'une fois.
+
+### Ce correctif a été FAUX avant d'être juste
+
+Première version : tout Fahrer non `fahrbereit` était refusé. Mesuré aussitôt
+— la liste des Fahrer est indexée par slug (`alex-nguefack`) tandis que la
+table des permis ne portait qu'**une** entrée, sous un autre id (`22zxqsj`).
+`fuehrerscheine[fahrerId]` valait donc `undefined` **pour tout le monde** : le
+geste devenait impossible. Une règle juste qui interdit tout n'est plus une
+règle, c'est une panne — et je l'aurais déployée.
+
+**La distinction qui manquait, et que le Fuhrpark portait déjà :**
+
+| statut | ce qu'on sait | réponse |
+|---|---|---|
+| `abgelaufen` | le permis n'est plus valable — fait établi | **refus** |
+| `fehlt` | rien : le dossier est incomplet | **on le dit**, on ne condamne pas |
+| `laeuft_ab` | encore valable | jamais bloqué |
+
+Le défaut d'origine n'était donc pas « on laisse conduire » — c'était « on ne
+dit rien ». C'est le silence qui est corrigé.
+
+**Re-mesure après déploiement (`index-BY28J-bK.js`), les deux comportements en
+une seule action :**
+
+    Achtung: für diesen Fahrer ist kein Führerschein hinterlegt
+             — im Fuhrpark unter Führerscheine nachtragen
+    Fahrt angelegt ✓            FAHRGEMEINSCHAFTEN (1) → (2)
+
+La fonction marche, et elle parle. Le message nomme la lacune **et l'endroit
+où la combler**.
+
+*Réserve honnête :* le cas `abgelaufen` (refus dur) est couvert par le banc
+(assertion ①) mais **n'a pas pu être joué à l'écran** — aucun permis périmé
+n'existe dans la base. Il reste PASS-MESURE, jamais PASS-JOUÉ.

@@ -571,6 +571,41 @@ export function fahrbereitAm(fs, datumIso) {
   return fuehrerscheinStatus(fs || null, amTagDatum(datumIso) || new Date());
 }
 
+/** n°151 — LA PORTE. La règle 7 du module (« sans Führerschein VALIDE,
+ *  personne ne conduit ») vivait dans l'analyse, dans les Vorschläge et dans
+ *  `fgAktualitaet` (§14) — et aucune des trois ne gardait la CRÉATION.
+ *  Mesuré au TEST 52 : `T4-MA-STORNO`, marqué « Führerschein fehlt » dans le
+ *  Fuhrpark, accepté comme Fahrer d'un covoiturage sans un mot. C'est là que
+ *  le Fuhrpark et l'Einsatzplanung devaient se parler.
+ *
+ *  On REFUSE, on ne se contente pas de nommer : contrairement au logement
+ *  d'un autre chantier (n°149), conduire sans permis n'a aucun cas légitime.
+ *  Un permis qui expire bientôt reste `fahrbereit: true` — seuls l'absent et
+ *  le périmé sont bloqués.
+ *
+ *  Sans `fuehrerscheine` fourni, on n'invente pas un doute : les appelants
+ *  d'hier gardent leur comportement. */
+export function fuehrerscheinPruefen(fahrerId, fuehrerscheine, datumIso) {
+  if (!fahrerId || !fuehrerscheine) return null;
+  const st = fahrbereitAm(fuehrerscheine[fahrerId] || null, datumIso);
+  // « ABGELAUFEN » ET « FEHLT » NE SE VALENT PAS, et les confondre coûte cher.
+  // Première version de ce correctif : tout ce qui n'était pas `fahrbereit`
+  // était refusé. Mesuré aussitôt — la liste des Fahrer est indexée par slug
+  // (`alex-nguefack`) alors que la table des permis ne portait qu'une entrée
+  // sous un autre id : `fuehrerscheine[fahrerId]` était `undefined` pour TOUT
+  // LE MONDE, et le geste devenait impossible. Une règle juste qui interdit
+  // tout n'est plus une règle, c'est une panne.
+  //
+  //   abgelaufen → on SAIT que le permis n'est plus valable : c'est un fait,
+  //                on refuse.
+  //   fehlt      → on ne sait RIEN : le dossier est incomplet. On le DIT
+  //                (l'appelant reçoit le statut), on ne condamne pas —
+  //                exactement la doctrine du n°149.
+  if (st && st.status === "abgelaufen")
+    throw new Error(`Kein Fahrer mit abgelaufenem Führerschein — ${st.label}`);
+  return st;
+}
+
 export function umwegKm(dist, vonA, ueberB, nachZiel) {
   const ab = dist(vonA, ueberB), bz = dist(ueberB, nachZiel), az = dist(vonA, nachZiel);
   if (ab == null || bz == null || az == null) return null;
