@@ -56,7 +56,11 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
       bst: { stunden: r.netMin / 60, betrag: r.brutto } });
     for (const [maId, b] of Object.entries(buero)) {
       const m = (sd.mitarbeiter || []).find((x) => x.id === maId);
-      const k = je.get(maId) || { name: (m && m.name) || maId, maId, bst: { stunden: 0, betrag: 0 } };
+      // n°137 : un Mitarbeiter absent des Stammdaten laissait son ID passer
+      // pour un nom dans le récapitulatif aussi. `unbekannt` porte le doute
+      // jusqu'à l'affichage, au lieu de le dissoudre dans une chaîne.
+      const k = je.get(maId) || { name: (m && m.name) || maId, unbekannt: !m, maId,
+        bst: { stunden: 0, betrag: 0 } };
       k.buero = { stunden: b.stunden, betrag: b.betrag };
       k.fix = b.fix; k.erfasst = (erfasst[maId] || {}).stunden || 0;
       je.set(maId, k);
@@ -200,7 +204,15 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                 {eintraege.map((e) => {
                   const m = (sd.mitarbeiter || []).find((x) => x.id === e.maId);
                   return (<tr key={e.id}>
-                    <td>{e.datum}</td><td className="b">{(m && m.name) || e.maId}</td>
+                    {/* n°137 : sans le Mitarbeiter dans les Stammdaten, la case
+                        affichait son ID BRUT — « 22zxqsj » — comme s'il
+                        s'agissait d'un nom. On valide ici des heures qui
+                        deviennent de l'argent : un identifiant présenté comme
+                        un nom, c'est une paie qu'on approuve sans savoir à qui
+                        elle va. Le repli le DIT maintenant. */}
+                    <td>{e.datum}</td><td className="b">{m ? m.name
+                      : <span className="wchip warn" title={tt("Nicht mehr in den Stammdaten — die erfassten Stunden bleiben, der Name fehlt.")}>
+                          ⚠ {tt("Unbekannt")} · {e.maId}</span>}</td>
                     <td className="r">{fh(e.stunden)}</td><td>{e.notiz || "—"}</td>
                     <td className="fns">{e.akteur}</td>
                     <td className="fns">{e.geprueft
@@ -259,7 +271,10 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                 {zeilen.filter((z) => !suche || String(z.name || "").toLowerCase().includes(String(suche).toLowerCase())).map((z) => {
                   const soll = bueroSoll(bkonfig[z.maId]);
                   return (<tr key={z.maId || z.name}>
-                    <td className="b">{z.name}{z.fix && <span className="wchip blue" style={{ marginLeft: 4 }} title={tt("Fixgehalt / Monat")}>{tt("fix")}</span>}</td>
+                    <td className="b">{z.unbekannt
+                      ? <span className="wchip warn" title={tt("Nicht mehr in den Stammdaten — die erfassten Stunden bleiben, der Name fehlt.")}>
+                          ⚠ {tt("Unbekannt")} · {z.maId}</span>
+                      : z.name}{z.fix && <span className="wchip blue" style={{ marginLeft: 4 }} title={tt("Fixgehalt / Monat")}>{tt("fix")}</span>}</td>
                     <td className="r">{fh(z.v.baustelle.stunden)}</td><td className="r">{euro(z.v.baustelle.betrag)}</td>
                     <td className="r">{z.v.buero.stunden ? fh(z.v.buero.stunden) : "—"}
                       {z.erfasst > (z.v.buero.stunden || 0) &&

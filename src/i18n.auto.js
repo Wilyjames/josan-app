@@ -1,6 +1,8 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Unbekannt": "Inconnu",
+    "Nicht mehr in den Stammdaten — die erfassten Stunden bleiben, der Name fehlt.": "Ne figure plus dans les donnees de base — les heures saisies restent, le nom manque.",
     "Baustellen werden vollständig bereinigt": "chantiers vont être entièrement nettoyés",
     "Betroffen ist ALLES, was nicht in den geladenen Planwochen steht — auch alte, echte Baustellen.": "Cela concerne TOUT ce qui n’est pas dans les semaines de plan chargées — y compris d’anciens chantiers bien réels.",
     "Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert.": "Un autre appareil a été plus rapide — ta modification n’a PAS été enregistrée. La vue va être actualisée.",
@@ -4147,6 +4149,8 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Unbekannt": "Unknown",
+    "Nicht mehr in den Stammdaten — die erfassten Stunden bleiben, der Name fehlt.": "No longer in the master data — the recorded hours remain, the name is missing.",
     "Baustellen werden vollständig bereinigt": "construction sites will be completely purged",
     "Betroffen ist ALLES, was nicht in den geladenen Planwochen steht — auch alte, echte Baustellen.": "This affects EVERYTHING not present in the loaded plan weeks — including old, genuine construction sites.",
     "Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert.": "Another device was faster — your change was NOT saved. The view will be refreshed.",
@@ -8293,6 +8297,8 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Unbekannt": "Bilinmiyor",
+    "Nicht mehr in den Stammdaten — die erfassten Stunden bleiben, der Name fehlt.": "Ana verilerde artik yok — kaydedilen saatler kaliyor, isim eksik.",
     "Baustellen werden vollständig bereinigt": "şantiye tamamen temizlenecek",
     "Betroffen ist ALLES, was nicht in den geladenen Planwochen steht — auch alte, echte Baustellen.": "Yüklenen plan haftalarında olmayan HER ŞEY etkilenir — eski, gerçek şantiyeler dâhil.",
     "Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert.": "Başka bir cihaz daha hızlıydı — değişikliğin KAYDEDİLMEDİ. Görünüm yenilenecek.",
@@ -12439,6 +12445,8 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Unbekannt": "Nieznany",
+    "Nicht mehr in den Stammdaten — die erfassten Stunden bleiben, der Name fehlt.": "Nie ma juz w danych podstawowych — zapisane godziny pozostaja, brakuje nazwiska.",
     "Baustellen werden vollständig bereinigt": "budowy zostaną całkowicie wyczyszczone",
     "Betroffen ist ALLES, was nicht in den geladenen Planwochen steht — auch alte, echte Baustellen.": "Dotyczy WSZYSTKIEGO, czego nie ma w załadowanych tygodniach planu — także starych, prawdziwych budów.",
     "Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert.": "Inne urządzenie było szybsze — Twoja zmiana NIE została zapisana. Widok zostanie odświeżony.",
@@ -16585,6 +16593,8 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Unbekannt": "Necunoscut",
+    "Nicht mehr in den Stammdaten — die erfassten Stunden bleiben, der Name fehlt.": "Nu mai figureaza in datele de baza — orele inregistrate raman, numele lipseste.",
     "Baustellen werden vollständig bereinigt": "șantiere vor fi curățate complet",
     "Betroffen ist ALLES, was nicht in den geladenen Planwochen steht — auch alte, echte Baustellen.": "Afectează TOT ce nu se află în săptămânile de plan încărcate — inclusiv șantiere vechi, reale.",
     "Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert.": "Alt dispozitiv a fost mai rapid — modificarea ta NU a fost salvată. Vizualizarea va fi reîmprospătată.",
