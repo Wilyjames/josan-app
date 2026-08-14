@@ -1878,3 +1878,58 @@ GESAMT · DRAUSSEN · DEFEKT · VERFÜGBAR · MINDEST.
 test, donc d'ajouter des données à nettoyer. Ce test est **PASS-MESURE** ; la
 logique est mesurée et le mapping vérifié statut par statut, mais le parcours
 Ausgabe → réception → retour reste à jouer sur du stock réel.
+
+---
+
+## TEST 41 — QR Scan · **PASS-MESURE** · workflow écran non joué
+
+### Résolution du scan — quatre entrées, quatre refus
+
+`scanArtikel` accepte quatre formes et **refuse tout le reste** :
+
+| Entrée | Résultat |
+|---|---|
+| deep-link `?mat=art-abc123def` | résolu |
+| deep-link + unité `&unit=3` | résolu, `einheitNr: 3` |
+| code court `M-123DEF` | résolu |
+| id complet, ou suffixe ≥ 4 caractères | résolu |
+| **mauvaise QR** (`https://example.com/promo`) | **null — refusé** |
+| **matériel inconnu** (`?mat=art-nexistepas`) | **null — refusé** |
+| vide, `null` | refusé |
+
+### Double scan — la décision du 08.08, vérifiée
+
+La règle est **par unité**, pas par article — c'est le corollaire trouvé ce
+jour-là : « tenir le cône n° 7 empêchait de prendre le n° 8 ».
+
+| Geste (unité 7 déjà sortie) | Verdict mesuré |
+|---|---|
+| **re-scanner l'unité 7 en sortie** | **« Diese QR-Einheit ist bereits ausgegeben »** |
+| scanner l'unité **8** en sortie | autorisé — le voisin reste libre |
+| retourner l'unité 7 | autorisé |
+| **retourner une unité jamais sortie** | **« Diese QR-Einheit ist bereits im Lager »** |
+| re-sortir l'unité 7 après son retour | autorisé — le cycle se referme |
+
+Le refus est **nommé** dans les deux sens, et la même fonction sert à l'écran
+(qui grise le bouton) et au repository (qui refuse l'écriture) : « UNE SEULE
+FOIS LA RÈGLE », dit le code.
+
+### Synchronisation avec l'Einsatztabelle
+
+Elle est **structurelle**, pas recopiée : `materialDokumentVerlauf` fusionne en
+un seul flux chronologique le plan (`quelle: "planung"`), les mouvements QR
+(`quelle: "qr"`), les vérifications de retour et l'audit. Le commentaire pose
+la règle : « Die Einsatzplanung bleibt die fachliche Planung. QR-Bewegungen
+werden **zusätzlich** als unveränderliche Ereignisse eingeblendet. »
+
+Les deux ne se remplacent donc jamais — et chaque mouvement QR dérive son
+statut (`Ausgabe in Prüfung` · `bei Mitarbeiter` · `auf Baustelle` · `im Lager`
+· `defekt`), ceux-là mêmes que le TEST 40 a validés.
+
+### Ce qui n'a PAS été joué
+
+**Attribution, transfert, retour, refus, défaut** sur le workflow réel. Comme au
+TEST 40, les 24 articles du lager sont à **0 Stück** : il n'y a rien à scanner.
+Le jouer demanderait de créer du stock et des étiquettes de test. **PASS-MESURE**,
+donc — la logique de scan et de double scan est mesurée cas par cas, le parcours
+physique reste à jouer.
