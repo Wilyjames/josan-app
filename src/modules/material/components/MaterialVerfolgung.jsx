@@ -768,7 +768,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
               ? <div className="hint">{tt("Noch keine Bewegungen erfasst.")}</div>
               : <div className="table-scroll"><table className="tbl">
                   <thead><tr><th>{tt("Wann")}</th><th>{tt("Aktion")}</th><th>{tt("Material")}</th>
-                    <th className="r">{tt("Menge")}</th><th>{tt("Baustelle")}</th><th>{tt("Empfänger")}</th><th>{tt("Zustand / Dokumentation")}</th>{admin&&<th/>}</tr></thead>
+                    <th className="r">{tt("Menge")}</th><th>{tt("Baustelle")}</th><th>{tt("Empfänger")}</th><th>{tt("Zustand / Dokumentation")}</th><th/></tr></thead>
                   <tbody>{journal.map((b) => (
                     <tr key={b.id}>
                       <td className="fns" style={{ whiteSpace: "nowrap" }}>{zeitLang(b.ts)}</td>
@@ -794,6 +794,16 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                         {b.quelle === "transfer" && <span className="wchip blue" style={{marginLeft:4}}>⇄ {tt("Transfer")}</span>}
                         {b.quelle === "storno" && <span className="wchip amber" style={{marginLeft:4}}>{tt("Storno-Rückbuchung")}</span>}
                         {b.storniert && <span className="wchip red" style={{marginLeft:4}} title={(b.storniertGrund||"")+(b.storniertVon?` · ${b.storniertVon}`:"")}>{tt("storniert")}</span>}
+                        {/* n°148, face ② — UNE VALEUR QUE PERSONNE NE LIT.
+                            `storniert`, `annahme` et `quelle` avaient chacun
+                            leur marqueur ; `fehlgeschlagen` n'en avait AUCUN.
+                            Une Ausgabe échouée restait donc « visible » — mais
+                            visible comme une Ausgabe valide. Le Wortlaut du
+                            TEST 47 demande qu'elle reste visible ; rester
+                            visible sans dire ce qu'on est, ce n'est pas
+                            rester, c'est tromper. */}
+                        {b.fehlgeschlagen && <span className="wchip red" style={{marginLeft:4}} title={(b.fehlgeschlagenGrund||"")+(b.fehlgeschlagenVon?` · ${b.fehlgeschlagenVon}`:"")}>{tt("fehlgeschlagen")}</span>}
+                        {b.quelle === "fehlschlag" && <span className="wchip amber" style={{marginLeft:4}}>{tt("Fehlschlag-Rückbuchung")}</span>}
                         {b.annahme === "teilweise" && <span className="wchip amber" style={{marginLeft:4}}>{tt("teilweise erhalten")} ({b.mengeErhalten})</span>}
                         {b.annahme === "abgelehnt" && <span className="wchip red" style={{marginLeft:4}}>{tt("Annahme abgelehnt")}</span>}
                         {b.quelle === "rueckgabe_pruefung" && <div className="mat-pruef-details" style={{marginTop:4}}>
@@ -803,16 +813,59 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                         </div>}
                         {b.fotoId && <button className="linkbtn no-print" onClick={()=>dokumentOeffnen(b.fotoId, b.fotoName)}>📎 {tt("Foto öffnen")}</button>}
                       </td>
-                      {admin&&<td className="no-print">
-                        {b.typ === "ausgabe" && !b.storniert &&
+                      {/* n°148 : cette colonne n'est plus réservée aux outils
+                          🔐. Déclarer qu'une livraison n'est jamais arrivée est
+                          du travail matériel ORDINAIRE — le Wortlaut du TEST 47
+                          l'adresse au Material-Manager. Les gestes
+                          administratifs (Storno, suppression de ligne) restent
+                          gated `admin` À L'INTÉRIEUR ; seul le Fehlschlag est
+                          ouvert. L'écran entier exige déjà le rôle Material. */}
+                      <td className="no-print">
+                        {/* n°148, face ① — LE DÉCLENCHEUR MANQUANT.
+                            `fehlschlagVerbuchen` fait tout ce qu'il faut et
+                            n'était appelé QUE par la veille automatique des
+                            14 jours, signée « System (automatisch) ». Un
+                            Manager qui SAIT aujourd'hui que rien n'est arrivé
+                            n'avait aucun moyen de l'écrire — il devait
+                            attendre deux semaines, ou détourner le Storno, qui
+                            affirme autre chose : « nous avons annulé », et non
+                            « ça n'est pas arrivé ». Ici, par mouvement : aucune
+                            ambiguïté de cible (leçon du n°147). */}
+                        {/* MÊME CIBLE QUE LA VEILLE AUTOMATIQUE, au délai près
+                            (`fehlgeschlageneKandidaten`, logic.js ~579). Le
+                            `uebergabeArt === "depot"` n'est pas décoratif :
+                            `fehlschlagVerbuchen` rembourse `zahl(alt.menge)`
+                            SANS plafond `draussen` — contrairement au Storno.
+                            Offrir le geste sur une sortie « direkt » déjà
+                            soldée rembourserait une seconde fois et GONFLERAIT
+                            le stock. Une remise déposée que personne n'a
+                            répondue est, elle, réellement encore dehors. */}
+                        {b.typ === "ausgabe" && b.uebergabeArt === "depot"
+                          && !b.storniert && !b.fehlgeschlagen
+                          && !b.empfangBestaetigt && !b.annahme &&
+                          <button className="linkbtn no-print" title={tt("Ausgabe als fehlgeschlagen melden — das Material kehrt ins Lager zurück, die Buchung bleibt sichtbar und markiert")}
+                            onClick={async()=>{const a=await frage({titel:tt("Warum ist die Ausgabe nicht angekommen?"),
+                              // `b.artikel` n'existe pas sur un mouvement — c'est
+                              // `artikelId`. La boîte affichait « · 2 · T12-C »,
+                              // sans dire DE QUOI on parle. Même motif que
+                              // `journalLoeschen` (l. ~317), qui le fait bien.
+                              text:`${(artById.get(b.artikelId)||{}).name||b.artikelId} · ${b.menge||""} · ${b.baustelle||"—"}`,
+                              details:tt("Das Material wird ins Lager zurückgebucht. Die Ausgabe bleibt stehen, als fehlgeschlagen markiert."),
+                              eingabe:{label:tt("Grund (Pflicht)"),pflicht:true},gefahr:false,okLabel:tt("Fehlschlag melden")});
+                              if(!a||!a.ok||!String(a.text).trim())return;
+                              try{await mat.fehlschlagVerbuchen(b.id, wer, a.text);toast&&toast(tt("Fehlschlag gebucht — Material zurück im Lager ✓"));}
+                              catch(err){toast&&toast(err.message,"err");}}}>⚠ {tt("Nicht angekommen")}</button>}
+                        {admin && b.typ === "ausgabe" && !b.storniert &&
                           <button className="linkbtn no-print" title={tt("Ausgabe stornieren — Menge kehrt ins Lager zurück, die Buchung bleibt dokumentiert")}
                             onClick={async()=>{const a=await frage({titel:tt("Grund des Stornos?"),
-                              text:`${b.artikel||""} · ${b.menge||""}`,
+                              // Même défaut, trouvé au balayage : ce bouton
+                              // n'a JAMAIS nommé son article non plus.
+                              text:`${(artById.get(b.artikelId)||{}).name||b.artikelId} · ${b.menge||""} · ${b.baustelle||"—"}`,
                               eingabe:{label:tt("Grund"),pflicht:true},okLabel:tt("Stornieren")});
                               if(!a||!a.ok||!String(a.text).trim())return;const grund=a.text;
                               try{await mat.ausgabeStornieren(b.id, wer, grund);toast&&toast(tt("Storniert — Menge zurück im Lager ✓"));}
                               catch(err){toast&&toast(err.message,"err");}}}>↩ {tt("Storno")}</button>}
-                        {" "}<button className="linkbtn del" onClick={()=>journalLoeschen(b)}>🗑</button></td>}
+                        {admin && <>{" "}<button className="linkbtn del" onClick={()=>journalLoeschen(b)}>🗑</button></>}</td>
                     </tr>))}</tbody>
                 </table></div>}
             {admin && mat.audit?.length>0 && <details className="hint" style={{marginTop:10}}><summary>{tt("Audit der administrativen Aktionen")} ({mat.audit.length})</summary>

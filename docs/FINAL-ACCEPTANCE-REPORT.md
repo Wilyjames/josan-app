@@ -2661,3 +2661,92 @@ instrument — c'est précisément l'erreur que ce tick vient de payer.
 jusqu'à l'écran métier concerné ? À mesurer d'abord côté usage — combien
 d'écrans affichent une valeur qu'une rectification peut démentir — avant de
 lui donner un numéro de défaut.
+
+---
+
+## TEST 47 — Ausgabe échouée · **PASS-JOUÉ** · défaut n°148
+
+*Wortlaut :* « Crée une Materialausgabe qui n'arrive jamais à la Baustelle.
+Passe-la en `fehlgeschlagen`. Le matériel doit retourner au Lager. L'Ausgabe
+doit rester visible. »
+
+**Hypothèse adverse**, héritée du n°147 : l'existence d'une fonction juste ne
+dit rien de ce que le bouton appelle, ni de l'objet qu'il vise.
+
+Terrain : 2 P-TEST40-Kegel déposés sur T12-C au nom d'Alex Nguefack
+(`uebergabeArt: "depot"`), jamais confirmés — état serveur v52
+`empfangBestaetigt —, annahme —, fehlgeschlagen —`. C'est exactement une
+Ausgabe qui n'arrive jamais.
+
+### n°148 — l'échec ne pouvait ni se déclarer, ni se voir
+
+**Face ① — le déclencheur manquant (famille iii).** Balayage des quatre
+surfaces du module Material, mesuré à l'écran :
+
+| Onglet | Gestes offerts |
+|---|---|
+| 📊 Übersicht | ↩ Zurücknehmen · ✕ Ausgabe stornieren · ⇄ Transferieren |
+| ✅ Prüfung | — |
+| 🕓 Journal | ↩ Storno (colonne 🔐 Administrator-Werkzeuge) |
+| 📋 Bericht | — |
+
+Aucun geste, nulle part. `fehlschlagVerbuchen` est pourtant complète et juste
+— motif obligatoire, idempotente, elle refuse une remise déjà répondue avec un
+message qui nomme l'alternative (« Storno statt Fehlschlag nutzen »), rend le
+matériel et garde l'Ausgabe marquée — et testée dans trois suites, dont une
+qui la fait appeler par un **humain** avec un motif humain
+(« MA nicht erschienen »). Son seul appel dans toute l'application était une
+veille automatique de 14 jours, signée « System (automatisch) ».
+
+*Balayage de famille :* sur les quinze actions du repository matériel, elle
+était **la seule** dont l'unique déclencheur soit automatique. Un Manager qui
+sait aujourd'hui que rien n'est arrivé devait attendre deux semaines, ou
+détourner le Storno — qui affirme autre chose. Le domaine distingue
+soigneusement les deux ; l'écran les réduisait à un seul.
+
+**Face ② — une valeur que personne ne lit (famille ii).** `storniert`,
+`annahme` et `quelle` avaient chacun leur marqueur au Journal ;
+`fehlgeschlagen` n'en avait **aucun**. Même la veille automatique laissait
+donc l'Ausgabe « visible » — visible comme une Ausgabe valide.
+
+*Correctif :* le geste vit dans la colonne d'actions du Journal, **par
+mouvement** (aucune ambiguïté de cible, leçon du n°147) et **hors du gate
+🔐** — déclarer une livraison non arrivée est du travail matériel ordinaire,
+que le Wortlaut adresse au Material-Manager ; l'y enfermer aurait répété le
+n°147. Les gestes réellement administratifs restent gated.
+
+### Deux garde-fous ajoutés en cours de route, avant toute mesure
+
+**① La borne `depot`.** Première version : le bouton apparaissait sur **8
+lignes** du Journal, dont des Ausgaben dont le matériel était revenu depuis
+longtemps. Or `fehlschlagVerbuchen` rembourse `zahl(alt.menge)` **sans plafond
+`draussen`**, là où `ausgabeStornieren` plafonne : l'offrir sur une sortie
+« direkt » déjà soldée aurait remboursé une seconde fois et **gonflé le
+stock**. Le geste vise désormais la même cible que la veille automatique
+(`fehlgeschlageneKandidaten`), au délai près : 8 boutons → **1**, le bon.
+
+**② La boîte nomme son objet.** Elle affichait « · 2 · T12-C » : `b.artikel`
+n'existe pas sur un mouvement (c'est `artikelId`). Le bouton Storno voisin
+portait le même défaut depuis toujours — les deux sont corrigés.
+
+### Mesure finale
+
+Serveur (v53) : `fehlgeschlagen: true` · Grund « Material nie an der Baustelle
+angekommen — TEST 47 » · von `wilfried_r@yahoo.fr` · retour `quelle:
+"fehlschlag"`, 2 pièces, lien `fehlschlagVon` · audit `ausgabe_fehlgeschlagen`
+= 1 entrée.
+
+| Clause | Mesure à l'écran |
+|---|---|
+| une Ausgabe qui n'arrive jamais | remise depot 2 pièces, T12-C, jamais confirmée |
+| passe-la en `fehlgeschlagen` | geste humain joué ; boîte `?` (pas 🗑), bouton « Fehlschlag melden », **désactivé sans motif** |
+| le matériel retourne au Lager | `10 Stück · DRAUSSEN 6 · VERFÜGBAR 4` — retour exact · chip `FEHLSCHLAG-RÜCKBUCHUNG` |
+| l'Ausgabe reste visible | la ligne de 11:17 demeure **et porte** `⇄ TRANSFER` + `FEHLGESCHLAGEN [motif · auteur]` |
+
+*Note de méthode :* le banc n°148 a été faux **deux fois** avant d'être juste.
+Version 1 : des fenêtres de 700–900 signes, cassées dès qu'on a commenté le
+code qu'elles protègent — un banc qui punit l'explication pousse à ne plus
+expliquer. Version 2 : « le `onClick` le plus proche », qui déclarait
+automatiques cinq actions parfaitement manuelles (elles passent par un handler
+nommé). Version 3, retenue : l'appartenance au corps d'un `useEffect`, bornée
+par équilibrage de parenthèses. Un instrument se vérifie avant d'accuser.
