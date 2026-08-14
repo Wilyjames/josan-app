@@ -3,9 +3,29 @@
     phase    P1 (acceptation 60 tests)
     cursorA  42          # 1..35, 37..41 clos · TEST 36 NON CONCLU
     nextN    141         # n133..n140 pris
-    tick     TEST 41 CLOS · PASS-MESURE · TEST 40 relevé à PASS (preuve écran)
+    tick     TEST 42 EN COURS — moitié jouée, à finir en premier
 
-## À REPRENDRE EN PREMIER — TEST 36
+## À REPRENDRE EN PREMIER — TEST 42 (moitié faite)
+
+FAIT : `P-TEST40-Kegel` (M-DAFD86) sorti du lager vers **T12-A**, 4 pièces,
+porteur `T4-MA-STORNO`. Stock mesuré : **10/0 → 6 im Lager · 4 draußen**.
+Trois clauses déjà couvertes — Einsatztabelle (la Baustelle vient du plan),
+stock, responsable.
+
+RESTE : le transfert **T12-A → T12-B**, puis emplacement, Baustelle,
+historique, date, heure.
+
+    chemin connu : Material → 📷 QR-Verfolgung → 📦 Artikel →
+                   carte P-TEST40-Kegel → « Ausgeben / Zurücknehmen »
+    à trouver    : le geste d'Umbuchung. Le statut `umgebucht` EXISTE (filtre
+                   de l'ECHTZEIT-ÜBERSICHT ; bestandslage.js le classe en
+                   « unterwegs »), donc la fonction existe — chercher d'abord
+                   dans MaterialAktionSheet.jsx / MaterialVerfolgung.jsx
+                   (grep « umbuch ») AVANT de conclure quoi que ce soit.
+    piège        : le menu latéral se déploie par-dessus l'écran après
+                   certains clics — scroll to top et re-cibler.
+
+## Puis — TEST 36
 
 La règle EXISTE (`KraftstoffAnfrage.jsx:221`) : Schicht non confirmée →
 blocage + message + retour étape ①. Je n'ai pas pu l'ATTEINDRE.
@@ -52,7 +72,8 @@ blocage + message + retour étape ①. Je n'ai pas pu l'ATTEINDRE.
 
 ## Objets de test en production (nettoyage de fin de campagne)
 
-    P-TEST40-Kegel       article lager, 10 Stück, Mindest 3
+    P-TEST40-Kegel       article lager, 10 Stück, Mindest 3 — dont 4 SORTIES
+                         sur T12-A au nom de T4-MA-STORNO, a rentrer
     Kraftstoff           1 Anfrage en attente (T10-BAU-CONFIRM, 6,98 €, 3 PDF
                          TEST34-beleg-*) · 1 Rückzahlung erledigte en
                          « fehlendes Geld » 6,98 € · compte T4-MA-STORNO à −6,98 €
@@ -78,9 +99,9 @@ blocage + message + retour étape ①. Je n'ai pas pu l'ATTEINDRE.
 
 ## Trois derniers commits
 
-    64e3814  TEST 40 : PASS — preuve ecran, et deux rectifications de ma part
-    3734528  TEST 41 (QR scan) : PASS-MESURE — double scan refuse, et par unite
-    2b3c8a9  TEST 40 (apercu materiel temps reel) : PASS-MESURE
+    21224bd  TEST 42 : premiere moitie jouee — sortie vers Baustelle A
+    1ab1fd6  capsule autopilot : curseur 42
+    64e3814  TEST 40 : PASS — preuve ecran, et deux rectifications
 
 ## Leçons
 
