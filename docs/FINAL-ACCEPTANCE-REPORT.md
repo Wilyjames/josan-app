@@ -1375,3 +1375,45 @@ question reste bloquée sur un absent — mais sur une Schicht donnée, c'est
 l'Einsatzleiter **de cette Schicht** qui sait, et l'envoi au groupe dilue la
 responsabilité. **Ajouter un destinataire nominatif est un choix métier**, pas
 une correction technique : il attend l'arbitrage de Wilfrid.
+
+---
+
+## TEST 31 — Bürolohn · **PASS** après correction (n°137)
+
+Büro est un compte séparé, et l'écran le dit : « Baustelle und Büro werden
+GETRENNT gerechnet. Büro folgt dem, was der Lohnmanager erfasst und VALIDIERT —
+nur validierte Stunden zählen. Grundlohn oder Fixgehalt, kein Funktionszusatz,
+keine Zuschläge. » Export **DATEV (Büro)** distinct.
+
+Les cinq réglages demandés existent : `MODUS (Stundenlohn | Fixgehalt/Monat) ·
+FIX €/MONAT · SOLL/TAG · SOLL/WOCHE · SOLL/MONAT`.
+
+Configuré sur `T14-MA-B` : Fixgehalt **3000 €**, Soll/Monat **168 h**, puis
+saisie d'une journée à **6 h** — très en dessous du Soll.
+
+| Étape | Büro (H) | Büro (€) |
+|---|---|---|
+| après saisie, non validée | « — **+6** » | **3000,00 €** |
+| après « Validieren » | **6** | **3000,00 €** |
+
+**Le salaire fixe ne bouge pas** parce que les heures diffèrent — la clause du
+test est tenue, avant comme après validation. Et la notation « — +6 » distingue
+à l'œil les heures *saisies* des heures *validées* : seules les secondes comptent.
+
+Les trois gestes du Lohnmanager sont là : **saisir** (Erfassen), **corriger**
+(×), **valider** (Validieren → « ✓ ADMIN »).
+
+**Défaut n°137 — un identifiant se faisait passer pour un nom, sur la paie.**
+La colonne MITARBEITER affichait `22zxqsj` — aucun des 70 Mitarbeiter : la
+personne a quitté les Stammdaten, ses heures sont restées, et le récapitulatif
+leur attribuait **135,00 €**. Le repli `{(m && m.name) || e.maId}` faisait
+passer l'ID pour un nom, silencieusement. Sur cet écran on **valide des heures
+qui deviennent de l'argent** : approuver une ligne de paie sans savoir à qui
+elle va est un défaut de contrôle, pas d'affichage.
+
+Balayage de famille : les deux tableaux de l'écran portaient le même repli, tous
+deux corrigés. La correction ne restaure pas le nom — il n'existe plus — elle
+dit qu'il manque, seule chose vraie, et garde l'identifiant pour retrouver
+l'enregistrement. Vérifié à l'écran (chunk `index-DMpd5S4F.js` confirmé chargé) :
+`⚠ UNBEKANNT · 22ZXQSJ` dans les deux tableaux, `T4-MA-STORNO · 247,50 €` intact
+à côté.
