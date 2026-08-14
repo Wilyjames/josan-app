@@ -404,16 +404,35 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
           <div className="sec-b">
             <div className="hint">{tt("Automatisch aus Anomalien erkannt (LN · Belege · Dokumente · Bestätigungen). Übernehmen, um sie im Kalender zu verfolgen.")}</div>
             <div className="kf-liste" style={{ marginTop: 8 }}>
-              {vorschlaege.map((d) => (
+              {/* n154, seconde moitie. Corriger le CALCUL de l echeance ne
+                  servait a rien tant que l ecran ne la montrait pas : une
+                  proposition en retard ressemblait exactement a une autre,
+                  et l escalade que le contrat demande — « elle ne meurt
+                  jamais en silence » — n atteignait personne. C est la
+                  famille du DECLENCHEUR MANQUANT (n153) : la regle est
+                  juste, calculee, et rien ne l appelle quand le fait arrive.
+                  Meme langage visuel que les vraies taches ci-dessus. */}
+              {vorschlaege.map((d) => {
+                const spaet = istUeberfaellig({ ...d, status: "offen" });
+                return (
                 <div key={d.vorschlagKey} className={"kf-item " + prioInfo(d.prioritaet).farbe}>
                   <div className="kf-item-h"><b className="kf-item-t">🤖 {d.titel}</b>
                     <span className="grow" />
                     <span className={"kf-chip " + prioInfo(d.prioritaet).farbe}>{tt(prioInfo(d.prioritaet).label)}</span>
+                    {spaet && <span className="kf-chip rot">⏰ {tt("überfällig")}</span>}
                     <button className="btn-ghost sm no-print" onClick={() => uebernehmen(d)}>＋ {tt("Übernehmen")}</button>
                   </div>
+                  {d.deadline &&
+                    <div className="kf-item-z">
+                      <span>📅 {tt("bis")} {tagLbl(d.deadline)}</span>
+                      {/* Une echeance DEVINEE ne doit pas ressembler a une
+                          echeance ancree — meme doctrine que `LAGE` (U0.3). */}
+                      {d.fristAusEreignis === false &&
+                        <span>≈ {tt("Frist geschätzt — kein Ereignisdatum")}</span>}
+                    </div>}
                   {d.beschreibung && <div className="kf-item-g">{d.beschreibung}</div>}
-                </div>
-              ))}
+                </div>);
+              })}
             </div>
           </div>
         </section>}

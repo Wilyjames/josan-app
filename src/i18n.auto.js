@@ -1,6 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Frist geschätzt — kein Ereignisdatum": "Échéance estimée — pas de date d'événement",
     "Tage möchte arbeiten": "jours souhaite travailler",
     "Tage nicht verfügbar": "jours indisponible",
     "Stunden unbekannt": "Heures inconnues",
@@ -4214,6 +4215,7 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Frist geschätzt — kein Ereignisdatum": "Deadline estimated — no event date",
     "Tage möchte arbeiten": "days wants to work",
     "Tage nicht verfügbar": "days unavailable",
     "Stunden unbekannt": "Hours unknown",
@@ -8427,6 +8429,7 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Frist geschätzt — kein Ereignisdatum": "Süre tahmini — olay tarihi yok",
     "Tage möchte arbeiten": "gün çalışmak istiyor",
     "Tage nicht verfügbar": "gün müsait değil",
     "Stunden unbekannt": "Saatler bilinmiyor",
@@ -12640,6 +12643,7 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Frist geschätzt — kein Ereignisdatum": "Termin szacowany — brak daty zdarzenia",
     "Tage möchte arbeiten": "dni chce pracować",
     "Tage nicht verfügbar": "dni niedostępny",
     "Stunden unbekannt": "Godziny nieznane",
@@ -16853,6 +16857,7 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Frist geschätzt — kein Ereignisdatum": "Termen estimat — fără dată a evenimentului",
     "Tage möchte arbeiten": "zile dorește să lucreze",
     "Tage nicht verfügbar": "zile indisponibil",
     "Stunden unbekannt": "Ore necunoscute",
