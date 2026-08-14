@@ -3,26 +3,44 @@
     phase    P1 (acceptation 60 tests)
     cursorA  48          # 1..35, 37..47 clos · TEST 36 NON CONCLU
     nextN    149
-    tick     TEST 47 CLOS · PASS-JOUÉ · défaut n148 (deux faces) corrigé
+    tick     TEST 48 EN COURS · terrain pose, etat AVANT mesure (voir en tete)
 
-## Unité en cours — TEST 48 (Matériel d'une Schicht storniert)
+## ⭐ Unité EN COURS — TEST 48 · terrain POSÉ, état AVANT mesuré
 
-    spec : awk '/# TEST 48/,/# TEST 49/' <spec60.txt>
-    spec60.txt vit dans le scratchpad d'une AUTRE session :
-    /c/Users/wilfr/AppData/Local/Temp/claude/C--Users-wilfr-josan-app/
-      04f05188-586d-4b6d-941a-041b071f59b2/scratchpad/spec60.txt
-    (si disparu : ré-extraire du .jsonl — plus long message contenant « TEST 60 »)
+    Wortlaut : « Attribue du matériel. Storniere ensuite la Schicht.
+    Vérifie : aucune consommation ; aucun matériel compté comme utilisé ;
+    stock corrigé ; historique conservé. »
 
-    PISTE DÉJÀ REPÉRÉE : `logic.js` ~984 porte un bloc
-    « Material sur jours stornierten/ausgefallenen » et le commentaire
-    « la sortie du matériel doit être ANNULÉE — et storniert de même ».
-    Il existe donc une règle. ⚠ Les trois derniers ticks ont tous enseigné
-    la même chose : une règle juste ne dit RIEN de ce que l'écran appelle.
-    CHERCHER LE DÉCLENCHEUR D'ABORD.
+    DÉJÀ ÉTABLI — et ça change des trois ticks précédents : LA RÈGLE A SON
+    DÉCLENCHEUR. `keinMaterialAusgang` (logic.js ~989 : `Storniert` ou
+    `Ausfallschicht*`, y compris *bezahlt*) est câblée à DEUX endroits vivants :
+      · App.jsx:3129 — section « 06 MATERIAL IM EINSATZ » : le matériel d'un
+        jour annulé en est EXCLU
+      · App.jsx:4701 — `stornoMat` → bannière « 🚨 MATERIAL-AUSGANG ANNULLIERT
+        (n) » (l.4769) + détail chiffré position par position (l.4961)
 
-    HYPOTHÈSE ADVERSE à poser : la règle peut être juste et jamais appelée
-    (n°147, n°148) ; appelée sur le mauvais objet (ma faute au n°147) ;
-    ou appliquée sans que rien ne le montre (n°144, n°146, n°148 face ②).
+    TERRAIN POSÉ : position `P-TEST40-Kegel · 3` sur **T12-C**, jour
+    **Mo 15.02.27**, KW 07/2027 (Material → Woche (bearbeiten) → 3e bouton
+    « + Material », vérifié = T12-C).
+
+    ÉTAT AVANT, MESURÉ :
+        📦 3 Positionen · KW 07 · 15.02-21.02.27
+        🚨 MATERIAL-AUSGANG ANNULLIERT (1)   ← la nouvelle n'y est PAS
+        Bestand de l'article : 10
+
+    ACTION SUIVANTE, EXACTE :
+    1. Le storno d'une Schicht ne se pilote PAS depuis le Wochenplan —
+       vérifié : ZÉRO `<select>` n'y propose `Storniert`/`Ausfallschicht`.
+       Chercher côté module **durchfuehrung** (`abschluss.js`), ou une
+       action par Schicht dans Durchführung / Bestätigungen.
+    2. Passer T12-C du **Mo 15.02.27** en `Storniert`.
+    3. Mesurer les QUATRE clauses : la position sort de « MATERIAL IM
+       EINSATZ » ; la bannière passe de 1 à 2 ; le Bestand reste à 10
+       (rien n'est sorti du Lager) ; l'historique demeure visible.
+
+    HYPOTHÈSE ADVERSE : le déclencheur existe, donc viser ailleurs — la
+    règle peut s'appliquer sans que rien ne le montre (n°144, n°146, n°148
+    face ②), ou « conserver » l'historique en le réécrivant.
 
 ## TERRAIN — chemins rejoués 9×, fiables
 
@@ -128,9 +146,9 @@
 
 ## Trois derniers commits
 
-    1cfbc73  DEFAUT n148 : une Ausgabe echouee ne pouvait ni se declarer...
-    265c58d  TEST 46 : le degat que j avais laisse est rectifie par le chemin prevu
-    4e40650  TEST 46 CLOS : PASS-JOUE, sept clauses mesurees, curseur 47
+    170bd9b  TEST 48 : terrain pose, etat AVANT mesure, action suivante nommee
+    fc3d303  capsule autopilot : TEST 47 clos, curseur 48
+    1cfbc73  DEFAUT n148 : une Ausgabe echouee ne pouvait ni se declarer, ni se voir
 
 ## Leçons
 
