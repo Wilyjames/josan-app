@@ -1466,3 +1466,102 @@ ne peut pas dire.
 surface d'écran (le tiroir l'affichera quand E2 branchera la dimension) ;
 elle est prouvée au banc et son chargement est vérifié en production.
 **Garde G2 armée.**
+
+---
+
+## E2 · U2.4 — la bascule mesurée. **ET LA MESURE RENVERSE LA QUESTION.**
+
+**Wortlaut, D1-④ :** « Sur une semaine réelle déjà planifiée, afficher les
+deux classements côte à côte — ancien (★) et nouveau (0–100) — et regarder
+où ils divergent. **S'ils divergent partout, ce n'est pas le nouveau qui est
+faux : c'est que l'ancien pilotait la maison depuis des mois.** Il faut le
+savoir AVANT de basculer, pas le découvrir dans le premier planning raté. »
+
+### La mesure, sur les données RÉELLES de production
+
+Relevé dans le navigateur, sur `spiegel:app:stammdaten` et
+`spiegel:state:notation` (build `JnbjELS-`, onglet neuf) :
+
+| | valeur mesurée |
+|---|---|
+| Mitarbeiter en production | **69** |
+| ★ anciennes renseignées (`stammdaten.noten`) | **0** — couverture **0 %** |
+| événements de notation | **3**, portés par **3** personnes — couverture **4,3 %** |
+| notes calculées | 95, 95, 95 |
+| sources | `manuell` uniquement |
+
+### Ce que ces chiffres disent, et ce n'est pas ce que la question attendait
+
+Le concept envisageait deux issues : les classements concordent, ou ils
+divergent partout (auquel cas « l'ancien pilotait la maison depuis des
+mois »). **Aucune des deux n'est le cas.**
+
+**L'ancienne ★ n'est renseignée pour PERSONNE.** Le poids `GEWICHT.note = 8`
+— l'un des plus forts du barème, juste derrière `willArbeiten` — multiplie
+**zéro** pour les 69 collaborateurs. La dimension « note » est **inerte en
+production depuis toujours**. Elle n'a jamais départagé qui que ce soit.
+
+**La nouvelle note serait éteinte** par la règle de couverture de U2.3 :
+4,3 % de couverture contre un seuil de 50 %.
+
+**Conclusion : la divergence entre les deux classements est NULLE, et le
+motif n'est pas la concordance — c'est que ni l'un ni l'autre ne pilote.**
+
+### Ce que cela change pour la campagne
+
+· **La bascule D1 est sans risque aujourd'hui.** Il n'y a rien à casser :
+  aucun classement en production ne dépend de la note.
+· **Le vrai blocage n'est pas le code, c'est la donnée.** Tant que la
+  couverture reste sous 50 %, la dimension restera éteinte quoi qu'on
+  implémente — et c'est la règle U2.3 qui le veut, correctement.
+· **Cela valide E1 par un autre chemin.** « Meine Angaben » (U1.5) et le
+  bandeau (U1.4) existent précisément pour faire remonter la donnée
+  manquante. Ce chiffre — 3 événements pour 69 personnes — est l'argument le
+  plus concret en faveur de cette étape.
+· **Pour le FINAL** : la divergence D1 demandée est **0**, avec ce motif.
+  Ce n'est pas un succès de la bascule, c'est un constat sur l'état des
+  données. Écrit comme tel.
+
+### La mesure rendue REPRODUCTIBLE
+
+`bascheVergleich(kandidaten, {alteNoten})` compare les deux classements et
+rend, à côté du nombre de changements de rang, **les deux compteurs qui
+empêchent de mal lire un zéro** : `alteNotenGesetzt` et `abdeckung`.
+
+Sans eux, une divergence de 0 se lit « tout va bien ». Avec eux, elle se lit
+« rien ne pilote » — ce qui n'est pas du tout la même conclusion, et appelle
+un travail complètement différent.
+
+Le banc **F2** est celui qui compte le plus : il rend **détectable** le cas
+que le concept redoutait. Si l'ancienne note pilotait vraiment (des ★
+partout) et que la nouvelle n'a pas de données, la différence sort à **−40**
+et la bascule retirerait un classement actif. En production elle sort à
+**0**, avec les compteurs qui expliquent pourquoi.
+
+### Ce que je n'ai PAS fait, et pourquoi
+
+**Je n'ai pas débranché `kandidatScore`** (le chemin que l'app utilise
+réellement). La bascule y est sans risque — la mesure le prouve — mais elle
+exigerait de charger les événements de notation dans le contexte de
+l'assistant, donc un changement d'**accès aux données** dans `App.jsx`.
+**D5** dit que le cockpit AJOUTE et ne remplace aucun écran ; le panneau
+Assistent reste tel qu'il est jusqu'à ce que le tiroir le remplace.
+Le nouveau chemin (`scoreBeitraege`, `bascheVergleich`) applique D1 ; le
+chemin legacy garde l'★ inerte. **Écrit comme dette, pas comme fait.**
+
+### Porte (GATE)
+
+| | Mesure |
+|---|---|
+| g1 banc | `u2-4-bascule.test.js`, 4 familles F1→F4 — vertes du premier coup |
+| g2 eslint | `LINT_EXIT=0` |
+| g3 suite | **6 533 tests · 0 échec** · `VITEST_EXIT=0` lu nu |
+
+**Verdict U2.4 : PASS-JOUE** — la mesure exigée par D1-④ a été prise **sur
+les données réelles de production**, à l'écran, et son résultat est le
+livrable de cette unité.
+
+*Build `JnbjELS-` — identique à U2.3, même raison qu'à U2.2 :
+`bascheVergleich` n'est importée par personne, le tree-shaking l'élimine. Le
+livrable de cette unité n'est pas du code livré, c'est **un chiffre mesuré
+sur la production**.*

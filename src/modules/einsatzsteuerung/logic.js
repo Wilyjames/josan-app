@@ -1086,6 +1086,54 @@ export function zuverlaessigkeitsDimension(kandidaten) {
   return { aktiv, mitDaten, ohneDaten, gesamt, werte, text: "" };
 }
 
+// ------------------------------------------------------------
+//  E2 · U2.4 — LA BASCULE MESURÉE AVANT D'ÊTRE FAITE.
+//
+//  D1-④ : « afficher les deux classements côte à côte et regarder où ils
+//  divergent. S'ils divergent partout, ce n'est pas le nouveau qui est
+//  faux : c'est que l'ancien pilotait la maison depuis des mois. »
+//
+//  MESURE DU 14.08 SUR LA PRODUCTION — 69 Mitarbeiter :
+//    ★ anciennes renseignées ....... 0   (couverture 0 %)
+//    événements de notation ........ 3   (couverture 4,3 %)
+//  Donc la divergence est NULLE, et le motif n'est pas la concordance :
+//  **ni l'une ni l'autre note ne pilote quoi que ce soit**. Le poids
+//  `GEWICHT.note = 8` multiplie zéro pour tout le monde depuis toujours.
+//
+//  Cette fonction rend la mesure REPRODUCTIBLE. Elle ne bascule rien par
+//  elle-même : elle compare, et c'est un humain qui lit.
+// ------------------------------------------------------------
+export function bascheVergleich(kandidaten, { alteNoten = {} } = {}) {
+  const liste = (kandidaten || []).filter((k) => k && k.maId);
+  const dim = zuverlaessigkeitsDimension(liste);
+
+  const zeilen = liste.map((k) => {
+    // ANCIEN : ★ 0–5 × 8. Une ★ absente vaut 0 — c'est le comportement
+    // d'aujourd'hui, et c'est précisément ce qui le rend inerte.
+    const stern = Number(alteNoten[k.maId] || 0);
+    const altPunkte = stern * GEWICHT.note;
+    // NOUVEAU : note 0–100 × 0,4, éteinte si la couverture est trop faible.
+    const w = dim.werte.get(k.maId);
+    const neuPunkte = dim.aktiv && w && w.wert != null ? notenBeitrag(w.wert) : 0;
+    return { maId: k.maId, stern, altPunkte, neuPunkte,
+      unbekannt: !!(w && w.unbekannt), differenz: +(neuPunkte - altPunkte).toFixed(2) };
+  });
+
+  const rang = (feld) => [...zeilen].sort((a, b) => b[feld] - a[feld]).map((z) => z.maId);
+  const altRang = rang("altPunkte");
+  const neuRang = rang("neuPunkte");
+  const platzwechsel = altRang.filter((id, i) => neuRang[i] !== id).length;
+
+  return {
+    zeilen, altRang, neuRang, platzwechsel,
+    dimensionAktiv: dim.aktiv, abdeckung: { mitDaten: dim.mitDaten, gesamt: dim.gesamt },
+    // Le fait qui explique tout le reste : combien de gens portent une note
+    // dans CHAQUE système. Sans ces deux nombres, une divergence de 0 se lit
+    // « tout va bien » alors qu'elle veut dire « rien ne pilote ».
+    alteNotenGesetzt: liste.filter((k) => Number(alteNoten[k.maId] || 0) > 0).length,
+  };
+}
+
 // La cellule vide, en un seul endroit. Elle était écrite à la main dans six
 // fichiers ; deux d'entre eux servent à EFFACER une case (`delP`, « Tag
 // leeren ») et auraient laissé l'identifiant derrière eux — une case sans
