@@ -1575,3 +1575,56 @@ Vérifié après déploiement (chunk `index-BIYtTt7W.js`, service worker forcé)
 
 Le bouton d'ajout reste visible et change de libellé au deuxième document
 (« Weiteres Dokument anhängen »), borné à 10 par Anfrage, borne annoncée.
+
+---
+
+## TEST 35 — OCR Multitank · **PASS-MESURE** · une part non jouée à l'écran
+
+Les cinq entrées demandées sont couvertes par l'implémentation, et chacune a
+son mécanisme nommé :
+
+| Entrée du test | Mécanisme |
+|---|---|
+| un ticket | `erkenneBetrag` → `ocrBetragAusText` |
+| plusieurs tickets dans un PDF | `pdfZuBildern` — **une page = un ticket potentiel** |
+| plusieurs PDF | `erkenneDateien(dateien)` boucle sur le lot, images et PDF mélangés |
+| PDF multipage | jusqu'à `PDF_MAX_SEITEN = 8` |
+| Multitank | `betraege` = tous les montants des lignes à mot-clé |
+
+**Mesuré** sur `ocrFelderAusText`, fonction pure, avec trois textes de ticket :
+
+    ticket ARAL net      betrag 89,50 · betraege [89,50]
+                         datum 2026-08-12 · station ARAL · DIESEL · 42,15 L
+                         ticketNr 4471902 · fahrzeug DA-AB 1100 · EUR
+                         unsicher []                        ← rien à valider
+
+    Multitank SHELL      betraege [41,20 · 27,80 · 12,50 · 81,50]
+                         → quatre montants détectés SÉPARÉMENT
+                         unsicher [menge, ticketNr, fahrzeug]
+
+    mauvaise qualité     betrag null · betraege []
+                         unsicher [betrag, datum, station, kraftstoff,
+                                   menge, ticketNr, fahrzeug, waehrung]
+                         → les huit champs demandent une validation
+
+La clause « le système doit demander une validation lorsque l'OCR est
+incertain » est tenue par `unsicher`, affiché sur **deux** écrans :
+`LeitstandBelege:105` (« ⚠ unsicher: … ») et `MeineAnfragen:152`
+(« ⚠ unsicher — bitte manuell prüfen: … »).
+
+Un document totalement illisible ne disparaît pas non plus en silence :
+`ungeleseneDateien` le range dans `nichtGelesen`, qui voyage **avec** la somme
+— le code porte la trace du défaut passé : « sur trois photos dont une floue,
+l'écran annonçait la somme des deux autres comme si elle était complète ».
+
+### Ce qui n'a PAS été joué, et pourquoi
+
+**L'OCR de bout en bout n'a pas été exécuté à l'écran.** Tesseract a besoin
+d'une vraie image de ticket lisible ; les PDF que je fabrique pour ces tests ne
+contiennent aucun texte rendu. J'ai donc mesuré la logique de lecture (pure et
+déterministe) et vérifié le câblage de l'affichage, **sans** faire tourner le
+worker sur une image réelle. Ce test est marqué **PASS-MESURE**, pas
+PASS-JOUÉ : un banc vert n'est pas un écran.
+
+Pour le clore complètement il faudrait déposer une vraie photo de Tankbeleg
+dans l'app — c'est une minute de manipulation humaine, avec un ticket réel.
