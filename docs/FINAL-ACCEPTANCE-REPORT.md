@@ -2753,35 +2753,50 @@ par équilibrage de parenthèses. Un instrument se vérifie avant d'accuser.
 
 ---
 
-## TEST 48 — Matériel d'une Schicht storniert · **EN COURS** (terrain posé)
+## TEST 48 — Matériel d'une Schicht storniert · **PASS-JOUÉ**
 
 *Wortlaut :* « Attribue du matériel. Storniere ensuite la Schicht. Vérifie :
 aucune consommation ; aucun matériel compté comme utilisé ; stock corrigé ;
 historique conservé. »
 
-**Ce qui est établi — et qui change des trois ticks précédents : la règle a
-bien son déclencheur.** `keinMaterialAusgang(dayStatus)` (logic.js ~989) rend
-vrai pour `Storniert` et tout `Ausfallschicht*` — y compris *bezahlt*, « la
-Schicht est payée, mais personne n'est allé sur le chantier ». Elle est câblée
-à **deux endroits vivants** :
+**Hypothèse adverse.** Après trois défauts de la même famille, je cherche
+d'abord le déclencheur. Il existe : `keinMaterialAusgang` (logic.js ~989 —
+`Storniert` ou tout `Ausfallschicht*`, *bezahlt* compris, « la Schicht est
+payée, mais personne n'est allé sur le chantier ») est câblée à deux endroits
+vivants — l'exclusion de la section « 06 MATERIAL IM EINSATZ » (App.jsx:3129)
+et la bannière `🚨 MATERIAL-AUSGANG ANNULLIERT` (App.jsx:4701/4769/4961).
+L'hypothèse se déplace donc : la règle peut s'appliquer sans que rien ne le
+montre, ou « conserver » l'historique en le réécrivant.
 
-    App.jsx:3129   section « 06 MATERIAL IM EINSATZ » — le matériel d'un jour
-                   annulé est EXCLU du matériel en service.
-    App.jsx:4701   `stornoMat` → bannière rouge « 🚨 MATERIAL-AUSGANG
-                   ANNULLIERT (n) » sur la vue semaine (l.4769) et détail
-                   chiffré, position par position, sur Bestand (l.4961).
+**Terrain.** Position `P-TEST40-Kegel · 3` attribuée à **T12-C**, jour
+**Mi 17.02.27** — le jour qui porte une vraie Schicht (08:00-16:00,
+T4-MA-STORNO). Puis statut du jour passé à `Storniert`.
 
-**Terrain posé et état AVANT, mesuré :** position matériel
-`P-TEST40-Kegel · 3` attribuée à **T12-C**, jour **Mo 15.02.27**, KW 07/2027.
+*Note de visée, invariant I7 :* la première carte T12-C dépliée exposait un
+sélecteur dont le panneau parent disait **« Mittwoch »**, alors que ma
+position était encore sur le **lundi**. L'actionner aurait storné le mauvais
+jour — la faute exacte du n°147. J'ai déplacé la position sur le mercredi et
+vérifié le panneau (`k2-day` → « Mittwoch ») avant chaque écriture.
 
-    📦 3 Positionen · KW 07 · 15.02-21.02.27
-    🚨 MATERIAL-AUSGANG ANNULLIERT (1)   ← la nouvelle position n'y est PAS
-    Bestand de l'article : 10
+**Les quatre clauses, mesurées :**
 
-**Action suivante, exacte :** le storno d'une Schicht ne se pilote PAS depuis
-le Wochenplan — aucun `<select>` n'y propose `Storniert` / `Ausfallschicht`
-(vérifié : 0 sur toute la vue). Chercher le contrôle côté **Durchführung**
-(module `durchfuehrung`, `abschluss.js`), passer T12-C du Mo 15.02.27 en
-`Storniert`, puis mesurer les quatre clauses : la position doit sortir de
-« MATERIAL IM EINSATZ », entrer dans la bannière (1 → 2), le stock rester à 10
-(rien n'est sorti du Lager), et l'historique demeurer visible.
+| Clause | AVANT | APRÈS |
+|---|---|---|
+| aucun matériel compté comme utilisé | section 06 : `MITTWOCH · P-TEST40-Kegel · Mg. 3` | section 06 : **`Kein Material erfasst.`** |
+| aucune consommation | Bestand `10` | Bestand **`10`** — rien n'est sorti du Lager |
+| stock corrigé | `📦 3 Positionen` · `ANNULLIERT (1)` | `📦 3 Positionen` · **`ANNULLIERT (2)`** — « 2 Position(en), **1 brauchen eine Handlung** » |
+| historique conservé | position au plan | **la position demeure** au plan, T12-C, 17.02.27 |
+
+**La preuve de l'exclusion est différentielle, pas circonstancielle.** La
+section 06 était vide après le storno — mais elle aurait pu l'être pour une
+autre raison. J'ai donc remis la Schicht en `Erfolgreich` : la position est
+**réapparue** (`MITTWOCH · P-TEST40-Kegel · Mg. 3`), puis je l'ai re-stornée
+et elle a **disparu** de nouveau. C'est le va-et-vient qui prouve la règle,
+pas l'état final.
+
+*Ce que le test valide au-delà de ses quatre lignes :* la bannière ne se
+contente pas de compter, elle **appelle à agir** — « 1 brauchen eine
+Handlung » distingue la position qui exige une décision de celle qui n'en
+demande aucune. Et la position annulée n'est ni effacée ni silencieuse : elle
+reste au plan, comptée dans les trois positions de la semaine, visible avec
+son article et sa quantité.
