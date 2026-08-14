@@ -109,6 +109,19 @@ blocage est une question de **données, pas de code**.
 
 - **Un banc n'est pas un navigateur.** `PASS-JOUE` seulement si c'est prouvé
   à l'écran ; `PASS-MESURE` sinon, et écrit comme tel.
+- **Le hash de build est un INSTRUMENT DE MESURE.** Tant qu'une unité est
+  posée sans être branchée, le hash doit rester **identique**. S'il bouge,
+  c'est que du code non appelé a été retenu — et il faut savoir pourquoi.
+  C'est le hash qui a prouvé que les quatre fonctions de E2 étaient inertes.
+  Piège déjà rencontré : **un `Object.values()` (ou tout appel) AU NIVEAU DU
+  MODULE** ne se prouve pas sans effet de bord — le bundler le garde et
+  emporte ses dépendances. Mettre l'appel *dans* la fonction.
+  Corollaire : **c'est le hash qui prouve, pas un `grep` dans le bundle** —
+  un mot allemand y est souvent déjà, venu d'un autre module.
+- **Un résumé d'échec n'est pas un code de sortie.** Un gate a été annoncé
+  « failed exit 1 » alors que `VITEST_EXIT=0` et `LINT_EXIT=0` : c'était
+  `grep -c` qui sortait en 1 pour avoir trouvé **zéro** erreur. Lire les
+  codes à nu, ligne par ligne.
 - **Après déploiement, naviguer avec un paramètre NEUF** (`?cb=X&v=N`).
   `location.reload()` sert l'ancien chunk depuis le service worker.
 - **Ne pas faire `import('/src/...')` dans la page** : ça crée une 2ᵉ
