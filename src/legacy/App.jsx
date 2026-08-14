@@ -2306,7 +2306,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       // garde-fou + notif « Aus Schicht entfernt » aux confirmés (audit 23.07).
       const betroffen=b0.pers.map((p,pi)=>({pi,nm:clean(p.perDay[d]&&p.perDay[d].gemeldet)})).filter(x=>x.nm);
       if(betroffen.length){
-        if(!await frage({titel:tt("Tag deaktivieren?"),
+        // n°145 : le rouge reste — des affectations disparaissent vraiment. Mais
+        // le bouton nomme LE geste demandé, pas une suppression qui n'a pas lieu.
+        if(!await frage({titel:tt("Tag deaktivieren?"),okLabel:tt("Tag deaktivieren"),
           text:`${betroffen.length} ${tt("eingeplante Person(en) werden von diesem Tag entfernt.")}`,
           details:betroffen.map(x=>x.nm).join(", ")}))return;
         betroffen.forEach(x=>meldeEntfernt(bi,x.pi,d,x.nm));}}

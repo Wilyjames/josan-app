@@ -180,7 +180,12 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                     toast&&toast(tt("Teilannahme dokumentiert — der Rest geht zurück ✓"));}catch(err){toast&&toast(err.message,"err");}}}>◐ {tt("Teilannahme bestätigen")}</button>}
               <button className="btn-ghost sm" onClick={async()=>{
                 const d=uebergabeDetails[b.id]||{};
-                if(!await frage({titel:tt("Material wirklich KOMPLETT ablehnen?"),details:tt("Es geht zurück ins Lager.")}))return;
+                // n°145 : refuser n'est pas supprimer. Sans `okLabel`, la boîte
+                // proposait « OK, löschen » sous une corbeille rouge — le geste
+                // affiché n'était pas le geste demandé. Voir « ✓ Alles annehmen »
+                // trois lignes plus haut, qui le fait bien depuis toujours.
+                if(!await frage({titel:tt("Material wirklich KOMPLETT ablehnen?"),gefahr:false,
+                  okLabel:tt("Ja, komplett ablehnen"),details:tt("Es geht zurück ins Lager.")}))return;
                 try{let fotoId=null;if(d.foto){fotoId="matan-"+Date.now();await saveFile(fotoId,d.foto);}
                   await mat.uebergabeBestaetigen(b.id,maName,{zustand:d.zustand||"einsatzbereit",notiz:d.notiz,maengel:d.maengel,fotoId,fotoName:d.foto?d.foto.name:null,annahme:"abgelehnt"});
                   toast&&toast(tt("Ablehnung dokumentiert — Material geht zurück"));}catch(err){toast&&toast(err.message,"err");}}}>✗ {tt("Ablehnen")}</button>

@@ -173,7 +173,10 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
       const r = await frage({ titel: tt("Warum geht es nicht?"),
         text: tt("Dein Kollege muss wissen, was er suchen soll."),
         eingabe: { platzhalter: tt("z. B. Ich bin an dem Tag selbst eingeplant") },
-        ok: tt("Absage senden") });
+        // n°145 : la clé s'appelle `okLabel`. Écrit `ok`, le libellé n'était
+        // JAMAIS lu (FrageHost ne transmet que `okLabel`) et le collègue voyait
+        // « OK, löschen » pour envoyer une simple absage.
+        gefahr: false, okLabel: tt("Absage senden") });
       if (!r || !r.ok || !String(r.text || "").trim()) return;
       grund = r.text;
     }

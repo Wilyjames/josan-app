@@ -357,6 +357,8 @@ function MaDokumente({ vw, maId, mitarbeiter, toast }) {
           text: [d.typName, d.maName].filter(Boolean).join(" · ") || undefined,
           details: tt("Ein nicht kontrolliertes Dokument blockiert Planung und Lohnfreigabe."),
           eingabe: { label: "Motiv (Pflicht)", pflicht: true, mehrzeilig: true },
+          // n°145 : marquer n'est pas supprimer — le document reste.
+          gefahr: false, okLabel: tt("Markieren"),
         });
         if (!a.ok) return;
         notiz = a.text;

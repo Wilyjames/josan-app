@@ -2271,3 +2271,106 @@ s'applique, pas après le refus.
 toast avait disparu avant ma mesure. Il a fallu capturer le message **dans la
 même évaluation que le clic** pour le lire. Le formulaire resté ouvert était le
 seul indice visible du refus.
+
+---
+
+## TEST 44 — Refus du matériel · **PASS-JOUÉ**, avec deux défauts corrigés
+
+*Wortlaut :* « Envoie du matériel. Le Mitarbeiter refuse. Il doit
+obligatoirement fournir un Grund. Teste par exemple : `Material defekt`.
+Vérifie l'état du stock et du matériel. »
+
+**Terrain.** 4 `P-TEST40-Kegel` déposés sur `T12-C` au nom d'Alex Nguefack,
+en attente de confirmation (`uebergabeArt: "depot"`, héritage du TEST 43).
+
+**AVANT**, mesuré dans `Bestand & Radar` :
+
+| ARTIKEL | GESAMT | DRAUSSEN | DEFEKT | VERFÜGBAR | MINDEST |
+|---|---|---|---|---|---|
+| P-TEST40-Kegel | 10 Stück | 4 | – | 6 | 3 |
+
+**Les trois clauses, jouées à l'écran dans la vue Mitarbeiter :**
+
+| Clause du Wortlaut | Mesure |
+|---|---|
+| le Mitarbeiter refuse | « ✗ Ablehnen » présent sur la carte en attente |
+| le Grund est **obligatoire** | **BLOQUÉ** sans motif — « Ablehnung: der Grund ist Pflicht », carte toujours en attente (1) |
+| refus avec « Material defekt » | **ACCEPTÉ** — « Ablehnung dokumentiert — Material geht zurück » |
+
+**APRÈS** : `GESAMT 10 · DRAUSSEN – · DEFEKT – · VERFÜGBAR 10`, KPI
+`AKTUELL DRAUSSEN 0`. Côté Mitarbeiter : `NOCH BEI MIR (0)`,
+« Alles zurückgegeben », `0 Teile bei dir`. Au Verlauf :
+`↩ zurückgebracht · T12-C · Annahme abgelehnt — Material defekt · 4`.
+La vue `Echtzeit-Übersicht` et le `Bericht je Baustelle` confirment
+indépendamment : `ZURÜCK IM LAGER`, `T12-C ➡ 4 ↩ 4 OFFEN 0 ✓ alles zurück`.
+
+**Le stock et le matériel : justes sur les quatre relevés.** C'est en
+regardant ce que le Lager APPREND que le test s'est ouvert.
+
+### n°144 — un refus s'annonçait comme une confirmation
+
+Le seul message qui parvient au Materialwirtschaft disait, sous **INFOS** :
+
+    Material-Uebergabe bestaetigt
+    Alex Nguefack: P-TEST40-Kegel · 4 · T12-C · Zustand: einsatzbereit.
+
+Il a reçu **zéro**. Le « 4 » est ce qu'il a **refusé**. Le motif obligatoire
+n'apparaît pas. Le Lager lisait l'exact contraire du fait, en priorité
+« info » — aucune raison d'aller voir. Le matériel dort au Lager, réputé en
+service sur T12-C.
+
+*Cause, famille (ii) — une valeur que personne ne lit.*
+`uebergabeBestaetigen` calcule pourtant `erhalten = 0`, `zurueck = 4`,
+`statusNachher = "abgelehnt"` et `empfangNotiz`. Ces quatre valeurs existent
+à trois lignes de l'appel, et le canal que les humains regardent n'en lisait
+aucune : le titre affirmait « bestaetigt » sans consulter l'issue, et
+`menge: erhalten || alt.menge` remplaçait le **0 porteur de sens** par la
+quantité totale.
+
+*Balayage.* Motif cherché : « un constructeur de notification appelé sur
+plusieurs issues exclusives sans qu'on lui dise laquelle ». **Une seule
+occurrence dans l'app.** Ses deux frères du même module —
+`materialVorschlagEntschiedenNotif`, `materialRueckgabeEntschiedenNotif` —
+reçoivent `status` et branchent titre, priorité **et motif** depuis toujours.
+Le correctif aligne le troisième sur eux.
+
+*Re-mesuré à l'écran après déploiement, sur un refus neuf :*
+
+    ZU ERLEDIGEN — Material-Übergabe abgelehnt
+    Alex Nguefack: P-TEST40-Kegel · 2 zurück ins Lager · T12-C ·
+    Zustand: einsatzbereit · Grund: Material defekt.
+
+*Pourquoi aucun banc ne l'avait vu :* `repository.test.js` vérifiait le stock
+(« tout est revenu » → 10), l'audit, les Mängel, la photo, l'état du retour.
+Cinq assertions justes sur ce que la base **enregistre**, zéro sur ce qu'un
+humain **lit**. Le défaut vivait entre le calcul et l'écran — exactement là
+où aucun banc ne regarde.
+
+### n°145 — la boîte de confirmation nommait un acte qui n'avait pas lieu
+
+Pour refuser, la boîte affichait 🗑 et **« OK, löschen »**. Rien n'est
+supprimé : le matériel retourne au Lager, la boîte le dit elle-même une ligne
+plus haut. `Bestaetigen.jsx` rend `okLabel || "OK, löschen"` — le libellé
+destructeur est le **défaut**. Piège dans le piège : `gefahr: false` ne
+corrige rien du libellé, il ne touche que l'icône et la couleur.
+
+*Balayage.* 43 appels héritaient du défaut ; presque tous suppriment vraiment.
+**Quatre** nommaient autre chose : le refus de matériel, « Warum geht es
+nicht? » (absage à un collègue), « Dokument als unklar markieren? », et
+« Tag deaktivieren? ». Le deuxième est le **n°144 en plus petit** : l'appelant
+écrivait `ok: tt("Absage senden")`, mais la clé lue s'appelle `okLabel` — le
+bon libellé était écrit et n'atteignait jamais l'écran.
+
+*Deux axes qu'on confondait :* `gefahr` dit la gravité, `okLabel` dit l'acte.
+« Tag deaktivieren » garde son rouge — des affectations disparaissent
+réellement — mais nomme désormais son geste.
+
+Le banc n°145 transforme le balayage lui-même en invariant : **aucune boîte de
+l'app ne peut proposer « OK, löschen » sans que son texte parle de
+suppression**, et personne ne peut plus écrire `ok:` au lieu d'`okLabel:`.
+
+### Réserve
+
+L'ancienne notification mensongère du 09:37 **reste** dans la liste du
+Materialwirtschaft : un correctif ne réécrit pas l'historique des
+notifications déjà émises. Une ligne fausse subsiste, à réconcilier à la main.
