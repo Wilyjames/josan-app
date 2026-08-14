@@ -30,6 +30,7 @@ Ce rapport se remplit **au fur et à mesure**. Il n'est complet qu'au TEST 60.
 | 15 | Leistungsnachweis | **PASS** | `T8` **storniert → absente** du LN · `T6` **Ausfall unbezahlt → présente** (LN dû) · `T10` normale → présente · alerte `🚨 3 Schicht(en) OHNE Leistungsnachweis` qui remonte jusqu'au Mitarbeiter · personne effective = `abgerechnet ∥ gemeldet` | Aucune |
 | 16 | SAKRA-Kanal | **PASS** | Message publié : `👑 Administrator · 14.08.2026, 02:41 · → T4-MA-STORNO · 🚧 T10-BAU-CONFIRM` · destinataire ciblé **ou** « An alle », rattachement Baustelle, pièce jointe, épinglage · membres = porteurs de LN (**Sakras ET BÜPs**) + LNB/GF/Admin · *non testés : PDF/image réels, réponse* | Aucune |
 | 17 | Documents Verwaltung | **PASS** | Cycle complet mesuré : expiré → `GESPERRT (abgelaufen)` · renouvelé → `GESPERRT (noch nicht kontrolliert)` · `✓ geprüft` → **libre** · planification refusée : `⛔ T14-MA-B kann nicht eingeplant werden — Bahnarzt-Untersuchung (abgelaufen)`, champ vidé · l'ancien exemplaire périmé **reste au dossier sans bloquer** · *non mesuré : blocage de la Freigabe du Lohn* | Aucune |
+| 18 | Krank | **PASS** | Arrêt saisi (`2026-08-17 → 21`, `GENEHMIGT`, « gilt sofort ») · **dans** la période : `⛔ T14-MA-C kann nicht eingeplant werden — Krank · 17.08.26 – 21.08.26`, champ vidé · **hors** période (dimanche 23) : nom accepté et conservé · *non joué : la tentative par API directe* | Aucune |
 
 ---
 
@@ -1000,3 +1001,48 @@ des heures à libérer pour cette personne). Il est vérifié au code par le mê
 Le type Bahnarzt a été **remis en non-obligatoire** après le test : le réglage
 `Pflicht` était un moyen de mesure, pas une décision de gestion. Il n'appartient
 pas à un test de laisser derrière lui une règle que personne n'a demandée.
+
+
+## TEST 18 — Krank · **PASS**
+
+### La saisie
+
+`Anträge → ☎ TELEFONISCH GEMELDET — ABSENZ ERFASSEN`, avec sa règle affichée :
+« **Krankmeldungen gelten sofort** (auch Einsatzleitung) ».
+
+```
+🤒 T14-MA-C · Krankmeldung (AU) · 2026-08-17 → 2026-08-21 · GENEHMIGT
+telefonisch gemeldet — erfasst von Administrator
+« Erfasst — gilt sofort und fließt in die Planung ein »
+```
+
+### Le verrou, mesuré des deux côtés
+
+| Jour visé | Dans la période ? | Résultat |
+|---|---|---|
+| mardi 18.08 | **oui** | `⛔ T14-MA-C kann nicht eingeplant werden — Krank · 17.08.26 – 21.08.26` · champ **vidé** |
+| **dimanche 23.08** | **non** | **nom accepté et conservé** |
+
+Le refus **nomme la période exacte**, pas seulement l'interdit : l'Einsatzleitung
+sait *quand* la personne redevient disponible, sans aller la chercher ailleurs.
+C'est la même qualité de message qu'au TEST 17 — un refus qui renseigne au lieu
+de seulement barrer.
+
+### Une quatrième leçon d'instrument
+
+Mes essais sur le samedi renvoyaient le refus, et j'ai failli y voir un défaut
+« le blocage ignore le jour ». La vérification a montré que **`Di` et `Sa`
+étaient tous deux actifs** (`daychip on`) : ma ligne visait encore le mardi.
+Le refus était juste.
+
+En créant la Schicht par la **colonne du dimanche** — `jourActif: ["So"]`, sans
+ambiguïté — le nom passe. C'est la quatrième fois de cette campagne que mon
+terrain, et non l'app, produisait le symptôme. La règle vaut d'être écrite :
+**avant de conclure à un défaut de règle métier, vérifier sur quel objet la
+saisie porte réellement.**
+
+### Non joué
+
+La tentative **par API directe** (contourner l'écran) n'a pas été faite ici.
+Le TEST 2 a établi le cloisonnement serveur sous vrais JWT pour `state:lohn` ;
+ce cas-ci n'a pas été rejoué et n'est donc pas compté.
