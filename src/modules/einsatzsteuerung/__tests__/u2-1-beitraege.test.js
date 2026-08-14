@@ -67,6 +67,36 @@ describe("U2.1 — le score rend ses contributions", () => {
     }
   });
 
+  // ---- revue de cloture E2 : la derive silencieuse ----
+  it("F7 · l'égalité tient sur TOUTES les formes d'options, pas une seule", () => {
+    // Revue E2 : `scoreBeitraege` et `kandidatScore` sont DEUX implementations
+    // de la meme regle. E2 les laisse cote a cote (rien n'appelle la nouvelle).
+    // C'est exactement la famille que U0.2 a fermee — « quatre copies
+    // divergentes d'une regle ». F1 verifiait l'egalite sur UNE forme
+    // d'options ; or la derive est PAR TERME : un plafond change d'un cote
+    // seulement ne se voit que si l'option qui l'active est posee.
+    const FORMEN = [
+      { ...OPT },                                   // tout renseigne
+      { ...OPT, adresse: null },                    // pas d'adresse -> naehe = 0
+      { ...OPT, datum: null },                      // pas de date   -> zertifikat = 0
+      { ...OPT, tag: null },                        // pas de jour   -> arbzg = 0
+      { ...OPT, funktion: null },                   // pas de fonction -> schein/satz
+      { datum: null, tag: null, funktion: null, adresse: null },  // rien
+      {},                                           // appel nu
+    ];
+    for (const ma of [ANNA, BERND]) {
+      for (const [i, o] of FORMEN.entries()) {
+        expect(
+          scoreBeitraege(ma.name, CTX, o).gesamt,
+          `${ma.name} · forme ${i} : les deux implementations ont DIVERGE`,
+        ).toBeCloseTo(kandidatScore(ma.name, CTX, o), 2);
+      }
+    }
+    // Un inconnu doit lui aussi tomber pareil des deux cotes.
+    expect(scoreBeitraege("Niemand Da", CTX, OPT).gesamt)
+      .toBeCloseTo(kandidatScore("Niemand Da", CTX, OPT), 2);
+  });
+
   it("F2 · le scalaire existe toujours, pour les appelants actuels", () => {
     expect(typeof kandidatScore(ANNA.name, CTX, OPT)).toBe("number");
     expect(Number.isFinite(kandidatScore(ANNA.name, CTX, OPT))).toBe(true);

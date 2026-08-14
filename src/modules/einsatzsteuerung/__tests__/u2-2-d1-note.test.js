@@ -115,6 +115,20 @@ describe("U2.2 — D1 appliquée", () => {
     // U2.3 devra eteindre la dimension quand la couverture est trop faible.
   });
 
+  // ---- revue de cloture E2 ----
+  it("F7 · PIÈGE DOCUMENTÉ : notenBeitrag(absent) rend 40, pas 0", () => {
+    // C'est le comportement VOULU de U2.2 — « une note absente vaut la note
+    // de depart » — et U2.3 le neutralise par la regle de couverture. Mais
+    // la protection repose sur la DISCIPLINE DE L'APPELANT : un appel direct
+    // sur une note absente rend 40 points, soit exactement le retournement
+    // que G2 interdit.
+    expect(notenBeitrag(null)).toBe(40);
+    expect(notenBeitrag(undefined)).toBe(40);
+    // LE CHEMIN SUR est `zuverlaessigkeitsDimension`, jamais `notenBeitrag`
+    // en direct. Ce banc existe pour qu'un lecteur ne l'apprenne pas en
+    // production.
+  });
+
   it("F6 · le bonus reste borné à l'ancien plafond", () => {
     for (const n of [0, 1, 37, 60, 99, 100]) {
       expect(notenBeitrag(n)).toBeLessThanOrEqual(5 * GEWICHT.note);

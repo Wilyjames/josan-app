@@ -1565,3 +1565,147 @@ livrable de cette unité.
 `bascheVergleich` n'est importée par personne, le tree-shaking l'élimine. Le
 livrable de cette unité n'est pas du code livré, c'est **un chiffre mesuré
 sur la production**.*
+
+---
+
+## CLÔTURE E2 — revue de code : deux trouvailles, dont une CORRECTION DE CE JOURNAL
+
+### ① Erreur factuelle dans mon entrée U2.4 — corrigée ici
+
+J'avais écrit : « Le nouveau chemin (`scoreBeitraege`, `bascheVergleich`)
+applique D1 ». **C'est faux pour `scoreBeitraege`.**
+
+Vérification au code (`logic.js:948`) :
+```js
+{ code: "note", text: "Leistungsnote", wert: note, gewicht: GEWICHT.note,
+  punkte: note * GEWICHT.note },        // ← l'ANCIENNE ★, pas D1
+```
+Seule `bascheVergleich` (l.1117) appelle `notenBeitrag`. `scoreBeitraege`
+utilise toujours l'★ 0–5 × 8.
+
+**Rectification :** aucun chemin de score n'applique D1 aujourd'hui.
+`scoreBeitraege` ouvre le scalaire existant (c'était bien le contrat de
+U2.1 : « aucun poids ne change »), et `bascheVergleich` compare les deux
+mondes sans être branchée nulle part. D1 est **posée et mesurée, pas
+appliquée** — ce que le hash de build identique disait déjà, et que ma
+phrase contredisait.
+
+*Pourquoi je l'écris plutôt que de corriger en silence :* le journal est la
+seule trace qu'un lecteur futur aura. Une affirmation fausse qui disparaît
+sans laisser de marque est pire qu'une erreur signalée — elle apprend à ne
+pas faire confiance au reste.
+
+### ② `notenBeitrag(null)` rend 40 — le danger ③ par la porte de service
+
+```js
+notenBeitrag(null)      // -> 40   (traite l'absence comme 100)
+notenBeitrag(undefined) // -> 40
+```
+
+C'est le comportement voulu de **U2.2** (« une note absente vaut la note de
+départ »), et **U2.3** le neutralise via la règle de couverture. Mais la
+protection repose sur la **discipline de l'appelant** : un futur appel
+direct `notenBeitrag(noten[maId])` sur une note absente rendrait 40 points —
+exactement le retournement que G2 doit interdire.
+
+`bascheVergleich` s'en garde explicitement (`w.wert != null`). Rien ne
+protège un appelant futur.
+
+**Ce que je fais :** je ne change pas la sémantique de `notenBeitrag` (elle
+est correcte pour U2.2 et un banc la fige), mais j'ajoute un banc qui
+DOCUMENTE le piège, pour qu'un lecteur ne l'utilise pas naïvement. La vraie
+protection reste la dimension de U2.3 — et le chemin sûr porte désormais un
+nom : passer par `zuverlaessigkeitsDimension`, jamais par `notenBeitrag`
+directement.
+
+### ③ Deux implémentations d'une même règle, laissées côte à côte
+
+`scoreBeitraege` (U2.1) et `kandidatScore` (lib/planungsAssistent) calculent
+le même score. E2 laisse la nouvelle **inerte** — mesure faite : *aucune* des
+quatre fonctions de E2 n'est appelée hors du module et de ses bancs.
+
+C'est la famille que U0.2 a fermée : « quatre copies divergentes d'une
+règle ». Le banc F1 gardait déjà l'égalité, mais **sur une seule forme
+d'options** — or la dérive est PAR TERME : un plafond changé d'un seul côté
+ne se voit que si l'option qui l'active est posée.
+
+→ **F7 ajouté** : égalité vérifiée sur 7 formes (tout renseigné · sans
+adresse · sans date · sans jour · sans fonction · rien · appel nu), × 2
+personnes, + un inconnu. Les deux implémentations tombent d'accord partout.
+
+### ④ Un commentaire qui décrivait au présent du code supprimé
+
+`App.jsx:2230` affirmait : « `setP` vérifie DEUX verrous : `planbarGrund` …
+ET `absenzGrund` ». Ces deux fonctions sont mortes depuis U0.2. Un lecteur
+qui les cherche ne trouve rien — ou pire, croit que deux verrous subsistent
+là où il n'y a plus qu'une porte. Réécrit au passé, avec la mention explicite
+que ces noms ne désignent plus aucun code.
+
+---
+
+## ÉTAPE E2 — CLOSE
+
+| | |
+|---|---|
+| Unités | U2.1 contributions · U2.2 D1 · U2.3 couverture · U2.4 bascule |
+| Diff | `logic.js` +241 · 4 bancs · i18n +50 · **0 ligne d'App.jsx** |
+| GATE | `LINT_EXIT=0` · `VITEST_EXIT=0` · **6535 tests / 382 fichiers** |
+| i18n | 8/8, ni trou ni doublon (I6) |
+| Build | `JnbjELS-` — **identique** à U2.1/U2.2/U2.3 |
+| Défauts | n154 non consommé — la série reste ouverte |
+
+### Sécurité (revue menée en fil unique, I9 — pas de sous-agent)
+
+Grep sur les **lignes ajoutées** de `logic.js` : zéro `fetch`,
+`localStorage`, `sessionStorage`, `innerHTML`, `eval`, `Function(`,
+`document.`, `window.`, `supabase`, `kv.`, `import(`. E2 est du calcul pur,
+sans surface d'E/S.
+
+Le seul risque réel de l'étape est l'**exposition de données** :
+`scoreBeitraege` détaille la note d'une personne poste par poste, et
+`notenBeitrag` la traduit en points. C'est le but (art. 22 RGPD : un
+classement doit être explicable), mais ça veut dire qu'au moment où ces
+fonctions seront branchées à un écran, le **droit de lecture devra être
+posé en même temps que l'affichage** — pas après. Consigné comme condition
+d'entrée de l'unité qui les branchera, pas comme un défaut d'aujourd'hui :
+rien ne les appelle.
+
+### Gardes — ce qui a été rejoué, et ce qui ne l'a pas été
+
+| Garde | Rejeu | Résultat |
+|---|---|---|
+| **G1** une seule porte | structure | **tient** — 0 rivale vivante ; les 5 occurrences de `planbarGrund`/`absenzGrund` sont des commentaires, dont un périmé, corrigé (④) |
+| **G2** l'inconnu ne bat pas le mesuré | banc | **tient** — `darfRanken` (U0.3) + `ABDECKUNG_SCHWELLE` (U2.3) verts dans la suite complète |
+| **G8** l'homonyme | **production** | **tient** — `k2-manames` : **69 entrées, 69 uniques, 0 discriminant, 0 nom de base en double**. La règle est « distinguer les homonymes *et seulement eux* » : ce fichier n'en contient aucun, donc aucun ` · `. ⚠️ La branche *homonyme* n'est donc **pas** exercée en production — elle reste couverte au banc seulement. |
+| **G11** frappe sans E/S | **NON REJOUÉE** | Je n'ai pas atteint le champ de saisie du Kasten dans ce tick. Ce qui est vrai et vérifiable : E2 ne touche aucun chemin de rendu, et le build déployé `JnbjELS-` est **identique** à celui sur lequel G11 a été mesurée (médiane 24,4 ms, delta réseau 0). Ce n'est pas un PASS : c'est une dette, inscrite comme telle. |
+
+### Dette soldée pendant cette clôture — U1.5 passe MESURE → **JOUÉ**
+
+La vue Mitarbeiter était inatteignable en E1. Elle a été atteinte ici, et
+`meineAngaben` s'affiche en production pour `T4-MA-STORNO` :
+
+> Meine Angaben — **1 unvollständig**
+> KEINE STARTADRESSE HINTERLEGT → Adresse in den Stammdaten hinterlegen
+
+Recoupement : côté Disposition le bandeau annonce « **4 ×** Keine
+Startadresse hinterlegt » ; ce Mitarbeiter est l'un des quatre. La même
+règle, vue du planificateur et vue du salarié, donne le même fait — et elle
+montre **ses** données, ce qui était exactement le défaut corrigé en E1
+(`slug(name)` montrait les certificats d'un autre).
+
+Le bandeau de U1.4 est confirmé vivant, **en lignes séparées** (« 2 × <11h
+Ruhe » et « 4 × Keine Startadresse ») : le correctif E1 du regroupement
+`code|text` tient à l'écran.
+
+**Reste dû sur U1.5** : `qualis` et `antraege` ne sont pas chargés dans
+l'app Mitarbeiter — l'écran confirme « Noch keine Nachweise hinterlegt ».
+`meineAngaben` ne peut donc y signaler que le manque d'adresse, pas les
+certificats. C'est un changement d'accès aux données, hors I1.
+
+### Sur `shots/`, correction d'un motif que j'avais mal noté
+
+J'avais écrit que les captures étaient impossibles parce que le volet était
+masqué. C'est faux : le volet répond. La vraie raison est que l'outil rend
+l'image **dans la conversation, pas sur le disque**. La preuve écran de
+cette campagne est donc consignée en **extraits de texte** — vérifiables et
+greppables, ce qui vaut mieux qu'une image pour ce type d'affirmation.

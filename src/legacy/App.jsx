@@ -2227,13 +2227,18 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     let namen=[];
     // Bloc 9 : le Vorschlag ne propose pas un MA bloqué par ses documents.
     // AUDIT 06.08 (JOSAN-P1-017) — il ne lisait QUE cette règle-là. La saisie
-    // manuelle (`setP`, l. 2019) vérifie DEUX verrous : `planbarGrund` pour les
-    // documents ET `absenzGrund` pour les absences approuvées (Urlaub, Krank,
-    // Schulung, « nicht verfügbar »). « Team vom Vortag » écrit directement
-    // par `mut`, en contournant `setP` — il replanifiait donc un Mitarbeiter
-    // EN CONGÉ APPROUVÉ et lui envoyait « Neue Schicht zugewiesen » par-dessus.
-    // Une règle appliquée à un endroit, ignorée à l'autre : même famille que
-    // le n°75. Les deux verrous, maintenant, aux deux endroits.
+    // manuelle vérifiait alors DEUX verrous séparés — les documents d'un côté,
+    // les absences approuvées de l'autre (Urlaub, Krank, Schulung, « nicht
+    // verfügbar »). « Team vom Vortag » écrit directement par `mut`, en
+    // contournant `setP` — il replanifiait donc un Mitarbeiter EN CONGÉ
+    // APPROUVÉ et lui envoyait « Neue Schicht zugewiesen » par-dessus. Une
+    // règle appliquée à un endroit, ignorée à l'autre : même famille que le
+    // n°75.
+    //
+    // DEPUIS U0.2 il n'y a plus deux verrous à recopier : il y a UNE PORTE,
+    // `darfEingeplantWerden`, atteinte ici par `tuerFuerName`. Ce commentaire
+    // garde les anciens noms pour que l'historique reste lisible — mais ils
+    // ne désignent plus aucun code : ne les cherchez pas, ils n'existent pas.
     mut(w=>{namen=teamVomVortagAnwenden(w.blocks[bi],p,d,
       {darfName:(n,fn)=>tuerFuerName(n,dayDate(week.monday,d),fn).erlaubt});});
     namen.forEach(nm=>{const id=maByName(data.stammdaten,nm)?.id;if(!id)return;
