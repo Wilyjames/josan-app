@@ -12,6 +12,7 @@
 //  chantiers. Seul l'emplacement a bougé.
 // ============================================================
 import { emptyBlock } from "./woche.js";
+import { leereZeile } from "../modules/einsatzsteuerung/logic.js";
 import { today0, weekTagFor, isoDay } from "./dates.js";
 
 export function demoData(){
@@ -20,7 +21,7 @@ export function demoData(){
   const B=(name,acts,addr)=>{const b=emptyBlock();b.addr=addr||"";
     Object.entries(acts).forEach(([d,cfg])=>{d=+d;b.titles[d]=name;
       Object.assign(b.days[d],{uhrzeit:cfg.u,kunde:cfg.k||"",anr:cfg.a||"",ln:cfg.ln||"",status:cfg.st||"",kritisch:cfg.kr||"",tp:cfg.tp||"",ap:cfg.ap||""});
-      (cfg.p||[]).forEach(([fn,who,auto])=>{const row={perDay:Array(7).fill(null).map(()=>({funktion:"",gemeldet:"",abgerechnet:"",auto:""}))};
+      (cfg.p||[]).forEach(([fn,who,auto])=>{const row=leereZeile();
         row.perDay[d]={funktion:fn,gemeldet:who,abgerechnet:"",auto:auto?"X":""};b.pers.push(row);});
       (cfg.m||[]).forEach(([nm,mg,st,so])=>b.mat.push({tag:d,name:nm,menge:mg||"",status:st||"",standort:so||""}));});return b;};
   const w1={tag:weekTagFor(monday),monday:monday.toISOString(),blocks:[

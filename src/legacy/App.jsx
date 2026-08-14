@@ -26,6 +26,9 @@ import FrageHost from "../components/FrageHost.jsx";
 import { frage } from "../lib/frage.js";
 import OfflineLeiste from "../components/OfflineLeiste.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";
+// U0.1 — l'identifiant sur la Schicht. Le monolithe n'appelle que : il ne
+// décide ni quel identifiant écrire, ni comment lire une cellule ancienne.
+import { ID_FELD, namensPatch, namensListe, personDerZelle, leereZelle, leereZeile } from "../modules/einsatzsteuerung/logic.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";
@@ -2124,7 +2127,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     return<span className="wchip" title={`${tt("Ruhezeit unter 11 h zwischen zwei Schichten")} — ${tt("Referenz ArbZG")} §5`}
       style={{background:C.lineSoft,color:C.red}}>⏱ {r.min.toFixed(1)} h</span>;};
   // Leistungsnote als Chip (★, Ampel). Nur Dispo/Leitung — nie beim Mitarbeiter.
-  const noteChip=(name)=>{const ma=name&&maByName(data.stammdaten,name);const st=ma&&noteStufe(noten[ma.id]);if(!st)return null;
+  // U0.1 : quand la cellule est connue, la note se rattache par l'IDENTIFIANT.
+  // Le nom seul rendait toujours le premier homonyme — donc la note d'un
+  // homme s'affichait sur la ligne d'un autre.
+  const noteChip=(name,zelle)=>{const ma=zelle?personDerZelle(data.stammdaten,zelle).ma:(name&&maByName(data.stammdaten,name));const st=ma&&noteStufe(noten[ma.id]);if(!st)return null;
     return<span className="wchip" title={tt("Leistungsnote (nur für Disposition sichtbar)")}
       style={{background:C.lineSoft,color:NOTE_C[st]}}>★ {(+noten[ma.id]).toFixed(1)}</span>;};
   // Assistant de planification (Wortlaut 18.07) : Vorschlag des candidats
@@ -2195,7 +2201,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const einplanen=(bi,d,n)=>{if(nurLesen)return;
     const b=week.blocks[bi];
     let pi=b.pers.findIndex(p=>{const pd=p.perDay[d];return clean(pd.funktion)&&!clean(pd.gemeldet)&&!clean(pd.abgerechnet);});
-    if(pi<0){mut(w=>{w.blocks[bi].pers.push({perDay:Array(7).fill(null).map(()=>({funktion:"",gemeldet:"",abgerechnet:"",auto:""}))});});
+    if(pi<0){mut(w=>{w.blocks[bi].pers.push(leereZeile());});
       pi=b.pers.length;} // index de la ligne fraîchement ajoutée
     setP(bi,pi,d,"gemeldet",n);};
 
@@ -2225,7 +2231,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // Un MA confirmé retiré par la suppression du jour doit être prévenu —
     // même trou de synchro que delP/setP (audit 23.07, « Aus Schicht entfernt »).
     b.pers.forEach((p,pi)=>{const nm=clean(p.perDay[d]&&p.perDay[d].gemeldet);if(nm)meldeEntfernt(bi,pi,d,nm);});
-    mut(w=>{const z=w.blocks[bi];if(!z)return;Object.assign(z.days[d],{uhrzeit:"",kunde:"",anr:"",ln:"",lo:"",re:"",status:"",kritisch:"",tp:"",ap:""});z.titles[d]="";z.pers.forEach(p=>Object.assign(p.perDay[d],{funktion:"",gemeldet:"",abgerechnet:"",auto:""}));});
+    mut(w=>{const z=w.blocks[bi];if(!z)return;Object.assign(z.days[d],{uhrzeit:"",kunde:"",anr:"",ln:"",lo:"",re:"",status:"",kritisch:"",tp:"",ap:""});z.titles[d]="";z.pers.forEach(p=>Object.assign(p.perDay[d],leereZelle()));});
     setOpenBi(null);};
   const delSchicht=(bi,d)=>{const b=week.blocks[bi];if(!b)return;
     // Si c'est la derniere Schicht, supprimer le Kasten via la cascade globale
@@ -2483,8 +2489,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // Mitarbeiter de la liste (alphabétique) — en production, ça affectait
   // « Alain » par accident, notification réelle comprise. La ligne naît VIDE ;
   // seule la fonction est pré-choisie (inerte tant qu'aucun nom n'est saisi).
-  const addP=(bi,d)=>mut(w=>{const row={perDay:Array(7).fill(null).map(()=>({funktion:"",gemeldet:"",abgerechnet:"",auto:""}))};
-    row.perDay[d]={funktion:FUNKTIONEN[0],gemeldet:"",abgerechnet:"",auto:""};w.blocks[bi].pers.push(row);});
+  const addP=(bi,d)=>mut(w=>{const row=leereZeile();
+    row.perDay[d]={...leereZelle(),funktion:FUNKTIONEN[0]};w.blocks[bi].pers.push(row);});
   // Un MA CONFIRMÉ retiré/remplacé doit être PRÉVENU — sinon il se présente au
   // chantier (trou synchro plan↔Bestätigung). Dédup par semaine/jour/ligne/MA.
   const meldeEntfernt=(bi,pi,d,altName)=>{
@@ -2568,20 +2574,28 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     return null;
   };
   const setP=(bi,pi,d,f,v)=>{
-    if(!nurLesen&&(f==="gemeldet"||f==="abgerechnet")&&clean(v)){
-      const grund=planbarGrund(v,week.blocks[bi]?.pers[pi]?.perDay[d]?.funktion)||absenzGrund(v,d);
-      if(grund){toast(`⛔ ${clean(v)} ${tt("kann nicht eingeplant werden")} — ${grund}`,"err");return;}}
-    if(!nurLesen&&f==="gemeldet"){const id=maByName(data.stammdaten,clean(v))?.id;
+    // U0.1 : l'identifiant est resolu AVANT tout le reste. La liste de noms
+    // peut rendre « Daniel Hebinger · Hamburg » — une valeur qui designe
+    // quelqu'un sans ambiguite mais qui n'est PAS un nom. Les verrous en aval
+    // (documents, absences, notification) travaillent sur le nom nu : leur
+    // passer la valeur brute les ferait echouer a trouver la personne, donc
+    // accepter en silence. La decision vit dans le module, pas ici.
+    const patch=ID_FELD[f]?namensPatch(data.stammdaten,f,v):{[f]:v};
+    const vN=ID_FELD[f]?patch[f]:v;
+    if(!nurLesen&&(f==="gemeldet"||f==="abgerechnet")&&clean(vN)){
+      const grund=planbarGrund(vN,week.blocks[bi]?.pers[pi]?.perDay[d]?.funktion)||absenzGrund(vN,d);
+      if(grund){toast(`⛔ ${clean(vN)} ${tt("kann nicht eingeplant werden")} — ${grund}`,"err");return;}}
+    if(!nurLesen&&f==="gemeldet"){const id=patch.maId||maByName(data.stammdaten,clean(vN))?.id;
       const alt=week.blocks[bi]?.pers[pi]?.perDay[d]?.gemeldet;
-      if(clean(alt)&&clean(alt).toLowerCase()!==clean(v).toLowerCase())meldeEntfernt(bi,pi,d,alt);
+      if(clean(alt)&&clean(alt).toLowerCase()!==clean(vN).toLowerCase())meldeEntfernt(bi,pi,d,alt);
       if(id){const key=`${week.tag}:${bi}:${d}:${id}`;
         if(!zuweisNotifiziert.current.has(key)){zuweisNotifiziert.current.add(key);
           const b=week.blocks[bi];const baustelle=(b&&(b.titles[d]||b.titles.find(Boolean)))||"—";
           melde(schichtZuweisungNotif(id,baustelle,{wi,weekTag:week.tag,block:bi,tag:d}));}}}
-    (f==="auto"?mutAuto:mut)(w=>{w.blocks[bi].pers[pi].perDay[d][f]=v;});};
+    (f==="auto"?mutAuto:mut)(w=>{Object.assign(w.blocks[bi].pers[pi].perDay[d],patch);});};
   const delP=(bi,pi,d)=>{
     meldeEntfernt(bi,pi,d,week.blocks[bi]?.pers[pi]?.perDay[d]?.gemeldet);
-    mut(w=>{const b=w.blocks[bi];Object.assign(b.pers[pi].perDay[d],{funktion:"",gemeldet:"",abgerechnet:"",auto:""});
+    mut(w=>{const b=w.blocks[bi];Object.assign(b.pers[pi].perDay[d],leereZelle());
     // JAMAIS de splice au milieu : les Bestätigungen (conf2) sont clées par
     // POSITION de ligne (b{bi}:t{d}:p{pi}) — décaler les lignes suivantes
     // ferait passer un MA vert à « offen » et sauterait sa notif de retrait.
@@ -2800,7 +2814,12 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             // consulte les absences, que cette fonction connaît déjà (`abs`).
             const hatSakra=teamHatSakra(team,d,{abs,datum:dd});
             const autos=team.filter(p=>isX(p.perDay[d].auto)).length;
-            const teamKost=team.reduce((s,p)=>{const nm=clean(p.perDay[d].gemeldet)||clean(p.perDay[d].abgerechnet);const m=nm&&maByName(data.stammdaten,nm);return s+(m?rateFor(data.stammdaten,m.id,p.perDay[d].funktion):0);},0);
+            // U0.1 : le coût de l'équipe se calcule par IDENTIFIANT quand la cellule
+            // en porte un. Au passage, la personne retenue devient celle de la
+            // convention maison — « abgerechnet ∥ gemeldet », comme weekEinsaetze —
+            // alors que ce calcul-ci lisait l'inverse : il facturait le taux du
+            // déclaré là où la paie retenait le facturé.
+            const teamKost=team.reduce((s,p)=>{const m=personDerZelle(data.stammdaten,p.perDay[d]).ma;return s+(m?rateFor(data.stammdaten,m.id,p.perDay[d].funktion):0);},0);
             const nichtFrei=maNames.filter(n=>!frei.includes(n)&&(busy.has(n)||isAbsent(abs,n,dd)||vOf(n)==="nein"))
               .map(n=>({n,grund:isAbsent(abs,n,dd)||(busy.has(n)?tt("schon eingeplant"):tt("nicht verfügbar"))})).slice(0,6);
             const row=(n)=>{const m=maByName(data.stammdaten,n);const nh=naeheVon(n,bAddr);
@@ -2886,7 +2905,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               return(<tr key={pi}>
                 <td><select className="k2-in cell" value={pd.funktion} onChange={e=>setP(bi,pi,d,"funktion",e.target.value)}>
                   <option value="">{tt("— Funktion —")}</option>{[...new Set([pd.funktion,...FUNKTIONEN])].filter(Boolean).map(f=><option key={f}>{f}</option>)}</select>{isSakraFn(pd.funktion)&&<span className="sakra-chip">⭐</span>}</td>
-                <td><input list="k2-manames" className={"k2-in cell"+(bstFarbe?" bst-nm-"+bstFarbe:"")} title={bstFarbe==="gruen"?tt("bestätigt"):bstFarbe==="orange"?tt("unsicher / neu zu bestätigen"):bstFarbe==="rot"?tt("nicht bestätigt"):""} value={pd.gemeldet||""} placeholder={tt("Name …")} onChange={e=>setP(bi,pi,d,"gemeldet",e.target.value)}/>{auslChip(nmC)}{ruheChip(nmC)}{noteChip(nmC)}{a&&<span className="wchip red">{a}!</span>}{dbl&&<span className="wchip amber" title={tt("Am selben Tag mehrfach eingeplant")+": "+dblWo}>{tt("Doppel:")} {dayCount[pd.gemeldet+"|"+d]}{tt("×")}</span>}{exp.length>0&&<span className="wchip red" title={exp.join(", ")}>⚠ {tt("Zert. abgelaufen")}</span>}{az.map((w,wj)=><span key={wj} className="wchip amber" title="Arbeitszeitgesetz">⚠ {w}</span>)}</td>
+                <td><input list="k2-manames" className={"k2-in cell"+(bstFarbe?" bst-nm-"+bstFarbe:"")} title={bstFarbe==="gruen"?tt("bestätigt"):bstFarbe==="orange"?tt("unsicher / neu zu bestätigen"):bstFarbe==="rot"?tt("nicht bestätigt"):""} value={pd.gemeldet||""} placeholder={tt("Name …")} onChange={e=>setP(bi,pi,d,"gemeldet",e.target.value)}/>{auslChip(nmC)}{ruheChip(nmC)}{noteChip(nmC,pd)}{a&&<span className="wchip red">{a}!</span>}{dbl&&<span className="wchip amber" title={tt("Am selben Tag mehrfach eingeplant")+": "+dblWo}>{tt("Doppel:")} {dayCount[pd.gemeldet+"|"+d]}{tt("×")}</span>}{exp.length>0&&<span className="wchip red" title={exp.join(", ")}>⚠ {tt("Zert. abgelaufen")}</span>}{az.map((w,wj)=><span key={wj} className="wchip amber" title="Arbeitszeitgesetz">⚠ {w}</span>)}</td>
                 <td><input list="k2-manames" className="k2-in cell" value={pd.abgerechnet||""} placeholder={tt("wie gemeldet")} onChange={e=>setP(bi,pi,d,"abgerechnet",e.target.value)}/></td>
                 {/* Wortlaut 45bis : LA COLONNE UNTERKUNFT — remontée automatique
                     du module, setzen manuel par jour et par homme. Choisir un
@@ -3101,7 +3120,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       onOk={()=>{const f=loeschFrage;setLoeschFrage(null);delSchichtAusfuehren(f.bi,f.d);
         toast(`🗑 ${tt("Schicht gelöscht")} — ${f.titel}`);}}/>}
     <div className="print-title">{tt("Einsatzplan ·")} {weekLabel(week)} {tt("· Josan-Bahnbetrieb")}</div>
-    <datalist id="k2-manames">{maNames.map(n=><option key={n} value={n}/>)}</datalist>
+    {/* n°152 : deux personnes du même nom donnaient DEUX options identiques —
+        le planificateur ne pouvait pas designer laquelle, et la cellule retombait
+        toujours sur la premiere. Un nom unique reste exactement ce qu'il etait. */}
+    <datalist id="k2-manames">{namensListe(data.stammdaten).map(e=><option key={e.maId} value={e.wert}/>)}</datalist>
     <datalist id="k2-matnames">{matCatalog.map(n=><option key={n} value={n}/>)}</datalist>
     <datalist id="k2-kunden">{kundenStamm.map(n=><option key={n} value={n}/>)}</datalist>
     {openBi!=null&&<div className="wm-resize no-print" onMouseDown={startResize} onTouchStart={startResize} title={tt("Ziehen, um die Grösse anzupassen")}><span className="wm-resize-grip"/></div>}

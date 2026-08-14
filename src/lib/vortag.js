@@ -38,7 +38,15 @@ export function teamVomVortagAnwenden(block, p, d, { darfName = null } = {}) {
     if (!nameVon && !clean(von.funktion)) return;
     if (!clean(zu.funktion)) zu.funktion = von.funktion;
     if (!clean(zu.gemeldet) && !clean(zu.abgerechnet) && nameVon
-      && (!darfName || darfName(nameVon, clean(von.funktion)))) { zu.gemeldet = nameVon; namen.push(nameVon); }
+      && (!darfName || darfName(nameVon, clean(von.funktion)))) {
+      zu.gemeldet = nameVon;
+      // U0.1 : l'identifiant voyage AVEC le nom. Cette porte écrit par
+      // `mut`, hors de `setP` — sans cette ligne, la reprise du team
+      // repartait sur un nom seul et le lendemain retombait sur l'homonyme.
+      // L'identifiant repris est celui du champ d'où vient le nom.
+      zu.maId = clean(von.abgerechnet) ? clean(von.abMaId) : clean(von.maId);
+      namen.push(nameVon);
+    }
   });
   return namen;
 }

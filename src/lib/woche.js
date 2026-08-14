@@ -199,7 +199,12 @@ export function packWeek(w){return {tag:w&&w.tag,monday:revDate(w&&w.monday)?.to
   blocks:((w&&w.blocks)||[]).filter(Boolean).map(b=>({a:b.addr||"",rn:b.rechnr||"",t:b.titles||Array(7).fill(""),
     // n°107 : indices 10-12 = Projekt-Nr · Share-ID (FWD) · SAP-Nr (FWD).
     d:(b.days||[]).map(D=>[D?.uhrzeit,D?.kunde,D?.anr,D?.ln,D?.lo,D?.re,D?.status,D?.kritisch,D?.tp||"",D?.ap||"",D?.pnr||"",D?.shareId||"",D?.sap||""]),
-    p:(b.pers||[]).map(p=>((p&&p.perDay)||[]).map(x=>[x?.funktion,x?.gemeldet,x?.abgerechnet,x?.auto])),
+    // U0.1 : indices 4-5 = maId (gemeldet) · abMaId (abgerechnet). Posés
+    // seulement quand ils existent — une semaine sans identifiant garde
+    // exactement le volume qu'elle avait, et une semaine ancienne se relit
+    // sans rien perdre. Même doctrine que le materiel (index 5-8).
+    p:(b.pers||[]).map(p=>((p&&p.perDay)||[]).map(x=>{const a=[x?.funktion,x?.gemeldet,x?.abgerechnet,x?.auto];
+      if(x?.maId||x?.abMaId)a.push(x?.maId||"",x?.abMaId||"");return a;})),
     m:(b.mat||[]).filter(Boolean).map(m=>{const a=[m.tag,m.name,m.menge,m.status,m.standort];
       // n°109 : l'UNITÉ (index 8) — les index 5-7 sont posés dès qu'un
       // champ au-delà existe, pour que la position reste stable.
@@ -208,7 +213,11 @@ export function packWeek(w){return {tag:w&&w.tag,monday:revDate(w&&w.monday)?.to
 export function unpackWeek(x){return {tag:x.tag,monday:x.monday,
   blocks:(x.blocks||[]).map(b=>({addr:b.a||"",rechnr:b.rn||"",titles:b.t||Array(7).fill(""),
     days:(b.d||[]).map(a=>({uhrzeit:a[0]||"",kunde:a[1]||"",anr:a[2]||"",ln:a[3]||"",lo:a[4]||"",re:a[5]||"",status:a[6]||"",kritisch:a[7]||"",tp:a[8]||"",ap:a[9]||"",pnr:a[10]||"",shareId:a[11]||"",sap:a[12]||""})),
-    pers:(b.p||[]).map(r=>({perDay:r.map(x=>({funktion:normFunktion(x[0]||""),gemeldet:x[1]||"",abgerechnet:x[2]||"",auto:x[3]||""}))})),
+    // Les identifiants ne sont RESTITUÉS que s'ils ont été enregistrés : la
+    // relecture ne doit rien inventer qui n'était pas dans le stockage
+    // (invariant « aller-retour sans perte »). Une cellule ancienne n'a donc
+    // pas de champ `maId` du tout — et se lit par le nom, comme prévu.
+    pers:(b.p||[]).map(r=>({perDay:r.map(x=>({funktion:normFunktion(x[0]||""),gemeldet:x[1]||"",abgerechnet:x[2]||"",auto:x[3]||"",...(x.length>4?{maId:x[4]||"",abMaId:x[5]||""}:{})}))})),
     mat:(b.m||[]).map(a=>{const m={tag:a[0],name:a[1],menge:a[2],status:a[3],standort:a[4]};
       if(a.length>5){m.artikelId=a[5]||"";m.empfaengerId=a[6]||"";m.empfaenger=a[7]||"";}
       m.einheit=a[8]||"";return m;})}))};}

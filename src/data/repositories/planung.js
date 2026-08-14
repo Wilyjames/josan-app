@@ -23,6 +23,7 @@
 // ============================================================
 import { sGet, sSet, DEMO, dualSchreiben } from "../../lib/storage.js";
 import { packWeek, unpackWeek, emptyBlock } from "../../lib/woche.js";
+import { leereZeile } from "../../modules/einsatzsteuerung/logic.js";
 import { clean, isX, slug, splitUhrzeit } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 
@@ -124,6 +125,8 @@ export const matStatusEnum = (s) => ({
 }[clean(s)] || "geplant");
 
 const persLeer = (pd) => !(pd && (pd.funktion || pd.gemeldet || pd.abgerechnet || pd.auto));
+// U0.1 : la ligne vide vient du module — un champ nouveau ne doit pas obliger
+// a retrouver six litteraux ecrits a la main.
 
 /** Semaine dépliée → lignes { baustellen, schichten } prêtes pour l'upsert.
  *  Retourne null si la semaine n'a pas de monday exploitable (pas de datum). */
@@ -171,7 +174,13 @@ export function weekToRows(week) {
           pnr: D.pnr || "", shareId: D.shareId || "", sap: D.sap || "",
           p: (b.pers || []).map((p) => {
             const x = (p.perDay || [])[d] || {};
-            return [x.funktion || "", x.gemeldet || "", x.abgerechnet || "", x.auto || ""];
+            // U0.1 : le sidecar transporte AUSSI les identifiants (indices 4-5).
+            // C'est le second chemin d'enregistrement de la semaine ; sans ces
+            // deux cases, une semaine passee par le backend perdait en silence
+            // ce que la porte d'ecriture venait de poser.
+            const a = [x.funktion || "", x.gemeldet || "", x.abgerechnet || "", x.auto || ""];
+            if (x.maId || x.abMaId) a.push(x.maId || "", x.abMaId || "");
+            return a;
           }),
           m: matTag.map((m) => [m.name, m.menge, m.status, m.standort, m.einheit || ""]),
         } }),
@@ -225,10 +234,9 @@ export function rowsToWeek(tag, schichtRows) {
       re: x.re, status: x.status, kritisch: x.kritisch, tp: x.tp, ap: x.ap,
       pnr: x.pnr || "", shareId: x.shareId || "", sap: x.sap || "" };
     (x.p || []).forEach((row, pi) => {
-      while (b.pers.length <= pi) b.pers.push({ perDay: Array(7).fill(null)
-        .map(() => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) });
+      while (b.pers.length <= pi) b.pers.push(leereZeile());
       b.pers[pi].perDay[x.t] = { funktion: row[0] || "", gemeldet: row[1] || "",
-        abgerechnet: row[2] || "", auto: row[3] || "" };
+        abgerechnet: row[2] || "", auto: row[3] || "", maId: row[4] || "", abMaId: row[5] || "" };
     });
     (x.m || []).forEach((m) => b.mat.push({ tag: x.t, name: m[0], menge: m[1],
       status: m[2], standort: m[3], einheit: m[4] || "" }));
