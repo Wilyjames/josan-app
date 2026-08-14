@@ -744,6 +744,52 @@ export function befundAnsicht(b) {
     }));
 }
 
+// ------------------------------------------------------------
+//  U1.4 — LE BANDEAU COMPTE. IL NE POURCENTE PAS.
+//
+//  §6 étape 1 : « Planungsqualität en NOMBRES, jamais en pourcentages ;
+//  chaque ligne clique vers la LISTE des Schichten concernées ». Et §17
+//  donne la forme : « 11 Schichten nicht bewertbar: Adresse fehlt (7),
+//  Schein nicht hinterlegt (4) — CETTE LISTE VAUT PLUS QUE L'OPTIMISATION,
+//  c'est le plan de nettoyage des données. »
+//
+//  Pourquoi jamais de pourcentage : « 92 % de qualité » ne dit à personne
+//  quelle Schicht réparer. Un pourcentage se contemple, un nombre de
+//  Schichten se corrige. Et il ment par construction — 92 % sur huit
+//  Schichten et 92 % sur deux cents ne demandent pas le même après-midi.
+//
+//  On compte des SCHICHTEN, pas des constats : deux hommes sans adresse sur
+//  la même Schicht font UNE Schicht à réparer. Le planificateur ouvre un
+//  écran, pas deux.
+// ------------------------------------------------------------
+export function qualitaetsZeilen(wb) {
+  const schichten = (wb && wb.schichten) || [];
+  const rang = { [EBENE.A]: 0, [EBENE.B]: 1, [EBENE.D]: 2 };
+  const proCode = new Map();
+
+  for (const s of schichten) {
+    for (const [ebene, liste] of [[EBENE.A, s.a], [EBENE.B, s.b], [EBENE.D, s.d]]) {
+      for (const it of (liste || [])) {
+        if (!proCode.has(it.code)) {
+          proCode.set(it.code, { ebene, code: it.code, text: it.text, fix: it.fix, schichten: [], __vu: new Set() });
+        }
+        const z = proCode.get(it.code);
+        // dédoublonnage par Schicht : c'est l'unité de réparation
+        const schluessel = `${s.bi}:${s.tag}`;
+        if (z.__vu.has(schluessel)) continue;
+        z.__vu.add(schluessel);
+        z.schichten.push({ bi: s.bi, tag: s.tag, baustelle: s.baustelle });
+      }
+    }
+  }
+
+  return [...proCode.values()]
+    .map((z) => ({ ebene: z.ebene, code: z.code, text: z.text, fix: z.fix,
+      schichten: z.schichten, anzahl: z.schichten.length }))
+    .filter((z) => z.anzahl > 0)          // on ne félicite pas : zéro = pas de ligne
+    .sort((a, b) => (rang[a.ebene] - rang[b.ebene]) || (b.anzahl - a.anzahl));
+}
+
 // La cellule vide, en un seul endroit. Elle était écrite à la main dans six
 // fichiers ; deux d'entre eux servent à EFFACER une case (`delP`, « Tag
 // leeren ») et auraient laissé l'identifiant derrière eux — une case sans

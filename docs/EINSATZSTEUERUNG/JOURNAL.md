@@ -811,3 +811,84 @@ seulement au banc. Console : aucune erreur.
 
 *Réserve :* capture PNG toujours impossible (volet navigateur masqué, page
 non compositée). Les valeurs sont relevées verbatim dans la page.
+
+---
+
+## E1 · U1.4 — le bandeau compte, il ne pourcente pas
+
+**Ce que l'unité devait tenir.** §6 étape 1 : « Planungsqualität en NOMBRES,
+jamais en pourcentages ; chaque ligne clique vers la LISTE des Schichten
+concernées. » Et la forme que §17 donne au même principe : *« 11 Schichten
+nicht bewertbar: Adresse fehlt (7), Schein nicht hinterlegt (4) — CETTE
+LISTE VAUT PLUS QUE L'OPTIMISATION, c'est le plan de nettoyage des
+données. »*
+
+### Pourquoi jamais de pourcentage
+
+« 92 % de qualité » ne dit à personne **quelle Schicht réparer**. Un
+pourcentage se contemple ; un nombre de Schichten se corrige. Et il ment par
+construction : 92 % sur huit Schichten et 92 % sur deux cents ne demandent
+pas le même après-midi de travail.
+
+### La décision moins évidente : on compte des SCHICHTEN, pas des constats
+
+Deux hommes sans adresse le même lundi font **une** Schicht à réparer, pas
+deux — parce que le planificateur ouvre un écran, pas deux. Banc **F3**.
+
+Sans cette règle, le bandeau gonflerait ses chiffres à mesure que les
+équipes grossissent : un chantier de dix personnes paraîtrait dix fois plus
+abîmé qu'un chantier d'une seule avec exactement le même défaut. Le nombre
+cesserait alors de mesurer le travail à faire pour mesurer la taille de
+l'équipe.
+
+Autres règles figées : un compte à zéro ne produit **pas** de ligne (on ne
+félicite pas, on signale) ; l'ordre suit la gravité — ce qui empêche, puis
+ce qui alerte, puis ce qu'on ignore ; chaque ligne garde son motif ET sa
+réparation, sinon elle n'est qu'une plainte de plus.
+
+### Porte (GATE)
+
+| | Mesure |
+|---|---|
+| g1 banc | `u1-4-banner-zahlen.test.js`, 6 familles F1→F6 — vertes du premier coup |
+| g2 eslint | `LINT_EXIT=0` |
+| g3 suite, tentative 1 | ROUGE — 1 échec (ci-dessous) |
+| g3 suite, tentative 2 | **377 fichiers · 6 502 tests · 0 échec** · `VITEST_EXIT=0` lu nu |
+| I6 | `Planungsqualität` × 5 langues |
+
+**Ce que la porte rouge a attrapé, et ce n'était pas cosmétique.**
+`i18n.coverage.test.js` a vu le `×` de `{z.anzahl} × {tt(z.text)}` : un
+nœud de texte JSX **brut**, qui échappe entièrement à `tt()`. Ce banc existe
+à cause d'un défaut mesuré : *« un utilisateur français lisait "Tankbeleg
+fehlt noch" en allemand au milieu d'un écran traduit »*. Un caractère isolé
+paraît anodin jusqu'au jour où c'est une phrase entière qui emprunte le même
+chemin. L'app avait déjà tranché — `tt("×")` existe pour la puce « Doppel » —
+et je m'aligne au lieu d'inventer une exception.
+
+### g6 · g7 — mesure à l'écran, build `mKWNTZ-n`
+
+`?cb=mKWNTZ-n` · chunk chargé : `index-mKWNTZ-n.js`. Mode démo, KW 33.
+
+```
+Planungsqualität
+3 × BÜP-Schein (Bahnübergangsposten)  → Nachweis erneuern oder prüfen lassen
+                                         Karlsruhe Gbf Montag, BÜ Wiesloch Donnerstag, …
+8 × >10h                              → Schicht kürzen oder Person tauschen
+                                         Kaiserslautern Hbf Montag, … Dienstag, …
+5 × <11h Ruhe                         → Schicht kürzen oder Person tauschen
+                                         Kaiserslautern Hbf Mittwoch, Mannheim Rbf Mittwoch, …
+```
+
+Des comptes, **aucun pourcentage**. Chaque ligne nomme ses Schichten
+(infobulle) et porte sa réparation. L'ordre tient : `BÜP-Schein` est un
+**interdit** (couche A) et passe devant les avertissements de la couche B.
+
+**Ce que le bandeau révèle du premier coup :** trois Schichten de la semaine
+ont quelqu'un de planifié **sans certificat BÜP valable**. L'information
+existait déjà — la porte de U0.2 la connaissait — mais il fallait ouvrir
+chaque Kasten pour la voir. C'est très exactement le rôle que le concept
+donne à ce bandeau.
+
+Console : aucune erreur.
+
+**Verdict U1.4 : PASS-JOUE.**

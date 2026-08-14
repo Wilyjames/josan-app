@@ -1,6 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Planungsqualität": "Qualité de planification",
     "Nicht möglich": "Impossible",
     "Hinweise": "Signalements",
     "Datenlage": "État des données",
@@ -4189,6 +4190,7 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Planungsqualität": "Planning quality",
     "Nicht möglich": "Not possible",
     "Hinweise": "Warnings",
     "Datenlage": "Data status",
@@ -8377,6 +8379,7 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Planungsqualität": "Planlama kalitesi",
     "Nicht möglich": "Mümkün değil",
     "Hinweise": "Uyarılar",
     "Datenlage": "Veri durumu",
@@ -12565,6 +12568,7 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Planungsqualität": "Jakość planowania",
     "Nicht möglich": "Niemożliwe",
     "Hinweise": "Ostrzeżenia",
     "Datenlage": "Stan danych",
@@ -16753,6 +16757,7 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Planungsqualität": "Calitatea planificării",
     "Nicht möglich": "Imposibil",
     "Hinweise": "Avertismente",
     "Datenlage": "Starea datelor",

@@ -28,7 +28,7 @@ import OfflineLeiste from "../components/OfflineLeiste.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";
 // U0.1 — l'identifiant sur la Schicht. Le monolithe n'appelle que : il ne
 // décide ni quel identifiant écrire, ni comment lire une cellule ancienne.
-import { ID_FELD, namensPatch, namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht } from "../modules/einsatzsteuerung/logic.js";
+import { ID_FELD, namensPatch, namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen } from "../modules/einsatzsteuerung/logic.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";
@@ -3162,6 +3162,25 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         {rech?<> {tt("· Rechnungen (A-Nr. der Woche)")} <b>{euro(rech)}</b> {tt("· Saldo")} <b style={{color:saldo>=0?"#A5DBAA":"#E3A0A0"}}>{euro(saldo)}</b></>
           :<span style={{color:"#8894A2"}}> {tt("· noch keine Rechnung zu den A-Nummern dieser Woche")}</span>}
       </div>);})()}
+    {/* U1.4 — PLANUNGSQUALITAET, EN NOMBRES. Chaque ligne dit combien de
+        SCHICHTEN reparer et lesquelles ; un clic ouvre la premiere. Jamais
+        de pourcentage : « 92 % de qualite » ne dit a personne quelle Schicht
+        reparer, et 92 % sur huit Schichten n est pas le meme apres-midi que
+        92 % sur deux cents. Appel + rendu : `qualitaetsZeilen` decide. */}
+    {(()=>{
+      const zeilen=qualitaetsZeilen(wochenBefund(planKontext,week));
+      if(!zeilen.length)return null;
+      const farbe={verboten:C.red,warnung:C.amber,datenlage:C.slate};
+      return(<div className="geld-banner no-print" style={{display:"flex",flexWrap:"wrap",gap:8,alignItems:"center"}}>
+        <b>{tt("Planungsqualität")}</b>
+        {zeilen.map(z=>(
+          <button key={z.code} className="linkbtn" title={`${tt(z.fix)} — ${z.schichten.map(x=>`${x.baustelle} ${tt(DAYS[x.tag])}`).join(", ")}`}
+            onClick={()=>{const s=z.schichten[0];if(s)openKasten(s.bi);}}
+            style={{color:farbe[z.ebene],border:`1px solid ${farbe[z.ebene]}`,borderRadius:6,padding:"1px 7px"}}>
+            {z.anzahl} {tt("×")} {tt(z.text)}
+          </button>))}
+      </div>);
+    })()}
     <WochenboardGrid week={week} wi={wi} conf={conf} bestVon={(bi,d,pi)=>best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`)} search={search} filters={filters} maxH={openBi!=null?mosaicH:null} qualis={qualis} arbzg={arbzg} onOpen={openKasten} onAddDay={nurLesen?null:addForDay} onDelSchicht={nurLesen?null:delSchicht}/>
     {/* Wortlaut 25.07 (28) : la miniature demande d'abord, supprime ensuite. */}
     {loeschFrage&&<Bestaetigen
