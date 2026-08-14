@@ -2633,3 +2633,51 @@ jour. **n°156 redevient un numéro libre.**
 Une quatrième l'avait « confirmée » — et c'est celle-là qui était fausse.
 La leçon n'est pas « mesurer davantage » : c'est que la confirmation est le
 moment où l'on se surveille le moins.*
+
+---
+
+## ÉTAPE E4 — CLOSE
+
+| | |
+|---|---|
+| Unités | U4.1 matrice + état · U4.2 invalidation ciblée · U4.3 le cockpit ne lit que la matrice |
+| Portée réelle | **plus large qu'une étape ordinaire** : E4 a absorbé la campagne corrective — U1.5 complétée, n°154 fermé sur les sept, n°155 fermé sur les onze sites |
+| Diff | `logic.js` +469 · `todo/logic.js` +94 · `TodoEcke.jsx` +78 · `planungsAssistent.js` +37 · **6 bancs** |
+| Défauts | n°154 ✅ · n°155 ✅ · n°156 **retiré** (il n'existait pas) |
+| Prochain libre | **n°156** |
+
+### Sécurité (fil unique, I9)
+
+**0** occurrence de `fetch`, `localStorage`, `eval(`, `document.`, `window.`,
+`supabase`, `kv.`, `import(` dans les lignes ajoutées au module.
+
+Le point propre à E4 était l'inverse du sujet habituel : non pas empêcher une
+fuite, mais **empêcher un appel réseau au mauvais moment**. `planungsDistanz`
+est synchrone et la matrice entre dans le contexte **comme une valeur figée**
+— une fonction synchrone ne peut pas attendre un `fetch` et rendre un
+résultat. La garde n'est pas une promesse, c'est une impossibilité de forme.
+
+### Gardes rejouées
+
+| Garde | Rejeu | Résultat |
+|---|---|---|
+| **G1** une seule porte | structure | ✅ **0 rivale vivante** |
+| **G2** l'inconnu ne bat pas le mesuré | banc | ✅ et E4 lui donne sa **quatrième forme** : `darfRanken` (U0.3) · `ABDECKUNG_SCHWELLE` (U2.3) · `FAKT.UNKLAR` (U3.2) · **la case de distance absente** (U4.1/U4.3) |
+| **G8** l'homonyme | banc permanent | ✅ 2/2 — **0 collision** sur six modules |
+| **G11** frappe sans E/S | **NAVIGATEUR, le jour même** | ✅ **les deux moitiés** — 0 requête · médiane **26 ms**, pic **29 ms**, aucune tâche longue |
+
+**C'est la première clôture d'étape où G11 est mesurée et non reportée.** Elle
+l'avait été à E2 et à E3 — et quand je l'ai enfin jouée, j'ai d'abord conclu
+qu'elle était rompue, sur une page que j'avais moi-même abîmée.
+
+### Ce que E4 laisse
+
+Les trois unités sont **posées et inertes** au sens du score : rien n'appelle
+encore la file de remplissage, donc la matrice reste vide et le cockpit le
+**dit** (`1 × Entfernung nicht berechnet` au bandeau, vérifié à l'écran) au
+lieu d'afficher un 0 km.
+
+C'est exactement le comportement voulu : **une matrice vide qui se déclare
+vaut mieux qu'une matrice pleine de nombres inventés.** Le remplissage
+(l'appel réel à Nominatim, au rythme `geoPause`) est un branchement, pas une
+règle — il attend son unité.

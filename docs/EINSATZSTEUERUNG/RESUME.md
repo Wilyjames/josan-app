@@ -6,81 +6,36 @@
 
 ## CURSEUR
 
-**E0 ✅ · E1 ✅ · E2 ✅ (`83e6bbb`) · E3 ✅ CLOSE (`e91679c`) · E4 EN COURS.**
+**E0 ✅ · E1 ✅ · E2 ✅ · E3 ✅ · E4 ✅ CLOSE → ENTRER DANS E5.**
 
-**U4.1 ✅ (`9843f75`) · U4.2 ✅ (`f74906f`) → U4.3 est la prochaine**, puis
-**ETAPE_CLOSE E4**.
+**E5 = KOSTEN.** Le contrat : « five bricks of six already exist. derive,
+never duplicate. » Quatre unités :
 
-**E4 = DISTANZMATRIX.** Le contrat : « without it, §11 §12 §17 print invented
-numbers. » Trois unités :
+- **U5.1** — assembler les briques : Lohn + Zuschläge (`lohnVoll`) ·
+  Fahrzeuganteil (`kostenmodell auto_tag`) · Unterkunft (module) · VMA.
+  **Chaque brique porte son état de donnée (U0.3).**
+- **U5.2** — carburant à **trois niveaux** : consommation réellement mesurée
+  du véhicule · consommation constructeur/configurée · moyenne entreprise.
+  ⚠️ **La moyenne entreprise peut s'afficher mais ne doit JAMAIS servir au
+  classement** — c'est G2 sous sa cinquième forme (`darfRanken` existe déjà).
+- **U5.3** — le carburant appartient au **trajet**, pas au Fahrer. Le coût se
+  répartit entre les occupants du véhicule.
+- **U5.4** — un total comportant une donnée inconnue **le dit** :
+  `ca. 274 EUR, ohne Unterkunft — Adresse fehlt`.
+  ⚠️ `summe()` et `lageText()` de **U0.3 font déjà exactement ça** — c'est
+  leur premier affichage réel. Réutiliser, ne pas réinventer.
 
-- **U4.1 ✅** — `MATRIX_ART` / `GEO_PAUSE_MS` / `distanzSchluessel` /
-  `distanzEintrag` / `matrixLesen` / `matrixSchreiben` / `fehlendeStrecken` /
-  `darfGeoAufrufen`. Banc `u4-1` : 11 cas.
-  **Le nombre inventé du contrat est identifié** : `lib/geo.js:routeKm` rend
-  `hav(a,b) × 1.3` quand OSRM échoue — un vol d'oiseau majoré de 30 %, rendu
-  comme un nombre ordinaire, qui sert à calculer un remboursement de
-  carburant. Le repli est raisonnable ; **le défaut est qu'il ne se déclare
-  pas**. D'où `LAGE` sur chaque case.
-  Décisions : Baustelle×Baustelle **symétrique** (assumée, ÷2 les appels) ;
-  MA×Baustelle **non** ; la clé porte les **adresses**, pas des `lat,lon`,
-  sinon U4.2 ne peut pas invalider.
-- **U4.2 ✅** — `distanzSchluesselTeile` / `matrixInvalidieren` /
-  `adresseGeaendert` / `adresseAktualisieren`. Banc `u4-2` : 8 cas.
-  Invalidation **ciblée** : seules les cases touchant l'adresse partent, et
-  la file redemande exactement celles-là. **Une modification cosmétique ne
-  jette rien** (on compare la clé, pas la chaîne brute) — sinon une espace en
-  trop coûterait des heures à 1100 ms la case. La clé est **parsée**, pas
-  cherchée en sous-chaîne (« Hauptstr. 1 » ⊂ « Hauptstr. 12 »). Une clé
-  étrangère au format n'est **pas** jetée.
-- **U4.3 — LA PROCHAINE.** Une case manquante est `unbekannt`, **jamais
-  zéro** ; le cockpit lit **uniquement** la matrice et ne géocode **jamais**
-  pendant la planification.
-  La moitié « jamais zéro » est déjà tenue par `matrixLesen` (U4.1).
-  **Le terrain de l'autre moitié est déjà mesuré** — sites de géocodage
-  vivants trouvés :
-  · [`App.jsx:3331-3341`](src/legacy/App.jsx:3331) — panneau km carburant :
-    boucle sur les lignes et appelle `distanceKm` **séquentiellement dans
-    l'interface**, chaque appel = 2 géocodages + 1 route, chacun derrière
-    `geoPause` (1100 ms). `calc(force)` **vide `akm` et recommence tout** :
-    reconstruction en bloc.
-    ⚠️ Et quand OSRM échoue, `routeKm` rend `hav × 1.3` — donc le compteur
-    `fail` **ne la compte pas** : l'estimation passe pour une mesure, à son
-    vrai site d'appel. C'est le défaut de U4.1 observé en situation.
-  · [`lib/geld.js:131`](src/lib/geld.js:131) · [`kraftstoff/km.js:17`](src/modules/kraftstoff/km.js:17)
-    · [`FgVorschlaege.jsx:71`](src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:71) (`geocode` direct)
-  · `naehe()` est **synchrone et sans réseau** (heuristique PLZ) — c'est le
-    seul chemin du scoring, et il est déjà conforme. Ne pas le casser.
+### Ce que E4 a laissé
 
-⚠️ U4.3 est G2 sous une quatrième forme (après U0.3, U2.3, U3.2). Le module
-a déjà `LAGE`/`darfRanken` (U0.3) : **une case inconnue doit sortir du calcul,
-pas y entrer à zéro.** Réutiliser, ne pas réinventer.
+U4.1/U4.2/U4.3 sont posées et **inertes** : rien n'appelle la file de
+remplissage, donc la matrice est vide — et le cockpit le **dit**
+(`1 × Entfernung nicht berechnet` au bandeau, vu à l'écran) au lieu
+d'afficher 0 km. Une matrice vide qui se déclare vaut mieux qu'une matrice
+pleine de nombres inventés. Le remplissage réel (Nominatim au rythme
+`geoPause`) est un **branchement**, pas une règle : il attend son unité.
 
-### Ce que E3 a laissé
-
-Les quatre unités (U3.1 clé dérivée · U3.2 le fait ferme · U3.3 échéance &
-escalade · U3.4 répondre ≠ résoudre) sont **posées et inertes** : rien ne les
-appelle encore. Le raccordement au producteur vivant `bestaetigung` touche de
-vraies personnes (I4) et n'a pas été fait.
-
-✅ **DÉFAUT n°154 — FERMÉ (14.08), les sept.** `todo/logic.js:autoTodos`
-calculait ses sept échéances depuis `now` : elles poursuivaient
-l'observateur, donc `istUeberfaellig` ne pouvait **jamais** être vrai pour
-une proposition non reprise — jamais en retard, donc jamais d'escalade.
-
-⚠️ **Et ma justification était fausse.** J'avais écrit que corriger exigeait
-de changer les producteurs « car les anomalies ne portent pas de date
-d'événement ». Vérification faite : `lnOffen` portait déjà `dd` (un `Date`),
-`dokAblauf` portait `ablaufAm`, les Anfragen `createdAt`, `rechnungOffen`
-itérait les jours du bloc, et `ub.zeilen` contenait les Einsätze eux-mêmes.
-**Les producteurs avaient les dates ; ils ne les transmettaient pas.**
-
-Sonde rejouée, Schicht du 19.08 : échéance **18.08 fixe** aux trois dates
-d'observation, `überfällig` faux avant / **vrai** après. Banc
-`n154-frist-am-ereignis` : 7 cas. Repli **déclaré** (`fristAusEreignis:
-false`) si un producteur oublie sa date — jamais silencieux.
-
-**Prochain défaut libre : n156** (le n°156 précédent a été retiré).
+Défauts fermés dans E4 : **n°154** (les sept échéances) · **n°155** (les onze
+sites de la clé des Scheine). **n°156 a été retiré** — il n'existait pas.
 
 ## ÉTAT VÉRIFIÉ (pas supposé)
 
