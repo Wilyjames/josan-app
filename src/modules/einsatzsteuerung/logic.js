@@ -28,6 +28,11 @@ import { clean } from "../../lib/format.js";
 import { maPlanbar, funktionenVon, PRUEF_LABEL } from "../verwaltung/logic.js";
 // U1.1 : le Befund APPELLE ce qui existe. `maUnterkunftAm` reste chez elle.
 import { maUnterkunftAm } from "../unterkunft/logic.js";
+// U2.1 : les POIDS restent ou ils sont — cette unite ouvre le scalaire,
+// elle ne deplace pas un seul chiffre.
+import { GEWICHT, SCHEIN_GEWICHT, qualifikationFuer } from "../../lib/planungsAssistent.js";
+import { maByName, rateFor } from "../../lib/lohn.js";
+import { naehe, NAEHE_BONUS } from "../../lib/geo.js";
 import { slug } from "../../lib/format.js";
 
 // Deux champs portent un nom, donc deux portent un identifiant. La
@@ -891,6 +896,70 @@ export function meineAngaben(kontext, ma, { heute = new Date() } = {}) {
     verfuegbarkeit: (k.verfuegbarkeit || {})[ma.id] || {},
     luecken, unvollstaendig: luecken.length,
   };
+}
+
+// ------------------------------------------------------------
+//  E2 · U2.1 — LE SCORE REND SES CONTRIBUTIONS.
+//
+//  Constat ① du concept : « l'assistant existe déjà, et il est bon […] un
+//  score pondéré nommé, et un rapport de transparence. Beaucoup de ce que
+//  demande le §2 est là ; **il est enfermé dans un scalaire**. »
+//
+//  Et D4-③ : « tout classement est explicable en faits. Une recommandation
+//  qu'on ne peut pas expliquer six mois plus tard est indéfendable devant
+//  n'importe qui — Betriebsrat, salarié, ou soi-même. »
+//
+//  Cette fonction ouvre la boîte : chaque terme devient une contribution
+//  NOMMÉE, avec sa valeur brute, son poids et son produit. Elle ne change
+//  AUCUN poids — c'est U2.2 qui applique D1. Un refactoring qui déplacerait
+//  les chiffres en même temps que la structure ne se relirait pas : on ne
+//  saurait plus si un classement a bougé pour la forme ou pour le fond.
+//
+//  Une contribution nulle reste PRÉSENTE et vaut 0. Un terme qui disparaît
+//  quand il ne joue pas rend le total inexplicable : le lecteur ne sait plus
+//  s'il valait zéro ou s'il n'a pas été calculé.
+// ------------------------------------------------------------
+export function scoreBeitraege(name, ctx = {}, opt = {}) {
+  const { sd = {}, noten = {}, monatsMinuten = {}, wochenMinuten = {},
+    qualis = [], arbzg = {}, verfuegbar = () => "" } = ctx;
+  const { datum = null, tag = null, funktion = null, adresse = null } = opt;
+
+  const m = maByName(sd, name);
+  const note = m ? +(noten[m.id] || 0) : 0;
+  const satz = m ? rateFor(sd, m.id, funktion) : 0;
+  const wl = monatsMinuten[name] || 0;
+  const wh = wochenMinuten[name] || 0;
+  const nh = adresse ? (NAEHE_BONUS[naehe((m && m.start) || "", adresse).stufe] || 0) : 0;
+  const exp = datum ? expiredCerts(qualis, name, datum).length : 0;
+  const az = tag != null ? ((arbzg[`${name}|${tag}`] || []).length) : 0;
+  const scheinStand = qualifikationFuer(qualis, name, funktion, datum);
+
+  // L'ORDRE EST FIXE : on compare deux candidats ligne a ligne.
+  const beitraege = [
+    { code: "willArbeiten", text: "Hat sich gemeldet", wert: verfuegbar(name) || "",
+      gewicht: GEWICHT.willArbeiten,
+      punkte: verfuegbar(name) === "plus" ? GEWICHT.willArbeiten : 0 },
+    { code: "schein", text: "Schein für die Funktion", wert: scheinStand,
+      gewicht: SCHEIN_GEWICHT[scheinStand] || 0, punkte: SCHEIN_GEWICHT[scheinStand] || 0 },
+    { code: "naehe", text: "Nähe zur Baustelle", wert: adresse ? naehe((m && m.start) || "", adresse).stufe || "" : "",
+      gewicht: nh, punkte: nh },
+    { code: "note", text: "Leistungsnote", wert: note, gewicht: GEWICHT.note,
+      punkte: note * GEWICHT.note },
+    { code: "satz", text: "Stundensatz", wert: satz, gewicht: GEWICHT.satz,
+      punkte: satz * GEWICHT.satz },
+    { code: "monatsLast", text: "Minuten im Monat", wert: wl, gewicht: GEWICHT.monatsLast,
+      punkte: wl * GEWICHT.monatsLast },
+    { code: "zertifikat", text: "Abgelaufene Zertifikate", wert: exp,
+      gewicht: GEWICHT.zertifikatExpiriert, punkte: exp * GEWICHT.zertifikatExpiriert },
+    { code: "arbzg", text: "Arbeitszeit-Hinweise", wert: az, gewicht: GEWICHT.arbzgWarnung,
+      punkte: az * GEWICHT.arbzgWarnung },
+    // Le plafond fait partie de la regle : on montre le produit RETENU,
+    // sinon la somme ne retomberait pas sur le scalaire.
+    { code: "wochenLast", text: "Minuten in der Woche", wert: wh, gewicht: GEWICHT.wochenLast,
+      punkte: Math.max(GEWICHT.wochenLastMax, wh * GEWICHT.wochenLast) },
+  ];
+
+  return { name, beitraege, gesamt: beitraege.reduce((s, x) => s + x.punkte, 0) };
 }
 
 // La cellule vide, en un seul endroit. Elle était écrite à la main dans six

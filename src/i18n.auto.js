@@ -1,6 +1,15 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Hat sich gemeldet": "S'est déclaré disponible",
+    "Schein für die Funktion": "Habilitation pour la fonction",
+    "Nähe zur Baustelle": "Proximité du chantier",
+    "Leistungsnote": "Note de performance",
+    "Stundensatz": "Taux horaire",
+    "Minuten im Monat": "Minutes dans le mois",
+    "Abgelaufene Zertifikate": "Certificats périmés",
+    "Arbeitszeit-Hinweise": "Signalements temps de travail",
+    "Minuten in der Woche": "Minutes dans la semaine",
     "Aktualisiert beim Schließen": "Actualisé à la fermeture",
     "Meine Angaben": "Mes informations",
     "gültig bis": "valable jusqu'au",
@@ -4193,6 +4202,15 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Hat sich gemeldet": "Volunteered for the day",
+    "Schein für die Funktion": "Certificate for the role",
+    "Nähe zur Baustelle": "Distance to the site",
+    "Leistungsnote": "Performance rating",
+    "Stundensatz": "Hourly rate",
+    "Minuten im Monat": "Minutes this month",
+    "Abgelaufene Zertifikate": "Expired certificates",
+    "Arbeitszeit-Hinweise": "Working-time warnings",
+    "Minuten in der Woche": "Minutes this week",
     "Aktualisiert beim Schließen": "Updated on close",
     "Meine Angaben": "My details",
     "gültig bis": "valid until",
@@ -8385,6 +8403,15 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Hat sich gemeldet": "Müsait olduğunu bildirdi",
+    "Schein für die Funktion": "Görev için belge",
+    "Nähe zur Baustelle": "Şantiyeye yakınlık",
+    "Leistungsnote": "Performans notu",
+    "Stundensatz": "Saatlik ücret",
+    "Minuten im Monat": "Aydaki dakika",
+    "Abgelaufene Zertifikate": "Süresi dolmuş belgeler",
+    "Arbeitszeit-Hinweise": "Çalışma süresi uyarıları",
+    "Minuten in der Woche": "Haftadaki dakika",
     "Aktualisiert beim Schließen": "Kapatınca güncellenir",
     "Meine Angaben": "Bilgilerim",
     "gültig bis": "geçerlilik tarihi",
@@ -12577,6 +12604,15 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Hat sich gemeldet": "Zgłosił gotowość",
+    "Schein für die Funktion": "Uprawnienie do funkcji",
+    "Nähe zur Baustelle": "Bliskość budowy",
+    "Leistungsnote": "Ocena wydajności",
+    "Stundensatz": "Stawka godzinowa",
+    "Minuten im Monat": "Minuty w miesiącu",
+    "Abgelaufene Zertifikate": "Wygasłe certyfikaty",
+    "Arbeitszeit-Hinweise": "Ostrzeżenia czasu pracy",
+    "Minuten in der Woche": "Minuty w tygodniu",
     "Aktualisiert beim Schließen": "Aktualizowane po zamknięciu",
     "Meine Angaben": "Moje dane",
     "gültig bis": "ważne do",
@@ -16769,6 +16805,15 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Hat sich gemeldet": "S-a anunțat disponibil",
+    "Schein für die Funktion": "Certificat pentru funcție",
+    "Nähe zur Baustelle": "Apropierea de șantier",
+    "Leistungsnote": "Nota de performanță",
+    "Stundensatz": "Tarif orar",
+    "Minuten im Monat": "Minute în lună",
+    "Abgelaufene Zertifikate": "Certificate expirate",
+    "Arbeitszeit-Hinweise": "Avertismente timp de lucru",
+    "Minuten in der Woche": "Minute în săptămână",
     "Aktualisiert beim Schließen": "Actualizat la închidere",
     "Meine Angaben": "Datele mele",
     "gültig bis": "valabil până la",

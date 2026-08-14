@@ -1151,3 +1151,113 @@ c'est un coût réel de rendu, et il grandira avec la taille des équipes.
 hâtive, exactement comme ma première correction (`useDeferredValue`) était
 trop optimiste par choix d'outil sur son nom. Les deux fois, l'erreur venait
 de ne pas relire le texte avant d'agir.
+
+---
+
+## E2 · U2.1 — le score rend ses contributions, pas seulement son total
+
+**Constat ① du concept, cité :** « L'assistant existe déjà, et il est bon.
+[…] un score pondéré nommé (`GEWICHT`) et — le plus rare — un rapport de
+transparence. Beaucoup de ce que demande le §2 est là ; **il est enfermé
+dans un scalaire**. »
+Et **D4-③** : « tout classement est explicable en faits. Une recommandation
+qu'on ne peut pas expliquer six mois plus tard est indéfendable devant
+n'importe qui — Betriebsrat, salarié, ou soi-même. »
+
+### Ce que l'unité fait, et surtout ce qu'elle NE fait PAS
+
+`scoreBeitraege()` ouvre la boîte : neuf contributions nommées, chacune avec
+sa valeur brute, son poids et son produit. **Aucun poids n'est modifié** —
+c'est U2.2 qui applique D1.
+
+Le banc **F4 fige les huit poids du 18.07** et les quatre poids de Schein.
+Si U2.2 les change, ce banc tombera, et c'est **voulu** : on saura que le
+classement a bougé pour une raison de FOND, pas de forme. Un refactoring qui
+déplace les chiffres en même temps que la structure ne se relit plus — six
+mois après, personne ne peut dire lequel des deux a fait basculer un
+candidat.
+
+**F1 est la preuve centrale** : la somme des contributions égale le scalaire
+au centième, pour les deux candidats testés. C'est la seule façon de montrer
+qu'on a ouvert la boîte sans rien y changer.
+
+### Deux détails qui n'en sont pas
+
+**Une contribution nulle reste PRÉSENTE et vaut 0.** Un terme qui disparaît
+quand il ne joue pas rend le total inexplicable : le lecteur ne sait plus
+s'il valait zéro ou s'il n'a pas été calculé. C'est la distinction que U0.3
+a posée pour les nombres, appliquée ici aux explications.
+
+**Le plafond de charge hebdomadaire est montré TEL QU'IL EST RETENU**
+(`Math.max(wochenLastMax, …)`), pas tel qu'il serait sans plafond. Sinon la
+somme ne retomberait pas sur le scalaire et F1 — la seule preuve qu'on n'a
+rien changé — deviendrait fausse.
+
+### Un cycle d'import, vérifié au lieu d'être supposé
+
+`logic.js` importe `GEWICHT` / `SCHEIN_GEWICHT` / `qualifikationFuer` de
+`planungsAssistent.js`, qui importe `darfEingeplantWerden` / `expiredCerts`
+de `logic.js`. **C'est un cycle**, et `GEWICHT` est une `const` : en cycle,
+elle peut se retrouver en zone morte temporelle selon l'ordre d'évaluation.
+
+Le banc passait — ce qui ne prouve rien, vitest et Rollup ne résolvent pas
+forcément dans le même ordre. J'ai donc lancé le build :
+`BUILD_EXIT=0`, **zéro avertissement circulaire**. Le cycle est réel mais
+résolu proprement, parce que les deux modules n'accèdent aux valeurs
+importées **qu'à l'appel**, jamais au chargement.
+
+### Porte (GATE)
+
+| | Mesure |
+|---|---|
+| g1 banc | `u2-1-beitraege.test.js`, 6 familles F1→F6 |
+| g2 eslint | `LINT_EXIT=0` |
+| g3 suite, tentative 1 | ROUGE — 5 échecs `i18n.logik` (9 libellés allemands neufs) |
+| g3 suite, tentative 2 | **6 517 tests · 0 échec** · `VITEST_EXIT=0` lu nu |
+| I6 | 9 libellés × 5 langues — **existence vérifiée AVANT insertion**, les 9 étaient libres, 0 doublon créé |
+
+La règle i18n inscrite dans la capsule au tick précédent a tenu à son premier
+usage : c'est exactement la faute (prépendre à l'aveugle) qui avait produit le
+doublon `unvollständig`.
+
+### g6 · g8 — build `CYdPAZTG`, et une réserve que je n'efface pas
+
+Chunk chargé vérifié : `index-CYdPAZTG.js`. **L'app démarre** — le cycle
+d'import tient au chargement réel, pas seulement au banc.
+
+**g8, non-régression sur le consommateur direct du score :**
+```
+Beste Vorschläge — Nähe · verfügbar · frisch · Note · günstig
+Teddy Noumsi  17,50 €/h · 40:30 h/W · 0:00 h/M · ★ 3.2 · KEIN FÜHRERSCHEIN
+🔒 Nicht verfügbar : Daniel Hebinger SCHON EINGEPLANT · Franck Nami SCHON…
+```
+L'assistant classe exactement comme avant, et le bandeau est présent. Ce que
+**F1** affirmait au banc (la somme des contributions égale le scalaire) se
+vérifie donc dans le comportement : **ouvrir la boîte n'a rien changé
+dedans**.
+
+**RÉSERVE — console non propre, et je ne la classe pas.**
+```
+Failed to load module script: … responded with a MIME type of "text/html"   (×4)
+Failed to load resource: net::ERR_CONNECTION_CLOSED                          (×2)
+```
+Ces erreurs signifient qu'une requête de chunk a reçu le HTML de repli — donc
+un 404 sur un `assets/*.js`. Or **toutes les requêtes réseau relevées à cet
+instant sont en 200**, et l'app rend correctement.
+
+Le journal console de l'onglet est cumulatif et je n'ai pas su dater ces
+entrées avec l'outil dont je dispose. L'hypothèse la plus probable est
+qu'elles datent de l'épisode du service worker plus tôt dans la session
+(`index-BA-oH3Te.js` servi alors que le déploiement était fait, chunks de
+l'ancien build supprimés côté serveur). **Mais je n'en ai pas la preuve, donc
+je n'écris pas « console propre ».**
+
+**DETTE à instruire :** ouvrir un onglet neuf sur la production et vérifier la
+console au premier chargement. Si les erreurs reviennent, c'est un vrai
+problème de déploiement — les anciens chunks disparaissent pendant qu'un
+client les référence encore, et un utilisateur en pleine saisie perd un
+écran.
+
+**Verdict U2.1 : PASS-MESURE** — unité de logique pure (les contributions
+seront lues par le tiroir en U2.3), non-régression vérifiée à l'écran,
+console **non concluante et signalée comme telle**.
