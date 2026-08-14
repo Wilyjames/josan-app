@@ -1766,3 +1766,52 @@ n'annonce pas « nur EINMAL » en dur mais lit la règle configurée.
 existante (Anfrage → Freigabe → Auszahlung → Beleg), soit une chaîne complète à
 monter. Je ne l'ai pas fait, donc ce test est **PASS-MESURE**, pas PASS-JOUÉ.
 La logique est mesurée et exhaustive ; le parcours écran reste à jouer.
+
+---
+
+## TEST 39 — Argent à rembourser · **PASS** · joué de bout en bout
+
+Cycle complet exécuté à l'écran en production, sur `T4-MA-STORNO`.
+
+| Étape | Écran | Mesure |
+|---|---|---|
+| avance versée | Kraftstoff · Anfragen · « ✓ Annehmen » | **6,98 €** libérés, note de traitement **obligatoire** |
+| Schicht non exécutée | Wochenplan KW 07/2027 · statut | `T12-A → **Storniert**`, motif au Verlauf |
+| **détection** | Kraftstoff · ↩ Rückzahlungen | `ERKANNTE FÄLLE — GELD MUSS ZURÜCK (1)` — **automatique**, personne ne l'a signalée |
+| remboursement demandé | « ↩ Rückzahlung anfordern » | passe en `OFFENE RÜCKZAHLUNGEN (1)` |
+| montant ouvert | — | **6,98 €** |
+| statut | — | `SCHICHT STORNIERT` · offen → erledigt |
+| **non remboursé → argent manquant** | « ✗ Nicht zurückgezahlt → fehlendes Geld » | `ERLEDIGTE (3) · T4-MA-STORNO · 6,98 € · **FEHLENDES GELD GEBUCHT**` |
+
+**Et la dette arrive bien chez le Mitarbeiter.** Vu depuis *sa* vue :
+
+    MEIN KRAFTSTOFF-KONTO   −6,98 €
+    Offene Differenz — wird mit der nächsten Freigabe verrechnet,
+    sobald freigeschaltet.
+
+Le compte est **le compte carburant**, pas le salaire : le code le dit
+(« la dette part au KONTO carburant du MA — canal des bewegungen, jamais
+mélangée au salaire »), et l'écran le confirme en annonçant la compensation sur
+la **prochaine Freigabe**.
+
+Trois issues sont offertes au Tank-Manager, jamais une seule :
+`✓ Zurückgezahlt` · `⚖ Mit Lohn aufgerechnet` · `✗ Nicht zurückgezahlt →
+fehlendes Geld`. Et la demande envoie au Mitarbeiter une notification de
+priorité **kritisch**.
+
+**Un Belegverlust ne suit pas cette logique** — établi au TEST 38 :
+`erzeugtSchuld: false` et `inErstattungStatistik: false` dans les cinq cas
+mesurés, refus compris.
+
+### Preuve incidente de la correction n°139
+
+Sur le même écran, les deux Anfragen en attente côte à côte :
+
+| Anfrage | documents | bouton « ✓ Annehmen » |
+|---|---|---|
+| T10-BAU-CONFIRM | 3 PDF, garde `(0/3)` | **désactivé** |
+| T12-A | aucun | actif |
+
+La garde « ouvrir avant de décider » **bloque réellement la décision** — elle
+n'est pas un simple avertissement. Avant le n°139 elle n'aurait surveillé que
+le premier des trois documents.
