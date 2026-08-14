@@ -1,6 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Aktualisiert beim Schließen": "Actualisé à la fermeture",
     "Meine Angaben": "Mes informations",
     "gültig bis": "valable jusqu'au",
     "Planungsqualität": "Qualité de planification",
@@ -4192,6 +4193,7 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Aktualisiert beim Schließen": "Updated on close",
     "Meine Angaben": "My details",
     "gültig bis": "valid until",
     "Planungsqualität": "Planning quality",
@@ -8383,6 +8385,7 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Aktualisiert beim Schließen": "Kapatınca güncellenir",
     "Meine Angaben": "Bilgilerim",
     "gültig bis": "geçerlilik tarihi",
     "Planungsqualität": "Planlama kalitesi",
@@ -12574,6 +12577,7 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Aktualisiert beim Schließen": "Aktualizowane po zamknięciu",
     "Meine Angaben": "Moje dane",
     "gültig bis": "ważne do",
     "Planungsqualität": "Jakość planowania",
@@ -16765,6 +16769,7 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Aktualisiert beim Schließen": "Actualizat la închidere",
     "Meine Angaben": "Datele mele",
     "gültig bis": "valabil până la",
     "Planungsqualität": "Calitatea planificării",

@@ -117,6 +117,23 @@ describe("U1.4 — le bandeau compte, il ne pourcente pas", () => {
     }
   });
 
+  // ---- revue d'etape E1 ----
+  it("F7 · deux certificats différents font DEUX lignes, pas une", () => {
+    // Tous les verrous documents partagent le code « dokument » mais portent
+    // chacun le NOM de leur titre. Grouper par code seul affichait
+    // « 3 × BÜP-Schein » pour des Schichten dont l'une manquait d'un ATWS —
+    // le bandeau disait de renouveler le mauvais titre, et son interet
+    // entier est de dire QUOI reparer.
+    const wb = { schichten: [
+      { bi: 0, tag: 0, baustelle: "A", a: [{ ebene: "verboten", code: "dokument", text: "BÜP-Schein", fix: "x" }], b: [], d: [] },
+      { bi: 0, tag: 1, baustelle: "B", a: [{ ebene: "verboten", code: "dokument", text: "ATWS-Schein", fix: "x" }], b: [], d: [] },
+    ] };
+    const z = qualitaetsZeilen(wb);
+    expect(z).toHaveLength(2);
+    expect(z.map((x) => x.text).sort()).toEqual(["ATWS-Schein", "BÜP-Schein"]);
+    for (const l of z) expect(l.anzahl).toBe(1);
+  });
+
   it("F6 · l'ordre suit la gravité : empêche, alerte, ignore", () => {
     const rang = { [EBENE.A]: 0, [EBENE.B]: 1, [EBENE.D]: 2 };
     const suite = zeilen.map((z) => rang[z.ebene]);

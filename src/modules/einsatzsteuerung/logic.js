@@ -591,12 +591,30 @@ export function befund(kontext, entwurf) {
     }
 
     // ---- B : les avertissements. Ils ne bloquent jamais. -------------
-    for (const w of ((k.arbzg || {})[`${wer}|${e.tag}`] || [])) {
-      const ruhe = String(w).toLowerCase().includes("ruhe");
-      b.push(item(EBENE.B, ruhe ? HINWEIS.RUHEZEIT : HINWEIS.ARBZG, wer, w));
-    }
-    for (const z of expiredCerts(k.qualis, wer, e.datum)) {
-      b.push(item(EBENE.B, HINWEIS.ZERTIFIKAT, wer, z));
+    //
+    // REVUE E1 : `arbzg` et `qualis` sont clees par NOM (arbzgMap construit
+    // depuis weekEinsaetze, expiredCerts par slug(nom)). Deux homonymes y
+    // partagent donc TOUT. La porte a ete corrigee en U0.2 ; ces deux
+    // magasins ne l'ont pas ete — les re-cler touche planungsAssistent,
+    // App.jsx et quatre bancs, c'est un chantier a part.
+    //
+    // En attendant, on ne PRETE a personne ce qu'on ne sait pas lui
+    // attribuer : quand le nom est porte par plusieurs personnes, ces deux
+    // avertissements sont tus et la Datenlage dit pourquoi. Afficher
+    // « Daniel Hebinger a depasse 10 h » a celui qui en a fait six est une
+    // affirmation fausse sur une personne nommee.
+    const namensDoppel = maSuchen(k.stammdaten, wer).length > 1;
+    if (namensDoppel) {
+      d.push(item(EBENE.D, HINWEIS.PERSON_UNKLAR, wer,
+        "Mehrere Mitarbeiter mit diesem Namen"));
+    } else {
+      for (const w of ((k.arbzg || {})[`${wer}|${e.tag}`] || [])) {
+        const ruhe = String(w).toLowerCase().includes("ruhe");
+        b.push(item(EBENE.B, ruhe ? HINWEIS.RUHEZEIT : HINWEIS.ARBZG, wer, w));
+      }
+      for (const z of expiredCerts(k.qualis, wer, e.datum)) {
+        b.push(item(EBENE.B, HINWEIS.ZERTIFIKAT, wer, z));
+      }
     }
     // Pas de lit : seulement quand la Baustelle en demande un. Signaler
     // « pas d'Unterkunft » sur un chantier de proximité serait du bruit,
@@ -770,10 +788,17 @@ export function qualitaetsZeilen(wb) {
   for (const s of schichten) {
     for (const [ebene, liste] of [[EBENE.A, s.a], [EBENE.B, s.b], [EBENE.D, s.d]]) {
       for (const it of (liste || [])) {
-        if (!proCode.has(it.code)) {
-          proCode.set(it.code, { ebene, code: it.code, text: it.text, fix: it.fix, schichten: [], __vu: new Set() });
+        // REVUE E1 : grouper par CODE SEUL fusionnait tous les verrous
+        // documents sous une seule etiquette. Ils partagent le code
+        // « dokument » mais portent chacun le NOM de leur certificat : deux
+        // Schichten bloquees par un BUEP et une par un ATWS s'affichaient
+        // « 3 × BÜP-Schein », et le bandeau disait de renouveler le mauvais
+        // titre. Son interet entier est de dire QUOI reparer.
+        const schluesselCode = `${it.code}|${it.text}`;
+        if (!proCode.has(schluesselCode)) {
+          proCode.set(schluesselCode, { ebene, code: it.code, text: it.text, fix: it.fix, schichten: [], __vu: new Set() });
         }
-        const z = proCode.get(it.code);
+        const z = proCode.get(schluesselCode);
         // dédoublonnage par Schicht : c'est l'unité de réparation
         const schluessel = `${s.bi}:${s.tag}`;
         if (z.__vu.has(schluessel)) continue;
@@ -819,8 +844,17 @@ export function meineAngaben(kontext, ma, { heute = new Date() } = {}) {
   const iso = isoVon(heute);
   const id = slug(ma.name);
 
+  // REVUE E1 : `qualis` est clee par `slug(nom)`. Deux homonymes ont le
+  // MEME slug — chacun recevait donc l'union des deux dossiers : l'un se
+  // voyait reprocher un titre perime qu'il n'a jamais eu, l'autre voyait le
+  // sien attribue a un collegue. C'est la famille du n152, et cela casse la
+  // promesse D3 « rien de comparatif » : un homme voyait les donnees d'un
+  // autre. Tant que les qualis ne portent pas d'identifiant, on n'attribue
+  // RIEN quand le nom est partage — et on le dit.
+  const nameGeteilt = maSuchen(k.stammdaten, ma.name).length > 1;
+
   // Ses titres, avec LEUR DATE — c'est elle qui fait agir, pas l'alerte seule.
-  const scheine = (k.qualis || [])
+  const scheine = nameGeteilt ? [] : (k.qualis || [])
     .filter((q) => q && q.maId === id)
     .map((q) => ({
       name: q.name || "Zertifikat",
@@ -838,6 +872,10 @@ export function meineAngaben(kontext, ma, { heute = new Date() } = {}) {
 
   // Ses trous, nommés, avec leur réparation. Rien d'autre.
   const luecken = [];
+  if (nameGeteilt) {
+    luecken.push({ code: HINWEIS.PERSON_UNKLAR, text: "Mehrere Mitarbeiter mit diesem Namen",
+      fix: REPARATUR[HINWEIS.PERSON_UNKLAR] });
+  }
   if (!adresse) {
     luecken.push({ code: HINWEIS.KEINE_ADRESSE, text: "Keine Startadresse hinterlegt",
       fix: REPARATUR[HINWEIS.KEINE_ADRESSE] });

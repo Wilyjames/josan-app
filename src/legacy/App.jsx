@@ -2094,6 +2094,20 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // storage.js existe parce que des relectures effacaient les caracteres que
   // les gens tapaient : un cockpit qui recalcule en permanence est une
   // machine a relire. Le contexte est gele et porte ses index (G11).
+  // GARDE G11 — DEUXIEME TENTATIVE, apres une premiere qui a echoue.
+  //
+  // `useDeferredValue` n'a rien donne (mediane 36 -> 43,6 ms) : il planifie
+  // un SECOND rendu, et dans un evenement discret les deux passes tombent
+  // dans la meme frappe. Le travail total ne baisse pas.
+  //
+  // Le concept disait la vraie reponse et je l'avais mal lue : « on ne
+  // recalcule que la Schicht ouverte — ET ON LE DIT ». Ce n'est pas
+  // « plus tard », c'est PAS DU TOUT pendant le geste. Le bandeau est un
+  // resume de SEMAINE : tant qu'un Kasten est ouvert, il garde sa derniere
+  // valeur et l'annonce ; il se refait a la fermeture. Le tiroir, lui,
+  // reste exact au caractere pres — c'est la ligne qu'on corrige.
+  const[bannerZeilen,setBannerZeilen]=useState([]);
+  const[bannerVeraltet,setBannerVeraltet]=useState(false);
   const planKontext=useMemo(()=>planungsKontext({
     stammdaten:data.stammdaten,
     maDokumente:vw.maDokumente,dokumentTypen:vw.dokumentTypen,maFunktionen:vw.maFunktionen,
@@ -2101,6 +2115,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     qualis,arbzg,unterkuenfte,
   }),[data.stammdaten,vw.maDokumente,vw.dokumentTypen,vw.maFunktionen,
     antraege,vw.schulungen,verf,qualis,arbzg,unterkuenfte]);
+  useEffect(()=>{
+    if(openBi!=null){setBannerVeraltet(true);return;}   // un Kasten est ouvert : on ne touche a rien
+    setBannerZeilen(week?qualitaetsZeilen(wochenBefund(planKontext,week)):[]);
+    setBannerVeraltet(false);
+  },[openBi,week,planKontext]);
   if(!week)return nurLesen?<Empty>{tt("Noch keine Woche vorhanden.")}</Empty>:(<Empty>
     <p style={{marginTop:0,fontWeight:700}}>{tt("Noch keine Woche vorhanden.")}</p>
     <div className="row2" style={{maxWidth:380,margin:"0 auto"}}>
@@ -3168,14 +3187,35 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         reparer, et 92 % sur huit Schichten n est pas le meme apres-midi que
         92 % sur deux cents. Appel + rendu : `qualitaetsZeilen` decide. */}
     {(()=>{
-      const zeilen=qualitaetsZeilen(wochenBefund(planKontext,week));
+      // GARDE G11 ROUGE, rejeu de cloture E1 : mediane 36 ms, max 50,3 ms —
+      // contre 10,7 ms mesures a U1.2. La cause etait ce bandeau : il
+      // recalculait TOUTE la semaine a chaque rendu, donc a chaque frappe.
+      // C'est le risque n11 mot pour mot — le cockpit qui devient une
+      // machine a relire.
+      //
+      // Le concept prevoit la reponse : « au-dessus du budget, on ne
+      // recalcule que la Schicht ouverte ». Le tiroir (une Schicht) reste
+      // donc live et exact pendant la frappe ; le bandeau, qui est un
+      // resume de SEMAINE, suit avec un rendu de retard. Un compte de
+      // semaine n'a pas a etre juste au caractere pres — la ligne qu'on
+      // corrige, si.
+      const zeilen=bannerZeilen;
       if(!zeilen.length)return null;
       const farbe={verboten:C.red,warnung:C.amber,datenlage:C.slate};
       return(<div className="geld-banner no-print" style={{display:"flex",flexWrap:"wrap",gap:8,alignItems:"center"}}>
         <b>{tt("Planungsqualität")}</b>
+        {bannerVeraltet&&<em className="fns" style={{fontStyle:"normal",color:C.slate}}>{tt("Aktualisiert beim Schließen")}</em>}
         {zeilen.map(z=>(
           <button key={z.code} className="linkbtn" title={`${tt(z.fix)} — ${z.schichten.map(x=>`${x.baustelle} ${tt(DAYS[x.tag])}`).join(", ")}`}
-            onClick={()=>{const s=z.schichten[0];if(s)openKasten(s.bi);}}
+            onClick={()=>{const s=z.schichten[0];if(!s)return;openKasten(s.bi);
+              // REVUE E1 : ouvrir le bloc sans le JOUR faisait atterrir le
+              // planificateur sur le lundi quand le probleme etait mercredi,
+              // dans un panneau a jours empiles. La ligne menait au bon
+              // batiment, pas a la bonne porte. On amene la vue au jour.
+              setTimeout(()=>{try{const cible=[...document.querySelectorAll("*")]
+                .filter(e=>e.children.length===0&&e.textContent.trim()===tt(DAYS[s.tag]));
+                if(cible.length)cible[cible.length-1].scrollIntoView({block:"center",behavior:"smooth"});
+              }catch{/* le scroll est un confort, jamais une condition */}},350);}}
             style={{color:farbe[z.ebene],border:`1px solid ${farbe[z.ebene]}`,borderRadius:6,padding:"1px 7px"}}>
             {z.anzahl} {tt("×")} {tt(z.text)}
           </button>))}

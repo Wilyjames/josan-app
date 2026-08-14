@@ -131,6 +131,22 @@ describe("U1.1 — le Befund à trois couches", () => {
     expect(ok.d.map((x) => x.code)).not.toContain(HINWEIS.KEINE_ADRESSE);
   });
 
+  // ---- revue d'etape E1 ----
+  it("F8 · on ne prête à personne un avertissement clé par NOM", () => {
+    // `arbzg` est clee par nom : deux homonymes y partagent tout. Afficher
+    // « il a depasse 10 h » a celui qui en a fait six est une affirmation
+    // FAUSSE sur une personne nommee. Tant que le magasin n'est pas re-cle,
+    // on se tait — et la Datenlage dit pourquoi.
+    const T1 = { id: "t1", name: "Tom Fischer", start: "Weg 1, Kassel" };
+    const T2 = { id: "t2", name: "Tom Fischer", start: "Weg 2, Hamburg" };
+    const k = ktx({ stammdaten: { mitarbeiter: [T1, T2] },
+      arbzg: { "Tom Fischer|2": [">10h"] } });
+    const r = befund(k, entwurf([T1]));
+    expect(r.b, "aucun avertissement prete").toEqual([]);
+    expect(r.d.map((x) => x.code)).toContain(HINWEIS.PERSON_UNKLAR);
+    expect(r.erlaubt, "et ca ne bloque toujours pas").toBe(true);
+  });
+
   it("F6 · un brouillon vide rend trois couches vides, pas une exception", () => {
     for (const e of [undefined, null, entwurf([]), { datum: DATUM }]) {
       const r = befund(ktx(), e);

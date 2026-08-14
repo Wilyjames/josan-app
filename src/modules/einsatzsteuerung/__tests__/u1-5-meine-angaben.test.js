@@ -107,6 +107,28 @@ describe("U1.5 — Meine Angaben : ses faits, jamais son rang", () => {
     expect(bernd.luecken.map((l) => l.code)).toContain(HINWEIS.ZERTIFIKAT);
   });
 
+  // ---- revue d'etape E1 ----
+  it("F7 · un homonyme ne voit AUCUN Schein — on n'attribue pas ce qu'on ignore", () => {
+    // `qualis` est clee par slug(nom) : deux homonymes ont le MEME slug.
+    // Chacun recevait donc l'union des deux dossiers — l'un se voyait
+    // reprocher un titre perime qu'il n'a jamais eu. C'est la famille du
+    // n152, et cela casse « rien de comparatif » : un homme voyait les
+    // donnees d'un autre.
+    const A = { id: "t1", name: "Tom Fischer", start: "Weg 1, Kassel" };
+    const B = { id: "t2", name: "Tom Fischer", start: "Weg 2, Hamburg" };
+    const k = planungsKontext({
+      stammdaten: { mitarbeiter: [A, B] },
+      qualis: [{ maId: "tom-fischer", name: "ATWS-Schein", ablauf: "2020-01-01" }],
+    });
+    for (const ma of [A, B]) {
+      const r = meineAngaben(k, ma, { heute: HEUTE });
+      expect(r.scheine, "rien ne s'attribue quand le nom est partage").toEqual([]);
+      // et il SAIT pourquoi : un silence sans motif serait pire
+      expect(r.luecken.map((l) => l.code)).toContain(HINWEIS.PERSON_UNKLAR);
+      expect(r.luecken.find((l) => l.code === HINWEIS.PERSON_UNKLAR).fix).toBeTruthy();
+    }
+  });
+
   it("F6 · un dossier complet ne produit aucun trou", () => {
     const propre = meineAngaben(planungsKontext({ stammdaten: SD }), ANNA, { heute: HEUTE });
     expect(propre.luecken).toEqual([]);

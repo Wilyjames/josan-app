@@ -997,3 +997,124 @@ d'abord.
 
 E1 porte déjà trois `PASS-JOUE` (U1.2, U1.3, U1.4) : l'exigence de l'étape
 est tenue sans que celle-ci ait à être maquillée.
+
+---
+
+## CLÔTURE E1 — revue de code, revue de sécurité, rejeu des gardes
+
+### Revue de code — QUATRE trouvailles, deux graves
+
+Toutes sur du code déjà déployé. Corrigées **et benchées** — une correction
+sans banc revient.
+
+**① `qualitaetsZeilen` fusionnait tous les verrous documents.** (grave)
+Le groupement se faisait par `code` seul, or tous les documents partagent le
+code `dokument` en portant chacun le NOM de leur certificat. Deux Schichten
+bloquées par un BÜP et une par un ATWS s'affichaient `3 × BÜP-Schein`.
+
+**Conséquence à assumer publiquement :** le `3 × BÜP-Schein` que j'ai relevé
+à l'écran en fermant U1.4, et présenté comme une révélation, **n'était pas
+fiable**. Le bandeau pouvait dire de renouveler le mauvais titre — et dire
+QUOI réparer est sa seule raison d'être. Groupement désormais sur
+`code + texte`. Banc **U1.4/F7**.
+
+**② « Meine Angaben » montrait à un homme les certificats d'un autre.** (grave)
+`qualis` est clée par `slug(nom)` : deux homonymes ont le même slug, donc
+chacun recevait l'union des deux dossiers. L'un se voyait reprocher un titre
+périmé qu'il n'a jamais eu ; l'autre voyait le sien attribué à un collègue.
+Famille du n°152, et rupture de la promesse D3 « rien de comparatif » au seul
+endroit de la campagne qui s'adresse à un employé.
+Tant que les qualifications ne portent pas d'identifiant, **on n'attribue
+plus rien quand le nom est partagé — et on dit pourquoi**, parce qu'un
+silence sans motif serait pire. Banc **U1.5/F7**.
+
+**③ Les avertissements ArbZG étaient prêtés par le nom.** (moyen)
+Même cause : `arbzgMap` est clée par nom. Écrire « il a dépassé 10 h » à
+celui qui en a fait six est une affirmation FAUSSE sur une personne nommée.
+La couche B se tait quand le nom est partagé, la Datenlage explique.
+Banc **U1.1/F8**.
+
+**④ Le clic du bandeau ouvrait le bloc, pas le jour.** (moyen)
+Le planificateur atterrissait sur le lundi quand le problème était mercredi,
+dans un panneau à jours empilés. La ligne menait au bon bâtiment, pas à la
+bonne porte. La vue est maintenant amenée au jour.
+
+**Chantier identifié, PAS fait ici :** re-cléer `qualis` et `arbzg` par
+identifiant. Cela touche `planungsAssistent.js`, `App.jsx` et quatre bancs —
+c'est une unité à part entière, pas une correction de fin d'étape. En
+attendant, la règle est : ne rien prêter à personne.
+
+### Revue de sécurité — rien de HIGH ni de MEDIUM
+
+Vérification **structurelle**, pas déclarative :
+· aucun `eval`, `innerHTML`, `dangerouslySetInnerHTML` introduit (compte = 0)
+· aucun appel réseau nouveau, aucun secret, aucun jeton
+· `src/modules/notation/` et `src/modules/verwaltung/` : **0 ligne modifiée**
+· le module n'importe **jamais** `notation` (compte = 0)
+· `noteSichtbar()` : **0 modification**
+
+La seule question de confidentialité réelle de l'étape était la fuite entre
+homonymes dans « Meine Angaben » — trouvée à la revue de code, corrigée
+avant cette section.
+
+Suite après corrections : **378 fichiers · 6 511 tests · 0 échec** ·
+`VITEST_EXIT=0` lu nu.
+
+### Rejeu des gardes — G11 était ROUGE, et c'est moi qui l'avais cassée
+
+**G8 · homonyme** — liste `["Daniel Hebinger","Teddy Noumsi","Franck Nami",
+"Mesut Akbas","Bertan Bogazkaya"]`, cinq noms nus. VERTE.
+
+**Tiroir U1.3** — `Hinweise (2)` visible sans ouvrir l'Assistent. VERTE.
+
+**Bandeau U1.4, remesuré** — `3 × BÜP-Schein · 8 × >10h · 5 × <11h Ruhe`,
+identique. Donc sur CETTE semaine, les trois Schichten manquaient bien
+toutes d'un BÜP : **ma lecture d'origine était accidentellement juste alors
+que le code était faux**. Le défaut était réel, il ne se manifestait pas sur
+ce jeu de données. C'est le banc F7 qui le prouve, pas l'écran.
+
+**G11 · le geste — ROUGE au rejeu.**
+
+```
+mesure U1.2 (build Df2tJExu) : médiane 10,7 ms · max 14,4 ms
+rejeu   E1  (build BtNqkZz0) : médiane 36,0 ms · max 50,3 ms   ← ROUGE
+```
+
+Cause : le bandeau de U1.4 recalculait **toute la semaine à chaque rendu**,
+donc à chaque caractère. Le risque n°11 mot pour mot, introduit par moi deux
+unités plus loin. Sans ce rejeu, j'aurais fermé E1 en déclarant G11 armée.
+
+**Première correction — ÉCHOUÉE, et je l'écris.** `useDeferredValue` :
+médiane 36 → **43,6 ms**, donc pire. Il planifie un SECOND rendu, et dans un
+événement discret les deux passes tombent dans la même frappe : le travail
+total ne baisse pas. J'avais choisi l'outil sur son nom plutôt que sur son
+effet.
+
+**Deuxième correction — la réponse était dans le concept, mal lue.**
+« On ne recalcule que la Schicht ouverte — **ET ON LE DIT** ». Ce n'est pas
+« plus tard », c'est **pas du tout pendant le geste**. Tant qu'un Kasten est
+ouvert, le bandeau garde sa dernière valeur et affiche
+« Aktualisiert beim Schließen » ; il se refait à la fermeture. Le tiroir
+reste exact au caractère près — c'est la ligne qu'on corrige.
+La clause « et on le dit » n'est pas une politesse : un bandeau figé sans
+mention est un chiffre faux ; un bandeau figé qui l'annonce est un chiffre
+daté.
+
+**Mesure finale (build `DCJXfPjd`, chunk vérifié) :**
+```
+par frappe : 19,4 · 21,1 · 23,7 · 26,5 · 37,2 · 38,5 · 51,1 · 24,4 · 25,4 · 22,0 · 20,5
+médiane 24,4 ms · réseau delta 0 · « Aktualisiert beim Schließen » affiché
+```
+
+**Verdict G11 : AMÉLIORÉE, PAS CLINIQUEMENT VERTE.** Médiane 24,4 ms contre
+36 au rejeu, et zéro E/S — mais **un échantillon sur onze atteint 51,1 ms**,
+au-dessus du budget. Pic transitoire au milieu du mot, pas au démarrage.
+Je ne l'écris pas « verte » : le coût restant est le recalcul du tiroir pour
+la Schicht ouverte à chaque frappe, qui est voulu par le concept mais
+n'avait jamais été chiffré. **Dette : profiler ce pic avant E2/U2.1.**
+
+*Note g6 :* le premier rechargement a servi l'ANCIEN chunk
+(`index-BA-oH3Te.js`) alors que le déploiement était fait — exactement le
+piège que g6 décrit (« sw.js annonce le nouveau build pendant que la page
+tourne encore sur l'ancien JS »). Il a fallu une navigation neuve avec un
+paramètre différent pour obtenir `index-DCJXfPjd.js`.
