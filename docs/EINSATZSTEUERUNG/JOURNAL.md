@@ -1908,3 +1908,78 @@ C'est l'inverse d'un grep.
 existence vérifiée avant insertion, couverture 8/8 sans doublon.
 
 **PASS-MESURE** — logique pure. Rien n'appelle encore `faelleAbgleichen`.
+
+## U3.3 — l'échéance vient de la Schicht, l'escalade vient de la mémoire
+
+### DÉFAUT n°154 — l'échéance qui poursuit l'observateur
+
+`todo/logic.js:autoTodos` calcule ses **sept** échéances depuis `now` :
+`deadline: isoInTagen(2, now)`. Sonde exécutée **avant** d'écrire une ligne,
+sur une Schicht du 19.08 :
+
+| le radar tourne le | échéance produite | `überfällig` |
+|---|---|---|
+| 14.08 | 15.08 | `false` |
+| 20.08 — *la Schicht est passée* | **21.08** | `false` |
+| 30.09 — *six semaines après* | **01.10** | `false` |
+
+L'échéance **poursuit la date d'observation**. Et comme une proposition non
+reprise n'est persistée nulle part — `vorschlagKey` n'est stocké qu'une fois
+*reprise* (`koordination/repository.js:85`) — elle est re-dérivée à chaque
+rendu avec une échéance neuve.
+
+> **`istUeberfaellig` ne peut donc JAMAIS être vrai pour une proposition non
+> reprise. Jamais en retard, donc jamais d'escalade.**
+
+Ce n'est pas un oubli, c'est pire : **le mécanisme a l'air de marcher**.
+L'échéance s'affiche, `istUeberfaellig` existe et est câblée — elle ne peut
+simplement pas se déclencher. Un cadran resté au vert parce qu'il n'est
+branché à rien. Et six semaines après, l'app dit encore calmement « à
+confirmer pour le 01.10 » d'une Schicht passée depuis longtemps.
+
+C'est la **troisième famille** (« le déclencheur manquant ») sous sa forme la
+plus trompeuse : la règle est juste, elle est câblée, et sa condition ne peut
+pas devenir vraie.
+
+**Famille (I8) : sept occurrences, toutes dans `autoTodos`** — `auto:ln`,
+`auto:beleg`, `auto:dok`, `auto:re`, `auto:anfrage`, `auto:kosten`,
+`auto:unbest`.
+
+### Ce que je corrige, et ce que je n'élargis PAS
+
+Les anomalies de `autoTodos` **ne portent pas de date d'événement**
+(`schichtUnbestaetigt: [{key, baustelle, anzahl}]`). Les corriger exige de
+changer leurs **producteurs** — dans `App.jsx` et ailleurs. C'est un chantier
+réel, pas un ajout discret sous couvert de cette unité (I1/I2).
+
+→ **Chantier nommé : rendre les sept anomalies porteuses de leur date
+d'événement, puis brancher `fristAusSchicht`.** Tant que ce n'est pas fait,
+les sept propositions de `autoTodos` restent inescaladables. Écrit ici pour
+que personne ne croie n°154 refermé partout.
+
+### Les deux mémoires qui rendent l'escalade possible
+
+1. **L'échéance vient de la Schicht** — un point fixe dans le *monde*, pas
+   dans l'observateur. Regarder plus tard ne la déplace pas ; une proposition
+   en retard le **reste**.
+2. **La proposition se souvient de sa première apparition** (`seitTag`).
+   Sans ça, « escalade après N jours » n'a rien à compter. La fonction *rend*
+   l'estampille ; c'est l'appelant qui la persiste.
+
+Et un cas revenu **repart à zéro** : prétendre « en attente depuis 40 jours »
+alors que le problème était réglé pendant 39 d'entre eux serait un chiffre
+faux — et ce chiffre servirait à juger un service.
+
+### Un homonyme que je venais de créer, et que j'ai retiré
+
+J'avais exporté `istUeberfaellig`. Or `koordination/logic.js` exporte déjà ce
+nom, **avec une autre signature** : la sienne prend un *todo*, la mienne une
+*date*. Appeler la mauvaise rendrait `false` en silence — soit exactement la
+forme de n°154 que cette unité ferme.
+
+C'est le défaut n°152 transposé au code : deux choses différentes sous un
+même nom. Renommée **`fristUeberschritten`**, et F11 le fige.
+
+**Banc `u3-3` : 11 cas (F1–F11), verts.** Module : 123 cas.
+
+**PASS-MESURE** — logique pure. La sonde de n°154, elle, a bien été exécutée.

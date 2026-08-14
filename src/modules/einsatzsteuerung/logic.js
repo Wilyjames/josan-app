@@ -1455,3 +1455,159 @@ export function faelleAbgleichen(faelle = [], kontext = {}) {
  *  plutôt qu'à le laisser deviner : un cas d'une autre famille ne se
  *  fermera pas tout seul, et c'est voulu. */
 export const jugeableArten = () => Object.keys(FALL_FAKT_PRUEFER);
+
+// ============================================================
+//  E3 · U3.3 — LA TÂCHE EST PROPOSÉE, DATÉE SUR LA SCHICHT, ET NE MEURT
+//              JAMAIS EN SILENCE.
+//
+//  Contrat : « Aufgaben are PROPOSED (autoTodos pattern), taken over by a
+//  named owner. deadline computed from the SCHICHT date, never from today.
+//  the proposal dies when its cause dies. an untaken proposal escalates
+//  after N days — it never dies in silence. »
+//
+//  DÉFAUT n°154 — MESURÉ, pas supposé.
+//  `todo/logic.js:autoTodos` calcule ses SEPT échéances depuis `now` :
+//  `deadline: isoInTagen(2, now)`. Sonde exécutée, sur une Schicht du 19.08 :
+//
+//      radar le 14.08 -> échéance 15.08 · überfällig: false
+//      radar le 20.08 -> échéance 21.08 · überfällig: false   (Schicht passée)
+//      radar le 30.09 -> échéance 01.10 · überfällig: false   (six semaines après)
+//
+//  L'échéance POURSUIT la date d'observation. Et comme une proposition non
+//  reprise n'est persistée nulle part — `vorschlagKey` n'est stocké qu'une
+//  fois REPRISE (`koordination/repository.js:85`) — elle est re-dérivée à
+//  chaque rendu avec une échéance neuve. Donc :
+//
+//      `istUeberfaellig` ne peut JAMAIS être vrai pour une proposition non
+//      reprise. Elle ne peut jamais être en retard, donc jamais escalader.
+//
+//  Ce n'est pas un oubli, c'est pire : le mécanisme a l'air de marcher.
+//  L'échéance s'affiche, `istUeberfaellig` existe et est câblée — elle ne
+//  peut simplement pas se déclencher. Un cadran qui reste au vert parce
+//  qu'il n'est branché à rien. Et six semaines plus tard l'app dit encore
+//  « à confirmer pour le 01.10 » d'une Schicht passée depuis longtemps.
+//
+//  CE QUE JE CORRIGE ICI, ET CE QUE JE N'ÉLARGIS PAS.
+//  Les anomalies de `autoTodos` NE PORTENT PAS de date d'événement — les
+//  corriger exige de changer leurs producteurs (App.jsx et ailleurs). C'est
+//  un chantier réel, nommé au journal, pas un ajout discret sous couvert de
+//  cette unité (I1/I2). U3.3 pose le mécanisme juste pour les Aufgaben
+//  issues d'un Fall ; le raccordement des sept autres est décidé à part.
+//
+//  LES DEUX MÉMOIRES QUI RENDENT L'ESCALADE POSSIBLE.
+//   ① l'échéance vient de la SCHICHT — un point fixe dans le monde, pas
+//      dans l'observateur. Elle ne bouge pas quand on regarde plus tard ;
+//      une proposition en retard le RESTE.
+//   ② la proposition se souvient de sa PREMIÈRE apparition (`seitTag`).
+//      Sans ça, « escalade après N jours » n'a rien à compter. C'est
+//      l'appelant qui persiste l'estampille — la fonction la rend.
+// ------------------------------------------------------------
+
+export const ESKALATION = {
+  RUHIG: "ruhig", ERINNERUNG: "erinnerung", DRINGEND: "dringend", ALARM: "alarm",
+};
+
+/** Les paliers, en JOURS depuis la première apparition. Réglables, mais
+ *  posés ici pour être relus à un seul endroit. */
+export const ESKALATION_TAGE = { erinnerung: 2, dringend: 5, alarm: 10 };
+
+const TAG_MS = 86400000;
+const tageZwischen = (vonIso, bisIso) => {
+  if (!vonIso || !bisIso) return null;
+  const a = Date.parse(`${vonIso}T00:00:00Z`), b = Date.parse(`${bisIso}T00:00:00Z`);
+  if (Number.isNaN(a) || Number.isNaN(b)) return null;
+  return Math.round((b - a) / TAG_MS);
+};
+
+/** L'échéance vient de la SCHICHT, jamais d'aujourd'hui. `tageVorher` jours
+ *  AVANT elle : on répare avant, pas après.
+ *
+ *  Conséquence voulue : si la Schicht est passée, l'échéance est passée —
+ *  et elle le reste, quelle que soit la date à laquelle on regarde. C'est
+ *  exactement ce que n°154 rendait impossible. */
+export function fristAusSchicht(schichtDatum, tageVorher = 1) {
+  const iso = isoVon(schichtDatum);
+  if (!iso) return "";
+  const t = Date.parse(`${iso}T00:00:00Z`);
+  if (Number.isNaN(t)) return "";
+  return new Date(t - Math.max(0, tageVorher) * TAG_MS).toISOString().slice(0, 10);
+}
+
+/** En retard ? Comparé à la date du jour, pas à un `now` glissant.
+ *
+ *  NOM DELIBERE. `koordination/logic.js` exporte deja `istUeberfaellig`,
+ *  mais elle prend un TODO (`istUeberfaellig(t, now)`) la ou celle-ci prend
+ *  une DATE. Deux fonctions homonymes aux contrats differents, c'est le
+ *  defaut n152 transpose au code : appeler la mauvaise rendrait `false` en
+ *  silence — soit exactement la forme de n154. Elle s'appelle donc
+ *  `fristUeberschritten`, et on ne peut plus se tromper.  */
+export function fristUeberschritten(frist, heuteIso) {
+  const f = isoVon(frist), h = isoVon(heuteIso);
+  if (!f || !h) return false;      // sans date, on ne juge pas
+  return f < h;
+}
+
+/** L'escalade se compte depuis la PREMIÈRE apparition. Sans estampille, on
+ *  ne sait pas depuis quand : la réponse est `RUHIG` — jamais un palier
+ *  inventé. Mais l'appelant reçoit l'estampille à persister, pour que la
+ *  fois d'après on sache. */
+export function eskalation(seitTag, heuteIso) {
+  const tage = tageZwischen(isoVon(seitTag), isoVon(heuteIso));
+  if (tage == null || tage < 0) return { stufe: ESKALATION.RUHIG, tage: null };
+  if (tage >= ESKALATION_TAGE.alarm) return { stufe: ESKALATION.ALARM, tage };
+  if (tage >= ESKALATION_TAGE.dringend) return { stufe: ESKALATION.DRINGEND, tage };
+  if (tage >= ESKALATION_TAGE.erinnerung) return { stufe: ESKALATION.ERINNERUNG, tage };
+  return { stufe: ESKALATION.RUHIG, tage };
+}
+
+/** Un cas VIVANT porte une proposition ; un cas mort n'en porte plus.
+ *  « the proposal dies when its cause dies ». */
+const fallLebt = (f) => f && (f.status === FALL_STATUS.OFFEN
+  || f.status === FALL_STATUS.UEBERNOMMEN);
+
+export const vorschlagKeyVon = (fall) => (fall && fall.schluessel
+  ? `aufgabe:${fall.schluessel}` : "");
+
+/** Les propositions issues des cas — PROPOSÉES, jamais créées d'autorité :
+ *  aucune ne porte de propriétaire tant qu'un humain nommé ne l'a pas reprise.
+ *
+ *  Rend `{ vorschlaege, seit }`. `seit` est la mémoire à REPERSISTER par
+ *  l'appelant : les estampilles des cas encore vivants, et RIEN d'autre.
+ *  Un cas mort perd la sienne — s'il revient, l'horloge repart à zéro, ce
+ *  qui est honnête : prétendre « en attente depuis 40 jours » alors que le
+ *  problème était réglé pendant 39 d'entre eux serait un chiffre faux. */
+export function aufgabenVorschlaege(faelle = [], { heute, seit = {}, tageVorher = 1 } = {}) {
+  const h = isoVon(heute);
+  const vorschlaege = [], seitNeu = {};
+  for (const f of faelle || []) {
+    if (!fallLebt(f) || !f.schluessel) continue;
+    const key = vorschlagKeyVon(f);
+    const seitTag = isoVon(seit[key]) || h;     // premiere vue = aujourd'hui
+    if (seitTag) seitNeu[key] = seitTag;
+    const frist = fristAusSchicht(f.datum, tageVorher);
+    const esk = eskalation(seitTag, h);
+    vorschlaege.push({
+      vorschlagKey: key,
+      fallSchluessel: f.schluessel,
+      art: f.art,
+      zielBereich: f.zielBereich || "",
+      betroffene: [...(f.betroffene || [])],
+      besitzer: "",                    // PROPOSEE : personne ne l'a reprise
+      frist,
+      ueberfaellig: fristUeberschritten(frist, h),
+      seitTag,
+      eskalation: esk.stufe,
+      eskalationTage: esk.tage,
+    });
+  }
+  return { vorschlaege, seit: seitNeu };
+}
+
+/** Reprise par un propriétaire NOMMÉ. Un nom vide n'est pas une reprise :
+ *  « übernommen von (leer) » est exactement la trace qu'on ne peut pas
+ *  relire six mois plus tard. */
+export function vorschlagUebernehmen(vorschlag, besitzer) {
+  const wer = String(besitzer == null ? "" : besitzer).trim();
+  if (!wer) return { ok: false, grund: "kein_besitzer", vorschlag };
+  return { ok: true, grund: "", vorschlag: { ...vorschlag, besitzer: wer } };
+}

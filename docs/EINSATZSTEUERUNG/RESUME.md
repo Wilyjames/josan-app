@@ -8,12 +8,23 @@
 
 **E0 ✅ · E1 ✅ · E2 ✅ (close, `83e6bbb`) · E3 EN COURS.**
 
-**U3.1 ✅** (`e6a46d9`) · **U3.2 ✅** → **U3.3 est la prochaine** :
-les Aufgaben sont *proposées* (motif `autoTodos`), reprises par un
-propriétaire nommé, échéance calculée depuis la **date de la Schicht** et
-jamais depuis aujourd'hui ; la proposition meurt quand sa cause meurt, et
-une proposition non reprise **escalade** après N jours — elle ne meurt
-jamais en silence.
+**U3.1 ✅** (`e6a46d9`) · **U3.2 ✅** (`e50c712`) · **U3.3 ✅**
+→ **U3.4 est la prochaine** : l'Abteilung répond **dans** le cas ;
+la réponse ne le ferme pas (c'est U3.2 qui ferme).
+
+⚠️ **DÉFAUT n°154 — ouvert, partiellement traité.** `todo/logic.js:autoTodos`
+calcule ses **sept** échéances depuis `now`. Sonde exécutée, Schicht du 19.08 :
+radar le 30.09 → échéance 01.10, `überfällig: false`. L'échéance poursuit
+l'observateur ; et comme une proposition non reprise n'est persistée nulle
+part, elle est re-dérivée avec une échéance neuve à chaque rendu. **Elle ne
+peut jamais être en retard, donc jamais escalader.** Le mécanisme a l'air de
+marcher — c'est ça le piège.
+→ **Chantier nommé** : faire porter à chacune des sept anomalies sa date
+d'événement (les producteurs sont dans `App.jsx` et ailleurs), puis brancher
+`fristAusSchicht`. **Tant que ce n'est pas fait, les sept propositions de
+`autoTodos` restent inescaladables.** U3.3 n'a corrigé que le chemin des
+Aufgaben issues d'un Fall.
+**Prochain défaut libre : n155.**
 
 ⚠️ Leçon de U3.2 à ne pas réapprendre : **ne jamais garder une règle par un
 `grep` sur le code source.** Le mien est tombé sur ma propre chaîne « nicht
