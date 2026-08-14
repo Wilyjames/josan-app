@@ -13,13 +13,14 @@
 //  notes, charge, disponibilités) sont passées en argument au lieu d'être
 //  capturées par la fermeture du composant.
 // ============================================================
-import { slug } from "./format.js";
+import { slug, clean } from "./format.js";
 import { isoDay, dayDate } from "./dates.js";
 import { maByName, rateFor } from "./lohn.js";
-import { weekEinsaetze, isAbsent } from "./woche.js";
+import { weekEinsaetze } from "./woche.js";
 import { naehe, NAEHE_BONUS } from "./geo.js";
-import { inSchulung } from "../modules/verwaltung/logic.js";
 import { funktionsCode } from "./funktionen.js";
+// U0.2 : LA porte de la couche A. L'assistant ne rejuge rien — il demande.
+import { darfEingeplantWerden } from "../modules/einsatzsteuerung/logic.js";
 
 // ------------------------------------------------------------
 //  Avertissements (JAMAIS bloquants) : certificats expirés + ArbZG
@@ -174,7 +175,6 @@ export function kandidatScore(name, ctx = {}, { datum = null, tag = null, funkti
 }
 
 const startVon = (sd, n) => { const m = maByName(sd, n); return (m && m.start) || ""; };
-const maIdVon = (sd, n) => { const m = maByName(sd, n); return (m && m.id) || null; };
 
 /** Les candidats LIBRES ce jour-là, du meilleur au moins bon.
  *  Exclusions dures, jamais négociables : déjà planifié ce jour · absent
@@ -195,22 +195,35 @@ const maIdVon = (sd, n) => { const m = maByName(sd, n); return (m && m.id) || nu
  *  seul endroit, les écrans la passent. Sans lui, rien n'est exclu — on
  *  n'invente pas un blocage qu'on ne sait pas juger. */
 export function freieKandidaten(week, tag, ctx = {}, { funktion = null, adresse = null, alleZeigen = false } = {}) {
-  const { sd = {}, namen = null, abwesenheiten = null, verfuegbar = () => "", qualis = [],
-    schulungen = null, gesperrt = null } = ctx;
+  const { sd = {}, namen = null, gesperrt = null, qualis = [], tuerKontext = null } = ctx;
   const E = weekEinsaetze(week);
+  // « Deja planifie ce jour » n'est PAS un interdit : la Doppelschicht est un
+  // cas metier reel (la Wochenbilanz lui consacre une table, le plan affiche
+  // « DOPPEL: 2x »). C'est un filtre de PROPOSITION — on ne suggere pas
+  // quelqu'un qui travaille deja, mais l'ecriture reste permise.
   const busy = new Set(E.filter((x) => x.tag === tag).map((x) => x.name));
   const datum = week && week.monday ? dayDate(week.monday, tag) : null;
   const alle = namen || (sd.mitarbeiter || []).map((m) => m.name);
-  const frei = alle
-    .filter((n) => !busy.has(n)
-      && !(abwesenheiten && datum && isAbsent(abwesenheiten, n, datum))
-      // Wortlaut 25.07 : en formation, il n'est PAS programmable. C'est une
-      // exclusion dure, au même titre qu'un congé — l'homme est ailleurs.
-      && !(schulungen && datum && inSchulung(schulungen, maIdVon(sd, n), datum))
-      // Documents : le même verrou que `setP`. Proposer quelqu'un que
-      // l'écriture refuse n'est pas une suggestion, c'est un piège.
-      && !(gesperrt && gesperrt(n, funktion))
-      && verfuegbar(n) !== "nein");
+  // U0.2 — LES INTERDITS VIENNENT D'UNE SEULE PORTE.
+  // Cette fonction refaisait a la main les conges, les formations et la
+  // disponibilite pendant que `setP` les refaisait de son cote : deux codes
+  // pour une regle, dont « en formation » en DEUX implementations (une Map
+  // ici, un balayage de tableau la-bas). C'est la panne JOSAN-P1-022 qui
+  // attend son cas limite. Le predicat vient desormais de l'appelant, et
+  // c'est LE MEME objet que celui qu'appelle l'ecriture.
+  // Trois bancs ecrits a des mois d'intervalle affirment que l'assistant
+  // LUI-MEME garantit les exclusions dures. Le rendre dependant d'un predicat
+  // qu'un appelant peut oublier remplacerait un refus par un silence : on
+  // proposerait des gens en conge sans que rien ne le signale. L'assistant
+  // appelle donc la porte DIRECTEMENT quand il en a le contexte.
+  const zu = (n) => {
+    if (tuerKontext) {
+      const ma = (sd.mitarbeiter || []).find((m) => m && clean(m.name) === clean(n));
+      return !darfEingeplantWerden(ma, { datum, funktion }, tuerKontext).erlaubt;
+    }
+    return !!(gesperrt && gesperrt(n, funktion));
+  };
+  const frei = alle.filter((n) => !busy.has(n) && !zu(n));
 
   // Wortlaut (30) : « les noms proposés doivent être CEUX QUI MATCHENT avec la
   // fonction voulue ». On filtre — mais seulement si le fichier sait de quoi il

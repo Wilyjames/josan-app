@@ -28,7 +28,7 @@ import OfflineLeiste from "../components/OfflineLeiste.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";
 // U0.1 — l'identifiant sur la Schicht. Le monolithe n'appelle que : il ne
 // décide ni quel identifiant écrire, ni comment lire une cellule ancienne.
-import { ID_FELD, namensPatch, namensListe, personDerZelle, leereZelle, leereZeile } from "../modules/einsatzsteuerung/logic.js";
+import { ID_FELD, namensPatch, namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText } from "../modules/einsatzsteuerung/logic.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";
@@ -64,7 +64,9 @@ import { reTageDesBlocks, boxKey } from "../modules/ln/management.js";
 import { seedeDemoChat, chatRepository } from "../modules/chat/index.js";
 import { seedeDemoDateien } from "../modules/dateien/index.js";
 import { FuhrparkWaechter, FahrzeugProtokollSheet, useFuhrpark, fuehrerscheinStatus } from "../modules/fuhrpark/index.js";
-import { seedeDemoVerwaltung, useVerwaltung, maPlanbar, nichtPlanbar, funktionenVon, PRUEF_LABEL } from "../modules/verwaltung/index.js";
+// U0.2 : maPlanbar / funktionenVon / PRUEF_LABEL ne sont plus importes ici —
+// la regle des documents a quitte le monolithe avec la porte unique.
+import { seedeDemoVerwaltung, useVerwaltung, nichtPlanbar } from "../modules/verwaltung/index.js";
 // Cahier §9 (Bloc 3) : les deux modules qui n'existaient pas.
 import { unterkunftRepository, UNTERKUNFT_QK, maUnterkunftAm, maHausStatus,
   unterkunftFuerBaustelle, unterkunftPasstZuBaustelle,
@@ -2145,6 +2147,19 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // il devait devenir testable. Ici on ne fait plus que fournir le contexte.
   const verfAmTag=(n,dd)=>{const m=maByName(data.stammdaten,n);
     return dd&&m?(((verf||{})[m.id]||{})[isoDay(dd)]||""):"";};
+  // U0.2 — LE CONTEXTE DE LA PORTE UNIQUE. Un seul objet, deux appelants :
+  // l'ecran (`gesperrt`) et l'ecriture (`setP`). Retirer un verrou ici le
+  // retire des deux cotes — c'est tout l'objet de la garde G1.
+  // Pas de useMemo ici : ce composant a un retour anticipe au-dessus, un hook
+  // a cet endroit ne serait pas appele au meme rang a chaque rendu.
+  const tuerKontext={stammdaten:data.stammdaten,
+    maDokumente:vw.maDokumente||[],dokumentTypen:vw.dokumentTypen||[],
+    maFunktionen:vw.maFunktionen,antraege:antraege||[],
+    schulungen:vw.schulungen||[],verfuegbarkeit:verf||{}};
+  // La porte, figee sur ce contexte. `ma` est la personne RESOLUE (U0.1) :
+  // deux homonymes ont chacun SES documents et SES formations.
+  const tuer=(ma,dd,funktion)=>darfEingeplantWerden(ma,{datum:dd,funktion},tuerKontext);
+  const tuerFuerName=(name,dd,funktion)=>tuer(personDerZelle(data.stammdaten,{gemeldet:name}).ma,dd,funktion);
   const assistCtx=(dd)=>({stammdaten:data.stammdaten,sd:data.stammdaten,noten,
     monatsMinuten:monthH,wochenMinuten:weekH,qualis,arbzg,namen:maNames,abwesenheiten:abs,
     verfuegbar:(n)=>verfAmTag(n,dd),
@@ -2156,10 +2171,12 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // qu'un congé » — elle ne s'appliquait pas une seule fois.
     // `abs` ne contient que les Anträge (Urlaub/Krank), jamais les Schulungen.
     schulungen:schulungsSperren(vw.schulungen||[]),
-    // JOSAN-P1-022 : le MÊME verrou que `setP`. Sans lui, l'Assistent classait
-    // n° 1 un Mitarbeiter bloqué par ses documents, et le clic suivant se
-    // faisait refuser. La machine se contredisait à un clic d'intervalle.
-    gesperrt:(n,fn)=>!!planbarGrund(n,fn)});
+    // U0.2 : LA PORTE, litteralement. Ce n'est plus « le meme verrou que
+    // setP » par ressemblance — c'est le meme contexte, passe a la meme
+    // fonction. JOSAN-P1-022 ne peut plus revenir par derive, parce qu'il
+    // n'y a plus deux codes a deriver. L'assistant appelle la porte
+    // lui-meme : rien a oublier de brancher.
+    tuerKontext});
   // Wortlaut (30) : l'assistant doit proposer ceux qui MATCHENT avec la
   // fonction voulue. Encore faut-il savoir laquelle : c'est celle du premier
   // poste ouvert du jour — exactement celui que « 1-Klick einplanen » remplira.
@@ -2187,7 +2204,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // Une règle appliquée à un endroit, ignorée à l'autre : même famille que
     // le n°75. Les deux verrous, maintenant, aux deux endroits.
     mut(w=>{namen=teamVomVortagAnwenden(w.blocks[bi],p,d,
-      {darfName:(n,fn)=>!planbarGrund(n,fn)&&!absenzGrund(n,d)});});
+      {darfName:(n,fn)=>tuerFuerName(n,dayDate(week.monday,d),fn).erlaubt});});
     namen.forEach(nm=>{const id=maByName(data.stammdaten,nm)?.id;if(!id)return;
       const key=`${week.tag}:${bi}:${d}:${id}`;
       if(zuweisNotifiziert.current.has(key))return;
@@ -2535,44 +2552,19 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       if(imp.folgen.length>1)
         toast(`${imp.titel} — ${imp.folgen.map(f=>tt(f.text)).join(" · ")}`,"warn");
     }catch(err){console.warn("[plan] Impakt",err);}};
-  // Bloc 9 (mission 48) : « le Mitarbeiter ne doit pas pouvoir être planifié »
-  // quand un document obligatoire est manquant/expiré/non contrôlé/unklar/
-  // ungültig. Appliqué ICI — le point de passage de TOUTE affectation
-  // (cellule, 1-Klick, Team vom Vortag) — pas seulement à l'affichage.
-  const planbarGrund=(name,funktion)=>{
-    const m=maByName(data.stammdaten,clean(name));if(!m)return null;
-    const docs=(vw.maDokumente||[]).filter(x=>x.mitarbeiterId===m.id);
-    const fn=clean(funktion)?[clean(funktion)]:funktionenVon(m,vw.maFunktionen);
-    // Le RÉGLAGE (décision 24.07) doit être lu ICI aussi. Sans lui, ce point de
-    // passage jugeait toujours au régime permissif pendant que la Verwaltung, la
-    // GF, le Teamleiter et le Lohn appliquaient le régime strict : quatre écrans
-    // annonçaient « bloqué » et la planification acceptait quand même.
-    const p=maPlanbar(docs,vw.dokumentTypen||[],fn,new Date(),data.stammdaten);
-    if(p.planbar)return null;
-    return p.gruende.map(g=>g.typName+(g.fehlt?` (${tt("fehlt")})`:g.pruef?` (${tt(PRUEF_LABEL[g.pruef]||g.pruef)})`:` (${tt("abgelaufen")})`)).join(", ");
-  };
-  // Bloc 10 (mission 48) : krank / nicht verfügbar / Urlaub genehmigt = PAS
-  // planifiable pendant la période — refus au même point de passage que les
-  // documents (Bloc 9), avec RAISON + DÉBUT + FIN pour l'Einsatzleiter.
-  const absenzGrund=(name,d)=>{
-    const dd=dayDate(week.monday,d);if(!dd)return null;
-    const n=clean(name);
-    const a=(antraege||[]).find(x=>(x.typ==="urlaub"||x.typ==="krank")&&x.status==="genehmigt"
-      &&clean(x.name)===n&&x.von&&isoDay(dd)>=String(x.von).slice(0,10)
-      &&isoDay(dd)<=String(x.bis||x.von).slice(0,10));
-    if(a){const von=dateLabel(new Date(a.von)),bis=dateLabel(new Date(a.bis||a.von));
-      return `${a.typ==="krank"?tt("Krank"):tt("Urlaub genehmigt")} · ${von} – ${bis}`;}
-    // n°72 : pendant une Schulung (von–bis), le Mitarbeiter part se former —
-    // il n'est PAS programmable. Même point de passage que Krank/Urlaub.
-    const sm=maByName(data.stammdaten,n);
-    const su=sm&&(vw.schulungen||[]).find(x=>x.mitarbeiterId===sm.id
-      &&(x.von||x.datum)&&isoDay(dd)>=String(x.von||x.datum).slice(0,10)
-      &&isoDay(dd)<=String(x.bis||x.von||x.datum).slice(0,10));
-    if(su){const sv=dateLabel(new Date(su.von||su.datum)),sb=dateLabel(new Date(su.bis||su.von||su.datum));
-      return `${tt("in Schulung")}${su.thema?` (${su.thema})`:""} · ${sv} – ${sb}`;}
-    if(verfAmTag(n,dd)==="nein")return `${tt("nicht verfügbar")} · ${dateLabel(dd)}`;
-    return null;
-  };
+  // U0.2 — `planbarGrund` et `absenzGrund` ONT DISPARU D'ICI.
+  //
+  // Ces deux fonctions etaient la moitie « ecriture » d'une regle dont
+  // l'autre moitie vivait dans `planungsAssistent.js`. Deux codes pour une
+  // question — et « en formation » y existait en DEUX implementations : un
+  // balayage de tableau ici, une Map la-bas. C'est la panne JOSAN-P1-022 en
+  // attente de son cas limite : l'ecran propose, l'ecriture refuse.
+  //
+  // La regle vit maintenant dans `darfEingeplantWerden` (couche A), appelee
+  // par `tuer(...)` ci-dessus. L'ecran (`gesperrt`), l'ecriture (`setP`), le
+  // Team vom Vortag, le panneau d'impact et la liste « qui pourrait
+  // remplacer » appellent LE MEME objet. Retirer un verrou se fait a un seul
+  // endroit — c'est exactement ce que la garde G1 exige.
   const setP=(bi,pi,d,f,v)=>{
     // U0.1 : l'identifiant est resolu AVANT tout le reste. La liste de noms
     // peut rendre « Daniel Hebinger · Hamburg » — une valeur qui designe
@@ -2583,8 +2575,13 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const patch=ID_FELD[f]?namensPatch(data.stammdaten,f,v):{[f]:v};
     const vN=ID_FELD[f]?patch[f]:v;
     if(!nurLesen&&(f==="gemeldet"||f==="abgerechnet")&&clean(vN)){
-      const grund=planbarGrund(vN,week.blocks[bi]?.pers[pi]?.perDay[d]?.funktion)||absenzGrund(vN,d);
-      if(grund){toast(`⛔ ${clean(vN)} ${tt("kann nicht eingeplant werden")} — ${grund}`,"err");return;}}
+      // U0.2 : le MEME appel que l'ecran. La personne est celle que le patch
+      // vient de resoudre — pas une chaine relue par maByName, qui aurait
+      // rendu le premier homonyme et juge les documents de quelqu'un d'autre.
+      const zelleNeu={...(week.blocks[bi]?.pers[pi]?.perDay[d]||{}),...patch};
+      const maR=personDerZelle(data.stammdaten,zelleNeu).ma;
+      const urteil=tuer(maR,dayDate(week.monday,d),week.blocks[bi]?.pers[pi]?.perDay[d]?.funktion);
+      if(!urteil.erlaubt){toast(`⛔ ${clean(vN)} ${tt("kann nicht eingeplant werden")} — ${sperrText(urteil.gruende,tt,dateLabel)}`,"err");return;}}
     if(!nurLesen&&f==="gemeldet"){const id=patch.maId||maByName(data.stammdaten,clean(vN))?.id;
       const alt=week.blocks[bi]?.pers[pi]?.perDay[d]?.gemeldet;
       if(clean(alt)&&clean(alt).toLowerCase()!==clean(vN).toLowerCase())meldeEntfernt(bi,pi,d,alt);
@@ -2694,7 +2691,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               const personen=leute.map(({pd,pi})=>{const nmw=pd.gemeldet||pd.abgerechnet;
                 return{name:nmw,funktion:pd.funktion,
                   bestaetigt:best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`)==="gruen",
-                  nichtPlanbar:planbarGrund(nmw,pd.funktion),
+                  // U0.2 : le motif vient de la porte — donc exactement celui
+                  // que l'ecriture opposerait, mot pour mot.
+                  nichtPlanbar:(()=>{const u=tuer(personDerZelle(data.stammdaten,pd).ma,dd,pd.funktion);
+                    return u.erlaubt?null:sperrText(u.gruende,tt,dateLabel);})(),
                   abwesend:dd?isAbsent(abs,nmw,dd):null,
                   warnung:dd&&expiredCerts(qualis,nmw,dd).length?tt("Zert. abgelaufen"):null,
                   doppelt:!!(pd.gemeldet&&dayCount[pd.gemeldet+"|"+d]>1)};});
@@ -2725,11 +2725,14 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 const st=materialPlanStatus(m,title,planMat.inventar,planMat.bewegungen,planMat.rueckgaben);
                 return /nicht im Bestand|fehlgeschlagen|defekt|nicht geliefert|abgelehnt/i
                   .test(clean(m.status)||st.status);}).length;
-              // Qui pourrait remplacer : planifiable, présent, et pas déjà
-              // pris ce jour-là. Trois conditions, aucune supposition.
+              // Qui pourrait remplacer : planifiable, present, et pas deja
+              // pris ce jour-la. U0.2 — c'etait la TROISIEME copie de la regle
+              // (apres l'assistant et setP), et elle divergeait deja : elle
+              // ignorait les formations. Elle passe par la porte.
               const ersatz=dd?(data.stammdaten.mitarbeiter||[])
-                .map(m=>clean(m.name)).filter(Boolean)
-                .filter(nm=>!planbarGrund(nm,"")&&!isAbsent(abs,nm,dd)&&!(dayCount[nm+"|"+d]>0))
+                .filter(m=>clean(m&&m.name))
+                .filter(m=>tuer(m,dd,"").erlaubt&&!(dayCount[clean(m.name)+"|"+d]>0))
+                .map(m=>clean(m.name))
                 :[];
               const ukFrei=dd?unterkuenfte.filter(u=>u&&u.aktiv!==false)
                 .reduce((s,u)=>s+(kapazitaetsBilanz(u,ukZuordnungen,dd).frei||0),0):0;

@@ -133,8 +133,15 @@ describe("La liste proposée — Wortlaut (30)", () => {
   it("les exclusions dures restent au-dessus du titre", () => {
     // Anna a le Schein, mais elle est en congé : elle ne doit pas apparaître,
     // même s'il ne reste plus personne d'habilité.
-    const abs = new Map([[`${ANNA.name}|2026-07-20`, "Urlaub"]]);
-    const liste = freieKandidaten(leereWoche(), 0, { ...ctx, abwesenheiten: abs }, { funktion: "150 SA" });
+    // U0.2 : le conge n'est plus une Map pre-calculee remise a l'assistant —
+    // c'est un FAIT (l'Antrag approuve) que la porte lit, la meme porte que
+    // celle de l'ecriture. L'assertion, elle, ne bouge pas d'un mot.
+    const liste = freieKandidaten(leereWoche(), 0, { ...ctx, tuerKontext: {
+      stammdaten: ctx.sd, maDokumente: [], dokumentTypen: [], maFunktionen: [],
+      schulungen: [], verfuegbarkeit: {},
+      antraege: [{ typ: "urlaub", art: "Urlaub", status: "genehmigt",
+        name: ANNA.name, von: "2026-07-20", bis: "2026-07-20" }],
+    } }, { funktion: "150 SA" });
     expect(liste, "un homme en congé n'est jamais un candidat").not.toContain(ANNA.name);
   });
 });

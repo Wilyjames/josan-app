@@ -103,13 +103,17 @@ describe("le verrou des ABSENCES compte autant que celui des documents", () => {
 });
 
 describe("l'écran passe bien les DEUX règles", () => {
-  it("App.jsx réunit planbarGrund ET absenzGrund dans darfName", () => {
+  it("App.jsx passe darfName par LA PORTE — les deux règles, en un seul appel", () => {
     // Test structurel : c'est le CÂBLAGE qui était fautif, pas la fonction.
-    // Si quelqu'un retire un des deux verrous, ce test tombe.
+    // U0.2 — la preuve a change de forme parce que l'architecture a change :
+    // il n'y a plus DEUX verrous a reunir, il y a UNE porte a appeler. Si
+    // quelqu'un rebranche « Team vom Vortag » ailleurs, ce test tombe.
     const src = fs.readFileSync(path.resolve(process.cwd(), "src/legacy/App.jsx"), "utf8");
     const appel = src.slice(src.indexOf("teamVomVortagAnwenden(w.blocks[bi]"));
     const bloc = appel.slice(0, 220);
-    expect(bloc, "le verrou des documents").toContain("planbarGrund");
-    expect(bloc, "le verrou des absences — celui qui manquait").toContain("absenzGrund");
+    expect(bloc, "le Vorschlag passe par la porte").toContain("tuerFuerName");
+    // et les deux anciens verrous n'existent plus : absorbes, pas doubles.
+    expect(src, "planbarGrund absorbe").not.toContain("const planbarGrund=");
+    expect(src, "absenzGrund absorbe").not.toContain("const absenzGrund=");
   });
 });

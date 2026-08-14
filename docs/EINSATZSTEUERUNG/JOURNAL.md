@@ -197,3 +197,126 @@ au stockage ni au code.
 intactes), profil `master` — **non modifié**, donc rien à restaurer. Aucun
 objet `P-*` laissé en production : l'homonyme de test vivait en mémoire et a
 disparu à la sortie du mode démo.
+
+---
+
+## E0 · U0.2 — une seule porte pour la couche A
+
+**Ce que l'unité devait prouver.** « Retirer un verrou DANS la porte →
+l'écran et `setP` changent ensemble. » Garde **G1** : *le cockpit montre
+vert, l'écriture refuse* — panne déjà vécue (JOSAN-P1-022).
+
+### Ce que la lecture a trouvé : la règle existait en QUATRE endroits
+
+| endroit | ce qu'il vérifiait |
+|---|---|
+| `freieKandidaten` (écran) | congés · formations **(via une `Map`)** · documents · disponibilité |
+| `setP` (écriture) | documents · congés · formations **(via un balayage de tableau)** · disponibilité |
+| panneau d'impact (`nichtPlanbar`) | documents seulement |
+| « qui pourrait remplacer » (`ersatz`) | documents + congés — **pas les formations** |
+
+Deux constats qui ne se voient qu'en les mettant côte à côte :
+
+**① « En formation » avait deux implémentations.** Une `Map` clée
+`maId|jour` côté écran (`schulungsSperren` + `inSchulung`), un balayage de
+tableau avec période `von..bis` côté écriture. La `Map` ne connaît qu'un
+jour à la fois. Deux codes pour une règle, c'est une divergence qui attend
+son cas limite.
+
+**② La liste « qui pourrait remplacer » proposait des gens partis en
+formation.** Troisième copie de la règle, déjà divergente — elle ignorait
+purement et simplement les Schulungen. C'est le cas où l'on cherche un
+remplaçant en urgence : exactement le moment où l'erreur coûte le plus.
+
+### Ce qui a été construit
+
+`darfEingeplantWerden(ma, schicht, kontext) -> {erlaubt, gruende[]}` dans
+`mod/logic.js`. Pure. Elle n'invente aucune règle : elle **appelle**
+`maPlanbar` (qui reste dans `verwaltung/logic.js`) et rassemble les trois
+autres. Quatre codes de refus nommés : `dokument` · `abwesend` · `schulung`
+· `nicht_verfuegbar`.
+
+Les cinq appelants passent par elle : `setP`, `gesperrt` de l'assistant,
+« Team vom Vortag », le panneau d'impact, la liste des remplaçants.
+**`planbarGrund` et `absenzGrund` ont disparu de `App.jsx`** — et le
+monolithe n'importe même plus `maPlanbar`, `funktionenVon` ni `PRUEF_LABEL` :
+la règle métier a quitté l'écran.
+
+### Les trois décisions de cette unité
+
+**① « Déjà planifié ce jour » n'entre PAS dans la porte.** L'assistant le
+traitait comme une « exclusion dure, jamais négociable » — mais la
+Doppelschicht est un cas métier réel : la Wochenbilanz lui consacre une
+table, le plan affiche `DOPPEL: 2×`. En faire un interdit ferait refuser à
+l'écran ce que la maison facture. Il reste un filtre de **proposition**, et
+il porte désormais ce nom.
+
+**② L'assistant appelle la porte LUI-MÊME.** Ma première version le rendait
+dépendant d'un prédicat injecté par l'appelant. Trois bancs écrits à des
+mois d'intervalle affirmaient le contraire — et ils avaient raison : un
+appelant qui oublie de brancher le prédicat proposerait des gens en congé,
+**sans que rien ne le signale**. Un refus remplacé par un silence est pire
+que le défaut d'origine.
+
+**③ Le motif de refus garde tout ce qu'il disait.** Période du congé, thème
+de la formation, état de contrôle du document. Une porte qui répond « Urlaub
+genehmigt » sans les dates oblige l'Einsatzleiter à aller les chercher
+ailleurs — j'ai failli livrer cet appauvrissement.
+
+### Porte (GATE)
+
+| | Mesure |
+|---|---|
+| g1 banc | `u0-2-eine-tuer.test.js`, 7 familles F1→F6 |
+| g2 eslint | `LINT_EXIT=0` |
+| g3 suite, tentative 1 | **ROUGE — 5 échecs** (4 fichiers) |
+| g3 suite, tentative 2 | **372 fichiers · 6 463 tests · 0 échec** · `VITEST_EXIT=0` lu nu |
+
+**Les cinq échecs, et ce qu'ils disaient.** Tous des bancs qui épinglaient
+l'ANCIENNE architecture — dont deux qui lisaient le texte source d'`App.jsx`
+à la recherche de `planbarGrund`. Aucune assertion n'a été affaiblie :
+« un homme en congé n'est jamais un candidat » est mot pour mot la même ;
+seule la façon de fournir le fait a changé (une `Map` pré-calculée devient
+l'Antrag approuvé que la porte lit). Les deux preuves structurelles cherchent
+désormais `tuerFuerName` **et** vérifient que `const planbarGrund=` et
+`const absenzGrund=` ont disparu du monolithe — une preuve plus forte
+qu'avant, parce qu'elle atteste l'absorption au lieu de la présence d'un nom.
+
+### g6 · g7 · g8 — mesure à l'écran, build `A9xeO43g`
+
+`https://josan-cockpit.de/?cb=A9xeO43g` · chunk chargé vérifié :
+`index-A9xeO43g.js`. Mode démo, profil `master` (non modifié).
+
+**Le fait choisi.** Le jeu de démo porte déjà un congé approuvé —
+`Teddy Noumsi · Urlaub / Abwesenheit · GENEHMIGT · 2026-08-20 → 2026-08-20`,
+relevé dans l'écran Anträge. Aucune donnée inventée pour la mesure.
+
+**Les deux côtés, dans une seule image (KW 34, Donnerstag 20.08) :**
+
+| côté | ce que l'écran a répondu, verbatim |
+|---|---|
+| écriture | `⛔ Teddy Noumsi kann nicht eingeplant werden — Urlaub genehmigt · 20.08.26` — et la cellule est restée **vide** |
+| écran | **Beste Vorschläge** : `Mesut Akbas` · `Franck Nami` · `Daniel Hebinger` — et `Teddy Noumsi [URLAUB]` sous **🔒 Nicht verfügbar** |
+
+L'assistant ne propose plus ce que l'écriture refuse, **et il dit pourquoi**.
+C'est exactement la panne JOSAN-P1-022 prise à l'envers : la machine ne se
+contredit plus à un clic d'intervalle, parce qu'il n'y a plus deux codes à
+faire diverger.
+
+Le motif porte sa date (`· 20.08.26`) — la décision ③ tient à l'écran, pas
+seulement au banc.
+
+**Non-régression (g8).** La liste de noms du défaut n°152 reste
+`["Daniel Hebinger","Teddy Noumsi","Franck Nami","Mesut Akbas","Bertan Bogazkaya"]`
+— cinq noms nus, aucun discriminant, puisqu'il n'y a pas d'homonyme.
+Console : aucune erreur.
+
+**Verdict U0.2 : PASS-JOUE.**
+
+*Même réserve qu'en U0.1 :* la capture PNG n'a pas pu être écrite dans
+`shots/` (le navigateur intégré n'écrit pas sur le disque, aucun Chrome
+connecté). Les valeurs sont relevées `verbatim` à l'écran.
+
+**Garde armée : G1** — le cockpit montre vert, l'écriture refuse.
+Bancs F3 (symétrie) et F4 (retirer un verrou change les deux côtés).
+Aucun objet `P-*` en production : la démo vit en mémoire.

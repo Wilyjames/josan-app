@@ -26,7 +26,7 @@ import {
   hinweiseZuNotifications, wendeStatusAn, vergleicheZuErledigen,
 } from "../modules/notifications/logic.js";
 import { bauePushPayload, pushUrgency, urlBase64ToUint8Array } from "../modules/notifications/push.js";
-import { emptyBlock, buildAbsences } from "../lib/woche.js";
+import { emptyBlock } from "../lib/woche.js";
 import { normSd } from "../lib/lohn.js";
 import { sucheAlles, MIN_ZEICHEN, MAX_TREFFER } from "../lib/globalSuche.js";
 import {
@@ -134,15 +134,20 @@ describe("17A — l'assistant du Einsatzleiter : qui propose-t-il, et pourquoi",
       "① Anna est déjà sur ce lundi").not.toContain(ANNA.name);
 
     // ② ABSENT (congé validé, maladie) → retiré, quel que soit son score
-    const abs = buildAbsences([{ name: BERND.name, typ: "urlaub", art: "Urlaub",
-      status: "genehmigt", von: "2026-07-20", bis: "2026-07-24" }]);
     const week = macheWoche();
-    expect(freieKandidaten(week, 0, { sd, namen, abwesenheiten: abs, verfuegbar: () => "" }),
-      "② un homme en congé n'est pas un candidat").not.toContain(BERND.name);
+    // U0.2 : les faits entrent par LA PORTE — la meme que celle de
+    // l'ecriture. Les trois assertions gardent leur sens mot pour mot.
+    const porte = (over) => ({ stammdaten: sd, maDokumente: [], dokumentTypen: [],
+      maFunktionen: [], antraege: [], schulungen: [], verfuegbarkeit: {}, ...over });
+    expect(freieKandidaten(week, 0, { sd, namen, verfuegbar: () => "",
+      tuerKontext: porte({ antraege: [{ name: BERND.name, typ: "urlaub", art: "Urlaub",
+        status: "genehmigt", von: "2026-07-20", bis: "2026-07-24" }] }) }),
+    "② un homme en congé n'est pas un candidat").not.toContain(BERND.name);
 
     // ③ S'EST DÉCLARÉ INDISPONIBLE → on ne le propose pas contre son gré
-    expect(freieKandidaten(week, 0, {
-      sd, namen, verfuegbar: (n) => (n === CARLA.name ? "nein" : "") }),
+    const carlaId = sd.mitarbeiter.find((m) => m.name === CARLA.name).id;
+    expect(freieKandidaten(week, 0, { sd, namen, verfuegbar: () => "",
+      tuerKontext: porte({ verfuegbarkeit: { [carlaId]: { "2026-07-20": "nein" } } }) }),
     "③ « nein » veut dire non").not.toContain(CARLA.name);
 
     // ④ …mais un CERTIFICAT EXPIRÉ ne retire personne : il recule, c'est tout.

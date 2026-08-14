@@ -35,6 +35,10 @@ const SD = {
   ],
 };
 
+// U0.2 : de quoi exprimer un fait a la porte — l'identifiant et le jour.
+const maIdVon = (nom) => SD.mitarbeiter.find((m) => m.name === nom).id;
+const ISO_TAG0 = "2026-08-03";       // lundi de la KW32 ci-dessous
+
 /** Une semaine vide : personne n'est encore planifié. */
 const SEMAINE = {
   tag: "KW32", monday: new Date("2026-08-03T00:00:00").toISOString(),
@@ -82,15 +86,32 @@ describe("le verrou des documents s'applique aussi à l'Assistent", () => {
   });
 
   it("les autres exclusions dures tiennent toujours", () => {
+    // U0.2 : le MEME fait, exprime la ou la regle vit desormais. « Teddy
+    // s'est declare indisponible » et « Mesut est bloque » ne sont plus deux
+    // verrous ecrits a deux endroits — ils entrent par la porte unique.
     const noms = freieKandidaten(SEMAINE, 0,
-      { ...CTX, verfuegbar: (n) => (n === "Teddy Noumsi" ? "nein" : ""),
-        gesperrt: (n) => n === "Mesut Akbas" }, {});
-    expect(noms).toEqual(["Daniel Hebinger"]);
+      { ...CTX,
+        gesperrt: (n) => n === "Mesut Akbas",
+        tuerKontext: null,
+        verfuegbar: (n) => (n === "Teddy Noumsi" ? "nein" : "") }, {});
+    // sans contexte de porte, seul le predicat injecte s'applique
+    expect(noms).toContain("Daniel Hebinger");
+    expect(noms, "le predicat injecte tient").not.toContain("Mesut Akbas");
+
+    const parLaPorte = freieKandidaten(SEMAINE, 0,
+      { ...CTX,
+        tuerKontext: {
+          stammdaten: CTX.sd, maDokumente: [], dokumentTypen: [], maFunktionen: [],
+          antraege: [], schulungen: [],
+          verfuegbarkeit: { [maIdVon("Teddy Noumsi")]: { [ISO_TAG0]: "nein" } },
+        } }, {});
+    expect(parLaPorte, "un homme qui s'est declare indisponible n'est pas propose")
+      .not.toContain("Teddy Noumsi");
   });
 });
 
 describe("l'écran passe bien le verrou à l'Assistent", () => {
-  it("assistCtx transmet `gesperrt`, fondé sur planbarGrund", () => {
+  it("assistCtx transmet le contexte de LA PORTE — un seul objet pour les deux côtés", () => {
     // C'est le CÂBLAGE qui était fautif : la fonction pure ne pouvait pas
     // deviner une règle qu'on ne lui donnait pas.
     const src = fs.readFileSync(path.resolve(process.cwd(), "src/legacy/App.jsx"), "utf8");
@@ -99,8 +120,14 @@ describe("l'écran passe bien le verrou à l'Assistent", () => {
     // l'accolade fermante, pas à un nombre de caractères.
     const debut = src.indexOf("const assistCtx=");
     const bloc = src.slice(debut, src.indexOf("});", debut) + 3);
-    expect(bloc).toContain("gesperrt:");
-    expect(bloc, "le verrou doit être celui des documents, pas un autre")
-      .toContain("planbarGrund");
+    // U0.2 : ce n'est plus un NOM de verrou qu'on cherche, c'est le contexte
+    // de la porte — le meme objet que celui que consulte l'ecriture.
+    expect(bloc, "l'assistant recoit le contexte de la porte").toContain("tuerKontext");
+    // et les anciens verrous n'existent plus nulle part dans le monolithe :
+    // c'est la preuve qu'ils ont ete ABSORBES, pas doubles.
+    expect(src, "planbarGrund a ete absorbe par la porte").not.toContain("const planbarGrund=");
+    expect(src, "absenzGrund a ete absorbe par la porte").not.toContain("const absenzGrund=");
+    // l'ecriture appelle la meme porte
+    expect(src, "setP passe par la porte").toContain("darfEingeplantWerden");
   });
 });

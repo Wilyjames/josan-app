@@ -23,6 +23,9 @@
 //     rapprochement du tout.
 // ============================================================
 import { clean } from "../../lib/format.js";
+// U0.2 : la regle des documents vit dans verwaltung et y RESTE. La porte
+// l'appelle — la dupliquer ici recreerait le probleme qu'elle ferme.
+import { maPlanbar, funktionenVon, PRUEF_LABEL } from "../verwaltung/logic.js";
 
 // Deux champs portent un nom, donc deux portent un identifiant. La
 // convention de `weekEinsaetze` est reprise telle quelle : `abgerechnet`
@@ -162,6 +165,153 @@ export function personDerZelle(sd, zelle) {
 
 // Raccourci pour les appelants qui ne veulent que l'identifiant.
 export const zellenMaId = (sd, zelle) => personDerZelle(sd, zelle).ma?.id || "";
+
+// ============================================================
+//  U0.2 — UNE SEULE PORTE POUR LA COUCHE A.
+//
+//  Prérequis 4 du concept : « une seule porte pour la couche A, appelée par
+//  l'écran et par l'écriture ». Garde n°1 : *le cockpit montre vert,
+//  l'écriture refuse* — panne déjà vécue (JOSAN-P1-022), où l'assistant
+//  classait n°1 quelqu'un que `setP` refusait au clic suivant.
+//
+//  Ce qu'il y avait avant, mesuré : les deux côtés jugeaient la même
+//  question avec deux codes. « En formation » existait en DEUX
+//  implémentations — une Map côté écran (`schulungsSperren` + `inSchulung`),
+//  un balayage de tableau côté écriture (`absenzGrund`). Deux codes pour une
+//  règle, c'est une divergence qui attend son cas limite.
+//
+//  Cette porte n'invente aucune règle : elle APPELLE les briques qui
+//  existent (`maPlanbar` pour les documents) et rassemble les trois autres
+//  au même endroit. Elle est pure — ni React, ni réseau, ni KV — pour que
+//  l'écran ET l'écriture puissent l'appeler sans se contredire.
+//
+//  Ce qui n'est PAS ici, et pourquoi : « déjà planifié ce jour ». La
+//  Doppelschicht est un cas métier réel — la Wochenbilanz lui consacre une
+//  table, le plan affiche « DOPPEL: 2× ». En faire un interdit ferait
+//  refuser à l'écran ce que la maison facture. C'est un filtre de
+//  PROPOSITION, il reste dans l'assistant et il porte son nom.
+// ============================================================
+export const SPERRE = {
+  DOKUMENT: "dokument",
+  ABWESEND: "abwesend",
+  SCHULUNG: "schulung",
+  NICHT_VERFUEGBAR: "nicht_verfuegbar",
+};
+
+const imZeitraum = (iso, von, bis) => !!iso && !!von && iso >= String(von).slice(0, 10)
+  && iso <= String(bis || von).slice(0, 10);
+
+const isoVon = (d) => {
+  if (!d) return "";
+  const x = d instanceof Date ? d : new Date(d);
+  if (Number.isNaN(x.getTime())) return "";
+  const m = String(x.getMonth() + 1).padStart(2, "0");
+  const j = String(x.getDate()).padStart(2, "0");
+  return `${x.getFullYear()}-${m}-${j}`;
+};
+
+/** Le congé ou l'arrêt maladie APPROUVÉ qui couvre ce jour, ou null.
+ *  Même règle que `buildAbsences` — mais les noms sont comparés NETTOYÉS :
+ *  la version par Map clée sur le nom brut, donc une espace en trop faisait
+ *  manquer l'absence à l'écran pendant que l'écriture la voyait. */
+export function abwesenheitAm(antraege, ma, iso) {
+  if (!ma || !iso) return null;
+  const n = norm(ma.name);
+  return ((antraege || []).find((a) => a
+    && (a.typ === "urlaub" || a.typ === "krank") && a.status === "genehmigt"
+    && norm(a.name) === n && imZeitraum(iso, a.von, a.bis))) || null;
+}
+
+/** La formation qui couvre ce jour, ou null. UNE implémentation, celle qui
+ *  gère les périodes (`von`..`bis`) — la variante Map ne voyait qu'un jour. */
+export function schulungAm(schulungen, ma, iso) {
+  if (!ma || !iso) return null;
+  return ((schulungen || []).find((s) => s && s.mitarbeiterId === ma.id
+    && imZeitraum(iso, s.von || s.datum, s.bis || s.von || s.datum))) || null;
+}
+
+/** LA PORTE. Rend `{erlaubt, gruende[]}` — et jamais un refus sans motif :
+ *  « un refus exige son motif » est une décision de cette maison (09.08).
+ *  `schicht` : { datum, funktion } · `kontext` : tout ce qui est nécessaire,
+ *  passé en argument, jamais capturé. */
+export function darfEingeplantWerden(ma, schicht, kontext) {
+  const { datum = null, funktion = null } = schicht || {};
+  const k = kontext || {};
+  const iso = isoVon(datum);
+  const gruende = [];
+
+  // Un nom qui ne désigne personne : la porte ne peut RIEN vérifier — ni
+  // documents, ni congés. Elle laisse passer (l'app accepte les noms libres)
+  // mais elle le DIT, pour que le Befund de E1 puisse le compter.
+  if (!ma) return { erlaubt: true, gruende: [], unbekannt: true };
+
+  const abw = abwesenheitAm(k.antraege, ma, iso);
+  if (abw) {
+    gruende.push({
+      code: SPERRE.ABWESEND,
+      text: abw.typ === "krank" ? "Krank" : "Urlaub genehmigt",
+      von: abw.von, bis: abw.bis || abw.von,
+    });
+  }
+
+  const sch = schulungAm(k.schulungen, ma, iso);
+  if (sch) {
+    gruende.push({
+      code: SPERRE.SCHULUNG, text: "in Schulung", thema: sch.thema || "",
+      von: sch.von || sch.datum, bis: sch.bis || sch.von || sch.datum,
+    });
+  }
+
+  const verf = ((k.verfuegbarkeit || {})[ma.id] || {})[iso] || "";
+  if (verf === "nein") gruende.push({ code: SPERRE.NICHT_VERFUEGBAR, text: "nicht verfügbar" });
+
+  // Les documents : la règle vit dans verwaltung/logic.js et y reste. La
+  // porte l'APPELLE — la dupliquer ici recréerait exactement le problème
+  // qu'elle est censée fermer.
+  const docs = (k.maDokumente || []).filter((x) => x && x.mitarbeiterId === ma.id);
+  const fn = clean(funktion) ? [clean(funktion)] : funktionenVon(ma, k.maFunktionen);
+  const p = maPlanbar(docs, k.dokumentTypen || [], fn, datum || new Date(), k.stammdaten);
+  if (p && !p.planbar) {
+    for (const g of (p.gruende || [])) {
+      gruende.push({ code: SPERRE.DOKUMENT, text: g.typName || "Dokument", pruef: g.pruef, fehlt: g.fehlt });
+    }
+  }
+
+  return { erlaubt: gruende.length === 0, gruende };
+}
+
+/** La porte, figée sur un contexte — c'est CE qu'on passe aux deux côtés.
+ *  L'écran et l'écriture reçoivent la même fonction : il devient
+ *  impossible de modifier l'un sans l'autre. */
+export const sperrPraedikat = (kontext) => (ma, schicht) => darfEingeplantWerden(ma, schicht, kontext);
+
+/** Le texte d'un refus, prêt pour l'écran. Les libellés existaient déjà et
+ *  sont déjà traduits : aucune chaîne neuve n'entre ici.
+ *
+ *  Le motif garde tout ce qu'il disait AVANT la porte — la période d'un
+ *  congé, le thème d'une formation, l'état de contrôle d'un document. Un
+ *  refus se juge à ce qu'il apprend à l'Einsatzleiter : « Urlaub genehmigt »
+ *  seul l'oblige à aller chercher les dates ailleurs. */
+export const sperrText = (gruende, tt = (x) => x, datumLabel = null) => {
+  const zeit = (von, bis) => {
+    if (!datumLabel || !von) return "";
+    const a = datumLabel(new Date(von));
+    const b = datumLabel(new Date(bis || von));
+    return ` · ${a}${b && b !== a ? ` – ${b}` : ""}`;
+  };
+  return (gruende || []).map((g) => {
+    const t = tt(g.text);
+    if (g.code === SPERRE.SCHULUNG) return `${t}${g.thema ? ` (${g.thema})` : ""}${zeit(g.von, g.bis)}`;
+    if (g.code === SPERRE.ABWESEND) return `${t}${zeit(g.von, g.bis)}`;
+    if (g.code === SPERRE.DOKUMENT) {
+      const d = g.fehlt ? tt("fehlt")
+        : g.pruef ? tt(PRUEF_LABEL[g.pruef] || g.pruef)
+          : tt("abgelaufen");
+      return `${t} (${d})`;
+    }
+    return t;
+  }).join(", ");
+};
 
 // La cellule vide, en un seul endroit. Elle était écrite à la main dans six
 // fichiers ; deux d'entre eux servent à EFFACER une case (`delP`, « Tag
