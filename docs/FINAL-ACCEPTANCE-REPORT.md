@@ -2374,3 +2374,82 @@ suppression**, et personne ne peut plus écrire `ok:` au lieu d'`okLabel:`.
 L'ancienne notification mensongère du 09:37 **reste** dans la liste du
 Materialwirtschaft : un correctif ne réécrit pas l'historique des
 notifications déjà émises. Une ligne fausse subsiste, à réconcilier à la main.
+
+---
+
+## TEST 45 — Réception partielle · **PASS-JOUÉ**
+
+*Wortlaut :* « Envoie 10 unités. Le Mitarbeiter accepte 6 et refuse 4.
+Vérifie : 6 acceptées ; 4 refusées ; Grund ; stock ; statut ; Verlauf. »
+
+**Hypothèse adverse.** Un partage peut mentir *au milieu* : soit le
+Mitarbeiter reste comptable des 10 alors que le Lager a déjà repris 4 — la
+même quantité comptée deux fois — soit l'inverse. Les deux sont mortes.
+
+**AVANT** : `GESAMT 10 · DRAUSSEN – · VERFÜGBAR 10`. Les 10 unités partent
+vers T12-B, puis Umbuchung vers T12-C au nom d'Alex Nguefack (naissance en
+`depot`, donc en attente).
+
+L'écran ouvre le mode partiel en **annonçant sa règle avant qu'on la heurte** :
+champ « Angenommen » borné `min=1 max=9`, ligne « Abgelehnt (geht zurück) »
+recalculée en direct, et la mention « Grund oben in „Zustand /
+Besonderheiten" — Pflicht. »
+
+| Sonde | Mesure |
+|---|---|
+| 6 acceptées, **sans Grund** | **BLOQUÉ** — « Teilannahme: der Grund ist Pflicht », carte en attente |
+| **10** acceptées (= tout) | **BLOQUÉ** — « erhaltene Menge zwischen 0 und der Ausgabemenge angeben » |
+| **0** acceptée (= rien) | **BLOQUÉ** — même message |
+| 6 acceptées + Grund « 4 Kegel beschädigt » | **ACCEPTÉ** — « Teilannahme dokumentiert — der Rest geht zurück ✓ » |
+
+**Les six clauses du Wortlaut, mesurées à l'écran :**
+
+| Clause | Mesure |
+|---|---|
+| 6 acceptées | `NOCH BEI MIR (1) : 6` · Übersicht `6 · Alex Nguefack · T12-C` |
+| 4 refusées | « Abgelehnt (geht zurück): 4 » en direct · `↩ Rückgabe 4 · T12-C → Lager` |
+| Grund | annoncé AVANT, exigé, et transporté jusqu'au Journal ET à la notification |
+| stock | `GESAMT 10 · DRAUSSEN 6 · DEFEKT – · VERFÜGBAR 4` · KPI `AKTUELL DRAUSSEN 6` |
+| statut | l'écriture d'origine **reste** (10) et porte le chip `TEILWEISE ERHALTEN (6)` |
+| Verlauf | MA : `➡ 10` puis `↩ 4 · Teilannahme — 4 Kegel beschädigt` · Journal Lager : les deux mouvements, dont `⇄ TRANSFER` |
+
+La notification au Lager — écrite par le correctif n°144 du tick précédent —
+dit désormais l'issue en toutes lettres :
+
+    ZU ERLEDIGEN — Material-Übergabe nur teilweise angenommen
+    Alex Nguefack: P-TEST40-Kegel · 6 angenommen, 4 zurück ins Lager ·
+    T12-C · Zustand: einsatzbereit · Grund: 4 Kegel beschädigt.
+
+### n°146 — un groupe de notifications s'annonçait avec sa clé machine
+
+Trouvé en lisant cette notification : la cloche affichait, à côté d'elle,
+
+    2× material_uebergabe_abgelehnt
+    2× kraftstoff_anfrage
+
+Une notification **seule** s'affiche en allemand ; **à partir de deux**, le
+titre humain est jeté pour l'identifiant technique. Le libellé se dégrade à
+mesure que le problème grossit — l'inverse exact de ce qu'il faudrait.
+`kraftstoff_anfrage` prouve que le défaut **précède** le n°144 : il n'est pas
+une régression, mon nouveau type l'a seulement rendu visible une seconde fois.
+
+*Cause, famille (ii) — une valeur que personne ne lit.* `meldungenGruppieren`
+tient toutes les notifications du groupe dans `g.meldungen`, chacune avec son
+`titel` allemand ; la branche « une seule » s'en sert, une ligne plus bas. La
+branche « plusieurs » l'ignorait. Et `NotificationCenter` rend `tt(g.titel)` :
+la chaîne composée n'existe dans aucun dictionnaire, elle sort donc brute
+dans les six langues.
+
+*Pourquoi ça a survécu — le banc s'était fabriqué sa donnée.*
+`optimierung.nachtrag-aktionen-diagnose.test.js` alimente
+`typ: "Tankbeleg fehlt"`, une **phrase allemande**. Le format rendait donc
+« 10× Tankbeleg fehlt — 4 Baustelle(n), 500,00 € », impeccable, et le test
+n'assertait que « contient 10× ». Or en production un `typ` n'est jamais une
+phrase : `ereignisse.js` n'écrit que des clés snake_case. Le banc prouvait le
+format, jamais la donnée. Le banc n°146 part, lui, des **vrais constructeurs
+de notification**.
+
+*Le SOLL était écrit dans le code même* : le commentaire de
+`meldungenGruppieren` promet « 10 Tankbelege fehlen auf 4 Baustellen » — une
+phrase, pas une clé. La fonction contredisait son intention trois lignes plus
+haut.

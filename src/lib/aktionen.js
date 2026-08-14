@@ -45,6 +45,13 @@ export function meldungenGruppieren(meldungen = []) {
     if (orte.size) teile.push(`${orte.size} Baustelle(n)`);
     else if (leute.size) teile.push(`${leute.size} Mitarbeiter`);
     if (betragCt) teile.push(`${euro(R2(betragCt / 100))}`);
+    // n°146 : le libellé HUMAIN est là, dans chaque meldung — et c'est
+    // précisément quand il y en a PLUSIEURS qu'on le jetait pour la clé
+    // machine (`material_uebergabe_abgelehnt`, `kraftstoff_anfrage`). Le
+    // titre se dégradait à mesure que le problème grossissait : lisible à
+    // une notification, illisible à dix. `typ` ne reste qu'en dernier
+    // recours, pour les appelants qui n'envoient pas de titre.
+    const nenner = clean(g.meldungen[0].titel) || clean(g.typ);
     return { typ: g.typ, anzahl: g.meldungen.length,
       baustellen: [...orte], mitarbeiter: [...leute], betragCt,
       punkte: spitze.punkte, stufe: spitze.stufe,
@@ -52,8 +59,8 @@ export function meldungenGruppieren(meldungen = []) {
       meldungen: g.meldungen,
       // une seule ligne quand il y en a plusieurs, la ligne elle-même sinon
       titel: g.meldungen.length > 1
-        ? `${g.meldungen.length}× ${clean(g.typ)}` + (teile.length ? ` — ${teile.join(", ")}` : "")
-        : clean(g.meldungen[0].titel) || clean(g.typ) };
+        ? `${g.meldungen.length}× ${nenner}` + (teile.length ? ` — ${teile.join(", ")}` : "")
+        : nenner };
   }).sort((a, b) => b.punkte - a.punkte);
 }
 
