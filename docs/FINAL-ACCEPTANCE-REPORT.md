@@ -2179,3 +2179,40 @@ sortie » est visible à l'œil :
 
 Le sélecteur d'Empfänger porte même un **✓** devant les Mitarbeiter *planifiés
 sur la Baustelle cible* — `empfaengerGeplant` rendu visible, avant le choix.
+
+### TEST 42 — vérifié jusqu'au COMPTE DU MITARBEITER (exigence de Wilfrid)
+
+« Tu dois vérifier l'Umbuchung même au niveau des comptes Mitarbeiter pour dire
+que ça passe. » — c'est la bonne exigence : le transfert a désigné
+`T4-MA-STORNO` comme Empfänger sur `T12-B` ; si l'homme ne voit pas ce matériel
+chez lui, le transfert n'a pas eu lieu pour la seule personne qui le porte.
+
+Mesuré dans **sa** vue (Mitarbeiter → Material) :
+
+    📦 MEIN MATERIAL
+    1 offene Positionen · 4 Teile bei dir · 1 Baustellen · 0 in Prüfung
+
+    NOCH BEI MIR (1)
+    📦 P-TEST40-Kegel · Sonstiges · 4 · 🚧 T12-B · 🕒 seit 14.08.2026, 09:04
+       📦 M-DAFD86 · Material-QR-Code
+       [↩ Ins Lager zurückbringen]
+
+    🕓 MEIN VERLAUF (2)
+    ➡ P-TEST40-Kegel · mitgenommen · T12-B
+       Zustand: einsatzbereit · Transfer T12-A → T12-B — TEST 42 — Umbuchung A nach B
+       4 · 14.08.2026, 09:04
+
+**Trois points décisifs :**
+
+1. **La Baustelle affichée est `T12-B` — la nouvelle.** Le compte suit le
+   transfert, il ne reste pas sur l'ancienne affectation.
+2. **« 1 Baustellen », pas 2, et « 4 Teile », pas 8.** Le mécanisme
+   retour + sortie ne crée aucun doublon chez le porteur.
+3. **Son historique porte le motif en clair** — « Transfer T12-A → T12-B —
+   TEST 42 — Umbuchung A nach B ». Le Mitarbeiter sait *pourquoi* son matériel
+   a changé de chantier, sans avoir à demander.
+
+Et il garde son geste de sortie : « ↩ Ins Lager zurückbringen ».
+
+**L'Umbuchung est donc complète sur les quatre niveaux** : stock du lager,
+plan (Mosaik), journal d'audit, et compte du Mitarbeiter.
