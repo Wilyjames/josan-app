@@ -2510,3 +2510,68 @@ plus rien.
 de la panne (`fehlt`, pas `unbekannt`) · l'ancienne clé qui continue de
 marcher pour les 64 fiches historiques · le titre d'autrui qui ne devient
 jamais le sien · `expiredCerts` qui suit la même règle.
+
+---
+
+# G11 — REJOUÉE ENFIN, ET ELLE TROUVE UN DÉFAUT (n°156)
+
+La plus vieille dette de la campagne : G11 n'avait été rejouée ni à la
+clôture E2 ni à celle de E3, faute d'atteindre le champ de saisie du Kasten.
+Route trouvée : `Profil wählen` → 👑Administrator → ☰ → `Wochenplan` →
+**clic sur le TITRE du chantier** (et non sur une personne, qui ouvre la vue
+Mitarbeiter). Le Kasten s'ouvre : 22 champs, dont deux `k2-manames`.
+
+### Précaution avant la mesure (I4/I5)
+
+G11 exige de vraies frappes dans un champ de plan de production. J'ai saisi
+une chaîne qui ne correspond à **aucun** Mitarbeiter (`ZZZG11`, puis
+`ABCDE`) — donc aucune affectation possible, aucune notification — dans un
+champ **vide** d'un chantier de test, puis remis à vide.
+
+**Vérifié après coup** : les 9 semaines en cache ne contiennent aucune trace,
+les champs sont dans leur état d'origine, la page n'affiche rien de la sonde.
+
+### La mesure
+
+```
+passe 1  ZZZG11 : 17,4 · 27,1 · 17,5 · 999,1 · 1010,5 · 998,7  ms
+passe 2  ABCDE  :   24 ·   25 ·   16 ·    37 · 1000            ms
+réseau pendant la frappe : 0
+```
+
+Les premières frappes tiennent la mesure de E1 (médiane 24,4 ms). Puis
+**une seconde**, à 1 % près — et pas au même caractère d'une passe à
+l'autre, donc **ce n'est pas un seuil de longueur : c'est un minuteur**.
+
+### J'ai mesuré l'instrument avant de croire la mesure
+
+Une valeur aussi ronde que 1000 ms sent le bridage de `setTimeout` en onglet
+masqué. Contrôle exécuté — **six `setTimeout(0)` seuls, sans aucune frappe** :
+
+```
+[0, 0, 0, 0, 0, 0] ms        visibilityState: "hidden"
+```
+
+L'instrument n'est pas bridé. **Le temps vient donc de l'application.**
+
+*C'est la quatrième fois de la journée qu'une vérification m'arrête avant une
+conclusion fausse — sauf qu'ici elle la CONFIRME au lieu de l'annuler. C'est
+le même geste dans les deux sens : mesurer ce avec quoi on mesure.*
+
+### Verdict G11, sans habillage
+
+| moitié de la garde | verdict |
+|---|---|
+| **pas d'E/S pendant la frappe** | ✅ **TIENT** — 0 requête réseau |
+| **latence de frappe** | ❌ **ROMPUE** — ~1000 ms de fil principal bloqué, reproductible |
+
+### DÉFAUT n°156 — une seconde de gel par frappe dans le Kasten
+
+Reproductible sur deux passes, sans réseau, donc **calcul ou écriture
+synchrone**. Piste la plus probable, **non vérifiée et écrite comme telle** :
+`spiegelSchreiben` sérialise la semaine entière dans `localStorage` — une
+écriture synchrone dont le coût grandit avec la taille du plan, et qui
+semble débouncée à ~1 s.
+
+**Je ne l'affirme pas.** La cause exacte demande un profil ; le fait mesuré
+est le gel, pas son origine. Le prochain tick commence par là.
