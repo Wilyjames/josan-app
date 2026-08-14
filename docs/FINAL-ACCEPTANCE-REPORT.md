@@ -1417,3 +1417,45 @@ dit qu'il manque, seule chose vraie, et garde l'identifiant pour retrouver
 l'enregistrement. Vérifié à l'écran (chunk `index-DMpd5S4F.js` confirmé chargé) :
 `⚠ UNBEKANNT · 22ZXQSJ` dans les deux tableaux, `T4-MA-STORNO · 247,50 €` intact
 à côté.
+
+---
+
+## TEST 32 — Mitarbeiter Büro + Baustelle · **PASS** sur la séparation · **une divergence assumée** sur « Gesamt »
+
+Même Mitarbeiter, les deux natures d'heures. Mesuré à l'écran sur
+`T4-MA-STORNO` (7,5 h de chantier déjà présentes, 4 h de bureau ajoutées et
+validées) :
+
+| Mitarbeiter | Baustelle (h) | Baustelle (€) | Büro (h) | Büro (€) |
+|---|---|---|---|---|
+| T4-MA-STORNO | 7,5 | **247,50 €** | 4 | **60,00 €** |
+
+**La séparation est prouvée par les chiffres eux-mêmes.** Le même homme est
+payé 22 €/h sur le chantier (Grundlohn 15 + Zusatz 100 SI 7) **avec** le SZ à
+50 % → 247,50 €. Au bureau, 4 h donnent **60,00 € = 4 × 15 €**, soit le
+Grundlohn **nu**. Si les bases étaient mélangées, le bureau aurait rendu
+4 × 22 = 88 €, ou aurait porté le Zuschlag. C'est exactement la règle affichée :
+« Grundlohn oder Fixgehalt, kein Funktionszusatz, keine Zuschläge ».
+
+Le voisinage le confirme : `T14-MA-B` en Fixgehalt reste à 3000,00 € quelles
+que soient ses heures, sur la même page, sans contaminer les autres lignes.
+
+### La divergence, et pourquoi je n'ai rien corrigé
+
+Le TEST 32 demande d'afficher **Gesamt**. Il n'existe pas — et son absence est
+**délibérée**. `BueroTab.jsx:258` porte la décision, datée :
+
+> « n°143 (09.08) : la colonne « Gesamt » est RETIRÉE. Baustelle et Büro sont
+> deux paies indépendantes, avec deux Nachweise et deux exports ; les
+> additionner suggérait un total qui n'existe dans aucun document officiel. »
+
+La valeur est pourtant calculée : `ventilation()` rend bien
+`gesamt: { stunden, betrag }`. J'ai d'abord pris cela pour un défaut de la
+famille « une valeur que personne ne lit » — puis j'ai lu les quatre lignes
+au-dessus du tableau.
+
+**Le Wortlaut fait foi.** Réintroduire la colonne aurait annulé une décision de
+Wilfrid pour satisfaire un test. Aucune modification n'a été faite.
+**Arbitrage attendu :** soit le TEST 32 accepte que « Gesamt » n'existe pas
+(et la clause tombe), soit le n°143 est révisé — mais c'est un choix métier,
+et il n'appartient pas à cette campagne de le trancher seule.
