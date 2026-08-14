@@ -1726,3 +1726,43 @@ prévu par la règle n°76.
 frappe et confirme que l'adresse est **en Allemagne**, ce que le test exige.
 Refuser une faute de frappe sur une adresse réelle punirait le Mitarbeiter pour
 une lettre.
+
+---
+
+## TEST 38 — Belegverlust · **PASS-MESURE** · écran non joué
+
+Les six clauses du test ont leur mécanisme, et `belegverlustPruefung` les rend
+toutes **explicitement** — ce ne sont pas des effets de bord :
+
+    erzeugtSchuld: false           // jamais une dette automatique
+    inErstattungStatistik: false   // hors des remboursements justifiés
+
+Mesuré sur les cinq cas qui comptent :
+
+| Cas | erlaubt | motif du refus |
+|---|---|---|
+| Tank-Manager, 1ᵉʳ du mois | **true** | — |
+| Tank-Manager, **2ᵉ du même mois** | **false** | `bereits 1× in 2026-08 — Grenze 1/Monat` |
+| **Mitarbeiter normal** | **false** | `Belegverlust kann NUR der Kraftstoff-Manager erfassen` |
+| autre Mitarbeiter, même mois | true | la limite est **par personne**, pas globale |
+| même Mitarbeiter, mois suivant | true | la limite est **mensuelle**, pas définitive |
+
+`erzeugtSchuld` et `inErstattungStatistik` valent `false` dans **les cinq cas**,
+y compris les refus — les clauses ③ et ④ du test ne dépendent donc d'aucune
+branche.
+
+**Archivage** (clause ②) : `belegverlustErfassen` range l'entrée dans
+`S.belegverluste`, marque l'Anfrage (`belegVerlust: true`) et écrit au Verlauf
+(`domaene: "kraftstoff", aktion: "belegverlust"`) avec le motif — qui est
+obligatoire (« Der Grund ist Pflicht »).
+
+Le refus **dit toujours pourquoi**, avec le compte et la limite réglée — c'est
+la leçon du 09.08 (« un refus exige son motif »), appliquée ici : le message
+n'annonce pas « nur EINMAL » en dur mais lit la règle configurée.
+
+### Ce qui n'a PAS été joué
+
+**L'écran.** Enregistrer un Belegverlust demande une *transaction* de carburant
+existante (Anfrage → Freigabe → Auszahlung → Beleg), soit une chaîne complète à
+monter. Je ne l'ai pas fait, donc ce test est **PASS-MESURE**, pas PASS-JOUÉ.
+La logique est mesurée et exhaustive ; le parcours écran reste à jouer.
