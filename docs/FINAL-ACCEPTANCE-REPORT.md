@@ -2245,3 +2245,29 @@ côté de « ↩ Zurücknehmen » et « ✕ Ausgabe stornieren ».
 *Note de méthode :* la première tentative d'extraction a cassé la structure
 JSX. Annulée par `git checkout`, refaite proprement — le fichier n'a jamais été
 déployé dans cet état.
+
+---
+
+## TEST 43 — Destinataire du matériel · **PASS** · les trois cas joués
+
+L'écran sépare les destinataires en deux groupes nommés, **avant** tout choix :
+
+    Auf der Ziel-Baustelle eingeplant   →  ✓ T4-MA-STORNO
+    Andere (Grund Pflicht)              →  Alain Pierre Nguemnang, Alex Nguefack, …
+
+Le libellé du second groupe annonce la règle avant qu'on la heurte.
+
+| Cas du test | Mesure à l'écran |
+|---|---|
+| destinataire **planifié** sur B | transfert effectué (joué au TEST 42 : `T4-MA-STORNO`, marqué ✓) |
+| **non planifié, sans Grund** | **BLOQUÉ** — « Empfänger ist nicht auf der Ziel-Baustelle eingeplant — ein Grund ist Pflicht » |
+| **non planifié, avec Grund** | **AUTORISÉ** — « Transferiert ✓ — Empfänger, Zustand, Grund und Beleg stehen im Journal. », formulaire refermé |
+
+Le champ « Warum NICHT ein Eingeplanter? (Pflicht) » **apparaît de lui-même**
+dès qu'un non-planifié est choisi : la règle se montre au moment où elle
+s'applique, pas après le refus.
+
+*Note d'instrument :* le premier refus n'a laissé aucune trace lisible — le
+toast avait disparu avant ma mesure. Il a fallu capturer le message **dans la
+même évaluation que le clic** pour le lire. Le formulaire resté ouvert était le
+seul indice visible du refus.
