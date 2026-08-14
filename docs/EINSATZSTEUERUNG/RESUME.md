@@ -33,11 +33,9 @@ garde tout le monde et on dit que le fichier est muet ».
 FAUX, pas seulement l'atténuer.
 
 ## DETTES INSCRITES (ne pas maquiller)
-· **Console non concluante** (U2.1) : 4× « MIME text/html » sur des module
-  scripts + 2× ERR_CONNECTION_CLOSED, alors que toutes les requêtes relevées
-  sont en 200. Journal cumulatif, non datable. **Vérifier sur un ONGLET NEUF.**
-  Si ça revient : les anciens chunks disparaissent pendant qu'un client les
-  référence → un utilisateur en pleine saisie perd un écran.
+· ~~Console non concluante~~ — **DETTE LEVÉE** le 14.08 : onglet neuf sur la
+  production, **zéro erreur**. C'était bien un résidu de l'épisode service
+  worker, pas un défaut de déploiement. Vérifié, pas supposé.
 · **G11 sous surveillance** : pic 51,1 ms sur une frappe (médiane 24,4).
   Plus une violation du budget, mais grandira avec la taille des équipes.
 · **U1.5 non joué** : vue Mitarbeiter inatteignable (clics sans effet).
