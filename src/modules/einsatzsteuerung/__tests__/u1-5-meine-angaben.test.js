@@ -1,0 +1,117 @@
+// ============================================================
+//  E1 · U1.5 — « MEINE ANGABEN » : SES FAITS, JAMAIS SON RANG.
+//
+//  Source : KONZEPT-EINSATZSTEUERUNG-360 §7 D3, verbatim —
+//
+//      « Ce qu'il voit (nouveau, et c'est un gain net) — SES FAITS : ses
+//        Scheine et leurs dates d'expiration · son adresse de départ
+//        enregistrée · ses déclarations de disponibilité · ses heures du
+//        mois et de la semaine · ses absences validées. Rien de comparatif.
+//        Un seul écran : "Meine Angaben — 2 unvollständig".
+//
+//        Ce qu'il ne voit pas : le score agrégé, son rang parmi les
+//        candidats, la note 0-100, et tout ce qui le situe par rapport à un
+//        collègue. Le verrou serveur existant (noteSichtbar) N'EST PAS
+//        TOUCHÉ — donc aucune voie de fuite nouvelle n'est ouverte. »
+//
+//  POURQUOI CET ÉCRAN EXISTE. Le blocage n°1 de tout le concept 360°, c'est
+//  la donnée manquante. Les seules personnes capables de la réparer à grande
+//  échelle sont les Mitarbeiter eux-mêmes. Leur montrer LEURS trous est le
+//  programme de qualité le moins cher qui existe — et il n'a aucun effet de
+//  bord social, parce qu'« un homme qui apprend que son ATWS expire le 24.08
+//  n'apprend rien sur son voisin ».
+//
+//  Leur montrer leur RANG, en revanche, transformerait la planification en
+//  classement d'atelier. C'est la ligne que ce banc défend.
+//
+//  Ce banc verrouille la FAMILLE :
+//
+//   F1  la sortie ne contient NI score, NI rang, NI note — à aucune
+//       profondeur, sous aucun nom.
+//   F2  elle ne contient RIEN sur un collègue : rien de comparatif.
+//   F3  chaque trou est nommé ET porte sa réparation.
+//   F4  le compte « N unvollständig » égale le nombre de trous.
+//   F5  un Schein qui expire montre SA DATE — c'est l'information qui fait
+//       agir, pas l'alerte seule.
+//   F6  un dossier complet ne produit aucun trou et compte zéro.
+// ============================================================
+import { describe, it, expect } from "vitest";
+import { meineAngaben, planungsKontext, HINWEIS } from "../logic.js";
+
+const ANNA = { id: "ma-anna", name: "Anna Weber", start: "Beispielweg 7, Rodgau" };
+const BERND = { id: "ma-bernd", name: "Bernd Klein", start: "" };      // sans adresse
+const SD = { mitarbeiter: [ANNA, BERND] };
+const HEUTE = new Date(2026, 7, 14);
+
+const kontext = planungsKontext({
+  stammdaten: SD,
+  qualis: [
+    { maId: "anna-weber", name: "ATWS-Schein", ablauf: "2026-08-24" },
+    { maId: "bernd-klein", name: "Sakra-Schein", ablauf: "2020-01-01" },   // périmé
+  ],
+  antraege: [{ typ: "urlaub", status: "genehmigt", mitarbeiterId: ANNA.id,
+    name: ANNA.name, von: "2026-09-01", bis: "2026-09-05", art: "Urlaub" }],
+  verfuegbarkeit: { [ANNA.id]: { "2026-08-20": "plus" } },
+});
+
+describe("U1.5 — Meine Angaben : ses faits, jamais son rang", () => {
+  const anna = meineAngaben(kontext, ANNA, { heute: HEUTE });
+  const bernd = meineAngaben(kontext, BERND, { heute: HEUTE });
+
+  it("F1 · ni score, ni rang, ni note — à aucune profondeur", () => {
+    for (const r of [anna, bernd]) {
+      const dump = JSON.stringify(r).toLowerCase();
+      for (const interdit of ["score", "rang", "rank", "note", "punkte", "bewertung",
+        "zuverlaessig", "platz", "vergleich"]) {
+        expect(dump, `« ${interdit} » n'a rien a faire dans Meine Angaben`)
+          .not.toContain(interdit);
+      }
+    }
+  });
+
+  it("F2 · rien sur un collègue — rien de comparatif", () => {
+    const dump = JSON.stringify(anna);
+    expect(dump, "le voisin n'apparait pas").not.toContain(BERND.name);
+    expect(dump).toContain(ANNA.name);
+    // et l'inverse
+    expect(JSON.stringify(bernd)).not.toContain(ANNA.name);
+  });
+
+  it("F3 · chaque trou est nommé ET porte sa réparation", () => {
+    expect(bernd.luecken.length).toBeGreaterThan(0);
+    for (const l of bernd.luecken) {
+      expect(l.code, "un trou sans code").toBeTruthy();
+      expect(l.text, "un trou sans motif").toBeTruthy();
+      expect(l.fix, "un constat sans reparation est une plainte").toBeTruthy();
+    }
+    // Bernd n'a pas d'adresse : c'est le trou qu'on attend, nommé
+    expect(bernd.luecken.map((l) => l.code)).toContain(HINWEIS.KEINE_ADRESSE);
+  });
+
+  it("F4 · le compte égale le nombre de trous", () => {
+    expect(bernd.unvollstaendig).toBe(bernd.luecken.length);
+    expect(Number.isInteger(bernd.unvollstaendig)).toBe(true);
+  });
+
+  it("F5 · un Schein montre SA DATE — c'est elle qui fait agir", () => {
+    const scheine = anna.scheine;
+    expect(scheine.length).toBe(1);
+    expect(scheine[0].name).toBe("ATWS-Schein");
+    expect(scheine[0].ablauf, "sans la date, l'alerte ne dit pas quand").toBe("2026-08-24");
+    // il expire bientot, mais il n'est PAS encore perime : on le dit sans
+    // le condamner.
+    expect(scheine[0].abgelaufen).toBe(false);
+
+    const alt = bernd.scheine.find((s) => s.name === "Sakra-Schein");
+    expect(alt.abgelaufen, "celui de 2020 est bien perime").toBe(true);
+    expect(bernd.luecken.map((l) => l.code)).toContain(HINWEIS.ZERTIFIKAT);
+  });
+
+  it("F6 · un dossier complet ne produit aucun trou", () => {
+    const propre = meineAngaben(planungsKontext({ stammdaten: SD }), ANNA, { heute: HEUTE });
+    expect(propre.luecken).toEqual([]);
+    expect(propre.unvollstaendig).toBe(0);
+    // et il rend quand même ses faits : l'écran n'est pas vide quand tout va bien
+    expect(propre.adresse).toBe(ANNA.start);
+  });
+});

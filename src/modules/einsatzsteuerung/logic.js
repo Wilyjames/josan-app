@@ -790,6 +790,71 @@ export function qualitaetsZeilen(wb) {
     .sort((a, b) => (rang[a.ebene] - rang[b.ebene]) || (b.anzahl - a.anzahl));
 }
 
+// ------------------------------------------------------------
+//  U1.5 — « MEINE ANGABEN » : SES FAITS, JAMAIS SON RANG.
+//
+//  §7 D3, verbatim : « Ce qu'il voit — SES FAITS : ses Scheine et leurs
+//  dates d'expiration, son adresse de départ, ses déclarations de
+//  disponibilité, ses heures, ses absences validées. Rien de comparatif. »
+//  Et : « Ce qu'il ne voit pas : le score agrégé, son rang parmi les
+//  candidats, la note 0-100, et tout ce qui le situe par rapport à un
+//  collègue. »
+//
+//  Pourquoi cet écran existe : le blocage n°1 du concept, c'est la donnée
+//  manquante — et les seules personnes capables de la réparer à grande
+//  échelle sont les Mitarbeiter eux-mêmes. Leur montrer LEURS trous est le
+//  programme de qualité le moins cher qui existe, et il n'a aucun effet de
+//  bord social : « un homme qui apprend que son ATWS expire le 24.08
+//  n'apprend rien sur son voisin ».
+//
+//  Cette fonction ne reçoit JAMAIS `noten` et ne calcule aucun classement.
+//  Le verrou serveur `noteSichtbar()` n'est pas touché : la campagne
+//  n'ouvre aucune voie de fuite nouvelle. La garantie ne tient pas à une
+//  promesse mais à ce qui n'est pas écrit ici.
+// ------------------------------------------------------------
+export function meineAngaben(kontext, ma, { heute = new Date() } = {}) {
+  const k = kontext || {};
+  if (!ma) return { name: "", adresse: "", scheine: [], abwesenheiten: [], luecken: [], unvollstaendig: 0 };
+
+  const iso = isoVon(heute);
+  const id = slug(ma.name);
+
+  // Ses titres, avec LEUR DATE — c'est elle qui fait agir, pas l'alerte seule.
+  const scheine = (k.qualis || [])
+    .filter((q) => q && q.maId === id)
+    .map((q) => ({
+      name: q.name || "Zertifikat",
+      ablauf: q.ablauf || "",
+      abgelaufen: !!(q.ablauf && iso && String(q.ablauf) < iso),
+    }));
+
+  // Ses absences validées — les SIENNES, jamais celles d'un autre.
+  const abwesenheiten = (k.antraege || [])
+    .filter((a) => a && (a.typ === "urlaub" || a.typ === "krank") && a.status === "genehmigt"
+      && (clean(a.mitarbeiterId) ? clean(a.mitarbeiterId) === ma.id : norm(a.name) === norm(ma.name)))
+    .map((a) => ({ art: a.typ === "krank" ? "Krank" : "Urlaub genehmigt", von: a.von, bis: a.bis || a.von }));
+
+  const adresse = clean(ma.start);
+
+  // Ses trous, nommés, avec leur réparation. Rien d'autre.
+  const luecken = [];
+  if (!adresse) {
+    luecken.push({ code: HINWEIS.KEINE_ADRESSE, text: "Keine Startadresse hinterlegt",
+      fix: REPARATUR[HINWEIS.KEINE_ADRESSE] });
+  }
+  for (const s of scheine.filter((x) => x.abgelaufen)) {
+    luecken.push({ code: HINWEIS.ZERTIFIKAT, text: s.name, ablauf: s.ablauf,
+      fix: REPARATUR[HINWEIS.ZERTIFIKAT] });
+  }
+
+  return {
+    name: clean(ma.name),
+    adresse, scheine, abwesenheiten,
+    verfuegbarkeit: (k.verfuegbarkeit || {})[ma.id] || {},
+    luecken, unvollstaendig: luecken.length,
+  };
+}
+
 // La cellule vide, en un seul endroit. Elle était écrite à la main dans six
 // fichiers ; deux d'entre eux servent à EFFACER une case (`delP`, « Tag
 // leeren ») et auraient laissé l'identifiant derrière eux — une case sans

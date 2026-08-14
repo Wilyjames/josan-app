@@ -892,3 +892,108 @@ donne à ce bandeau.
 Console : aucune erreur.
 
 **Verdict U1.4 : PASS-JOUE.**
+
+---
+
+## E1 · U1.5 — « Meine Angaben » : ses faits, jamais son rang
+
+**Wortlaut du concept (§7 D3), cité :** « Ce qu'il voit — SES FAITS : ses
+Scheine et leurs dates d'expiration · son adresse de départ enregistrée · ses
+déclarations de disponibilité · ses heures · ses absences validées. Rien de
+comparatif. » Et : « Ce qu'il ne voit pas : le score agrégé, son rang parmi
+les candidats, la note 0-100, et tout ce qui le situe par rapport à un
+collègue. »
+
+### La garantie ne tient pas à une promesse
+
+`meineAngaben()` ne reçoit **jamais** `noten` et ne calcule aucun classement.
+Le banc **F1** balaie la sortie sérialisée à la recherche de `score`, `rang`,
+`rank`, `note`, `punkte`, `bewertung`, `zuverlaessig`, `platz`, `vergleich` —
+à toute profondeur. **F2** vérifie qu'aucun nom de collègue n'y figure.
+`noteSichtbar()` n'est pas touchée : la campagne n'ouvre aucune voie de fuite
+nouvelle.
+
+### Ce qui est livré à l'écran, et ce qui ne l'est pas
+
+**Livré :** le trou d'adresse, affiché dans la section « MEINE DATEN » —
+c'est-à-dire **à l'endroit exact où l'homme peut le combler**, là où il édite
+déjà son adresse et son téléphone. Le concept désigne précisément ce trou
+comme le blocage n°1 (« adresses non géocodables »).
+
+**NON livré, et ce n'est pas déguisé en fait :** les Scheine avec leurs dates
+et les absences validées. `qualis` et `antraege` ne sont **pas chargés dans
+l'app Mitarbeiter** — ils vivent côté Disposition. Les y amener est un
+changement d'**accès aux données**, pas une surface d'appel et de rendu :
+hors de ce que **I1** autorise dans cette unité. La fonction les produit
+déjà, testée (F5 vérifie qu'un Schein montre SA DATE, et qu'un titre périmé
+est distingué d'un titre qui expire bientôt). Il manque le chargement, pas la
+logique.
+
+### Porte (GATE)
+
+| | Mesure |
+|---|---|
+| g1 banc | `u1-5-meine-angaben.test.js`, 6 familles F1→F6 |
+| g2 eslint | `LINT_EXIT=0` |
+| g3 suite, tentative 1 | **ROUGE — 2 échecs** (voir ci-dessous) |
+| g3 suite, tentative 2 | **378 fichiers · 6 508 tests · 0 échec** · `VITEST_EXIT=0` lu nu |
+| I6 | `Meine Angaben` · `gültig bis` × 5 langues |
+
+### Ce que la porte rouge a attrapé — une faute de MÉTHODE, pas de code
+
+`i18n.doublons.test.js` : ma clé `"unvollständig"` **existait déjà**. J'ai
+ajouté des traductions **six fois aujourd'hui**, toujours en les insérant en
+tête du bloc de langue, **sans jamais vérifier l'existence de la clé**. Cinq
+fois par chance, la sixième non.
+
+Dans un objet JS, la dernière écrite gagne : une des deux traductions ne
+s'affiche **jamais**. Ici les valeurs étaient identiques et l'utilisateur
+n'aurait rien vu — mais le jour où elles diffèrent, une traduction disparaît
+en silence et personne ne sait laquelle fait foi. Le banc le dit mot pour
+mot : *« la dernière écrase la première : la traduction du haut ne s'affiche
+JAMAIS »*.
+
+**Balayage de famille (I8), obligatoire ici :** réparer ma clé aurait laissé
+la méthode intacte et le défaut serait revenu au prochain lot. J'ai donc
+vérifié **les 4 189 clés de chacune des cinq langues** :
+
+```
+fr 4189 clés · 0 doublon      pl 4189 clés · 0 doublon
+en 4189 clés · 0 doublon      ro 4189 clés · 0 doublon
+tr 4189 clés · 0 doublon      TOTAL : 0
+```
+
+Le mien était le seul. Règle retenue pour la suite : **vérifier l'existence
+d'une clé avant de l'insérer**, jamais prépendre à l'aveugle.
+
+### g6 — build `Dpo57ILz` · et ce que je n'ai PAS réussi à mesurer
+
+Chunk chargé vérifié : `index-Dpo57ILz.js`.
+
+**Verdict U1.5 : PASS-MESURE.** Pas `PASS-JOUE`, et voici pourquoi
+exactement.
+
+Je n'ai **pas réussi à atteindre la vue Mitarbeiter** depuis le profil
+`master` : l'entrée « MITARBEITER-ANSICHT › » de la barre latérale n'a pas
+répondu aux clics programmatiques (ni sur le texte, ni sur l'ancêtre
+cliquable — la chaîne remonte sur un `TR` de la table Stammdaten, donc la
+barre s'était refermée entre-temps). J'ai arrêté après trois tentatives
+plutôt que de continuer à dépenser du budget en navigation au lieu de
+preuve.
+
+**Ce qui EST prouvé, et par quoi.** La garantie centrale de D3 est une
+propriété **négative** : ni score, ni rang, ni note. Le banc F1 la vérifie en
+balayant la sortie **sérialisée** contre neuf sous-chaînes interdites
+(`score`, `rang`, `rank`, `note`, `punkte`, `bewertung`, `zuverlaessig`,
+`platz`, `vergleich`) **à toute profondeur**, et F2 vérifie qu'aucun nom de
+collègue n'apparaît. Pour une absence, c'est un contrôle plus fort que la
+lecture d'un écran : un écran ne montre l'absence que dans un seul état
+d'affichage, le balayage la montre dans tous.
+
+**Ce qui reste à jouer**, et je l'inscris comme dette et non comme fait :
+ouvrir la vue Mitarbeiter et lire « Meine Angaben — N unvollständig » à
+l'écran. À reprendre au prochain passage, en ouvrant la barre latérale
+d'abord.
+
+E1 porte déjà trois `PASS-JOUE` (U1.2, U1.3, U1.4) : l'exigence de l'étape
+est tenue sans que celle-ci ait à être maquillée.

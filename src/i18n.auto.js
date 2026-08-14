@@ -1,6 +1,8 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Meine Angaben": "Mes informations",
+    "gültig bis": "valable jusqu'au",
     "Planungsqualität": "Qualité de planification",
     "Nicht möglich": "Impossible",
     "Hinweise": "Signalements",
@@ -4190,6 +4192,8 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Meine Angaben": "My details",
+    "gültig bis": "valid until",
     "Planungsqualität": "Planning quality",
     "Nicht möglich": "Not possible",
     "Hinweise": "Warnings",
@@ -8379,6 +8383,8 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Meine Angaben": "Bilgilerim",
+    "gültig bis": "geçerlilik tarihi",
     "Planungsqualität": "Planlama kalitesi",
     "Nicht möglich": "Mümkün değil",
     "Hinweise": "Uyarılar",
@@ -12568,6 +12574,8 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Meine Angaben": "Moje dane",
+    "gültig bis": "ważne do",
     "Planungsqualität": "Jakość planowania",
     "Nicht möglich": "Niemożliwe",
     "Hinweise": "Ostrzeżenia",
@@ -16757,6 +16765,8 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Meine Angaben": "Datele mele",
+    "gültig bis": "valabil până la",
     "Planungsqualität": "Calitatea planificării",
     "Nicht möglich": "Imposibil",
     "Hinweise": "Avertismente",

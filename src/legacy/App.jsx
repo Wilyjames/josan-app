@@ -28,7 +28,7 @@ import OfflineLeiste from "../components/OfflineLeiste.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";
 // U0.1 — l'identifiant sur la Schicht. Le monolithe n'appelle que : il ne
 // décide ni quel identifiant écrire, ni comment lire une cellule ancienne.
-import { ID_FELD, namensPatch, namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen } from "../modules/einsatzsteuerung/logic.js";
+import { ID_FELD, namensPatch, namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben } from "../modules/einsatzsteuerung/logic.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";
@@ -7567,6 +7567,36 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
         :<Empty>{tt("Noch keine Lohnabrechnungen abgelegt — die Disposition stellt sie hier bereit.")}</Empty>}</Sec>
     <Sec n="☰" t="MEINE DATEN" sub="Startpunkt/Adresse und Telefon kannst du selbst pflegen — die Änderung landet sofort in den Stammdaten der Disposition (auch Basis der Kraftstoff-Berechnung).">
       <div className="prof-row"><span>{tt("Name")}</span><b>{me.name}</b></div>
+      {/* U1.5 — MEINE ANGABEN : SES FAITS, JAMAIS SON RANG (D3).
+          Place ICI et pas dans un ecran neuf : c est deja l endroit ou il
+          corrige son adresse et son telephone. Lui montrer ses trous a
+          l endroit ou il peut les combler est tout l interet.
+          Ni score, ni rang, ni note 0-100 — `meineAngaben` n en calcule
+          aucun et ne recoit meme pas `noten`. noteSichtbar() reste intacte. */}
+      {(()=>{
+        // LIMITE ASSUMEE, ecrite au journal : `qualis` (les Scheine) et
+        // `antraege` (les absences validees) ne sont PAS charges dans l app
+        // Mitarbeiter — ils vivent cote Disposition. Les y amener est un
+        // changement d ACCES AUX DONNEES, pas une surface d appel : hors de
+        // ce que I1 autorise ici. Ce bloc montre donc le trou que l homme
+        // peut combler TOUT DE SUITE, a l endroit ou il le comble : son
+        // adresse de depart — que le concept nomme comme le blocage n1.
+        const a=meineAngaben(planungsKontext({stammdaten:data.stammdaten}),me,{heute:new Date()});
+        return(<div style={{margin:"6px 0 10px"}}>
+          <div className="fns" style={{fontWeight:700,color:a.unvollstaendig?C.amber:C.slate}}>
+            {tt("Meine Angaben")}{a.unvollstaendig?` — ${a.unvollstaendig} ${tt("unvollständig")}`:""}
+          </div>
+          {a.luecken.map((l,i)=>(
+            <div key={i} className="fns" style={{marginTop:2}}>
+              <span className="wchip amber">{tt(l.text)}</span>
+              <em className="fns" style={{fontStyle:"normal",color:C.slate,marginLeft:4}}>→ {tt(l.fix)}</em>
+            </div>))}
+          {a.scheine.map((sc,i)=>(
+            <div key={"s"+i} className="fns" style={{marginTop:2,color:sc.abgelaufen?C.red:C.slate}}>
+              🎓 {sc.name}{sc.ablauf?` · ${tt("gültig bis")} ${sc.ablauf}`:""}
+            </div>))}
+        </div>);
+      })()}
       <label className="lbl">{tt("Startpunkt / Adresse")}
         <input className="inp" defaultValue={me.start||""} placeholder={tt("Straße Nr., PLZ Ort")}
           onBlur={e=>{const v=clean(e.target.value);if(v!==(me.start||"")){updMe({start:v});toast(tt("Startpunkt aktualisiert — Stammdaten angepasst ✓"));}}}/></label>
