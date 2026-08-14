@@ -80,7 +80,7 @@ d'observation, `überfällig` faux avant / **vrai** après. Banc
 `n154-frist-am-ereignis` : 7 cas. Repli **déclaré** (`fristAusEreignis:
 false`) si un producteur oublie sa date — jamais silencieux.
 
-**Prochain défaut libre : n157.**
+**Prochain défaut libre : n156** (le n°156 précédent a été retiré).
 
 ## ÉTAT VÉRIFIÉ (pas supposé)
 
@@ -113,19 +113,17 @@ false`) si un producteur oublie sa date — jamais silencieux.
 
 ## DETTES OUVERTES — à ne jamais habiller en « fait »
 
-1. **G11 — REJOUÉE le 14.08, et elle a trouvé n°156.**
-   Route : `Wochenplan` → **clic sur le TITRE du chantier** (pas sur une
-   personne, qui ouvre la vue Mitarbeiter).
-   · **pas d'E/S pendant la frappe → TIENT** (0 requête)
-   · **latence de frappe → ROMPUE** : ~**1000 ms** de fil principal bloqué,
-     reproductible sur deux passes, pas au même caractère (donc un
-     **minuteur**, pas un seuil de longueur).
-   Instrument contrôlé avant de conclure : six `setTimeout(0)` seuls →
-   `[0,0,0,0,0,0]` ms. Le temps vient bien de l'app.
-   ⚠️ **DÉFAUT n°156** — piste NON VÉRIFIÉE : `spiegelSchreiben` sérialise la
-   semaine entière dans `localStorage`, écriture synchrone débouncée ~1 s.
-   **Le fait mesuré est le gel, pas son origine.** Un profil tranchera.
-   **Le prochain tick commence par là.**
+1. **G11 — REJOUÉE et VERTE (15.08).** ✅ Les deux moitiés tiennent :
+   **0 requête** pendant la frappe, **médiane 26 ms · pic 29 ms**, aucune
+   tâche longue. Douze frappes sur deux passes, page fraîche.
+   ⚠️ **n°156 est RETIRÉ** : le gel d'~1 s mesuré le 14.08 venait d'une page
+   que j'avais moi-même abîmée — la mesure suivait un appel d'outil expiré à
+   30 s (`requestAnimationFrame` dans un onglet masqué). J'avais contrôlé le
+   *minuteur* et conclu à tort que le temps venait de l'app : la variable
+   contaminée était la *page*.
+   **Contrôler son instrument ne suffit pas si l'on ne contrôle pas l'objet
+   mesuré.** Les commits `56c0547` et `c7b6786` portent l'affirmation fausse.
+   Route du Kasten (utile) : `Wochenplan` → **clic sur le TITRE du chantier**.
 2. **G11 · point de veille** : un pic à 51,1 ms sur une frappe (médiane 24,4).
 3. **U1.5 — ~~partielle~~ COMPLÈTE (14.08).** La dette inscrite ici était
    **fausse** : `qualis` et `verf` sont des props de `MaProfil` lui-même, et

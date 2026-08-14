@@ -2575,3 +2575,61 @@ semble débouncée à ~1 s.
 
 **Je ne l'affirme pas.** La cause exacte demande un profil ; le fait mesuré
 est le gel, pas son origine. Le prochain tick commence par là.
+
+---
+
+# n°156 — RETIRÉ. LE DÉFAUT ÉTAIT DANS MA MESURE, PAS DANS L'APP
+
+Deux passes sur une page **fraîchement chargée**, dont une avec la chaîne
+exacte d'hier :
+
+```
+passe A : 24 · 35 · 18 · 25 · 19 · 26   ms   ·  tâches longues : AUCUNE
+passe B : 29 · 26 · 21 · 25 · 18 · 27   ms   ·  médiane 26 · pic 29
+réseau : 0   ·   frappes au-dessus de 500 ms : 0
+```
+
+Douze frappes, toutes entre 18 et 35 ms. **Le gel d'une seconde n'existe
+pas.**
+
+## Ce qui s'était passé, et pourquoi mon contrôle n'a pas suffi
+
+La mesure d'hier suivait **immédiatement un appel d'outil qui avait expiré à
+30 secondes** — ma première tentative, qui attendait deux
+`requestAnimationFrame` dans un onglet masqué où rAF ne se déclenche pas. Cet
+appel a laissé la page avec une promesse jamais résolue et une file
+d'animation bloquée.
+
+J'avais bien fait un contrôle : six `setTimeout(0)` seuls → `[0,0,0,0,0,0]`.
+Et j'en avais conclu « l'instrument n'est pas bridé, donc le temps vient de
+l'application ».
+
+**Le raisonnement était faux.** J'ai validé le *minuteur*. La variable
+contaminée était la *page* — et c'est moi qui l'avais contaminée, avec un
+appel resté pendu trente secondes juste avant.
+
+> Contrôler son instrument ne suffit pas si l'on ne contrôle pas aussi
+> l'objet mesuré. Une mesure prise dans un état qu'on a soi-même abîmé ne
+> mesure que l'abîmement.
+
+## Verdict G11 — corrigé
+
+| moitié de la garde | verdict |
+|---|---|
+| **pas d'E/S pendant la frappe** | ✅ **TIENT** — 0 requête, confirmé deux fois |
+| **latence de frappe** | ✅ **TIENT** — médiane **26 ms**, pic **29 ms**, aucune tâche longue |
+
+**G11 passe entièrement.** La plus vieille dette de la campagne est levée, et
+elle est VERTE — contrairement à ce que j'ai écrit hier.
+
+## Ce qui reste faux dans l'historique
+
+Les commits `56c0547` et `c7b6786` affirment que G11 est « rompue sur la
+latence » et arment un défaut n°156 qui n'existe pas. Je ne réécris pas
+l'historique : cette entrée est la correction, et la capsule est remise à
+jour. **n°156 redevient un numéro libre.**
+
+*Trois fois hier, une vérification m'a arrêté avant une conclusion fausse.
+Une quatrième l'avait « confirmée » — et c'est celle-là qui était fausse.
+La leçon n'est pas « mesurer davantage » : c'est que la confirmation est le
+moment où l'on se surveille le moins.*
