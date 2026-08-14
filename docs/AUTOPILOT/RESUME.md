@@ -24,9 +24,8 @@ blocage + message + retour étape ①. Je n'ai pas pu l'ATTEINDRE.
 ## Ensuite
 
     TEST 38  Belegverlust — puis 39..60.
-    TEST 38+ Belegverlust, puis la suite jusqu'à 60.
 
-    spec = $SCRATCH/spec60.txt · lire : awk '/# TEST 37/,/# TEST 38/' …
+    spec = $SCRATCH/spec60.txt · lire : awk '/# TEST 38/,/# TEST 39/' …
 
 ## Défauts trouvés et corrigés cette session
 
@@ -71,9 +70,9 @@ blocage + message + retour étape ①. Je n'ai pas pu l'ATTEINDRE.
 
 ## Trois derniers commits
 
+    6e87574  capsule autopilot : curseur 38, n140 consigne
+    e19e3e2  DEFAUT n140 : le repli de geocodage rouvrait la frontiere
     f3a5d36  TEST 36 : NON CONCLU — la regle existe, je n ai pas pu l atteindre
-    a17d1f0  TEST 35 (OCR Multitank) : PASS-MESURE
-    9a964d8  DEFAUT n139 : une Tank-Anfrage accepte enfin plusieurs documents
 
 ## Leçons
 
