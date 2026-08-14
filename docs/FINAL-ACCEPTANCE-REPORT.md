@@ -2800,3 +2800,70 @@ Handlung » distingue la position qui exige une décision de celle qui n'en
 demande aucune. Et la position annulée n'est ni effacée ni silencieuse : elle
 reste au plan, comptée dans les trois positions de la semaine, visible avec
 son article et sa quantité.
+
+---
+
+## TEST 49 — Unterkunft · **PASS-JOUÉ**
+
+*Wortlaut :* « Crée une Unterkunft. Configure : adresse ; Baustelle ; capacité ;
+Mitarbeiter ; période ; coût ; paiement ; Auslauf. Vérifie la colonne
+Unterkunft avec symbole maison dans l'Einsatzplanung. »
+
+**Hypothèse adverse.** Huit champs à configurer, donc huit occasions qu'un
+champ soit saisi et jamais relu ; et la clause finale porte sur un AUTRE écran
+que celui de la saisie — c'est là qu'un lien se rompt sans bruit.
+
+Module trouvé **vierge** (« Noch keine Unterkunft angelegt »), donc terrain
+propre. AVANT : `KAPAZITÄT 0/0 · MIETE 0,00 € · LEERSTAND 0,00 € · FRIST 0`.
+
+**Les huit champs, relus à l'écran :**
+
+| Wortlaut | Saisi | Relu |
+|---|---|---|
+| adresse | Bahnhofstr. 12, 67346 Speyer | `📍 Bahnhofstr. 12, 67346 Speyer` |
+| Baustelle | T12-C | `🏗 T12-C` |
+| capacité | 4 | `0/4 BELEGT` · `🛏 4 Plätze frei` |
+| Mitarbeiter | T4-MA-STORNO | ligne `WER` + source `maId 74mhuf0` |
+| période | 01.02 → 31.03.2027 | inputs date = `2027-02-01` / `2027-03-31` |
+| coût | 900 | `900,00 €/MONAT` |
+| paiement | 2027-02 · 900 € | `2027-02: 900,00 €`, bezahltAm 2026-08-14, akteur Administrator |
+| Auslauf | 31.03.2027 | `📄 Vertrag 2027-02-01 → 2027-03-31` |
+
+**La clause finale — le lien entre deux écrans — tient.** Dans
+l'Einsatzplanung, KW 07/2027, carte T12-B du mardi dépliée, la ligne du
+Mitarbeiter :
+
+    FUNKTION | GEMELDET ALS  | ABGERECHNET | 🏠                        | 🚗
+    100 SI   | T4-MA-STORNO  | —           | 🏠 P-TEST49-Unterkunft    | on
+
+L'en-tête de colonne porte son intention : *« Unterkunft — wo schläft er an
+diesem Tag »*.
+
+**Deux indicateurs à 0 qui sont justes, et vérifiés comme tels :**
+`0/4 BELEGT` et `100 % leer (heute)` — l'hébergement court en 2027, nous
+sommes en août 2026 ; personne n'y dort aujourd'hui. Et `VERTRÄGE: FRIST IM
+BLICK 0` — ce compteur se fonde sur les **contrats formels** de l'onglet
+« Verträge & Zahlungen » avec leur `kuendigungsfristTage` ;
+`kuendigungsDeadline` rend `null` sans l'un des deux (logic.js:712-718). Sans
+contrat formel, 0 est la bonne valeur, pas un compteur mort.
+
+L'Übersicht réagit correctement au reste : `MIETE 900,00 €`, `LEERSTAND
+(BEZAHLT, UNBEWOHNT) 900,00 €`, et l'optimisation signale d'elle-même
+« LEER — 900,00 €/Monat für niemanden ».
+
+### Note d'instrument — trois faux positifs évités dans ce seul tick
+
+`innerText` ne montre **jamais** la valeur d'un champ de formulaire. Trois
+fois de suite j'ai cru voir un défaut :
+
+1. la ligne d'hébergement affichait `T4-MA-STORNO | (vide) | (vide)` —
+   les dates étaient dans des `<input type="date">` : `2027-02-01` /
+   `2027-03-31`, et la source les confirmait ;
+2. « zéro symbole maison » dans le Wochenplan — la carte était **repliée**,
+   la colonne 🏠 vit dans le tableau déplié ;
+3. la ligne du Mitarbeiter rendait `— Funktion — | 100 SI | 150 SA | …` —
+   c'était la liste des options d'un `<select>`, pas une valeur.
+
+Dans cette application, les valeurs vivent dans des champs, pas dans le texte.
+Toute mesure d'écran doit lire `input.value` / `select.selectedIndex`, et
+déplier avant de compter.
