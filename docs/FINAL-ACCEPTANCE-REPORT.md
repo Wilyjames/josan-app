@@ -1970,3 +1970,45 @@ Les quatorze y sont, y compris `auf Baustelle angekommen` et
 abrégés du test.
 
 *Objet de test créé :* `P-TEST40-Kegel` (10 Stück), à nettoyer en fin de campagne.
+
+---
+
+## TEST 42 — Umbuchung Baustelle A → B · **EN COURS** — première moitié jouée
+
+### Ce qui est joué et mesuré
+
+Article de test `P-TEST40-Kegel` (`M-DAFD86`, 10 Stück) sorti du lager vers la
+**Baustelle A**, par le chemin réel de l'app (Material → 📷 QR-Verfolgung →
+📦 Artikel → « Ausgeben » → « ➡ Materialausgabe starten »).
+
+Le formulaire d'Ausgabe demande, et c'est déjà une réponse à trois clauses du
+test :
+
+| Champ | Valeur posée | Clause couverte |
+|---|---|---|
+| **BAUSTELLE (AUS DER EINSATZPLANUNG)** | `T12-A` | **Einsatztabelle** — les 13 chantiers proposés viennent du plan, pas d'une liste libre |
+| MENGE * (max 10) | `4` | stock |
+| WER NIMMT ES MIT? (für die Rückgabe) | `T4-MA-STORNO` | **responsable** |
+| ÜBERGABEART · ZUSTAND BEI AUSGABE * | — | traçabilité de l'état à la sortie |
+
+Puis « ✓ Ausgabe verbindlich buchen ».
+
+**Le stock a suivi immédiatement**, mesuré à l'écran :
+
+    AVANT   P-TEST40-Kegel · 10 im Lager · 0 draußen
+    APRÈS   P-TEST40-Kegel · **6 im Lager · 4 draußen**
+
+C'est la troisième confirmation du temps réel du TEST 40, cette fois sur un
+**mouvement** et non sur une création.
+
+### Ce qui reste
+
+Le **transfert A → B** lui-même (`T12-A` → `T12-B`), et avec lui les cinq
+clauses restantes : emplacement après transfert, Baustelle mise à jour,
+historique, date, heure. Je n'ai pas encore localisé le geste d'Umbuchung dans
+l'interface — le mot `umgebucht` existe comme statut (filtre de
+l'ECHTZEIT-ÜBERSICHT, et `bestandslage.js` le classe en « unterwegs »), donc la
+fonction existe ; reste à trouver par où on la déclenche.
+
+*Objets de test :* `P-TEST40-Kegel` — dont **4 pièces sont maintenant sorties
+sur T12-A au nom de T4-MA-STORNO**, à rentrer au lager lors du nettoyage.
