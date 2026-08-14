@@ -36,7 +36,7 @@
 //   F6  un dossier complet ne produit aucun trou et compte zéro.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { meineAngaben, planungsKontext, HINWEIS } from "../logic.js";
+import { meineAngaben, planungsKontext, HINWEIS, LAGE } from "../logic.js";
 
 const ANNA = { id: "ma-anna", name: "Anna Weber", start: "Beispielweg 7, Rodgau" };
 const BERND = { id: "ma-bernd", name: "Bernd Klein", start: "" };      // sans adresse
@@ -127,6 +127,57 @@ describe("U1.5 — Meine Angaben : ses faits, jamais son rang", () => {
       expect(r.luecken.map((l) => l.code)).toContain(HINWEIS.PERSON_UNKLAR);
       expect(r.luecken.find((l) => l.code === HINWEIS.PERSON_UNKLAR).fix).toBeTruthy();
     }
+  });
+
+  // ---- complement 14.08 : les trois faits que le contrat demande et que
+  //      j'avais laisses non cables, puis non benches. La PRODUCTION ne peut
+  //      pas les prouver (0 quali, 0 disponibilite declaree au 14.08.2026) —
+  //      donc le banc est la SEULE preuve, et il doit etre explicite.
+  it("F8 · ses absences validées s'affichent — les SIENNES, avec leurs dates", () => {
+    expect(anna.abwesenheiten).toHaveLength(1);
+    expect(anna.abwesenheiten[0]).toMatchObject({ von: "2026-09-01", bis: "2026-09-05" });
+    expect(anna.abwesenheiten[0].art).toMatch(/Urlaub/);
+    // Bernd n'a rien : on ne lui montre pas celle d'Anna.
+    expect(bernd.abwesenheiten, "rien de comparatif, rien d'autrui").toHaveLength(0);
+  });
+
+  it("F9 · ses jours déclarés : à venir seulement, et triés", () => {
+    // C'est le seul fait de cette liste qu'il pilote lui-meme. Les jours
+    // PASSES ne servent a rien : il ne peut plus rien y changer.
+    const avecPasse = planungsKontext({
+      stammdaten: SD,
+      verfuegbarkeit: { [ANNA.id]: {
+        "2026-08-02": "plus",     // passe -> ecarte
+        "2026-08-25": "nein",
+        "2026-08-20": "plus",
+        "2026-08-22": "frei",     // ni souhait ni refus -> pas une declaration
+      } },
+    });
+    const r = meineAngaben(avecPasse, ANNA, { heute: HEUTE });
+    expect(r.verfuegbarTage.map((v) => v.tag)).toEqual(["2026-08-20", "2026-08-25"]);
+    expect(r.verfuegbarTage[0].wunsch, "« plus » = il veut travailler").toBe(true);
+    expect(r.verfuegbarTage[1].wunsch, "« nein » = indisponible").toBe(false);
+  });
+
+  it("F10 · ses heures : LUES, et `unbekannt` plutôt que 0 quand on ne sait pas", () => {
+    // Un 0 dirait « il n'a pas travaille ». Un `unbekannt` dit « on ne sait
+    // pas » — et c'est G2 applique aux heures de quelqu'un, ce qui n'est pas
+    // un detail : ce chiffre finit sur une fiche de paie.
+    expect(anna.stunden.wert, "non cablees").toBe(null);
+    expect(anna.stunden.lage).toBe(LAGE.UNBEKANNT);
+
+    const cable = planungsKontext({ stammdaten: SD, stunden: 15 });
+    const r = meineAngaben(cable, ANNA, { heute: HEUTE });
+    expect(r.stunden.wert).toBe(15);
+    expect(r.stunden.lage).not.toBe(LAGE.UNBEKANNT);
+
+    // …et un vrai zero reste un zero : quelqu'un en arret maladie toute la
+    // semaine a bien 0 heure comptee. C'est l'ABSENCE de donnee qui devient
+    // `unbekannt`, pas la valeur nulle.
+    const zero = meineAngaben(planungsKontext({ stammdaten: SD, stunden: 0 }),
+      ANNA, { heute: HEUTE });
+    expect(zero.stunden.wert).toBe(0);
+    expect(zero.stunden.lage).not.toBe(LAGE.UNBEKANNT);
   });
 
   it("F6 · un dossier complet ne produit aucun trou", () => {

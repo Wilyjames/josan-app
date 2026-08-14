@@ -2327,3 +2327,64 @@ qui *a l'air* de marcher — appliqué cette fois à mon propre travail. La règ
 que j'avais écrite trois fois sans me l'appliquer :
 
 > **Une lecture n'est pas une exécution.**
+
+## U1.5 — vérification à l'écran, et ce que la production NE peut PAS prouver
+
+Build `BCzFvc82`, en production, deux Mitarbeiter réels :
+
+**`T4-MA-STORNO`**
+```
+Meine Angaben — 1 unvollständig
+KEINE STARTADRESSE HINTERLEGT→ Adresse in den Stammdaten hinterlegen
+⏱ 15 Stunden gesamt
+```
+
+**`T14-MA-C`** (en arrêt maladie)
+```
+Meine Angaben — 1 unvollständig
+KEINE STARTADRESSE HINTERLEGT→ Adresse in den Stammdaten hinterlegen
+🏖 Krank · 2026-08-17 – 2026-08-21
+⏱ 0 Stunden gesamt
+```
+
+Son absence à lui, avec ses dates. Et les heures sont réelles : 15 h pour
+l'un, 0 h pour celui qui est en arrêt toute la semaine — **un vrai zéro, pas
+un `unbekannt` déguisé.**
+
+### Ce que je ne peux PAS affirmer, et pourquoi
+
+Mesure faite sur les données de production :
+
+| | |
+|---|---|
+| `qualis` | **0** — personne n'a de Nachweis |
+| disponibilités déclarées | **0 personne** |
+| absences validées | **3** |
+
+Donc **les chemins « Scheine » et « disponibilité » ne sont pas prouvables à
+l'écran** : il n'y a rien à afficher. Les voir vides ne prouve que l'absence
+de plantage, pas le fonctionnement.
+
+Je ne les écris donc **pas** `PASS-JOUÉ`. Le banc est leur seule preuve — et
+il devait être explicite. Il ne l'était pas : `verfuegbarkeit` n'y était
+qu'une fixture, et **`stunden` n'était pas benché du tout** (j'avais ajouté
+le champ sans le couvrir). Trois cas ajoutés :
+
+- **F8** les absences : les siennes, avec leurs dates, et rien d'autrui ;
+- **F9** les jours déclarés : à venir seulement, triés, et `frei` n'est pas
+  une déclaration ;
+- **F10** les heures : `unbekannt` quand on ne sait pas, **jamais 0** — mais
+  un vrai zéro reste un zéro. C'est l'**absence de donnée** qui devient
+  `unbekannt`, pas la valeur nulle. G2 appliqué aux heures de quelqu'un, et
+  ce n'est pas un détail : ce chiffre finit sur une fiche de paie.
+
+### Verdict par élément du contrat
+
+| demandé | verdict |
+|---|---|
+| adresse | **PASS-JOUÉ** |
+| absences | **PASS-JOUÉ** (`T14-MA-C`) |
+| heures | **PASS-JOUÉ** (15 h et 0 h, deux personnes) |
+| Scheine + expiration | **PASS-MESURE** — 0 quali en production |
+| disponibilité | **PASS-MESURE** — 0 déclaration en production |
+| jamais note ni rang | **PASS structurel** — `meineAngaben` ne reçoit pas `noten` |
