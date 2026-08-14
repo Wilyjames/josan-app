@@ -25,6 +25,7 @@ Ce rapport se remplit **au fur et à mesure**. Il n'est complet qu'au TEST 60.
 | 10 | Confirmation d'une Schicht | **PASS** | Avant : `0/1 bestätigt · 0:00 h` — le Lohn ne compte que le confirmé (`nurBestaetigt: true`) · après : **`1/1 · 7:30 h`** · Tank verrouillé **deux fois** (sélection + envoi) avec message et chemin | Aucune |
 | 11 | Confirmation après la Schicht | **PASS** | MA refusé : « Die Schicht ist vorbei — nachträglich bestätigt nur die Einsatzleitung » · board EL : `WER HAT NICHT BESTÄTIGT (1)` + `⌛ SCHICHT LIEGT IN DER VERGANGENHEIT — NUR DER EINSATZLEITER KANN NOCH NACHTRAGEN` + `💬 Rückmeldung erfassen`, motif obligatoire | Aucune |
 | 12 | Confirmation de toute la semaine | **PASS** | 3 Schichten → `✓✓ Ganze Woche bestätigen` → **`1/1 · 22:30 h`** · 4ᵉ ajoutée après → **`0/1 · 22:30 h`** et `30:00 h geplant` : les 22:30 h confirmées **ne bougent pas**, la nouvelle reste à confirmer | Aucune |
+| 13 | Team vom Vortag | **PASS** | Modifs posées (`08:00-16:00 → 05:00-13:00`, `100 SI → 150 SA`, `abgerechnet als`) · `Team vom Vortag` appliqué : **rien écrasé** · après rechargement, les trois valeurs identiques en base | Aucune |
 
 ---
 
@@ -691,3 +692,44 @@ C'est cohérent avec la commande : `wocheBestaetigen` reçoit `faellige`, la
 liste **explicite** des Schichten calculée au moment du clic. Une Schicht
 créée après ne peut pas y figurer : la règle n'est pas un garde-fou ajouté,
 elle découle de la forme de la commande.
+
+---
+
+## TEST 13 — Team vom Vortag · **PASS**
+
+Sur `T12-D-APRES` (jeudi, KW 07 · 2027), trois modifications posées à la main :
+
+| Champ | avant | après ma saisie |
+|---|---|---|
+| horaire | `08:00-16:00` | **`05:00-13:00`** |
+| fonction | `100 SI` | **`150 SA`** |
+| `abgerechnet als` | vide | **`T4-MA-STORNO`** |
+
+Puis **`👥 Team vom Vortag` appliqué** : les trois valeurs sont **inchangées**.
+Après rechargement complet de la page, la base porte exactement :
+
+```
+Do · 05:00-13:00 · fn 150 SA · gemeldet T4-MA-STORNO · abgerechnet T4-MA-STORNO
+```
+
+### Pourquoi c'est structurel, et pas un garde-fou ajouté
+
+La règle vit dans `lib/vortag.js`, et elle n'écrit **que dans le vide** :
+
+```js
+if (!clean(zu.funktion)) zu.funktion = von.funktion;
+if (!clean(zu.gemeldet) && !clean(zu.abgerechnet) && nameVon) …
+```
+
+Le commentaire de l'appelant le dit : *« un VORSCHLAG pur : seules les cellules
+vides sont remplies »*. La reprise ne peut donc pas écraser — non parce qu'on
+y a pensé à cet endroit, mais parce que la fonction ne sait pas faire autrement.
+
+### Deux verrous que la reprise respecte aussi
+
+Le code porte la trace d'un défaut déjà corrigé, et il vaut d'être cité : la
+reprise écrivait par `mut`, en contournant `setP`, et **replanifiait un
+Mitarbeiter en congé approuvé** en lui envoyant « Neue Schicht zugewiesen »
+par-dessus. Une règle appliquée à un endroit, ignorée à l'autre. Les deux
+verrous — documents (`planbarGrund`) et absences (`absenzGrund`) — sont
+maintenant passés à `teamVomVortagAnwenden` via `darfName`.
