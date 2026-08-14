@@ -26,7 +26,7 @@ Ce rapport se remplit **au fur et à mesure**. Il n'est complet qu'au TEST 60.
 | 11 | Confirmation après la Schicht | **PASS** | MA refusé : « Die Schicht ist vorbei — nachträglich bestätigt nur die Einsatzleitung » · board EL : `WER HAT NICHT BESTÄTIGT (1)` + `⌛ SCHICHT LIEGT IN DER VERGANGENHEIT — NUR DER EINSATZLEITER KANN NOCH NACHTRAGEN` + `💬 Rückmeldung erfassen`, motif obligatoire | Aucune |
 | 12 | Confirmation de toute la semaine | **PASS** | 3 Schichten → `✓✓ Ganze Woche bestätigen` → **`1/1 · 22:30 h`** · 4ᵉ ajoutée après → **`0/1 · 22:30 h`** et `30:00 h geplant` : les 22:30 h confirmées **ne bougent pas**, la nouvelle reste à confirmer | Aucune |
 | 13 | Team vom Vortag | **PASS** | Modifs posées (`08:00-16:00 → 05:00-13:00`, `100 SI → 150 SA`, `abgerechnet als`) · `Team vom Vortag` appliqué : **rien écrasé** · après rechargement, les trois valeurs identiques en base | Aucune |
-| 14 | Présence réelle | **EN COURS** — non conclu | Durchführung mesurée : statuts écrits en base (`st: durchgefuehrt`), motif **obligatoire** au refus avec sa conséquence annoncée · **reste à mesurer** : Präsenzkontrolle (le constat détaillé) et le circuit SAKRA → LNB → EL | — |
+| 14 | Présence réelle | **PASS** sur son point central · circuit SAKRA→LNB→EL non parcouru | 3 cas saisis : présent `✓ DURCHGEFÜHRT`, absent `⛔ Nicht erschienen`, remplacé `⛔ Durch andere Person ersetzt` — chacun avec acteur et date · **Lohn : les deux non-effectués n'y figurent pas** (`168,75 €` pour le seul présent) · Prüfassistent : « 1 Schicht mit Stunden, aber ohne Durchführungs-Nachweis » | Aucune |
 
 ---
 
@@ -783,3 +783,60 @@ Deux raisons, et aucune n'est un défaut prouvé de l'app :
    validation finale.
 
 **Ce test reprend à la Präsenzkontrolle.**
+
+
+### TEST 14 — la suite, et sa conclusion
+
+Les trois cas du scénario, saisis à l'écran et tracés :
+
+```
+T14-MA-B      ✗ NICHT DURCHGEFÜHRT · ⛔ Nicht erschienen (ohne Abmeldung) · Administrator · 14.08.26
+T14-MA-C      ✗ NICHT DURCHGEFÜHRT · ⛔ Durch andere Person ersetzt       · Administrator · 14.08.26
+T4-MA-STORNO  ✓ DURCHGEFÜHRT       · Erfasst von Administrator           · 14.08.26
+```
+
+Le bouton de validation s'appelle **« ✓ Speichern & Mitarbeiter informieren »** :
+il annonce sa double conséquence plutôt que de la taire.
+
+### Le point central : la réalité constatée gouverne-t-elle les modules ?
+
+Lohn d'août, mesuré après saisie :
+
+| Mitarbeiter | au Lohn |
+|---|---|
+| `T4-MA-STORNO` (présent) | `7:30 h · 112,50 € + 56,25 € = **168,75 €**` |
+| `T14-MA-B` (absent) | **absent du tableau** |
+| `T14-MA-C` (remplacé) | **absent du tableau** |
+
+Et dans l'autre sens, le Prüfassistent signale la Schicht payée dont le constat
+manque :
+
+```
+1 Schicht(en) mit Stunden, aber ohne Durchführungs-Nachweis
+```
+
+**Les deux sens sont tenus** : ce qui est constaté non effectué n'est pas payé,
+et ce qui est payé sans constat est signalé. Le commentaire du code explique le
+choix, et il est prudent :
+
+> « Elle ne peut RIEN faire perdre : elle ne change aucun euro, elle empêche
+> seulement de CLORE un mois dont des heures n'ont été constatées par personne.
+> Fail-safe : au pire elle retient une clôture d'un jour, jamais elle ne paie
+> de travers. »
+
+### Ce qui n'est pas parcouru, et reste dû
+
+Le circuit **SAKRA → LN-Management → Einsatzleiter → validation finale** :
+la saisie ici a été faite en Administrator, pas par un SAKRA sur sa propre
+Schicht, et la Präsenzkontrolle détaillée (`ist.personen`, qui alimente
+`schichtDifferenz`) n'a pas été remplie. **Le test est PASS sur son point
+central, pas sur son circuit de rôles.**
+
+### Un troisième piège d'instrument, consigné
+
+J'ai lu `T14-MA-B` comme `st: "durchgefuehrt"` dans le miroir `localStorage` et
+j'ai failli déclarer un défaut. L'écran disait `✗ NICHT DURCHGEFÜHRT` : **ma
+lecture du miroir était périmée**. Après le toast trop rapide (TEST 5) et
+l'`innerText` en retard (TEST 12), c'est la troisième fois que mon instrument
+ment et non l'app. La règle qui s'impose : **quand la donnée et l'écran
+divergent, c'est l'écran qui fait foi pour un test d'écran.**
