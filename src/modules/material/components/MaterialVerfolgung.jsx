@@ -277,10 +277,29 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
     });
     if (!a.ok) return;
     const grund = a.text;
+    // n°147 : APPELER L'ACTION MÉTIER. Ce bouton écrivait à la main une
+    // `rueckgabe` générique : le stock revenait, mais l'Ausgabe d'origine
+    // n'était JAMAIS marquée `storniert`, rien ne reliait le retour à ce
+    // qu'il annulait (`quelle: "storno"`, `stornoVon`), l'audit
+    // `ausgabe_storniert` et son Ereignis ne partaient pas, et le geste
+    // n'était plus idempotent. `ausgabeStornieren` fait les cinq.
+    // Une ligne de cette liste AGRÈGE (clé artikel|baustelle) : on storne
+    // les Ausgaben ouvertes, de la plus ancienne à la plus récente, jusqu'à
+    // couvrir ce qui est encore dehors. Le repository recalcule `draussen`
+    // à chaque appel — il ne peut donc pas sur-rembourser.
+    const ziele = (bewegungen || [])
+      .filter((b) => b.typ === "ausgabe" && b.artikelId === o.artikelId
+        && normName(b.baustelle) === normName(o.baustelle)
+        && !b.storniert && !b.fehlgeschlagen)
+      .sort((x, y) => String(x.ts || "").localeCompare(String(y.ts || "")));
+    if (!ziele.length) return toast && toast(tt("Keine offene Ausgabe zu dieser Position."), "warn");
+    let rest = offenJetzt;
     try {
-      await mat.bewegungBuchen({ artikelId: o.artikelId, typ: "rueckgabe", baustelle: o.baustelle,
-        menge: offenJetzt, wer, zustand: "einsatzbereit",
-        notiz: tt("Ausgabe storniert") + " — " + clean(grund) });
+      for (const b of ziele) {
+        if (rest <= 0) break;
+        const r = await mat.ausgabeStornieren(b.id, wer, grund);
+        rest -= Number((r && r.rueck && r.rueck.menge) || 0);
+      }
       toast && toast("✓ " + tt("Ausgabe storniert — Material zurück im Lager"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };

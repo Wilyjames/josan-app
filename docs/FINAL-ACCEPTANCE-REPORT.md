@@ -2453,3 +2453,85 @@ de notification**.
 `meldungenGruppieren` promet « 10 Tankbelege fehlen auf 4 Baustellen » — une
 phrase, pas une clé. La fonction contredisait son intention trois lignes plus
 haut.
+
+---
+
+## TEST 46 — Annulation Materialausgabe · **PARTIEL — réserve ouverte**
+
+*Wortlaut :* « Effectue une Ausgabe. Ensuite, avec Material Manager, annule-la.
+Vérifie : matériel réintégré au Lager ; stock corrigé ; Ausgabe toujours
+visible ; date ; heure ; Grund ; utilisateur. »
+
+Joué **dans le profil Materialwirtschaft**, comme le Wortlaut l'exige.
+Ausgabe de 2 P-TEST40-Kegel vers T12-B à 10:25, Storno à 10:29.
+
+| Clause | Mesure |
+|---|---|
+| matériel réintégré au Lager | ✔ `4 · Lager · ZURÜCK IM LAGER` |
+| stock corrigé | ✔ retour exact à `GESAMT 10 · DRAUSSEN 6 · VERFÜGBAR 4` |
+| Ausgabe toujours visible | ✔ la ligne de 10:25 demeure au Journal |
+| date · heure | ✔ `14.08.2026, 10:25` et `10:29` |
+| Grund | ✔ « Baustelle storniert — TEST 46 » |
+| utilisateur | ✔ `erfasst von wilfried_r@yahoo.fr` |
+
+Le geste refuse de partir sans motif : **le bouton reste désactivé** tant que
+le Grund manque (mesuré : `boutonDesactive: true`, dialogue ouvert, ligne
+inchangée). La boîte nomme son objet, annonce l'effet (« → zurück ins Lager,
+sofort, ohne Prüfung ») et son bouton dit « Stornieren » — l'acte est
+correctement nommé, conformément au principe du n°145.
+
+### n°147 — le bouton « Ausgabe stornieren » n'appelait pas le Storno
+
+Le stock revenait, et c'est ce qui rendait le défaut invisible. Mais le bouton
+de la liste opérationnelle appelait une fonction **locale du composant portant
+le même nom** que l'action métier, qui écrivait à la main une `rueckgabe`
+générique avec une note en texte libre. Cinq garanties de
+`ausgabeStornieren` ne se produisaient donc jamais : le marquage de
+l'écriture d'origine, le lien `quelle:"storno"`/`stornoVon`, l'audit
+`ausgabe_storniert`, l'Ereignis, et l'idempotence.
+
+*Cause, famille (iii) — le déclencheur manquant.* La règle est juste, elle est
+testée (repository.test.js, szenario.27b-P09, szenario200.03) — et rien ne
+l'appelait depuis l'écran où l'on annule. **L'ombrage du nom** est ce qui l'a
+caché : `onClick={() => ausgabeStornieren(o)}` se lit comme correct.
+
+*Et le chemin correct était hors de portée :* l'autre bouton, celui qui appelle
+vraiment `mat.ausgabeStornieren`, vit dans la colonne `admin` du Journal.
+Mesuré à l'écran en Materialwirtschaft : la ligne n'a **aucun bouton**. La
+personne que le Wortlaut désigne pour annuler ne disposait que du chemin cassé.
+
+*Correctif :* la liste agrège par `artikelId|baustelle` — le geste storne
+désormais les Ausgaben ouvertes de cette position, de la plus ancienne à la
+plus récente, via l'action métier ; le repository recalcule `draussen` à
+chaque appel et ne peut donc pas sur-rembourser.
+
+*Re-mesuré à l'écran après déploiement (chunk `index-fqmOlsow.js`) :* le
+mouvement compensatoire porte désormais la signature du repository — note
+« **Storno der Ausgabe** — … » et chip **`STORNO-RÜCKBUCHUNG`**
+(`quelle:"storno"`) — que l'ancien chemin ne pouvait pas produire. L'action
+métier tourne bien.
+
+### RÉSERVE — pourquoi ce TEST n'est pas marqué PASS
+
+Après le correctif, **l'écriture d'origine ne porte toujours pas sa marque à
+l'écran** : la ligne d'Ausgabe du Journal n'affiche aucun chip `storniert`
+(vérifié après rechargement complet, DOM interrogé sur `.wchip`), et le
+Material-Verlauf affiche encore son statut « bei Mitarbeiter » alors que
+« storniert » figure dans la liste des statuts possibles.
+
+Le repository écrit pourtant `storniert: true`, `storniertGrund`,
+`storniertVon` et `storniertTs` **dans le même `sSet`** que le mouvement
+compensatoire — et ce mouvement, lui, s'affiche correctement.
+
+**Je n'ai pas établi où la marque se perd.** Les pistes non vérifiées (une
+dérivation de statut qui ne consulte pas le champ, une projection du Journal)
+ne sont PAS présentées comme des faits. C'est le défaut n°148, à instruire au
+prochain tick — le TEST 46 restera ouvert jusque-là, parce que « toujours
+visible » sans être marquée « annulée », ce n'est pas rester : c'est mentir.
+
+### Observation annexe — traductions fautives de cet écran
+
+`Ausgabe stornieren` est rendu par « **Annuler le problème** » (fr),
+« Sorunu iptal et » (tr), « Anuluj problem » (pl) : *Ausgabe* (sortie de
+matériel) a été confondu avec *issue/problème* par la traduction automatique.
+Relevé dans `i18n.auto.js`, à mesurer à l'écran puis corriger.
