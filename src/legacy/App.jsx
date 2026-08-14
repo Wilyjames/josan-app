@@ -3967,6 +3967,42 @@ function LohnSaetze({data,setStammdaten}){
   // global présenté comme LA règle. Il s'ouvre désormais pour tout le monde
   // d'un geste, et le tableau global n'est plus qu'un point de départ.
   const[alleZ,setAlleZ]=useState(false);
+  // ============================================================
+  //  14.08 · DÉFAUT n°134 — LA PAIE CHANGEAIT SANS LAISSER DE TRACE.
+  //
+  //  Mesuré au TEST 26 : Steuerklasse de T14-MA-C passée à 3 à 03:32 ; à 03:34
+  //  la dernière entrée du Verlauf datait de 03:02, et le mot « Steuerklasse »
+  //  n'y figurait nulle part. L'écran du journal promet pourtant, en toutes
+  //  lettres : « Jede Entscheidung der App steht hier: wer, wann, was ».
+  //
+  //  Ce n'est pas la StKl seule. TOUT ce qui passe par `setStammdaten` échappait
+  //  au journal — le GRUNDLOHN lui-même, les Zusätze, la Vertragsart, la règle
+  //  ÜZ, les volumes. C'est-à-dire exactement ce qui décide de ce que chacun
+  //  touche. Un Grundlohn pouvait passer de 15 à 25 €/h sans une ligne.
+  //
+  //  Deuxième forme du « déclencheur manquant » (n°128) : le journal existe, il
+  //  est bon, il archive et se filtre par domaine — mais rien ne l'appelait
+  //  quand la paie bougeait.
+  //
+  //  Un champ nombre appelle son onChange à CHAQUE frappe : journaliser là
+  //  écrirait « 1 » puis « 15 ». La trace se prend donc au focus et se compare
+  //  au blur — une entrée par changement réel, jamais une par caractère.
+  // ============================================================
+  //  Le nom du Mitarbeiter part dans `ref`, PAS dans `details` : c'est `ref`
+  //  que l'afficheur rend en « clé: valeur » (`refText`, VerlaufView:326).
+  //  Rangé dans `details`, il aurait été stocké et jamais montré — la faute
+  //  exacte du n°129, une semaine plus tôt, sur la suppression de Baustelle.
+  const vorherRef=React.useRef({});
+  const journal=(aktion,ref,vorher,nachher)=>{
+    const a=vorher==null||vorher===""?"—":String(vorher);
+    const b=nachher==null||nachher===""?"—":String(nachher);
+    if(a===b)return;
+    try{logEreignis({domaene:"lohn",aktion,ref,vorher:a,nachher:b});}catch{/* le journal ne bloque jamais une saisie */}};
+  const spur=(k,aktion,ref)=>({
+    onFocus:e=>{vorherRef.current[k]=e.target.value;},
+    onBlur:e=>{const v0=vorherRef.current[k];
+      if(v0!==undefined)journal(aktion,ref,v0,e.target.value);
+      delete vorherRef.current[k];}});
   const setLohnSatz=(id,key,v)=>{const L={...(sd.loehne||{})};
     L[id]={...(L[id]||{}),[key]:v===""?"":+v};
     setStammdaten({...sd,loehne:L});};
@@ -3997,6 +4033,7 @@ function LohnSaetze({data,setStammdaten}){
         <tbody><tr>{FUNKTIONEN.map(f=>{const code=f.split(" ")[0];
           return(<td key={f} className="r"><input className="inp cell lohn" type="number" step="0.5"
             value={(sd.funktionsZusaetze||{})[code]??""} placeholder="0"
+            {...spur(`gz|${code}`,"funktions-zusatz (ausgangswert) geaendert",{funktion:f,einheit:"EUR/h"})}
             onChange={e=>setZusatz(code,e.target.value)}/></td>);})}</tr>
         {/* Combien de Mitarbeiter ont leur PROPRE valeur pour ce code : le
             chiffre dit tout de suite si la ligne du dessus décide encore de
@@ -4012,6 +4049,7 @@ function LohnSaetze({data,setStammdaten}){
         <thead><tr>{VERTRAGSARTEN.map(v=><th key={v.id} className="r" title={v.label}>{v.label.split(" ")[0]}<small>{v.label.split(" ").slice(1).join(" ")}</small></th>)}</tr></thead>
         <tbody><tr>{VERTRAGSARTEN.map(v=>(<td key={v.id} className="r"><input className="inp cell lohn" type="number" step="1" min="1"
           value={(sd.vertragStunden||{})[v.id]??""} placeholder={String(v.stunden)}
+          {...spur(`vol|${v.id}`,"vertragsvolumen geaendert",{vertragsart:v.label,einheit:"h/Monat"})}
           onChange={e=>setVolumen(v.id,e.target.value)}/></td>))}</tr></tbody>
       </table></div></Sec>
     <Sec n="€/h" t="STUNDENLÖHNE (BRUTTO €/H) — JE MITARBEITER & FUNKTION"
@@ -4040,21 +4078,27 @@ function LohnSaetze({data,setStammdaten}){
             {L.zusaetze&&Object.keys(L.zusaetze).length>0&&<span className="wchip blue" title={tt("hat eigene Zusätze")}>±{Object.keys(L.zusaetze).length}</span>}
           </td>
             <td><select className="inp cell" style={{minWidth:150}} value={m.vertrag||""}
-              onChange={e=>setMa(m.id,{vertrag:e.target.value||undefined})}>
+              onChange={e=>{journal("vertragsart geaendert",{mitarbeiter:m.name},m.vertrag,e.target.value);
+                setMa(m.id,{vertrag:e.target.value||undefined});}}>
               <option value="">{tt("— kein Vertrag —")}</option>
               {VERTRAGSARTEN.map(v=><option key={v.id} value={v.id}>{v.label}{volumenVon(v)?` → ${volumenVon(v)} h`:""}</option>)}</select></td>
             {/* n°102 : les six classes portent leur libellé légal (§38b EStG) —
                 la largeur est BORNÉE (classe stkl), le libellé complet vit
                 dans le title et le menu déroulant. */}
             <td className="r"><select className="inp cell stkl" title={steuerklasseLabel(m.steuerklasse)||tt("Lohnsteuerklasse 1–6 (§38b EStG)")} value={m.steuerklasse||""}
-              onChange={e=>setMa(m.id,{steuerklasse:e.target.value?+e.target.value:undefined})}>
+              onChange={e=>{journal("steuerklasse geaendert",{mitarbeiter:m.name},
+                m.steuerklasse,e.target.value);
+                setMa(m.id,{steuerklasse:e.target.value?+e.target.value:undefined});}}>
               <option value="">{tt("—")}</option>
               {STEUERKLASSEN.map(k=><option key={k} value={k}>{steuerklasseLabel(k)}</option>)}</select></td>
             <td><select className="inp cell" style={{minWidth:120}} value={m.ueberzeit||"azk"}
-              onChange={e=>setMa(m.id,{ueberzeit:e.target.value==="azk"?undefined:e.target.value})}>
+              onChange={e=>{journal("ueberzeit-regel geaendert",{mitarbeiter:m.name},
+                m.ueberzeit||"azk",e.target.value);
+                setMa(m.id,{ueberzeit:e.target.value==="azk"?undefined:e.target.value});}}>
               {UEBERZEIT_REGELN.map(r=><option key={r} value={r}>{tt(ueberzeitRegelLabel(r))}</option>)}</select></td>
             <td className="r"><input className="inp cell lohn" type="number" step="0.5" value={L.std??""}
-              placeholder="—" onChange={e=>setLohnSatz(m.id,"std",e.target.value)}/></td>
+              placeholder="—" {...spur(`std|${m.id}`,"grundlohn geaendert",{mitarbeiter:m.name,einheit:"EUR/h"})}
+              onChange={e=>setLohnSatz(m.id,"std",e.target.value)}/></td>
             {/* n°133 : un champ vide HÉRITE (Grundlohn + Funktions-Zusatz) — et
                 jusqu'ici il ne disait pas de quoi. `rateFor` calcule déjà, pour
                 ce Mitarbeiter et cette fonction, le taux que la paie versera :
@@ -4068,6 +4112,7 @@ function LohnSaetze({data,setStammdaten}){
               return(<td key={f} className="r"><input className="inp cell lohn" type="number" step="0.5"
                 value={L[f]??""} placeholder={erbt!=null?eurKurz(erbt):"·"}
                 title={erbt!=null?`${eurKurz(Number(L.std))} € ${zu<0?"−":"+"} ${eurKurz(Math.abs(zu))} € = ${eurKurz(erbt)} €/h`:f}
+                {...spur(`fn|${m.id}|${f}`,"fester stundensatz geaendert",{mitarbeiter:m.name,funktion:f,einheit:"EUR/h"})}
                 onChange={e=>setLohnSatz(m.id,f,e.target.value)}/></td>);})}
           </tr>
           {(alleZ||zOffen===m.id)&&<tr className="lm-det"><td colSpan={5} className="fns" style={{textAlign:"right"}}>
@@ -4075,6 +4120,7 @@ function LohnSaetze({data,setStammdaten}){
             {FUNKTIONEN.map(f=>{const code=f.split(" ")[0];
               return(<td key={f} className="r"><input className="inp cell lohn" type="number" step="0.5"
                 value={(L.zusaetze||{})[code]??""} placeholder={String((sd.funktionsZusaetze||{})[code]??"·")}
+                {...spur(`zu|${m.id}|${code}`,"funktions-zusatz geaendert",{mitarbeiter:m.name,funktion:f,einheit:"EUR/h"})}
                 onChange={e=>setMaZusatz(m.id,code,e.target.value)}/></td>);})}
           </tr>}
           </React.Fragment>);})}</tbody></table></div></Sec></>);}
