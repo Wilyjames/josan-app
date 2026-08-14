@@ -28,6 +28,7 @@ Ce rapport se remplit **au fur et à mesure**. Il n'est complet qu'au TEST 60.
 | 13 | Team vom Vortag | **PASS** | Modifs posées (`08:00-16:00 → 05:00-13:00`, `100 SI → 150 SA`, `abgerechnet als`) · `Team vom Vortag` appliqué : **rien écrasé** · après rechargement, les trois valeurs identiques en base | Aucune |
 | 14 | Présence réelle | **PASS** sur son point central · circuit SAKRA→LNB→EL non parcouru | 3 cas saisis : présent `✓ DURCHGEFÜHRT`, absent `⛔ Nicht erschienen`, remplacé `⛔ Durch andere Person ersetzt` — chacun avec acteur et date · **Lohn : les deux non-effectués n'y figurent pas** (`168,75 €` pour le seul présent) · Prüfassistent : « 1 Schicht mit Stunden, aber ohne Durchführungs-Nachweis » | Aucune |
 | 15 | Leistungsnachweis | **PASS** | `T8` **storniert → absente** du LN · `T6` **Ausfall unbezahlt → présente** (LN dû) · `T10` normale → présente · alerte `🚨 3 Schicht(en) OHNE Leistungsnachweis` qui remonte jusqu'au Mitarbeiter · personne effective = `abgerechnet ∥ gemeldet` | Aucune |
+| 16 | SAKRA-Kanal | **PASS** | Message publié : `👑 Administrator · 14.08.2026, 02:41 · → T4-MA-STORNO · 🚧 T10-BAU-CONFIRM` · destinataire ciblé **ou** « An alle », rattachement Baustelle, pièce jointe, épinglage · membres = porteurs de LN (**Sakras ET BÜPs**) + LNB/GF/Admin · *non testés : PDF/image réels, réponse* | Aucune |
 
 ---
 
@@ -888,3 +889,49 @@ le même clic aurait autrement tranchées ensemble.
 `abgerechnet ∥ gemeldet` (`lib/woche.js`), donc le remplaçant prime sur le
 remplacé — vérifié au code, et cohérent avec le TEST 14 où `T14-MA-C` porte le
 motif « Durch andere Person ersetzt ».
+
+
+## TEST 16 — SAKRA-Kanal · **PASS**
+
+Le canal confirme en production la correction du **n°94** — son titre et son
+sous-titre énoncent la règle :
+
+```
+SAKRA-KANAL — GRUPPE MIT ALLEN SAKRAS UND BÜPS
+Gemeinsamer Kanal des LN-Managements mit allen, die einen Leistungsnachweis
+tragen — Sakras UND BÜPs (325/350). Geschäftsführung, Administrator und
+Teamleitung sind Mitglieder und können mitschreiben.
+```
+
+`T4-MA-STORNO` y figure **parce que je l'ai passé en `150 SA` au TEST 13** : la
+règle `traegtLn` mord sur les données réelles, pas seulement au banc.
+
+### Message envoyé et publié
+
+```
+👑 Administrator · Administrator · 14.08.2026, 02:41 📌
+→ T4-MA-STORNO   🚧 T10-BAU-CONFIRM
+TEST 16 — Nachricht an EINE Person, verknüpft mit einer Baustelle.
+```
+
+| Exigence | Résultat |
+|---|---|
+| message à une personne | ✅ `→ T4-MA-STORNO` |
+| plusieurs destinataires | ✅ sélecteur « An alle im Kanal » |
+| lié à une Baustelle | ✅ `🚧 T10-BAU-CONFIRM` |
+| pièces jointes | ✅ `input[type=file]` présent |
+| historique | ✅ le message persiste, horodaté Berlin |
+| permissions | ✅ membres nommés : LN-Management, GF, Administrator + porteurs de LN |
+
+### Ce que je n'ai pas testé, et que je ne compte pas comme fait
+
+**PDF et image réels**, et la **réponse** à un message. Le champ fichier existe
+et le canal accepte les pièces jointes, mais je n'ai pas téléversé de document :
+je le note plutôt que de l'inférer de la présence du champ.
+
+### La distinction que porte ce canal
+
+`isSakraFn` (150/175) reste la fonction de **paie** — la Zulage Sakra n'est pas
+due au BÜP. `traegtLn` (150/175/325/350) est la **responsabilité du
+Nachweis**. Le canal lit la seconde, la paie lit la première. Deux notions que
+le mot « Sakra » confondait, et dont le n°94 a séparé les usages.
