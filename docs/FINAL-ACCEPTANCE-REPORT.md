@@ -2619,3 +2619,45 @@ Puis à l'écran, au Journal :
 l'attribut `title` du chip — donc dans une infobulle, invisible au doigt sur
 un téléphone. L'exigence du Wortlaut reste satisfaite : les deux figurent en
 clair dans la colonne Documentation du mouvement compensatoire.
+
+### TEST 46 — réparation du dégât que j'avais laissé
+
+Le mouvement de transfert du TEST 42 (T12-B, 4 pièces, 09:04), marqué
+`storniert` par erreur avec un motif étranger, est **rectifié par le mécanisme
+prévu de l'application** — « ✎ Diese Eintragung richtigstellen », dont le
+propre message dit : *« Richtigstellung eingetragen — die ursprüngliche Zeile
+bleibt stehen. »* Un Verlauf ne se corrige pas, il se rectifie ; j'ai emprunté
+ce chemin plutôt que d'écrire à côté du domaine.
+
+Mesuré à l'écran, Verlauf global (186 → 188 entrées) :
+
+    📦 Material · eintrag richtiggestellt · 14.08.2026, 11:10
+    👤 wilfried_r@yahoo.fr · Administrator · ausgabe_storniert → —
+    💬 « Storno auf die FALSCHE Ausgabe gebucht. Getroffen wurde die
+        Umbuchung vom 14.08. 09:04 (T12-A - T12-B, 4 Stueck, TEST 42).
+        Gemeint war die Ausgabe vom 14.08. 10:38 (2 Stueck, T12-B).
+        Menge und Bestand stimmen: 2 Stueck gingen zurueck ins Lager.
+        Falsch ist allein die Zuordnung. Ursache: der Ausloeser sortierte
+        die Kandidaten vom aeltesten zum juengsten; seit Build
+        index-CoLduu9a.js umgekehrt. »
+
+**Ce que la réparation n'atteint pas — et c'est un constat, pas une excuse.**
+Le Journal Material continue d'afficher, sur ce même mouvement :
+
+    ⇄ TRANSFER    STORNIERT [Nicht abgeholt — TEST 46 re-mesure
+                             · wilfried_r@yahoo.fr]
+
+La rectification vit dans le Verlauf ; l'information fausse vit dans le
+Journal. Rien, sur l'écran où l'on travaille, n'indique qu'elle a été
+contestée. C'est la même famille que les défauts n°144 et n°146 : une valeur
+juste, écrite, et qui n'atteint pas l'œil qui en a besoin.
+
+Le domaine ne propose aucune annulation de storno (`ausgabeStornieren` est
+idempotente et à sens unique), et le stock, lui, est exact : 2 pièces
+sortaient, 2 sont revenues. Réécrire l'état à la main aurait été le mauvais
+instrument — c'est précisément l'erreur que ce tick vient de payer.
+
+**À instruire au prochain tick :** faut-il qu'une Richtigstellung remonte
+jusqu'à l'écran métier concerné ? À mesurer d'abord côté usage — combien
+d'écrans affichent une valeur qu'une rectification peut démentir — avant de
+lui donner un numéro de défaut.

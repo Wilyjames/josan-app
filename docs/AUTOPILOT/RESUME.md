@@ -89,9 +89,16 @@
 
     P-TEST40-Kegel   10 Stück — **6 chez Alex Nguefack sur T12-C** (TEST 45),
                      4 au Lager. DRAUSSEN 6 / VERFÜGBAR 4.
-    ⚠ ABÎMÉ PAR MOI : le mouvement de transfert TEST 42 (T12-B, 4 pièces,
-      09:04) porte `storniert: true` avec le motif « Nicht abgeholt — TEST 46
-      re-mesure », qui ne le concerne pas. Article de test uniquement.
+    ⚠ ABÎMÉ PAR MOI, puis RECTIFIÉ : le mouvement de transfert TEST 42
+      (T12-B, 4 pièces, 09:04) porte `storniert: true` avec un motif qui ne le
+      concerne pas. Rectifié le 14.08 à 11:10 par le mécanisme prévu de l'app
+      (« ✎ Diese Eintragung richtigstellen ») — le Verlauf porte désormais la
+      vérité. MAIS le Journal Material affiche toujours le chip
+      `STORNIERT [Nicht abgeholt — TEST 46 re-mesure]` : la rectification
+      n'atteint pas l'écran où vit l'information fausse. Constat consigné au
+      ledger, à instruire (mesurer l'usage avant de lui donner un n°).
+      Le domaine n'offre AUCUNE annulation de storno — ne pas réécrire l'état
+      à la main, c'est l'erreur que ce tick a déjà payée.
     Ausgaben T12-B « ouvertes » mais matériel revenu : 09:55, 10:06, 10:12,
       10:25, 10:38 — normales (les retours sont des écritures séparées).
     ligne plan       1 position matériel P-TEST40-Kegel sur T12-A, KW 07/2027
