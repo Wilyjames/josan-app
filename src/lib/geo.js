@@ -19,10 +19,32 @@ export async function geocode(q){q=clean(q);if(!q)return null;
   try{await geoPause();
     const r=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=de&q="+encodeURIComponent(q));
     const j=await r.json();if(j&&j[0])p={lat:+j[0].lat,lon:+j[0].lon};}catch{}
+  // ============================================================
+  //  14.08 · DÉFAUT n°140 — LE REPLI ROUVRAIT LA FRONTIÈRE.
+  //
+  //  Nominatim est interrogé avec `countrycodes=de` : une adresse étrangère
+  //  n'en sort pas. Mais quand il ne trouve rien, le repli Photon partait
+  //  SANS AUCUN FILTRE DE PAYS — et Photon, lui, trouve tout.
+  //
+  //  Mesuré au TEST 37, en direct depuis le navigateur de production :
+  //      « 10 Rue de Rivoli, 75004 Paris »   Nominatim: rien · Photon: TROUVÉ (Frankreich)
+  //      « Bahnhofstrasse 1, 8001 Zürich »   Nominatim: rien · Photon: TROUVÉ (Schweiz)
+  //      « Bahnhofstr. 5, 67346 Speyer »     les deux: TROUVÉ (Deutschland)
+  //
+  //  Donc `adressePruefen` rendait « geprüft » pour Paris et Zürich, et la
+  //  Tank-Anfrage partait. Le Wortlaut demande l'inverse : « seule une adresse
+  //  réellement validée EN ALLEMAGNE ouvre la Tank-Anfrage ». Concrètement, un
+  //  Ludwigshafen → Strasbourg passait au remboursement.
+  //
+  //  Première famille du projet : la règle est posée sur la porte principale,
+  //  et une porte de secours l'annule. Photon expose `properties.countrycode` —
+  //  on s'en sert, plutôt que de faire confiance à l'ordre des résultats.
+  // ============================================================
   if(!p){try{
     const r=await fetch("https://photon.komoot.io/api/?limit=1&lang=de&q="+encodeURIComponent(q));
     const j=await r.json();const f=j.features&&j.features[0];
-    if(f)p={lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0]};}catch{}}
+    const land=f&&f.properties&&String(f.properties.countrycode||"").toUpperCase();
+    if(f&&land==="DE")p={lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0]};}catch{}}
   if(!p){const simp=simplifyAddr(q);
     if(simp&&simp.toLowerCase()!==q.toLowerCase()){try{await geoPause();
       const r=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=de&q="+encodeURIComponent(simp));

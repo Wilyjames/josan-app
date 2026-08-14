@@ -83,10 +83,16 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
       try {
         const r = await fetch("https://photon.komoot.io/api/?limit=5&lang=de&q=" + encodeURIComponent(txt));
         const j = await r.json();
-        setVorschlaege([...new Set((j.features || []).map((f) => {
-          const p = f.properties || {};
-          return [p.name || p.street, p.housenumber, p.postcode, p.city].filter(Boolean).join(" ");
-        }).filter(Boolean))]);
+        // n°140 (même famille que geo.js) : Photon ne connaît pas de frontière.
+        // Sans ce filtre, taper « Bahnhofstr » proposait des rues suisses et
+        // autrichiennes — et proposer une adresse qu'on refusera ensuite à
+        // l'envoi est une impasse qu'on tend soi-même à l'utilisateur.
+        setVorschlaege([...new Set((j.features || [])
+          .filter((f) => String(((f.properties || {}).countrycode) || "").toUpperCase() === "DE")
+          .map((f) => {
+            const p = f.properties || {};
+            return [p.name || p.street, p.housenumber, p.postcode, p.city].filter(Boolean).join(" ");
+          }).filter(Boolean))]);
       } catch { /* hors-ligne : pas de suggestions */ }
     }, 500);
   };

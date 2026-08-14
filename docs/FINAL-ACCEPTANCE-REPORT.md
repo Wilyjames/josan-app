@@ -1671,3 +1671,58 @@ Mitarbeiter sans confirmation ». Une manipulation, deux minutes.
 
 *Objets créés par cette tentative :* deux Anfragen `T4-MA-STORNO` en attente de
 Freigabe (`T10-BAU-CONFIRM` et `T12-A`, 6,98 € chacune), à nettoyer.
+
+---
+
+## TEST 37 — Adresses Tank · **PASS** après correction (n°140)
+
+**Défaut n°140 — le repli rouvrait la frontière.** `geocode` interroge
+Nominatim avec `countrycodes=de` : une adresse étrangère n'en sort pas. Mais
+quand il ne trouve rien, il se rabat sur Photon — et **ce repli partait sans
+aucun filtre de pays**. Mesuré en direct depuis le navigateur de production :
+
+| adresse | Nominatim (`countrycodes=de`) | Photon (repli, avant correction) |
+|---|---|---|
+| `10 Rue de Rivoli, 75004 Paris` | rien | **TROUVÉ · countrycode FR** |
+| `Bahnhofstrasse 1, 8001 Zürich` | rien | **TROUVÉ · countrycode CH** |
+| `Bahnhofstr. 5, 67346 Speyer` | TROUVÉ | TROUVÉ · countrycode DE |
+
+`adressePruefen` rendait donc « geprüft » pour Paris et Zürich, et la
+Tank-Anfrage partait. Le Wortlaut demande l'inverse : *seule une adresse
+réellement validée en Allemagne ouvre la Tank-Anfrage*. Concrètement, un
+Ludwigshafen → Strasbourg passait au remboursement, dans une entreprise
+ferroviaire allemande.
+
+**Première famille du projet** : la règle est posée sur la porte principale, et
+une porte de secours l'annule. Ce n'est pas le filtre qui manquait — il
+existait, à un seul des deux endroits.
+
+*Balayage de famille* : `photon.komoot.io` est appelé à **deux** endroits — le
+repli de `geocode` et l'autocomplétion de l'assistant. Le second proposait des
+rues suisses et autrichiennes dès la quatrième lettre : suggérer une adresse
+qu'on refusera ensuite à l'envoi est une impasse qu'on tend soi-même à
+l'utilisateur. Les deux corrigés dans le même commit, via le `countrycode` que
+Photon expose (`FR` · `CH` · `DE`, relevé en production).
+
+### Les six variantes, mesurées après correction
+
+Deux gardes distinctes, et c'est leur **combinaison** qui tient :
+`adresseGenau` juge la **forme** (Straße + Ort, n°76), le géocodage juge
+l'**existence et le pays**.
+
+| Variante | `adresseGenau` | géocodage | verdict |
+|---|---|---|---|
+| allemande réelle — `Bahnhofstr. 5, 67346 Speyer` | ✓ | geprüft (Nominatim DE) | **acceptée** |
+| avec faute — `Banhofstrase 5, 67346 Speyr` | ✓ | geprüft (Photon DE) | acceptée |
+| inexistante — `Zzzqxstrasse 999, 99999 Nirgendwo` | ✓ | **unbekannt** | **refusée** |
+| **hors Allemagne** — `10 Rue de Rivoli, 75004 Paris` | ✓ | **refusé · pays FR** | **refusée** |
+| ville seule — `Speyer` | **false** | — | **refusée** |
+| incomplète — `Bahnhofstr.` | **false** | — | **refusée** |
+
+La forme sans virgule est acceptée aussi (`Bahnhofstr. 5 67346 Speyer`) — c'est
+prévu par la règle n°76.
+
+*Sur le cas « avec faute » :* il passe, et c'est défendable — Photon corrige la
+frappe et confirme que l'adresse est **en Allemagne**, ce que le test exige.
+Refuser une faute de frappe sur une adresse réelle punirait le Mitarbeiter pour
+une lettre.
