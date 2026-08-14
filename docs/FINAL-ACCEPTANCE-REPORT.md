@@ -31,6 +31,7 @@ Ce rapport se remplit **au fur et à mesure**. Il n'est complet qu'au TEST 60.
 | 16 | SAKRA-Kanal | **PASS** | Message publié : `👑 Administrator · 14.08.2026, 02:41 · → T4-MA-STORNO · 🚧 T10-BAU-CONFIRM` · destinataire ciblé **ou** « An alle », rattachement Baustelle, pièce jointe, épinglage · membres = porteurs de LN (**Sakras ET BÜPs**) + LNB/GF/Admin · *non testés : PDF/image réels, réponse* | Aucune |
 | 17 | Documents Verwaltung | **PASS** | Cycle complet mesuré : expiré → `GESPERRT (abgelaufen)` · renouvelé → `GESPERRT (noch nicht kontrolliert)` · `✓ geprüft` → **libre** · planification refusée : `⛔ T14-MA-B kann nicht eingeplant werden — Bahnarzt-Untersuchung (abgelaufen)`, champ vidé · l'ancien exemplaire périmé **reste au dossier sans bloquer** · *non mesuré : blocage de la Freigabe du Lohn* | Aucune |
 | 18 | Krank | **PASS** | Arrêt saisi (`2026-08-17 → 21`, `GENEHMIGT`, « gilt sofort ») · **dans** la période : `⛔ T14-MA-C kann nicht eingeplant werden — Krank · 17.08.26 – 21.08.26`, champ vidé · **hors** période (dimanche 23) : nom accepté et conservé · *non joué : la tentative par API directe* | Aucune |
+| 19 | Urlaub | **PASS** sur le blocage · circuit Vorlage vérifié au code | `🏖 T14-MA-B · Urlaub · 2026-08-24 → 28 · GENEHMIGT` puis planification refusée : `⛔ … Urlaub genehmigt · 24.08.26 – 28.08.26`, champ vidé, jour actif unique · Vorlage : téléchargement (1) → remplissage (2) → re-téléversement (3) → envoi (4) → suivi (5) présents en code | Aucune |
 
 ---
 
@@ -1046,3 +1047,54 @@ saisie porte réellement.**
 La tentative **par API directe** (contourner l'écran) n'a pas été faite ici.
 Le TEST 2 a établi le cloisonnement serveur sous vrais JWT pour `state:lohn` ;
 ce cas-ci n'a pas été rejoué et n'est donc pas compté.
+
+
+## TEST 19 — Urlaub · **PASS** sur le blocage
+
+```
+🏖 T14-MA-B · Urlaub / Abwesenheit · 2026-08-24 → 2026-08-28 · GENEHMIGT
+```
+
+Planification tentée le mardi 25.08 — **jour actif unique**, sans ambiguïté
+cette fois :
+
+```
+⛔ T14-MA-B kann nicht eingeplant werden — Urlaub genehmigt · 24.08.26 – 28.08.26
+```
+
+Le motif dit **« Urlaub genehmigt »**, pas seulement « absent » : c'est la
+**décision** qui bloque, et elle est nommée. Un congé demandé mais non accordé
+ne barre rien — ce que le verrou traduit littéralement
+(`x.status === "genehmigt"`).
+
+### Le circuit du document
+
+Les cinq étapes du scénario existent, et le code les numérote lui-même :
+
+> « la VORLAGE officielle téléversée par la Verwaltung — le MA la télécharge
+> (1), la remplit (2), la re-téléverse ci-dessous (3), envoie (4) et suit le
+> statut (5). »
+
+La Vorlage vit dans `state:verwaltung.urlaubVorlage`, le bouton
+« 📥 Offizielle Vorlage herunterladen » la sert au Mitarbeiter, et un second
+modèle imprimable **pré-rempli des champs déjà saisis** est proposé à côté.
+**Je n'ai pas joué le téléversement de fichiers** : c'est vérifié au code, pas
+à l'écran, et compté comme tel.
+
+### Les statuts, et le défaut n°69 qu'ils portent
+
+`ANTRAG_STATUS = [beantragt · kollege · pruefung · rueckfrage · genehmigt ·
+abgelehnt · abgezogen · umgesetzt]` — le scénario demande
+`eingereicht → in Prüfung → genehmigt`, qui s'y retrouvent.
+
+Le commentaire du module garde une leçon qui dépasse ce test :
+
+> « OFFEN voulait dire "pas encore décidé". Ça devrait vouloir dire "quelqu'un
+> doit encore agir". […] Mesuré en production : « SCHICHT-TAUSCH (0 offen) »
+> alors que DEUX demandes attendaient un geste. […] **On renverse la
+> définition. Ce qui est CLOS se nomme** ; tout le reste attend quelqu'un.
+> Ainsi un état ajouté demain est OUVERT par défaut : il se voit, au lieu de
+> disparaître. »
+
+C'est le bon sens du défaut : une liste de « ce qu'il reste à faire » doit
+pécher par excès, jamais par défaut.
