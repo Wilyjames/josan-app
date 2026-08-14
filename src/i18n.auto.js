@@ -1,6 +1,9 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Weiteres Dokument anhängen": "Joindre un autre document",
+    "Höchstens 10 Dokumente je Anfrage.": "Dix documents au maximum par demande.",
+    "Dokument entfernen": "Retirer le document",
     "Kein Stundensatz hinterlegt — die Stunden stehen, der Lohn rechnet erst, wenn der Grundlohn (Stundenlöhne) gesetzt ist.": "Aucun taux horaire enregistre — les heures sont la, le salaire ne se calcule qu une fois le Grundlohn (Stundenloehne) defini.",
     "Unbekannt": "Inconnu",
     "Nicht mehr in den Stammdaten — die erfassten Stunden bleiben, der Name fehlt.": "Ne figure plus dans les donnees de base — les heures saisies restent, le nom manque.",
@@ -4150,6 +4153,9 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Weiteres Dokument anhängen": "Attach another document",
+    "Höchstens 10 Dokumente je Anfrage.": "At most 10 documents per request.",
+    "Dokument entfernen": "Remove document",
     "Kein Stundensatz hinterlegt — die Stunden stehen, der Lohn rechnet erst, wenn der Grundlohn (Stundenlöhne) gesetzt ist.": "No hourly rate on file — the hours are there; pay is calculated only once the base wage (Stundenloehne) is set.",
     "Unbekannt": "Unknown",
     "Nicht mehr in den Stammdaten — die erfassten Stunden bleiben, der Name fehlt.": "No longer in the master data — the recorded hours remain, the name is missing.",
@@ -8299,6 +8305,9 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Weiteres Dokument anhängen": "Baska bir belge ekle",
+    "Höchstens 10 Dokumente je Anfrage.": "Talep basina en fazla 10 belge.",
+    "Dokument entfernen": "Belgeyi kaldir",
     "Kein Stundensatz hinterlegt — die Stunden stehen, der Lohn rechnet erst, wenn der Grundlohn (Stundenlöhne) gesetzt ist.": "Kayitli saat ucreti yok — saatler duruyor, ucret ancak temel ucret (Stundenloehne) girilince hesaplanir.",
     "Unbekannt": "Bilinmiyor",
     "Nicht mehr in den Stammdaten — die erfassten Stunden bleiben, der Name fehlt.": "Ana verilerde artik yok — kaydedilen saatler kaliyor, isim eksik.",
@@ -12448,6 +12457,9 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Weiteres Dokument anhängen": "Dolacz kolejny dokument",
+    "Höchstens 10 Dokumente je Anfrage.": "Maksymalnie 10 dokumentow na wniosek.",
+    "Dokument entfernen": "Usun dokument",
     "Kein Stundensatz hinterlegt — die Stunden stehen, der Lohn rechnet erst, wenn der Grundlohn (Stundenlöhne) gesetzt ist.": "Brak zapisanej stawki godzinowej — godziny sa, wynagrodzenie liczy sie dopiero po ustawieniu stawki podstawowej (Stundenloehne).",
     "Unbekannt": "Nieznany",
     "Nicht mehr in den Stammdaten — die erfassten Stunden bleiben, der Name fehlt.": "Nie ma juz w danych podstawowych — zapisane godziny pozostaja, brakuje nazwiska.",
@@ -16597,6 +16609,9 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Weiteres Dokument anhängen": "Ataseaza inca un document",
+    "Höchstens 10 Dokumente je Anfrage.": "Cel mult 10 documente per cerere.",
+    "Dokument entfernen": "Elimina documentul",
     "Kein Stundensatz hinterlegt — die Stunden stehen, der Lohn rechnet erst, wenn der Grundlohn (Stundenlöhne) gesetzt ist.": "Niciun tarif orar inregistrat — orele exista, salariul se calculeaza doar dupa ce este setat salariul de baza (Stundenloehne).",
     "Unbekannt": "Necunoscut",
     "Nicht mehr in den Stammdaten — die erfassten Stunden bleiben, der Name fehlt.": "Nu mai figureaza in datele de baza — orele inregistrate raman, numele lipseste.",

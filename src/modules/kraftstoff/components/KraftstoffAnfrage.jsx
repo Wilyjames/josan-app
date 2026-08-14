@@ -48,7 +48,28 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
   const [busy, setBusy] = useState(false);
   const [route, setRoute] = useState(null);       // { kmEinfach, umwege, kmGesamt } | null
   const [routeLaedt, setRouteLaedt] = useState(false);
-  const [datei, setDatei] = useState(null);       // { name, type, data } (optionnel)
+  // ============================================================
+  //  14.08 · DÉFAUT n°139 — UNE SEULE PIÈCE JOINTE PAR ANFRAGE.
+  //
+  //  Mesuré au TEST 34 : le premier PDF s'attache, puis le bouton
+  //  « 📎 Dokument anhängen » DISPARAÎT — remplacé par le nom du fichier. On
+  //  ne peut pas en ajouter un second sans supprimer le premier. Le test
+  //  demande PDF 1 + PDF 2 + PDF 3 dans une même Anfrage, et le TEST 35
+  //  confirme le besoin métier : « plusieurs tickets dans un PDF ; plusieurs
+  //  PDF ; PDF multipage ; Multitank ».
+  //
+  //  Le module savait DÉJÀ le faire — mais de l'autre côté. `belegEinreichen`
+  //  porte depuis longtemps « dateiId reste le premier (compat), dateien porte
+  //  la liste complète », et deux écrans lisent ce patron
+  //  (`LeitstandBelege:81`, `MeineAnfragen:256`). Seule l'Anfrage était restée
+  //  au singulier : un plein en deux tickets, ou un ticket + une facture, ne
+  //  passaient pas.
+  //
+  //  On aligne l'Anfrage sur le Beleg, avec la MÊME compatibilité : `dateiId`
+  //  garde le premier fichier pour tout ce qui le lit déjà, `dateiIds` porte
+  //  la liste. Aucune Anfrage déjà envoyée ne change de forme.
+  // ============================================================
+  const [dateien, setDateien] = useState([]);     // [{ name, type, data }]
   const dateiRef = useRef();
   // Bloc 17 : adresses RÉELLES — statut par champ (start/ziel/umweg-i) +
   // autocomplétion (datalist photon, deutsch). L'incorrect BLOQUE l'envoi.
@@ -172,12 +193,24 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
     });
   };
 
+  // n°139 : `multiple` sur l'input ET cumul des choix successifs — un
+  // Mitarbeiter peut aussi bien tout sélectionner d'un coup qu'ajouter un
+  // ticket puis se souvenir du second.
+  const DATEIEN_MAX = 10;
   const dateiWaehlen = async (ev) => {
-    const f = ev.target.files && ev.target.files[0];
+    const fs = [...(ev.target.files || [])];
     ev.target.value = "";
-    if (!f) return;
-    try { setDatei(await prepFile(f, 1600)); }
-    catch (err) { toast && toast(err.message, "err"); }
+    if (!fs.length) return;
+    try {
+      const neu = [];
+      for (const f of fs) neu.push(await prepFile(f, 1600));
+      setDateien((alt) => {
+        const platz = DATEIEN_MAX - alt.length;
+        if (platz <= 0) { toast && toast(tt("Höchstens 10 Dokumente je Anfrage."), "err"); return alt; }
+        if (neu.length > platz) toast && toast(tt("Höchstens 10 Dokumente je Anfrage."), "err");
+        return [...alt, ...neu.slice(0, platz)];
+      });
+    } catch (err) { toast && toast(err.message, "err"); }
   };
 
   const senden = async () => {
@@ -218,8 +251,12 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
       }
     }
     try {
-      let dateiId = null;
-      if (datei) { dateiId = uid(); await saveFile(dateiId, datei); }
+      // n°139 : même contrat que `belegEinreichen` — `dateiId` reste le
+      // PREMIER (tout ce qui le lit déjà continue de marcher), `dateiIds`
+      // porte la liste complète.
+      const dateiIds = [];
+      for (const d of dateien) { const id = uid(); await saveFile(id, d); dateiIds.push(id); }
+      const dateiId = dateiIds[0] || null;
       await kraftstoff.einreichen({
         name,
         schichtId: entwurf.besonderheit ? null : entwurf.schichtId,
@@ -238,11 +275,13 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
         kmEinfach: route ? route.kmEinfach : null,
         kmBerechnet: route ? route.kmGesamt : null,
         betragVorschlag: vorschlag,
-        dateiId,
+        dateiId, dateiIds,
+        dateiName: (dateien[0] && dateien[0].name) || null,
+        dateiNamen: dateien.map((d) => d.name),
       });
       try { localStorage.removeItem(entwurfKey(maId)); } catch { /* ok */ }
       setEntwurf({ ...LEERER_ENTWURF, startAdresse: (me && me.start) || "" });
-      setDatei(null); setSchritt(1);
+      setDateien([]); setSchritt(1);
       toast && toast(tt("Anfrage gesendet — die Disposition prüft"));
       onFertig && onFertig();
     } catch (err) { toast && toast(err.message, "err"); }
@@ -534,14 +573,19 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
             <div className="kf-vv">{vorschlag != null ? euro(vorschlag) : "—"}</div>
             <div className="kf-vh">💡 {tt("Vorschlag — wird von der Disposition geprüft")}</div>
           </div>
+          {/* n°139 : la liste, et le bouton qui NE DISPARAÎT PLUS — c'est sa
+              disparition qui rendait le second document impossible. */}
           <div className="kfs-upl">
-            {datei
-              ? <span className="kfs-upok">📎 {datei.name}
-                  <button className="linkbtn del" onClick={() => setDatei(null)}>✕</button></span>
-              : <button className="btn-ghost sm" onClick={() => dateiRef.current && dateiRef.current.click()}>
-                  📎 {tt("Dokument anhängen (optional)")}
-                </button>}
-            <input ref={dateiRef} type="file" accept="image/*,application/pdf" style={{ display: "none" }} onChange={dateiWaehlen} />
+            {dateien.map((d, i) => (
+              <span className="kfs-upok" key={`${d.name}|${i}`}>📎 {d.name}
+                <button className="linkbtn del" title={tt("Dokument entfernen")}
+                  onClick={() => setDateien((alt) => alt.filter((_, k) => k !== i))}>✕</button></span>
+            ))}
+            {dateien.length < DATEIEN_MAX &&
+              <button className="btn-ghost sm" onClick={() => dateiRef.current && dateiRef.current.click()}>
+                📎 {dateien.length ? tt("Weiteres Dokument anhängen") : tt("Dokument anhängen (optional)")}
+              </button>}
+            <input ref={dateiRef} type="file" multiple accept="image/*,application/pdf" style={{ display: "none" }} onChange={dateiWaehlen} />
           </div>
           <button className="btn-prim" disabled={busy} onClick={senden}>
             {busy ? tt("Wird gesendet …") : "⛽ " + tt("Anfrage senden")}

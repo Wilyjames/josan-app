@@ -49,7 +49,15 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
   const [notiz, setNotiz] = useState("");
   const [grund, setGrund] = useState("");
   const [busy, setBusy] = useState(false);
-  const [dateiGeprueft, setDateiGeprueft] = useState(!a.dateiId);
+  // n°139 : une Anfrage peut porter PLUSIEURS documents. Le patron est celui
+  // des Belege (`LeitstandBelege:81`) : la liste si elle existe, sinon le
+  // fichier unique des anciennes demandes.
+  const alleDateien = (a.dateiIds && a.dateiIds.length ? a.dateiIds : [a.dateiId].filter(Boolean));
+  // …et la garde « ouvrir avant de décider » compte TOUS les documents. Ne
+  // surveiller que le premier l'aurait rendue décorative dès le deuxième
+  // ticket : on libère un montant sans avoir vu ce qui le justifie.
+  const [geoeffnet, setGeoeffnet] = useState(() => new Set());
+  const dateiGeprueft = alleDateien.every((id) => geoeffnet.has(id));
   // Wortlaut 19.07 : le Kraftstoff-Manager peut LIMITER le carburant à certaines
   // Baustellen de la demande (multi-Baustelle). Défaut = toutes.
   const [nurFuer, setNurFuer] = useState(() => new Set((a.baustellen || []).map((b) => b.schichtId)));
@@ -143,8 +151,15 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
         {a.kmBerechnet != null
           ? <span>≈ {String(a.kmBerechnet).replace(".", ",")} km</span>
           : <span>{tt("Berechnung folgt (offline eingereicht)")}</span>}
-        {a.dateiId && <DateiLink dateiId={a.dateiId} name={a.dateiName} onOpened={()=>setDateiGeprueft(true)} />}
-        {a.dateiId && !dateiGeprueft && <span className="kf-chip orange">{tt("Vor der Entscheidung öffnen")}</span>}
+        {alleDateien.map((id, i) => (
+          <DateiLink key={id} dateiId={id}
+            name={(a.dateiNamen && a.dateiNamen[i]) || (i === 0 ? a.dateiName : null) || `${tt("Dokument")} ${i + 1}`}
+            onOpened={() => setGeoeffnet((s) => new Set([...s, id]))} />
+        ))}
+        {alleDateien.length > 0 && !dateiGeprueft &&
+          <span className="kf-chip orange">{alleDateien.length > 1
+            ? `${tt("Vor der Entscheidung öffnen")} (${alleDateien.filter((id) => geoeffnet.has(id)).length}/${alleDateien.length})`
+            : tt("Vor der Entscheidung öffnen")}</span>}
       </div>
 
       {/* ---- Les DEUX montants, toujours côte à côte (§2.3) ---- */}

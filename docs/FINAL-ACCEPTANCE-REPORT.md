@@ -1523,3 +1523,55 @@ Vérifié à l'écran (chunk `index-h3fYqMKh.js`, service worker forcé) :
 
 Non-régression mesurée : `T4-MA-STORNO`, payé 247,50 €, n'affiche **aucun**
 avertissement.
+
+---
+
+## TEST 34 — Plusieurs PDF dans une Tank-Anfrage · **PASS** après correction (n°139)
+
+Anfrage réelle créée à l'écran depuis la vue Mitarbeiter de `T4-MA-STORNO` :
+assistant en 5 étapes (SCHICHT → START → UMWEGE → FAHRZEUG → SENDEN).
+
+Au passage, le calcul est exact : `Hauptstr. 12, 67059 Ludwigshafen` →
+`Bahnhofstr. 5, 67346 Speyer` aller-retour = **≈ 43,6 km**, × 8 l/100 km
+= 3,49 l ≈ **6,98 €**. Et l'étape Fahrzeug signale d'elle-même
+`DA-AB 2070 · ⛔ TÜV abgelaufen — bitte melden`.
+
+**Défaut n°139 — une seule pièce jointe par Anfrage.** Le premier PDF
+s'attachait, puis le bouton « 📎 Dokument anhängen » **disparaissait** :
+`{datei ? <span/> : <button/>}` — un seul état, un seul fichier. Le second PDF
+était impossible sans supprimer le premier. Un plein en deux tickets, ou un
+ticket plus une facture, ne passaient pas.
+
+*Le module savait déjà le faire — de l'autre côté.* `belegEinreichen` porte
+depuis longtemps « dateiId reste le premier (compat), dateien porte la liste
+complète », et deux écrans lisent ce patron (`LeitstandBelege:81`,
+`MeineAnfragen:256`). Seule l'Anfrage était restée au singulier. La correction
+applique le **même contrat** : `dateiId` garde le premier fichier pour tout ce
+qui le lit déjà, `dateiIds` porte la liste — aucune Anfrage déjà envoyée ne
+change de forme.
+
+**Second défaut, trouvé en corrigeant le premier.** Côté Disposition, la garde
+« Vor der Entscheidung öffnen » ne surveillait que `a.dateiId`. Passée à
+plusieurs documents, elle serait devenue **décorative dès le deuxième ticket** :
+on libère un montant en n'ayant vu qu'une partie de ce qui le justifie. Elle
+exige désormais que **chacun** ait été ouvert, et affiche le compte.
+
+### Les cinq exigences, mesurées
+
+| Exigence | Mesure à l'écran |
+|---|---|
+| upload | `📎 beleg-1.pdf ✕` · `beleg-2.pdf ✕` · `beleg-3.pdf ✕` |
+| stockage | les trois survivent à l'envoi et au changement de vue |
+| suppression **avant** envoi | ✕ sur le n°2 → **le bon** part, 1 et 3 restent |
+| consultation **après** envoi | côté Disposition : trois liens `▾` ouvrables |
+| lien avec la même Anfrage | tous rattachés à `T4-MA-STORNO · T10-BAU-CONFIRM` |
+
+Vérifié après déploiement (chunk `index-BIYtTt7W.js`, service worker forcé) :
+
+    ANFRAGEN — FREIGABE (1 offen)
+    📎 TEST34-beleg-1.pdf ▾  📎 TEST34-beleg-3.pdf ▾  📎 TEST34-beleg-2.pdf ▾
+    VOR DER ENTSCHEIDUNG ÖFFNEN (0/3)
+    Vorschlag 6,98 €   [✓ Annehmen]  [✕ Ablehnen]
+
+Le bouton d'ajout reste visible et change de libellé au deuxième document
+(« Weiteres Dokument anhängen »), borné à 10 par Anfrage, borne annoncée.
