@@ -17,11 +17,12 @@ historique, date, heure.
 
     chemin connu : Material → 📷 QR-Verfolgung → 📦 Artikel →
                    carte P-TEST40-Kegel → « Ausgeben / Zurücknehmen »
-    à trouver    : le geste d'Umbuchung. Le statut `umgebucht` EXISTE (filtre
-                   de l'ECHTZEIT-ÜBERSICHT ; bestandslage.js le classe en
-                   « unterwegs »), donc la fonction existe — chercher d'abord
-                   dans MaterialAktionSheet.jsx / MaterialVerfolgung.jsx
-                   (grep « umbuch ») AVANT de conclure quoi que ce soit.
+    TROUVE : il n'y a PAS de bouton Umbuchen dans Material — grep umbuch
+             src/modules/material/ ne rend rien, et c'est normal.
+             'umgebucht' est un STATUT posable dans l'Einsatzplanung
+             (catalogue MAT_STATUS, lib/woche.js:187). Le transfert A -> B
+             se joue donc au WOCHENPLAN, sur la ligne de materiel de la
+             Baustelle : changer la Baustelle et poser 'umgebucht'.
     piège        : le menu latéral se déploie par-dessus l'écran après
                    certains clics — scroll to top et re-cibler.
 
@@ -41,13 +42,9 @@ blocage + message + retour étape ①. Je n'ai pas pu l'ATTEINDRE.
 
 ## Ensuite
 
-    TEST 42  Umbuchung Baustelle A → B : stock, emplacement, Baustelle,
-             Einsatztabelle, historique, date, heure, responsable.
-             DÉBLOQUÉ : l'article `P-TEST40-Kegel` (10 Stück) existe au lager.
-             Écran : Material → 📷 QR-Verfolgung → 📷 Scannen.
     TEST 43  destinataire du matériel. Puis 44..60.
 
-    spec = $SCRATCH/spec60.txt · lire : awk '/# TEST 42/,/# TEST 43/' …
+    spec = $SCRATCH/spec60.txt · lire : awk '/# TEST 43/,/# TEST 44/' …
     (si disparu : ré-extraire du .jsonl de session, plus long message
      utilisateur contenant « TEST 60 »)
 

@@ -2012,3 +2012,27 @@ fonction existe ; reste à trouver par où on la déclenche.
 
 *Objets de test :* `P-TEST40-Kegel` — dont **4 pièces sont maintenant sorties
 sur T12-A au nom de T4-MA-STORNO**, à rentrer au lager lors du nettoyage.
+
+### TEST 42 — où se trouve l'Umbuchung (établi, pour la reprise)
+
+Je cherchais un bouton « Umbuchen » dans le module Material : **il n'y en a
+pas**, et c'est normal. `grep umbuch src/modules/material/` ne rend rien.
+
+`umgebucht` est un **statut posable dans l'Einsatzplanung**, pas un geste du
+module QR. Le catalogue vit dans `lib/woche.js:187` (`MAT_STATUS`), et son
+commentaire dit pourquoi :
+
+> « Bloc 18 (mission 48) : le catalogue porte AU MINIMUM les quatorze statuts
+> de la mission — les anciens libellés restent (aucun historique ne casse), les
+> manquants sont AJOUTÉS : reserviert, zugewiesen, auf Baustelle angekommen,
+> vollständig/teilweise angenommen, Rückgabe ausstehend, zurück im Lager,
+> **umgebucht**, Ausgabe fehlgeschlagen. »
+
+C'est cohérent avec l'architecture posée au TEST 41 : « Die Einsatzplanung
+bleibt die fachliche Planung. QR-Bewegungen werden zusätzlich als
+unveränderliche Ereignisse eingeblendet. » Le **plan** décide où va le
+matériel ; le **QR** enregistre les mouvements physiques.
+
+**Le transfert A → B se joue donc au Wochenplan**, sur la ligne de matériel de
+la Baustelle, en changeant la Baustelle et en posant `umgebucht`. C'est le
+chemin à prendre à la reprise.
