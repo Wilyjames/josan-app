@@ -2750,3 +2750,38 @@ expliquer. Version 2 : « le `onClick` le plus proche », qui déclarait
 automatiques cinq actions parfaitement manuelles (elles passent par un handler
 nommé). Version 3, retenue : l'appartenance au corps d'un `useEffect`, bornée
 par équilibrage de parenthèses. Un instrument se vérifie avant d'accuser.
+
+---
+
+## TEST 48 — Matériel d'une Schicht storniert · **EN COURS** (terrain posé)
+
+*Wortlaut :* « Attribue du matériel. Storniere ensuite la Schicht. Vérifie :
+aucune consommation ; aucun matériel compté comme utilisé ; stock corrigé ;
+historique conservé. »
+
+**Ce qui est établi — et qui change des trois ticks précédents : la règle a
+bien son déclencheur.** `keinMaterialAusgang(dayStatus)` (logic.js ~989) rend
+vrai pour `Storniert` et tout `Ausfallschicht*` — y compris *bezahlt*, « la
+Schicht est payée, mais personne n'est allé sur le chantier ». Elle est câblée
+à **deux endroits vivants** :
+
+    App.jsx:3129   section « 06 MATERIAL IM EINSATZ » — le matériel d'un jour
+                   annulé est EXCLU du matériel en service.
+    App.jsx:4701   `stornoMat` → bannière rouge « 🚨 MATERIAL-AUSGANG
+                   ANNULLIERT (n) » sur la vue semaine (l.4769) et détail
+                   chiffré, position par position, sur Bestand (l.4961).
+
+**Terrain posé et état AVANT, mesuré :** position matériel
+`P-TEST40-Kegel · 3` attribuée à **T12-C**, jour **Mo 15.02.27**, KW 07/2027.
+
+    📦 3 Positionen · KW 07 · 15.02-21.02.27
+    🚨 MATERIAL-AUSGANG ANNULLIERT (1)   ← la nouvelle position n'y est PAS
+    Bestand de l'article : 10
+
+**Action suivante, exacte :** le storno d'une Schicht ne se pilote PAS depuis
+le Wochenplan — aucun `<select>` n'y propose `Storniert` / `Ausfallschicht`
+(vérifié : 0 sur toute la vue). Chercher le contrôle côté **Durchführung**
+(module `durchfuehrung`, `abschluss.js`), passer T12-C du Mo 15.02.27 en
+`Storniert`, puis mesurer les quatre clauses : la position doit sortir de
+« MATERIAL IM EINSATZ », entrer dans la bannière (1 → 2), le stock rester à 10
+(rien n'est sorti du Lager), et l'historique demeurer visible.
