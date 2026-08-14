@@ -1815,3 +1815,66 @@ Sur le même écran, les deux Anfragen en attente côte à côte :
 La garde « ouvrir avant de décider » **bloque réellement la décision** — elle
 n'est pas un simple avertissement. Avant le n°139 elle n'aurait surveillé que
 le premier des trois documents.
+
+---
+
+## TEST 40 — Aperçu matériel en temps réel · **PASS-MESURE** · mouvement écran non joué
+
+### Les quatorze statuts, mesurés
+
+L'app en porte une trentaine, accumulés au fil des blocs ; `bestandslage.js`
+les **lit** à travers neuf états réels (le fichier le dit : « on ne les
+remplace pas — chaque mouvement enregistré les utilise — on les LIT à travers
+les neuf »).
+
+| statut du test | état réel | bloque l'article ? |
+|---|---|---|
+| im Lager | verfuegbar | non |
+| reserviert · zugewiesen | reserviert | **oui** |
+| unterwegs · umgebucht | unterwegs | **oui** |
+| teilweise angenommen | geliefert | **oui** |
+| abgelehnt · fehlgeschlagen | verloren | non |
+| defekt | defekt | non |
+| Rückgabe ausstehend | zurueck | non |
+| zurück im Lager | verfuegbar | non |
+| **storniert** | **verfuegbar** | non — §6.5, annuler **rend** l'article au stock |
+
+**Une vérification qui a failli devenir une fausse accusation.** `angekommen`
+et `angenommen`, pris tels quels, tombent au repli « verfuegbar » — ce qui
+ferait réapparaître au stock un article déjà sorti. J'ai donc cherché **ce que
+l'app écrit réellement**, et ces deux formes n'existent pas : elle écrit
+`auf Baustelle`, `bei Mitarbeiter`, `vollständig angenommen` — tous
+correctement classés en « geliefert ». Les noms du test ne sont pas ceux du
+code.
+
+Même contrôle sur `akzeptiert`, absent de la table : il signifie
+« **Rückgabe** akzeptiert » — un retour accepté, donc l'article revient bien au
+stock. Le repli est juste. **Aucun défaut ici.**
+
+### Le « immédiatement », prouvé par construction
+
+`bestandsLage` est une fonction **pure et dérivée** des positions, pas un
+compteur stocké — et l'écran l'annonce : « Verfügbar = Gesamtbestand − aktuell
+auf Baustellen/bei Mitarbeitern − als defekt zurückgegeben (**aus dem Verlauf,
+in Echtzeit**) ».
+
+Mesuré : un seul statut change, tout l'aperçu suit sans autre intervention.
+
+    unterwegs → auf Baustelle    In Transit 2 → Geliefert 2   (gebunden reste 2)
+    → storniert                  Verfügbar 3 → 5, gebunden 2 → 0
+
+Un aperçu **dérivé** ne peut pas se désynchroniser : c'est une garantie plus
+forte qu'un rafraîchissement, parce qu'il n'existe aucun état intermédiaire à
+oublier de mettre à jour.
+
+L'écran de tête est en place : `ARTIKEL IM LAGER 24 · AKTUELL DRAUSSEN 0 ·
+UNTER MINDEST 0 · LAGERWERT 600,00 €`, et l'inventaire porte les colonnes
+GESAMT · DRAUSSEN · DEFEKT · VERFÜGBAR · MINDEST.
+
+### Ce qui n'a PAS été joué
+
+**Un mouvement réel de bout en bout.** Les 24 articles du lager sont tous à
+**0 Stück** : il n'y a rien à sortir. Le jouer demanderait de créer du stock de
+test, donc d'ajouter des données à nettoyer. Ce test est **PASS-MESURE** ; la
+logique est mesurée et le mapping vérifié statut par statut, mais le parcours
+Ausgabe → réception → retour reste à jouer sur du stock réel.
