@@ -1,31 +1,31 @@
 # RESUME — capsule autopilot · réécrite à chaque tick
 
     phase    P1 (acceptation 60 tests)
-    cursorA  51          # 1..35, 37..50 clos · TEST 36 NON CONCLU
-    nextN    150
-    tick     TEST 50 CLOS · PASS-JOUE · defaut n149 corrige et deploye
+    cursorA  52          # 1..35, 37..51 clos · TEST 36 NON CONCLU
+    nextN    151
+    tick     TEST 51 CLOS · PASS-JOUE · defaut n150 corrige et deploye
 
-## Unité en cours — TEST 51 (Unterkunft inutile)
+## Unité en cours — TEST 52 (Fahrgemeinschaft)
 
-    spec : awk '/# TEST 51/,/# TEST 52/' <spec60.txt>
+    spec : awk '/# TEST 52/,/# TEST 53/' <spec60.txt>
     spec60.txt : /c/Users/wilfr/AppData/Local/Temp/claude/
       C--Users-wilfr-josan-app/04f05188-.../scratchpad/spec60.txt
 
-    TERRAIN EN PLACE (TESTS 49-50, ne pas défaire) :
-      `P-TEST49-Unterkunft` · Wohnung · 4 Plätze · 900 €/Monat ·
-      Bahnhofstr. 12 Speyer · **rattachée à T12-C** ·
-      Belegung T4-MA-STORNO 2027-02-01→2027-03-31 · paiement 2027-02 900 €
-      L'Übersicht la signale DÉJÀ d'elle-même :
-        « KRITISCH LEER · P-TEST49-Unterkunft: 4 Plätze, niemand untergebracht »
-        « LEER · leer — 900,00 €/Monat für niemanden »
-      (parce que la Belegung court en 2027 et qu'on est en 08.2026)
+    ÉCRAN : barre latérale → « Fahrgemeinschaft ». Composants connus :
+    FgVorschlaege, FgProbleme, FahrgemeinschaftBereich.
+    ⚠ PIÈGE CONSIGNÉ : `window.prompt` survit dans `FgVorschlaege.ablehnen`
+    — le stubber (`window.prompt=()=>null`), sinon le bouton paraît mort.
+    Indicateur déjà vu au plan : colonne 🚗 à côté de la 🏠, alimentée par
+    `maFgStatusAm` (fahrgemeinschaft/index.js) — Fahrer / Mitfahrer / Problem.
 
-    HYPOTHÈSE ADVERSE : le module SAIT déjà dire « inutile » — l'onglet
-    Übersicht porte une section OPTIMIERUNG et une section « KOSTET FÜR
-    NICHTS ». Le risque n'est donc pas le silence mais l'INVERSE : qu'il
-    crie « inutile » sur un logement parfaitement légitime dont
-    l'occupation est simplement à venir. Vérifier CE QUE le seuil regarde —
-    aujourd'hui, ou la période du contrat.
+    HYPOTHÈSE ADVERSE, apprise des six derniers ticks — poser les trois :
+      (i)   une porte de trop court-circuite la règle (n°149 : `if(uh)
+            return "vorhanden"` sans regarder OÙ) ;
+      (ii)  une valeur écrite que l'écran ne lit pas (n°144, n°146, n°150) ;
+      (iii) une règle juste que rien n'appelle (n°147, n°148).
+    Et la quatrième, propre à ce module : le FAUX POSITIF — la 🚗 pourrait
+    afficher « Mitfahrer » pour un covoiturage d'une autre semaine ou d'un
+    autre chantier, comme la 🏠 le faisait avant le n°149.
 
 ## TERRAIN — chemins rejoués 9×, fiables
 
@@ -64,6 +64,7 @@
          mon correctif visait la mauvaise Ausgabe)
     n148 l’échec ne pouvait ni se déclarer, ni se voir
     n149 un lit ailleurs s’affichait comme un lit ici
+    n150 un loyer compté avant que le contrat n’existe
 
 ## État navigateur
 
@@ -102,10 +103,13 @@
     TEST 48 : Schicht T12-C du **Mi 17.02.27** (KW07/2027) laissée en
       `Storniert`, avec sa position matériel `P-TEST40-Kegel · 3` — les deux
       sont les pièces du test, à nettoyer en fin de campagne.
-    TEST 49 : Unterkunft `P-TEST49-Unterkunft` (Wohnung, 4 Plätze, 900 €/mois,
-      Bahnhofstr. 12 Speyer, liée à T12-C) · Belegung T4-MA-STORNO
-      2027-02-01→2027-03-31 · 1 paiement 2027-02 de 900 €. Sert de terrain aux
-      TESTS 50 et 51 — NE PAS SUPPRIMER avant.
+    TESTS 49-51 — QUATRE Unterkünfte, à nettoyer en fin de campagne :
+      P-TEST49-Unterkunft          T12-C · 4 pl · 900 € · 2027-02→2027-03 ·
+                                   Belegung T4-MA-STORNO · 1 paiement 900 €
+      P-TEST51-LEER-OHNE-BAUSTELLE (aucune) · 4 pl · 800 € · 2026-08→2026-12
+      P-TEST51-FRIST-NAH           T12-B · 2 pl · 500 € · 2026-06→2026-09-15
+      P-TEST51-TEILBELEGT          T12-D-APRES · 4 pl · 1000 € ·
+                                   2026-08→2026-12 · Belegung T14-MA-B
     ligne plan       1 position matériel P-TEST40-Kegel sur T12-A, KW 07/2027
     ligne vide       1 position matériel VIDE ouverte sur T12-A (KW07/2027)
     Kraftstoff       1 Anfrage en attente (T10-BAU-CONFIRM, 6,98 €, 3 PDF) ·
@@ -139,9 +143,9 @@
 
 ## Trois derniers commits
 
+    786e58d  DEFAUT n150 : un loyer compte avant que le contrat n existe
+    261520f  capsule autopilot : TEST 50 clos, curseur 51, TEST 51 arme
     5b6e402  DEFAUT n149 : un lit ailleurs s affichait comme un lit ici
-    bfabb31  capsule autopilot : TEST 49 clos, curseur 50, TEST 50 arme
-    8a865b9  TEST 49 CLOS : PASS-JOUE, huit champs et le lien entre deux ecrans
 
 ## Leçons
 
