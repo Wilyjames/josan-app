@@ -22,11 +22,32 @@ numbers. » Trois unités :
   Décisions : Baustelle×Baustelle **symétrique** (assumée, ÷2 les appels) ;
   MA×Baustelle **non** ; la clé porte les **adresses**, pas des `lat,lon`,
   sinon U4.2 ne peut pas invalider.
-- **U4.2** — invalidée quand une adresse change. **Jamais reconstruite en
-  bloc à l'ouverture d'un écran.**
-- **U4.3** — une case manquante est `unbekannt`, **JAMAIS zéro**, jamais un
-  « wird berechnet » transformé en nombre. Le cockpit lit **uniquement** la
-  matrice — il ne géocode **jamais** pendant la planification.
+- **U4.2 ✅** — `distanzSchluesselTeile` / `matrixInvalidieren` /
+  `adresseGeaendert` / `adresseAktualisieren`. Banc `u4-2` : 8 cas.
+  Invalidation **ciblée** : seules les cases touchant l'adresse partent, et
+  la file redemande exactement celles-là. **Une modification cosmétique ne
+  jette rien** (on compare la clé, pas la chaîne brute) — sinon une espace en
+  trop coûterait des heures à 1100 ms la case. La clé est **parsée**, pas
+  cherchée en sous-chaîne (« Hauptstr. 1 » ⊂ « Hauptstr. 12 »). Une clé
+  étrangère au format n'est **pas** jetée.
+- **U4.3 — LA PROCHAINE.** Une case manquante est `unbekannt`, **jamais
+  zéro** ; le cockpit lit **uniquement** la matrice et ne géocode **jamais**
+  pendant la planification.
+  La moitié « jamais zéro » est déjà tenue par `matrixLesen` (U4.1).
+  **Le terrain de l'autre moitié est déjà mesuré** — sites de géocodage
+  vivants trouvés :
+  · [`App.jsx:3331-3341`](src/legacy/App.jsx:3331) — panneau km carburant :
+    boucle sur les lignes et appelle `distanceKm` **séquentiellement dans
+    l'interface**, chaque appel = 2 géocodages + 1 route, chacun derrière
+    `geoPause` (1100 ms). `calc(force)` **vide `akm` et recommence tout** :
+    reconstruction en bloc.
+    ⚠️ Et quand OSRM échoue, `routeKm` rend `hav × 1.3` — donc le compteur
+    `fail` **ne la compte pas** : l'estimation passe pour une mesure, à son
+    vrai site d'appel. C'est le défaut de U4.1 observé en situation.
+  · [`lib/geld.js:131`](src/lib/geld.js:131) · [`kraftstoff/km.js:17`](src/modules/kraftstoff/km.js:17)
+    · [`FgVorschlaege.jsx:71`](src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:71) (`geocode` direct)
+  · `naehe()` est **synchrone et sans réseau** (heuristique PLZ) — c'est le
+    seul chemin du scoring, et il est déjà conforme. Ne pas le casser.
 
 ⚠️ U4.3 est G2 sous une quatrième forme (après U0.3, U2.3, U3.2). Le module
 a déjà `LAGE`/`darfRanken` (U0.3) : **une case inconnue doit sortir du calcul,

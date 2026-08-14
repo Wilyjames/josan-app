@@ -2184,3 +2184,53 @@ met à tourner toute seule quand l'écran se ferme.
 
 **PASS-MESURE** — logique pure. Aucun appel réseau n'a été émis : `routeKm`
 n'est pas touchée, et rien n'appelle encore la matrice.
+
+## U4.2 — invalidation ciblée, jamais en bloc
+
+### « Jamais en bloc » n'est pas une coquetterie
+
+Un remplissage coûte **1 appel / 1100 ms**. Pour 69 Mitarbeiter et une
+dizaine de chantiers, la matrice se compte en **centaines de cases** — donc
+en **heures d'horloge**. Reconstruire à l'ouverture d'un écran, ce serait
+recommencer ces heures à chaque clic, et cogner Nominatim au passage.
+
+D'où la forme de l'invalidation : elle retire les cases **qui touchent**
+l'adresse changée, et rien d'autre. `fehlendeStrecken` les remet d'elle-même
+dans la file, une par une, au rythme toléré — et F7 vérifie que la file
+redemande **exactement** ce qui est parti, ni plus ni moins.
+
+### Le piège qui coûterait ces heures
+
+Une « modification » d'adresse n'en est pas toujours une : une espace
+ajoutée, une majuscule, un point retiré. La normalisation les ramène à la
+**même clé** — donc rien ne doit être jeté.
+
+Une invalidation qui comparerait les chaînes **brutes** viderait la matrice
+pour une espace en trop. On compare donc ce que la **clé** voit, pas ce que
+l'humain a tapé (`adresseGeaendert`).
+
+### Et la clé est parsée, pas cherchée en sous-chaîne
+
+« Hauptstr. 1 » est contenu dans « Hauptstr. 12 ». Un `includes()`
+invaliderait la mauvaise case — ou l'oublierait. Comme `:` est réservé et
+remplacé à la normalisation (U4.1), la clé se découpe **toujours** en
+exactement quatre segments : elle se relit sans ambiguïté.
+
+F3 le joue sur ces deux adresses précises, parce que ce genre de bug ne se
+voit qu'avec un exemple qui se chevauche.
+
+### Une décision de prudence
+
+**Une clé qu'on ne sait pas relire n'est pas jetée.** La matrice partage son
+store avec d'autres entrées (`route:lat,lon_…` de `lib/geo.js`, par exemple).
+On ne détruit pas ce qu'on ne comprend pas — même doctrine que « sans
+référence, on ne juge pas » (U3.2), appliquée cette fois à une **suppression**.
+
+`matrixInvalidieren` rend aussi le compte de ce qui a **survécu**, pas
+seulement de ce qui est parti : un écran qui dit « matrice mise à jour » sans
+dire combien doit être regardé de près — c'est là qu'une reconstruction en
+bloc se cache.
+
+**Banc `u4-2` : 8 cas, verts.** Module : 154 cas.
+
+**PASS-MESURE** — logique pure, aucun appel réseau.

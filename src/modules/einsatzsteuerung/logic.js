@@ -1830,3 +1830,86 @@ export function darfGeoAufrufen({ letzterAufruf = 0, jetzt = 0, pauseMs = GEO_PA
   const warten = Math.max(0, (+letzterAufruf || 0) + pauseMs - (+jetzt || 0));
   return { darf: warten === 0, wartenMs: warten };
 }
+
+// ============================================================
+//  E4 · U4.2 — INVALIDÉE QUAND UNE ADRESSE CHANGE. JAMAIS RECONSTRUITE
+//              EN BLOC.
+//
+//  Contrat : « invalidated when an address changes. never rebuilt wholesale
+//  on screen open. »
+//
+//  POURQUOI « JAMAIS EN BLOC » N'EST PAS UNE COQUETTERIE.
+//  Un remplissage coûte 1 appel / 1100 ms. Pour 69 Mitarbeiter et une
+//  dizaine de chantiers, la matrice se compte en centaines de cases, donc en
+//  HEURES d'horloge. Reconstruire à l'ouverture d'un écran, ce serait
+//  recommencer ces heures à chaque fois que quelqu'un clique — et cogner
+//  Nominatim au passage.
+//
+//  D'où la forme de l'invalidation : elle retire les cases QUI TOUCHENT
+//  l'adresse changée, et rien d'autre. `fehlendeStrecken` les remettra
+//  d'elle-même dans la file, une par une, au rythme toléré.
+//
+//  LE PIÈGE QUE JE FERME ICI, ET QUI COÛTERAIT CES HEURES.
+//  Une « modification » d'adresse n'en est pas toujours une : ajouter une
+//  espace, corriger une majuscule, retirer un point. La normalisation (U3.1)
+//  les ramène à la même clé — donc **rien ne doit être jeté**. Une
+//  invalidation qui compare les chaînes BRUTES viderait la matrice pour une
+//  espace en trop. À 1100 ms la case, c'est des heures perdues pour rien.
+//
+//  On compare donc ce que la CLÉ voit, pas ce que l'humain a tapé.
+//
+//  ET ON PARSE LA CLÉ, ON NE LA CHERCHE PAS EN SOUS-CHAÎNE. Une adresse peut
+//  être contenue dans une autre (« Hauptstr. 1 » ⊂ « Hauptstr. 12 ») : un
+//  `includes()` invaliderait la mauvaise case, ou l'oublierait. Comme `:`
+//  est réservé et remplacé à la normalisation (U4.1), la clé se découpe
+//  toujours en exactement quatre segments — donc elle se relit sans
+//  ambiguïté.
+// ------------------------------------------------------------
+
+/** Relit une clé en ses segments. Rend `null` si ce n'en est pas une —
+ *  on ne devine pas la forme d'une clé qu'on ne reconnaît pas. */
+export function distanzSchluesselTeile(schluessel) {
+  const t = String(schluessel || "").split(":");
+  if (t.length !== 4 || t[0] !== "dist" || !t[1] || !t[2] || !t[3]) return null;
+  return { art: t[1], von: t[2], nach: t[3] };
+}
+
+/** Retire les cases qui touchent l'une des adresses données — et RIEN
+ *  d'autre.
+ *
+ *  Rend `{ matrix, entfernt, unveraendert }` : le compte de ce qui a été
+ *  jeté ET de ce qui a survécu. Un écran qui dit « matrice mise à jour »
+ *  sans dire combien doit être regardé de près : c'est exactement là qu'une
+ *  reconstruction en bloc se cache. */
+export function matrixInvalidieren(matrix, adressen = []) {
+  const m = matrix || {};
+  const ziel = new Set((Array.isArray(adressen) ? adressen : [adressen])
+    .map(schluesselTeil).filter(Boolean));
+  if (!ziel.size) return { matrix: { ...m }, entfernt: [], unveraendert: Object.keys(m).length };
+
+  const neu = {}, entfernt = [];
+  for (const k of Object.keys(m)) {
+    const t = distanzSchluesselTeile(k);
+    // Une cle qu'on ne sait pas relire n'est PAS jetee : on ne detruit pas
+    // ce qu'on ne comprend pas. Meme doctrine que « sans reference, on ne
+    // juge pas » (U3.2), appliquee a une suppression.
+    if (t && (ziel.has(t.von) || ziel.has(t.nach))) { entfernt.push(k); continue; }
+    neu[k] = m[k];
+  }
+  return { matrix: neu, entfernt, unveraendert: Object.keys(neu).length };
+}
+
+/** L'adresse a-t-elle VRAIMENT changé, du point de vue de la matrice ?
+ *  Une espace en trop, une majuscule, un point retiré : la clé est la même,
+ *  donc il n'y a rien à jeter. */
+export const adresseGeaendert = (alt, neu) =>
+  schluesselTeil(alt) !== schluesselTeil(neu);
+
+/** Le geste complet, pour que l'appelant n'ait pas à le recomposer :
+ *  si l'adresse n'a pas bougé au sens de la clé, la matrice sort INTACTE. */
+export function adresseAktualisieren(matrix, { alt, neu } = {}) {
+  if (!adresseGeaendert(alt, neu))
+    return { matrix: { ...(matrix || {}) }, entfernt: [], geaendert: false };
+  const r = matrixInvalidieren(matrix, [alt]);
+  return { matrix: r.matrix, entfernt: r.entfernt, geaendert: true };
+}
