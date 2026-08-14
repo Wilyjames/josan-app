@@ -346,14 +346,36 @@ export function materialRueckgabeEntschiedenNotif(maId, { artikel, status, notiz
   };
 }
 
-/** Mitarbeiter bestaetigt eine zuvor am Ausgabeort abgelegte Uebergabe. */
-export function materialUebergabeBestaetigtNotif({ artikel, menge, baustelle, maName, zustand } = {}) {
+/** Le Mitarbeiter a RÉPONDU à une Übergabe déposée au point de remise.
+ *  Bloc 4.1 : « acceptation totale, refus, ou réception partielle documentée »
+ *  — TROIS issues, et le Lager doit lire LAQUELLE.
+ *
+ *  n°144 : un REFUS s'annonçait « Material-Uebergabe bestaetigt », en priorité
+ *  « info », avec la quantité TOTALE (l'appelant passait `erhalten || menge`, et
+ *  le `||` avalait le 0 porteur de sens), sans le motif pourtant obligatoire.
+ *  Le Lager lisait donc l'exact contraire du fait. L'issue, les deux quantités
+ *  et le motif voyagent maintenant avec la notification — comme le font déjà
+ *  materialRueckgabeEntschiedenNotif et materialVorschlagEntschiedenNotif. */
+export function materialUebergabeAnnahmeNotif({ artikel, menge, mengeAbgelehnt,
+  baustelle, maName, zustand, annahme = "voll", notiz } = {}) {
+  const abgelehnt = annahme === "abgelehnt";
+  const teilweise = annahme === "teilweise";
+  const zahl = (n) => (n == null || n === "" ? "?" : n);
+  const mengen = abgelehnt
+    ? ` · ${zahl(mengeAbgelehnt)} zurück ins Lager`
+    : teilweise
+      ? ` · ${zahl(menge)} angenommen, ${zahl(mengeAbgelehnt)} zurück ins Lager`
+      : (menge == null || menge === "" ? "" : " · " + menge);
   return {
     an: "dispo:material",
-    typ: "material_uebergabe_bestaetigt",
-    prioritaet: "info",
-    titel: "Material-Uebergabe bestaetigt",
-    text: `${maName || "Mitarbeiter"}: ${artikel || "Material"}${menge ? " · " + menge : ""}${baustelle ? " · " + baustelle : ""}${zustand ? " · Zustand: " + zustand : ""}.`,
+    typ: abgelehnt ? "material_uebergabe_abgelehnt"
+      : teilweise ? "material_uebergabe_teilweise" : "material_uebergabe_bestaetigt",
+    // Un refus n'est pas une information de confort : il appelle une décision.
+    prioritaet: abgelehnt || teilweise ? "wichtig" : "info",
+    titel: abgelehnt ? "Material-Übergabe abgelehnt"
+      : teilweise ? "Material-Übergabe nur teilweise angenommen"
+        : "Material-Übergabe bestätigt",
+    text: `${maName || "Mitarbeiter"}: ${artikel || "Material"}${mengen}${baustelle ? " · " + baustelle : ""}${zustand ? " · Zustand: " + zustand : ""}${notiz ? " · Grund: " + notiz : ""}.`,
     ziel: { view: "material" },
   };
 }

@@ -6,7 +6,7 @@ import {
   STORNO_STATUS, istStornoStatus, stornoLabel, baustelleStorniertNotif,
   stornoNotifikationen, materialGeplantNotif,
   materialAusgegebenNotif, materialBestandNiedrigNotif, materialRueckgabeFaelligNotif,
-  materialMitgenommenNotif, materialUebergabeBestaetigtNotif, baustelleGeloeschtNotif,
+  materialMitgenommenNotif, materialUebergabeAnnahmeNotif, baustelleGeloeschtNotif,
   zuweisungStatusNotif, schichtZuweisungNotif, schichtAenderungNotif,
   aufgabeZugewiesenNotif, organisationVorgeschlagenNotif, organisationAkzeptiertNotif,
 } from "../ereignisse.js";
@@ -121,7 +121,7 @@ describe("Material — toutes les alertes importantes passent aussi par la cloch
   it("notifie Materialwirtschaft des actions physiques du Mitarbeiter", () => {
     expect(materialMitgenommenNotif({artikel:"GMSR",maName:"Daniel",zustand:"einsatzbereit"}))
       .toMatchObject({an:"dispo:material",typ:"material_mitgenommen",ziel:{view:"material"}});
-    expect(materialUebergabeBestaetigtNotif({artikel:"GMSR",maName:"Daniel"}))
+    expect(materialUebergabeAnnahmeNotif({artikel:"GMSR",maName:"Daniel"}))
       .toMatchObject({an:"dispo:material",typ:"material_uebergabe_bestaetigt",ziel:{view:"material"}});
   });
 });

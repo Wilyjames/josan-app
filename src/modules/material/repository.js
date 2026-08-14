@@ -27,7 +27,7 @@ import { notificationsRepository } from "../notifications/repository.js";
 import {
   materialAusgegebenNotif, materialBestandNiedrigNotif,
   materialRueckgabePruefungNotif, materialRueckgabeEntschiedenNotif,
-  materialUebergabeBestaetigtNotif, materialMitgenommenNotif,
+  materialUebergabeAnnahmeNotif, materialMitgenommenNotif,
   materialVorschlagEntschiedenNotif,
 } from "../notifications/ereignisse.js";
 
@@ -358,7 +358,12 @@ const kv = {
     await sSet(MATERIAL_KEY, { ...S,
       bewegungen: [...S.bewegungen.map((b) => (b.id === id ? neu : b)), ...(rueck ? [rueck] : [])], audit });
     const artikel = S.inventar.find((a)=>a.id===alt.artikelId);
-    materialMelden(materialUebergabeBestaetigtNotif({ artikel: artikel && artikel.name, menge: erhalten || alt.menge,
+    // n°144 : l'issue décide du message. JAMAIS `erhalten || gesamt` — sur un
+    // refus `erhalten` vaut 0, et le `||` le remplaçait par la quantité totale :
+    // le Lager lisait « bestaetigt · 4 » là où le Mitarbeiter avait tout refusé.
+    materialMelden(materialUebergabeAnnahmeNotif({ artikel: artikel && artikel.name,
+      annahme, menge: erhalten, mengeAbgelehnt: zurueck,
+      notiz: annahme === "voll" ? null : neu.empfangNotiz,
       baustelle: alt.baustelle, maName: neu.empfangBestaetigtVon, zustand: neu.empfangZustand }));
     await logEreignis({ domaene: "material",
       aktion: annahme === "voll" ? "annahme_voll" : annahme === "teilweise" ? "annahme_teilweise" : "annahme_abgelehnt",
