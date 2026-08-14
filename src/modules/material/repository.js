@@ -412,8 +412,38 @@ const kv = {
   // état (zustand), motif (grund), documents (fotoId). Le destinataire est
   // normalement PLANIFIÉ sur la Baustelle B ; sinon le Material-Manager
   // choisit une autre personne — avec Grund OBLIGATOIRE.
+  // ============================================================
+  //  14.08 · DÉFAUT n°142 — LE TRANSFERT SE FAISAIT SANS QUE PERSONNE
+  //  NE CONFIRME.
+  //
+  //  Relevé par Wilfrid après le TEST 42 : « comment est-ce que l'Umbuchung se
+  //  fait sans faire intervenir les Mitarbeiter — personne n'a rien confirmé,
+  //  ce n'est pas normal. »
+  //
+  //  L'app SAIT demander une confirmation : `uebergabeBestaetigen` accepte
+  //  voll / teilweise / abgelehnt, exige un motif pour les deux derniers, et
+  //  renvoie le reliquat au Lager. Mais elle ne l'ouvre QUE pour
+  //  `uebergabeArt === "depot"` (ligne ~307), et ce transfert écrivait
+  //  `uebergabeArt: "direkt"` EN DUR. La confirmation était donc impossible :
+  //  le matériel était réputé reçu à l'instant du clic du Material-Manager.
+  //
+  //  Or c'est ici qu'elle compte LE PLUS. Sur une sortie du Lager, « direkt »
+  //  se défend : le Manager remet le matériel en main propre. Sur un transfert
+  //  entre deux chantiers, LE RECEVEUR EST AILLEURS — il ne peut pas être
+  //  présent. Et il devient pourtant comptable de ce matériel : c'est lui qui
+  //  devra le rendre. Quatre cônes portés à son nom, jamais vus, jamais
+  //  signés, et le litige est pour lui.
+  //
+  //  Famille (i) : une porte de trop annule la règle en amont. La confirmation
+  //  existait, une constante la fermait avant qu'elle serve.
+  //
+  //  Le défaut d'un transfert devient donc « depot » — donc AVEC confirmation.
+  //  Le paramètre reste ouvert : une remise réellement de main à main (les
+  //  deux équipes se croisent) se documente en passant « direkt » explicitement.
+  // ============================================================
   async transferBuchen({ artikelId, vonBaustelle, nachBaustelle, menge, wer, grund, gueltigeBaustellen,
-    empfaenger, empfaengerId, zustand, fotoId, fotoName, empfaengerGeplant = null, abweichungGrund }) {
+    empfaenger, empfaengerId, zustand, fotoId, fotoName, empfaengerGeplant = null, abweichungGrund,
+    uebergabeArt }) {
     const S = norm(await sGet(MATERIAL_KEY, null));
     const artikel = S.inventar.find((a) => a.id === artikelId);
     if (!artikel) throw new Error("Artikel nicht gefunden");
@@ -444,7 +474,10 @@ const kv = {
       wer: clean(wer) || null,
       // Bloc 20 : qui REÇOIT — sur l'écriture d'arrivée, comme une Ausgabe.
       empfaenger: clean(empfaenger), empfaengerId: clean(empfaengerId) || null, einheitNr: null,
-      uebergabeArt: "direkt", zustand: zs,
+      // n°142 : « depot » par défaut — le receveur est sur l'AUTRE chantier,
+      // il confirmera (ou refusera) sa réception. « direkt » reste possible,
+      // mais il faut le demander : c'est l'exception, plus la règle muette.
+      uebergabeArt: clean(uebergabeArt) || "depot", zustand: zs,
       fotoId: fotoId || null, fotoName: clean(fotoName) || null,
       notiz, quelle: "transfer", transferId, ts };
     const audit = [...S.audit, { id: uid(), aktion: "material_transfer", zielId: transferId,
@@ -464,6 +497,14 @@ const kv = {
       details: { artikel: artikel.name, menge: m, empfaenger: clean(empfaenger), zustand: zs,
         empfaengerGeplant: empfaengerGeplant == null ? null : !!empfaengerGeplant,
         abweichungGrund: clean(abweichungGrund) || null } });
+    // n°142, seconde face : `bewegungBuchen` prévient le destinataire d'une
+    // Ausgabe (`materialAusgegebenNotif`) ; le transfert, lui, ne prévenait
+    // PERSONNE. Le matériel changeait de chantier et de responsable sans que
+    // l'intéressé l'apprenne — il le découvrait dans « NOCH BEI MIR ».
+    if (aus.empfaengerId)
+      materialMelden(materialAusgegebenNotif(aus.empfaengerId, {
+        artikel: artikel.name, menge: `${m} ${artikel.einheit || "Stück"}`, baustelle: aus.baustelle,
+      }));
     return { transferId, rueck, aus };
   },
 
