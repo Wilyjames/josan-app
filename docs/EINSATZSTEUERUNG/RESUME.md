@@ -1,28 +1,36 @@
 # CAPSULE — Einsatzsteuerung 360°
 
-**E0 CLOSE · E1 CLOSE · E2 : U2.1 close** · **Curseur → U2.2**
+**E0 CLOSE · E1 CLOSE · E2 : U2.1 + U2.2 closes** · **Curseur → U2.3**
 Prochain défaut libre : **n154** · Build prod : `CYdPAZTG`
-Suite : **6517 tests / 0 échec**
+Suite : **6523 tests / 0 échec**
 
 ## Acquis
 **E0** — U0.1 (**n152**) · U0.2 (**G1**) · U0.3 · revue 6 trouvailles.
 **E1** — U1.1 · U1.2 · U1.3 (**n153**) · U1.4 · U1.5 · revue 4 trouvailles.
 **G11 VERTE** par la branche de repli du concept (bandeau gelé pendant
 l'édition + mention « Aktualisiert beim Schließen »). Médiane 24,4 ms.
-**E2 · U2.1 close** — `scoreBeitraege` : 9 contributions nommées, somme ==
-scalaire au centième (F1). **Aucun poids modifié**, F4 les fige.
+**E2 · U2.1** — `scoreBeitraege` : 9 contributions nommées, somme == scalaire
+au centième (F1). **Aucun poids modifié**, F4 les fige.
+**E2 · U2.2** — D1 posée : `NOTE_GEWICHT_PRO_PUNKT = 0.4` (amplitude 40 pts
+conservée au point près), `ALT_BEWERTUNG_STICHTAG = "2026-08-14"`.
+**AUCUNE conversion des ★ n'existe — absence délibérée.**
+Build IDENTIQUE à U2.1 (`CYdPAZTG`) : rien n'importe encore ces constantes,
+le tree-shaking les élimine. **U2.2 ne débranche rien.**
+**F5 CONSTATE le danger ③** : inconnu → 40 pts, documenté (−5) → 38 pts.
+Ne rien savoir rapporte 2 points de plus qu'un dossier honnête.
 
-## U2.2 — L'UNITÉ À OUVRIR MAINTENANT (D1 appliquée)
-La note de planification devient `zuverlaessigkeitWert()` à **0,4 pt/point**
-(même amplitude de 40 pts qu'aujourd'hui : 0–5 × 8 = 40 → 0–100 × 0,4 = 40).
-L'★ **sort du score** et devient un **événement de notation**
-(`quelle:"manuell"`, auteur, motif, réversible).
-Les ★ existantes **NE SONT PAS CONVERTIES** — étiquetées
-« alte Bewertung (bis 14.08.2026) » et cessent de peser.
-**F4 de u2-1 VA TOMBER** — c'est voulu : il fige les poids d'avant D1.
-Le mettre à jour EN NOMMANT le changement, jamais en le supprimant.
-Sources : `src/modules/notation/logic.js` (`zuverlaessigkeitWert` l.~1-70,
-`BEWERTUNG_QUELLE` l.26, `noteSichtbar` l.183) · `GEWICHT.note` = 8.
+## U2.3 — L'UNITÉ À OUVRIR MAINTENANT — elle FERME le danger ③ (garde G2)
+Règle de couverture : si **moins de 50 %** des candidats d'une Schicht portent
+au moins un événement de notation, la dimension est **ÉTEINTE** pour cette
+comparaison, et le tiroir le dit :
+« Zuverlässigkeit nicht berücksichtigt — für 5 von 7 Kandidaten keine Daten ».
+Quand elle est active, un candidat sans événement s'affiche **`❓ unbekannt`**
+et reçoit la **MÉDIANE du groupe comparé — jamais 100**.
+Doctrine dont elle vient : la garde des Scheine
+(`planungsAssistent.js:72-79`) — « si personne n'a le titre enregistré, on
+garde tout le monde et on dit que le fichier est muet ».
+**C'est la garde G2.** Le banc U2.2/F5 mesure le danger : U2.3 doit le rendre
+FAUX, pas seulement l'atténuer.
 
 ## DETTES INSCRITES (ne pas maquiller)
 · **Console non concluante** (U2.1) : 4× « MIME text/html » sur des module
