@@ -1261,3 +1261,23 @@ client les référence encore, et un utilisateur en pleine saisie perd un
 **Verdict U2.1 : PASS-MESURE** — unité de logique pure (les contributions
 seront lues par le tiroir en U2.3), non-régression vérifiée à l'écran,
 console **non concluante et signalée comme telle**.
+
+### DETTE LEVÉE — la console était bien un résidu, et je l'ai vérifié
+
+Onglet **neuf** ouvert sur `https://josan-cockpit.de/` (build `CYdPAZTG`,
+chunk vérifié) :
+
+```
+console (erreurs seules) : AUCUNE
+```
+
+Les quatre « MIME text/html » et les deux `ERR_CONNECTION_CLOSED` relevés à
+U2.1 étaient donc bien les **résidus de l'épisode service worker** plus tôt
+dans la session — pas un défaut du déploiement.
+
+Ce qui compte dans la manière : je ne les avais **pas** classés « anciens »
+sans preuve, et je n'avais **pas** écrit « console propre ». Un onglet neuf
+coûte trente secondes ; supposer aurait coûté un défaut de production non
+détecté si l'hypothèse avait été fausse.
+
+**Verdict : dette close, aucun défaut à ouvrir.**
