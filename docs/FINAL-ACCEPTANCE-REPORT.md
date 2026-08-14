@@ -29,6 +29,7 @@ Ce rapport se remplit **au fur et à mesure**. Il n'est complet qu'au TEST 60.
 | 14 | Présence réelle | **PASS** sur son point central · circuit SAKRA→LNB→EL non parcouru | 3 cas saisis : présent `✓ DURCHGEFÜHRT`, absent `⛔ Nicht erschienen`, remplacé `⛔ Durch andere Person ersetzt` — chacun avec acteur et date · **Lohn : les deux non-effectués n'y figurent pas** (`168,75 €` pour le seul présent) · Prüfassistent : « 1 Schicht mit Stunden, aber ohne Durchführungs-Nachweis » | Aucune |
 | 15 | Leistungsnachweis | **PASS** | `T8` **storniert → absente** du LN · `T6` **Ausfall unbezahlt → présente** (LN dû) · `T10` normale → présente · alerte `🚨 3 Schicht(en) OHNE Leistungsnachweis` qui remonte jusqu'au Mitarbeiter · personne effective = `abgerechnet ∥ gemeldet` | Aucune |
 | 16 | SAKRA-Kanal | **PASS** | Message publié : `👑 Administrator · 14.08.2026, 02:41 · → T4-MA-STORNO · 🚧 T10-BAU-CONFIRM` · destinataire ciblé **ou** « An alle », rattachement Baustelle, pièce jointe, épinglage · membres = porteurs de LN (**Sakras ET BÜPs**) + LNB/GF/Admin · *non testés : PDF/image réels, réponse* | Aucune |
+| 17 | Documents Verwaltung | **PASS** | Cycle complet mesuré : expiré → `GESPERRT (abgelaufen)` · renouvelé → `GESPERRT (noch nicht kontrolliert)` · `✓ geprüft` → **libre** · planification refusée : `⛔ T14-MA-B kann nicht eingeplant werden — Bahnarzt-Untersuchung (abgelaufen)`, champ vidé · l'ancien exemplaire périmé **reste au dossier sans bloquer** · *non mesuré : blocage de la Freigabe du Lohn* | Aucune |
 
 ---
 
@@ -935,3 +936,67 @@ je le note plutôt que de l'inférer de la présence du champ.
 due au BÜP. `traegtLn` (150/175/325/350) est la **responsabilité du
 Nachweis**. Le canal lit la seconde, la paie lit la première. Deux notions que
 le mot « Sakra » confondait, et dont le n°94 a séparé les usages.
+
+
+## TEST 17 — Documents Verwaltung · **PASS**
+
+Les cinq types du scénario existent tels quels : **Psychologische Untersuchung**,
+**Prüfung**, **Bahnarzt-Untersuchung**, **Aufenthaltstitel**,
+**Arbeitserlaubnis** (plus Prüfungsschein), avec catégories et un cadenas 🔒
+sur les médicaux.
+
+### Le cycle complet, mesuré sur `T14-MA-B`
+
+| État du dossier | Radar « nicht planbar » | Motif affiché |
+|---|---|---|
+| Bahnarzt expiré (30.06.25), type non obligatoire | `(0)` — planifiable | — |
+| type passé en **Pflicht** | **`(1)` GESPERRT** | `🔒 Bahnarzt-Untersuchung (abgelaufen)` |
+| **renouvelé** (01.08.26 → 01.08.28) | **`(1)` GESPERRT** | `(noch nicht kontrolliert)` |
+| **`✓ geprüft`** par la Verwaltung | **`(0)` libre** | — |
+
+Le radar d'échéance reste précis à l'unité : `ABGELAUFEN · 410 TAGE
+ÜBERFÄLLIG · 📅 bis 30.06.25`.
+
+### Le refus de planification
+
+Tentative d'ajout de `T14-MA-B` sur `T10-BAU-CONFIRM` pendant le blocage :
+
+```
+⛔ T14-MA-B kann nicht eingeplant werden — Bahnarzt-Untersuchung (abgelaufen)
+```
+
+Le champ est **vidé** : c'est un refus effectif, pas un avertissement qu'on
+peut ignorer. Et il **nomme sa cause** — qui, quoi, pourquoi.
+
+### Les deux finesses qui font la valeur de ce test
+
+**1. Le motif du refus évolue avec l'état réel.** « abgelaufen » puis « noch
+nicht kontrolliert » : à chaque instant, l'écran dit *ce qui manque
+maintenant*, pas un « bloqué » générique. La Verwaltung sait donc quoi faire
+sans avoir à deviner.
+
+**2. Le renouvellement débloque sans effacer.** L'ancien exemplaire périmé est
+**toujours au dossier** — et ne bloque plus. C'est la correction que le code
+porte en commentaire :
+
+> « on jugeait DOCUMENT PAR DOCUMENT, si bien qu'un renouvellement ne
+> débloquait pas — l'ancien exemplaire périmé restait au dossier et continuait
+> de bloquer. […] On juge donc PAR TYPE : ce qui compte est de posséder un
+> exemplaire ENCORE VALABLE, **l'historique n'a pas à punir**. »
+
+Et le second commentaire dit pourquoi le verrou est lu à la planification :
+
+> « Sans lui, ce point de passage jugeait toujours au régime permissif pendant
+> que la Verwaltung, la GF, le Teamleiter et le Lohn appliquaient le régime
+> strict : **quatre écrans annonçaient "bloqué" et la planification acceptait
+> quand même**. »
+
+### Ce qui n'est pas mesuré, et le réglage remis en état
+
+Le **blocage de la Freigabe du Lohn** n'a pas été joué (il demande un mois avec
+des heures à libérer pour cette personne). Il est vérifié au code par le même
+`maPlanbar`, mais je ne le compte pas comme mesuré.
+
+Le type Bahnarzt a été **remis en non-obligatoire** après le test : le réglage
+`Pflicht` était un moyen de mesure, pas une décision de gestion. Il n'appartient
+pas à un test de laisser derrière lui une règle que personne n'a demandée.
