@@ -67,6 +67,15 @@ const ktx = (over = {}) => ({
 
 const schicht = (funktion = null) => ({ datum: DATUM, funktion });
 
+/** Un titre obligatoire, contrôlé, périmé le 30.09.2026.
+ *  `pflicht` (pas `voraussetzung`) et `pruefung:{status}` (pas une chaîne) —
+ *  ce sont les formes que `maPlanbar` lit réellement. */
+const DOK_KTX = ktx({
+  dokumentTypen: [{ id: "t1", name: "Sicherungsposten-Schein", pflicht: true }],
+  maDokumente: [{ id: "d1", mitarbeiterId: ANNA.id, typId: "t1",
+    ablaufAm: "2026-09-30", pruefung: { status: "geprueft" } }],
+});
+
 describe("U0.2 — une seule porte pour la couche A", () => {
   it("F1 · chaque verrou refuse, et se nomme", () => {
     // ① congé approuvé
@@ -90,20 +99,22 @@ describe("U0.2 — une seule porte pour la couche A", () => {
     expect(nein.erlaubt).toBe(false);
     expect(nein.gruende.map((g) => g.code)).toContain(SPERRE.NICHT_VERFUEGBAR);
 
-    // ④ document obligatoire manquant
-    const dok = darfEingeplantWerden(ANNA, schicht("150 SA"), ktx({
-      dokumentTypen: [{ id: "t1", name: "Sakra-Schein", voraussetzung: true }],
-      maDokumente: [],
-      maFunktionen: [{ mitarbeiterId: ANNA.id, funktion: "150 SA" }],
-    }));
-    // le verrou documents vit dans verwaltung/logic (maPlanbar) — la porte
-    // ne le RÉÉCRIT pas, elle l'APPELLE. S'il ne déclenche pas ici, c'est
-    // que le type n'est pas une Voraussetzung : on ne teste alors que la
-    // forme du contrat, pas une valeur inventée.
-    expect(Array.isArray(dok.gruende)).toBe(true);
+    // ④ document obligatoire PÉRIMÉ — le régime par défaut de la maison est
+    //    `nur_abgelaufen` : un document présent et périmé bloque.
+    //    (La première version de ce banc montait un type avec un champ
+    //    `voraussetzung` et une `pruefung` en chaîne : ni l'un ni l'autre
+    //    n'existe. Le verrou le plus important de la porte n'était donc
+    //    exercé nulle part, et le banc s'en excusait au lieu de le corriger.)
+    //    La Schicht est datee APRES le 30.09 : avant cette date le titre est
+    //    encore valable, et il serait faux de refuser.
+    const dok = darfEingeplantWerden(ANNA, { datum: new Date(2026, 10, 20), funktion: "150 SA" }, DOK_KTX);
+    expect(dok.erlaubt).toBe(false);
+    expect(dok.gruende.map((g) => g.code)).toContain(SPERRE.DOKUMENT);
+    expect(dok.gruende.find((g) => g.code === SPERRE.DOKUMENT).text)
+      .toBe("Sicherungsposten-Schein");
 
     // AUCUN refus muet, jamais : chaque motif porte un texte lisible.
-    for (const r of [urlaub, schulung, nein]) {
+    for (const r of [urlaub, schulung, nein, dok]) {
       expect(r.gruende.length).toBeGreaterThan(0);
       for (const g of r.gruende) {
         expect(g.code, "un motif porte son code").toBeTruthy();
@@ -123,6 +134,45 @@ describe("U0.2 — une seule porte pour la couche A", () => {
     // Tom A n'est pas en formation ; Tom B l'est. Même nom, verdicts opposés.
     expect(darfEingeplantWerden(TOM_A, schicht(), k).erlaubt).toBe(true);
     expect(darfEingeplantWerden(TOM_B, schicht(), k).erlaubt).toBe(false);
+  });
+
+  // ---- revue d'etape E0 : l'absence se rattachait par NOM ----
+  it("F2bis · le congé d'un homonyme ne bloque pas l'autre", () => {
+    // Les Antraege portent `mitarbeiterId` (antragStellen, antraegeVon). La
+    // porte les lisait pourtant par le NOM : les deux Tom Fischer
+    // partageaient tous leurs conges. L'un se voyait refuser les vacances de
+    // l'autre, et l'autre pouvait etre planifie pendant les siennes —
+    // exactement le defaut que U0.1 etait cense fermer.
+    const k = ktx({ antraege: [{
+      typ: "urlaub", status: "genehmigt", mitarbeiterId: TOM_B.id,
+      name: "Tom Fischer", von: ISO, bis: ISO, art: "Urlaub",
+    }] });
+    expect(darfEingeplantWerden(TOM_B, schicht(), k).erlaubt, "celui qui est en conge").toBe(false);
+    expect(darfEingeplantWerden(TOM_A, schicht(), k).erlaubt, "et SEULEMENT lui").toBe(true);
+  });
+
+  it("F2ter · un Antrag SANS identifiant se lit encore par le nom", () => {
+    // Les enregistrements anciens, et ceux saisis par telephone, n'ont pas
+    // d'identifiant. Ils ne doivent pas cesser de bloquer du jour au
+    // lendemain : meme doctrine que les semaines non migrees.
+    const k = ktx({ antraege: [{
+      typ: "krank", status: "genehmigt", name: ANNA.name, von: ISO, bis: ISO,
+    }] });
+    const r = darfEingeplantWerden(ANNA, schicht(), k);
+    expect(r.erlaubt).toBe(false);
+    expect(r.gruende[0].text).toBe("Krank");
+  });
+
+  it("F1ter · les documents se jugent à la date de LA SCHICHT, pas d'aujourd'hui", () => {
+    // Decision declaree de la revue E0 : un homme dont le titre expire le
+    // 30.09 n'a pas le droit d'etre sur la voie le 20.11. Juger a
+    // aujourd'hui le laisserait planifier, et ne bloquerait qu'au moment ou
+    // il est trop tard pour replanifier.
+    const vorAblauf = darfEingeplantWerden(ANNA, { datum: new Date(2026, 8, 1), funktion: "100 SI" }, DOK_KTX);
+    const nachAblauf = darfEingeplantWerden(ANNA, { datum: new Date(2026, 10, 20), funktion: "100 SI" }, DOK_KTX);
+    // la meme personne, le meme document, deux dates : le verdict SUIT la date
+    expect(vorAblauf.erlaubt).not.toBe(nachAblauf.erlaubt);
+    expect(nachAblauf.erlaubt, "apres expiration, la Schicht est refusee").toBe(false);
   });
 
   it("F6 · un nom qui ne désigne personne ne passe pas en silence", () => {

@@ -396,3 +396,123 @@ voisines rejouées sur le nouveau build :
 
 Console : aucune erreur. Le fichier `logic.js` a grossi de trois unités sans
 que les deux gardes déjà armées (G8, G1) ne bougent d'un caractère.
+
+---
+
+## CLÔTURE E0 — revue de code, revue de sécurité, rejeu des gardes
+
+### Revue de code sur le diff d'étape — SIX trouvailles, dont deux graves
+
+Toutes sur `src/modules/einsatzsteuerung/logic.js`, donc sur du code déjà
+déployé. Corrigées et benchées avant la clôture.
+
+| # | trouvaille | gravité |
+|---|---|---|
+| 1 | `abwesenheitAm` rapprochait les congés par le **NOM**, alors que les Anträge portent `mitarbeiterId` | **haute** |
+| 2 | le discriminant du n°152 n'était **pas garanti unique** | **haute** |
+| 3 | la date de référence des documents avait glissé sans être déclarée | moyenne |
+| 4 | `summe([])` annonçait « complet » sur un total vide | moyenne |
+| 5 | `lageText` mettait « ca. » sur des nombres exacts | basse |
+| 6 | `isoVon` devinait les chaînes ISO en heure UTC | basse |
+
+**① Le plus grave, et le plus instructif.** La porte se vantait de juger
+« la personne résolue » — et rapprochait les congés par le nom. Deux
+homonymes partageaient donc tous leurs congés : l'un se voyait refuser les
+vacances de l'autre, l'autre pouvait être planifié pendant les siennes.
+C'est **exactement le défaut que U0.1 était censé fermer**, réintroduit par
+la porte de U0.2. Mon banc F2 ne l'a pas vu parce qu'il ne testait les
+homonymes que sur les *formations*, qui utilisaient déjà l'identifiant.
+Corrigé avec la même doctrine que les cellules : identifiant d'abord, nom
+seulement pour les enregistrements qui n'en portent pas (F2bis, F2ter).
+
+**② Une correction pire que le défaut.** Deux Thomas Müller tous deux à
+Hambourg redonnaient « Thomas Müller · Hamburg » deux fois — et cette fois
+`eintragFuerWert` prenait le premier **en silence** et écrivait son
+identifiant. La cellule devenait *certaine et fausse*, alors que
+l'ambiguïté d'origine se déclarait au moins (`eindeutig:false`). La liste
+descend maintenant d'un cran tant que la collision dure (F11, F12).
+
+**③ Décision déclarée, plus un effet de bord.** `planbarGrund` jugeait les
+documents à la date d'aujourd'hui ; la porte les juge à la date de la
+Schicht. Je **garde** le nouveau comportement — un homme dont le titre
+expire le 30.09 n'a pas le droit d'être sur la voie le 20.11, et juger à
+aujourd'hui ne bloquerait qu'au moment où il est trop tard pour replanifier.
+Effet assumé : planifier loin devient plus sévère. Banc F1ter.
+
+### L'aveu qui compte plus que les six
+
+En écrivant ces bancs, j'ai découvert que **le verrou documents n'avait
+jamais été exercé**. Mon montage utilisait `voraussetzung` au lieu de
+`pflicht`, et `pruefung: "geprueft"` au lieu de `pruefung: {status}` — ni
+l'un ni l'autre n'existe dans `maPlanbar`. Pire : le banc F1 ④ s'en était
+**excusé par un commentaire** (« s'il ne déclenche pas ici, c'est que… »)
+au lieu de corriger le montage. Une échappatoire écrite là où il fallait
+une assertion. Le verrou le plus important de la porte est désormais testé
+dans les deux sens (valide avant le 30.09, refusé après).
+
+### Revue de sécurité — aucune vulnérabilité HIGH ni MEDIUM
+
+Portée réelle de E0 (le diff proposé par la compétence remontait 328
+commits). Pas de nouvel appel réseau, pas d'`eval`, pas de
+`dangerouslySetInnerHTML`, aucune barrière serveur touchée — `noteSichtbar()`
+en particulier reste intacte, comme D3 l'exige. Le `maId` stocké dans la
+semaine est un identifiant interne opaque, lisible seulement par des profils
+qui lisaient déjà la semaine.
+
+**Un choix de confidentialité, pas une faille.** Mon échelle de discriminant
+utilisait le numéro de téléphone. `data.stammdaten` — numéros compris — est
+déjà chargé côté client pour tout profil qui ouvre le plan : l'afficher
+n'ouvrait donc aucun accès nouveau. Mais cela faisait passer un numéro
+personnel de « en mémoire » à « écrit à l'écran », dans une liste que lisent
+aussi les profils en lecture seule (statistiker, material, lohn). Échelle
+désormais : commune → rang neutre → identifiant. Jamais de donnée
+personnelle comme étiquette.
+
+*Note de méthode :* la compétence prescrit des sous-agents parallèles ;
+l'invariant I9 de la campagne les interdit (fil unique). J'ai gardé
+l'invariant et fait l'analyse en direct.
+
+### Rejeu des gardes — build `D_ZOY-F2`, à l'écran
+
+**G8 · un homonyme reçoit le coût, le lit et la note d'un autre.**
+Rejouée sur le cas EXACT que la revue a démasqué : deux « Daniel Hebinger »
+de la **même commune**.
+
+```
+["Daniel Hebinger · Flörsheim-Dalsheim", "Teddy Noumsi", "Franck Nami",
+ "Mesut Akbas", "Bertan Bogazkaya", "Daniel Hebinger · Flörsheim-Dalsheim 2"]
+6 entrées · 6 uniques
+```
+
+Le rang neutre `2` prend le relais quand la commune ne suffit plus. Aucun
+numéro de téléphone. Avant la revue, ce même cas rendait deux entrées
+identiques et écrivait le mauvais identifiant avec assurance.
+
+**G1 · le cockpit montre vert, l'écriture refuse.**
+```
+⛔ Teddy Noumsi kann nicht eingeplant werden — Urlaub genehmigt · 20.08.26
+```
+Cellule restée vide. Console : aucune erreur.
+
+---
+
+## E0 SOCLE — CLOSE
+
+| unité | verdict | preuve | défaut | commit |
+|---|---|---|---|---|
+| U0.1 · `maId` sur la Schicht | **PASS-JOUE** | `★ 4.6` disparaît quand on désigne l'autre Daniel | **n152** | `43e17a9` |
+| U0.2 · une seule porte | **PASS-JOUE** | refus + `🔒 Nicht verfügbar [URLAUB]`, les deux côtés | — | `720fca2` |
+| U0.3 · état de donnée | **PASS-MESURE** | pure ; premier écran à U5.4 | — | `44735f9` |
+| clôture · revue + sécurité | — | 6 trouvailles corrigées, 2 graves | — | ci-dessous |
+
+**Gardes armées :** **G8** (bancs F1, F3, F5, F9, F10, F11, F12) ·
+**G1** (bancs F3, F4). Les deux vérifiées à l'écran le 14.08 sur `D_ZOY-F2`.
+
+**Suite :** 373 fichiers · 6 478 tests · 0 échec.
+
+**Ce que E0 laisse à l'étape suivante :** l'état de donnée (U0.3) n'a encore
+aucun écran. Il en aura un à U5.4. D'ici là, `vergleichbar` et `darfRanken`
+existent mais ne protègent personne — ce sont des promesses, pas des gardes.
+
+**Aucun objet `P-*` en production.** Tout le travail de mesure a eu lieu en
+mode démo, dont les écritures vivent en mémoire.

@@ -75,25 +75,54 @@ export const TRENNER = " · ";
 // De quoi distinguer deux personnes du même nom, aux yeux d'un humain qui
 // planifie : d'abord d'où elles partent, sinon leur numéro, sinon leur
 // identifiant. Jamais rien qui ne soit déjà affiché ailleurs dans l'app.
+//  REVUE SECURITE E0 : le TELEPHONE a ete retire de cette echelle.
+//  `data.stammdaten` — numeros compris — est deja charge cote client pour
+//  tout profil qui ouvre le plan, donc l'afficher n'ouvrait aucun acces
+//  nouveau : ce n'etait pas une faille. Mais cela faisait passer un numero
+//  personnel de « en memoire » a « ecrit a l'ecran », dans une liste que
+//  lisent aussi des profils en lecture seule (statistiker, material, lohn).
+//  Un numero de telephone n'a pas a servir d'etiquette de desambiguisation
+//  quand la commune suffit et qu'un rang neutre finit le travail.
 export function unterscheider(ma) {
   const start = clean(ma && ma.start);
   if (start) return clean(start.split(",").pop()) || start;
-  const tel = clean(ma && ma.tel);
-  if (tel) return tel;
-  return clean(ma && ma.id);
+  return "";
 }
 
 // Les entrées de la liste de noms. `wert` est ce que le champ reçoit ;
 // `name` est ce qui finit dans la cellule.
+//
+//  REVUE E0 : le discriminant DOIT être unique, sinon la correction du n°152
+//  est pire que le défaut. Deux Thomas Müller tous deux à Hambourg rendaient
+//  « Thomas Müller · Hamburg » deux fois — et cette fois `eintragFuerWert`
+//  prenait le premier EN SILENCE et écrivait son identifiant. La cellule
+//  devenait alors certaine ET fausse, ce qui est exactement le contraire du
+//  but. On descend donc d'un cran tant que la collision dure : commune →
+//  téléphone → identifiant (unique par construction).
 export function namensListe(sd) {
   const alle = ((sd && sd.mitarbeiter) || []).filter((m) => m && clean(m.name));
   const zaehler = new Map();
   for (const m of alle) zaehler.set(norm(m.name), (zaehler.get(norm(m.name)) || 0) + 1);
+
+  const belegt = new Set();
   return alle.map((m) => {
     const name = clean(m.name);
     const mehrfach = (zaehler.get(norm(name)) || 0) > 1;
-    const u = mehrfach ? unterscheider(m) : "";
-    return { wert: u ? name + TRENNER + u : name, name, maId: m.id, mehrfach };
+    if (!mehrfach) { belegt.add(norm(name)); return { wert: name, name, maId: m.id, mehrfach: false }; }
+    // Paliers, du plus lisible au plus neutre — et JAMAIS une donnee
+    // personnelle : la commune, puis un simple rang.
+    const ort = unterscheider(m);
+    let wert = "";
+    for (const u of [ort, ...[2, 3, 4, 5, 6, 7, 8, 9].map((i) => (ort ? `${ort} ${i}` : `${i}`))]) {
+      if (!u) continue;
+      const kandidat = name + TRENNER + u;
+      if (!belegt.has(norm(kandidat))) { wert = kandidat; break; }
+    }
+    // Filet : on ne laisse JAMAIS deux entrees identiques survivre a cette
+    // fonction — c'est elle qui garantit qu'un choix designe quelqu'un.
+    if (!wert) wert = `${name}${TRENNER}${clean(m.id)}`;
+    belegt.add(norm(wert));
+    return { wert, name, maId: m.id, mehrfach: true };
   });
 }
 
@@ -203,6 +232,12 @@ const imZeitraum = (iso, von, bis) => !!iso && !!von && iso >= String(von).slice
 
 const isoVon = (d) => {
   if (!d) return "";
+  // REVUE E0 : une chaine « 2026-08-20 » passee a `new Date()` vaut minuit
+  // UTC — dans un fuseau negatif, `getDate()` rend le 19. La porte
+  // verifierait alors les conges du mauvais jour, en silence. Une date deja
+  // ecrite en ISO est prise telle quelle ; le reste doit etre un Date, comme
+  // `isoDay` l'exige depuis toujours.
+  if (typeof d === "string") return /^\d{4}-\d{2}-\d{2}/.test(d) ? d.slice(0, 10) : "";
   const x = d instanceof Date ? d : new Date(d);
   if (Number.isNaN(x.getTime())) return "";
   const m = String(x.getMonth() + 1).padStart(2, "0");
@@ -211,15 +246,29 @@ const isoVon = (d) => {
 };
 
 /** Le congé ou l'arrêt maladie APPROUVÉ qui couvre ce jour, ou null.
- *  Même règle que `buildAbsences` — mais les noms sont comparés NETTOYÉS :
- *  la version par Map clée sur le nom brut, donc une espace en trop faisait
- *  manquer l'absence à l'écran pendant que l'écriture la voyait. */
+ *
+ *  REVUE E0 : cette fonction ne comparait QUE les noms — et la porte se
+ *  vantait pourtant de juger « la personne résolue ». Deux homonymes
+ *  partageaient donc tous leurs congés : l'un se voyait refuser les
+ *  vacances de l'autre, et l'autre pouvait être planifié pendant les
+ *  siennes. Exactement le défaut que U0.1 était censé fermer, réintroduit
+ *  par la porte elle-même.
+ *
+ *  Les Anträge portent `mitarbeiterId` (`antragStellen`, `antraegeVon`).
+ *  On applique donc ici la MÊME doctrine que pour les cellules :
+ *  l'identifiant d'abord, le nom seulement pour les enregistrements qui
+ *  n'en portent pas — les anciens, et ceux saisis par téléphone. */
 export function abwesenheitAm(antraege, ma, iso) {
   if (!ma || !iso) return null;
   const n = norm(ma.name);
-  return ((antraege || []).find((a) => a
-    && (a.typ === "urlaub" || a.typ === "krank") && a.status === "genehmigt"
-    && norm(a.name) === n && imZeitraum(iso, a.von, a.bis))) || null;
+  return ((antraege || []).find((a) => {
+    if (!a || !(a.typ === "urlaub" || a.typ === "krank") || a.status !== "genehmigt") return false;
+    if (!imZeitraum(iso, a.von, a.bis)) return false;
+    const aid = clean(a.mitarbeiterId);
+    // un enregistrement qui SAIT de qui il parle ne se laisse pas
+    // rapprocher par le nom : c'est le repli qui rendrait l'homonyme.
+    return aid ? aid === ma.id : norm(a.name) === n;
+  })) || null;
 }
 
 /** La formation qui couvre ce jour, ou null. UNE implémentation, celle qui
@@ -270,6 +319,13 @@ export function darfEingeplantWerden(ma, schicht, kontext) {
   // qu'elle est censée fermer.
   const docs = (k.maDokumente || []).filter((x) => x && x.mitarbeiterId === ma.id);
   const fn = clean(funktion) ? [clean(funktion)] : funktionenVon(ma, k.maFunktionen);
+  // REVUE E0 — DECISION DECLAREE, pas un effet de bord.
+  // `planbarGrund` jugeait les documents a la date d'AUJOURD'HUI ; la porte
+  // les juge a la date de LA SCHICHT. C'est un changement de regle, et il est
+  // volontaire : un homme dont le Schein expire le 30.09 n'a pas le droit
+  // d'etre sur la voie le 20.11. Juger a aujourd'hui le laisserait planifier,
+  // et ne bloquerait qu'au moment ou il est trop tard pour replanifier.
+  // Effet a assumer : planifier loin devient plus severe qu'avant.
   const p = maPlanbar(docs, k.dokumentTypen || [], fn, datum || new Date(), k.stammdaten);
   if (p && !p.planbar) {
     for (const g of (p.gruende || [])) {
@@ -389,7 +445,10 @@ export function summe(postenListe) {
     : LAGE_RANG[LAGE.UNBEKANNT];
   const lage = Object.keys(LAGE_RANG).find((k) => LAGE_RANG[k] === rang) || LAGE.UNBEKANNT;
 
-  const vollstaendig = fehlend.length === 0;
+  // REVUE E0 : `summe([])` rendait `vollstaendig: true` avec `betrag: null` —
+  // « rien n'a ete fourni » se lisait « rien ne manque ». Un total vide n'est
+  // pas un total complet.
+  const vollstaendig = liste.length > 0 && fehlend.length === 0;
   return {
     betrag, lage, vollstaendig, fehlend, posten: liste,
     vergleichbar: vollstaendig && betrag != null && darfRanken(lage),
@@ -404,7 +463,11 @@ export function lageText(s, { einheit = "", tt = (x) => x, dezimalen = 0 } = {})
   const zahl = s.betrag == null ? "—" : s.betrag.toFixed(dezimalen);
   const kopf = s.betrag == null
     ? `${tt("unbekannt")}${einheit ? ` (${einheit})` : ""}`
-    : `${s.lage === LAGE.GEMESSEN && s.vollstaendig ? "" : `${tt("ca.")} `}${zahl}${einheit ? ` ${einheit}` : ""}`;
+    // REVUE E0 : « ca. » ne se met QUE sur un nombre vraiment approche. Un
+    // total complet et `berechnet` est assez sur pour departager (darfRanken)
+    // — l'afficher comme approximatif contredit le moteur, et surtout use le
+    // marqueur : s'il apparait partout, il ne veut plus rien dire.
+    : `${s.vollstaendig && darfRanken(s.lage) ? "" : `${tt("ca.")} `}${zahl}${einheit ? ` ${einheit}` : ""}`;
   if (!s.fehlend.length) return kopf;
   const namen = s.fehlend.map((f) => f.name).filter(Boolean).join(", ");
   const gruende = [...new Set(s.fehlend.map((f) => f.grund).filter(Boolean))].join(", ");

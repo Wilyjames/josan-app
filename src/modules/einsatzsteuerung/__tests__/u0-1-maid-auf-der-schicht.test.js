@@ -178,6 +178,33 @@ describe("U0.1 — l'identifiant sur la Schicht", () => {
     expect(personDerZelle(SD, zelle(patch)).quelle).toBe("id");
   });
 
+  // ---- revue d'etape E0 : le discriminant n'etait pas garanti unique ----
+  it("F11 · deux homonymes de la MEME commune restent distinguables", () => {
+    // Le pire cas de la correction du n°152 : si le discriminant collisionne,
+    // la liste rend deux entrees identiques ET `namensPatch` ecrit l'identifiant
+    // du PREMIER en silence. La cellule devient alors certaine et fausse —
+    // strictement pire que l'ambiguite d'origine, qui se declarait au moins.
+    const SD2 = {
+      mitarbeiter: [
+        { id: "t1", name: "Tom Fischer", start: "Hafenstrasse 1, Hamburg", tel: "0401" },
+        { id: "t2", name: "Tom Fischer", start: "Poststrasse 9, Hamburg", tel: "0402" },
+      ],
+    };
+    const liste = namensListe(SD2);
+    expect(new Set(liste.map((e) => e.wert)).size, "aucune entree en double").toBe(2);
+    // et chaque entree ramene SON homme, pas le premier venu
+    for (const e of liste) {
+      expect(namensPatch(SD2, "gemeldet", e.wert).maId).toBe(e.maId);
+    }
+  });
+
+  it("F12 · meme sans commune ni telephone, la liste reste univoque", () => {
+    const SD3 = { mitarbeiter: [{ id: "x1", name: "Ali" }, { id: "x2", name: "Ali" }] };
+    const liste = namensListe(SD3);
+    expect(new Set(liste.map((e) => e.wert)).size).toBe(2);
+    expect(namensPatch(SD3, "gemeldet", liste[1].wert).maId).toBe("x2");
+  });
+
   it("F8 · « Team vom Vortag » recopie l'identifiant avec le nom", () => {
     const block = {
       titles: Array(7).fill("Frankfurt"),

@@ -138,6 +138,33 @@ describe("U0.3 — l'état de donnée", () => {
     // si tout s'affichait « ca. », l'avertissement ne vaudrait plus rien.
   });
 
+  // ---- revue d'etape E0 ----
+  it("F9 · un total VIDE n'est pas un total complet", () => {
+    // `summe([])` annoncait « vollstaendig: true » avec « betrag: null » :
+    // « rien n'a ete fourni » se lisait « rien ne manque ». Un ecran qui
+    // affiche des que `vollstaendig` est vrai aurait rendu un total muet.
+    const s = summe([]);
+    expect(s.betrag).toBeNull();
+    expect(s.vollstaendig, "vide n'est pas complet").toBe(false);
+    expect(s.vergleichbar).toBe(false);
+  });
+
+  it("F10 · « ca. » ne se met que sur un nombre vraiment approché", () => {
+    // Un total complet et `berechnet` est assez sur pour departager
+    // (darfRanken). L'afficher « ca. » contredirait le moteur — et surtout
+    // userait le marqueur : s'il apparait partout, il ne veut plus rien dire.
+    const berechnet = summe([
+      posten("Fahrzeug", 34, LAGE.BERECHNET),
+      posten("VMA", 28, LAGE.BERECHNET),
+    ]);
+    expect(darfRanken(berechnet.lage)).toBe(true);
+    expect(lageText(berechnet, { einheit: "EUR" }).startsWith("ca.")).toBe(false);
+
+    // une estimation, elle, s'annonce toujours
+    const geschaetzt = summe([posten("Kraftstoff", 24, LAGE.GESCHAETZT, "Hausdurchschnitt")]);
+    expect(lageText(geschaetzt, { einheit: "EUR" }).startsWith("ca.")).toBe(true);
+  });
+
   it("F8 · ne rien savoir ne devient jamais un avantage", () => {
     const complet = summe([posten("Lohn", 300, LAGE.GEMESSEN)]);
     const troue = summe([
