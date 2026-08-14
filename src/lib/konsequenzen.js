@@ -123,6 +123,47 @@ export function refText(ref) {
     .join(" · ");
 }
 
+// ============================================================
+//  14.08 · DÉFAUT n°136 — LE JOURNAL DISAIT « b5df3f5b-b1f3-4ab9… ».
+//
+//  Mesuré au TEST 30, après le circuit complet de Klärung. Le Verlauf portait
+//  bien les trois étapes, avec acteur et transition :
+//
+//      💶 Lohn · lohnklaerung freigegeben · Master · geklärt → für Lohn freigegeben
+//         b5df3f5b-b1f3-4ab9-8a80-6fb565d53daa
+//
+//  Le sujet — QUI, QUEL MOIS, QUELLE SCHICHT — était rangé dans `details`,
+//  que l'afficheur ne rend pas ; `ref` ne portait que l'UUID du dossier.
+//
+//  TROISIÈME FOIS. C'est le n°129 (la suppression ne nommait pas son objet),
+//  puis le n°134 dans sa première version (mon propre `details`), et enfin
+//  celui-ci. Relevé à ce moment-là : 38 émissions dans 7 fichiers passent un
+//  identifiant nu à `ref` — unterkunft (17), fahrgemeinschaft (12),
+//  entscheidungen, material, verwaltung, klaerung, kraftstoff.
+//
+//  On corrige donc À LA LECTURE, pas aux 38 émissions. Deux raisons :
+//  le journal est APPEND-ONLY — les 158 entrées déjà écrites portent cette
+//  forme et aucune correction d'émetteur ne les réparera ; et une règle lue
+//  en un seul endroit ne peut pas être oubliée au trente-neuvième appel.
+// ============================================================
+/** Un identifiant technique : UUID, ou suite courte sans espace ni « : ». */
+const NUR_ID = /^[0-9a-z]{6,12}$|^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** Ce qu'une entrée de journal dit d'elle-même : son sujet en clair.
+ *  Quand `ref` ne porte qu'un identifiant, on va chercher dans `details` ce
+ *  qui se lit — et l'identifiant reste, raccourci, pour retrouver le dossier. */
+export function bezugText(ereignis) {
+  const e = ereignis || {};
+  if (typeof e.ref !== "string" || !NUR_ID.test(e.ref)) return refText(e.ref);
+  const d = e.details && typeof e.details === "object" && !Array.isArray(e.details)
+    ? Object.entries(e.details)
+        .filter(([k, v]) => v != null && v !== "" && typeof v !== "object" && k !== "wirkung")
+        .map(([k, v]) => `${k}: ${v}`)
+        .join(" · ")
+    : "";
+  return d ? `${d} · #${e.ref.slice(0, 8)}` : e.ref;
+}
+
 /**
  * §12.3 — la recherche multi-critères. Rien d'exotique : ce sont les
  * quatre questions qu'on pose vraiment (« qui », « quoi », « quand »,

@@ -1291,3 +1291,87 @@ motif était la seule chose que le calcul écrivait en toutes lettres, et il
 interpolait le nombre brut. Sur un Stundenzettel allemand qui part au
 Steuerberater, le point décimal n'est pas une coquille : c'est un séparateur
 de milliers. Corrigé, déployé, remesuré : « Ist 7,5 h unter Soll 80 h ».
+
+---
+
+## TEST 28 — Zuschläge · **PASS**
+
+Les quatre sont configurés, et le champ vide **dit** ce qu'il hérite (contrairement
+au n°133) : `ÜZ 25 % (vide → placeholder 25) · NZ 25 % · SZ 50 % · FZ 125 %`.
+
+**Preuve de propagation, prédite puis mesurée.** Sur `T4-MA-STORNO`, 7,5 h à
+22 €/h (Grundlohn 15 + Zusatz 7) = 165 €. SZ porté de 50 % à **60 %** →
+le Nachweis affiche `SZ – 60 % · 7,5 · 99,00 €` et le total passe de 247,50 €
+à **264,00 €**. Le Zuschlag porte donc sur le taux complet, pas sur le seul
+Grundlohn. Valeur restaurée à 50 %.
+
+---
+
+## TEST 29 — Ausfallschicht dans le Lohn · **PASS**
+
+Table de `statusWirkung`, mesurée :
+
+| Statut | zählt | Lohn | Zuschläge | Kraftstoff |
+|---|---|---|---|---|
+| Schicht normale | ✓ | ✓ | ✓ | ✓ |
+| Storniert | ✗ | ✗ | ✗ | ✗ |
+| Ausfallschicht (décision ouverte) | ✗ | ✗ | ✗ | ✗ · *pending* |
+| Ausfallschicht **bezahlt** | ✓ | ✓ | **✗** | ✗ |
+| Ausfallschicht **unbezahlt** | ✗ | ✗ | ✗ | ✗ |
+
+`gelöscht` n'est pas un statut : la Schicht disparaît par cascade (TEST 5).
+
+Le cas sensible — *Ausfall bezahlt paie sans Zuschläge* — est la règle §2.7 par
+défaut, avec une option assumée pour l'outrepasser
+(`konfig.ausfallBezahltZuschlaege`). Elle a bien son consommateur
+(`logic.js:160`) et l'écran annonce lequel des deux s'applique
+(« inkl. Zuschläge. » / « ohne Zuschläge. ») — pas de règle sans déclencheur ici.
+
+---
+
+## TEST 30 — Klärung Lohnmanager / Einsatzleiter · **PASS** après correction (n°136) · une réserve
+
+Circuit complet joué à l'écran, en production, sur un cas réel proposé par
+l'app elle-même (elle détecte les Schichten non confirmées : 3 candidats).
+
+| Étape | Écran | Statut obtenu |
+|---|---|---|
+| Fall anlegen | Lohn · Klärung | KLÄRUNG ERFORDERLICH |
+| Frage an Einsatzleitung | Lohn · Klärung | **FRAGE GESENDET** |
+| réception | **Durchführung** — « KLÄRUNGEN DES LOHNBÜROS (1) » | — |
+| Antwort | Durchführung | **ANTWORT ERHALTEN** |
+| ✔ geklärt | Lohn · Klärung | **GEKLÄRT** |
+| 💶 für Lohn freigeben | Lohn · Klärung | **für Lohn freigegeben** |
+
+Le circuit **force l'ordre** : tant que le statut est « Frage gesendet », le
+bouton « geklärt » disparaît et l'écran dit « Wartet auf Antwort der
+Einsatzleitung ». On ne peut pas clore sans réponse.
+
+Tout est au Verlauf, avec acteur et transition : `lohnklaerung beantwortet`
+(Frage gesendet → Antwort erhalten), `lohnklaerung geklaert`, `lohnklaerung
+freigegeben`.
+
+**Défaut n°136 — le journal disait « b5df3f5b-b1f3-4ab9-8a80-6fb565d53daa ».**
+Le sujet (qui, quel mois, quelle Schicht) était rangé dans `details`, que
+l'afficheur ne rend pas ; `ref` ne portait que l'UUID.
+
+**Troisième fois dans ce projet** : n°129, puis le n°134 dans sa première
+version, puis celui-ci. Relevé au moment de corriger : **38 émissions dans
+7 fichiers** passent un identifiant nu — unterkunft (17), fahrgemeinschaft
+(12), entscheidungen, material, verwaltung, klaerung, kraftstoff.
+
+Corrigé **à la lecture**, pas aux 38 émissions : le journal est append-only,
+les 158 entrées déjà écrites portent cette forme et aucune correction
+d'émetteur ne les réparerait. Vérifié à l'écran après déploiement —
+`name: T4-MA-STORNO · monat: 2026-08 · schicht: T11-BAU-NACHTRAG · #b5df3f5b`,
+et l'entrée « geklaert » porte en plus la décision prise. L'export CSV
+sortait le même UUID dans sa colonne « Bezug » : corrigé aussi.
+
+**Réserve — le destinataire ne se choisit pas.** Le TEST 30 demande de
+« sélectionner l'Einsatzleiter ». La question part au **rôle**
+(`melde({ an: "dispo:einsatzleiter" })`), pas à une personne. C'est conforme
+au Wortlaut du Bloc 13 (« Frage an die Einsatzleitung ») et cela évite qu'une
+question reste bloquée sur un absent — mais sur une Schicht donnée, c'est
+l'Einsatzleiter **de cette Schicht** qui sait, et l'envoi au groupe dilue la
+responsabilité. **Ajouter un destinataire nominatif est un choix métier**, pas
+une correction technique : il attend l'arbitrage de Wilfrid.

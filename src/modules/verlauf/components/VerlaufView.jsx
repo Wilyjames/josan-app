@@ -27,7 +27,7 @@ import { downloadText } from "../../../lib/files.js";
 // konsequenzen.js — l'écran n'en tient pas une seconde version, sinon il
 // afficherait autre chose que ce sur quoi on cherche.
 import { konsequenzen, mitKorrekturen, korrekturEintrag, istKorrektur,
-  verlaufSuchen, refText } from "../../../lib/konsequenzen.js";
+  verlaufSuchen, bezugText } from "../../../lib/konsequenzen.js";
 import { logEreignis, verlaufAkteur } from "../../../lib/verlauf.js";
 
 // Le nom lisible d'un domaine — le reste s'affiche tel quel (aucun
@@ -188,7 +188,9 @@ export default function VerlaufView({ toast }) {
     const esc = (x) => '"' + String(x == null ? "" : x).replace(/"/g, '""') + '"';
     const kopf = ["Zeitpunkt", "Bereich", "Aktion", "Person", "Rolle", "Vorher", "Nachher", "Grund", "Bezug"];
     const zeilen = gefiltert.map((e) => [berlinZeit(e.ts), dLabel(e.domaene), aktionLabel(e.aktion),
-      personText(e.akteur), e.rolle ? tt(DROLE_LABEL[e.rolle] || e.rolle) : "", personText(e.vorher), personText(e.nachher), e.grund, refText(e.ref)]);
+      personText(e.akteur), e.rolle ? tt(DROLE_LABEL[e.rolle] || e.rolle) : "", personText(e.vorher), personText(e.nachher), e.grund,
+      // n°136 : la colonne « Bezug » de l'export sortait l'UUID nu, comme l'écran.
+      bezugText(e)]);
     downloadText(`Verlauf_${new Date().toISOString().slice(0, 10)}.csv`,
       [kopf, ...zeilen].map((r) => r.map(esc).join(";")).join("\n"));
     toast && toast("✓ " + tt("Verlauf exportiert"));
@@ -323,7 +325,10 @@ export default function VerlaufView({ toast }) {
                     )}
                   </div>
                 )}
-                {refText(e.ref) && <div className="fns vlf-ref">{refText(e.ref)}</div>}
+                {/* n°136 : `bezugText` et non `refText` — quand `ref` ne porte
+                    qu'un UUID, le sujet se lit dans `details`. Corrigé ici, à
+                    la lecture, donc les 158 entrées déjà écrites en profitent. */}
+                {bezugText(e) && <div className="fns vlf-ref">{bezugText(e)}</div>}
               </div>
             ))}
           </div>
