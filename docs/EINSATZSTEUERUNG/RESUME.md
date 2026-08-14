@@ -1,8 +1,8 @@
 # CAPSULE — Einsatzsteuerung 360°
 
-**E0 CLOSE · E1 CLOSE · E2 : U2.1 + U2.2 closes** · **Curseur → U2.3**
-Prochain défaut libre : **n154** · Build prod : `CYdPAZTG`
-Suite : **6523 tests / 0 échec**
+**E0 CLOSE · E1 CLOSE · E2 : U2.1 → U2.3 closes** · **Curseur → U2.4**
+Prochain défaut libre : **n154** · Build prod : `JnbjELS-`
+Suite : **6529 tests / 0 échec**
 
 ## Acquis
 **E0** — U0.1 (**n152**) · U0.2 (**G1**) · U0.3 · revue 6 trouvailles.
@@ -16,21 +16,33 @@ conservée au point près), `ALT_BEWERTUNG_STICHTAG = "2026-08-14"`.
 **AUCUNE conversion des ★ n'existe — absence délibérée.**
 Build IDENTIQUE à U2.1 (`CYdPAZTG`) : rien n'importe encore ces constantes,
 le tree-shaking les élimine. **U2.2 ne débranche rien.**
-**F5 CONSTATE le danger ③** : inconnu → 40 pts, documenté (−5) → 38 pts.
-Ne rien savoir rapporte 2 points de plus qu'un dossier honnête.
+**F5 CONSTATE le danger ③** (sur la note brute) : inconnu 40 pts vs
+documenté 38 pts.
+**E2 · U2.3 — GARDE G2 ARMÉE.** `zuverlaessigkeitsDimension` :
+seuil 50 %, dimension éteinte en dessous, et un inconnu prend la **MÉDIANE**
+du groupe (jamais 100, jamais 0). Mesuré : inconnu 85 → 34 pts, documenté
+(−5) 95 → 38, chargé (−25) 75 → 30. **Le danger est refermé.**
+U2.2/F5 et U2.3/F4 se contredisent DÉLIBÉRÉMENT : F5 mesure la note brute,
+F4 la valeur après couverture. Ils encadrent la bascule.
 
-## U2.3 — L'UNITÉ À OUVRIR MAINTENANT — elle FERME le danger ③ (garde G2)
-Règle de couverture : si **moins de 50 %** des candidats d'une Schicht portent
-au moins un événement de notation, la dimension est **ÉTEINTE** pour cette
-comparaison, et le tiroir le dit :
-« Zuverlässigkeit nicht berücksichtigt — für 5 von 7 Kandidaten keine Daten ».
-Quand elle est active, un candidat sans événement s'affiche **`❓ unbekannt`**
-et reçoit la **MÉDIANE du groupe comparé — jamais 100**.
-Doctrine dont elle vient : la garde des Scheine
-(`planungsAssistent.js:72-79`) — « si personne n'a le titre enregistré, on
-garde tout le monde et on dit que le fichier est muet ».
-**C'est la garde G2.** Le banc U2.2/F5 mesure le danger : U2.3 doit le rendre
-FAUX, pas seulement l'atténuer.
+## U2.4 — DERNIÈRE UNITÉ DE E2, puis CLÔTURE E2
+**Bascule MESURÉE avant d'être faite.** Sur UNE semaine réelle déjà planifiée :
+afficher les DEUX classements côte à côte — ancien (★ × 8) et nouveau
+(note 0-100 × 0,4 + règle de couverture) — **consigner les divergences dans
+le journal, PUIS basculer**.
+Wortlaut : « S'ils divergent partout, ce n'est pas le nouveau qui est faux :
+c'est que l'ancien pilotait la maison depuis des mois. Il faut le savoir
+AVANT de basculer, pas le découvrir dans le premier planning raté. »
+Donc : si divergence massive → **c'est un constat sur le passé, à écrire, pas
+à cacher**. Le FINAL exige ce chiffre.
+Outils prêts : `scoreBeitraege` (U2.1) · `notenBeitrag` (U2.2) ·
+`zuverlaessigkeitsDimension` (U2.3). Il reste à comparer et à consigner.
+**F4 de u2-1 fige `GEWICHT.note = 8`** : s'il tombe, c'est que la bascule a
+eu lieu — le mettre à jour EN NOMMANT le changement, jamais en le supprimant.
+
+## Après U2.4 → CLÔTURE E2 (même réveil)
+`Skill{code-review}` sur `633d57a..HEAD` · `Skill{security-review}` ·
+rejeu des gardes **G1, G2, G8, G11** · table d'étape · commit · **entrer en E3**.
 
 ## DETTES INSCRITES (ne pas maquiller)
 · ~~Console non concluante~~ — **DETTE LEVÉE** le 14.08 : onglet neuf sur la
