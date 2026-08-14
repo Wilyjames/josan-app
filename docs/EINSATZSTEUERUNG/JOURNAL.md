@@ -1796,3 +1796,33 @@ mot pour mot — dix `fallEinordnen` successifs, un seul cas.
 `fallEinordnen` : le raccordement au producteur existant (`bestaetigung`)
 est une décision de U3.2/U3.4, et le faire ici mélangerait la pose de la
 clé avec la reprise d'un flux vivant qui touche de vraies personnes (I4).
+
+### Après-coup U3.1 — un appel top-level a cassé l'instrument de mesure
+
+Le déploiement de U3.1 a rendu `DEPLOY_EXIT=0` et un build **`CCufLqZu`**.
+Or le hash était resté **`JnbjELS-`** quatre fois de suite pendant tout E2.
+U3.1 n'était donc pas inerte, contrairement à ce que j'avais écrit.
+
+Cause, trouvée au code :
+
+```js
+const FALL_STATUS_WERTE = Object.values(FALL_STATUS);   // NIVEAU MODULE
+```
+
+Un appel au niveau du module ne se prouve pas sans effet de bord — le
+bundler le **garde**, et emporte l'énum avec lui. L'appel vit désormais
+*dans* `istFallStatus`, qui disparaît entière tant que personne ne l'appelle.
+
+**Mesure après correction : hash de retour à `JnbjELS-`**, byte-identique au
+build de E2. U3.1 est réellement inerte.
+
+Pourquoi ça méritait la correction, au-delà de quelques octets : **le hash
+identique a servi d'instrument de mesure pendant tout E2**. C'est lui qui a
+prouvé que les quatre fonctions de E2 n'étaient appelées par personne. Un
+appel top-level casse l'instrument — et un instrument cassé ne prévient pas
+qu'il l'est.
+
+*Correction de ma propre méthode au passage :* j'avais d'abord cru confirmer
+la fuite par `grep -c "uebernommen"` dans le bundle. Ce probe ne prouvait
+rien — le mot était déjà là, c'est le vocabulaire de statut du module
+`bestaetigung`. **C'est le hash qui prouve, pas la chaîne.**

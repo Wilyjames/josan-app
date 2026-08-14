@@ -1198,7 +1198,16 @@ export const FALL_STATUS = {
   HINFAELLIG: "hinfaellig",
 };
 
-const FALL_STATUS_WERTE = Object.values(FALL_STATUS);
+// PAS d'`Object.values(...)` au niveau du module : un appel top-level ne se
+// prouve pas sans effet de bord, donc le bundler le GARDE — et emporte
+// l'énum avec lui. Mesuré : la version précédente faisait passer le hash de
+// build de `JnbjELS-` à `CCufLqZu` pour du code que personne n'appelle.
+//
+// Ça compte plus que quelques octets. Le hash identique a servi
+// d'INSTRUMENT DE MESURE pendant tout E2 : c'est lui qui a prouvé que les
+// quatre fonctions étaient réellement inertes. Un appel top-level casse
+// l'instrument. L'appel vit donc DANS la fonction, qui disparaît entière
+// tant que personne ne l'utilise.
 
 /** Normalisation DÉCLARÉE d'un segment de clé. Minimale par choix : chaque
  *  règle en plus est une occasion de fusionner deux choses distinctes. */
@@ -1288,4 +1297,4 @@ export function fallEinordnen(bestand = [], entwurf = {}) {
 /** Un statut inconnu n'est pas « ouvert par défaut » : il est REFUSÉ, avec
  *  son motif. Un cas dont le statut ne se lit pas ne doit pas se déguiser en
  *  cas résolu — ni en cas ouvert de plus. */
-export const istFallStatus = (s) => FALL_STATUS_WERTE.includes(s);
+export const istFallStatus = (s) => Object.values(FALL_STATUS).includes(s);
