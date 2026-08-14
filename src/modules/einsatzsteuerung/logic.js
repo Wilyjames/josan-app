@@ -544,6 +544,7 @@ export const HINWEIS = {
   KEIN_BETT: "kein_bett",
   KEINE_ADRESSE: "keine_adresse",
   PERSON_UNKLAR: "person_unklar",
+  KEINE_ENTFERNUNG: "keine_entfernung",
 };
 
 /** La réparation de chaque constat. Une par code, en un seul endroit —
@@ -560,6 +561,10 @@ export const REPARATUR = {
   [HINWEIS.KEIN_BETT]: "Unterkunft buchen",
   [HINWEIS.KEINE_ADRESSE]: "Adresse in den Stammdaten hinterlegen",
   [HINWEIS.PERSON_UNKLAR]: "Person im Namensfeld eindeutig auswählen",
+  // U4.3 : la reparation honnete d'une case en file, c'est de ne pas s'y
+  // appuyer. Dire « attends » serait une plainte ; dire ce que ca coute a
+  // la decision en cours, c'est utilisable.
+  [HINWEIS.KEINE_ENTFERNUNG]: "Kostenschätzung noch ohne Fahrtweg",
 };
 
 const item = (ebene, code, wer, text, zusatz = {}) => ({
@@ -576,6 +581,7 @@ export function befund(kontext, entwurf) {
   const posten = (e.posten || []).filter((p) => p && (p.ma || p.zelle));
   const a = [], b = [], d = [];
   const iso = isoVon(e.datum);
+  let ohneStrecke = 0;
 
   for (const p of posten) {
     // La personne est celle que U0.1 sait résoudre — jamais une chaîne.
@@ -637,7 +643,26 @@ export function befund(kontext, entwurf) {
     if (!clean(ma.start)) {
       d.push(item(EBENE.D, HINWEIS.KEINE_ADRESSE, wer,
         "Keine Startadresse hinterlegt", { wert: null }));
+    } else if (k.distanzMatrix && clean(e.baustelle)) {
+      // U4.3 : la LECTURE, et rien d'autre. `planungsDistanz` est synchrone
+      // et ne connait pas le reseau — le tiroir ne geocode jamais pendant
+      // qu'on planifie (risque n°11 du registre §8).
+      // Et on ne compte QUE ceux dont l'adresse est connue : pour les
+      // autres, `KEINE_ADRESSE` dit deja le meme manque. Deux lignes pour
+      // un seul fait, c'est du bruit, et le bruit masque les vrais trous.
+      const dist = planungsDistanz(k.distanzMatrix,
+        { art: MATRIX_ART.MA_BAU, von: ma.start, nach: e.baustelle });
+      if (!dist.bekannt) ohneStrecke++;
     }
+  }
+
+  // Une ligne par SCHICHT, avec son compte — jamais une par personne. Six
+  // hommes sans trajet calcule font UN chantier a completer, pas six
+  // constats a lire. Meme doctrine que le bandeau U1.4 : on compte, on ne
+  // pourcente pas, et on ne repete pas.
+  if (ohneStrecke > 0) {
+    d.push(item(EBENE.D, HINWEIS.KEINE_ENTFERNUNG, "—",
+      "Entfernung nicht berechnet", { wert: null, zahl: ohneStrecke }));
   }
 
   void iso;
@@ -690,6 +715,20 @@ export function planungsKontext(roh) {
     maFunktionen: r.maFunktionen, antraege: r.antraege || [],
     schulungen: r.schulungen || [], verfuegbarkeit: r.verfuegbarkeit || {},
     qualis: r.qualis || [], arbzg: r.arbzg || {}, unterkuenfte: r.unterkuenfte || [],
+    // U1.5 : les heures entrent LUES depuis leur source unique (`MaStunden`
+    // les calcule via allEinsaetze + net). `null` = pas cablees, donc
+    // `unbekannt` a l'ecran — jamais 0, qui dirait « il n'a pas travaille ».
+    stunden: r.stunden == null ? null : r.stunden,
+    stundenLage: r.stundenLage || null,
+    // U4.3 : la matrice entre dans le contexte comme une VALEUR — donc
+    // figee, sans promesse, incapable de partir lire quoi que ce soit
+    // pendant un glisser-deposer. C'est la meme regle que le reste du
+    // contexte (U1.2), et c'est elle qui rend « ne jamais geocoder pendant
+    // la planification » VRAI plutot que promis.
+    // `null` et `{}` ne disent PAS la meme chose : `null` = l'appelant n'a
+    // pas cable les distances, le cockpit n'en parle pas ; `{}` = cable et
+    // vide, donc il le DIT. Confondre les deux ferait taire un vrai trou.
+    distanzMatrix: r.distanzMatrix || null,
     __index: Object.freeze({ abw, abwName, sch }),
   });
 }
@@ -763,7 +802,10 @@ export function befundAnsicht(b) {
       zeilen: [...new Map(liste.map((i) => [i.wer, null])).keys()].map((wer) => ({
         wer,
         punkte: liste.filter((i) => i.wer === wer).map((i) => ({
-          code: i.code, text: i.text, fix: i.fix,
+          // `zahl` : un constat agrege porte son COMPTE, et le compte est un
+          // nombre — donc il traverse `tt` sans se faire traduire. C'est ce
+          // qui permet a un libelle allemand de rester une chaine FIXE.
+          code: i.code, text: i.text, fix: i.fix, zahl: i.zahl,
         })),
       })),
     }));
@@ -892,10 +934,28 @@ export function meineAngaben(kontext, ma, { heute = new Date() } = {}) {
       fix: REPARATUR[HINWEIS.ZERTIFIKAT] });
   }
 
+  // Ses jours declares — « frei / veut travailler / pas disponible ». C'est
+  // un FAIT le concernant, et le seul de cette liste qu'il pilote lui-meme.
+  const vTage = (k.verfuegbarkeit || {})[ma.id] || {};
+  const verfuegbarTage = Object.entries(vTage)
+    .filter(([tag, v]) => tag >= iso && (v === "plus" || v === "nein"))
+    .map(([tag, v]) => ({ tag, wunsch: v === "plus" }))
+    .sort((a, b) => (a.tag < b.tag ? -1 : 1));
+
+  // Ses heures : LUES, jamais recalculees ici. `MaStunden` les tient deja
+  // (allEinsaetze + net) ; en refaire le calcul creerait deux implementations
+  // d'une meme regle — la famille fermee en U0.2. Absentes, elles valent
+  // `unbekannt` et JAMAIS 0 : un zero dirait « il n'a pas travaille ».
+  const stunden = k.stunden == null
+    ? { wert: null, lage: LAGE.UNBEKANNT }
+    : { wert: +k.stunden, lage: k.stundenLage || LAGE.BERECHNET };
+
   return {
     name: clean(ma.name),
     adresse, scheine, abwesenheiten,
-    verfuegbarkeit: (k.verfuegbarkeit || {})[ma.id] || {},
+    verfuegbarkeit: vTage,
+    verfuegbarTage,
+    stunden,
     luecken, unvollstaendig: luecken.length,
   };
 }
@@ -1912,4 +1972,151 @@ export function adresseAktualisieren(matrix, { alt, neu } = {}) {
     return { matrix: { ...(matrix || {}) }, entfernt: [], geaendert: false };
   const r = matrixInvalidieren(matrix, [alt]);
   return { matrix: r.matrix, entfernt: r.entfernt, geaendert: true };
+}
+
+// ============================================================
+//  E4 · U4.3 — LE COCKPIT NE LIT QUE LA MATRICE. IL NE GÉOCODE JAMAIS
+//              PENDANT QU'ON PLANIFIE.
+//
+//  Contrat : « a missing cell is unbekannt, NEVER zero, NEVER "wird
+//  berechnet" turned into a number. the cockpit reads ONLY the matrix — it
+//  never geocodes during planning. »
+//
+//  LA MOITIÉ « JAMAIS ZÉRO » EST DÉJÀ TENUE par `matrixLesen` (U4.1). Ce qui
+//  reste, et qui est le vrai sujet, tient en deux clauses que rien ne
+//  garantissait encore.
+//
+//  ① « JAMAIS "wird berechnet" TRANSFORMÉ EN NOMBRE. »
+//     Il y a TROIS raisons distinctes de ne pas avoir de kilométrage, et les
+//     confondre est l'erreur :
+//       · l'adresse manque         → ça ne se résoudra PAS tout seul. C'est
+//                                    un défaut de donnée, il se répare à la
+//                                    main, et il alimente la liste
+//                                    « nicht bewertbar » de U9.1 ;
+//       · la case est en file      → ça SE résoudra tout seul. Il n'y a rien
+//                                    à faire, sinon ne pas s'appuyer dessus ;
+//       · la case existe, devinée  → il y a un nombre, mais il ne départage
+//                                    personne (F11).
+//     Un écran qui écrit « 0 km » pour les trois, ou « wird berechnet » pour
+//     les deux premières, ment deux fois. D'où `DISTANZ_GRUND`.
+//
+//  ② « IL NE GÉOCODE JAMAIS PENDANT LA PLANIFICATION. »
+//     C'est le risque n°11 du registre §8, et il n'est pas théorique dans
+//     cette maison : la garde anti-écho de `storage.js` existe parce que des
+//     relectures pendant la frappe EFFAÇAIENT les caractères tapés. Un
+//     kilométrage qui part chercher le réseau au moment où on glisse une
+//     carte, c'est la même panne, avec 1100 ms de latence en prime.
+//     `planungsDistanz` est donc SYNCHRONE, sans promesse et sans repli
+//     réseau : ce qu'elle ne trouve pas, elle le DIT.
+//
+//  ET LE NOMBRE INVENTÉ, IDENTIFIÉ EN U4.1, SE FERME ICI.
+//  `lib/geo.js:routeKm` rend `hav(a,b) × 1.3` quand OSRM échoue — un vol
+//  d'oiseau majoré de 30 %, rendu comme un nombre ordinaire. À l'écran,
+//  « 47,3 km » mesuré et « 47,3 km » deviné s'écrivent des mêmes caractères,
+//  et le second sert à calculer un remboursement de carburant.
+//  Le repli est RAISONNABLE ; le défaut est qu'il ne se déclare pas. La
+//  matrice l'oblige à se déclarer : `DISTANZ_QUELLE` nomme les trois voies,
+//  `distanzLage` les range sur l'échelle de U0.3, et `darfRanken` fait le
+//  reste — une distance devinée S'AFFICHE, elle ne DÉPARTAGE PAS.
+//
+//  On réutilise, on ne réinvente pas : `LAGE`, `darfRanken`, `posten` et
+//  `summe` viennent tous de U0.3. C'est G2 sous sa quatrième forme, après le
+//  total troué (U0.3), la note absente (U2.3) et le cas qu'on ne sait pas
+//  juger (U3.2) — la même doctrine, appliquée à un kilométrage.
+// ------------------------------------------------------------
+
+/** Les trois voies par lesquelles un kilométrage entre dans la matrice.
+ *  Nommées, parce qu'une valeur dont on ignore l'origine ne peut pas
+ *  déclarer son état — et c'est exactement le défaut qu'on ferme. */
+export const DISTANZ_QUELLE = {
+  ROUTE: "route",           // OSRM a repondu : releve sur route.
+  MANUELL: "manuell",       // saisi par quelqu'un qui connait le trajet.
+  LUFTLINIE: "luftlinie",   // le repli `hav x 1.3` de lib/geo.js.
+};
+
+/** Le rangement sur l'échelle de U0.3. `luftlinie` est `geschaetzt` : elle
+ *  s'affiche, et `darfRanken` la refuse pour départager. */
+export const DISTANZ_LAGE = {
+  [DISTANZ_QUELLE.ROUTE]: LAGE.GEMESSEN,
+  [DISTANZ_QUELLE.MANUELL]: LAGE.BERECHNET,
+  [DISTANZ_QUELLE.LUFTLINIE]: LAGE.GESCHAETZT,
+};
+
+/** Une source qu'on ne connaît pas ne devient pas `gemessen` par défaut :
+ *  elle reste `unbekannt`. L'inconnu ne se promeut jamais tout seul. */
+export const distanzLage = (quelle) =>
+  DISTANZ_LAGE[schluesselTeil(quelle)] || LAGE.UNBEKANNT;
+
+/** POURQUOI il n'y a pas de nombre. Trois motifs qui ne se réparent pas de
+ *  la même façon — les fondre, c'est perdre l'information utile. */
+export const DISTANZ_GRUND = {
+  ADRESSE_FEHLT: "adresse_fehlt",   // ne se resoudra pas tout seul
+  NICHT_BERECHNET: "nicht_berechnet", // en file, se resoudra tout seul
+};
+
+export const DISTANZ_TEXT = {
+  [DISTANZ_GRUND.ADRESSE_FEHLT]: "Adresse fehlt",
+  [DISTANZ_GRUND.NICHT_BERECHNET]: "wird berechnet",
+};
+
+/** LA LECTURE DU COCKPIT. Synchrone, pure, sans réseau : c'est la seule
+ *  porte par laquelle une distance entre dans un écran de planification.
+ *
+ *  Rend `{ km, lage, bekannt, rankfaehig, grund }` :
+ *   · `km` vaut `null` quand on ne sait pas. JAMAIS 0 — un 0 voudrait dire
+ *     « le chantier est à la porte », et il se multiplierait par un tarif
+ *     kilométrique sans que personne ne le voie ;
+ *   · `rankfaehig` est `false` pour une distance devinée : elle a le droit
+ *     de s'afficher, pas celui de décider qui part sur le chantier. */
+export function planungsDistanz(matrix, kriterien) {
+  const k = kriterien || {};
+  // Sans adresse des deux cotes, il n'y a meme pas de question a poser a la
+  // matrice — et le motif n'est pas le meme que « pas encore calcule ».
+  if (!schluesselTeil(k.von) || !schluesselTeil(k.nach)) {
+    return {
+      km: null, lage: LAGE.UNBEKANNT, bekannt: false, rankfaehig: false,
+      grund: DISTANZ_GRUND.ADRESSE_FEHLT, quelle: "", am: "",
+    };
+  }
+  const e = matrixLesen(matrix, k);
+  if (e.km == null) {
+    return {
+      km: null, lage: LAGE.UNBEKANNT, bekannt: false, rankfaehig: false,
+      grund: DISTANZ_GRUND.NICHT_BERECHNET, quelle: "", am: "",
+    };
+  }
+  return {
+    km: e.km, lage: e.lage, bekannt: true, rankfaehig: darfRanken(e.lage),
+    grund: "", quelle: e.quelle, am: e.am,
+  };
+}
+
+/** Ce que l'écran écrit. Une distance devinée ne s'écrit PAS des mêmes
+ *  caractères qu'une distance relevée — sinon le défaut de `routeKm`
+ *  ressort intact à l'affichage, et tout ce qui précède n'aura servi à
+ *  rien. Rend `{ text, zahl, geschaetzt }` : le texte est une chaîne fixe
+ *  traduisible, le nombre reste à part. */
+export function distanzAnzeige(d) {
+  const x = d || {};
+  if (x.km == null) {
+    return {
+      text: DISTANZ_TEXT[x.grund] || DISTANZ_TEXT[DISTANZ_GRUND.NICHT_BERECHNET],
+      zahl: null, geschaetzt: false,
+    };
+  }
+  return {
+    text: x.lage === LAGE.GESCHAETZT ? "geschätzt" : "",
+    zahl: x.km,
+    geschaetzt: x.lage === LAGE.GESCHAETZT,
+  };
+}
+
+/** Un cumul de trajets qui contient un inconnu LE DIT. Composé sur `posten`
+ *  et `summe` de U0.3 : la règle d'agrégation n'existe qu'à un seul endroit,
+ *  et un kilométrage manquant tire l'ensemble vers `unbekannt` exactement
+ *  comme un euro manquant. */
+export function streckenSumme(strecken = []) {
+  return summe((strecken || []).filter(Boolean).map((s) =>
+    posten(s.name || "", s.km, s.lage || LAGE.UNBEKANNT,
+      s.km == null ? (DISTANZ_TEXT[s.grund] || DISTANZ_TEXT[DISTANZ_GRUND.NICHT_BERECHNET]) : "")));
 }

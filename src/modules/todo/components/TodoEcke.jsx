@@ -13,7 +13,7 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { isoDay, dateLabel } from "../../../lib/dates.js";
+import { isoDay, dateLabel, dayDate } from "../../../lib/dates.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { useMeineTodos } from "../hooks.js";
 import { useKoordination } from "../../koordination/hooks.js";
@@ -81,13 +81,24 @@ function useVorschlaege({ drole, week, lnState, mitarbeiter, todos }) {
   const ub = useUnbestaetigt(week, {});
   return useMemo(() => {
     const anfragen = lt.anfragen || [];
+    // n154 : chaque anomalie transporte la DATE DE SON EVENEMENT. Sans elle,
+    // `autoTodos` ne pouvait ancrer ses echeances que sur `now` — donc elles
+    // poursuivaient l observateur et rien ne devenait jamais en retard.
     const belegeFehlen = anfragen.filter((a) => a.status !== "eingereicht" && belegFehlt(a))
-      .map((a) => ({ id: a.id, mitarbeiter: a.mitarbeiter || a.name }));
+      .map((a) => ({ id: a.id, mitarbeiter: a.mitarbeiter || a.name,
+        datum: a.createdAt || a.datum || null }));
     const dokAblauf = laeuftAbListe(vw.maDokumente, vw.dokumentTypen, mitarbeiter || [])
-      .map((d) => ({ maName: d.maName, typ: d.typName, refId: d.id, tage: d.tage, abgelaufen: d.status === "abgelaufen" }));
+      .map((d) => ({ maName: d.maName, typ: d.typName, refId: d.id, tage: d.tage,
+        // n154 : la date de peremption etait DEJA la (`ablaufAm`), le
+        // producteur ne transmettait que le nombre de jours restants — donc
+        // l echeance se recalculait a chaque rendu au lieu d etre fixe.
+        ablauf: d.ablaufAm || null,
+        abgelaufen: d.status === "abgelaufen" }));
     const lnListe = week ? lnManagementListe(week, lnState || {}) : [];
     const lnOffen = arbeitsliste(lnListe).filter((e) => e.needsLn)
-      .map((e) => ({ baustelle: e.title, key: e.key, id: e.key }));
+      // n154 : `dd` est le JOUR DE LA SCHICHT, deja calcule par
+      // `lnManagementListe`. Il suffisait de le passer.
+      .map((e) => ({ baustelle: e.title, key: e.key, id: e.key, datum: e.dd || null }));
     const cl = (x) => String(x || "").trim();
     // Rechnung fehlt : Baustelle active dieser Woche ohne RE-Haken/Rechnungs-Nr.
     const rechnungOffen = [];
@@ -95,23 +106,49 @@ function useVorschlaege({ drole, week, lnState, mitarbeiter, todos }) {
       const titel = (b.titles || []).find(Boolean) || "";
       const aktiv = (b.days || []).some((d) => cl(d && d.uhrzeit) || cl(d && d.kunde) || cl(d && d.anr));
       const hatRe = cl(b.rechnr) || (b.days || []).some((d) => String(d && d.re) === "X");
-      if (titel && aktiv && !hatRe) rechnungOffen.push({ baustelle: titel, key: `${week.tag}|${bi}` });
+      // n154 : la facture est due APRES les travaux — on ancre sur le
+      // DERNIER jour actif du chantier cette semaine.
+      let letzterTag = null;
+      (b.days || []).forEach((d, di) => {
+        if (cl(d && d.uhrzeit) || cl(d && d.kunde) || cl(d && d.anr)) letzterTag = di;
+      });
+      if (titel && aktiv && !hatRe) rechnungOffen.push({ baustelle: titel,
+        key: `${week.tag}|${bi}`,
+        datum: letzterTag == null ? null : dayDate(week.monday, letzterTag) });
     });
     // Anfrage Kraftstoff eingereicht (wartet auf Bearbeitung).
     const anfrageOffen = anfragen.filter((a) => a.status === "eingereicht")
-      .map((a) => ({ id: a.id, mitarbeiter: a.mitarbeiter || a.name }));
+      .map((a) => ({ id: a.id, mitarbeiter: a.mitarbeiter || a.name,
+        datum: a.createdAt || a.datum || null }));
     // Anomalie de coût : Tankbeleg deutlich unter dem gesendeten Betrag.
     const kostenAnomalie = anfragen.filter((a) => a.beleg && a.beleg.belegBetrag != null
       && a.beleg.betragGesendet != null && (a.beleg.belegBetrag - a.beleg.betragGesendet) <= -20)
       .map((a) => ({ id: a.beleg.id, titel: `Tankbeleg-Differenz auffällig${a.mitarbeiter ? ": " + (a.mitarbeiter || a.name) : ""}`,
+        datum: a.beleg.datum || a.beleg.createdAt || a.createdAt || null,
         beschreibung: "Beleg deutlich unter dem gesendeten Betrag — prüfen." }));
+    // n154 : deplie les Schichten non confirmees en liste DATEE. Une seule
+    // proposition en sortira (voir autoTodos), mais ancree sur la plus
+    // proche des Schichten concernees.
+    const unbestDatiert = [];
+    for (const z of (ub.zeilen || [])) {
+      for (const e of [...(z.offen || []), ...(z.pendeln || []), ...(z.geaendert || [])]) {
+        const d = e && e.monday != null && e.tag != null ? dayDate(e.monday, e.tag) : null;
+        unbestDatiert.push({ name: z.name, datum: d });
+      }
+    }
     const drafts = autoTodos({
       lnOffen, belegeFehlen, dokAblauf,
       rechnungOffen, anfrageOffen, kostenAnomalie,
-      schichtUnbestaetigt: ub.badge || 0,
+      // n154, le cas le plus lourd : c etait un NOMBRE (`ub.badge`), donc il
+      // n existait AUCUNE date a laquelle s ancrer. Or confirmer une Schicht
+      // n a de sens qu AVANT qu elle ait lieu. `ub.zeilen` porte deja les
+      // Einsatze eux-memes — il suffisait de les deplier.
+      schichtUnbestaetigt: unbestDatiert,
     });
     return neueVorschlaege(vorschlaegeFuer(drafts, drole), todos || []);
-  }, [lt.anfragen, vw.maDokumente, vw.dokumentTypen, week, lnState, mitarbeiter, ub.badge, drole, todos]);
+  // n154 : `ub.badge` a quitte cette liste avec son usage — la source est
+// desormais `ub.zeilen`, qui porte les Einsatze et donc leurs dates.
+}, [lt.anfragen, vw.maDokumente, vw.dokumentTypen, week, lnState, mitarbeiter, ub.zeilen, drole, todos]);
 }
 
 // ============================================================

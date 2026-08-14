@@ -2113,8 +2113,14 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     maDokumente:vw.maDokumente,dokumentTypen:vw.dokumentTypen,maFunktionen:vw.maFunktionen,
     antraege,schulungen:vw.schulungen,verfuegbarkeit:verf,
     qualis,arbzg,unterkuenfte,
+    // U4.3 : la matrice des distances entre comme une VALEUR. Le tiroir la
+    // LIT, il ne geocode jamais pendant qu'on planifie. Elle est vide tant
+    // que la file de remplissage n'est pas branchee — et l'ecran le DIT
+    // (« Entfernung nicht berechnet ») au lieu d'afficher un 0 km qui se
+    // multiplierait par un tarif kilometrique.
+    distanzMatrix:vw.distanzMatrix||{},
   }),[data.stammdaten,vw.maDokumente,vw.dokumentTypen,vw.maFunktionen,
-    antraege,vw.schulungen,verf,qualis,arbzg,unterkuenfte]);
+    antraege,vw.schulungen,verf,qualis,arbzg,unterkuenfte,vw.distanzMatrix]);
   useEffect(()=>{
     if(openBi!=null){setBannerVeraltet(true);return;}   // un Kasten est ouvert : on ne touche a rien
     setBannerZeilen(week?qualitaetsZeilen(wochenBefund(planKontext,week)):[]);
@@ -3035,7 +3041,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                         <b>{z.wer}</b>
                         {z.punkte.map((pt,pi)=>(
                           <span key={pi} style={{marginLeft:6}}>
-                            <span className={"wchip "+chip[sek.ebene]}>{tt(pt.text)}</span>
+                            {/* U4.3 : le compte d'un constat agrege est un NOMBRE,
+                                donc il ne traverse pas `tt` — c'est ce qui permet
+                                au libelle allemand de rester une chaine FIXE et
+                                traduisible (I6). */}
+                            <span className={"wchip "+chip[sek.ebene]}>{tt(pt.text)}{pt.zahl?` (${pt.zahl})`:""}</span>
                             {pt.fix&&<em className="fns" style={{fontStyle:"normal",color:C.slate,marginLeft:4}}>→ {tt(pt.fix)}</em>}
                           </span>))}
                       </div>))}
@@ -6773,7 +6783,7 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
       {tab==="antr"&&<MaAntraege antraege={antraege} name={name} setModal={setModal} me={me} data={data} toast={toast} setLnState={setLnState} oeffne={antrOeffne}/>}
       {tab==="material"&&<MaterialMaBereich maName={name} maId={me?.id} weeks={data.weeks} toast={toast}
         openId={matDeepId} openEinheit={matDeepUnit} onOpenConsumed={()=>{setMatDeepId(null);setMatDeepUnit(null);}} updateWeek={updateWeek}/>}
-      {tab==="profil"&&<MaProfil me={me} data={data} lohn={lohn} setStammdaten={setStammdaten} toast={toast} qualis={qualis} setQualis={setQualis} verf={verf} setVerf={setVerf} viewAs={viewAs}/>}
+      {tab==="profil"&&<MaProfil me={me} data={data} lohn={lohn} setStammdaten={setStammdaten} toast={toast} qualis={qualis} setQualis={setQualis} verf={verf} setVerf={setVerf} antraege={antraege} viewAs={viewAs}/>}
       {/* Wortlaut 23.07 : Mein Fahrzeug (Übernahme/Rückgabe par QR + Panne melden).
           Rendu hors condition de tab pour que le SCAN ouvre le protocole partout. */}
       <MaFahrzeugPanel me={me} toast={toast} sichtbar={tab==="profil"}
@@ -7555,7 +7565,7 @@ function MaAntraege({antraege,name,setModal,me,data,toast,setLnState,oeffne}){
 }
 
 // ---------- MA · PROFIL (Foto · Lohnabrechnungen · PIN) ----------
-function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVerf,viewAs}){
+function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVerf,antraege,viewAs}){
   const updMe=(extra)=>setStammdaten({...data.stammdaten,mitarbeiter:data.stammdaten.mitarbeiter.map(m=>m.id===me.id?{...m,...extra}:m)});
   const cycVerf=(iso)=>{const my={...((verf||{})[me.id]||{})};
     const cur=my[iso];const nx=cur==="plus"?"nein":cur==="nein"?undefined:"plus";
@@ -7619,14 +7629,25 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
           Ni score, ni rang, ni note 0-100 — `meineAngaben` n en calcule
           aucun et ne recoit meme pas `noten`. noteSichtbar() reste intacte. */}
       {(()=>{
-        // LIMITE ASSUMEE, ecrite au journal : `qualis` (les Scheine) et
-        // `antraege` (les absences validees) ne sont PAS charges dans l app
-        // Mitarbeiter — ils vivent cote Disposition. Les y amener est un
-        // changement d ACCES AUX DONNEES, pas une surface d appel : hors de
-        // ce que I1 autorise ici. Ce bloc montre donc le trou que l homme
-        // peut combler TOUT DE SUITE, a l endroit ou il le comble : son
-        // adresse de depart — que le concept nomme comme le blocage n1.
-        const a=meineAngaben(planungsKontext({stammdaten:data.stammdaten}),me,{heute:new Date()});
+        // CORRECTION 14.08 — J AVAIS ECRIT ICI UNE « LIMITE ASSUMEE » FAUSSE.
+        // Elle disait que `qualis` et `antraege` n etaient pas charges cote
+        // Mitarbeiter, et j en avais fait une dette au journal ET dans la
+        // capsule. Verification faite : `qualis` et `verf` sont des PROPS DE
+        // CE COMPOSANT MEME, et `antraege` est en portee au site de rendu.
+        // Il ne manquait que de les passer.
+        //
+        // La lecon, la meme que celle du defaut n154 : j ai declare une
+        // contrainte sans l EXECUTER. Une lecture n est pas une execution —
+        // y compris quand ce qu on lit est sa propre justification.
+        //
+        // Les heures sont LUES de leur source unique (`allEinsaetze` + net,
+        // ce que `MaStunden` utilise) et non recalculees autrement : deux
+        // calculs d une meme regle finissent toujours par diverger.
+        const stdNet=allEinsaetze(data).filter(e=>e.name===me.name&&e.wirk&&e.wirk.zaehlt)
+          .reduce((acc,e)=>acc+(e.net||0),0);
+        const a=meineAngaben(planungsKontext({stammdaten:data.stammdaten,
+          qualis,antraege,verfuegbarkeit:verf,
+          stunden:Math.round(stdNet/60*10)/10}),me,{heute:new Date()});
         return(<div style={{margin:"6px 0 10px"}}>
           <div className="fns" style={{fontWeight:700,color:a.unvollstaendig?C.amber:C.slate}}>
             {tt("Meine Angaben")}{a.unvollstaendig?` — ${a.unvollstaendig} ${tt("unvollständig")}`:""}
@@ -7640,6 +7661,25 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
             <div key={"s"+i} className="fns" style={{marginTop:2,color:sc.abgelaufen?C.red:C.slate}}>
               🎓 {sc.name}{sc.ablauf?` · ${tt("gültig bis")} ${sc.ablauf}`:""}
             </div>))}
+          {/* U1.5 · ses absences validees — les SIENNES, jamais celles d un autre. */}
+          {a.abwesenheiten.map((ab,i)=>(
+            <div key={"a"+i} className="fns" style={{marginTop:2,color:C.slate}}>
+              🏖 {tt(ab.art)} · {ab.von}{ab.bis&&ab.bis!==ab.von?` – ${ab.bis}`:""}
+            </div>))}
+          {/* U1.5 · ses jours declares — le seul fait de cette liste qu il
+              pilote lui-meme. On n en montre que les prochains. */}
+          {a.verfuegbarTage.length>0&&(
+            <div className="fns" style={{marginTop:2,color:C.slate}}>
+              📅 {a.verfuegbarTage.filter(v=>v.wunsch).length} {tt("Tage möchte arbeiten")}
+              {" · "}{a.verfuegbarTage.filter(v=>!v.wunsch).length} {tt("Tage nicht verfügbar")}
+            </div>)}
+          {/* U1.5 · ses heures. `unbekannt` si non cablees — JAMAIS 0, qui
+              dirait « il n a pas travaille ». */}
+          <div className="fns" style={{marginTop:2,color:C.slate}}>
+            ⏱ {a.stunden.wert==null
+              ? tt("Stunden unbekannt")
+              : `${a.stunden.wert} ${tt("Stunden gesamt")}`}
+          </div>
         </div>);
       })()}
       <label className="lbl">{tt("Startpunkt / Adresse")}

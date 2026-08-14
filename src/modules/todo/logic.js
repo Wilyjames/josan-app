@@ -143,6 +143,56 @@ export const VORSCHLAG_ROLLE = {
 const isoInTagen = (n, now = new Date()) =>
   new Date(now.getTime() + n * 86400000).toISOString();
 
+// ============================================================
+//  DEFAUT n°154 — L ECHEANCE POURSUIVAIT L OBSERVATEUR.
+//
+//  Les SEPT echeances de `autoTodos` etaient calculees depuis `now`.
+//  Sonde executee sur une Schicht du 19.08 :
+//
+//      radar le 14.08 -> echeance 15.08 · ueberfaellig: false
+//      radar le 20.08 -> echeance 21.08 · ueberfaellig: false  (Schicht passee)
+//      radar le 30.09 -> echeance 01.10 · ueberfaellig: false  (six semaines apres)
+//
+//  L echeance suivait la date d observation. Et comme une proposition NON
+//  REPRISE n est persistee nulle part (`vorschlagKey` n est stocke qu une
+//  fois reprise), elle est re-derivee a chaque rendu avec une echeance
+//  neuve. `istUeberfaellig` ne pouvait donc JAMAIS etre vrai pour elle :
+//  jamais en retard, donc jamais d escalade.
+//
+//  Ce n etait pas un oubli, c etait pire : LE MECANISME AVAIT L AIR DE
+//  MARCHER. L echeance s affichait, `istUeberfaellig` existait et etait
+//  cablee — elle ne pouvait simplement pas se declencher.
+//
+//  L echeance s ancre desormais sur l EVENEMENT (la Schicht, la peremption,
+//  la demande). Un point fixe dans le monde, pas dans l observateur : une
+//  proposition en retard le RESTE.
+//
+//  Repli DECLARE, jamais silencieux : si un producteur oublie la date, on
+//  retombe sur `now` mais l objet porte `fristAusEreignis: false`. Oublier
+//  la provenance coute la precision, jamais la verite (meme regle qu en
+//  U4.1 pour les distances).
+// ============================================================
+const ZUM_TAG = (d) => {
+  if (!d) return null;
+  const t = d instanceof Date ? d.getTime() : Date.parse(String(d).length === 10
+    ? String(d) + 'T00:00:00Z' : String(d));
+  return Number.isNaN(t) ? null : t;
+};
+
+/** L echeance, ancree sur l evenement quand il est connu.
+ *  Rend `{ deadline, fristAusEreignis }` — la seconde dit sur QUOI on a
+ *  compte, pour qu un ecran ne presente jamais une derive comme une date. */
+export function fristAusEreignis(datum, versatzTage, now = new Date()) {
+  const t = ZUM_TAG(datum);
+  if (t == null) {
+    return { deadline: isoInTagen(versatzTage, now), fristAusEreignis: false };
+  }
+  return {
+    deadline: new Date(t + versatzTage * 86400000).toISOString(),
+    fristAusEreignis: true,
+  };
+}
+
 /** Dérive les tâches auto (drafts) depuis les anomalies. Chaque draft a une
  *  `vorschlagKey` STABLE (idempotence de l'übernehmen). */
 export function autoTodos(anomalien = {}, now = new Date()) {
@@ -161,7 +211,9 @@ export function autoTodos(anomalien = {}, now = new Date()) {
       beschreibung: "System-Radar: Baustelle dieser Woche ohne Leistungsnachweis.",
       prioritaet: "wichtig", quelle: "auto_vorschlag",
       refTabelle: "leistungsnachweise", refId: x.id || null,
-      deadline: isoInTagen(2, now),
+      // n154 : ancre sur le JOUR DE LA SCHICHT (`dd`), pas sur aujourd hui.
+      // Un LN se rend apres la prestation ; +2 jours apres CE jour-la.
+      ...fristAusEreignis(x.datum, 2, now),
     });
   }
   for (const x of belegeFehlen) {
@@ -173,7 +225,8 @@ export function autoTodos(anomalien = {}, now = new Date()) {
       beschreibung: "Genehmigte Kraftstoff-Anfrage ohne hochgeladenen Beleg — nachfassen.",
       prioritaet: "wichtig", quelle: "auto_vorschlag",
       refTabelle: "kraftstoff_anfragen", refId: x.id || null,
-      deadline: isoInTagen(1, now),
+      // n154 : ancre sur la date de la DEMANDE, pas sur aujourd hui.
+      ...fristAusEreignis(x.datum, 1, now),
     });
   }
   for (const x of dokAblauf) {
@@ -186,7 +239,11 @@ export function autoTodos(anomalien = {}, now = new Date()) {
       beschreibung: `${x.typ || "Voraussetzungs-Dokument"} ${ex ? "ist abgelaufen — Mitarbeiter nicht planbar." : `läuft in ${x.tage ?? "?"} Tagen ab.`} Verlängerung anfordern.`,
       prioritaet: ex ? "kritisch" : "wichtig", quelle: "auto_vorschlag",
       refTabelle: "ma_dokumente", refId: x.refId || null,
-      deadline: ex ? isoInTagen(-1, now) : isoInTagen(Math.max(1, +x.tage || 7), now),
+      // n154 : l echeance EST la date de peremption. `now + tage` donnait la
+      // meme valeur le premier jour puis derivait a chaque nouveau rendu —
+      // un document perime depuis six mois se voyait reoctroyer une echeance
+      // future. Ici elle est FIXE, et deja passee s il est perime.
+      ...fristAusEreignis(x.ablauf, 0, now),
     });
   }
   for (const x of rechnungOffen) {
@@ -197,7 +254,9 @@ export function autoTodos(anomalien = {}, now = new Date()) {
       titel: `Rechnung fehlt: ${x.baustelle || "Baustelle"}`,
       beschreibung: "System-Radar: Baustelle dieser Woche ohne zugeordnete Rechnung.",
       prioritaet: "wichtig", quelle: "auto_vorschlag",
-      refTabelle: "rechnungen", refId: null, deadline: isoInTagen(3, now),
+      refTabelle: "rechnungen", refId: null,
+      // n154 : ancre sur le DERNIER jour actif du chantier cette semaine.
+      ...fristAusEreignis(x.datum, 3, now),
     });
   }
   for (const x of anfrageOffen) {
@@ -208,7 +267,9 @@ export function autoTodos(anomalien = {}, now = new Date()) {
       titel: `Kraftstoff-Anfrage unbearbeitet${x.mitarbeiter ? ": " + x.mitarbeiter : ""}`,
       beschreibung: "Eine eingereichte Kraftstoff-Anfrage wartet auf Bearbeitung.",
       prioritaet: "wichtig", quelle: "auto_vorschlag",
-      refTabelle: "kraftstoff_anfragen", refId: x.id || null, deadline: isoInTagen(1, now),
+      refTabelle: "kraftstoff_anfragen", refId: x.id || null,
+      // n154 : ancre sur la date de SOUMISSION de la demande.
+      ...fristAusEreignis(x.datum, 1, now),
     });
   }
   for (const x of kostenAnomalie) {
@@ -219,13 +280,27 @@ export function autoTodos(anomalien = {}, now = new Date()) {
       titel: x.titel || "Kosten-Anomalie prüfen",
       beschreibung: x.beschreibung || "Auffällige Abweichung bei den Kosten — bitte prüfen.",
       prioritaet: "wichtig", quelle: "auto_vorschlag",
-      refTabelle: "kosten", refId: x.id || null, deadline: isoInTagen(3, now),
+      refTabelle: "kosten", refId: x.id || null,
+      // n154 : ancre sur la date du BELEG, pas sur aujourd hui.
+      ...fristAusEreignis(x.datum, 3, now),
     });
   }
   // Schichten non bestätigt : agrégé (nombre) OU liste détaillée.
-  const anzahlUnbest = Array.isArray(schichtUnbestaetigt)
-    ? schichtUnbestaetigt.length : (+schichtUnbestaetigt || 0);
+  //
+  // n154, le cas le plus lourd des sept. Il etait passe comme un NOMBRE
+  // (`ub.badge || 0`) : une seule proposition pour toutes les Schichten, et
+  // AUCUNE date a laquelle s ancrer. Or confirmer une Schicht n a de sens
+  // qu AVANT qu elle ait lieu — `now + 1` est une absurdite pour une Schicht
+  // de la semaine prochaine comme pour une deja passee.
+  //
+  // On garde UNE proposition (en faire sept noierait la liste) mais on
+  // l ancre sur la PLUS PROCHE des Schichten concernees : c est elle qui
+  // fait mordre l echeance, et un jour AVANT elle, pas apres.
+  const unbestListe = Array.isArray(schichtUnbestaetigt) ? schichtUnbestaetigt : [];
+  const anzahlUnbest = unbestListe.length || (+schichtUnbestaetigt || 0);
   if (anzahlUnbest > 0) {
+    const tage = unbestListe.map((x) => ZUM_TAG(x && x.datum)).filter((t) => t != null);
+    const frueheste = tage.length ? new Date(Math.min(...tage)) : null;
     V.push({
       vorschlagKey: "auto:unbest",
       besitzerRolle: VORSCHLAG_ROLLE.unbest,
@@ -233,7 +308,8 @@ export function autoTodos(anomalien = {}, now = new Date()) {
       beschreibung: "Mitarbeiter haben ihre Schicht noch nicht bestätigt.",
       prioritaet: "wichtig", quelle: "auto_vorschlag",
       refTabelle: "zuweisungen", refId: null,
-      deadline: isoInTagen(1, now),
+      // AVANT la Schicht : -1 jour. Apres, la confirmation ne sert plus.
+      ...fristAusEreignis(frueheste, -1, now),
     });
   }
   return V;

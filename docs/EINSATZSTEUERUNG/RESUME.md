@@ -63,17 +63,23 @@ escalade · U3.4 répondre ≠ résoudre) sont **posées et inertes** : rien ne 
 appelle encore. Le raccordement au producteur vivant `bestaetigung` touche de
 vraies personnes (I4) et n'a pas été fait.
 
-⚠️ **DÉFAUT n°154 — ouvert, partiellement traité.** `todo/logic.js:autoTodos`
-calcule ses **sept** échéances depuis `now`. Sonde : Schicht du 19.08, radar
-le 30.09 → échéance 01.10, `überfällig: false`. L'échéance poursuit
-l'observateur ; et comme une proposition non reprise n'est persistée nulle
-part, elle est re-dérivée avec une échéance neuve à chaque rendu. **Elle ne
-peut jamais être en retard, donc jamais escalader.** Le mécanisme a l'air de
-marcher — c'est ça le piège.
-→ **Chantier nommé** : faire porter à chacune des sept anomalies sa date
-d'événement (producteurs dans `App.jsx` et ailleurs), puis brancher
-`fristAusSchicht`. **Tant que ce n'est pas fait, les sept propositions de
-`autoTodos` restent inescaladables.**
+✅ **DÉFAUT n°154 — FERMÉ (14.08), les sept.** `todo/logic.js:autoTodos`
+calculait ses sept échéances depuis `now` : elles poursuivaient
+l'observateur, donc `istUeberfaellig` ne pouvait **jamais** être vrai pour
+une proposition non reprise — jamais en retard, donc jamais d'escalade.
+
+⚠️ **Et ma justification était fausse.** J'avais écrit que corriger exigeait
+de changer les producteurs « car les anomalies ne portent pas de date
+d'événement ». Vérification faite : `lnOffen` portait déjà `dd` (un `Date`),
+`dokAblauf` portait `ablaufAm`, les Anfragen `createdAt`, `rechnungOffen`
+itérait les jours du bloc, et `ub.zeilen` contenait les Einsätze eux-mêmes.
+**Les producteurs avaient les dates ; ils ne les transmettaient pas.**
+
+Sonde rejouée, Schicht du 19.08 : échéance **18.08 fixe** aux trois dates
+d'observation, `überfällig` faux avant / **vrai** après. Banc
+`n154-frist-am-ereignis` : 7 cas. Repli **déclaré** (`fristAusEreignis:
+false`) si un producteur oublie sa date — jamais silencieux.
+
 **Prochain défaut libre : n155.**
 
 ## ÉTAT VÉRIFIÉ (pas supposé)
@@ -113,10 +119,12 @@ d'événement (producteurs dans `App.jsx` et ailleurs), puis brancher
    24,4 ms, delta réseau 0). **Ce n'est pas un PASS — c'est la plus vieille
    dette ouverte de la campagne.**
 2. **G11 · point de veille** : un pic à 51,1 ms sur une frappe (médiane 24,4).
-3. **U1.5 partielle** : `qualis` et `antraege` ne sont pas chargés dans l'app
-   Mitarbeiter (écran : « Noch keine Nachweise hinterlegt »). `meineAngaben`
-   n'y signale donc que l'adresse manquante. Changement d'accès aux données,
-   hors I1.
+3. **U1.5 — ~~partielle~~ COMPLÈTE (14.08).** La dette inscrite ici était
+   **fausse** : `qualis` et `verf` sont des props de `MaProfil` lui-même, et
+   `antraege` est en portée au site de rendu. J'avais déclaré une contrainte
+   sans l'exécuter. Les quatre sont câblés ; Scheine, absences, jours
+   déclarés et heures s'affichent. Les heures sont **lues** de
+   `allEinsaetze` (source unique), `unbekannt` si absentes — jamais 0.
 4. **Chantier nommé** : re-clé de `qualis` et `arbzg` par identifiant au lieu
    du nom (touche `planungsAssistent`, `App.jsx`, 4 bancs).
 5. **`kandidatScore` lit toujours l'★ inerte** — c'est le chemin que

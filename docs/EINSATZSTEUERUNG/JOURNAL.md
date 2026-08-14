@@ -2234,3 +2234,96 @@ bloc se cache.
 **Banc `u4-2` : 8 cas, verts.** Module : 154 cas.
 
 **PASS-MESURE** — logique pure, aucun appel réseau.
+
+---
+
+# CORRECTION — DEUX JUSTIFICATIONS QUE JE N'AVAIS PAS VÉRIFIÉES
+
+Wilfrid a demandé où était U1.5 et si c'était fait. La vérification a montré
+que **non**, et surtout **pourquoi** : j'avais écrit deux fois une contrainte
+sans l'exécuter.
+
+## ① U1.5 — la « limite assumée » qui n'existait pas
+
+J'avais écrit dans le code, au journal et dans la capsule :
+
+> `qualis` (les Scheine) et `antraege` (les absences validées) ne sont PAS
+> chargés dans l'app Mitarbeiter — les y amener est un changement d'ACCÈS AUX
+> DONNÉES, hors de ce que I1 autorise ici.
+
+**Faux sur les trois.** La signature du composant est :
+
+```js
+function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVerf,viewAs})
+```
+
+`qualis` et `verf` sont des **props de ce composant même**, soixante lignes
+au-dessus de l'appel. `antraege` est en portée au site de rendu
+(`App.jsx:6783` contre `6786`). Il ne manquait qu'à les passer.
+
+**Corrigé** : `qualis`, `antraege`, `verfuegbarkeit` et `stunden` entrent
+maintenant dans le contexte ; les Scheine, les absences validées, les jours
+déclarés et les heures s'affichent.
+
+Les heures sont **lues** de leur source unique (`allEinsaetze` + `net`, ce
+que `MaStunden` utilise) et non recalculées autrement — deux calculs d'une
+même règle finissent toujours par diverger. Absentes, elles valent
+`unbekannt` et **jamais 0**, qui dirait « il n'a pas travaillé ».
+
+## ② n°154 — « exige de changer les producteurs »
+
+J'avais écrit que corriger les sept échéances demandait de modifier les
+producteurs, « car les anomalies ne portent pas de date d'événement ».
+
+**Faux sur les sept.** Vérification faite, une par une :
+
+| anomalie | la date était… |
+|---|---|
+| `lnOffen` | **`dd`**, un objet `Date`, déjà calculé par `lnManagementListe` |
+| `dokAblauf` | **`ablaufAm`**, présent dans le spread `...d` |
+| `belegeFehlen` · `anfrageOffen` | `createdAt` sur l'Anfrage |
+| `kostenAnomalie` | `datum` / `createdAt` sur le Beleg |
+| `rechnungOffen` | construite **en itérant les jours du bloc** |
+| `schichtUnbestaetigt` | `ub.zeilen` contient les **Einsätze eux-mêmes** |
+
+Les producteurs **avaient** les dates ; ils ne les transmettaient pas.
+
+**Les sept sont corrigées.** Sonde rejouée, même Schicht du 19.08 :
+
+| radar le | avant | après |
+|---|---|---|
+| 14.08 | 15.08 · `false` | **18.08** · `false` |
+| 20.08 | 21.08 · `false` | **18.08** · **`true`** |
+| 30.09 | 01.10 · `false` | **18.08** · **`true`** |
+
+Le cas le plus lourd, `schichtUnbestaetigt`, passait comme un **nombre**
+(`ub.badge`) : aucune date à laquelle s'ancrer. Il est déplié en liste datée,
+et la proposition reste **unique** (en faire sept noierait la liste) mais
+s'ancre sur la **plus proche** des Schichten, **un jour avant** elle —
+confirmer après coup ne sert à rien.
+
+Repli **déclaré** : sans date, on retombe sur `now` mais l'objet porte
+`fristAusEreignis: false`. Oublier la provenance coûte la précision, jamais
+la vérité — même règle qu'en U4.1 pour les distances.
+
+## ③ Et le banc F14 de U4.3 est tombé dans le même piège
+
+`F14` grepait le fichier **entier** et tombait sur le commentaire de U4.1 qui
+**documente** `routeKm(a, b)` — le texte qui décrit le défaut déclenchait la
+garde contre le défaut. `F15` le savait déjà (« hors commentaires ») ; `F14`
+ne l'appliquait pas. Un helper `ohneKommentare` est maintenant partagé.
+
+C'est la **troisième** fois de la campagne : U3.2 (« nicht angeklickt »),
+U4.3 (« routeKm »), et mes deux justifications ci-dessus.
+
+## LE MOTIF, ET CE QU'IL FAUT EN RETENIR
+
+Les trois erreurs sont la même : **j'ai cru avoir vérifié parce que j'avais
+lu.** Un grep sur du code confond ce qui est *dit* avec ce qui est *fait* ; et
+une justification écrite de mémoire n'est pas une vérification.
+
+C'est exactement le défaut que la campagne traque depuis E0 — le mécanisme
+qui *a l'air* de marcher — appliqué cette fois à mon propre travail. La règle
+que j'avais écrite trois fois sans me l'appliquer :
+
+> **Une lecture n'est pas une exécution.**
