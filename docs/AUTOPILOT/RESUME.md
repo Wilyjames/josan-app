@@ -1,42 +1,31 @@
 # RESUME — capsule autopilot · réécrite à chaque tick
 
     phase    P1 (acceptation 60 tests)
-    cursorA  50          # 1..35, 37..49 clos · TEST 36 NON CONCLU
-    nextN    149
-    tick     TEST 49 CLOS · PASS-JOUE (huit champs + le lien entre deux ecrans)
+    cursorA  51          # 1..35, 37..50 clos · TEST 36 NON CONCLU
+    nextN    150
+    tick     TEST 50 CLOS · PASS-JOUE · defaut n149 corrige et deploye
 
-## Unité en cours — TEST 50 (Modification du planning et Unterkunft)
+## Unité en cours — TEST 51 (Unterkunft inutile)
 
-    Wortlaut : « Déplace un Mitarbeiter vers une autre Baustelle. Vérifie que
-    l'application : met à jour l'affectation pertinente ; OU signale clairement
-    que l'Unterkunft existante n'est plus adaptée. »
+    spec : awk '/# TEST 51/,/# TEST 52/' <spec60.txt>
+    spec60.txt : /c/Users/wilfr/AppData/Local/Temp/claude/
+      C--Users-wilfr-josan-app/04f05188-.../scratchpad/spec60.txt
 
-    LE « OU » EST LE CŒUR DU TEST. Deux issues sont acceptables — mettre à
-    jour, ou avertir. Une seule ne l'est pas : ne rien faire, en silence.
-    C'est donc un test sur la CONSÉQUENCE d'un déplacement, pas sur le
-    déplacement lui-même.
+    TERRAIN EN PLACE (TESTS 49-50, ne pas défaire) :
+      `P-TEST49-Unterkunft` · Wohnung · 4 Plätze · 900 €/Monat ·
+      Bahnhofstr. 12 Speyer · **rattachée à T12-C** ·
+      Belegung T4-MA-STORNO 2027-02-01→2027-03-31 · paiement 2027-02 900 €
+      L'Übersicht la signale DÉJÀ d'elle-même :
+        « KRITISCH LEER · P-TEST49-Unterkunft: 4 Plätze, niemand untergebracht »
+        « LEER · leer — 900,00 €/Monat für niemanden »
+      (parce que la Belegung court en 2027 et qu'on est en 08.2026)
 
-    TERRAIN DÉJÀ EN PLACE (TEST 49, ne pas défaire) :
-      Unterkunft `P-TEST49-Unterkunft` · Wohnung · 4 Plätze · 900 €/Monat
-      adresse Bahnhofstr. 12, 67346 Speyer · **liée à la Baustelle T12-C**
-      Belegung : T4-MA-STORNO (maId 74mhuf0) du 2027-02-01 au 2027-03-31
-      Paiement : 2027-02 · 900 €
-      → et T4-MA-STORNO est planifié en KW 07/2027 sur T12-A (Mo, STORNIERT),
-        T12-B (Di), T12-C (Mi, STORNIERT par le TEST 48), T12-D-APRES (Do)
-
-    GESTE À JOUER : déplacer T4-MA-STORNO d'une Baustelle vers une autre dans
-    le Wochenplan KW 07/2027 — p. ex. le mardi de T12-B vers T12-D-APRES —
-    puis regarder la colonne 🏠 de sa ligne et chercher un avertissement.
-
-    HYPOTHÈSE ADVERSE : l'Unterkunft est liée à **T12-C**. Si le Mitarbeiter
-    va ailleurs, soit l'app le dit, soit la 🏠 continue d'afficher
-    `P-TEST49-Unterkunft` comme si de rien n'était — un logement à Speyer
-    pour un chantier qui n'est plus le sien. C'est le silence qu'il faut
-    chercher, pas l'erreur.
-    Piste code : `unterkunftFuerBaustelle` et `maHausStatus` (unterkunft/
-    logic.js) sont importés par App.jsx:66-69 — vérifier CE QUI les appelle
-    au moment du déplacement (les 4 derniers ticks : la règle existe, le
-    déclencheur manque).
+    HYPOTHÈSE ADVERSE : le module SAIT déjà dire « inutile » — l'onglet
+    Übersicht porte une section OPTIMIERUNG et une section « KOSTET FÜR
+    NICHTS ». Le risque n'est donc pas le silence mais l'INVERSE : qu'il
+    crie « inutile » sur un logement parfaitement légitime dont
+    l'occupation est simplement à venir. Vérifier CE QUE le seuil regarde —
+    aujourd'hui, ou la période du contrat.
 
 ## TERRAIN — chemins rejoués 9×, fiables
 
@@ -73,7 +62,8 @@
     n146 un groupe de notifications s'annonçait avec sa clé machine
     n147 « Ausgabe stornieren » n'appelait pas le Storno (+ ma rectification :
          mon correctif visait la mauvaise Ausgabe)
-    n148 l'échec ne pouvait ni se déclarer, ni se voir
+    n148 l’échec ne pouvait ni se déclarer, ni se voir
+    n149 un lit ailleurs s’affichait comme un lit ici
 
 ## État navigateur
 
@@ -149,9 +139,9 @@
 
 ## Trois derniers commits
 
+    5b6e402  DEFAUT n149 : un lit ailleurs s affichait comme un lit ici
+    bfabb31  capsule autopilot : TEST 49 clos, curseur 50, TEST 50 arme
     8a865b9  TEST 49 CLOS : PASS-JOUE, huit champs et le lien entre deux ecrans
-    460c33e  capsule autopilot : TEST 48 clos, curseur 49, TEST 49 arme
-    a354951  TEST 48 CLOS : PASS-JOUE, les quatre clauses mesurees, curseur 49
 
 ## Leçons
 
