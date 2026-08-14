@@ -6,15 +6,26 @@
 
 ## CURSEUR
 
-**E0 ✅ · E1 ✅ · E2 ✅ (close, commit `83e6bbb`) → ENTRER DANS E3.**
+**E0 ✅ · E1 ✅ · E2 ✅ (close, `83e6bbb`) · E3 EN COURS.**
 
-E3 = **FALL + AUFGABEN**. `state:planungsfaelle` existe et est **vide** ; il
-faut le remplir. Quatre unités, dans l'ordre :
+**U3.1 ✅ faite** (`e6a46d9`) → **U3.2 est la prochaine.**
 
-- **U3.1** — objet Fall `{id, art, ref(schicht), betroffene[], zielBereich,
-  status offen|uebernommen|geloest|hinfaellig, frist, antwort}`.
-  **Clé stable DÉRIVÉE** : `fall:<art>:<baustelle>:<datum>`. Rouvrir un écran
-  ne doit **jamais** créer un second cas.
+E3 = **FALL + AUFGABEN**. ⚠️ Le contrat dit `state:planungsfaelle` « exists
+and is empty » — c'est **inexact** : le store a déjà un producteur vivant,
+`bestaetigung/repository.js:437` (cas d'absence, `id: uid()` aléatoire,
+anti-doublon ad-hoc par `quelle`). Vérifié, pas supposé.
+
+- **U3.1 ✅** — `fallSchluessel` / `fallAnlegen` / `fallEinordnen` /
+  `schluesselKonflikt` / `FALL_ART` / `FALL_STATUS` / `istFallStatus`,
+  dans `mod/einsatzsteuerung/logic.js`. Banc `u3-1` : 12 cas verts.
+  **`id` EST la clé** ; dix ouvertures d'écran → un cas ; rouvrir fusionne
+  les `betroffene` sans écraser statut/reprise/réponse.
+  Décision à connaître : la normalisation est **volontairement minimale**,
+  parce qu'une clé dérivée d'un texte libre peut **fusionner** deux
+  chantiers — et *fusionner est pire que dupliquer*. D'où
+  `schluesselKonflikt`, qui rend la fusion visible.
+  **Non raccordé** au producteur existant : le faire touche de vraies
+  personnes (I4) et relève de U3.2/U3.4.
 - **U3.2** — un Fall se ferme quand **le FAIT change**, jamais sur un clic.
   Le cas Unterkunft se ferme quand une Belegung couvre ces gens à ces dates.
   Même doctrine que la cloche : « disparaît quand le problème est RÉSOLU —
