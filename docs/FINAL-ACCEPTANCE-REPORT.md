@@ -26,6 +26,7 @@ Ce rapport se remplit **au fur et à mesure**. Il n'est complet qu'au TEST 60.
 | 11 | Confirmation après la Schicht | **PASS** | MA refusé : « Die Schicht ist vorbei — nachträglich bestätigt nur die Einsatzleitung » · board EL : `WER HAT NICHT BESTÄTIGT (1)` + `⌛ SCHICHT LIEGT IN DER VERGANGENHEIT — NUR DER EINSATZLEITER KANN NOCH NACHTRAGEN` + `💬 Rückmeldung erfassen`, motif obligatoire | Aucune |
 | 12 | Confirmation de toute la semaine | **PASS** | 3 Schichten → `✓✓ Ganze Woche bestätigen` → **`1/1 · 22:30 h`** · 4ᵉ ajoutée après → **`0/1 · 22:30 h`** et `30:00 h geplant` : les 22:30 h confirmées **ne bougent pas**, la nouvelle reste à confirmer | Aucune |
 | 13 | Team vom Vortag | **PASS** | Modifs posées (`08:00-16:00 → 05:00-13:00`, `100 SI → 150 SA`, `abgerechnet als`) · `Team vom Vortag` appliqué : **rien écrasé** · après rechargement, les trois valeurs identiques en base | Aucune |
+| 14 | Présence réelle | **EN COURS** — non conclu | Durchführung mesurée : statuts écrits en base (`st: durchgefuehrt`), motif **obligatoire** au refus avec sa conséquence annoncée · **reste à mesurer** : Präsenzkontrolle (le constat détaillé) et le circuit SAKRA → LNB → EL | — |
 
 ---
 
@@ -733,3 +734,52 @@ Mitarbeiter en congé approuvé** en lui envoyant « Neue Schicht zugewiesen »
 par-dessus. Une règle appliquée à un endroit, ignorée à l'autre. Les deux
 verrous — documents (`planbarGrund`) et absences (`absenzGrund`) — sont
 maintenant passés à `teamVomVortagAnwenden` via `darfName`.
+
+---
+
+## TEST 14 — Présence réelle · **EN COURS, non conclu**
+
+Terrain monté : `T14-BAU-PRAESENZ`, jeudi 06.08, trois lignes —
+`T4-MA-STORNO`, `T14-MA-B`, `T14-MA-C`, toutes en `100 SI`, `07:00-15:00`.
+
+### Ce qui est mesuré
+
+L'écran **Durchführung** distingue explicitement les deux notions, et le dit
+lui-même :
+
+> « Nach der Schicht: hat der Mitarbeiter sie tatsächlich geleistet? Das ist
+> **NICHT die Bestätigung** (Zusage vorher), sondern die **Feststellung
+> danach**. »
+
+Le refus (`✗ Nicht durchgeführt`) ouvre un **motif obligatoire**, avec sa
+conséquence annoncée — « Grund (Pflicht — **die Schicht wird nicht
+vergütet**) » — et une liste fermée qui couvre les cas du scénario :
+
+```
+Nicht erschienen (ohne Abmeldung) · Krank gemeldet · Zu spät — Einsatz nicht
+angetreten · Durch andere Person ersetzt · Einsatz kurzfristig storniert · Sonstiges
+```
+
+Les statuts s'écrivent bien en base (`state:durchfuehrung`, `st`, `ts`,
+`akteur`, `zugeordnetVon`, `zugeordnetAm`).
+
+### Pourquoi je ne conclus pas
+
+Deux raisons, et aucune n'est un défaut prouvé de l'app :
+
+1. **Ma manipulation a produit un état ambigu.** J'ai visé un bouton de
+   validation par une expression trop large (`/Zuordnen|Speichern|✓ Zu/`) et
+   `T14-MA-B` s'est enregistré `durchgefuehrt` avec `grundId: ""`, alors que
+   je voulais un refus motivé. Je ne sais pas, à cet instant, si c'est mon
+   clic qui a visé à côté ou si la validation écrase le refus — **et je ne
+   déclarerai ni PASS ni défaut sans le savoir**.
+
+2. **Le circuit n'est pas parcouru.** Le bandeau `3 ABWEICHUNG(EN) — war nicht
+   dabei` m'a d'abord semblé faux pour une personne marquée `durchgefuehrt`.
+   Vérification faite dans `differenz.js`, il compare le **plan** au **constat
+   de présence** (`ist.personen`) — qui se saisit dans la **Präsenzkontrolle**,
+   un écran distinct que je n'ai pas rempli. Le bandeau a donc raison. Restent
+   à jouer : la Präsenzkontrolle, puis SAKRA → LN-Management → Einsatzleiter →
+   validation finale.
+
+**Ce test reprend à la Präsenzkontrolle.**
