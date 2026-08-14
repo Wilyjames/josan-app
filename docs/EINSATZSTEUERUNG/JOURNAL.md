@@ -1281,3 +1281,104 @@ coûte trente secondes ; supposer aurait coûté un défaut de production non
 détecté si l'hypothèse avait été fausse.
 
 **Verdict : dette close, aucun défaut à ouvrir.**
+
+---
+
+## E2 · U2.2 — D1 appliquée : la note qui pilote la planification
+
+**Constat ⑥ du concept, cité :** « il y a DEUX notes, et l'assistant lit la
+mauvaise ». L'assistant score avec `stammdaten.noten[maId]` — l'★ manuelle
+0–5 pondérée × 8 — pendant que le module Notation tient une note 0–100
+événementielle, réversible, transparente au sens de l'art. 22 RGPD.
+
+### ① Ne pas convertir le passé — et l'absence de code EST la décision
+
+> « Traduire un ★ 3,5/5 en delta sur 100 serait un chiffre inventé attaché
+>   au nom d'une personne. »
+
+Il n'existe donc **aucune fonction de conversion** dans ce module. C'est une
+absence délibérée, écrite comme telle dans le fichier pour qu'un futur
+lecteur ne la prenne pas pour un oubli et ne « complète » pas le travail.
+Les ★ restent lisibles, datées `alte Bewertung (bis 14.08.2026)`, et cessent
+de peser. **On ne réécrit pas le passé, on le date.**
+
+### ② L'amplitude, conservée au point près
+
+| | calcul | amplitude |
+|---|---|---|
+| avant | 0–5 × `GEWICHT.note` (8) | **40 pts** |
+| après | 0–100 × `NOTE_GEWICHT_PRO_PUNKT` (0,4) | **40 pts** |
+
+Les deux exemples du concept vérifiés au banc : `notenBeitrag(100) === 40`,
+`notenBeitrag(60) === 24`.
+
+Ce nombre n'est pas un réglage : c'est la conversion qui garantit qu'**aucun
+classement ne bascule le jour de la bascule**. Effet secondaire assumé, et le
+concept l'écrit lui-même : la plupart des gens se tiendront entre 85 et 100,
+donc **6 points d'écart au lieu de 16**. « La note devient moins décisive —
+et c'est correct : une note construite sur des faits doit peser MOINS qu'une
+opinion, pas plus, parce qu'elle ne prétend plus résumer quelqu'un. »
+
+### ③ Le danger nommé, mesuré — et VOLONTAIREMENT pas refermé ici
+
+`zuverlaessigkeitWert` part de 100. Sans événement, celui dont on n'a **rien
+enregistré** passe DEVANT celui qui a un incident documenté. Le concept
+appelle cela « le retournement le plus dangereux de toute cette refonte ».
+
+Le banc **F5 le CONSTATE avec des nombres** :
+```
+inconnu (aucun événement)      → note 100 → contribution 40
+documenté (stellungnahme −5)   → note  95 → contribution 38
+```
+Ne rien savoir rapporte donc 2 points de plus qu'un dossier honnête.
+
+**Je ne le referme pas dans cette unité.** La règle de couverture qui
+l'annule est **U2.3**. Deux raisons, et aucune n'est du confort :
+· le nommer sans le refermer serait malhonnête — d'où F5, qui rend
+  impossible de clore E2 en prétendant qu'il n'existe pas ;
+· le refermer ici, hors de son unité, le rendrait **introuvable** : le
+  prochain lecteur chercherait la garde G2 à U2.3 et ne trouverait rien.
+
+### ④ Le jugement humain reste possible, mais il laisse une trace
+
+`"manuell"` existe déjà dans `BEWERTUNG_QUELLE` et est **hors** des
+`AUTO_QUELLEN` — vérifié au banc F4. Une main humaine peut donc peser, mais
+comme événement **daté, signé, motivé, réversible**, sur la même échelle et
+dans la même trace. Une seule note, deux contributeurs, une seule échelle.
+
+### Porte (GATE)
+
+| | Mesure |
+|---|---|
+| g1 banc | `u2-2-d1-note.test.js`, 6 familles F1→F6 — vertes du premier coup |
+| g2 eslint | `LINT_EXIT=0` |
+| g3 suite | **6 523 tests · 0 échec** · `VITEST_EXIT=0` lu nu |
+
+**Note sur F4 de U2.1 :** il fige encore `GEWICHT.note = 8`. C'est **correct**
+tant que l'assistant lit toujours l'★ — la bascule effective du lecteur est
+mesurée en **U2.4** (les deux classements côte à côte). Cette unité pose la
+conversion et la doctrine ; elle ne débranche pas encore l'ancienne note.
+
+### g5 · g6 — le build est IDENTIQUE, et c'est une information
+
+```
+build U2.1 : CYdPAZTG
+build U2.2 : CYdPAZTG        ← le même, à l'octet près
+```
+
+Ce n'est pas une erreur de déploiement. `NOTE_GEWICHT_PRO_PUNKT`,
+`ALT_BEWERTUNG_STICHTAG` et `notenBeitrag()` ne sont importés par **personne**
+pour l'instant : le tree-shaking les élimine et le bundle est inchangé.
+
+**Ce que cela dit honnêtement de cette unité :** U2.2 pose la conversion et
+la doctrine de D1, elle **ne débranche encore rien**. L'assistant lit
+toujours l'★. Le déploiement est un non-événement, et le hash le prouve —
+mieux que n'importe quelle affirmation de ma part.
+
+La bascule effective du lecteur est **U2.4**, et elle est conditionnée : les
+deux classements côte à côte sur une semaine réelle, divergences consignées,
+**puis** on bascule.
+
+**Verdict U2.2 : PASS-MESURE.** Unité de doctrine et de conversion, sans
+surface d'écran ni effet en production à ce stade. Il n'y a rien à jouer :
+prétendre le contraire serait maquiller un hash identique en livraison.

@@ -962,6 +962,58 @@ export function scoreBeitraege(name, ctx = {}, opt = {}) {
   return { name, beitraege, gesamt: beitraege.reduce((s, x) => s + x.punkte, 0) };
 }
 
+// ------------------------------------------------------------
+//  E2 · U2.2 — D1 APPLIQUÉE : LA NOTE QUI PILOTE LA PLANIFICATION.
+//
+//  Constat ⑥ : « il y a DEUX notes, et l'assistant lit la mauvaise ».
+//  L'assistant score avec `stammdaten.noten[maId]` — l'★ manuelle 0–5,
+//  pondérée × 8 — pendant que le module Notation tient une note 0–100
+//  événementielle, réversible, transparente au sens de l'art. 22.
+//
+//  D1 tranche : la dimension « Arbeitsqualität » devient
+//  `zuverlaessigkeitWert()`. L'★ SORT DU SCORE et devient un événement.
+//
+//  ① NE PAS CONVERTIR LE PASSÉ. « Traduire un ★ 3,5/5 en delta sur 100
+//     serait un chiffre inventé attaché au nom d'une personne. » Il n'existe
+//     donc AUCUNE fonction de conversion dans ce fichier — c'est une absence
+//     délibérée, pas un oubli. Les ★ restent lisibles, marquées
+//     « alte Bewertung (bis 14.08.2026) », et cessent de peser.
+//
+//  ② GARDER L'AMPLITUDE. 0–5 × 8 = 40 points d'écart maximum aujourd'hui.
+//     Donc 0,4 point par point de note : 100 → +40, 60 → +24.
+//     Effet assumé, et le concept l'écrit : « la note devient moins
+//     décisive — et c'est correct : une note construite sur des faits doit
+//     peser MOINS qu'une opinion, pas plus, parce qu'elle ne prétend plus
+//     résumer quelqu'un. »
+//
+//  ③ L'ABSENCE DE NOTE NE DOIT JAMAIS DEVENIR UN MÉRITE. `zuverlaessigkeitWert`
+//     part de 100 : sans événement, celui dont on n'a rien enregistré passe
+//     DEVANT celui qui a un incident documenté. Le danger est réel et il est
+//     mesuré par le banc F5. **Il n'est PAS fermé ici** — la règle de
+//     couverture qui l'annule est U2.3. Le nommer sans le refermer serait
+//     malhonnête ; le refermer ici, hors de son unité, le rendrait
+//     introuvable.
+// ------------------------------------------------------------
+
+/** 0,4 point de score par point de note — l'amplitude d'hier, au point près.
+ *  Ce nombre n'est pas un réglage : c'est la conversion qui garantit qu'aucun
+ *  classement ne bascule le jour de la bascule. */
+export const NOTE_GEWICHT_PRO_PUNKT = 0.4;
+
+/** La date à partir de laquelle les ★ cessent de peser. Elles restent
+ *  lisibles sous cette étiquette — on ne réécrit pas le passé, on le date. */
+export const ALT_BEWERTUNG_STICHTAG = "2026-08-14";
+export const ALT_BEWERTUNG_LABEL = "alte Bewertung (bis 14.08.2026)";
+
+/** La contribution de la note au score. Une note absente vaut la note de
+ *  départ — pas zéro : `zuverlaessigkeitWert` part de 100 et un dossier
+ *  vierge n'est pas un mauvais dossier. C'est précisément ce qui rend la
+ *  garde ③ nécessaire, et U2.3 la posera. */
+export function notenBeitrag(note) {
+  const n = note == null || !Number.isFinite(Number(note)) ? 100 : Number(note);
+  return Math.max(0, Math.min(100, n)) * NOTE_GEWICHT_PRO_PUNKT;
+}
+
 // La cellule vide, en un seul endroit. Elle était écrite à la main dans six
 // fichiers ; deux d'entre eux servent à EFFACER une case (`delP`, « Tag
 // leeren ») et auraient laissé l'identifiant derrière eux — une case sans
