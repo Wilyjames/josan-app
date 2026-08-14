@@ -25,19 +25,36 @@ storniertGrund, storniertVon, storniertTs` **dans le MÊME `sSet`** que ce
 mouvement (repository.js ~532-544).
 
 **NON ÉTABLI : où la marque se perd.** Ne PAS présenter de piste comme un
-fait. Ordre des sondes, de la moins chère à la plus chère :
+fait. QUATRE pistes ont DÉJÀ ÉTÉ ÉLIMINÉES ce tick — ne pas les refaire :
 
-    1. Profil Master → « Verlauf (wer hat was getan) » : l'Ereignis
-       `ausgabe_storniert` y est-il ? S'il y est, le repository est allé au
-       bout et le problème est en LECTURE. S'il n'y est pas, l'écriture a
-       échoué en silence — regarder `logEreignis` et le retour de `sSet`.
-    2. Lire l'objet brut du mouvement (fibre React sur la ligne du Journal,
-       lecture seule). PIÈGE P4 : ne PAS faire `import('/src/...')`, cela
+    ✗ « le repository n'est pas allé au bout » — ÉLIMINÉ. Verlauf global :
+      « ausgabe storniert · 10:39 · wilfried_r@yahoo.fr · Materialwirtschaft
+      · auf Baustelle → storniert · Nicht abgeholt — TEST 46 re-mesure ».
+      L'Ereignis est complet ⇒ le problème est en LECTURE.
+    ✗ « le hook projette » — ÉLIMINÉ. `hooks.js:38` passe `daten.bewegungen`
+      tel quel.
+    ✗ « `norm()` dépouille les champs » — ÉLIMINÉ. `repository.js:51` ne fait
+      que remplir des défauts.
+    ✗ « `uebersicht()` réécrit un instantané périmé » — ÉLIMINÉ DANS CET
+      ÉTAT : `mitStammdaten` (l.68-76) rend `S` inchangé quand l'inventaire
+      est complet — 25 articles, donc `fehlend.length === 0`, donc le `sSet`
+      de la l.86 ne part pas.
+
+**Pistes restantes, à instruire :**
+
+    1. Lire l'objet brut du mouvement (fibre React sur la ligne du Journal,
+       lecture seule). PIÈGE P4 : ne PAS faire `import('/src/...')` — cela
        rend une SECONDE instance de module.
-    3. Seulement ensuite : `logic.js:581,623` consultent bien `b.storniert`
-       — vérifier si la table du Journal reçoit `bewegungen` brut (ligne 242
-       dit oui : `[...bewegungen].sort(...)`), donc si le champ existait le
-       chip s'afficherait.
+    2. Le sidecar `sGet`/`sSet` fusionne-t-il côté serveur ? Une écriture
+       concurrente pourrait perdre le champ sans perdre le `rueck` (les deux
+       partent pourtant dans le MÊME `sSet`, ce qui rend l'hypothèse fragile
+       — la vérifier, ne pas la supposer).
+    3. Écarté du symptôme mais VRAI DANGER À CORRIGER PAR AILLEURS :
+       `uebersicht()` est déclarée `nurLesen` (l.696) et pourtant elle ÉCRIT
+       (l.86). Elle est donc HORS de la file de sérialisation — celle dont
+       le commentaire l.692-695 dit que sans elle « cinq enregistrements
+       lancés ensemble n'en laissaient qu'un ». Dès qu'un article standard
+       manque, cette « lecture » réécrit tout l'état depuis SON instantané.
 
 Tant que ce n'est pas tranché, **TEST 46 reste ouvert** : « toujours visible »
 sans être marquée « annulée », ce n'est pas rester, c'est mentir.
