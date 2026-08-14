@@ -1,53 +1,60 @@
 # CAPSULE — Einsatzsteuerung 360°
 
-**Étape** E0 SOCLE · **Unité close** U0.1 · **Curseur → U0.2**
-Prochain défaut libre : **n153** (n152 consommé, série globale du dépôt)
+**Étape** E0 SOCLE · **Unités closes** U0.1, U0.2 · **Curseur → U0.3**
+Prochain défaut libre : **n153**
 
 ## U0.1 — CLOS, PASS-JOUE (build `HWChQlnZ`)
-La Schicht porte le `maId` à côté du nom. Écrit par `setP`, transporté par les
-trois chemins de sérialisation, lu par `personDerZelle` (identifiant d'abord,
-nom ensuite pour les semaines anciennes, **aucune migration**).
-Défaut **n152** trouvé À L'ÉCRAN : le datalist rendait « Daniel Hebinger »
-deux fois → l'identifiant s'écrivait quand il ne sert à rien et jamais quand
-il sert. `namensListe` distingue les homonymes, et eux seuls.
-Chiffres : liste 5 noms nus inchangée · `★ 4.6` disparaît quand on désigne
-l'autre Daniel · Teddy Noumsi garde `★ 3.2` · console 0 · réseau 0 4xx/5xx ·
-suite 371 fichiers / 6456 tests / 0 échec.
-**Garde G8 armée** (bancs F1, F3, F5, F9, F10).
+La Schicht porte le `maId`. Défaut **n152** trouvé à l'écran : le datalist
+rendait « Daniel Hebinger » deux fois. `namensListe` distingue les homonymes,
+et eux seuls ; choisir une entrée écrit le nom NU + le bon identifiant.
+Mesure : `★ 4.6` disparaît quand on désigne l'autre Daniel. **Garde G8.**
 
-## U0.2 — L'UNITÉ SUIVANTE, à ouvrir maintenant
-UNE porte pour la couche A : `darfEingeplantWerden(ma, schicht) -> {erlaubt, gruende[]}`
-dans `src/modules/einsatzsteuerung/logic.js`, appelée par l'écran ET par `setP`.
-Elle doit **absorber** les verrous existants, pas les dupliquer :
-`planbarGrund` (App.jsx ~2536) · `absenzGrund` (App.jsx ~2552) · `inSchulung`
-(dans absenzGrund) · `isAbsent` · `verfuegbar!=nein` · `busy`.
-PREUVE EXIGÉE : retirer un verrou DANS la porte → l'écran et `setP` changent
-ENSEMBLE. Garde **G1**.
-Note utile : `setP` résout déjà l'identifiant en tête (fait en U0.1) — la porte
-doit recevoir la personne RÉSOLUE, pas une chaîne.
+## U0.2 — CLOS, PASS-JOUE (build `A9xeO43g`)
+`darfEingeplantWerden(ma, schicht, kontext)` dans `mod/logic.js`. La règle
+existait en QUATRE endroits divergents ; « en formation » avait deux
+implémentations, et la liste des remplaçants ignorait les formations.
+`planbarGrund` / `absenzGrund` ont disparu d'`App.jsx`.
+Mesure (KW34, Do 20.08) : écriture → `⛔ Teddy Noumsi kann nicht eingeplant
+werden — Urlaub genehmigt · 20.08.26`, cellule vide ; écran → Teddy sous
+`🔒 Nicht verfügbar [URLAUB]`, absent des Vorschläge. **Garde G1.**
+Suite : 372 fichiers / 6463 tests / 0 échec.
+
+## U0.3 — L'UNITÉ SUIVANTE, à ouvrir maintenant
+Le type d'état de donnée : `gemessen | berechnet | geschaetzt | unbekannt`.
+Règle d'agrégation : **un total qui contient un `unbekannt` LE DIT**
+(« ca. 274 EUR, ohne Unterkunft — Adresse fehlt »).
+`unbekannt` n'est jamais 0, jamais 100, jamais silencieux.
+C'est la brique que E5 (coûts) et E9 (optimiseur) consommeront ; la
+construire seule, pure, sans encore la brancher sur un écran de coût.
+Point d'accroche déjà en place : `personDerZelle` rend `quelle:"unbekannt"`
+et `darfEingeplantWerden` rend `unbekannt:true` — deux producteurs naturels.
 
 ## Action suivante exacte
-1. lire `planbarGrund` + `absenzGrund` dans `src/legacy/App.jsx` (~2536-2570)
-   et `kandidatenBefund`/`gesperrt` dans `src/lib/planungsAssistent.js`.
-2. écrire le banc `__tests__/u0-2-eine-tuer.test.js` AVANT le code.
-3. `npx eslint …` puis `npx vitest run > $SCRATCH/vitest.log; echo EXIT=$?`
-   — **lire le code de sortie dans le fichier, jamais la valeur annoncée par
-   le harness** : `; echo` en fin de ligne rend toujours 0 (piège vécu 2×
-   aujourd'hui, et déjà vécu le 12.08 en production).
+1. banc `mod/__tests__/u0-3-datenlage.test.js` AVANT le code : l'agrégation
+   d'un `unbekannt` avec des `gemessen` ne rend jamais un nombre nu.
+2. `npx eslint …` puis `npx vitest run > $SCRATCH/vitest.log; echo EXIT=$?`
+   — **lire le code de sortie DANS LE FICHIER**. Le harness annonce le code
+   du `echo`, pas celui de vitest : il a annoncé « 0 » sur une suite à 6
+   échecs et sur un déploiement réseau échoué, le 14.08. Déjà vécu le 12.08.
+3. i18n : toute chaîne allemande neuve part avec ses 5 traductions (I6) —
+   le banc `i18n.logik.test.js` ne voit QUE les chaînes qui commencent par
+   une majuscule.
 
 ## Navigateur — état à reprendre tel quel
 Onglet `seed` sur `https://josan-cockpit.de`, **connecté** (`wilfried_r@yahoo.fr`).
-Profil `master` — JAMAIS changé, donc rien à restaurer.
-Mode démo : **éteint** (vérifié `sessionStorage.josan_demo === null`).
-Pour mesurer un homonyme : Stammdaten → `+ Mitarbeiter` → nom identique +
-adresse différente, EN DEUX FRAPPES (la tabulation dans `type` ne change pas
-de champ — elle atterrit dans le nom).
+Profil `master` — JAMAIS changé, rien à restaurer. Mode démo : **éteint**.
+Recettes utiles :
+· démo = `sessionStorage.josan_demo="1"` + reload (écritures avalées).
+· le jeu de démo contient un congé approuvé Teddy Noumsi le **2026-08-20**.
+· la tabulation dans `computer{type}` ne change PAS de champ — deux frappes.
+· le Kasten empile les jours : chercher l'élément texte « Donnerstag » et
+  scroller son ancêtre scrollable, les onglets Mo/Di/Mi ACTIVENT un jour.
 Aucun objet `P-*` en production : la démo vit en mémoire.
 
 ## Tâches de fond / fichiers
-Aucune tâche en cours. Arbre propre au commit `43e17a9`.
+Aucune tâche en cours. Arbre propre au commit `720fca2`.
 
 ## Trois derniers commits
+720fca2 E0 U0.2 : une seule porte pour la couche A, appelee par les cinq cotes
+0ee3842 capsule : U0.1 clos PASS-JOUE, curseur U0.2, la porte unique armee
 43e17a9 E0 U0.1 : la Schicht porte le maId, et l ecran sait dire lequel
-a5bc798 capsule autopilot : TEST 52 clos, curseur 53, TEST 53 arme
-9ab6311 DEFAUT n151 : un conducteur sans permis, accepte sans un mot
