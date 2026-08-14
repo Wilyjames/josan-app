@@ -409,6 +409,12 @@ export function azkVormonatAuto({ monat, name, sd, einsaetze = [], kategorienVon
 export function azkJournalFuer({ name, sd, einsaetze = [], kategorienVon = () => [],
   merk = {}, maId = null, bisMonat = null, bereich = null, sollStunden = null } = {}) {
   const R = (x) => Math.round(x * 100) / 100;
+  // n°135 : le motif est la SEULE colonne du journal que le calcul écrit en
+  // toutes lettres — les autres passent par le formateur de l'écran. Il
+  // annonçait donc « Ist 7.5 h » sur un document où la même heure s'affiche
+  // « 7,5 » deux colonnes plus loin. Sur un Stundenzettel allemand, le point
+  // décimal n'est pas une coquille : c'est un autre nombre.
+  const hDe = (x) => R(+x || 0).toLocaleString("de-DE");
   // n°143 : « azk bureau pour bureau .. azk baustelle pour baustelle ». Le
   // journal raconte l'histoire d'UN compte — celui de son domaine, avec ses
   // seules sources et sa seule mémoire.
@@ -452,11 +458,11 @@ export function azkJournalFuer({ name, sd, einsaetze = [], kategorienVon = () =>
     if (n.zeilen.length === 0) continue;            // mois non tenu : le solde traverse
     if (n.azk.aufbau > 0) {
       out.push({ datum: monat, monat, art: "aufbau", stunden: n.azk.aufbau, richtung: "+",
-        grund: `Ist ${n.azk.ist} h über Soll ${n.azk.soll} h (Vertrag)`,
+        grund: `Ist ${hDe(n.azk.ist)} h über Soll ${hDe(n.azk.soll)} h (Vertrag)`,
         schicht: null, autor: "System (berechnet)", davor: R(saldo), danach: n.azk.neu });
     } else if (n.azk.abbau > 0) {
       out.push({ datum: monat, monat, art: "abbau", stunden: n.azk.abbau, richtung: "−",
-        grund: `Ist ${n.azk.ist} h unter Soll ${n.azk.soll} h (Vertrag)`,
+        grund: `Ist ${hDe(n.azk.ist)} h unter Soll ${hDe(n.azk.soll)} h (Vertrag)`,
         schicht: null, autor: "System (berechnet)", davor: R(saldo), danach: n.azk.neu });
     }
     saldo = n.azk.neu;

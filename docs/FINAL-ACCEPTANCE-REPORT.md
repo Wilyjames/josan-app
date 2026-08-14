@@ -1155,3 +1155,139 @@ c'est le libellé qui **promet un jour de plus que la règle n'accorde**.
 
 9 mesures neuves (`n132-verfall-eine-einzige-datum.test.js`), dont une qui
 refuse toute date `31.03` servie comme règle ailleurs dans l'écran.
+
+---
+
+## TEST 21 — Recherche Mitarbeiter dans le Lohn · **PASS**
+
+Mesuré à l'écran, `Stundenlöhne`, champ « Mitarbeiter suchen … » : la saisie
+`T4-MA` fait passer le tableau de **70 lignes à 1**, exactement
+`T4-MA-STORNO`. Le Nachweis, le Lohn-Monat et l'AZK partagent le même
+sélecteur de Mitarbeiter (70 entrées, même ordre) — un seul choix, cohérent
+d'un onglet à l'autre.
+
+---
+
+## TEST 22 — Grundlohn et Funktionszusatz · **PASS** après correction (n°133)
+
+Mesuré en production sur `T14-MA-C`, Grundlohn **15 €/h**, barème individuel
+posé à +0 / +1 / +2 :
+
+| Fonction | Zusatz | Taux affiché | Title de la cellule |
+|---|---|---|---|
+| 100 SI | +0 | **15 €/h** | `15 € + 0 € = 15 €/h` |
+| 150 SA | +1 | **16 €/h** | `15 € + 1 € = 16 €/h` |
+| 400 ATWS B | +2 | **17 €/h** | `15 € + 2 € = 17 €/h` |
+
+La formule `Stundenlohn = Grundlohn + Funktionszusatz` est vérifiée à l'écran,
+et le Nachweis la décompose en deux lignes distinctes (`Grundlohn 7,5 h ×
+15,00 €` puis `100 – SI 7,5 h × 7,00 €`).
+
+**Défaut n°133** — l'écran qui règle la paie ne montrait pas la paie. Les
+treize colonnes de fonction affichaient un point muet : le Lohn-Manager
+réglait les deux termes d'une addition sans jamais voir la somme. `rateFor`
+calculait pourtant ce nombre depuis toujours. Corrigé, déployé, remesuré.
+
+---
+
+## TEST 23 — Codes des fonctions · **PASS**
+
+Les treize codes sont à l'écran, code et libellé séparés :
+`100 SI · 150 SA · 175 SA W · 200 ARB · 225 ARB W · 250 BE · 275 MO LF ·
+300 SAS · 325 BÜP · 350 HBÜP · 375 HIB · 400 ATWS B · 425 WS HFE`.
+
+---
+
+## TEST 24 — UP · Krank · Urlaub · Feiertag · **PASS**
+
+La règle est affichée en tête de l'écran, mot pour mot : « UP, Krank, Urlaub
+und Feiertag erhalten NIE einen Zusatz — nackter Grundlohn. »
+
+Mesure du calcul : ces quatre catégories n'ont **pas de code de fonction**
+(`funktionsCode → null`), donc `zusatzFuer → 0` et `rateFor → 15 €` = le
+Grundlohn nu, là où `400 ATWS B` rend 24 € avec le même barème.
+
+*Note.* `nurGrundlohn(s)` existe dans `lib/funktionen.js` et n'est appelé que
+par des tests. Ce n'est pas un défaut — la règle est tenue par construction —
+mais c'est un garde documentaire, pas un verrou actif.
+
+---
+
+## TEST 25 — Vertragsart · **PASS**
+
+Les six volumes sont modifiables, aucun n'est figé : `Geringfügig 36 h (SAKRA)
+· Geringfügig 40 h · Teilzeit 80 h · Teilzeit 100 h · Werkstudent 80 h ·
+Vollzeit 168 h`, chacun avec sa valeur de catalogue en placeholder.
+
+Preuve de modifiabilité : `Teilzeit 80 h` porté à **85** → le menu Vertrag
+affiche immédiatement « Teilzeit 80 h → 85 h » partout. Valeur restaurée.
+
+---
+
+## TEST 26 — Lohnsteuer · **PASS** après correction (n°134) · une réserve
+
+StKl 1–6 : enregistrée, modifiable, appliquée au bon Mitarbeiter, et présente
+dans les exports de paie (CSV et DATEV portent `ma.steuerklasse`).
+
+**Défaut n°134 — la paie changeait sans laisser de trace.** StKl de
+`T14-MA-C` passée à 3 à 03:32 ; à 03:34 la dernière entrée du Verlauf datait
+de 03:02 et le mot « Steuerklasse » était absent du journal entier — alors que
+cet écran promet « Jede Entscheidung der App steht hier ».
+
+La portée dépassait la StKl : **tout** ce qui passe par `setStammdaten`
+échappait au journal — le **Grundlohn lui-même**, les Zusätze, le taux fixe
+par fonction, la Vertragsart, la règle ÜZ, les volumes. Un salaire pouvait
+passer de 15 à 25 €/h sans une ligne.
+
+Huit portes sont désormais tracées. Vérifié à l'écran :
+`💶 Lohn · grundlohn geaendert · 1 → 15 · mitarbeiter: T14-MA-C · einheit: EUR/h`.
+Une seule entrée par changement réel — la frappe « 1 » puis « 18 » n'en écrit
+qu'une, la valeur d'avant étant prise au focus et comparée au blur.
+
+*Correction dans la correction :* la première version rangeait le nom dans
+`details`. Mesuré à l'écran, le journal disait « grundlohn geaendert 15 → 18 »
+**sans dire de qui** — `refText` ne rend que `ref`. C'est mot pour mot le
+n°129, refait une semaine plus tard ; c'est la mesure qui l'a rattrapé.
+
+**Réserve — pas de clôture de période.** Le module fiscal complet (Steuer-ID,
+Kinderfreibetrag, Kirchensteuer, Bundesland, Freibetrag, Faktor, période de
+validité) n'existe pas ; la spec le conditionne à « si implémenté ». Mais la
+clause « un changement ne doit pas modifier rétroactivement une période
+clôturée » ne peut pas être tenue : il n'existe **aucun Monatsabschluss** qui
+fige les taux, et l'écran annonce « Änderungen wirken sofort ». Un taux changé
+aujourd'hui rejoue les mois déjà payés dans Monat & Statistik. Le n°134 en
+atténue l'effet — tout changement est daté et nommé — mais **créer une clôture
+de période est une décision métier, pas une correction technique.**
+
+---
+
+## TEST 27 — AZK · **PASS** après correction (n°135)
+
+Contrat **Teilzeit 80 h**, mesures du calcul :
+
+| Ist | Aufbau | Abbau | AZK NEU |
+|---|---|---|---|
+| 75 h | **0** | 5 | −5 (Unterdeckung signalée) |
+| 80 h | **0** | 0 | 0 |
+| 90 h | **10** | 0 | +10 |
+
+L'Abbau reprend exactement ce qui a été mis : 90 h puis 70 h → le compte monte
+à 10 puis retombe à 0, le NEU d'un mois étant le Vormonat du suivant.
+
+**Le ledger**, mesuré à l'écran sur `T4-MA-STORNO` (80 h au contrat, 7,5 h
+faites) — les cinq champs demandés y sont, plus l'auteur :
+
+| DATUM | BEWEGUNG | STD. | GRUND | AUTOR | SALDO DAVOR | SALDO DANACH |
+|---|---|---|---|---|---|---|
+| 2026-08 | AZK Abbau | −72,5 | Ist 7,5 h unter Soll 80 h (Vertrag) | System (berechnet) | 0 | −72,5 |
+
+Sans contrat, l'app ne calcule rien et le dit : « Kein Vertrag hinterlegt — das
+AZK rechnet erst, wenn die Vertragsart gesetzt ist. »
+
+**Défaut n°135** — le motif parlait une autre langue que son tableau. La ligne
+affichait « Ist **7.5** h » avec un point décimal, à deux colonnes d'un
+« −72,5 » à la virgule. Les colonnes passent par le formateur de l'écran ; le
+motif était la seule chose que le calcul écrivait en toutes lettres, et il
+interpolait le nombre brut. Sur un Stundenzettel allemand qui part au
+Steuerberater, le point décimal n'est pas une coquille : c'est un séparateur
+de milliers. Corrigé, déployé, remesuré : « Ist 7,5 h unter Soll 80 h ».
