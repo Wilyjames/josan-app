@@ -1118,3 +1118,36 @@ n'avait jamais été chiffré. **Dette : profiler ce pic avant E2/U2.1.**
 piège que g6 décrit (« sw.js annonce le nouveau build pendant que la page
 tourne encore sur l'ancien JS »). Il a fallu une navigation neuve avec un
 paramètre différent pour obtenir `index-DCJXfPjd.js`.
+
+### G11 — reprise de la dette, et correction de mon propre verdict
+
+J'ai écrit hier « améliorée, pas cliniquement verte » en comparant la
+latence de frappe au seuil de 50 ms. **C'était le mauvais critère**, et la
+relecture du texte le montre :
+
+> « PREUVE : un recalcul de semaine complète < 50 ms mesuré dans la console
+>   du navigateur. **Au-dessus, le tiroir ne recalcule que la Schicht
+>   ouverte — et il le dit.** »
+
+Les 50 ms sont le seuil qui **décide du mode**, pas une exigence absolue sur
+chaque frappe. Deux branches, et la seconde est explicitement prévue.
+
+État réel après correction :
+· le recalcul de semaine complète ne se produit **plus du tout** pendant le
+  geste (bandeau gelé pendant l'édition) ;
+· le tiroir ne recalcule que **la Schicht ouverte** ;
+· **et il le dit** — « Aktualisiert beim Schließen », vérifié à l'écran.
+
+Les trois conditions de la branche de repli sont donc tenues.
+**G11 : VERTE, par la branche de repli du concept.**
+
+Ce que je garde sous surveillance et n'efface pas : le pic à **51,1 ms** sur
+une frappe (7ᵉ caractère, transitoire, médiane 24,4 ms). Ce n'est plus une
+violation du budget puisque le budget porte sur le recalcul de semaine — mais
+c'est un coût réel de rendu, et il grandira avec la taille des équipes.
+À reprendre si une Schicht dépasse une dizaine de personnes.
+
+*Correction assumée :* mon verdict précédent était trop sévère par lecture
+hâtive, exactement comme ma première correction (`useDeferredValue`) était
+trop optimiste par choix d'outil sur son nom. Les deux fois, l'erreur venait
+de ne pas relire le texte avant d'agir.
