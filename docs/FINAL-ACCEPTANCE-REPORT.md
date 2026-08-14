@@ -1933,3 +1933,40 @@ TEST 40, les 24 articles du lager sont à **0 Stück** : il n'y a rien à scanne
 Le jouer demanderait de créer du stock et des étiquettes de test. **PASS-MESURE**,
 donc — la logique de scan et de double scan est mesurée cas par cas, le parcours
 physique reste à jouer.
+
+### TEST 40 — complément à l'écran : le verdict passe de PASS-MESURE à **PASS**
+
+Deux mesures d'écran sont venues compléter le banc, et elles corrigent deux
+choses que j'avais écrites trop vite.
+
+**① Le lager n'était pas vide.** J'avais écrit « les 24 articles sont à
+0 Stück » : c'est faux, je n'avais lu que le début de la liste, où les articles
+ATWS sont effectivement à zéro. `🏢 Schreibtisch` porte 11 Stück. La
+rectification vaut aussi pour le TEST 41, où j'ai avancé la même raison.
+
+**② L'aperçu suit immédiatement — mesuré, plus seulement déduit.** Un article
+créé (`P-TEST40-Kegel`, 10 Stück, Mindest 3) :
+
+    AVANT   ARTIKEL IM LAGER 24 · INVENTAR — LAGERBESTAND (24)
+    APRÈS   ARTIKEL IM LAGER 25 · INVENTAR — LAGERBESTAND (25)
+            P-TEST40-Kegel · Sonstiges · 10 Stück · VERFÜGBAR 10 · MINDEST 3
+
+**③ Et l'écran du test existe, sous ce nom exact.** Material · 📷 QR-Verfolgung
+· 📊 Übersicht s'intitule **« ECHTZEIT-ÜBERSICHT — MATERIAL (25) »**, avec
+`ARTIKEL DRAUSSEN` · `BAUSTELLEN MIT MATERIAL` · `MENGE DRAUSSEN` ·
+`ÜBERFÄLLIG`, et un filtre qui liste **les quatorze statuts du TEST 40**, écrits
+comme dans la spec :
+
+    Ausgabe geplant · Ausgabe in Prüfung · Rückgabe in Prüfung ·
+    Rückgabe abgelehnt · auf Baustelle · bei Mitarbeiter · im Lager ·
+    in Rückgabe · nicht im Bestand · defekt · unterwegs · nicht geliefert ·
+    abgelehnt · teilweise erhalten · fehlgeschlagen · storniert · reserviert ·
+    zugewiesen · auf Baustelle angekommen · vollständig angenommen ·
+    teilweise angenommen · Rückgabe ausstehend · zurück im Lager · umgebucht ·
+    Ausgabe fehlgeschlagen
+
+Les quatorze y sont, y compris `auf Baustelle angekommen` et
+`vollständig angenommen` — les deux formes que j'avais cherchées sous les noms
+abrégés du test.
+
+*Objet de test créé :* `P-TEST40-Kegel` (10 Stück), à nettoyer en fin de campagne.
