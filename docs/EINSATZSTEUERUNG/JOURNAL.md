@@ -1983,3 +1983,132 @@ même nom. Renommée **`fristUeberschritten`**, et F11 le fige.
 **Banc `u3-3` : 11 cas (F1–F11), verts.** Module : 123 cas.
 
 **PASS-MESURE** — logique pure. La sonde de n°154, elle, a bien été exécutée.
+
+## U3.4 — l'Abteilung répond dans le cas ; la réponse ne le ferme pas
+
+### La chose importante de l'unité
+
+**Répondre et résoudre sont deux actes différents**, et les confondre est le
+défaut le plus courant des outils de ce genre : quelqu'un écrit « c'est
+fait », le cas se ferme, et personne ne vérifie jamais que c'était vrai.
+
+Ici une réponse est une **parole** ; seul un **fait** ferme (U3.2). Le service
+peut écrire « erledigt » cent fois : tant qu'aucune Belegung ne couvre ces
+gens à cette date, le cas reste ouvert et continue d'escalader.
+
+C'est l'exigence de la cloche poussée d'un cran : la notification ne
+disparaît pas quand elle a été **lue** ; le cas ne se ferme pas quand il a
+été **répondu**.
+
+F3 le démontre bout à bout : **cent réponses « erledigt » → statut inchangé ;
+une Belegung → `geloest`.** Et le fil des cent réponses survit à la
+fermeture — on peut relire ce qui a été dit avant que ce soit réglé.
+
+### `antwort` est un fil, pas une case
+
+Le contrat nomme le champ `antwort`, **pas sa cardinalité**. Je l'ai lu comme
+un fil, et je le déclare plutôt que de le glisser :
+
+Une réponse qui écrase la précédente **détruit la trace**. Un service qui
+répond « on regarde » le lundi puis « trois sur quatre sont logés » le jeudi
+raconte quelque chose que l'écrasement effacerait — et un cas existe
+précisément pour être relu plus tard : « on vous avait dit quoi, et quand ? »
+
+### Trois refus, chacun avec son motif
+
+| refus | pourquoi |
+|---|---|
+| `kein_absender` | « beantwortet von (leer) » est la trace qu'on ne peut pas relire |
+| `kein_text` | « a répondu » sans rien dire est une trace qui **ment sur son propre contenu** — elle ferait croire qu'un service s'est prononcé |
+| `kein_fall` | on ne fabrique pas un cas en répondant à rien |
+
+Et un refus laisse le cas **strictement inchangé** (F9, comparaison par
+sérialisation) : une réponse rejetée ne doit pas laisser un cas à moitié
+modifié.
+
+### Un état qu'il faut savoir nommer
+
+`beantwortetAberOffen` — **répondu, mais toujours ouvert**. C'est l'état où
+l'on croit à tort que quelque chose est réglé : une réponse est visible, donc
+l'œil s'apaise. Un tableau de bord doit pouvoir le montrer, sinon la réponse
+fait le même effet qu'une fermeture sans en être une.
+
+Une réponse venue d'un **autre service** est acceptée — quelqu'un d'autre
+peut savoir — mais **signalée** (`vomZielbereich: false`). On ne l'interdit
+pas, on la montre.
+
+**Banc `u3-4` : 9 cas, verts.** Module : 132 cas.
+
+**PASS-MESURE** — logique pure.
+
+---
+
+## ÉTAPE E3 — CLOSE
+
+| | |
+|---|---|
+| Unités | U3.1 clé dérivée · U3.2 le fait ferme · U3.3 échéance & escalade · U3.4 répondre ≠ résoudre |
+| Diff | `logic.js` +553 · **5 bancs** · i18n +15 · **0 ligne d'App.jsx** |
+| Défaut | **n°154** trouvé, mesuré, partiellement fermé (chantier nommé) |
+| Prochain libre | **n155** |
+
+### Revue de code (fil unique, I9) — trois plantages, dans MON code
+
+`null` n'est pas `undefined`. Une valeur par défaut ne s'applique **qu'à**
+`undefined` — et `null` est exactement ce qu'un store rend quand rien n'a
+encore été persisté. **C'est donc le premier appel de la vie de l'app qui
+plante, pas un cas tordu.** Mesuré :
+
+```
+CRASH  aufgabenVorschlaege(f, {seit: null})   TypeError
+CRASH  aufgabenVorschlaege(f, null)           TypeError
+CRASH  faelleAbgleichen(f, null)              TypeError
+```
+
+Corrigés (`ktx = kontext || {}`, `memoire = seit || {}`, destructuration
+retardée), et **figés par F13** — qui vérifie aussi que le résultat reste
+*utilisable*, pas seulement non-explosif.
+
+### Sécurité (fil unique, I9)
+
+Grep sur les **lignes ajoutées** de `logic.js` sur toute l'étape : **0**
+occurrence de `fetch`, `localStorage`, `sessionStorage`, `innerHTML`,
+`eval(`, `Function(`, `document.`, `window.`, `supabase`, `kv.`, `import(`.
+E3 est du calcul pur.
+
+Le point de vigilance propre à E3 : un `Fall` porte des **identifiants de
+personnes** (`betroffene[]`) et le nom d'un chantier. C'est le minimum
+nécessaire — et c'est délibérément **des identifiants, pas des noms**
+(leçon n°152 : « Müller » désigne peut-être deux personnes). Le jour où un
+écran affichera un cas, il devra résoudre l'identifiant **et** poser le
+droit de lecture au même moment.
+
+### Gardes rejouées
+
+| Garde | Rejeu | Résultat |
+|---|---|---|
+| **G1** une seule porte | structure | **tient** — 0 rivale vivante (3 occurrences, toutes en commentaire) |
+| **G2** l'inconnu ne bat pas le mesuré | banc | **tient** — et E3 en ajoute une **troisième forme** : `FAKT.UNKLAR` ne ferme rien et ne rouvre rien. Après « l'inconnu ne classe pas » (U0.3) et « la note absente ne vaut pas mérite » (U2.3), voici « le cas qu'on ne sait pas juger reste ouvert ». |
+| **G8** l'homonyme | **mécanique, désormais benché** | **tient** — 0 collision de noms exportés entre `einsatzsteuerung` et koordination / todo / unterkunft / notation / verwaltung. Le banc compare les **identités**, pas les noms : un réexport volontaire (source unique) n'est pas un homonyme. |
+| **G11** frappe sans E/S | **NON REJOUÉE** | Même position qu'à E2, et je ne l'améliore pas en la répétant : E3 ne touche aucun chemin de rendu, et son bundle est byte-identique. **Ce n'est pas un PASS.** |
+
+**G8 est passée d'une commande à un banc.** Une collision de noms ne se voit
+pas à la relecture — les deux fichiers sont loin l'un de l'autre et chacun
+est correct isolément. Elle se voit **mécaniquement, ou pas du tout**. C'est
+d'ailleurs comme ça que j'ai attrapé la mienne (`istUeberfaellig`), et le
+banc existe pour attraper la prochaine.
+
+### Ce que E3 a appris, au-delà de son code
+
+Trois défauts trouvés pendant l'étape ont **la même forme** :
+
+1. **n°154** — l'échéance se recalcule depuis l'observateur : la condition
+   ne peut jamais devenir vraie.
+2. **l'homonyme `istUeberfaellig`** — la mauvaise fonction rend `false`.
+3. **les trois `null`** — le premier appel plante.
+
+Dans les trois cas, **le mécanisme a l'air de marcher**. Rien n'est rouge,
+rien ne lève, l'écran affiche quelque chose de plausible. Ce sont les pires,
+et aucun des trois ne se serait vu à la relecture : il a fallu **exécuter une
+sonde**. C'est la même leçon que « un banc n'est pas un navigateur », d'un cran
+plus bas : **une lecture n'est pas une exécution**.

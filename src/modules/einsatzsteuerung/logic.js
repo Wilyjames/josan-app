@@ -1265,7 +1265,11 @@ export function fallAnlegen(entwurf = {}) {
     zielBereich,
     status: FALL_STATUS.OFFEN,
     frist,
-    antwort,
+    // U3.4 : `antwort` est un FIL, pas une case. Le contrat nomme le champ,
+    // pas sa cardinalite — et une reponse qui ecrase la precedente detruit
+    // la trace. Or tout l'interet d'un cas est de se relire six mois plus
+    // tard : « on vous avait dit quoi, et quand ? »
+    antwort: Array.isArray(antwort) ? [...antwort] : (antwort ? [antwort] : []),
     beschreibung,
   };
 }
@@ -1372,16 +1376,17 @@ export const FALL_FAKT_PRUEFER = {
 /** Le fait tient-il encore ? Sans vérificateur pour cette `art`, la réponse
  *  est `UNKLAR` — jamais `WEG`. */
 export function fallFakt(fall, kontext = {}) {
+  const ktx = kontext || {};
   const pruefer = FALL_FAKT_PRUEFER[fall && fall.art];
   if (typeof pruefer !== "function") return FAKT.UNKLAR;
-  return pruefer(fall, kontext);
+  return pruefer(fall, ktx);
 }
 
 /** L'objet du cas existe-t-il encore ? `aktiveSchichten` absent = on ne
  *  juge pas : une liste manquante ne doit pas faire passer tous les cas
  *  pour caducs d'un coup. */
 export function gegenstandslos(fall, kontext = {}) {
-  const aktiv = kontext.aktiveSchichten;
+  const aktiv = (kontext || {}).aktiveSchichten;
   const key = fall && fall.ref && fall.ref.schichtKey;
   if (!key) return false;                          // sans reference, pas caduc
   if (!(aktiv instanceof Set) && !Array.isArray(aktiv)) return false;
@@ -1420,17 +1425,22 @@ export const fallGrundText = (code, tt = (x) => x) =>
  *  bascule. Un statut qui change sans motif est une décision que personne
  *  ne pourra relire (même exigence que pour un refus). */
 export function faelleAbgleichen(faelle = [], kontext = {}) {
+  // REVUE E3 : une valeur par defaut ne s'applique qu'a `undefined`, JAMAIS a
+  // `null` — et `null` est exactement ce qu'un store rend quand rien n'a
+  // encore ete persiste. C'est donc le PREMIER appel qui plante, pas un cas
+  // tordu. Mesure faite : `faelleAbgleichen(f, null)` levait un TypeError.
+  const ktx = kontext || {};
   const aenderungen = [];
   const neu = (faelle || []).map((f) => {
     if (!f || !f.schluessel) return f;
     const von = f.status;
     let nach = von, grund = "";
 
-    if (gegenstandslos(f, kontext)) {
+    if (gegenstandslos(f, ktx)) {
       nach = FALL_STATUS.HINFAELLIG;
       grund = FALL_GRUND.GEGENSTANDSLOS;
     } else {
-      const fakt = fallFakt(f, kontext);
+      const fakt = fallFakt(f, ktx);
       if (fakt === FAKT.WEG) {
         nach = FALL_STATUS.GELOEST;
         grund = FALL_GRUND.FAKT_WEG;
@@ -1576,13 +1586,17 @@ export const vorschlagKeyVon = (fall) => (fall && fall.schluessel
  *  Un cas mort perd la sienne — s'il revient, l'horloge repart à zéro, ce
  *  qui est honnête : prétendre « en attente depuis 40 jours » alors que le
  *  problème était réglé pendant 39 d'entre eux serait un chiffre faux. */
-export function aufgabenVorschlaege(faelle = [], { heute, seit = {}, tageVorher = 1 } = {}) {
+export function aufgabenVorschlaege(faelle = [], optionen = {}) {
+  // Meme raison qu'a `faelleAbgleichen` : on ne destructure pas un argument
+  // qui peut arriver a `null` depuis un store vide.
+  const { heute, seit, tageVorher = 1 } = optionen || {};
+  const memoire = seit || {};
   const h = isoVon(heute);
   const vorschlaege = [], seitNeu = {};
   for (const f of faelle || []) {
     if (!fallLebt(f) || !f.schluessel) continue;
     const key = vorschlagKeyVon(f);
-    const seitTag = isoVon(seit[key]) || h;     // premiere vue = aujourd'hui
+    const seitTag = isoVon(memoire[key]) || h;   // premiere vue = aujourd'hui
     if (seitTag) seitNeu[key] = seitTag;
     const frist = fristAusSchicht(f.datum, tageVorher);
     const esk = eskalation(seitTag, h);
@@ -1611,3 +1625,81 @@ export function vorschlagUebernehmen(vorschlag, besitzer) {
   if (!wer) return { ok: false, grund: "kein_besitzer", vorschlag };
   return { ok: true, grund: "", vorschlag: { ...vorschlag, besitzer: wer } };
 }
+
+// ============================================================
+//  E3 · U3.4 — L'ABTEILUNG RÉPOND DANS LE CAS. LA RÉPONSE NE LE FERME PAS.
+//
+//  Contrat : « the Abteilung answers inside the case. the answer does not
+//  close it (U3.2 does). »
+//
+//  POURQUOI CETTE SÉPARATION EST LA CHOSE IMPORTANTE DE L'UNITÉ.
+//  Répondre et résoudre sont deux actes différents, et les confondre est le
+//  défaut le plus courant des outils de ce genre : quelqu'un écrit « c'est
+//  fait », le cas se ferme, et personne ne vérifie jamais que c'était vrai.
+//  Ici, une réponse est une PAROLE ; seul un FAIT ferme (U3.2). Le service
+//  peut écrire « erledigt » cent fois : tant qu'aucune Belegung ne couvre
+//  ces gens à cette date, le cas reste ouvert et continue d'escalader.
+//
+//  C'est la même exigence que la cloche, poussée d'un cran : la notification
+//  ne disparaît pas quand elle a été LUE ; le cas ne se ferme pas quand il a
+//  été RÉPONDU.
+//
+//  `antwort` EST UN FIL, PAS UNE CASE. Le contrat nomme le champ, pas sa
+//  cardinalité. Une réponse qui écrase la précédente détruit la trace — et
+//  un cas existe pour être relu plus tard : « on vous avait dit quoi, et
+//  quand ? » Un service qui répond « on regarde » le lundi puis « trois sur
+//  quatre sont logés » le jeudi raconte quelque chose que l'écrasement
+//  effacerait.
+//
+//  Une réponse porte un NOM. « beantwortet von (leer) » est exactement la
+//  trace qu'on ne peut pas relire — même règle que la reprise (U3.3).
+// ------------------------------------------------------------
+
+/** Ajoute une réponse AU FIL, sans jamais toucher au statut.
+ *
+ *  Rend `{ ok, grund, fall }`. En cas de refus, `fall` revient INCHANGÉ :
+ *  une réponse rejetée ne doit pas laisser un cas à moitié modifié. */
+export function fallBeantworten(fall, { bereich = "", wer = "", text = "", am = "" } = {}) {
+  const f = fall || null;
+  if (!f || !f.schluessel) return { ok: false, grund: "kein_fall", fall: f };
+  const nom = String(wer == null ? "" : wer).trim();
+  const txt = String(text == null ? "" : text).trim();
+  if (!nom) return { ok: false, grund: "kein_absender", fall: f };
+  if (!txt) return { ok: false, grund: "kein_text", fall: f };
+
+  const ber = String(bereich == null ? "" : bereich).trim();
+  const eintrag = {
+    bereich: ber,
+    wer: nom,
+    text: txt,
+    am: isoVon(am) || "",
+    // Le cas a ete remis a un service ; une reponse peut venir d'ailleurs —
+    // on ne l'interdit pas (quelqu'un d'autre peut savoir), on le MONTRE.
+    vomZielbereich: !!ber && schluesselTeil(ber) === schluesselTeil(f.zielBereich),
+  };
+
+  return {
+    ok: true,
+    grund: "",
+    fall: {
+      ...f,
+      antwort: [...(Array.isArray(f.antwort) ? f.antwort : []), eintrag],
+      // LE STATUT N'EST PAS TOUCHE. C'est U3.2 qui ferme, sur un FAIT.
+      status: f.status,
+    },
+  };
+}
+
+/** La dernière réponse, pour un écran qui n'affiche qu'une ligne — sans
+ *  jamais perdre les précédentes, qui restent dans `fall.antwort`. */
+export const letzteAntwort = (fall) => {
+  const a = (fall && Array.isArray(fall.antwort)) ? fall.antwort : [];
+  return a.length ? a[a.length - 1] : null;
+};
+
+/** Un cas RÉPONDU mais toujours ouvert : c'est l'état qu'un tableau de bord
+ *  doit savoir montrer, parce que c'est celui où l'on croit à tort que
+ *  quelque chose est réglé. */
+export const beantwortetAberOffen = (fall) =>
+  !!(fall && Array.isArray(fall.antwort) && fall.antwort.length
+    && (fall.status === FALL_STATUS.OFFEN || fall.status === FALL_STATUS.UEBERNOMMEN));

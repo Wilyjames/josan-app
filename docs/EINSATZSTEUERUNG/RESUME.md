@@ -6,76 +6,53 @@
 
 ## CURSEUR
 
-**E0 ✅ · E1 ✅ · E2 ✅ (close, `83e6bbb`) · E3 EN COURS.**
+**E0 ✅ · E1 ✅ · E2 ✅ (`83e6bbb`) · E3 ✅ CLOSE → ENTRER DANS E4.**
 
-**U3.1 ✅** (`e6a46d9`) · **U3.2 ✅** (`e50c712`) · **U3.3 ✅**
-→ **U3.4 est la prochaine** : l'Abteilung répond **dans** le cas ;
-la réponse ne le ferme pas (c'est U3.2 qui ferme).
+**E4 = DISTANZMATRIX.** Le contrat : « without it, §11 §12 §17 print invented
+numbers. » Trois unités :
+
+- **U4.1** — son propre store : Startadresse(MA) × Baustelle, plus
+  Baustelle × Baustelle. Remplissage en tâche de fond **au rythme que
+  Nominatim tolère** (1 appel / 1100 ms, `geoPause`).
+- **U4.2** — invalidée quand une adresse change. **Jamais reconstruite en
+  bloc à l'ouverture d'un écran.**
+- **U4.3** — une case manquante est `unbekannt`, **JAMAIS zéro**, jamais un
+  « wird berechnet » transformé en nombre. Le cockpit lit **uniquement** la
+  matrice — il ne géocode **jamais** pendant la planification.
+
+⚠️ U4.3 est G2 sous une quatrième forme (après U0.3, U2.3, U3.2). Le module
+a déjà `LAGE`/`darfRanken` (U0.3) : **une case inconnue doit sortir du calcul,
+pas y entrer à zéro.** Réutiliser, ne pas réinventer.
+
+### Ce que E3 a laissé
+
+Les quatre unités (U3.1 clé dérivée · U3.2 le fait ferme · U3.3 échéance &
+escalade · U3.4 répondre ≠ résoudre) sont **posées et inertes** : rien ne les
+appelle encore. Le raccordement au producteur vivant `bestaetigung` touche de
+vraies personnes (I4) et n'a pas été fait.
 
 ⚠️ **DÉFAUT n°154 — ouvert, partiellement traité.** `todo/logic.js:autoTodos`
-calcule ses **sept** échéances depuis `now`. Sonde exécutée, Schicht du 19.08 :
-radar le 30.09 → échéance 01.10, `überfällig: false`. L'échéance poursuit
+calcule ses **sept** échéances depuis `now`. Sonde : Schicht du 19.08, radar
+le 30.09 → échéance 01.10, `überfällig: false`. L'échéance poursuit
 l'observateur ; et comme une proposition non reprise n'est persistée nulle
 part, elle est re-dérivée avec une échéance neuve à chaque rendu. **Elle ne
 peut jamais être en retard, donc jamais escalader.** Le mécanisme a l'air de
 marcher — c'est ça le piège.
 → **Chantier nommé** : faire porter à chacune des sept anomalies sa date
-d'événement (les producteurs sont dans `App.jsx` et ailleurs), puis brancher
+d'événement (producteurs dans `App.jsx` et ailleurs), puis brancher
 `fristAusSchicht`. **Tant que ce n'est pas fait, les sept propositions de
-`autoTodos` restent inescaladables.** U3.3 n'a corrigé que le chemin des
-Aufgaben issues d'un Fall.
+`autoTodos` restent inescaladables.**
 **Prochain défaut libre : n155.**
-
-⚠️ Leçon de U3.2 à ne pas réapprendre : **ne jamais garder une règle par un
-`grep` sur le code source.** Le mien est tombé sur ma propre chaîne « nicht
-angeklickt » — le texte qui *énonce* la doctrine. Un grep confond ce qui est
-dit avec ce qui est fait. Garder par le comportement (déterminisme, absence
-de mutation, point fixe), et faire des motifs des **codes** rendus par `tt`,
-jamais des phrases allemandes dans la logique (sinon I6 saute).
-
-E3 = **FALL + AUFGABEN**. ⚠️ Le contrat dit `state:planungsfaelle` « exists
-and is empty » — c'est **inexact** : le store a déjà un producteur vivant,
-`bestaetigung/repository.js:437` (cas d'absence, `id: uid()` aléatoire,
-anti-doublon ad-hoc par `quelle`). Vérifié, pas supposé.
-
-- **U3.1 ✅** — `fallSchluessel` / `fallAnlegen` / `fallEinordnen` /
-  `schluesselKonflikt` / `FALL_ART` / `FALL_STATUS` / `istFallStatus`,
-  dans `mod/einsatzsteuerung/logic.js`. Banc `u3-1` : 12 cas verts.
-  **`id` EST la clé** ; dix ouvertures d'écran → un cas ; rouvrir fusionne
-  les `betroffene` sans écraser statut/reprise/réponse.
-  Décision à connaître : la normalisation est **volontairement minimale**,
-  parce qu'une clé dérivée d'un texte libre peut **fusionner** deux
-  chantiers — et *fusionner est pire que dupliquer*. D'où
-  `schluesselKonflikt`, qui rend la fusion visible.
-  **Non raccordé** au producteur existant : le faire touche de vraies
-  personnes (I4) et relève de U3.2/U3.4.
-- **U3.2 ✅** — `FAKT` / `fallFakt` / `faelleAbgleichen` / `gegenstandslos` /
-  `jugeableArten` / `FALL_GRUND` / `fallGrundText`. Banc `u3-2` : 12 cas.
-  Doctrine héritée de `lib/aktionen.js` (la cloche), pas réinventée.
-  **`geloest` ≠ `hinfaellig`** : résolu vs devenu sans objet — les confondre
-  dirait à un service « vous avez réglé ça » alors que la Schicht a sauté.
-  **TOUS ou personne** : 3 logés sur 4 ne ferme rien. **Réversible**, pas à
-  cliquet ; seul `uebernommen` survit tant que le fait tient.
-  ⚠️ **Trou NOMMÉ, volontaire** : pas de vérificateur pour `abwesenheit` —
-  producteur vivant, vraies personnes (I4), fait non lisible d'ici. Ces cas
-  ne se ferment **jamais** tout seuls. F8 le fige.
-- **U3.3** — les Aufgaben sont **proposées** (motif `autoTodos`), reprises par
-  un propriétaire nommé. Échéance calculée depuis la **date de la Schicht**,
-  jamais depuis aujourd'hui. La proposition meurt quand sa cause meurt. Une
-  proposition non reprise **escalade** après N jours — elle ne meurt jamais
-  en silence.
-- **U3.4** — l'Abteilung répond **dans** le cas. La réponse ne le ferme pas
-  (c'est U3.2 qui ferme).
 
 ## ÉTAT VÉRIFIÉ (pas supposé)
 
 | | |
 |---|---|
-| Suite | **6535 tests / 382 fichiers, 0 échec** · `LINT_EXIT=0` |
+| Suite | **6581 tests / 387 fichiers, 0 échec** · `LINT_EXIT=0` |
 | i18n | 8/8, ni trou ni doublon |
-| Prod | build **`JnbjELS-`**, `https://josan-cockpit.de` |
-| Commit | `83e6bbb` · branche `v2-socle` · arbre propre |
-| Défauts | **n154 libre** (n152, n153 consommés) |
+| Prod | build **`BYnYdtt1`**, `https://josan-cockpit.de` (version `8b28fdf0`) |
+| Commit | **E3 close** · branche `v2-socle` · arbre propre |
+| Défauts | **n155 libre** (n152, n153, n154 consommés) |
 | Profil | `master` / Administrator — **jamais changé** |
 | `P-*` | **aucun objet** créé en production |
 
@@ -98,10 +75,11 @@ anti-doublon ad-hoc par `quelle`). Vérifié, pas supposé.
 
 ## DETTES OUVERTES — à ne jamais habiller en « fait »
 
-1. **G11 non rejouée à la clôture E2.** Le champ de saisie du Kasten n'a pas
-   été atteint. Ce qui est vrai : E2 ne touche aucun chemin de rendu et le
-   build est identique à celui mesuré (médiane 24,4 ms, delta réseau 0).
-   **Ce n'est pas un PASS.**
+1. **G11 non rejouée aux clôtures E2 NI E3.** Le champ de saisie du Kasten
+   n'a pas été atteint. Ce qui est vrai : ni E2 ni E3 ne touchent un chemin
+   de rendu, et leurs bundles sont byte-identiques à celui mesuré (médiane
+   24,4 ms, delta réseau 0). **Ce n'est pas un PASS — c'est la plus vieille
+   dette ouverte de la campagne.**
 2. **G11 · point de veille** : un pic à 51,1 ms sur une frappe (médiane 24,4).
 3. **U1.5 partielle** : `qualis` et `antraege` ne sont pas chargés dans l'app
    Mitarbeiter (écran : « Noch keine Nachweise hinterlegt »). `meineAngaben`
@@ -147,10 +125,13 @@ blocage est une question de **données, pas de code**.
   emporte ses dépendances. Mettre l'appel *dans* la fonction.
   Corollaire : **c'est le hash qui prouve, pas un `grep` dans le bundle** —
   un mot allemand y est souvent déjà, venu d'un autre module.
-- **Un résumé d'échec n'est pas un code de sortie.** Un gate a été annoncé
-  « failed exit 1 » alors que `VITEST_EXIT=0` et `LINT_EXIT=0` : c'était
-  `grep -c` qui sortait en 1 pour avoir trouvé **zéro** erreur. Lire les
-  codes à nu, ligne par ligne.
+- **Un résumé d'échec n'est pas un code de sortie.** Deux gates ont été
+  annoncés « failed exit 1 » alors que `VITEST_EXIT=0` et `LINT_EXIT=0` :
+  c'était `grep -c` qui sortait en 1 pour avoir trouvé **zéro** erreur.
+  Lire les codes à nu, ligne par ligne.
+  **Et supprimer la cause, pas s'y habituer** : ne jamais terminer une
+  commande de gate par un `grep` nu — `grep … || true`. Le danger n'est pas
+  la fausse alerte, c'est de s'y accoutumer et de laisser passer une vraie.
 - **Après déploiement, naviguer avec un paramètre NEUF** (`?cb=X&v=N`).
   `location.reload()` sert l'ancien chunk depuis le service worker.
 - **Ne pas faire `import('/src/...')` dans la page** : ça crée une 2ᵉ

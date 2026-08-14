@@ -45,7 +45,14 @@ import { describe, it, expect } from "vitest";
 import {
   FALL_ART, FALL_STATUS, fallSchluessel, fallAnlegen, fallEinordnen,
   schluesselKonflikt, istFallStatus, schluesselTeil,
+  faelleAbgleichen, aufgabenVorschlaege, fallFakt, gegenstandslos,
 } from "../logic.js";
+
+/** Un cas VIVANT pour la revue de cloture E3 (F13). */
+const CAS_E3 = fallAnlegen({
+  art: FALL_ART.UNTERKUNFT, baustelle: "T4-BAU-STORNO", datum: "2026-08-19",
+  betroffene: ["ma-anna"], zielBereich: "unterkunft",
+});
 
 const BASE = {
   art: FALL_ART.UNTERKUNFT,
@@ -160,6 +167,26 @@ describe("U3.1 — le Fall et sa clé dérivée", () => {
     // personnes. On garde des identifiants, et on ne les repete pas.
     const f = fallAnlegen({ ...BASE, betroffene: ["ma-anna", "ma-anna", "", null, "ma-bernd"] });
     expect(f.betroffene).toEqual(["ma-anna", "ma-bernd"]);
+  });
+
+  // ---- revue de cloture E3 ----
+  it("F13 · `null` n'est pas `undefined` : le PREMIER appel ne plante pas", () => {
+    // Une valeur par defaut ne s'applique qu'a `undefined`, JAMAIS a `null`.
+    // Or `null` est exactement ce qu'un store rend quand rien n'a encore ete
+    // persiste : c'est donc le PREMIER appel de la vie de l'app qui plante,
+    // pas un cas tordu. Trois TypeError mesures a la revue E3.
+    expect(() => faelleAbgleichen([CAS_E3], null)).not.toThrow();
+    expect(() => aufgabenVorschlaege([CAS_E3], null)).not.toThrow();
+    expect(() => aufgabenVorschlaege([CAS_E3], { heute: "2026-08-20", seit: null }))
+      .not.toThrow();
+    expect(() => fallEinordnen(null, BASE)).not.toThrow();
+    expect(() => faelleAbgleichen(null, {})).not.toThrow();
+    expect(() => fallFakt(CAS_E3, null)).not.toThrow();
+    expect(() => gegenstandslos(CAS_E3, null)).not.toThrow();
+    // …et le resultat reste utilisable, pas seulement non-explosif
+    const r = aufgabenVorschlaege([CAS_E3], { heute: "2026-08-20", seit: null });
+    expect(r.vorschlaege).toHaveLength(1);
+    expect(r.seit[Object.keys(r.seit)[0]]).toBe("2026-08-20");
   });
 
   it("F12 · le cas porte tous les champs que le contrat impose", () => {
