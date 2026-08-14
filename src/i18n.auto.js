@@ -1,6 +1,9 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Nicht möglich": "Impossible",
+    "Hinweise": "Signalements",
+    "Datenlage": "État des données",
     "Nachweis erneuern oder prüfen lassen": "Renouveler le justificatif ou le faire contrôler",
     "Abwesenheit prüfen oder andere Person wählen": "Vérifier l'absence ou choisir quelqu'un d'autre",
     "Schulung verschieben oder andere Person wählen": "Décaler la formation ou choisir quelqu'un d'autre",
@@ -4186,6 +4189,9 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Nicht möglich": "Not possible",
+    "Hinweise": "Warnings",
+    "Datenlage": "Data status",
     "Nachweis erneuern oder prüfen lassen": "Renew the document or have it checked",
     "Abwesenheit prüfen oder andere Person wählen": "Check the absence or pick someone else",
     "Schulung verschieben oder andere Person wählen": "Move the training or pick someone else",
@@ -8371,6 +8377,9 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Nicht möglich": "Mümkün değil",
+    "Hinweise": "Uyarılar",
+    "Datenlage": "Veri durumu",
     "Nachweis erneuern oder prüfen lassen": "Belgeyi yenileyin veya kontrol ettirin",
     "Abwesenheit prüfen oder andere Person wählen": "Devamsızlığı kontrol edin veya başka birini seçin",
     "Schulung verschieben oder andere Person wählen": "Eğitimi erteleyin veya başka birini seçin",
@@ -12556,6 +12565,9 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Nicht möglich": "Niemożliwe",
+    "Hinweise": "Ostrzeżenia",
+    "Datenlage": "Stan danych",
     "Nachweis erneuern oder prüfen lassen": "Odnów dokument lub zleć jego sprawdzenie",
     "Abwesenheit prüfen oder andere Person wählen": "Sprawdź nieobecność lub wybierz inną osobę",
     "Schulung verschieben oder andere Person wählen": "Przełóż szkolenie lub wybierz inną osobę",
@@ -16741,6 +16753,9 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Nicht möglich": "Imposibil",
+    "Hinweise": "Avertismente",
+    "Datenlage": "Starea datelor",
     "Nachweis erneuern oder prüfen lassen": "Reînnoiește documentul sau cere verificarea lui",
     "Abwesenheit prüfen oder andere Person wählen": "Verifică absența sau alege altă persoană",
     "Schulung verschieben oder andere Person wählen": "Amână instruirea sau alege altă persoană",

@@ -705,6 +705,45 @@ function dayDateVon(monday, tag) {
   return m;
 }
 
+// ------------------------------------------------------------
+//  U1.3 — CE QUE LE TIROIR DESSINE.
+//
+//  Le concept dit : « le tiroir dans App.jsx — appel + rendu SEULEMENT, pas
+//  de logique métier dans le monolithe ». Pour que ce soit vrai et pas
+//  seulement promis, c'est ICI que les sections sont formées, ordonnées et
+//  regroupées. Si le monolithe devait grouper par personne ou décider de
+//  l'ordre des couches, la logique y serait revenue par la porte de service.
+//
+//  L'ordre est fixe et il a un sens : ce qui EMPÊCHE d'abord, ce qui alerte
+//  ensuite, ce qu'on ignore en dernier. Une couche vide ne produit pas de
+//  section — un tiroir qui affiche trois titres vides apprend au lecteur à
+//  ne plus le lire.
+// ------------------------------------------------------------
+export const EBENE_TITEL = {
+  [EBENE.A]: "Nicht möglich",
+  [EBENE.B]: "Hinweise",
+  [EBENE.D]: "Datenlage",
+};
+
+export function befundAnsicht(b) {
+  if (!b) return [];
+  return [[EBENE.A, b.a], [EBENE.B, b.b], [EBENE.D, b.d]]
+    .filter(([, liste]) => liste && liste.length)
+    .map(([ebene, liste]) => ({
+      ebene,
+      titel: EBENE_TITEL[ebene],
+      anzahl: liste.length,
+      // groupé par personne : l'Einsatzleiter raisonne par homme, pas par
+      // code. Deux constats sur le même homme se lisent ensemble.
+      zeilen: [...new Map(liste.map((i) => [i.wer, null])).keys()].map((wer) => ({
+        wer,
+        punkte: liste.filter((i) => i.wer === wer).map((i) => ({
+          code: i.code, text: i.text, fix: i.fix,
+        })),
+      })),
+    }));
+}
+
 // La cellule vide, en un seul endroit. Elle était écrite à la main dans six
 // fichiers ; deux d'entre eux servent à EFFACER une case (`delP`, « Tag
 // leeren ») et auraient laissé l'identifiant derrière eux — une case sans

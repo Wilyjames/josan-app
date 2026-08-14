@@ -28,7 +28,7 @@ import OfflineLeiste from "../components/OfflineLeiste.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";
 // U0.1 — l'identifiant sur la Schicht. Le monolithe n'appelle que : il ne
 // décide ni quel identifiant écrire, ni comment lire une cellule ancienne.
-import { ID_FELD, namensPatch, namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext } from "../modules/einsatzsteuerung/logic.js";
+import { ID_FELD, namensPatch, namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht } from "../modules/einsatzsteuerung/logic.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";
@@ -2980,7 +2980,44 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                   return c?<span className="wchip" title={c.titel} style={{background:c.farbe,color:"#fff",marginLeft:2}}>🚗{c.txt}</span>:null;})()}</td>
                 <td className="c">{!nurLesen&&<button className="edp-del" onClick={()=>delP(bi,pi,d)}>{tt("×")}</button>}</td></tr>);})}
             </tbody></table>
-            {!nurLesen&&<button className="btn-addp" onClick={()=>addP(bi,d)}>+ {tt("Mitarbeiter")}</button>}</div>
+            {!nurLesen&&<button className="btn-addp" onClick={()=>addP(bi,d)}>+ {tt("Mitarbeiter")}</button>}
+            {/* U1.3 / DEFAUT n153 — LE TIROIR, VISIBLE AVEC LE PLAN.
+                Il etait d'abord dans le panneau « Assistent », qui est REPLIE
+                par defaut : le planificateur ne voyait « cette Schicht a 2
+                avertissements » qu'en cherchant quelqu'un d'autre. L'assistant
+                sert a AJOUTER un homme ; le Befund parle de l'equipe DEJA la.
+                Appel + rendu seulement : `befundAnsicht` forme les sections. */}
+            {(()=>{
+              const posten=(b.pers||[]).map(p=>(p&&p.perDay&&p.perDay[d])||null)
+                .filter(z=>z&&(clean(z.gemeldet)||clean(z.abgerechnet)))
+                .map(z=>({zelle:z,funktion:z.funktion}));
+              if(!posten.length)return null;
+              // `befund` est DEJA pris dans ce scope (le rapport de l'assistant) :
+              // sans alias l'appel se resolvait sur un OBJET et le tiroir
+              // plantait a l'ouverture. eslint l'a vu comme un import inutilise
+              // — le symptome, pas la cause.
+              const sekt=befundAnsicht(schichtBefund(planKontext,{datum:dayDate(week.monday,d),tag:d,baustelle:(b.titles[d]||b.titles.find(Boolean)||""),posten}));
+              if(!sekt.length)return null;
+              const farbe={verboten:C.red,warnung:C.amber,datenlage:C.slate};
+              const chip={verboten:"red",warnung:"amber",datenlage:"slate"};
+              return(<div style={{marginTop:8,display:"flex",flexDirection:"column",gap:6}}>
+                {sekt.map(sek=>(
+                  <div key={sek.ebene} style={{borderLeft:`3px solid ${farbe[sek.ebene]}`,paddingLeft:8}}>
+                    <div className="fns" style={{color:C.slate,fontWeight:700}}>
+                      {sek.ebene==="verboten"?"⛔":sek.ebene==="warnung"?"⚠":"❓"} {tt(sek.titel)} ({sek.anzahl})
+                    </div>
+                    {sek.zeilen.map(z=>(
+                      <div key={z.wer} className="fns" style={{marginTop:2}}>
+                        <b>{z.wer}</b>
+                        {z.punkte.map((pt,pi)=>(
+                          <span key={pi} style={{marginLeft:6}}>
+                            <span className={"wchip "+chip[sek.ebene]}>{tt(pt.text)}</span>
+                            {pt.fix&&<em className="fns" style={{fontStyle:"normal",color:C.slate,marginLeft:4}}>→ {tt(pt.fix)}</em>}
+                          </span>))}
+                      </div>))}
+                  </div>))}
+              </div>);
+            })()}</div>
           <div className="k2-subh">🧰 <span>{tt("Material")}</span></div>
           {(()=>{const rows=b.mat.map((m,mi)=>({m,mi})).filter(({m})=>(+(m.tag??0))===d);
             return rows.length?(<div className="k2-teamwrap"><table className="k2-team k2-mat"><thead><tr>

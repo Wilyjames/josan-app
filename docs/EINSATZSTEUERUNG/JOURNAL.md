@@ -691,3 +691,123 @@ synchrone et ne dépend pas du compositeur. Les chiffres ci-dessus sont
 relevés à l'exécution, dans la page, sur le build déployé.
 
 **Garde armée : G11.**
+
+---
+
+## E1 · U1.3 — le tiroir : appel + rendu, rien d'autre
+
+**Ce que l'unité devait tenir.** §7 D5 : « le tiroir dans App.jsx : appel +
+rendu SEULEMENT. Pas de logique métier dans le monolithe. »
+
+### Ce que « appel + rendu » veut dire concrètement
+
+Si le monolithe groupait les constats par personne, décidait de l'ordre des
+couches ou choisissait quelles sections afficher, la logique serait revenue
+chez lui **par la porte de service** — et le prochain qui la modifie devrait
+la chercher à deux endroits. `befundAnsicht()` forme donc les sections ;
+l'écran boucle dessus. Le banc **F6** le vérifie sur le texte source : le
+monolithe ne contient ni `EBENE_TITEL` ni filtre par couche.
+
+Choix d'affichage assumés : l'ordre est fixe et il a un sens — **ce qui
+empêche, puis ce qui alerte, puis ce qu'on ignore**. Et une couche vide ne
+produit **pas** de section : un tiroir qui affiche trois titres vides
+apprend au lecteur à ne plus le lire.
+
+### Le défaut évité pendant l'écriture — une collision de nom
+
+Une constante **locale** `befund` existe depuis des mois dans ce scope
+(`App.jsx:2821`, le rapport de l'assistant). Mon appel s'y serait résolu —
+**un objet, pas une fonction** — et le tiroir aurait planté à l'ouverture.
+
+eslint l'a signalé comme *« 'befund' is defined but never used »* : le
+symptôme, pas la cause. Il fallait lire ce que le symptôme impliquait — si
+l'import n'est pas utilisé alors que je viens d'écrire l'appel, c'est que
+l'appel désigne autre chose.
+
+Corrigé par un alias à l'import (`befund as schichtBefund`), et non en
+renommant la constante en place : elle appartient à du code que **I1** me
+demande de ne toucher qu'en surface d'appel et de rendu. Le banc F6 fige
+l'alias pour que la collision ne revienne pas par inadvertance.
+
+### Une intermittence observée, et NON masquée
+
+Suite, tentative 1 : **1 échec** — `src/data/__tests__/planung.test.js`,
+« écrit le KV même si l'écriture tables échoue ». Le fichier relancé seul :
+**18 tests verts en 1,7 s**. La passe complète avait duré **100,7 s** contre
+~55 s d'habitude (machine chargée par les déploiements) ; le test repose sur
+un `vi.waitFor`. C'est une fragilité de timing, pas une régression de cette
+unité — mais je l'écris ici plutôt que de la classer « flake » et de
+l'oublier : un test qui échoue sous charge échouera un jour en CI, et ce
+jour-là personne ne saura qu'on l'avait déjà vu.
+
+### Porte (GATE)
+
+| | Mesure |
+|---|---|
+| g1 banc | `u1-3-tiroir-nur-anzeigen.test.js`, 6 familles F1→F6 |
+| g2 eslint | `LINT_EXIT=0` (après correction de la collision) |
+| g3 suite, tentative 1 | ROUGE — 1 échec, intermittence sous charge (voir ci-dessus) |
+| g3 suite, tentative 2 | **376 fichiers · 6 496 tests · 0 échec** en 52,6 s · `VITEST_EXIT=0` lu nu |
+| I6 | 3 titres de section × 5 langues |
+
+### DÉFAUT n°153 — le tiroir était juste, et personne ne le voyait
+
+**Mesuré à l'écran** le 14.08 sur `?cb=Ce2fwDzS`, mode démo, Kasten
+« Kaiserslautern Hbf » ouvert (26 cellules).
+
+Premier relevé, Kasten ouvert :
+
+```
+tiroir : AUCUNE SECTION      (alors que le calcul avait bien deux avertissements)
+.frei-list : 0               ← le panneau est REPLIÉ
+```
+
+Après clic sur **« 🧠 Assistent: 1 »**, le tiroir apparaît, correct :
+
+```
+Hinweise (2)
+Daniel Hebinger  >10H  → Schicht kürzen oder Person tauschen
+Franck Nami      >10H  → Schicht kürzen oder Person tauschen
+```
+
+**Le défaut n'est pas dans le calcul, il est dans l'endroit.** Le tiroir
+était rendu à l'intérieur du panneau « Assistent », replié par défaut. Le
+planificateur ne voyait donc « cette Schicht a 2 avertissements » **qu'en
+ouvrant un panneau dont le but est de chercher quelqu'un d'AUTRE à
+ajouter**. L'assistant parle des candidats ; le Befund parle de l'équipe
+déjà là. Deux questions différentes n'ont pas à partager le même repli.
+
+C'est la **troisième forme de défaut** déjà connue de cette maison — la
+règle est juste, elle est calculée, mais rien ne la montre quand le fait
+arrive — cette fois sous forme d'interface plutôt que de code. Même famille
+que le n°152 : ce qui manquait n'était pas la règle, c'était sa porte
+d'entrée à l'écran.
+
+**Correction.** Le tiroir est rendu directement sous le tableau des
+personnes, **visible dès que le Kasten est ouvert**. Le panneau Assistent
+garde son rôle : proposer des candidats.
+
+Suite après correction : **376 fichiers · 6 496 tests · 0 échec** ·
+`VITEST_EXIT=0` lu nu.
+
+### g6 · g7 après correction — build `Dkn1mLc6`
+
+`?cb=Dkn1mLc6` · chunk chargé : `index-Dkn1mLc6.js`. Kasten ouvert,
+**sans toucher au panneau Assistent** :
+
+```
+.frei-list : 0                 ← l'assistant est bien REPLIÉ
+Hinweise (2)
+Daniel Hebinger  >10H  → Schicht kürzen oder Person tauschen
+Franck Nami      >10H  → Schicht kürzen oder Person tauschen
+```
+
+Le tiroir est visible avec le plan. Groupé par personne, chaque point avec
+son motif et sa réparation. **Une seule section** : les couches A et D sont
+vides ce jour-là et ne s'affichent donc pas — F2 vérifié à l'écran, pas
+seulement au banc. Console : aucune erreur.
+
+**Verdict U1.3 : PASS-JOUE.**
+
+*Réserve :* capture PNG toujours impossible (volet navigateur masqué, page
+non compositée). Les valeurs sont relevées verbatim dans la page.
