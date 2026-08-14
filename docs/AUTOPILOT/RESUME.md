@@ -3,29 +3,45 @@
     phase    P1 (acceptation 60 tests)
     cursorA  52          # 1..35, 37..51 clos · TEST 36 NON CONCLU
     nextN    151
-    tick     TEST 51 CLOS · PASS-JOUE · defaut n150 corrige et deploye
+    tick     TEST 52 EN COURS · six champs mesures, synchro Fuhrpark a trancher
 
-## Unité en cours — TEST 52 (Fahrgemeinschaft)
+## ⭐ Unité EN COURS — TEST 52 · six champs OK, UNE synchro à trancher
 
-    spec : awk '/# TEST 52/,/# TEST 53/' <spec60.txt>
-    spec60.txt : /c/Users/wilfr/AppData/Local/Temp/claude/
-      C--Users-wilfr-josan-app/04f05188-.../scratchpad/spec60.txt
+    Wortlaut : « … Teste : conducteur ; passagers ; véhicule ; places
+    disponibles ; Baustelle ; horaires. Vérifie la synchronisation entre
+    Einsatzplanung et Fuhrpark. »
 
-    ÉCRAN : barre latérale → « Fahrgemeinschaft ». Composants connus :
-    FgVorschlaege, FgProbleme, FahrgemeinschaftBereich.
-    ⚠ PIÈGE CONSIGNÉ : `window.prompt` survit dans `FgVorschlaege.ablehnen`
-    — le stubber (`window.prompt=()=>null`), sinon le bouton paraît mort.
-    Indicateur déjà vu au plan : colonne 🚗 à côté de la 🏠, alimentée par
-    `maFgStatusAm` (fahrgemeinschaft/index.js) — Fahrer / Mitfahrer / Problem.
+    DÉJÀ MESURÉ ET CONFORME — les six champs :
+      Fahrer Daniel Hebinger · Mitfahrer Alex Nguefack (embarqué) ·
+      Fahrzeug DA-AB 1070 · Plätze 4 → **3** à l'embarquement ·
+      Ziel T10-BAU-CONFIRM · Abfahrt 06:00
+    ET la synchro Einsatzplanung → Fahrgemeinschaft est démontrée :
+      « 🚫 Schicht findet nicht statt — niemand aus dieser Fahrt ist noch für
+        diese Baustelle eingeplant. Fahrt prüfen — automatisch entfernt wird
+        nichts. »
 
-    HYPOTHÈSE ADVERSE, apprise des six derniers ticks — poser les trois :
-      (i)   une porte de trop court-circuite la règle (n°149 : `if(uh)
-            return "vorhanden"` sans regarder OÙ) ;
-      (ii)  une valeur écrite que l'écran ne lit pas (n°144, n°146, n°150) ;
-      (iii) une règle juste que rien n'appelle (n°147, n°148).
-    Et la quatrième, propre à ce module : le FAUX POSITIF — la 🚗 pourrait
-    afficher « Mitfahrer » pour un covoiturage d'une autre semaine ou d'un
-    autre chantier, comme la 🏠 le faisait avant le n°149.
+    ⭐ CE QUI RESTE, ET POURQUOI JE N'AI PAS CONCLU :
+    `Fahrten je Fahrzeug` (Fuhrpark) affiche `DA-AB 1070 (0) — Keine Fahrten`
+    alors qu'un covoiturage du jour l'utilise. MAIS cette vue annonce sa
+    source : « Rekonstruiert aus dem Einsatzplan (Einsätze „mit Auto") und
+    den genehmigten Kraftstoff-Anfragen » — donc des trajets RÉALISÉS. Et mon
+    terrain est dégradé : personne n'est planifié sur cette Baustelle.
+    Les deux explications rendent la MÊME mesure. P5 : ne pas trancher.
+
+    ACTION EXACTE :
+    1. Wochenplan KW 33 (10.08-16.08.26), Baustelle T10-BAU-CONFIRM au
+       14.08 : y planifier DEUX Mitarbeiter (Daniel Hebinger + Alex
+       Nguefack), cocher « mit Auto » et leur attribuer un véhicule.
+    2. Rouvrir Fahrgemeinschaft → 🚗 Fahrten : le drapeau « Schicht findet
+       nicht statt » doit DISPARAÎTRE (première mesure différentielle).
+    3. Fuhrpark → « Fahrten je Fahrzeug » : le véhicule du covoiturage
+       remonte-t-il ? C'est LA question du Wortlaut.
+
+    OBSERVATION DÉJÀ VÉRIFIÉE, PAS UN DÉFAUT : `PLÄTZE` reste vide après le
+    choix d'un véhicule parce que le Fuhrpark ne stocke AUCUN nombre de
+    places (champs : id, typ, name, notiz, status, tuevBis, verbrauch,
+    halterName, hersteller, fahrzeugart, kennzeichen, mitarbeiterId,
+    versicherungsnummer). Rien à synchroniser — ce serait une évolution.
 
 ## TERRAIN — chemins rejoués 9×, fiables
 
@@ -110,6 +126,9 @@
       P-TEST51-FRIST-NAH           T12-B · 2 pl · 500 € · 2026-06→2026-09-15
       P-TEST51-TEILBELEGT          T12-D-APRES · 4 pl · 1000 € ·
                                    2026-08→2026-12 · Belegung T14-MA-B
+    TEST 52 : 1 Fahrgemeinschaft du 14.08.2026 — T10-BAU-CONFIRM, 06:00,
+      Fahrer Daniel Hebinger, Fahrzeug DA-AB 1070, Mitfahrer Alex Nguefack.
+      Elle porte le drapeau « Schicht findet nicht statt ». À nettoyer.
     ligne plan       1 position matériel P-TEST40-Kegel sur T12-A, KW 07/2027
     ligne vide       1 position matériel VIDE ouverte sur T12-A (KW07/2027)
     Kraftstoff       1 Anfrage en attente (T10-BAU-CONFIRM, 6,98 €, 3 PDF) ·
@@ -143,9 +162,9 @@
 
 ## Trois derniers commits
 
+    905b633  TEST 52 : six champs mesures, une synchro que je ne peux pas encore trancher
+    c488bd3  capsule autopilot : TEST 51 clos, curseur 52, TEST 52 arme
     786e58d  DEFAUT n150 : un loyer compte avant que le contrat n existe
-    261520f  capsule autopilot : TEST 50 clos, curseur 51, TEST 51 arme
-    5b6e402  DEFAUT n149 : un lit ailleurs s affichait comme un lit ici
 
 ## Leçons
 
