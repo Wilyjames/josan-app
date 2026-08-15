@@ -4109,3 +4109,38 @@ voudrait dire créer de vraies tâches et notifier de vraies personnes ; ça ne 
 décide pas dans un commit.
 
 **PASS-JOUÉ** — mesuré en production, Wochenplan KW 32.
+
+---
+
+## E8 branchée — « 0 / 5 gemessen »
+
+> `Plan / Ist — Stunden   ·   0 / 5 gemessen   ·   keine Ist-Zeiten erfasst`
+
+`achsenAbweichung` compare une prévision à une mesure et **refuse de conclure**
+quand l'une des deux manque. Trois motifs, parce qu'ils ne se réparent pas
+pareil :
+
+| motif | ce qui manque |
+|---|---|
+| `keine_prognose` | rien n'a été planifié |
+| `keine_messung` | rien n'a été pointé — **le cas d'aujourd'hui** |
+| `beides_unbekannt` | ni l'un ni l'autre |
+
+`state:ist` est vide en production. Le bandeau annonce donc `0 / 5`, et c'est
+la seule phrase vraie : le plan **ne tombe ni juste ni faux, il n'est pas
+confronté**. La différence n'est pas une nuance de formulation — la première
+lecture fait fermer le sujet, la seconde fait pointer les heures.
+
+### Se taire et n'avoir rien trouvé
+
+`systematischeFehler` ne parle qu'à partir de 5 échantillons concordants à 70 %
+et au-delà de 5 % d'écart. En dessous il dit **pourquoi** il se tait
+(`zu_wenige_proben`) au lieu de rendre une liste vide qu'on lirait « aucun
+biais ». Quand des mesures existent mais qu'aucun biais ne ressort, l'écran
+écrit *« kein systematischer Fehler erkennbar »* — une phrase que le cas
+« 0 mesure » ne peut pas produire.
+
+Le pourcentage n'existe pas sur une prévision nulle : diviser par zéro
+donnerait « +∞ % », qu'un écran afficherait sans sourciller. U8.1 le ferme.
+
+**PASS-JOUÉ** — mesuré en production, Wochenplan KW 32.
