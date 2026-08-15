@@ -75,6 +75,10 @@
              une CHAÎNE JSON, donc JSON.parse(raw.value). Clés vues :
              state:material, state:conf, app:stammdaten (miroir Stammdaten).
     session  wilfried_r@yahoo.fr · AUCUN identifiant saisi (I1)
+    DIT PAR WILFRID (15.08, non vérifié par moi) : l'écran de connexion Josan
+             se trouve dans l'onglet « Disposition ». À confirmer À L'ÉCRAN
+             avant tout collage — AUTH_BOOTSTRAP A/B exige un formulaire
+             unique et non ambigu sur le domaine josan-cockpit.de.
     OUTIL ⭐  bascule de profil = cliquer « Profil wechseln » puis .pw-tile[i]
              (ordre : 0 master · 1 statistiker · 2 material · 3 lnb ·
              4 fuhrpark · 5 kraftstoff · 6 lohn · 7 chefin · 8 teamleiter ·
