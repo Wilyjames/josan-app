@@ -4021,3 +4021,45 @@ départager. Ce qui est exactement vrai.
 
 **Banc `u5-4` F8** : `gruende:false` retire les motifs, jamais les noms, jamais
 le nombre. **PASS-JOUÉ** — mesuré en production, Kasten T6-BAU-AUSFALL.
+
+---
+
+## E9 branchée — « 0 sur 4 » est la bonne réponse
+
+Le bandeau du Wochenplan dit aujourd'hui :
+
+> `Optimierbar  0 / 4   ·   4× Fahrzeuganteil   4× Unterkunft   4× Kraftstoff`
+
+**Ce n'est pas un optimiseur qui échoue, c'est un optimiseur qui refuse.**
+`bewertbarkeit` exige un coût `vergleichbar` (U0.3). Tant que le Fahrzeuganteil
+et le Kraftstoff manquent, comparer deux Schichten reviendrait à faire gagner
+celle dont on sait **le moins** — G2, vue depuis les euros.
+
+### Un compteur ne se répare pas, une cause si
+
+`reparaturenListe` regroupe par cause et compte. La différence est tout :
+
+| ce qu'on pourrait écrire | ce que ça permet |
+|---|---|
+| « 4 Schichten non évaluables » | rien — c'est du constat |
+| « 4× Kein Kostenmodell für diese Funktion » | un écran, une fois, c'est réparé |
+
+Le planificateur apprend trois choses qu'aucun écran ne lui disait : qu'un
+optimiseur existe, **pourquoi il se tait**, et quoi remplir pour qu'il parle.
+
+### Une seule porte pour le coût
+
+La puce du Kasten (E5) et ce bandeau lisent le même `tagesKosten(b,d,dd)`,
+extrait pour l'occasion. Deux calculs de coût auraient fini par se contredire
+— et une contradiction de ce genre est exactement ce qu'un optimiseur
+transforme en décision. Vérifié : la puce affiche toujours `165.00` après
+l'extraction.
+
+### Un banc écrit pour autre chose
+
+J'avais écrit `{r.anzahl}× {tt(r.name)}` : le multiplicateur était du texte JSX
+nu, hors `tt()`. `i18n.coverage` l'a vu et a refusé la porte. Deuxième fois de
+la campagne qu'un banc écrit pour un autre motif rattrape une faute que je ne
+cherchais pas.
+
+**PASS-JOUÉ** — mesuré en production, Wochenplan KW 32.
