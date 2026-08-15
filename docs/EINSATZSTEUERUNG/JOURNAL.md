@@ -4144,3 +4144,65 @@ Le pourcentage n'existe pas sur une prévision nulle : diviser par zéro
 donnerait « +∞ % », qu'un écran afficherait sans sourciller. U8.1 le ferme.
 
 **PASS-JOUÉ** — mesuré en production, Wochenplan KW 32.
+
+---
+
+## E6 branchée — le mode simulation, et deux défauts que seul le navigateur pouvait montrer
+
+> `🧪 SIMULATION — niemand wurde benachrichtigt, nichts wurde reserviert`
+> `1× Änderung · 1/1 übernommen · [Übernehmen] [Verwerfen]`
+
+L'interception est **au point d'écriture unique** (`setP`) — et c'est tout
+l'intérêt d'avoir sorti la décision du monolithe en U6.5 : il n'y a qu'un
+endroit où une cellule change, donc qu'un endroit à détourner. Une simulation
+branchée sur trois chemins d'écriture en aurait raté un, et ce chemin-là aurait
+écrit pour de vrai pendant que l'écran affichait « SIMULATION ».
+
+Elle ne peut pas notifier : `simulationAnlegen` ne reçoit ni notificateur, ni
+dépôt, ni `mut` ; `nurLesefaehigkeiten` écarte tout ce qui n'est pas
+`lesen`/`tuer`. Ce n'est pas une promesse, c'est une **absence de capacité**.
+
+### Défaut 1 — le compte-rendu juste et le monde inchangé
+
+J'avais écrit `setSim(null)` avant la boucle de reprise, **avec un commentaire
+expliquant pourquoi c'était nécessaire**. Le commentaire était juste, le code ne
+le faisait pas : `setSim` *planifie* la mise à jour, il ne réécrit pas la
+closure que `setP` a capturée à ce rendu. Chaque action se serait ré-empilée
+dans la simulation qu'on vide, et l'écran aurait affiché « 3/3 übernommen »
+sans qu'une cellule bouge.
+
+> Un compte-rendu exact sur un monde inchangé : la pire famille de défaut,
+> parce que rien ne signale l'échec.
+
+Corrigé par un `useRef`, lu et écrit dans le même tour de boucle, remis à
+`false` dans un `finally`.
+
+### Défaut 2 — un faux « quelqu'un est passé »
+
+`vorher` valait le champ modifié. Mais `aktionVerdikt` appelle
+`lesen(bi,pi,tag)` — une signature **par cellule**, sans nom de champ. La
+reprise comparait donc `100 SI` à `T4-MA-STORNO` et déclarait l'action
+« inzwischen geändert » alors que rien n'avait bougé.
+
+Un faux « quelqu'un est passé » est pire qu'une absence de garde : **il apprend
+à passer outre**. `vorher` est désormais toujours l'occupant de la cellule — et
+la sémantique y gagne : changer la fonction reste valide tant que c'est la même
+personne qui occupe la place.
+
+### Une écriture en production, et la règle qui manquait
+
+Ma première sonde armait la simulation **et** changeait le champ dans le même
+bloc synchrone. React n'avait pas re-rendu : la closure de `setP` voyait encore
+`sim === null`, et la fonction est passée à `150 SA` pour de vrai. Ce n'était
+pas un défaut du code — c'était ma sonde qui mesurait autre chose que ce
+qu'elle croyait.
+
+Restauré, vérifié après rechargement complet **et** depuis la production :
+`100 SI` / `T4-MA-STORNO`. L'essai n'a jamais porté que sur une *fonction*,
+jamais sur un nom — `zugewiesen` n'est posé que pour le champ `gemeldet`
+(`logic.js:2995`), donc aucune notification ne pouvait partir.
+
+> **La règle qui manquait** : une sonde doit laisser React re-rendre entre
+> *armer* et *mesurer*. Un geste par appel, sinon on mesure l'état d'avant.
+
+**PASS-JOUÉ** — capture, rejet **et** reprise joués au navigateur.
