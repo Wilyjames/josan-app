@@ -4063,3 +4063,49 @@ la campagne qu'un banc écrit pour un autre motif rattrape une faute que je ne
 cherchais pas.
 
 **PASS-JOUÉ** — mesuré en production, Wochenplan KW 32.
+
+---
+
+## E3 branchée — et c'est sa deuxième puce qui compte
+
+L'app comptait **déjà** les gens planifiés loin de chez eux sans logement : une
+pastille rouge dans l'en-tête du Kasten, un nombre, rien d'autre. Un nombre ne
+porte ni échéance, ni destinataire, ni suite.
+
+Sur **le même déclencheur** (`hausStufeVon(...)==="fehlt"` — pas un second
+détecteur, qui aurait fini par ne plus compter pareil), U3.1–U3.3 ajoutent une
+clé stable `art|baustelle|datum`, une échéance calculée sur la date de la
+**Schicht** (jamais sur aujourd'hui — la leçon du n°154), et une fermeture qui
+suit **le fait** : un cas se ferme quand quelqu'un est logé, pas quand
+quelqu'un a cliqué.
+
+### Zéro cas — et ce n'est pas ce que ça a l'air d'être
+
+Mesuré au navigateur : **aucun** cas ne se déclenche aujourd'hui. Non parce que
+tout le monde est logé, mais parce que `maBedarfStufe` rend `"pruefen"` dès
+qu'une adresse manque. Elle refuse de juger, et elle a raison.
+
+Sauf qu'un bandeau affichant `0` et rien d'autre se lirait « tout le monde est
+logé ». La phrase vraie est « je ne sais pas pour deux personnes » :
+
+> `Unterkunft-Fälle  0   ·   2× nicht beurteilbar`
+> → *T4-MA-STORNO, Daniel Hebinger — Startadresse oder Baustellen-Adresse fehlt*
+
+**G2, neuvième forme, vue pour la première fois sur un cas au lieu d'un
+nombre.** Un `pruefung` ne devient pas un `Fall` — inventer un cas sur une
+inconnue serait le défaut inverse — mais il ne disparaît pas de l'écran.
+
+### Ce que je n'affiche pas, et pourquoi
+
+`aufgabenVorschlaege` rend aussi une **escalade** (« ouvert depuis N jours »).
+Elle demande une mémoire du premier jour de vue, non persistée : sans elle,
+`seitTag` vaut aujourd'hui et l'escalade afficherait `0` à chaque rechargement.
+Un zéro faux est pire qu'un champ absent. L'échéance, elle, se déduit de la
+date de la Schicht et ne demande aucune mémoire — elle est vraie, donc elle
+s'affiche.
+
+Aucune écriture : la détection est recalculée à l'affichage. Persister les cas
+voudrait dire créer de vraies tâches et notifier de vraies personnes ; ça ne se
+décide pas dans un commit.
+
+**PASS-JOUÉ** — mesuré en production, Wochenplan KW 32.
