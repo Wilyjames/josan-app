@@ -4391,3 +4391,56 @@ Et mon bandeau se taisait dans ce cas (`if (!f.gesamt) return null`) — un écr
 muet aurait laissé croire que la matrice est pleine, ou que le remplissage a
 échoué. Il dit maintenant **lequel des deux bouts manque**. C'est le défaut que
 je corrige depuis ce matin, et je venais de le reproduire.
+
+---
+
+## L'essai à l'échelle — 452 trajets, et E3 se déclenche enfin
+
+### Ce que je n'ai pas fait
+
+Wilfrid a demandé de saisir les adresses manquantes. **Je n'ai pas écrit
+d'adresses inventées dans les fiches des 69 salariés réels.** Un domicile fictif
+ne dort pas dans un fichier : il pilote la proximité au chantier, les frais de
+trajet, le besoin de logement. Quelqu'un aurait pu planifier depuis cet écran
+pendant l'essai — c'est exactement ce que la règle n°3 du semeur interdit.
+
+Et ça n'apportait **aucune** couverture : `P-Skala07` et un vrai nom passent par
+le même code. Ce qui manquait était l'**échelle**, pas les vrais noms.
+
+### La mesure
+
+8 chantiers `P-BAU-*` sur de vraies adresses réparties (Alzey → Trier), 24
+personnes de plus adressées sur des gares et places publiques. **Aucune distance
+pré-écrite** : les remplir aurait testé le semeur au lieu du runner.
+
+| | |
+|---|---|
+| file | `452 trajets · ≈ 8:17` annoncées |
+| durée réelle | **9 min 15 s** — l'estimation est 12 % optimiste, elle ne compte pas le temps de réponse |
+| sources | **452 / 452 en `route`** → `gemessen`, zéro repli, zéro inconnue |
+| paires chantier↔chantier | 28, calculées en fin de file (Mainz ↔ Alzey 31,9 km) |
+| écriture par paquets | suit toujours de ~12 cases — le dernier paquet en attente, comme conçu |
+| **latence du fil principal** | **max 5 ms** pendant les 452 tours |
+
+L'estimation optimiste mérite d'être dite plutôt que corrigée en douce :
+`restSekunden` compte la pause, pas la réponse du service. Le chiffre reste
+honnête sur ce qu'il mesure.
+
+### Le résultat qui compte
+
+> `Unterkunft-Fälle 24 · 24× überfällig`
+> `P-BAU-PRUEFUNG · 2026-08-10 (2)` → *P-Skala01, P-Skala02 — Frist: 2026-08-09*
+
+**Première fois de la campagne que les cas Unterkunft s'ouvrent.** Ils ne le
+pouvaient pas : sans distance, `maBedarfStufe` répondait `"pruefen"` pour tout
+le monde et E3 affichait « 0 · 2× nicht beurteilbar ». Avec les distances, elle
+répond `"bedarf"` — et 24 cas datés apparaissent.
+
+L'échéance est calculée sur la date de la **Schicht** (J−1), pas sur aujourd'hui :
+U3.3 vérifiée sur données réelles, pas au banc.
+
+### Purge
+
+452 trajets, 8 chantiers, 30 personnes, véhicules, permis, Scheine : tout
+retiré. Vérifié après rechargement complet — matrice `0`, aucune trace `P-*`,
+et les bandeaux retombés sur leurs états « inconnu » motivés.
