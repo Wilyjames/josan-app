@@ -1,6 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Barème": "Barème",
     "Bereits eingeplant": "Déjà planifié",
     "Ersparnis unbekannt": "Économie inconnue",
     "gespart": "économisés",
@@ -4254,6 +4255,7 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Barème": "Ranking scale",
     "Bereits eingeplant": "Already scheduled",
     "Ersparnis unbekannt": "Saving unknown",
     "gespart": "saved",
@@ -8507,6 +8509,7 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Barème": "Değerlendirme ölçeği",
     "Bereits eingeplant": "Zaten planlanmış",
     "Ersparnis unbekannt": "Tasarruf bilinmiyor",
     "gespart": "tasarruf",
@@ -12760,6 +12763,7 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Barème": "Skala oceny",
     "Bereits eingeplant": "Już zaplanowany",
     "Ersparnis unbekannt": "Oszczędność nieznana",
     "gespart": "zaoszczędzone",
@@ -17013,6 +17017,7 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Barème": "Barem",
     "Bereits eingeplant": "Deja planificat",
     "Ersparnis unbekannt": "Economie necunoscută",
     "gespart": "economisiți",

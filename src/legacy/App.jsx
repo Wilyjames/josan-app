@@ -28,7 +28,7 @@ import OfflineLeiste from "../components/OfflineLeiste.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";
 // U0.1 — l'identifiant sur la Schicht. Le monolithe n'appelle que : il ne
 // décide ni quel identifiant écrire, ni comment lire une cellule ancienne.
-import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText } from "../modules/einsatzsteuerung/logic.js";
+import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige } from "../modules/einsatzsteuerung/logic.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";
@@ -3230,6 +3230,21 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             style={{color:farbe[z.ebene],border:`1px solid ${farbe[z.ebene]}`,borderRadius:6,padding:"1px 7px"}}>
             {z.anzahl} {tt("×")} {tt(z.text)}
           </button>))}
+      </div>);
+    })()}
+    {/* E7 · U7.4 branchee — LE BAREME ACTIF EST TOUJOURS VISIBLE.
+        Il ne vit PAS dans la banniere de qualite : celle-ci disparait quand
+        il n y a rien a signaler, alors que le bareme doit se voir meme —
+        surtout — quand tout va bien. Un classement qui change sans qu on
+        sache lequel s applique est exactement ce que U7.4 interdit.
+        Aucun historique n est encore enregistre : `baremAnzeige([])` le DIT
+        (« Kein Barème hinterlegt — Standardgewichte ») au lieu d inventer un
+        barème que personne n a choisi. */}
+    {(()=>{
+      const b=baremAnzeige([],isoDay(new Date()),tt);
+      return(<div className="geld-banner no-print" style={{display:"flex",flexWrap:"wrap",gap:8,alignItems:"center"}}>
+        <b>{tt("Barème")}</b>
+        <span className="fns" style={{color:C.slate}}>{b.text}</span>
       </div>);
     })()}
     <WochenboardGrid week={week} wi={wi} conf={conf} bestVon={(bi,d,pi)=>best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`)} search={search} filters={filters} maxH={openBi!=null?mosaicH:null} qualis={qualis} arbzg={arbzg} onOpen={openKasten} onAddDay={nurLesen?null:addForDay} onDelSchicht={nurLesen?null:delSchicht}/>
