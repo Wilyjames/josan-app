@@ -28,7 +28,7 @@ import OfflineLeiste from "../components/OfflineLeiste.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";
 // U0.1 — l'identifiant sur la Schicht. Le monolithe n'appelle que : il ne
 // décide ni quel identifiant écrire, ni comment lire une cellule ancienne.
-import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , scoreBeitraege , schichtKosten, kostenText, kostenZeilen, LAGE , optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, systematischeFehler, ACHSE, ACHSE_LABEL , aktion, AKTION_ART, simulationAnlegen, simulationMarkieren, uebernahmePlan, uebernahmeBericht, nurLesefaehigkeiten , STRATEGIE, STRATEGIE_LABEL, gewichteFuer , gewichteBasis , verbrauchJe100, kraftstoffKosten, planungsDistanz, MATRIX_ART , optimierungVorschlag, optimierungenEinzeln, optimierungText , korrekturFaktor, korrekturText , benachrichtigungenBuendeln, benachrichtigungText , systematikText, distanzAnzeige , optimierungAnnehmen, optimierungAblehnen  } from "../modules/einsatzsteuerung/logic.js";
+import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , scoreBeitraege , schichtKosten, kostenText, kostenZeilen, LAGE , optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, systematischeFehler, ACHSE, ACHSE_LABEL , aktion, AKTION_ART, simulationAnlegen, simulationMarkieren, uebernahmePlan, uebernahmeBericht, nurLesefaehigkeiten , STRATEGIE, STRATEGIE_LABEL, gewichteFuer , gewichteBasis , verbrauchJe100, kraftstoffKosten, planungsDistanz, MATRIX_ART , optimierungVorschlag, optimierungenEinzeln, optimierungText , korrekturFaktor, korrekturText , benachrichtigungenBuendeln, benachrichtigungText , systematikText, distanzAnzeige , optimierungAnnehmen, optimierungAblehnen  , vorschlagFestschreiben } from "../modules/einsatzsteuerung/logic.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";
@@ -2433,7 +2433,26 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     let pi=b.pers.findIndex(p=>{const pd=p.perDay[d];return clean(pd.funktion)&&!clean(pd.gemeldet)&&!clean(pd.abgerechnet);});
     if(pi<0){mut(w=>{w.blocks[bi].pers.push(leereZeile());});
       pi=b.pers.length;} // index de la ligne fraîchement ajoutée
-    setP(bi,pi,d,"gemeldet",n);};
+    setP(bi,pi,d,"gemeldet",n);
+    // U7.2 · LE BAREME QUI A PRODUIT CE CLASSEMENT EST ENREGISTRE AVEC LUI.
+    //
+    // C'est ICI que la question se pose, pas dans l'optimiseur : cliquer
+    // « einplanen » sur un candidat propose, c'est ACCEPTER un classement.
+    // Six mois plus tard, quelqu'un demande « pourquoi Anna et pas Bernd ? ».
+    // Rejouer le tri avec le bareme d'AUJOURD'HUI repondrait a une question
+    // qu'on n'a pas posee : la decision a ete prise avec d'autres poids.
+    //
+    // Sans l'ID, l'explication est fausse ET ELLE A L'AIR VRAIE — ce qui est
+    // pire que de ne pas savoir. Meme doctrine que U2.2 : on ne convertit pas
+    // le passe.
+    //
+    // `vorschlagFestschreiben` fige les NOMBRES, pas seulement leur empreinte :
+    // un ID seul obligerait a esperer qu'une table de baremes existe encore
+    // dans six mois. Les poids, eux, se relisent tels quels.
+    logEreignis({domaene:"einsatzsteuerung",aktion:"vorschlag_angenommen",
+      akteur:drole||"dispo",ref:`${week.tag}:${bi}:${d}`,
+      details:vorschlagFestschreiben({wer:drole||"dispo",wann:isoDay(new Date()),
+        strategie,gewichte,kandidat:n})});};
 
   // nurLesen : toute mutation est gelée — SAUF la colonne « mit Auto »
   // (mutAuto), qui reste la colonne du profil Kraftstoff. Pour les éditeurs
