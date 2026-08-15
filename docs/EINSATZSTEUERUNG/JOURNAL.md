@@ -3114,3 +3114,72 @@ la décision, afficher un refus, prévenir, appliquer.
 
 **I1 est levée** — et elle l'est parce que le contrat l'a tenue jusqu'ici,
 pas parce qu'on s'est lassé de l'appliquer.
+
+---
+
+## ÉTAPE E6 — CLOSE
+
+| | |
+|---|---|
+| Unités | U6.1 liste d'actions · U6.2 une par une · U6.3 l'absence prouvée · U6.4 une notification par personne · U6.5 la décision sort d'App.jsx |
+| GATE | `VITEST_EXIT=0` — **6707 tests / 400 fichiers** · `LINT_EXIT=0` |
+| Build | `BEvllJx6`, déployé |
+| i18n | 35 traductions |
+| **I1** | **LEVÉE** — après six étapes tenues |
+
+### La vérification écran, et sa limite, dite franchement
+
+Ce déploiement a changé le **chemin d'écriture vivant** de la planification.
+Vérifié à l'écran sur `BEvllJx6` : le plan charge, le Kasten s'ouvre, ses 22
+champs rendent, la liste des **69 Mitarbeiter** est peuplée, l'affectation
+existante s'affiche. Aucune erreur applicative (une seule erreur console,
+`ERR_QUIC_PROTOCOL_ERROR`, incident de transport sans rapport).
+
+**Ce que je n'ai PAS fait, et pourquoi** : écrire dans le plan de production
+pour éprouver le refus. Si le rebranchement était fautif, l'écriture
+affecterait une vraie personne et la **notifierait**. Ce chemin est couvert
+par les bancs d'interaction qui appellent `setP` de bout en bout — rejoués :
+**13/13**. Le gain marginal de confiance ne valait pas ce risque.
+
+Donc : **PASS-JOUÉ** pour le rendu, **PASS-MESURE** pour la décision. Écrit
+comme tel plutôt que confondu.
+
+### Gardes rejouées
+
+| Garde | Résultat |
+|---|---|
+| **G1** une seule porte | ✅ 0 rivale vivante |
+| **G2** l'inconnu n'obtient rien | ✅ six formes, inchangées |
+| **G8** l'homonyme | ✅ 0 collision |
+| **G11** frappe sans E/S | mesurée à la clôture E5 sur `j4GHS-ZG` ; E6 ne touche pas le rendu du Kasten, **et je l'écris plutôt que de la rejouer sans raison** |
+
+### Ce que E6 a appris
+
+**① Prouver une absence demande une autre forme de preuve.** U6.3 ne pouvait
+pas se contenter de constater qu'aucune notification n'était partie : il
+fallait rendre l'envoi **impossible**. `nurLesefaehigkeiten` n'accepte que
+`lesen` et `tuer` ; vingt actions avec quatre écrivains piégés dans le
+contexte produisent **zéro appel**.
+
+**② Le même piège, une troisième fois — et enfin sa formulation générale.**
+`F8` a échoué sur ma propre chaîne « niemand wurde benachrichtigt » : le
+texte qui *promet* l'absence déclenchait la garde contre la présence. Après
+U3.2 et U4.3 :
+
+> Un grep sur du source doit ignorer les commentaires **et les chaînes**.
+> Les deux sont « ce qui est **dit** » ; seul le reste est « ce qui est
+> **fait** ».
+
+**③ Un banc tautologique, écrit par moi.** La première version de `u6-1 F1`
+comparait deux simulations construites des **mêmes** actions — elle ne
+pouvait pas rougir. Refaite en preuve structurelle : une semaine de 20 000
+octets tendue sous trois noms de champ, quatre clés en sortie.
+
+> Un banc vert n'est pas une preuve. Un banc vert **qui ne peut pas rougir**
+> n'est même pas un banc.
+
+**④ I1 a payé sa dette exactement là où le contrat l'annonçait.** La décision
+extraite en U6.5 s'appuie sur `namensPatch`, `darfEingeplantWerden` et
+`personDerZelle` — trois choses posées en E0. Extraite six étapes plus tôt,
+elle aurait dû les emporter ou les dupliquer. **L'interdiction n'était pas de
+la prudence : c'était un ordre de montage.**

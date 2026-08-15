@@ -6,46 +6,42 @@
 
 ## CURSEUR
 
-**E0…E4 ✅ · E5 ✅ CLOSE → ENTRER DANS E6.**
+**E0…E5 ✅ · E6 ✅ CLOSE → ENTRER DANS E7.** ⚠️ **I1 est LEVÉE.**
 
-**E6 = SIMULATION + SORTIE D'App.jsx.** Cinq unités, et c'est **l'étape qui
-lève I1** :
+**E7 = STRATÉGIES ET BARÈME.** Quatre unités :
 
-- **U6.1** — la Simulation est une **liste d'actions précises**, jamais une
-  copie de la semaine — sinon on écrase le travail simultané d'un autre.
-- **U6.2** — `Übernehmen` rejoue les actions **une par une** par le chemin
-  normal (droits, contrôles, impacts, Verlauf, notifications). Les actions
-  devenues impossibles sont **signalées**.
-- **U6.3** — une simulation n'envoie **aucune** notification, ne reset aucune
-  confirmation, ne réserve aucune Unterkunft, ne crée aucun Fall, ne touche
-  pas Tank. Elle est **marquée** et elle **expire**.
-- **U6.4** — application groupée : **une seule notification par Mitarbeiter**,
-  regroupant tous ses changements.
-- **U6.5** — **seulement à ce moment**, sortir le vrai chemin d'écriture de
-  l'Einsatzplanung d'`App.jsx` vers un repository dédié. ⚠️ **C'est ici que
-  I1 cesse de s'appliquer** — et pas avant.
+- **U7.1** — `Ausgewogen` · `Günstig` · `Wenigste Änderungen` ·
+  `Benutzerdefiniert`. **UN seul moteur, plusieurs jeux de poids** —
+  `GEWICHT` et `SCHEIN_GEWICHT` existent déjà (`lib/planungsAssistent.js`) :
+  les paramétrer, ne pas les dupliquer.
+- **U7.2** — chaque proposition acceptée enregistre **l'ID du barème
+  utilisé**. Un changement de barème ne s'applique **qu'aux futures**
+  propositions. *(Même doctrine que la note qui ne réécrit pas le passé,
+  U2.2.)*
+- **U7.3** — séparer techniquement les **préférences** du GF des
+  **interdictions obligatoires**. ⚠️ **Le GF ne doit jamais pouvoir
+  transformer un blocage légal en préférence.** `darfEingeplantWerden` (U0.2)
+  est la frontière : ce qui passe par elle n'est pas négociable.
+- **U7.4** — le barème actif est **affiché** dans le cockpit ; tout
+  changement est annoncé, daté, attribué. **Le classement ne change jamais
+  silencieusement.**
 
-⚠️ U6.3 est la plus dangereuse de la campagne : elle touche des notifications
-à de vraies personnes (I4). Tout ce qui s'y teste doit être `P-*` et nettoyé.
+### Ce que E6 a laissé
 
-### Ce que E5 a laissé
+Les cinq unités sont posées ; **U6.5 est la seule branchée** — `setP` appelle
+désormais `zellenEntscheidung`. U6.1–U6.4 attendent l'écran de simulation.
 
-Les quatre unités sont **posées et inertes** : rien n'appelle `schichtKosten`.
-E5 a consommé les quatre outils que U0.3 attendait depuis E0 (`posten`,
-`summe`, `lageText`, `darfRanken`) — et U5.4 s'est révélée presque vide de
-code, la phrase du contrat étant déjà écrite depuis E0.
-
-**G2 a désormais SIX formes** (total troué · note absente · cas non jugeable ·
-distance absente · moyenne maison · occupants inconnus). La sixième est la
-seule où l'inconnu ne fausse pas un chiffre mais **désigne quelqu'un**.
+⚠️ **La garantie de U6.3 s'arrête à la frontière de l'unité** : l'appelant
+qui *appliquera* un plan aura les moyens de notifier. C'est son métier — mais
+c'est là que la vigilance se reporte.
 
 ## ÉTAT VÉRIFIÉ (pas supposé)
 
 | | |
 |---|---|
-| Suite | **6664 tests / 395 fichiers, 0 échec** · `LINT_EXIT=0` |
+| Suite | **6707 tests / 400 fichiers, 0 échec** · `LINT_EXIT=0` |
 | i18n | 8/8, ni trou ni doublon |
-| Prod | build **`j4GHS-ZG`**, `https://josan-cockpit.de` |
+| Prod | build **`BEvllJx6`**, `https://josan-cockpit.de` |
 | Commit | `f74906f` (U4.2) · branche `v2-socle` · arbre propre |
 | Défauts | **n155 libre** (n152, n153, n154 consommés) |
 | Profil | `master` / Administrator — **jamais changé** |
