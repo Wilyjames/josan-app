@@ -1,6 +1,12 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Motiv": "Motif",
+    "Vorschlag nicht übernehmbar": "proposition non applicable",
+    "In die Simulation geladen — prüfen und übernehmen.": "chargée dans la simulation — vérifier puis appliquer.",
+    "Warum abgelehnt?": "Pourquoi refusée ?",
+    "Ohne Motiv wird nichts abgelehnt": "rien n'est refusé sans motif",
+    "Abgelehnt — mit Motiv festgehalten": "refusée — motif enregistré",
     "bitte bestätigen.": "merci de confirmer.",
     "mager": "maigre",
     "kein günstigerer Vorschlag gefunden": "aucune proposition moins chère trouvée",
@@ -4285,6 +4291,12 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Motiv": "Reason",
+    "Vorschlag nicht übernehmbar": "suggestion cannot be applied",
+    "In die Simulation geladen — prüfen und übernehmen.": "loaded into the simulation — review and apply.",
+    "Warum abgelehnt?": "Why rejected?",
+    "Ohne Motiv wird nichts abgelehnt": "nothing is rejected without a reason",
+    "Abgelehnt — mit Motiv festgehalten": "rejected — reason recorded",
     "bitte bestätigen.": "please confirm.",
     "mager": "thin",
     "kein günstigerer Vorschlag gefunden": "no cheaper suggestion found",
@@ -8569,6 +8581,12 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Motiv": "Gerekçe",
+    "Vorschlag nicht übernehmbar": "öneri uygulanamaz",
+    "In die Simulation geladen — prüfen und übernehmen.": "simülasyona yüklendi — kontrol edip uygulayın.",
+    "Warum abgelehnt?": "Neden reddedildi?",
+    "Ohne Motiv wird nichts abgelehnt": "gerekçesiz hiçbir şey reddedilmez",
+    "Abgelehnt — mit Motiv festgehalten": "reddedildi — gerekçe kaydedildi",
     "bitte bestätigen.": "lütfen onaylayın.",
     "mager": "zayıf",
     "kein günstigerer Vorschlag gefunden": "daha ucuz bir öneri bulunamadı",
@@ -12853,6 +12871,12 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Motiv": "Powód",
+    "Vorschlag nicht übernehmbar": "propozycja niemożliwa do zastosowania",
+    "In die Simulation geladen — prüfen und übernehmen.": "wczytano do symulacji — sprawdź i zastosuj.",
+    "Warum abgelehnt?": "Dlaczego odrzucono?",
+    "Ohne Motiv wird nichts abgelehnt": "nic nie jest odrzucane bez uzasadnienia",
+    "Abgelehnt — mit Motiv festgehalten": "odrzucone — powód zapisany",
     "bitte bestätigen.": "proszę potwierdzić.",
     "mager": "chudy",
     "kein günstigerer Vorschlag gefunden": "nie znaleziono tańszej propozycji",
@@ -17137,6 +17161,12 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Motiv": "Motiv",
+    "Vorschlag nicht übernehmbar": "propunerea nu poate fi aplicată",
+    "In die Simulation geladen — prüfen und übernehmen.": "încărcat în simulare — verificați și aplicați.",
+    "Warum abgelehnt?": "De ce a fost respinsă?",
+    "Ohne Motiv wird nichts abgelehnt": "nimic nu se respinge fără motiv",
+    "Abgelehnt — mit Motiv festgehalten": "respinsă — motiv înregistrat",
     "bitte bestätigen.": "vă rugăm să confirmați.",
     "mager": "slab",
     "kein günstigerer Vorschlag gefunden": "nicio propunere mai ieftină găsită",

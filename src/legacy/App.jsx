@@ -28,7 +28,7 @@ import OfflineLeiste from "../components/OfflineLeiste.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";
 // U0.1 — l'identifiant sur la Schicht. Le monolithe n'appelle que : il ne
 // décide ni quel identifiant écrire, ni comment lire une cellule ancienne.
-import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , scoreBeitraege , schichtKosten, kostenText, kostenZeilen, LAGE , optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, systematischeFehler, ACHSE, ACHSE_LABEL , aktion, AKTION_ART, simulationAnlegen, simulationMarkieren, uebernahmePlan, uebernahmeBericht, nurLesefaehigkeiten , STRATEGIE, STRATEGIE_LABEL, gewichteFuer , gewichteBasis , verbrauchJe100, kraftstoffKosten, planungsDistanz, MATRIX_ART , optimierungVorschlag, optimierungenEinzeln, optimierungText , korrekturFaktor, korrekturText , benachrichtigungenBuendeln, benachrichtigungText } from "../modules/einsatzsteuerung/logic.js";
+import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , scoreBeitraege , schichtKosten, kostenText, kostenZeilen, LAGE , optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, systematischeFehler, ACHSE, ACHSE_LABEL , aktion, AKTION_ART, simulationAnlegen, simulationMarkieren, uebernahmePlan, uebernahmeBericht, nurLesefaehigkeiten , STRATEGIE, STRATEGIE_LABEL, gewichteFuer , gewichteBasis , verbrauchJe100, kraftstoffKosten, planungsDistanz, MATRIX_ART , optimierungVorschlag, optimierungenEinzeln, optimierungText , korrekturFaktor, korrekturText , benachrichtigungenBuendeln, benachrichtigungText , systematikText, distanzAnzeige , optimierungAnnehmen, optimierungAblehnen } from "../modules/einsatzsteuerung/logic.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";
@@ -3118,6 +3118,19 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                       </div>))}
                   </div>);
                 })()}
+                {/* U4.3 · LA DISTANCE, MAINTENANT QU'ELLE EXISTE.
+                    `distanzAnzeige` distingue le nombre de son ETAT : une
+                    distance devinee ne s'ecrit pas des memes caracteres qu'une
+                    distance relevee. Sans cette distinction, le defaut de
+                    `routeKm` ressortirait intact a l'affichage et tout U4
+                    n'aurait servi a rien. */}
+                {(()=>{const dz=distanzAnzeige(planungsDistanz(distanzMatrix,
+                  {art:MATRIX_ART.MA_BAU,von:(m&&m.start)||"",nach:bAddr}));
+                  if(dz.zahl==null)return null;
+                  return<em className="fns" style={{fontStyle:"normal",
+                    color:dz.geschaetzt?C.slate:C.prim}}
+                    title={dz.geschaetzt?tt("geschätzt"):tt("gemessen")}>
+                    {`${dz.zahl} km${dz.geschaetzt?" ~":""}`}</em>;})()}
                 {nh.stufe&&<em className="fns" title={nh.grund} style={{fontStyle:"normal",color:nc[nh.stufe]}}>🏠 {nl[nh.stufe]}</em>}
                 {satz>0&&<em className="fns" style={{fontStyle:"normal",color:satz===minSatz?C.prim:C.slate,fontWeight:satz===minSatz?800:400}}>{euro(satz)}{tt("/h")}{satz===minSatz?" 💶":""}</em>}
                 <em className="fns" style={{fontStyle:"normal",color:AUSL_C[auslastungStufe(weekH[n]||0)]}}>{fmtH(weekH[n]||0)} {tt("h/W")}</em>
@@ -3650,9 +3663,16 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             if(!satzNeu)continue;
             const gewinn=Math.round((satzAlt-satzNeu)*std*100)/100;
             if(gewinn<=0)continue;
+            // LA PROPOSITION PORTE SES ACTIONS. Sans elles, « accepter »
+            // n'aurait rien a appliquer — et `optimierungAnnehmen` rendrait un
+            // `ok:true` sur une liste vide, soit le compte-rendu juste sur le
+            // monde inchange, deja rencontre a la reprise de simulation.
+            const pi=(bl.pers||[]).indexOf(p);
+            const akt=[aktion({art:AKTION_ART.ZUWEISEN,bi:sch.bi,pi,tag:sch.d,
+              wert:mn.name,vorher:clean(pd.gemeldet)})].filter(Boolean);
             vorschlaege.push(optimierungVorschlag({
               titel:`${sch.ref}: ${m.name} → ${mn.name}`,
-              aktionen:[],ersparnis:gewinn,
+              aktionen:akt,ersparnis:gewinn,
               // Le gain hérite de l'etat du total dont il vient : `bewertbar`
               // garantit `darfRanken`, donc BERECHNET est exact ici.
               ersparnisLage:LAGE.BERECHNET,
@@ -3686,7 +3706,44 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         {opt.vorschlaege.slice(0,4).map((v,i)=>(
           <span key={"o"+i} className={"wchip "+(v.mager?"amber":"green")}
             title={optimierungText(v,tt)}>
-            {`💡 ${v.titel}`}</span>))}
+            {`💡 ${v.titel}`}
+            {/* U9.3 · ACCEPTER NE MODIFIE RIEN — CA CHARGE LA SIMULATION.
+                `optimierungAnnehmen` le dit lui-meme : ses actions « repartent
+                vers U6.2, qui les rejouera UNE PAR UNE par le chemin normal —
+                droits, controles, impacts, Verlauf, notifications ». Un
+                optimiseur qui ecrirait directement contournerait toutes ces
+                portes, et la decision cesserait d'etre humaine.
+                Le planificateur voit donc la proposition ARMEE dans le bac a
+                sable, avec son compte-rendu de reprise, et decide. */}
+            {!nurLesen&&<button className="linkbtn" style={{marginLeft:6}}
+              onClick={()=>{const r=optimierungAnnehmen(v,{wer:drole||"dispo",am:isoDay(new Date())});
+                if(!r.ok){toast(tt("Vorschlag nicht übernehmbar"),"warn");return;}
+                setSim(simulationAnlegen({aktionen:r.aktionen,
+                  angelegtAm:isoDay(new Date()),
+                  gueltigBis:isoDay(new Date(Date.now()+7*86400000)),wer:drole||""}));
+                toast(tt("In die Simulation geladen — prüfen und übernehmen."),"ok");}}>
+              {tt("Übernehmen")}</button>}
+            {!nurLesen&&<button className="linkbtn" style={{marginLeft:4}}
+              onClick={async()=>{
+                // U9.3 : UN REFUS EXIGE SON MOTIF. La fonction le refuse sans,
+                // et c'est la meme regle que le refus de planification —
+                // « un refus exige son motif », decision du 09.08.
+                //
+                // PAR LA BOITE DE LA MAISON, jamais `prompt()`. Le banc n°124
+                // l'a rattrape sur-le-champ : une fenetre systeme n'est ni
+                // traduite, ni stylee, ni testable, et sur mobile elle bloque
+                // l'application. `frage()` porte deja un champ obligatoire —
+                // c'est le meme geste, avec le refus integre.
+                const a=await frage({titel:tt("Warum abgelehnt?"),gefahr:false,
+                  eingabe:{label:tt("Motiv"),pflicht:true},okLabel:tt("Ablehnen")});
+                if(!a.ok)return;
+                const r=optimierungAblehnen(v,{wer:drole||"dispo",am:isoDay(new Date()),grund:a.text||""});
+                if(!r.ok){toast(tt("Ohne Motiv wird nichts abgelehnt"),"warn");return;}
+                logEreignis({domaene:"einsatzsteuerung",aktion:"optimierung_abgelehnt",
+                  akteur:drole||"dispo",ref:week.tag,details:r.abgelehnt});
+                toast(tt("Abgelehnt — mit Motiv festgehalten"),"ok");}}>
+              {tt("Ablehnen")}</button>}
+          </span>))}
         {opt.mager>0&&<span className="fns" style={{color:"#B0893C"}}
           title={tt("Weniger als 5 EUR pro gestörter Person")}>
           {`${opt.mager}× ${tt("mager")}`}</span>}
@@ -3807,9 +3864,16 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
           {`${gemessen} / ${zeilen.length} ${tt("gemessen")}`}</span>
         {!gemessen&&<span className="wchip amber" title={tt("Ohne Ist-Zeiten kann keine Abweichung berechnet werden")}>
           {tt("keine Ist-Zeiten erfasst")}</span>}
+        {/* J'AVAIS REECRIT CETTE PHRASE A LA MAIN. `systematikText` (U8.2) la
+            produit deja, avec l'axe, le sens, le POURCENTAGE et le nombre de
+            mesures. Ma version disait « systematisch zu knapp geplant » sans
+            dire de combien : le planificateur voyait un verdict sans son
+            ampleur, et ne pouvait pas juger s'il valait une correction.
+            Deux formulations pour un meme fait auraient fini par diverger —
+            G1, et je venais de l'enfreindre moi-meme. */}
         {echte.map(b=>(<span key={b.gruppe} className="wchip red"
           title={`${b.n} ${tt("Proben")} · ${tt("Median")} ${b.medianProzent}%`}>
-          {`${b.gruppe}: ${tt(b.richtung==="unterschaetzt"?"systematisch zu knapp geplant":"systematisch zu großzügig geplant")}`}</span>))}
+          {systematikText({...b,achse:ACHSE.STUNDEN},tt)}</span>))}
         {gemessen>0&&!echte.length&&<span className="fns" style={{color:C.slate}}>
           {tt("kein systematischer Fehler erkennbar")}</span>}
         {/* U8.3 · LE FACTEUR DE CORRECTION — mesure, borne, et DATE.
