@@ -1,6 +1,8 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Kein Verbrauchswert — weder gemessen, noch Akte, noch Hausmittel": "Aucune consommation — ni mesurée, ni fiche, ni moyenne maison",
+    "Insassen unbekannt — Kosten werden niemandem zugerechnet": "Occupants inconnus — le coût n'est imputé à personne",
     "Frist geschätzt — kein Ereignisdatum": "Échéance estimée — pas de date d'événement",
     "Tage möchte arbeiten": "jours souhaite travailler",
     "Tage nicht verfügbar": "jours indisponible",
@@ -4215,6 +4217,8 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Kein Verbrauchswert — weder gemessen, noch Akte, noch Hausmittel": "No consumption figure — neither measured, nor on file, nor house average",
+    "Insassen unbekannt — Kosten werden niemandem zugerechnet": "Occupants unknown — the cost is charged to nobody",
     "Frist geschätzt — kein Ereignisdatum": "Deadline estimated — no event date",
     "Tage möchte arbeiten": "days wants to work",
     "Tage nicht verfügbar": "days unavailable",
@@ -8429,6 +8433,8 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Kein Verbrauchswert — weder gemessen, noch Akte, noch Hausmittel": "Tüketim değeri yok — ne ölçülmüş, ne dosyada, ne de ortalama",
+    "Insassen unbekannt — Kosten werden niemandem zugerechnet": "Yolcular bilinmiyor — maliyet kimseye yüklenmez",
     "Frist geschätzt — kein Ereignisdatum": "Süre tahmini — olay tarihi yok",
     "Tage möchte arbeiten": "gün çalışmak istiyor",
     "Tage nicht verfügbar": "gün müsait değil",
@@ -12643,6 +12649,8 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Kein Verbrauchswert — weder gemessen, noch Akte, noch Hausmittel": "Brak zużycia — ani zmierzonego, ani w kartotece, ani średniej firmowej",
+    "Insassen unbekannt — Kosten werden niemandem zugerechnet": "Pasażerowie nieznani — koszt nie jest nikomu przypisany",
     "Frist geschätzt — kein Ereignisdatum": "Termin szacowany — brak daty zdarzenia",
     "Tage möchte arbeiten": "dni chce pracować",
     "Tage nicht verfügbar": "dni niedostępny",
@@ -16857,6 +16865,8 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Kein Verbrauchswert — weder gemessen, noch Akte, noch Hausmittel": "Niciun consum — nici măsurat, nici în fișă, nici media casei",
+    "Insassen unbekannt — Kosten werden niemandem zugerechnet": "Ocupanți necunoscuți — costul nu este imputat nimănui",
     "Frist geschätzt — kein Ereignisdatum": "Termen estimat — fără dată a evenimentului",
     "Tage möchte arbeiten": "zile dorește să lucreze",
     "Tage nicht verfügbar": "zile indisponibil",

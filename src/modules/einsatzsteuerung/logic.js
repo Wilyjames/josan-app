@@ -2274,3 +2274,194 @@ export function jeKopf(bricks = {}, koepfe = 1) {
   }
   return { ...schichtKosten(geteilt), koepfe: n };
 }
+
+// ============================================================
+//  E5 · U5.2 — LE CARBURANT À TROIS NIVEAUX, ET CELUI QUI NE CLASSE PAS.
+//
+//  Contrat : « consommation réellement mesurée du véhicule, consommation
+//  constructeur/configurée, puis moyenne entreprise. La moyenne entreprise
+//  peut être affichée mais NE DOIT JAMAIS SERVIR AU CLASSEMENT. »
+//
+//  LES TROIS NIVEAUX EXISTENT DÉJÀ, DISPERSÉS :
+//    · le réel   — `(liter / km) * 100`, calculé DANS `fahrzeugEffizienz`
+//                  (fuhrpark/effizienz.js) mais ni nommé ni exporté ;
+//    · la norme  — `fahrzeug.verbrauch`, sur la fiche du véhicule ;
+//    · la maison — `sd.verbrauch`, une valeur unique pour toute l'entreprise
+//                  (8 l/100 par défaut, héritée de l'import Excel).
+//
+//  Le premier n'avait pas de nom : il vivait au milieu d'un calcul de score,
+//  donc personne ne pouvait s'en servir ailleurs sans le recopier. C'est la
+//  forme discrète de la duplication — pas deux implémentations, mais une
+//  seule inatteignable, qui en appelle une deuxième.
+//
+//  LA RÈGLE QUI COMPTE, ET POURQUOI ELLE EST GRATUITE.
+//  « La moyenne entreprise peut s'afficher mais ne doit jamais classer. »
+//  C'est G2 sous sa CINQUIÈME forme, et `darfRanken` (U0.3) la tient déjà :
+//  la moyenne maison est `geschaetzt`, et `darfRanken(geschaetzt)` est faux.
+//  Il n'y a rien à écrire — seulement à ne pas contourner.
+//
+//  Et la nuance que l'existant avait déjà raison de poser :
+//  « contre SA norme — sinon on ne juge pas. » Comparer la consommation d'un
+//  véhicule à la moyenne maison ne dit rien : un camion n'est pas une
+//  camionnette. Le réel ne se juge que contre la norme DU véhicule.
+// ------------------------------------------------------------
+
+export const VERBRAUCH_QUELLE = {
+  GEMESSEN: "gemessen_fahrzeug",   // liter/km de CE vehicule -> peut classer
+  NORM: "fahrzeug_norm",           // fiche du vehicule       -> peut classer
+  HAUS: "hausmittel",              // moyenne entreprise      -> N EN CLASSE PAS
+};
+
+export const VERBRAUCH_LAGE = {
+  [VERBRAUCH_QUELLE.GEMESSEN]: LAGE.GEMESSEN,
+  [VERBRAUCH_QUELLE.NORM]: LAGE.BERECHNET,
+  [VERBRAUCH_QUELLE.HAUS]: LAGE.GESCHAETZT,
+};
+
+export const VERBRAUCH_GRUND = {
+  [VERBRAUCH_QUELLE.GEMESSEN]: "Aus Tankbelegen dieses Fahrzeugs",
+  [VERBRAUCH_QUELLE.NORM]: "Herstellerangabe aus der Fahrzeugakte",
+  [VERBRAUCH_QUELLE.HAUS]: "Hausmittelwert — kein Fahrzeugwert hinterlegt",
+};
+
+/** Le meilleur niveau DISPONIBLE, et il dit lequel c'est.
+ *
+ *  L'ordre est une descente, jamais un mélange : on ne moyenne pas une
+ *  mesure avec une estimation — le résultat aurait l'air plus sûr que sa
+ *  moitié la plus faible, ce qui est exactement le mensonge que U0.3
+ *  interdit. */
+export function verbrauchJe100({ messung = null, fahrzeug = null, hausmittel = null } = {}) {
+  const km = +((messung || {}).km) || 0;
+  const liter = +((messung || {}).liter) || 0;
+  if (km > 0 && liter > 0) {
+    return { wert: Math.round((liter / km) * 1000) / 10,
+      quelle: VERBRAUCH_QUELLE.GEMESSEN, lage: LAGE.GEMESSEN,
+      grund: VERBRAUCH_GRUND[VERBRAUCH_QUELLE.GEMESSEN] };
+  }
+  const norm = +((fahrzeug || {}).verbrauch) || 0;
+  if (norm > 0) {
+    return { wert: norm, quelle: VERBRAUCH_QUELLE.NORM, lage: LAGE.BERECHNET,
+      grund: VERBRAUCH_GRUND[VERBRAUCH_QUELLE.NORM] };
+  }
+  const haus = +hausmittel || 0;
+  if (haus > 0) {
+    return { wert: haus, quelle: VERBRAUCH_QUELLE.HAUS, lage: LAGE.GESCHAETZT,
+      grund: VERBRAUCH_GRUND[VERBRAUCH_QUELLE.HAUS] };
+  }
+  return { wert: null, quelle: null, lage: LAGE.UNBEKANNT,
+    grund: "Kein Verbrauchswert — weder gemessen, noch Akte, noch Hausmittel" };
+}
+
+/** Le coût carburant d'un trajet, en poste `U0.3` prêt pour `summe`.
+ *
+ *  Le maillon le plus faible commande : une distance `geschaetzt` et une
+ *  consommation `gemessen` donnent un coût `geschaetzt`. Un prix au litre
+ *  absent rend le tout `unbekannt` — pas 0, qui voudrait dire gratuit. */
+export function kraftstoffKosten({ km = null, kmLage = LAGE.UNBEKANNT,
+  verbrauch = null, preisJeLiter = null } = {}) {
+  const v = verbrauch || { wert: null, lage: LAGE.UNBEKANNT, grund: "" };
+  const d = +km, p = +preisJeLiter;
+  if (!Number.isFinite(d) || km == null) {
+    return posten(KOSTEN_LABEL[KOSTEN_ART.KRAFTSTOFF], null, LAGE.UNBEKANNT,
+      MOTIV_STANDARD[KOSTEN_ART.KRAFTSTOFF]);
+  }
+  if (v.wert == null) {
+    return posten(KOSTEN_LABEL[KOSTEN_ART.KRAFTSTOFF], null, LAGE.UNBEKANNT, v.grund);
+  }
+  if (!Number.isFinite(p) || preisJeLiter == null || p <= 0) {
+    return posten(KOSTEN_LABEL[KOSTEN_ART.KRAFTSTOFF], null, LAGE.UNBEKANNT,
+      "Kein Literpreis hinterlegt");
+  }
+  const betrag = Math.round((d * v.wert / 100) * p * 100) / 100;
+  // Le maillon le plus faible : min du rang entre distance et consommation.
+  const rang = Math.min(LAGE_RANG[kmLage] ?? 0, LAGE_RANG[v.lage] ?? 0);
+  const lage = Object.keys(LAGE_RANG).find((k) => LAGE_RANG[k] === rang) || LAGE.UNBEKANNT;
+  return posten(KOSTEN_LABEL[KOSTEN_ART.KRAFTSTOFF], betrag, lage,
+    lage === LAGE.GESCHAETZT ? v.grund : "");
+}
+
+/** Le réel ne se juge QUE contre la norme du véhicule — jamais contre la
+ *  moyenne maison. « Un camion n'est pas une camionnette » : l'écart d'un
+ *  véhicule à une moyenne d'entreprise ne veut rien dire, et servirait
+ *  pourtant à reprocher quelque chose à quelqu'un. */
+export function verbrauchAbweichung(messung, fahrzeug) {
+  const echt = verbrauchJe100({ messung });
+  const norm = +((fahrzeug || {}).verbrauch) || 0;
+  if (echt.quelle !== VERBRAUCH_QUELLE.GEMESSEN || !norm) {
+    return { vergleichbar: false, abweichung: null,
+      grund: !norm ? "Keine Herstellerangabe in der Fahrzeugakte"
+        : "Kein gemessener Verbrauch für dieses Fahrzeug" };
+  }
+  return { vergleichbar: true, echt: echt.wert, norm,
+    abweichung: Math.round(((echt.wert - norm) / norm) * 1000) / 1000, grund: "" };
+}
+
+// ============================================================
+//  E5 · U5.3 — LE CARBURANT APPARTIENT AU TRAJET, PAS AU CONDUCTEUR.
+//
+//  Contrat : « Le carburant appartient au TRAJET, pas au Fahrer. Le coût
+//  doit être réparti entre les occupants du véhicule. »
+//
+//  CE QUE ÇA CHANGE CONCRÈTEMENT. Aujourd'hui, une Kraftstoff-Anfrage est
+//  attachée à un Mitarbeiter — celui qui a payé. Le rattacher au TRAJET, ce
+//  n'est pas un détail comptable : c'est la différence entre « Anna coûte
+//  cher » et « le trajet vers Mainz coûte cher, et Anna le conduit ». Le
+//  premier énoncé finit dans une évaluation de personne ; le second dans une
+//  décision de planification.
+//
+//  LE DANGER PRÉCIS QUE CETTE UNITÉ FERME.
+//  Si les occupants ne sont pas connus, la tentation est de diviser par 1 —
+//  et le conducteur porte tout. Ce n'est pas une approximation prudente :
+//  c'est une IMPUTATION, silencieuse, à une personne nommée. « Je ne sais
+//  pas combien ils étaient » doit rester `unbekannt`, exactement comme un
+//  total troué (U0.3) ou une note absente (U2.3).
+//
+//  C'est G2 sous sa SIXIÈME forme, et la première où l'inconnu ne fausse pas
+//  un classement mais désigne un coupable.
+// ------------------------------------------------------------
+
+/** Répartit le coût d'un trajet entre ses occupants.
+ *
+ *  `insassen` : les identifiants des occupants (conducteur COMPRIS — il
+ *  occupe une place comme les autres ; en faire un cas à part est
+ *  précisément l'erreur que cette unité corrige).
+ *
+ *  Rend `{ jeKopf, anteile[], lage, grund }`. Occupants inconnus ou vides →
+ *  `unbekannt`, JAMAIS une division par 1. */
+export function fahrtKostenTeilen(kostenPosten, insassen = null) {
+  const p = kostenPosten || null;
+  const liste = Array.isArray(insassen)
+    ? [...new Set(insassen.filter(Boolean).map(String))] : null;
+
+  if (!p || p.betrag == null || p.lage === LAGE.UNBEKANNT) {
+    return { jeKopf: null, anteile: [], lage: LAGE.UNBEKANNT,
+      grund: (p && p.grund) || MOTIV_STANDARD[KOSTEN_ART.KRAFTSTOFF] };
+  }
+  if (!liste || !liste.length) {
+    // NE PAS diviser par 1. Le conducteur porterait tout, et ce serait une
+    // imputation nominative deguisee en arrondi.
+    return { jeKopf: null, anteile: [], lage: LAGE.UNBEKANNT,
+      grund: "Insassen unbekannt — Kosten werden niemandem zugerechnet" };
+  }
+  const teil = Math.round((p.betrag / liste.length) * 100) / 100;
+  return {
+    jeKopf: teil,
+    anteile: liste.map((maId) => ({ maId, betrag: teil, lage: p.lage })),
+    lage: p.lage,
+    grund: `geteilt durch ${liste.length}`,
+  };
+}
+
+/** Le trajet porte le coût ; la personne n'en porte qu'une part.
+ *  Rend un poste au nom du TRAJET — pour qu'un écran ne puisse pas écrire
+ *  « Anna : 47 € de carburant » sans dire de quel trajet il s'agit. */
+export function fahrtPosten(fahrt = {}, kostenPosten = null) {
+  const p = kostenPosten;
+  const ziel = clean(fahrt.ziel || fahrt.baustelle || "");
+  const nom = ziel ? `${KOSTEN_LABEL[KOSTEN_ART.KRAFTSTOFF]} — ${ziel}` : KOSTEN_LABEL[KOSTEN_ART.KRAFTSTOFF];
+  if (!p || p.betrag == null) {
+    return posten(nom, null, LAGE.UNBEKANNT,
+      (p && p.grund) || MOTIV_STANDARD[KOSTEN_ART.KRAFTSTOFF]);
+  }
+  return posten(nom, p.betrag, p.lage, p.grund);
+}

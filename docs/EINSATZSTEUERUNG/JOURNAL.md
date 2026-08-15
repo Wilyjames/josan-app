@@ -2753,3 +2753,79 @@ l'aurait pas dit.
 **Banc `u5-1` : 10 cas, verts.**
 
 **PASS-MESURE** — logique pure. Rien n'appelle encore `schichtKosten`.
+
+## U5.2 — le carburant à trois niveaux, et celui qui ne classe pas
+
+Les trois niveaux **existaient déjà, dispersés** :
+
+| niveau | où il vivait |
+|---|---|
+| le réel | `(liter / km) * 100`, **dans** `fahrzeugEffizienz` — ni nommé ni exporté |
+| la norme | `fahrzeug.verbrauch`, sur la fiche |
+| la maison | `sd.verbrauch`, 8 l/100 pour toute l'entreprise |
+
+Le premier n'avait **pas de nom** : il vivait au milieu d'un calcul de score,
+donc inatteignable ailleurs sans le recopier. C'est la forme discrète de la
+duplication — pas deux implémentations, mais **une seule inaccessible, qui en
+fera naître une deuxième**.
+
+*(Noté au passage : `fahrgemeinschaft/logic.js` porte une **quatrième**
+valeur, `R.verbrauchL100`. Non traitée ici — mais nommée, pour qu'elle ne se
+découvre pas par surprise.)*
+
+### La règle du contrat est gratuite
+
+« La moyenne entreprise peut s'afficher mais **ne doit jamais servir au
+classement** » = G2 sous sa **cinquième** forme. `darfRanken` (U0.3) la tient
+déjà : la moyenne maison est `geschaetzt`, et `darfRanken(geschaetzt)` est
+faux. **Il n'y avait rien à écrire — seulement à ne pas contourner.**
+
+Et la nuance que l'existant avait déjà raison de poser : *« contre SA norme —
+sinon on ne juge pas »*. Comparer un véhicule à la moyenne maison ne dit
+rien : **un camion n'est pas une camionnette**, et l'écart servirait pourtant
+à reprocher quelque chose à quelqu'un.
+
+**Banc `u5-2` : 9 cas.**
+
+## U5.3 — le carburant appartient au trajet, pas au conducteur
+
+La différence n'est pas comptable. C'est celle entre **« Anna coûte cher »**
+et **« le trajet vers Mainz coûte cher, et Anna le conduit »**. Le premier
+énoncé finit dans une évaluation de personne ; le second dans une décision de
+planification.
+
+### Le danger précis que l'unité ferme
+
+Si les occupants sont inconnus, la tentation est de **diviser par 1** — et le
+conducteur porte tout. Ce n'est pas une approximation prudente : c'est une
+**imputation, silencieuse, à une personne nommée**.
+
+C'est G2 sous sa **sixième** forme — et la première où l'inconnu ne fausse
+pas un classement, mais **désigne un coupable**.
+
+Le conducteur est compté **comme les autres** : en faire un cas à part serait
+exactement l'erreur que l'unité corrige.
+
+**Banc `u5-3` : 7 cas.**
+
+## Deux échecs de gate, deux diagnostics opposés
+
+Le gate est sorti **rouge**. J'aurais pu conclure vite ; les deux causes
+étaient différentes.
+
+**① `i18n.logik` — le mien.** Un banc que je ne connaissais pas balaie
+**tout mot allemand né dans la logique** et exige ses cinq traductions. Il a
+nommé exactement deux chaînes, les miennes. C'est I6 appliqué
+automatiquement, et c'est le genre de garde que j'aurais dû chercher avant
+d'écrire. 10 traductions ajoutées.
+
+**② `audit.last-200` — pas le mien.** « 100→200 a multiplié l'effort par
+9,9 » sur `allEinsaetze`, que je n'ai pas touchée. Rejoué **seul, machine au
+repos : 6/6 vert.** C'était la contention CPU de mon propre gate tournant en
+tâche de fond.
+
+> Un test de performance qui tourne pendant qu'autre chose calcule ne mesure
+> pas le code, il mesure la machine. **Même leçon qu'hier avec G11** — sauf
+> qu'hier j'avais conclu à un défaut, et qu'aujourd'hui j'ai vérifié avant.
+
+**GATE final, machine au repos : 6657 tests / 394 fichiers · `LINT_EXIT=0`.**
