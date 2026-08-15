@@ -6,39 +6,41 @@
 
 ## CURSEUR
 
-**E0…E6 ✅ · E7 ✅ CLOSE → ENTRER DANS E8.**
+**E0…E7 ✅ · E8 ✅ CLOSE → ENTRER DANS E9, LA DERNIERE.**
 
-**E8 = PREVISION CONTRE REALITE.** Trois unites :
+**E9 = L OPTIMISEUR.** Trois unites, puis **FINAL** :
 
-- **U8.1** — apres Abschluss, enregistrer **prevision vs realite** : heures,
-  kilometres, carburant, presence, cout.
-- **U8.2** — calculer les erreurs **systematiques** par Baustelle et
-  fonction, p. ex. `Frankfurt : temps sous-estime de 12 % depuis 4 mois`.
-- **U8.3** — toute correction des futures previsions utilise un coefficient
-  **visible et reinitialisable**. **Pas d apprentissage opaque.**
+- **U9.1** — l optimiseur ne travaille QUE sur les Schichten dont les donnees
+  sont assez completes. Les autres vont dans une liste `nicht bewertbar`
+  **avec leurs causes**. ⚠️ `schichtKosten` (U5.1) rend deja `vollstaendig`
+  et `fehlend[]` : c est exactement le filtre. Reutiliser.
+- **U9.2** — presenter les optimisations **une par une**, avec le gain ET les
+  consequences humaines : `4 EUR economises / 6 confirmations a redemander`.
+  ⚠️ Le second chiffre est le plus important — c est lui qui empeche
+  d accepter machinalement.
+- **U9.3** — **JAMAIS d application automatique.** Le bouton dit
+  `Losungen vorschlagen`, pas `Probleme automatisch losen`. L Einsatzleiter
+  choisit.
 
-⚠️ U8.3 est la suite directe de U7.4 : un coefficient qui corrige en silence
-est exactement le « classement qui change sans qu on sache pourquoi », mais
-sans meme un humain a qui l attribuer. Il doit s afficher, se dater et se
-remettre a zero.
+### Ce que E8 a laisse
 
-### Ce que E7 a laisse
+Les trois unites sont posees et **inertes**. Trois seuils sont poses dans le
+code (**5 mesures · 70 % de sens commun · 5 % d amplitude**) : ce sont des
+CHOIX, nommes et exportes pour qu un changement soit une decision.
 
-Les quatre unites sont posees et **inertes** : rien n appelle encore
-`gewichteFuer`. Le branchement au vrai classement (`kandidatScore` /
-`scoreBeitraege`) demande de leur passer un jeu de poids — c est un
-changement de signature sur 11 sites, du meme ordre que n155.
-
-**G2 a desormais SEPT formes.** La septieme (`unantastbareGruende`) est la
-seule ou l adversaire de la regle n est pas le hasard mais une **volonte**.
+⚠️ **Condition d entree pour l unite qui affichera E8** : `systematischeFehler`
+groupe par ce que l appelant veut. Grouper par PERSONNE produirait « Anna
+depasse ses horaires de 12 % » — une note de personne calculee en douce,
+exactement ce que D1 et U2.2 ont passe une etape a empecher. Ca doit rester
+une decision explicite.
 
 ## ÉTAT VÉRIFIÉ (pas supposé)
 
 | | |
 |---|---|
-| Suite | **6739 tests / 404 fichiers, 0 échec** · `LINT_EXIT=0` |
+| Suite | **6765 tests / 407 fichiers, 0 échec** · `LINT_EXIT=0` |
 | i18n | 8/8, ni trou ni doublon |
-| Prod | build **`Pq6vhwWq`**, `https://josan-cockpit.de` |
+| Prod | build **`DpOFgiPT`**, `https://josan-cockpit.de` |
 | Commit | `f74906f` (U4.2) · branche `v2-socle` · arbre propre |
 | Défauts | **n155 libre** (n152, n153, n154 consommés) |
 | Profil | `master` / Administrator — **jamais changé** |

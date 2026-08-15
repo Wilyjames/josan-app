@@ -3449,3 +3449,68 @@ mon code alors qu'il mesure la machine. La première fois j'avais vérifié
 avant de conclure ; cette fois aussi.
 
 **i18n : 40 traductions.**
+
+---
+
+## ÉTAPE E8 — CLOSE
+
+| | |
+|---|---|
+| Unités | U8.1 prévision vs réalité · U8.2 le biais, pas l'accident · U8.3 le coefficient visible |
+| GATE | `VITEST_EXIT=0` — **6765 tests / 407 fichiers** · `LINT_EXIT=0` |
+| Build | `DpOFgiPT`, déployé |
+| i18n | 40 traductions |
+
+### Sécurité (fil unique, I9)
+
+**0** occurrence d'E/S dans les lignes ajoutées.
+
+Le point propre à E8 est d'un autre ordre, et il vaut d'être nommé : cette
+étape produit des **jugements sur des lieux et des fonctions** — « Frankfurt
+sous-estime le temps ». Ce n'est pas une donnée personnelle, mais c'est à un
+pas de l'être : le même mécanisme appliqué à un `ref.mitarbeiter` produirait
+« Anna dépasse ses horaires de 12 % », c'est-à-dire une **note de personne
+calculée en douce**, exactement ce que D1 et U2.2 ont passé une étape à
+empêcher.
+
+`systematischeFehler` ne l'interdit pas — l'appelant choisit son
+regroupement. **C'est donc une condition d'entrée de l'unité qui l'affichera,
+inscrite ici et dans la capsule :** grouper par personne demande une décision
+explicite, pas un paramètre qu'on passe sans y penser.
+
+### Gardes rejouées
+
+| Garde | Résultat |
+|---|---|
+| **G1** une seule porte | ✅ 0 rivale vivante |
+| **G2** l'inconnu n'obtient rien | ✅ **huitième forme** |
+| **G8** l'homonyme | ✅ 0 collision |
+| **G11** frappe sans E/S | E8 ne touche aucun chemin de rendu ; mesurée à E5. Écrit plutôt que rejoué sans raison. |
+
+### La huitième forme de G2 — celle qui s'apprend
+
+| forme | unité | ce que l'inconnu n'obtient pas |
+|---|---|---|
+| le total troué | U0.3 | il ne se compare pas |
+| la note absente | U2.3 | elle ne vaut pas 100 |
+| le cas non jugeable | U3.2 | il ne se ferme pas |
+| la distance absente | U4.1 | elle ne vaut pas 0 km |
+| la moyenne maison | U5.2 | elle ne classe pas |
+| les occupants inconnus | U5.3 | ils n'imputent à personne |
+| le verrou | U7.3 | il ne se pondère pas |
+| **la mesure manquante** | **U8.1** | **elle ne devient pas un écart — donc elle ne s'apprend pas** |
+
+Les sept premières empêchent une **conclusion** fausse. La huitième empêche
+un **apprentissage** faux — et un apprentissage faux se corrige tout seul dans
+la mauvaise direction, indéfiniment.
+
+### Ce que E8 a demandé de décider
+
+Trois seuils sont posés dans le code : **5 mesures**, **70 % de sens
+commun**, **5 % d'amplitude**. Aucun n'est déduit d'un principe — ce sont des
+choix. Ils sont nommés, exportés et relisibles à un seul endroit, pour qu'un
+changement soit une décision et non un glissement.
+
+C'est la même exigence que le barème de E7, appliquée aux seuils de E8 :
+> Un nombre qui décide et qu'on ne peut pas retrouver n'est pas un réglage,
+> c'est une opinion enterrée dans du code.
