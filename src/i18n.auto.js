@@ -1,6 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Strecken verworfen — Adresse geändert": "trajets abandonnés — adresse modifiée",
     "nichts zu berechnen": "rien à calculer",
     "keine Baustellen-Adresse hinterlegt": "aucune adresse de chantier enregistrée",
     "Ohne Baustellen-Adresse kann keine Entfernung berechnet werden": "sans adresse de chantier, aucune distance ne peut être calculée",
@@ -4305,6 +4306,7 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Strecken verworfen — Adresse geändert": "routes discarded — address changed",
     "nichts zu berechnen": "nothing to compute",
     "keine Baustellen-Adresse hinterlegt": "no site address recorded",
     "Ohne Baustellen-Adresse kann keine Entfernung berechnet werden": "without a site address no distance can be computed",
@@ -8609,6 +8611,7 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Strecken verworfen — Adresse geändert": "güzergâhlar iptal edildi — adres değişti",
     "nichts zu berechnen": "hesaplanacak bir şey yok",
     "keine Baustellen-Adresse hinterlegt": "kayıtlı şantiye adresi yok",
     "Ohne Baustellen-Adresse kann keine Entfernung berechnet werden": "şantiye adresi olmadan mesafe hesaplanamaz",
@@ -12913,6 +12916,7 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Strecken verworfen — Adresse geändert": "trasy odrzucone — adres zmieniony",
     "nichts zu berechnen": "nie ma czego liczyć",
     "keine Baustellen-Adresse hinterlegt": "brak zapisanego adresu budowy",
     "Ohne Baustellen-Adresse kann keine Entfernung berechnet werden": "bez adresu budowy nie można obliczyć odległości",
@@ -17217,6 +17221,7 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Strecken verworfen — Adresse geändert": "trasee eliminate — adresă modificată",
     "nichts zu berechnen": "nimic de calculat",
     "keine Baustellen-Adresse hinterlegt": "nicio adresă de șantier înregistrată",
     "Ohne Baustellen-Adresse kann keine Entfernung berechnet werden": "fără adresa șantierului nu se poate calcula distanța",

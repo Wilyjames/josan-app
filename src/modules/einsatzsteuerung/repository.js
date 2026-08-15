@@ -27,7 +27,7 @@
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
-import { matrixSchreiben, distanzSchluessel } from "./logic.js";
+import { matrixSchreiben, distanzSchluessel, adresseAktualisieren } from "./logic.js";
 
 export const DISTANZ_KEY = "state:distanzmatrix";
 export const DISTANZ_QK = ["einsatzsteuerung", "distanzmatrix"];
@@ -84,6 +84,29 @@ const _roh = {
       akteur, ref: null, details: { anzahl: liste.length } });
     invalidiere();
     return liste.length;
+  },
+
+  /** UNE ADRESSE A CHANGÉ — on retire ce qui la mentionne.
+   *
+   *  On passe par `adresseAktualisieren` (U4.3) plutôt que de filtrer les clés
+   *  ici : c'est LUI qui sait ce qu'une adresse touche, et il le sait par
+   *  `matrixInvalidieren`, la même fonction qui a servi à ranger. Refaire ce
+   *  choix dans l'appelant serait une seconde règle sur la même question —
+   *  elles auraient fini par ne plus s'accorder, et le désaccord aurait
+   *  laissé derrière lui des distances calculées depuis un ancien domicile.
+   *
+   *  On ne recalcule rien : une case ABSENTE se redemande (`fehlendeStrecken`
+   *  la remet dans la file). Une case FAUSSE, non — elle a l'air juste. */
+  async adresseGeaendert({ alt, neu }, akteur) {
+    const vorher = await _roh.lesen();
+    const r = adresseAktualisieren(vorher, { alt, neu });
+    if (!r.geaendert || !r.entfernt.length) return 0;
+    await sSet(DISTANZ_KEY, { eintraege: r.matrix });
+    await logEreignis({ domaene: "einsatzsteuerung", aktion: "distanzen_veraltet",
+      akteur, ref: null,
+      details: { alt, neu, anzahl: r.entfernt.length } });
+    invalidiere();
+    return r.entfernt.length;
   },
 
   /** Retire les cases dont la clé satisfait le prédicat.

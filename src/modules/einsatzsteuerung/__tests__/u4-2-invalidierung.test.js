@@ -169,4 +169,39 @@ describe("U4.2 — invalidation ciblée, jamais en bloc", () => {
     expect(deux.entfernt).toHaveLength(0);
     expect(deux.unveraendert).toBe(un.unveraendert);
   });
+
+  it("F-BRANCHE - la porte du depot appelle bien l unite, pas un filtre maison", async () => {
+    // POURQUOI CE BANC EXISTE, alors que l unite est deja prouvee au-dessus.
+    //
+    // Ma premiere version de l appelant filtrait les cles A LA MAIN
+    // (`k.includes(schluesselTeil(alt))`) au lieu de passer par
+    // `adresseAktualisieren`. Ca marchait. Et c est justement le probleme :
+    // deux regles sur la meme question, dont une seule est benchee. Le jour
+    // ou `matrixInvalidieren` change d avis — sur les paires bau_bau, sur la
+    // normalisation — le filtre maison serait reste en arriere, et il aurait
+    // laisse derriere lui des distances calculees depuis un ancien domicile.
+    //
+    // Un banc sur l unite ne dit rien de QUI l appelle. Celui-ci verifie le
+    // contrat de la porte : meme entree, meme sortie que l unite.
+    const { adresseAktualisieren } = await import("../logic.js");
+    const src = await import("node:fs").then((fs) =>
+      fs.readFileSync("src/modules/einsatzsteuerung/repository.js", "utf8"));
+
+    expect(src, "le depot doit appeler l unite").toContain("adresseAktualisieren(");
+    // Et il ne doit PAS refaire le choix des cles lui-meme.
+    expect(src, "aucun filtre de cle maison dans le depot")
+      .not.toMatch(/includes\(\s*schluesselTeil/);
+
+    // Le contrat, sur une matrice reelle : ce que l unite retire, la porte le
+    // retire — ni plus, ni moins.
+    const m = plein();
+    const r = adresseAktualisieren(m, { alt: DOM_A, neu: "Neue Str. 1, 55232 Alzey" });
+    expect(r.geaendert).toBe(true);
+    expect(r.entfernt.length).toBeGreaterThan(0);
+    for (const k of r.entfernt) expect(m[k], "la case existait avant").toBeDefined();
+    for (const k of r.entfernt) expect(r.matrix[k], "et elle est partie").toBeUndefined();
+    // Les autres n ont pas bouge : on ne reconstruit jamais en bloc.
+    const restants = Object.keys(m).filter((k) => !r.entfernt.includes(k));
+    for (const k of restants) expect(r.matrix[k]).toEqual(m[k]);
+  });
 });

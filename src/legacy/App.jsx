@@ -28,7 +28,7 @@ import OfflineLeiste from "../components/OfflineLeiste.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";
 // U0.1 — l'identifiant sur la Schicht. Le monolithe n'appelle que : il ne
 // décide ni quel identifiant écrire, ni comment lire une cellule ancienne.
-import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , scoreBeitraege , schichtKosten, kostenText, kostenZeilen, LAGE , optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, systematischeFehler, ACHSE, ACHSE_LABEL , aktion, AKTION_ART, simulationAnlegen, simulationMarkieren, uebernahmePlan, uebernahmeBericht, nurLesefaehigkeiten , STRATEGIE, STRATEGIE_LABEL, gewichteFuer , gewichteBasis , verbrauchJe100, kraftstoffKosten, planungsDistanz, MATRIX_ART , optimierungVorschlag, optimierungenEinzeln, optimierungText , korrekturFaktor, korrekturText , benachrichtigungenBuendeln, benachrichtigungText , systematikText, distanzAnzeige , optimierungAnnehmen, optimierungAblehnen } from "../modules/einsatzsteuerung/logic.js";
+import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , scoreBeitraege , schichtKosten, kostenText, kostenZeilen, LAGE , optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, systematischeFehler, ACHSE, ACHSE_LABEL , aktion, AKTION_ART, simulationAnlegen, simulationMarkieren, uebernahmePlan, uebernahmeBericht, nurLesefaehigkeiten , STRATEGIE, STRATEGIE_LABEL, gewichteFuer , gewichteBasis , verbrauchJe100, kraftstoffKosten, planungsDistanz, MATRIX_ART , optimierungVorschlag, optimierungenEinzeln, optimierungText , korrekturFaktor, korrekturText , benachrichtigungenBuendeln, benachrichtigungText , systematikText, distanzAnzeige , optimierungAnnehmen, optimierungAblehnen  } from "../modules/einsatzsteuerung/logic.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";
@@ -2542,7 +2542,16 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     mut(w=>{const b=w.blocks[bi];
     for(let d=0;d<7;d++)if(b.titles[d]||b.days[d].uhrzeit||b.days[d].kunde||b.days[d].anr)b.titles[d]=val;
     if(!b.titles.some(Boolean))b.titles[0]=val;});};
-  const setAddr=(bi,v)=>mut(w=>{w.blocks[bi].addr=v;});
+  const setAddr=(bi,v)=>{
+    const alt=week&&week.blocks[bi]&&week.blocks[bi].addr;
+    mut(w=>{w.blocks[bi].addr=v;});
+    // MEME REGLE DE L'AUTRE COTE. Une Baustelle qui demenage perime TOUS les
+    // trajets qui y menent — et il y en a un par salarie, pas un seul.
+    {
+      distanzRepository.adresseGeaendert({alt,neu:v},"stammdaten")
+        .then(n2=>{if(n2)toast(`${n2} ${tt("Strecken verworfen — Adresse geändert")}`,"warn");})
+        .catch(e=>console.warn("[distanz] invalidierung",e));
+    }};
   const toggleDay=async(bi,d)=>{
     const b0=week.blocks[bi];const D0=b0&&b0.days[d];if(!b0)return;
     const aktiv=!!(D0.uhrzeit||D0.kunde||D0.anr);
@@ -7185,8 +7194,28 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
   // Seuls Administrator, GF et Teamleiter changent les règles d'exploitation
   // (Wortlaut) : une bascule ici bloque ou débloque toute la planification.
   const darfRegelnAendern=DARF_RECHTE_AENDERN.includes(drole);
-  const upd=(i,f,v)=>{const list=sd.mitarbeiter.slice();list[i]={...list[i],[f]:f==="tel"?normTel(v):v};
-    setStammdaten({...sd,mitarbeiter:list});};
+  const upd=(i,f,v)=>{const list=sd.mitarbeiter.slice();
+    const alt=list[i]&&list[i][f];
+    list[i]={...list[i],[f]:f==="tel"?normTel(v):v};
+    setStammdaten({...sd,mitarbeiter:list});
+    // U4.3 · UNE ADRESSE QUI CHANGE PERIME SES DISTANCES.
+    // Tant que la matrice etait vide, ca ne se voyait pas. Maintenant qu'elle
+    // se remplit, une adresse modifiee laisserait derriere elle des trajets
+    // calcules depuis l'ANCIEN domicile — et l'assistant classerait la
+    // personne d'apres l'endroit ou elle habitait AVANT.
+    //
+    // Le pire de ce defaut est qu'il ne ressemble pas a un defaut : le nombre
+    // est la, il est precis, il porte meme `gemessen`. Il repond juste a une
+    // question qu'on ne pose plus.
+    //
+    // `adresseAktualisieren` ne recalcule rien — il RETIRE. Une case absente
+    // se redemande (`fehlendeStrecken` la remet dans la file) ; une case
+    // fausse, non.
+    if(f==="start"){
+      distanzRepository.adresseGeaendert({alt,neu:v},"stammdaten")
+        .then(n2=>{if(n2)toast(`${n2} ${tt("Strecken verworfen — Adresse geändert")}`,"warn");})
+        .catch(e=>console.warn("[distanz] invalidierung",e));
+    }};
   const add=()=>setStammdaten({...sd,mitarbeiter:[...sd.mitarbeiter,{id:uid(),name:"Neuer Mitarbeiter",start:"",tel:"",email:""}]});
   const del=async(i)=>{const m=sd.mitarbeiter[i];
     if(await frage({titel:tt("Mitarbeiter entfernen?"),text:m&&m.name,
