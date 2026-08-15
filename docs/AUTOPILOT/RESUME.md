@@ -2,9 +2,19 @@ PROTOCOL=v5.4
 PHASE=P1 (TESTS 1..100, ordre strict)
 CURSOR=TEST 9 — STAMMDATEN (4 clauses sur 6 jouees ; restent Zuschlaege et
   carburant, LUS seulement, jamais mesures a l'ecran)
-STATUS=EN COURS — session VIVANTE dans le panneau Browser (master, mode team).
-  Le WAIT_AUTH du 15.08 concernait le superviseur sans tete (coffre DPAPI),
-  PAS ce panneau : AUTH_PROBE passe, l'app rend le cockpit master.
+STATUS=WAIT_AUTH — le panneau Browser s'est rouvert sur un profil NEUF :
+  localStorage vide (0 cle), plus de jeton Supabase, ecran de connexion.
+  Rien n'est perdu cote donnees (la file d'attente etait vide, tout le
+  travail est commite/pousse/deploye/verifie). Il manque UNIQUEMENT la
+  session pour continuer a jouer a l'ecran.
+  ACTION WILFRID : se connecter dans le panneau Browser (e-mail + mot de
+  passe Josan), puis choisir le profil « Administrator ». Je ne saisis
+  JAMAIS d'identifiant — I1, sans exception.
+  ⚠ CAUSE PROBABLE, a ne pas refaire : pour forcer le nouveau chunk j'ai
+  desenregistre le service worker + vide les caches, puis le panneau a ete
+  rouvert (preview_start a rendu reused:false). Purger le SW coute la
+  session. Prefer : verifier le nom du chunk, et si l'ancien persiste,
+  recharger DEUX fois avant d'envisager la purge.
 LAST_CLOSED=TEST 8 + defauts n167 (WhatsApp) et n168 (retrait) — n168 deploye
   et re-mesure ce tick
 NEXT_DEFECT=n169
