@@ -28,7 +28,7 @@ import OfflineLeiste from "../components/OfflineLeiste.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";
 // U0.1 — l'identifiant sur la Schicht. Le monolithe n'appelle que : il ne
 // décide ni quel identifiant écrire, ni comment lire une cellule ancienne.
-import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , scoreBeitraege , schichtKosten, kostenText, kostenZeilen, LAGE , optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, ACHSE , aktion, AKTION_ART, simulationAnlegen, simulationMarkieren, uebernahmePlan, uebernahmeBericht, nurLesefaehigkeiten , STRATEGIE, STRATEGIE_LABEL, gewichteFuer , gewichteBasis , verbrauchJe100, kraftstoffKosten, planungsDistanz, MATRIX_ART , optimierungVorschlag, optimierungenEinzeln, optimierungText , korrekturFaktor, korrekturText , benachrichtigungenBuendeln, benachrichtigungText , systematikText, distanzAnzeige , optimierungAnnehmen, optimierungAblehnen  , vorschlagFestschreiben , systematikOhnePersonenurteil , fahrtKostenTeilen, streckenSumme, KOSTEN_LABEL, KOSTEN_ART, lageText , baremWechselText , korrigiertePrognose, schluesselKonflikt , prognoseGegenRealitaet, ACHSEN_REIHENFOLGE , abweichungGrundText , fahrtPosten, summe , letzteAntwort, beantwortetAberOffen } from "../modules/einsatzsteuerung/logic.js";
+import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , scoreBeitraege , schichtKosten, kostenText, kostenZeilen, LAGE , optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, ACHSE , aktion, AKTION_ART, simulationAnlegen, simulationMarkieren, uebernahmePlan, uebernahmeBericht, nurLesefaehigkeiten , STRATEGIE, STRATEGIE_LABEL, gewichteFuer , gewichteBasis , verbrauchJe100, kraftstoffKosten, planungsDistanz, MATRIX_ART , optimierungVorschlag, optimierungenEinzeln, optimierungText , korrekturFaktor, korrekturText , benachrichtigungenBuendeln, benachrichtigungText , systematikText, distanzAnzeige , optimierungAnnehmen, optimierungAblehnen  , vorschlagFestschreiben , systematikOhnePersonenurteil , fahrtKostenTeilen, streckenSumme, KOSTEN_LABEL, KOSTEN_ART, lageText , baremWechselText , korrigiertePrognose, schluesselKonflikt , prognoseGegenRealitaet, ACHSEN_REIHENFOLGE , abweichungGrundText , fahrtPosten, summe , letzteAntwort, beantwortetAberOffen , bascheVergleich } from "../modules/einsatzsteuerung/logic.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";
@@ -3322,6 +3322,35 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 })()}</div>
               {/* Wortlaut (30) : proposer ceux qui MATCHENT la fonction — et DIRE
                   qui a été écarté. Un filtre muet ferait croire à une pénurie. */}
+              {/* U2.4 · LES DEUX CLASSEMENTS COTE A COTE.
+                  D1-④ : « afficher les deux classements cote a cote et
+                  regarder ou ils divergent. S ils divergent partout, ce n est
+                  pas le nouveau qui est faux : c est que l ancien pilotait la
+                  maison depuis des mois. »
+
+                  ET LA COUVERTURE S AFFICHE AVEC LA DIVERGENCE, TOUJOURS.
+                  Sans les deux nombres, « 0 Platzwechsel » se lit « les deux
+                  systemes sont d accord » — alors qu il veut dire « ni l un ni
+                  l autre ne pilote quoi que ce soit ». Mesure du 14.08 : 0
+                  etoile sur 69, 3 evenements de notation. `GEWICHT.note = 8`
+                  multiplie zero pour tout le monde depuis toujours.
+
+                  Cette puce ne bascule rien. Elle mesure, et un humain lit. */}
+              {(()=>{
+                const kand=frei.map(n2=>{const m2=maByName(data.stammdaten,n2);
+                  if(!m2)return null;
+                  return{maId:m2.id,
+                    ereignisse:(notation.bewertungEreignisse||[])
+                      .filter(e=>e&&(e.maId===m2.id||e.mitarbeiterId===m2.id))};
+                }).filter(Boolean);
+                if(!kand.length)return null;
+                const v=bascheVergleich(kand,{alteNoten:noten});
+                return<div className="fns" style={{color:C.slate}}>
+                  🔬 {tt("Umstellung")}: {v.platzwechsel} {tt("Platzwechsel")}
+                  {" · "}{v.alteNotenGesetzt}/{kand.length} {tt("alte ★")}
+                  {" · "}{v.abdeckung.mitDaten}/{v.abdeckung.gesamt} {tt("mit Ereignissen")}
+                  {!v.dimensionAktiv&&` · ${tt("Dimension aus — zu wenig Abdeckung")}`}
+                </div>;})()}
               {zielFn&&<div className="fns" style={{color:C.prim,fontWeight:700}}>
                 🎓 {tt("Schein für")} {zielFn}
                 {befund.gefiltert>0?` · ${befund.gefiltert} ${tt("ohne Schein ausgeblendet")}`:""}

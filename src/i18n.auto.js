@@ -1,6 +1,11 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Umstellung": "Bascule",
+    "Platzwechsel": "changements de rang",
+    "alte ★": "anciennes ★",
+    "mit Ereignissen": "avec événements",
+    "Dimension aus — zu wenig Abdeckung": "dimension éteinte — couverture insuffisante",
     "Antwort zum Fall": "Réponse au cas",
     "Antwort": "Réponse",
     "Antwort festgehalten — der Fall bleibt offen": "réponse enregistrée — le cas reste ouvert",
@@ -4338,6 +4343,11 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Umstellung": "Switch-over",
+    "Platzwechsel": "rank changes",
+    "alte ★": "old ★",
+    "mit Ereignissen": "with events",
+    "Dimension aus — zu wenig Abdeckung": "dimension off — coverage too low",
     "Antwort zum Fall": "Answer to the case",
     "Antwort": "Answer",
     "Antwort festgehalten — der Fall bleibt offen": "answer recorded — the case stays open",
@@ -8675,6 +8685,11 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Umstellung": "Geçiş",
+    "Platzwechsel": "sıra değişikliği",
+    "alte ★": "eski ★",
+    "mit Ereignissen": "olaylı",
+    "Dimension aus — zu wenig Abdeckung": "boyut kapalı — kapsama yetersiz",
     "Antwort zum Fall": "Vakaya yanıt",
     "Antwort": "Yanıt",
     "Antwort festgehalten — der Fall bleibt offen": "yanıt kaydedildi — vaka açık kalıyor",
@@ -13012,6 +13027,11 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Umstellung": "Przełączenie",
+    "Platzwechsel": "zmiany miejsc",
+    "alte ★": "stare ★",
+    "mit Ereignissen": "ze zdarzeniami",
+    "Dimension aus — zu wenig Abdeckung": "wymiar wyłączony — zbyt małe pokrycie",
     "Antwort zum Fall": "Odpowiedź do sprawy",
     "Antwort": "Odpowiedź",
     "Antwort festgehalten — der Fall bleibt offen": "odpowiedź zapisana — sprawa pozostaje otwarta",
@@ -17349,6 +17369,11 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Umstellung": "Tranziție",
+    "Platzwechsel": "schimbări de loc",
+    "alte ★": "vechi ★",
+    "mit Ereignissen": "cu evenimente",
+    "Dimension aus — zu wenig Abdeckung": "dimensiune oprită — acoperire insuficientă",
     "Antwort zum Fall": "Răspuns la caz",
     "Antwort": "Răspuns",
     "Antwort festgehalten — der Fall bleibt offen": "răspuns înregistrat — cazul rămâne deschis",
