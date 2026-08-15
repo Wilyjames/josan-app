@@ -1371,7 +1371,7 @@ comme réussi.
 | clause du Wortlaut | état |
 |---|---|
 | création d'un Mitarbeiter | **PASS-JOUÉ** — « + Mitarbeiter », 69 → 70, la ligne « Neuer Mitarbeiter » apparaît et se renomme |
-| adresses, téléphones, dates | **ÉCHEC** → défaut **n°167** (corrigé, pas encore déployé) |
+| adresses, téléphones, dates | **ÉCHEC** → défaut **n°167** (corrigé, déployé, re-mesuré) |
 | fonctions et leurs tarifs | **NON JOUÉ** |
 | règles de Zuschläge | **LU seulement** — pas de mesure à l'écran |
 | consommation et prix carburant | **LU seulement** — pas de mesure à l'écran |
@@ -1391,7 +1391,7 @@ e-mail — délibérément, pour qu'aucune invitation ne parte).
 
 ---
 
-## DÉFAUT n°167 — **CORRIGÉ, NON DÉPLOYÉ** · 2026-08-15 · « le numéro était brut »
+## DÉFAUT n°167 — **CLOS** · 2026-08-15 · « le numéro était brut »
 
 IST, lu à l'écran dans « WER HAT NICHT BESTÄTIGT », KW 33, sur la fiche du
 salarié qui avait une Schicht non confirmée (numéro réel non repris ici) :
@@ -1438,9 +1438,19 @@ VRAIS `App.jsx` et `UnbestaetigtBoard.jsx`, commentaires retirés, appellent bie
 `waLink` avec la valeur brute — d'où la garde à la porte — et le lien d'appel
 `tel:+` garde son plus, là où il en faut un).
 
-État : lint EXIT=0, banc n167 vert (17 tests avec le banc voisin `kontakt`).
-**Pas encore déployé, donc pas encore re-mesuré à l'écran** — c'est la première
-chose à faire à la reprise.
+**RE-MESURE après déploiement** (chunk `index-D79ongTX.js` vérifié à l'écran),
+même écran, même semaine, même personne : le href du bouton WhatsApp est passé
+de `wa.me/0049…` à **`wa.me/49…`** — plus aucun lien commençant par `00` sur la
+page. Non-régression : n°164 tient (« Montag 10.08 – Sonntag 16.08.2026 », zéro
+chiffre soudé), file d'attente vide, console 0 erreur, profil master conservé.
+
+Ce qui n'est PAS prouvé, et que je n'ai pas voulu prouver : je n'ai pas cliqué
+« Alle erinnern » — cela enverrait une vraie relance à une vraie personne et
+ouvrirait 24 onglets. Le lien affiché est la preuve ; l'envoi ne se teste pas
+sur les gens.
+
+Chaîne : lint EXIT=0 · vitest **428 fichiers / 6948 tests** EXIT=0 · deploy
+EXIT=0 (Version a7a4670b) · re-mesuré en prod.
 
 INCIDENT DE MA PART, écrit ici parce qu'il compte : ma **première** version du
 correctif citait trois vrais numéros de portable — dans le commentaire de

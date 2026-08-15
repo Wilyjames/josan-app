@@ -12,18 +12,21 @@
     tick     ⛔ ARRÊT DEMANDÉ PAR WILFRID le 15.08 à 22h45, en plein TEST 9.
              La boucle est STOPPÉE (pas de ScheduleWakeup). Reprise = coller
              le contrat dans une fenêtre neuve.
-             ÉTAT EXACT À LA REPRISE — trois choses, dans cet ordre :
-             ① n°167 est CORRIGÉ et COMMITÉ mais **PAS DÉPLOYÉ** : lancer
-               `npm run deploy`, puis RE-MESURER à l'écran (Bestätigungen →
-               « Wer hat nicht bestätigt » → lire le href du bouton WhatsApp :
-               il ne doit plus commencer par wa.me/0049). Sans ça, la prod
-               garde 24 relances sur 29 qui partent dans le vide.
+             ÉTAT EXACT À LA REPRISE — deux choses :
+             ① n°167 est CLOS : corrigé, déployé (Version a7a4670b, chunk
+               index-D79ongTX.js) et re-mesuré à l'écran — le href est passé
+               de wa.me/0049… à wa.me/49…. Rien à reprendre là-dessus.
              ② TEST 9 est INTERROMPU, pas clos. Joué : création d'un MA,
                adresses/téléphones/dates (→ n°167). NON JOUÉ : fonctions et
                leurs tarifs, le RETRAIT et « ce qu'il emporte / ce qu'il
                laisse ». Zuschläge + carburant : seulement LUS dans le
                magasin, à confronter à l'écran (P8).
-             ③ P-TEST9-MA existe en production (Mitarbeiter n°70). Le
+             ③ CONSTAT non traité : dans les Stammdaten, 24 numéros sur 29
+               dorment encore au format `00…` et 5 au format `49…`. La porte
+               (waLink) les rattrape tous, donc rien n'est cassé — mais le
+               magasin reste mélangé. Le nettoyer toucherait la donnée de
+               personnes réelles : à décider avec Wilfrid, pas seul.
+             ④ P-TEST9-MA existe en production (Mitarbeiter n°70). Le
                retirer fait partie du TEST 9 lui-même — c'est la clause
                « ce qu'un retrait emporte ».
              ⚠ I2 — les 69 autres sont de VRAIES personnes : ne rien retirer
@@ -50,7 +53,7 @@
 ## État navigateur
 
     url      https://josan-cockpit.de · onglet « seed » seul
-    chunk    index-DVTeoxdW.js (déployé ce tick, vérifié à l'écran)
+    chunk    index-D79ongTX.js (déployé ce tick, vérifié à l'écran)
     OUTIL ⭐  langue = <select> du bandeau (Dispo) ; la vue Mitarbeiter a le
              SIEN, `select.ma-lang`. Traductions : i18n.auto.js est GÉNÉRÉ,
              i18n.js le fusionne PUIS applique un bloc CURÉ — toute correction
