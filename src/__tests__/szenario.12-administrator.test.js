@@ -217,7 +217,10 @@ describe("Szenario 12B — Administrator × Mitarbeiter : réparer", () => {
     const verlauf = await lnManagementRepository.verlaufListe();
     const loeschung = verlauf.find((e) => /geloescht/.test(e.aktion));
     expect(loeschung, "⑦ la suppression est au journal").toBeTruthy();
-    expect(loeschung.akteur, "⑧ avec son auteur").toBe("LN-Management");
+    // n°159 : « LN-Management » est un RÔLE. L'entrée reste imputable — le
+    // rôle est dans sa colonne — mais il n'occupe plus la case de la personne.
+    expect(loeschung.rolle, "⑧ avec le rôle qui a agi").toBe("LN-Management");
+    expect(loeschung.akteur, "…et une case QUI qui n'invente personne").toBe("System");
     expect(loeschung.ts, "…sa date").toBeTruthy();
     expect(new Date(loeschung.ts).toString()).not.toBe("Invalid Date");
 

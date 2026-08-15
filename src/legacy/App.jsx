@@ -2491,8 +2491,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // `vorschlagFestschreiben` fige les NOMBRES, pas seulement leur empreinte :
     // un ID seul obligerait a esperer qu'une table de baremes existe encore
     // dans six mois. Les poids, eux, se relisent tels quels.
+    // n°159 : l'acteur de session dit QUI ; `details.wer` garde le rôle qui a décidé.
     logEreignis({domaene:"einsatzsteuerung",aktion:"vorschlag_angenommen",
-      akteur:drole||"dispo",ref:`${week.tag}:${bi}:${d}`,
+      ref:`${week.tag}:${bi}:${d}`,
       details:vorschlagFestschreiben({wer:drole||"dispo",wann:isoDay(new Date()),
         strategie,gewichte,kandidat:n})});};
 
@@ -4005,7 +4006,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 const r=optimierungAblehnen(v,{wer:drole||"dispo",am:isoDay(new Date()),grund:a.text||""});
                 if(!r.ok){toast(tt("Ohne Motiv wird nichts abgelehnt"),"warn");return;}
                 logEreignis({domaene:"einsatzsteuerung",aktion:"optimierung_abgelehnt",
-                  akteur:drole||"dispo",ref:week.tag,details:r.abgelehnt});
+                  ref:week.tag,details:r.abgelehnt});
                 toast(tt("Abgelehnt — mit Motiv festgehalten"),"ok");}}>
               {tt("Ablehnen")}</button>}
           </span>))}

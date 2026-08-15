@@ -259,7 +259,11 @@ describe("Szenario 9B — Statistiker × terrain : d'où vient le déficit", () 
     });
     const verlauf = await lnManagementRepository.verlaufListe("statistik");
     expect(verlauf.length, "⑨ la décision est tracée").toBeGreaterThan(0);
-    expect(verlauf[0].akteur).toBe(ST);
+    // n°159 : « Statistiker » est un RÔLE, pas un « qui ». Il rejoint donc sa
+    // colonne, et la case de la personne ne l'invente pas — ce scénario ne
+    // déclare aucune session, elle dit donc « System ».
+    expect(verlauf[0].rolle, "⑩ le rôle qui a décidé").toBe(ST);
+    expect(verlauf[0].akteur, "…et la case QUI ne ment pas").toBe("System");
     expect(verlauf[0].ts, "…avec sa date").toBeTruthy();
 
     // ⑪⑫ il rédige un Bericht pour la GF — qui lit le DERNIER

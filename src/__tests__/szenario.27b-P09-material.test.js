@@ -412,7 +412,10 @@ describe("F · QR, corrections, audit & synchro (n°85)", () => {
     const bew = await ausgabeNeu(a.id);
     await repo.ausgabeStornieren(bew.id, MW, "Baustelle storniert");
     const v = await verlaufListe("material");
-    expect(v.some((e) => e.aktion === "ausgabe_storniert" && e.akteur === MW)).toBe(true);
+    // n°159 : « Material » est un RÔLE — il dit QUOI, pas QUI. Le storno
+    // reste imputable par sa colonne `rolle` ; `storniertVon` garde en plus
+    // la trace côté module.
+    expect(v.some((e) => e.aktion === "ausgabe_storniert" && e.rolle === MW)).toBe(true);
   });
   it("F8 · le cycle COMPLET : Ausgabe → Teilannahme → Rückgabe → Storno du reste", async () => {
     const a = await artikelNeu();

@@ -25,6 +25,7 @@
 // ============================================================
 import { sGet, sSet, sSeriell } from "./storage.js";
 import { queryClient } from "../data/queryClient.js";
+import { DISPO_ALLOW, DROLE_LABEL } from "./roles.js";
 
 export const EVENTLOG_KEY = "state:eventlog";
 export const EVENTLOG_ARCHIV_KEY = "state:eventlog_archiv";
@@ -50,6 +51,49 @@ const rid = () =>
     ? crypto.randomUUID()
     : "rid-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
 
+// ============================================================
+//  15.08 · DÉFAUT n°159 — LE JOURNAL DISAIT LE RÔLE DEUX FOIS ET LA
+//  PERSONNE ZÉRO FOIS.
+//
+//  Mesuré en production sur les 310 entrées vives : **64 seulement nomment
+//  quelqu'un**. Les autres portent un RÔLE dans la case « qui »
+//  (Administrator ×100, master ×20, Kraftstoff ×7, Geschäftsführung ×4,
+//  Einsatzleitung ×3, Fahrgemeinschaft ×2, Lohnbuchhaltung ×2), un
+//  sous-système (saat-panel ×60, geo ×30, stammdaten ×2), un identifiant brut
+//  (0c5fz6o, p99mdwp) — et deux fois **`[object Object]`**, un objet tombé
+//  tel quel dans le champ. À l'écran, cela donne « 👤 Administrator ·
+//  Administrator » : le rôle écrit deux fois, et personne.
+//
+//  Le cahier §1 demande « utilisateur ayant effectué l'action » ET son rôle :
+//  deux colonnes, deux valeurs. Quand l'appelant passe le rôle comme auteur,
+//  il n'en reste qu'une — et c'est la question « QUI ? » qui disparaît, celle
+//  pour laquelle un journal existe.
+//
+//  CAUSE, famille (ii) — une valeur que personne ne lit : l'acteur de session
+//  est déclaré (setVerlaufAkteur, à chaque login et à chaque changement de
+//  profil) et l'appelant l'écrasait avec `DROLE_LABEL[drole]`. Le bon geste
+//  existait pourtant trois lignes plus loin, dans PraesenzKontrolle :
+//  `const akteur = verlaufAkteur()?.name || null`.
+//
+//  La garde vit ICI et pas dans les vingt appelants : un rôle n'est jamais un
+//  auteur, et un objet ne devient jamais du texte. Ce qui n'est pas une
+//  personne s'efface au profit de l'acteur de session ; s'il n'y en a pas,
+//  « System » — jamais un rôle déguisé en quelqu'un.
+// ============================================================
+const ROLLEN_WORTE = new Set(
+  [...Object.keys(DISPO_ALLOW), ...Object.values(DROLE_LABEL), "dispo", "System"]
+    .map((s) => String(s).trim().toLowerCase()));
+
+/** Le nom d'une PERSONNE, ou null si l'appelant a passé autre chose. */
+export function akteurPerson(a) {
+  if (a == null) return null;
+  // un objet ne devient JAMAIS « [object Object] » : on y cherche la personne
+  if (typeof a === "object") return akteurPerson(a.name || a.email || null);
+  const s = String(a).trim();
+  if (!s) return null;
+  return ROLLEN_WORTE.has(s.toLowerCase()) ? null : s;
+}
+
 /** Écrit UNE entrée de Verlauf. Sérialisé sur la clé : deux modules qui
  *  tracent au même instant ne s'écrasent pas (leçon du scénario 16). */
 export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null, details = null,
@@ -59,8 +103,11 @@ export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null
     const ev = {
       id: rid(), ts: new Date().toISOString(),
       domaene, aktion,
-      akteur: akteur || (AKTEUR && AKTEUR.name) || "System",
-      rolle: rolle || (AKTEUR && AKTEUR.rolle) || null,
+      // n°159 : la personne d'abord ; un rôle passé par l'appelant ne la
+      // remplace pas — il rejoint `rolle`, sa vraie colonne.
+      akteur: akteurPerson(akteur) || (AKTEUR && AKTEUR.name) || "System",
+      rolle: rolle || (AKTEUR && AKTEUR.rolle)
+        || (akteurPerson(akteur) ? null : (typeof akteur === "string" ? akteur.trim() : null)) || null,
       ...(vorher != null || nachher != null ? { vorher, nachher } : {}),
       ...(grund ? { grund } : {}),
       ...(Array.isArray(dateien) && dateien.length ? { dateien } : {}),

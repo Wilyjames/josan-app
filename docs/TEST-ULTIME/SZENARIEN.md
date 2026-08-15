@@ -520,3 +520,93 @@ ne dit rien ; il faut faire N actes connus et vérifier N. Ici 10 actes → +5
 entrées, et les cinq manquantes étaient invisibles à toute lecture du journal
 lui-même. La seule mesure qui tranche est le DIFFÉRENTIEL d'un acte qu'on a
 soi-même posé.
+
+---
+
+## DÉFAUT n°159 — **CLOS** · 2026-08-15 · « le rôle deux fois, la personne zéro fois »
+
+Ouvert au tick précédent (TEST 5) et fermé ici : un défaut nommé n'attend pas,
+il ouvre le tick suivant. Ce n'est pas un TEST du spec — c'est la dette du
+TEST 5, payée avant d'aller plus loin.
+
+IST, mesuré dans le journal vif de production (310 entrées, lues par le pont) :
+**66 entrées seulement nomment quelqu'un.** Les autres portent, dans la case
+« qui » :
+* un **RÔLE** — Administrator ×100 · master ×20 · Kraftstoff ×7 ·
+  Geschäftsführung ×4 · Master ×4 · Einsatzleitung ×3 · Fahrgemeinschaft ×2 ·
+  Lohnbuchhaltung ×2 · einsatzleiter ×1 → **143 entrées** ;
+* un **sous-système** — saat-panel ×60 · geo ×30 · stammdaten ×2 ;
+* un **identifiant brut** — `0c5fz6o`, `p99mdwp` ;
+* et « Admin » ×7, mot ad hoc qui n'est le libellé d'aucun rôle.
+
+À l'écran : « 👤 Administrator · Administrator ». Le cahier §1 demande DEUX
+valeurs — « utilisateur ayant effectué l'action » ET son rôle. Quand
+l'appelant passe le rôle comme auteur, il n'en reste qu'une, et c'est la
+question QUI qui disparaît : celle pour laquelle un journal existe.
+
+**CORRECTION DE MON PROPRE INSTRUMENT** (leçon 6) : ma première sonde comptait
+aussi « [object Object] ×2 ». **C'était ma sonde, pas la donnée** — elle
+faisait `String(e.akteur)` sur un acteur stocké comme objet
+`{name:"wilfried_r@yahoo.fr", rolle:"master"}`, que l'écran affiche
+correctement. Le chiffre honnête est 66, pas 64, et l'accusation
+« [object Object] » est retirée.
+
+CAUSE, famille **(ii) — une valeur que personne ne lit** : l'acteur de session
+EST déclaré (`setVerlaufAkteur`, à chaque login et à chaque changement de
+profil) et l'appelant l'écrasait avec `DROLE_LABEL[drole]`. Le bon geste
+existait déjà dans `PraesenzKontrolle` : `verlaufAkteur()?.name` (leçon 5).
+
+SWEEP — le motif (« passer un rôle là où une personne est attendue ») vit dans
+une douzaine de composants : BaustellenPostfach, DatencenterView,
+DurchfuehrungBoard, FuhrparkBereich, FahrgemeinschaftBereich, FgVorschlaege,
+GfCockpit, MonatsAbschluss… Corriger douze appelants aurait laissé le
+treizième. **La garde vit donc au seul endroit que tous traversent**,
+`logEreignis` : un rôle n'est jamais un auteur — il rejoint sa colonne ; un
+objet ne devient jamais du texte — on y cherche la personne. Plus les deux
+appelants d'`App.jsx` (einsatzsteuerung ×2) qui écrasaient l'acteur sans
+raison, nettoyés ici.
+
+DÉCISION — **le passé n'est pas réécrit.** Les 143 entrées gardent leur
+libellé : « Nur Lesen: ein Verlauf wird nie korrigiert » est la règle que
+l'app affiche en tête de cet écran, et la rectification a son propre chemin —
+c'est l'objet du TEST 6. Motif : corriger un journal en masse détruirait
+exactement ce qui fait sa valeur.
+
+TROIS BANCS QUI FIGEAIENT LE DÉFAUT (leçon 7, appliquée à mes prédécesseurs) :
+`szenario.09` attendait `akteur === "Statistiker"`, `szenario.12`
+`=== "LN-Management"`, `szenario.27b` `=== "Material"` — ils vérifiaient qu'un
+rôle revenait bien dans la case de la personne. La référence étant le cahier
+§1 et non le banc, ils affirment désormais ce qui est vrai : le rôle est dans
+SA colonne, et la case QUI n'invente personne (« System » sans session).
+
+BANC n159 À DEUX ÉTAGES : **UNIT** (aucun libellé de rôle de l'app ne passe
+pour une personne — la liste vient de `DROLE_LABEL`/`DISPO_ALLOW`, jamais
+recopiée ; une personne passe ; un objet livre son nom ; un rôle passé en
+auteur REJOINT `rolle` ; avec session c'est la personne qui est écrite ; un
+sous-système reste nommé). **KETTE** (le vrai `materialRepository` écrit, le
+vrai `verlaufListe` relit, et la case QUI ne contient aucun libellé de
+`DROLE_LABEL` ; `App.jsx` ne passe plus `drole`/`DROLE_LABEL` comme auteur ;
+et le geste juste de `PraesenzKontrolle` reste la convention de la maison).
+
+**RE-MESURE après déploiement** (chunk `index-Ddr6b33-.js` vérifié à l'écran) :
+le MÊME geste qu'au tick précédent — créer une Unterkunft — qui écrivait
+`akteur:"Administrator"`, écrit maintenant `akteur:"wilfried_r@yahoo.fr"`,
+`rolle:"master"`. Idem pour la suppression, avec son motif. À l'écran,
+verbatim : « 🏠 Unterkunft · geloescht · 15.08.2026, 20:12 · **👤
+wilfried_r@yahoo.fr · Administrator** · 💬 P-TEST6 — re-mesure n159, objet
+retire · 🗑 P-TEST6-Unterkunft ». Les deux colonnes disent enfin deux choses
+différentes. Non-régression voisine : les entrées Material du n°158 (19:58)
+sont intactes juste en dessous, avec leur avant → après. Journal 310 → 312 —
+deux actes, deux entrées. Console 0 erreur.
+
+Objets P-* laissés : **aucun** (P-TEST6-Unterkunft supprimée dans le tick).
+
+Chaîne : lint EXIT=0 · vitest **420 fichiers / 6865 tests** EXIT=0 — après un
+premier passage ROUGE à 3 échecs, les trois bancs fautifs corrigés puis
+re-joués (jamais de déploiement sur rouge) · deploy EXIT=0 (Version 22bd1c0e) ·
+re-mesuré en prod.
+
+LEÇON 21 — **quand douze appelants font la même faute, la faute n'est pas chez
+eux.** Corriger les douze aurait laissé le treizième arriver. La garde se pose
+à l'endroit que tous traversent — et elle se pose en RELISANT la bonne valeur,
+pas en interdisant la mauvaise.
