@@ -1360,6 +1360,110 @@ werden automatisch gesendet » n'est pas un texte : c'est un contrat, et il se
 vérifie comme une règle métier. Un message qui promet plus que le code ne tient
 est un défaut, même quand la donnée, elle, est sauve.
 
+---
+
+## TEST 9 — STAMMDATEN · **INTERROMPU** à la demande de Wilfrid · 2026-08-15
+
+⚠ Ce TEST n'est **pas** clos. Wilfrid a demandé l'arrêt en cours de tick. Voici
+exactement ce qui a été joué et ce qui ne l'a pas été — rien n'est présenté
+comme réussi.
+
+| clause du Wortlaut | état |
+|---|---|
+| création d'un Mitarbeiter | **PASS-JOUÉ** — « + Mitarbeiter », 69 → 70, la ligne « Neuer Mitarbeiter » apparaît et se renomme |
+| adresses, téléphones, dates | **ÉCHEC** → défaut **n°167** (corrigé, pas encore déployé) |
+| fonctions et leurs tarifs | **NON JOUÉ** |
+| règles de Zuschläge | **LU seulement** — pas de mesure à l'écran |
+| consommation et prix carburant | **LU seulement** — pas de mesure à l'écran |
+| ce qu'un retrait emporte, et ce qu'il laisse | **NON JOUÉ** |
+
+Ce qui a été LU dans `app:stammdaten` (à confronter à l'écran au prochain
+passage, P8 — une lecture du magasin n'est pas une preuve) : `verbrauch: 8`,
+`verbrauchBus: 12`, `preis: 2`, `zielStunden: 40` ; quatre règles de Zuschlag —
+Nachtzuschlag 25 % (23:00–06:00, actif), Sonntagszuschlag 50 % (actif),
+Feiertagszuschlag 125 % (actif), Samstagszuschlag 20 % (**inactif**) — et neuf
+jours fériés 2026. `loehne` ne porte que 4 entrées pour 70 salariés : à
+comprendre, ce n'est pas encore un constat.
+
+Objet P-* laissé : **P-TEST9-MA** (Mitarbeiter n° 70, Vahrenwalder Str. 7 ·
+30165 Hannover, tél. 495119876543, né le 17.05.1990, 30 j. de congés, sans
+e-mail — délibérément, pour qu'aucune invitation ne parte).
+
+---
+
+## DÉFAUT n°167 — **CORRIGÉ, NON DÉPLOYÉ** · 2026-08-15 · « le numéro était brut »
+
+IST, lu à l'écran dans « WER HAT NICHT BESTÄTIGT », KW 33, sur la fiche du
+salarié qui avait une Schicht non confirmée (numéro réel non repris ici) :
+
+> `href = https://wa.me/0049…`  ← le préfixe `00` est le défaut
+
+wa.me n'accepte que le format international **sans « + » et sans « 00 »**. Cette
+adresse ouvre une page d'erreur — et l'application affiche « Erinnerung
+gesendet ». Le planificateur croit avoir relancé son monde.
+
+Compté dans les Stammdaten de production : **29 salariés ont un numéro, 24
+commencent par `00`**, 5 par `49`, aucun ne porte de « + ». Donc **24 relances
+sur 29 partaient dans le vide** — et « Alle erinnern » ouvre un onglet par
+personne, ce qui en fait 24 pages d'erreur d'un seul clic.
+
+CAUSE, famille **(ii) — une valeur que personne ne lit.** `normTel()` vit UNE
+LIGNE au-dessus de `waLink()`, dans le même fichier, et fait exactement ce
+qu'il faut (`00…` → `49…`, `0…` → `49…`, retire `+` et espaces). Sur les
+**cinq** appelants de `waLink`, **trois** passaient la valeur brute
+(`App.jsx:4745`, `UnbestaetigtBoard.jsx:134` et `:257`) et **deux** la
+normalisaient (`App.jsx:5811` et `:7084`) : la même fonction avec deux
+contrats, c'est-à-dire aucun.
+
+SWEEP : les cinq appelants relevés un par un (ci-dessus). La garde ne se pose
+pas chez eux — c'est la **leçon 21**, quand plusieurs appelants font la même
+faute, la faute n'est pas chez eux — mais **à la porte** par où tous passent.
+`normTel` étant idempotent, les deux appelants qui faisaient déjà bien ne
+changent pas de résultat. `waHref` (kontakt.js) normalisait déjà : il reste
+juste, et le banc vérifie que les deux portes disent le même numéro.
+
+DÉCISION, motif : je n'ai **pas** réécrit les 24 numéros stockés. Ce sont les
+données de personnes réelles ; corriger la porte suffit, et c'est réversible
+(H2 / DECIDE 3). Le mélange `00…` / `49…` dans le magasin reste donc un constat
+à traiter séparément.
+
+BANC n167 À DEUX ÉTAGES : **UNIT** (le défaut d'origine rejoué — la version
+brute doit bien produire `wa.me/00…`, sinon le banc ne mesure rien ; les quatre
+écritures réelles du même abonné donnent un seul et même lien ; aucune forme
+réelle ne peut plus commencer par `00` ; la double normalisation ne change
+rien ; sans numéro on n'invente pas de destinataire ; le message reste encodé).
+**KETTE** (un extrait RÉEL de `app:stammdaten` traverse la chaîne et personne
+n'y reste injoignable ; `kontakt.js` et `format.js` disent le même numéro ; les
+VRAIS `App.jsx` et `UnbestaetigtBoard.jsx`, commentaires retirés, appellent bien
+`waLink` avec la valeur brute — d'où la garde à la porte — et le lien d'appel
+`tel:+` garde son plus, là où il en faut un).
+
+État : lint EXIT=0, banc n167 vert (17 tests avec le banc voisin `kontakt`).
+**Pas encore déployé, donc pas encore re-mesuré à l'écran** — c'est la première
+chose à faire à la reprise.
+
+INCIDENT DE MA PART, écrit ici parce qu'il compte : ma **première** version du
+correctif citait trois vrais numéros de portable — dans le commentaire de
+`format.js` et dans le banc. Le banc `stammdaten.test.js` (posé après
+l'incident du 08.08, où l'annuaire entier partait dans le bundle public) les a
+**refusés**, et la suite est passée au rouge. Il avait raison : ce qui compte
+dans ce défaut est la FORME du numéro, jamais les chiffres. Tous remplacés par
+des numéros inventés de même longueur et même préfixe. C'est la deuxième fois
+de la campagne qu'un garde-fou existant m'arrête — et la première fois qu'il
+me protège d'une fuite de données personnelles.
+
+LEÇON 33 — **une fonction appelée avec deux contrats n'en a aucun.** Trois
+appelants sur cinq passaient le brut, deux le propre, et rien ne le disait.
+Quand une même fonction accepte les deux, elle finit par recevoir le mauvais :
+la garde appartient à la porte, pas aux passants.
+
+LEÇON 34 — **une preuve ne se cite pas avec la donnée d'une personne.** Pour
+montrer qu'un lien est cassé, la forme suffit — `0049…` — et le numéro de
+quelqu'un n'a rien à faire dans un dépôt, pas même en commentaire, pas même
+dans un banc. Un garde-fou l'a vu avant moi.
+
+---
+
 LEÇON 32 — **un événement n'est pas un état.** `online` ne se produit qu'à la
 TRANSITION : une application qui démarre déjà en ligne ne le voit jamais. Pour
 tout travail laissé EN ATTENTE, la question n'est pas « qui le reprend quand la

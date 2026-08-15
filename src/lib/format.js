@@ -37,7 +37,29 @@ export function splitUhrzeit(u){const m=/^(\d{1,2}[:.]\d{2})\s*[-–]\s*(\d{1,2}
 export const fmtH=(min)=>`${Math.floor((min||0)/60)}:${String((min||0)%60).padStart(2,"0")}`;
 export const initials=(n)=>clean(n).split(" ").filter(Boolean).map(w=>w[0]).join("").slice(0,2).toUpperCase();
 export function normTel(t){let s=String(t||"").replace(/[+\s\-./()]/g,"");if(!s)return"";if(s.startsWith("00"))s=s.slice(2);else if(s.startsWith("0"))s="49"+s.slice(1);return s;}
-export function waLink(tel,msg){return tel?`https://wa.me/${tel}?text=${encodeURIComponent(msg)}`:`https://wa.me/?text=${encodeURIComponent(msg)}`;}
+// ============================================================
+//  TEST 9 · DÉFAUT n°167 — LE LIEN WHATSAPP ÉTAIT CONSTRUIT SUR UN NUMÉRO BRUT.
+//
+//  wa.me n'accepte QUE le format international sans « + » et sans « 00 » :
+//  wa.me/49XXXXXXXXX marche, wa.me/0049XXXXXXXXX non — la page s'ouvre sur
+//  une erreur, et l'app dit « Erinnerung gesendet ».
+//
+//  Mesuré en production le 15.08 : sur les 29 salariés qui ont un numéro,
+//  **24 sont enregistrés avec le préfixe 00**. Lu à l'écran, dans « Wer hat
+//  nicht bestätigt », le href commençait bien par wa.me/0049… Cinq appelants
+//  de waLink, trois passaient la valeur BRUTE, deux la normalisaient — la
+//  même fonction avec deux contrats.
+//  (Aucun numéro réel ici : le banc « stammdaten » interdit — à raison —
+//  qu'un portable de salarié figure dans un fichier livré, fût-ce en
+//  commentaire. C'est lui qui a attrapé ma première version.)
+//
+//  La garde se pose donc là où TOUS passent, et non chez chaque appelant
+//  (leçon 21 : quand plusieurs appelants font la même faute, la faute n'est
+//  pas chez eux). `normTel` est idempotent : normaliser deux fois ne coûte
+//  rien à ceux qui le faisaient déjà.
+// ============================================================
+export function waLink(tel,msg){const d=normTel(tel);
+  return d?`https://wa.me/${d}?text=${encodeURIComponent(msg)}`:`https://wa.me/?text=${encodeURIComponent(msg)}`;}
 export function slug(s){return clean(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
 export const uid=()=>Math.random().toString(36).slice(2,9);
 export function fmtCountdown(ms){const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5);

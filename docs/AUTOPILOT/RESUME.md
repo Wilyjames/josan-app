@@ -3,22 +3,31 @@
     campagne TEST-ULTIME v4 : contrat = docs/PROMPT-TEST-ULTIME-V4.md
     (TESTS 1..100 → chaînes K0..K12 → axes A1..A15 → matrice pleine)
     phase    P1 (TESTS 1..100, ordre strict)
-    cursorA  9            # TESTS 1..8 CLOS (n°155..n°165 corrigés, déployés)
-    nextN    167          # n166 posé ce jour (deux étages UNIT+KETTE)
+    cursorA  9            # TESTS 1..8 CLOS ; TEST 9 OUVERT, interrompu
+    nextN    168          # n167 posé ce jour (deux étages UNIT+KETTE)
     ledgerA  docs/TEST-ULTIME/SZENARIEN.md
     ledgerK  docs/TEST-ULTIME/KETTEN.md      (au HANDOFF-1, avec la matrice)
     ledgerB  docs/TEST-ULTIME/JOURNAL.md     (au HANDOFF-2)
     ketten   docs/TEST-ULTIME-KETTEN.md      (K1..K12 écrites, + règle matrice)
-    tick     TEST 8 CLOS et ses DEUX défauts fermés (n°165 accusation,
-             n°166 file au démarrage).
-             prochain : ⭐ TEST 9 — STAMMDATEN (spec l.340-348, à charger
-             VERBATIM) : création / modification / RETRAIT d'un Mitarbeiter,
-             adresses téléphones dates, fonctions et leurs tarifs, règles de
-             Zuschläge, consommation et prix carburant, « ce qu'un retrait
-             emporte et ce qu'il laisse ».
-             ⚠ I2 — les 69 Mitarbeiter sont de VRAIES personnes : ne rien
-             retirer ni modifier chez elles. Créer un P-TEST9-MA, jouer tout
-             le cycle sur LUI, et n'utiliser le retrait que sur lui.
+    tick     ⛔ ARRÊT DEMANDÉ PAR WILFRID le 15.08 à 22h45, en plein TEST 9.
+             La boucle est STOPPÉE (pas de ScheduleWakeup). Reprise = coller
+             le contrat dans une fenêtre neuve.
+             ÉTAT EXACT À LA REPRISE — trois choses, dans cet ordre :
+             ① n°167 est CORRIGÉ et COMMITÉ mais **PAS DÉPLOYÉ** : lancer
+               `npm run deploy`, puis RE-MESURER à l'écran (Bestätigungen →
+               « Wer hat nicht bestätigt » → lire le href du bouton WhatsApp :
+               il ne doit plus commencer par wa.me/0049). Sans ça, la prod
+               garde 24 relances sur 29 qui partent dans le vide.
+             ② TEST 9 est INTERROMPU, pas clos. Joué : création d'un MA,
+               adresses/téléphones/dates (→ n°167). NON JOUÉ : fonctions et
+               leurs tarifs, le RETRAIT et « ce qu'il emporte / ce qu'il
+               laisse ». Zuschläge + carburant : seulement LUS dans le
+               magasin, à confronter à l'écran (P8).
+             ③ P-TEST9-MA existe en production (Mitarbeiter n°70). Le
+               retirer fait partie du TEST 9 lui-même — c'est la clause
+               « ce qu'un retrait emporte ».
+             ⚠ I2 — les 69 autres sont de VRAIES personnes : ne rien retirer
+             ni modifier chez elles.
     OUTIL ⭐  COUPER LE RÉSEAU (v. TEST 8) : pas d'API navigateur ici. On
              remplace window.fetch (rejet `TypeError: Failed to fetch` sur
              /supabase/i), on redéfinit navigator.onLine, on émet `offline` —
@@ -83,6 +92,10 @@
 
 ## Objets P-* en production (nettoyage final)
 
+    TEST 9 : P-TEST9-MA, Mitarbeiter n°70 (adresse, tél., date de naissance,
+    30 j. de congés ; e-mail laissé VIDE exprès, pour qu'aucune invitation
+    ne parte). Son retrait EST une clause du TEST 9 — à jouer, pas à
+    expédier.
     TEST 8 : SEPT projets P-TEST8-A … P-TEST8-G dans `state:projekte` (le
     magasin était VIDE avant — il ne contient donc que mes objets), plus les
     entrées de Verlauf correspondantes. Suppression jouable depuis la fiche
@@ -177,4 +190,11 @@
     37 ⭐ un ÉVÉNEMENT n'est pas un ÉTAT : `online` ne se produit qu'à la
     TRANSITION, donc une app qui DÉMARRE en ligne ne le voit jamais. Pour
     tout travail en attente, demander qui le reprend AU DÉMARRAGE — un
-    écouteur d'événement ne couvre que la moitié des vies.
+    écouteur d'événement ne couvre que la moitié des vies ·
+    38 ⭐ une fonction appelée avec DEUX contrats n'en a aucun : 3 appelants
+    sur 5 passaient un numéro brut à `waLink`, 2 le normalisaient. La garde
+    appartient à la PORTE, pas aux passants (cf. leçon 21) ·
+    39 ⭐ ne jamais citer la donnée d'une PERSONNE pour prouver un défaut :
+    la forme suffit (`0049…`). Trois vrais portables étaient partis dans mon
+    commentaire et mon banc ; `stammdaten.test.js` les a refusés, et il a eu
+    raison. Un banc de confidentialité est un collègue, pas un obstacle.
