@@ -3353,3 +3353,319 @@ export function baremWechselText(eintrag, tt = (x) => x) {
   const det = e.geaendert.map((g) => `${g.schluessel} ${g.von} → ${g.nach}`).join(" · ");
   return `${kopf} — ${det}`;
 }
+
+// ============================================================
+//  E8 · U8.1 — CE QU'ON AVAIT PRÉVU, CE QUI A EU LIEU.
+//
+//  Contrat : « Après Abschluss, enregistrer PRÉVISION VS RÉALITÉ : heures,
+//  kilomètres, carburant, présence, coût. »
+//
+//  CE QUI EXISTE DÉJÀ, ET POURQUOI ÇA NE RÉPOND PAS.
+//  `abschluss/logic.js` tient un `schnappschuss` et un
+//  `abweichungZumSchnappschuss`. Mais il compare une PHOTO au MOIS QU'ELLE A
+//  PHOTOGRAPHIÉ — « le mois clôturé a-t-il bougé depuis ? ». C'est utile, et
+//  ce n'est pas la question de E8 : on veut savoir si ce qu'on avait PRÉVU
+//  ressemblait à ce qui a EU LIEU.
+//
+//  LE PIÈGE, ET C'EST LE PLUS IMPORTANT DE L'UNITÉ.
+//  Une prévision de 8 h face à une réalité INCONNUE donne un écart de… rien.
+//  Pas de zéro : de rien. Écrire « écart : −8 h » reviendrait à reprocher au
+//  plan une mesure qui n'a pas été prise. Et cet écart-là nourrirait ensuite
+//  un coefficient de correction (U8.3) qui déformerait les prévisions
+//  futures — sur la foi d'une donnée qui n'a jamais existé.
+//
+//  C'est G2 sous sa HUITIÈME forme, et la plus insidieuse : ici l'inconnu ne
+//  se contente pas de fausser un affichage, il **s'apprend**.
+//
+//  D'où : un axe dont l'un des deux côtés manque est `unbekannt` et
+//  `vergleichbar: false`. Il s'affiche — on veut voir qu'on ne sait pas —
+//  mais il ne compte dans aucune moyenne.
+// ------------------------------------------------------------
+
+export const ACHSE = {
+  STUNDEN: "stunden",
+  KILOMETER: "kilometer",
+  KRAFTSTOFF: "kraftstoff",
+  ANWESENHEIT: "anwesenheit",
+  KOSTEN: "kosten",
+};
+
+export const ACHSE_LABEL = {
+  [ACHSE.STUNDEN]: "Stunden",
+  [ACHSE.KILOMETER]: "Kilometer",
+  [ACHSE.KRAFTSTOFF]: "Kraftstoff",
+  [ACHSE.ANWESENHEIT]: "Anwesenheit",
+  [ACHSE.KOSTEN]: "Kosten",
+};
+
+export const ACHSEN_REIHENFOLGE = [
+  ACHSE.STUNDEN, ACHSE.KILOMETER, ACHSE.KRAFTSTOFF,
+  ACHSE.ANWESENHEIT, ACHSE.KOSTEN,
+];
+
+const zahlOderNull = (x) => (x == null || !Number.isFinite(Number(x)) ? null : Number(x));
+
+/** L'écart sur UN axe. Les deux côtés doivent être connus — sinon ce n'est
+ *  pas un écart, c'est une ignorance, et elle se dit comme telle. */
+export function achsenAbweichung(plan, ist, { lagePlan = LAGE.BERECHNET,
+  lageIst = LAGE.GEMESSEN } = {}) {
+  const p = zahlOderNull(plan), i = zahlOderNull(ist);
+  if (p == null || i == null) {
+    return { plan: p, ist: i, differenz: null, prozent: null,
+      lage: LAGE.UNBEKANNT, vergleichbar: false,
+      grund: p == null && i == null ? "beides_unbekannt"
+        : (p == null ? "keine_prognose" : "keine_messung") };
+  }
+  // Le maillon le plus faible commande, comme partout (U0.3).
+  const rang = Math.min(LAGE_RANG[lagePlan] ?? 0, LAGE_RANG[lageIst] ?? 0);
+  const lage = Object.keys(LAGE_RANG).find((k) => LAGE_RANG[k] === rang) || LAGE.UNBEKANNT;
+  const diff = Math.round((i - p) * 100) / 100;
+  return {
+    plan: p, ist: i, differenz: diff,
+    // Un pourcentage sur une prevision NULLE n'existe pas : diviser par zero
+    // donnerait « +infini % », qu un ecran afficherait sans sourciller.
+    prozent: p === 0 ? null : Math.round((diff / Math.abs(p)) * 1000) / 10,
+    lage, vergleichbar: darfRanken(lage), grund: "",
+  };
+}
+
+/** La ligne complète d'une Schicht close : cinq axes, chacun avec son état.
+ *
+ *  `ref` identifie CE qu'on compare (semaine, chantier, jour, fonction) —
+ *  sans quoi U8.2 ne pourrait pas regrouper, et une erreur systématique
+ *  resterait invisible dans la masse. */
+export function prognoseGegenRealitaet({ ref = null, plan = {}, ist = {}, lagen = {} } = {}) {
+  const achsen = {};
+  for (const a of ACHSEN_REIHENFOLGE) {
+    const l = lagen[a] || {};
+    achsen[a] = achsenAbweichung((plan || {})[a], (ist || {})[a], l);
+  }
+  const vergleichbare = ACHSEN_REIHENFOLGE.filter((a) => achsen[a].vergleichbar);
+  return {
+    ref: ref || null,
+    achsen,
+    // Ce qui MANQUE est nomme — un bilan qui ne dit pas ce qu il ignore
+    // laisse croire qu il a tout vu.
+    fehlend: ACHSEN_REIHENFOLGE.filter((a) => !achsen[a].vergleichbar)
+      .map((a) => ({ achse: a, name: ACHSE_LABEL[a], grund: achsen[a].grund })),
+    vollstaendig: vergleichbare.length === ACHSEN_REIHENFOLGE.length,
+    vergleichbareAchsen: vergleichbare.length,
+  };
+}
+
+// ============================================================
+//  E8 · U8.2 — UNE ERREUR SYSTÉMATIQUE N'EST PAS UN ÉCART.
+//
+//  Contrat : « Calculer les erreurs SYSTÉMATIQUES par Baustelle et fonction,
+//  par exemple : `Frankfurt : temps sous-estimé de 12 % depuis 4 mois`. »
+//
+//  LA DIFFÉRENCE EST TOUT LE SUJET.
+//  Une Schicht qui déborde de deux heures, c'est la vie. Le MÊME chantier qui
+//  déborde de 12 % pendant quatre mois, c'est une prévision fausse — et une
+//  chose qu'on peut corriger. Confondre les deux produit soit du bruit
+//  permanent, soit des corrections appliquées à des accidents.
+//
+//  TROIS GARDES, ET CHACUNE FERME UNE FAÇON DE SE TROMPER.
+//
+//  ① ASSEZ DE MESURES. Deux Schichten ne font pas une tendance. Sous le
+//     seuil, on ne dit rien — et on dit qu'on ne dit rien, plutôt que de
+//     laisser un chiffre s'afficher comme s'il valait quelque chose.
+//
+//  ② UN SENS COMMUN. Des écarts qui s'annulent (+30 %, −28 %, +25 %, −27 %)
+//     ont une moyenne proche de zéro et ne sont PAS un système : c'est de
+//     l'imprécision, pas un biais. On exige donc qu'une nette majorité
+//     pointe dans la même direction.
+//
+//  ③ LA MÉDIANE, PAS LA MOYENNE. Une Schicht catastrophique (+400 %) tirerait
+//     une moyenne à elle seule et inventerait un biais là où il n'y en a pas.
+//     La médiane résiste ; c'est exactement pour ça qu'elle est là (même
+//     raison qu'en U2.3).
+//
+//  ET CE QUI NE COMPTE PAS. Seuls les axes `vergleichbar` de U8.1 entrent :
+//  un écart bâti sur une mesure manquante ne doit pas devenir une tendance.
+//  Sans cette règle, l'unité apprendrait sur du vide — et U8.3 corrigerait
+//  les prévisions futures d'après.
+// ------------------------------------------------------------
+
+/** En dessous, on ne conclut pas. Réglable, mais posé ici pour être relu à
+ *  un seul endroit — et pour qu'un changement soit une décision. */
+export const SYSTEMATIK_MIN_PROBEN = 5;
+
+/** Part des écarts qui doivent pointer dans le même sens. En dessous, c'est
+ *  de l'imprécision, pas un biais. */
+export const SYSTEMATIK_EINIGKEIT = 0.7;
+
+/** Le seuil au-delà duquel un biais mérite d'être dit. Un système de 1 % est
+ *  vrai et sans intérêt : le signaler userait l'attention pour rien. */
+export const SYSTEMATIK_SCHWELLE_PROZENT = 5;
+
+/** Regroupe les lignes de U8.1 et cherche un BIAIS, pas un écart.
+ *
+ *  `schluesselVon(ref)` dit comment grouper — par Baustelle, par fonction,
+ *  ou par les deux. L'appelant choisit : ce n'est pas à cette fonction de
+ *  décider ce qui fait sens dans l'entreprise.
+ *
+ *  Rend une entrée par groupe, TOUJOURS — y compris ceux dont on ne peut
+ *  rien dire, avec leur motif. Un groupe qui disparaît parce qu'on n'a pas
+ *  assez de mesures se lit comme un groupe sans problème. */
+export function systematischeFehler(zeilen = [], {
+  achse = ACHSE.STUNDEN,
+  schluesselVon = (ref) => clean((ref || {}).baustelle),
+  minProben = SYSTEMATIK_MIN_PROBEN,
+  einigkeit = SYSTEMATIK_EINIGKEIT,
+  schwelle = SYSTEMATIK_SCHWELLE_PROZENT,
+} = {}) {
+  const gruppen = new Map();
+  for (const z of zeilen || []) {
+    const a = z && z.achsen && z.achsen[achse];
+    if (!a) continue;
+    const k = schluesselVon(z.ref);
+    if (!k) continue;
+    if (!gruppen.has(k)) gruppen.set(k, { gruppe: k, proben: [], verworfen: 0 });
+    const g = gruppen.get(k);
+    // SEULS les axes comparables entrent. Un ecart bati sur une mesure
+    // manquante ne doit pas devenir une tendance.
+    if (!a.vergleichbar || a.prozent == null) { g.verworfen++; continue; }
+    g.proben.push(a.prozent);
+  }
+
+  return [...gruppen.values()].map((g) => {
+    const n = g.proben.length;
+    if (n < minProben) {
+      return { ...g, n, systematisch: false, medianProzent: null, richtung: "",
+        einigkeit: null, grund: "zu_wenige_proben" };
+    }
+    const hoch = g.proben.filter((p) => p > 0).length;
+    const tief = g.proben.filter((p) => p < 0).length;
+    const anteil = Math.max(hoch, tief) / n;
+    const med = median(g.proben);
+    const richtung = med > 0 ? "unterschaetzt" : (med < 0 ? "ueberschaetzt" : "");
+    if (anteil < einigkeit) {
+      return { ...g, n, systematisch: false, medianProzent: med, richtung: "",
+        einigkeit: Math.round(anteil * 100) / 100, grund: "kein_gemeinsamer_sinn" };
+    }
+    if (Math.abs(med) < schwelle) {
+      return { ...g, n, systematisch: false, medianProzent: med, richtung,
+        einigkeit: Math.round(anteil * 100) / 100, grund: "unter_schwelle" };
+    }
+    return { ...g, n, systematisch: true, medianProzent: med, richtung,
+      einigkeit: Math.round(anteil * 100) / 100, grund: "" };
+  });
+}
+
+/** La phrase du contrat : « Frankfurt : temps sous-estimé de 12 % ».
+ *  Les libellés passent par `tt` ; les nombres et le nom du groupe non. */
+export function systematikText(befund, tt = (x) => x) {
+  const b = befund || null;
+  if (!b || !b.systematisch) return "";
+  const was = tt(ACHSE_LABEL[b.achse] || ACHSE_LABEL[ACHSE.STUNDEN]);
+  const wie = tt(b.richtung === "unterschaetzt" ? "unterschätzt" : "überschätzt");
+  return `${b.gruppe} : ${was} ${wie} ${tt("um")} ${Math.abs(b.medianProzent)} % (${b.n} ${tt("Messungen")})`;
+}
+
+// ============================================================
+//  E8 · U8.3 — UN COEFFICIENT VISIBLE, BORNÉ, ET QU'ON PEUT REMETTRE À ZÉRO.
+//
+//  Contrat : « Toute correction des futures prévisions doit utiliser un
+//  coefficient VISIBLE et RÉINITIALISABLE. PAS D'APPRENTISSAGE OPAQUE. »
+//
+//  POURQUOI CETTE UNITÉ EST LA PLUS DANGEREUSE DE E8.
+//  Les deux précédentes constatent. Celle-ci AGIT : elle modifie les
+//  prévisions futures. Un logiciel qui s'ajuste tout seul et sans le dire
+//  devient une boîte noire — et le jour où ses propositions dérivent,
+//  personne ne peut remonter à la cause, parce qu'il n'y a pas de geste
+//  humain à retrouver. C'est U7.4 en pire : là au moins il y avait quelqu'un
+//  à qui attribuer le changement.
+//
+//  TROIS DANGERS, TROIS GARDES.
+//
+//  ① L'EMPILEMENT. Si la prévision est déjà corrigée de +12 % et qu'on
+//     mesure encore +12 % d'écart sur la prévision CORRIGÉE, appliquer un
+//     second facteur donne +25 %, puis +40 %… Le coefficient diverge sans
+//     que rien ne signale l'emballement. Il REMPLACE donc, il ne se
+//     multiplie jamais — et il se calcule toujours contre la prévision
+//     BRUTE.
+//
+//  ② L'ABSENCE DE BORNE. Une mauvaise série (un chantier exceptionnel, une
+//     panne) produirait un facteur de 3 ou 4 qui ruinerait toute la
+//     planification. Le facteur est borné, et quand la borne mord, ELLE LE
+//     DIT — un plafond silencieux ferait croire à une mesure.
+//
+//  ③ L'OPACITÉ. Un facteur qui ne dit pas d'où il vient n'est pas
+//     contestable, donc jamais corrigé. Chacun porte son constat, son nombre
+//     de mesures et sa date. « 1,12 depuis le 15.08, sur 6 mesures à
+//     Frankfurt » se discute ; « 1,12 » ne se discute pas.
+//
+//  ET LA REMISE À ZÉRO EST UN GESTE, PAS UNE OPTION. `korrekturZuruecksetzen`
+//  rend exactement 1 — pas « la valeur d'avant », qui serait encore une
+//  mémoire. Remettre à zéro doit être une sortie complète.
+// ------------------------------------------------------------
+
+/** La borne. Au-delà, ce n'est plus une correction : c'est un autre métier,
+ *  et il faut un humain. */
+export const KORREKTUR_MAX = 1.5;
+export const KORREKTUR_MIN = 0.5;
+export const KORREKTUR_NEUTRAL = 1;
+
+/** Fabrique un coefficient DEPUIS un constat de U8.2 — jamais depuis un
+ *  écart isolé. Si le constat n'est pas systématique, il n'y a pas de
+ *  correction à faire : rendre `1` est la bonne réponse, et il le dit. */
+export function korrekturFaktor(befund, { am = "" } = {}) {
+  const b = befund || null;
+  if (!b || !b.systematisch || b.medianProzent == null) {
+    return { faktor: KORREKTUR_NEUTRAL, gruppe: (b && b.gruppe) || "", n: (b && b.n) || 0,
+      seit: isoVon(am) || "", begrenzt: false, aktiv: false,
+      grund: (b && b.grund) || "kein_befund" };
+  }
+  const roh = 1 + (b.medianProzent / 100);
+  const faktor = Math.min(KORREKTUR_MAX, Math.max(KORREKTUR_MIN, roh));
+  return {
+    faktor: Math.round(faktor * 1000) / 1000,
+    gruppe: b.gruppe, n: b.n, richtung: b.richtung,
+    seit: isoVon(am) || "",
+    // Quand la borne mord, ELLE LE DIT : un plafond silencieux ferait croire
+    // a une mesure.
+    begrenzt: roh !== faktor,
+    rohFaktor: Math.round(roh * 1000) / 1000,
+    aktiv: true, grund: "",
+  };
+}
+
+/** Applique la correction à une prévision BRUTE.
+ *
+ *  `prognoseRoh` est toujours la prévision NON corrigée — c'est ce qui
+ *  empêche l'empilement. Rend aussi la valeur brute, pour qu'un écran
+ *  puisse montrer les deux et que personne n'ait à croire sur parole. */
+export function korrigiertePrognose(prognoseRoh, korrektur) {
+  const p = (prognoseRoh == null || !Number.isFinite(+prognoseRoh)) ? null : +prognoseRoh;
+  const k = korrektur || { faktor: KORREKTUR_NEUTRAL, aktiv: false };
+  if (p == null) return { roh: null, korrigiert: null, faktor: k.faktor || KORREKTUR_NEUTRAL,
+    aktiv: false, grund: "keine_prognose" };
+  if (!k.aktiv || k.faktor === KORREKTUR_NEUTRAL)
+    return { roh: p, korrigiert: p, faktor: KORREKTUR_NEUTRAL, aktiv: false, grund: "" };
+  return {
+    roh: p,
+    korrigiert: Math.round(p * k.faktor * 100) / 100,
+    faktor: k.faktor, aktiv: true, gruppe: k.gruppe, n: k.n, seit: k.seit, grund: "",
+  };
+}
+
+/** La remise à zéro : un geste, une sortie complète. Pas « la valeur
+ *  d'avant » — qui serait encore une mémoire. */
+export const korrekturZuruecksetzen = (gruppe = "") => ({
+  faktor: KORREKTUR_NEUTRAL, gruppe: clean(gruppe), n: 0, seit: "",
+  begrenzt: false, aktiv: false, grund: "zurueckgesetzt",
+});
+
+/** La phrase qui rend le coefficient contestable. Sans elle, il n'est qu'un
+ *  nombre — et un nombre ne se discute pas. */
+export function korrekturText(k, tt = (x) => x) {
+  const x = k || null;
+  if (!x || !x.aktiv) return tt("Keine Korrektur — Prognose unverändert");
+  const teile = [`${tt("Korrektur")} ×${x.faktor}`];
+  if (x.gruppe) teile.push(x.gruppe);
+  if (x.n) teile.push(`${x.n} ${tt("Messungen")}`);
+  if (x.seit) teile.push(`${tt("seit")} ${x.seit}`);
+  if (x.begrenzt) teile.push(tt("begrenzt — Rohwert wäre") + ` ×${x.rohFaktor}`);
+  return teile.join(" · ");
+}

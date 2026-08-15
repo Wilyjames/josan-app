@@ -1,6 +1,14 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Anwesenheit": "Présence",
+    "unterschätzt": "sous-estimé",
+    "überschätzt": "surestimé",
+    "um": "de",
+    "Messungen": "mesures",
+    "Keine Korrektur — Prognose unverändert": "Aucune correction — prévision inchangée",
+    "Korrektur": "Correction",
+    "begrenzt — Rohwert wäre": "plafonné — la valeur brute serait",
     "Ausgewogen": "Équilibré",
     "Günstig": "Économique",
     "Wenigste Änderungen": "Le moins de changements",
@@ -4239,6 +4247,14 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Anwesenheit": "Attendance",
+    "unterschätzt": "underestimated",
+    "überschätzt": "overestimated",
+    "um": "by",
+    "Messungen": "measurements",
+    "Keine Korrektur — Prognose unverändert": "No correction — forecast unchanged",
+    "Korrektur": "Correction",
+    "begrenzt — Rohwert wäre": "capped — raw value would be",
     "Ausgewogen": "Balanced",
     "Günstig": "Cost-efficient",
     "Wenigste Änderungen": "Fewest changes",
@@ -8477,6 +8493,14 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Anwesenheit": "Devam",
+    "unterschätzt": "olduğundan az tahmin edildi",
+    "überschätzt": "olduğundan fazla tahmin edildi",
+    "um": "kadar",
+    "Messungen": "ölçüm",
+    "Keine Korrektur — Prognose unverändert": "Düzeltme yok — tahmin değişmedi",
+    "Korrektur": "Düzeltme",
+    "begrenzt — Rohwert wäre": "sınırlandı — ham değer şu olurdu",
     "Ausgewogen": "Dengeli",
     "Günstig": "Uygun maliyetli",
     "Wenigste Änderungen": "En az değişiklik",
@@ -12715,6 +12739,14 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Anwesenheit": "Obecność",
+    "unterschätzt": "niedoszacowany",
+    "überschätzt": "przeszacowany",
+    "um": "o",
+    "Messungen": "pomiarów",
+    "Keine Korrektur — Prognose unverändert": "Brak korekty — prognoza bez zmian",
+    "Korrektur": "Korekta",
+    "begrenzt — Rohwert wäre": "ograniczone — wartość surowa wyniosłaby",
     "Ausgewogen": "Zrównoważony",
     "Günstig": "Oszczędny",
     "Wenigste Änderungen": "Najmniej zmian",
@@ -16953,6 +16985,14 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Anwesenheit": "Prezență",
+    "unterschätzt": "subestimat",
+    "überschätzt": "supraestimat",
+    "um": "cu",
+    "Messungen": "măsurători",
+    "Keine Korrektur — Prognose unverändert": "Nicio corecție — prognoză neschimbată",
+    "Korrektur": "Corecție",
+    "begrenzt — Rohwert wäre": "plafonat — valoarea brută ar fi",
     "Ausgewogen": "Echilibrat",
     "Günstig": "Economic",
     "Wenigste Änderungen": "Cele mai puține schimbări",

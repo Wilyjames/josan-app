@@ -3347,3 +3347,105 @@ depuis. Et je l'ai refaite.
 
 > Ce qu'on a écrit dans ses notes, on ne l'a pas pour autant appris.
 > La seule chose qui l'a attrapée les deux fois, c'est le gate.
+
+---
+
+# E8 — PRÉVISION CONTRE RÉALITÉ
+
+## U8.1 — ce qu'on avait prévu, ce qui a eu lieu
+
+`abschluss/logic.js` tenait déjà un `schnappschuss` et un
+`abweichungZumSchnappschuss` — mais ils comparent une **photo au mois qu'elle
+a photographié** (« le mois clôturé a-t-il bougé depuis ? »). Ce n'est pas la
+question de E8.
+
+### Le piège, et c'est le plus important de l'unité
+
+Une prévision de 8 h face à une réalité **inconnue** donne un écart de… rien.
+Pas de zéro : de rien. Écrire « écart : −8 h » reviendrait à reprocher au plan
+une mesure qui n'a pas été prise.
+
+Et cet écart-là nourrirait ensuite le coefficient de U8.3, qui déformerait les
+prévisions futures — **sur la foi d'une donnée qui n'a jamais existé**.
+
+C'est G2 sous sa **huitième** forme, et la plus insidieuse : ici l'inconnu ne
+se contente pas de fausser un affichage, **il s'apprend**.
+
+Deux autres décisions : le maillon le plus faible commande l'état de l'écart
+(une prévision estimée face à une mesure réelle donne un écart estimé, qui
+s'affiche et ne prouve rien), et **une prévision à zéro ne produit pas
+« +∞ % »** — un pourcentage sur base nulle dominerait toutes les moyennes.
+
+**Banc `u8-1` : 9 cas.**
+
+## U8.2 — une erreur systématique n'est pas un écart
+
+Une Schicht qui déborde de deux heures, c'est la vie. Le **même** chantier qui
+déborde de 12 % pendant quatre mois, c'est une prévision fausse — et une chose
+qu'on peut corriger. Confondre les deux produit soit du bruit permanent, soit
+des corrections appliquées à des accidents.
+
+**Trois gardes, chacune fermant une façon de se tromper :**
+
+| garde | ce qu'elle empêche |
+|---|---|
+| **assez de mesures** (5) | conclure sur deux Schichten |
+| **un sens commun** (70 %) | prendre `+30, −28, +25, −27` pour un biais — c'est de l'imprécision |
+| **la médiane, pas la moyenne** | qu'une Schicht à `+400 %` invente un biais à elle seule |
+
+Et un quatrième garde-fou : **seuls les axes `vergleichbar` de U8.1 entrent**.
+Sans lui, l'unité apprendrait sur du vide.
+
+Enfin, un groupe dont on ne peut **rien** dire ne disparaît pas de la liste :
+un groupe qui s'efface faute de mesures se lit comme un groupe **sans
+problème**, ce qui est le contraire de ce qu'on veut dire.
+
+**Banc `u8-2` : 8 cas.**
+
+## U8.3 — un coefficient visible, borné, réinitialisable
+
+Les deux unités précédentes **constatent**. Celle-ci **agit** : elle modifie
+les prévisions futures. Un logiciel qui s'ajuste tout seul et sans le dire
+devient une boîte noire — et le jour où ses propositions dérivent, personne ne
+peut remonter à la cause, **parce qu'il n'y a pas de geste humain à
+retrouver**. C'est U7.4 en pire : là au moins il y avait quelqu'un à qui
+attribuer le changement.
+
+**Trois dangers, trois gardes :**
+
+**① L'empilement.** Si la prévision corrigée servait de base à la mesure
+suivante, `+12 %` deviendrait `+25 %`, puis `+40 %`… sans que rien ne signale
+l'emballement. La correction s'applique **toujours à la prévision brute**, et
+un nouveau constat **remplace** — il ne multiplie jamais.
+
+**② L'absence de borne.** Une mauvaise série produirait un facteur de 3 ou 4
+qui ruinerait toute la planification. Le facteur est borné à `[0,5 ; 1,5]` —
+et **quand la borne mord, elle le dit**, avec la valeur brute qu'elle a
+écrêtée. Un plafond silencieux ferait croire à une mesure.
+
+**③ L'opacité.** « 1,12 depuis le 15.08, sur 6 mesures à Frankfurt » se
+discute ; « 1,12 » ne se discute pas. Chaque coefficient porte son constat,
+son nombre de mesures et sa date.
+
+Et la remise à zéro rend **exactement 1** — pas « la valeur d'avant », qui
+serait encore une mémoire. Remettre à zéro doit être une sortie complète.
+
+**Banc `u8-3` : 9 cas**, dont un bout à bout : six mesures réelles → un
+constat → un coefficient → une prévision corrigée, **et à chaque étape ce qui
+a servi est nommé**.
+
+## Deux échecs de gate, tous deux dus au serveur de dev
+
+Le gate est sorti rouge sur `planung.test.js` et `stammdaten.test.js` — dont
+le garde-fou **« aucun numéro de portable dans le code livré »**, qu'on ne
+laisse pas passer sans regarder.
+
+Les deux étaient des **dépassements de délai** (5 s), pas des assertions : le
+second met 7,7 s à balayer l'arbre source, et le serveur de développement
+tournait en même temps. Rejoués seuls : **25/25**.
+
+C'est la **deuxième fois** dans cette campagne qu'un test de charge accuse
+mon code alors qu'il mesure la machine. La première fois j'avais vérifié
+avant de conclure ; cette fois aussi.
+
+**i18n : 40 traductions.**
