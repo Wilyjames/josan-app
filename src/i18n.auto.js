@@ -1,6 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Bereits eingeplant": "Déjà planifié",
     "Ersparnis unbekannt": "Économie inconnue",
     "gespart": "économisés",
     "Bestätigungen erneut einholen": "confirmations à redemander",
@@ -4253,6 +4254,7 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Bereits eingeplant": "Already scheduled",
     "Ersparnis unbekannt": "Saving unknown",
     "gespart": "saved",
     "Bestätigungen erneut einholen": "confirmations to request again",
@@ -8505,6 +8507,7 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Bereits eingeplant": "Zaten planlanmış",
     "Ersparnis unbekannt": "Tasarruf bilinmiyor",
     "gespart": "tasarruf",
     "Bestätigungen erneut einholen": "yeniden alınacak onay",
@@ -12757,6 +12760,7 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Bereits eingeplant": "Już zaplanowany",
     "Ersparnis unbekannt": "Oszczędność nieznana",
     "gespart": "zaoszczędzone",
     "Bestätigungen erneut einholen": "potwierdzeń do ponownego uzyskania",
@@ -17009,6 +17013,7 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Bereits eingeplant": "Deja planificat",
     "Ersparnis unbekannt": "Economie necunoscută",
     "gespart": "economisiți",
     "Bestätigungen erneut einholen": "confirmări de cerut din nou",

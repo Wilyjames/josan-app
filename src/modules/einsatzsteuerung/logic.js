@@ -1016,7 +1016,12 @@ export function meineAngaben(kontext, ma, { heute = new Date() } = {}) {
 export function scoreBeitraege(name, ctx = {}, opt = {}) {
   const { sd = {}, noten = {}, monatsMinuten = {}, wochenMinuten = {},
     qualis = [], arbzg = {}, verfuegbar = () => "" } = ctx;
-  const { datum = null, tag = null, funktion = null, adresse = null } = opt;
+  // E7 branchee : meme surcharge que `kandidatScore`, meme defaut. Les deux
+  // implementations doivent rester d accord — u2-1 F7 le verifie sur sept
+  // formes d options.
+  const { datum = null, tag = null, funktion = null, adresse = null,
+    gewichte = null, bereitsGeplant = false } = opt;
+  const G = gewichte || GEWICHT;
 
   const m = maByName(sd, name);
   const note = m ? +(noten[m.id] || 0) : 0;
@@ -1031,28 +1036,32 @@ export function scoreBeitraege(name, ctx = {}, opt = {}) {
   // L'ORDRE EST FIXE : on compare deux candidats ligne a ligne.
   const beitraege = [
     { code: "willArbeiten", text: "Hat sich gemeldet", wert: verfuegbar(name) || "",
-      gewicht: GEWICHT.willArbeiten,
-      punkte: verfuegbar(name) === "plus" ? GEWICHT.willArbeiten : 0 },
+      gewicht: G.willArbeiten,
+      punkte: verfuegbar(name) === "plus" ? G.willArbeiten : 0 },
     { code: "schein", text: "Schein für die Funktion", wert: scheinStand,
       gewicht: SCHEIN_GEWICHT[scheinStand] || 0, punkte: SCHEIN_GEWICHT[scheinStand] || 0 },
     { code: "naehe", text: "Nähe zur Baustelle", wert: adresse ? naehe((m && m.start) || "", adresse).stufe || "" : "",
       gewicht: nh, punkte: nh },
-    { code: "note", text: "Leistungsnote", wert: note, gewicht: GEWICHT.note,
-      punkte: note * GEWICHT.note },
-    { code: "satz", text: "Stundensatz", wert: satz, gewicht: GEWICHT.satz,
-      punkte: satz * GEWICHT.satz },
-    { code: "monatsLast", text: "Minuten im Monat", wert: wl, gewicht: GEWICHT.monatsLast,
-      punkte: wl * GEWICHT.monatsLast },
+    { code: "note", text: "Leistungsnote", wert: note, gewicht: G.note,
+      punkte: note * G.note },
+    { code: "satz", text: "Stundensatz", wert: satz, gewicht: G.satz,
+      punkte: satz * G.satz },
+    { code: "monatsLast", text: "Minuten im Monat", wert: wl, gewicht: G.monatsLast,
+      punkte: wl * G.monatsLast },
     { code: "zertifikat", text: "Abgelaufene Zertifikate", wert: exp,
-      gewicht: GEWICHT.zertifikatExpiriert, punkte: exp * GEWICHT.zertifikatExpiriert },
-    { code: "arbzg", text: "Arbeitszeit-Hinweise", wert: az, gewicht: GEWICHT.arbzgWarnung,
-      punkte: az * GEWICHT.arbzgWarnung },
+      gewicht: G.zertifikatExpiriert, punkte: exp * G.zertifikatExpiriert },
+    { code: "arbzg", text: "Arbeitszeit-Hinweise", wert: az, gewicht: G.arbzgWarnung,
+      punkte: az * G.arbzgWarnung },
     // Le plafond fait partie de la regle : on montre le produit RETENU,
     // sinon la somme ne retomberait pas sur le scalaire.
-    { code: "wochenLast", text: "Minuten in der Woche", wert: wh, gewicht: GEWICHT.wochenLast,
-      punkte: Math.max(GEWICHT.wochenLastMax, wh * GEWICHT.wochenLast) },
+    { code: "wochenLast", text: "Minuten in der Woche", wert: wh, gewicht: G.wochenLast,
+      punkte: Math.max(G.wochenLastMax, wh * G.wochenLast) },
   ];
 
+  if (bereitsGeplant && +G.bereitsGeplant) {
+    beitraege.push({ code: "bereitsGeplant", text: "Bereits eingeplant",
+      wert: true, gewicht: +G.bereitsGeplant, punkte: +G.bereitsGeplant });
+  }
   return { name, beitraege, gesamt: beitraege.reduce((s, x) => s + x.punkte, 0) };
 }
 

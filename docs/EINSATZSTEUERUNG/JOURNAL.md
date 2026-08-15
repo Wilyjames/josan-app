@@ -3743,3 +3743,50 @@ contrat : **la plupart des règles de cette app étaient justes et muettes.**
 Elles ne manquaient pas de logique — elles manquaient de ce qu'il faut pour
 parler : un identifiant, une date, un état de donnée, un motif, un nom
 d'humain au bout.
+
+---
+
+# APRÈS LE FINAL — LES DETTES, UNE PAR UNE
+
+La campagne est close, mais cinq choses restaient ouvertes. Elles se traitent
+maintenant dans l'ordre de ce qu'elles apportent, et non de ce qu'elles
+coûtent.
+
+## Dette ② — le barème atteint enfin le vrai classement
+
+E7 posait quatre stratégies et leurs jeux de poids, mais **rien ne les
+appelait** : `kandidatScore` lisait `GEWICHT` en dur. Une stratégie qu'on ne
+peut pas passer au moteur n'est pas une stratégie — c'est une constante.
+
+### La condition du branchement
+
+Il devait **ne rien changer**. Un branchement qui déplacerait les nombres en
+même temps qu'il ouvre le mécanisme serait irrelisable : on ne saurait plus
+si une différence vient de la stratégie ou de nous. Même principe qu'en U2.1.
+
+D'où la forme : `gewichte` absent → `GEWICHT`. Le défaut est l'ancien
+comportement, littéralement.
+
+### Ce qui est vérifié
+
+| | |
+|---|---|
+| **F2** | `Ausgewogen` = le classement d'aujourd'hui, au centième |
+| **F3** | `Günstig` **triple** l'avantage du moins cher — 15 € contre 30 € |
+| **F4** | …et ne change **rien** à tarif égal : il pèse le coût, pas le hasard |
+| **F5** | `bereitsGeplant` reste inerte tant que personne ne le passe |
+| **F6** | `Wenigste Änderungen` fait remonter celui qui est déjà là — et sous `Ausgewogen`, être déjà là ne rapporte **rien** |
+| **F7** | les **deux** implémentations restent d'accord sous les **quatre** stratégies × avec et sans le poids neuf |
+| **F8** | un verrou glissé dans le jeu de poids reste sans effet **jusqu'au moteur** |
+
+F7 est celui qui compte le plus : `scoreBeitraege` (U2.1) et `kandidatScore`
+sont deux implémentations de la même règle, laissées côte à côte depuis E2.
+Le branchement aurait pu les faire diverger en silence — c'est exactement la
+famille de n°155. Elles sont vérifiées ensemble, sous toutes les
+combinaisons.
+
+Et F8 montre que la frontière de U7.3 tient **jusqu'au bout** : `gewichteFuer`
+a déjà écarté la clé du verrou, donc le score ne peut pas la voir. La
+protection n'est pas rejouée au moteur — elle n'a pas besoin de l'être.
+
+**Banc `e7-branchement-barem` : 8 cas.**

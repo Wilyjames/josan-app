@@ -167,7 +167,21 @@ export const GEWICHT = {
  *  `ctx` : { sd, noten, monatsMinuten, wochenMinuten, qualis, arbzg, verfuegbar }
  *   · `verfuegbar(name)` rend "plus" | "nein" | "" (déclaration du MA)
  *   · `monatsMinuten` / `wochenMinuten` : maps nom → minutes déjà comptées */
-export function kandidatScore(name, ctx = {}, { datum = null, tag = null, funktion = null, adresse = null } = {}) {
+// E7 · U7.1 branchee — LE JEU DE POIDS EST SURCHARGEABLE, ET LE DEFAUT EST
+// EXACTEMENT CELUI D AVANT.
+//
+// `gewichte` absent -> `GEWICHT`, donc aucun classement ne bouge. C est la
+// condition que u7-1 F1 fige : « Ausgewogen ne change RIEN au classement
+// d aujourd hui ». Un branchement qui deplacerait les nombres en meme temps
+// qu il ouvre le mecanisme serait irrelisable — on ne saurait plus si une
+// difference vient de la strategie ou de nous (principe U2.1).
+//
+// `bereitsGeplant` est le signal du poids neuf : l appelant seul sait si la
+// personne est deja sur cette Schicht. Faux par defaut, donc inerte tant que
+// personne ne le passe.
+export function kandidatScore(name, ctx = {}, { datum = null, tag = null, funktion = null,
+  adresse = null, gewichte = null, bereitsGeplant = false } = {}) {
+  const G = gewichte || GEWICHT;
   const { sd = {}, noten = {}, monatsMinuten = {}, wochenMinuten = {},
     qualis = [], arbzg = {}, verfuegbar = () => "" } = ctx;
   const m = maByName(sd, name);
@@ -182,15 +196,16 @@ export function kandidatScore(name, ctx = {}, { datum = null, tag = null, funkti
   // addition de bonne note, de bas tarif et de proximité ne doit faire passer
   // devant quelqu'un qui n'a pas le Schein de la fonction.
   const schein = SCHEIN_GEWICHT[qualifikationFuer(qualis, name, funktion, datum, m && m.id)] || 0;
-  return (verfuegbar(name) === "plus" ? GEWICHT.willArbeiten : 0)
+  return (verfuegbar(name) === "plus" ? G.willArbeiten : 0)
     + schein
     + nh
-    + note * GEWICHT.note
-    + satz * GEWICHT.satz
-    + wl * GEWICHT.monatsLast
-    + exp * GEWICHT.zertifikatExpiriert
-    + az * GEWICHT.arbzgWarnung
-    + Math.max(GEWICHT.wochenLastMax, wh * GEWICHT.wochenLast);
+    + note * G.note
+    + satz * G.satz
+    + wl * G.monatsLast
+    + exp * G.zertifikatExpiriert
+    + az * G.arbzgWarnung
+    + Math.max(G.wochenLastMax, wh * G.wochenLast)
+    + (bereitsGeplant ? (+G.bereitsGeplant || 0) : 0);
 }
 
 const startVon = (sd, n) => { const m = maByName(sd, n); return (m && m.start) || ""; };
