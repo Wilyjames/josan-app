@@ -704,3 +704,101 @@ LEÇON 22 — **une trace qui ne sort pas de son registre ne protège personne.*
 La rectification est impeccable là où elle vit ; elle est muette là où la
 valeur démentie continue d'agir. Un journal parfait n'est pas un journal utile
 tant que l'écran qui décide n'en sait rien.
+
+---
+
+## DÉFAUT n°160 — **CLOS** · 2026-08-15 · « la rectification atteint enfin l'écran »
+
+Ouvert par la clause 5 du TEST 6, fermé ici : un défaut nommé ouvre le tick
+suivant.
+
+IST rappelé : l'entrée `9b84c3f9` (« Erfolgreich → Ausfallschicht unbezahlt »,
+T6-BAU-AUSFALL, lundi 10.08), rectifiée en « die Schicht war NICHT
+ausgefallen », et le Wochenplan affichant toujours **AUSFALL · UNBEZAHLT** —
+**0 occurrence** de richtiggestellt / korrigiert / Richtigstellung sur cet
+écran.
+
+CAUSE, famille **(iii) — un déclencheur qui manque** : l'entrée corrigée porte
+DÉJÀ ses coordonnées d'écran (`ref = {weekTag, bi, tag, baustelle, datum}`) et
+rien n'allait les chercher.
+
+CE QUE LE CORRECTIF NE FAIT PAS, délibérément : il ne touche pas à la donnée
+métier. Un commentaire de journal qui changerait une paie en silence serait
+pire que le mal. La marque **dit** — motif, auteur, horodatage, avant → après —
+elle ne réécrit rien. Le banc l'exige : le composant n'appelle ni `sSet`, ni
+`updateWeek`, ni `logEreignis`.
+
+FIX en trois pièces, deux lignes seulement dans le monolithe :
+* `lib/verlauf.js` · **`richtigstellungenZu(log, bezug)`** — pur : joint une
+  rectification (`ref.korrigiert`) à son entrée d'origine et retient celles
+  dont le `ref` couvre le `bezug`. Générique — `bezug` est un sous-ensemble de
+  clés, donc réutilisable par n'importe quel écran.
+* `components/RichtigstellungMarke.jsx` — charge le journal, filtre, rend
+  « ✎ n » ou **rien** (une marque vide serait un faux signal).
+* `legacy/App.jsx` — la marque posée AUX DEUX endroits qui montrent le statut.
+
+**UN CORRECTIF JUSTE ET INVISIBLE — attrapé par la re-mesure, pas par le banc.**
+La première pose était dans l'en-tête du panneau de jour (`k2-dayh`). Douze
+tests verts, mécanisme bon… et **0 marque à l'écran** après déploiement :
+`.k2-dayh` n'existe dans le DOM **que si le Kasten est déplié**, or l'écran
+mesuré au TEST 6 est la mosaïque compacte, qui affiche « AUSFALL · UNBEZAHLT »
+sans qu'on déplie quoi que ce soit. Le piège était pourtant écrit dans mon
+propre contrat (« UNFOLD before counting : per-day k2-day panels ») — je
+l'avais lu comme une consigne de LECTURE, pas comme une carte des écrans.
+Seconde pose ajoutée contre le statut lui-même (`wm-state`), et le banc garde
+désormais les DEUX emplacements **avec leur voisinage** (`wm-state`,
+`k2-dayh`), pour qu'une régression ne puisse pas re-cacher la marque derrière
+un dépliage.
+
+PERFORMANCE, attrapée avant la livraison : `sGet` ne garde **aucun cache** en
+mode équipe — chaque appel part au KV. Une semaine montre sept à quinze
+cartes ; la première version aurait tiré la même liste autant de fois. La
+promesse est mutualisée (`logHolen`) et jetée à chaque écriture via
+`aufSchreiben`, le bus prévu pour ça. Le banc garde les deux : lecture
+partagée ET invalidation.
+
+I6 — **aucun mot inventé** : la marque reprend « Korrektur einer früheren
+Eintragung », que le Verlauf traduit déjà dans les six langues (vérifié : 5
+traductions, le banc l'exige).
+
+PORTÉE, dite plutôt que sous-entendue : la marque n'est câblée QUE sur le plan.
+Les deux autres rectifications vivantes en production (une Material du 14.08,
+une Unterkunft du 15.08) ne portent pas de coordonnées de plan : leurs écrans
+n'ont pas encore leur marque. La règle, elle, est générique et prête — il
+manque le consommateur.
+
+BANC n160 À DEUX ÉTAGES : **UNIT** (la rectification est rendue AU jour visé,
+avec motif, auteur et l'écart démenti ; elle ne déborde ni sur le jour, ni sur
+le Kasten, ni sur la semaine voisine ; une entrée non rectifiée ne porte rien ;
+une rectification ORPHELINE ne fabrique pas de marque ; plusieurs
+rectifications sortent les plus récentes d'abord ; sans `bezug`, rien).
+**KETTE** (le composant lit la jointure et le journal RÉELS ; une seule lecture
+pour toutes les cartes, invalidée à l'écriture ; le plan pose la marque aux
+deux endroits, chacun vérifié par son voisinage ; le motif voyage jusqu'au
+`title` ; la phrase reprise a bien ses 5 traductions ; et le composant n'écrit
+nulle part).
+
+**RE-MESURE après déploiement** (chunk `index-0XyCOeC6.js` vérifié à l'écran) :
+sur le Wochenplan, **1 marque sur 7 cartes** — exactement celle qui a été
+démentie. Verbatim : « T6-BAU-AUSFALL | **AUSFALL · UNBEZAHLT** | **✎ 1** |
+× | 22:00-06:00 | T4 | T4-MA-STORNO ». Au survol : « Korrektur einer früheren
+Eintragung — P-TEST6 : die Schicht war NICHT ausgefallen … —
+wilfried_r@yahoo.fr · 15.08.2026, 20:21 (Erfolgreich → Ausfallschicht
+unbezahlt) ». Dans le Kasten déplié, la même marque sur « Montag ».
+Différentiel : les six autres cartes n'en portent aucune. Non-régression : le
+statut est **inchangé** (c'est voulu — on signale, on ne réécrit pas) ; unité
+voisine rejouée, le Verlauf affiche toujours ses 314 entrées, « eintrag
+richtiggestellt » et « später korrigiert » intacts. Console 0 erreur.
+
+Objets P-* laissés : aucun de neuf (les deux entrées de journal du TEST 6
+restent, par construction).
+
+Chaîne : lint EXIT=0 · vitest **421 fichiers / 6877 tests** EXIT=0 · deploy
+EXIT=0 (Version acb57e11, après une première Version 280b23b4 dont la
+re-mesure a montré la pose invisible) · re-mesuré en prod.
+
+LEÇON 23 — **un correctif peut être juste ET invisible.** Le banc validait la
+règle, le mécanisme marchait, et l'écran ne montrait rien : la marque était
+posée dans un panneau qui n'existe qu'une fois déplié. La re-mesure doit viser
+**l'écran EXACT où le défaut a été mesuré**, jamais un écran voisin — et c'est
+seulement là que le contrat compte un PASS.

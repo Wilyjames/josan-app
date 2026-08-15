@@ -32,6 +32,7 @@ import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerd
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";
+import RichtigstellungMarke from "../components/RichtigstellungMarke.jsx";
 import DurchfuehrungBoard from "../modules/durchfuehrung/components/DurchfuehrungBoard.jsx";
 import MaSearch from "../components/MaSearch.jsx";
 import { faul } from "../components/FaulerBildschirm.jsx";
@@ -1910,6 +1911,9 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
               <div className="wm-top">
                 <span className="wm-name">{c.title}</span>
                 {statusLabel(c.status)&&<span className={"wm-state st-"+c.cls}><span className="wm-sd"/>{tt(statusLabel(c.status))}</span>}
+                {/* n°160 : la marque se pose CONTRE le statut démenti — c'est
+                    cette carte-là qui affiche encore « AUSFALL · UNBEZAHLT ». */}
+                <RichtigstellungMarke bezug={{weekTag:week.tag,bi:c.bi,tag:d}}/>
                 {c.warn&&<span className="wm-warn" title={tt("Hinweis: Zertifikat / Arbeitszeit prüfen")}>⚠</span>}
                 {onDelSchicht&&<button className="wm-del" title={tt("Schicht löschen")} onClick={e=>{e.stopPropagation();onDelSchicht(c.bi,d);}}>{tt("×")}</button>}
               </div>
@@ -3010,6 +3014,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         const dd=dayDate(week.monday,d);
         return(<div key={d} className="k2-day" style={{borderLeft:`4px solid ${stC}`}}>
           <div className="k2-dayh"><b className="k2-dn">{tt(DAYS[d])}</b>
+            {/* n°160 : une rectification du Verlauf qui vise CE jour se voit
+                ICI, là où la valeur démentie continue de s'afficher. */}
+            <RichtigstellungMarke bezug={{weekTag:week.tag,bi,tag:d}}/>
             {/* Konzept Optimierung 08.08 §3.1 — SCHICHT-BEREITSCHAFT : la
                 Schicht est-elle PRÊTE ? Score + niveau + ce qui est ouvert,
                 solutions comprises, dans le title. */}

@@ -129,6 +129,49 @@ export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null
   });
 }
 
+// ============================================================
+//  15.08 · DÉFAUT n°160 — UNE RECTIFICATION QUI NE QUITTE PAS LE JOURNAL.
+//
+//  TEST 6, clause 5, mesurée en production : l'entrée « Erfolgreich →
+//  Ausfallschicht unbezahlt » (T6-BAU-AUSFALL, lundi 10.08) a été rectifiée
+//  — « die Schicht war NICHT ausgefallen » — et le Wochenplan a continué
+//  d'afficher **AUSFALL · UNBEZAHLT**, sans un mot. Le mot « richtiggestellt »
+//  n'apparaissait nulle part sur l'écran qui porte la valeur démentie.
+//
+//  CAUSE, famille (iii) — un déclencheur qui manque : la rectification porte
+//  DÉJÀ tout ce qu'il faut pour être ramenée à l'écran (l'entrée corrigée
+//  garde `ref = {weekTag, bi, tag, baustelle, datum}`), et rien n'allait le
+//  chercher. Ce n'est PAS un appel à muter la donnée métier : un commentaire
+//  de journal qui changerait une paie en silence serait pire que le mal.
+//  On SIGNALE, on ne réécrit pas.
+//
+//  La jointure vit ici, pure : une rectification pointe son entrée d'origine
+//  (`ref.korrigiert`), et c'est l'origine qui porte les coordonnées.
+// ============================================================
+/** Les rectifications qui visent une entrée dont le `ref` couvre `bezug`.
+ *  `bezug` = sous-ensemble de clés à faire correspondre (weekTag, bi, tag…). */
+export function richtigstellungenZu(log, bezug) {
+  const eintraege = Array.isArray(log) ? log : [];
+  const schluessel = Object.keys(bezug || {});
+  if (!schluessel.length) return [];
+  const nachId = new Map(eintraege.map((e) => [e && e.id, e]));
+  const passt = (ref) => !!ref && schluessel.every((k) => {
+    const a = ref[k], b = bezug[k];
+    return a != null && b != null && String(a) === String(b);
+  });
+  return eintraege
+    .filter((e) => e && e.aktion === "eintrag_richtiggestellt")
+    .map((e) => ({ e, quelle: nachId.get(e.ref && e.ref.korrigiert) || null }))
+    .filter(({ quelle }) => quelle && passt(quelle.ref))
+    .map(({ e, quelle }) => ({
+      id: e.id, ts: e.ts, akteur: e.akteur, grund: e.grund || "",
+      korrigierteAktion: quelle.aktion,
+      vorher: quelle.vorher == null ? null : quelle.vorher,
+      nachher: quelle.nachher == null ? null : quelle.nachher,
+    }))
+    .sort((a, b) => String(b.ts).localeCompare(String(a.ts)));
+}
+
 /** Verlauf le plus récent d'abord ; filtrable par domaine. */
 export async function verlaufListe(domaene = null) {
   const log = await sGet(EVENTLOG_KEY, []);

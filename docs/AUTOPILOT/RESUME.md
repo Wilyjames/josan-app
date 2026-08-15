@@ -3,20 +3,16 @@
     campagne TEST-ULTIME v4 : contrat = docs/PROMPT-TEST-ULTIME-V4.md
     (TESTS 1..100 → chaînes K0..K12 → axes A1..A15 → matrice pleine)
     phase    P1 (TESTS 1..100, ordre strict)
-    cursorA  7            # TESTS 1..6 CLOS (n°155..n°159 corrigés, déployés)
-    nextN    160          # n159 posé ce jour ; n160 OUVERT, non encore posé
+    cursorA  7            # TESTS 1..6 CLOS (n°155..n°160 corrigés, déployés)
+    nextN    161          # n160 posé ce jour (deux étages UNIT+KETTE)
     ledgerA  docs/TEST-ULTIME/SZENARIEN.md
     ledgerK  docs/TEST-ULTIME/KETTEN.md      (au HANDOFF-1, avec la matrice)
     ledgerB  docs/TEST-ULTIME/JOURNAL.md     (au HANDOFF-2)
     ketten   docs/TEST-ULTIME-KETTEN.md      (K1..K12 écrites, + règle matrice)
-    tick     TEST 6 CLOS (4 clauses PASS, la 5e répondue NON) · prochain :
-             ⭐ D'ABORD le défaut OUVERT n°160 — une rectification ne quitte
-             pas le journal : le Wochenplan affiche encore AUSFALL·UNBEZAHLT
-             pour T6-BAU-AUSFALL lundi 10.08 alors que l'entrée 9b84c3f9 a
-             été rectifiée (« die Schicht war NICHT ausgefallen »). Famille
-             (iii). NE PAS muter la donnée métier : poser une MARQUE sur le
-             Kasten (l'entrée corrigée porte weekTag/bi/tag/baustelle) +
-             1 libellé allemand et ses 5 traductions. PUIS TEST 7.
+    tick     n°160 CLOS (la rectification atteint l'écran : ✎ 1 sur 7 cartes,
+             contre le statut démenti) · prochain : TEST 7 (spec l.305+ —
+             charger la suite VERBATIM, il y a souvent une clause de plus que
+             dans un résumé)
 
 ## RÈGLE (Wilfrid, 15.08) — vaut pour TOUT banc
 
@@ -29,7 +25,7 @@
 ## État navigateur
 
     url      https://josan-cockpit.de · onglet « seed » seul
-    chunk    index-Ddr6b33-.js (déployé ce tick, vérifié à l'écran)
+    chunk    index-0XyCOeC6.js (déployé ce tick, vérifié à l'écran)
     écran    cockpit du VRAI compte master (Datencenter, 60 menus + 69 MA) —
              profil master RENDU en fin de tick (I3), comme trouvé
     OUTIL ⭐  vue Mitarbeiter = sidebar master, groupe MITARBEITER-ANSICHT,
@@ -122,4 +118,7 @@
     personne : le journal peut être parfait et l'écran qui décide n'en rien
     savoir · 24 le Verlauf affiche le PLUS RÉCENT EN HAUT — « la dernière
     carte du DOM » est donc la plus ANCIENNE : vérifier l'id de la cible
-    AVANT de cliquer.
+    AVANT de cliquer · 25 ⭐ un correctif peut être JUSTE ET INVISIBLE : posé
+    dans `k2-dayh`, il n'existait pas tant que le Kasten restait fermé.
+    Re-mesurer sur l'écran EXACT du défaut, jamais un écran voisin —
+    et se rappeler que `k2-day*` = Kasten DÉPLIÉ, `wm-card` = mosaïque.

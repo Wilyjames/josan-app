@@ -3022,6 +3022,12 @@ td.red,td.red b{color:${C.red}}
 .ma-mat-history-row>span{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:11px;font-weight:900}.ma-mat-history-row>span.raus{background:#FFF0D9;color:#9B5C12}.ma-mat-history-row>span.rein{background:#EAF6ED;color:#2D693C}
 .ma-mat-history-row b,.ma-mat-history-row small{display:block}.ma-mat-history-row b{font-size:var(--fs-sm)}.ma-mat-history-row small{margin-top:2px;color:${C.muted};font-size:var(--fs-xxs)}
 .ma-mat-history-value{text-align:right}.ma-mat-history-value strong{display:block;font-size:var(--fs-xl);font-variant-numeric:tabular-nums}
+/* n°160 : la marque d'une rectification, sur le jour qu'elle vise. Discrète,
+   mais pas décorative — elle porte son motif dans son title. */
+.richtig-marke{display:inline-flex;align-items:center;gap:3px;margin-left:6px;padding:1px 7px;
+  border-radius:999px;background:#FFF0D9;color:#9B5C12;font-size:var(--fs-xxs);font-weight:800;
+  border:1px solid #E8C79A;cursor:help;white-space:nowrap}
+[data-theme=dark] .richtig-marke{background:#3A2A12;color:#F0C98A;border-color:#5A4423}
 .ma-mat-history-doc{max-width:260px;overflow-wrap:anywhere}
 /* n°157 : une Ausgabe annulée se lit d'un coup d'oeil dans le Verlauf du MA. */
 .ma-mat-history-row small.ma-mat-history-storno{color:#9B1C1C;font-weight:800}
