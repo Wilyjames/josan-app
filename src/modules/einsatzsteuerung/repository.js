@@ -28,7 +28,7 @@ import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { matrixSchreiben, distanzSchluessel, adresseAktualisieren,
-  baremWechsel } from "./logic.js";
+  baremWechsel, fallBeantworten } from "./logic.js";
 
 export const DISTANZ_KEY = "state:distanzmatrix";
 export const DISTANZ_QK = ["einsatzsteuerung", "distanzmatrix"];
@@ -90,6 +90,76 @@ const _bareme = {
 
 export const baremRepository =
   seriellesRepository(BAREM_KEY, _bareme, { nurLesen: ["lesen"] });
+
+// ============================================================
+//  LES RÉPONSES AUX FÄLLE — `state:steuerfaelle`.
+//
+//  ON NE PERSISTE QUE LE FIL, PAS LE CAS.
+//
+//  La détection reste sans état : elle se recalcule à l'affichage depuis les
+//  faits (qui est planifié, qui dort où). Persister les cas eux-mêmes
+//  obligerait à écrire à chaque rendu — et un store qui se réécrit quand on
+//  regarde un écran finit par écrire ce qu'on n'a pas décidé.
+//
+//  Ce qui DOIT survivre, en revanche, c'est ce que des humains ont dit. Une
+//  réponse est un fait humain : elle ne se recalcule pas.
+//
+//  ET RÉPONDRE NE FERME RIEN. `fallBeantworten` laisse le statut intact —
+//  c'est U3.2 qui ferme, sur un FAIT (« le cas Unterkunft se ferme quand une
+//  Belegung couvre ces gens à ces dates »). D'où `beantwortetAberOffen` : le
+//  cas où quelqu'un a répondu et où le problème est toujours là, celui qui
+//  aurait l'air traité.
+//
+//  Aucune notification ne part d'ici. Une réponse est une note au dossier,
+//  pas un message : l'envoyer ferait sonner le téléphone de quelqu'un pour un
+//  commentaire qu'il n'a pas demandé.
+// ============================================================
+export const FAELLE_KEY = "state:steuerfaelle";
+export const FAELLE_QK = ["einsatzsteuerung", "faelle"];
+
+const _faelle = {
+  async lesen() {
+    const s = await sGet(FAELLE_KEY, {});
+    return (s && typeof s.faeden === "object" && s.faeden) ? s.faeden : {};
+  },
+
+  /** Ajoute une réponse au fil d'un cas. `fallBeantworten` refuse sans auteur
+   *  ni texte — on remonte son refus tel quel plutôt que d'inventer un
+   *  « Anonym » qui ne se relit pas. */
+  async antworten(fall, { bereich, wer, text, am }, akteur) {
+    const r = fallBeantworten(fall, { bereich, wer, text, am });
+    if (!r.ok) return r;
+    const alle = await _faelle.lesen();
+    await sSet(FAELLE_KEY, { faeden: { ...alle,
+      [r.fall.schluessel]: { antwort: r.fall.antwort } } });
+    await logEreignis({ domaene: "einsatzsteuerung", aktion: "fall_beantwortet",
+      akteur, ref: r.fall.schluessel,
+      details: { baustelle: r.fall.baustelle, datum: r.fall.datum,
+        wer, bereich, text } });
+    invalidiere();
+    return r;
+  },
+
+  /** Retire les fils dont la clé satisfait le prédicat — pour la purge. */
+  async entfernenWo(pruefer, akteur) {
+    if (typeof pruefer !== "function") return 0;
+    const alle = await _faelle.lesen();
+    const bleibt = {}; let weg = 0;
+    for (const k of Object.keys(alle)) {
+      if (pruefer(k)) { weg++; continue; }
+      bleibt[k] = alle[k];
+    }
+    if (!weg) return 0;
+    await sSet(FAELLE_KEY, { faeden: bleibt });
+    await logEreignis({ domaene: "einsatzsteuerung", aktion: "faelle_entfernt",
+      akteur, ref: null, details: { anzahl: weg } });
+    invalidiere();
+    return weg;
+  },
+};
+
+export const faelleRepository =
+  seriellesRepository(FAELLE_KEY, _faelle, { nurLesen: ["lesen"] });
 
 const _roh = {
   /** La matrice entière, telle que `matrixLesen` l'attend. */

@@ -1,6 +1,10 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Antwort zum Fall": "Réponse au cas",
+    "Antwort": "Réponse",
+    "Antwort festgehalten — der Fall bleibt offen": "réponse enregistrée — le cas reste ouvert",
+    "Ohne Text wird nichts festgehalten": "sans texte, rien n'est enregistré",
     "keine Fahrtkosten berechenbar": "aucun frais de trajet calculable",
     "Einfügen": "Coller",
     "Eigenes Barème": "Barème personnalisé",
@@ -4334,6 +4338,10 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Antwort zum Fall": "Answer to the case",
+    "Antwort": "Answer",
+    "Antwort festgehalten — der Fall bleibt offen": "answer recorded — the case stays open",
+    "Ohne Text wird nichts festgehalten": "without text nothing is recorded",
     "keine Fahrtkosten berechenbar": "no travel costs computable",
     "Einfügen": "Paste",
     "Eigenes Barème": "Custom ranking scale",
@@ -8667,6 +8675,10 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Antwort zum Fall": "Vakaya yanıt",
+    "Antwort": "Yanıt",
+    "Antwort festgehalten — der Fall bleibt offen": "yanıt kaydedildi — vaka açık kalıyor",
+    "Ohne Text wird nichts festgehalten": "metin olmadan hiçbir şey kaydedilmez",
     "keine Fahrtkosten berechenbar": "yol maliyeti hesaplanamıyor",
     "Einfügen": "Yapıştır",
     "Eigenes Barème": "Özel ölçek",
@@ -13000,6 +13012,10 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Antwort zum Fall": "Odpowiedź do sprawy",
+    "Antwort": "Odpowiedź",
+    "Antwort festgehalten — der Fall bleibt offen": "odpowiedź zapisana — sprawa pozostaje otwarta",
+    "Ohne Text wird nichts festgehalten": "bez tekstu nic nie zostanie zapisane",
     "keine Fahrtkosten berechenbar": "brak możliwych do obliczenia kosztów podróży",
     "Einfügen": "Wklej",
     "Eigenes Barème": "Własna skala",
@@ -17333,6 +17349,10 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Antwort zum Fall": "Răspuns la caz",
+    "Antwort": "Răspuns",
+    "Antwort festgehalten — der Fall bleibt offen": "răspuns înregistrat — cazul rămâne deschis",
+    "Ohne Text wird nichts festgehalten": "fără text nu se înregistrează nimic",
     "keine Fahrtkosten berechenbar": "niciun cost de deplasare calculabil",
     "Einfügen": "Lipește",
     "Eigenes Barème": "Barem personalizat",

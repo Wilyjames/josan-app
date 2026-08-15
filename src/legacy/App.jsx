@@ -28,7 +28,7 @@ import OfflineLeiste from "../components/OfflineLeiste.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";
 // U0.1 — l'identifiant sur la Schicht. Le monolithe n'appelle que : il ne
 // décide ni quel identifiant écrire, ni comment lire une cellule ancienne.
-import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , scoreBeitraege , schichtKosten, kostenText, kostenZeilen, LAGE , optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, ACHSE , aktion, AKTION_ART, simulationAnlegen, simulationMarkieren, uebernahmePlan, uebernahmeBericht, nurLesefaehigkeiten , STRATEGIE, STRATEGIE_LABEL, gewichteFuer , gewichteBasis , verbrauchJe100, kraftstoffKosten, planungsDistanz, MATRIX_ART , optimierungVorschlag, optimierungenEinzeln, optimierungText , korrekturFaktor, korrekturText , benachrichtigungenBuendeln, benachrichtigungText , systematikText, distanzAnzeige , optimierungAnnehmen, optimierungAblehnen  , vorschlagFestschreiben , systematikOhnePersonenurteil , fahrtKostenTeilen, streckenSumme, KOSTEN_LABEL, KOSTEN_ART, lageText , baremWechselText , korrigiertePrognose, schluesselKonflikt , prognoseGegenRealitaet, ACHSEN_REIHENFOLGE , abweichungGrundText , fahrtPosten, summe } from "../modules/einsatzsteuerung/logic.js";
+import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , scoreBeitraege , schichtKosten, kostenText, kostenZeilen, LAGE , optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, ACHSE , aktion, AKTION_ART, simulationAnlegen, simulationMarkieren, uebernahmePlan, uebernahmeBericht, nurLesefaehigkeiten , STRATEGIE, STRATEGIE_LABEL, gewichteFuer , gewichteBasis , verbrauchJe100, kraftstoffKosten, planungsDistanz, MATRIX_ART , optimierungVorschlag, optimierungenEinzeln, optimierungText , korrekturFaktor, korrekturText , benachrichtigungenBuendeln, benachrichtigungText , systematikText, distanzAnzeige , optimierungAnnehmen, optimierungAblehnen  , vorschlagFestschreiben , systematikOhnePersonenurteil , fahrtKostenTeilen, streckenSumme, KOSTEN_LABEL, KOSTEN_ART, lageText , baremWechselText , korrigiertePrognose, schluesselKonflikt , prognoseGegenRealitaet, ACHSEN_REIHENFOLGE , abweichungGrundText , fahrtPosten, summe , letzteAntwort, beantwortetAberOffen } from "../modules/einsatzsteuerung/logic.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";
@@ -80,7 +80,8 @@ import { abwesenheitsImpakt, schichtAenderungsImpakt } from "../lib/impakt.js";
 // n°92 : la démo respecte TOUTES les fonctionnalités — seeds des modules
 // qui restaient vides au banc (Unterkunft, Fahrgemeinschaft, Büro, LN-Klärung).
 import { seedeDemoUnterkunft } from "../modules/unterkunft/repository.js";
-import { distanzRepository, DISTANZ_QK, baremRepository, BAREM_QK } from "../modules/einsatzsteuerung/repository.js";
+import { distanzRepository, DISTANZ_QK, baremRepository, BAREM_QK,
+  faelleRepository, FAELLE_QK } from "../modules/einsatzsteuerung/repository.js";
 import SaatPanel from "../modules/einsatzsteuerung/components/SaatPanel.jsx";
 import GeoLauf from "../modules/einsatzsteuerung/components/GeoLauf.jsx";
 import BaremEditor from "../modules/einsatzsteuerung/components/BaremEditor.jsx";
@@ -2008,6 +2009,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // ne rien dire.
   const baremQ=useQuery({queryKey:BAREM_QK,queryFn:()=>baremRepository.lesen()});
   const baremHistorie=baremQ.data||[];
+  // U3.4 · LES REPONSES. Seul le FIL est persiste — la detection se recalcule
+  // depuis les faits a chaque affichage. Ce qui doit survivre, c'est ce que
+  // des humains ont dit : une reponse ne se recalcule pas.
+  const faedenQ=useQuery({queryKey:FAELLE_QK,queryFn:()=>faelleRepository.lesen()});
+  const faelleFaeden=faedenQ.data||{};
   const ukZuordQ=useQuery({queryKey:["unterkunft","zuordnungen"],
     queryFn:()=>unterkunftZuordnungRepository.liste()});
   const ukZuordnungen=ukZuordQ.data||[];
@@ -3983,6 +3989,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       // personnes. `schluesselKonflikt` ne corrige rien, il NOMME la collision.
       // La corriger d'office choisirait un libelle a la place de quelqu'un.
       const konflikte=schluesselKonflikt(faelle);
+      // ON RECOLLE LE FIL AU CAS. Les reponses vivent a part, mais elles
+      // appartiennent au cas : les afficher separement obligerait le lecteur
+      // a faire le rapprochement lui-meme, et il ne le ferait pas.
+      faelle=faelle.map(f=>({...f,
+        antwort:(faelleFaeden[f.schluessel]&&faelleFaeden[f.schluessel].antwort)||[]}));
       const ab=faelleAbgleichen(faelle,{unterkuenfte,aktiveSchichten:aktiv});
       const{vorschlaege}=aufgabenVorschlaege(ab.faelle,{heute:isoDay(new Date())});
       if(!vorschlaege.length&&!unklar.size)return null;
@@ -3993,9 +4004,33 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         <span className="fns" style={{color:C.slate}}>{vorschlaege.length}</span>
         {spaet>0&&<span className="wchip red">{`${spaet}× ${tt("überfällig")}`}</span>}
         {vorschlaege.slice(0,6).map(v=>{const f=ab.faelle.find(x=>x.schluessel===v.fallSchluessel)||{};
-          return(<span key={v.vorschlagKey} className={"wchip"+(v.ueberfaellig?" red":"")}
-            title={`${(v.betroffene||[]).map(nom).join(", ")} — ${tt("Frist")}: ${v.frist}`}>
-            {`${f.baustelle||""} · ${f.datum||""} (${(v.betroffene||[]).length})`}</span>);})}
+          const la=letzteAntwort(f);
+          return(<span key={v.vorschlagKey}
+            className={"wchip"+(beantwortetAberOffen(f)?" amber":(v.ueberfaellig?" red":""))}
+            title={[`${(v.betroffene||[]).map(nom).join(", ")} — ${tt("Frist")}: ${v.frist}`,
+              ...((f.antwort||[]).map(a=>`${a.am} ${a.wer}${a.bereich?` (${a.bereich})`:""}: ${a.text}`))]
+              .join(String.fromCharCode(10))}>
+            {`${f.baustelle||""} · ${f.datum||""} (${(v.betroffene||[]).length})`}
+            {/* U3.4 · REPONDRE N EST PAS FERMER. `fallBeantworten` laisse le
+                statut intact : c'est U3.2 qui ferme, sur un FAIT. D'ou la
+                couleur ambre quand quelqu'un a repondu ET que le probleme est
+                toujours la — le cas qui, sans ca, aurait l'air traite. */}
+            {la?<em style={{fontStyle:"normal",marginLeft:4}}
+              title={`${la.am} ${la.wer}: ${la.text}`}>💬{(f.antwort||[]).length}</em>:null}
+            {!nurLesen&&<button className="linkbtn" style={{marginLeft:4}}
+              onClick={async()=>{
+                const a=await frage({titel:tt("Antwort zum Fall"),gefahr:false,
+                  text:`${f.baustelle||""} · ${f.datum||""}`,
+                  eingabe:{label:tt("Antwort"),pflicht:true,mehrzeilig:true},
+                  okLabel:tt("Antworten")});
+                if(!a.ok)return;
+                const r=await faelleRepository.antworten(f,
+                  {bereich:f.zielBereich||"",wer:drole||"dispo",text:a.text||"",
+                   am:isoDay(new Date())},drole||"dispo");
+                toast(r.ok?tt("Antwort festgehalten — der Fall bleibt offen")
+                  :tt("Ohne Text wird nichts festgehalten"),r.ok?"ok":"warn");}}>
+              {tt("Antworten")}</button>}
+          </span>);})}
         {konflikte.map((k,i)=>(<span key={"kk"+i} className="wchip red"
           title={`${tt("Gleicher Schlüssel, zwei Bezeichnungen")}: ${k.labels.join(" / ")}`}>
           {tt("Schlüssel-Konflikt")}</span>))}

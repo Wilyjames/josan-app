@@ -30,6 +30,7 @@ import {
 } from "../saat.js";
 import { unterkunftRepository } from "../../unterkunft/repository.js";
 import { fuhrparkRepository } from "../../fuhrpark/repository.js";
+import { faelleRepository } from "../repository.js";
 import { isoDay, dayDate } from "../../../lib/dates.js";
 import { clean } from "../../../lib/format.js";
 
@@ -192,6 +193,22 @@ export default function SaatPanel({ data, setStammdaten, week, wi, updateWeek,
         await fuhrparkRepository.fuehrerscheinSetzen(saatId(code), { nummer: "", klassen: "", gueltigBis: "" });
       }
       sagen("Fahrzeuge + Führerscheine entfernt");
+
+      // Les fils de reponse des cas semes. On reconnait par le PREFIXE dans la
+      // cle, jamais par une liste memorisee : une liste se desynchronise.
+      //
+      // MAIS EN MINUSCULES. La cle d un Fall passe par `schluesselTeil`, qui
+      // NORMALISE : `fall:unterkunft:p-bau-pruefung:2026-08-10`. Mon premier
+      // predicat cherchait « P- » tel quel et ne trouvait rien — la purge
+      // rendait 0 et laissait le fil derriere elle.
+      //
+      // Et elle ne le DISAIT pas : la ligne de rapport ne s affichait que si
+      // quelque chose partait, donc « rien a retirer » et « je n ai rien
+      // trouve » s ecrivaient pareil. Une purge muette sur zero est une purge
+      // qu on croit complete. Elle parle desormais dans les deux cas.
+      const fw = await faelleRepository.entfernenWo(
+        (k) => String(k).toLowerCase().includes(P.toLowerCase()), "saat-panel");
+      sagen(`${fw} Fall-Faden entfernt`);
 
       const weg = await distanzenPurgieren("saat-panel");
       sagen(`${weg} Strecken entfernt`);
