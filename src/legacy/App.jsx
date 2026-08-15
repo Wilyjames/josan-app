@@ -28,7 +28,7 @@ import OfflineLeiste from "../components/OfflineLeiste.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";
 // U0.1 — l'identifiant sur la Schicht. Le monolithe n'appelle que : il ne
 // décide ni quel identifiant écrire, ni comment lire une cellule ancienne.
-import { ID_FELD, namensPatch, namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben } from "../modules/einsatzsteuerung/logic.js";
+import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText } from "../modules/einsatzsteuerung/logic.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";
@@ -2608,31 +2608,26 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // Team vom Vortag, le panneau d'impact et la liste « qui pourrait
   // remplacer » appellent LE MEME objet. Retirer un verrou se fait a un seul
   // endroit — c'est exactement ce que la garde G1 exige.
+  // U6.5 — LA DÉCISION A QUITTÉ CE FICHIER. Elle vivait ici : résolution de
+  // l'identifiant (U0.1), interrogation de la porte (U0.2), choix de qui
+  // prévenir. Cinq gestes métier dans une fermeture de composant React, donc
+  // intestables. Ils sont désormais dans `zellenEntscheidung`, et ce qui
+  // reste ci-dessous est ce qui doit rester : appliquer, afficher, notifier.
+  //
+  // Rien n'a changé de comportement — un refactoring qui répare en même temps
+  // qu'il déplace ne se relit pas (même principe qu'en U2.1).
   const setP=(bi,pi,d,f,v)=>{
-    // U0.1 : l'identifiant est resolu AVANT tout le reste. La liste de noms
-    // peut rendre « Daniel Hebinger · Hamburg » — une valeur qui designe
-    // quelqu'un sans ambiguite mais qui n'est PAS un nom. Les verrous en aval
-    // (documents, absences, notification) travaillent sur le nom nu : leur
-    // passer la valeur brute les ferait echouer a trouver la personne, donc
-    // accepter en silence. La decision vit dans le module, pas ici.
-    const patch=ID_FELD[f]?namensPatch(data.stammdaten,f,v):{[f]:v};
-    const vN=ID_FELD[f]?patch[f]:v;
-    if(!nurLesen&&(f==="gemeldet"||f==="abgerechnet")&&clean(vN)){
-      // U0.2 : le MEME appel que l'ecran. La personne est celle que le patch
-      // vient de resoudre — pas une chaine relue par maByName, qui aurait
-      // rendu le premier homonyme et juge les documents de quelqu'un d'autre.
-      const zelleNeu={...(week.blocks[bi]?.pers[pi]?.perDay[d]||{}),...patch};
-      const maR=personDerZelle(data.stammdaten,zelleNeu).ma;
-      const urteil=tuer(maR,dayDate(week.monday,d),week.blocks[bi]?.pers[pi]?.perDay[d]?.funktion);
-      if(!urteil.erlaubt){toast(`⛔ ${clean(vN)} ${tt("kann nicht eingeplant werden")} — ${sperrText(urteil.gruende,tt,dateLabel)}`,"err");return;}}
-    if(!nurLesen&&f==="gemeldet"){const id=patch.maId||maByName(data.stammdaten,clean(vN))?.id;
-      const alt=week.blocks[bi]?.pers[pi]?.perDay[d]?.gemeldet;
-      if(clean(alt)&&clean(alt).toLowerCase()!==clean(vN).toLowerCase())meldeEntfernt(bi,pi,d,alt);
-      if(id){const key=`${week.tag}:${bi}:${d}:${id}`;
-        if(!zuweisNotifiziert.current.has(key)){zuweisNotifiziert.current.add(key);
-          const b=week.blocks[bi];const baustelle=(b&&(b.titles[d]||b.titles.find(Boolean)))||"—";
-          melde(schichtZuweisungNotif(id,baustelle,{wi,weekTag:week.tag,block:bi,tag:d}));}}}
-    (f==="auto"?mutAuto:mut)(w=>{Object.assign(w.blocks[bi].pers[pi].perDay[d],patch);});};
+    const zelle=week.blocks[bi]?.pers[pi]?.perDay[d]||{};
+    const e=zellenEntscheidung({zelle,feld:f,wert:v,stammdaten:data.stammdaten,
+      tuer:(ma,funktion)=>tuer(ma,dayDate(week.monday,d),funktion),
+      funktion:zelle.funktion,nurLesen});
+    if(!e.erlaubt){const txt=zellenRefusText(e,tt,dateLabel);if(txt)toast(txt,"err");return;}
+    if(e.entfernt)meldeEntfernt(bi,pi,d,e.entfernt);
+    if(e.zugewiesen){const key=`${week.tag}:${bi}:${d}:${e.zugewiesen}`;
+      if(!zuweisNotifiziert.current.has(key)){zuweisNotifiziert.current.add(key);
+        const b=week.blocks[bi];const baustelle=(b&&(b.titles[d]||b.titles.find(Boolean)))||"—";
+        melde(schichtZuweisungNotif(e.zugewiesen,baustelle,{wi,weekTag:week.tag,block:bi,tag:d}));}}
+    (f==="auto"?mutAuto:mut)(w=>{Object.assign(w.blocks[bi].pers[pi].perDay[d],e.patch);});};
   const delP=(bi,pi,d)=>{
     meldeEntfernt(bi,pi,d,week.blocks[bi]?.pers[pi]?.perDay[d]?.gemeldet);
     mut(w=>{const b=w.blocks[bi];Object.assign(b.pers[pi].perDay[d],leereZelle());

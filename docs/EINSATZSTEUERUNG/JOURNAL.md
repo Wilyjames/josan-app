@@ -3071,3 +3071,46 @@ fois : la leçon de U3.2 sans avoir à la réapprendre.
 **Banc `u6-4` : 8 cas.** i18n : **35 traductions** (7 chaînes × 5).
 
 **GATE : 6698 tests / 399 fichiers · `LINT_EXIT=0`.**
+
+## U6.5 — la décision d'écriture sort d'App.jsx
+
+### Ce qui sort, et ce qui reste
+
+La **persistance** était déjà sortie : `planungRepository` (readWeek /
+writeWeek / listWeeks) existe depuis longtemps et App.jsx l'utilise. Ce qui
+ne l'était pas, c'est la **décision** — `setP` résolvait l'identifiant,
+interrogeait la porte, décidait qui prévenir, puis mutait : **cinq gestes
+métier dans une fermeture de composant React, donc intestables.**
+
+Ce qui reste légitimement dans `App.jsx` : `updateWeek`/`mut`, qui est de la
+plomberie d'état React, et l'envoi effectif des notifications, qui est un
+effet. Les sortir n'aurait rien gagné — on aurait déplacé du React dans un
+fichier qui n'en fait pas.
+
+### Pourquoi « seulement à ce moment » (I1)
+
+Le contrat interdisait de toucher ce chemin pendant **six étapes**. La raison
+se voit ici : la décision qu'on extrait s'appuie sur `namensPatch` (U0.1),
+`darfEingeplantWerden` (U0.2) et `personDerZelle` (U0.1). **Extraite en E0,
+elle aurait dû emporter tout ça avec elle — ou le dupliquer.** Six étapes
+plus tard, il ne reste qu'à assembler.
+
+### Deux preuves que l'extraction est réelle, pas parallèle
+
+C'était le vrai risque : écrire une belle fonction dans le module et laisser
+`setP` inchangé — une deuxième implémentation, la famille de n°155.
+
+1. **Le lint l'a dit.** Après rebranchement, `ID_FELD` et `namensPatch` sont
+   devenus **inutilisés dans `App.jsx`**. Ils n'y servaient qu'à la décision ;
+   leur disparition prouve qu'elle est partie.
+2. **Les bancs d'interaction existants passent sans une modification.** Ce
+   sont eux qui exercent `setP` de bout en bout (documents, absences,
+   vortag). **6707 tests / 400 fichiers, verts.**
+
+`setP` fait désormais quatre lignes de plus que ce qu'il doit faire : appeler
+la décision, afficher un refus, prévenir, appliquer.
+
+**Banc `u6-5` : 9 cas.**
+
+**I1 est levée** — et elle l'est parce que le contrat l'a tenue jusqu'ici,
+pas parce qu'on s'est lassé de l'appliquer.

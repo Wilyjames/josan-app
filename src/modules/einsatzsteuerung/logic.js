@@ -2888,3 +2888,91 @@ export function benachrichtigungText(buendel, tt = (x) => x) {
     .map(([code, c]) => (c > 1 ? `${c}× ${aenderungText(code, tt)}` : aenderungText(code, tt)))
     .join(" · ");
 }
+
+// ============================================================
+//  E6 · U6.5 — LA DÉCISION D'ÉCRITURE SORT D'App.jsx.
+//
+//  Contrat : « Seulement à ce moment, sortir le vrai chemin d'écriture de
+//  l'Einsatzplanung du gros App.jsx vers un repository dédié. »
+//
+//  CE QUI SORT, ET CE QUI RESTE — parce que la distinction décide de tout.
+//
+//  La PERSISTANCE était déjà sortie : `planungRepository` (readWeek /
+//  writeWeek / listWeeks) existe depuis longtemps et App.jsx l'utilise. Ce
+//  qui n'était pas sorti, c'est la DÉCISION : `setP` résolvait l'identifiant,
+//  interrogeait la porte, décidait qui prévenir, puis mutait — cinq gestes
+//  métier dans une fermeture de composant React, donc intestables.
+//
+//  Ce qui RESTE légitimement dans App.jsx : `updateWeek`/`mut`, qui sont de
+//  la plomberie d'état React, et l'envoi effectif des notifications, qui est
+//  un effet. Sortir ça n'aurait rien gagné — on aurait déplacé du React dans
+//  un fichier qui n'en fait pas.
+//
+//  POURQUOI « SEULEMENT À CE MOMENT » (I1).
+//  Le contrat interdisait de toucher ce chemin pendant six étapes. La raison
+//  se voit ici : la décision qu'on extrait s'appuie sur `namensPatch` (U0.1),
+//  `darfEingeplantWerden` (U0.2) et `personDerZelle` (U0.1). Extraite en E0,
+//  elle aurait dû emporter tout ça avec elle, ou le dupliquer. Six étapes
+//  plus tard, il ne reste plus qu'à assembler.
+//
+//  RIEN NE CHANGE DE COMPORTEMENT. Cette unité déplace ; elle ne corrige
+//  pas. Un refactoring qui répare en même temps qu'il déplace ne se relit
+//  pas : on ne saurait plus si un changement vient de la forme ou du fond
+//  (même principe qu'en U2.1).
+// ------------------------------------------------------------
+
+/** La décision complète d'une écriture de cellule, sans aucun effet.
+ *
+ *  Rend :
+ *    `erlaubt`      — l'écriture peut-elle avoir lieu ?
+ *    `patch`        — ce qu'il faut poser sur la cellule (jamais un remplacement)
+ *    `gruende`      — si refusée : les motifs de la porte
+ *    `entfernt`     — le nom DÉPLACÉ, à prévenir (ou "")
+ *    `zugewiesen`   — l'identifiant AFFECTÉ, à prévenir (ou "")
+ *
+ *  L'appelant applique, affiche et notifie. Il ne re-décide rien. */
+export function zellenEntscheidung({
+  zelle = null, feld = "", wert = "", stammdaten = null,
+  tuer = null, funktion = "", nurLesen = false,
+} = {}) {
+  const f = clean(feld);
+  if (!f) return { erlaubt: false, patch: null, grund: "kein_feld", gruende: [], entfernt: "", zugewiesen: "" };
+
+  // U0.1 : l identifiant AVANT tout le reste. La liste peut rendre
+  // « Daniel Hebinger · Hamburg » — qui designe quelqu un sans ambiguite
+  // mais n est PAS un nom. Les verrous en aval travaillent sur le nom nu.
+  const patch = ID_FELD[f] ? namensPatch(stammdaten, f, wert) : { [f]: wert };
+  const nameNu = ID_FELD[f] ? patch[f] : wert;
+
+  const istName = f === "gemeldet" || f === "abgerechnet";
+  if (!nurLesen && istName && clean(nameNu) && typeof tuer === "function") {
+    // U0.2 : LE MEME appel que l ecran. La personne est celle que le patch
+    // vient de resoudre — pas une chaine relue, qui aurait rendu le premier
+    // homonyme et juge les documents de quelqu un d autre.
+    const zelleNeu = { ...(zelle || {}), ...patch };
+    const ma = personDerZelle(stammdaten, zelleNeu).ma;
+    const urteil = tuer(ma, funktion) || {};
+    if (urteil.erlaubt === false) {
+      return { erlaubt: false, patch: null, grund: "tuer",
+        gruende: urteil.gruende || [], entfernt: "", zugewiesen: "", name: clean(nameNu) };
+    }
+  }
+
+  // Qui part, qui arrive — calcule ICI pour que l appelant n ait pas a le
+  // redeviner, et pour qu on n oublie pas celui qu on deplace (U6.4).
+  let entfernt = "", zugewiesen = "";
+  if (!nurLesen && f === "gemeldet") {
+    const alt = clean((zelle || {}).gemeldet);
+    if (alt && alt.toLowerCase() !== clean(nameNu).toLowerCase()) entfernt = alt;
+    zugewiesen = clean(patch.maId) || clean(idFuerName(stammdaten, clean(nameNu)));
+  }
+  return { erlaubt: true, patch, grund: "", gruende: [],
+    entfernt, zugewiesen, name: clean(nameNu) };
+}
+
+/** Le texte du refus, pour que l'appelant n'ait pas à le composer — et pour
+ *  que les six écrans qui écrivent disent tous la même chose. */
+export const zellenRefusText = (e, tt = (x) => x, datumLabel = "") =>
+  (e && e.erlaubt === false && e.grund === "tuer"
+    ? `⛔ ${e.name} ${tt("kann nicht eingeplant werden")} — ${sperrText(e.gruende, tt, datumLabel)}`
+    : "");
