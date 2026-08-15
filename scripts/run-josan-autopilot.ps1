@@ -77,8 +77,30 @@ New-Item -ItemType Directory -Path $RuntimeDir -Force | Out-Null
 #  comme un nettoyage d'arbre de processus.
 #  On ne depend donc plus du PATH : on le complete pour ce processus.
 # ----------------------------------------------------------------------
+# ----------------------------------------------------------------------
+#  TRACE DE DEMARRAGE. Lancé par la tache planifiee, ce script n'a AUCUNE
+#  console ou ecrire : quand il meurt avant sa premiere ligne de journal, il
+#  meurt sans temoin, et le Gestionnaire des taches ne montre qu'un code.
+#  Cette trace est ecrite AVANT tout le reste, avec les seules primitives qui
+#  survivent a un mode de langage restreint. Elle a coute plusieurs heures le
+#  15.08 par son absence.
+# ----------------------------------------------------------------------
+$BootLog = Join-Path $RuntimeDir "BOOT.log"
+function Trace-Boot {
+    param([string]$Message)
+    try {
+        "$((Get-Date).ToString('o'))|$Message" | Out-File -FilePath $BootLog -Append -Encoding utf8
+    } catch { }
+}
+
+Trace-Boot "BOOT pid=$PID user=$env:USERNAME wd=$((Get-Location).Path)"
+Trace-Boot "  langage=$($ExecutionContext.SessionState.LanguageMode) hote=$($Host.Name) ps=$($PSVersionTable.PSVersion)"
+Trace-Boot "  APPDATA=[$env:APPDATA] LOCALAPPDATA=[$env:LOCALAPPDATA]"
+Trace-Boot "  claude dans PATH=$([bool](Get-Command claude -ErrorAction SilentlyContinue))"
+
 if (-not (Get-Command claude -ErrorAction SilentlyContinue)) {
     $cliRoot = Join-Path $env:APPDATA "Claude\claude-code"
+    Trace-Boot "  recherche du CLI sous [$cliRoot] present=$(Test-Path $cliRoot)"
     $cliDir = $null
     if (Test-Path $cliRoot) {
         $cliDir = Get-ChildItem $cliRoot -Directory -ErrorAction SilentlyContinue |
@@ -91,6 +113,9 @@ if (-not (Get-Command claude -ErrorAction SilentlyContinue)) {
     }
     if ($cliDir) {
         $env:Path = "$env:Path;$($cliDir.FullName)"
+        Trace-Boot "  CLI retenu : $($cliDir.FullName)"
+    } else {
+        Trace-Boot "  AUCUN dossier de CLI retenu sous [$cliRoot]"
     }
 }
 
@@ -100,8 +125,11 @@ if (-not (Get-Command claude -ErrorAction SilentlyContinue)) {
     # caractere est un guillemet courbe fermant que le parseur accepte comme
     # delimiteur. La chaine se refermait au milieu. (Mesure du 16.08.)
     Write-Host "CLI 'claude' introuvable - ni dans le PATH, ni sous %APPDATA%\Claude\claude-code."
+    Trace-Boot "SORTIE 5 : CLI claude introuvable. PATH=$env:Path"
     exit 5
 }
+
+Trace-Boot "  CLI resolu : $((Get-Command claude).Source)"
 
 # Prevent two supervisors from running under the same Windows user.
 $mutex = New-Object System.Threading.Mutex($false, "JosanAutopilotSupervisor-v5.4")
