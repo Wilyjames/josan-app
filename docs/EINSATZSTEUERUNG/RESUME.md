@@ -27,9 +27,9 @@ identifiant sur 11 sites).
 
 | | |
 |---|---|
-| Suite | **6789 tests / 410 fichiers, 0 échec** · `LINT_EXIT=0` |
+| Suite | **6797 tests / 411 fichiers, 0 échec** · `LINT_EXIT=0` |
 | i18n | 8/8, ni trou ni doublon |
-| Prod | build **`DnUg8kvg`**, `https://josan-cockpit.de` |
+| Prod | build **`BY6u_g-V`**, `https://josan-cockpit.de` |
 | Commit | `f74906f` (U4.2) · branche `v2-socle` · arbre propre |
 | Défauts | **n155 libre** (n152, n153, n154 consommés) |
 | Profil | `master` / Administrator — **jamais changé** |
@@ -52,50 +52,52 @@ identifiant sur 11 sites).
   `; echo EXIT=$?` a déjà masqué une suite à 6 échecs **et** un déploiement
   en échec réseau. Rediriger vers un fichier, lire `EXIT=` dedans.
 
-## DETTES OUVERTES — à ne jamais habiller en « fait »
+## DETTES — état au 15.08, sans rien habiller
 
-1. **G11 — REJOUÉE et VERTE (15.08).** ✅ Les deux moitiés tiennent :
-   **0 requête** pendant la frappe, **médiane 26 ms · pic 29 ms**, aucune
-   tâche longue. Douze frappes sur deux passes, page fraîche.
-   ⚠️ **n°156 est RETIRÉ** : le gel d'~1 s mesuré le 14.08 venait d'une page
-   que j'avais moi-même abîmée — la mesure suivait un appel d'outil expiré à
-   30 s (`requestAnimationFrame` dans un onglet masqué). J'avais contrôlé le
-   *minuteur* et conclu à tort que le temps venait de l'app : la variable
-   contaminée était la *page*.
-   **Contrôler son instrument ne suffit pas si l'on ne contrôle pas l'objet
-   mesuré.** Les commits `56c0547` et `c7b6786` portent l'affirmation fausse.
-   Route du Kasten (utile) : `Wochenplan` → **clic sur le TITRE du chantier**.
-2. **G11 · point de veille** : un pic à 51,1 ms sur une frappe (médiane 24,4).
-3. **U1.5 — ~~partielle~~ COMPLÈTE (14.08).** La dette inscrite ici était
-   **fausse** : `qualis` et `verf` sont des props de `MaProfil` lui-même, et
-   `antraege` est en portée au site de rendu. J'avais déclaré une contrainte
-   sans l'exécuter. Les quatre sont câblés ; Scheine, absences, jours
-   déclarés et heures s'affichent. Les heures sont **lues** de
-   `allEinsaetze` (source unique), `unbekannt` si absentes — jamais 0.
-4. **DÉFAUT n°155 — FAIT (14.08), les 11 sites.** Les Scheine s'écrivaient
-   avec l'identifiant et se lisaient par `slug(nom)`. Sur 69 Mitarbeiter :
-   64 concordaient **par accident**, 5 non — dont deux vraies personnes, au
-   format d'identifiant des fiches récentes.
-   ⚠️ **J'avais écrit le sens de la panne à l'envers.** `unbekannt` n'arrive
-   que si la fonction n'a pas d'exigence ; liste vide → **`fehlt` = −400**.
-   Donc un titre **valable** devenait « fehlt » : −400 au score **et**
-   disparition de la liste (`freieKandidaten` filtre `=== "ja"`).
-   *Le danger n'était pas de proposer un non-qualifié — c'était d'effacer un
-   qualifié, en silence.*
-   Corrigé : identifiant d'abord, slug ensuite (U0.1), 11 sites. U0.1 a payé —
-   l'identifiant était déjà sur la cellule de Schicht. Banc `n°155` : 5 cas,
-   dont **F4 qui a trouvé une passoire que je venais de créer** (`maId: ""`
-   matchait tout le monde).
-5. **`kandidatScore` lit toujours l'★ inerte** — c'est le chemin que
-   l'application utilise réellement.
-6. **Deux implémentations du score coexistent** (`scoreBeitraege` neuve et
-   inerte, `kandidatScore` vivante). Le banc `u2-1 F7` garde leur égalité sur
-   7 formes d'options ; **si elles doivent diverger un jour, ce sera une
-   décision, pas un accident.**
-7. **Droit de lecture** : le jour où `scoreBeitraege`/`notenBeitrag` seront
-   branchées à un écran, elles exposeront la note d'une personne poste par
-   poste. Le droit d'accès se pose **en même temps** que l'affichage, pas
-   après. Condition d'entrée de l'unité qui les branchera.
+### ✅ Fermées
+
+- **G11** — rejouée et **verte** : 0 requête pendant la frappe, médiane
+  25–28 ms sur quatre passes. ⚠️ n°156 avait été déclaré à tort sur une page
+  que j'avais moi-même abîmée ; les commits `56c0547` et `c7b6786` portent
+  l'affirmation fausse, `a1f819e` la corrige.
+- **U1.5** — complète. La dette inscrite ici était **fausse** : `qualis`,
+  `verf` et `antraege` étaient à portée. J'avais déclaré une contrainte sans
+  l'exécuter.
+- **n°154** — les sept échéances ancrées sur leur événement, **et visibles à
+  l'écran** avec leur retard.
+- **n°155** — les Scheine lus par identifiant sur les 11 sites. J'en avais
+  écrit le sens **à l'envers** : le danger n'était pas de proposer un
+  non-qualifié, c'était d'**effacer un qualifié**, en silence.
+- **Le branchement du barème (E7)** — `kandidatScore` et `scoreBeitraege`
+  acceptent un jeu de poids ; le défaut reste `GEWICHT`, donc **aucun
+  classement n'a bougé**. Les deux implémentations sont vérifiées d'accord
+  sous les quatre stratégies.
+
+### ⚠️ Ouvertes
+
+1. **Le remplissage réel de la matrice** (E4). La file Nominatim n'est pas
+   branchée : la matrice est vide et **le dit** (`1 × Entfernung nicht
+   berechnet`, vu à l'écran). Le brancher veut dire cogner un service public
+   à 1 appel / 1100 ms et écrire en production — **à faire sciemment, pas en
+   passant.**
+
+2. **Les écrans des unités posées-mais-inertes.** E2, E3, E4.1/4.2, E5,
+   E6.1–6.4, E7, E8, E9 ont chacune leur logique **et son banc**. Il leur
+   manque une surface, pas une règle.
+
+3. **G11 · point de veille** : ~8 % des frappes dépassent 50 ms (59–66 ms),
+   médiane 25–28. Présent depuis E1, **pas aggravé, pas résolu**.
+
+4. **`kandidatScore` lit toujours l'★ inerte.** La bascule D1 est écrite
+   (U2.2) mais non branchée. Mesure de U2.4 : **0 ★ renseignée sur 69
+   Mitarbeiter** — donc la bascule est sans risque aujourd'hui, et sans effet
+   non plus. **Le blocage est une question de données, pas de code.**
+
+5. **Condition d'entrée de E8** : `systematischeFehler` groupe par ce que
+   l'appelant veut. Grouper par **personne** produirait « Anna dépasse ses
+   horaires de 12 % » — une note de personne calculée en douce, exactement ce
+   que D1 et U2.2 ont passé une étape à empêcher. Ça doit rester une décision
+   explicite.
 
 ## CE QUE E2 A LAISSÉ, ET CE QUE ÇA VEUT DIRE
 
