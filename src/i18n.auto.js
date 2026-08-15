@@ -1,6 +1,10 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "bitte bestätigen.": "merci de confirmer.",
+    "mager": "maigre",
+    "kein günstigerer Vorschlag gefunden": "aucune proposition moins chère trouvée",
+    "Weniger als 5 EUR pro gestörter Person": "moins de 5 EUR par personne dérangée",
     "Die Änderung liegt hinter den angezeigten Plätzen": "le changement se situe au-delà des places affichées",
     "Reihenfolge unverändert": "ordre inchangé",
     "Die gewichteten Kriterien haben hier keine Daten": "les critères pondérés n'ont aucune donnée ici",
@@ -4281,6 +4285,10 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "bitte bestätigen.": "please confirm.",
+    "mager": "thin",
+    "kein günstigerer Vorschlag gefunden": "no cheaper suggestion found",
+    "Weniger als 5 EUR pro gestörter Person": "less than 5 EUR per person disturbed",
     "Die Änderung liegt hinter den angezeigten Plätzen": "the change lies beyond the displayed positions",
     "Reihenfolge unverändert": "order unchanged",
     "Die gewichteten Kriterien haben hier keine Daten": "the weighted criteria have no data here",
@@ -8561,6 +8569,10 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "bitte bestätigen.": "lütfen onaylayın.",
+    "mager": "zayıf",
+    "kein günstigerer Vorschlag gefunden": "daha ucuz bir öneri bulunamadı",
+    "Weniger als 5 EUR pro gestörter Person": "rahatsız edilen kişi başına 5 EUR'dan az",
     "Die Änderung liegt hinter den angezeigten Plätzen": "değişiklik gösterilen sıraların ötesinde",
     "Reihenfolge unverändert": "sıralama değişmedi",
     "Die gewichteten Kriterien haben hier keine Daten": "ağırlıklandırılan ölçütlerin burada verisi yok",
@@ -12841,6 +12853,10 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "bitte bestätigen.": "proszę potwierdzić.",
+    "mager": "chudy",
+    "kein günstigerer Vorschlag gefunden": "nie znaleziono tańszej propozycji",
+    "Weniger als 5 EUR pro gestörter Person": "mniej niż 5 EUR na zakłóconą osobę",
     "Die Änderung liegt hinter den angezeigten Plätzen": "zmiana leży poza wyświetlanymi miejscami",
     "Reihenfolge unverändert": "kolejność bez zmian",
     "Die gewichteten Kriterien haben hier keine Daten": "ważone kryteria nie mają tu danych",
@@ -17121,6 +17137,10 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "bitte bestätigen.": "vă rugăm să confirmați.",
+    "mager": "slab",
+    "kein günstigerer Vorschlag gefunden": "nicio propunere mai ieftină găsită",
+    "Weniger als 5 EUR pro gestörter Person": "mai puțin de 5 EUR pe persoană deranjată",
     "Die Änderung liegt hinter den angezeigten Plätzen": "modificarea se află dincolo de pozițiile afișate",
     "Reihenfolge unverändert": "ordine neschimbată",
     "Die gewichteten Kriterien haben hier keine Daten": "criteriile ponderate nu au date aici",

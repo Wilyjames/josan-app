@@ -28,7 +28,7 @@ import OfflineLeiste from "../components/OfflineLeiste.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";
 // U0.1 — l'identifiant sur la Schicht. Le monolithe n'appelle que : il ne
 // décide ni quel identifiant écrire, ni comment lire une cellule ancienne.
-import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , scoreBeitraege , schichtKosten, kostenText, kostenZeilen, LAGE , optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, systematischeFehler, ACHSE, ACHSE_LABEL , aktion, AKTION_ART, simulationAnlegen, simulationMarkieren, uebernahmePlan, uebernahmeBericht, nurLesefaehigkeiten , STRATEGIE, STRATEGIE_LABEL, gewichteFuer , gewichteBasis , verbrauchJe100, kraftstoffKosten, planungsDistanz, MATRIX_ART } from "../modules/einsatzsteuerung/logic.js";
+import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , scoreBeitraege , schichtKosten, kostenText, kostenZeilen, LAGE , optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, systematischeFehler, ACHSE, ACHSE_LABEL , aktion, AKTION_ART, simulationAnlegen, simulationMarkieren, uebernahmePlan, uebernahmeBericht, nurLesefaehigkeiten , STRATEGIE, STRATEGIE_LABEL, gewichteFuer , gewichteBasis , verbrauchJe100, kraftstoffKosten, planungsDistanz, MATRIX_ART , optimierungVorschlag, optimierungenEinzeln, optimierungText , korrekturFaktor, korrekturText , benachrichtigungenBuendeln, benachrichtigungText } from "../modules/einsatzsteuerung/logic.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";
@@ -3615,11 +3615,56 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
           const tk=tagesKosten(b,d,dayDate(week.monday,d));
           if(!tk)continue;
           schichten.push({ref:`${clean(b.titles&&b.titles[d])||clean(D.kunde)||`#${bi+1}`} · ${tt(DAYS_S[d])}`,
-            kosten:tk.kosten});
+            kosten:tk.kosten,bi,d,dd:dayDate(week.monday,d),addr:b.addr,team:tk.team});
         }});
       if(!schichten.length)return null;
       const o=optimierbareSchichten(schichten);
       const rep=reparaturenListe(o.nichtBewertbar);
+      // U9.2/U9.3 · LES PROPOSITIONS.
+      // On ne cherche QUE sur les Schichten evaluables : proposer une economie
+      // calculee sur un total troue serait annoncer un gain imaginaire, et
+      // c'est exactement ce que `bewertbarkeit` existe pour empecher. Le
+      // filtre n'est donc pas une optimisation de calcul, c'est la regle.
+      //
+      // LE LEVIER : remplacer quelqu'un par un candidat MOINS CHER qui porte
+      // le meme Schein et passe la porte. On ne touche jamais aux interdits —
+      // `befundFor` a deja applique `darfEingeplantWerden` et le filtre par
+      // titre, donc tout candidat propose ici est deja autorise.
+      const vorschlaege=[];
+      for(const sch of o.bewertbar){
+        const bl=week.blocks[sch.bi];if(!bl)continue;
+        const zielFn=offeneFunktion(sch.bi,sch.d);
+        const frei=befundFor(sch.bi,sch.d,sch.addr).kandidaten||[];
+        if(!frei.length)continue;
+        const[vonB,bisB]=splitUhrzeit(((bl.days&&bl.days[sch.d])||{}).uhrzeit);
+        const std=(vonB&&bisB)?netMinutes(vonB,bisB)/60:0;
+        if(!std)continue;
+        for(const p of (bl.pers||[])){
+          const pd=p.perDay[sch.d];const m=personDerZelle(data.stammdaten,pd).ma;if(!m)continue;
+          if(zielFn&&clean(pd.funktion)!==zielFn)continue;
+          const satzAlt=rateFor(data.stammdaten,m.id,pd.funktion)||0;
+          if(!satzAlt)continue;
+          for(const n2 of frei.slice(0,VU_KANDIDATEN)){
+            const mn=maByName(data.stammdaten,n2);if(!mn)continue;
+            const satzNeu=rateFor(data.stammdaten,mn.id,pd.funktion)||0;
+            if(!satzNeu)continue;
+            const gewinn=Math.round((satzAlt-satzNeu)*std*100)/100;
+            if(gewinn<=0)continue;
+            vorschlaege.push(optimierungVorschlag({
+              titel:`${sch.ref}: ${m.name} → ${mn.name}`,
+              aktionen:[],ersparnis:gewinn,
+              // Le gain hérite de l'etat du total dont il vient : `bewertbar`
+              // garantit `darfRanken`, donc BERECHNET est exact ici.
+              ersparnisLage:LAGE.BERECHNET,
+              // Un remplacement demande UNE confirmation a l'arrivant, et
+              // derange DEUX personnes : celle qui perd la journee et celle
+              // qui la prend. U9.3 les compte, il ne les cache pas.
+              bestaetigungenNeu:1,
+              entfernte:[m.name],hinzugefuegte:[mn.name]}));
+          }
+        }
+      }
+      const opt=optimierungenEinzeln(vorschlaege.sort((a,b)=>(b.gewinn||0)-(a.gewinn||0)));
       return(<div className="geld-banner no-print" style={{display:"flex",flexWrap:"wrap",gap:8,alignItems:"center"}}>
         <b>{tt("Optimierbar")}</b>
         <span className="fns" style={{color:o.bewertbar.length?C.green:C.slate}}>
@@ -3637,6 +3682,16 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             {`${r.anzahl}× ${tt(r.name)}${compte[r.name]>1?" — "+tt(r.grund):""}`}</span>));})()}
         {!rep.length&&o.bewertbar.length===o.gesamt&&
           <span className="fns" style={{color:C.green}}>{tt("nichts zu reparieren")}</span>}
+        {opt.anzahl>0&&<span style={{flexBasis:"100%",height:0}}/>}
+        {opt.vorschlaege.slice(0,4).map((v,i)=>(
+          <span key={"o"+i} className={"wchip "+(v.mager?"amber":"green")}
+            title={optimierungText(v,tt)}>
+            {`💡 ${v.titel}`}</span>))}
+        {opt.mager>0&&<span className="fns" style={{color:"#B0893C"}}
+          title={tt("Weniger als 5 EUR pro gestörter Person")}>
+          {`${opt.mager}× ${tt("mager")}`}</span>}
+        {o.bewertbar.length>0&&!opt.anzahl&&<span className="fns" style={{color:C.slate}}>
+          {tt("kein günstigerer Vorschlag gefunden")}</span>}
       </div>);
     })()}
     {/* ============================================================
@@ -3757,6 +3812,17 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
           {`${b.gruppe}: ${tt(b.richtung==="unterschaetzt"?"systematisch zu knapp geplant":"systematisch zu großzügig geplant")}`}</span>))}
         {gemessen>0&&!echte.length&&<span className="fns" style={{color:C.slate}}>
           {tt("kein systematischer Fehler erkennbar")}</span>}
+        {/* U8.3 · LE FACTEUR DE CORRECTION — mesure, borne, et DATE.
+            Il ne se declenche que sur un biais SYSTEMATIQUE (U8.2) : corriger
+            une prevision sur trois mesures concordantes par hasard reviendrait
+            a inscrire le bruit dans le plan.
+            `korrekturText` dit combien de mesures le fondent et depuis quand.
+            Un facteur sans son echantillon est un chiffre qu'on ne peut ni
+            contester ni refaire — et il s'appliquerait pourtant a de vraies
+            journees de travail. */}
+        {echte.map(b=>{const k=korrekturFaktor(b,{am:isoDay(new Date())});
+          return(<span key={"k"+b.gruppe} className="wchip amber"
+            title={korrekturText(k,tt)}>{`✎ ×${k.faktor}`}</span>);})}
       </div>);
     })()}
     {/* E6 · LE BANDEAU DE SIMULATION. Il porte la MARQUE, le compte des
@@ -3803,11 +3869,41 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             const bericht=uebernahmeBericht(plan,tt);
             simAus.current=true;           // synchrone : c'est ce qui compte
             setSim(null);                  // asynchrone : pour le prochain rendu
+            // U6.4 · UNE SEULE NOTIFICATION PAR PERSONNE.
+            // `setP` deduplique par CELLULE (`week:bi:d:nom`) : quelqu'un
+            // repris sur trois jours recevait TROIS messages, a la seconde,
+            // pour une seule decision. On ne lui apprend rien de plus au
+            // troisieme — on lui apprend juste a ne plus les lire.
+            //
+            // On pre-remplit donc le registre de `setP` avec les cles que la
+            // reprise va toucher : il les croit deja envoyees et se tait. Puis
+            // on envoie UN message par personne, listant ses changements
+            // TRIES PAR JOUR (`benachrichtigungenBuendeln`).
+            //
+            // Detourner le registre plutot que d'ajouter un drapeau a `setP` :
+            // le registre EXISTE pour ca — empecher un doublon — et on lui
+            // demande exactement son metier, a une autre echelle.
+            const buendel=benachrichtigungenBuendeln(plan);
+            anwendbar.forEach(a=>{if(a.art!==AKTION_ART.ZUWEISEN)return;
+              const mm=maByName(data.stammdaten,clean(a.wert));
+              if(mm)zuweisNotifiziert.current.add(`${week.tag}:${a.bi}:${a.tag}:${mm.id}`);});
             try{
             anwendbar.forEach(a=>{
               const f=a.art===AKTION_ART.FUNKTION?"funktion":"gemeldet";
               setP(a.bi,a.pi,a.tag,f,a.art===AKTION_ART.ENTFERNEN?"":a.wert);});
             }finally{simAus.current=false;}
+            // LE MESSAGE GROUPE, apres coup : on ne previent que de ce qui est
+            // REELLEMENT passe. Prevenir de ce qu'on s'apprete a faire ferait
+            // partir un message pour une action qu'un verrou peut encore
+            // refuser — et personne ne reviendrait le dementir.
+            for(const bd of buendel){
+              const mm=maByName(data.stammdaten,clean(bd.wer));if(!mm)continue;
+              const bau=(week.blocks[bd.aenderungen[0]&&bd.aenderungen[0].zelle
+                ?+String(bd.aenderungen[0].zelle).split(":")[0]:0]||{}).titles;
+              melde({...schichtZuweisungNotif(mm.id,(bau&&bau.find(Boolean))||"—",
+                {wi,weekTag:week.tag}),
+                text:`${benachrichtigungText(bd,tt)} — ${tt("bitte bestätigen.")}`});
+            }
             toast(bericht,plan.anwendbar.length===plan.gesamt?"ok":"warn");}}>
           {tt("Übernehmen")}</button>
         <button className="linkbtn" onClick={()=>setSim(null)}>{tt("Verwerfen")}</button>
