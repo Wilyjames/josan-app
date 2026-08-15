@@ -63,9 +63,65 @@ $StderrFile = Join-Path $RuntimeDir "last-worker.err"
 New-Item -ItemType Directory -Path $LocalDir -Force | Out-Null
 New-Item -ItemType Directory -Path $RuntimeDir -Force | Out-Null
 
+# ----------------------------------------------------------------------
+#  Le CLI « claude » doit etre resolu par le superviseur LUI-MEME.
+#
+#  Il est livre avec l'application de bureau, dans un dossier VERSIONNE qui
+#  n'est pas dans le PATH par defaut. Selon QUI lance ce script (tache
+#  planifiee, fenetre PowerShell, processus enfant d'un autre outil), le PATH
+#  herite n'est pas le meme — et quand « claude » manque, la panne est
+#  silencieuse et TROMPEUSE : CommandNotFoundException est une erreur
+#  TERMINANTE, donc le script meurt a la ligne « claude mcp get », le bloc
+#  finally s'execute, et le journal ne montre qu'un START suivi d'un END une
+#  seconde plus tard. Mesure du 15.08 : lu deux fois, diagnostique a tort
+#  comme un nettoyage d'arbre de processus.
+#  On ne depend donc plus du PATH : on le complete pour ce processus.
+# ----------------------------------------------------------------------
+if (-not (Get-Command claude -ErrorAction SilentlyContinue)) {
+    $cliRoot = Join-Path $env:APPDATA "Claude\claude-code"
+    $cliDir = $null
+    if (Test-Path $cliRoot) {
+        $cliDir = Get-ChildItem $cliRoot -Directory -ErrorAction SilentlyContinue |
+            Where-Object { Test-Path (Join-Path $_.FullName "claude.exe") } |
+            Sort-Object {
+                $v = $null
+                if ([version]::TryParse($_.Name, [ref]$v)) { $v } else { [version]"0.0.0" }
+            } |
+            Select-Object -Last 1
+    }
+    if ($cliDir) {
+        $env:Path = "$env:Path;$($cliDir.FullName)"
+    }
+}
+
+if (-not (Get-Command claude -ErrorAction SilentlyContinue)) {
+    # ASCII SEUL dans les chaines de code de ce fichier : sans BOM, PowerShell
+    # 5.1 le lit en ANSI, et un tiret cadratin y devient « â€" » dont le dernier
+    # caractere est un guillemet courbe fermant que le parseur accepte comme
+    # delimiteur. La chaine se refermait au milieu. (Mesure du 16.08.)
+    Write-Host "CLI 'claude' introuvable - ni dans le PATH, ni sous %APPDATA%\Claude\claude-code."
+    exit 5
+}
+
 # Prevent two supervisors from running under the same Windows user.
 $mutex = New-Object System.Threading.Mutex($false, "JosanAutopilotSupervisor-v5.4")
-if (-not $mutex.WaitOne(0)) {
+
+# WaitOne LEVE AbandonedMutexException quand le detenteur precedent a ete tue
+# sans relacher (taskkill /F, arret de Windows, plantage). C'est une erreur
+# terminante : le superviseur suivant mourait AVANT sa premiere ligne de
+# journal — vivant pour le Gestionnaire des taches, muet pour tout le monde.
+# Un mutex abandonne signifie exactement « plus personne ne le tient » : on
+# prend la main, et on l'ecrit.
+$mutexAbandonne = $false
+try {
+    $mutexAcquis = $mutex.WaitOne(0)
+}
+catch [System.Threading.AbandonedMutexException] {
+    $mutexAcquis = $true
+    $mutexAbandonne = $true
+}
+
+if (-not $mutexAcquis) {
     Write-Host "Un superviseur Josan Autopilot tourne deja."
     exit 2
 }
@@ -184,6 +240,12 @@ try {
     ) -join ","
 
     Log "JOSAN AUTOPILOT v5.4 SUPERVISOR START"
+
+    if ($mutexAbandonne) {
+        Log "Mutex abandonne : le superviseur precedent a ete tue sans relacher. Reprise normale."
+    }
+
+    Log "CLI claude resolu : $((Get-Command claude).Source)"
 
     while ($true) {
         if (Test-Path $DoneFile) {
