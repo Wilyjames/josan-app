@@ -802,3 +802,123 @@ règle, le mécanisme marchait, et l'écran ne montrait rien : la marque était
 posée dans un panneau qui n'existe qu'une fois déplié. La re-mesure doit viser
 **l'écran EXACT où le défaut a été mesuré**, jamais un écran voisin — et c'est
 seulement là que le contrat compte un PASS.
+
+---
+
+## TEST 7 — LES SIX LANGUES — **CLOS** · 2026-08-15 · défaut n°161 corrigé + 3 défauts OUVERTS nommés
+
+SOLL (spec verbatim, l.309-318) : passer l'application en Deutsch, Français,
+English, Türkçe, Polski, Română. Vérifier : aucune chaîne ne reste en allemand
+dans les cinq autres langues · aucun libellé tronqué ni débordant · dates,
+heures, montants et numéros de semaine suivent la langue · les notifications
+sont traduites, pas seulement les écrans · les traductions ont un **sens** —
+chasse les contresens automatiques (« Ausgabe » n'est pas « problème »).
+
+Les six langues jouées à l'écran, une à une, via le sélecteur de l'app.
+
+**(2) Aucun libellé tronqué — PASS-JOUÉ, en différentiel.** Débordements
+mesurés (`scrollWidth > clientWidth`) sur le Wochenplan : **de 6 · ro 6 ·
+pl 5 · tr 5 · fr 0** sur ~174 éléments — et **tous** de classe `.wm-name`,
+c'est-à-dire des NOMS DE CHANTIERS, jamais un libellé d'interface. Le compte
+est le même en allemand : c'est la longueur de la donnée (mes propres objets
+`T10-BAU-CONFIRM` sont parmi les plus longs), pas la traduction. Aucun libellé
+traduit ne déborde.
+
+**(3) Dates, heures, montants, semaines — PASS-JOUÉ.** En français :
+« **Sem. 33** · 10/08-16/08/26 », « 247,50 € », statuts traduits
+(« ANNULATION… »). Le numéro de semaine suit bien la langue (KW → Sem. →
+Week → Hafta → Tydz. → Săpt.).
+
+**(4) Notifications — ÉCHEC PARTIEL, mesuré.** Le CADRE du panneau est traduit
+(« Notifications · Tout marquer comme lu · 🧹 Nettoyer les réglées ·
+Aujourd'hui / Semaine / Mois / Tous · À TRAITER · Ouvrir · ⏰ Rappel ») et une
+notification l'est aussi (« Remise de matériel acceptée en partie seulement »).
+Mais la plupart des TITRES restent allemands en français : « Mindestbestand
+unterschritten », « 2× Material-Übergabe abgelehnt », « 2× Neue
+Kraftstoff-Anfrage », « Lohn-Klärung: … », « [2026] 1 Schichten geleistet,
+aber ohne LN/Rechnung nicht fakturierbar ». → défaut OUVERT ci-dessous.
+
+**(1) Chaînes restées en allemand — ÉCHEC BORNÉ, mesuré.** Sur les 16 groupes
+de la barre latérale, **13 se traduisent et 3 restent allemands dans les CINQ
+langues** : « UNTERKUNFT & FAHRTEN », « PROJEKTMANAGEMENT », « PROTOKOLL »
+(0/5 traduction chacun ; SYSTEM et TEAM sont identiques en anglais et polonais,
+ce qui est légitime). Ce sont exactement les trois groupes ajoutés en dernier.
+Les 60 libellés d'entrées, eux, passent tous — seul « ADAC » reste tel quel,
+et c'est un nom propre. → défaut OUVERT ci-dessous.
+
+* **DÉFAUT n°161** — **« Ausgabe » n'est pas « problème ».** C'est la clause
+  que le spec nomme mot pour mot, et elle était vraie. Balayage des 67 clés
+  du domaine Ausgabe/Rückgabe : **13 rendues dans un tout autre sens du mot
+  allemand**, dans les cinq langues —
+  « Ausgabe stornieren » → « **Annuler le problème** » · « Cancel issue » ·
+  « Sorunu iptal et » · « Anuluj problem » · « Anulează problema » ;
+  « Ausgabe geplant » → « Édition prévue » · « Sürüm planlandı » ;
+  « Ausgabe in Prüfung » → « Édition en cours de révision » ;
+  « Ausgabe storniert » → « **Sayı** iptal edildi » (le NOMBRE annulé) ·
+  « **Emisiune** anulată » (l'ÉMISSION annulée) ;
+  et le pire : « Zustand bei Ausgabe » → « **Państwo, o którym mowa** » et
+  « **söz konusu devlet** » — l'ÉTAT au sens de PAYS. Le champ qui demande
+  l'état du MATÉRIEL à la remise demandait, en polonais, de quel pays il
+  s'agissait.
+  MESURÉ À L'ÉCRAN, dans la vie réelle : l'historique matériel du salarié, en
+  français, affichait « **Problème annulé · T12-B** » — un ouvrier lit
+  « problème » là où l'app dit « sortie de matériel annulée ».
+  CAUSE, famille **(ii) — une valeur que personne ne lit** : la machine a
+  choisi un sens (issue / edition / version / output / exit / État-nation) et
+  personne n'a relu sa sortie DANS SON CONTEXTE MÉTIER.
+  SWEEP : les 13 clés corrigées ensemble, dans les 5 langues (65 chaînes), plus
+  « Rückgabe akzeptiert » qui n'avait **aucune** traduction (constat écrit au
+  TEST 4, payé ici).
+  FIX au bon endroit (DECIDE règle 2) : le bloc **curé** de `i18n.js`, appliqué
+  APRÈS la fusion de la table générée — le mécanisme existe déjà pour ça, son
+  en-tête cite « Tankbelege “Recettes” au lieu de “Reçus” ». Une correction
+  posée avant la fusion serait écrasée au prochain passage de la machine ; le
+  banc vérifie cet ordre.
+  VOCABULAIRE retenu = celui que l'app emploie DÉJÀ correctement dans « Keine
+  Ausgabe möglich » : **sortie · hand-out · çıkış · wydanie · ieșire**, le même
+  mot dans toute la famille d'une langue (le banc l'exige : un objet, un mot).
+  BANC n161 À DEUX ÉTAGES : **UNIT** (aucune des 13 clés ne parle plus
+  d'incident, d'édition, de version ni d'un pays ; chacune est traduite dans
+  les 5 langues ; le cas nommé par le spec vérifié langue par langue ; l'état
+  du matériel n'est plus un pays ; « Rückgabe akzeptiert » a ses 5 traductions ;
+  un seul terme de domaine par langue). **KETTE** (les six langues existent et
+  l'allemand reste la source ; le registre du Mitarbeiter — posé par le n°157 —
+  emploie exactement ces clés, vérifiées traduites dans les 5 langues ; et la
+  correction est bien APRÈS la fusion automatique, sinon elle serait écrasée).
+
+**RE-MESURE après déploiement** (chunk `index-CDMZtmq_.js` vérifié à l'écran) :
+même écran, même langue — l'historique du salarié affiche désormais
+« **Sortie annulée · T12-B** », et « Problème annulé » a **0 occurrence**.
+Non-régression : les 11 lignes du registre sont toujours là, la marque
+« ⊘ annulé » du n°157 intacte, console 0 erreur, profil master et langue
+allemande rendus comme trouvés.
+
+* **DÉFAUT OUVERT (sera n°162)** — **trois groupes de menu n'ont aucune
+  traduction** : UNTERKUNFT & FAHRTEN, PROJEKTMANAGEMENT, PROTOKOLL (0/5, dans
+  les cinq langues, mesuré à l'écran). Famille **(iii)** : rien ne se déclenche
+  quand un groupe de menu est ajouté — ce sont les trois derniers arrivés.
+  Le correctif est mécanique (bloc curé) ; il mérite son propre banc, qui
+  devra garder TOUS les groupes, pas ces trois-là.
+* **DÉFAUT OUVERT (sera n°163)** — **les titres de notifications restent
+  allemands** (cf. clause 4). Famille **(iii)** : les titres sont fabriqués en
+  allemand par `ereignisse.js` et jamais passés au traducteur.
+* **DÉFAUT OUVERT (sera n°164)** — **l'année est collée au jour** dans
+  l'en-tête du plan : « Dimanche 16/**082026** » en français, « 16.**082026** »
+  en allemand. Présent dans les six langues ; le séparateur manque entre
+  `fmt(sun)` et l'année.
+
+NON ÉTABLI (P4) : dans la vue d'aperçu Mitarbeiter ouverte depuis le master, le
+sélecteur de langue du salarié passe bien à `tr` **et l'écran reste en
+français**. Deux causes donnent la même mesure — un vrai défaut, ou un artefact
+de l'aperçu (la langue suivrait celle de la Disposition). Ce qui manque pour
+trancher : une session Mitarbeiter réelle, hors aperçu.
+
+Objets P-* laissés : aucun de neuf.
+
+Chaîne : lint EXIT=0 · vitest **422 fichiers / 6886 tests** EXIT=0 · deploy
+EXIT=0 (Version 9969382c) · re-mesuré en prod.
+
+LEÇON 24 — **une traduction automatique ne se relit pas dans le dictionnaire,
+elle se relit à l'écran, dans son métier.** « Cancel issue » est une phrase
+anglaise correcte ; c'est le bouton qui la rend fausse. Le seul contrôle qui
+vaut est : de quel objet parle cet écran ?

@@ -2378,6 +2378,87 @@ Object.assign(I18N.ro, {
   [N63_SOLL]:"Nicio normă de birou înregistrată — acest cont calculează doar cu propriile condiții de birou. Contractul de șantier NU se aplică aici.",
   [N63_KOPF]:"Normă de birou neînregistrată" });
 
+// ============================================================
+//  15.08 · DÉFAUT n°161 — « AUSGABE » N'EST PAS « PROBLÈME ».
+//
+//  TEST 7, clause 5, que le spec nomme mot pour mot : « les traductions ont
+//  un SENS — chasse les contresens automatiques (« Ausgabe » n'est pas
+//  « problème ») ». Mesuré : 13 clés du domaine Material étaient rendues par
+//  la machine dans un TOUT AUTRE sens du mot allemand —
+//
+//    « Ausgabe stornieren »  → « Annuler le problème » · « Cancel issue »
+//                              « Sorunu iptal et » · « Anuluj problem »
+//    « Ausgabe geplant »     → « Édition prévue » · « Sürüm planlandı »
+//    « Ausgabe storniert »   → « Sayı iptal edildi » (le NOMBRE annulé)
+//                              « Emisiune anulată » (l'ÉMISSION annulée)
+//    « Zustand bei Ausgabe » → « Państwo, o którym mowa » (l'ÉTAT — le pays —
+//                              dont il est question) · « söz konusu devlet »
+//
+//  Le bouton qui annule une sortie de matériel proposait donc d'« annuler le
+//  problème », et le champ qui demande l'ÉTAT DU MATÉRIEL à la remise
+//  demandait, en polonais, de quel PAYS il s'agissait.
+//
+//  CAUSE, famille (ii) — une valeur que personne ne lit : la machine a choisi
+//  un sens (issue/edition/output/exit/état-nation) et personne n'a relu sa
+//  sortie DANS SON CONTEXTE MÉTIER. Ce bloc curé existe précisément pour ça —
+//  son en-tête cite déjà « Tankbelege “Recettes” au lieu de “Reçus” ».
+//
+//  Le vocabulaire retenu est celui que l'app emploie DÉJÀ correctement dans
+//  « Keine Ausgabe möglich » : sortie · hand-out · çıkış · wydanie · ieșire.
+// ============================================================
+const A_STORNO_LANG = "Ausgabe stornieren — Menge kehrt ins Lager zurück, die Buchung bleibt dokumentiert";
+const A_STORNIERT_LANG = "Ausgabe storniert — Material zurück im Lager";
+Object.assign(I18N.fr, {
+  "Ausgabe":"Sortie", "Ausgabe erfasst":"Sortie enregistrée",
+  "Ausgabe fehlgeschlagen":"Sortie échouée", "Ausgabe geplant":"Sortie prévue",
+  "Ausgabe in Prüfung":"Sortie en vérification", "Ausgabe stornieren":"Annuler la sortie",
+  [A_STORNO_LANG]:"Annuler la sortie — la quantité retourne au dépôt, l'écriture reste documentée",
+  "Ausgabe stornieren?":"Annuler la sortie ?", "Ausgabe storniert":"Sortie annulée",
+  [A_STORNIERT_LANG]:"Sortie annulée — matériel de retour au dépôt",
+  "Ausgabe verbindlich buchen":"Enregistrer la sortie de façon ferme",
+  "Ausgabe-Prozess öffnen":"Ouvrir le processus de sortie",
+  "Zustand bei Ausgabe":"État à la sortie", "Rückgabe akzeptiert":"Retour accepté" });
+Object.assign(I18N.en, {
+  "Ausgabe":"Hand-out", "Ausgabe erfasst":"Hand-out recorded",
+  "Ausgabe fehlgeschlagen":"Hand-out failed", "Ausgabe geplant":"Hand-out planned",
+  "Ausgabe in Prüfung":"Hand-out under review", "Ausgabe stornieren":"Cancel hand-out",
+  [A_STORNO_LANG]:"Cancel hand-out — the quantity returns to the warehouse, the entry stays documented",
+  "Ausgabe stornieren?":"Cancel hand-out?", "Ausgabe storniert":"Hand-out cancelled",
+  [A_STORNIERT_LANG]:"Hand-out cancelled — material back in the warehouse",
+  "Ausgabe verbindlich buchen":"Book hand-out bindingly",
+  "Ausgabe-Prozess öffnen":"Open hand-out process",
+  "Zustand bei Ausgabe":"Condition at hand-out", "Rückgabe akzeptiert":"Return accepted" });
+Object.assign(I18N.tr, {
+  "Ausgabe":"Çıkış", "Ausgabe erfasst":"Çıkış kaydedildi",
+  "Ausgabe fehlgeschlagen":"Çıkış başarısız", "Ausgabe geplant":"Çıkış planlandı",
+  "Ausgabe in Prüfung":"Çıkış kontrolde", "Ausgabe stornieren":"Çıkışı iptal et",
+  [A_STORNO_LANG]:"Çıkışı iptal et — miktar depoya döner, kayıt belgeli kalır",
+  "Ausgabe stornieren?":"Çıkış iptal edilsin mi?", "Ausgabe storniert":"Çıkış iptal edildi",
+  [A_STORNIERT_LANG]:"Çıkış iptal edildi — malzeme depoya döndü",
+  "Ausgabe verbindlich buchen":"Çıkışı kesin olarak kaydet",
+  "Ausgabe-Prozess öffnen":"Çıkış sürecini aç",
+  "Zustand bei Ausgabe":"Çıkıştaki durum", "Rückgabe akzeptiert":"İade kabul edildi" });
+Object.assign(I18N.pl, {
+  "Ausgabe":"Wydanie", "Ausgabe erfasst":"Wydanie zarejestrowane",
+  "Ausgabe fehlgeschlagen":"Wydanie nieudane", "Ausgabe geplant":"Wydanie zaplanowane",
+  "Ausgabe in Prüfung":"Wydanie w weryfikacji", "Ausgabe stornieren":"Anuluj wydanie",
+  [A_STORNO_LANG]:"Anuluj wydanie — ilość wraca do magazynu, zapis pozostaje udokumentowany",
+  "Ausgabe stornieren?":"Anulować wydanie?", "Ausgabe storniert":"Wydanie anulowane",
+  [A_STORNIERT_LANG]:"Wydanie anulowane — materiał z powrotem w magazynie",
+  "Ausgabe verbindlich buchen":"Zaksięguj wydanie wiążąco",
+  "Ausgabe-Prozess öffnen":"Otwórz proces wydania",
+  "Zustand bei Ausgabe":"Stan przy wydaniu", "Rückgabe akzeptiert":"Zwrot zaakceptowany" });
+Object.assign(I18N.ro, {
+  "Ausgabe":"Ieșire", "Ausgabe erfasst":"Ieșire înregistrată",
+  "Ausgabe fehlgeschlagen":"Ieșire eșuată", "Ausgabe geplant":"Ieșire planificată",
+  "Ausgabe in Prüfung":"Ieșire în verificare", "Ausgabe stornieren":"Anulează ieșirea",
+  [A_STORNO_LANG]:"Anulează ieșirea — cantitatea revine în depozit, înregistrarea rămâne documentată",
+  "Ausgabe stornieren?":"Anulați ieșirea?", "Ausgabe storniert":"Ieșire anulată",
+  [A_STORNIERT_LANG]:"Ieșire anulată — material înapoi în depozit",
+  "Ausgabe verbindlich buchen":"Înregistrează ieșirea definitiv",
+  "Ausgabe-Prozess öffnen":"Deschide procesul de ieșire",
+  "Zustand bei Ausgabe":"Starea la ieșire", "Rückgabe akzeptiert":"Retur acceptat" });
+
 const LOCALES={de:"de-DE",fr:"fr-FR",en:"en-GB",tr:"tr-TR",pl:"pl-PL",ro:"ro-RO"};
 function activeLocale(){return LOCALES[LANG]||LOCALES.de;}
 

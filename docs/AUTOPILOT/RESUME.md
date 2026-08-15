@@ -3,16 +3,23 @@
     campagne TEST-ULTIME v4 : contrat = docs/PROMPT-TEST-ULTIME-V4.md
     (TESTS 1..100 → chaînes K0..K12 → axes A1..A15 → matrice pleine)
     phase    P1 (TESTS 1..100, ordre strict)
-    cursorA  7            # TESTS 1..6 CLOS (n°155..n°160 corrigés, déployés)
-    nextN    161          # n160 posé ce jour (deux étages UNIT+KETTE)
+    cursorA  8            # TESTS 1..7 CLOS (n°155..n°161 corrigés, déployés)
+    nextN    162          # n161 posé ce jour (deux étages UNIT+KETTE)
     ledgerA  docs/TEST-ULTIME/SZENARIEN.md
     ledgerK  docs/TEST-ULTIME/KETTEN.md      (au HANDOFF-1, avec la matrice)
     ledgerB  docs/TEST-ULTIME/JOURNAL.md     (au HANDOFF-2)
     ketten   docs/TEST-ULTIME-KETTEN.md      (K1..K12 écrites, + règle matrice)
-    tick     n°160 CLOS (la rectification atteint l'écran : ✎ 1 sur 7 cartes,
-             contre le statut démenti) · prochain : TEST 7 (spec l.305+ —
-             charger la suite VERBATIM, il y a souvent une clause de plus que
-             dans un résumé)
+    tick     TEST 7 CLOS (n°161 : « Ausgabe » n'est plus « problème »)
+             prochain : ⭐ TROIS défauts OUVERTS, dans cet ordre —
+             n°162 : 3 groupes de menu sans AUCUNE traduction (UNTERKUNFT &
+                     FAHRTEN · PROJEKTMANAGEMENT · PROTOKOLL, 0/5), famille
+                     (iii) ; corriger dans le bloc CURÉ de i18n.js (après la
+                     fusion I18N_AUTO), banc gardant TOUS les groupes.
+             n°163 : titres de notifications en allemand (ereignisse.js les
+                     fabrique et personne ne les traduit) — clause 4 du TEST 7.
+             n°164 : l'année collée au jour dans l'en-tête du plan
+                     (« 16/082026 »), App.jsx ~l.1900, les six langues.
+             PUIS TEST 8 (hors ligne et retour du réseau, spec l.322-332).
 
 ## RÈGLE (Wilfrid, 15.08) — vaut pour TOUT banc
 
@@ -25,7 +32,11 @@
 ## État navigateur
 
     url      https://josan-cockpit.de · onglet « seed » seul
-    chunk    index-0XyCOeC6.js (déployé ce tick, vérifié à l'écran)
+    chunk    index-CDMZtmq_.js (déployé ce tick, vérifié à l'écran)
+    OUTIL ⭐  langue = <select> du bandeau (Dispo) ; la vue Mitarbeiter a le
+             SIEN, `select.ma-lang`. Traductions : i18n.auto.js est GÉNÉRÉ,
+             i18n.js le fusionne PUIS applique un bloc CURÉ — toute correction
+             va dans le curé, sinon la machine l'écrase.
     écran    cockpit du VRAI compte master (Datencenter, 60 menus + 69 MA) —
              profil master RENDU en fin de tick (I3), comme trouvé
     OUTIL ⭐  vue Mitarbeiter = sidebar master, groupe MITARBEITER-ANSICHT,
@@ -121,4 +132,6 @@
     AVANT de cliquer · 25 ⭐ un correctif peut être JUSTE ET INVISIBLE : posé
     dans `k2-dayh`, il n'existait pas tant que le Kasten restait fermé.
     Re-mesurer sur l'écran EXACT du défaut, jamais un écran voisin —
-    et se rappeler que `k2-day*` = Kasten DÉPLIÉ, `wm-card` = mosaïque.
+    et se rappeler que `k2-day*` = Kasten DÉPLIÉ, `wm-card` = mosaïque ·
+    26 une traduction se relit À L'ÉCRAN, dans son métier : « Cancel issue »
+    est un anglais correct, c'est le BOUTON qui le rend faux.
