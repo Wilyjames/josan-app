@@ -119,4 +119,27 @@ describe("U5.4 — le total dit ce qu'il ignore", () => {
       expect(n, `« ${f} » : ${n} langue(s) au lieu de 5`).toBe(5);
     }
   });
+
+  it("F8 - gruende:false retire les MOTIFS, jamais les NOMS", () => {
+    // Ne pas TOUT ecrire n'est pas le meme geste que ne pas ecrire ce qui
+    // manque. La puce du Kasten a `white-space:nowrap` : en y mettant les
+    // cinq motifs, le navigateur tronquait la phrase AVANT ses noms, et
+    // l'ecran perdait justement la partie qui porte la regle. Ce banc fixe
+    // ou passe la coupe -- et interdit qu'elle glisse plus loin.
+    const k = schichtKosten({ lohn: { betrag: 165, lage: LAGE.BERECHNET } });
+    const court = kostenText(k, { gruende: false });
+    const long = kostenText(k, {});
+
+    for (const nom of ["Fahrzeuganteil", "Unterkunft", "Kraftstoff"]) {
+      expect(court, `« ${nom} » a disparu du texte court`).toContain(nom);
+    }
+    expect(court, "le motif ne doit PAS survivre").not.toContain("Kein Kostenmodell");
+    expect(court).not.toContain(" - ");
+    expect(long, "sans l'option, rien ne change").toContain("Kein Kostenmodell");
+    expect(court.length, "le court doit etre plus court").toBeLessThan(long.length);
+
+    // Et le total lui-meme reste intact : on coupe le commentaire, pas le nombre.
+    expect(court).toContain("165.00");
+    expect(court).toContain("ohne");
+  });
 });

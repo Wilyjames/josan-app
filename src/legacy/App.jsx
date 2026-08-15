@@ -13,7 +13,7 @@ import { setVerlaufAkteur, logEreignis, verlaufAkteur } from "../lib/verlauf.js"
 import { schichtStatusSpur } from "../lib/planspur.js";
 import { wochenFenster, inBloecken, ordneNachIndex } from "../lib/ladeplan.js";
 import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";
-import { emLow, tsLabel, clean, isX, euro, parseHM, fmtH, initials, normTel, waLink, slug, uid, fmtCountdown } from "../lib/format.js";
+import { emLow, tsLabel, clean, isX, euro, parseHM, fmtH, initials, normTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
 import { planNachricht, planNachrichtenAlle } from "../lib/planNachricht.js";
 import { urlaubsAnspruchStandard } from "../lib/vertrag.js";
 import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, urlaubRest, urlaubAnspruchAnzeige, uebertragGueltig } from "../modules/verwaltung/logic.js";
@@ -28,7 +28,7 @@ import OfflineLeiste from "../components/OfflineLeiste.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";
 // U0.1 — l'identifiant sur la Schicht. Le monolithe n'appelle que : il ne
 // décide ni quel identifiant écrire, ni comment lire une cellule ancienne.
-import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , scoreBeitraege } from "../modules/einsatzsteuerung/logic.js";
+import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , scoreBeitraege , schichtKosten, kostenText, kostenZeilen, LAGE } from "../modules/einsatzsteuerung/logic.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";
@@ -82,6 +82,8 @@ import { abwesenheitsImpakt, schichtAenderungsImpakt } from "../lib/impakt.js";
 import { seedeDemoUnterkunft } from "../modules/unterkunft/repository.js";
 import { seedeDemoFahrgemeinschaft } from "../modules/fahrgemeinschaft/repository.js";
 import { seedeDemoBuero } from "../modules/lohn/buero.js";
+import { vmaRegel } from "../modules/lohn/nachweis.js";
+import { kostenJeKopf } from "../modules/unterkunft/logic.js";
 import { seedeDemoLnKlaerung } from "../modules/ln/klaerung.js";
 import { seedeDemoStatistik } from "../modules/statistik/index.js";
 import { seedeDemoLohn } from "../modules/lohn/index.js";
@@ -2931,6 +2933,68 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               <div style={{display:"flex",flexWrap:"wrap",gap:6,alignItems:"center"}}>
                 <span className={"wchip "+(hatSakra?"green":"red")}>{hatSakra?tt("⭐ Sakra ok"):tt("⚠ kein Sakra")}</span>
                 {teamKost>0&&<span className="wchip blue">💶 {tt("Team")} {euro(teamKost)}{tt("/h")}</span>}
+                {/* E5 · U5.1/U5.4 BRANCHEES — le cout du jour, AVEC SES TROUS.
+                    La puce voisine dit un TAUX (EUR/h) ; celle-ci dit un
+                    COUT, et surtout ce qu elle ignore. Deux totaux qui
+                    affichent 300 EUR ne se valent pas si l un ignore
+                    l Unterkunft — c est tout l objet de U0.3, pose en E0 et
+                    sans usage reel jusqu ici.
+                    Ce qui n est pas calculable a cet endroit sort du total et
+                    se fait NOMMER : le Fahrzeuganteil demande le modele de
+                    couts, le Kraftstoff demande la matrice de distances, qui
+                    est vide et le dit deja au bandeau. */}
+                {team.length>0&&(()=>{
+                  // PORTEE : ce bloc-ci, ce jour-ci — le meme perimetre que
+                  // `teamKost` juste au-dessus. Un total SEMAINE affiche a cote
+                  // d'un taux BLOC serait le « total non comparable » que U0.3
+                  // refuse : deux nombres cote a cote qu'on croit du meme monde.
+                  // Et on passe par `personDerZelle` (U0.1), pas par le nom :
+                  // resoudre un homonyme ici rouvrirait G8.
+                  const vma=vmaRegel(data.stammdaten);
+                  const jt=new Date(dd+"T00:00:00");
+                  const tageImMonat=new Date(jt.getFullYear(),jt.getMonth()+1,0).getDate();
+                  // L'HORAIRE VIT SUR LE JOUR DU BLOC, pas sur la cellule de la
+                  // personne — `weekEinsaetze` le lit ainsi (woche.js:245). Ma
+                  // premiere version cherchait `pd.von`/`pd.bis`, qui n'existent
+                  // pas : le Lohn sortait a 0 pour TOUS les blocs, et la puce
+                  // annoncait « ca. 0.00 EUR » comme si la journee etait gratuite.
+                  // Le banc ne pouvait pas le voir : schichtKosten recevait un 0
+                  // parfaitement valide. C'est l'ecran qui mentait, pas le calcul.
+                  const D0=(b.days&&b.days[d])||{};
+                  const[vonB,bisB]=splitUhrzeit(D0.uhrzeit);
+                  const minB=(vonB&&bisB)?netMinutes(vonB,bisB):0;
+                  let lohnS=0,vmaS=0,ukS=0,ukTreffer=0,satzTreffer=0;
+                  team.forEach(p=>{
+                    const pd=p.perDay[d];const m=personDerZelle(data.stammdaten,pd).ma;if(!m)return;
+                    const satz=rateFor(data.stammdaten,m.id,pd.funktion)||0;
+                    if(satz>0)satzTreffer++;
+                    lohnS+=satz*(minB/60);
+                    if(minB>=(+vma.abStunden||8)*60)vmaS+=(+vma.satz||0);
+                    const t=maUnterkunftAm(unterkuenfte,m.id,dd);
+                    if(t){ukTreffer++;ukS+=(kostenJeKopf(t.unterkunft,dd)||0)/tageImMonat;}
+                  });
+                  const k=schichtKosten({
+                    // DEUX RAISONS DE NE PAS SAVOIR, DEUX MOTIFS DISTINCTS — et dans
+                    // les deux cas le poste sort du total en se faisant NOMMER, au
+                    // lieu de valoir zero (regle n°1 de U0.3, appliquee a mon propre
+                    // code). Sans horaire : « Arbeitszeit unbekannt ». Sans taux :
+                    // « Kein Stundensatz hinterlegt », le motif standard de U5.1.
+                    ...(minB&&satzTreffer?{lohn:{betrag:lohnS,lage:LAGE.BERECHNET}}
+                      :(!minB?{lohn:{betrag:null,grund:tt("Arbeitszeit unbekannt")}}:{})),
+                    ...(minB?{vma:{betrag:vmaS,lage:LAGE.BERECHNET}}:{}),
+                    // GESCHAETZT, et pas BERECHNET : `kostenJeKopf` rend un loyer
+                    // MENSUEL. Le poser tel quel sur une journee multipliait le
+                    // poste par ~30 ; le diviser par les jours du mois est juste,
+                    // mais ca reste une repartition, pas une mesure. LAGE_RANG
+                    // fait alors descendre le TOTAL a geschaetzt, et darfRanken
+                    // lui interdit de departager — ce qui est exactement vrai.
+                    ...(ukTreffer?{unterkunft:{betrag:ukS,lage:LAGE.GESCHAETZT,
+                      grund:tt("Monatsmiete auf die Tage des Monats verteilt")}}:{}),
+                  });
+                  return<span className="wchip" title={kostenZeilen(k,{tt}).map(z=>`${z.name}: ${z.text}${z.grund?" — "+z.grund:""}`).join(String.fromCharCode(10))}>
+                    🧮 {kostenText(k,{tt,einheit:"EUR",dezimalen:2,gruende:false})}
+                  </span>;
+                })()}
                 <span className="wchip slate">🚗 {autos}/{team.length} {tt("mit Auto")}</span>
                 <span className={"wchip "+(freieAutos.length?"blue":"slate")} title={freieAutos.map(f=>f.kennzeichen+(f.name?" ("+f.name+")":"")).join(", ")||tt("kein Fahrzeug frei")}>🚘 {freieAutos.length} {tt("Fahrzeug(e) frei")}</span>
               </div>

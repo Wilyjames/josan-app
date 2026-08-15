@@ -482,7 +482,13 @@ export function summe(postenListe) {
 /** La phrase du concept : « ca. 274 EUR, ohne Unterkunft — Adresse fehlt ».
  *  Un total sûr et complet ne dit rien de plus : si tout nombre s'affichait
  *  « ca. », l'avertissement cesserait de vouloir dire quoi que ce soit. */
-export function lageText(s, { einheit = "", tt = (x) => x, dezimalen = 0 } = {}) {
+/** `gruende:false` retire les MOTIFS, jamais les NOMS. La distinction est la
+ *  regle, pas un detail de mise en page : « ohne Unterkunft » dit au lecteur
+ *  que le total est troue — c'est la part qui doit survivre a toutes les
+ *  largeurs d'ecran. Le pourquoi peut vivre dans une infobulle ; le QUE ce
+ *  n'est pas compte, non. Sur une puce a `white-space:nowrap`, tout ecrire
+ *  revenait a tronquer les deux : le motif mangeait le nom qu'il expliquait. */
+export function lageText(s, { einheit = "", tt = (x) => x, dezimalen = 0, gruende = true } = {}) {
   if (!s) return "";
   const zahl = s.betrag == null ? "—" : s.betrag.toFixed(dezimalen);
   const kopf = s.betrag == null
@@ -494,8 +500,10 @@ export function lageText(s, { einheit = "", tt = (x) => x, dezimalen = 0 } = {})
     : `${s.vollstaendig && darfRanken(s.lage) ? "" : `${tt("ca.")} `}${zahl}${einheit ? ` ${einheit}` : ""}`;
   if (!s.fehlend.length) return kopf;
   const namen = s.fehlend.map((f) => f.name).filter(Boolean).join(", ");
-  const gruende = [...new Set(s.fehlend.map((f) => f.grund).filter(Boolean))].join(", ");
-  return `${kopf}, ${tt("ohne")} ${namen}${gruende ? ` — ${gruende}` : ""}`;
+  const gr = gruende
+    ? [...new Set(s.fehlend.map((f) => f.grund).filter(Boolean))].join(", ")
+    : "";
+  return `${kopf}, ${tt("ohne")} ${namen}${gr ? ` — ${gr}` : ""}`;
 }
 
 // ============================================================
@@ -2516,7 +2524,7 @@ export function fahrtPosten(fahrt = {}, kostenPosten = null) {
  *  Le « ca. » n'apparaît QUE sur un total réellement approché : un marqueur
  *  qui s'affiche partout cesse d'avertir de quoi que ce soit (revue E0).
  *  Les motifs passent par `tt` — c'est là que les huit traductions servent. */
-export function kostenText(kosten, { tt = (x) => x, einheit = "EUR", dezimalen = 2 } = {}) {
+export function kostenText(kosten, { tt = (x) => x, einheit = "EUR", dezimalen = 2, gruende = true } = {}) {
   if (!kosten) return "";
   const s = {
     ...kosten,
@@ -2524,7 +2532,7 @@ export function kostenText(kosten, { tt = (x) => x, einheit = "EUR", dezimalen =
       name: tt(f.name), grund: tt(f.grund),
     })),
   };
-  return lageText(s, { tt, einheit, dezimalen });
+  return lageText(s, { tt, einheit, dezimalen, gruende });
 }
 
 /** Le détail, ligne à ligne, pour l'écran qui veut montrer d'où vient le
