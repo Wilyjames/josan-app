@@ -196,7 +196,86 @@ textarea.inp{resize:vertical}
 .time-pill{background:${C.primPale};color:${C.primDeep};font-weight:900;font-size:var(--fs-sm);padding:4px 9px;border-radius:9px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .warnrow{border-left:4px solid;background:${C.lineSoft};border-radius:9px;padding:10px 12px;font-size:var(--fs-md);font-weight:600;margin-bottom:8px}
 .okrow{display:flex;gap:9px;align-items:center;color:${C.green};font-weight:700;font-size:var(--fs-md);padding:8px 2px}
-.wchip{font-size:var(--fs-xxs);font-weight:900;padding:3px 8px;border-radius:9px;text-transform:uppercase;letter-spacing:.3px;white-space:nowrap}
+/* UN JETON NE DOIT PAS ELARGIR SON CONTENEUR — MAIS IL DOIT RESTER LISIBLE.
+   Premiere tentative : max-width + ellipse. Wilfrid l'a vu tout de suite —
+   « Ausfallschicht unbezahlt » devenait « Ausfallschicht unbez… ». Un statut
+   tronque est PIRE qu'un statut sur deux lignes : on ne sait plus si la
+   Schicht est payee ou non, et c'est exactement ce que le libelle existe pour
+   dire.
+   Donc il revient a la ligne au lieu de deborder ou d'etre coupe. Un jeton de
+   deux lignes reste un jeton ; un jeton illisible n'est plus rien.
+   Attention : PAS de backtick dans ce fichier — le CSS vit dans un template
+   literal, et un backtick de commentaire ferme la chaine. Fait deux fois. */
+.wchip{font-size:var(--fs-xxs);font-weight:900;padding:3px 8px;border-radius:9px;text-transform:uppercase;letter-spacing:.3px;max-width:100%;overflow-wrap:anywhere}
+/* ---------- LE FAIT : un libelle et un nombre ----------
+   .wchip est un JETON DE STATUT — uppercase, 900, nowrap, minuscule. Il est
+   fait pour « KEIN SAKRA », « MIT AUTO » : trois mots qu'on lit d'un coup.
+
+   Toute la journee du 15.08 je l'ai detourne pour porter des FAITS CHIFFRES —
+   « CA. 165.00 EUR, OHNE FAHRZEUGANTEIL, UNTERKUNFT, KRAFTSTOFF ». Une phrase
+   de soixante caracteres en capitales grasses qui ne peut pas revenir a la
+   ligne : elle deborde, elle crie, et elle ecrase les vrais jetons a cote.
+
+   Un fait n'est pas un statut. Il se lit posement, il porte un nombre qu'on
+   compare, et il a le droit de revenir a la ligne. D'ou cette classe. */
+.wfakt{display:inline-flex;align-items:baseline;gap:5px;padding:3px 9px;
+  border-radius:9px;background:${C.lineSoft};border:1px solid ${C.line};
+  font-size:var(--fs-xxs);line-height:1.5;max-width:100%}
+.wfakt .k{color:${C.slate2};font-weight:600}
+/* Chiffres a chasse fixe : deux montants l'un sous l'autre doivent s'aligner,
+   sinon on les compare a l'oeil et on se trompe. */
+.wfakt .v{color:${C.slate};font-weight:700;font-variant-numeric:tabular-nums}
+/* Le complement — « ohne Unterkunft », « geteilt durch 3 ». Il DOIT rester
+   lisible (c'est lui qui dit ce que le nombre ignore) mais il ne doit pas
+   pousser le nombre hors de l'ecran : il tronque, le nombre jamais. */
+.wfakt .r{color:${C.slate2};font-weight:400;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.wfakt.gut{background:${C.greenSoft};border-color:#D6E4D8}.wfakt.gut .v{color:${C.green}}
+.wfakt.warn{background:${C.amberSoft};border-color:#EDDCC6}.wfakt.warn .v{color:${C.amber}}
+.wfakt.schlecht{background:${C.redSoft};border-color:#EDD3D0}.wfakt.schlecht .v{color:${C.red}}
+
+/* ---------- LA RANGEE DE BANDEAU ----------
+   Huit bandeaux empiles portaient huit copies du meme style en ligne
+   (display:flex, flexWrap:wrap, gap:8, alignItems:center). Huit copies d'une
+   meme intention, c'est huit occasions de diverger — et c'est deja arrive :
+   certains avaient alignItems:flex-start, d'autres non.
+
+   Le titre a une largeur MINIMALE fixe : sans elle, les huit titres commencent
+   a huit abscisses differentes et l'oeil ne trouve plus la colonne. */
+.geld-banner.reihe{display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  margin-bottom:8px;padding:8px 14px}
+.geld-banner.reihe>b{min-width:132px;flex-shrink:0}
+.geld-banner.reihe .grow{flex:1}
+@media(max-width:700px){.geld-banner.reihe>b{min-width:0;flex-basis:100%}}
+/* ---------- LE TIROIR DE BEFUND : trois niveaux, une seule forme ----------
+   Il se rendait avec un filet de 3px, un titre en gras et un compte entre
+   parentheses — le tout en styles en ligne. Trois problemes :
+   le titre ne se distinguait pas des lignes qu'il coiffe, « (1) » entre
+   parentheses se lit comme une note et pas comme un compte, et les couleurs
+   de niveau vivaient dans le JSX au lieu de la feuille.
+
+   L'ordre des niveaux a un sens — ce qui EMPECHE, ce qui alerte, ce qu'on
+   ignore — et la forme doit le porter : le fond se fonce avec la gravite,
+   pas seulement le filet. Un lecteur presse doit voir le rouge avant de lire.
+*/
+.befund{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+/* Le filet du niveau NEUTRE en slate2, pas en line : mesure a l'ecran, un filet #EAE5DB sur un fond #F1ECE2 est invisible — deux tons du meme beige.
+   Un accent qu'on ne voit pas n'accentue rien, et les trois niveaux se
+   mettaient alors a se ressembler, ce qui est exactement ce que la hierarchie
+   existe pour empecher. */
+.befund-sek{border-left:3px solid ${C.slate2};border-radius:0 8px 8px 0;
+  padding:6px 10px;background:${C.lineSoft}}
+.befund-sek.verboten{border-left-color:${C.red};background:${C.redSoft}}
+.befund-sek.warnung{border-left-color:${C.amber};background:${C.amberSoft}}
+.befund-kopf{display:flex;align-items:center;gap:6px;font-size:var(--fs-xxs);
+  font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:${C.slate}}
+.befund-sek.verboten .befund-kopf{color:${C.red}}
+.befund-sek.warnung .befund-kopf{color:${C.amber}}
+/* Le compte est un JETON, pas une parenthese : on le voit sans le chercher. */
+.befund-kopf .n{background:#fff;border:1px solid ${C.line};border-radius:999px;
+  padding:0 6px;font-variant-numeric:tabular-nums;color:${C.slate}}
+.befund-zeile{margin-top:3px;font-size:var(--fs-xxs);color:${C.slate};line-height:1.6}
+.befund-zeile b{color:${C.ink};margin-right:6px}
 .wchip.red{background:${C.redSoft};color:${C.red}}.wchip.amber{background:${C.amberSoft};color:${C.amber}}.wchip.blue{background:#E7EEF6;color:${C.blue}}
 
 /* ---------- KPI / Sections ---------- */
@@ -268,7 +347,18 @@ td.r,th.r{white-space:nowrap}
 .edday-h b{font-size:var(--fs-md);width:88px}
 .ed-in{border:1.5px solid ${C.line};border-radius:9px;padding:7px 9px;font-size:var(--fs-md);background:#fff}
 .ed-in:focus{outline:none;border-color:${C.prim}}
-.ed-in.t{width:114px}.ed-in.s{width:106px}.st-sel{width:132px}
+.ed-in.t{width:114px}.ed-in.s{width:106px}
+/* LE SELECT DE STATUT SE DIMENSIONNE SUR SON CONTENU.
+   Il valait 132px en dur. Mesure du 15.08 : "Ausfallschicht unbezahlt" demande
+   151px de texte, plus la fleche et les marges — le statut le plus lourd de
+   consequence (la Schicht est-elle payee ?) etait le seul qu'on ne pouvait pas
+   lire en entier.
+   Et une largeur fixe ne survit pas a la traduction : le meme libelle fait
+   "Poste annule non paye" en francais, plus long encore. Un chiffre en dur
+   dans une feuille de style est un pari sur la langue de celui qui l'a ecrit.
+   width:auto prend la plus large des options, donc toutes les lignes gardent
+   la meme largeur : on ne perd pas l'alignement en gagnant la lisibilite. */
+.st-sel{width:auto;min-width:132px;max-width:100%}
 .chk{display:flex;align-items:center;gap:4px;font-size:var(--fs-xs);font-weight:800;color:${C.slate}}
 .chk.kr.on{color:${C.red}}
 /* Test final 10.08 · S-145 — UNE CASE DE 19 PX NE SE COCHE PAS AVEC DES GANTS.

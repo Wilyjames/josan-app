@@ -227,9 +227,8 @@ export default function SaatPanel({ data, setStammdaten, week, wi, updateWeek,
   }
 
   return (
-    <div className="geld-banner no-print" id="saat-panel"
-      style={{ border: "2px dashed #A2332F", display: "flex", flexWrap: "wrap",
-        gap: 8, alignItems: "center" }}>
+    <div className="geld-banner no-print reihe" id="saat-panel"
+      style={{ border: "2px dashed #A2332F" }}>
       <b style={{ color: "#A2332F" }}>🌱 SAAT</b>
       <span className="fns" style={{ color: "#A2332F" }}>
         Prüfdaten, alle mit Präfix {P} — nur zum Testen, danach löschen.

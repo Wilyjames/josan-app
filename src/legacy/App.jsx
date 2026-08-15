@@ -3231,7 +3231,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             return(<div className="frei-list" style={{flexDirection:"column",alignItems:"stretch",gap:6}}>
               <div style={{display:"flex",flexWrap:"wrap",gap:6,alignItems:"center"}}>
                 <span className={"wchip "+(hatSakra?"green":"red")}>{hatSakra?tt("⭐ Sakra ok"):tt("⚠ kein Sakra")}</span>
-                {teamKost>0&&<span className="wchip blue">💶 {tt("Team")} {euro(teamKost)}{tt("/h")}</span>}
+                {teamKost>0&&<span className="wfakt"><span className="k">💶 {tt("Team")}</span>
+                  <span className="v">{euro(teamKost)}</span>
+                  <span className="r">{tt("/h")}</span></span>}
                 {/* E5 · U5.1/U5.4 BRANCHEES — le cout du jour, AVEC SES TROUS.
                     La puce voisine dit un TAUX (EUR/h) ; celle-ci dit un
                     COUT, et surtout ce qu elle ignore. Deux totaux qui
@@ -3254,8 +3256,19 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                   const geteilt=fahrtKostenTeilen(kraft,tk.insassen);
                   const wegSumme=streckenSumme(tk.strecken);
                   return<>
-                  <span className="wchip" title={kostenZeilen(k,{tt}).map(z=>`${z.name}: ${z.text}${z.grund?" — "+z.grund:""}`).join(String.fromCharCode(10))}>
-                    🧮 {kostenText(k,{tt,einheit:"EUR",dezimalen:2,gruende:false})}
+                  {/* UN FAIT, PAS UN JETON. `wchip` est uppercase / 900 /
+                      nowrap : « CA. 165.00 EUR, OHNE FAHRZEUGANTEIL,
+                      UNTERKUNFT, KRAFTSTOFF » y devenait une phrase de
+                      soixante caracteres en capitales grasses qui debordait
+                      et ecrasait les vrais jetons a cote.
+                      Le NOMBRE et ce qu'il IGNORE se separent : le nombre ne
+                      bouge pas, le complement tronque. C'est l'inverse de ce
+                      qui se passait — la phrase poussait le nombre dehors. */}
+                  <span className="wfakt" title={kostenZeilen(k,{tt}).map(z=>`${z.name}: ${z.text}${z.grund?" — "+z.grund:""}`).join(String.fromCharCode(10))}>
+                    <span className="k">🧮</span>
+                    <span className="v">{k.betrag==null?tt("unbekannt"):`${k.betrag.toFixed(2)} EUR`}</span>
+                    {k.fehlend.length>0&&<span className="r">
+                      {`${tt("ohne")} ${k.fehlend.map(f=>tt(f.name)).join(", ")}`}</span>}
                   </span>
                   {/* U5.3 · CE QUE CHACUN PORTE, ET LE CHEMIN PARCOURU.
                       Le carburant est paye par le conducteur mais consomme par
@@ -3265,12 +3278,15 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                       Et `streckenSumme` porte l etat du cumul : un total de
                       kilometres qui contient une distance inconnue le dit, au
                       lieu de faire passer un trou pour un zero. */}
-                  {geteilt.jeKopf!=null&&<span className="wchip"
+                  {geteilt.jeKopf!=null&&<span className="wfakt"
                     title={`${tt(geteilt.grund)} · ${tk.insassen.length} ${tt("Insassen")}`}>
-                    {`👥 ${geteilt.jeKopf.toFixed(2)} EUR/${tt("Kopf")}`}</span>}
-                  {wegSumme.betrag!=null&&<span className="wchip"
+                    <span className="k">👥</span>
+                    <span className="v">{`${geteilt.jeKopf.toFixed(2)} EUR`}</span>
+                    <span className="r">{`/${tt("Kopf")}`}</span></span>}
+                  {wegSumme.betrag!=null&&<span className="wfakt"
                     title={lageText(wegSumme,{tt,einheit:"km",dezimalen:1})}>
-                    {`🛣 ${wegSumme.betrag.toFixed(1)} km`}</span>}
+                    <span className="k">🛣</span>
+                    <span className="v">{`${wegSumme.betrag.toFixed(1)} km`}</span></span>}
                   </>;
                 })()}
                 <span className="wchip slate">🚗 {autos}/{team.length} {tt("mit Auto")}</span>
@@ -3347,11 +3363,22 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 }).filter(Boolean);
                 if(!kand.length)return null;
                 const v=bascheVergleich(kand,{alteNoten:noten});
-                return<div className="fns" style={{color:C.slate}}>
-                  🔬 {tt("Umstellung")}: {v.platzwechsel} {tt("Platzwechsel")}
-                  {" · "}{v.alteNotenGesetzt}/{kand.length} {tt("alte ★")}
-                  {" · "}{v.abdeckung.mitDaten}/{v.abdeckung.gesamt} {tt("mit Ereignissen")}
-                  {!v.dimensionAktiv&&` · ${tt("Dimension aus — zu wenig Abdeckung")}`}
+                // TROIS FAITS, PAS UNE PHRASE. Ecrite d'un trait, cette ligne
+                // faisait cent caracteres et se lisait comme une note de bas de
+                // page — alors qu'elle porte les DEUX nombres sans lesquels
+                // « 0 Platzwechsel » ment. Separes, ils se comparent d'un coup
+                // d'oeil, et le zero de couverture saute aux yeux.
+                return<div className="fns" style={{display:"flex",gap:6,flexWrap:"wrap",marginTop:3}}>
+                  <span className="wfakt"><span className="k">🔬 {tt("Platzwechsel")}</span>
+                    <span className="v">{v.platzwechsel}</span></span>
+                  <span className={"wfakt"+(v.alteNotenGesetzt?"":" warn")}>
+                    <span className="k">{tt("alte ★")}</span>
+                    <span className="v">{v.alteNotenGesetzt}/{kand.length}</span></span>
+                  <span className={"wfakt"+(v.abdeckung.mitDaten?"":" warn")}>
+                    <span className="k">{tt("mit Ereignissen")}</span>
+                    <span className="v">{v.abdeckung.mitDaten}/{v.abdeckung.gesamt}</span></span>
+                  {!v.dimensionAktiv&&<span className="wfakt warn">
+                    <span className="r">{tt("Dimension aus — zu wenig Abdeckung")}</span></span>}
                 </div>;})()}
               {zielFn&&<div className="fns" style={{color:C.prim,fontWeight:700}}>
                 🎓 {tt("Schein für")} {zielFn}
@@ -3477,16 +3504,26 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               // — le symptome, pas la cause.
               const sekt=befundAnsicht(schichtBefund(planKontext,{datum:dayDate(week.monday,d),tag:d,baustelle:(b.titles[d]||b.titles.find(Boolean)||""),posten}));
               if(!sekt.length)return null;
-              const farbe={verboten:C.red,warnung:C.amber,datenlage:C.slate};
+              // LES COULEURS DE NIVEAU VIVENT DANS LA FEUILLE, PAS ICI.
+              // Elles etaient en styles en ligne : le filet d'un cote, la
+              // couleur du texte de l'autre, et rien ne garantissait qu'ils
+              // restent d'accord. Une seule classe par niveau, et la gravite
+              // se lit au FOND autant qu'au filet — un lecteur presse voit le
+              // rouge avant de lire quoi que ce soit.
               const chip={verboten:"red",warnung:"amber",datenlage:"slate"};
-              return(<div style={{marginTop:8,display:"flex",flexDirection:"column",gap:6}}>
+              return(<div className="befund">
                 {sekt.map(sek=>(
-                  <div key={sek.ebene} style={{borderLeft:`3px solid ${farbe[sek.ebene]}`,paddingLeft:8}}>
-                    <div className="fns" style={{color:C.slate,fontWeight:700}}>
-                      {sek.ebene==="verboten"?"⛔":sek.ebene==="warnung"?"⚠":"❓"} {tt(sek.titel)} ({sek.anzahl})
+                  <div key={sek.ebene} className={"befund-sek "+sek.ebene}>
+                    <div className="befund-kopf">
+                      <span>{sek.ebene==="verboten"?"⛔":sek.ebene==="warnung"?"⚠":"❓"}</span>
+                      <span>{tt(sek.titel)}</span>
+                      {/* LE COMPTE EST UN JETON, PAS UNE PARENTHESE. « (1) » se
+                          lit comme une note de bas de page ; c'est pourtant le
+                          nombre de personnes concernees. */}
+                      <span className="n">{sek.anzahl}</span>
                     </div>
                     {sek.zeilen.map(z=>(
-                      <div key={z.wer} className="fns" style={{marginTop:2}}>
+                      <div key={z.wer} className="befund-zeile">
                         <b>{z.wer}</b>
                         {z.punkte.map((pt,pi)=>(
                           <span key={pi} style={{marginLeft:6}}>
@@ -3495,7 +3532,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                                 au libelle allemand de rester une chaine FIXE et
                                 traduisible (I6). */}
                             <span className={"wchip "+chip[sek.ebene]}>{tt(pt.text)}{pt.zahl?` (${pt.zahl})`:""}</span>
-                            {pt.fix&&<em className="fns" style={{fontStyle:"normal",color:C.slate,marginLeft:4}}>→ {tt(pt.fix)}</em>}
+                            {pt.fix&&<em style={{fontStyle:"normal",marginLeft:4}}>→ {tt(pt.fix)}</em>}
                           </span>))}
                       </div>))}
                   </div>))}
@@ -3666,7 +3703,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       const zeilen=bannerZeilen;
       if(!zeilen.length)return null;
       const farbe={verboten:C.red,warnung:C.amber,datenlage:C.slate};
-      return(<div className="geld-banner no-print" style={{display:"flex",flexWrap:"wrap",gap:8,alignItems:"center"}}>
+      return(<div className="geld-banner no-print reihe">
         <b>{tt("Planungsqualität")}</b>
         {bannerVeraltet&&<em className="fns" style={{fontStyle:"normal",color:C.slate}}>{tt("Aktualisiert beim Schließen")}</em>}
         {zeilen.map(z=>(
@@ -3736,7 +3773,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     {(()=>{
       const b=baremAnzeige(baremHistorie,isoDay(new Date()),tt);   // meme source que `strategie`
       const dernier=baremHistorie.length?baremHistorie[baremHistorie.length-1]:null;
-      return(<div className="geld-banner no-print" style={{display:"flex",flexWrap:"wrap",gap:8,alignItems:"center"}}>
+      return(<div className="geld-banner no-print reihe">
         <b>{tt("Barème")}</b>
         <span className="fns" style={{color:C.slate}}>{b.text}</span>
         {/* U7.4 · LE DERNIER CHANGEMENT, EN CLAIR. `baremWechselText` dit ce
@@ -3813,7 +3850,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       if(!posten2.length&&!wege.length)return null;
       const ges=summe(posten2);
       const km=streckenSumme(wege);
-      return(<div className="geld-banner no-print" style={{display:"flex",flexWrap:"wrap",gap:8,alignItems:"center"}}>
+      return(<div className="geld-banner no-print reihe">
         <b>{tt("Fahrten")}</b>
         {km.betrag!=null&&<span className="fns" style={{color:C.slate}}>
           {`${km.betrag.toFixed(1)} km`}</span>}
@@ -3912,7 +3949,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         }
       }
       const opt=optimierungenEinzeln(vorschlaege.sort((a,b)=>(b.gewinn||0)-(a.gewinn||0)));
-      return(<div className="geld-banner no-print" style={{display:"flex",flexWrap:"wrap",gap:8,alignItems:"center"}}>
+      return(<div className="geld-banner no-print reihe">
         <b>{tt("Optimierbar")}</b>
         <span className="fns" style={{color:o.bewertbar.length?C.green:C.slate}}>
           {o.bewertbar.length} / {o.gesamt}</span>
@@ -4052,7 +4089,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       if(!vorschlaege.length&&!unklar.size)return null;
       const spaet=vorschlaege.filter(v=>v.ueberfaellig).length;
       const nom=(id)=>{const m=(data.stammdaten.mitarbeiter||[]).find(x=>x.id===id);return m?m.name:id;};
-      return(<div className="geld-banner no-print" style={{display:"flex",flexWrap:"wrap",gap:8,alignItems:"center"}}>
+      return(<div className="geld-banner no-print reihe">
         <b>{tt("Unterkunft-Fälle")}</b>
         <span className="fns" style={{color:C.slate}}>{vorschlaege.length}</span>
         {spaet>0&&<span className="wchip red">{`${spaet}× ${tt("überfällig")}`}</span>}
@@ -4136,7 +4173,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       // exige qu'on l'assume.
       const garde=systematikOhnePersonenurteil(zeilen,{achse:ACHSE.STUNDEN});
       const echte=(garde.befunde||[]).filter(b=>b.systematisch);
-      return(<div className="geld-banner no-print" style={{display:"flex",flexWrap:"wrap",gap:8,alignItems:"center"}}>
+      return(<div className="geld-banner no-print reihe">
         <b>{`${tt("Plan")} / ${tt("Ist")}`}</b>
         <span className="fns" style={{color:gemessen?C.slate:"#B0893C"}}>
           {`${gemessen} / ${zeilen.length} ${tt("gemessen")}`}</span>
@@ -4200,7 +4237,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         qu'on sache ce qui ne passera pas avant de cliquer, pas apres. */}
     {!nurLesen&&(()=>{
       if(!sim){
-        return(<div className="geld-banner no-print" style={{display:"flex",flexWrap:"wrap",gap:8,alignItems:"center"}}>
+        return(<div className="geld-banner no-print reihe">
           <b>{tt("Simulation")}</b>
           <span className="fns" style={{color:C.slate}}>{tt("aus — Änderungen wirken sofort")}</span>
           <button className="linkbtn" onClick={()=>setSim(simulationAnlegen({
@@ -4217,8 +4254,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         lesen:(bi,pi,tag)=>{const z=week.blocks[bi]?.pers[pi]?.perDay[tag]||{};return z.gemeldet||"";},
         tuer:(ma,tag)=>tuer(ma,dayDate(week.monday,tag)),
       }));
-      return(<div className="geld-banner no-print" style={{display:"flex",flexWrap:"wrap",gap:8,alignItems:"center",
-        border:`2px dashed ${m.abgelaufen?C.red:"#B0893C"}`}}>
+      return(<div className="geld-banner no-print reihe" style={{border:`2px dashed ${m.abgelaufen?C.red:"#B0893C"}`}}>
         <b style={{color:m.abgelaufen?C.red:"#B0893C"}}>🧪 {tt(m.marke)}</b>
         <span className="fns" style={{color:C.slate}}>{tt(m.hinweis)}</span>
         <span className="wchip">{`${sim.aktionen.length}× ${tt("Änderung")}`}</span>

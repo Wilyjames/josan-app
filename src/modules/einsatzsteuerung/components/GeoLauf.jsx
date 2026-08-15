@@ -85,8 +85,8 @@ export default function GeoLauf({ matrix, mitarbeiter, baustellen, tt, toast, on
   if (!f.gesamt) {
     if (!ohneBaustelle && mitAdresse) return null;   // vraiment plus rien a faire
     return (
-      <div className="geld-banner no-print" id="geo-lauf"
-        style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
+      <div className="geld-banner no-print reihe" id="geo-lauf"
+        >
         <b>{tt("Entfernungs-Matrix")}</b>
         <span className="fns" style={{ color: "#A2332F" }}>
           {tt("nichts zu berechnen")}
@@ -193,8 +193,8 @@ export default function GeoLauf({ matrix, mitarbeiter, baustellen, tt, toast, on
 
   const s = stand || f;
   return (
-    <div className="geld-banner no-print" id="geo-lauf"
-      style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
+    <div className="geld-banner no-print reihe" id="geo-lauf"
+      >
       <b>{tt("Entfernungs-Matrix")}</b>
       <span className="fns" style={{ color: s.offen ? "#B0893C" : "#3E7A4C" }}>
         {`${s.fertig} / ${s.gesamt}`}

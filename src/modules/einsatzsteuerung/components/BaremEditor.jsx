@@ -72,9 +72,8 @@ export default function BaremEditor({ basis, wer, tt, onSpeichern, onAbbrechen }
     !Number.isFinite(Number(String(werte[k]).replace(",", "."))));
 
   return (
-    <div className="geld-banner no-print" id="barem-editor"
-      style={{ border: "2px solid #B0893C", display: "flex", flexWrap: "wrap",
-        gap: 8, alignItems: "center" }}>
+    <div className="geld-banner no-print reihe" id="barem-editor"
+      style={{ border: "2px solid #B0893C" }}>
       <b>{tt("Eigenes Barème")}</b>
       <span className="fns" style={{ color: "#555", flexBasis: "100%" }}>
         {tt("Ändert nur die Reihenfolge der Vorschläge — nie die Sperren")}

@@ -69,9 +69,8 @@ export default function AdressenErfassen({ mitarbeiter, baustellen, tt,
   }
 
   return (
-    <div className="geld-banner no-print" id="adressen-erfassen"
-      style={{ border: "2px solid #3C6598", display: "flex", flexWrap: "wrap",
-        gap: 8, alignItems: "flex-start" }}>
+    <div className="geld-banner no-print reihe" id="adressen-erfassen"
+      style={{ border: "2px solid #3C6598", alignItems: "flex-start" }}>
       <b style={{ flexBasis: "100%" }}>{tt("Adressen erfassen")}</b>
       <span className="fns" style={{ color: "#555", flexBasis: "100%" }}>
         {tt("Ohne Startadresse und ohne Baustellen-Adresse lässt sich keine Entfernung berechnen")}
