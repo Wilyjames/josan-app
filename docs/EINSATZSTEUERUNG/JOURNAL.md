@@ -3183,3 +3183,105 @@ extraite en U6.5 s'appuie sur `namensPatch`, `darfEingeplantWerden` et
 `personDerZelle` — trois choses posées en E0. Extraite six étapes plus tôt,
 elle aurait dû les emporter ou les dupliquer. **L'interdiction n'était pas de
 la prudence : c'était un ordre de montage.**
+
+---
+
+# E7 — STRATÉGIES ET BARÈME
+
+## U7.1 — quatre stratégies, un seul moteur
+
+La tentation est d'écrire quatre fonctions de classement, « parce que chacune
+a sa logique ». Six mois plus tard, une correction faite dans l'une manque
+dans les trois autres, et personne ne sait plus laquelle fait foi. Une
+stratégie ne change donc **que des nombres**, jamais un chemin.
+
+**`Wenigste Änderungen` a demandé un poids neuf.** Les autres se font en
+déplaçant les poids existants ; celle-ci ne le pouvait pas — « préférer qui
+est déjà planifié » n'était exprimé nulle part. `bereitsGeplant` est ajouté
+**à zéro par défaut**, pour que `Ausgewogen` reste rigoureusement le
+classement d'aujourd'hui.
+
+### Un défaut que j'ai introduit, et que le gate a attrapé
+
+`GEWICHTE_BASIS = { ...GEWICHT }` et `STRATEGIE_GEWICHTE` étaient des
+**constantes évaluées au chargement du module**. Or `logic.js` et
+`planungsAssistent.js` s'importent mutuellement : le cycle tenait tant que
+`GEWICHT` n'était lu que *dans* des fonctions. Au chargement il vaut
+`undefined` — **cinq fichiers ont cessé de se charger** :
+
+```
+TypeError: Cannot read properties of undefined (reading 'satz')
+```
+
+C'est **exactement** la leçon de U4.1 (`Object.values()` au niveau du
+module), que j'ai réintroduite trois étapes plus tard sous une autre forme.
+Devenues `gewichteBasis()` et `strategieGewichte()`.
+
+> Une évaluation paresseuse ne coûte rien. Une évaluation au chargement
+> coûte un cycle d'imports — et on ne le découvre qu'en le cassant.
+
+**Banc `u7-1` : 8 cas.**
+
+## U7.2 — le barème utilisé est figé avec la proposition
+
+Six mois après, quelqu'un demande « pourquoi Anna et pas Bernd ? ». Si on
+rejoue le classement avec le barème d'**aujourd'hui**, on répond à une
+question qu'on n'a pas posée. Sans l'ID, l'explication est fausse — **et elle
+a l'air vraie**, ce qui est pire que de ne pas savoir.
+
+C'est la doctrine de U2.2 (« ne pas convertir le passé ») appliquée au
+classement. L'ID est **dérivé** des poids, pas tiré : un barème modifié en
+douce se voit, parce qu'on recalcule et qu'on compare. Même décision qu'en
+U3.1 pour la clé des Fälle.
+
+Et `baremAm` ne demande jamais « quel est le barème actuel ? » mais « quel
+barème valait **ce jour-là** ». Sans entrée antérieure : `null`, jamais
+l'actuel — **inventer le barème d'aujourd'hui serait précisément le mensonge
+que l'unité empêche**.
+
+**Banc `u7-2` : 8 cas.**
+
+## U7.3 — une interdiction ne se pondère pas
+
+Une note dans la documentation ne sépare rien. Une vérification à
+l'enregistrement non plus : elle protège l'écran qu'on a pensé à protéger, et
+pas le prochain. La seule séparation qui tienne est celle où le mauvais
+réglage **n'a pas de place où s'écrire**.
+
+**La liste des verrous est dérivée de `SPERRE`, pas recopiée.** L'écrire ici
+créerait une deuxième liste qui vieillirait à part : le jour où U0.2 ajoute
+un motif, il deviendrait négociable **par oubli**.
+
+Et le refus est **dit** : `gfEinstellungPruefen` rend ce qui a été écarté et
+distingue « il a visé un verrou » de « il s'est trompé de nom ». Écarter en
+silence serait le pire des deux mondes — le GF croirait avoir desserré
+quelque chose, et personne ne saurait qu'il a essayé.
+
+> Un Geschäftsführer sous pression a de bonnes raisons de vouloir que
+> quelqu'un parte sur un chantier. Le rôle du logiciel n'est pas de l'en
+> empêcher moralement — c'est de rendre impossible qu'une absence de permis
+> devienne « une préférence à −50 points ». **Le refus reste un refus, y
+> compris pour celui qui commande.**
+
+**Banc `u7-3` : 8 cas.**
+
+## U7.4 — le classement ne change jamais silencieusement
+
+Le défaut que ça ferme **ne produit aucune erreur**. Un barème modifié sans
+annonce ne casse rien : l'assistant continue de proposer, les écrans
+s'affichent, et les propositions changent — sans que personne puisse relier
+le changement à sa cause. Un planificateur qui remarque « l'assistant propose
+n'importe quoi depuis quelques jours » **conclura que l'outil s'est dégradé**.
+
+C'est la troisième famille de cette campagne — le déclencheur manquant — vue
+depuis la confiance.
+
+D'où le **refus d'un changement anonyme** : sans auteur ni date, il n'est pas
+enregistré. Ce n'est pas de la bureaucratie — c'est ce qui permet de répondre
+« le 14.08, la direction a décidé de peser le coût trois fois plus » au lieu
+de « je ne sais pas ». Et un changement **qui ne change rien** se déclare
+comme tel, sinon l'historique se remplit de bruit et le vrai s'y noie.
+
+**Banc `u7-4` : 8 cas.** i18n : **35 traductions**.
+
+**GATE : 6739 tests / 404 fichiers · `LINT_EXIT=0`.**

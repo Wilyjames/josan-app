@@ -1,6 +1,13 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Ausgewogen": "Équilibré",
+    "Günstig": "Économique",
+    "Wenigste Änderungen": "Le moins de changements",
+    "Benutzerdefiniert": "Personnalisé",
+    "Eine gesetzliche Sperre lässt sich nicht gewichten": "Un blocage légal ne se pondère pas",
+    "Kein Barème hinterlegt — Standardgewichte": "Aucun barème enregistré — pondération par défaut",
+    "keine Auswirkung auf die Reihenfolge": "sans effet sur le classement",
     "inzwischen geändert": "modifié entre-temps",
     "nicht mehr möglich": "n'est plus possible",
     "Neue Schicht zugewiesen": "Nouveau service attribué",
@@ -4232,6 +4239,13 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Ausgewogen": "Balanced",
+    "Günstig": "Cost-efficient",
+    "Wenigste Änderungen": "Fewest changes",
+    "Benutzerdefiniert": "Custom",
+    "Eine gesetzliche Sperre lässt sich nicht gewichten": "A legal lock cannot be weighted",
+    "Kein Barème hinterlegt — Standardgewichte": "No scale on file — default weights",
+    "keine Auswirkung auf die Reihenfolge": "no effect on the ranking",
     "inzwischen geändert": "changed in the meantime",
     "nicht mehr möglich": "no longer possible",
     "Neue Schicht zugewiesen": "New shift assigned",
@@ -8463,6 +8477,13 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Ausgewogen": "Dengeli",
+    "Günstig": "Uygun maliyetli",
+    "Wenigste Änderungen": "En az değişiklik",
+    "Benutzerdefiniert": "Özel",
+    "Eine gesetzliche Sperre lässt sich nicht gewichten": "Yasal bir engel ağırlıklandırılamaz",
+    "Kein Barème hinterlegt — Standardgewichte": "Kayıtlı barem yok — varsayılan ağırlıklar",
+    "keine Auswirkung auf die Reihenfolge": "sıralamayı etkilemiyor",
     "inzwischen geändert": "bu arada değişti",
     "nicht mehr möglich": "artık mümkün değil",
     "Neue Schicht zugewiesen": "Yeni vardiya atandı",
@@ -12694,6 +12715,13 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Ausgewogen": "Zrównoważony",
+    "Günstig": "Oszczędny",
+    "Wenigste Änderungen": "Najmniej zmian",
+    "Benutzerdefiniert": "Niestandardowy",
+    "Eine gesetzliche Sperre lässt sich nicht gewichten": "Blokady prawnej nie da się ważyć",
+    "Kein Barème hinterlegt — Standardgewichte": "Brak zapisanej skali — wagi domyślne",
+    "keine Auswirkung auf die Reihenfolge": "bez wpływu na kolejność",
     "inzwischen geändert": "zmienione w międzyczasie",
     "nicht mehr möglich": "już niemożliwe",
     "Neue Schicht zugewiesen": "Przydzielono nową zmianę",
@@ -16925,6 +16953,13 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Ausgewogen": "Echilibrat",
+    "Günstig": "Economic",
+    "Wenigste Änderungen": "Cele mai puține schimbări",
+    "Benutzerdefiniert": "Personalizat",
+    "Eine gesetzliche Sperre lässt sich nicht gewichten": "O interdicție legală nu se poate pondera",
+    "Kein Barème hinterlegt — Standardgewichte": "Niciun barem înregistrat — ponderi implicite",
+    "keine Auswirkung auf die Reihenfolge": "fără efect asupra clasamentului",
     "inzwischen geändert": "modificat între timp",
     "nicht mehr möglich": "nu mai este posibil",
     "Neue Schicht zugewiesen": "Tură nouă atribuită",

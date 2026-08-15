@@ -2976,3 +2976,380 @@ export const zellenRefusText = (e, tt = (x) => x, datumLabel = "") =>
   (e && e.erlaubt === false && e.grund === "tuer"
     ? `⛔ ${e.name} ${tt("kann nicht eingeplant werden")} — ${sperrText(e.gruende, tt, datumLabel)}`
     : "");
+
+// ============================================================
+//  E7 · U7.1 — QUATRE STRATÉGIES, UN SEUL MOTEUR.
+//
+//  Contrat : « Ausgewogen, Günstig, Wenigste Änderungen, Benutzerdefiniert.
+//  UN SEUL MOTEUR, plusieurs jeux de poids. »
+//
+//  CE QUE « UN SEUL MOTEUR » INTERDIT.
+//  La tentation est d'écrire quatre fonctions de classement — une par
+//  stratégie — parce que chacune « a sa logique ». Six mois plus tard, une
+//  correction faite dans l'une manque dans les trois autres, et personne ne
+//  sait plus laquelle fait foi. C'est la famille fermée en U0.2, appliquée
+//  au classement.
+//
+//  Une stratégie ne change donc QUE des NOMBRES. Elle ne change jamais un
+//  chemin.
+//
+//  ET LA FRONTIÈRE QUE U7.3 DEVRA DÉFENDRE, POSÉE ICI D'AVANCE.
+//  Un poids et un verrou ne sont pas la même chose :
+//    · `SCHEIN_GEWICHT.fehlt = -400` est un POIDS — il écrase, mais il se
+//      discute, et une stratégie peut légitimement le durcir ;
+//    · `darfEingeplantWerden` est un VERROU — il ne se pondère pas, il
+//      refuse. Personne ne doit pouvoir le ramener à « une préférence ».
+//
+//  D'où la forme retenue : un jeu de poids ne peut contenir QUE des clés
+//  déjà connues. Une stratégie qui voudrait désactiver un verrou n'a
+//  nulle part où l'écrire. Ce n'est pas une consigne — c'est une absence
+//  de place.
+//
+//  « WENIGSTE ÄNDERUNGEN » A DEMANDÉ UN POIDS NEUF.
+//  Les autres stratégies se font en déplaçant les poids existants ; celle-ci
+//  ne le pouvait pas — « préférer qui est déjà planifié » n'était exprimé
+//  nulle part. Un poids `bereitsGeplant` est donc ajouté, à ZÉRO par défaut :
+//  `Ausgewogen` reste rigoureusement le classement d'aujourd'hui, et U2.1
+//  continue de tomber sur le même scalaire.
+// ------------------------------------------------------------
+
+export const STRATEGIE = {
+  AUSGEWOGEN: "ausgewogen",
+  GUENSTIG: "guenstig",
+  WENIGSTE_AENDERUNGEN: "wenigste_aenderungen",
+  BENUTZERDEFINIERT: "benutzerdefiniert",
+};
+
+export const STRATEGIE_LABEL = {
+  [STRATEGIE.AUSGEWOGEN]: "Ausgewogen",
+  [STRATEGIE.GUENSTIG]: "Günstig",
+  [STRATEGIE.WENIGSTE_AENDERUNGEN]: "Wenigste Änderungen",
+  [STRATEGIE.BENUTZERDEFINIERT]: "Benutzerdefiniert",
+};
+
+/** LES CLÉS AUTORISÉES, et rien d'autre. C'est cette liste qui empêche une
+ *  stratégie de toucher autre chose que des nombres de classement. */
+export const GEWICHT_SCHLUESSEL = [
+  "willArbeiten", "note", "satz", "monatsLast", "zertifikatExpiriert",
+  "arbzgWarnung", "wochenLastMax", "wochenLast",
+  "bereitsGeplant",   // U7.1 : neuf, ZERO par defaut
+];
+
+/** Le jeu de base : EXACTEMENT les poids d'aujourd'hui, plus le nouveau à
+ *  zéro. `Ausgewogen` ne doit rien changer au classement existant — sinon
+ *  on ne saurait pas si une différence vient de la stratégie ou de nous.
+ *
+ *  DES FONCTIONS, PAS DES CONSTANTES — et j'ai appris pourquoi en le cassant.
+ *  Écrites `export const GEWICHTE_BASIS = { ...GEWICHT }`, ces tables
+ *  s'évaluaient AU CHARGEMENT du module. Or `logic.js` et
+ *  `planungsAssistent.js` s'importent mutuellement : le cycle tenait tant
+ *  que `GEWICHT` n'était lu que DANS des fonctions. Au chargement, il vaut
+ *  `undefined` — cinq fichiers ont cessé de se charger, avec
+ *  `Cannot read properties of undefined (reading 'satz')`.
+ *
+ *  C'est la même leçon qu'en U4.1 (`Object.values()` au niveau du module),
+ *  et je l'ai réintroduite trois étapes plus tard. Une évaluation
+ *  paresseuse ne coûte rien ; une évaluation au chargement coûte un cycle
+ *  d'imports. */
+export const gewichteBasis = () => ({ ...GEWICHT, bereitsGeplant: 0 });
+
+export const strategieGewichte = () => ({
+  [STRATEGIE.AUSGEWOGEN]: gewichteBasis(),
+  // Le cout pese davantage — le tarif horaire, pas le reste.
+  [STRATEGIE.GUENSTIG]: { ...gewichteBasis(), satz: GEWICHT.satz * 3 },
+  // Preferer qui est deja la : moins de confirmations a redemander, moins de
+  // vies bousculees. C'est le seul jeu qui utilise le poids neuf.
+  [STRATEGIE.WENIGSTE_AENDERUNGEN]: { ...gewichteBasis(), bereitsGeplant: 120 },
+});
+
+/** Les poids d'une stratégie. `Benutzerdefiniert` part de la base et
+ *  n'accepte QUE les clés connues — une clé inventée est ignorée, pas
+ *  refusée en silence : `unbekannteSchluessel` la rend visible. */
+export function gewichteFuer(strategie, eigene = null) {
+  const s = clean(strategie) || STRATEGIE.AUSGEWOGEN;
+  const tabelle = strategieGewichte();
+  if (s !== STRATEGIE.BENUTZERDEFINIERT)
+    return { ...(tabelle[s] || gewichteBasis()) };
+  const out = gewichteBasis();
+  for (const k of GEWICHT_SCHLUESSEL) {
+    const v = (eigene || {})[k];
+    if (typeof v === "number" && Number.isFinite(v)) out[k] = v;
+  }
+  return out;
+}
+
+/** Ce qu'un barème personnalisé a proposé et qu'on n'a pas retenu.
+ *  Un réglage ignoré en silence est un réglage que son auteur croit actif —
+ *  et il expliquera un classement par une valeur qui n'a jamais servi. */
+export const unbekannteSchluessel = (eigene) =>
+  Object.keys(eigene || {}).filter((k) => !GEWICHT_SCHLUESSEL.includes(k));
+
+/** Ce que la stratégie NE PEUT PAS toucher. Nommé pour être benché — et
+ *  pour qu'un ajout futur soit une décision, pas un glissement. */
+export const STRATEGIE_UNANTASTBAR = [
+  "darfEingeplantWerden",   // le verrou : documents, absence, Schulung, dispo
+  "SPERRE",                 // ses motifs
+  "SCHEIN_GEWICHT",         // le titre : pondere ailleurs, pas par strategie
+];
+
+// ============================================================
+//  E7 · U7.2 — LE BARÈME UTILISÉ EST ENREGISTRÉ AVEC LA PROPOSITION.
+//
+//  Contrat : « Chaque proposition acceptée doit enregistrer l'ID du barème
+//  utilisé. Un changement de barème ne doit s'appliquer qu'aux FUTURES
+//  propositions. »
+//
+//  POURQUOI. Six mois après, quelqu'un demande « pourquoi Anna et pas
+//  Bernd ? ». Si on rejoue le classement avec le barème d'AUJOURD'HUI, on
+//  répond à une question qu'on n'a pas posée : la décision a été prise avec
+//  d'autres poids. Sans l'ID, l'explication est fausse — et elle a l'air
+//  vraie, ce qui est pire que de ne pas savoir.
+//
+//  C'est exactement la doctrine de U2.2 : « ne pas convertir le passé ». Une
+//  note d'hier ne se retraduit pas avec le barème de demain ; un classement
+//  d'hier non plus.
+//
+//  L'ID EST DÉRIVÉ, PAS TIRÉ.
+//  Un identifiant aléatoire (`uid()`) obligerait à faire confiance à ce
+//  qu'on a écrit à côté. Un identifiant DÉRIVÉ des poids se re-vérifie : on
+//  recalcule, on compare, et un barème modifié en douce se voit. C'est la
+//  même décision qu'en U3.1 pour la clé des Fälle — et pour la même raison.
+//
+//  ET LE CHANGEMENT NE REGARDE QUE L'AVENIR. `barometerGilt` ne demande pas
+//  « quel est le barème actuel ? » mais « quel barème valait CE jour-là ? ».
+//  Un historique qui se réécrit n'est pas un historique.
+// ------------------------------------------------------------
+
+/** L'empreinte d'un jeu de poids : dérivée, stable, re-vérifiable.
+ *  Les clés sont triées — deux barèmes identiques écrits dans un ordre
+ *  différent doivent donner la MÊME empreinte, sinon l'historique se
+ *  fragmente sans raison. */
+export function baremId(gewichte) {
+  const g = gewichte || {};
+  const teile = GEWICHT_SCHLUESSEL
+    .filter((k) => typeof g[k] === "number" && Number.isFinite(g[k]))
+    .map((k) => `${k}=${g[k]}`);
+  if (!teile.length) return "";
+  // Somme de controle simple et STABLE — pas un hachage cryptographique :
+  // on protege d une derive silencieuse, pas d un adversaire.
+  let h = 0;
+  const s = teile.join("|");
+  for (let i = 0; i < s.length; i++) { h = ((h << 5) - h + s.charCodeAt(i)) | 0; }
+  return `barem:${(h >>> 0).toString(36)}`;
+}
+
+/** Une proposition ACCEPTÉE porte le barème qui l'a produite. Sans lui, elle
+ *  n'est pas explicable — et une recommandation inexplicable est
+ *  indéfendable devant n'importe qui (contrainte D4-③). */
+export function vorschlagFestschreiben({ wer = "", wann = "", strategie = "",
+  gewichte = null, kandidat = "" } = {}) {
+  const g = gewichte || gewichteFuer(strategie);
+  return {
+    kandidat: clean(kandidat),
+    wer: clean(wer),
+    wann: isoVon(wann) || "",
+    strategie: clean(strategie) || STRATEGIE.AUSGEWOGEN,
+    baremId: baremId(g),
+    gewichte: { ...g },     // fige les nombres, pas seulement leur empreinte
+  };
+}
+
+/** Le barème d'une proposition passée s'est-il conservé intact ?
+ *  Recalcule l'empreinte depuis les poids figés : si elle ne retombe pas
+ *  juste, quelqu'un a modifié l'enregistrement. */
+export const festschreibungIntakt = (v) =>
+  !!(v && v.baremId && v.baremId === baremId(v.gewichte));
+
+/** Quel barème valait CE jour-là ? On ne demande jamais « quel est le barème
+ *  actuel ? » pour expliquer une décision passée.
+ *
+ *  `historie` : `[{ abIso, strategie, gewichte, wer }]`, dans n'importe quel
+ *  ordre. Rend le dernier barème entré en vigueur AVANT ou LE jour demandé —
+ *  et `null` si aucun, parce qu'inventer le barème actuel serait précisément
+ *  le mensonge que cette unité empêche. */
+export function baremAm(historie = [], iso) {
+  const tag = isoVon(iso);
+  if (!tag) return null;
+  const gueltig = (historie || [])
+    .filter((h) => h && isoVon(h.abIso) && isoVon(h.abIso) <= tag)
+    .sort((a, b) => (isoVon(a.abIso) < isoVon(b.abIso) ? -1 : 1));
+  return gueltig.length ? gueltig[gueltig.length - 1] : null;
+}
+
+// ============================================================
+//  E7 · U7.3 — LA PRÉFÉRENCE ET L'INTERDICTION NE SONT PAS DU MÊME ORDRE.
+//
+//  Contrat : « Séparer techniquement les préférences du Geschäftsführer des
+//  interdictions obligatoires. Le Geschäftsführer ne doit JAMAIS pouvoir
+//  transformer un blocage légal en simple préférence. »
+//
+//  CE QUE « TECHNIQUEMENT » VEUT DIRE ICI.
+//  Une note dans la documentation ne sépare rien. Une vérification à
+//  l'enregistrement non plus : elle protège l'écran qu'on a pensé à
+//  protéger, et pas le prochain. La seule séparation qui tienne est celle
+//  où le mauvais réglage N'A PAS DE PLACE OÙ S'ÉCRIRE.
+//
+//  C'est ce que U7.1 a déjà fait sans le dire : `gewichteFuer` ne recopie
+//  que les clés de `GEWICHT_SCHLUESSEL`. Un GF qui écrirait
+//  `darfEingeplantWerden: false` dans son barème verrait sa valeur
+//  disparaître — pas parce qu'on la refuse, parce qu'il n'y a pas de champ.
+//
+//  U7.3 NOMME cette frontière et la rend vérifiable dans les deux sens.
+//
+//  ET LA LISTE DES VERROUS EST DÉRIVÉE, PAS RECOPIÉE.
+//  Écrire ici « les interdictions sont : documents, absence, Schulung,
+//  indisponibilité » créerait une deuxième liste — qui vieillirait à part de
+//  `SPERRE`. Le jour où U0.2 ajoute un motif, la liste du GF ne le
+//  connaîtrait pas, et il deviendrait négociable par oubli. Elle est donc
+//  lue depuis `SPERRE`, c'est-à-dire depuis la porte elle-même.
+//
+//  POURQUOI CETTE UNITÉ EXISTE, EN CLAIR.
+//  Un Geschäftsführer sous pression a de bonnes raisons de vouloir que
+//  quelqu'un parte sur un chantier. Le rôle du logiciel n'est pas de l'en
+//  empêcher moralement — c'est de rendre impossible qu'une absence de permis
+//  se transforme en « préférence à -50 points ». Le refus doit rester un
+//  refus, y compris pour celui qui commande.
+// ------------------------------------------------------------
+
+/** Ce qui NE SE PONDÈRE PAS — dérivé de la porte (U0.2), jamais recopié.
+ *  Le jour où `SPERRE` gagne un motif, il devient automatiquement
+ *  non négociable ici. */
+export const unantastbareGruende = () => Object.values(SPERRE);
+
+/** Ce qui se règle : exactement les poids du classement, et rien d'autre. */
+export const verhandelbareSchluessel = () => [...GEWICHT_SCHLUESSEL];
+
+/** Les deux ensembles se touchent-ils ? Ils ne DOIVENT pas. Une clé
+ *  présente des deux côtés serait une interdiction devenue réglable. */
+export const grenzeIntakt = () => {
+  const verrous = new Set(unantastbareGruende());
+  return !verhandelbareSchluessel().some((k) => verrous.has(k));
+};
+
+/** Examine un réglage de Geschäftsführer AVANT de l'accepter.
+ *
+ *  Rend `{ gewichte, abgelehnt[], grund }` — ce qui a été retenu, et ce qui
+ *  a été ÉCARTÉ avec son motif. Écarter en silence serait le pire des deux
+ *  mondes : le GF croirait avoir desserré un verrou, et personne ne saurait
+ *  qu'il a essayé. */
+export function gfEinstellungPruefen(eigene = {}) {
+  const e = eigene || {};
+  const verrous = new Set(unantastbareGruende());
+  const abgelehnt = [];
+  for (const k of Object.keys(e)) {
+    if (GEWICHT_SCHLUESSEL.includes(k)) continue;
+    abgelehnt.push({
+      schluessel: k,
+      grund: verrous.has(k) || /darf|sperre|verbot|pflicht/i.test(k)
+        ? "gesetzliche_sperre"     // il a vise un VERROU
+        : "unbekannter_schluessel", // il a vise autre chose
+    });
+  }
+  return {
+    gewichte: gewichteFuer(STRATEGIE.BENUTZERDEFINIERT, e),
+    abgelehnt,
+    grund: abgelehnt.some((a) => a.grund === "gesetzliche_sperre")
+      ? "Eine gesetzliche Sperre lässt sich nicht gewichten"
+      : "",
+  };
+}
+
+/** Un motif de refus reste-t-il un refus, quel que soit le barème ?
+ *  La question se pose à l'envers de l'habitude : on ne demande pas si le
+ *  barème autorise, on vérifie qu'il n'a AUCUN moyen d'autoriser. */
+export const sperreBleibtSperre = (grund, gewichte) => {
+  const g = gewichte || {};
+  return unantastbareGruende().includes(grund) && !(grund in g);
+};
+
+// ============================================================
+//  E7 · U7.4 — LE BARÈME ACTIF EST AFFICHÉ, ET TOUT CHANGEMENT S'ANNONCE.
+//
+//  Contrat : « Afficher le barème actif dans le cockpit. Tout changement
+//  doit être annoncé, daté et attribué afin que le classement ne change
+//  JAMAIS SILENCIEUSEMENT. »
+//
+//  LE DÉFAUT QUE ÇA FERME EST PARTICULIER : IL NE PRODUIT AUCUNE ERREUR.
+//  Un barème modifié sans annonce ne casse rien. L'assistant continue de
+//  proposer, les écrans continuent de s'afficher, et les propositions
+//  changent — sans que personne puisse relier le changement à sa cause. Un
+//  planificateur qui remarque « l'assistant propose n'importe quoi depuis
+//  quelques jours » n'a aucun moyen de savoir que quelqu'un a déplacé un
+//  poids. Il conclura que l'outil s'est dégradé.
+//
+//  C'est la troisième famille de cette campagne — le déclencheur manquant —
+//  vue depuis la confiance : la règle est juste, elle s'applique, et rien ne
+//  DIT qu'elle a changé.
+//
+//  D'OÙ LE REFUS D'UN CHANGEMENT ANONYME.
+//  Un changement sans auteur ni date n'est pas enregistrable. Ce n'est pas
+//  de la bureaucratie : c'est ce qui permet, six mois après, de répondre
+//  « le 14.08, la direction a décidé de peser le coût trois fois plus » au
+//  lieu de « je ne sais pas ». Même exigence que « un refus exige son motif »
+//  et que la reprise nommée de U3.3.
+// ------------------------------------------------------------
+
+/** Ce que le cockpit affiche en permanence : quel barème classe, depuis
+ *  quand, décidé par qui. Les trois ensemble — un seul des trois ne suffit
+ *  pas à rendre un classement explicable. */
+export function baremAnzeige(historie = [], heute = "", tt = (x) => x) {
+  const aktiv = baremAm(historie, heute);
+  if (!aktiv) {
+    return { aktiv: null, text: tt("Kein Barème hinterlegt — Standardgewichte"),
+      strategie: STRATEGIE.AUSGEWOGEN, seit: "", wer: "" };
+  }
+  const label = tt(STRATEGIE_LABEL[aktiv.strategie] || aktiv.strategie);
+  const seit = isoVon(aktiv.abIso);
+  const wer = clean(aktiv.wer);
+  return {
+    aktiv,
+    strategie: aktiv.strategie,
+    seit,
+    wer,
+    // « Günstig · seit 10.08.2026 · Geschäftsführung »
+    text: [label, seit ? `${tt("seit")} ${seit}` : "", wer].filter(Boolean).join(" · "),
+  };
+}
+
+/** Un changement de barème EXIGE son auteur et sa date. Sans eux, il n'est
+ *  pas enregistré — parce qu'un classement qui change sans qu'on puisse dire
+ *  qui l'a décidé n'est pas défendable devant la personne qu'il déclasse. */
+export function baremWechsel({ von = null, nach = null, wer = "", abIso = "" } = {}) {
+  const w = clean(wer), tag = isoVon(abIso);
+  if (!nach || !clean(nach.strategie))
+    return { ok: false, grund: "kein_barem", eintrag: null };
+  if (!w) return { ok: false, grund: "kein_urheber", eintrag: null };
+  if (!tag) return { ok: false, grund: "kein_datum", eintrag: null };
+
+  const gAlt = von ? gewichteFuer(von.strategie, von.gewichte) : null;
+  const gNeu = gewichteFuer(nach.strategie, nach.gewichte);
+  const geaendert = gAlt
+    ? GEWICHT_SCHLUESSEL.filter((k) => gAlt[k] !== gNeu[k])
+      .map((k) => ({ schluessel: k, von: gAlt[k], nach: gNeu[k] }))
+    : [];
+
+  return {
+    ok: true,
+    grund: "",
+    eintrag: {
+      abIso: tag, wer: w, strategie: clean(nach.strategie),
+      gewichte: gNeu, baremId: baremId(gNeu),
+      // ce qui a REELLEMENT bouge — un « changement » qui ne change rien
+      // doit se voir comme tel, sinon l historique se remplit de bruit.
+      geaendert,
+      ohneWirkung: !!gAlt && geaendert.length === 0,
+    },
+  };
+}
+
+/** L'annonce, en une phrase : ce qui a bougé, de combien, par qui.
+ *  Les libellés passent par `tt` ; les nombres n'en ont pas besoin. */
+export function baremWechselText(eintrag, tt = (x) => x) {
+  const e = eintrag || null;
+  if (!e) return "";
+  const kopf = `${tt(STRATEGIE_LABEL[e.strategie] || e.strategie)} · ${e.abIso} · ${e.wer}`;
+  if (e.ohneWirkung) return `${kopf} — ${tt("keine Auswirkung auf die Reihenfolge")}`;
+  if (!e.geaendert.length) return kopf;
+  const det = e.geaendert.map((g) => `${g.schluessel} ${g.von} → ${g.nach}`).join(" · ");
+  return `${kopf} — ${det}`;
+}
