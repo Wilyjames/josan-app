@@ -28,7 +28,7 @@ import OfflineLeiste from "../components/OfflineLeiste.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";
 // U0.1 — l'identifiant sur la Schicht. Le monolithe n'appelle que : il ne
 // décide ni quel identifiant écrire, ni comment lire une cellule ancienne.
-import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , scoreBeitraege , schichtKosten, kostenText, kostenZeilen, LAGE , optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART } from "../modules/einsatzsteuerung/logic.js";
+import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , scoreBeitraege , schichtKosten, kostenText, kostenZeilen, LAGE , optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, systematischeFehler, ACHSE, ACHSE_LABEL } from "../modules/einsatzsteuerung/logic.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";
@@ -3480,6 +3480,51 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         {unklar.size>0&&<span className="wchip amber"
           title={`${[...unklar].map(nom).join(", ")} — ${tt("Startadresse oder Baustellen-Adresse fehlt")}`}>
           {`${unklar.size}× ${tt("nicht beurteilbar")}`}</span>}
+      </div>);
+    })()}
+    {/* ============================================================
+        E8 · U8.1-U8.2 BRANCHEES — PREVU CONTRE REEL, ET LE MOT « MESURE ».
+
+        `achsenAbweichung` compare une prevision a une mesure et refuse de
+        conclure quand l'une des deux manque : `keine_messung`, `keine_prognose`,
+        `beides_unbekannt` — trois motifs distincts, parce qu'ils ne se
+        reparent pas pareil. Le pourcentage n'existe pas sur une prevision
+        nulle : diviser par zero donnerait « +infini % », qu'un ecran
+        afficherait sans sourciller.
+
+        MESURE DU JOUR : `state:ist` est VIDE en production. Personne n'a
+        encore pointe d'heures reelles. Le bandeau annonce donc « 0 / 4
+        gemessen » — et c'est la seule phrase vraie. Le silence aurait laissé
+        croire que le plan tombe juste ; il ne tombe ni juste ni faux, il n'est
+        pas encore confronte.
+
+        `systematischeFehler` ne parle qu'a partir de 5 echantillons concordants
+        a 70 % et au-dela de 5 % d'ecart (U8.2). En dessous, il dit POURQUOI il
+        se tait — `zu_wenige_proben` — au lieu de rendre une liste vide qu'on
+        lirait « aucun biais ».
+        ============================================================ */}
+    {(()=>{
+      const zeilen=E.map(e=>{
+        const r=ist&&ist[e.id];
+        const istMin=(r&&r.von&&r.bis)?netMinutes(r.von,r.bis):null;
+        return{ref:{baustelle:clean(e.baustelle)||clean(e.kunde)||"—"},
+          achsen:{[ACHSE.STUNDEN]:achsenAbweichung(e.net||null,istMin)}};
+      });
+      if(!zeilen.length)return null;
+      const gemessen=zeilen.filter(z=>z.achsen[ACHSE.STUNDEN].vergleichbar).length;
+      const bef=systematischeFehler(zeilen,{achse:ACHSE.STUNDEN});
+      const echte=bef.filter(b=>b.systematisch);
+      return(<div className="geld-banner no-print" style={{display:"flex",flexWrap:"wrap",gap:8,alignItems:"center"}}>
+        <b>{`${tt("Plan")} / ${tt("Ist")} — ${tt(ACHSE_LABEL[ACHSE.STUNDEN])}`}</b>
+        <span className="fns" style={{color:gemessen?C.slate:"#B0893C"}}>
+          {`${gemessen} / ${zeilen.length} ${tt("gemessen")}`}</span>
+        {!gemessen&&<span className="wchip amber" title={tt("Ohne Ist-Zeiten kann keine Abweichung berechnet werden")}>
+          {tt("keine Ist-Zeiten erfasst")}</span>}
+        {echte.map(b=>(<span key={b.gruppe} className="wchip red"
+          title={`${b.n} ${tt("Proben")} · ${tt("Median")} ${b.medianProzent}%`}>
+          {`${b.gruppe}: ${tt(b.richtung==="unterschaetzt"?"systematisch zu knapp geplant":"systematisch zu großzügig geplant")}`}</span>))}
+        {gemessen>0&&!echte.length&&<span className="fns" style={{color:C.slate}}>
+          {tt("kein systematischer Fehler erkennbar")}</span>}
       </div>);
     })()}
     <WochenboardGrid week={week} wi={wi} conf={conf} bestVon={(bi,d,pi)=>best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`)} search={search} filters={filters} maxH={openBi!=null?mosaicH:null} qualis={qualis} arbzg={arbzg} onOpen={openKasten} onAddDay={nurLesen?null:addForDay} onDelSchicht={nurLesen?null:delSchicht}/>

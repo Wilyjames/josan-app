@@ -1,6 +1,13 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "keine Ist-Zeiten erfasst": "aucune heure réelle saisie",
+    "Ohne Ist-Zeiten kann keine Abweichung berechnet werden": "sans heures réelles, aucun écart ne peut être calculé",
+    "Proben": "échantillons",
+    "Median": "médiane",
+    "systematisch zu knapp geplant": "systématiquement sous-estimé",
+    "systematisch zu großzügig geplant": "systématiquement surestimé",
+    "kein systematischer Fehler erkennbar": "aucun biais systématique décelable",
     "nicht beurteilbar": "non évaluable",
     "Startadresse oder Baustellen-Adresse fehlt": "adresse de départ ou adresse du chantier manquante",
     "Unterkunft-Fälle": "Cas hébergement",
@@ -4264,6 +4271,13 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "keine Ist-Zeiten erfasst": "no actual times recorded",
+    "Ohne Ist-Zeiten kann keine Abweichung berechnet werden": "without actual times no deviation can be computed",
+    "Proben": "samples",
+    "Median": "median",
+    "systematisch zu knapp geplant": "systematically planned too tight",
+    "systematisch zu großzügig geplant": "systematically planned too generously",
+    "kein systematischer Fehler erkennbar": "no systematic error detectable",
     "nicht beurteilbar": "cannot be assessed",
     "Startadresse oder Baustellen-Adresse fehlt": "home address or site address missing",
     "Unterkunft-Fälle": "Accommodation cases",
@@ -8527,6 +8541,13 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "keine Ist-Zeiten erfasst": "gerçek saat girilmedi",
+    "Ohne Ist-Zeiten kann keine Abweichung berechnet werden": "gerçek saatler olmadan sapma hesaplanamaz",
+    "Proben": "örnek",
+    "Median": "medyan",
+    "systematisch zu knapp geplant": "sistematik olarak çok dar planlandı",
+    "systematisch zu großzügig geplant": "sistematik olarak fazla cömert planlandı",
+    "kein systematischer Fehler erkennbar": "sistematik bir hata saptanmadı",
     "nicht beurteilbar": "değerlendirilemiyor",
     "Startadresse oder Baustellen-Adresse fehlt": "başlangıç adresi veya şantiye adresi eksik",
     "Unterkunft-Fälle": "Konaklama vakaları",
@@ -12790,6 +12811,13 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "keine Ist-Zeiten erfasst": "brak zapisanych godzin rzeczywistych",
+    "Ohne Ist-Zeiten kann keine Abweichung berechnet werden": "bez godzin rzeczywistych nie można obliczyć odchylenia",
+    "Proben": "próbki",
+    "Median": "mediana",
+    "systematisch zu knapp geplant": "systematycznie zaplanowane zbyt ciasno",
+    "systematisch zu großzügig geplant": "systematycznie zaplanowane zbyt hojnie",
+    "kein systematischer Fehler erkennbar": "nie wykryto błędu systematycznego",
     "nicht beurteilbar": "nie do oceny",
     "Startadresse oder Baustellen-Adresse fehlt": "brak adresu startowego lub adresu budowy",
     "Unterkunft-Fälle": "Sprawy zakwaterowania",
@@ -17053,6 +17081,13 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "keine Ist-Zeiten erfasst": "nicio oră reală înregistrată",
+    "Ohne Ist-Zeiten kann keine Abweichung berechnet werden": "fără ore reale nu se poate calcula abaterea",
+    "Proben": "eșantioane",
+    "Median": "mediană",
+    "systematisch zu knapp geplant": "planificat sistematic prea strâns",
+    "systematisch zu großzügig geplant": "planificat sistematic prea generos",
+    "kein systematischer Fehler erkennbar": "nicio eroare sistematică detectabilă",
     "nicht beurteilbar": "nu poate fi evaluat",
     "Startadresse oder Baustellen-Adresse fehlt": "lipsește adresa de plecare sau adresa șantierului",
     "Unterkunft-Fälle": "Cazuri cazare",
