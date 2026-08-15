@@ -28,7 +28,7 @@ import OfflineLeiste from "../components/OfflineLeiste.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";
 // U0.1 — l'identifiant sur la Schicht. Le monolithe n'appelle que : il ne
 // décide ni quel identifiant écrire, ni comment lire une cellule ancienne.
-import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , scoreBeitraege , schichtKosten, kostenText, kostenZeilen, LAGE , optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, systematischeFehler, ACHSE, ACHSE_LABEL , aktion, AKTION_ART, simulationAnlegen, simulationMarkieren, uebernahmePlan, uebernahmeBericht, nurLesefaehigkeiten , STRATEGIE, STRATEGIE_LABEL, gewichteFuer , gewichteBasis , verbrauchJe100, kraftstoffKosten, planungsDistanz, MATRIX_ART , optimierungVorschlag, optimierungenEinzeln, optimierungText , korrekturFaktor, korrekturText , benachrichtigungenBuendeln, benachrichtigungText , systematikText, distanzAnzeige , optimierungAnnehmen, optimierungAblehnen  , vorschlagFestschreiben } from "../modules/einsatzsteuerung/logic.js";
+import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , scoreBeitraege , schichtKosten, kostenText, kostenZeilen, LAGE , optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, ACHSE, ACHSE_LABEL , aktion, AKTION_ART, simulationAnlegen, simulationMarkieren, uebernahmePlan, uebernahmeBericht, nurLesefaehigkeiten , STRATEGIE, STRATEGIE_LABEL, gewichteFuer , gewichteBasis , verbrauchJe100, kraftstoffKosten, planungsDistanz, MATRIX_ART , optimierungVorschlag, optimierungenEinzeln, optimierungText , korrekturFaktor, korrekturText , benachrichtigungenBuendeln, benachrichtigungText , systematikText, distanzAnzeige , optimierungAnnehmen, optimierungAblehnen  , vorschlagFestschreiben , systematikOhnePersonenurteil , fahrtKostenTeilen, streckenSumme, KOSTEN_LABEL, KOSTEN_ART, lageText } from "../modules/einsatzsteuerung/logic.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";
@@ -2047,7 +2047,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // existent maintenant : la distance (U4.3), la consommation (U5.2) et le
     // prix au litre. Il en manque un, le poste sort du total en le disant.
     const preisL=+data.stammdaten.preis||0;
-    let kmS=0,fahrer=0,fzVerbrauch=null;
+    let kmS=0,fahrer=0,fzVerbrauch=null;const wege=[];
     team.forEach(p=>{
       const pd=p.perDay[d];const m=personDerZelle(data.stammdaten,pd).ma;if(!m)return;
       const satz=rateFor(data.stammdaten,m.id,pd.funktion)||0;
@@ -2065,6 +2065,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         {art:MATRIX_ART.MA_BAU,von:m.start,nach:b.addr});
       if(dist.km==null)return;
       fahrer++;kmS+=dist.km*2;   // aller-retour : la personne rentre le soir
+      wege.push({name:m.name,km:dist.km*2,lage:dist.lage,grund:dist.grund});
       // LA CONSOMMATION DU VEHICULE REEL D'ABORD. `verbrauchJe100` classe la
       // moyenne maison en `geschaetzt`, et `darfRanken` la refuse — un total
       // bati dessus ne departagera jamais rien. La fiche du vehicule, elle,
@@ -2087,7 +2088,16 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // aucun chiffre : on ouvre la case, on ne la remplit pas d'office.
     const fzTag=+data.stammdaten.fahrzeugKostenTag||0;
     const autosAmTag=team.filter(p=>isX(p.perDay[d].auto)).length;
-    return{team,kosten:schichtKosten({
+    // U5.3 · LE TRAJET SE PARTAGE ENTRE CEUX QUI MONTENT DEDANS.
+    // Le carburant est paye par le conducteur mais consomme par l equipe :
+    // l imputer entierement a celui qui tient le volant serait une charge
+    // nominative deguisee en detail comptable. `fahrtKostenTeilen` refuse
+    // d ailleurs de diviser par 1 — sans occupants connus il n impute A
+    // PERSONNE, plutot que de tout mettre sur le conducteur.
+    const insassen=team.map(p2=>{const m2=personDerZelle(data.stammdaten,p2.perDay[d]).ma;
+      return m2?m2.id:null;}).filter(Boolean);
+    const strecken=wege;
+    return{team,insassen,strecken,kosten:schichtKosten({
       // DEUX RAISONS DE NE PAS SAVOIR, DEUX MOTIFS DISTINCTS — et dans les deux
       // cas le poste sort du total en se faisant NOMMER, au lieu de valoir zero
       // (regle n°1 de U0.3, appliquee a mon propre code). Sans horaire :
@@ -3209,9 +3219,28 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                   const tk=tagesKosten(b,d,dd);
                   if(!tk)return null;
                   const k=tk.kosten;
-                  return<span className="wchip" title={kostenZeilen(k,{tt}).map(z=>`${z.name}: ${z.text}${z.grund?" — "+z.grund:""}`).join(String.fromCharCode(10))}>
+                  const kraft=(k.posten||[]).find(x=>x&&x.name===KOSTEN_LABEL[KOSTEN_ART.KRAFTSTOFF]);
+                  const geteilt=fahrtKostenTeilen(kraft,tk.insassen);
+                  const wegSumme=streckenSumme(tk.strecken);
+                  return<>
+                  <span className="wchip" title={kostenZeilen(k,{tt}).map(z=>`${z.name}: ${z.text}${z.grund?" — "+z.grund:""}`).join(String.fromCharCode(10))}>
                     🧮 {kostenText(k,{tt,einheit:"EUR",dezimalen:2,gruende:false})}
-                  </span>;
+                  </span>
+                  {/* U5.3 · CE QUE CHACUN PORTE, ET LE CHEMIN PARCOURU.
+                      Le carburant est paye par le conducteur mais consomme par
+                      l equipe. `fahrtKostenTeilen` refuse de diviser par 1 :
+                      sans occupants connus il n impute A PERSONNE, plutot que
+                      de tout mettre sur celui qui tient le volant.
+                      Et `streckenSumme` porte l etat du cumul : un total de
+                      kilometres qui contient une distance inconnue le dit, au
+                      lieu de faire passer un trou pour un zero. */}
+                  {geteilt.jeKopf!=null&&<span className="wchip"
+                    title={`${tt(geteilt.grund)} · ${tk.insassen.length} ${tt("Insassen")}`}>
+                    {`👥 ${geteilt.jeKopf.toFixed(2)} EUR/${tt("Kopf")}`}</span>}
+                  {wegSumme.betrag!=null&&<span className="wchip"
+                    title={lageText(wegSumme,{tt,einheit:"km",dezimalen:1})}>
+                    {`🛣 ${wegSumme.betrag.toFixed(1)} km`}</span>}
+                  </>;
                 })()}
                 <span className="wchip slate">🚗 {autos}/{team.length} {tt("mit Auto")}</span>
                 <span className={"wchip "+(freieAutos.length?"blue":"slate")} title={freieAutos.map(f=>f.kennzeichen+(f.name?" ("+f.name+")":"")).join(", ")||tt("kein Fahrzeug frei")}>🚘 {freieAutos.length} {tt("Fahrzeug(e) frei")}</span>
@@ -3900,8 +3929,20 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       });
       if(!zeilen.length)return null;
       const gemessen=zeilen.filter(z=>z.achsen[ACHSE.STUNDEN].vergleichbar).length;
-      const bef=systematischeFehler(zeilen,{achse:ACHSE.STUNDEN});
-      const echte=bef.filter(b=>b.systematisch);
+      // U8.2 · ON PASSE PAR LA PORTE GARDEE, PAS PAR LA BRUTE.
+      // `systematischeFehler` calcule ce qu'on lui demande, y compris un
+      // constat PAR PERSONNE si la cle de regroupement se trouve etre un nom.
+      // Aujourd'hui mon `ref` ne porte que `baustelle`, donc la garde ne se
+      // declenche pas — et c'est exactement pourquoi il faut l'appeler
+      // maintenant : le jour ou quelqu'un ajoutera `name` au `ref` (« montre-
+      // moi le biais par personne », demande parfaitement naturelle), l'appel
+      // brut produirait ce jugement SANS que rien ne le signale.
+      //
+      // « Un constat par personne est une evaluation d'etres humains : elle
+      // doit etre expressement demandee. » La garde ne l'interdit pas — elle
+      // exige qu'on l'assume.
+      const garde=systematikOhnePersonenurteil(zeilen,{achse:ACHSE.STUNDEN});
+      const echte=(garde.befunde||[]).filter(b=>b.systematisch);
       return(<div className="geld-banner no-print" style={{display:"flex",flexWrap:"wrap",gap:8,alignItems:"center"}}>
         <b>{`${tt("Plan")} / ${tt("Ist")} — ${tt(ACHSE_LABEL[ACHSE.STUNDEN])}`}</b>
         <span className="fns" style={{color:gemessen?C.slate:"#B0893C"}}>
@@ -3918,7 +3959,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         {echte.map(b=>(<span key={b.gruppe} className="wchip red"
           title={`${b.n} ${tt("Proben")} · ${tt("Median")} ${b.medianProzent}%`}>
           {systematikText({...b,achse:ACHSE.STUNDEN},tt)}</span>))}
-        {gemessen>0&&!echte.length&&<span className="fns" style={{color:C.slate}}>
+        {garde.abgelehnt&&<span className="wchip amber" title={tt(garde.hinweis)}>
+          {tt("Personen-Befund nicht angefordert")}</span>}
+        {garde.ueberPersonen&&<span className="wchip red" title={tt(garde.hinweis)}>
+          {tt("Bewertung von Personen")}</span>}
+        {gemessen>0&&!echte.length&&!garde.abgelehnt&&<span className="fns" style={{color:C.slate}}>
           {tt("kein systematischer Fehler erkennbar")}</span>}
         {/* U8.3 · LE FACTEUR DE CORRECTION — mesure, borne, et DATE.
             Il ne se declenche que sur un biais SYSTEMATIQUE (U8.2) : corriger

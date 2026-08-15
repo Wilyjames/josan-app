@@ -1,6 +1,12 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Insassen": "occupants",
+    "Kopf": "pers.",
+    "Personen-Befund nicht angefordert": "constat par personne non demandé",
+    "Bewertung von Personen": "évaluation de personnes",
+    "Ein Befund je Person ist eine Bewertung von Menschen — sie muss ausdrücklich angefordert werden": "un constat par personne est une évaluation d'êtres humains — elle doit être expressément demandée",
+    "Bewertung von Personen — ausdrücklich angefordert": "évaluation de personnes — expressément demandée",
     "Strecken verworfen — Adresse geändert": "trajets abandonnés — adresse modifiée",
     "nichts zu berechnen": "rien à calculer",
     "keine Baustellen-Adresse hinterlegt": "aucune adresse de chantier enregistrée",
@@ -4306,6 +4312,12 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Insassen": "occupants",
+    "Kopf": "head",
+    "Personen-Befund nicht angefordert": "per-person finding not requested",
+    "Bewertung von Personen": "assessment of people",
+    "Ein Befund je Person ist eine Bewertung von Menschen — sie muss ausdrücklich angefordert werden": "a per-person finding is an assessment of human beings — it must be explicitly requested",
+    "Bewertung von Personen — ausdrücklich angefordert": "assessment of people — explicitly requested",
     "Strecken verworfen — Adresse geändert": "routes discarded — address changed",
     "nichts zu berechnen": "nothing to compute",
     "keine Baustellen-Adresse hinterlegt": "no site address recorded",
@@ -8611,6 +8623,12 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Insassen": "yolcular",
+    "Kopf": "kişi",
+    "Personen-Befund nicht angefordert": "kişi bazında bulgu istenmedi",
+    "Bewertung von Personen": "kişilerin değerlendirilmesi",
+    "Ein Befund je Person ist eine Bewertung von Menschen — sie muss ausdrücklich angefordert werden": "kişi bazında bir bulgu insanların değerlendirilmesidir — açıkça istenmelidir",
+    "Bewertung von Personen — ausdrücklich angefordert": "kişilerin değerlendirilmesi — açıkça istendi",
     "Strecken verworfen — Adresse geändert": "güzergâhlar iptal edildi — adres değişti",
     "nichts zu berechnen": "hesaplanacak bir şey yok",
     "keine Baustellen-Adresse hinterlegt": "kayıtlı şantiye adresi yok",
@@ -12916,6 +12934,12 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Insassen": "pasażerowie",
+    "Kopf": "osoba",
+    "Personen-Befund nicht angefordert": "ustalenie na osobę nie żądane",
+    "Bewertung von Personen": "ocena osób",
+    "Ein Befund je Person ist eine Bewertung von Menschen — sie muss ausdrücklich angefordert werden": "ustalenie na osobę to ocena ludzi — musi być wyraźnie zażądane",
+    "Bewertung von Personen — ausdrücklich angefordert": "ocena osób — wyraźnie zażądana",
     "Strecken verworfen — Adresse geändert": "trasy odrzucone — adres zmieniony",
     "nichts zu berechnen": "nie ma czego liczyć",
     "keine Baustellen-Adresse hinterlegt": "brak zapisanego adresu budowy",
@@ -17221,6 +17245,12 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Insassen": "ocupanți",
+    "Kopf": "persoană",
+    "Personen-Befund nicht angefordert": "constatare pe persoană nesolicitată",
+    "Bewertung von Personen": "evaluarea persoanelor",
+    "Ein Befund je Person ist eine Bewertung von Menschen — sie muss ausdrücklich angefordert werden": "o constatare pe persoană este o evaluare a oamenilor — trebuie solicitată expres",
+    "Bewertung von Personen — ausdrücklich angefordert": "evaluarea persoanelor — solicitată expres",
     "Strecken verworfen — Adresse geändert": "trasee eliminate — adresă modificată",
     "nichts zu berechnen": "nimic de calculat",
     "keine Baustellen-Adresse hinterlegt": "nicio adresă de șantier înregistrată",
