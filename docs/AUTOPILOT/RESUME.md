@@ -3,16 +3,17 @@
     campagne TEST-ULTIME v4 : contrat = docs/PROMPT-TEST-ULTIME-V4.md
     (TESTS 1..100 → chaînes K0..K12 → axes A1..A15 → matrice pleine)
     phase    P1 (TESTS 1..100, ordre strict)
-    cursorA  3            # TEST 1 et TEST 2 CLOS (n°155 corrigé, déployé)
-    nextN    156          # n155 posé ce jour (deux étages UNIT+KETTE)
+    cursorA  4            # TESTS 1, 2, 3 CLOS (n°155 puis n°156 corrigés, déployés)
+    nextN    157          # n156 posé ce jour (deux étages UNIT+KETTE)
     ledgerA  docs/TEST-ULTIME/SZENARIEN.md
     ledgerK  docs/TEST-ULTIME/KETTEN.md      (au HANDOFF-1, avec la matrice)
     ledgerB  docs/TEST-ULTIME/JOURNAL.md     (au HANDOFF-2)
     ketten   docs/TEST-ULTIME-KETTEN.md      (K1..K12 écrites, + règle matrice)
-    tick     TEST 2 CLOS · prochain : TEST 3 (Profils et permissions,
-             spec l.246-259 — les 14 profils Dispo un à un)
+    tick     TEST 3 CLOS · prochain : TEST 4 (Vue Mitarbeiter complète,
+             spec l.263+ — onglets Plan · Stunden · Chat · Material ·
+             Anträge · Profil, dans la peau d'un Mitarbeiter)
 
-## RÈGLE NOUVELLE (Wilfrid, 15.08) — vaut pour TOUT banc désormais
+## RÈGLE (Wilfrid, 15.08) — vaut pour TOUT banc
 
     Deux étages dans le même fichier, sinon le banc ne ferme rien :
     UNIT (le module seul) + KETTE (les vrais voisins importés, une assertion
@@ -23,20 +24,23 @@
 ## État navigateur
 
     url      https://josan-cockpit.de · onglet « seed » seul
-    chunk    index-D-CfatLs.js (déployé ce tick, vérifié à l'écran)
-    écran    cockpit du VRAI compte master (josan_drole:wilfried_r@yahoo.fr
-             posé dans sessionStorage de l'onglet seed — le remettre sur
-             « Profil wählen » n'est PAS nécessaire : c'est l'écran de
-             travail normal du compte ; le profil actif est le sien)
-    session  wilfried_r@yahoo.fr · refresh ok · AUCUN identifiant saisi (I1)
+    chunk    index-Um9uae4F.js (déployé ce tick, vérifié à l'écran)
+    écran    cockpit du VRAI compte master (Datencenter, 60 menus + 69 MA) —
+             profil master RENDU en fin de tick (I3), comme trouvé
+    session  wilfried_r@yahoo.fr · AUCUN identifiant saisi (I1)
+    OUTIL ⭐  bascule de profil = cliquer « Profil wechseln » puis .pw-tile[i]
+             (ordre : 0 master · 1 statistiker · 2 material · 3 lnb ·
+             4 fuhrpark · 5 kraftstoff · 6 lohn · 7 chefin · 8 teamleiter ·
+             9 einsatzleiter · 10 unterkunft · 11 fahrgemeinschaft ·
+             12 projektmanager · 13 verwaltung). Menus = .side-grp-items button ;
+             écran actif = celui qui porte .on. ~1 s d'attente par geste.
     PIÈGE ⭐ screenshot indisponible (panneau non composité) → lecture DOM.
     PIÈGE ⭐ SW : location.reload() puis VÉRIFIER le chunk index-<BUILD>.js.
-    PIÈGE ⭐ évaluations JS COURTES (30 s) ; barrière de sécurité de l'outil :
-           un geste bloqué (manipulation de jeton, REST brut avec en-têtes)
-           devient RESERVE écrite, jamais un contournement.
-    PIÈGE  innerText ≠ valeur de champ ; groupes sidebar repliés ;
+    PIÈGE ⭐ toast = 2600 ms : un effet de MONTAGE ne peut pas être observé
+           après coup (cf. réserve TEST 3). Capturer dans la MÊME évaluation.
+    PIÈGE  évaluations JS COURTES (30 s) ; innerText ≠ valeur de champ ;
            window.prompt survit dans UnterkunftVertraege.beenden et
-           FgVorschlaege.ablehnen (stubber) ; onglets par égalité stricte.
+           FgVorschlaege.ablehnen (stubber).
 
 ## Instrument qui tranche
 
@@ -48,15 +52,23 @@
     Hérités : docs/SZENARIEN.md + commit e3e3840 (P-TEST40-Kegel, 4 Unterkünfte
     P-TEST49/51-*, 3 Fahrgemeinschaften TEST 52, plan T10-BAU-CONFIRM 16.08,
     positions matériel KW07/2027, Kraftstoff-Anfrage 6,98 €, T4-MA-STORNO /
-    T14-MA-B / T14-MA-C, contrats FINALTEST). Ce tick : rien laissé
-    (P-TEST2-session-backup jamais créée — geste bloqué, vérifié absent).
+    T14-MA-B / T14-MA-C, contrats FINALTEST). TESTS 2 et 3 : rien laissé
+    (P-TEST3-FZ n'était qu'un paramètre d'URL, jamais persisté).
 
 ## Réserves & constats hérités
 
-    TEST 2 : cf. ledger A (identifiants I1 · logout en dernier geste de
-    campagne · expiration non jouable) · Richtigstellung n'atteint pas
-    l'écran métier · « Ausgabe stornieren » mal traduit fr/tr/pl ·
-    uebersicht() déclarée nurLesen mais ÉCRIT (repository.js ~l.696).
+    TEST 2 : identifiants I1 · logout en dernier geste de campagne ·
+    expiration non jouable · Richtigstellung n'atteint pas l'écran métier ·
+    « Ausgabe stornieren » mal traduit fr/tr/pl · uebersicht() déclarée
+    nurLesen mais ÉCRIT (repository.js ~l.696).
+    TEST 3 : refus du deep-link QR non ÉTABLI comme parlant (toast 2600 ms,
+    effet au montage) · séparation des profils = CLIENT tant qu'un seul
+    compte les porte tous (verrou serveur établi par COMPTE, TEST 2).
+    À TRAITER (constat écrit, pas encore un défaut numéroté) : la FICHE de
+    plusieurs profils tait un domaine qu'ils peuvent ÉCRIRE — Fuhrpark ne dit
+    pas Fahrgemeinschaft, Verwaltung ne dit pas Unterkunft, Lohnbuchhaltung ne
+    dit pas Durchführung, Teamleiter ne dit ni Einsatztabelle ni Material.
+    C'est la lignée du n°107, dont le banc ne garde QUE le sens « promet trop ».
 
 ## Leçons (relire avant chaque chaîne et chaque axe — I7)
 
@@ -69,4 +81,5 @@
     13 QUI peut déclencher la règle ? · 14 innerText ≠ valeur de champ ·
     15 un zéro vérifié n'est pas un zéro mort · 16 mesurer par STRUCTURE,
     commentaires RETIRÉS d'abord · 17 un banc unitaire est aveugle ENTRE
-    les modules — deux étages, toujours.
+    les modules — deux étages, toujours · 18 l'ordre d'une liste n'est pas
+    une décision : `x[0]` donne un sens à une place que personne n'a choisie.

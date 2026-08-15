@@ -19,7 +19,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { DISPO_ALLOW, DROLE_LABEL } from "../lib/roles.js";
+import { DISPO_ALLOW, DROLE_LABEL, startAnsicht } from "../lib/roles.js";
 
 const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
 
@@ -85,8 +85,12 @@ describe("(c) chaque profil ouvre l'app sur un écran qu'il a le droit de voir",
   it.each(PROFILE)("profil %s : sa vue par défaut lui est autorisée", (drole) => {
     const allow = DISPO_ALLOW[drole] || [];
     expect(allow.length, `${DROLE_LABEL[drole]} hat gar keinen Bildschirm`).toBeGreaterThan(0);
-    // App.jsx : `const d = allow[0] || "cockpit"` — la première entrée fait foi.
-    expect(GERENDERT.has(allow[0]), `${DROLE_LABEL[drole]} landet auf „${allow[0]}“`).toBe(true);
+    // n°156 : l'accueil n'est plus `allow[0]` (le hasard d'une liste) mais une
+    // DÉCLARATION, `startAnsicht(drole)`. Ce banc garde ce qu'il gardait déjà —
+    // l'écran d'accueil existe et est autorisé ; le n156 garde qu'il est le SIEN.
+    const start = startAnsicht(drole);
+    expect(allow, `${DROLE_LABEL[drole]} landet auf „${start}“ ohne Recht darauf`).toContain(start);
+    expect(GERENDERT.has(start), `${DROLE_LABEL[drole]} landet auf „${start}“`).toBe(true);
   });
 });
 

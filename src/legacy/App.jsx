@@ -36,7 +36,7 @@ import DurchfuehrungBoard from "../modules/durchfuehrung/components/Durchfuehrun
 import MaSearch from "../components/MaSearch.jsx";
 import { faul } from "../components/FaulerBildschirm.jsx";
 import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataUrl } from "../lib/files.js";
-import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, DISPO_ALLOW, darfSchreiben, DARF_RECHTE_AENDERN, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe } from "../lib/roles.js";
+import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, DISPO_ALLOW, startAnsicht, darfSchreiben, DARF_RECHTE_AENDERN, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe } from "../lib/roles.js";
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, normSd, isSakraFn, netMinutes, maByName, rateFor, zusatzFuer } from "../lib/lohn.js";
 import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFor, safeFor } from "../lib/psa.js";
 import { FUNKTIONEN, STATUS, statusLabel, einsaetzeImZeitraum, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, problemSchichten, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, teamHatSakra, nextShifts, buildICS, weekAuslastung, auslastungStufe, ruheVerstoesse, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, setDurchfuehrung, setBestaetigungsTor } from "../lib/woche.js";
@@ -1250,7 +1250,8 @@ function Dispo(props){
   },[props.account?.email,drole,props.dispoProfiles]);
   const allow=DISPO_ALLOW[drole]||DISPO_ALLOW.master;
   const NAV=NAVG.map(([grp,items])=>[grp,items.filter(it=>allow.includes(it[0]))]).filter(g=>g[1].length);
-  const[view,setView]=useState(allow[0]||"cockpit");
+  // n°156 : l'accueil est DÉCLARÉ (DROLE_START), plus le premier élément d'une liste.
+  const[view,setView]=useState(()=>startAnsicht(drole));
   const[menuOpen,setMenuOpen]=useState(false);
   const[planZiel,setPlanZiel]=useState(null); // deep-link cloche → ouvrir un Kasten « en grand » (Wortlaut 18.07)
   // Test final 10.08 · S-082 : deep-link cloche → LE Leistungsnachweis, pas la liste.
@@ -1276,11 +1277,11 @@ function Dispo(props){
     else props.toast&&props.toast(tt("Fahrzeug-Zuordnung — Diese Ansicht ist für dein Profil nicht freigegeben"),"warn");
     const u=new URL(window.location.href);u.searchParams.delete("fz");window.history.replaceState({},"",u.pathname+u.search+u.hash);
   }catch{/* noop */}},[]);
-  const[openGrp,setOpenGrp]=useState(()=>{const v=allow[0]||"cockpit";return (NAVG.find(g=>g[1].some(it=>it[0]===v))||NAVG[0]||["",[]])[0];});
+  const[openGrp,setOpenGrp]=useState(()=>{const v=startAnsicht(drole);return (NAVG.find(g=>g[1].some(it=>it[0]===v))||NAVG[0]||["",[]])[0];});
   // P5 : au changement de rôle (démo DemoRolePicker), la vue courante peut ne
   // plus être autorisée — on la ramène sur la 1re vue du rôle (pas de contenu
   // d'un autre profil, ex. Zahlen-Cockpit GF chez le Teamleiter).
-  useEffect(()=>{if(!allow.includes(view)){const d=allow[0]||"cockpit";setView(d);
+  useEffect(()=>{if(!allow.includes(view)){const d=startAnsicht(drole);setView(d);
     setOpenGrp((NAVG.find(g=>g[1].some(it=>it[0]===d))||NAVG[0]||["",[]])[0]);}
   },[drole]);
   const week=data.weeks[wi];

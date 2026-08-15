@@ -200,6 +200,60 @@ export const DISPO_ALLOW={
  // n°108 : le Projektmanager — Projekte & Nachträge + le socle commun.
  // « projekte » en TÊTE : c'est sa vue d'atterrissage (allow[0]).
  projektmanager:["projekte",...STATS_BASE,"rentab","msgs","todos","konto","showroom"]};
+
+// ============================================================
+//  15.08 · DÉFAUT n°156 — LE PROFIL S'OUVRAIT SUR L'ÉCRAN D'UN AUTRE MÉTIER.
+//
+//  L'app décidait l'écran d'accueil ainsi : `useState(allow[0])`. Or `allow[0]`
+//  n'est le premier élément d'une LISTE — pas une décision. Trois profils
+//  seulement l'avaient choisi (le Projektmanager le dit même en toutes lettres :
+//  « projekte en TÊTE : c'est sa vue d'atterrissage »). Pour les autres, la
+//  première place revenait au hasard de la rédaction : le spread `...STATS_BASE`
+//  mis devant, ou un satellite ajouté en tête le 08.08.
+//
+//  Mesuré à l'écran (15.08, campagne TEST 3, les 14 profils joués un à un) :
+//    Kraftstoff      → Fahrzeugliste        (son métier : les demandes de carburant)
+//    Fuhrpark        → Fahrgemeinschaft     (son métier : la flotte)
+//    Verwaltung      → Unterkunft           (son métier : les dossiers du personnel)
+//    Teamleiter      → Unterkunft           (son métier : la coordination)
+//    Lohnbuchhaltung → Wochenplan           (son métier : la paie)
+//    Materialwirtsch.→ Wochenplan           · LN-Management → Wochenplan
+//    Statistiker     → Wochenplan           · Geschäftsführung → Datencenter
+//  — cette dernière alors que son propre commentaire dit depuis P5 qu'elle
+//  « atterrit sur le Zahlen-Cockpit ». L'intention était écrite ; personne
+//  ne la lisait.
+//
+//  CAUSE, famille (ii) — une valeur que personne ne lit : le métier d'un profil
+//  EST déclaré (sa fiche DROLE_DESC, son module dédié), et rien ne le lisait
+//  pour choisir où ouvrir l'app. Une valeur incidente — l'ordre d'une liste —
+//  tenait le rôle à sa place, sans que personne puisse la relire comme telle.
+//
+//  L'accueil devient donc une DÉCLARATION. Règle tenue par le banc n156 :
+//  la vue d'accueil est autorisée au profil, et la fiche COMMENCE par elle —
+//  ce qu'on lit avant de choisir son profil est ce qu'on voit en entrant.
+//  Repli sur `allow[0]` si la déclaration manque ou n'est pas autorisée :
+//  jamais d'écran noir, jamais d'écran interdit.
+// ============================================================
+export const DROLE_START={
+  master:"datencenter",            // aucun métier unique : l'Administrator voit tout — inchangé
+  chefin:"gfcockpit",              // P5, en toutes lettres : « atterrit sur le Zahlen-Cockpit »
+  teamleiter:"koord",              // Koordinations-Cockpit
+  einsatzleiter:"cockpit",         // déjà juste avant n°156
+  unterkunft:"unterkunft",         // déjà juste
+  fahrgemeinschaft:"fahrgemeinschaft", // déjà juste
+  statistiker:"rentab",            // Rentabilität je Baustelle
+  projektmanager:"projekte",       // déjà juste (et écrit)
+  lohn:"lohnauto",                 // Lohn (automatisch) — la paie calculée
+  kraftstoff:"fuel",               // Kraftstoff-Anfragen
+  fuhrpark:"fzliste",              // Fahrzeugliste
+  verwaltung:"dokumente",          // Dokumente & Scheine
+  material:"material",             // Material je Woche
+  lnb:"ln"};                       // Leistungsnachweise
+/** L'écran sur lequel ce profil ouvre l'app. Toujours un écran qu'il a le droit de voir. */
+export function startAnsicht(drole){
+  const allow=DISPO_ALLOW[drole]||DISPO_ALLOW.master;
+  const s=DROLE_START[drole];
+  return (s&&allow.includes(s))?s:(allow[0]||"cockpit");}
 // ---------- Multi-profils par compte (un e-mail → plusieurs rôles) ----------
 // Wortlaut 18.07 : « le multiple profil pour un email ». Un compte peut porter
 // plusieurs droles (profiles.droles = tableau). On renvoie la liste dédupliquée

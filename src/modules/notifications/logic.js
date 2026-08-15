@@ -12,7 +12,7 @@
 //            · { route } quand un module v2 existera) }
 // ============================================================
 import { tt } from "../../i18n.js";
-import { DISPO_ALLOW } from "../../lib/roles.js";
+import { DISPO_ALLOW, startAnsicht } from "../../lib/roles.js";
 
 export const PRIO_RANG = { kritisch: 0, wichtig: 1, info: 2 };
 
@@ -108,7 +108,10 @@ export function sicheresZiel(n, who) {
   if (!z.view) return z;
   const allow = DISPO_ALLOW[who.drole] || DISPO_ALLOW.master || [];
   if (allow.includes(z.view)) return z;
-  const fallback = ZIEL_FALLBACK.find((v) => allow.includes(v)) || allow[0] || null;
+  // n°156 : dernier recours = l'accueil DÉCLARÉ du profil (startAnsicht), plus
+  // la première entrée d'une liste. STATS_BASE rend ce recours quasi théorique ;
+  // le jour où il sert, il envoie chez soi, pas chez le voisin.
+  const fallback = ZIEL_FALLBACK.find((v) => allow.includes(v)) || startAnsicht(who.drole) || null;
   return fallback ? { ...z, view: fallback } : null;
 }
 
