@@ -235,6 +235,48 @@ if(typeof window!=="undefined"&&window.addEventListener){
     }).catch(()=>{});
   });
 }
+
+// ============================================================
+//  TEST 8 · DÉFAUT n°166 — AU DÉMARRAGE, PERSONNE NE ROUVRAIT LA FILE.
+//
+//  `online` est un événement de TRANSITION. Une application qui DÉMARRE déjà
+//  en ligne n'en reçoit jamais — et c'est le cas le plus fréquent sur un
+//  chantier : on saisit dans le tunnel, on ferme l'app, on la rouvre au
+//  bureau. Mesuré en production le 15.08 : le bandeau annonçait « 2 Änderungen
+//  warten — sie werden automatisch gesendet », et trente-quatre secondes plus
+//  tard rien n'était parti. Le bouton « Jetzt senden » les envoyait aussitôt :
+//  le chemin d'envoi était bon, c'est le DÉCLENCHEUR qui manquait.
+//
+//  Ce module ne peut pas s'en charger tout seul : il est ÉVALUÉ avant le
+//  corps qui installe `window.storage` (défaut n°98). Appelé ici, à la
+//  définition, il conclurait « pas de mode équipe » et ne ferait rien.
+//  C'est donc l'application MONTÉE qui appelle ceci — une fois par page.
+// ============================================================
+
+/** La décision, séparée de son exécution pour qu'un test la lise sans DOM
+ *  ni réseau : faut-il rouvrir la file MAINTENANT ? */
+export function beimStartSenden({team=false,online=true,offen=0,schonGesendet=false}={}){
+  if(schonGesendet)return false;      // une fois par page suffit
+  if(!team)return false;              // mode local : rien n'attend un réseau
+  if(online===false)return false;     // l'événement `online` s'en chargera
+  return offen>0;                     // ne rien réveiller quand il n'y a rien
+}
+
+let startGesendet=false;
+/** À appeler une fois l'app montée. Rendu : { gesendet, offen }. */
+export async function ausstandBeimStart(){
+  const noch=beimStartSenden({
+    team:istTeamModus(),
+    online:typeof navigator==="undefined"?true:navigator.onLine!==false,
+    offen:ausstehendeSchreibungen().length,
+    schonGesendet:startGesendet,
+  });
+  if(!noch)return{gesendet:0,offen:ausstehendeSchreibungen().length};
+  startGesendet=true;
+  const r=await ausstandSenden();
+  if(r.gesendet)console.info(`[storage] ${r.gesendet} Aenderung(en) beim Start nachgesendet`);
+  return r;
+}
 // ---------- Écrasements concurrents (25.07) ----------
 // Wortlaut : « la synchronisation des taches qui se passe au meme moment pour
 // eviter au maximum les ecrasements … par l optimisation du code ».

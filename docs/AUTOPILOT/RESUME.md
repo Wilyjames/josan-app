@@ -4,21 +4,21 @@
     (TESTS 1..100 → chaînes K0..K12 → axes A1..A15 → matrice pleine)
     phase    P1 (TESTS 1..100, ordre strict)
     cursorA  9            # TESTS 1..8 CLOS (n°155..n°165 corrigés, déployés)
-    nextN    166          # n165 posé ce jour (deux étages UNIT+KETTE)
+    nextN    167          # n166 posé ce jour (deux étages UNIT+KETTE)
     ledgerA  docs/TEST-ULTIME/SZENARIEN.md
     ledgerK  docs/TEST-ULTIME/KETTEN.md      (au HANDOFF-1, avec la matrice)
     ledgerB  docs/TEST-ULTIME/JOURNAL.md     (au HANDOFF-2)
     ketten   docs/TEST-ULTIME-KETTEN.md      (K1..K12 écrites, + règle matrice)
-    tick     TEST 8 CLOS (3 clauses PASS-JOUÉ, 2 échecs) · n°165 CLOS.
-             prochain : ⭐ n°166 — OUVERT, décrit au ledger : rien ne rouvre
-             la file d'attente AU DÉMARRAGE. `ausstandSenden()` n'a que deux
-             appelants (événement `online` + bouton du bandeau) ; une app qui
-             DÉMARRE en ligne n'en reçoit aucun. Mesuré : 34 s en ligne, 2
-             écritures toujours en file, serveur sans P-TEST8-B ; le bouton
-             « Jetzt senden » les envoie aussitôt. Famille (iii). Le bandeau
-             promet pourtant « werden automatisch gesendet » → corriger AUSSI
-             le texte. Fichiers : src/lib/storage.js (l.230-237),
-             src/components/OfflineLeiste.jsx. PUIS TEST 9 (Stammdaten).
+    tick     TEST 8 CLOS et ses DEUX défauts fermés (n°165 accusation,
+             n°166 file au démarrage).
+             prochain : ⭐ TEST 9 — STAMMDATEN (spec l.340-348, à charger
+             VERBATIM) : création / modification / RETRAIT d'un Mitarbeiter,
+             adresses téléphones dates, fonctions et leurs tarifs, règles de
+             Zuschläge, consommation et prix carburant, « ce qu'un retrait
+             emporte et ce qu'il laisse ».
+             ⚠ I2 — les 69 Mitarbeiter sont de VRAIES personnes : ne rien
+             retirer ni modifier chez elles. Créer un P-TEST9-MA, jouer tout
+             le cycle sur LUI, et n'utiliser le retrait que sur lui.
     OUTIL ⭐  COUPER LE RÉSEAU (v. TEST 8) : pas d'API navigateur ici. On
              remplace window.fetch (rejet `TypeError: Failed to fetch` sur
              /supabase/i), on redéfinit navigator.onLine, on émet `offline` —
@@ -41,7 +41,7 @@
 ## État navigateur
 
     url      https://josan-cockpit.de · onglet « seed » seul
-    chunk    index-D7suCCw5.js (déployé ce tick, vérifié à l'écran)
+    chunk    index-DVTeoxdW.js (déployé ce tick, vérifié à l'écran)
     OUTIL ⭐  langue = <select> du bandeau (Dispo) ; la vue Mitarbeiter a le
              SIEN, `select.ma-lang`. Traductions : i18n.auto.js est GÉNÉRÉ,
              i18n.js le fusionne PUIS applique un bloc CURÉ — toute correction
@@ -83,9 +83,10 @@
 
 ## Objets P-* en production (nettoyage final)
 
-    TEST 8 : cinq projets P-TEST8-A … P-TEST8-E dans `state:projekte` (le
+    TEST 8 : SEPT projets P-TEST8-A … P-TEST8-G dans `state:projekte` (le
     magasin était VIDE avant — il ne contient donc que mes objets), plus les
-    entrées de Verlauf correspondantes.
+    entrées de Verlauf correspondantes. Suppression jouable depuis la fiche
+    (« 🗑 Löschen ») : compter ~4 s par projet, un seul par évaluation.
     TEST 6 : deux entrées de Verlauf « eintrag richtiggestellt » (20:19 et
     20:21 le 15.08) — INDÉLÉBILES par construction, et c'est la règle même
     que le test valide. Elles restent, nommées P-TEST6.
@@ -172,4 +173,8 @@
     EXIGENCE, et se vérifie comme une règle métier · 36 un correctif peut
     créer son propre défaut : tout remettre à « je ne sais pas » démontait
     l'app à chaque rafraîchissement de jeton — vérifier ce que le correctif
-    fait dans le cas NORMAL, pas seulement dans le cas fautif.
+    fait dans le cas NORMAL, pas seulement dans le cas fautif ·
+    37 ⭐ un ÉVÉNEMENT n'est pas un ÉTAT : `online` ne se produit qu'à la
+    TRANSITION, donc une app qui DÉMARRE en ligne ne le voit jamais. Pour
+    tout travail en attente, demander qui le reprend AU DÉMARRAGE — un
+    écouteur d'événement ne couvre que la moitié des vies.

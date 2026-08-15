@@ -1167,7 +1167,7 @@ moins destructeur (DÉCISION, motif : H2). Chaque écriture entraîne aussi
 |---|---|
 | l'app le dit clairement, **sans mentir** sur l'enregistrement | **ÉCHEC** → défaut **n°165** |
 | la saisie est mise en **file**, pas perdue | PASS-JOUÉ (avec une réserve de délai, ci-dessous) |
-| au retour du réseau, tout part **dans le bon ordre** | **ÉCHEC** → défaut **n°166**, ouvert |
+| au retour du réseau, tout part **dans le bon ordre** | **ÉCHEC** → défaut **n°166** (clos le même jour) |
 | **rien n'est écrit deux fois** | PASS-JOUÉ |
 | deux onglets ne s'écrasent pas | PASS-JOUÉ en séquence ; simultané NON ÉTABLI |
 
@@ -1272,7 +1272,7 @@ un reste ?
 
 ---
 
-## DÉFAUT n°166 — **OUVERT** · 2026-08-15 · « personne ne rouvre la file au démarrage »
+## DÉFAUT n°166 — **CLOS** · 2026-08-15 · « personne ne rouvre la file au démarrage »
 
 IST, mesuré à l'écran : saisie hors ligne, page rechargée avec le réseau REVENU
 (le cas « fermée dans le tunnel, rouverte au bureau »). Le bandeau annonce
@@ -1292,13 +1292,76 @@ ne se produit que pour une TRANSITION. Personne ne regarde la file au
 chargement. La promesse « automatiquement » du bandeau est donc fausse dans
 exactement ce cas — et c'est le cas le plus fréquent sur un chantier.
 
-À FAIRE au tick suivant : envoi au démarrage (une seule fois, quand
-`navigator.onLine` est vrai et que la file n'est pas vide), et le bandeau ne
-promet l'automatique que quand il peut le tenir. Banc à deux étages, sweep de la
-famille : tout état persistant qui n'est repris que par un ÉVÉNEMENT et jamais
-au démarrage.
+SWEEP de la famille — **tout état persistant qui n'est repris que par un
+ÉVÉNEMENT**. Les magasins persistants de l'app, un par un : la file d'attente
+(`ausstand:schreiben`) ; le miroir du dernier état lu (`spiegel:*`) ; le
+brouillon de demande de carburant (`v2:kraftstoff:entwurf:*`) ; le journal de
+synchronisation (`v2:sync_log`) ; la langue. Le miroir est bien relu au
+démarrage — c'est le chemin de secours de `sGet`. Le brouillon aussi, à
+l'ouverture du formulaire (`KraftstoffAnfrage.jsx:37`), et il est effacé à
+l'envoi. Le journal et la langue ne sont pas du travail en attente. **La file
+était la seule à n'avoir aucune reprise au démarrage** — sweep complet, une
+seule occurrence.
+
+FIX : `ausstandBeimStart()`, appelé par le bandeau à son montage. Pourquoi pas
+par le module lui-même ? À cause du **n°98** : `storage.js` est ÉVALUÉ avant le
+corps qui installe `window.storage`. Un appel au chargement du fichier
+conclurait « pas de mode équipe », ne ferait rien, et se marquerait comme fait.
+La reprise appartient donc à l'app MONTÉE. La décision, elle, est séparée de son
+exécution (`beimStartSenden()`) pour qu'un test la lise sans DOM ni réseau —
+même convention que le n°57 et le n°165.
+
+Ce qui est délibérément **exclu** : un démarrage HORS ligne ne tente rien
+(l'événement `online` existe pour ce cas), et une file vide ne réveille pas le
+réseau. L'événement `online` reste : les deux couvrent deux cas différents.
+
+BANC n166 À DEUX ÉTAGES : **UNIT** (la table de vérité de la décision : le cas
+du défaut, rien en attente, démarrage hors ligne, mode local, une seule fois par
+page, et l'appel sans argument qui ne doit jamais décider d'envoyer). **KETTE**
+— la vraie chaîne, seule l'E/S simulée : session 1 dans le tunnel (le transport
+refuse, l'écriture entre en file), puis session 2 au bureau avec un transport
+qui marche et AUCUN événement `online`. Le banc vérifie d'abord que **charger
+l'app n'envoie rien par elle-même** — le défaut rejoué, sans quoi il ne
+mesurerait rien — puis que la reprise envoie, que la file que LIT le bandeau se
+vide, et qu'un démarrage propre ne touche pas au réseau. Puis les deux vrais
+fichiers, commentaires retirés : le bandeau appelle bien la reprise dans son
+effet de montage, la reprise passe par la décision, et le module ne se rouvre
+pas tout seul à l'évaluation (le piège du n°98).
+
+RÉSERVE ÉCRITE : si le serveur est injoignable alors que `navigator.onLine` est
+vrai (serveur en panne, pas le réseau), la file reste jusqu'au prochain
+démarrage ou au clic manuel. Je n'ai pas ajouté de nouvelle tentative
+périodique : elle martèlerait un serveur déjà à terre, et les deux reprises
+existantes couvrent la vie réelle. C'est un choix, pas un oubli.
+
+**RE-MESURE après déploiement** (chunk `index-DVTeoxdW.js` vérifié à l'écran),
+le MÊME scénario, dans le même ordre : P-TEST8-G saisi hors ligne → file =
+`state:projekte` + `state:eventlog`, bandeau « Kein Netz — 1 Änderung wartet ».
+Réseau rendu **sans** événement `online`, puis rechargement. Relevés à 2, 4, 6,
+8, 10 et 12 secondes : **file vide dès le premier**, bandeau ABSENT (il n'a plus
+rien à annoncer), et **P-TEST8-G Tunnel est sur le serveur**. Avant le
+correctif, au même point : 34 secondes, deux écritures en attente, serveur muet.
+
+Non-régression à l'écran : n°165 tient sur le nouveau chunk — hors ligne, le
+cockpit reste monté, zéro accusation, bandeau « Kein Netz » ; n°164 aussi
+(« Montag 10.08 – Sonntag 16.08.2026 », zéro chiffre soudé). Console 0 erreur,
+profil master et langue allemande rendus.
+
+Objet P-* ajouté par cette re-mesure : **P-TEST8-G Tunnel**.
+
+Chaîne : lint EXIT=0 · vitest **427 fichiers / 6938 tests** EXIT=0 · deploy
+EXIT=0 (Version 73c01fce) · re-mesuré en prod.
+
+**Les deux défauts ouverts par le TEST 8 sont désormais fermés** (n°165
+accusation · n°166 file au démarrage).
 
 LEÇON 31 — **une promesse écrite dans un bandeau est une exigence.** « sie
 werden automatisch gesendet » n'est pas un texte : c'est un contrat, et il se
 vérifie comme une règle métier. Un message qui promet plus que le code ne tient
 est un défaut, même quand la donnée, elle, est sauve.
+
+LEÇON 32 — **un événement n'est pas un état.** `online` ne se produit qu'à la
+TRANSITION : une application qui démarre déjà en ligne ne le voit jamais. Pour
+tout travail laissé EN ATTENTE, la question n'est pas « qui le reprend quand la
+condition change ? » mais « qui le reprend AU DÉMARRAGE ? ». Un écouteur
+d'événement ne couvre que la moitié des vies d'une application.

@@ -14,7 +14,7 @@
 import { useEffect, useState } from "react";
 import { tt } from "../i18n.js";
 import { C } from "../styles.js";
-import { ausstehendeSchreibungen, ausstandSenden, aufSchreiben, modus } from "../lib/storage.js";
+import { ausstehendeSchreibungen, ausstandSenden, ausstandBeimStart, aufSchreiben, modus } from "../lib/storage.js";
 
 export default function OfflineLeiste() {
   const [online, setOnline] = useState(
@@ -26,6 +26,13 @@ export default function OfflineLeiste() {
     if (modus() !== "team") return undefined;
     const zaehlen = () => setOffen(ausstehendeSchreibungen().length);
     zaehlen();
+    // n°166 — la file de la session PRÉCÉDENTE. `online` est un événement de
+    // transition : une app qui démarre déjà en ligne n'en reçoit aucun, et ce
+    // qui avait été saisi dans le tunnel restait là, sous une phrase qui
+    // promettait un envoi automatique. C'est ici — l'app est montée, donc le
+    // pont d'équipe est installé (n°98) — qu'on la rouvre.
+    ausstandBeimStart().then((r) => { if (r && r.gesendet) zaehlen(); }).catch(() => {
+      /* toujours coupé : l'événement `online` et le bouton restent là */ });
     const auf = () => { setOnline(true); zaehlen(); };
     const ab = () => { setOnline(false); zaehlen(); };
     window.addEventListener("online", auf);
