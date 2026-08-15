@@ -156,15 +156,25 @@ const kv = {
       ...S,
       maDokumente: alt ? S.maDokumente.map((d) => (d.id === neu.id ? neu : d)) : [...S.maDokumente, neu],
     });
+    // n°158 : le CONTRÔLE d'un document était tracé (dokumentPruefen) et sa
+    // SAISIE ne l'était pas — or c'est elle qui porte l'Ablaufdatum, celui qui
+    // bloque la planification J-30/J-7.
+    await spure({ aktion: alt ? "dokument_geaendert" : "dokument_erfasst", ref: neu.id,
+      vorher: alt ? (alt.ablaufAm || "—") : null, nachher: neu.ablaufAm || "—",
+      details: { mitarbeiterId: neu.mitarbeiterId, typId: neu.typId, fname: neu.fname } });
     return neu;
   },
 
   async dokumentLoeschen(id) {
     const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const altD = S.maDokumente.find((d) => d.id === id) || null;
     await sSet(VERWALTUNG_KEY, {
       ...S,
       maDokumente: S.maDokumente.map((d) => (d.id === id ? { ...d, deletedAt: new Date().toISOString() } : d)),
     });
+    await spure({ aktion: "dokument_geloescht", ref: id,
+      vorher: altD ? (altD.ablaufAm || "—") : null, nachher: null,
+      details: altD ? { mitarbeiterId: altD.mitarbeiterId, typId: altD.typId } : null });
     return { id };
   },
 
@@ -266,12 +276,24 @@ const kv = {
       ...S,
       schulungen: alt ? S.schulungen.map((x) => (x.id === neu.id ? neu : x)) : [...S.schulungen, neu],
     });
+    // n°158 : une Schulung coûte, et rend le Mitarbeiter non planifiable —
+    // c'est une décision, elle appartient au Verlauf comme les autres.
+    await spure({ aktion: alt ? "schulung_geaendert" : "schulung_angelegt",
+      ref: neu.id, vorher: alt ? alt.thema : null, nachher: neu.thema,
+      details: { thema: neu.thema, von: neu.von, bis: neu.bis, kosten: neu.kosten,
+        mitarbeiterId: neu.mitarbeiterId || null } });
     return neu;
   },
 
   async schulungLoeschen(id) {
     const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const alt = S.schulungen.find((x) => x.id === id) || null;
     await sSet(VERWALTUNG_KEY, { ...S, schulungen: S.schulungen.filter((x) => x.id !== id) });
+    // n°158 : une suppression sans trace est la pire des écritures — l'objet
+    // disparaît ET le fait qu'il ait existé.
+    await spure({ aktion: "schulung_geloescht", ref: id,
+      vorher: alt ? alt.thema : null, nachher: null,
+      details: alt ? { thema: alt.thema, von: alt.von, kosten: alt.kosten } : null });
     return { id };
   },
 
@@ -454,12 +476,23 @@ const kv = {
       ...S,
       kostenPositionen: alt ? S.kostenPositionen.map((x) => (x.id === neu.id ? neu : x)) : [...S.kostenPositionen, neu],
     });
+    // n°158 : un coût remonte au Statistiker et pèse sur la rentabilité d'un
+    // chantier — il ne peut pas entrer ni changer sans témoin.
+    await spure({ aktion: alt ? "kosten_geaendert" : "kosten_erfasst", ref: neu.id,
+      vorher: alt ? String(alt.betrag) : null, nachher: String(neu.betrag),
+      details: { bezeichnung: neu.bezeichnung, kategorie: neu.kategorie,
+        baustelle: neu.baustelle, datum: neu.datum } });
     return neu;
   },
 
   async kostenLoeschen(id) {
     const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const altK = S.kostenPositionen.find((x) => x.id === id) || null;
     await sSet(VERWALTUNG_KEY, { ...S, kostenPositionen: S.kostenPositionen.filter((x) => x.id !== id) });
+    await spure({ aktion: "kosten_geloescht", ref: id,
+      vorher: altK ? String(altK.betrag) : null, nachher: null,
+      details: altK ? { bezeichnung: altK.bezeichnung, kategorie: altK.kategorie,
+        baustelle: altK.baustelle } : null });
     const statistik = await sGet("state:statistik", null);
     if (statistik && statistik.zuordnungen && Object.prototype.hasOwnProperty.call(statistik.zuordnungen, id)) {
       const zuordnungen = { ...statistik.zuordnungen };

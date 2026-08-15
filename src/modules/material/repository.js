@@ -113,6 +113,13 @@ const kv = {
       inventar: alt ? S.inventar.map((a) => (a.id === neu.id ? neu : a)) : [...S.inventar, neu],
     });
     meldeNiedrigenBestand(neu);
+    // n°158 : le module traçait ses MOUVEMENTS et pas ses STAMMDATEN — créer
+    // ou modifier un article change le patrimoine compté ; c'est un acte.
+    await logEreignis({ domaene: "material",
+      aktion: alt ? "artikel_geaendert" : "artikel_angelegt", ref: neu.id,
+      vorher: alt ? `${alt.name} · ${alt.bestand}` : null,
+      nachher: `${neu.name} · ${neu.bestand}`,
+      details: { name: neu.name, kategorie: neu.kategorie, bestand: neu.bestand, preis: neu.preis } });
     return neu;
   },
 
@@ -127,6 +134,13 @@ const kv = {
     const neu = { ...alt, [feld]: wertNum };
     await sSet(MATERIAL_KEY, { ...S, inventar: S.inventar.map((a) => (a.id === id ? neu : a)) });
     meldeNiedrigenBestand(neu);
+    // n°158 : l'édition rapide depuis la table écrit la MÊME donnée que le
+    // formulaire — elle laisse donc la même trace, sinon la porte discrète
+    // devient la porte sans témoin.
+    await logEreignis({ domaene: "material", aktion: "artikel_geaendert", ref: id,
+      vorher: `${feld}: ${alt[feld] == null ? "—" : alt[feld]}`,
+      nachher: `${feld}: ${wertNum == null ? "—" : wertNum}`,
+      details: { name: alt.name, feld } });
     return neu;
   },
 
@@ -137,6 +151,7 @@ const kv = {
     const alt = S.inventar.find((a) => a.id === id);
     const tomb = (alt && alt.stammdatum) || String(id).startsWith("std-")
       ? [...(S.geloeschteStammdaten || []), id] : (S.geloeschteStammdaten || []);
+    const mit = S.bewegungen.filter((b) => b.artikelId === id).length;
     await sSet(MATERIAL_KEY, {
       ...S,
       geloeschteStammdaten: tomb,
@@ -144,6 +159,11 @@ const kv = {
       bewegungen: S.bewegungen.filter((b) => b.artikelId !== id),
       rueckgaben: S.rueckgaben.filter((r) => r.artikelId !== id),
     });
+    // n°158 : cette suppression emporte AUSSI les mouvements de l'article —
+    // la trace dit donc combien d'écritures partent avec lui.
+    await logEreignis({ domaene: "material", aktion: "artikel_geloescht", ref: id,
+      vorher: alt ? `${alt.name} · ${alt.bestand}` : null, nachher: null,
+      details: { name: alt ? alt.name : null, bewegungen: mit } });
     return { id };
   },
 

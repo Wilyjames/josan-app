@@ -3,16 +3,20 @@
     campagne TEST-ULTIME v4 : contrat = docs/PROMPT-TEST-ULTIME-V4.md
     (TESTS 1..100 → chaînes K0..K12 → axes A1..A15 → matrice pleine)
     phase    P1 (TESTS 1..100, ordre strict)
-    cursorA  5            # TESTS 1..4 CLOS (n°155, n°156, n°157 corrigés, déployés)
-    nextN    158          # n157 posé ce jour (deux étages UNIT+KETTE)
+    cursorA  6            # TESTS 1..5 CLOS (n°155..n°158 corrigés, déployés)
+    nextN    159          # n158 posé ce jour (deux étages UNIT+KETTE)
     ledgerA  docs/TEST-ULTIME/SZENARIEN.md
     ledgerK  docs/TEST-ULTIME/KETTEN.md      (au HANDOFF-1, avec la matrice)
     ledgerB  docs/TEST-ULTIME/JOURNAL.md     (au HANDOFF-2)
     ketten   docs/TEST-ULTIME-KETTEN.md      (K1..K12 écrites, + règle matrice)
-    tick     TEST 4 CLOS · prochain : TEST 5 (Verlauf global, spec l.279-287 —
-             une dizaine d'actions dans des modules différents, puis chaque
-             ligne : domaine · action · date/heure · auteur ET son role ·
-             avant → apres · motif quand obligatoire · reference de l'objet)
+    tick     TEST 5 CLOS · prochain : ⭐ D'ABORD le défaut OUVERT n°159 (le
+             journal dit le rôle deux fois et la personne zéro fois :
+             `akteur: drole` / `DROLE_LABEL[drole]` écrasent l'acteur de
+             session — App.jsx 2495, 4008, 4751, 4884 + les composants
+             unterkunft/projekte/kraftstoff ; preuve et cause dans le ledger
+             A, TEST 5), PUIS TEST 6 (rectification d'une entrée du Verlauf,
+             spec l.291-300 — motif obligatoire, la ligne d'origine RESTE,
+             rectification datée et signée)
 
 ## RÈGLE (Wilfrid, 15.08) — vaut pour TOUT banc
 
@@ -25,7 +29,7 @@
 ## État navigateur
 
     url      https://josan-cockpit.de · onglet « seed » seul
-    chunk    index-ZWI92KW2.js (déployé ce tick, vérifié à l'écran)
+    chunk    index-Dcv9FF4p.js (déployé ce tick, vérifié à l'écran)
     écran    cockpit du VRAI compte master (Datencenter, 60 menus + 69 MA) —
              profil master RENDU en fin de tick (I3), comme trouvé
     OUTIL ⭐  vue Mitarbeiter = sidebar master, groupe MITARBEITER-ANSICHT,
@@ -104,4 +108,6 @@
     les modules — deux étages, toujours · 18 l'ordre d'une liste n'est pas
     une décision : `x[0]` donne un sens à une place que personne n'a choisie ·
     19 un compteur juste peut couvrir un registre faux — quand deux moitiés
-    d'un écran se contredisent, demander ce que l'une LIT et l'autre non.
+    d'un écran se contredisent, demander ce que l'une LIT et l'autre non ·
+    20 un journal se juge par ce qui n'y est PAS : poser N actes connus et
+    vérifier N — 10 actes donnaient +5 entrées, invisibles autrement.

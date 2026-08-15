@@ -1,0 +1,172 @@
+// ============================================================
+//  15.08 · DÉFAUT n°158 — DIX ACTES, CINQ TRACES.
+//
+//  TEST 5, joué en production. Dix actions dans des modules différents, puis
+//  le Verlauf : **303 → 308 entrées**. Cinq actes s'étaient évaporés.
+//
+//    ÉCRIT AU VERLAUF          | MUET
+//    Unterkunft angelegt       | Material · Artikel angelegt
+//    Unterkunft gelöscht       | Material · Artikel gelöscht
+//    Projekt angelegt          | Verwaltung · Schulung gespeichert
+//    Projekt gelöscht          | Verwaltung · Schulung entfernt
+//    Kraftstoff · abgelehnt    | Aufgaben · Aufgabe hinzugefügt
+//
+//  Et ce n'est pas que le domaine manquait : filtré sur « 📦 Material », le
+//  Verlauf montre 15 entrées — toutes des MOUVEMENTS (ausgabe_storniert,
+//  transfer, fehlgeschlagen). Le module traçait ce qui bouge et pas ce qui
+//  EXISTE. Côté « 🗂️ Verwaltung » : UNE seule entrée en tout (dokument
+//  geprueft) — le contrôle d'un document était tracé, sa saisie non.
+//
+//  CAUSE, famille (iii) — un déclencheur qui manque. La règle est écrite, en
+//  haut de l'écran même : « Jede Entscheidung der App steht hier ». Le
+//  mécanisme existe et marche (lib/verlauf.js). Rien ne l'APPELLE quand ces
+//  faits-là arrivent. L'en-tête de lib/verlauf.js l'avait prédit mot pour
+//  mot : « vingt Verlauf écrits à la main, c'est vingt occasions d'en
+//  oublier un ».
+//
+//  RÉFÉRENCE de ce banc : le cahier §1 cité par lib/verlauf.js —
+//  « chaque opération doit apparaître dans un Verlauf clair avec : date
+//  complète ; heure ; utilisateur ayant effectué l'action ; ancien et nouveau
+//  statut ; motif lorsqu'il est obligatoire ». Jamais l'implémentation.
+// ============================================================
+import { describe, it, expect, beforeEach } from "vitest";
+import { readFileSync } from "node:fs";
+import { MEM, setDemo } from "../lib/storage.js";
+// les VRAIS voisins : le journal universel et son lecteur, non mockés.
+import { setVerlaufAkteur, verlaufListe, EVENTLOG_KEY } from "../lib/verlauf.js";
+import { materialRepository } from "../modules/material/repository.js";
+import { verwaltungRepository } from "../modules/verwaltung/repository.js";
+
+beforeEach(() => {
+  for (const k of Object.keys(MEM)) delete MEM[k];
+  setDemo(true);                       // KV en mémoire — I/O seulement
+  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+});
+
+/** La forme canonique exigée par le cahier §1. */
+function formGeprueft(e, { domaene, aktion }) {
+  expect(e, `aucune entrée « ${aktion} »`).toBeTruthy();
+  expect(e.domaene).toBe(domaene);
+  expect(e.aktion).toBe(aktion);
+  expect(e.ts, "sans horodatage").toMatch(/^\d{4}-\d{2}-\d{2}T/);
+  expect(e.akteur, "sans auteur").toBe("Wilfrid");
+  expect(e.rolle, "sans rôle — le cahier exige utilisateur ET rôle").toBe("Administrator");
+  expect(e.ref, "sans référence d'objet").toBeTruthy();
+}
+
+// ------------------------------------------------------------
+//  ÉTAGE 1 — UNIT : chaque acte laisse SA trace, par la surface exportée.
+// ------------------------------------------------------------
+describe("n°158 · UNIT — un acte durable écrit son entrée", () => {
+  it("① Material : l'article s'inscrit à sa création, à sa modification, à sa suppression", async () => {
+    const a = await materialRepository.inventarSpeichern({ name: "P-Bank-Kegel", kategorie: "absperrung", bestand: 4 });
+    let log = await verlaufListe("material");
+    formGeprueft(log.find((e) => e.aktion === "artikel_angelegt"), { domaene: "material", aktion: "artikel_angelegt" });
+    expect(log.find((e) => e.aktion === "artikel_angelegt").nachher).toContain("P-Bank-Kegel");
+
+    await materialRepository.inventarFeld(a.id, "bestand", "9");
+    log = await verlaufListe("material");
+    const chg = log.find((e) => e.aktion === "artikel_geaendert");
+    formGeprueft(chg, { domaene: "material", aktion: "artikel_geaendert" });
+    expect(chg.vorher, "l'ancien état manque").toContain("4");
+    expect(chg.nachher, "le nouvel état manque").toContain("9");
+
+    await materialRepository.inventarLoeschen(a.id);
+    log = await verlaufListe("material");
+    const del = log.find((e) => e.aktion === "artikel_geloescht");
+    formGeprueft(del, { domaene: "material", aktion: "artikel_geloescht" });
+    expect(del.nachher, "une suppression laisse un « après » vide").toBeNull();
+  });
+
+  it("② Verwaltung : Schulung, Kosten et Dokument s'inscrivent aussi", async () => {
+    const s = await verwaltungRepository.schulungSpeichern({ thema: "P-Bank-Schulung", von: "2026-09-01", kosten: 120 });
+    const k = await verwaltungRepository.kostenSpeichern({ kategorie: "frei", kategorieFrei: "Prüfung",
+      bezeichnung: "P-Bank-Kosten", betrag: 42, datum: "2026-09-01" });
+    await verwaltungRepository.schulungLoeschen(s.id);
+    await verwaltungRepository.kostenLoeschen(k.id);
+    const log = await verlaufListe("verwaltung");
+    for (const aktion of ["schulung_angelegt", "kosten_erfasst", "schulung_geloescht", "kosten_geloescht"])
+      formGeprueft(log.find((e) => e.aktion === aktion), { domaene: "verwaltung", aktion });
+    expect(log.find((e) => e.aktion === "schulung_angelegt").nachher).toBe("P-Bank-Schulung");
+  });
+
+  it("③ aucune action n'est écrite DEUX fois (la seconde moitié de la clause)", async () => {
+    const a = await materialRepository.inventarSpeichern({ name: "P-Bank-Doppel", kategorie: "sonstiges", bestand: 1 });
+    await materialRepository.inventarLoeschen(a.id);
+    const log = await verlaufListe("material");
+    for (const aktion of ["artikel_angelegt", "artikel_geloescht"])
+      expect(log.filter((e) => e.aktion === aktion && e.ref === a.id).length, `${aktion} écrite deux fois`).toBe(1);
+  });
+});
+
+// ------------------------------------------------------------
+//  ÉTAGE 2 — KETTE : du repository au lecteur du Verlauf, sans mock.
+// ------------------------------------------------------------
+const NETT = (p) => readFileSync(new URL(p, import.meta.url), "utf8")
+  .replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+const MAT = NETT("../modules/material/repository.js");
+const VERW = NETT("../modules/verwaltung/repository.js");
+
+/** Fonctions du backend kv qui ÉCRIVENT (sSet) sans laisser de trace.
+ *  Ce qui reste ici est la DETTE CONNUE — nommée, pas cachée (I12). */
+function schreibtOhneSpur(src) {
+  const re = /^ {2}async ([A-Za-z0-9_]+)\(/gm;
+  const marks = []; let m;
+  while ((m = re.exec(src))) marks.push({ name: m[1], start: m.index });
+  const out = [];
+  for (let i = 0; i < marks.length; i++) {
+    const body = src.slice(marks[i].start, i + 1 < marks.length ? marks[i + 1].start : src.length);
+    if (/\bsSet\(/.test(body) && !/logEreignis\(|spure\(/.test(body)) out.push(marks[i].name);
+  }
+  return [...new Set(out)];
+}
+
+describe("n°158 · KETTE — la trace voyage jusqu'au lecteur du Verlauf", () => {
+  it("④ repository → journal → LECTEUR : l'acte est relu par verlaufListe, avec ses champs", async () => {
+    const a = await materialRepository.inventarSpeichern({ name: "P-Bank-Kette", kategorie: "werkzeug", bestand: 2 });
+    // le lecteur RÉEL de l'écran Verlauf (pas une relecture du KV à la main)
+    const alle = await verlaufListe();
+    const e = alle.find((x) => x.ref === a.id);
+    formGeprueft(e, { domaene: "material", aktion: "artikel_angelegt" });
+    // …et le journal est bien la clé unique que l'écran lit
+    expect(MEM[EVENTLOG_KEY], "le journal universel n'a pas été touché").toBeTruthy();
+    // le plus récent d'abord — l'ordre que l'écran affiche
+    expect(alle[0].ref).toBe(a.id);
+  });
+
+  it("⑤ appelant → module : l'acteur déclaré par l'app se retrouve dans la trace", async () => {
+    setVerlaufAkteur({ name: "Anna", rolle: "Materialwirtschaft" });
+    const a = await materialRepository.inventarSpeichern({ name: "P-Bank-Akteur", kategorie: "sonstiges", bestand: 1 });
+    const e = (await verlaufListe("material")).find((x) => x.ref === a.id);
+    expect(e.akteur).toBe("Anna");
+    expect(e.rolle).toBe("Materialwirtschaft");
+  });
+
+  it("⑥ les actes REDRESSÉS le 15.08 ne peuvent pas redevenir muets", () => {
+    for (const f of ["inventarSpeichern", "inventarFeld", "inventarLoeschen"])
+      expect(schreibtOhneSpur(MAT), `material.${f} a reperdu sa trace`).not.toContain(f);
+    for (const f of ["schulungSpeichern", "schulungLoeschen", "kostenSpeichern",
+      "kostenLoeschen", "dokumentSpeichern", "dokumentLoeschen"])
+      expect(schreibtOhneSpur(VERW), `verwaltung.${f} a reperdu sa trace`).not.toContain(f);
+  });
+
+  it("⑦ la dette restante est NOMMÉE — aucune nouvelle écriture muette ne s'ajoute", () => {
+    // Ces fonctions écrivent encore sans trace. La liste est le travail qui
+    // reste (I12) : on la lit, on ne l'arrondit pas. Trois familles :
+    //  · un semis ou une lecture-écriture technique (uebersicht, standardTypen)
+    //  · un journal PROPRE au module (medizinischOeffnen tient son log DSGVO,
+    //    les Bewegungen ont le Journal Material)
+    //  · et le vrai reste à faire : Urlaub, PSA, Funktionen, Dokumenttypen.
+    const BEKANNT_MATERIAL = ["uebersicht", "bewegungBuchen", "vorschlagEntscheiden",
+      "bewegungLoeschen", "bewegungenLeeren", "qrEinzelKategorieSetzen",
+      "rueckgabeEinreichen", "rueckgabeEntscheiden"];
+    const BEKANNT_VERWALTUNG = ["dokumentTypSpeichern", "standardTypenSicherstellen",
+      "medizinischOeffnen", "urlaubSpeichern", "urlaubVerbuchen", "einsatzFreigabeAnfordern",
+      "urlaubStornieren", "funktionenSetzen", "psaArtikelSpeichern", "psaArtikelLoeschen",
+      "psaBestellungSpeichern", "psaBestellungLiefern", "psaBestellungLoeschen"];
+    const neuM = schreibtOhneSpur(MAT).filter((f) => !BEKANNT_MATERIAL.includes(f));
+    const neuV = schreibtOhneSpur(VERW).filter((f) => !BEKANNT_VERWALTUNG.includes(f));
+    expect(neuM, `material : écriture muette non déclarée — ${neuM.join(", ")}`).toEqual([]);
+    expect(neuV, `verwaltung : écriture muette non déclarée — ${neuV.join(", ")}`).toEqual([]);
+  });
+});

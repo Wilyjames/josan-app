@@ -393,3 +393,130 @@ dir » disait vrai et « MEIN VERLAUF » mentait par omission : le même module
 connaissait la décharge à un endroit et l'ignorait à l'autre. Quand deux
 moitiés d'un écran se contredisent, la bonne question n'est pas « laquelle est
 fausse » mais « qu'est-ce que l'une lit et que l'autre ne lit pas ».
+
+---
+
+## TEST 5 — VERLAUF GLOBAL — **CLOS** · 2026-08-15 · défaut n°158 corrigé + un défaut OUVERT nommé
+
+SOLL (spec verbatim, l.281-287) : faire **une dizaine d'actions dans des
+modules différents**. Vérifier que chacune apparaît dans le Verlauf avec :
+domaine · action · date et heure · auteur **et son rôle** · état avant → après ·
+motif quand il est obligatoire · référence de l'objet. **Aucune action
+manquante, aucune écrite deux fois.**
+
+IST — dix actes joués à l'écran, tous nommés `P-TEST5-*` et tous réversibles.
+Ligne de base relevée AVANT : **303 entrées · 98 aujourd'hui · 15 domaines**.
+
+| # | acte joué (écran) | mesure | Verlauf |
+|---|---|---|---|
+| 1 | Material · Artikel angelegt | inventaire 25 → 26 | **MUET** |
+| 2 | Projekte · Projekt angelegt | toast ✓ | tracé 19:41 |
+| 3 | Unterkunft · angelegt | 4 → 5 | tracé 19:42 |
+| 4 | Aufgaben · Aufgabe hinzugefügt | OFFEN 0 → 1 | **MUET** |
+| 5 | Kraftstoff · Anfrage abgelehnt | 1 offen → 0 | tracé 19:45 |
+| 6 | Verwaltung · Schulung gespeichert | 1 → 2 | **MUET** |
+| 7 | Verwaltung · Schulung entfernt | 2 → 1 | **MUET** |
+| 8 | Material · Artikel entfernt | 26 → 25 | **MUET** |
+| 9 | Projekte · Projekt gelöscht | motif + mot LÖSCHEN | tracé 19:48 |
+| 10 | Unterkunft · gelöscht | 5 → 4, motif + LÖSCHEN | tracé 19:49 |
+
+Après les dix : **308 entrées** (+5). **Cinq actes sur dix n'ont laissé aucune
+trace.**
+
+**Ce qui TIENT, sur les cinq entrées écrites — PASS-JOUÉ, les sept champs :**
+domaine (🏠 Unterkunft, • projekte, ⛽ Kraftstoff) · action (`geloescht`,
+`projekt angelegt`, `anfrage abgelehnt`) · date ET heure complètes
+(15.08.2026, 19:49) · auteur et rôle · **avant → après** (« P-TEST5-Projekt →
+— », « vorher: eingereicht · nachher: abgelehnt ») · **motif** là où il est
+obligatoire (le refus Kraftstoff porte son grund ; la suppression d'un projet
+EXIGE un motif **et** le mot « LÖSCHEN » tapé, et l'écran annonce d'avance
+« Die Löschung wird im Verlauf protokolliert ») · référence de l'objet
+(`projektId: rxlo4kz`, `maId: 74mhuf0`, `#d47fabe8`). **Aucun doublon** :
+5 actes tracés = 5 entrées, vérifié une à une.
+
+NOTE d'instrument : le refus Kraftstoff est d'abord resté sans effet — les
+boutons ✓/✕ étaient **désactivés**, et l'écran disait pourquoi :
+« VOR DER ENTSCHEIDUNG ÖFFNEN (0/3) ». Ce n'est pas un défaut mais une garde,
+et elle parle. Les trois justificatifs ouverts, le refus s'est débloqué.
+(Leçon 6 : l'instrument a ses faux positifs — j'ai aussi cliqué une fois
+l'entrée de menu « Speicher » en croyant viser le bouton « Speichern » d'un
+formulaire ; la tâche n'a pas été créée et je l'ai refait en cadrant la
+recherche sur la boîte de dialogue — P6, sur QUEL objet mon geste a-t-il
+atterri ?)
+
+* **DÉFAUT n°158** — **dix actes, cinq traces.** Et ce n'est pas que le domaine
+  manquait : filtré sur « 📦 Material », le Verlauf montre **15 entrées, toutes
+  des MOUVEMENTS** (ausgabe_storniert, transfer, fehlgeschlagen) — le module
+  traçait ce qui BOUGE et pas ce qui EXISTE. Côté « 🗂️ Verwaltung » : **une
+  seule entrée en tout** (dokument geprueft) — le CONTRÔLE d'un document était
+  tracé, sa SAISIE non, alors que c'est elle qui porte l'Ablaufdatum qui bloque
+  la planification.
+  CAUSE, famille **(iii) — un déclencheur qui manque** : la règle est écrite,
+  en haut de l'écran même (« Jede Entscheidung der App steht hier »), le
+  mécanisme existe et fonctionne (`lib/verlauf.js`), et **rien ne l'appelle**
+  quand ces faits-là arrivent. L'en-tête de `lib/verlauf.js` l'avait prédit mot
+  pour mot : « vingt Verlauf écrits à la main, c'est vingt occasions d'en
+  oublier un ».
+  SWEEP (le motif : *un acte qui change un objet durable et n'appelle pas la
+  trace*) — mesuré par script sur les deux repositories : **27 fonctions
+  écrivaient sans trace**. Neuf redressées dans ce commit :
+  material `inventarSpeichern` / `inventarFeld` / `inventarLoeschen` ·
+  verwaltung `schulungSpeichern` / `schulungLoeschen` / `kostenSpeichern` /
+  `kostenLoeschen` / `dokumentSpeichern` / `dokumentLoeschen`. L'édition rapide
+  depuis la table (`inventarFeld`) est incluse **exprès** : c'est la même
+  donnée par une porte plus discrète, et une porte discrète sans témoin est
+  pire que pas de porte.
+  DETTE RESTANTE, **nommée et non arrondie** (I12) : 21 fonctions, listées dans
+  le banc lui-même (⑦) en trois familles — le semis/technique (`uebersicht`,
+  `standardTypenSicherstellen`), ce qui tient DÉJÀ son propre journal
+  (`medizinischOeffnen` et son log DSGVO, les `bewegung*` et le Journal
+  Material), et le vrai reste à faire : **Urlaub, PSA, Funktionen,
+  Dokumenttypen**. Le banc REFUSE toute NOUVELLE écriture muette : la liste est
+  un plafond, pas une excuse.
+  BANC n158 À DEUX ÉTAGES : **UNIT** (chaque acte écrit SON entrée, à la forme
+  canonique du cahier §1 — horodatage, auteur, rôle, référence ; l'ancien et le
+  nouvel état ; une suppression laisse un « après » vide ; et **aucune action
+  écrite deux fois**). **KETTE** (les vrais voisins, aucun mock hors KV : le
+  repository appelle le VRAI `logEreignis`, et c'est le VRAI lecteur d'écran
+  `verlaufListe()` qui relit l'entrée — plus récent d'abord, comme l'écran ;
+  `setVerlaufAkteur` côté appelant → l'acteur déclaré par l'app se retrouve
+  dans la trace ; et la garde structurelle qui empêche une régression au
+  silence).
+
+**RE-MESURE après déploiement** (chunk `index-Dcv9FF4p.js` vérifié à l'écran) :
+les deux actes muets rejoués. Journal **308 → 310**, soit exactement deux
+entrées pour deux actes (pas de doublon). À l'écran, verbatim :
+« 📦 Material · artikel angelegt · 15.08.2026, 19:58 · 👤 wilfried_r@yahoo.fr ·
+Administrator · **— → P-TEST5b-Artikel · 2** · name … kategorie … bestand … ·
+#7da0574f », puis « artikel geloescht · **P-TEST5b-Artikel · 2 → —** ·
+bewegungen: 0 ». Non-régression voisine : l'entrée Unterkunft de 19:49 est
+toujours là, intacte, juste en dessous.
+
+* **DÉFAUT OUVERT (prochain tick, sera n°159)** — **le journal dit le rôle deux
+  fois et la personne zéro fois.** Sur la MÊME page, à quelques lignes d'écart :
+  « 👤 wilfried_r@yahoo.fr · Administrator » (mes entrées, qui laissent
+  `logEreignis` prendre l'acteur de session) et « 👤 **Administrator ·
+  Administrator** » (Unterkunft, Projekte, Kraftstoff). Établi dans le journal
+  brut : `akteur:"Administrator", rolle:"master"`. CAUSE localisée : l'appelant
+  passe le RÔLE à la place de la PERSONNE — `akteur: drole||"dispo"`
+  (App.jsx 2495, 4008) et `akteur: DROLE_LABEL[drole]||"Verwaltung"`
+  (App.jsx 4751, 4884), plus les composants qui alimentent
+  `unterkunftRepository`/`projekte`/`kraftstoff`. Le compte n'y est pour rien :
+  `state:dispoprofiles` donne `name: null` pour wilfried_r@yahoo.fr, donc le
+  repli sur l'e-mail marche — quand personne ne l'écrase. La clause du spec
+  « auteur **et son rôle** » n'est donc qu'à moitié tenue, et c'est l'autre
+  moitié — QUI — qui manque.
+
+Objets P-* laissés : **aucun**. Les dix objets créés ont été supprimés dans le
+même tick (les suppressions comptent parmi les dix actes), la tâche
+P-TEST5-Aufgabe retirée après coup, et P-TEST5b-Artikel de la re-mesure
+supprimé à son tour.
+
+Chaîne : lint EXIT=0 · vitest **419 fichiers / 6856 tests** EXIT=0 · deploy
+EXIT=0 (Version bbd4b951) · re-mesuré en prod. Défaut : n°158, corrigé.
+
+LEÇON 20 — **un journal se juge par ce qui n'y est pas.** Compter les entrées
+ne dit rien ; il faut faire N actes connus et vérifier N. Ici 10 actes → +5
+entrées, et les cinq manquantes étaient invisibles à toute lecture du journal
+lui-même. La seule mesure qui tranche est le DIFFÉRENTIEL d'un acte qu'on a
+soi-même posé.
