@@ -2829,3 +2829,35 @@ tâche de fond.
 > qu'hier j'avais conclu à un défaut, et qu'aujourd'hui j'ai vérifié avant.
 
 **GATE final, machine au repos : 6657 tests / 394 fichiers · `LINT_EXIT=0`.**
+
+## U5.4 — le total dit ce qu'il ignore, et il le dit en cinq langues
+
+Cette unité n'ajoute presque rien, **et c'est le point.** `lageText` (U0.3)
+écrivait déjà la phrase du contrat, et `schichtKosten` (U5.1) lui donnait
+déjà la structure attendue :
+
+```
+ca. 271.50 EUR, ohne Unterkunft — Keine Unterkunft zugeordnet
+```
+
+Ce qui manquait n'était **pas du code** : c'était que chaque morceau du texte
+soit traduisible. **Un total qui s'explique en allemand à un Mitarbeiter
+roumain ne s'explique pas.**
+
+### Le banc i18n avait un angle mort
+
+Vérifié plutôt que supposé : sur les **onze fragments** que cette phrase peut
+contenir, **huit n'avaient aucune traduction** — et `i18n.logik` ne les avait
+**pas** signalés. Il n'avait vu que deux chaînes, celles de U5.2 et U5.3.
+
+> **Une garde qui passe ne prouve pas que la règle tient. Elle prouve qu'elle
+> n'a pas regardé là.**
+
+C'est la même leçon que les trois précédentes, d'un cran plus haut : je me
+suis fié à un banc vert au lieu d'énumérer ce qu'il devait couvrir. `F7`
+remplace l'angle mort — il **énumère** les onze fragments au lieu de les
+deviner par balayage, et exige 5 traductions pour chacun.
+
+**40 traductions ajoutées. Banc `u5-4` : 7 cas.**
+
+**GATE : 6664 tests / 395 fichiers · `LINT_EXIT=0`.**

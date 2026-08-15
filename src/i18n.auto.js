@@ -1,6 +1,14 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Lohn + Zuschläge": "Salaire + majorations",
+    "Fahrzeuganteil": "Part véhicule",
+    "Verpflegungsmehraufwand": "Indemnité de repas",
+    "Kein Stundensatz hinterlegt": "Aucun taux horaire enregistré",
+    "Kein Kostenmodell für diese Funktion": "Aucun modèle de coût pour cette fonction",
+    "Keine Unterkunft zugeordnet": "Aucun hébergement attribué",
+    "Arbeitszeit unbekannt": "Temps de travail inconnu",
+    "Kein Literpreis hinterlegt": "Aucun prix au litre enregistré",
     "Kein Verbrauchswert — weder gemessen, noch Akte, noch Hausmittel": "Aucune consommation — ni mesurée, ni fiche, ni moyenne maison",
     "Insassen unbekannt — Kosten werden niemandem zugerechnet": "Occupants inconnus — le coût n'est imputé à personne",
     "Frist geschätzt — kein Ereignisdatum": "Échéance estimée — pas de date d'événement",
@@ -4217,6 +4225,14 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Lohn + Zuschläge": "Wages + supplements",
+    "Fahrzeuganteil": "Vehicle share",
+    "Verpflegungsmehraufwand": "Meal allowance",
+    "Kein Stundensatz hinterlegt": "No hourly rate on file",
+    "Kein Kostenmodell für diese Funktion": "No cost model for this function",
+    "Keine Unterkunft zugeordnet": "No accommodation assigned",
+    "Arbeitszeit unbekannt": "Working time unknown",
+    "Kein Literpreis hinterlegt": "No price per litre on file",
     "Kein Verbrauchswert — weder gemessen, noch Akte, noch Hausmittel": "No consumption figure — neither measured, nor on file, nor house average",
     "Insassen unbekannt — Kosten werden niemandem zugerechnet": "Occupants unknown — the cost is charged to nobody",
     "Frist geschätzt — kein Ereignisdatum": "Deadline estimated — no event date",
@@ -8433,6 +8449,14 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Lohn + Zuschläge": "Ücret + ek ödemeler",
+    "Fahrzeuganteil": "Araç payı",
+    "Verpflegungsmehraufwand": "Yemek ödeneği",
+    "Kein Stundensatz hinterlegt": "Saatlik ücret kayıtlı değil",
+    "Kein Kostenmodell für diese Funktion": "Bu görev için maliyet modeli yok",
+    "Keine Unterkunft zugeordnet": "Konaklama atanmamış",
+    "Arbeitszeit unbekannt": "Çalışma süresi bilinmiyor",
+    "Kein Literpreis hinterlegt": "Litre fiyatı kayıtlı değil",
     "Kein Verbrauchswert — weder gemessen, noch Akte, noch Hausmittel": "Tüketim değeri yok — ne ölçülmüş, ne dosyada, ne de ortalama",
     "Insassen unbekannt — Kosten werden niemandem zugerechnet": "Yolcular bilinmiyor — maliyet kimseye yüklenmez",
     "Frist geschätzt — kein Ereignisdatum": "Süre tahmini — olay tarihi yok",
@@ -12649,6 +12673,14 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Lohn + Zuschläge": "Płaca + dodatki",
+    "Fahrzeuganteil": "Udział pojazdu",
+    "Verpflegungsmehraufwand": "Dieta żywieniowa",
+    "Kein Stundensatz hinterlegt": "Brak stawki godzinowej",
+    "Kein Kostenmodell für diese Funktion": "Brak modelu kosztów dla tej funkcji",
+    "Keine Unterkunft zugeordnet": "Nie przypisano zakwaterowania",
+    "Arbeitszeit unbekannt": "Czas pracy nieznany",
+    "Kein Literpreis hinterlegt": "Brak ceny za litr",
     "Kein Verbrauchswert — weder gemessen, noch Akte, noch Hausmittel": "Brak zużycia — ani zmierzonego, ani w kartotece, ani średniej firmowej",
     "Insassen unbekannt — Kosten werden niemandem zugerechnet": "Pasażerowie nieznani — koszt nie jest nikomu przypisany",
     "Frist geschätzt — kein Ereignisdatum": "Termin szacowany — brak daty zdarzenia",
@@ -16865,6 +16897,14 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Lohn + Zuschläge": "Salariu + sporuri",
+    "Fahrzeuganteil": "Cota vehiculului",
+    "Verpflegungsmehraufwand": "Diurnă de masă",
+    "Kein Stundensatz hinterlegt": "Niciun tarif orar înregistrat",
+    "Kein Kostenmodell für diese Funktion": "Niciun model de cost pentru această funcție",
+    "Keine Unterkunft zugeordnet": "Nicio cazare atribuită",
+    "Arbeitszeit unbekannt": "Timp de lucru necunoscut",
+    "Kein Literpreis hinterlegt": "Niciun preț pe litru înregistrat",
     "Kein Verbrauchswert — weder gemessen, noch Akte, noch Hausmittel": "Niciun consum — nici măsurat, nici în fișă, nici media casei",
     "Insassen unbekannt — Kosten werden niemandem zugerechnet": "Ocupanți necunoscuți — costul nu este imputat nimănui",
     "Frist geschätzt — kein Ereignisdatum": "Termen estimat — fără dată a evenimentului",

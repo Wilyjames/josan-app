@@ -2465,3 +2465,55 @@ export function fahrtPosten(fahrt = {}, kostenPosten = null) {
   }
   return posten(nom, p.betrag, p.lage, p.grund);
 }
+
+// ============================================================
+//  E5 · U5.4 — UN TOTAL QUI IGNORE QUELQUE CHOSE LE DIT.
+//
+//  Contrat : « Un coût total comportant une donnée inconnue doit le dire
+//  explicitement, par exemple : `ca. 274 EUR, ohne Unterkunft — Adresse
+//  fehlt`. »
+//
+//  CETTE UNITÉ N'AJOUTE PRESQUE RIEN, ET C'EST LE POINT.
+//  `lageText` (U0.3) écrit déjà exactement cette phrase, et `schichtKosten`
+//  (U5.1) lui donne exactement la structure qu'elle attend. Ce qui manquait
+//  n'était pas du code : c'était que **chaque morceau du texte soit
+//  traduisible**. Un total qui s'explique en allemand à un Mitarbeiter
+//  roumain ne s'explique pas.
+//
+//  Vérifié plutôt que supposé : sur les onze fragments que cette phrase peut
+//  contenir, HUIT n'avaient aucune traduction — et le banc `i18n.logik` ne
+//  les avait PAS signalés. Une garde qui passe ne prouve pas que la règle
+//  tient ; elle prouve qu'elle n'a pas regardé là.
+// ------------------------------------------------------------
+
+/** La phrase du contrat, prête pour l'écran.
+ *
+ *  `ca. 274,00 EUR, ohne Unterkunft — Keine Unterkunft zugeordnet`
+ *
+ *  Le « ca. » n'apparaît QUE sur un total réellement approché : un marqueur
+ *  qui s'affiche partout cesse d'avertir de quoi que ce soit (revue E0).
+ *  Les motifs passent par `tt` — c'est là que les huit traductions servent. */
+export function kostenText(kosten, { tt = (x) => x, einheit = "EUR", dezimalen = 2 } = {}) {
+  if (!kosten) return "";
+  const s = {
+    ...kosten,
+    fehlend: (kosten.fehlend || []).map((f) => ({
+      name: tt(f.name), grund: tt(f.grund),
+    })),
+  };
+  return lageText(s, { tt, einheit, dezimalen });
+}
+
+/** Le détail, ligne à ligne, pour l'écran qui veut montrer d'où vient le
+ *  total. Chaque ligne dit son état — un montant sans son état est
+ *  exactement ce que E5 existe pour empêcher. */
+export function kostenZeilen(kosten, { tt = (x) => x, dezimalen = 2 } = {}) {
+  return ((kosten && kosten.posten) || []).map((p) => ({
+    name: tt(p.name),
+    betrag: p.betrag,
+    text: p.betrag == null ? tt("unbekannt") : p.betrag.toFixed(dezimalen),
+    lage: p.lage,
+    darfRanken: darfRanken(p.lage),
+    grund: tt(p.grund),
+  }));
+}
