@@ -79,6 +79,65 @@ Le formulaire de connexion vit sous l'onglet **Disposition** de
 « Passwort »), bouton « Anmelden ». L'onglet Disposition porte déjà `jg-tab on`
 au chargement). AUTH_BOOTSTRAP A/B est donc satisfait sur ce formulaire.
 
+CORRECTION 16.08 — **l'onglet actif au chargement dépend du profil navigateur.**
+Sur un profil navigateur NEUF (sans préférence stockée), la page ouvre sur
+**Mitarbeiter** (`jg-tab on`), pas sur Disposition. Le 15.08 c'est un profil
+déjà utilisé qui avait mémorisé Disposition. Ce n'est PAS un défaut : c'est une
+préférence persistée. **Conséquence pour AUTH_BOOTSTRAP : cliquer explicitement
+« Disposition » avant l'étape B**, ne jamais supposer l'onglet actif. Après le
+clic : `Mitarbeiter=jg-tab` / `Disposition=jg-tab on`, 1 `<form>`,
+1 `input[type=email]` `autocomplete=username`, 1 `input[type=password]`
+`autocomplete=current-password` — vérifié à l'écran le 16.08.
+
+---
+
+## PIÈGE OUTIL ⭐ — la liste d'onglets peut mentir (16.08)
+
+`browser_tabs list` annonçait **un seul onglet `about:blank`** pendant que
+`browser_navigate` rendait un vrai snapshot de josan-cockpit.de, et
+`browser_evaluate` mesurait `location.href === 'about:blank'`. Deux outils, deux
+pages : le serveur MCP tenait une poignée de page périmée après le redémarrage
+du navigateur. **Navigate seul ne répare pas.** Ce qui répare :
+`browser_tabs action=new url=<cible>` — le nouvel onglet réaligne navigate,
+evaluate et snapshot sur la MÊME page (vérifié : `host=josan-cockpit.de`,
+1 email, 1 password).
+
+RÈGLE : **avant toute mesure, faire dire l'URL par `browser_evaluate`**, pas par
+le retour de navigate. Si les deux divergent, ouvrir un onglet neuf. Sans ce
+contrôle, on mesure `about:blank` et on écrit « l'écran est vide » — un artefact
+d'outil déguisé en défaut applicatif (interdit par le contrat).
+
+---
+
+## AUTH — le vrai blocage était le coffre, pas la permission (16.08)
+
+Le 15.08 j'ai écrit que le worker n'avait pas le droit d'exécuter
+`scripts\josan-secret-clipboard.ps1` (« This command requires approval »).
+**C'était un diagnostic incomplet.** Le 16.08, mesuré :
+
+1. les règles d'autorisation EXISTENT et fonctionnent — elles vivent dans
+   `--allowedTools` du superviseur (`scripts/run-josan-autopilot.ps1` l.304-309),
+   sous les TROIS formes de chemin (`scripts\`, `scripts\\`, `scripts/`) ;
+2. le refus du 15.08 venait de la **forme de la commande**, pas du droit :
+   - bash mange l'antislash simple → powershell reçoit `scriptsjosan-...` ;
+   - **guillemeter le chemin** (`-File "scripts/josan-..."`) casse la
+     correspondance de préfixe → « requires approval ».
+   FORME QUI PASSE, à copier telle quelle, sans guillemets, slash avant :
+   `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/josan-secret-clipboard.ps1 -Field Username`
+3. le helper s'exécute alors vraiment et dit le VRAI blocage :
+   `Credential file missing. Run scripts\setup-josan-credentials.ps1 first.`
+   → `%LOCALAPPDATA%\JosanAutopilot\josan-login.credential.xml` **n'a jamais été
+   créé**. Le coffre DPAPI est vide depuis le début.
+
+`setup-josan-credentials.ps1` appelle `Get-Credential` : une fenêtre Windows
+interactive. **Wilfrid seul peut la remplir** — le contrat m'interdit d'avoir le
+mot de passe dans mon contexte, et rien ne se contourne ici.
+
+LEÇON 35 — **« refusé » n'est pas un diagnostic.** Un message de permission
+arrête l'enquête trop tôt : j'ai signalé un droit manquant, et le droit était
+là. Tant qu'on n'a pas fait s'exécuter la commande, on ne sait pas ce qui
+bloque — et on fait attendre Wilfrid sur la mauvaise action.
+
 ---
 
 ## DETTE i18n ÉCRITE (banc n163 ⑫)
