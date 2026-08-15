@@ -6,7 +6,9 @@ $ErrorActionPreference = "Stop"
 
 $resume = Join-Path $Repo "docs\AUTOPILOT\RESUME.md"
 if (Test-Path $resume) {
-    $r = Get-Content $resume -Raw
+    # -Encoding UTF8 : voir migrate-v53-to-v54.ps1 — une lecture ANSI suivie
+    # d'une ecriture UTF-8 double l'encodage et detruit la capsule.
+    $r = Get-Content $resume -Raw -Encoding UTF8
     $r = $r -replace 'PROTOCOL=v5\.1', 'PROTOCOL=v5.2'
 
     $extra = @(
@@ -31,7 +33,11 @@ if (Test-Path $resume) {
 
 $abd = Join-Path $Repo "docs\TEST-ULTIME\ABDECKUNG.md"
 if (Test-Path $abd) {
-    $lines = Get-Content $abd
+    # -Encoding UTF8 : meme piege que pour la capsule. Ironie mesuree le 15.08 :
+    # le litteral compare ci-dessous etait mangle EXACTEMENT de la meme facon
+    # (ce .ps1 n'a pas de BOM, donc PowerShell 5.1 le lit aussi en ANSI) — la
+    # comparaison tombait juste, et la matrice partait quand meme en charabia.
+    $lines = Get-Content $abd -Encoding UTF8
     $out = New-Object System.Collections.Generic.List[string]
 
     foreach ($line in $lines) {

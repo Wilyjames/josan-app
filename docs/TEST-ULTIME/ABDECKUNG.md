@@ -1,9 +1,9 @@
-﻿# TEST-ULTIME â€” ABDECKUNG
+﻿# TEST-ULTIME — ABDECKUNG
 
-Cette matrice est construite au HANDOFF-1 Ã  partir des fonctions exportÃ©es rÃ©elles de `src/modules/**` et `src/lib/**`.
+Cette matrice est construite au HANDOFF-1 à partir des fonctions exportées réelles de `src/modules/**` et `src/lib/**`.
 
-| module | fonction | banc(s) | chaÃ®ne(s) | preuve Ã©cran / RESERVE | impact node | fait(s) autoritaire(s) | dernier commit | Ã©tat |
+| module | fonction | banc(s) | chaîne(s) | preuve écran / RESERVE | impact node | fait(s) autoritaire(s) | dernier commit | état |
 |---|---|---|---|---|---|---|---|---|
 
-Ã‰tats terminaux : `COVERED` ou `RESERVE`.
-Une ligne exportÃ©e vide/intermÃ©diaire reste du travail.
+États terminaux : `COVERED` ou `RESERVE`.
+Une ligne exportée vide/intermédiaire reste du travail.
