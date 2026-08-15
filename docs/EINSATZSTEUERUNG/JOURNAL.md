@@ -4493,3 +4493,33 @@ remesure à chaque ouverture de l'assistant.
   ne disait rien quand elle ne trouvait rien**
 
 > Une purge muette sur zéro est une purge qu'on croit complète.
+
+---
+
+## Côté Mitarbeiter — vérifié, et trois manques assumés
+
+Aucun écran Mitarbeiter n'a été monté pendant cette campagne. Vérification
+faite, et elle est rassurante dans un sens : **aucun des huit écrans du jour ne
+fuit** de ce côté — `tagesKosten`, `optimierungVorschlag`, `baremAnzeige`,
+`SaatPanel`, `GeoLauf`, `BaremEditor`, `AdressenErfassen`, `simulationAnlegen` :
+zéro occurrence au-delà de la ligne 7100. C'est voulu : coût, optimiseur,
+barème et simulation sont des décisions de Disposition, et D3 interdit le
+comparatif.
+
+Ce qu'il voit déjà : `MEINE DATEN` (U1.5 — Scheine, absences, jours déclarés,
+heures, lacunes **avec le geste pour les combler**, adresse éditable) et
+`MaUnterkunftPanel` (son logement du jour, signalement de problème).
+
+### Les trois qui le concernent et qu'il ne voit pas
+
+1. **Le cas Unterkunft ouvert pour lui.** La Disposition voit
+   `Unterkunft-Fälle · 24× überfällig` avec son nom dedans ; lui ne voit son
+   logement que s'il en a un. Celui qui dort dehors est le dernier informé
+   qu'un cas existe — et qu'on a répondu « Hotel angefragt ».
+2. **Ses heures prévues contre réelles.** `Plan / Ist` est côté Disposition.
+   C'est sa paie.
+3. **Sa distance au chantier** et sa part de carburant — calculées, affichées
+   au planificateur, invisibles pour celui qui fait la route.
+
+**Décision de Wilfrid, 15.08 : on ne les monte pas.** Consigné ici pour que ce
+soit relu comme un choix, pas comme un oubli.
