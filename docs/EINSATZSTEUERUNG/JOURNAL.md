@@ -4206,3 +4206,56 @@ jamais sur un nom — `zugewiesen` n'est posé que pour le champ `gemeldet`
 > *armer* et *mesurer*. Un geste par appel, sinon on mesure l'état d'avant.
 
 **PASS-JOUÉ** — capture, rejet **et** reprise joués au navigateur.
+
+---
+
+## E7 branchée — une puce qui a menti trois fois avant de dire vrai
+
+Un sélecteur dans le bandeau Barème : **Ausgewogen · Günstig · Wenigste
+Änderungen**. `gewichteFuer(strategie)` traverse jusqu'à `kandidatScore`, et
+**la même valeur alimente l'explication du score** (le panneau « ⓘ » de E2). Un
+classement expliqué avec d'autres poids que ceux qui l'ont produit serait une
+justification fausse qui a l'air vraie.
+
+Défaut par défaut : `AUSGEWOGEN`, dont les poids **sont** `GEWICHT`. Tant que
+personne ne choisit, aucun classement existant ne bouge d'un rang. Et
+`STRATEGIE_UNANTASTBAR` nomme ce qu'une stratégie ne peut pas toucher : la
+porte, ses motifs, le poids du titre. « Günstig » ne fera jamais monter
+quelqu'un sans permis — elle réordonne des gens **déjà autorisés**.
+
+### Trois versions, et seule la troisième est vraie
+
+| | ce qu'elle affichait | pourquoi c'était faux |
+|---|---|---|
+| **v1** | « Reihenfolge geändert » dès qu'une stratégie est choisie | posée dans le bandeau de **semaine**, qui n'a aucune liste sous les yeux |
+| **v2** | comparaison des deux classements | je comparais **68 noms** quand l'écran n'en montre **10** |
+| **v3** | comparaison des dix affichés, **et** mesure du motif | — |
+
+v2 est la plus instructive : « Günstig » réordonne *réellement* la liste
+complète — le mouvement se produit **après le rang 10**. La puce répondait donc
+à une question que personne ne pose.
+
+Et comme il y a deux façons de ne rien voir bouger, on les **mesure** au lieu
+d'en choisir une :
+
+> `Günstig — Reihenfolge unverändert` · *Die Änderung liegt hinter den angezeigten Plätzen*
+> `Wenigste Änderungen — Reihenfolge unverändert` · *Die gewichteten Kriterien haben hier keine Daten*
+
+v2 affirmait le second motif dans les deux cas : **un motif faux sur une phrase
+vraie**. Plus difficile à rattraper qu'une erreur franche — personne ne revient
+vérifier un « pourquoi » qui a l'air plausible.
+
+`VU_KANDIDATEN` est défini **une** fois et lu par le rendu *et* par le
+comparatif : deux `10` recopiés auraient divergé au premier réglage, et la puce
+aurait jugé un écran qui n'existe plus.
+
+### Ce que la mesure apprend sur « Wenigste Änderungen »
+
+Elle est inerte **par construction**, pas par manque de données : elle pèse
+`bereitsGeplant`, mais `freieKandidaten` écarte déjà tous ceux qui travaillent
+ce jour-là (`busy`) — le critère y vaut toujours `false`. La puce dit vrai, la
+cause est structurelle. Noté ici plutôt qu'à l'écran : l'afficher demanderait
+de coder *quel* poids chaque stratégie privilégie, soit une seconde source de
+vérité sur les poids.
+
+**PASS-JOUÉ** — les trois stratégies jouées en production, un geste par appel.
