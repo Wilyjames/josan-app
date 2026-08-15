@@ -2681,3 +2681,75 @@ C'est exactement le comportement voulu : **une matrice vide qui se déclare
 vaut mieux qu'une matrice pleine de nombres inventés.** Le remplissage
 (l'appel réel à Nominatim, au rythme `geoPause`) est un branchement, pas une
 règle — il attend son unité.
+
+---
+
+# E5 — KOSTEN
+
+## U5.1 — les briques portent leur état, et rien n'est recalculé
+
+### Ce que cette unité NE fait pas
+
+Elle ne calcule aucun coût. Les cinq briques existent et ont chacune leur
+source unique :
+
+| brique | source |
+|---|---|
+| Lohn + Zuschläge | `lohnVoll` — `lib/lohn.js` |
+| Fahrzeuganteil | `kostenmodellRechnen` — `lib/geld.js` |
+| Unterkunft | `kostenJeKopf` — `modules/unterkunft/logic.js` |
+| VMA | `vmaRegel` — `modules/lohn/nachweis.js` |
+| Kraftstoff | `calcFuelWeek` — `lib/geld.js` |
+
+En recalculer **une seule** ici créerait une deuxième implémentation — la
+famille fermée en U0.2, et celle que n°155 venait de rouvrir sous une autre
+forme. L'appelant calcule ; U5.1 **assemble**, et n'ajoute que ce qui
+manquait : **l'état de chaque brique**.
+
+*Vérifié avant d'écrire : aucun assembleur n'existait
+(`kostenProSchicht` / `schichtKosten` / `gesamtKosten` → 0 occurrence).*
+
+### Pourquoi l'état est tout l'intérêt
+
+`calcFuelWeek` **compte déjà ses échecs** (`fails`) : elle sait qu'elle ne
+sait pas. Mais son total sort comme un nombre ordinaire. À l'écran, un
+« 0 € » qui veut dire « je n'ai pas la donnée » et un « 0 € » qui veut dire
+« ça ne coûte rien » s'écrivent du même caractère — **et le premier fait
+budgéter dans le vide.**
+
+C'était le motif exact de U0.3, posé en E0 et laissé sans usage réel.
+**C'est ici qu'il sert.**
+
+### U5.4 est déjà écrite, et le banc le prouve
+
+Le contrat demande à U5.4 : `ca. 274 EUR, ohne Unterkunft — Adresse fehlt`.
+`lageText` (U0.3) le produit **sans une ligne de plus** :
+
+```
+ca. 271.50 EUR, ohne Unterkunft — Keine Unterkunft zugeordnet
+```
+
+Et un total **complet** ne porte pas le « ca. » — sinon le marqueur
+apparaîtrait partout et cesserait de vouloir dire quoi que ce soit.
+
+### Le partage, posé mais pas tranché
+
+`jeKopf` ne divise **que** ce qui se partage : `KOSTEN_GETEILT` =
+Fahrzeuganteil + Kraftstoff. Le salaire de quelqu'un ne se divise pas par le
+nombre de passagers. Et un coût réparti **dit par combien** — un chiffre
+qu'on ne peut pas refaire est un chiffre qu'on ne conteste pas, donc qu'on ne
+corrige jamais.
+
+U5.3 tranchera le carburant pour de bon ; ici on pose seulement que le
+partage existe et qu'il se déclare.
+
+### Une erreur que le banc a attrapée avant l'écran
+
+`lageText(s, { einheit, tt, dezimalen })` prend un **objet**, pas des
+positions. Mon premier appel passait `tt` en 3ᵉ argument : le texte sortait
+`ca. 272,` — sans unité et sans décimales. Le banc l'a vu ; l'écran ne
+l'aurait pas dit.
+
+**Banc `u5-1` : 10 cas, verts.**
+
+**PASS-MESURE** — logique pure. Rien n'appelle encore `schichtKosten`.

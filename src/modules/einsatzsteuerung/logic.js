@@ -2152,3 +2152,125 @@ export function streckenSumme(strecken = []) {
     posten(s.name || "", s.km, s.lage || LAGE.UNBEKANNT,
       s.km == null ? (DISTANZ_TEXT[s.grund] || DISTANZ_TEXT[DISTANZ_GRUND.NICHT_BERECHNET]) : "")));
 }
+
+// ============================================================
+//  E5 · U5.1 — LES BRIQUES DE COÛT, CHACUNE AVEC SON ÉTAT.
+//
+//  Contrat : « Lohn + Zuschlaege (lohnVoll) · Fahrzeuganteil (kostenmodell
+//  auto_tag) · Unterkunft (module) · VMA. each brick carries its data-state
+//  (U0.3). » Et le mot d'ordre de l'étape : « five bricks of six already
+//  exist. DERIVE, NEVER DUPLICATE. »
+//
+//  CE QUE CETTE UNITÉ FAIT — ET SURTOUT CE QU'ELLE NE FAIT PAS.
+//  Elle ne calcule AUCUN coût. Les cinq briques existent et ont chacune leur
+//  source unique :
+//
+//      lohnVoll(sd,e,…)          lib/lohn.js
+//      kostenmodellRechnen(F,…)  lib/geld.js
+//      kostenJeKopf(u,…)         modules/unterkunft/logic.js
+//      vmaRegel(sd)              modules/lohn/nachweis.js
+//      calcFuelWeek(…)           lib/geld.js
+//
+//  En recalculer une seule ici créerait une deuxième implémentation — la
+//  famille fermée en U0.2, et celle que n°155 vient de rouvrir sous une
+//  autre forme. L'appelant calcule ; U5.1 ASSEMBLE, et ne garde du calcul
+//  que ce qui manquait : SON ÉTAT.
+//
+//  POURQUOI L'ÉTAT EST TOUT L'INTÉRÊT.
+//  `calcFuelWeek` compte déjà ses échecs (`fails`) — elle SAIT donc qu'elle
+//  ne sait pas. Mais son total sort comme un nombre ordinaire. À l'écran, un
+//  « 0 € » qui veut dire « je n'ai pas la donnée » et un « 0 € » qui veut
+//  dire « ça ne coûte rien » s'écrivent du même caractère. Le premier fait
+//  budgéter dans le vide.
+//
+//  U0.3 avait posé `posten` et `summe` pour ce moment précis, et les avait
+//  laissés sans usage réel. C'est ici qu'ils servent — et U5.4 (« ca. 274
+//  EUR, ohne Unterkunft — Adresse fehlt ») sera gratuite, parce que
+//  `lageText` sait déjà l'écrire.
+// ------------------------------------------------------------
+
+/** Les cinq briques. Nommées ici parce qu'un total qui ne dit pas DE QUOI il
+ *  est fait ne se conteste pas — et un coût qu'on ne peut pas contester est
+ *  un coût que personne ne corrige. */
+export const KOSTEN_ART = {
+  LOHN: "lohn",
+  FAHRZEUG: "fahrzeug",
+  UNTERKUNFT: "unterkunft",
+  VMA: "vma",
+  KRAFTSTOFF: "kraftstoff",
+};
+
+export const KOSTEN_LABEL = {
+  [KOSTEN_ART.LOHN]: "Lohn + Zuschläge",
+  [KOSTEN_ART.FAHRZEUG]: "Fahrzeuganteil",
+  [KOSTEN_ART.UNTERKUNFT]: "Unterkunft",
+  [KOSTEN_ART.VMA]: "Verpflegungsmehraufwand",
+  [KOSTEN_ART.KRAFTSTOFF]: "Kraftstoff",
+};
+
+/** L'ORDRE EST FIXE : on compare deux Schichten ligne à ligne, pas en
+ *  cherchant. Même raison qu'en U2.1 pour les contributions du score. */
+export const KOSTEN_REIHENFOLGE = [
+  KOSTEN_ART.LOHN, KOSTEN_ART.FAHRZEUG, KOSTEN_ART.UNTERKUNFT,
+  KOSTEN_ART.VMA, KOSTEN_ART.KRAFTSTOFF,
+];
+
+/** Une brique absente n'est PAS zéro : elle est `unbekannt`, et elle dit
+ *  pourquoi. Sans motif, un trou ne se répare pas — on ne sait même pas à
+ *  qui le signaler. */
+const MOTIV_STANDARD = {
+  [KOSTEN_ART.LOHN]: "Kein Stundensatz hinterlegt",
+  [KOSTEN_ART.FAHRZEUG]: "Kein Kostenmodell für diese Funktion",
+  [KOSTEN_ART.UNTERKUNFT]: "Keine Unterkunft zugeordnet",
+  [KOSTEN_ART.VMA]: "Arbeitszeit unbekannt",
+  [KOSTEN_ART.KRAFTSTOFF]: "Entfernung nicht berechnet",
+};
+
+/** Assemble les briques FOURNIES par l'appelant.
+ *
+ *  `bricks` : `{ [art]: { betrag, lage, grund } }` — ou l'art absent, ce qui
+ *  vaut `unbekannt` avec son motif standard.
+ *
+ *  Rend le résultat de `summe()` (U0.3) — donc `betrag`, `lage`,
+ *  `vollstaendig`, `vergleichbar`, `fehlend[]` — augmenté de la liste
+ *  ordonnée des postes, pour que l'écran puisse détailler sans recalculer.
+ *
+ *  `null` et `0` ne se confondent jamais : une brique dont le montant est
+ *  RÉELLEMENT zéro (personne n'est logé, donc 0 € d'Unterkunft) reste
+ *  `gemessen` à 0 — c'est `summe` qui la comptera. Une brique dont on ignore
+ *  le montant sort du calcul et se fait nommer. */
+export function schichtKosten(bricks = {}) {
+  const b = bricks || {};
+  const liste = KOSTEN_REIHENFOLGE.map((art) => {
+    const roh = b[art];
+    if (!roh || roh.betrag == null || !Number.isFinite(Number(roh.betrag))) {
+      return posten(KOSTEN_LABEL[art],
+        null, LAGE.UNBEKANNT,
+        (roh && clean(roh.grund)) || MOTIV_STANDARD[art]);
+    }
+    return posten(KOSTEN_LABEL[art], Number(roh.betrag),
+      roh.lage || LAGE.UNBEKANNT, clean(roh.grund));
+  });
+  return { ...summe(liste), posten: liste };
+}
+
+/** Le coût par tête d'une Schicht : certaines briques appartiennent à la
+ *  PERSONNE (Lohn, VMA), d'autres au TRAJET ou au LOGEMENT et se partagent.
+ *  U5.3 tranchera le carburant ; ici on pose seulement que le partage EXISTE
+ *  et qu'il se déclare — un coût réparti sans dire par combien est un chiffre
+ *  qu'on ne peut pas refaire. */
+export const KOSTEN_GETEILT = [KOSTEN_ART.FAHRZEUG, KOSTEN_ART.KRAFTSTOFF];
+
+export function jeKopf(bricks = {}, koepfe = 1) {
+  const n = Math.max(1, Math.floor(+koepfe || 1));
+  const geteilt = {};
+  for (const art of KOSTEN_REIHENFOLGE) {
+    const roh = (bricks || {})[art];
+    if (!roh || roh.betrag == null) { geteilt[art] = roh; continue; }
+    geteilt[art] = KOSTEN_GETEILT.includes(art)
+      ? { ...roh, betrag: Number(roh.betrag) / n,
+          grund: clean(roh.grund) || `geteilt durch ${n}` }
+      : roh;
+  }
+  return { ...schichtKosten(geteilt), koepfe: n };
+}
