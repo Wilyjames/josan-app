@@ -28,7 +28,7 @@ import OfflineLeiste from "../components/OfflineLeiste.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";
 // U0.1 — l'identifiant sur la Schicht. Le monolithe n'appelle que : il ne
 // décide ni quel identifiant écrire, ni comment lire une cellule ancienne.
-import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige } from "../modules/einsatzsteuerung/logic.js";
+import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , scoreBeitraege } from "../modules/einsatzsteuerung/logic.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";
@@ -1928,6 +1928,8 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
 function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise,conf,antraege,toast,fin,fuelwk,drole,verf,ist,qualis,lnState,setLnState,rechnreg,planZiel,setStammdaten}){
   const[newMon,setNewMon]=useState("");
   const[freiOpen,setFreiOpen]=useState({});
+  // E2 : quel candidat a son detail de score ouvert (un seul a la fois).
+  const[warumOffen,setWarumOffen]=useState(null);
   const[search,setSearch]=useState("");
   const[openBi,setOpenBi]=useState(null);
   // La question posée par la miniature avant de supprimer une Schicht
@@ -2866,14 +2868,49 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             const row=(n)=>{const m=maByName(data.stammdaten,n);const nh=naeheVon(n,bAddr);
               const satz=kandidatSatz(n);const st=m&&noteStufe(noten[m.id]);
               const exp=m?expiredCerts(qualis,n,dd,m.id):[];const az=(arbzg[n+"|"+d])||[];const wl=monthH[n]||0;
-              return(<div key={n} className="team-pill" style={{alignItems:"center"}}>
+              const warumK=`${bi}_${d}_${n}`;
+              return(<div key={n} className="team-pill" style={{alignItems:"center",flexWrap:"wrap"}}>
                 {vOf(n)==="plus"&&<b style={{color:C.green,marginRight:3}} title={tt("möchte arbeiten")}>✋</b>}
                 <b style={{marginRight:2}}>{n}</b>
+                {/* E2 · U2.1 BRANCHEE — « pourquoi celui-la ? »
+                    Le score existait depuis toujours, enferme dans un
+                    scalaire. D4-3 du concept : « une recommandation qu on ne
+                    peut pas expliquer six mois plus tard est indefendable
+                    devant n importe qui — Betriebsrat, salarie, ou soi-meme ».
+                    Chaque contribution est nommee, avec sa valeur brute, son
+                    poids et son produit — y compris celles qui valent ZERO,
+                    sinon on ne saurait pas si le terme a joue ou n a pas ete
+                    calcule (U2.1 F5). */}
+                <button className="linkbtn no-print" title={tt("Warum dieser Vorschlag?")}
+                  onClick={()=>setWarumOffen(warumOffen===warumK?null:warumK)}
+                  style={{marginLeft:2,color:C.slate}}>ⓘ</button>
+                {warumOffen===warumK&&(()=>{
+                  const sb=scoreBeitraege(n,assistCtx(dd),{datum:dd,tag:d,funktion:zielFn,adresse:bAddr});
+                  return(<div className="fns" style={{flexBasis:"100%",marginTop:4,paddingLeft:6,
+                    borderLeft:`2px solid ${C.slate}`,color:C.slate}}>
+                    <b>{tt("Warum dieser Vorschlag?")}</b> — {tt("Gesamt")} {Math.round(sb.gesamt)}
+                    {sb.beitraege.map(c=>(
+                      <div key={c.code} style={{display:"flex",gap:6,opacity:c.punkte?1:.55}}>
+                        <span style={{minWidth:170}}>{tt(c.text)}</span>
+                        <span style={{minWidth:70}}>{String(c.wert===""||c.wert==null?"—":c.wert)}</span>
+                        <b style={{color:c.punkte>0?C.green:(c.punkte<0?C.red:C.slate)}}>
+                          {c.punkte>0?"+":""}{Math.round(c.punkte*10)/10}
+                        </b>
+                        {c.grund?<em style={{fontStyle:"normal"}}>— {tt(c.grund)}</em>:null}
+                      </div>))}
+                  </div>);
+                })()}
                 {nh.stufe&&<em className="fns" title={nh.grund} style={{fontStyle:"normal",color:nc[nh.stufe]}}>🏠 {nl[nh.stufe]}</em>}
                 {satz>0&&<em className="fns" style={{fontStyle:"normal",color:satz===minSatz?C.prim:C.slate,fontWeight:satz===minSatz?800:400}}>{euro(satz)}{tt("/h")}{satz===minSatz?" 💶":""}</em>}
                 <em className="fns" style={{fontStyle:"normal",color:AUSL_C[auslastungStufe(weekH[n]||0)]}}>{fmtH(weekH[n]||0)} {tt("h/W")}</em>
                 <em className="fns" style={{fontStyle:"normal"}}>{fmtH(wl)} {tt("h/M")}{wl<20?" 🌱":""}</em>
-                {st&&<em className="fns" style={{fontStyle:"normal",color:NOTE_C[st]}}>★ {(+noten[m.id]).toFixed(1)}</em>}
+                {/* D1 BASCULEE — l etoile ne pese PLUS dans le classement.
+                    La laisser telle quelle ferait croire au planificateur
+                    qu elle departage encore : l ecran mentirait sur ce qui
+                    pilote l ordre. U2.2 rule 1 : elle reste LISIBLE et
+                    cesse simplement de compter — donc elle le dit. */}
+                {st&&<em className="fns" title={tt("alte Bewertung — zählt nicht mehr für die Reihenfolge")}
+                  style={{fontStyle:"normal",color:C.slate,opacity:.65}}>★ {(+noten[m.id]).toFixed(1)} <span style={{fontSize:"0.85em"}}>{tt("(alt)")}</span></em>}
                 {exp.length>0&&<span className="wchip red" title={exp.join(", ")}>{tt("⚠ Zert.")}</span>}
                 {az.length>0&&<span className="wchip amber" title="Arbeitszeitgesetz">{tt("⚠ ArbZG")}</span>}
                 {(()=>{if(!m)return null;

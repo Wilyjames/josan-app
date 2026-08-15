@@ -1,6 +1,9 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Warum dieser Vorschlag?": "Pourquoi cette proposition ?",
+    "alte Bewertung — zählt nicht mehr für die Reihenfolge": "ancienne évaluation — ne compte plus pour le classement",
+    "(alt)": "(anc.)",
     "Barème": "Barème",
     "Bereits eingeplant": "Déjà planifié",
     "Ersparnis unbekannt": "Économie inconnue",
@@ -4255,6 +4258,9 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Warum dieser Vorschlag?": "Why this suggestion?",
+    "alte Bewertung — zählt nicht mehr für die Reihenfolge": "old rating — no longer counts towards the ranking",
+    "(alt)": "(old)",
     "Barème": "Ranking scale",
     "Bereits eingeplant": "Already scheduled",
     "Ersparnis unbekannt": "Saving unknown",
@@ -8509,6 +8515,9 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Warum dieser Vorschlag?": "Neden bu öneri?",
+    "alte Bewertung — zählt nicht mehr für die Reihenfolge": "eski değerlendirme — sıralamada artık sayılmıyor",
+    "(alt)": "(eski)",
     "Barème": "Değerlendirme ölçeği",
     "Bereits eingeplant": "Zaten planlanmış",
     "Ersparnis unbekannt": "Tasarruf bilinmiyor",
@@ -12763,6 +12772,9 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Warum dieser Vorschlag?": "Dlaczego ta propozycja?",
+    "alte Bewertung — zählt nicht mehr für die Reihenfolge": "stara ocena — nie liczy się już do kolejności",
+    "(alt)": "(stara)",
     "Barème": "Skala oceny",
     "Bereits eingeplant": "Już zaplanowany",
     "Ersparnis unbekannt": "Oszczędność nieznana",
@@ -17017,6 +17029,9 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Warum dieser Vorschlag?": "De ce această propunere?",
+    "alte Bewertung — zählt nicht mehr für die Reihenfolge": "evaluare veche — nu mai contează pentru clasament",
+    "(alt)": "(veche)",
     "Barème": "Barem",
     "Bereits eingeplant": "Deja planificat",
     "Ersparnis unbekannt": "Economie necunoscută",
