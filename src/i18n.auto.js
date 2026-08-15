@@ -1,6 +1,8 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Ohne Startadresse": "Sans adresse de départ",
+    "ohne Startadresse": "sans adresse de départ",
     "Umstellung": "Bascule",
     "Platzwechsel": "changements de rang",
     "alte ★": "anciennes ★",
@@ -4343,6 +4345,8 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Ohne Startadresse": "Without a home address",
+    "ohne Startadresse": "without a home address",
     "Umstellung": "Switch-over",
     "Platzwechsel": "rank changes",
     "alte ★": "old ★",
@@ -8685,6 +8689,8 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Ohne Startadresse": "Başlangıç adresi olmayan",
+    "ohne Startadresse": "başlangıç adresi yok",
     "Umstellung": "Geçiş",
     "Platzwechsel": "sıra değişikliği",
     "alte ★": "eski ★",
@@ -13027,6 +13033,8 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Ohne Startadresse": "Bez adresu startowego",
+    "ohne Startadresse": "bez adresu startowego",
     "Umstellung": "Przełączenie",
     "Platzwechsel": "zmiany miejsc",
     "alte ★": "stare ★",
@@ -17369,6 +17377,8 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Ohne Startadresse": "Fără adresă de plecare",
+    "ohne Startadresse": "fără adresă de plecare",
     "Umstellung": "Tranziție",
     "Platzwechsel": "schimbări de loc",
     "alte ★": "vechi ★",

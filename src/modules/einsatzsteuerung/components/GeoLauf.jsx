@@ -78,7 +78,9 @@ export default function GeoLauf({ matrix, mitarbeiter, baustellen, tt, toast }) 
   // C'est la meme lecon que le magasin manquant, un cran plus loin : on
   // cherchait un probleme de service exterieur la ou il y avait un probleme
   // de fiche.
-  const mitAdresse = (mitarbeiter || []).filter((m) => m && (m.start || m.adresse)).length;
+  const ohne = (mitarbeiter || []).filter((m) => m && !(m.start || m.adresse));
+  const ohneNamen = ohne.map((m) => m.name).filter(Boolean).sort();
+  const mitAdresse = (mitarbeiter || []).length - ohne.length;
   const ohneBaustelle = !(baustellen || []).filter(Boolean).length;
   if (!f.gesamt) {
     if (!ohneBaustelle && mitAdresse) return null;   // vraiment plus rien a faire
@@ -92,7 +94,18 @@ export default function GeoLauf({ matrix, mitarbeiter, baustellen, tt, toast }) 
         {ohneBaustelle && <span className="wchip red"
           title={tt("Ohne Baustellen-Adresse kann keine Entfernung berechnet werden")}>
           {tt("keine Baustellen-Adresse hinterlegt")}</span>}
-        <span className="wchip" title={tt("Startadresse im Stammblatt")}>
+        {/* ON NOMME CEUX QUI MANQUENT, PAS SEULEMENT COMBIEN.
+            « 25 / 69 » est une statistique : personne ne peut agir dessus.
+            Les noms, si — c'est la difference exacte entre « 4 Schichten non
+            evaluables » (du constat) et « 4x Kein Kostenmodell » (une
+            reparation), que `reparaturenListe` a apprise a E9.
+            Et c'est le blocage RACINE : sans adresse de depart, aucune
+            distance, donc pas de Kraftstoff, pas de cas Unterkunft, pas
+            d'optimiseur. La liste ci-dessous est le vrai plan de travail. */}
+        <span className="wchip" title={ohneNamen.length
+          ? `${tt("Ohne Startadresse")}: ${ohneNamen.slice(0, 40).join(", ")}`
+            + (ohneNamen.length > 40 ? ` … +${ohneNamen.length - 40}` : "")
+          : tt("Startadresse im Stammblatt")}>
           {`${mitAdresse} / ${(mitarbeiter || []).length} ${tt("mit Startadresse")}`}</span>
       </div>
     );
@@ -186,6 +199,17 @@ export default function GeoLauf({ matrix, mitarbeiter, baustellen, tt, toast }) 
       </span>
       {s.offen > 0 && <span className="wchip" title={tt("Ein Aufruf pro Sekunde — Nominatim-Regel")}>
         {`≈ ${mmss(s.restSekunden)}`}</span>}
+      {/* MEME EN COURSE, on dit combien de trajets restent HORS D ATTEINTE.
+          Un compteur « 23 / 23 » se lit « tout est calcule » alors qu il veut
+          dire « tout ce qu on POUVAIT calculer l est ». Les 44 sans adresse
+          n entrent meme pas dans le denominateur — ils sont invisibles a la
+          barre de progression, et c est exactement pour ca qu il faut les
+          nommer a cote. */}
+      {ohneNamen.length > 0 && (
+        <span className="wchip amber"
+          title={`${tt("Ohne Startadresse")}: ${ohneNamen.slice(0, 40).join(", ")}`
+            + (ohneNamen.length > 40 ? ` … +${ohneNamen.length - 40}` : "")}>
+          {`${ohneNamen.length}× ${tt("ohne Startadresse")}`}</span>)}
       {stand && stand.geschaetzt > 0 && (
         <span className="wchip amber" title={tt("Luftlinie ×1,3 — zählt nicht für die Reihenfolge")}>
           {`${stand.geschaetzt}× ${tt("geschätzt")}`}</span>)}
