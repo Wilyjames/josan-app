@@ -59,7 +59,7 @@ async function holenMitQuelle(strecke) {
 
 const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
-export default function GeoLauf({ matrix, mitarbeiter, baustellen, tt, toast }) {
+export default function GeoLauf({ matrix, mitarbeiter, baustellen, tt, toast, onErfassen }) {
   const [laeuft, setLaeuft] = useState(false);
   const [stand, setStand] = useState(null);
   const weiter = useRef(false);
@@ -107,6 +107,8 @@ export default function GeoLauf({ matrix, mitarbeiter, baustellen, tt, toast }) 
             + (ohneNamen.length > 40 ? ` … +${ohneNamen.length - 40}` : "")
           : tt("Startadresse im Stammblatt")}>
           {`${mitAdresse} / ${(mitarbeiter || []).length} ${tt("mit Startadresse")}`}</span>
+        {onErfassen && <button className="linkbtn" onClick={onErfassen}>
+          {tt("Adressen erfassen")}</button>}
       </div>
     );
   }
@@ -217,6 +219,8 @@ export default function GeoLauf({ matrix, mitarbeiter, baustellen, tt, toast }) 
         <span className="wchip red" title={tt("Adresse nicht gefunden — im Stammblatt prüfen")}>
           {`${stand.nichtGefunden + stand.aufgegeben}× ${tt("unbekannt")}`}</span>)}
       <span className="grow" />
+      {!laeuft && onErfassen && ohneNamen.length > 0 && (
+        <button className="linkbtn" onClick={onErfassen}>{tt("Adressen erfassen")}</button>)}
       {!laeuft && s.offen > 0 && (
         <button className="linkbtn" onClick={starten}>{tt("Matrix füllen")}</button>)}
       {laeuft && (

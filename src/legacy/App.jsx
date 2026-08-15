@@ -85,6 +85,7 @@ import { distanzRepository, DISTANZ_QK, baremRepository, BAREM_QK,
 import SaatPanel from "../modules/einsatzsteuerung/components/SaatPanel.jsx";
 import GeoLauf from "../modules/einsatzsteuerung/components/GeoLauf.jsx";
 import BaremEditor from "../modules/einsatzsteuerung/components/BaremEditor.jsx";
+import AdressenErfassen from "../modules/einsatzsteuerung/components/AdressenErfassen.jsx";
 import { saatSichtbar } from "../modules/einsatzsteuerung/saat.js";
 import { seedeDemoFahrgemeinschaft } from "../modules/fahrgemeinschaft/repository.js";
 import { seedeDemoBuero } from "../modules/lohn/buero.js";
@@ -2296,6 +2297,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const gewichte=useMemo(()=>gewichteFuer(strategie,baremHeute.aktiv&&baremHeute.aktiv.gewichte),
     [strategie,baremHeute]);
   const[baremOffen,setBaremOffen]=useState(false);
+  const[adrOffen,setAdrOffen]=useState(false);
   // U1.2 — LE CONTEXTE DE PLANIFICATION, CONSTRUIT UNE FOIS.
   // Place ICI, au-dessus du retour anticipe : c'est le dernier endroit ou un
   // hook est legal dans ce composant. La version precedente reconstruisait
@@ -3704,8 +3706,30 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       const adressen=[...new Set(((data.weeks)||[]).flatMap(w=>((w&&w.blocks)||[])
         .map(b=>clean(b&&b.addr))).filter(Boolean))];
       return<GeoLauf matrix={distanzMatrix} mitarbeiter={data.stammdaten.mitarbeiter||[]}
-        baustellen={adressen} tt={tt} toast={toast}/>;
+        baustellen={adressen} tt={tt} toast={toast}
+        onErfassen={nurLesen?null:()=>setAdrOffen(true)}/>;
     })()}
+    {/* LA SAISIE GROUPEE. Les chantiers listes viennent de la SEMAINE
+        COURANTE : `updateWeek(wi, …)` ne peut ecrire que celle-la, et
+        proposer un champ pour un chantier d'une autre semaine promettrait une
+        ecriture qui n'aurait pas lieu. Un formulaire qui accepte une saisie
+        et ne l'enregistre pas est pire que pas de formulaire. */}
+    {adrOffen&&!nurLesen&&<AdressenErfassen
+      mitarbeiter={data.stammdaten.mitarbeiter||[]}
+      baustellen={((week&&week.blocks)||[]).map((b,bi)=>({bi,
+        titel:clean(b&&(b.titles||[]).find(Boolean))||`#${bi+1}`,
+        addr:clean(b&&b.addr)})).filter(x=>!x.addr)}
+      tt={tt} onSchliessen={()=>setAdrOffen(false)}
+      onSpeichern={(maWerte,bauWerte)=>{
+        const liste=(data.stammdaten.mitarbeiter||[]).map(m=>{
+          const v=clean(maWerte[m&&m.id]);
+          return (m&&v)?{...m,start:v}:m;});
+        const nMa=Object.values(maWerte).filter(v=>clean(v)).length;
+        if(nMa)setStammdaten({...data.stammdaten,mitarbeiter:liste});
+        const bi=Object.keys(bauWerte).filter(k=>clean(bauWerte[k]));
+        if(bi.length)mut(w=>{for(const k of bi)w.blocks[+k].addr=clean(bauWerte[k]);});
+        setAdrOffen(false);
+        toast(`${nMa} ${tt("Startadressen")} · ${bi.length} ${tt("Baustellen-Adressen")}`,"ok");}}/>}
     {saatSichtbar(drole)&&<SaatPanel data={data} setStammdaten={setStammdaten} week={week}
       wi={wi} updateWeek={updateWeek} ist={ist} setIst={setIst}
       qualis={qualis} setQualis={setQualis} toast={toast}/>}

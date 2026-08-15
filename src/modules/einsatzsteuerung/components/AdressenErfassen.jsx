@@ -1,0 +1,134 @@
+// ============================================================
+//  SAISIE GROUPÉE DES ADRESSES — le geste qui débloque tout le reste.
+//
+//  POURQUOI CET ÉCRAN EXISTE.
+//
+//  44 Mitarbeiter sur 69 n'ont pas d'adresse de départ, et aucun des 14
+//  chantiers n'en a une. Sans ces deux bouts : aucune distance, donc pas de
+//  Kraftstoff, pas de cas Unterkunft, pas d'optimiseur.
+//
+//  L'app le disait déjà — « 25 / 69 mit Startadresse ». Mais le remplir
+//  demandait 44 allers-retours dans des fiches individuelles, et c'est
+//  exactement le genre de tâche qu'on remet à demain pendant deux ans.
+//
+//  ON N'AFFICHE QUE CE QUI MANQUE. Une liste des 69 obligerait à chercher les
+//  44 dedans ; une liste des 44 EST le travail. Même doctrine que
+//  `reparaturenListe` : ce qui se répare se nomme, et se compte.
+//
+//  ET ON NE TOUCHE À AUCUNE ADRESSE EXISTANTE. Les 25 déjà renseignées
+//  n'apparaissent pas, donc ne peuvent pas être écrasées par une saisie
+//  distraite — ni par un collage qui déborde.
+// ============================================================
+import { useState } from "react";
+
+/** Le collage en masse : une ligne par personne, `Nom;Adresse` ou
+ *  `Nom<TAB>Adresse`. C'est le format qui sort d'un tableur, et personne ne
+ *  va retaper 44 lignes qu'il a déjà sous la main. */
+function zeilenLesen(text) {
+  const out = {};
+  for (const zeile of String(text || "").split(/\r?\n/)) {
+    const t = zeile.trim();
+    if (!t) continue;
+    const m = t.split(/\t|;/);
+    if (m.length < 2) continue;
+    const name = m[0].trim();
+    const adr = m.slice(1).join(",").trim();
+    if (name && adr) out[name.toLowerCase()] = adr;
+  }
+  return out;
+}
+
+export default function AdressenErfassen({ mitarbeiter, baustellen, tt,
+  onSpeichern, onSchliessen }) {
+  const ohneMa = (mitarbeiter || []).filter((m) => m && !(m.start || m.adresse));
+  const ohneBau = baustellen || [];
+  const [maWerte, setMaWerte] = useState({});
+  const [bauWerte, setBauWerte] = useState({});
+  const [einfuegen, setEinfuegen] = useState("");
+  const [nichtErkannt, setNichtErkannt] = useState([]);
+
+  const gefuellt = Object.values(maWerte).filter((v) => String(v || "").trim()).length
+    + Object.values(bauWerte).filter((v) => String(v || "").trim()).length;
+
+  function collerVerarbeiten(text) {
+    setEinfuegen(text);
+    const paare = zeilenLesen(text);
+    if (!Object.keys(paare).length) { setNichtErkannt([]); return; }
+    const neu = { ...maWerte };
+    const unbekannt = [];
+    for (const [nameKlein, adr] of Object.entries(paare)) {
+      const m = ohneMa.find((x) => String(x.name || "").toLowerCase() === nameKlein);
+      // CE QUI N'A PAS ÉTÉ RECONNU SE DIT. Un collage qui « marche » à moitié
+      // et se tait sur le reste est le pire des deux : on croit avoir fini.
+      // Un nom absent d'ici est soit mal orthographié, soit déjà renseigné —
+      // deux causes différentes, et l'utilisateur seul peut trancher.
+      if (m) neu[m.id] = adr; else unbekannt.push(Object.keys(paare).length ? nameKlein : "");
+    }
+    setMaWerte(neu);
+    setNichtErkannt(unbekannt.filter(Boolean));
+  }
+
+  return (
+    <div className="geld-banner no-print" id="adressen-erfassen"
+      style={{ border: "2px solid #3C6598", display: "flex", flexWrap: "wrap",
+        gap: 8, alignItems: "flex-start" }}>
+      <b style={{ flexBasis: "100%" }}>{tt("Adressen erfassen")}</b>
+      <span className="fns" style={{ color: "#555", flexBasis: "100%" }}>
+        {tt("Ohne Startadresse und ohne Baustellen-Adresse lässt sich keine Entfernung berechnen")}
+      </span>
+
+      {/* LE COLLAGE D'ABORD : c'est la voie rapide, et la saisie ligne à ligne
+          reste possible en dessous pour les corrections. */}
+      <label className="fns" style={{ flexBasis: "100%", display: "flex", gap: 6, alignItems: "center" }}>
+        <span style={{ color: "#555", whiteSpace: "nowrap" }}>{tt("Aus Tabelle einfügen")}</span>
+        <textarea className="inp" rows={3} style={{ flexGrow: 1 }}
+          placeholder={"Anna Muster;Hauptstr. 1, 55232 Alzey\nBernd Beispiel\tBahnhofstr. 4, 55116 Mainz"}
+          value={einfuegen} onChange={(e) => collerVerarbeiten(e.target.value)}/>
+      </label>
+      {nichtErkannt.length > 0 && (
+        <span className="wchip amber" title={nichtErkannt.join(", ")}>
+          {`${nichtErkannt.length}× ${tt("Name nicht zugeordnet")}`}</span>)}
+
+      {ohneBau.length > 0 && (
+        <div style={{ flexBasis: "100%" }}>
+          <div className="fns" style={{ color: "#3C6598", fontWeight: 700 }}>
+            {`${tt("Baustellen ohne Adresse")} (${ohneBau.length})`}
+          </div>
+          {ohneBau.map((b) => (
+            <label key={b.bi} className="fns"
+              style={{ display: "flex", gap: 6, alignItems: "center", marginTop: 3 }}>
+              <span style={{ width: 190, color: "#555" }}>{b.titel}</span>
+              <input className="inp" type="text" style={{ flexGrow: 1 }}
+                value={bauWerte[b.bi] || ""}
+                onChange={(e) => setBauWerte({ ...bauWerte, [b.bi]: e.target.value })}/>
+            </label>
+          ))}
+        </div>
+      )}
+
+      {ohneMa.length > 0 && (
+        <div style={{ flexBasis: "100%", maxHeight: 320, overflowY: "auto" }}>
+          <div className="fns" style={{ color: "#3C6598", fontWeight: 700 }}>
+            {`${tt("Mitarbeiter ohne Startadresse")} (${ohneMa.length})`}
+          </div>
+          {ohneMa.map((m) => (
+            <label key={m.id} className="fns"
+              style={{ display: "flex", gap: 6, alignItems: "center", marginTop: 3 }}>
+              <span style={{ width: 190, color: "#555" }}>{m.name}</span>
+              <input className="inp" type="text" style={{ flexGrow: 1 }}
+                value={maWerte[m.id] || ""}
+                onChange={(e) => setMaWerte({ ...maWerte, [m.id]: e.target.value })}/>
+            </label>
+          ))}
+        </div>
+      )}
+
+      <span style={{ flexBasis: "100%", height: 0 }}/>
+      <span className="wchip">{`${gefuellt} ${tt("ausgefüllt")}`}</span>
+      <span className="grow"/>
+      <button className="linkbtn" disabled={!gefuellt}
+        onClick={() => onSpeichern(maWerte, bauWerte)}>{tt("Speichern")}</button>
+      <button className="linkbtn" onClick={onSchliessen}>{tt("Schließen")}</button>
+    </div>
+  );
+}

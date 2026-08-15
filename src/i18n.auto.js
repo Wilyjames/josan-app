@@ -1,6 +1,15 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Adressen erfassen": "Saisir les adresses",
+    "Ohne Startadresse und ohne Baustellen-Adresse lässt sich keine Entfernung berechnen": "sans adresse de départ ni adresse de chantier, aucune distance ne peut être calculée",
+    "Aus Tabelle einfügen": "Coller depuis un tableur",
+    "Name nicht zugeordnet": "nom non reconnu",
+    "Baustellen ohne Adresse": "Chantiers sans adresse",
+    "Mitarbeiter ohne Startadresse": "Salariés sans adresse de départ",
+    "ausgefüllt": "remplies",
+    "Startadressen": "adresses de départ",
+    "Baustellen-Adressen": "adresses de chantier",
     "Ohne Startadresse": "Sans adresse de départ",
     "ohne Startadresse": "sans adresse de départ",
     "Umstellung": "Bascule",
@@ -4345,6 +4354,15 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Adressen erfassen": "Enter addresses",
+    "Ohne Startadresse und ohne Baustellen-Adresse lässt sich keine Entfernung berechnen": "without a home address and a site address no distance can be computed",
+    "Aus Tabelle einfügen": "Paste from a spreadsheet",
+    "Name nicht zugeordnet": "name not matched",
+    "Baustellen ohne Adresse": "Sites without an address",
+    "Mitarbeiter ohne Startadresse": "Employees without a home address",
+    "ausgefüllt": "filled in",
+    "Startadressen": "home addresses",
+    "Baustellen-Adressen": "site addresses",
     "Ohne Startadresse": "Without a home address",
     "ohne Startadresse": "without a home address",
     "Umstellung": "Switch-over",
@@ -8689,6 +8707,15 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Adressen erfassen": "Adresleri gir",
+    "Ohne Startadresse und ohne Baustellen-Adresse lässt sich keine Entfernung berechnen": "başlangıç adresi ve şantiye adresi olmadan mesafe hesaplanamaz",
+    "Aus Tabelle einfügen": "Tablodan yapıştır",
+    "Name nicht zugeordnet": "ad eşleşmedi",
+    "Baustellen ohne Adresse": "Adressiz şantiyeler",
+    "Mitarbeiter ohne Startadresse": "Başlangıç adresi olmayan çalışanlar",
+    "ausgefüllt": "dolduruldu",
+    "Startadressen": "başlangıç adresi",
+    "Baustellen-Adressen": "şantiye adresi",
     "Ohne Startadresse": "Başlangıç adresi olmayan",
     "ohne Startadresse": "başlangıç adresi yok",
     "Umstellung": "Geçiş",
@@ -13033,6 +13060,15 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Adressen erfassen": "Wprowadź adresy",
+    "Ohne Startadresse und ohne Baustellen-Adresse lässt sich keine Entfernung berechnen": "bez adresu startowego i adresu budowy nie można obliczyć odległości",
+    "Aus Tabelle einfügen": "Wklej z arkusza",
+    "Name nicht zugeordnet": "nazwisko nieprzypisane",
+    "Baustellen ohne Adresse": "Budowy bez adresu",
+    "Mitarbeiter ohne Startadresse": "Pracownicy bez adresu startowego",
+    "ausgefüllt": "wypełnione",
+    "Startadressen": "adresy startowe",
+    "Baustellen-Adressen": "adresy budów",
     "Ohne Startadresse": "Bez adresu startowego",
     "ohne Startadresse": "bez adresu startowego",
     "Umstellung": "Przełączenie",
@@ -17377,6 +17413,15 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Adressen erfassen": "Introdu adresele",
+    "Ohne Startadresse und ohne Baustellen-Adresse lässt sich keine Entfernung berechnen": "fără adresă de plecare și adresă de șantier nu se poate calcula distanța",
+    "Aus Tabelle einfügen": "Lipește din tabel",
+    "Name nicht zugeordnet": "nume neatribuit",
+    "Baustellen ohne Adresse": "Șantiere fără adresă",
+    "Mitarbeiter ohne Startadresse": "Angajați fără adresă de plecare",
+    "ausgefüllt": "completate",
+    "Startadressen": "adrese de plecare",
+    "Baustellen-Adressen": "adrese de șantier",
     "Ohne Startadresse": "Fără adresă de plecare",
     "ohne Startadresse": "fără adresă de plecare",
     "Umstellung": "Tranziție",
