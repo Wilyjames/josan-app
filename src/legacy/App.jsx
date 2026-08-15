@@ -3706,7 +3706,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       return<GeoLauf matrix={distanzMatrix} mitarbeiter={data.stammdaten.mitarbeiter||[]}
         baustellen={adressen} tt={tt} toast={toast}/>;
     })()}
-    {saatSichtbar()&&<SaatPanel data={data} setStammdaten={setStammdaten} week={week}
+    {saatSichtbar(drole)&&<SaatPanel data={data} setStammdaten={setStammdaten} week={week}
       wi={wi} updateWeek={updateWeek} ist={ist} setIst={setIst}
       qualis={qualis} setQualis={setQualis} toast={toast}/>}
     {(()=>{

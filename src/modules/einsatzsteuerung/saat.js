@@ -493,14 +493,36 @@ export const SAAT_FAHRZEUG_KOSTEN_TAG = 24;
 // ------------------------------------------------------------
 //  7. LA GARDE DE VISIBILITE
 // ------------------------------------------------------------
-/** Le panneau de semis n'apparait qu'avec `?saat=1`. Ce n'est pas une
- *  securite — c'est une barriere d'INTENTION : un bouton range dans un menu
- *  finit par etre clique, un parametre d'URL ne se tape pas par hasard.
+/** DEUX CONDITIONS, ET LA SECONDE EST LA VRAIE.
+ *
+ *  `?saat=1` n'a JAMAIS ete une securite — c'est une barriere d'intention :
+ *  un bouton range dans un menu finit par etre clique, un parametre d'URL ne
+ *  se tape pas par hasard.
+ *
+ *  Mais ce panneau est parti EN PRODUCTION, et il ecrit dans la base reelle :
+ *  « Skala saeen » ajoute huit chantiers et vingt-quatre personnes au plan.
+ *  Une barriere d'intention ne suffit pas pour ca. Quiconque apprend le
+ *  parametre — un collegue qui lit par-dessus l'epaule, une URL collee dans
+ *  un message — peut semer dans le plan de la semaine.
+ *
+ *  Le ROLE est le droit ; le parametre reste l'intention. Les deux, ou rien.
+ *  Meme garde que `DiagnoseView`, et pour la meme raison : un outil qui
+ *  fabrique et supprime des donnees n'appartient pas a tout le monde.
+ *
  *  La garde vit ici, pas dans le composant : un fichier de composant qui
- *  exporte aussi des fonctions casse le rafraichissement a chaud. */
-export function saatSichtbar() {
+ *  exporte aussi des fonctions casse le rafraichissement a chaud.
+ *
+ *  ELLE PREND LA CHAINE DE RECHERCHE EN ARGUMENT, et ne lit `window` qu a
+ *  defaut. Raison : les bancs de ce depot tournent SANS DOM. Une garde qui ne
+ *  se verifie qu au navigateur est une garde qui ne se verifiera pas — et
+ *  celle-ci decide qui peut ecrire dans le plan de la semaine.
+ */
+export function saatSichtbar(rolle, suche) {
+  if (String(rolle || "") !== "master") return false;
+  const s = suche !== undefined
+    ? suche
+    : (typeof window !== "undefined" && window.location ? window.location.search : "");
   try {
-    return typeof window !== "undefined"
-      && new URLSearchParams(window.location.search).get("saat") === "1";
+    return new URLSearchParams(s || "").get("saat") === "1";
   } catch { return false; }
 }
