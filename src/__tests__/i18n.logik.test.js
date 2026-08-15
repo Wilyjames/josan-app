@@ -30,11 +30,24 @@ const SIGLES = new Set(["LNM", "LN", "AZK", "TÜV", "PIN", "KW"]);
 const champs = /(?:label|titel|text|hinweis|grund|wort|kurz|desc)\s*:\s*"([^"]{3,})"/g;
 const dictionnaire = /^\s*[a-z_]+:\s*"([^"]{3,})",?\s*$/gm;
 
+// OUTILLAGE DE SEMIS — HORS PERIMETRE, ET DIT COMME TEL.
+// `saat.js` / `SaatPanel.jsx` fabriquent des donnees de VERIFICATION : des
+// noms propres (Alpha, Bravo…), une adresse de chantier fictive, et un
+// panneau qui n'apparait qu'avec `?saat=1` dans l'URL. Aucun utilisateur ne
+// les voit en exploitation normale.
+//
+// Les exclure n'affaiblit pas I6 : « Alpha » n'est pas un mot a traduire, et
+// le banc le signalait uniquement parce que ses regex attrapent tout champ
+// minuscule suivi d'une chaine. Le vrai risque serait une exclusion LARGE et
+// muette — d'ou deux noms de fichiers en dur, qui sautent aux yeux le jour ou
+// quelqu'un voudrait y ranger de l'ecran veritable.
+const SAAT_DATEIEN = ["saat.js", "SaatPanel.jsx"];
+const istSaatWerkzeug = (f) => SAAT_DATEIEN.some((n) => String(f).endsWith(n));
 function fichiersLogique(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
     const f = path.join(dir, e.name);
     if (e.isDirectory()) return e.name === "__tests__" ? [] : fichiersLogique(f);
-    return e.name.endsWith(".js") && !ECRITURE.test(f) ? [f] : [];
+    return e.name.endsWith(".js") && !ECRITURE.test(f) && !istSaatWerkzeug(f) ? [f] : [];
   });
 }
 

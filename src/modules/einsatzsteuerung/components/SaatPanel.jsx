@@ -1,0 +1,202 @@
+// ============================================================
+//  LE PANNEAU DE SEMIS — visible UNIQUEMENT avec `?saat=1` dans l'URL.
+//
+//  POURQUOI DERRIÈRE UN PARAMÈTRE, ET PAS DANS UN MENU.
+//  Ce panneau écrit dans la base de production. Un bouton rangé dans un menu
+//  finit par être cliqué : par curiosité, par erreur de frappe, par un
+//  collègue qui explore. Le paramètre d'URL n'est pas une sécurité — c'est
+//  une barrière d'INTENTION : on ne tape pas `?saat=1` sans savoir ce qu'on
+//  cherche.
+//
+//  POURQUOI DANS L'APP, ET PAS DANS LA CONSOLE.
+//  Un semis lancé depuis la console passe par une SECONDE instance des
+//  modules : la base reçoit bien les écritures, mais l'état React de l'app,
+//  lui, ne bouge pas. On croirait tester l'application alors qu'on teste un
+//  double. Ici tout passe par `setStammdaten`, `updateWeek`, `setIst` — les
+//  mêmes fonctions que la Disposition utilise toute la journée.
+//
+//  Il affiche son REGISTRE avant d'agir : ce qui sera créé, nommément. Un
+//  semis qu'on ne peut pas énumérer ne peut pas être nettoyé de bonne foi.
+// ============================================================
+import { useState } from "react";
+import {
+  P, SAAT_BAUSTELLE, SAAT_LEUTE, SAAT_UNTERKUNFT, SAAT_BEWOHNER,
+  saatBlock, saatBlockIndex, saatIst, istOhneSaat, saatId, saatName,
+  stammdatenMitSaat, stammdatenOhneSaat, saatRegister, saatBelegung,
+  qualisMitSaat, qualisOhneSaat, saatQualis,
+  SAAT_FAHRER, SAAT_FAHRZEUGE, saatFuehrerschein,
+  distanzenSaen, distanzenPurgieren,
+} from "../saat.js";
+import { unterkunftRepository } from "../../unterkunft/repository.js";
+import { fuhrparkRepository } from "../../fuhrpark/repository.js";
+import { isoDay, dayDate } from "../../../lib/dates.js";
+import { clean } from "../../../lib/format.js";
+
+export default function SaatPanel({ data, setStammdaten, week, wi, updateWeek,
+  ist, setIst, qualis, setQualis, toast }) {
+  const [laeuft, setLaeuft] = useState("");
+  const [bericht, setBericht] = useState([]);
+  const sagen = (z) => setBericht((b) => [...b, z]);
+
+  const bi = saatBlockIndex(week);
+  const gesaet = bi >= 0;
+  const reg = saatRegister({ weekTag: week && week.tag, bi: bi >= 0 ? bi : null });
+
+  async function saen() {
+    if (!week) { toast("Keine Woche geladen.", "warn"); return; }
+    setLaeuft("saat"); setBericht([]);
+    try {
+      // 1. LES PERSONNES D'ABORD. Le bloc les référence par `maId` ; les
+      //    poser après laisserait des cellules pointant vers personne, et
+      //    `personDerZelle` (U0.1) rendrait `null` — on testerait le trou.
+      setStammdaten(stammdatenMitSaat(data.stammdaten));
+      sagen(`${SAAT_LEUTE.length} Mitarbeiter ${P}* + Stundensätze`);
+
+      // 2. LE BLOC. `updateWeek` mute la semaine courante, exactement comme
+      //    le bouton « + Baustelle » de la Disposition.
+      let neuBi = bi;
+      if (bi < 0) {
+        updateWeek(wi, (w) => { w.blocks.push(saatBlock()); });
+        neuBi = ((week.blocks || []).length);
+        sagen(`Baustelle ${SAAT_BAUSTELLE} — 3 Tage, 8 Schichten`);
+      } else sagen(`Baustelle ${SAAT_BAUSTELLE} war schon da`);
+
+      // 3. LES SCHEINE. Asymetriques a dessein : sans non-porteurs, le
+      //    filtre par fonction n'aurait personne a ecarter et on croirait
+      //    qu'il marche en regardant une liste qu'il n'a pas touchee.
+      setQualis(qualisMitSaat(qualis, new Date()));
+      sagen(`${saatQualis().length} Scheine (SIPO / SAKRA, dont 1 abgelaufen)`);
+
+      // 4. LES DISTANCES. Uniquement entre adresses du semis.
+      const n = await distanzenSaen("saat-panel");
+      sagen(`${n} Strecken in der Matrix (route → gemessen)`);
+
+      // 4. LES HEURES REELLES, avec leur biais volontaire.
+      setIst({ ...(ist || {}), ...saatIst(week.tag, neuBi) });
+      sagen(`${Object.keys(saatIst(week.tag, neuBi)).length} Ist-Zeiten (+20…45 min)`);
+
+      // 5. LA CHAINE PERMIS -> VEHICULE -> AFFECTATION.
+      //    Dans cet ordre exact : `zuordnen` REFUSE une attribution sans
+      //    permis valable (JOSAN-P1-033). Inverser les deux ferait echouer
+      //    l'attribution, et on aurait un vehicule sans conducteur — donc
+      //    aucune consommation de fiche, donc un Kraftstoff `geschaetzt`,
+      //    donc un total non comparable. Toute la chaine tient a l'ordre.
+      for (const code of SAAT_FAHRER) {
+        await fuhrparkRepository.fuehrerscheinSetzen(saatId(code), saatFuehrerschein());
+      }
+      const fzListe = (await fuhrparkRepository.uebersicht()).fahrzeuge || [];
+      for (const f of SAAT_FAHRZEUGE) {
+        let fz = fzListe.find((x) => clean(x.kennzeichen) === f.kennzeichen);
+        if (!fz) fz = await fuhrparkRepository.speichern({
+          kennzeichen: f.kennzeichen, name: f.name, typ: "auto", verbrauch: f.verbrauch,
+          status: "verfuegbar",
+        });
+        if (fz && fz.id) await fuhrparkRepository.zuordnen({
+          fahrzeugId: fz.id, mitarbeiterId: saatId(f.code),
+          mitarbeiterName: saatName(f.code), akteur: "saat-panel" });
+      }
+      sagen(`${SAAT_FAHRER.length} Führerscheine + ${SAAT_FAHRZEUGE.length} Fahrzeuge zugeordnet`);
+
+      // 6. LE LOGEMENT et ses occupants.
+      const alle = await unterkunftRepository.liste();
+      let haus = alle.find((u) => clean(u.name) === SAAT_UNTERKUNFT.name);
+      if (!haus) {
+        haus = await unterkunftRepository.anlegen({
+          ...SAAT_UNTERKUNFT,
+          vertragsBeginn: isoDay(dayDate(week.monday, 0)),
+          vertragsEnde: "",
+        }, "saat-panel");
+        const von = isoDay(dayDate(week.monday, 0));
+        const bis = isoDay(dayDate(week.monday, 6));
+        for (const code of SAAT_BEWOHNER) {
+          await unterkunftRepository.belegen(haus.id, saatBelegung(code, von, bis), "saat-panel");
+        }
+        sagen(`${SAAT_UNTERKUNFT.name} + ${SAAT_BEWOHNER.length} Belegungen`);
+      } else sagen(`${SAAT_UNTERKUNFT.name} war schon da`);
+
+      toast("Saat gesät — Seite neu laden, damit alle Ansichten sie sehen.", "ok");
+    } catch (e) {
+      sagen(`FEHLER: ${e && e.message}`);
+      toast(`Saat fehlgeschlagen: ${e && e.message}`, "err");
+    } finally { setLaeuft(""); }
+  }
+
+  async function purgieren() {
+    setLaeuft("purge"); setBericht([]);
+    try {
+      // ORDRE INVERSE DU SEMIS. Les occupants avant la maison, le bloc avant
+      // les personnes : retirer une personne encore référencée par une
+      // cellule laisserait une cellule qui nomme quelqu'un d'inexistant, et
+      // c'est précisément le défaut n°151 que cette campagne a fermé.
+      const alle = await unterkunftRepository.liste();
+      const haus = alle.find((u) => clean(u.name) === SAAT_UNTERKUNFT.name);
+      if (haus) { await unterkunftRepository.loeschen(haus.id, "saat-panel"); sagen("Unterkunft entfernt"); }
+
+      if (bi >= 0) {
+        setIst(istOhneSaat(ist, week.tag, bi));
+        updateWeek(wi, (w) => { w.blocks.splice(bi, 1); });
+        sagen("Ist-Zeiten + Baustelle entfernt");
+      }
+
+      const fzListe = (await fuhrparkRepository.uebersicht()).fahrzeuge || [];
+      for (const f of SAAT_FAHRZEUGE) {
+        const fz = fzListe.find((x) => clean(x.kennzeichen) === f.kennzeichen);
+        if (fz) {
+          // DETACHER AVANT DE SUPPRIMER : un vehicule encore attribue a
+          // quelqu'un qui n'existe plus est exactement le n°151 (une cellule
+          // qui nomme un fantome), vu depuis le Fuhrpark.
+          await fuhrparkRepository.zuordnen({ fahrzeugId: fz.id, mitarbeiterId: null,
+            mitarbeiterName: "", akteur: "saat-panel" });
+          await fuhrparkRepository.loeschen(fz.id, "saat-panel");
+        }
+      }
+      for (const code of SAAT_FAHRER) {
+        await fuhrparkRepository.fuehrerscheinSetzen(saatId(code), { nummer: "", klassen: "", gueltigBis: "" });
+      }
+      sagen("Fahrzeuge + Führerscheine entfernt");
+
+      const weg = await distanzenPurgieren("saat-panel");
+      sagen(`${weg} Strecken entfernt`);
+
+      setQualis(qualisOhneSaat(qualis));
+      sagen("Scheine entfernt");
+
+      setStammdaten(stammdatenOhneSaat(data.stammdaten));
+      sagen("Mitarbeiter + Stundensätze entfernt");
+
+      toast("Saat entfernt — Seite neu laden und prüfen.", "ok");
+    } catch (e) {
+      sagen(`FEHLER: ${e && e.message}`);
+      toast(`Purge fehlgeschlagen: ${e && e.message}`, "err");
+    } finally { setLaeuft(""); }
+  }
+
+  return (
+    <div className="geld-banner no-print" id="saat-panel"
+      style={{ border: "2px dashed #A2332F", display: "flex", flexWrap: "wrap",
+        gap: 8, alignItems: "center" }}>
+      <b style={{ color: "#A2332F" }}>🌱 SAAT</b>
+      <span className="fns" style={{ color: "#A2332F" }}>
+        Prüfdaten, alle mit Präfix {P} — nur zum Testen, danach löschen.
+      </span>
+      <span className="wchip">{gesaet ? "gesät" : "nicht gesät"}</span>
+      <span className="wchip" title={reg.mitarbeiter.map((m) => m.name).join(", ")}>
+        {`${reg.mitarbeiter.length}× Mitarbeiter`}
+      </span>
+      <span className="wchip">{`${reg.distanzen}× Strecke`}</span>
+      <span className="wchip">{reg.baustelle}</span>
+      <span className="grow" />
+      <button className="linkbtn" disabled={!!laeuft} onClick={saen}>
+        {laeuft === "saat" ? "…" : "Säen"}
+      </button>
+      <button className="linkbtn" disabled={!!laeuft} onClick={purgieren}>
+        {laeuft === "purge" ? "…" : "Purgieren"}
+      </button>
+      {bericht.length > 0 && (
+        <div style={{ flexBasis: "100%", fontSize: "var(--fs-xxs)", color: "#555" }}>
+          {bericht.map((z, i) => <div key={i}>· {z}</div>)}
+        </div>
+      )}
+    </div>
+  );
+}

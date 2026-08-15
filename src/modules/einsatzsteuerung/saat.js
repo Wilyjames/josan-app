@@ -1,0 +1,407 @@
+// ============================================================
+//  SEMIS DE VÉRIFICATION — les données qui manquaient pour jouer les unités.
+//
+//  POURQUOI CE FICHIER EXISTE.
+//  Neuf unités de la campagne étaient inertes non par manque de code mais
+//  par manque de FAITS : aucune distance enregistrée, aucune heure réelle
+//  pointée, aucune note posée, aucun logement attribué. On ne peut pas
+//  prouver à l'écran une règle qui n'a rien à juger.
+//
+//  LES TROIS RÈGLES DE CE SEMIS, ET ELLES NE SE NÉGOCIENT PAS :
+//
+//   1. TOUT PORTE LE PRÉFIXE `P-`. Un nom, une Baustelle, un logement, une
+//      clé de distance : si ça vient d'ici, ça se voit dans son nom. C'est ce
+//      qui rend la purge sûre — on n'efface pas « ce qu'on croit avoir créé »,
+//      on efface ce qui est nommé.
+//
+//   2. ADDITIF, JAMAIS DESTRUCTIF. Aucune fonction d'ici ne modifie une
+//      donnée existante. Les Mitarbeiter réels, leurs semaines, leurs
+//      logements ne sont pas touchés — on ajoute à côté.
+//
+//   3. LES DISTANCES NE RELIENT QUE DES ADRESSES `P-`. C'est la règle la plus
+//      importante. Une distance inventée entre deux adresses RÉELLES
+//      changerait des classements réels et ferait partir de vraies personnes
+//      sur le mauvais chantier. Le semis ne doit jamais pouvoir déplacer
+//      quelqu'un.
+//
+//  Ce module ne contient AUCUNE règle métier : il assemble des faits et les
+//  confie aux dépôts existants. Les règles restent où elles sont.
+// ============================================================
+import { uid, clean } from "../../lib/format.js";
+import { isoDay } from "../../lib/dates.js";
+import { emptyBlock } from "../../lib/woche.js";
+import { leereZelle } from "./logic.js";
+import { MATRIX_ART, DISTANZ_QUELLE, DISTANZ_LAGE } from "./logic.js";
+import { distanzRepository } from "./repository.js";
+
+/** Le préfixe. Un seul endroit — un second aurait fini par diverger, et la
+ *  purge aurait laissé derrière elle ce que le semis appelait autrement. */
+export const P = "P-";
+export const istSaat = (x) => clean(x).startsWith(P);
+
+/** La Baustelle du semis, et son adresse. Une commune réelle : le jour où le
+ *  runner géo tournera pour de vrai, l'adresse doit être résolvable — sinon
+ *  on testerait le chemin d'erreur en croyant tester le chemin nominal. */
+export const SAAT_BAUSTELLE = `${P}BAU-PRUEFUNG`;
+export const SAAT_ADRESSE = "Bahnhofstraße 1, 55232 Alzey";
+
+/** Six personnes, trois distances franches. Les kilomètres sont choisis pour
+ *  tomber de part et d'autre des seuils de `naehe` : sans écart net, tous les
+ *  candidats se vaudraient et le classement ne prouverait rien — c'est
+ *  exactement ce qui s'est passé avec les données réelles, où « Günstig » ne
+ *  déplaçait personne parce que personne n'avait de taux. */
+export const SAAT_LEUTE = [
+  { code: "Alpha", ort: "Mainzer Str. 4, 55232 Alzey", km: 3.2, satz: 18, fn: "100 SI" },
+  { code: "Bravo", ort: "Hauptstr. 12, 55286 Wörrstadt", km: 11.4, satz: 22, fn: "100 SI" },
+  { code: "Charlie", ort: "Rheinstr. 8, 55116 Mainz", km: 34.7, satz: 26, fn: "100 SI" },
+  { code: "Delta", ort: "Kaiserstr. 30, 67655 Kaiserslautern", km: 72.5, satz: 19, fn: "150 SA" },
+  { code: "Echo", ort: "Bahnhofplatz 2, 68159 Mannheim", km: 58.1, satz: 24, fn: "150 SA" },
+  { code: "Foxtrot", ort: "Marktplatz 5, 55232 Alzey", km: 1.1, satz: 30, fn: "175 SA W" },
+];
+
+export const saatName = (code) => `${P}${code}`;
+export const saatId = (code) => `p-saat-${String(code).toLowerCase()}`;
+
+// ------------------------------------------------------------
+//  1. LES PERSONNES ET LEURS TAUX
+// ------------------------------------------------------------
+/** Rend un `stammdaten` ENRICHI — il ne l'écrit pas. L'écriture appartient à
+ *  l'appelant, qui seul possède `setStammdaten` : un module qui écrirait le
+ *  socle depuis l'extérieur court-circuiterait la trace de l'app. */
+export function stammdatenMitSaat(sd) {
+  const base = sd || {};
+  const vorhanden = new Set((base.mitarbeiter || []).map((m) => m && m.id));
+  const neue = SAAT_LEUTE
+    .filter((l) => !vorhanden.has(saatId(l.code)))
+    .map((l) => ({
+      id: saatId(l.code), name: saatName(l.code), start: l.ort,
+      tel: "", pin: "0000", sprache: "de", setupOk: true,
+    }));
+  // Les taux : `rateFor` lit `sd.loehne[maId].std`. Sans Grundlohn il rend 0,
+  // et un 0 fait disparaitre le poste Lohn du total (U5.1) — on testerait
+  // alors le trou au lieu du calcul.
+  const loehne = { ...(base.loehne || {}) };
+  for (const l of SAAT_LEUTE) loehne[saatId(l.code)] = { ...(loehne[saatId(l.code)] || {}), std: l.satz };
+  // Le modele de couts vehicule : une case que l'app REVENDIQUAIT depuis
+  // toujours (« Kein Kostenmodell fuer diese Funktion ») sans l'avoir jamais
+  // eue. On la remplit ici parce que sans elle le total garde un trou et
+  // l'optimiseur reste muet — c'est le dernier verrou de la chaine.
+  return { ...base, mitarbeiter: [...(base.mitarbeiter || []), ...neue], loehne,
+    fahrzeugKostenTag: SAAT_FAHRZEUG_KOSTEN_TAG,
+    // `verbrauch`/`preis` existent deja dans le socle ; on ne les ecrase que
+    // s'ils sont vides, pour ne pas modifier un reglage reel.
+    verbrauch: base.verbrauch || 8, preis: base.preis || 1.85 };
+}
+
+/** Le retrait. Symétrique du semis, et il ne retire QUE ce qui porte le
+ *  préfixe : un Mitarbeiter réel qu'on aurait par malheur nommé pareil
+ *  serait épargné, parce qu'on filtre aussi sur l'identifiant. */
+export function stammdatenOhneSaat(sd) {
+  const base = sd || {};
+  const ids = new Set(SAAT_LEUTE.map((l) => saatId(l.code)));
+  const loehne = { ...(base.loehne || {}) };
+  for (const id of ids) delete loehne[id];
+  const out = {
+    ...base,
+    mitarbeiter: (base.mitarbeiter || []).filter((m) => !(m && ids.has(m.id))),
+    loehne,
+  };
+  delete out.fahrzeugKostenTag;
+  return out;
+}
+
+// ------------------------------------------------------------
+//  2. LA SEMAINE ET SES SCHICHTEN
+// ------------------------------------------------------------
+/** Un bloc complet : adresse, trois jours actifs, six personnes réparties.
+ *  Les horaires diffèrent d'un jour à l'autre — un plan uniforme ne peut pas
+ *  révéler un biais systématique (U8.2), et c'est justement ce qu'on veut
+ *  pouvoir mesurer. */
+export function saatBlock() {
+  const b = emptyBlock();
+  b.addr = SAAT_ADRESSE;
+  b.rechnr = `${P}RE-001`;
+  // UN SEUL CONDUCTEUR PAR JOUR, et ce n'est pas un detail de realisme :
+  // U5.2 ne compte le carburant que pour ceux qui prennent le volant. Si tout
+  // le monde etait marque « mit Auto », le poste serait multiplie par la
+  // taille de l'equipe — et le total aurait l'air precis. Un semis ou tout le
+  // monde conduit ne testerait donc pas la regle, il la contournerait.
+  const tage = [
+    { d: 0, uhr: "06:00-14:30", leute: ["Alpha", "Bravo", "Charlie"], fahrer: "Alpha" },
+    { d: 1, uhr: "06:00-16:00", leute: ["Alpha", "Delta", "Echo"], fahrer: "Delta" },
+    { d: 2, uhr: "22:00-06:00", leute: ["Bravo", "Foxtrot"], fahrer: "Bravo" },
+  ];
+  // UNE LIGNE OUVERTE PAR JOUR : fonction posee, nom vide. C'est CE motif que
+  // `offeneFunktion` cherche pour savoir quel Schein l'assistant doit exiger.
+  // Sans lui, aucune fonction n'est « voulue », donc aucun filtre ne
+  // s'applique, et la liste montre tout le monde — ce qui ressemble a un
+  // filtre casse alors que c'est un poste qui n'a jamais ete ouvert.
+  // Les fonctions ouvertes ALTERNENT SIPO / SAKRA : c'est la seule facon de
+  // verifier que la liste change VRAIMENT selon ce qu'on demande.
+  const offen = { 0: "100 SI", 1: "150 SA", 2: "100 SI" };
+  const maxP = 4;
+  for (let i = 0; i < maxP; i++) b.pers.push({ perDay: Array(7).fill(null).map(() => leereZelle()) });
+  for (const t of tage) {
+    b.titles[t.d] = SAAT_BAUSTELLE;
+    b.days[t.d] = { ...b.days[t.d], uhrzeit: t.uhr, kunde: `${P}Kunde`, anr: `${P}A-${100 + t.d}` };
+    t.leute.forEach((code, i) => {
+      const l = SAAT_LEUTE.find((x) => x.code === code);
+      b.pers[i].perDay[t.d] = {
+        ...leereZelle(), funktion: l.fn,
+        gemeldet: saatName(code), maId: saatId(code),
+        auto: code === t.fahrer ? "x" : "",
+      };
+    });
+    // la 4e ligne : le poste a pourvoir de ce jour.
+    b.pers[3].perDay[t.d] = { ...leereZelle(), funktion: offen[t.d] };
+  }
+  return b;
+}
+
+/** L'index du bloc semé dans une semaine — `-1` s'il n'y est pas.
+ *  On reconnaît par le TITRE, pas par la position : une semaine où quelqu'un
+ *  a inséré un chantier avant le nôtre décalerait tous les index, et une
+ *  purge par position effacerait le travail de quelqu'un d'autre. */
+export const saatBlockIndex = (week) =>
+  ((week && week.blocks) || []).findIndex(
+    (b) => b && (b.titles || []).some((t) => clean(t) === SAAT_BAUSTELLE));
+
+// ------------------------------------------------------------
+//  3. LES DISTANCES — ET LA GARDE QUI COMPTE LE PLUS
+// ------------------------------------------------------------
+/** Les paires à écrire : chaque personne semée vers la Baustelle semée.
+ *  RIEN d'autre. `von` et `nach` sont les ADRESSES, comme `distanzSchluessel`
+ *  l'exige — et les deux sont des adresses `P-` par construction, puisque
+ *  `SAAT_ADRESSE` n'appartient à aucune Baustelle réelle et que les adresses
+ *  des semés n'appartiennent à personne. */
+export function saatDistanzen({ am = "" } = {}) {
+  return SAAT_LEUTE.map((l) => ({
+    kriterien: { art: MATRIX_ART.MA_BAU, von: l.ort, nach: SAAT_ADRESSE },
+    eintrag: {
+      km: l.km,
+      // `route` -> `gemessen` : c'est ce que le runner geo produirait, donc
+      // c'est le chemin nominal qu'on veut exercer. Une `luftlinie` serait
+      // `geschaetzt`, `darfRanken` la refuserait, et on testerait le REFUS
+      // au lieu du calcul. Les deux chemins comptent — celui-ci d'abord.
+      lage: DISTANZ_LAGE[DISTANZ_QUELLE.ROUTE],
+      quelle: DISTANZ_QUELLE.ROUTE,
+      am: am || isoDay(new Date()),
+    },
+  }));
+}
+
+/** Les adresses du semis, pour reconnaître ses clés à la purge. */
+export const saatAdressen = () => [SAAT_ADRESSE, ...SAAT_LEUTE.map((l) => l.ort)];
+
+export async function distanzenSaen(akteur = "saat") {
+  return distanzRepository.setzenViele(saatDistanzen(), akteur);
+}
+
+/** La purge des distances : une clé part si elle mentionne une adresse du
+ *  semis. On compare sur la clé NORMALISÉE produite par `distanzSchluessel`,
+ *  jamais sur le texte brut — la normalisation (casse, espaces) est la même
+ *  qui a servi à écrire, sinon on laisserait des cases derrière. */
+export async function distanzenPurgieren(akteur = "saat") {
+  const teile = saatAdressen().map((a) =>
+    clean(a).toLowerCase().replace(/\s+/g, " "));
+  return distanzRepository.entfernenWo((k) => {
+    const bas = String(k).toLowerCase();
+    return teile.some((t) => bas.includes(t.slice(0, 24)));
+  }, akteur);
+}
+
+// ------------------------------------------------------------
+//  4. LES HEURES RÉELLES (Ist) — LE BIAIS EST VOULU
+// ------------------------------------------------------------
+/** `state:ist` est clé par l'`id` d'Einsatz, celui que `weekEinsaetze`
+ *  fabrique : `${week.tag}_${bi}_${d}_${pi}`.
+ *
+ *  ON SÈME UN BIAIS DÉLIBÉRÉ : chaque journée déborde de 20 à 45 minutes.
+ *  U8.2 ne parle qu'à partir de 5 échantillons concordants à 70 % et au-delà
+ *  de 5 % d'écart — un semis « réaliste » et symétrique ne franchirait aucun
+ *  de ces seuils, et l'écran afficherait `zu_wenige_proben`. On veut voir la
+ *  phrase que personne n'a encore vue : « systematisch zu knapp geplant ». */
+export function saatIst(weekTag, bi) {
+  const plus = { 0: 25, 1: 40, 2: 20 };
+  const ist = {};
+  const bloc = saatBlock();
+  for (const d of [0, 1, 2]) {
+    const [von, bis] = String(bloc.days[d].uhrzeit).split("-");
+    const [h, m] = bis.split(":").map(Number);
+    const fin = new Date(2000, 0, 1, h, m + plus[d]);
+    const bisNeu = `${String(fin.getHours()).padStart(2, "0")}:${String(fin.getMinutes()).padStart(2, "0")}`;
+    for (let pi = 0; pi < 3; pi++) {
+      if (!clean(bloc.pers[pi].perDay[d].gemeldet)) continue;
+      ist[`${weekTag}_${bi}_${d}_${pi}`] = { von, bis: bisNeu, st: "ok", quelle: "saat" };
+    }
+  }
+  return ist;
+}
+
+/** Retire du `ist` toutes les clés du bloc semé. On reconstruit les clés au
+ *  lieu de deviner : une clé mal devinée laisserait une mesure orpheline
+ *  qui ferait mentir U8.1 sur une semaine qui n'existe plus. */
+export function istOhneSaat(ist, weekTag, bi) {
+  const weg = new Set(Object.keys(saatIst(weekTag, bi)));
+  const out = {};
+  for (const k of Object.keys(ist || {})) if (!weg.has(k)) out[k] = ist[k];
+  return out;
+}
+
+// ------------------------------------------------------------
+//  5. LE LOGEMENT
+// ------------------------------------------------------------
+/** Une Unterkunft `P-`, ses occupants, son loyer. Les trois personnes les
+ *  plus éloignées y dorment — les proches n'en ont pas besoin, et c'est cette
+ *  asymétrie qui permet de voir `maBedarfStufe` répondre autre chose que
+ *  « pruefen » pour tout le monde. */
+export const SAAT_UNTERKUNFT = {
+  name: `${P}Haus Alzey`,
+  adresse: `Nibelungenstr. 14, 55232 Alzey`,
+  baustelle: SAAT_BAUSTELLE,
+  plaetze: 4,
+  kostenMonat: 1200,
+  typ: "Wohnung",
+  status: "Aktiv",
+};
+export const SAAT_BEWOHNER = ["Charlie", "Delta", "Echo"];
+
+export const saatBelegung = (code, von, bis) => ({
+  id: uid(), maId: saatId(code), name: saatName(code), von, bis,
+});
+
+// ------------------------------------------------------------
+//  6. LE REGISTRE (I5)
+// ------------------------------------------------------------
+/** Ce que le semis a créé, en clair. Un semis dont on ne peut pas énumérer
+ *  les traces n'est pas nettoyable : on ne saurait pas quoi chercher, et
+ *  « je crois que c'est tout » n'est pas une réponse quand il s'agit d'une
+ *  base de production. */
+export function saatRegister({ weekTag = "", bi = null } = {}) {
+  return {
+    praefix: P,
+    mitarbeiter: SAAT_LEUTE.map((l) => ({ id: saatId(l.code), name: saatName(l.code) })),
+    baustelle: SAAT_BAUSTELLE,
+    woche: weekTag || null,
+    blockIndex: bi,
+    distanzen: saatDistanzen().length,
+    istSchluessel: (weekTag && bi != null) ? Object.keys(saatIst(weekTag, bi)) : [],
+    unterkunft: SAAT_UNTERKUNFT.name,
+    bewohner: SAAT_BEWOHNER.map(saatName),
+  };
+}
+
+// ------------------------------------------------------------
+//  8. LES SCHEINE — ET POURQUOI ILS SONT ASYMETRIQUES
+// ------------------------------------------------------------
+/** Exigence du 15.08 : « si un SIPO est voulu, ca ne doit montrer que les
+ *  SIPO ; si c'est un SAKRA, que les SAKRA ».
+ *
+ *  Un semis ou TOUT LE MONDE aurait tous les titres ne prouverait rien : le
+ *  filtre laisserait passer tout le monde, et on verrait la meme liste
+ *  qu'aujourd'hui en croyant qu'elle est filtree. Il faut donc que chaque
+ *  fonction ait des porteurs ET des non-porteurs.
+ *
+ *  La repartition est choisie pour couvrir les TROIS verdicts de
+ *  `qualifikationFuer` — `ja`, `fehlt`, `abgelaufen` — parce que le troisieme
+ *  est celui qu'on oublie : un titre perime n'est pas un titre manquant, et
+ *  quelqu'un dont le SAKRA a expire hier ne doit pas se retrouver propose
+ *  comme s'il ne s'etait rien passe.
+ *
+ *    Alpha    SIPO valable        -> propose pour 100, exclu de 150
+ *    Bravo    SIPO valable        -> propose pour 100, exclu de 150
+ *    Charlie  SAKRA valable       -> exclu de 100, propose pour 150/175
+ *    Delta    SAKRA valable       -> exclu de 100, propose pour 150/175
+ *    Echo     SIPO valable        -> propose pour 100, exclu de 150
+ *    Foxtrot  SAKRA PERIME        -> ni l'un ni l'autre : `abgelaufen`
+ */
+export const SAAT_SCHEINE = [
+  { code: "Alpha", schein: "SIPO", jahre: 2 },
+  { code: "Bravo", schein: "SIPO", jahre: 3 },
+  { code: "Charlie", schein: "SAKRA", jahre: 2 },
+  { code: "Delta", schein: "SAKRA", jahre: 4 },
+  { code: "Echo", schein: "SIPO", jahre: 1 },
+  { code: "Foxtrot", schein: "SAKRA", jahre: -1 },   // perime : le cas oublie
+];
+
+export function saatQualis(heute = new Date()) {
+  const h = heute instanceof Date ? heute : new Date(heute);
+  return SAAT_SCHEINE.map((q) => {
+    const d = new Date(h.getFullYear() + q.jahre, h.getMonth(), h.getDate());
+    return {
+      id: `p-schein-${q.code.toLowerCase()}`,
+      maId: saatId(q.code),
+      name: q.schein,
+      ablauf: isoDay(d),
+      von: "Saat",
+    };
+  });
+}
+
+export const qualisMitSaat = (qualis, heute) => {
+  const hab = new Set((qualis || []).map((q) => q && q.id));
+  return [...(qualis || []), ...saatQualis(heute).filter((q) => !hab.has(q.id))];
+};
+
+export const qualisOhneSaat = (qualis) => {
+  const weg = new Set(saatQualis().map((q) => q.id));
+  return (qualis || []).filter((q) => !(q && weg.has(q.id)));
+};
+
+// ------------------------------------------------------------
+//  9. LA CHAINE PERMIS -> VEHICULE -> CONSOMMATION -> COUT COMPARABLE
+// ------------------------------------------------------------
+/** POURQUOI CETTE CHAINE ENTIERE, ET PAS UN RACCOURCI.
+ *
+ *  L'optimiseur (U9.1) exige un cout `vergleichbar`, donc un total dont
+ *  AUCUN poste n'est `geschaetzt` — `darfRanken` refuse le reste. Or la
+ *  consommation d'un vehicule tombe en `geschaetzt` des qu'on se rabat sur la
+ *  moyenne maison. Il faut donc un vehicule dont la FICHE porte sa
+ *  consommation.
+ *
+ *  Mais on ne peut pas attribuer un vehicule a quelqu'un sans permis : c'est
+ *  la decision JOSAN-P1-033, et elle est bonne. Semer le vehicule en
+ *  court-circuitant cette porte fabriquerait un etat que l'application ne
+ *  sait pas atteindre — on testerait un monde qui n'existe pas.
+ *
+ *  On seme donc le permis d'abord. Et ce faisant, on teste la chaine reelle :
+ *  permis -> attribution -> consommation de la fiche -> Kraftstoff berechnet
+ *  -> total comparable -> l'optimiseur peut enfin parler.
+ */
+export const SAAT_FAHRER = ["Alpha", "Bravo", "Delta"];
+
+export const saatFuehrerschein = (heute = new Date()) => {
+  const h = heute instanceof Date ? heute : new Date(heute);
+  const bis = new Date(h.getFullYear() + 5, h.getMonth(), h.getDate());
+  return { nummer: "P-FS-0000", klassen: "B", gueltigBis: isoDay(bis) };
+};
+
+/** Un vehicule par conducteur. Consommations DIFFERENTES a dessein : deux
+ *  vehicules identiques rendraient le poste Kraftstoff insensible au choix du
+ *  conducteur, et l'optimiseur n'aurait rien a arbitrer. */
+export const SAAT_FAHRZEUGE = [
+  { code: "Alpha", kennzeichen: "P-SA 1001", verbrauch: 6.4, name: `${P}Kombi` },
+  { code: "Bravo", kennzeichen: "P-SA 1002", verbrauch: 8.9, name: `${P}Transporter` },
+  { code: "Delta", kennzeichen: "P-SA 1003", verbrauch: 11.2, name: `${P}Bus` },
+];
+
+/** Le cout de POSSESSION d'un vehicule, par jour. Amortissement, assurance,
+ *  entretien : ces charges courent que le vehicule roule ou non — les
+ *  rapporter au jour, et non au kilometre, est ce que fait n'importe quelle
+ *  comptabilite. Une valeur plausible pour un utilitaire d'entreprise. */
+export const SAAT_FAHRZEUG_KOSTEN_TAG = 24;
+
+// ------------------------------------------------------------
+//  7. LA GARDE DE VISIBILITE
+// ------------------------------------------------------------
+/** Le panneau de semis n'apparait qu'avec `?saat=1`. Ce n'est pas une
+ *  securite — c'est une barriere d'INTENTION : un bouton range dans un menu
+ *  finit par etre clique, un parametre d'URL ne se tape pas par hasard.
+ *  La garde vit ici, pas dans le composant : un fichier de composant qui
+ *  exporte aussi des fonctions casse le rafraichissement a chaud. */
+export function saatSichtbar() {
+  try {
+    return typeof window !== "undefined"
+      && new URLSearchParams(window.location.search).get("saat") === "1";
+  } catch { return false; }
+}

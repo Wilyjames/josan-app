@@ -28,7 +28,7 @@ import OfflineLeiste from "../components/OfflineLeiste.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";
 // U0.1 — l'identifiant sur la Schicht. Le monolithe n'appelle que : il ne
 // décide ni quel identifiant écrire, ni comment lire une cellule ancienne.
-import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , scoreBeitraege , schichtKosten, kostenText, kostenZeilen, LAGE , optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, systematischeFehler, ACHSE, ACHSE_LABEL , aktion, AKTION_ART, simulationAnlegen, simulationMarkieren, uebernahmePlan, uebernahmeBericht, nurLesefaehigkeiten , STRATEGIE, STRATEGIE_LABEL, gewichteFuer , gewichteBasis } from "../modules/einsatzsteuerung/logic.js";
+import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , scoreBeitraege , schichtKosten, kostenText, kostenZeilen, LAGE , optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, systematischeFehler, ACHSE, ACHSE_LABEL , aktion, AKTION_ART, simulationAnlegen, simulationMarkieren, uebernahmePlan, uebernahmeBericht, nurLesefaehigkeiten , STRATEGIE, STRATEGIE_LABEL, gewichteFuer , gewichteBasis , verbrauchJe100, kraftstoffKosten, planungsDistanz, MATRIX_ART } from "../modules/einsatzsteuerung/logic.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";
@@ -80,6 +80,9 @@ import { abwesenheitsImpakt, schichtAenderungsImpakt } from "../lib/impakt.js";
 // n°92 : la démo respecte TOUTES les fonctionnalités — seeds des modules
 // qui restaient vides au banc (Unterkunft, Fahrgemeinschaft, Büro, LN-Klärung).
 import { seedeDemoUnterkunft } from "../modules/unterkunft/repository.js";
+import { distanzRepository, DISTANZ_QK } from "../modules/einsatzsteuerung/repository.js";
+import SaatPanel from "../modules/einsatzsteuerung/components/SaatPanel.jsx";
+import { saatSichtbar } from "../modules/einsatzsteuerung/saat.js";
 import { seedeDemoFahrgemeinschaft } from "../modules/fahrgemeinschaft/repository.js";
 import { seedeDemoBuero } from "../modules/lohn/buero.js";
 import { vmaRegel } from "../modules/lohn/nachweis.js";
@@ -1931,7 +1934,7 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
 // comparatif de strategie (U7.1) : deux 10 recopies auraient diverge au
 // premier reglage, et la puce aurait juge un ecran qui n'existe plus.
 const VU_KANDIDATEN=10;
-function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise,conf,antraege,toast,fin,fuelwk,drole,verf,ist,qualis,lnState,setLnState,rechnreg,planZiel,setStammdaten}){
+function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise,conf,antraege,toast,fin,fuelwk,drole,verf,ist,qualis,lnState,setLnState,rechnreg,planZiel,setStammdaten,setIst,setQualis}){
   const[newMon,setNewMon]=useState("");
   const[freiOpen,setFreiOpen]=useState({});
   // E2 : quel candidat a son detail de score ouvert (un seul a la fois).
@@ -1989,6 +1992,14 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // REVUE 08.08 (§3.1) : sans les Zuordnungen, « places libres » compterait
   // les lits promis à une autre Baustelle — on proposerait une solution qui
   // n'existe pas. Mieux vaut ne rien proposer que proposer du vide.
+  // U4.3 · LA MATRICE A ENFIN UN ENDROIT OU VIVRE.
+  // `vw.distanzMatrix` n'a JAMAIS existe : `useVerwaltung()` ne rend pas ce
+  // champ. Le `|| {}` en faisait un objet vide a chaque rendu, donc
+  // `planungsDistanz` repondait toujours « Entfernung nicht berechnet » — et
+  // le motif avait l'air d'un manque de donnees alors que c'etait un manque
+  // de MAGASIN. Six unites inertes pour un champ qui n'existait pas.
+  const distQ=useQuery({queryKey:DISTANZ_QK,queryFn:()=>distanzRepository.lesen()});
+  const distanzMatrix=distQ.data||{};
   const ukZuordQ=useQuery({queryKey:["unterkunft","zuordnungen"],
     queryFn:()=>unterkunftZuordnungRepository.liste()});
   const ukZuordnungen=ukZuordQ.data||[];
@@ -2008,7 +2019,17 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       return clean(pd.gemeldet)||clean(pd.abgerechnet)||clean(pd.funktion);});
     if(!team.length)return null;
     const vma=vmaRegel(data.stammdaten);
-    const jt=new Date(dd+"T00:00:00");
+    // `dd` ARRIVE ICI COMME OBJET Date, pas comme chaine ISO — les deux
+    // appelants passent `dayDate(...)`. `dd+"T00:00:00"` concatenait donc
+    // « Mon Aug 03 2026 … T00:00:00 », soit une Date invalide, donc
+    // `tageImMonat` = NaN, donc un montant NaN.
+    //
+    // ET LE PIRE N'ETAIT PAS LE NaN. `schichtKosten` traite un montant non
+    // fini comme inconnu — mais il reprend MON motif, qui disait
+    // « Monatsmiete auf die Tage des Monats verteilt ». L'ecran affichait donc
+    // « unbekannt » avec l'explication d'un calcul QUI N'AVAIT PAS EU LIEU.
+    // Un motif de reussite colle sur un echec : le lecteur croit comprendre.
+    const jt=new Date(dd);
     const tageImMonat=new Date(jt.getFullYear(),jt.getMonth()+1,0).getDate();
     // L'HORAIRE VIT SUR LE JOUR DU BLOC, pas sur la cellule de la personne —
     // `weekEinsaetze` le lit ainsi (woche.js:245). Ma premiere version cherchait
@@ -2019,6 +2040,13 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const[vonB,bisB]=splitUhrzeit(((b.days&&b.days[d])||{}).uhrzeit);
     const minB=(vonB&&bisB)?netMinutes(vonB,bisB):0;
     let lohnS=0,vmaS=0,ukS=0,ukTreffer=0,satzTreffer=0;
+    // U5.2/U5.3 · LE KRAFTSTOFF, ENFIN CALCULABLE.
+    // Il ne l'etait pas parce que la matrice n'avait aucun magasin — pas
+    // parce que la regle manquait. Trois faits sont necessaires et tous
+    // existent maintenant : la distance (U4.3), la consommation (U5.2) et le
+    // prix au litre. Il en manque un, le poste sort du total en le disant.
+    const preisL=+data.stammdaten.preis||0;
+    let kmS=0,fahrer=0,fzVerbrauch=null;
     team.forEach(p=>{
       const pd=p.perDay[d];const m=personDerZelle(data.stammdaten,pd).ma;if(!m)return;
       const satz=rateFor(data.stammdaten,m.id,pd.funktion)||0;
@@ -2027,7 +2055,37 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       if(minB>=(+vma.abStunden||8)*60)vmaS+=(+vma.satz||0);
       const t=maUnterkunftAm(unterkuenfte,m.id,dd);
       if(t){ukTreffer++;ukS+=(kostenJeKopf(t.unterkunft,dd,ukZuordnungen)||0)/tageImMonat;}
+      // SEULS CEUX QUI CONDUISENT consomment. Compter le trajet de chaque
+      // passager multiplierait le carburant par la taille de l'equipe — et le
+      // total aurait l'air precis. La colonne « mit Auto » existe depuis
+      // toujours ; c'est elle qui dit qui prend le volant.
+      if(!isX(pd.auto))return;
+      const dist=planungsDistanz(distanzMatrix,
+        {art:MATRIX_ART.MA_BAU,von:m.start,nach:b.addr});
+      if(dist.km==null)return;
+      fahrer++;kmS+=dist.km*2;   // aller-retour : la personne rentre le soir
+      // LA CONSOMMATION DU VEHICULE REEL D'ABORD. `verbrauchJe100` classe la
+      // moyenne maison en `geschaetzt`, et `darfRanken` la refuse — un total
+      // bati dessus ne departagera jamais rien. La fiche du vehicule, elle,
+      // est `berechnet`. On la cherche donc avant de se rabattre.
+      const fz=(fpk.fahrzeuge||[]).find(f=>f&&f.mitarbeiterId===m.id);
+      if(fz&&+fz.verbrauch>0&&fzVerbrauch==null)fzVerbrauch=fz;
     });
+    // U5.1 · LE FAHRZEUGANTEIL. Le motif standard dit « Kein Kostenmodell fuer
+    // diese Funktion » : l'app affirme donc depuis toujours qu'un modele de
+    // couts DEVRAIT exister. Il n'existait pas — comme la matrice, c'etait un
+    // magasin manquant, pas une regle manquante.
+    //
+    // Le modele le plus petit qui soit honnete : un COUT JOURNALIER PAR
+    // VEHICULE, regle une fois (`sd.fahrzeugKostenTag`), multiplie par le
+    // nombre de vehicules engages ce jour-la. Amortissement, assurance et
+    // entretien sont des charges de POSSESSION : elles courent que le vehicule
+    // roule ou non, donc les rapporter au jour et non au kilometre est ce que
+    // fait n'importe quelle comptabilite.
+    // Non regle -> 0 -> le poste reste inconnu AVEC son motif. On n'invente
+    // aucun chiffre : on ouvre la case, on ne la remplit pas d'office.
+    const fzTag=+data.stammdaten.fahrzeugKostenTag||0;
+    const autosAmTag=team.filter(p=>isX(p.perDay[d].auto)).length;
     return{team,kosten:schichtKosten({
       // DEUX RAISONS DE NE PAS SAVOIR, DEUX MOTIFS DISTINCTS — et dans les deux
       // cas le poste sort du total en se faisant NOMMER, au lieu de valoir zero
@@ -2037,13 +2095,38 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       ...(minB&&satzTreffer?{lohn:{betrag:lohnS,lage:LAGE.BERECHNET}}
         :(!minB?{lohn:{betrag:null,grund:tt("Arbeitszeit unbekannt")}}:{})),
       ...(minB?{vma:{betrag:vmaS,lage:LAGE.BERECHNET}}:{}),
-      // GESCHAETZT, et pas BERECHNET : `kostenJeKopf` rend un loyer MENSUEL. Le
-      // poser tel quel sur une journee multipliait le poste par ~30 ; le diviser
-      // par les jours du mois est juste, mais ca reste une repartition, pas une
-      // mesure. LAGE_RANG fait alors descendre le TOTAL a geschaetzt, et
-      // darfRanken lui interdit de departager — ce qui est exactement vrai.
-      ...(ukTreffer?{unterkunft:{betrag:ukS,lage:LAGE.GESCHAETZT,
+      // CORRECTION DE MA PROPRE CLASSIFICATION. J'avais mis GESCHAETZT en
+      // raisonnant « une repartition n'est pas une mesure ». L'enumeration
+      // tranche autrement, et elle a raison : `GESCHAETZT` y est defini comme
+      // « moyenne maison ». Or ce nombre n'est la moyenne de rien — c'est LE
+      // loyer de CETTE Unterkunft, divise par SES occupants et par les jours
+      // reels du mois. Trois grandeurs exactes et une regle enoncee : c'est un
+      // calcul.
+      //
+      // La consequence n'etait pas theorique. `darfRanken(geschaetzt)` vaut
+      // false, donc le TOTAL cessait d'etre `vergleichbar` (LAGE_RANG prend le
+      // minimum), donc `bewertbarkeit` refusait chaque Schicht, donc
+      // l'optimiseur ne pouvait RIEN proposer — jamais, pour personne qui
+      // dort quelque part. Une prudence de trop, et une unite entiere se tait.
+      // ON NE POSE LA BRIQUE QUE SI LE NOMBRE EST FINI. Sinon on laisse
+      // `schichtKosten` mettre SON motif standard (« Keine Unterkunft
+      // zugeordnet ») : un motif qui explique COMMENT on a calcule n'a rien
+      // a faire sur un poste qu'on n'a pas su calculer.
+      ...(ukTreffer&&Number.isFinite(ukS)?{unterkunft:{betrag:ukS,lage:LAGE.BERECHNET,
         grund:tt("Monatsmiete auf die Tage des Monats verteilt")}}:{}),
+      // `kraftstoffKosten` rend un POSTE deja juge (montant, lage, motif) ;
+      // `schichtKosten` attend une brique brute. On lui repasse donc les trois
+      // champs plutot que de recopier sa logique de motifs — deux endroits qui
+      // decident « pourquoi on ne sait pas » auraient fini par ne plus dire
+      // la meme chose.
+      ...(fzTag>0&&autosAmTag?{fahrzeug:{betrag:Math.round(fzTag*autosAmTag*100)/100,
+        lage:LAGE.BERECHNET}}:{}),
+      ...(fahrer?(()=>{const verbrauch=verbrauchJe100({fahrzeug:fzVerbrauch,
+        hausmittel:+data.stammdaten.verbrauch||0});
+        const kp=kraftstoffKosten({km:kmS,
+        kmLage:LAGE.GEMESSEN,verbrauch,preisJeLiter:preisL});
+        return kp.betrag==null?{kraftstoff:{betrag:null,grund:kp.grund}}
+          :{kraftstoff:{betrag:kp.betrag,lage:kp.lage,grund:kp.grund}};})():{}),
     })};
   };
   // Konzept 07.08 §7 : la 🏠 a QUATRE états — vorhanden · fehlt · Prüfung ·
@@ -2205,9 +2288,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // que la file de remplissage n'est pas branchee — et l'ecran le DIT
     // (« Entfernung nicht berechnet ») au lieu d'afficher un 0 km qui se
     // multiplierait par un tarif kilometrique.
-    distanzMatrix:vw.distanzMatrix||{},
+    distanzMatrix,
   }),[data.stammdaten,vw.maDokumente,vw.dokumentTypen,vw.maFunktionen,
-    antraege,vw.schulungen,verf,qualis,arbzg,unterkuenfte,vw.distanzMatrix]);
+    antraege,vw.schulungen,verf,qualis,arbzg,unterkuenfte,distanzMatrix]);
   useEffect(()=>{
     if(openBi!=null){setBannerVeraltet(true);return;}   // un Kasten est ouvert : on ne touche a rien
     setBannerZeilen(week?qualitaetsZeilen(wochenBefund(planKontext,week)):[]);
@@ -3479,6 +3562,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         Aucun historique n est encore enregistre : `baremAnzeige([])` le DIT
         (« Kein Barème hinterlegt — Standardgewichte ») au lieu d inventer un
         barème que personne n a choisi. */}
+    {saatSichtbar()&&<SaatPanel data={data} setStammdaten={setStammdaten} week={week}
+      wi={wi} updateWeek={updateWeek} ist={ist} setIst={setIst}
+      qualis={qualis} setQualis={setQualis} toast={toast}/>}
     {(()=>{
       const b=baremAnzeige([],isoDay(new Date()),tt);
       return(<div className="geld-banner no-print" style={{display:"flex",flexWrap:"wrap",gap:8,alignItems:"center"}}>
@@ -3538,8 +3624,17 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         <b>{tt("Optimierbar")}</b>
         <span className="fns" style={{color:o.bewertbar.length?C.green:C.slate}}>
           {o.bewertbar.length} / {o.gesamt}</span>
-        {rep.map((r,i)=>(<span key={i} className="wchip" title={tt(r.grund)}>
-          {`${r.anzahl}× ${tt(r.name)}`}</span>))}
+        {/* DEUX PUCES « Unterkunft » COTE A COTE, mesure a l'ecran : le meme
+            poste manque pour DEUX raisons differentes (pas de logement
+            attribue / pas de contrat). `reparaturenListe` groupe bien par
+            `nom|motif` — c'est l'AFFICHAGE qui n'en montrait que le nom, et
+            deux puces jumelles se lisent comme un bug de comptage.
+            Quand un nom revient, il porte donc son motif : c'est ce qui
+            distingue deux reparations differentes, et c'est justement ce que
+            ce bandeau existe pour dire. */}
+        {(()=>{const compte={};rep.forEach(r=>{compte[r.name]=(compte[r.name]||0)+1;});
+          return rep.map((r,i)=>(<span key={i} className="wchip" title={tt(r.grund)}>
+            {`${r.anzahl}× ${tt(r.name)}${compte[r.name]>1?" — "+tt(r.grund):""}`}</span>));})()}
         {!rep.length&&o.bewertbar.length===o.gesamt&&
           <span className="fns" style={{color:C.green}}>{tt("nichts zu reparieren")}</span>}
       </div>);
