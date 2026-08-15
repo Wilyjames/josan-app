@@ -4259,3 +4259,88 @@ de coder *quel* poids chaque stratégie privilégie, soit une seconde source de
 vérité sur les poids.
 
 **PASS-JOUÉ** — les trois stratégies jouées en production, un geste par appel.
+
+---
+
+## La matrice n'avait pas de magasin — et la campagne s'est trompée d'obstacle
+
+`planungsKontext` recevait `distanzMatrix: vw.distanzMatrix || {}`. Or
+`useVerwaltung()` ne retourne **aucun** champ `distanzMatrix` — il n'existe
+nulle part, sous aucune clé. La valeur était `{}` à chaque rendu, depuis
+toujours, et le `|| {}` rendait le manque **invisible** : une matrice vide a
+l'air d'une matrice qu'on n'a pas encore remplie.
+
+> J'ai passé des heures à écrire que six unités attendaient une **décision géo**.
+> Elles attendaient une **table**.
+
+C'est la quatrième famille de défaut sous sa forme la plus pure : le code lit
+un champ qui n'a jamais existé, et son garde-fou déguise l'absence en état
+légitime.
+
+### Le semis, et ses trois règles
+
+Neuf unités étaient muettes faute de **faits**. `saat.js` les fabrique, sous
+trois règles écrites dans le fichier : tout porte le préfixe `P-` (on efface ce
+qui est **nommé**, pas ce qu'on croit avoir créé) ; additif, jamais destructif ;
+et **les distances ne relient que des adresses `P-`** — une distance inventée
+entre deux adresses réelles ferait partir de vraies personnes sur le mauvais
+chantier.
+
+Le panneau vit derrière `?saat=1`, et **dans l'app** plutôt que dans la console :
+un semis lancé depuis la console passe par une seconde instance des modules — la
+base reçoit les écritures, l'état React ne bouge pas, et on croit tester
+l'application alors qu'on teste un double.
+
+### La chaîne qu'on ne coupe pas
+
+Un coût devient comparable seulement si aucun poste n'est `geschaetzt`. La
+consommation moyenne maison l'est ; celle d'une **fiche** ne l'est pas. Une
+fiche suppose un véhicule attribué. Une attribution suppose un permis valable
+(JOSAN-P1-033). Le semis pose donc **permis → véhicule → attribution**, dans cet
+ordre. Le court-circuiter aurait fabriqué un état que l'application ne sait pas
+atteindre : on aurait testé un monde qui n'existe pas.
+
+| avant | après |
+|---|---|
+| `ca. 165.00 EUR, ohne Fahrzeuganteil, Unterkunft, Kraftstoff` | **`607.72 EUR`** — cinq postes connus, ni « ca. » ni « ohne » |
+| `Optimierbar 0 / 7` | `Optimierbar 3 / 7`, trois propositions |
+| `0 / 5 gemessen · keine Ist-Zeiten` | `Stunden unterschätzt um 5.2 % (8 Messungen) · ✎ ×1.052` |
+
+### Quatre fautes de moi, toutes trouvées à l'écran ou par un banc
+
+1. **`dd` est un objet `Date`, pas une chaîne ISO.** `new Date(dd+"T00:00:00")`
+   donnait une date invalide → NaN. Mais le pire n'était pas le NaN :
+   `schichtKosten` traite un montant non fini comme inconnu **et reprend mon
+   motif**. L'écran affichait « unbekannt — Monatsmiete auf die Tage des Monats
+   verteilt » : l'explication d'un calcul **qui n'avait pas eu lieu**, collée sur
+   son échec.
+2. **J'avais classé l'Unterkunft en `GESCHAETZT`**, en raisonnant « une
+   répartition n'est pas une mesure ». L'énumération tranche autrement :
+   `GESCHAETZT` y est défini comme *moyenne maison*. Ce nombre n'est la moyenne
+   de rien. Et `darfRanken(geschaetzt)` vaut `false` — donc l'optimiseur ne
+   pouvait **rien** proposer pour quiconque dort quelque part. Une prudence de
+   trop, et une unité se tait.
+3. **J'ai réécrit `systematikText` à la main**, en perdant l'ampleur du biais :
+   5 % et 40 % s'écrivaient pareil. G1, que je venais d'invoquer toute la journée.
+4. **`prompt()` pour demander un motif** — rattrapé par le banc n°124. La maison
+   a `frage()`, avec champ obligatoire intégré.
+
+### L'exigence du 15.08 : filtrer par Schein
+
+Le filtre **existait** mais ne pouvait rien faire : aucun Schein enregistré, et
+aucun poste **ouvert** — `offeneFunktion` cherche une ligne à fonction posée et
+nom vide, motif absent du plan réel. Les Scheine semés sont **asymétriques** à
+dessein : si tout le monde a tous les titres, le filtre laisse tout passer et on
+voit la même liste en croyant qu'elle est filtrée.
+
+> `Schein für 100 SI · 70 ohne Schein ausgeblendet` → **P-Echo**
+> `Schein für 150 SA · 70 ausgeblendet · 1 Schein abgelaufen: P-Foxtrot` → **P-Charlie**
+
+Le titre **périmé** est nommé, pas silencieusement écarté — c'est le verdict
+qu'on oublie, et celui qui compte le jour d'un contrôle.
+
+### Purge
+
+Six lignes, vérifiées après rechargement complet **et** en production : matrice
+`0`, `ist` `0`, aucune trace `P-*`, et les bandeaux retombés sur leurs états
+« inconnu » motivés. Le semis reste dans le dépôt, prêt à rejouer.
