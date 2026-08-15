@@ -3514,3 +3514,90 @@ changement soit une décision et non un glissement.
 C'est la même exigence que le barème de E7, appliquée aux seuils de E8 :
 > Un nombre qui décide et qu'on ne peut pas retrouver n'est pas un réglage,
 > c'est une opinion enterrée dans du code.
+
+---
+
+# E9 — L'OPTIMISEUR
+
+## U9.1 — ce qui n'est pas évaluable ne s'optimise pas
+
+Un optimiseur qui accepte des données trouées produit des **économies
+imaginaires** : il proposera de déplacer quelqu'un « pour économiser 40 € »
+alors que le 40 € vient d'un poste manquant compté zéro. **Et comme le chiffre
+est précis, il sera cru.**
+
+Toute la campagne avait construit de quoi refuser ça : `schichtKosten` (U5.1)
+rendait déjà `vollstaendig`, `vergleichbar` et `fehlend[]`. **Rien à
+réinventer — seulement à s'en servir comme d'une porte.**
+
+Le piège précis que ferme F2 : un total troué **affiche pourtant un montant**
+(U0.3 l'autorise). C'est `vergleichbar` qui le disqualifie — et un optimiseur
+ne fait que comparer, toute la journée.
+
+### La liste des écartés est le vrai produit de l'unité
+
+On croit que l'important est ce qui passe. C'est l'inverse : `nicht bewertbar`
+avec ses causes, **c'est la liste des réparations à faire**. Une Schicht
+écartée faute d'adresse de départ n'est pas un échec de l'optimiseur — c'est
+un travail identifié, nommé, attribuable.
+
+`reparaturenListe` les regroupe et les **compte** : « 4 × Keine Startadresse »
+se répare ; « 4 Schichten non évaluables » ne se répare pas. Même geste qu'en
+U1.5 — montrer le trou là où quelqu'un peut le combler.
+
+Un optimiseur qui ignorerait silencieusement ce qu'il ne sait pas évaluer
+ferait exactement le contraire : **il ferait disparaître le travail à faire.**
+
+**Banc `u9-1` : 8 cas.**
+
+## U9.2 — le gain ne se montre jamais seul
+
+L'exemple du contrat est choisi, et il faut le lire : **4 € contre 6
+confirmations**, c'est une mauvaise affaire, et elle ne se voit que si les
+deux nombres sont côte à côte.
+
+> Un écran qui annonce « économisez 4 € » obtiendra un clic. Le même écran qui
+> annonce « 4 € · 6 personnes à rappeler » obtiendra une hésitation. **C'est
+> l'hésitation qu'on cherche.**
+
+**« Une par une », et pourquoi.** Vingt optimisations présentées ensemble se
+lisent comme un total — « 340 € d'économies » — et on les accepte en bloc.
+Séparées, chacune doit justifier son propre coût humain. Le contrat dit « une
+par une » pour cette raison, pas pour la mise en page.
+
+**Aucune somme des gains n'est fournie**, et F6 le vérifie explicitement.
+C'est délibéré, et c'est écrit dans le code pour qu'un ajout futur soit une
+décision consciente.
+
+Trois autres décisions : un gain **non comparable** ne s'annonce pas comme
+une économie (mais les conséquences humaines, elles, restent affichées — on
+les sait) ; les personnes sont comptées **une seule fois** (retirer puis
+replacer quelqu'un n'est pas deux personnes) ; et un gain **sans
+contrepartie** le dit aussi — un gain seul se lit comme un cadeau, et un
+cadeau ne se refuse pas.
+
+**Banc `u9-2` : 8 cas.**
+
+## U9.3 — l'Einsatzleiter choisit
+
+Le contrat parle d'un **libellé de bouton**, et ce n'est pas anecdotique.
+« Résoudre automatiquement les problèmes » promet que la machine sait mieux.
+« Proposer des solutions » dit qu'elle aide. Entre les deux il n'y a qu'un
+mot, et toute la différence entre un outil et une autorité.
+
+> Un Einsatzleiter qui clique sur « résoudre automatiquement » n'a pas
+> décidé — il a accepté. Et quand la proposition était mauvaise, il devra
+> **quand même** l'expliquer à la personne qu'elle a déplacée. On ne lui rend
+> pas service en lui retirant le geste.
+
+**Mais un libellé ne garantit rien.** On pourrait écrire le bon texte et
+laisser une fonction `alleAnwenden()` à côté. La garantie est donc la même
+qu'en U6.3 : **il n'existe aucune fonction qui applique**, et F1 le vérifie
+sur les exports du module. Accepter ne fait qu'ouvrir le chemin normal
+(U6.2), qui rejouera action par action.
+
+Et **refuser est un acte aussi** : son motif est obligatoire. Un refus répété
+sur le même motif dit quelque chose du barème ou des données ; « refusé » sans
+raison n'apprend rien à personne.
+
+**Banc `u9-3` : 8 cas.** i18n : **30 traductions**.

@@ -1,6 +1,12 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Ersparnis unbekannt": "Économie inconnue",
+    "gespart": "économisés",
+    "Bestätigungen erneut einholen": "confirmations à redemander",
+    "Personen betroffen": "personnes concernées",
+    "keine Rückfragen nötig": "aucune relance nécessaire",
+    "Lösungen vorschlagen": "Proposer des solutions",
     "Anwesenheit": "Présence",
     "unterschätzt": "sous-estimé",
     "überschätzt": "surestimé",
@@ -4247,6 +4253,12 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Ersparnis unbekannt": "Saving unknown",
+    "gespart": "saved",
+    "Bestätigungen erneut einholen": "confirmations to request again",
+    "Personen betroffen": "people affected",
+    "keine Rückfragen nötig": "no follow-up needed",
+    "Lösungen vorschlagen": "Suggest solutions",
     "Anwesenheit": "Attendance",
     "unterschätzt": "underestimated",
     "überschätzt": "overestimated",
@@ -8493,6 +8505,12 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Ersparnis unbekannt": "Tasarruf bilinmiyor",
+    "gespart": "tasarruf",
+    "Bestätigungen erneut einholen": "yeniden alınacak onay",
+    "Personen betroffen": "kişi etkileniyor",
+    "keine Rückfragen nötig": "geri dönüş gerekmiyor",
+    "Lösungen vorschlagen": "Çözüm öner",
     "Anwesenheit": "Devam",
     "unterschätzt": "olduğundan az tahmin edildi",
     "überschätzt": "olduğundan fazla tahmin edildi",
@@ -12739,6 +12757,12 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Ersparnis unbekannt": "Oszczędność nieznana",
+    "gespart": "zaoszczędzone",
+    "Bestätigungen erneut einholen": "potwierdzeń do ponownego uzyskania",
+    "Personen betroffen": "osób dotkniętych",
+    "keine Rückfragen nötig": "brak potrzeby dopytywania",
+    "Lösungen vorschlagen": "Zaproponuj rozwiązania",
     "Anwesenheit": "Obecność",
     "unterschätzt": "niedoszacowany",
     "überschätzt": "przeszacowany",
@@ -16985,6 +17009,12 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Ersparnis unbekannt": "Economie necunoscută",
+    "gespart": "economisiți",
+    "Bestätigungen erneut einholen": "confirmări de cerut din nou",
+    "Personen betroffen": "persoane afectate",
+    "keine Rückfragen nötig": "nu sunt necesare reveniri",
+    "Lösungen vorschlagen": "Propune soluții",
     "Anwesenheit": "Prezență",
     "unterschätzt": "subestimat",
     "überschätzt": "supraestimat",

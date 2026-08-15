@@ -3669,3 +3669,294 @@ export function korrekturText(k, tt = (x) => x) {
   if (x.begrenzt) teile.push(tt("begrenzt — Rohwert wäre") + ` ×${x.rohFaktor}`);
   return teile.join(" · ");
 }
+
+// ============================================================
+//  E9 · U9.1 — CE QUI N'EST PAS ÉVALUABLE NE S'OPTIMISE PAS.
+//
+//  Contrat : « L'optimiseur ne travaille que sur les Schichten dont les
+//  données sont suffisamment complètes. Les autres apparaissent dans une
+//  liste `nicht bewertbar` AVEC LES CAUSES. »
+//
+//  POURQUOI C'EST LA PREMIÈRE UNITÉ DE E9 ET PAS LA DERNIÈRE.
+//  Un optimiseur qui accepte des données trouées produit des économies
+//  imaginaires. Il proposera de déplacer quelqu'un « pour économiser 40 € »
+//  alors que le 40 € vient d'un poste manquant compté zéro. Et comme le
+//  chiffre est précis, il sera cru.
+//
+//  Toute la campagne a construit de quoi refuser ça : `schichtKosten` (U5.1)
+//  rend déjà `vollstaendig` et `fehlend[]`. **Il n'y a rien à réinventer —
+//  seulement à s'en servir comme d'une porte.**
+//
+//  ET LA LISTE DES ÉCARTÉS EST LE VRAI PRODUIT DE L'UNITÉ.
+//  On pourrait croire que l'important est ce qui passe. C'est l'inverse : la
+//  liste `nicht bewertbar`, avec ses causes, est **la liste des réparations
+//  à faire**. Une Schicht écartée parce qu'il manque une adresse de départ
+//  n'est pas un échec de l'optimiseur — c'est un travail identifié, nommé et
+//  attribuable. C'est le même geste qu'en U1.5 : montrer le trou à l'endroit
+//  où quelqu'un peut le combler.
+//
+//  Un optimiseur qui SILENCIEUSEMENT ignore ce qu'il ne sait pas évaluer
+//  fait exactement le contraire : il fait disparaître le travail à faire.
+// ------------------------------------------------------------
+
+/** Combien de postes de coût doivent être connus pour qu'une Schicht soit
+ *  jugeable. Pas tous : exiger la perfection viderait l'optimiseur. Mais
+ *  assez pour qu'une économie annoncée veuille dire quelque chose. */
+export const BEWERTBAR_MIN_POSTEN = 3;
+
+/** Une Schicht est-elle évaluable ? Rend TOUJOURS le motif — c'est lui qui
+ *  transforme un rejet en travail identifié. */
+export function bewertbarkeit(kosten, { minPosten = BEWERTBAR_MIN_POSTEN } = {}) {
+  const k = kosten || null;
+  if (!k || !Array.isArray(k.posten)) {
+    return { bewertbar: false, bekannt: 0, fehlend: [], grund: "keine_kosten" };
+  }
+  const bekannt = k.posten.filter((p) => p && p.betrag != null).length;
+  const fehlend = (k.fehlend || []).map((f) => ({ name: f.name, grund: f.grund }));
+
+  // Un total qui n a le droit d etre oppose a aucun autre (U0.3) ne peut pas
+  // servir a dire « celle-ci coute moins cher que celle-la » — et c est
+  // exactement ce qu un optimiseur fait toute la journee.
+  if (!k.vergleichbar) {
+    return { bewertbar: false, bekannt, fehlend,
+      grund: bekannt < minPosten ? "zu_wenige_posten" : "nicht_vergleichbar" };
+  }
+  if (bekannt < minPosten) {
+    return { bewertbar: false, bekannt, fehlend, grund: "zu_wenige_posten" };
+  }
+  return { bewertbar: true, bekannt, fehlend, grund: "" };
+}
+
+/** Sépare ce qui s'optimise de ce qui se répare.
+ *
+ *  Rend `{ bewertbar[], nichtBewertbar[] }` — jamais une liste seule. Un
+ *  optimiseur qui ne rendrait que les évaluables ferait disparaître le
+ *  travail à faire, et personne ne saurait pourquoi il propose si peu. */
+export function optimierbareSchichten(schichten = [], { minPosten = BEWERTBAR_MIN_POSTEN } = {}) {
+  const ok = [], nein = [];
+  for (const s of schichten || []) {
+    if (!s) continue;
+    const b = bewertbarkeit(s.kosten, { minPosten });
+    (b.bewertbar ? ok : nein).push({ ...s, bewertung: b });
+  }
+  return {
+    bewertbar: ok,
+    nichtBewertbar: nein,
+    gesamt: ok.length + nein.length,
+    // La proportion dit a elle seule si l optimiseur a de quoi travailler.
+    anteilBewertbar: (ok.length + nein.length)
+      ? Math.round((ok.length / (ok.length + nein.length)) * 100) / 100 : null,
+  };
+}
+
+/** Les réparations à faire, regroupées par cause et comptées.
+ *  C'est le VRAI produit de U9.1 : « 4 × Keine Startadresse » se répare ;
+ *  « 4 Schichten non évaluables » ne se répare pas. */
+export function reparaturenListe(nichtBewertbar = []) {
+  const je = new Map();
+  for (const s of nichtBewertbar || []) {
+    for (const f of ((s.bewertung && s.bewertung.fehlend) || [])) {
+      const k = `${f.name}|${f.grund}`;
+      if (!je.has(k)) je.set(k, { name: f.name, grund: f.grund, anzahl: 0, schichten: [] });
+      const e = je.get(k);
+      e.anzahl++;
+      if (s.ref) e.schichten.push(s.ref);
+    }
+  }
+  return [...je.values()].sort((a, b) => b.anzahl - a.anzahl);
+}
+
+// ============================================================
+//  E9 · U9.2 — LE GAIN NE SE MONTRE JAMAIS SEUL.
+//
+//  Contrat : « Présenter les optimisations UNE PAR UNE, avec le gain ET les
+//  conséquences humaines, ex. `4 € économisés / 6 confirmations à
+//  redemander`. »
+//
+//  L'EXEMPLE DU CONTRAT EST CHOISI, ET IL FAUT LE LIRE.
+//  Quatre euros contre six confirmations : c'est une mauvaise affaire, et
+//  elle ne se voit QUE si les deux nombres sont côte à côte. Un écran qui
+//  annonce « économisez 4 € » obtiendra un clic ; le même écran qui annonce
+//  « 4 € · 6 personnes à rappeler » obtiendra une hésitation. **C'est
+//  l'hésitation qu'on cherche.**
+//
+//  UNE PAR UNE, ET POURQUOI.
+//  Vingt optimisations présentées ensemble se lisent comme un total — « 340 €
+//  d'économies » — et on les accepte en bloc. Séparées, chacune doit
+//  justifier son propre coût humain. Le contrat dit « une par une » pour
+//  cette raison, pas pour la mise en page.
+//
+//  CE QUI COMPTE COMME CONSÉQUENCE HUMAINE.
+//  Pas « des changements » : des gens. Une confirmation à redemander est un
+//  message à quelqu'un qui avait déjà répondu. Un retrait est une journée
+//  qu'on retire à quelqu'un qui l'avait peut-être organisée. Ces choses se
+//  COMPTENT, et le compte se montre.
+//
+//  ET LE RAPPORT SE DIT, SANS DÉCIDER À LA PLACE DE PERSONNE.
+//  `verhaeltnis` dit combien d'euros par personne dérangée. Il ne cache
+//  rien, ne trie rien, ne refuse rien — U9.3 garantit que la décision reste
+//  humaine. Il donne juste au planificateur le chiffre qu'il aurait calculé
+//  de tête, et plus vite que lui.
+// ------------------------------------------------------------
+
+/** Le seuil sous lequel une optimisation est signalée comme « chère en
+ *  humain » : moins de 5 € par personne dérangée. Un choix, pas une loi —
+ *  posé ici pour être relu et discuté. */
+export const MAGERER_GEWINN_JE_PERSON = 5;
+
+/** UNE optimisation, avec tout ce qu'il faut pour la refuser en connaissance
+ *  de cause.
+ *
+ *  `ersparnis` doit venir d'un coût `vergleichbar` (U9.1) — sinon le gain
+ *  est imaginaire et cette unité refuse de l'annoncer. */
+export function optimierungVorschlag({
+  titel = "", aktionen = [], ersparnis = null, ersparnisLage = LAGE.UNBEKANNT,
+  bestaetigungenNeu = 0, entfernte = [], hinzugefuegte = [],
+} = {}) {
+  const gewinn = (ersparnis == null || !Number.isFinite(+ersparnis)) ? null : +ersparnis;
+  const darfGezeigt = gewinn != null && darfRanken(ersparnisLage);
+
+  // Les personnes DERANGEES, comptees une seule fois chacune : quelqu un
+  // qu on retire ET qu on replace ailleurs n est pas deux personnes.
+  const personen = [...new Set([
+    ...(entfernte || []).map(String).filter(Boolean),
+    ...(hinzugefuegte || []).map(String).filter(Boolean),
+  ])];
+  const nBest = Math.max(0, Math.floor(+bestaetigungenNeu || 0));
+
+  const jePerson = (darfGezeigt && personen.length)
+    ? Math.round((gewinn / personen.length) * 100) / 100 : null;
+
+  return {
+    titel: clean(titel),
+    aktionen: [...(aktionen || [])],
+    gewinn: darfGezeigt ? Math.round(gewinn * 100) / 100 : null,
+    gewinnLage: ersparnisLage,
+    // Un gain qu on n a pas le droit d opposer a un autre ne s annonce pas
+    // comme une economie — il se declare inconnu (U0.3 / G2).
+    gewinnGrund: darfGezeigt ? "" : (gewinn == null ? "keine_ersparnis" : "nicht_vergleichbar"),
+    folgen: {
+      bestaetigungenNeu: nBest,
+      personen,
+      anzahlPersonen: personen.length,
+      entfernte: [...new Set((entfernte || []).map(String).filter(Boolean))],
+      hinzugefuegte: [...new Set((hinzugefuegte || []).map(String).filter(Boolean))],
+    },
+    verhaeltnis: jePerson,
+    mager: jePerson != null && jePerson < MAGERER_GEWINN_JE_PERSON,
+  };
+}
+
+/** La phrase du contrat : « 4 € économisés / 6 confirmations à redemander ».
+ *  Les deux moitiés, toujours — c'est la juxtaposition qui informe. */
+export function optimierungText(v, tt = (x) => x, waehrung = "EUR") {
+  const o = v || null;
+  if (!o) return "";
+  const gauche = o.gewinn == null
+    ? tt("Ersparnis unbekannt")
+    : `${o.gewinn} ${waehrung} ${tt("gespart")}`;
+  const rechts = [];
+  if (o.folgen.bestaetigungenNeu)
+    rechts.push(`${o.folgen.bestaetigungenNeu} ${tt("Bestätigungen erneut einholen")}`);
+  if (o.folgen.anzahlPersonen)
+    rechts.push(`${o.folgen.anzahlPersonen} ${tt("Personen betroffen")}`);
+  // Meme sans consequence chiffree, on ne laisse pas le gain seul : on dit
+  // qu il n y en a pas. Un gain sans contrepartie affichee se lit comme un
+  // cadeau, et un cadeau ne se refuse pas.
+  if (!rechts.length) rechts.push(tt("keine Rückfragen nötig"));
+  return `${gauche} / ${rechts.join(" · ")}`;
+}
+
+/** Une par une, jamais en bloc. Rend la liste des propositions INDIVIDUELLES,
+ *  et refuse de fournir un total : « 340 € d'économies » se signe d'un clic,
+ *  vingt décisions séparées non. */
+export function optimierungenEinzeln(vorschlaege = []) {
+  const liste = (vorschlaege || []).filter(Boolean);
+  return {
+    vorschlaege: liste,
+    anzahl: liste.length,
+    // On NE rend PAS de somme des gains. C est deliberé, et c est ecrit ici
+    // pour qu un ajout futur soit une decision consciente.
+    mager: liste.filter((v) => v.mager).length,
+  };
+}
+
+// ============================================================
+//  E9 · U9.3 — JAMAIS D'APPLICATION AUTOMATIQUE.
+//
+//  Contrat : « JAMAIS d'application automatique. Le bouton doit être
+//  `Lösungen vorschlagen`, pas `Probleme automatisch lösen`.
+//  L'Einsatzleiter choisit. »
+//
+//  LE CONTRAT PARLE D'UN LIBELLÉ DE BOUTON, ET CE N'EST PAS ANECDOTIQUE.
+//  « Résoudre automatiquement les problèmes » promet que la machine sait
+//  mieux. « Proposer des solutions » dit qu'elle aide. Entre les deux il n'y
+//  a qu'un mot, et toute la différence entre un outil et une autorité.
+//
+//  Un Einsatzleiter qui clique sur « résoudre automatiquement » n'a pas
+//  décidé — il a accepté. Et quand la proposition était mauvaise, il devra
+//  quand même l'expliquer à la personne qu'elle a déplacée. On ne lui rend
+//  pas service en lui retirant le geste.
+//
+//  MAIS UN LIBELLÉ NE GARANTIT RIEN.
+//  On pourrait écrire le bon texte et laisser une fonction `alleAnwenden()`
+//  à côté. La garantie doit être la même qu'en U6.3 : **il n'existe aucune
+//  fonction qui applique**. Ce module propose, compte, explique — et
+//  s'arrête. L'application passe par U6.2 (verdict par action) puis par le
+//  chemin d'écriture réel, avec un humain nommé à chaque bout.
+//
+//  ET L'ACCEPTATION PORTE UN NOM.
+//  Comme la reprise d'une Aufgabe (U3.3) et le changement de barème (U7.4) :
+//  sans humain nommé, rien n'est enregistré. « Accepté par (vide) » est
+//  exactement la trace qu'on ne peut pas relire six mois plus tard — et
+//  celle qu'on cherche justement quand une décision a mal tourné.
+// ------------------------------------------------------------
+
+/** Le libellé, fixé ici pour qu'un écran ne puisse pas l'inventer. */
+export const OPTIMIERER_BESCHRIFTUNG = "Lösungen vorschlagen";
+
+/** Ce qu'aucun bouton de cet écran ne doit jamais dire. Nommé pour être
+ *  benché — et pour qu'un ajout futur soit une décision. */
+export const OPTIMIERER_VERBOTENE_BESCHRIFTUNG = [
+  "Probleme automatisch lösen",
+  "Automatisch anwenden",
+  "Alle übernehmen",
+];
+
+/** Accepter UNE proposition — un humain nommé, une date, et la proposition
+ *  telle qu'elle a été vue. Ne l'applique pas : rend de quoi l'appliquer
+ *  par le chemin normal (U6.2). */
+export function optimierungAnnehmen(vorschlag, { wer = "", am = "" } = {}) {
+  const v = vorschlag || null;
+  if (!v) return { ok: false, grund: "kein_vorschlag", aktionen: [] };
+  const w = clean(wer);
+  if (!w) return { ok: false, grund: "kein_einsatzleiter", aktionen: [] };
+  const tag = isoVon(am);
+  if (!tag) return { ok: false, grund: "kein_datum", aktionen: [] };
+  return {
+    ok: true, grund: "",
+    // Les actions partent vers U6.2, qui les rejouera UNE PAR UNE par le
+    // chemin normal — droits, controles, impacts, Verlauf, notifications.
+    aktionen: [...(v.aktionen || [])],
+    angenommen: {
+      titel: v.titel || "", wer: w, am: tag,
+      gewinn: v.gewinn, folgen: v.folgen,
+      // Ce qu il a VU en acceptant : si la proposition change ensuite, on
+      // saura qu il n a pas accepte celle-la.
+      mager: !!v.mager, verhaeltnis: v.verhaeltnis == null ? null : v.verhaeltnis,
+    },
+  };
+}
+
+/** Refuser est un acte aussi, et il vaut d'être gardé : un refus répété sur
+ *  le même motif dit quelque chose du barème ou des données. Le motif est
+ *  obligatoire — « refusé » sans raison n'apprend rien à personne. */
+export function optimierungAblehnen(vorschlag, { wer = "", am = "", grund = "" } = {}) {
+  const w = clean(wer), g = clean(grund), tag = isoVon(am);
+  if (!vorschlag) return { ok: false, grund: "kein_vorschlag" };
+  if (!w) return { ok: false, grund: "kein_einsatzleiter" };
+  if (!g) return { ok: false, grund: "kein_motiv" };
+  if (!tag) return { ok: false, grund: "kein_datum" };
+  return { ok: true, grund: "",
+    abgelehnt: { titel: vorschlag.titel || "", wer: w, am: tag, motiv: g } };
+}
