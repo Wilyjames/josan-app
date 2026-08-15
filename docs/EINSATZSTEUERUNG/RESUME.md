@@ -6,42 +6,39 @@
 
 ## CURSEUR
 
-**E0…E5 ✅ · E6 ✅ CLOSE → ENTRER DANS E7.** ⚠️ **I1 est LEVÉE.**
+**E0…E6 ✅ · E7 ✅ CLOSE → ENTRER DANS E8.**
 
-**E7 = STRATÉGIES ET BARÈME.** Quatre unités :
+**E8 = PREVISION CONTRE REALITE.** Trois unites :
 
-- **U7.1** — `Ausgewogen` · `Günstig` · `Wenigste Änderungen` ·
-  `Benutzerdefiniert`. **UN seul moteur, plusieurs jeux de poids** —
-  `GEWICHT` et `SCHEIN_GEWICHT` existent déjà (`lib/planungsAssistent.js`) :
-  les paramétrer, ne pas les dupliquer.
-- **U7.2** — chaque proposition acceptée enregistre **l'ID du barème
-  utilisé**. Un changement de barème ne s'applique **qu'aux futures**
-  propositions. *(Même doctrine que la note qui ne réécrit pas le passé,
-  U2.2.)*
-- **U7.3** — séparer techniquement les **préférences** du GF des
-  **interdictions obligatoires**. ⚠️ **Le GF ne doit jamais pouvoir
-  transformer un blocage légal en préférence.** `darfEingeplantWerden` (U0.2)
-  est la frontière : ce qui passe par elle n'est pas négociable.
-- **U7.4** — le barème actif est **affiché** dans le cockpit ; tout
-  changement est annoncé, daté, attribué. **Le classement ne change jamais
-  silencieusement.**
+- **U8.1** — apres Abschluss, enregistrer **prevision vs realite** : heures,
+  kilometres, carburant, presence, cout.
+- **U8.2** — calculer les erreurs **systematiques** par Baustelle et
+  fonction, p. ex. `Frankfurt : temps sous-estime de 12 % depuis 4 mois`.
+- **U8.3** — toute correction des futures previsions utilise un coefficient
+  **visible et reinitialisable**. **Pas d apprentissage opaque.**
 
-### Ce que E6 a laissé
+⚠️ U8.3 est la suite directe de U7.4 : un coefficient qui corrige en silence
+est exactement le « classement qui change sans qu on sache pourquoi », mais
+sans meme un humain a qui l attribuer. Il doit s afficher, se dater et se
+remettre a zero.
 
-Les cinq unités sont posées ; **U6.5 est la seule branchée** — `setP` appelle
-désormais `zellenEntscheidung`. U6.1–U6.4 attendent l'écran de simulation.
+### Ce que E7 a laisse
 
-⚠️ **La garantie de U6.3 s'arrête à la frontière de l'unité** : l'appelant
-qui *appliquera* un plan aura les moyens de notifier. C'est son métier — mais
-c'est là que la vigilance se reporte.
+Les quatre unites sont posees et **inertes** : rien n appelle encore
+`gewichteFuer`. Le branchement au vrai classement (`kandidatScore` /
+`scoreBeitraege`) demande de leur passer un jeu de poids — c est un
+changement de signature sur 11 sites, du meme ordre que n155.
+
+**G2 a desormais SEPT formes.** La septieme (`unantastbareGruende`) est la
+seule ou l adversaire de la regle n est pas le hasard mais une **volonte**.
 
 ## ÉTAT VÉRIFIÉ (pas supposé)
 
 | | |
 |---|---|
-| Suite | **6707 tests / 400 fichiers, 0 échec** · `LINT_EXIT=0` |
+| Suite | **6739 tests / 404 fichiers, 0 échec** · `LINT_EXIT=0` |
 | i18n | 8/8, ni trou ni doublon |
-| Prod | build **`BEvllJx6`**, `https://josan-cockpit.de` |
+| Prod | build **`Pq6vhwWq`**, `https://josan-cockpit.de` |
 | Commit | `f74906f` (U4.2) · branche `v2-socle` · arbre propre |
 | Défauts | **n155 libre** (n152, n153, n154 consommés) |
 | Profil | `master` / Administrator — **jamais changé** |

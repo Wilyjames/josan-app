@@ -3285,3 +3285,65 @@ comme tel, sinon l'historique se remplit de bruit et le vrai s'y noie.
 **Banc `u7-4` : 8 cas.** i18n : **35 traductions**.
 
 **GATE : 6739 tests / 404 fichiers · `LINT_EXIT=0`.**
+
+---
+
+## ÉTAPE E7 — CLOSE
+
+| | |
+|---|---|
+| Unités | U7.1 un moteur · U7.2 le barème figé · U7.3 l'interdiction hors de portée · U7.4 rien de silencieux |
+| GATE | `VITEST_EXIT=0` — **6739 tests / 404 fichiers** · `LINT_EXIT=0` |
+| Build | `Pq6vhwWq`, déployé |
+| i18n | 35 traductions |
+
+### Sécurité (fil unique, I9)
+
+**0** occurrence d'E/S dans les lignes ajoutées. E7 est du calcul pur.
+
+Le point propre à cette étape n'est pas technique, il est **politique** :
+E7 donne au Geschäftsführer un pouvoir de réglage sur le classement. La
+question de sécurité est donc « jusqu'où va ce pouvoir ? », et la réponse est
+structurelle : `gewichteFuer` ne recopie que les clés de
+`GEWICHT_SCHLUESSEL`. Un réglage visant un verrou **n'a pas de champ où
+aller**. Ce n'est pas une autorisation refusée — c'est une absence de place.
+
+### Gardes rejouées
+
+| Garde | Résultat |
+|---|---|
+| **G1** une seule porte | ✅ 0 rivale vivante |
+| **G2** l'inconnu n'obtient rien | ✅ **septième forme** ajoutée |
+| **G8** l'homonyme | ✅ 0 collision |
+| **G11** frappe sans E/S | E7 ne touche aucun chemin de rendu ; mesurée à E5 sur `j4GHS-ZG`. Écrit plutôt que rejoué sans raison. |
+
+### La septième forme de G2 — et pourquoi elle est différente
+
+| forme | unité | ce que l'inconnu n'obtient pas |
+|---|---|---|
+| le total troué | U0.3 | il ne se compare pas |
+| la note absente | U2.3 | elle ne vaut pas 100 |
+| le cas non jugeable | U3.2 | il ne se ferme pas |
+| la distance absente | U4.1 | elle ne vaut pas 0 km |
+| la moyenne maison | U5.2 | elle ne classe pas |
+| les occupants inconnus | U5.3 | ils n'imputent à personne |
+| **le verrou** | **U7.3** | **il ne se pondère pas** |
+
+Les six premières protègent contre une **ignorance**. La septième protège
+contre une **volonté** — celle, parfaitement compréhensible, d'un dirigeant
+qui a besoin que quelqu'un parte sur un chantier. C'est la seule où
+l'adversaire de la règle n'est pas le hasard.
+
+### Ce que E7 a appris
+
+**La même erreur, deux fois, à trois étapes d'écart.** U4.1 :
+`Object.values()` au niveau du module casse le tree-shaking. U7.1 :
+`{ ...GEWICHT }` au niveau du module casse un **cycle d'imports** et met cinq
+fichiers par terre. Deux symptômes différents, **une seule cause** — évaluer
+au chargement ce qui pouvait attendre.
+
+Je l'avais écrite dans la capsule après U4.1. Je l'ai relue plusieurs fois
+depuis. Et je l'ai refaite.
+
+> Ce qu'on a écrit dans ses notes, on ne l'a pas pour autant appris.
+> La seule chose qui l'a attrapée les deux fois, c'est le gate.
