@@ -3868,3 +3868,60 @@ regarde d'abord si c'est l'exigence ou son entrée qui a bougé.* Ici, l'entrée
 `bascheVergleich` (U2.4) le lit encore, pour comparer les deux mondes. La
 constante reste, et `u2-1 F4` la fige toujours : c'est voulu, U2.2 disait que
 les anciennes étoiles restent **lisibles** et cessent simplement de peser.
+
+## INCIDENT — j'ai écrit dans le plan de production, et je ne l'avais pas prévu
+
+En voulant caractériser le pic de G11, j'ai lancé une mesure de **60 frappes**
+(10 passes × 6) au lieu des 24 précédentes. L'appel a **expiré à 30 secondes**,
+et l'expiration a interrompu la boucle **avant l'étape de restauration**.
+
+Résultat, constaté immédiatement après :
+
+```
+champs      : ["T4-MA-STORNO", "ABCD"]
+contaminees : ["spiegel:plan:week:10.08-16.08.26"]
+```
+
+**`ABCD` était dans une cellule du plan de production, et sauvegardé.**
+
+### Ce qui a limité les dégâts, et ce qui ne l'a pas fait
+
+Ce qui a tenu : la chaîne ne correspondait à **aucun Mitarbeiter**, donc
+`zellenEntscheidung` n'a résolu aucun identifiant — **aucune affectation,
+aucune notification n'est partie**. C'était le choix délibéré de U6.5, et il a
+servi ici.
+
+Ce qui n'a pas tenu : **ma restauration**. Elle était la dernière instruction
+de la boucle, donc la première victime d'une interruption.
+
+### Nettoyage, et vérification
+
+Champ vidé, événements `input`/`change`/`blur` émis, attente de la sauvegarde.
+Puis **rechargement complet depuis le serveur** — parce que le miroir local ne
+prouve pas le KV :
+
+```
+8 semaines rechargées · 0 contaminée · la page ne contient pas ABCD
+```
+
+### La règle que j'aurais dû appliquer avant, pas après
+
+> Une sonde qui écrit en production doit garantir sa restauration **quoi qu'il
+> arrive** — `try / finally`, ou pas d'écriture du tout. Une restauration
+> placée à la fin d'une boucle n'est pas une garantie : c'est un espoir que la
+> boucle finisse.
+
+Les trois mesures précédentes s'étaient bien restaurées **parce qu'elles
+étaient assez courtes pour finir**. J'ai pris ça pour une sécurité alors que
+c'était une coïncidence de durée.
+
+### Et la mesure elle-même n'a rien donné — pour une raison connue
+
+L'appel a expiré parce que **le volet navigateur était masqué**, ce qui
+throttle `setTimeout`. C'est **exactement** la condition qui avait produit le
+faux gel d'une seconde de n°156.
+
+**Je ne peux donc pas caractériser le pic de G11 dans cet état.** Le point de
+veille reste ouvert, et sa raison est désormais précise : *la mesure exige que
+le volet soit affiché ; sinon l'instrument ment, et il ment dans le sens qui
+fait croire à un défaut.*

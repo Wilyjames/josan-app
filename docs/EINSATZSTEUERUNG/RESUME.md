@@ -96,6 +96,19 @@ identifiant sur 11 sites).
 
 3. **G11 · point de veille** : ~8 % des frappes dépassent 50 ms (59–66 ms),
    médiane 25–28. Présent depuis E1, **pas aggravé, pas résolu**.
+   ⚠️ **La mesure exige que le volet navigateur soit AFFICHÉ.** Masqué, il
+   throttle `setTimeout` — c'est ce qui a produit le faux gel d'1 s de n°156,
+   et ce qui a fait expirer la tentative de caractérisation du 15.08.
+   *L'instrument ment, et il ment dans le sens qui fait croire à un défaut.*
+
+   ⚠️ **RÈGLE DE SONDE, apprise à mes dépens le 15.08** : une sonde qui écrit
+   en production doit garantir sa restauration **quoi qu'il arrive**
+   (`try/finally`), ou ne pas écrire du tout. Une restauration placée en fin
+   de boucle n'est pas une garantie — c'est un espoir que la boucle finisse.
+   Elle n'a pas fini : `ABCD` est resté dans une cellule du plan et a été
+   sauvegardé. Nettoyé et vérifié après rechargement complet (8 semaines,
+   0 contaminée). Aucune notification n'est partie — la chaîne ne
+   correspondait à personne, et c'est U6.5 qui a tenu.
 
 *(Les dettes 4 et 5 sont fermées — voir « ✅ Fermées » ci-dessus.)*
 
