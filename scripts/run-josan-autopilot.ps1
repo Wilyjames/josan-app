@@ -1,0 +1,308 @@
+param(
+    [string]$Repo = "C:\Users\wilfr\josan-app",
+    [string]$Model = "opus",
+    [int]$MaxTurns = 220,
+    [string]$BrowserMcpName = "josan-playwright",
+    [string]$BrowserMcpPermission = "mcp__josan-playwright__*",
+    [string]$BrowserEndpoint = "http://127.0.0.1:8931/mcp",
+    [int]$BrowserPort = 8931,
+    [string]$BrowserProfile = "$env:LOCALAPPDATA\JosanAutopilot\browser-profile"
+)
+
+$ErrorActionPreference = "Continue"
+
+$PromptFile = Join-Path $Repo "docs\AUTOPILOT\PROMPT.md"
+$LocalDir = Join-Path $Repo "docs\AUTOPILOT\local"
+$PauseFile = Join-Path $LocalDir "PAUSE"
+$StopFile = Join-Path $LocalDir "STOP"
+$DoneFile = Join-Path $LocalDir "DONE"
+$HeartbeatFile = Join-Path $LocalDir "HEARTBEAT.json"
+
+$SupervisorConfigFile = Join-Path $LocalDir "SUPERVISOR-CONFIG.json"
+if (Test-Path $SupervisorConfigFile) {
+    try {
+        $cfg = Get-Content $SupervisorConfigFile -Raw | ConvertFrom-Json
+        if (-not $PSBoundParameters.ContainsKey("Model") -and $cfg.model) {
+            $Model = [string]$cfg.model
+        }
+        if (-not $PSBoundParameters.ContainsKey("MaxTurns") -and $cfg.max_turns) {
+            $MaxTurns = [int]$cfg.max_turns
+        }
+        if (-not $PSBoundParameters.ContainsKey("BrowserMcpName") -and $cfg.browser_mcp_name) {
+            $BrowserMcpName = [string]$cfg.browser_mcp_name
+        }
+        if (-not $PSBoundParameters.ContainsKey("BrowserMcpPermission") -and $cfg.browser_mcp_permission) {
+            $BrowserMcpPermission = [string]$cfg.browser_mcp_permission
+        }
+        if (-not $PSBoundParameters.ContainsKey("BrowserEndpoint") -and $cfg.browser_endpoint) {
+            $BrowserEndpoint = [string]$cfg.browser_endpoint
+        }
+        if (-not $PSBoundParameters.ContainsKey("BrowserPort") -and $cfg.browser_port) {
+            $BrowserPort = [int]$cfg.browser_port
+        }
+        if (-not $PSBoundParameters.ContainsKey("BrowserProfile") -and $cfg.browser_profile) {
+            $BrowserProfile = [string]$cfg.browser_profile
+        }
+    }
+    catch {
+        Write-Host "Configuration superviseur illisible: $($_.Exception.Message)"
+        exit 3
+    }
+}
+
+if ([string]::IsNullOrWhiteSpace($BrowserMcpPermission)) {
+    Write-Host "Permission MCP navigateur non configuree."
+    exit 4
+}
+
+$RuntimeDir = Join-Path $env:LOCALAPPDATA "JosanAutopilot\runtime"
+$SupervisorLog = Join-Path $RuntimeDir "SUPERVISOR.log"
+$StdoutFile = Join-Path $RuntimeDir "last-worker.json"
+$StderrFile = Join-Path $RuntimeDir "last-worker.err"
+
+New-Item -ItemType Directory -Path $LocalDir -Force | Out-Null
+New-Item -ItemType Directory -Path $RuntimeDir -Force | Out-Null
+
+# Prevent two supervisors from running under the same Windows user.
+$mutex = New-Object System.Threading.Mutex($false, "JosanAutopilotSupervisor-v5.4")
+if (-not $mutex.WaitOne(0)) {
+    Write-Host "Un superviseur Josan Autopilot tourne deja."
+    exit 2
+}
+
+function Log {
+    param([string]$Message)
+    $ts = (Get-Date).ToString("o")
+    "$ts|$Message" | Out-File -FilePath $SupervisorLog -Append -Encoding utf8
+    Write-Host "$ts | $Message"
+}
+
+function Wait-Seconds {
+    param([int]$Seconds, [string]$Why)
+    Log "$Why - attente ${Seconds}s"
+    Start-Sleep -Seconds $Seconds
+}
+
+function Ensure-BrowserServer {
+    $ensure = Join-Path $Repo "scripts\ensure-persistent-browser-server.ps1"
+    if (-not (Test-Path $ensure)) {
+        Log "Persistent browser ensure script missing."
+        return $false
+    }
+
+    $out = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $ensure `
+        -Repo $Repo `
+        -Port $BrowserPort `
+        -ProfilePath $BrowserProfile `
+        -Viewport "1440x900"
+
+    $text = ($out | Out-String)
+    if ($LASTEXITCODE -ne 0 -or $text -notmatch "BROWSER_SERVER_STATUS=READY") {
+        Log "Persistent browser server not ready: $($text -replace "`r?`n", " | ")"
+        return $false
+    }
+
+    $mcp = & claude mcp get $BrowserMcpName 2>&1
+    $mcpText = ($mcp | Out-String)
+    if ($LASTEXITCODE -ne 0 -or $mcpText -notmatch [regex]::Escape($BrowserEndpoint)) {
+        Log "Claude MCP entry $BrowserMcpName missing or points elsewhere."
+        return $false
+    }
+
+    return $true
+}
+
+function Stop-BrowserServer {
+    $stop = Join-Path $Repo "scripts\stop-persistent-browser-server.ps1"
+    if (Test-Path $stop) {
+        & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $stop -Repo $Repo | ForEach-Object { Log $_ }
+    }
+}
+
+try {
+    if (-not (Test-Path $Repo)) {
+        throw "Repo introuvable: $Repo"
+    }
+
+    if (-not (Test-Path $PromptFile)) {
+        throw "Prompt introuvable: $PromptFile"
+    }
+
+    Set-Location $Repo
+
+    # Reduce non-essential Claude Code traffic for this unattended worker.
+    $env:CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC = "1"
+    $env:DISABLE_BUG_COMMAND = "1"
+    $env:MCP_TIMEOUT = "30000"
+
+    # Explicit allow-list; permission bypass is not used.
+    $AllowedTools = @(
+        "Read",
+        "Write",
+        "Edit",
+        "Glob",
+        "Grep",
+        "Bash(git status:*)",
+        "Bash(git diff:*)",
+        "Bash(git log:*)",
+        "Bash(git branch:*)",
+        "Bash(git add:*)",
+        "Bash(git commit:*)",
+        "Bash(git push:*)",
+        "Bash(git show:*)",
+        "Bash(git rev-parse:*)",
+        "Bash(git hash-object:*)",
+        "Bash(git ls-files:*)",
+        "Bash(npx eslint:*)",
+        "Bash(npx vitest:*)",
+        "Bash(npm run build:*)",
+        "Bash(npm run deploy:*)",
+        "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\josan-secret-clipboard.ps1:*)",
+        "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\clear-josan-clipboard.ps1:*)",
+        "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\audit-v5-state.ps1:*)",
+        $BrowserMcpPermission
+    ) -join ","
+
+    Log "JOSAN AUTOPILOT v5.4 SUPERVISOR START"
+
+    while ($true) {
+        if (Test-Path $DoneFile) {
+            Log "DONE local detecte - arret."
+            break
+        }
+
+        if (Test-Path $StopFile) {
+            Log "STOP detecte - arret."
+            break
+        }
+
+        if (Test-Path $PauseFile) {
+            Log "PAUSE active."
+            while (Test-Path $PauseFile) {
+                if (Test-Path $StopFile) {
+                    Log "STOP detecte pendant PAUSE."
+                    return
+                }
+                if (Test-Path $DoneFile) {
+                    Log "DONE detecte pendant PAUSE."
+                    return
+                }
+                Start-Sleep -Seconds 30
+            }
+            Log "PAUSE retiree - reprise."
+        }
+
+        if (-not (Ensure-BrowserServer)) {
+            Wait-Seconds 120 "Serveur navigateur persistant indisponible"
+            continue
+        }
+
+        $Prompt = Get-Content $PromptFile -Raw
+        Remove-Item $StdoutFile, $StderrFile -Force -ErrorAction SilentlyContinue
+
+        Log "Lancement d'un worker Claude Code neuf; contexte navigateur conserve par le serveur Playwright partage."
+
+        $ClaudeArgs = @(
+            "-p",
+            "--output-format", "json",
+            "--max-turns", "$MaxTurns",
+            "--model", $Model,
+            "--permission-mode", "acceptEdits",
+            "--allowedTools", $AllowedTools
+        )
+
+        # Feed the complete contract on stdin to avoid Windows command-line length limits.
+        $Prompt | & claude @ClaudeArgs 2> $StderrFile | Out-File -FilePath $StdoutFile -Encoding utf8
+        $CliExit = $LASTEXITCODE
+
+        if ($CliExit -ne 0) {
+            Log "Claude CLI erreur exit=$CliExit. Le curseur repo ne doit pas avancer."
+            if (Test-Path $StderrFile) {
+                $err = (Get-Content $StderrFile -Tail 20) -join " | "
+                Log "stderr: $err"
+            }
+            Wait-Seconds 300 "Erreur CLI/transitoire"
+            continue
+        }
+
+        try {
+            $raw = Get-Content $StdoutFile -Raw
+            $json = $raw | ConvertFrom-Json
+        }
+        catch {
+            Log "Sortie Claude non JSON ou illisible."
+            Wait-Seconds 300 "Sortie worker illisible"
+            continue
+        }
+
+        if ($json.is_error -eq $true) {
+            Log "Claude result is_error=true subtype=$($json.subtype)"
+            if ($json.subtype -eq "error_max_turns") {
+                Wait-Seconds 120 "Max turns atteint; reprise depuis le repo"
+            } else {
+                Wait-Seconds 300 "Erreur execution Claude"
+            }
+            continue
+        }
+
+        $resultText = [string]$json.result
+        $status = "UNKNOWN"
+
+        if ($resultText -match "AUTOPILOT_STATUS=([A-Z0-9_]+)") {
+            $status = $Matches[1]
+        }
+
+        Log "Worker termine: status=$status session=$($json.session_id) turns=$($json.num_turns)"
+
+        switch ($status) {
+            "TICK_CLOSED" {
+                Wait-Seconds 60 "Tick ferme"
+            }
+            "RESERVE_CLOSED" {
+                Wait-Seconds 60 "Reserve fermee/documentee"
+            }
+            "WAIT_AUTH" {
+                Wait-Seconds 600 "Auth automatique impossible; nouvelle tentative"
+            }
+            "WAIT_AUTH_UNSAFE_ORIGIN" {
+                Wait-Seconds 1800 "Origine login non sure/ambigue"
+            }
+            "PUSH_PENDING" {
+                Wait-Seconds 180 "Push en attente"
+            }
+            "BLOCKED_WRONG_BRANCH" {
+                Wait-Seconds 900 "Mauvaise branche"
+            }
+            "BLOCKED_DIRTY_WORKTREE" {
+                Wait-Seconds 900 "Working tree non explique"
+            }
+            "TRANSIENT_FAILURE" {
+                Wait-Seconds 180 "Echec transitoire"
+            }
+            "PAUSED" {
+                while (Test-Path $PauseFile) {
+                    Start-Sleep -Seconds 30
+                }
+            }
+            "STOPPED" {
+                Log "Worker confirme STOP."
+                break
+            }
+            "DONE" {
+                New-Item -ItemType File -Path $DoneFile -Force | Out-Null
+                Log "Campagne DONE."
+                break
+            }
+            default {
+                Log "Status final absent/inconnu; ne pas avancer par supposition."
+                Wait-Seconds 300 "Status inconnu"
+            }
+        }
+    }
+}
+finally {
+    Log "JOSAN AUTOPILOT SUPERVISOR END"
+    Stop-BrowserServer
+    try { $mutex.ReleaseMutex() | Out-Null } catch {}
+    $mutex.Dispose()
+}

@@ -1,0 +1,67 @@
+{
+  "version": "5.4",
+  "repo_expected": "C:\\Users\\wilfr\\josan-app",
+  "branch_expected": "v2-socle",
+  "target": "https://josan-cockpit.de",
+  "campaign_order": [
+    "RETEST queue if non-empty",
+    "TESTS 1..100",
+    "K0",
+    "K1..K12 + ABDECKUNG",
+    "A1..A15",
+    "DONE-CHECK"
+  ],
+  "smart_proof": {
+    "verdict": "PASS-JOUE",
+    "freshness": [
+      "FRESH",
+      "VALID",
+      "STALE",
+      "RESERVE"
+    ],
+    "impact_graph": true,
+    "minimal_retest_queue": true,
+    "state_diff": true,
+    "correlation_ids": true,
+    "global_invariants": [
+      "MONEY",
+      "MATERIAL",
+      "TIME",
+      "IDENTITY",
+      "STATUS",
+      "SINGLE_SOURCE"
+    ],
+    "event_to_effect": true,
+    "chaos_light": true,
+    "flaky_detector": true,
+    "performance_budgets": true,
+    "wortlaut_coverage": true
+  },
+  "credential_store": "%LOCALAPPDATA%\\JosanAutopilot\\josan-login.credential.xml",
+  "credential_method": "Windows DPAPI via Export-Clixml; secret pasted through OS clipboard helper, never printed",
+  "required_existing_file": "docs\\ANFORDERUNGEN-WORTLAUT.md",
+  "edition": "ONE-DROP-CONTINUOUS-BROWSER",
+  "bootstrap": "BOOTSTRAP_ONE_DROP.ps1",
+  "claude_entrypoint": "CLAUDE_START_HERE.md",
+  "orchestration": {
+    "one_worker_one_atomic_tick": true,
+    "fresh_claude_print_worker": true,
+    "durable_state_in_repo": true,
+    "scheduled_task_at_logon": true,
+    "browser_mcp_auto_detect": true,
+    "dpapi_login_bootstrap": true
+  },
+  "browser_architecture": {
+    "server": "Microsoft Playwright MCP",
+    "mode": "standalone HTTP long-lived",
+    "default_port": 8931,
+    "endpoint": "http://127.0.0.1:<port>/mcp",
+    "server_name": "josan-playwright",
+    "shared_browser_context": true,
+    "persistent_user_data_dir": "%LOCALAPPDATA%\\JosanAutopilot\\browser-profile",
+    "worker_rotation_restarts_browser": false,
+    "fallback_after_browser_server_restart": "persistent profile + DPAPI re-login when required",
+    "playwright_mcp_version": "0.0.78",
+    "version_policy": "pinned during campaign; upgrade only as explicit maintenance"
+  }
+}
