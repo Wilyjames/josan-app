@@ -3601,3 +3601,145 @@ sur le même motif dit quelque chose du barème ou des données ; « refusé » 
 raison n'apprend rien à personne.
 
 **Banc `u9-3` : 8 cas.** i18n : **30 traductions**.
+
+---
+
+## ÉTAPE E9 — CLOSE
+
+| | |
+|---|---|
+| Unités | U9.1 non évaluable · U9.2 le gain jamais seul · U9.3 jamais automatique |
+| GATE | `VITEST_EXIT=0` — **6789 tests / 410 fichiers** · `LINT_EXIT=0` |
+| Build | `DnUg8kvg`, déployé |
+
+### Gardes rejouées
+
+G1 ✅ 0 rivale · G2 ✅ **neuvième forme** · G8 ✅ 0 collision · **0** E/S ajoutée.
+
+La neuvième : `nicht_vergleichbar` — un total qui affiche un montant mais
+n'a pas le droit d'être opposé à un autre **ne sert pas à optimiser**.
+
+---
+
+# FINAL — DYNAMISCHE EINSATZSTEUERUNG 360°
+
+**Dix étapes, trente-huit unités, closes.** E0 → E9.
+
+| | |
+|---|---|
+| Suite | **6789 tests / 410 fichiers**, 0 échec |
+| Module | `einsatzsteuerung/logic.js` — 3 962 lignes, **39 bancs** |
+| Production | `DnUg8kvg`, `josan-cockpit.de` |
+| i18n | ~215 traductions ajoutées (43 chaînes × 5 langues) |
+| Défauts | **n°152 → n°155** consommés · n°156 **retiré** · prochain libre : **n°156** |
+
+## Les neuf formes d'une seule règle
+
+G2 — « l'inconnu n'obtient jamais le bénéfice » — a été posée en E0 sur un
+cas, et la campagne en a trouvé **neuf** :
+
+| # | unité | ce que l'inconnu n'obtient pas |
+|---|---|---|
+| 1 | U0.3 | le total troué ne se compare pas |
+| 2 | U2.3 | la note absente ne vaut pas 100 |
+| 3 | U3.2 | le cas non jugeable ne se ferme pas |
+| 4 | U4.1 | la distance absente ne vaut pas 0 km |
+| 5 | U5.2 | la moyenne maison ne classe pas |
+| 6 | U5.3 | les occupants inconnus n'imputent à personne |
+| 7 | U7.3 | le verrou ne se pondère pas |
+| 8 | U8.1 | la mesure manquante ne devient pas un écart — **donc elle ne s'apprend pas** |
+| 9 | U9.1 | le total non comparable n'optimise pas |
+
+Les formes 1 à 5 protègent contre une **ignorance**. La 6ᵉ empêche de
+**désigner quelqu'un**. La 7ᵉ résiste à une **volonté**. La 8ᵉ empêche un
+**apprentissage faux**. La 9ᵉ empêche une **économie imaginaire**.
+
+## Les quatre familles de défauts rencontrées
+
+1. **La règle recopiée** (n≈75) — quatre copies divergentes d'une même règle.
+   Fermée par *une seule porte*, `darfEingeplantWerden`.
+2. **L'identifiant à contretemps** (n°152) — écrit quand il ne sert à rien,
+   jamais quand il faut. Revenue en **n°155** sous une autre forme : les
+   Scheine s'écrivaient avec l'identifiant et se lisaient par slug de nom.
+3. **Le déclencheur manquant** (n°153) — la règle est juste, calculée, lue…
+   et rien ne l'appelle quand le fait arrive. Revenue en **n°154** : une
+   échéance qui poursuit l'observateur ne peut jamais être en retard.
+4. **Le commentaire qui ment** — un commentaire au présent décrivant du code
+   supprimé. Se grep comme du code, se croit comme du code.
+
+## Ce que j'ai eu faux, et qui l'a attrapé
+
+Cette liste vaut plus que la précédente, parce qu'elle dit comment le travail
+a réellement tenu.
+
+| ce que j'ai eu faux | ce qui l'a attrapé |
+|---|---|
+| « `scoreBeitraege` applique D1 » — faux | une relecture, tardive |
+| « `qualis` n'est pas chargé côté Mitarbeiter » — faux sur trois props | **Wilfrid**, en demandant où était U1.5 |
+| « corriger n°154 exige de changer les producteurs » — faux sur sept | la mesure, quand je l'ai enfin faite |
+| n°155 : « l'assistant proposerait un non-qualifié » — **à l'envers** | ma propre relecture, avant commit |
+| G11 « rompue » — un gel d'1 s | une page que j'avais moi-même abîmée ; **rejouée le lendemain** |
+| un banc tautologique (`u6-1 F1`) | moi, en le relisant — il ne pouvait pas rougir |
+| une passoire dans le correctif n°155 | **mon propre banc** (`F4`) |
+| `Object.values()` au chargement (U3.1) | le **hash de build** |
+| `{ ...GEWICHT }` au chargement (U7.1) | le **gate** — cinq fichiers par terre |
+| trois `null` non gardés | une **sonde**, à la revue E3 |
+| un grep qui tombe sur ses propres chaînes | **trois fois** : U3.2, U4.3, U6.3 |
+
+**Aucune de ces erreurs n'a été trouvée en relisant.** Toutes l'ont été en
+exécutant : un banc, un gate, un hash, une sonde, un navigateur — ou une
+question de Wilfrid.
+
+> Une lecture n'est pas une exécution.
+> Un banc vert qui ne peut pas rougir n'est pas un banc.
+> Contrôler son instrument ne suffit pas si l'on ne contrôle pas l'objet mesuré.
+> Ce qu'on a écrit dans ses notes, on ne l'a pas pour autant appris.
+
+## Ce qui est vivant, et ce qui attend
+
+**Branché et vivant** :
+- U0.1/U0.2 — l'identifiant sur la Schicht, la porte unique ;
+- U1.1→U1.5 — le Befund, le bandeau Planungsqualität, « Meine Angaben » ;
+- U4.3 — « Entfernung nicht berechnet » au bandeau ;
+- U6.5 — la décision d'écriture, sortie d'`App.jsx` ;
+- **n°154** — les sept échéances ancrées, visibles à l'écran avec leur retard ;
+- **n°155** — les Scheine lus par identifiant sur les onze sites.
+
+**Posé, benché, inerte** : E2 (le score détaillé), E3 (les Fälle), E4.1/4.2
+(la matrice), E5 (les coûts), E6.1→6.4 (la simulation), E7 (les stratégies),
+E8 (prévision/réalité), E9 (l'optimiseur).
+
+Ce n'est pas un aveu : c'est le contrat. Chaque unité pose une règle **et son
+banc**, l'écran vient après. Ce qui manque n'est pas de la logique — ce sont
+des surfaces.
+
+## Ce que je laisse ouvert, sans l'arranger
+
+1. **Le remplissage réel de la matrice** (E4) — la file Nominatim n'est pas
+   branchée ; la matrice est vide et **le dit**.
+2. **Le branchement du barème** (E7) au vrai classement : 11 sites à passer,
+   du même ordre que n°155.
+3. **La condition d'entrée de E8** : `systematischeFehler` groupe par ce que
+   l'appelant veut. Grouper par **personne** produirait « Anna dépasse ses
+   horaires de 12 % » — une note de personne calculée en douce, exactement ce
+   que D1 a passé une étape à empêcher.
+4. **G11 · point de veille** : ~8 % des frappes dépassent 50 ms (59–66 ms),
+   médiane 25–28 ms. Présent depuis E1, pas aggravé, pas résolu.
+5. **`kandidatScore` lit toujours l'★ inerte** — et la mesure de U2.4 dit
+   pourquoi ça ne se voit pas : **0 ★ renseignée sur 69 Mitarbeiter**.
+
+## La mesure qui résume le mieux cette campagne
+
+À U2.4, sur les données réelles : **69 Mitarbeiter, 0 ★ renseignée (0 %),
+3 événements de notation (4,3 %)**. `GEWICHT.note = 8` multiplie zéro pour
+tout le monde.
+
+Autrement dit : la dimension « qualité » du classement, discutée pendant une
+étape entière, **ne pilotait rien du tout**. Le blocage n'était pas le code —
+c'étaient les données.
+
+C'est le vrai sujet de ces dix étapes, et il n'était pas écrit dans le
+contrat : **la plupart des règles de cette app étaient justes et muettes.**
+Elles ne manquaient pas de logique — elles manquaient de ce qu'il faut pour
+parler : un identifiant, une date, un état de donnée, un motif, un nom
+d'humain au bout.

@@ -6,41 +6,30 @@
 
 ## CURSEUR
 
-**E0…E7 ✅ · E8 ✅ CLOSE → ENTRER DANS E9, LA DERNIERE.**
+# ✅ CAMPAGNE CLOSE — E0 a E9, trente-huit unites
 
-**E9 = L OPTIMISEUR.** Trois unites, puis **FINAL** :
+**Il n y a plus d etape suivante.** Le curseur est a DONE.
 
-- **U9.1** — l optimiseur ne travaille QUE sur les Schichten dont les donnees
-  sont assez completes. Les autres vont dans une liste `nicht bewertbar`
-  **avec leurs causes**. ⚠️ `schichtKosten` (U5.1) rend deja `vollstaendig`
-  et `fehlend[]` : c est exactement le filtre. Reutiliser.
-- **U9.2** — presenter les optimisations **une par une**, avec le gain ET les
-  consequences humaines : `4 EUR economises / 6 confirmations a redemander`.
-  ⚠️ Le second chiffre est le plus important — c est lui qui empeche
-  d accepter machinalement.
-- **U9.3** — **JAMAIS d application automatique.** Le bouton dit
-  `Losungen vorschlagen`, pas `Probleme automatisch losen`. L Einsatzleiter
-  choisit.
+Ce qui reste n est pas du contrat : ce sont les cinq dettes ci-dessous, et
+les SURFACES D ECRAN des unites posees-mais-inertes (E2, E3, E4.1/4.2, E5,
+E6.1-6.4, E7, E8, E9). Chacune a sa logique et son banc ; il leur manque un
+ecran, pas une regle.
 
-### Ce que E8 a laisse
+**Ce qui est branche et vivant** : U0.1/U0.2 (identifiant + porte unique) ·
+U1.1-U1.5 (Befund, bandeau, « Meine Angaben ») · U4.3 (« Entfernung nicht
+berechnet ») · U6.5 (la decision d ecriture hors d App.jsx) · n154 (les sept
+echeances ancrees, visibles avec leur retard) · n155 (Scheine lus par
+identifiant sur 11 sites).
 
-Les trois unites sont posees et **inertes**. Trois seuils sont poses dans le
-code (**5 mesures · 70 % de sens commun · 5 % d amplitude**) : ce sont des
-CHOIX, nommes et exportes pour qu un changement soit une decision.
-
-⚠️ **Condition d entree pour l unite qui affichera E8** : `systematischeFehler`
-groupe par ce que l appelant veut. Grouper par PERSONNE produirait « Anna
-depasse ses horaires de 12 % » — une note de personne calculee en douce,
-exactement ce que D1 et U2.2 ont passe une etape a empecher. Ca doit rester
-une decision explicite.
+**G2 a NEUF formes** — voir le journal, section FINAL.
 
 ## ÉTAT VÉRIFIÉ (pas supposé)
 
 | | |
 |---|---|
-| Suite | **6765 tests / 407 fichiers, 0 échec** · `LINT_EXIT=0` |
+| Suite | **6789 tests / 410 fichiers, 0 échec** · `LINT_EXIT=0` |
 | i18n | 8/8, ni trou ni doublon |
-| Prod | build **`DpOFgiPT`**, `https://josan-cockpit.de` |
+| Prod | build **`DnUg8kvg`**, `https://josan-cockpit.de` |
 | Commit | `f74906f` (U4.2) · branche `v2-socle` · arbre propre |
 | Défauts | **n155 libre** (n152, n153, n154 consommés) |
 | Profil | `master` / Administrator — **jamais changé** |
