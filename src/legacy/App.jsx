@@ -28,7 +28,7 @@ import OfflineLeiste from "../components/OfflineLeiste.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";
 // U0.1 — l'identifiant sur la Schicht. Le monolithe n'appelle que : il ne
 // décide ni quel identifiant écrire, ni comment lire une cellule ancienne.
-import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , scoreBeitraege , schichtKosten, kostenText, kostenZeilen, LAGE } from "../modules/einsatzsteuerung/logic.js";
+import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , scoreBeitraege , schichtKosten, kostenText, kostenZeilen, LAGE , optimierbareSchichten, reparaturenListe } from "../modules/einsatzsteuerung/logic.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";
@@ -1988,6 +1988,60 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const ukZuordQ=useQuery({queryKey:["unterkunft","zuordnungen"],
     queryFn:()=>unterkunftZuordnungRepository.liste()});
   const ukZuordnungen=ukZuordQ.data||[];
+
+  // ============================================================
+  //  E5/E9 · LES CINQ BRIQUES DE COUT D'UNE JOURNEE DE BLOC.
+  //
+  //  UNE SEULE PORTE (G1). La puce du Kasten et le bandeau « optimierbar »
+  //  lisent le MEME calcul : deux calculs auraient fini par se contredire, et
+  //  c'est precisement une contradiction de ce genre qu'un optimiseur
+  //  transforme en decision. Aucune regle nouvelle ici — l'assemblage des
+  //  donnees maison, puis `schichtKosten` (U5.1) qui juge. La regle vit dans
+  //  le module, pas dans ce fichier.
+  // ============================================================
+  const tagesKosten=(b,d,dd)=>{
+    const team=(b.pers||[]).filter(p=>{const pd=p.perDay[d];
+      return clean(pd.gemeldet)||clean(pd.abgerechnet)||clean(pd.funktion);});
+    if(!team.length)return null;
+    const vma=vmaRegel(data.stammdaten);
+    const jt=new Date(dd+"T00:00:00");
+    const tageImMonat=new Date(jt.getFullYear(),jt.getMonth()+1,0).getDate();
+    // L'HORAIRE VIT SUR LE JOUR DU BLOC, pas sur la cellule de la personne —
+    // `weekEinsaetze` le lit ainsi (woche.js:245). Ma premiere version cherchait
+    // `pd.von`/`pd.bis`, qui n'existent pas : le Lohn sortait a 0 pour TOUS les
+    // blocs, et la puce annoncait « ca. 0.00 EUR » comme si la journee etait
+    // gratuite. Le banc ne pouvait pas le voir : schichtKosten recevait un 0
+    // parfaitement valide. C'est l'ecran qui mentait, pas le calcul.
+    const[vonB,bisB]=splitUhrzeit(((b.days&&b.days[d])||{}).uhrzeit);
+    const minB=(vonB&&bisB)?netMinutes(vonB,bisB):0;
+    let lohnS=0,vmaS=0,ukS=0,ukTreffer=0,satzTreffer=0;
+    team.forEach(p=>{
+      const pd=p.perDay[d];const m=personDerZelle(data.stammdaten,pd).ma;if(!m)return;
+      const satz=rateFor(data.stammdaten,m.id,pd.funktion)||0;
+      if(satz>0)satzTreffer++;
+      lohnS+=satz*(minB/60);
+      if(minB>=(+vma.abStunden||8)*60)vmaS+=(+vma.satz||0);
+      const t=maUnterkunftAm(unterkuenfte,m.id,dd);
+      if(t){ukTreffer++;ukS+=(kostenJeKopf(t.unterkunft,dd,ukZuordnungen)||0)/tageImMonat;}
+    });
+    return{team,kosten:schichtKosten({
+      // DEUX RAISONS DE NE PAS SAVOIR, DEUX MOTIFS DISTINCTS — et dans les deux
+      // cas le poste sort du total en se faisant NOMMER, au lieu de valoir zero
+      // (regle n°1 de U0.3, appliquee a mon propre code). Sans horaire :
+      // « Arbeitszeit unbekannt ». Sans taux : « Kein Stundensatz hinterlegt »,
+      // le motif standard de U5.1.
+      ...(minB&&satzTreffer?{lohn:{betrag:lohnS,lage:LAGE.BERECHNET}}
+        :(!minB?{lohn:{betrag:null,grund:tt("Arbeitszeit unbekannt")}}:{})),
+      ...(minB?{vma:{betrag:vmaS,lage:LAGE.BERECHNET}}:{}),
+      // GESCHAETZT, et pas BERECHNET : `kostenJeKopf` rend un loyer MENSUEL. Le
+      // poser tel quel sur une journee multipliait le poste par ~30 ; le diviser
+      // par les jours du mois est juste, mais ca reste une repartition, pas une
+      // mesure. LAGE_RANG fait alors descendre le TOTAL a geschaetzt, et
+      // darfRanken lui interdit de departager — ce qui est exactement vrai.
+      ...(ukTreffer?{unterkunft:{betrag:ukS,lage:LAGE.GESCHAETZT,
+        grund:tt("Monatsmiete auf die Tage des Monats verteilt")}}:{}),
+    })};
+  };
   // Konzept 07.08 §7 : la 🏠 a QUATRE états — vorhanden · fehlt · Prüfung ·
   // nicht notwendig. Le seuil de « loin » vient des Regeln réglables.
   const ukRegelnQ=useQuery({queryKey:["unterkunft","regeln"],queryFn:()=>unterkunftRegelnRepository.lesen()});
@@ -2943,54 +2997,14 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                     se fait NOMMER : le Fahrzeuganteil demande le modele de
                     couts, le Kraftstoff demande la matrice de distances, qui
                     est vide et le dit deja au bandeau. */}
-                {team.length>0&&(()=>{
+                {(()=>{
                   // PORTEE : ce bloc-ci, ce jour-ci — le meme perimetre que
                   // `teamKost` juste au-dessus. Un total SEMAINE affiche a cote
                   // d'un taux BLOC serait le « total non comparable » que U0.3
                   // refuse : deux nombres cote a cote qu'on croit du meme monde.
-                  // Et on passe par `personDerZelle` (U0.1), pas par le nom :
-                  // resoudre un homonyme ici rouvrirait G8.
-                  const vma=vmaRegel(data.stammdaten);
-                  const jt=new Date(dd+"T00:00:00");
-                  const tageImMonat=new Date(jt.getFullYear(),jt.getMonth()+1,0).getDate();
-                  // L'HORAIRE VIT SUR LE JOUR DU BLOC, pas sur la cellule de la
-                  // personne — `weekEinsaetze` le lit ainsi (woche.js:245). Ma
-                  // premiere version cherchait `pd.von`/`pd.bis`, qui n'existent
-                  // pas : le Lohn sortait a 0 pour TOUS les blocs, et la puce
-                  // annoncait « ca. 0.00 EUR » comme si la journee etait gratuite.
-                  // Le banc ne pouvait pas le voir : schichtKosten recevait un 0
-                  // parfaitement valide. C'est l'ecran qui mentait, pas le calcul.
-                  const D0=(b.days&&b.days[d])||{};
-                  const[vonB,bisB]=splitUhrzeit(D0.uhrzeit);
-                  const minB=(vonB&&bisB)?netMinutes(vonB,bisB):0;
-                  let lohnS=0,vmaS=0,ukS=0,ukTreffer=0,satzTreffer=0;
-                  team.forEach(p=>{
-                    const pd=p.perDay[d];const m=personDerZelle(data.stammdaten,pd).ma;if(!m)return;
-                    const satz=rateFor(data.stammdaten,m.id,pd.funktion)||0;
-                    if(satz>0)satzTreffer++;
-                    lohnS+=satz*(minB/60);
-                    if(minB>=(+vma.abStunden||8)*60)vmaS+=(+vma.satz||0);
-                    const t=maUnterkunftAm(unterkuenfte,m.id,dd);
-                    if(t){ukTreffer++;ukS+=(kostenJeKopf(t.unterkunft,dd)||0)/tageImMonat;}
-                  });
-                  const k=schichtKosten({
-                    // DEUX RAISONS DE NE PAS SAVOIR, DEUX MOTIFS DISTINCTS — et dans
-                    // les deux cas le poste sort du total en se faisant NOMMER, au
-                    // lieu de valoir zero (regle n°1 de U0.3, appliquee a mon propre
-                    // code). Sans horaire : « Arbeitszeit unbekannt ». Sans taux :
-                    // « Kein Stundensatz hinterlegt », le motif standard de U5.1.
-                    ...(minB&&satzTreffer?{lohn:{betrag:lohnS,lage:LAGE.BERECHNET}}
-                      :(!minB?{lohn:{betrag:null,grund:tt("Arbeitszeit unbekannt")}}:{})),
-                    ...(minB?{vma:{betrag:vmaS,lage:LAGE.BERECHNET}}:{}),
-                    // GESCHAETZT, et pas BERECHNET : `kostenJeKopf` rend un loyer
-                    // MENSUEL. Le poser tel quel sur une journee multipliait le
-                    // poste par ~30 ; le diviser par les jours du mois est juste,
-                    // mais ca reste une repartition, pas une mesure. LAGE_RANG
-                    // fait alors descendre le TOTAL a geschaetzt, et darfRanken
-                    // lui interdit de departager — ce qui est exactement vrai.
-                    ...(ukTreffer?{unterkunft:{betrag:ukS,lage:LAGE.GESCHAETZT,
-                      grund:tt("Monatsmiete auf die Tage des Monats verteilt")}}:{}),
-                  });
+                  const tk=tagesKosten(b,d,dd);
+                  if(!tk)return null;
+                  const k=tk.kosten;
                   return<span className="wchip" title={kostenZeilen(k,{tt}).map(z=>`${z.name}: ${z.text}${z.grund?" — "+z.grund:""}`).join(String.fromCharCode(10))}>
                     🧮 {kostenText(k,{tt,einheit:"EUR",dezimalen:2,gruende:false})}
                   </span>;
@@ -3346,6 +3360,51 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       return(<div className="geld-banner no-print" style={{display:"flex",flexWrap:"wrap",gap:8,alignItems:"center"}}>
         <b>{tt("Barème")}</b>
         <span className="fns" style={{color:C.slate}}>{b.text}</span>
+      </div>);
+    })()}
+    {/* ============================================================
+        E9 · U9.1 BRANCHEE — CE QUI S'OPTIMISE, ET CE QUI SE REPARE D'ABORD.
+
+        L'unite existait depuis E9, benchee, et rien ne l'appelait. Branchee,
+        elle dit aujourd'hui « 0 sur 7 » — et c'est LA BONNE REPONSE, pas un
+        echec. `bewertbarkeit` exige un cout `vergleichbar` (U0.3) : tant que
+        le Fahrzeuganteil et le Kraftstoff manquent, comparer deux Schichten
+        reviendrait a faire gagner celle dont on sait le MOINS. Un optimiseur
+        qui proposerait quand meme serait exactement le defaut que toute cette
+        campagne poursuit.
+
+        CE BANDEAU N'EST DONC PAS UN COMPTEUR, C'EST UNE LISTE DE COURSES.
+        `reparaturenListe` regroupe par cause et compte : « 7 x Kein
+        Kostenmodell fuer diese Funktion » se repare en une fois, dans un
+        ecran qui existe deja (Kostenmodell). « 7 Schichten non evaluables »
+        ne se repare pas — c'est du constat.
+
+        Il s'affiche MEME quand tout va bien, pour la meme raison que le
+        bareme : un optimiseur muet et un optimiseur qui n'a rien trouve
+        s'ecrivent autrement.
+        ============================================================ */}
+    {(()=>{
+      const schichten=[];
+      (week.blocks||[]).forEach((b,bi)=>{if(!b)return;
+        for(let d=0;d<7;d++){
+          const D=(b.days&&b.days[d])||{};
+          if(!(clean(D.uhrzeit)||clean(D.kunde)||clean(D.anr)))continue;
+          const tk=tagesKosten(b,d,dayDate(week.monday,d));
+          if(!tk)continue;
+          schichten.push({ref:`${clean(b.titles&&b.titles[d])||clean(D.kunde)||`#${bi+1}`} · ${tt(DAYS_S[d])}`,
+            kosten:tk.kosten});
+        }});
+      if(!schichten.length)return null;
+      const o=optimierbareSchichten(schichten);
+      const rep=reparaturenListe(o.nichtBewertbar);
+      return(<div className="geld-banner no-print" style={{display:"flex",flexWrap:"wrap",gap:8,alignItems:"center"}}>
+        <b>{tt("Optimierbar")}</b>
+        <span className="fns" style={{color:o.bewertbar.length?C.green:C.slate}}>
+          {o.bewertbar.length} / {o.gesamt}</span>
+        {rep.map((r,i)=>(<span key={i} className="wchip" title={tt(r.grund)}>
+          {`${r.anzahl}× ${tt(r.name)}`}</span>))}
+        {!rep.length&&o.bewertbar.length===o.gesamt&&
+          <span className="fns" style={{color:C.green}}>{tt("nichts zu reparieren")}</span>}
       </div>);
     })()}
     <WochenboardGrid week={week} wi={wi} conf={conf} bestVon={(bi,d,pi)=>best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`)} search={search} filters={filters} maxH={openBi!=null?mosaicH:null} qualis={qualis} arbzg={arbzg} onOpen={openKasten} onAddDay={nurLesen?null:addForDay} onDelSchicht={nurLesen?null:delSchicht}/>

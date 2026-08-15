@@ -1,6 +1,8 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Optimierbar": "Optimisable",
+    "nichts zu reparieren": "rien à réparer",
     "Monatsmiete auf die Tage des Monats verteilt": "loyer mensuel réparti sur les jours du mois",
     "Warum dieser Vorschlag?": "Pourquoi cette proposition ?",
     "alte Bewertung — zählt nicht mehr für die Reihenfolge": "ancienne évaluation — ne compte plus pour le classement",
@@ -4259,6 +4261,8 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Optimierbar": "Optimisable",
+    "nichts zu reparieren": "nothing to repair",
     "Monatsmiete auf die Tage des Monats verteilt": "monthly rent spread over the days of the month",
     "Warum dieser Vorschlag?": "Why this suggestion?",
     "alte Bewertung — zählt nicht mehr für die Reihenfolge": "old rating — no longer counts towards the ranking",
@@ -8517,6 +8521,8 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Optimierbar": "Optimize edilebilir",
+    "nichts zu reparieren": "onarılacak bir şey yok",
     "Monatsmiete auf die Tage des Monats verteilt": "aylık kira ayın günlerine dağıtıldı",
     "Warum dieser Vorschlag?": "Neden bu öneri?",
     "alte Bewertung — zählt nicht mehr für die Reihenfolge": "eski değerlendirme — sıralamada artık sayılmıyor",
@@ -12775,6 +12781,8 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Optimierbar": "Do optymalizacji",
+    "nichts zu reparieren": "nic do naprawy",
     "Monatsmiete auf die Tage des Monats verteilt": "czynsz miesięczny rozłożony na dni miesiąca",
     "Warum dieser Vorschlag?": "Dlaczego ta propozycja?",
     "alte Bewertung — zählt nicht mehr für die Reihenfolge": "stara ocena — nie liczy się już do kolejności",
@@ -17033,6 +17041,8 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Optimierbar": "Optimizabil",
+    "nichts zu reparieren": "nimic de reparat",
     "Monatsmiete auf die Tage des Monats verteilt": "chirie lunară repartizată pe zilele lunii",
     "Warum dieser Vorschlag?": "De ce această propunere?",
     "alte Bewertung — zählt nicht mehr für die Reihenfolge": "evaluare veche — nu mai contează pentru clasament",
