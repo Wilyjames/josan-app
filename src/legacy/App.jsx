@@ -83,6 +83,7 @@ import { seedeDemoUnterkunft } from "../modules/unterkunft/repository.js";
 import { distanzRepository, DISTANZ_QK, baremRepository, BAREM_QK } from "../modules/einsatzsteuerung/repository.js";
 import SaatPanel from "../modules/einsatzsteuerung/components/SaatPanel.jsx";
 import GeoLauf from "../modules/einsatzsteuerung/components/GeoLauf.jsx";
+import BaremEditor from "../modules/einsatzsteuerung/components/BaremEditor.jsx";
 import { saatSichtbar } from "../modules/einsatzsteuerung/saat.js";
 import { seedeDemoFahrgemeinschaft } from "../modules/fahrgemeinschaft/repository.js";
 import { seedeDemoBuero } from "../modules/lohn/buero.js";
@@ -2286,7 +2287,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const baremHeute=useMemo(()=>baremAnzeige(baremHistorie,isoDay(new Date())),
     [baremHistorie]);
   const strategie=baremHeute.strategie||STRATEGIE.AUSGEWOGEN;
-  const gewichte=useMemo(()=>gewichteFuer(strategie),[strategie]);
+  const gewichte=useMemo(()=>gewichteFuer(strategie,baremHeute.aktiv&&baremHeute.aktiv.gewichte),
+    [strategie,baremHeute]);
+  const[baremOffen,setBaremOffen]=useState(false);
   // U1.2 — LE CONTEXTE DE PLANIFICATION, CONSTRUIT UNE FOIS.
   // Place ICI, au-dessus du retour anticipe : c'est le dernier endroit ou un
   // hook est legal dans ce composant. La version precedente reconstruisait
@@ -3693,6 +3696,12 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             serait une derogation — et une derogation se signe. */}
         <select className="k2-in" value={strategie}
           onChange={e=>{const v=e.target.value;
+            // « Personnalise » N ENREGISTRE RIEN tout de suite : il ouvre
+            // l editeur. Enregistrer un bareme vide au moment du choix
+            // ecraserait le bareme courant par des poids que personne n a
+            // encore saisis — et l historique porterait un changement que son
+            // auteur n a pas voulu.
+            if(v===STRATEGIE.BENUTZERDEFINIERT){setBaremOffen(true);return;}
             // ON ENREGISTRE LE GESTE, pas seulement son effet. `baremWechsel`
             // refuse sans auteur ni date — « un classement qui change sans
             // qu'on puisse dire qui l'a decide n'est pas defendable devant la
@@ -3702,11 +3711,20 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               .then(r=>{if(!r.ok)toast(tt("Barème nicht gespeichert"),"warn");})
               .catch(err=>console.warn("[barem]",err));}}
           title={tt("Ändert nur die Reihenfolge der Vorschläge — nie die Sperren")}>
-          {[STRATEGIE.AUSGEWOGEN,STRATEGIE.GUENSTIG,STRATEGIE.WENIGSTE_AENDERUNGEN]
+          {[STRATEGIE.AUSGEWOGEN,STRATEGIE.GUENSTIG,STRATEGIE.WENIGSTE_AENDERUNGEN,
+            STRATEGIE.BENUTZERDEFINIERT]
             .map(k=><option key={k} value={k}>{tt(STRATEGIE_LABEL[k])}</option>)}
         </select>
       </div>);
     })()}
+    {baremOffen&&!nurLesen&&<BaremEditor basis={gewichte} wer={drole||"dispo"} tt={tt}
+      onAbbrechen={()=>setBaremOffen(false)}
+      onSpeichern={(g)=>{setBaremOffen(false);
+        baremRepository.wechseln({nach:{strategie:STRATEGIE.BENUTZERDEFINIERT,gewichte:g},
+          wer:drole||"dispo",abIso:isoDay(new Date())},drole||"dispo")
+          .then(r=>{if(!r.ok)toast(tt("Barème nicht gespeichert"),"warn");
+            else toast(tt("Barème gespeichert"),"ok");})
+          .catch(err=>console.warn("[barem]",err));}}/>}
     {/* ============================================================
         E9 · U9.1 BRANCHEE — CE QUI S'OPTIMISE, ET CE QUI SE REPARE D'ABORD.
 
