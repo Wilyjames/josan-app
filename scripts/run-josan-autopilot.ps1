@@ -157,9 +157,29 @@ try {
         "Bash(npx vitest:*)",
         "Bash(npm run build:*)",
         "Bash(npm run deploy:*)",
+        # ------------------------------------------------------------------
+        #  L'outil Bash du worker est Git Bash : un antislash y est un
+        #  caractere d'echappement, donc le worker ecrit « scripts\\...ps1 »
+        #  pour designer « scripts\...ps1 ». Le motif ci-dessous, lui, ne
+        #  portait qu'UN antislash : la chaine reelle ne correspondait jamais.
+        #  Mesure du tick 1 (15.08, status=WAIT_AUTH) — commande refusee :
+        #    powershell.exe ... -File scripts\\josan-secret-clipboard.ps1 -Field Username
+        #  Le worker s'est arrete proprement, sans forcer, et la campagne est
+        #  restee bloquee a AUTH_BOOTSTRAP C alors que A et B etaient verifies.
+        #  Les trois ecritures de la MEME cible sont donc autorisees. Aucune
+        #  permission nouvelle n'est accordee : c'est le meme script, deja
+        #  voulu par le paquet, et rien d'autre que lui. Surtout PAS de
+        #  « Bash(powershell.exe:*) », qui ouvrirait tout PowerShell.
+        # ------------------------------------------------------------------
         "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\josan-secret-clipboard.ps1:*)",
+        "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\\josan-secret-clipboard.ps1:*)",
+        "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/josan-secret-clipboard.ps1:*)",
         "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\clear-josan-clipboard.ps1:*)",
+        "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\\clear-josan-clipboard.ps1:*)",
+        "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/clear-josan-clipboard.ps1:*)",
         "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\audit-v5-state.ps1:*)",
+        "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\\audit-v5-state.ps1:*)",
+        "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/audit-v5-state.ps1:*)",
         $BrowserMcpPermission
     ) -join ","
 
