@@ -3925,3 +3925,47 @@ faux gel d'une seconde de n°156.
 veille reste ouvert, et sa raison est désormais précise : *la mesure exige que
 le volet soit affiché ; sinon l'instrument ment, et il ment dans le sens qui
 fait croire à un défaut.*
+
+## Dette ① — le moteur de la file, écrit sans être lancé
+
+U4.1 avait posé la matrice, sa clé, son état de donnée et la liste des
+trajets manquants. Ce qui restait, c'était le **runner** : ce qui prend un
+élément, respecte le rythme, encaisse un échec et s'arrête.
+
+**Il est écrit ; il n'est pas lancé.** Le lancer veut dire solliciter
+Nominatim — un service public gratuit — en rafale sur des centaines de
+trajets, et écrire dans le KV de production. Ce sont deux actes qui se
+décident, pas qui s'entreprennent en passant. Le moteur, lui, se teste
+entièrement à sec : **c'est l'appelant qui parle au réseau**, et `F7` le
+vérifie sur la source de la fonction.
+
+### Quatre choses qu'un runner naïf fait mal
+
+| | ce qui se passerait |
+|---|---|
+| **il ne s'arrête pas** | 400 trajets à 1,1 s font sept minutes ; si l'écran se ferme, il continue de cogner un service public **pour personne** |
+| **il réessaie éternellement** | une adresse introuvable le restera — la reboucler, c'est tourner sur la même erreur pour toujours |
+| **il confond deux échecs** | « pas trouvé » est **définitif**, « pas pu demander » est **temporaire** ; les traiter pareil fait perdre l'une ou boucler sur l'autre |
+| **il avance sans rien apprendre** | un tour qui n'écrit rien doit se voir, sinon on croit progresser |
+
+D'où : `weiter()` demandé **à chaque tour** (le runner ne suppose jamais la
+permission), un compteur d'essais, et deux issues distinctes pour les deux
+échecs.
+
+### Renoncer est une réponse
+
+Au bout de trois essais, le runner **inscrit** `unbekannt` avec son motif
+— « Nach 3 Versuchen nicht ermittelbar ». Ce n'est pas un abandon silencieux :
+c'est une case remplie, qui dit ce qu'on sait, et qui cessera d'être
+redemandée.
+
+Et `geoFortschritt` rend le **temps restant en secondes**. Un écran qui
+annonce sept minutes est plus honnête qu'un écran qui tourne.
+
+**Banc `dette1-geo-takt` : 8 cas, à sec.**
+
+### Ce qu'il reste à décider, et qui ne m'appartient pas
+
+Brancher ce moteur veut dire accepter deux choses : des centaines d'appels à
+un service public, et des écritures en production. Le code est prêt et
+prouvé ; **le geste est à Wilfrid.**

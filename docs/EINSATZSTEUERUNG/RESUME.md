@@ -27,7 +27,7 @@ identifiant sur 11 sites).
 
 | | |
 |---|---|
-| Suite | **6805 tests / 412 fichiers, 0 échec** · `LINT_EXIT=0` |
+| Suite | **6813 tests / 413 fichiers, 0 échec** · `LINT_EXIT=0` |
 | i18n | 8/8, ni trou ni doublon |
 | Prod | build **`BY6u_g-V`**, `https://josan-cockpit.de` |
 | Commit | `f74906f` (U4.2) · branche `v2-socle` · arbre propre |
@@ -84,11 +84,16 @@ identifiant sur 11 sites).
 
 ### ⚠️ Ouvertes
 
-1. **Le remplissage réel de la matrice** (E4). La file Nominatim n'est pas
-   branchée : la matrice est vide et **le dit** (`1 × Entfernung nicht
-   berechnet`, vu à l'écran). Le brancher veut dire cogner un service public
-   à 1 appel / 1100 ms et écrire en production — **à faire sciemment, pas en
-   passant.**
+1. **Le remplissage de la matrice — LE MOTEUR EST ÉCRIT, PAS LANCÉ.**
+   `geoTakt` + `geoFortschritt` : rythme respecté, `weiter()` demandé à
+   chaque tour, « pas trouvé » (définitif) distingué de « pas pu demander »
+   (temporaire), abandon après 3 essais **inscrit** comme `unbekannt` avec
+   son motif, avancement en secondes restantes. Banc `dette1-geo-takt` :
+   **8 cas, à sec** — c'est l'appelant qui parle au réseau (F7 le vérifie sur
+   la source).
+   ⚠️ **Le brancher reste une décision de Wilfrid** : ça veut dire des
+   centaines d'appels à un service public gratuit et des écritures en
+   production. Le code est prêt et prouvé ; le geste ne m'appartient pas.
 
 2. **Les écrans des unités posées-mais-inertes.** E2, E3, E4.1/4.2, E5,
    E6.1–6.4, E7, E8, E9 ont chacune leur logique **et son banc**. Il leur

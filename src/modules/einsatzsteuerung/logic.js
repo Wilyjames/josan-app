@@ -4066,3 +4066,134 @@ export function systematikOhnePersonenurteil(zeilen = [], optionen = {}) {
     hinweis: vise ? "Bewertung von Personen — ausdrücklich angefordert" : "",
   };
 }
+
+// ============================================================
+//  DETTE 1 — LE MOTEUR DE LA FILE DE REMPLISSAGE (SANS LA LANCER).
+//
+//  U4.1 avait posé la matrice, sa clé, son état de donnée et la liste des
+//  trajets manquants. Ce qui restait, c'était le RUNNER : ce qui prend un
+//  élément de la file, respecte le rythme, encaisse un échec et s'arrête.
+//
+//  POURQUOI JE L'ÉCRIS SANS LE LANCER.
+//  Le lancer veut dire solliciter Nominatim — un service public gratuit —
+//  en rafale sur des centaines de trajets, et écrire dans le KV de
+//  production. Ce sont deux actes qui se décident, pas qui s'entreprennent
+//  en passant. Le moteur, lui, se teste entièrement à sec.
+//
+//  QUATRE CHOSES QU'UN RUNNER NAÏF FAIT MAL, ET QU'ON FERME ICI.
+//
+//  ① IL NE S'ARRÊTE PAS. Une file de 400 trajets à 1,1 s tient plus de sept
+//     minutes. Si l'écran se ferme, le travail doit cesser — sinon il
+//     continue de cogner un service public pour un écran que personne ne
+//     regarde. D'où `weiter()` : le runner DEMANDE la permission à chaque
+//     tour, il ne la suppose pas.
+//
+//  ② IL RÉESSAIE ÉTERNELLEMENT. Une adresse introuvable le restera. La
+//     réessayer à chaque passage, c'est boucler sur la même erreur pour
+//     toujours. On compte les échecs, et au-delà d'un seuil on RENONCE — en
+//     inscrivant `unbekannt` avec son motif, ce qui est une réponse.
+//
+//  ③ IL CONFOND « PAS TROUVÉ » ET « PAS PU DEMANDER ». Une adresse que le
+//     service ne connaît pas est une donnée manquante DÉFINITIVE ; une
+//     coupure réseau est temporaire. Les traiter pareil fait perdre l'une ou
+//     boucler sur l'autre.
+//
+//  ④ IL AVANCE MÊME QUAND IL N'A RIEN APPRIS. Un tour qui n'écrit rien doit
+//     se voir, sinon on croit progresser.
+// ------------------------------------------------------------
+
+/** Au-delà, on renonce à ce trajet et on écrit `unbekannt` avec son motif.
+ *  Renoncer est une réponse ; réessayer indéfiniment n'en est pas une. */
+export const GEO_MAX_VERSUCHE = 3;
+
+export const GEO_ERGEBNIS = {
+  GESCHRIEBEN: "geschrieben",     // une case de plus est connue
+  NICHT_GEFUNDEN: "nicht_gefunden", // le service ne connait pas -> definitif
+  NETZ: "netz",                   // coupure -> temporaire, on retentera
+  AUFGEGEBEN: "aufgegeben",       // trop d essais -> `unbekannt` inscrit
+  GEWARTET: "gewartet",           // le rythme n etait pas venu
+  GESTOPPT: "gestoppt",           // l appelant a dit stop
+};
+
+/** UN tour de file, sans horloge cachée et sans réseau propre.
+ *
+ *  `holen(strecke)` est fourni par l'appelant : c'est LUI qui parle au
+ *  réseau. Ce moteur décide seulement s'il faut demander, quoi écrire, et
+ *  quand renoncer. Il se teste donc entièrement à sec.
+ *
+ *  Rend `{ ergebnis, matrix, versuche, wartenMs }` — jamais d'effet. */
+export async function geoTakt({
+  matrix = {}, strecken = [], versuche = {},
+  holen = null, weiter = () => true,
+  letzterAufruf = 0, jetzt = 0, pauseMs = GEO_PAUSE_MS,
+  maxVersuche = GEO_MAX_VERSUCHE,
+} = {}) {
+  if (!weiter()) {
+    return { ergebnis: GEO_ERGEBNIS.GESTOPPT, matrix: { ...matrix }, versuche: { ...versuche }, wartenMs: 0 };
+  }
+  const naechste = (strecken || [])[0];
+  if (!naechste || typeof holen !== "function") {
+    return { ergebnis: GEO_ERGEBNIS.GESTOPPT, matrix: { ...matrix }, versuche: { ...versuche }, wartenMs: 0 };
+  }
+  const rythme = darfGeoAufrufen({ letzterAufruf, jetzt, pauseMs });
+  if (!rythme.darf) {
+    return { ergebnis: GEO_ERGEBNIS.GEWARTET, matrix: { ...matrix },
+      versuche: { ...versuche }, wartenMs: rythme.wartenMs };
+  }
+
+  const k = naechste.schluessel;
+  const dejaVersucht = +(versuche[k] || 0);
+  if (dejaVersucht >= maxVersuche) {
+    // On RENONCE, et on l ecrit : `unbekannt` avec son motif est une reponse.
+    return {
+      ergebnis: GEO_ERGEBNIS.AUFGEGEBEN, wartenMs: 0,
+      versuche: { ...versuche },
+      matrix: matrixSchreiben(matrix, naechste,
+        { km: null, lage: LAGE.UNBEKANNT,
+          grund: `Nach ${maxVersuche} Versuchen nicht ermittelbar` }),
+    };
+  }
+
+  let antwort;
+  try { antwort = await holen(naechste); }
+  catch { antwort = { fehler: "netz" }; }
+  const a = antwort || {};
+
+  if (a.fehler === "netz") {
+    // TEMPORAIRE : on compte l essai, on n ecrit rien, on retentera.
+    return { ergebnis: GEO_ERGEBNIS.NETZ, matrix: { ...matrix },
+      versuche: { ...versuche, [k]: dejaVersucht + 1 }, wartenMs: 0 };
+  }
+  if (a.km == null) {
+    // DEFINITIF : le service a repondu, il ne connait pas. On l inscrit tout
+    // de suite — pas la peine d user trois essais sur une reponse claire.
+    return {
+      ergebnis: GEO_ERGEBNIS.NICHT_GEFUNDEN, wartenMs: 0,
+      versuche: { ...versuche, [k]: maxVersuche },
+      matrix: matrixSchreiben(matrix, naechste,
+        { km: null, lage: LAGE.UNBEKANNT, grund: a.grund || "Adresse nicht gefunden" }),
+    };
+  }
+  return {
+    ergebnis: GEO_ERGEBNIS.GESCHRIEBEN, wartenMs: 0,
+    versuche: { ...versuche, [k]: 0 },
+    matrix: matrixSchreiben(matrix, naechste,
+      { km: a.km, lage: a.lage || LAGE.BERECHNET, quelle: a.quelle || "" }),
+  };
+}
+
+/** L'avancement, pour qu'un écran ne dise jamais « en cours » sans dire
+ *  combien. Un tour qui n'apprend rien doit se voir. */
+export function geoFortschritt(matrix, { mitarbeiter = [], baustellen = [] } = {}) {
+  const offen = fehlendeStrecken(matrix, { mitarbeiter, baustellen });
+  const alle = fehlendeStrecken({}, { mitarbeiter, baustellen });
+  const gesamt = alle.length;
+  const fertig = gesamt - offen.length;
+  return {
+    gesamt, fertig, offen: offen.length,
+    anteil: gesamt ? Math.round((fertig / gesamt) * 100) / 100 : null,
+    // A 1,1 s par trajet — un ecran qui annonce sept minutes est plus honnete
+    // qu un ecran qui tourne.
+    restSekunden: Math.round((offen.length * GEO_PAUSE_MS) / 1000),
+  };
+}
