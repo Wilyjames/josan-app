@@ -93,6 +93,22 @@ function Trace-Boot {
     } catch { }
 }
 
+# ----------------------------------------------------------------------
+#  IMMUNITE AU CTRL+C DE LA CONSOLE.
+#  Lance par la tache planifiee, ce script a une VRAIE console, et tous ses
+#  descendants la partagent — dont le worker et les processus que le worker
+#  ouvre lui-meme. Un evenement console emis par n'importe lequel d'entre eux
+#  frappe TOUT le groupe, superviseur compris.
+#  Mesure du 16.08 : tache sortie avec 0xC000013A (STATUS_CONTROL_C_EXIT) en
+#  plein tick, serveur navigateur laisse debout — donc pas meme le bloc
+#  finally : mort brutale, pas un arret. Le superviseur lance SANS console
+#  (via l'outil d'arriere-plan) avait survecu a un tick complet de 31 tours.
+#  On demande donc que Ctrl+C arrive comme une ENTREE, et ne tue plus.
+#  Sans console, la propriete leve : c'est sans consequence, il n'y a alors
+#  personne pour envoyer l'evenement.
+# ----------------------------------------------------------------------
+try { [Console]::TreatControlCAsInput = $true } catch { }
+
 Trace-Boot "BOOT pid=$PID user=$env:USERNAME wd=$((Get-Location).Path)"
 Trace-Boot "  langage=$($ExecutionContext.SessionState.LanguageMode) hote=$($Host.Name) ps=$($PSVersionTable.PSVersion)"
 Trace-Boot "  APPDATA=[$env:APPDATA] LOCALAPPDATA=[$env:LOCALAPPDATA]"
@@ -445,6 +461,12 @@ try {
         }
 
         Log "Worker termine: status=$status session=$($json.session_id) turns=$($json.num_turns)"
+
+        # Miroir hors zone virtualisee, meme raison que pour le journal : le
+        # resultat du worker s'ecrit sous %LOCALAPPDATA%, que le paquet MSIX
+        # redirige. Sans cette copie, personne lancé depuis l'application ne
+        # peut lire le verdict du tick en cours.
+        try { Copy-Item $StdoutFile (Join-Path $LocalDir "last-worker.json") -Force } catch { }
 
         switch ($status) {
             "TICK_CLOSED" {
