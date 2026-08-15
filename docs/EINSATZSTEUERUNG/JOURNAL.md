@@ -2976,3 +2976,98 @@ pèse moins de 300 octets, et ne contient aucune trace de la semaine.
 > n'est même pas un banc.
 
 **Banc `u6-1` : 10 cas. GATE : 6674 tests / 396 fichiers · `LINT_EXIT=0`.**
+
+## U6.2 — rejouer une par une, par le chemin normal
+
+### Ce que « par le chemin normal » interdit
+
+La tentation, en appliquant vingt actions d'un coup, est de court-circuiter
+les vérifications « puisqu'on a déjà vérifié pendant la simulation ». Deux
+choses rendent ce raisonnement faux :
+
+- la simulation a pu être faite hier, et le monde a bougé ;
+- surtout, **une vérification qu'on saute une fois est une vérification qui
+  n'existe plus**. Il y a alors deux chemins d'écriture — celui qui contrôle
+  et celui qui se dépêche — et c'est la famille que U0.2 a fermée au prix
+  d'une refonte.
+
+L'unité **n'applique rien**. Elle rend un verdict par action en interrogeant
+la porte existante, et `F2` vérifie que la porte est **appelée** — pas que
+« ça marche ».
+
+Et rien ne disparaît : les quatre listes (`anwendbar` · `veraltet` ·
+`gesperrt` · `ungueltig`) existent toujours, leur somme égale le total, et le
+compte-rendu dit **ce qui n'est pas passé**. Un `Übernehmen` qui applique 17
+actions sur 20 sans dire lesquelles laisse le planificateur croire qu'il a
+fait ce qu'il voulait — et c'est au moment où il ferme l'écran que ça compte.
+
+**Un cas que j'ai dû trancher** : retirer quelqu'un ne demande **pas**
+d'autorisation de planification. Bloquer une libération de place parce que la
+personne est absente reviendrait à refuser de réparer précisément ce qui est
+cassé.
+
+**Banc `u6-2` : 8 cas.**
+
+## U6.3 — prouver une absence
+
+Toutes les autres unités prouvent qu'une chose **arrive**. Celle-ci doit
+prouver que cinq choses **n'arrivent pas** — et une absence ne se teste pas
+en la constatant une fois. « Aucune notification n'est partie pendant mon
+essai » ne dit rien du prochain essai.
+
+La seule preuve qui tienne est **structurelle** : la simulation ne doit pas
+**avoir les moyens** d'envoyer une notification. Pas « ne le fait pas » —
+**« ne le peut pas »**.
+
+D'où `nurLesefaehigkeiten` : le plan n'accepte que `lesen` et `tuer`, toutes
+deux en lecture. `F3` tend un notificateur, un réservateur d'Unterkunft, un
+créateur de Fall et un écrivain de Tank à un plan de **vingt actions** —
+**zéro appel**.
+
+Ce qui reste une promesse, écrit comme tel : l'appelant qui **appliquera** le
+plan aura ces moyens. La garantie s'arrête à la frontière de l'unité, et
+**U6.5 devra la reprendre**.
+
+### Le même piège, une troisième fois
+
+`F8` a échoué du premier coup — sur **ma propre chaîne** « niemand wurde
+benachrichtigt ». Le texte qui **promet l'absence** déclenchait la garde
+contre la présence. J'avais commenté ce piège juste au-dessus du test.
+
+Après U3.2 (« nicht angeklickt ») et U4.3 (« routeKm(a, b) »), voici enfin la
+formulation générale :
+
+> Un grep sur du source doit ignorer les commentaires **et les chaînes**.
+> Les deux sont « ce qui est **dit** » ; seul le reste est « ce qui est
+> **fait** ».
+
+Le helper s'appelle désormais `nurCode` et retire aussi les littéraux.
+
+**Banc `u6-3` : 8 cas.**
+
+## U6.4 — une seule notification par personne
+
+Vingt actions appliquées d'un coup peuvent produire onze notifications à la
+même personne. Ce n'est pas seulement pénible : **c'est ce qui fait que la
+douzième ne sera plus lue.** Même raisonnement que la cloche du §11 — un fait
+par *problème*, pas un par ligne modifiée.
+
+**Le cas qu'on oublie : celui qu'on retire.** Quelqu'un qu'on sort d'une
+Schicht doit être prévenu autant que celui qu'on y met — davantage même : il
+a peut-être déjà organisé sa journée. Un remplacement touche donc **deux**
+personnes, et `F3` le fige.
+
+Trois autres décisions, chacune avec sa raison :
+- **seul ce qui a été appliqué est notifié** — prévenir d'un changement qui
+  n'a pas eu lieu est pire que se taire ;
+- **tri par jour** — un message en désordre oblige à tout relire ;
+- **remettre quelqu'un sur sa propre cellule ne notifie rien** — sinon un
+  `Übernehmen` sans effet réel enverrait des messages, et la prochaine vraie
+  notification vaudrait moins.
+
+Les libellés sont des **codes** rendus par `tt`, appliqué d'emblée cette
+fois : la leçon de U3.2 sans avoir à la réapprendre.
+
+**Banc `u6-4` : 8 cas.** i18n : **35 traductions** (7 chaînes × 5).
+
+**GATE : 6698 tests / 399 fichiers · `LINT_EXIT=0`.**

@@ -1,6 +1,13 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "inzwischen geändert": "modifié entre-temps",
+    "nicht mehr möglich": "n'est plus possible",
+    "Neue Schicht zugewiesen": "Nouveau service attribué",
+    "Schicht entfernt": "Service retiré",
+    "Funktion geändert": "Fonction modifiée",
+    "Simulation abgelaufen — niemand wurde benachrichtigt": "Simulation expirée — personne n'a été prévenu",
+    "Simulation — niemand wurde benachrichtigt, nichts wurde reserviert": "Simulation — personne n'a été prévenu, rien n'a été réservé",
     "Lohn + Zuschläge": "Salaire + majorations",
     "Fahrzeuganteil": "Part véhicule",
     "Verpflegungsmehraufwand": "Indemnité de repas",
@@ -4225,6 +4232,13 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "inzwischen geändert": "changed in the meantime",
+    "nicht mehr möglich": "no longer possible",
+    "Neue Schicht zugewiesen": "New shift assigned",
+    "Schicht entfernt": "Shift removed",
+    "Funktion geändert": "Function changed",
+    "Simulation abgelaufen — niemand wurde benachrichtigt": "Simulation expired — nobody was notified",
+    "Simulation — niemand wurde benachrichtigt, nichts wurde reserviert": "Simulation — nobody was notified, nothing was reserved",
     "Lohn + Zuschläge": "Wages + supplements",
     "Fahrzeuganteil": "Vehicle share",
     "Verpflegungsmehraufwand": "Meal allowance",
@@ -8449,6 +8463,13 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "inzwischen geändert": "bu arada değişti",
+    "nicht mehr möglich": "artık mümkün değil",
+    "Neue Schicht zugewiesen": "Yeni vardiya atandı",
+    "Schicht entfernt": "Vardiya kaldırıldı",
+    "Funktion geändert": "Görev değiştirildi",
+    "Simulation abgelaufen — niemand wurde benachrichtigt": "Simülasyon süresi doldu — kimse bilgilendirilmedi",
+    "Simulation — niemand wurde benachrichtigt, nichts wurde reserviert": "Simülasyon — kimse bilgilendirilmedi, hiçbir şey ayrılmadı",
     "Lohn + Zuschläge": "Ücret + ek ödemeler",
     "Fahrzeuganteil": "Araç payı",
     "Verpflegungsmehraufwand": "Yemek ödeneği",
@@ -12673,6 +12694,13 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "inzwischen geändert": "zmienione w międzyczasie",
+    "nicht mehr möglich": "już niemożliwe",
+    "Neue Schicht zugewiesen": "Przydzielono nową zmianę",
+    "Schicht entfernt": "Zmiana usunięta",
+    "Funktion geändert": "Zmieniono funkcję",
+    "Simulation abgelaufen — niemand wurde benachrichtigt": "Symulacja wygasła — nikogo nie powiadomiono",
+    "Simulation — niemand wurde benachrichtigt, nichts wurde reserviert": "Symulacja — nikogo nie powiadomiono, nic nie zarezerwowano",
     "Lohn + Zuschläge": "Płaca + dodatki",
     "Fahrzeuganteil": "Udział pojazdu",
     "Verpflegungsmehraufwand": "Dieta żywieniowa",
@@ -16897,6 +16925,13 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "inzwischen geändert": "modificat între timp",
+    "nicht mehr möglich": "nu mai este posibil",
+    "Neue Schicht zugewiesen": "Tură nouă atribuită",
+    "Schicht entfernt": "Tură retrasă",
+    "Funktion geändert": "Funcție modificată",
+    "Simulation abgelaufen — niemand wurde benachrichtigt": "Simulare expirată — nimeni nu a fost anunțat",
+    "Simulation — niemand wurde benachrichtigt, nichts wurde reserviert": "Simulare — nimeni nu a fost anunțat, nimic nu a fost rezervat",
     "Lohn + Zuschläge": "Salariu + sporuri",
     "Fahrzeuganteil": "Cota vehiculului",
     "Verpflegungsmehraufwand": "Diurnă de masă",

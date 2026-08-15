@@ -2619,3 +2619,272 @@ export function simulationAbgelaufen(sim, heute) {
   if (!bis || !h) return false;      // sans date, on ne juge pas
   return bis < h;
 }
+
+// ============================================================
+//  E6 · U6.2 — REJOUER UNE PAR UNE, PAR LE CHEMIN NORMAL.
+//
+//  Contrat : « `Übernehmen` rejoue les actions UNE PAR UNE via le chemin
+//  normal : droits, contrôles, impacts, Verlauf, notifications. Les actions
+//  devenues impossibles doivent être SIGNALÉES. »
+//
+//  CE QUE « PAR LE CHEMIN NORMAL » INTERDIT.
+//  La tentation, en appliquant vingt actions d'un coup, est de court-circuiter
+//  les vérifications « puisqu'on a déjà vérifié pendant la simulation ». Deux
+//  choses rendent ce raisonnement faux :
+//   · la simulation a pu être faite hier, et le monde a bougé ;
+//   · surtout, une vérification qu'on saute une fois est une vérification
+//     qui n'existe plus. Il y a alors DEUX chemins d'écriture — celui qui
+//     contrôle et celui qui se dépêche — et c'est la famille que U0.2 a
+//     fermée au prix d'une refonte.
+//
+//  Cette unité n'applique donc RIEN. Elle produit le VERDICT par action, en
+//  demandant à la porte existante (`darfEingeplantWerden`), et laisse
+//  l'application au chemin d'écriture réel. C'est U6.5 qui sortira ce
+//  chemin d'`App.jsx` — pas avant, et pas ici.
+//
+//  ET RIEN NE DISPARAÎT EN SILENCE.
+//  Une action impossible n'est pas retirée de la liste : elle est rendue
+//  avec son motif. Un `Übernehmen` qui applique 17 actions sur 20 sans dire
+//  lesquelles ni pourquoi laisse le planificateur croire qu'il a fait ce
+//  qu'il voulait — et c'est exactement au moment où il ferme l'écran que ça
+//  compte.
+// ------------------------------------------------------------
+
+export const UEBERNAHME = {
+  ANWENDBAR: "anwendbar",     // rejouable telle quelle
+  VERALTET: "veraltet",       // la cellule a bouge depuis
+  GESPERRT: "gesperrt",       // la porte refuse (documents, absence, …)
+  UNGUELTIG: "ungueltig",     // l action elle-meme est malformee
+};
+
+/** Le verdict d'une action, sans rien appliquer.
+ *
+ *  `lesen(bi, pi, tag)` rend la valeur ACTUELLE de la cellule — fournie par
+ *  l'appelant, parce que c'est lui qui détient la semaine. `tuer(wert, tag)`
+ *  est la porte U0.2, passée telle quelle : on ne la réimplémente pas. */
+export function aktionVerdikt(a, { lesen = null, tuer = null } = {}) {
+  if (!a || !a.art) return { stand: UEBERNAHME.UNGUELTIG, grund: "keine_aktion", aktion: a };
+
+  if (typeof lesen === "function") {
+    const v = aktionNochGueltig(a, lesen(a.bi, a.pi, a.tag));
+    if (!v.gueltig)
+      return { stand: UEBERNAHME.VERALTET, grund: v.grund, aktion: a,
+        gesehen: v.gesehen, jetzt: v.jetzt };
+  }
+  // Retirer quelqu un ne demande aucune autorisation de planification : on ne
+  // bloque pas une LIBERATION de place parce que la personne est absente —
+  // ce serait refuser de reparer precisement ce qui est casse.
+  if (a.art !== AKTION_ART.ENTFERNEN && typeof tuer === "function") {
+    const porte = tuer(a.wert, a.tag) || {};
+    if (porte.erlaubt === false)
+      return { stand: UEBERNAHME.GESPERRT, grund: "tuer", aktion: a,
+        gruende: porte.gruende || [] };
+  }
+  return { stand: UEBERNAHME.ANWENDBAR, grund: "", aktion: a };
+}
+
+/** Le plan de reprise : ce qui passera, ce qui ne passera pas, et pourquoi.
+ *
+ *  Rend TOUJOURS les quatre listes — même vides. Un écran qui ne reçoit que
+ *  « 17 appliquées » ne peut pas dire ce qu'il est advenu des trois autres,
+ *  et il ne le dira donc pas. */
+export function uebernahmePlan(sim, kontext = {}) {
+  const verdikte = ((sim && sim.aktionen) || []).map((a) => aktionVerdikt(a, kontext));
+  const par = (s) => verdikte.filter((v) => v.stand === s);
+  return {
+    verdikte,
+    anwendbar: par(UEBERNAHME.ANWENDBAR),
+    veraltet: par(UEBERNAHME.VERALTET),
+    gesperrt: par(UEBERNAHME.GESPERRT),
+    ungueltig: par(UEBERNAHME.UNGUELTIG),
+    gesamt: verdikte.length,
+  };
+}
+
+/** Le compte-rendu, en une phrase, pour que l'écran ne puisse pas taire ce
+ *  qui n'est pas passé. Les codes sont traduits par l'appelant (I6). */
+export function uebernahmeBericht(plan, tt = (x) => x) {
+  const p = plan || { anwendbar: [], veraltet: [], gesperrt: [], ungueltig: [], gesamt: 0 };
+  const teile = [`${p.anwendbar.length}/${p.gesamt} ${tt("übernommen")}`];
+  if (p.veraltet.length) teile.push(`${p.veraltet.length} ${tt("inzwischen geändert")}`);
+  if (p.gesperrt.length) teile.push(`${p.gesperrt.length} ${tt("nicht mehr möglich")}`);
+  if (p.ungueltig.length) teile.push(`${p.ungueltig.length} ${tt("ungültig")}`);
+  return teile.join(" · ");
+}
+
+// ============================================================
+//  E6 · U6.3 — UNE SIMULATION NE TOUCHE À RIEN, ET ELLE LE DIT.
+//
+//  Contrat : « Une simulation ne doit envoyer aucune notification, ne doit
+//  pas reset les confirmations, réserver une Unterkunft, créer un Fall ou
+//  toucher Tank. Elle doit être clairement marquée et expirer. »
+//
+//  PROUVER UNE ABSENCE : LE PROBLÈME DE CETTE UNITÉ.
+//  Toutes les autres unités prouvent qu'une chose ARRIVE. Celle-ci doit
+//  prouver que cinq choses N'ARRIVENT PAS — et une absence ne se teste pas
+//  en la constatant une fois. « Aucune notification n'est partie pendant mon
+//  essai » ne dit rien du prochain essai.
+//
+//  La seule preuve qui tienne est STRUCTURELLE : la simulation ne doit pas
+//  AVOIR LES MOYENS d'envoyer une notification. Pas « ne le fait pas » —
+//  « ne le peut pas ».
+//
+//  D'où la forme retenue : le plan de reprise n'accepte que DEUX capacités,
+//  `lesen` et `tuer`, toutes deux en lecture. Lui tendre un notificateur,
+//  un réservateur d'Unterkunft ou un écrivain de Tank est SANS EFFET — la
+//  fonction ne les regarde même pas. C'est la même idée qu'en U4.3, où une
+//  fonction synchrone ne peut pas attendre un `fetch` : on ne promet pas, on
+//  rend impossible.
+//
+//  Ce qui reste une promesse, et qu'on écrit comme telle : l'appelant qui
+//  APPLIQUERA le plan, lui, aura ces moyens — c'est son métier. La garantie
+//  s'arrête à la frontière de cette unité, et U6.5 devra la reprendre quand
+//  le chemin d'écriture sortira d'`App.jsx`.
+// ------------------------------------------------------------
+
+/** Ce qu'une simulation ne doit jamais déclencher. Nommé pour qu'un banc
+ *  puisse l'énumérer — et pour qu'un ajout futur soit une décision, pas un
+ *  oubli. */
+export const SIMULATION_VERBOTEN = [
+  "benachrichtigung",     // aucune notification a un Mitarbeiter
+  "bestaetigung_reset",   // aucune confirmation remise a zero
+  "unterkunft_belegung",  // aucune reservation de logement
+  "fall_anlegen",         // aucun Planungsfall cree
+  "tank",                 // rien touche cote carburant
+];
+
+/** Les SEULES capacités qu'un plan de reprise reçoit. Les deux lisent.
+ *  Aucune n'écrit, aucune ne notifie. */
+export const SIMULATION_FAEHIGKEITEN = ["lesen", "tuer"];
+
+/** Une simulation est MARQUÉE — un écran ne doit jamais pouvoir la présenter
+ *  comme un plan réel. Le marquage n'est pas décoratif : c'est ce qui
+ *  empêche quelqu'un de croire que les gens ont été prévenus. */
+export function simulationMarkieren(sim, { heute = "" } = {}) {
+  const s = sim || {};
+  const abgelaufen = simulationAbgelaufen(s, heute);
+  return {
+    ...s,
+    istSimulation: true,
+    marke: "SIMULATION",
+    abgelaufen,
+    hinweis: abgelaufen
+      ? "Simulation abgelaufen — niemand wurde benachrichtigt"
+      : "Simulation — niemand wurde benachrichtigt, nichts wurde reserviert",
+  };
+}
+
+/** Le filtre de capacités : tout ce qui n'est pas `lesen` ou `tuer` est
+ *  ÉCARTÉ avant d'entrer. Un appelant distrait qui passerait son
+ *  notificateur ne le retrouvera pas de l'autre côté. */
+export function nurLesefaehigkeiten(kontext = {}) {
+  const k = kontext || {};
+  const out = {};
+  for (const f of SIMULATION_FAEHIGKEITEN)
+    if (typeof k[f] === "function") out[f] = k[f];
+  return out;
+}
+
+// ============================================================
+//  E6 · U6.4 — UNE SEULE NOTIFICATION PAR MITARBEITER.
+//
+//  Contrat : « Lors d'une application groupée, envoyer UNE SEULE
+//  notification par Mitarbeiter, regroupant tous ses changements. »
+//
+//  POURQUOI C'EST PLUS QU'UN CONFORT.
+//  Vingt actions appliquées d'un coup peuvent produire onze notifications à
+//  la même personne. Ce n'est pas seulement pénible : c'est ce qui fait que
+//  la douzième ne sera plus lue. Une messagerie qui crie ne se lit plus, et
+//  l'information qui compte — « ta Schicht de jeudi a changé » — se noie
+//  dans les dix autres.
+//
+//  C'est le même raisonnement que la cloche du §11 : « dix Tankbelege
+//  manquants sur quatre Baustellen » plutôt que dix cloches. Un fait par
+//  PROBLÈME, pas un par ligne modifiée.
+//
+//  LE CAS QU'ON OUBLIE : CELUI QU'ON RETIRE.
+//  Quelqu'un qu'on sort d'une Schicht doit être prévenu autant que celui
+//  qu'on y met — davantage, même : il a peut-être déjà organisé sa journée.
+//  Le regroupement le compte donc comme destinataire à part entière, et son
+//  message dit ce qu'il PERD, pas seulement ce qu'il gagne.
+//
+//  ET LES CODES, PAS LES PHRASES. Chaque changement porte un code
+//  (`hinzugefuegt` / `entfernt` / `funktion_geaendert`) que l'écran rend
+//  avec `tt`. Une phrase allemande dans la logique échappe à `tt` et I6
+//  saute le jour où elle s'affiche — la leçon de U3.2, appliquée d'emblée.
+// ------------------------------------------------------------
+
+export const AENDERUNG = {
+  HINZUGEFUEGT: "hinzugefuegt",
+  ENTFERNT: "entfernt",
+  FUNKTION_GEAENDERT: "funktion_geaendert",
+};
+
+const AENDERUNG_TEXT = {
+  [AENDERUNG.HINZUGEFUEGT]: "Neue Schicht zugewiesen",
+  [AENDERUNG.ENTFERNT]: "Schicht entfernt",
+  [AENDERUNG.FUNKTION_GEAENDERT]: "Funktion geändert",
+};
+
+export const aenderungText = (code, tt = (x) => x) =>
+  (AENDERUNG_TEXT[code] ? tt(AENDERUNG_TEXT[code]) : "");
+
+/** Qui est concerné par une action, et comment.
+ *  Une action de remplacement touche DEUX personnes : celle qui arrive et
+ *  celle qui part. Ne compter que la première est l'erreur qui fait qu'on
+ *  oublie de prévenir celui qu'on a sorti. */
+export function betroffenePersonen(a) {
+  if (!a) return [];
+  const zelle = zellSchluessel(a);
+  const out = [];
+  const partant = clean(a.vorher), arrivant = clean(a.wert);
+  if (a.art === AKTION_ART.ENTFERNEN) {
+    if (partant) out.push({ wer: partant, was: AENDERUNG.ENTFERNT, zelle, tag: a.tag });
+    return out;
+  }
+  if (a.art === AKTION_ART.FUNKTION) {
+    if (arrivant) out.push({ wer: arrivant, was: AENDERUNG.FUNKTION_GEAENDERT, zelle, tag: a.tag });
+    return out;
+  }
+  // zuweisen : quelqu un arrive, et peut-etre quelqu un part
+  if (partant && partant !== arrivant)
+    out.push({ wer: partant, was: AENDERUNG.ENTFERNT, zelle, tag: a.tag });
+  if (arrivant && arrivant !== partant)
+    out.push({ wer: arrivant, was: AENDERUNG.HINZUGEFUEGT, zelle, tag: a.tag });
+  return out;
+}
+
+/** UNE entrée par personne, quels que soient le nombre d'actions.
+ *
+ *  Ne regroupe QUE ce qui a réellement été appliqué : prévenir quelqu'un
+ *  d'un changement qui n'a pas eu lieu est pire que ne rien dire — il
+ *  organiserait sa semaine sur une information fausse. */
+export function benachrichtigungenBuendeln(plan) {
+  const anwendbar = ((plan && plan.anwendbar) || []).map((v) => v.aktion).filter(Boolean);
+  const jePerson = new Map();
+  for (const a of anwendbar) {
+    for (const b of betroffenePersonen(a)) {
+      if (!jePerson.has(b.wer)) jePerson.set(b.wer, { wer: b.wer, aenderungen: [] });
+      jePerson.get(b.wer).aenderungen.push({ was: b.was, zelle: b.zelle, tag: b.tag });
+    }
+  }
+  return [...jePerson.values()].map((p) => ({
+    ...p,
+    anzahl: p.aenderungen.length,
+    // Le TRI par jour : un message qui liste les changements dans le
+    // desordre oblige a les relire tous pour trouver le sien.
+    aenderungen: [...p.aenderungen].sort((x, y) => x.tag - y.tag),
+  }));
+}
+
+/** Le texte d'UN message, pour UNE personne. Les codes passent par `tt`. */
+export function benachrichtigungText(buendel, tt = (x) => x) {
+  const b = buendel || { aenderungen: [] };
+  const n = (b.aenderungen || []).length;
+  if (!n) return "";
+  const parType = new Map();
+  for (const a of b.aenderungen) parType.set(a.was, (parType.get(a.was) || 0) + 1);
+  return [...parType.entries()]
+    .map(([code, c]) => (c > 1 ? `${c}× ${aenderungText(code, tt)}` : aenderungText(code, tt)))
+    .join(" · ");
+}
