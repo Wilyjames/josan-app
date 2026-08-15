@@ -3,22 +3,22 @@
     campagne TEST-ULTIME v4 : contrat = docs/PROMPT-TEST-ULTIME-V4.md
     (TESTS 1..100 → chaînes K0..K12 → axes A1..A15 → matrice pleine)
     phase    P1 (TESTS 1..100, ordre strict)
-    cursorA  8            # TESTS 1..7 CLOS (n°155..n°162 corrigés, déployés)
-    nextN    163          # n162 posé ce jour (deux étages UNIT+KETTE)
+    cursorA  8            # TESTS 1..7 CLOS (n°155..n°163 corrigés, déployés)
+    nextN    164          # n163 posé ce jour (deux étages UNIT+KETTE)
     ledgerA  docs/TEST-ULTIME/SZENARIEN.md
     ledgerK  docs/TEST-ULTIME/KETTEN.md      (au HANDOFF-1, avec la matrice)
     ledgerB  docs/TEST-ULTIME/JOURNAL.md     (au HANDOFF-2)
     ketten   docs/TEST-ULTIME-KETTEN.md      (K1..K12 écrites, + règle matrice)
-    tick     n°162 CLOS (menu : 3 groupes + 4 entrées + 1 demi-traduction,
-             zéro reste allemand dans les 5 langues) · prochain :
-             ⭐ DEUX défauts OUVERTS, dans cet ordre —
-             n°163 : titres de notifications en allemand (ereignisse.js les
-                     fabrique et personne ne les traduit) — clause 4 du TEST 7.
-                     Mesuré : « Mindestbestand unterschritten », « 2× Neue
-                     Kraftstoff-Anfrage », « Lohn-Klärung: … » en français.
-             n°164 : l'année collée au jour dans l'en-tête du plan
-                     (« 16/082026 »), App.jsx ~l.1900, les six langues.
+    tick     n°163 CLOS (17 titres traduits + le titre de groupe assemblé
+             AVANT traduction + appariement par id) · prochain :
+             ⭐ n°164 — l'année collée au jour dans l'en-tête du plan
+             (« 16/082026 » fr, « 16.082026 de »), App.jsx ~l.1900 :
+             `${fmt(sun)}${sun.getFullYear()}` sans séparateur, les 6 langues.
              PUIS TEST 8 (hors ligne et retour du réseau, spec l.322-332).
+    DETTE i18n ÉCRITE (banc n163 ⑫) : 65 titres littéraux encore muets + 46
+             titres ASSEMBLÉS (`Nachtrag ${n.nr} genehmigt`…) qu'aucun
+             dictionnaire ne rattrapera — il faut les découper comme le
+             titre de groupe. Le banc refuse tout NOUVEAU titre muet.
 
 ## RÈGLE (Wilfrid, 15.08) — vaut pour TOUT banc
 
@@ -31,7 +31,7 @@
 ## État navigateur
 
     url      https://josan-cockpit.de · onglet « seed » seul
-    chunk    index-6Ahvj5zc.js (déployé ce tick, vérifié à l'écran)
+    chunk    index-DsE06XP-.js (déployé ce tick, vérifié à l'écran)
     OUTIL ⭐  langue = <select> du bandeau (Dispo) ; la vue Mitarbeiter a le
              SIEN, `select.ma-lang`. Traductions : i18n.auto.js est GÉNÉRÉ,
              i18n.js le fusionne PUIS applique un bloc CURÉ — toute correction
@@ -139,4 +139,8 @@
     28 le banc doit mesurer avec le résolveur de l'ÉCRAN (`setActiveLang` +
     `tt`), pas la recherche brute `ttFor` : `tt` replie « TITRE (…) » et rend
     des DEMI-traductions qu'aucune des deux ne voit seule · 29 un tréma n'est
-    pas une preuve d'allemand (« Tüm görevler » est turc) : chercher « ß ».
+    pas une preuve d'allemand (« Tüm görevler » est turc) : chercher « ß » ·
+    30 ⭐ traduire une phrase DÉJÀ composée est impossible, et `tt` ne le dit
+    pas — il rend son argument. Traduire les MORCEAUX, là où on les assemble ·
+    31 avant de traduire une valeur, chercher qui la COMPARE : le clic
+    « prochaine action » appariait deux libellés (corrigé en id).

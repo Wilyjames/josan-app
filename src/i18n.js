@@ -2517,6 +2517,113 @@ Object.assign(I18N.ro, {
   "Abwesenheiten":"Absențe", "Fahrgemeinschaft":"Transport comun",
   "Führerscheine":"Permise de conducere", "Projekte & Nachträge":"Proiecte & suplimente" });
 
+// ============================================================
+//  15.08 · DÉFAUT n°163 — LES NOTIFICATIONS PARLAIENT ALLEMAND.
+//
+//  TEST 7, clause 4 (« les notifications sont traduites, pas seulement les
+//  écrans »). Cloche ouverte en français : le CADRE l'était (Notifications ·
+//  Tout marquer comme lu · À TRAITER · Ouvrir · ⏰ Rappel) et les TITRES non —
+//  « Mindestbestand unterschritten », « 2× Material-Übergabe abgelehnt »,
+//  « 2× Neue Kraftstoff-Anfrage ».
+//
+//  L'écran appelait pourtant `tt(n.titel)` : le mécanisme était là, seize
+//  titres sur vingt-deux n'avaient simplement aucune entrée. Les voici, avec
+//  le vocabulaire déjà curé du domaine (sortie/hand-out/çıkış/wydanie/ieșire
+//  pour une Ausgabe, retour/return/iade/zwrot/retur pour une Rückgabe).
+//  Les mots composés du groupe (« … — 1 Baustelle(n) ») sont traduits par
+//  `meldungenGruppieren`, morceau par morceau, AVANT le collage.
+// ============================================================
+Object.assign(I18N.fr, {
+  "Baustelle storniert":"Chantier annulé",
+  "Baustelle aus dem Plan entfernt":"Chantier retiré du plan",
+  "Neuer Aushang am Schwarzen Brett":"Nouvelle annonce au tableau",
+  "Material geplant":"Matériel planifié", "Material übernommen":"Matériel réceptionné",
+  "Material per QR mitgenommen":"Matériel pris par QR",
+  "Material nicht verfügbar":"Matériel indisponible",
+  "Mindestbestand unterschritten":"Stock minimal franchi",
+  "Material-Rückgabe fällig":"Retour de matériel à faire",
+  "Material-Vorschlag übernommen":"Proposition matériel retenue",
+  "Material-Vorschlag abgelehnt":"Proposition matériel refusée",
+  "Material-Rückgabe prüfen":"Vérifier le retour de matériel",
+  "Material-Rückgabe akzeptiert":"Retour de matériel accepté",
+  "Material-Rückgabe nicht akzeptiert":"Retour de matériel refusé",
+  "Neue Aufgabe zugewiesen":"Nouvelle tâche attribuée",
+  "Organisation vorgeschlagen":"Organisation proposée",
+  "Neue Kraftstoff-Anfrage":"Nouvelle demande de carburant",
+  "Baustelle(n)":"chantier(s)" });
+Object.assign(I18N.en, {
+  "Baustelle storniert":"Site cancelled",
+  "Baustelle aus dem Plan entfernt":"Site removed from the plan",
+  "Neuer Aushang am Schwarzen Brett":"New notice on the board",
+  "Material geplant":"Material planned", "Material übernommen":"Material received",
+  "Material per QR mitgenommen":"Material taken by QR",
+  "Material nicht verfügbar":"Material unavailable",
+  "Mindestbestand unterschritten":"Below minimum stock",
+  "Material-Rückgabe fällig":"Material return due",
+  "Material-Vorschlag übernommen":"Material suggestion accepted",
+  "Material-Vorschlag abgelehnt":"Material suggestion rejected",
+  "Material-Rückgabe prüfen":"Check material return",
+  "Material-Rückgabe akzeptiert":"Material return accepted",
+  "Material-Rückgabe nicht akzeptiert":"Material return not accepted",
+  "Neue Aufgabe zugewiesen":"New task assigned",
+  "Organisation vorgeschlagen":"Organisation proposed",
+  "Neue Kraftstoff-Anfrage":"New fuel request",
+  "Baustelle(n)":"site(s)" });
+Object.assign(I18N.tr, {
+  "Baustelle storniert":"Şantiye iptal edildi",
+  "Baustelle aus dem Plan entfernt":"Şantiye plandan çıkarıldı",
+  "Neuer Aushang am Schwarzen Brett":"Panoda yeni duyuru",
+  "Material geplant":"Malzeme planlandı", "Material übernommen":"Malzeme teslim alındı",
+  "Material per QR mitgenommen":"Malzeme QR ile alındı",
+  "Material nicht verfügbar":"Malzeme mevcut değil",
+  "Mindestbestand unterschritten":"Asgari stokun altında",
+  "Material-Rückgabe fällig":"Malzeme iadesi gerekiyor",
+  "Material-Vorschlag übernommen":"Malzeme önerisi kabul edildi",
+  "Material-Vorschlag abgelehnt":"Malzeme önerisi reddedildi",
+  "Material-Rückgabe prüfen":"Malzeme iadesini kontrol et",
+  "Material-Rückgabe akzeptiert":"Malzeme iadesi kabul edildi",
+  "Material-Rückgabe nicht akzeptiert":"Malzeme iadesi kabul edilmedi",
+  "Neue Aufgabe zugewiesen":"Yeni görev atandı",
+  "Organisation vorgeschlagen":"Organizasyon önerildi",
+  "Neue Kraftstoff-Anfrage":"Yeni yakıt talebi",
+  "Baustelle(n)":"şantiye" });
+Object.assign(I18N.pl, {
+  "Baustelle storniert":"Budowa anulowana",
+  "Baustelle aus dem Plan entfernt":"Budowa usunięta z planu",
+  "Neuer Aushang am Schwarzen Brett":"Nowe ogłoszenie na tablicy",
+  "Material geplant":"Materiał zaplanowany", "Material übernommen":"Materiał odebrany",
+  "Material per QR mitgenommen":"Materiał pobrany przez QR",
+  "Material nicht verfügbar":"Materiał niedostępny",
+  "Mindestbestand unterschritten":"Poniżej stanu minimalnego",
+  "Material-Rückgabe fällig":"Zwrot materiału wymagany",
+  "Material-Vorschlag übernommen":"Propozycja materiału przyjęta",
+  "Material-Vorschlag abgelehnt":"Propozycja materiału odrzucona",
+  "Material-Rückgabe prüfen":"Sprawdź zwrot materiału",
+  "Material-Rückgabe akzeptiert":"Zwrot materiału zaakceptowany",
+  "Material-Rückgabe nicht akzeptiert":"Zwrot materiału nieprzyjęty",
+  "Neue Aufgabe zugewiesen":"Nowe zadanie przydzielone",
+  "Organisation vorgeschlagen":"Zaproponowano organizację",
+  "Neue Kraftstoff-Anfrage":"Nowe zapotrzebowanie na paliwo",
+  "Baustelle(n)":"budowa/budowy" });
+Object.assign(I18N.ro, {
+  "Baustelle storniert":"Șantier anulat",
+  "Baustelle aus dem Plan entfernt":"Șantier scos din plan",
+  "Neuer Aushang am Schwarzen Brett":"Anunț nou la avizier",
+  "Material geplant":"Material planificat", "Material übernommen":"Material preluat",
+  "Material per QR mitgenommen":"Material preluat prin QR",
+  "Material nicht verfügbar":"Material indisponibil",
+  "Mindestbestand unterschritten":"Sub stocul minim",
+  "Material-Rückgabe fällig":"Retur de material necesar",
+  "Material-Vorschlag übernommen":"Propunere de material acceptată",
+  "Material-Vorschlag abgelehnt":"Propunere de material respinsă",
+  "Material-Rückgabe prüfen":"Verifică returul de material",
+  "Material-Rückgabe akzeptiert":"Retur de material acceptat",
+  "Material-Rückgabe nicht akzeptiert":"Retur de material neacceptat",
+  "Neue Aufgabe zugewiesen":"Sarcină nouă atribuită",
+  "Organisation vorgeschlagen":"Organizare propusă",
+  "Neue Kraftstoff-Anfrage":"Cerere nouă de combustibil",
+  "Baustelle(n)":"șantier(e)" });
+
 const LOCALES={de:"de-DE",fr:"fr-FR",en:"en-GB",tr:"tr-TR",pl:"pl-PL",ro:"ro-RO"};
 function activeLocale(){return LOCALES[LANG]||LOCALES.de;}
 

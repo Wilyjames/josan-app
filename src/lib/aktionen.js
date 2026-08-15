@@ -27,7 +27,27 @@ const norm = (s) => clean(s).toLowerCase();
  *                 faelligAm?, createdAt?, schichtInStunden?, blockiert?,
  *                 ziel?, aktionen? }]
  */
-export function meldungenGruppieren(meldungen = []) {
+// ============================================================
+//  15.08 · DÉFAUT n°163 — ON COMPOSAIT LA PHRASE, PUIS ON DEMANDAIT SA
+//  TRADUCTION.
+//
+//  Mesuré en production, cloche ouverte en français : « 2× Material-Übergabe
+//  abgelehnt », « 2× Neue Kraftstoff-Anfrage », « Mindestbestand
+//  unterschritten ». Le CADRE du panneau était traduit, les TITRES non.
+//
+//  Deux causes, la seconde plus profonde que la première :
+//   ① seize titres sur vingt-deux n'avaient aucune traduction (corrigé dans
+//     le bloc curé d'i18n.js) ;
+//   ② et surtout, le titre d'un GROUPE était assemblé ICI en une phrase —
+//     « 2× <titre> — 1 Baustelle(n) » — que l'écran passait ENSUITE à `tt`.
+//     Cette clé-là n'existera jamais dans aucun dictionnaire : le nombre et
+//     le lieu changent à chaque fois. On traduisait après avoir collé.
+//
+//  Le traducteur s'INJECTE donc : chaque morceau passe par lui AVANT le
+//  collage, et l'assemblage reste à un seul endroit. Sans `t`, le
+//  comportement est l'ancien (allemand) — aucun appelant ne casse.
+// ============================================================
+export function meldungenGruppieren(meldungen = [], { t = (s) => s } = {}) {
   const je = new Map();
   for (const m of meldungen || []) {
     if (!m || !clean(m.typ)) continue;
@@ -42,8 +62,8 @@ export function meldungenGruppieren(meldungen = []) {
     const prio = g.meldungen.map(meldungPrioritaet);
     const spitze = prio.reduce((a, b) => (b.punkte > a.punkte ? b : a), prio[0]);
     const teile = [];
-    if (orte.size) teile.push(`${orte.size} Baustelle(n)`);
-    else if (leute.size) teile.push(`${leute.size} Mitarbeiter`);
+    if (orte.size) teile.push(`${orte.size} ${t("Baustelle(n)")}`);
+    else if (leute.size) teile.push(`${leute.size} ${t("Mitarbeiter")}`);
     if (betragCt) teile.push(`${euro(R2(betragCt / 100))}`);
     // n°146 : le libellé HUMAIN est là, dans chaque meldung — et c'est
     // précisément quand il y en a PLUSIEURS qu'on le jetait pour la clé
@@ -51,7 +71,8 @@ export function meldungenGruppieren(meldungen = []) {
     // titre se dégradait à mesure que le problème grossissait : lisible à
     // une notification, illisible à dix. `typ` ne reste qu'en dernier
     // recours, pour les appelants qui n'envoient pas de titre.
-    const nenner = clean(g.meldungen[0].titel) || clean(g.typ);
+    // n°163 : le NOYAU passe par le traducteur AVANT d'être collé au nombre.
+    const nenner = t(clean(g.meldungen[0].titel) || clean(g.typ));
     return { typ: g.typ, anzahl: g.meldungen.length,
       baustellen: [...orte], mitarbeiter: [...leute], betragCt,
       punkte: spitze.punkte, stufe: spitze.stufe,
@@ -227,14 +248,19 @@ export function auslastung(aufgaben = [], ctx = {}, regeln = null) {
  * une phrase se lit.
  */
 export function naechsteAktion(meldungen = [], aufgaben = [], ctx = {}, regeln = null) {
+  // n°163 : le traducteur voyage dans le contexte, comme `heute`. Et le
+  // candidat porte désormais l'ID de sa première meldung : apparier par
+  // LIBELLÉ cassait dès que le libellé changeait de langue.
+  const t = typeof ctx.t === "function" ? ctx.t : (s) => s;
   const kandidaten = [
-    ...meldungenGruppieren(meldungen).map((g) => ({
+    ...meldungenGruppieren(meldungen, { t }).map((g) => ({
       art: "meldung", punkte: g.punkte, titel: g.titel, gruende: g.gruende,
+      id: (g.meldungen[0] || {}).id || null,
       ziel: (g.meldungen[0] || {}).ziel || null })),
     ...(aufgaben || []).map((a) => aufgabePrioritaet(a, ctx, regeln))
       .filter((a) => a.bereit)
-      .map((a) => ({ art: "aufgabe", punkte: a.punkte, titel: clean(a.titel),
-        gruende: a.gruende, ziel: a.ziel || null })),
+      .map((a) => ({ art: "aufgabe", punkte: a.punkte, titel: t(clean(a.titel)),
+        id: a.id || null, gruende: a.gruende, ziel: a.ziel || null })),
   ].sort((a, b) => b.punkte - a.punkte);
   const beste = kandidaten[0];
   if (!beste || beste.punkte <= 0) return null;

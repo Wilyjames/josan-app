@@ -82,7 +82,8 @@ function Gruppe({ g, now, onOeffnen, onAktion }) {
       : g.stufe === "hoch" ? "wichtig" : "info")}>
       <button className="nc-gruppe-h" onClick={() => setOffen((x) => !x)}>
         <span className="nc-dot" aria-hidden="true" />
-        <b>{tt(g.titel)}</b>
+        {/* n°163 : déjà traduit morceau par morceau par meldungenGruppieren. */}
+        <b>{g.titel}</b>
         {g.gruende.length > 0 && <span className="fns">{g.gruende.join(" · ")}</span>}
         <span className="grow" />
         <span className="nc-gruppe-pf">{offen ? "▾" : "▸"}</span>
@@ -115,13 +116,16 @@ export default function NotificationCenter({ list, laedt, onOeffnen, onAktion, o
     : modus === "gruppen" ? true : zuErledigen.length >= GRUPPE_AB;
   // (pas de useMemo ici : la liste tient dans une cloche, et le compilateur
   // React mémoïse mieux que nous ce qui ne dépend que du rendu.)
-  const gruppen = meldungenGruppieren(zuErledigen.map((n) => ({ ...alsMeldung(n), __n: n })))
+  // n°163 : le traducteur descend AVEC les données — le titre d'un groupe est
+  // assemblé (« 2× … — 1 chantier(s) »), donc chaque morceau doit être traduit
+  // AVANT le collage ; `tt` sur la phrase finie ne trouverait jamais sa clé.
+  const gruppen = meldungenGruppieren(zuErledigen.map((n) => ({ ...alsMeldung(n), __n: n })), { t: tt })
     .map((g) => ({ ...g,
       meldungen: g.meldungen.slice().sort((a, b) =>
         String(a.__n.created_at || "").localeCompare(String(b.__n.created_at || ""))) }));
   // §11.1 — LA PROCHAINE CHOSE À FAIRE : une seule, celle qui change le
   // plus. Une liste triée reste une liste ; une phrase se lit.
-  const naechste = naechsteAktion(zuErledigen.map(alsMeldung), [], { heute: now });
+  const naechste = naechsteAktion(zuErledigen.map(alsMeldung), [], { heute: now, t: tt });
 
   return (
     <div className="ncenter">
@@ -167,11 +171,13 @@ export default function NotificationCenter({ list, laedt, onOeffnen, onAktion, o
         )}
         {naechste && (
           <button className="nc-naechste" onClick={() => {
-            const erste = zuErledigen.find((n) => n.titel === naechste.titel) || zuErledigen[0];
+            // n°163 : on retrouve la notification par son IDENTITÉ, plus par
+            // son libellé — un libellé change de langue, un id non.
+            const erste = zuErledigen.find((n) => n.id === naechste.id) || zuErledigen[0];
             if (erste) onOeffnen(erste);
           }}>
             <b>➜ {tt("Als Nächstes")}</b>
-            <span>{tt(naechste.titel)}</span>
+            <span>{naechste.titel}</span>
             {naechste.gruende.length > 0 && <i className="fns">{naechste.gruende.join(" · ")}</i>}
           </button>
         )}

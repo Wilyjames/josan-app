@@ -1000,3 +1000,88 @@ LEÇON 25 — **mesurer une langue n'est pas mesurer les langues.** J'ai conclu
 « tout passe » après avoir regardé le français, alors que quatre langues sur
 cinq étaient muettes. Quand une règle vaut pour N cas, la mesure doit parcourir
 les N — sinon le rapport dit exactement le contraire de la vérité.
+
+---
+
+## DÉFAUT n°163 — **CLOS** · 2026-08-15 · « on composait la phrase, puis on demandait sa traduction »
+
+Ouvert par la clause 4 du TEST 7, fermé ici — et le problème n'était pas seize
+titres, c'en est **deux cent onze**.
+
+IST, mesuré à l'écran (cloche ouverte, français, avant correctif) :
+« Mindestbestand unterschritten » · « 2× Material-Übergabe abgelehnt » ·
+« 2× Neue Kraftstoff-Anfrage » · « Lohn-Klärung: T4-MA-STORNO · … ». Le CADRE
+du panneau était traduit — Notifications, Tout marquer comme lu, À TRAITER,
+Ouvrir, ⏰ Rappel — et les TITRES non.
+
+DEUX CAUSES, la seconde plus profonde que la première :
+* **①** l'écran appelait pourtant `tt(n.titel)` : le mécanisme était là, le
+  dictionnaire vide. Seize titres sur vingt-deux dans `ereignisse.js` n'avaient
+  **aucune** entrée. Famille **(iii)** — rien n'oblige un nouveau titre à
+  apporter ses cinq traductions.
+* **②** et surtout : le titre d'un GROUPE était **assemblé** —
+  `2× <titre> — 1 Baustelle(n)` — puis passé à `tt`. Cette clé n'existera
+  jamais dans aucun dictionnaire, le nombre et le lieu changeant à chaque fois.
+  **On collait d'abord, on demandait la traduction après.** Famille **(ii)** —
+  la valeur traduisible (le NOYAU) n'était lue par personne.
+
+TROISIÈME FIL, trouvé en tirant : « la prochaine chose à faire » retrouvait sa
+notification en comparant les **libellés** (`n.titel === naechste.titel`).
+Traduire un seul des deux côtés aurait cassé le clic **en silence** — le
+correctif de traduction aurait fabriqué un défaut. On apparie désormais par
+**identité** (`n.id === naechste.id`), qui ne change pas de langue.
+
+FIX : le traducteur s'INJECTE dans l'assemblage (`meldungenGruppieren(list,
+{t})`, `naechsteAktion(..., {t})`). Chaque morceau — le noyau ET le mot compté
+« Baustelle(n) » — passe par lui AVANT le collage, et l'assemblage reste à un
+seul endroit. Sans `t`, le comportement est l'ancien : aucun appelant existant
+ne casse (le banc le vérifie).
+
+SWEEP — **le motif, pas le fichier** : balayage de TOUS les modules, pas du
+seul `ereignisse.js` où j'avais commencé. Résultat mesuré :
+* **67 titres littéraux** sans leurs 5 traductions ;
+* **46 titres ASSEMBLÉS** (`` `Nachtrag ${n.nr} genehmigt` ``,
+  `` `Kraftstoff-Freigabe: ${euro(betrag)}` ``, `` `Lohn-Klärung: ` + name ``…)
+  — ceux-là, aucun dictionnaire ne les rattrapera : il faudra les découper
+  comme on vient de le faire pour le groupe.
+CORRIGÉS ce tick : les **17 titres vus à l'écran** (les 16 d'`ereignisse.js` +
+« Neue Kraftstoff-Anfrage » du module Kraftstoff), soit 85 chaînes.
+DETTE RESTANTE, **nommée un par un dans le banc** (I12 : la liste EST le
+travail restant) : **65 titres littéraux** et les 46 composés. Le banc REFUSE
+tout titre muet qui ne figure pas dans cette liste — un nouveau ne peut plus
+s'ajouter en silence.
+
+BANC n163 À DEUX ÉTAGES : **UNIT** (sans traducteur rien ne change ; avec, le
+noyau ET le mot compté y passent, vérifié par un traducteur de laboratoire qui
+enregistre ce qu'on lui donne ; une notification seule passe aussi ; « la
+prochaine action » porte un ID ; les 22 titres du module ont leurs 5
+traductions). **KETTE** (la cloche RÉELLE descend `tt` dans l'assemblage et ne
+re-traduit plus une phrase déjà faite ; le clic apparie par identité ; et avec
+le VRAI `tt` un groupe français ne contient plus un mot d'allemand — vérifié
+sur « 2× … — 1 chantier(s) »).
+
+**RE-MESURE après déploiement** (chunk `index-DsE06XP-.js` vérifié à l'écran) :
+cloche rouverte en français — « **Stock minimal franchi** », « **2× Remise de
+matériel refusée** », « **2× Nouvelle demande de carburant** ». Le titre
+composé est traduit AVEC son compteur. Restent en allemand, exactement comme
+déclaré : « Lohn-Klärung: … » et « [2026] 1 Schichten geleistet… » — deux
+titres assemblés de la dette écrite. Non-régression : n°162 tient (16 groupes,
+PROTOKOLL redevient PROTOKOLL en allemand) ; console 0 erreur ; profil master
+et langue allemande rendus comme trouvés.
+
+Objets P-* laissés : aucun.
+
+Chaîne : lint EXIT=0 · vitest **424 fichiers / 6907 tests** EXIT=0 (un passage
+rouge, dû à mon banc : ma meldung de test avait un score nul, donc « prochaine
+action » renvoyait `null` — le vide mesuré au lieu de la règle) · deploy
+EXIT=0 (Version 98a30e4d) · re-mesuré en prod.
+
+LEÇON 26 — **traduire une phrase déjà composée est impossible, et le code qui
+le tente ne le dit pas.** `tt("2× X — 1 Y")` ne lève rien : il rend son
+argument. Un traducteur qui ne trouve pas se tait — c'est pourquoi ce défaut a
+survécu à toutes les suites vertes. Il faut traduire les MORCEAUX, et le seul
+endroit sûr pour cela est celui qui les assemble.
+LEÇON 27 — **un correctif de traduction peut casser une comparaison.** Le clic
+de « la prochaine chose à faire » appariait deux libellés ; les traduire
+séparément l'aurait rendu muet sans une erreur. Avant de traduire une valeur,
+chercher qui la COMPARE.
