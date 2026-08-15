@@ -98,6 +98,42 @@ Trace-Boot "  langage=$($ExecutionContext.SessionState.LanguageMode) hote=$($Hos
 Trace-Boot "  APPDATA=[$env:APPDATA] LOCALAPPDATA=[$env:LOCALAPPDATA]"
 Trace-Boot "  claude dans PATH=$([bool](Get-Command claude -ErrorAction SilentlyContinue))"
 
+# ----------------------------------------------------------------------
+#  COFFRE D'IDENTIFIANTS : le remettre dans le monde ou le worker le lit.
+#
+#  Meme piege MSIX que pour le CLI et le journal. Le coffre a ete cree le
+#  15.08 par une fenetre lancee DEPUIS l'application Claude : DPAPI l'a
+#  chiffre correctement, mais le fichier a atterri dans la zone virtualisee
+#  du paquet. Le worker, lui, tourne HORS du paquet : il lit le vrai
+#  %LOCALAPPDATA% et n'y trouve rien — d'ou « Credential file missing »,
+#  que le tick 2 a diagnostique a tort comme « jamais cree ».
+#
+#  Ce script tourne DEHORS : c'est donc lui, et lui seul, qui peut remettre
+#  le fichier au bon endroit. On COPIE l'enveloppe chiffree telle quelle —
+#  jamais de dechiffrement, jamais de lecture du secret — et seulement si la
+#  vraie place est VIDE : un coffre deja present n'est jamais ecrase.
+# ----------------------------------------------------------------------
+$CoffreReel = Join-Path $env:LOCALAPPDATA "JosanAutopilot\josan-login.credential.xml"
+if (-not (Test-Path $CoffreReel)) {
+    $paquetsCred = Get-ChildItem (Join-Path $env:LOCALAPPDATA "Packages") -Directory -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -like "*Claude*" }
+    foreach ($pq in $paquetsCred) {
+        $source = Join-Path $pq.FullName "LocalCache\Local\JosanAutopilot\josan-login.credential.xml"
+        if (Test-Path $source) {
+            try {
+                New-Item -ItemType Directory -Path (Split-Path -Parent $CoffreReel) -Force | Out-Null
+                Copy-Item $source $CoffreReel -Force
+                Trace-Boot "  coffre rapatrie depuis la zone virtualisee du paquet : $source"
+            }
+            catch {
+                Trace-Boot "  ECHEC du rapatriement du coffre : $($_.Exception.Message)"
+            }
+            break
+        }
+    }
+}
+Trace-Boot "  coffre present a la vraie place = $(Test-Path $CoffreReel)"
+
 function Get-DernierCli {
     param([string]$Racine)
     if (-not $Racine -or -not (Test-Path $Racine)) { return $null }
