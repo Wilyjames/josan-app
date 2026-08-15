@@ -1,6 +1,9 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "nicht beurteilbar": "non évaluable",
+    "Startadresse oder Baustellen-Adresse fehlt": "adresse de départ ou adresse du chantier manquante",
+    "Unterkunft-Fälle": "Cas hébergement",
     "Optimierbar": "Optimisable",
     "nichts zu reparieren": "rien à réparer",
     "Monatsmiete auf die Tage des Monats verteilt": "loyer mensuel réparti sur les jours du mois",
@@ -4261,6 +4264,9 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "nicht beurteilbar": "cannot be assessed",
+    "Startadresse oder Baustellen-Adresse fehlt": "home address or site address missing",
+    "Unterkunft-Fälle": "Accommodation cases",
     "Optimierbar": "Optimisable",
     "nichts zu reparieren": "nothing to repair",
     "Monatsmiete auf die Tage des Monats verteilt": "monthly rent spread over the days of the month",
@@ -8521,6 +8527,9 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "nicht beurteilbar": "değerlendirilemiyor",
+    "Startadresse oder Baustellen-Adresse fehlt": "başlangıç adresi veya şantiye adresi eksik",
+    "Unterkunft-Fälle": "Konaklama vakaları",
     "Optimierbar": "Optimize edilebilir",
     "nichts zu reparieren": "onarılacak bir şey yok",
     "Monatsmiete auf die Tage des Monats verteilt": "aylık kira ayın günlerine dağıtıldı",
@@ -12781,6 +12790,9 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "nicht beurteilbar": "nie do oceny",
+    "Startadresse oder Baustellen-Adresse fehlt": "brak adresu startowego lub adresu budowy",
+    "Unterkunft-Fälle": "Sprawy zakwaterowania",
     "Optimierbar": "Do optymalizacji",
     "nichts zu reparieren": "nic do naprawy",
     "Monatsmiete auf die Tage des Monats verteilt": "czynsz miesięczny rozłożony na dni miesiąca",
@@ -17041,6 +17053,9 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "nicht beurteilbar": "nu poate fi evaluat",
+    "Startadresse oder Baustellen-Adresse fehlt": "lipsește adresa de plecare sau adresa șantierului",
+    "Unterkunft-Fälle": "Cazuri cazare",
     "Optimierbar": "Optimizabil",
     "nichts zu reparieren": "nimic de reparat",
     "Monatsmiete auf die Tage des Monats verteilt": "chirie lunară repartizată pe zilele lunii",

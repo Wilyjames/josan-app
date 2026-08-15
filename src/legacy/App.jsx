@@ -28,7 +28,7 @@ import OfflineLeiste from "../components/OfflineLeiste.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";
 // U0.1 — l'identifiant sur la Schicht. Le monolithe n'appelle que : il ne
 // décide ni quel identifiant écrire, ni comment lire une cellule ancienne.
-import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , scoreBeitraege , schichtKosten, kostenText, kostenZeilen, LAGE , optimierbareSchichten, reparaturenListe } from "../modules/einsatzsteuerung/logic.js";
+import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , scoreBeitraege , schichtKosten, kostenText, kostenZeilen, LAGE , optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART } from "../modules/einsatzsteuerung/logic.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";
@@ -3405,6 +3405,81 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
           {`${r.anzahl}× ${tt(r.name)}`}</span>))}
         {!rep.length&&o.bewertbar.length===o.gesamt&&
           <span className="fns" style={{color:C.green}}>{tt("nichts zu reparieren")}</span>}
+      </div>);
+    })()}
+    {/* ============================================================
+        E3 · U3.1-U3.3 BRANCHEES — LE COMPTEUR DEVIENT UN CAS DATE.
+
+        L'app comptait DEJA les gens planifies loin de chez eux sans logement :
+        une pastille rouge dans l'en-tete du Kasten, un nombre, rien d'autre.
+        Regle juste et muette — la forme de defaut la plus frequente de cette
+        campagne. Un nombre ne porte ni echeance, ni destinataire, ni suite.
+
+        Ce que E3 ajoute par-dessus le meme declencheur :
+          · un SCHLUESSEL stable (art|baustelle|datum), donc deux jours de la
+            meme Baustelle ne se confondent pas et ne se comptent pas deux fois ;
+          · une ECHEANCE calculee sur la date de la SCHICHT, jamais sur
+            aujourd'hui — U3.3, et la lecon du n154 ;
+          · une FERMETURE qui suit LE FAIT : `faelleAbgleichen` relit les
+            Belegungen ; un cas se ferme quand quelqu'un est loge, pas quand
+            quelqu'un a clique.
+
+        CE QUI N'EST PAS AFFICHE, ET POURQUOI. `aufgabenVorschlaege` rend aussi
+        une ESCALADE (« ouvert depuis N jours »). Elle demande une memoire du
+        premier jour de vue, qui n'est pas persistee ici : sans elle, `seitTag`
+        vaut aujourd'hui et l'escalade afficherait 0 a chaque rechargement.
+        Un 0 faux est pire qu'un champ absent — G2. L'echeance, elle, se
+        deduit de la date de la Schicht et ne demande aucune memoire : elle
+        est donc vraie, et c'est elle qu'on montre.
+        ============================================================ */}
+    {(()=>{
+      let faelle=[];const aktiv=new Set();const unklar=new Set();
+      (week.blocks||[]).forEach((b,bi)=>{if(!b)return;
+        for(let d=0;d<7;d++){
+          const D=(b.days&&b.days[d])||{};
+          if(!(clean(D.uhrzeit)||clean(D.kunde)||clean(D.anr)))continue;
+          const dd2=dayDate(week.monday,d);
+          const sk=`${week.tag}_${bi}_${d}`;aktiv.add(sk);
+          // MEME DECLENCHEUR que la pastille de l'en-tete (ligne ~3044) : on ne
+          // reinvente pas la regle « loin + pas loge », on la reutilise. Deux
+          // detecteurs auraient fini par ne plus compter pareil, et l'ecran
+          // aurait affiche un nombre a cote d'une liste qui le contredit.
+          const ohne=[];
+          (b.pers||[]).forEach(p=>{const pd=p.perDay[d];
+            const m=personDerZelle(data.stammdaten,pd).ma;if(!m)return;
+            const st=hausStufeVon(m.name,maUnterkunftAm(unterkuenfte,m.id,dd2),b.addr,clean(b.titles&&b.titles[d]));
+            if(st==="fehlt")ohne.push(m.id);
+            // « pruefung » = `maBedarfStufe` a rendu "pruefen" : il MANQUE une
+            // adresse (celle du salarie ou celle de la Baustelle), donc on ne
+            // sait pas si cette personne a besoin d'un lit. Ce n'est PAS un cas
+            // — inventer un Fall sur une inconnue serait le defaut inverse.
+            // Mais ca ne peut pas non plus disparaitre de l'ecran : sans ca,
+            // « 0 Fall » se lirait « tout le monde est loge », alors que la
+            // phrase vraie est « je ne sais pas pour quatre personnes ». G2.
+            else if(st==="pruefung")unklar.add(m.id);});
+          if(!ohne.length)continue;
+          faelle=fallEinordnen(faelle,{art:FALL_ART.UNTERKUNFT,
+            baustelle:clean(b.titles&&b.titles[d])||clean(D.kunde)||`#${bi+1}`,
+            datum:dd2,ref:{schichtKey:sk},betroffene:ohne,
+            zielBereich:"unterkunft"}).faelle;
+        }});
+      if(!faelle.length&&!unklar.size)return null;
+      const ab=faelleAbgleichen(faelle,{unterkuenfte,aktiveSchichten:aktiv});
+      const{vorschlaege}=aufgabenVorschlaege(ab.faelle,{heute:isoDay(new Date())});
+      if(!vorschlaege.length&&!unklar.size)return null;
+      const spaet=vorschlaege.filter(v=>v.ueberfaellig).length;
+      const nom=(id)=>{const m=(data.stammdaten.mitarbeiter||[]).find(x=>x.id===id);return m?m.name:id;};
+      return(<div className="geld-banner no-print" style={{display:"flex",flexWrap:"wrap",gap:8,alignItems:"center"}}>
+        <b>{tt("Unterkunft-Fälle")}</b>
+        <span className="fns" style={{color:C.slate}}>{vorschlaege.length}</span>
+        {spaet>0&&<span className="wchip red">{`${spaet}× ${tt("überfällig")}`}</span>}
+        {vorschlaege.slice(0,6).map(v=>{const f=ab.faelle.find(x=>x.schluessel===v.fallSchluessel)||{};
+          return(<span key={v.vorschlagKey} className={"wchip"+(v.ueberfaellig?" red":"")}
+            title={`${(v.betroffene||[]).map(nom).join(", ")} — ${tt("Frist")}: ${v.frist}`}>
+            {`${f.baustelle||""} · ${f.datum||""} (${(v.betroffene||[]).length})`}</span>);})}
+        {unklar.size>0&&<span className="wchip amber"
+          title={`${[...unklar].map(nom).join(", ")} — ${tt("Startadresse oder Baustellen-Adresse fehlt")}`}>
+          {`${unklar.size}× ${tt("nicht beurteilbar")}`}</span>}
       </div>);
     })()}
     <WochenboardGrid week={week} wi={wi} conf={conf} bestVon={(bi,d,pi)=>best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`)} search={search} filters={filters} maxH={openBi!=null?mosaicH:null} qualis={qualis} arbzg={arbzg} onOpen={openKasten} onAddDay={nurLesen?null:addForDay} onDelSchicht={nurLesen?null:delSchicht}/>
