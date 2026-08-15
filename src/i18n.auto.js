@@ -1,6 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "keine Fahrtkosten berechenbar": "aucun frais de trajet calculable",
     "Einfügen": "Coller",
     "Eigenes Barème": "Barème personnalisé",
     "keine Zahl": "pas un nombre",
@@ -4333,6 +4334,7 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "keine Fahrtkosten berechenbar": "no travel costs computable",
     "Einfügen": "Paste",
     "Eigenes Barème": "Custom ranking scale",
     "keine Zahl": "not a number",
@@ -8665,6 +8667,7 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "keine Fahrtkosten berechenbar": "yol maliyeti hesaplanamıyor",
     "Einfügen": "Yapıştır",
     "Eigenes Barème": "Özel ölçek",
     "keine Zahl": "sayı değil",
@@ -12997,6 +13000,7 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "keine Fahrtkosten berechenbar": "brak możliwych do obliczenia kosztów podróży",
     "Einfügen": "Wklej",
     "Eigenes Barème": "Własna skala",
     "keine Zahl": "nie liczba",
@@ -17329,6 +17333,7 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "keine Fahrtkosten berechenbar": "niciun cost de deplasare calculabil",
     "Einfügen": "Lipește",
     "Eigenes Barème": "Barem personalizat",
     "keine Zahl": "nu este număr",

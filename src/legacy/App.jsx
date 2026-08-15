@@ -28,7 +28,7 @@ import OfflineLeiste from "../components/OfflineLeiste.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";
 // U0.1 — l'identifiant sur la Schicht. Le monolithe n'appelle que : il ne
 // décide ni quel identifiant écrire, ni comment lire une cellule ancienne.
-import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , scoreBeitraege , schichtKosten, kostenText, kostenZeilen, LAGE , optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, ACHSE , aktion, AKTION_ART, simulationAnlegen, simulationMarkieren, uebernahmePlan, uebernahmeBericht, nurLesefaehigkeiten , STRATEGIE, STRATEGIE_LABEL, gewichteFuer , gewichteBasis , verbrauchJe100, kraftstoffKosten, planungsDistanz, MATRIX_ART , optimierungVorschlag, optimierungenEinzeln, optimierungText , korrekturFaktor, korrekturText , benachrichtigungenBuendeln, benachrichtigungText , systematikText, distanzAnzeige , optimierungAnnehmen, optimierungAblehnen  , vorschlagFestschreiben , systematikOhnePersonenurteil , fahrtKostenTeilen, streckenSumme, KOSTEN_LABEL, KOSTEN_ART, lageText , baremWechselText , korrigiertePrognose, schluesselKonflikt , prognoseGegenRealitaet, ACHSEN_REIHENFOLGE , abweichungGrundText } from "../modules/einsatzsteuerung/logic.js";
+import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , scoreBeitraege , schichtKosten, kostenText, kostenZeilen, LAGE , optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, ACHSE , aktion, AKTION_ART, simulationAnlegen, simulationMarkieren, uebernahmePlan, uebernahmeBericht, nurLesefaehigkeiten , STRATEGIE, STRATEGIE_LABEL, gewichteFuer , gewichteBasis , verbrauchJe100, kraftstoffKosten, planungsDistanz, MATRIX_ART , optimierungVorschlag, optimierungenEinzeln, optimierungText , korrekturFaktor, korrekturText , benachrichtigungenBuendeln, benachrichtigungText , systematikText, distanzAnzeige , optimierungAnnehmen, optimierungAblehnen  , vorschlagFestschreiben , systematikOhnePersonenurteil , fahrtKostenTeilen, streckenSumme, KOSTEN_LABEL, KOSTEN_ART, lageText , baremWechselText , korrigiertePrognose, schluesselKonflikt , prognoseGegenRealitaet, ACHSEN_REIHENFOLGE , abweichungGrundText , fahrtPosten, summe } from "../modules/einsatzsteuerung/logic.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";
@@ -3725,6 +3725,47 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
           .then(r=>{if(!r.ok)toast(tt("Barème nicht gespeichert"),"warn");
             else toast(tt("Barème gespeichert"),"ok");})
           .catch(err=>console.warn("[barem]",err));}}/>}
+    {/* U5.3 · LES TRAJETS DE LA SEMAINE, PAR CHANTIER.
+        Le Kasten dit le cout d UNE journee ; celui-ci dit ou part l argent
+        des DEPLACEMENTS sur la semaine. `fahrtPosten` nomme chaque poste par
+        sa destination — « Kraftstoff — T6-BAU » — parce qu un total de
+        carburant sans ses destinations ne se discute pas : on ne sait pas
+        quel chantier coute cher.
+        Et `summe` porte l etat : un total ou une destination reste inconnue
+        sort en « ca. » avec le nom du chantier fautif, jamais en nombre net. */}
+    {(()=>{
+      const posten2=[];const wege=[];
+      (week.blocks||[]).forEach((b,bi)=>{if(!b)return;
+        for(let d=0;d<7;d++){
+          const D=(b.days&&b.days[d])||{};
+          if(!(clean(D.uhrzeit)||clean(D.kunde)||clean(D.anr)))continue;
+          const tk=tagesKosten(b,d,dayDate(week.monday,d));if(!tk)continue;
+          // LA DESTINATION INCLUT LE JOUR — dans une vue HEBDOMADAIRE, trois
+          // journees vers le meme chantier produisaient trois lignes portant
+          // le meme nom et des montants differents. Le lecteur ne pouvait pas
+          // les distinguer : meme defaut que les deux puces « Unterkunft »
+          // jumelles de ce matin, et meme correctif — ce qui differencie deux
+          // lignes doit etre DANS la ligne.
+          const ziel=`${clean(b.titles&&b.titles[d])||clean(D.kunde)||`#${bi+1}`} · ${tt(DAYS_S[d])}`;
+          const kp=(tk.kosten.posten||[]).find(x=>x&&x.name===KOSTEN_LABEL[KOSTEN_ART.KRAFTSTOFF]);
+          if(kp&&kp.betrag!=null)posten2.push(fahrtPosten({ziel},kp));
+          for(const w of (tk.strecken||[]))wege.push(w);
+        }});
+      if(!posten2.length&&!wege.length)return null;
+      const ges=summe(posten2);
+      const km=streckenSumme(wege);
+      return(<div className="geld-banner no-print" style={{display:"flex",flexWrap:"wrap",gap:8,alignItems:"center"}}>
+        <b>{tt("Fahrten")}</b>
+        {km.betrag!=null&&<span className="fns" style={{color:C.slate}}>
+          {`${km.betrag.toFixed(1)} km`}</span>}
+        {ges.betrag!=null&&<span className="wchip"
+          title={ges.posten.map(p=>`${p.name}: ${p.betrag==null?tt("unbekannt"):p.betrag.toFixed(2)}`)
+            .join(String.fromCharCode(10))}>
+          {kostenText(ges,{tt,einheit:"EUR",dezimalen:2,gruende:false})}</span>}
+        {!posten2.length&&<span className="fns" style={{color:"#B0893C"}}>
+          {tt("keine Fahrtkosten berechenbar")}</span>}
+      </div>);
+    })()}
     {/* ============================================================
         E9 · U9.1 BRANCHEE — CE QUI S'OPTIMISE, ET CE QUI SE REPARE D'ABORD.
 
