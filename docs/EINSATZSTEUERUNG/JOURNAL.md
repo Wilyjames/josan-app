@@ -2861,3 +2861,65 @@ deviner par balayage, et exige 5 traductions pour chacun.
 **40 traductions ajoutées. Banc `u5-4` : 7 cas.**
 
 **GATE : 6664 tests / 395 fichiers · `LINT_EXIT=0`.**
+
+---
+
+## ÉTAPE E5 — CLOSE
+
+| | |
+|---|---|
+| Unités | U5.1 briques + état · U5.2 carburant à 3 niveaux · U5.3 le trajet, pas le conducteur · U5.4 le total dit ce qu'il ignore |
+| GATE | `VITEST_EXIT=0` — **6664 tests / 395 fichiers** · `LINT_EXIT=0` · i18n 15/15 |
+| Build | `j4GHS-ZG`, déployé |
+| i18n | **50 traductions** ajoutées (10 + 40) |
+
+### Ce que E5 a démontré sur la campagne elle-même
+
+U0.3 avait été posée en E0 **sans usage réel** — `posten`, `summe`,
+`lageText`, `darfRanken` attendaient. E5 les consomme toutes les quatre, et
+U5.4 s'est révélée **presque vide de code** : la phrase que le contrat
+demande était déjà écrite depuis E0.
+
+C'est la meilleure preuve qu'une abstraction posée trop tôt peut être juste :
+elle ne l'était pas parce qu'elle servait, mais parce qu'elle **nommait un
+danger réel** (« un zéro qui veut dire *je ne sais pas* »).
+
+### Sécurité (fil unique, I9)
+
+**0** occurrence d'E/S dans les lignes ajoutées. E5 est du calcul pur.
+
+Le point de vigilance propre à l'étape est ailleurs : ces fonctions produisent
+des **montants attachés à des personnes**. `fahrtKostenTeilen` refuse
+explicitement d'imputer à qui que ce soit quand les occupants sont inconnus —
+ce n'est pas de la prudence comptable, c'est refuser de désigner quelqu'un
+sur une donnée qu'on n'a pas.
+
+### Gardes rejouées
+
+| Garde | Rejeu | Résultat |
+|---|---|---|
+| **G1** une seule porte | structure | ✅ 0 rivale vivante |
+| **G2** l'inconnu n'obtient rien | banc | ✅ et E5 lui donne ses **cinquième et sixième** formes : la moyenne maison qui ne classe pas (U5.2), et les occupants inconnus qui n'imputent à personne (U5.3) |
+| **G8** l'homonyme | banc | ✅ 0 collision |
+| **G11** frappe sans E/S | **navigateur, build `j4GHS-ZG`** | ✅ **0 requête** · médiane **25–28 ms** sur 4 passes / 24 frappes |
+
+**G11 — le pic, mesuré honnêtement.** 2 frappes sur 24 dépassent le seuil
+(59 et 66 ms), les 22 autres tiennent entre 16 et 33 ms. C'est **exactement**
+le point de veille inscrit en E1 (pic 51,1 ms), mesuré cette fois sur quatre
+passes au lieu d'une. **Ce n'est pas une aggravation de E5** — et ce n'est
+pas non plus résolu. Il reste inscrit comme veille, avec sa fréquence : ~8 %
+des frappes.
+
+### Les six formes de G2, réunies
+
+| forme | unité | ce que l'inconnu n'obtient pas |
+|---|---|---|
+| le total troué | U0.3 | il ne se compare pas |
+| la note absente | U2.3 | elle ne vaut pas 100 |
+| le cas non jugeable | U3.2 | il ne se ferme pas |
+| la distance absente | U4.1 | elle ne vaut pas 0 km |
+| la moyenne maison | U5.2 | elle ne classe pas |
+| les occupants inconnus | U5.3 | **ils n'imputent à personne** |
+
+La sixième est la seule où l'inconnu ne fausse pas un chiffre mais **désigne
+quelqu'un**. C'est celle qui justifie les cinq autres.

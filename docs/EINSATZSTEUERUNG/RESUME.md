@@ -6,44 +6,46 @@
 
 ## CURSEUR
 
-**E0 ✅ · E1 ✅ · E2 ✅ · E3 ✅ · E4 ✅ CLOSE → ENTRER DANS E5.**
+**E0…E4 ✅ · E5 ✅ CLOSE → ENTRER DANS E6.**
 
-**E5 = KOSTEN.** Le contrat : « five bricks of six already exist. derive,
-never duplicate. » Quatre unités :
+**E6 = SIMULATION + SORTIE D'App.jsx.** Cinq unités, et c'est **l'étape qui
+lève I1** :
 
-- **U5.1** — assembler les briques : Lohn + Zuschläge (`lohnVoll`) ·
-  Fahrzeuganteil (`kostenmodell auto_tag`) · Unterkunft (module) · VMA.
-  **Chaque brique porte son état de donnée (U0.3).**
-- **U5.2** — carburant à **trois niveaux** : consommation réellement mesurée
-  du véhicule · consommation constructeur/configurée · moyenne entreprise.
-  ⚠️ **La moyenne entreprise peut s'afficher mais ne doit JAMAIS servir au
-  classement** — c'est G2 sous sa cinquième forme (`darfRanken` existe déjà).
-- **U5.3** — le carburant appartient au **trajet**, pas au Fahrer. Le coût se
-  répartit entre les occupants du véhicule.
-- **U5.4** — un total comportant une donnée inconnue **le dit** :
-  `ca. 274 EUR, ohne Unterkunft — Adresse fehlt`.
-  ⚠️ `summe()` et `lageText()` de **U0.3 font déjà exactement ça** — c'est
-  leur premier affichage réel. Réutiliser, ne pas réinventer.
+- **U6.1** — la Simulation est une **liste d'actions précises**, jamais une
+  copie de la semaine — sinon on écrase le travail simultané d'un autre.
+- **U6.2** — `Übernehmen` rejoue les actions **une par une** par le chemin
+  normal (droits, contrôles, impacts, Verlauf, notifications). Les actions
+  devenues impossibles sont **signalées**.
+- **U6.3** — une simulation n'envoie **aucune** notification, ne reset aucune
+  confirmation, ne réserve aucune Unterkunft, ne crée aucun Fall, ne touche
+  pas Tank. Elle est **marquée** et elle **expire**.
+- **U6.4** — application groupée : **une seule notification par Mitarbeiter**,
+  regroupant tous ses changements.
+- **U6.5** — **seulement à ce moment**, sortir le vrai chemin d'écriture de
+  l'Einsatzplanung d'`App.jsx` vers un repository dédié. ⚠️ **C'est ici que
+  I1 cesse de s'appliquer** — et pas avant.
 
-### Ce que E4 a laissé
+⚠️ U6.3 est la plus dangereuse de la campagne : elle touche des notifications
+à de vraies personnes (I4). Tout ce qui s'y teste doit être `P-*` et nettoyé.
 
-U4.1/U4.2/U4.3 sont posées et **inertes** : rien n'appelle la file de
-remplissage, donc la matrice est vide — et le cockpit le **dit**
-(`1 × Entfernung nicht berechnet` au bandeau, vu à l'écran) au lieu
-d'afficher 0 km. Une matrice vide qui se déclare vaut mieux qu'une matrice
-pleine de nombres inventés. Le remplissage réel (Nominatim au rythme
-`geoPause`) est un **branchement**, pas une règle : il attend son unité.
+### Ce que E5 a laissé
 
-Défauts fermés dans E4 : **n°154** (les sept échéances) · **n°155** (les onze
-sites de la clé des Scheine). **n°156 a été retiré** — il n'existait pas.
+Les quatre unités sont **posées et inertes** : rien n'appelle `schichtKosten`.
+E5 a consommé les quatre outils que U0.3 attendait depuis E0 (`posten`,
+`summe`, `lageText`, `darfRanken`) — et U5.4 s'est révélée presque vide de
+code, la phrase du contrat étant déjà écrite depuis E0.
+
+**G2 a désormais SIX formes** (total troué · note absente · cas non jugeable ·
+distance absente · moyenne maison · occupants inconnus). La sixième est la
+seule où l'inconnu ne fausse pas un chiffre mais **désigne quelqu'un**.
 
 ## ÉTAT VÉRIFIÉ (pas supposé)
 
 | | |
 |---|---|
-| Suite | **6631 tests / 391 fichiers, 0 échec** · `LINT_EXIT=0` |
+| Suite | **6664 tests / 395 fichiers, 0 échec** · `LINT_EXIT=0` |
 | i18n | 8/8, ni trou ni doublon |
-| Prod | build **`BYnYdtt1`**, `https://josan-cockpit.de` (version `8b28fdf0`) |
+| Prod | build **`j4GHS-ZG`**, `https://josan-cockpit.de` |
 | Commit | `f74906f` (U4.2) · branche `v2-socle` · arbre propre |
 | Défauts | **n155 libre** (n152, n153, n154 consommés) |
 | Profil | `master` / Administrator — **jamais changé** |
