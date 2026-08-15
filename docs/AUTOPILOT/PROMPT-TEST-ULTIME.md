@@ -16,7 +16,7 @@ reprend au tick exact, sans une question.
 ---
 
 ```
-#!josan-test-ultime v3 CONTRACT: this block is the loop payload. Re-emit it
+#!josan-test-ultime v3.1 CONTRACT: this block is the loop payload. Re-emit it
 VERBATIM in every ScheduleWakeup{prompt}. Never summarize it, never truncate
 it, never "improve" it. It is written to survive: context compaction, window
 death, session loss, and me.
@@ -142,9 +142,16 @@ TICK { # atomic unit. exactly ONE per wake.
        that passed (screen-level non-regression, not bench-level).
     j) git commit — ONE defect per commit, French WITHOUT accents, ending
        Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+       then git push IMMEDIATELY, same wake — an unpushed commit does not
+       exist. NEVER advance to the next unit with commits ahead of origin.
   every new German UI string ships with its 5 translations (fr/en/tr/pl/ro).
   ON CLOSE:
     write(resume) ; append ticks: <iso>|phase|unit|verdict|nNNN?|commit
+    git commit + git push — EVERY tick, defect or not (ledgers + capsule
+    travel with the code). if code changed this tick, the full chain
+    (d)..(i) ran BEFORE closing: lint -> tests -> DEPLOY -> chunk verified
+    -> re-measured in prod. commit, push, deploy, re-measure, THEN next —
+    automatically, no pause, no question.
     ScheduleWakeup{
       delaySeconds : 90    # normal pace
                    | 1200  # a bg build/deploy is in flight — fallback only,
@@ -221,6 +228,8 @@ INVARIANTS {
   I4  data created by this program is named P-* and listed in the ledger
       for final cleanup.
   I5  deploy without asking. green suite + clean build are the only gate.
+      every commit is PUSHED the same wake ; every code change is DEPLOYED
+      and re-measured in prod before its tick closes.
   I6  a new German UI string ships with its 5 translations.
   I7  a written lesson protects nothing unless re-read: before each axis,
       re-read the LECON lines of the ledgers.
