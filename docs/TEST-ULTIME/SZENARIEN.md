@@ -610,3 +610,97 @@ LEÇON 21 — **quand douze appelants font la même faute, la faute n'est pas ch
 eux.** Corriger les douze aurait laissé le treizième arriver. La garde se pose
 à l'endroit que tous traversent — et elle se pose en RELISANT la bonne valeur,
 pas en interdisant la mauvaise.
+
+---
+
+## TEST 6 — RECTIFICATION D'UNE ENTRÉE DU VERLAUF — **CLOS** · 2026-08-15 · 4 clauses PASS-JOUÉ, la 5ᵉ répondue NON
+
+SOLL (spec verbatim, l.293-303) : **rectifie une entrée.** Vérifie : motif
+obligatoire · la ligne d'origine **reste** · la rectification est datée et
+signée · un Verlauf ne se corrige jamais, il se rectifie. « Vérifie ensuite si
+la rectification atteint **l'écran métier** qui affiche encore la valeur
+démentie. **Si elle n'y arrive pas, dis-le.** »
+
+NOTE — cette cinquième clause manquait au résumé de ma capsule ; c'est le
+chargement VERBATIM du spec qui l'a rendue (I10). Une paraphrase aurait perdu
+la question la plus intéressante du test.
+
+**(1) Motif obligatoire — PASS-JOUÉ, en différentiel.** Le bouton
+« ✎ Korrektur eintragen » est **désactivé** tant que le champ « Was war falsch?
+(Pflicht) » est vide ; il s'active à la première lettre saisie. Mesuré aux deux
+états sur la même carte : `disabled: true` → `disabled: false`.
+
+**(2) La ligne d'origine reste — PASS-JOUÉ, et mieux que « reste ».** L'entrée
+visée est **inchangée jusqu'à ses clés** : après rectification, elle porte
+toujours exactement `id, ts, domaene, aktion, akteur, rolle, ref, details,
+demo` — aucun champ ajouté, aucun réécrit. Le journal est passé de **312 à
+313** entrées : la rectification est une écriture NOUVELLE, pas une mutation.
+Et le lecteur de la ligne d'origine VOIT qu'elle a été contestée : elle affiche
+désormais « **✎ später korrigiert — P-TEST6 … (wilfried_r@yahoo.fr)** », le
+lien étant recalculé à l'affichage plutôt que gravé dans l'entrée.
+
+**(3) Datée et signée — PASS-JOUÉ.** La nouvelle entrée, verbatim à l'écran :
+« 🗓 Einsatzplanung · **eintrag richtiggestellt** · 15.08.2026, 20:21 ·
+👤 wilfried_r@yahoo.fr · Administrator · schicht_status_geaendert → — ·
+💬 P-TEST6 — die Schicht war NICHT ausgefallen : Statusaenderung war falsch ·
+✎ Korrektur einer früheren Eintragung · korrigiert: 9b84c3f9-… ». Auteur,
+rôle, horodatage, motif et **référence de l'entrée corrigée** : tout y est.
+(La personne est nommée — bénéfice direct du n°159 corrigé au tick précédent.)
+
+**(4) « Un Verlauf ne se corrige jamais, il se rectifie » — PASS-JOUÉ.** L'app
+le dit elle-même dans son accusé : « ✓ Richtigstellung eingetragen — **die
+ursprüngliche Zeile bleibt stehen.** » Et une entrée déjà rectifiée ne propose
+plus le bouton : on ne rectifie pas une rectification en boucle.
+
+**(5) L'écran métier — la réponse est NON, et je le dis.** Différentiel joué
+sur une valeur encore affichée : l'entrée `9b84c3f9` (« Erfolgreich →
+Ausfallschicht unbezahlt », T6-BAU-AUSFALL, lundi 10.08) a produit ce que le
+Wochenplan affiche. AVANT : « MO | T6-BAU-AUSFALL | **AUSFALL · UNBEZAHLT** ».
+Rectification enregistrée (« die Schicht war NICHT ausgefallen »). APRÈS :
+**exactement la même chose** — et le mot « richtiggestellt / korrigiert /
+Richtigstellung » n'apparaît **nulle part** sur l'écran du plan (recherche sur
+l'intégralité du texte rendu : 0 occurrence). La rectification vit dans le
+journal et **n'atteint pas** l'écran qui porte la valeur démentie. Une Schicht
+déclarée « pas ausgefallen » reste affichée AUSFALL · UNBEZAHLT — avec sa
+conséquence de paie.
+
+* **DÉFAUT OUVERT (prochain tick, sera n°160)** — **une rectification qui ne
+  quitte pas le journal.** CAUSE, famille **(iii) — un déclencheur qui
+  manque** : la rectification est écrite avec TOUT ce qu'il faut pour être
+  portée à l'écran métier (l'entrée corrigée porte `weekTag: 10.08-16.08.26 ·
+  bi: 1 · tag: 0 · baustelle: T6-BAU-AUSFALL`), et rien ne va le chercher. Ce
+  n'est PAS un appel à muter la donnée métier — un commentaire de journal qui
+  changerait une paie en silence serait pire que le mal. Le correctif juste est
+  un **signal** : sur le Kasten concerné, une marque « une écriture de cette
+  Schicht a été rectifiée », qui renvoie à l'entrée. DECISION de ne pas le
+  poser dans ce tick : c'est une fonctionnalité d'écran (marque + libellé
+  allemand + ses 5 traductions + le calcul reliant une rectification à ses
+  coordonnées de plan), pas une garde d'une ligne ; elle mérite son tick, comme
+  n°159 a eu le sien. Motif : un tick, un défaut, joué et re-mesuré.
+  Ce constat confirme et PRÉCISE la réserve écrite au TEST 2
+  (« Richtigstellung n'atteint pas l'écran métier ») : elle est désormais
+  mesurée des deux côtés, avec l'entrée et l'écran cités.
+
+ERREUR D'INSTRUMENT, dite plutôt que tue (leçon 6, P6) : ma **première**
+rectification visait l'entrée « geloescht » et a atterri sur l'entrée
+« angelegt » du même objet — mon sélecteur prenait la dernière carte dans
+l'ordre du DOM, or le Verlauf affiche le plus récent EN HAUT : la dernière
+carte est donc la plus ANCIENNE. Le motif que j'y ai écrit parle donc d'une
+suppression alors qu'il annote une création. Je ne l'ai pas effacée — un
+Verlauf ne se corrige pas, c'est précisément la règle testée ici. La seconde
+rectification, elle, a été jouée après vérification de la cible.
+
+Objets P-* laissés en production : **deux entrées de journal**, par
+construction indélébiles — « eintrag richtiggestellt » du 15.08 à 20:19
+(cible : création de P-TEST6-Unterkunft, motif inexact, cf. ci-dessus) et à
+20:21 (cible : `9b84c3f9`, statut de Schicht). Elles sont nommées P-TEST6 et
+resteront : les retirer contredirait la règle que ce test valide.
+
+Chaîne : **aucun changement de code ce tick** — les quatre clauses mesurables
+passent, la cinquième est une réponse écrite. Donc pas de lint/vitest/deploy
+(rien à déployer) ; journal 312 → 314 en production, console 0 erreur.
+
+LEÇON 22 — **une trace qui ne sort pas de son registre ne protège personne.**
+La rectification est impeccable là où elle vit ; elle est muette là où la
+valeur démentie continue d'agir. Un journal parfait n'est pas un journal utile
+tant que l'écran qui décide n'en sait rien.
