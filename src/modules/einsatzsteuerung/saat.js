@@ -45,6 +45,58 @@ export const istSaat = (x) => clean(x).startsWith(P);
 export const SAAT_BAUSTELLE = `${P}BAU-PRUEFUNG`;
 export const SAAT_ADRESSE = "Bahnhofstraße 1, 55232 Alzey";
 
+/** LES CHANTIERS DE L ESSAI A L ECHELLE.
+ *
+ *  Le premier semis prouvait les REGLES avec six personnes et un chantier.
+ *  Il ne prouvait pas l ECHELLE : une matrice se remplit en N x M, et c est
+ *  la que se voient le rythme impose par Nominatim, la reprise apres arret,
+ *  l ecriture par paquets et le cout d un re-rendu du plan a chaque
+ *  invalidation.
+ *
+ *  Des adresses REELLES et geocodables, reparties sur plusieurs regions —
+ *  une matrice ou tout est a 10 km ne dirait rien des trajets longs, et
+ *  c est justement sur eux que se decident logement et carburant. */
+export const SAAT_BAUSTELLEN = [
+  { name: `${P}BAU-PRUEFUNG`, adresse: "Bahnhofstraße 1, 55232 Alzey" },
+  { name: `${P}BAU-MAINZ`, adresse: "Bahnhofplatz 1, 55116 Mainz" },
+  { name: `${P}BAU-KAISERSLAUTERN`, adresse: "Bahnhofstraße 1, 67655 Kaiserslautern" },
+  { name: `${P}BAU-MANNHEIM`, adresse: "Willy-Brandt-Platz 17, 68161 Mannheim" },
+  { name: `${P}BAU-DARMSTADT`, adresse: "Am Hauptbahnhof 1, 64293 Darmstadt" },
+  { name: `${P}BAU-SAARBRUECKEN`, adresse: "Am Hauptbahnhof 6, 66111 Saarbrücken" },
+  { name: `${P}BAU-KOBLENZ`, adresse: "Bahnhofplatz 2, 56068 Koblenz" },
+  { name: `${P}BAU-TRIER`, adresse: "Bahnhofsplatz 1, 54292 Trier" },
+];
+
+/** Les adresses de depart supplementaires, pour amener l essai a l echelle
+ *  reelle. Des communes existantes, geocodables, sans lien avec personne :
+ *  ce sont des gares et des places publiques, jamais un domicile. */
+export const SAAT_ORTE = [
+  "Bahnhofstraße 2, 67433 Neustadt an der Weinstraße",
+  "Hauptstraße 10, 76829 Landau in der Pfalz",
+  "Marktplatz 1, 55411 Bingen am Rhein",
+  "Bahnhofstraße 5, 65185 Wiesbaden",
+  "Konrad-Adenauer-Platz 1, 63065 Offenbach am Main",
+  "Bahnhofplatz 1, 67059 Ludwigshafen am Rhein",
+  "Marktplatz 2, 69117 Heidelberg",
+  "Bahnhofstraße 20, 76137 Karlsruhe",
+  "Hauptbahnhof 1, 60329 Frankfurt am Main",
+  "Marktplatz 1, 55543 Bad Kreuznach",
+  "Bahnhofstraße 1, 56410 Montabaur",
+  "Marktstraße 1, 66740 Saarlouis",
+  "Bahnhofstraße 8, 67346 Speyer",
+  "Marktplatz 5, 76829 Landau",
+  "Bahnhofplatz 1, 35390 Gießen",
+  "Marktplatz 1, 65183 Wiesbaden",
+  "Bahnhofstraße 12, 55118 Mainz",
+  "Hauptstraße 1, 67098 Bad Dürkheim",
+  "Bahnhofstraße 3, 64625 Bensheim",
+  "Marktplatz 1, 68519 Viernheim",
+  "Bahnhofstraße 15, 67227 Frankenthal",
+  "Marktplatz 3, 55232 Alzey",
+  "Bahnhofstraße 7, 55276 Oppenheim",
+  "Hauptstraße 25, 55437 Ober-Hilbersheim",
+];
+
 /** Six personnes, trois distances franches. Les kilomètres sont choisis pour
  *  tomber de part et d'autre des seuils de `naehe` : sans écart net, tous les
  *  candidats se vaudraient et le classement ne prouverait rien — c'est
@@ -59,6 +111,16 @@ export const SAAT_LEUTE = [
   { code: "Foxtrot", ort: "Marktplatz 5, 55232 Alzey", km: 1.1, satz: 30, fn: "175 SA W" },
 ];
 
+/** L echelle : une personne de plus par adresse supplementaire. Le nom reste
+ *  `P-` : on ne cree jamais de collision avec un vrai salarie. */
+export const SAAT_LEUTE_GROSS = SAAT_ORTE.map((ort, i) => ({
+  code: `Skala${String(i + 1).padStart(2, "0")}`,
+  ort, km: null, satz: 17 + (i % 9), fn: i % 3 === 0 ? "150 SA" : "100 SI",
+}));
+
+/** Tout le monde : les six du premier semis, plus l echelle. */
+export const saatAlleLeute = (gross) => gross ? [...SAAT_LEUTE, ...SAAT_LEUTE_GROSS] : SAAT_LEUTE;
+
 export const saatName = (code) => `${P}${code}`;
 export const saatId = (code) => `p-saat-${String(code).toLowerCase()}`;
 
@@ -68,10 +130,10 @@ export const saatId = (code) => `p-saat-${String(code).toLowerCase()}`;
 /** Rend un `stammdaten` ENRICHI — il ne l'écrit pas. L'écriture appartient à
  *  l'appelant, qui seul possède `setStammdaten` : un module qui écrirait le
  *  socle depuis l'extérieur court-circuiterait la trace de l'app. */
-export function stammdatenMitSaat(sd) {
+export function stammdatenMitSaat(sd, gross = false) {
   const base = sd || {};
   const vorhanden = new Set((base.mitarbeiter || []).map((m) => m && m.id));
-  const neue = SAAT_LEUTE
+  const neue = saatAlleLeute(gross)
     .filter((l) => !vorhanden.has(saatId(l.code)))
     .map((l) => ({
       id: saatId(l.code), name: saatName(l.code), start: l.ort,
@@ -81,7 +143,7 @@ export function stammdatenMitSaat(sd) {
   // et un 0 fait disparaitre le poste Lohn du total (U5.1) — on testerait
   // alors le trou au lieu du calcul.
   const loehne = { ...(base.loehne || {}) };
-  for (const l of SAAT_LEUTE) loehne[saatId(l.code)] = { ...(loehne[saatId(l.code)] || {}), std: l.satz };
+  for (const l of saatAlleLeute(gross)) loehne[saatId(l.code)] = { ...(loehne[saatId(l.code)] || {}), std: l.satz };
   // Le modele de couts vehicule : une case que l'app REVENDIQUAIT depuis
   // toujours (« Kein Kostenmodell fuer diese Funktion ») sans l'avoir jamais
   // eue. On la remplit ici parce que sans elle le total garde un trou et
@@ -98,7 +160,10 @@ export function stammdatenMitSaat(sd) {
  *  serait épargné, parce qu'on filtre aussi sur l'identifiant. */
 export function stammdatenOhneSaat(sd) {
   const base = sd || {};
-  const ids = new Set(SAAT_LEUTE.map((l) => saatId(l.code)));
+  // LA PURGE PREND TOUJOURS LE GRAND JEU, meme si on n a seme que le petit :
+  // retirer moins que ce qu on a pu creer laisserait des fiches orphelines, et
+  // c est exactement ce qu une purge existe pour empecher.
+  const ids = new Set(saatAlleLeute(true).map((l) => saatId(l.code)));
   const loehne = { ...(base.loehne || {}) };
   for (const id of ids) delete loehne[id];
   const out = {
@@ -166,6 +231,39 @@ export const saatBlockIndex = (week) =>
   ((week && week.blocks) || []).findIndex(
     (b) => b && (b.titles || []).some((t) => clean(t) === SAAT_BAUSTELLE));
 
+/** UN BLOC PAR CHANTIER, pour l essai a l echelle. Chaque chantier prend
+ *  trois personnes du grand jeu et porte SON adresse — c est l adresse qui
+ *  fait exister la ligne dans `fehlendeStrecken`, pas le titre. */
+export function saatBloeckeGross() {
+  const leute = SAAT_LEUTE_GROSS;
+  return SAAT_BAUSTELLEN.map((bs, bi) => {
+    const b = emptyBlock();
+    b.addr = bs.adresse;
+    b.rechnr = `${P}RE-${100 + bi}`;
+    for (let i = 0; i < 4; i++) b.pers.push({ perDay: Array(7).fill(null).map(() => leereZelle()) });
+    for (const d of [0, 1, 2]) {
+      b.titles[d] = bs.name;
+      b.days[d] = { ...b.days[d], uhrzeit: "06:00-14:30",
+        kunde: `${P}Kunde`, anr: `${P}A-${200 + bi * 10 + d}` };
+      for (let i = 0; i < 3; i++) {
+        const l = leute[(bi * 3 + i) % leute.length];
+        b.pers[i].perDay[d] = { ...leereZelle(), funktion: l.fn,
+          gemeldet: saatName(l.code), maId: saatId(l.code),
+          auto: i === 0 ? "x" : "" };
+      }
+      b.pers[3].perDay[d] = { ...leereZelle(), funktion: d % 2 ? "150 SA" : "100 SI" };
+    }
+    return b;
+  });
+}
+
+/** Les index des blocs semes, reconnus par leur TITRE. */
+export const saatBlockIndizes = (week) =>
+  ((week && week.blocks) || []).map((b, i) => ({ b, i }))
+    .filter(({ b }) => b && (b.titles || []).some((t) =>
+      SAAT_BAUSTELLEN.some((x) => clean(t) === x.name)))
+    .map(({ i }) => i);
+
 // ------------------------------------------------------------
 //  3. LES DISTANCES — ET LA GARDE QUI COMPTE LE PLUS
 // ------------------------------------------------------------
@@ -175,7 +273,7 @@ export const saatBlockIndex = (week) =>
  *  `SAAT_ADRESSE` n'appartient à aucune Baustelle réelle et que les adresses
  *  des semés n'appartiennent à personne. */
 export function saatDistanzen({ am = "" } = {}) {
-  return SAAT_LEUTE.map((l) => ({
+  return SAAT_LEUTE.filter((l) => l.km != null).map((l) => ({
     kriterien: { art: MATRIX_ART.MA_BAU, von: l.ort, nach: SAAT_ADRESSE },
     eintrag: {
       km: l.km,
@@ -191,7 +289,8 @@ export function saatDistanzen({ am = "" } = {}) {
 }
 
 /** Les adresses du semis, pour reconnaître ses clés à la purge. */
-export const saatAdressen = () => [SAAT_ADRESSE, ...SAAT_LEUTE.map((l) => l.ort)];
+export const saatAdressen = () =>
+  [...SAAT_BAUSTELLEN.map((b) => b.adresse), ...saatAlleLeute(true).map((l) => l.ort)];
 
 export async function distanzenSaen(akteur = "saat") {
   return distanzRepository.setzenViele(saatDistanzen(), akteur);

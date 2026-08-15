@@ -25,6 +25,7 @@ import {
   stammdatenMitSaat, stammdatenOhneSaat, saatRegister, saatBelegung,
   qualisMitSaat, qualisOhneSaat, saatQualis,
   SAAT_FAHRER, SAAT_FAHRZEUGE, saatFuehrerschein,
+  SAAT_BAUSTELLEN, SAAT_LEUTE_GROSS, saatBloeckeGross, saatBlockIndizes,
   distanzenSaen, distanzenPurgieren,
 } from "../saat.js";
 import { unterkunftRepository } from "../../unterkunft/repository.js";
@@ -41,6 +42,35 @@ export default function SaatPanel({ data, setStammdaten, week, wi, updateWeek,
   const bi = saatBlockIndex(week);
   const gesaet = bi >= 0;
   const reg = saatRegister({ weekTag: week && week.tag, bi: bi >= 0 ? bi : null });
+
+  /** LE SEMIS A L ECHELLE — huit chantiers, trente personnes.
+   *
+   *  Le petit semis prouve les REGLES ; celui-ci prouve l ECHELLE. Une matrice
+   *  se remplit en N x M : c est la, et seulement la, que se voient le rythme
+   *  impose par Nominatim, la reprise apres arret, l ecriture par paquets et
+   *  le cout d un re-rendu du plan a chaque invalidation.
+   *
+   *  Il n ecrit AUCUNE distance : c est le runner qui doit les calculer, pour
+   *  de vrai, contre les vrais services. Les pre-remplir reviendrait a tester
+   *  le semeur au lieu du runner. */
+  async function saenGross() {
+    if (!week) { toast("Keine Woche geladen.", "warn"); return; }
+    setLaeuft("gross"); setBericht([]);
+    try {
+      setStammdaten(stammdatenMitSaat(data.stammdaten, true));
+      sagen(`${SAAT_LEUTE_GROSS.length} Mitarbeiter ${P}Skala* + Stundensätze`);
+      const schon = saatBlockIndizes(week);
+      if (!schon.length) {
+        updateWeek(wi, (w) => { for (const b of saatBloeckeGross()) w.blocks.push(b); });
+        sagen(`${SAAT_BAUSTELLEN.length} Baustellen mit Adresse`);
+      } else sagen(`${schon.length} Baustellen waren schon da`);
+      sagen("Keine Strecken geschrieben — der Geo-Lauf soll sie holen.");
+      toast("Skala gesät — Seite neu laden, dann Matrix füllen.", "ok");
+    } catch (e) {
+      sagen(`FEHLER: ${e && e.message}`);
+      toast(`Skala fehlgeschlagen: ${e && e.message}`, "err");
+    } finally { setLaeuft(""); }
+  }
 
   async function saen() {
     if (!week) { toast("Keine Woche geladen.", "warn"); return; }
@@ -134,8 +164,16 @@ export default function SaatPanel({ data, setStammdaten, week, wi, updateWeek,
 
       if (bi >= 0) {
         setIst(istOhneSaat(ist, week.tag, bi));
-        updateWeek(wi, (w) => { w.blocks.splice(bi, 1); });
-        sagen("Ist-Zeiten + Baustelle entfernt");
+      }
+      // ON RETIRE DE LA FIN VERS LE DEBUT. Un `splice` a l index 2 decale tout
+      // ce qui suit : retirer ensuite l index 5 emporterait le bloc 6. C est la
+      // meme raison qui interdit le splice au milieu dans `delP` — sauf qu ici
+      // ca supprimerait le travail de quelqu un d autre.
+      const zuLoeschen = [...new Set([...saatBlockIndizes(week), ...(bi >= 0 ? [bi] : [])])]
+        .sort((a, b2) => b2 - a);
+      if (zuLoeschen.length) {
+        updateWeek(wi, (w) => { for (const i of zuLoeschen) w.blocks.splice(i, 1); });
+        sagen(`${zuLoeschen.length} Baustelle(n) + Ist-Zeiten entfernt`);
       }
 
       const fzListe = (await fuhrparkRepository.uebersicht()).fahrzeuge || [];
@@ -188,6 +226,10 @@ export default function SaatPanel({ data, setStammdaten, week, wi, updateWeek,
       <span className="grow" />
       <button className="linkbtn" disabled={!!laeuft} onClick={saen}>
         {laeuft === "saat" ? "…" : "Säen"}
+      </button>
+      <button className="linkbtn" disabled={!!laeuft} onClick={saenGross}
+        title={`${SAAT_BAUSTELLEN.length} Baustellen × ${SAAT_LEUTE_GROSS.length} Mitarbeiter — ohne Strecken`}>
+        {laeuft === "gross" ? "…" : "Skala säen"}
       </button>
       <button className="linkbtn" disabled={!!laeuft} onClick={purgieren}>
         {laeuft === "purge" ? "…" : "Purgieren"}
