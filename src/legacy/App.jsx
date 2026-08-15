@@ -82,6 +82,7 @@ import { abwesenheitsImpakt, schichtAenderungsImpakt } from "../lib/impakt.js";
 import { seedeDemoUnterkunft } from "../modules/unterkunft/repository.js";
 import { distanzRepository, DISTANZ_QK } from "../modules/einsatzsteuerung/repository.js";
 import SaatPanel from "../modules/einsatzsteuerung/components/SaatPanel.jsx";
+import GeoLauf from "../modules/einsatzsteuerung/components/GeoLauf.jsx";
 import { saatSichtbar } from "../modules/einsatzsteuerung/saat.js";
 import { seedeDemoFahrgemeinschaft } from "../modules/fahrgemeinschaft/repository.js";
 import { seedeDemoBuero } from "../modules/lohn/buero.js";
@@ -3575,6 +3576,21 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         Aucun historique n est encore enregistre : `baremAnzeige([])` le DIT
         (« Kein Barème hinterlegt — Standardgewichte ») au lieu d inventer un
         barème que personne n a choisi. */}
+    {/* U4.4 · LE REMPLISSAGE DE LA MATRICE.
+        Les adresses de chantier viennent de TOUTES les semaines, pas de la
+        semaine courante : une matrice remplie semaine par semaine
+        redemanderait les memes trajets a chaque changement de vue, et le
+        service public nous bloquerait pour rien. Les doublons sont ecartes
+        avant l'appel — `fehlendeStrecken` les ecarte deja par sa cle, mais
+        autant ne pas les lui donner.
+        Le bandeau ne s'affiche QUE s'il reste des trajets a calculer : un
+        bouton qui ne sert a rien finit par etre clique quand meme. */}
+    {(()=>{
+      const adressen=[...new Set(((data.weeks)||[]).flatMap(w=>((w&&w.blocks)||[])
+        .map(b=>clean(b&&b.addr))).filter(Boolean))];
+      return<GeoLauf matrix={distanzMatrix} mitarbeiter={data.stammdaten.mitarbeiter||[]}
+        baustellen={adressen} tt={tt} toast={toast}/>;
+    })()}
     {saatSichtbar()&&<SaatPanel data={data} setStammdaten={setStammdaten} week={week}
       wi={wi} updateWeek={updateWeek} ist={ist} setIst={setIst}
       qualis={qualis} setQualis={setQualis} toast={toast}/>}
