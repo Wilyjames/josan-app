@@ -4444,3 +4444,52 @@ U3.3 vérifiée sur données réelles, pas au banc.
 452 trajets, 8 chantiers, 30 personnes, véhicules, permis, Scheine : tout
 retiré. Vérifié après rechargement complet — matrice `0`, aucune trace `P-*`,
 et les bandeaux retombés sur leurs états « inconnu » motivés.
+
+---
+
+## Zéro — toutes les unités ont un appelant
+
+`99 fonctions exportées · 0 sans appelant.` Départ de la journée : **27**
+définies et jamais appelées.
+
+### Ce qui les tenait n'était presque jamais du code manquant
+
+| cause | unités concernées |
+|---|---|
+| un **magasin absent** — `distanzMatrix` lu sur un champ qui n'existait nulle part | 6 |
+| des **faits absents** — aucune distance, aucune heure pointée, aucun Schein | 9 |
+| une **porte non gardée** appelée à côté de la gardée (`systematischeFehler`) | 1 |
+| un **déclencheur jamais posé** — aucun poste ouvert dans le plan réel | 1 |
+| une garde rendue **inatteignable par l'écran censé la servir** | 1 |
+
+### La dernière, et ce qu'elle montre
+
+> `🔬 Umstellung: 0 Platzwechsel · 0/68 alte ★ · 2/68 mit Ereignissen`
+> `· Dimension aus — zu wenig Abdeckung`
+
+Sans les deux nombres de couverture, « 0 Platzwechsel » se lirait *« les deux
+systèmes sont d'accord »*. Avec eux, il dit ce qu'il veut dire : **ni l'un ni
+l'autre ne pilote quoi que ce soit**. `GEWICHT.note = 8` multiplie zéro pour
+tout le monde depuis toujours.
+
+C'est le constat central de la campagne, et il vivait dans un message de
+commit. Il vit maintenant dans l'écran où la décision se prend, et il se
+remesure à chaque ouverture de l'assistant.
+
+### Défauts trouvés dans mon propre travail, ce jour
+
+- `dd` traité comme chaîne ISO alors que c'est un `Date` → NaN, **et le motif
+  de réussite collé sur l'échec**
+- l'Unterkunft classée `geschaetzt` par excès de prudence → l'optimiseur muet
+  pour quiconque dort quelque part
+- `systematikText` réécrit à la main, en perdant l'ampleur du biais
+- `prompt()` au lieu de `frage()` — rattrapé par le banc n°124
+- la stratégie en `useState` alors que l'historique est persisté → **le défaut
+  de l'étoile réintroduit huit heures plus tard**
+- une bavure `-1.7999999999999998` dans une trace d'audit, **protégée par deux
+  bancs qui comparaient à la même multiplication**
+- un éditeur si sûr qu'il rendait sa propre garde inatteignable
+- une purge qui cherchait `P-` dans une clé normalisée en minuscules — **et qui
+  ne disait rien quand elle ne trouvait rien**
+
+> Une purge muette sur zéro est une purge qu'on croit complète.
