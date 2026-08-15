@@ -28,7 +28,7 @@ import OfflineLeiste from "../components/OfflineLeiste.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";
 // U0.1 — l'identifiant sur la Schicht. Le monolithe n'appelle que : il ne
 // décide ni quel identifiant écrire, ni comment lire une cellule ancienne.
-import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , scoreBeitraege , schichtKosten, kostenText, kostenZeilen, LAGE , optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, systematischeFehler, ACHSE, ACHSE_LABEL } from "../modules/einsatzsteuerung/logic.js";
+import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , scoreBeitraege , schichtKosten, kostenText, kostenZeilen, LAGE , optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, systematischeFehler, ACHSE, ACHSE_LABEL , aktion, AKTION_ART, simulationAnlegen, simulationMarkieren, uebernahmePlan, uebernahmeBericht, nurLesefaehigkeiten } from "../modules/einsatzsteuerung/logic.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";
@@ -2145,6 +2145,25 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // (règle des hooks) ; openKasten est résolu à l'exécution du callback.
   useEffect(()=>{if(planZiel&&planZiel.bi!=null&&week&&week.blocks[planZiel.bi])openKasten(planZiel.bi);
   },[planZiel&&planZiel.t]);
+  // E6 : l'etat de simulation est un HOOK — il doit vivre au-dessus du retour
+  // anticipe, comme le contexte juste en dessous. Pose plus bas, il n'etait
+  // appele que sur les rendus qui atteignent cette ligne : l'ordre des hooks
+  // changeait d'un rendu a l'autre, et React ne le pardonne pas.
+  const[sim,setSim]=useState(null);
+  // ET UN REF A COTE DE L'ETAT, POUR UNE RAISON PRECISE.
+  // `setSim(null)` ne change PAS la variable `sim` que la closure de `setP`
+  // a capturee a ce rendu : React planifie la mise a jour, il ne reecrit pas
+  // le passe. Au moment de la reprise, les `setP(...)` s'executent donc
+  // SYNCHRONEMENT avec un `sim` encore truthy — et chaque action se
+  // re-empilerait dans la simulation qu'on est en train de vider.
+  //
+  // L'ecran aurait affiche « 3/3 uebernommen » sans qu'une seule cellule
+  // bouge. Defaut silencieux, et de la pire famille : celle ou le compte-rendu
+  // est juste et le monde inchange.
+  //
+  // Un ref se lit et s'ecrit dans le meme tour de boucle. C'est le seul
+  // instrument qui tienne ici.
+  const simAus=useRef(false);
   // U1.2 — LE CONTEXTE DE PLANIFICATION, CONSTRUIT UNE FOIS.
   // Place ICI, au-dessus du retour anticipe : c'est le dernier endroit ou un
   // hook est legal dans ce composant. La version precedente reconstruisait
@@ -2674,8 +2693,59 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   //
   // Rien n'a changé de comportement — un refactoring qui répare en même temps
   // qu'il déplace ne se relit pas (même principe qu'en U2.1).
+  // ============================================================
+  //  E6 · U6.1-U6.4 BRANCHEES — LE MODE SIMULATION.
+  //
+  //  `sim === null` : desarme, l'app se comporte exactement comme avant.
+  //  Arme, les affectations ne touchent plus la semaine : elles s'empilent
+  //  dans une liste d'ACTIONS, chacune retenant le `vorher` de la cellule.
+  //
+  //  L'INTERCEPTION EST AU POINT D'ECRITURE UNIQUE (`setP`), et c'est tout
+  //  l'interet d'avoir sorti la decision du monolithe en U6.5 : il n'y a
+  //  qu'un endroit ou une cellule change, donc qu'un endroit a detourner. Une
+  //  simulation branchee sur trois chemins d'ecriture en aurait rate un, et
+  //  ce chemin-la aurait ecrit pour de vrai pendant que l'ecran affichait
+  //  « SIMULATION ».
+  //
+  //  CE QU'ELLE NE PEUT PAS FAIRE, structurellement : `simulationAnlegen` ne
+  //  recoit ni notificateur, ni depot, ni `mut`. Elle n'a pas les MOYENS
+  //  d'envoyer quoi que ce soit — ce n'est pas une promesse, c'est une
+  //  absence de capacite (U6.3).
+  // ============================================================
+  const simAn=(a)=>setSim(s=>simulationAnlegen({
+    aktionen:[...((s&&s.aktionen)||[]),a],
+    angelegtAm:(s&&s.angelegtAm)||isoDay(new Date()),
+    gueltigBis:(s&&s.gueltigBis)||isoDay(new Date(Date.now()+7*86400000)),
+    wer:(s&&s.wer)||drole||"",
+  }));
   const setP=(bi,pi,d,f,v)=>{
     const zelle=week.blocks[bi]?.pers[pi]?.perDay[d]||{};
+    // SEULES l'affectation et la fonction se simulent : ce sont les deux
+    // champs que `AKTION_ART` sait nommer. Le reste (auto, notes) continue
+    // d'ecrire — et l'ecran le dit, plutot que de faire croire que tout est
+    // gele. Une simulation qui pretend couvrir plus qu'elle ne couvre est
+    // pire que pas de simulation du tout.
+    if(sim&&!simAus.current){
+      const art=f==="gemeldet"?(clean(v)?AKTION_ART.ZUWEISEN:AKTION_ART.ENTFERNEN)
+        :(f==="funktion"?AKTION_ART.FUNKTION:null);
+      if(art){
+        // `vorher` EST TOUJOURS L'OCCUPANT DE LA CELLULE, jamais le champ
+        // modifie. Raison : `aktionVerdikt` appelle `lesen(bi,pi,tag)` — une
+        // signature PAR CELLULE, sans nom de champ. Elle ne peut donc relire
+        // qu'une seule valeur, et la seule qui ait un sens pour toutes les
+        // arts est l'affectation.
+        //
+        // Mesure a l'ecran : avec `vorher = la fonction`, la reprise comparait
+        // « 100 SI » a « T4-MA-STORNO » et declarait l'action « inzwischen
+        // geaendert » alors que RIEN n'avait bouge. Un faux « quelqu'un est
+        // passe » est pire qu'une absence de garde : il apprend a passer outre.
+        //
+        // Et la semantique est meilleure : changer la fonction d'une cellule
+        // reste valide tant que c'est LA MEME PERSONNE qui l'occupe.
+        const a=aktion({art,bi,pi,tag:d,wert:v,vorher:zelle.gemeldet||""});
+        if(a){simAn(a);return;}
+      }
+    }
     const e=zellenEntscheidung({zelle,feld:f,wert:v,stammdaten:data.stammdaten,
       tuer:(ma,funktion)=>tuer(ma,dayDate(week.monday,d),funktion),
       funktion:zelle.funktion,nurLesen});
@@ -3525,6 +3595,60 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
           {`${b.gruppe}: ${tt(b.richtung==="unterschaetzt"?"systematisch zu knapp geplant":"systematisch zu großzügig geplant")}`}</span>))}
         {gemessen>0&&!echte.length&&<span className="fns" style={{color:C.slate}}>
           {tt("kein systematischer Fehler erkennbar")}</span>}
+      </div>);
+    })()}
+    {/* E6 · LE BANDEAU DE SIMULATION. Il porte la MARQUE, le compte des
+        actions, et le compte-rendu de reprise AVANT qu'on reprenne — pour
+        qu'on sache ce qui ne passera pas avant de cliquer, pas apres. */}
+    {!nurLesen&&(()=>{
+      if(!sim){
+        return(<div className="geld-banner no-print" style={{display:"flex",flexWrap:"wrap",gap:8,alignItems:"center"}}>
+          <b>{tt("Simulation")}</b>
+          <span className="fns" style={{color:C.slate}}>{tt("aus — Änderungen wirken sofort")}</span>
+          <button className="linkbtn" onClick={()=>setSim(simulationAnlegen({
+            angelegtAm:isoDay(new Date()),
+            gueltigBis:isoDay(new Date(Date.now()+7*86400000)),wer:drole||""}))}>
+            {tt("Simulation starten")}</button>
+        </div>);
+      }
+      const m=simulationMarkieren(sim,{heute:isoDay(new Date())});
+      // `nurLesefaehigkeiten` ECARTE tout ce qui n'est pas `lesen`/`tuer` :
+      // meme si on passait `melde` ici par distraction, il n'arriverait pas
+      // de l'autre cote. C'est la garde structurelle de U6.3, pas un rappel.
+      const plan=uebernahmePlan(sim,nurLesefaehigkeiten({
+        lesen:(bi,pi,tag)=>{const z=week.blocks[bi]?.pers[pi]?.perDay[tag]||{};return z.gemeldet||"";},
+        tuer:(ma,tag)=>tuer(ma,dayDate(week.monday,tag)),
+      }));
+      return(<div className="geld-banner no-print" style={{display:"flex",flexWrap:"wrap",gap:8,alignItems:"center",
+        border:`2px dashed ${m.abgelaufen?C.red:"#B0893C"}`}}>
+        <b style={{color:m.abgelaufen?C.red:"#B0893C"}}>🧪 {tt(m.marke)}</b>
+        <span className="fns" style={{color:C.slate}}>{tt(m.hinweis)}</span>
+        <span className="wchip">{`${sim.aktionen.length}× ${tt("Änderung")}`}</span>
+        <span className="fns" style={{color:C.slate}}>{uebernahmeBericht(plan,tt)}</span>
+        {plan.veraltet.map((v,i)=>(<span key={"v"+i} className="wchip amber"
+          title={`${tt("gesehen")}: ${v.gesehen||"—"} · ${tt("jetzt")}: ${v.jetzt||"—"}`}>
+          {tt("inzwischen geändert")}</span>))}
+        {plan.gesperrt.map((v,i)=>(<span key={"g"+i} className="wchip red"
+          title={sperrText(v.gruende||[],tt,dateLabel)}>{tt("nicht mehr möglich")}</span>))}
+        <span className="grow"/>
+        <button className="linkbtn" disabled={!plan.anwendbar.length||m.abgelaufen}
+          onClick={()=>{
+            // ON REPREND EN SORTANT DU MODE D'ABORD : sinon `setP` re-empilerait
+            // chaque action dans la simulation qu'on est en train de vider, et
+            // rien ne serait jamais applique. Le defaut aurait ete silencieux —
+            // l'ecran aurait affiche « 3/3 uebernommen » sans qu'une cellule bouge.
+            const anwendbar=plan.anwendbar.map(v=>v.aktion);
+            const bericht=uebernahmeBericht(plan,tt);
+            simAus.current=true;           // synchrone : c'est ce qui compte
+            setSim(null);                  // asynchrone : pour le prochain rendu
+            try{
+            anwendbar.forEach(a=>{
+              const f=a.art===AKTION_ART.FUNKTION?"funktion":"gemeldet";
+              setP(a.bi,a.pi,a.tag,f,a.art===AKTION_ART.ENTFERNEN?"":a.wert);});
+            }finally{simAus.current=false;}
+            toast(bericht,plan.anwendbar.length===plan.gesamt?"ok":"warn");}}>
+          {tt("Übernehmen")}</button>
+        <button className="linkbtn" onClick={()=>setSim(null)}>{tt("Verwerfen")}</button>
       </div>);
     })()}
     <WochenboardGrid week={week} wi={wi} conf={conf} bestVon={(bi,d,pi)=>best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`)} search={search} filters={filters} maxH={openBi!=null?mosaicH:null} qualis={qualis} arbzg={arbzg} onOpen={openKasten} onAddDay={nurLesen?null:addForDay} onDelSchicht={nurLesen?null:delSchicht}/>

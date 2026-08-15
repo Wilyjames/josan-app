@@ -1,6 +1,11 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "aus — Änderungen wirken sofort": "désactivée — les modifications s'appliquent immédiatement",
+    "Simulation starten": "Démarrer la simulation",
+    "Änderung": "modification",
+    "gesehen": "vu",
+    "jetzt": "maintenant",
     "keine Ist-Zeiten erfasst": "aucune heure réelle saisie",
     "Ohne Ist-Zeiten kann keine Abweichung berechnet werden": "sans heures réelles, aucun écart ne peut être calculé",
     "Proben": "échantillons",
@@ -4271,6 +4276,11 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "aus — Änderungen wirken sofort": "off — changes take effect immediately",
+    "Simulation starten": "Start simulation",
+    "Änderung": "change",
+    "gesehen": "seen",
+    "jetzt": "now",
     "keine Ist-Zeiten erfasst": "no actual times recorded",
     "Ohne Ist-Zeiten kann keine Abweichung berechnet werden": "without actual times no deviation can be computed",
     "Proben": "samples",
@@ -8541,6 +8551,11 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "aus — Änderungen wirken sofort": "kapalı — değişiklikler hemen etkili olur",
+    "Simulation starten": "Simülasyonu başlat",
+    "Änderung": "değişiklik",
+    "gesehen": "görülen",
+    "jetzt": "şimdi",
     "keine Ist-Zeiten erfasst": "gerçek saat girilmedi",
     "Ohne Ist-Zeiten kann keine Abweichung berechnet werden": "gerçek saatler olmadan sapma hesaplanamaz",
     "Proben": "örnek",
@@ -12811,6 +12826,11 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "aus — Änderungen wirken sofort": "wyłączona — zmiany działają natychmiast",
+    "Simulation starten": "Uruchom symulację",
+    "Änderung": "zmiana",
+    "gesehen": "widziane",
+    "jetzt": "teraz",
     "keine Ist-Zeiten erfasst": "brak zapisanych godzin rzeczywistych",
     "Ohne Ist-Zeiten kann keine Abweichung berechnet werden": "bez godzin rzeczywistych nie można obliczyć odchylenia",
     "Proben": "próbki",
@@ -17081,6 +17101,11 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "aus — Änderungen wirken sofort": "oprită — modificările au efect imediat",
+    "Simulation starten": "Pornește simularea",
+    "Änderung": "modificare",
+    "gesehen": "văzut",
+    "jetzt": "acum",
     "keine Ist-Zeiten erfasst": "nicio oră reală înregistrată",
     "Ohne Ist-Zeiten kann keine Abweichung berechnet werden": "fără ore reale nu se poate calcula abaterea",
     "Proben": "eșantioane",
