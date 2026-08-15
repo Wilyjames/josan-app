@@ -1,6 +1,12 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Nichts geplant": "rien de planifié",
+    "Nichts gemessen": "rien de mesuré",
+    "Weder geplant noch gemessen": "ni planifié ni mesuré",
+    "Achsen": "axes",
+    "Gleicher Schlüssel, zwei Bezeichnungen": "même clé, deux libellés",
+    "Schlüssel-Konflikt": "conflit de clé",
     "Barème nicht gespeichert": "barème non enregistré",
     "ohne Wirkung": "sans effet",
     "zuletzt geändert": "dernier changement",
@@ -4315,6 +4321,12 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Nichts geplant": "nothing planned",
+    "Nichts gemessen": "nothing measured",
+    "Weder geplant noch gemessen": "neither planned nor measured",
+    "Achsen": "axes",
+    "Gleicher Schlüssel, zwei Bezeichnungen": "same key, two labels",
+    "Schlüssel-Konflikt": "key conflict",
     "Barème nicht gespeichert": "ranking scale not saved",
     "ohne Wirkung": "no effect",
     "zuletzt geändert": "last changed",
@@ -8629,6 +8641,12 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Nichts geplant": "hiçbir şey planlanmadı",
+    "Nichts gemessen": "hiçbir şey ölçülmedi",
+    "Weder geplant noch gemessen": "ne planlandı ne ölçüldü",
+    "Achsen": "eksen",
+    "Gleicher Schlüssel, zwei Bezeichnungen": "aynı anahtar, iki etiket",
+    "Schlüssel-Konflikt": "anahtar çatışması",
     "Barème nicht gespeichert": "ölçek kaydedilmedi",
     "ohne Wirkung": "etkisiz",
     "zuletzt geändert": "son değişiklik",
@@ -12943,6 +12961,12 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Nichts geplant": "nic nie zaplanowano",
+    "Nichts gemessen": "nic nie zmierzono",
+    "Weder geplant noch gemessen": "ani zaplanowane, ani zmierzone",
+    "Achsen": "osie",
+    "Gleicher Schlüssel, zwei Bezeichnungen": "ten sam klucz, dwie nazwy",
+    "Schlüssel-Konflikt": "konflikt klucza",
     "Barème nicht gespeichert": "skala nie zapisana",
     "ohne Wirkung": "bez efektu",
     "zuletzt geändert": "ostatnia zmiana",
@@ -17257,6 +17281,12 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Nichts geplant": "nimic planificat",
+    "Nichts gemessen": "nimic măsurat",
+    "Weder geplant noch gemessen": "nici planificat, nici măsurat",
+    "Achsen": "axe",
+    "Gleicher Schlüssel, zwei Bezeichnungen": "aceeași cheie, două denumiri",
+    "Schlüssel-Konflikt": "conflict de cheie",
     "Barème nicht gespeichert": "barem nesalvat",
     "ohne Wirkung": "fără efect",
     "zuletzt geändert": "ultima modificare",

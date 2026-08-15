@@ -28,7 +28,7 @@ import OfflineLeiste from "../components/OfflineLeiste.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";
 // U0.1 — l'identifiant sur la Schicht. Le monolithe n'appelle que : il ne
 // décide ni quel identifiant écrire, ni comment lire une cellule ancienne.
-import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , scoreBeitraege , schichtKosten, kostenText, kostenZeilen, LAGE , optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, ACHSE, ACHSE_LABEL , aktion, AKTION_ART, simulationAnlegen, simulationMarkieren, uebernahmePlan, uebernahmeBericht, nurLesefaehigkeiten , STRATEGIE, STRATEGIE_LABEL, gewichteFuer , gewichteBasis , verbrauchJe100, kraftstoffKosten, planungsDistanz, MATRIX_ART , optimierungVorschlag, optimierungenEinzeln, optimierungText , korrekturFaktor, korrekturText , benachrichtigungenBuendeln, benachrichtigungText , systematikText, distanzAnzeige , optimierungAnnehmen, optimierungAblehnen  , vorschlagFestschreiben , systematikOhnePersonenurteil , fahrtKostenTeilen, streckenSumme, KOSTEN_LABEL, KOSTEN_ART, lageText , baremWechselText } from "../modules/einsatzsteuerung/logic.js";
+import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , scoreBeitraege , schichtKosten, kostenText, kostenZeilen, LAGE , optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, ACHSE , aktion, AKTION_ART, simulationAnlegen, simulationMarkieren, uebernahmePlan, uebernahmeBericht, nurLesefaehigkeiten , STRATEGIE, STRATEGIE_LABEL, gewichteFuer , gewichteBasis , verbrauchJe100, kraftstoffKosten, planungsDistanz, MATRIX_ART , optimierungVorschlag, optimierungenEinzeln, optimierungText , korrekturFaktor, korrekturText , benachrichtigungenBuendeln, benachrichtigungText , systematikText, distanzAnzeige , optimierungAnnehmen, optimierungAblehnen  , vorschlagFestschreiben , systematikOhnePersonenurteil , fahrtKostenTeilen, streckenSumme, KOSTEN_LABEL, KOSTEN_ART, lageText , baremWechselText , korrigiertePrognose, schluesselKonflikt , prognoseGegenRealitaet, ACHSEN_REIHENFOLGE , abweichungGrundText } from "../modules/einsatzsteuerung/logic.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";
@@ -3917,6 +3917,13 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             zielBereich:"unterkunft"}).faelle;
         }});
       if(!faelle.length&&!unklar.size)return null;
+      // U3.1 · DEUX CAS QUI SE DISPUTENT UNE CLE.
+      // La cle est `art|baustelle|datum`. Si deux blocs portent le MEME titre
+      // le meme jour — un copier-coller, un chantier renomme a moitie — leurs
+      // cas se confondent : le second disparait dans le premier, avec ses
+      // personnes. `schluesselKonflikt` ne corrige rien, il NOMME la collision.
+      // La corriger d'office choisirait un libelle a la place de quelqu'un.
+      const konflikte=schluesselKonflikt(faelle);
       const ab=faelleAbgleichen(faelle,{unterkuenfte,aktiveSchichten:aktiv});
       const{vorschlaege}=aufgabenVorschlaege(ab.faelle,{heute:isoDay(new Date())});
       if(!vorschlaege.length&&!unklar.size)return null;
@@ -3930,6 +3937,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
           return(<span key={v.vorschlagKey} className={"wchip"+(v.ueberfaellig?" red":"")}
             title={`${(v.betroffene||[]).map(nom).join(", ")} — ${tt("Frist")}: ${v.frist}`}>
             {`${f.baustelle||""} · ${f.datum||""} (${(v.betroffene||[]).length})`}</span>);})}
+        {konflikte.map((k,i)=>(<span key={"kk"+i} className="wchip red"
+          title={`${tt("Gleicher Schlüssel, zwei Bezeichnungen")}: ${k.labels.join(" / ")}`}>
+          {tt("Schlüssel-Konflikt")}</span>))}
         {unklar.size>0&&<span className="wchip amber"
           title={`${[...unklar].map(nom).join(", ")} — ${tt("Startadresse oder Baustellen-Adresse fehlt")}`}>
           {`${unklar.size}× ${tt("nicht beurteilbar")}`}</span>}
@@ -3980,7 +3990,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       const garde=systematikOhnePersonenurteil(zeilen,{achse:ACHSE.STUNDEN});
       const echte=(garde.befunde||[]).filter(b=>b.systematisch);
       return(<div className="geld-banner no-print" style={{display:"flex",flexWrap:"wrap",gap:8,alignItems:"center"}}>
-        <b>{`${tt("Plan")} / ${tt("Ist")} — ${tt(ACHSE_LABEL[ACHSE.STUNDEN])}`}</b>
+        <b>{`${tt("Plan")} / ${tt("Ist")}`}</b>
         <span className="fns" style={{color:gemessen?C.slate:"#B0893C"}}>
           {`${gemessen} / ${zeilen.length} ${tt("gemessen")}`}</span>
         {!gemessen&&<span className="wchip amber" title={tt("Ohne Ist-Zeiten kann keine Abweichung berechnet werden")}>
@@ -3995,6 +4005,22 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         {echte.map(b=>(<span key={b.gruppe} className="wchip red"
           title={`${b.n} ${tt("Proben")} · ${tt("Median")} ${b.medianProzent}%`}>
           {systematikText({...b,achse:ACHSE.STUNDEN},tt)}</span>))}
+        {/* U8.1 · LE BILAN SUR LES CINQ AXES, ET CE QU'IL IGNORE.
+            Mon bandeau ne parlait que des heures. `prognoseGegenRealitaet`
+            passe les CINQ — Stunden, Kilometer, Kraftstoff, Anwesenheit,
+            Kosten — et NOMME ceux qu'il ne peut pas comparer, avec le motif
+            de chacun. « Un bilan qui ne dit pas ce qu'il ignore laisse croire
+            qu'il a tout vu », et c'est le reproche exact qu'on ferait a un
+            ecran qui titre « Plan / Ist » en ne montrant qu'une colonne. */}
+        {(()=>{const std=E.reduce((a,e)=>a+(e.net||0),0)/60;
+          const istStd=E.reduce((a,e)=>{const r=ist&&ist[e.id];
+            return a+((r&&r.von&&r.bis)?netMinutes(r.von,r.bis):0);},0)/60;
+          const bil=prognoseGegenRealitaet({ref:{baustelle:week.tag},
+            plan:{[ACHSE.STUNDEN]:Math.round(std*10)/10},
+            ist:{[ACHSE.STUNDEN]:istStd?Math.round(istStd*10)/10:null}});
+          return<span className="wchip" title={bil.fehlend.map(f=>
+            `${tt(f.name)}: ${abweichungGrundText(f.grund,tt)}`).join(String.fromCharCode(10))}>
+            {`${bil.vergleichbareAchsen} / ${ACHSEN_REIHENFOLGE.length} ${tt("Achsen")}`}</span>;})()}
         {garde.abgelehnt&&<span className="wchip amber" title={tt(garde.hinweis)}>
           {tt("Personen-Befund nicht angefordert")}</span>}
         {garde.ueberPersonen&&<span className="wchip red" title={tt(garde.hinweis)}>
@@ -4010,8 +4036,16 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             contester ni refaire — et il s'appliquerait pourtant a de vraies
             journees de travail. */}
         {echte.map(b=>{const k=korrekturFaktor(b,{am:isoDay(new Date())});
+          // U8.3 · ET CE QUE LE FACTEUR CHANGE EN HEURES REELLES.
+          // « ×1.052 » ne dit rien a personne. Les memes heures corrigees, si :
+          // c'est le nombre qu'on inscrira au devis, et celui qu'on defendra.
+          // `korrigiertePrognose` porte les deux — le brut ET le corrige — parce
+          // qu'un chiffre corrige sans son origine ne se verifie plus.
+          const std=Math.round(E.reduce((a,e)=>a+(e.net||0),0)/60*10)/10;
+          const kp=korrigiertePrognose(std,k);
           return(<span key={"k"+b.gruppe} className="wchip amber"
-            title={korrekturText(k,tt)}>{`✎ ×${k.faktor}`}</span>);})}
+            title={`${korrekturText(k,tt)}${kp.aktiv?` · ${kp.roh} h → ${kp.korrigiert} h`:""}`}>
+            {kp.aktiv?`✎ ${kp.roh} h → ${kp.korrigiert} h`:`✎ ×${k.faktor}`}</span>);})}
       </div>);
     })()}
     {/* E6 · LE BANDEAU DE SIMULATION. Il porte la MARQUE, le compte des

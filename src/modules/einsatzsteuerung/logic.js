@@ -3475,6 +3475,26 @@ export function achsenAbweichung(plan, ist, { lagePlan = LAGE.BERECHNET,
  *  `ref` identifie CE qu'on compare (semaine, chantier, jour, fonction) —
  *  sans quoi U8.2 ne pourrait pas regrouper, et une erreur systématique
  *  resterait invisible dans la masse. */
+/** LES MOTIFS D'ÉCART, EN CLAIR.
+ *
+ *  `achsenAbweichung` produit des CODES (`keine_messung`…) — c'est la
+ *  convention du dépôt : la logique rend un code stable, l'écran le rend
+ *  lisible. Sans cette table l'écran affichait `keine_messung` tel quel, et
+ *  seulement en allemand : `tt()` renvoie sa clé quand la langue EST
+ *  l'allemand, donc le code passait en clair devant le lecteur allemand — le
+ *  seul qui ne pouvait pas le prendre pour une traduction manquante.
+ *
+ *  Un code se teste par ce qu'il EST, une phrase se traduit. Les deux ont
+ *  leur place, à condition qu'un seul endroit fasse le pont. */
+const ABWEICHUNG_GRUND_TEXT = {
+  keine_prognose: "Nichts geplant",
+  keine_messung: "Nichts gemessen",
+  beides_unbekannt: "Weder geplant noch gemessen",
+};
+
+export const abweichungGrundText = (code, tt = (x) => x) =>
+  (ABWEICHUNG_GRUND_TEXT[code] ? tt(ABWEICHUNG_GRUND_TEXT[code]) : "");
+
 export function prognoseGegenRealitaet({ ref = null, plan = {}, ist = {}, lagen = {} } = {}) {
   const achsen = {};
   for (const a of ACHSEN_REIHENFOLGE) {
