@@ -98,24 +98,49 @@ Trace-Boot "  langage=$($ExecutionContext.SessionState.LanguageMode) hote=$($Hos
 Trace-Boot "  APPDATA=[$env:APPDATA] LOCALAPPDATA=[$env:LOCALAPPDATA]"
 Trace-Boot "  claude dans PATH=$([bool](Get-Command claude -ErrorAction SilentlyContinue))"
 
+function Get-DernierCli {
+    param([string]$Racine)
+    if (-not $Racine -or -not (Test-Path $Racine)) { return $null }
+    return Get-ChildItem $Racine -Directory -ErrorAction SilentlyContinue |
+        Where-Object { Test-Path (Join-Path $_.FullName "claude.exe") } |
+        Sort-Object {
+            $v = $null
+            if ([version]::TryParse($_.Name, [ref]$v)) { $v } else { [version]"0.0.0" }
+        } |
+        Select-Object -Last 1
+}
+
 if (-not (Get-Command claude -ErrorAction SilentlyContinue)) {
-    $cliRoot = Join-Path $env:APPDATA "Claude\claude-code"
-    Trace-Boot "  recherche du CLI sous [$cliRoot] present=$(Test-Path $cliRoot)"
-    $cliDir = $null
-    if (Test-Path $cliRoot) {
-        $cliDir = Get-ChildItem $cliRoot -Directory -ErrorAction SilentlyContinue |
-            Where-Object { Test-Path (Join-Path $_.FullName "claude.exe") } |
-            Sort-Object {
-                $v = $null
-                if ([version]::TryParse($_.Name, [ref]$v)) { $v } else { [version]"0.0.0" }
-            } |
-            Select-Object -Last 1
+    # ------------------------------------------------------------------
+    #  L'application Claude est un paquet MSIX. Son %APPDATA%\Claude est
+    #  VIRTUALISE : un processus enfant de l'application le voit, un
+    #  processus lance HORS du paquet — la tache planifiee, precisement —
+    #  ne le voit pas. Mesure du 16.08 depuis la tache : le PATH contenait
+    #  bien ...\Roaming\Claude\claude-code\2.1.229 et Test-Path repondait
+    #  False sur ce meme dossier.
+    #  Le chemin PHYSIQUE, lui, est accessible de partout :
+    #    %LOCALAPPDATA%\Packages\<famille>\LocalCache\Roaming\Claude\claude-code
+    #  On cherche donc les deux, dans cet ordre.
+    # ------------------------------------------------------------------
+    $racines = @(Join-Path $env:APPDATA "Claude\claude-code")
+
+    $paquets = Get-ChildItem (Join-Path $env:LOCALAPPDATA "Packages") -Directory -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -like "*Claude*" }
+    foreach ($pq in $paquets) {
+        $racines += (Join-Path $pq.FullName "LocalCache\Roaming\Claude\claude-code")
     }
+
+    $cliDir = $null
+    foreach ($r in $racines) {
+        Trace-Boot "  racine [$r] present=$(Test-Path $r)"
+        if (-not $cliDir) { $cliDir = Get-DernierCli $r }
+    }
+
     if ($cliDir) {
         $env:Path = "$env:Path;$($cliDir.FullName)"
         Trace-Boot "  CLI retenu : $($cliDir.FullName)"
     } else {
-        Trace-Boot "  AUCUN dossier de CLI retenu sous [$cliRoot]"
+        Trace-Boot "  AUCUN dossier de CLI retenu"
     }
 }
 
@@ -130,6 +155,12 @@ if (-not (Get-Command claude -ErrorAction SilentlyContinue)) {
 }
 
 Trace-Boot "  CLI resolu : $((Get-Command claude).Source)"
+
+# Le jeton du CLI peut vivre, lui aussi, dans une zone virtualisee par le
+# paquet MSIX. Un CLI TROUVE n'est donc pas un CLI CONNECTE : on le note ici,
+# une fois, plutot que de le decouvrir worker apres worker.
+$authEtat = (& claude auth status 2>&1 | Out-String).Trim() -replace "`r?`n", " "
+Trace-Boot "  auth status : $authEtat"
 
 # Prevent two supervisors from running under the same Windows user.
 $mutex = New-Object System.Threading.Mutex($false, "JosanAutopilotSupervisor-v5.4")
