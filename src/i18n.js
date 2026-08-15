@@ -2459,6 +2459,64 @@ Object.assign(I18N.ro, {
   "Ausgabe-Prozess öffnen":"Deschide procesul de ieșire",
   "Zustand bei Ausgabe":"Starea la ieșire", "Rückgabe akzeptiert":"Retur acceptat" });
 
+// ============================================================
+//  15.08 · DÉFAUT n°162 — TROIS GROUPES DE MENU PARLAIENT ALLEMAND À TOUT LE
+//  MONDE.
+//
+//  TEST 7, clause 1, mesuré à l'écran dans les cinq langues : sur les 16
+//  groupes de la barre latérale, 13 se traduisaient et TROIS restaient
+//  allemands — « UNTERKUNFT & FAHRTEN », « PROJEKTMANAGEMENT »,
+//  « PROTOKOLL » (0 traduction sur 5, partout). Ce sont exactement les trois
+//  derniers arrivés : les satellites Unterkunft/Fahrgemeinschaft (08.08), le
+//  Projektmanagement (n°108) et le Verlauf global (n°99).
+//
+//  CAUSE, famille (iii) — un déclencheur qui manque : ajouter un groupe au
+//  menu n'oblige à rien. Les treize autres ont leur entrée parce que
+//  quelqu'un y a pensé ce jour-là ; les trois suivants sont passés sans que
+//  rien ne bronche. Le banc n162 ferme la porte : il garde TOUS les groupes,
+//  pas ces trois-là.
+//
+//  Vocabulaire : « Verlauf » est déjà curé en « Historique / History » ;
+//  le GROUPE qui le contient devient donc « JOURNAL / LOG / … », un mot qui
+//  ne se confond pas avec l'entrée qu'il abrite.
+// ============================================================
+//  MESURE ÉLARGIE (même tick) : les GROUPES n'étaient pas seuls. Quatre
+//  ENTRÉES restaient allemandes en anglais, turc, polonais et roumain —
+//  « Abwesenheiten », « Fahrgemeinschaft », « Führerscheine »,
+//  « Projekte & Nachträge » (le français, lui, les avait). Et « Verlauf (wer
+//  hat was getan) » donnait « Historique (wer hat was getan) » DANS TOUTES
+//  les langues : `tt` sait replier « TITRE (…) » sur « TITRE », donc la
+//  parenthèse restait allemande — un demi-mot traduit est encore un mot
+//  étranger. On donne donc la clé ENTIÈRE.
+Object.assign(I18N.fr, {
+  "UNTERKUNFT & FAHRTEN":"HÉBERGEMENT & TRAJETS",
+  "PROJEKTMANAGEMENT":"GESTION DE PROJET", "PROTOKOLL":"JOURNAL",
+  "Verlauf (wer hat was getan)":"Historique (qui a fait quoi)" });
+Object.assign(I18N.en, {
+  "UNTERKUNFT & FAHRTEN":"ACCOMMODATION & TRAVEL",
+  "PROJEKTMANAGEMENT":"PROJECT MANAGEMENT", "PROTOKOLL":"LOG",
+  "Verlauf (wer hat was getan)":"Log (who did what)",
+  "Abwesenheiten":"Absences", "Fahrgemeinschaft":"Carpool",
+  "Führerscheine":"Driving licences", "Projekte & Nachträge":"Projects & variations" });
+Object.assign(I18N.tr, {
+  "UNTERKUNFT & FAHRTEN":"KONAKLAMA & YOLCULUKLAR",
+  "PROJEKTMANAGEMENT":"PROJE YÖNETİMİ", "PROTOKOLL":"KAYIT",
+  "Verlauf (wer hat was getan)":"Kayıt (kim ne yaptı)",
+  "Abwesenheiten":"Devamsızlıklar", "Fahrgemeinschaft":"Araç paylaşımı",
+  "Führerscheine":"Ehliyetler", "Projekte & Nachträge":"Projeler & ek talepler" });
+Object.assign(I18N.pl, {
+  "UNTERKUNFT & FAHRTEN":"ZAKWATEROWANIE I PRZEJAZDY",
+  "PROJEKTMANAGEMENT":"ZARZĄDZANIE PROJEKTAMI", "PROTOKOLL":"DZIENNIK",
+  "Verlauf (wer hat was getan)":"Dziennik (kto co zrobił)",
+  "Abwesenheiten":"Nieobecności", "Fahrgemeinschaft":"Wspólne przejazdy",
+  "Führerscheine":"Prawa jazdy", "Projekte & Nachträge":"Projekty i aneksy" });
+Object.assign(I18N.ro, {
+  "UNTERKUNFT & FAHRTEN":"CAZARE & DEPLASĂRI",
+  "PROJEKTMANAGEMENT":"MANAGEMENT PROIECTE", "PROTOKOLL":"JURNAL",
+  "Verlauf (wer hat was getan)":"Jurnal (cine ce a făcut)",
+  "Abwesenheiten":"Absențe", "Fahrgemeinschaft":"Transport comun",
+  "Führerscheine":"Permise de conducere", "Projekte & Nachträge":"Proiecte & suplimente" });
+
 const LOCALES={de:"de-DE",fr:"fr-FR",en:"en-GB",tr:"tr-TR",pl:"pl-PL",ro:"ro-RO"};
 function activeLocale(){return LOCALES[LANG]||LOCALES.de;}
 

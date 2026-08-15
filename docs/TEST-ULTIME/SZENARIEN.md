@@ -846,6 +846,14 @@ ce qui est légitime). Ce sont exactement les trois groupes ajoutés en dernier.
 Les 60 libellés d'entrées, eux, passent tous — seul « ADAC » reste tel quel,
 et c'est un nom propre. → défaut OUVERT ci-dessous.
 
+> ⚠ **RECTIFICATION (tick suivant, n°162)** — la phrase ci-dessus est FAUSSE et
+> je la laisse pour que la faute se voie : je n'avais mesuré les libellés
+> qu'en **français**. En anglais, turc, polonais et roumain, QUATRE entrées
+> restaient entièrement allemandes (Abwesenheiten · Fahrgemeinschaft ·
+> Führerscheine · Projekte & Nachträge), et dans les CINQ langues
+> « Verlauf (wer hat was getan) » s'affichait « Historique **(wer hat was
+> getan)** ». Détail au n°162.
+
 * **DÉFAUT n°161** — **« Ausgabe » n'est pas « problème ».** C'est la clause
   que le spec nomme mot pour mot, et elle était vraie. Balayage des 67 clés
   du domaine Ausgabe/Rückgabe : **13 rendues dans un tout autre sens du mot
@@ -922,3 +930,73 @@ LEÇON 24 — **une traduction automatique ne se relit pas dans le dictionnaire,
 elle se relit à l'écran, dans son métier.** « Cancel issue » est une phrase
 anglaise correcte ; c'est le bouton qui la rend fausse. Le seul contrôle qui
 vaut est : de quel objet parle cet écran ?
+
+---
+
+## DÉFAUT n°162 — **CLOS** · 2026-08-15 · « le menu parlait allemand à quatre langues sur cinq »
+
+Ouvert par la clause 1 du TEST 7, fermé ici — et il s'est révélé **plus large
+que ce que j'avais écrit**.
+
+RECTIFICATION DE MA PROPRE MESURE (leçon 6, deux fois dans le même tick) :
+* mon verdict TEST 7 disait « les 60 libellés passent tous, seul ADAC reste ».
+  **Faux** — je n'avais regardé que le FRANÇAIS. La phrase reste au ledger,
+  barrée d'un avertissement : une mesure trop étroite qu'on efface ne
+  s'apprend pas.
+* mon premier banc mesurait avec `ttFor` (recherche BRUTE) alors que l'écran
+  passe par `tt`, qui replie « TITRE (…) » sur « TITRE » et coupe sur « · ».
+  Les deux ne donnent pas le même verdict. Le banc mesure désormais
+  **exactement comme l'écran** : `setActiveLang(lang)` puis `tt(...)`.
+* et ma détection d'allemand prenait « **Tüm görevler** », « Görevlerim »,
+  « Saat ücretleri » pour de l'allemand — sur la foi d'un tréma que le turc
+  emploie autant. La preuve retenue est maintenant le « ß » (propre à
+  l'allemand) et les mots réellement mesurés.
+
+IST, mesuré à l'écran, langue par langue :
+* **3 groupes** de la barre latérale en allemand dans les 5 langues —
+  UNTERKUNFT & FAHRTEN · PROJEKTMANAGEMENT · PROTOKOLL (0/5 chacun) ;
+* **4 entrées** en allemand en **en · tr · pl · ro** (le français les avait) —
+  Abwesenheiten · Fahrgemeinschaft · Führerscheine · Projekte & Nachträge ;
+* **1 demi-traduction dans les 5 langues** : « Verlauf (wer hat was getan) » →
+  « Historique **(wer hat was getan)** » (fr), « Historia **(wer hat was
+  getan)** » (pl). `tt` traduisait le titre et laissait la parenthèse.
+
+CAUSE, famille **(iii) — un déclencheur qui manque** : ajouter un groupe ou
+une entrée au menu n'oblige à rien. Les treize autres groupes ont leur entrée
+parce que quelqu'un y a pensé ce jour-là ; les trois derniers arrivés
+(satellites du 08.08, Projektmanagement n°108, Verlauf global n°99) sont
+passés sans que rien ne bronche. Et pour la parenthèse : le REPLI de `tt` est
+utile, mais il transforme un manque en demi-mot — un demi-mot traduit est
+encore un mot étranger.
+
+SWEEP : les 3 groupes + les 4 entrées + la clé ENTIÈRE avec sa parenthèse,
+dans le bloc **curé** appliqué après la table générée (le banc vérifie cet
+ordre, sinon la machine écrase la correction au prochain passage).
+
+BANC n162 À DEUX ÉTAGES : **UNIT** (il ne garde pas huit mots, il garde LA
+RÈGLE — il relit le **vrai NAVG** d'App.jsx et exige que CHAQUE groupe et
+CHAQUE entrée parlent les six langues ; mesure faite comme à l'écran ; une
+demi-traduction est refusée ; le groupe ne se confond pas avec l'entrée qu'il
+abrite — « JOURNAL » n'est pas « Historique »). **KETTE** (les six langues
+déclarées et l'allemand reste la source ; la correction vit APRÈS la fusion
+automatique ; et un groupe ajouté demain sans traduction ferait tomber le
+banc — c'est exactement le déclencheur qui manquait).
+
+**RE-MESURE après déploiement** (chunk `index-6Ahvj5zc.js` vérifié à l'écran) :
+les cinq langues rejouées — **zéro reste allemand** parmi les groupes et les
+entrées visés, dans chacune. PROTOKOLL affiche JOURNAL · LOG · KAYIT ·
+DZIENNIK · JURNAL. Non-régression : le n°161 tient (l'historique du salarié en
+français affiche toujours « Sortie annulée », 11 lignes, « Problème annulé » à
+0 occurrence) ; l'allemand reste la source (PROTOKOLL y est bien PROTOKOLL) ;
+profil master et langue allemande rendus comme trouvés.
+
+Objets P-* laissés : aucun.
+
+Chaîne : lint EXIT=0 · vitest **423 fichiers / 6895 tests** EXIT=0 — après
+DEUX passages rouges du banc, tous deux dus à mon instrument et non au code ·
+deploy EXIT=0 (Version 00f8049c) · re-mesuré en prod.
+
+LEÇON 25 — **mesurer une langue n'est pas mesurer les langues.** J'ai conclu
+« tout passe » après avoir regardé le français, alors que quatre langues sur
+cinq étaient muettes. Quand une règle vaut pour N cas, la mesure doit parcourir
+les N — sinon le rapport dit exactement le contraire de la vérité.
