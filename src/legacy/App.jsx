@@ -28,7 +28,7 @@ import OfflineLeiste from "../components/OfflineLeiste.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";
 // U0.1 — l'identifiant sur la Schicht. Le monolithe n'appelle que : il ne
 // décide ni quel identifiant écrire, ni comment lire une cellule ancienne.
-import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , scoreBeitraege , schichtKosten, kostenText, kostenZeilen, LAGE , optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, systematischeFehler, ACHSE, ACHSE_LABEL , aktion, AKTION_ART, simulationAnlegen, simulationMarkieren, uebernahmePlan, uebernahmeBericht, nurLesefaehigkeiten } from "../modules/einsatzsteuerung/logic.js";
+import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , scoreBeitraege , schichtKosten, kostenText, kostenZeilen, LAGE , optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, systematischeFehler, ACHSE, ACHSE_LABEL , aktion, AKTION_ART, simulationAnlegen, simulationMarkieren, uebernahmePlan, uebernahmeBericht, nurLesefaehigkeiten , STRATEGIE, STRATEGIE_LABEL, gewichteFuer , gewichteBasis } from "../modules/einsatzsteuerung/logic.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";
@@ -1927,6 +1927,10 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
 
 // ---------- PLAN (editierbar · Gemeldet/Abgerechnet · Treffpunkt/Ansprechpartner) ----------
 // Hinweise (KEIN Blocker): abgelaufene Zertifikate + Arbeitszeitgesetz (11h Ruhe, >10h)
+// Combien de candidats l'assistant MONTRE. Lu par le rendu ET par le
+// comparatif de strategie (U7.1) : deux 10 recopies auraient diverge au
+// premier reglage, et la puce aurait juge un ecran qui n'existe plus.
+const VU_KANDIDATEN=10;
 function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise,conf,antraege,toast,fin,fuelwk,drole,verf,ist,qualis,lnState,setLnState,rechnreg,planZiel,setStammdaten}){
   const[newMon,setNewMon]=useState("");
   const[freiOpen,setFreiOpen]=useState({});
@@ -2164,6 +2168,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // Un ref se lit et s'ecrit dans le meme tour de boucle. C'est le seul
   // instrument qui tienne ici.
   const simAus=useRef(false);
+  // E7 · U7.1-U7.3 BRANCHEES — LA STRATEGIE DE CLASSEMENT.
+  // Le defaut reste `AUSGEWOGEN`, dont les poids SONT `GEWICHT` : tant que
+  // personne ne choisit, aucun classement existant ne bouge d'un rang.
+  const[strategie,setStrategie]=useState(STRATEGIE.AUSGEWOGEN);
+  const gewichte=useMemo(()=>gewichteFuer(strategie),[strategie]);
   // U1.2 — LE CONTEXTE DE PLANIFICATION, CONSTRUIT UNE FOIS.
   // Place ICI, au-dessus du retour anticipe : c'est le dernier endroit ou un
   // hook est legal dans ce composant. La version precedente reconstruisait
@@ -2299,7 +2308,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const p=b.pers.find(pp=>{const pd=pp.perDay[d];return clean(pd.funktion)&&!clean(pd.gemeldet)&&!clean(pd.abgerechnet);});
     return p?clean(p.perDay[d].funktion)||null:null;};
   const befundFor=(bi,d,bAddr)=>kandidatenBefund(week,d,
-    assistCtx(dayDate(week.monday,d)),{funktion:offeneFunktion(bi,d),adresse:bAddr});
+    assistCtx(dayDate(week.monday,d)),{funktion:offeneFunktion(bi,d),adresse:bAddr,gewichte});
   // Team vom Vortag (audit per-profil) : reprend fonctions + noms du dernier
   // jour actif AVANT d, sans écraser l'existant ; notifs dédupliquées.
   // Bloc 6 (mission 48) : la règle de fusion vit dans lib/vortag.js (testée) —
@@ -3011,7 +3020,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                   onClick={()=>setWarumOffen(warumOffen===warumK?null:warumK)}
                   style={{marginLeft:2,color:C.slate}}>ⓘ</button>
                 {warumOffen===warumK&&(()=>{
-                  const sb=scoreBeitraege(n,assistCtx(dd),{datum:dd,tag:d,funktion:zielFn,adresse:bAddr});
+                  const sb=scoreBeitraege(n,assistCtx(dd),{datum:dd,tag:d,funktion:zielFn,adresse:bAddr,gewichte});
                   return(<div className="fns" style={{flexBasis:"100%",marginTop:4,paddingLeft:6,
                     borderLeft:`2px solid ${C.slate}`,color:C.slate}}>
                     <b>{tt("Warum dieser Vorschlag?")}</b> — {tt("Gesamt")} {Math.round(sb.gesamt)}
@@ -3082,7 +3091,52 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 <span className="wchip slate">🚗 {autos}/{team.length} {tt("mit Auto")}</span>
                 <span className={"wchip "+(freieAutos.length?"blue":"slate")} title={freieAutos.map(f=>f.kennzeichen+(f.name?" ("+f.name+")":"")).join(", ")||tt("kein Fahrzeug frei")}>🚘 {freieAutos.length} {tt("Fahrzeug(e) frei")}</span>
               </div>
-              <div className="fns" style={{color:C.slate}}>🧠 {tt("Beste Vorschläge — Nähe · verfügbar · frisch · Note · günstig")}{bAddr?"":" · "+tt("Baustellen-Adresse setzen für Nähe")}</div>
+              <div className="fns" style={{color:C.slate}}>🧠 {tt("Beste Vorschläge — Nähe · verfügbar · frisch · Note · günstig")}{bAddr?"":" · "+tt("Baustellen-Adresse setzen für Nähe")}
+                {/* U7.1 · L'EFFET REEL DE LA STRATEGIE, MESURE ICI ET PAS AILLEURS.
+                    Le bandeau de semaine ne peut pas le savoir : il n'a aucune
+                    liste sous les yeux. Ma premiere version y affichait
+                    « Reihenfolge geaendert » des qu'une strategie etait choisie —
+                    et c'etait FAUX : mesure a l'ecran, « Guenstig » ne deplacait
+                    personne, parce qu'aucun candidat n'a de taux horaire et que
+                    tripler le poids de zero donne zero.
+                    Une puce qui annonce un changement qui n'a pas eu lieu est le
+                    meme defaut que l'etoile de E2 : l'ecran ment sur ce qui
+                    pilote l'ordre. On compare donc les DEUX classements, et on
+                    dit lequel des deux cas on est.
+                    Le comparatif ne tourne que si une strategie est choisie :
+                    par defaut, aucun travail en plus. */}
+                {strategie!==STRATEGIE.AUSGEWOGEN&&(()=>{
+                  // ON COMPARE LES DIX QUI SONT A L'ECRAN, pas les 68 du calcul.
+                  // Mesure : « Guenstig » reordonne bien la liste complete, mais
+                  // le mouvement se produit APRES le rang 10 — le planificateur
+                  // voit exactement les memes noms dans le meme ordre. Annoncer
+                  // « Reihenfolge geaendert » etait vrai du tableau et faux de
+                  // l'ecran ; c'est une puce qui repond a une question que
+                  // personne ne pose. La ligne 3121 rend `frei.slice(0,10)` :
+                  // c'est ce nombre-la qui fait foi, et il est lu ici, pas
+                  // recopie — deux 10 auraient diverge au premier reglage.
+                  const voll=kandidatenBefund(week,d,assistCtx(dd),
+                    {funktion:zielFn,adresse:bAddr,gewichte:gewichteBasis()}).kandidaten||[];
+                  const vollJetzt=befund.kandidaten||[];
+                  const base=voll.slice(0,VU_KANDIDATEN);
+                  const jetzt=vollJetzt.slice(0,VU_KANDIDATEN);
+                  const memeListe=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
+                  const gleich=memeListe(base,jetzt);
+                  // DEUX RAISONS DE NE RIEN VOIR BOUGER, ET ON LES MESURE au lieu
+                  // de les deviner : soit le classement complet est identique
+                  // (les criteres ponderes n'ont aucune donnee), soit il a bouge
+                  // mais APRES le dixieme rang. Ma premiere version affirmait la
+                  // premiere dans les deux cas — un motif faux sur une phrase
+                  // vraie, ce qui est plus difficile a rattraper qu'une erreur
+                  // franche : personne ne revient verifier un « pourquoi » qui
+                  // a l'air plausible.
+                  const tiefer=gleich&&!memeListe(voll,vollJetzt);
+                  return<span className={"wchip "+(gleich?"":"amber")} style={{marginLeft:6}}
+                    title={!gleich?tt("Ändert nur die Reihenfolge der Vorschläge — nie die Sperren")
+                      :(tiefer?tt("Die Änderung liegt hinter den angezeigten Plätzen")
+                        :tt("Die gewichteten Kriterien haben hier keine Daten"))}>
+                    {tt(STRATEGIE_LABEL[strategie])} — {tt(gleich?"Reihenfolge unverändert":"Reihenfolge geändert")}</span>;
+                })()}</div>
               {/* Wortlaut (30) : proposer ceux qui MATCHENT la fonction — et DIRE
                   qui a été écarté. Un filtre muet ferait croire à une pénurie. */}
               {zielFn&&<div className="fns" style={{color:C.prim,fontWeight:700}}>
@@ -3091,7 +3145,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 {befund.abgelaufen.length?` · ${befund.abgelaufen.length} ${tt("Schein abgelaufen")}: ${befund.abgelaufen.join(", ")}`:""}
                 {befund.keinScheinHinterlegt?` · ${tt("kein Schein hinterlegt — alle werden gezeigt")}`:""}
               </div>}
-              {frei.slice(0,10).map((n)=>row(n))}
+              {frei.slice(0,VU_KANDIDATEN).map((n)=>row(n))}
               {!frei.length&&<span className="fns">{tt("niemand frei")}</span>}
               {nichtFrei.length>0&&<>
                 <div className="fns" style={{color:C.slate,marginTop:2}}>🔒 {tt("Nicht verfügbar")}</div>
@@ -3430,6 +3484,19 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       return(<div className="geld-banner no-print" style={{display:"flex",flexWrap:"wrap",gap:8,alignItems:"center"}}>
         <b>{tt("Barème")}</b>
         <span className="fns" style={{color:C.slate}}>{b.text}</span>
+        {/* U7.1/U7.3 : la strategie change les POIDS, jamais les INTERDITS.
+            `STRATEGIE_UNANTASTBAR` nomme ce qu'elle ne peut pas toucher — la
+            porte (`darfEingeplantWerden`), ses motifs, et le poids du titre.
+            « Guenstig » ne fera donc jamais monter quelqu'un sans permis :
+            elle ne reordonne que des gens deja autorises. Une strategie qui
+            pourrait desserrer un verrou ne serait pas une strategie, ce
+            serait une derogation — et une derogation se signe. */}
+        <select className="k2-in" value={strategie}
+          onChange={e=>setStrategie(e.target.value)}
+          title={tt("Ändert nur die Reihenfolge der Vorschläge — nie die Sperren")}>
+          {[STRATEGIE.AUSGEWOGEN,STRATEGIE.GUENSTIG,STRATEGIE.WENIGSTE_AENDERUNGEN]
+            .map(k=><option key={k} value={k}>{tt(STRATEGIE_LABEL[k])}</option>)}
+        </select>
       </div>);
     })()}
     {/* ============================================================

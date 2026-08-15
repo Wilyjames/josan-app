@@ -252,7 +252,7 @@ const startVon = (sd, n) => { const m = maByName(sd, n); return (m && m.start) |
  *  Team vom Vortag et `gueltigeBaustellen` côté Material : la règle vit à un
  *  seul endroit, les écrans la passent. Sans lui, rien n'est exclu — on
  *  n'invente pas un blocage qu'on ne sait pas juger. */
-export function freieKandidaten(week, tag, ctx = {}, { funktion = null, adresse = null, alleZeigen = false } = {}) {
+export function freieKandidaten(week, tag, ctx = {}, { funktion = null, adresse = null, alleZeigen = false, gewichte = null } = {}) {
   const { sd = {}, namen = null, gesperrt = null, qualis = [], tuerKontext = null } = ctx;
   const E = weekEinsaetze(week);
   // « Deja planifie ce jour » n'est PAS un interdit : la Doppelschicht est un
@@ -294,16 +294,21 @@ export function freieKandidaten(week, tag, ctx = {}, { funktion = null, adresse 
     : [];
   const basis = (!alleZeigen && mitSchein.length) ? mitSchein : frei;
 
-  return basis.sort((a, b) => kandidatScore(b, ctx, { datum, tag, funktion, adresse })
-    - kandidatScore(a, ctx, { datum, tag, funktion, adresse }));
+  // E7 branchee : `gewichte` traverse jusqu'ici. Absent -> `kandidatScore`
+  // retombe sur `GEWICHT`, donc AUCUN classement existant ne bouge tant que
+  // personne ne choisit de strategie. C'est la meme precaution qu'a
+  // l'introduction du parametre : une option qui change le tri par defaut
+  // change des decisions deja prises, sans que personne l'ait demande.
+  return basis.sort((a, b) => kandidatScore(b, ctx, { datum, tag, funktion, adresse, gewichte })
+    - kandidatScore(a, ctx, { datum, tag, funktion, adresse, gewichte }));
 }
 
 /** Ce que l'assistant doit DIRE au planificateur, en plus de la liste : combien
  *  de personnes il a écartées faute de titre, et combien restent en réserve.
  *  Un filtre silencieux est un filtre dangereux. */
-export function kandidatenBefund(week, tag, ctx = {}, { funktion = null, adresse = null } = {}) {
-  const mitFilter = freieKandidaten(week, tag, ctx, { funktion, adresse });
-  const ohneFilter = freieKandidaten(week, tag, ctx, { funktion, adresse, alleZeigen: true });
+export function kandidatenBefund(week, tag, ctx = {}, { funktion = null, adresse = null, gewichte = null } = {}) {
+  const mitFilter = freieKandidaten(week, tag, ctx, { funktion, adresse, gewichte });
+  const ohneFilter = freieKandidaten(week, tag, ctx, { funktion, adresse, alleZeigen: true, gewichte });
   const datum = week && week.monday ? dayDate(week.monday, tag) : null;
   const { qualis = [], sd = {} } = ctx;
   const stand = (n) => qualifikationFuer(qualis, n, funktion, datum,

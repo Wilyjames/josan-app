@@ -1,6 +1,11 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Die Änderung liegt hinter den angezeigten Plätzen": "le changement se situe au-delà des places affichées",
+    "Reihenfolge unverändert": "ordre inchangé",
+    "Die gewichteten Kriterien haben hier keine Daten": "les critères pondérés n'ont aucune donnée ici",
+    "Reihenfolge geändert": "ordre modifié",
+    "Ändert nur die Reihenfolge der Vorschläge — nie die Sperren": "ne change que l'ordre des propositions — jamais les blocages",
     "aus — Änderungen wirken sofort": "désactivée — les modifications s'appliquent immédiatement",
     "Simulation starten": "Démarrer la simulation",
     "Änderung": "modification",
@@ -4276,6 +4281,11 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Die Änderung liegt hinter den angezeigten Plätzen": "the change lies beyond the displayed positions",
+    "Reihenfolge unverändert": "order unchanged",
+    "Die gewichteten Kriterien haben hier keine Daten": "the weighted criteria have no data here",
+    "Reihenfolge geändert": "order changed",
+    "Ändert nur die Reihenfolge der Vorschläge — nie die Sperren": "changes only the order of suggestions — never the locks",
     "aus — Änderungen wirken sofort": "off — changes take effect immediately",
     "Simulation starten": "Start simulation",
     "Änderung": "change",
@@ -8551,6 +8561,11 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Die Änderung liegt hinter den angezeigten Plätzen": "değişiklik gösterilen sıraların ötesinde",
+    "Reihenfolge unverändert": "sıralama değişmedi",
+    "Die gewichteten Kriterien haben hier keine Daten": "ağırlıklandırılan ölçütlerin burada verisi yok",
+    "Reihenfolge geändert": "sıralama değişti",
+    "Ändert nur die Reihenfolge der Vorschläge — nie die Sperren": "yalnızca önerilerin sırasını değiştirir — kilitleri asla",
     "aus — Änderungen wirken sofort": "kapalı — değişiklikler hemen etkili olur",
     "Simulation starten": "Simülasyonu başlat",
     "Änderung": "değişiklik",
@@ -12826,6 +12841,11 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Die Änderung liegt hinter den angezeigten Plätzen": "zmiana leży poza wyświetlanymi miejscami",
+    "Reihenfolge unverändert": "kolejność bez zmian",
+    "Die gewichteten Kriterien haben hier keine Daten": "ważone kryteria nie mają tu danych",
+    "Reihenfolge geändert": "kolejność zmieniona",
+    "Ändert nur die Reihenfolge der Vorschläge — nie die Sperren": "zmienia tylko kolejność propozycji — nigdy blokad",
     "aus — Änderungen wirken sofort": "wyłączona — zmiany działają natychmiast",
     "Simulation starten": "Uruchom symulację",
     "Änderung": "zmiana",
@@ -17101,6 +17121,11 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Die Änderung liegt hinter den angezeigten Plätzen": "modificarea se află dincolo de pozițiile afișate",
+    "Reihenfolge unverändert": "ordine neschimbată",
+    "Die gewichteten Kriterien haben hier keine Daten": "criteriile ponderate nu au date aici",
+    "Reihenfolge geändert": "ordine modificată",
+    "Ändert nur die Reihenfolge der Vorschläge — nie die Sperren": "schimbă doar ordinea propunerilor — niciodată blocajele",
     "aus — Änderungen wirken sofort": "oprită — modificările au efect imediat",
     "Simulation starten": "Pornește simularea",
     "Änderung": "modificare",
