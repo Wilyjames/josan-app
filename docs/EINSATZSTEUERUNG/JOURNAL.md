@@ -3969,3 +3969,55 @@ annonce sept minutes est plus honnête qu'un écran qui tourne.
 Brancher ce moteur veut dire accepter deux choses : des centaines d'appels à
 un service public, et des écritures en production. Le code est prêt et
 prouvé ; **le geste est à Wilfrid.**
+
+---
+
+## E5 branchée — le coût d'une journée, et ses trois trous
+
+`U5.1` et `U5.4` étaient posées, benchées, et **muettes** depuis E5. Le Kasten
+affichait un *taux* (« Team 22,00 €/h ») ; il affiche maintenant un *coût* :
+
+> `🧮 ca. 165.00 EUR, ohne Fahrzeuganteil, Unterkunft, Kraftstoff`
+
+165,00 = 22 €/h × 7,5 h nettes (22:00–06:00 moins la pause). Le VMA vaut
+`0.00` parce que 7,5 h < 8 h : un **zéro calculé**, distinct des trois
+`unbekannt` nommés à côté. C'est la distinction pour laquelle `U0.3` avait été
+écrite en E0 — et c'est son premier usage réel.
+
+### Trois défauts de moi, tous trouvés à l'écran
+
+| | ce que j'ai écrit | ce qui était vrai |
+|---|---|---|
+| **1** | l'horaire est sur la cellule (`pd.von`) | il est sur le **jour du bloc** (`b.days[d].uhrzeit`) |
+| **2** | la puce s'affiche si `teamKost>0` | elle disparaissait **quand elle avait le plus à dire** |
+| **3** | tout écrire = tout dire | le motif **tronquait le nom qu'il expliquait** |
+
+Le premier faisait afficher « ca. 0.00 EUR » pour **toutes** les journées de
+l'app. Aucun banc ne pouvait le voir : `schichtKosten` recevait un `0`
+parfaitement valide et le mettait en forme parfaitement. **C'est l'écran qui
+mentait, pas le calcul** — même famille que le n°154 et que l'étoile de E2.
+
+Le deuxième est le plus instructif. Une puce dont le métier est de nommer ce
+qui manque, que j'avais rendue **muette dès que quelque chose manquait**.
+
+> Une garde qui protège l'affichage d'un cas « vide » supprime justement le
+> cas où l'affichage compte.
+
+### La portée est une donnée du calcul
+
+Le total porte sur **ce bloc, ce jour** — le même périmètre que le taux affiché
+juste à côté. Un total semaine posé contre un taux bloc aurait été le « total
+non comparable » que `U0.3` refuse : deux nombres côte à côte qu'on croit du
+même monde. Les personnes passent par `personDerZelle` (U0.1), jamais par le
+nom — y résoudre un homonyme rouvrirait G8.
+
+### Un loyer mensuel n'est pas un coût de journée
+
+`kostenJeKopf` rend un **loyer mensuel**. Le poser tel quel sur une journée
+multipliait le poste par ~30. Le répartir sur les jours du mois est juste, mais
+reste une répartition : donc `GESCHAETZT`, pas `BERECHNET`. `LAGE_RANG` fait
+alors descendre le **total** à `geschaetzt`, et `darfRanken` lui interdit de
+départager. Ce qui est exactement vrai.
+
+**Banc `u5-4` F8** : `gruende:false` retire les motifs, jamais les noms, jamais
+le nombre. **PASS-JOUÉ** — mesuré en production, Kasten T6-BAU-AUSFALL.
