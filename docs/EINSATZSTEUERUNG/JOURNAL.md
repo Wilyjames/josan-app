@@ -2923,3 +2923,56 @@ des frappes.
 
 La sixième est la seule où l'inconnu ne fausse pas un chiffre mais **désigne
 quelqu'un**. C'est celle qui justifie les cinq autres.
+
+---
+
+# E6 — SIMULATION
+
+## U6.1 — une liste d'actions, jamais une copie
+
+### Pourquoi la copie est le piège, et pourquoi elle est pire qu'elle n'en a l'air
+
+Copier la semaine, simuler dessus, réécrire la semaine : c'est la solution
+qui vient en premier, et **elle marche parfaitement — tant qu'une seule
+personne planifie**.
+
+Dès qu'un collègue touche une **autre** Baustelle pendant la simulation, la
+réécriture efface son travail. Et **personne ne le voit**, parce que rien n'a
+échoué : le plan est simplement revenu en arrière pour lui.
+
+Une liste d'actions ne peut pas faire ça — elle ne touche que ce qu'elle
+nomme.
+
+### La seconde moitié, que le contrat ne dit pas
+
+Nommer la cellule ne suffit pas. Si quelqu'un a modifié **cette cellule-là**
+entre la simulation et son application, rejouer l'action écrase quand même.
+
+Chaque action porte donc `vorher` — **la valeur qu'elle a vue**. Si elle ne
+s'y retrouve plus, elle est **périmée** : signalée, pas appliquée. C'est la
+même doctrine que partout ailleurs ici : *ce qu'on ne sait plus n'autorise
+rien.*
+
+Et F7 ferme le piège symétrique : deux actions sur la même cellule gardent le
+`vorher` de la **première**. Sinon la seconde « verrait » le résultat de la
+première, et la simulation se croirait à jour d'un monde **qu'elle a
+elle-même inventé**.
+
+### Un banc tautologique, écrit par moi, corrigé avant le commit
+
+Ma première version de `F1` construisait **deux simulations à partir des
+mêmes actions** et comparait leurs tailles. Bien sûr qu'elles étaient égales :
+l'assertion ne prouvait rien. Et son commentaire parlait d'une « semaine
+énorme » **qui n'existait nulle part dans le test** — un commentaire qui ment
+sur ce que son code fait, la quatrième famille de défauts de cette campagne,
+cette fois dans mon propre banc.
+
+Refait en preuve **structurelle** : on tend une semaine de 20 chantiers × 12
+personnes × 7 jours (>20 000 octets) sous trois noms de champ différents
+(`week`, `snapshot`, `data`). Le résultat garde **exactement quatre clés**,
+pèse moins de 300 octets, et ne contient aucune trace de la semaine.
+
+> Un banc vert n'est pas une preuve. Un banc vert qui ne peut pas rougir
+> n'est même pas un banc.
+
+**Banc `u6-1` : 10 cas. GATE : 6674 tests / 396 fichiers · `LINT_EXIT=0`.**

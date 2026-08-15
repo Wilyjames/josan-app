@@ -2517,3 +2517,105 @@ export function kostenZeilen(kosten, { tt = (x) => x, dezimalen = 2 } = {}) {
     grund: tt(p.grund),
   }));
 }
+
+// ============================================================
+//  E6 · U6.1 — LA SIMULATION EST UNE LISTE D'ACTIONS, JAMAIS UNE COPIE.
+//
+//  Contrat : « Créer la Simulation sous forme d'une liste d'actions
+//  précises, jamais en copiant toute la semaine. Cela évite d'écraser le
+//  travail simultané d'un autre utilisateur. »
+//
+//  POURQUOI LA COPIE EST LE PIÈGE ÉVIDENT — ET POURQUOI ELLE EST PIRE
+//  QU'ELLE N'EN A L'AIR.
+//  Copier la semaine, simuler dessus, puis réécrire la semaine : c'est la
+//  solution qui vient en premier, et elle marche parfaitement… tant qu'une
+//  seule personne planifie. Dès qu'un collègue touche une AUTRE Baustelle
+//  pendant la simulation, la réécriture efface son travail — et personne ne
+//  le voit, parce que rien n'a échoué. Le plan est simplement revenu en
+//  arrière pour lui.
+//
+//  Une liste d'actions ne peut pas faire ça : elle ne touche que ce qu'elle
+//  nomme.
+//
+//  LA SECONDE MOITIÉ, MOINS ÉVIDENTE : `vorher`.
+//  Nommer la cellule ne suffit pas. Si quelqu'un a modifié CETTE cellule-là
+//  entre la simulation et son application, rejouer l'action écrase quand
+//  même. Chaque action porte donc la valeur qu'elle a VUE — et si elle ne
+//  s'y retrouve plus au moment de l'appliquer, elle est PÉRIMÉE : on la
+//  signale, on ne l'applique pas.
+//
+//  C'est la même doctrine que partout ailleurs ici : ce qu'on ne sait plus
+//  n'autorise rien.
+// ------------------------------------------------------------
+
+export const AKTION_ART = {
+  ZUWEISEN: "zuweisen",       // poser une personne sur une cellule
+  ENTFERNEN: "entfernen",     // la retirer
+  FUNKTION: "funktion",       // changer la fonction d'une cellule
+};
+
+/** Une action nomme EXACTEMENT la cellule qu'elle touche, et rien d'autre.
+ *  `vorher` est ce qu'elle a vu — sans lui, on ne peut pas savoir si le
+ *  monde a bougé sous elle. */
+export function aktion({ art, bi, pi, tag, wert = "", vorher = "" } = {}) {
+  const a = clean(art);
+  if (!Object.values(AKTION_ART).includes(a)) return null;
+  const n = (x) => (Number.isInteger(+x) && +x >= 0 ? +x : null);
+  const [b, p, t] = [n(bi), n(pi), n(tag)];
+  if (b == null || p == null || t == null) return null;
+  return { art: a, bi: b, pi: p, tag: t,
+    wert: String(wert == null ? "" : wert),
+    vorher: String(vorher == null ? "" : vorher) };
+}
+
+/** La clé d'une cellule — deux actions sur la même cellule se voient. */
+export const zellSchluessel = (a) => (a ? `${a.bi}:${a.pi}:${a.tag}` : "");
+
+/** Une simulation : des actions, une date de péremption, et RIEN de la
+ *  semaine. Aucun champ ne peut accueillir un instantané — c'est structurel,
+ *  pas une consigne. */
+export function simulationAnlegen({ aktionen = [], angelegtAm = "", gueltigBis = "",
+  wer = "" } = {}) {
+  const liste = (aktionen || []).map(aktion).filter(Boolean);
+  // Deux actions sur la MEME cellule : la derniere gagne, mais on garde la
+  // trace du `vorher` de la PREMIERE — c'est l'etat du monde qu'on a vu.
+  const parZelle = new Map();
+  for (const a of liste) {
+    const k = zellSchluessel(a);
+    const dejaVu = parZelle.get(k);
+    parZelle.set(k, dejaVu ? { ...a, vorher: dejaVu.vorher } : a);
+  }
+  return {
+    aktionen: [...parZelle.values()],
+    angelegtAm: isoVon(angelegtAm) || "",
+    gueltigBis: isoVon(gueltigBis) || "",
+    wer: clean(wer),
+  };
+}
+
+/** Une action est-elle encore applicable ? Elle l'est si la cellule contient
+ *  toujours ce qu'elle a vu. Sinon quelqu'un est passé — et l'écraser
+ *  effacerait son travail sans que rien n'échoue. */
+export function aktionNochGueltig(a, aktuellerWert) {
+  if (!a) return { gueltig: false, grund: "keine_aktion" };
+  const jetzt = String(aktuellerWert == null ? "" : aktuellerWert);
+  if (jetzt !== a.vorher)
+    return { gueltig: false, grund: "zelle_geaendert", gesehen: a.vorher, jetzt };
+  return { gueltig: true, grund: "" };
+}
+
+/** Les cellules qu'une simulation touche — et donc, en creux, TOUTES CELLES
+ *  QU'ELLE NE TOUCHE PAS. C'est cette liste qui remplace la copie de la
+ *  semaine, et c'est elle qui garantit qu'un collègue travaillant ailleurs
+ *  ne perd rien. */
+export const betroffeneZellen = (sim) =>
+  [...new Set(((sim && sim.aktionen) || []).map(zellSchluessel))];
+
+/** Une simulation périmée ne s'applique pas. Elle a vu un monde qui n'existe
+ *  peut-être plus, et le contrat lui donne une date de péremption pour
+ *  cette raison précise. */
+export function simulationAbgelaufen(sim, heute) {
+  const bis = isoVon((sim || {}).gueltigBis), h = isoVon(heute);
+  if (!bis || !h) return false;      // sans date, on ne juge pas
+  return bis < h;
+}
