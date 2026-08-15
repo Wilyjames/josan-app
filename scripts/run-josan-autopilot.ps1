@@ -189,6 +189,21 @@ function Log {
     param([string]$Message)
     $ts = (Get-Date).ToString("o")
     "$ts|$Message" | Out-File -FilePath $SupervisorLog -Append -Encoding utf8
+
+    # ------------------------------------------------------------------
+    #  MIROIR HORS ZONE VIRTUALISEE. %LOCALAPPDATA% est redirige par le
+    #  paquet MSIX de l'application Claude : un processus lance DEHORS (la
+    #  tache planifiee) ecrit dans le vrai dossier, un processus lance
+    #  DEDANS lit la copie du paquet. Mesure du 16.08 : deux SUPERVISOR.log
+    #  coexistent, et j'ai lu pendant vingt minutes un journal fige pendant
+    #  que la campagne avancait dans l'autre. Le depot, lui, n'est redirige
+    #  pour personne — ce miroir est donc la seule version que tout le monde
+    #  voit. Il est dans docs/AUTOPILOT/local/, donc hors de Git.
+    # ------------------------------------------------------------------
+    try {
+        "$ts|$Message" | Out-File -FilePath (Join-Path $LocalDir "SUPERVISOR.log") -Append -Encoding utf8
+    } catch { }
+
     Write-Host "$ts | $Message"
 }
 
