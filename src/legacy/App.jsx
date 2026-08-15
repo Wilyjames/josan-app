@@ -1895,9 +1895,24 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
   const totalMatch=grid.reduce((s,l)=>s+l.length,0);
   const mon=days[0].dt,sun=days[6].dt;const kw=mon?isoWeek(mon):"";
   const fmt=(dt)=>dt?dt.toLocaleDateString(activeLocale(),{day:"2-digit",month:"2-digit"}).replace(/\.$/,""):"";
+  // ============================================================
+  //  15.08 · DÉFAUT n°164 — L'ANNÉE ÉTAIT COLLÉE AU JOUR.
+  //
+  //  L'en-tête affichait « Sonntag 16.082026 » en allemand et « Dimanche
+  //  16/082026 » en français : `${fmt(sun)}${sun.getFullYear()}`, sans le
+  //  moindre séparateur. Présent dans les SIX langues, depuis toujours.
+  //
+  //  CAUSE, famille (ii) — une valeur que personne ne lit : `fmt` produit
+  //  déjà une date LOCALISÉE (10.08 · 10/08), et l'année était recollée à la
+  //  main par-dessus. Or le séparateur d'une date n'est pas une constante :
+  //  il appartient à la locale, qui le connaît. On le lui redemande donc,
+  //  en formatant la date COMPLÈTE d'un seul geste.
+  // ============================================================
+  const fmtJahr=(dt)=>dt?dt.toLocaleDateString(activeLocale(),
+    {day:"2-digit",month:"2-digit",year:"numeric"}).replace(/\.$/,""):"";
   return(<div className="wm no-print">
     <div className="wm-head"><span className="wm-kw">{tt("KW")} {kw}</span>
-      <span className="wm-range">{mon?`${tt(DAYS[0])} ${fmt(mon)} – ${tt(DAYS[6])} ${fmt(sun)}${sun?sun.getFullYear():""}`:""}</span>
+      <span className="wm-range">{mon?`${tt(DAYS[0])} ${fmt(mon)} – ${tt(DAYS[6])} ${fmtJahr(sun)}`:""}</span>
       {hasFilter&&<span className="wm-found">{totalMatch} {tt("Treffer")}</span>}</div>
     <div className="wm-scroll" style={maxH?{maxHeight:maxH+"px"}:undefined}><div className="wm-grid">
       {days.map(({d,dt},di)=>{const cards=grid[di];

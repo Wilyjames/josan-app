@@ -1085,3 +1085,65 @@ LEÇON 27 — **un correctif de traduction peut casser une comparaison.** Le cli
 de « la prochaine chose à faire » appariait deux libellés ; les traduire
 séparément l'aurait rendu muet sans une erreur. Avant de traduire une valeur,
 chercher qui la COMPARE.
+
+---
+
+## DÉFAUT n°164 — **CLOS** · 2026-08-15 · « l'année était collée au jour »
+
+Ouvert par le TEST 7 (clause « dates, heures, montants et numéros de semaine
+suivent la langue »), fermé ici — dernier des trois défauts que ce TEST avait
+laissés ouverts.
+
+IST, mesuré à l'écran, en-tête de la mosaïque du Wochenplan :
+* allemand : « Montag 10.08 – Sonntag **16.082026** »
+* français : « Lundi 10/08 – Dimanche **16/082026** »
+Dans les **six** langues, depuis toujours. Le code écrivait
+`${fmt(sun)}${sun.getFullYear()}` : une date déjà localisée, puis l'année
+recollée à la main, sans le moindre séparateur.
+
+CAUSE, famille **(ii) — une valeur que personne ne lit** : le séparateur d'une
+date n'est pas une constante, il appartient à la LOCALE — qui le connaît, et
+qu'on ne consultait pas pour ce morceau-là. C'est la faute du n°163 sous une
+autre forme : **composer soi-même ce qu'une fonction sait composer.**
+
+SWEEP (le motif, pas le fichier) : les vingt usages de `getFullYear()` relus un
+par un. Dix-neuf sont des CALCULS (âge, clé de mois, semaine ISO, nom de
+fichier de sauvegarde) ou des formats déjà séparés ; **un seul** collait une
+année à une date affichée. Le banc interdit désormais le motif entier — aucune
+interpolation ne peut plus être suivie d'un `getFullYear()`.
+
+FIX : on ne choisit AUCUN séparateur — on redemande la date COMPLÈTE d'un seul
+geste (`{day, month, year}`), et chaque langue garde le sien. Les DEUX
+formateurs restent : la première date de la plage n'a pas besoin de l'année,
+elle est portée par la seconde.
+
+BANC n164 À DEUX ÉTAGES : **UNIT** (le défaut d'origine est REJOUÉ dans les six
+langues et doit bien produire des chiffres soudés — sans quoi le banc
+mesurerait autre chose ; la date complète n'en produit dans aucune ; chaque
+langue garde SON séparateur, vérifié sur de/fr/en ; une date absente ne
+fabrique pas de texte). **KETTE** (le VRAI App.jsx, commentaires retirés :
+l'écran appelle un formateur qui inclut l'année, plus personne ne recolle
+d'année à la main, et le formateur court survit pour la date sans année).
+
+**RE-MESURE après déploiement** (chunk `index-DH46O1Z1.js` vérifié à l'écran) :
+* allemand : « Montag 10.08 – Sonntag **16.08.2026** »
+* français : « Lundi 10/08 – Dimanche **16/08/2026** »
+* polonais : « Poniedziałek 10.08 – Niedziela **16.08.2026** »
+**Zéro** chiffre soudé dans les trois, et chaque langue a bien SON séparateur.
+Non-régression : n°162 tient (aucun groupe allemand en français) et n°163 aussi
+(« Stock minimal franchi », « Mindestbestand unterschritten » à 0 occurrence) ;
+console 0 erreur ; profil master et langue allemande rendus comme trouvés.
+
+Objets P-* laissés : aucun.
+
+Chaîne : lint EXIT=0 · vitest **425 fichiers / 6914 tests** EXIT=0 · deploy
+EXIT=0 (Version 7d283074) · re-mesuré en prod.
+
+**Les trois défauts ouverts par le TEST 7 sont désormais fermés** (n°162
+menus · n°163 notifications · n°164 dates). Reste la dette i18n ÉCRITE au banc
+n°163 : 65 titres littéraux encore muets et 46 titres assemblés.
+
+LEÇON 28 — **un séparateur n'est pas une constante.** Ni le point, ni la barre,
+ni l'espace : c'est la locale qui les place, et elle le fait bien si on lui
+donne la valeur ENTIÈRE. Chaque fois qu'on assemble soi-même deux moitiés
+formatées, on réinvente une règle que quelqu'un connaît déjà mieux.

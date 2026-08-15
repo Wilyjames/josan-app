@@ -3,18 +3,22 @@
     campagne TEST-ULTIME v4 : contrat = docs/PROMPT-TEST-ULTIME-V4.md
     (TESTS 1..100 → chaînes K0..K12 → axes A1..A15 → matrice pleine)
     phase    P1 (TESTS 1..100, ordre strict)
-    cursorA  8            # TESTS 1..7 CLOS (n°155..n°163 corrigés, déployés)
-    nextN    164          # n163 posé ce jour (deux étages UNIT+KETTE)
+    cursorA  8            # TESTS 1..7 CLOS (n°155..n°164 corrigés, déployés)
+    nextN    165          # n164 posé ce jour (deux étages UNIT+KETTE)
     ledgerA  docs/TEST-ULTIME/SZENARIEN.md
     ledgerK  docs/TEST-ULTIME/KETTEN.md      (au HANDOFF-1, avec la matrice)
     ledgerB  docs/TEST-ULTIME/JOURNAL.md     (au HANDOFF-2)
     ketten   docs/TEST-ULTIME-KETTEN.md      (K1..K12 écrites, + règle matrice)
-    tick     n°163 CLOS (17 titres traduits + le titre de groupe assemblé
-             AVANT traduction + appariement par id) · prochain :
-             ⭐ n°164 — l'année collée au jour dans l'en-tête du plan
-             (« 16/082026 » fr, « 16.082026 de »), App.jsx ~l.1900 :
-             `${fmt(sun)}${sun.getFullYear()}` sans séparateur, les 6 langues.
-             PUIS TEST 8 (hors ligne et retour du réseau, spec l.322-332).
+    tick     n°164 CLOS · les TROIS défauts ouverts par le TEST 7 sont fermés
+             (n°162 menus · n°163 notifications · n°164 dates).
+             prochain : ⭐ TEST 8 — hors ligne et retour du réseau, spec
+             l.322-332 : couper le réseau, saisir dans plusieurs modules,
+             vérifier que l'app le DIT sans mentir, que la saisie est mise en
+             FILE, qu'au retour tout part dans le bon ordre, que rien n'est
+             écrit deux fois, et que DEUX ONGLETS ne s'écrasent pas.
+             (Outils : tabs_create pour le 2e onglet ; couper le réseau =
+             pas d'API navigateur ici — chercher le mode hors ligne de l'app
+             elle-même, cf. OfflineLeiste.jsx / n117-offline-ein-band.)
     DETTE i18n ÉCRITE (banc n163 ⑫) : 65 titres littéraux encore muets + 46
              titres ASSEMBLÉS (`Nachtrag ${n.nr} genehmigt`…) qu'aucun
              dictionnaire ne rattrapera — il faut les découper comme le
@@ -31,7 +35,7 @@
 ## État navigateur
 
     url      https://josan-cockpit.de · onglet « seed » seul
-    chunk    index-DsE06XP-.js (déployé ce tick, vérifié à l'écran)
+    chunk    index-DH46O1Z1.js (déployé ce tick, vérifié à l'écran)
     OUTIL ⭐  langue = <select> du bandeau (Dispo) ; la vue Mitarbeiter a le
              SIEN, `select.ma-lang`. Traductions : i18n.auto.js est GÉNÉRÉ,
              i18n.js le fusionne PUIS applique un bloc CURÉ — toute correction
@@ -143,4 +147,8 @@
     30 ⭐ traduire une phrase DÉJÀ composée est impossible, et `tt` ne le dit
     pas — il rend son argument. Traduire les MORCEAUX, là où on les assemble ·
     31 avant de traduire une valeur, chercher qui la COMPARE : le clic
-    « prochaine action » appariait deux libellés (corrigé en id).
+    « prochaine action » appariait deux libellés (corrigé en id) ·
+    32 ⭐ un SÉPARATEUR n'est pas une constante : ni le point, ni la barre —
+    c'est la LOCALE qui les place, et bien, si on lui donne la valeur
+    ENTIÈRE. Assembler soi-même deux moitiés déjà formatées, c'est
+    réinventer une règle que quelqu'un connaît mieux (« 16.082026 »).
