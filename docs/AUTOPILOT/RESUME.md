@@ -1,11 +1,17 @@
 PROTOCOL=v5.4
 PHASE=P1 (TESTS 1..100, ordre strict)
-CURSOR=TEST 9 — STAMMDATEN (INTERROMPU, non clos, curseur INCHANGE)
-STATUS=WAIT_AUTH
-LAST_CLOSED=TEST 8 + defaut n167 (deploye, re-mesure a l'ecran)
-NEXT_DEFECT=n168
-LAST_COMMIT=2435469
-LAST_BUILD=index-D79ongTX.js (Version a7a4670b) — non recharge ce tick (pas de session)
+CURSOR=TEST 9 — STAMMDATEN (4 clauses sur 6 jouees ; restent Zuschlaege et
+  carburant, LUS seulement, jamais mesures a l'ecran)
+STATUS=EN COURS — session VIVANTE dans le panneau Browser (master, mode team).
+  Le WAIT_AUTH du 15.08 concernait le superviseur sans tete (coffre DPAPI),
+  PAS ce panneau : AUTH_PROBE passe, l'app rend le cockpit master.
+LAST_CLOSED=TEST 8 + defauts n167 (WhatsApp) et n168 (retrait) — n168 deploye
+  et re-mesure ce tick
+NEXT_DEFECT=n169
+LAST_COMMIT=voir git log (n168)
+LAST_BUILD=index-CCaTekr4.js (Version 5ce4ae9c) — verifie CHARGE a l'ecran.
+  ⚠ un simple location.reload() NE SUFFIT PAS : le SW a resservi l'ancien
+  chunk. Desenregistrer le SW + vider caches, puis RE-verifier le nom.
 AUTH_STATE=BLOQUE — COFFRE DPAPI VIDE. Le diagnostic du 15.08 etait FAUX :
   la permission n'a jamais manque. Mesure ce tick : les regles vivent dans
   --allowedTools du superviseur (run-josan-autopilot.ps1 l.304-309) et
@@ -27,18 +33,41 @@ REOPENED_AXES=NONE (A1..A15 pas encore ouverts — HANDOFF-2)
 OPEN_RETESTS=NONE
 STALE_PASSES=NONE. Aucun PASS reutilise pour sauter du travail ce tick.
 FLAKY_BLOCKERS=NONE
-NEXT_ACTION=Des que le coffre existe : AUTH_BOOTSTRAP (cliquer « Disposition »
-  AVANT l'etape B — sur profil navigateur neuf la page ouvre sur
-  « Mitarbeiter »), puis REPRENDRE TEST 9 au meme curseur. Restent a jouer,
-  a l'ecran :
-  (1) fonctions et leurs tarifs (NON JOUE) ;
-  (2) regles de Zuschlage (LUES dans app:stammdaten, jamais mesurees) ;
-  (3) consommation + prix carburant (idem, LUS seulement) ;
-  (4) « ce qu'un retrait emporte, et ce qu'il laisse » — le retrait de
-      P-TEST9-MA (Mitarbeiter n°70) EST cette clause : a jouer, pas a expedier.
-  ATTENTION I2 : les 69 autres Mitarbeiter sont de VRAIES personnes.
+NEXT_ACTION=Terminer le TEST 9 : il reste DEUX clauses, jamais mesurees a
+  l'ecran, seulement lues dans app:stammdaten —
+  (1) REGLES DE ZUSCHLAGE : 4 regles en base (Nacht 25 % 23:00-06:00 actif,
+      Sonntag 50 % actif, Feiertag 125 % actif, Samstag 20 % INACTIF) + 9
+      jours feries 2026. A JOUER : une regle desactivee ne doit rien majorer,
+      une activee doit majorer — se lit dans le calcul de paie, pas dans la
+      table. Prouver aux DEUX bouts (P8).
+  (2) CONSOMMATION + PRIX CARBURANT : verbrauch 8, verbrauchBus 12, preis 2.
+      A JOUER : changer la valeur doit bouger un montant a l'ecran, puis
+      REMETTRE la valeur d'origine (parametre partage — I3).
+  PUIS TEST 10 (Zugaenge / comptes de connexion).
+  ATTENTION I2 : les 69 Mitarbeiter sont de VRAIES personnes.
+  FAIT ce tick : creation, adresses/telephones/dates (n167), fonctions et
+  tarifs (PASS), retrait (n168). P-TEST9-MA a ete RETIRE — il ne reste donc
+  aucun objet P-* du TEST 9.
+  A TRANCHER PAR WILFRID : DEUX salaires orphelins demeurent dans
+  app:stammdaten — `22zxqsj` ({std:18}, herite d'un retrait anterieur, vraie
+  personne non identifiee) et `fv4sfx5` ({"100 SI":15.5}, cree par MA mesure
+  d'avant-correctif). `verwaisteLohnsaetze()` sait les nommer ; je ne les
+  detruis pas : le premier est une donnee reelle (H2), le second demanderait
+  une ecriture brute dans un magasin de 70 personnes, hors du chemin de l'app.
   PIEGE OUTIL NOUVEAU : browser_tabs peut annoncer about:blank alors que la
   page est chargee — faire dire l'URL par browser_evaluate, sinon onglet neuf.
+  PIEGE OUTIL ⭐ (mesure le 16.08) : sur App.jsx, retirer les commentaires de
+  BLOC avale du CODE (un /* s'apparie avec un */ bien plus loin) — l'ancre
+  « Mitarbeiter entfernen? » passait de l'index 588467 a INTROUVABLE. Sur ce
+  fichier, ne retirer que les commentaires de LIGNE, et verifier que l'ancre
+  existe ENCORE apres nettoyage.
+  PIEGE OUTIL ⭐ : App.jsx porte PLUSIEURS `const del=async(i)=>`. Designer
+  la fonction par son CONTENU, jamais par sa position — mon banc a mesure la
+  suppression d'une regle de Zuschlag en croyant tenir celle d'un salarie.
+  PIEGE OUTIL ⭐ : toute chaine d'interface doit figurer dans i18n.auto.js
+  (banc i18n.coverage), pas seulement dans le bloc CURE de i18n.js. Le
+  fichier genere est en CRLF — un script d'insertion qui cherche "{\n" n'y
+  trouve rien.
 
 MEMOIRE LONGUE (lecons 1-35, outils, pieges, objets P-*, reserves) :
 docs/TEST-ULTIME/LECONS-ET-OUTILS.md — a relire avant chaque chaine (I7).

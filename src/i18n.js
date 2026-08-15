@@ -2624,6 +2624,20 @@ Object.assign(I18N.ro, {
   "Neue Kraftstoff-Anfrage":"Cerere nouă de combustibil",
   "Baustelle(n)":"șantier(e)" });
 
+// ============================================================
+//  n°168 (16.08) — LE RETRAIT DIT MAINTENANT CE QU'IL EMPORTE.
+//  L'ancienne phrase ne parlait que des Stammdaten ; elle taisait le taux
+//  horaire qui partait (désormais) avec la personne, et surtout ce qui
+//  RESTE — les jours travaillés, les Nachweise, le Verlauf. Une boîte de
+//  suppression qui n'énonce pas sa portée fait signer à l'aveugle.
+//
+//  Les cinq traductions vivent dans `i18n.auto.js`, PAS ici : le banc
+//  `i18n.coverage` exige que toute chaîne d'interface y figure, et il a
+//  raison — le bloc curé sert à CORRIGER la machine, pas à la contourner.
+//  (Mesuré : la poser seulement ici passe le banc n°168 et casse celui de
+//  la couverture, dans les cinq langues d'un coup.)
+// ============================================================
+
 const LOCALES={de:"de-DE",fr:"fr-FR",en:"en-GB",tr:"tr-TR",pl:"pl-PL",ro:"ro-RO"};
 function activeLocale(){return LOCALES[LANG]||LOCALES.de;}
 

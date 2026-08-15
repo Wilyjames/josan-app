@@ -1372,10 +1372,153 @@ comme réussi.
 |---|---|
 | création d'un Mitarbeiter | **PASS-JOUÉ** — « + Mitarbeiter », 69 → 70, la ligne « Neuer Mitarbeiter » apparaît et se renomme |
 | adresses, téléphones, dates | **ÉCHEC** → défaut **n°167** (corrigé, déployé, re-mesuré) |
-| fonctions et leurs tarifs | **NON JOUÉ** |
+| fonctions et leurs tarifs | **PASS-JOUÉ** (16.08) — voir ci-dessous |
 | règles de Zuschläge | **LU seulement** — pas de mesure à l'écran |
 | consommation et prix carburant | **LU seulement** — pas de mesure à l'écran |
-| ce qu'un retrait emporte, et ce qu'il laisse | **NON JOUÉ** |
+| ce qu'un retrait emporte, et ce qu'il laisse | **ÉCHEC** → défaut **n°168** |
+
+### Reprise du 16.08 — fonctions, tarifs, et le retrait
+
+**Fonctions et leurs tarifs — PASS-JOUÉ.** La création d'un Mitarbeiter le fait
+apparaître dans TOUTES les tables qui le concernent : la liste (70), et le
+tableau « STUNDENLÖHNE (BRUTTO €/H) — JE MITARBEITER & FUNKTION » (70 lignes,
+une colonne par fonction : 100 SI, 150 SA, 175 SA W, 200 ARB, 225 ARB W, 250 BE,
+275 MO LF, 300 SAS, 325 BÜP …). Posé sur P-TEST9-MA : contrat « Teilzeit 80 h »
+et taux **15,50 €/h** sur la fonction « 100 SI ». **Prouvé aux deux bouts (P8)** :
+à l'écran `15.5` et `teilzeit_80` ; dans le magasin
+`loehne["fv4sfx5"] = {"100 SI": 15.5}` et `mitarbeiter[…].vertrag = "teilzeit_80"`.
+Noté au passage : le salaire est indexé par **id**, le contrat vit sur l'objet
+Mitarbeiter — deux clés différentes pour la même personne, ce qui est
+précisément le piège que le n°168 va exploiter.
+
+Le libellé de la table dit sa propre règle, et elle est juste : « Der Zusatz
+hängt am MITARBEITER, nicht an der Funktion allein … UP, Krank, Urlaub und
+Feiertag erhalten NIE einen Zusatz — nackter Grundlohn. »
+
+**La boîte de retrait — PASS.** « 🗑 Mitarbeiter entfernen? », elle NOMME la
+personne, exige de taper le mot **LÖSCHEN**, et le bouton reste actif tant que
+le mot n'est pas juste. Un retrait ne se signe pas d'un clic distrait.
+
+---
+
+## DÉFAUT n°168 — **CLOS** · 2026-08-16 · « le retrait emportait la fiche et laissait le salaire »
+
+IST, joué en production : P-TEST9-MA, taux 15,50 € posé sur « 100 SI », puis la
+vraie boîte → mot LÖSCHEN → OK. La liste passe de **70 à 69**, la personne
+disparaît de l'écran — et dans le magasin `loehne["fv4sfx5"]` **reste**, avec
+son taux. Version 129 → 130, une seule écriture.
+
+Et ce n'était pas mon cas isolé : le magasin portait **déjà** un salaire
+orphelin, `{std: 18}`, sous un id qu'aucun Mitarbeiter ne porte. **Un retrait
+antérieur avait laissé le sien exactement pareil**, sur une vraie personne.
+
+Pourquoi c'est grave : la table des salaires se dessine en parcourant les
+Mitarbeiter. Sans ligne, plus personne ne VOIT cette entrée — donc plus personne
+ne peut l'effacer — mais elle repart dans chaque export et chaque sauvegarde.
+Une donnée de paie survit à la personne, invisible et indélébile.
+
+CAUSE, famille **(iii) — un déclencheur manquant** : `del()` filtrait
+`mitarbeiter` et rien n'allait voir les tables qui le référencent. La bonne
+habitude vivait **trois lignes plus haut**, dans le même composant : quand une
+ADRESSE change, l'app invalide explicitement les distances calculées depuis
+l'ancienne (`distanzRepository.adresseGeaendert`). Le geste existait ; le
+retrait ne l'avait pas.
+
+SWEEP — **quelles tables portent l'identité d'une personne ?** Relues une par
+une dans `app:stammdaten` : `loehne` est indexée par **id du Mitarbeiter** (seule
+concernée) ; `funktionsZusaetze` et `psa` sont indexées par **fonction** ;
+`vertragStunden` par **type de contrat** (`vertrag.js:54` : `sd.vertragStunden[v.id]`
+où `v` est une Vertragsart, pas une personne) ; `kunden`, `verbrauch`, `preis`,
+`zuschlaege`, `pausenregel` ne concernent personne en particulier. Hors
+Stammdaten, `state:qualis` est bien par personne — mais c'est un FAIT, pas un
+réglage : il reste (voir la règle ci-dessous). **Une seule occurrence, sweep
+complet.**
+
+LA RÈGLE, écrite dans le code, parce que le Wortlaut demande les deux moitiés :
+* **EMPORTE** les RÉGLAGES propres à la personne, que plus aucun écran ne
+  pourra montrer une fois sa ligne partie — son taux horaire et ses suppléments.
+* **LAISSE** tout ce qui est un FAIT : le plan des semaines passées, le Verlauf,
+  les Nachweise, la paie déjà produite. Une personne partie a bel et bien
+  travaillé ces jours-là ; réécrire cela serait falsifier, pas nettoyer.
+
+DÉCISION, motif : je n'ai **pas** purgé l'orphelin préexistant (`22zxqsj`,
+`{std: 18}`). C'est la donnée salariale d'une personne réelle que je n'ai pas
+identifiée ; la détruire sans comprendre serait irréversible (H2). La fonction
+`verwaisteLohnsaetze()` sait désormais la NOMMER — à Wilfrid de décider.
+
+FIX : la règle quitte le composant pour `src/lib/stammdaten.js`
+(`mitarbeiterEntfernen`, `verwaisteLohnsaetze`), lisible par un test sans DOM —
+même convention que les n°57, n°165 et n°166. Et la boîte **dit** enfin sa
+portée : « Der Eintrag und sein Stundenlohn verschwinden. Geleistete Schichten,
+Nachweise und der Verlauf bleiben. » — livrée avec ses cinq traductions (I6).
+
+BANC n168 À DEUX ÉTAGES : **UNIT** (le défaut rejoué — filtrer la seule liste
+laisse bien un orphelin, sans quoi le banc ne mesurerait rien ; le retrait
+emporte le taux ; il ne touche à rien des autres ; ni aux tables par fonction ou
+par contrat, vérifiées une par une ; il ne modifie pas le magasin qu'on lui
+donne ; un index qui ne désigne personne ne détruit rien ; une personne sans
+taux se retire sans bruit ; et `verwaisteLohnsaetze` sait dire ce qu'un magasin
+traîne déjà). **KETTE** (le VRAI App.jsx : le retrait passe par la règle et non
+plus par un filtre à la main, la boîte garde son mot à taper et nomme la
+personne, elle annonce les deux moitiés — et la phrase existe dans les cinq
+autres langues).
+
+INCIDENT D'INSTRUMENT, écrit parce qu'il resservira : mon banc visait
+`const del=async(i)=>` par la première occurrence et a mesuré… la suppression
+d'une **règle de Zuschlag**. Corrigé : on désigne la fonction par son CONTENU
+(« Mitarbeiter entfernen? »), jamais par sa position.
+
+DEUXIÈME INCIDENT, même tick : j'ai posé les cinq traductions dans le bloc
+CURÉ de `i18n.js` seulement. Le banc n°168 passait au vert — et
+`i18n.coverage` tombait dans les **cinq langues d'un coup** : il exige que
+toute chaîne d'interface figure dans `i18n.auto.js`. Il a raison, et c'est la
+règle du dépôt : le bloc curé sert à CORRIGER la machine, pas à la contourner.
+Traductions déplacées dans le fichier généré (attention : il est en CRLF —
+mon premier script d'insertion n'a rien trouvé pour cette seule raison).
+
+**RE-MESURE après déploiement** (chunk `index-CCaTekr4.js` vérifié à l'écran).
+Le service worker servait encore l'ancien chunk après un simple `reload` — il a
+fallu désenregistrer le SW et vider les caches ; sans cette vérification
+j'aurais mesuré l'ancien code et cru le défaut corrigé. Le cycle entier rejoué
+sur un second employé de test, **P-TEST9-B** (id `dfl05om`), taux **19,90 €**
+sur « 100 SI » :
+
+* la boîte annonce désormais les deux moitiés, mot pour mot à l'écran :
+  « Der Eintrag und sein Stundenlohn verschwinden. Geleistete Schichten,
+  Nachweise und der Verlauf bleiben. » ;
+* après confirmation : 70 → **69**, `loehne["dfl05om"]` = **null** — le taux
+  est parti avec la personne (version 133 → 134) ;
+* les salaires orphelins restants sont exactement les **deux préexistants** :
+  `22zxqsj` (hérité d'un retrait antérieur, vraie personne, non identifiée) et
+  `fv4sfx5` (celui que MA mesure d'avant-correctif a créé).
+
+Différentiel complet : même geste, même écran — avant le correctif le taux
+restait, après il part.
+
+Non-régression à l'écran : n°167 tient sur le nouveau chunk (le lien WhatsApp
+reste `wa.me/49…`, zéro `00`), console 0 erreur, profil master conservé,
+69 Mitarbeiter — le compte réel, aucun objet de test laissé dans la liste.
+
+DETTE ÉCRITE : les deux salaires orphelins restent. Je ne les efface pas —
+`22zxqsj` est une donnée réelle que je n'ai pas identifiée, et corriger
+`fv4sfx5` demanderait une écriture brute dans `app:stammdaten` (70 personnes)
+hors du chemin de l'app : le risque d'écraser le magasin dépasse l'enjeu.
+`verwaisteLohnsaetze()` les nomme désormais ; la décision revient à Wilfrid.
+
+Chaîne : lint EXIT=0 · vitest **429 fichiers / 6960 tests** EXIT=0 · deploy
+EXIT=0 (Version 5ce4ae9c) · re-mesuré en prod.
+
+LEÇON 35 — **retirer les commentaires de BLOC avale du code.** Sur `App.jsx`
+(500 Ko), `/\/\*[\s\S]*?\*\//g` a fait disparaître l'ancre « Mitarbeiter
+entfernen? » : de l'index 588467 à INTROUVABLE. Un `/*` s'apparie avec un `*/`
+bien plus loin et emporte tout l'intervalle. Sur ce fichier, ne retirer que les
+commentaires de LIGNE — et vérifier que l'ancre existe ENCORE après le nettoyage
+avant de conclure quoi que ce soit.
+
+LEÇON 36 — **une suppression a deux moitiés, et les deux se testent.** Ce qui
+part et ce qui reste. Un écran qui n'énonce que la première fait signer à
+l'aveugle ; un code qui n'exécute que la première laisse des orphelins que plus
+personne ne peut voir ni effacer.
 
 Ce qui a été LU dans `app:stammdaten` (à confronter à l'écran au prochain
 passage, P8 — une lecture du magasin n'est pas une preuve) : `verbrauch: 8`,

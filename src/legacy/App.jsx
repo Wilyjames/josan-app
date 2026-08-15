@@ -39,6 +39,9 @@ import { faul } from "../components/FaulerBildschirm.jsx";
 import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataUrl } from "../lib/files.js";
 import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, DISPO_ALLOW, startAnsicht, darfSchreiben, DARF_RECHTE_AENDERN, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe } from "../lib/roles.js";
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, normSd, isSakraFn, netMinutes, maByName, rateFor, zusatzFuer } from "../lib/lohn.js";
+// n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
+// dans son module, lisible par un test sans DOM.
+import { mitarbeiterEntfernen } from "../lib/stammdaten.js";
 import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFor, safeFor } from "../lib/psa.js";
 import { FUNKTIONEN, STATUS, statusLabel, einsaetzeImZeitraum, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, problemSchichten, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, teamHatSakra, nextShifts, buildICS, weekAuslastung, auslastungStufe, ruheVerstoesse, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, setDurchfuehrung, setBestaetigungsTor } from "../lib/woche.js";
 // n°64 : le Treffpunkt est un champ libre — parfois une adresse, parfois un
@@ -7558,10 +7561,15 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
         .catch(e=>console.warn("[distanz] invalidierung",e));
     }};
   const add=()=>setStammdaten({...sd,mitarbeiter:[...sd.mitarbeiter,{id:uid(),name:"Neuer Mitarbeiter",start:"",tel:"",email:""}]});
+  // n°168 : le retrait EMPORTE les réglages propres à la personne (son taux
+  // horaire, que plus aucun écran ne montrerait) et LAISSE les faits — plan,
+  // Verlauf, Nachweise, paie déjà produite. La boîte le dit maintenant, au
+  // lieu de ne parler que des Stammdaten.
   const del=async(i)=>{const m=sd.mitarbeiter[i];
     if(await frage({titel:tt("Mitarbeiter entfernen?"),text:m&&m.name,
-      details:tt("Der Eintrag verschwindet aus den Stammdaten."),wort:tt("LÖSCHEN")}))
-      setStammdaten({...sd,mitarbeiter:sd.mitarbeiter.filter((_,x)=>x!==i)});};
+      details:tt("Der Eintrag und sein Stundenlohn verschwinden. Geleistete Schichten, Nachweise und der Verlauf bleiben."),
+      wort:tt("LÖSCHEN")}))
+      setStammdaten(mitarbeiterEntfernen(sd,i));};
 
   // ---- Gestion des comptes (Master/Chefin) via l'Edge Function "admin-accounts" ----
   const isAdmin=drole==="master"||drole==="chefin";
