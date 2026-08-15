@@ -7,7 +7,7 @@ import { LOGO_GOLD } from "./lib/logo.js";
 import { tt, LANGS, setActiveLang } from "./i18n.js";
 // n°57 — la règle « échec ≠ absence de rôle » vit dans son module, sans import,
 // pour qu'un test la lise sans monter Supabase ni un DOM.
-import { profilLadeErgebnis } from "./lib/profil-laden.js";
+import { profilLadeErgebnis, authAnzeige, zustandBeiNeuerSitzung } from "./lib/profil-laden.js";
 
 // La langue de l'application est rangée dans l'état applicatif, qui n'existe
 // pas encore avant la connexion : cet écran garde donc la sienne à part.
@@ -77,8 +77,18 @@ const CSS = `
 
 export default function AuthGate() {
   const [session, setSession] = useState(undefined);
-  const [profile, setProfile] = useState(undefined);   // undefined = en cours, null = aucun, objet = trouvé
-  const [ladeFehler, setLadeFehler] = useState(null);  // la LECTURE a échoué — on ne sait rien du compte
+  const [profile, setProfile] = useState(undefined);   // le profil LU, quand il y en a un
+  // ============================================================
+  //  n°165 — TROIS FAITS, TROIS ÉTATS. Le module du n°57 les distingue déjà
+  //  (« fehler » ≠ « kein_profil ») ; cet écran n'en gardait que le profil et
+  //  redevinait le reste à partir de deux valeurs nulles. Deux états à tenir
+  //  d'accord, c'est un état de trop : on ne garde QUE le fait établi.
+  //    "laedt"       on ne sait pas encore — on demande
+  //    "fehler"      la lecture a échoué — on ne sait RIEN du compte
+  //    "kein_profil" le serveur a répondu : ce compte n'a pas de rôle
+  //    "ok"          profil lu
+  // ============================================================
+  const [zustand, setZustand] = useState("laedt");
   const [versuch, setVersuch] = useState(0);           // « Erneut versuchen » relance l'effet
   const [mode, setMode] = useState("mitarbeiter");       // onglet choisi Disposition / Mitarbeiter (purement cosmétique — les droits viennent du COMPTE)
   const [recovery, setRecovery] = useState(() => {
@@ -97,15 +107,19 @@ export default function AuthGate() {
 
   useEffect(() => {
     // Lien d'invitation ou de réinitialisation → écran "définir mon mot de passe"
-    // 11.08 — l'effacement de `ladeFehler` a MIGRÉ ici, depuis le corps de
-    // l'effet de chargement (où il posait un state de façon synchrone). Le
-    // comportement est identique : une session nouvelle efface l'erreur de
-    // LECTURE de l'ancienne, sinon l'écran « Verbindung fehlt » survivrait à
-    // une reconnexion réussie. Ici c'est un CALLBACK d'événement, pas un corps
-    // d'effet — et le bouton « Erneut versuchen » fait déjà son propre reset.
-    supabase.auth.getSession().then(({ data }) => { setLadeFehler(null); setSession(data.session); });
+    // 11.08 — l'oubli de l'erreur de LECTURE a MIGRÉ ici, depuis le corps de
+    // l'effet de chargement (où il posait un state de façon synchrone). Une
+    // session nouvelle oublie l'erreur de l'ancienne, sinon l'écran
+    // « Verbindung fehlt » survivrait à une reconnexion réussie.
+    //
+    // n°165 — et aucun fait NÉGATIF ne traverse l'événement : le jeton se
+    // rafraîchit tout seul, donc ceci arrive AUSSI en pleine session. Oublier
+    // l'erreur sans redire « je ne sais pas encore » faisait tomber l'écran
+    // sur sa dernière branche — l'accusation. Un profil DÉJÀ lu, lui, reste :
+    // on ne démonte pas l'app toutes les heures.
+    supabase.auth.getSession().then(({ data }) => { setZustand(zustandBeiNeuerSitzung); setSession(data.session); });
     const { data: sub } = supabase.auth.onAuthStateChange((event, s) => {
-      setLadeFehler(null);
+      setZustand(zustandBeiNeuerSitzung);
       setSession(s);
       if (event === "PASSWORD_RECOVERY") setRecovery(true);
     });
@@ -121,7 +135,10 @@ export default function AuthGate() {
         if (cancel) return;
         const erg = profilLadeErgebnis({ error, data });
         if (erg.zustand !== "ok") {
-          if (erg.zustand === "fehler") setLadeFehler((error && error.message) || "Netzwerk");
+          // n°165 : le fait établi est REPORTÉ tel quel — jamais réduit à un
+          // profil nul, dont l'écran ne peut plus dire s'il vient d'un refus
+          // du serveur ou d'un câble arraché.
+          setZustand(erg.zustand);
           setProfile(null);
           return;
         }
@@ -132,13 +149,13 @@ export default function AuthGate() {
           const r = await supabase.from("profiles").select("droles").eq("id", session.user.id).maybeSingle();
           if (!r.error && r.data && Array.isArray(r.data.droles) && r.data.droles.length) droles = r.data.droles;
         } catch { /* colonne absente : profil mono-rôle */ }
-        if (!cancel) setProfile(droles ? { ...data, droles } : data);
+        if (!cancel) { setProfile(droles ? { ...data, droles } : data); setZustand("ok"); }
       })
       // Un rejet (fetch coupé) ne renvoie PAS `{error}` : il jette. Sans ce
       // catch l'écran restait bloqué sur « Profil wird geladen … » pour toujours.
-      .catch((e) => {
+      .catch(() => {
         if (cancel) return;
-        setLadeFehler((e && e.message) || "Netzwerk");
+        setZustand("fehler");
         setProfile(null);
       });
     return () => { cancel = true; };
@@ -152,7 +169,7 @@ export default function AuthGate() {
     if (error) setErr(tt("E-Mail oder Passwort falsch."));
   };
   const signOut = async () => {
-    setProfile(undefined); setRecovery(false);
+    setProfile(undefined); setZustand("laedt"); setRecovery(false);
     // Multi-profils : oublier le profil choisi pour que la PAGE DE CHOIX
     // réapparaisse à la prochaine connexion (même onglet). Sans ça, sessionStorage
     // conserverait le rôle (josan_drole:<email>) et sauterait le sélecteur au re-login.
@@ -217,21 +234,28 @@ export default function AuthGate() {
 
   // 3) Connecté → router selon le RÔLE DU COMPTE (profiles), jamais selon le bouton choisi
   if (session) {
-    if (profile === undefined) return loadingScreen(tt("Profil wird geladen …"));
+    // n°165 : la règle d'affichage vit dans son module, lisible par un test
+    // sans DOM ni Supabase. Elle n'accuse que sur un fait ÉTABLI.
+    const zeigen = authAnzeige({ session, zustand, profil: profile });
+    if (zeigen === "laedt") return loadingScreen(tt("Profil wird geladen …"));
     // La LECTURE a échoué : on ne sait rien du compte. Ne jamais accuser le
     // compte ni envoyer la personne appeler la Disposition pour rien.
-    if (ladeFehler) return (
+    if (zeigen === "netz") return (
       <div style={{ minHeight: "100vh", background: "#0A1523", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16, padding: 24, textAlign: "center", color: "#D8DFE9", fontFamily: "var(--jf)" }}>
         <div style={{ fontSize: 44 }}>📡</div>
         <div style={{ fontWeight: 800, fontSize: "var(--fs-2xl)" }}>{tt("Keine Verbindung zum Server")}</div>
         <div style={{ color: "#8A97A6", maxWidth: 360, fontSize: "var(--fs-lg)", lineHeight: 1.5 }}>{tt("Dein Konto ist in Ordnung — nur die Verbindung fehlt. Bitte Internet prüfen und erneut versuchen.")}</div>
         <div style={{ display: "flex", gap: 10, marginTop: 8, flexWrap: "wrap", justifyContent: "center" }}>
-          <button onClick={() => { setProfile(undefined); setLadeFehler(null); setVersuch((n) => n + 1); }} style={{ padding: "11px 22px", border: "1px solid rgba(212,188,133,.5)", borderRadius: 12, background: "linear-gradient(135deg,#D4BC85,#B99A56)", color: "#12253D", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>{tt("Erneut versuchen")}</button>
+          <button onClick={() => { setProfile(undefined); setZustand("laedt"); setVersuch((n) => n + 1); }} style={{ padding: "11px 22px", border: "1px solid rgba(212,188,133,.5)", borderRadius: 12, background: "linear-gradient(135deg,#D4BC85,#B99A56)", color: "#12253D", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>{tt("Erneut versuchen")}</button>
           <button onClick={signOut} style={{ padding: "11px 22px", border: "1px solid rgba(255,255,255,.2)", borderRadius: 12, background: "rgba(255,255,255,.08)", color: "#fff", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>{tt("Abmelden")}</button>
         </div>
       </div>
     );
-    if (!profile || profile.aktiv === false) return (
+    // n°165 : l'ACCUSATION exige un fait ÉTABLI — le serveur a répondu, et il
+    // n'a pas de rôle pour ce compte (ou il le dit inactif). Elle n'est plus
+    // jamais la branche par défaut : un profil absent SANS réponse du serveur
+    // repasse par « laedt », jamais par « adresse-toi à la Disposition ».
+    if (zeigen === "kein_zugang") return (
       <div style={{ minHeight: "100vh", background: "#0A1523", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16, padding: 24, textAlign: "center", color: "#D8DFE9", fontFamily: "var(--jf)" }}>
         <div style={{ fontSize: 44 }}>🔒</div>
         <div style={{ fontWeight: 800, fontSize: "var(--fs-2xl)" }}>{tt("Konto noch nicht freigeschaltet")}</div>

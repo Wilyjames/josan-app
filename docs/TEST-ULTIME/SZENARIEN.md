@@ -1147,3 +1147,158 @@ LEÇON 28 — **un séparateur n'est pas une constante.** Ni le point, ni la bar
 ni l'espace : c'est la locale qui les place, et elle le fait bien si on lui
 donne la valeur ENTIÈRE. Chaque fois qu'on assemble soi-même deux moitiés
 formatées, on réinvente une règle que quelqu'un connaît déjà mieux.
+
+---
+
+## TEST 8 — HORS LIGNE ET RETOUR DU RÉSEAU · 2026-08-15
+
+Joué en production, compte master, réseau coupé **au transport** : `fetch`
+vers Supabase rejeté (`TypeError: Failed to fetch`), `navigator.onLine` à faux,
+événement `offline` émis. Le code de l'app n'est pas touché — elle emprunte son
+vrai chemin d'erreur, jusqu'à la file d'attente. INSTRUMENT DÉCLARÉ : c'est une
+coupure simulée au transport, pas un câble arraché ; tout le reste est réel.
+
+Modules saisis pendant la coupure : **Projektmanagement** (`state:projekte`) —
+le seul magasin dont le contenu entier a été créé par ce programme, donc le
+moins destructeur (DÉCISION, motif : H2). Chaque écriture entraîne aussi
+`state:eventlog`, ce qui donne deux clés à faire voyager.
+
+| clause du Wortlaut | verdict |
+|---|---|
+| l'app le dit clairement, **sans mentir** sur l'enregistrement | **ÉCHEC** → défaut **n°165** |
+| la saisie est mise en **file**, pas perdue | PASS-JOUÉ (avec une réserve de délai, ci-dessous) |
+| au retour du réseau, tout part **dans le bon ordre** | **ÉCHEC** → défaut **n°166**, ouvert |
+| **rien n'est écrit deux fois** | PASS-JOUÉ |
+| deux onglets ne s'écrasent pas | PASS-JOUÉ en séquence ; simultané NON ÉTABLI |
+
+**Ce qui marche, mesuré.** Le bandeau apparaît dès la coupure : « Kein Netz —
+Deine Eingaben werden gespeichert und später gesendet. » P-TEST8-A est mis en
+file (`ausstand:schreiben` = `state:projekte`, `state:eventlog`), l'écran garde
+la saisie. Réseau rendu, événement `online` : la file se vide **toute seule** en
+moins de quatre secondes, et le serveur porte le projet **une seule fois**
+(`anzahl: 1`). Une entrée par clé, jamais un journal : réécrire dix fois la même
+clé hors ligne ne produit qu'un envoi — c'est l'état qu'on rétablit, pas
+l'historique.
+
+**Deux onglets.** Onglet 2 crée P-TEST8-C (version 25 → 26 après P-TEST8-D),
+onglet 1 crée P-TEST8-E : le serveur porte les **cinq**, aucun écrasé. RÉSERVE
+ÉCRITE : les deux écritures étaient SÉQUENTIELLES et le temps réel avait
+rafraîchi l'onglet 1 entre-temps — je n'ai donc **pas établi** qu'une vraie
+collision simultanée était détectée puis rejouée. Le mécanisme (compare-and-swap
++ dix reprises) a son banc à cinq navigateurs ; l'écran, lui, ne l'a pas prouvé.
+
+**RÉSERVE — le délai de mise en file.** Entre le clic et l'apparition de la clé
+dans `ausstand:schreiben`, il s'écoule plus de 3,5 s et moins de 20 s (mesuré
+deux fois). Pendant ce temps le bandeau affirme déjà « werden gespeichert ».
+Fermer l'onglet dans cette fenêtre perdrait la saisie. Non converti en défaut :
+je n'ai pas établi la cause du délai.
+
+**Objets P-\* laissés :** cinq projets `P-TEST8-A` … `P-TEST8-E` dans
+`state:projekte` (le magasin ne contenait rien avant), plus les entrées de
+Verlauf correspondantes.
+
+---
+
+## DÉFAUT n°165 — **CLOS** · 2026-08-15 · « l'accusation était la branche par défaut »
+
+IST, mesuré à l'écran, réseau coupé, session master **valide** : l'application
+quitte le cockpit et affiche
+
+> 🔒 **Konto noch nicht freigeschaltet**
+> Dieses Konto ist noch keiner Rolle zugeordnet. Bitte wende dich an die
+> Disposition.
+
+Le compte est intact. C'est le câble qui manque — et l'app envoie la personne
+appeler l'exploitation, qui ne trouvera rien à trouver. Reproduit **deux fois**,
+dans deux coupures séparées ; entre deux, l'écran juste (« 📡 Keine Verbindung
+zum Server — Dein Konto ist in Ordnung ») apparaît aussi : les deux **alternent**.
+
+CAUSE, famille **(ii) — une valeur que personne ne lit.** Le défaut n°57 (11.08)
+avait déjà tranché : « le réseau ne doit pas se faire passer pour un compte », et
+il avait créé les trois faits — `fehler` ≠ `kein_profil` ≠ `ok`. **L'écran n'en
+lisait qu'un.** Il gardait le PROFIL, et redevinait le reste avec un SECOND état
+tenu à part, l'erreur de lecture. Deux états à garder d'accord, c'est un état de
+trop. Le déclencheur : le jeton d'authentification se rafraîchit tout seul, en
+pleine session ; l'événement oubliait l'erreur de lecture, le profil restait nul
+de la tentative d'avant, et l'écran tombait sur sa **dernière branche** —
+`if (!profile || profile.aktiv === false)`. Hors ligne, la requête suivante ne
+répond jamais : l'accusation reste.
+
+SWEEP : le message n'existe qu'à un seul endroit du code produit (`AuthGate.jsx`,
+vérifié : hors i18n et bancs, `wende dich an` ne se trouve nulle part ailleurs).
+Le motif, lui, est la vraie cible : **une branche par défaut qui accuse**. Les
+quatre branches de l'écran lisent désormais un fait ÉTABLI, et le banc interdit
+le retour de `if (!profile || …)`.
+
+FIX : la règle d'affichage QUITTE le JSX pour `src/lib/profil-laden.js`, à côté
+de celle du n°57 — « une règle qu'un test ne peut pas lire est une règle que
+personne ne relit ». `authAnzeige()` rend `login | laedt | netz | kein_zugang |
+app`, et son défaut est **« je demande »**, jamais « tu n'as pas le droit ».
+Les deux états n'en font plus qu'un (`ladeFehler` a disparu du fichier).
+
+PIÈGE DU CORRECTIF, attrapé avant l'envoi : remettre l'état à « laedt » à chaque
+événement d'authentification **démonterait l'application entière toutes les
+heures**, emportant l'écran courant et la saisie en cours. D'où
+`zustandBeiNeuerSitzung()` : un fait négatif ne traverse jamais un nouvel
+événement, un profil déjà lu, si.
+
+BANC n165 À DEUX ÉTAGES : **UNIT** (l'ancienne règle est REJOUÉE et doit bien
+accuser, sinon le banc ne mesure rien ; échec de lecture → réseau ; réponse sans
+ligne → accusation ; **aucun** état inconnu ne peut retomber sur l'accusation ;
+compte inactif = fait établi ; le jeton qui se rafraîchit ne démonte pas l'app).
+**KETTE** (`profilLadeErgebnis` → `authAnzeige` : trois formes d'échec réseau
+traversent la chaîne sans jamais devenir une accusation, une réponse vide la
+produit ; puis le VRAI `AuthGate.jsx`, commentaires retirés : il importe la
+règle, décide par elle, ne garde plus deux états, et chaque `setZustand` reçoit
+un argument de la liste permise).
+
+BANC VOISIN RÉPARÉ : `authgate.profil-laden.test.js` découpait **1400
+caractères** après un marqueur pour vérifier que l'écran réseau ne parle pas de
+la Disposition. En documentant l'écran suivant, la fenêtre a débordé dessus et
+le banc est passé au rouge sans qu'un comportement ait bougé — la leçon 16
+exactement. Il borne désormais par STRUCTURE (l'écran suivant marque la fin) et
+retire les commentaires d'abord.
+
+LEÇON 29 — **un correctif juste peut s'arrêter trop tôt.** Le n°57 a créé les
+trois faits ; personne n'a suivi la valeur jusqu'à l'écran, qui décidait encore
+seul. Quand on sépare deux cas qu'on confondait, il faut aller voir **qui lit le
+résultat** — sinon on a écrit une vérité que le programme n'utilise pas.
+
+LEÇON 30 — **la dernière branche d'un écran est celle qu'on n'a pas choisie.**
+Elle attrape tous les états auxquels personne n'a pensé. Elle doit donc dire la
+chose la plus PRUDENTE (« je demande »), jamais la plus grave (« tu n'as pas le
+droit »). Vérifier, pour chaque écran qui refuse : ce refus est-il un FAIT, ou
+un reste ?
+
+---
+
+## DÉFAUT n°166 — **OUVERT** · 2026-08-15 · « personne ne rouvre la file au démarrage »
+
+IST, mesuré à l'écran : saisie hors ligne, page rechargée avec le réseau REVENU
+(le cas « fermée dans le tunnel, rouverte au bureau »). Le bandeau annonce
+
+> Wieder online — **2 Änderungen warten** — nichts geht verloren, **sie werden
+> automatisch gesendet.**
+
+**Trente-quatre secondes plus tard, rien n'est parti** : la file porte toujours
+`state:projekte` et `state:eventlog`, et le serveur ignore P-TEST8-B. Le clic
+manuel sur « Jetzt senden » les envoie tous les deux immédiatement — donc le
+chemin d'envoi est bon ; c'est le déclencheur qui manque.
+
+CAUSE, famille **(iii) — un déclencheur manquant.** `ausstandSenden()` n'a que
+deux appelants : l'événement `online` du navigateur, et le bouton du bandeau.
+Une application qui **démarre** en ligne n'en reçoit aucun : l'événement `online`
+ne se produit que pour une TRANSITION. Personne ne regarde la file au
+chargement. La promesse « automatiquement » du bandeau est donc fausse dans
+exactement ce cas — et c'est le cas le plus fréquent sur un chantier.
+
+À FAIRE au tick suivant : envoi au démarrage (une seule fois, quand
+`navigator.onLine` est vrai et que la file n'est pas vide), et le bandeau ne
+promet l'automatique que quand il peut le tenir. Banc à deux étages, sweep de la
+famille : tout état persistant qui n'est repris que par un ÉVÉNEMENT et jamais
+au démarrage.
+
+LEÇON 31 — **une promesse écrite dans un bandeau est une exigence.** « sie
+werden automatisch gesendet » n'est pas un texte : c'est un contrat, et il se
+vérifie comme une règle métier. Un message qui promet plus que le code ne tient
+est un défaut, même quand la donnée, elle, est sauve.

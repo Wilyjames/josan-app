@@ -25,3 +25,48 @@ export function profilLadeErgebnis({ error = null, data = null } = {}) {
   if (!data) return { zustand: "kein_profil", profil: null };
   return { zustand: "ok", profil: data };
 }
+
+// ------------------------------------------------------------
+//  TEST 8 · DÉFAUT n°165 — L'ACCUSATION ÉTAIT LA BRANCHE PAR DÉFAUT.
+//
+//  Le n°57 avait créé les trois faits ci-dessus. L'écran n'en gardait que le
+//  profil : « fehler » et « kein_profil » y arrivaient tous les deux sous la
+//  forme d'un profil nul, et l'écran redevinait lequel des deux à partir d'un
+//  second état — l'erreur de lecture — tenu à part. Deux états à garder
+//  d'accord, c'est un état de trop.
+//
+//  Mesuré en production le 15.08, réseau coupé, session master valide :
+//  le jeton se rafraîchit, l'événement d'authentification oublie l'erreur de
+//  lecture, et pendant que la nouvelle requête part, l'écran tombe sur sa
+//  DERNIÈRE branche — « Konto noch nicht freigeschaltet. Bitte wende dich an
+//  die Disposition. » Le compte était intact ; c'est le câble qui manquait.
+//
+//  La règle : accuser exige un fait ÉTABLI. « Je ne sais pas encore » et
+//  « je n'ai pas pu demander » ne sont pas « tu n'as pas le droit ».
+// ------------------------------------------------------------
+
+/** Ce que devient l'état quand une session ARRIVE — connexion, mais AUSSI
+ *  rafraîchissement automatique du jeton, toutes les heures, en pleine
+ *  session. Deux exigences opposées, et les deux comptent :
+ *    · on ne traverse JAMAIS un tel événement en gardant un fait négatif
+ *      (« pas de rôle », « pas de réseau ») : il date d'avant, on redemande ;
+ *    · on ne démonte PAS l'application pour un profil déjà établi — sinon
+ *      l'écran clignote et la saisie en cours part avec lui.
+ *  @returns {"laedt"|"ok"} */
+export function zustandBeiNeuerSitzung(zustand) {
+  return zustand === "ok" ? "ok" : "laedt";
+}
+
+/** Ce que l'écran doit montrer, à partir du SEUL fait établi.
+ *  @returns {"login"|"laedt"|"netz"|"kein_zugang"|"app"} */
+export function authAnzeige({ session = null, zustand = "laedt", profil = null } = {}) {
+  if (!session) return "login";
+  if (zustand === "fehler") return "netz";
+  if (zustand === "kein_profil") return "kein_zugang";
+  // Le serveur a répondu ET dit ce compte inactif : c'est un fait, lui aussi.
+  if (zustand === "ok" && profil && profil.aktiv === false) return "kein_zugang";
+  if (zustand === "ok" && profil) return "app";
+  // Tout le reste — « laedt », un état inconnu, un profil manquant sans
+  // réponse du serveur — se dit « je demande », jamais « tu n'as pas le droit ».
+  return "laedt";
+}

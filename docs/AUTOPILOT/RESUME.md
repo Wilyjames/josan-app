@@ -3,22 +3,28 @@
     campagne TEST-ULTIME v4 : contrat = docs/PROMPT-TEST-ULTIME-V4.md
     (TESTS 1..100 → chaînes K0..K12 → axes A1..A15 → matrice pleine)
     phase    P1 (TESTS 1..100, ordre strict)
-    cursorA  8            # TESTS 1..7 CLOS (n°155..n°164 corrigés, déployés)
-    nextN    165          # n164 posé ce jour (deux étages UNIT+KETTE)
+    cursorA  9            # TESTS 1..8 CLOS (n°155..n°165 corrigés, déployés)
+    nextN    166          # n165 posé ce jour (deux étages UNIT+KETTE)
     ledgerA  docs/TEST-ULTIME/SZENARIEN.md
     ledgerK  docs/TEST-ULTIME/KETTEN.md      (au HANDOFF-1, avec la matrice)
     ledgerB  docs/TEST-ULTIME/JOURNAL.md     (au HANDOFF-2)
     ketten   docs/TEST-ULTIME-KETTEN.md      (K1..K12 écrites, + règle matrice)
-    tick     n°164 CLOS · les TROIS défauts ouverts par le TEST 7 sont fermés
-             (n°162 menus · n°163 notifications · n°164 dates).
-             prochain : ⭐ TEST 8 — hors ligne et retour du réseau, spec
-             l.322-332 : couper le réseau, saisir dans plusieurs modules,
-             vérifier que l'app le DIT sans mentir, que la saisie est mise en
-             FILE, qu'au retour tout part dans le bon ordre, que rien n'est
-             écrit deux fois, et que DEUX ONGLETS ne s'écrasent pas.
-             (Outils : tabs_create pour le 2e onglet ; couper le réseau =
-             pas d'API navigateur ici — chercher le mode hors ligne de l'app
-             elle-même, cf. OfflineLeiste.jsx / n117-offline-ein-band.)
+    tick     TEST 8 CLOS (3 clauses PASS-JOUÉ, 2 échecs) · n°165 CLOS.
+             prochain : ⭐ n°166 — OUVERT, décrit au ledger : rien ne rouvre
+             la file d'attente AU DÉMARRAGE. `ausstandSenden()` n'a que deux
+             appelants (événement `online` + bouton du bandeau) ; une app qui
+             DÉMARRE en ligne n'en reçoit aucun. Mesuré : 34 s en ligne, 2
+             écritures toujours en file, serveur sans P-TEST8-B ; le bouton
+             « Jetzt senden » les envoie aussitôt. Famille (iii). Le bandeau
+             promet pourtant « werden automatisch gesendet » → corriger AUSSI
+             le texte. Fichiers : src/lib/storage.js (l.230-237),
+             src/components/OfflineLeiste.jsx. PUIS TEST 9 (Stammdaten).
+    OUTIL ⭐  COUPER LE RÉSEAU (v. TEST 8) : pas d'API navigateur ici. On
+             remplace window.fetch (rejet `TypeError: Failed to fetch` sur
+             /supabase/i), on redéfinit navigator.onLine, on émet `offline` —
+             et l'inverse pour le retour. L'app prend son VRAI chemin d'erreur.
+             ⚠ la mise en file arrive 4 à 20 s APRÈS le clic : mesurer trop
+             tôt fait croire à une perte (ça m'est arrivé).
     DETTE i18n ÉCRITE (banc n163 ⑫) : 65 titres littéraux encore muets + 46
              titres ASSEMBLÉS (`Nachtrag ${n.nr} genehmigt`…) qu'aucun
              dictionnaire ne rattrapera — il faut les découper comme le
@@ -35,7 +41,7 @@
 ## État navigateur
 
     url      https://josan-cockpit.de · onglet « seed » seul
-    chunk    index-DH46O1Z1.js (déployé ce tick, vérifié à l'écran)
+    chunk    index-D7suCCw5.js (déployé ce tick, vérifié à l'écran)
     OUTIL ⭐  langue = <select> du bandeau (Dispo) ; la vue Mitarbeiter a le
              SIEN, `select.ma-lang`. Traductions : i18n.auto.js est GÉNÉRÉ,
              i18n.js le fusionne PUIS applique un bloc CURÉ — toute correction
@@ -77,6 +83,9 @@
 
 ## Objets P-* en production (nettoyage final)
 
+    TEST 8 : cinq projets P-TEST8-A … P-TEST8-E dans `state:projekte` (le
+    magasin était VIDE avant — il ne contient donc que mes objets), plus les
+    entrées de Verlauf correspondantes.
     TEST 6 : deux entrées de Verlauf « eintrag richtiggestellt » (20:19 et
     20:21 le 15.08) — INDÉLÉBILES par construction, et c'est la règle même
     que le test valide. Elles restent, nommées P-TEST6.
@@ -151,4 +160,16 @@
     32 ⭐ un SÉPARATEUR n'est pas une constante : ni le point, ni la barre —
     c'est la LOCALE qui les place, et bien, si on lui donne la valeur
     ENTIÈRE. Assembler soi-même deux moitiés déjà formatées, c'est
-    réinventer une règle que quelqu'un connaît mieux (« 16.082026 »).
+    réinventer une règle que quelqu'un connaît mieux (« 16.082026 ») ·
+    33 ⭐ un correctif JUSTE peut s'arrêter trop tôt : le n°57 avait séparé
+    « échec » de « absence » — et personne n'avait suivi la valeur jusqu'à
+    l'ÉCRAN, qui décidait encore seul. Séparer deux cas ne sert à rien tant
+    qu'on n'a pas cherché QUI LIT le résultat ·
+    34 ⭐ la DERNIÈRE branche d'un écran est celle que personne n'a choisie :
+    elle attrape tous les états auxquels on n'a pas pensé. Elle doit dire la
+    chose la plus PRUDENTE (« je demande »), jamais la plus grave (« tu n'as
+    pas le droit ») · 35 une promesse écrite dans un bandeau est une
+    EXIGENCE, et se vérifie comme une règle métier · 36 un correctif peut
+    créer son propre défaut : tout remettre à « je ne sais pas » démontait
+    l'app à chaque rafraîchissement de jeton — vérifier ce que le correctif
+    fait dans le cas NORMAL, pas seulement dans le cas fautif.

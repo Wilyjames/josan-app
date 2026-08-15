@@ -57,11 +57,19 @@ describe("n°57 · chargement du profil : distinguer l'échec de l'absence", () 
 
 describe("n°57 · l'écran d'échec ne doit pas accuser le compte", () => {
   it("le texte réseau ne renvoie PAS vers la Disposition", async () => {
+    // 15.08 (n°165) — ce banc découpait 1400 CARACTÈRES après le marqueur : en
+    // documentant l'écran suivant, la fenêtre débordait dessus et le banc
+    // devenait rouge sans qu'un seul comportement ait bougé. On borne
+    // désormais par STRUCTURE — l'écran suivant marque la fin de celui-ci —
+    // et on retire les commentaires d'abord.
     const src = await import("node:fs").then((fs) =>
-      fs.readFileSync(new URL("../AuthGate.jsx", import.meta.url), "utf8"));
+      fs.readFileSync(new URL("../AuthGate.jsx", import.meta.url), "utf8"))
+      .then((s) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, ""));
     const i = src.indexOf("Keine Verbindung zum Server");
+    const j = src.indexOf("Konto noch nicht freigeschaltet");
     expect(i, "l'écran réseau doit exister").toBeGreaterThan(-1);
-    const bloc = src.slice(i, i + 1400);
+    expect(j, "l'écran « pas de rôle » doit suivre l'écran réseau").toBeGreaterThan(i);
+    const bloc = src.slice(i, j);
     expect(bloc, "ne jamais envoyer appeler la Disposition sur une panne réseau")
       .not.toMatch(/Disposition/);
     expect(bloc, "il faut pouvoir réessayer sans se déconnecter").toMatch(/Erneut versuchen/);
