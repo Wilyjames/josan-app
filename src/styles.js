@@ -3023,6 +3023,8 @@ td.red,td.red b{color:${C.red}}
 .ma-mat-history-row b,.ma-mat-history-row small{display:block}.ma-mat-history-row b{font-size:var(--fs-sm)}.ma-mat-history-row small{margin-top:2px;color:${C.muted};font-size:var(--fs-xxs)}
 .ma-mat-history-value{text-align:right}.ma-mat-history-value strong{display:block;font-size:var(--fs-xl);font-variant-numeric:tabular-nums}
 .ma-mat-history-doc{max-width:260px;overflow-wrap:anywhere}
+/* n°157 : une Ausgabe annulée se lit d'un coup d'oeil dans le Verlauf du MA. */
+.ma-mat-history-row small.ma-mat-history-storno{color:#9B1C1C;font-weight:800}
 .ma-mat-sheet{max-width:460px}.ma-mat-form-error{grid-column:1/-1;color:${C.red}!important;font-weight:700}
 [data-theme=dark] .ma-mat-card{background:#171D26;border-color:#4A3A1E}[data-theme=dark] .ma-mat-card-top small,[data-theme=dark] .ma-mat-meta span{color:#9EAABA}
 [data-theme=dark] .ma-mat-meta span{background:#222A35}.ma-mat-return{transition:transform .13s,background .13s}.ma-mat-return:hover{background:#17314A;transform:translateY(-1px)}

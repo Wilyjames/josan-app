@@ -244,3 +244,152 @@ LEÇON 18 — **l'ordre d'une liste n'est pas une décision.** Quand du code lit
 `x[0]`, il donne un sens à une place que personne n'a choisie : la valeur qui
 porte l'intention (ici le métier du profil, écrit noir sur blanc dans sa fiche)
 doit être lue EXPLICITEMENT, sinon elle est décorative.
+
+---
+
+## TEST 4 — VUE MITARBEITER COMPLÈTE — **CLOS** · 2026-08-15 · défaut n°157 corrigé + réserves écrites
+
+SOLL (spec verbatim, l.263-275) : ouvrir l'application **dans la peau d'un
+Mitarbeiter**. Tester chaque onglet : Plan · Stunden · Chat · Material ·
+Anträge · Profil. Vérifier : il voit ses propres données et rien d'autre ·
+aucune adresse privée d'un collègue n'apparaît · les gestes attendus de lui
+sont possibles depuis son téléphone · l'onboarding du premier lancement se
+termine ou se reporte proprement · le réveil (.ics) et les rappels.
+
+INSTRUMENT (DECISION, motif) : joué depuis **T4-MA-STORNO**, l'employé de test
+P-* de cette campagne, et non depuis un salarié réel — il a de VRAIES données
+(4 Einsätze en KW 33, 9 mouvements de matériel) et il partage la Schicht du
+dimanche 16.08 avec **Daniel Hebinger**, ce qui donne exactement le cas qu'il
+faut pour la clause « aucune adresse d'un collègue ». Motif : mesurer sur
+données réelles sans jouer dans le dossier d'une personne (I2).
+
+**(1) Les six onglets — PASS-JOUÉ.** **Plan** : 4 Einsätze · 7:30 h ; prochaine
+Schicht « MORGEN · in 12 Std 42 Min » ; PSA à préparer ; statuts du jour
+(🚗 unterwegs · 🟢 vor Ort · 🏁 feierabend) ; « ⚠ Problem melden » et « ✋ Kann
+nicht » ; Notfall 112. Les Schichten annulées portent leur mot : STORNIERT,
+AUSFALL. **Stunden** : 7:30 h en août, 1 Einsatz compté sur 4 planifiés — les
+stornierte et l'AUSFALL unbezahlt ne comptent pas, et l'écran le dit.
+**Chat** : un fil par Baustelle, « Nur du auf dieser Baustelle » quand il est
+seul ; le collègue en **prénom** seulement (« DH Daniel »). **Material** :
+voir le défaut n°157. **Anträge** : ses huit portes (Kraftstoff ·
+Leistungsnachweise · Urlaub · Krankmeldung · Gespräch · Schicht-Tausch ·
+Vorschuss · Check-in) · « Noch keine Anträge ». **Profil** : ses données à lui
+— photo, Lohnabrechnungen, adresse et téléphone qu'il tient lui-même,
+Nachweise, langue, anniversaire, contact d'urgence — avec la phrase qui dit
+QUI le voit (« nur Geschäftsführung, Einsatzleitung und Administrator »).
+
+**(2) Rien que ses données · aucune adresse de collègue — PASS-JOUÉ.**
+Le collègue apparaît par son **nom** là où le métier l'exige (« 👥 Mit: Daniel
+Hebinger » sur la Schicht partagée), jamais par son adresse : **0 occurrence**
+d'un motif de rue (Straße/Str./Weg/Allee/Platz + numéro) sur tout l'onglet Plan.
+
+**(3) Les gestes depuis son téléphone — PASS-JOUÉ, en 375 × 812 avec émulation
+tactile.** Six onglets présents ; **aucun débordement horizontal**
+(scrollWidth 375 = viewport) ; cibles mesurées : Ablehnen 44 px · Wecker laden
+88 px · Browser-Erinnerung 88 px · Problem melden 44 px · LN hochladen 40 px ·
+« Kann nicht » 44 px — toutes dans la largeur.
+
+**(4) Le réveil (.ics) — PASS-JOUÉ, sans télécharger un seul fichier.** Le blob
+intercepté à la source (`URL.createObjectURL` + clic d'ancre neutralisés) :
+`Josan_Schichten_t4-ma-storno.ics`, **5 VEVENT, 15 VALARM** — exactement 3
+réveils par Schicht, `TRIGGER:-P3D`, `-P1D`, `-PT2H` : la promesse de l'écran
+(« 3 Tage · 1 Tag · 2 Std vorher ») tenue à la lettre, PSA et consignes de
+sécurité dans chaque événement. **Et le filtre est juste** : les Schichten
+STORNIERT (T12-A, T12-C, T4-BAU-STORNO, T8-BAU-KASKADE) et l'AUSFALL
+(T6-BAU-AUSFALL) sont ABSENTES — personne n'est réveillé à 22:00 pour une
+Schicht annulée. Vérifié en allant lire la KW 07/2027 à l'écran : T12-A et
+T12-C y sont bien STORNIERT.
+
+**(5) L'onboarding du premier lancement — les deux portes JOUÉES, leur effet
+non joué (réserve).** 62 des 69 salariés sont encore en premier lancement
+(`setupOk` absent, lu par le pont) : l'écran s'ouvre donc **sans rien
+fabriquer**. Vu en Annie Begue : « **Willkommen, Annie! 👋 — Schön, dass du da
+bist. Zwei Minuten — dann ist deine App startklar.** », langue et anniversaire,
+puis DEUX sorties, toutes deux dans l'écran en 375 px et sans champ
+obligatoire bloquant : « **Weiter ›** » (42 px) et « **Später einrichten —
+direkt zur App** » (44 px).
+
+* **DÉFAUT n°157** — **un registre à sens unique.** Onglet Material : le haut
+  disait « **0 offene Positionen · 0 Teile bei dir · ✓ Alles zurückgegeben** »
+  et le bas « **🕓 MEIN VERLAUF (9)** » — neuf lignes « mitgenommen »,
+  **30 pièces**, **aucune décharge**. Les deux moitiés étaient vraies
+  séparément et se contredisaient à l'écran : ce qui le CHARGE s'inscrivait
+  chez lui, ce qui le DÉCHARGE non. Deux de ces neuf sorties avaient même été
+  **STORNIERT** — le journal de la Disposition le disait, son écran à lui non.
+  ÉTABLI, et non supposé (P4/P5) : le compteur a d'abord semblé faux ; le
+  journal Disposition (28 lignes) puis le vrai KV (`state:material`, version 53,
+  lu par le pont) ont montré **14 Ausgaben / 14 Rückgaben** — le stock disait
+  vrai, et mon premier soupçon était FAUX. Ce sont **3 Rückgaben** qui
+  déchargent quelqu'un sans jamais apparaître chez lui : 2 storni
+  (T4-MA-STORNO) et 1 fehlschlag touchant un **salarié réel**, Alex Nguefack.
+  Les 4 « annahme_abgelehnt » passaient, elles, parce que le MA y est `wer`.
+  CAUSE, famille **(ii) — une valeur que personne ne lit** : le lien vit sur
+  l'écriture (`stornoVon` / `fehlschlagVon` / `annahmeVon` → l'Ausgabe, qui
+  porte son nom), et l'historique ne lisait que `empfaenger === moi || wer ===
+  moi`. Quand la Disposition annule, `wer` est le Disponent et `empfaenger` est
+  vide : la décharge tombait dans l'angle mort. Le module SAVAIT pourtant —
+  `meinMaterial` réconcilie déjà les reprises faites par l'opérateur
+  (« sinon la carte resterait affichée pour toujours ») : la règle existait à
+  un endroit et manquait à l'autre (leçon 5).
+  SWEEP (le motif, pas le fichier) : les trois liens traités ensemble, et la
+  seconde face du même motif corrigée dans le même commit — **une Ausgabe
+  annulée le DIT désormais chez le salarié**, avec son motif
+  (`storniertGrund` / `fehlgeschlagenGrund`), conformément à la règle du 09.08 :
+  un refus exige son motif. La décharge se nomme aussi (« Ausgabe storniert » /
+  « Ausgabe fehlgeschlagen ») au lieu d'un « zurückgebracht » générique.
+  FIX : la règle quitte le composant et devient `meinVerlauf()` dans
+  `logic.js`, à côté de `meinMaterial` dont elle est la sœur.
+  I6 : **aucune chaîne d'interface nouvelle** — « Ausgabe storniert »,
+  « Ausgabe fehlgeschlagen », « storniert », « fehlgeschlagen » existaient déjà
+  dans les six langues (vérifié : 5 traductions chacune).
+  BANC n157 À DEUX ÉTAGES : **UNIT** (ce qui me charge y est · un storno de la
+  Disposition me décharge et se voit · idem fehlschlag et annahme refusée · la
+  décharge d'un COLLÈGUE ne fuit pas chez moi · une Rückgabe sans lien reste
+  dehors · sans nom ni id, aucun registre, et la limite tient).
+  **KETTE** (le VRAI repository joue : `bewegungBuchen` puis `ausgabeStornieren`
+  et `fehlschlagVerbuchen`, KV en mémoire — I/O seulement. Le banc VÉRIFIE
+  D'ABORD que l'écriture réelle ne nomme pas le MA (`wer` ≠ lui, `empfaenger`
+  vide) — sans quoi il ne reproduirait pas le défaut — puis que `meinMaterial`
+  tombe à zéro ET que `meinVerlauf` porte la décharge et le motif ; enfin, côté
+  écran, que le composant importe la règle, ne la refait plus en ligne, et lit
+  l'état ET le motif de l'écriture.)
+
+**RE-MESURE après déploiement** (chunk `index-ZWI92KW2.js` vérifié à l'écran) :
+« **MEIN VERLAUF (11)** » — les deux décharges sont là, nommées
+« **Ausgabe storniert · T12-B** » avec leur motif (« Storno der Ausgabe —
+TEST 46 — cible correcte »), et la sortie annulée porte désormais
+« **⊘ storniert · TEST 46 — cible correcte** ». Non-régression à l'écran :
+compteurs inchangés (0 offene Positionen · 0 Teile bei dir · ✓ Alles
+zurückgegeben — vrai ET expliqué, désormais) ; unité voisine rejouée, l'onglet
+Plan identique (4 Einsätze · 7:30 h, .ics présent, collègue par son nom,
+0 adresse). Console 0 erreur · profil master rendu (Datencenter, 129 entrées).
+
+RÉSERVES (jamais déguisées en PASS) :
+* **l'EFFET des deux boutons d'onboarding n'est pas joué.** Cliquer
+  « Später einrichten » ou « Weiter › » écrirait dans les Stammdaten d'une
+  personne réelle (I2), et mon employé de test est déjà `setupOk: true`. Ce
+  qui manque pour aller plus loin : un semis P-* sur `app:stammdaten` — un
+  blob partagé, donc à faire par le chemin de l'app, pas par le pont.
+* **la « 🔕 Browser-Erinnerung » n'est pas accordée.** L'activer ouvre la
+  demande de permission du navigateur — une décision qui n'appartient pas à ce
+  programme. Le bouton est présent, tactile (88 px) ; son effet reste non joué.
+
+CONSTATS ÉCRITS (pas encore des défauts numérotés, pour un tick suivant) :
+* **la MITARBEITER-ANSICHT n'a aucune sortie.** Le Disponent qui entre dans la
+  vue d'un salarié ne peut en ressortir que par un rechargement de page : les
+  seuls « ✕ » de l'écran sont les refus de Schicht. Vérifié : aucun bouton
+  portant zurück/Disposition/verlassen/beenden dans tout le DOM.
+* **« Rückgabe akzeptiert » n'a aucune traduction** (0 sur 5) alors que ses
+  voisines dans le même gabarit en ont cinq — dette I6 antérieure.
+
+Objets P-* laissés : **aucun de neuf**. Aucun clic d'écriture n'a été fait dans
+la vue Mitarbeiter ; le .ics a été lu en mémoire, jamais téléchargé.
+
+Chaîne : lint EXIT=0 · vitest **418 fichiers / 6849 tests** EXIT=0 · deploy
+EXIT=0 (Version 0834d099) · re-mesuré en prod. Défaut : n°157, corrigé.
+
+LEÇON 19 — **un compteur juste peut couvrir un registre faux.** « 0 Teile bei
+dir » disait vrai et « MEIN VERLAUF » mentait par omission : le même module
+connaissait la décharge à un endroit et l'ignorait à l'autre. Quand deux
+moitiés d'un écran se contredisent, la bonne question n'est pas « laquelle est
+fausse » mais « qu'est-ce que l'une lit et que l'autre ne lit pas ».

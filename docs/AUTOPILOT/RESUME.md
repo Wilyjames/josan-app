@@ -3,15 +3,16 @@
     campagne TEST-ULTIME v4 : contrat = docs/PROMPT-TEST-ULTIME-V4.md
     (TESTS 1..100 → chaînes K0..K12 → axes A1..A15 → matrice pleine)
     phase    P1 (TESTS 1..100, ordre strict)
-    cursorA  4            # TESTS 1, 2, 3 CLOS (n°155 puis n°156 corrigés, déployés)
-    nextN    157          # n156 posé ce jour (deux étages UNIT+KETTE)
+    cursorA  5            # TESTS 1..4 CLOS (n°155, n°156, n°157 corrigés, déployés)
+    nextN    158          # n157 posé ce jour (deux étages UNIT+KETTE)
     ledgerA  docs/TEST-ULTIME/SZENARIEN.md
     ledgerK  docs/TEST-ULTIME/KETTEN.md      (au HANDOFF-1, avec la matrice)
     ledgerB  docs/TEST-ULTIME/JOURNAL.md     (au HANDOFF-2)
     ketten   docs/TEST-ULTIME-KETTEN.md      (K1..K12 écrites, + règle matrice)
-    tick     TEST 3 CLOS · prochain : TEST 4 (Vue Mitarbeiter complète,
-             spec l.263+ — onglets Plan · Stunden · Chat · Material ·
-             Anträge · Profil, dans la peau d'un Mitarbeiter)
+    tick     TEST 4 CLOS · prochain : TEST 5 (Verlauf global, spec l.279-287 —
+             une dizaine d'actions dans des modules différents, puis chaque
+             ligne : domaine · action · date/heure · auteur ET son role ·
+             avant → apres · motif quand obligatoire · reference de l'objet)
 
 ## RÈGLE (Wilfrid, 15.08) — vaut pour TOUT banc
 
@@ -24,9 +25,22 @@
 ## État navigateur
 
     url      https://josan-cockpit.de · onglet « seed » seul
-    chunk    index-Um9uae4F.js (déployé ce tick, vérifié à l'écran)
+    chunk    index-ZWI92KW2.js (déployé ce tick, vérifié à l'écran)
     écran    cockpit du VRAI compte master (Datencenter, 60 menus + 69 MA) —
              profil master RENDU en fin de tick (I3), comme trouvé
+    OUTIL ⭐  vue Mitarbeiter = sidebar master, groupe MITARBEITER-ANSICHT,
+             cliquer le nom. AUCUNE SORTIE : on en ressort en rechargeant.
+             Employé de test avec de vraies données : T4-MA-STORNO
+             (KW 33 + KW 07/2027, 9 mouvements matériel, collègue Daniel
+             Hebinger le dimanche). Onboarding : 62/69 salariés sont encore
+             en premier lancement (setupOk absent) → Annie Begue le montre
+             sans rien fabriquer.
+    OUTIL ⭐  lire un blob SANS télécharger : remplacer URL.createObjectURL
+             (b.text() → window.__x) ET neutraliser HTMLAnchorElement.click,
+             puis cliquer le bouton. Sert au .ics, aux CSV, aux PDF.
+    PONT ⭐  window.storage.get(k,true) renvoie {value,version,da} — value est
+             une CHAÎNE JSON, donc JSON.parse(raw.value). Clés vues :
+             state:material, state:conf, app:stammdaten (miroir Stammdaten).
     session  wilfried_r@yahoo.fr · AUCUN identifiant saisi (I1)
     OUTIL ⭐  bascule de profil = cliquer « Profil wechseln » puis .pw-tile[i]
              (ordre : 0 master · 1 statistiker · 2 material · 3 lnb ·
@@ -64,6 +78,12 @@
     TEST 3 : refus du deep-link QR non ÉTABLI comme parlant (toast 2600 ms,
     effet au montage) · séparation des profils = CLIENT tant qu'un seul
     compte les porte tous (verrou serveur établi par COMPTE, TEST 2).
+    TEST 4 : effet des deux boutons d'onboarding non joué (un clic écrirait
+    dans les Stammdaten d'une personne réelle ; mon employé de test est déjà
+    setupOk) · « Browser-Erinnerung » non accordée (permission navigateur).
+    CONSTATS à traiter : la MITARBEITER-ANSICHT n'a AUCUNE sortie (retour
+    seulement par rechargement) · « Rückgabe akzeptiert » sans traduction
+    (0/5) alors que ses voisines du même gabarit en ont cinq.
     À TRAITER (constat écrit, pas encore un défaut numéroté) : la FICHE de
     plusieurs profils tait un domaine qu'ils peuvent ÉCRIRE — Fuhrpark ne dit
     pas Fahrgemeinschaft, Verwaltung ne dit pas Unterkunft, Lohnbuchhaltung ne
@@ -82,4 +102,6 @@
     15 un zéro vérifié n'est pas un zéro mort · 16 mesurer par STRUCTURE,
     commentaires RETIRÉS d'abord · 17 un banc unitaire est aveugle ENTRE
     les modules — deux étages, toujours · 18 l'ordre d'une liste n'est pas
-    une décision : `x[0]` donne un sens à une place que personne n'a choisie.
+    une décision : `x[0]` donne un sens à une place que personne n'a choisie ·
+    19 un compteur juste peut couvrir un registre faux — quand deux moitiés
+    d'un écran se contredisent, demander ce que l'une LIT et l'autre non.

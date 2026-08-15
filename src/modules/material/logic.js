@@ -919,6 +919,37 @@ export function meinMaterial(inventar, bewegungen, maName) {
   return out.sort((x, y) => String(x.name).localeCompare(String(y.name)));
 }
 
+// ============================================================
+//  meinVerlauf — LE REGISTRE PERSONNEL, DANS LES DEUX SENS (n°157, 15.08).
+//
+//  `meinMaterial` savait déjà qu'une Rückgabe inscrite par l'opérateur me
+//  décharge (la réconciliation ci-dessus). L'HISTORIQUE, lui, ne le savait
+//  pas : il ne retenait qu'`empfaenger === moi || wer === moi`. Une Ausgabe
+//  annulée par la Disposition écrit une Rückgabe dont `wer` est le Disponent
+//  et `empfaenger` est vide — invisible chez la personne qu'elle décharge,
+//  alors que le lien vit sur l'écriture (`stornoVon` / `fehlschlagVon` /
+//  `annahmeVon`) et pointe l'Ausgabe qui porte son nom.
+//
+//  Mesuré en production (TEST 4) : 9 lignes « mitgenommen », 30 pièces, zéro
+//  décharge — sous un bandeau « ✓ Alles zurückgegeben ». Un registre qui
+//  n'inscrit que les dettes n'est pas un historique, c'est une accusation.
+// ============================================================
+export function meinVerlauf(bewegungen, rueckgaben, { maId = null, maName = "", grenze = 60 } = {}) {
+  const name = clean(maName).toLowerCase();
+  if (!name && !maId) return [];
+  const meins = (b) => clean(b.empfaenger).toLowerCase() === name || clean(b.wer).toLowerCase() === name;
+  const scans = (bewegungen || []).filter(meins);
+  const meineAusgaben = new Set(scans.filter((b) => b.typ === "ausgabe").map((b) => b.id));
+  // Ce qui me DÉCHARGE m'appartient aussi, quel que soit l'auteur de l'écriture.
+  const entlastung = (bewegungen || []).filter((b) => b.typ === "rueckgabe" && !meins(b)
+    && [b.stornoVon, b.fehlschlagVon, b.annahmeVon].some((ref) => ref && meineAusgaben.has(ref)));
+  const pruefungen = (rueckgaben || [])
+    .filter((r) => (maId && r.maId === maId) || (name && clean(r.maName).toLowerCase() === name))
+    .map((r) => ({ ...r, id: `pruefung:${r.id}`, typ: "pruefung", ts: r.pruefTs || r.createdAt }));
+  return [...scans, ...entlastung, ...pruefungen]
+    .sort((a, b) => String(b.ts).localeCompare(String(a.ts))).slice(0, grenze);
+}
+
 // ---------- Alerte Einsatzplaner : matériel planifié absent / insuffisant au Lager ----------
 //  « quand l'EZ-Planner programme un matériel qui n'est pas dans le Lager, une
 //  alerte lui dit qu'il n'y est pas ». Compare le plan (b.mat) à l'inventaire

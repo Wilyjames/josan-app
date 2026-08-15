@@ -15,7 +15,7 @@ import { QrCode } from "../../../components/QrCode.jsx";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { matDeepLink } from "../../../lib/qr.js";
 import { useMaterial } from "../hooks.js";
-import { meinMaterial, artikelStand, matArtikelCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitDraussen } from "../logic.js";
+import { meinMaterial, meinVerlauf, artikelStand, matArtikelCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitDraussen } from "../logic.js";
 import MaterialScan from "./MaterialScan.jsx";
 
 // Bloc 2 (mission 48) : dans le scan du matériel, JAMAIS un nom de Baustelle
@@ -84,14 +84,28 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
   const pruefung = useMemo(() => rueckgaben.filter((r) => r.status === "pruefung"
     && (r.maId === maId || clean(r.maName).toLowerCase() === clean(maName).toLowerCase())), [rueckgaben, maId, maName]);
   const baustellenAnzahl = useMemo(() => new Set(mein.map((m) => m.baustelle)).size, [mein]);
-  const verlauf = useMemo(() => {
-    const name = clean(maName).toLowerCase();
-    const scans = bewegungen.filter((b) => clean(b.empfaenger).toLowerCase() === name || clean(b.wer).toLowerCase() === name);
-    const pruefungen = rueckgaben.filter((r) => r.maId === maId || clean(r.maName).toLowerCase() === name).map((r) => ({
-      ...r, id: `pruefung:${r.id}`, typ: "pruefung", ts: r.pruefTs || r.createdAt,
-    }));
-    return [...scans, ...pruefungen].sort((a, b) => String(b.ts).localeCompare(String(a.ts))).slice(0, 60);
-  }, [bewegungen, rueckgaben, maId, maName]);
+  // ============================================================
+  //  15.08 · DÉFAUT n°157 — UN REGISTRE À SENS UNIQUE.
+  //
+  //  Mesuré en production (TEST 4) : « MEIN VERLAUF (9) » listait NEUF
+  //  « mitgenommen » — 30 pièces — et pas une seule décharge, alors que le
+  //  bandeau du haut disait « ✓ Alles zurückgegeben · 0 Teile bei dir ». Les
+  //  deux étaient vrais séparément et se contredisaient à l'écran : ce qui
+  //  CHARGE la personne s'inscrivait chez elle, ce qui la DÉCHARGE non.
+  //
+  //  Quand la Disposition annule une Ausgabe (Storno) ou la déclare
+  //  fehlgeschlagen, l'app écrit une Rückgabe compensatoire — mais `wer` est
+  //  alors le Disponent et `empfaenger` reste vide : le filtre « moi »
+  //  (empfaenger === moi || wer === moi) ne la voyait jamais. Le lien existait
+  //  pourtant sur l'écriture : `stornoVon` / `fehlschlagVon` / `annahmeVon`
+  //  pointent l'Ausgabe, qui porte mon nom. Une valeur que personne ne lisait.
+  //
+  //  Conséquence réelle : si on lui demande où sont les dix cônes, son
+  //  téléphone montre qu'il les a pris — et rien d'autre. La preuve de sa
+  //  décharge n'existait que dans le journal de la Disposition.
+  // ============================================================
+  const verlauf = useMemo(() => meinVerlauf(bewegungen, rueckgaben, { maId, maName }),
+    [bewegungen, rueckgaben, maId, maName]);
 
   const [scan, setScan] = useState(false);
   const [vorschau, setVorschau] = useState(null); // { name, type, data } → DateiVorschau
@@ -232,9 +246,17 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
               <div className="ma-mat-history-row" key={b.id}>
                 <span className={b.typ === "ausgabe" ? "raus" : "rein"}>{b.typ === "rueckgabe" ? "↩" : b.typ === "pruefung" ? "✓" : "➡"}</span>
                 <div><b>{(inventar.find((x) => x.id === b.artikelId) || {}).name || b.artikelId}</b>
-                  <small>{tt(b.typ === "rueckgabe" ? "zurückgebracht" : b.typ === "pruefung"
+                  <small>{tt(b.typ === "rueckgabe"
+                    ? (b.quelle === "storno" ? "Ausgabe storniert"
+                      : b.quelle === "fehlschlag" ? "Ausgabe fehlgeschlagen" : "zurückgebracht")
+                    : b.typ === "pruefung"
                     ? (b.status === "akzeptiert" ? "Rückgabe akzeptiert" : b.status === "abgelehnt" ? "Rückgabe abgelehnt" : "Rückgabe in Prüfung")
                     : "mitgenommen")} · {b.baustelle || "—"}</small>
+                  {/* n°157 : une Ausgabe annulée le DIT — et dit pourquoi (règle du 09.08 :
+                      un refus exige son motif). Le motif vit déjà sur l'écriture. */}
+                  {b.typ === "ausgabe" && (b.storniert || b.fehlgeschlagen) &&
+                    <small className="ma-mat-history-storno">⊘ {tt(b.storniert ? "storniert" : "fehlgeschlagen")}
+                      {(b.storniertGrund || b.fehlgeschlagenGrund) ? ` · ${b.storniertGrund || b.fehlgeschlagenGrund}` : ""}</small>}
                   {b.pruefer && <small>{tt("Prüfer")}: <b>{b.pruefer}</b>{b.pruefNotiz ? ` · ${b.pruefNotiz}` : ""}</small>}
                   {b.fotoId && <DokumentLink fileId={b.fotoId} name={b.fotoName || tt("Foto öffnen")} onOpen={setVorschau} />}</div>
                 {(b.zustand || b.notiz) && <small className="ma-mat-history-doc">
