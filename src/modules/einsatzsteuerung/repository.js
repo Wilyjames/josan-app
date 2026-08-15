@@ -27,7 +27,8 @@
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
-import { matrixSchreiben, distanzSchluessel, adresseAktualisieren } from "./logic.js";
+import { matrixSchreiben, distanzSchluessel, adresseAktualisieren,
+  baremWechsel } from "./logic.js";
 
 export const DISTANZ_KEY = "state:distanzmatrix";
 export const DISTANZ_QK = ["einsatzsteuerung", "distanzmatrix"];
@@ -43,6 +44,52 @@ const invalidiere = () => {
     queryClient.invalidateQueries({ queryKey: ["verwaltung"] });
   } catch { /* hors React */ }
 };
+
+// ============================================================
+//  L'HISTORIQUE DES BARÈMES — `state:bareme`.
+//
+//  `baremAnzeige([])` affichait « Kein Barème hinterlegt » parce que la liste
+//  était vide EN DUR : je la passais littéralement, faute d'endroit où la
+//  ranger. Le bandeau disait donc la vérité — mais une vérité qui ne pouvait
+//  jamais changer, ce qui est une autre façon de ne rien dire.
+//
+//  Un historique, pas un réglage courant : U7.2 exige qu'un changement de
+//  barème ne s'applique qu'aux FUTURES propositions. Écraser une valeur
+//  unique effacerait le passé ; on empile, et `baremAm(historie, jour)` rend
+//  celui qui valait CE jour-là.
+// ============================================================
+export const BAREM_KEY = "state:bareme";
+export const BAREM_QK = ["einsatzsteuerung", "bareme"];
+
+const _bareme = {
+  async lesen() {
+    const s = await sGet(BAREM_KEY, {});
+    return Array.isArray(s.historie) ? s.historie : [];
+  },
+
+  /** Enregistre un changement. `baremWechsel` refuse sans auteur ni date —
+   *  « un classement qui change sans qu'on puisse dire qui l'a décidé n'est
+   *  pas défendable devant la personne qu'il déclasse ». On ne contourne pas
+   *  ce refus : on le remonte tel quel. */
+  async wechseln({ nach, wer, abIso }, akteur) {
+    const historie = await _bareme.lesen();
+    const von = historie.length ? historie[historie.length - 1] : null;
+    const r = baremWechsel({ von, nach, wer, abIso });
+    if (!r.ok) return r;
+    // UN CHANGEMENT SANS EFFET S'ENREGISTRE QUAND MÊME, marqué comme tel.
+    // Quelqu'un a bien fait le geste ; le taire donnerait à croire que
+    // personne n'a essayé, et c'est le genre de trou qu'on ne comble jamais
+    // après coup.
+    await sSet(BAREM_KEY, { historie: [...historie, r.eintrag] });
+    await logEreignis({ domaene: "einsatzsteuerung", aktion: "barem_gewechselt",
+      akteur, ref: r.eintrag.baremId, details: r.eintrag });
+    invalidiere();
+    return r;
+  },
+};
+
+export const baremRepository =
+  seriellesRepository(BAREM_KEY, _bareme, { nurLesen: ["lesen"] });
 
 const _roh = {
   /** La matrice entière, telle que `matrixLesen` l'attend. */

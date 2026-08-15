@@ -62,7 +62,16 @@ describe("U7.1 — un seul moteur, plusieurs jeux de poids", () => {
 
   it("F3 · `Günstig` durcit le coût, et SEULEMENT le coût", () => {
     const g = gewichteFuer(STRATEGIE.GUENSTIG);
-    expect(g.satz, "le tarif pese trois fois plus").toBe(GEWICHT.satz * 3);
+    // CE BANC ENCODAIT LA BAVURE. Il comparait a `GEWICHT.satz * 3`, c'est-a-
+    // dire au resultat de LA MEME multiplication flottante — donc il passait
+    // pendant que la table portait `-1.7999999999999998`, et il l'aurait
+    // protege indefiniment.
+    //
+    // Une assertion « la valeur egale sa formule » ne peut rien dire de la
+    // formule. On compare desormais a la valeur ARRONDIE, et l'intention
+    // (« trois fois plus lourd ») reste ecrite juste en dessous.
+    expect(g.satz, "le tarif pese trois fois plus")
+      .toBe(Math.round(GEWICHT.satz * 3 * 1000) / 1000);
     expect(g.satz).toBeLessThan(GEWICHT.satz);        // plus negatif
     // tout le reste est intact — une strategie « moins chere » ne doit pas
     // relacher les avertissements ni la charge en passant.
@@ -132,6 +141,29 @@ describe("U7.1 — un seul moteur, plusieurs jeux de poids", () => {
     // …et les jeux predefinis ne se laissent pas modifier par l'appelant
     const g = gewichteFuer(STRATEGIE.GUENSTIG); g.satz = 999;
     expect(strategieGewichte()[STRATEGIE.GUENSTIG].satz, "la table est protegee")
-      .toBe(GEWICHT.satz * 3);
+      .toBe(Math.round(GEWICHT.satz * 3 * 1000) / 1000);
+  });
+
+  it("F-PROPRE - aucun poids ne porte de bavure de virgule flottante", () => {
+    // MESURE A L ECRAN, pas une precaution abstraite : la trace d un
+    // changement de bareme affichait « satz -1.7999999999999998 → -0.6 ».
+    //
+    // Cette trace existe pour etre relue six mois plus tard par quelqu un qui
+    // conteste un classement. Un nombre pareil se lit comme un bug, et
+    // discredite tout ce qui l entoure. Pire : `baremId` est DERIVE des
+    // valeurs — l empreinte portait la bavure, donc deux baremes identiques
+    // au millieme pouvaient recevoir des identifiants differents.
+    //
+    // Le banc verifie TOUTES les strategies, pas seulement celle qui a rate :
+    // le defaut vient d une multiplication, et toute strategie future qui en
+    // fera une retombera dedans.
+    const table = strategieGewichte();
+    for (const [nom, g] of Object.entries(table)) {
+      for (const [k, v] of Object.entries(g)) {
+        expect(typeof v, `${nom}.${k}`).toBe("number");
+        const arrondi = Math.round(v * 1000) / 1000;
+        expect(v, `${nom}.${k} porte une bavure : ${v}`).toBe(arrondi);
+      }
+    }
   });
 });

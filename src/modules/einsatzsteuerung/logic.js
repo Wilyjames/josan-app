@@ -3087,7 +3087,17 @@ export const gewichteBasis = () => ({ ...GEWICHT, bereitsGeplant: 0 });
 export const strategieGewichte = () => ({
   [STRATEGIE.AUSGEWOGEN]: gewichteBasis(),
   // Le cout pese davantage — le tarif horaire, pas le reste.
-  [STRATEGIE.GUENSTIG]: { ...gewichteBasis(), satz: GEWICHT.satz * 3 },
+  // ARRONDI A LA SOURCE, pas a l'affichage. `-0.6 * 3` vaut
+  // `-1.7999999999999998` en virgule flottante. Mesure a l'ecran : la trace
+  // d'un changement de bareme affichait « satz -1.7999999999999998 → -0.6 ».
+  //
+  // Ce n'est pas un detail cosmetique. Cette trace existe pour etre relue six
+  // mois plus tard par quelqu'un qui conteste un classement — et un nombre
+  // pareil se lit comme un bug, donc discredite tout ce qui l'entoure. Pire :
+  // `baremId` est DERIVE des valeurs, donc l'empreinte portait la bavure.
+  //
+  // Arrondir a l'affichage aurait laisse la valeur sale en base et l'ID avec.
+  [STRATEGIE.GUENSTIG]: { ...gewichteBasis(), satz: Math.round(GEWICHT.satz * 3 * 1000) / 1000 },
   // Preferer qui est deja la : moins de confirmations a redemander, moins de
   // vies bousculees. C'est le seul jeu qui utilise le poids neuf.
   [STRATEGIE.WENIGSTE_AENDERUNGEN]: { ...gewichteBasis(), bereitsGeplant: 120 },

@@ -1,6 +1,9 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Barème nicht gespeichert": "barème non enregistré",
+    "ohne Wirkung": "sans effet",
+    "zuletzt geändert": "dernier changement",
     "Insassen": "occupants",
     "Kopf": "pers.",
     "Personen-Befund nicht angefordert": "constat par personne non demandé",
@@ -4312,6 +4315,9 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Barème nicht gespeichert": "ranking scale not saved",
+    "ohne Wirkung": "no effect",
+    "zuletzt geändert": "last changed",
     "Insassen": "occupants",
     "Kopf": "head",
     "Personen-Befund nicht angefordert": "per-person finding not requested",
@@ -8623,6 +8629,9 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Barème nicht gespeichert": "ölçek kaydedilmedi",
+    "ohne Wirkung": "etkisiz",
+    "zuletzt geändert": "son değişiklik",
     "Insassen": "yolcular",
     "Kopf": "kişi",
     "Personen-Befund nicht angefordert": "kişi bazında bulgu istenmedi",
@@ -12934,6 +12943,9 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Barème nicht gespeichert": "skala nie zapisana",
+    "ohne Wirkung": "bez efektu",
+    "zuletzt geändert": "ostatnia zmiana",
     "Insassen": "pasażerowie",
     "Kopf": "osoba",
     "Personen-Befund nicht angefordert": "ustalenie na osobę nie żądane",
@@ -17245,6 +17257,9 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Barème nicht gespeichert": "barem nesalvat",
+    "ohne Wirkung": "fără efect",
+    "zuletzt geändert": "ultima modificare",
     "Insassen": "ocupanți",
     "Kopf": "persoană",
     "Personen-Befund nicht angefordert": "constatare pe persoană nesolicitată",

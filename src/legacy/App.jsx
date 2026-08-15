@@ -28,7 +28,7 @@ import OfflineLeiste from "../components/OfflineLeiste.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";
 // U0.1 — l'identifiant sur la Schicht. Le monolithe n'appelle que : il ne
 // décide ni quel identifiant écrire, ni comment lire une cellule ancienne.
-import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , scoreBeitraege , schichtKosten, kostenText, kostenZeilen, LAGE , optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, ACHSE, ACHSE_LABEL , aktion, AKTION_ART, simulationAnlegen, simulationMarkieren, uebernahmePlan, uebernahmeBericht, nurLesefaehigkeiten , STRATEGIE, STRATEGIE_LABEL, gewichteFuer , gewichteBasis , verbrauchJe100, kraftstoffKosten, planungsDistanz, MATRIX_ART , optimierungVorschlag, optimierungenEinzeln, optimierungText , korrekturFaktor, korrekturText , benachrichtigungenBuendeln, benachrichtigungText , systematikText, distanzAnzeige , optimierungAnnehmen, optimierungAblehnen  , vorschlagFestschreiben , systematikOhnePersonenurteil , fahrtKostenTeilen, streckenSumme, KOSTEN_LABEL, KOSTEN_ART, lageText } from "../modules/einsatzsteuerung/logic.js";
+import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , scoreBeitraege , schichtKosten, kostenText, kostenZeilen, LAGE , optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, ACHSE, ACHSE_LABEL , aktion, AKTION_ART, simulationAnlegen, simulationMarkieren, uebernahmePlan, uebernahmeBericht, nurLesefaehigkeiten , STRATEGIE, STRATEGIE_LABEL, gewichteFuer , gewichteBasis , verbrauchJe100, kraftstoffKosten, planungsDistanz, MATRIX_ART , optimierungVorschlag, optimierungenEinzeln, optimierungText , korrekturFaktor, korrekturText , benachrichtigungenBuendeln, benachrichtigungText , systematikText, distanzAnzeige , optimierungAnnehmen, optimierungAblehnen  , vorschlagFestschreiben , systematikOhnePersonenurteil , fahrtKostenTeilen, streckenSumme, KOSTEN_LABEL, KOSTEN_ART, lageText , baremWechselText } from "../modules/einsatzsteuerung/logic.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";
@@ -80,7 +80,7 @@ import { abwesenheitsImpakt, schichtAenderungsImpakt } from "../lib/impakt.js";
 // n°92 : la démo respecte TOUTES les fonctionnalités — seeds des modules
 // qui restaient vides au banc (Unterkunft, Fahrgemeinschaft, Büro, LN-Klärung).
 import { seedeDemoUnterkunft } from "../modules/unterkunft/repository.js";
-import { distanzRepository, DISTANZ_QK } from "../modules/einsatzsteuerung/repository.js";
+import { distanzRepository, DISTANZ_QK, baremRepository, BAREM_QK } from "../modules/einsatzsteuerung/repository.js";
 import SaatPanel from "../modules/einsatzsteuerung/components/SaatPanel.jsx";
 import GeoLauf from "../modules/einsatzsteuerung/components/GeoLauf.jsx";
 import { saatSichtbar } from "../modules/einsatzsteuerung/saat.js";
@@ -2001,6 +2001,12 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // de MAGASIN. Six unites inertes pour un champ qui n'existait pas.
   const distQ=useQuery({queryKey:DISTANZ_QK,queryFn:()=>distanzRepository.lesen()});
   const distanzMatrix=distQ.data||{};
+  // U7.4 · L'HISTORIQUE DES BAREMES. Je passais `baremAnzeige([])` — une liste
+  // vide EN DUR, faute d'endroit ou la ranger. Le bandeau disait donc vrai,
+  // mais une verite qui ne pouvait jamais changer : c'est une autre facon de
+  // ne rien dire.
+  const baremQ=useQuery({queryKey:BAREM_QK,queryFn:()=>baremRepository.lesen()});
+  const baremHistorie=baremQ.data||[];
   const ukZuordQ=useQuery({queryKey:["unterkunft","zuordnungen"],
     queryFn:()=>unterkunftZuordnungRepository.liste()});
   const ukZuordnungen=ukZuordQ.data||[];
@@ -2265,7 +2271,21 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // E7 · U7.1-U7.3 BRANCHEES — LA STRATEGIE DE CLASSEMENT.
   // Le defaut reste `AUSGEWOGEN`, dont les poids SONT `GEWICHT` : tant que
   // personne ne choisit, aucun classement existant ne bouge d'un rang.
-  const[strategie,setStrategie]=useState(STRATEGIE.AUSGEWOGEN);
+  // LA STRATEGIE ACTIVE VIENT DE L'HISTORIQUE, PAS D'UN ETAT DE SESSION.
+  //
+  // Defaut que je viens de creer et de mesurer : l'historique est persiste,
+  // `strategie` etait un `useState`. Apres rechargement, le bandeau annoncait
+  // « Günstig · seit … » (lu dans l'historique) pendant que l'assistant
+  // classait en Ausgewogen (l'etat local remis a son defaut). L'ecran mentait
+  // sur ce qui pilote l'ordre — le defaut exact que E2 avait ferme sur
+  // l'etoile, reintroduit par la porte d'a cote.
+  //
+  // Un bareme est une DECISION D'ENTREPRISE, pas une preference d'onglet :
+  // il se lit la ou il est ecrit. `baremAnzeige` rend celui qui vaut
+  // aujourd'hui ; le selecteur ne fait que proposer d'en enregistrer un autre.
+  const baremHeute=useMemo(()=>baremAnzeige(baremHistorie,isoDay(new Date())),
+    [baremHistorie]);
+  const strategie=baremHeute.strategie||STRATEGIE.AUSGEWOGEN;
   const gewichte=useMemo(()=>gewichteFuer(strategie),[strategie]);
   // U1.2 — LE CONTEXTE DE PLANIFICATION, CONSTRUIT UNE FOIS.
   // Place ICI, au-dessus du retour anticipe : c'est le dernier endroit ou un
@@ -3652,10 +3672,18 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       wi={wi} updateWeek={updateWeek} ist={ist} setIst={setIst}
       qualis={qualis} setQualis={setQualis} toast={toast}/>}
     {(()=>{
-      const b=baremAnzeige([],isoDay(new Date()),tt);
+      const b=baremAnzeige(baremHistorie,isoDay(new Date()),tt);   // meme source que `strategie`
+      const dernier=baremHistorie.length?baremHistorie[baremHistorie.length-1]:null;
       return(<div className="geld-banner no-print" style={{display:"flex",flexWrap:"wrap",gap:8,alignItems:"center"}}>
         <b>{tt("Barème")}</b>
         <span className="fns" style={{color:C.slate}}>{b.text}</span>
+        {/* U7.4 · LE DERNIER CHANGEMENT, EN CLAIR. `baremWechselText` dit ce
+            qui a REELLEMENT bouge, poids par poids — et « keine Auswirkung
+            auf die Reihenfolge » quand le geste n'a rien change. Un
+            historique qui se remplit de changements sans effet ne se relit
+            plus, et c'est celui-la qu'on consulte le jour d'une contestation. */}
+        {dernier&&<span className="wchip" title={baremWechselText(dernier,tt)}>
+          {dernier.ohneWirkung?tt("ohne Wirkung"):tt("zuletzt geändert")}</span>}
         {/* U7.1/U7.3 : la strategie change les POIDS, jamais les INTERDITS.
             `STRATEGIE_UNANTASTBAR` nomme ce qu'elle ne peut pas toucher — la
             porte (`darfEingeplantWerden`), ses motifs, et le poids du titre.
@@ -3664,7 +3692,15 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             pourrait desserrer un verrou ne serait pas une strategie, ce
             serait une derogation — et une derogation se signe. */}
         <select className="k2-in" value={strategie}
-          onChange={e=>setStrategie(e.target.value)}
+          onChange={e=>{const v=e.target.value;
+            // ON ENREGISTRE LE GESTE, pas seulement son effet. `baremWechsel`
+            // refuse sans auteur ni date — « un classement qui change sans
+            // qu'on puisse dire qui l'a decide n'est pas defendable devant la
+            // personne qu'il declasse ». On ne contourne pas ce refus.
+            baremRepository.wechseln({nach:{strategie:v,gewichte:gewichteFuer(v)},
+              wer:drole||"dispo",abIso:isoDay(new Date())},drole||"dispo")
+              .then(r=>{if(!r.ok)toast(tt("Barème nicht gespeichert"),"warn");})
+              .catch(err=>console.warn("[barem]",err));}}
           title={tt("Ändert nur die Reihenfolge der Vorschläge — nie die Sperren")}>
           {[STRATEGIE.AUSGEWOGEN,STRATEGIE.GUENSTIG,STRATEGIE.WENIGSTE_AENDERUNGEN]
             .map(k=><option key={k} value={k}>{tt(STRATEGIE_LABEL[k])}</option>)}
