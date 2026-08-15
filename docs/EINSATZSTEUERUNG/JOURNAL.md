@@ -3790,3 +3790,81 @@ a déjà écarté la clé du verrou, donc le score ne peut pas la voir. La
 protection n'est pas rejouée au moteur — elle n'a pas besoin de l'être.
 
 **Banc `e7-branchement-barem` : 8 cas.**
+
+## Dette ⑤ — grouper par personne doit être une décision
+
+`systematischeFehler` (U8.2) groupe par ce que l'appelant veut, et c'est
+correct : ce n'est pas à elle de décider ce qui fait sens dans l'entreprise.
+
+**Mais un seul regroupement est dangereux.** `schluesselVon: (ref) =>
+ref.mitarbeiter` produirait « Anna dépasse ses horaires de 12 % depuis 4
+mois » — une **note de personne**, calculée à partir d'écarts de
+planification, sans qu'elle le sache et sans qu'aucun humain l'ait décidé.
+
+C'est exactement ce que D1 et U2.2 ont passé une étape à empêcher : la note
+d'un Mitarbeiter doit être événementielle, datée, motivée, réversible. Une
+moyenne d'écarts n'est rien de tout ça — **et elle aurait l'air plus
+objective**, ce qui la rendrait plus difficile à contester.
+
+### Ce que je fais, et ce que je ne fais pas
+
+Je **n'interdis pas**. Une entreprise peut avoir une raison légitime de
+regarder ça, et un logiciel qui refuse sans expliquer se contourne. Mais ça
+ne doit pas pouvoir arriver **par distraction** : `ueberPersonen: true` est
+le geste explicite ; sans lui, le résultat est vide et dit pourquoi.
+
+> Une porte qu'on doit ouvrir volontairement n'empêche personne.
+> Elle empêche seulement de passer sans s'en apercevoir.
+
+Deux détails qui comptent : la détection porte sur **la clé produite**, pas
+sur le code de la fonction — une fonction obscure qui rend un nom de personne
+est aussi un jugement de personne. Et même **autorisé**, l'écran est prévenu
+de ce qu'il montre.
+
+**Banc `dette5` : 8 cas**, dont F8 : un regroupement écarté ne rend **aucun**
+chiffre, pas même partiel — un « 12 % » qui s'échappe est déjà le jugement
+qu'on voulait empêcher.
+
+## Dette ④ — D1 basculée : l'étoile quitte le score
+
+L'★ manuelle 0–5, pondérée ×8, a quitté `kandidatScore` **et**
+`scoreBeitraege`. La note **événementielle** 0–100 la remplace, à 0,4 point
+par point — même amplitude, mais construite sur des faits datés, motivés et
+réversibles (art. 22 RGPD).
+
+Elle arrive par `ctx.zuverlaessigkeit`, **déjà calculée**, parce que la règle
+de couverture (U2.3) dépend du **groupe comparé** : sous 50 % de candidats
+notés, la dimension s'éteint — sinon celui dont on ne sait rien passerait
+devant celui qui a un incident documenté.
+
+### La mesure qui rend la bascule sûre
+
+U2.4, sur les 69 Mitarbeiter réels : **0 étoile renseignée (0 %)**,
+**3 événements de notation (4,3 %)**. L'ancien terme multipliait zéro pour
+tout le monde ; la nouvelle dimension est **éteinte** sous le seuil.
+
+**La bascule ne change donc aucun classement aujourd'hui.** Elle change ce
+qui se passera quand les données arriveront.
+
+### Deux bancs ont protesté, et ils avaient raison tous les deux
+
+**① `u2-1 F1/F7`** : divergence de **36 points** entre les deux
+implémentations, dès que j'ai basculé la première. 4,5 ★ × 8 — exactement
+l'ancien terme. Le banc de U2.1, écrit trois étapes plus tôt pour garder deux
+implémentations d'accord, a fait précisément ce pour quoi il existait.
+
+**② `szenario.17`** : « il classe par disponibilité déclarée, **note**, prix
+et proximité ». L'assertion est juste, et l'exigence n'a pas changé — c'est
+ce que « note » **désigne** qui a changé. Le scénario alimentait des étoiles ;
+il alimente désormais la note événementielle, et son commentaire dit
+pourquoi.
+
+*Un banc qui encode une exigence ne se corrige pas pour le faire passer : on
+regarde d'abord si c'est l'exigence ou son entrée qui a bougé.* Ici, l'entrée.
+
+### Ce que la bascule laisse derrière
+
+`GEWICHT.note = 8` **n'est plus lu par aucun scoreur** — seul
+`bascheVergleich` (U2.4) le lit encore, pour comparer les deux mondes. La
+constante reste, et `u2-1 F4` la fige toujours : c'est voulu, U2.2 disait que
+les anciennes étoiles restent **lisibles** et cessent simplement de peser.

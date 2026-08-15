@@ -27,7 +27,7 @@ identifiant sur 11 sites).
 
 | | |
 |---|---|
-| Suite | **6797 tests / 411 fichiers, 0 échec** · `LINT_EXIT=0` |
+| Suite | **6805 tests / 412 fichiers, 0 échec** · `LINT_EXIT=0` |
 | i18n | 8/8, ni trou ni doublon |
 | Prod | build **`BY6u_g-V`**, `https://josan-cockpit.de` |
 | Commit | `f74906f` (U4.2) · branche `v2-socle` · arbre propre |
@@ -68,6 +68,15 @@ identifiant sur 11 sites).
 - **n°155** — les Scheine lus par identifiant sur les 11 sites. J'en avais
   écrit le sens **à l'envers** : le danger n'était pas de proposer un
   non-qualifié, c'était d'**effacer un qualifié**, en silence.
+- **D1 basculée (dette 4)** — l'★ manuelle a quitté `kandidatScore` **et**
+  `scoreBeitraege` ; la note événementielle la remplace sous la règle de
+  couverture. **Aucun classement ne bouge aujourd'hui** (0 ★ renseignée sur
+  69, dimension éteinte à 4,3 % de couverture). Le lint a confirmé la bascule
+  en signalant `noten` devenu inutilisé dans les deux scoreurs.
+- **Le jugement de personne (dette 5)** — `systematikOhnePersonenurteil`
+  écarte un regroupement par personne tant que `ueberPersonen: true` n'est pas
+  passé, et le dit. *Une porte qu'on doit ouvrir volontairement n'empêche
+  personne ; elle empêche de passer sans s'en apercevoir.*
 - **Le branchement du barème (E7)** — `kandidatScore` et `scoreBeitraege`
   acceptent un jeu de poids ; le défaut reste `GEWICHT`, donc **aucun
   classement n'a bougé**. Les deux implémentations sont vérifiées d'accord
@@ -88,16 +97,7 @@ identifiant sur 11 sites).
 3. **G11 · point de veille** : ~8 % des frappes dépassent 50 ms (59–66 ms),
    médiane 25–28. Présent depuis E1, **pas aggravé, pas résolu**.
 
-4. **`kandidatScore` lit toujours l'★ inerte.** La bascule D1 est écrite
-   (U2.2) mais non branchée. Mesure de U2.4 : **0 ★ renseignée sur 69
-   Mitarbeiter** — donc la bascule est sans risque aujourd'hui, et sans effet
-   non plus. **Le blocage est une question de données, pas de code.**
-
-5. **Condition d'entrée de E8** : `systematischeFehler` groupe par ce que
-   l'appelant veut. Grouper par **personne** produirait « Anna dépasse ses
-   horaires de 12 % » — une note de personne calculée en douce, exactement ce
-   que D1 et U2.2 ont passé une étape à empêcher. Ça doit rester une décision
-   explicite.
+*(Les dettes 4 et 5 sont fermées — voir « ✅ Fermées » ci-dessus.)*
 
 ## CE QUE E2 A LAISSÉ, ET CE QUE ÇA VEUT DIRE
 

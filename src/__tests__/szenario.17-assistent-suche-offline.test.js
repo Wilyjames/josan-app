@@ -81,15 +81,31 @@ describe("17A — l'assistant du Einsatzleiter : qui propose-t-il, et pourquoi",
   it("il classe par disponibilité déclarée, note, prix et proximité — dans cet ordre d'importance", () => {
     const sd = macheSd();
     const week = macheWoche();
-    const ctx = { sd, noten: sd.noten, verfuegbar: () => "" };
+    // D1 BASCULEE (dette 4) — « la note » ne veut plus dire l'ETOILE MANUELLE.
+    //
+    // L'exigence de ce scenario n'a pas change : l'assistant classe par
+    // disponibilite, NOTE, prix et proximite. Ce qui a change, c'est ce que
+    // « note » designe — l'etoile 0-5 saisie a la main a quitte le score, et
+    // la note 0-100 EVENEMENTIELLE (module notation) l'a remplacee, a 0,4
+    // point par point : meme amplitude, mais construite sur des faits dates,
+    // motives et reversibles (art. 22 RGPD).
+    //
+    // Elle arrive par `ctx.zuverlaessigkeit`, deja calculee, parce que la
+    // regle de couverture (U2.3) depend du GROUPE compare : sous 50 % de
+    // candidats notes, la dimension s'eteint — sinon celui dont on ne sait
+    // rien passerait devant celui qui a un incident documente.
+    const zuv = (werte) => ({ aktiv: true, median: 100, werte });
+    const ctx = { sd, noten: sd.noten, verfuegbar: () => "",
+      zuverlaessigkeit: zuv({ [BERND.id]: 90, [DIRK.id]: 40 }) };
 
     // ① toutes choses égales, la BONNE NOTE passe devant
     expect(kandidatScore(BERND.name, ctx, { funktion: "150 SA" }),
-      "① Bernd (note 4) devant Dirk (note 1)")
+      "① Bernd (note 90/100) devant Dirk (note 40/100)")
       .toBeGreaterThan(kandidatScore(DIRK.name, ctx, { funktion: "150 SA" }));
 
     // ② à note égale, le MOINS CHER passe devant
-    const ctxNote = { sd, noten: { [ANNA.id]: 4, [BERND.id]: 4 }, verfuegbar: () => "" };
+    const ctxNote = { sd, noten: { [ANNA.id]: 4, [BERND.id]: 4 }, verfuegbar: () => "",
+      zuverlaessigkeit: zuv({ [ANNA.id]: 80, [BERND.id]: 80 }) };
     expect(kandidatScore(BERND.name, ctxNote, { funktion: "150 SA" }),
       "② Bernd 18 €/h devant Anna 25 €/h")
       .toBeGreaterThan(kandidatScore(ANNA.name, ctxNote, { funktion: "150 SA" }));

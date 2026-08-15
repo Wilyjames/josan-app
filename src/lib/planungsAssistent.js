@@ -20,7 +20,7 @@ import { weekEinsaetze } from "./woche.js";
 import { naehe, NAEHE_BONUS } from "./geo.js";
 import { funktionsCode } from "./funktionen.js";
 // U0.2 : LA porte de la couche A. L'assistant ne rejuge rien — il demande.
-import { darfEingeplantWerden, expiredCerts } from "../modules/einsatzsteuerung/logic.js";
+import { darfEingeplantWerden, expiredCerts, notenBeitrag } from "../modules/einsatzsteuerung/logic.js";
 
 // ------------------------------------------------------------
 //  Avertissements (JAMAIS bloquants) : certificats expirés + ArbZG
@@ -182,10 +182,34 @@ export const GEWICHT = {
 export function kandidatScore(name, ctx = {}, { datum = null, tag = null, funktion = null,
   adresse = null, gewichte = null, bereitsGeplant = false } = {}) {
   const G = gewichte || GEWICHT;
-  const { sd = {}, noten = {}, monatsMinuten = {}, wochenMinuten = {},
+  // `noten` (l ancienne etoile) N EST PLUS LU : D1 l a sortie du score. Le
+  // lint l a signale des la bascule — c est la preuve qu elle est reelle et
+  // pas doublee. Les appelants peuvent continuer a le passer : il est
+  // simplement ignore, comme U2.2 le prevoyait (« lisible, sans peser »).
+  const { sd = {}, monatsMinuten = {}, wochenMinuten = {},
     qualis = [], arbzg = {}, verfuegbar = () => "" } = ctx;
   const m = maByName(sd, name);
-  const note = m ? +(noten[m.id] || 0) : 0;
+  // DETTE 4 / D1 BASCULEE — L ETOILE MANUELLE QUITTE LE SCORE.
+  //
+  // `noten` est l ancienne etoile 0-5, saisie a la main, ponderee x8. D1 la
+  // remplace par la note EVENEMENTIELLE 0-100 (module notation), a 0,4 point
+  // par point — meme amplitude, mais construite sur des faits dates et
+  // reversibles (art. 22 RGPD).
+  //
+  // La dimension arrive DEJA CALCULEE par l appelant, parce qu elle depend
+  // du groupe compare : U2.3 l eteint quand moins de la moitie des candidats
+  // ont une note exploitable — sinon celui dont on ne sait rien passerait
+  // devant celui qui a un incident documente.
+  //
+  // MESURE AVANT BASCULE (U2.4, sur les 69 Mitarbeiter reels) : 0 etoile
+  // renseignee (0 %), 3 evenements de notation (4,3 %). L ancien terme
+  // multipliait zero pour tout le monde, et la nouvelle dimension est
+  // ETEINTE sous le seuil. La bascule ne change donc aucun classement
+  // aujourd hui — elle change ce qui se passera quand les donnees arriveront.
+  const zuv = ctx.zuverlaessigkeit || null;
+  const notenPunkte = (zuv && zuv.aktiv && m)
+    ? notenBeitrag(zuv.werte && zuv.werte[m.id] != null ? zuv.werte[m.id] : zuv.median)
+    : 0;
   const satz = m ? rateFor(sd, m.id, funktion) : 0;
   const wl = monatsMinuten[name] || 0;
   const nh = adresse ? (NAEHE_BONUS[naehe(startVon(sd, name), adresse).stufe] || 0) : 0;
@@ -199,7 +223,7 @@ export function kandidatScore(name, ctx = {}, { datum = null, tag = null, funkti
   return (verfuegbar(name) === "plus" ? G.willArbeiten : 0)
     + schein
     + nh
-    + note * G.note
+    + notenPunkte
     + satz * G.satz
     + wl * G.monatsLast
     + exp * G.zertifikatExpiriert

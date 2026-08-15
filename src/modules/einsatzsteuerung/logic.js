@@ -1014,7 +1014,8 @@ export function meineAngaben(kontext, ma, { heute = new Date() } = {}) {
 //  s'il valait zéro ou s'il n'a pas été calculé.
 // ------------------------------------------------------------
 export function scoreBeitraege(name, ctx = {}, opt = {}) {
-  const { sd = {}, noten = {}, monatsMinuten = {}, wochenMinuten = {},
+  // `noten` n est plus lu ici non plus — meme raison qu en face.
+  const { sd = {}, monatsMinuten = {}, wochenMinuten = {},
     qualis = [], arbzg = {}, verfuegbar = () => "" } = ctx;
   // E7 branchee : meme surcharge que `kandidatScore`, meme defaut. Les deux
   // implementations doivent rester d accord — u2-1 F7 le verifie sur sept
@@ -1024,7 +1025,14 @@ export function scoreBeitraege(name, ctx = {}, opt = {}) {
   const G = gewichte || GEWICHT;
 
   const m = maByName(sd, name);
-  const note = m ? +(noten[m.id] || 0) : 0;
+  // DETTE 4 / D1 BASCULEE — meme regle que `kandidatScore`, meme source.
+  // L etoile manuelle quitte le score ; la note evenementielle la remplace,
+  // sous la regle de couverture de U2.3 (calculee par l appelant, parce
+  // qu elle depend du groupe compare).
+  const zuv = ctx.zuverlaessigkeit || null;
+  const notenWert = (zuv && zuv.aktiv && m)
+    ? (zuv.werte && zuv.werte[m.id] != null ? zuv.werte[m.id] : zuv.median)
+    : null;
   const satz = m ? rateFor(sd, m.id, funktion) : 0;
   const wl = monatsMinuten[name] || 0;
   const wh = wochenMinuten[name] || 0;
@@ -1042,8 +1050,14 @@ export function scoreBeitraege(name, ctx = {}, opt = {}) {
       gewicht: SCHEIN_GEWICHT[scheinStand] || 0, punkte: SCHEIN_GEWICHT[scheinStand] || 0 },
     { code: "naehe", text: "Nähe zur Baustelle", wert: adresse ? naehe((m && m.start) || "", adresse).stufe || "" : "",
       gewicht: nh, punkte: nh },
-    { code: "note", text: "Leistungsnote", wert: note, gewicht: G.note,
-      punkte: note * G.note },
+    // La ligne reste PRESENTE meme eteinte : un terme qui disparait quand il
+    // ne joue pas rend le total inexplicable (U2.1 F5). Elle dit alors
+    // pourquoi elle vaut zero.
+    { code: "note", text: "Leistungsnote", wert: notenWert,
+      gewicht: NOTE_GEWICHT_PRO_PUNKT,
+      punkte: notenWert == null ? 0 : notenBeitrag(notenWert),
+      grund: notenWert == null
+        ? (zuv ? ABDECKUNG_AUS_TEXT : "Zuverlässigkeit nicht berücksichtigt") : "" },
     { code: "satz", text: "Stundensatz", wert: satz, gewicht: G.satz,
       punkte: satz * G.satz },
     { code: "monatsLast", text: "Minuten im Monat", wert: wl, gewicht: G.monatsLast,
@@ -3968,4 +3982,87 @@ export function optimierungAblehnen(vorschlag, { wer = "", am = "", grund = "" }
   if (!tag) return { ok: false, grund: "kein_datum" };
   return { ok: true, grund: "",
     abgelehnt: { titel: vorschlag.titel || "", wer: w, am: tag, motiv: g } };
+}
+
+// ============================================================
+//  DETTE 5 — GROUPER PAR PERSONNE DOIT ÊTRE UNE DÉCISION.
+//
+//  `systematischeFehler` (U8.2) groupe par ce que l'appelant veut : par
+//  Baustelle, par fonction, par les deux. C'est correct — ce n'est pas à
+//  elle de décider ce qui fait sens dans l'entreprise.
+//
+//  MAIS UN REGROUPEMENT EST DANGEREUX, ET UN SEUL.
+//  `schluesselVon: (ref) => ref.mitarbeiter` produirait « Anna dépasse ses
+//  horaires de 12 % depuis 4 mois » — c'est-à-dire une NOTE DE PERSONNE,
+//  calculée à partir d'écarts de planification, sans qu'elle le sache et
+//  sans qu'aucun humain l'ait décidé.
+//
+//  C'est exactement ce que D1 et U2.2 ont passé une étape entière à
+//  empêcher : la note d'un Mitarbeiter doit être ÉVÉNEMENTIELLE, datée,
+//  motivée, réversible (art. 22 RGPD). Une moyenne d'écarts n'est rien de
+//  tout ça — et elle aurait l'air plus objective, ce qui la rendrait plus
+//  difficile à contester.
+//
+//  CE QUE JE FAIS, ET CE QUE JE NE FAIS PAS.
+//  Je n'interdis pas. Une entreprise peut avoir une raison légitime de
+//  regarder ça, et un logiciel qui refuse sans expliquer se contourne. Mais
+//  ça ne doit pas pouvoir arriver **par distraction** : le paramètre existe,
+//  il porte un nom qui dit ce qu'il fait, et sans lui le regroupement par
+//  personne est écarté avec son motif.
+//
+//  Une porte qu'on doit ouvrir volontairement n'empêche personne. Elle
+//  empêche seulement de passer sans s'en apercevoir.
+// ------------------------------------------------------------
+
+/** Les champs d'une `ref` qui désignent une PERSONNE. Dérivés d'un seul
+ *  endroit pour qu'un champ ajouté demain n'échappe pas à la règle. */
+export const PERSONEN_FELDER = ["mitarbeiter", "maId", "name", "person", "wer"];
+
+/** Un regroupement vise-t-il une personne ? On teste la CLÉ PRODUITE contre
+ *  les valeurs personnelles de la `ref` — pas le code de la fonction, qu'on
+ *  ne peut pas lire de façon fiable. */
+export function gruppiertNachPerson(schluesselVon, refs = []) {
+  if (typeof schluesselVon !== "function") return false;
+  for (const ref of refs || []) {
+    if (!ref) continue;
+    const k = clean(schluesselVon(ref));
+    if (!k) continue;
+    for (const f of PERSONEN_FELDER) {
+      const v = clean(ref[f]);
+      if (v && k === v) return true;
+    }
+  }
+  return false;
+}
+
+/** `systematischeFehler`, mais qui refuse de juger une PERSONNE tant que
+ *  personne ne l'a décidé.
+ *
+ *  `ueberPersonen: true` est le geste explicite. Sans lui, le résultat est
+ *  vide et dit pourquoi — au lieu de produire un chiffre qui pèsera sur
+ *  quelqu'un. */
+export function systematikOhnePersonenurteil(zeilen = [], optionen = {}) {
+  const o = optionen || {};
+  const refs = (zeilen || []).map((z) => z && z.ref).filter(Boolean);
+  const vise = gruppiertNachPerson(o.schluesselVon
+    || ((ref) => clean((ref || {}).baustelle)), refs);
+
+  if (vise && !o.ueberPersonen) {
+    return {
+      befunde: [],
+      abgelehnt: true,
+      grund: "personenurteil_nicht_angefordert",
+      hinweis: "Ein Befund je Person ist eine Bewertung von Menschen — "
+        + "sie muss ausdrücklich angefordert werden",
+    };
+  }
+  return {
+    befunde: systematischeFehler(zeilen, o),
+    abgelehnt: false,
+    grund: "",
+    // Meme quand c est demande, on le DIT : un ecran qui affiche des
+    // constats par personne doit pouvoir signaler ce qu il montre.
+    ueberPersonen: !!vise,
+    hinweis: vise ? "Bewertung von Personen — ausdrücklich angefordert" : "",
+  };
 }
