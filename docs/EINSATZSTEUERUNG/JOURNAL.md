@@ -4344,3 +4344,50 @@ qu'on oublie, et celui qui compte le jour d'un contrôle.
 Six lignes, vérifiées après rechargement complet **et** en production : matrice
 `0`, `ist` `0`, aucune trace `P-*`, et les bandeaux retombés sur leurs états
 « inconnu » motivés. Le semis reste dans le dépôt, prêt à rejouer.
+
+---
+
+## U4.4 — le runner tourne, et il apprend que le problème est ailleurs
+
+Feu vert du 15.08. Le runner existait, benché, et n'avait jamais tourné.
+
+### Ce qui compte n'est pas la boucle, c'est ce qu'elle inscrit
+
+`routeKm` interroge OSRM et, en cas d'échec, retombe **silencieusement** sur la
+distance à vol d'oiseau ×1,3 — puis rend un nombre ordinaire. Les deux sortent
+du même `return`.
+
+Or `darfRanken(geschaetzt)` vaut `false`, et U4.2 exige que chaque case porte sa
+source. Utiliser `routeKm` tel quel aurait rempli la matrice de valeurs
+`gemessen` dont une partie serait devinée — **le mensonge serait entré par la
+porte d'écriture** au lieu de la porte d'affichage, et tout E4 n'aurait servi à
+rien. `holenMitQuelle()` refait donc les deux étapes séparément et nomme ce
+qu'il obtient.
+
+### L'essai réel
+
+29 trajets contre Nominatim et OSRM, un appel par seconde :
+
+> `29 / 29`, **tous** en `quelle: route` → `lage: gemessen`
+> Saarbrücken → Alzey `117 km` · Darmstadt → Alzey `65.6 km`
+> Flörsheim-Dalsheim → Alzey `16.9 km` · Kaiserslautern → Alzey `51.2 km`
+
+Aucun repli sur la ligne droite. Puis purge : 29 cases retirées, matrice à zéro.
+
+### Ce que le feu vert révèle, et qui n'était pas la question
+
+Sur les données **réelles**, le runner n'a rien à calculer :
+
+> `Entfernungs-Matrix · nichts zu berechnen`
+> `keine Baustellen-Adresse hinterlegt · 25 / 69 mit Startadresse`
+
+8 semaines, 14 chantiers, **zéro** adresse de chantier enregistrée. 25 employés
+sur 69 avec une adresse de départ. `fehlendeStrecken` exige **les deux bouts**.
+
+> On cherchait un problème de service extérieur là où il y a un problème de
+> **fiche**. Même leçon que le magasin manquant, un cran plus haut.
+
+Et mon bandeau se taisait dans ce cas (`if (!f.gesamt) return null`) — un écran
+muet aurait laissé croire que la matrice est pleine, ou que le remplissage a
+échoué. Il dit maintenant **lequel des deux bouts manque**. C'est le défaut que
+je corrige depuis ce matin, et je venais de le reproduire.
