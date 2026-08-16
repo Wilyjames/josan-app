@@ -3284,3 +3284,39 @@ chiffre inventé. À chaque fois la règle savait calculer ; c'est ce qu'elle
 regardait, ou l'endroit où elle parlait, qui était faux. Vérifier une alerte,
 ce n'est pas vérifier son calcul : c'est demander **sur quoi** elle porte,
 **pour qui**, et **où** elle s'affiche.
+
+### PISTE ÉTABLIE — défaut n°181 probable : « le texte d'aide décrit un régime qui n'est pas en vigueur »
+
+Trouvé en jouant le cas « document invalide ». L'écran `Dokumente & Scheine`
+explique, au-dessus des types :
+
+> « PFLICHT = Voraussetzung: **fehlt das Dokument** oder ist es
+> abgelaufen/ungeprüft, ist der Mitarbeiter für ALLE Funktionen gesperrt
+> (J-30/J-7 Warnung). »
+
+**Mesuré :** j'ai créé un type `P-TEST16-DOK` avec `pflicht: true`, que
+**personne** ne possède. `WER IST NICHT PLANBAR` est resté à **(0)**.
+
+Vérifié dans le code avant de conclure — et l'app a raison :
+
+    DOKUMENT_REGELN        = ["nur_abgelaufen", "auch_fehlend"]
+    DOKUMENT_REGEL_STANDARD = "nur_abgelaufen"
+
+Le blocage sur document **manquant** n'a lieu que sous le régime
+`auch_fehlend` (décision réglable du 24.07). Aucun réglage n'est enregistré en
+production, donc le régime en vigueur est `nur_abgelaufen` : seul un document
+**présent et périmé** bloque. **Sixième faux défaut évité ce soir.**
+
+**Mais l'écart, lui, est réel** : la phrase d'aide affirme le régime strict,
+sans dire qu'il est réglable ni lequel s'applique. Quelqu'un qui coche
+« Pflicht » en lisant cette phrase croira avoir posé une condition d'entrée —
+et l'absence du document ne bloquera personne. C'est une promesse d'écran que
+le réglage courant ne tient pas.
+
+À corriger au prochain tick : le texte doit dire **le régime en vigueur**, et
+dire qu'il se règle. Famille (ii) — le réglage est une valeur écrite que ce
+texte, figé en dur, ne lit pas.
+
+**Manipulation faite et défaite (I3/I4)** : le type `P-TEST16-DOK` a été créé
+puis **supprimé**. Vérifié dans le magasin — six types, comme au départ, et
+**aucun** n'est `pflicht`.
