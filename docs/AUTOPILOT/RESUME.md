@@ -1,6 +1,6 @@
 PROTOCOL=v5.4
 PHASE=P1 (TESTS 1..100, ordre strict)
-CURSOR=TEST 14 — PLANUNGS-ASSISTENT, OUVERT (moitie jouee). TESTS 9..13 CLOS.
+CURSOR=TEST 15 — ADRESSES ET ENTFERNUNGS-MATRIX. TESTS 9..14 CLOS.
 STATUS=OK — session vivante (master, mode team), Wilfrid s'est reconnecte.
   ⚠ LECON A NE PAS REFAIRE : pour forcer le nouveau chunk j'ai desenregistre
   le service worker + vide les caches ; le panneau s'est ensuite rouvert sur
@@ -28,32 +28,22 @@ REOPENED_AXES=NONE (A1..A15 pas encore ouverts — HANDOFF-2)
 OPEN_RETESTS=NONE
 STALE_PASSES=NONE. Aucun PASS reutilise pour sauter du travail ce tick.
 FLAKY_BLOCKERS=NONE
-NEXT_ACTION=Finir le TEST 14. DEJA ETABLI : les 5 criteres sont nommes a
-  l'ecran (Naehe · verfuegbar · frisch · Note · guenstig) ; le SCORE CORRESPOND
-  AU DETAIL (Gesamt -400 = somme des 9 lignes, lignes a zero conservees) ;
-  l'app DIT ce qu'elle ne peut pas calculer (« Baustellen-Adresse setzen fuer
-  Naehe », « Dimension aus — zu wenig Abdeckung » avec 0/68 et 2/68) ;
-  avertissements vus : KEIN SAKRA, KEIN FUEHRERSCHEIN, KEIN AUTO.
-  ⚠ NE PAS REFAIRE MON ERREUR : le -400 « Schein fehlt » applique a tous n'est
-  PAS un defaut — qualifikationFuer rend `unbekannt` (0) si la FONCTION n'a
-  pas d'exigence, et `fehlt` (-400) si l'exigence existe mais que la personne
-  n'a aucun titre enregistre. Ici le magasin de Nachweise est vide : penalite
-  UNIFORME, donc sans effet sur le classement. Le defaut n155 l'avait deja
-  raisonne, en commentaire.
-  RESTE A JOUER : l'ecart 69 Mitarbeiter / 68 propositions (qui, et pourquoi) ;
-  « disponible » avec ses motifs exacts ; le repos ArbZG ; la note ; le
-  classement par taux ; les actions de sortie des avertissements (« Nachweis
-  erneuern », « Person tauschen », « Schicht kuerzen ») ; « propose et n'impose
-  jamais » + la trace ; et les POIDS (Barème).
-  ⚠ Les poids ne sont PAS mesurables sur la Schicht T6-BAU-AUSFALL : toutes les
-  dimensions y valent zero, le classement est plat. Chercher une Schicht avec
-  de la matiere, ou constater que la production n'en a pas.
-  CONSTAT MAJEUR POUR WILFRID : l'assistant est bien construit mais ses ENTREES
-  sont vides — aucune adresse de chantier, 5 taux horaires pour 69 salaries,
-  aucune note, aucun Nachweis, 2 dimensions eteintes faute de couverture. Les
-  68 candidats ont le MEME score et le tri retombe sur l'alphabet.
-  OUVRIR L'ASSISTANT : cliquer une .wm-card (clic programmatique suffit) pour
-  deplier le Kasten, puis le bouton « 🧠 Assistent: N ».
+NEXT_ACTION=TEST 15 — ADRESSES ET ENTFERNUNGS-MATRIX (spec l.446+, VERBATIM) :
+  saisie des adresses dans le Stammblatt, « Adressen erfassen » pour celles qui
+  manquent, et la matrice qui nourrit l'assistant et la Fahrgemeinschaft.
+  ⭐ CE TEST EST LE CHAINON MANQUANT DU TEST 14 : l'assistant ne peut pas
+  calculer la proximite parce qu'AUCUNE adresse de chantier n'est saisie
+  (« KEINE BAUSTELLEN-ADRESSE HINTERLEGT », 25/69 avec adresse de depart).
+  ⚠⚠ LECON 52, A NE PAS REFAIRE : deux fois dans le tick precedent j'ai conclu
+  d'une ABSENCE dans un extrait. Avant d'ouvrir un defaut « la chose n'est pas
+  dite », chercher la chose PAR SON NOM dans le texte ENTIER de l'ecran
+  (indexOf sur main.innerText), jamais dans l'extrait qu'on s'est imprime.
+  TEST 14 CLOS : criteres nommes, score = son detail, ecartes nommes avec leur
+  motif (« Nicht verfuegbar · T4-MA-STORNO · SCHON EINGEPLANT »), propose sans
+  imposer (le bouton einplanen reste sur les candidats avertis). RESERVES :
+  proximite, ArbZG, note, taux et POIDS non mesurables — toutes les dimensions
+  valent zero en production, le classement est plat ; actions de sortie
+  (table REPARATUR) jamais declenchees sur les Schichten testees.
   A TRANCHER PAR WILFRID : deux salaires orphelins dans app:stammdaten
   (`22zxqsj` herite d'un retrait anterieur ; `fv4sfx5` cree par ma mesure
   d'avant-correctif). `verwaisteLohnsaetze()` sait les nommer ; je ne detruis

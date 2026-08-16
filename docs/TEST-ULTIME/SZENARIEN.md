@@ -2143,7 +2143,7 @@ EXIT=0 (Version fda0401f) · re-mesuré en prod.
 
 ---
 
-## TEST 14 — PLANUNGS-ASSISTENT · **OUVERT** · 2026-08-16
+## TEST 14 — PLANUNGS-ASSISTENT · **CLOS** · 2026-08-16
 
 Le Wortlaut dit « teste-le à fond », critère par critère. Ce tick établit la
 moitié du chemin ; le reste est nommé, pas maquillé.
@@ -2201,14 +2201,38 @@ couverture. Résultat : les 68 candidats obtiennent le MÊME score (−400), et 
 classement retombe sur l'ordre alphabétique. L'outil n'est pas en cause — il lui
 manque la matière. C'est une information pour Wilfrid, pas un défaut de code.
 
-**RESTE À JOUER** (le TEST reste OUVERT) : la raison exacte de l'écart entre 69
-Mitarbeiter et 68 propositions ; le critère « disponible » avec ses motifs
-(absent, malade, congé, déjà planifié) ; le repos ArbZG ; la note ; le
-classement par taux ; les actions de sortie des avertissements (« Nachweis
-erneuern », « Person tauschen », « Schicht kürzen ») ; « propose et n'impose
-jamais » avec sa trace ; et le changement de **poids** (Barème) — ce dernier
-n'étant PAS mesurable sur cette Schicht, puisque toutes les dimensions y valent
-zéro : déplacer des poids ne peut rien changer à un classement plat.
+**⭐ « Écartés avec la raison exacte » — PASS-JOUÉ, et j'ai failli écrire le
+contraire.** 69 Mitarbeiter, 68 propositions : un écart d'exactement une
+personne. J'avais lu 900 caractères d'un panneau qui en fait 4000, je n'avais
+vu aucun message, et j'ai commencé à écrire un défaut n°174 — jusqu'à
+implémenter une fonction `nichtVorgeschlagen()`. Puis j'ai regardé plus loin
+dans le même panneau :
+
+> « 🔒 **Nicht verfügbar** · **T4-MA-STORNO** · **SCHON EINGEPLANT** »
+
+L'écarté est nommé, avec son motif, sous un bandeau dédié. Mon correctif aurait
+**dupliqué** une règle existante — exactement ce que la doctrine U0.2 de ce
+dépôt interdit. Code annulé (`git checkout`), rien de faux n'a été livré.
+
+**« Propose et n'impose jamais » — PASS-JOUÉ.** Chaque candidat porte son
+bouton « ＋ einplanen », y compris ceux qui affichent « 🪪 KEIN FÜHRERSCHEIN »
+et « ⚠ KEIN AUTO » : l'averti reste choisissable. Et les écartés ne
+disparaissent pas — ils restent visibles, grisés, avec leur motif. L'assistant
+conseille, il ne décide pas.
+
+**RÉSERVES ÉCRITES — ce que la production ne permet pas de jouer** :
+* **proximité** : aucune adresse de chantier n'est saisie (« KEINE
+  BAUSTELLEN-ADRESSE HINTERLEGT »), le critère est hors jeu et l'app le dit ;
+* **repos ArbZG, note, taux** : les trois lignes existent au détail du score et
+  valent 0 — aucun conflit d'horaire, aucune note, 5 taux pour 69 salariés ;
+* **les poids (Barème)** : non mesurables ici. Toutes les dimensions valant
+  zéro, le classement est plat — déplacer des poids ne peut rien y changer.
+  Le mesurer exigerait une Schicht avec de la matière ;
+* **les actions de sortie** des avertissements : la table `REPARATUR` existe,
+  **une par code, en un seul endroit** (« sinon la même situation recevrait
+  deux conseils différents selon l'écran »), et elle est rendue à trois
+  endroits d'`App.jsx`. Aucun avertissement de ce type ne se déclenche sur les
+  Schichten testées : indice fort, pas PASS-JOUÉ.
 
 LEÇON 50 — **un outil peut être juste et sans matière.** Avant de juger un
 classement, regarder ce qu'il a le droit de comparer : ici cinq critères, dont
@@ -2219,6 +2243,22 @@ aucune adresse de chantier.
 LEÇON 51 — **avant d'accuser une pénalité, lire ce qui la déclenche.** « fehlt »
 et « unbekannt » se ressemblent à l'écran et valent −400 contre 0. Le code
 portait déjà, en commentaire, l'erreur exacte que j'étais en train de refaire.
+
+LEÇON 52 ⭐ — **« je ne l'ai pas vu » n'est pas « ce n'est pas là », et je l'ai
+enfreint DEUX FOIS dans le même tick.** D'abord sur la pénalité du Schein,
+ensuite sur les écartés : j'avais lu un extrait de 900 caractères d'un panneau
+qui en fait 4000, et j'ai commencé à écrire un correctif pour une fonction qui
+existait vingt lignes plus bas dans le même écran. P4 est la règle que je cite
+le plus souvent, et c'est celle que je viole le plus. La parade, désormais :
+avant d'ouvrir un défaut « la chose n'est pas dite », **chercher la chose par
+son nom dans le texte ENTIER de l'écran** (`indexOf`), pas dans l'extrait qu'on
+s'est imprimé. Un extrait est un échantillon, pas un inventaire.
+
+LEÇON 53 — **le pire correctif est celui qui duplique une règle qui marche.**
+Ma fonction `nichtVorgeschlagen()` aurait recalculé, à côté de la vraie, ce que
+l'écran affichait déjà — et la doctrine U0.2 de ce dépôt existe précisément
+pour interdire ça. Deux implémentations d'une même règle, c'est une correction
+faite dans l'une qui manque dans l'autre, pour toujours.
 
 ---
 
