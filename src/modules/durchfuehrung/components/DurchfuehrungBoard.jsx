@@ -19,7 +19,6 @@ import { C } from "../../../styles.js";
 import { DAYS_S, dateLabel, isoDay, monthLabel } from "../../../lib/dates.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { maByName } from "../../../lib/lohn.js";
-import { clean } from "../../../lib/format.js";
 import { herkunftText } from "../../../lib/herkunft.js";
 import StabilesFeld from "../../../components/StabilesFeld.jsx";
 import { useDurchfuehrung } from "../hooks.js";
@@ -31,7 +30,8 @@ import { lohnKlaerungRepository, LOHN_KLAERUNG_QK } from "../../lohn/klaerung.js
 import { durchMeta, AUSFALL_GRUENDE, grundLabel } from "../logic.js";
 import { widersprueche, schichtDifferenz, istJeSchicht } from "../differenz.js";
 // §5.2 — l'Ampel de clôture et le motif qui revient.
-import { abschlussAmpel, abschlussUebersicht } from "../abschluss.js";
+import { abschlussAmpel, abschlussUebersicht,
+  abschlussDatenJeSchicht } from "../abschluss.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 // §14.1/§14.2 — le droit vient de la matrice des profils, et l acte passe
 // par la commande qui porte ses sept etapes.
@@ -168,29 +168,14 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
   // §5.2 — l'état de clôture de chaque Schicht constatée. Ce qui n'est pas
   // su n'est pas réclamé : sans donnée sur le matériel ou le LN, la ligne
   // ne se plaint pas de leur absence.
-  const schichtAmpeln = (() => {
-    const je = new Map();
-    for (const z of df.liste) {
-      if (z.status === "offen") continue;
-      const k = z.block + ":" + z.tag;
-      if (!je.has(k)) je.set(k, { z0: z, personen: 0, mitZeit: 0 });
-      const g = je.get(k);
-      g.personen += 1;
-      if (clean(z.von) && clean(z.bis)) g.mitZeit += 1;
-    }
-    return [...je.values()].map(({ z0, personen, mitZeit }) => {
-      const blk = (week.blocks || [])[z0.block];
-      const D = (blk && blk.days && blk.days[z0.tag]) || {};
-      return abschlussAmpel({
-        durchgefuehrt: !!clean(D.status),
-        statusGesetzt: !!clean(D.status),
-        teamErfasst: personen > 0,
-        zeitenErfasst: mitZeit > 0,
-        // LN et matériel ne sont pas connus d'ici : on ne les invente pas.
-        lnNoetig: false,
-      });
-    });
-  })();
+  // n°194 : `durchgefuehrt` et `statusGesetzt` lisaient TOUS DEUX le statut du
+  // jour — un seul fait, réclamé deux fois sous deux noms. Le groupement vit
+  // désormais dans `abschluss.js`, où chaque question lit SA donnée : les
+  // constats de ligne pour l'un, le statut du jour pour l'autre.
+  const schichtAmpeln = abschlussDatenJeSchicht(df.liste, (block, tag) => {
+    const blk = (week.blocks || [])[block];
+    return ((blk && blk.days && blk.days[tag]) || {}).status;
+  }).map(abschlussAmpel);
 
   const zeilenId = (z) => `${z.name}|${z.schichtKey}`;
   const imAbschluss = (z) => geschlosseneMonate.includes(isoDay(z.datum).slice(0, 7));

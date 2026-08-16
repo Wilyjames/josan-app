@@ -102,10 +102,22 @@ qu elles n etaient pas la. Corrige par `istJeSchicht` dans `differenz.js`
 (pur, testable) : une ligne non constatee entre « comme au plan », et une
 journee sans aucun constat n ouvre pas de groupe.
 
-**RESTE DU TEST 28, non encore joue** : le feu (vert/orange/rouge) avant et
-apres · ce qui doit etre pret avant / complet apres · la relance automatique
-et son escalade. L ecran ABSCHLUSS (« 0 % vollstaendig · 1 NICHT
-ABSCHLIESSBAR · 1× kein Status gesetzt ») est le point d entree.
+## TEST 28, clause « le feu » — defaut **n194**
+
+`schichtAmpeln` passait `durchgefuehrt` ET `statusGesetzt` = `!!D.status` : la
+MEME donnee pour deux questions distinctes. D ou « 2× Durchfuehrung nicht
+bestaetigt » alors que l ecran affichait « 0 NOCH OFFEN » et « alle beendeten
+Schichten sind erfasst ». Signature lisible a l ecran : les deux motifs ont
+TOUJOURS le meme nombre (1/1 en KW33, 2/2 en KW32). Corrige par
+`abschlussDatenJeSchicht` dans `abschluss.js` (pur, testable) ; le feu reste
+ROUGE tant que le statut manque — on a retire un reproche faux, pas blanchi la
+journee.
+
+**RESTE DU TEST 28** : « ce qui doit etre pret avant / complet apres » (en
+partie couvert par l Ampel) et surtout **la relance automatique et son
+escalade** — `relanceStufe` (`modules/bestaetigung/versionierung.js`) rend des
+paliers selon `stundenBisStart` ; l ecran `Bestaetigungen` montre « Stufe 1 »
+et « Alle erinnern (N) ». A croiser.
 
 **ATTENTION TERRAIN** : l ecran Durchfuehrung suit la SEMAINE ACTIVE de l app.
 En KW 34 (future) il affiche « 0 BEENDET ». Basculer en **KW 33** pour voir les

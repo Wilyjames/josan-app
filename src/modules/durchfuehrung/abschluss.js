@@ -149,3 +149,62 @@ export function abschlussUebersicht(schichten = []) {
       .map(([was, anzahl]) => ({ was, anzahl }))
       .sort((a, b) => b.anzahl - a.anzahl).slice(0, 5) };
 }
+
+// ============================================================
+//  n°194 — « DURCHFÜHRUNG NICHT BESTÄTIGT » LISAIT LE STATUT DU JOUR.
+//
+//  Mesuré au TEST 28, KW 32 : les QUATRE lignes terminées étaient constatées
+//  — l'écran affichait « 4 BEENDET · 0 NOCH OFFEN · 2 DURCHGEFÜHRT · 2 NICHT
+//  DURCHGEFÜHRT » et « BEENDETE SCHICHTEN (0) — alle beendeten Schichten sind
+//  erfasst ». Et l'ABSCHLUSS, juste au-dessus, réclamait quand même :
+//
+//      2× Durchführung nicht bestätigt
+//      2× kein Status gesetzt (Erfolgreich / Problem / Ausfall …)
+//
+//  Toujours le MÊME nombre de part et d'autre — en KW 33 : 1× et 1×. Un seul
+//  fait, compté deux fois, sous deux noms différents : `schichtAmpeln`
+//  passait `durchgefuehrt: !!clean(D.status)` ET
+//  `statusGesetzt: !!clean(D.status)` — la même donnée pour deux questions qui
+//  n'ont rien à voir. Le premier point était donc FAUX dès que le statut du
+//  jour manquait, même quand chaque personne avait été constatée.
+//
+//  La donnée existait : `df.liste` porte l'état de constat de CHAQUE ligne
+//  (`durchgefuehrt` / `nicht_durchgefuehrt` / `offen`). Personne ne la lisait
+//  ici. Douzième défaut d'adressage de cette campagne.
+//
+//  Ironie utile : la section porte le texte « wenn derselbe Punkt immer
+//  wiederkehrt, ist es kein Vergessen, sondern eine Lücke im Ablauf » — et le
+//  point qui revenait toujours était un défaut de l'application elle-même.
+// ============================================================
+/** Les données d'Ampel de chaque Schicht, groupées par `block:tag`.
+ *
+ *  `liste`     : les lignes de la Durchführung ({ block, tag, status, von, bis })
+ *  `statusVon` : (block, tag) -> le statut du JOUR (Erfolgreich / Problem / …)
+ *
+ *  Une journée n'entre que si au moins une de ses lignes est constatée — on ne
+ *  réclame rien d'une journée dont personne n'a encore rien dit.
+ *  `durchgefuehrt` répond à SA question : reste-t-il une ligne non constatée ?
+ *  `statusGesetzt` garde la sienne : le statut du jour est-il posé ? */
+export function abschlussDatenJeSchicht(liste, statusVon = () => "") {
+  const je = new Map();
+  const offen = new Map();
+  for (const z of liste || []) {
+    if (!z) continue;
+    const k = z.block + ":" + z.tag;
+    if (z.status === "offen") { offen.set(k, (offen.get(k) || 0) + 1); continue; }
+    if (!je.has(k)) je.set(k, { z0: z, personen: 0, mitZeit: 0 });
+    const g = je.get(k);
+    g.personen += 1;
+    if (String(z.von || "").trim() && String(z.bis || "").trim()) g.mitZeit += 1;
+  }
+  return [...je.entries()].map(([k, { z0, personen, mitZeit }]) => {
+    const st = String(statusVon(z0.block, z0.tag) || "").trim();
+    return { schluessel: k, z0,
+      durchgefuehrt: (offen.get(k) || 0) === 0,
+      statusGesetzt: !!st,
+      teamErfasst: personen > 0,
+      zeitenErfasst: mitZeit > 0,
+      // LN et matériel ne sont pas connus d'ici : on ne les invente pas.
+      lnNoetig: false };
+  });
+}

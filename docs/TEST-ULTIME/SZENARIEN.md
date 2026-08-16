@@ -5247,3 +5247,94 @@ LEÇON 107 — **quand un module pur se trompe, suspecter d'abord ce qu'on lui
 donne à lire.** `schichtDifferenz` faisait exactement son travail : il comparait
 un plan à un réel. C'est le réel qu'on lui passait qui était amputé. Corriger
 le module aurait masqué le défaut au lieu de le retirer.
+
+### TEST 28, clause « le feu » — **DÉFAUT n°194**
+
+Le feu EXISTE et il est bien conçu : `abschlussAmpel` classe en **rouge** ce
+sans quoi la paie ou la facture serait fausse, en **jaune** ce qui doit suivre
+sans fausser le calcul, en **vert** le reste. Le bandeau les rend en chips
+colorées (`nicht abschließbar` / `Punkte offen` / `vollständig`) et nomme les
+motifs qui reviennent.
+
+**MESURE, KW 32** — les QUATRE lignes terminées étaient constatées, l'écran le
+disait deux fois :
+
+    4 BEENDET · 0 NOCH OFFEN · 2 DURCHGEFÜHRT · 2 NICHT DURCHGEFÜHRT
+    📋 BEENDETE SCHICHTEN (0) — « alle beendeten Schichten sind erfasst »
+
+et l'ABSCHLUSS, juste au-dessus, réclamait quand même :
+
+    ABSCHLUSS — 0 % vollständig · 2 NICHT ABSCHLIESSBAR
+      2× Durchführung nicht bestätigt
+      2× kein Status gesetzt (Erfolgreich / Problem / Ausfall …)
+
+**Toujours le MÊME nombre de part et d'autre** — en KW 33 : 1× et 1×. C'est la
+signature du défaut, lisible à l'écran sans ouvrir le code.
+
+**CAUSE, famille (ii)** — une valeur que personne ne lit. `schichtAmpeln`
+passait `durchgefuehrt: !!clean(D.status)` **ET** `statusGesetzt:
+!!clean(D.status)` : la même donnée pour deux questions qui n'ont rien à voir.
+« La Durchführung est-elle constatée ? » et « le statut du jour est-il posé ? »
+sont deux faits distincts — l'app leur donne deux textes distincts, mais une
+seule source. Le premier reproche était donc **faux** dès que le statut
+manquait, même quand chaque personne avait été constatée. La donnée existait :
+`df.liste` porte l'état de constat de CHAQUE ligne. **Douzième défaut
+d'adressage** de la campagne.
+
+Ironie utile : la section porte le texte « *wenn derselbe Punkt immer
+wiederkehrt, ist es kein Vergessen, sondern eine Lücke im Ablauf* » — et le
+point qui revenait toujours était un défaut de l'application elle-même.
+
+**DECISION** — on ne touche PAS à `abschlussAmpel`, qui fait exactement son
+travail. On corrige ce qu'on lui donne à lire (`abschlussDatenJeSchicht` dans
+`abschluss.js`, pur et testable) : `durchgefuehrt` répond à SA question —
+reste-t-il une ligne non constatée ? — et `statusGesetzt` garde la sienne.
+Même leçon qu'au n°193 : quand un module pur se trompe, suspecter son entrée.
+
+**Ce qui NE change pas** : le feu reste ROUGE tant que le statut du jour
+manque. On n'a pas blanchi la journée — on a retiré un reproche faux. Mesuré
+au banc en ⑫ et ⑬ (statut posé partout → 100 %, plus aucun point).
+
+**Autres mesures du même écran, PASS-JOUÉ** :
+  · « ✓ 1 Schicht(en) genau wie geplant » — le raccourci du concept §5.1
+    fonctionne : une Schicht sans écart tient en une ligne ;
+  · la Präsenz-Kontrolle s'accorde avec le constat (`abwesend: 1` après avoir
+    marqué une personne, `NICHT DURCHGEFÜHRT` sur sa ligne) ;
+  · « 🚫 3 abgesagte Schicht(en) — nicht feststellbar: T4-MA-STORNO » : les
+    Schichten annulées sont NOMMÉES comme non constatables.
+
+**RE-MESURE en production**, chunk `index-Cc63DPSk.js` vérifié chargé.
+**Différentiel sur DEUX semaines** — le reproche disparaît là où il était faux,
+et subsiste là où il est vrai :
+
+    KW 32 (0 NOCH OFFEN — tout constaté)
+      AVANT : 2× Durchführung nicht bestätigt  +  2× kein Status gesetzt
+      APRÈS :                                     2× kein Status gesetzt
+
+    KW 33 (1 NOCH OFFEN — la ligne de Daniel Hebinger)
+      APRÈS : 1× Durchführung nicht bestätigt  +  1× kein Status gesetzt
+
+**NON-RÉGRESSION, même écran** : « 2 NICHT ABSCHLIESSBAR » et « 0 %
+vollständig » inchangés — la journée n'est toujours pas clôturable, à juste
+titre ; « 4 BEENDET · 0 NOCH OFFEN · 2 DURCHGEFÜHRT · 2 NICHT DURCHGEFÜHRT »
+inchangés ; « ✓ 1 Schicht(en) genau wie geplant » conservé ; les deux écarts
+constatés gardent leurs motifs.
+
+Chaîne : lint LINT_EXIT=0 · vitest **455 fichiers / 7234 tests** VITEST_EXIT=0 ·
+deploy DEPLOY_EXIT=0 · re-mesuré en prod sur deux semaines.
+
+**VERDICT TEST 28, clause « le feu » : DÉFAUT n°194 — CORRIGÉ.**
+**Clause restante, NON ENCORE JOUÉE : la relance automatique et son escalade**
+(`relanceStufe` rend des paliers selon `stundenBisStart` ; l'écran
+`Bestätigungen` montre « Stufe 1 » et « Alle erinnern (N) » — à croiser).
+
+LEÇON 108 — **deux reproches qui reviennent toujours au même nombre sont un
+seul reproche.** Le doublon se lisait à l'écran sans ouvrir le code : « 2× » et
+« 2× » en KW 32, « 1× » et « 1× » en KW 33. Devant une liste de motifs, comparer
+les compteurs entre eux : l'égalité constante trahit une source unique servant
+deux questions.
+
+LEÇON 109 — **corriger un reproche faux n'est pas blanchir.** Le feu est resté
+rouge et la journée non clôturable : on a retiré ce qui était faux, pas ce qui
+gênait. Un correctif qui fait passer un indicateur au vert mérite toujours
+qu'on vérifie POURQUOI il a changé de couleur.
