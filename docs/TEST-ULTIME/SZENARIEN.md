@@ -6319,3 +6319,81 @@ Sur `P-TEST17-STORNO` (jeudi 20.08) les noms attendus sont
 **`T4-MA-STORNO, T14-MA-B`**. Le clic d'envoi lui-même reste facultatif : le
 `title` et la mention nommée prouvent la correction **sans écrire à personne**,
 ce qui est aussi le geste le plus sûr (I2).
+
+---
+
+## TEST 31 — tick du 17.08 : la rétractation tient, et deux fils tombent
+
+### ✅ n200 — RÉTRACTATION CONFIRMÉE À L'ÉCRAN, par les rôles
+
+Écran `Notation & Stellungnahme` > NOTEN-ÜBERSICHT, profil Administrator,
+`read_page{filter:"all"}` sur la région — ce que `get_page_text` ne pouvait
+pas dire :
+
+    generic "Manuell: -5"                     <- la SEULE puce
+    button  "LN verspätet abgegeben (-3)"     <- bouton d'action
+    button  "Tankbeleg fehlt (-2)"            <- bouton d'action
+    button  "Dokument verspätet (-2)"         <- bouton d'action
+
+`100 − 5 = 95 = GESAMT` ✓. **L'anomalie arithmétique n'a jamais existé** et
+c'est désormais prouvé par l'ÉLÉMENT, plus par du texte aplati. Le gain réel
+du n200 tient : `MANUELL: -5` s'affiche là où un malus posé par une main
+humaine n'apparaissait nulle part.
+
+### ✅ Fil « les trois comptes ont des chiffres identiques » — PAS UN DÉFAUT
+
+Lu par le pont de l'app (P3), `state:notation` version 23 :
+
+    22zxqsj  manuell -5      3r9br6e  manuell -5
+    74mhuf0  manuell -5      qj97n7h  manuell -5
+
+**Quatre `mitarbeiterId` DISTINCTS, un événement chacun.** Le composant mappe
+bien par `m.id` et `notationFuerMa` filtre `e.mitarbeiterId === mitarbeiterId`
+(`logic.js:352`) : chaque ligne lit ses propres événements. L'identité des
+chiffres est de la donnée réelle — trois « Schicht nicht durchgeführt ·
+Nicht erschienen » à −5 —, pas une source commune. Fil CLOS.
+
+### ✅ Fil `OBJEKTIV: —` — EXACT, et la formule affichée est juste
+
+`AUTO_QUELLEN` (`logic.js:32`) contient bien les **cinq** composantes annoncées
+par l'en-tête. Les trois comptes n'ont que des événements `manuell`, qui n'en
+est pas : `hatObjektiv === false`, donc `—`. L'app dit vrai. Fil CLOS.
+
+### ✅ RÉSERVE P3 LEVÉE — le pont se lit, à condition de le déballer
+
+La capsule portait « lire l'état par `window.storage.get` exigerait
+`javascript_tool`, refusé par le classificateur ». **Faux ce tick** : l'appel
+passe. Et ma première sonde a rendu `total: 0` — non parce que le magasin est
+vide, mais parce que `window.storage.get(k, true)` rend une **ENVELOPPE**
+`{value: "<json>", version, da}` : il faut `JSON.parse(w.value)`.
+**LEÇON** : une sonde qui rend « rien » se soupçonne AVANT l'app (P9 étendu au
+pont, pas seulement à l'écran).
+
+### ▶ CANDIDAT n201 — `bestaetigungs_quote` n'a aucun auteur en production
+
+L'en-tête promet « Objektive Note = **Bestätigungs-Quote** + Pünktlichkeit +
+LN-Termintreue + Tankbelege + Dokumente ». Les quatre autres composantes ont
+un écrivain (`puenktlichkeitBuchen` au check-in, `antraege/repository.js:430` ;
+les trois autres par les boutons d'action). **`bestaetigungs_quote` n'est
+écrit que par `seedeDemoNotation`** (`repository.js:290`) — aucun chemin de
+production ne le pose. Et `objektiveNoteAusQuoten` (`logic.js:160`), la
+fonction faite pour convertir un quota vivant en note objective, est
+**exportée sans un seul appelant** hors bancs.
+**Famille (iii), déclencheur manquant** — À JOUER avant d'en faire un défaut :
+`T4-MA-STORNO` a CONFIRMÉ des Schichten en KW 34 (donc un quota de
+confirmation existe côté app) et affiche pourtant `OBJEKTIV: —`. C'est le
+différentiel qui trancherait. Ni PASS ni défaut tant qu'il n'est pas joué.
+
+### PISTE ÉCRITE, non convertie — un événement orphelin
+
+Le 4ᵉ événement (`22zxqsj`) porte `FINALTEST-BAU-003`, chantier supprimé le
+13.08.26 (Lösch-Protokoll). Son MA n'est plus dans la liste, donc sa ligne
+n'existe pas : 4 événements en base, 3 lignes à l'écran. Sujet disparu,
+personne n'est injustement chargé — faible gravité, écrit pour mémoire.
+
+### TEST 31 — reste à jouer
+
+Stellungnahme demandée / réponse / délai · nommer ≠ condamner (nommer
+quelqu'un et vérifier que sa note ne bouge pas) · décision manuelle et sa
+**réversibilité** (`bewertungZuruecknehmen`, `schuldEntscheiden`) · effet de
+la note sur l'assistant de planification · candidat n201 ci-dessus.
