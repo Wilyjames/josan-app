@@ -10,17 +10,29 @@ profil de travail : **Administrator** (rendu comme trouve, I3)
 > Plafond 40 lignes — enfreint jusqu a **949 lignes** le 17.08 : 25k tokens
 > brules a chaque reveil. Ne jamais y re-empiler un recit.
 
-## PROCHAIN GESTE — jouer le candidat n201
+## PROCHAIN GESTE — ECRIRE le correctif n201 (defaut ETABLI, non converti)
 
-Menu > PLANUNG > **Notation & Stellungnahme**.
-L en-tete promet « Objektive Note = **Bestaetigungs-Quote** + Puenktlichkeit +
-LN-Termintreue + Tankbelege + Dokumente ». Or `bestaetigungs_quote` n est ecrit
-que par `seedeDemoNotation` (`notation/repository.js:290`) : **aucun chemin de
-production ne le pose**, et `objektiveNoteAusQuoten` (`logic.js:160`) n a aucun
-appelant hors bancs. Famille (iii), declencheur manquant.
-**LE DIFFERENTIEL A JOUER** : `T4-MA-STORNO` a CONFIRME des Schichten en KW 34
-(un quota de confirmation existe donc cote app) et affiche pourtant
-`OBJEKTIV: —`. Ni PASS ni defaut tant que ce n est pas mesure a l ecran.
+**Le differentiel est JOUE, aux deux bouts** (detail au ledger A) : aval
+`OBJEKTIV: —` sur les 3 comptes + `state:notation` v23 n a que 4 evenements
+tous `manuell` ; amont `Bestaetigungen` KW 34 ne liste que `T14-MA-C` comme
+non-confirmant, donc l app SAIT que `T4-MA-STORNO` a repondu dans les delais.
+Wortlaut:28 exige une note objective « calculee automatiquement ».
+Famille (iii) : `bestaetigungs_quote` n a pour seul auteur que le seed de demo.
+
+**LE CORRECTIF RETENU — display-only, AUCUN barème, AUCUNE ecriture** :
+`objektiveNoteAusQuoten({bestaetigtQuote, puenktlichkeitQuote})`
+(`notation/logic.js:160`) rend deja la note a partir de QUOTAS bruts 0-100,
+sans delta. Elle est exportee et **n a aucun appelant**. La nourrir depuis
+`state:conf2` (quota de confirmation par MA) et afficher la colonne OBJEKTIV.
+Puis banc n201 a 2 etages, lint, suite, deploy, re-mesure.
+
+**CE QUI EST REFUSE ET POURQUOI — ne pas y revenir** : ecrire un moteur qui
+BOOKE des evenements `bestaetigungs_quote` exigerait un barème (« tardif =
+−N »). `logic.js:44` porte la decision de Wilfrid du 08.08 : « ce qu un
+manquement coute n est pas une constante de programme : c est une decision
+d entreprise ». Et cela ferait deriver la note de 60+ salaries REELS (I2),
+qui alimente l assistant de planification. Le chemin par les quotas evite
+les deux.
 
 ## RESTE DU TEST 31 (spec verbatim, `TEST-ULTIME-COMPLET.md:619`)
 

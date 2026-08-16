@@ -6397,3 +6397,58 @@ Stellungnahme demandée / réponse / délai · nommer ≠ condamner (nommer
 quelqu'un et vérifier que sa note ne bouge pas) · décision manuelle et sa
 **réversibilité** (`bewertungZuruecknehmen`, `schuldEntscheiden`) · effet de
 la note sur l'assistant de planification · candidat n201 ci-dessus.
+
+### ▶ n201 — ÉTABLI À L'ÉCRAN, aux DEUX bouts : la note objective n'est jamais nourrie
+
+**L'AUTORITÉ PARLE** (`ANFORDERUNGEN-WORTLAUT.md:28`, cité mot pour mot) :
+« Note de fiabilité objective en complément de la note manuelle : **taux de
+réponse dans les délais**, ponctualité des LN et Belege — **calculée
+automatiquement, incontestable**. »
+
+**AVAL** — `Notation & Stellungnahme` > NOTEN-ÜBERSICHT, profil Administrator :
+les TROIS comptes affichent `OBJEKTIV: —`. Et par le pont (P3), `state:notation`
+v23 ne contient QUE 4 événements, tous `manuell` : **aucun compte, jamais, n'a
+eu de note objective en production.**
+
+**AMONT** — `Bestätigungen` > KW 34, lu au même tick :
+`WER HAT NICHT BESTÄTIGT (1) · T14-MA-C · 1 offen · Stufe 2 · 1× erinnert`.
+`T4-MA-STORNO` n'y figure pas : il **a répondu dans les délais**, l'app le sait,
+elle compte même les relances. La donnée exigée par le Wortlaut EXISTE.
+Les deux bouts sont mesurés (P8) : la maison possède le taux de réponse et
+n'en fait rien.
+
+**CAUSE — famille (iii), déclencheur manquant.** `bestaetigungs_quote` figure
+dans `BEWERTUNG_QUELLE`, dans `AUTO_QUELLEN`, dans `aktiv`, dans les libellés —
+et **aucun chemin de production ne l'écrit** : son unique auteur est
+`seedeDemoNotation` (`notation/repository.js:290`). Le point d'écriture unique
+des confirmations (`bestaetigung/repository.js:105 antwort()`) ne connaît même
+pas la notion de délai. Comparer avec la sœur qui fait bien :
+`puenktlichkeitBuchen` est appelée depuis `antraege/repository.js:430`, au
+moment exact du check-in.
+
+**DÉCISION — je n'écris PAS le correctif « moteur de notation » cette nuit, et
+ce n'est pas une prudence de façade : c'est la règle de la maison.**
+`logic.js:44` porte une décision de Wilfrid du 08.08 : « LES RÈGLES DE NOTATION
+SE CONFIGURENT. **Ce qu'un manquement coûte n'est pas une constante de
+programme : c'est une décision d'entreprise.** » Poser un barème « confirmation
+tardive = −N » serait inventer ce que seule l'entreprise fixe, et le déployer
+ferait dériver automatiquement la note de 60+ salariés RÉELS (I2), laquelle
+alimente l'assistant de planification. DECIDE règle 2 : le voisin qui fait
+bien, c'est cette phrase-là.
+
+**LE CORRECTIF RETENU, et il n'exige AUCUN barème** : l'app porte déjà
+`objektiveNoteAusQuoten({bestaetigtQuote, puenktlichkeitQuote})`
+(`logic.js:160`) — elle rend la moyenne des composantes à partir de QUOTAS
+bruts 0–100, sans le moindre delta. **Elle est exportée et n'a aucun appelant
+hors bancs.** Nourrir la colonne OBJEKTIV depuis les quotas VIVANTS par cette
+fonction :
+· ne demande aucune décision d'entreprise (un quota est un pourcentage) ;
+· n'écrit RIEN — aucun événement posé sur personne, donc réversible par nature ;
+· sert le Wortlaut au mot : « calculée automatiquement, incontestable » ;
+· et ressuscite une fonction que la maison avait déjà écrite juste.
+À FAIRE au prochain tick : calculer `bestaetigtQuote` par MA depuis
+`state:conf2` (la donnée lue ci-dessus), la passer à `objektiveNoteAusQuoten`,
+afficher, banc 2 étages, lint, suite, deploy, re-mesure.
+
+**NI PASS NI CLOS** : le défaut est établi, le correctif est conçu, il n'est pas
+écrit. Aucun déguisement.
