@@ -3395,3 +3395,40 @@ LEÇON 76 — **un texte figé qui parle d'un réglage finit toujours par mentir
 Le jour où la règle est devenue réglable (24.07), la phrase qui la décrivait
 aurait dû devenir dynamique. Rendre un comportement paramétrable, c'est aussi
 s'engager à ce que tout ce qui l'annonce lise le paramètre.
+
+---
+
+## TEST 17 — SCHICHT STORNIERT · points 1 et 2 joués
+
+Chantier `P-TEST17-STORNO` créé dans KW 34, mercredi 19.08, 07:00-15:00, avec
+`T4-MA-STORNO`. Statut passé à **Storniert** par le select de la Schicht.
+
+**① MOTIF — PASS-JOUÉ.** Le geste ouvre un dialogue qui **nomme** l'objet et
+**annonce la destination** de ce qu'on écrit :
+
+    ❓ Grund für diesen Status?
+       P-TEST17-STORNO · Storniert
+       « Der Grund kommt in den Verlauf und in die Benachrichtigung. »
+       [ Grund (optional) ]
+
+**② VERLAUF — PASS-JOUÉ**, et la vérification était nécessaire. Ma première
+lecture ne regardait que `details`, qui vaut `null` — j'ai failli écrire que la
+promesse du dialogue n'était pas tenue. L'entrée complète porte tout :
+
+    domaene  planung
+    aktion   schicht_status_geaendert
+    akteur   wilfried_r@yahoo.fr · rolle master
+    vorher   "geplant"      nachher  "Storniert"
+    grund    "P-TEST17 — Storno-Probe der Kampagne"
+    ref      { weekTag: "17.08-23.08.26", bi: 2, tag: 2,
+               baustelle: "P-TEST17-STORNO", datum: "2026-08-19" }
+
+Le motif est au niveau de l'événement, pas dans `details`. **Septième faux
+défaut évité ce soir par une vérification.**
+
+RESTE À JOUER (points 3 à 9) : Lohn · Leistungsnachweis · matériel planifié ·
+Kraftstoff · Fahrgemeinschaft · Unterkunft · notification au Mitarbeiter.
+
+**P-* EN COURS** : `P-TEST17-STORNO` (KW 34, Mi 19.08, avec un titre résiduel
+sur le lundi posé par le bouton « Baustelle ») reste en place pour la suite du
+TEST 17. À supprimer en fin de test, dialogue « LÖSCHEN ».
