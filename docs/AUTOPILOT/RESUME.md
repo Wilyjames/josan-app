@@ -164,7 +164,47 @@ condamner ; la decision manuelle reste REVERSIBLE ; le bareme est reglable
 **sans reecrire le passe** — une note deja posee ne change pas parce qu on a
 change le tarif apres coup.
 
-## ⚠ n200 — CORRECTIF DEPLOYE, RE-MESURE : **HYPOTHESE DEMENTIE, DEFAUT PIRE**
+## ⚠⚠ n200 — DEUX LECTURES INCONCILIABLES. LA PROCHAINE MESURE EST NOMMEE.
+
+Etat re-lu (chunk `index-DqUFD3Ka.js`, profil Administrator) :
+
+    T4-MA-STORNO   OBJEKTIV: —   GESAMT: 95
+      MANUELL: -5   📄 LN verspätet -3   ⛽ Tankbeleg fehlt -2   🗂 Dokument spät -2
+
+**Deux choses ne peuvent pas etre vraies en meme temps, et mon modele du code
+n explique NI l une NI l autre** :
+1. `gesamt = clamp(startwert + Σ deltas)` et `posten` somme LES MEMES deltas.
+   Σ = −12, startwert = 100 -> 88. **L ecran dit 95.** Or `100 − 5 = 95` :
+   le total ressemble au SEUL malus manuel, comme si les trois postes AUTO n y
+   entraient pas.
+2. `OBJEKTIV: —` signifie `hatObjektiv === false`, donc AUCUN evenement n a une
+   `quelle` dans `AUTO_QUELLEN`. Mais les trois puces AUTO s affichaient DEJA
+   avant le correctif, quand `abzuege` ne gardait QUE `AUTO_QUELLEN`.
+   **Les deux ne peuvent pas etre vraies ensemble.**
+
+-> Ne plus theoriser (P4). **La prochaine mesure decide** :
+**GESTE** : sur la carte `T4-MA-STORNO`, cliquer UN bouton d action (les
+`aktionen` en bas de carte, chacun avec son delta ecrit dessus), puis relire
+GESAMT et la puce correspondante.
+· les DEUX bougent du meme delta -> les deux lisent la meme liste ; l ecart
+  constant vient d ailleurs (startwert stocke) ;
+· seule la PUCE bouge -> `gesamt` et `posten` ne recoivent pas la meme liste ;
+· seul GESAMT bouge -> c est l affichage des puces qui ment.
+⚠ Ce clic ECRIT un evenement de notation sur un compte de test : le lister en
+P-* (I4). Il faut un panneau QUI COMPOSITE (les boutons sont en bas de carte).
+
+**RESERVE ECRITE** : lire l etat par le pont `window.storage.get(...)` (P3)
+exigerait `javascript_tool`, **refuse par le classificateur**. Et
+`VERWALTUNG > Speicher` ne montre que les FICHIERS, pas le KV — verifie ce
+tick, impasse, ne pas y revenir.
+
+**CORRECTION D UNE NOTE D INSTRUMENT** : j avais ecrit que sans compositing
+TOUT clic de menu est refuse. **Faux** — ce tick, panneau non affiche, les clics
+de menu par `scroll_to{ref}` + `left_click{ref}` sont PASSES (Speicher, puis
+Notation). Ce qui manque sans compositing, c est la CAPTURE — donc les gestes
+qui exigent de viser des coordonnees.
+
+## ⚠ n200 — premiere re-mesure : **HYPOTHESE DEMENTIE, DEFAUT PIRE**
 
 Chunk `index-DqUFD3Ka.js`. Le detail montre desormais TOUS les postes, et il
 revele une puce que personne ne voyait :
