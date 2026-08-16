@@ -158,7 +158,7 @@ describe("② la planification et ses verrous", () => {
     const b = kasten({ tage: [0], leute: ["Daniel Hebinger", "Teddy Noumsi"] });
     b.days[1] = { ...b.days[0] }; b.titles[1] = b.titles[0];
     b.pers[1].perDay[1] = { gemeldet: "Franck Nami", abgerechnet: "", funktion: "100 SI" };
-    const noms = teamVomVortagAnwenden(b, 0, 1, {});
+    const { namen: noms } = teamVomVortagAnwenden(b, 0, 1, {});
     expect(noms).toEqual(["Daniel Hebinger"]);
     expect(b.pers[1].perDay[1].gemeldet, "la case occupée reste intacte").toBe("Franck Nami");
   });
@@ -166,7 +166,7 @@ describe("② la planification et ses verrous", () => {
   it("061 · un verrou passé à darfName écarte la personne mais GARDE sa ligne", () => {
     const b = kasten({ tage: [0], leute: ["Daniel Hebinger"] });
     b.days[1] = { ...b.days[0] }; b.titles[1] = b.titles[0];
-    const noms = teamVomVortagAnwenden(b, 0, 1, { darfName: () => false });
+    const { namen: noms } = teamVomVortagAnwenden(b, 0, 1, { darfName: () => false });
     expect(noms).toEqual([]);
     expect(b.pers[0].perDay[1].funktion, "l'Einsatzleiter voit qu'il lui manque quelqu'un").toBe("100 SI");
     expect(b.pers[0].perDay[1].gemeldet).toBe("");

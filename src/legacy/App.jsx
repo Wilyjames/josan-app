@@ -2500,7 +2500,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const b=week.blocks[bi];if(!b)return;
     const p=letzterTagMitTeam(b,d);
     if(p<0){toast(tt("Kein vorheriger Tag mit Team in dieser Baustelle."),"warn");return;}
-    let namen=[];
+    let namen=[],abgelehnt=[];
     // Bloc 9 : le Vorschlag ne propose pas un MA bloqué par ses documents.
     // AUDIT 06.08 (JOSAN-P1-017) — il ne lisait QUE cette règle-là. La saisie
     // manuelle vérifiait alors DEUX verrous séparés — les documents d'un côté,
@@ -2515,15 +2515,28 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // `darfEingeplantWerden`, atteinte ici par `tuerFuerName`. Ce commentaire
     // garde les anciens noms pour que l'historique reste lisible — mais ils
     // ne désignent plus aucun code : ne les cherchez pas, ils n'existent pas.
-    mut(w=>{namen=teamVomVortagAnwenden(w.blocks[bi],p,d,
-      {darfName:(n,fn)=>tuerFuerName(n,dayDate(week.monday,d),fn).erlaubt});});
+    // n°189 : on passe le VERDICT COMPLET, plus seulement `.erlaubt`. La porte
+    // motive depuis toujours ; c'est ici que le motif se perdait, et l'ecarte
+    // disparaissait sans un mot — alors que le panneau « NICHT MOGLICH » qui
+    // le nommait s'efface justement quand la ligne redevient vide.
+    mut(w=>{const r=teamVomVortagAnwenden(w.blocks[bi],p,d,
+      {darfName:(n,fn)=>tuerFuerName(n,dayDate(week.monday,d),fn)});
+      namen=r.namen;abgelehnt=r.abgelehnt;});
     namen.forEach(nm=>{const id=maByName(data.stammdaten,nm)?.id;if(!id)return;
       const key=`${week.tag}:${bi}:${d}:${id}`;
       if(zuweisNotifiziert.current.has(key))return;
       zuweisNotifiziert.current.add(key);
       const baustelle=(b.titles[d]||b.titles.find(Boolean))||"—";
       melde(schichtZuweisungNotif(id,baustelle,{wi,weekTag:week.tag,block:bi,tag:d}));});
-    toast(namen.length?("✓ "+tt("Team vom Vortag übernommen")+" ("+namen.length+")"):tt("Nichts zu übernehmen — Zeilen schon besetzt."));};
+    // n°189 : « qui est repris, QUI NE L'EST PAS ». Meme phrase que les six
+    // ecrans qui ecrivent une cellule (`zellenRefusText`) — un ecarte se
+    // nomme, et son motif vient de la porte, jamais d'ici.
+    const refus=abgelehnt.map(a=>{const gr=sperrText(a.gruende,tt,dateLabel);
+      return "⛔ "+a.name+" "+tt("kann nicht eingeplant werden")+(gr?" — "+gr:"");}).join(" · ");
+    toast(namen.length
+      ?("✓ "+tt("Team vom Vortag übernommen")+" ("+namen.length+")"+(refus?" · "+refus:""))
+      :(refus||tt("Nichts zu übernehmen — Zeilen schon besetzt.")),
+    refus?(namen.length?"warn":"err"):undefined);};
   // 1-Klick einplanen (Assistent) : pose le candidat sur la 1re ligne du jour
   // dont la fonction est remplie mais le nom vide — sinon crée une ligne.
   // setP déclenche déjà la notif « Neue Schicht zugewiesen » (dédupliquée).

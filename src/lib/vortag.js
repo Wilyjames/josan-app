@@ -23,13 +23,25 @@ export function letzterTagMitTeam(block, d) {
 }
 
 /** Applique le Vorschlag du jour p sur le jour d du MÊME bloc (déjà cloné
- *  par l'appelant). Ne touche QUE les cellules vides ; retourne les noms
- *  effectivement proposés (pour notifier). `darfName` (optionnel, Bloc 9) :
- *  prédicat (name, funktion) — un MA bloqué par ses documents n'est pas
- *  proposé (sa fonction vide est proposée quand même, la ligne reste à
- *  pourvoir). */
+ *  par l'appelant). Ne touche QUE les cellules vides.
+ *
+ *  Rend `{ namen, abgelehnt }` :
+ *    `namen`     — les noms effectivement proposés (pour notifier) ;
+ *    `abgelehnt` — ceux que la porte a REFUSÉS, avec leurs motifs.
+ *
+ *  n°189 : `abgelehnt` n'existait pas. Un refus était muet, et l'appelant ne
+ *  pouvait pas le dire même s'il l'avait voulu — il ne recevait que la liste
+ *  des repris. La porte, elle, motive depuis toujours : « Rend
+ *  `{erlaubt, gruende[]}` — et jamais un refus sans motif ». Le motif
+ *  existait ; il n'avait simplement pas de chemin jusqu'à l'écran.
+ *
+ *  `darfName` (optionnel, Bloc 9) : prédicat (name, funktion) — un MA bloqué
+ *  par ses documents n'est pas proposé (sa fonction vide est proposée quand
+ *  même, la ligne reste à pourvoir). Il peut rendre un booléen OU le verdict
+ *  complet `{erlaubt, gruende}` de la porte : c'est cette seconde forme qui
+ *  permet de NOMMER l'écarté et de dire pourquoi. */
 export function teamVomVortagAnwenden(block, p, d, { darfName = null } = {}) {
-  const namen = [];
+  const namen = []; const abgelehnt = [];
   (block.pers || []).forEach((pp) => {
     const von = pp.perDay[p]; const zu = pp.perDay[d];
     if (!von || !zu) return;
@@ -37,16 +49,22 @@ export function teamVomVortagAnwenden(block, p, d, { darfName = null } = {}) {
     const nameVon = clean(von.abgerechnet) || clean(von.gemeldet);
     if (!nameVon && !clean(von.funktion)) return;
     if (!clean(zu.funktion)) zu.funktion = von.funktion;
-    if (!clean(zu.gemeldet) && !clean(zu.abgerechnet) && nameVon
-      && (!darfName || darfName(nameVon, clean(von.funktion)))) {
-      zu.gemeldet = nameVon;
-      // U0.1 : l'identifiant voyage AVEC le nom. Cette porte écrit par
-      // `mut`, hors de `setP` — sans cette ligne, la reprise du team
-      // repartait sur un nom seul et le lendemain retombait sur l'homonyme.
-      // L'identifiant repris est celui du champ d'où vient le nom.
-      zu.maId = clean(von.abgerechnet) ? clean(von.abMaId) : clean(von.maId);
-      namen.push(nameVon);
+    // Ligne déjà pourvue : ce n'est PAS un refus de la porte — on ne la
+    // consulte même pas, et personne n'est « écarté ». Comme avant.
+    if (clean(zu.gemeldet) || clean(zu.abgerechnet) || !nameVon) return;
+    const urteil = darfName ? darfName(nameVon, clean(von.funktion)) : true;
+    const objekt = urteil && typeof urteil === "object";
+    if (objekt ? urteil.erlaubt === false : urteil === false) {
+      abgelehnt.push({ name: nameVon, gruende: (objekt && urteil.gruende) || [] });
+      return;
     }
+    zu.gemeldet = nameVon;
+    // U0.1 : l'identifiant voyage AVEC le nom. Cette porte écrit par
+    // `mut`, hors de `setP` — sans cette ligne, la reprise du team
+    // repartait sur un nom seul et le lendemain retombait sur l'homonyme.
+    // L'identifiant repris est celui du champ d'où vient le nom.
+    zu.maId = clean(von.abgerechnet) ? clean(von.abMaId) : clean(von.maId);
+    namen.push(nameVon);
   });
-  return namen;
+  return { namen, abgelehnt };
 }

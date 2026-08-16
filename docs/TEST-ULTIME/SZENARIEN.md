@@ -4426,3 +4426,122 @@ LEÇON 97 — **un banc qui compte des occurrences dans un fichier entier casse
 au premier voisin.** Le n°184 comptait « trois `geplanteSchicht(e)` » ; corriger
 un écran sans rapport l'a mis au rouge. Mesurer par STRUCTURE veut dire :
 nommer les trois endroits, pas compter jusqu'à trois.
+
+---
+
+## TEST 23 — TEAM VOM VORTAG  ·  **DÉFAUT n°189**
+
+Wortlaut : « Utilise la reprise du team de la veille. Vérifie : qui est repris,
+**qui ne l'est pas** ; malade, congé, storniert ; rien n'est repris en silence. »
+
+Joué en production, KW 34, bloc `P-TEST17-STORNO`. Preuve **différentielle**
+(P5) : le même geste, une seule condition retournée.
+
+**A** — mercredi 19.08 **STORNIERT** (T4-MA-STORNO + T14-MA-B), jeudi vidé
+puis « 👥 Team vom Vortag » :
+
+    toast : "✓ Team vom Vortag übernommen (2)"   ->  les 2 lignes remplies
+
+**B** — `T4-MA-STORNO` passé « nicht verfügbar » le jeudi 20.08 **par le vrai
+chemin de l'app** (Mitarbeiter-Ansicht > Profil > MEINE VERFÜGBARKEIT,
+✓ → ✚ → ✕, vérifié après rechargement complet), même geste :
+
+    ligne 1 : « Name … »   VIDE
+    ligne 2 : T14-MA-B
+    et AUCUNE trace de T4-MA-STORNO — ni nom, ni motif, nulle part.
+
+Le plus dur est là : **tant que la personne est POSÉE sur le jour, l'écran la
+nomme et la motive** — mesuré, verbatim :
+
+    ⛔ NICHT MÖGLICH (1)
+    T4-MA-STORNO   NICHT VERFÜGBAR   → Verfügbarkeit klären
+
+Ce panneau ne liste que les gens planifiés. En ne posant pas la personne, la
+reprise efface le seul endroit qui l'aurait nommée. Plus quelqu'un est écarté,
+moins l'app en parle.
+
+**CAUSE, famille (ii)** — une valeur que personne ne lit. La porte motive
+depuis toujours, son commentaire le dit : « Rend `{erlaubt, gruende[]}` — et
+jamais un refus sans motif ». L'appelant lisait `tuerFuerName(...).erlaubt` et
+jetait `gruende` ; `teamVomVortagAnwenden` ne collectait que les REPRIS. Aucun
+calcul n'était faux : défaut d'**ADRESSAGE**, le huitième de la campagne
+(n°177, 180, 182, 183, 185, 186, 188).
+
+**DECISION** — la maison avait déjà la phrase : `zellenRefusText` compose
+« ⛔ <nom> kann nicht eingeplant werden — <motifs> » « pour que les SIX ÉCRANS
+qui écrivent disent tous la même chose ». Team vom Vortag était le septième, et
+il se taisait. On réutilise sa phrase : **aucune chaîne nouvelle, donc aucune
+traduction à produire** (I6 satisfait sans travail). Motif : le voisin qui fait
+déjà bien décide (DECIDE §2) — et le dialogue « Tag deaktivieren ? », mesuré le
+même jour, nomme lui aussi ses partants.
+
+**BALAYAGE** du motif, pas du fichier : `.erlaubt` apparaît 13 fois, 3 lisent la
+porte sans son motif. Le tri EST le travail — elles ne posent pas la même
+question :
+  · `teamVomVortag` — une personne **désignée par le jour source**, que
+    l'utilisateur s'attend à retrouver, disparaît. **CORRIGÉ.**
+  · la liste « qui pourrait remplacer » (App.jsx) et `planungsAssistent` —
+    des **filtres de suggestions** : personne n'y était nommément attendu, et
+    l'assistant revendique l'exclusion silencieuse dans son commentaire.
+    **NON TOUCHÉS**, même tri qu'au n°186 sur les 26 `=== "Storniert"`.
+
+**PISTE OUVERTE, NON ÉTABLIE (P4)** : `copyWeek` (App.jsx:813) recopie une
+semaine entière +7 jours **sans consulter la porte une seule fois** — famille
+(iii) probable. **Lue dans le code, jamais jouée à l'écran** : ce n'est donc pas
+un verdict, et rien n'y a été corrigé à l'aveugle. À jouer.
+
+**INCIDENT DE BANC, écrit parce qu'il compte.** La mesure ⑬ (congé) est partie
+au rouge : mon contexte portait `abwesenheiten:` alors que `abwesenheitAm` lit
+`antraege:`. C'est le piège du n°187 — un banc qui fabrique son propre payload
+au lieu de mesurer celui de l'appelant. Vérifié ensuite dans `planKontext` que
+la **production**, elle, passe bien `antraege` et `verfuegbarkeit` : le verrou
+des congés n'est pas inerte. Sans cette vérification j'aurais pu « corriger »
+un défaut qui n'existait pas.
+
+**Verdict : DÉFAUT n°189 — CORRIGÉ.** Banc `n189-wer-nicht-mitkommt-hat-einen-namen`,
+deux étages : UNIT (la reprise seule) + KETTE (`personDerZelle` +
+`darfEingeplantWerden` → `teamVomVortagAnwenden` → `sperrText`, la vraie chaîne,
+sans un seul substitut — ces trois modules sont purs, aucune I/O à neutraliser).
+
+**P-* de ce TEST** : jeudi 20.08 de `P-TEST17-STORNO` désactivé puis réactivé ;
+`T4-MA-STORNO` laissé « nicht verfügbar » au 20.08 — **à remettre à ✓** (I3).
+
+LEÇON 98 — **l'écran se tait d'autant plus que la personne est écartée.** Le
+panneau qui nommait et motivait ne listait que les gens POSÉS ; en refusant de
+poser, la reprise supprimait sa propre trace. Devant tout garde-fou, demander :
+là où il agit, reste-t-il quelqu'un pour en parler ?
+
+LEÇON 99 — **une porte qui rend un motif n'a servi à rien tant qu'un appelant
+lit `.erlaubt` seul.** Le motif était produit, daté, formaté par une fonction
+partagée par six écrans. Il manquait un chemin, pas une règle.
+
+**RÉSERVE D'INSTRUMENT, écrite et non déguisée.** Le message de refus est un
+**toast de 2600 ms** (`App.jsx:391`, `.toasts{position:fixed;bottom:18px}`).
+Avec les seuls outils autorisés ici il n'a **pas pu être lu** : la capture
+revient après son expiration, et `javascript_tool` — qui permettrait la lecture
+DANS la même évaluation que le clic, comme APP_TRAPS le prescrit — est refusé
+par le classificateur de sécurité sur ce terrain. Le contrat en fait une
+réserve, jamais un contournement. Ce qui EST prouvé à l'écran : l'état durable
+(qui est posé, qui ne l'est pas) et la non-régression ci-dessous. Ce qui ne
+l'est pas : le libellé exact du toast, vérifié seulement par le banc KETTE.
+
+**RE-MESURE en production, version `8e2d43c8`, chunk `index-BHNswGbA.js`
+vérifié chargé** (le SW ne ment donc pas). Disponibilité de `T4-MA-STORNO`
+rétablie au 20.08 (I3 — ses 21 jours sont ✓), puis le MÊME geste :
+
+    AVANT clic : ligne 1 « Name … » vide      · ligne 2 T14-MA-B
+    APRÈS clic : ligne 1 **T4-MA-STORNO** Σ 7:30 H/W · ligne 2 T14-MA-B
+
+La reprise reprend toujours — non-régression à l'écran — et la condition
+retournée retourne la mesure (P5) sur le binaire déployé.
+
+Chaîne : lint EXIT=0 · vitest **450 fichiers / 7168 tests** VITEST_EXIT=0 ·
+deploy DEPLOY_EXIT=0 (Version `8e2d43c8`) · re-mesuré en prod.
+
+**INCIDENT DE CHAÎNE, écrit parce qu'il compte.** La notification de tâche de
+fond a annoncé « exit code 0 » alors que la suite était **rouge** (7 échecs) :
+ce 0 était celui du `tail` terminant le script, pas celui de vitest. C'est
+exactement le piège du 12.08 (« le code de sortie se lit sans tube »). Lu en
+clair dans le log, les 7 rouges étaient les 4 bancs qui consommaient l'ancienne
+signature — dont un devenu **faux-vert** (`expect(objet).not.toContain(nom)`
+passe toujours). Tous adaptés sans qu'aucune assertion ne soit affaiblie.

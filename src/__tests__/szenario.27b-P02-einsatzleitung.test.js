@@ -311,7 +311,7 @@ describe("C · Team vom Vortag & assistant de planification", () => {
     b.pers.forEach((p) => { p.perDay[5] = { funktion: "", gemeldet: "", abgerechnet: "", auto: "" }; });
     b.days[5] = { ...b.days[5], uhrzeit: "07:00-15:00" };
     b.titles[5] = "Speyer Bf";
-    const namen = teamVomVortagAnwenden(b, 4, 5);
+    const { namen } = teamVomVortagAnwenden(b, 4, 5);
     expect(namen.sort()).toEqual([ANNA.name, BERND.name].sort());
     expect(b.pers[0].perDay[5].gemeldet).toBe(ANNA.name);
   });

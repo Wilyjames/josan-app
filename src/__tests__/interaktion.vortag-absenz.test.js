@@ -49,7 +49,7 @@ const EQUIPE = ["Daniel Hebinger", "Teddy Noumsi", "Bertan Bogazkaya"];
 describe("le verrou des ABSENCES compte autant que celui des documents", () => {
   it("sans aucun verrou, toute l'équipe est reprise", () => {
     const b = block(EQUIPE);
-    const noms = teamVomVortagAnwenden(b, 0, 1, {});
+    const { namen: noms } = teamVomVortagAnwenden(b, 0, 1, {});
     expect(noms).toEqual(EQUIPE);
     expect(b.pers[0].perDay[1].gemeldet).toBe("Daniel Hebinger");
   });
@@ -60,7 +60,7 @@ describe("le verrou des ABSENCES compte autant que celui des documents", () => {
     const b = block(EQUIPE);
     const documents = () => null;                       // rien à redire côté papiers
     const absence = (n) => (n === "Daniel Hebinger" ? "Urlaub genehmigt · 04.08 – 08.08" : null);
-    const noms = teamVomVortagAnwenden(b, 0, 1,
+    const { namen: noms } = teamVomVortagAnwenden(b, 0, 1,
       { darfName: (n, fn) => !documents(n, fn) && !absence(n) });
     expect(noms, "Daniel est en congé — il ne doit pas revenir sur le plan")
       .toEqual(["Teddy Noumsi", "Bertan Bogazkaya"]);
@@ -71,16 +71,19 @@ describe("le verrou des ABSENCES compte autant que celui des documents", () => {
     // La liste rendue sert aussi à envoyer « Neue Schicht zugewiesen ».
     // Absent de la liste = pas de notification par-dessus son congé.
     const b = block(EQUIPE);
-    const noms = teamVomVortagAnwenden(b, 0, 1,
+    const { namen: noms, abgelehnt } = teamVomVortagAnwenden(b, 0, 1,
       { darfName: (n) => n !== "Daniel Hebinger" });
     expect(noms).not.toContain("Daniel Hebinger");
+    // n°189 : absent de la liste notifiée, mais PLUS absent de tout. Écarter
+    // sans notifier était juste ; écarter sans le dire ne l'était pas.
+    expect(abgelehnt.map((a) => a.name)).toEqual(["Daniel Hebinger"]);
   });
 
   it("les deux verrous se cumulent : documents OU absence suffit à écarter", () => {
     const b = block(EQUIPE);
     const documents = (n) => (n === "Teddy Noumsi" ? "ATWS-Schein (abgelaufen)" : null);
     const absence = (n) => (n === "Daniel Hebinger" ? "Krank genehmigt" : null);
-    const noms = teamVomVortagAnwenden(b, 0, 1,
+    const { namen: noms } = teamVomVortagAnwenden(b, 0, 1,
       { darfName: (n, fn) => !documents(n, fn) && !absence(n) });
     expect(noms).toEqual(["Bertan Bogazkaya"]);
   });

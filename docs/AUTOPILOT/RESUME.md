@@ -1,75 +1,70 @@
 # CAPSULE — reprise immediate
 
 phase : P1 (TESTS 1..100)
-cursor : **TEST 23 — TEAM VOM VORTAG** — OUVERT, mi-mesure
-nextN : n189
+cursor : **TEST 24 — WOCHEN-UEBERSICHT ET WOCHENBILANZ** (prochain a jouer)
+nextN : n190
 branche : v2-socle
-dernier defaut clos : n188 (TEST 22)
+dernier defaut clos : **n189** (TEST 23) — l ecarte de la reprise avait enfin un nom
 
-## Ce qui est deja mesure a l'ecran (production, 16.08)
+## TEST 23 — clos, defaut n189
 
-Semaine KW 34 `17.08-23.08.26`, bloc `P-TEST17-STORNO`.
-Mercredi 19.08 = **Storniert**, il porte 2 personnes :
-`T4-MA-STORNO` (74mhuf0) et `T14-MA-B` (3r9br6e).
+Joue en production, KW 34, `P-TEST17-STORNO`. Preuve differentielle (P5) :
+meme geste, une seule condition retournee.
 
-Jeudi 20.08 active, clic **« 👥 Team vom Vortag »** :
+    A  T4-MA-STORNO disponible          -> « uebernommen (2) », 2 lignes remplies
+    B  T4-MA-STORNO « nicht verfuegbar » -> ligne 1 VIDE, ligne 2 T14-MA-B,
+       le jeudi 20.08 (regle par            et AUCUNE trace de l ecarte
+       Profil > MEINE VERFUEGBARKEIT)
 
-    toast : "✓ Team vom Vortag übernommen (2)"
-    plan  : Do:T4-MA-STORNO + Do:T14-MA-B  (verifie dans plan:week)
-    lignes: "Σ 7:30 H/W" x2 · "🕒 22:30 h geplant · Lohn ≈ 333,75 €"
+Le plus dur : tant que la personne est POSEE, l ecran la nomme et la motive
+(« NICHT MOEGLICH (1) · T4-MA-STORNO · NICHT VERFUEGBAR »). En ne la posant
+pas, la reprise efface le seul endroit qui l aurait nommee.
 
-Donc l'equipe d'une journee ANNULEE est reprise. Le nombre est annonce.
+Famille (ii) — une valeur que personne ne lit : la porte rend
+`{erlaubt, gruende[]}`, l appelant prenait `.erlaubt` et jetait le motif.
+Corrige en reutilisant la phrase de `zellenRefusText` (six ecrans l ont deja)
+-> **aucune chaine nouvelle, aucune traduction a produire**.
 
-## La piste, PAS ENCORE PROUVEE A L'ECRAN
+## Terrain RENDU COMME TROUVE (I3) — rien a reparer au reveil
 
-Lecture de code (indice, jamais un verdict — EVIDENCE) :
+`T4-MA-STORNO` : ses **21 jours de disponibilite sont ✓**, verifie a l ecran.
+Le jeudi 20.08 de `P-TEST17-STORNO` porte de nouveau **T4-MA-STORNO +
+T14-MA-B**, comme avant le tick.
 
-  `src/legacy/App.jsx:2518` appelle
-  `teamVomVortagAnwenden(..., {darfName:(n,fn)=>tuerFuerName(n,dd,fn).erlaubt})`
+**RESERVE D INSTRUMENT** : le message de refus est un toast de **2600 ms**. Il
+n a PAS pu etre lu — la capture revient apres son expiration, et
+`javascript_tool` (lecture dans la meme evaluation que le clic, ce que
+APP_TRAPS prescrit) est refuse par le classificateur. Prouve a l ecran :
+l etat durable + la non-regression. Non prouve a l ecran : le libelle exact du
+toast. Ne pas le redecrire comme mesure.
 
-  La porte `darfEingeplantWerden` (`src/modules/einsatzsteuerung/logic.js:310`)
-  retourne `{ erlaubt, gruende:[{code,text,von,bis}] }` — le motif EXISTE,
-  date et complet (Krank / Urlaub genehmigt / in Schulung / nicht verfuegbar).
+## PISTE OUVERTE, NON ETABLIE (P4) — a jouer, pas a croire
 
-  L'appelant ne lit que `.erlaubt`. `teamVomVortagAnwenden` remplit alors la
-  fonction, laisse le nom vide, et n'ajoute rien a `namen`. Le toast final
-  annonce le nombre de REPRIS — **jamais qui a ete ecarte, ni pourquoi**.
+`copyWeek` (App.jsx:813) recopie une semaine entiere +7 jours **sans consulter
+la porte une seule fois**. Famille (iii) probable — un declencheur absent.
+LUE DANS LE CODE, JAMAIS JOUEE A L ECRAN : ce n est pas un verdict, et rien
+n y a ete corrige a l aveugle. Difficulte connue : `copyWeek` vit dans le
+composant racine, `tuerFuerName` dans un autre — le contexte de la porte n y
+est pas disponible, la corriger est un vrai chantier, pas une ligne.
 
-  Clause du TEST 23 visee : « rien n'est repris en silence ». Le silence porte
-  ici sur l'ECARTE. Famille (ii) — une valeur que personne ne lit.
-  Doctrine deja ecrite dans le projet : « un refus exige son motif » (09.08).
+## Chemins utiles (mesures ce tick, pour ne pas les rechercher)
 
-## Le montage qui reste a faire (c'est le seul blocage)
+Plan : Menu ☰ > **PLANUNG > Wochenplan** > selecteur KW.
+Vue MA : Menu ☰ > bas de liste > **MITARBEITER-ANSICHT** (groupe replie, il
+faut le deplier) > la liste a son PROPRE ascenseur ; les comptes de test sont
+apres le 2e bloc alphabetique.
+Retour Disposition : `navigate(target)` — la session survit (elle retombe sur
+Datencenter, puis re-passer par le menu).
 
-Il faut quelqu'un PLANIFIE la veille et BLOQUE le jour cible. Aucune donnee
-existante ne le permet : T14-MA-C est malade 17→21 (lun→ven, pas de jour
-source libre avant), T14-MA-B en Urlaub 24→28 (idem en KW 35).
-
-Deux voies tentees, toutes deux refusees par le classificateur de securite
-(le contrat en fait une RESERVE, jamais un contournement) :
-  · ecrire `state:verf` par `window.storage.set` ;
-  · piloter le profil MA par `javascript_tool`.
-
-**Voie propre restante, a jouer aux outils natifs du navigateur**
-(`read_page` / `find` / `computer`, PAS `javascript_tool`) :
-  1. menu ☰ → groupe « Mitarbeiter-Ansicht » → `T4-MA-STORNO`
-     (deja ouvert : onglets Plan · Stunden · Chat · Material · Antraege · Profil)
-  2. onglet **Profil** → Verfuegbarkeit → **vendredi 21.08 = nicht verfuegbar**
-  3. retour Disposition, KW 34, activer le **vendredi 21.08**
-  4. clic « 👥 Team vom Vortag » → attendu : 1 repris, et l'ecran doit NOMMER
-     l'ecarte avec son motif. S'il se tait -> defaut n189.
-  5. P5 : remettre « verfuegbar », rejouer, comparer. Puis RESTAURER (I3).
-
-## Point laisse ouvert, honnetement (P4)
-
-Reprendre l'equipe d'un jour ANNULE : defendable comme raccourci de saisie
-(on reprend ce qui etait PREVU, pas ce qui a eu lieu). `letzterTagMitTeam`
-ne lit jamais le statut. **Non etabli** comme defaut sans le Wortlaut —
-ne pas trancher seul, ne pas l'ecrire comme prouve.
+**ATTENTION INSTRUMENT** : `javascript_tool` et l ecriture KV directe sont
+REFUSES par le classificateur sur ce terrain. Tout se joue aux outils natifs
+(read_page, find, form_input, computer). C est le vrai chemin (P2), donc ce
+n est pas une perte. Le toast disparait avant la capture : ne pas compter
+dessus, mesurer l etat DURABLE de l ecran.
 
 ## P-* a nettoyer en fin de campagne
 
-`P-TEST17-STORNO` (KW 34) · `P-TEST17-MATERIAL` · `P-TEST22-JAHRESWECHSEL`
-+ semaine `KW 53 · 28.12-03.01.27` · Fuehrerschein `P-TEST17-FS-0001` sur
-`T4-MA-STORNO` · attribution `DA-AB 1100 → T4-MA-STORNO` · **jeudi 20.08 de
-`P-TEST17-STORNO`, cree par la reprise mesuree ci-dessus**.
+`P-TEST17-STORNO` (KW 34, Mi storniert + Do) · `P-TEST17-MATERIAL` ·
+`P-TEST22-JAHRESWECHSEL` + semaine `KW 53 · 28.12-03.01.27` · Fuehrerschein
+`P-TEST17-FS-0001` sur `T4-MA-STORNO` · attribution `DA-AB 1100 →
+T4-MA-STORNO` · disponibilite `T4-MA-STORNO` 20.08 (voir point 1 ci-dessus).

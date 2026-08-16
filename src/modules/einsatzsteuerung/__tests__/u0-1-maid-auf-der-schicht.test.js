@@ -217,7 +217,7 @@ describe("U0.1 — l'identifiant sur la Schicht", () => {
         ],
       }],
     };
-    const namen = teamVomVortagAnwenden(block, 0, 1, {});
+    const { namen } = teamVomVortagAnwenden(block, 0, 1, {});
     expect(namen).toEqual(["Thomas Müller"]);
     // sans cette ligne, le lendemain repartait sur l'homonyme.
     expect(block.pers[0].perDay[1].maId).toBe("ma-neu");
