@@ -164,6 +164,42 @@ condamner ; la decision manuelle reste REVERSIBLE ; le bareme est reglable
 **sans reecrire le passe** — une note deja posee ne change pas parce qu on a
 change le tarif apres coup.
 
+## A FAIRE EN PREMIER — TEST 31, le cas qui separe (2 mesures d un coup)
+
+**Anomalie mesuree** : NOTEN-UEBERSICHT affiche `GESAMT: 95` avec les puces
+`LN verspätet -3`, `Tankbeleg fehlt -2`, `Dokument spät -2` et un
+`STARTWERT 100`. **100 − 7 = 93, l ecran dit 95.** Ecart de +2 invisible dans
+les puces — famille du n195 (un total qui ne se reconcilie pas avec ses lignes).
+
+**Deux causes, meme mesure (P4)** : (a) le bonus de ponctualite (+1 par check-in,
+lu dans le bareme) vaut +2 et n est pas affiche ; (b) le total vient d ailleurs.
+
+**LE GESTE** : `⚙ Bewertungsregeln` > mettre `PÜNKTLICH = BONUS` de **1 a 0** >
+Speichern > relire GESAMT.
+· 93 -> cause (a), l affichage est incomplet ;
+· 95 -> cause (b), chercher ailleurs.
+⚠ **REMETTRE A 1 aussitot (I3)** — et ce geste teste EN MEME TEMPS la clause
+« le bareme ne reecrit pas le passe » : les notes deja posees ne doivent pas
+bouger quand le tarif change.
+
+**Deja lu a l ecran (enonce, pas encore joue)** :
+· « **Genannt zu sein senkt KEINE Note** … die Schuldfrage wird für jeden
+  einzeln von Hand entschieden — und **eine Entscheidung lässt sich
+  zurücknehmen** » -> les 3 exigences du Wortlaut sont ENONCEES ; reste a
+  NOMMER quelqu un et verifier que sa note ne bouge pas, puis trancher et
+  reprendre la decision.
+· « Gilt ab sofort für NEUE Ereignisse — bereits erfasste Bewertungen behalten
+  ihren Wert. »
+**Bareme mesure** : STARTWERT 100 · GUT 80 · MITTEL 60 · Stellungnahme −5 ·
+LN verspätet −3 · Tankbeleg −2 · Dokument −2 · pünktlich = bonus +1.
+⚠ Les valeurs sont dans des CHAMPS : `get_page_text` ne les montre jamais,
+il faut une capture ou `read_page` (piege APP_TRAPS).
+
+**Deux autres fils, non etablis** : `OBJEKTIV: —` pour les trois comptes alors
+que l en-tete annonce la formule de la note objective ; et les TROIS comptes
+affichent des chiffres strictement identiques malgre des situations
+differentes — exact, ou source commune ? Ne rien conclure sans mesure.
+
 ## ARCHIVE — ancien « prochain geste » du TEST 30
 
 Il reste, dans l ecran Leistungsnachweise :

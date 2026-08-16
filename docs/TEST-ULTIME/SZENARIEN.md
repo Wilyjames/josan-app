@@ -6184,6 +6184,65 @@ changer parce qu'on a changé le tarif après coup.
 
 **À jouer sur `T4-MA-STORNO`** (compte de test), jamais sur un vrai salarié (I2).
 
+### Premier relevé à l'écran — deux clauses entamées, une anomalie chiffrée
+
+**Clause « nommer n'est pas condamner » — l'app la dit, mot pour mot :**
+
+> « Einen Vorfall festhalten und die betroffenen Mitarbeiter nennen. **Genannt
+> zu sein senkt KEINE Note**: die Schuldfrage wird für jeden einzeln von Hand
+> entschieden — und **eine Entscheidung lässt sich zurücknehmen**. »
+
+Les trois exigences du Wortlaut sont énoncées sur la même ligne : nommer ≠
+condamner, décision **individuelle** et **manuelle**, et **réversible**.
+*Énoncé lu — reste à jouer* : nommer quelqu'un et vérifier que sa note ne bouge
+pas, puis trancher et reprendre la décision.
+
+**Clause « le barème ne réécrit pas le passé » — également énoncée :**
+
+> « Gilt ab sofort für NEUE Ereignisse — bereits erfasste Bewertungen behalten
+> ihren Wert. **Sonst würde jede Änderung die Vergangenheit jedes Mitarbeiters
+> umschreiben.** »
+
+*Énoncé lu — reste à jouer* : changer un tarif et vérifier qu'une note déjà
+posée ne bouge pas (différentiel P5).
+
+**BARÈME mesuré** (valeurs lues dans les champs — `get_page_text` ne les montre
+jamais, piège APP_TRAPS) : `STARTWERT 100` · GUT dès 80 · MITTEL dès 60 ·
+Stellungnahme **−5** · LN verspätet **−3** · Tankbeleg fehlt **−2** ·
+Dokument verspätet **−2** · Pünktlichkeit activée, **pünktlich = bonus +1**.
+
+**⚠ ANOMALIE CHIFFRÉE, cause NON établie.** La NOTEN-ÜBERSICHT affiche pour les
+trois comptes :
+
+    T4-MA-STORNO   OBJEKTIV: —   GESAMT: 95
+      📄 LN verspätet -3   ⛽ Tankbeleg fehlt -2   🗂 Dokument spät -2
+
+`100 − 3 − 2 − 2 = 93`, **et l'écran dit 95**. Écart de **+2**, invisible dans
+les puces : un lecteur ne peut pas refaire le total à partir de ce qui lui est
+montré — **exactement la famille du n°195** (un total qui ne se réconcilie pas
+avec ses propres lignes).
+
+**Deux causes possibles, à séparer avant toute conclusion (P4) :**
+(a) le **bonus de ponctualité** (+1 par check-in ponctuel) vaut +2 ici et n'est
+    simplement pas affiché en puce — l'arithmétique serait juste, l'affichage
+    incomplet ;
+(b) le total vient d'une autre source que les puces, et l'écart n'a rien à voir
+    avec la ponctualité.
+**Le cas qui sépare** : régler `PÜNKTLICH = BONUS` de 1 à 0, enregistrer, et
+relire GESAMT. S'il passe à 93 → cause (a). S'il reste 95 → cause (b).
+⚠ Ce geste modifie le barème : il devra être **remis à 1** aussitôt (I3), et il
+teste au passage la clause « ne réécrit pas le passé » — deux mesures d'un coup.
+
+**Second fil, non établi** : `OBJEKTIV: —` pour les trois, alors que l'en-tête
+annonce « Objektive Note = Bestätigungs-Quote + Pünktlichkeit + LN-Termintreue
++ Tankbelege + Dokumente ». Une note annoncée comme calculable et affichée vide.
+À instruire séparément.
+
+**Troisième fil** : les **trois** comptes affichent des chiffres strictement
+identiques (95, −3, −2, −2) alors que leurs situations diffèrent (chantiers,
+jours, relances). Cela peut être exact — ou trahir une source commune. Ne rien
+en conclure sans mesure.
+
 **À REJOUER dès que le panneau est affiché** *(réserve levée — fait ci-dessus)* :
 Leistungsnachweise > KW 34 >
 « Ohne LN (Zeitraum) ». Attendu sur les quatre boxes —
