@@ -139,7 +139,32 @@ Mitarbeiter-Ansicht (deplier) > **`T14-MA-C`** > `Chat` > `Disposition`.
 · DEUX messages (21:05 ET 21:12) -> l hypothese tombe, chercher ailleurs.
 Tant que ce cas n est pas joue : **rien n est corrige, rien n est affirme.**
 
-## PROCHAIN GESTE — clore le TEST 30
+## ✅ TEST 30 — CLOS : 6 clauses sur 6, quatre defauts (n196–n199)
+
+qui est Sakra · annonce · reception · reponse · delai · trace — toutes
+PASS-JOUE. LECON : **une correction en revele une autre** — faire nommer
+l equipe (196) a montre qu il n y en avait pas (197) ; rendre la trace bavarde
+(198) a montre qu elle etait fausse (199). Un ecran qui ment cache ce qu il y a
+derriere. Et aucun instrument ne suffit seul : au n196 le banc a trouve pire que
+l ecran, au n199 seule la BOITE du destinataire a montre le defaut alors que la
+suite etait verte.
+
+## ▶ TEST 31 — NOTATION ET STELLUNGNAHME : **OUVERT, rien de joue**
+
+Spec verbatim : « Note un Mitarbeiter. Teste : ce que coute chaque manquement —
+ponctualite, absence, qualite ; la Stellungnahme demandee a l interesse, sa
+reponse, son delai ; la question de la responsabilite — **nommer n est pas
+condamner** ; la decision manuelle et sa reversibilite ; l effet de la note sur
+l assistant de planification. »
+
+**Ou** : Menu > PLANUNG > **Notation & Stellungnahme**.
+**Sur qui** : `T4-MA-STORNO` (compte de test) — JAMAIS un vrai salarie (I2).
+**A relire avant de juger** (memoire `notation-schuldfrage`) : nommer ≠
+condamner ; la decision manuelle reste REVERSIBLE ; le bareme est reglable
+**sans reecrire le passe** — une note deja posee ne change pas parce qu on a
+change le tarif apres coup.
+
+## ARCHIVE — ancien « prochain geste » du TEST 30
 
 Il reste, dans l ecran Leistungsnachweise :
 1. **Reception** cote Mitarbeiter : la reclamation doit arriver comme une

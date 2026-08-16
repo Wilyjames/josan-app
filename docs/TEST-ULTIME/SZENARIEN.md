@@ -6122,6 +6122,68 @@ by STRUCTURE, never by character distance* ». Corrigé en motif, avec la raison
 écrite sur place : sa vraie preuve était le cas ② (comportement), pas la ligne
 de source.
 
+---
+
+## TEST 30 — SAKRA : **CLOS.** 6 clauses sur 6, **quatre défauts** (n°196–n°199)
+
+*« Teste le canal SAKRA de bout en bout : annonce, réception, réponse, délai,
+trace — et qui de l'équipe est SAKRA ce jour-là. »*
+
+| clause | verdict |
+|---|---|
+| **qui de l'équipe est SAKRA ce jour-là** | **PASS-JOUÉ** — `traegtLn` = 150/175 **+ 325/350**, exactement ce que le canal annonce. Le canal liste les porteurs de la MAISON, la box lit les fonctions **de la Schicht** : deux questions distinctes, chacune bien servie. |
+| **annonce** | **PASS-JOUÉ** après **n°196** (la box nommait « ganzes Team » sans nommer personne, et son bouton invoquait un Sakra inexistant) et **n°197** (elle offrait d'écrire à une équipe qui n'existait pas). |
+| **réception** | **PASS-JOUÉ** — la réclamation arrive chez le salarié avec chantier, date, expéditeur, thème `LN`, horodatage. |
+| **réponse** | **PASS-JOUÉ** — `📄 LN: fehlt \| hochladen \| digital erfasst ✓` sur la carte de la Schicht, depuis le profil du salarié (Wortlaut §16). |
+| **délai** | **PASS-JOUÉ** — horodatage à la seconde sur chaque trace et chaque message. |
+| **trace** | **PASS-JOUÉ** après **n°198** (la relance groupée ne disait ni qui ni pour quel chantier) et **n°199** (elle *déclarait* des envois qu'elle ne délivrait pas). |
+
+**Ce que ce TEST aura appris, au-delà des quatre défauts.**
+
+*Une correction en révèle une autre.* La chaîne n°196 → n°197 → n°198 → n°199 est
+une seule descente : faire **nommer** l'équipe (196) a montré qu'il n'y en avait
+pas (197) ; rendre la trace **bavarde** (198) a montré qu'elle était **fausse**
+(199). Chaque correctif n'a pas seulement réparé — il a rendu visible le défaut
+suivant. **Un écran qui ment cache ce qu'il y a derrière.**
+
+*Et le banc trouve parfois pire que l'écran, mais jamais à sa place.* Au n°196
+l'écran montrait un libellé fautif ; c'est le banc qui a montré que l'envoi ne
+visait personne. Au n°199 c'est l'inverse : la suite était verte, et seule la
+**boîte du destinataire** a montré que les messages n'arrivaient pas. Aucun des
+deux instruments ne suffit ; c'est leur désaccord qui instruit.
+
+*Le piège écrit ne protège pas.* Le n°199 est mot pour mot la ligne
+« *react writes: two synchronous writes collapse* » du contrat — relue à chaque
+tick, et payée quand même. Un piège connu ne se voit qu'en jouant le geste
+**jusqu'à son effet**, pas jusqu'à son bouton.
+
+**Suivant : TEST 31 — NOTATION ET STELLUNGNAHME.**
+
+---
+
+# TEST 31 — NOTATION ET STELLUNGNAHME · **OUVERT**
+
+**Spec, verbatim** (`docs/TEST-ULTIME-COMPLET.md`) :
+
+> Note un Mitarbeiter.
+>
+> Teste :
+>
+> * ce que coûte chaque manquement — ponctualité, absence, qualité ;
+> * la Stellungnahme demandée à l'intéressé, sa réponse, son délai ;
+> * la question de la responsabilité — **nommer n'est pas condamner** ;
+> * la décision manuelle et sa réversibilité ;
+> * l'effet de la note sur l'assistant de planification.
+
+**Où ça vit** : Menu > PLANUNG > **Notation & Stellungnahme**.
+
+**Mémoire de campagne à relire AVANT de juger** (`notation-schuldfrage`) :
+*nommer ≠ condamner* ; la décision manuelle doit rester **réversible** ; et le
+barème est **réglable sans réécrire le passé** — une note déjà posée ne doit pas
+changer parce qu'on a changé le tarif après coup.
+
+**À jouer sur `T4-MA-STORNO`** (compte de test), jamais sur un vrai salarié (I2).
+
 **À REJOUER dès que le panneau est affiché** *(réserve levée — fait ci-dessus)* :
 Leistungsnachweise > KW 34 >
 « Ohne LN (Zeitraum) ». Attendu sur les quatre boxes —
