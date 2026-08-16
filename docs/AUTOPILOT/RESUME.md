@@ -25,8 +25,20 @@ avec l ancien panneau** : l app affiche desormais l ECRAN DE CONNEXION
 (« Willkommen zurück · Mitarbeiter / Disposition · Anmelden · Anmeldung mit
 E-Mail und Passwort »), et non plus un profil.
 
-**AUTH.HANDSHAKE — tentative 2 sur 6 (19h44).** I1/AUTH.RULE : ce programme ne
+**AUTH.HANDSHAKE — tentative 3 sur 6 (20h17).** I1/AUTH.RULE : ce programme ne
 tape JAMAIS un identifiant. Pas une fois.
+
+**OBSERVATION NOUVELLE, et elle change ce qu il faut demander a Wilfrid.**
+Le panneau a ete retrouve **ferme** deux fois (19h11 et 20h17), et chaque
+`preview_start` rend **`reused: false`** — un contexte navigateur NEUF, donc un
+stockage vide, donc pas de session. Entre 19h11 et 19h44 il avait pourtant
+survecu. **Je n affirme pas le mecanisme** (P4 : « pas trouve » n est pas
+« absent ») ; ce qui est etabli, c est le fait : panneau ferme entre deux ticks,
+et rouvert vierge.
+**Consequence pratique** : se reconnecter ne suffira peut-etre pas si le
+panneau est de nouveau detruit avant le tick suivant. Il faut **garder le
+panneau Browser ouvert ET affiche** — c est la seule chose qui protege a la
+fois la session et le compositing.
 
 **Confirme au tick 2** : un `navigate{force:true}` sur la cible **ne restaure
 rien** — l ecran de connexion revient identique. La session est bel et bien
