@@ -6058,6 +6058,70 @@ que 21:05 (où `P-TEST17-STORNO` aurait été traité en dernier) ait survécu e
   21:12 chez `T4-MA-STORNO` a une autre cause, à chercher.
 Tant que ce cas n'est pas joué, **rien n'est corrigé et rien n'est affirmé**.
 
+### **DÉFAUT n°199 — ÉTABLI, CORRIGÉ, DÉPLOYÉ, RE-MESURÉ**
+
+**Le cas qui sépare, joué.** Boîte de `T14-MA-C` (Chat > Disposition) :
+
+    📄 LN fehlt: T18-BAU-NACH-KRANK · 23.08.26 …   Disposition · LN · 21:12
+
+**Un seul message LN, à 21:12** — celui de 21:05 absent. Miroir exact de
+`T4-MA-STORNO`, qui avait 21:05 et pas 21:12. **L'hypothèse tient**, et les deux
+mesures se confirment l'une l'autre :
+
+|                | relance 21:05 | relance 21:12 |
+|----------------|:-------------:|:-------------:|
+| `T4-MA-STORNO` |      ✅       |      ❌       |
+| `T14-MA-C`     |      ❌       |      ✅       |
+
+Chaque relance groupée n'a délivré que **la dernière Baustelle de sa boucle**,
+pendant que sa trace annonçait les trois destinataires. Une mesure seule aurait
+pu venir d'un rendu ou d'un hasard ; le miroir — chacun a précisément ce que
+l'autre n'a pas — ne laisse qu'une explication.
+
+**CAUSE — un écrasement d'écriture d'état.** `sendMitteilung` lisait `msgs`
+depuis `ref.current` puis faisait `setMsgs([...M, ...add])`. Dans la boucle de
+`anmahnen`, chaque tour relisait **le même `M` périmé** : le dernier `setMsgs`
+écrasait tous les précédents. C'est **mot pour mot** le piège APP_TRAPS
+« *react writes: two synchronous writes collapse* » — écrit dans le contrat, et
+payé quand même. La leçon n'est pas qu'il fallait le savoir : c'est qu'un piège
+connu ne se voit qu'en jouant le geste jusqu'à la boîte du destinataire.
+
+**CORRECTIF — séparer CONSTRUIRE et ÉCRIRE.** `baueMitteilungen` construit sans
+rien toucher ; `sendMitteilung` (unitaire) construit puis écrit une fois ;
+`anmahnen` accumule sur toute la boucle et écrit **une seule fois** à la fin.
+L'envoi unitaire est inchangé. **Balayage** : `sendMitteilung` n'était appelé
+qu'à deux endroits (l. 496 unitaire, l. 516 boucle) — le seul site fautif est
+corrigé, et le banc interdit son retour.
+
+**EN PRIME, la trace devient vraie** : `empfaenger` vient désormais des messages
+**réellement construits**, plus de `ziele`. Un nom absent des Stammdaten ne
+produit aucun message et n'a plus rien à faire dans le journal. Le n°198 avait
+rendu la trace bavarde ; le n°199 la rend exacte.
+
+**RE-MESURE** (chunk `index-CifPWg0P.js` vérifié chargé) — nouvelle relance
+groupée à **21:46:53**, même trace `3× · P-TEST17-STORNO, T18-BAU-NACH-KRANK ·
+→ T4-MA-STORNO, T14-MA-B, T14-MA-C`, puis les deux boîtes relues :
+
+|                | 21:05 | 21:12 | **21:46** |
+|----------------|:-----:|:-----:|:---------:|
+| `T4-MA-STORNO` |  ✅   |  ❌   |  **✅**   |
+| `T14-MA-C`     |  ❌   |  ✅   |  **✅**   |
+
+Le compte qui était structurellement le perdant (il n'était **pas** la dernière
+Baustelle) reçoit désormais ; et le voisin qui passait déjà passe toujours —
+non-régression à l'écran, pas au banc.
+
+Lint **0**, suite **460 fichiers / 7303 tests** verts, `DEPLOY_EXIT=0`.
+Banc `n199-die-sammelmahnung-verlor-ihre-briefe` : **13 cas, deux étages**,
+dont ② qui rejoue le miroir en inversant l'ordre de boucle.
+
+**LEÇON DE BANC, payée dans le même tick** : mon banc n°198 a cassé sur ce
+correctif parce qu'il assertait le garde-fou **au caractère près**
+(`if (!n) continue;`). C'est exactement ce que le contrat interdit — « *measure
+by STRUCTURE, never by character distance* ». Corrigé en motif, avec la raison
+écrite sur place : sa vraie preuve était le cas ② (comportement), pas la ligne
+de source.
+
 **À REJOUER dès que le panneau est affiché** *(réserve levée — fait ci-dessus)* :
 Leistungsnachweise > KW 34 >
 « Ohne LN (Zeitraum) ». Attendu sur les quatre boxes —

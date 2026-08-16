@@ -150,7 +150,12 @@ describe("n°198 · KETTE — la trace arrive jusqu'à l'écran", () => {
 
   it("⑩ ⭐ le source enregistre bien la portée dans `anmahnen`", () => {
     expect(HOOKS.includes("details: { anzahl: total, sammel: true, baustellen: orte, empfaenger: empf }")).toBe(true);
-    expect(HOOKS.includes("if (!n) continue;"), "le garde-fou du n197 est la").toBe(true);
+    // Le garde-fou du n197 est toujours la, mais le n199 a renomme sa variable
+    // en separant construire et ecrire. La LECON : ce banc mesurait une
+    // ecriture au caractere pres — « measure by STRUCTURE, never by character
+    // distance ». Sa preuve reelle est le cas ② (comportement), pas cette ligne.
+    expect(/if \(!(n|add\.length)\) continue;/.test(HOOKS),
+      "une entree sans destinataire est toujours sautee").toBe(true);
     expect(HOOKS.includes("details: { anzahl: total } });"),
       "et l ancienne forme a disparu").toBe(false);
   });

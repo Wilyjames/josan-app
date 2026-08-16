@@ -194,9 +194,15 @@ export function useLnManagement(data, week, wi, opts = {}) {
     // --- Message ciblé aux SAKRA de la team du chantier ohne LN (Mitteilungen) ---
     // Wortlaut §114 : on écrit à TOUS les Sakra de l'équipe ; à la GANZE TEAM
     // seulement si l'équipe ne compte aucun Sakra (voir sakraZiele).
-    const sendMitteilung = (e, text, topic = "ln") => {
-      const { msgs: M, setMsgs: setM, akteur: who } = ref.current;
-      if (!setM) return 0;
+    // n°199 : CONSTRUIRE sans ecrire. L ecriture appartient au geste appelant,
+    // et elle se fait UNE seule fois. Auparavant chaque appel faisait
+    // `setMsgs([...M, ...add])` en relisant `M` depuis `ref.current` ; dans la
+    // boucle de `anmahnen`, chaque tour relisait le MEME tableau perime et
+    // ecrasait le precedent : seule la DERNIERE Baustelle recevait ses
+    // messages, pendant que le compteur les comptait tous. Piege APP_TRAPS
+    // « react writes: two synchronous writes collapse ».
+    const baueMitteilungen = (e, text, topic = "ln") => {
+      const { akteur: who } = ref.current;
       const { ziele } = sakraZiele(e);
       const now = new Date().toISOString();
       const add = [];
@@ -208,6 +214,13 @@ export function useLnManagement(data, week, wi, opts = {}) {
           text: text || `📄 ${ttFor(L, "LN fehlt")}: ${e.title} · ${e.dd ? dateLabel(e.dd) : ""} — ${ttFor(L, "bitte den Leistungsnachweis in der App hochladen. Danke!")}`,
           ts: now, rd: true, rm: false });
       });
+      return add;
+    };
+    /** Envoi UNITAIRE : une construction, une ecriture. */
+    const sendMitteilung = (e, text, topic = "ln") => {
+      const { msgs: M, setMsgs: setM } = ref.current;
+      if (!setM) return 0;
+      const add = baueMitteilungen(e, text, topic);
       if (add.length) setM([...(M || []), ...add]);
       return add.length;
     };
@@ -510,16 +523,21 @@ export function useLnManagement(data, week, wi, opts = {}) {
     // de quoi que ce soit. On enregistre ce que le geste a REELLEMENT couvert.
     const anmahnen = async () => {
       const offen = arbeitsliste(liste).filter((e) => e.needsLn);
-      let total = 0;
-      const orte = [], empf = [];
+      const { msgs: M, setMsgs: setM } = ref.current;
+      const alle = [], orte = [], empf = [];
       for (const e of offen) {
-        const n = sendMitteilung(e);
-        if (!n) continue;                       // aucun destinataire : rien a tracer
-        total += n;
+        const add = setM ? baueMitteilungen(e) : [];
+        if (!add.length) continue;              // aucun destinataire : rien a tracer
+        alle.push(...add);
         if (e.title && !orte.includes(e.title)) orte.push(e.title);
-        for (const z of sakraZiele(e).ziele) if (!empf.includes(z)) empf.push(z);
+        // n°199 : les destinataires viennent des messages REELLEMENT construits,
+        // pas de `ziele` — un nom absent des Stammdaten ne produit aucun message
+        // et n a donc rien a faire dans la trace.
+        for (const m of add) if (m.name && !empf.includes(m.name)) empf.push(m.name);
       }
+      const total = alle.length;
       if (total) {
+        setM([...(M || []), ...alle]);          // UNE seule ecriture, apres la boucle
         await logEreignis({ aktion: "sakra_angeschrieben", akteur: ref.current.akteur, ref: "sammel",
           details: { anzahl: total, sammel: true, baustellen: orte, empfaenger: empf } });
         verlaufQ.refetch();

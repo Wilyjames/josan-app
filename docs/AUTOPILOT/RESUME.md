@@ -92,7 +92,34 @@ Schicht du 20.08 (onglet `Plan`) : `📄 LN: fehlt | hochladen | digital erfasst
 — la voie de reponse existe depuis le profil du salarie. **Wortlaut §16 servi
 des deux cotes.**
 
-## ⚠⚠ A FAIRE EN PREMIER — candidat **n199**, LE CAS QUI SEPARE
+## ✅ n199 — ETABLI, CORRIGE, DEPLOYE, RE-MESURE (16.08 ~21h50)
+
+**La relance groupee ne delivrait qu UN chantier sur deux**, celui traite en
+DERNIER, pendant que sa trace annoncait les trois destinataires.
+
+|                | 21:05 | 21:12 | **21:46 (apres correctif)** |
+|----------------|:-----:|:-----:|:---------------------------:|
+| `T4-MA-STORNO` |  ✅   |  ❌   |          **✅**             |
+| `T14-MA-C`     |  ❌   |  ✅   |          **✅**             |
+
+Le miroir exact — chacun a ce que l autre n a pas — est ce qui a rendu la cause
+certaine ; une seule boite n aurait rien prouve.
+
+**CAUSE** : ecrasement d ecriture d etat. `sendMitteilung` relisait `msgs`
+depuis `ref.current` et faisait `setMsgs([...M, ...add])` A CHAQUE TOUR de la
+boucle ; le dernier ecrasait les precedents. Piege APP_TRAPS « react writes:
+two synchronous writes collapse » — ecrit dans le contrat, et paye quand meme.
+
+**CORRECTIF** : separer CONSTRUIRE (`baueMitteilungen`, pur) et ECRIRE.
+L unitaire construit puis ecrit une fois ; `anmahnen` accumule et ecrit UNE
+fois a la fin. En prime `empfaenger` vient des messages reellement construits,
+plus de `ziele` — la trace du n198 etait bavarde, elle est maintenant exacte.
+
+**LECON DE BANC** : mon banc n198 a casse parce qu il assertait le garde-fou au
+CARACTERE pres. Corrige en motif. « measure by STRUCTURE, never by character
+distance » — le contrat le dit, et je l ai enfreint moi-meme.
+
+## ARCHIVE — le cas qui separait (joue, garde pour memoire)
 
 **Anomalie mesuree** : trois envois ont vise `T4-MA-STORNO` (unitaire 21:03,
 groupees 21:05 et 21:12). Sa boite n en contient que **DEUX** — 21:03 et 21:05.
