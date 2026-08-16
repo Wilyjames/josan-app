@@ -82,12 +82,27 @@ DEFAUTS CLOS CE SEGMENT (tous deployes et re-mesures a l ecran) :
   n175 db8ce417 · n176 17369657 · n177 03d87497 · n178 42b27e28 · n179 32f09947
   Suite : 440 fichiers / 7068 tests. Dernier chunk deploye : index-DG_woTeQ.js.
 
-n180 : CLOS — deploye fbfcc60f (chunk index-DiddW6hl.js), re-mesure a l ecran :
-  « LAEUFT DEMNAECHST AB (1) » -> « (0) · Kein Dokument in der Warnfenster-Zone ».
-  Suite : 441 fichiers / 7079 tests.
+TEST 16 : CLOS — les CINQ cas joues a l ecran.
+  1 deux Schichten au meme moment  -> DOPPEL: 2x, somme recalculee a la frappe
+  2 repos insuffisant              -> 1.0 H sur les DEUX jours + remede nomme
+  3 planifie pendant sa maladie    -> ECRITURE REFUSEE + motif date
+  4 document invalide              -> a livre n181 (voir ci-dessous)
+  5 surcharge d heures             -> somme hebdo + >10H des le depassement
 
-PUIS : finir TEST 16 (cas « document invalide » — cocher Pflicht sur un type,
-  planifier une personne P-*, observer, TOUT REMETTRE), puis TESTS 17..100.
+DEFAUTS CLOS CE SEGMENT (7) — tous deployes et re-mesures a l ecran :
+  n175 db8ce417 · n176 17369657 · n177 03d87497 · n178 42b27e28
+  n179 32f09947 · n180 fbfcc60f · n181 c2bb3062
+  Suite : 442 fichiers / 7088 tests. Dernier chunk : index-DN3uN2mZ.js.
+
+⭐ PROCHAIN PAS : TEST 17 — SCHICHT STORNIERT.
+  « Storniere une Schicht. Verifie : motif · Verlauf · Lohn ·
+    Leistungsnachweis · materiel planifie · Kraftstoff · Fahrgemeinschaft ·
+    Unterkunft · notification au Mitarbeiter. »
+  Materiel deja sur place : KW 33 porte T4-BAU-STORNO (Di, STORNIERT) et
+  T8-BAU-KASKADE (Sa, STORNIERT) — mais pour JOUER l acte il faut storner une
+  Schicht soi-meme, sur un chantier P-* cree pour ca.
+  ⚠ n177 vient de changer ce que « storniert » implique (plus de contrainte de
+  repos, plus d occupation) : le TEST 17 doit le confirmer a l ecran.
 
 RESERVES ECRITES CE SEGMENT :
   · state:qualis est un tableau VIDE en production : le filtre par
