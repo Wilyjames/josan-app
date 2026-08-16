@@ -15,6 +15,33 @@ QUATRE boxes : `Kein Sakra — ganzes Team: <les noms>` et un bouton
 **`T4-MA-STORNO, T14-MA-B`**. **Ne pas cliquer l envoi** : le libelle nomme et
 le `title` suffisent a prouver, et n ecrivent a personne (I2).
 
+## ⛔⛔ AUTH.ABSENT — LA SESSION DISPOSITION EST PERDUE (16.08, 19h11)
+
+**Etat nouveau, different des deux ticks precedents.** Le panneau n etait plus
+« masque » mais **ferme** : `computer` a rendu « No preview is open » au lieu de
+« not displayed ». Cure prescrite par CAPS appliquee — `preview_start{url}` —
+et le panneau s est rouvert (`reused: false`). **Mais la session est partie
+avec l ancien panneau** : l app affiche desormais l ECRAN DE CONNEXION
+(« Willkommen zurück · Mitarbeiter / Disposition · Anmelden · Anmeldung mit
+E-Mail und Passwort »), et non plus un profil.
+
+**AUTH.HANDSHAKE engage — tentative 1 sur 6.** I1/AUTH.RULE : ce programme ne
+tape JAMAIS un identifiant. Pas une fois. `PushNotification` emise (push mobile
+non remis : Remote Control inactif ; la notification de bureau, elle, part).
+
+**CE QUE WILFRID DOIT FAIRE — une seule chose** : ouvrir le panneau Browser et
+s y connecter (ou choisir son profil). Rien d autre. Je reprends seul au MEME
+tick, sur la re-mesure du n196, sans poser de question.
+
+**NE PAS confondre les trois pannes rencontrees** — meme symptome apparent
+(« l ecran ne repond pas »), trois causes, trois cures :
+1. panneau **AFFICHE**, canal d entree mort -> `tabs_create` + `navigate` ;
+2. panneau **MASQUE** (« not displayed ») -> rien a faire, attendre qu il soit
+   reaffiche ; `tabs_create` n y peut rien ;
+3. panneau **FERME** (« No preview is open ») -> `preview_start{url}` ;
+   **mais la session peut ne pas survivre** -> AUTH.PROBE, et si l ecran de
+   connexion apparait, AUTH.HANDSHAKE.
+
 ⛔ DEUXIEME TICK CONSECUTIF BLOQUE (16.08, 18h37). Deux remedes de plus
 essayes et ECARTES — ne pas les re-essayer :
 · **`tabs_create` + `navigate` ne soigne PAS un panneau masque.** L onglet neuf
