@@ -94,49 +94,46 @@ DEFAUTS CLOS CE SEGMENT (7) — tous deployes et re-mesures a l ecran :
   n179 32f09947 · n180 fbfcc60f · n181 c2bb3062
   Suite : 442 fichiers / 7088 tests. Dernier chunk : index-DN3uN2mZ.js.
 
-TESTS CLOS : 17 (9/9, defauts n182-n185) · 18 (Schicht geloescht) ·
-  19 (Ausfall bezahlt, defaut n186) · 20 (Ausfall unbezahlt).
+TESTS CLOS : 17 (9/9, n182-n185) · 18 (geloescht) · 19 (Ausfall bezahlt,
+  n186) · 20 (Ausfall unbezahlt) · 21 (cascade de statuts, n187).
 
-⭐ PROCHAIN PAS : TEST 21. Lire le spec VERBATIM dans
+⭐ PROCHAIN PAS : TEST 22. Lire le spec VERBATIM dans
   docs/TEST-ULTIME-COMPLET.md avant de jouer.
 
-⚠ PISTE OUVERTE, A TRANCHER AVANT DE L OUBLIER (TEST 20) :
-  le Nachweis est RECLAME pour un Ausfall NON paye (ANGEFORDERT, OHNE LN).
-  ln/logic.js ne dispense que sur Storniert, donc les trois Ausfall sont
-  traites comme du travail du. Le TEST 19 exige « le Nachweis reste du » pour
-  l Ausfall PAYE ; l etendre au non paye est une decision METIER.
-  -> chercher la clause dans docs/ANFORDERUNGEN-WORTLAUT.md. Si elle parle,
-     appliquer. Si elle se tait, POSER LA QUESTION dans le journal — ne pas
-     inventer une regle de paie.
+RESOLU : la piste du TEST 20 (Nachweis d un Ausfall non paye) n etait PAS un
+  defaut. Le Wortlaut du 04.08 tranche : « l exclusion est juste pour les
+  schicht storniert..dans les ausfallschicht l entreprise recoit les sous ».
+  Le LN est une facture au CLIENT, pas une preuve de salaire. Mon intuition
+  etait fausse ; j ai bien fait de ne pas trancher seul.
 
 LE MOTIF DOMINANT, etabli sur SIX cas (n177, n180, n182, n183, n185, n186) :
-  deux lecteurs de la meme donnee, un seul servi. Jamais une faute de calcul —
-  un defaut d ADRESSAGE. La regle « personne n est alle sur place » vit
-  maintenant en UN endroit : niemandVorOrt(dayStatus) dans lib/woche.js.
-  ⚠ ATTENTION AU BALAYAGE : « === "Storniert" » apparait 26 fois et elles ne
-  posent PAS toutes la meme question. Le module LN a RAISON de ne dispenser
-  que sur Storniert (« le Nachweis reste du »). Trier par SENS, pas par motif.
+  deux lecteurs de la meme donnee, un seul servi. La regle « personne n est
+  alle sur place » vit en UN endroit : niemandVorOrt(dayStatus) dans woche.js.
 
-⚠ TROIS FOIS UNE SUPPOSITION M A FAIT FAUSSE ROUTE LE 16.08 :
-  · un selecteur a ecrit dans le champ RECHERCHE au lieu du champ cible ;
-  · le conteneur DOM le plus profond ne contient pas les boutons de la carte ;
-  · j ai prete a Wilfrid deux intentions qu il n avait pas exprimees.
-
-⚠ CONSIGNE DE WILFRID (16.08) : PAS D INTERRUPTION entre les tests. Enchainer
-  dans le MEME wake — clore un TEST puis attaquer le suivant sans passer par
-  ScheduleWakeup. N appeler ScheduleWakeup que si le contexte est plein, et
-  alors a 60 s.
+⚠ PIEGES DE SONDE PAYES LE 16.08 — relire avant chaque mesure :
+  · le dialogue de motif met ~900 ms a s ouvrir. Mesurer a 300 ms fait croire
+    a une transition sans motif. Attendre, puis verifier que le textarea est la.
+  · un selecteur base sur « le label du parent » ecrit dans le champ RECHERCHE.
+    Lister tous les inputs (index/type/placeholder/valeur) AVANT d ecrire.
+  · le conteneur DOM le plus profond portant le nom d un chantier ne contient
+    PAS ses boutons — elargir le filtre. Une sonde qui rend « rien » se met en
+    doute AVANT la mesure.
+  · ⭐ UN BANC QUI FABRIQUE SON ENTREE NE TESTE QUE LUI-MEME. Au n187, mon
+    KETTE construisait le payload avec MON ciblage : vert au banc, faux en
+    prod. L entree d un etage KETTE vient du VRAI producteur, ou est COPIEE
+    d une mesure reelle.
+  · ⭐ le meme mot peut avoir deux sens : « tag » = le JOUR dans le ciblage du
+    plan, la SEMAINE dans celui du materiel.
 
 P-* EN PRODUCTION (a defaire au nettoyage final) :
-  · chantier P-TEST17-STORNO (KW 34, Mi 19.08, actuellement « Ausfallschicht
-    unbezahlt », 2 personnes, materiel P-TEST17-MATERIAL, titre residuel Mo)
+  · chantier P-TEST17-STORNO (KW 34, Mi 19.08, Storniert, 2 personnes,
+    materiel P-TEST17-MATERIAL, titre residuel Mo)
   · Fuehrerschein P-TEST17-FS-0001 sur T4-MA-STORNO (numero INVENTE)
   · affectation vehicule DA-AB 1100 -> T4-MA-STORNO, ouverte depuis le 16.08
-  (P-TEST18-LOESCHEN a ete supprime par le TEST 18 lui-meme.)
 
 DEFAUTS CLOS CE SEGMENT : n182 d2203e92 · n183 0b4deb57 · n184 dd0a5ebf ·
-  n185 79b03ccf · n186 d5b65347. nextN = 187.
-  Suite : 447 fichiers / 7136 tests. Chunk deploye : index-CXA28ZOp.js.
+  n185 79b03ccf · n186 d5b65347 · n187 9bd942b0. nextN = 188.
+  Suite : 448 fichiers / 7147 tests. Chunk deploye : index-1cy2GIt0.js.
 
 RESERVES ECRITES CE SEGMENT :
   · state:qualis est un tableau VIDE en production : le filtre par
