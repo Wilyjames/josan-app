@@ -3748,3 +3748,32 @@ fois aujourd'hui, un sélecteur DOM trop étroit a renvoyé une liste vide : une
 fois j'ai failli ouvrir un faux défaut, une fois j'ai failli croire à une
 régression de mon propre correctif. Avant d'interpréter un vide, il faut
 prouver que la sonde saurait voir le plein.
+
+**⑦ FAHRGEMEINSCHAFT — PASS-JOUÉ.** La réserve du wake précédent est levée : il
+manquait une **seconde personne** pour qu'un covoiturage ait lieu d'être proposé.
+`T14-MA-B` ajouté au mercredi 19.08, puis différentiel sur l'écran
+`Fahrgemeinschaft`, **même jour, mêmes deux personnes** :
+
+    Schicht PLANIFIÉE  →  P-TEST17-STORNO (2 👷)   proposé au covoiturage
+    Schicht STORNIERT  →  aucune Baustelle          (liste vide)
+
+L'annulation retire la Baustelle des propositions. C'est le différentiel complet
+exigé par P5 : la variable testée est bien celle qui commande, et le silence de
+la première mesure (avant l'ajout de la 2ᵉ personne) s'expliquait par une autre
+cause — encore une fois.
+
+INCIDENT DE DÉPÔT, écrit parce qu'il compte : pendant ce wake, Wilfrid a
+désinstallé le paquet AUTOPILOT (commit `6d6b369`). Mon commit suivant a
+RESSUSCITÉ les 17 fichiers de `docs/TEST-ULTIME` — j'écrivais ce journal au
+moment où la suppression passait, et `git add -A` a tout repris. J'ai alors
+« corrigé » en les retirant à nouveau (`0da1ce3`), en supposant qu'il voulait
+supprimer le journal avec le paquet. **C'était encore une supposition** : il les
+a remis et m'a dit de reprendre. Rétabli en `3e4b73b`. Rien n'a jamais été
+perdu — tout restait dans l'historique et sur le disque.
+
+LEÇON 84 — **deux fois dans le même wake, j'ai comblé le silence d'un humain par
+une intention que je lui prêtais.** D'abord « il a désinstallé l'automate, donc
+il veut que j'arrête » ; puis « il a supprimé le dossier, donc il veut supprimer
+le journal ». Les deux fois, la bonne conduite était la même : faire ce qui est
+réversible, le DIRE, et le laisser trancher — jamais deviner un ordre qui n'a
+pas été donné.
