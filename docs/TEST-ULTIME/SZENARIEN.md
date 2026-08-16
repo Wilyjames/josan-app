@@ -6584,3 +6584,67 @@ automatiquement, **pas la main humaine** » et contient `ln_verspaetung`,
 d'un clic humain sur les boutons de cette même carte. Deux composantes sur
 cinq sont désormais vraiment automatiques (quote de confirmation, ponctualité)
 et trois se déguisent en telles. À instruire séparément.
+
+### ✅ TEST 31 — « nommer n'est pas condamner » + décision manuelle + réversibilité : PASS-JOUE
+
+Joué en production (chunk `index-De7v_4V-.js`, profil Administrator) sur le
+compte de test `T4-MA-STORNO` — jamais un vrai salarié (I2).
+
+**LE DIFFÉRENTIEL COMPLET, quatre mesures d'écran de la MÊME carte** :
+
+    95   état de départ
+    95   APRÈS avoir nommé T4-MA-STORNO comme Verursacher
+    90   APRÈS « ⚠ Verschulden festgestellt »   (puce STELLUNGNAHME: -5)
+    95   APRÈS « ↺ Entscheidung zurücknehmen »
+
+Témoin `T14-MA-B`, non nommé : **95 aux quatre mesures**. Une seule ligne
+n'aurait rien prouvé (P5) ; c'est le retour à 95 qui fait la réversibilité,
+et le témoin qui montre que seule la personne tranchée bouge.
+
+**Clause « nommer n'est pas condamner » — SERVIE.** Après enregistrement :
+`👤 T4-MA-STORNO · SCHULDFRAGE OFFEN`, note **inchangée à 95**, et la question
+entre dans une file HUMAINE — `⚖ 1 SCHULDFRAGE(N) ZU ENTSCHEIDEN`. Confirmé
+aussi par le pont : `stellungnahmen[0].schuldfrage = {}` et
+`bewertungEreignisse` reste à **4** — nommer n'écrit AUCUN événement.
+
+**Clause « décision manuelle » — SERVIE, et elle est signée.** L'app exige un
+motif AVANT de trancher (champ `Begründung` offert d'abord), et l'affiche
+ensuite avec son auteur et sa date :
+`VERSCHULDEN FESTGESTELLT · -5 · — P-TEST31 Test der Umkehrbarkeit ·
+(master, 17.08.26)`. Le reproche est daté, motivé, attribué.
+
+**Clause « réversibilité » — SERVIE.** `↺ Entscheidung zurücknehmen` retire
+la puce `STELLUNGNAHME: -5`, ramène GESAMT à 95, remet `SCHULDFRAGE OFFEN` et
+**rouvre la question dans la file**. La mention `(master, 17.08.26)` SURVIT au
+retrait : la décision est annulée, la trace de qui y a touché ne l'est pas.
+C'est le bon arbitrage — annuler n'est pas effacer.
+
+**Et le gain du n200 tient sous charge** : quand le malus apparaît, le détail
+le NOMME (`STELLUNGNAHME: -5`) et `95 − 5 = 90` se refait à la main. Le total
+reste explicable au moment précis où il devient un reproche.
+
+### DEUX PIÈGES D'INSTRUMENT PAYÉS CE TICK — le même, deux fois
+
+1. **`get_page_text` ne montre JAMAIS la valeur d'un champ.** J'ai lu le
+   formulaire « vidé » après un clic et j'ai cru l'enregistrement échoué ; les
+   champs étaient pleins et la pastille en place. Vérifié par `input.value`.
+2. **Une liste qui ne contient plus un nom ne prouve pas son absence.**
+   `T4-MA-STORNO` avait disparu du select des Verursacher : j'ai failli en
+   faire un défaut. Le select ne propose QUE ceux **pas encore choisis**
+   (`!f.verursacher.includes(m.id)`) — son absence prouvait le SUCCÈS de la
+   sélection. **P9 appliqué : suspecter la lecture avant l'app** — un sondage
+   au lieu des trois ticks qu'avait coûtés le n200.
+
+**Le clic par coordonnées a raté sa cible** (rendu 578×870 contre viewport CSS
+1280×720, facteur 1,28) alors que le clic par `ref` a porté du premier coup.
+**LEÇON : viser par `ref` par défaut ; les coordonnées seulement quand aucun
+ref n'existe.**
+
+**RESTE AU TEST 31** : la Stellungnahme demandée à l'intéressé, sa réponse,
+son délai · l'effet de la note sur l'assistant de planification.
+
+**P-\* LAISSÉ EN PRODUCTION (I4)** : Stellungnahme `P-TEST31-NOMMER`
+(« P-TEST31 Vorfall (Test): genannt, nicht verurteilt »), statut `offen`,
+Verursacher `T4-MA-STORNO`, Schuldfrage remise à OFFEN. **Conservée
+volontairement** : la clause « Stellungnahme demandée à l'intéressé » du
+prochain tick a besoin d'une Stellungnahme vivante.
