@@ -1,29 +1,34 @@
 # CAPSULE — reprise immediate
 
 phase : P1 (TESTS 1..100)
-cursor : **TEST 29 — 4 clauses sur 4 jouees, defaut n195. Reste a clore, puis TEST 30 (SAKRA).**
+cursor : **TEST 29 CLOS** (4/4, defaut n195 corrige, deploye, re-mesure).
+         **Prochain a jouer : TEST 30 — SAKRA.**
 nextN : n196
 chunk en prod : `index-are4H_nh.js` · suite 456 fichiers / 7255 tests verts.
 
-## A FAIRE EN PREMIER — une RE-MESURE due (n195, 2e vague)
+## PIEGE D INSTRUMENT DU JOUR — a relire avant de cliquer
 
-Le correctif n195 est **deploye et vert**, mais **trois de ses cinq sites n ont
-pas ete relus a l ecran** : le panneau navigateur a cesse de compositer juste
-apres le deploiement. Symptome a reconnaitre : `screenshot` echoue ET **les
-clics ne passent plus**, alors que `read_page` repond encore — c est trompeur,
-le clic sur ☰ ne fait simplement rien. Ne jamais conclure dans cet etat.
+1. **L ecran peut mourir sans que les clics meurent.** Apres le deploiement le
+   panneau a cesse de compositer : `screenshot` echoue, `read_page` repond. J en
+   ai conclu « les clics ne passent plus » — **c etait faux**, ils passaient ; le
+   menu que je croyais ferme etait ouvert. Ne jamais deduire l etat de l app de
+   l echec d une capture.
+2. **Viewport CSS et rendu peuvent diverger.** Apres un `resize_window`, le
+   viewport interne disait 1280x900 pendant que le rendu faisait 800x562 : les
+   clics **par ref comme par coordonnees** tombaient a cote d un facteur
+   **1,25**. Recette qui marche : prendre une capture, y reperer la cible,
+   **diviser ses coordonnees par 1,25**, cliquer, verifier par `get_page_text`.
+3. **Mesurer deux fois** : deux fois un ecran « inchange » n etait qu un retard
+   de rendu — la 2e capture montrait le menu bien ouvert.
 
-Le geste, des que l ecran repond :
-1. Menu > VERWALTUNG > **Lohn-Monat** > aout 2026 > **decocher** « nur
-   Erfolgreich / Ausfall bezahlt » (sinon 0 Einsatze).
-2. **Deplier** la ligne `T4-MA-STORNO` (« Zeile anklicken = alle Einsatze »).
-   Attendu : `Do 20.08.26 · P-TEST17-STORNO | 100 SI | **09:00-13:00 · 4:00** |
-   88,00 €`. Avant correctif elle disait `07:00-15:00 · 7:30` a cote de 88,00 €.
-3. Temoin a lire dans le meme ecran : `T14-MA-B` doit rester `7:30` (aucune
-   Ist-Zeit) — c est lui qui prouve que le correctif ne deborde pas.
-4. Onglet **Mitarbeiter-Verlauf** > `T4-MA-STORNO` > **« Lohnabrechnung als
-   PDF »** : l en-tete « Netto-Stunden » doit dire **4,00 h**, pas 7,50 h.
-5. Restaurer le filtre comme trouve (I3) : il etait **decoche** a l arrivee.
+## RESERVE D INSTRUMENT — la fiche de paie PDF ne peut pas etre jouee ici
+
+« 📄 Lohnabrechnung als PDF » : aucun onglet ne s ouvre, l app affiche
+« **Bitte Pop-ups erlauben, um die PDF zu erzeugen.** » (`App.jsx:6501`) — le
+navigateur integre bloque `window.open`. **L app se comporte bien** : elle ne
+plante pas, elle explique. Le site PDF (et le DATEV, qui telecharge un fichier)
+restent couverts par le banc et la lecture, **jamais par l ecran** : ne pas les
+compter PASS-JOUE.
 
 ## n195 — l ecran de paie affichait les heures du PLAN a cote du montant du REEL
 
@@ -42,6 +47,13 @@ par les chiffres affiches, sur la meme ligne.
 **Cause, famille (ii)** — 13e defaut d adressage. `lohnVoll` rend DEJA `net`
 (les minutes retenues : le reel s il existe, le plan sinon) et un drapeau `ist`.
 L appelant ecrivait `A.net += e.net`. Un seul mot.
+
+**RE-MESURE (faite, ne pas la refaire)** — 3 sites d ecran verts :
+· ligne dépliée : `Do 20.08.26 · P-TEST17-STORNO | 09:00-13:00 · 4:00 | 88,00 €`
+· « AUGUST 2026 IM DETAIL » : `09:00-13:00 · 4:00 | SATZ 22,00 € | GRUND 88,00 €`
+  — **4:00 × 22 = 88** : le trio jadis inconciliable se recoupe enfin
+· « WOCHEN-VERLAUF » : 4:00/88 €, 15:00/330 €, 7:30/165 € — les trois se refont
+· TEMOIN `T14-MA-B` : reste `7:30 · 0,00 €`, aucune Ist-Zeit, rien n a bouge
 
 **LECON DU TICK — le balayage de famille a d abord ete incomplet, et c est la
 RE-MESURE qui l a montre, pas le banc.** Apres correction des deux agregats, la

@@ -5603,14 +5603,48 @@ Banc étendu à **21 cas** (⑬–⑳ : la fiche se refait à la main, le DATEV 
 ses deux colonnes, le témoin `T14-MA-B` ne bouge pas). Lint 0, suite **456
 fichiers / 7255 tests** verts, `DEPLOY_EXIT=0`, chunk `index-are4H_nh.js`.
 
-⚠ **RE-MESURE DES TROIS SITES SUPPLÉMENTAIRES : DUE, PAS ACQUISE.** Le panneau
-navigateur a cessé de compositer juste après le déploiement — écran noir, et
-surtout **les clics ne passent plus** (`read_page` répond encore, ce qui est
-trompeur : le clic sur ☰ ne fait plus rien). Réserve écrite plutôt que verdict
-inventé. **À rejouer au prochain wake** : Lohn-Monat > août 2026 > décocher le
-filtre > déplier `T4-MA-STORNO` — attendu `09:00-13:00 · 4:00`, et le témoin
-`T14-MA-B` toujours à `07:00-15:00 · 7:30`. Puis le PDF « Lohnabrechnung als
-PDF » (onglet Mitarbeiter-Verlauf) — attendu « Netto-Stunden 4,00 h ».
+**RE-MESURE DE LA 2e VAGUE — TROIS SITES D'ÉCRAN JOUÉS, VERTS.**
+
+Chunk `index-are4H_nh.js` vérifié chargé. Lohn-Monat, août 2026, filtre décoché.
+
+*① la ligne dépliée — celle qui avait trahi le manque :*
+
+    AVANT : Do 20.08.26 · P-TEST17-STORNO | 100 SI | 07:00-15:00 · 7:30 | 88,00 €
+    APRÈS : Do 20.08.26 · P-TEST17-STORNO | 100 SI | 09:00-13:00 · 4:00 | 88,00 €
+
+*② « AUGUST 2026 IM DETAIL — JEDER EINSATZ MIT ZUSCHLÄGEN » — le trio complet :*
+
+    Do 20.08.26 · P-TEST17-STORNO | 09:00-13:00 · 4:00 | SATZ 22,00 € | GRUND 88,00 €
+
+**4:00 × 22,00 € = 88,00 €.** C'est exactement le trio qui était inconciliable
+(7:30 × 22 = 165 ≠ 88) : les trois nombres se recoupent enfin sur la ligne.
+
+*③ « WOCHEN-VERLAUF » — et ses voisines servent de contrôle :*
+
+    17.08-23.08.26 | 1 | 4:00  | 88,00 €     4,0  × 22 = 88   ✓
+    28.12-03.01.27 | 2 | 15:00 | 330,00 €    15,0 × 22 = 330  ✓
+    15.02-21.02.27 | 1 | 7:30  | 165,00 €    7,5  × 22 = 165  ✓
+
+*④ TÉMOIN* : `T14-MA-B · 1 · 7:30 · 0,00 €` — aucune Ist-Zeit, rien n'a bougé.
+Le correctif ne touche que les lignes qui ont un réel.
+
+⛔ **RÉSERVE D'INSTRUMENT — la fiche de paie PDF n'a pas pu être jouée.** Clic
+sur « 📄 Lohnabrechnung als PDF » : aucun onglet ne s'ouvre, et l'app affiche
+son propre message — « **Bitte Pop-ups erlauben, um die PDF zu erzeugen.** »
+(`App.jsx:6501`). Le navigateur intégré bloque `window.open`. **L'app se
+comporte bien** : elle ne plante pas, elle explique. Le site PDF reste donc
+couvert par le banc (⑬⑭⑮) et par la lecture, **pas par l'écran**. Idem pour le
+DATEV, qui passe par un téléchargement de fichier. Écrit comme réserve, jamais
+contourné — et jamais compté comme PASS-JOUÉ.
+
+*Note d'instrument, à garder* : après le déploiement le panneau a cessé de
+compositer et j'ai d'abord conclu « les clics ne passent plus ». **C'était
+faux** — les clics passaient, seul l'affichage était mort ; le menu que je
+croyais fermé était ouvert. Ensuite, viewport CSS (1280×900) et rendu (800×562)
+ont divergé : les clics par `ref` et par coordonnées tombaient à côté d'un
+facteur **1,25**. Recette qui a fonctionné : prendre une capture, y localiser la
+cible, **diviser ses coordonnées par 1,25**. Et toujours mesurer deux fois : un
+écran « inchangé » était deux fois un simple retard de rendu.
 
 **PISTE ÉCRITE, NON CORRIGÉE — famille voisine.** Le VERLAUF du profil salarié
 (`App.jsx:8653-8667`) agrège `e.net` sous le titre « **Geleistete** Netto-Stunden
@@ -5618,3 +5652,29 @@ PDF » (onglet Mitarbeiter-Verlauf) — attendu « Netto-Stunden 4,00 h ».
 *prévues*. Le composant ne reçoit même pas `ist`. Pas de montant à côté, non
 joué à l'écran, et le corriger demande de câbler `ist` jusqu'au profil : ce sera
 un défaut distinct, pas un ajout silencieux à celui-ci. **À jouer.**
+
+---
+
+## TEST 29 — PRÉSENCE RÉELLE : **CLOS.** 4 clauses sur 4, un défaut (n°195)
+
+| clause | verdict |
+|---|---|
+| qui l'a signalé et quand | **PASS-JOUÉ** — « VOM EINSATZLEITER BESTÄTIGT · wilfried_r@yahoo.fr · 16.08.2026, 17:17 » |
+| l'écart planifié / réel | **PASS-JOUÉ** — l'app détecte même ses propres contradictions : « WIDERSPRÜCHE · als abwesend markiert, aber Zeiten erfasst » |
+| une personne présente mais non planifiée | **RÉPONDU par conception** — pas de bouton d'ajout ; le remplaçant passe par « Abgerechnet als », la Präsenz-Kontrolle le reflète (chip `Ersatz`), et l'inverse est dit (`differenz.js:122`). Le jeu complet de la chip reste à faire. |
+| l'effet sur le Lohn et le Nachweis | **DÉFAUT n°195**, corrigé, déployé, re-mesuré (3 sites d'écran verts, 2 sous réserve d'instrument) |
+
+**Ce que ce TEST a appris, au-delà du défaut** : la clause « effet sur le Lohn »
+avait d'abord été déclarée **indécidable** — le terrain choisi (16.08) portait
+une Schicht *non confirmée*, donc `zaehlt:false`, donc invisible dans le Lohn.
+Il a fallu **construire** le bon terrain (une Schicht confirmée, le 20.08) pour
+que la question devienne mesurable. Une clause qu'on ne peut pas trancher n'est
+pas une clause fausse : c'est un montage qui manque.
+
+Et la leçon du tick, celle qui vaut pour la suite : **le balayage de famille ne
+se termine pas au banc vert, il se termine à la re-mesure.** Les deux agrégats
+corrigés passaient tous les tests ; c'est en dépliant une ligne à l'écran — un
+geste de vérification, pas de recherche — que les trois autres sites sont
+apparus, dont la fiche de paie du salarié.
+
+**Suivant : TEST 30 — SAKRA.**
