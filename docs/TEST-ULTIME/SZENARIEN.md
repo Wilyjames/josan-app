@@ -1870,6 +1870,125 @@ ajout.** Quatre catégories énumérées, douze écrans ajoutés depuis, et le m
 rester vrai, il se demande à la PORTE par où tout passe, jamais à une liste
 qu'il faut penser à mettre à jour.
 
+---
+
+## TEST 12 — SYSTEM-HEALTH, BACKUP ET RESTAURATION · 2026-08-16
+
+Trois des six clauses sont **destructrices par nature**. Je les ai jouées
+jusqu'à leur porte, sans la franchir, et écrit pourquoi.
+
+| clause du Wortlaut | verdict |
+|---|---|
+| les contrôles de cohérence et leurs verdicts | **ÉCHEC** → défaut **n°172** |
+| le journal d'erreurs et son nettoyage | **PASS partiel** — journal vide, rien à nettoyer |
+| la création d'un backup complet | **PASS-JOUÉ** |
+| la restauration — mot de confirmation, écrasement annoncé | **PASS-JOUÉ jusqu'à la porte** |
+| la restauration de l'état d'avant une remise à zéro | **RÉSERVE** — exige un Werksreset |
+| le mode démo global : qui le voit, qui l'active, rien ne compte | **PASS-JOUÉ** (mesuré au tick précédent) |
+
+**La création d'un backup — PASS-JOUÉ, et il confirme le n°171 par un autre
+chemin.** Fichier `josan-backup_2026-08-16_0336.json`, **776 712 caractères**,
+`typ: backup`, `version: 2`, **8 semaines**, **94 clés** en quatre familles
+(`plan:`, `app:`, `state:`, `file:`), Stammdaten et eventlog inclus — **et
+5 clés `file:`**. Exactement les cinq fichiers que le n°171 venait de rendre
+visibles à l'écran : la sauvegarde les connaissait depuis toujours (elle lit
+`state:fileindex`), l'inventaire non. Deux chemins indépendants, même chiffre.
+INSTRUMENT : blob lu en interceptant `URL.createObjectURL` et en neutralisant
+le clic de l'ancre — rien n'a été téléchargé sur cette seconde mesure.
+
+**La restauration — jouée jusqu'à la porte.** La boîte annonce l'écrasement
+sans détour : « 🗑 Stand vor der letzten Zurücksetzung wiederherstellen? · Der
+aktuelle Stand wird überschrieben. · Zum Bestätigen dieses Wort eingeben:
+WIEDERHERSTELLEN ». Sans le mot, le bouton est **verrouillé** (mesuré). J'ai
+ensuite cliqué **Abbrechen** : cette porte ne se franchit pas sur des données
+réelles (H2). La restauration elle-même reste donc une RÉSERVE — comme celle
+« d'avant une remise à zéro », qui exigerait de déclencher un Werksreset.
+
+**CONSTAT, et pourquoi ce n'en est PAS un défaut** : le mot de confirmation est
+accepté en minuscules. J'allais l'écrire comme un relâchement — puis j'ai lu le
+pourquoi, en clair dans `lib/frage.js` : la comparaison utilise `toUpperCase()`
+et NON `toLocaleUpperCase()`, car ce dernier dépend de la langue de l'appareil,
+« si bien que la même saisie serait acceptée sur un téléphone et refusée sur un
+autre » ; le i turc est ensuite ramené à la main, parce que refuser la saisie
+d'un clavier turc « serait une brimade, pas une sécurité ». Décision réfléchie
+et documentée : rien à corriger.
+
+**Le journal d'erreurs** affiche « Keine Fehler erfasst — sauber 🎉 », et le
+bouton « Journal leeren » n'apparaît QUE s'il y a des entrées — donc rien à
+nettoyer aujourd'hui. Le nettoyage lui-même n'est pas jouable sans provoquer de
+vraies erreurs : RÉSERVE, petite mais écrite.
+
+---
+
+## DÉFAUT n°172 — **CLOS** · 2026-08-16 · « le compte ne disait pas ce qui faisait le rouge »
+
+IST, lu à l'écran, dans le **même encadré** de System-Health :
+
+> 🔴 **Kritische Punkte vorhanden**
+> « 0 Fehler · 7 Warnungen · Speicher 7% »
+
+Zéro erreur, sept avertissements — et pourtant rouge. Les deux lignes sont
+vraies séparément et se contredisent ensemble.
+
+Le rouge vient d'**une** anomalie classée KRITISCH : « Abgelaufene Dokumente »,
+comptée **1**. Et l'app a raison de la traiter à part — un certificat périmé,
+c'est quelqu'un qui peut travailler sans qualification valide. Mais la ligne du
+dessous la range parmi les « Warnungen » : le lecteur ne peut savoir **ni**
+laquelle des sept a déclenché l'alarme, **ni** qu'il y en a une d'une autre
+nature. Sur l'écran qui sert précisément à décider quoi regarder en premier.
+
+CAUSE, famille **(ii) — une valeur que personne ne lit** : le `stufe` de chaque
+carte existe, il décide de la COULEUR de l'encadré, et le COMPTE affiché juste
+en dessous l'ignore. Deux lectures du même tableau, une seule arrive au lecteur.
+
+SWEEP : les six cartes d'anomalie, relues une par une dans `anomalienKarten` —
+une seule porte `kritisch = true` (`dokAbgelaufen`), les cinq autres sont des
+avertissements. Le compte global `anomalienGesamt` les additionne toutes sans
+distinction, et c'est lui, et lui seul, qu'affichait la phrase du verdict.
+
+FIX : `anomalienNachStufe()` compte **par niveau**, avec l'invariant
+`kritisch + warn === gesamt` — rien ne se perd, rien ne s'invente. La phrase du
+verdict montre la part critique en gras quand elle existe. Aucune nouvelle
+chaîne d'interface : « kritisch » était déjà traduit dans les cinq langues.
+
+BANC n172 À DEUX ÉTAGES : **UNIT** (le défaut REJOUÉ sur les chiffres RÉELS de
+l'écran — 1·0·1·3·1·1 — qui doivent bien donner 7 et un niveau KRITISCH, sinon
+le banc ne mesure rien ; le compte par niveau donne 1 et 6 ; la somme reste le
+total sur quatre jeux différents ; une carte à zéro ne compte nulle part, même
+la carte critique ; rien du tout donne trois zéros). **KETTE** (l'invariant qui
+manquait : *dès que l'encadré est rouge, le compte annonce au moins un
+critique*, vérifié sur cinq configurations, et l'inverse quand rien n'est
+critique ; puis le VRAI DiagnoseView : il appelle le compte par niveau,
+l'affiche, et la couleur vient toujours du pire niveau — la règle n'a pas
+bougé de place).
+
+**RE-MESURE après déploiement** (chunk `index-DplvWaNu.js` vérifié chargé,
+version `23cc1e17`), même encadré :
+
+| | avant | après |
+|---|---|---|
+| verdict | 🔴 Kritische Punkte vorhanden | 🔴 Kritische Punkte vorhanden |
+| la phrase | « 0 Fehler · **7 Warnungen** » | « 0 Fehler · **1 kritisch · 6 Warnungen** » |
+
+1 + 6 = 7 : rien n'est perdu, et l'on sait enfin lequel des sept allume le
+rouge. Non-régression : le n°171 tient sur le nouveau chunk (2 KB · 5 fichiers
+d'autres domaines), console 0 erreur, profil master conservé.
+
+Chaîne : lint EXIT=0 · vitest **433 fichiers / 6993 tests** EXIT=0 · deploy
+EXIT=0 (Version 23cc1e17) · re-mesuré en prod.
+
+LEÇON 44 — **deux lectures du même tableau doivent arriver ensemble au
+lecteur.** Ici la couleur savait, la phrase non. Quand un écran affiche un
+verdict ET des chiffres, se demander s'ils sont calculés sur la même échelle :
+sinon l'un dément l'autre, et l'utilisateur croit l'écran cassé.
+
+LEÇON 45 — **lire le POURQUOI avant de corriger une souplesse.** Le mot de
+confirmation accepté en minuscules ressemblait à un relâchement ; c'était une
+décision écrite, motivée par le clavier turc. Un correctif « évident » aurait
+retiré une accessibilité au nom d'une sécurité imaginaire.
+
+---
+
 LEÇON 43 — **le correctif découvre parfois plus que la preuve qui l'a ouvert.**
 J'avais UN fichier oublié comme preuve ; l'index en a montré CINQ. Après une
 correction, relire le CHIFFRE et pas seulement le signe : c'est là qu'on

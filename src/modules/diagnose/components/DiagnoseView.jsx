@@ -29,7 +29,7 @@ import { backupHerunterladen, backupWiederherstellen, backupPruefen, dashboardsZ
 import { verwaisteBaustellendatenBereinigen, verwaisteBaustellenFinden } from "../../../lib/baustelleCascade.js";
 import {
   STUFE, schlimmsteStufe, speicherStatistik, fmtBytes,
-  anomalienKarten, anomalienGesamt, fehlerZusammenfassung, hatSpeicherWarnung, synchroStatus,
+  anomalienKarten, anomalienGesamt, anomalienNachStufe, fehlerZusammenfassung, hatSpeicherWarnung, synchroStatus,
 } from "../logic.js";
 // Konzept Optimierung 08.08 §13.2 — les onze contrôles + le partage
 // technique / métier.
@@ -206,6 +206,9 @@ export default function DiagnoseView(props) {
   const sync = synchroStatus({ mode: modus(), demo: DEMO, backend, letzteMessung: new Date().toISOString() });
 
   const anzahlAnomalien = anomalienGesamt(anomalien);
+  // n°172 : le compte doit distinguer ce qui est CRITIQUE de ce qui est un
+  // avertissement — c'est le critique qui allume le rouge de l'encadré.
+  const stufen = anomalienNachStufe(anomalien);
   const warnStufe = schlimmsteStufe(anomalien.map((k) => k.stufe));
 
   // ---- §13.2 : les onze auto-contrôles, sur ce qui est réellement chargé.
@@ -517,7 +520,12 @@ export default function DiagnoseView(props) {
             <span className="dg-gesamt-ic">{gA.ic}</span>
             <div>
               <div className="dg-gesamt-t" style={{ color: gA.farbe }}>{tt(gesamt === STUFE.OK ? "Alles im grünen Bereich" : gesamt === STUFE.WARN ? "Einige Punkte beachten" : "Kritische Punkte vorhanden")}</div>
-              <div className="dg-gesamt-s">{nurFehler.length} {tt("Fehler")} · {anzahlAnomalien} {tt("Warnungen")} · {tt("Speicher")} {speicher.prozent}%</div>
+              {/* n°172 : le compte dit désormais CE QUI fait le rouge. Sans
+                  la part critique, « 0 Fehler · 7 Warnungen » contredisait
+                  l'encadré rouge juste au-dessus. */}
+              <div className="dg-gesamt-s">{nurFehler.length} {tt("Fehler")}
+                {stufen.kritisch > 0 && <> · <b>{stufen.kritisch} {tt("kritisch")}</b></>}
+                {" · "}{stufen.warn} {tt("Warnungen")} · {tt("Speicher")} {speicher.prozent}%</div>
             </div>
           </div>
         </div>

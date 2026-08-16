@@ -77,6 +77,36 @@ export function anomalienGesamt(karten) {
   return (karten || []).reduce((s, k) => s + (k.anzahl > 0 ? k.anzahl : 0), 0);
 }
 
+// ============================================================
+//  TEST 12 · DÉFAUT n°172 — LE COMPTE NE DISAIT PAS CE QUI FAISAIT LE ROUGE.
+//
+//  Mesuré à l'écran le 16.08, dans le MÊME encadré :
+//      🔴 « Kritische Punkte vorhanden »
+//         « 0 Fehler · 7 Warnungen · Speicher 7% »
+//
+//  Zéro erreur, sept avertissements — et pourtant rouge. Les deux lignes
+//  sont vraies séparément et se contredisent ensemble : le rouge vient d'UNE
+//  anomalie classée KRITISCH (« Abgelaufene Dokumente », 1), et la ligne du
+//  dessous la range parmi les « Warnungen ». Le lecteur ne peut pas savoir
+//  laquelle des sept l'a déclenché — ni qu'il y en a une de nature
+//  différente.
+//
+//  CAUSE, famille (ii) — une valeur que personne ne lit : le `stufe` de
+//  chaque carte existe, il décide de la COULEUR, et le COMPTE l'ignore.
+//
+//  On sépare donc le compte par niveau. Le rouge et sa phrase disent enfin
+//  la même chose, et l'on sait quoi aller regarder.
+// ============================================================
+
+/** Anomalies ouvertes, comptées PAR NIVEAU. `kritisch + warn === gesamt`. */
+export function anomalienNachStufe(karten) {
+  const offen = (karten || []).filter((k) => k && k.anzahl > 0);
+  const summe = (s) => offen.filter((k) => k.stufe === s).reduce((n, k) => n + k.anzahl, 0);
+  const kritisch = summe(STUFE.KRITISCH);
+  const warn = summe(STUFE.WARN);
+  return { kritisch, warn, gesamt: kritisch + warn };
+}
+
 /** (e) Résumé du journal d'erreurs : totaux, par catégorie, dernier horodatage. */
 export function fehlerZusammenfassung(entries) {
   const list = entries || [];
