@@ -28,7 +28,46 @@ Session revenue, instrument sain (frame 712x413). Leistungsnachweise > KW 34 >
 Exactement l attendu, et **prouve sans envoyer un seul message** (I2).
 Le bouton ne dit plus « ⭐ Sakra anschreiben » la ou il n y a pas de Sakra.
 
-## A FAIRE EN PREMIER — **candidat n197**, mesure FAITE, correctif a ecrire
+## ✅ n197 — CORRIGE, DEPLOYE, RE-MESURE (16.08 ~21h00)
+
+Le bouton `📨 Team anschreiben` d une box sans personne ecrivait a zero
+destinataire et ne rendait « Kein Mitarbeiter gefunden » qu APRES le clic.
+Famille du **n191** (« ein toter Knopf sagt nichts »).
+**Corrige aux DEUX surfaces** (carte de box + carte par jour) : le fait est
+ecrit AVANT le clic, en rouge, et l acte impossible n est plus offert.
+`🗂 LN selbst hochladen` reste ACTIF — voie (c) du Wortlaut §14.
+
+Re-mesure a l ecran, chunk `index-lcdz4pfW.js` :
+
+    T18-BAU-KRANK      ganzes Team: —          ⚠ « Niemand ist für diese
+                                                 Baustelle eingeplant … »
+                                               [Team anschreiben] GRISE
+                                               [LN selbst hochladen] ACTIF
+    T18-BAU-NACH-KRANK ganzes Team: T14-MA-C   aucun avertissement
+                                               [Team anschreiben] ACTIF
+
+Differentiel dans la MEME semaine : la correction distingue au lieu de
+desactiver partout. Lint 0, suite **458 fichiers / 7279 tests** verts.
+**I6** : 1 chaine allemande nouvelle + ses 5 traductions ; le banc (⑨) refuse
+desormais une chaine sans ses langues ou restee en allemand.
+
+## PROCHAIN GESTE — clore le TEST 30
+
+Il reste, dans l ecran Leistungsnachweise :
+1. **Reception** cote Mitarbeiter : la reclamation doit arriver comme une
+   **Anfrage tracable** a laquelle on repond en deposant le LN (Wortlaut 16).
+2. **Delai** et **trace** : onglet `Verlauf` du meme ecran.
+3. Les trois voies du Wortlaut (14) depuis la box : reclamer au Sakra /
+   zuordnen depuis la base de tous les LN / selbst hochladen.
+4. **PISTE non jouee** : `⏰ Fehlende anmahnen` (envoi groupe) trace
+   `sakra_angeschrieben` avec **`{anzahl}` SEULEMENT**, quand l envoi unitaire
+   trace `{baustelle, sakra, anTeam, empfaenger}`. Une relance groupee ne dit
+   ni qui ni pour quel chantier. A JOUER avant d en faire un defaut.
+5. **PISTE non jouee** : la box envoie **sans previsualisation**, alors que la
+   carte par jour ouvre un panneau « 📨 Nachricht an … » avant d envoyer.
+Puis TEST 31 (NOTATION).
+
+## Archive — candidat n197 (mesure d origine, gardee)
 
 **P4 deja tranche, ne pas le refaire.** Wochenplan KW 34 lu a l ecran :
 

@@ -363,7 +363,14 @@ export default function LnManagementView(props) {
             <button className="linkbtn del" onClick={() => mgmt.dateiLoeschen(e)}>🗑 {tt("Datei löschen")}</button>
           </>}
           {e.needsLn && e.lnStatus !== "eingereicht" && <>
-            <button className="btn-mini" title={empfLabel} onClick={() => schreibenStart(e)}>📨 {zz.anTeam ? tt("Team anschreiben") : tt("Sakra anschreiben")}</button>
+            {/* n°197 : meme trou ici — sans destinataire, le panneau s ouvre
+                pour rien et l envoi rend « Kein Mitarbeiter gefunden ». */}
+            <button className="btn-mini" disabled={!zz.ziele.length}
+              title={zz.ziele.length ? empfLabel : tt("Niemand ist für diese Baustelle eingeplant — es kann niemand angeschrieben werden.")}
+              onClick={() => schreibenStart(e)}>📨 {zz.anTeam ? tt("Team anschreiben") : tt("Sakra anschreiben")}</button>
+            {!zz.ziele.length &&
+              <span className="fns" style={{ color: C.red, fontWeight: 700 }}>
+                ⚠ {tt("Niemand ist für diese Baustelle eingeplant — es kann niemand angeschrieben werden.")}</span>}
             <button className="linkbtn" style={{ color: C.green }} onClick={() => mgmt.alsErhalten(e)}>📱 {tt("per WhatsApp erhalten ✓")}</button>
           </>}
           {e.needsRe &&
@@ -482,6 +489,12 @@ export default function LnManagementView(props) {
     const bEmpf = bz.anTeam
       ? `${tt("an ganze Team (kein Sakra)")}: ${bz.ziele.join(", ") || "—"}`
       : `${tt("an Sakra")}: ${bz.ziele.join(", ")}`;
+    // n°197 : une box dont les postes sont TOUS `(offen)` n a aucun
+    // destinataire. Le bouton ecrivait alors a zero personne et ne rendait
+    // qu un « Kein Mitarbeiter gefunden » APRES le clic. On le dit AVANT, et
+    // on n offre plus un acte qui ne peut pas aboutir — « LN selbst
+    // hochladen » reste, c est la voie (c) du Wortlaut §14.
+    const bNiemand = !bz.ziele.length;
     return (
       <div key={box.key} className="ln-card">
         <div className="ln-card-h">
@@ -528,8 +541,13 @@ export default function LnManagementView(props) {
           <div className="ln-panel">
             <div className="ln-panel-t">⏳ {tt("Wartet auf den Leistungsnachweis des Sakra")}</div>
             <div className="fns">{tt("Kein LN hochgeladen — es gibt nichts zuzuordnen. Der Sakra lädt den Nachweis hoch und setzt dabei den Zeitraum; nach der Prüfung wird der LN über seinen GANZEN Zeitraum zugeordnet.")}</div>
+            {bNiemand &&
+              <div className="fns" style={{ color: C.red, fontWeight: 700 }}>
+                ⚠ {tt("Niemand ist für diese Baustelle eingeplant — es kann niemand angeschrieben werden.")}</div>}
             <div className="rowbtns no-print">
-              <button className="btn-mini" title={bEmpf} onClick={() => mgmt.sakraAnschreiben(box)}>
+              <button className="btn-mini" disabled={bNiemand}
+                title={bNiemand ? tt("Niemand ist für diese Baustelle eingeplant — es kann niemand angeschrieben werden.") : bEmpf}
+                onClick={() => mgmt.sakraAnschreiben(box)}>
                 {bz.anTeam ? `📨 ${tt("Team anschreiben")}` : `⭐ ${tt("Sakra anschreiben")}`}</button>
               <button className="linkbtn" onClick={() => lnUploadStart(box)}>🗂 {tt("LN selbst hochladen")}</button>
             </div>

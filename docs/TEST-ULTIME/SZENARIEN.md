@@ -5893,6 +5893,47 @@ tick** : nommer le fait plutôt qu'offrir une action impossible. Non converti en
 défaut tant que le code n'a pas été lu — mesure faite, cause séparée, correctif
 non écrit.
 
+### n°197 — **CORRIGÉ, DÉPLOYÉ, RE-MESURÉ** : le bouton sans destinataire
+
+**Le défaut, tel qu'il se lisait.** Sur `T18-BAU-KRANK` (chantier dont les
+postes sont tous `(offen)`), l'écran affirmait « ⏳ *Wartet auf den
+Leistungsnachweis des Sakra* » et offrait `📨 Team anschreiben`. Or `sakraZiele`
+rend `ziele: []` : `sendMitteilung` boucle sur une liste vide, `sakraAnschreiben`
+reçoit 0 et répond « Kein Mitarbeiter gefunden ». **Un bouton d'apparence
+active, qui n'écrit à personne, et qui ne dit la raison qu'APRÈS le clic.**
+Même famille que le **n°191** — « ein toter Knopf sagt nichts ».
+
+Et ce que la maison savait sans le dire : *les postes sont ouverts, personne
+n'a été planifié*. C'est une information que le LN-Manager peut porter à la
+Disposition ; à la place il recevait une impasse.
+
+**CORRIGÉ AUX DEUX SURFACES qui offrent ce geste** (balayage de famille) : la
+carte de box **et** la carte par jour. Le fait est écrit **avant** le clic, en
+rouge, et l'acte impossible n'est plus proposé. **`🗂 LN selbst hochladen`
+reste actif** — c'est la voie (c) du Wortlaut §14, et elle, elle aboutit.
+
+**I6** : une seule chaîne allemande nouvelle, livrée avec ses **cinq**
+traductions — et le banc (⑨) refuse désormais qu'une chaîne parte sans ses
+langues, ou qu'une traduction reste identique à l'allemand.
+
+**RE-MESURE À L'ÉCRAN** (chunk `index-lcdz4pfW.js` vérifié chargé), KW 34 :
+
+    T18-BAU-KRANK   ganzes Team: —          ⚠ « Niemand ist für diese Baustelle
+                                              eingeplant — es kann niemand
+                                              angeschrieben werden. »
+                                            [Team anschreiben] GRISÉ
+                                            [🗂 LN selbst hochladen] ACTIF
+
+    T18-BAU-NACH-KRANK  ganzes Team: T14-MA-C   aucun avertissement
+                                                [Team anschreiben] ACTIF
+
+**Différentiel dans la même semaine, avec le même code** : l'un refuse et
+explique, l'autre laisse faire. C'est la preuve que la correction distingue au
+lieu de désactiver partout.
+
+Lint **0**, suite **458 fichiers / 7279 tests** verts, `DEPLOY_EXIT=0`.
+Banc `n197-ein-knopf-ohne-empfaenger` : **10 cas, deux étages**.
+
 **À REJOUER dès que le panneau est affiché** *(réserve levée — fait ci-dessus)* :
 Leistungsnachweise > KW 34 >
 « Ohne LN (Zeitraum) ». Attendu sur les quatre boxes —
