@@ -1749,6 +1749,134 @@ question n'est pas « qu'ai-je cassé ? » mais « qu'est-ce qui a changé dehor
 Ici : la date. J'ai failli traiter ça comme un banc capricieux à contourner ;
 c'était un défaut à part entière, avec sa cause, son balayage et son banc.
 
+---
+
+## TEST 10 — ZUGÄNGE · **CLOS** (avec deux réserves définitives) · 2026-08-16
+
+Récapitulatif : trois clauses jouées, une en échec (→ n°169, corrigé), deux
+réserves écrites que seul Wilfrid peut lever — créer un accès envoie un e-mail à
+une personne réelle ; vérifier qu'un compte désactivé « ne peut plus se
+connecter » exige le compte d'un tiers, donc un identifiant (I1). Ces deux-là ne
+seront jamais contournées.
+
+---
+
+## TEST 11 — SPEICHER · 2026-08-16
+
+**Ce que l'écran montre**, mesuré après clic sur « Größen messen » : `0 KB ·
+BELEGT (DATEIEN GESAMT)`, `0 LN-DATEIEN`, `0 AU-DATEIEN`, `0 LOHN-DATEIEN`,
+« Keine LN-Dateien gespeichert », et trois catégories « WEITERE DATEIEN »
+(AU-Bescheinigungen, Lohnabrechnungen, Nachweise/Qualis) toutes à zéro. Puis un
+bloc « WARTUNG · CACHE & UPLOADS » avec deux boutons.
+
+| clause du Wortlaut | verdict |
+|---|---|
+| ce qui est stocké, où, et en quel volume | **ÉCHEC** → défaut **n°171** |
+| les caches et leur nettoyage | joué partiellement — voir la réserve |
+| « App-Cache leeren » ne touche pas les données de la base | **NON JOUÉ** — réserve motivée |
+| les fichiers déposés sont comptés et récupérables | **ÉCHEC** → même défaut **n°171** |
+
+---
+
+## DÉFAUT n°171 — **CLOS** · 2026-08-16 · « belegt (Dateien gesamt) n'était pas un total »
+
+IST, mesuré le même jour, à deux endroits de la même application :
+
+* **Speicher** : « **0 KB** · BELEGT (DATEIEN GESAMT) »
+* **Datencenter** : **1 document** — `📎 KRAFTSTOFF-ANFRAGEN · « Anhang
+  Anfrage » · Bahnhofstr. 5, 67346 Speyer · 14.08.26 · von T4-MA-STORNO`
+
+Un fichier existe, et l'écran chargé de dire ce qui est stocké annonce zéro. Le
+bouton « 🗑 Alle empfangenen Uploads löschen » ne le voit pas davantage : ce
+fichier n'est donc **ni comptable, ni libérable** depuis cet écran. Les deux
+clauses du Wortlaut tombent ensemble.
+
+CAUSE, famille **(ii) — une valeur que personne ne lit**, dans sa forme la plus
+pure. `saveFile()` tient **déjà** `state:fileindex` : la liste de tout ce qui a
+été stocké, alimentée par la **porte unique** que franchissent les seize écrans
+qui déposent des fichiers. Cet index a été posé le **23.07** — pour la
+sauvegarde, précisément parce qu'il n'existe aucune API de listage de clés. La
+vérité était là depuis trois semaines ; l'inventaire, lui, énumérait à la main
+quatre catégories.
+
+SWEEP — **qui dépose un fichier ?** Les seize fichiers produits recensés un par
+un : `legacy/App.jsx`, material (×3 : MaBereich, Verfolgung, AktionSheet), todo,
+verwaltung, antraege, **kraftstoff (×2 : KraftstoffAnfrage, MeineAnfragen)**,
+anschlaege, fuhrpark (×2 : FuhrparkBereich, FahrzeugProtokollSheet), dateien
+(BaustellenPostfach), koordination, chat, et `modules/ln/hooks.js`. L'inventaire
+en connaissait **quatre**. Douze écrans déposaient dans l'ombre.
+
+FIX : l'inventaire interroge l'INDEX, réuni avec les quatre catégories qu'il
+connaît déjà — ainsi rien ne manque aujourd'hui, et **un écran ajouté demain
+compte tout seul**, sans que personne ait à y penser. Un id dont le binaire
+n'existe plus ne compte pas : l'index n'est pas purgé à la libération (voulu,
+pour la sauvegarde), et on ne facture pas un fichier absent. Une nouvelle case
+« Dateien aus anderen Bereichen » montre enfin ce que les autres écrans pèsent,
+au lieu de le taire — livrée avec ses cinq traductions (I6).
+
+BANC n171 À DEUX ÉTAGES : **UNIT** (le défaut REJOUÉ — l'ancien inventaire ne
+voit qu'un fichier sur deux quand le second vient d'un autre écran ; la porte
+unique inscrit chaque fichier ; un id sans binaire ne se facture pas ; sans
+index l'inventaire ne casse pas ; zéro reste zéro). **KETTE** (le VRAI App.jsx :
+l'inventaire lit `state:fileindex`, saute les ids morts, distingue et AFFICHE ce
+qui vient d'ailleurs ; la porte `lib/files.js` tient bien l'index ; et la
+nouvelle étiquette existe dans les cinq langues).
+
+**RE-MESURE après déploiement** (chunk `index-CoYVdlok.js` vérifié chargé,
+version `365dfba1`), même écran, même bouton « Größen messen » :
+
+| | avant | après |
+|---|---|---|
+| BELEGT (DATEIEN GESAMT) | **0 KB** | **2 KB** |
+| DATEIEN AUS ANDEREN BEREICHEN | *(la case n'existait pas)* | **5 · 2 KB** |
+| LN / AU / Lohn | 0 / 0 / 0 | 0 / 0 / 0 — inchangés |
+
+Et le chiffre est **plus lourd que ce que j'avais annoncé** : non pas un fichier
+oublié, mais **cinq**. Le Datencenter n'en montrait qu'un parce qu'il ne range
+que ce qu'il sait ranger ; l'index de la porte, lui, en connaissait cinq. Le
+défaut était donc plus large que sa preuve — ce qui est la bonne façon d'être
+surpris.
+
+I6 vérifié à l'écran : en français, la case affiche « FICHIERS D'AUTRES
+DOMAINES », sans reste d'allemand ; langue rendue à l'allemand ensuite (I3).
+Console 0 erreur, profil master conservé.
+
+Chaîne : lint EXIT=0 · vitest **432 fichiers / 6984 tests** EXIT=0 · deploy
+EXIT=0 (Version 365dfba1) · re-mesuré en prod.
+
+**RÉSERVE ÉCRITE — « App-Cache leeren » n'a PAS été cliqué**, et c'est un choix
+motivé, pas un oubli. Le code montre ce qu'il fait :
+`Object.keys(localStorage).forEach(k => /^(app:|state:|plan:|file:|josan)/i.test(k) && removeItem(k))`
+puis `location.reload()`. Deux raisons de ne pas jouer ce bouton maintenant :
+
+1. il efface les clés `josan*`, donc `josan_drole:<email>` — le profil choisi.
+   Cette nuit, une perte de session m'a déjà coûté l'accès, et je ne saisis
+   jamais d'identifiant (I1) : le risque est de bloquer la campagne entière ;
+2. la clause à vérifier — « ne touche pas les données de la base » — se
+   **lit** déjà dans le code : en mode équipe les données vivent chez Supabase,
+   et le miroir local (`spiegel:*`) comme la file hors ligne (`ausstand:`) ne
+   correspondent PAS au motif effacé. C'est un indice fort, pas un PASS-JOUÉ.
+
+**CONSTAT à instruire (pas encore un défaut numéroté)** : ce même bouton, en
+mode **local** (quand `window.storage` manque et que l'app retombe sur le
+navigateur), effacerait `state:`, `plan:` et `app:` — c'est-à-dire les données
+elles-mêmes — alors que la boîte promet « Deine Daten in der Datenbank bleiben
+erhalten ». Il n'y a pas de base dans ce mode. À jouer quand un environnement
+de test le permettra ; le noter suffit pour aujourd'hui.
+
+LEÇON 42 — **une somme écrite à la main cesse d'être une somme au premier
+ajout.** Quatre catégories énumérées, douze écrans ajoutés depuis, et le mot
+« gesamt » est devenu faux sans que personne ait menti. Quand un total doit
+rester vrai, il se demande à la PORTE par où tout passe, jamais à une liste
+qu'il faut penser à mettre à jour.
+
+LEÇON 43 — **le correctif découvre parfois plus que la preuve qui l'a ouvert.**
+J'avais UN fichier oublié comme preuve ; l'index en a montré CINQ. Après une
+correction, relire le CHIFFRE et pas seulement le signe : c'est là qu'on
+apprend l'ampleur réelle de ce qu'on vient de réparer.
+
+---
+
 Ce qui a été LU dans `app:stammdaten` (à confronter à l'écran au prochain
 passage, P8 — une lecture du magasin n'est pas une preuve) : `verbrauch: 8`,
 `verbrauchBus: 12`, `preis: 2`, `zielStunden: 40` ; quatre règles de Zuschlag —

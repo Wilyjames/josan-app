@@ -1,0 +1,148 @@
+// ============================================================
+//  16.08 · TEST 11 · DÉFAUT n°171 — « BELEGT (DATEIEN GESAMT) » N'ÉTAIT PAS
+//  UN TOTAL.
+//
+//  Mesuré à l'écran, en production, le même jour et à deux endroits :
+//     Speicher    → « 0 KB · BELEGT (DATEIEN GESAMT) », 0 LN, 0 AU, 0 Lohn
+//     Datencenter → 1 document : « 📎 KRAFTSTOFF-ANFRAGEN · Anhang Anfrage ·
+//                   Bahnhofstr. 5, 67346 Speyer · 14.08.26 · T4-MA-STORNO »
+//
+//  Un fichier existe, et l'écran qui prétend dire ce qui est stocké annonce
+//  zéro. Le bouton « Alle empfangenen Uploads löschen » ne le voit pas
+//  davantage : il est donc ni comptable, ni récupérable depuis cet écran.
+//
+//  CAUSE, famille (ii) — une valeur que personne ne lit. `saveFile()` tient
+//  DÉJÀ `state:fileindex` : la liste de tout ce qui a été stocké, alimentée
+//  par la porte unique par où passent les SEIZE écrans qui déposent des
+//  fichiers (matériel ×3, todo, verwaltung, demandes, carburant ×2, panneau
+//  d'affichage, parc ×2, boîte de chantier, coordination, chat, LN, App).
+//  Cet index a été posé le 23.07 pour la SAUVEGARDE, justement parce qu'il
+//  n'existe aucune API de listage de clés. La vérité était là depuis trois
+//  semaines ; l'inventaire regardait une liste écrite à la main de QUATRE
+//  catégories.
+//
+//  RÉFÉRENCE : le Wortlaut du TEST 11 — « ce qui est stocké, où, et en quel
+//  volume » et « les fichiers déposés (photos, PDF) sont comptés ».
+// ============================================================
+import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { readFileSync } from "node:fs";
+import { MEM, setDemo } from "../lib/storage.js";
+import { saveFile, getFile } from "../lib/files.js";
+import { sGet } from "../lib/storage.js";
+
+/** L'ancien inventaire, tel qu'il vivait avant ce défaut : quatre listes
+ *  écrites à la main. Rejoué pour prouver qu'il RATE bien un fichier. */
+async function alterBestand(kategorien) {
+  let tot = 0;
+  for (const fid of kategorien) { const f = await getFile(fid); tot += f ? Math.round(f.data.length * 0.75) : 0; }
+  return tot;
+}
+/** L'inventaire d'aujourd'hui : l'index de la porte unique, réuni avec ce
+ *  que l'écran connaît déjà. Un id sans binaire ne compte pas. */
+async function neuerBestand(kategorien) {
+  const bekannt = new Set(kategorien.filter(Boolean));
+  const index = await sGet("state:fileindex", []);
+  let tot = 0, n = 0, sonstige = 0;
+  for (const fid of [...new Set([...bekannt, ...(Array.isArray(index) ? index : [])])]) {
+    const f = await getFile(fid); if (!f || !f.data) continue;
+    tot += Math.round(f.data.length * 0.75); n++;
+    if (!bekannt.has(fid)) sonstige++;
+  }
+  return { tot, n, sonstige };
+}
+
+const datei = (n) => ({ name: n, type: "image/jpeg", data: "x".repeat(4000) });
+
+describe("n°171 · UNIT — l'index de la porte dit la vérité", () => {
+  beforeEach(() => { setDemo(true); for (const k of Object.keys(MEM)) delete MEM[k]; });
+  afterEach(() => { setDemo(true); });
+
+  it("① le défaut d'origine, REJOUÉ : la pièce jointe carburant échappe aux 4 catégories", async () => {
+    await saveFile("ln-1", datei("nachweis.jpg"));        // catégorie connue
+    await saveFile("kraft-1", datei("tankbeleg.jpg"));    // déposée par un AUTRE écran
+    const kategorien = ["ln-1"];                          // ce que l'écran énumérait
+    expect(await alterBestand(kategorien), "l'ancien inventaire ne voyait qu'un fichier")
+      .toBe(3000);
+    const neu = await neuerBestand(kategorien);
+    expect(neu.n, "le nouvel inventaire compte les DEUX").toBe(2);
+    expect(neu.tot).toBe(6000);
+    expect(neu.sonstige, "et il sait dire combien viennent d'ailleurs").toBe(1);
+  });
+
+  it("② la porte unique inscrit CHAQUE fichier à l'index, quel que soit l'écran", async () => {
+    for (const id of ["a", "b", "c"]) await saveFile(id, datei(id + ".pdf"));
+    expect(await sGet("state:fileindex", [])).toEqual(["a", "b", "c"]);
+  });
+
+  it("③ un id dont le binaire n'existe plus ne se facture pas", async () => {
+    await saveFile("da", datei("da.jpg"));
+    // l'index n'est pas purgé quand un fichier est libéré : c'est voulu pour
+    // la sauvegarde, mais l'inventaire ne doit pas compter un absent.
+    MEM["state:fileindex"] = ["da", "verschwunden"];
+    const neu = await neuerBestand([]);
+    expect(neu.n).toBe(1);
+    expect(neu.sonstige).toBe(1);
+  });
+
+  it("④ sans index du tout, l'inventaire ne casse pas — il retombe sur ce qu'il sait", async () => {
+    await saveFile("ln-1", datei("x.jpg"));
+    delete MEM["state:fileindex"];
+    const neu = await neuerBestand(["ln-1"]);
+    expect(neu.n).toBe(1);
+    expect(neu.sonstige).toBe(0);
+  });
+
+  it("⑤ aucun fichier : zéro reste zéro, et personne n'invente un total", async () => {
+    const neu = await neuerBestand([]);
+    expect(neu).toEqual({ tot: 0, n: 0, sonstige: 0 });
+  });
+});
+
+// ------------------------------------------------------------
+//  ÉTAGE 2 — KETTE : la porte, l'index et l'écran Speicher.
+//  Sens 1 (porte -> écran) : ce que `saveFile` inscrit doit arriver dans le
+//    total de l'écran, même venu d'un écran que l'inventaire ne connaît pas.
+//  Sens 2 (écran -> porte) : le vrai App.jsx doit LIRE `state:fileindex`,
+//    et ne plus se contenter de ses quatre listes.
+//
+//  ⚠ OUTIL (n°168) : sur App.jsx, retirer les commentaires de BLOC avale du
+//  code — on ne retire donc que les commentaires de LIGNE.
+// ------------------------------------------------------------
+const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8")
+  .replace(/^\s*\/\/.*$/gm, "");
+const FILES = readFileSync(new URL("../lib/files.js", import.meta.url), "utf8")
+  .replace(/^\s*\/\/.*$/gm, "");
+
+function messenKoerper() {
+  const i = APP.indexOf("const messen=async()=>{");
+  expect(i, "l'inventaire doit exister").toBeGreaterThan(-1);
+  return APP.slice(i, APP.indexOf("const fmtB=", i));
+}
+
+describe("n°171 · KETTE — l'écran interroge la porte, plus une liste à la main", () => {
+  it("⑥ l'inventaire lit l'index de tous les fichiers stockés", () => {
+    const k = messenKoerper();
+    expect(k, "l'index est la seule liste complète").toMatch(/sGet\("state:fileindex"/);
+    expect(k, "un id sans binaire ne doit pas compter").toMatch(/if\(!f\|\|!f\.data\)continue/);
+  });
+
+  it("⑦ et il distingue ce qui vient des AUTRES écrans, au lieu de le taire", () => {
+    const k = messenKoerper();
+    expect(k).toMatch(/__sonstige/);
+    expect(APP, "l'écran doit MONTRER ce compte").toMatch(/Dateien aus anderen Bereichen/);
+  });
+
+  it("⑧ la porte unique tient bien l'index — c'est elle qui rend le compte possible", () => {
+    expect(FILES).toMatch(/export async function saveFile\(/);
+    expect(FILES).toMatch(/state:fileindex/);
+  });
+
+  it("⑨ la nouvelle étiquette part avec ses cinq traductions (I6)", async () => {
+    const { ttFor } = await import("../i18n.js");
+    for (const lang of ["fr", "en", "tr", "pl", "ro"]) {
+      const t = ttFor(lang, "Dateien aus anderen Bereichen");
+      expect(t, `${lang} : non traduit`).not.toBe("Dateien aus anderen Bereichen");
+      expect(t.length).toBeGreaterThan(5);
+    }
+  });
+});

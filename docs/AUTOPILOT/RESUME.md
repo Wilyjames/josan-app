@@ -1,8 +1,7 @@
 PROTOCOL=v5.4
 PHASE=P1 (TESTS 1..100, ordre strict)
-CURSOR=TEST 10 — ZUGAENGE, en cours. Joue : l'etat des 11 acces (1 actif +
-  10 desactives), les roles, la boite de suppression definitive (mot LOESCHEN),
-  et le Verlauf -> defaut n169. Restent : voir NEXT_ACTION.
+CURSOR=TEST 11 — SPEICHER, en cours (defaut n171 trouve, corrige, deploye).
+  TEST 10 CLOS avec ses deux reserves definitives.
 STATUS=OK — session vivante (master, mode team), Wilfrid s'est reconnecte.
   ⚠ LECON A NE PAS REFAIRE : pour forcer le nouveau chunk j'ai desenregistre
   le service worker + vide les caches ; le panneau s'est ensuite rouvert sur
@@ -12,9 +11,9 @@ STATUS=OK — session vivante (master, mode team), Wilfrid s'est reconnecte.
   persiste, recharger DEUX fois avant d'envisager la purge.
 LAST_CLOSED=TEST 8 + defauts n167 (WhatsApp) et n168 (retrait) — n168 deploye
   et re-mesure ce tick
-NEXT_DEFECT=n171
+NEXT_DEFECT=n172
 LAST_COMMIT=voir git log (n168)
-LAST_BUILD=index-QbQTInvW.js (Version 47535171) — verifie CHARGE a l'ecran.
+LAST_BUILD=index-CoYVdlok.js (Version 365dfba1) — verifie CHARGE a l'ecran.
   ⭐ RECETTE QUI MARCHE, sans perdre la session : registration.update(),
   attendre ~1,5 s, puis location.reload(), puis RE-LIRE le nom du chunk et
   recharger une 2e fois s'il n'a pas change. NE JAMAIS desenregistrer le SW
@@ -40,18 +39,26 @@ REOPENED_AXES=NONE (A1..A15 pas encore ouverts — HANDOFF-2)
 OPEN_RETESTS=NONE
 STALE_PASSES=NONE. Aucun PASS reutilise pour sauter du travail ce tick.
 FLAKY_BLOCKERS=NONE
-NEXT_ACTION=TEST 10 est JOUE autant qu'il peut l'etre sans toucher a un
-  humain — le CLORE en ecrivant ses deux reserves, puis passer au TEST 11
-  (SPEICHER, spec l.364+).
-  Ce qui reste en RESERVE au TEST 10, definitivement, sauf decision de
-  Wilfrid : (a) creer un acces = envoyer un e-mail a une personne reelle ;
-  (b) verifier qu'un compte desactive « ne peut plus se connecter » = se
-  connecter avec le compte d'un tiers, donc un identifiant (I1).
-  (c) VOIR une des 4 nouvelles traces du n169 apparaitre : il faudrait
-  accomplir l'acte pour de vrai. Le mode DEMO ne peut PAS servir : il
-  appelle setDemo(true), donc sSet rend la main AVANT d'ecrire — un mode qui
-  n'ecrit rien ne prouvera jamais qu'une chose est ecrite.
-  ⚠⚠ I2 : les comptes sont ceux de VRAIES personnes.
+NEXT_ACTION=Finir le TEST 11 : re-mesurer le n171 a l'ecran apres deploiement
+  (Speicher → « Größen messen » : le total ne doit plus etre 0 KB, et la case
+  « Dateien aus anderen Bereichen » doit montrer 1 — la piece jointe carburant
+  vue au Datencenter). Puis CLORE le TEST 11 avec sa reserve, et passer au
+  TEST 12 (System-Health, backup et restauration).
+  ⚠ RESERVE TEST 11 : ne PAS cliquer « App-Cache leeren » — son code efface
+  les cles josan*, donc josan_drole:<email>, et une perte de session ne se
+  repare pas sans identifiant (I1). La clause « ne touche pas la base » est
+  LUE dans le code, pas jouee — c'est ecrit comme tel au ledger.
+  CONSTAT a instruire : ce meme bouton, en mode LOCAL (window.storage absent),
+  effacerait state:/plan:/app: — les donnees elles-memes — alors que la boite
+  promet que « les donnees dans la base restent ». Il n'y a pas de base dans
+  ce mode. Demande un environnement de test.
+  RESERVES TEST 10, definitives sauf decision de Wilfrid : (a) creer un acces
+  = envoyer un e-mail a une personne reelle ; (b) verifier qu'un compte
+  desactive « ne peut plus se connecter » = compte d'un tiers, donc un
+  identifiant (I1) ; (c) voir une des 4 traces du n169 apparaitre exige
+  d'accomplir l'acte pour de vrai — le mode DEMO ne peut PAS servir (setDemo
+  fait rendre la main a sSet AVANT d'ecrire).
+  ⚠⚠ I2 : les comptes et les 69 Mitarbeiter sont de VRAIES personnes.
   ATTENTION I2 : les 69 Mitarbeiter sont de VRAIES personnes.
   TEST 9 CLOS : creation, adresses/telephones/dates (n167), fonctions et
   tarifs, regles de Zuschlage (differentiel dans les deux sens), carburant

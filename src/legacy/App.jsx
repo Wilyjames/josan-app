@@ -5609,12 +5609,37 @@ function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLohn,qual
   const auAlt=antraege.filter(a=>a.fileId&&!a.freigegeben);
   const lohnD=lohn.filter(l=>l.fileId&&!l.freigegeben);
   const qualisD=(qualis||[]).filter(q=>q.fileId);
+  // ============================================================
+  //  TEST 11 · DÉFAUT n°171 — « BELEGT (DATEIEN GESAMT) » N'ÉTAIT PAS UN TOTAL.
+  //
+  //  Cet écran énumérait QUATRE catégories écrites à la main (LN, AU, Lohn,
+  //  Qualis) et appelait la somme « total ». Or SEIZE écrans déposent des
+  //  fichiers par la même porte, `saveFile` : matériel, todo, verwaltung,
+  //  demandes, carburant, panneau d'affichage, parc, boîte de chantier,
+  //  coordination, chat… Mesuré le 16.08 : le Datencenter portait une pièce
+  //  jointe de demande de carburant, et cet écran affichait 0 KB.
+  //
+  //  CAUSE, famille (ii) — une valeur que personne ne lit : `saveFile` tient
+  //  DÉJÀ `state:fileindex`, la liste de tout ce qui est stocké (posée le
+  //  23.07 pour la sauvegarde, faute d'API de listage). La vérité était là ;
+  //  l'inventaire regardait ailleurs.
+  //
+  //  On lit donc l'INDEX, réunion faite avec les quatre catégories connues —
+  //  ainsi rien ne manque, et un écran ajouté demain compte tout seul. Un id
+  //  dont le binaire n'existe plus (l'index ne se purge pas) ne compte pas :
+  //  on ne facture pas un fichier absent.
+  // ============================================================
   const messen=async()=>{setBusy(true);
-    try{const m={};let tot=0;
-      const all=[...Object.values(wochenLN).flat().map(x=>x.rec.fileId),
-        ...auAlt.map(a=>a.fileId),...lohnD.map(l=>l.fileId),...qualisD.map(q=>q.fileId)];
-      for(const fid of all){const f=await getFile(fid);const b=f?Math.round((f.data||"").length*0.75):0;m[fid]=b;tot+=b;}
-      m.__tot=tot;setSizes(m);}finally{setBusy(false);}};
+    try{const m={};let tot=0,n=0,sonstige=0,sonstigeB=0;
+      const bekannt=new Set([...Object.values(wochenLN).flat().map(x=>x.rec.fileId),
+        ...auAlt.map(a=>a.fileId),...lohnD.map(l=>l.fileId),...qualisD.map(q=>q.fileId)].filter(Boolean));
+      let index=[];try{const i=await sGet("state:fileindex",[]);if(Array.isArray(i))index=i;}catch{/* index absent */}
+      for(const fid of [...new Set([...bekannt,...index])]){
+        const f=await getFile(fid);if(!f||!f.data)continue;
+        const b=Math.round(f.data.length*0.75);m[fid]=b;tot+=b;n++;
+        if(!bekannt.has(fid)){sonstige++;sonstigeB+=b;}}
+      m.__tot=tot;m.__n=n;m.__sonstige=sonstige;m.__sonstigeB=sonstigeB;setSizes(m);}
+    finally{setBusy(false);}};
   const fmtB=(b)=>b>1048576?(b/1048576).toFixed(1)+" MB":Math.round(b/1024)+" KB";
   const freigebenWoche=async(tag)=>{const list=wochenLN[tag]||[];
     const off=list.filter(x=>x.rec.st!=="geprueft");
@@ -5661,7 +5686,11 @@ function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLohn,qual
       actions={<button className="linkbtn" onClick={messen} disabled={busy}>{busy?tt("messe …"):(sizes?tt("↻ neu messen"):tt("Größen messen"))}</button>}>
       {sizes&&<div className="kpis"><Kpi l="Belegt (Dateien gesamt)" v={fmtB(sizes.__tot||0)} c={C.prim}/>
         <Kpi l="LN-Dateien" v={Object.values(wochenLN).flat().length}/>
-        <Kpi l="AU-Dateien" v={auAlt.length}/><Kpi l="Lohn-Dateien" v={lohnD.length}/></div>}
+        <Kpi l="AU-Dateien" v={auAlt.length}/><Kpi l="Lohn-Dateien" v={lohnD.length}/>
+        {/* n°171 : ce que les AUTRES écrans ont déposé — carburant, matériel,
+            chat, parc… Sans cette case, ces fichiers pesaient sans se voir. */}
+        <Kpi l="Dateien aus anderen Bereichen" v={sizes.__sonstige||0}
+          ic={sizes.__sonstigeB?fmtB(sizes.__sonstigeB):null} c={sizes.__sonstige?C.amber:null}/></div>}
       <h4 style={{margin:"14px 0 6px",fontSize:"var(--fs-sm)",letterSpacing:".5px"}}>{tt("LEISTUNGSNACHWEISE JE WOCHE")}</h4>
       {Object.keys(wochenLN).length?Object.entries(wochenLN).sort((a,b)=>a[0].localeCompare(b[0])).map(([tag,list])=>(
         <div key={tag} className="drow"><span className="b w150">{tag}</span>

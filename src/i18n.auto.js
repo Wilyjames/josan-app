@@ -1,6 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Dateien aus anderen Bereichen": "Fichiers d'autres domaines",
     "Der Eintrag und sein Stundenlohn verschwinden. Geleistete Schichten, Nachweise und der Verlauf bleiben.": "La fiche et son taux horaire disparaissent. Les journées travaillées, les justificatifs et l'historique restent.",
     "Adressen erfassen": "Saisir les adresses",
     "Ohne Startadresse und ohne Baustellen-Adresse lässt sich keine Entfernung berechnen": "sans adresse de départ ni adresse de chantier, aucune distance ne peut être calculée",
@@ -4355,6 +4356,7 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Dateien aus anderen Bereichen": "Files from other areas",
     "Der Eintrag und sein Stundenlohn verschwinden. Geleistete Schichten, Nachweise und der Verlauf bleiben.": "The record and its hourly rate are removed. Shifts worked, certificates and the history remain.",
     "Adressen erfassen": "Enter addresses",
     "Ohne Startadresse und ohne Baustellen-Adresse lässt sich keine Entfernung berechnen": "without a home address and a site address no distance can be computed",
@@ -8709,6 +8711,7 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Dateien aus anderen Bereichen": "Diğer alanlardan dosyalar",
     "Der Eintrag und sein Stundenlohn verschwinden. Geleistete Schichten, Nachweise und der Verlauf bleiben.": "Kayıt ve saatlik ücreti silinir. Çalışılan vardiyalar, belgeler ve geçmiş kalır.",
     "Adressen erfassen": "Adresleri gir",
     "Ohne Startadresse und ohne Baustellen-Adresse lässt sich keine Entfernung berechnen": "başlangıç adresi ve şantiye adresi olmadan mesafe hesaplanamaz",
@@ -13063,6 +13066,7 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Dateien aus anderen Bereichen": "Pliki z innych obszarów",
     "Der Eintrag und sein Stundenlohn verschwinden. Geleistete Schichten, Nachweise und der Verlauf bleiben.": "Wpis i jego stawka godzinowa znikają. Przepracowane zmiany, zaświadczenia i historia pozostają.",
     "Adressen erfassen": "Wprowadź adresy",
     "Ohne Startadresse und ohne Baustellen-Adresse lässt sich keine Entfernung berechnen": "bez adresu startowego i adresu budowy nie można obliczyć odległości",
@@ -17417,6 +17421,7 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Dateien aus anderen Bereichen": "Fișiere din alte domenii",
     "Der Eintrag und sein Stundenlohn verschwinden. Geleistete Schichten, Nachweise und der Verlauf bleiben.": "Fișa și tariful orar dispar. Turele lucrate, documentele și istoricul rămân.",
     "Adressen erfassen": "Introdu adresele",
     "Ohne Startadresse und ohne Baustellen-Adresse lässt sich keine Entfernung berechnen": "fără adresă de plecare și adresă de șantier nu se poate calcula distanța",
