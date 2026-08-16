@@ -5090,3 +5090,50 @@ est append-only et que la donnée y était déjà, brancher le lecteur a rendu
 lisibles toutes les entrées ANCIENNES, sans migration ni réécriture. Quand un
 défaut est d'adressage, le remède agit rétroactivement : c'est même le test le
 plus sûr qu'on a bien diagnostiqué un défaut d'adressage et non de calcul.
+
+### TEST 27, clause 2 — « les jours inconfirmables sont nommés » · **NON JOUÉE**
+### et une DÉCOUVERTE qui l'explique
+
+Le montage prévu — poser `T14-MA-C` sur le mercredi 19.08 **STORNIERT** pour
+lui donner un jour confirmable (dimanche) et un jour impossible — **n'a pas pu
+être fait, parce que l'application le refuse**.
+
+**Mesure différentielle, même panneau, même outil (P5)** :
+
+    form_input(champ « Name … », "T14-MA-C")   ->  AUCUN effet, champ vide
+    type      (champ « Name … », "T14-MA-C")   ->  AUCUN effet, champ vide
+    type      (champ « Kunde »,  "SONDE")      ->  « SONDE » s'affiche
+    form_input(champ « Kunde »,  "")           ->  « SONDE » effacé
+
+Ce n'est donc **pas** l'instrument : sur le MÊME panneau, avec les MÊMES
+outils, le champ voisin obéit. **L'app protège un jour annulé contre l'ajout de
+personnel.** Comportement observé, et sain : il prolonge côté Disposition ce
+que le n°184 avait établi côté Mitarbeiter (une Schicht annulée perd ses
+actions), et toute la doctrine `niemandVorOrt` de cette campagne. Ce n'est PAS
+un défaut — c'est écrit ici parce que la mesure a coûté et qu'elle servira.
+
+**TERRAIN RESTAURÉ INTÉGRALEMENT** : sonde « SONDE » effacée du champ Kunde,
+et la 3e ligne créée par mon `+ Mitarbeiter` supprimée par son bouton `×`
+(les boutons de ligne sont hors champ à droite — il faut faire défiler le
+tableau horizontalement pour les atteindre). Le mercredi 19.08 est exactement
+comme avant : deux lignes, T4-MA-STORNO et T14-MA-B.
+
+**POURQUOI LA CLAUSE RESTE OUVERTE, et le chemin qui reste.** Pour la mesurer
+il faut quelqu'un qui, dans UNE même semaine, ait un jour inconfirmable ET un
+jour encore à confirmer :
+  · `T4-MA-STORNO` et `T14-MA-B` remplissent la première condition (ils
+    étaient planifiés au mercredi AVANT son annulation) mais ont déjà tout
+    confirmé — plus de bouton « Ganze Woche bestätigen » ;
+  · `T14-MA-C` n'a qu'un seul jour ;
+  · les vrais collaborateurs sont exclus (I2) : lire leur écran est permis,
+    cliquer en leur nom ne l'est pas.
+Chemin restant, plus lourd : **activer le vendredi 21.08** du bloc
+`P-TEST17-STORNO` (aujourd'hui MO–DO) et y poser `T4-MA-STORNO`. Il aurait
+alors le mercredi annulé + un vendredi à confirmer, et le bouton reviendrait.
+À faire avec la marge pour désactiver ce vendredi ensuite.
+
+LEÇON 105 — **quand un geste ne « prend » pas, mesurer le voisin avant
+d'accuser l'outil.** Trois tentatives d'écriture sans effet ressemblaient à une
+panne d'instrument ; un seul essai sur le champ d'à côté a montré que l'outil
+allait bien et que c'était l'app qui refusait — ce qui a transformé un échec
+supposé en comportement établi.
