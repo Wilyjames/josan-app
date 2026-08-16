@@ -94,13 +94,17 @@ DEFAUTS CLOS CE SEGMENT (7) — tous deployes et re-mesures a l ecran :
   n179 32f09947 · n180 fbfcc60f · n181 c2bb3062
   Suite : 442 fichiers / 7088 tests. Dernier chunk : index-DN3uN2mZ.js.
 
-⭐ PROCHAIN PAS : TEST 17 — SCHICHT STORNIERT.
-  « Storniere une Schicht. Verifie : motif · Verlauf · Lohn ·
-    Leistungsnachweis · materiel planifie · Kraftstoff · Fahrgemeinschaft ·
-    Unterkunft · notification au Mitarbeiter. »
-  Materiel deja sur place : KW 33 porte T4-BAU-STORNO (Di, STORNIERT) et
-  T8-BAU-KASKADE (Sa, STORNIERT) — mais pour JOUER l acte il faut storner une
-  Schicht soi-meme, sur un chantier P-* cree pour ca.
+⭐ EN COURS : TEST 17 — SCHICHT STORNIERT.
+  Chantier P-TEST17-STORNO cree dans KW 34 (Mi 19.08, 07:00-15:00,
+  T4-MA-STORNO), passe a Storniert avec le motif « P-TEST17 — Storno-Probe der
+  Kampagne ». IL RESTE EN PLACE pour finir le test — a supprimer ensuite
+  (dialogue « LOESCHEN »), il porte aussi un titre residuel sur le lundi.
+  JOUE : (1) motif — dialogue qui nomme et annonce la destination.
+         (2) Verlauf — vorher/nachher, acteur, role, ref complete, et le grund.
+           ⚠ le motif est au niveau de l EVENEMENT, pas dans `details` (null) :
+           ne pas relire seulement `details` et conclure a un manque.
+  RESTE A JOUER : Lohn · Leistungsnachweis · materiel planifie · Kraftstoff ·
+    Fahrgemeinschaft · Unterkunft · notification au Mitarbeiter.
   ⚠ n177 vient de changer ce que « storniert » implique (plus de contrainte de
   repos, plus d occupation) : le TEST 17 doit le confirmer a l ecran.
 
