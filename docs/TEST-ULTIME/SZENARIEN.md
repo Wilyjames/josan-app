@@ -4745,3 +4745,38 @@ de la cloche ont raté (les refs du header pointent ailleurs après défilement)
 CONFIRMÉS pour KW 34. C'est l'objet même du test, et cela renforce au passage
 la re-mesure du n°190 (la Wochenbilanz doit maintenant compter 3 Schichten
 avec 2 confirmées). À noter parmi les P-*.
+
+**Clause « notification à l'attribution » — PASS-JOUÉ.** Boîte de `T14-MA-B`
+(cloche 7), groupes dépliés par « einzeln zeigen » :
+
+    ➜ ALS NÄCHSTES
+       Schicht geändert — neu bestätigen · blockiert einen Vorgang
+    ZU ERLEDIGEN (7)
+       Schicht geändert — neu bestätigen
+       P-TEST17-STORNO — Zeit/Ort/Datum wurde geändert. Bitte erneut bestätigen.
+       Neue Schicht zugewiesen
+       P-TEST17-STORNO — bitte bestätigen.   1 Std.  [✓ Bestätigen][✕ Ablehnen][⏰]
+       Neue Schicht zugewiesen
+       P-TEST17-STORNO — bitte bestätigen.   1 Std.  [✓ Bestätigen][✕ Ablehnen][⏰]
+       Baustelle storniert · Unterkunft zugewiesen ·
+       Schicht als NICHT durchgeführt erfasst
+
+L'attribution notifie, nomme le chantier, date (« 1 Std. » — l'heure du n°189)
+et porte ses actions. La boîte trie même par urgence : ce qui **bloque un
+vorgang** passe en tête sous « ALS NÄCHSTES ».
+
+**VERDICT TEST 25 : PASS-JOUÉ, 5 clauses sur 5, AUCUN DÉFAUT.**
+
+**OBSERVATION, mesurée mais NON TRANCHÉE (P4)** — `T14-MA-B` a confirmé sa
+Schicht du 20.08 quelques minutes plus tôt (Verlauf : « woche bestaetigt »), et
+sa boîte affiche toujours deux « Neue Schicht zugewiesen — **bitte
+bestätigen** » avec un bouton `✓ Bestätigen` ACTIF, comptées dans
+« ZU ERLEDIGEN 7 ». C'est la forme du n°187 (« une consigne périmée ne se
+corrige pas en ajoutant un message : elle se retire »).
+Trois raisons de ne PAS conclure ici : (i) l'app revendique « Es gilt immer die
+ZULETZT getroffene Entscheidung » — laisser rouvrir peut être voulu ; (ii) une
+des deux notifications concerne peut-être le mercredi ANNULÉ, qui a sa propre
+entrée ; (iii) la confirmation portait sur la SEMAINE, la notification sur une
+Schicht. **Non établi** — à jouer, avec la question précise : re-confirmer
+depuis la notification crée-t-il une SECONDE trace au Verlauf ? (ce serait la
+clause 5 du TEST 25 par une autre porte).
