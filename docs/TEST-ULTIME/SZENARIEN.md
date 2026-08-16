@@ -4545,3 +4545,132 @@ exactement le piège du 12.08 (« le code de sortie se lit sans tube »). Lu en
 clair dans le log, les 7 rouges étaient les 4 bancs qui consommaient l'ancienne
 signature — dont un devenu **faux-vert** (`expect(objet).not.toContain(nom)`
 passe toujours). Tous adaptés sans qu'aucune assertion ne soit affaiblie.
+
+---
+
+## TEST 24 — WOCHEN-ÜBERSICHT ET WOCHENBILANZ  ·  **DÉFAUT n°190**
+
+Wortlaut : « Ouvre les deux écrans. Vérifie : les chiffres correspondent au
+plan réel — heures, coûts, effectifs ; les sections du rapport hebdomadaire
+sont complètes ; le matériel en service exclut les jours annulés ; les
+Schichten sans LN et sans RE sont listées ; les doubles Schichten sont
+signalées. »
+
+Joué en production, KW 34. **La contradiction tient sur un seul écran, sans
+qu'il ait fallu manipuler quoi que ce soit** :
+
+    01 WOCHENÜBERSICHT
+       6 BAUSTELLEN-TAGE        0 SCHICHTEN
+       5 OHNE LN                0:00 NETTO-STUNDEN
+                                0 MITARBEITER
+    02 STUNDEN PRO FUNKTION : Keine Einsätze.
+    03 MITARBEITER DER WOCHE : (vide)
+
+L'écran **sait** qu'il y a 6 jours de chantier et 5 Schichten sans LN — et il
+annonce 0 Schicht, 0 heure, 0 Mitarbeiter. Le Wochenplan de la même semaine
+affiche `🕒 22:30 h geplant · Lohn ≈ 333,75 €`. Même chose sur la
+Wochen-Übersicht : « Übersicht · **1 MA** · 11 Wochen », colonne KW34 **vide**,
+pour un plan qui porte trois personnes.
+
+**PREUVE DIFFÉRENTIELLE (P5) sans une seule écriture en production** — il a
+suffi de changer de semaine dans le sélecteur :
+
+    KW 33  (Wochenplan « ✓ 1/2 bestätigt »)  ->  1 SCHICHT · 7:30 · 1 MA
+    KW 34  (Wochenplan « ✓ 0/3 bestätigt »)  ->  0 SCHICHT · 0:00 · 0 MA
+
+Le compteur « SCHICHTEN » suit exactement le nombre de **confirmées**.
+
+**CAUSE, famille (i)** — une porte de trop. `computeWeek` filtrait sur
+`wirk.zaehlt`, alors que son commentaire disait l'intention JUSTE : « Storniert
+/ Ausfall unbezahlt / Ausfall offen zählen nirgends ». C'est le Stichtag du
+04.08 qui a fait diverger l'intention et l'effet, en rendant `zaehlt` faux
+aussi pour une Schicht simplement NON CONFIRMÉE. Le filtre de PAIE servait donc
+de filtre de RAPPORT — les deux questions du n°188, sur deux écrans de plus.
+
+**Et la maison avait déjà tranché, trois lignes plus bas dans la même
+fonction** : le calcul des doublons porte « Doppelschicht : se juge sur le PLAN
+(une double réservation doit se voir avant même la confirmation), pas seulement
+sur ce qui compte déjà ». Un seul champ avait reçu la règle ; les cinq autres
+(`schichten`, `net`, `maCount`, `perMA`, `perFn`) étaient restés en arrière.
+Deux lecteurs du même fait, un seul servi — **le neuvième cas** de la campagne
+(n°177, 180, 182, 183, 185, 186, 188, 189).
+
+**DECISION — on n'a PAS touché au défaut de `computeWeek`.** Le Wortlaut du
+04.08 (BLOC 3) n'autorise à exclure de la Wochenübersicht/Wochenbilanz que
+« storniert/gelöscht ». Mais `computeWeek` sert aussi le Zahlen-Cockpit, le
+Verlauf et GfCockpit — et **GfCockpit compte déjà `schichten` et `unbestaetigt`
+séparément** : changer la base pour tout le monde y aurait fait un double
+compte. On ajoute donc une base explicite `{basis:"geplant"}`, demandée par les
+deux seuls écrans mesurés. Ailleurs, **aucun chiffre ne bouge**.
+
+Sûreté du correctif, vérifiée avant d'écrire : `zusagePflicht` exige
+`basis.zaehlt`, donc une Schicht ANNULÉE ne reçoit jamais `unbestaetigt` et
+`geplanteSchicht` l'exclut. La doctrine est écrite dans `woche.js` : « une
+Schicht pas encore confirmée reste PLANIFIÉE — la sécurité se juge sur le plan,
+pas sur la paie — mais une Schicht annulée ne contraint plus personne. »
+
+**Les autres clauses du TEST 24, mesurées :**
+  · sections du rapport complètes — les 9 sections (01..09) sont présentes ✓ ;
+    5 d'entre elles étaient vides À TORT, c'est le défaut ci-dessus.
+  · Schichten sans LN et sans RE listées — sections 07 et 08, 5 entrées
+    chacune en KW34, 3 en KW33 ✓ (elles lisent `blockDays`, jamais la
+    confirmation : c'est ce qui a trahi le défaut).
+  · doubles Schichten signalées — « Keine Doppelschichten » ; aucun doublon
+    n'existe dans KW34 (T4-MA-STORNO est mercredi ET jeudi, deux jours
+    différents). Vérifié **positivement au banc**, pas seulement à l'écran.
+  · matériel excluant les jours annulés — « Kein Material erfasst » ; le seul
+    matériel de la semaine (`P-TEST17-MATERIAL`) est posé sur le mercredi
+    ANNULÉ, donc l'exclusion est correcte. **Mais la mesure ne sépare pas les
+    deux causes** (exclu parce qu'annulé, ou vide pour une autre raison) :
+    RÉSERVE — à rejouer avec du matériel sur un jour NON annulé.
+
+**PISTES OUVERTES, NON ÉTABLIES (P4)** : `WhatsAppExport` et `MatTeamMsg`
+filtrent aussi sur `wirk.zaehlt`. Ce sont des **messages sortants**, et leur
+question n'est pas la même — « qu'annonce-t-on à l'équipe » peut légitimement
+se limiter au confirmé. Non joués à l'écran, donc **non touchés**.
+
+**Objet parasite signalé** : la ligne « — · 07:00-15:00 » qui apparaît dans les
+sections 07 et 08 du jeudi est le bloc vide créé par un de mes clics (voir
+capsule) — il gonfle « OHNE LN » de 4 à 5. Ce n'est pas une donnée de Wilfrid.
+
+**RE-MESURE en production**, chunk `index-BVWtDNRt.js` vérifié chargé — au
+premier rechargement le SW servait encore `index-BHNswGbA.js` : il en a fallu
+**deux**, exactement ce que le contrat annonce (« sw.js lies otherwise »).
+
+    Wochenbilanz KW 34
+      AVANT : 6 Baustellen-Tage · 0 Schichten · 0:00 · 0 Mitarbeiter
+      APRÈS : 6 Baustellen-Tage · 3 SCHICHTEN · 22:30 · 3 MITARBEITER
+      02 : 100 SI · 22:30 · 3×
+      03 : T14-MA-C · T4-MA-STORNO · T14-MA-B (1 Einsatz / 7:30 chacun)
+      05 : DONNERSTAG T4-MA-STORNO + T14-MA-B · SONNTAG T14-MA-C
+
+`22:30` est exactement le `🕒 22:30 h geplant` du Wochenplan : la clause 1 du
+TEST 24 est satisfaite. Et **le mercredi 19.08 STORNIERT reste absent** de la
+section 05 — l'exclusion du Wortlaut tient.
+
+    Wochenbilanz KW 33 (non-régression, semaine voisine)
+      AVANT : 1 Schicht · 7:30 · 1 MA      APRÈS : 2 Schichten · 15:00 · 2 MA
+
+    Wochen-Übersicht
+      AVANT : « Übersicht · 1 MA », colonne KW34 VIDE
+      APRÈS : « Übersicht · 5 MA » · Σ Schichten KW32 2 · KW33 2 · KW34 3
+              T4-MA-STORNO KW34 = 1 · 7:30 (le mercredi annulé toujours exclu)
+
+Les deux écrans s'accordent désormais sur KW34 : **3 Schichten** de part et
+d'autre.
+
+Chaîne : lint LINT_EXIT=0 · vitest **451 fichiers / 7181 tests** VITEST_EXIT=0 ·
+deploy DEPLOY_EXIT=0 · re-mesuré en prod sur les deux écrans + la semaine
+voisine.
+
+LEÇON 100 — **une contradiction interne est la meilleure preuve qui soit.**
+« 6 Baustellen-Tage » et « 5 ohne LN » à côté de « 0 Schichten » : le même
+écran se démentait tout seul, et il n'a fallu ni montage, ni écriture, ni
+compte de test pour l'établir. Devant un compteur à zéro, chercher d'abord ce
+que le MÊME écran affiche d'autre.
+
+LEÇON 101 — **une règle juste n'est pas une règle appliquée.** `computeWeek`
+portait déjà, trois lignes plus bas, « une double réservation doit se voir
+avant même la confirmation ». La bonne question avait été posée et tranchée —
+pour UN champ sur six. Quand on corrige un lecteur, compter les autres
+lecteurs de la même donnée avant de refermer.

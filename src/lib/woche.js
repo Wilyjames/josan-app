@@ -331,9 +331,23 @@ export function blockDays(week){const out=[];if(!week)return out;
 // ------------------------------------------------------------
 export function problemSchichten(week){
   return blockDays(week).filter(b=>clean(b.status)==="Problem");}
-export function computeWeek(week,nameOf){const E0=weekEinsaetze(week),BD=blockDays(week);const perMA={},perFn={},status={};
+export function computeWeek(week,nameOf,opts){const E0=weekEinsaetze(week),BD=blockDays(week);const perMA={},perFn={},status={};
   const nm=nameOf||((e)=>e.name); // Standard: Gemeldet-first · Wochenbilanz-Tabellen: Abgerechnet-first (Ausnahme Doppelschicht)
-  const E=E0.filter(e=>e.wirk.zaehlt); // Storniert / Ausfall unbezahlt / Ausfall offen zählen nirgends
+  // n°190 — DEUX QUESTIONS, DEUX BASES. `zaehlend` (défaut) répond « combien
+  // compte-t-on ? » : la paie, le Zahlen-Cockpit et le Verlauf gardent
+  // exactement ce qu'ils avaient, aucun chiffre ne bouge. `geplant` répond
+  // « qu'est-ce qui est PRÉVU ? » — c'est ce que demandent les rapports de
+  // planification, et le Wortlaut du 04.08 ne les autorise à exclure que
+  // storniert/gelöscht, jamais ce qui attend sa confirmation.
+  //
+  // Le commentaire d'origine disait l'intention juste (« Storniert / Ausfall
+  // unbezahlt / Ausfall offen zählen nirgends ») ; c'est le Stichtag du 04.08
+  // qui a fait diverger l'effet, en rendant `zaehlt` faux aussi pour une
+  // Schicht simplement NON CONFIRMÉE. `geplanteSchicht` retient l'intention et
+  // laisse tomber l'effet de bord : elle exclut Storniert et les Ausfall
+  // (`zusagePflicht` exige `basis.zaehlt`, donc une annulée ne reçoit jamais
+  // `unbestaetigt`) et garde ce qui est encore à venir.
+  const E=E0.filter(opts&&opts.basis==="geplant"?geplanteSchicht:(e)=>e.wirk.zaehlt);
   E.forEach(e=>{const n=nm(e);perMA[n]=perMA[n]||{count:0,net:0,fns:new Set()};perMA[n].count++;perMA[n].net+=e.net;
     if(e.funktion){perMA[n].fns.add(e.funktion);perFn[e.funktion]=perFn[e.funktion]||{count:0,net:0};perFn[e.funktion].count++;perFn[e.funktion].net+=e.net;}});
   BD.forEach(b=>{if(b.status)status[b.status]=(status[b.status]||0)+1;});

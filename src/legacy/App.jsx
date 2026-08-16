@@ -4424,11 +4424,16 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
 function Bilanz({week,sd,drole}){
   const showSec=(id)=>(BILANZ_SECS[drole]||BILANZ_SECS.master).includes(id);
   // Wochenbilanz-Konvention: Name = "Abgerechnet als" (leer = wie gemeldet) · Ausnahme Doppelschicht = "Gemeldet als"
-  const S=useMemo(()=>computeWeek(week,(e)=>e.ab||e.gm),[week]);
+  // n°190 : la Wochenbilanz est un rapport de PLANIFICATION, pas une paie.
+  // Elle annoncait « 0 Schichten · 0:00 · 0 Mitarbeiter » sur une semaine
+  // portant 22:30 h — tout en listant, deux sections plus bas, les 5 memes
+  // Schichten « ohne LN ». Le Wortlaut du 04.08 ne l autorise a exclure que
+  // storniert/geloescht.
+  const S=useMemo(()=>computeWeek(week,(e)=>e.ab||e.gm,{basis:"geplant"}),[week]);
   // n°116 : STORNIERT = STORNIERT PARTOUT. Les listes lisaient les données
   // BRUTES : un Schicht storniert restait visible et CONTREDISAIT le compteur
   // (qui, lui, l'excluait déjà). Ici, listes et compteurs voient la même chose.
-  const E=useMemo(()=>weekEinsaetze(week).filter(e=>e.wirk.zaehlt),[week]);
+  const E=useMemo(()=>weekEinsaetze(week).filter(geplanteSchicht),[week]);
   const EB=useMemo(()=>E.map(e=>({...e,name:e.ab||e.gm})),[E]);
   // Les jours : un Schicht STORNIERT sort des listes (n°55 : l'Ausfall reste
   // dû — il doit son LN et sa Rechnung, il reste donc listé).
@@ -4677,7 +4682,12 @@ function QuartalView({data,openWeek,anlegen}){
   const[mitArchiv,setMitArchiv]=useState(false);
   const archivGrenze=useMemo(()=>{const d=new Date();d.setDate(d.getDate()-8*7);return d.getTime();},[]);
   const grid=useMemo(()=>{
-    const alle=data.weeks.map((w,i)=>({w,i,E:weekEinsaetze(w).filter(e=>e.wirk.zaehlt)}));
+    // n°190 : c'est la vue d'ensemble de la CHARGE — qui travaille, quelle
+    // semaine. Sur `wirk.zaehlt` elle ne montrait que les Schichten deja
+    // confirmees : un Mitarbeiter sans aucune confirmee disparaissait de la
+    // liste entiere (les noms se deduisent de `E`), et l ecran annoncait
+    // « 1 MA » pour un plan qui en portait trois.
+    const alle=data.weeks.map((w,i)=>({w,i,E:weekEinsaetze(w).filter(geplanteSchicht)}));
     const istArchiv=(x)=>{const m=revDate(x.w.monday);return !!m&&m.getTime()<archivGrenze;};
     const archiv=alle.filter(istArchiv);
     const weeks=mitArchiv?alle:alle.filter(x=>!istArchiv(x));
