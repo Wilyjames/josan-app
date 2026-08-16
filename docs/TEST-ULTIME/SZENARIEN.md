@@ -3065,3 +3065,67 @@ sans dates balaye toute la base, et personne ne s'en souciait tant que la clé
 était le nom. La question à poser devant toute agrégation : de quoi la clé
 a-t-elle besoin pour désigner UN fait — et qu'est-ce qu'on jette en la
 choisissant plus courte ?
+
+---
+
+## TEST 16 — AUSLASTUNG, ARBZG ET CONFLITS · état après la première passe
+
+Le TEST demande de **provoquer volontairement** cinq situations et de vérifier
+que chacune est « signalée **au moment de la saisie** — pas seulement dans un
+écran de contrôle qu'il faut penser à ouvrir ».
+
+| cas | provoqué | ce que l'écran a répondu PENDANT la saisie |
+|---|---|---|
+| deux Schichten au même moment | ✅ | `DOPPEL: 2×` sur les deux lignes, `Σ` recalculé aussitôt |
+| repos insuffisant | ✅ | `⏱ 1.0 H` sur les deux jours, `<11H RUHE → Schicht kürzen oder Person tauschen` |
+| planifié pendant sa maladie | ✅ | **écriture refusée** + `⛔ T14-MA-C kann nicht eingeplant werden — Krank · 17.08.26 – 21.08.26` |
+| document invalide | ❌ | **impossible à jouer** — voir la réserve |
+| surcharge d'heures | ✅ | `Σ 22:30 H/W`, et `⚠ >10H` dès que la journée dépasse dix heures |
+
+Quatre cas sur cinq sont signalés à la saisie, sur la ligne même, avec le motif
+et le remède. Le cas « maladie » va plus loin que demandé : il **refuse**
+l'écriture et dit pourquoi, nommément et avec les dates.
+
+**Ce que la première passe a coûté en défauts : trois.** `n°177` (une nuit
+annulée créait un avertissement), `n°178` (un problème compté deux fois),
+`n°179` (la pastille collée à la personne et non au jour). Tous les trois sont
+des défauts d'**adressage** : la règle était juste, elle parlait au mauvais
+endroit.
+
+### RÉSERVE ÉCRITE — le cas « document invalide » n'est pas jouable en l'état
+
+`state:qualis` est un tableau **vide** en production : aucune qualification,
+aucun certificat n'est enregistré pour qui que ce soit. `expiredCerts` n'a donc
+rien à trouver, et le cas ne peut pas être provoqué sur les données réelles.
+
+Ce n'est pas un défaut du contrôle — c'est un **constat sur les données**, et il
+mérite d'être posé devant Wilfrid : l'app filtre les candidats sur les titres
+(`qualifikationFuer`) et refuse de proposer un non-titulaire… sauf que le
+fichier étant muet, la garde prévue s'applique — « si PERSONNE n'a le titre
+enregistré, on garde tout le monde » — et **le filtre par qualification ne
+s'exerce donc nulle part aujourd'hui**. Le garde-fou est le bon ; c'est le
+fichier qui manque.
+
+Le cas sera joué en fabriquant une qualification `P-*` expirée, puis effacée.
+
+### Terrain rendu (I3/I4)
+
+* `P-TEST16-RUHE` (KW 33, jeudi + vendredi) : **supprimé**, dialogue « LÖSCHEN »
+  compris. Vérifié dans le magasin — la semaine ne porte plus que ses quatre
+  chantiers d'origine, et le dimanche ses deux personnes.
+* La seconde ligne `T4-MA-STORNO` du dimanche (n°178) : retirée.
+* `T18-BAU-KRANK` (KW 34) : mardi rétabli à `08:00-16:00`, samedi vidé du nom
+  que j'y avais mis, champ `Ansprechpartner` vidé, nom de contrôle retiré.
+* **INCERTITUDE ASSUMÉE** : ce bloc porte un titre « Mo » sans horaire. Il
+  apparaît dans ma première mesure — laquelle suivait déjà un clic de ma part.
+  Je ne peux donc pas établir s'il préexistait ; je ne l'ai pas retiré, parce
+  qu'effacer une donnée dont on ignore l'origine est pire que la laisser. À
+  vérifier par Wilfrid.
+
+LEÇON 72 — **quatre fois ce soir, re-mesurer m'a évité d'écrire un faux
+défaut.** Le km de Speyer (fallback ou vrai calcul ?), le `naehe` textuel qui
+rendait déjà « pruefen », le samedi hors période de maladie, et le toast de
+refus que ma première lecture avait manqué parce qu'il avait déjà disparu.
+Chaque fois, la tentation était d'écrire « rien ne se passe » — et chaque fois,
+quelque chose se passait. « Je ne l'ai pas vu » n'est toujours pas « ce n'est
+pas là ».
