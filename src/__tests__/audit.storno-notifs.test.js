@@ -67,7 +67,17 @@ describe("S-077 · ce qui n'a plus d'objet se retire", () => {
 
   it("⑧ c'est bien la demande de confirmation qui portait les boutons actifs", () => {
     // La preuve du défaut : sans retrait, la cloche proposait ces deux actions.
-    const actions = aktionenFuer(mk("n1", "schicht_zuweisung", ZIEL)).map((a) => a.kind);
+    //
+    // 16.08 (n°191) — ce test dépendait de l'HORLOGE. `ZIEL` vise le mercredi
+    // 12.08.26 ; écrit quand cette semaine était encore devant, il est passé au
+    // rouge le jour où elle est devenue du passé, parce que les actions à
+    // échéance tombent désormais une fois le jour révolu. Le banc avait raison
+    // sur le fond et tort sur sa date : on fige donc le « maintenant » AU SEIN
+    // de la semaine visée. Un banc qui change de verdict avec le calendrier ne
+    // mesure pas une structure — il mesure la date du jour.
+    const IN_DER_WOCHE = new Date(2026, 7, 11);   // mardi 11.08.26
+    const actions = aktionenFuer(mk("n1", "schicht_zuweisung", ZIEL),
+      { now: IN_DER_WOCHE }).map((a) => a.kind);
     expect(actions).toContain("bestaetigen");
     expect(actions).toContain("ablehnen");
     expect(VERALTET_BEI_STORNO).toContain("schicht_zuweisung");

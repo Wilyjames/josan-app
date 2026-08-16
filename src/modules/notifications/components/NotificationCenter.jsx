@@ -9,7 +9,8 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
-import { gruppiere, filterePeriode, relZeit, relFrist, istOffen, aktionenFuer } from "../logic.js";
+import { gruppiere, filterePeriode, relZeit, relFrist, istOffen, aktionenFuer,
+  schichtVergangen } from "../logic.js";
 // Konzept Optimierung 08.08 §11.1 : regrouper, prioriser, dire quoi faire.
 import { meldungenGruppieren, naechsteAktion } from "../../../lib/aktionen.js";
 // §11.1 — le balayage groupé : ce qui est RÉGLÉ s'en va, ce qu'on ne sait
@@ -36,7 +37,11 @@ const AKT_ICON = { bestaetigen: "✓ ", ablehnen: "✕ ", snooze: "⏰ ", nav: "
 function Eintrag({ n, now, onOeffnen, onAktion }) {
   const offen = istOffen(n);
   const frist = offen && n.deadline ? relFrist(n.deadline, now) : null;
-  const aktionen = aktionenFuer(n);
+  const aktionen = aktionenFuer(n, { now });
+  // n°191 : quand le geste tombe, l'écran DIT pourquoi. La phrase n'est pas
+  // inventée ici — c'est mot pour mot celle que `relanceStufe` donne au
+  // planificateur dès que `stundenBisStart < 0`, donc déjà traduite.
+  const vergangen = schichtVergangen(n, now);
   return (
     <div
       className={"nc-item p-" + (n.prioritaet || "info") + (offen ? "" : " erledigt")}
@@ -50,6 +55,7 @@ function Eintrag({ n, now, onOeffnen, onAktion }) {
           {!n.gelesen_am && <i className="nc-neu" title={tt("Ungelesen")} />}
         </div>
         {n.text && <div className="nc-x">{tt(n.text)}</div>}
+        {vergangen && <div className="nc-x nc-vergangen">⌛ {tt("Schicht liegt in der Vergangenheit — nur der Einsatzleiter kann noch nachtragen")}</div>}
         <div className="nc-meta">
           <span className="nc-zeit">{relZeit(n.created_at, now)}</span>
           {frist && <span className={"nc-frist" + (frist.ueber ? " ueber" : "")}>⏱ {frist.text}</span>}

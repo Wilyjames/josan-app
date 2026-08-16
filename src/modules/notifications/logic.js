@@ -13,6 +13,7 @@
 // ============================================================
 import { tt } from "../../i18n.js";
 import { DISPO_ALLOW, startAnsicht } from "../../lib/roles.js";
+import { montagVonWeekTag } from "../../lib/dates.js";
 
 export const PRIO_RANG = { kritisch: 0, wichtig: 1, info: 2 };
 
@@ -196,16 +197,69 @@ const AKTIONEN_REGISTRY = {
   ],
 };
 
+// ============================================================
+//  n°191 — UNE DEMANDE DE CONFIRMATION A UNE DATE DE PÉREMPTION.
+//
+//  Mesuré en production (TEST 26) : sur une Schicht du 06.08 déjà passée ET
+//  marquée « NICHT DURCHGEFÜHRT », la notification « Neue Schicht zugewiesen —
+//  bitte bestätigen » gardait son bouton `✓ Bestätigen` actif et comptait dans
+//  « ZU ERLEDIGEN ». Le clic ne produisait RIEN — Verlauf à 381 entrées avant
+//  comme après. L'app refusait donc bien la confirmation tardive, mais EN
+//  SILENCE, derrière un bouton d'apparence active : une tâche que le
+//  Mitarbeiter ne pouvait jamais finir.
+//
+//  La règle existait déjà, à deux endroits : la carte du plan retire ses
+//  boutons sur une Schicht qui ne compte plus, et `relanceStufe` rend
+//  `stufe:"keine"` dès que `stundenBisStart < 0`, avec la phrase exacte que
+//  l'écran `Bestätigungen` montre au planificateur. Personne ne l'appliquait
+//  à la boîte du Mitarbeiter — deux lecteurs du même fait, un seul servi.
+//
+//  DÉCISION : on GARDE la notification et son texte, on retire les seules
+//  actions devenues impossibles. C'est ce que fait la maison partout ailleurs
+//  pour le PASSÉ (le plan garde la Schicht et retire ses boutons ;
+//  `Bestätigungen` garde la personne et explique). Retirer la notification
+//  entière est réservé à l'ANNULATION (`VERALTET_BEI_STORNO`) : une Schicht
+//  annulée n'a plus lieu d'être, une Schicht passée a bel et bien existé.
+//  « nommer ≠ condamner » : on n'efface pas l'histoire, on désarme le geste.
+// ============================================================
+/** Types dont l'action porte une échéance : ils demandent de se prononcer
+ *  AVANT la Schicht. Passé le jour, se prononcer n'a plus de sens. */
+export const FRIST_TYPEN = ["schicht_zuweisung", "schicht_aenderung"];
+/** Kinds d'action qui n'ont plus d'objet une fois le jour révolu. */
+const VERFALLENE_KINDS = ["bestaetigen", "ablehnen"];
+
+/** Le jour visé par la notification est-il RÉVOLU ?
+ *  Faux si le type n'a pas d'échéance, si le ciblage ne porte pas de jour, ou
+ *  si le weekTag est illisible — on ne désarme jamais sur une supposition.
+ *  Le jour MÊME reste ouvert : la Schicht peut commencer plus tard. */
+export function schichtVergangen(n, now = new Date()) {
+  if (!n || !FRIST_TYPEN.includes(n.typ)) return false;
+  const z = n.ziel || {};
+  const mo = montagVonWeekTag(z.weekTag);
+  const tag = Number(z.tag);
+  if (!mo || !Number.isInteger(tag) || tag < 0 || tag > 6) return false;
+  const d = new Date(mo); d.setDate(d.getDate() + tag); d.setHours(0, 0, 0, 0);
+  const heute = new Date(now); heute.setHours(0, 0, 0, 0);
+  return d < heute;
+}
+
 /** Handlungen contextuelles d'une notification, dans l'ordre d'affichage.
  *  Règles transverses appliquées après le registre :
  *   - repli « Öffnen » quand aucune action spécifique mais une cible existe
  *     (jamais de notif sans au moins une action tant qu'elle a un ziel) ;
  *   - §5 : une notif kritisch non accusée porte TOUJOURS un accusé (bestaetigen)
  *     — l'accusé de lecture obligatoire n'est jamais perdu ;
- *   - « Erinnerung » (snooze/repousse) sur toute notif encore à traiter ou non lue. */
-export function aktionenFuer(n) {
+ *   - « Erinnerung » (snooze/repousse) sur toute notif encore à traiter ou non lue ;
+ *   - n°191 : les actions à échéance tombent quand le jour est révolu. */
+export function aktionenFuer(n, opts) {
   if (!n) return [];
-  const out = (AKTIONEN_REGISTRY[n.typ] || []).map((a) => ({ ...a }));
+  let out = (AKTIONEN_REGISTRY[n.typ] || []).map((a) => ({ ...a }));
+  // Le jour est révolu : le geste tombe, le message reste. Placé AVANT les
+  // règles transverses pour que le repli « Öffnen » puisse encore s'appliquer
+  // (on désarme, on n'enferme pas) et que l'accusé §5 d'une notif kritisch
+  // reste garanti — accuser réception n'est pas confirmer une Schicht.
+  if (schichtVergangen(n, (opts && opts.now) || new Date()))
+    out = out.filter((a) => !VERFALLENE_KINDS.includes(a.kind));
   if (!out.length && n.ziel && (n.ziel.view || n.ziel.tab))
     out.push({ key: "open", label: "Öffnen", kind: "nav", prim: true, ziel: n.ziel });
   if (n.prioritaet === "kritisch" && !n.bestaetigt_am && !out.some((a) => a.kind === "bestaetigen"))

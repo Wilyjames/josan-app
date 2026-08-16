@@ -4850,3 +4850,100 @@ Et la décision de fond à prendre : **retirer** la notification (comme au Storn
 ou **garder le message en retirant les boutons** — la maison a déjà la phrase
 toute prête côté planificateur, et « nommer ≠ condamner » plaide pour la
 seconde.
+
+### TEST 26 — **DÉFAUT n°191, CORRIGÉ**
+
+**CAUSE, famille (iii)** — rappel : `aktionenFuer(n)` décidait à partir du seul
+type et ignorait l'échéance, alors que la règle existait à DEUX endroits (la
+carte du plan retire ses boutons ; `relanceStufe` rend `stufe:"keine"` dès
+`stundenBisStart < 0`). Deux lecteurs du même fait, un seul servi.
+
+**DECISION — garder, désarmer, DIRE.** On conserve la notification et son
+texte, on retire les seules actions devenues impossibles, et on affiche la
+phrase que la maison montre déjà au planificateur. Retirer la notification
+entière reste réservé à l'ANNULATION (`VERALTET_BEI_STORNO`) : une Schicht
+annulée n'a plus lieu d'être, **une Schicht passée a bel et bien existé** —
+« nommer ≠ condamner » vaut aussi pour l'histoire. **Aucune chaîne nouvelle** :
+la phrase est celle de `relanceStufe`, déjà traduite ×5 (I6 sans travail).
+
+**LE DÉTOUR QUI A COÛTÉ LE PLUS, et pourquoi il valait la peine.** La
+notification ne porte pas de date — seulement `weekTag` + `tag`. Il fallait
+donc l'inverse de `weekTagFor`, qui **n'existait pas**. Écrit dans
+`lib/dates.js` (la maison des dates) et NON chez l'appelant, parce qu'un
+weekTag porte l'année du **DIMANCHE** : sur « 28.12-03.01.27 » le lundi tombe
+en 20**26**. C'est le piège de date payé au n°188 ; il est mesuré en ⑤, avec
+l'aller-retour `weekTagFor(montagVonWeekTag(x)) === x`.
+
+**Portée volontairement étroite** — trois garde-fous, chacun mesuré :
+  · le jour MÊME reste ouvert (la Schicht peut commencer plus tard) ;
+  · un weekTag illisible ou un ciblage sans jour ne désarment RIEN — jamais
+    sur une supposition ;
+  · le repli « Öffnen » s'applique après le filtre : **on désarme sans
+    enfermer**, la Schicht reste consultable.
+
+**DEUX FAUX-VERTS ATTRAPÉS DANS MON PROPRE BANC**, écrits parce qu'ils comptent :
+  1. ⑩ attendait « aucun `bestaetigen` » sur `schicht_aenderung`. Rouge — et
+     c'est le BANC qui avait tort : ce type est `prioritaet:"kritisch"`, donc
+     la règle §5 réinstalle l'accusé de lecture après le filtre. **Le même
+     `kind` recouvre deux gestes** : se prononcer sur une Schicht (qui doit
+     tomber) et accuser réception (qui ne le doit jamais). On mesure donc les
+     CLÉS, pas le kind.
+  2. Réécrit, ⑩ vérifiait `.not.toContain("ok")` — or la clé réelle du
+     registre est `"best"`. Il serait passé **sans le correctif**. Relu dans le
+     source et corrigé, avec en prime l'assertion inverse (avant le jour de la
+     Schicht, `"best"` EST là) : c'est elle qui prouve que le test mesure.
+
+**UN TROISIÈME PIÈGE, dans un banc EXISTANT** — et c'est le plus instructif des
+trois. La suite complète est passée au rouge sur `audit.storno-notifs` ⑧, qui
+affirme « c'est bien la demande de confirmation qui portait les boutons
+actifs ». Son `ZIEL` vise le mercredi **12.08.26** : écrit quand cette semaine
+était encore devant, il est devenu faux le jour où elle est passée — puisque
+les actions à échéance tombent désormais. **Le banc avait raison sur le fond et
+tort sur sa date.** Corrigé en figeant le « maintenant » au sein de la semaine
+visée (mardi 11.08). Un banc qui change de verdict avec le calendrier ne mesure
+pas une structure : il mesure la date du jour. C'est la même famille que la
+LEÇON 97 (compter des occurrences dans un fichier entier).
+
+Et une note de méthode : `exit.txt` affichait `VITEST_EXIT=0` alors que la
+suite tournait encore — c'était le contenu de l'exécution PRÉCÉDENTE. Relu
+après la notification de fin, il disait 1. Le code de sortie ne se lit qu'une
+fois la commande terminée, et jamais à travers un fichier qu'on vient de
+consulter trop tôt.
+
+**RE-MESURE en production**, chunk `index-DzXTr7wl.js` vérifié chargé (deux
+rechargements, comme toujours). Boîte de `T14-MA-B`, notification de la Schicht
+du 06.08 :
+
+    AVANT : Neue Schicht zugewiesen · T14-BAU-PRAESENZ — bitte bestätigen.
+            [✓ Bestätigen] [✕ Ablehnen] [⏰ Erinnerung]
+
+    APRÈS : Neue Schicht zugewiesen · T14-BAU-PRAESENZ — bitte bestätigen.
+            ⌛ Schicht liegt in der Vergangenheit — nur der Einsatzleiter
+               kann noch nachtragen
+            [Öffnen] [⏰ Erinnerung]
+
+Le geste tombe, la phrase apparaît, **le message d'origine reste** (l'histoire
+n'est pas effacée), et le repli « Öffnen » prend le relais — on désarme sans
+enfermer, exactement ce que mesure ⑬.
+
+**NON-RÉGRESSION, sur la même boîte** : les notifications de `P-TEST17-STORNO`,
+dont les Schichten sont au 20.08 (à venir), gardent TOUS leurs boutons —
+`[✓ Neu bestätigen] [✕ Ablehnen]` et `[✓ Bestätigen] [✕ Ablehnen]`. Le
+correctif ne touche que le passé.
+
+Chaîne : lint LINT_EXIT=0 · vitest **452 fichiers / 7195 tests** VITEST_EXIT=0 ·
+deploy DEPLOY_EXIT=0 · re-mesuré en prod, avec la non-régression au même écran.
+
+**VERDICT TEST 26 : DÉFAUT n°191 — CORRIGÉ.**
+
+LEÇON 102 — **un bouton qui ne fait rien est pire qu'un bouton absent.** L'app
+appliquait déjà la bonne règle : elle refusait la confirmation tardive. Ce
+qu'elle ne faisait pas, c'est le DIRE — et le geste offert faisait croire au
+contraire. Devant tout refus silencieux, demander : qu'est-ce que l'écran
+laisse espérer pendant ce temps ?
+
+LEÇON 103 — **un banc qui dépend de l'horloge finit par mentir.** Le banc du
+S-077 a viré au rouge non parce que le code avait changé de sens, mais parce
+qu'une date de test était devenue du passé. Figer le « maintenant » n'est pas
+un contournement : c'est la seule façon de mesurer une structure plutôt qu'un
+calendrier.

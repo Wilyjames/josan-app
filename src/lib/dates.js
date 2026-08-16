@@ -9,6 +9,27 @@ const dateTagLabel=(d)=>d instanceof Date&&!isNaN(d)?`${String(d.getDate()).padS
 export function dateLabel(d){return d instanceof Date&&!isNaN(d)?d.toLocaleDateString(activeLocale(),{day:"2-digit",month:"2-digit",year:"2-digit"}):"";}
 export function isoDay(d){return d instanceof Date?`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`:"";}
 export function weekTagFor(mon){const e=new Date(mon.getTime()+6*86400000);return `${dateTagLabel(mon).slice(0,5)}-${dateTagLabel(e)}`;}
+// ------------------------------------------------------------
+//  n°191 — L'INVERSE DE `weekTagFor`, ET LE PIÈGE QU'IL PORTE.
+//
+//  Un weekTag s'écrit « 17.08-23.08.26 » : jour+mois du LUNDI, puis
+//  jour+mois+ANNÉE du DIMANCHE. L'année est donc celle de la FIN de semaine,
+//  pas celle du lundi. Sur « 28.12-03.01.27 » le lundi tombe en 20**26** —
+//  lire 2027 décale la semaine d'un an entier, en silence. C'est le piège de
+//  date payé au n°188, et la seule raison pour laquelle cette fonction vit
+//  ICI, dans la maison des dates, plutôt que recopiée chez son appelant.
+//
+//  Règle : si le mois du lundi est APRÈS celui du dimanche, la semaine est à
+//  cheval sur le Nouvel An et le lundi appartient à l'année précédente.
+//  Rend une Date locale à minuit — comme `dayDate` — ou null.
+// ------------------------------------------------------------
+export function montagVonWeekTag(tag){
+  const m=/^(\d{1,2})\.(\d{1,2})-(\d{1,2})\.(\d{1,2})\.(\d{2})$/.exec(String(tag||"").trim());
+  if(!m)return null;
+  const tagMo=Number(m[1]),monMo=Number(m[2]),monSo=Number(m[4]),jahrSo=2000+Number(m[5]);
+  const jahrMo=monMo>monSo?jahrSo-1:jahrSo;
+  const d=new Date(jahrMo,monMo-1,tagMo);
+  return isNaN(d)||d.getMonth()!==monMo-1?null:d;}
 export function weekLabel(w){const m=revDate(w.monday),e=m?new Date(m.getTime()+6*86400000):null;
   const range=m&&e?`${m.toLocaleDateString(activeLocale(),{day:"2-digit",month:"2-digit"}).replace(/\.$/,"")}-${e.toLocaleDateString(activeLocale(),{day:"2-digit",month:"2-digit",year:"2-digit"})}`:w.tag;
   return `${tt("KW")} ${m?String(isoWeek(m)).padStart(2,"0"):"?"} · ${range}`;}

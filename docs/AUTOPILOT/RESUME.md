@@ -1,9 +1,26 @@
 # CAPSULE — reprise immediate
 
 phase : P1 (TESTS 1..100)
-cursor : **TEST 26 — CONFIRMATION TARDIVE** : defaut MESURE, **a corriger en premier**
-nextN : **n191** (ce sera le defaut du TEST 26)
-TEST 25 : CLOS, 5 clauses sur 5, aucun defaut.
+cursor : **TEST 27** (prochain a jouer — charger le Wortlaut depuis la spec)
+nextN : n192
+TEST 25 : CLOS, 5/5, aucun defaut. TEST 26 : CLOS, **defaut n191 corrige**.
+
+## n191 — ce qui a ete fait (TEST 26)
+
+Une demande de confirmation survivait a sa Schicht : bouton `✓ Bestaetigen`
+actif sur une Schicht du 06.08 passee, clic sans aucun effet (Verlauf 381
+avant / 381 apres), et la notification comptee dans « ZU ERLEDIGEN ».
+Corrige : `schichtVergangen(n, now)` + filtre dans `aktionenFuer`, et l ecran
+affiche la phrase que la maison montre deja au planificateur.
+
+**Nouvelle brique reutilisable** : `montagVonWeekTag(tag)` dans `lib/dates.js`
+— l inverse de `weekTagFor`. ATTENTION, c est elle qui porte le piege : un
+weekTag ecrit l annee du **DIMANCHE**, donc « 28.12-03.01.27 » a son lundi en
+2026. Toute lecture de weekTag doit passer par la, jamais par un parsing local.
+
+Garde-fous mesures : le jour MEME reste ouvert · un weekTag illisible ou un
+ciblage sans jour ne desarment RIEN · le repli « Oeffnen » survit (on desarme
+sans enfermer) · l accuse §5 d une notif kritisch survit (accuser ≠ confirmer).
 
 ## A FAIRE EN PREMIER — corriger le defaut du TEST 26 (n191)
 
@@ -71,6 +88,21 @@ STORNIERT reste exclu.
 annules » a montre « Kein Material erfasst » — ce qui est CORRECT (le seul
 materiel de la semaine est sur le mercredi annule) mais **ne separe pas les
 deux causes**. A rejouer avec du materiel sur un jour NON annule.
+
+## TEST 27 — deja une piste, mesuree au TEST 25
+
+Wortlaut : « Confirme la semaine entiere d un coup. Chaque jour est traite
+**individuellement dans le Verlauf** ; les jours inconfirmables sont **nommes**. »
+
+Or la confirmation de semaine de `T14-MA-B` a produit **UNE SEULE** ligne :
+
+    🟢 Bestaetigung · woche bestaetigt · 16.08.2026, 14:40
+       👤 T14-MA-B · — → bestaetigt · tag: 17.08-23.08.26 · name: T14-MA-B
+
+sans `schichtKey`, alors que la confirmation par la CARTE (T4-MA-STORNO) avait
+ecrit « schicht bestaetigt · schichtKey: b2:t3:p0 ». A verifier a l ecran : le
+Wortlaut demande une trace PAR JOUR, pas une trace de semaine. Et « les jours
+inconfirmables sont nommes » rejoint directement le n191.
 
 ## PISTES OUVERTES, non etablies (P4) — a jouer, pas a croire
 
