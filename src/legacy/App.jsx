@@ -7241,7 +7241,13 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
   const roleKonten=(konten||[]).filter(p=>p.role==="disposition");
   const mine=(p)=>!!(account?.email&&p.email&&p.email.toLowerCase()===account.email.toLowerCase());
   const inviteRole=async()=>{if(!nrEmail)return toast&&toast("E-Mail eingeben","warn");
-    setBusyK("role");try{const result=await callAdmin({action:"invite",email:nrEmail.trim(),role:"disposition",drole:nrRole,redirectTo:location.origin});
+    const ziel=nrEmail.trim();
+    setBusyK("role");try{const result=await callAdmin({action:"invite",email:ziel,role:"disposition",drole:nrRole,redirectTo:location.origin});
+      // n°169 — ACCORDER un accès est l'acte le plus lourd de toute l'app :
+      // il crée un droit d'entrer, avec un rôle. Il ne laissait aucune trace.
+      await logEreignis({domaene:"zugaenge",aktion:"zugang_eingeladen",
+        akteur:verlaufAkteur()?.name||"",rolle:verlaufAkteur()?.rolle||"",
+        vorher:"kein Zugang",nachher:nrRole,details:{email:ziel,rollen:nrRole}});
       toast&&toast(result?.delivery==="smtp_accepted"
         ? tt("Einladung an den E-Mail-Server übergeben. Bitte auch den Spam-Ordner prüfen.")
         : tt("Einladung gesendet"));
@@ -7323,7 +7329,14 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
     if(mine(rollenEdit)&&!rollenSel.some(r=>r==="master"||r==="chefin"))
       return toast&&toast(tt("Du musst Administrator oder Geschäftsführung behalten, sonst verlierst du den Zugang."),"warn");
     setBusyK(rollenEdit.id);
-    try{await callAdmin({action:"setDroles",userId:rollenEdit.id,droles:rollenSel});
+    const ziel=rollenEdit, alt=droleListe(rollenEdit).join(", ");
+    try{await callAdmin({action:"setDroles",userId:ziel.id,droles:rollenSel});
+      // n°169 — changer les rôles de quelqu'un change ce qu'il peut VOIR et
+      // ÉCRIRE dans toute l'app. L'ancien et le nouvel état, tous les deux.
+      await logEreignis({domaene:"zugaenge",aktion:"rollen_geaendert",
+        akteur:verlaufAkteur()?.name||"",rolle:verlaufAkteur()?.rolle||"",
+        ref:{userId:ziel.id},vorher:alt,nachher:rollenSel.join(", "),
+        details:{email:ziel.email||""}});
       toast&&toast(tt("Rollen gespeichert"));setRollenEdit(null);await loadKonten();}
     catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
 
@@ -7587,6 +7600,11 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
   const accOf=(m)=>(konten||[]).find(p=>p.mitarbeiter_id===m.id||(p.email&&m.email&&p.email.toLowerCase()===(m.email||"").toLowerCase()));
   const inviteMA=async(m)=>{if(!m.email)return toast&&toast("Zuerst E-Mail eintragen","warn");
     setBusyK(m.id);try{const result=await callAdmin({action:"invite",email:m.email.trim(),role:"mitarbeiter",mitarbeiter_id:m.id,redirectTo:location.origin});
+      // n°169 — même acte, même trace : l'écran des Stammdaten invite aussi.
+      await logEreignis({domaene:"zugaenge",aktion:"zugang_eingeladen",
+        akteur:verlaufAkteur()?.name||"",rolle:verlaufAkteur()?.rolle||"",
+        ref:{mitarbeiter:m.name||m.id},vorher:"kein Zugang",nachher:"mitarbeiter",
+        details:{email:m.email.trim(),rollen:"mitarbeiter"}});
       toast&&toast(result?.delivery==="smtp_accepted"
         ? "Einladung an den E-Mail-Server übergeben: "+m.email+" · Bitte auch den Spam-Ordner prüfen."
         : "Einladung gesendet an "+m.email);
@@ -7606,7 +7624,14 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
   const deleteAcc=async(acc)=>{if(!acc||!acc.id)return;
     if(!await frage({titel:tt("Login-Zugang dieser Person löschen?"),text:acc&&acc.email,
       details:tt("Der Mitarbeiter bleibt in der Liste, kann sich aber nicht mehr anmelden."),wort:tt("LÖSCHEN")}))return;
-    setBusyK(acc.email);try{await callAdmin({action:"delete",userId:acc.id});toast&&toast(tt("Zugang gelöscht"));await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
+    setBusyK(acc.email);try{await callAdmin({action:"delete",userId:acc.id});
+      // n°169 — l'écran des Stammdaten supprime aussi des accès : la trace
+      // ne peut pas dépendre de la porte par laquelle on est passé.
+      await logEreignis({domaene:"zugaenge",aktion:"zugang_geloescht",
+        akteur:verlaufAkteur()?.name||"",rolle:verlaufAkteur()?.rolle||"",
+        ref:{userId:acc.id},vorher:acc.email||"",nachher:"kein Zugang",
+        details:{email:acc.email||""}});
+      toast&&toast(tt("Zugang gelöscht"));await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
 
   return(<div>
     {isAdmin&&<Sec n="🎭" t="DEMO-MODUS" sub="Zeigt Beispiel-Daten zum Vorführen & Testen. Änderungen im Demo-Modus werden NICHT gespeichert und berühren die echten Daten nicht — nur Administrator & Geschäftsführung.">

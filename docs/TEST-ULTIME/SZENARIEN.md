@@ -1575,6 +1575,145 @@ Le sélecteur exige l'ATTRIBUT ; la propriété vaut « text » par défaut mêm
 attribut. Ma recherche de la règle « Sonntagszuschlag » n'a rien trouvé pendant
 deux essais pour cette seule raison. Chercher par propriété.
 
+---
+
+## TEST 10 — ZUGÄNGE (COMPTES DE CONNEXION) · 2026-08-16
+
+Ce TEST touche aux comptes de personnes réelles. J'ai joué tout ce qui se
+mesure sans toucher à un humain, et **écrit en réserve** — jamais contourné —
+ce qui exigerait une invitation réelle ou un mot de passe.
+
+**L'état, lu à l'écran** (« Mein Konto → TEAM & ROLLEN ») : onze accès. Le mien,
+actif, portant les quatorze rôles ; et **dix autres, tous désactivés**. Chacun a
+ses quatre boutons : ✎ Rollen · Reset · Aktivieren · Löschen. Les adresses
+e-mail ne sont pas reprises ici — leçon 34.
+
+| clause du Wortlaut | verdict |
+|---|---|
+| création d'un accès pour un Mitarbeiter | **RÉSERVE** — inviter envoie un e-mail à une personne réelle |
+| rôle serveur attribué | **PASS-JOUÉ** — 11 accès, rôles lus à l'écran, matrice appliquée |
+| suppression d'un accès — la personne reste, mais ne peut plus se connecter | **MOITIÉ JOUÉE** (voir ci-dessous) |
+| suppression définitive, avec le mot de confirmation | **PASS** — la boîte exige le mot `LÖSCHEN` et nomme la personne |
+| **le Verlauf de chaque changement d'accès** | **ÉCHEC** → défaut **n°169** |
+
+**« La personne reste dans les Stammdaten mais ne peut plus se connecter ».**
+La première moitié est vérifiée : les dix accès désactivés correspondent à des
+personnes toujours présentes dans les Stammdaten (69 Mitarbeiter, inchangés).
+La seconde moitié — « ne peut plus se connecter » — **n'est pas jouable ici** :
+il faudrait se connecter avec le compte d'un tiers, donc saisir un identifiant.
+**I1, sans exception.** Ce qui est établi par ailleurs : le n°165 a mesuré que
+l'écran refuse sur `aktiv === false` avec le message « Konto noch nicht
+freigeschaltet », et son banc le verrouille. C'est un INDICE solide, pas un
+PASS-JOUÉ, et c'est écrit comme tel.
+
+---
+
+## DÉFAUT n°169 — 2026-08-16 · « accorder un accès ne laissait aucune trace »
+
+IST, mesuré dans le journal de production (`state:eventlog`, 334 entrées) : le
+domaine `zugaenge` ne contient **que deux verbes** — `zugang_deaktiviert` (12
+fois) et `zugang_aktiviert`.
+
+Or l'écran porte **onze accès, chacun avec ses rôles**. Ces accès ont donc été
+invités et dotés de rôles : les actes ont eu lieu, et le journal n'en sait rien.
+« Pas trouvé » n'est pas « jamais fait » (P4) — ici, **les comptes eux-mêmes
+prouvent l'acte**.
+
+CAUSE, famille **(iii) — un déclencheur manquant**, doublée d'un **sweep
+incomplet**. Le défaut n°127 (13.08) portait exactement ce titre — « les actes
+sur les comptes ne laissaient aucune trace » — et il avait corrigé **trois**
+actes sur **un seul** des deux écrans. Restaient muets :
+
+| acte | écran | trace avant |
+|---|---|---|
+| **inviter un accès Disposition avec un rôle** | Mein Konto | ❌ aucune |
+| **changer les rôles d'un accès** | Mein Konto | ❌ aucune |
+| activer / désactiver | Mein Konto | ✓ |
+| supprimer l'accès | Mein Konto | ✓ |
+| réinitialiser le mot de passe | Mein Konto | ✓ |
+| **inviter un Mitarbeiter** | Stammdaten | ❌ aucune |
+| **supprimer un accès** | Stammdaten | ❌ aucune |
+| réinitialiser le mot de passe | Stammdaten | ✓ |
+
+**Quatre actes sur huit** — et parmi eux les deux plus lourds de toute
+l'application : *accorder un droit d'entrer*, et *changer ce que quelqu'un peut
+voir et écrire*. Dans une app dont tout le modèle de sécurité tient dans « le
+rôle vient du COMPTE », c'est précisément ce qu'un audit demanderait en premier.
+
+SWEEP : les **huit** appels `callAdmin({action:…})` qui MUTENT un compte,
+relevés un par un (tableau ci-dessus). Les quatre muets reçoivent leur trace
+dans le même commit ; le banc interdit désormais qu'un appel mutant existe sans
+`logEreignis` dans son propre gestionnaire — et compte les écrans : autant de
+traces `zugang_eingeladen` que d'appels `invite`, autant de `zugang_geloescht`
+que de suppressions. Une porte oubliée fera rougir le banc.
+
+FIX : quatre `logEreignis` posés sur la forme EXACTE du voisin qui faisait déjà
+bien (`toggleActive`) — acteur nommé et rôle séparés (leçon du n°128), domaine
+`zugaenge`, `vorher`/`nachher` renseignés. Pour les rôles, l'ancien état est
+capturé AVANT l'appel : après, il est perdu. Le secret n'entre jamais au
+Verlauf — cette règle-là était déjà juste et le banc la verrouille.
+
+Aucune nouvelle chaîne d'interface : les verbes du journal sont stockés bruts et
+affichés tels quels (I6 sans objet).
+
+---
+
+## DÉFAUT n°170 — 2026-08-16 · « le calendrier était une entrée cachée des bancs »
+
+Trouvé **sans le chercher**, et c'est ce qui le rend intéressant : à 02 h 17, en
+lançant la suite pour le n°169, elle est passée de **verte à rouge sans qu'une
+ligne de code produit ait bougé**. Huit tests, trois fichiers, tous autour du
+Vorschuss :
+
+> `Error: fällig erst im Lohn 2026-09 — ein früherer Abzug nimmt Geld, das noch
+> nicht fällig ist`
+> `AssertionError: expected '2026-10-15' to be '2026-09-15'`
+
+Le **produit avait raison**. La règle n°115 — « le 15 qui coupe » — veut qu'un
+Vorschuss accordé jusqu'au 15 inclus parte au salaire de CE mois, et accordé
+après, du mois SUIVANT. Le dépôt lit l'heure de la machine. À minuit, le monde a
+changé de côté de la règle ; les bancs, eux, écrivaient `"2026-09-15"` en dur et
+tenaient le mois de paie `2026-08` pour acquis.
+
+CAUSE, famille **(ii) — une valeur que personne ne lit** : **la date du jour
+décidait du résultat, et aucun banc ne la posait.** Une entrée que personne ne
+contrôle n'est pas une constante, c'est un tirage.
+
+Ce que ça coûtait, concrètement : la suite verte est la SEULE porte du
+déploiement (I5). Ce défaut la fermait donc tout seul, **du 16 à la fin de
+chaque mois, tous les mois** — sans que personne n'ait rien fait, et en
+accusant un code innocent. C'est le pire genre de rouge : celui qui apprend à
+ne plus croire ses bancs.
+
+SWEEP : les trois fichiers qui exercent cette règle, relevés par l'échec
+lui-même puis vérifiés un par un — `abzug-kappung.test.js`,
+`lauf500.familie10.test.js` (S238), `lauf500.querschnitt.test.js` (ACTE 7).
+Chacun reçoit une horloge POSÉE sur son bloc, et la rend à la fin. Le banc n°170
+compte les échéances écrites en dur : s'il en reste une dans un fichier sans
+horloge, il rougit.
+
+FIX : `vi.setSystemTime(2026-08-10)` sur les blocs concernés — la règle se
+mesure sur une date CHOISIE, jamais sur le jour où l'on passe. Rien du produit
+n'est touché : il n'avait pas tort.
+
+BANC n170 À DEUX ÉTAGES : **UNIT** (la règle sur les jours qui la coupent — le
+14, le 15 inclus, le 16, le 31 ; décembre qui passe à l'année suivante ; le
+reste écrêté qui part au 15 du mois d'après ; une date illisible qui ne fabrique
+pas d'échéance). **KETTE** (la vraie chaîne demande → décision sur le VRAI
+dépôt, jouée le 10 puis le 20 du même mois : deux échéances différentes, parce
+que c'est la règle qui le veut ; et la borne du 15 vérifiée des deux côtés. Puis
+les trois bancs voisins : chacun pose son horloge et la rend).
+
+LEÇON 39 — **un banc qui lit l'heure de la machine tire au sort.** Tout test
+dont le résultat dépend du JOUR où il tourne finira par mentir — et il mentira
+un jour choisi par personne, en accusant un code innocent. Poser l'horloge fait
+partie de poser la donnée.
+
+LEÇON 40 — **quand la suite rougit sans qu'on ait touché au produit, la première
+question n'est pas « qu'ai-je cassé ? » mais « qu'est-ce qui a changé dehors ? ».**
+Ici : la date. J'ai failli traiter ça comme un banc capricieux à contourner ;
+c'était un défaut à part entière, avec sa cause, son balayage et son banc.
+
 Ce qui a été LU dans `app:stammdaten` (à confronter à l'écran au prochain
 passage, P8 — une lecture du magasin n'est pas une preuve) : `verbrauch: 8`,
 `verbrauchBus: 12`, `preis: 2`, `zielStunden: 40` ; quatre règles de Zuschlag —

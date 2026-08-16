@@ -1,7 +1,8 @@
 PROTOCOL=v5.4
 PHASE=P1 (TESTS 1..100, ordre strict)
-CURSOR=TEST 10 — ZUGAENGE (comptes de connexion). TEST 9 est CLOS : ses six
-  clauses jouees a l'ecran, deux defauts trouves/corriges/deployes (n167, n168).
+CURSOR=TEST 10 — ZUGAENGE, en cours. Joue : l'etat des 11 acces (1 actif +
+  10 desactives), les roles, la boite de suppression definitive (mot LOESCHEN),
+  et le Verlauf -> defaut n169. Restent : voir NEXT_ACTION.
 STATUS=OK — session vivante (master, mode team), Wilfrid s'est reconnecte.
   ⚠ LECON A NE PAS REFAIRE : pour forcer le nouveau chunk j'ai desenregistre
   le service worker + vide les caches ; le panneau s'est ensuite rouvert sur
@@ -11,7 +12,7 @@ STATUS=OK — session vivante (master, mode team), Wilfrid s'est reconnecte.
   persiste, recharger DEUX fois avant d'envisager la purge.
 LAST_CLOSED=TEST 8 + defauts n167 (WhatsApp) et n168 (retrait) — n168 deploye
   et re-mesure ce tick
-NEXT_DEFECT=n169
+NEXT_DEFECT=n171
 LAST_COMMIT=voir git log (n168)
 LAST_BUILD=index-CCaTekr4.js (Version 5ce4ae9c) — verifie CHARGE a l'ecran.
   ⚠ un simple location.reload() NE SUFFIT PAS : le SW a resservi l'ancien
