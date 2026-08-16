@@ -5678,3 +5678,59 @@ geste de vérification, pas de recherche — que les trois autres sites sont
 apparus, dont la fiche de paie du salarié.
 
 **Suivant : TEST 30 — SAKRA.**
+
+---
+
+## TEST 30 — SAKRA : **OUVERT**, une clause jouée
+
+*« Teste le canal SAKRA de bout en bout : annonce, réception, réponse, délai,
+trace — et qui de l'équipe est SAKRA ce jour-là. »*
+
+**Le Wortlaut d'abord** (ce test se juge sur lui, pas sur mon idée du canal) :
+
+> « pour le baustelle ohne LN c'est au **sakra de la team** que le baustelle
+> Manager doit ecrire.. il ecrit a la **ganze team si et seulement si** dans la
+> team du baustelle il y a pas de Sakra »
+
+et, §16 : « le MA/Sakra doit **recevoir la réclamation comme une Anfrage
+traçable** et pouvoir y répondre (déposer le LN) depuis son profil ».
+
+**Où ça vit** : Menu > PLANUNG > **Leistungsnachweise**, onglets `Sakra-Kanal`
+et `Sakra-Qualität` (et le bouton `⏰ Fehlende anmahnen`).
+
+**Le canal, tel qu'il se présente** :
+
+> SAKRA-KANAL — GRUPPE MIT ALLEN SAKRAS UND BÜPS
+> « Gemeinsamer Kanal des LN-Managements mit allen, die einen Leistungsnachweis
+> tragen — Sakras UND BÜPs (325/350). Geschäftsführung, Administrator und
+> Teamleitung sind Mitglieder und können mitschreiben. »
+
+Membres lus à l'écran : ✅ LN-MANAGEMENT · 💼 GESCHÄFTSFÜHRUNG · 👑 ADMINISTRATOR
+· ⭐ `P-TEST13-ABR` *(keine Kontaktdaten)* · ⭐ `T4-MA-STORNO` *(keine
+Kontaktdaten)*. Le canal porte un message de TEST 16 déjà tracé, daté, épinglé,
+et adressable soit « An alle im Kanal » soit à **une** personne, avec rattachement
+à **une Baustelle**.
+
+**CLAUSE JOUÉE — le canal est bien GLOBAL, pas par semaine.** Mesure
+différentielle sur le sélecteur de semaine :
+
+    KW 33 · 10.08-16.08.26 -> 3 OHNE LN, autres Baustellen ... « 2 Sakras & BÜPs »
+    KW 34 · 17.08-23.08.26 -> 5 OHNE LN, autres Baustellen ... « 2 Sakras & BÜPs »
+
+Toute la page suit la semaine ; le compteur du canal, lui, ne bouge pas. Son
+titre dit « **ALLEN** Sakras und BÜPs » et c'est vrai. **PASS-JOUÉ.**
+
+**CE QUI RESTE, ET LA VRAIE QUESTION.** Un canal global ne répond PAS à la
+clause du Wortlaut, qui est un **ciblage par équipe** : « au sakra de la team…
+à toute l'équipe si et seulement s'il n'y en a pas ». Le canal est le lieu de la
+conversation ; l'annonce ciblée doit venir d'ailleurs — `⏰ Fehlende anmahnen`
+ou la Baustellenbox. **C'est là qu'il faut mesurer, et c'est là que le « si et
+seulement si » peut se casser.**
+
+**Non établi, à ne pas croire sur parole** : sur 60+ Mitarbeiter réels, le canal
+n'en compte que **2**, tous deux comptes de test. Ce n'est *pas* forcément un
+défaut — les vrais collaborateurs n'ont peut-être simplement pas les fonctions
+325/350. **À vérifier avant toute conclusion** : d'où le canal tire son
+appartenance (fonction dans les Stammdaten ? fonction portée sur une Schicht ?).
+Si c'est la fonction d'une Schicht, alors « tous les Sakras » dépend du plan
+chargé, et le mot « alle » redeviendrait douteux.

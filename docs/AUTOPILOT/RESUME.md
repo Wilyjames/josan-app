@@ -2,9 +2,38 @@
 
 phase : P1 (TESTS 1..100)
 cursor : **TEST 29 CLOS** (4/4, defaut n195 corrige, deploye, re-mesure).
-         **Prochain a jouer : TEST 30 — SAKRA.**
+         **TEST 30 — SAKRA : OUVERT, 1 clause jouee.**
 nextN : n196
 chunk en prod : `index-are4H_nh.js` · suite 456 fichiers / 7255 tests verts.
+
+## A FAIRE EN PREMIER — TEST 30, la clause qui decide
+
+Le Wortlaut : « pour le baustelle ohne LN c est **au sakra de la team** que le
+baustelle Manager doit ecrire.. il ecrit a la **ganze team si et seulement si**
+dans la team du baustelle il y a pas de Sakra ». C est un **ciblage par
+equipe** — le canal global n y repond pas.
+
+DEJA JOUE (ne pas refaire) : Menu > PLANUNG > **Leistungsnachweise** > onglet
+`Sakra-Kanal`. Le canal est **global** et son titre dit vrai : en passant de
+KW 33 a KW 34 toute la page change (3 -> 5 OHNE LN) mais « **2 Sakras & BÜPs** »
+ne bouge pas. Membres : LN-MANAGEMENT, GESCHAEFTSFUEHRUNG, ADMINISTRATOR,
+⭐ `P-TEST13-ABR`, ⭐ `T4-MA-STORNO` (les deux « keine Kontaktdaten »).
+
+LE GESTE SUIVANT :
+1. Bouton **`⏰ Fehlende anmahnen`** (onglet `Ohne LN (Zeitraum)`) — c est LUI
+   l « annonce ». Mesurer **qui** il vise : le Sakra de la team du chantier, ou
+   tout le monde ? Le « si et seulement si » est le point de rupture probable.
+2. Puis la **Baustellenbox ohne LN** : ses trois voies du Wortlaut (14) —
+   reclamer au Sakra / zuordnen depuis la base / selbst hochladen.
+3. Puis **reception** cote Mitarbeiter : la reclamation doit arriver comme une
+   **Anfrage tracable** a laquelle on repond en deposant le LN (Wortlaut 16).
+4. Enfin **delai** et **trace** (l onglet `Verlauf` du meme ecran).
+
+NON ETABLI, a ne pas croire : le canal ne compte que 2 membres sur 60+
+Mitarbeiter reels, tous deux des comptes de test. Ce n est peut-etre PAS un
+defaut. **Verifier d abord d ou vient l appartenance** (fonction dans les
+Stammdaten, ou fonction portee sur une Schicht ?). Si c est la Schicht, « alle »
+depend du plan charge et le mot devient douteux.
 
 ## PIEGE D INSTRUMENT DU JOUR — a relire avant de cliquer
 
