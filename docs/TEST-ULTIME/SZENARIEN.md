@@ -3432,3 +3432,21 @@ Kraftstoff · Fahrgemeinschaft · Unterkunft · notification au Mitarbeiter.
 **P-* EN COURS** : `P-TEST17-STORNO` (KW 34, Mi 19.08, avec un titre résiduel
 sur le lundi posé par le bouton « Baustelle ») reste en place pour la suite du
 TEST 17. À supprimer en fin de test, dialogue « LÖSCHEN ».
+
+**③ LOHN — PASS-JOUÉ.** Écran `Lohn (automatisch)` › `Lohn-Monat`,
+`PRÜFASSISTENT · 2026-08` :
+
+    247,50 €  Brutto gesamt      7.5 h  Stunden
+    👤 T4-MA-STORNO  · 1 PUNKT(E) · PRÜFEN
+       « 1 Schicht(en) mit Stunden, aber ohne Durchführungs-Nachweis »
+
+7.5 h = **une seule** Schicht — celle du dimanche 16.08 (08:00-16:00). La
+Schicht du mercredi 19.08 que je viens de storner n'y figure pas, pas plus que
+le mardi 11.08 et le samedi 15.08 (stornierte) ni le lundi 10.08
+(Ausfallschicht unbezahlt). L'annulation ne produit donc **aucun salaire**, et
+le mois ne compte que ce qui a compté.
+
+À noter au passage, et c'est un bon point : l'écran ne se contente pas de
+totaliser, il **signale ce qui cloche** — « 1 Schicht mit Stunden, aber ohne
+Durchführungs-Nachweis » — sans rien changer de lui-même (« Nichts wird
+automatisch geändert »).
