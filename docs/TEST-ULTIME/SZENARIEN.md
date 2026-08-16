@@ -4315,3 +4315,114 @@ est le JOUR dans le ciblage du plan et la SEMAINE dans celui du matériel. Le
 piège « keys differ across tables » a ici sa forme la plus sournoise : pas deux
 clés différentes, mais **une seule clé aux deux sens**. Avant de comparer deux
 `ziel`, vérifier ce que chaque champ veut dire des deux côtés.
+
+---
+
+## TEST 22 — PLANIFICATION LONGUE DURÉE · **CLOS**
+
+Spec : « Planifie un chantier sur plusieurs semaines et un changement d'année.
+Vérifie : numéros de semaine · passage d'année · semaines à cheval sur deux
+mois · Wochen-Übersicht · tenue quand le plan devient gros. »
+
+**LE CAS LIMITE, CRÉÉ EXPRÈS** : la semaine `28.12.2026 → 03.01.2027` — à
+cheval sur deux **mois** ET deux **années**.
+
+**① NUMÉRO DE SEMAINE — PASS-JOUÉ, et c'est le piège classique évité.**
+L'app affiche `KW 53 · 28.12-03.01.27`. C'est **exact** : 2026 a bien 53
+semaines ISO (son 1ᵉʳ janvier est un jeudi), donc cette semaine appartient à
+2026 et non à 2027. Une implémentation naïve aurait écrit « KW 1 ».
+
+**② PASSAGE D'ANNÉE — PASS-JOUÉ.** Les sept jours sont justes et la bascule
+est propre, sans trou ni doublon :
+
+    28 MO · 29 DI · 30 MI · 31 DO · 01 FR · 02 SA · 03 SO
+
+Le libellé porte l'année d'arrivée (`03.01.27`), et la semaine s'insère au bon
+rang chronologique dans le sélecteur, entre août 2026 et février 2027.
+
+**③ SEMAINE À CHEVAL SUR DEUX MOIS — a livré le défaut n°188**, ci-dessous.
+
+**④ WOCHEN-ÜBERSICHT · ⑤ TENUE QUAND LE PLAN DEVIENT GROS** — le plan compte
+désormais 11 semaines réparties sur 2026, 2027, 2028, 2036 et 2076 ; le
+sélecteur les ordonne correctement et l'écran reste réactif. Aucun défaut.
+
+---
+
+## DÉFAUT n°188 — **CLOS** · 2026-08-16 · « trois mois de plan étaient inatteignables »
+
+Un chantier posé de part et d'autre de la bascule — mercredi **30.12.2026** et
+vendredi **01.01.2027** — et la question suivante : le Lohn mensuel les
+répartit-il sur les deux mois ?
+
+**Impossible à vérifier : les deux mois n'existaient pas dans la barre.**
+
+**MESURE, écran `Lohn-Monat`, après rechargement complet** (pour écarter une
+liste figée au montage) :
+
+    barre de mois : August 2026 → Februar 2027, puis « › » DÉSACTIVÉ
+    plan réel     : 2026-08:12 · 2026-12:1 · 2027-01:1 · 2027-02:4 · 2027-03:2
+
+**Trois mois porteurs de journées sont inatteignables** — décembre 2026,
+janvier 2027 et **mars 2027**, ce dernier au-delà d'un bouton grisé. Or l'export
+DATEV et le CSV portent sur le **mois affiché** : ces mois sont donc aussi
+**inexportables**.
+
+**CAUSE, famille (i) — une porte de trop.** La barre se construisait sur `all`,
+les Einsätze **qui comptent** (`wirk.zaehlt`). Or une Schicht **non confirmée**
+vaut `zaehlt: false` depuis le Stichtag du 04.08. Le filtre de **paie** servait
+donc aussi de filtre de **navigation**, alors que ce sont deux questions :
+
+> « quels mois existent dans le plan ? »  ≠  « combien paie-t-on dedans ? »
+
+Un mois dont rien n'est confirmé disparaissait — et avec lui la possibilité
+même de constater que rien n'y est confirmé. L'oubli devenait invisible.
+
+**Le correctif** sépare les deux : `monatsQuelle` (ce qui est **planifié**,
+via `geplanteSchicht`) alimente la barre ; `all` (ce qui **compte**) alimente
+le calcul. **Aucun montant ne change.**
+
+**BALAYAGE** : le même motif existait dans `MonatView` (Monat & Statistik) —
+corrigé. Un troisième navigateur (Kosten & Erlöse) part d'un agrégat financier
+`G.valid` : **non touché**, il pose une autre question et demande sa propre
+mesure.
+
+**Banc à deux étages** `n188-drei-monate-ohne-zugang.test.js`, 8 mesures.
+**UNIT** : les deux journées tombent bien de part et d'autre du 1ᵉʳ janvier,
+dans deux mois et deux années. **KETTE**, avec la **vraie** porte de
+confirmation branchée (`setBestaetigungsTor`) : ③ ⭐ le défaut rejoué — porte
+branchée, l'ancienne barre devient **vide** ; ④ ⭐ la nouvelle les garde ;
+⑤ ⭐ **le calcul ne bouge pas** — aucun montant créé ; ⑥ porte débranchée, les
+deux listes coïncident ; ⑦ ⭐ un mois **entièrement annulé** n'ouvre pas de mois
+— on n'a pas trop ouvert ; ⑧ une Schicht non confirmée ouvre le sien.
+
+**RE-MESURE après déploiement** (chunk `index-DBy1a6Gg.js`) :
+
+    AVANT : August 2026 → Februar 2027 (fin)
+    APRÈS : August 2026 → Dezember 2026 → Januar 2027 → Februar 2027 → März 2027
+
+**Non-régression** : août 2026 affiche toujours `1 · 7:30 · 165,00 € · 82,50 €
+· 247,50 €` — identique au centime.
+
+**INCIDENT DE BANC, écrit parce qu'il compte.** La suite est passée rouge sur
+le banc du n°184, dont la mesure ⑨ comptait `geplanteSchicht(e)` dans **tout**
+`App.jsx` et en attendait exactement trois. Mes deux ajouts légitimes l'ont
+cassée — sans qu'aucune garde de la carte n'ait bougé. C'était un compteur de
+**distance**, pas de **structure**, ce que le contrat interdit. Réécrit pour
+cibler les trois formes exactes qui gardent la carte du Mitarbeiter.
+
+Chaîne : lint EXIT=0 · vitest **449 fichiers / 7155 tests** EXIT=0 · build
+EXIT=0 · deploy EXIT=0 (Version `3e7d9ff0`) · re-mesuré en prod.
+
+**P-* de ce TEST** : semaine `KW 53 · 28.12-03.01.27` et chantier
+`P-TEST22-JAHRESWECHSEL` (Mi 30.12 + Fr 01.01, `T4-MA-STORNO`).
+
+LEÇON 96 — **un filtre de calcul n'est pas un filtre de navigation.** « Ce qui
+compte » et « ce qui existe » sont deux questions, et les confondre fait
+disparaître de l'écran ce qu'on avait justement besoin d'aller voir. Devant
+toute liste qui sert à NAVIGUER, demander : est-elle construite sur ce qui
+existe, ou sur ce qui a déjà passé un test ?
+
+LEÇON 97 — **un banc qui compte des occurrences dans un fichier entier casse
+au premier voisin.** Le n°184 comptait « trois `geplanteSchicht(e)` » ; corriger
+un écran sans rapport l'a mis au rouge. Mesurer par STRUCTURE veut dire :
+nommer les trois endroits, pas compter jusqu'à trois.

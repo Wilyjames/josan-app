@@ -100,8 +100,21 @@ describe("n°184 · KETTE — les trois actions de la carte lisent le statut", (
     expect(CODE.includes('statusWirkung'), "le rendu du statut reste en place").toBe(true);
   });
 
-  it("⑨ ⭐ trois gardes, et pas une de plus : le compte est vérifié", () => {
-    const n = (CODE.match(/geplanteSchicht\(e\)/g) || []).length;
-    expect(n, "bloc LN + Problem + Kann nicht").toBe(3);
+  it("⑨ ⭐ les trois gardes DE LA CARTE, et pas une de plus", () => {
+    // Compter `geplanteSchicht(e)` dans TOUT le fichier serait un compteur de
+    // distance, pas de structure : le n°188 a légitimement ajouté la même
+    // règle ailleurs (la barre des mois du Lohn), et ce banc est devenu rouge
+    // sans qu'aucune garde de la carte n'ait bougé. On compte donc les TROIS
+    // formes précises qui gardent la carte du Mitarbeiter.
+    const gardes = [
+      "if(!darfLn||!geplanteSchicht(e))return null;",
+      '{geplanteSchicht(e)&&<button className="btn-problem" onClick=',
+      '{geplanteSchicht(e)&&<button className="btn-problem" style=',
+    ];
+    for (const g of gardes)
+      expect(CODE.includes(g), `garde manquante : ${g.slice(0, 46)}…`).toBe(true);
+    // et aucune quatrième garde ne s'est glissée dans la carte
+    const inDerKarte = (CODE.match(/geplanteSchicht\(e\)\)?&&<button className="btn-problem"/g) || []).length;
+    expect(inDerKarte, "deux boutons gardés, pas trois").toBe(2);
   });
 });

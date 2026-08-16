@@ -4577,7 +4577,10 @@ function FuelSec({week,sd,drole,setStammdaten,anfragen}){
 function MonatView({data,ist}){
   const sd=data.stammdaten;
   const all=useMemo(()=>allEinsaetze(data).map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date&&e.wirk.zaehlt),[data]);
-  const months=useMemo(()=>[...new Set(all.map(e=>monthKey(e.date)))].sort(),[all]);
+  // n°188 — meme motif qu au Lohn-Monat : la barre des mois se construit sur
+  // ce qui est PLANIFIE, le calcul reste sur ce qui COMPTE.
+  const monatsQuelle=useMemo(()=>allEinsaetze(data).map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date&&geplanteSchicht(e)),[data]);
+  const months=useMemo(()=>[...new Set(monatsQuelle.map(e=>monthKey(e.date)))].sort(),[monatsQuelle]);
   const[mk,setMk]=useState(()=>{const cur=monthKey(new Date());return months.includes(cur)?cur:(months[0]||cur);});
   const[mode,setMode]=useState("monat");
   useEffect(()=>{if(months.length&&!months.includes(mk))setMk(months[0]);},[months.join("|")]);
@@ -6478,7 +6481,31 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
   const[nurOk,setNurOk]=useState(false);
   const all=useMemo(()=>allEinsaetze(data).map(e=>({...e,date:dayDate(e.monday,e.tag)}))
     .filter(e=>e.date&&e.wirk.zaehlt),[data]);
-  const months=useMemo(()=>[...new Set(all.map(e=>monthKey(e.date)))].sort(),[all]);
+  // ============================================================
+  //  TEST 22 · DEFAUT n°188 — TROIS MOIS DE PLAN ETAIENT INATTEIGNABLES.
+  //
+  //  Le navigateur de mois se construisait sur `all`, c est-a-dire sur les
+  //  Einsaetze QUI COMPTENT (`wirk.zaehlt`). Or une Schicht NON CONFIRMEE
+  //  vaut `zaehlt:false` depuis le Stichtag du 04.08. Consequence : un mois
+  //  dont AUCUNE Schicht n est confirmee disparait de la barre — on ne peut
+  //  meme pas y aller pour constater qu il n y a rien.
+  //
+  //  Mesure du 16.08, ecran Lohn-Monat, apres rechargement complet :
+  //      barre : August 2026 -> Februar 2027, puis « › » DESACTIVE
+  //      plan  : 2026-08:12 · 2026-12:1 · 2027-01:1 · 2027-02:4 · 2027-03:2
+  //  Decembre 2026, janvier 2027 et mars 2027 portent des journees et sont
+  //  inatteignables — donc aussi inexportables, l export DATEV/CSV portant
+  //  sur le mois AFFICHE.
+  //
+  //  CAUSE, famille (i) — une porte de trop : le filtre de PAIE servait
+  //  aussi de filtre de NAVIGATION. Ce sont deux questions differentes :
+  //  « quels mois existent dans le plan » et « combien paie-t-on dedans ».
+  //  Le calcul garde `wirk.zaehlt` — aucun montant ne change ; seule la
+  //  liste des mois s appuie desormais sur ce qui est PLANIFIE.
+  // ============================================================
+  const monatsQuelle=useMemo(()=>allEinsaetze(data).map(e=>({...e,date:dayDate(e.monday,e.tag)}))
+    .filter(e=>e.date&&geplanteSchicht(e)),[data]);
+  const months=useMemo(()=>[...new Set(monatsQuelle.map(e=>monthKey(e.date)))].sort(),[monatsQuelle]);
   const[mk,setMk]=useState(()=>{const c=monthKey(new Date());return months.includes(c)?c:(months[months.length-1]||c);});
   useEffect(()=>{if(months.length&&!months.includes(mk))setMk(months[months.length-1]);},[months.join("|")]);
   const[open,setOpen]=useState({});
