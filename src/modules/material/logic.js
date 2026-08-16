@@ -958,6 +958,34 @@ export function materialEngpass(inventar, bewegungen, weeks, { now = new Date() 
   const geplant = {};
   for (const v of materialVerlauf(weeks)) {
     if (!v.name || !v.baustelle) continue;
+    // ============================================================
+    //  TEST 17 · DÉFAUT n°182 — LE BESOIN D'UNE SCHICHT ANNULÉE
+    //  ALARMAIT ENCORE SUR LE STOCK.
+    //
+    //  Mesuré en production le 16.08, écran Material, KW 34, avec la même
+    //  ligne dans les DEUX états de la Schicht `P-TEST17-STORNO` :
+    //
+    //      Schicht planifiée : « Lagerbestand reicht nicht … »
+    //                          P-TEST17-MATERIAL · geplant 3
+    //      Schicht STORNIERT : « Lagerbestand reicht nicht … »
+    //                          P-TEST17-MATERIAL · geplant 3   ← IDENTIQUE
+    //
+    //  Seul le compteur voisin bougeait (« MATERIAL-AUSGANG ANNULLIERT »
+    //  2 → 3). La pénurie, elle, réclamait du stock pour un chantier qui
+    //  n'a pas lieu — et c'est sur cette liste qu'on commande.
+    //
+    //  CAUSE, famille (ii) — une valeur que personne ne lit. `materialVerlauf`
+    //  pose `dayStatus` sur CHAQUE ligne, et la maison a même écrit la
+    //  fonction qui la juge : `keinMaterialAusgang` — « vaut pour TOUS les
+    //  Ausfall, y compris BEZAHLT : la Schicht est payée, mais personne n'est
+    //  allé sur le chantier, donc aucun matériel n'en sort ». Trois lecteurs
+    //  l'appliquaient déjà (stornoMaterial, la pré-saisie d'Ausgabe « Bloc
+    //  23 », le radar de sortie). Celui-ci, le quatrième, ne la lisait pas.
+    //
+    //  Troisième fois de la campagne que deux lecteurs de la MÊME donnée
+    //  divergent (n°177 ruheVerstoesse/arbzgMap, n°180 maPlanbar/laeuftAbListe).
+    // ============================================================
+    if (keinMaterialAusgang(v.dayStatus)) continue;
     const ende = baustelleEnde(weeks, v.baustelle);
     if (ende && ende < now) continue; // chantier passé → pas d'alerte
     const k = `${normName(v.name)}|${normName(v.baustelle)}`;

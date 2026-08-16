@@ -3450,3 +3450,99 @@ le mois ne compte que ce qui a compté.
 totaliser, il **signale ce qui cloche** — « 1 Schicht mit Stunden, aber ohne
 Durchführungs-Nachweis » — sans rien changer de lui-même (« Nichts wird
 automatisch geändert »).
+
+**④ LEISTUNGSNACHWEIS — PASS-JOUÉ.** Écran `Leistungsnachweise`, **KW 34 ·
+17.08-23.08.26** (la semaine de la Schicht annulée), liste dépliée :
+
+    🚨 3 Schicht(en) OHNE Leistungsnachweis  → Ohne LN (Zeitraum)
+    🚨 3 Schicht(en) ohne LN in ANDEREN Wochen · 03.08-09.08.26 · 10.08-16.08.26
+    GEARBEITET, ABER VON KEINEM LN GEDECKT
+       🚧 T18-BAU-KRANK — 2 erfolgreiche Schicht(en), 0 h ohne LN
+
+`P-TEST17-STORNO` **n'apparaît nulle part** sur cet écran, alors que les deux
+autres chantiers de la MÊME semaine — `T18-BAU-KRANK` et `T18-BAU-NACH-KRANK` —
+y figurent. Contrôle différentiel (P5) satisfait : une Schicht annulée ne
+réclame aucun Leistungsnachweis, et ce silence n'est pas celui d'un écran vide.
+
+---
+
+## DÉFAUT n°182 — **CLOS** · 2026-08-16 · « le besoin d'une Schicht annulée alarmait encore sur le stock »
+
+**TEST 17, point ⑤ — matériel planifié.** Pour jouer le point il fallait du
+matériel AVANT l'annulation : Schicht remise en planifié, position
+`P-TEST17-MATERIAL · 3 Stück` ajoutée, puis re-stornée avec motif.
+
+**MESURE DIFFÉRENTIELLE (P5)** — écran `Material`, KW 34, la même ligne dans
+les deux états :
+
+| | Schicht planifiée | Schicht **STORNIERT** |
+|---|---|---|
+| `MATERIAL-AUSGANG ANNULLIERT (n)` | **2** | **3** ✓ réagit |
+| « Lagerbestand reicht … nicht aus » | `P-TEST17-MATERIAL · geplant 3` | `P-TEST17-MATERIAL · geplant 3` — **identique** |
+
+Le compteur des sorties annulées réagit bien : la propagation existe. Mais la
+**pénurie** réclamait toujours 3 pièces pour un chantier qui n'a pas lieu — et
+c'est sur cette liste qu'on commande.
+
+**CAUSE, famille (ii) — une valeur que personne ne lit.** `materialVerlauf`
+pose `dayStatus` sur **chaque** ligne, et la maison a même écrit la fonction
+qui la juge :
+
+> `keinMaterialAusgang` — « vaut pour TOUS les Ausfall, y compris BEZAHLT :
+> la Schicht est payée, mais personne n'est allé sur le chantier, donc aucun
+> matériel n'en sort. »
+
+**BALAYAGE DE FAMILLE — trois lecteurs sur quatre l'appliquaient déjà :**
+
+| lecteur | applique la règle ? |
+|---|---|
+| `stornoMaterial` — la liste des sorties annulées | ✅ via `keinMaterialAusgang` |
+| pré-saisie d'Ausgabe — « Bloc 23 : un jour storniert/Ausfall ne pré-remplit aucune Ausgabe » | ✅ (formulation locale) |
+| radar de sortie — « ne propose jamais de sortir du matériel pour une prestation qui ne s'exécute pas » | ✅ (formulation locale) |
+| **`materialEngpass`** — la pénurie | ❌ **le seul** |
+
+**DECISION** — je n'ai PAS unifié les deux formulations locales sur la fonction
+canonique : elles filtrent `!statusWirkung(s).zaehlt`, ce qui est **plus large**
+que `keinMaterialAusgang`. Les router dessus aurait RÉTRÉCI leur garde et fait
+réapparaître du matériel pour des statuts aujourd'hui exclus. Motif : on ne
+resserre pas un garde-fou pour faire joli. L'écart est mesuré dans le banc ⑩.
+
+C'est la **troisième fois** de la campagne que deux lecteurs de la même donnée
+divergent : n°177 (`ruheVerstoesse` triait, `arbzgMap` non), n°180 (`maPlanbar`
+jugeait par type, `laeuftAbListe` non), et celui-ci.
+
+**Banc à deux étages** `n182-abgesagt-braucht-kein-material.test.js`, 10 mesures.
+**UNIT** : une Schicht planifiée réclame toujours son matériel (sans quoi le
+correctif aurait éteint la vraie alerte) ; storniert et les deux Ausfall ne
+réclament plus rien ; `Problem` / `Kritisch` / `Erfolgreich` gardent leur besoin
+— la Schicht a lieu, le matériel part ; et le défaut rejoué à la source.
+**KETTE** : ⑥ `materialVerlauf` pose bien `dayStatus` ; ⑦ annulée → elle **sort**
+de la pénurie et **entre** dans les sorties annulées ; ⑧ planifiée → l'inverse
+exactement ; ⑨ ⭐ **l'invariant du partage** — sur six statuts, la ligne
+appartient à **exactement un** des deux lecteurs, jamais aux deux, jamais à
+aucun.
+
+**RE-MESURE après déploiement** (chunk `index-Dcb47a1X.js`, session conservée),
+**même Schicht, toujours stornierte, même écran** :
+
+    AVANT : MATERIAL-AUSGANG ANNULLIERT (3)
+            « Lagerbestand reicht nicht aus » · P-TEST17-MATERIAL · geplant 3
+    APRÈS : MATERIAL-AUSGANG ANNULLIERT (3)      ← inchangé
+            (plus de bloc de pénurie du tout)
+
+La ligne a quitté la pénurie **sans** quitter les sorties annulées : c'est
+exactement le partage que le banc ⑨ verrouille, vérifié à l'écran.
+
+Chaîne : lint EXIT=0 · vitest **443 fichiers / 7098 tests** EXIT=0 · build
+EXIT=0 · deploy EXIT=0 (Version `d2203e92`) · re-mesuré en prod.
+
+LEÇON 77 — **quand trois lecteurs sur quatre appliquent une règle, le
+quatrième n'est pas une exception : c'est un oubli.** La question à se poser
+devant toute fonction canonique (`keinMaterialAusgang` existait, nommée,
+commentée, écrite pour cette question exacte) n'est pas « est-elle correcte ? »
+mais « qui, parmi ceux qui devraient l'appeler, ne l'appelle pas ? ».
+
+LEÇON 78 — **unifier n'est pas toujours réparer.** Les deux formulations
+locales filtrent PLUS LARGE que la fonction canonique. Les router dessus aurait
+resserré leur garde sous couvert de propreté. Une déduplication qui change le
+comportement n'est pas une déduplication, c'est une régression bien habillée.
