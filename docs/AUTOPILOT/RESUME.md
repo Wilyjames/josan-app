@@ -22,9 +22,20 @@ Trois clauses du TEST 31 jouees au passage : nommer n est pas condamner
 
 ## PROCHAIN GESTE APRES n203
 
-· **n204 candidat, ecrit non converti** : les cloches du RETOUR survivent au
-  retrait d une decision. Correctif tout fait mais ROUGE et non mesure, mis
-  de cote intact dans `$SCRATCH/n204-cloches/` — a instruire par la mesure.
+· **n204 — MAINTENANT MESURE A L ECRAN, a convertir SEUL.** Les cloches du
+  RETOUR survivent au retrait d une decision. **Le fait est ETABLI** (17.08,
+  chunk `index-De7v_4V-.js`) : boite de `T4-MA-STORNO` = « 2x Stellungnahme
+  abgeschlossen » pendant que la Dispo affiche « 2 offen · 2 Schuldfragen zu
+  entscheiden », et **aucune « Stellungnahme erbeten » ne subsiste**.
+  Cause + correctif LIGNE PAR LIGNE au ledger A (section n202, rebaptisee
+  n204) : deux fabriques d id (`MELDUNG_BITTE`/`MELDUNG_ISSUE`), deux helpers
+  (`bitteUmStellungnahme`/`zieheMeldungenZurueck`), puis les TROIS chemins de
+  retour — `schuldEntscheiden` branche `offen`, `stellungnahmeLoeschen`,
+  `stellungnahmeSpeichern` branche `alt`. Un brouillon dort aussi dans
+  `$SCRATCH/n204-cloches/`.
+  ⛔ **LE FAIRE SEUL** : deux ticks sur `notation/repository.js` se sont
+  detruits mutuellement le 17.08 (blocs + banc effaces du disque, rien de
+  commite). Un seul chantier de code a la fois, et commit tot.
 · TEST 31, clause restante : la **Stellungnahme demandee, sa reponse, son
   delai**. La demande PART (notif `stellungnahme_offen`, cible `tab:"antr"`),
   mais aucun module cote salarie ne porte de reponse ni de **Frist**. A JOUER
@@ -42,6 +53,11 @@ Sur qui : **`T4-MA-STORNO`** — jamais un vrai salarie (I2).
 2. **La notification de tache annonce le code de sortie du DERNIER maillon.**
    `vitest ...; echo "EXIT=$?" > f` -> elle dit 0 meme si la suite est ROUGE.
    Lire le FICHIER, et `Test Files | Tests` du log. A failli deployer rouge.
+2bis. **VITEST LUI-MEME REND 0 QUAND UN FICHIER TOMBE A L IMPORT.**
+   `Test Files 1 failed | 463 passed` avec **exit code 0** — le fichier ne
+   s important pas, aucun de ses tests n a tourne. **LIRE LA LIGNE
+   `Test Files` A CHAQUE SUITE.** Distinct du piege 2 (qui vise la
+   notification de tache) : ici c est vitest qui ment, pas le tube.
 3. **Un banc lent n est pas un banc faux** : `n170` echouait dans la suite
    complete (5 029 ms) et passe vert en isolation. Rejouer SEUL avant
    d accuser un correctif.

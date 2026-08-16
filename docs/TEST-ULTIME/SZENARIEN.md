@@ -6866,3 +6866,61 @@ son état local ; le bouton redevient inactif et le clic tombe dans le vide,
 sans erreur. Saisir, attendre, relire le bouton et cliquer doivent tenir dans
 la MÊME évaluation. (Nuance de la règle « un geste par appel » : elle vaut
 pour MESURER ; pour AGIR sur un champ à état local, c'est l'inverse.)
+
+### ✅ n203 — RE-MESURÉ EN PRODUCTION, PASS-JOUE (17.08 ~01h50)
+
+Chunk `index-C7BzTCEn.js` vérifié chargé. Écran `Notation & Stellungnahme`,
+carte `P-TEST31-NOMMER`, profil Administrator. **Différentiel à trois états**,
+lus sur le MÊME bouton :
+
+    motif ""                        → ⚠ Verschulden festgestellt  DÉSACTIVÉ
+                                      title « Ohne Begründung kann kein
+                                      Verschulden festgestellt werden »
+    motif "P-TEST31 motif de sonde" → ACTIF, et l'explication disparaît
+    motif "   " (trois espaces)     → DÉSACTIVÉ, explication de retour
+
+**Le blanc n'est pas un motif** : la garde passe par `clean()`, donc trois
+espaces sont refusés comme le vide. C'est ce troisième état qui fait la
+preuve — les deux premiers auraient pu tenir avec un simple test de longueur.
+
+**`✓ kein Verschulden` reste ACTIF sans motif** — et c'est juste :
+**disculper n'est pas accuser.** L'app n'exige de justification que pour
+CHARGER quelqu'un.
+
+**Prouvé SANS RIEN ÉCRIRE** : l'état du bouton et son `title` suffisent ; je
+n'ai tranché aucune Schuldfrage, donc aucune note n'a bougé et aucun message
+n'est parti (même geste de prudence qu'au n196). Panneau refermé, terrain
+rendu comme trouvé (I3). Console sans erreur.
+
+**Convention de la maison respectée** : le fait est dit AVANT le clic, en
+`title`, et l'acte impossible n'est pas offert — exactement la règle posée au
+n191 puis au n197. Le correctif ne l'a pas inventée, il l'a étendue.
+
+Lint 0. Suite **463 fichiers / 7344 tests** verts — et cette fois la ligne
+`Test Files` a été LUE (`463 passed (463)`, zéro `FAIL`), pas seulement le
+code de sortie.
+
+### ❌ CORRECTION DE NUMÉROTATION — « n202 » ci-dessus EST le **n204**
+
+**Je retire le numéro n202.** Le défaut que j'ai mesuré (les cloches du chemin
+de RETOUR survivent au retrait d'une décision) avait DÉJÀ été catalogué
+**n204** par un tick voisin, à la même heure, avec son correctif mis de côté
+dans `$SCRATCH/n204-cloches/`. Un défaut, un numéro : **le repo fait foi, donc
+c'est n204.** Ce qui m'a induit : j'ai calculé `nextN` en début de tick, et le
+tick voisin a créé ses fichiers pendant le mien — `nextN` n'est vrai qu'à
+l'instant où on le lit.
+
+**CE QUE MON RELEVÉ APPORTE, et qui n'était pas dans le leur** : la MESURE
+D'ÉCRAN aux deux bouts. Leur note dit « correctif tout fait mais ROUGE et non
+mesuré ». Le fait, lui, est établi :
+
+    boîte de T4-MA-STORNO   « 2× Stellungnahme abgeschlossen »
+    écran Disposition       « 2 offen · ⚖ 2 SCHULDFRAGE(N) ZU ENTSCHEIDEN »
+
+et aucune « Stellungnahme erbeten » ne subsiste. La description de cause et le
+correictif ligne par ligne, ci-dessus, valent donc pour **n204**.
+
+**LEÇON DE PROGRAMME — deux ticks sur le même fichier se détruisent.** Mes
+trois blocs et mon banc ont disparu du disque en cours d'écriture. Rien n'était
+commité, donc rien à revert. **Ne jamais mener deux chantiers de code en
+parallèle sur un même module** : un seul tick à la fois, et commit tôt.
