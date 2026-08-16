@@ -5884,6 +5884,71 @@ pas une preuve. **À trancher au Wochenplan KW 34** : qui est planifié sur
 > **P9, versé au contrat** : quand deux lectures d'écran sont inconciliables,
 > la première hypothèse à tester n'est pas « l'app se trompe » mais « j'ai
 > attribué un texte au mauvais élément ».
+>
+> **CONFIRMÉ PAR UN SECOND CHEMIN (17.08, pont de lecture)** — l'état de
+> production contient `{total: 4, parQuelle: {manuell: 4}}` : **aucun**
+> événement `ln_verspaetung`, `tankbeleg_fehlt` ni `dokument_verspaetung`
+> n'existe. Ces trois lignes ne *pouvaient donc pas* être des données. Et
+> `OBJEKTIV_AKTIONEN` (`logic.js:122`), commenté « Actions rapides proposées
+> dans la Noten-Übersicht », les porte mot pour mot avec leurs icônes et leurs
+> deltas. Trois chemins indépendants — le rendu, l'état, le catalogue d'actions
+> — disent la même chose. La rétractation tient.
+
+### ⚠ DÉFAUT n°201 — **la note « objective » n'est jamais calculée**
+
+**L'écran promet, mot pour mot** (en-tête de la NOTEN-ÜBERSICHT) :
+
+> « **Objektive Note = Bestätigungs-Quote + Pünktlichkeit + LN-Termintreue +
+> Tankbelege + Dokumente.** »
+
+**L'état de production dit** (lu par le pont de l'app, P3) :
+
+    { total: 4, parQuelle: { manuell: 4 } }
+
+**Quatre événements, tous manuels. Aucune des cinq composantes promises.**
+Et l'écran affiche `OBJEKTIV: —` pour les trois salariés — mesuré deux fois.
+
+**CAUSE, famille (iii) — un déclencheur manquant**, et il manque à quatre
+endroits sur cinq :
+
+| composante promise | qui l'écrit en production |
+|---|---|
+| `puenktlichkeit` | ✅ le **check-in** (`antraege/repository.js:430`) — la seule vraie |
+| `bestaetigungs_quote` | ❌ **`seedeDemoNotation` UNIQUEMENT** (`notation/repository.js:289-292`) — un semeur de DÉMO. Aucun chemin de production. |
+| `ln_verspaetung` | ❌ seulement le **bouton** `OBJEKTIV_AKTIONEN` — une main humaine |
+| `tankbeleg_fehlt` | ❌ idem |
+| `dokument_verspaetung` | ❌ idem |
+
+**La contradiction est dans le vocabulaire du code lui-même.** `AUTO_QUELLEN`
+est commenté « Composantes OBJECTIVES (calculées automatiquement, **pas la main
+humaine**) » — et contient les trois sources qui n'existent QUE par un clic
+humain. Une note dite objective, qu'aucun calcul ne produit.
+
+**Ce que la maison sait et n'utilise pas** : elle *sait* qu'un LN manque — elle
+a relancé `T4-MA-STORNO` trois fois ce soir pour celui du 20.08, et ses
+Baustellenboxen affichent `OHNE LN`. Elle *sait* qui a confirmé sa semaine.
+Rien de tout cela n'atteint la note.
+
+**Portée, à ne pas surestimer (P4)** : je n'affirme pas que ce LN était *en
+retard* au sens du barème — la Schicht est postérieure à la mesure. Ce qui est
+établi, c'est qu'**aucun** événement automatique n'est jamais écrit, et que la
+note objective annoncée reste vide pour tout le monde.
+
+**RÉSERVE — correctif non commencé, et c'est délibéré.** Le panneau est masqué
+(panne 2, tiroir hors cadre) : je ne peux ni déployer ni re-mesurer à l'écran,
+et le contrat interdit de clore un tick sur du code non re-mesuré. Le défaut est
+**établi et écrit** ; le correctif attend un écran.
+
+**LE CORRECTIF RETENU (capsule) — display-only, aucun barème, aucune écriture.**
+`objektiveNoteAusQuoten({bestaetigtQuote, puenktlichkeitQuote})`
+(`notation/logic.js:160`) calcule **déjà** la note à partir de quotas bruts
+0–100, sans passer par des deltas — et elle est **exportée sans aucun appelant**.
+La nourrir depuis le quota de confirmation par salarié (`state:conf2`) et
+afficher la colonne `OBJEKTIV`. **Motif du choix** (DECIDE étape 3) : c'est la
+voie qui ne réécrit aucune note existante, n'invente aucun barème et n'écrit
+rien en base — donc entièrement réversible. Écrire des événements
+`bestaetigungs_quote` rétroactifs ferait exactement ce que l'app promet de ne
+jamais faire : réécrire le passé de chaque salarié.
 
 ### Le tiret, tranché — et il ouvre le **candidat n°197**
 
