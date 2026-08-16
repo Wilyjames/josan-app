@@ -130,13 +130,27 @@ CONTRADICTION entre ses propres sources et refuse d arbitrer —
 « ⚠ WIDERSPRUECHE (1) · als abwesend markiert, aber Zeiten erfasst
 (09:30–14:00) · Nichts wird automatisch korrigiert ».
 
-**RESTE A JOUER (2 clauses)** :
-1. « l effet sur le **Lohn** et le **Nachweis** » — croiser avec Lohn-Monat et
-   Leistungsnachweise apres cette saisie.
-2. « une personne **presente mais non planifiee** » — le compteur `Ersatz: 0`
-   existe mais AUCUN bouton d ajout n est visible dans la Praesenz-Kontrolle.
-   A chercher ; si rien ne permet d ajouter un non-planifie, ecrire une
-   RESERVE motivee.
+**Clause « personne presente mais non planifiee » — REPONDUE par conception.**
+Aucun bouton d ajout dans la Praesenz-Kontrolle (verifie par read_page), et
+c est normal : un remplacant se declare par la colonne **« Abgerechnet als »**
+du Wochenplan, la Praesenz-Kontrolle le REFLETE
+(`PraesenzKontrolle.jsx:126` : `Ersatz: {gemeldet} → {abgerechnet}`). Le cas
+inverse est prevu : `differenz.js:122` sort « anwesend, aber nicht eingeplant
+— als Ersatz eintragen? ». Reste a JOUER en entier : poser un « Abgerechnet
+als » sur la ligne de T4-MA-STORNO et voir la chip Ersatz apparaitre.
+
+**Clause « effet sur le Lohn » — NON TRANCHEE (P4), et c est important.**
+Lohn-Monat aout 2026 : `T4-MA-STORNO · 1 Einsatz · 7:30 · 165,00 €`. 7:30 =
+les heures PLANIFIEES, pas les reelles (09:30-14:00 = 4:30). MAIS le filtre
+« nur Erfolgreich / Ausfall bezahlt » a ete decoche puis recoche : **les
+chiffres n ont pas bouge**. Donc la Schicht comptee n est pas celle du 16.08
+(non confirmee, donc elle ne « zaehlt » pas) mais celle du **jeudi 20.08**,
+la seule confirmee. On ne peut RIEN conclure sur l effet des heures reelles.
+
+**LE MONTAGE QUI TRANCHERAIT** : saisir des heures reelles differentes du plan
+sur une Schicht **CONFIRMEE** — le jeudi 20.08 de `T4-MA-STORNO` en KW 34
+(Praesenz-Kontrolle), puis relire `NETTO H` dans Lohn-Monat :
+7:30 = le Lohn suit le PLAN (defaut probable) · 4:30 = il suit le REEL.
 
 ⚠ La ligne de **Daniel Hebinger** (vrai collaborateur) est restee intacte —
 champs vides, aucun bouton selectionne, verifie par capture avant et apres

@@ -5444,3 +5444,55 @@ d'ajouter un non-planifié, c'est une réserve à écrire.
 réelles 09:30–14:00 au 16.08 sur `T10-BAU-CONFIRM` (il restait marqué
 « nicht durchgeführt » côté Durchführung — d'où le Widerspruch, qui est ici la
 mesure elle-même, pas un dégât).
+
+### TEST 29, clause « l'effet sur le Lohn et le Nachweis » — **NON TRANCHÉE (P4)**
+
+**Mesuré**, Lohn-Monat août 2026 :
+
+    MITARBEITER        EINSÄTZE  NETTO H  GRUNDLOHN
+    T14-MA-B (1× OHNE SATZ)   1    7:30      0,00 €
+    T4-MA-STORNO              1    7:30    165,00 €
+    Summe                     2   15:00    165,00 €
+
+**7:30 = les heures PLANIFIÉES** (08:00–16:00), pas les réelles saisies
+(09:30–14:00 = 4:30). La tentation était d'écrire « le Lohn ignore les heures
+réelles ». **C'est exactement le piège P4 : deux causes donnent la même
+mesure.**
+
+Vérification faite avant de conclure — le filtre « nur Erfolgreich / Ausfall
+bezahlt » a été DÉCOCHÉ puis recoché (remis comme trouvé) : **les chiffres
+n'ont pas bougé**. Donc T4-MA-STORNO n'a qu'UNE Schicht comptée en août, et ce
+n'est très probablement PAS celle du 16.08 mais celle du **jeudi 20.08**, la
+seule qu'il ait confirmée (TEST 25) — depuis le Stichtag, seule une Schicht
+confirmée « zählt ».
+
+**Conclusion honnête : la Schicht porteuse des heures réelles n'entre pas du
+tout dans le Lohn**, faute d'être confirmée. On ne peut donc RIEN dire de
+l'effet des heures réelles sur la paie à partir de ce terrain. **Non établi.**
+
+**Le montage qui trancherait** : une Schicht **confirmée** (donc comptée) ET
+portant des heures réelles différentes du plan — puis lire `NETTO H` : 7:30 =
+le Lohn suit le plan (défaut probable), 4:30 = il suit le réel (correct).
+Terrain possible : le jeudi 20.08 de `T4-MA-STORNO` (déjà confirmé) — lui
+saisir des heures réelles dans la Präsenz-Kontrolle de KW 34, puis relire.
+
+**Observation utile** : « So 16.08.26 · T10-BAU-CONFIRM » figure bien dans
+« LOHN-FREIGABE (LO) — OFFEN IM AUGUST 2026 » : le Lohn connaît la journée et
+attend sa libération. Elle n'est pas perdue, elle est en attente.
+
+### TEST 29, clause « une personne présente mais non planifiée » — **RÉPONDU par conception**
+
+Aucun bouton d'ajout dans la Präsenz-Kontrolle — vérifié par `read_page`
+complet : elle n'offre que les lignes planifiées (Ist von/bis, anwesend/
+abwesend) et les trois boutons de clôture. **Ce n'est pas un manque** : un
+remplaçant se déclare par la colonne **« Abgerechnet als »** du Wochenplan, et
+la Präsenz-Kontrolle le REFLÈTE — `PraesenzKontrolle.jsx:126` :
+
+    {p.ersatz && <span title="gemeldet ≠ abgerechnet — Ersatz">
+      Ersatz: {p.gemeldet} → {p.abgerechnet}</span>}
+
+Et le cas inverse est prévu : `differenz.js:122` produit la contradiction
+« *{nom}: anwesend, aber nicht eingeplant — als Ersatz eintragen?* ». L'app ne
+laisse donc pas quelqu'un présent hors plan sans le dire.
+**Établi par lecture de code + absence mesurée à l'écran ; le jeu complet
+(poser un « Abgerechnet als » et voir la chip Ersatz) reste à faire.**
