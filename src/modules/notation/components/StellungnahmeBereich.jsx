@@ -17,8 +17,12 @@ import { useNotation } from "../hooks.js";
 import {
   noteStufe100, NOTE_FARBE, notationFuerMa, offeneStellungnahmen,
   objektivAktionen, quelleLabel, schuldStand, offeneSchuldfragen,
-  notationRegelnMitStandard,
+  notationRegelnMitStandard, antwortQuote, objektiveNoteAusQuoten,
 } from "../logic.js";
+// n°201 : la note objective se CALCULE (Wortlaut 19.07) — elle ne s'attendait
+// pas. Le plan et ses réponses vivent chez le voisin ; on les lit, on n'y
+// écrit rien.
+import { useBestaetigung, alleSchichtenVon, offeneVon } from "../../bestaetigung/index.js";
 
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 const maName = (mitarbeiter, id) => (mitarbeiter.find((m) => m.id === id) || {}).name || id;
@@ -222,11 +226,26 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
   // Le barème réglé par l'entreprise — toujours complété par le standard.
   const regeln = useMemo(() => notationRegelnMitStandard(no.regeln), [no.regeln]);
   const aktionen = useMemo(() => objektivAktionen(regeln), [regeln]);
+  // n°201 — le tri-état de la semaine, en LECTURE SEULE : de quoi calculer le
+  // taux de réponse que le Wortlaut exige, sans poser le moindre événement.
+  const best = useBestaetigung(week);
   const noten = useMemo(() => (mitarbeiter || [])
-    .map((m) => ({ m, n: notationFuerMa(no.bewertungEreignisse, m.id, regeln.startwert) }))
+    .map((m) => {
+      const n = notationFuerMa(no.bewertungEreignisse, m.id, regeln.startwert);
+      // PIÈGE DES CLÉS (payé au n°196) : le plan indexe par NOM, la notation
+      // par ID. Se tromper ici rendrait 0 Schicht pour tout le monde — et un
+      // écran muet ressemble à un écran juste.
+      const gesamt = week && m.name ? alleSchichtenVon(week, m.name).length : 0;
+      const stumm = week && m.name ? offeneVon(week, m.name, best.statusMap).length : 0;
+      const quote = antwortQuote({ gesamt, ohneAntwort: stumm });
+      // La note objective est la MOYENNE des composantes réellement mesurées.
+      // Une composante absente ne compte pas pour zéro : elle ne compte pas.
+      const live = objektiveNoteAusQuoten({ bestaetigtQuote: quote });
+      return { m, n, quote, gesamt, beantwortet: gesamt - stumm, objektivLive: live.wert };
+    })
     .filter((x) => x.n.gesamt != null || x.n.objektiv != null)
     .sort((a, b) => (a.n.gesamt ?? 999) - (b.n.gesamt ?? 999)),
-  [mitarbeiter, no.bewertungEreignisse, regeln.startwert]);
+  [mitarbeiter, no.bewertungEreignisse, regeln.startwert, week, best.statusMap]);
 
   const save = async (s) => {
     try { await no.stellungnahmeSpeichern(s); toast && toast("✓ " + tt("Stellungnahme gespeichert")); setForm(false); }
@@ -303,7 +322,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
           <div className="hint">{tt("Nur für Disposition & Leitung sichtbar — nie für den Mitarbeiter (§3.4 DSGVO). Objektive Note = Bestätigungs-Quote + Pünktlichkeit + LN-Termintreue + Tankbelege + Dokumente.")}</div>
           {!noten.length && <div className="hint" style={{ marginTop: 8 }}>{tt("Noch keine Bewertungen.")}</div>}
           <div className="kf-liste" style={{ marginTop: 10 }}>
-            {noten.map(({ m, n }) => {
+            {noten.map(({ m, n, quote, gesamt, beantwortet, objektivLive }) => {
               // n°200 : la vue posait un SECOND filtre `d < 0` par-dessus celui
               // de la logique — deux portes pour la même exclusion. On montre
               // desormais chaque poste, positif comme negatif, pour que le
@@ -313,7 +332,15 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
               <div key={m.id} className={"kf-item " + (NOTE_FARBE[noteStufe100(n.gesamt, regeln)] || "grau")}>
                 <div className="kf-item-h"><b className="kf-item-t">{m.name}</b>
                   <span className="grow" />
-                  <NoteChip wert={n.objektiv} label={tt("objektiv")} regeln={regeln} />
+                  {/* n°201 : la note objective CALCULÉE passe devant celle
+                      déduite d'événements — c'est elle que le Wortlaut
+                      demande. À défaut, l'ancienne reste. */}
+                  <NoteChip wert={objektivLive != null ? objektivLive : n.objektiv} label={tt("objektiv")} regeln={regeln} />
+                  {quote != null && (
+                    <span className="kf-chip grau" style={{ fontSize: "var(--fs-xs)" }}
+                      title={tt(quelleLabel("bestaetigungs_quote"))}>
+                      {tt(quelleLabel("bestaetigungs_quote"))}: {quote}% ({beantwortet}/{gesamt})</span>
+                  )}
                   <NoteChip wert={n.gesamt} label={tt("gesamt")} regeln={regeln} />
                   {n.stellungnahmen > 0 && <span className="kf-chip rot">📝 {n.stellungnahmen}</span>}
                 </div>

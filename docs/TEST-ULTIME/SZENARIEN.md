@@ -6517,3 +6517,70 @@ afficher, banc 2 étages, lint, suite, deploy, re-mesure.
 
 **NI PASS NI CLOS** : le défaut est établi, le correctif est conçu, il n'est pas
 écrit. Aucun déguisement.
+
+### ✅ n201 — CORRIGÉ, DÉPLOYÉ, RE-MESURÉ (17.08 ~01h30) — PASS-JOUE
+
+Chunk `index-De7v_4V-.js` vérifié chargé. Profil Administrator, KW 34.
+
+    T4-MA-STORNO   OBJEKTIV: 100   Bestätigungs-Quote: 100% (1/1)   GESAMT: 95
+    T14-MA-B       OBJEKTIV: 100   Bestätigungs-Quote: 100% (1/1)   GESAMT: 95
+    T14-MA-C       OBJEKTIV:   0   Bestätigungs-Quote:   0% (0/1)   GESAMT: 95
+
+**LES DEUX BOUTS PORTENT LE MÊME FAIT (P8)** : l'écran `Bestätigungen` de la
+MÊME semaine annonçait `WER HAT NICHT BESTÄTIGT (1) · T14-MA-C · 1 offen`.
+La note objective le dit maintenant en chiffres — `0% (0/1)` — et les deux
+autres à `100% (1/1)`. Le différentiel vit dans le MÊME écran, entre deux
+personnes de la même semaine : une seule ligne n'aurait rien prouvé (P5).
+
+**RÔLES VÉRIFIÉS (leçon du n200)** : les trois valeurs sont des `SPAN`, pas
+des boutons — contrôlé au DOM, pas au texte aplati. Console sans erreur.
+**NON-RÉGRESSION D'ÉCRAN** : `GESAMT: 95` et `MANUELL: -5` inchangés sur les
+trois — le gain du n200 survit au correctif.
+
+**CE QUI A ÉTÉ ÉCRIT** — `antwortQuote({gesamt, ohneAntwort})` dans
+`notation/logic.js`, branchée sur `objektiveNoteAusQuoten` (la fonction
+morte, désormais vivante) et nourrie par les VRAIS voisins
+`alleSchichtenVon` / `offeneVon` du module `bestaetigung`, en lecture seule.
+
+**LA RÈGLE QUI PROTÈGE LE SALARIÉ, et elle est le cœur du correctif** :
+**UN REFUS MOTIVÉ EST UNE RÉPONSE.** L'app exige un motif pour refuser
+(décision du 09.08) ; compter ce refus comme un manquement transformerait un
+droit en faute — exactement ce que le Wortlaut interdit ailleurs. Seul le
+SILENCE (`offen`/`pendeln`) fait baisser le taux. Le banc le mesure en
+différentiel : basculer la MÊME Schicht de « pas répondu » à « refusé » fait
+monter le taux de 67 % à 100 %.
+
+**ET « aucune Schicht » rend `null`, jamais `0 %`** : une note vide se dit,
+elle ne s'invente pas. Sans cette règle, tout salarié hors semaine affichée
+serait noté zéro.
+
+**DÉNOMINATEUR** : il vient du PLAN (`alleSchichtenVon`), jamais du magasin
+des réponses — sinon le taux ne mesurerait que les Schichten déjà touchées,
+et serait flatteur par construction.
+
+**PIÈGE DES CLÉS, épinglé au banc** (payé au n°196) : le plan s'interroge par
+**nom**, la notation par **id**. S'y tromper aurait rendu 0 Schicht pour tout
+le monde — donc un `—` qui ressemble à une réponse honnête.
+
+**AUCUN BARÈME INVENTÉ, AUCUNE ÉCRITURE** : le correctif ne pose pas un seul
+événement sur une seule personne. C'est ce qui le rend réversible et c'est
+pourquoi il pouvait être déployé sans décision d'entreprise.
+
+**I6** : zéro chaîne allemande nouvelle — `Bestätigungs-Quote` existait déjà
+dans les 5 langues (`i18n.auto.js`). Vérifié, pas supposé.
+
+Lint 0. Suite **462 fichiers / 7331 tests** verts (avant : 459 / 7290).
+
+**TEST 31 RESTE OUVERT** : n201 est clos, pas le TEST. Restent la
+Stellungnahme (demande, réponse, délai), « nommer n'est pas condamner » joué
+pour de vrai, la réversibilité de la décision manuelle, et l'effet de la note
+sur l'assistant de planification.
+
+### ▶ CANDIDAT n202 — écrit, non converti : le mot « objectif » ment encore
+
+Le commit `31091ee` l'avait vu : `AUTO_QUELLEN` se dit « calculées
+automatiquement, **pas la main humaine** » et contient `ln_verspaetung`,
+`tankbeleg_fehlt`, `dokument_verspaetung` — or ces trois-là ne naissent QUE
+d'un clic humain sur les boutons de cette même carte. Deux composantes sur
+cinq sont désormais vraiment automatiques (quote de confirmation, ponctualité)
+et trois se déguisent en telles. À instruire séparément.

@@ -11,7 +11,7 @@ export { useNotation } from "./hooks.js";
 export { notationRepository, notationBackend, seedeDemoNotation, NOTATION_KEY } from "./repository.js";
 export {
   NOTE_START, BEWERTUNG_QUELLE, AUTO_QUELLEN, DELTA_STANDARD,
-  noteSumme, zuverlaessigkeitWert, objektiveNote, objektiveNoteAusQuoten,
+  noteSumme, zuverlaessigkeitWert, objektiveNote, objektiveNoteAusQuoten, antwortQuote,
   NOTE_FARBE, noteStufe100, noteSichtbar, puenktlichkeitDelta,
   STELLUNGNAHME_STATUS, stellungnahmeFehler, offeneStellungnahmen,
   stellungnahmenFuerBaustelle, hatOffeneStellungnahme, verursacherFuerBaustelle,

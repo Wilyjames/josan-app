@@ -10,29 +10,36 @@ profil de travail : **Administrator** (rendu comme trouve, I3)
 > Plafond 40 lignes — enfreint jusqu a **949 lignes** le 17.08 : 25k tokens
 > brules a chaque reveil. Ne jamais y re-empiler un recit.
 
-## PROCHAIN GESTE — ECRIRE le correctif n201 (defaut ETABLI, non converti)
+## ✅ n201 CLOS — PASS-JOUE (17.08 ~01h30, chunk `index-De7v_4V-.js`)
 
-**Le differentiel est JOUE, aux deux bouts** (detail au ledger A) : aval
-`OBJEKTIV: —` sur les 3 comptes + `state:notation` v23 n a que 4 evenements
-tous `manuell` ; amont `Bestaetigungen` KW 34 ne liste que `T14-MA-C` comme
-non-confirmant, donc l app SAIT que `T4-MA-STORNO` a repondu dans les delais.
-Wortlaut:28 exige une note objective « calculee automatiquement ».
-Famille (iii) : `bestaetigungs_quote` n a pour seul auteur que le seed de demo.
+La note objective se CALCULE enfin. Mesure d ecran, KW 34 :
+`T4-MA-STORNO` et `T14-MA-B` -> `OBJEKTIV 100 · Quote 100% (1/1)` ;
+`T14-MA-C` -> `OBJEKTIV 0 · Quote 0% (0/1)`, et l ecran `Bestaetigungen` de
+la meme semaine le disait deja : « 1 offen » (P8, deux bouts, memes chiffres).
+Regle du correctif : **un refus motive est une REPONSE**, seul le silence
+fait baisser le taux ; « aucune Schicht » rend `null`, jamais `0 %`.
+Aucun barème invente, aucune ecriture posee sur personne. Detail au ledger A.
 
-**LE CORRECTIF RETENU — display-only, AUCUN barème, AUCUNE ecriture** :
-`objektiveNoteAusQuoten({bestaetigtQuote, puenktlichkeitQuote})`
-(`notation/logic.js:160`) rend deja la note a partir de QUOTAS bruts 0-100,
-sans delta. Elle est exportee et **n a aucun appelant**. La nourrir depuis
-`state:conf2` (quota de confirmation par MA) et afficher la colonne OBJEKTIV.
-Puis banc n201 a 2 etages, lint, suite, deploy, re-mesure.
+## PROCHAIN GESTE — TEST 31, clauses restantes
 
-**CE QUI EST REFUSE ET POURQUOI — ne pas y revenir** : ecrire un moteur qui
-BOOKE des evenements `bestaetigungs_quote` exigerait un barème (« tardif =
-−N »). `logic.js:44` porte la decision de Wilfrid du 08.08 : « ce qu un
-manquement coute n est pas une constante de programme : c est une decision
-d entreprise ». Et cela ferait deriver la note de 60+ salaries REELS (I2),
-qui alimente l assistant de planification. Le chemin par les quotas evite
-les deux.
+**Le TEST 31 N EST PAS CLOS** (n201 l est). Restent, spec verbatim
+(`TEST-ULTIME-COMPLET.md:619`) :
+· la **Stellungnahme** demandee a l interesse, sa reponse, son delai —
+  ecran `Notation & Stellungnahme` > `＋ Erfassen` ;
+· **nommer n est pas condamner** : nommer `T4-MA-STORNO` comme Verursacher et
+  VERIFIER QUE SA NOTE NE BOUGE PAS (elle est a 95, elle doit rester a 95) ;
+· la **decision manuelle et sa reversibilite** : `⚖ Schuldfrage entscheiden`
+  puis `↺ Entscheidung zuruecknehmen` — la note doit revenir a son etat ;
+· l **effet de la note sur l assistant de planification**.
+Sur qui : **`T4-MA-STORNO`** — jamais un vrai salarie (I2).
+
+## ▶ CANDIDAT n202, ecrit non converti
+
+`AUTO_QUELLEN` se dit « calculees automatiquement, pas la main humaine » et
+contient `ln_verspaetung`, `tankbeleg_fehlt`, `dokument_verspaetung` — qui ne
+naissent QUE d un clic humain sur les boutons de la meme carte. Deux
+composantes sur cinq sont vraiment automatiques depuis le n201 ; trois se
+deguisent en telles.
 
 ## RESTE DU TEST 31 (spec verbatim, `TEST-ULTIME-COMPLET.md:619`)
 

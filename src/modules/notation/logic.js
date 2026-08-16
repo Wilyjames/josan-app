@@ -155,6 +155,28 @@ export function objektiveNote(ereignisse, start = NOTE_START) {
   return noteSumme(ereignisse, { quellen: AUTO_QUELLEN }, start);
 }
 
+/**
+ * n°201 — « TAUX DE RÉPONSE DANS LES DÉLAIS » (Wortlaut 19.07 : la note de
+ * fiabilité objective est « calculée automatiquement, incontestable »).
+ *
+ * Part des Schichten de la semaine auxquelles la personne A RÉPONDU.
+ *
+ * UN REFUS EST UNE RÉPONSE. L'app exige un motif pour refuser (décision du
+ * 09.08 : « un refus exige son motif ») — compter ce refus motivé comme un
+ * manquement transformerait un droit en faute, et ferait exactement ce que
+ * le Wortlaut interdit ailleurs : condamner sans décision humaine. Seul le
+ * SILENCE manque (offen / pendeln).
+ *
+ * Rend null quand la personne n'a aucune Schicht : « pas de Schicht » n'est
+ * pas « 0 % ». Une note vide se dit, elle ne s'invente pas.
+ */
+export function antwortQuote({ gesamt, ohneAntwort } = {}) {
+  const g = Math.trunc(+gesamt) || 0;
+  if (g <= 0) return null;
+  const stumm = Math.min(Math.max(Math.trunc(+ohneAntwort) || 0, 0), g);
+  return Math.round((100 * (g - stumm)) / g);
+}
+
 /** Note objective à partir de QUOTES brutes (0–100) — moyenne des composantes,
  *  avec le détail affichable. Utilisée pour le seed & l'affichage. */
 export function objektiveNoteAusQuoten({ bestaetigtQuote, puenktlichkeitQuote } = {}) {
