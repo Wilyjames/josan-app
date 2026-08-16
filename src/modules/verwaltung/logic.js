@@ -184,8 +184,45 @@ export function nichtPlanbar(mitarbeiter, maDokumente, dokumentTypen, maFunktion
 export function laeuftAbListe(maDokumente, dokumentTypen, mitarbeiter, now = new Date()) {
   const typById = new Map((dokumentTypen || []).map((t) => [t.id, t]));
   const maById = new Map((mitarbeiter || []).map((m) => [m.id, m]));
-  return (maDokumente || [])
-    .filter((d) => !d.deletedAt && d.ablaufAm)
+  // ============================================================
+  //  TEST 16 · DÉFAUT n°180 — LA LISTE ALARMAIT SUR UN DOCUMENT DÉJÀ
+  //  REMPLACÉ.
+  //
+  //  Mesuré en production le 16.08, écran « Dokumente & Scheine » :
+  //
+  //      ⌛ LÄUFT DEMNÄCHST AB (1)
+  //         🔒 Bahnarzt-Untersuchung  ABGELAUFEN · 412 TAGE ÜBERFÄLLIG
+  //            T14-MA-B · bis 30.06.25
+  //
+  //  Or la même personne a DEUX exemplaires de ce type, aucun supprimé :
+  //  celui de 2024 (expiré le 30.06.2025) et son renouvellement, délivré le
+  //  01.08.2026, **valable jusqu'au 01.08.2028** et contrôlé. Le
+  //  renouvellement existe ; c'est le périmé qu'on affichait, avec un
+  //  compteur de jours qui grandit tout seul.
+  //
+  //  CAUSE, famille (ii) — une valeur que personne ne lit. Le renouvellement
+  //  est écrit dans le dossier ; ce lecteur-ci ne le regardait pas. Et la
+  //  maison avait DÉJÀ tranché la question : `maPlanbar`, vingt lignes plus
+  //  haut, porte depuis le 24.07 le commentaire « on jugeait DOCUMENT PAR
+  //  DOCUMENT, si bien qu'un renouvellement ne débloquait pas […] on juge
+  //  donc PAR TYPE : ce qui compte est de posséder un exemplaire ENCORE
+  //  VALABLE, l'historique n'a pas à punir ». Sa voisine de fichier n'a
+  //  jamais reçu la même correction. Troisième fois ce soir qu'un correctif
+  //  n'a pas franchi la porte du fichier voisin (cf. n°175, n°176).
+  //
+  //  CE QU'ON NE MASQUE PAS : on retient l'exemplaire dont la couverture va
+  //  le PLUS LOIN. S'il est expiré ou dans la fenêtre d'alerte, on alarme —
+  //  donc un vrai trou de couverture reste visible. On ne se tait que
+  //  lorsqu'un exemplaire couvre réellement au-delà.
+  // ============================================================
+  const massgeblich = new Map();       // `personne|type` → l'exemplaire qui fait foi
+  for (const d of (maDokumente || [])) {
+    if (d.deletedAt || !d.ablaufAm) continue;
+    const k = `${d.mitarbeiterId}|${d.typId}`;
+    const bisher = massgeblich.get(k);
+    if (!bisher || String(d.ablaufAm) > String(bisher.ablaufAm)) massgeblich.set(k, d);
+  }
+  return [...massgeblich.values()]
     .map((d) => {
       const t = typById.get(d.typId);
       return {

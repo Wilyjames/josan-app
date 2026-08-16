@@ -3208,3 +3208,79 @@ se trompe.
 `Pflicht` sur le type `Bahnarzt-Untersuchung`, puis je l'ai **décoché et
 enregistré**. Vérifié dans le magasin : `pflicht: false`, et **aucun** type
 n'est obligatoire — l'état trouvé.
+
+---
+
+## DÉFAUT n°180 — **CLOS** · 2026-08-16 · « la liste d'échéances alarmait sur un document déjà remplacé »
+
+**JOUÉ À L'ÉCRAN**, `Dokumente & Scheine` — les deux blocs se contredisaient :
+
+    🚫 WER IST NICHT PLANBAR (0)   « kein Voraussetzungs-Dokument abgelaufen »
+    ⌛ LÄUFT DEMNÄCHST AB (1)
+       🔒 Bahnarzt-Untersuchung  ABGELAUFEN · 412 TAGE ÜBERFÄLLIG
+          T14-MA-B · bis 30.06.25
+
+Relevé dans `state:verwaltung.maDokumente` — `T14-MA-B` (`3r9br6e`) a **deux**
+exemplaires de ce type, aucun supprimé :
+
+| délivré | expire | contrôlé |
+|---|---|---|
+| 2024-01-15 | 2025-06-30 | non |
+| 2026-08-01 | **2028-08-01** | **oui**, le 14.08 |
+
+Le renouvellement existe, couvre deux ans encore, et a été contrôlé. C'est le
+périmé qu'on affichait — en permanence, avec un compteur de jours qui grandit
+tout seul.
+
+**CAUSE, famille (ii) — une valeur que personne ne lit.** Le renouvellement est
+écrit dans le dossier ; ce lecteur-ci ne le regardait pas.
+
+**ET LA MAISON AVAIT DÉJÀ TRANCHÉ.** `maPlanbar`, dans le **même fichier**,
+vingt lignes plus haut, porte depuis le 24.07 :
+
+> « on jugeait DOCUMENT PAR DOCUMENT, si bien qu'un renouvellement ne
+> débloquait pas — l'ancien exemplaire périmé restait au dossier et continuait
+> de bloquer. […] On juge donc PAR TYPE : ce qui compte est de posséder un
+> exemplaire ENCORE VALABLE, **l'historique n'a pas à punir**. »
+
+Sa voisine de fichier n'a jamais reçu la correction. **Troisième fois de la
+soirée** qu'un correctif ne franchit pas la porte du fichier voisin — n°175
+(quatre replis identiques, dont un dans le module réputé réparé), n°176 (le
+n°100 avait constaté sans corriger la cause), et celui-ci.
+
+**Le correctif :** par (personne, type), on retient l'exemplaire dont la
+couverture va le **plus loin**. **On ne masque rien** : s'il est expiré ou dans
+la fenêtre J-30/J-7, l'alarme reste — un vrai trou de couverture reste visible.
+
+**Banc à deux étages** `n180-die-erneuerung-zaehlte-nicht.test.js`, 11 mesures.
+**UNIT** : le défaut rejoué ; la liste se tait avec le renouvellement ; ③ ⭐ elle
+alarme toujours **sans** lui ; ④ ⭐ **deux exemplaires tous deux périmés gardent
+l'alarme**, et c'est le plus récent qui parle ; ⑤ un renouvellement en fenêtre
+d'alerte reste annoncé ; ⑥ deux personnes ne se couvrent pas l'une l'autre ;
+⑦ deux types non plus ; ⑧ un exemplaire supprimé ne fait jamais foi. **KETTE** :
+`nichtPlanbar` et `laeuftAbListe` confrontés sur les mêmes dossiers — ils
+doivent raconter la même histoire, dossier renouvelé comme dossier troué.
+
+**RE-MESURE après déploiement** (chunk `index-DiddW6hl.js`, session conservée) :
+
+    AVANT : NICHT PLANBAR (0) · LÄUFT DEMNÄCHST AB (1) · « 412 TAGE ÜBERFÄLLIG »
+    APRÈS : NICHT PLANBAR (0) · LÄUFT DEMNÄCHST AB (0)
+            « Kein Dokument in der Warnfenster-Zone (J-30/J-7). »
+
+Chaîne : lint EXIT=0 · vitest **441 fichiers / 7079 tests** EXIT=0 · build
+EXIT=0 · deploy EXIT=0 (Version `fbfcc60f`) · re-mesuré en prod.
+
+LEÇON 73 — **quand un correctif s'accompagne d'un commentaire qui explique la
+règle, il faut chercher qui d'autre applique cette règle.** Le 24.07, quelqu'un
+a écrit noir sur blanc « on juge PAR TYPE, l'historique n'a pas à punir » — et
+la fonction d'à côté a continué de punir pendant trois semaines. Un commentaire
+qui énonce une doctrine est une liste de tâches : il faut aller voir tous ceux
+qui devraient l'appliquer.
+
+LEÇON 74 — **cinq faux avertissements en une soirée, et pas un seul faux
+calcul.** n°177 (nuit annulée), n°178 (compté deux fois), n°179 (affiché
+partout), n°180 (document remplacé) — plus le n°175 qui, lui, affirmait un
+chiffre inventé. À chaque fois la règle savait calculer ; c'est ce qu'elle
+regardait, ou l'endroit où elle parlait, qui était faux. Vérifier une alerte,
+ce n'est pas vérifier son calcul : c'est demander **sur quoi** elle porte,
+**pour qui**, et **où** elle s'affiche.
