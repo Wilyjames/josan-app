@@ -120,13 +120,27 @@ La relance a deux dimensions INDEPENDANTES, verifiees a l ecran :
 bestaetigen », >96 h rien, h<0 « Vergangenheit »). Trois personnes en Stufe 1
 avec des urgences differentes : la preuve que les deux ne se confondent pas.
 
-## PROCHAIN : **TEST 29 — PRESENCE REELLE**
-« Saisis la presence reelle du terrain. Verifie : l ecart planifie/reel · qui
-l a signale et quand · l effet sur le … » (charger le Wortlaut complet).
-Point d entree tout pret : la **PRAESENZ-KONTROLLE** de l ecran Durchfuehrung
-(boutons `🟢 anwesend` / `🔴 abwesend`, `✓ Situation bestaetigen`,
-`🔒 Kontrolle abschliessen`, `↩ wieder oeffnen`), et la section
-« WAS ANDERS WAR » qui vient d etre corrigee au n193.
+## TEST 29 — PRESENCE REELLE : **OUVERT, 2 clauses sur 4 jouees**
+
+PASS-JOUE : « qui l a signale et quand » (en-tete « VOM EINSATZLEITER
+BESTAETIGT · wilfried_r@yahoo.fr · 14.08.2026, 04:05 ») et « l ecart
+planifie/reel » — saisi 09:30-14:00 contre un plan 08:00-16:00 sur
+`T4-MA-STORNO`, et l app fait mieux que montrer l ecart : elle detecte la
+CONTRADICTION entre ses propres sources et refuse d arbitrer —
+« ⚠ WIDERSPRUECHE (1) · als abwesend markiert, aber Zeiten erfasst
+(09:30–14:00) · Nichts wird automatisch korrigiert ».
+
+**RESTE A JOUER (2 clauses)** :
+1. « l effet sur le **Lohn** et le **Nachweis** » — croiser avec Lohn-Monat et
+   Leistungsnachweise apres cette saisie.
+2. « une personne **presente mais non planifiee** » — le compteur `Ersatz: 0`
+   existe mais AUCUN bouton d ajout n est visible dans la Praesenz-Kontrolle.
+   A chercher ; si rien ne permet d ajouter un non-planifie, ecrire une
+   RESERVE motivee.
+
+⚠ La ligne de **Daniel Hebinger** (vrai collaborateur) est restee intacte —
+champs vides, aucun bouton selectionne, verifie par capture avant et apres
+chaque geste. Ne JAMAIS y toucher (I2).
 
 **ATTENTION TERRAIN** : l ecran Durchfuehrung suit la SEMAINE ACTIVE de l app.
 En KW 34 (future) il affiche « 0 BEENDET ». Basculer en **KW 33** pour voir les

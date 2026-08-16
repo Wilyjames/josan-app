@@ -5394,3 +5394,53 @@ LEÇON 110 — **`get_page_text` ne voit que `<main>`.** Dialogues, toasts et
 overlays vivent en dehors. Quand un geste « ne fait rien », vérifier d'abord
 avec `read_page` si l'app attend une confirmation — c'est le second piège
 d'instrument de la campagne, après celui du champ voisin.
+
+---
+
+## TEST 29 — PRÉSENCE RÉELLE  ·  **OUVERT — 2 clauses sur 4 jouées**
+
+Wortlaut : « Saisis la présence réelle du terrain. Vérifie : l'écart
+planifié/réel · qui l'a signalé et quand · l'effet sur le Lohn et le Nachweis ·
+une personne présente mais non planifiée. »
+
+Terrain : la **PRÄSENZ-KONTROLLE** de l'écran Durchführung, KW 33,
+`T10-BAU-CONFIRM` du dimanche 16.08. Manipulé UNIQUEMENT sur
+`T4-MA-STORNO` — la ligne de **Daniel Hebinger** (vrai collaborateur) est
+restée intacte, champs vides et aucun bouton sélectionné, vérifié par capture
+avant et après chaque geste (I2).
+
+**Clause « qui l'a signalé et quand » — PASS-JOUÉ.** L'en-tête de chaque
+journée porte l'auteur et l'horodatage :
+
+    T10-BAU-CONFIRM · So 16.08.26
+    VOM EINSATZLEITER BESTÄTIGT
+    wilfried_r@yahoo.fr · 14.08.2026, 04:05
+    geplant: 2 · Ersatz: 0 · abwesend: 1 · mit Ist-Zeit: 0
+
+**Clause « l'écart planifié/réel » — PASS-JOUÉ, et mieux que demandé.** Saisi
+sur `T4-MA-STORNO` : présent, heures réelles **09:30–14:00** contre un plan
+**08:00–16:00**. Après « ✓ Situation bestätigen », une section apparaît :
+
+    ⚠ WIDERSPRÜCHE (1)
+    « Diese Angaben können nicht gleichzeitig stimmen — bitte prüfen.
+      Nichts wird automatisch korrigiert. »
+    T10-BAU-CONFIRM
+    T4-MA-STORNO: als abwesend markiert, aber Zeiten erfasst (09:30–14:00)
+
+L'app ne se contente pas de montrer l'écart au plan : elle détecte la
+**contradiction entre ses propres sources** — le constat de Durchführung dit
+« non effectué », la Präsenz-Kontrolle porte des heures réelles. Et elle
+n'arbitre pas : « Nichts wird automatisch korrigiert », conformément à la
+doctrine de `widersprueche` (« elles ne bloquent pas : elles se montrent,
+l'homme tranche »).
+
+**RESTE À JOUER** : « l'effet sur le Lohn et le Nachweis » (croiser avec
+Lohn-Monat / Leistungsnachweise) et « une personne présente mais non
+planifiée » — le compteur `Ersatz: 0` existe, mais **aucun bouton d'ajout n'est
+visible dans la Präsenz-Kontrolle** : à chercher, et si rien ne permet
+d'ajouter un non-planifié, c'est une réserve à écrire.
+
+**P-\* de ce TEST** : `T4-MA-STORNO` est passé « anwesend » avec les heures
+réelles 09:30–14:00 au 16.08 sur `T10-BAU-CONFIRM` (il restait marqué
+« nicht durchgeführt » côté Durchführung — d'où le Widerspruch, qui est ici la
+mesure elle-même, pas un dégât).
