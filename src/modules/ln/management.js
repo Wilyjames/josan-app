@@ -334,6 +334,17 @@ export function lnBaustellenboxen(week, lnState = {}, sd = null) {
       if (s) { sak = s; break; }
     }
     const sakM = sak && sd ? maByName(sd, sak.name) : null;
+    // n°196 : la box ne gardait AUCUNE equipe — seulement le Sakra designe.
+    // `sakraZiele(box)` rendait donc `ziele: []` des qu il n y avait pas de
+    // Sakra, et « ecrire a la ganze Team » (Wortlaut §114) n atteignait
+    // PERSONNE : le bouton repondait « Kein Mitarbeiter gefunden ». Les gens
+    // sont pourtant deja parcourus juste au-dessus pour trouver le Sakra ; on
+    // les garde, exactement comme le fait `lnManagementListe` pour ses jours.
+    const boxTeam = [];
+    for (const d of aktiveTage)
+      for (const p of eins.filter((x) => x.block === bi && x.tag === d))
+        if (p.name && !boxTeam.some((m) => m.name === p.name))
+          boxTeam.push({ name: p.name, funktion: p.funktion });
     // Ansprechpartner de la box : 1er jour renseigné (nom · tél · mail).
     let ap = null;
     for (const d of aktiveTage) { const parsed = parseAnsprechpartner((b.days[d] || {}).ap); if (parsed) { ap = parsed; break; } }
@@ -365,6 +376,8 @@ export function lnBaustellenboxen(week, lnState = {}, sd = null) {
       sakra: sak ? sak.name : "",
       sakraTel: (sakM && sakM.tel) || (sak && sak.tel) || "",
       sakraMail: (sakM && sakM.email) || "",
+      team: boxTeam.map((m) => m.name),
+      teamFns: boxTeam,
       ap, boxRec, lnStatus, quelle, reFlag, zaehlt, nachweisPflichtig: zaehlt,
       needsLn: zaehlt && lnStatus !== "akzeptiert",
       needsRe: zaehlt && !reFlag,

@@ -1,35 +1,72 @@
 # CAPSULE — reprise immediate
 
 phase : P1 (TESTS 1..100)
-cursor : **TEST 29 CLOS** (4/4, defaut n195 corrige, deploye, re-mesure).
-         **TEST 30 — SAKRA : OUVERT, 1 clause jouee.**
-nextN : n196
-chunk en prod : `index-are4H_nh.js` · suite 456 fichiers / 7255 tests verts.
+cursor : **TEST 30 — SAKRA : OUVERT. Defaut n196 corrige + deploye ; sa
+         RE-MESURE A L ECRAN est DUE.** Puis clauses reception/delai/trace.
+nextN : n197
+chunk en prod : `index-B3xXJpNf.js` · suite 457 fichiers / 7269 tests verts.
 
-## A FAIRE EN PREMIER — TEST 30, la clause qui decide
+## A FAIRE EN PREMIER — re-mesurer le n196 (instrument, pas logique)
 
-Le Wortlaut : « pour le baustelle ohne LN c est **au sakra de la team** que le
-baustelle Manager doit ecrire.. il ecrit a la **ganze team si et seulement si**
-dans la team du baustelle il y a pas de Sakra ». C est un **ciblage par
-equipe** — le canal global n y repond pas.
+Leistungsnachweise > **KW 34** > onglet « Ohne LN (Zeitraum) ». Attendu sur les
+QUATRE boxes : `Kein Sakra — ganzes Team: <les noms>` et un bouton
+**`📨 Team anschreiben`** (et non plus `⭐ Sakra anschreiben`). Sur
+`P-TEST17-STORNO` (jeudi 20.08) les noms attendus sont
+**`T4-MA-STORNO, T14-MA-B`**. **Ne pas cliquer l envoi** : le libelle nomme et
+le `title` suffisent a prouver, et n ecrivent a personne (I2).
 
-DEJA JOUE (ne pas refaire) : Menu > PLANUNG > **Leistungsnachweise** > onglet
-`Sakra-Kanal`. Le canal est **global** et son titre dit vrai : en passant de
-KW 33 a KW 34 toute la page change (3 -> 5 OHNE LN) mais « **2 Sakras & BÜPs** »
-ne bouge pas. Membres : LN-MANAGEMENT, GESCHAEFTSFUEHRUNG, ADMINISTRATOR,
-⭐ `P-TEST13-ABR`, ⭐ `T4-MA-STORNO` (les deux « keine Kontaktdaten »).
+⛔ POURQUOI CE N EST PAS FAIT : le panneau navigateur a cesse d etre affiche.
+**Mecanisme precis** : le tiroir de menu s ouvre par une **transition CSS
+`transform`** ; sans compositing elle ne s acheve jamais, le tiroir reste a
+`x = -198` et TOUT clic sur une entree de menu est refuse (« entirely outside
+the viewport ») — alors que les clics de l **en-tete** passent normalement.
+Ce n est donc PAS « les clics sont morts » (diagnostic du tick d avant,
+corrige) ni un retard de rendu. Ecartes : la recherche globale ne cible que les
+donnees ; aucun parametre d URL n ouvre un ecran (`mat`/`unit`/`fz` = liens
+profonds Material/Fahrzeug ; `dev-harnisch` = DEV seulement).
 
-LE GESTE SUIVANT :
-1. Bouton **`⏰ Fehlende anmahnen`** (onglet `Ohne LN (Zeitraum)`) — c est LUI
-   l « annonce ». Mesurer **qui** il vise : le Sakra de la team du chantier, ou
-   tout le monde ? Le « si et seulement si » est le point de rupture probable.
-2. Puis la **Baustellenbox ohne LN** : ses trois voies du Wortlaut (14) —
-   reclamer au Sakra / zuordnen depuis la base / selbst hochladen.
-3. Puis **reception** cote Mitarbeiter : la reclamation doit arriver comme une
+## n196 — la box annoncait une cible que l acte ne visait pas
+
+Mesure ecran (KW 34, « Ohne LN (Zeitraum) ») : les 4 boxes disaient
+« Kein Sakra — ganzes Team » **sans nommer personne**, sous un bouton
+« ⭐ **Sakra** anschreiben ». Puis le banc a trouve pire : la box ne porte
+**ni `team` ni `teamFns`**, donc `sakraZiele(box)` rendait `ziele: []` —
+**l envoi n atteignait PERSONNE** (« Kein Mitarbeiter gefunden »). La branche
+« ganze Team » du Wortlaut §114, celle que ce TEST verifie, etait morte.
+
+Famille (ii), valeur jamais transmise : l equipe existe dans la semaine,
+`lnManagementListe` l extrait pour ses jours, `lnBaustellenboxen` la parcourt
+deja pour trouver le Sakra — puis la jette. 14e defaut d adressage.
+Corrige dans `management.js` (la box garde `team`/`teamFns`) et
+`LnManagementView.jsx` (la carte appelle `sakraZiele`, nomme, adapte son
+libelle). Routage NON touche : il etait deja juste.
+
+## CLOS ce tick — le « non etabli » du canal Sakra
+
+Les deux lecteurs concordent : `traegtLn` = 150/175 (`isSakraFn`) **+ 325/350**,
+et le canal s annonce « Sakras UND BÜPs (325/350) ». Le canal liste les porteurs
+de la MAISON ; la box lit les fonctions **de la Schicht**. Deux questions
+differentes, chacune bien servie — `T4-MA-STORNO` est ⭐ au canal (qualifie) et
+n est pas Sakra du 20.08 (planifie `100 SI`). **Pas un defaut.**
+
+## RESTE DU TEST 30
+
+1. **Reception** cote Mitarbeiter : la reclamation doit arriver comme une
    **Anfrage tracable** a laquelle on repond en deposant le LN (Wortlaut 16).
-4. Enfin **delai** et **trace** (l onglet `Verlauf` du meme ecran).
+2. **Delai** et **trace** : onglet `Verlauf` du meme ecran.
+3. Les trois voies du Wortlaut (14) depuis la box : reclamer au Sakra /
+   zuordnen depuis la base de tous les LN / selbst hochladen.
+4. **PISTE, non jouee** : le bouton `⏰ Fehlende anmahnen` (envoi groupe) trace
+   `sakra_angeschrieben` avec **`{anzahl}` SEULEMENT**, quand l envoi unitaire
+   trace `{baustelle, sakra, anTeam, empfaenger}`. Une relance groupee ne dit
+   donc ni qui ni pour quel chantier. A JOUER avant d en faire un defaut.
+5. **PISTE, non jouee** : la box envoie **sans previsualisation** (appel direct
+   `mgmt.sakraAnschreiben(box)`), alors que la carte par jour ouvre un panneau
+   « 📨 Nachricht an … » avant d envoyer. Asymetrie observee, non convertie.
 
-NON ETABLI, a ne pas croire : le canal ne compte que 2 membres sur 60+
+## ANCIEN NON ETABLI (garde pour memoire)
+
+le canal ne compte que 2 membres sur 60+
 Mitarbeiter reels, tous deux des comptes de test. Ce n est peut-etre PAS un
 defaut. **Verifier d abord d ou vient l appartenance** (fonction dans les
 Stammdaten, ou fonction portee sur une Schicht ?). Si c est la Schicht, « alle »

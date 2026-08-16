@@ -5734,3 +5734,88 @@ défaut — les vrais collaborateurs n'ont peut-être simplement pas les fonctio
 appartenance (fonction dans les Stammdaten ? fonction portée sur une Schicht ?).
 Si c'est la fonction d'une Schicht, alors « tous les Sakras » dépend du plan
 chargé, et le mot « alle » redeviendrait douteux.
+
+### TEST 30, clause « au Sakra de la team, à toute l'équipe SI ET SEULEMENT SI il n'y en a pas » — **DÉFAUT n°196**
+
+**RÉSOLU D'ABORD, LE « NON ÉTABLI » DU TICK PRÉCÉDENT.** Les deux lecteurs de
+« qui porte un LN » concordent : `traegtLn` = `isSakraFn` (codes **150 / 175**)
+**+ 325 / 350** — et le canal s'annonce « Sakras UND BÜPs (325/350) ». Le canal
+liste les porteurs de la MAISON ; la box lit les fonctions **de la Schicht**.
+Ce sont deux questions différentes, chacune correctement servie : `T4-MA-STORNO`
+est ⭐ au canal (il a la qualification) et n'est pas Sakra du 20.08 (il y est
+planifié `100 SI`). **Pas un défaut.** Le point est clos.
+
+**MESURE À L'ÉCRAN**, Leistungsnachweise > KW 34 > « Ohne LN (Zeitraum) ». Les
+**quatre** Baustellenboxen affichaient, mot pour mot :
+
+    🛠 T18-BAU-KRANK        Kein Sakra — ganzes Team    [⭐ Sakra anschreiben]
+    🛠 Baustelle 4          Kein Sakra — ganzes Team    [⭐ Sakra anschreiben]
+    🛠 P-TEST17-STORNO      Kein Sakra — ganzes Team    [⭐ Sakra anschreiben]
+    🛠 T18-BAU-NACH-KRANK   Kein Sakra — ganzes Team    [⭐ Sakra anschreiben]
+
+Sur la MÊME carte : « il n'y a pas de Sakra », puis un bouton qui dit « écrire
+au **Sakra** ». Et « ganzes Team » ne nommait **personne**.
+
+**PUIS LE BANC A TROUVÉ PIRE QUE L'ÉCRAN.** En rejouant le cas sur une VRAIE box
+(`lnBaustellenboxen`), trois assertions sont tombées : **la box ne porte ni
+`team` ni `teamFns`** — seulement `sakra`, un unique porteur désigné. Or
+`sakraZiele` lit `teamFns` puis se rabat sur `team`. Sur une box sans Sakra elle
+rendait donc `{ ziele: [], sakras: [], anTeam: true }` — **aucun destinataire**.
+`sendMitteilung` bouclait sur une liste vide et `sakraAnschreiben` répondait
+« Kein Mitarbeiter gefunden ».
+
+> **La branche « ganze Team » du Wortlaut §114 — le « si et seulement si » que
+> ce TEST vient précisément vérifier — n'écrivait à PERSONNE.** Le bouton
+> n'était pas seulement mal nommé : sur ces quatre boxes, il était mort.
+
+**CAUSE, famille (ii)** — une valeur que personne ne lit, et cette fois une
+valeur jamais **transmise**. L'équipe existe dans la semaine ;
+`lnManagementListe` l'extrait pour ses entrées par jour (`team` + `teamFns`) ;
+`lnBaustellenboxen` la **parcourt même déjà**, trois lignes plus haut, pour y
+chercher le Sakra — puis la jette. La box tendait à `sakraZiele` un objet
+auquel cette fonction ne pouvait pas répondre. **Quatorzième défaut
+d'adressage** (n°177, 180, 182, 183, 185, 186, 188, 189, 190, 192, 193, 194, 195).
+
+**CORRIGÉ, deux endroits, aucune chaîne d'UI nouvelle** (I6 : « Team
+anschreiben » et « an ganze Team (kein Sakra) » existent déjà en six langues) :
+1. `management.js` — la box garde son équipe (`team` + `teamFns`), dérivée des
+   mêmes `aktiveTage` qui servent déjà à chercher le Sakra ;
+2. `LnManagementView.jsx` — la carte de box appelle enfin `sakraZiele`, **nomme**
+   l'équipe, et son bouton lit la branche (`📨 Team anschreiben` /
+   `⭐ Sakra anschreiben`) avec les destinataires en `title`.
+
+**NON TOUCHÉ, ET C'EST VOULU** : le routage. `sakraZiele` appliquait déjà la
+règle §114 (tous les porteurs, sinon l'équipe) et le toast d'après-envoi disait
+déjà la vérité. On corrige ce que la carte montre **avant** la décision — et on
+lui donne de quoi tenir sa promesse.
+
+**LA SŒUR AVAIT RAISON** : `EintragCard`, dans le même fichier, faisait déjà
+tout juste (calcul, noms, libellé adaptatif, panneau de prévisualisation avant
+envoi). DECIDE étape 2 — on aligne sur la convention de la maison, jamais sur
+une règle inventée. Banc `n196-die-karte-nannte-niemanden` : **14 cas, deux
+étages**, dont ⑥bis qui rejoue le défaut d'origine (équipe retirée → `ziele`
+vide) et ⑧ le différentiel sur la même semaine (box sans Sakra → l'équipe
+nommée ; box avec Sakra → « an Sakra: Ben »).
+
+Lint **0**, suite **457 fichiers / 7269 tests** verts, `DEPLOY_EXIT=0`, chunk
+`index-B3xXJpNf.js` vérifié chargé après deux rechargements.
+
+⛔ **RÉSERVE — LA RE-MESURE À L'ÉCRAN EST DUE, PAS ACQUISE.** Le panneau
+navigateur a cessé d'être affiché pendant le déploiement. **Mécanisme précis,
+nouveau, à garder** : le tiroir de menu s'ouvre par une **transition CSS
+`transform`** ; sans compositing la transition ne s'achève jamais, le tiroir
+reste à `x = -198` et *tout* clic sur une entrée de menu est refusé
+(« entirely outside the viewport »), alors que les clics de l'**en-tête**
+passent normalement. Ce n'est donc ni « les clics sont morts » (tick précédent,
+diagnostic corrigé) ni un simple retard de rendu. Contournements essayés et
+écartés : la recherche globale ne cible que les données, pas les écrans ; l'app
+n'expose aucun paramètre d'URL pour un écran (`mat`, `unit`, `fz` sont des liens
+profonds Material/Fahrzeug ; `dev-harnisch` est réservé au DEV).
+
+**À REJOUER dès que le panneau est affiché** : Leistungsnachweise > KW 34 >
+« Ohne LN (Zeitraum) ». Attendu sur les quatre boxes —
+`Kein Sakra — ganzes Team: <les noms>` et un bouton `📨 Team anschreiben`.
+Sur `P-TEST17-STORNO` (jeudi 20.08) les noms attendus sont
+**`T4-MA-STORNO, T14-MA-B`**. Le clic d'envoi lui-même reste facultatif : le
+`title` et la mention nommée prouvent la correction **sans écrire à personne**,
+ce qui est aussi le geste le plus sûr (I2).

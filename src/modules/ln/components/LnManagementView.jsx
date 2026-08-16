@@ -472,6 +472,16 @@ export default function LnManagementView(props) {
       const t = (box.tage || []).find((x) => x.d === d);
       return `${tt(DAYS_S[d])} ${t && t.dd ? dateLabel(t.dd) : ""}`;
     };
+    // n°196 : la BOX ne consultait JAMAIS `sakraZiele`. Elle lisait le champ brut
+    // `box.sakra` — un seul Sakra designe — pendant que l ACTION
+    // (`mgmt.sakraAnschreiben`) appelait bien `sakraZiele` et ecrivait a toute
+    // l equipe. La carte annoncait donc une cible que l acte ne visait pas, et
+    // ne nommait jamais personne. La carte-soeur `EintragCard` (l. 295) fait
+    // deja ce calcul : on l aligne sur elle, pas sur une regle inventee.
+    const bz = sakraZiele(box);
+    const bEmpf = bz.anTeam
+      ? `${tt("an ganze Team (kein Sakra)")}: ${bz.ziele.join(", ") || "—"}`
+      : `${tt("an Sakra")}: ${bz.ziele.join(", ")}`;
     return (
       <div key={box.key} className="ln-card">
         <div className="ln-card-h">
@@ -491,7 +501,7 @@ export default function LnManagementView(props) {
         <div className="ln-card-z">
           {box.sakra
             ? <span className="ln-sakra">⭐ {box.sakra}<ContactActions tel={box.sakraTel} mail={box.sakraMail} /></span>
-            : <span className="fns">{tt("Kein Sakra — ganzes Team")}</span>}
+            : <span className="fns">{tt("Kein Sakra — ganzes Team")}: {bz.ziele.join(", ") || "—"}</span>}
         </div>
         {box.ap && (box.ap.name || box.ap.tel || box.ap.mail) &&
           <div className="ln-card-z ln-ap">
@@ -519,7 +529,8 @@ export default function LnManagementView(props) {
             <div className="ln-panel-t">⏳ {tt("Wartet auf den Leistungsnachweis des Sakra")}</div>
             <div className="fns">{tt("Kein LN hochgeladen — es gibt nichts zuzuordnen. Der Sakra lädt den Nachweis hoch und setzt dabei den Zeitraum; nach der Prüfung wird der LN über seinen GANZEN Zeitraum zugeordnet.")}</div>
             <div className="rowbtns no-print">
-              <button className="btn-mini" onClick={() => mgmt.sakraAnschreiben(box)}>⭐ {tt("Sakra anschreiben")}</button>
+              <button className="btn-mini" title={bEmpf} onClick={() => mgmt.sakraAnschreiben(box)}>
+                {bz.anTeam ? `📨 ${tt("Team anschreiben")}` : `⭐ ${tt("Sakra anschreiben")}`}</button>
               <button className="linkbtn" onClick={() => lnUploadStart(box)}>🗂 {tt("LN selbst hochladen")}</button>
             </div>
           </div>}
