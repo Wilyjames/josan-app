@@ -1984,7 +1984,7 @@ sinon l'un dément l'autre, et l'utilisateur croit l'écran cassé.
 
 ---
 
-## TEST 13 — WOCHENPLAN : CRÉER, COPIER, EXPORTER · **OUVERT** · 2026-08-16
+## TEST 13 — WOCHENPLAN : CRÉER, COPIER, EXPORTER · **CLOS** · 2026-08-16
 
 Semaine créée pour ce test, loin de l'exploitation : **KW 09 · 01.03–07.03.2027**
 (puis sa copie, KW 10 · 08.03–14.03.2027). Aucune semaine réelle n'a été touchée.
@@ -1993,10 +1993,10 @@ Semaine créée pour ce test, loin de l'exploitation : **KW 09 · 01.03–07.03.
 |---|---|
 | ajout d'une Baustelle, d'une Schicht, de plusieurs Mitarbeiter | **PASS-JOUÉ** (un Mitarbeiter, pas plusieurs) |
 | horaires, fonction, gemeldet als, abgerechnet als | **PASS-JOUÉ** |
-| jours de chantier (Baustellen-Tage) et Schicht durchgehend | **NON JOUÉ** |
+| jours de chantier (Baustellen-Tage) et Schicht durchgehend | **ÉCHEC** → défaut **n°173** |
 | copie vers +7 jours — et ce qu'elle ne recopie pas | **PASS-JOUÉ** ⭐ |
 | export Excel (Baukasten) et PDF | Excel **PASS-JOUÉ** · PDF **RÉSERVE** |
-| la Tages-Nachricht à l'équipe du jour | **NON JOUÉ** |
+| la Tages-Nachricht à l'équipe du jour | **RÉSERVE** — motivée ci-dessous |
 
 **Création.** « + Woche » est verrouillé tant qu'aucune date n'est saisie —
 c'est bien, un acte sans date n'a pas de sens. Date posée au 01.03.2027 : toast
@@ -2061,6 +2061,97 @@ LEÇON 46 (outil) — **`[class*=toast]` attrape aussi le CONTENEUR.** Trois foi
 j'ai relevé des toasts « en double » ; c'était mon sélecteur qui comptait la
 boîte et son contenu. Compter les FEUILLES, ou vérifier que le texte n'est pas
 celui du parent — sinon on ouvre une enquête sur un défaut qui n'existe pas.
+
+**Les jours de chantier — PASS pour l'ajout, ÉCHEC pour ce qu'on en dit.**
+Les Baustellen-Tage sont des pastilles `Mo Di Mi Do Fr Sa So`. Mercredi activé :
+la pastille s'allume et une journée de travail apparaît avec l'horaire du
+chantier (deux `07:00-15:00` dans le magasin). L'ajout marche. Ce que la carte
+en DIT, non — voir le défaut **n°173** ci-dessous.
+
+**RÉSERVE — la Tages-Nachricht n'a pas été envoyée.** Le composant existe
+(`MatTeamMsg`, dans l'écran Material, sous chaque Baustelle) et il se cache de
+lui-même quand aucun jour ne porte d'Einsatz qui COMPTE — c'est pourquoi il
+n'apparaissait pas sur mon chantier de test. L'envoyer pour de vrai
+déposerait une Mitteilung dans la boîte de **vraies personnes** : c'est un
+message envoyé au nom de Wilfrid, qui demande son accord. Non joué, écrit tel
+quel.
+
+---
+
+## DÉFAUT n°173 — **CLOS** · 2026-08-16 · « durchgehend se disait avec un trou dedans »
+
+IST, joué à l'écran : Baustelle dont les jours de chantier sont **lundi et
+mercredi**, mardi VIDE. La carte du Wochenplan affiche
+
+> « ⇥ Mo–Mi · **durchgehend** »
+
+puis, mardi ajouté, elle affiche **exactement la même chose**. Mesuré des deux
+côtés : le libellé ne distingue pas les deux situations. Or « durchgehend »
+veut dire « sans interruption ». Sur le plan, on lit que l'équipe est là lundi,
+mardi et mercredi — alors qu'elle ne vient pas le mardi.
+
+Et le même écran, ailleurs, dit la vérité : la vue Material liste
+« Baustellen-Tage: **Mo 08.03.27 · Di 09.03.27 · Mi 10.03.27** », un par un. La
+même donnée, deux rendus, un seul qui ment.
+
+CAUSE, famille **(ii) — une valeur que personne ne lit** : la liste des jours
+actifs existe, complète (`span(b)`), et l'étiquette n'en consultait que le
+PREMIER et le DERNIER — `multi: sp.length>=2, from: sp[0], to: sp[sp.length-1]`.
+Le NOMBRE de jours ne sortait jamais du calcul.
+
+SWEEP : **deux** endroits déduisaient une plage de ses seules extrémités — la
+carte du Wochenplan (`App.jsx` ~l.1893/1928) et l'en-tête de chaque bloc du
+**PDF** (`printEinsatzplan`, ~l.6354, `DAYS_S[act[0]] → DAYS_S[act.at(-1)]`).
+Les deux passent désormais par la même règle ; le banc interdit le retour du
+motif dans l'un comme dans l'autre.
+
+FIX : la règle quitte le composant pour `src/lib/spanne.js` — `tagesSpanne()`
+rend `{mehrtaegig, von, bis, anzahl, durchgehend}`, où `durchgehend` vaut vrai
+seulement si le nombre de jours égale l'étendue de la plage. Quand il y a un
+trou, la carte dit le COMPTE : « ⇥ Mo–Mi · 2 Tage ». Aucune chaîne neuve —
+« Tage » était déjà traduit dans les cinq langues.
+
+**RE-MESURE après déploiement** (chunk `index-BHQgcARK.js` vérifié chargé,
+version `fda0401f`), et elle est **plus lourde que ma preuve** :
+
+* sur la **vraie** semaine KW 33 (10.08–16.08.2026), **six cartes** annonçaient
+  « durchgehend » — dont « **Mo–So** », soit sept jours. Elles disent maintenant
+  « ⇥ Mo–Sa · **2 Tage** », « ⇥ Mo–So · **2 Tage** », « ⇥ Di–Fr · **2 Tage** ».
+  **Zéro** « durchgehend » restant sur cette semaine ;
+* sur la semaine de test, où lundi-mardi-mercredi se suivent VRAIMENT, la carte
+  dit toujours « ⇥ Mo–Mi · **durchgehend** » — le mot est conservé là où il est
+  vrai.
+
+Ce n'était donc pas un cas de laboratoire : c'est l'affichage quotidien de la
+planification réelle. Un planificateur lisant « Mo–So durchgehend » croyait
+l'équipe mobilisée toute la semaine pour deux jours de travail.
+
+BANC n173 À DEUX ÉTAGES : **UNIT** (le défaut REJOUÉ — l'ancienne règle voit
+bien « Mo–Mi » sur des jours troués ; la nouvelle sépare les deux cas et compte
+les jours ; un seul jour n'est pas une plage ; la semaine entière est continue,
+deux extrémités ne le sont pas ; ordre et doublons sans effet ; rien ne fabrique
+pas de plage). **KETTE** (les DEUX écrans : la carte n'affiche « durchgehend »
+que si ça l'est et dit sinon le nombre de jours ; l'en-tête du PDF suit la même
+règle ; le motif « premier et dernier, sans le compte » ne peut plus revenir ni
+dans l'un ni dans l'autre ; et « Tage » existe bien dans les cinq langues).
+
+Non-régression : n°164 tient (« Montag 08.03 – Sonntag 14.03.2027 »), console
+0 erreur, profil master conservé.
+
+Chaîne : lint EXIT=0 · vitest **434 fichiers / 7003 tests** EXIT=0 · deploy
+EXIT=0 (Version fda0401f) · re-mesuré en prod.
+
+LEÇON 48 — **un mot est une assertion, et se teste comme un calcul.**
+« Durchgehend » n'est pas une décoration : il affirme qu'il n'y a pas de trou.
+Quand un libellé résume plusieurs valeurs, se demander ce qu'il PROMET, puis
+chercher le cas où la promesse est fausse — ici, deux jours espacés.
+
+LEÇON 49 — **quand deux écrans montrent la même donnée, comparer ce qu'ils en
+disent.** La vue Material nommait les trois jours un par un pendant que la carte
+du plan les fondait en « durchgehend ». La contradiction entre deux rendus d'une
+même donnée est un révélateur gratuit — il suffit de regarder les deux.
+
+---
 
 LEÇON 47 (outil) — **`scrollIntoView` ne sert à rien dans un conteneur qui
 défile.** Le créneau visé restait à `y = -95`, puis `-293`. Ce qui a marché :

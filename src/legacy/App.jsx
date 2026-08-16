@@ -42,6 +42,8 @@ import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, no
 // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
 // dans son module, lisible par un test sans DOM.
 import { mitarbeiterEntfernen } from "../lib/stammdaten.js";
+// n°173 — « durchgehend » ne se dit que si les jours se suivent vraiment.
+import { tagesSpanne } from "../lib/spanne.js";
 import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFor, safeFor } from "../lib/psa.js";
 import { FUNKTIONEN, STATUS, statusLabel, einsaetzeImZeitraum, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, problemSchichten, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, teamHatSakra, nextShifts, buildICS, weekAuslastung, auslastungStufe, ruheVerstoesse, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, setDurchfuehrung, setBestaetigungsTor } from "../lib/woche.js";
 // n°64 : le Treffpunkt est un champ libre — parfois une adresse, parfois un
@@ -1890,7 +1892,11 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
     const names=team.map(t=>t.nm).filter(Boolean);const dd=dayDate(week.monday,d);
     const warn=team.some(t=>t.nm&&((qualis?expiredCerts(qualis,t.nm,dd,t.maId).length:0)||((arbzg&&arbzg[t.nm+"|"+d])||[]).length));
     return{bi,cls:wbStatus(D),status:clean(D.status),title:clean(b.titles[d])||b.titles.find(Boolean)||"—",kunde:clean(D.kunde),anr:clean(D.anr),uhrzeit:clean(D.uhrzeit),warn,
-      team,multi:sp.length>=2,from:sp[0],to:sp[sp.length-1],names:names.length,
+      // n°173 : la plage ne se résume pas à son premier et son dernier jour —
+      // « durchgehend » ne se dit que si les jours se suivent VRAIMENT.
+      team,...(()=>{const s=tagesSpanne(sp);
+        return{multi:s.mehrtaegig,from:s.von,to:s.bis,tage:s.anzahl,durchgehend:s.durchgehend};})(),
+      names:names.length,
       confd:bestVon?team.filter(t=>t.nm&&t.farbe==="gruen").length
         :names.filter(n=>conf&&conf[`${week.tag}_${n}`]).length,
       ln:isX(D.ln),re:isX(D.re),lo:isX(D.lo)};};
@@ -1925,7 +1931,7 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
             <div key={c.bi} className={"wm-card st-"+c.cls} role="button" tabIndex={0}
               onClick={()=>onOpen(c.bi)} onKeyDown={e=>{if(e.key==="Enter")onOpen(c.bi);}}>
               <span className="wm-spine"/>
-              {c.multi&&<span className="wm-span">⇥ {tt(DAYS_S[c.from])}–{tt(DAYS_S[c.to])} · {tt("durchgehend")}</span>}
+              {c.multi&&<span className="wm-span">⇥ {tt(DAYS_S[c.from])}–{tt(DAYS_S[c.to])} · {c.durchgehend?tt("durchgehend"):`${c.tage} ${tt("Tage")}`}</span>}
               <div className="wm-top">
                 <span className="wm-name">{c.title}</span>
                 {statusLabel(c.status)&&<span className={"wm-state st-"+c.cls}><span className="wm-sd"/>{tt(statusLabel(c.status))}</span>}
@@ -6351,7 +6357,11 @@ function printEinsatzplan(week,sagen){
     const title=(b.titles||[]).find(Boolean)||"—";
     const act=[];for(let d=0;d<7;d++){const D=b.days[d];if(D.uhrzeit||D.kunde||D.anr)act.push(d);}
     if(!act.length)return "";
-    const span=act.length>=2?"<span class=km>"+DAYS_S[act[0]]+" → "+DAYS_S[act[act.length-1]]+"</span>":"";
+    // n°173 : même règle qu'à l'écran — une flèche entre deux jours ne doit
+    // pas laisser croire que les jours du milieu sont travaillés.
+    const sp2=tagesSpanne(act);
+    const span=sp2.mehrtaegig?"<span class=km>"+DAYS_S[sp2.von]+" → "+DAYS_S[sp2.bis]
+      +(sp2.durchgehend?"":" ("+sp2.anzahl+" "+tt("Tage")+")")+"</span>":"";
     const days=act.map(d=>{const D=b.days[d];
       const team=(b.pers||[]).map(p=>p.perDay[d]).filter(pd=>(pd.gemeldet||pd.abgerechnet||pd.funktion));
       const rows=team.map(pd=>"<tr><td>"+(pd.funktion||"—")+"</td><td>"+(pd.gemeldet||"—")+"</td><td>"+(pd.abgerechnet||"<i style=color:#9AA5B2>wie gemeldet</i>")+"</td><td class=c>"+(isX(pd.auto)?"🚗":"")+"</td></tr>").join("");

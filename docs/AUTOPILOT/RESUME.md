@@ -1,6 +1,6 @@
 PROTOCOL=v5.4
 PHASE=P1 (TESTS 1..100, ordre strict)
-CURSOR=TEST 13 — WOCHENPLAN, OUVERT : 4 clauses sur 6 jouees. TESTS 9..12 CLOS.
+CURSOR=TEST 14 — PLANUNGS-ASSISTENT (« teste-le a fond »). TESTS 9..13 CLOS.
 STATUS=OK — session vivante (master, mode team), Wilfrid s'est reconnecte.
   ⚠ LECON A NE PAS REFAIRE : pour forcer le nouveau chunk j'ai desenregistre
   le service worker + vide les caches ; le panneau s'est ensuite rouvert sur
@@ -8,11 +8,11 @@ STATUS=OK — session vivante (master, mode team), Wilfrid s'est reconnecte.
   SW coute la session, et je ne saisis jamais d'identifiant (I1) : il faut
   alors attendre Wilfrid. Prefer : verifier le nom du chunk, et si l'ancien
   persiste, recharger DEUX fois avant d'envisager la purge.
-LAST_CLOSED=TESTS 9, 10, 11, 12 — defauts n167..n172 corriges, deployes et
-  re-mesures a l'ecran, un par un.
-NEXT_DEFECT=n173
+LAST_CLOSED=TESTS 9..13 — defauts n167..n173 corriges, deployes et re-mesures
+  a l'ecran, un par un.
+NEXT_DEFECT=n174
 LAST_COMMIT=voir git log (n172)
-LAST_BUILD=index-DplvWaNu.js (Version 23cc1e17) — verifie CHARGE a l'ecran.
+LAST_BUILD=index-BHQgcARK.js (Version fda0401f) — verifie CHARGE a l'ecran.
   ⭐ RECETTE QUI MARCHE, sans perdre la session : registration.update(),
   attendre ~1,5 s, puis location.reload(), puis RE-LIRE le nom du chunk et
   recharger une 2e fois s'il n'a pas change. NE JAMAIS desenregistrer le SW
@@ -28,22 +28,30 @@ REOPENED_AXES=NONE (A1..A15 pas encore ouverts — HANDOFF-2)
 OPEN_RETESTS=NONE
 STALE_PASSES=NONE. Aucun PASS reutilise pour sauter du travail ce tick.
 FLAKY_BLOCKERS=NONE
-NEXT_ACTION=Finir le TEST 13 — il reste TROIS choses, sur la semaine de test
-  deja creee (KW 09 · 01.03-07.03.2027, chantier P-TEST13-BAU) :
-  (1) jours de chantier (Baustellen-Tage) et « Schicht durchgehend » ;
-  (2) la Tages-Nachricht a l'equipe du jour ;
-  (3) le PDF reste une RESERVE : printEinsatzplan ouvre une popup et appelle
-      w.print() — dialogue systeme modal, risque de figer le panneau, et la
-      session ne se repare pas sans identifiant (I1). Ne pas cliquer.
-  Puis TEST 14 (Planungs-Assistent, « teste-le a fond »).
-  ⭐ CE QUI EST DEJA PROUVE au TEST 13 : creation d'une semaine (bouton
-  verrouille sans date, insertion chronologique), Baustelle + Schicht +
-  Mitarbeiter, horaires/fonction/gemeldet/abgerechnet (les deux colonnes
-  distinctes, prouve aux deux bouts), COPIE +7 qui emporte la planification
-  et LAISSE le statut, export Excel (15 756 octets, MIME correct).
-  OBJETS P-* A NETTOYER : plan:week:01.03-07.03.27 et 08.03-14.03.27 (+ leurs
-  entrees dans plan:index). ⚠ L'app n'offre AUCUN retrait d'UNE semaine — le
-  seul bouton efface TOUTE la planification : ne jamais le cliquer.
+NEXT_ACTION=TEST 14 — PLANUNGS-ASSISTENT, spec l.412+ : « L'assistant vient
+  d'etre optimise. Teste-le a fond » — CHACUN de ses criteres, un par un, a
+  charger VERBATIM. L'assistant s'ouvre depuis un Kasten (bouton
+  « 🧠 Assistent: 69 » vu sur la semaine de test).
+  ⭐ SEMAINES DE TEST DISPONIBLES, deja en place, a reutiliser :
+  KW 09 · 01.03-07.03.2027 et KW 10 · 08.03-14.03.2027, chantier P-TEST13-BAU,
+  gemeldet P-TEST13-MA / abgerechnet P-TEST13-ABR, jours Mo+Di+Mi.
+  ⚠ L'app n'offre AUCUN retrait d'UNE semaine (le seul bouton efface TOUTE la
+  planification : ne jamais le cliquer). Ces deux semaines restent donc.
+  RESERVES OUVERTES, ecrites et non contournees :
+  · TEST 10 : creer un acces (e-mail a une personne reelle) ; « ne peut plus se
+    connecter » (compte d'un tiers, I1) ; voir une trace du n169 apparaitre
+    (le mode DEMO n'ecrit rien, il ne prouve aucune ecriture).
+  · TEST 11 : ne PAS cliquer « App-Cache leeren » (efface les cles josan*, donc
+    le profil). CONSTAT : en mode LOCAL il effacerait state:/plan:/app: — les
+    donnees elles-memes — en promettant l'inverse.
+  · TEST 12 : restauration et Werksreset non joues sur des donnees reelles (H2),
+    joues jusqu'a leur porte. Journal d'erreurs vide : nettoyage non jouable.
+  · TEST 13 : le PDF n'est pas clique — printEinsatzplan ouvre une popup et
+    appelle w.print(), dialogue systeme modal qui peut figer le panneau.
+    La Tages-Nachricht n'est pas envoyee : elle depose une Mitteilung chez de
+    VRAIES personnes, ce qui demande l'accord de Wilfrid.
+  ⚠ OUTIL : le selecteur de semaine est un <select> — piloter par
+  native setter + change, jamais par un clic sur l'option.
   A TRANCHER PAR WILFRID : deux salaires orphelins dans app:stammdaten
   (`22zxqsj` herite d'un retrait anterieur ; `fv4sfx5` cree par ma mesure
   d'avant-correctif). `verwaisteLohnsaetze()` sait les nommer ; je ne detruis
