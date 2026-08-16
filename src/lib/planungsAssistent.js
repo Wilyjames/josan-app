@@ -16,7 +16,7 @@
 import { slug, clean } from "./format.js";
 import { isoDay, dayDate } from "./dates.js";
 import { maByName, rateFor } from "./lohn.js";
-import { weekEinsaetze } from "./woche.js";
+import { weekEinsaetze, geplanteSchicht } from "./woche.js";
 import { naehe, NAEHE_BONUS } from "./geo.js";
 import { funktionsCode } from "./funktionen.js";
 // U0.2 : LA porte de la couche A. L'assistant ne rejuge rien — il demande.
@@ -35,7 +35,12 @@ export { expiredCerts } from "../modules/einsatzsteuerung/logic.js";
 /** Carte `nom|jour` → avertissements ArbZG (>10 h le même jour, <11 h de repos). */
 export function arbzgMap(week) {
   const out = {}; if (!week) return out;
-  const E = weekEinsaetze(week).filter((e) => e.name && e.von && e.bis);
+  // n°177 — une Schicht ANNULÉE ne contraint plus le repos. `ruheVerstoesse`
+  // triait depuis toujours (« Storniert / Ausfall unbezahlt zählen nirgends ») ;
+  // cette jumelle-ci, qui calcule la même loi pour l'écran de saisie, prenait
+  // tout Einsatz nommé et horodaté. Mesuré : une nuit STORNIERT du samedi
+  // faisait afficher « ⚠ <11H RUHE » sur le dimanche suivant.
+  const E = weekEinsaetze(week).filter((e) => e.name && e.von && e.bis && geplanteSchicht(e));
   const byName = {}; E.forEach((e) => { (byName[e.name] = byName[e.name] || []).push(e); });
   Object.values(byName).forEach((list) => {
     const nm = list[0].name; const perDay = {};
@@ -259,7 +264,10 @@ export function freieKandidaten(week, tag, ctx = {}, { funktion = null, adresse 
   // cas metier reel (la Wochenbilanz lui consacre une table, le plan affiche
   // « DOPPEL: 2x »). C'est un filtre de PROPOSITION — on ne suggere pas
   // quelqu'un qui travaille deja, mais l'ecriture reste permise.
-  const busy = new Set(E.filter((x) => x.tag === tag).map((x) => x.name));
+  // n°177 — une Schicht ANNULEE ne rend plus personne « occupe ». Sans ce tri,
+  // quelqu un dont la seule Schicht du jour est stornierte etait presente comme
+  // « SCHON EINGEPLANT » — un motif faux, sur une personne libre.
+  const busy = new Set(E.filter((x) => x.tag === tag && geplanteSchicht(x)).map((x) => x.name));
   const datum = week && week.monday ? dayDate(week.monday, tag) : null;
   const alle = namen || (sd.mitarbeiter || []).map((m) => m.name);
   // U0.2 — LES INTERDITS VIENNENT D'UNE SEULE PORTE.

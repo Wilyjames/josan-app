@@ -2812,3 +2812,95 @@ défauts ce soir viennent d'un même bout de logique dupliqué à la main (le re
 du n°175 en quatre exemplaires, les champs du n°176 en un seul). La correction
 qui dure n'est pas celle qui répare les copies, c'est celle qui supprime la
 copie.
+
+---
+
+## DÉFAUT n°177 — **CLOS** · 2026-08-16 · « une Schicht annulée contraignait encore »
+
+**TEST 16**, premier cas provoqué. Relevé du magasin pour `T4-MA-STORNO`, KW 33 :
+
+    Mo 10.08  22:00-06:00  T6-BAU-AUSFALL   · Ausfallschicht unbezahlt
+    Di 11.08  08:00-16:00  T4-BAU-STORNO    · Storniert
+    Sa 15.08  22:00-06:00  T8-BAU-KASKADE   · Storniert
+    So 16.08  08:00-16:00  T10-BAU-CONFIRM  · (offen)
+
+**JOUÉ À L'ÉCRAN**, éditeur de la Schicht du dimanche :
+
+    T4-MA-STORNO   Σ 7:30 H/W   ⚠ <11H RUHE
+    ⚠ HINWEISE (1)
+       T4-MA-STORNO · <11H RUHE → Schicht kürzen oder Person tauschen
+
+La seule paire de sa semaine sous onze heures est **Sa 22:00→06:00 puis So
+08:00** — deux heures. Et cette nuit-là est **STORNIERT** : elle n'a pas eu
+lieu. L'avertissement de sécurité portait sur du travail qui n'existe pas.
+(Mo 06:00 → Di 08:00 fait 26 h ; aucune autre paire n'approche onze.)
+
+**CAUSE, famille (ii) — une valeur que personne ne lit.** `weekEinsaetze` ne
+filtre rien : chaque Einsatz porte son `status` et son `wirk`, et le tri
+appartient au LECTEUR. `ruheVerstoesse` (woche.js) triait, et le disait :
+« Storniert / Ausfall unbezahlt / Ausfall offen zählen nirgends ». `arbzgMap`
+(planungsAssistent.js), qui calcule la **même loi** pour l'écran de saisie, ne
+lisait pas le statut du tout — `e.name && e.von && e.bis`.
+
+Deux implémentations de l'ArbZG, deux réponses différentes sur les mêmes
+données. Celle que le planificateur voit était la fausse.
+
+**CE QUE ÇA COÛTAIT :** un faux avertissement de sécurité est pire qu'un
+avertissement absent — il apprend à passer outre. L'app le sait et l'écrit
+ailleurs : une confirmation redemandée pour rien « apprend au Mitarbeiter à
+cliquer sans lire ». Ici, c'est la vigilance ArbZG qu'on usait.
+
+**BALAYAGE — la même omission, deuxième exemplaire.** `freieKandidaten`, même
+fichier : `busy` retenait tout Einsatz du jour, statut compris. Or `busy`
+n'affiche pas un motif, il **retire le nom de la liste** (`frei = alle.filter(n
+=> !busy.has(n) …)`). Quelqu'un dont la seule Schicht du jour était annulée
+**disparaissait** des propositions — libre, disponible, invisible. C'est
+exactement le danger que le n°155 avait nommé : « le danger n'est pas de
+proposer un non-qualifié, c'est d'effacer un qualifié, en silence ».
+
+### Le correctif — la règle à un seul endroit
+
+`woche.js` exporte désormais `geplanteSchicht(e)`, qui dit la règle une fois :
+compte ce qui compte, **plus ce qui n'est pas encore confirmé** — « le repos
+entre deux gardes se juge sur le plan, pas sur la paie ». Les quatre lecteurs
+qui la ré-écrivaient à la main passent par elle, et les deux qui l'ignoraient
+l'appellent enfin.
+
+**Banc à deux étages** `n177-eine-abgesagte-schicht-bindet-nicht.test.js`, 13
+mesures. **UNIT** : la règle seule, y compris la moitié qu'il ne fallait pas
+perdre (non confirmée = toujours contraignante) et les entrées mal formées.
+**KETTE**, sur une vraie semaine construite avec `emptyBlock` : ⑤ rejoue le
+défaut ; ⑥ la nuit STORNIERT ne produit plus rien ; ⑦ **la même nuit réelle le
+produit toujours** — on n'a rien éteint ; ⑧ l'Ausfallschicht non plus ; ⑨ ⭐ les
+deux lecteurs de l'ArbZG sont confrontés sur les trois statuts et doivent
+**s'accorder** ; ⑩ le compteur « >10h » se tait aussi sur une journée annulée
+de 14 h, et parle sur une vraie ; ⑪–⑬ l'assistant ne raye plus une personne
+libre, mais raye toujours celle qui travaille.
+
+**RE-MESURE après déploiement** (chunk `index-fp-4cm2l.js`, session conservée),
+**même semaine, même Schicht, même éditeur** :
+
+    AVANT : Σ 7:30 H/W  ⚠ <11H RUHE   ·  ⚠ HINWEISE (1)  ·  ❓ DATENLAGE (2)
+    APRÈS : Σ 7:30 H/W                ·  (plus de bloc)   ·  ❓ DATENLAGE (2)
+
+Le faux s'est tu ; le reste est intact. Sur la grille, la carte du dimanche a
+perdu son ⚠ et la nuit du samedi affiche toujours `• STORNIERT`.
+
+Chaîne : lint EXIT=0 · vitest **438 fichiers / 7050 tests** EXIT=0 · build
+EXIT=0 · deploy EXIT=0 (Version `03d87497`) · re-mesuré en prod.
+
+LEÇON 65 — **deux implémentations d'une même loi finissent par diverger, et
+c'est celle que l'utilisateur voit qui se trompe.** Le radar de repos et la
+pastille de saisie calculaient l'ArbZG chacun de son côté. L'un triait, l'autre
+non. Quand une règle a deux lecteurs, la question n'est pas « lequel est
+correct ? » mais « pourquoi y en a-t-il deux ? ».
+
+LEÇON 66 — **un faux avertissement coûte la crédibilité de tous les autres.**
+Il n'existe pas d'alerte « sans conséquence » : celle qui crie pour rien apprend
+à ignorer celle qui crie pour de bon. Une alerte de sécurité inexacte n'est pas
+une gêne, c'est une panne.
+
+LEÇON 67 — **« occupé » n'est pas un affichage, c'est un filtre.** Croire que
+`busy` posait un motif visible m'a presque fait sous-estimer le défaut : il
+retirait le nom. Avant de juger la gravité d'une condition, il faut savoir si
+elle décore ou si elle exclut.

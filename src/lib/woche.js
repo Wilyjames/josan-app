@@ -339,7 +339,7 @@ export function computeWeek(week,nameOf){const E0=weekEinsaetze(week),BD=blockDa
   BD.forEach(b=>{if(b.status)status[b.status]=(status[b.status]||0)+1;});
   // Doppelschicht : se juge sur le PLAN (une double réservation doit se voir
   // avant même la confirmation), pas seulement sur ce qui compte déjà.
-  const dk={};E0.filter(e=>e.wirk.zaehlt||e.unbestaetigt).forEach(e=>{if(!e.gm)return;const k=`${e.gm}|${e.tag}`;(dk[k]=dk[k]||[]).push(e);});
+  const dk={};E0.filter(geplanteSchicht).forEach(e=>{if(!e.gm)return;const k=`${e.gm}|${e.tag}`;(dk[k]=dk[k]||[]).push(e);});
   const doppel=Object.entries(dk).filter(([,l])=>l.length>1).map(([k,list])=>({name:k.split("|")[0],tag:+k.split("|")[1],list}));
   const pend=BD.filter(b=>statusWirkung(b.status).pending);
   return{schichten:E.length,net:E.reduce((s,e)=>s+e.net,0),bstTage:BD.length,maCount:new Set(E.map(e=>nm(e))).size,
@@ -413,7 +413,7 @@ export function sakraOf(week,bi,d,sd,eins){
 export function weekAuslastung(week){const m={};
   // Charge PLANIFIÉE : une Schicht pas encore confirmée pèse déjà sur la
   // semaine du MA — l'assistant ne doit pas surplanifier en attendant le vert.
-  weekEinsaetze(week).forEach(e=>{if(e.wirk.zaehlt||e.unbestaetigt)m[e.name]=(m[e.name]||0)+e.net;});return m;}
+  weekEinsaetze(week).forEach(e=>{if(geplanteSchicht(e))m[e.name]=(m[e.name]||0)+e.net;});return m;}
 // Ampel zur Wochen-Auslastung. Referenz ArbZG §3: max. Ø 48 h/Woche.
 // grün < warnH · orange warnH..seuil · rot >= seuil.  Eingabe: Minuten.
 export const AUSLASTUNG_SEUIL_H=48;
@@ -424,12 +424,38 @@ export function auslastungStufe(min,seuilH=AUSLASTUNG_SEUIL_H){
 export function noteStufe(note){if(note==null||note==="")return null;
   const n=+note;if(Number.isNaN(n))return null;return n>=4?"gut":n>=3?"mittel":"schwach";}
 
+// ============================================================
+//  TEST 16 · DÉFAUT n°177 — UNE SCHICHT ANNULÉE CONTRAIGNAIT ENCORE.
+//
+//  `weekEinsaetze` ne filtre rien : chaque Einsatz porte son `status` et son
+//  `wirk`, et c'est au LECTEUR de trier. `ruheVerstoesse` triait — « Storniert
+//  / Ausfall unbezahlt / Ausfall offen zählen nirgends ». `arbzgMap`, qui
+//  calcule la MÊME loi pour l'écran de saisie, ne triait pas : elle prenait
+//  tout Einsatz ayant un nom et des heures.
+//
+//  Mesuré en production, KW 33, T4-MA-STORNO :
+//      Sa 15.08  22:00-06:00  T8-BAU-KASKADE   · STORNIERT
+//      So 16.08  08:00-16:00  T10-BAU-CONFIRM  · (offen)
+//  → l'éditeur affichait « ⚠ <11H RUHE » et « HINWEISE 1 » sur le dimanche,
+//  à cause d'une nuit qui N'A PAS EU LIEU. Aucune autre paire de sa semaine
+//  n'est sous onze heures : le chiffre ne pouvait venir que de là.
+//
+//  Un faux avertissement de sécurité est pire qu'un avertissement absent :
+//  il apprend au planificateur à passer outre. Le jour où le repos manque
+//  vraiment, la pastille a déjà perdu son sens.
+//
+//  La règle vit désormais à UN endroit. Elle dit ce qu'elle dit : une Schicht
+//  pas encore confirmée reste PLANIFIÉE — la sécurité se juge sur le plan,
+//  pas sur la paie — mais une Schicht annulée ne contraint plus personne.
+// ============================================================
+export const geplanteSchicht=(e)=>!!(e&&((e.wirk&&e.wirk.zaehlt)||e.unbestaetigt));
+
 // ---------- Ruhezeit-Radar (V11): < 11 h zwischen Schichtende und nächstem Beginn ----------
 export function ruheVerstoesse(data,fromD,toD){
   const out=[];const byName={};
   // Une Schicht pas encore confirmée reste PLANIFIÉE : le repos entre deux
   // gardes se juge sur le plan, pas sur la paie — la sécurité n'attend pas.
-  allEinsaetze(data).forEach(e=>{if(!(e.wirk.zaehlt||e.unbestaetigt)||!e.monday)return;
+  allEinsaetze(data).forEach(e=>{if(!geplanteSchicht(e)||!e.monday)return;
     const d=dayDate(e.monday,e.tag);if(!d)return;
     const a=parseHM(e.von||""),b=parseHM(e.bis||"");if(a==null||b==null)return;
     const s=new Date(d.getTime()+a*60000);let en=new Date(d.getTime()+b*60000);
@@ -497,7 +523,7 @@ export function teamHatSakra(team,d,{abs=null,datum=null}={}){
 export function nextShifts(data,name,now=new Date()){
   // Le MA doit VOIR ses Schichten planifiées même avant de les confirmer —
   // sinon il ne saurait pas quoi confirmer. Seule la PAIE attend la porte.
-  return allEinsaetze(data).filter(e=>e.name===name&&e.monday&&(e.wirk.zaehlt||e.unbestaetigt)).map(e=>{
+  return allEinsaetze(data).filter(e=>e.name===name&&e.monday&&geplanteSchicht(e)).map(e=>{
     const d=dayDate(e.monday,e.tag);const[von]=splitUhrzeit(e.uhrzeit);const t=parseHM(von||"07:00");
     const start=new Date(d);start.setHours(Math.floor(t/60),t%60,0,0);return{...e,start};})
     .filter(e=>e.start>=new Date(now.getTime()-6*36e5)).sort((a,b)=>a.start-b.start);}
