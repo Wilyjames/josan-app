@@ -686,7 +686,50 @@ export function befund(kontext, entwurf) {
   }
 
   void iso;
-  return { a, b, d, erlaubt: a.length === 0, zahlen: { a: a.length, b: b.length, d: d.length } };
+  // ============================================================
+  //  TEST 16 · DÉFAUT n°178 — LE PANNEAU COMPTAIT DES LIGNES,
+  //  PAS DES PROBLÈMES.
+  //
+  //  Le Befund parcourt les POSTES de la Schicht. Quand la même personne y
+  //  figure deux fois — cas métier réel, la Doppelschicht a sa propre
+  //  pastille « DOPPEL: 2× » — chaque constat la concernant était poussé
+  //  deux fois. Mesuré à l'écran le 16.08, en ajoutant T4-MA-STORNO une
+  //  seconde fois sur la Schicht du dimanche :
+  //
+  //      ⚠ HINWEISE (2)
+  //         T4-MA-STORNO >10H → Schicht kürzen … >10H → Schicht kürzen …
+  //      ❓ DATENLAGE (3)
+  //         T4-MA-STORNO KEINE STARTADRESSE … KEINE STARTADRESSE …
+  //
+  //  Un seul problème, compté deux fois, écrit deux fois de suite.
+  //
+  //  CAUSE, famille (ii) — une valeur que personne ne lit. `arbzgMap` prend
+  //  soin de ne pas se répéter (`if (!out[k].includes(w))`) : l'unicité est
+  //  établie à la source, par personne et par jour. Ce consommateur-ci ne la
+  //  lisait pas — il ré-émettait par POSTE ce qui vaut par PERSONNE. Et
+  //  l'app sait déjà faire : l'agrégat des Befunde dédoublonne par code.
+  //
+  //  Même famille que le n°171 : un compteur qui n'est pas le total de ce
+  //  qu'il annonce. « HINWEISE (2) » sur un seul fait, c'est un écran qui
+  //  exagère — et un écran qui exagère se fait ignorer.
+  //
+  //  Un constat est identifié par ce qu'il DIT et sur QUI : même niveau,
+  //  même code, même personne, même texte = le même constat. Deux personnes
+  //  ayant le même problème restent deux constats ; une personne ayant deux
+  //  problèmes distincts aussi.
+  // ============================================================
+  const einmal = (liste) => {
+    const vu = new Set(), out = [];
+    for (const it of liste) {
+      const k = `${it.ebene}|${it.code}|${it.wer}|${it.text}`;
+      if (vu.has(k)) continue;
+      vu.add(k); out.push(it);
+    }
+    return out;
+  };
+  const [aE, bE, dE] = [einmal(a), einmal(b), einmal(d)];
+  return { a: aE, b: bE, d: dE, erlaubt: aE.length === 0,
+    zahlen: { a: aE.length, b: bE.length, d: dE.length } };
 }
 
 // ============================================================

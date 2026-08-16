@@ -2904,3 +2904,80 @@ LEÇON 67 — **« occupé » n'est pas un affichage, c'est un filtre.** Croire 
 `busy` posait un motif visible m'a presque fait sous-estimer le défaut : il
 retirait le nom. Avant de juger la gravité d'une condition, il faut savoir si
 elle décore ou si elle exclut.
+
+---
+
+## DÉFAUT n°178 — **CLOS** · 2026-08-16 · « le panneau comptait des lignes, pas des problèmes »
+
+**TEST 16**, cas « deux Schichten pour la même personne au même moment ».
+Provoqué à l'écran, KW 33, Schicht du dimanche `T10-BAU-CONFIRM` : j'ai ajouté
+`T4-MA-STORNO` une **seconde** fois — le cas métier que la maison assume, elle
+lui consacre une pastille.
+
+**Ce qui a bien répondu, pendant la frappe** — donc le cas est bien signalé au
+moment de la saisie, comme le TEST l'exige :
+
+    T4-MA-STORNO   Σ 15:00 H/W   DOPPEL: 2×   ⚠ >10H
+
+La charge hebdomadaire est passée de `Σ 7:30` à `Σ 15:00` instantanément, le
+doublon est nommé, et l'ArbZG §3 (« plus de dix heures le même jour ») apparaît.
+
+**Ce qui a mal répondu** — le panneau du dessous :
+
+    ⚠ HINWEISE (2)
+       T4-MA-STORNO >10H → Schicht kürzen … >10H → Schicht kürzen …
+    ❓ DATENLAGE (3)
+       T4-MA-STORNO KEINE STARTADRESSE … KEINE STARTADRESSE …
+
+Un seul problème, compté deux fois, écrit deux fois de suite.
+
+**CAUSE, famille (ii) — une valeur que personne ne lit.** `arbzgMap` prend soin
+de ne pas se répéter (`if (!out[k].includes(w))`) : l'unicité est établie à la
+source, **par personne et par jour**. `befund` ne la lisait pas — il parcourt
+les POSTES, et ré-émettait par poste ce qui vaut par personne. L'app sait
+pourtant faire : l'agrégat des Befunde dédoublonne par code.
+
+Même famille que le n°171 (« belegt n'était pas un total ») : un compteur qui
+n'est pas le total de ce qu'il annonce. Et même conséquence que le n°177,
+mesuré une heure plus tôt — un écran qui exagère se fait ignorer. Le n°177
+inventait un avertissement ; celui-ci gonfle ceux qui existent.
+
+**Le correctif :** un constat est identifié par ce qu'il DIT et sur QUI — même
+niveau, même code, même personne, même texte. Le reste est conservé.
+
+**Banc à deux étages** `n178-ein-problem-zaehlt-einmal.test.js`, 10 mesures.
+**UNIT** : la même personne deux fois → un avertissement ; le défaut rejoué ;
+et surtout les deux invariants qu'un dédoublonnage trop large aurait cassés —
+**deux personnes** avec le même problème restent deux constats, **une personne**
+avec deux problèmes distincts garde les deux. La Datenlage se dédoublonne
+aussi ; chaque item survivant garde motif ET réparation. **KETTE** : le cas
+d'écran rejoué, compteurs compris ; et ⑧ ⭐ **dédoublonner n'autorise rien de
+nouveau** — un interdit répété reste un interdit, `erlaubt` ne bouge pas.
+
+**RE-MESURE après déploiement** (chunk `index-CDbKLeEj.js`, session conservée),
+**même Schicht, même double planification** :
+
+    AVANT : ⚠ HINWEISE (2) · phrase ×2   ❓ DATENLAGE (3) · phrase ×2
+    APRÈS : ⚠ HINWEISE (1) · phrase ×1   ❓ DATENLAGE (2) · phrase ×1
+
+Les pastilles de ligne sont intactes — `Σ 15:00 H/W`, `DOPPEL: 2×`, `⚠ >10H` sur
+les deux lignes — et c'est correct : elles décrivent chaque ligne, pas le fait.
+
+**TERRAIN RENDU COMME TROUVÉ (I3)** : la seconde ligne a été retirée. Vérifié
+dans le magasin — le dimanche ne porte plus que `T4-MA-STORNO` et
+`Daniel Hebinger` — et à l'écran, les pastilles sont revenues à `Σ 7:30 H/W`
+sans `DOPPEL` ni `>10H`.
+
+Chaîne : lint EXIT=0 · vitest **439 fichiers / 7060 tests** EXIT=0 · build
+EXIT=0 · deploy EXIT=0 (Version `42b27e28`) · re-mesuré en prod.
+
+LEÇON 68 — **un fait qui vaut par personne ne se compte pas par ligne.** La
+boucle du Befund parcourt des postes ; le constat, lui, porte sur quelqu'un.
+Chaque fois qu'un code itère sur une liste pour produire des messages, il faut
+demander : de quoi ce message parle-t-il vraiment — de l'élément parcouru, ou
+d'une entité qui peut y apparaître plusieurs fois ?
+
+LEÇON 69 — **le dédoublonnage se juge sur ce qu'il ne fusionne PAS.** Fusionner
+par personne aurait effacé un vrai second avertissement ; fusionner par code
+aurait effacé la deuxième personne. Les trois quarts de ce banc protègent ce
+qui doit RESTER distinct — c'est là qu'un correctif de ce genre se casse.
