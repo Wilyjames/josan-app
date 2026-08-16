@@ -3546,3 +3546,109 @@ LEÇON 78 — **unifier n'est pas toujours réparer.** Les deux formulations
 locales filtrent PLUS LARGE que la fonction canonique. Les router dessus aurait
 resserré leur garde sous couvert de propreté. Une déduplication qui change le
 comportement n'est pas une déduplication, c'est une régression bien habillée.
+
+**⑥ KRAFTSTOFF — RÉSERVE ÉCRITE, pas un PASS.** Écran `Kraftstoff`, KW 34
+(sélecteur vérifié : `KW 34 · 17.08-23.08.26`), onglet `Auswertung
+(Wochen-Tabelle)` :
+
+    Kein Auto-Einsatz.
+    PLAN DER WOCHE (LESEN) — NUR MITARBEITER MIT AUTO
+    🚗 0 Einsätze mit Auto · ✓ 0 mit freigegebener Anfrage · 0,00 €
+    « Nur die Mitarbeiter mit Auto — nicht der ganze Plan. »
+
+`P-TEST17-STORNO` n'y figure pas — **mais l'écran dit lui-même pourquoi** :
+`T4-MA-STORNO` n'a pas de véhicule assigné. Deux causes produisent la même
+mesure (P4) : l'annulation, ou l'absence de voiture. **Je ne peux donc pas
+conclure**, et je ne l'habille pas en PASS.
+
+Ce qui manque pour le jouer : assigner temporairement un véhicule à
+`T4-MA-STORNO` (compte de test, pas une vraie personne — I2 ne s'y oppose pas),
+créer une Anfrage sur la Schicht, annuler, mesurer, puis tout défaire.
+
+**⑦ FAHRGEMEINSCHAFT · ⑧ UNTERKUNFT — même réserve, même raison.** Sans
+covoiturage ni logement rattachés à cette Schicht, leur silence ne prouve rien.
+À jouer avec le même montage que ⑥.
+
+---
+
+## DÉFAUT n°183 — **CLOS** · 2026-08-16 · « le motif n'arrivait jamais au Mitarbeiter »
+
+**TEST 17, point ⑨ — notification au Mitarbeiter.** Le dialogue d'annulation
+promet, mot pour mot :
+
+> « Der Grund kommt in den Verlauf und in die **Benachrichtigung**. »
+
+Motif saisi : `P-TEST17 — Storno-Probe der Kampagne`. **Le Verlauf le porte**
+(vérifié au tick précédent). **La notification, en entier :**
+
+    { an: "ma:74mhuf0",                    ← T4-MA-STORNO, nominativement ✓
+      typ: "baustelle_storniert",
+      prioritaet: "wichtig",
+      titel: "Baustelle storniert",
+      text: "P-TEST17-STORNO — Storniert. Dieser Einsatz findet nicht statt.",
+      ziel: { tab:"plan", wi:2, weekTag:"17.08-23.08.26", block:2, tag:2 } }
+
+Aucun champ ne porte le motif. La moitié de la promesse.
+
+**CAUSE, famille (ii) — une valeur que personne ne lit.** Dans `App.jsx`, le
+motif est collecté (`grund = a.text.trim()`), passé au Verlauf **cinq lignes
+plus bas** (`schichtStatusSpur({…, grund})`) — et l'appel voisin
+`meldeStorno(bi, d, v)` ne le recevait même pas. La donnée était là, dans la
+même fonction, à portée de main. `baustelleStorniertNotif` ne l'avait pas non
+plus dans sa signature.
+
+**CE QUE ÇA COÛTAIT :** le Mitarbeiter apprend que sa journée saute sans savoir
+pourquoi, pendant que l'Einsatzleiter croit le lui avoir dit — puisque l'app le
+lui a promis en lui demandant d'écrire. Même fausse assurance que le n°181,
+mais celle-ci se paie **entre deux humains**.
+
+**Le correctif :** le motif traverse la chaîne — `meldeStorno(bi,d,status,grund)`
+→ `stornoNotifikationen(…, grund)` → `baustelleStorniertNotif(…, grund)` — et le
+message le dit **après** le fait : « … Dieser Einsatz findet nicht statt.
+Grund: … ». Le fait d'abord, la raison ensuite.
+
+**DECISION** — pas de clé i18n pour ce fragment : ce fichier compose **tous**
+ses messages en allemand par template, et `tt()` traverse une chaîne composée
+sans jamais la trouver. Ajouter une clé inerte aurait donné l'illusion d'une
+traduction. Motif écrit plutôt que masqué par un faux respect de I6.
+
+**Banc à deux étages** `n183-der-grund-erreichte-den-mitarbeiter-nie.test.js`,
+10 mesures. **UNIT** : le défaut rejoué (texte mesuré au caractère près, et
+`Grund` absent de tout le payload) ; le motif dit ; un motif vide ne fabrique
+pas de phrase vide ; **rien d'autre du payload ne bouge** — destinataire,
+priorité, titre, ciblage ; les Ausfall aussi. **KETTE** : ⑥ le motif traverse
+jusqu'à **chaque** destinataire ; ⑦ sans motif, la chaîne est inchangée ;
+⑧ ⭐ celui qui avait déjà refusé n'est toujours pas notifié (invariant S-077) ;
+⑨ ⭐ l'id reste déterministe — ré-annuler **remplace** au lieu d'empiler, et
+c'est le dernier motif qui parle ; ⑩ un statut qui n'est pas une annulation
+n'émet toujours rien.
+
+**RE-MESURE après déploiement** (chunk `index-R925Ht-l.js`, session conservée).
+Storno rejoué sur la **même** Schicht, motif « Kunde hat den Termin abgesagt » :
+
+    AVANT : "P-TEST17-STORNO — Storniert. Dieser Einsatz findet nicht statt."
+    APRÈS : "P-TEST17-STORNO — Storniert. Dieser Einsatz findet nicht statt.
+             Grund: Kunde hat den Termin abgesagt"
+
+Non-régression vérifiée à l'écran, pas seulement au banc :
+* `anzahl_notifs: 1` — l'id déterministe a **remplacé** l'ancienne au lieu
+  d'empiler (invariant S-077 intact) ;
+* `verlauf.grund` porte le **même** motif — les deux destinations promises par
+  le dialogue disent enfin la même chose.
+
+Chaîne : lint EXIT=0 · vitest **444 fichiers / 7108 tests** EXIT=0 · build
+EXIT=0 · deploy EXIT=0 (Version `0b4deb57`) · re-mesuré en prod.
+
+LEÇON 79 — **une promesse affichée est une spécification.** « Der Grund kommt
+in den Verlauf und in die Benachrichtigung » : la moitié était vraie depuis
+toujours, et personne ne l'avait lue comme un contrat à vérifier. Quand un
+écran annonce ce qu'il va faire, cette phrase est un test à écrire — et le
+meilleur endroit où chercher un défaut, parce qu'elle dit exactement où
+regarder.
+
+LEÇON 80 — **deux consommateurs d'une même donnée, cinq lignes d'écart, un
+seul servi.** `schichtStatusSpur({…, grund})` puis `meldeStorno(bi, d, v)` :
+la valeur était sous les yeux. Ce n'est plus une coïncidence — c'est le motif
+dominant de cette campagne (n°177, n°180, n°182, n°183). Devant tout appel qui
+suit immédiatement un autre, la question utile est : « reçoit-il tout ce que
+son voisin vient de recevoir ? »

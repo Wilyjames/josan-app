@@ -25,15 +25,50 @@ export function stornoLabel(status) {
   return w.label || clean(status) || "Storniert";
 }
 
+// ============================================================
+//  TEST 17 · DÉFAUT n°183 — LE MOTIF N'ARRIVAIT JAMAIS AU MITARBEITER.
+//
+//  En annulant une Schicht, l'app ouvre un dialogue qui DEMANDE le motif et
+//  annonce, mot pour mot, où il ira :
+//
+//      ❓ Grund für diesen Status?
+//         « Der Grund kommt in den Verlauf und in die Benachrichtigung. »
+//
+//  Mesuré en production le 16.08 sur `P-TEST17-STORNO`, motif saisi
+//  « P-TEST17 — Storno-Probe der Kampagne ». Le Verlauf le porte :
+//      { vorher:"geplant", nachher:"Storniert",
+//        grund:"P-TEST17 — Storno-Probe der Kampagne", ref:{…} }
+//  La notification, elle, en entier :
+//      { an:"ma:74mhuf0", typ:"baustelle_storniert",
+//        titel:"Baustelle storniert",
+//        text:"P-TEST17-STORNO — Storniert. Dieser Einsatz findet nicht statt." }
+//  Aucun champ ne porte le motif. La moitié de la promesse.
+//
+//  CAUSE, famille (ii) — une valeur que personne ne lit. Dans App.jsx le
+//  motif est collecté (`grund = a.text.trim()`), passé au Verlauf cinq
+//  lignes plus bas (`schichtStatusSpur({…, grund})`) — et l'appel voisin
+//  `meldeStorno(bi, d, v)` ne le recevait même pas. La donnée existait, à
+//  portée de main, dans la même fonction.
+//
+//  CE QUE ÇA COÛTAIT : le Mitarbeiter apprend que sa journée saute, sans
+//  savoir pourquoi — pendant que l'Einsatzleiter croit le lui avoir dit,
+//  puisque l'app le lui a promis en lui demandant d'écrire. C'est la même
+//  fausse assurance que le n°181, mais celle-ci se paie entre deux humains.
+// ============================================================
+
 /** A1 — payload « Baustelle storniert » pour UN Mitarbeiter (ciblé). `ziel`
- *  peut porter le ciblage fin (weekTag/block/tag) pour agrandir la carte. */
-export function baustelleStorniertNotif(maId, baustelle, status, ziel = {}) {
+ *  peut porter le ciblage fin (weekTag/block/tag) pour agrandir la carte.
+ *  `grund` : le motif saisi à l'annulation — il fait partie du message,
+ *  parce que le dialogue le promet à celui qui l'écrit. */
+export function baustelleStorniertNotif(maId, baustelle, status, ziel = {}, grund = "") {
+  const g = String(grund ?? "").trim();
   return {
     an: "ma:" + maId,
     typ: "baustelle_storniert",
     prioritaet: "wichtig",
     titel: "Baustelle storniert",
-    text: `${baustelle || "—"} — ${stornoLabel(status)}. Dieser Einsatz findet nicht statt.`,
+    text: `${baustelle || "—"} — ${stornoLabel(status)}. Dieser Einsatz findet nicht statt.`
+      + (g ? ` Grund: ${g}` : ""),
     ziel: { tab: "plan", ...ziel },
   };
 }
@@ -122,7 +157,7 @@ export function schichtAenderungNotif(maId, baustelle, ziel = {}) {
  *  filtrés sur ce block+jour ; `maId(name)` résout l'id ; `statusMap`
  *  (wochenStatus) sert à exclure ceux qui ont déjà refusé — rien à annuler
  *  pour eux. Un payload par Mitarbeiter (dédupliqué par id). */
-export function stornoNotifikationen(einsaetze, status, maId, statusMap, ziel = {}) {
+export function stornoNotifikationen(einsaetze, status, maId, statusMap, ziel = {}, grund = "") {
   if (!istStornoStatus(status)) return [];
   const list = einsaetze || [];
   const baustelle = (list[0] && list[0].baustelle) || "—";
@@ -148,7 +183,7 @@ export function stornoNotifikationen(einsaetze, status, maId, statusMap, ziel = 
     const id = maId ? maId(e.name) : e.maId;
     if (!id || seen.has(id)) continue;
     seen.add(id);
-    const n = baustelleStorniertNotif(id, baustelle, status, z);
+    const n = baustelleStorniertNotif(id, baustelle, status, z, grund);
     if (fein) n.id = `baustelle-storniert:${id}:${z.weekTag}:${z.block}:${z.tag}`;
     out.push(n);
   }

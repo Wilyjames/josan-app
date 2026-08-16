@@ -2702,10 +2702,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const melde=(n)=>{notificationsRepository.sende(n).catch(e=>console.warn("[plan] notification",e));};
   // A1 : bascule storniert/Ausfall → « Baustelle storniert » au SEUL Mitarbeiter
   // planifié (non abgelehnt) de ce Schicht (block+jour). Jamais de diffusion.
-  const meldeStorno=(bi,d,status)=>{
+  const meldeStorno=(bi,d,status,grund)=>{
     const eins=weekEinsaetze(week).filter(e=>e.block===bi&&e.tag===d);
     const zielFein={wi,weekTag:week.tag,block:bi,tag:d};
-    stornoNotifikationen(eins,status,(name)=>maByName(data.stammdaten,name)?.id,best.statusMap,zielFein).forEach(melde);
+    stornoNotifikationen(eins,status,(name)=>maByName(data.stammdaten,name)?.id,best.statusMap,zielFein,grund).forEach(melde);
     // Test final 10.08 · S-077 — ET ON RETIRE CE QUI N'A PLUS D'OBJET.
     // Annoncer l'annulation ne suffit pas : la demande « bitte bestätigen »
     // restait dans la cloche du même homme, BOUTONS ACTIFS, sous le message
@@ -2827,7 +2827,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       catch(err){console.warn("[plan] Verlauf",err);}
     }
     if(wirdStorniert){
-      try{meldeStorno(bi,d,v);}catch(err){console.warn("[plan] Storno-Notif",err);}
+      try{meldeStorno(bi,d,v,grund);}catch(err){console.warn("[plan] Storno-Notif",err);}
     }
     // Test final 09.08 · S-075 — LE CONSTAT « PROBLEM » A ENFIN UN DESTINATAIRE.
     // Mesuré en production : la bascule sur « Problem » n'émettait rien (cloche
