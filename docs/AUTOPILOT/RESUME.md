@@ -94,42 +94,49 @@ DEFAUTS CLOS CE SEGMENT (7) — tous deployes et re-mesures a l ecran :
   n179 32f09947 · n180 fbfcc60f · n181 c2bb3062
   Suite : 442 fichiers / 7088 tests. Dernier chunk : index-DN3uN2mZ.js.
 
-TEST 17 — SCHICHT STORNIERT : **CLOS**, 9 points sur 9.
-  Quatre defauts nes de ce test : n182 (materiel) · n183 (notification) ·
-  n184 (vue MA gardait ses actions) · n185 (lits). Tous deployes, re-mesures.
-  Cinq points sans defaut, et le « 0 » du carburant est JUSTE (Schicht non
-  confirmee -> aucun droit a une Tank-Anfrage).
+TESTS CLOS : 17 (9/9, defauts n182-n185) · 18 (Schicht geloescht) ·
+  19 (Ausfall bezahlt, defaut n186) · 20 (Ausfall unbezahlt).
 
-⭐ PROCHAIN PAS : TEST 18 — SCHICHT GELOESCHT.
-  Spec verbatim : « Supprime une Schicht. Verifie la difference avec
-  Storniert — ce qui disparait, ce qui reste, ce qui est protege contre la
-  suppression, et la trace de la suppression elle-meme. »
-  Materiel deja en place pour le jouer : P-TEST17-STORNO porte un materiel,
-  deux personnes, un motif, une notification et une trace Verlauf. Le
-  supprimer permet de comparer point par point avec le storno qu on vient de
-  documenter — mais ATTENTION : le supprimer detruit le terrain du TEST 17.
-  Creer un P-TEST18-* jumeau plutot que de detruire celui-la.
+⭐ PROCHAIN PAS : TEST 21. Lire le spec VERBATIM dans
+  docs/TEST-ULTIME-COMPLET.md avant de jouer.
 
-LE MOTIF DOMINANT de la campagne, etabli sur CINQ cas (n177, n180, n182,
-  n183, n185) : deux lecteurs de la meme donnee, un seul servi. Jamais une
-  faute de calcul — un defaut d ADRESSAGE. A chaque nouveau module touche,
-  chercher qui d autre lit la meme donnee.
+⚠ PISTE OUVERTE, A TRANCHER AVANT DE L OUBLIER (TEST 20) :
+  le Nachweis est RECLAME pour un Ausfall NON paye (ANGEFORDERT, OHNE LN).
+  ln/logic.js ne dispense que sur Storniert, donc les trois Ausfall sont
+  traites comme du travail du. Le TEST 19 exige « le Nachweis reste du » pour
+  l Ausfall PAYE ; l etendre au non paye est une decision METIER.
+  -> chercher la clause dans docs/ANFORDERUNGEN-WORTLAUT.md. Si elle parle,
+     appliquer. Si elle se tait, POSER LA QUESTION dans le journal — ne pas
+     inventer une regle de paie.
+
+LE MOTIF DOMINANT, etabli sur SIX cas (n177, n180, n182, n183, n185, n186) :
+  deux lecteurs de la meme donnee, un seul servi. Jamais une faute de calcul —
+  un defaut d ADRESSAGE. La regle « personne n est alle sur place » vit
+  maintenant en UN endroit : niemandVorOrt(dayStatus) dans lib/woche.js.
+  ⚠ ATTENTION AU BALAYAGE : « === "Storniert" » apparait 26 fois et elles ne
+  posent PAS toutes la meme question. Le module LN a RAISON de ne dispenser
+  que sur Storniert (« le Nachweis reste du »). Trier par SENS, pas par motif.
 
 ⚠ TROIS FOIS UNE SUPPOSITION M A FAIT FAUSSE ROUTE LE 16.08 :
   · un selecteur a ecrit dans le champ RECHERCHE au lieu du champ cible ;
   · le conteneur DOM le plus profond ne contient pas les boutons de la carte ;
-  · j ai prete a Wilfrid deux intentions qu il n avait pas exprimees. Faire
-    le reversible, le DIRE, le laisser trancher.
+  · j ai prete a Wilfrid deux intentions qu il n avait pas exprimees.
 
-P-* CREES ET CONSERVES (a defaire au nettoyage final) :
-  · chantier P-TEST17-STORNO (KW 34, Mi 19.08, Storniert, 2 personnes,
-    materiel P-TEST17-MATERIAL x3, titre residuel sur le lundi)
+⚠ CONSIGNE DE WILFRID (16.08) : PAS D INTERRUPTION entre les tests. Enchainer
+  dans le MEME wake — clore un TEST puis attaquer le suivant sans passer par
+  ScheduleWakeup. N appeler ScheduleWakeup que si le contexte est plein, et
+  alors a 60 s.
+
+P-* EN PRODUCTION (a defaire au nettoyage final) :
+  · chantier P-TEST17-STORNO (KW 34, Mi 19.08, actuellement « Ausfallschicht
+    unbezahlt », 2 personnes, materiel P-TEST17-MATERIAL, titre residuel Mo)
   · Fuehrerschein P-TEST17-FS-0001 sur T4-MA-STORNO (numero INVENTE)
   · affectation vehicule DA-AB 1100 -> T4-MA-STORNO, ouverte depuis le 16.08
+  (P-TEST18-LOESCHEN a ete supprime par le TEST 18 lui-meme.)
 
 DEFAUTS CLOS CE SEGMENT : n182 d2203e92 · n183 0b4deb57 · n184 dd0a5ebf ·
-  n185 79b03ccf. nextN = 186.
-  Suite : 446 fichiers / 7127 tests. Chunk deploye : index-2SYbRkAk.js.
+  n185 79b03ccf · n186 d5b65347. nextN = 187.
+  Suite : 447 fichiers / 7136 tests. Chunk deploye : index-CXA28ZOp.js.
 
 RESERVES ECRITES CE SEGMENT :
   · state:qualis est un tableau VIDE en production : le filtre par
