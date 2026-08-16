@@ -1,6 +1,6 @@
 PROTOCOL=v5.4
 PHASE=P1 (TESTS 1..100, ordre strict)
-CURSOR=TEST 15 — ADRESSES ET ENTFERNUNGS-MATRIX. TESTS 9..14 CLOS.
+CURSOR=TEST 15 — ADRESSES ET MATRICE, OUVERT (4 clauses sur 6). TESTS 9..14 CLOS.
 STATUS=OK — session vivante (master, mode team), Wilfrid s'est reconnecte.
   ⚠ LECON A NE PAS REFAIRE : pour forcer le nouveau chunk j'ai desenregistre
   le service worker + vide les caches ; le panneau s'est ensuite rouvert sur
@@ -28,22 +28,26 @@ REOPENED_AXES=NONE (A1..A15 pas encore ouverts — HANDOFF-2)
 OPEN_RETESTS=NONE
 STALE_PASSES=NONE. Aucun PASS reutilise pour sauter du travail ce tick.
 FLAKY_BLOCKERS=NONE
-NEXT_ACTION=TEST 15 — ADRESSES ET ENTFERNUNGS-MATRIX (spec l.446+, VERBATIM) :
-  saisie des adresses dans le Stammblatt, « Adressen erfassen » pour celles qui
-  manquent, et la matrice qui nourrit l'assistant et la Fahrgemeinschaft.
-  ⭐ CE TEST EST LE CHAINON MANQUANT DU TEST 14 : l'assistant ne peut pas
-  calculer la proximite parce qu'AUCUNE adresse de chantier n'est saisie
-  (« KEINE BAUSTELLEN-ADRESSE HINTERLEGT », 25/69 avec adresse de depart).
-  ⚠⚠ LECON 52, A NE PAS REFAIRE : deux fois dans le tick precedent j'ai conclu
-  d'une ABSENCE dans un extrait. Avant d'ouvrir un defaut « la chose n'est pas
-  dite », chercher la chose PAR SON NOM dans le texte ENTIER de l'ecran
-  (indexOf sur main.innerText), jamais dans l'extrait qu'on s'est imprime.
-  TEST 14 CLOS : criteres nommes, score = son detail, ecartes nommes avec leur
-  motif (« Nicht verfuegbar · T4-MA-STORNO · SCHON EINGEPLANT »), propose sans
-  imposer (le bouton einplanen reste sur les candidats avertis). RESERVES :
-  proximite, ArbZG, note, taux et POIDS non mesurables — toutes les dimensions
-  valent zero en production, le classement est plat ; actions de sortie
-  (table REPARATUR) jamais declenchees sur les Schichten testees.
+NEXT_ACTION=Finir le TEST 15 — il reste DEUX clauses :
+  (1) une adresse INTROUVABLE (« Startadresse nicht gefunden ») : trouver un
+      champ ou saisir une adresse fausse SANS toucher a une donnee reelle —
+      p.ex. le chantier P-TEST13-BAU de la semaine de test ;
+  (2) le calcul de km d'une Unterkunft vers sa Baustelle.
+  Puis TEST 16 (Auslastung, ArbZG et conflits — « provoque volontairement »).
+  ⭐ DEJA ETABLI AU TEST 15 : le panneau « Adressen erfassen » NOMME ce qui
+  manque (4 chantiers + 44 salaries, un par un) et n'affiche QUE ce qui manque,
+  donc n'ecrase rien ; la matrice fait son differentiel complet (nichts zu
+  berechnen -> 0/23 -> 4/23 avec estimation qui decompte et bouton Stopp ->
+  23/23, puis le bouton disparait = cache) ; et surtout LE CHAINON SE REFERME :
+  apres saisie d'une adresse, l'avertissement « Baustellen-Adresse setzen fuer
+  Naehe » DISPARAIT de l'assistant. Le critere de proximite du TEST 14 etait
+  branche, il lui manquait la donnee.
+  ⚠ MON ERREUR A NE PAS REFAIRE : dans « Adressen erfassen », viser le champ
+  par le LABEL qui porte le nom du chantier — un bloc vide s'affiche « #1 » en
+  tete de liste, et un selecteur qui prend felder[0] remplit le mauvais bloc.
+  OBJETS P-* AJOUTES : adresse « Bahnhofstrasse 1, 30159 Hannover » sur les
+  blocs 0 ET 1 de plan:week:08.03-14.03.27 (le bloc 0 est vide — trace de mon
+  erreur), et 23 entrees de matrice de distances.
   A TRANCHER PAR WILFRID : deux salaires orphelins dans app:stammdaten
   (`22zxqsj` herite d'un retrait anterieur ; `fv4sfx5` cree par ma mesure
   d'avant-correctif). `verwaisteLohnsaetze()` sait les nommer ; je ne detruis

@@ -2244,6 +2244,80 @@ LEÇON 51 — **avant d'accuser une pénalité, lire ce qui la déclenche.** « 
 et « unbekannt » se ressemblent à l'écran et valent −400 contre 0. Le code
 portait déjà, en commentaire, l'erreur exacte que j'étais en train de refaire.
 
+---
+
+## TEST 15 — ADRESSES ET ENTFERNUNGS-MATRIX · **OUVERT** · 2026-08-16
+
+C'est le chaînon manquant du TEST 14 : sans adresses, l'assistant ne peut pas
+juger la proximité. Joué sur ma semaine de test, jamais sur un chantier réel.
+
+| clause du Wortlaut | verdict |
+|---|---|
+| saisie des adresses dans le Stammblatt | **PASS-JOUÉ** |
+| « Adressen erfassen » pour celles qui manquent | **PASS-JOUÉ** ⭐ |
+| la matrice : calcul, cache, rafraîchissement | **PASS-JOUÉ** ⭐ |
+| une adresse introuvable — le cas est nommé | **NON JOUÉ** |
+| un Mitarbeiter sans adresse : ce que l'assistant en fait | **PASS-JOUÉ** (FG non jouée) |
+| km d'une Unterkunft vers sa Baustelle | **NON JOUÉ** |
+
+**L'état de la géographie, lu à l'écran** : « **25 / 69 MIT STARTADRESSE** »,
+« KEINE BAUSTELLEN-ADRESSE HINTERLEGT », et un panneau Planungsqualität qui
+compte « 4 × Keine Startadresse hinterlegt · 1 × Entfernung nicht berechnet ».
+
+**« Adressen erfassen » — PASS-JOUÉ, et bien conçu.** Le panneau **nomme** ce
+qui manque au lieu de le compter : « Baustellen ohne Adresse (4) » avec les
+quatre chantiers, « Mitarbeiter ohne Startadresse (44) » avec les 44 noms, un
+champ par ligne, un compteur « N AUSGEFÜLLT », et un collage « Aus Tabelle
+einfügen ». Sa doctrine est écrite en tête du fichier : **on n'affiche que ce
+qui manque**, donc les 25 adresses déjà saisies ne peuvent pas être écrasées par
+une saisie distraite. Deux niveaux d'adresse coexistent par conception —
+`week.blocks[i].addr` prime, `sd.baustellenAdr[nom]` sert de repli.
+
+**La matrice — PASS-JOUÉ, avec son différentiel complet.** Avant : « Entfernungs-
+Matrix · **nichts zu berechnen** ». J'ai donné une vraie adresse à mon chantier
+(Bahnhofstraße 1, 30159 Hannover) ; la matrice s'est réveillée :
+« **0 / 23** · ≈ 0:25 ». Pendant le calcul : « **4 / 23** · ≈ 0:21 » — la
+progression avance, l'estimation **décompte**, et le bouton devient « **Stopp** » :
+l'opération longue s'annonce et s'interrompt. À la fin : « **23 / 23** », et le
+bouton « Matrix füllen » **disparaît** — il n'y a plus rien à calculer. C'est le
+cache, montré par son absence de travail.
+
+**Et le chaînon se referme.** Avant l'adresse, l'assistant affichait
+« Beste Vorschläge — … · **Baustellen-Adresse setzen für Nähe** ». Après :
+« Beste Vorschläge — Nähe · verfügbar · frisch · Note · günstig », **sans
+l'avertissement**. Le critère de proximité du TEST 14 est donc bien branché :
+il lui manquait la donnée, exactement comme je l'avais écrit.
+
+**Un Mitarbeiter sans adresse** : sa ligne de score affiche « Nähe zur
+Baustelle — 0 », et l'écran compte « 44× OHNE STARTADRESSE » à côté du bouton
+de saisie. Le cas est nommé, pas silencieux. Ce que la **Fahrgemeinschaft** en
+fait n'a pas été joué.
+
+**MON ERREUR, écrite parce qu'elle instruit.** J'ai d'abord cru tenir un défaut :
+l'adresse saisie atterrissait dans le bloc 0 (vide, sans titre) au lieu du bloc 1
+qui porte P-TEST13-BAU. J'ai remonté le code du panneau et du gestionnaire de
+sauvegarde : `bi` est le vrai index de bloc, porté de bout en bout, et l'écriture
+fait `w.blocks[+k].addr`. C'était **mon sélecteur** qui avait rempli le premier
+champ de la liste — celui d'un bloc vide affiché « #1 » — au lieu de celui étiqueté
+P-TEST13-BAU. Refait sur le bon champ : l'adresse atterrit dans le bloc 1. L'app
+avait raison ; c'est la troisième fois de la nuit que je manque de conclure trop
+vite, et la première où je vérifie AVANT d'écrire.
+
+**RESTE À JOUER** : une adresse introuvable (« Startadresse nicht gefunden ») —
+il faut un champ où saisir une adresse fausse sans toucher à une donnée réelle ;
+et le calcul de km d'une Unterkunft vers sa Baustelle.
+
+**Objets P-\* ajoutés** : l'adresse « Bahnhofstraße 1, 30159 Hannover » sur les
+blocs 0 **et** 1 de `plan:week:08.03-14.03.27` (le bloc 0 est vide — trace de mon
+erreur), et 23 entrées de matrice de distances calculées depuis ce chantier.
+
+LEÇON 54 — **une opération longue se juge à ce qu'elle dit d'elle-même.** La
+matrice affiche son avancement, une estimation qui décompte, et un bouton pour
+l'arrêter ; puis elle retire le bouton quand il n'y a plus rien à faire. Trois
+choses qu'un utilisateur ne devrait jamais avoir à deviner.
+
+---
+
 LEÇON 52 ⭐ — **« je ne l'ai pas vu » n'est pas « ce n'est pas là », et je l'ai
 enfreint DEUX FOIS dans le même tick.** D'abord sur la pénalité du Schein,
 ensuite sur les écartés : j'avais lu un extrait de 900 caractères d'un panneau
