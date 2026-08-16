@@ -4947,3 +4947,52 @@ S-077 a viré au rouge non parce que le code avait changé de sens, mais parce
 qu'une date de test était devenue du passé. Figer le « maintenant » n'est pas
 un contournement : c'est la seule façon de mesurer une structure plutôt qu'un
 calendrier.
+
+---
+
+## TEST 27 — CONFIRMATION DE TOUTE LA SEMAINE  ·  **OUVERT — non joué à l'écran**
+
+Wortlaut : « Confirme la semaine entière d'un coup. Chaque jour est traité
+**individuellement dans le Verlauf** ; les jours **inconfirmables sont nommés**. »
+
+**RÉSERVE D'INSTRUMENT — le panneau Browser n'est plus affiché.** Toute capture
+répond « the Browser pane is not displayed, so the page is not compositing
+frames », et surtout **les clics n'aboutissent plus** : le menu ne s'ouvre plus,
+un `ref` hors viewport ne peut être atteint. `get_page_text` continue de lire le
+DOM — c'est précisément le cas que APP_TRAPS décrit (« the screenshot canvas can
+be uncomposited → read the DOM instead »), mais ici l'INTERACTION est touchée,
+pas seulement la capture. Un `tabs_create` + `navigate` a été tenté comme le
+prévoit le contrat : le nouvel onglet demande « Profil wählen » et rend un arbre
+d'accessibilité VIDE — donc ni coordonnée ni ref pour cliquer. La session
+Administrator de l'onglet d'origine est intacte : **ce n'est pas une session
+perdue, c'est un rendu absent.** Rien n'est déguisé en PASS.
+
+**PRÉCAUTION MÉTHODE (P4) — pourquoi la mesure du TEST 25 ne suffit pas.** La
+confirmation de semaine de `T14-MA-B` n'avait produit qu'UNE ligne
+« woche bestaetigt ». Mais **T14-MA-B n'avait qu'UN seul jour cette
+semaine-là** : « une trace par semaine » et « une trace par jour » donnent alors
+exactement la même mesure. Indécidable. Il faut un cas à **2 jours ou plus**.
+
+**TERRAIN PRÊT, sans aucun montage** : `T4-MA-STORNO` porte **2 Schichten en
+KW 53 · 28.12-03.01.27** (mercredi 30.12 + vendredi 01.01), toutes deux futures
+et non confirmées. En prime, c'est la semaine à cheval sur deux années — donc
+un essai grandeur nature de `montagVonWeekTag` (n°191) en production.
+
+**PISTE FORTEMENT ÉTAYÉE, mais LUE DANS LE CODE — pas un verdict :**
+  · `bestaetigung/repository.js:135` — `wocheBestaetigen` marque **chaque
+    Schicht individuellement dans l'état** (`schichten[f.schichtKey] = {...}`),
+    puis écrit **UNE seule** entrée de Verlauf : `aktion: "woche_bestaetigt"`,
+    `ref: {tag, name}`, `details: { anzahl, schichten: [schichtKey…] }`.
+    La liste jour par jour EST donc produite.
+  · `verlauf/components/VerlaufView.jsx:89` — `betroffenText(details)` ne lit
+    que `geloescht`, `kaesten`, `bereiche`, `dateien`. **Ni `schichten`, ni
+    `anzahl`.** L'écran ne montre donc jamais la liste.
+  Ce serait le motif dominant de la campagne — une valeur produite que personne
+  ne lit — et cela colle à la mesure du TEST 25, où le Verlauf n'affichait que
+  `tag: 17.08-23.08.26 · name: T14-MA-B`.
+
+**LE GESTE EXACT À JOUER dès que le panneau revient** : vue MA de
+`T4-MA-STORNO` → semaine **KW 53** → « Wochenplan bestätigen (2) » → Verlauf.
+Compter les lignes et regarder si les DEUX jours (30.12 et 01.01) sont nommés.
+Puis la seconde clause : « les jours inconfirmables sont nommés » — le mercredi
+19.08 STORNIERT de KW 34 en est le cas tout prêt.

@@ -89,6 +89,36 @@ annules » a montre « Kein Material erfasst » — ce qui est CORRECT (le seul
 materiel de la semaine est sur le mercredi annule) mais **ne separe pas les
 deux causes**. A rejouer avec du materiel sur un jour NON annule.
 
+## ⚠ RESERVE D INSTRUMENT — le panneau Browser n est plus affiche
+
+Les captures echouent (« the Browser pane is not displayed ») ET **les clics
+n aboutissent plus** : le menu ne s ouvre plus, un ref hors viewport est
+inatteignable. `get_page_text` lit encore le DOM. `tabs_create` + `navigate`
+tente comme le prevoit le contrat : le nouvel onglet demande « Profil waehlen »
+et rend un arbre d accessibilite VIDE. **La session Administrator de l onglet
+d origine est intacte — ce n est pas une session perdue, c est un rendu
+absent.** Au reveil : re-sonder par une capture ; si elle passe, tout reprend.
+
+## TEST 27 — le geste exact a jouer des que l ecran revient
+
+1. Vue MA de `T4-MA-STORNO` → semaine **KW 53 · 28.12-03.01.27** (il y a
+   **2 Schichten** : mercredi 30.12 + vendredi 01.01, futures et non
+   confirmees — AUCUN montage necessaire, et c est en prime la semaine a
+   cheval sur deux annees, donc un essai reel de `montagVonWeekTag`).
+2. « Wochenplan bestaetigen (2) » → UN clic.
+3. Verlauf : **compter les lignes** et voir si les DEUX jours sont NOMMES.
+
+ATTENTION P4 : la mesure du TEST 25 ne tranche RIEN — `T14-MA-B` n avait qu UN
+seul jour, donc « une trace par semaine » et « une trace par jour » donnaient
+le meme resultat. Il FAUT le cas a 2 jours.
+
+Piste etayee mais LUE DANS LE CODE, pas un verdict : `wocheBestaetigen`
+(`bestaetigung/repository.js:135`) marque chaque Schicht individuellement dans
+l etat puis ecrit UNE entree de Verlauf portant `details:{anzahl, schichten:
+[schichtKey…]}` — mais `betroffenText` (`verlauf/components/VerlaufView.jsx:89`)
+ne lit que `geloescht/kaesten/bereiche/dateien`, **jamais `schichten`**. La
+liste est produite et jamais montree.
+
 ## TEST 27 — deja une piste, mesuree au TEST 25
 
 Wortlaut : « Confirme la semaine entiere d un coup. Chaque jour est traite
