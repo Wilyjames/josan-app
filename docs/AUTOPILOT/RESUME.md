@@ -1,6 +1,6 @@
 PROTOCOL=v5.4
 PHASE=P1 (TESTS 1..100, ordre strict)
-CURSOR=TEST 14 — PLANUNGS-ASSISTENT (« teste-le a fond »). TESTS 9..13 CLOS.
+CURSOR=TEST 14 — PLANUNGS-ASSISTENT, OUVERT (moitie jouee). TESTS 9..13 CLOS.
 STATUS=OK — session vivante (master, mode team), Wilfrid s'est reconnecte.
   ⚠ LECON A NE PAS REFAIRE : pour forcer le nouveau chunk j'ai desenregistre
   le service worker + vide les caches ; le panneau s'est ensuite rouvert sur
@@ -28,30 +28,32 @@ REOPENED_AXES=NONE (A1..A15 pas encore ouverts — HANDOFF-2)
 OPEN_RETESTS=NONE
 STALE_PASSES=NONE. Aucun PASS reutilise pour sauter du travail ce tick.
 FLAKY_BLOCKERS=NONE
-NEXT_ACTION=TEST 14 — PLANUNGS-ASSISTENT, spec l.412+ : « L'assistant vient
-  d'etre optimise. Teste-le a fond » — CHACUN de ses criteres, un par un, a
-  charger VERBATIM. L'assistant s'ouvre depuis un Kasten (bouton
-  « 🧠 Assistent: 69 » vu sur la semaine de test).
-  ⭐ SEMAINES DE TEST DISPONIBLES, deja en place, a reutiliser :
-  KW 09 · 01.03-07.03.2027 et KW 10 · 08.03-14.03.2027, chantier P-TEST13-BAU,
-  gemeldet P-TEST13-MA / abgerechnet P-TEST13-ABR, jours Mo+Di+Mi.
-  ⚠ L'app n'offre AUCUN retrait d'UNE semaine (le seul bouton efface TOUTE la
-  planification : ne jamais le cliquer). Ces deux semaines restent donc.
-  RESERVES OUVERTES, ecrites et non contournees :
-  · TEST 10 : creer un acces (e-mail a une personne reelle) ; « ne peut plus se
-    connecter » (compte d'un tiers, I1) ; voir une trace du n169 apparaitre
-    (le mode DEMO n'ecrit rien, il ne prouve aucune ecriture).
-  · TEST 11 : ne PAS cliquer « App-Cache leeren » (efface les cles josan*, donc
-    le profil). CONSTAT : en mode LOCAL il effacerait state:/plan:/app: — les
-    donnees elles-memes — en promettant l'inverse.
-  · TEST 12 : restauration et Werksreset non joues sur des donnees reelles (H2),
-    joues jusqu'a leur porte. Journal d'erreurs vide : nettoyage non jouable.
-  · TEST 13 : le PDF n'est pas clique — printEinsatzplan ouvre une popup et
-    appelle w.print(), dialogue systeme modal qui peut figer le panneau.
-    La Tages-Nachricht n'est pas envoyee : elle depose une Mitteilung chez de
-    VRAIES personnes, ce qui demande l'accord de Wilfrid.
-  ⚠ OUTIL : le selecteur de semaine est un <select> — piloter par
-  native setter + change, jamais par un clic sur l'option.
+NEXT_ACTION=Finir le TEST 14. DEJA ETABLI : les 5 criteres sont nommes a
+  l'ecran (Naehe · verfuegbar · frisch · Note · guenstig) ; le SCORE CORRESPOND
+  AU DETAIL (Gesamt -400 = somme des 9 lignes, lignes a zero conservees) ;
+  l'app DIT ce qu'elle ne peut pas calculer (« Baustellen-Adresse setzen fuer
+  Naehe », « Dimension aus — zu wenig Abdeckung » avec 0/68 et 2/68) ;
+  avertissements vus : KEIN SAKRA, KEIN FUEHRERSCHEIN, KEIN AUTO.
+  ⚠ NE PAS REFAIRE MON ERREUR : le -400 « Schein fehlt » applique a tous n'est
+  PAS un defaut — qualifikationFuer rend `unbekannt` (0) si la FONCTION n'a
+  pas d'exigence, et `fehlt` (-400) si l'exigence existe mais que la personne
+  n'a aucun titre enregistre. Ici le magasin de Nachweise est vide : penalite
+  UNIFORME, donc sans effet sur le classement. Le defaut n155 l'avait deja
+  raisonne, en commentaire.
+  RESTE A JOUER : l'ecart 69 Mitarbeiter / 68 propositions (qui, et pourquoi) ;
+  « disponible » avec ses motifs exacts ; le repos ArbZG ; la note ; le
+  classement par taux ; les actions de sortie des avertissements (« Nachweis
+  erneuern », « Person tauschen », « Schicht kuerzen ») ; « propose et n'impose
+  jamais » + la trace ; et les POIDS (Barème).
+  ⚠ Les poids ne sont PAS mesurables sur la Schicht T6-BAU-AUSFALL : toutes les
+  dimensions y valent zero, le classement est plat. Chercher une Schicht avec
+  de la matiere, ou constater que la production n'en a pas.
+  CONSTAT MAJEUR POUR WILFRID : l'assistant est bien construit mais ses ENTREES
+  sont vides — aucune adresse de chantier, 5 taux horaires pour 69 salaries,
+  aucune note, aucun Nachweis, 2 dimensions eteintes faute de couverture. Les
+  68 candidats ont le MEME score et le tri retombe sur l'alphabet.
+  OUVRIR L'ASSISTANT : cliquer une .wm-card (clic programmatique suffit) pour
+  deplier le Kasten, puis le bouton « 🧠 Assistent: N ».
   A TRANCHER PAR WILFRID : deux salaires orphelins dans app:stammdaten
   (`22zxqsj` herite d'un retrait anterieur ; `fv4sfx5` cree par ma mesure
   d'avant-correctif). `verwaisteLohnsaetze()` sait les nommer ; je ne detruis

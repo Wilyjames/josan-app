@@ -2141,6 +2141,87 @@ Non-régression : n°164 tient (« Montag 08.03 – Sonntag 14.03.2027 »), cons
 Chaîne : lint EXIT=0 · vitest **434 fichiers / 7003 tests** EXIT=0 · deploy
 EXIT=0 (Version fda0401f) · re-mesuré en prod.
 
+---
+
+## TEST 14 — PLANUNGS-ASSISTENT · **OUVERT** · 2026-08-16
+
+Le Wortlaut dit « teste-le à fond », critère par critère. Ce tick établit la
+moitié du chemin ; le reste est nommé, pas maquillé.
+
+Ouvert sur une VRAIE Schicht (KW 33, T6-BAU-AUSFALL, 22:00-06:00, fonction
+100 SI) — en **lecture seule** : je n'ai proposé personne, je n'ai rien planifié.
+
+**Ce que l'assistant annonce de lui-même** : « 🧠 Beste Vorschläge — **Nähe ·
+verfügbar · frisch · Note · günstig** ». Ce sont exactement les cinq critères du
+Wortlaut, nommés à l'écran.
+
+**⭐ Le score correspond au détail — la dernière clause du TEST, et elle PASSE.**
+Ouvert le ⓘ d'un candidat : « Warum dieser Vorschlag? — **Gesamt −400** », puis
+neuf lignes, chacune avec sa valeur et ses points :
+
+| ligne | valeur | points |
+|---|---|---|
+| Hat sich gemeldet | — | 0 |
+| **Schein für die Funktion** | **fehlt** | **−400** |
+| Nähe zur Baustelle | — | 0 |
+| Leistungsnote | — | 0 (« Zuverlässigkeit nicht berücksichtigt ») |
+| Stundensatz · Minuten im Monat · Abgelaufene Zertifikate · Arbeitszeit-Hinweise · Minuten in der Woche | 0 | 0 |
+
+Somme des lignes = **−400** = le total affiché. Le chiffre ne cache rien, et les
+lignes à zéro RESTENT visibles — un terme qui disparaît quand il ne joue pas
+rend le total inexplicable.
+
+**Une fausse piste, et pourquoi je l'ai abandonnée.** J'ai d'abord vu une
+contradiction : l'en-tête dit « 🎓 Schein für 100 SI · **kein Schein
+hinterlegt** — alle werden gezeigt », et chaque candidat perd pourtant −400 pour
+« Schein … **fehlt** ». J'allais l'écrire comme un défaut. Le code dit
+l'inverse, et il l'avait déjà raisonné (défaut n°155) : `qualifikationFuer`
+rend `unbekannt` (poids **0**) quand la FONCTION n'a aucune exigence, et
+`fehlt` (−400) quand l'exigence existe mais que la personne n'a **aucun titre
+enregistré**. Ici l'exigence existe et le magasin de Nachweise est vide pour
+tout le monde : la pénalité est donc **uniforme** — elle écrase le score mais ne
+change AUCUN classement, et l'app désactive en plus le filtre pour ne cacher
+personne. Rien à corriger.
+
+**Ce que l'assistant DIT ne pas pouvoir faire — et c'est à son honneur** :
+* « **Baustellen-Adresse setzen für Nähe** » — aucune adresse de chantier n'est
+  saisie, la proximité est donc hors jeu et l'app le dit au lieu d'inventer ;
+* « **Dimension aus — zu wenig Abdeckung** », avec ses chiffres : « alte ★ 0/68 »,
+  « mit Ereignissen 2/68 ». Deux dimensions s'éteignent faute de données, et
+  l'écran affiche le taux de couverture qui a motivé l'extinction.
+
+**Avertissements vus** : « ⚠ KEIN SAKRA » au niveau de la Schicht, « 🪪 KEIN
+FÜHRERSCHEIN » et « ⚠ KEIN AUTO » au niveau du candidat.
+
+**CONSTAT, et c'est le plus utile de ce tick** : l'assistant est bien construit,
+mais **en production ses entrées sont presque toutes vides**. Aucune adresse de
+chantier (donc pas de proximité), 5 taux horaires pour 69 salariés, aucune note
+de fiabilité, aucun Nachweis enregistré, deux dimensions éteintes pour manque de
+couverture. Résultat : les 68 candidats obtiennent le MÊME score (−400), et le
+classement retombe sur l'ordre alphabétique. L'outil n'est pas en cause — il lui
+manque la matière. C'est une information pour Wilfrid, pas un défaut de code.
+
+**RESTE À JOUER** (le TEST reste OUVERT) : la raison exacte de l'écart entre 69
+Mitarbeiter et 68 propositions ; le critère « disponible » avec ses motifs
+(absent, malade, congé, déjà planifié) ; le repos ArbZG ; la note ; le
+classement par taux ; les actions de sortie des avertissements (« Nachweis
+erneuern », « Person tauschen », « Schicht kürzen ») ; « propose et n'impose
+jamais » avec sa trace ; et le changement de **poids** (Barème) — ce dernier
+n'étant PAS mesurable sur cette Schicht, puisque toutes les dimensions y valent
+zéro : déplacer des poids ne peut rien changer à un classement plat.
+
+LEÇON 50 — **un outil peut être juste et sans matière.** Avant de juger un
+classement, regarder ce qu'il a le droit de comparer : ici cinq critères, dont
+quatre sans données. Un banc qui ne mesure que « le tri est stable » aurait
+conclu « ça marche », et Wilfrid n'aurait pas appris que sa planification n'a
+aucune adresse de chantier.
+
+LEÇON 51 — **avant d'accuser une pénalité, lire ce qui la déclenche.** « fehlt »
+et « unbekannt » se ressemblent à l'écran et valent −400 contre 0. Le code
+portait déjà, en commentaire, l'erreur exacte que j'étais en train de refaire.
+
+---
+
 LEÇON 48 — **un mot est une assertion, et se teste comme un calcul.**
 « Durchgehend » n'est pas une décoration : il affirme qu'il n'y a pas de trou.
 Quand un libellé résume plusieurs valeurs, se demander ce qu'il PROMET, puis
