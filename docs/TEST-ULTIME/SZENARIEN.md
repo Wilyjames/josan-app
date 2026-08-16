@@ -3652,3 +3652,70 @@ la valeur était sous les yeux. Ce n'est plus une coïncidence — c'est le moti
 dominant de cette campagne (n°177, n°180, n°182, n°183). Devant tout appel qui
 suit immédiatement un autre, la question utile est : « reçoit-il tout ce que
 son voisin vient de recevoir ? »
+
+### TEST 17 · point ⑥ KRAFTSTOFF — la réserve est levée, et ce n'est PAS un défaut
+
+Le wake précédent laissait le point en réserve parce que `T4-MA-STORNO` n'avait
+pas de véhicule : l'absence avait deux causes possibles (P4). **Montage fait
+par le chemin réel de l'app**, et il a livré trois constats.
+
+**① La garde du permis tient — PASS-JOUÉ.** Écran `Auto ↔ Mitarbeiter`, section
+`ZUORDNUNG — AUTO ↔ MITARBEITER (44)`. En choisissant `T4-MA-STORNO` sur le
+véhicule libre `DA-AB 1100 · Opel Astra` :
+
+    Zuordnung gesperrt: Führerschein fehlt
+    — Führerschein zuerst im Fuhrpark erfassen/prüfen.
+
+Le select est revenu à « — niemand — ». Refus **motivé**, qui dit **quoi
+faire** : la promesse affichée en tête d'écran (« ohne gültigen Führerschein
+keine Fahrzeug-Übernahme, auch nicht per QR ») est tenue — contrairement au
+n°181, où la phrase mentait.
+
+**② INCIDENT DE MA PART, écrit parce qu'il compte.** Ma première saisie du
+permis a produit `nummer: null` dans `state:fuhrpark.fuehrerscheine['74mhuf0']`,
+et j'ai failli ouvrir un défaut « champ obligatoire non validé ». **P6 m'a
+arrêté** : mon sélecteur avait écrit dans le champ *Mitarbeiter suchen*, pas
+dans *FÜHRERSCHEIN-NR*. Refait au clavier → `nummer: "P-TEST17-FS-0001"`
+enregistré correctement. **Huitième faux défaut évité** — et le premier dont la
+cause était mon propre instrument.
+
+**③ Le point ⑥ lui-même : mesure différentielle complète, et le `0` est JUSTE.**
+
+| prérequis | vérifié dans le magasin |
+|---|---|
+| Schicht du Mi 19.08 planifiée | `status: (geplant)` |
+| la personne y est | `p[2] = "T4-MA-STORNO"` |
+| véhicule affecté et période ouverte | `imp-da-ab-1100`, `von 2026-08-16`, `bis null` |
+
+Et pourtant, écran `Kraftstoff` › `Auswertung (Wochen-Tabelle)`, KW 34 :
+
+    Schicht STORNIERT : 🚗 0 Einsätze mit Auto · Kein Auto-Einsatz.
+    Schicht PLANIFIÉE : 🚗 0 Einsätze mit Auto · Kein Auto-Einsatz.   ← identique
+
+Le différentiel ne sépare rien — **donc une quatrième cause existait**, et je
+l'ai cherchée au lieu d'écrire un défaut. `state:conf2` ne contient rien pour
+cette Schicht : elle n'est **pas confirmée**. Et `woche.js` l'énonce :
+
+> « Une Schicht NON CONFIRMÉE ne produit RIEN : ni heure, ni ligne de paie,
+> ni LN, ni **droit à une Tank-Anfrage**. » — Stichtag `2026-08-04`, dépassé.
+
+**L'écran a donc raison, et le TEST 17 ne peut pas conclure sur ce point tant
+que la Schicht n'est pas confirmée.** Neuvième faux défaut évité.
+
+**CE QU'IL RESTE À FAIRE** pour clore ⑥, ⑦ et ⑧ : passer au profil
+`T4-MA-STORNO` via « Profil wechseln » (sans mot de passe — AUTH.PROBE),
+CONFIRMER la Schicht, revenir au profil d'origine (I3), puis rejouer le
+différentiel storniert/planifié sur Kraftstoff, Fahrgemeinschaft et Unterkunft.
+
+**P-* CRÉÉS CE WAKE, conservés exprès pour la suite du TEST 17 :**
+* `Führerschein P-TEST17-FS-0001` sur `T4-MA-STORNO` (Klasse B, gültig bis
+  31.12.2028) — numéro **inventé**, jamais une vraie donnée (leçon 34) ;
+* affectation `DA-AB 1100 → T4-MA-STORNO`, période ouverte depuis le 16.08.
+À défaire au nettoyage final : libérer le véhicule (« — niemand — ») et
+supprimer le permis.
+
+LEÇON 81 — **un différentiel qui ne sépare rien n'est pas un échec : c'est la
+preuve qu'il reste une cause.** Deux mesures identiques dans deux états opposés
+disent « ta variable n'est pas celle qui commande ici ». La bonne réaction n'est
+pas d'écrire le défaut ni d'abandonner, c'est de chercher la quatrième cause —
+elle était nommée, documentée, dans un commentaire écrit douze jours plus tôt.
