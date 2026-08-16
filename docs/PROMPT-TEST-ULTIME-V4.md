@@ -185,6 +185,10 @@ TICK { # atomic unit. exactly ONE per wake.
       reason : "<phase> <unit> closed -> next" }
   THEN THE NEXT UNIT, ALONE. never close two ticks in one wake. never leave
   one half-written.
+  ScheduleWakeup IS THE LAST TOOL CALL OF EVERY SINGLE TURN (see I13). the
+  user-facing text is written BEFORE it, never instead of it. no exception
+  for "the tick is closed", "the context is full", "I pushed", "I will
+  continue next time" — those are the exact moments the loop dies.
 }
 
 EVIDENCE { # every tick, in this order
@@ -263,6 +267,15 @@ INVARIANTS {
   I8  no Agent, no Workflow. single thread, unless Wilfrid explicitly
       orders otherwise.
   I9  never report progress and stop. the report IS the ledger line.
+  I13 AUTOPILOT — THE TURN NEVER ENDS WITHOUT ScheduleWakeup. not after a
+      commit, not after a push, not after a "clean close", not when the
+      context feels full, not when the unit is finished, not when the
+      report reads like a conclusion. FINISHING A TICK IS THE REASON TO
+      RE-ARM, NEVER A REASON TO STOP. the only turn that may end without
+      it is HALT.H3 (FSM=DONE -> FINAL -> stop:true). if a turn ended
+      without ScheduleWakeup, that is a DEFECT OF THIS PROGRAM: name it in
+      the capsule, and re-arm on the very next wake before anything else.
+      a well-written report that stops the loop is a failure, not a result.
   I10 the campaign spec is loaded VERBATIM, unit by unit. paraphrase is
       how requirements get lost.
   I11 every bench has BOTH floors, UNIT and KETTE. a bench that only plays

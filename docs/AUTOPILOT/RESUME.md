@@ -164,7 +164,39 @@ condamner ; la decision manuelle reste REVERSIBLE ; le bareme est reglable
 **sans reecrire le passe** — une note deja posee ne change pas parce qu on a
 change le tarif apres coup.
 
-## A FAIRE EN PREMIER — **n200** : le detail n explique pas le total
+## ⚠ n200 — CORRECTIF DEPLOYE, RE-MESURE : **HYPOTHESE DEMENTIE, DEFAUT PIRE**
+
+Chunk `index-DqUFD3Ka.js`. Le detail montre desormais TOUS les postes, et il
+revele une puce que personne ne voyait :
+
+    T4-MA-STORNO   GESAMT: 95   **MANUELL: -5**
+      📄 LN verspätet -3   ⛽ Tankbeleg fehlt -2   🗂 Dokument spät -2
+
+**Ce n etait PAS un bonus de ponctualite.** C etait un **malus MANUEL de −5**,
+saisi par une main humaine et **totalement invisible** a l ecran : `abzuege` ne
+regardait que les sources AUTO, et `manuell` n en est pas. Un reproche porte a
+une personne, qui comptait dans sa note et que personne ne pouvait lire.
+**Gain reel du correctif** — mais l hypothese du bonus etait FAUSSE.
+
+**ET LE TOTAL NE SE REFAIT TOUJOURS PAS** : 100 − 5 − 3 − 2 − 2 = **88**, l ecran
+affiche **95**. L ecart s est meme creuse (+7 au lieu de +2). Le n200 reste
+**OUVERT** : le correctif a rendu le detail honnete, il n a pas rendu le total
+explicable.
+
+**LA QUESTION EST MAINTENANT PLUS NETTE** : `gesamt = clamp(startwert + Σ deltas)`
+et `posten` somme LES MEMES deltas — l egalite devrait etre arithmetique. Elle ne
+l est pas. Donc l une de ces trois choses est fausse, et il faut la nommer :
+(a) `regeln.startwert` reellement utilise n est pas 100 (le champ en montre 100 —
+    verifier la valeur STOCKEE, pas celle du formulaire) ;
+(b) `gesamt` et `posten` ne recoivent pas la meme liste d evenements ;
+(c) des evenements portent un `delta` non numerique que `+e.delta || 0` avale
+    d un cote et pas de l autre.
+**GESTE** : lire `state:notation` par le pont de l app
+(`window.storage.get("state:<clef>", true)`) — **JAMAIS** un import direct (P3) —
+et comparer evenement par evenement. Puis un cas separateur qui tranche entre
+(a), (b) et (c) AVANT toute nouvelle correction.
+
+## ARCHIVE — l hypothese initiale du n200 (dementie, gardee pour memoire)
 
 **MESURE D ECRAN (verdict)** : la carte d un salarie **ne se deplie pas** — il
 n existe aucun detail par personne. La table affiche `GESAMT: 95` avec des puces

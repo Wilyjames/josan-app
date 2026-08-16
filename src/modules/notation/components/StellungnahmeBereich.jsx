@@ -304,7 +304,11 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
           {!noten.length && <div className="hint" style={{ marginTop: 8 }}>{tt("Noch keine Bewertungen.")}</div>}
           <div className="kf-liste" style={{ marginTop: 10 }}>
             {noten.map(({ m, n }) => {
-              const gruende = Object.entries(n.abzuege || {}).filter(([, d]) => d < 0);
+              // n°200 : la vue posait un SECOND filtre `d < 0` par-dessus celui
+              // de la logique — deux portes pour la même exclusion. On montre
+              // desormais chaque poste, positif comme negatif, pour que le
+              // total se refasse a la main.
+              const gruende = Object.entries(n.posten || {}).filter(([, d]) => d !== 0);
               return (
               <div key={m.id} className={"kf-item " + (NOTE_FARBE[noteStufe100(n.gesamt, regeln)] || "grau")}>
                 <div className="kf-item-h"><b className="kf-item-t">{m.name}</b>
@@ -316,7 +320,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
                 {gruende.length > 0 && (
                   <div className="kf-item-z" style={{ flexWrap: "wrap", gap: 4 }}>
                     {gruende.map(([q, d]) => (
-                      <span key={q} className="kf-chip grau" style={{ fontSize: "var(--fs-xs)" }}>{tt(quelleLabel(q))}: {d}</span>
+                      <span key={q} className={"kf-chip " + (d > 0 ? "gruen" : "grau")} style={{ fontSize: "var(--fs-xs)" }}>{tt(quelleLabel(q))}: {d > 0 ? `+${d}` : d}</span>
                     ))}
                   </div>
                 )}

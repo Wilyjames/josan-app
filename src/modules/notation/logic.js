@@ -351,18 +351,28 @@ export function hinweiseFuerPersonen(stellungnahmen, ereignisse, personen = [], 
 export function notationFuerMa(ereignisse, mitarbeiterId, startwert = NOTE_START) {
   const eigene = (ereignisse || []).filter((e) => e.mitarbeiterId === mitarbeiterId);
   const hatObjektiv = eigene.some((e) => AUTO_QUELLEN.includes(e.quelle));
-  // Détail « pourquoi » : Σ des deltas objectifs par source (mahnungen négatives).
-  const abzuege = {};
+  // n°200 : LE DÉTAIL DOIT EXPLIQUER LE TOTAL. `gesamt` additionne TOUS les
+  // deltas — toutes sources, bonus compris. `abzuege` ne retenait que les
+  // NÉGATIFS des sources AUTO : un bonus de ponctualité (+1 par check-in)
+  // entrait donc dans la note sans pouvoir apparaître nulle part, et l'écran
+  // affichait « 95 » sous des lignes qui totalisaient 93. Une note qu'on ne
+  // peut pas refaire à partir de ce qui l'accompagne n'est pas contestable —
+  // or le Wortlaut exige qu'on puisse discuter la responsabilité.
+  // `posten` porte désormais CHAQUE poste, du même périmètre que `gesamt`.
+  const posten = {};
   for (const e of eigene) {
-    if (!AUTO_QUELLEN.includes(e.quelle)) continue;
     const d = +e.delta || 0;
-    if (d < 0) abzuege[e.quelle] = (abzuege[e.quelle] || 0) + d;
+    if (!d) continue;
+    posten[e.quelle] = (posten[e.quelle] || 0) + d;
   }
+  // Conservé : le sous-ensemble « ce qui a coûté », pour qui ne veut que cela.
+  const abzuege = Object.fromEntries(Object.entries(posten).filter(([, d]) => d < 0));
   return {
     mitarbeiterId,
     gesamt: eigene.length ? zuverlaessigkeitWert(eigene, startwert) : null,
     objektiv: hatObjektiv ? objektiveNote(eigene, startwert) : null,
-    abzuege, // { quelle → somme des deltas négatifs } pour l'affichage détaillé
+    posten,  // { quelle → somme des deltas } — MÊME périmètre que `gesamt`
+    abzuege, // { quelle → somme des deltas négatifs } — sous-ensemble de `posten`
     ereignisse: eigene,
     stellungnahmen: eigene.filter((e) => e.quelle === "stellungnahme").length,
   };
