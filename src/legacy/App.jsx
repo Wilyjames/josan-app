@@ -6466,10 +6466,16 @@ function printLohnabrechnung(data,sd,name,mk,ist,sagen){
   const hF=(min)=>((min||0)/60).toLocaleString(activeLocale(),{minimumFractionDigits:2,maximumFractionDigits:2});
   let grund=0,zusum=0,brutto=0,neth=0;const zuAgg={};
   const trs=all.map(e=>{const L=lohnVoll(sd,e,e.date,ist&&ist[e.id]);
-    grund+=L.grund;zusum+=L.zu.sum;brutto+=L.total;neth+=e.net;
+    // n°195 : une fiche de paie totalise les heures PAYEES. Elle additionnait
+    // celles du PLAN et les posait sous un montant calcule sur le REEL — le
+    // salarie lisait « Netto-Stunden 7,50 h » au-dessus de 88,00 €, soit
+    // 22,00 €/h affiches qui ne redonnaient pas le montant paye.
+    grund+=L.grund;zusum+=L.zu.sum;brutto+=L.total;neth+=L.net;
     L.zu.list.forEach(z=>{zuAgg[z.name]=(zuAgg[z.name]||0)+z.eur;});
     const zt=L.zu.list.length?L.zu.list.map(z=>z.name.split(" ")[0]+" "+eF(z.eur)).join("<br>"):"–";
-    return "<tr><td>"+dateLabel(e.date)+" · <b>"+(e.baustelle||"—")+"</b></td><td>"+(e.funktion||"—")+"</td><td class=r>"+(e.uhrzeit||"—")+"</td><td class=r>"+hF(e.net)+"</td><td class=r>"+(L.rate?eF(L.rate):"—")+"</td><td class=r>"+eF(L.grund)+"</td><td class=r>"+zt+"</td><td class=r b>"+eF(L.total)+"</td></tr>";
+    // Meme regle pour la PLAGE : celle qui a servi au calcul, pas celle prevue.
+    const uz=(L.ist&&L.von&&L.bis)?(L.von+"-"+L.bis):(e.uhrzeit||"—");
+    return "<tr><td>"+dateLabel(e.date)+" · <b>"+(e.baustelle||"—")+"</b></td><td>"+(e.funktion||"—")+"</td><td class=r>"+uz+"</td><td class=r>"+hF(L.net)+"</td><td class=r>"+(L.rate?eF(L.rate):"—")+"</td><td class=r>"+eF(L.grund)+"</td><td class=r>"+zt+"</td><td class=r b>"+eF(L.total)+"</td></tr>";
   }).join("");
   const zuBreak=Object.entries(zuAgg).map(([n,v])=>"<div class=srow><span>"+n+"</span><span>"+eF(v)+"</span></div>").join("");
   const now=new Date().toLocaleDateString(activeLocale());
@@ -6541,7 +6547,13 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
   const rows=useMemo(()=>{const m={};
     list.forEach(e=>{const L=lohnVoll(sd,e,e.date,ist&&ist[e.id]);
       const A=m[e.name]=m[e.name]||{count:0,net:0,grund:0,zu:0,brutto:0,noRate:0,rows:[]};
-      A.count++;A.net+=e.net;A.grund+=L.grund;A.zu+=L.zu.sum;A.brutto+=L.total;
+      // n°195 : les heures affichees doivent etre CELLES QUI SONT PAYEES.
+      // `L.net` = les minutes que `lohnVoll` a effectivement retenues (le REEL
+      // quand une Ist-Zeit existe, le plan sinon) ; `e.net` est toujours le
+      // plan. Ecrire `e.net` ici mettait la colonne NETTO H en contradiction
+      // avec le GRUNDLOHN de la MEME ligne — et l entete de l ecran affirme
+      // pourtant « Grundlohn = Netto-Stunden × Stundenlohn je Funktion ».
+      A.count++;A.net+=L.net;A.grund+=L.grund;A.zu+=L.zu.sum;A.brutto+=L.total;
       if(!L.rate)A.noRate++;
       A.rows.push({...e,L});});
     return m;},[list,sd,ist]);
@@ -6583,7 +6595,10 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
     Object.entries(rows).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([n,v])=>{
       const ma=maByName(sd,n);const pnr=(ma&&(ma.personalnr||ma.id))||n;
       const stkl=esc((ma&&ma.steuerklasse)||"");let hSum=0;const zAgg={};
-      v.rows.forEach(r=>{hSum+=r.net;(r.L.zu.list||[]).forEach(z=>{zAgg[z.name]=zAgg[z.name]||{h:0,eur:0};zAgg[z.name].h+=z.h;zAgg[z.name].eur+=z.eur;});});
+      // n°195 : le DATEV part au Lohnbuero. Sa colonne « Stunden » additionnait
+      // le PLAN pendant que sa colonne « Betrag » venait du REEL — deux
+      // colonnes de la MEME ligne qui ne se recoupaient plus.
+      v.rows.forEach(r=>{hSum+=r.L.net;(r.L.zu.list||[]).forEach(z=>{zAgg[z.name]=zAgg[z.name]||{h:0,eur:0};zAgg[z.name].h+=z.h;zAgg[z.name].eur+=z.eur;});});
       out+=[esc(pnr),esc(n),stkl,mk,1000,"Grundlohn",(hSum/60).toFixed(2),v.grund.toFixed(2)].join(";")+"\n";
       Object.entries(zAgg).forEach(([zn,zv])=>{out+=[esc(pnr),esc(n),stkl,mk,laFor(zn),esc(zn),zv.h.toFixed(2),zv.eur.toFixed(2)].join(";")+"\n";});});
     downloadText("Josan_DATEV_Lohn_"+mk+".csv",out,"text/csv");toast(tt("DATEV-Export erstellt"));};
@@ -6591,7 +6606,9 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
   const maAll=all.filter(e=>e.name===selMa);
   const maWochen=useMemo(()=>{const m={};maAll.forEach(e=>{const t=data.weeks[e.wi]?.tag||"?";
     const L=lohnVoll(sd,e,e.date,ist&&ist[e.id]);const o=m[t]=m[t]||{net:0,brutto:0,zu:0,n:0};
-    o.n++;o.net+=e.net;o.brutto+=L.total;o.zu+=L.zu.sum;});return m;},[maAll,sd]);
+    // n°195 : meme regle pour le Verlauf par mois — les heures suivent ce qui
+    // est paye, pas ce qui etait prevu.
+    o.n++;o.net+=L.net;o.brutto+=L.total;o.zu+=L.zu.sum;});return m;},[maAll,sd]);
   const maMonat=maAll.filter(e=>monthKey(e.date)===mk);
   const zuNames=[...new Set(((sd.zuschlaege||ZUSCHLAG_DEF).regeln||[]).filter(r=>r.aktiv).map(r=>r.name))];
   const mp=(<div className="mp"><button onClick={()=>setMk(months[Math.max(0,mi-1)])} disabled={mi<=0}>‹</button>
@@ -6631,7 +6648,8 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
           {open[n]&&v.rows.sort((a,b)=>a.date-b.date).map((r,i)=>(<tr key={i} className="lm-det">
             <td className="fns" style={{paddingLeft:22}}>{tt(DAYS_S[r.tag])} {dateLabel(r.date)} · {r.baustelle}{r.wirk.label?` · ${tt(r.wirk.label)}`:""}</td>
             <td className="r fns">{r.funktion||"—"}</td>
-            <td className="r fns">{r.uhrzeit||"—"} · {fmtH(r.net)}</td>
+            {/* n°195 : la ligne de detail disait 7:30 sous un parent qui dit 4:00. */}
+            <td className="r fns">{(r.L.ist&&r.L.von&&r.L.bis)?`${r.L.von}-${r.L.bis}`:(r.uhrzeit||"—")} · {fmtH(r.L.net)}</td>
             <td className="r fns">{r.L.rate?euro(r.L.grund):tt("kein Satz")}</td>
             <td className="r fns">{r.L.zu.list.map(z=>`${z.name.split(" ")[0]} ${euro(z.eur)}`).join(" · ")||"–"}</td>
             <td className="r fns">{euro(r.L.total)}</td><td/><td/></tr>))}
@@ -6687,7 +6705,9 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
         <tbody>{maMonat.sort((a,b)=>a.date-b.date).map((e,i)=>{const L=lohnVoll(sd,e,e.date,ist&&ist[e.id]);
           const zMap={};L.zu.list.forEach(z=>{zMap[z.name]=z;});
           return(<tr key={i}><td className="b">{tt(DAYS_S[e.tag])} {dateLabel(e.date)} · <span className="fns">{e.baustelle}</span>{e.wirk.label&&<span className="wchip amber" style={{marginLeft:6}}>{tt(e.wirk.label)}</span>}</td>
-            <td>{e.funktion||"—"}</td><td className="r mono">{e.uhrzeit||"—"} · {fmtH(e.net)}</td>
+            {/* n°195 : « JEDER EINSATZ MIT ZUSCHLAEGEN » — les heures d une
+                ligne de paie sont celles qui la paient. */}
+            <td>{e.funktion||"—"}</td><td className="r mono">{(L.ist&&L.von&&L.bis)?`${L.von}-${L.bis}`:(e.uhrzeit||"—")} · {fmtH(L.net)}</td>
             <td className="r">{L.rate?euro(L.rate):"—"}</td><td className="r">{euro(L.grund)}</td>
             {zuNames.map(z=><td key={z} className="r fns">{zMap[z]?`${zMap[z].h.toFixed(1)}h · ${euro(zMap[z].eur)}`:"–"}</td>)}
             <td className="r b">{euro(L.total)}</td></tr>);})}

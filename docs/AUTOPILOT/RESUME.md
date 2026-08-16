@@ -1,9 +1,73 @@
 # CAPSULE — reprise immediate
 
 phase : P1 (TESTS 1..100)
-cursor : **TEST 27** (prochain a jouer — charger le Wortlaut depuis la spec)
-nextN : n192
-TEST 25 : CLOS, 5/5, aucun defaut. TEST 26 : CLOS, **defaut n191 corrige**.
+cursor : **TEST 29 — 4 clauses sur 4 jouees, defaut n195. Reste a clore, puis TEST 30 (SAKRA).**
+nextN : n196
+chunk en prod : `index-are4H_nh.js` · suite 456 fichiers / 7255 tests verts.
+
+## A FAIRE EN PREMIER — une RE-MESURE due (n195, 2e vague)
+
+Le correctif n195 est **deploye et vert**, mais **trois de ses cinq sites n ont
+pas ete relus a l ecran** : le panneau navigateur a cesse de compositer juste
+apres le deploiement. Symptome a reconnaitre : `screenshot` echoue ET **les
+clics ne passent plus**, alors que `read_page` repond encore — c est trompeur,
+le clic sur ☰ ne fait simplement rien. Ne jamais conclure dans cet etat.
+
+Le geste, des que l ecran repond :
+1. Menu > VERWALTUNG > **Lohn-Monat** > aout 2026 > **decocher** « nur
+   Erfolgreich / Ausfall bezahlt » (sinon 0 Einsatze).
+2. **Deplier** la ligne `T4-MA-STORNO` (« Zeile anklicken = alle Einsatze »).
+   Attendu : `Do 20.08.26 · P-TEST17-STORNO | 100 SI | **09:00-13:00 · 4:00** |
+   88,00 €`. Avant correctif elle disait `07:00-15:00 · 7:30` a cote de 88,00 €.
+3. Temoin a lire dans le meme ecran : `T14-MA-B` doit rester `7:30` (aucune
+   Ist-Zeit) — c est lui qui prouve que le correctif ne deborde pas.
+4. Onglet **Mitarbeiter-Verlauf** > `T4-MA-STORNO` > **« Lohnabrechnung als
+   PDF »** : l en-tete « Netto-Stunden » doit dire **4,00 h**, pas 7,50 h.
+5. Restaurer le filtre comme trouve (I3) : il etait **decoche** a l arrivee.
+
+## n195 — l ecran de paie affichait les heures du PLAN a cote du montant du REEL
+
+Mesure d origine (PASS-JOUE, avant la panne d ecran) : Schicht **confirmee** du
+jeudi 20.08 (`P-TEST17-STORNO`, plan 07:00-15:00 = 7:30), heures reelles
+09:00-13:00 saisies sur `T4-MA-STORNO` seul. Lohn-Monat aout 2026 :
+
+    AVANT correctif : 1 Einsatz · NETTO H 7:30 · GRUNDLOHN 165,00 €
+    reel saisi      : 1 Einsatz · NETTO H 7:30 · GRUNDLOHN  88,00 €   <- defaut
+    APRES correctif : 1 Einsatz · NETTO H 4:00 · GRUNDLOHN  88,00 €   <- relu
+
+L en-tete de l ecran affirme « Grundlohn = Netto-Stunden × Stundenlohn je
+Funktion ». 7:30 × 22 € = 165 €, pas 88 € : la formule affichee etait contredite
+par les chiffres affiches, sur la meme ligne.
+
+**Cause, famille (ii)** — 13e defaut d adressage. `lohnVoll` rend DEJA `net`
+(les minutes retenues : le reel s il existe, le plan sinon) et un drapeau `ist`.
+L appelant ecrivait `A.net += e.net`. Un seul mot.
+
+**LECON DU TICK — le balayage de famille a d abord ete incomplet, et c est la
+RE-MESURE qui l a montre, pas le banc.** Apres correction des deux agregats, la
+ligne dépliée affichait toujours le plan : un detail qui ne s additionne plus en
+son propre total. Cinq sites au total, dont deux DOCUMENTS :
+`printLohnabrechnung` (**la fiche de paie remise au salarie** — 7,50 h,
+22,00 €/h et 88,00 € sur la meme ligne : le pire du defaut), `datev()` (colonne
+« Stunden » du Lohnbuero), la ligne de detail, « MONAT IM DETAIL », les agregats.
+
+**J avais aussi ecrit au ledger une chose fausse** : « le DATEV suit sans etre
+touche ». Suppose, jamais lu. Corrige et signale sur place (PROOF P4).
+
+**RESTE PROPRE, ne pas y toucher** : `src/modules/lohn/logic.js`
+(`A.netMin += L.netMin`). Le banc l epingle en ⑳.
+
+`lohnVoll` rend desormais aussi `von`/`bis` retenus : sans cela les ecrans de
+paie n avaient que `e.uhrzeit` (le plan) a mettre a cote d un euro calcule sur
+le reel, et corriger les seules minutes aurait donne « 07:00-15:00 · 4:00 ».
+
+## PISTE ECRITE, NON CORRIGEE — famille voisine du n195 (candidat n196)
+
+`App.jsx:8653-8667` — le VERLAUF du profil salarie agrege `e.net` sous le titre
+« **Geleistete** Netto-Stunden (ohne Pausen) — dein Arbeits-Verlauf ». Le mot dit
+*effectuees*, la donnee dit *prevues* ; le composant ne recoit meme pas `ist`.
+Pas de montant a cote, **non joue a l ecran** : a jouer avant de corriger, et
+comme defaut distinct (cabler `ist` jusqu au profil).
 
 ## n191 — ce qui a ete fait (TEST 26)
 

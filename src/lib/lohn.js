@@ -52,7 +52,7 @@ export function lohnVoll(sd,e,date,istRec){
   const w=e.wirk||statusWirkung(e.status);
   const m=maByName(sd,e.name);const id=m?.id;
   const rate=id?rateFor(sd,id,e.funktion):0;
-  if(!w.lohn)return{rate,grund:0,zu:{list:[],sum:0},total:0,wirk:w,net:0,ist:false};
+  if(!w.lohn)return{rate,grund:0,zu:{list:[],sum:0},total:0,wirk:w,net:0,ist:false,von:e.von,bis:e.bis};
   let eff=e;let useIst=false;
   if(istRec&&istRec.st==="ok"&&istRec.von&&istRec.bis){
     const n=netMinutes(istRec.von,istRec.bis);
@@ -61,7 +61,11 @@ export function lohnVoll(sd,e,date,istRec){
   // Cahier §6 : un contrat « ohne Zuschläge » (Teilzeit-Variante) ne calcule
   // JAMAIS de majoration — quelle que soit l'heure ou le jour travaillé.
   const zu=(w.zuschl&&zuschlaegeErlaubt(m))?zuschlaegeFuer(sd,eff,date,rate):{list:[],sum:0};
-  return{rate,grund,zu,total:grund+zu.sum,wirk:w,net:eff.net,ist:useIst};}
+  // n°195 : `net` seul ne suffisait pas aux ecrans de paie. Ils affichent une
+  // PLAGE a cote du montant ; en ne rendant que les minutes, `lohnVoll` les
+  // obligeait a reprendre `e.uhrzeit` — le PLAN — a cote d un euro calcule sur
+  // le REEL. On rend donc aussi la plage effectivement retenue.
+  return{rate,grund,zu,total:grund+zu.sum,wirk:w,net:eff.net,ist:useIst,von:eff.von,bis:eff.bis};}
 // Pausenregel (konfigurierbar in Stammdaten): frei wählbare Stufen "ab X Std Arbeit -> Y Min Pause"
 export let PAUSENREGEL=[{h:5,min:30},{h:9,min:45},{h:10,min:60}];
 export const PAUSE_DEF=()=>[{h:5,min:30},{h:9,min:45},{h:10,min:60}];

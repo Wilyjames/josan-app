@@ -5496,3 +5496,125 @@ Et le cas inverse est prévu : `differenz.js:122` produit la contradiction
 laisse donc pas quelqu'un présent hors plan sans le dire.
 **Établi par lecture de code + absence mesurée à l'écran ; le jeu complet
 (poser un « Abgerechnet als » et voir la chip Ersatz) reste à faire.**
+
+### TEST 29, clause « l'effet sur le Lohn » — **TRANCHÉE. DÉFAUT n°195.**
+
+**D'ABORD UNE CORRECTION DE MA PROPRE MESURE.** Au tick précédent j'ai écrit
+« le filtre a été décoché puis recoché, les chiffres n'ont pas bougé ». **C'est
+faux** : le recochage par `form_input` n'avait pas pris, je comparais deux fois
+le même état. Mesuré correctement cette fois, par CLIC :
+
+    filtre « nur Erfolgreich / Ausfall bezahlt » COCHÉ   -> 0 Einsätze, 0:00
+    filtre DÉCOCHÉ                                       -> 2 Einsätze, 15:00
+
+La conclusion de fond tenait quand même (la Schicht comptée est celle du 20.08,
+la seule confirmée), mais la vérification qui l'appuyait était nulle. Une
+vérification qui ne vérifie rien est pire qu'aucune : elle rassure.
+
+**LE MONTAGE QUI TRANCHE.** Schicht du jeudi 20.08 (`P-TEST17-STORNO`, plan
+07:00–15:00 = 7:30), **confirmée** donc comptée. Heures réelles saisies dans la
+Präsenz-Kontrolle sur `T4-MA-STORNO` uniquement (`T14-MA-B` intact) :
+**09:00–13:00**. L'en-tête passe de « NOCH NICHT GEMELDET » à « VOM SAKRA
+GEMELDET » puis « VOM EINSATZLEITER BESTÄTIGT · wilfried_r@yahoo.fr ·
+16.08.2026, 17:17 ».
+
+**MESURE, Lohn-Monat août 2026 :**
+
+    AVANT : T4-MA-STORNO · 1 Einsatz · NETTO H 7:30 · GRUNDLOHN 165,00 €
+    APRÈS : T4-MA-STORNO · 1 Einsatz · NETTO H 7:30 · GRUNDLOHN  88,00 €
+
+**Le MONTANT suit le réel, et il a raison** : 165 ÷ 7,5 = 22 €/h, et 88 ÷ 22 =
+**4:00 h** — exactement 09:00–13:00. La paie est juste.
+
+**Mais NETTO H reste à 7:30**, les heures du plan. Et l'en-tête de ce même
+écran affirme mot pour mot : « **Grundlohn = Netto-Stunden × Stundenlohn je
+Funktion** ». Or 7:30 × 22 € = 165 €, pas 88 €. **La formule affichée est
+contredite par les chiffres affichés, sur la même ligne.** Sur un écran de
+paie, un contrôleur ne peut plus rapprocher les deux.
+
+**CAUSE, famille (ii)** — et la plus courte de la campagne. `lohnVoll` rend
+DÉJÀ `net` (les minutes réellement retenues : le réel si une Ist-Zeit existe,
+le plan sinon) et même un drapeau `ist`. L'appelant écrivait `A.net += e.net`
+— le plan — au lieu de `A.net += L.net`. **Un seul mot.** Treizième défaut
+d'adressage (n°177, 180, 182, 183, 185, 186, 188, 189, 190, 192, 193, 194).
+
+**DECISION** — corrigé aux DEUX endroits qui agrègent la paie : la table du
+Lohn-Monat et le Verlauf par mois. **Aucun montant ne change** : `grund`, `zu`
+et `total` venaient déjà de `lohnVoll` et étaient justes — on corrige ce que
+l'écran MONTRE, pas ce qu'il paie. Mesuré en ⑨.
+
+**RE-MESURE APRÈS DÉPLOIEMENT — PASS-JOUÉ, puis un manque découvert.**
+
+Chunk `index-8YnkB9oO.js` vérifié chargé. Lohn-Monat août 2026, filtre décoché :
+
+    T14-MA-B  1× OHNE SATZ   1   7:30   0,00 €      <- témoin, sans Ist-Zeit
+    T4-MA-STORNO             1   4:00   88,00 €     <- corrigé
+    Summe                    2   11:30  88,00 €
+
+4:00 × 22 € = 88,00 € : **la formule de l'en-tête tient enfin**, et la ligne
+voisine sans pointage n'a pas bougé — le correctif ne touche que ce qu'il doit.
+
+**PUIS P4, ET C'EST LÀ QUE ÇA S'OUVRE.** Vérification que la ligne lue est bien
+celle du 20.08, en la dépliant (« Zeile anklicken = alle Einsätze ») :
+
+    Do 20.08.26 · P-TEST17-STORNO | 100 SI | 07:00-15:00 · 7:30 | 88,00 €
+
+Le jour est confirmé — mais **la ligne de détail affiche encore le plan sous un
+parent qui affiche le réel**. Un détail qui ne s'additionne plus en son propre
+total : *pire qu'avant*, car la contradiction est désormais INTERNE à la même
+table dépliée. **Mon balayage de famille avait été incomplet, et c'est la
+re-mesure — pas le banc, pas le code — qui l'a montré.**
+
+**J'AI AUSSI ÉCRIT UNE CHOSE FAUSSE, PLUS HAUT DANS CETTE MÊME ENTRÉE** : « le
+CSV et le DATEV-Export lisent le même agrégat, donc ils suivent sans être
+touchés ». Vrai pour le CSV (`(v.net/60)`), **faux pour le DATEV**, qui
+re-parcourt les lignes : `v.rows.forEach(r=>{hSum+=r.net;` — le plan. Je l'avais
+supposé sans le lire. C'est exactement ce que PROOF P4 interdit : écrire une
+explication non vérifiée comme un fait. Corrigé ci-dessus.
+
+**LE BALAYAGE REPRIS — CINQ SITES, dont deux DOCUMENTS :**
+
+| site | lisait | gravité |
+|---|---|---|
+| `printLohnabrechnung` — **fiche de paie PDF** (total + ligne) | `e.net` | la pire |
+| `datev()` — export **Lohnbüro** | `r.net` | grave |
+| ligne de détail du Lohn-Monat | `r.net` | celle qui a trahi |
+| « MONAT IM DETAIL — JEDER EINSATZ MIT ZUSCHLÄGEN » | `e.net` | écran |
+| les deux agrégats | `e.net` | déjà corrigés |
+
+La **fiche de paie** est le site le plus grave de tout le défaut : un document
+opposable, remis au salarié, où il lisait **7,50 h**, **22,00 €/h** et
+**88,00 €** sur la même ligne — trois nombres dont deux seulement se recoupent.
+Un salarié pouvait de bonne foi réclamer 165 € ; l'employeur n'avait aucun
+document pour lui répondre.
+
+**RESTÉ PROPRE** : `src/modules/lohn/logic.js` (`A.netMin += L.netMin`) — le
+module refait lisait déjà la bonne valeur. Le défaut vivait dans le vieux
+`LohnMonatView` de `App.jsx`. Le banc le prouve en ⑳, pour qu'on ne « corrige »
+jamais ce qui était juste.
+
+**LA PLAGE AUSSI.** Corriger les seules minutes aurait produit « 07:00-15:00 ·
+4:00 » — illisible. `lohnVoll` rend donc désormais `von`/`bis` retenus, et les
+écrans de paie affichent la plage qui a servi au calcul. L'écran de l'ÉCART
+existe déjà ailleurs (Präsenz-Kontrolle : « Plan 7:30 → Ist 09:00–13:00 ») ;
+une fiche de paie, elle, montre ce qu'elle paie.
+
+Banc étendu à **21 cas** (⑬–⑳ : la fiche se refait à la main, le DATEV recoupe
+ses deux colonnes, le témoin `T14-MA-B` ne bouge pas). Lint 0, suite **456
+fichiers / 7255 tests** verts, `DEPLOY_EXIT=0`, chunk `index-are4H_nh.js`.
+
+⚠ **RE-MESURE DES TROIS SITES SUPPLÉMENTAIRES : DUE, PAS ACQUISE.** Le panneau
+navigateur a cessé de compositer juste après le déploiement — écran noir, et
+surtout **les clics ne passent plus** (`read_page` répond encore, ce qui est
+trompeur : le clic sur ☰ ne fait plus rien). Réserve écrite plutôt que verdict
+inventé. **À rejouer au prochain wake** : Lohn-Monat > août 2026 > décocher le
+filtre > déplier `T4-MA-STORNO` — attendu `09:00-13:00 · 4:00`, et le témoin
+`T14-MA-B` toujours à `07:00-15:00 · 7:30`. Puis le PDF « Lohnabrechnung als
+PDF » (onglet Mitarbeiter-Verlauf) — attendu « Netto-Stunden 4,00 h ».
+
+**PISTE ÉCRITE, NON CORRIGÉE — famille voisine.** Le VERLAUF du profil salarié
+(`App.jsx:8653-8667`) agrège `e.net` sous le titre « **Geleistete** Netto-Stunden
+(ohne Pausen) — dein Arbeits-Verlauf » : le mot dit *effectuées*, la donnée dit
+*prévues*. Le composant ne reçoit même pas `ist`. Pas de montant à côté, non
+joué à l'écran, et le corriger demande de câbler `ist` jusqu'au profil : ce sera
+un défaut distinct, pas un ajout silencieux à celui-ci. **À jouer.**
