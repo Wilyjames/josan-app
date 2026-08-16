@@ -3884,3 +3884,44 @@ LEÇON 86 — **un correctif mesuré sur un seul objet cache son ampleur.** Je
 cherchais l'effet sur ma Schicht de test ; le compteur global est passé de 13
 à 8. Toujours relever le TOTAL à côté de la ligne : c'est lui qui dit si l'on
 vient de réparer un cas ou une famille.
+
+---
+
+## TEST 17 — SCHICHT STORNIERT · **CLOS** · 9 points sur 9
+
+Spec : « Storniere une Schicht. Vérifie : motif · Verlauf · Lohn ·
+Leistungsnachweis · matériel planifié · Kraftstoff · Fahrgemeinschaft ·
+Unterkunft · notification au Mitarbeiter. »
+
+| # | point | verdict |
+|---|---|---|
+| ① | motif | **PASS-JOUÉ** — dialogue qui nomme l'objet et annonce où va le motif |
+| ② | Verlauf | **PASS-JOUÉ** — vorher/nachher, acteur, rôle, référence complète, `grund` |
+| ③ | Lohn | **PASS-JOUÉ** — 7.5 h / 247,50 € : l'annulée ne produit aucun salaire |
+| ④ | Leistungsnachweis | **PASS-JOUÉ** — absente de l'écran, les deux autres chantiers de la semaine y sont |
+| ⑤ | matériel planifié | **n°182** — la pénurie réclamait 3 pièces pour un chantier annulé |
+| ⑥ | Kraftstoff | **PASS-JOUÉ** — le « 0 » est juste : Schicht non confirmée, donc aucun droit à une Tank-Anfrage |
+| ⑦ | Fahrgemeinschaft | **PASS-JOUÉ** — planifiée : proposée ; annulée : liste vide |
+| ⑧ | Unterkunft | **n°185** — deux lits comptés pour une journée annulée |
+| ⑨ | notification | **n°183** — le motif n'arrivait jamais au Mitarbeiter |
+
+**Défauts nés de ce TEST : quatre** — n°182, n°183, n°184 (trouvé en chemin,
+la vue Mitarbeiter gardait ses actions sur une Schicht annulée), n°185. Tous
+déployés et re-mesurés à l'écran.
+
+**Le motif dominant, maintenant établi sur cinq cas** (n°177, n°180, n°182,
+n°183, n°185) : *deux lecteurs de la même donnée, un seul servi*. La donnée
+existe, un consommateur la lit correctement, son voisin l'ignore. Ce n'est
+jamais une faute de calcul — c'est un défaut d'ADRESSAGE.
+
+**Ce que ce TEST a coûté en fausses pistes : trois**, toutes arrêtées avant
+d'écrire — le carburant (quatre causes possibles, la bonne était la
+confirmation), le champ permis (`nummer: null` venait de ma sonde), et la
+non-régression de n°184 (« aucun bouton » venait d'un sélecteur trop étroit).
+
+**P-* de ce TEST, à nettoyer en fin de campagne :**
+* chantier `P-TEST17-STORNO` — KW 34, mercredi 19.08, **Storniert**, deux
+  personnes (`T4-MA-STORNO`, `T14-MA-B`), position `P-TEST17-MATERIAL ×3`,
+  plus un titre résiduel sur le lundi ;
+* `Führerschein P-TEST17-FS-0001` sur `T4-MA-STORNO` — numéro **inventé** ;
+* affectation véhicule `DA-AB 1100 → T4-MA-STORNO`, ouverte depuis le 16.08.
