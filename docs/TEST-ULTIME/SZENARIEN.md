@@ -3129,3 +3129,45 @@ refus que ma première lecture avait manqué parce qu'il avait déjà disparu.
 Chaque fois, la tentation était d'écrire « rien ne se passe » — et chaque fois,
 quelque chose se passait. « Je ne l'ai pas vu » n'est toujours pas « ce n'est
 pas là ».
+
+### TEST 16 · cas « document invalide » — CONSTAT, pas défaut
+
+L'écran `Dokumente & Scheine` affiche, l'un sous l'autre :
+
+    🚫 WER IST NICHT PLANBAR (0)
+       « Alle Mitarbeiter sind planbar — kein Voraussetzungs-Dokument abgelaufen. »
+    ⌛ LÄUFT DEMNÄCHST AB (1)
+       🔒 Bahnarzt-Untersuchung   ABGELAUFEN · 412 TAGE ÜBERFÄLLIG
+          T14-MA-B · bis 30.06.25
+
+J'ai cru tenir une contradiction : une visite médicale ferroviaire périmée
+depuis plus d'un an, et zéro personne non planifiable. **Vérifié avant
+d'écrire** — le type porte :
+
+    { name: "Bahnarzt-Untersuchung", kategorie: "medizinisch",
+      voraussetzungFuerFunktionen: [],   ← condition de RIEN
+      pflicht: false }
+
+L'app dit donc **vrai** : ce document n'est condition d'aucune fonction, donc
+son expiration n'empêche personne de travailler. Le cadenas 🔒 marque la
+donnée médicale protégée, pas une condition. **Cinquième faux défaut évité
+ce soir par une vérification.**
+
+**Mais le constat, lui, tient, et il est pour Wilfrid.** Deux mécanismes de
+sécurité sont câblés et inertes, faute de données :
+
+1. `state:qualis` est **vide** — aucun Schein enregistré. Le filtre par
+   qualification (`qualifikationFuer`) ne s'exerce donc nulle part : la garde
+   « si personne n'a le titre enregistré, on garde tout le monde » s'applique
+   à tout le monde.
+2. **aucun** type de document n'a de `voraussetzungFuerFunktionen`. La garde
+   « nicht planbar » ne peut donc jamais se déclencher, quelle que soit la
+   date d'expiration.
+
+Autrement dit : l'app sait refuser quelqu'un dont le titre a expiré, et elle
+ne le fera jamais tant que personne n'aura dit *quel titre* est exigé *pour
+quelle fonction*. Ce n'est pas un bug à corriger — c'est un paramétrage à
+faire, et il vaut mieux le savoir avant de compter dessus.
+
+Le cas sera joué en posant `voraussetzungFuerFunktionen` sur un type, avec une
+personne `P-*`, puis en remettant le paramètre tel qu'il était.
