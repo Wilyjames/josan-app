@@ -1,7 +1,6 @@
 PROTOCOL=v5.4
 PHASE=P1 (TESTS 1..100, ordre strict)
-CURSOR=TEST 13 — WOCHENPLAN (creer, copier, exporter). TESTS 11 et 12 CLOS
-  avec leurs reserves ecrites (n171, n172 corriges et deployes).
+CURSOR=TEST 13 — WOCHENPLAN, OUVERT : 4 clauses sur 6 jouees. TESTS 9..12 CLOS.
 STATUS=OK — session vivante (master, mode team), Wilfrid s'est reconnecte.
   ⚠ LECON A NE PAS REFAIRE : pour forcer le nouveau chunk j'ai desenregistre
   le service worker + vide les caches ; le panneau s'est ensuite rouvert sur
@@ -29,24 +28,22 @@ REOPENED_AXES=NONE (A1..A15 pas encore ouverts — HANDOFF-2)
 OPEN_RETESTS=NONE
 STALE_PASSES=NONE. Aucun PASS reutilise pour sauter du travail ce tick.
 FLAKY_BLOCKERS=NONE
-NEXT_ACTION=TEST 13 — WOCHENPLAN : creer, copier, exporter (spec l.398+, a
-  charger VERBATIM). Jouer a l'ecran, et n'ecraser AUCUNE semaine reelle :
-  creer une semaine P-TEST13 plutot que toucher aux KW existantes.
-  RESERVES OUVERTES, ecrites et non contournees :
-  · TEST 10 (a) creer un acces = e-mail a une personne reelle ; (b) « ne peut
-    plus se connecter » = compte d'un tiers, donc un identifiant (I1) ;
-    (c) voir une des 4 traces du n169 exige d'accomplir l'acte pour de vrai —
-    le mode DEMO ne peut PAS servir (setDemo fait rendre la main a sSet AVANT
-    d'ecrire : un mode qui n'ecrit rien ne prouve aucune ecriture).
-  · TEST 11 : ne PAS cliquer « App-Cache leeren » — il efface les cles josan*,
-    donc le profil choisi. CONSTAT a instruire : en mode LOCAL ce bouton
-    effacerait state:/plan:/app:, les donnees elles-memes, alors que la boite
-    promet que « les donnees dans la base restent ». Demande un environnement
-    de test.
-  · TEST 12 : la RESTAURATION et le WERKSRESET ne se jouent pas sur des
-    donnees reelles (H2). Joues jusqu'a leur porte : la boite annonce
-    l'ecrasement et exige le mot WIEDERHERSTELLEN, bouton verrouille sans lui.
-    Le nettoyage du journal d'erreurs n'est pas jouable : il est vide.
+NEXT_ACTION=Finir le TEST 13 — il reste TROIS choses, sur la semaine de test
+  deja creee (KW 09 · 01.03-07.03.2027, chantier P-TEST13-BAU) :
+  (1) jours de chantier (Baustellen-Tage) et « Schicht durchgehend » ;
+  (2) la Tages-Nachricht a l'equipe du jour ;
+  (3) le PDF reste une RESERVE : printEinsatzplan ouvre une popup et appelle
+      w.print() — dialogue systeme modal, risque de figer le panneau, et la
+      session ne se repare pas sans identifiant (I1). Ne pas cliquer.
+  Puis TEST 14 (Planungs-Assistent, « teste-le a fond »).
+  ⭐ CE QUI EST DEJA PROUVE au TEST 13 : creation d'une semaine (bouton
+  verrouille sans date, insertion chronologique), Baustelle + Schicht +
+  Mitarbeiter, horaires/fonction/gemeldet/abgerechnet (les deux colonnes
+  distinctes, prouve aux deux bouts), COPIE +7 qui emporte la planification
+  et LAISSE le statut, export Excel (15 756 octets, MIME correct).
+  OBJETS P-* A NETTOYER : plan:week:01.03-07.03.27 et 08.03-14.03.27 (+ leurs
+  entrees dans plan:index). ⚠ L'app n'offre AUCUN retrait d'UNE semaine — le
+  seul bouton efface TOUTE la planification : ne jamais le cliquer.
   A TRANCHER PAR WILFRID : deux salaires orphelins dans app:stammdaten
   (`22zxqsj` herite d'un retrait anterieur ; `fv4sfx5` cree par ma mesure
   d'avant-correctif). `verwaisteLohnsaetze()` sait les nommer ; je ne detruis

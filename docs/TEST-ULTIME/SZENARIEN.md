@@ -1982,6 +1982,93 @@ lecteur.** Ici la couleur savait, la phrase non. Quand un écran affiche un
 verdict ET des chiffres, se demander s'ils sont calculés sur la même échelle :
 sinon l'un dément l'autre, et l'utilisateur croit l'écran cassé.
 
+---
+
+## TEST 13 — WOCHENPLAN : CRÉER, COPIER, EXPORTER · **OUVERT** · 2026-08-16
+
+Semaine créée pour ce test, loin de l'exploitation : **KW 09 · 01.03–07.03.2027**
+(puis sa copie, KW 10 · 08.03–14.03.2027). Aucune semaine réelle n'a été touchée.
+
+| clause du Wortlaut | verdict |
+|---|---|
+| ajout d'une Baustelle, d'une Schicht, de plusieurs Mitarbeiter | **PASS-JOUÉ** (un Mitarbeiter, pas plusieurs) |
+| horaires, fonction, gemeldet als, abgerechnet als | **PASS-JOUÉ** |
+| jours de chantier (Baustellen-Tage) et Schicht durchgehend | **NON JOUÉ** |
+| copie vers +7 jours — et ce qu'elle ne recopie pas | **PASS-JOUÉ** ⭐ |
+| export Excel (Baukasten) et PDF | Excel **PASS-JOUÉ** · PDF **RÉSERVE** |
+| la Tages-Nachricht à l'équipe du jour | **NON JOUÉ** |
+
+**Création.** « + Woche » est verrouillé tant qu'aucune date n'est saisie —
+c'est bien, un acte sans date n'a pas de sens. Date posée au 01.03.2027 : toast
+« Woche angelegt », la semaine s'insère **à sa place chronologique** entre la
+KW 07/2027 et la KW 33/2028, et devient la semaine courante. L'en-tête affiche
+« Montag 01.03 – Sonntag 07.03.2027 » — le n°164 tient ici aussi.
+
+**Baustelle, Schicht, Mitarbeiter.** Chantier `P-TEST13-BAU` posé au lundi, avec
+ses horaires par défaut **07:00-15:00**. Le Kasten présente exactement les
+colonnes du Wortlaut : FUNKTION · GEMELDET ALS · ABGERECHNET ALS · 🏠 · 🚗.
+Renseignés : fonction **150 SA**, gemeldet `P-TEST13-MA`, abgerechnet
+`P-TEST13-ABR` — délibérément DIFFÉRENTS, pour prouver que les deux colonnes
+sont bien deux choses. Le champ « abgerechnet als » porte le placeholder
+« wie gemeldet » : par défaut on facture ce qui a été annoncé, et l'écart doit
+être écrit. **Prouvé aux deux bouts (P8)** : `plan:week:01.03-07.03.27`
+(version 7) contient les trois marqueurs.
+
+**⭐ La copie vers +7 jours, et ce qu'elle ne recopie pas — la clause la plus
+intéressante du test, et elle PASSE.** Statut « Erfolgreich » posé sur la
+Schicht source, puis « Woche kopieren → +7 Tage » (toast
+« Woche kopiert → 08.03-14.03.27 »). Comparaison des deux semaines dans le
+magasin :
+
+| | source 01.03 | copie 08.03 |
+|---|---|---|
+| Baustelle `P-TEST13-BAU` | ✓ | ✓ |
+| gemeldet `P-TEST13-MA` | ✓ | ✓ |
+| abgerechnet `P-TEST13-ABR` | ✓ | ✓ |
+| horaires 07:00-15:00 | ✓ | ✓ |
+| **statut « Erfolgreich »** | ✓ | **✗ non recopié** |
+
+La copie emporte la **planification** — qui, quoi, quand — et laisse le
+**constat** — ce qui s'est passé. C'est exactement juste : un « réussi » de la
+semaine passée ne peut pas être vrai d'avance pour la suivante. Même raisonnement
+que le n°168 (« ce qu'un retrait emporte, ce qu'il laisse »), appliqué au bon
+endroit sans qu'on ait eu à le corriger.
+
+**Export Excel — PASS-JOUÉ.** `Josan_Einsatzplan_Baukasten_2026-08-16.xlsx`,
+**15 756 octets**, type MIME
+`application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`, toast
+« Excel (Baukasten-Format) erstellt ». Blob mesuré en interceptant
+`URL.createObjectURL` et en neutralisant le clic : **rien n'a été téléchargé**.
+
+**RÉSERVE — le PDF n'a pas été cliqué.** `printEinsatzplan()` ouvre une popup
+et appelle `w.print()` : un dialogue système modal, qui peut figer le panneau —
+et ma session ne se répare pas sans identifiant (I1). Ce qui EST établi par
+lecture : le PDF est bâti sur les mêmes données de semaine, et il refuse
+poliment quand la semaine est vide (« Keine Baustellen in dieser Woche »).
+
+**CONSTAT — on peut créer une semaine, on ne peut pas en retirer UNE.** Le seul
+retrait offert est « 🗑 Einsatzplanung entfernen », qui efface **toute** la
+planification et ses données liées. Mes deux semaines de test restent donc en
+production, en mars 2027, sans contenu réel. Ce n'est pas une clause du TEST 13,
+donc pas un défaut numéroté — mais un geste qui manque, et qui se paie ici en
+objets P-* qu'on ne peut pas nettoyer proprement.
+
+**Objets P-\* laissés** : `plan:week:01.03-07.03.27` et
+`plan:week:08.03-14.03.27` (chantier `P-TEST13-BAU`, gemeldet `P-TEST13-MA`,
+abgerechnet `P-TEST13-ABR`) + leurs deux entrées dans `plan:index`.
+
+LEÇON 46 (outil) — **`[class*=toast]` attrape aussi le CONTENEUR.** Trois fois
+j'ai relevé des toasts « en double » ; c'était mon sélecteur qui comptait la
+boîte et son contenu. Compter les FEUILLES, ou vérifier que le texte n'est pas
+celui du parent — sinon on ouvre une enquête sur un défaut qui n'existe pas.
+
+LEÇON 47 (outil) — **`scrollIntoView` ne sert à rien dans un conteneur qui
+défile.** Le créneau visé restait à `y = -95`, puis `-293`. Ce qui a marché :
+lire le rect, `window.scrollBy(0, r.y - 220)`, RE-lire le rect, et vérifier avec
+`elementFromPoint` que le point visé est bien DANS l'élément avant de cliquer.
+
+---
+
 LEÇON 45 — **lire le POURQUOI avant de corriger une souplesse.** Le mot de
 confirmation accepté en minuscules ressemblait à un relâchement ; c'était une
 décision écrite, motivée par le clavier turc. Un correctif « évident » aurait
