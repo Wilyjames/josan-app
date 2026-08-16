@@ -45,7 +45,7 @@ import { mitarbeiterEntfernen } from "../lib/stammdaten.js";
 // n°173 — « durchgehend » ne se dit que si les jours se suivent vraiment.
 import { tagesSpanne } from "../lib/spanne.js";
 import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFor, safeFor } from "../lib/psa.js";
-import { FUNKTIONEN, STATUS, statusLabel, einsaetzeImZeitraum, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, problemSchichten, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, teamHatSakra, nextShifts, buildICS, weekAuslastung, auslastungStufe, ruheVerstoesse, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, setDurchfuehrung, setBestaetigungsTor } from "../lib/woche.js";
+import { FUNKTIONEN, STATUS, statusLabel, einsaetzeImZeitraum, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, problemSchichten, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, teamHatSakra, nextShifts, buildICS, weekAuslastung, auslastungStufe, ruheVerstoesse, geplanteSchicht, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, setDurchfuehrung, setBestaetigungsTor } from "../lib/woche.js";
 // n°64 : le Treffpunkt est un champ libre — parfois une adresse, parfois un
 // lien de carte très long. Une seule règle décide ce qui s'affiche et où mène
 // le bouton Route, pour les six écrans qui le montrent.
@@ -8460,7 +8460,20 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
               {(()=>{const sak=sakraOf(week,e.block,d,data.stammdaten,all);
                 const darfLn=!sak||sak.name===name;
                 const key=lnKey(week.tag,e.block,d);const rec=lnState[key];
-                if(!darfLn)return null;
+                // ============================================================
+                //  TEST 17 · DEFAUT n°184 — UNE SCHICHT ANNULEE GARDAIT SES
+                //  ACTIONS DANS LA VUE DU MITARBEITER.
+                //  Mesure du 16.08, vue MA de T4-MA-STORNO, KW 34 : la carte
+                //  affichait « P-TEST17-STORNO 07:00-15:00 STORNIERT » ET
+                //  « LN: fehlt · hochladen », plus « Kann nicht — Einsatzleitung
+                //  informieren ». On reclamait un justificatif de prestation
+                //  pour une journee qui n a pas eu lieu, et on proposait de se
+                //  decommander d une Schicht deja annulee.
+                //  Famille (ii) : le statut est LU par la pastille, pas par les
+                //  actions. Le voisin immediat — le bloc « Ist » — portait deja
+                //  sa garde, une ligne plus bas.
+                // ============================================================
+                if(!darfLn||!geplanteSchicht(e))return null;
                 return(<div className="mc-ln no-print">
                   <span className="fns" style={{fontWeight:800}}>{tt("📄 LN:")}</span>
                   {rec?(rec.st==="geprueft"?<span className="wchip" style={{background:"#E9F3EA",color:C.green}}>{tt("✓ geprüft")}</span>
@@ -8484,8 +8497,8 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
                       <input className="inp cell" style={{width:70}} defaultValue={b2} placeholder={tt("bis")} onChange={ev=>{b2=ev.target.value;}}/>
                       <button className="linkbtn" onClick={()=>{saveIst(e,dd,v,b2);setIstOpen({...istOpen,[e.id]:false});}}>{tt("speichern")}</button></span>);})()}
                 </div>);})()}
-              <button className="btn-problem" onClick={()=>{setProb({baustelle:e.baustelle,tag:d,date:dd});setPtxt("");}}>{tt("⚠ Problem auf dieser Baustelle melden")}</button>
-              <button className="btn-problem" style={{background:"#FCF2E7",borderColor:"#EFD8BD",color:C.amber}}
+              {geplanteSchicht(e)&&<button className="btn-problem" onClick={()=>{setProb({baustelle:e.baustelle,tag:d,date:dd});setPtxt("");}}>{tt("⚠ Problem auf dieser Baustelle melden")}</button>}
+              {geplanteSchicht(e)&&<button className="btn-problem" style={{background:"#FCF2E7",borderColor:"#EFD8BD",color:C.amber}}
                 onClick={async()=>{const a=await frage({titel:tt("Kann nicht — Einsatzleitung informieren"),
                     text:`${e.baustelle} · ${tt(DAYS[d])}${dd?" "+dateLabel(dd):""}`,
                     eingabe:{label:"Warum kannst du nicht? (geht an die Einsatzleitung)",pflicht:true,mehrzeilig:true},
@@ -8493,7 +8506,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
                   if(!a.ok)return;const g=a.text;
                   setMsgs([...msgs,{id:uid(),maId:me?.id,name,from:"ma",topic:"allgemein",
                     text:`✋ ABSAGE · ${e.baustelle} · ${tt(DAYS[d])}${dd?" "+dateLabel(dd):""}: ${g}`,ts:new Date().toISOString(),rd:false,rm:true}]);
-                  toast(tt("Absage gemeldet — die Einsatzleitung plant um"));}}>{tt("✋ Kann nicht — Einsatzleitung informieren")}</button>
+                  toast(tt("Absage gemeldet — die Einsatzleitung plant um"));}}>{tt("✋ Kann nicht — Einsatzleitung informieren")}</button>}
               <div className="mc-acc">
                 <button className={"acc "+(open[ok+"p"]?"open":"")} onClick={()=>setOpen({...open,[ok+"p"]:!open[ok+"p"]})}>
                   {tt("🦺 PSA & Kleidung")} <i>{psaFor(data.stammdaten,e.funktion).length}</i><span className="chev">▾</span></button>
