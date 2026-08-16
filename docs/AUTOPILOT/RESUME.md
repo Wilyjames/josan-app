@@ -113,11 +113,20 @@ TOUJOURS le meme nombre (1/1 en KW33, 2/2 en KW32). Corrige par
 ROUGE tant que le statut manque — on a retire un reproche faux, pas blanchi la
 journee.
 
-**RESTE DU TEST 28** : « ce qui doit etre pret avant / complet apres » (en
-partie couvert par l Ampel) et surtout **la relance automatique et son
-escalade** — `relanceStufe` (`modules/bestaetigung/versionierung.js`) rend des
-paliers selon `stundenBisStart` ; l ecran `Bestaetigungen` montre « Stufe 1 »
-et « Alle erinnern (N) ». A croiser.
+**TEST 28 : CLOS.** Cinq clauses jouees, deux defauts (n193, n194).
+La relance a deux dimensions INDEPENDANTES, verifiees a l ecran :
+`stufeFuer` = combien de fois on a demande (1→2 apres une relance, mesure) et
+`relanceStufe` = l urgence selon le temps restant (≤96 h « bitte kurz
+bestaetigen », >96 h rien, h<0 « Vergangenheit »). Trois personnes en Stufe 1
+avec des urgences differentes : la preuve que les deux ne se confondent pas.
+
+## PROCHAIN : **TEST 29 — PRESENCE REELLE**
+« Saisis la presence reelle du terrain. Verifie : l ecart planifie/reel · qui
+l a signale et quand · l effet sur le … » (charger le Wortlaut complet).
+Point d entree tout pret : la **PRAESENZ-KONTROLLE** de l ecran Durchfuehrung
+(boutons `🟢 anwesend` / `🔴 abwesend`, `✓ Situation bestaetigen`,
+`🔒 Kontrolle abschliessen`, `↩ wieder oeffnen`), et la section
+« WAS ANDERS WAR » qui vient d etre corrigee au n193.
 
 **ATTENTION TERRAIN** : l ecran Durchfuehrung suit la SEMAINE ACTIVE de l app.
 En KW 34 (future) il affiche « 0 BEENDET ». Basculer en **KW 33** pour voir les

@@ -5338,3 +5338,59 @@ LEÇON 109 — **corriger un reproche faux n'est pas blanchir.** Le feu est rest
 rouge et la journée non clôturable : on a retiré ce qui était faux, pas ce qui
 gênait. Un correctif qui fait passer un indicateur au vert mérite toujours
 qu'on vérifie POURQUOI il a changé de couleur.
+
+### TEST 28, clause « la relance automatique et son escalade » — **PASS-JOUÉ**
+
+**DEUX dimensions distinctes, et c'est voulu** — l'inverse du n°194 :
+  · `stufeFuer(erinnert) = min(3, 1 + relances)` — **combien de fois on a
+    demandé** (1 = demande initiale, 2 = relancé, 3 = escalade Teamleiter) ;
+  · `relanceStufe({stundenBisStart})` — **l'urgence**, selon le temps qui
+    reste : `keine` (>96 h, « noch früh genug ») · `einfach` (≤96) ·
+    `prioritaer` (≤48) · `el_alarm` (≤24) · `ersatz` (≤8, avec candidats de
+    remplacement) · et `keine` avec la phrase du passé si h < 0.
+Le commentaire du module le dit : « Elle ne dépend PAS du nombre de rappels
+déjà envoyés mais du temps qui reste : à 6 h du départ, un premier silence est
+plus grave que trois silences à deux semaines. »
+
+**MESURE 1 — l'urgence suit l'échéance, à Stufe ÉGALE.** Sur le même écran, au
+même instant, trois personnes toutes en « Stufe 1 » :
+
+    T14-MA-B      jeudi 20.08 (~86 h)   Stufe 1 · BITTE KURZ BESTÄTIGEN
+    T4-MA-STORNO  jeudi 20.08 (~86 h)   Stufe 1 · BITTE KURZ BESTÄTIGEN
+    T14-MA-C      dimanche 23.08 (~160 h) Stufe 1        (aucun appel à agir)
+
+`einfach` s'arrête à 96 h : au-delà, l'app ne réclame rien. Les deux dimensions
+sont donc bien indépendantes — même niveau de relance, urgences différentes.
+
+**MESURE 2 — le palier du PASSÉ**, relevé en KW 33 : « ⌛ SCHICHT LIEGT IN DER
+VERGANGENHEIT — NUR DER EINSATZLEITER KANN NOCH NACHTRAGEN ».
+
+**MESURE 3 — l'escalade par relance**, jouée sur `T14-MA-C` (compte de test,
+seul concerné par « Alle erinnern (1) ») :
+
+    AVANT : T14-MA-C · 1 offen · Stufe 1
+    APRÈS : T14-MA-C · 1 offen · Stufe 2 · 1× erinnert
+
+et l'app **demande confirmation** avant d'envoyer (dialogue Abbrechen /
+Erinnern) — on ne relance pas quelqu'un par mégarde.
+
+**INCIDENT D'OBSERVATION, écrit parce qu'il compte.** Après le premier clic sur
+« Alle erinnern », l'écran semblait inchangé — j'ai failli conclure que le
+bouton était mort. En réalité un **dialogue de confirmation** était ouvert :
+`get_page_text` ne lit que `<main>`, et le dialogue vit en dehors. C'est le
+symétrique du piège du TEST 27 (« mesurer le voisin avant d'accuser l'outil ») :
+ici il fallait mesurer AILLEURS QUE dans `<main>`. Un `read_page` l'a montré
+immédiatement.
+
+**VERDICT TEST 28 : CLOS.** Cinq clauses jouées, **deux défauts trouvés et
+corrigés** (n°193 « pas encore regardé » écrit « n'était pas là » ; n°194 deux
+reproches pour une seule donnée).
+
+**P-\* de ce TEST** : `T4-MA-STORNO` est marqué « nicht durchgeführt » au 16.08
+sur `T10-BAU-CONFIRM` (motif `nicht_erschienen`) ; `T14-MA-C` a reçu une
+relance (Stufe 2, 1× erinnert) pour KW 34.
+
+LEÇON 110 — **`get_page_text` ne voit que `<main>`.** Dialogues, toasts et
+overlays vivent en dehors. Quand un geste « ne fait rien », vérifier d'abord
+avec `read_page` si l'app attend une confirmation — c'est le second piège
+d'instrument de la campagne, après celui du champ voisin.
