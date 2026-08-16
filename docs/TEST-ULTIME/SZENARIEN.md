@@ -4159,3 +4159,44 @@ DECIDE dit : le Wortlaut d'abord, la convention de la maison ensuite, le choix
 réversible en dernier — mais aucune de ces trois portes ne s'ouvre ici, parce
 que les deux réponses sont défendables. Alors on écrit la question, on ne
 l'invente pas.
+
+### PISTE DU TEST 20 — **RÉSOLUE par le Wortlaut : ce n'est PAS un défaut**
+
+J'avais laissé ouverte la question « le Nachweis doit-il être réclamé pour un
+Ausfall **non payé** ? », en refusant de trancher seul une règle de paie. Le
+Wortlaut parle, et sans ambiguïté — dictée du **04.08.2026** :
+
+> « non a ausfallschicht bezahl ou unbezalht le ln ne doit pas etre exclu..
+> l exclusion est juste pour les schicht storniert..dans les ausfallschicht
+> **l entreprise recoit les sous**..si le ausfallschicht est unbezahlt..
+> l entreprise recoit les sous..c est le mitarbeiter qui ne recevra rien »
+
+Et son exégèse (55) : « SEUL STORNIERT EST EXCLU DU LN. […] `bezahlt/unbezahlt`
+ne parle que de la paie du MITARBEITER […] mais **le LN part quand même et
+l'entreprise facture**. Corriger tout filtre LN qui écarte les Ausfallschichten ;
+l'exclusion LN ne vise que Storniert (et gelöscht). `statusWirkung` reste
+INTACT. »
+
+**Donc `ln/logic.js` a raison**, et le `=== "Storniert"` que j'ai épargné au
+balayage du n°186 était exactement la bonne borne. Rien à corriger.
+
+**MON INTUITION ÉTAIT FAUSSE, et c'est la leçon.** Je raisonnais « pas de
+prestation, pas de paie, donc pas de justificatif » — du point de vue du
+**Mitarbeiter**. Or le Leistungsnachweis n'est pas une preuve de salaire, c'est
+la pièce qui permet de **facturer le client**. L'entreprise encaisse dans les
+deux cas ; seul le salarié ne touche rien quand c'est `unbezahlt`.
+
+Si j'avais tranché seul au TEST 20, j'aurais « corrigé » `ln/logic.js` dans le
+sens exactement inverse de la dictée, et cassé la facturation des Ausfall —
+silencieusement, avec un banc vert à l'appui.
+
+LEÇON 92 — **une intuition métier est une hypothèse, jamais une autorité.**
+Elle m'a paru évidente : « pas de prestation, pas de justificatif ». Elle était
+fausse parce qu'elle regardait le mauvais acteur. La règle DECIDE.1 — le
+Wortlaut d'abord — n'est pas une formalité administrative : c'est ce qui
+sépare une correction d'une régression bien intentionnée.
+
+LEÇON 93 — **quand deux lectures se défendent, ce n'est pas au correctif de
+choisir : c'est le signe qu'il faut CHERCHER, pas décider.** J'ai écrit la
+question au journal plutôt que d'inventer ; la réponse existait depuis douze
+jours, à un `grep` de distance.
