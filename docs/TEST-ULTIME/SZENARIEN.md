@@ -4674,3 +4674,74 @@ portait déjà, trois lignes plus bas, « une double réservation doit se voir
 avant même la confirmation ». La bonne question avait été posée et tranchée —
 pour UN champ sur six. Quand on corrige un lecteur, compter les autres
 lecteurs de la même donnée avant de refermer.
+
+---
+
+## TEST 25 — CONFIRMATION D'UNE SCHICHT  ·  **OUVERT — 4 clauses sur 5 jouées**
+
+Wortlaut : « Le Mitarbeiter confirme sa Schicht. Vérifie : notification à
+l'attribution · confirmation depuis le téléphone · refus avec motif obligatoire
+· remontée au planificateur · un double clic ne crée qu'une trace. »
+
+Joué en production, KW 34, sur les comptes de test `T4-MA-STORNO` et
+`T14-MA-B` (jamais sur un vrai humain — I2).
+
+**Clause « refus avec motif obligatoire » — PASS-JOUÉ.** Le clic sur
+`✕ Ablehnen` déplie :
+
+    [Grund (Pflicht)]   [✕ Ablehnen]   [⏳ Noch unsicher]
+    « Ohne Grund kann die Einsatzleitung keinen passenden Ersatz suchen.
+      Unsicher? → „Noch unsicher". »
+
+Le bouton de validation porte, à l'état désactivé, l'infobulle « Bitte kurz
+sagen, warum — die Einsatzleitung muss Ersatz finden ». **Cliqué à vide (P5) :
+rien ne se passe**, l'état reste « NICHT BESTÄTIGT · offen ». Trois qualités,
+pas une : la contrainte est appliquée, elle est EXPLIQUÉE (sans motif, pas de
+remplaçant), et une troisième voie — « Noch unsicher » — évite d'obliger
+quelqu'un à inventer un faux motif. C'est la décision du 09.08, bien tenue.
+
+**Clause « confirmation depuis le téléphone » — PASS-JOUÉ.**
+
+    AVANT : NICHT BESTÄTIGT · offen · [✓ Bestätigen] [✕ Ablehnen]
+            « Wochenplan bestätigen (1) » · 2 Einsätze · 0:00 h
+    APRÈS : ✓ bestätigt · « ✓ Plan bestätigt · danke »
+            2 Einsätze · 7:30 h
+
+Note de méthode : juste après le clic, la pastille de statut affichait encore
+« NICHT BESTÄTIGT » à côté du « ✓ bestätigt » de l'action — une contradiction
+apparente. Après rafraîchissement de l'onglet, elle avait disparu. **Retard de
+rendu, pas défaut durable** : mesuré deux fois avant d'écrire quoi que ce soit
+(P4). Sans cette seconde mesure j'ouvrais un faux défaut.
+
+**Clause « remontée au planificateur » — PASS-JOUÉ.** Écran `Bestätigungen`,
+KW 34, sans rien recharger d'autre :
+
+    AVANT : WER HAT NICHT BESTÄTIGT (3) — T14-MA-B · T14-MA-C · T4-MA-STORNO
+    APRÈS : WER HAT NICHT BESTÄTIGT (2) — T14-MA-B · T14-MA-C
+
+et la cloche de la Disposition passe de 21 à 22.
+
+**Clause « un double clic ne crée qu'une trace » — PASS-JOUÉ.** Deux gestes de
+confirmation successifs sur la semaine de `T14-MA-B` (dont un `double_click`),
+puis lecture du Verlauf :
+
+    🟢 Bestätigung · woche bestaetigt · 16.08.2026, 14:40
+       👤 T14-MA-B · — → bestaetigt · tag: 17.08-23.08.26
+    🟢 Bestätigung · schicht bestaetigt · 16.08.2026, 14:35
+       👤 T4-MA-STORNO · offen → bestaetigt · schichtKey: b2:t3:p0
+
+**Une seule entrée** pour T14-MA-B. Honnêtement : je ne peux pas dire lequel
+des deux gestes l'a produite (le premier semblait n'avoir aucun effet à
+l'écran, l'écran n'était pas rafraîchi) — mais ce que la clause demande est
+établi : deux gestes, une trace.
+
+**Clause « notification à l'attribution » — NON JOUÉE.** Il faut ouvrir la
+boîte du Mitarbeiter (cloche de la vue MA, 7 pour T14-MA-B) et y trouver la
+notification d'attribution de la Schicht du 20.08. Deux tentatives de ciblage
+de la cloche ont raté (les refs du header pointent ailleurs après défilement).
+**Ni PASS ni défaut : non établie.** C'est le premier geste du prochain tick.
+
+**Effet de bord assumé** : `T4-MA-STORNO` et `T14-MA-B` sont désormais
+CONFIRMÉS pour KW 34. C'est l'objet même du test, et cela renforce au passage
+la re-mesure du n°190 (la Wochenbilanz doit maintenant compter 3 Schichten
+avec 2 confirmées). À noter parmi les P-*.

@@ -1,8 +1,30 @@
 # CAPSULE — reprise immediate
 
 phase : P1 (TESTS 1..100)
-cursor : **TEST 25** (prochain a jouer — charger le Wortlaut depuis la spec)
+cursor : **TEST 25 — CONFIRMATION D UNE SCHICHT**, OUVERT : 4 clauses sur 5 jouees
 nextN : n191
+
+## TEST 25 — il reste UNE clause, et une seule
+
+PASS-JOUE : refus avec motif obligatoire (champ Pflicht + bouton desactive +
+explication + voie « Noch unsicher ») · confirmation depuis le telephone
+(NICHT BESTAETIGT -> ✓ bestaetigt, 0:00 h -> 7:30 h) · remontee au
+planificateur (Bestaetigungen 3 -> 2, cloche 21 -> 22) · double clic = UNE
+seule trace au Verlauf.
+
+**NON JOUEE — a faire en PREMIER au prochain reveil** : « notification a
+l attribution ». Ouvrir la boite du Mitarbeiter (cloche de la vue MA,
+`T14-MA-B` en a 7) et y chercher la notification d attribution de la Schicht
+du 20.08. Deux tentatives ont rate : **les refs du header pointent ailleurs
+apres defilement** — remonter en haut de page AVANT de lire les refs, ou viser
+la cloche par sa coordonnee d ecran (~x 514, y 41 en vue MA).
+Ni PASS ni defaut tant que ce n est pas lu.
+
+## Etat du terrain apres ce tick
+
+`T4-MA-STORNO` et `T14-MA-B` sont CONFIRMES pour KW 34 (c est l objet du test).
+La Wochenbilanz KW34 doit donc maintenant montrer 3 Schichten dont 2
+confirmees — utile comme re-mesure gratuite du n190.
 dernier defaut clos : **n190** (TEST 24), deploye `index-BVWtDNRt.js`, re-mesure
 
 ## TEST 24 — CLOS, defaut n190
