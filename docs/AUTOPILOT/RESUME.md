@@ -1,8 +1,36 @@
 # CAPSULE — reprise immediate
 
 phase : P1 (TESTS 1..100)
-cursor : **TEST 25 — CONFIRMATION D UNE SCHICHT**, OUVERT : 4 clauses sur 5 jouees
-nextN : n191
+cursor : **TEST 26 — CONFIRMATION TARDIVE** : defaut MESURE, **a corriger en premier**
+nextN : **n191** (ce sera le defaut du TEST 26)
+TEST 25 : CLOS, 5 clauses sur 5, aucun defaut.
+
+## A FAIRE EN PREMIER — corriger le defaut du TEST 26 (n191)
+
+**Mesure (deja faite, ne pas la refaire)** : `T14-MA-B`, Schicht du 06.08.26
+`T14-BAU-PRAESENZ`, passee et marquee NICHT DURCHGEFUEHRT.
+· la CARTE du plan n offre aucune action — juste ;
+· la NOTIFICATION « Neue Schicht zugewiesen — bitte bestaetigen » garde
+  `[✓ Bestaetigen]` actif et compte dans « ZU ERLEDIGEN 7 » ;
+· clic mesure : Verlauf **381 entrees avant, 381 apres** — aucune trace, aucun
+  changement. L app refuse, mais EN SILENCE, derriere un bouton d apparence
+  active.
+
+**Cause, famille (iii)** : `aktionenFuer(n)`
+(`src/modules/notifications/logic.js:206`) decide des actions a partir du SEUL
+TYPE (`AKTIONEN_REGISTRY[n.typ]`) et ignore l echeance. La regle existe
+ailleurs : la carte du plan retire ses boutons, et `Bestaetigungen` dit au
+planificateur « ⌛ SCHICHT LIEGT IN DER VERGANGENHEIT — NUR DER EINSATZLEITER
+KANN NOCH NACHTRAGEN ». Deux lecteurs, un seul servi.
+
+**Contrainte du correctif** : `NotificationCenter({list, laedt, onOeffnen,
+onAktion, …})` n a AUCUN acces au plan, et `aktionenFuer` est pure. Trois
+voies : (a) drapeau `vergangen` pose en amont ; (b) 2e argument optionnel a
+`aktionenFuer` ; (c) calculer depuis `n.ziel.weekTag` + `n.ziel.tag` —
+**ATTENTION** : « 28.12-03.01.27 » porte l annee de la FIN, pas du lundi
+(piege du n188). Decision de fond : retirer la notification (comme au Storno,
+`VERALTET_BEI_STORNO`) ou garder le message en retirant les boutons — la
+maison a deja la phrase, et « nommer ≠ condamner » plaide pour la seconde.
 
 ## TEST 25 — il reste UNE clause, et une seule
 

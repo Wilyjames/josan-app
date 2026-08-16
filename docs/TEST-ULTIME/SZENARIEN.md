@@ -4780,3 +4780,73 @@ entrée ; (iii) la confirmation portait sur la SEMAINE, la notification sur une
 Schicht. **Non établi** — à jouer, avec la question précise : re-confirmer
 depuis la notification crée-t-il une SECONDE trace au Verlauf ? (ce serait la
 clause 5 du TEST 25 par une autre porte).
+
+---
+
+## TEST 26 — CONFIRMATION TARDIVE  ·  **DÉFAUT MESURÉ, NON ENCORE CORRIGÉ**
+
+Wortlaut : « Confirme une Schicht **après** son heure. Vérifie ce que
+l'application permet, ce qu'elle refuse, et ce qu'elle dit. »
+
+Terrain trouvé sans rien fabriquer : `T14-MA-B`, Schicht du **06.08.26**
+(`T14-BAU-PRAESENZ`, KW 32), largement passée.
+
+**Ce que l'app PERMET — rien, et c'est juste.** Carte du plan, vue MA, KW 32 :
+
+    06 Do  T14-BAU-PRAESENZ  07:00-15:00  NICHT DURCHGEFÜHRT  100 SI
+           👥 Mit: T4-MA-STORNO, T14-MA-C
+           (aucun bouton : ni Bestätigen, ni Ablehnen, ni LN)
+
+**Ce que l'app DIT — très bien, dans la notification dédiée :**
+
+    Schicht als NICHT durchgeführt erfasst
+    Deine Schicht (06.08.26) · T14-BAU-PRAESENZ wurde von der Einsatzplanung
+    als nicht durchgeführt erfasst. Grund: Nicht erschienen (ohne Abmeldung).
+    Sie wird nicht vergütet — melde dich bitte, wenn das nicht stimmt.
+
+Motif donné, conséquence dite, et une voie de recours ouverte. Rien à redire.
+
+**LE DÉFAUT — juste en dessous, dans la MÊME boîte :**
+
+    Neue Schicht zugewiesen
+    T14-BAU-PRAESENZ — bitte bestätigen.    2 Tg.
+    [✓ Bestätigen]  [✕ Ablehnen]  [⏰ Erinnerung]
+
+Deux notifications sur la MÊME Schicht : l'une annonce qu'elle n'a pas eu lieu
+et ne sera pas payée, l'autre demande de la confirmer. Et elle est comptée dans
+**« ZU ERLEDIGEN 7 »** — une tâche que le Mitarbeiter ne pourra jamais finir.
+
+**MESURE du clic (P5), Verlauf avant/après :** 381 entrées avant, **381 après**,
+dernière « Bestätigung » toujours celle de 14:40. **Aucune trace, aucun
+changement d'état, la notification reste en place.** L'app REFUSE donc bien la
+confirmation tardive — mais **en silence, derrière un bouton qui a l'air actif**.
+
+**CAUSE, famille (iii) — un déclencheur manquant.** `aktionenFuer(n)`
+(`src/modules/notifications/logic.js:206`) décide des actions d'une
+notification **à partir du seul TYPE** : `AKTIONEN_REGISTRY[n.typ]`. Elle ne
+sait rien de l'échéance de la Schicht visée. La règle « une Schicht passée ne
+se confirme plus » existe pourtant et s'applique ailleurs — la carte du plan
+retire ses boutons, et l'écran `Bestätigungen` l'énonce mot pour mot au
+planificateur : « ⌛ SCHICHT LIEGT IN DER VERGANGENHEIT — NUR DER EINSATZLEITER
+KANN NOCH NACHTRAGEN ». **Deux lecteurs du même fait, un seul servi** : le
+planificateur est prévenu, le Mitarbeiter garde un bouton mort.
+
+Et la doctrine est écrite depuis le n°187 : « une consigne périmée ne se
+corrige pas en ajoutant un message : elle se retire. » `VERALTET_BEI_STORNO`
+fait exactement cela — **mais seulement quand la Schicht est ANNULÉE**. Rien
+n'est déclenché quand elle est simplement PASSÉE ou marquée non effectuée.
+
+**POURQUOI CE N'EST PAS CORRIGÉ DANS CE TICK** (et non pas oublié) :
+`NotificationCenter({list, laedt, onOeffnen, onAktion, …})` **n'a aucun accès
+au plan**, et `aktionenFuer` est pure. Trois voies, à trancher avec un contexte
+frais :
+  (a) enrichir les notifications en amont (celui qui construit `list` connaît
+      les semaines) d'un drapeau `vergangen` ;
+  (b) donner à `aktionenFuer` un second argument optionnel ;
+  (c) calculer la date depuis `n.ziel.weekTag` + `n.ziel.tag` — **piège connu** :
+      « 28.12-03.01.**27** » porte l'année de la FIN, pas du lundi ; c'est
+      exactement le piège de date payé au n°188. Ne pas parser à la légère.
+Et la décision de fond à prendre : **retirer** la notification (comme au Storno)
+ou **garder le message en retirant les boutons** — la maison a déjà la phrase
+toute prête côté planificateur, et « nommer ≠ condamner » plaide pour la
+seconde.
