@@ -89,7 +89,31 @@ annules » a montre « Kein Material erfasst » — ce qui est CORRECT (le seul
 materiel de la semaine est sur le mercredi annule) mais **ne separe pas les
 deux causes**. A rejouer avec du materiel sur un jour NON annule.
 
-## ECRAN : REVENU (Wilfrid a rouvert le panneau). Session intacte.
+## ECRAN : OK. Session intacte.
+
+## TEST 28 — defaut **n193** (en cours de cloture ce tick)
+
+`WAS ANDERS WAR` affirmait « Daniel Hebinger war nicht dabei » — un VRAI
+collaborateur, dont la ligne etait restee « NOCH NICHT BESTAETIGT » et que je
+n avais pas touchee. Le meme ecran disait pourtant « 1× Durchfuehrung nicht
+bestaetigt » et « abwesend: 0 ». Cause : `DurchfuehrungBoard` sautait les
+lignes `offen` en construisant le REEL, et `schichtDifferenz` en concluait
+qu elles n etaient pas la. Corrige par `istJeSchicht` dans `differenz.js`
+(pur, testable) : une ligne non constatee entre « comme au plan », et une
+journee sans aucun constat n ouvre pas de groupe.
+
+**RESTE DU TEST 28, non encore joue** : le feu (vert/orange/rouge) avant et
+apres · ce qui doit etre pret avant / complet apres · la relance automatique
+et son escalade. L ecran ABSCHLUSS (« 0 % vollstaendig · 1 NICHT
+ABSCHLIESSBAR · 1× kein Status gesetzt ») est le point d entree.
+
+**ATTENTION TERRAIN** : l ecran Durchfuehrung suit la SEMAINE ACTIVE de l app.
+En KW 34 (future) il affiche « 0 BEENDET ». Basculer en **KW 33** pour voir les
+Schichten terminees du dimanche 16.08.
+
+**P-\* de ce tick** : `T4-MA-STORNO` est marque « nicht durchgefuehrt » au
+16.08 (motif `nicht_erschienen`) sur `T10-BAU-CONFIRM`. C est un compte de
+test ; la ligne de Daniel Hebinger n a JAMAIS ete touchee.
 
 ## TEST 27 — JOUE, defaut **n192** corrige
 

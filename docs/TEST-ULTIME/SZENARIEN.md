@@ -5137,3 +5137,113 @@ d'accuser l'outil.** Trois tentatives d'écriture sans effet ressemblaient à un
 panne d'instrument ; un seul essai sur le champ d'à côté a montré que l'outil
 allait bien et que c'était l'app qui refusait — ce qui a transformé un échec
 supposé en comportement établi.
+
+---
+
+## TEST 28 — DURCHFÜHRUNG ET FEU D'ACHÈVEMENT  ·  **DÉFAUT n°193**
+
+Wortlaut : « Ouvre la Durchführung. Teste : durchgeführt / nicht durchgeführt ·
+motif obligatoire · le feu (vert / orange / rouge) avant et après · ce qui doit
+être prêt avant, complet après · la relance automatique et son escalade. »
+
+Note de terrain : l'écran suit la **semaine active de l'app**. En KW 34 (future)
+il affiche « 0 BEENDET · Noch keine Schicht dieser Woche ist beendet » — normal.
+Bascule en **KW 33** : `2 BEENDET · 2 NOCH OFFEN`, les deux personnes de
+`T10-BAU-CONFIRM` du dimanche 16.08 (08:00-16:00), qui vient de se terminer.
+
+**Clause « motif obligatoire » — PASS-JOUÉ, et bien fait.** Le clic sur
+`✗ Nicht durchgeführt` déplie :
+
+    Grund (Pflicht — die Schicht wird nicht vergütet)
+    [— Grund wählen — ▼]   6 motifs : nicht_erschienen · krank ·
+       verspaetet_weg · ersetzt · storniert · sonstiges
+    [Ergänzung (optional) — z. B. „telefonisch um 06:40 abgemeldet"]
+    [✓ Zuerst einen Grund wählen]  (désactivé)   [Abbrechen]
+
+Trois qualités : la conséquence est dite dans le libellé (« wird nicht
+vergütet ») ; le bouton désactivé **dit quoi faire** au lieu de bloquer
+seulement ; un champ libre complète le motif structuré sans le remplacer.
+**Cliqué à vide (P5) : rien ne se passe**, compteurs inchangés. Et une fois le
+motif choisi, le bouton change de nom — « ✓ **Speichern & Mitarbeiter
+informieren** » : il annonce qu'il préviendra la personne.
+
+**Clause « durchgeführt / nicht durchgeführt » — PASS-JOUÉ** :
+`2 BEENDET · 1 NOCH OFFEN · 0 DURCHGEFÜHRT · **1 NICHT DURCHGEFÜHRT**`.
+Belle ligne au passage : « 🚫 3 abgesagte Schicht(en) — **nicht feststellbar**:
+T4-MA-STORNO » — les Schichten annulées sont NOMMÉES comme non constatables.
+
+**LE DÉFAUT — mesuré juste après cet enregistrement :**
+
+    ≠ WAS ANDERS WAR (1)
+      🚧 T10-BAU-CONFIRM · 16.08.26 · 2 ABWEICHUNG(EN)
+         • T4-MA-STORNO war nicht dabei (nicht_erschienen)
+         • Daniel Hebinger war nicht dabei          ← JAMAIS CONSTATÉ
+
+Je n'ai **rien** fait sur la ligne de Daniel Hebinger — **un vrai
+collaborateur** (I2) : elle est restée « ○ NOCH NICHT BESTÄTIGT ». Et le MÊME
+écran la dément deux fois :
+    ABSCHLUSS         : « 1× Durchführung nicht bestätigt »  → pas constaté
+    PRÄSENZ-KONTROLLE : « abwesend: 0 »                      → aucun absent
+
+**Trois lecteurs du même fait, un seul servi** — et le seul qui parlait fort
+affirmait d'un homme qu'il n'était pas venu travailler.
+
+**CAUSE, famille (i)** — une porte de trop. `DurchfuehrungBoard` construisait le
+RÉEL en sautant les lignes encore ouvertes (`if (z.status === "offen")
+continue;`). `schichtDifferenz` ne les trouvait donc plus dans `ist` et
+concluait, **correctement pour ce qu'on lui donnait à lire**, qu'elles
+n'étaient pas là. La faute n'était pas dans le module pur : elle était dans ce
+qu'on lui passait.
+
+**DECISION** — le concept §5.1, cité en tête de `differenz.js`, dit quoi faire :
+« L'écran reprend automatiquement le planning. L'utilisateur modifie
+UNIQUEMENT : absences, remplaçants… ». Tant que rien n'est constaté, **le réel
+EST le plan**. Une absence s'affirme quand on l'a vue, jamais parce qu'on n'a
+rien vu — c'est le P4 du contrat de cette campagne (« not found » ≠ « absent »)
+et la doctrine « nommer ≠ condamner ». Le groupement passe dans `differenz.js`
+(`istJeSchicht`), pur et testable, au lieu de rester enfermé dans le JSX.
+
+**Et on n'ouvre PAS le défaut symétrique** : une journée dont AUCUNE ligne n'est
+constatée n'apparaît nulle part. Déclarer « wie geplant » ce dont personne n'a
+rien dit serait aussi grave — c'est mesuré en ④.
+
+**RE-MESURE en production**, chunk `index-BQ5QGwtH.js` vérifié chargé :
+
+    AVANT : 🚧 T10-BAU-CONFIRM · 16.08.26 · 2 ABWEICHUNG(EN)
+              • T4-MA-STORNO war nicht dabei (nicht_erschienen)
+              • Daniel Hebinger war nicht dabei        ← jamais constaté
+    APRÈS : 🚧 T10-BAU-CONFIRM · 16.08.26 · 1 ABWEICHUNG(EN)
+              • T4-MA-STORNO war nicht dabei (nicht_erschienen)
+
+**NON-RÉGRESSION, sur le même écran** — rien d'autre n'a bougé :
+  · l'absence CONSTATÉE garde sa ligne ET son motif ;
+  · « ABSCHLUSS — 0 % vollständig · 1× Durchführung nicht bestätigt » :
+    inchangé — l'app dit toujours que la ligne de Daniel n'est pas constatée ;
+  · « BEENDETE SCHICHTEN (1) · Daniel Hebinger · ○ NOCH NICHT BESTÄTIGT » :
+    sa ligne reste à traiter, elle n'a pas été escamotée ;
+  · compteurs `2 BEENDET · 1 NOCH OFFEN · 0 DURCHGEFÜHRT · 1 NICHT
+    DURCHGEFÜHRT` : identiques.
+
+Les trois lecteurs du même fait s'accordent enfin : ce qui n'est pas constaté
+est dit « pas constaté », et non « pas là ».
+
+Chaîne : lint LINT_EXIT=0 · vitest **454 fichiers / 7221 tests** VITEST_EXIT=0 ·
+deploy DEPLOY_EXIT=0 · re-mesuré en prod avec la non-régression au même écran.
+
+**VERDICT TEST 28, clauses 1 et 2 : PASS-JOUÉ · DÉFAUT n°193 CORRIGÉ.**
+**Clauses restantes, NON ENCORE JOUÉES** : le feu (vert/orange/rouge) avant et
+après · ce qui doit être prêt avant, complet après · la relance automatique et
+son escalade. Point d'entrée : l'écran ABSCHLUSS (« 0 % vollständig · 1 NICHT
+ABSCHLIESSBAR · 1× kein Status gesetzt »).
+
+LEÇON 106 — **le pire défaut d'adressage est celui qui accuse quelqu'un.** Onze
+fois cette campagne a trouvé « une valeur que personne ne lit » ; ici la valeur
+manquante faisait dire à l'application qu'un homme n'était pas venu
+travailler. Devant tout écran qui AFFIRME un fait sur une personne, chercher
+qui l'a constaté — et si la réponse est « personne », c'est un défaut, quelle
+que soit la vraisemblance de l'affirmation.
+
+LEÇON 107 — **quand un module pur se trompe, suspecter d'abord ce qu'on lui
+donne à lire.** `schichtDifferenz` faisait exactement son travail : il comparait
+un plan à un réel. C'est le réel qu'on lui passait qui était amputé. Corriger
+le module aurait masqué le défaut au lieu de le retirer.

@@ -29,7 +29,7 @@ import { klaerungRepository, offeneKlaerungen, KLAERUNG_QK } from "../../ln/klae
 // Bloc 13 : les Lohn-Klärungen — la question du Lohnbüros se répond ICI.
 import { lohnKlaerungRepository, LOHN_KLAERUNG_QK } from "../../lohn/klaerung.js";
 import { durchMeta, AUSFALL_GRUENDE, grundLabel } from "../logic.js";
-import { widersprueche, schichtDifferenz } from "../differenz.js";
+import { widersprueche, schichtDifferenz, istJeSchicht } from "../differenz.js";
 // §5.2 — l'Ampel de clôture et le motif qui revient.
 import { abschlussAmpel, abschlussUebersicht } from "../abschluss.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
@@ -141,15 +141,9 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
   // comme prévu — il doit voir CE QUI A CHANGÉ. Quand rien n'a bougé, on
   // le dit en une ligne au lieu de dérouler une liste identique au plan.
   const differenzen = (() => {
-    const je = new Map();
-    for (const z of df.liste) {
-      if (z.status === "offen") continue;
-      const k = z.block + ":" + z.tag;
-      if (!je.has(k)) je.set(k, { z0: z, ist: [] });
-      je.get(k).ist.push({ name: z.name,
-        anwesend: z.status === "durchgefuehrt",
-        grund: z.grundId || null });
-    }
+    // n°193 : le groupement du RÉEL vit dans `differenz.js`, avec la règle
+    // qu'il porte — une ligne encore OUVERTE n'est pas une absence constatée.
+    const je = istJeSchicht(df.liste);
     const out = [];
     for (const { z0, ist } of je.values()) {
       const blk = (week.blocks || [])[z0.block];

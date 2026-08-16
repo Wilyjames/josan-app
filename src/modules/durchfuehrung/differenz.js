@@ -156,3 +156,45 @@ export function widersprueche({ plan = {}, ist = {}, status = "" } = {}) {
 
   return out;
 }
+
+// ============================================================
+//  n°193 — CE QU'ON A CONSTATÉ, ET CE QU'ON N'A PAS ENCORE REGARDÉ.
+//
+//  Mesuré au TEST 28 : après avoir marqué UNE personne « nicht durchgeführt »,
+//  la section « WAS ANDERS WAR » affirmait aussi « Daniel Hebinger war nicht
+//  dabei » — alors que sa ligne était encore « ○ NOCH NICHT BESTÄTIGT » et que
+//  la Präsenz-Kontrolle du même écran affichait « abwesend: 0 ». Deux lecteurs
+//  du même fait, un seul servi.
+//
+//  La faute n'était pas dans `schichtDifferenz` : on lui donnait un `ist`
+//  amputé des lignes encore ouvertes, et il en concluait — correctement, pour
+//  ce qu'il voyait — qu'elles n'étaient pas là. Le concept §5.1 dit pourtant
+//  quoi faire : « L'écran reprend automatiquement le planning. L'utilisateur
+//  modifie UNIQUEMENT : absences, remplaçants… ». Tant que rien n'est
+//  constaté, le réel EST le plan. Une absence s'affirme quand on l'a vue,
+//  jamais parce qu'on n'a rien vu (P4 : « not found » ≠ « absent »).
+// ============================================================
+/** Le RÉEL de chaque Schicht, groupé par `block:tag`, à partir de la liste de
+ *  la Durchführung. Rend une Map `clé -> { z0, ist: [{name, anwesend, grund}] }`.
+ *
+ *  · une ligne constatée entre avec son verdict et son motif ;
+ *  · une ligne ENCORE OUVERTE entre « comme au plan » (présente, sans motif) —
+ *    mais seulement si la journée est déjà en cours de constat ;
+ *  · une journée dont AUCUNE ligne n'est constatée n'ouvre pas de groupe : on
+ *    ne déclare pas « wie geplant » ce dont personne n'a rien dit. */
+export function istJeSchicht(liste) {
+  const je = new Map();
+  for (const z of liste || []) {
+    if (!z || z.status === "offen") continue;
+    const k = z.block + ":" + z.tag;
+    if (!je.has(k)) je.set(k, { z0: z, ist: [] });
+    je.get(k).ist.push({ name: z.name,
+      anwesend: z.status === "durchgefuehrt", grund: z.grundId || null });
+  }
+  for (const z of liste || []) {
+    if (!z || z.status !== "offen") continue;
+    const g = je.get(z.block + ":" + z.tag);
+    if (g) g.ist.push({ name: z.name, anwesend: true, grund: null });
+  }
+  return je;
+}
