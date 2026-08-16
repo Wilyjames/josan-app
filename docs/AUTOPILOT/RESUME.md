@@ -25,9 +25,18 @@ avec l ancien panneau** : l app affiche desormais l ECRAN DE CONNEXION
 (« Willkommen zurück · Mitarbeiter / Disposition · Anmelden · Anmeldung mit
 E-Mail und Passwort »), et non plus un profil.
 
-**AUTH.HANDSHAKE engage — tentative 1 sur 6.** I1/AUTH.RULE : ce programme ne
-tape JAMAIS un identifiant. Pas une fois. `PushNotification` emise (push mobile
-non remis : Remote Control inactif ; la notification de bureau, elle, part).
+**AUTH.HANDSHAKE — tentative 2 sur 6 (19h44).** I1/AUTH.RULE : ce programme ne
+tape JAMAIS un identifiant. Pas une fois.
+
+**Confirme au tick 2** : un `navigate{force:true}` sur la cible **ne restaure
+rien** — l ecran de connexion revient identique. La session est bel et bien
+perdue, ce n est pas un rendu perime. Inutile de re-tenter le rechargement.
+
+**DECISION — pas de `PushNotification` a cette tentative.** Le contrat la
+prescrit pour une session perdue *pendant que Wilfrid est absent* ; or il est
+manifestement au terminal (il relance `/loop` a chaque tick et lit la reponse).
+Une notification de plus serait un doublon sonore, pas une information. Elle
+sera re-emise si un tick passe sans relance de sa part.
 
 **CE QUE WILFRID DOIT FAIRE — une seule chose** : ouvrir le panneau Browser et
 s y connecter (ou choisir son profil). Rien d autre. Je reprends seul au MEME
