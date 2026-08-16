@@ -37,6 +37,89 @@ const heute = () => new Date().toISOString().slice(0, 10);
 const FORM_LEER = { name: "", typ: "", adresse: "", baustelle: "", entfernungKm: "", plaetze: "",
   kostenMonat: "", vertragsBeginn: "", vertragsEnde: "", kontakt: "", eigentuemer: "", notiz: "" };
 
+// ============================================================
+//  TEST 15 · DÉFAUT n°176 — UN LOGEMENT NE SE CORRIGEAIT JAMAIS.
+//
+//  Ces douze champs n'existaient QUE dans le formulaire de création. Sur une
+//  Unterkunft déjà enregistrée, la carte n'offrait aucun champ : deux dates
+//  d'occupation, un select de statut, et c'est tout. Adresse, chantier, km,
+//  places, loyer, contrat, contact, propriétaire, remarques — saisis une
+//  fois, faux pour toujours.
+//
+//  CAUSE, famille (iii) — le déclencheur manquant. `unterkunftRepository.
+//  aendern(id, patch, akteur)` accepte N'IMPORTE QUEL champ, valide le
+//  résultat, préserve occupations et paiements, et journalise « geaendert »
+//  avec la liste des champs touchés. La porte était prête ; deux boutons
+//  seulement l'ouvraient — `entfernungKm` et `status`.
+//
+//  Le dépôt le SAVAIT : le commentaire du n°100, vingt lignes plus bas,
+//  écrit « un champ que plus aucun écran ne peut renseigner après la
+//  création ». On avait soigné le symptôme (lire le loyer dans le contrat)
+//  et laissé la cause.
+//
+//  CE QUE ÇA COÛTAIT : une faute de frappe dans une adresse rendait le
+//  logement faux à vie — et avec lui la distance, le besoin en lits, les
+//  coûts par tête. La seule issue était « 🗑 Löschen » puis recréer, ce qui
+//  emmène les Zuordnungen. Corriger une virgule coûtait l'historique.
+//
+//  Un seul jeu de champs sert désormais aux deux gestes : ce qu'on peut
+//  saisir, on peut le corriger.
+// ============================================================
+function UkFelder({ werte, setzen, baustellen, kmBerechnen, toast, id }) {
+  const f = (k) => (e) => setzen({ ...werte, [k]: e.target.value });
+  return (
+    <>
+      <label>{tt("Name")}
+        <input className="inp" value={werte.name} onChange={f("name")} /></label>
+      <label>{tt("Typ")}
+        <select className="inp" value={werte.typ} onChange={f("typ")}>
+          <option value="">{tt("—")}</option>
+          {UNTERKUNFT_TYPEN.map((t) => <option key={t} value={t}>{tt(t)}</option>)}
+        </select></label>
+      <label className="f2">{tt("Adresse")}
+        <input className="inp" value={werte.adresse} onChange={f("adresse")} /></label>
+      <label>{tt("Baustelle")}
+        <input className="inp" list={`uk-baustellen-${id}`} value={werte.baustelle} onChange={f("baustelle")} /></label>
+      <datalist id={`uk-baustellen-${id}`}>{baustellen.map((b) => <option key={b} value={b} />)}</datalist>
+      <label>{tt("km")}
+        <input className="inp" type="number" value={werte.entfernungKm} onChange={f("entfernungKm")} /></label>
+      <label>{tt("Plätze")}
+        <input className="inp" type="number" value={werte.plaetze} onChange={f("plaetze")} /></label>
+      <label>{tt("€/Monat")}
+        <input className="inp" type="number" value={werte.kostenMonat} onChange={f("kostenMonat")} /></label>
+      <label>{tt("Vertrag von")}
+        <input className="inp" type="date" value={werte.vertragsBeginn} onChange={f("vertragsBeginn")} /></label>
+      <label>{tt("bis")}
+        <input className="inp" type="date" value={werte.vertragsEnde} onChange={f("vertragsEnde")} /></label>
+      <label>{tt("Kontakt (Tel./E-Mail)")}
+        <input className="inp" value={werte.kontakt} onChange={f("kontakt")} /></label>
+      <label>{tt("Eigentümer")}
+        <input className="inp" value={werte.eigentuemer} onChange={f("eigentuemer")} /></label>
+      <label className="f2">{tt("Bemerkungen")}
+        <input className="inp" value={werte.notiz} onChange={f("notiz")} /></label>
+      <div className="fakt">
+        <button className="btn-ghost sm" title={tt("Entfernung Unterkunft → Baustelle automatisch berechnen (OpenStreetMap-Route)")}
+          onClick={async () => {
+            try {
+              const km = await kmBerechnen(werte.adresse, werte.baustelle);
+              setzen({ ...werte, entfernungKm: km });
+              toast && toast(tt("Entfernung berechnet:") + " " + km + " km");
+            } catch (e) { toast && toast(e.message, "err"); }
+          }}>🌍 {tt("km berechnen")}</button>
+      </div>
+    </>
+  );
+}
+
+/** Les champs corrigeables d'un logement, tels qu'on les lui a saisis. */
+const felderVon = (u) => ({
+  name: u.name || "", typ: u.typ || "", adresse: u.adresse || "",
+  baustelle: u.baustelle || "", entfernungKm: u.entfernungKm ?? "",
+  plaetze: u.plaetze ?? "", kostenMonat: u.kostenMonat ?? "",
+  vertragsBeginn: u.vertragsBeginn || "", vertragsEnde: u.vertragsEnde || "",
+  kontakt: u.kontakt || "", eigentuemer: u.eigentuemer || "", notiz: u.notiz || "",
+});
+
 const STATUS_FARBE = { Aktiv: "green", Voll: "blue", "Nicht verfügbar": "amber", Beendet: "red" };
 
 export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
@@ -74,6 +157,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
     return km;
   };
   const [form, setForm] = useState(FORM_LEER);
+  const [aendern, setAendern] = useState(null); // n°176 : { id, ...felder }
   const [beleg, setBeleg] = useState(null);     // { unterkunftId, wer, von, bis }
   const [zahlung, setZahlung] = useState(null); // { unterkunftId, monat, betrag }
 
@@ -101,6 +185,27 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
     try {
       await unterkunftRepository.belegungAendern(u.id, b.id, { [feld]: wert }, akteur);
       toast && toast(tt("Periode angepasst ✓"));
+    } catch (e) { toast && toast(e.message, "err"); }
+  };
+  // n°176 — la correction. `aendern` valide, préserve occupations et
+  // paiements, et journalise les champs touchés : on n'envoie que ce qui a
+  // VRAIMENT changé, pour que le Verlauf dise « adresse » et non les douze.
+  const aenderungSpeichern = async () => {
+    const u = unterkuenfte.find((x) => x.id === aendern.id);
+    if (!u) { setAendern(null); return; }
+    const alt = felderVon(u);
+    const ZAHL = ["entfernungKm", "plaetze", "kostenMonat"];
+    const patch = {};
+    for (const k of Object.keys(alt)) {
+      const neu = ZAHL.includes(k) ? (+aendern[k] || 0) : String(aendern[k] ?? "").trim();
+      const vorher = ZAHL.includes(k) ? (+alt[k] || 0) : String(alt[k] ?? "").trim();
+      if (neu !== vorher) patch[k] = neu;
+    }
+    if (!Object.keys(patch).length) { setAendern(null); toast && toast(tt("Nichts geändert")); return; }
+    try {
+      await unterkunftRepository.aendern(aendern.id, patch, akteur);
+      setAendern(null);
+      toast && toast(tt("Unterkunft geändert ✓") + " · " + Object.keys(patch).length + " " + tt("Feld(er)"));
     } catch (e) { toast && toast(e.message, "err"); }
   };
   const zahlungSpeichern = async () => {
@@ -216,6 +321,10 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
 
               {/* ---- Actions ---- */}
               <div className="uk-akt no-print">
+                {/* n°176 : ce qu'on peut saisir, on doit pouvoir le corriger. */}
+                <button className="btn-ghost sm" title={tt("Adresse, Baustelle, Plätze, Miete … korrigieren")}
+                  onClick={() => setAendern(aendern && aendern.id === u.id ? null : { id: u.id, ...felderVon(u) })}>
+                  ✏️ {tt("Ändern")}</button>
                 <button className="btn-ghost sm" onClick={() => setBeleg({ unterkunftId: u.id, wer: "", von: heute(), bis: "" })}>
                   + {tt("einquartieren")}</button>
                 <button className="btn-ghost sm" onClick={() => setZahlung({ unterkunftId: u.id, monat: monthKey(new Date()), betrag: u.kostenMonat || "" })}>
@@ -263,6 +372,17 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                   } catch (err) { toast && toast(err.message, "err"); }
                 }}>🗑 {tt("Löschen")}</button>
               </div>
+              {/* n°176 — les mêmes champs qu'à la création, pré-remplis. */}
+              {aendern && aendern.id === u.id &&
+                <div className="fgrid no-print" style={{ marginTop: 8 }}>
+                  <UkFelder werte={aendern} setzen={setAendern} baustellen={baustellen}
+                    kmBerechnen={kmBerechnen} toast={toast} id={u.id} />
+                  <div className="fakt">
+                    <button className="btn-prim" style={{ width: "auto" }} onClick={aenderungSpeichern}>
+                      {tt("Speichern")}</button>
+                    <button className="btn-ghost sm" onClick={() => setAendern(null)}>{tt("Abbrechen")}</button>
+                  </div>
+                </div>}
               {beleg && beleg.unterkunftId === u.id &&
                 <div className="fgrid no-print" style={{ marginTop: 8 }}>
                   <label className="f2">{tt("Name (frei oder aus der Liste)")}
@@ -297,42 +417,9 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
         <div className="uk-karte no-print" style={{ marginTop: 14 }}>
           <div className="uk-kopf"><b className="uk-name">+ {tt("Neue Unterkunft")}</b></div>
           <div className="fgrid" style={{ marginTop: 8 }}>
-            <label>{tt("Name")}
-              <input className="inp" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></label>
-            <label>{tt("Typ")}
-              <select className="inp" value={form.typ} onChange={(e) => setForm({ ...form, typ: e.target.value })}>
-                <option value="">{tt("—")}</option>
-                {UNTERKUNFT_TYPEN.map((t) => <option key={t} value={t}>{tt(t)}</option>)}
-              </select></label>
-            <label className="f2">{tt("Adresse")}
-              <input className="inp" value={form.adresse} onChange={(e) => setForm({ ...form, adresse: e.target.value })} /></label>
-            <label>{tt("Baustelle")}
-              <input className="inp" list="uk-baustellen" value={form.baustelle} onChange={(e) => setForm({ ...form, baustelle: e.target.value })} /></label>
-            <datalist id="uk-baustellen">{baustellen.map((b) => <option key={b} value={b} />)}</datalist>
-            <label>{tt("km")}
-              <input className="inp" type="number" value={form.entfernungKm} onChange={(e) => setForm({ ...form, entfernungKm: e.target.value })} /></label>
-            <label>{tt("Plätze")}
-              <input className="inp" type="number" value={form.plaetze} onChange={(e) => setForm({ ...form, plaetze: e.target.value })} /></label>
-            <label>{tt("€/Monat")}
-              <input className="inp" type="number" value={form.kostenMonat} onChange={(e) => setForm({ ...form, kostenMonat: e.target.value })} /></label>
-            <label>{tt("Vertrag von")}
-              <input className="inp" type="date" value={form.vertragsBeginn} onChange={(e) => setForm({ ...form, vertragsBeginn: e.target.value })} /></label>
-            <label>{tt("bis")}
-              <input className="inp" type="date" value={form.vertragsEnde} onChange={(e) => setForm({ ...form, vertragsEnde: e.target.value })} /></label>
-            <label>{tt("Kontakt (Tel./E-Mail)")}
-              <input className="inp" value={form.kontakt} onChange={(e) => setForm({ ...form, kontakt: e.target.value })} /></label>
-            <label>{tt("Eigentümer")}
-              <input className="inp" value={form.eigentuemer} onChange={(e) => setForm({ ...form, eigentuemer: e.target.value })} /></label>
-            <label className="f2">{tt("Bemerkungen")}
-              <input className="inp" value={form.notiz} onChange={(e) => setForm({ ...form, notiz: e.target.value })} /></label>
+            <UkFelder werte={form} setzen={setForm} baustellen={baustellen}
+              kmBerechnen={kmBerechnen} toast={toast} id="neu" />
             <div className="fakt">
-              <button className="btn-ghost sm" title={tt("Entfernung Unterkunft → Baustelle automatisch berechnen (OpenStreetMap-Route)")}
-                onClick={async () => {
-                  try { const km = await kmBerechnen(form.adresse, form.baustelle);
-                    setForm((f) => ({ ...f, entfernungKm: km }));
-                    toast && toast(tt("Entfernung berechnet:") + " " + km + " km"); }
-                  catch (e) { toast && toast(e.message, "err"); }
-                }}>🌍 {tt("km berechnen")}</button>
               <button className="btn-prim" style={{ width: "auto" }} onClick={anlegen}>{tt("Anlegen")}</button>
             </div>
           </div>

@@ -2723,3 +2723,92 @@ LEÇON 61 — **corriger un module ne corrige pas une famille.** Le repli fautif
 était copié en quatre endroits, dans deux modules. Le balayage de famille exigé
 par le contrat n'est pas une formalité : ici il a trouvé une récidive vieille
 d'une semaine, dans le module que je croyais réparé.
+
+---
+
+## DÉFAUT n°176 — **CLOS** · 2026-08-16 · « un logement ne se corrigeait jamais »
+
+**JOUÉ À L'ÉCRAN**, Unterkunft › `🏠 Unterkünfte`, carte `P-TEST49-Unterkunft`.
+Tous les champs saisissables de la carte, relevés dans le DOM :
+
+    inputs  : [date 2027-02-01] [date 2027-03-31] [select Aktiv]
+    boutons : + einquartieren · 💶 Zahlung erfassen · 🌍 km berechnen · 🗑 Löschen
+
+Deux dates d'occupation et un statut. **Adresse, Baustelle, km, Plätze,
+€/Monat, contrat, contact, propriétaire, remarques : aucun champ.** Saisis une
+fois à la création, faux pour toujours.
+
+**CAUSE, famille (iii) — le déclencheur manquant.** La porte existait, et
+complète : `unterkunftRepository.aendern(id, patch, akteur)` accepte n'importe
+quel champ, revalide le résultat (`unterkunftFehler`), préserve `belegungen` et
+`zahlungen`, et journalise « geaendert » avec la liste des champs. Balayage :
+**deux** appelants dans toute l'app — `entfernungKm` (le bouton km) et `status`
+(le select). Onze champs n'avaient aucun appelant.
+
+**LE DÉPÔT LE SAVAIT.** Vingt lignes au-dessus, le commentaire du n°100 :
+« la pastille lisait `u.kostenMonat` — un champ que plus aucun écran ne peut
+renseigner après la création ». On avait soigné le symptôme — lire le loyer
+dans le contrat — et laissé la cause. C'est la **deuxième récidive de la
+soirée**, après celle du n°175, et le même motif exactement.
+
+**CE QUE ÇA COÛTAIT :** une faute de frappe dans une adresse rendait le
+logement faux à vie, et avec lui la distance (n°175), le besoin en lits, le
+coût par tête. La seule issue était `🗑 Löschen` puis recréer — et le dialogue
+de suppression dit lui-même ce qui part : « Zuordnungen dieser Unterkunft gehen
+mit ». Corriger une virgule coûtait l'historique.
+
+### Le correctif — un seul jeu de champs pour les deux gestes
+
+`UkFelder` porte les douze champs ; la création et la correction l'utilisent
+tous les deux. C'est la garantie anti-récidive : un champ ajouté demain à la
+création apparaît **automatiquement** dans la correction. Deux grilles recopiées
+auraient re-divergé au premier ajout — c'est précisément ainsi que le repli du
+n°175 a survécu à sa propre réparation.
+
+`aenderungSpeichern` compare champ à champ, nombres comme nombres, et n'envoie
+que ce qui a **vraiment** changé : une trace qui dit tout ne dit plus rien.
+
+**Banc à deux étages** `n176-was-man-eingibt-muss-man-korrigieren-koennen.test.js`,
+9 mesures. **UNIT** : le bouton existe et enregistre ; **exactement deux**
+`<UkFelder>` — une pour créer, une pour corriger — et les douze champs présents
+dans le jeu partagé ; le pré-remplissage n'emporte jamais les occupations ; le
+formulaire ne s'ouvre que sur une carte. **KETTE**, avec le VRAI repository sur
+magasin mémoire : l'adresse se corrige et l'occupation reste ; le Verlauf ne
+nomme que le champ touché ; une correction invalide est refusée **et n'écrit
+rien** (nom vide, places négatives) ; la règle de l'écran rejouée (« 4 » saisi
+n'est pas un changement de 4) ; et le champ que le n°100 déclarait
+inatteignable est atteint.
+
+**RE-MESURE après déploiement** (chunk `index-BBssro6l.js`, session conservée) :
+`✏️ Ändern` est sur chaque carte, les douze champs s'ouvrent pré-remplis, et
+j'ai corrigé **le 482,8 faux du n°175** — le seul chemin qui existait pour
+l'effacer.
+
+    toast   : « Unterkunft geändert ✓ · 1 Feld(er) »
+    carte   : le chip « 🌍 482.8 km » a DISPARU
+    magasin : entfernungKm 0 · adresse intacte · belegungen 1 · zahlungen 1
+    Verlauf : 06:28:08 felder ["entfernungKm"]   ← le km inventé (n°175)
+              06:52:04 felder ["entfernungKm"]   ← sa correction (n°176)
+
+La réserve écrite du n°175 est donc **levée** : la valeur fausse est effacée.
+
+Chaîne : lint EXIT=0 · vitest **437 fichiers / 7037 tests** EXIT=0 · build
+EXIT=0 · deploy EXIT=0 (Version `17369657`) · re-mesuré en prod.
+
+LEÇON 62 — **ce qu'on peut saisir, on doit pouvoir le corriger.** Un formulaire
+de création sans formulaire de correction fabrique des données définitives à
+partir de gestes faillibles. La question à poser à chaque écran de saisie n'est
+pas « peut-on l'enregistrer ? » mais « et si on s'est trompé ? ».
+
+LEÇON 63 — **soigner le symptôme laisse la cause écrite dans le code.** Le
+n°100 avait constaté noir sur blanc « un champ que plus aucun écran ne peut
+renseigner après la création », et avait contourné en lisant le contrat. Le
+constat est resté en commentaire pendant que le trou restait ouvert pour onze
+autres champs. Quand un correctif oblige à écrire une phrase pareille, c'est
+que la vraie réparation est ailleurs.
+
+LEÇON 64 — **une grille recopiée diverge ; une grille partagée tient.** Deux
+défauts ce soir viennent d'un même bout de logique dupliqué à la main (le repli
+du n°175 en quatre exemplaires, les champs du n°176 en un seul). La correction
+qui dure n'est pas celle qui répare les copies, c'est celle qui supprime la
+copie.

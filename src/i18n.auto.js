@@ -1,6 +1,10 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Nichts geändert": "rien n'a changé",
+    "Unterkunft geändert ✓": "logement modifié ✓",
+    "Feld(er)": "champ(s)",
+    "Adresse, Baustelle, Plätze, Miete … korrigieren": "corriger l'adresse, le chantier, les places, le loyer …",
     "Für diese Baustelle ist keine Adresse hinterlegt": "aucune adresse n'est enregistrée pour ce chantier",
     "Adresse der Unterkunft angeben": "indiquer l'adresse du logement",
     "Baustelle angeben": "indiquer le chantier",
@@ -4359,6 +4363,10 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Nichts geändert": "nothing changed",
+    "Unterkunft geändert ✓": "accommodation updated ✓",
+    "Feld(er)": "field(s)",
+    "Adresse, Baustelle, Plätze, Miete … korrigieren": "correct address, site, beds, rent …",
     "Für diese Baustelle ist keine Adresse hinterlegt": "no address is recorded for this site",
     "Adresse der Unterkunft angeben": "enter the accommodation address",
     "Baustelle angeben": "select the site",
@@ -8717,6 +8725,10 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Nichts geändert": "hiçbir şey değişmedi",
+    "Unterkunft geändert ✓": "konaklama güncellendi ✓",
+    "Feld(er)": "alan",
+    "Adresse, Baustelle, Plätze, Miete … korrigieren": "adresi, şantiyeyi, yatak sayısını, kirayı düzelt …",
     "Für diese Baustelle ist keine Adresse hinterlegt": "bu şantiye için kayıtlı adres yok",
     "Adresse der Unterkunft angeben": "konaklama adresini girin",
     "Baustelle angeben": "şantiyeyi seçin",
@@ -13075,6 +13087,10 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Nichts geändert": "nic się nie zmieniło",
+    "Unterkunft geändert ✓": "zakwaterowanie zmienione ✓",
+    "Feld(er)": "pole/pola",
+    "Adresse, Baustelle, Plätze, Miete … korrigieren": "popraw adres, budowę, miejsca, czynsz …",
     "Für diese Baustelle ist keine Adresse hinterlegt": "dla tej budowy nie zapisano adresu",
     "Adresse der Unterkunft angeben": "podaj adres zakwaterowania",
     "Baustelle angeben": "wskaż budowę",
@@ -17433,6 +17449,10 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Nichts geändert": "nu s-a schimbat nimic",
+    "Unterkunft geändert ✓": "cazare modificată ✓",
+    "Feld(er)": "câmp(uri)",
+    "Adresse, Baustelle, Plätze, Miete … korrigieren": "corectați adresa, șantierul, locurile, chiria …",
     "Für diese Baustelle ist keine Adresse hinterlegt": "pentru acest șantier nu este înregistrată nicio adresă",
     "Adresse der Unterkunft angeben": "introduceți adresa cazării",
     "Baustelle angeben": "indicați șantierul",
