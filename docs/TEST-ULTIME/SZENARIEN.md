@@ -5822,7 +5822,43 @@ changerait **aussi** celui de l'onglet de travail (stockage partagé), donc
 **refusé au titre de I3** — pas seulement jugé peu pratique. Onglet refermé,
 session `seed` vérifiée intacte, profil Disposition inchangé.
 
-**À REJOUER dès que le panneau est affiché** : Leistungsnachweise > KW 34 >
+### n°196 — **RE-MESURE FAITE, PASS-JOUÉ** (16.08, ~20h50, après 5 ticks d'attente)
+
+Session revenue, panneau affiché, instrument sain (frame 712×413).
+Leistungsnachweise > KW 34 > « Ohne LN (Zeitraum) ». Les **quatre** boxes,
+lues à l'écran :
+
+| box | ce qu'elle affiche | bouton |
+|---|---|---|
+| T18-BAU-KRANK | `Kein Sakra — ganzes Team: —` | `📨 Team anschreiben` |
+| Baustelle 4 | `Kein Sakra — ganzes Team: —` | `📨 Team anschreiben` |
+| **P-TEST17-STORNO** | `Kein Sakra — ganzes Team: **T4-MA-STORNO, T14-MA-B**` | `📨 Team anschreiben` |
+| T18-BAU-NACH-KRANK | `Kein Sakra — ganzes Team: **T14-MA-C**` | `📨 Team anschreiben` |
+
+**Exactement l'attendu**, et sur la box de test les deux noms prévus. Le bouton
+ne dit plus « ⭐ Sakra anschreiben » là où il n'y a pas de Sakra : il dit
+« 📨 Team anschreiben ». **Prouvé sans envoyer un seul message** (I2) — le
+libellé et les noms suffisaient, comme prévu.
+
+**NOUVELLE OBSERVATION, née de la correction elle-même** : deux boxes sur quatre
+affichent `ganzes Team: **—**`. Le correctif fait son travail (il montre ce
+qu'il y a) ; ce qu'il révèle, c'est que ces deux boxes n'ont **aucun membre
+d'équipe**. Leur bouton `📨 Team anschreiben` écrirait donc à personne et
+répondrait « Kein Mitarbeiter gefunden » — le cas du **n°191** (« ein toter
+Knopf sagt nichts »), à un autre endroit.
+
+⚠ **P4 — deux causes donnent ici la même mesure, il faut les séparer avant de
+conclure** : (a) personne n'est réellement planifié sur ces jours (l'app dirait
+alors vrai, et le défaut serait d'offrir une action impossible plutôt que de
+dire « niemand eingeplant ») ; (b) la dérivation `boxTeam` rate des gens
+pourtant présents. Le différentiel penche vers (a) — deux boxes de la MÊME
+semaine, construites par le MÊME code, nomment bien leurs gens — mais ce n'est
+pas une preuve. **À trancher au Wochenplan KW 34** : qui est planifié sur
+`T18-BAU-KRANK` (18.08 et 22.08) et sur `Baustelle 4` (20.08) ? Candidat
+**n°197** si l'action reste offerte alors qu'elle ne peut aboutir.
+
+**À REJOUER dès que le panneau est affiché** *(réserve levée — fait ci-dessus)* :
+Leistungsnachweise > KW 34 >
 « Ohne LN (Zeitraum) ». Attendu sur les quatre boxes —
 `Kein Sakra — ganzes Team: <les noms>` et un bouton `📨 Team anschreiben`.
 Sur `P-TEST17-STORNO` (jeudi 20.08) les noms attendus sont

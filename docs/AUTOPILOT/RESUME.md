@@ -15,7 +15,35 @@ QUATRE boxes : `Kein Sakra — ganzes Team: <les noms>` et un bouton
 **`T4-MA-STORNO, T14-MA-B`**. **Ne pas cliquer l envoi** : le libelle nomme et
 le `title` suffisent a prouver, et n ecrivent a personne (I2).
 
-## ⛔⛔ AUTH.ABSENT — LA SESSION DISPOSITION EST PERDUE (16.08, 19h11)
+## ✅ n196 — RE-MESURE FAITE, PASS-JOUE (16.08 ~20h50). RESERVE LEVEE.
+
+Session revenue, instrument sain (frame 712x413). Leistungsnachweise > KW 34 >
+« Ohne LN (Zeitraum) », les QUATRE boxes lues a l ecran :
+
+    T18-BAU-KRANK        Kein Sakra — ganzes Team: —                     [📨 Team anschreiben]
+    Baustelle 4          Kein Sakra — ganzes Team: —                     [📨 Team anschreiben]
+    P-TEST17-STORNO      Kein Sakra — ganzes Team: T4-MA-STORNO, T14-MA-B [📨 Team anschreiben]
+    T18-BAU-NACH-KRANK   Kein Sakra — ganzes Team: T14-MA-C              [📨 Team anschreiben]
+
+Exactement l attendu, et **prouve sans envoyer un seul message** (I2).
+Le bouton ne dit plus « ⭐ Sakra anschreiben » la ou il n y a pas de Sakra.
+
+## A FAIRE EN PREMIER — candidat n197, ne le CROIS PAS, joue-le
+
+Deux boxes sur quatre affichent `ganzes Team: **—**`. Leur bouton
+`📨 Team anschreiben` ecrirait donc a personne (« Kein Mitarbeiter gefunden ») :
+c est le cas du **n191**, un bouton actif qui ne fait rien.
+**P4 — deux causes, meme mesure, il faut un cas qui les separe :**
+(a) personne n est reellement planifie sur ces jours -> l app dit vrai, et le
+    defaut serait d OFFRIR une action impossible au lieu de dire « niemand
+    eingeplant » ;
+(b) la derivation `boxTeam` (n196, `management.js`) rate des gens presents.
+Le differentiel penche vers (a) — deux boxes de la MEME semaine, construites par
+le MEME code, nomment bien leurs gens — **mais ce n est pas une preuve**.
+**GESTE** : Wochenplan **KW 34** -> qui est planifie sur `T18-BAU-KRANK`
+(18.08 et 22.08) et sur `Baustelle 4` (20.08) ? Puis trancher.
+
+## ⛔⛔ AUTH.ABSENT — resolu, garde pour memoire (16.08, 19h11-20h50)
 
 **Etat nouveau, different des deux ticks precedents.** Le panneau n etait plus
 « masque » mais **ferme** : `computer` a rendu « No preview is open » au lieu de
