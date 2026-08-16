@@ -3171,3 +3171,40 @@ faire, et il vaut mieux le savoir avant de compter dessus.
 
 Le cas sera joué en posant `voraussetzungFuerFunktionen` sur un type, avec une
 personne `P-*`, puis en remettant le paramètre tel qu'il était.
+
+### PISTE ÉTABLIE — défaut n°180 probable : « la liste des échéances alarme sur un document déjà remplacé »
+
+Trouvé en cherchant à jouer le cas « document invalide ». Écran
+`Dokumente & Scheine`, bloc `⌛ LÄUFT DEMNÄCHST AB (1)` :
+
+    🔒 Bahnarzt-Untersuchung   ABGELAUFEN · 412 TAGE ÜBERFÄLLIG
+       T14-MA-B · bis 30.06.25
+
+**Mesuré dans `state:verwaltung.maDokumente`** — `T14-MA-B` (id `3r9br6e`) a
+**deux** documents de ce type, aucun supprimé :
+
+| délivré | expire | contrôlé |
+|---|---|---|
+| 2024-01-15 | **2025-06-30** | non |
+| 2026-08-01 | **2028-08-01** | **oui** (`pruefung.status: geprueft`, par Wilfrid le 14.08) |
+
+Le renouvellement existe, il est valide deux ans encore, et il a été contrôlé.
+L'écran alarme pourtant sur le périmé, en permanence, avec un compteur de jours
+qui grandit tout seul. C'est le **quatrième** avertissement faux de la soirée,
+et la même conséquence à chaque fois : une alerte qui crie pour rien apprend à
+ignorer celles qui crient pour de bon.
+
+À vérifier au prochain tick : la liste doit-elle retenir, par (personne, type),
+le document **le plus récent** — ou bien ne se taire que si un renouvellement
+valide couvre aujourd'hui ? La seconde règle est la plus sûre : elle ne masque
+pas un trou de couverture entre deux documents.
+
+Ce que ce constat NE dit pas : `WER IST NICHT PLANBAR (0)` est **correct** —
+personne n'est bloqué, puisque le document courant est valable. Le blocage et
+la liste d'échéances ne lisent donc pas la même chose, et c'est la liste qui
+se trompe.
+
+**Manipulation faite et défaite (I3)** : pour tenter de jouer le cas, j'ai coché
+`Pflicht` sur le type `Bahnarzt-Untersuchung`, puis je l'ai **décoché et
+enregistré**. Vérifié dans le magasin : `pflicht: false`, et **aucun** type
+n'est obligatoire — l'état trouvé.
