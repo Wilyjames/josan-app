@@ -94,19 +94,29 @@ DEFAUTS CLOS CE SEGMENT (7) — tous deployes et re-mesures a l ecran :
   n179 32f09947 · n180 fbfcc60f · n181 c2bb3062
   Suite : 442 fichiers / 7088 tests. Dernier chunk : index-DN3uN2mZ.js.
 
-⭐ EN COURS : TEST 17 — SCHICHT STORNIERT.
-  Chantier P-TEST17-STORNO cree dans KW 34 (Mi 19.08, 07:00-15:00,
-  T4-MA-STORNO), passe a Storniert avec le motif « P-TEST17 — Storno-Probe der
-  Kampagne ». IL RESTE EN PLACE pour finir le test — a supprimer ensuite
-  (dialogue « LOESCHEN »), il porte aussi un titre residuel sur le lundi.
-  JOUE : (1) motif — dialogue qui nomme et annonce la destination.
-         (2) Verlauf — vorher/nachher, acteur, role, ref complete, et le grund.
-           ⚠ le motif est au niveau de l EVENEMENT, pas dans `details` (null) :
-           ne pas relire seulement `details` et conclure a un manque.
-  RESTE A JOUER : Lohn · Leistungsnachweis · materiel planifie · Kraftstoff ·
-    Fahrgemeinschaft · Unterkunft · notification au Mitarbeiter.
-  ⚠ n177 vient de changer ce que « storniert » implique (plus de contrainte de
-  repos, plus d occupation) : le TEST 17 doit le confirmer a l ecran.
+⭐ EN COURS : TEST 17 — SCHICHT STORNIERT. 6 points sur 9 joues.
+  Chantier P-TEST17-STORNO, KW 34, Mi 19.08 07:00-15:00, T4-MA-STORNO,
+  + position materiel P-TEST17-MATERIAL x3. Statut actuel : Storniert, motif
+  « Kunde hat den Termin abgesagt ». IL RESTE EN PLACE — a supprimer quand le
+  TEST 17 sera clos (dialogue « LOESCHEN »), il porte un titre residuel sur Mo.
+  JOUE : (1) motif — dialogue qui nomme et annonce la destination
+         (2) Verlauf — vorher/nachher, acteur, role, ref complete, grund
+             ⚠ le grund est au niveau de l EVENEMENT, pas dans `details` (null)
+         (3) Lohn — la Schicht annulee ne produit aucun salaire (7.5 h / 247,50)
+         (4) Leistungsnachweis — absente de l ecran, alors que les DEUX autres
+             chantiers de la meme semaine y sont (differentiel P5)
+         (5) materiel — a livre n182
+         (9) notification au Mitarbeiter — a livre n183
+  RESTE : (6) Kraftstoff (7) Fahrgemeinschaft (8) Unterkunft — RESERVE ECRITE :
+    aucune des trois n est rattachee a cette Schicht, donc leur silence ne
+    prouve rien (P4). L ecran Kraftstoff le dit lui-meme : « NUR MITARBEITER
+    MIT AUTO ». POUR LES JOUER : assigner un vehicule a T4-MA-STORNO (compte de
+    test, pas une vraie personne), creer l Anfrage / la FG / la Zuordnung
+    Unterkunft, annuler, mesurer, PUIS TOUT DEFAIRE.
+
+DEFAUTS CLOS CE WAKE : n182 d2203e92 · n183 0b4deb57
+  Suite : 444 fichiers / 7108 tests. Dernier chunk : index-R925Ht-l.js.
+  nextN = 184. Tout est pousse sur origin/v2-socle.
 
 RESERVES ECRITES CE SEGMENT :
   · state:qualis est un tableau VIDE en production : le filtre par
