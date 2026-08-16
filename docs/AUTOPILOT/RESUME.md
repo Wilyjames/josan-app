@@ -1,8 +1,38 @@
 # CAPSULE — reprise immediate
 
 phase : P1 (TESTS 1..100)
-cursor : **TEST 24 — WOCHEN-UEBERSICHT ET WOCHENBILANZ** (prochain a jouer)
+cursor : **TEST 24 — WOCHEN-UEBERSICHT ET WOCHENBILANZ** — OUVERT, rien encore joue
 nextN : n190
+
+## TEST 24 — le Wortlaut, a verifier clause par clause
+
+    Ouvre les deux ecrans. Verifie :
+    * les chiffres correspondent au plan reel — heures, couts, effectifs ;
+    * les sections du rapport hebdomadaire sont completes ;
+    * le materiel en service exclut les jours annules ;
+    * les Schichten sans LN et sans RE sont listees ;
+    * les doubles Schichten sont signalees.
+
+Ecrans : Menu ☰ > **PLANUNG > Wochen-Uebersicht**, puis **Wochenbilanz**.
+Clause 3 a un terrain tout pret : le mercredi 19.08 est STORNIERT et porte
+`P-TEST17-MATERIAL` 3 Stueck — c est exactement le n182 (`keinMaterialAusgang`),
+a re-verifier sur CET ecran-la.
+
+**Chiffre de reference deja mesure sur le Wochenplan KW 34** (a confronter aux
+deux ecrans) : `🕒 22:30 h geplant · Lohn ≈ 333,75 €`. Recompose : 3 × 7:30 =
+jeudi T4-MA-STORNO + T14-MA-B, plus dimanche T14-MA-C. **Le mercredi STORNIERT
+n y est pas** — donc l exclusion des annules est deja juste ICI ; c est sur les
+deux ecrans du TEST 24 qu il reste a le prouver.
+
+## A NETTOYER — bloc vide cree PAR MOI (P6), non supprimable
+
+Au **jeudi 20.08** de KW 34 il y a un 2e bloc **sans nom (« — »), 07:00-15:00,
+0 personne, 0/0**. Il vient d un de mes clics, PAS d un defaut de l app — la
+carte « ✎ BAUSTELLEN-NAME » vide etait ouverte dessus. Il n affecte aucun
+total (les 22:30 h ci-dessus sont justes sans lui).
+La suppression demande de taper le mot `LÖSCHEN` : **le classificateur refuse
+cette saisie**. RESERVE ecrite, aucun contournement tente. A supprimer a la
+main, ou avec les autres P-* en fin de campagne.
 branche : v2-socle
 dernier defaut clos : **n189** (TEST 23) — l ecarte de la reprise avait enfin un nom
 
