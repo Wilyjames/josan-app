@@ -10,7 +10,7 @@
 // ============================================================
 import { clean } from "../../lib/format.js";
 import { herkunftText } from "../../lib/herkunft.js";
-import { weekEinsaetze } from "../../lib/woche.js";
+import { weekEinsaetze, niemandVorOrt } from "../../lib/woche.js";
 import { belegverlustPruefung } from "./plausibilitaet.js";
 
 import { activeLocale } from "../../i18n.js";
@@ -867,7 +867,7 @@ export function baustellenkaesten(weeks) {
       let hat = false;
       for (let d = 0; d < 7; d++) {
         const D = (b.days && b.days[d]) || {};
-        if (clean(D.status) === "Storniert") continue;
+        if (niemandVorOrt(D.status)) continue;   // n°186 : Ausfall aussi
         if (D.uhrzeit || D.kunde || D.anr) { hat = true; break; }
       }
       if (!hat) return;

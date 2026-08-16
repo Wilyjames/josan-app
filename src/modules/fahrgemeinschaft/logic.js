@@ -153,7 +153,7 @@ export function fahrzeugEinsatzFehler(fahrzeug, { sperre = null } = {}) {
 //  PRIVÉE (privatAuto du Führerscheins). La machine propose — l'homme
 //  crée la Fahrt (n°34).
 // ============================================================
-import { weekEinsaetze } from "../../lib/woche.js";
+import { weekEinsaetze, niemandVorOrt } from "../../lib/woche.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { naehe, plzVon, ortVon } from "../../lib/geo.js";
 // AUDIT 06.08 (JOSAN-P1-012) — la forme des Zuordnungen appartient au Fuhrpark.
@@ -179,7 +179,7 @@ export function planVorschlaege({ weeks = [], datumIso, mitarbeiter = [],
   // 1 · les Einsätze du jour (non stornierts)
   const tagesEinsaetze = [];
   for (const w of weeks || []) for (const e of weekEinsaetze(w)) {
-    if (clean(e.status) === "Storniert") continue;
+    if (niemandVorOrt(e.status)) continue;   // n°186 : Ausfall aussi — personne n y va
     const d = dayDate(w.monday, e.tag);
     if (!d || isoDay(d) !== datumIso) continue;
     if (!clean(e.name)) continue;
@@ -357,7 +357,7 @@ export function fahrgemeinschaftEmpfehlung({
   const maVon = new Map((mitarbeiter || []).map((m) => [norm(m.name), m]));
   const jePerson = new Map();
   for (const w of weeks || []) for (const e of weekEinsaetze(w)) {
-    if (clean(e.status) === "Storniert") continue;
+    if (niemandVorOrt(e.status)) continue;   // n°186
     if (norm(e.baustelle) !== norm(baustelle)) continue;
     const d = dayDate(w.monday, e.tag);
     if (!d || isoDay(d) !== datumIso) continue;
@@ -476,7 +476,24 @@ export function baustellenMitBedarf({ weeks = [], datumIso } = {}) {
   if (!datumIso) return [];
   const je = new Map();
   for (const w of weeks || []) for (const e of weekEinsaetze(w)) {
-    if (clean(e.status) === "Storniert") continue;
+    // ============================================================
+    //  TEST 19 · DÉFAUT n°186 — « AUSFALL BEZAHLT » PROPOSAIT ENCORE UN
+    //  COVOITURAGE.
+    //
+    //  Mesuré le 16.08 sur `P-TEST17-STORNO` (mercredi 19.08, deux
+    //  personnes), écran Fahrgemeinschaft, même jour :
+    //      Storniert           -> aucune Baustelle proposée
+    //      Ausfallschicht bez. -> « P-TEST17-STORNO (2 👷) » proposé
+    //  Or le TEST 19 l'exige en toutes lettres : « aucun trajet ne s'y
+    //  rattache ». La Schicht est payée, mais personne n'y va — proposer
+    //  de s'y rendre ensemble n'a aucun sens.
+    //
+    //  CAUSE, famille (ii) — une valeur lue A MOITIE. Le filtre comparait
+    //  la chaîne à UN seul statut (`=== "Storniert"`) là où la règle métier
+    //  existe, écrite et testée : `niemandVorOrt`, qui couvre Storniert ET
+    //  les trois Ausfall.
+    // ============================================================
+    if (niemandVorOrt(e.status)) continue;
     const d = dayDate(w.monday, e.tag);
     if (!d || isoDay(d) !== datumIso || !clean(e.name) || !clean(e.baustelle)) continue;
     const k = norm(e.baustelle);
@@ -714,7 +731,7 @@ export function fgAnalyse({
   const jePerson = new Map();
   for (const e of eintraege) {
     const n = norm(e && e.name);
-    if (!n || clean(e.status) === "Storniert") continue;
+    if (!n || niemandVorOrt(e.status)) continue;   // n°186
     const alt_ = jePerson.get(n);
     const min_ = minutenVon(e.von);
     if (!alt_ || (min_ != null && (alt_.min == null || min_ < alt_.min)))
@@ -929,7 +946,7 @@ export function fgAnalyse({
  *  la cascade d'annulation doivent voir exactement la même chose. */
 export function nochGeplantNamen(fg, eintraege = []) {
   return new Set((eintraege || [])
-    .filter((e) => clean(e && e.status) !== "Storniert"
+    .filter((e) => !niemandVorOrt(e && e.status)
       && (!e.baustelle || norm(e.baustelle) === norm(fg.baustelle)))
     .map((e) => norm(e.name)));
 }

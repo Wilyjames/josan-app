@@ -3996,3 +3996,101 @@ un objet qui dit non ; l'autre laisse un compte-rendu de ce qui n'est plus.
 Quand une app offre les deux, la question à poser n'est pas « laquelle
 choisir ? » mais « qu'est-ce qui, dans chaque cas, doit SURVIVRE ? » — et la
 réponse doit être écrite dans le dialogue, avant le geste.
+
+---
+
+## TEST 19 — AUSFALLSCHICHT BEZAHLT · **CLOS**
+
+Spec : « Passe une Schicht en `Ausfallschicht bezahlt`. Vérifie : le Lohn paie ;
+aucun matériel n'en sort ; aucun trajet ne s'y rattache ; le Nachweis reste dû —
+l'application doit être cohérente partout. »
+
+Joué sur `P-TEST17-STORNO` (KW 34, mercredi 19.08, **deux** personnes),
+basculé de `Storniert` à `Ausfallschicht bezahlt`.
+
+**① LE LOHN PAIE — PASS-JOUÉ**, et il fait mieux que payer : il **nomme**.
+Écran `Lohn (automatisch)` › `PRÜFASSISTENT · 2026-08` :
+
+    Storniert          :  247,50 €  ·   7.5 h
+    Ausfall bezahlt    :  412,50 €  ·  22.5 h  ·  15 h Ausfallschichten
+
++165 € et +15 h (deux personnes × 7:30), et une **ligne dédiée** distingue les
+heures d'Ausfall des heures travaillées. Payer sans distinguer aurait été un
+demi-succès.
+
+**② AUCUN MATÉRIEL N'EN SORT — PASS-JOUÉ.** Écran `Material` :
+`MATERIAL-AUSGANG ANNULLIERT (3)`, et **aucun bloc de pénurie** —
+`P-TEST17-MATERIAL` n'y figure pas. C'est exactement ce que `niemandVorOrt`
+garantit depuis le n°185 : « vaut pour TOUS les Ausfall, y compris BEZAHLT ».
+
+**③ AUCUN TRAJET — a livré le défaut n°186** (ci-dessous).
+
+**④ LE NACHWEIS RESTE DÛ — PASS-JOUÉ, et c'est la clé du tri.** Le module LN
+ne dispense que sur `Storniert` ; un Ausfall bezahlt garde son Nachweis dû.
+C'est **voulu**, et cette clause du TEST 19 m'a servi de garde-fou pendant le
+balayage du n°186 : elle m'a dit quelles occurrences de `=== "Storniert"` il ne
+fallait **surtout pas** toucher.
+
+---
+
+## DÉFAUT n°186 — **CLOS** · 2026-08-16 · « un Ausfall payé proposait encore un covoiturage »
+
+**JOUÉ À L'ÉCRAN**, Fahrgemeinschaft au 19.08, la même Schicht dans trois
+états :
+
+    planifiée            ->  « P-TEST17-STORNO (2 👷) »  proposé
+    Storniert            ->  aucune Baustelle            (liste vide)
+    Ausfallschicht bez.  ->  « P-TEST17-STORNO (2 👷) »  PROPOSÉ  ✗
+
+La Schicht est payée — mais **personne n'y va**. Proposer de s'y rendre
+ensemble n'a aucun sens, et le covoiturage remonte ensuite une économie de
+kilomètres à la Statistik.
+
+**CAUSE, famille (ii) — une valeur lue À MOITIÉ.** Le filtre comparait la
+chaîne à **un seul** statut, `clean(e.status) === "Storniert"`, là où la règle
+métier existe, écrite et testée : `niemandVorOrt`.
+
+**BALAYAGE DU MOTIF, PAS DU FICHIER — et surtout : TRI.** `=== "Storniert"`
+apparaît **26 fois** dans le code. Elles ne posent pas toutes la même question,
+et le TEST 19 donne lui-même le critère : « **le Nachweis reste dû** ».
+
+| famille d'occurrences | décision |
+|---|---|
+| **six** lecteurs de la question « un trajet vers ce chantier » | **corrigées** |
+| le module **LN** (`logic.js`, `management.js`) | **intactes** — le Nachweis doit rester dû, le TEST l'exige |
+| la table des statuts (`lohn.js`), l'affichage, `niemandVorOrt` elle-même | intactes — ce ne sont pas des filtres métier |
+
+Les six corrigées : `baustellenMitBedarf` (le défaut mesuré) · les Einsätze du
+jour · les personnes d'une Baustelle · `fgAnalyse` · `nochGeplantNamen` — dont
+le commentaire dit « la cascade d'annulation doit voir **exactement la même
+chose** », alors qu'elle ne la voyait pas · et `Kraftstoff`, dont le commentaire
+promettait « storniert = storniert **dans toute l'app** » — ce qui n'était vrai
+que pour un statut sur quatre.
+
+**Banc à deux étages** `n186-bezahlter-ausfall-braucht-keine-fahrt.test.js`,
+9 mesures. **UNIT** : planifiée → proposée ; Storniert → rien (déjà juste) ;
+③ ⭐ Ausfall bezahlt → rien ; ④ les deux autres Ausfall aussi ; ⑤ `Problem` /
+`Kritisch` / `Erfolgreich` gardent leur covoiturage ; ⑥ le défaut rejoué.
+**KETTE** : ⑦ ⭐ sur **sept** statuts, `baustellenMitBedarf` et
+`nochGeplantNamen` doivent dire la **même** chose — proposer et maintenir ne
+peuvent pas diverger, sinon on propose ce qu'on s'apprête à défaire ; ⑧ le payé
+non tenu sort de la cascade ; ⑨ l'ordinaire y reste avec ses deux noms.
+
+**RE-MESURE après déploiement** (chunk `index-CXA28ZOp.js`, session conservée),
+**même jour, même statut** : plus aucune Baustelle proposée. **Non-régression à
+l'écran** : au 16.08, `T10-BAU-CONFIRM (2 👷)` reste proposé.
+
+Chaîne : lint EXIT=0 · vitest **447 fichiers / 7136 tests** EXIT=0 · build
+EXIT=0 · deploy EXIT=0 (Version `d5b65347`) · re-mesuré en prod.
+
+LEÇON 88 — **une comparaison de chaîne est une règle métier qui s'ignore.**
+`=== "Storniert"` se lit comme un détail technique ; c'est en fait la phrase
+« personne n'ira sur ce chantier », écrite à la main, au singulier, dans vingt-
+six endroits. Chaque fois qu'un statut se compare littéralement, il faut
+demander : **quelle question pose-t-on vraiment, et existe-t-il déjà une
+fonction qui y répond ?**
+
+LEÇON 89 — **la spec elle-même dit où NE PAS balayer.** « Le Nachweis reste dû »
+n'était pas une clause à vérifier, c'était la borne du correctif : elle m'a
+empêché d'unifier six occurrences de plus et de casser une règle juste. Lire la
+spec en entier AVANT le balayage, pas seulement la clause qui a échoué.
