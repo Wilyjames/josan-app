@@ -450,6 +450,31 @@ export function noteStufe(note){if(note==null||note==="")return null;
 // ============================================================
 export const geplanteSchicht=(e)=>!!(e&&((e.wirk&&e.wirk.zaehlt)||e.unbestaetigt));
 
+// ============================================================
+//  TEST 17 · DEFAUT n°185 — « PERSONNE N EST ALLE SUR PLACE ».
+//
+//  Le besoin en LITS comptait deux personnes sur une Schicht ANNULEE.
+//  Mesure differentielle du 16.08, ecran Unterkunft > Baustellen, la meme
+//  ligne dans les deux etats :
+//      Schicht planifiee : P-TEST17-STORNO  2  0  2  0  13  ADRESSEN PRUEFEN
+//      Schicht STORNIERT : P-TEST17-STORNO  2  0  2  0  13  ADRESSEN PRUEFEN
+//  Identique. Le statut n etait pas lu du tout.
+//
+//  ATTENTION AU CHOIX DE LA REGLE : `statusWirkung(...).zaehlt` ne convient
+//  PAS ici — il rend TRUE pour « Ausfallschicht bezahlt ». La Schicht est
+//  payee, mais personne n a dormi la-bas. C est exactement ce que le module
+//  Materiel avait deja compris et ecrit dans `keinMaterialAusgang` :
+//  « vaut pour TOUS les Ausfall, y compris BEZAHLT ».
+//
+//  La regle vit donc ici, une seule fois, sous son nom metier ; le materiel
+//  y delegue. Meme question, meme reponse : la personne est-elle allee sur
+//  le chantier ?
+// ============================================================
+export const niemandVorOrt=(dayStatus)=>{
+  const s=clean(dayStatus);
+  if(!s)return false;
+  return s==="Storniert"||/^Ausfallschicht/i.test(s);};
+
 // ---------- Ruhezeit-Radar (V11): < 11 h zwischen Schichtende und nächstem Beginn ----------
 export function ruheVerstoesse(data,fromD,toD){
   const out=[];const byName={};

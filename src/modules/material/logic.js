@@ -23,7 +23,7 @@
 // ============================================================
 import { revDate, dayDate, isoDay } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
-import { MAT_STATUS } from "../../lib/woche.js";
+import { MAT_STATUS, niemandVorOrt } from "../../lib/woche.js";
 import { statusWirkung } from "../../lib/lohn.js";
 import { periodenKey, periodenLabel } from "../kraftstoff/logic.js";
 export { periodenKey, periodenLabel };
@@ -1045,11 +1045,10 @@ export function materialWochenBericht(inventar, bewegungen, { vonIso = null, bis
  *  sortie du matériel doit être ANNULÉE » — et storniert de même. Le critère
  *  vaut pour TOUS les Ausfall, y compris BEZAHLT : la Schicht est payée, mais
  *  personne n'est allé sur le chantier, donc aucun matériel n'en sort. */
-export const keinMaterialAusgang = (dayStatus) => {
-  const s = clean(dayStatus);
-  if (!s) return false;
-  return s === "Storniert" || /^Ausfallschicht/i.test(s);
-};
+// n°185 — la regle vit desormais dans woche.js sous son nom metier
+// (`niemandVorOrt`) : la meme question se pose pour le materiel ET pour les
+// lits. Meme comportement, une seule definition.
+export const keinMaterialAusgang = (dayStatus) => niemandVorOrt(dayStatus);
 
 export function stornoMaterial(verlauf) {
   return (verlauf || []).filter((v) => keinMaterialAusgang(v.dayStatus));

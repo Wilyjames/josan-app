@@ -16,6 +16,7 @@ import { unterkunftRepository, unterkunftZuordnungRepository,
   unterkunftVertragRepository, unterkunftZahlungRepository,
   unterkunftRegelnRepository, UNTERKUNFT_QK } from "../repository.js";
 import { REGELN_STANDARD } from "../logic.js";
+import { niemandVorOrt } from "../../../lib/woche.js";
 import UnterkunftUebersicht from "./UnterkunftUebersicht.jsx";
 import UnterkunftHaeuser from "./UnterkunftHaeuser.jsx";
 import UnterkunftZuordnungen from "./UnterkunftZuordnungen.jsx";
@@ -50,6 +51,12 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
         for (let d = 0; d < 7; d++) {
           const titel = (b.titles && b.titles[d]) || "";
           if (!titel) continue;
+          // n°185 — un lit ne se reserve pas pour un jour ou personne n ira.
+          // Cette boucle lisait le plan sans jamais regarder le statut du
+          // jour : une Schicht STORNIERT comptait encore ses gens dans
+          // « BEDARF JE BAUSTELLE ». Mesure : 2 personnes annoncees comme
+          // ayant besoin d un lit sur une journee annulee.
+          if (niemandVorOrt((b.days && b.days[d] && b.days[d].status) || "")) continue;
           for (const p of b.pers || []) {
             const pd = p.perDay && p.perDay[d];
             const name = pd && (pd.abgerechnet || pd.gemeldet);

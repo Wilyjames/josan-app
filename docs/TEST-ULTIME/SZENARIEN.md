@@ -3800,3 +3800,87 @@ dans ces listes. Ce n'est pas forcément faux — un chantier reste un objet, et
 un seul jour annulé n'annule pas le chantier — mais il faut mesurer ce que ça
 donne à l'écran avant de trancher. **Non établi : je ne l'écris pas comme un
 défaut.**
+
+---
+
+## DÉFAUT n°185 — **CLOS** · 2026-08-16 · « le besoin en lits comptait une journée annulée »
+
+**TEST 17, point ⑧ — Unterkunft.** Écran `Unterkunft › 🏗 Baustellen`, bloc
+`BEDARF JE BAUSTELLE (13)`. Mesure **différentielle** (P5) sur la même ligne,
+dans les deux états de la Schicht du mercredi 19.08 (deux personnes) :
+
+    Schicht planifiée : P-TEST17-STORNO  2  0  2  0  13  ADRESSEN PRÜFEN
+    Schicht STORNIERT : P-TEST17-STORNO  2  0  2  0  13  ADRESSEN PRÜFEN
+
+Mot pour mot identique, compteur de chantiers à (13) dans les deux cas. Deux
+personnes annoncées comme ayant besoin d'un lit pour une journée qui n'a pas
+lieu — et c'est sur ce tableau qu'on réserve.
+
+**CAUSE, famille (ii) — une valeur que personne ne lit.** `planEintraege`
+(`UnterkunftBereich`) parcourt semaines → blocs → jours → personnes et ne
+regarde **jamais** `b.days[d].status`. Même geste que le n°182 sur le matériel :
+une boucle maison sur le plan, aveugle au statut.
+
+**LE CHOIX DE LA RÈGLE EST LE CŒUR DU CORRECTIF.** `statusWirkung(...).zaehlt`
+ne convient **pas** : il rend `true` pour « Ausfallschicht bezahlt ». La Schicht
+est payée — mais personne n'a dormi là-bas. Le module Matériel avait déjà
+tranché cette question exacte et l'avait écrit :
+
+> « vaut pour TOUS les Ausfall, y compris BEZAHLT : la Schicht est payée, mais
+> personne n'est allé sur le chantier, donc aucun matériel n'en sort. »
+
+**DÉDUPLICATION, cette fois pour de bon.** La règle vit désormais dans
+`woche.js` sous son nom métier — `niemandVorOrt(dayStatus)` — et
+`keinMaterialAusgang` y **délègue**. Même question, même réponse, une seule
+définition. C'est la **cinquième** fois de la campagne que deux lecteurs de la
+même donnée divergent (n°177, n°180, n°182, n°183, n°185) ; c'est la première
+où la règle est ramenée à un seul endroit au lieu d'être recopiée.
+
+**DECISION** — pourquoi déléguer ici et pas au n°182 : là-bas, les deux
+formulations locales filtraient **plus large** que la fonction canonique et les
+unifier aurait resserré une garde. Ici les deux définitions sont **identiques
+caractère pour caractère** ; la délégation ne change aucun comportement, et le
+banc ⑨ le vérifie sur les huit statuts.
+
+**Banc à deux étages** `n185-kein-bett-fuer-einen-tag-ohne-einsatz.test.js`,
+10 mesures. **UNIT** : ce que la règle refuse de confondre, dont ③ ⭐ le piège
+« Ausfall bezahlt » — payée ne veut pas dire présente — et ④ un statut inconnu
+qui n'invente aucune absence. **KETTE** : ⑤ le défaut rejoué ; ⑥ planifiée →
+deux lits à examiner ; ⑦ ⭐ annulée → plus personne ; ⑧ ⭐ « Ausfall bezahlt » ne
+réserve pas de lit ; ⑨ ⭐ **la délégation n'a rien changé au module Matériel**,
+vérifié statut par statut, sinon le n°182 régresserait en silence ; ⑩ le tri du
+matériel tient toujours bout à bout.
+
+**RE-MESURE après déploiement** (chunk `index-2SYbRkAk.js`, session conservée),
+**même écran, même ligne, les deux états rejoués** :
+
+    AVANT correctif · planifiée  : P-TEST17-STORNO 2 0 2 0 13 …   BEDARF (13)
+    AVANT correctif · STORNIERT  : P-TEST17-STORNO 2 0 2 0 13 …   BEDARF (13)
+
+    APRÈS correctif · planifiée  : P-TEST17-STORNO 2 0 2 0 13 …   BEDARF (8)
+    APRÈS correctif · STORNIERT  : (ligne absente)                BEDARF (7)
+
+Trois choses se lisent d'un coup :
+* la Schicht **planifiée** compte toujours ses deux personnes — **aucune
+  régression** sur le cas normal ;
+* la Schicht **annulée** quitte le tableau ;
+* et le compteur global tombe de **13 à 8** : cinq autres chantiers, dont
+  toutes les Schichten étaient déjà annulées, ne réclamaient plus de lits non
+  plus. Le défaut ne concernait donc pas seulement mon chantier de test — il
+  gonflait le besoin en lits de toute la base.
+
+Chaîne : lint EXIT=0 · vitest **446 fichiers / 7127 tests** EXIT=0 · build
+EXIT=0 · deploy EXIT=0 (Version `79b03ccf`) · re-mesuré en prod.
+
+LEÇON 85 — **la même question posée par deux modules mérite une seule
+réponse, écrite une seule fois.** « La personne est-elle allée sur le
+chantier ? » vaut pour une caisse de matériel comme pour un lit. Le module
+Matériel l'avait tranchée en août, en toutes lettres, y compris le cas
+retors (« Ausfall BEZAHLT compte pour la paie, pas pour la présence ») — et
+le module Unterkunft ne le savait pas. Chercher la question AVANT d'écrire la
+règle : quelqu'un l'a peut-être déjà résolue mieux.
+
+LEÇON 86 — **un correctif mesuré sur un seul objet cache son ampleur.** Je
+cherchais l'effet sur ma Schicht de test ; le compteur global est passé de 13
+à 8. Toujours relever le TOTAL à côté de la ligne : c'est lui qui dit si l'on
+vient de réparer un cas ou une famille.
