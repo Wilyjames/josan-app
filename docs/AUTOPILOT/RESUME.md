@@ -72,6 +72,46 @@ Re-mesure, chunk `index-C8yCsupq.js`, trois lignes consecutives :
 
 Zero chaine d UI nouvelle. Lint 0, suite **459 fichiers / 7290 tests** verts.
 
+## ✅ I3 — TERRAIN RENDU (16.08 ~21h25). Profil de travail = **Administrator**.
+
+Correction utile pour la suite : la vue salarie ne passe **PAS** par « Profil
+wechseln » (qui ne liste que les 14 profils Disposition) mais par
+**Menu > MITARBEITER-ANSICHT**, un groupe **replie** a deplier (piege APP_TRAPS
+des sections de tiroir). C est une **VUE**, pas un changement de profil — le
+profil Administrator n a jamais bouge. Retour par `navigate` sur la cible.
+
+## ✅ TEST 30 — clauses « reception » et « reponse » : PASS-JOUE
+
+Vue `T4-MA-STORNO` > `Chat` > `Disposition` :
+
+    📄 LN fehlt: P-TEST17-STORNO · 20.08.26 — bitte den Leistungsnachweis
+       in der App hochladen. Danke!     Disposition · LN · 16.08., 21:03
+
+Chantier, date, expediteur, theme `LN`, horodatage. Et sur la carte de la
+Schicht du 20.08 (onglet `Plan`) : `📄 LN: fehlt | hochladen | digital erfasst ✓`
+— la voie de reponse existe depuis le profil du salarie. **Wortlaut §16 servi
+des deux cotes.**
+
+## ⚠⚠ A FAIRE EN PREMIER — candidat **n199**, LE CAS QUI SEPARE
+
+**Anomalie mesuree** : trois envois ont vise `T4-MA-STORNO` (unitaire 21:03,
+groupees 21:05 et 21:12). Sa boite n en contient que **DEUX** — 21:03 et 21:05.
+**Le 21:12 n est pas arrive**, alors que sa trace affirme
+`3× · P-TEST17-STORNO, T18-BAU-NACH-KRANK · → T4-MA-STORNO, T14-MA-B, T14-MA-C`.
+Un journal qui declare un envoi non delivre est PIRE qu un journal muet.
+
+**HYPOTHESE NON ETABLIE (P4)** : `sendMitteilung` lit `msgs` depuis
+`ref.current` puis fait `setMsgs([...M, ...add])`. Dans la boucle de `anmahnen`,
+chaque tour relit le MEME tableau perime — le dernier `setMsgs` ecraserait les
+precedents. Piege APP_TRAPS « react writes: two synchronous writes collapse ».
+
+**LE CAS QUI SEPARE — a jouer AVANT toute correction** : Menu >
+Mitarbeiter-Ansicht (deplier) > **`T14-MA-C`** > `Chat` > `Disposition`.
+· UN seul message, horodate **21:12** -> l hypothese tient ; `anzahl` compte des
+  envois qui n existent pas.
+· DEUX messages (21:05 ET 21:12) -> l hypothese tombe, chercher ailleurs.
+Tant que ce cas n est pas joue : **rien n est corrige, rien n est affirme.**
+
 ## PROCHAIN GESTE — clore le TEST 30
 
 Il reste, dans l ecran Leistungsnachweise :

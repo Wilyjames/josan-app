@@ -5997,6 +5997,67 @@ Banc `n198-die-sammelmahnung-nannte-nichts` : **11 cas, deux étages**.
 **P-\* AJOUTÉS** : 2 relances groupées + 1 unitaire envoyées à `T4-MA-STORNO`,
 `T14-MA-B`, `T14-MA-C` (Mitteilungen in-app, comptes de test uniquement).
 
+### TEST 30, clauses « réception » et « réponse » — **PASS-JOUÉ**
+
+**Chemin corrigé** : la vue salarié ne passe **pas** par « Profil wechseln »
+(qui ne liste que les 14 profils Disposition) mais par **Menu > MITARBEITER-
+ANSICHT**, un groupe **replié** qu'il faut déplier — le piège APP_TRAPS des
+sections de tiroir à `max-height:0`. C'est une **vue**, pas un changement de
+profil : le profil Administrator n'a jamais bougé.
+
+*Profil de travail* : le repo l'a tranché — `RESUME.md` l'enregistrait comme
+**Administrator**. Restauré et vérifié après coup (I3).
+
+**RÉCEPTION — la réclamation arrive nommée et traçable.** Vue `T4-MA-STORNO` >
+onglet `Chat` > sous-onglet `Disposition` :
+
+    📄 LN fehlt: P-TEST17-STORNO · 20.08.26 — bitte den Leistungsnachweis
+       in der App hochladen. Danke!
+    Disposition · LN · 16.08., 21:03
+    (idem à 21:05)
+
+Elle porte **le chantier**, **la date de la Schicht**, **l'expéditeur**, **le
+thème `LN`** et **l'horodatage**. Le pied de l'écran explique même le routage
+des réponses : « Das Thema steuert, wer antwortet ». **Wortlaut §16, première
+moitié : servie.**
+
+**RÉPONSE — la voie existe depuis le profil du salarié.** Sur la carte de la
+Schicht du 20.08, dans l'onglet `Plan` :
+
+    📄 LN:  fehlt  |  hochladen  |  digital erfasst ✓
+
+Le salarié voit que le LN manque et peut le déposer sans quitter son profil.
+**Wortlaut §16, seconde moitié : servie.**
+
+### ⚠ ANOMALIE MESURÉE, CAUSE NON ÉTABLIE — candidat **n°199**
+
+Trois envois ont visé `T4-MA-STORNO` ce soir : l'unitaire **21:03**, la relance
+groupée **21:05**, la relance groupée **21:12**. Sa boîte n'en contient que
+**DEUX** : 21:03 et 21:05. **Le message de 21:12 n'est pas arrivé** — alors que
+la trace de 21:12 affirme, noir sur blanc :
+
+    3× · P-TEST17-STORNO, T18-BAU-NACH-KRANK · → T4-MA-STORNO, T14-MA-B, T14-MA-C
+
+Un journal qui déclare un envoi non délivré est plus grave qu'un journal muet :
+le muet fait chercher, le faux fait croire.
+
+**HYPOTHÈSE, explicitement NON ÉTABLIE (P4).** `sendMitteilung` lit `msgs`
+depuis `ref.current` puis appelle `setMsgs([...M, ...add])`. Dans la boucle de
+`anmahnen`, chaque itération relit **le même tableau périmé** : le dernier
+`setMsgs` écraserait les écritures précédentes. C'est exactement le piège
+APP_TRAPS « *react writes: two synchronous writes collapse* ». Cela expliquerait
+que 21:05 (où `P-TEST17-STORNO` aurait été traité en dernier) ait survécu et que
+21:12 (où `T18-BAU-NACH-KRANK` l'aurait été) ait effacé les deux autres.
+
+**LE CAS QUI SÉPARE — à jouer avant toute correction** : ouvrir la boîte de
+`T14-MA-C` (Menu > Mitarbeiter-Ansicht > T14-MA-C > Chat > Disposition).
+· S'il n'a **qu'un seul** message, horodaté **21:12** → l'hypothèse tient : la
+  boucle ne garde que la dernière écriture, et `anzahl` compte des envois qui
+  n'existent pas.
+· S'il en a **deux** (21:05 **et** 21:12) → l'hypothèse tombe, et l'absence du
+  21:12 chez `T4-MA-STORNO` a une autre cause, à chercher.
+Tant que ce cas n'est pas joué, **rien n'est corrigé et rien n'est affirmé**.
+
 **À REJOUER dès que le panneau est affiché** *(réserve levée — fait ci-dessus)* :
 Leistungsnachweise > KW 34 >
 « Ohne LN (Zeitraum) ». Attendu sur les quatre boxes —
