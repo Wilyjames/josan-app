@@ -54,7 +54,7 @@ describe("stellungnahme : nommer quelqu'un ne le punit plus", () => {
   it("la décision humaine — et elle seule — baisse la note", async () => {
     const s = await notationRepository.stellungnahmeSpeichern({ baustelle: "B", betreff: "X", verursacher: ["m1"] });
     await notationRepository.schuldEntscheiden({ id: s.id, mitarbeiterId: "m1",
-      entscheidung: "verschuldet", entschiedenVon: "gf" });
+      entscheidung: "verschuldet", begruendung: "Verstoss eingeraeumt", entschiedenVon: "gf" });
     const { bewertungEreignisse } = await notationRepository.uebersicht();
     expect(notationFuerMa(bewertungEreignisse, "m1").gesamt).toBe(95); // -5
   });

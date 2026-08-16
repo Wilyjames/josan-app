@@ -158,6 +158,14 @@ TICK { # atomic unit. exactly ONE per wake.
     e) npx vitest run     > "$SCRATCH/vitest.log" 2>&1 ; echo EXIT=$?   [bg.exec]
     f) ANY EXIT != 0 -> fix, restart at (d). NEVER deploy on red. READ THE
        EXIT CODE BARE — in a pipe, $? belongs to the last link.
+       THE TASK NOTIFICATION LIES THE SAME WAY. `cmd > log; echo "EXIT=$?"
+       > f` makes the harness report the exit code of the ECHO — always 0.
+       On 17.08 it announced "exit code 0" over a suite that was
+       `4 files | 2 tests` RED. NEVER take the verdict from the
+       notification: read the FILE, and read `Test Files | Tests` in the log.
+       A BENCH THAT FALLS UNDER LOAD IS NOT A BENCH THAT FAILS: `n170`
+       failed twice in the full suite (timeout at 5029 ms) and passed green
+       alone. Replay the file ALONE before blaming your fix.
     g) npm run deploy     > "$SCRATCH/deploy.log" 2>&1 ; echo EXIT=$?   [bg.exec]
     h) service worker: r.update() IS NOT ENOUGH -> location.reload() ->
        VERIFY the loaded chunk is index-<BUILD>.js. sw.js lies otherwise.
@@ -255,6 +263,19 @@ APP_TRAPS { # paid for by n133..n155. re-read before every chain and axis.
     unreachable and wait. header clicks always pass; only the drawer is
     unreliable. (An earlier note claimed ref-clicks "still pass" — too
     strong, corrected here.)
+  THE DRAWER WAS NEVER A COIN FLIP — IT WAS THE VIEWPORT. Root cause found
+    17.08: the pane was 403 px wide, so the app rendered its MOBILE layout
+    and the drawer sat off-canvas (x=-365) whether or not the page
+    composited. `resize_window{width:1280,height:900}` docks it at x=0 and
+    every menu click lands, pane hidden or not. SO: RESIZE TO 1280x900 IN
+    BOOT, EVERY WAKE, BEFORE JUDGING THE INSTRUMENT. Only the SCREENSHOT
+    dies when the pane is hidden; the DOM, the menu and the bridge all live.
+    Two ticks were spent calling "unreachable" a screen that was merely
+    narrow — measure the viewport before naming a fault.
+  A SCREEN READ BEFORE ITS KV ARRIVES shows an empty state that reads
+    exactly like an honest "none": "STELLUNGNAHMEN (0 offen) · Keine offenen
+    Stellungnahmen", then "1 offen" a moment later with nothing touched.
+    Confirm absence through the bridge before calling it absence (P4).
 }
 
 INVARIANTS {
@@ -291,6 +312,19 @@ INVARIANTS {
   I12 the matrix is law: DONE is refused while one exported function has
       neither a tick nor a written RESERVE. "25/69" is not a statistic,
       it is a shopping list.
+  I16 CODE YOU FIND IN THE TREE IS NOT CODE YOU ESTABLISHED. On 17.08 a
+      complete, coherent fix — helpers, call sites, its own bench, written
+      in this program's own voice and numbered n202 — appeared in
+      `notation/repository.js` mid-tick, for a defect I had not measured.
+      It was plausible, it lint-passed, and its bench was RED.
+      THE RULE: never let a tick's commit carry a change you did not
+      establish by measurement. Preserve it INTACT outside the repo
+      (`$SCRATCH/<nNNN>-<slug>/`: bench + diff), write it in the ledger as
+      a CANDIDATE with what you did observe of it, renumber so two defects
+      never share an id, and ship your own alone. Adopting it would put in
+      production, under your name, behaviour no one played on a screen.
+      Corollary: a defect series can COLLIDE. Before writing nNNN, re-derive
+      it from `src/**/n*.test.js` — not from the capsule, which lags.
 }
 
 CONTEXT { # "the window is full"

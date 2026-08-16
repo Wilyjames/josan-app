@@ -6648,3 +6648,221 @@ son délai · l'effet de la note sur l'assistant de planification.
 Verursacher `T4-MA-STORNO`, Schuldfrage remise à OFFEN. **Conservée
 volontairement** : la clause « Stellungnahme demandée à l'intéressé » du
 prochain tick a besoin d'une Stellungnahme vivante.
+
+---
+
+## TEST 31 (suite) — LES CLAUSES DE LA SCHULDFRAGE, JOUÉES · défaut n°203
+
+Écran `Notation & Stellungnahme`, production, profil **Administrator**,
+chunk `index-De7v_4V-.js`, sur **`T4-MA-STORNO`** uniquement (I2).
+
+### ✅ « NOMMER N'EST PAS CONDAMNER » — PASS-JOUÉ, en différentiel (P5)
+
+| | STELLUNGNAHMEN | GESAMT (T4-MA-STORNO) | événements |
+|---|---|---|---|
+| avant l'enregistrement | 1 offen | **95** | 4 (tous `manuell`) |
+| après (T4-MA-STORNO nommé Verursacher) | 2 offen | **95** | **4**, aucune source `stellungnahme` |
+
+Nommer quelqu'un ne lui coûte pas un point. Vérifié aux deux bouts (P8) :
+l'écran ET l'état lu par le pont de l'app.
+
+### ✅ LA DÉCISION MANUELLE ET SA RÉVERSIBILITÉ — PASS-JOUÉ
+
+`⚖ Schuldfrage entscheiden` → `⚠ Verschulden festgestellt` :
+**95 → 90**, poste `STELLUNGNAHME: -5` apparu à l'écran (le gain du n°200),
+badge `📝 1`, `4 → 5` événements.
+`↺ Entscheidung zurücknehmen` :
+**90 → 95**, le poste disparaît, `5 → 4`, statut de nouveau `offen`.
+**Non-régression d'écran** : `T14-MA-B` et `T14-MA-C` restent à `95` pendant
+les deux bascules.
+
+### ❌ DÉFAUT n°203 — LA FAUTE SE CONSTATAIT SANS DIRE POURQUOI
+
+En jouant la décision, j'ai laissé le champ `Begründung` **vide**. La
+sanction est passée. Mesuré au pont :
+`schuldfrage["74mhuf0"] = {status:"verschuldet", begruendung:null}` — et la
+carte affichait `(master, 17.08.26)` : l'auteur, la date, **pas le motif**.
+
+**CE QUE DIT LE WORTLAUT**, n°117 (`ANFORDERUNGEN-WORTLAUT.md:1447`), mot
+pour mot :
+
+> « Verschulden festgestellt » (−5, **avec motif**, auteur et date)
+
+**CAUSE — famille (iii), LE DÉCLENCHEUR MANQUANT.** La règle est écrite, le
+champ est à l'écran, la valeur est stockée, et elle est même affichée quand
+elle existe (`SchuldZeile`, `stand.begruendung && …`). Simplement, **rien ne
+la réclamait**. La maison a pourtant sa convention trois lignes plus loin :
+`stellungnahmeSpeichern` appelle `stellungnahmeFehler`, `regelnSpeichern`
+appelle `regelnFehler`. `schuldEntscheiden` n'appelait personne.
+
+**BALAYAGE DE FAMILLE — deuxième occurrence, même commit** : le motif ne
+voyageait pas jusqu'à l'ÉVÉNEMENT. `verursacherEreignis` posait un `notiz`
+figé, « Verschulden festgestellt (Stellungnahme) ». La décision était donc
+motivée sur l'écran de la Stellungnahme et **muette partout où la note se lit
+vraiment** — c'est-à-dire là où l'explication sert (n°200). Corrigé : le
+motif entre dans le `notiz`, avec l'ancien libellé conservé en repli pour les
+données déjà écrites.
+
+### ▶ CANDIDAT n°204 — LES CLOCHES DU RETOUR, ÉCRIT NON CONVERTI
+
+Observé dans le même tick, au pont de l'app : la notification
+`stellungnahme-entschieden:466ad3f6…:74mhuf0` (« Stellungnahme
+abgeschlossen ») **survivait au retrait de la décision** — le salarié gardait
+« affaire close » sur un dossier que la Disposition affichait `offen`. La
+maison écrit pourtant déjà la règle, dans son propre commentaire : « une
+notification qui reste après coup fait douter de toutes les autres ». Elle ne
+l'applique qu'aux chemins ALLER ; les chemins de RETOUR — reprendre une
+décision, retirer quelqu'un de la liste, supprimer l'affaire — la laissent.
+
+**NON CONVERTI, ET POURQUOI.** Un correctif complet s'est trouvé dans l'arbre
+de travail pendant ce tick (helpers `MELDUNG_BITTE`/`MELDUNG_ISSUE` + banc),
+sans que je l'aie établi ni mesuré à l'écran. Son banc sortait **rouge**
+(4 assertions, dont un `gesamt` attendu à 100 là où `notationFuerMa` rend
+`null` pour quelqu'un sans le moindre événement — la règle même du n°201).
+Je l'ai donc mis de côté INTACT plutôt que de l'embarquer :
+`$SCRATCH/n204-cloches/` (banc + diff). À instruire à son tour, par la
+mesure, pas par la reprise.
+
+**CE QUI N'EST PAS CORRIGÉ, ET C'EST VOULU — DÉCISION** : « kein
+Verschulden » et le retrait d'une décision **restent libres de motif**.
+Motif : on justifie une sanction, pas une innocence ; exiger un texte pour
+acquitter rendrait l'issue clémente plus coûteuse que l'autre, et la
+réversibilité — le cœur de la décision du 08.08 — se paierait d'un péage.
+Le banc mesure explicitement cette asymétrie, pour qu'on ne la « corrige »
+pas un jour par symétrie mal placée.
+
+**ORDRE DES REFUS** : la garde est posée **après** le contrôle d'identité,
+pour qu'« il n'est pas nommé » reste le premier motif de refus — un motif
+manquant n'a de sens que sur une affaire et une personne réelles.
+
+**BANC** `n203-die-schuld-wurde-ohne-grund-festgestellt.test.js`, deux
+étages. UNIT : la règle par sa surface, y compris le motif fait d'espaces et
+l'asymétrie sanction/acquittement. KETTE : le repository refuse **et ne
+laisse aucune trace** (ni étiquette, ni événement, ni point perdu — un refus
+qui laisserait une étiquette sans malus fabriquerait un `widerspruch`), puis
+le motif traverse jusqu'au `notiz` de l'événement et ressort par
+`schuldStand` — une assertion dans chaque sens.
+
+**I6** : une chaîne allemande nouvelle,
+« Ohne Begründung kann kein Verschulden festgestellt werden », livrée avec
+ses 5 traductions.
+
+**TESTS EXISTANTS CORRIGÉS, PAS AFFAIBLIS** : huit appels condamnaient sans
+motif — ils encodaient l'ancien comportement. Ils reçoivent le motif que le
+Wortlaut exige ; ce qu'ils mesurent (le malus, le barème, l'idempotence) est
+inchangé.
+
+### ⚠ LEÇON D'INSTRUMENT — « exit 0 » MENTAIT, ET J'AI FAILLI DÉPLOYER DESSUS
+
+`npx vitest run > log 2>&1; echo "EXIT=$?" > exit.txt` : la notification de
+tâche annonce le code de sortie de la **commande entière**, donc celui du
+`echo` — **toujours 0**. La suite était ROUGE (`4 fichiers | 2 tests`) et le
+harnais disait « exit code 0 ». C'est exactement le défaut du 12.08 qui avait
+envoyé un build rouge en production, sous une autre forme.
+**RÈGLE** : ne jamais lire le code de sortie dans la notification. Lire le
+FICHIER `exit.txt`, et lire aussi `Test Files | Tests` du log.
+
+### ⚠ LEÇON — UN BANC QUI TOMBE SOUS CHARGE N'EST PAS UN BANC QUI ÉCHOUE
+
+`n170` sortait 2 échecs dans la suite complète (dépassement à 5 029 ms, puis
+une date fausse par contagion) et passe **vert en isolation**, avec ses 122
+voisins. Avant d'accuser un correctif, rejouer le banc SEUL : la différence
+entre « faux » et « trop lent » ne se lit pas dans la ligne rouge.
+
+### ▶ n202 — ÉTABLI À L'ÉCRAN, NON CONVERTI : le chemin de retour laisse les cloches debout
+
+**MESURE (production, 17.08, deux écrans de la MÊME app, à la même minute)** :
+
+    boîte de T4-MA-STORNO   « 2× Stellungnahme abgeschlossen »
+    écran Disposition       « STELLUNGNAHMEN (2 offen) »
+                            « ⚖ 2 SCHULDFRAGE(N) ZU ENTSCHEIDEN »
+
+On dit à quelqu'un que le reproche est **réglé** pendant qu'il est **rouvert**.
+Et sa demande d'explication, retirée au moment de la décision, n'est jamais
+ré-émise : il n'est plus accusé de rien, ni invité à dire quoi que ce soit.
+Aucune « Stellungnahme erbeten » ne subsiste dans sa boîte — vérifié.
+
+**CAUSE — famille (iii), trois occurrences, toutes du chemin de RETOUR** :
+1. `schuldEntscheiden` — les DEUX blocs sont gardés par
+   `if (entscheidung !== "offen")`, donc reprendre une décision ne retire pas
+   l'avis « affaire close » et ne redemande pas la version ;
+2. `stellungnahmeLoeschen` — supprime l'affaire et son malus, laisse les deux
+   cloches : réclamer sa version d'un incident qui n'existe plus ;
+3. `stellungnahmeSpeichern` — retirer quelqu'un de la liste fait tomber son
+   malus (déjà codé) mais lui laisse la convocation.
+
+**La maison écrivait DÉJÀ la règle, deux lignes au-dessus du défaut** :
+« Une notification qui reste après coup fait douter de toutes les autres. »
+Elle ne l'appliquait qu'à l'aller.
+
+**CORRECTIF ÉCRIT PUIS PERDU — dire ce qui s'est passé (I14).** Le correctif
+était écrit, linté (0) et sa suite lancée quand **un tick concurrent a écrasé
+`repository.js`** : mes trois blocs et le banc `n202-*.test.js` ont disparu du
+disque. Rien n'était commité, donc rien n'est à revert — mais rien n'est
+converti non plus. **Ce n'est ni un PASS ni un correctif : c'est un défaut
+établi qui attend d'être réécrit**, seul, sans tick concurrent.
+
+**LE CORRECTIF À RÉAPPLIQUER, en entier** : dériver les deux identifiants au
+même endroit — `MELDUNG_BITTE(stId,maId) = "stellungnahme:"+stId+":"+maId` et
+`MELDUNG_ISSUE(stId,maId) = "stellungnahme-entschieden:"+stId+":"+maId` — puis
+deux helpers, `bitteUmStellungnahme(st, maId)` (le `sende` déjà présent) et
+`zieheMeldungenZurueck(stId, maId)` (retire les DEUX). Ensuite :
+· `schuldEntscheiden` : branche `else` (entscheidung === "offen") →
+  `zieheMeldungenZurueck` puis `bitteUmStellungnahme` ;
+· `stellungnahmeLoeschen` : capturer l'affaire AVANT de la retirer, puis
+  `zieheMeldungenZurueck` pour chaque `verursacher` ;
+· `stellungnahmeSpeichern`, branche `alt` : pour chaque ancien verursacher
+  absent de `nochGenannt` → `zieheMeldungenZurueck`.
+Aucune chaîne allemande nouvelle (tout est réutilisé). Le banc doit asserter
+qu'AUCUN chiffre ne fuit vers le salarié (Wortlaut §32).
+
+### ⚠⚠ LEÇON D'INSTRUMENT — **un exit code 0 peut cacher un fichier de test tombé**
+
+    Test Files  1 failed | 463 passed (464)
+    Tests       7344 passed (7344)
+    [exited with code 0]
+
+Le fichier tombé était **mon propre banc** : le mock de `lib/storage.js`
+n'exportait ni `DEMO` ni `seriellesRepository`, donc le module ne s'importait
+pas et **aucun de ses tests n'a tourné**. Vitest a rendu **0**.
+**Si j'avais suivi la seule consigne « EXIT != 0 », j'aurais déployé un
+correctif JAMAIS TESTÉ sous un vert.**
+**RÈGLE NOUVELLE, à appliquer à chaque suite** : lire la ligne
+`Test Files` — un `N failed` s'y voit même quand le code de sortie est 0.
+
+### LEÇON — le banc a trouvé une règle que je ne connaissais pas
+
+En écrivant le banc n202, l'app a refusé ma décision :
+« **Ohne Begründung kann kein Verschulden festgestellt werden** ». Je supposais
+la décision libre ; elle exige un motif — même esprit que « un refus exige son
+motif » (09.08), cette fois du côté de **celui qui accuse**. Et `kein_verschulden`
+n'en exige pas : **disculper n'est pas accuser**. Bonne surprise : l'app était
+plus stricte que mon modèle. C'est l'objet du n203, écrit par un tick voisin.
+
+### ✅ n°203 — RE-MESURÉ EN PRODUCTION, chunk `index-C7BzTCEn.js`
+
+Deux rechargements, chunk vérifié contre `dist/assets/`. Différentiel joué à
+l'écran, sur `P-TEST31-BAUSTELLE` / `T4-MA-STORNO` :
+
+| geste | `⚠ Verschulden festgestellt` | `✓ kein Verschulden` |
+|---|---|---|
+| champ `Begründung` VIDE | **inactif**, infobulle « Ohne Begründung kann kein Verschulden festgestellt werden » | **actif** |
+| motif saisi | **actif** | actif |
+
+Sanction motivée jouée → la carte affiche exactement ce que le Wortlaut
+exige : `VERSCHULDEN FESTGESTELLT -5 — Warnweste lag im Fahrzeug (P-TEST31)
+(master, 17.08.26)` — **le motif, l'auteur, la date**. `GESAMT 95 → 90`.
+Événement en base : `notiz = "Verschulden festgestellt: Warnweste lag im
+Fahrzeug (P-TEST31)"` — le motif atteint bien l'événement (P8, deux bouts).
+**Non-régression d'écran** : `T14-MA-B` et `T14-MA-C` restent à `95`.
+Console sans erreur.
+
+**TERRAIN RENDU COMME TROUVÉ (I3)** : décision retirée, `GESAMT` de retour à
+`95`, 4 événements, Schuldfrage `offen`.
+
+**PIÈGE D'INSTRUMENT PAYÉ ICI** : saisir le motif puis cliquer en DEUX appels
+échoue — entre les deux, un re-rendu venu du KV remonte `SchuldZeile` et vide
+son état local ; le bouton redevient inactif et le clic tombe dans le vide,
+sans erreur. Saisir, attendre, relire le bouton et cliquer doivent tenir dans
+la MÊME évaluation. (Nuance de la règle « un geste par appel » : elle vaut
+pour MESURER ; pour AGIR sur un champ à état local, c'est l'inverse.)

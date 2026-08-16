@@ -205,7 +205,14 @@ function SchuldZeile({ stand, name, onEntscheiden }) {
         {offenForm && <>
           <input className="inp sm" placeholder={tt("Begründung")} value={grund}
             onChange={(e) => setGrund(e.target.value)} style={{ minWidth: 160 }} />
-          <button className="btn-ghost sm" onClick={() => { onEntscheiden("verschuldet", grund); setOffenForm(false); }}>
+          {/* n°203 — le motif AVANT la sanction (Wortlaut n°117 : « −5, avec
+              motif, auteur et date »). Le bouton reste inactif tant qu'il
+              manque, comme tout refus ailleurs dans l'app. L'acquittement,
+              lui, reste accessible : on motive une sanction, pas une
+              innocence — sinon la sortie clémente coûterait plus cher. */}
+          <button className="btn-ghost sm" disabled={!clean(grund)}
+            title={clean(grund) ? "" : tt("Ohne Begründung kann kein Verschulden festgestellt werden")}
+            onClick={() => { onEntscheiden("verschuldet", grund); setOffenForm(false); }}>
             ⚠ {tt("Verschulden festgestellt")}</button>
           <button className="btn-ghost sm" onClick={() => { onEntscheiden("kein_verschulden", grund); setOffenForm(false); }}>
             ✓ {tt("kein Verschulden")}</button>

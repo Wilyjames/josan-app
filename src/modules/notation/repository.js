@@ -11,7 +11,7 @@ import { notificationsRepository } from "../notifications/repository.js";
 import { clean } from "../../lib/format.js";
 import {
   stellungnahmeFehler, verursacherEreignis, puenktlichkeitDelta, SCHULD_STATUS,
-  regelnFehler, notationRegelnMitStandard,
+  regelnFehler, notationRegelnMitStandard, schuldEntscheidungFehler,
 } from "./logic.js";
 
 export const NOTATION_KEY = "state:notation";
@@ -192,6 +192,12 @@ const kv = {
     if (!s) throw new Error("Stellungnahme nicht gefunden");
     if (!(s.verursacher || []).includes(mitarbeiterId))
       throw new Error("Mitarbeiter ist in dieser Stellungnahme nicht genannt");
+    // n°203 — LA GARDE VIT ICI, pas seulement dans le bouton : un écran
+    // désactivé est une politesse, pas une règle. Placée APRÈS l'identité,
+    // pour qu'« il n'est pas nommé » reste le premier motif de refus — le
+    // motif manquant n'a de sens que sur une affaire et une personne réelles.
+    const fehler = schuldEntscheidungFehler({ entscheidung, begruendung });
+    if (fehler) throw new Error(fehler);
 
     const neu = { ...s, updatedAt: jetzt(), schuldfrage: { ...(s.schuldfrage || {}),
       [mitarbeiterId]: { status: entscheidung, begruendung: clean(begruendung) || null,
@@ -201,7 +207,7 @@ const kv = {
     const ohneMalus = S.bewertungEreignisse.filter((e) =>
       !(e.quelle === "stellungnahme" && e.refId === id && e.mitarbeiterId === mitarbeiterId));
     const bewertungEreignisse = entscheidung === "verschuldet"
-      ? [...ohneMalus, { id: uid(), ...verursacherEreignis(mitarbeiterId, id, S.regeln),
+      ? [...ohneMalus, { id: uid(), ...verursacherEreignis(mitarbeiterId, id, S.regeln, begruendung),
         erstelltVon: entschiedenVon || null, createdAt: jetzt() }]
       : ohneMalus;
 

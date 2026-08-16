@@ -42,7 +42,7 @@ describe("le barème, réglé par l'entreprise", () => {
     const s = await notationRepository.stellungnahmeSpeichern({
       baustelle: "B", betreff: "X", verursacher: ["m1"] });
     await notationRepository.schuldEntscheiden({ id: s.id, mitarbeiterId: "m1",
-      entscheidung: "verschuldet", entschiedenVon: "gf" });
+      entscheidung: "verschuldet", begruendung: "Verstoss eingeraeumt", entschiedenVon: "gf" });
     const { bewertungEreignisse } = await notationRepository.uebersicht();
     expect(bewertungEreignisse.find((e) => e.quelle === "stellungnahme").delta).toBe(-20);
   });
@@ -51,7 +51,7 @@ describe("le barème, réglé par l'entreprise", () => {
     const s = await notationRepository.stellungnahmeSpeichern({
       baustelle: "B", betreff: "X", verursacher: ["m1"] });
     await notationRepository.schuldEntscheiden({ id: s.id, mitarbeiterId: "m1",
-      entscheidung: "verschuldet", entschiedenVon: "gf" });
+      entscheidung: "verschuldet", begruendung: "Verstoss eingeraeumt", entschiedenVon: "gf" });
     await notationRepository.regelnSpeichern({ deltas: { stellungnahme: -40 } });
     const { bewertungEreignisse } = await notationRepository.uebersicht();
     expect(bewertungEreignisse.find((e) => e.quelle === "stellungnahme").delta,

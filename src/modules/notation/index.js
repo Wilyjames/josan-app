@@ -16,7 +16,7 @@ export {
   STELLUNGNAHME_STATUS, stellungnahmeFehler, offeneStellungnahmen,
   stellungnahmenFuerBaustelle, hatOffeneStellungnahme, verursacherFuerBaustelle,
   verursacherEreignis, notationFuerMa,
-  SCHULD_STATUS, SCHULD_WORT, schuldStand, offeneSchuldfragen,
+  SCHULD_STATUS, SCHULD_WORT, schuldStand, offeneSchuldfragen, schuldEntscheidungFehler,
   maStellungnahmeHinweise, hinweiseFuerPersonen,
   NOTATION_REGELN_STANDARD, notationRegelnMitStandard, regelnFehler,
   deltaFuer, objektivAktionen,

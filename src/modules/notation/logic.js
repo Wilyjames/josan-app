@@ -266,12 +266,17 @@ export function verursacherFuerBaustelle(stellungnahmen, baustelle) {
 /** Draft d'événement de notation — posé UNIQUEMENT par une décision
  *  humaine « verschuldet » (plus jamais par le seul fait d'être nommé).
  *  Le poids vient des règles réglées par l'entreprise. */
-export function verursacherEreignis(mitarbeiterId, stellungnahmeId, regeln) {
+export function verursacherEreignis(mitarbeiterId, stellungnahmeId, regeln, begruendung) {
+  // n°203 — LE MOTIF VOYAGE JUSQU'À L'ÉVÉNEMENT. Sans lui, l'explication de
+  // la note répétait « Verschulden festgestellt » sans jamais dire de quoi :
+  // la décision était motivée à l'écran de la Stellungnahme, et muette
+  // partout où la note se lit réellement.
+  const grund = clean(begruendung);
   return {
     mitarbeiterId, quelle: "stellungnahme",
     delta: deltaFuer("stellungnahme", regeln),
     refTabelle: "stellungnahmen", refId: stellungnahmeId,
-    notiz: "Verschulden festgestellt (Stellungnahme)",
+    notiz: grund ? "Verschulden festgestellt: " + grund : "Verschulden festgestellt (Stellungnahme)",
   };
 }
 
@@ -284,6 +289,25 @@ export const SCHULD_WORT = {
   verschuldet: "Verschulden festgestellt",
   kein_verschulden: "kein Verschulden",
 };
+
+/** null = valide, sinon le motif du refus — comme `stellungnahmeFehler` et
+ *  `regelnFehler`, la convention de la maison.
+ *
+ *  Wortlaut n°117 (08.08.2026), mot pour mot : « Verschulden festgestellt »
+ *  (−5, AVEC MOTIF, auteur et date). L'auteur et la date s'écrivaient tout
+ *  seuls ; le motif, lui, n'avait aucune garde — une note pouvait donc
+ *  descendre sans que rien ne dise pourquoi, ni au Mitarbeiter qui la subit,
+ *  ni à celui qui la relira dans six mois.
+ *
+ *  L'ACQUITTEMENT N'A RIEN À JUSTIFIER : on motive une sanction, pas une
+ *  innocence. Exiger un texte pour « kein Verschulden » rendrait l'issue
+ *  clémente plus coûteuse que l'autre — l'inverse de ce qu'on veut. */
+export function schuldEntscheidungFehler({ entscheidung, begruendung } = {}) {
+  if (!SCHULD_STATUS.includes(entscheidung)) return "Unbekannte Entscheidung";
+  if (entscheidung === "verschuldet" && !clean(begruendung))
+    return "Ohne Begründung kann kein Verschulden festgestellt werden";
+  return null;
+}
 
 /** Le malus posé pour ce MA sur cette Stellungnahme, ou null. C'est
  *  l'événement qui fait foi — pas le barème du jour : si le barème a changé

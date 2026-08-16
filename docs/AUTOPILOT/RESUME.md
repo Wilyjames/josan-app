@@ -2,97 +2,56 @@
 
 phase  : P1 (TESTS 1..100)
 cursor : **TEST 31 — NOTATION & STELLUNGNAHME : OUVERT**
-nextN  : **n201**
+nextN  : **n204**
 profil de travail : **Administrator** (rendu comme trouve, I3)
 
 > La capsule ne raconte pas l histoire : elle dit OU REPRENDRE.
 > L histoire est dans `docs/TEST-ULTIME/SZENARIEN.md` (ledger A), et lui seul.
-> Plafond 40 lignes — enfreint jusqu a **949 lignes** le 17.08 : 25k tokens
-> brules a chaque reveil. Ne jamais y re-empiler un recit.
+> Plafond 40 lignes. Ne jamais y re-empiler un recit.
 
-## ✅ n201 CLOS — PASS-JOUE (17.08 ~01h30, chunk `index-De7v_4V-.js`)
+## ✅ n203 CLOS — PASS-JOUE (17.08, chunk `index-C7BzTCEn.js`)
 
-La note objective se CALCULE enfin. Mesure d ecran, KW 34 :
-`T4-MA-STORNO` et `T14-MA-B` -> `OBJEKTIV 100 · Quote 100% (1/1)` ;
-`T14-MA-C` -> `OBJEKTIV 0 · Quote 0% (0/1)`, et l ecran `Bestaetigungen` de
-la meme semaine le disait deja : « 1 offen » (P8, deux bouts, memes chiffres).
-Regle du correctif : **un refus motive est une REPONSE**, seul le silence
-fait baisser le taux ; « aucune Schicht » rend `null`, jamais `0 %`.
-Aucun barème invente, aucune ecriture posee sur personne. Detail au ledger A.
+La faute ne se constate plus sans dire pourquoi. Ecran : motif vide -> bouton
+`⚠ Verschulden festgestellt` INACTIF ; `✓ kein Verschulden` reste actif (on
+motive une sanction, pas une innocence). Motif saisi -> la carte affiche
+`VERSCHULDEN FESTGESTELLT -5 — Warnweste lag im Fahrzeug (master, 17.08.26)`,
+`GESAMT 95 -> 90`, et le motif atteint le `notiz` de l evenement. Voisins a 95.
+Terrain rendu comme trouve (I3). Suite 463 fichiers / 7344 tests verts.
+Trois clauses du TEST 31 jouees au passage : nommer n est pas condamner
+(95 -> 95) · la decision manuelle · sa reversibilite. Detail au ledger A.
 
-## ✅ TEST 31 — trois clauses PASS-JOUE (17.08 ~01h50)
+## PROCHAIN GESTE APRES n203
 
-Differentiel a quatre mesures sur `T4-MA-STORNO` : **95** (depart) -> **95**
-(nomme : nommer ne condamne pas) -> **90** (Verschulden festgestellt, puce
-`STELLUNGNAHME: -5`) -> **95** (Entscheidung zurueckgenommen). Temoin
-`T14-MA-B` : 95 aux quatre. Detail au ledger A.
-
-## PROCHAIN GESTE — TEST 31, les deux clauses qui restent
-
-1. **La Stellungnahme demandee a l interesse, sa REPONSE, son DELAI.** La
-   Stellungnahme `P-TEST31-NOMMER` est VIVANTE en prod, statut `offen`,
-   Verursacher `T4-MA-STORNO`, Schuldfrage OFFEN — elle a ete gardee expres
-   pour ce tick. Chercher si l interesse est SOLLICITE (vue Mitarbeiter >
-   `T4-MA-STORNO` > Chat / notifications) et s il peut repondre.
-2. **L effet de la note sur l assistant de planification.**
+· **n204 candidat, ecrit non converti** : les cloches du RETOUR survivent au
+  retrait d une decision. Correctif tout fait mais ROUGE et non mesure, mis
+  de cote intact dans `$SCRATCH/n204-cloches/` — a instruire par la mesure.
+· TEST 31, clause restante : la **Stellungnahme demandee, sa reponse, son
+  delai**. La demande PART (notif `stellungnahme_offen`, cible `tab:"antr"`),
+  mais aucun module cote salarie ne porte de reponse ni de **Frist**. A JOUER
+  a l ecran (MITARBEITER-ANSICHT > Antraege) avant de le nommer (P4).
+· TEST 31, clause restante : l **effet de la note sur l assistant de
+  planification** (`hinweiseFuerPersonen`, `App.jsx:3154`).
 Sur qui : **`T4-MA-STORNO`** — jamais un vrai salarie (I2).
 
-## ⚠ LECON D INSTRUMENT DU 17.08 — viser par `ref`, pas par coordonnees
+## INSTRUMENT — TROIS PIEGES PAYES CE TICK
 
-Le clic par coordonnees a rate sa cible (rendu 578x870 contre viewport CSS
-1280x720, facteur 1,28) ; le meme clic par `ref` a porte du premier coup.
-Et DEUX fois dans le meme tick j ai cru l app fautive alors que ma LECTURE
-l etait : `get_page_text` ne montre jamais la valeur d un champ, et un select
-qui ne propose plus un nom prouve que ce nom est DEJA choisi.
-
-## ▶ CANDIDAT n202, ecrit non converti
-
-`AUTO_QUELLEN` se dit « calculees automatiquement, pas la main humaine » et
-contient `ln_verspaetung`, `tankbeleg_fehlt`, `dokument_verspaetung` — qui ne
-naissent QUE d un clic humain sur les boutons de la meme carte. Deux
-composantes sur cinq sont vraiment automatiques depuis le n201 ; trois se
-deguisent en telles.
-
-## RESTE DU TEST 31 (spec verbatim, `TEST-ULTIME-COMPLET.md:619`)
-
-ce que coute chaque manquement (ponctualite, absence, qualite) · la
-Stellungnahme demandee, sa reponse, son delai · **nommer n est pas condamner**
-(nommer quelqu un, verifier que sa note NE BOUGE PAS) · la decision manuelle et
-sa **reversibilite** (`bewertungZuruecknehmen`, `schuldEntscheiden`) · l effet
-de la note sur l assistant de planification.
-Sur qui : **`T4-MA-STORNO`** — jamais un vrai salarie (I2).
-
-## DEUX PIEGES PAYES, a relire avant de mesurer
-
-1. **`get_page_text` aplatit** : les boutons d action d une carte rendent
-   `{icone} {label} {delta}` et se lisent comme des puces de donnee. Confirmer
-   par `read_page` (role `button`) AVANT de juger un chiffre faux. Coute :
-   trois ticks sur une faute arithmetique qui n existait pas.
-2. **Le pont rend une ENVELOPPE** : `window.storage.get(k, true)` donne
-   `{value:"<json>", version, da}` -> `JSON.parse(w.value)`. Une sonde qui rend
-   « rien » se soupconne AVANT l app. `javascript_tool` passe de nouveau :
-   l ancienne reserve « refuse par le classificateur » est **LEVEE**.
-
-## INSTRUMENT — cinq pannes, cinq cures (identifier AVANT d agir)
-
-1 panneau affiche / entree morte -> `tabs_create`+`navigate` · 2 panneau masque
--> attendre (seule la CAPTURE meurt) · 3 « No preview is open » ->
-`preview_start{url}` · 4 ecran de connexion -> AUTH.HANDSHAKE, jamais un
-identifiant · 5 « Policy check unavailable » -> re-sonder au reveil.
-17.08 : panne 3 ; `preview_start` a rouvert, session intacte, capture OK.
-
-## OU SONT LES ECRANS
-
-Plan : Menu > PLANUNG > Wochenplan > selecteur KW.
-Vue salarie : Menu > bas de liste > **MITARBEITER-ANSICHT** (groupe REPLIE, a
-deplier ; liste a son propre ascenseur). C est une VUE, pas un changement de
-profil. Retour : `navigate(target)`.
+1. **`resize_window{width:1280,height:900}` AU BOOT.** Le panneau faisait
+   403 px : l app rendait sa mise en page MOBILE, tiroir hors ecran. A 1280
+   le tiroir est ancre et les clics de menu passent meme panneau masque. La
+   CAPTURE, elle, reste morte si le panneau est masque -> lire le DOM.
+2. **La notification de tache annonce le code de sortie du DERNIER maillon.**
+   `vitest ...; echo "EXIT=$?" > f` -> elle dit 0 meme si la suite est ROUGE.
+   Lire le FICHIER, et `Test Files | Tests` du log. A failli deployer rouge.
+3. **Un banc lent n est pas un banc faux** : `n170` echouait dans la suite
+   complete (5 029 ms) et passe vert en isolation. Rejouer SEUL avant
+   d accuser un correctif.
+4. **Un ecran lu AVANT que son KV arrive** montre un vide qui ressemble a une
+   reponse : « 0 offen » puis « 1 offen » sans rien toucher. Verifier au pont.
 
 ## P-* a nettoyer en fin de campagne (I4)
 
-`P-TEST31-NOMMER` (Stellungnahme offen, Verursacher T4-MA-STORNO, gardee
-pour la clause suivante) · `P-TEST17-STORNO` (KW 34, Mi storniert + Do) · `P-TEST17-MATERIAL` ·
-`P-TEST22-JAHRESWECHSEL` + semaine `KW 53 · 28.12-03.01.27` · Fuehrerschein
-`P-TEST17-FS-0001` sur `T4-MA-STORNO` · attribution `DA-AB 1100 →
-T4-MA-STORNO` · disponibilite `T4-MA-STORNO` 20.08 · `T4-MA-STORNO` marque
-« nicht durchgefuehrt » au 16.08 sur `T10-BAU-CONFIRM`.
+`P-TEST17-STORNO` (KW 34) · `P-TEST17-MATERIAL` · `P-TEST22-JAHRESWECHSEL`
++ semaine `KW 53` · Fuehrerschein `P-TEST17-FS-0001` · `DA-AB 1100 →
+T4-MA-STORNO` · disponibilite `T4-MA-STORNO` 20.08 · marque « nicht
+durchgefuehrt » 16.08 sur `T10-BAU-CONFIRM` · **Stellungnahmen
+`P-TEST31-NOMMER` et `P-TEST31-BAUSTELLE`** (+ leurs cloches).

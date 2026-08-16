@@ -86,7 +86,7 @@ describe("Schuldfrage — nommer n'est pas condamner", () => {
   it("REVENIR sur une décision rend les points", async () => {
     const s = await anlegen();
     await notationRepository.schuldEntscheiden({ id: s.id, mitarbeiterId: "m1",
-      entscheidung: "verschuldet", entschiedenVon: "gf" });
+      entscheidung: "verschuldet", begruendung: "Verstoss eingeraeumt", entschiedenVon: "gf" });
     expect(malus(await lade(), "m1", s.id)).toHaveLength(1);
     await notationRepository.schuldEntscheiden({ id: s.id, mitarbeiterId: "m1",
       entscheidung: "offen", begruendung: "neue Aussage", entschiedenVon: "gf" });
@@ -99,7 +99,7 @@ describe("Schuldfrage — nommer n'est pas condamner", () => {
     const s = await anlegen();
     for (let i = 0; i < 3; i++)
       await notationRepository.schuldEntscheiden({ id: s.id, mitarbeiterId: "m1",
-        entscheidung: "verschuldet", entschiedenVon: "gf" });
+        entscheidung: "verschuldet", begruendung: "Verstoss eingeraeumt", entschiedenVon: "gf" });
     expect(malus(await lade(), "m1", s.id)).toHaveLength(1);
   });
 
@@ -114,7 +114,7 @@ describe("Schuldfrage — nommer n'est pas condamner", () => {
   it("retirer quelqu'un de la liste efface son malus", async () => {
     const s = await anlegen();
     await notationRepository.schuldEntscheiden({ id: s.id, mitarbeiterId: "m1",
-      entscheidung: "verschuldet", entschiedenVon: "gf" });
+      entscheidung: "verschuldet", begruendung: "Verstoss eingeraeumt", entschiedenVon: "gf" });
     await notationRepository.stellungnahmeSpeichern({ id: s.id, baustelle: "Speyer Bf",
       betreff: "Warnkleidung nicht getragen", verursacher: ["m2"] });
     const S = await lade();
@@ -124,7 +124,7 @@ describe("Schuldfrage — nommer n'est pas condamner", () => {
   it("supprimer l'affaire efface le malus qu'elle avait posé", async () => {
     const s = await anlegen();
     await notationRepository.schuldEntscheiden({ id: s.id, mitarbeiterId: "m1",
-      entscheidung: "verschuldet", entschiedenVon: "gf" });
+      entscheidung: "verschuldet", begruendung: "Verstoss eingeraeumt", entschiedenVon: "gf" });
     await notationRepository.stellungnahmeLoeschen(s.id);
     const S = await lade();
     expect(S.bewertungEreignisse.filter((e) => e.quelle === "stellungnahme")).toEqual([]);
@@ -141,7 +141,7 @@ describe("Schuldfrage — nommer n'est pas condamner", () => {
   it("le Mitarbeiter apprend l'issue — jamais le chiffre", async () => {
     const s = await anlegen();
     await notationRepository.schuldEntscheiden({ id: s.id, mitarbeiterId: "m1",
-      entscheidung: "verschuldet", entschiedenVon: "gf" });
+      entscheidung: "verschuldet", begruendung: "Verstoss eingeraeumt", entschiedenVon: "gf" });
     const n = await notificationsRepository.list({ art: "ma", id: "m1" });
     const entschieden = n.find((x) => x.typ === "stellungnahme_entschieden");
     expect(entschieden).toBeTruthy();
