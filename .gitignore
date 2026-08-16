@@ -34,7 +34,3 @@ supabase/.branches/
 
 # Local working files (imports, generated inspection data, screenshots)
 tmp/
-# JOSAN AUTOPILOT v5 — local runtime only
-docs/AUTOPILOT/local/
-*.autopilot-worker.json
-*.autopilot-worker.err
