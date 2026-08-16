@@ -3925,3 +3925,74 @@ non-régression de n°184 (« aucun bouton » venait d'un sélecteur trop étroi
   plus un titre résiduel sur le lundi ;
 * `Führerschein P-TEST17-FS-0001` sur `T4-MA-STORNO` — numéro **inventé** ;
 * affectation véhicule `DA-AB 1100 → T4-MA-STORNO`, ouverte depuis le 16.08.
+
+---
+
+## TEST 18 — SCHICHT GELÖSCHT · **CLOS**
+
+Spec : « Supprime une Schicht. Vérifie la différence avec `Storniert` — ce qui
+disparaît, ce qui reste, ce qui est protégé contre la suppression, et la trace
+de la suppression elle-même. »
+
+**Terrain monté exprès** : chantier jumeau `P-TEST18-LOESCHEN` (KW 34, jeudi
+20.08, 07:00-15:00, `T4-MA-STORNO`, matériel `P-TEST18-MATERIAL`) — **pas**
+`P-TEST17-STORNO`, qu'il aurait fallu détruire pour le jouer.
+
+**ÉTAT AVANT**, relevé dans le magasin : 4 blocs dans la semaine, chantier
+présent, **deux notifications déjà émises** — `schicht_zuweisung` à
+`ma:74mhuf0` et `material_geplant` à `dispo:material` — aucune trace Verlauf.
+
+**LE DIALOGUE** nomme, énumère et exige :
+
+    🗑 Baustelle wirklich vollständig löschen?
+       P-TEST18-LOESCHEN
+       1 Baustellenkasten · Material/QR · Rückgaben · LN · Dateien ·
+       Zuordnungen · Benachrichtigungen
+       « Diese Löschung betrifft die ganze Anwendung und kann nur über ein
+         Backup wiederhergestellt werden. »
+       Zum Bestätigen dieses Wort eingeben: LÖSCHEN
+
+**ÉTAT APRÈS** :
+
+| | résultat |
+|---|---|
+| plan | 4 blocs → **3**, chantier absent |
+| anciennes notifications | **purgées** — `schicht_zuweisung` et `material_geplant` ont disparu |
+| notification restante | **une seule, neuve** : `baustelle_geloescht` → `ma:74mhuf0`, « P-TEST18-LOESCHEN wurde von der Disposition vollstaendig entfernt » |
+| trace | `aktion: baustelle_geloescht`, acteur + rôle, `grund: "Baustelle im Einsatzplan gelöscht"`, et l'**inventaire** `{geloescht:["P-TEST18-LOESCHEN"], kaesten:1, bereiche:41, dateien:0}` |
+
+**LA DIFFÉRENCE AVEC `Storniert`, point par point :**
+
+| | Storniert | Gelöscht |
+|---|---|---|
+| ce qu'on demande | un motif, **optionnel** | le mot `LÖSCHEN`, **obligatoire**, après l'inventaire de ce qui part |
+| le plan | la Schicht **reste**, avec sa pastille | le bloc **disparaît** |
+| les notifications | une de plus ; les autres restent | les anciennes **purgées**, une seule neuve les remplace |
+| la trace | `schicht_status_geaendert` : vorher → nachher + le motif saisi | `baustelle_geloescht` : ce qui a été détruit, en nombres |
+| revenir en arrière | rendre le statut suffit | « **nur über ein Backup** » |
+
+C'est une distinction saine : l'annulation **raconte** (un état et sa raison),
+la suppression **inventorie** (ce qui a cessé d'exister). Et le message au
+Mitarbeiter change de nature — de « cet Einsatz n'a pas lieu » à « cet Einsatz
+et ses données ne valent plus ».
+
+**CE QUI EST PROTÉGÉ — partiellement éprouvé, et je le dis.** Deux protections
+sont **mesurées** : la notification de suppression **survit à sa propre
+cascade** (elle n'est pas purgée avec les autres — le code l'écrit : « ce
+message neuf est le seul qui reste »), et le **Verlauf de la suppression**
+existe après la suppression. Ce que je n'ai **pas** éprouvé : le sort d'une
+**facture** ou d'un **Leistungsnachweis** attachés — mon chantier jumeau n'en
+portait aucun. Pour le jouer : monter un `P-*` avec une A-Nr. facturée et un LN
+déposé, puis supprimer et vérifier que la comptabilité reste lisible, comme le
+dialogue de l'Unterkunft le promet ailleurs (« Verträge & Zahlungen bleiben
+lesbar — sie sind Buchhaltung »). **Non établi ≠ absent.**
+
+**P-* de ce TEST** : `P-TEST18-LOESCHEN` a été **supprimé** par le test
+lui-même — rien à nettoyer. Reste un titre résiduel « Mo » posé par le bouton
+« Baustelle », emporté avec le bloc.
+
+LEÇON 87 — **annuler et supprimer ne se ressemblent que de loin.** L'un laisse
+un objet qui dit non ; l'autre laisse un compte-rendu de ce qui n'est plus.
+Quand une app offre les deux, la question à poser n'est pas « laquelle
+choisir ? » mais « qu'est-ce qui, dans chaque cas, doit SURVIVRE ? » — et la
+réponse doit être écrite dans le dialogue, avant le geste.
