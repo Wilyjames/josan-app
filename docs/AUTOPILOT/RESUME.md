@@ -28,20 +28,32 @@ Session revenue, instrument sain (frame 712x413). Leistungsnachweise > KW 34 >
 Exactement l attendu, et **prouve sans envoyer un seul message** (I2).
 Le bouton ne dit plus « ⭐ Sakra anschreiben » la ou il n y a pas de Sakra.
 
-## A FAIRE EN PREMIER — candidat n197, ne le CROIS PAS, joue-le
+## A FAIRE EN PREMIER — **candidat n197**, mesure FAITE, correctif a ecrire
 
-Deux boxes sur quatre affichent `ganzes Team: **—**`. Leur bouton
-`📨 Team anschreiben` ecrirait donc a personne (« Kein Mitarbeiter gefunden ») :
-c est le cas du **n191**, un bouton actif qui ne fait rien.
-**P4 — deux causes, meme mesure, il faut un cas qui les separe :**
-(a) personne n est reellement planifie sur ces jours -> l app dit vrai, et le
-    defaut serait d OFFRIR une action impossible au lieu de dire « niemand
-    eingeplant » ;
-(b) la derivation `boxTeam` (n196, `management.js`) rate des gens presents.
-Le differentiel penche vers (a) — deux boxes de la MEME semaine, construites par
-le MEME code, nomment bien leurs gens — **mais ce n est pas une preuve**.
-**GESTE** : Wochenplan **KW 34** -> qui est planifie sur `T18-BAU-KRANK`
-(18.08 et 22.08) et sur `Baustelle 4` (20.08) ? Puis trancher.
+**P4 deja tranche, ne pas le refaire.** Wochenplan KW 34 lu a l ecran :
+
+    T18-BAU-KRANK      DI 18.08  08:00-16:00   – (offen) 100 SI  x3
+    T18-BAU-KRANK      SA 22.08  07:00-15:00   – (offen) 100 SI  x2
+    Baustelle 4        DO 20.08  07:00-15:00   (aucune ligne)
+    P-TEST17-STORNO    DO 20.08  07:00-15:00   T4-MA-STORNO · T14-MA-B
+    T18-BAU-NACH-KRANK SO 23.08  09:00-17:00   T14-MA-C
+
+C est la cause (a) : les postes existent mais sont `(offen)`, jamais pourvus.
+**`boxTeam` ne rate personne, le `—` de l app est exact, le n196 est confirme
+juste.** (`Baustelle 4` est MON residu — bloc vide du 20.08, deja en P-*.)
+
+**LE DEFAUT** : sur `T18-BAU-KRANK` (pas un residu a moi), l ecran affirme
+« ⏳ Wartet auf den Leistungsnachweis des Sakra » et offre `📨 Team anschreiben`,
+alors que **personne n a jamais ete place sur ce chantier**. Le bouton ecrirait a
+zero destinataire -> « Kein Mitarbeiter gefunden ». **Famille du n191** : un
+bouton d apparence active qui ne fait rien et tait la vraie raison.
+**Ce que la maison sait et ne dit pas** : les postes sont ouverts, personne n est
+planifie — une information utile au LN-Manager (remonter a la Disposition) ; a la
+place il recoit une impasse.
+**GESTE** : lire `LnManagementView.jsx` (bloc `box.needsLn && !boxHatUpload(box)`,
+~l. 517-525) + `sakraZiele`. Nommer le fait au lieu d offrir l action impossible.
+Attention I6 si une chaine allemande nouvelle est necessaire (5 traductions) —
+verifier d abord dans `i18n.auto.js` s il en existe une reutilisable.
 
 ## ⛔⛔ AUTH.ABSENT — resolu, garde pour memoire (16.08, 19h11-20h50)
 

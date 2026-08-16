@@ -5857,6 +5857,42 @@ pas une preuve. **À trancher au Wochenplan KW 34** : qui est planifié sur
 `T18-BAU-KRANK` (18.08 et 22.08) et sur `Baustelle 4` (20.08) ? Candidat
 **n°197** si l'action reste offerte alors qu'elle ne peut aboutir.
 
+### Le tiret, tranché — et il ouvre le **candidat n°197**
+
+**P4 satisfait : les deux causes sont séparées par une mesure.** Wochenplan
+KW 34, lu à l'écran :
+
+    T18-BAU-KRANK      DI 18.08  08:00-16:00   – (offen) 100 SI   × 3
+    T18-BAU-KRANK      SA 22.08  07:00-15:00   – (offen) 100 SI   × 2
+    Baustelle 4        DO 20.08  07:00-15:00   (aucune ligne)
+    P-TEST17-STORNO    DO 20.08  07:00-15:00   T4-MA-STORNO · T14-MA-B
+    T18-BAU-NACH-KRANK SO 23.08  09:00-17:00   T14-MA-C
+
+**C'est la cause (a).** Sur les deux boxes au tiret, les postes existent mais
+sont `(offen)` — planifiés, jamais pourvus. Ma dérivation `boxTeam` ne rate donc
+personne : le `—` de l'app est **exact**. Le correctif n°196 est confirmé juste
+des deux côtés.
+
+*Honnêteté sur le terrain* : `Baustelle 4` est **mon propre résidu** — le bloc
+vide non nommé du jeudi 20.08 créé par un de mes clics, déjà listé dans les P-*
+à nettoyer. Il ne prouve rien. `T18-BAU-KRANK`, en revanche, n'est pas de moi et
+porte une configuration parfaitement légitime : un chantier planifié dont les
+postes ne sont pas encore pourvus.
+
+**CANDIDAT n°197 — la box réclame un LN à une équipe qui n'existe pas.**
+Sur `T18-BAU-KRANK`, l'écran affirme « ⏳ *Wartet auf den Leistungsnachweis des
+Sakra* » et offre `📨 Team anschreiben`. Or personne n'a jamais été placé sur ce
+chantier : le bouton écrirait à zéro destinataire et répondrait « Kein
+Mitarbeiter gefunden ». **Famille du n°191** — un bouton d'apparence active qui
+ne fait rien, et qui tait la vraie raison.
+
+Ce que la maison sait et ne dit pas : *les postes sont ouverts, personne n'a été
+planifié*. C'est une information que le LN-Manager peut utiliser (remonter à la
+Disposition) ; à la place il reçoit une impasse. **À instruire au prochain
+tick** : nommer le fait plutôt qu'offrir une action impossible. Non converti en
+défaut tant que le code n'a pas été lu — mesure faite, cause séparée, correctif
+non écrit.
+
 **À REJOUER dès que le panneau est affiché** *(réserve levée — fait ci-dessus)* :
 Leistungsnachweise > KW 34 >
 « Ohne LN (Zeitraum) ». Attendu sur les quatre boxes —
