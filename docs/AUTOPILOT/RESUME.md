@@ -1,8 +1,34 @@
 # CAPSULE — reprise immediate
 
 phase : P1 (TESTS 1..100)
-cursor : **TEST 24 — WOCHEN-UEBERSICHT ET WOCHENBILANZ** — OUVERT, rien encore joue
-nextN : n190
+cursor : **TEST 25** (prochain a jouer — charger le Wortlaut depuis la spec)
+nextN : n191
+dernier defaut clos : **n190** (TEST 24), deploye `index-BVWtDNRt.js`, re-mesure
+
+## TEST 24 — CLOS, defaut n190
+
+La Wochenbilanz KW34 annoncait « 6 BAUSTELLEN-TAGE » et « 5 OHNE LN » a cote de
+« 0 SCHICHTEN · 0:00 · 0 MITARBEITER » ; la Wochen-Uebersicht disait « 1 MA ».
+`computeWeek` filtrait sur `wirk.zaehlt` — le filtre de PAIE — donc tout ce qui
+n etait pas encore confirme disparaissait. Corrige par une base explicite
+`{basis:"geplant"}` demandee seulement par ces deux ecrans : ailleurs aucun
+chiffre ne bouge (GfCockpit compte deja `schichten` et `unbestaetigt` a part).
+
+APRES : KW34 = 3 Schichten · 22:30 · 3 MA sur les deux ecrans, et le mercredi
+STORNIERT reste exclu.
+
+**RESERVE du TEST 24** : la clause « le materiel en service exclut les jours
+annules » a montre « Kein Material erfasst » — ce qui est CORRECT (le seul
+materiel de la semaine est sur le mercredi annule) mais **ne separe pas les
+deux causes**. A rejouer avec du materiel sur un jour NON annule.
+
+## PISTES OUVERTES, non etablies (P4) — a jouer, pas a croire
+
+1. `WhatsAppExport` (App.jsx ~4742) et `MatTeamMsg` (~5999) filtrent aussi sur
+   `wirk.zaehlt`. Question DIFFERENTE : ce qu on ANNONCE a l equipe peut
+   legitimement se limiter au confirme. Non joues a l ecran.
+2. `copyWeek` (App.jsx:813) recopie une semaine +7 jours sans consulter la
+   porte une seule fois. Famille (iii) probable. Lu, jamais joue.
 
 ## TEST 24 — le Wortlaut, a verifier clause par clause
 
