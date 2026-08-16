@@ -164,7 +164,53 @@ condamner ; la decision manuelle reste REVERSIBLE ; le bareme est reglable
 **sans reecrire le passe** — une note deja posee ne change pas parce qu on a
 change le tarif apres coup.
 
-## ⚠⚠ n200 — DEUX LECTURES INCONCILIABLES. LA PROCHAINE MESURE EST NOMMEE.
+## ❌ RETRACTATION — « le total ne se refait pas » ETAIT FAUX. Erreur de lecture.
+
+**Je retire l anomalie arithmetique du n200.** Elle n a jamais existe.
+
+Ce que j ai pris pour des puces de detail :
+
+    MANUELL: -5
+    📄 LN verspätet -3   ⛽ Tankbeleg fehlt -2   🗂 Dokument spät -2
+
+Les TROIS dernieres ne sont **pas** des puces : ce sont les **BOUTONS D ACTION**
+en bas de carte (`aktionen.map`), qui affichent `{ic} {label} {delta}` — le delta
+qu ils APPLIQUERAIENT si on cliquait. `get_page_text` aplatit tout en texte et je
+les ai attribues au mauvais element. **Piege APP_TRAPS, dans sa forme la plus
+banale : du texte plat ne dit pas a quel element il appartient.**
+
+Tout se reconcilie alors, et sans rien corriger :
+· seul poste reel = `manuell: -5` -> **100 − 5 = 95** = GESAMT ✓
+· `OBJEKTIV: —` est JUSTE : aucun evenement de source AUTO n existe, donc
+  `hatObjektiv === false` ✓
+· avant mon correctif, `abzuege` (negatifs AUTO seulement) etait VIDE -> aucune
+  puce affichee ; les trois lignes a icones etaient deja les boutons ✓
+Les deux « lectures inconciliables » du tick precedent s expliquent d un coup.
+
+**CE QUI RESTE VRAI, et c est un gain reel** : le correctif deploye fait
+apparaitre `MANUELL: -5`. **Avant, un malus MANUEL saisi par une main humaine
+n apparaissait NULLE PART** — `abzuege` ne regardait que les sources AUTO. Un
+reproche invisible porte a une personne, sur l ecran meme ou le Wortlaut exige
+qu on puisse discuter la responsabilite. Ce point-la tient.
+
+**A CONFIRMER A L ECRAN (le tick n a pas pu le faire — voir reserve)** :
+distinguer puces et boutons par `read_page` (les boutons portent le role
+`button`), et verifier que la seule puce est bien `MANUELL: -5`.
+**NE PAS refaire** le clic d action « differentiel » : il n a plus d objet.
+
+**LECON, a garder** : quand deux lectures d ecran sont inconciliables, la
+premiere hypothese a tester n est pas « l app se trompe » mais **« j ai attribue
+un texte au mauvais element »**. Trois ticks perdus a chercher une faute
+arithmetique qui n existait pas.
+
+## 🛑 RESERVE D INSTRUMENT — 5e panne, nouvelle
+
+`get_page_text` et `read_page` rendent **« Policy check temporarily unavailable;
+retry »**, de facon repetee. Ce n est aucune des quatre pannes cataloguees
+(panneau affiche/masque/ferme, session perdue) : c est la **surface d outil
+elle-meme** qui est indisponible. Rien a faire cote app. Re-sonder au reveil.
+
+## ⚠⚠ ARCHIVE — les « deux lectures inconciliables » (expliquees ci-dessus)
 
 Etat re-lu (chunk `index-DqUFD3Ka.js`, profil Administrator) :
 
