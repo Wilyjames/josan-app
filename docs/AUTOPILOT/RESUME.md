@@ -82,18 +82,9 @@ DEFAUTS CLOS CE SEGMENT (tous deployes et re-mesures a l ecran) :
   n175 db8ce417 · n176 17369657 · n177 03d87497 · n178 42b27e28 · n179 32f09947
   Suite : 440 fichiers / 7068 tests. Dernier chunk deploye : index-DG_woTeQ.js.
 
-⭐ A FAIRE AU PROCHAIN TICK — defaut n180, PISTE DEJA ETABLIE, ne pas re-mesurer :
-  Ecran « Dokumente & Scheine », bloc « LAEUFT DEMNAECHST AB (1) » : il alarme
-  sur la Bahnarzt-Untersuchung de T14-MA-B (« ABGELAUFEN · 412 TAGE
-  UEBERFAELLIG · bis 30.06.25 ») alors que la MEME personne a un renouvellement
-  valide jusqu au 01.08.2028, controle (pruefung.status = geprueft).
-  Mesure : state:verwaltung.maDokumente, typId 4053b387-…, mitarbeiterId
-  3r9br6e, deux entrees, aucune supprimee.
-  « WER IST NICHT PLANBAR (0) » est CORRECT — c est la liste d echeances qui se
-  trompe, pas le blocage. Regle a preferer : se taire seulement si un
-  renouvellement valide couvre AUJOURD HUI (ne pas masquer un trou entre deux
-  documents).
-  Details complets dans SZENARIEN.md, section « PISTE ETABLIE ».
+n180 : CLOS — deploye fbfcc60f (chunk index-DiddW6hl.js), re-mesure a l ecran :
+  « LAEUFT DEMNAECHST AB (1) » -> « (0) · Kein Dokument in der Warnfenster-Zone ».
+  Suite : 441 fichiers / 7079 tests.
 
 PUIS : finir TEST 16 (cas « document invalide » — cocher Pflicht sur un type,
   planifier une personne P-*, observer, TOUT REMETTRE), puis TESTS 17..100.
