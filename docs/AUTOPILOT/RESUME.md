@@ -15,6 +15,18 @@ QUATRE boxes : `Kein Sakra — ganzes Team: <les noms>` et un bouton
 **`T4-MA-STORNO, T14-MA-B`**. **Ne pas cliquer l envoi** : le libelle nomme et
 le `title` suffisent a prouver, et n ecrivent a personne (I2).
 
+⛔ DEUXIEME TICK CONSECUTIF BLOQUE (16.08, 18h37). Deux remedes de plus
+essayes et ECARTES — ne pas les re-essayer :
+· **`tabs_create` + `navigate` ne soigne PAS un panneau masque.** L onglet neuf
+  ne composite pas davantage : le defaut est au niveau du PANNEAU, pas de l
+  onglet. Ce remede d APP_TRAPS vise un autre cas — un canal d entree mort sur
+  un panneau AFFICHE. Deux pannes, deux cures, ne pas les confondre.
+· **Un onglet neuf tombe sur « Profil wählen »** (pas la session de travail) et
+  son arbre a11y est vide. Y choisir un profil changerait AUSSI celui de l
+  onglet de travail (stockage partage) : **refuse au titre de I3**, pas
+  seulement juge peu pratique. Onglet referme, session `seed` intacte,
+  profil Disposition inchange — verifie apres coup.
+
 ⛔ POURQUOI CE N EST PAS FAIT : le panneau navigateur a cesse d etre affiche.
 **Mecanisme precis** : le tiroir de menu s ouvre par une **transition CSS
 `transform`** ; sans compositing elle ne s acheve jamais, le tiroir reste a

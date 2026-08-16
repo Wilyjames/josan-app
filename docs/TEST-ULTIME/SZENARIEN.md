@@ -5812,6 +5812,16 @@ diagnostic corrigé) ni un simple retard de rendu. Contournements essayés et
 n'expose aucun paramètre d'URL pour un écran (`mat`, `unit`, `fz` sont des liens
 profonds Material/Fahrzeug ; `dev-harnisch` est réservé au DEV).
 
+**Deuxième tick bloqué (18h37) — deux remèdes de plus écartés, et pourquoi.**
+`tabs_create` + `navigate`, le remède prescrit par APP_TRAPS, **ne soigne pas un
+panneau masqué** : l'onglet neuf ne composite pas davantage. Ce remède vise une
+*autre* panne — un canal d'entrée mort sur un panneau **affiché**. Deux pannes,
+deux cures ; les confondre coûterait un tick à chaque fois. Et l'onglet neuf
+tombe sur « Profil wählen » avec un arbre a11y vide : y choisir un profil
+changerait **aussi** celui de l'onglet de travail (stockage partagé), donc
+**refusé au titre de I3** — pas seulement jugé peu pratique. Onglet refermé,
+session `seed` vérifiée intacte, profil Disposition inchangé.
+
 **À REJOUER dès que le panneau est affiché** : Leistungsnachweise > KW 34 >
 « Ohne LN (Zeitraum) ». Attendu sur les quatre boxes —
 `Kein Sakra — ganzes Team: <les noms>` et un bouton `📨 Team anschreiben`.
