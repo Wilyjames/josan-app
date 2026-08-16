@@ -1,6 +1,6 @@
 PROTOCOL=v5.4
 PHASE=P1 (TESTS 1..100, ordre strict)
-CURSOR=TEST 15 — ADRESSES ET MATRICE, OUVERT (4 clauses sur 6). TESTS 9..14 CLOS.
+CURSOR=TEST 15 — ADRESSES ET MATRICE, OUVERT (5 clauses sur 6). TESTS 9..14 CLOS.
 STATUS=OK — session vivante (master, mode team), Wilfrid s'est reconnecte.
   ⚠ LECON A NE PAS REFAIRE : pour forcer le nouveau chunk j'ai desenregistre
   le service worker + vide les caches ; le panneau s'est ensuite rouvert sur
@@ -10,9 +10,9 @@ STATUS=OK — session vivante (master, mode team), Wilfrid s'est reconnecte.
   persiste, recharger DEUX fois avant d'envisager la purge.
 LAST_CLOSED=TESTS 9..13 — defauts n167..n173 corriges, deployes et re-mesures
   a l'ecran, un par un.
-NEXT_DEFECT=n174
+NEXT_DEFECT=n175
 LAST_COMMIT=voir git log (n172)
-LAST_BUILD=index-BHQgcARK.js (Version fda0401f) — verifie CHARGE a l'ecran.
+LAST_BUILD=index-YV0I_lJv.js (Version a04570a5) — verifie CHARGE a l'ecran.
   ⭐ RECETTE QUI MARCHE, sans perdre la session : registration.update(),
   attendre ~1,5 s, puis location.reload(), puis RE-LIRE le nom du chunk et
   recharger une 2e fois s'il n'a pas change. NE JAMAIS desenregistrer le SW
@@ -28,26 +28,23 @@ REOPENED_AXES=NONE (A1..A15 pas encore ouverts — HANDOFF-2)
 OPEN_RETESTS=NONE
 STALE_PASSES=NONE. Aucun PASS reutilise pour sauter du travail ce tick.
 FLAKY_BLOCKERS=NONE
-NEXT_ACTION=Finir le TEST 15 — il reste DEUX clauses :
-  (1) une adresse INTROUVABLE (« Startadresse nicht gefunden ») : trouver un
-      champ ou saisir une adresse fausse SANS toucher a une donnee reelle —
-      p.ex. le chantier P-TEST13-BAU de la semaine de test ;
-  (2) le calcul de km d'une Unterkunft vers sa Baustelle.
-  Puis TEST 16 (Auslastung, ArbZG et conflits — « provoque volontairement »).
-  ⭐ DEJA ETABLI AU TEST 15 : le panneau « Adressen erfassen » NOMME ce qui
-  manque (4 chantiers + 44 salaries, un par un) et n'affiche QUE ce qui manque,
-  donc n'ecrase rien ; la matrice fait son differentiel complet (nichts zu
-  berechnen -> 0/23 -> 4/23 avec estimation qui decompte et bouton Stopp ->
-  23/23, puis le bouton disparait = cache) ; et surtout LE CHAINON SE REFERME :
-  apres saisie d'une adresse, l'avertissement « Baustellen-Adresse setzen fuer
-  Naehe » DISPARAIT de l'assistant. Le critere de proximite du TEST 14 etait
-  branche, il lui manquait la donnee.
-  ⚠ MON ERREUR A NE PAS REFAIRE : dans « Adressen erfassen », viser le champ
-  par le LABEL qui porte le nom du chantier — un bloc vide s'affiche « #1 » en
-  tete de liste, et un selecteur qui prend felder[0] remplit le mauvais bloc.
-  OBJETS P-* AJOUTES : adresse « Bahnhofstrasse 1, 30159 Hannover » sur les
-  blocs 0 ET 1 de plan:week:08.03-14.03.27 (le bloc 0 est vide — trace de mon
-  erreur), et 23 entrees de matrice de distances.
+NEXT_ACTION=Finir le TEST 15 — il reste UNE clause : le calcul de km d'une
+  Unterkunft vers sa Baustelle. Puis TEST 16 (Auslastung, ArbZG et conflits —
+  « provoque volontairement », et « chaque cas signale AU MOMENT DE LA SAISIE,
+  pas seulement dans un ecran de controle »).
+  ⭐ n174 CLOS ET DEPLOYE : une adresse introuvable faisait tourner la matrice
+  SANS FIN (avancement fige a 1/47, compteur d inconnus a 110 pour 47 trajets).
+  Cause en DEUX endroits : distanzEintrag jetait `grund` a l ecriture, et
+  fehlendeStrecken ne tranchait que sur `km != null`. Corrige par un
+  `endgueltig` explicite ; le banc F7 de U4.1 garde tout son sens (un echec
+  RESEAU revient dans la file, un renoncement ECRIT n'y revient pas).
+  Re-mesure : 0/47 -> 47/47 · 24× unbekannt, termine seul.
+  ⚠ SI UNE MESURE LANCE LA MATRICE : elle interroge un service public. Ne pas
+  la relancer sans raison, et toujours verifier qu'elle TERMINE.
+  ETAT DE LA SEMAINE DE TEST : KW 10 · 08.03-14.03.2027, chantier P-TEST13-BAU,
+  adresse « Bahnhofstrasse 1, 30159 Hannover » sur les blocs 0 et 1, matrice
+  remplie (23 trajets valides + 24 marques unbekannt d'un essai avec adresse
+  fausse, laissees telles quelles).
   A TRANCHER PAR WILFRID : deux salaires orphelins dans app:stammdaten
   (`22zxqsj` herite d'un retrait anterieur ; `fv4sfx5` cree par ma mesure
   d'avant-correctif). `verwaisteLohnsaetze()` sait les nommer ; je ne detruis

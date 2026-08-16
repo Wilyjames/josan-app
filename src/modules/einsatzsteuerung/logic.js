@@ -1890,7 +1890,15 @@ export function distanzSchluessel({ art, von, nach } = {}) {
 
 /** Une case de la matrice PORTE SON ÉTAT. Un kilométrage sans sa `lage` est
  *  exactement le nombre inventé que cette étape existe pour empêcher. */
-export function distanzEintrag({ km, lage, quelle = "", am = "" } = {}) {
+// n°174 : `grund` et `endgueltig` TRAVERSENT désormais l'écriture. Ils
+// étaient composés par `geoTakt` — « unbekannt avec son motif est une
+// réponse », dit son commentaire — et jetés ici, à la porte. Un motif qui
+// n'atteint pas le magasin n'a jamais existé : l'écran ne pouvait pas dire
+// POURQUOI une case est inconnue, et la file ne pouvait pas savoir qu'on
+// avait renoncé. Les deux champs ne sont posés QUE s'ils valent quelque
+// chose : une case ordinaire garde exactement la forme qu'elle avait
+// (invariant « aller-retour sans perte »).
+export function distanzEintrag({ km, lage, quelle = "", am = "", grund = "", endgueltig = false } = {}) {
   const wert = (km == null || Number.isNaN(+km)) ? null : Math.round(+km * 10) / 10;
   return {
     km: wert,
@@ -1898,6 +1906,8 @@ export function distanzEintrag({ km, lage, quelle = "", am = "" } = {}) {
     lage: wert == null ? LAGE.UNBEKANNT : (lage || LAGE.UNBEKANNT),
     quelle,
     am: isoVon(am) || "",
+    ...(grund ? { grund: String(grund) } : {}),
+    ...(endgueltig ? { endgueltig: true } : {}),
   };
 }
 
@@ -1929,7 +1939,32 @@ export function fehlendeStrecken(matrix, { mitarbeiter = [], baustellen = [] } =
     if (!k || gesehen.has(k)) return;
     gesehen.add(k);
     const e = m[k];
-    if (e && e.km != null) return;          // deja connue
+    // ============================================================
+    //  TEST 15 · DÉFAUT n°174 — LA FILE NE VOYAIT PAS QU'ON AVAIT RENONCÉ.
+    //
+    //  Mesuré en production le 16.08, adresse volontairement fausse posée sur
+    //  un chantier de test : l'avancement figé à 1/47, l'estimation immobile,
+    //  et le compteur d'inconnus montant à 110 pour 47 trajets — il comptait
+    //  des tentatives. Sans le bouton d'arrêt, l'app interrogeait le service
+    //  public en boucle, indéfiniment.
+    //
+    //  POURQUOI. `geoTakt` a DEUX façons de ne pas savoir, et elles n'ont pas
+    //  le même statut :
+    //    · l'échec RÉSEAU — on ne sait rien, on n'écrit rien, on retentera ;
+    //    · la réponse DÉFINITIVE — le service a répondu qu'il ne connaît pas,
+    //      ou l'on a renoncé après trois essais. Là, on écrit `unbekannt`.
+    //  Cette file ne retenait une case que sur `km != null` : la réponse
+    //  définitive était relue comme une question ouverte, la case repartait
+    //  au tour suivant, était réécrite, repartait encore.
+    //
+    //  ON NE FERME DONC QUE CE QUI EST DÉFINITIF (`endgueltig`), et le banc
+    //  F7 de U4.1 garde tout son sens : une case simplement `unbekannt`,
+    //  sans renoncement écrit, RETOURNE dans la file — « on a essayé et on
+    //  n'a pas su » n'est toujours pas « on sait ».
+    //
+    //  CAUSE, famille (ii) — une valeur que personne ne lit.
+    // ============================================================
+    if (e && (e.km != null || e.endgueltig === true)) return;   // déjà tranchée
     offen.push({ schluessel: k, art, von, nach });
   };
   for (const ma of mitarbeiter || []) {
@@ -4186,8 +4221,12 @@ export async function geoTakt({
     return {
       ergebnis: GEO_ERGEBNIS.AUFGEGEBEN, wartenMs: 0,
       versuche: { ...versuche },
+      // n°174 : `endgueltig` dit que la QUESTION est close pour cette matrice.
+      // Sans lui, la file redemandait la case au tour suivant — et la boucle
+      // de l'écran ne s'arrêtait jamais. Une adresse qui change périme la
+      // case (U4.2) : c'est là qu'on redemande, pas en tournant en rond.
       matrix: matrixSchreiben(matrix, naechste,
-        { km: null, lage: LAGE.UNBEKANNT,
+        { km: null, lage: LAGE.UNBEKANNT, endgueltig: true,
           grund: `Nach ${maxVersuche} Versuchen nicht ermittelbar` }),
     };
   }
@@ -4208,8 +4247,11 @@ export async function geoTakt({
     return {
       ergebnis: GEO_ERGEBNIS.NICHT_GEFUNDEN, wartenMs: 0,
       versuche: { ...versuche, [k]: maxVersuche },
+      // n°174 : le service a TRANCHÉ. On le note comme définitif, sinon la
+      // file redemande éternellement une adresse qu'aucun service ne trouve.
       matrix: matrixSchreiben(matrix, naechste,
-        { km: null, lage: LAGE.UNBEKANNT, grund: a.grund || "Adresse nicht gefunden" }),
+        { km: null, lage: LAGE.UNBEKANNT, endgueltig: true,
+          grund: a.grund || "Adresse nicht gefunden" }),
     };
   }
   return {

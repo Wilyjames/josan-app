@@ -2303,9 +2303,148 @@ P-TEST13-BAU. Refait sur le bon champ : l'adresse atterrit dans le bloc 1. L'app
 avait raison ; c'est la troisième fois de la nuit que je manque de conclure trop
 vite, et la première où je vérifie AVANT d'écrire.
 
-**RESTE À JOUER** : une adresse introuvable (« Startadresse nicht gefunden ») —
-il faut un champ où saisir une adresse fausse sans toucher à une donnée réelle ;
-et le calcul de km d'une Unterkunft vers sa Baustelle.
+**⭐ L'adresse introuvable — le cas est nommé, MAIS il fait tourner la matrice
+sans fin.** Adresse volontairement fausse posée sur mon chantier de test
+(« Zzzqqq-Strasse 999, 00000 Nirgendwo »). Deux choses se produisent :
+
+1. **le cas EST nommé** — un compteur « **31× UNBEKANNT** » apparaît à côté de
+   « 44× OHNE STARTADRESSE ». Deux causes différentes, deux compteurs
+   distincts : « pas d'adresse » n'est pas « adresse introuvable ». La clause
+   du Wortlaut est donc satisfaite sur ce point ;
+2. **et la matrice s'emballe** → défaut **n°174**, ci-dessous.
+
+**Le rafraîchissement — PASS-JOUÉ au passage.** En changeant l'adresse, la
+matrice est retombée de « 23 / 23 » à « **0 / 47** » : les distances calculées
+depuis l'ancienne adresse ont été **périmées**, pas recyclées. C'est la règle
+que le code s'était donnée (« une adresse qui change périme ses distances »),
+et elle tient.
+
+**RESTE À JOUER** : le calcul de km d'une Unterkunft vers sa Baustelle.
+
+---
+
+## DÉFAUT n°174 — **CLOS** · 2026-08-16 · « je ne sais pas » n'était pas compté comme une réponse
+
+IST, mesuré en production, adresse introuvable posée sur un chantier de test.
+Le remplissage de la matrice, relevé à intervalles :
+
+| relevé | avancement | estimation | compteur « unbekannt » |
+|---|---|---|---|
+| départ | 0 / 47 | ≈ 0:52 | — |
+| +4 s | **1 / 47** | ≈ 0:51 | 31× |
+| +20 s | **1 / 47** | ≈ 0:51 | 67× |
+| +30 s | **1 / 47** | ≈ 0:51 | 87× |
+| +38 s | **1 / 47** | ≈ 0:51 | 95× |
+| arrêt manuel | **1 / 47** | ≈ 0:51 | **110×** |
+
+L'avancement ne bouge plus, l'estimation reste figée — et le compteur
+« unbekannt » **dépasse le nombre total de trajets** : il compte des
+tentatives, pas des trajets. Sans le bouton « Stopp », l'application
+interrogeait le service public de géocodage **indéfiniment**.
+
+CAUSE, famille **(ii) — une valeur que personne ne lit**, et elle s'est révélée
+**plus profonde que mon premier diagnostic**. `geoTakt` compose bien une réponse
+motivée quand il renonce, et son commentaire l'affirme : *« On RENONCE, et on
+l'écrit : unbekannt avec son motif est une réponse. »* Mais en remontant la
+chaîne j'ai trouvé que **`distanzEintrag` ne conserve que `{km, lage, quelle,
+am}`** : le motif était composé avec soin puis **jeté à la porte de
+l'écriture**. La valeur n'était donc pas seulement non lue — elle était
+détruite avant d'atteindre le magasin. Et la file `fehlendeStrecken`, qui ne
+tranchait que sur `km != null`, relisait la réponse comme une question ouverte :
+la paire revenait à chaque tour, était réécrite, revenait encore.
+
+**J'AI D'ABORD ÉCRIT UN CORRECTIF TROP LARGE, et un banc existant m'a arrêté.**
+Ma première version fermait la file dès que `lage === UNBEKANNT`. La suite est
+passée au rouge sur `u4-1-distanzmatrix > F7 · elle REDEMANDE ce qu'on a essayé
+sans savoir`, dont le motif est écrit noir sur blanc : *« un échec réseau
+ponctuel gèlerait la case pour toujours »*. Le banc avait raison. Le code
+distingue en effet **deux** façons de ne pas savoir : l'échec RÉSEAU (on n'écrit
+rien, on retentera) et la réponse DÉFINITIVE (le service a tranché, ou l'on a
+renoncé après trois essais). Le correctif final ne ferme donc que le second,
+via un `endgueltig` explicite — et F7 garde tout son sens.
+
+CE QUE ÇA COÛTAIT — et c'est peut-être l'explication d'un fait plus large :
+**une seule adresse mal saisie suffit** à faire tourner la matrice sans fin, à
+marteler un service public (risque de blocage d'IP), et à afficher un
+avancement figé que l'utilisateur prend pour du travail en cours. Cela pourrait
+expliquer pourquoi la production n'a **aucune** adresse de chantier : qui a
+essayé a vu la matrice tourner sans jamais finir, et a renoncé.
+
+SWEEP : les lecteurs de la matrice qui décident « cette case est-elle
+répondue ? ». `fehlendeStrecken` était le seul à trancher sur `km` seul ;
+`geoFortschritt` compte les cases écrites (donc voit l'UNBEKANNT), et
+`distanzAnzeige`/`planungsDistanz` lisent une case déjà écrite. Une seule
+occurrence, corrigée à la source.
+
+FIX, en deux endroits, parce que le défaut était en deux endroits :
+1. **`distanzEintrag` laisse enfin passer** `grund` et `endgueltig` — posés
+   seulement s'ils valent quelque chose, pour qu'une case ordinaire garde
+   exactement la forme qu'elle avait (invariant « aller-retour sans perte ») ;
+2. **`geoTakt` marque `endgueltig: true`** sur ses deux renoncements (service
+   qui répond « inconnu », et abandon après trois essais), et
+   **`fehlendeStrecken` ne ferme que ce qui est marqué**.
+
+BANC n174 À DEUX ÉTAGES : **UNIT** (le défaut REJOUÉ ; un « unbekannt » SANS
+renoncement écrit revient bien dans la file — F7 vérifié depuis mon propre banc ;
+le motif et le renoncement SURVIVENT à l'écriture, et une case ordinaire ne
+gagne aucun champ nouveau ; une case avec km reste connue ; une case absente
+reste à faire). **KETTE** (le tour de calcul et la file se comprennent :
+« inconnu » sort la case du premier coup ; trois échecs réseau la GARDENT dans
+la file, puis le renoncement l'en sort ; ⭐ **la vraie boucle de l'écran termine
+en UN tour** au lieu de tourner sans fin — c'est l'invariant qui manquait ; et
+un trajet qui aboutit en sort aussi).
+
+**RE-MESURE après déploiement** (chunk `index-YV0I_lJv.js` vérifié chargé,
+version `a04570a5`), **exactement le même scénario** — même adresse fausse, même
+point de départ « 0 / 47 » :
+
+| relevé | AVANT le correctif | APRÈS |
+|---|---|---|
+| +4 s | 1 / 47 · 31× unbekannt | **3 / 47** · 1× |
+| +8 s | 1 / 47 · 67× | **6 / 47** · 3× |
+| +12 s | 1 / 47 · 87× | **10 / 47** · 5× |
+| +16 s | 1 / 47 · 95× | **13 / 47** · 6× |
+| +24 s | (toujours 1 / 47) | **20 / 47** · 10× |
+| fin | **jamais** — arrêté à la main à 110× | **47 / 47 · 24× UNBEKANNT**, terminé seul |
+
+Trois choses à lire dans ce tableau. L'avancement **progresse** au lieu de
+rester figé. L'opération **se termine d'elle-même** — le bouton « Stopp »
+disparaît. Et le compteur d'inconnus vaut **24**, c'est-à-dire exactement les
+trajets vers l'adresse fausse, et il reste **inférieur au total** : il compte de
+nouveau des trajets, plus des tentatives.
+
+Adresse valide rétablie ensuite (I3). Non-régression à l'écran : n°164
+(« Montag 10.08 – Sonntag 16.08.2026 ») et n°173 (« ⇥ Mo–Sa · 2 Tage ») tiennent
+sur le nouveau chunk ; console 0 erreur ; profil master conservé.
+
+Chaîne : lint EXIT=0 · vitest **435 fichiers / 7013 tests** EXIT=0 · deploy
+EXIT=0 (Version a04570a5) · re-mesuré en prod.
+
+LEÇON 55 ⭐ — **« je ne sais pas » est une réponse, et doit s'écrire comme
+telle.** Ici elle était écrite — avec son motif — et le lecteur d'à côté ne
+regardait qu'un champ numérique. Quand deux modules se passent un état, vérifier
+qu'ils ont la même définition de « c'est réglé » : sinon l'un classe et l'autre
+rouvre, indéfiniment.
+
+LEÇON 56 — **une boucle qui recalcule sa file doit prouver qu'elle rétrécit.**
+`for(;;)` avec une file recalculée à chaque tour est juste tant que chaque tour
+retire au moins un élément. Ce banc le teste maintenant explicitement : un tour,
+une case en moins.
+
+LEÇON 57 ⭐ — **un correctif trop large est un défaut à son tour, et c'est un
+banc existant qui me l'a dit.** Ma première version fermait la file sur
+`lage === UNBEKANNT` tout court ; le banc F7 de U4.1 est passé au rouge avec son
+motif écrit d'avance : « un échec réseau ponctuel gèlerait la case pour
+toujours ». Deux exigences opposées coexistaient, et la bonne réponse n'était
+ni l'une ni l'autre — c'était de **distinguer** ce que le code distinguait
+déjà : ne pas savoir parce qu'on n'a pas pu demander, et ne pas savoir parce
+qu'on a demandé et qu'on a eu la réponse.
+
+LEÇON 58 — **une valeur peut être détruite avant d'être lue.** Le motif du
+renoncement était composé, passé à l'écriture… et jeté par le constructeur
+d'entrée, qui ne gardait que quatre champs. Quand une valeur « n'arrive pas »,
+remonter le chemin ENTIER — l'écrivain, la porte, le magasin, le lecteur — au
+lieu de soupçonner d'emblée le lecteur.
 
 **Objets P-\* ajoutés** : l'adresse « Bahnhofstraße 1, 30159 Hannover » sur les
 blocs 0 **et** 1 de `plan:week:08.03-14.03.27` (le bloc 0 est vide — trace de mon
