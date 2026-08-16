@@ -4094,3 +4094,68 @@ LEÇON 89 — **la spec elle-même dit où NE PAS balayer.** « Le Nachweis rest
 n'était pas une clause à vérifier, c'était la borne du correctif : elle m'a
 empêché d'unifier six occurrences de plus et de casser une règle juste. Lire la
 spec en entier AVANT le balayage, pas seulement la clause qui a échoué.
+
+---
+
+## TEST 20 — AUSFALLSCHICHT UNBEZAHLT · **CLOS**, avec une piste ouverte
+
+Spec : « Même scénario, non payé. Vérifie que la différence de traitement est
+visible dans **tous** les modules concernés, pas seulement dans le Lohn. »
+
+Joué sur la même Schicht (`P-TEST17-STORNO`, mercredi 19.08, deux personnes),
+basculée de `Ausfallschicht bezahlt` à `Ausfallschicht unbezahlt`.
+
+**LA DIFFÉRENCE EST VISIBLE — et d'abord là où elle doit l'être, au Lohn :**
+
+| module | Ausfall **bezahlt** | Ausfall **unbezahlt** | différence visible ? |
+|---|---|---|---|
+| **Lohn** | `412,50 € · 22.5 h · 15 h Ausfallschichten` | `247,50 € · 7.5 h`, ligne Ausfall **absente** | ✅ nette |
+| **Material** | `ANNULLIERT (3)`, aucune pénurie | idem | ✅ **volontairement identique** — dans les deux cas personne n'y va |
+| **Fahrgemeinschaft** | aucune proposition (depuis n°186) | aucune proposition | ✅ identique, et c'est juste |
+| **Unterkunft** | pas de lit (depuis n°185) | pas de lit | ✅ identique, et c'est juste |
+| **Leistungsnachweis** | réclamé | **réclamé aussi** | ❓ voir ci-dessous |
+
+Trois « identiques » ne sont pas des manques : `bezahlt` et `unbezahlt`
+partagent le fait qui gouverne ces modules — **personne n'est allé sur le
+chantier**. La seule chose qui les sépare est l'argent, et c'est exactement là
+que la distinction apparaît. C'est la bonne réponse à la question du TEST.
+
+### PISTE OUVERTE — le Nachweis d'un Ausfall NON payé
+
+Écran `Leistungsnachweise`, KW 34, mesuré avec `Ausfallschicht unbezahlt` :
+
+    🗓 19.08.26 · 🛠 P-TEST17-STORNO · 📄 ANGEFORDERT · OHNE LN · OHNE RE
+    ⏳ Wartet auf den Leistungsnachweis des Sakra
+
+Le Nachweis est **réclamé** pour une journée où personne n'est allé et où
+personne n'est payé. Le code le fait exprès : `ln/logic.js` ne dispense que sur
+`Storniert` (`=== "Storniert"`), donc **les trois Ausfall sont traités comme du
+travail dû**.
+
+**Je ne tranche pas, et voici pourquoi.** Le TEST 19 exige noir sur blanc « le
+Nachweis reste dû » — mais pour l'Ausfall **payé**. Étendre ou non cette règle
+au **non payé** est une décision métier : on peut soutenir qu'un justificatif
+reste utile pour tracer pourquoi la journée est tombée, comme on peut soutenir
+qu'exiger un justificatif de prestation pour une prestation ni faite ni payée
+n'a pas de sens. **Le Wortlaut doit trancher, pas moi** — c'est la règle
+DECIDE.1, et aucune des deux lectures n'est « la moins destructive ».
+
+À faire au prochain tick : chercher la clause du Wortlaut sur le Nachweis des
+Ausfall. Si elle parle, appliquer. Si elle se tait, **poser la question à
+Wilfrid dans le journal** plutôt que d'inventer une règle de paie.
+
+**État laissé** : `P-TEST17-STORNO` est en `Ausfallschicht unbezahlt` — c'est
+l'état du TEST 20, à remettre en `Storniert` ou à supprimer au nettoyage final.
+
+LEÇON 90 — **« identique » n'est pas toujours un manque.** Trois modules
+traitent `bezahlt` et `unbezahlt` de la même façon, et c'est correct : ils
+dépendent d'un fait que les deux statuts partagent. Chercher une différence
+partout aurait produit trois faux défauts. La bonne question n'est pas « où la
+différence se voit-elle ? » mais « **de quoi ce module dépend-il vraiment ?** ».
+
+LEÇON 91 — **il existe des questions qu'un correctif ne doit pas trancher.**
+Le Nachweis d'un Ausfall non payé engage la paie et la preuve de prestation.
+DECIDE dit : le Wortlaut d'abord, la convention de la maison ensuite, le choix
+réversible en dernier — mais aucune de ces trois portes ne s'ouvre ici, parce
+que les deux réponses sont défendables. Alors on écrit la question, on ne
+l'invente pas.
