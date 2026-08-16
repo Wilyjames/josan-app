@@ -25,7 +25,7 @@ import {
   DOKUMENT_KATEGORIEN, KOSTEN_KATEGORIEN, KOSTEN_VERTEILUNG,
   kategorieLabel, kostenKategorieLabel, verteilungLabel, statusInfo,
   dokumenteVon, nichtPlanbar, laeuftAbListe, funktionenVon,
-  dokumentPruefung, PRUEF_LABEL, istVoraussetzung,
+  dokumentPruefung, PRUEF_LABEL, istVoraussetzung, dokumentRegel,
   schulungenAngereichert, schulungenKosten, kommendeSchulungen,
   urlaubRest, urlaubAnspruchAnzeige, uebertragVerfaelltAm, uebertragGueltig,
   kostenSumme, kostenNachKategorie, kostenLabel, istMedizinisch,
@@ -133,7 +133,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen }) {
         maId={maId} setMaId={setMaId} />
 
       {/* --- Dokumenttypen : registre par fonction (Scheine requis) --- */}
-      <DokumentTypen vw={vw} toast={toast} />
+      <DokumentTypen vw={vw} toast={toast} einstellungen={einstellungen} />
 
       {/* --- n°70 : l'UNTERLAGENKASTEN du Mitarbeiter choisi — tout est
            rangé, documenté, avec l'Ablaufdatum. --- */}
@@ -232,7 +232,28 @@ function MaDokUebersicht({ vw, mitarbeiter, gesperrt, maId, setMaId }) {
 //  PFLICHT ou il ne l'est pas — un Pflicht-Dokument manquant/abgelaufen
 //  bloque le Mitarbeiter pour TOUTES les fonctions.
 // ============================================================
-function DokumentTypen({ vw, toast }) {
+// ============================================================
+//  TEST 16 · DÉFAUT n°181 — LE TEXTE D'AIDE DÉCRIVAIT UN RÉGIME QUI
+//  N'ÉTAIT PAS EN VIGUEUR.
+//
+//  Il affirmait : « PFLICHT = Voraussetzung: FEHLT das Dokument oder ist es
+//  abgelaufen/ungeprüft, ist der Mitarbeiter für ALLE Funktionen gesperrt ».
+//
+//  Mesuré le 16.08 : un type créé avec `pflicht: true`, que PERSONNE ne
+//  possède, laisse « WER IST NICHT PLANBAR » à (0) — et l'app a raison. Le
+//  blocage sur document MANQUANT n'existe que sous le régime `auch_fehlend`
+//  (réglable, décision du 24.07), et le régime par défaut est
+//  `nur_abgelaufen` : seul un document PRÉSENT et périmé bloque.
+//
+//  CAUSE, famille (ii) — une valeur que personne ne lit. Le régime est une
+//  donnée, le texte était figé en dur et ne la lisait pas. Qui coche
+//  « Pflicht » en lisant cette phrase croit poser une condition d'entrée ;
+//  l'absence du document ne bloquera personne, et rien ne le dira.
+//
+//  Le texte dit désormais le régime EN VIGUEUR, et dit qu'il se règle.
+// ============================================================
+function DokumentTypen({ vw, toast, einstellungen = null }) {
+  const regel = dokumentRegel(einstellungen);
   const [form, setForm] = useState(null); // null | {id?,name,kategorie,pflicht}
 
   const speichern = async () => {
@@ -265,7 +286,10 @@ function DokumentTypen({ vw, toast }) {
           onClick={() => setForm({ name: "", kategorie: "schein", pflicht: false })}>＋ {tt("Typ")}</button>}
       </div>
       <div className="sec-b">
-        <div className="hint">{tt("Frei programmierbar: Typ anlegen, umbenennen, löschen — jede Spalte der Übersicht kommt von hier. PFLICHT = Voraussetzung: fehlt das Dokument oder ist es abgelaufen/ungeprüft, ist der Mitarbeiter für ALLE Funktionen gesperrt (J-30/J-7 Warnung).")}</div>
+        <div className="hint">{tt("Frei programmierbar: Typ anlegen, umbenennen, löschen — jede Spalte der Übersicht kommt von hier.")}{" "}
+          {regel === "auch_fehlend"
+            ? tt("PFLICHT = Voraussetzung: fehlt das Dokument oder ist es abgelaufen/ungeprüft, ist der Mitarbeiter für ALLE Funktionen gesperrt (J-30/J-7 Warnung).")
+            : tt("PFLICHT = Voraussetzung: ist das Dokument abgelaufen oder ungeprüft, ist der Mitarbeiter für ALLE Funktionen gesperrt (J-30/J-7 Warnung). Ein FEHLENDES Dokument sperrt derzeit NICHT — das ist einstellbar.")}</div>
         {form && (
           <div className="kf-item blau" style={{ marginTop: 10 }}>
             <div className="fp-form">

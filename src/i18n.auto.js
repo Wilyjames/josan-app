@@ -1,6 +1,9 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "PFLICHT = Voraussetzung: fehlt das Dokument oder ist es abgelaufen/ungeprüft, ist der Mitarbeiter für ALLE Funktionen gesperrt (J-30/J-7 Warnung).": "OBLIGATOIRE = condition : si le document manque, est périmé ou non contrôlé, le salarié est bloqué pour TOUTES les fonctions (alerte J-30/J-7).",
+    "Frei programmierbar: Typ anlegen, umbenennen, löschen — jede Spalte der Übersicht kommt von hier.": "librement paramétrable : créer, renommer, supprimer un type — chaque colonne du tableau vient d'ici.",
+    "PFLICHT = Voraussetzung: ist das Dokument abgelaufen oder ungeprüft, ist der Mitarbeiter für ALLE Funktionen gesperrt (J-30/J-7 Warnung). Ein FEHLENDES Dokument sperrt derzeit NICHT — das ist einstellbar.": "OBLIGATOIRE = condition : si le document est périmé ou non contrôlé, le salarié est bloqué pour TOUTES les fonctions (alerte J-30/J-7). Un document ABSENT ne bloque pas actuellement — cela se règle.",
     "Nichts geändert": "rien n'a changé",
     "Unterkunft geändert ✓": "logement modifié ✓",
     "Feld(er)": "champ(s)",
@@ -4363,6 +4366,9 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "PFLICHT = Voraussetzung: fehlt das Dokument oder ist es abgelaufen/ungeprüft, ist der Mitarbeiter für ALLE Funktionen gesperrt (J-30/J-7 Warnung).": "REQUIRED = prerequisite: if the document is missing, expired or unchecked, the employee is blocked for ALL functions (D-30/D-7 warning).",
+    "Frei programmierbar: Typ anlegen, umbenennen, löschen — jede Spalte der Übersicht kommt von hier.": "freely configurable: create, rename or delete a type — every column of the table comes from here.",
+    "PFLICHT = Voraussetzung: ist das Dokument abgelaufen oder ungeprüft, ist der Mitarbeiter für ALLE Funktionen gesperrt (J-30/J-7 Warnung). Ein FEHLENDES Dokument sperrt derzeit NICHT — das ist einstellbar.": "REQUIRED = prerequisite: if the document is expired or unchecked, the employee is blocked for ALL functions (D-30/D-7 warning). A MISSING document does not block at present — that is configurable.",
     "Nichts geändert": "nothing changed",
     "Unterkunft geändert ✓": "accommodation updated ✓",
     "Feld(er)": "field(s)",
@@ -8725,6 +8731,9 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "PFLICHT = Voraussetzung: fehlt das Dokument oder ist es abgelaufen/ungeprüft, ist der Mitarbeiter für ALLE Funktionen gesperrt (J-30/J-7 Warnung).": "ZORUNLU = ön koşul: belge eksikse, süresi dolmuşsa veya kontrol edilmemişse çalışan TÜM işlevler için engellenir (G-30/G-7 uyarısı).",
+    "Frei programmierbar: Typ anlegen, umbenennen, löschen — jede Spalte der Übersicht kommt von hier.": "serbestçe yapılandırılır: tür oluştur, yeniden adlandır, sil — tablodaki her sütun buradan gelir.",
+    "PFLICHT = Voraussetzung: ist das Dokument abgelaufen oder ungeprüft, ist der Mitarbeiter für ALLE Funktionen gesperrt (J-30/J-7 Warnung). Ein FEHLENDES Dokument sperrt derzeit NICHT — das ist einstellbar.": "ZORUNLU = ön koşul: belge süresi dolmuşsa veya kontrol edilmemişse çalışan TÜM işlevler için engellenir (G-30/G-7 uyarısı). EKSİK belge şu anda engellemez — bu ayarlanabilir.",
     "Nichts geändert": "hiçbir şey değişmedi",
     "Unterkunft geändert ✓": "konaklama güncellendi ✓",
     "Feld(er)": "alan",
@@ -13087,6 +13096,9 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "PFLICHT = Voraussetzung: fehlt das Dokument oder ist es abgelaufen/ungeprüft, ist der Mitarbeiter für ALLE Funktionen gesperrt (J-30/J-7 Warnung).": "OBOWIĄZKOWY = warunek: jeśli dokumentu brakuje, jest przeterminowany lub niesprawdzony, pracownik jest zablokowany dla WSZYSTKICH funkcji (ostrzeżenie D-30/D-7).",
+    "Frei programmierbar: Typ anlegen, umbenennen, löschen — jede Spalte der Übersicht kommt von hier.": "dowolnie konfigurowalne: utwórz, zmień nazwę lub usuń typ — każda kolumna tabeli pochodzi stąd.",
+    "PFLICHT = Voraussetzung: ist das Dokument abgelaufen oder ungeprüft, ist der Mitarbeiter für ALLE Funktionen gesperrt (J-30/J-7 Warnung). Ein FEHLENDES Dokument sperrt derzeit NICHT — das ist einstellbar.": "OBOWIĄZKOWY = warunek: jeśli dokument jest przeterminowany lub niesprawdzony, pracownik jest zablokowany dla WSZYSTKICH funkcji (ostrzeżenie D-30/D-7). BRAK dokumentu obecnie nie blokuje — to jest ustawialne.",
     "Nichts geändert": "nic się nie zmieniło",
     "Unterkunft geändert ✓": "zakwaterowanie zmienione ✓",
     "Feld(er)": "pole/pola",
@@ -17449,6 +17461,9 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "PFLICHT = Voraussetzung: fehlt das Dokument oder ist es abgelaufen/ungeprüft, ist der Mitarbeiter für ALLE Funktionen gesperrt (J-30/J-7 Warnung).": "OBLIGATORIU = condiție: dacă documentul lipsește, este expirat sau neverificat, angajatul este blocat pentru TOATE funcțiile (avertizare Z-30/Z-7).",
+    "Frei programmierbar: Typ anlegen, umbenennen, löschen — jede Spalte der Übersicht kommt von hier.": "liber configurabil: creați, redenumiți sau ștergeți un tip — fiecare coloană a tabelului vine de aici.",
+    "PFLICHT = Voraussetzung: ist das Dokument abgelaufen oder ungeprüft, ist der Mitarbeiter für ALLE Funktionen gesperrt (J-30/J-7 Warnung). Ein FEHLENDES Dokument sperrt derzeit NICHT — das ist einstellbar.": "OBLIGATORIU = condiție: dacă documentul este expirat sau neverificat, angajatul este blocat pentru TOATE funcțiile (avertizare Z-30/Z-7). Un document LIPSĂ nu blochează în prezent — acest lucru este reglabil.",
     "Nichts geändert": "nu s-a schimbat nimic",
     "Unterkunft geändert ✓": "cazare modificată ✓",
     "Feld(er)": "câmp(uri)",

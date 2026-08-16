@@ -3320,3 +3320,78 @@ texte, figé en dur, ne lit pas.
 **Manipulation faite et défaite (I3/I4)** : le type `P-TEST16-DOK` a été créé
 puis **supprimé**. Vérifié dans le magasin — six types, comme au départ, et
 **aucun** n'est `pflicht`.
+
+---
+
+## DÉFAUT n°181 — **CLOS** · 2026-08-16 · « le texte d'aide décrivait un régime qui n'était pas en vigueur »
+
+**TEST 16**, dernier cas. L'écran `Dokumente & Scheine` affirmait :
+
+> « PFLICHT = Voraussetzung: **fehlt das Dokument** oder ist es
+> abgelaufen/ungeprüft, ist der Mitarbeiter für ALLE Funktionen gesperrt. »
+
+**JOUÉ À L'ÉCRAN** : j'ai créé un type `P-TEST16-DOK` avec `pflicht: true`, que
+**personne** ne possède. `WER IST NICHT PLANBAR` est resté à **(0)**.
+
+**Vérifié avant de conclure — et l'app avait raison** :
+
+    DOKUMENT_REGELN         = ["nur_abgelaufen", "auch_fehlend"]
+    DOKUMENT_REGEL_STANDARD = "nur_abgelaufen"
+
+Le blocage sur document **manquant** n'existe que sous `auch_fehlend`, régime
+réglable décidé le 24.07. Aucun réglage n'est enregistré en production : c'est
+le défaut qui s'applique, et il ne bloque que sur un document **présent et
+périmé**.
+
+**CAUSE, famille (ii) — une valeur que personne ne lit.** Le régime est une
+donnée ; le texte était figé en dur et ne la lisait pas.
+
+**CE QUE ÇA COÛTAIT — et c'est le contraire des quatre précédents.** n°177 à
+n°180 criaient pour rien. Celui-ci fait l'inverse : il **rassure à tort**. Qui
+coche « Pflicht » en lisant cette phrase croit avoir posé une condition
+d'entrée ; l'absence du document ne bloquera personne, et rien ne le lui dira.
+Une fausse assurance est plus dangereuse qu'une fausse alerte : **on ne vérifie
+pas ce qu'on croit déjà protégé.**
+
+**Le correctif :** le texte lit `dokumentRegel(einstellungen)` et dit le régime
+**en vigueur** — en nommant ce qui ne bloque pas, et en disant que cela se
+règle. La phrase du régime strict reste, mot pour mot, pour le jour où il sera
+choisi.
+
+**Banc à deux étages** `n181-der-hilfetext-log-ueber-die-regel.test.js`, 9
+mesures. **UNIT** : le défaut par défaut, la valeur inconnue qui y retombe, le
+fait mesuré à l'écran (type Pflicht + dossier vide = planifiable), le régime
+strict qui bloque **avec son motif `fehlt`**, et — invariant — un document
+présent et périmé bloque **dans les deux régimes**. **KETTE** : l'écran lit le
+régime, s'y adapte, reçoit le réglage en `prop`, et les cinq traductions sont
+vérifiées bloc par bloc.
+
+**RE-MESURE après déploiement** (chunk `index-DN3uN2mZ.js`) — texte lu à
+l'écran :
+
+> « … PFLICHT = Voraussetzung: ist das Dokument abgelaufen oder ungeprüft, ist
+> der Mitarbeiter für ALLE Funktionen gesperrt (J-30/J-7 Warnung).
+> **Ein FEHLENDES Dokument sperrt derzeit NICHT — das ist einstellbar.** »
+
+Chaîne : lint EXIT=0 · vitest **442 fichiers / 7088 tests** EXIT=0 · build
+EXIT=0 · deploy EXIT=0 (Version `c2bb3062`) · re-mesuré en prod.
+
+**INCIDENT, écrit parce qu'il compte** : ma première suite est passée au ROUGE
+dans les cinq langues. En scindant la phrase en deux, j'avais créé une clé
+neuve — la partie « PFLICHT = … fehlt das Dokument … » isolée — sans la
+traduire. `i18n.coverage` l'a refusée. C'est la troisième fois de la campagne
+qu'un garde-fou existant m'arrête avant Wilfrid, et la deuxième sur l'i18n.
+
+**Terrain rendu (I3/I4)** : type `P-TEST16-DOK` supprimé. Vérifié dans le
+magasin — six types, comme au départ, et **aucun** n'est `pflicht`.
+
+LEÇON 75 — **une fausse assurance coûte plus cher qu'une fausse alerte.** Cinq
+défauts ce soir criaient pour rien ; celui-ci taisait un trou. On finit par
+ignorer une alerte qui se trompe — mais on ne va jamais vérifier une protection
+qu'on croit en place. Quand un écran DÉCRIT une règle, il faut vérifier qu'il
+décrit celle qui tourne, pas celle qu'on aurait aimé écrire.
+
+LEÇON 76 — **un texte figé qui parle d'un réglage finit toujours par mentir.**
+Le jour où la règle est devenue réglable (24.07), la phrase qui la décrivait
+aurait dû devenir dynamique. Rendre un comportement paramétrable, c'est aussi
+s'engager à ce que tout ce qui l'annonce lise le paramètre.
