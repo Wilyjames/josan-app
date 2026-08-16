@@ -21,6 +21,7 @@ import { treffpunktTeile, treffpunktLinkLabel } from "../../../lib/treffpunkt.js
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
+import { baustellenAdresse } from "../../../lib/baustellen-adresse.js";
 
 const STATUS_FARBE = { Vorschlag: "blue", "Bestätigt": "green", Abgelehnt: "red",
   "Änderung erforderlich": "amber", Problem: "red", Beendet: "slate" };
@@ -60,7 +61,12 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
   useEffect(() => {
     let aktiv = true;
     (async () => {
-      const adressen = new Set([baustellenAdr[gewaehlt] || gewaehlt]);
+      // n°175 — ne JAMAIS géocoder le nom du chantier. Le repli `|| gewaehlt`
+      // rangeait un faux point dans `koords`, et `dist` cessait alors de rendre
+      // `null` : c'est la promesse même sur laquelle repose le correctif du
+      // 09.08 (logic.js « UN NOM DE CHANTIER N'EST PAS UNE ADRESSE »).
+      const zielAdr = baustellenAdresse(baustellenAdr, gewaehlt);
+      const adressen = new Set(zielAdr ? [zielAdr] : []);
       for (const e of eintraegeBs) {
         const m = mitarbeiter.find((x) => x.name === e.name);
         if (m && m.start) adressen.add(m.start);
@@ -92,7 +98,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
     setLaeuft(true);
     try {
       const r = fgAnalyse({ datum, baustelle: gewaehlt,
-        baustellenAdr: baustellenAdr[gewaehlt] || gewaehlt,
+        baustellenAdr: baustellenAdresse(baustellenAdr, gewaehlt),
         eintraege: eintraegeBs, mitarbeiter, unterkuenfte, fuehrerscheine,
         zuordnungen, fahrzeuge, fahrten, regeln, dist,
         sperreFn: fahrzeugNutzungssperre, fruehereFahrgemeinschaften: fahrgemeinschaften });

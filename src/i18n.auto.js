@@ -1,6 +1,9 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Für diese Baustelle ist keine Adresse hinterlegt": "aucune adresse n'est enregistrée pour ce chantier",
+    "Adresse der Unterkunft angeben": "indiquer l'adresse du logement",
+    "Baustelle angeben": "indiquer le chantier",
     "Dateien aus anderen Bereichen": "Fichiers d'autres domaines",
     "Der Eintrag und sein Stundenlohn verschwinden. Geleistete Schichten, Nachweise und der Verlauf bleiben.": "La fiche et son taux horaire disparaissent. Les journées travaillées, les justificatifs et l'historique restent.",
     "Adressen erfassen": "Saisir les adresses",
@@ -4356,6 +4359,9 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Für diese Baustelle ist keine Adresse hinterlegt": "no address is recorded for this site",
+    "Adresse der Unterkunft angeben": "enter the accommodation address",
+    "Baustelle angeben": "select the site",
     "Dateien aus anderen Bereichen": "Files from other areas",
     "Der Eintrag und sein Stundenlohn verschwinden. Geleistete Schichten, Nachweise und der Verlauf bleiben.": "The record and its hourly rate are removed. Shifts worked, certificates and the history remain.",
     "Adressen erfassen": "Enter addresses",
@@ -8711,6 +8717,9 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Für diese Baustelle ist keine Adresse hinterlegt": "bu şantiye için kayıtlı adres yok",
+    "Adresse der Unterkunft angeben": "konaklama adresini girin",
+    "Baustelle angeben": "şantiyeyi seçin",
     "Dateien aus anderen Bereichen": "Diğer alanlardan dosyalar",
     "Der Eintrag und sein Stundenlohn verschwinden. Geleistete Schichten, Nachweise und der Verlauf bleiben.": "Kayıt ve saatlik ücreti silinir. Çalışılan vardiyalar, belgeler ve geçmiş kalır.",
     "Adressen erfassen": "Adresleri gir",
@@ -13066,6 +13075,9 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Für diese Baustelle ist keine Adresse hinterlegt": "dla tej budowy nie zapisano adresu",
+    "Adresse der Unterkunft angeben": "podaj adres zakwaterowania",
+    "Baustelle angeben": "wskaż budowę",
     "Dateien aus anderen Bereichen": "Pliki z innych obszarów",
     "Der Eintrag und sein Stundenlohn verschwinden. Geleistete Schichten, Nachweise und der Verlauf bleiben.": "Wpis i jego stawka godzinowa znikają. Przepracowane zmiany, zaświadczenia i historia pozostają.",
     "Adressen erfassen": "Wprowadź adresy",
@@ -17421,6 +17433,9 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Für diese Baustelle ist keine Adresse hinterlegt": "pentru acest șantier nu este înregistrată nicio adresă",
+    "Adresse der Unterkunft angeben": "introduceți adresa cazării",
+    "Baustelle angeben": "indicați șantierul",
     "Dateien aus anderen Bereichen": "Fișiere din alte domenii",
     "Der Eintrag und sein Stundenlohn verschwinden. Geleistete Schichten, Nachweise und der Verlauf bleiben.": "Fișa și tariful orar dispar. Turele lucrate, documentele și istoricul rămân.",
     "Adressen erfassen": "Introdu adresele",

@@ -2610,3 +2610,116 @@ TRANSITION : une application qui démarre déjà en ligne ne le voit jamais. Pou
 tout travail laissé EN ATTENTE, la question n'est pas « qui le reprend quand la
 condition change ? » mais « qui le reprend AU DÉMARRAGE ? ». Un écouteur
 d'événement ne couvre que la moitié des vies d'une application.
+
+---
+
+## DÉFAUT n°175 — **CLOS** · 2026-08-16 · « le nom du chantier était envoyé au géocodeur, et il répondait »
+
+**JOUÉ À L'ÉCRAN**, Unterkunft › `🏠 Unterkünfte`, carte `P-TEST49-Unterkunft`
+(`📍 Bahnhofstr. 12, 67346 Speyer` · `🏗 T12-C`), bouton `🌍 km berechnen` :
+
+    🌍 482.8 km
+
+Le chiffre s'affiche avec son icône, comme un fait. Or `app:stammdaten`
+`baustellenAdr` est **vide** — pas une seule adresse de chantier en production
+— et `T12-C` n'en a évidemment aucune. Le seul intrant possible était donc la
+chaîne « T12-C ». 482,8 km, c'est à peu près Speyer→Hannover : le service a
+rendu un point pour un code de chantier, l'app en a fait une distance, et
+l'a écrite. Cette distance nourrit « qui a besoin d'un lit », puis les coûts.
+
+**CAUSE, famille (i) — une porte de trop, à l'envers.** `baustellenAdr[b] || b`
+transforme « je n'ai pas l'adresse » en « prends ça à la place ». Le manque
+était une information ; la devinette l'a détruite.
+
+**PORTÉE, mesurée dans le magasin :** le carnet contient **0 adresse**. Donc
+*tout* clic sur ce bouton, sans exception, produisait un chiffre inventé. Les
+quatre Unterkünfte présentes sont mes objets `P-*` ; aucune donnée réelle n'a
+été polluée — parce qu'aucun logement réel n'existe encore, pas parce que le
+défaut s'en abstenait.
+
+### ⚠ LA RÉCIDIVE — ce défaut avait DÉJÀ été corrigé
+
+Commit `4b101e5` du 09.08, « Un nom de chantier n'est pas une adresse » :
+`FINALTEST-BAU-002`, créé sans adresse, annonçait **−3 843,4 km · 326,7 L ·
+588,04 €** d'économie. Même repli, même cause, même phrase.
+
+Ce correctif n'a touché que `fahrgemeinschaft/logic.js` et son banc. Il tenait
+sur une promesse écrite dans son propre commentaire : « sans adresse, `dist`
+rend `null` partout ». Son banc a mis cette promesse dans un `dist` de test
+décrit comme « un géocodeur honnête ».
+
+**L'appelant ne l'a jamais tenue.** `FgVorschlaege.jsx` géocodait
+`baustellenAdr[gewaehlt] || gewaehlt` — le NOM — rangeait le faux point dans
+`koords`, et son `dist` rendait alors un vrai nombre. Les 588 € étaient
+ré-atteignables ce soir, par le même chemin, dans le module réputé réparé.
+
+### Le correctif — un seul point de passage, quatre portes fermées
+
+`src/lib/baustellen-adresse.js` : `baustellenAdresse(buch, baustelle)` rend
+l'adresse **enregistrée**, ou `""` — jamais le nom. `""` est une réponse que
+l'aval sait déjà traiter (`maBedarfStufe` → « pruefen », `fgAnalyse` → économie
+nulle, la matrice → « OHNE STARTADRESSE »).
+
+| porte | fichier | avant |
+|---|---|---|
+| bouton `km berechnen` | `UnterkunftHaeuser.jsx` | `baustellenAdr[b] \|\| b` |
+| besoin en lits | `UnterkunftZuordnungen.jsx` | `baustellenAdr[b] \|\| b` |
+| géocodage de fond | `FgVorschlaege.jsx` | `baustellenAdr[g] \|\| g` |
+| analyse FG | `FgVorschlaege.jsx` | `baustellenAdr[g] \|\| g` |
+
+Le bouton refuse désormais **avant** d'appeler le service, avec son motif :
+`Für diese Baustelle ist keine Adresse hinterlegt` (+ ses 5 traductions, I6).
+
+**HONNÊTETÉ sur une des quatre portes.** Dans `UnterkunftZuordnungen`, le repli
+ne mentait pas : `naehe` est purement textuelle — un code postal, sinon une
+ville — et « T12-C » n'a ni l'un ni l'autre, donc elle rendait déjà « pruefen ».
+Fermer cette porte est une **prévention**, pas une réparation. Le banc le dit
+en toutes lettres, et mesure le vrai risque : il suffit que le nom contienne
+cinq chiffres (`Baustelle 60311 Nord`) pour que `naehe` y lise un code postal
+et **tranche** la question — sur un nom, pas sur une adresse.
+
+**Banc à deux étages** `n175-der-name-war-kein-ort.test.js`, 15 mesures.
+**UNIT** : le point unique ; `""` pour un carnet vide, une valeur non-texte,
+trois espaces ; les quatre portes vérifiées **dans le source** (le repli était
+recopié d'un fichier à l'autre — c'est ainsi qu'il a survécu à sa propre
+réparation) ; et le refus du bouton prouvé **antérieur** à l'appel géocodeur.
+**KETTE** : on ne simule que l'entrée-sortie — un géocodeur **généreux** qui
+répond à tout, y compris « T12-C », comme le vrai (le repli Photon n'a même pas
+de filtre pays). ⑦ rejoue le défaut : le faux point entre dans `koords`, `dist`
+rend un nombre, l'économie apparaît. ⑧ prouve la fermeture : le nom n'entre
+plus dans le cache, `dist` rend `null`, aucun km ni euro inventé. ⑨ on groupe
+quand même — se taire n'est pas se retirer. ⑩ l'adresse revient, l'économie
+aussi.
+
+**RE-MESURE après déploiement** (chunk `index-DTTJBbeu.js` vérifié à l'écran,
+session conservée) : **même carte, même bouton, même geste** — le toast rouge
+affiche `Für diese Baustelle ist keine Adresse hinterlegt`, et **rien n'est
+écrit**. Le `482.8` visible sur la carte est la valeur persistée d'avant le
+correctif (voir réserve).
+
+Chaîne : lint EXIT=0 · vitest **436 fichiers / 7028 tests** EXIT=0 · build
+EXIT=0 · deploy EXIT=0 (Version `db8ce417`) · re-mesuré en prod.
+
+**RÉSERVE ÉCRITE :** je n'ai pas pu effacer le `482.8` faux. Aucun écran ne
+permet de corriger ce champ sur un logement existant — c'est le **défaut
+n°176**, ouvert ci-dessous. La valeur part au nettoyage final des `P-*`.
+
+LEÇON 59 — **un correctif qui repose sur une promesse doit la faire tenir par
+qui la doit.** Le 09.08, la logique a été réparée en supposant que l'appelant
+ne lui fournirait pas de faux repère. Personne n'a écrit cette obligation là où
+elle s'exécute, et l'appelant l'a violée pendant sept jours. Une garantie qui
+vit dans un commentaire n'est pas une garantie : ou elle est dans le chemin,
+ou elle n'existe pas.
+
+LEÇON 60 — **un banc qui simule l'honnêteté du voisin ne prouve rien du
+voisin.** Le `dist` de test du 09.08 était décrit comme « un géocodeur
+honnête » — et c'est exactement l'hypothèse qu'il fallait mettre en doute. Un
+étage KETTE ne doit simuler que l'ENTRÉE-SORTIE, et la simuler **généreuse** :
+un service réel répond presque toujours quelque chose. La question n'est jamais
+« que fait mon code si le monde est propre », mais « que fait-il quand le monde
+répond n'importe quoi avec aplomb ».
+
+LEÇON 61 — **corriger un module ne corrige pas une famille.** Le repli fautif
+était copié en quatre endroits, dans deux modules. Le balayage de famille exigé
+par le contrat n'est pas une formalité : ici il a trouvé une récidive vieille
+d'une semaine, dans le module que je croyais réparé.

@@ -13,6 +13,7 @@ import { unterkunftZuordnungRepository } from "../repository.js";
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
+import { baustellenAdresse } from "../../../lib/baustellen-adresse.js";
 import { bedarfJeBaustelle, kapazitaetsBilanz,
   zuordnungLage, zuordnungenJeUnterkunft } from "../logic.js";
 
@@ -27,7 +28,7 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
   const bedarf = useMemo(() => baustellen.map((b) => bedarfJeBaustelle({
     baustelle: b, von: heute(), bis: "",
     eintraege: planEintraege[b] || [],
-    baustellenAdr: baustellenAdr[b] || b,
+    baustellenAdr: baustellenAdresse(baustellenAdr, b),   // n°175 — jamais le nom
     zuordnungen, unterkuenfte, regeln,
   })).filter((r) => r.geplant > 0 || r.gedeckt > 0), [baustellen, planEintraege, baustellenAdr, zuordnungen, unterkuenfte, regeln]);
 

@@ -28,6 +28,7 @@ import { unterkunftZuordnen } from "../../../lib/befehle.metier.js";
 //  c'est le pire des silences.
 // ============================================================
 import { frage } from "../../../lib/frage.js";
+import { baustellenAdresse } from "../../../lib/baustellen-adresse.js";
 import { belegungAm, auslastungAm, kostenJeKopf, zahlungsStand,
   unterkunftStatus, UNTERKUNFT_STATUS, UNTERKUNFT_TYPEN, kapazitaetsBilanz,
   belegungsAnzeige, monatsKostenAm } from "../logic.js";
@@ -43,10 +44,31 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
   akteur = "Verwaltung", drole = "verwaltung" }) {
   // Wortlaut 47.6 : la distance se CALCULE (géocodage + route) — le champ
   // reste éditable, le calcul est une offre, pas une vérité imposée.
+  // ============================================================
+  //  TEST 15 · DÉFAUT n°175 — ON GÉOCODAIT LE NOM DU CHANTIER.
+  //
+  //  `baustellenAdr[baustelle] || baustelle` : faute d'adresse, on envoyait
+  //  au service de géocodage le NOM du chantier — « T12-C ». Mesuré en
+  //  production le 16.08 : la carte de l'Unterkunft affichait « 🌍 482.8 km »
+  //  entre Speyer et… ce que le service a bien voulu comprendre de « T12-C ».
+  //  Un chiffre inventé, écrit comme un fait, avec son icône et sans réserve
+  //  — et il nourrit la décision « qui a besoin d'un lit » puis les coûts.
+  //
+  //  Le reste de l'app ne fait jamais ça : `fehlendeStrecken` refuse de
+  //  calculer un trajet depuis une adresse absente (« sans adresse, rien à
+  //  calculer »), et le tableau des besoins affiche « ADRESSEN PRÜFEN »
+  //  plutôt que de deviner. Ici le même manque était comblé par un pari.
+  //
+  //  CAUSE, famille (i) — une porte de trop, à l'envers : le repli `||` a
+  //  transformé « je n'ai pas l'adresse » en « prends ça à la place ».
+  //  On refuse désormais AVANT l'appel, en disant quoi faire.
+  // ============================================================
   const kmBerechnen = async (adresse, baustelle) => {
     const { distanceKm } = await import("../../../lib/geo.js");
-    const ziel = baustellenAdr[baustelle] || baustelle;
-    if (!adresse || !ziel) throw new Error("Adresse und Baustelle angeben");
+    if (!adresse) throw new Error(tt("Adresse der Unterkunft angeben"));
+    if (!baustelle) throw new Error(tt("Baustelle angeben"));
+    const ziel = baustellenAdresse(baustellenAdr, baustelle);
+    if (!ziel) throw new Error(tt("Für diese Baustelle ist keine Adresse hinterlegt"));
     const km = await distanceKm(adresse, ziel);
     if (km == null) throw new Error("Adresse nicht gefunden — km bitte von Hand eintragen");
     return km;
