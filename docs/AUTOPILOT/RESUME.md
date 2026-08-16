@@ -164,7 +164,35 @@ condamner ; la decision manuelle reste REVERSIBLE ; le bareme est reglable
 **sans reecrire le passe** — une note deja posee ne change pas parce qu on a
 change le tarif apres coup.
 
-## A FAIRE EN PREMIER — TEST 31, le cas qui separe (2 mesures d un coup)
+## A FAIRE EN PREMIER — **n200** : le detail n explique pas le total
+
+**MESURE D ECRAN (verdict)** : la carte d un salarie **ne se deplie pas** — il
+n existe aucun detail par personne. La table affiche `GESAMT: 95` avec des puces
+qui totalisent −7 sur un `STARTWERT 100`. **La table ne peut pas expliquer son
+propre total.**
+
+**CAUSE (indice de code, a confirmer par la re-mesure)** — famille (ii) :
+`zuverlaessigkeitWert` = `start + Σ de TOUS les deltas` (bonus compris), alors
+que `abzuege` ne collecte que les negatifs (`if (d < 0)`, `logic.js:359`). Le
+bonus `puenktlichkeit` (+1, actif au bareme) entre dans le total et ne peut
+JAMAIS apparaitre dans les puces. `100 − 3 − 2 − 2 + 2 = 95`.
+
+**CORRECTIF** : retirer le filtre `d < 0` et laisser le detail nommer les bonus
+comme les malus ; balayer tous les lecteurs de `abzuege`. Bench 2 etages, lint,
+suite, deploy, re-mesure a l ecran (la puce du bonus doit apparaitre et le total
+doit se refaire a la main).
+
+**MON ERREUR, corrigee avant d agir** : le cas separateur que j avais ecrit
+(passer le bonus de 1 a 0) etait **confondu** — l app promet que le bareme ne
+vaut que pour les evenements NOUVEAUX, donc un total inchange n aurait rien
+prouve, et j aurais mute un reglage de production pour rien. Toujours verifier
+qu un cas separateur separe VRAIMENT.
+
+**SECOND FIL, non etabli** : `OBJEKTIV: —` alors que `hatObjektiv` devrait etre
+vrai des qu un evenement AUTO_QUELLEN existe — et les trois puces en sont.
+A instruire separement.
+
+## ARCHIVE — premier releve du TEST 31
 
 **Anomalie mesuree** : NOTEN-UEBERSICHT affiche `GESAMT: 95` avec les puces
 `LN verspätet -3`, `Tankbeleg fehlt -2`, `Dokument spät -2` et un

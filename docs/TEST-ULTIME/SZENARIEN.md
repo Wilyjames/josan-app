@@ -6243,6 +6243,46 @@ identiques (95, −3, −2, −2) alors que leurs situations diffèrent (chantie
 jours, relances). Cela peut être exact — ou trahir une source commune. Ne rien
 en conclure sans mesure.
 
+### Le cas séparateur, CORRIGÉ avant d'être joué — et la cause trouvée
+
+**J'avais écrit un cas séparateur confondu.** « Passer le bonus de 1 à 0 et
+relire » ne sépare rien : l'écran promet lui-même que le barème *ne vaut que
+pour les événements nouveaux*. Si le total restait à 95, ce serait compatible
+avec **les deux** hypothèses — et j'aurais muté un réglage de production pour
+une mesure sans valeur. Reconnu et remplacé avant d'agir.
+
+**Ce que j'ai joué à la place, sans rien muter** : cliquer la carte d'un
+salarié. Elle **ne se déplie pas** — il n'existe aucun détail par personne.
+Donc, mesuré à l'écran : **la table ne peut pas expliquer son propre total.**
+
+**CAUSE — famille (ii), une valeur que personne ne lit** (lecture de code, donc
+un *indice* ; la mesure d'écran ci-dessus est le verdict) :
+
+    zuverlaessigkeitWert(ereignisse, start) = start + Σ de TOUS les deltas
+    abzuege : for (const e of eigene) { … if (d < 0) abzuege[e.quelle] += d; }
+
+Le total additionne **tous** les événements, bonus compris ; le détail affiché
+ne retient que les deltas **négatifs**. Un bonus de ponctualité (`puenktlichkeit`,
++1 par check-in ponctuel, réglé à 1 dans le barème) entre donc dans `GESAMT` et
+**ne peut jamais** apparaître dans les puces. `100 − 3 − 2 − 2 + 2 = 95` :
+l'arithmétique de l'app est juste, c'est **son explication** qui est amputée.
+
+**Pourquoi ça compte, et pas qu'un peu** : cette note décide de l'assistant de
+planification et se lit sur un dossier de salarié. Une note qu'on ne peut pas
+refaire à partir de ce qui l'accompagne n'est pas contestable — et le Wortlaut
+exige précisément qu'on puisse discuter la responsabilité. **Famille du n°195**
+(un total qui ne se réconcilie pas avec ses lignes), mais sur un objet bien plus
+sensible qu'un écran de paie : ici c'est un jugement sur une personne.
+
+**CORRECTIF À ÉCRIRE (candidat n°200)** : le détail doit montrer ce qui monte
+comme ce qui descend. Retirer le filtre `d < 0` et laisser l'affichage nommer
+les bonus aussi bien que les malus — la puce existe déjà, seule la collecte
+l'exclut. Balayage à faire sur tout lecteur de `abzuege`.
+
+**SECOND FIL, toujours non établi** : `OBJEKTIV: —` alors que `hatObjektiv`
+devrait être vrai dès qu'un événement `AUTO_QUELLEN` existe — et les trois
+puces affichées en sont. À instruire séparément, sans le mélanger au premier.
+
 **À REJOUER dès que le panneau est affiché** *(réserve levée — fait ci-dessus)* :
 Leistungsnachweise > KW 34 >
 « Ohne LN (Zeitraum) ». Attendu sur les quatre boxes —
