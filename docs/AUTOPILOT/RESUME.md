@@ -94,39 +94,42 @@ DEFAUTS CLOS CE SEGMENT (7) — tous deployes et re-mesures a l ecran :
   n179 32f09947 · n180 fbfcc60f · n181 c2bb3062
   Suite : 442 fichiers / 7088 tests. Dernier chunk : index-DN3uN2mZ.js.
 
-⭐ EN COURS : TEST 17 — SCHICHT STORNIERT. 8 points sur 9 traites.
-  P-TEST17-STORNO, KW 34, Mi 19.08 07:00-15:00, DEUX personnes
-  (T4-MA-STORNO + T14-MA-B), materiel P-TEST17-MATERIAL x3.
-  Etat : Storniert, motif « Kunde hat den Termin abgesagt ».
-  JOUE : (1) motif (2) Verlauf (3) Lohn (4) Leistungsnachweis
-         (5) materiel -> n182   (9) notification -> n183
-         (6) Kraftstoff -> le « 0 » est JUSTE (Schicht non confirmee, et une
-             Schicht non confirmee n ouvre aucun droit a une Tank-Anfrage)
-         (7) Fahrgemeinschaft -> PASS-JOUE. Differentiel : planifiee =
-             « P-TEST17-STORNO (2 👷) » propose ; stornierte = liste vide.
-             Il fallait une DEUXIEME personne pour que le cas existe.
-         + n184 trouve en chemin (vue MA gardait LN/Problem/Kann-nicht).
-  RESTE : (8) Unterkunft — creer une Zuordnung Baustelle <-> Unterkunft avec
-    un P-TEST51-*, puis differentiel sur BEDARF JE BAUSTELLE.
-    A VERIFIER AU MEME MOMENT (piste, PAS un defaut) : blockHatEinsatz ne
-    regarde pas le statut, donc aktiveBaustellenNamen garde une Baustelle
-    entierement annulee dans les listes de choix. Mesurer a l ecran avant de
-    trancher.
+TEST 17 — SCHICHT STORNIERT : **CLOS**, 9 points sur 9.
+  Quatre defauts nes de ce test : n182 (materiel) · n183 (notification) ·
+  n184 (vue MA gardait ses actions) · n185 (lits). Tous deployes, re-mesures.
+  Cinq points sans defaut, et le « 0 » du carburant est JUSTE (Schicht non
+  confirmee -> aucun droit a une Tank-Anfrage).
+
+⭐ PROCHAIN PAS : TEST 18 — SCHICHT GELOESCHT.
+  Spec verbatim : « Supprime une Schicht. Verifie la difference avec
+  Storniert — ce qui disparait, ce qui reste, ce qui est protege contre la
+  suppression, et la trace de la suppression elle-meme. »
+  Materiel deja en place pour le jouer : P-TEST17-STORNO porte un materiel,
+  deux personnes, un motif, une notification et une trace Verlauf. Le
+  supprimer permet de comparer point par point avec le storno qu on vient de
+  documenter — mais ATTENTION : le supprimer detruit le terrain du TEST 17.
+  Creer un P-TEST18-* jumeau plutot que de detruire celui-la.
+
+LE MOTIF DOMINANT de la campagne, etabli sur CINQ cas (n177, n180, n182,
+  n183, n185) : deux lecteurs de la meme donnee, un seul servi. Jamais une
+  faute de calcul — un defaut d ADRESSAGE. A chaque nouveau module touche,
+  chercher qui d autre lit la meme donnee.
 
 ⚠ TROIS FOIS UNE SUPPOSITION M A FAIT FAUSSE ROUTE LE 16.08 :
   · un selecteur a ecrit dans le champ RECHERCHE au lieu du champ cible ;
   · le conteneur DOM le plus profond ne contient pas les boutons de la carte ;
-  · j ai prete a Wilfrid deux intentions qu il n avait pas exprimees (arreter
-    la campagne, supprimer le journal). Faire le reversible, le DIRE, le
-    laisser trancher.
+  · j ai prete a Wilfrid deux intentions qu il n avait pas exprimees. Faire
+    le reversible, le DIRE, le laisser trancher.
 
 P-* CREES ET CONSERVES (a defaire au nettoyage final) :
+  · chantier P-TEST17-STORNO (KW 34, Mi 19.08, Storniert, 2 personnes,
+    materiel P-TEST17-MATERIAL x3, titre residuel sur le lundi)
   · Fuehrerschein P-TEST17-FS-0001 sur T4-MA-STORNO (numero INVENTE)
   · affectation vehicule DA-AB 1100 -> T4-MA-STORNO, ouverte depuis le 16.08
-  · T14-MA-B ajoute au mercredi 19.08 de P-TEST17-STORNO
 
-DEFAUTS CLOS : n182 d2203e92 · n183 0b4deb57 · n184 dd0a5ebf. nextN = 185.
-  Suite : 445 fichiers / 7117 tests. Chunk deploye : index-BkQDNJHU.js.
+DEFAUTS CLOS CE SEGMENT : n182 d2203e92 · n183 0b4deb57 · n184 dd0a5ebf ·
+  n185 79b03ccf. nextN = 186.
+  Suite : 446 fichiers / 7127 tests. Chunk deploye : index-2SYbRkAk.js.
 
 RESERVES ECRITES CE SEGMENT :
   · state:qualis est un tableau VIDE en production : le filtre par
