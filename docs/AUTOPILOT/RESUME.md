@@ -67,3 +67,57 @@ NEXT_ACTION=Finir le TEST 15 — il reste UNE clause : le calcul de km d'une
 
 MEMOIRE LONGUE (lecons 1-35, outils, pieges, objets P-*, reserves) :
 docs/TEST-ULTIME/LECONS-ET-OUTILS.md — a relire avant chaque chaine (I7).
+
+================================================================
+POINT DE REPRISE — 16.08, fin de segment
+================================================================
+TEST 15 : CLOS. Sa derniere clause (km Unterkunft -> Baustelle) a livre DEUX
+  defauts : n175 (« le nom du chantier etait envoye au geocodeur, et il
+  repondait ») et n176 (« un logement ne se corrigeait jamais »).
+TEST 16 : PREMIERE PASSE FAITE — 4 cas sur 5 joues a l ecran. Trois defauts
+  trouves : n177, n178, n179. Le 5e cas (document invalide) n est pas jouable
+  en l etat (voir RESERVE ci-dessous).
+
+DEFAUTS CLOS CE SEGMENT (tous deployes et re-mesures a l ecran) :
+  n175 db8ce417 · n176 17369657 · n177 03d87497 · n178 42b27e28 · n179 32f09947
+  Suite : 440 fichiers / 7068 tests. Dernier chunk deploye : index-DG_woTeQ.js.
+
+⭐ A FAIRE AU PROCHAIN TICK — defaut n180, PISTE DEJA ETABLIE, ne pas re-mesurer :
+  Ecran « Dokumente & Scheine », bloc « LAEUFT DEMNAECHST AB (1) » : il alarme
+  sur la Bahnarzt-Untersuchung de T14-MA-B (« ABGELAUFEN · 412 TAGE
+  UEBERFAELLIG · bis 30.06.25 ») alors que la MEME personne a un renouvellement
+  valide jusqu au 01.08.2028, controle (pruefung.status = geprueft).
+  Mesure : state:verwaltung.maDokumente, typId 4053b387-…, mitarbeiterId
+  3r9br6e, deux entrees, aucune supprimee.
+  « WER IST NICHT PLANBAR (0) » est CORRECT — c est la liste d echeances qui se
+  trompe, pas le blocage. Regle a preferer : se taire seulement si un
+  renouvellement valide couvre AUJOURD HUI (ne pas masquer un trou entre deux
+  documents).
+  Details complets dans SZENARIEN.md, section « PISTE ETABLIE ».
+
+PUIS : finir TEST 16 (cas « document invalide » — cocher Pflicht sur un type,
+  planifier une personne P-*, observer, TOUT REMETTRE), puis TESTS 17..100.
+
+RESERVES ECRITES CE SEGMENT :
+  · state:qualis est un tableau VIDE en production : le filtre par
+    qualification ne s exerce nulle part aujourd hui.
+  · AUCUN type de document n a de voraussetzungFuerFunktionen ni pflicht : la
+    garde « nicht planbar » ne peut jamais se declencher. Le mecanisme est bon,
+    c est le parametrage qui manque. — A POSER DEVANT WILFRID.
+  · T18-BAU-KRANK (KW 34) porte un titre « Mo » sans horaire ; je ne peux pas
+    etablir s il preexistait a mon passage, donc je ne l ai pas retire.
+
+TERRAIN RENDU : P-TEST16-RUHE supprime · seconde ligne du dimanche retiree ·
+  T18-BAU-KRANK restaure (Di 08:00-16:00, Sa vide, Ansprechpartner vide) ·
+  Pflicht du type Bahnarzt remis a false (verifie : aucun type obligatoire) ·
+  le 482,8 km invente efface via le nouveau geste « Aendern ».
+
+PIEGE OUTIL ⭐ (16.08) : `computer.type` n atterrit PAS dans les champs de la
+  grille de planification (React les re-rend). Utiliser le setter natif
+  (`Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set`)
+  + un Event('input',{bubbles:true}), puis MESURER DANS UN APPEL SEPARE.
+PIEGE OUTIL ⭐ : un clic sur un « daychip » DEJA actif SUPPRIME le jour du
+  chantier. Verifier la classe (`.on`) avant de cliquer.
+PIEGE OUTIL ⭐ : un toast dure quelques secondes. Pour prouver qu un refus est
+  MOTIVE, ecrire puis attendre (~500 ms) DANS LE MEME appel, sinon on lit une
+  page ou le message a deja disparu — et on ecrit « rien ne se passe » a tort.
