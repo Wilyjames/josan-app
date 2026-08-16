@@ -105,12 +105,32 @@ n129. Rien touche au repository ni au format du journal (append-only).
 Au passage : `montagVonWeekTag` (n191) tient en production sur KW 53 — les
 jours vont bien de Mo 28.12.26 a So 03.01.27.
 
-## RESTE DU TEST 27 — 2e clause, non encore jouee
+## RESTE DU TEST 27 — 2e clause, non encore jouee : **un MONTAGE est requis**
 
-« les jours **inconfirmables sont nommes** ». Cas tout pret : le mercredi
-19.08 STORNIERT de KW 34 (P-TEST17-STORNO). A jouer : ouvrir la vue MA d un MA
-qui y est planifie, semaine KW 34, et regarder si « Ganze Woche bestaetigen »
-NOMME le jour qu il ne peut pas confirmer.
+« les jours **inconfirmables sont nommes** ».
+
+**Pourquoi aucun cas ne se presente tel quel** — verifie :
+· `T4-MA-STORNO` et `T14-MA-B` ont DEJA confirme KW 34, donc plus de bouton
+  « Ganze Woche bestaetigen » ; leur mercredi 19.08 est storniert.
+· `T14-MA-C` n a qu UNE Schicht en KW 34 (dimanche 23.08) — aucun jour
+  inconfirmable, donc rien a mesurer.
+· Les vrais humains sont EXCLUS (I2) : cliquer « bestaetigen » en leur nom est
+  interdit. Lire leur ecran est permis, agir non.
+Il faut donc un compte de test ayant, dans la MEME semaine, un jour
+confirmable ET un jour impossible.
+
+**LE MONTAGE (a faire avec un contexte frais, et a NETTOYER apres)** :
+1. Wochenplan > KW 34 > carte `P-TEST17-STORNO` > onglet **Mi** (19.08,
+   STORNIERT) > `+ Mitarbeiter` > poser **T14-MA-C**.
+2. Vue MA de `T14-MA-C` > KW 34 : il a alors le dimanche (confirmable) ET le
+   mercredi (storniert, inconfirmable).
+3. « ✓✓ Ganze Woche bestaetigen » > lire ce que l ecran DIT du mercredi.
+   Attendu par le Wortlaut : il est NOMME.
+4. **NETTOYER** : vider la cellule de T14-MA-C au mercredi.
+
+⚠ Ne PAS entamer ce montage sans la marge de contexte pour le finir ET le
+nettoyer — un bloc vide traine deja au jeudi 20.08 pour avoir force ainsi au
+TEST 24.
 
 ## ANCIENNE RESERVE D INSTRUMENT (resolue, gardee pour memoire)
 
