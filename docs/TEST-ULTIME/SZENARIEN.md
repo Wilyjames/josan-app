@@ -1656,6 +1656,41 @@ Verlauf — cette règle-là était déjà juste et le banc la verrouille.
 Aucune nouvelle chaîne d'interface : les verbes du journal sont stockés bruts et
 affichés tels quels (I6 sans objet).
 
+**RÉSERVE ÉCRITE — la re-mesure à l'écran n'a PAS pu être faite, et voici
+exactement pourquoi.** Chaîne verte, déployée (chunk `index-QbQTInvW.js`
+vérifié chargé, version `47535171`). Mais pour VOIR une des quatre nouvelles
+traces apparaître, il faudrait accomplir l'acte pour de vrai :
+
+* **inviter** → envoie un e-mail à une personne réelle ;
+* **supprimer un accès** → retire à quelqu'un son droit d'entrer (I2) ;
+* **changer des rôles** → modifie ce qu'une vraie personne peut voir et écrire.
+
+J'ai tenté la seule voie qui semblait propre : le **mode démo** de l'app. Il
+fonctionne à l'écran — j'ai ajouté le rôle « Unterkunft » à un compte de
+démonstration, la ligne l'affiche —, mais **aucune trace n'est arrivée dans le
+magasin**. La raison est structurelle et voulue : le mode démo appelle
+`setDemo(true)`, et dans ce mode `sSet` rend la main AVANT d'écrire quoi que ce
+soit. **Le mode démo n'écrit rien, il ne peut donc jamais prouver qu'une chose
+EST écrite.** Instrument inadapté, constat noté plutôt que contourné.
+
+Ce qui EST établi : les deux étages du banc n°169, et le fait mesuré qui a
+ouvert le défaut (onze accès existants, zéro trace d'invitation). Ce qui ne
+l'est pas : avoir vu l'entrée apparaître à l'écran. Ce sera fait le jour où
+Wilfrid invitera ou modifiera un accès pour de vrai — une ligne
+`zugang_eingeladen` doit alors apparaître au Verlauf, avec l'e-mail, le rôle
+et l'auteur.
+
+Sortie du mode démo vérifiée : le journal réel porte toujours ses **334**
+entrées, 69 Mitarbeiter, les quatre règles de Zuschlag dans leur état d'origine
+(Samstag inactif) et les paramètres carburant à 8 / 12 / 2 €. Rien du monde réel
+n'a bougé pendant la démonstration — ce qui, au passage, confirme l'isolation du
+mode démo.
+
+LEÇON 41 (outil) — **un mode qui n'écrit pas ne peut pas servir à prouver une
+écriture.** Le mode démo est fait pour montrer, pas pour mesurer la
+persistance ; l'utiliser pour vérifier une trace, c'est se condamner à un zéro
+qui ne veut rien dire.
+
 ---
 
 ## DÉFAUT n°170 — 2026-08-16 · « le calendrier était une entrée cachée des bancs »
