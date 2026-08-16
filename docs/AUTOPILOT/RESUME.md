@@ -89,7 +89,30 @@ annules » a montre « Kein Material erfasst » — ce qui est CORRECT (le seul
 materiel de la semaine est sur le mercredi annule) mais **ne separe pas les
 deux causes**. A rejouer avec du materiel sur un jour NON annule.
 
-## ⚠ RESERVE D INSTRUMENT — le panneau Browser n est plus affiche
+## ECRAN : REVENU (Wilfrid a rouvert le panneau). Session intacte.
+
+## TEST 27 — JOUE, defaut **n192** corrige
+
+Verlauf **381 → 382** apres « ✓✓ Ganze Woche bestaetigen » sur DEUX Schichten
+(KW 53, 30.12 + 01.01) : une seule ligne, aucun jour nomme. Si chaque jour
+etait traite individuellement : 383. `wocheBestaetigen` ecrivait pourtant
+`details:{anzahl, schichten:[...]}` ; `betroffenText` ne lisait que
+`geloescht/kaesten/bereiche/dateien`. Dixieme defaut d adressage.
+Corrige par `gedeckteTage(details, tagName)` dans **`lib/verlauf.js`** (pur,
+testable) + `gedeckteSchichtenText` dans VerlaufView, a cote de sa sœur du
+n129. Rien touche au repository ni au format du journal (append-only).
+
+Au passage : `montagVonWeekTag` (n191) tient en production sur KW 53 — les
+jours vont bien de Mo 28.12.26 a So 03.01.27.
+
+## RESTE DU TEST 27 — 2e clause, non encore jouee
+
+« les jours **inconfirmables sont nommes** ». Cas tout pret : le mercredi
+19.08 STORNIERT de KW 34 (P-TEST17-STORNO). A jouer : ouvrir la vue MA d un MA
+qui y est planifie, semaine KW 34, et regarder si « Ganze Woche bestaetigen »
+NOMME le jour qu il ne peut pas confirmer.
+
+## ANCIENNE RESERVE D INSTRUMENT (resolue, gardee pour memoire)
 
 Les captures echouent (« the Browser pane is not displayed ») ET **les clics
 n aboutissent plus** : le menu ne s ouvre plus, un ref hors viewport est

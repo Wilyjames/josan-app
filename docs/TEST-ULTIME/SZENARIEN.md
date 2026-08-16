@@ -4996,3 +4996,97 @@ un essai grandeur nature de `montagVonWeekTag` (n°191) en production.
 Compter les lignes et regarder si les DEUX jours (30.12 et 01.01) sont nommés.
 Puis la seconde clause : « les jours inconfirmables sont nommés » — le mercredi
 19.08 STORNIERT de KW 34 en est le cas tout prêt.
+
+### TEST 27 — **JOUÉ. DÉFAUT n°192.**
+
+L'écran est revenu (Wilfrid a rouvert le panneau) ; la session était intacte,
+rien n'a été perdu.
+
+Terrain, sans aucun montage : vue MA de `T4-MA-STORNO`, semaine **KW 53 ·
+28.12-03.01.27** — la semaine à cheval sur deux années.
+
+    « 2 Schichten warten auf deine Antwort »  [✓✓ Ganze Woche bestätigen]
+    30 Mi  P-TEST22-JAHRESWECHSEL  07:00-15:00  NICHT BESTÄTIGT · offen
+    01 Fr  P-TEST22-JAHRESWECHSEL  07:00-15:00  NICHT BESTÄTIGT · offen
+
+Note au passage : les jours affichés vont bien de **Mo 28.12.26** à
+**So 03.01.27** — `montagVonWeekTag` (n°191) tient en production sur le cas
+qui l'avait motivée.
+
+UN clic : les deux jours passent à « ✓ bestätigt ». Puis le Verlauf — **et la
+preuve tient dans un compteur** :
+
+    AVANT : 381 EINTRÄGE          APRÈS : 382 EINTRÄGE      (+1 pour DEUX jours)
+
+    🟢 Bestätigung · woche bestaetigt · 16.08.2026, 15:39
+       👤 T4-MA-STORNO · — → bestaetigt
+       tag: 28.12-03.01.27 · name: T4-MA-STORNO
+
+Ni `schichtKey`, ni date, ni jour. Deux lignes plus bas, une confirmation par
+la CARTE affiche pourtant « schichtKey: b2:t3:p0 » : l'app SAIT nommer une
+Schicht. Si chaque jour était traité individuellement, le compteur serait passé
+de 381 à **383**.
+
+**CAUSE, famille (ii)** — une valeur que personne ne lit. `wocheBestaetigen`
+marque chaque Schicht individuellement dans l'ÉTAT, puis écrit
+`details:{anzahl, schichten:[schichtKey…]}` sous un commentaire qui dit mot
+pour mot « CE QUE LE CLIC A COUVERT, écrit noir sur blanc ». Côté écran,
+`betroffenText` ne lit que `geloescht/kaesten/bereiche/dateien` — **jamais
+`schichten`**. Produite, complète, et jamais montrée : **le dixième défaut
+d'adressage** de la campagne (n°177, 180, 182, 183, 185, 186, 188, 189, 190).
+
+C'est exactement le geste du **n°129**, dont ce correctif est la sœur : là,
+`details.geloescht` portait les noms des objets détruits et personne ne les
+lisait ; son commentaire dit « cette fonction est ce qui manquait pour les
+lire ». Il en manquait une seconde.
+
+**DECISION** — on ne touche NI au repository (l'entrée reste unique : le
+Wortlaut exige que chaque jour soit *traité individuellement*, pas qu'il y ait
+N lignes), NI au format du journal, qui est append-only. **On lit ce qui y est
+déjà écrit.** Les jours s'affichent par leur nom : un humain lit « Mittwoch »,
+pas « b2:t3:p0 ». La logique est pure et vit dans `lib/verlauf.js`
+(`gedeckteTage`) — testable pour de vrai, au lieu d'être enfermée dans le JSX
+comme sa sœur du n°129, que son banc ne peut vérifier qu'en lisant le source.
+
+**PRÉCAUTION QUI A ÉVITÉ UN FAUX DÉFAUT (P4)** : la mesure du TEST 25 — une
+seule ligne « woche bestaetigt » — ne prouvait RIEN. `T14-MA-B` n'avait qu'UN
+jour cette semaine-là ; « une trace par semaine » et « une trace par jour »
+donnaient alors exactement le même compteur. Il a fallu un cas à DEUX jours
+pour que la mesure sépare les deux causes.
+
+**RE-MESURE en production**, chunk `index-Cet2dGig.js` vérifié chargé :
+
+    🟢 Bestätigung · woche bestaetigt · 15:39 · T4-MA-STORNO
+       — → bestaetigt
+       ✓✓ Mittwoch · Freitag                    ← LES DEUX JOURS NOMMÉS
+       tag: 28.12-03.01.27 · name: T4-MA-STORNO
+
+    🟢 Bestätigung · woche bestaetigt · 14:40 · T14-MA-B
+       ✓✓ Donnerstag                            ← l'entrée d'AVANT le correctif
+
+    🟢 Bestätigung · schicht bestaetigt · 14:35
+       tag: 17.08-23.08.26 · schichtKey: b2:t3:p0   (aucune ligne ✓✓)
+
+**La plus belle preuve du diagnostic** : l'entrée écrite AVANT le correctif
+(celle du TEST 25, 14:40) affiche maintenant « ✓✓ Donnerstag » **sans avoir été
+réécrite**. Le journal est append-only et n'a pas bougé d'un octet : la donnée
+y était depuis le début, personne ne la lisait. Un défaut d'adressage, et rien
+d'autre.
+
+**NON-RÉGRESSION, sur le même écran** : l'entrée « schicht bestaetigt » (une
+seule Schicht, confirmée par la carte) ne porte AUCUNE ligne ✓✓ — elle nommait
+déjà sa Schicht par `schichtKey`. On n'a pas bavardé sur ce qui parlait déjà.
+Et le compteur reste à **382** : le correctif ne crée aucune entrée.
+
+Chaîne : lint LINT_EXIT=0 · vitest **453 fichiers / 7209 tests** VITEST_EXIT=0 ·
+deploy DEPLOY_EXIT=0 · re-mesuré en prod avec la non-régression au même écran.
+
+**VERDICT TEST 27, clause 1 : DÉFAUT n°192 — CORRIGÉ.**
+**Clause 2 (« les jours inconfirmables sont nommés ») : NON ENCORE JOUÉE** —
+cas tout prêt, le mercredi 19.08 STORNIERT de KW 34.
+
+LEÇON 104 — **un correctif de lecture répare le passé.** Parce que le journal
+est append-only et que la donnée y était déjà, brancher le lecteur a rendu
+lisibles toutes les entrées ANCIENNES, sans migration ni réécriture. Quand un
+défaut est d'adressage, le remède agit rétroactivement : c'est même le test le
+plus sûr qu'on a bien diagnostiqué un défaut d'adressage et non de calcul.

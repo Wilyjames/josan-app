@@ -185,3 +185,43 @@ export async function verlaufArchiv(domaene = null) {
   const arr = (Array.isArray(log) ? log : []).slice().reverse();
   return domaene ? arr.filter((e) => e.domaene === domaene) : arr;
 }
+
+// ============================================================
+//  n°192 — CE QUE LE CLIC A COUVERT, nommé.
+//
+//  Mesuré au TEST 27 : « Ganze Woche bestätigen » sur DEUX Schichten fait
+//  passer le Verlauf de 381 à **382** entrées — UNE seule ligne, où aucun des
+//  deux jours n'est nommé. Le Wortlaut demande l'inverse : « chaque jour est
+//  traité individuellement dans le Verlauf ».
+//
+//  L'information n'a jamais manqué. `wocheBestaetigen`
+//  (`bestaetigung/repository.js`) range depuis toujours
+//  `details:{anzahl, schichten:[schichtKey…]}`, sous un commentaire qui dit mot
+//  pour mot « CE QUE LE CLIC A COUVERT, écrit noir sur blanc ». Personne ne la
+//  lisait — exactement comme `details.geloescht` avant le n°129.
+//
+//  Le `schichtKey` s'écrit `b<bloc>:t<jour>:p<ligne>` : on en tire le JOUR,
+//  parce qu'un humain lit « Mittwoch », pas « b2:t3:p0 ». Repli sur la clé
+//  brute si elle ne se laisse pas lire, et JAMAIS de levée : le journal est
+//  append-only et contiendra toujours ce que d'anciennes versions y ont mis.
+// ============================================================
+/** Les jours couverts par une entrée de Verlauf, dans l'ordre d'écriture et
+ *  sans doublon. Rend `{ tage: string[], anzahl: number }`, ou `null` quand
+ *  l'entrée ne couvre rien de nommable. `tagName` vient de l'appelant (DAYS
+ *  traduit) — cette fonction ne connaît ni i18n ni React. */
+export function gedeckteTage(details, tagName = (i) => String(i)) {
+  try {
+    if (!details || typeof details !== "object") return null;
+    const keys = (Array.isArray(details.schichten) ? details.schichten : [])
+      .filter((k) => typeof k === "string" && k);
+    if (!keys.length) return null;
+    const tage = [];
+    for (const k of keys) {
+      const m = /(?:^|:)t([0-6])(?::|$)/.exec(k);
+      const nom = m ? String(tagName(Number(m[1]))) : k;
+      if (!tage.includes(nom)) tage.push(nom);
+    }
+    const a = Number(details.anzahl);
+    return { tage, anzahl: Number.isFinite(a) && a > 0 ? a : keys.length };
+  } catch { return null; }
+}

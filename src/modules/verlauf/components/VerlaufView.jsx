@@ -17,8 +17,8 @@
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { verlaufListe, verlaufArchiv } from "../../../lib/verlauf.js";
-import { berlinZeit } from "../../../lib/dates.js";
+import { verlaufListe, verlaufArchiv, gedeckteTage } from "../../../lib/verlauf.js";
+import { berlinZeit, DAYS } from "../../../lib/dates.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { downloadText } from "../../../lib/files.js";
 // §12.3 — les conséquences d'un changement, et la règle « un événement ne
@@ -86,6 +86,35 @@ const personText = (v) => {
  *  append-only et contiendra toujours ce que d'anciennes versions y ont écrit.
  *  Elle rend `null` plutôt que de lever, quoi qu'elle lise.
  */
+/** n°192 — CE QUE LE CLIC A COUVERT, nommé.
+ *
+ *  Mesuré au TEST 27 : « Ganze Woche bestätigen » sur DEUX Schichten fait
+ *  passer le Verlauf de 381 à **382** entrées — une seule ligne, où aucun des
+ *  deux jours n'est nommé. Le Wortlaut demande l'inverse : « chaque jour est
+ *  traité individuellement dans le Verlauf ».
+ *
+ *  L'information n'a jamais manqué. `wocheBestaetigen` range depuis toujours
+ *  `details:{anzahl, schichten:[schichtKey…]}`, sous un commentaire qui dit
+ *  mot pour mot « CE QUE LE CLIC A COUVERT, écrit noir sur blanc ». Personne
+ *  ne la lisait — exactement comme `details.geloescht` avant le n°129, dont
+ *  cette fonction-ci est la sœur.
+ *
+ *  Le `schichtKey` s'écrit `b<bloc>:t<jour>:p<ligne>` : on en tire le JOUR,
+ *  parce qu'un humain lit « Mittwoch », pas « b2:t3:p0 ». Repli sur la clé
+ *  brute si elle ne se laisse pas lire — comme `personText` et
+ *  `betroffenText`, cette fonction ne doit JAMAIS tomber : le journal est
+ *  append-only et contiendra toujours ce que d'anciennes versions y ont mis.
+ */
+function gedeckteSchichtenText(details) {
+  const g = gedeckteTage(details, (i) => tt(DAYS[i]));
+  if (!g) return null;
+  return (
+    <div className="vlf-grund">
+      ✓✓ <b>{g.tage.join(" · ")}</b>
+      {g.tage.length !== g.anzahl ? ` — ${g.anzahl} ${tt("Schichten")}` : ""}
+    </div>
+  );
+}
 function betroffenText(details) {
   try {
     if (!details || typeof details !== "object") return null;
@@ -283,6 +312,10 @@ export default function VerlaufView({ toast }) {
                     d'audit qui ne distingue pas ses actes n'en est pas un.
                     ============================================================ */}
                 {betroffenText(e.details)}
+                {/* n°192 — une confirmation « toute la semaine » couvre
+                    plusieurs jours : ils se nomment, sinon l'entrée ne dit
+                    pas ce qu'elle a signé. */}
+                {gedeckteSchichtenText(e.details)}
                 {/* §12.3 — CE QUE ÇA A ENTRAÎNÉ. « Uhrzeit geändert » ne
                     sert qu'à prouver qu'on a changé quelque chose ; la
                     suite sert à comprendre pourquoi six personnes n'ont
