@@ -14,7 +14,7 @@
 //  En annexe (§Z), l'autre moitié de la question : une donnée dégradée ne
 //  doit éteindre aucun écran.
 // ============================================================
-import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, vi } from "vitest";
 import { MEM, setDemo, sGet } from "../lib/storage.js";
 import { weekEinsaetze, packWeek, unpackWeek, blockHatEinsatz, emptyBlock,
   aktiveBaustellenNamen, setBestaetigungsTor,
@@ -438,6 +438,11 @@ describe("ACTE 6 · Nachtrag décidé — la recette, la prévision et le Projek
 //  ACTE 7 — LE VORSCHUSS EST COUPÉ EN DEUX FOIS
 // ============================================================
 describe("ACTE 7 · Vorschuss partiel — le solde, la cloche et le Prüfassistent", () => {
+  // n°170 : horloge fixe — la règle « le 15 qui coupe » ne doit pas dépendre
+  // du jour où le banc tourne.
+  beforeAll(() => { vi.useFakeTimers(); vi.setSystemTime(new Date("2026-08-10T09:00:00Z")); });
+  afterAll(() => { vi.useRealTimers(); });
+
   const poser = async () => {
     await sonstigeAntraegeRepository.antragStellen({ typ: "vorschuss", name: "Anna",
       mitarbeiterId: "m1", betrag: 500, grund: "Auto-Reparatur" });

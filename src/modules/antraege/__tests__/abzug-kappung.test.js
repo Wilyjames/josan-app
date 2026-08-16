@@ -15,7 +15,7 @@
 //  « 0 € abgezogen » écrit dans le magasin ferait croire à un remboursement
 //  qui n'a pas eu lieu.
 // ============================================================
-import { describe, it, expect, beforeEach, vi } from "vitest";
+import { describe, it, expect, beforeEach, beforeAll, afterAll, vi } from "vitest";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { abzugKappung } from "../timeline.js";
 import { naechsteFaelligkeit } from "../logic.js";
@@ -69,7 +69,23 @@ describe("la règle pure du plafond", () => {
   });
 });
 
+// ============================================================
+//  16.08 · DÉFAUT n°170 — CE BANC ÉTAIT ÉPINGLÉ AU CALENDRIER.
+//
+//  Les dates attendues ici (« 2026-09-15 ») ne tenaient que si le banc
+//  tournait AVANT le 16 du mois. Règle n°115 : un Vorschuss accordé jusqu'au
+//  15 part au salaire du 15 de CE mois, accordé après, du mois SUIVANT. Le
+//  dépôt lit l'heure de la MACHINE — donc à 00 h 00 le 16, ce banc virait au
+//  rouge tout seul, et avec lui toute la suite, et avec elle tout déploiement.
+//  Mesuré pour de vrai le 16.08 à 02 h : trois fichiers, huit tests.
+//
+//  On FIXE donc l'horloge : la règle se mesure sur une date choisie, jamais
+//  sur le jour où l'on passe.
+// ============================================================
 describe("la coupe, sur le vrai dépôt", () => {
+  beforeAll(() => { vi.useFakeTimers(); vi.setSystemTime(new Date("2026-08-10T09:00:00Z")); });
+  afterAll(() => { vi.useRealTimers(); });
+
   it("⑥ 450 € demandés sur 333,28 € disponibles → 333,28 € pris, le reste reste dû", async () => {
     const v = await genehmigt(450);
     const nach = await repo.vorschussAbziehen({ id: v.id, abgezogenVon: "Lohnbuchhaltung",

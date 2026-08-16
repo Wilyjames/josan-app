@@ -9,7 +9,7 @@
 //   · le Nachweis doit rester cohérent après correction ;
 //   · les coûts salariaux transmis à Statistik ne doivent pas être dupliqués.
 // ============================================================
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, beforeAll, afterAll, vi } from "vitest";
 import { MEM, setDemo, sGet } from "../lib/storage.js";
 import { zaehltMit, istAusfallBezahlt, berechneLohnMonat,
   normLohnKonfig } from "../modules/lohn/logic.js";
@@ -254,6 +254,12 @@ describe("S237 · Vorschuss approuvé mais NON déduit", () => {
 });
 
 describe("S238 · Vorschuss déduit DEUX FOIS", () => {
+  // n°170 : la règle « le 15 qui coupe » se mesure sur une date CHOISIE.
+  // Sans cette horloge fixe, ce bloc virait au rouge tout seul le 16 de
+  // chaque mois — et bloquait tout déploiement.
+  beforeAll(() => { vi.useFakeTimers(); vi.setSystemTime(new Date("2026-08-10T09:00:00Z")); });
+  afterAll(() => { vi.useRealTimers(); });
+
   const antrag = { id: "v1", typ: "vorschuss", status: "genehmigt", betrag: 500,
     name: "Anna", mitarbeiterId: "m1" };
 
