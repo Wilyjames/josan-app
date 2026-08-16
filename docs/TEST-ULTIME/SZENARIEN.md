@@ -2981,3 +2981,87 @@ LEÇON 69 — **le dédoublonnage se juge sur ce qu'il ne fusionne PAS.** Fusion
 par personne aurait effacé un vrai second avertissement ; fusionner par code
 aurait effacé la deuxième personne. Les trois quarts de ce banc protègent ce
 qui doit RESTER distinct — c'est là qu'un correctif de ce genre se casse.
+
+---
+
+## DÉFAUT n°179 — **CLOS** · 2026-08-16 · « la pastille de repos suivait la personne, pas le jour »
+
+**TEST 16**, cas « repos insuffisant entre deux Schichten », provoqué pour de
+bon. Chantier `P-TEST16-RUHE` créé dans KW 33, `T4-MA-STORNO` posé
+**jeudi 22:00-06:00** puis **vendredi 07:00-15:00** — une heure de repos.
+
+**Ce qui a bien répondu, pendant la frappe :**
+
+    T4-MA-STORNO   Σ 22:30 H/W   ⏱ 1.0 H
+    ⚠ HINWEISE (1)
+       T4-MA-STORNO · <11H RUHE → Schicht kürzen oder Person tauschen
+
+Le cas est signalé au moment de la saisie, avec l'écart chiffré et le remède.
+Et le compteur dit **(1)** — la correction du n°178 tient sur un cas neuf.
+C'est aussi la preuve à l'écran que le n°177 n'a **pas** éteint les vrais
+avertissements : la même heure qui se taisait sur une nuit annulée parle sur
+une nuit réelle.
+
+**Ce qui a mal répondu.** En ouvrant la Schicht du **DIMANCHE**
+(`T10-BAU-CONFIRM`, 08:00-16:00, précédée du vendredi 15:00 — **quarante et
+une heures** de repos) :
+
+    T4-MA-STORNO   Σ 22:30 H/W   ⏱ 1.0 H      ← la même pastille
+    (aucun bloc HINWEISE)                      ← le panneau, lui, se tait
+
+La pastille annonçait « une heure de repos » sur un jour qui en avait
+quarante et une.
+
+**CAUSE, famille (ii) — une valeur que personne ne lit.** `ruheVerstoesse`
+rend `{name, gap, vonE, zuE}` : les deux Schichten de la paire sont nommées,
+chacune avec sa semaine et son jour. L'agrégation les jetait pour ne garder que
+le **nom** — et la fonction est appelée **sans bornes de dates**, donc sur
+toutes les semaines de la base. Une violation de février 2027 marquait les
+lignes d'août 2026.
+
+Même geste que le n°178, une heure plus tôt : une information fine à la source,
+aplatie par son consommateur. Là on comptait des lignes au lieu de problèmes ;
+ici on perdait le jour.
+
+**Le correctif :** la pastille est indexée `nom|semaine|jour`, et marque **les
+deux bouts de la paire** — celle qui finit trop tard et celle qui commence trop
+tôt, parce que le planificateur peut agir sur l'une ou sur l'autre et que
+« Schicht kürzen oder Person tauschen » vaut pour les deux. Mais seulement
+celles-là.
+
+**Banc à deux étages** `n179-die-ruhe-plakette-folgte-der-person.test.js`, 8
+mesures. **UNIT** : le radar désigne bien ses deux Schichten avec semaine et
+jour — c'est exactement ce qu'on jetait. **KETTE**, sur la vraie semaine
+construite avec `emptyBlock` : ③ rejoue le défaut (l'ancienne clé marquait tous
+les jours) ; ④ jeudi et vendredi portent la pastille ; ⑤ ⭐ le dimanche ne la
+porte plus ; ⑥ ni les jours non travaillés ; ⑦ ⭐ **une violation dans une autre
+semaine ne marque plus celle-ci**, sans effacer la sienne ; ⑧ une personne sans
+conflit n'a plus rien nulle part.
+
+**RE-MESURE après déploiement** (chunk `index-DG_woTeQ.js`, session conservée),
+**même Schicht du dimanche, même éditeur** :
+
+    AVANT : Σ 22:30 H/W   ⏱ 1.0 H
+    APRÈS : Σ 22:30 H/W
+
+Le compteur de semaine affiche toujours « **1 × <11h Ruhe** » — un conflit dans
+la semaine, ce qui est exact : la paire jeudi/vendredi est intacte.
+
+Chaîne : lint EXIT=0 · vitest **440 fichiers / 7068 tests** EXIT=0 · build
+EXIT=0 · deploy EXIT=0 (Version `32f09947`) · re-mesuré en prod.
+
+**P-* EN COURS** : le chantier `P-TEST16-RUHE` (KW 33, jeudi + vendredi) reste
+en place pour les deux derniers cas du TEST 16 ; il part au nettoyage.
+
+LEÇON 70 — **trois avertissements faux en une soirée, trois causes différentes,
+un seul effet.** Le n°177 en inventait un (nuit annulée), le n°178 le doublait,
+le n°179 l'affichait partout. Aucun n'était une faute de calcul : la règle était
+juste à chaque fois, et c'est son ADRESSAGE qui était faux — quel fait, pour
+qui, quel jour. Quand on vérifie une alerte, calculer juste ne suffit pas ; il
+faut demander « et elle s'affiche OÙ ? ».
+
+LEÇON 71 — **un agrégat sans borne finit par tout mélanger.** `ruheVerstoesse(data)`
+sans dates balaye toute la base, et personne ne s'en souciait tant que la clé
+était le nom. La question à poser devant toute agrégation : de quoi la clé
+a-t-elle besoin pour désigner UN fait — et qu'est-ce qu'on jette en la
+choisissant plus courte ?

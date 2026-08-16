@@ -2402,11 +2402,40 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // N'ÉTAIT APPELÉ PAR PERSONNE (inventaire du 08.08) : la règle existait,
   // le planificateur ne la voyait jamais. Elle rejoint la pastille de charge
   // hebdomadaire, sa voisine naturelle — même loi, même endroit.
-  const ruheJeName={};
+  // ============================================================
+  //  TEST 16 · DÉFAUT n°179 — LA PASTILLE DE REPOS SUIVAIT LA PERSONNE,
+  //  PAS LE JOUR.
+  //
+  //  `ruheJeName` était indexé par NOM seul, sur `ruheVerstoesse(data)`
+  //  appelé SANS bornes de dates — donc sur toutes les semaines de la base.
+  //  Une personne ayant un repos trop court n'importe où portait « ⏱ x.x h »
+  //  sur CHACUNE de ses lignes, dans toutes les semaines, y compris les jours
+  //  parfaitement réglementaires.
+  //
+  //  Mesuré à l'écran le 16.08 : après avoir provoqué un vrai conflit
+  //  jeudi 22:00-06:00 → vendredi 07:00 (une heure de repos), la pastille
+  //  « ⏱ 1.0 H » s'affichait aussi sur la Schicht du DIMANCHE, précédée du
+  //  vendredi 15:00 — quarante et une heures de repos. Le panneau HINWEISE,
+  //  lui, se taisait correctement : il est indexé `personne|jour`.
+  //
+  //  CAUSE, famille (ii) — une valeur que personne ne lit. `ruheVerstoesse`
+  //  rend `{name, gap, vonE, zuE}` : les deux Schichten de la paire sont
+  //  nommées, avec leur semaine et leur jour. L'agrégation les jetait pour
+  //  ne garder que le nom.
+  //
+  //  On marque désormais LES DEUX BOUTS de la paire — celle qui finit trop
+  //  tard et celle qui commence trop tôt — parce que le planificateur peut
+  //  agir sur l'une ou sur l'autre, et que « Schicht kürzen oder Person
+  //  tauschen » vaut pour les deux. Mais seulement celles-là.
+  // ============================================================
+  const ruheJeTag={};
   for(const v of ruheVerstoesse(data)){
-    const p=ruheJeName[v.name]||(ruheJeName[v.name]={n:0,min:99});
-    p.n++;if(v.gap<p.min)p.min=v.gap;}
-  const ruheChip=(name)=>{const r=name&&ruheJeName[name];if(!r)return null;
+    for(const e of [v.vonE,v.zuE]){
+      if(!e)continue;
+      const k=`${v.name}|${e.weekTag}|${e.tag}`;
+      const p=ruheJeTag[k]||(ruheJeTag[k]={n:0,min:99});
+      p.n++;if(v.gap<p.min)p.min=v.gap;}}
+  const ruheChip=(name,weekTag,tag)=>{const r=name&&ruheJeTag[`${name}|${weekTag}|${tag}`];if(!r)return null;
     return<span className="wchip" title={`${tt("Ruhezeit unter 11 h zwischen zwei Schichten")} — ${tt("Referenz ArbZG")} §5`}
       style={{background:C.lineSoft,color:C.red}}>⏱ {r.min.toFixed(1)} h</span>;};
   // Leistungsnote als Chip (★, Ampel). Nur Dispo/Leitung — nie beim Mitarbeiter.
@@ -3459,7 +3488,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               return(<tr key={pi}>
                 <td><select className="k2-in cell" value={pd.funktion} onChange={e=>setP(bi,pi,d,"funktion",e.target.value)}>
                   <option value="">{tt("— Funktion —")}</option>{[...new Set([pd.funktion,...FUNKTIONEN])].filter(Boolean).map(f=><option key={f}>{f}</option>)}</select>{isSakraFn(pd.funktion)&&<span className="sakra-chip">⭐</span>}</td>
-                <td><input list="k2-manames" className={"k2-in cell"+(bstFarbe?" bst-nm-"+bstFarbe:"")} title={bstFarbe==="gruen"?tt("bestätigt"):bstFarbe==="orange"?tt("unsicher / neu zu bestätigen"):bstFarbe==="rot"?tt("nicht bestätigt"):""} value={pd.gemeldet||""} placeholder={tt("Name …")} onChange={e=>setP(bi,pi,d,"gemeldet",e.target.value)}/>{auslChip(nmC)}{ruheChip(nmC)}{noteChip(nmC,pd)}{a&&<span className="wchip red">{a}!</span>}{dbl&&<span className="wchip amber" title={tt("Am selben Tag mehrfach eingeplant")+": "+dblWo}>{tt("Doppel:")} {dayCount[pd.gemeldet+"|"+d]}{tt("×")}</span>}{exp.length>0&&<span className="wchip red" title={exp.join(", ")}>⚠ {tt("Zert. abgelaufen")}</span>}{az.map((w,wj)=><span key={wj} className="wchip amber" title="Arbeitszeitgesetz">⚠ {w}</span>)}</td>
+                <td><input list="k2-manames" className={"k2-in cell"+(bstFarbe?" bst-nm-"+bstFarbe:"")} title={bstFarbe==="gruen"?tt("bestätigt"):bstFarbe==="orange"?tt("unsicher / neu zu bestätigen"):bstFarbe==="rot"?tt("nicht bestätigt"):""} value={pd.gemeldet||""} placeholder={tt("Name …")} onChange={e=>setP(bi,pi,d,"gemeldet",e.target.value)}/>{auslChip(nmC)}{ruheChip(nmC,week.tag,d)}{noteChip(nmC,pd)}{a&&<span className="wchip red">{a}!</span>}{dbl&&<span className="wchip amber" title={tt("Am selben Tag mehrfach eingeplant")+": "+dblWo}>{tt("Doppel:")} {dayCount[pd.gemeldet+"|"+d]}{tt("×")}</span>}{exp.length>0&&<span className="wchip red" title={exp.join(", ")}>⚠ {tt("Zert. abgelaufen")}</span>}{az.map((w,wj)=><span key={wj} className="wchip amber" title="Arbeitszeitgesetz">⚠ {w}</span>)}</td>
                 <td><input list="k2-manames" className="k2-in cell" value={pd.abgerechnet||""} placeholder={tt("wie gemeldet")} onChange={e=>setP(bi,pi,d,"abgerechnet",e.target.value)}/></td>
                 {/* Wortlaut 45bis : LA COLONNE UNTERKUNFT — remontée automatique
                     du module, setzen manuel par jour et par homme. Choisir un
