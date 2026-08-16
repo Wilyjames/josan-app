@@ -247,7 +247,14 @@ APP_TRAPS { # paid for by n133..n155. re-read before every chain and axis.
     dead (scroll and JS still work, which misleads): tabs_create +
     navigate — the session follows, nothing is lost.
   the screenshot canvas can be uncomposited -> read the DOM instead, and
-    say so in the ledger line.
+    say so in the ledger line. WITHOUT COMPOSITING the drawer's opening
+    transform is a COIN FLIP: it completed on 17.08 at 00h05 (menu clicks
+    landed) and did NOT at 00h40 (drawer stuck at x=-198, every menu ref
+    refused). So: never PLAN on menu navigation while the pane is hidden —
+    try once, and if the drawer is off-canvas, treat the screen as
+    unreachable and wait. header clicks always pass; only the drawer is
+    unreliable. (An earlier note claimed ref-clicks "still pass" — too
+    strong, corrected here.)
 }
 
 INVARIANTS {

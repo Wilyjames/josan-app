@@ -203,7 +203,25 @@ premiere hypothese a tester n est pas « l app se trompe » mais **« j ai attri
 un texte au mauvais element »**. Trois ticks perdus a chercher une faute
 arithmetique qui n existait pas.
 
-## 🛑 RESERVE D INSTRUMENT — 5e panne, nouvelle
+## 🛑 ETAT INSTRUMENT (17.08, 00h40) — surface REVENUE, panneau MASQUE
+
+La panne 5 (« Policy check ») est **finie** : `read_page` repond de nouveau.
+Mais le panneau est **masque** (panne 2) et cette fois **le tiroir de menu ne
+s ouvre pas** : il reste a `x = -198` et TOUTE entree de menu est refusee.
+Deux tentatives, apres deux clics sur ☰. Header OK, tiroir non.
+
+**CORRECTION D UNE NOTE TROP FORTE (la mienne)** : j avais ecrit que sans
+compositing « les clics par ref passent quand meme ». C est un COUP DE DES —
+le tiroir s est ouvert a 00h05, pas a 00h40. Ne jamais PLANIFIER une navigation
+par menu quand le panneau est masque : essayer une fois, et si le tiroir est
+hors cadre, considerer l ecran comme inatteignable et attendre.
+
+**CE QUI RESTE DU AU n200** : confirmer par `read_page` (roles) que les trois
+lignes `📄 LN verspätet -3`, `⛽ Tankbeleg fehlt -2`, `🗂 Dokument spät -2` sont
+bien des **boutons** et que la seule puce est `MANUELL: -5`. Geste : Menu >
+PLANUNG > Notation & Stellungnahme, puis `read_page{filter:"all"}` sur la carte.
+
+## 🛑 ARCHIVE — 5e panne (resolue)
 
 `get_page_text` et `read_page` rendent **« Policy check temporarily unavailable;
 retry »**, de facon repetee. Ce n est aucune des quatre pannes cataloguees
