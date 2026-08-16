@@ -211,7 +211,46 @@ export function stornoNotifikationen(einsaetze, status, maId, statusMap, ziel = 
 //  pas. Une consigne périmée ne se corrige pas en ajoutant un message : elle
 //  se retire.
 // ============================================================
-export const VERALTET_BEI_STORNO = ["schicht_zuweisung", "schicht_aenderung"];
+// ============================================================
+//  TEST 21 · DÉFAUT n°187 — LA CASCADE DE STATUTS LAISSAIT UNE TRACE
+//  FANTÔME DANS LA BOÎTE DE LA DISPOSITION.
+//
+//  Cascade jouée le 16.08 sur la même Schicht, comme le TEST 21 l'exige :
+//      offen -> Erfolgreich -> Problem -> Ausfall bezahlt -> Storniert
+//  État final : STORNIERT. Et pourtant, dans la boîte du Teamleiter :
+//      dispo:teamleiter · schicht_problem
+//      « P-TEST17-STORNO · Mittwoch — die Einsatzleitung hat ein Problem
+//        festgestellt: … » — Ursache klären und Folgen prüfen.
+//  Une escalade « clarifie la cause » pour une journée qui n'aura pas lieu.
+//
+//  CAUSE, famille (iii) — un déclencheur manquant, à DEUX étages :
+//    1. cette liste était une liste blanche de DEUX types ;
+//    2. et la purge (App.jsx) ne parcourait que les boîtes `art:"ma"` —
+//       une notification adressée à `dispo:*` restait donc invisible même
+//       si son type y figurait.
+//
+//  Le S-077 avait posé la doctrine en toutes lettres : « Une consigne
+//  périmée ne se corrige pas en ajoutant un message : elle se retire. »
+//  Elle ne valait que pour le Mitarbeiter ; la Disposition, elle, gardait
+//  ses consignes mortes.
+//
+//  `material_geplant` N'Y ENTRE PAS, et c'est mesuré, pas supposé. Son
+//  ciblage réel, relevé en production, est
+//      { view:"material", wi:2, tag:"17.08-23.08.26", bi:2 }
+//  — ici `tag` désigne la SEMAINE, pas le jour, et il n'y a aucun jour.
+//  La purge ne pourrait donc pas garantir qu'elle vise le jour annulé :
+//  la retirer effacerait une consigne peut-être encore valable pour un
+//  AUTRE jour du même bloc. On ne retire que ce qu'on sait périmé.
+//  (Le même nom `tag` désigne le jour ici et la semaine là — c'est le
+//  piège « keys differ across tables », dans sa version la plus sournoise :
+//  même mot, deux sens.)
+// ============================================================
+export const VERALTET_BEI_STORNO = ["schicht_zuweisung", "schicht_aenderung",
+  "schicht_problem"];
+
+/** Les boîtes de la Disposition qui peuvent porter une consigne devenue
+ *  sans objet quand une Schicht est annulée. */
+export const DISPO_BOXEN_BEI_STORNO = ["teamleiter", "material"];
 
 /** Ids des notifications devenues sans objet parce que LEUR Schicht vient
  *  d'être annulée. Le ciblage est exact — semaine + bloc + jour : annuler le

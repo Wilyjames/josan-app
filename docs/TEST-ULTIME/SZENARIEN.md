@@ -4200,3 +4200,118 @@ LEÇON 93 — **quand deux lectures se défendent, ce n'est pas au correctif de
 choisir : c'est le signe qu'il faut CHERCHER, pas décider.** J'ai écrit la
 question au journal plutôt que d'inventer ; la réponse existait depuis douze
 jours, à un `grep` de distance.
+
+---
+
+## TEST 21 — CHANGEMENT DE STATUT EN CASCADE · **CLOS**
+
+Spec : « Enchaîne sur une même Schicht : `offen → Erfolgreich → Problem →
+Ausfallschicht → Storniert`. À chaque étape : Lohn · Nachweis · matériel ·
+Kraftstoff · Verlauf — et qu'aucun état intermédiaire ne laisse de trace
+fantôme. »
+
+Cascade jouée sur `P-TEST17-STORNO` (KW 34, mercredi 19.08, deux personnes).
+
+**LE VERLAUF ENREGISTRE LES CINQ MARCHES**, chacune avec son `vorher → nachher` :
+
+    Ausfallschicht unbezahlt -> geplant
+    geplant                  -> Erfolgreich
+    Erfolgreich              -> Problem              [motif saisi]
+    Problem                  -> Ausfallschicht bez.  [motif saisi]
+    Ausfallschicht bezahlt   -> Storniert            [motif saisi]
+
+**Le dialogue de motif suit la nature du statut** : absent pour `Erfolgreich`
+(rien à justifier), présent pour `Problem`, `Ausfall` et `Storniert`.
+
+**CONSTAT** : le select ne propose que `Ausfallschicht bezahlt` et
+`unbezahlt` — la variante nue `Ausfallschicht` (que `statusWirkung` connaît
+comme « Ausfall · Entscheidung offen », `pending: true`) n'est pas choisissable
+à l'écran. Ce n'est pas un défaut en soi — obliger à trancher payé/non payé est
+défendable — mais l'état existe dans le code. **Non établi** : je n'ai pas
+vérifié s'il subsiste des Schichten dans cet état en production, faute d'un
+moyen de les y mettre.
+
+**INCIDENT DE SONDE, écrit parce qu'il compte** : une transition est apparue
+sans motif au Verlauf, et j'ai failli ouvrir un défaut. Le dialogue met **~900
+ms** à s'ouvrir ; ma sonde mesurait à 300 ms et cliquait « Speichern » sur un
+formulaire vide. Refait avec le bon délai : le motif arrive. **Dixième faux
+défaut évité.**
+
+**LA TRACE FANTÔME EXISTAIT — défaut n°187**, ci-dessous.
+
+---
+
+## DÉFAUT n°187 — **CLOS** · 2026-08-16 · « la cascade laissait une consigne morte chez la Disposition »
+
+**JOUÉ À L'ÉCRAN.** État final de la cascade : **Storniert**. Et pourtant, dans
+la boîte du Teamleiter :
+
+    dispo:teamleiter · schicht_problem
+    « P-TEST17-STORNO · Mittwoch — die Einsatzleitung hat ein Problem
+      festgestellt: … Ursache klären und Folgen prüfen. »
+
+Une escalade « clarifie la cause et vérifie les conséquences » pour une journée
+qui n'aura pas lieu. `Problem` était une **marche**, pas une destination — et il
+a laissé sa consigne derrière lui.
+
+**CAUSE, famille (iii) — un déclencheur manquant, à DEUX étages :**
+1. `VERALTET_BEI_STORNO` était une liste blanche de **deux** types
+   (`schicht_zuweisung`, `schicht_aenderung`) ;
+2. la purge d'`App.jsx` ne parcourait que les boîtes `art:"ma"` — une
+   notification adressée à `dispo:*` restait invisible **même si son type y
+   avait figuré**. Corriger l'un sans l'autre n'aurait rien changé.
+
+La doctrine existait pourtant, écrite au S-077 : « Une consigne périmée ne se
+corrige pas en ajoutant un message : **elle se retire**. » Elle ne valait que
+pour le Mitarbeiter ; la Disposition gardait ses consignes mortes.
+
+### LE REVIREMENT — et c'est le plus instructif de ce tick
+
+J'avais aussi ajouté `material_geplant` à la liste, par le même raisonnement.
+**Le banc passait au vert.** La re-mesure en production l'a montrée **toujours
+présente** après l'annulation.
+
+Cause : mon banc **fabriquait le payload avec MON ciblage** au lieu de mesurer
+celui de l'appelant réel.
+
+    ziel attendu par la purge : { weekTag, block, tag: <jour 0-6> }
+    ziel réel du Material     : { view, wi, tag: "17.08-23.08.26", bi }
+
+Le même nom `tag` désigne le **jour** chez l'un et la **semaine** chez l'autre.
+Et surtout : ce ciblage ne porte **aucun jour**. La purge ne pourrait donc pas
+prouver que la consigne vise le jour annulé, et la retirer effacerait peut-être
+un besoin encore valable pour un autre jour du même bloc.
+
+**DECISION : `material_geplant` est RETIRÉ de la liste.** On ne retire que ce
+qu'on sait périmé. La boîte `dispo:material` reste balayée — prête si son
+ciblage s'affine un jour.
+
+**Banc à deux étages** `n187-die-geisterspur-der-disposition.test.js`, 11
+mesures. **UNIT** : le défaut rejoué ; le Problem retiré ; ③ ⭐ le Material
+**pas** retiré, avec son ciblage réel copié de la production ; ④ ⭐ l'annonce
+d'annulation **survit** — l'effacer serait absurde ; ⑤ annuler le mercredi ne
+touche pas le jeudi ; ⑥ sans ciblage fin on ne retire **rien** ; ⑦ les deux
+types historiques sont intacts. **KETTE**, avec les **vrais** payloads produits
+par leurs fonctions : ⑧ le Problem reconnu, le Material non ; ⑨ ⭐ chaque
+payload retiré vit dans une boîte effectivement balayée — le second étage du
+défaut ; ⑩ le Problem va au Teamleiter, jamais au Mitarbeiter.
+
+**RE-MESURE après déploiement** (chunk `index-1cy2GIt0.js`) : `Problem` posé
+puis `Storniert` — la notification `schicht_problem` **a disparu** de la boîte
+du Teamleiter, et les deux `baustelle_storniert` des salariés sont bien là.
+
+Chaîne : lint EXIT=0 · vitest **448 fichiers / 7147 tests** EXIT=0 · build
+EXIT=0 · deploy EXIT=0 (Version `9bd942b0`) · re-mesuré en prod.
+
+LEÇON 94 — **un banc qui fabrique lui-même son entrée ne teste que lui-même.**
+Le mien construisait `materialGeplantNotif(nom, ZIEL)` avec le ciblage que
+j'attendais, pas celui que l'appelant produit. Vert au banc, faux en
+production. Dans un étage KETTE, l'entrée doit venir du **vrai** producteur —
+et quand c'est impossible, elle doit être **copiée d'une mesure réelle**, pas
+inventée.
+
+LEÇON 95 — **le même mot peut désigner deux choses dans deux modules.** `tag`
+est le JOUR dans le ciblage du plan et la SEMAINE dans celui du matériel. Le
+piège « keys differ across tables » a ici sa forme la plus sournoise : pas deux
+clés différentes, mais **une seule clé aux deux sens**. Avant de comparer deux
+`ziel`, vérifier ce que chaque champ veut dire des deux côtés.

@@ -57,7 +57,7 @@ import { NotificationBell, PushOptIn } from "../modules/notifications/index.js";
 import { notificationsRepository, seedeDemoNotifications } from "../modules/notifications/repository.js";
 import { KRANK_IM_URLAUB_EMPFAENGER, urlaubstageImKrank } from "../modules/abwesenheit/logic.js";
 import AbwesenheitWaechter from "../modules/abwesenheit/components/AbwesenheitWaechter.jsx";
-import { stornoNotifikationen, materialGeplantNotif, istStornoStatus, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif, schichtProblemNotif, veralteteSchichtNotifs } from "../modules/notifications/ereignisse.js";
+import { stornoNotifikationen, materialGeplantNotif, istStornoStatus, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif, schichtProblemNotif, veralteteSchichtNotifs, DISPO_BOXEN_BEI_STORNO } from "../modules/notifications/ereignisse.js";
 import { sicheresZiel } from "../modules/notifications/logic.js";
 import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository, sKey as bstKey, schnappschuss as bstSchnappschuss, alleSchichtenVon as bstAlleSchichten, selbstAntwortErlaubt, wochenBilanz } from "../modules/bestaetigung/index.js";
 import { rueckRepository } from "../modules/bestaetigung/repository.js";
@@ -2713,7 +2713,13 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // pas. Le ciblage est exact (semaine + bloc + jour) et le retrait est
     // best-effort : un échec ici ne doit jamais manger le changement de statut.
     const maIds=[...new Set(eins.map(e=>maByName(data.stammdaten,e.name)?.id).filter(Boolean))];
-    Promise.all(maIds.map(id=>notificationsRepository.list({art:"ma",id})
+    // n°187 : la purge ne regardait que les boites des MITARBEITER. Une
+    // consigne adressee a la Disposition — « ein Problem festgestellt »,
+    // « Material bitte pflegen » — survivait a l annulation de sa Schicht.
+    // Meme doctrine, memes destinataires : une consigne perimee se retire.
+    const boxen=[...maIds.map(id=>({art:"ma",id})),
+      ...DISPO_BOXEN_BEI_STORNO.map(drole=>({art:"dispo",drole}))];
+    Promise.all(boxen.map(who=>notificationsRepository.list(who)
       .then(l=>Promise.all(veralteteSchichtNotifs(l,zielFein).map(nid=>notificationsRepository.zurueckziehen(nid))))))
       .then(()=>queryClient.invalidateQueries({queryKey:["notifications"]}))
       .catch(e=>console.warn("[plan] veraltete Schicht-Notifs",e));
