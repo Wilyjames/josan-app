@@ -94,29 +94,39 @@ DEFAUTS CLOS CE SEGMENT (7) — tous deployes et re-mesures a l ecran :
   n179 32f09947 · n180 fbfcc60f · n181 c2bb3062
   Suite : 442 fichiers / 7088 tests. Dernier chunk : index-DN3uN2mZ.js.
 
-⭐ EN COURS : TEST 17 — SCHICHT STORNIERT. 6 points sur 9 joues.
-  Chantier P-TEST17-STORNO, KW 34, Mi 19.08 07:00-15:00, T4-MA-STORNO,
-  + position materiel P-TEST17-MATERIAL x3. Statut actuel : Storniert, motif
-  « Kunde hat den Termin abgesagt ». IL RESTE EN PLACE — a supprimer quand le
-  TEST 17 sera clos (dialogue « LOESCHEN »), il porte un titre residuel sur Mo.
-  JOUE : (1) motif — dialogue qui nomme et annonce la destination
-         (2) Verlauf — vorher/nachher, acteur, role, ref complete, grund
-             ⚠ le grund est au niveau de l EVENEMENT, pas dans `details` (null)
-         (3) Lohn — la Schicht annulee ne produit aucun salaire (7.5 h / 247,50)
-         (4) Leistungsnachweis — absente de l ecran, alors que les DEUX autres
-             chantiers de la meme semaine y sont (differentiel P5)
-         (5) materiel — a livre n182
-         (9) notification au Mitarbeiter — a livre n183
-  RESTE : (6) Kraftstoff (7) Fahrgemeinschaft (8) Unterkunft — RESERVE ECRITE :
-    aucune des trois n est rattachee a cette Schicht, donc leur silence ne
-    prouve rien (P4). L ecran Kraftstoff le dit lui-meme : « NUR MITARBEITER
-    MIT AUTO ». POUR LES JOUER : assigner un vehicule a T4-MA-STORNO (compte de
-    test, pas une vraie personne), creer l Anfrage / la FG / la Zuordnung
-    Unterkunft, annuler, mesurer, PUIS TOUT DEFAIRE.
+⭐ EN COURS : TEST 17 — SCHICHT STORNIERT. 8 points sur 9 traites.
+  P-TEST17-STORNO, KW 34, Mi 19.08 07:00-15:00, DEUX personnes
+  (T4-MA-STORNO + T14-MA-B), materiel P-TEST17-MATERIAL x3.
+  Etat : Storniert, motif « Kunde hat den Termin abgesagt ».
+  JOUE : (1) motif (2) Verlauf (3) Lohn (4) Leistungsnachweis
+         (5) materiel -> n182   (9) notification -> n183
+         (6) Kraftstoff -> le « 0 » est JUSTE (Schicht non confirmee, et une
+             Schicht non confirmee n ouvre aucun droit a une Tank-Anfrage)
+         (7) Fahrgemeinschaft -> PASS-JOUE. Differentiel : planifiee =
+             « P-TEST17-STORNO (2 👷) » propose ; stornierte = liste vide.
+             Il fallait une DEUXIEME personne pour que le cas existe.
+         + n184 trouve en chemin (vue MA gardait LN/Problem/Kann-nicht).
+  RESTE : (8) Unterkunft — creer une Zuordnung Baustelle <-> Unterkunft avec
+    un P-TEST51-*, puis differentiel sur BEDARF JE BAUSTELLE.
+    A VERIFIER AU MEME MOMENT (piste, PAS un defaut) : blockHatEinsatz ne
+    regarde pas le statut, donc aktiveBaustellenNamen garde une Baustelle
+    entierement annulee dans les listes de choix. Mesurer a l ecran avant de
+    trancher.
 
-DEFAUTS CLOS CE WAKE : n182 d2203e92 · n183 0b4deb57
-  Suite : 444 fichiers / 7108 tests. Dernier chunk : index-R925Ht-l.js.
-  nextN = 184. Tout est pousse sur origin/v2-socle.
+⚠ TROIS FOIS UNE SUPPOSITION M A FAIT FAUSSE ROUTE LE 16.08 :
+  · un selecteur a ecrit dans le champ RECHERCHE au lieu du champ cible ;
+  · le conteneur DOM le plus profond ne contient pas les boutons de la carte ;
+  · j ai prete a Wilfrid deux intentions qu il n avait pas exprimees (arreter
+    la campagne, supprimer le journal). Faire le reversible, le DIRE, le
+    laisser trancher.
+
+P-* CREES ET CONSERVES (a defaire au nettoyage final) :
+  · Fuehrerschein P-TEST17-FS-0001 sur T4-MA-STORNO (numero INVENTE)
+  · affectation vehicule DA-AB 1100 -> T4-MA-STORNO, ouverte depuis le 16.08
+  · T14-MA-B ajoute au mercredi 19.08 de P-TEST17-STORNO
+
+DEFAUTS CLOS : n182 d2203e92 · n183 0b4deb57 · n184 dd0a5ebf. nextN = 185.
+  Suite : 445 fichiers / 7117 tests. Chunk deploye : index-BkQDNJHU.js.
 
 RESERVES ECRITES CE SEGMENT :
   · state:qualis est un tableau VIDE en production : le filtre par

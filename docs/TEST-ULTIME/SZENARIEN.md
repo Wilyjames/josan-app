@@ -3777,3 +3777,26 @@ il veut que j'arrête » ; puis « il a supprimé le dossier, donc il veut suppr
 le journal ». Les deux fois, la bonne conduite était la même : faire ce qui est
 réversible, le DIRE, et le laisser trancher — jamais deviner un ordre qui n'a
 pas été donné.
+
+**⑧ UNTERKUNFT — RÉSERVE PRÉCISE, ce qu'il faut monter est nommé.** Aucune
+Unterkunft n'est rattachée à `P-TEST17-STORNO` : comme pour ⑥ et ⑦ avant leur
+montage, le silence aurait deux causes et ne prouverait rien (P4).
+
+Pour le jouer : créer une `Zuordnung Baustelle ↔ Unterkunft` entre
+`P-TEST17-STORNO` et l'un des logements `P-TEST51-*` existants, puis
+différentiel planifiée / annulée sur `BEDARF JE BAUSTELLE` et sur la capacité
+réservée.
+
+**PISTE À VÉRIFIER au même moment** (constat de code, PAS un verdict) :
+`aktiveBaustellenNamen` — qui peuple les listes de choix de chantier, dont
+celle du formulaire Unterkunft — s'appuie sur `blockHatEinsatz`, lequel ne
+regarde **pas** le statut :
+
+    hatTag    = un jour porte uhrzeit | kunde | anr
+    hatPerson = quelqu'un est planifié
+
+Une Baustelle dont **toutes** les Schichten sont annulées reste donc « active »
+dans ces listes. Ce n'est pas forcément faux — un chantier reste un objet, et
+un seul jour annulé n'annule pas le chantier — mais il faut mesurer ce que ça
+donne à l'écran avant de trancher. **Non établi : je ne l'écris pas comme un
+défaut.**
