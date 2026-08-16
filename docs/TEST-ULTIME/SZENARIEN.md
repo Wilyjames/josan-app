@@ -1362,19 +1362,19 @@ est un défaut, même quand la donnée, elle, est sauve.
 
 ---
 
-## TEST 9 — STAMMDATEN · **INTERROMPU** à la demande de Wilfrid · 2026-08-15
+## TEST 9 — STAMMDATEN · **CLOS** · 2026-08-15 / 16
 
-⚠ Ce TEST n'est **pas** clos. Wilfrid a demandé l'arrêt en cours de tick. Voici
-exactement ce qui a été joué et ce qui ne l'a pas été — rien n'est présenté
-comme réussi.
+Ouvert le 15.08, interrompu à la demande de Wilfrid, repris et **terminé le
+16.08**. Six clauses, toutes jouées à l'écran ; deux défauts trouvés, corrigés,
+déployés et re-mesurés (n°167, n°168).
 
 | clause du Wortlaut | état |
 |---|---|
 | création d'un Mitarbeiter | **PASS-JOUÉ** — « + Mitarbeiter », 69 → 70, la ligne « Neuer Mitarbeiter » apparaît et se renomme |
 | adresses, téléphones, dates | **ÉCHEC** → défaut **n°167** (corrigé, déployé, re-mesuré) |
 | fonctions et leurs tarifs | **PASS-JOUÉ** (16.08) — voir ci-dessous |
-| règles de Zuschläge | **LU seulement** — pas de mesure à l'écran |
-| consommation et prix carburant | **LU seulement** — pas de mesure à l'écran |
+| règles de Zuschläge | **PASS-JOUÉ** (16.08) — différentiel dans les deux sens |
+| consommation et prix carburant | **PASS-JOUÉ** (16.08) — différentiel + non-réécriture |
 | ce qu'un retrait emporte, et ce qu'il laisse | **ÉCHEC** → défaut **n°168** |
 
 ### Reprise du 16.08 — fonctions, tarifs, et le retrait
@@ -1519,6 +1519,61 @@ LEÇON 36 — **une suppression a deux moitiés, et les deux se testent.** Ce qu
 part et ce qui reste. Un écran qui n'énonce que la première fait signer à
 l'aveugle ; un code qui n'exécute que la première laisse des orphelins que plus
 personne ne peut voir ni effacer.
+
+---
+
+### TEST 9, dernières clauses — 16.08
+
+**RÈGLES DE ZUSCHLÄGE — PASS-JOUÉ, différentiel dans les DEUX sens.** Elles
+s'éditent dans « Lohn (automatisch) → Konditionen » : quatre règles, colonnes
+AKTIV · BEZEICHNUNG · PROZENT · TYP · VON · BIS — Nachtzuschlag 25 %
+(23:00–06:00, actif), Sonntagszuschlag 50 % (actif), Feiertagszuschlag 125 %
+(actif), Samstagszuschlag 20 % (**inactif**).
+
+Le seul mois payé (août 2026) porte une Schicht de T4-MA-STORNO, 7:30 nettes à
+22 €/h. Mesuré dans « Lohn-Monat », colonnes GRUNDLOHN · ZUSCHLÄGE · BRUTTO :
+
+| Sonntagszuschlag | Grundlohn | Zuschläge | Brutto |
+|---|---|---|---|
+| **actif** (état de départ) | 165,00 € | **82,50 €** | 247,50 € |
+| **désactivé** | 165,00 € | **–** | **165,00 €** |
+| **réactivé** (état rendu) | 165,00 € | **82,50 €** | 247,50 € |
+
+82,50 € = exactement 50 % de 165 € : la règle est LUE, appliquée au bon taux, et
+une règle désactivée ne majore RIEN — le Grundlohn, lui, ne bouge pas d'un
+centime. Prouvé aux deux bouts (P8) : la bascule se voit aussi dans le magasin
+(`zuschlaege.regeln[z-so].aktiv` false puis true, versions 135 → 136). État
+final vérifié : les quatre règles sont **exactement** comme trouvées, Samstag
+compris (inactif). I3 respecté.
+
+**CONSOMMATION & PRIX CARBURANT — PASS-JOUÉ.** Les trois paramètres s'éditent
+dans « Kraftstoff → Auswertung », qui énonce sa formule en clair :
+« Liter = km × 8 l/100 (Bus 12 l/100) · Kosten = Liter × 2,00 € ». Prix porté de
+2 à 4 € : la phrase devient « Kosten = Liter × **4,00 €** » et le magasin suit
+(`preis: 4`, version 137). **Et surtout, ce qui ne devait PAS bouger n'a pas
+bougé** : les montants déjà validés du Leitstand — 6,98 € et 13,52 € — sont
+restés identiques. L'argent déjà accordé n'est pas réécrit rétroactivement par
+un changement de paramètre ; c'est la règle que l'app s'était donnée, et elle
+tient. Prix remis à 2 € (version 138), phrase revenue à « × 2,00 € ».
+
+RÉSERVE ÉCRITE : la semaine courante n'ayant **aucun trajet en voiture**, je
+n'ai pas pu voir un montant calculé passer du simple au double. La preuve porte
+donc sur la formule affichée et sur le paramètre stocké, pas sur un euro
+recalculé — et sur la non-réécriture des montants figés, qui elle est mesurée.
+
+Console 0 erreur, profil master conservé, aucun objet P-* laissé par ces deux
+clauses.
+
+LEÇON 37 — **un paramètre se teste deux fois : sur ce qu'il change, et sur ce
+qu'il ne doit pas changer.** Doubler le prix du carburant devait bouger la
+formule et ne surtout pas toucher aux montants déjà versés. Un test qui ne
+regarde que la première moitié laisserait passer une réécriture rétroactive de
+la paie.
+
+LEÇON 38 (outil) — **`input[type=text]` en CSS n'est pas `input.type === "text"`.**
+Le sélecteur exige l'ATTRIBUT ; la propriété vaut « text » par défaut même sans
+attribut. Ma recherche de la règle « Sonntagszuschlag » n'a rien trouvé pendant
+deux essais pour cette seule raison. Chercher par propriété.
 
 Ce qui a été LU dans `app:stammdaten` (à confronter à l'écran au prochain
 passage, P8 — une lecture du magasin n'est pas une preuve) : `verbrauch: 8`,

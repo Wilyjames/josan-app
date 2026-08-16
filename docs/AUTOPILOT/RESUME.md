@@ -1,20 +1,14 @@
 PROTOCOL=v5.4
 PHASE=P1 (TESTS 1..100, ordre strict)
-CURSOR=TEST 9 — STAMMDATEN (4 clauses sur 6 jouees ; restent Zuschlaege et
-  carburant, LUS seulement, jamais mesures a l'ecran)
-STATUS=WAIT_AUTH — le panneau Browser s'est rouvert sur un profil NEUF :
-  localStorage vide (0 cle), plus de jeton Supabase, ecran de connexion.
-  Rien n'est perdu cote donnees (la file d'attente etait vide, tout le
-  travail est commite/pousse/deploye/verifie). Il manque UNIQUEMENT la
-  session pour continuer a jouer a l'ecran.
-  ACTION WILFRID : se connecter dans le panneau Browser (e-mail + mot de
-  passe Josan), puis choisir le profil « Administrator ». Je ne saisis
-  JAMAIS d'identifiant — I1, sans exception.
-  ⚠ CAUSE PROBABLE, a ne pas refaire : pour forcer le nouveau chunk j'ai
-  desenregistre le service worker + vide les caches, puis le panneau a ete
-  rouvert (preview_start a rendu reused:false). Purger le SW coute la
-  session. Prefer : verifier le nom du chunk, et si l'ancien persiste,
-  recharger DEUX fois avant d'envisager la purge.
+CURSOR=TEST 10 — ZUGAENGE (comptes de connexion). TEST 9 est CLOS : ses six
+  clauses jouees a l'ecran, deux defauts trouves/corriges/deployes (n167, n168).
+STATUS=OK — session vivante (master, mode team), Wilfrid s'est reconnecte.
+  ⚠ LECON A NE PAS REFAIRE : pour forcer le nouveau chunk j'ai desenregistre
+  le service worker + vide les caches ; le panneau s'est ensuite rouvert sur
+  un profil NEUF (localStorage a 0 cle) et la SESSION ETAIT PERDUE. Purger le
+  SW coute la session, et je ne saisis jamais d'identifiant (I1) : il faut
+  alors attendre Wilfrid. Prefer : verifier le nom du chunk, et si l'ancien
+  persiste, recharger DEUX fois avant d'envisager la purge.
 LAST_CLOSED=TEST 8 + defauts n167 (WhatsApp) et n168 (retrait) — n168 deploye
   et re-mesure ce tick
 NEXT_DEFECT=n169
@@ -43,21 +37,23 @@ REOPENED_AXES=NONE (A1..A15 pas encore ouverts — HANDOFF-2)
 OPEN_RETESTS=NONE
 STALE_PASSES=NONE. Aucun PASS reutilise pour sauter du travail ce tick.
 FLAKY_BLOCKERS=NONE
-NEXT_ACTION=Terminer le TEST 9 : il reste DEUX clauses, jamais mesurees a
-  l'ecran, seulement lues dans app:stammdaten —
-  (1) REGLES DE ZUSCHLAGE : 4 regles en base (Nacht 25 % 23:00-06:00 actif,
-      Sonntag 50 % actif, Feiertag 125 % actif, Samstag 20 % INACTIF) + 9
-      jours feries 2026. A JOUER : une regle desactivee ne doit rien majorer,
-      une activee doit majorer — se lit dans le calcul de paie, pas dans la
-      table. Prouver aux DEUX bouts (P8).
-  (2) CONSOMMATION + PRIX CARBURANT : verbrauch 8, verbrauchBus 12, preis 2.
-      A JOUER : changer la valeur doit bouger un montant a l'ecran, puis
-      REMETTRE la valeur d'origine (parametre partage — I3).
-  PUIS TEST 10 (Zugaenge / comptes de connexion).
+NEXT_ACTION=TEST 10 — ZUGAENGE (comptes de connexion), spec l.352-362, a
+  charger VERBATIM. Clauses : creation d'un acces pour un Mitarbeiter ; role
+  serveur attribue ; suppression d'un acces — la personne RESTE dans les
+  Stammdaten mais ne peut plus se connecter ; suppression definitive d'un
+  compte avec le mot de confirmation ; le Verlauf de chaque changement.
+  ⚠⚠ CE TEST TOUCHE AUX COMPTES DE VRAIES PERSONNES (I2) et frole I1 :
+  creer un acces envoie une INVITATION par e-mail a quelqu'un. NE PAS
+  inviter une vraie personne. Chercher d'abord ce qui est jouable sans
+  toucher a un humain : l'ecran « DISPOSITION-ZUGAENGE — TEAM-ROLLEN » dans
+  Stammdaten, le Verlauf des changements d'acces, et le refus attendu quand
+  un acces manque. Tout ce qui exige une vraie invitation ou un mot de passe
+  = RESERVE ECRITE, jamais un contournement.
   ATTENTION I2 : les 69 Mitarbeiter sont de VRAIES personnes.
-  FAIT ce tick : creation, adresses/telephones/dates (n167), fonctions et
-  tarifs (PASS), retrait (n168). P-TEST9-MA a ete RETIRE — il ne reste donc
-  aucun objet P-* du TEST 9.
+  TEST 9 CLOS : creation, adresses/telephones/dates (n167), fonctions et
+  tarifs, regles de Zuschlage (differentiel dans les deux sens), carburant
+  (differentiel + non-reecriture des montants figes), retrait (n168).
+  Aucun objet P-* du TEST 9 ne subsiste : les deux MA de test sont retires.
   A TRANCHER PAR WILFRID : DEUX salaires orphelins demeurent dans
   app:stammdaten — `22zxqsj` ({std:18}, herite d'un retrait anterieur, vraie
   personne non identifiee) et `fv4sfx5` ({"100 SI":15.5}, cree par MA mesure
