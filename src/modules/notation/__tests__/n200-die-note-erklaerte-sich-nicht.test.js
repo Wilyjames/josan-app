@@ -1,16 +1,26 @@
 // ============================================================
 //  16.08 · TEST 31 · DÉFAUT n°200 — LA NOTE NE S'EXPLIQUAIT PAS.
 //
-//  MESURÉ EN PRODUCTION, Notation & Stellungnahme > NOTEN-ÜBERSICHT :
+//  ⚠ CE BANC A D'ABORD ÉTÉ ÉCRIT SUR UNE PRÉMISSE FAUSSE — corrigée ici, car
+//  un banc qui documente une erreur comme un fait la propage (I14).
 //
-//      T4-MA-STORNO   OBJEKTIV: —   GESAMT: 95
-//        📄 LN verspätet -3   ⛽ Tankbeleg fehlt -2   🗂 Dokument spät -2
+//  J'avais écrit : « GESAMT 95 alors que les puces totalisent −7 sur un départ
+//  de 100 — la table ne peut pas expliquer son propre total. » **C'était faux.**
+//  Les trois lignes `📄 LN verspätet -3`, `⛽ Tankbeleg fehlt -2`,
+//  `🗂 Dokument spät -2` ne sont PAS des puces de détail : ce sont les **BOUTONS
+//  D'ACTION** en bas de carte, qui affichent le delta qu'ils *appliqueraient*.
+//  `get_page_text` aplatit la page et un libellé de bouton s'y lit exactement
+//  comme une donnée. Le seul poste réel était `manuell: -5`, et **100 − 5 = 95**
+//  se refaisait parfaitement. `OBJEKTIV: —` était juste aussi : aucun événement
+//  de source AUTO n'existait.
 //
-//  Barème lu dans les champs (`get_page_text` ne montre jamais une valeur de
-//  formulaire — piège APP_TRAPS) : `STARTWERT 100`, et `pünktlich = bonus +1`.
-//  **100 − 3 − 2 − 2 = 93, et l'écran dit 95.** Deux points manquent à l'appel
-//  et n'apparaissent nulle part. La carte ne se déplie pas : il n'existe aucun
-//  détail par personne. **La table ne peut pas expliquer son propre total.**
+//  LE DÉFAUT RÉEL, lui, tient — et il est sérieux :
+//  **un malus MANUEL, saisi par une main humaine, n'apparaissait NULLE PART.**
+//  `abzuege` ne regardait que les sources AUTO (`manuell` et `stellungnahme`
+//  n'en sont pas) ET n'en gardait que les négatifs. Sur l'écran même où le
+//  Wortlaut exige qu'on puisse discuter la responsabilité, un reproche pesait
+//  sur une note sans que personne puisse le lire. Mesuré à l'écran : la puce
+//  `MANUELL: -5` est apparue APRÈS le correctif, et pas avant.
 //
 //  CAUSE, famille (ii) — une valeur que personne ne lit, et DEUX portes pour la
 //  même exclusion :
@@ -24,11 +34,14 @@
 //
 //  POURQUOI C'EST GRAVE ICI. Cette note nourrit l'assistant de planification et
 //  se lit sur le dossier d'une personne. Le Wortlaut exige qu'on puisse
-//  discuter la responsabilité — « nommer n'est pas condamner ». Une note qu'on
-//  ne peut pas refaire à partir de ce qui l'accompagne n'est pas discutable :
-//  elle ne se conteste pas, elle se subit. Même famille que le n°195 (un total
-//  qui ne se réconcilie pas avec ses lignes), sur un objet bien plus sensible
-//  qu'un écran de paie.
+//  discuter la responsabilité — « nommer n'est pas condamner ». Un reproche
+//  qu'on ne voit pas ne se conteste pas : il se subit.
+//
+//  LEÇON DE MÉTHODE, payée trois ticks (P9) : quand deux lectures d'écran sont
+//  inconciliables, la première hypothèse à tester n'est pas « l'app se trompe »
+//  mais « j'ai attribué un texte au mauvais élément ». Ici les deux
+//  « incohérences » — le total et le `OBJEKTIV: —` — s'expliquaient d'un coup
+//  par une seule erreur de lecture, et l'app avait raison sur les deux.
 //
 //  CORRECTIF — `posten` porte CHAQUE poste, du même périmètre que `gesamt` ;
 //  la vue les affiche tous, un bonus en vert avec son signe `+`. `abzuege`
@@ -59,20 +72,25 @@ const MESURE = [
 //  ÉTAGE 1 — UNIT : le total et son explication ont le même périmètre.
 // ------------------------------------------------------------
 describe("n°200 · UNIT — un total se refait à partir de ce qu'on montre", () => {
-  it("① ⭐ LE CAS MESURÉ : le total dit 95, et les postes l'expliquent enfin", () => {
+  it("① ⭐ le total et les postes se refont l'un l'autre", () => {
     const n = notationFuerMa(MESURE, "ma1", 100);
-    expect(n.gesamt, "le chiffre lu a l'ecran").toBe(95);
+    expect(n.gesamt).toBe(95);
     const somme = Object.values(n.posten).reduce((s, d) => s + d, 0);
     expect(100 + somme, "100 − 7 + 2 = 95").toBe(n.gesamt);
   });
 
-  it("② ⭐ LE DÉFAUT REJOUÉ : l'ancien détail ne pouvait PAS expliquer le total", () => {
-    const n = notationFuerMa(MESURE, "ma1", 100);
-    // L'ancien `abzuege` : negatifs des sources AUTO seulement.
-    const ancien = Object.values(n.abzuege).reduce((s, d) => s + d, 0);
-    expect(ancien, "les puces d'alors totalisaient −7").toBe(-7);
-    expect(100 + ancien, "…donc 93 affiché sous un total de 95").toBe(93);
-    expect(100 + ancien).not.toBe(n.gesamt);
+  it("② ⭐ LE DÉFAUT RÉEL : un malus MANUEL n'apparaissait nulle part", () => {
+    // `manuell` n'est pas une source AUTO : l'ancien `abzuege` l'ignorait
+    // purement et simplement, alors qu'il pese sur la note.
+    const lot = [ev("manuell", -5), ev("ln_verspaetung", -3)];
+    const n = notationFuerMa(lot, "ma1", 100);
+    expect(n.gesamt, "il compte dans le total").toBe(92);
+    expect(n.posten.manuell, "et il se voit desormais").toBe(-5);
+    // L'ancienne collecte, reproduite : sources AUTO uniquement.
+    const ancien = Object.fromEntries(Object.entries(n.posten)
+      .filter(([q, d]) => AUTO_QUELLEN.includes(q) && d < 0));
+    expect(ancien.manuell, "un reproche humain, invisible").toBeUndefined();
+    expect(Object.keys(ancien), "seul l'automatique se montrait").toEqual(["ln_verspaetung"]);
   });
 
   it("③ ⭐ L'INVARIANT, quel que soit le barème et les sources", () => {

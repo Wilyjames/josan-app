@@ -5857,6 +5857,34 @@ pas une preuve. **À trancher au Wochenplan KW 34** : qui est planifié sur
 `T18-BAU-KRANK` (18.08 et 22.08) et sur `Baustelle 4` (20.08) ? Candidat
 **n°197** si l'action reste offerte alors qu'elle ne peut aboutir.
 
+> ## ❌ RECTIFICATIF (17.08) — tout ce qui suit sur « le total 95 ≠ 93 » EST FAUX
+>
+> **Je retire l'anomalie arithmétique du TEST 31.** Elle n'a jamais existé, et
+> je laisse le texte d'origine ci-dessous plutôt que de l'effacer, pour qu'on
+> voie ce qui m'a trompé.
+>
+> Les lignes `📄 LN verspätet -3`, `⛽ Tankbeleg fehlt -2`, `🗂 Dokument spät -2`
+> que je comptais comme des **puces de détail** sont en réalité les **BOUTONS
+> D'ACTION** de la carte : ils affichent le delta qu'ils *appliqueraient* si on
+> cliquait. `get_page_text` aplatit la page en texte, et un libellé de bouton
+> s'y lit exactement comme une donnée.
+>
+> Le seul poste réel était `manuell: -5`. **100 − 5 = 95** : le total se
+> refaisait parfaitement, et `OBJEKTIV: —` était juste lui aussi (aucun
+> événement de source AUTO). Les deux « lectures inconciliables » que j'ai
+> traînées trois ticks s'expliquent par **une seule** erreur de lecture, et
+> l'app avait raison sur les deux.
+>
+> **CE QUI RESTE, ET QUI EST LE VRAI DÉFAUT n°200** : un malus **MANUEL**,
+> saisi par une main humaine, n'apparaissait **nulle part** — `abzuege` ne
+> regardait que les sources AUTO. Sur l'écran où le Wortlaut exige qu'on puisse
+> discuter la responsabilité, un reproche pesait sur une note sans que personne
+> puisse le lire. Corrigé, déployé, et la puce `MANUELL: -5` est apparue.
+>
+> **P9, versé au contrat** : quand deux lectures d'écran sont inconciliables,
+> la première hypothèse à tester n'est pas « l'app se trompe » mais « j'ai
+> attribué un texte au mauvais élément ».
+
 ### Le tiret, tranché — et il ouvre le **candidat n°197**
 
 **P4 satisfait : les deux causes sont séparées par une mesure.** Wochenplan
