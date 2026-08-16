@@ -51,6 +51,27 @@ desactiver partout. Lint 0, suite **458 fichiers / 7279 tests** verts.
 **I6** : 1 chaine allemande nouvelle + ses 5 traductions ; le banc (⑨) refuse
 desormais une chaine sans ses langues ou restee en allemand.
 
+## ✅ n198 — CORRIGE, DEPLOYE, RE-MESURE (16.08 ~21h13)
+
+La relance GROUPEE ne laissait qu une ligne muette au Verlauf ; l unitaire
+nommait son chantier. Mesure differentielle dans le MEME journal, a deux
+minutes d ecart. Cause famille (ii), cas d ecole : `anmahnen` ecrivait bien
+`{anzahl}`, mais la vue ne rend `anzahl` que si `aktion === "ln_abgelehnt"` —
+donnee ecrite, porte d affichage fermee. Et le compte seul n aurait pas suffi.
+
+Corrige aux deux bouts : `anmahnen` retient `{anzahl, sammel, baustellen,
+empfaenger}` ; la vue ouvre la porte. **Garde-fou du n197** : une box sans
+destinataire n entre pas dans la trace.
+
+Re-mesure, chunk `index-C8yCsupq.js`, trois lignes consecutives :
+
+    Sakra angeschrieben  3× · P-TEST17-STORNO, T18-BAU-NACH-KRANK
+                            → T4-MA-STORNO, T14-MA-B, T14-MA-C     21:12:54
+    Sakra angeschrieben                                            21:05:11
+    Sakra angeschrieben · P-TEST17-STORNO                          21:03:32
+
+Zero chaine d UI nouvelle. Lint 0, suite **459 fichiers / 7290 tests** verts.
+
 ## PROCHAIN GESTE — clore le TEST 30
 
 Il reste, dans l ecran Leistungsnachweise :

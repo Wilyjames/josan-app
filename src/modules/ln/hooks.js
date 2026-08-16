@@ -502,12 +502,26 @@ export function useLnManagement(data, week, wi, opts = {}) {
       return n;
     };
 
+    // n°198 : la relance GROUPEE ne laissait qu un `{anzahl}` — ni chantier,
+    // ni destinataire — la ou la relance unitaire trace
+    // `{baustelle, sakra, anTeam, empfaenger}`. Et ce compte n etait meme pas
+    // affiche : la vue ne rend `anzahl` que pour `ln_abgelehnt`. Un auditeur
+    // lisait donc « Sakra angeschrieben » tout court, impossible a rapprocher
+    // de quoi que ce soit. On enregistre ce que le geste a REELLEMENT couvert.
     const anmahnen = async () => {
       const offen = arbeitsliste(liste).filter((e) => e.needsLn);
       let total = 0;
-      for (const e of offen) total += sendMitteilung(e);
+      const orte = [], empf = [];
+      for (const e of offen) {
+        const n = sendMitteilung(e);
+        if (!n) continue;                       // aucun destinataire : rien a tracer
+        total += n;
+        if (e.title && !orte.includes(e.title)) orte.push(e.title);
+        for (const z of sakraZiele(e).ziele) if (!empf.includes(z)) empf.push(z);
+      }
       if (total) {
-        await logEreignis({ aktion: "sakra_angeschrieben", akteur: ref.current.akteur, ref: "sammel", details: { anzahl: total } });
+        await logEreignis({ aktion: "sakra_angeschrieben", akteur: ref.current.akteur, ref: "sammel",
+          details: { anzahl: total, sammel: true, baustellen: orte, empfaenger: empf } });
         verlaufQ.refetch();
       }
       toast && toast(total ? `${total} ${tt("Erinnerung(en) gesendet")}` : tt("Nichts anzumahnen"), total ? undefined : "warn");

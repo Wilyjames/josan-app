@@ -870,6 +870,10 @@ export default function LnManagementView(props) {
                   d.note && `„${d.note}“`,
                   d.vonBaustelle && d.zielBaustelle && `${d.vonBaustelle} → ${d.zielBaustelle}`,
                   d.anzahl && v.aktion === "ln_abgelehnt" && `${d.anzahl}× abgelehnt`,
+                  // n°198 : une relance GROUPEE doit dire ce qu elle a couvert.
+                  d.sammel && d.anzahl && `${d.anzahl}×`,
+                  d.sammel && (d.baustellen || []).length && (d.baustellen || []).join(", "),
+                  d.sammel && (d.empfaenger || []).length && `→ ${(d.empfaenger || []).join(", ")}`,
                   d.art === "tankbeleg" && "Tankbeleg",
                 ].filter(Boolean).join(" · ");
                 return (

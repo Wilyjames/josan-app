@@ -5934,6 +5934,69 @@ lieu de désactiver partout.
 Lint **0**, suite **458 fichiers / 7279 tests** verts, `DEPLOY_EXIT=0`.
 Banc `n197-ein-knopf-ohne-empfaenger` : **10 cas, deux étages**.
 
+### TEST 30, clauses « annonce · délai · trace » — **JOUÉES**, et **DÉFAUT n°198**
+
+**Les deux envois joués à l'écran**, sur des comptes de test uniquement (I2
+vérifié au Wochenplan : KW 34 ne contient que `T4-MA-STORNO`, `T14-MA-B`,
+`T14-MA-C`, plus deux boxes sans personne).
+
+*L'envoi UNITAIRE* — la box `P-TEST17-STORNO`, dont le bouton portait déjà son
+nom accessible complet : `an ganze Team (kein Sakra): T4-MA-STORNO, T14-MA-B`
+(le n°196 lisible jusque dans l'arbre d'accessibilité). Trace produite :
+
+    Sakra angeschrieben · P-TEST17-STORNO   wilfried_r@yahoo.fr · 16.8.2026, 21:03:32
+
+Action, **chantier**, auteur, horodatage. **Les clauses « annonce », « délai »
+et « trace » sont servies** — pour l'envoi unitaire.
+
+*L'envoi GROUPÉ*, deux minutes plus tard, dans le MÊME journal :
+
+    Sakra angeschrieben                     wilfried_r@yahoo.fr · 16.8.2026, 21:05:11
+
+**Rien.** Ni chantier, ni destinataire, ni compte. Un contrôleur ne peut ni
+savoir ce qui a été relancé, ni le rapprocher d'un chantier. Le différentiel est
+dans le même écran, à deux minutes d'écart, par le même auteur : ce n'est pas
+une lecture de code, c'est une mesure.
+
+**CAUSE, famille (ii)** — et c'est le cas d'école de la campagne. `anmahnen`
+enregistrait **bien** un `{anzahl: total}`… mais la vue ne rend `anzahl` que
+sous la condition `v.aktion === "ln_abgelehnt"`. **La donnée était écrite, la
+porte d'affichage était fermée pour ce type d'action.** Et même ouverte, un
+simple compte n'aurait pas suffi : ni chantier ni destinataire n'étaient
+retenus.
+
+**LA SŒUR AVAIT RAISON, une fois de plus** : `sakraAnschreiben` (unitaire) trace
+`{baustelle, sakra, anTeam, empfaenger}` depuis toujours. On aligne le groupé
+sur elle — DECIDE étape 2.
+
+**DÉCISION DE FORME, motivée** : **une ligne pour un geste**, mais qui nomme sa
+portée (`anzahl`, `baustellen`, `empfaenger`). L'alternative — une ligne par
+chantier, strictement conforme à la convention unitaire — aurait noyé le journal
+sous un geste unique. **Zéro chaîne d'UI nouvelle** : le rendu compose des noms
+et un compte.
+
+**GARDE-FOU hérité du n°197** : une box sans destinataire n'entre PAS dans la
+trace. On ne consigne pas un envoi qui n'a pas eu lieu.
+
+**RE-MESURE** (chunk `index-C8yCsupq.js` vérifié chargé) — trois lignes
+consécutives du même journal, avant / après / la sœur :
+
+    Sakra angeschrieben  3× · P-TEST17-STORNO, T18-BAU-NACH-KRANK
+                            → T4-MA-STORNO, T14-MA-B, T14-MA-C     21:12:54
+    Sakra angeschrieben                                            21:05:11
+    Sakra angeschrieben · P-TEST17-STORNO                          21:03:32
+
+La nouvelle ligne nomme **3 envois**, les **deux** chantiers réellement atteints
+— et **exclut** `T18-BAU-KRANK` et `Baustelle 4`, les deux boxes sans personne.
+L'ancienne ligne reste muette : c'est un enregistrement historique, on ne
+réécrit pas le passé.
+
+Lint **0**, suite **459 fichiers / 7290 tests** verts, `DEPLOY_EXIT=0`.
+Banc `n198-die-sammelmahnung-nannte-nichts` : **11 cas, deux étages**.
+
+**P-\* AJOUTÉS** : 2 relances groupées + 1 unitaire envoyées à `T4-MA-STORNO`,
+`T14-MA-B`, `T14-MA-C` (Mitteilungen in-app, comptes de test uniquement).
+
 **À REJOUER dès que le panneau est affiché** *(réserve levée — fait ci-dessus)* :
 Leistungsnachweise > KW 34 >
 « Ohne LN (Zeitraum) ». Attendu sur les quatre boxes —
