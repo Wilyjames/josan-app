@@ -94,29 +94,34 @@ DEFAUTS CLOS CE SEGMENT (7) — tous deployes et re-mesures a l ecran :
   n179 32f09947 · n180 fbfcc60f · n181 c2bb3062
   Suite : 442 fichiers / 7088 tests. Dernier chunk : index-DN3uN2mZ.js.
 
-⭐ EN COURS : TEST 17 — SCHICHT STORNIERT. 6 points sur 9 joues.
-  Chantier P-TEST17-STORNO, KW 34, Mi 19.08 07:00-15:00, T4-MA-STORNO,
-  + position materiel P-TEST17-MATERIAL x3. Statut actuel : Storniert, motif
-  « Kunde hat den Termin abgesagt ». IL RESTE EN PLACE — a supprimer quand le
-  TEST 17 sera clos (dialogue « LOESCHEN »), il porte un titre residuel sur Mo.
-  JOUE : (1) motif — dialogue qui nomme et annonce la destination
-         (2) Verlauf — vorher/nachher, acteur, role, ref complete, grund
-             ⚠ le grund est au niveau de l EVENEMENT, pas dans `details` (null)
-         (3) Lohn — la Schicht annulee ne produit aucun salaire (7.5 h / 247,50)
-         (4) Leistungsnachweis — absente de l ecran, alors que les DEUX autres
-             chantiers de la meme semaine y sont (differentiel P5)
-         (5) materiel — a livre n182
-         (9) notification au Mitarbeiter — a livre n183
-  RESTE : (6) Kraftstoff (7) Fahrgemeinschaft (8) Unterkunft — RESERVE ECRITE :
-    aucune des trois n est rattachee a cette Schicht, donc leur silence ne
-    prouve rien (P4). L ecran Kraftstoff le dit lui-meme : « NUR MITARBEITER
-    MIT AUTO ». POUR LES JOUER : assigner un vehicule a T4-MA-STORNO (compte de
-    test, pas une vraie personne), creer l Anfrage / la FG / la Zuordnung
-    Unterkunft, annuler, mesurer, PUIS TOUT DEFAIRE.
+⭐ EN COURS : TEST 17 — SCHICHT STORNIERT. 7 points sur 9 traites.
+  P-TEST17-STORNO, KW 34, Mi 19.08 07:00-15:00, T4-MA-STORNO, materiel
+  P-TEST17-MATERIAL x3. Etat actuel : Storniert, motif « Kunde hat den Termin
+  abgesagt ». RESTE EN PLACE jusqu a la cloture du TEST 17.
+  JOUE : (1) motif (2) Verlauf (3) Lohn (4) Leistungsnachweis
+         (5) materiel -> n182   (9) notification -> n183
+         (6) Kraftstoff -> PAS un defaut : le « 0 Einsaetze mit Auto » est
+             JUSTE, la Schicht n est pas confirmee et woche.js dit qu une
+             Schicht non confirmee n ouvre aucun droit a une Tank-Anfrage.
+  RESTE : (7) Fahrgemeinschaft (8) Unterkunft — et (6) a rejouer APRES
+    confirmation, pour prouver la propagation du storno.
+  ⭐ PROCHAIN PAS PRECIS : « Profil wechseln » vers T4-MA-STORNO (sans mot de
+    passe, AUTH.PROBE), CONFIRMER la Schicht du Mi 19.08, REVENIR au profil
+    master (I3), puis differentiel storniert/planifie sur Kraftstoff, FG et
+    Unterkunft.
 
-DEFAUTS CLOS CE WAKE : n182 d2203e92 · n183 0b4deb57
-  Suite : 444 fichiers / 7108 tests. Dernier chunk : index-R925Ht-l.js.
-  nextN = 184. Tout est pousse sur origin/v2-socle.
+⚠ MON PROPRE INSTRUMENT M A TROMPE UNE FOIS (16.08) : un selecteur base sur
+  « le label du parent » a ecrit dans le champ RECHERCHE au lieu du champ
+  cible, et j ai failli ouvrir un faux defaut. Sur un formulaire, LISTER tous
+  les inputs avec index/type/placeholder/valeur AVANT d ecrire, et preferer la
+  frappe clavier quand le champ est ambigu.
+
+P-* CREES ET CONSERVES (a defaire au nettoyage final) :
+  · Fuehrerschein P-TEST17-FS-0001 sur T4-MA-STORNO (numero INVENTE)
+  · affectation vehicule DA-AB 1100 -> T4-MA-STORNO, ouverte depuis le 16.08
+
+DEFAUTS CLOS : n182 d2203e92 · n183 0b4deb57. nextN = 184.
+  Suite : 444 fichiers / 7108 tests. Chunk deploye : index-R925Ht-l.js.
 
 RESERVES ECRITES CE SEGMENT :
   · state:qualis est un tableau VIDE en production : le filtre par
