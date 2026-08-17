@@ -40,10 +40,19 @@ function sansCommentaires(rel) {
     .replace(/^[ \t]*\/\/.*$/gm, " ");
 }
 
+// PIEGE PAYE PAR CE BANC LUI-MEME : `App.jsx` contient DEUX `setStatus` (l un
+// pour les Antraege) et DEUX `pruefen`. La premiere version mesurait le
+// mauvais objet et accusait un code juste. On ancre donc la recherche sur
+// `waErhalten`, qui n existe qu ici et ouvre le bloc de la table LN.
+const ANCRE = "const waErhalten=";
+
 /** Le corps d une fonction flechee `const nom=(...)=>{ … }` du legacy,
- *  delimite en comptant les accolades — pas a la distance en caracteres. */
+ *  delimite en comptant les accolades — pas a la distance en caracteres.
+ *  Cherche a partir du bloc LN, jamais depuis le debut du fichier. */
 function corpsDe(src, nom) {
-  const i = src.indexOf(`const ${nom}=`);
+  const base = src.indexOf(ANCRE);
+  if (base < 0) return null;
+  const i = src.indexOf(`const ${nom}=`, nom === "lnLog" ? 0 : base);
   if (i < 0) return null;
   const debut = src.indexOf("{", src.indexOf("=>", i));
   if (debut < 0) return null;
