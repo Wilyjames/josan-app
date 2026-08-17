@@ -3,13 +3,12 @@ PHASE=P1 (TESTS 1..100, ordre strict)
 CURSOR=RECALC — dériver du ledger A au prochain BOOT : premier TEST sans
   verdict CLOS dans docs/TEST-ULTIME/SZENARIEN.md. Le ledger fait foi, pas
   cette capsule.
-STATUS=REINSTALLE 17.08.2026 — le paquet v5.4 a été désinstallé le 16.08 ;
-  MARATHON v6 posé le 17.08. Les documents de campagne (ledgers, contrat,
-  chaînes) ont été restaurés tels quels depuis git — aucun verdict n'a été
-  perdu ni réécrit.
-  ⚠ Une session interactive a travaillé TEST 17 / défaut n184 le 16-17.08 :
-  au premier BOOT, appliquer la règle d'ADOPTION du contrat si l'arbre
-  porte encore ce travail non commité.
+STATUS=PRET 17.08.2026 — MARATHON v6 posé ; la campagne a continué en session
+  interactive jusqu'au TEST 41 CLOS inclus (commit 1375ba0, série n221).
+  Aucun verdict perdu ni réécrit. Au premier BOOT le curseur recalculé
+  tombera sur le premier TEST encore ouvert du ledger (42 au moment d'écrire).
+  ⚠ Si une session interactive pilote encore : NE PAS démarrer le marathon
+  en parallèle — un seul pilote à la fois.
 LAST_CLOSED=voir ledger A (SZENARIEN.md, dernier TEST avec verdict CLOS)
 NEXT_DEFECT=RECALC — 1 + max(src/**/n<NNN>-*.test.js)
 LAST_COMMIT=voir git log
