@@ -15,7 +15,7 @@ LAST_CLOSED=TEST 51 (tick précédent). **TEST 52 et n°237 restent OUVERTS.**
   0,00 €`, Verlauf « mit Lohn 2026-08 verrechnet »). Invariant MONEY tenu de
   bout en bout, témoins immobiles, 0 erreur console.
 NEXT_DEFECT=n238 (nextN = 238 ; n°237 est PRIS et déployé, pas clos)
-LAST_COMMIT=commit n237 de ce tick (à pousser/poussé)
+LAST_COMMIT=`75118a3` (poussé — `bbdf9e2..75118a3`, branche à jour avec origin)
 LAST_BUILD=**index-CY8XYQjG.js — DÉPLOYÉ**, Version ID
   `e6ef83dd-5868-4a6f-ac09-719c9cf17737`, chunk vérifié servi au `script[src]`.
 AUTH_STATE=**AUTHENTIFIÉ** (session retrouvée sur disque, aucun AUTH_BOOTSTRAP).
