@@ -8215,3 +8215,41 @@ Dokumenten zaehlen » — conforme au Wortlaut n°143.
 **DECISION** : TEST 35 reste OUVERT plutot que clos sur une clause. Motif : une
 clause jouee sur quatre ne devient pas un TEST reussi parce que celle-la est
 la plus importante.
+
+### CLAUSE « reutilisation » · **PASS-JOUE** — differentiel a trois salaries et deux mois
+
+Le meme gabarit rempli successivement, meme ecran, meme chunk :
+
+| | `T4-MA-STORNO` Aout | `T14-MA-B` Aout | `T14-MA-C` Aout | `T14-MA-C` Decembre |
+|---|---|---|---|---|
+| Arbeitsvertrag | Teilzeit 80 h | — | — | — |
+| lignes | 1 (20.08) | 6 (20.08 + 5 Urlaub) | Krank 17.–21.08 | **`Kein Eintrag in diesem Monat.`** |
+| colonne remplie | 100 SI 7,5 | 100 SI 7,5 · URLAUB 40 | KRANK 40 | aucune |
+| Grundlohn | 7,5 x 15,00 € | 47,5 x 0,00 € | — | — |
+| Total | 165,00 € | 0,00 € | — | — |
+
+Rien ne fuit dans les deux sens : les Urlaub de B n apparaissent pas chez C,
+les Krank de C n apparaissent pas chez B, le taux 15,00 €/h du contrat de
+`T4-MA-STORNO` ne suit pas sur B (0,00 €), et le mois d aout ne survit pas au
+passage en decembre. Un mois vide le DIT en toutes lettres
+(« Kein Eintrag in diesem Monat. ») au lieu d afficher un tableau muet.
+
+**J AI FAILLI ECRIRE UN DEFAUT ICI.** `T14-MA-B` porte exactement la meme
+ligne que `T4-MA-STORNO` — `Do 20.08. · 100 SI · 07:00–15:00 · 7,5 ·
+P-TEST17-STORNO`. Deux causes donnaient cette meme mesure (P4) : soit le
+gabarit lit avec la mauvaise cle, soit les deux salaries sont reellement sur
+la meme Schicht. Le tiers-temoin les separe : `T14-MA-C`, meme mois, n a
+AUCUNE ligne du 20.08. Donc pas de fuite — une Schicht porte plusieurs
+salaries, et c est normal. **Deuxieme fois en deux ticks qu une ressemblance
+de surface a failli devenir un defaut** (apres le nom `P-TEST17-STORNO`).
+
+### CANDIDAT ECRIT, NON ETABLI — un taux sans contrat
+
+`T14-MA-B` (Aout) : `Arbeitsvertrag —` et `Grundlohn 47,5 x 0,00 €`.
+`T14-MA-C` (Decembre) : `Arbeitsvertrag —` et `Grundlohn — x 15,00 €`, plus
+`150 – SA 1,00 €` et `400 – ATWS B 2,00 €`.
+Deux salaries sans contrat affiche, deux taux differents. Deux explications
+tiennent : les Konditionen se reglent par salarie independamment du « Stand »
+du contrat (alors tout est juste), ou un taux par defaut se glisse la ou il
+n y en a pas. **NON ETABLI** — a instruire par un differentiel sur l onglet
+`Konditionen`, pas a nommer aujourd hui.
