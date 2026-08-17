@@ -13273,3 +13273,46 @@ postérieur a déclassé un de ses jours.
 
 Le défaut est **antérieur à ce tick** : le semis `P-TEST50` a été effacé avant
 la mesure ci-dessus, les 3 jours fantômes viennent du Krank, pas de la campagne.
+
+### n°235 — CE QUI A ÉTÉ ÉCRIT (non encore déployé)
+
+**Une seule autorité sur « qu'est devenu ce jour ».** `belegteTageAusFakten()`
+IMPORTE `einTagEineKategorie` du module Lohn au lieu de recopier le barème :
+deux tables de priorité pour une même question finiraient par diverger — c'est
+le piège SINGLE_SOURCE, et ce module en a déjà payé deux (n°64, n°215).
+
+**Le compteur stocké n'est PAS réécrit en douce.** `genommen` est le
+procès-verbal de ce qui a été RÉSERVÉ, et il est éditable à la main. La
+convention de cette application est de NOMMER ce qui a cédé — la puce `statt`
+du Nachweis — pas de l'escamoter. On affiche donc l'effectif, on garde le
+réservé lisible, et on dit quels jours sont revenus et par quoi ils ont été
+repris : `gebucht 5 · −3 verdrängt`, survol `2026-08-25 → Krank …`.
+
+**DÉCISION** — le solde rend les jours déclassés au salarié.
+**MOTIF** : le Nachweis, qui fait foi pour la paie, dit que ces jours n'ont pas
+été pris ; un arrêt de travail ne se paie pas avec ses congés (c'est déjà le
+motif écrit dans `KATEGORIE_VORRANG`).
+
+**Balayage de famille — les TROIS écrans du même droit, ensemble** : le tableau
+Urlaub-Verwaltung, la fiche individuelle, et **l'écran du Mitarbeiter**
+(`legacy/App.jsx#MaStunden`) — celui où l'intéressé lit ses propres congés, et
+justement celui que les n°64 et n°215 avaient oublié. `urlaubRest` garde son
+comportement d'avant sans le 4e argument : aucun appelant cassé.
+
+Banc `src/modules/verwaltung/__tests__/n235-der-nicht-genommene-urlaub.test.js`
+— **17 cas, deux étages**. UNIT par la surface exportée ; KETTE avec le VRAI
+module Lohn : `kategorienAusDaten` tranche en amont, la Verwaltung consomme en
+aval **exactement** ce qu'il a tranché, et l'assertion croise la frontière dans
+les deux sens. Invariant TIME prouvé : `effektiv + verdrängt = gebucht`.
+17/17 vert · `eslint` propre · suite complète : 4 fichiers rouges SOUS CHARGE,
+tous **verts isolés en 2,6 s** (artefact connu, `FLAKY`) — dont `n163`, le
+garde-fou i18n, ce qui confirme les 3 chaînes neuves en 6 langues.
+
+**CE QUI MANQUE, ET POURQUOI LE TEST 50 NE FERME PAS.** Le déploiement a
+échoué : `wrangler` refuse en environnement non interactif faute de
+`CLOUDFLARE_API_TOKEN`. Build vert (`index-DaSlNqXL.js`), mais la production
+tourne toujours sur `index-6CfVH45m.js`. **Du code non déployé n'a jamais
+rencontré l'écran** — il ne se déclare pas prouvé. Le n°235 reste donc OUVERT,
+sa re-mesure est en `RETEST-QUEUE` (P1), et le curseur ne bouge pas du TEST 50.
+Geste qui revient à Wilfrid : rendre le jeton Cloudflare disponible au worker
+(`CLOUDFLARE_API_TOKEN`, ou un `wrangler login` non expiré).
