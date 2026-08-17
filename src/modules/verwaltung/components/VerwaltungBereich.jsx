@@ -28,6 +28,7 @@ import {
   dokumentPruefung, PRUEF_LABEL, istVoraussetzung, dokumentRegel,
   schulungenAngereichert, schulungenKosten, kommendeSchulungen,
   urlaubAnspruchAnzeige, urlaubRestAnzeige, uebertragVerfaelltAm, uebertragGueltig,
+  belegteTageAusFakten, urlaubGenommenEffektiv,
   kostenSumme, kostenNachKategorie, kostenLabel, istMedizinisch,
   psaStatusInfo, psaUnterMindest, psaBestellungenSumme,
 } from "../logic.js";
@@ -601,11 +602,27 @@ function UrlaubTab({ vw, mitarbeiter, toast }) {
   // formulaire, la documentation accepté/refusé.
   const [dossierMa, setDossierMa] = useState((mitarbeiter[0] && mitarbeiter[0].id) || "");
   const [antraege, setAntraege] = useState([]);
+  // n°235 : les jours Büro VALIDÉS passent avant l'Urlaub, comme au Nachweis —
+  // sans eux le solde ignorerait un homme venu travailler au bureau pendant
+  // son congé.
+  const [bueroTage, setBueroTage] = useState([]);
   useEffect(() => {
     let ok = true;
     sGet("state:antraege", []).then((l) => { if (ok) setAntraege(Array.isArray(l) ? l : []); }).catch(() => {});
+    sGet("state:buero", []).then((l) => { if (ok) setBueroTage(Array.isArray(l) ? l : []); }).catch(() => {});
     return () => { ok = false; };
   }, [vw.urlaubKonto]);
+  // n°235 — pour CHAQUE Mitarbeiter : qu'est devenu chacun de ses jours ?
+  // Construit une fois, avec les mêmes sources et le même barème que le
+  // Nachweis, puis lu par la ligne du tableau et par la fiche individuelle.
+  const belegtParMa = useMemo(() => {
+    const out = {};
+    for (const m of mitarbeiter) {
+      out[m.id] = belegteTageAusFakten({ ma: m, antraege, buero: bueroTage,
+        schulungen: vw.schulungen || [], feiertage: [] });
+    }
+    return out;
+  }, [mitarbeiter, antraege, bueroTage, vw.schulungen]);
   const formularOeffnen = async (a) => {
     const f = a.fileId ? await getFile(a.fileId) : null;
     if (f && f.data) downloadDataUrl(f.fname || a.fname || "Urlaubsantrag", f.data);
@@ -704,6 +721,8 @@ function UrlaubTab({ vw, mitarbeiter, toast }) {
             const k = vw.urlaubKonto[m.id] || {};
             const std = urlaubsAnspruchStandard(m);          // n°64 : Vollzeit 24 · Teilzeit 12
             const anz = urlaubAnspruchAnzeige(k, std);
+            const belegt = belegtParMa[m.id] || {};          // n°235
+            const gen = urlaubGenommenEffektiv(k, belegt);
             const meine = antraege
               .filter((a) => a.typ === "urlaub" && clean(a.name) === clean(m.name))
               .sort((a, b) => String(b.erstellt || "").localeCompare(String(a.erstellt || "")));
@@ -716,11 +735,18 @@ function UrlaubTab({ vw, mitarbeiter, toast }) {
               <div className="fns" style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 6 }}>
                 <span>{tt("Anspruch")}: <b>{anz.wert == null ? "—" : anz.wert}</b>
                   {anz.ausVertrag && <i className="hint" style={{ marginLeft: 4 }}>({tt("aus Vertrag")})</i>}</span>
-                <span>{tt("Genommen")}: <b>{k.genommen ?? "—"}</b></span>
+                {/* n°235 : la fiche disait le nombre RÉSERVÉ pendant que le
+                    Nachweis du même homme comptait moins de jours. Deux écrans,
+                    deux vérités sur un droit du salarié — le tableau et la
+                    fiche lisent maintenant le même effectif. */}
+                <span>{tt("Genommen")}: <b>{gen.effektiv}</b>
+                  {gen.verdraengt > 0 && <span className="kf-chip" style={{ marginLeft: 6 }}
+                    title={gen.tage.map((t) => t.tag + " → " + t.statt).join(" · ")}>
+                    {tt("gebucht")} {gen.gebucht} · −{gen.verdraengt} {tt("verdrängt")}</span>}</span>
                 <span>{tt("Übertrag")}: <b>{k.uebertrag ?? "—"}</b></span>
                 {/* n°215 : même règle qu'au tableau — un solde sans droit
                     connu se dit « — », il ne s'invente pas en négatif. */}
-                <span>{tt("Rest")}: <b>{(() => { const r = urlaubRestAnzeige(k, now, std);
+                <span>{tt("Rest")}: <b>{(() => { const r = urlaubRestAnzeige(k, now, std, belegt);
                   return r.unbekannt ? "—" : r.wert; })()}</b></span>
               </div>
               {!meine.length && <div className="hint" style={{ marginTop: 6 }}>{tt("Noch kein Urlaubsantrag dieses Mitarbeiters.")}</div>}
@@ -770,7 +796,10 @@ function UrlaubTab({ vw, mitarbeiter, toast }) {
                 // ceux que la fiche individuelle utilise 70 lignes plus haut.
                 const std = urlaubsAnspruchStandard(m);
                 const anspr = urlaubAnspruchAnzeige(k, std);
-                const restA = urlaubRestAnzeige(k, now, std);
+                // n°235 : le solde se calcule sur ce qui a été RÉELLEMENT pris.
+                const belegt = belegtParMa[m.id] || {};
+                const gen = urlaubGenommenEffektiv(k, belegt);
+                const restA = urlaubRestAnzeige(k, now, std, belegt);
                 const uebGueltig = uebertragGueltig(k, now);
                 const inEdit = edit === m.id;
                 return (
@@ -785,7 +814,14 @@ function UrlaubTab({ vw, mitarbeiter, toast }) {
                       <td className="no-print"><button className="linkbtn" onClick={() => speichern(m.id)}>✓ {tt("Speichern")}</button> <button className="linkbtn" onClick={() => setEdit(null)}>✕</button></td>
                     </> : <>
                       <td className="r" title={anspr.ausVertrag ? tt("aus Vertrag") : ""}>{anspr.wert == null ? "—" : anspr.wert}</td>
-                      <td className="r">{+k.genommen || 0}</td>
+                      {/* n°235 : le nombre RÉSERVÉ reste visible — c'est le
+                          procès-verbal — mais celui qui compte est l'effectif,
+                          et l'écart est NOMMÉ jour par jour. */}
+                      <td className="r">{gen.effektiv}
+                        {gen.verdraengt > 0 && <span className="kf-chip" style={{ marginLeft: 6 }}
+                          title={tt("Gebucht") + ": " + gen.gebucht + " · "
+                            + gen.tage.map((t) => t.tag + " → " + t.statt).join(" · ")}>
+                          −{gen.verdraengt} {tt("verdrängt")}</span>}</td>
                       <td className="r">{+k.uebertrag || 0}{(+k.uebertrag > 0) && <span className={"kf-chip " + (uebGueltig ? "gruen" : "rot")} style={{ marginLeft: 6 }}>{uebGueltig ? tt("gültig") : tt("verfallen")}</span>}</td>
                       <td className="r b" title={restA.unbekannt ? tt("Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen") : ""}
                         style={{ color: !restA.unbekannt && restA.wert < 0 ? "#A2332F" : undefined }}>

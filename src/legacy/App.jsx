@@ -16,7 +16,7 @@ import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";
 import { emLow, tsLabel, clean, isX, euro, parseHM, fmtH, initials, normTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
 import { planNachricht, planNachrichtenAlle } from "../lib/planNachricht.js";
 import { urlaubsAnspruchStandard } from "../lib/vertrag.js";
-import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, urlaubAnspruchAnzeige, urlaubRestAnzeige, uebertragGueltig } from "../modules/verwaltung/logic.js";
+import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, urlaubAnspruchAnzeige, urlaubRestAnzeige, uebertragGueltig, belegteTageAusFakten, urlaubGenommenEffektiv } from "../modules/verwaltung/logic.js";
 import { istTeamModus, DEMO, setDemo, sGet, sSet, istKollision, modus, schreibFehlerText } from "../lib/storage.js";
 import { distanceKm, naehe } from "../lib/geo.js";
 import { demoData } from "../lib/demoData.js";
@@ -8992,6 +8992,15 @@ function MaStunden({data,name}){
   // n°73 : le suivi des congés est tenu par la Verwaltung — on le LIT, on ne
   // le recalcule pas (voir JOSAN-P1-040 plus bas).
   const vwMa=useVerwaltung();
+  // n°235 : le Mitarbeiter lisait « Genommen 5 » quand le Nachweis du même mois
+  // n'en reconnaissait que 2 — les trois autres, un Krank les avait repris.
+  // Ce sont SES congés : il faut les mêmes sources que le Nachweis, ici aussi.
+  const[antraegeU,setAntraegeU]=useState([]);
+  const[bueroU,setBueroU]=useState([]);
+  useEffect(()=>{let ok=true;
+    sGet("state:antraege",[]).then(l=>{if(ok)setAntraegeU(Array.isArray(l)?l:[]);}).catch(()=>{});
+    sGet("state:buero",[]).then(l=>{if(ok)setBueroU(Array.isArray(l)?l:[]);}).catch(()=>{});
+    return()=>{ok=false;};},[vwMa.urlaubKonto]);
   const[seg,setSeg]=useState("woche");
   const all=useMemo(()=>allEinsaetze(data).filter(e=>e.name===name)
     .map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date&&e.wirk.zaehlt),[data,name]);
@@ -9060,17 +9069,26 @@ function MaStunden({data,name}){
         const anz=urlaubAnspruchAnzeige(konto,std);
         const now=new Date();const yr=konto.jahr||now.getFullYear();
         const total=anz.wert==null?0:anz.wert;
-        const usedThis=+konto.genommen||0;
+        // n°235 : ce qu'il a RÉELLEMENT pris — un jour repris par un Krank ou
+        // par une journée de bureau n'est pas un congé pris. Même autorité que
+        // le Nachweis, pour que les deux écrans disent le même nombre.
+        const belegtU=belegteTageAusFakten({ma,antraege:antraegeU,buero:bueroU,
+          schulungen:(vwMa.schulungen||[])});
+        const genU=urlaubGenommenEffektiv(konto,belegtU);
+        const usedThis=genU.effektiv;
         const uebertrag=uebertragGueltig(konto,now)?(+konto.uebertrag||0):0;
         // n°215 : le Mitarbeiter lisait « Resturlaub verfügbar : −5 Tage » sur
         // SON propre écran quand aucun droit ne se dérive de son contrat. Un
         // solde négatif inventé se croit — surtout quand il vous concerne.
-        const restA=urlaubRestAnzeige(konto,now,std);const rest=restA.wert;
+        const restA=urlaubRestAnzeige(konto,now,std,belegtU);const rest=restA.wert;
         const ziel=+sd.zielStunden||40;
         const soll=data.weeks.length*ziel*60;const saldo=qNet-soll;
         return(<>
           <div className="drow"><span className="grow b">{tt("Urlaubsanspruch")} {yr}</span><span className="mono">{anz.wert==null?"—":total+" "+tt("Tage")}</span></div>
-          <div className="drow"><span className="grow b">{tt("Genommen")} {yr}</span><span className="mono">{usedThis} {tt("Tage")}</span></div>
+          <div className="drow"><span className="grow b">{tt("Genommen")} {yr}</span><span className="mono">{usedThis} {tt("Tage")}
+            {genU.verdraengt>0&&<span className="wchip" style={{marginLeft:6}}
+              title={genU.tage.map(t=>t.tag+" → "+t.statt).join(" · ")}>
+              {tt("gebucht")} {genU.gebucht} · −{genU.verdraengt} {tt("verdrängt")}</span>}</span></div>
           {/* ============================================================
               14.08 · DÉFAUT n°132 — DEUX DATES POUR LE MÊME DROIT, SUR LE
               MÊME ÉCRAN.

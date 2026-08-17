@@ -1,6 +1,9 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "verdrängt": "évincé",
+    "gebucht": "réservé",
+    "Gebucht": "Réservé",
     "Überzeit (Monat)": "Heures sup. (mois)",
     "über Vertragsvolumen": "au-delà du volume du contrat",
     "Kette automatisch: das NEU des Vormonats fließt hierher; eine Hand-Eingabe hat Vorrang; Feld leeren = zurück zur automatischen Kette": "Chaîne automatique : le NEU du mois précédent arrive ici ; une saisie manuelle a priorité ; vider le champ = retour à la chaîne automatique",
@@ -4394,6 +4397,9 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "verdrängt": "displaced",
+    "gebucht": "booked",
+    "Gebucht": "Booked",
     "Überzeit (Monat)": "Overtime (month)",
     "über Vertragsvolumen": "above contract volume",
     "Kette automatisch: das NEU des Vormonats fließt hierher; eine Hand-Eingabe hat Vorrang; Feld leeren = zurück zur automatischen Kette": "Chain automatic: the previous month's NEW flows here; a manual entry has priority; clearing the field = back to the automatic chain",
@@ -8787,6 +8793,9 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "verdrängt": "yerini aldı",
+    "gebucht": "ayrıldı",
+    "Gebucht": "Ayrılan",
     "Überzeit (Monat)": "Fazla mesai (ay)",
     "über Vertragsvolumen": "sözleşme hacminin üzerinde",
     "Kette automatisch: das NEU des Vormonats fließt hierher; eine Hand-Eingabe hat Vorrang; Feld leeren = zurück zur automatischen Kette": "Zincir otomatik: önceki ayın YENİ değeri buraya akar; elle giriş önceliklidir; alanı boşaltmak = otomatik zincire dönüş",
@@ -13180,6 +13189,9 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "verdrängt": "wyparte",
+    "gebucht": "zarezerwowane",
+    "Gebucht": "Zarezerwowane",
     "Überzeit (Monat)": "Nadgodziny (miesiąc)",
     "über Vertragsvolumen": "ponad wymiar umowy",
     "Kette automatisch: das NEU des Vormonats fließt hierher; eine Hand-Eingabe hat Vorrang; Feld leeren = zurück zur automatischen Kette": "Łańcuch automatyczny: NOWE z poprzedniego miesiąca wpływa tutaj; wpis ręczny ma pierwszeństwo; wyczyszczenie pola = powrót do łańcucha automatycznego",
@@ -17573,6 +17585,9 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "verdrängt": "înlocuit",
+    "gebucht": "rezervat",
+    "Gebucht": "Rezervat",
     "Überzeit (Monat)": "Ore suplimentare (lună)",
     "über Vertragsvolumen": "peste volumul contractului",
     "Kette automatisch: das NEU des Vormonats fließt hierher; eine Hand-Eingabe hat Vorrang; Feld leeren = zurück zur automatischen Kette": "Lanț automat: NOUL din luna precedentă curge aici; o introducere manuală are prioritate; golirea câmpului = revenire la lanțul automat",

@@ -11,6 +11,8 @@
 // ============================================================
 import { clean } from "../../lib/format.js";
 import { isoDay } from "../../lib/dates.js";
+// n°235 : UNE seule autorité sur « qu'est devenu ce jour » — celle du Nachweis.
+import { einTagEineKategorie } from "../lohn/nachweis.js";
 
 // ---------- Jours restants avant une échéance (00:00 local) ----------
 export function tageBis(iso, now = new Date()) {
@@ -387,15 +389,22 @@ export function schulungenAngereichert(schulungen, mitarbeiter, now = new Date()
  *  l'Anspruch pour 0 tant que personne n'avait ouvert puis enregistré la fiche.
  *  Un Vollzeit dont on venait d'approuver 5 jours affichait « Rest : −5 » au
  *  lieu de 19 — alors que l'app connaissait son droit. Un solde négatif inventé
- *  est pire qu'un solde absent : on le croit. */
-export function urlaubRest(konto, now = new Date(), standard = null) {
+ *  est pire qu'un solde absent : on le croit.
+ *
+ *  n°235 : `belegtDurch` (optionnel) apporte la décision du Nachweis — les
+ *  jours réservés qu'un fait plus fort a repris ne se débitent plus du solde.
+ *  Sans ce 4e argument le calcul reste exactement celui d'avant. */
+export function urlaubRest(konto, now = new Date(), standard = null, belegtDurch = null) {
   const k = konto || {};
   const uebertrag = uebertragGueltig(k, now) ? (+k.uebertrag || 0) : 0;
   const roh = k.anspruch;
   const anspruch = (roh == null || String(roh).trim() === "")
     ? (standard == null ? 0 : +standard)
     : (+roh || 0);
-  return anspruch + uebertrag - (+k.genommen || 0);
+  const genommen = belegtDurch
+    ? urlaubGenommenEffektiv(k, belegtDurch).effektiv
+    : (+k.genommen || 0);
+  return anspruch + uebertrag - genommen;
 }
 
 /** n°215 — CE QU'IL FAUT AFFICHER COMME SOLDE.
@@ -415,11 +424,11 @@ export function urlaubRest(konto, now = new Date(), standard = null) {
  *
  *  Retourne { wert, unbekannt } — `wert` reste le nombre, pour qui calcule ;
  *  `unbekannt` dit à l'écran de ne pas l'afficher comme un solde. */
-export function urlaubRestAnzeige(konto, now = new Date(), standard = null) {
+export function urlaubRestAnzeige(konto, now = new Date(), standard = null, belegtDurch = null) {
   const k = konto || {};
   const roh = k.anspruch;
   const unbekannt = (roh == null || String(roh).trim() === "") && standard == null;
-  return { wert: urlaubRest(k, now, standard), unbekannt };
+  return { wert: urlaubRest(k, now, standard, belegtDurch), unbekannt };
 }
 
 /** Ce qu'il faut AFFICHER comme Anspruch : la saisie si elle existe, sinon le
@@ -492,6 +501,103 @@ export function wirksameUrlaubstage(eintrag) {
   if (!eintrag) return [];
   if (Array.isArray(eintrag.tageListe)) return eintrag.tageListe;
   return urlaubstageListe(eintrag.von, eintrag.bis);
+}
+
+// ============================================================
+//  17.08 · DÉFAUT n°235 — LE CONGÉ QUE PERSONNE N'A PRIS RESTAIT DÉBITÉ.
+//
+//  TEST 50, mesuré en production sur T14-MA-B (août 2026, données réelles) :
+//  Urlaub approuvé 24.–28.08 → `genommen = 5`. Krank approuvé 25.–27.08 par
+//  dessus. Le Nachweis tranche déjà — un jour porte UNE catégorie, et
+//  `KATEGORIE_VORRANG` met Krank, Büro, Feiertag et UP AVANT Urlaub — il
+//  l'affiche même en toutes lettres : « Krank STATT URLAUB ». Le document de
+//  paie ne comptait donc que 2 jours d'Urlaub (16 h). L'Urlaub-Verwaltung, elle,
+//  en avait consommé 5.
+//
+//  Trois jours de congé débités d'un solde alors que la paie du même homme dit
+//  qu'ils n'ont pas été pris. Le même jour calendaire comptait DEUX fois :
+//  Krank au Nachweis, Urlaub consommé au solde.
+//
+//  Famille (iii), le déclencheur manquant : la règle existe, elle est juste et
+//  elle est LUE — mais elle est calculée au rendu du Nachweis et rien ne
+//  l'apportait au compteur. `genommen` est incrémenté à l'approbation
+//  (`urlaubVerbuchen`) et décrémenté au storno ; il n'apprend jamais qu'un fait
+//  POSTÉRIEUR a déclassé un de ses jours.
+//
+//  CE QU'ON NE FAIT PAS : réécrire `genommen` en douce. C'est un compteur
+//  stocké, éditable à la main, et il est le procès-verbal de ce qui a été
+//  RÉSERVÉ. La convention de cette application est de NOMMER ce qui a cédé
+//  (la puce « statt » du Nachweis), pas de l'escamoter. On calcule donc le
+//  décompte EFFECTIF, on affiche les deux, et on dit combien de jours sont
+//  revenus et pourquoi.
+// ============================================================
+
+/** n°235 — QU'EST DEVENU CHAQUE JOUR : { jour ISO → catégorie gagnante }.
+ *  Une seule autorité sur le classement : `einTagEineKategorie` du Nachweis,
+ *  celle qui affiche déjà la puce « statt ». Deux barèmes pour une même
+ *  question finiraient par diverger — c'est le piège du SINGLE_SOURCE.
+ *  Sources = celles que le Nachweis lit : Krank/Urlaub approuvés, Büro
+ *  VALIDÉ, Schulungen (UP), Feiertage. */
+export function belegteTageAusFakten({ ma, antraege = [], buero = [], schulungen = [], feiertage = [] }) {
+  if (!ma) return {};
+  const liste = [];
+  for (const b of buero) {
+    if (!b || b.maId !== ma.id || !b.geprueft || !b.datum) continue;
+    liste.push({ datum: String(b.datum).slice(0, 10), kuerzel: "Büro" });
+  }
+  for (const a of antraege || []) {
+    if (!a || a.status !== "genehmigt" || a.name !== ma.name) continue;
+    const kuerzel = a.typ === "krank" ? "Krank" : a.typ === "urlaub" ? "Urlaub" : null;
+    if (!kuerzel) continue;
+    for (const t of urlaubstageListe(a.von, a.bis)) liste.push({ datum: t, kuerzel });
+  }
+  for (const s of schulungen || []) {
+    if (!s || s.mitarbeiterId !== ma.id) continue;
+    for (const t of urlaubstageListe(s.von, s.bis)) liste.push({ datum: t, kuerzel: "UP" });
+  }
+  for (const f of feiertage || []) {
+    const iso = String(f || "").slice(0, 10);
+    if (!iso) continue;
+    for (const t of urlaubstageListe(iso, iso)) liste.push({ datum: t, kuerzel: "Feiertag" });
+  }
+  const out = {};
+  for (const e of einTagEineKategorie(liste)) out[e.datum] = e.kuerzel;
+  return out;
+}
+
+/** Les jours BOOKÉS d'un compte d'Urlaub — tous Anträge confondus, dédoublonnés. */
+export function gebuchteUrlaubstage(konto) {
+  const vus = new Set();
+  for (const e of Object.values((konto && konto.gebuchteAntraege) || {}))
+    for (const t of wirksameUrlaubstage(e)) vus.add(t);
+  return [...vus].sort();
+}
+
+/** n°235 — les jours d'Urlaub qu'un fait postérieur a DÉCLASSÉS.
+ *  `belegtDurch` : { jour ISO → catégorie qui l'a pris } — construit par
+ *  l'appelant à partir des MÊMES sources que le Nachweis (Krank/Büro/UP/
+ *  Feiertag), pour qu'il n'y ait qu'UNE autorité sur « qu'est devenu ce jour ».
+ *  Rend [{ tag, statt }] trié — vide quand rien n'a cédé. */
+export function verdraengteUrlaubstage(konto, belegtDurch) {
+  const b = belegtDurch || {};
+  const out = [];
+  for (const tag of gebuchteUrlaubstage(konto)) {
+    const kat = b[tag];
+    if (kat && kat !== "Urlaub") out.push({ tag, statt: kat });
+  }
+  return out;
+}
+
+/** n°235 — ce que le salarié a RÉELLEMENT pris : le décompte réservé, moins
+ *  les jours qu'un fait plus fort a repris. Ne touche JAMAIS au stocké.
+ *  Rend { gebucht, verdraengt, effektiv, tage } — `tage` nomme les jours rendus. */
+export function urlaubGenommenEffektiv(konto, belegtDurch) {
+  const gebucht = Math.max(0, +((konto || {}).genommen) || 0);
+  const tage = verdraengteUrlaubstage(konto, belegtDurch);
+  // Un compte repris à la main peut être plus bas que le registre : on ne rend
+  // jamais plus de jours qu'il n'en reste de comptés.
+  const verdraengt = Math.min(gebucht, tage.length);
+  return { gebucht, verdraengt, effektiv: gebucht - verdraengt, tage };
 }
 
 /** À la réservation : les jours de [von,bis] qu'AUCUNE entrée existante ne
