@@ -10667,3 +10667,76 @@ Doppelzaehlung ») laisse **storniert**, contribution 0 — sans effet sur le
 compte. Konto `3r9br6e` rendu comme trouve : genommen 5, registre
 `{5ohgwtc}`.
 
+
+---
+
+## TEST 38 — DOKUMENTE & SCHEINE · **CLOS** — cinq clauses, ZERO defaut
+
+Joue en production, profil Administrator, sur `T14-MA-C` (fixture campagne).
+Sonde : type PFLICHT `P-TEST38-SCHEIN` + 2 documents. Tout retire en fin de
+tick — le differentiel EST le nettoyage.
+
+### 1. Les types — PASS-JOUE
+
+Register visible (6 types), creation en ligne (`Name* / Kategorie /
+Pflicht`), la colonne `P-TEST38-SCHEIN` apparait dans l UEBERSICHT 69×7.
+
+### 2. INNOCUITE d abord : un document MANQUANT ne bloque pas — PASS-JOUE
+
+Type PFLICHT cree, 69 dossiers vides : les deux radars restent a (0).
+L ecran l annonce (« Ein FEHLENDES Dokument sperrt derzeit NICHT ») et le
+fait le confirme.
+
+### 3. Expiration et alerte AVANT echeance — PASS-JOUE
+
+```
+doc expire (ablauf 10.08)        : LAEUFT DEMNAECHST AB -> « abgelaufen · 7 Tage ueberfaellig · bis 10.08.26 »
+doc futur (Pruefungsschein 05.09): « laeuft ab · 19 Tage · bis 05.09.26 » — fenetre J-30, SANS bloquer
+```
+
+### 4. Document douteux + MOTIF OBLIGATOIRE — PASS-JOUE
+
+Dialogue « Dokument als unklar markieren? » : champ « Motiv (Pflicht) »,
+bouton Markieren DESACTIVE tant que vide ; apres saisie, l etat porte
+`{status: unklar, wer: wilfried_r@yahoo.fr, am, notiz}`. Meme patron que le
+n214 (un refus exige son motif) — deja cable ici.
+
+### 5. Blocage PLANIFICATION et PAIE — PASS-JOUE, trois surfaces
+
+```
+radar     : WER IST NICHT PLANBAR (1) « T14-MA-C gesperrt · P-TEST38-SCHEIN (abgelaufen) »
+plan      : bandeau Planungsqualitaet « 1 × P-TEST38-SCHEIN » + cellule K2 :
+            « ⛔ T14-MA-C kann nicht eingeplant werden — Krank · 17.08.26 – 21.08.26,
+              P-TEST38-SCHEIN (abgelaufen) » — la cellule se vide, les DEUX motifs nommes
+paie      : « 🔒 Lohn-Freigabe gesperrt (Dokumente fehlen/abgelaufen/nicht kontrolliert):
+              T14-MA-C (P-TEST38-SCHEIN abgelaufen) — erst wenn die Verwaltung das
+              Dossier schliesst, wird der Lohn freigegeben. »
+```
+
+### 6. DIFFERENTIEL (P5) — le retrait isole exactement la part document
+
+Apres suppression des 2 docs + du type : radars (0)+(0), bandeau paie
+ABSENT, et la MEME cellule refuse desormais « ⛔ … — Krank · 17.08.26 –
+21.08.26 » SEUL. La part document a disparu du motif, le Krank reel (TEST
+36) reste. Console 0 erreur, reseau sans 4xx/5xx.
+
+### LECONS d instrument (payees ce tick, sans degat)
+
+- La suppression est DOUCE : `deletedAt` posé, l entree RESTE dans
+  `maDokumente`. « present dans l etat » ≠ « vivant » — filtrer par
+  `deletedAt` avant de juger un compte (P4, cousin de « not found ≠ absent »).
+- Un clic compose (`closest('button')` depuis un texte) a atterri sur la
+  CORBEILLE d une Schicht (« wirklich löschen? Montag · P-TEST17-STORNO »).
+  Annule proprement, rien detruit. P6 s applique a mes propres gestes :
+  verifier l objet AVANT le clic, pas apres le dialogue.
+- Reprise de session : le pane s est rouvert sur `localhost:5173` (tab
+  `seed`). Detecte au Tab Context, un seul clic de navigation y a atterri
+  (lecture seule). TOUJOURS lire l origin du Tab Context au premier geste
+  d un wake.
+
+### P-* de ce tick
+
+Docs `2f9b98bb` (P-TEST38-SCHEIN) et `5fd507b4` (Pruefungsschein) restent
+en etat avec `deletedAt` pose — invisibles, sans effet. Type
+`fd65c6cd` retire du register. Aucun objet actif ne survit a ce tick.
+
