@@ -13308,11 +13308,60 @@ les deux sens. Invariant TIME prouvé : `effektiv + verdrängt = gebucht`.
 tous **verts isolés en 2,6 s** (artefact connu, `FLAKY`) — dont `n163`, le
 garde-fou i18n, ce qui confirme les 3 chaînes neuves en 6 langues.
 
-**CE QUI MANQUE, ET POURQUOI LE TEST 50 NE FERME PAS.** Le déploiement a
-échoué : `wrangler` refuse en environnement non interactif faute de
-`CLOUDFLARE_API_TOKEN`. Build vert (`index-DaSlNqXL.js`), mais la production
-tourne toujours sur `index-6CfVH45m.js`. **Du code non déployé n'a jamais
-rencontré l'écran** — il ne se déclare pas prouvé. Le n°235 reste donc OUVERT,
-sa re-mesure est en `RETEST-QUEUE` (P1), et le curseur ne bouge pas du TEST 50.
-Geste qui revient à Wilfrid : rendre le jeton Cloudflare disponible au worker
-(`CLOUDFLARE_API_TOKEN`, ou un `wrangler login` non expiré).
+**CE QUI MANQUAIT — RENDU LE 18.08 À 00:17.** Le tick précédent n'avait pas pu
+déployer : `wrangler` refusait en environnement non interactif faute de
+`CLOUDFLARE_API_TOKEN`, et **du code non déployé n'a jamais rencontré l'écran**.
+Le jeton est disponible à ce worker : `npm run deploy` passe (`EXIT=0`, Version
+ID `88ba1c48-a496-49c6-a407-f81e6266a9cf`), la production sert désormais
+`index-DaSlNqXL.js` — vérifié au `script[src]` de la page, pas à la métadonnée
+du Service Worker.
+
+**LA RE-MESURE, AUX TROIS PORTES DU MÊME DROIT.** T14-MA-B, année 2026 :
+
+| écran | ce qu'il dit | l'écart, nommé |
+|---|---|---|
+| Urlaub-Verwaltung, **tableau** | `Genommen` **2** | puce `−3 verdrängt`, title `Gebucht: 5 · 2026-08-25 → Krank · 2026-08-26 → Krank · 2026-08-27 → Krank` |
+| Urlaub-Verwaltung, **fiche individuelle** | `Genommen: 2` | puce `gebucht 5 · −3 verdrängt`, title `2026-08-25 → Krank · 2026-08-26 → Krank · 2026-08-27 → Krank` |
+| **MITARBEITER-ANSICHT** → Stunden → `URLAUB & STUNDENKONTO` | `Genommen 2026` **2 Tage** | `GEBUCHT 5 · −3 VERDRÄNGT` |
+
+Trois écrans, **un seul nombre**. C'était le défaut : le tableau et la fiche
+disaient `5` — le nombre RÉSERVÉ — pendant que le Nachweis du même homme ne
+reconnaissait que 2 jours de congé, les trois autres ayant été mangés par
+`Krank`. Le procès-verbal (`gebucht 5`) reste lisible ; il ne décide plus.
+
+**LE RESTE — PREUVE DIFFÉRENTIELLE A → B → A'.** Les trois écrans affichaient
+`Rest —` parce que T14-MA-B n'a **aucune Vertragsart**, donc aucun Anspruch
+dérivé (`urlaubsAnspruchStandard` rend `null`) : la règle du n°215 dit alors
+« — » et non un négatif inventé. Un `Genommen` juste ne prouve pas encore un
+`Rest` juste — `urlaubRestAnzeige` est un **autre site d'appel**, et c'est
+exactement là qu'un 4e argument s'oublie. Il fallait donc faire apparaître le
+Reste, sans rien détruire :
+
+- **A** — Stammdaten, T14-MA-B : `— kein Vertrag —` → `Anspruch —` · `Rest —`.
+- **B** — même select basculé sur `Vollzeit 168 h` (chemin applicatif réversible,
+  option vide au catalogue) : `Anspruch` **24** *(aus Vertrag)* · `Genommen`
+  **2** · `Übertrag` 0 · **`Rest` 22** — au tableau, à la fiche, et
+  `Resturlaub verfügbar` **22 Tage** à la MITARBEITER-ANSICHT. L'ancien calcul
+  aurait dit `24 − 5 = 19` : **les trois jours sont rendus au salarié**.
+- **A'** — retour à `— kein Vertrag —` : `Anspruch —` · `Genommen 2 (−3
+  verdrängt)` · `Übertrag 0` · `Rest —`, et le select relu à la source dit
+  `— kein Vertrag —`. **Sol identique à A**, aux trois cellules et au select.
+
+**CONTRE-EXEMPLES — un homme sans déclassement ne bouge pas d'un jour.** Dans le
+même écran et dans les deux états : `Alain Pierre Nguemnang` `12 · 0 · 0 · 12`
+et `T4-MA-STORNO` `12 · 0 · 0 · 12` — aucune puce, aucun mouvement. Le correctif
+ne touche que les jours réellement déclassés.
+
+0 erreur console. Chunk mesuré `index-DaSlNqXL.js`.
+
+**VOISIN RE-JOUÉ APRÈS DÉPLOIEMENT (étape 8 du pipeline).** Le déploiement livre
+un bundle entier, pas seulement la fonction corrigée : il faut re-mesurer un cas
+qui passait AVANT. Lohn-Monat, August 2026, sur le nouveau chunk :
+`T14-MA-B 2× OHNE SATZ · 2 · 15:00 · 0,00 €`, `T14-MA-C · 0 · 0:00 · 0,00 €`,
+`T4-MA-STORNO · 1 · 4:00 · 88,00 €`, **`Summe 3 · 19:00 · 88,00 €`** — identique
+au sol relevé au tick précédent. Invariant MONEY intact : le correctif du solde
+de congés n'a pas déplacé un euro.
+
+**VERDICT TEST 50 — PASS-JOUÉ, FERMÉ.** Les clauses A–E l'étaient depuis
+`607d5eb` ; la clause « un jour de congé ne compte jamais deux fois » l'est
+depuis cette re-mesure. Le curseur passe au TEST 51.

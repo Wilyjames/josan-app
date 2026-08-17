@@ -104,3 +104,57 @@ aucun autre statut touché.
 
 **Ce que ce geste rend au sol** : le statut de P-TEST48-ZUSCHLAG revient à VIDE
 — dernier reliquat de la sonde n°234 (voir TEST-DATA).
+
+---
+
+## n°235 — LE RESTE SUIT-IL LE DÉCLASSEMENT ? (différentiel A → B → A')
+
+Sujet : **T14-MA-B**, année 2026. Chunk `index-DaSlNqXL.js`. 18.08, ~00:17.
+
+Pourquoi ce détour : aux trois écrans, `Genommen` disait déjà **2** après le
+correctif, mais `Rest` disait `—` — T14-MA-B n'a aucune Vertragsart, donc aucun
+Anspruch dérivé, et la règle du n°215 refuse alors d'inventer un nombre. Or
+`urlaubRestAnzeige` est un **site d'appel différent** de `urlaubGenommenEffektiv`
+: un `Genommen` juste ne prouve pas un `Rest` juste. Il fallait faire apparaître
+le Reste par un chemin applicatif réversible — le select `Vertragsart`, qui
+porte une option vide au catalogue.
+
+BEFORE (A) : Stammdaten, ligne T14-MA-B, `select` Vertragsart = `""`
+(« — kein Vertrag — »). Urlaub-Verwaltung : `Anspruch —` · `Genommen 2` (puce
+`−3 verdrängt`) · `Übertrag 0` · `Rest —`. Témoins : `Alain Pierre Nguemnang`
+`12 · 0 · 0 · 12`, `T4-MA-STORNO` `12 · 0 · 0 · 12`, sans puce.
+
+ACTION : un seul geste — `select` Vertragsart vers **`Vollzeit 168 h`**.
+
+AFTER (B) : `Anspruch` **24** avec title `aus Vertrag` · `Genommen` **2** ·
+`Übertrag 0` · **`Rest` 22**. La fiche individuelle du même homme dit
+`Anspruch: 24 (aus Vertrag) · Genommen: 2 · Rest: 22`. La MITARBEITER-ANSICHT
+→ Stunden dit `Urlaubsanspruch 2026 24 Tage · Genommen 2026 2 Tage · Resturlaub
+verfügbar 22 Tage`.
+
+EXPECTED_CHANGES : `24 + 0 − 2 = 22`. **L'ancien calcul aurait rendu 19**
+(`24 − 5`) : les trois jours mangés par `Krank` reviennent au salarié, et le
+Reste le dit aux trois portes, pas seulement le `Genommen`.
+
+UNEXPECTED_CHANGES : **aucun** côté congés. Les deux témoins sans déclassement
+restent `12 · 0 · 0 · 12`. 0 erreur console. Effets latéraux attendus et assumés
+de ce détour : le Stundenkonto de la MITARBEITER-ANSICHT change de cible (le
+Soll suit la Vertragsart) et le Verlauf enregistre deux `vertragsart geaendert`
+— trace honnête d'un geste de campagne, un journal ne se réécrit pas.
+
+RESTORE (A') : `select` ramené à `""`. Urlaub-Verwaltung : `Anspruch —` ·
+`Genommen 2` (puce `−3 verdrängt`) · `Übertrag 0` · `Rest —` — **identique à A,
+cellule par cellule** — et le select relu à la source dit bien
+`— kein Vertrag —` (les autres selects de la ligne inchangés : Steuerklasse
+`""`, ÜZ `azk`). Aucun reliquat.
+
+Captures de ce tick, rangées comme les précédentes dans `docs/AUTOPILOT/local/`
+(local, gitignoré) : `n235-a1-tableau-genommen-2-moins3-verdraengt.jpeg`,
+`n235-a3-mitarbeiter-ansicht-genommen-2-gebucht-5.jpeg`,
+`n235-b1-rest-22-anspruch-24-genommen-2.jpeg`,
+`n235-b3-ma-ansicht-24-2-22.jpeg`,
+`n235-a4-sol-rendu-anspruch-tiret-genommen-2.jpeg`. À noter pour les ticks
+suivants : le serveur Playwright écrit ses captures dans le **répertoire du
+dépôt**, pas dans son dossier de sortie — il faut les déplacer, sinon elles
+apparaissent en `??` à la racine. Les nombres mesurés sont retranscrits
+ci-dessus et au ledger A ; l'image n'est qu'un appui.
