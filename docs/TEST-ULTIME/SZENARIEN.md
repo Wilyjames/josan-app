@@ -10108,3 +10108,60 @@ salarie DEJA malade, et voir si une marque apparait.
 
 Mon Krank `T4-MA-STORNO` 20.08 reste **storniert** — le sol revient a son etat
 d avant ce test, un P-* de moins. `KRITISCH` est retombe a 0.
+
+---
+
+## TEST 36 · RECONCILIATION — la reserve du mecanisme 2 etait **deja payee**
+
+Deux entrees de ce ledger, ecrites a quelques minutes d intervalle, semblent
+se contredire. Elles ne se contredisent pas — **elles mesurent deux rendus
+differents du meme ecran**, et l une paie la reserve de l autre.
+
+| entree | ce qu elle a mesure | verdict |
+|---|---|---|
+| `18ab9a1` | la grille en **lecture** : carte du 20.08 identique caractere pour caractere, Krank actif vs storniert, aucun chip | juste |
+| `acefd81` | le **Kasten ouvert** : `8 input[list=k2-manames]`, chip rouge `KRANK!` sur la ligne dont l input vaut `T4-MA-STORNO` | juste |
+
+**`18ab9a1` ecrit une reserve** :
+
+> « le mecanisme 2 (« bei der Zuweisung ») n a pas ete joue — la grille
+> d affectation (`input.k2-in`, `App.jsx:3513`) n est pas rendue sur l ecran
+> `Wochenplan` et **je n ai pas identifie la vue qui la porte**. »
+
+**Elle est payee.** La vue EST sur le `Wochenplan` — elle s ouvre en cliquant
+le TITRE de la Baustelle a l interieur de sa `.wm-card`. Le chemin exact,
+pour qu il ne se reperde pas :
+
+```js
+const card = [...document.querySelectorAll('.wm-card')]
+  .filter(e => /P-TEST17-STORNO/.test(e.textContent) && /T4-MA-STORNO/.test(e.textContent)
+            && !/STORNIERT/.test(e.textContent)).pop();
+[...card.querySelectorAll('*')].find(e => /^P-TEST17-STORNO$/.test(e.textContent.trim())).click();
+// -> 8 input[list=k2-manames] apparaissent ; 3 .wchip.red, dont KRANK! sur la ligne du salarie
+```
+
+Mesure faite pendant que le Krank etait **`genehmigt`** (relu au KV a cet
+instant : `T4-MA-STORNO · krank · 2026-08-20 · genehmigt`). Il a ete
+`storniert` APRES, par le tick voisin — la mesure reste valide pour l etat
+qu elle decrit.
+
+**LES TROIS MECANISMES SONT DONC JOUES**, un par moment :
+
+| moment | mecanisme | verdict |
+|---|---|---|
+| avant | la proposition ne propose pas un absent | non joue — reste au credit du TEST 37+ |
+| pendant | **« bei der Zuweisung »** — chip rouge `KRANK!` dans le Kasten | **PASS-JOUE** (`acefd81`) |
+| apres | **« das Cockpit warnt »** — `KRITISCH 1` ↔ `0`, differentiel complet | **PASS-JOUE** (`18ab9a1`) |
+
+Et la grille en lecture qui ne marque rien n est pas un manque : elle n est
+le lieu d **aucun** des trois moments. Sur ce point la conclusion de
+`18ab9a1` tient, pour une raison de plus que celles qu il donnait.
+
+**CE QUE CET EPISODE APPREND** — une reserve ecrite par un tick peut etre
+payee par un AUTRE tick sans que ni l un ni l autre le sache. Le ledger doit
+donc etre relu a l envers avant de rouvrir quoi que ce soit : **la reponse est
+parfois deja dedans, sous un autre titre.**
+
+TEST 36 : **CLOS**, inchange. Reste au credit du prochain passage la
+proposition automatique (mecanisme 1), qui n a jamais ete exercee et qui
+n appartient pas a ce TEST.
