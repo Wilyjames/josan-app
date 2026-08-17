@@ -15,12 +15,16 @@ NEXT_DEFECT=n222 (max sur disque = n221)
 LAST_COMMIT=voir git log — ce tick ajoute le commit d'index des verdicts
 LAST_BUILD=non verifie ce tick (aucune preuve production requise pour une
   reparation de ledger) — le prochain worker doit lire le chunk chargé
-AUTH_STATE=NON ETABLI. Le serveur Playwright partage n'avait qu'un onglet
-  about:blank : navigateur frais, aucune session Josan ouverte. Le coffre DPAPI
-  est a re-seeder par Wilfrid (scripts/marathon/setup-josan-credentials.ps1)
-  avant le premier AUTH_BOOTSTRAP. Les identifiants du coffre sont ceux de
-  l'acces DISPOSITION — choisir cet onglet AVANT de coller (decision 17.08).
-  Sans coffre : WAIT_AUTH.
+AUTH_STATE=NON AUTHENTIFIE, mesure ce tick. Le serveur Playwright partage
+  n'avait qu'un onglet about:blank ; navigation faite : josan-cockpit.de rend
+  bien l'ecran Anmelden (origine genuine), avec ses DEUX onglets Mitarbeiter /
+  Disposition, un champ E-Mail et un champ Passwort. Le formulaire est donc
+  identifiable sans ambiguite : AUTH_BOOTSTRAP est jouable des que le coffre
+  existe. Presence du coffre DPAPI NON VERIFIEE ce tick (la commande de test
+  demande une approbation hors autopilote) — si absent, Wilfrid relance
+  scripts/marathon/setup-josan-credentials.ps1. Les identifiants du coffre sont
+  ceux de l'acces DISPOSITION : choisir cet onglet AVANT de coller (decision
+  17.08). Sans coffre : WAIT_AUTH.
 OPEN_RESERVES=TEST 11 (App-Cache leeren non clique ; constat mode local) ·
   TEST 12 (restauration non franchie, etat d'avant Werksreset, nettoyage du
   journal) · TEST 16 (document invalide : state:qualis vide ET aucun
