@@ -5624,10 +5624,20 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
                 {LN_STATI.map(([v,l])=><option key={v} value={v}>{tt(l)}</option>)}</select>}
             {(!r.rec||["hochgeladen","digital","abgelehnt"].includes(r.rec.st))&&["master","chefin","lnb"].includes(drole||"")&&
               <button className="linkbtn" style={{marginLeft:4,color:C.green}} onClick={()=>waErhalten(r)}>{tt("📱 per WhatsApp erhalten ✓")}</button>}
-            {r.rec&&!["geprueft","excel","whatsapp"].includes(r.rec.st)&&<button className="linkbtn" style={{marginLeft:8}} disabled={lnMustRead(r)} onClick={()=>pruefen(r)}>{tt("✓ geprüft")}</button>}
+            {/* n°209 : UN VERROU MUET N EST PAS UN VERROU JUSTE.
+                `pruefen` et `ablehnen` portent tous deux la garde
+                `if(lnMustRead(r))return toast("Bitte zuerst den Nachweis
+                oeffnen")` — mais leur bouton est `disabled`, et un bouton
+                desactive n emet pas de clic : le message etait ecrit et
+                INATTEIGNABLE. Le voisin correct existe deja dans le module
+                LN (`LnManagementView.jsx:351`), qui affiche « zuerst
+                oeffnen » en ambre des que le verrou tombe. On reprend SA
+                convention, mot pour mot. */}
+            {lnMustRead(r)&&<span className="fns" style={{color:C.amber,marginLeft:8}}>· {tt("zuerst öffnen")}</span>}
+            {r.rec&&!["geprueft","excel","whatsapp"].includes(r.rec.st)&&<button className="linkbtn" style={{marginLeft:8}} disabled={lnMustRead(r)} title={lnMustRead(r)?tt("Bitte zuerst den Nachweis öffnen"):undefined} onClick={()=>pruefen(r)}>{tt("✓ geprüft")}</button>}
             {(!r.rec||["hochgeladen","digital","abgelehnt"].includes(r.rec.st))&&r.team.length>0&&
               <button className="linkbtn" style={{marginLeft:8}} onClick={()=>sakraMsg(r)}>📨 {r.sak?tt("Sakra anschreiben"):tt("Team anschreiben")}</button>}
-            {r.rec&&!["abgelehnt","excel"].includes(r.rec.st)&&<button className="linkbtn" style={{marginLeft:8,color:C.red}} disabled={lnMustRead(r)} onClick={()=>ablehnen(r)}>{tt("ablehnen")}</button>}
+            {r.rec&&!["abgelehnt","excel"].includes(r.rec.st)&&<button className="linkbtn" style={{marginLeft:8,color:C.red}} disabled={lnMustRead(r)} title={lnMustRead(r)?tt("Bitte zuerst den Nachweis öffnen"):undefined} onClick={()=>ablehnen(r)}>{tt("ablehnen")}</button>}
           </td></tr>))}
         </tbody></table></div>
       {!rows.length&&<Empty>{tt("Keine Einsätze in dieser Woche.")}</Empty>}

@@ -8334,3 +8334,90 @@ lieu, et pour un jour déjà couvert. Les deux relances tombent sur le même
 salarié, `T4-MA-STORNO`, qui n'a rien à fournir dans les deux cas.
 
 **ÉTABLI, NON CONVERTI.** Correctif + banc au prochain tick.
+
+---
+
+## TEST 34 — CONTROLE, REFUS ET ESCALADE · reprise · **DEFAUT n209**
+
+Spec verbatim (`TEST-ULTIME-COMPLET.md:659`) : « Fais controler le Nachweis.
+Teste : accepte · refuse avec motif · corrige · re-soumis · escalade apres
+plusieurs refus. Chaque etape tracee et notifiee a la bonne personne. »
+
+Ecran : `Leistungsnachweise` > segment `Klassisch`, semaine 17.08–23.08.26.
+
+### La mesure
+
+```
+Do 20.08.26 · P-TEST17-STORNO · T4-MA-STORNO, T14-MA-B · ✓ GEPRUEFT
+             ⬇ LN_p-test17-storno_20-08-26.png     ablehnen  ← disabled
+```
+
+```html
+<button class="linkbtn" disabled="" style="...">ablehnen</button>
+```
+
+`title` : **null**. `aria-label` : **null**. `<td>` parent : **null**.
+Et dans la MEME cellule, le `<select>` voisin porte `title="Status wahlen"`.
+
+### n209 — CAUSE, famille (ii) : une valeur que personne ne lit
+
+Les deux handlers portent l explication (`App.jsx:5549` et `:5553`) :
+
+```js
+const pruefen  = (r)=>{ if(lnMustRead(r)) return toast("Bitte zuerst den Nachweis öffnen","warn"); ...
+const ablehnen = async(r)=>{ if(lnMustRead(r)) return toast("Bitte zuerst den Nachweis öffnen","warn"); ...
+```
+
+Mais leur SEUL declencheur est rendu `disabled={lnMustRead(r)}` (`:5627`,
+`:5630`). **Un bouton desactive n emet pas de clic.** Le message etait ecrit,
+traduit dans les cinq langues, et structurellement INATTEIGNABLE. L utilisateur
+voyait un bouton mort, sans un mot.
+
+Ce n est PAS « une porte de trop » : la porte est juste — on ne refuse pas un
+document qu on n a pas ouvert. Le defaut est que la porte ne dit pas son nom.
+C est la decision du 09.08 (« un refus exige son motif ») appliquee a un refus
+que l interface s adresse a elle-meme.
+
+### BALAYAGE DE FAMILLE — le motif, pas le fichier
+
+`disabled=\{[a-zA-Z]+\(` sur tout `src/` : **4 occurrences, 2 fichiers**.
+
+| site | verrou | disait pourquoi ? |
+|---|---|---|
+| `App.jsx:5627` `✓ geprüft` | `lnMustRead(r)` | **non** → corrige |
+| `App.jsx:5630` `ablehnen` | `lnMustRead(r)` | **non** → corrige |
+| `LnManagementView.jsx:360` `✓ Akzeptieren` | `mussOeffnen(e)` | **oui** |
+| `LnManagementView.jsx:361` `✕ Ablehnen` | `mussOeffnen(e)` | **oui** |
+
+Le voisin correct etait a trois fichiers de la : `LnManagementView.jsx:351`
+affiche « zuerst offnen » en ambre — et compte meme « N/M noch ungelesen »
+quand plusieurs pieces sont deposees. **On a repris SA convention mot pour
+mot**, sans inventer de regle : un indice ambre visible + le `title` sur les
+deux boutons. Aucune chaine nouvelle : les deux phrases existaient deja dans
+les cinq langues (I6 satisfait sans ajout).
+
+**DECISION** : indice VISIBLE en plus du `title`. Motif : un `title` ne se lit
+qu au survol, et la souris n existe pas sur mobile — le voisin correct affiche
+un texte, on affiche un texte.
+
+**DECISION de numerotation** : ce defaut prend **n209** et non n208, bien que
+n208 n ait pas encore de banc. Motif : n208 est deja NOMME au ledger pour le
+quatrieme lecteur du LN ; renumeroter une trouvaille etablie casserait la
+tracabilite du registre.
+
+### Banc `src/modules/ln/__tests__/n209-le-verrou-etait-muet.test.js`
+
+UNIT — aucun bouton verrouille par `lnMustRead` sans `title`, et l indice
+visible est present ; le voisin dont on a copie la convention ne l a pas perdue.
+KETTE — AMONT : `entscheidungGesperrt` / `ungeleseneDateien` du module LN
+ferment la porte tant qu UNE seule des deux pieces reste non lue, et ne
+verrouillent rien sur un depot vide. AVAL : les deux phrases du verrou
+existent dans les cinq langues et ne sont pas laissees en allemand.
+
+**ROUGE AVANT, mesure sans toucher au disque** (`git show HEAD:` + memes
+regex) :
+
+```
+AVANT | boutons verrouilles: 2 | MUETS: 2 | indice visible: false
+APRES | boutons verrouilles: 2 | MUETS: 0 | indice visible: true
+```
