@@ -8508,3 +8508,32 @@ le rattraper.
 minute d intervalle ce reveil. **NON CONVERTI** — a re-mesurer sur un
 deploiement calme avant de nommer un defaut (P4). Ce qui reste vrai quelle que
 soit la course : un `/assets/*.js` manquant devrait rendre 404, pas 200.
+
+### ✅ n°209 — RE-MESURÉ EN PRODUCTION, chunk `index-FyHPP5Rs.js`
+
+Service worker forcé (`getRegistrations() → update()` puis `reload()`), chunk
+vérifié contre `dist/assets/` avant toute mesure.
+
+**LE DIFFÉRENTIEL TIENT SUR UNE SEULE LIGNE, UNE SEULE VARIABLE** — écran
+`Leistungsnachweise` > `Klassisch`, KW 53, ligne `Mi 30.12.26` :
+
+| | indice ambre | `ablehnen` | `title` du bouton |
+|---|---|---|---|
+| **avant** d'ouvrir le Nachweis | `· zuerst öffnen` affiché | `disabled` | « Bitte zuerst den Nachweis öffnen » |
+| **après** l'avoir ouvert | disparu | **actif** | vide |
+
+Avant le correctif, cette même ligne montrait un bouton gris **et rien
+d'autre**. Le verrou n'a pas bougé d'un pouce — c'est son mutisme qui est
+réparé. Et le geste de l'app le lève : ouvrir la pièce déverrouille la
+décision, ce qui est exactement la doctrine `entscheidungGesperrt`.
+
+**LE MÊME PIÈGE DE CONSOLE, RECONNU DU PREMIER COUP CETTE FOIS** : cinq
+erreurs `Failed to load module script … MIME text/html` après le déploiement.
+`read_network_requests{urlPattern:"assets/"}` → **toutes les requêtes en
+200**. Ce sont les chunks paresseux demandés par la page d'AVANT, encore dans
+le tampon non daté de la console. Le réseau tranche (EVIDENCE).
+
+**LA PORTE DU TEST 34 EST DONC OUVERTE** — `ablehnen` est actif sur
+`28.12-03.01.27|0|2`. Le `seen` est un état LOCAL du composant : il retombe
+au rechargement, donc le prochain tick réouvre la pièce (un clic) avant de
+refuser. Ce n'est pas un défaut, c'est la nature d'un « j'ai lu ».
