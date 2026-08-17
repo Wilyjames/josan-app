@@ -7839,3 +7839,48 @@ refermé par `Abbrechen`, rien d'autre touché.
   marquée Ausfall et NON stornierte. **L'en-tête l'annonce ; cela ne prouve
   rien.**
 · « le document produit » : à voir après acceptation.
+
+### ❌ CORRECTION (I14) — j'ai attribué le LN à un geste que je n'avais pas isolé
+
+Au tick précédent j'ai écrit : « **le geste a SOUMIS un LN** » en désignant
+`🗂 LN selbst hochladen`. **Le compteur avait bien bougé** (`ZU PRÜFEN 0 → 1`,
+mesuré, et la box passée à `⏳ Eingereicht`) — cela reste vrai. **Mais
+l'attribution à ce bouton-là n'était pas établie** : j'avais enchaîné
+plusieurs clics et j'ai désigné le premier sans le séparer des autres.
+
+**CE QUI LE DÉMENT, mesuré ce tick** : le MÊME bouton sur la box
+`T18-BAU-KRANK` ne produit **rien**. Après le clic :
+
+    AVANT   🗓 18.08–22.08 · 2 Tage · 📄 Angefordert · Di LN? · Sa LN?
+    APRÈS   🗓 18.08–22.08 · 2 Tage · 📄 Angefordert · Di LN? · Sa LN?
+    ZU PRÜFEN : 1 → 1   (inchangé)
+
+**LA CAUSE, elle, est établie** : l'écran porte deux `input[type=file]`.
+`LN selbst hochladen` ouvre un **sélecteur de fichier de l'OS**. Sans fichier
+choisi, rien n'est déposé — et le bouton ne ment pas, il attend.
+
+**LEÇON — P6 appliqué à moi-même** : « sur QUEL objet mon geste a-t-il
+atterri ? ». Un effet correct ne prouve pas le bon geste (P7). Le compteur
+avait raison ; mon récit de la cause, non.
+
+### 🛑 RÉSERVE D'INSTRUMENT — le dépôt d'un LN n'est pas jouable ici
+
+`🗂 LN selbst hochladen` exige un **fichier** via `input[type=file]`. Le
+panneau Browser de ce programme n'a pas de surface de téléversement
+(`file_upload` appartient à l'autre navigateur, hors de ce contrat).
+**Ce n'est pas un défaut de l'app** : elle demande un document, ce qui est
+exactement son rôle.
+
+**CONSÉQUENCE, écrite et non déguisée** — trois clauses du TEST 33 restent
+hors de portée de cet instrument tant qu'aucun LN n'est déposé :
+· « l'application à TOUTES les Schichten de la période » ;
+· « le document produit » ;
+· et le TEST 34 entier (contrôle, refus, escalade) qui présuppose un LN.
+
+**CE QUI RESTE JOUABLE, et par quel chemin** : un LN existe DÉJÀ sur
+`P-TEST17-STORNO` (`ZU PRÜFEN : 1`) — d'où qu'il vienne. Le bouton
+`✓ Vorschlag akzeptieren` est visible et actif sur son panneau. La clause
+« application à toutes les Schichten » peut donc s'y jouer, avec la limite
+que cette box ne couvre **qu'un seul jour** : elle prouvera que le LN se pose,
+pas qu'il se pose sur PLUSIEURS jours. **Le différentiel à deux jours restera
+dû**, et il faudra pour cela un LN sur une box de deux jours.
