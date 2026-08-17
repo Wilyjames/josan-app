@@ -10,3 +10,26 @@
 | SINGLE_SOURCE | Source unique | un fait calculé a un moteur autoritaire, les consommateurs le lisent | TEST 15 (clause finale) — `entfernungKm` : autorité `lib/geo.js#distanceKm` + carnet `baustellenAdr` ; deux consommateurs lus à l'écran (carte, formulaire Ändern) ; le `dist()` de l'optimisation est un AUTRE fait (Unterkunft↔Unterkunft), pas un doublon · **TEST 27 (n°222)** — « combien de Schichten ce clic va-t-il confirmer ? » avait DEUX moteurs : `offeneVon` pour l'affichage, `offeneVon+selbstAntwortErlaubt` pour l'acte. Ils donnent le même nombre sur toute semaine à venir, et divergent sur une semaine passée. Autorité unique posée : `logic.js#faelligeVon`, lue par l'acte (`hooks.js`) ET par les deux afficheurs (`.cbar`, `GanzeWocheLeiste`) · **TEST 44** — « tarif horaire d'un code pour un MA » : une autorité (`lib/lohn.js#rateFor`+`zusatzFuer`), lue par les DEUX écrans Lohn-Monat (module 165,00 € = legacy 165,00 €, mesurés le même instant) ; deux ÉDITEURS (Stundenlöhne legacy, Konditionen module) écrivent le MÊME store `sd.loehne`/`sd.funktionsZusaetze` — deux portes, un coffre · **TEST 45 (n224)** — « paie des catégories » avait DEUX moteurs (le Nachweis calculait seul, la paie ignorait) : autorité unique posée `lib/lohn.js#kategorienLohn`, lue par nachweisMonat + berechneLohnMonat + legacy ; Lohnarten DATEV dans UNE table exportée (`KATEGORIE_LOHNART`) ; **n225 SOLDÉ le 17.08** : les Verlauf (module maVerlauf/csvVerlauf/PDF, legacy maWochen, Lohnabrechnung PDF) lisent désormais la même autorité via le même pont (`kategorienVerlauf` → `kategorienAusDaten` → `kategorienLohn`) — plus AUCUNE surface de paie ne calcule seule ; `buildGeld` (marge par chantier) documenté comme AUTRE fait au DATA-LINEAGE · **TEST 47 (n227)** — « quels mois meuvent le compte AZK » avait TROIS lecteurs qui refabriquaient chacun SA liste (chaîne : tous les mois à zeilen ; journal : mois à Einsätze seulement ; panneau du mois affiché : toujours) — panneau −192→−224,5 contre journal 0→−32,5 sur le MÊME écran. Autorité unique posée : `nachweisMonat` décide (azk immobile marqué `nichtGefuehrt`), chaîne/journal/panneau/série PDF le LISENT ; le journal parcourt la même fenêtre que la chaîne ; re-mesuré : panneau == journal aux deux mois joués · **n228** — la correction manuelle a UN magasin (`state:nachweis`) avec une entrée ET une sortie (`azkMerkSchreiben`), toutes deux tracées · **TEST 48 (n229)** — « la majoration ÜZ due pour un mois » avait UN moteur (le Nachweis) et AUCUN lecteur côté paie : autorité posée `lib/lohn.js#ueberzeitZuschlagFuer`, lue par `nachweisMonat`, `berechneLohnMonat`, `maVerlauf` et l'écran legacy avec les MÊMES entrées ; mesuré identique aux trois surfaces. Documenté au passage : « heures au-delà du contrat » n'est PAS un fait unique (5 h payables ≠ 45 h créditées au compte) — deux concepts, écrits au DATA-LINEAGE. · **TEST 48 (n230) — SOLDÉ le 17.08** : « le Brutto d'un mois » avait deux moteurs d'ARRONDI, ce qui suffit à faire deux faits d'un seul. Le cas était le plus retors de la campagne : les deux camps lisaient déjà la bonne autorité (`zuschlaegeFuer`) et divergeaient en la RECOMPOSANT. Autorité d'arrondi posée `lib/lohn.js#geldLinie`, lue par `nachweisMonat`, `berechneLohnMonat`, `maVerlauf`, les deux DATEV, les deux CSV, le PDF et les quatre tables par Einsatz ; règle d'écran séparée mais dérivée (`einsatzAnzeigeTotal` : un total affiché est la somme de ce que sa ligne affiche). COROLLAIRE inscrit dans le code : `zuschlaegeFuer` ne doit PAS arrondir — ses euros sont la matière de la ligne, pas une ligne (arrondir là rouvrirait le n°65) | 2026-08-17 · `index-wQqmnooE.js` | `PROVED` |
 
 Un invariant peut être `PARTIAL` pendant la campagne. `DONE` exige une preuve finale ou une RESERVE explicite pour chaque invariant.
+
+## Brèche ouverte — MONEY et SINGLE_SOURCE (TEST 48, clause F, 17.08.2026)
+
+**`MONEY` repasse de `PROVED` à `PARTIAL` : le n°231 est une brèche mesurée, pas une hypothèse.**
+
+Le mois 2026-08 clos porte une photo à **709,29 €**. Une règle changée après
+la clôture (SZ 50 % → 100 %) laisse la photo intacte à l'écran — mais les deux
+portes d'export du même mois émettent **759,91 €**. Deux chiffres pour le même
+mois clos, sortant de la même application le même instant, et **c'est celui
+que personne ne contrôle qui part chez le Steuerberater**. Aucun euro n'est
+perdu par le calcul ; il l'est par la porte.
+
+**`SINGLE_SOURCE` : « le Brutto d'un mois CLOS » a deux autorités.**
+La photo (`modules/abschluss`, figée à la clôture, comparée et affichée) et le
+recalcul vivant (`modules/lohn/logic.js` : `csvMonat`, `datevZeilen`,
+`csvDatev`, qui ne lisent jamais l'état de clôture). Tant que les règles ne
+bougent pas, les deux donnent le même chiffre — **c'est exactement le piège
+que le protocole nomme** : ne pas bénir deux moteurs parce que leurs nombres
+coïncident aujourd'hui. Le différentiel les a fait diverger de 50,62 € en un
+seul geste.
+
+Levée exigée avant `DONE` : une autorité unique lue par les portes d'export,
+ou un refus/avertissement explicite à la porte. À rouvrir : TEST 48, TEST 53.

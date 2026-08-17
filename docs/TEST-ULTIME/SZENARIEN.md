@@ -69,7 +69,7 @@ nommés sont corrigés/re-mesurés, les réserves sont écrites avec leur motif.
 | 45 | **CLOS** (PASS-JOUÉ) ⟵ *n225 corrigé/re-mesuré le 17.08 : Verlauf = Lohn-Monat = 855,00 €* | n223 ✔, n224 ✔, n225 ✔ | écart URLAUB décoché des 7 contrats non-Vollzeit : pré-existant, constaté, pas touché |
 | 46 | **CLOS** (PASS-JOUÉ) | n226 ✔ | les 7 surcharges `urlaub:false` (données réelles, antérieures à la trace) : constatées, laissées telles quelles — décision métier à Wilfrid |
 | 47 | **CLOS** (PASS-JOUÉ) | n227 ✔, n228 ✔ | rétroactivité du volume sur les mois NON clos = design assumé (l'écran l'annonce) — le verrou des mois clos se juge au TEST 53 |
-| 48 | **OUVERT** — **n229 ET n230 clos et re-mesurés en production** (621,29 € au Stundenzettel = à l'écran = au CSV = somme des Lohnarten DATEV) ; reste la seule **clause F** à jouer : un taux modifié ne réécrit pas un mois CLOS, preuve prise sur le bloc Monatsabschluss | n229 ✔, n230 ✔ | clause F non jouée : les captures du 17.08 montraient le calcul vivant, pas la photo du mois clos |
+| 48 | **OUVERT** — n229 ET n230 clos et re-mesurés ; **clause F JOUÉE et prouvée** (différentiel A→B→A' sur le bloc Monatsabschluss : photo 709,29 € intacte quand SZ passe de 50 % à 100 %, écart nommé +50,62 €, alerte éteinte au retour) ; mais la clause a nommé **deux défauts neufs, ni corrigés ni re-mesurés** | n229 ✔, n230 ✔, **n231 ✘**, **n232 ✘** | n231 : les deux portes d'export d'un mois CLOS émettent 759,91 € contre une photo à 709,29 €, sans un mot — l'écran nomme l'écart, les fichiers non · n232 : « Abschluss » traduit en « diplôme/graduation » dans les 5 langues, sur la phrase même qui alerte |
 | 49..100 | *non entamés* | | |
 
 **CE QUE CETTE TABLE A TROUVÉ.** La campagne se croyait au TEST 43. Elle est en
@@ -12465,11 +12465,111 @@ porte `Std = 18` (elle était vide). **Le sol à restaurer** : Std vidé →
 88,00 €. Objet de campagne conservé : Einsatz `P-TEST48-ZUSCHLAG`
 (So 23.08.26, 18:00–02:00).
 
+### TEST 48 · clause F — JOUÉE le 17.08.2026, build `index-wQqmnooE.js`
+
+*« Vérifie qu'une règle modifiée ne réécrit pas les mois clos. »*
+
+Différentiel complet, pris **sur le bloc Monatsabschluss** (c'était l'erreur
+des captures f1/f2 : elles montraient le calcul vivant, pas la photo).
+
+| état | geste | photo du mois CLOS | calcul vivant | ce que l'écran dit | preuve |
+|---|---|---|---|---|---|
+| **A** | août clos par la Geschäftsführung | **709,29 €** | 709,29 € | — | `t48-f3-abschluss-foto-709-29-unveraendert.png` |
+| **B** | Konditionen : SZ (Sonntag) **50 % → 100 %** | **709,29 € INTACTE** | 759,91 € | ⚠ « Der Monat hat sich seit dem Abschluss verändert: 709,29 € → 759,91 € (**+50,62 €**). Bitte erklären oder Monat neu abschließen. » | `t48-f4-foto-709-29-intakt-abweichung-genannt-759-91.png` |
+| **A'** | SZ remis à **50 %** | **709,29 €** | 709,29 € | ✓ « Unverändert seit dem Abschluss. » | `t48-f5-retour-709-29-unveraendert-alerte-disparue.jpeg` |
+
+**Ce que le retour en A' prouve en plus de la clause** : l'alerte n'est pas un
+verrou qui reste allumé — elle s'éteint d'elle-même quand l'écart cesse. Et
+comme A' redonne **exactement** 63,29 € de Zuschläge et 709,29 € de Brutto,
+elle prouve du même coup que le taux a bien retrouvé sa valeur d'origine :
+le sol n'est pas affirmé, il est reconstruit.
+
+L'état B a été rejoué une seconde fois pour la porte d'export (mêmes chiffres
+au centime : 759,91 €) — **ce n'est pas un aléa**.
+
+**VERDICT DE LA CLAUSE F : la photo tient.** Une règle modifiée ne réécrit pas
+le chiffre du mois clos À L'ÉCRAN, et l'écart est NOMMÉ, chiffré, et rattaché
+à une action (« expliquer ou re-clore »).
+
+### DÉFAUT n°231 — la porte d'export ne lit pas le Monatsabschluss
+
+**Mais l'écran n'est pas la seule sortie du mois.** Dans l'état B — mois CLOS,
+photo 709,29 €, écart affiché — les deux portes d'export ont été ouvertes :
+
+| fichier | ce qu'il porte | ce que dit la photo |
+|---|---|---|
+| `Josan_DATEV_Lohn_2026-08.csv` (porte du Steuerberater) | `8101;Sonntagszuschlag;5.63;`**`101.25`** → Σ des Lohnarten **759,91** | 50,63 → 709,29 |
+| `Josan_Lohn_2026-08.csv` (ce qui est versé) | `"Summe";;3;19.00;358.00;113.91;288.00;`**`759.91`** | 709,29 |
+
+Les deux fichiers émettent les chiffres de la **nouvelle** règle, sans une
+ligne, un en-tête ou un avertissement disant que le mois est clos ni qu'il
+s'écarte de sa photo. Le mois clos n'est pas réécrit à l'écran — **il l'est
+dans ce qui sort de la maison**, là où l'argent part.
+
+**Famille (ii) — une valeur que personne ne lit.** Le fait existe, il est
+calculé, il est affiché ; `modules/lohn/logic.js` (`csvMonat` l.536,
+`datevZeilen` l.572, `csvDatev` l.609) ne mentionne « Abschluss » qu'en
+commentaire : les trois écrivains recalculent depuis les règles vivantes et
+n'ont aucun accès à l'état de clôture. Le comparateur, lui, vit ailleurs —
+`modules/abschluss/components/MonatsAbschluss.jsx` l.165.
+
+**La règle n'est pas inventée : elle est celle de l'application**, écrite par
+elle-même sur cet écran — *« Beim Schließen wird ein Stand festgehalten —
+danach ist jede Abweichung **sichtbar statt unbemerkt**. »* Une porte d'export
+qui laisse partir 759,91 € pour un mois clos à 709,29 € rend l'écart
+précisément *unbemerkt*.
+
+**DÉCISION (motif)** : n°231 est nommé ici et **non** au TEST 53 — le TEST 53
+juge *ce qui est verrouillé après clôture*, tandis que la clause F du TEST 48
+juge *l'effet d'une règle modifiée sur un mois clos*, et c'est exactement ce
+qui a été mesuré. Le TEST 53 héritera de la charnière, pas de la découverte.
+
+Preuve textuelle des deux fichiers relus sur disque :
+`docs/AUTOPILOT/local/n231-exports-mois-clos-759-91.txt`.
+
+### DÉFAUT n°232 — l'Abschluss devenu diplôme dans cinq langues
+
+Trouvé par le balayage de famille du n°231, sur le même écran : les deux
+messages de comparaison du Monatsabschluss sont traduits comme s'il
+s'agissait d'un diplôme scolaire.
+
+| langue | `Der Monat hat sich seit dem Abschluss verändert` |
+|---|---|
+| fr | « Le mois a changé depuis **l'obtention du diplôme** » |
+| en | « The month has changed since **graduation** » |
+| tr | « **Mezuniyetten** bu yana ay değişti » |
+| pl | « Miesiąc się zmienił od **ukończenia studiów** » |
+| ro | « Luna s-a schimbat de la **absolvire** » |
+
+Idem pour `Unverändert seit dem Abschluss.` : **10 lignes** en tout dans
+`src/i18n.auto.js` (l.1656/1658 · 6053/6055 · 10446/10448 · 14847/14849 ·
+19217/19219). Le balayage montre que le mal est **borné à ces deux chaînes** :
+aucun autre `Abschluss` de l'application n'est traduit en diplôme.
+
+Ce n'est pas cosmétique : c'est la phrase qui prévient qu'un mois payé a
+bougé. Un Lohnmanager non germanophone la lit à l'endroit exact où l'argent
+diverge, et n'y comprend rien.
+
+### État rendu — le sol est rendu, mesuré
+
+Toutes les sondes de la clause F sont retirées et le sol re-mesuré à l'écran
+(`t48-f6-sol-rendu-aout-rouvert-88-00.jpeg`) :
+
+- Konditionen : ÜZ ∅ · NZ 25 · SZ **50** · FZ 125 — relus dans les champs ;
+- Stundenlöhne, T14-MA-B, 1re colonne `Std` : **vidée** → la ligne retombe à
+  `2× OHNE SATZ · 15:00 · 0,00 €` ;
+- **août 2026 ROUVERT** par le chemin réversible de l'application
+  (« Monat wieder öffnen »), motif tracé au Verlauf : *« P-TEST48 — Sol rendu
+  après la clause F… »*. Le bloc est revenu à sa liste ouverte (`16 OFFEN`) ;
+- Somme du mois : **88,00 €** — le sol exact d'avant le TEST 48.
+
+Objet de campagne conservé : Einsatz `P-TEST48-ZUSCHLAG` (So 23.08.26,
+18:00–02:00), toujours enregistré au TEST-DATA.
+
 ### TEST 48 — ce qui reste avant clôture
 
-La clause F n'est PAS jouée : *« une règle modifiée ne réécrit pas les mois
-clos »*. Il faut clore août, changer un taux de Zuschlag, et prouver que la
-photo du mois clos reste à 621,29 € pendant que le calcul vivant bouge, **avec
-le bloc Monatsabschluss à l'écran** — les captures f1/f2 du 17.08 montraient
-le calcul vivant, pas la photo. TEST 48 reste donc **OUVERT** sur cette seule
-clause ; les défauts nommés n°229 et n°230 sont, eux, clos et re-mesurés.
+La clause F est **jouée et prouvée**. TEST 48 reste **OUVERT** sur les deux
+défauts qu'elle a nommés — **n°231** (la porte d'export ne lit pas la clôture)
+et **n°232** (l'Abschluss traduit en diplôme) — qui n'ont ni banc, ni
+correctif, ni re-mesure. Les défauts n°229 et n°230 sont, eux, clos et
+re-mesurés.

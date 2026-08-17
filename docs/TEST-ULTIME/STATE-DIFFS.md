@@ -35,3 +35,14 @@ AFTER : Nachweis `UEZ – 25 % · —`, Gesamt **333,29 €**, AZK Ist **55** / 
 Lohn-Monat Zuschläge **63,28 €**, Brutto **333,28 €**, plus aucune ligne ÜZ ; Somme du mois 421,28 €.
 EXPECTED_CHANGES : −22,50 € exactement aux deux bouts (la majoration cesse d'être due) et l'excédent repart au compte — « jamais les deux à la fois » (Wortlaut 46).
 UNEXPECTED_CHANGES : aucune sur les autres MA (T14-MA-C 0,00 € · T4-MA-STORNO 88,00 € inchangés aux deux états). **Écart d'un centime constaté et NON attribuable à ce geste** : Nachweis 355,79/333,29 contre Lohn-Monat 355,78/333,28 aux DEUX états — c'est le défaut n230, pas un effet de la bascule.
+
+## TEST 48 · clause F — une règle change SOUS un mois clos (A → B → A'), build `wQqmnooE`, 17.08.2026
+
+Corrélation : `P-TEST48` · mois 2026-08 **CLOS** (Geschäftsführung), photo figée à **709,29 € · 3 MA · 19:00**.
+
+BEFORE (A) : Konditionen SZ (Sonntag) **50 %** · Lohn-Monat Summe **709,29 €** (Zuschläge 63,29 : NZ 12,66 + SZ 50,63) · Monatsabschluss : photo 709,29 €, **aucun message d'écart**.
+ACTION : un seul geste — Konditionen, champ « SZ (Sonntag) % » : `50` → `100`. Rien d'autre touché (ÜZ ∅, NZ 25, FZ 125 relus inchangés).
+AFTER (B) : Lohn-Monat Summe **759,91 €** (Zuschläge 113,91 : NZ 12,66 + SZ **101,25**) · photo **709,29 € INCHANGÉE** · message : « Der Monat hat sich seit dem Abschluss verändert: 709,29 € → 759,91 € (+50,62 €). Bitte erklären oder Monat neu abschließen. »
+EXPECTED_CHANGES : le SZ double (50,63 → 101,25, soit +50,62 au centime affiché) et le vivant seul bouge ; la photo d'un mois clos ne bouge pas. Les deux sont vérifiés.
+UNEXPECTED_CHANGES : **une, et c'est le défaut n231** — les deux portes d'export, ouvertes dans l'état B, sortent **759,91 €** (DATEV `8101;…;101.25` ; CSV `"Summe";…;759.91`) sans nommer ni la clôture ni l'écart. La photo tient à l'écran et cède dans les fichiers. Aucun autre MA n'a bougé (T14-MA-C 0,00 € · T4-MA-STORNO 88,00 € identiques en A et en B).
+RESTORE (A') : SZ remis à `50` → Summe **709,29 €**, Zuschläge **63,29 €**, message remplacé par « ✓ Unverändert seit dem Abschluss. » — le BEFORE est reconstruit **au centime**, l'alerte s'éteint seule (ce n'est pas un verrou), et le taux est prouvé restauré par le chiffre plutôt que par affirmation.

@@ -153,7 +153,9 @@ defaut. Detail, cause, balayage et re-mesure : `docs/TEST-ULTIME/SZENARIEN.md`
 | n227 | das konto bewegte sich ohne einen menschen |
 | n228 | die korrektur hatte keinen rueckweg |
 | n229 | die ueberzeit erreichte nie die lohntuer |
-| n230 | der stundenzettel und die lohntuer nennen nicht denselben euro (OUVERT — TEST 48) |
+| n230 | der stundenzettel und die lohntuer nennen nicht denselben euro |
+| n231 | die exporttuer liest den monatsabschluss nicht (OUVERT — TEST 48) |
+| n232 | der abschluss wurde in fuenf sprachen zum schulabschluss (OUVERT — TEST 48) |
 
 ## Retractes (I14 — erreurs de MESURE, pas de l app)
 
