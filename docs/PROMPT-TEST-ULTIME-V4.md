@@ -334,6 +334,16 @@ INVARIANTS {
       bench FAILS on the old code (restore the file, run it, read the count)
       — a bench green before and after measures nothing. n204 was 6/9 red
       before and 9/9 after; that number is the bench's only credential.
+      FOURTH: for the "before" run, target THE COMMIT BEFORE THE FIX, never
+      `HEAD`. On 17.08 a concurrent tick had already committed the fix into
+      HEAD, so `git checkout -- <file>` restored the FIX: the bench passed
+      9/9 and the measurement compared the fix to itself. Use
+      `git checkout <pre-fix-sha> -- <files>`, and treat an unexpectedly
+      GREEN "before" run as a BROKEN INSTRUMENT, never as a weak bench.
+      FIFTH: VERIFY WHAT A COMMIT CARRIES BEFORE BELIEVING ITS MESSAGE —
+      `git show --stat`. The same day, a commit stated the fix was "concu,
+      pas ecrit" while carrying it (+9 / +10). A commit message is a claim,
+      not evidence; a ledger line built on it inherits the error (I14).
 }
 
 CONTEXT { # "the window is full"

@@ -7233,3 +7233,60 @@ faux se rectifie ; un travail détruit ne revient pas.
 
 **LEÇON — `git add -A` n'est pas anodin quand deux ticks partagent un arbre.**
 Commiter par chemins explicites, ou lire `git status` AVANT de stager.
+
+### ⚠ RECTIFICATIF (I14) — le n°205 EST écrit, contrairement à ce qui précède
+
+L'entrée ci-dessus se termine par « Ni PASS ni clos : etabli, localise,
+concu, **pas ecrit** ». C'est faux au moment où elle est enregistrée : le
+commit `1449588` qui la porte contient **le correctif lui-même**
+(`src/legacy/App.jsx` +9, `src/modules/notation/repository.js` +10). Deux
+ticks écrivaient le même fichier en parallèle ; l'un a emporté le travail de
+l'autre dans son `git add -A` et a décrit un état qui n'était déjà plus vrai.
+Ce que dit un commit sur son propre contenu se vérifie — `git show --stat`
+suffit, et je ne l'avais pas fait avant de lire la phrase.
+
+### LE CORRECTIF n°205, TEL QU'IL EST DANS LE CODE
+
+1. **`App.jsx` — le routeur apprend les MODALS.** Il ne savait lire que
+   `ziel.bereich` (un panneau : `kraftstoff · ln · tausch · vorschuss ·
+   checkin`). Or Urlaub, Krankmeldung, Gespräch et Vorschuss sont des
+   **modals** : un `ziel` qui en visait un tombait dans le vide, sans erreur.
+   `if(z.bereich||z.modal)` en amont, `if(oeffne.modal)setModal(...)` en aval.
+2. **La demande nomme sa destination** : `ziel: {tab:"antr",
+   modal:"gespraech"}`, et son texte dit ce qu'il advient de la réponse —
+   « dein Text geht direkt an die Disposition ».
+
+**POURQUOI « Gespräch » ET PAS UN ÉCRAN STELLUNGNAHME — décision, avec son
+motif.** Le Wortlaut n°32 garde l'écran Stellungnahme côté Dispo. Et il y a
+plus contraignant encore : un écran de notation côté salarié devrait charger
+`state:notation` dans SON navigateur — donc les notes de toute l'équipe.
+Le §3.4 tombe alors par la porte de service. Sa réponse passe par le canal
+qu'il possède déjà, qui remonte à la Disposition et n'expose rien.
+
+**CE QUI RESTE EN RÉSERVE, ET N'EST PAS DÉGUISÉ EN PASS** :
+· sa réponse n'est pas **attachée** à l'affaire — la Dispo la lit comme un
+  Gespräch, pas comme une ligne sous le nom du Mitarbeiter concerné ;
+· le **délai** n'existe toujours pas, et je refuse de l'inventer (motif au
+  paragraphe précédent : un délai finit par nourrir une note).
+
+**I6 — VÉRIFIÉ, PAS SUPPOSÉ** : aucune traduction ajoutée, parce que les
+corps de notification ne passent pas par `tt()`. Contrôlé par grep : l'ancien
+texte « bitte kurz schildern, was passiert ist » n'a **aucune** entrée dans
+`i18n.auto.js`. (Que ces messages soient allemands pour un effectif
+multilingue est une observation à part, notée ici, pas traitée ici.)
+
+**BANC** `n205-die-bitte-hatte-kein-ziel.test.js`, deux étages. UNIT : la
+demande porte une destination, dit où va la réponse, reste reconnaissable, et
+**ne laisse fuir aucune note** (§3.4). KETTE : l'aval est le monolithe
+`App.jsx` — trop gros pour s'importer, donc lu en SOURCE, commentaires
+retirés, par structure et jamais par distance de caractères. On y vérifie
+dans les deux sens que le routeur sait lire ce que le module émet, et que
+**le modal réclamé existe vraiment** (`setModal("gespraech")`) — c'est
+précisément le contrôle qui manquait. Plus la non-régression du n°204 : après
+un retrait de décision, la demande revient **avec son adresse**.
+
+**LE BANC TOMBE SANS LE CORRECTIF** : `6 échecs / 3 passés` contre le code de
+`ba97b67`, `9/9` après. Première tentative de cette mesure **invalide** —
+j'avais comparé le correctif à lui-même, le flux parallèle l'ayant déjà
+commité dans `HEAD`. Leçon : pour la mesure « avant », viser le commit
+d'avant le correctif, pas `HEAD`.
