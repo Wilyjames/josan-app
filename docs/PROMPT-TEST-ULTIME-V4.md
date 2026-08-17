@@ -239,6 +239,23 @@ PROOF {
      bench was wrong. Read the neighbour's OWN documented convention before
      "fixing" it — then write that convention into the code, so the next
      reader does not have to re-derive it.
+  P12 COUNT THE ACTS, NOT THE SUCCESSES. n206 wrote 3 journal lines for 4
+     barème mutations; only counting the acts revealed the silent loss. A
+     best-effort write (`try/catch` that swallows) is INVISIBLE when it
+     fails — audit it by counting, never by spot-checking one case.
+  P13 A GREEN BENCH CAN MEASURE NOTHING AT ALL. On 17.08 the n207 fixture
+     was too thin for `weekEinsaetze` (it emits a day only if that day has
+     an Uhrzeit or a title, and reads `blocks[bi].pers[pi].perDay[d]
+     .gemeldet`), so it produced ZERO entries — and the guards
+     `if (e) expect(...)` made every assertion vacuous. A bench that passes
+     without measuring is worse than a red one. NEVER guard an assertion
+     with `if (x)`: assert the fixture produced something FIRST
+     (`expect(e).toBeTruthy()`), then assert the rule.
+  P14 PICK THE PROBE THE FIX ACTUALLY MOVES. The same bench asserted on
+     `needsLn`, which stays true until a Nachweis is ACCEPTED — correct
+     behaviour the fix never touches. The value the fix moves was
+     `lnStatus`. When an assertion fails, ask what your change is supposed
+     to change before changing the code.
 }
 
 APP_TRAPS { # paid for by n133..n155. re-read before every chain and axis.

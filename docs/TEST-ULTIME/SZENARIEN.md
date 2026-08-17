@@ -8008,3 +8008,43 @@ voisin l'a instruit et en a tiré **n207 — « la période d'un Nachweis couvre
 enfin ses journées »**. La clause ouverte cachait donc bien un défaut.
 **LEÇON : écrire précisément ce qui manque, c'est déjà ouvrir le chantier
 suivant.** Une réserve bien formulée vaut une piste.
+
+### ✅ n°207 — RE-MESURÉ EN PRODUCTION, chunk `index-UVw7KSyy.js`
+
+**Le service worker a menti deux fois** : après `navigate` + un rechargement,
+la page servait encore `index-Dv-3QpX8.js`. Il a fallu
+`serviceWorker.getRegistrations() → update()` PUIS `location.reload()` pour
+obtenir `index-UVw7KSyy.js`. Vérifié contre `dist/assets/` avant de mesurer.
+
+**LE DIFFÉRENTIEL, sur le même écran** (`T4-MA-STORNO` > Anträge > ⭐ LN) :
+
+| carte | avant le correctif | après |
+|---|---|---|
+| `P-TEST22-JAHRESWECHSEL` Mi 30.12.26 | ⏳ EINGEREICHT | ⏳ EINGEREICHT (inchangé) |
+| `P-TEST22-JAHRESWECHSEL` **Fr 01.01.27** | **📄 ANGEFORDERT** | **⏳ EINGEREICHT** |
+| en-tête | 6 offene Nachweise | **5 offene Nachweise** |
+
+Et la carte du vendredi dit **par quoi** :
+`📎 P-TEST33-LN-B.png · (eingereicht: 2026-12-30 → 2027-01-01) · ✓ Durch den
+Nachweis dieser Baustelle abgedeckt (2026-12-30 → 2027-01-01)`.
+Le mercredi, qui a son propre dépôt, affiche la même période **sans** cette
+ligne — la distinction « j'ai déposé » / « on me couvre » tient à l'écran.
+
+**NON-RÉGRESSION D'ÉCRAN** : `P-TEST17-STORNO Do 20.08.26` reste
+`⏳ EINGEREICHT` avec sa propre période, et le mercredi **storniert du 19.08
+n'apparaît toujours pas** — la clause 3 survit au correctif.
+
+**PIÈGE D'INSTRUMENT PAYÉ ICI** : `read_console_messages` a rendu huit erreurs
+`Failed to load module script … MIME type "text/html"`, et elles ont survécu
+à un rechargement. Ce ne sont PAS des erreurs courantes : ce sont les chunks
+paresseux demandés par la page d'AVANT le déploiement, gardés dans le tampon
+de la console. `read_network_requests{urlPattern:"assets/"}` le prouve —
+**toutes les requêtes sont en 200**. **Le tampon de la console n'est pas
+daté : quand il contredit l'écran, c'est le RÉSEAU qui tranche.**
+
+### ⏳ CLAUSE 4 — TOUJOURS NON ÉTABLIE
+
+Non mesurée ce tick, et donc toujours pas PASS. La règle est pourtant écrite
+noir sur blanc dans `management.js` — « SEUL un jour Storniert n'exige aucun
+Nachweis », l'Ausfall reste dû — mais un code lu reste un indice. À jouer à
+l'écran avant de clore le TEST 33.
