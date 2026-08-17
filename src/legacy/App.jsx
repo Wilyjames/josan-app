@@ -4959,16 +4959,43 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
   // décompte de deux jours de congé, pour une demande que le magasin venait
   // de garder REFUSÉE. L'affichage, lui, reste optimiste : c'est lui que le
   // filet de 15 s rattrape — pas un compte de congés.
-  const setStatus=async(id,status)=>{const a=antraege.find(x=>x.id===id);
-    const ok=await setAntraege(antraege.map(x=>x.id===id?{...x,status,entschieden:new Date().toISOString()}:x));
+  // n°214 : UN REFUS EXIGE SON MOTIF — decision du 09.08, tenue partout
+  // ailleurs et nulle part ici. `→ ablehnen` refusait un conge en UN CLIC :
+  // pas de dialogue, pas de champ, et le journal enregistrait `grund: ""`.
+  // Le salarie voyait son conge refuse et ne savait jamais pourquoi.
+  // Le voisin correct est dans ce fichier, 600 lignes plus bas : le refus de
+  // LN ouvre `frage` avec un champ VIDE et OBLIGATOIRE (faute n°27 — un motif
+  // pre-rempli accuse le deposant d un defaut qu on n a pas constate).
+  // On reprend sa forme exactement, et le motif part avec la decision :
+  // dans l Antrag, dans le journal (`grund`), et dans le message au demandeur.
+  const antragAblehnen=async(a)=>{
+    if(!a)return;
+    const r=await frage({titel:tt("Antrag ablehnen?"),
+      text:`${a.name||"—"}${a.von?" · "+a.von:""}${a.bis&&a.bis!==a.von?" → "+a.bis:""}`,
+      eingabe:{label:tt("Grund der Ablehnung (geht an den Antragsteller)"),
+        pflicht:true,mehrzeilig:true,platzhalter:tt("z. B. Besetzung zu knapp in dieser Woche …")},
+      okLabel:tt("Ablehnen")});
+    if(!r.ok)return;
+    await setStatus(a.id,"abgelehnt",r.text);
+  };
+  const setStatus=async(id,status,grund)=>{const a=antraege.find(x=>x.id===id);
+    const ok=await setAntraege(antraege.map(x=>x.id===id?{...x,status,...(grund?{grund}:{}),entschieden:new Date().toISOString()}:x));
     if(!ok)return;   // le refus a déjà été dit, et il a été dit franchement
     toast(status==="genehmigt"?"Antrag genehmigt":status==="in_pruefung"?"Antrag in Prüfung":status==="abgelehnt"?"Antrag abgelehnt":status==="storniert"?"Antrag storniert — Tage zurückgebucht":"Antrag wieder offen");
     // Bloc 2 (mission 48) : validation/refus TRACÉS — qui, rôle, ancien→nouveau
     // statut, entité concernée, documents. L'acteur/rôle viennent de la session.
     if(a)logEreignis({domaene:"antraege",aktion:"antrag_"+status,
       vorher:a.status,nachher:status,
+      ...(grund?{grund}:{}),
       ref:{antragId:a.id,typ:a.typ,name:a.name,von:a.von||null,bis:a.bis||null},
       dateien:a.fileId?[a.fileId]:null}).catch(e=>console.warn("[antraege] Verlauf",e));
+    // n°214 : le motif part chez le DEMANDEUR, pas seulement au journal —
+    // meme doctrine que lnNotify pour le LN refuse.
+    if(status==="abgelehnt"&&a){const m=maByName(data&&data.stammdaten,a.name);
+      if(m){const L=m.sprache||"de";
+        setMsgs([...(msgs||[]),{id:uid(),maId:m.id,name:a.name,from:"dispo",topic:"antrag",
+          text:`❌ ${ttFor(L,"Dein Antrag wurde abgelehnt")} · ${a.von||""}${a.bis&&a.bis!==a.von?" → "+a.bis:""}${grund?`: ${grund}`:""}`,
+          ts:new Date().toISOString(),rd:true,rm:false}]);}}
     // CORRECTION 25.07 : approuver un congé ne décomptait RIEN. Le compteur de
     // jours pris (Verwaltung → Urlaubskonto) restait figé jusqu'à ce que
     // quelqu'un le corrige à la main — et personne ne le corrigeait. Le solde
@@ -5058,7 +5085,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
               {locked&&<span className="fns" style={{fontSize:"var(--fs-xs)",color:C.amber,alignSelf:"center"}}>{tt("📎 zuerst öffnen")}</span>}
               {st==="eingereicht"&&<button className="btn-ghost sm" onClick={()=>setStatus(a.id,"in_pruefung")}>{tt("→ in Prüfung")}</button>}
               <button className="ok" disabled={locked} onClick={()=>setStatus(a.id,"genehmigt")}>{a.typ==="krank"?tt("Bestätigen"):tt("Genehmigen")}</button>
-              <button className="no" disabled={locked} onClick={()=>setStatus(a.id,"abgelehnt")}>{tt("Ablehnen")}</button></div>
+              <button className="no" disabled={locked} onClick={()=>antragAblehnen(a)}>{tt("Ablehnen")}</button></div>
               // n°96 : les autres Abteilungen VOIENT tout — la décision, elle,
               // attend la GF ou le Teamleiter.
               :<span className="fns" style={{alignSelf:"center"}}>⏳ {tt("Entscheidung: Geschäftsführung / Teamleiter")}</span>)
@@ -5066,7 +5093,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
                 <span className={"stpill "+(st==="genehmigt"?"g":"r")}>{tt(label)}</span>
                 {darfEntscheiden(a.typ)&&<span className="no-print" style={{display:"flex",gap:6}}>
                   {st!=="genehmigt"&&st!=="storniert"&&<button className="linkbtn" onClick={()=>setStatus(a.id,"genehmigt")}>{tt("→ genehmigen")}</button>}
-                  {st!=="abgelehnt"&&st!=="storniert"&&<button className="linkbtn" style={{color:C.red}} onClick={()=>setStatus(a.id,"abgelehnt")}>{tt("→ ablehnen")}</button>}
+                  {st!=="abgelehnt"&&st!=="storniert"&&<button className="linkbtn" style={{color:C.red}} onClick={()=>antragAblehnen(a)}>{tt("→ ablehnen")}</button>}
                   {/* Bloc 10 : storniert — un genehmigt annulé rend ses jours. */}
                   {st==="genehmigt"&&<button className="linkbtn" style={{color:C.red}} onClick={()=>setStatus(a.id,"storniert")}>{tt("→ stornieren")}</button>}
                   <button className="linkbtn" onClick={()=>setStatus(a.id,"eingereicht")}>{tt("→ offen")}</button></span>}</div>}
