@@ -655,7 +655,14 @@ describe("I · Lohn aux limites", () => {
       statusMap: new Map([[einsatz({ name: "Lili;Boese" }).id, { st: "bestaetigt" }]]) });
     const { csvDatev } = await import("../modules/lohn/logic.js");
     const csv = csvDatev(res, sdBoese);
-    expect(csv.split("\n")[0].split(";")).toHaveLength(8); // n°102 : 8 colonnes (+ Steuerklasse)
+    // n°231 : ce test comptait 8 colonnes en dur — un chiffre qui devait
+    // bouger le jour où une colonne s'ajouterait (ici : l'état du mois clos).
+    // Ce qu'il veut VRAIMENT prouver, c'est qu'un point-virgule dans un nom
+    // n'ouvre pas de colonne : l'en-tête et les lignes ont la MÊME largeur.
+    const zeilen = csv.trim().split("\n").map((l) => l.split(";"));
+    const breite = zeilen[0].length;
+    expect(breite).toBe(11);                       // 8 (n°102) + 3 (n°231)
+    for (const z of zeilen.slice(1)) expect(z).toHaveLength(breite);
   });
   it("I8 · des heures IST à 0 minute : payé 0, jamais négatif", async () => {
     const e = einsatz();

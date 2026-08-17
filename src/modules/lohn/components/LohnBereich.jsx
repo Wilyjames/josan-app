@@ -53,7 +53,7 @@ import PruefassistentPanel from "./PruefassistentPanel.jsx";
 import { sonstigeAntraegeRepository } from "../../antraege/repository.js";
 import { useLohnabzuege } from "../../kraftstoff/hooks.js";
 // P8 : la clôture vit là où les chiffres du mois se forment.
-import { MonatsAbschluss, abschlussPruefung } from "../../abschluss/index.js";
+import { MonatsAbschluss, abschlussPruefung, abschlussRepository } from "../../abschluss/index.js";
 import {
   PERIODEN, periodeLabel, periodenKey, periodenTitel,
   berechneLohnMonat, maVerlauf, maMonatDetail, monateVerfuegbar,
@@ -238,9 +238,18 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       vw.maFunktionen, new Date(), sd).map((x) => [x.name, x.gruende]));
   }, [vwQ.data, sd]);
 
+  // n°231 : la clôture du mois voyage avec les exports. MÊME queryKey que le
+  // bloc Monatsabschluss plus bas — un seul enregistrement lu, une seule
+  // vérité ; l'écran et le fichier ne peuvent pas se contredire.
+  const abschlussQ = useQuery({
+    queryKey: ["abschluss", mk],
+    queryFn: () => abschlussRepository.fuerMonat(mk),
+  });
+  const abschlussSatz = abschlussQ.data || null;
+
   // n°102 : sd voyage avec — la Steuerklasse sort dans le CSV du mois.
-  const csv = () => { ladeCsv(`Josan_Lohn_${mk}.csv`, csvMonat(resA, sd)); toast && toast(tt("Lohn-CSV exportiert")); };
-  const datev = () => { ladeCsv(`Josan_DATEV_Lohn_${mk}.csv`, csvDatev(resA, sd)); toast && toast(tt("DATEV-Export erstellt")); };
+  const csv = () => { ladeCsv(`Josan_Lohn_${mk}.csv`, csvMonat(resA, sd, abschlussSatz)); toast && toast(tt("Lohn-CSV exportiert")); };
+  const datev = () => { ladeCsv(`Josan_DATEV_Lohn_${mk}.csv`, csvDatev(resA, sd, abschlussSatz)); toast && toast(tt("DATEV-Export erstellt")); };
 
   // --- Modèle commun PDF + Excel premium (gabarit navy/or, §11/§24) ---
   // n°113 : le gabarit porte les deux montants. Il est commun au PDF et à

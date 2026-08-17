@@ -27,6 +27,9 @@ import { vertragMitVolumen, ueberzeitRegel, zuschlaegeErlaubt } from "../../lib/
 import { nachweisSaetze } from "./nachweis.js";
 import { isoDay, dateLabel, monthKey, monthLabel, isoWeek } from "../../lib/dates.js";
 import { wochenStatus } from "../bestaetigung/logic.js";
+// n°231 : les portes d'export ne recalculent pas la clôture, elles la LISENT
+// là où l'écran la lit. Une seule autorité pour un fait critique.
+import { abschlussVermerk, VERMERK_SPALTEN, vermerkFelder } from "../abschluss/logic.js";
 
 // ---------- Arrondi ----------
 export const rund2 = (x) => Math.round((+x || 0) * 100) / 100;
@@ -533,7 +536,9 @@ const h2 = (min) => (min / 60).toFixed(2); // heures décimales
 /** CSV récapitulatif du mois — une ligne par Mitarbeiter.
  *  n°102 : la Lohnsteuerklasse (§38b EStG) voyage avec — le Steuerberater
  *  en a besoin pour la retenue. */
-export function csvMonat(res, sd) {
+// n°231 : `abschluss` = l'enregistrement de clôture du mois (state:monatsabschluss).
+// Absent → les trois colonnes sortent vides ; on ne prétend rien.
+export function csvMonat(res, sd, abschluss) {
   const esc = (x) => '"' + String(x == null ? "" : x).replace(/"/g, '""') + '"';
   const stkl = (name) => {
     const ma = sd && Array.isArray(sd.mitarbeiter) ? maByName(sd, name) : null;
@@ -549,15 +554,19 @@ export function csvMonat(res, sd) {
   // n°224 : la colonne AbwesenheitBezahlt (heures de catégorie payées × Grundlohn
   // nu) — sans elle, Grundlohn + Zuschlaege n'expliquait plus le Brutto.
   const kat = (x) => rund2((x && x.katBetrag) || 0).toFixed(2);
-  let out = "Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;Brutto;Abzuege;Auszahlung\n";
+  // n°231 : chaque ligne porte l'état du mois auquel elle appartient — un
+  // fichier se filtre et se recoupe, et un fragment doit rester lisible seul.
+  const vm = vermerkFelder(abschlussVermerk(abschluss, res));
+  let out = "Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;Brutto;Abzuege;Auszahlung;"
+    + VERMERK_SPALTEN + "\n";
   for (const A of res.rows) {
     out += [esc(A.name), stkl(A.name), A.count, h2(A.netMin), rund2(A.grund).toFixed(2),
       rund2(A.zuschlagSum).toFixed(2), kat(A), rund2(A.brutto).toFixed(2),
-      abz(A), aus(A)].join(";") + "\n";
+      abz(A), aus(A), vm].join(";") + "\n";
   }
   out += [esc("Summe"), "", res.summe.count, h2(res.summe.netMin), rund2(res.summe.grund).toFixed(2),
     rund2(res.summe.zuschlagSum).toFixed(2), kat(res.summe), rund2(res.summe.brutto).toFixed(2),
-    abz(res.summe), aus(res.summe)].join(";") + "\n";
+    abz(res.summe), aus(res.summe), vm].join(";") + "\n";
   return out;
 }
 
@@ -606,12 +615,17 @@ export function datevZeilen(res, sd) {
   return zeilen;
 }
 
-export function csvDatev(res, sd) {
+export function csvDatev(res, sd, abschluss) {
   const esc = (x) => String(x == null ? "" : x).replace(/[;\n"]/g, " ").trim();
-  let out = "Personalnummer;Name;Steuerklasse;Monat;Lohnart;Bezeichnung;Stunden;Betrag\n";
+  // n°231 : le fichier du Steuerberater dit désormais si le mois a été arrêté,
+  // à quel Brutto, et de combien ces lignes s'en écartent. Sans cela, il
+  // bookait 759,91 € pour un mois clos à 709,29 € — précisément « unbemerkt ».
+  const vm = vermerkFelder(abschlussVermerk(abschluss, res));
+  let out = "Personalnummer;Name;Steuerklasse;Monat;Lohnart;Bezeichnung;Stunden;Betrag;"
+    + VERMERK_SPALTEN + "\n";
   for (const z of datevZeilen(res, sd)) {
     out += [esc(z.personalnr), esc(z.name), z.steuerklasse || "", z.monat, z.lohnart, esc(z.bezeichnung),
-      z.stunden.toFixed(2), z.betrag.toFixed(2)].join(";") + "\n";
+      z.stunden.toFixed(2), z.betrag.toFixed(2), vm].join(";") + "\n";
   }
   return out;
 }

@@ -140,6 +140,59 @@ export function abweichungZumSchnappschuss(snap, lohnRes) {
   };
 }
 
+// ============================================================
+//  n°231 — CE QU'UN EXPORT DOIT DIRE D'UN MOIS CLOS
+//
+//  L'écran savait déjà tout : il montre la photo, le chiffre d'aujourd'hui et
+//  l'écart, et il écrit lui-même la règle — « Beim Schließen wird ein Stand
+//  festgehalten — danach ist jede Abweichung sichtbar statt unbemerkt. »
+//  Les fichiers qui SORTENT de la maison, eux, ne portaient aucune trace de
+//  cette clôture : ils émettaient les chiffres de la règle du jour comme si le
+//  mois n'avait jamais été arrêté. Août 2026 clos à 709,29 € laissait partir
+//  759,91 € chez le Steuerberater, sans un mot. Le fait existait, calculé et
+//  affiché — personne ne le lisait à la porte d'export. Famille (ii).
+//
+//  UNE SEULE AUTORITÉ pour ce fait : `abweichungZumSchnappschuss`, celle de
+//  l'écran. Les quatre portes (CSV et DATEV, module et legacy) écrivent ce
+//  qu'elle dit — elles ne le recalculent pas.
+//
+//  Aucun montant versé n'est réécrit : l'export porte les mêmes chiffres
+//  qu'avant et NOMME en plus l'état du mois. Nommer n'est pas verrouiller.
+// ============================================================
+
+/** L'état du mois tel qu'un fichier doit le porter, ou `null` si le mois est
+ *  inconnu — on ne prétend rien d'un mois dont on n'a pas l'enregistrement. */
+export function abschlussVermerk(abschluss, lohnRes) {
+  const ab = abschluss || null;
+  if (!ab || !ab.status) return null;
+  // La photo SURVIT à une réouverture (cf. repository) et l'écran montre
+  // l'écart dès qu'une photo existe, fermé ou non. On suit l'écran.
+  const abw = ab.schnappschuss ? abweichungZumSchnappschuss(ab.schnappschuss, lohnRes) : null;
+  return {
+    status: ab.status,
+    damals: abw ? abw.damals : null,
+    jetzt: abw ? abw.jetzt : null,
+    differenz: abw ? abw.differenz : null,
+    auffaellig: !!(abw && abw.auffaellig),
+  };
+}
+
+/** Les trois colonnes ajoutées EN QUEUE de ligne : un lecteur positionnel
+ *  (l'import DATEV du Steuerberater) garde ses colonnes 1..n intactes.
+ *  Le préfixe `Monat` dit que le fait est celui du MOIS, pas de la ligne —
+ *  la photo ne retient que des totaux, jamais un écart par Mitarbeiter. */
+export const VERMERK_SPALTEN = "MonatStatus;MonatAbschlussBrutto;MonatAbweichung";
+
+/** Les trois champs, dans l'ordre de `VERMERK_SPALTEN`. Vides quand on ne
+ *  sait pas : un champ vide est honnête, un zéro serait un mensonge. */
+export function vermerkFelder(v) {
+  if (!v || !v.status) return ";;";
+  const z = (x) => (x == null ? "" : r2(x).toFixed(2));
+  const d = v.differenz == null ? ""
+    : (v.differenz > 0 ? "+" : "") + z(v.differenz);
+  return [v.status, z(v.damals), d].join(";");
+}
+
 export function abschlussFehler(a) {
   const x = a || {};
   if (!clean(x.monat) || !/^\d{4}-\d{2}$/.test(clean(x.monat))) return "Monat fehlt (JJJJ-MM)";
