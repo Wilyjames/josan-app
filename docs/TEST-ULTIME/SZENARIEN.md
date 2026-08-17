@@ -7884,3 +7884,39 @@ hors de portée de cet instrument tant qu'aucun LN n'est déposé :
 que cette box ne couvre **qu'un seul jour** : elle prouvera que le LN se pose,
 pas qu'il se pose sur PLUSIEURS jours. **Le différentiel à deux jours restera
 dû**, et il faudra pour cela un LN sur une box de deux jours.
+
+### ✅ TEST 33 — « ACCEPTER LE VORSCHLAG » : le LN se pose, et trois compteurs le confirment
+
+Joué sur `P-TEST17-STORNO` (KW 34), bouton `✓ Vorschlag akzeptieren`.
+Mesure différentielle, même écran, même instant :
+
+                          AVANT        APRÈS
+    OHNE LN                 5            4      ← une Schicht couverte
+    ZU PRÜFEN               1            0      ← quitte la file de contrôle
+    box P-TEST17-STORNO   ohne LN    ✓ AKZEPTIERT
+    puce du jour          DO LN?        DO ✓
+
+**Trois indicateurs indépendants bougent DANS LE MÊME SENS** — le compteur
+global des Schichten sans LN, la file de contrôle, et la puce du jour. Un seul
+aurait pu mentir ; les trois ensemble tiennent.
+
+**Et l'app enchaîne sur la bonne question**, sans qu'on la lui demande :
+« **GEPRÜFT? Ist dieser LN der richtigen Baustelle zugeordnet?** » avec
+`↔ Anderer Baustelle zuordnen`. Poser le LN n'est pas le valider : la maison
+distingue les deux, et ouvre elle-même la vérification d'attribution.
+
+### ⚠ CE QUE CETTE MESURE NE PROUVE PAS — dit avant qu'on me le demande
+
+La clause exacte est « l'application à **TOUTES** les Schichten de la
+période ». Cette box ne couvre **qu'UN jour** (20.08, le mercredi storniert
+étant exclu). La mesure établit donc que **le LN s'applique**, sur toutes les
+Schichten de SA période — qui en compte une. **Elle n'établit PAS le cas
+multi-jours.**
+
+**CE QUI L'ÉTABLIRAIT** : la même acceptation sur `T18-BAU-KRANK`
+(`18.08 – 22.08 · 2 Tage`, puces `Di LN?` et `Sa LN?`) et la vérification que
+**les DEUX puces** passent à `✓`. Bloqué par la réserve d'instrument du tick
+précédent : cette box n'a pas de LN, et en déposer un exige un fichier.
+
+**P-\* (I4)** : LN accepté sur `P-TEST17-STORNO`, KW 34, période 20.08.26,
+état `✓ AKZEPTIERT`, en attente de la question « bonne Baustelle ? ».
