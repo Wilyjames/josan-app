@@ -8421,3 +8421,51 @@ regex) :
 AVANT | boutons verrouilles: 2 | MUETS: 2 | indice visible: false
 APRES | boutons verrouilles: 2 | MUETS: 0 | indice visible: true
 ```
+
+### ❌ DÉFAUT n°209 — UN VERROU MUET N'EST PAS UN VERROU JUSTE
+
+**PROVENANCE, dite franchement (I16)** : le correctif et son banc se
+trouvaient dans l'arbre de travail au réveil, écrits par un tick parallèle,
+non commités. Je ne les ai pas repris sur parole. Je les ai **préservés
+intacts** (`$SCRATCH/n209-verrou-muet/`), puis j'ai vérifié la thèse
+moi-même, ligne par ligne, avant d'en assumer une seule.
+
+**CE QUE J'AVAIS DÉJÀ MESURÉ SEUL** (tick précédent, écran `Klassisch`,
+KW 53) : `ablehnen` rendu avec `disabled: true`, et rien à l'écran
+n'expliquait pourquoi. J'avais écrit « c'est une règle saine, pas un
+défaut ». **La règle est saine ; son silence ne l'est pas.**
+
+**VÉRIFICATION EN SOURCE, trois points** :
+
+1. `pruefen` (`App.jsx:5549`) et `ablehnen` (`5553`) commencent tous deux par
+   `if(lnMustRead(r)) return toast("Bitte zuerst den Nachweis öffnen","warn")` ;
+2. leurs boutons portent `disabled={lnMustRead(r)}` — **un bouton désactivé
+   n'émet aucun clic**, donc ces deux toasts sont du code inatteignable ;
+3. le voisin correct existe déjà, dans le module LN
+   (`LnManagementView.jsx:351`) : un indice **ambre** à côté de l'action
+   verrouillée. Le correctif reprend cette convention, mot pour mot.
+
+**PRÉCISION QUE J'AJOUTE, et qui rend le défaut plus juste** : le `<select>`
+de statut de la même ligne n'est **pas** désactivé, et sa garde (`5538`)
+délivre bien le message. Le défaut n'est donc pas « le message est
+inatteignable » tout court — il l'est **depuis les deux boutons**. Par la
+liste déroulante, l'utilisateur reçoit son explication ; par les boutons, il
+ne reçoit rien. C'est cette incohérence-là qu'on corrige.
+
+**CAUSE — famille (i), une porte de trop… qui ne dit pas son nom.** Le
+verrou lui-même est légitime : on ne décide pas d'un document qu'on n'a pas
+ouvert (`entscheidungGesperrt`, même doctrine dans le module). Ce qui manque
+n'est pas la permission, c'est **la phrase**. Un bouton gris sans motif se
+lit comme une panne, et l'utilisateur cherche le défaut chez l'app.
+
+**LE CORRECTIF** : l'indice ambre `· zuerst öffnen` s'affiche dès que le
+verrou tombe, et les deux boutons portent un `title` qui répète le motif au
+survol. Rien d'autre — surtout pas l'ouverture du verrou.
+
+**I6 — RIEN À AJOUTER, VÉRIFIÉ** : `zuerst öffnen` et `Bitte zuerst den
+Nachweis öffnen` ont déjà leurs 5 traductions dans `i18n.auto.js` (comptées,
+pas supposées).
+
+**LE BANC TOMBE SANS LE CORRECTIF** : `2 échecs / 4 passés`, `6/6` après.
+Deux étages : UNIT (un bouton verrouillé dit pourquoi) et KETTE (la porte,
+le motif et les cinq langues).

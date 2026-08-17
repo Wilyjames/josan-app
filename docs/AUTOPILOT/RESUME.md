@@ -20,20 +20,23 @@ un tick parallele, mais l ordre est STRICT : le curseur est le TEST 34.
 possible et prouve deux fois — File + DataTransfer + `input.files` + event
 `change`. Une reserve d instrument non re-testee avait bloque un TEST entier.
 
-## ▶ REPRENDRE ICI — TEST 34, un seul verrou a franchir
+## ▶ REPRENDRE ICI — TEST 34, la porte est ouverte
 
-La file de controle n est plus vide : deux LN `hochgeladen` de
-`T4-MA-STORNO` (KW 34 jour 3 · KW 53 jour 2). Surface de controle = segment
-**`Klassisch`** de l ecran `Leistungsnachweise` : table par jour, `<select>`
-de statut, `⬇`, et bouton `ablehnen`.
+n209 CORRIGE ce tick : le verrou de lecture ne parle plus par un bouton gris
+muet — l indice ambre `· zuerst öffnen` s affiche et les boutons portent leur
+motif en `title`. Le verrou lui-meme reste (on ne decide pas d un document
+qu on n a pas ouvert).
 
-**`ablehnen` est DESACTIVE, et c est une regle saine, pas un defaut** :
-`entscheidungGesperrt = ungeleseneDateien(e, gelesen).length > 0` — on ne
-refuse pas un document qu on n a pas OUVERT. **Prochain geste : ouvrir la
-piece par le vrai chemin (P2), puis refuser avec motif, corriger,
-re-soumettre, et compter les refus jusqu a l escalade Teamleiter (seuil 2).**
-Chaque etape se verifie a DEUX endroits : le `Verlauf` et la boite de l
-interesse.
+**PROCHAIN GESTE** : OUVRIR le Nachweis (bouton `⬇`/`📎` de la ligne — le
+`seen` du composant se remplit a l ouverture), ce qui debloque `ablehnen`.
+Puis jouer le TEST 34 dans l ordre : refus AVEC MOTIF (le champ part vide et
+est obligatoire, cf. n27) -> corriger -> re-deposer (File + DataTransfer) ->
+refuser une 2e fois -> ESCALADE Teamleiter au seuil 2
+(`anzahlAblehnungen`). Chaque etape se verifie a DEUX endroits : le `Verlauf`
+et la boite de l interesse.
+Matiere : 2 LN `hochgeladen` de `T4-MA-STORNO` — KW 34 jour 3 (deja couvert
+par une box acceptee, donc `ablehnen` inerte) et **KW 53 jour 2**, celui a
+utiliser.
 
 ## ▶ n208 ETABLI, NON CONVERTI — le quatrieme lecteur, encore
 
