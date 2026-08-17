@@ -227,6 +227,18 @@ PROOF {
      object. the stock can be right and the act wrong.
   P8 a HINGE is proven at BOTH ends: the value the upstream module hands
      over, and the value the downstream screen shows. equal numbers, cited.
+  P9 when two screen readings are IRRECONCILABLE, the first hypothesis to
+     test is not "the app is wrong" but "I attributed a text to the wrong
+     element". suspect the reading before the app.
+  P10 a rule drawn from ONE observation is not a rule. an instrument note
+     that held once and failed once is a COIN FLIP — write it as such, and
+     never plan on it.
+  P11 WHEN YOUR OWN BENCH GOES RED, SUSPECT THE BENCH FIRST. On 17.08 two
+     n206 assertions failed on ORDER: `verlaufListe` already returns
+     newest-first and the new helper re-reversed it. The app was right, the
+     bench was wrong. Read the neighbour's OWN documented convention before
+     "fixing" it — then write that convention into the code, so the next
+     reader does not have to re-derive it.
 }
 
 APP_TRAPS { # paid for by n133..n155. re-read before every chain and axis.

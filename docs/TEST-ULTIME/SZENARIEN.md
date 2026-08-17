@@ -7594,3 +7594,57 @@ La réserve du tick précédent est LEVÉE.
 
 **RÉSERVE OUVERTE** : le diff tracé est-il complet quand PLUSIEURS champs
 changent d'un coup ? Non vérifié.
+
+### ✅ n°206 — RE-MESURÉ EN PRODUCTION, chunk `index-Dv-3QpX8.js`
+
+Deux rechargements, chunk vérifié. À l'ouverture, le panneau disait
+honnêtement « **Noch keine Änderung am Bewertungsschema aufgezeichnet** » —
+le changement de barème du début de tick datait d'avant le correctif. Le
+différentiel s'est donc joué sur un changement NEUF :
+
+`Stufe „gut" 90 → 85`, enregistré. La trace apparaît sous le panneau :
+
+    17.08.26 · wilfried_r@yahoo.fr (master) · STUFE „GUT“: 90 → 85
+
+Réglage nommé, valeur d'avant → valeur d'après, auteur, rôle, date. C'est
+mot pour mot ce que la troisième clause demandait. Console sans erreur.
+
+**PIÈGE D'INSTRUMENT PAYÉ ICI — `innerText` REND LE TEXTE TRANSFORMÉ PAR LE
+CSS.** Ma recherche `Änderungen am Bewertungsschema` ne trouvait rien et j'ai
+d'abord lu « section absente ». Elle était là depuis le début : le CSS met le
+libellé en capitales, donc `innerText` rend `ÄNDERUNGEN AM
+BEWERTUNGSSCHEMA`. **Chercher sans tenir compte de la casse**, toujours. Une
+`text-transform` suffit à faire disparaître une preuve.
+
+**GROUND RENDU (I3)** : barème remis au standard (`regeln: null`, tracé),
+décision retirée, `95 / 95 / 95`, quatre événements.
+
+### ⚠ RÉSERVE ÉCRITE, NON DÉGUISÉE EN PASS — la trace est *best-effort*
+
+Comptage exact sur ce tick : **quatre mutations du barème, trois traces**.
+
+| # | mutation | trace |
+|---|---|---|
+| A | `gut 90 → 85` (enregistrer) | ✅ |
+| B | `↺ Standard` depuis `{gut:85, stellungnahme:-10}` | ❌ **perdue** |
+| C | `gut 80 → 75` (enregistrer) | ✅ |
+| D | `↺ Standard` depuis `{gut:75}` | ✅ |
+
+La mutation B a bien été **appliquée** (`regeln` est passé à `null`, et la
+trace D montre que `delta.stellungnahme` était déjà revenu à −5) — mais elle
+n'a laissé aucune ligne. `spure()` est *best-effort* par conception, comme
+chez `antraege` et `durchfuehrung` : « un journal muet ne fait jamais échouer
+l'action ». Le revers est qu'une écriture perdue est **silencieuse**.
+
+**JE N'EXPLIQUE PAS ENCORE LA PERTE — c'est écrit comme mesure, pas comme
+théorie (P4).** Piste la plus probable, non vérifiée : un conflit de version
+sur `state:eventlog`, écrit au même instant par les cloches. Ce que je peux
+dire sans risque : pour une obligation Art. 22, une trace qui peut disparaître
+sans bruit est une trace faible.
+
+### ▶ CANDIDAT n°207 — écrit, non converti
+
+Pourquoi la mutation B n'a rien écrit. À instruire en différentiel : provoquer
+des écritures concurrentes sur `state:eventlog` et compter. Si c'est bien un
+conflit de version, la réponse n'est PAS de faire échouer le changement de
+barème — ce serait pire — mais de réessayer l'écriture du journal.
