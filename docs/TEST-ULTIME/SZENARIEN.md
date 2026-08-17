@@ -8785,3 +8785,37 @@ Mais la voie du `<select>` l ecrit encore d office. Un salarie peut donc lire
 « ton LN est illisible » sans que personne l ait constate. **Meme faute que le
 n°27, cinquieme porte.** A convertir au prochain tick — non fait ici pour
 tenir la regle « un defaut par commit ».
+
+### ✅ n°210 (moitié JOURNAL) — RE-MESURÉ, chunk `index-R_JRAGvh.js`
+
+Service worker forcé, chunk vérifié contre `dist/assets/`. Mesuré **en
+comptant les actes** (P12), pas en regardant un cas :
+
+| | lignes `ln_*` dans `state:eventlog` |
+|---|---|
+| avant | **1** — `ln_zeitraum_akzeptiert · 01:05:28` |
+| après UNE décision jouée à l'écran | **2** |
+
+La ligne née du geste :
+
+    ln_akzeptiert · 02:05:13 · akteur wilfried_r@yahoo.fr
+    ref     28.12-03.01.27|0|2
+    details {baustelle:"P-TEST22-JAHRESWECHSEL", wer:"T4-MA-STORNO",
+             tag:…, quelle:"wochentabelle"}
+
+La `ref` est la clé exacte du jour, le verbe est celui du module
+(`ln_akzeptiert`), et `quelle:"wochentabelle"` **nomme le chemin** — c'est
+précisément ce qui manquait pour distinguer une décision prise ici d'une
+décision prise dans le module. Le geste a suivi la vraie porte : ouvrir la
+pièce d'abord (n°209), puis décider.
+
+**GROUND** : le Nachweis de `P-TEST22-JAHRESWECHSEL` Mi 30.12 passe de
+`abgelehnt` à `geprüft`. C'est un objet P-* de ce programme
+(`P-TEST33-LN-B.png`) et « accepté » est un état de fin légitime — noté pour
+le nettoyage (I4).
+
+**LA MOITIÉ QUI RESTE OUVERTE, et je ne la déguise pas** : `anzahlAblehnungen`
+n'est toujours pas écrit par ce chemin. L'**escalade** au Teamleiter reste
+donc inatteignable depuis la vue hebdomadaire — un Sakra peut y être refusé
+autant de fois qu'on veut sans que le seuil ne se déclenche jamais. Le
+journal est réparé ; le compteur ne l'est pas.
