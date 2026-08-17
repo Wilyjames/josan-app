@@ -129,6 +129,34 @@ export function urlaubstageImKrank(antraege, krank) {
 }
 
 // ============================================================
+//  n°219 — UN ACTE ANNONCE SON NOM, AUSSI DANS LA POCHE DU MITARBEITER.
+//
+//  Mesuré en production (TEST 40, Gespräch a1786945429585) : QUATRE
+//  transitions jouées — in Prüfung, abgelehnt, genehmigt, storniert — et
+//  le Mitarbeiter a reçu « ❌ abgelehnt » pour TROIS d'entre elles. La
+//  mise « in Prüfung » (dont le but déclaré est de dire « on s'en
+//  occupe ») arrivait comme un refus ; le storno d'un accord aussi.
+//  Le message écrasait cinq états en deux libellés pendant que le toast
+//  du DÉCIDEUR, trois lignes plus haut, nommait chacun correctement.
+//  Famille (ii) : le statut existe, le bâtisseur de message ne le lisait
+//  pas. C'est le n°144 en miroir (« une Ablehnung annonce une Ablehnung ») :
+//  une mise en examen n'annonce pas un refus.
+// ============================================================
+/** Le signe et le libellé (clé i18n) du message envoyé au Mitarbeiter
+ *  quand SON Antrag change d'état. Un état inconnu se montre tel quel —
+ *  jamais déguisé en refus. */
+export function antragStatusMeldung(status) {
+  const M = {
+    genehmigt:   { zeichen: "✅", label: "genehmigt" },
+    abgelehnt:   { zeichen: "❌", label: "abgelehnt" },
+    in_pruefung: { zeichen: "⏳", label: "in Prüfung" },
+    storniert:   { zeichen: "↩", label: "storniert" },
+    eingereicht: { zeichen: "🔁", label: "wieder offen" },
+  };
+  return M[status] || { zeichen: "ℹ", label: String(status || "") };
+}
+
+// ============================================================
 //  12.08 · DÉFAUT n°112 — « DIE AU KANNST DU AUCH SPÄTER NACHREICHEN. »
 //
 //  L'app dit cette phrase au Mitarbeiter, mot pour mot, au moment où il

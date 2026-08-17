@@ -1,8 +1,8 @@
 # CAPSULE — reprise immediate
 
 phase  : P1 (TESTS 1..100)
-cursor : **TEST 40 — ANTRAEGE** (a ouvrir, spec verbatim)
-nextN  : **n219**
+cursor : **TEST 40 — ANTRAEGE** (OUVERT : Gespraech+n219 faits ; RESTENT Tausch avec Absage-libelle, Vorschuss ecran)
+nextN  : **n220**
 profil de travail : **Administrator** (rendu comme trouve, I3)
 pane   : tab `seed` — TOUJOURS verifier l origin au premier geste d un wake
 

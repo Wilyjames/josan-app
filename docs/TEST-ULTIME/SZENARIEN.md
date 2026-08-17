@@ -10914,3 +10914,68 @@ elle documente un acces reel de la campagne. Ne PAS nettoyer.
 | PSA & Kleidung (attribution, commande, livraison, stock, couts) | PASS-JOUE, charniere Statistiker prouvee aux 2 bouts ; DECISION attribution = frontiere (Wortlaut 130) |
 | Medizinische Unterlagen (confidentialite, qui voit quoi) | PASS-JOUE — protokoll (0)->(1), Einsatzleitung ne voit rien, recherche muette |
 
+
+---
+
+## TEST 40 — ANTRAEGE · **OUVERT** — type Gespraech joue, n°219 converti
+
+### 1. Le cycle complet, sur UN objet (Gespraech `a1786945429585`, T14-MA-B)
+
+Pose depuis la vue Mitarbeiter (formulaire Betreff), puis cote decideur :
+**eingereicht -> in_pruefung -> abgelehnt(grund) -> genehmigt -> storniert**
+— les cinq etats de la maison, chacun verifie dans l etat apres le geste.
+La porte n214 tient sur ce type : « Grund der Ablehnung (geht an den
+Antragsteller) * », bouton Ablehnen DESACTIVE tant que vide. Notification
+vers le decideur : badge « Antraege 1 » au menu a la pose.
+
+### 2. La notification vers le Mitarbeiter -> **n°219**
+
+QUATRE transitions jouees, quatre messages recus (timestamps epingles) :
+
+```
+05:44:23  -> in Pruefung   « ❌ Mitarbeitergespräch — abgelehnt »
+05:44:51  -> abgelehnt     « ❌ Mitarbeitergespräch — abgelehnt »
+05:45:02  -> genehmigt     « ✅ Mitarbeitergespräch — genehmigt »
+05:45:14  -> storniert     « ❌ Mitarbeitergespräch — abgelehnt »
+```
+
+TROIS refus annonces pour UN refus reel. La mise « in Pruefung » — dont le
+but declare dans le meme fichier est de dire « on s en occupe » — arrivait
+comme un refus ; le storno d un accord aussi.
+
+**FAMILLE (ii)** : `status` porte cinq etats, le batisseur du message n en
+lisait que « genehmigt ? ✅ : ❌ » — pendant que le toast du DECIDEUR,
+trois lignes plus haut, nommait chacun. Miroir du n°144 (« une Ablehnung
+annonce une Ablehnung ») : une mise en examen n annonce pas un refus.
+**BALAYAGE** : motif `genehmigt?"✅":"❌"` — une seule occurrence vivante.
+
+### 3. Correctif — la regle vit en pur
+
+`antragStatusMeldung(status)` dans `abwesenheit/logic.js` : cinq etats,
+cinq signes (✅❌⏳↩🔁), un inconnu se montre tel quel. `setStatus`
+(App.jsx, LA porte de toutes les transitions) la consomme. Nouvelle chaine
+« wieder offen » + 5 traductions. Banc n219 6 tests UNIT+KETTE,
+rouge-avant **3/6 contre `5d4d4a0`**. Suite : **477 fichiers, 7498 verts**.
+
+### 4. RE-MESURE en production, chunk `index-Cr3UCDVx.js` — differentielle
+
+Rejoue sur le MEME objet : → offen, → genehmigen, → stornieren :
+
+```
+05:54:08  « 🔁 Mitarbeitergespräch — wieder offen »
+05:54:21  « ✅ Mitarbeitergespräch — genehmigt »
+05:54:22  « ↩ Mitarbeitergespräch — storniert »
+```
+
+Chaque acte porte son nom. P-* : Antrag `a1786945429585` reste storniert ;
+ses 7 messages de decision restent chez T14-MA-B (traces reelles de la
+campagne, comme le protokoll DSGVO).
+
+### RESTE au TEST 40 (cursor)
+
+· Schicht-Tausch : le cycle + « l absage a un collegue avec son libelle
+  propre » (la clause nominale de la spec)
+· Vorschuss : cycle a l ecran (le banc 27b-D7 couvre le repo)
+· Urlaub/Krank : cycles deja PASS-JOUE aux TESTs 36/37 — a citer, pas a
+  rejouer
+

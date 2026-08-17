@@ -55,7 +55,7 @@ import { queryClient } from "../data/queryClient.js";
 import { useQuery } from "@tanstack/react-query";
 import { NotificationBell, PushOptIn } from "../modules/notifications/index.js";
 import { notificationsRepository, seedeDemoNotifications } from "../modules/notifications/repository.js";
-import { KRANK_IM_URLAUB_EMPFAENGER, urlaubstageImKrank } from "../modules/abwesenheit/logic.js";
+import { KRANK_IM_URLAUB_EMPFAENGER, urlaubstageImKrank, antragStatusMeldung } from "../modules/abwesenheit/logic.js";
 import AbwesenheitWaechter from "../modules/abwesenheit/components/AbwesenheitWaechter.jsx";
 import { stornoNotifikationen, materialGeplantNotif, istStornoStatus, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif, schichtProblemNotif, veralteteSchichtNotifs, DISPO_BOXEN_BEI_STORNO } from "../modules/notifications/ereignisse.js";
 import { sicheresZiel } from "../modules/notifications/logic.js";
@@ -5018,7 +5018,11 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
       krankImUrlaubWirkung(a);
     if(a&&setMsgs&&data){const m=maByName(data.stammdaten,a.name);const L=(m&&m.sprache)||"de";
       const lbl=(ANTRAG_META[a.typ]&&ANTRAG_META[a.typ].label)||"Antrag";
-      const txt=(status==="genehmigt"?"✅ ":"❌ ")+ttFor(L,lbl)+" \u2014 "+ttFor(L,status==="genehmigt"?"genehmigt":"abgelehnt");
+      const sm=antragStatusMeldung(status);
+      // n°219 : le message ecrasait cinq etats en deux libelles — « in
+      // Prüfung » et « storniert » arrivaient chez le Mitarbeiter comme
+      // « abgelehnt ». Un acte annonce SON nom (n°144, en miroir).
+      const txt=sm.zeichen+" "+ttFor(L,lbl)+" — "+ttFor(L,sm.label);
       setMsgs([...(msgs||[]),{id:uid(),maId:m?m.id:a.name,name:a.name,from:"dispo",von:DROLE_LABEL[drole]||"Disposition",topic:"allgemein",text:txt,ts:new Date().toISOString(),rd:false,rm:false}]);}};
   const openAU=async(a)=>{const f=await getFile(a.fileId);
     if(!f)return toast(tt("Datei nicht gefunden"),"err");
