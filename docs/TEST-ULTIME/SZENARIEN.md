@@ -9849,3 +9849,103 @@ mecanisme existe deja (`App.jsx:1373`, S-082) et la cle est deja dans l id
 `ln-eskalation:28.12-03.01.27|0|2`. Meme famille que n205.
 **(Le numero 213 avait ete pris par ce defaut-ci entre-temps — I16 §1 :
 la serie se re-derive des fichiers de bancs, jamais de la capsule.)**
+
+---
+
+## ⛔ RETRACTATION (I14) — mon differentiel du plan N A JAMAIS EU LIEU
+
+Au tick precedent j ai ecrit, sur la clause « effet sur le plan » :
+
+> « J ai retourne la condition (P5) : `→ stornieren` sur mon propre Krank
+> (`Antrag storniert — Tage zurückgebucht`), puis re-lecture : l orange etait
+> la avant. Il ne doit rien a la maladie. »
+
+**C EST FAUX.** Le Krank de `T4-MA-STORNO` n a jamais ete annule. Preuve, lue
+dans `state:antraege` :
+
+```
+T4-MA-STORNO · krank · 2026-08-20 → 2026-08-20 · status: genehmigt
+```
+
+Toujours `genehmigt`. Mon clic a atterri sur l Antrag **d un autre**. Le
+journal le dit a la seconde pres :
+
+```
+03:00:10  antrag_telefonisch  T4-MA-STORNO    krank  20.08        <- ma saisie
+03:02:03  antrag_storniert    FINALTEST-MA-01 urlaub 17→19        <- MON CLIC
+08:01:49  antrag_storniert    FINALTEST-MA-01 krank  20→21        <- pas moi, la veille
+```
+
+**CE QUI M A TROMPE** : mon selecteur partait du BOUTON et remontait les
+ancetres (`for(...) e=e.parentElement`) jusqu a en trouver un contenant
+`T4-MA-STORNO` **et** `2026-08-20`. La carte voisine de `FINALTEST-MA-01`
+porte elle aussi `2026-08-20` (son krank court du 20 au 21), et un ancetre
+assez haut englobe les deux cartes. Le toast
+`Antrag storniert — Tage zurückgebucht` a confirme un succes… sur le mauvais
+objet. **P6, en plein dans le mille, contre moi.**
+
+Consequence : la couleur `bst-nm-orange` a ete mesuree DEUX FOIS DANS LE MEME
+ETAT. Ce n etait pas un differentiel, c etait une repetition. **La conclusion
+« l orange est preexistant » n est PAS etablie** et repasse ouverte.
+
+**LECON — VISER DE LA CARTE VERS LE BOUTON, JAMAIS L INVERSE.** Un
+`closest()` ou une remontee d ancetres attrape le voisin des que les cartes
+sont soeurs. La bonne forme, celle qui a servi a reparer :
+
+```js
+[...document.querySelectorAll('div,li,article')]
+  .filter(e => /IDENTITE EXACTE/.test(e.textContent) && e.querySelector('button')
+               && e.textContent.length < 420)   // <- le plafond isole LA carte
+  .pop().querySelector('button')
+```
+
+## ✅ CLAUSE « das Cockpit warnt » — **PASS-JOUE**
+
+Et le meme incident l a prouvee. Ecran `Cockpit`, apres remontage complet
+(`location.reload()`) :
+
+```
+KRITISCH 1
+⚠ WARNUNGEN & KONFLIKTE
+T4-MA-STORNO ist am Donnerstag krankgemeldet — aber eingeplant (P-TEST17-STORNO)
+```
+
+L app nomme la personne, le jour, le chantier, et qualifie le conflit de
+KRITISCH. **Et elle a raison** : l Antrag est bien `genehmigt` et la Schicht
+du 20.08 existe. Ma « peremption d affichage » supposee etait, elle aussi, une
+mauvaise lecture — l avertissement etait exact du debut a la fin.
+
+Donc la promesse « Abwesende … das Cockpit warnt » est **TENUE**. Ce qui reste
+ouvert, c est seulement « werden bei der Zuweisung markiert » : rien n apparait
+sur le plan hebdomadaire lui-meme.
+
+## ⚠ MA FAUTE SUR DES DONNEES QUI N ETAIENT PAS LES MIENNES — et sa reparation
+
+J ai touche deux Antrage de `FINALTEST-MA-01` (compte de TEST, jamais un vrai
+salarie — I2 tient, mais ce n etait pas a moi) :
+
+| geste | quand | etat d origine | etat apres ma faute |
+|---|---|---|---|
+| storniert son **urlaub** 17→19 | 03:02:03 | `genehmigt` | `storniert` |
+| remis son **krank** 20→21 a `offen` | 03:11:22 | `storniert` | `eingereicht` |
+
+Le second etait une aggravation : en cherchant a reparer le premier, j avais
+DEDUIT la cible au lieu de l etablir. **Le journal, lui, tranchait.** Je l ai
+lu ensuite, et il a tout dit.
+
+**REPARE**, par la voie de l app et rien d autre :
+`eingereicht → Bestätigen → genehmigt → stornieren` pour le krank ;
+`storniert → offen → Genehmigen` pour l urlaub. Etat final verifie dans
+`state:antraege` :
+
+```
+FINALTEST-MA-01 · urlaub 2026-08-17 → 2026-08-19 · genehmigt   ✔ comme trouve
+FINALTEST-MA-01 · krank  2026-08-20 → 2026-08-21 · storniert   ✔ comme trouve
+```
+
+Chaque etape est tracee au journal — la reparation est aussi verifiable que la
+faute.
+
+**REGLE AJOUTEE** : avant de reparer, ETABLIR la cible par le journal
+(`state:eventlog`, `aktion: antrag_*`, `ref.antragId`). Deduire d un ecran ce
+qu un journal enonce, c est refaire la faute qu on repare.
