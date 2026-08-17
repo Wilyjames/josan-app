@@ -35,6 +35,32 @@ const FREI = "für Lohn freigegeben";
 
 export const offeneFaelle = (liste) => (liste || []).filter((f) => f.status !== FREI);
 
+// ============================================================
+//  n°236 — LE DERNIER STATUT S'APPELLE « FÜR LOHN FREIGEGEBEN »
+//  ET NE LIBÉRAIT RIEN.
+//
+//  Mesuré en production le 18.08.2026 (TEST 51, chunk index-DaSlNqXL.js) :
+//  un cas ouvert sur T4-MA-STORNO / août 2026 — motif « Schicht mit Stunden,
+//  aber ohne Durchführungs-Nachweis: bezahlen oder nicht? » — laissait la
+//  ligne du mois à `4:00 · 88,00 € · Auszahlung 88,00 €` et la clôture à
+//  `16 OFFEN` sur ses six points, IDENTIQUES à l'état sans aucun cas. Aux
+//  cinq statuts du circuit, y compris « Klärung erforderlich » avant même
+//  que la question soit posée, l'argent était payable et le mois fermable.
+//  Le fait était écrit, tracé, affiché sur son propre onglet — aucune porte
+//  de la paie ne le lisait. Famille (ii) : une valeur que personne ne lit.
+//
+//  UNE SEULE AUTORITÉ pour « quels cas de ce mois attendent encore » : la
+//  fonction ci-dessous. L'écran du Lohn et la clôture du mois la lisent tous
+//  les deux — elles ne refiltrent jamais la liste elles-mêmes.
+//
+//  Elle NE retire aucun euro : un cas porte un Mitarbeiter et un mois, pas un
+//  montant. Déduire serait inventer une règle. Elle fait ce que le Wortlaut
+//  demande — le point contesté n'est pas « freigegeben », donc le mois ne se
+//  déclare pas prêt et la ligne le dit.
+// ============================================================
+export const offeneFaelleImMonat = (liste, monat) =>
+  offeneFaelle(liste).filter((f) => !monat || f.monat === monat);
+
 /** La LISTE se nourrit d'elle-même : les cas où le Lohn ne peut pas
  *  trancher seul — Ausfall « Entscheidung offen » (wirk.pending) et
  *  Schichten non confirmées — remontent comme candidats du mois.

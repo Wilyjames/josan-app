@@ -26,8 +26,10 @@ const mois = (p) => abschlussPruefung({ monat: "2026-07", einsaetze: [], ...p })
 describe("le point existe et se comporte", () => {
   it("il est le sixième, avec son libellé et son explication", () => {
     const p = mois({});
+    // n°236 : « klaerung » ferme la marche depuis le 18.08 — le Prüfassistent
+    // reste le sixième, à sa place.
     expect(p.punkte.map((x) => x.id))
-      .toEqual(["bestaetigt", "ist", "belege", "ln", "kosten", "lohnpruefung"]);
+      .toEqual(["bestaetigt", "ist", "belege", "ln", "kosten", "lohnpruefung", "klaerung"]);
     const pt = p.punkte.find((x) => x.id === "lohnpruefung");
     expect(pt.label).toBeTruthy();
     expect(pt.hinweis, "il dit CE QUI ARRIVE si on ignore").toBeTruthy();

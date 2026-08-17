@@ -40,16 +40,18 @@ describe("S426 · mois SANS anomalie", () => {
     const p = abschlussPruefung({ monat: "2026-07", einsaetze: [] });
     expect(p.bereit).toBe(true);
     expect(p.offenGesamt).toBe(0);
-    expect(p.punkte, "les six questions restent posées, à zéro").toHaveLength(6);
+    // n°236 : un SEPTIÈME point rejoint la liste — « Lohn-Klärungen erledigt ».
+    // Le mois sans cas reste prêt : la question s'ajoute, elle ne durcit rien.
+    expect(p.punkte, "les sept questions restent posées, à zéro").toHaveLength(7);
   });
-  it("les six points portent chacun leur EXPLICATION, pas juste un compteur", () => {
+  it("les sept points portent chacun leur EXPLICATION, pas juste un compteur", () => {
     const p = abschlussPruefung({ monat: "2026-07", einsaetze: [] });
     for (const pt of p.punkte) {
       expect(pt.label, pt.id).toBeTruthy();
       expect(pt.hinweis, pt.id).toBeTruthy();
     }
     expect(p.punkte.map((x) => x.id))
-      .toEqual(["bestaetigt", "ist", "belege", "ln", "kosten", "lohnpruefung"]);
+      .toEqual(["bestaetigt", "ist", "belege", "ln", "kosten", "lohnpruefung", "klaerung"]);
   });
 });
 

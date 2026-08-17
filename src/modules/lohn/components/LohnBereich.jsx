@@ -48,6 +48,8 @@ const ABSENZ_KATEGORIEN = ZEIT_KATEGORIEN.filter((z) => z.bezahlt);
 import BueroTab from "./BueroTab.jsx";
 // Bloc 13 : la liste des cas à clarifier — le circuit à cinq statuts.
 import KlaerungTab from "./KlaerungTab.jsx";
+// n°236 : le mot « für Lohn freigegeben » doit se lire du côté de la paie.
+import { lohnKlaerungRepository, LOHN_KLAERUNG_QK, offeneFaelleImMonat } from "../klaerung.js";
 // §8.2 — le Prüfassistent : les dix anomalies, la simulation avant clôture.
 import PruefassistentPanel from "./PruefassistentPanel.jsx";
 import { sonstigeAntraegeRepository } from "../../antraege/repository.js";
@@ -209,9 +211,17 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     null, new Date().toISOString().slice(0, 10))),
   [res, vorschuesseOffen, kraftstoffOffen, statusMap, sd]);
 
+  // n°236 : les cas de Klärung encore ouverts sur CE mois. MÊME queryKey que
+  // l'onglet Klärung — un seul enregistrement lu, une seule vérité ; le
+  // filtrage vient de `offeneFaelleImMonat`, jamais d'un second tri ici.
+  const klaerQ = useQuery({ queryKey: LOHN_KLAERUNG_QK, queryFn: () => lohnKlaerungRepository.liste() });
+  const offeneKlaerungen = useMemo(
+    () => offeneFaelleImMonat(klaerQ.data || [], mk), [klaerQ.data, mk]);
+
   const pruefung = useMemo(() => abschlussPruefung({ einsaetze, statusMap, monat: mk,
-    offeneIstZeiten, lnState, lohnBlocker: lohnBlocker.gesamt }),
-  [einsaetze, statusMap, mk, offeneIstZeiten, lnState, lohnBlocker]);
+    offeneIstZeiten, lnState, lohnBlocker: lohnBlocker.gesamt,
+    offeneKlaerungen: offeneKlaerungen.length }),
+  [einsaetze, statusMap, mk, offeneIstZeiten, lnState, lohnBlocker, offeneKlaerungen]);
 
   const vormonat = useMemo(() => (mi > 0 ? monate[mi - 1] : null), [monate, mi]);
   const vormonatBrutto = useMemo(() => (vormonat
@@ -353,6 +363,15 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
                   : x.pruef === "ungeprueft" ? " nicht kontrolliert"
                   : x.pruef ? " " + x.pruef : " abgelaufen")).join(", ")})`).join(" · ")}
               {" — "}{tt("erst wenn die Verwaltung das Dossier schließt, wird der Lohn freigegeben.")}
+            </div>}
+          {/* n°236 : la MÊME phrase pour l'autre motif d'attente. Le circuit du
+              Bloc 13 finit sur « für Lohn freigegeben » ; tant qu'un cas du mois
+              n'y est pas, la ligne le dit au lieu de laisser payer en silence. */}
+          {offeneKlaerungen.length > 0 &&
+            <div className="hint" style={{ color: "#C0392B", fontWeight: 600 }}>
+              ⚖ {tt("Lohn-Freigabe wartet auf Klärung:")}{" "}
+              {offeneKlaerungen.map((f) => `${f.name} (${tt(f.status)})`).join(" · ")}
+              {" — "}{tt("erst wenn der Fall für Lohn freigegeben ist, ist dieser Punkt bezahlbar.")}
             </div>}
           {!res.rows.length && <div className="hint">{tt("Keine Einsätze in diesem Monat.")}</div>}
           {!!res.rows.length && (

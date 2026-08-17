@@ -30,6 +30,12 @@ export function abschlussPruefung({
   // déclarait « prêt » alors que quelqu'un avait travaillé sans être payé.
   // Un garde-fou qui existe et ne se trouve pas sur le chemin ne garde rien.
   lohnBlocker = 0,
+  // n°236 : les cas de Lohn-Klärung du mois qui ne sont pas encore « für Lohn
+  // freigegeben ». Le circuit du Bloc 13 finit sur ce mot — un mois ne peut
+  // pas se déclarer prêt pendant qu'un euro est encore en discussion entre le
+  // Lohnbüro et l'Einsatzleitung. Le compte vient de `offeneFaelleImMonat`
+  // (modules/lohn/klaerung.js), seule autorité de ce fait.
+  offeneKlaerungen = 0,
 } = {}) {
   const imMonat = (einsaetze || []).filter((e) =>
     e && e.date && monatVon(e.date) === monat);
@@ -77,6 +83,12 @@ export function abschlussPruefung({
       hinweis: "Unentschiedene Zuordnungen verfälschen die Rentabilität." },
     { id: "lohnpruefung", label: "Lohn ohne schwere Auffälligkeit", offen: +lohnBlocker || 0,
       hinweis: "Null-Euro-Schichten und doppelte Stunden werden sonst so ausgezahlt." },
+    // n°236 — MÊME LEÇON QUE LE 08.08, UN CRAN PLUS LOIN. Le Prüfassistent
+    // parlait à son écran sans être entendu ici ; la Lohn-Klärung parlait à son
+    // onglet. Le circuit du Bloc 13 se termine sur « für Lohn freigegeben » :
+    // tant que ce mot n'est pas prononcé, la paie du point contesté attend.
+    { id: "klaerung", label: "Lohn-Klärungen erledigt", offen: +offeneKlaerungen || 0,
+      hinweis: "Ein Fall, der noch geklärt wird, ist noch nicht für Lohn freigegeben." },
   ];
   const offenGesamt = punkte.reduce((s, p) => s + (+p.offen || 0), 0);
   return {
