@@ -352,6 +352,7 @@ $script:HbCli = "$cliBoot"
 $script:TicksTotal = 0
 $script:TicksClosed = 0
 $script:BreakerCount = 0
+$script:ReseauCount = 0
 
 try {
     if (-not (Test-Path $Repo)) {
@@ -572,6 +573,14 @@ try {
             $motif = "CLI deconnecte - claude auth login attendu"
             Write-DesktopFlag "Le CLI claude n'est plus connecte. Ouvre un terminal et lance : claude auth login (le marathon reprend tout seul ensuite)."
         }
+        elseif ($tout -match "(?i)ENOTFOUND|ECONNREFUSED|ETIMEDOUT|Can't reach the API|fetch failed|network error") {
+            # Panne reseau/DNS : mesuree le 17.08 au soir, une heure de
+            # ENOTFOUND a 190s par worker - juste au-dessus du seuil du
+            # disjoncteur, donc aucun drapeau. On nomme la famille.
+            $classe = "RESEAU"
+            $attente = 300
+            $motif = "API injoignable (reseau/DNS) - retentative"
+        }
         elseif ($tue) {
             $classe = "TIMEOUT"
             $attente = 30
@@ -627,7 +636,14 @@ try {
         if ($classe -eq "TICK_CLOSED" -or $classe -eq "RESERVE_CLOSED") {
             $script:TicksClosed++
             $script:BreakerCount = 0
+            $script:ReseauCount = 0
             Clear-DesktopFlag
+        }
+        elseif ($classe -eq "RESEAU") {
+            $script:ReseauCount++
+            if ($script:ReseauCount -eq 3) {
+                Write-DesktopFlag "L'API est injoignable depuis ~15 min (reseau ou DNS de ta box). Le marathon reessaie toutes les 5 min et reprendra SEUL au retour du reseau - mais un coup d'oeil a ta box/Wi-Fi accelererait les choses."
+            }
         }
         elseif ($classe -eq "BLOCKED_DIRTY_WORKTREE") {
             $script:BreakerCount++
