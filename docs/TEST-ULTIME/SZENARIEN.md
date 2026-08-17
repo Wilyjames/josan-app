@@ -8644,3 +8644,144 @@ repository du module, au lieu d'un `setRec` local.
 
 `corrigé` et `re-soumis` (le Sakra redépose après refus), puis `escalade` —
 cette dernière **bloquée par le n°210** tant que le compteur n'est pas écrit.
+
+### ⚠ MA FAUTE DE CE TICK — `git add -A` A EMPORTÉ DU CODE ROUGE
+
+Mon commit `20d8a5d`, censé ne porter que le ledger, a emporté
+`src/legacy/App.jsx +25` et un banc `n210` **rouge** (`2 échecs / 11`) écrits
+par un tick concurrent pendant que je rédigeais. Le dépôt a donc été rouge
+quelques minutes, sous mon nom, sur du code que je n'avais ni écrit ni lu.
+
+C'est exactement ce que I16 interdit — et le contrat le disait déjà pour les
+autres. **`git add -A` est un geste dangereux quand un autre tick écrit.**
+Stager des chemins EXPLICITES, ou `git status --short` juste avant.
+
+**CE QUE J'AI FAIT PLUTÔT QUE DE DÉTRUIRE** : le correctif était à mi-course
+(le `lnLog` existait, les points d'appel manquaient) et son banc décrivait
+précisément ce qui restait. Le tick concurrent l'a terminé pendant ma lecture.
+Je l'ai donc **vérifié au lieu de le jeter** : `13/13` sur le code actuel,
+`8 échecs / 5 passés` contre `App.jsx` d'avant (`8a5453a`). Le banc a son
+crédit, et le correctif fait ce qu'il annonce.
+
+**LE CORRECTIF n°210, tel qu'il est** : un helper `lnLog(r,aktion,grund)` qui
+reprend **le vocabulaire du module** (`ln_akzeptiert` / `ln_abgelehnt` /
+`ln_erhalten`), la même `ref` (`<semaine>|<bloc>|<jour>`) et la même forme de
+`details`, appelé sur les **quatre** chemins de décision de la table
+hebdomadaire : `setStatus`, `pruefen`, `ablehnen`, `waErhalten`. L'écran
+`VERLAUF — WER HAT WAS GETAN` promettait « jede Aktion des LN-Managements » ;
+il la reçoit enfin de cette table aussi.
+
+**CE QUI RESTE OUVERT AU n°210** : le **compteur** `anzahlAblehnungen` n'est
+toujours pas écrit par ce chemin — donc l'**escalade** reste inatteignable
+depuis la vue v1. Le journal est réparé, le seuil ne l'est pas. Je le dis
+plutôt que de laisser croire le défaut clos.
+
+---
+
+## TEST 34 · clause « refuse avec motif » **PASS-JOUE** — et **n210** en chemin
+
+Joue en production sur `P-TEST22-JAHRESWECHSEL` / `Mi 30.12.26`, KW 53,
+salarie `T4-MA-STORNO` (jamais un vrai salarie, I2).
+
+### Le refus lui-meme — PASS-JOUE, trois mesures
+
+1. **Le verrou s ouvre par le vrai chemin.** Avant d ouvrir la piece :
+   `ablehnen` `disabled:true`, `title` « Bitte zuerst den Nachweis oeffnen »,
+   indice ambre affiche. Apres le clic sur `⬇` : `disabled:false`, `title`
+   vide, indice disparu. Le differentiel n209 tient sur une DEUXIEME ligne.
+2. **Le motif est obligatoire, et il n est pas souffle.** Le dialogue ouvre un
+   champ VIDE — `z. B. unleserlich, unvollstaendig …` n est qu un
+   `placeholder` — marque `*`, et `Ablehnen` est `disabled:true`. Motif saisi
+   -> `disabled:false`. C est la doctrine du n°27 correctement tenue.
+3. **Le motif voyage avec la donnee.** La ligne devient
+   `ABGELEHNT(P-TEST34 : Stundenzettel unleserlich, bitte neu einreichen)`,
+   et le toast dit `Abgelehnt — Uploader informiert`.
+
+### n210 — « Chaque etape TRACEE » ne tenait pas · famille (iii)
+
+La spec exige « chaque etape tracee ET notifiee ». **Notifiee : oui**
+(`lnNotify` -> `setMsgs`). **Tracee : non.**
+
+Apres le refus, ecran `Verlauf` :
+
+```
+VERLAUF — WER HAT WAS GETAN (7)
+« Jede Aktion des LN-Managements (Pruefung, ABLEHNUNG, Neu-Zuordnung, Loeschung). »
+derniere entree : 17.8.2026, 03:05:28   <- mon refus, joue vers 03:5x, ABSENT
+```
+
+Peremption d affichage ECARTEE : remontage complet du composant (retour au
+menu puis re-entree), toujours **(7)**.
+
+**CAUSE.** Le module LN tient parole (`managementRepository.js:117` et `:140`
+appellent `logEreignis` avec `ln_akzeptiert` / `ln_abgelehnt`). La table
+hebdomadaire du legacy, non : ses QUATRE decisions changeaient le sort d un
+Nachweis sans une ligne. `logEreignis` est pourtant importe dans ce fichier et
+appele **19 fois** pour `einsatzsteuerung`, `planung`, `antraege` — et
+**0 fois** entre les lignes 5400 et 5750. Le fait arrivait, la regle existait,
+rien ne l appelait.
+
+### BALAYAGE — les quatre portes de la meme piece
+
+| decision | ce qu elle fait | action emise |
+|---|---|---|
+| `waErhalten` | marque « per WhatsApp erhalten » | `ln_erhalten` |
+| `setStatus` | le `<select>` de statut | `ln_akzeptiert` / `ln_erhalten` / `ln_abgelehnt` |
+| `pruefen` | `✓ geprueft` | `ln_akzeptiert` |
+| `ablehnen` | le refus motive | `ln_abgelehnt` + `grund` |
+
+**DECISION** : reprendre le vocabulaire du module (`ln_akzeptiert`,
+`ln_abgelehnt`, `ln_erhalten`) plutot qu en inventer un. Motif : `verlaufMeta`
+retombe sur l identifiant brut pour une action inconnue — un mot invente
+rendrait le journal illisible pour l Administrateur a qui il est destine.
+
+**DECISION** : la trace est best-effort et `catch`ee, mais dite en
+`console.warn`. Motif : une panne de journal ne doit pas casser un refus — et
+un candidat deja ecrit (TEST 32) montre qu une trace avalee en silence se
+perd sans que personne le sache.
+
+### Banc `n210-la-decision-ne-laissait-pas-de-trace.test.js` — 13 tests
+
+UNIT : les quatre decisions journalisent ; le refus transporte SON motif ; le
+`ref` designe le jour et non la semaine ; une panne du journal ne fait pas
+echouer la decision.
+KETTE — AVAL : chaque action emise a un libelle lisible dans `verlaufMeta`, et
+une action inventee retomberait sur son identifiant (assertion qui justifie la
+precedente). AMONT : le legacy n emet rien hors du vocabulaire commun, et le
+module dont on a copie la convention journalise toujours ses deux decisions.
+
+**ROUGE AVANT, contre `5c7cbbc`** :
+
+```
+AVANT | decisions qui journalisent: 0/4 | actions emises: 0
+APRES | decisions qui journalisent: 4/4 | actions emises: 6
+```
+
+### ⚠ CE BANC A ATTRAPE UNE FAUTE DE MON PROPRE INSTRUMENT
+
+Premiere version rouge sur `setStatus`. Cause : `App.jsx` contient **DEUX**
+`setStatus` (l autre pour les `antraege`, l. 4959) et **DEUX** `pruefen`
+(l. 6028). Mon extracteur prenait le premier venu et accusait un code juste.
+C est **P6 retourne contre moi** — sur quel objet mon geste a-t-il atterri ?
+Ancre desormais sur `waErhalten`, qui n existe que dans ce bloc.
+
+Et une seconde fois le meme reflexe a servi : mon premier differentiel donnait
+`AVANT = APRES`. Ce n etait pas le correctif qui manquait, c est que `HEAD`
+contenait deja le travail (emporte par un tick parallele). **La lecture etait
+fausse, pas le code** — refait contre la revision d avant.
+
+### CANDIDAT ETABLI, NON CONVERTI — un motif que personne n a tape
+
+`App.jsx:5543`, dans `setStatus` :
+
+```js
+if(st==="abgelehnt"&&!rec.motiv)rec.motiv="unleserlich / unvollständig";
+```
+
+Le dialogue `ablehnen` a ete corrige pour NE PLUS pre-remplir ce motif (« le
+prompt proposait unleserlich / unvollstaendig PRE-REMPLI : valider sans lire
+accusait le deposant d un defaut qu on n avait pas constate », faute n°27).
+Mais la voie du `<select>` l ecrit encore d office. Un salarie peut donc lire
+« ton LN est illisible » sans que personne l ait constate. **Meme faute que le
+n°27, cinquieme porte.** A convertir au prochain tick — non fait ici pour
+tenir la regle « un defaut par commit ».

@@ -171,7 +171,12 @@ TICK { # atomic unit. exactly ONE per wake.
        VERIFY the loaded chunk is index-<BUILD>.js. sw.js lies otherwise.
     i) RE-MEASURE on screen: the same unit, plus the neighbouring unit that
        passed (screen-level non-regression, not bench-level).
-    j) git commit — ONE defect per commit, French WITHOUT accents, ending
+    j) STAGE EXPLICIT PATHS, NEVER `git add -A`. On 17.08 an `add -A` swept
+       a concurrent tick's half-written `App.jsx` (+25) and its RED bench
+       into a commit meant to carry only the ledger — the repo sat red under
+       my name, on code I had neither written nor read. Run `git status
+       --short` first, then `git add <the files you touched>`.
+    j2) git commit — ONE defect per commit, French WITHOUT accents, ending
        with the Co-Authored-By trailer the harness prescribes, then git push
        IMMEDIATELY, same wake — an unpushed commit does not exist. NEVER
        advance with commits ahead of origin.
