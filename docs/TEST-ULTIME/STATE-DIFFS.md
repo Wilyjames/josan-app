@@ -23,3 +23,15 @@ ACTION : date 2026-08-11 ajoutée à 🎌 FEIERTAGE (build 0Ynp7eMY, n223 actif)
 AFTER : 69 lignes — chaque MA porte « 🎌 1 FEIERTAG » ; payés : T14-MA-B +144 (18 €/h), T4-MA-STORNO +120 (15 €/h), T14-MA-C +120 ; les 66 autres 0,00 € (pas de Grundlohn). Somme 1471,00 €.
 EXPECTED_CHANGES : toutes — Feiertagsvergütung pour tout MA à Satz (n°104, réglable par Vertragsart) ; un férié réel paie l'effectif.
 UNEXPECTED_CHANGES : aucune. Retrait de la date → BEFORE re-mesuré à l'identique (Somme 88,00 €).
+
+## TEST 48 · n229 — le régime ÜZ bascule (différentiel A → B), build `DiQc1xYb`, 17.08.2026
+
+BEFORE (régime « ÜZ ausbezahlt (+%) », T14-MA-B, 2026-08, Std 18, Soll 10) :
+Nachweis `UEZ – 25 % · 5 · 22,50 €`, Gesamt **355,79 €**, AZK Ist **10** / Aufbau **—** ;
+Lohn-Monat Zuschläge **85,78 €**, Brutto **355,78 €**, ligne détail « Überzeit (Monat) · 5:00 · ÜZ 25% 22,50 € » ;
+DATEV : ligne `8102;Überzeit (ÜZ);5.00;22.50` présente ; Somme du mois 443,78 €.
+ACTION : un seul geste — sélecteur ÜZ de la ligne T14-MA-B remis sur « Überstunden → AZK ».
+AFTER : Nachweis `UEZ – 25 % · —`, Gesamt **333,29 €**, AZK Ist **55** / Überschreitung 45 / **Aufbau +45** (journal : « Ist 55 h über Soll 10 h (Vertrag) », Saldo 0 → 45) ;
+Lohn-Monat Zuschläge **63,28 €**, Brutto **333,28 €**, plus aucune ligne ÜZ ; Somme du mois 421,28 €.
+EXPECTED_CHANGES : −22,50 € exactement aux deux bouts (la majoration cesse d'être due) et l'excédent repart au compte — « jamais les deux à la fois » (Wortlaut 46).
+UNEXPECTED_CHANGES : aucune sur les autres MA (T14-MA-C 0,00 € · T4-MA-STORNO 88,00 € inchangés aux deux états). **Écart d'un centime constaté et NON attribuable à ce geste** : Nachweis 355,79/333,29 contre Lohn-Monat 355,78/333,28 aux DEUX états — c'est le défaut n230, pas un effet de la bascule.

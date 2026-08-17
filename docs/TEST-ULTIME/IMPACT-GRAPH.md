@@ -118,6 +118,8 @@ Les moteurs de paie (`rateFor`, `berechneLohnMonat`, `kategorienLohn`,
 | `ecran.NachweisAZK` | écran | panneau AZK + champ Vormonat + journal | `NachweisTab.jsx` | ACTIF |
 | `sd.vertragStunden` | fait | volumes réglables (Bloc 12) — rétroactif sur mois NON clos (décision T47) | Stundenlöhne, tracé « vertragsvolumen geaendert » | ACTIF |
 | `ma.ueberzeit` | fait | régime ÜZ par MA (W46) | Stundenlöhne, tracé « ueberzeit-regel geaendert » | ACTIF |
+| `lohn.ueberzeitZuschlagFuer` | fonction | l'ÜZ payé d'un mois (`{stunden, prozent, summe}`) — autorité unique posée au n229 | `lib/lohn.js`, exportée | ACTIF |
+| `ecran.LohnMonatDetail` | écran | lignes dépliées du Lohn-Monat (module `LohnBereich#FragmentRow` + legacy `LohnMonatView`) — porte la ligne « Überzeit (Monat) » | les deux Lohn-Monat | ACTIF |
 
 | from | relation | to | preuve | dernier commit |
 |---|---|---|---|---|
@@ -128,3 +130,8 @@ Les moteurs de paie (`rateFor`, `berechneLohnMonat`, `kategorienLohn`,
 | `state:nachweis (merk)` | arrête la remontée de | `nachweis.azkVormonatAuto` | banc n227/n228 + prod (10 prime sur −72) | commit T47 |
 | `nachweis.azkMerkSchreiben` | écrit/détruit | `state:nachweis (merk)` + trace `azk_korrektur` au Verlauf | prod : « -72 → 10 », « -5 → automatisch (Kette) » | commit T47 |
 | `nachweis.azkVormonatAuto` (mois M−1) | fournit le Vormonat de | `ecran.NachweisAZK` (mois M) | charnière jouée aux deux bouts : Dez 7,5 = Aug NEU 7,5 | commit T47 |
+| `lohn.ueberzeitZuschlagFuer` (NŒUD NEUF, n229) | est lue par | `nachweis.nachweisMonat` (ligne UEZ) · `logic.berechneLohnMonat` (`A.uez`, `A.zuschlaege`) · `logic.maVerlauf` (période « monat » seule) · legacy `LohnMonatView` (+ export DATEV) | prod 17.08 : 22,50 € au Nachweis == 22,50 € au Lohn-Monat == ligne DATEV `8102;5.00;22.50` | commit T48 |
+| `ma.ueberzeit` (régime) | commande | `lohn.ueberzeitZuschlagFuer` (rend `null` hors « zuschlag ») | différentiel prod : zuschlag 85,78 € / azk 63,28 € au même instant | commit T48 |
+| `sd.vertragStunden` | fixe le seuil de | `lohn.ueberzeitZuschlagFuer` (`grundStunden − vertrag.stunden`) | prod : volume 10 → 5 h d'ÜZ sur 15 h payées | commit T48 |
+| `lohn.kategorienLohn` (heures de catégories payées) | entre dans le `grundStunden` de | `lohn.ueberzeitZuschlagFuer` | banc n229 KETTE (Urlaub payé → seuil 23 h, ÜZ 13 h) ; en prod le contrat Teilzeit ne payait pas les absences → seuil 15 h | commit T48 |
+| `lohn.zuschlaegeFuer` (euros NON arrondis par règle) | est arrondie **deux fois différemment** par | `nachweis.nachweisMonat` (par ligne, → 355,79 €) **vs** `lohn.lohnVoll`/`logic.berechneLohnMonat` (au total, → 355,78 €) | **ARÊTE DE DÉFAUT n230**, mesurée en prod le 17.08 ; à résoudre avant clôture du TEST 48 | ouvert |

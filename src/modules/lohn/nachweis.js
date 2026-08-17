@@ -20,7 +20,7 @@
 //  majoration ÜZ et ne va PAS au compte — jamais les deux à la fois.
 // ============================================================
 import { dayDate, isoDay } from "../../lib/dates.js";
-import { rateFor, zuschlaegeFuer, maByName, zusatzFuer, kategorienLohn, ZUSCHLAG_DEF } from "../../lib/lohn.js";
+import { rateFor, zuschlaegeFuer, maByName, zusatzFuer, kategorienLohn, ueberzeitZuschlagFuer, ZUSCHLAG_DEF } from "../../lib/lohn.js";
 import { funktionsCode, funktionsLabel, FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, zeitKategorie } from "../../lib/funktionen.js";
 import { vertragMitVolumen, vertragsart, zuschlaegeErlaubt, azkMonat, ueberzeitRegel } from "../../lib/vertrag.js";
 
@@ -309,11 +309,15 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   // va PAS au compte — l'AZK ne voit que les heures jusqu'au Soll. Régime
   // « azk » (défaut) : l'excédent part en Aufbau, la ligne ÜZ reste à zéro.
   const regel = ueberzeitRegel(ma);
-  const ueberzeitStd = vertrag && regel === "zuschlag"
-    ? Math.max(0, R2(grundStunden - vertrag.stunden)) : 0;
-  if (ueberzeitStd > 0) {
-    lohnkosten.zuschlaege.uez = { stunden: ueberzeitStd, prozent: saetze.uez,
-      summe: mitZuschlag ? R2(ueberzeitStd * grundsatz * saetze.uez / 100) : 0 };
+  // n°229 : LE calcul « l'excédent est payé à l'ÜZ » vit dans
+  // lib/lohn.js#ueberzeitZuschlagFuer — la porte de la paie (berechneLohnMonat
+  // et l'écran legacy) lit la MÊME fonction avec les MÊMES entrées. Avant, ce
+  // document annonçait 22,50 € que le Lohn-Monat/DATEV ne connaissait pas.
+  const uezRec = ueberzeitZuschlagFuer({ vertrag, regel, erlaubt: mitZuschlag,
+    grundStunden, satz: grundsatz, prozent: saetze.uez });
+  if (uezRec) {
+    lohnkosten.zuschlaege.uez = { stunden: uezRec.stunden, prozent: saetze.uez,
+      summe: uezRec.summe };
     // …et les totaux suivent la ligne qui vient de naître.
     const zulagenNeu = R2(Object.values(lohnkosten.funktionen).reduce((s, x) => s + x.summe, 0)
       + Object.values(lohnkosten.zuschlaege).reduce((s, x) => s + x.summe, 0));

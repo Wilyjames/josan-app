@@ -38,7 +38,7 @@ import MaSearch from "../components/MaSearch.jsx";
 import { faul } from "../components/FaulerBildschirm.jsx";
 import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataUrl } from "../lib/files.js";
 import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, DISPO_ALLOW, startAnsicht, darfSchreiben, DARF_RECHTE_AENDERN, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe } from "../lib/roles.js";
-import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, normSd, isSakraFn, netMinutes, maByName, rateFor, zusatzFuer, kategorienLohn } from "../lib/lohn.js";
+import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, normSd, isSakraFn, netMinutes, maByName, rateFor, zusatzFuer, kategorienLohn, ueberzeitZuschlagFuer } from "../lib/lohn.js";
 // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
 // dans son module, lisible par un test sans DOM.
 import { mitarbeiterEntfernen } from "../lib/stammdaten.js";
@@ -95,7 +95,7 @@ import AdressenErfassen from "../modules/einsatzsteuerung/components/AdressenErf
 import { saatSichtbar } from "../modules/einsatzsteuerung/saat.js";
 import { seedeDemoFahrgemeinschaft } from "../modules/fahrgemeinschaft/repository.js";
 import { seedeDemoBuero } from "../modules/lohn/buero.js";
-import { vmaRegel, kategorienAusDaten, kategorienVerlauf } from "../modules/lohn/nachweis.js";
+import { vmaRegel, kategorienAusDaten, kategorienVerlauf, nachweisSaetze } from "../modules/lohn/nachweis.js";
 import { KATEGORIE_LOHNART } from "../modules/lohn/logic.js";
 import { kostenJeKopf } from "../modules/unterkunft/logic.js";
 import { seedeDemoLnKlaerung } from "../modules/ln/klaerung.js";
@@ -111,7 +111,7 @@ import { seedeDemoAnschlaege, anschlaegeRepository } from "../modules/anschlaege
 import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, keinMaterialAusgang, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, useMaterial, seedeDemoMaterial, lagerInventar, inventarRadar, inventarKennzahlen, MAT_KATEGORIEN, MAT_LAGER, artikelLager, matLagerIcon, matKategorieLabel, MaterialWaechter, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben, DRAUSSEN_STATUS, normName, mengeZahl } from "../modules/material/index.js";
 import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen } from "../lib/geld.js";
 import { baustellenLoeschplan, baustelleSidecarsLoeschen } from "../lib/baustelleCascade.js";
-import { VERTRAGSARTEN, STEUERKLASSEN, steuerklasseLabel, UEBERZEIT_REGELN, ueberzeitRegelLabel } from "../lib/vertrag.js";
+import { VERTRAGSARTEN, STEUERKLASSEN, steuerklasseLabel, UEBERZEIT_REGELN, ueberzeitRegelLabel, vertragMitVolumen, ueberzeitRegel, zuschlaegeErlaubt } from "../lib/vertrag.js";
 // Bloc 6 (Wortlaut 41/42) : les deux interrupteurs du master.
 import { setGlobalDemo, kuerzlichGeschrieben } from "../lib/storage.js";
 import { globalDemoStatus } from "../modules/demo/global.js";
@@ -6690,6 +6690,17 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
       if(!kl.stunden&&!Object.keys(kl.je).length)continue;
       const A=m[ma.name]=m[ma.name]||{count:0,net:0,grund:0,zu:0,brutto:0,noRate:0,rows:[]};
       A.katStunden=kl.stunden;A.katBetrag=kl.betrag;A.katJe=kl.je;A.brutto+=kl.betrag;}
+    // n229 : regime « UZ ausbezahlt (+%) » — meme regle, meme fonction que le
+    // module (lib/lohn.js#ueberzeitZuschlagFuer). Sans ce bloc, cet ecran et
+    // SES exports CSV/DATEV taisaient la majoration que le Nachweis promettait.
+    {const uezProz=nachweisSaetze(sd).uez;const R2c=(x)=>Math.round(x*100)/100;
+    for(const[n,A]of Object.entries(m)){const ma=maByName(sd,n);if(!ma||!ma.id)continue;
+      const eStd=(A.rows||[]).reduce((s,r)=>s+R2c(r.L.net/60),0);
+      const uez=ueberzeitZuschlagFuer({vertrag:vertragMitVolumen(ma,sd),regel:ueberzeitRegel(ma),
+        erlaubt:zuschlaegeErlaubt(ma),grundStunden:R2c(R2c(eStd)+(A.katStunden||0)),
+        satz:Number((sd.loehne?.[ma.id]||{}).std||0),prozent:uezProz});
+      if(!uez||!(uez.summe>0))continue;
+      A.uez=uez;A.zu+=uez.summe;A.brutto+=uez.summe;}}
     return m;},[list,sd,ist,antraege,vwLohn,mk,all]);
   const tot=Object.values(rows).reduce((s,v)=>({net:s.net+v.net,grund:s.grund+v.grund,zu:s.zu+v.zu,brutto:s.brutto+v.brutto,count:s.count+v.count}),{net:0,grund:0,zu:0,brutto:0,count:0});
   const abM=lohnAb[mk]||{};
@@ -6741,7 +6752,10 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
       Object.entries(v.katJe||{}).forEach(([kid,k])=>{
         if(!KATEGORIE_LOHNART[kid]||!(k&&k.summe>0))return;
         out+=[esc(pnr),esc(n),stkl,mk,KATEGORIE_LOHNART[kid],esc(k.kuerzel),k.stunden.toFixed(2),k.summe.toFixed(2)].join(";")+"\n";});
-      Object.entries(zAgg).forEach(([zn,zv])=>{out+=[esc(pnr),esc(n),stkl,mk,laFor(zn),esc(zn),zv.h.toFixed(2),zv.eur.toFixed(2)].join(";")+"\n";});});
+      Object.entries(zAgg).forEach(([zn,zv])=>{out+=[esc(pnr),esc(n),stkl,mk,laFor(zn),esc(zn),zv.h.toFixed(2),zv.eur.toFixed(2)].join(";")+"\n";});
+      // n229 : l'UZ mensuel (regime « ausbezahlt ») sort par la meme porte,
+      // sous sa Lohnart — comme chaque autre Zuschlag-Art.
+      if(v.uez&&v.uez.summe>0)out+=[esc(pnr),esc(n),stkl,mk,laFor("Überzeit (ÜZ)"),esc("Überzeit (ÜZ)"),v.uez.stunden.toFixed(2),v.uez.summe.toFixed(2)].join(";")+"\n";});
     downloadText("Josan_DATEV_Lohn_"+mk+".csv",out,"text/csv");toast(tt("DATEV-Export erstellt"));};
   // MA-Verlauf: Wochen + Monat des gewählten MA
   const maAll=all.filter(e=>e.name===selMa);
@@ -6822,6 +6836,14 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
             <td className="r fns">{r.L.rate?euro(r.L.grund):tt("kein Satz")}</td>
             <td className="r fns">{r.L.zu.list.map(z=>`${z.name.split(" ")[0]} ${euro(z.eur)}`).join(" · ")||"–"}</td>
             <td className="r fns">{euro(r.L.total)}</td><td/><td/></tr>))}
+          {/* n229 : l'UZ est un fait du MOIS (excedent au-dela du volume du
+              contrat) — sans cette ligne, la colonne Zuschlaege du parent dit
+              plus que la somme des lignes deroulees. */}
+          {open[n]&&v.uez&&(<tr className="lm-det">
+            <td className="fns" style={{paddingLeft:22}}>{tt("Überzeit (Monat)")} · {tt("über Vertragsvolumen")}</td>
+            <td/><td className="r fns">{fmtH(Math.round(v.uez.stunden*60))}</td><td/>
+            <td className="r fns">{`ÜZ ${v.uez.prozent}% ${euro(v.uez.summe)}`}</td>
+            <td className="r fns">{euro(v.uez.summe)}</td><td/><td/></tr>)}
         </React.Fragment>);})}
         <tr className="totrow2"><td className="b">{tt("Summe")}</td><td className="r b">{tot.count}</td>
           <td className="r b">{fmtH(tot.net)}</td><td className="r b">{euro(tot.grund)}</td>

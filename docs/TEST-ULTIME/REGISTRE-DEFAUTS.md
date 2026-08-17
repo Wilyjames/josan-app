@@ -152,6 +152,8 @@ defaut. Detail, cause, balayage et re-mesure : `docs/TEST-ULTIME/SZENARIEN.md`
 | n226 | die regeln aenderten sich ohne zeugen |
 | n227 | das konto bewegte sich ohne einen menschen |
 | n228 | die korrektur hatte keinen rueckweg |
+| n229 | die ueberzeit erreichte nie die lohntuer |
+| n230 | der stundenzettel und die lohntuer nennen nicht denselben euro (OUVERT — TEST 48) |
 
 ## Retractes (I14 — erreurs de MESURE, pas de l app)
 

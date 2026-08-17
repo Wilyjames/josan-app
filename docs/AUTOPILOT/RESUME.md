@@ -1,40 +1,46 @@
 PROTOCOL=v6
 PHASE=P1 (TESTS 1..100, ordre strict)
-CURSOR=TEST 48 — ZUSCHLÄGE (prochain à jouer ; TEST 47 CLOS).
-  L'INDEX DES VERDICTS de docs/TEST-ULTIME/SZENARIEN.md fait foi.
-STATUS=TICK CLOS, 17.08.2026.
-LAST_CLOSED=TEST 47 (PASS-JOUÉ, n227+n228 corrigés/re-mesurés).
-  n227 : le compte AZK bougeait sur des mois SANS saisie humaine (Feiertage
-  auto-générés : −192 h fantômes) et le journal ne parcourait pas les mêmes
-  mois que la chaîne (panneau −192→−224,5 vs journal 0→−32,5). Autorité
-  unique posée dans nachweisMonat (azk `nichtGefuehrt`), 4 lecteurs alignés.
-  n228 : vider le champ Vormonat écrivait un 0 MANUEL sans retour possible ;
-  désormais champ vidé au blur = mémo détruit + « wieder automatisch
-  (Kette) » tracé ; un 0 tapé reste un 0 voulu. Re-mesuré différentiel
-  A→B→A sur build Ct3T4wQJ. DÉCISION : rétroactivité du volume sur mois
-  NON clos = design assumé (l'écran l'annonce) — verrou à juger au TEST 53.
-NEXT_DEFECT=n229
-LAST_COMMIT=voir git log — commit de clôture du tick T47
-LAST_BUILD=index-Ct3T4wQJ.js (chunk lu dans le DOM en prod après deploy)
+CURSOR=TEST 48 — ZUSCHLÄGE, **encore OUVERT**. L'INDEX DES VERDICTS de
+  docs/TEST-ULTIME/SZENARIEN.md fait foi (ligne 48 = OUVERT).
+STATUS=TICK CLOS, 17.08.2026 — tick d'ADOPTION (le tick précédent avait été
+  tué par la limite d'usage après le deploy, avant tout ledger).
+LAST_CLOSED=TEST 47. Au TEST 48 : n229 CLOS (PASS-JOUÉ, re-mesuré ce tick).
+  n229 : le régime « ÜZ ausbezahlt » privait le compte SANS jamais payer la
+  majoration — le Nachweis annonçait « ÜZ 25 % · 5 h · 22,50 € », l'écran de
+  paie, le CSV, le DATEV, le PDF ne la connaissaient pas. Autorité unique
+  posée `lib/lohn.js#ueberzeitZuschlagFuer`, lue par nachweisMonat +
+  berechneLohnMonat + maVerlauf(mois) + legacy LohnMonatView(+DATEV).
+  Re-mesuré en prod : 22,50 € aux trois surfaces, ligne DATEV
+  `8102;Überzeit (ÜZ);5.00;22.50`, différentiel azk → −22,50 € et Aufbau +45.
+NEXT_DEFECT=n230 (déjà mesuré, NON corrigé — voir ci-dessous), puis n231.
+LAST_COMMIT=voir git log — commit d'adoption du tick T48-n229
+LAST_BUILD=index-DiQc1xYb.js (chunk relu dans le DOM en prod ce tick)
 AUTH_STATE=AUTHENTIFIÉ (profil navigateur persistant), Administrator.
   « Profil wählen » = choix de profil, pas une déconnexion. Le serveur
-  navigateur perd parfois la page (about:blank) → re-naviguer + 2,5 s.
-  ⚠ Verlauf : le champ « Person … » N'est PAS la recherche — le vrai champ
-  est « Suchen (Aktion, Grund, Bezug) … » (piège du 17.08).
+  navigateur a redémarré une fois ce tick (« Browser is already in use » →
+  about:blank) : re-naviguer, la session Josan survit, les écritures déjà
+  faites étaient persistées.
+  ⚠ Verlauf : le vrai champ de recherche est « Suchen (Aktion, Grund,
+  Bezug) … », pas « Person … » (piège du 17.08).
 OPEN_RESERVES=TEST 11 · TEST 12 · TEST 16 (state:qualis vide) · TEST 23
   (toast 2600 ms) · TEST 24 (matériel jour NON annulé) · TEST 8 · TEST 10 ·
-  TEST 15 (FG sans adresse) · TEST 46 (7× urlaub:false pré-trace : donnée
-  réelle, décision métier à Wilfrid)
+  TEST 15 (FG sans adresse) · TEST 46 (7× urlaub:false pré-trace)
 REOPENED_CHAINS=aucune (phase 2 non entamée)
 REOPENED_AXES=aucun (phase 3 non entamée)
-OPEN_RETESTS=aucun OPEN. T45/T46 revalidés VALID au tick T47 (azkMonat et
-  les moteurs d'argent INCHANGÉS ; voisins re-joués : Nachweis sol +
-  Lohn-Monat 88,00 €). ⚠ chiffres Vormonat du ledger T46 (−192/−222)
-  PÉRIMÉS par n227 — les Soll/Ist/Abbau du mois tenu restent exacts.
+OPEN_RETESTS=aucun OPEN. T44/T45/T46/T47 revalidés VALID ce tick (rateFor,
+  zusatzFuer, kategorienLohn, azkMonat INCHANGÉS ; sol re-joué : Lohn-Monat
+  `2× ohne Satz · 15:00 · 0,00 €`, Somme 88,00 €).
 STALE_PASSES=aucun.
-FLAKY_BLOCKERS=aucun. 4ᵉ occurrence famille charge (1 timeout kollision-cas
-  sous 486 fichiers, 7/7 vert seul) — FLAKY.md.
-NEXT_ACTION=jouer TEST 48 (ZUSCHLÄGE : nuit, dimanche, férié, cumuls — et
-  « une règle modifiée ne réécrit PAS les mois clos »). Lire VERBATIM.
-  Matériel : zuschlaegeFuer, ZuschlagConfig (règles+feiertage, tracé n226),
-  module abschluss (schnappschuss/Abweichung) pour la clause « mois clos ».
+FLAKY_BLOCKERS=aucun. La capture `t48-e2` du tick tué est BLANCHE (canevas
+  défaillant) — refaite ce tick sous `t48-e2b`. Un nom de fichier ne prouve
+  rien : ne jamais clore sur une capture non relue.
+NEXT_ACTION=corriger **n230** puis clore le TEST 48. n230 : le Stundenzettel
+  et le DATEV disent 355,79 €, l'écran de paie/CSV/PDF/Excel disent
+  355,78 € — `lib/lohn.js#zuschlaegeFuer` rend des euros NON arrondis ;
+  `nachweisMonat` arrondit par ligne puis additionne, `lohnVoll` additionne
+  puis arrondit. Poser UN arrondi (au centime, par ligne d'argent — c'est
+  ce que paient DATEV et le Stundenzettel), banc n230 UNIT+KETTE, puis
+  REJOUER la clause F du TEST 48 : mois clos → photo intacte pendant qu'une
+  règle change, écart NOMMÉ (les captures f1/f2 montrent le calcul vivant,
+  PAS le bloc Monatsabschluss — la moitié de la preuve manque). Le mois
+  d'août est actuellement OUVERT (« 16 OFFEN »).

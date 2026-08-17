@@ -204,3 +204,38 @@ export function kategorienLohn(sd,ma,kategorien=[]){
     if(bez){rec.summe=R2(rec.summe+std*satz);stunden=R2(stunden+std);betrag=R2(betrag+std*satz);}
   }
   return{stunden,betrag,satz,je};}
+
+// ============================================================
+//  TEST 48 · DEFAUT n°229 — LE RÉGIME « ÜZ AUSBEZAHLT » PRIVAIT LE COMPTE
+//  SANS JAMAIS PAYER LA MAJORATION.
+//
+//  Mesuré en production le 17.08 (T14-MA-B, 2026-08, Std 18, Teilzeit 80 h
+//  → volume 10, régime « ÜZ ausbezahlt (+%) ») : le Nachweis affiche la
+//  ligne « ÜZ – 25 % · 5 h · 22,50 € » et Gesamt 482,35 € ; l'AZK est bien
+//  plafonné au Soll (l'excédent ne va PAS au compte — Wortlaut 46 tenu de ce
+//  côté) ; mais le Lohn-Monat — l'écran d'où partent CSV, DATEV, PDF et
+//  Excel — affiche 459,84 €. Les 22,50 € promis par le régime n'atteignaient
+//  jamais le Steuerberater : le Mitarbeiter perdait le compte ET la
+//  majoration. Même famille que le n°224 (« payé par cet écran, jamais sorti
+//  par la porte ») : une valeur que personne ne lit.
+//
+//  Wortlaut 46 : « Zuschlag » — les heures au-delà du contrat sont PAYÉES
+//  avec la majoration ÜZ (25 %, taux réglable) et ne vont PAS au compte —
+//  jamais les deux à la fois.
+//
+//  LA règle vit ICI, une fois : le Nachweis ET les deux portes de paie
+//  (module berechneLohnMonat, écran legacy) la lisent. `grundStunden` =
+//  toutes les heures PAYÉES du mois (Einsätze + catégories payées), le même
+//  total que le panneau Lohnkosten. `erlaubt` = zuschlaegeErlaubt (un
+//  contrat « ohne Zuschläge » documente les heures mais ne majore jamais,
+//  Cahier §6) — la ligne existe alors à 0 €, comme au Nachweis.
+// ============================================================
+/** L'ÜZ payé d'un mois : `{ stunden, prozent, summe }` ou `null` quand le
+ *  régime n'est pas « zuschlag », sans contrat, ou sans dépassement. */
+export function ueberzeitZuschlagFuer({vertrag,regel,erlaubt=true,grundStunden,satz,prozent}){
+  const R2=(x)=>Math.round(x*100)/100;
+  if(!vertrag||regel!=="zuschlag")return null;
+  const stunden=Math.max(0,R2((+grundStunden||0)-(+vertrag.stunden||0)));
+  if(!(stunden>0))return null;
+  const summe=erlaubt?R2(stunden*(+satz||0)*(+prozent||0)/100):0;
+  return{stunden,prozent:+prozent||0,summe};}

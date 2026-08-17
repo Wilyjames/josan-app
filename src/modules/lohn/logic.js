@@ -22,7 +22,9 @@
 //  fonctions. Miroir des règles serveur (lohn_saetze / arbeitszeiten /
 //  lohn_abrechnungen, PLAN-V2 §2.7).
 // ============================================================
-import { lohnVoll, zuschlaegeFuer, statusWirkung, maByName, kategorienLohn, ZUSCHLAG_DEF } from "../../lib/lohn.js";
+import { lohnVoll, zuschlaegeFuer, statusWirkung, maByName, kategorienLohn, ueberzeitZuschlagFuer, ZUSCHLAG_DEF } from "../../lib/lohn.js";
+import { vertragMitVolumen, ueberzeitRegel, zuschlaegeErlaubt } from "../../lib/vertrag.js";
+import { nachweisSaetze } from "./nachweis.js";
 import { isoDay, dateLabel, monthKey, monthLabel, isoWeek } from "../../lib/dates.js";
 import { wochenStatus } from "../bestaetigung/logic.js";
 
@@ -191,7 +193,7 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
     name, maId: (maByName(sd || {}, name) || {}).id || null,
     count: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0,
     ohneSatz: 0, ausfallMin: 0, istCount: 0, zuschlaege: {}, rows: [],
-    katStunden: 0, katBetrag: 0, katJe: {},
+    katStunden: 0, katBetrag: 0, katJe: {}, einsatzStd: 0,
   });
   for (const e of einsaetze) {
     if (!e || !e.date) continue;
@@ -201,6 +203,10 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
     const A = map[e.name] || (map[e.name] = neuA(e.name));
     A.count += 1;
     A.netMin += L.netMin;
+    // n°229 : les heures en DÉCIMAL, arrondies par ligne PUIS sommées —
+    // exactement le chemin du Nachweis (z.std = H(net)), pour que les deux
+    // « grundStunden » soient le même nombre.
+    A.einsatzStd += rund2(L.netMin / 60);
     A.grund += L.grund;
     A.zuschlagSum += L.zuschlaege.sum;
     A.brutto += L.brutto;
@@ -224,6 +230,32 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
       A.katJe = kl.je;                       // détail par catégorie (aussi non payées)
       A.brutto += kl.betrag;
     }
+  }
+  // n°229 : régime « ÜZ ausbezahlt (+%) » (Wortlaut 46) — l'excédent des
+  // heures PAYÉES au-delà du volume du contrat sort ENFIN par cette porte.
+  // Mesuré le 17.08 : le Nachweis payait ÜZ 22,50 € que CSV/DATEV/PDF ne
+  // voyaient jamais. Même fonction que le Nachweis
+  // (lib/lohn.js#ueberzeitZuschlagFuer), mêmes entrées ; rangé dans
+  // `A.zuschlaege`, la ligne voyage d'elle-même vers DATEV (Lohnart), CSV
+  // (colonne Zuschlaege), Brutto et le Monatsabschluss. Une ligne d'argent à
+  // 0 € (contrat « ohne Zuschläge », pas de Satz) n'entre pas — la doctrine
+  // du fichier DATEV relu : pas de bruit.
+  const uezProzent = nachweisSaetze(sd || {}).uez;
+  for (const A of Object.values(map)) {
+    const ma = maByName(sd || {}, A.name);
+    if (!ma || !ma.id) continue;
+    const uez = ueberzeitZuschlagFuer({
+      vertrag: vertragMitVolumen(ma, sd), regel: ueberzeitRegel(ma),
+      erlaubt: zuschlaegeErlaubt(ma),
+      grundStunden: rund2(rund2(A.einsatzStd) + (A.katStunden || 0)),
+      satz: Number((((sd || {}).loehne || {})[ma.id] || {}).std || 0),
+      prozent: uezProzent,
+    });
+    if (!uez || !(uez.summe > 0)) continue;
+    A.uez = uez;
+    A.zuschlagSum += uez.summe;
+    A.brutto += uez.summe;
+    A.zuschlaege["Überzeit (ÜZ)"] = { name: "Überzeit (ÜZ)", h: uez.stunden, eur: uez.summe };
   }
   const rows = Object.values(map)
     .map((A) => ({ ...A, bruttoGerundet: rundeBetrag(A.brutto, K.rundung) }))
@@ -268,9 +300,10 @@ export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode 
     if (key == null) continue;
     const L = lohnEinsatz(sd, K, e, ist[e.id]);
     const g = groups[key] || (groups[key] = {
-      key, titel: periodenTitel(key, periode), n: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0,
+      key, titel: periodenTitel(key, periode), n: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0, einsatzStd: 0,
     });
     g.n += 1; g.netMin += L.netMin; g.grund += L.grund; g.zuschlagSum += L.zuschlaege.sum; g.brutto += L.brutto;
+    g.einsatzStd += rund2(L.netMin / 60); // n°229 : même chemin d'heures que le Lohn-Monat
   }
   // n°225 : les catégories payées (UP/Krank/Urlaub/Feiertag — n°64/n°104)
   // entrent AUSSI dans le Verlauf, groupées par la MÊME clé de période que
@@ -298,6 +331,29 @@ export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode 
       });
       g.katStunden = kl.stunden; g.katBetrag = kl.betrag; g.katJe = kl.je;
       g.brutto += kl.betrag;
+    }
+  }
+  // n°229 : l'ÜZ est un fait MENSUEL — le Soll du contrat est un volume par
+  // mois. Il n'existe donc que pour la période « monat » (n°225 : le Verlauf
+  // d'un mois doit dire le MÊME Brutto que le Lohn-Monat) ; une journée ou
+  // une semaine ne peut pas juger un seuil qu'elle ne contient pas.
+  if (periode === "monat") {
+    const ma = maByName(sd || {}, name);
+    if (ma && ma.id) {
+      const uezProzent = nachweisSaetze(sd || {}).uez;
+      for (const g of Object.values(groups)) {
+        const uez = ueberzeitZuschlagFuer({
+          vertrag: vertragMitVolumen(ma, sd), regel: ueberzeitRegel(ma),
+          erlaubt: zuschlaegeErlaubt(ma),
+          grundStunden: rund2(rund2(g.einsatzStd || 0) + (g.katStunden || 0)),
+          satz: Number((((sd || {}).loehne || {})[ma.id] || {}).std || 0),
+          prozent: uezProzent,
+        });
+        if (!uez || !(uez.summe > 0)) continue;
+        g.uez = uez;
+        g.zuschlagSum += uez.summe;
+        g.brutto += uez.summe;
+      }
     }
   }
   const rows = Object.values(groups)

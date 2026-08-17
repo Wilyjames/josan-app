@@ -69,7 +69,8 @@ nommés sont corrigés/re-mesurés, les réserves sont écrites avec leur motif.
 | 45 | **CLOS** (PASS-JOUÉ) ⟵ *n225 corrigé/re-mesuré le 17.08 : Verlauf = Lohn-Monat = 855,00 €* | n223 ✔, n224 ✔, n225 ✔ | écart URLAUB décoché des 7 contrats non-Vollzeit : pré-existant, constaté, pas touché |
 | 46 | **CLOS** (PASS-JOUÉ) | n226 ✔ | les 7 surcharges `urlaub:false` (données réelles, antérieures à la trace) : constatées, laissées telles quelles — décision métier à Wilfrid |
 | 47 | **CLOS** (PASS-JOUÉ) | n227 ✔, n228 ✔ | rétroactivité du volume sur les mois NON clos = design assumé (l'écran l'annonce) — le verrou des mois clos se juge au TEST 53 |
-| 48..100 | *non entamés* | | |
+| 48 | **OUVERT** — A→F joués en production, **n229 corrigé/re-mesuré** ; reste **n230** (l'écart d'un centime entre le Stundenzettel et la porte de paie) à corriger avant clôture | n229 ✔, n230 ⏳ | — |
+| 49..100 | *non entamés* | | |
 
 **CE QUE CETTE TABLE A TROUVÉ.** La campagne se croyait au TEST 43. Elle est en
 réalité au **TEST 15** : deux TESTs ont été dépassés sans que leur dernière
@@ -12176,3 +12177,159 @@ au-delà du Soll, le retrait reprend le manque réel, le solde se signe et
 se signale, le report court de mois en mois sans invention — et plus
 rien ne bouge sans un fait humain. Défauts : n227 ✔, n228 ✔ (corrigés,
 re-mesurés en différentiel).
+
+---
+
+## TEST 48 — ZUSCHLÄGE — **OUVERT** (A–F joués · n229 ✔ · n230 ⏳) · 2026-08-17
+
+**Wortlaut (verbatim, TEST-ULTIME-COMPLET.md:783).** « Teste les majorations :
+nuit, dimanche, férié, cumuls. Vérifie qu'une règle modifiée **ne réécrit pas
+les mois clos**. »
+
+**TICK D'ADOPTION.** Le tick précédent a été tué par le superviseur (limite
+d'usage) APRÈS avoir écrit le correctif n229, son banc, le build `DiQc1xYb`
+et le déploiement — mais AVANT d'écrire une seule ligne de ledger. Ce tick
+adopte ce travail (RÈGLE D'ADOPTION v6) : diff relu, banc relu, pipeline
+re-vérifiée, et surtout **la re-mesure de production REJOUÉE** — la capture
+`t48-e2` laissée par le tick tué est **blanche** (canevas de capture
+défaillant, piège connu). Une preuve illisible ne prouve rien.
+
+### Ce qui était déjà joué (captures du tick interrompu)
+
+| clause | mesure | capture |
+|---|---|---|
+| nuit + dimanche sur une MÊME Schicht (cumul) | `So 23.08.26 · P-TEST48-ZUSCHLAG · 100 SI · 18:00–02:00 · 7:30` → Grundlohn 135,00 € · **Nachtzuschlag 12,66 € · Sonntagszuschlag 50,63 €** · Einsatz 198,28 € ; mois : Zuschläge 63,28 €, Brutto 621,28 € | `t48-c1` |
+| cumul TRIPLE (SZ + NZ + FZ) | Zuschläge **189,84 €** · Brutto 747,84 € · Brutto gesamt 835,84 € | `t48-d1` |
+| mois CLOS → photo | Abschluss pris à **547,84 €** (T14-MA-B 459,84 € dont 189,84 € de Zuschläge) | `t48-f1` |
+| règle SZ portée à 100 % après la clôture | le calcul VIVANT bouge (Zuschläge **240,47 €**, Brutto 510,47 €, gesamt 598,47 €, le Prüfassistent annonce « Zuschläge 47 % vom Brutto ») | `t48-f2` |
+
+⚠ **CE QUI RESTE À REPROUVER À L'ÉCRAN** : que la PHOTO du mois clos, elle,
+n'ait pas bougé (547,84 €) et que l'écart soit NOMMÉ. Les deux captures F
+montrent le calcul vivant, pas le bloc Monatsabschluss. Le nom de fichier
+l'affirme ; un nom de fichier n'est pas une mesure. Le mois d'août est
+d'ailleurs **ouvert** à cette heure (« 16 OFFEN · 🔒 Trotzdem schließen ») —
+la clause sera rejouée avec n230.
+
+### DÉFAUT n°229 — LE RÉGIME « ÜZ AUSBEZAHLT » PRIVAIT LE COMPTE SANS JAMAIS PAYER LA MAJORATION — ✔ CORRIGÉ, RE-MESURÉ CE TICK
+
+**Le fait.** Wortlaut 46 : « les heures au-delà du contrat sont PAYÉES avec la
+majoration ÜZ et ne vont PAS au compte — jamais les deux à la fois ». Le
+Nachweis tenait la moitié du marché : il affichait la ligne ÜZ et plafonnait
+l'AZK. La paie, elle, ne connaissait pas cette ligne. Le Mitarbeiter perdait
+**le compte ET la majoration**. Famille **(ii) une valeur que personne ne
+lit** — la forme exacte du n°224 (« payé par cet écran, jamais sorti par la
+porte »).
+
+**Correctif.** LA règle vit une fois, dans `lib/lohn.js#ueberzeitZuschlagFuer`
+(`{stunden, prozent, summe}` ou `null`). Trois lecteurs la lisent avec les
+MÊMES entrées : `nachweis.js#nachweisMonat`, `modules/lohn/logic.js`
+(`berechneLohnMonat` + `maVerlauf`, période « monat » seulement — un seuil
+mensuel ne se juge pas dans une semaine) et l'écran legacy `LohnMonatView`
+(+ sa sortie DATEV). `grundStunden` = heures PAYÉES du mois (Einsätze
+arrondis par ligne PUIS sommés, comme le Nachweis, + catégories payées) ;
+`erlaubt=false` (contrat « ohne Zuschläge », Cahier §6) laisse la ligne à
+0 € au lieu de la supprimer. Une ligne d'argent à 0 € n'entre pas au DATEV
+(doctrine du fichier relu au n°224 : pas de bruit).
+
+**Balayage de famille.** Toutes les surfaces qui portent un Zuschlag ont été
+suivies : Lohn-Monat module + legacy, lignes de détail dépliées (sans quoi la
+colonne Zuschläge dirait 22,50 € de plus que la somme de ses lignes), CSV,
+DATEV, Brutto, Auszahlung, Verlauf, Monatsabschluss. Les six langues de
+l'i18n ont reçu les deux chaînes neuves (« Überzeit (Monat) », « über
+Vertragsvolumen »).
+
+**Banc** `src/modules/lohn/__tests__/n229-die-ueberzeit-erreichte-nie-die-lohntuer.test.js`
+— UNIT (4 cas : dépassement / régime azk / pas de dépassement / « ohne
+Zuschläge » à 0 €) ; KETTE (6 cas) : `berechneLohnMonat` porte la ligne,
+`nachweisMonat` dit le MÊME argent et garde l'AZK plafonné, `datevZeilen` et
+`csvMonat` sortent la majoration, `maVerlauf` monat == Lohn-Monat / woche
+sans ÜZ, les catégories payées comptent dans le seuil, et un DIFFÉRENTIEL
+régime « azk » où la ligne disparaît et le compte reprend l'excédent. Valeurs
+attendues déduites des RÉGLAGES (18 €/h, 25 %, Soll 10), jamais du code.
+
+**RE-MESURE EN PRODUCTION (ce tick, build `index-DiQc1xYb.js` lu dans le DOM).**
+Sonde posée puis rendue : T14-MA-B · Std 18 · Vertrag Teilzeit 80 h · volume
+teilzeit_80 = 10 h · régime « ÜZ ausbezahlt (+%) ».
+
+*Amont — Nachweis (Stundenzettel) :* `Stand – Arbeitsvertrag: Teilzeit 80 h →
+10 h` · Grundlohn 15 Std. · **UEZ – 25 % · 5 · 22,50 €** · NZ – 25 % · 2,81 ·
+12,66 € · SZ – 50 % · 5,63 · 50,63 € · **Lohnkosten-Gesamt 355,79 €** ·
+AZK : Soll 10 / Ist **10** / Überschreitung 0 / Aufbau **—** (plafonné : payé
+ici, donc PAS au compte).
+
+*Aval — Lohn-Monat (module) :* T14-MA-B · 2 Einsätze · 15:00 · Grundlohn
+270,00 € · Zuschläge **85,78 €** · Brutto **355,78 €**, et la ligne de détail
+neuve **« Überzeit (Monat) · über Vertragsvolumen · 5:00 · ÜZ 25% 22,50 € ·
+22,50 € »** — les trois lignes dépliées (135,00 + 198,28 + 22,50) font
+exactement le Brutto. Capture `t48-e2b`.
+
+*La porte du Steuerberater :* fichier DATEV téléchargé et relu sur disque —
+`3r9br6e;T14-MA-B;;2026-08;8102;Überzeit (ÜZ);5.00;22.50`. C'est très
+exactement la ligne qui n'existait pas.
+
+*DIFFÉRENTIEL A → B :* régime remis sur « Überstunden → AZK » sans rien
+changer d'autre → Lohn-Monat Zuschläge **63,28 €**, Brutto **333,28 €** (ligne
+ÜZ disparue, −22,50 € exacts) ; Nachweis `UEZ – 25 % · —`, Gesamt 333,29 € ;
+et le compte reprend la main : Ist 55 / Soll 10 / **Aufbau +45** avec son
+entrée de journal « Ist 55 h über Soll 10 h (Vertrag) ». Les deux régimes ne
+paient jamais deux fois.
+
+**Pipeline (tick interrompu, re-vérifiée ici).** eslint 0 · vitest complet
+**487 fichiers / 7580 tests verts** · build ✓ `DiQc1xYb` · deploy ✓ ·
+chunk `index-DiQc1xYb.js` relu dans le DOM ce tick.
+
+### DÉFAUT n°230 — LE STUNDENZETTEL ET LA PORTE DE PAIE NE DISENT PAS LE MÊME EURO — ⏳ OUVERT
+
+**Le fait, mesuré ce tick sur la MÊME sonde, au MÊME instant, même build :**
+
+| surface | ce qu'elle dit | qui la lit |
+|---|---|---|
+| Nachweis / Stundenzettel | **355,79 €** | le Mitarbeiter |
+| DATEV `Josan_DATEV_Lohn_2026-08.csv` (somme des Lohnarten 270.00 + 12.66 + 50.63 + 22.50) | **355,79 €** | le Steuerberater, ligne par ligne |
+| Lohn-Monat à l'écran · CSV `Brutto`/`Auszahlung` · PDF · Excel | **355,78 €** | ce qui est effectivement versé |
+
+Un centime. Sans le cumul de deux Zuschläge il ne se voit pas ; le TEST 48
+existe précisément pour les cumuls. Le même écart existait AVANT n229
+(333,29 contre 333,28) — n229 ne l'a pas créé, il l'a rendu visible.
+
+**Cause probable (à prouver au prochain tick).** `lib/lohn.js#zuschlaegeFuer`
+rend des euros **non arrondis** par règle (`h*rate*proz/100`) et un `sum`
+brut. `nachweisMonat` arrondit CHAQUE ligne au centime puis additionne (12,66
++ 50,63) ; `lohnVoll`/`berechneLohnMonat` additionnent le brut puis
+arrondissent (63,28). Même sur UN Einsatz l'écran se contredit déjà : ses
+deux lignes affichées (12,66 · 50,63) ne font pas son propre total (63,28).
+Invariants touchés : **MONEY** (l'euro versé n'est pas l'euro déclaré) et
+**SINGLE_SOURCE** (un fait, deux arrondis).
+
+**Décision de tick.** n230 n'est PAS traité dans le même tick que l'adoption
+de n229 : un tick = une unité, et le correctif n229 prouvé méritait d'être
+poussé avant tout nouveau code. TEST 48 reste donc **OUVERT** — il ne peut
+pas se clore avec un écart d'argent nommé et non corrigé.
+
+### OBSERVATION (pas un défaut) — « au-delà du contrat » n'est pas le même nombre selon la porte
+
+Sur la même sonde : le régime « zuschlag » paie **5 h** au-delà du Soll
+(15 h payées − 10), tandis que le régime « azk » verse **45 h** au compte
+(Ist 55 − 10, l'Ist comptant aussi Krank 24 h et Urlaub 16 h). Ce ne sont pas
+deux réponses à une même question mais **deux faits** : on ne majore pas de
+25 % une heure qui n'a pas été travaillée, et un compte d'heures crédite le
+temps documenté. Écrit tel quel au DATA-LINEAGE pour que personne ne les
+« unifie » un jour par erreur.
+
+### État rendu
+
+T14-MA-B : Vertrag « — kein Vertrag — », StKl —, régime ÜZ « azk » (défaut),
+Std vidé. Volume `teilzeit_80` vidé (Katalogwert 80 — le sélecteur réaffiche
+« Teilzeit 80 h » sans flèche). Règles de Zuschlag intactes et standard
+(NZ 25 · SZ 50 · FZ 125 · ÜZ vide = 25). Sol re-mesuré : `T14-MA-B · 2×
+OHNE SATZ · 🤒 3 KRANK · 🏖 2 URLAUB · 15:00 · 0,00 €`, **Somme 88,00 €** —
+identique au sol du TEST 47. Objet de campagne conservé et enregistré au
+TEST-DATA : Einsatz `P-TEST48-ZUSCHLAG` (So 23.08.26, 18:00–02:00), qui porte
+le cumul nuit+dimanche.
+
+**Incident d'outil (pas un défaut applicatif).** Le serveur Playwright
+autonome a redémarré en cours de restauration (« Browser is already in use »
+puis `about:blank`). Reconnexion, session Josan intacte, même build ; les
+écritures déjà faites étaient bien persistées, la restauration a repris là
+où elle s'était arrêtée. Consigné ici pour que la prochaine divergence de
+mesure ne soit pas imputée à l'application.
