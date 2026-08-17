@@ -8537,3 +8537,38 @@ le tampon non daté de la console. Le réseau tranche (EVIDENCE).
 `28.12-03.01.27|0|2`. Le `seen` est un état LOCAL du composant : il retombe
 au rechargement, donc le prochain tick réouvre la pièce (un clic) avant de
 refuser. Ce n'est pas un défaut, c'est la nature d'un « j'ai lu ».
+
+## ⚠ RECTIFICATIF (I14) — MON « TOUTES LES REQUÊTES EN 200 » NE PROUVAIT RIEN
+
+J'ai écrit deux fois, au n°207 puis au n°209 : « quand la console contredit
+l'écran, c'est le RÉSEAU qui tranche —
+`read_network_requests{urlPattern:"assets/"}` montre **toutes les requêtes en
+200** ». J'en ai conclu que les erreurs `Failed to load module script … MIME
+text/html` étaient un simple reliquat de tampon.
+
+**Le raisonnement est faux, et je l'ai vérifié moi-même** — un `fetch` sur un
+chemin d'asset que j'ai inventé de toutes pièces :
+
+    /assets/CE-CHUNK-N-EXISTE-PAS-P-TEST34.js
+      → status 200 · content-type text/html · « <!DOCTYPE html><html lang="de" … »
+    /assets/index-FyHPP5Rs.js   (le vrai)
+      → status 200 · content-type text/javascript
+
+**Le repli SPA rend 200 pour n'importe quoi.** Le statut seul ne distingue pas
+un fichier servi d'une page d'erreur déguisée. Mon « toutes les requêtes en
+200 » était donc compatible avec un asset totalement absent — je n'avais rien
+prouvé du tout.
+
+**CE QUI RESTE VRAI** : les erreurs venaient bien de la page d'AVANT le
+déploiement. **CE QUI ÉTAIT FAUX** : l'instrument que j'ai invoqué pour le
+dire. Une conclusion juste tirée d'une preuve invalide reste à refaire.
+
+**LA RÈGLE CORRIGÉE** : pour un asset, lire le **content-type**, jamais le
+seul statut. `text/html` sur un `/assets/*.js` = le fichier n'existe pas.
+
+**ET LE VRAI PROBLÈME QUE ÇA DÉCOUVRE** — candidat déjà écrit par un tick
+parallèle, dont je viens de confirmer le cœur par ma propre mesure : un
+onglet resté ouvert pendant un déploiement demande un chunk paresseux
+supprimé, reçoit du HTML avec un code de **succès**, et échoue sur le MIME.
+Aucune surveillance fondée sur le statut ne peut voir ça. Un `/assets/*.js`
+manquant devrait rendre **404**, pas 200.
