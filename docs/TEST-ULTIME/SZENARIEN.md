@@ -7,6 +7,92 @@ Série des défauts : n<NNN> continue — au démarrage de la campagne, max = n1
 
 ---
 
+## INDEX DES VERDICTS — TESTS 1..100 · **fait foi pour le curseur**
+
+Posé le 17.08.2026 (tick de RÉPARATION DE PERSISTANCE). Le corps du ledger est
+append-only : un même TEST y apparaît plusieurs fois, et un titre de section
+peut porter un état **périmé** par une entrée plus bas. Un worker frais ne
+pouvait donc pas situer le curseur sans relire onze mille lignes — ce que
+l'INVARIANT DE PERSISTANCE interdit. Cette table est désormais l'autorité :
+le curseur = **premier TEST de cette table qui n'est pas CLOS**.
+
+Règle de lecture : `CLOS` = toutes les clauses ont un verdict, les défauts
+nommés sont corrigés/re-mesurés, les réserves sont écrites avec leur motif.
+`OUVERT` = au moins une clause du Wortlaut reste **non jouée à l'écran**.
+
+| TEST | verdict | défauts | réserves écrites |
+|---|---|---|---|
+| 1 | **CLOS** (PASS-JOUÉ) | — | — |
+| 2 | **CLOS** | n155 | oui |
+| 3 | **CLOS** | n156 | oui |
+| 4 | **CLOS** | n157 | oui |
+| 5 | **CLOS** | n158, n159 | — |
+| 6 | **CLOS** | n160 | 5ᵉ clause répondue NON |
+| 7 | **CLOS** | n161, n162, n163, n164 | — |
+| 8 | **CLOS** ⟵ *backfill* | n165, n166 | délai de mise en file ; collision simultanée non établie |
+| 9 | **CLOS** | n167, n168 | — |
+| 10 | **CLOS** | n171 *(cf. 11)* | deux réserves définitives |
+| 11 | **CLOS** ⟵ *backfill* | n171 | « App-Cache leeren » non cliqué (motivé) ; constat mode local à instruire |
+| 12 | **CLOS** ⟵ *backfill* | n172 | restauration non franchie (H2) ; état d'avant Werksreset ; nettoyage du journal |
+| 13 | **CLOS** | n173 | — |
+| 14 | **CLOS** | — | — |
+| 15 | **OUVERT** | n174, n175 | **reste à jouer : km d'une Unterkunft vers sa Baustelle** |
+| 16 | **CLOS** ⟵ *backfill* | n177, n178, n179, n180, n181 | cas « document invalide » injouable — `state:qualis` vide ET aucun `voraussetzungFuerFunktionen` posé |
+| 17 | **CLOS** (9/9) | n182..n188 | — |
+| 18 | **CLOS** | — | — |
+| 19 | **CLOS** | — | — |
+| 20 | **CLOS** | — | une piste ouverte |
+| 21 | **CLOS** | — | — |
+| 22 | **CLOS** | — | — |
+| 23 | **CLOS** ⟵ *backfill* | n189 | libellé exact du toast non lu (toast 2600 ms) — prouvé au banc KETTE |
+| 24 | **CLOS** ⟵ *backfill* | n190 | matériel à rejouer sur un jour NON annulé ; `WhatsAppExport`/`MatTeamMsg` non joués |
+| 25 | **CLOS** (5/5, zéro défaut) | — | — |
+| 26 | **CLOS** ⟵ *backfill* | n191 | — |
+| 27 | **OUVERT** | n192 | **clause 2 non jouée : « les jours inconfirmables sont nommés »** |
+| 28 | **CLOS** (5 clauses) | n193, n194 | — |
+| 29 | **CLOS** (4/4) | n195 | — |
+| 30 | **CLOS** (6/6) | n196..n199 | — |
+| 31 | **CLOS** (6 clauses) | n200..n205 *(un rétracté)* | — |
+| 32 | **CLOS** (3 clauses) | n206 | un RETRAIT assumé |
+| 33 | **CLOS** (5 clauses) | n207 | — |
+| 34 | **CLOS** (5/5) | n209, n210, n211, n212 | réserve d'instrument LEVÉE (rectificatif I14) |
+| 35 | **CLOS** (4/4) | — | — |
+| 36 | **CLOS** (5/5) | n213, n214, n215 | — |
+| 37 | **CLOS** | n217 | — |
+| 38 | **CLOS** (5 clauses, zéro défaut) | — | — |
+| 39 | **CLOS** (3 écrans) | n218 | — |
+| 40 | **CLOS** (3 types) | n219, n220, n221 | — |
+| 41 | **CLOS** (zéro défaut) | — | — |
+| 42 | **CLOS** (zéro défaut) | — | — |
+| 43..100 | *non entamés* | | |
+
+**CE QUE CETTE TABLE A TROUVÉ.** La campagne se croyait au TEST 43. Elle est en
+réalité au **TEST 15** : deux TESTs ont été dépassés sans que leur dernière
+clause soit jouée, et rien dans le ledger ne les rappelait à personne.
+
+* **TEST 15** — le km d'une **Unterkunft** vers sa Baustelle n'a jamais été
+  mesuré. Écrit noir sur blanc au 16.08 (« RESTE À JOUER »), puis le tick
+  suivant est passé au TEST 16. La ligne « une adresse introuvable » du tableau
+  de ce TEST dit encore « NON JOUÉ » alors que le corps, plus bas, la joue et la
+  déclare satisfaite (compteur « 31× UNBEKANNT ») : le tableau était périmé, la
+  vraie dette est le km d'Unterkunft.
+* **TEST 27** — la clause « les jours inconfirmables sont nommés » n'a pas pu
+  être montée (l'app refuse d'ajouter du personnel sur un jour annulé — bon
+  comportement, mesuré en différentiel). Le chemin restant est écrit au ledger :
+  activer le vendredi 21.08 du bloc `P-TEST17-STORNO`, y poser `T4-MA-STORNO`.
+
+Les **sept backfills** ne sont pas des verdicts inventés : chacun s'appuie sur
+un corps de section déjà joué en production, avec ses chiffres, sa chaîne
+lint/vitest/deploy et sa re-mesure. Ce qui manquait était la **ligne de
+verdict**, pas la preuve. Là où la preuve manquait — 15 et 27 — la table dit
+OUVERT et ne déguise rien.
+
+DÉCISION : la table est posée en tête du ledger plutôt qu'en fichier séparé —
+MOTIF : un worker frais lit déjà le ledger A ; un dix-huitième fichier serait
+un dix-huitième endroit où l'oubli peut se cacher.
+
+---
+
 ## TEST 1 — DÉMARRAGE, BUILD ET MISE À JOUR — **PASS-JOUÉ** · 2026-08-15
 
 SOLL (spec verbatim) : build sans erreur ni avertissement bloquant · aucune
@@ -11175,4 +11261,38 @@ GLOBALE (🔎) mene a la VUE MITARBEITER — mon clic a ouvert le profil
 d Alain au lieu de la fiche Lohn (P6), sorti proprement ; (2) un scan de
 `document.body.textContent` lit les balises <style> — pointer/inherit/
 padding matchent [a-z]{7} ; scanner `main.innerText` et exiger un chiffre.
+
+
+---
+
+## TEST 43 — GRUNDLOHN ET FUNKTIONSZUSATZ · **CLOS** — zero defaut
+
+Joue au Lohn (Konditionen <-> Lohn-Monat), sonde = STD. de T14-MA-B,
+differentiel complet, sol rendu.
+
+**LE CALCUL, prouve aux deux bouts (P8)** :
+
+```
+Konditionen : STUNDENSAETZE je MA & Funktion — STD. T14-MA-B = 18, champ SI VIDE
+Lohn-Monat  : T14-MA-B · 1 · 7:30 · Grundlohn 135,00 EUR · Brutto 135,00 EUR
+              (7,5 h x 18 EUR/h exact) · la Somme suit · detail deplie :
+              « Do 20.08.26 · P-TEST17-STORNO · 100 SI · 07:00-15:00 · 7:30 -> 135,00 EUR »
+```
+
+**L HERITAGE, applique et pas seulement enonce** : la regle est ecrite en
+tete de table (« Std. = Standardsatz. Leere Funktions-Felder nutzen den
+Standardsatz. ») et le calcul l a APPLIQUEE — le champ 100 SI etait vide,
+le Grundlohn a pris le standard.
+
+**LA PROVENANCE, trois etats visibles** :
+· saisi   -> la valeur dans la cellule (STD. 18) ;
+· herite  -> cellule « · » vide, sous la regle enoncee ;
+· absent  -> le Lohn-Monat le DIT : badge « 1× ohne Satz » et 0,00 EUR —
+  jamais un montant invente (cousin du n215 : pas de valeur fabriquee).
+
+**FLIP-BACK** : STD. vide -> « 1× ohne Satz » revient, 0,00 EUR. Ground
+rendu comme trouve. Zero defaut.
+
+NOTE : Wilfrid commite en parallele (a370882, marathon v6 auth). Branche a
+deux mains — commit par chemins, pull avant push si besoin.
 
