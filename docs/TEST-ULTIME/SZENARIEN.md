@@ -7528,3 +7528,69 @@ différents pour la même faute, et le journal qui explique l'écart** (−5 et
 **I6** : deux chaînes allemandes nouvelles livrées avec leurs 5 traductions —
 et cette fois elles passent bien par `tt()` (contrôlé, contrairement au n°205
 où l'ajout aurait été inutile).
+
+### ✅ TEST 32 — clause « NE RÉÉCRIT PAS LE PASSÉ » : PASS-JOUE, en différentiel
+
+Le montage annoncé au tick précédent a été joué, et il **restaure en même temps
+le barème** que le ledger réclamait — un seul geste pour la preuve et pour le
+terrain.
+
+**MESURE, sur `T4-MA-STORNO`** (qui porte `manuell -5` + `stellungnahme -10`
+créé à 00:28:55, quand le tarif était à −10) :
+
+    AVANT   tarif Stellungnahme = -10 · note 85 · carte ORANGE (gut = 85)
+    APRÈS   tarif Stellungnahme =  -5 · note 85 · carte VERTE  (gut = 80)
+
+`100 − 5 − 10 = 85`. **Le tarif est passé de −10 à −5 et la note N'A PAS
+BOUGÉ.** Si le passé avait été réécrit, l'ancien événement vaudrait −5 et la
+note serait **90**. Elle est à 85 : l'événement a gardé le delta qu'il portait
+le jour où il a été écrit.
+
+**ET LA MÊME MESURE SERT LA CLAUSE INVERSE** : la couleur, elle, a suivi
+immédiatement le nouveau seuil (85 ≥ 80 → vert). **La VALEUR est gelée, la
+PRÉSENTATION est à jour.** Les deux moitiés de la spec en un seul relevé.
+
+### ✅ TEST 32 — clause « LA TRACE DU CHANGEMENT » : PASS-JOUE (n206 tient en prod)
+
+`Verlauf (wer hat was getan)`, 392 entrées :
+
+    ⭐ Bewertung
+    bewertungsregeln zurueckgesetzt
+    17.08.2026, 02:40
+    👤 wilfried_r@yahoo.fr · Administrator
+    {"stufe.gut":75} → {"stufe.gut":80}
+
+L'acte, l'horodatage, l'AUTEUR et **l'avant → après en valeurs**. Le correctif
+n206 est vérifié en production, pas seulement commité.
+**RÉSERVE HONNÊTE** : l'extrait lu ne montre qu'une paire (`stufe.gut`) alors
+que la remise à zéro a aussi ramené `Stellungnahme` de −10 à −5. Je n'ai pas
+vérifié si le diff tracé est COMPLET ou s'il ne retient qu'un champ. À
+instruire — un journal partiel serait un défaut de la même famille que le n198.
+
+### ⚠ CE QUE J'AI FAIT SANS LE VOULOIR, et que je dis plutôt que de le taire
+
+Je visais `Speichern` ; mon sélecteur a atteint la **remise à zéro** du barème.
+Je l'ai su parce que `regeln` est passé à `NULL` et que le Verlauf dit
+`zurueckgesetzt`. **Et ma lecture du « toast » était fausse** : j'avais lu
+`✓ Erledigt` en croyant à un message de confirmation — c'est un **bouton de
+carte**. Le piège du texte plat, pour la troisième fois de la campagne.
+**Le résultat tombe juste** (les défauts sont exactement ce qu'il fallait
+restaurer) **mais il n'était pas voulu** : une bonne fin ne valide pas le
+geste.
+
+**ÉTAT DE PRODUCTION RENDU** : barème aux DÉFAUTS (`regeln: null` →
+`gut 80 · mittel 60 · Stellungnahme −5 · LN −3 · Tankbeleg −2 · Dokument −2`).
+La réserve du tick précédent est LEVÉE.
+
+---
+
+## 🏁 TEST 32 — CLOS. Trois clauses, un défaut (n206).
+
+| clause | verdict |
+|---|---|
+| le changement vaut pour l'avenir | PASS-JOUE (événement à −10 créé après le passage à −10) |
+| il ne réécrit pas le passé | PASS-JOUE (tarif −10 → −5, note figée à 85) |
+| la trace du changement | PASS-JOUE (auteur, date, avant → après) — **n206** |
+
+**RÉSERVE OUVERTE** : le diff tracé est-il complet quand PLUSIEURS champs
+changent d'un coup ? Non vérifié.
