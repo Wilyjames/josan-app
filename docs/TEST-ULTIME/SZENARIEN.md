@@ -11093,3 +11093,16 @@ avec motif · Vorschuss `72b8e7b8` abgelehnt (notiz null — VESTIGE du
 defaut, temoin historique) · Vorschuss `7eb2e8b6` abgelehnt avec motif ·
 leurs notifications et messages chez T14-MA-B / T4-MA-STORNO.
 
+
+### RECTIFICATIF au commit `bdba8a9` (I14 — dit tel quel)
+
+Le commit n221 a EMBARQUE 7 fichiers `scripts/marathon/*` que Wilfrid
+avait stages en parallele : mon `git add <chemins>` etait selectif, mais
+`git commit -m` SANS chemins commite tout l index — staging etranger
+compris. Verifie immediatement : AUCUN secret en clair (DPAPI /
+SecureString, outils de credentials, pas de credentials) — push sans
+danger, fichiers que Wilfrid destinait de toute facon au commit. Pas de
+reecriture d historique (le commit est pousse). LECON : quand l index
+porte le travail d autrui, c est `git commit <chemins> -m ...` — le seul
+geste qui ignore le staging etranger ET le laisse intact.
+
