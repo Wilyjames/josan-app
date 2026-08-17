@@ -10043,3 +10043,68 @@ denominateur commun n est pas l app : c est nous, trois fois de suite en train
 de conclure a une absence depuis un ecran qui ne la montrait pas. **Un « rien
 n apparait » est une affirmation aussi forte qu un defaut — elle demande la
 meme preuve.**
+
+---
+
+## TEST 36 · clause « l effet sur le PLAN » — **TRANCHEE**, cette fois avec un vrai differentiel
+
+Le differentiel annonce au tick precedent a ete rejoue, en visant **de la
+carte vers le bouton** et en verifiant la cible dans le KV avant de conclure.
+
+**Cible verifiee AVANT** (`state:antraege`) — la carte isolee par identite
+exacte `T4-MA-STORNO · Krankmeldung` + `2026-08-20 → 2026-08-20` + plafond de
+longueur, puis `querySelector` du bouton A L INTERIEUR :
+
+```
+T4-MA-STORNO · krank · 2026-08-20 · genehmigt   -> storniert   ✔ la bonne
+FINALTEST-MA-01 · urlaub · genehmigt                            ✔ intact
+FINALTEST-MA-01 · krank  · storniert                            ✔ intact
+```
+
+### Le resultat, aux deux bouts
+
+| | Krank ACTIF | Krank STORNIERT |
+|---|---|---|
+| Cockpit `KRITISCH` | **1** | **0** |
+| Cockpit, texte | « T4-MA-STORNO ist am Donnerstag krankgemeldet — aber eingeplant (P-TEST17-STORNO) » | « Keine Konflikte — sauber geplant. » |
+| Plan KW34, carte du 20 | `20Do…P-TEST17-STORNO…T4-MA-STORNO 100 SI…T14-MA-B 100 SI…LN RE LO 1/2` | **identique, caractere pour caractere** |
+| titres de la carte | `Schicht löschen` x2, `Baustelle hinzufügen` | **identiques** |
+| chips | aucun | **aucun** |
+| couleurs | `bst-nm-orange` / `bst-nm-gruen` | **identiques** |
+
+### ✅ « das Cockpit warnt » — **PASS-JOUE**, prouve dans LES DEUX SENS
+
+L avertissement nait avec le fait et meurt avec lui. Il nomme la personne, le
+jour, le chantier, et qualifie le conflit de KRITISCH. C est un differentiel
+P5 complet, pas une lecture unique.
+
+### ✅ Le plan ne marque rien — et **CE N EST PAS UN DEFAUT**
+
+La phrase de l app se lit en trois mecanismes, un par MOMENT :
+
+> « Abwesende **erscheinen nicht im Planungs-Vorschlag**, werden **bei der
+> Zuweisung** markiert, **das Cockpit warnt** »
+
+1. la proposition automatique ne propose pas un absent ;
+2. **au moment d affecter**, l absence est signalee ;
+3. **apres coup**, la surveillance alerte.
+
+Le cas que j ai joue — deja affecte PUIS malade — releve du **3**, et le 3
+fonctionne exactement. Exiger en plus une marque sur la grille reviendrait a
+inventer une exigence que ni le Wortlaut ni l ecran ne formulent. La
+conception se tient : la grille reste lisible, la surveillance parle.
+
+**DECISION** : PASS, pas defaut. Motif : les trois mecanismes couvrent trois
+moments distincts, et celui qui couvre mon cas a repondu — nommement et
+reversiblement.
+
+**RESERVE ECRITE, non jouee** : le mecanisme 2 (« bei der Zuweisung »)
+n a pas ete joue — la grille d affectation (`input.k2-in`,
+`App.jsx:3513`) n est pas rendue sur l ecran `Wochenplan` et je n ai pas
+identifie la vue qui la porte. A reprendre : trouver cette vue, y affecter un
+salarie DEJA malade, et voir si une marque apparait.
+
+### Terrain
+
+Mon Krank `T4-MA-STORNO` 20.08 reste **storniert** — le sol revient a son etat
+d avant ce test, un P-* de moins. `KRITISCH` est retombe a 0.
