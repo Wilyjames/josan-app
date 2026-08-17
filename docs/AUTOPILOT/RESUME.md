@@ -1,7 +1,7 @@
 # CAPSULE — reprise immediate
 
 phase  : P1 (TESTS 1..100)
-cursor : **TEST 35 — VORLAGE-NACHWEIS** (ouvert, 1 clause sur 4 jouee)
+cursor : **TEST 35 — VORLAGE-NACHWEIS** (ouvert, 2 clauses sur 4 jouees)
 nextN  : **n208**
 profil de travail : **Administrator** (rendu comme trouve, I3)
 
@@ -18,11 +18,14 @@ Y revenir si `ZU PRUEFEN` redevient non nul.
 **TEST 35 — VORLAGE-NACHWEIS**, ecran `Lohn (automatisch)` > onglet
 `Nachweis`. Clause « ne se substitue jamais aux donnees reelles » = PASS-JOUE
 (le gabarit calcule, les colonnes vides disent `—` et non `0`, et le bouton
-PDF n existe pas sans donnees). **PROCHAIN GESTE** : remplir le MEME gabarit
-sur un SECOND Mitarbeiter et un SECOND mois (rien du premier ne doit fuir),
-puis chercher une surface d edition du gabarit. Et surtout : la clause
-« storniert n apparait jamais » n est PAS prouvee — `P-TEST17-STORNO` est un
-NOM que j ai donne, pas un ETAT mesure ; il faut storner puis recompter.
+PDF n existe pas sans donnees). **PROCHAIN GESTE** : clause « creation / modification » — etablir s il existe
+une surface d edition du gabarit, et si non, que l absence est une DECISION
+visible et non un trou. Puis le differentiel storno : storner une Schicht,
+re-remplir, RECOMPTER les lignes — la clause « storniert erscheint hier nie »
+n est toujours PAS prouvee.
+⚠ **DEUX FOIS EN DEUX TICKS** une ressemblance de surface a failli devenir
+un defaut (le nom , puis deux salaries portant la meme
+ligne). Avant de nommer : chercher le TIERS-TEMOIN qui separe les deux causes.
 
 ## ⏳ CANDIDATS ECRITS, NON CONVERTIS
 
