@@ -9574,3 +9574,76 @@ laisserait ce cas sans issue. Le salarie garde la sienne.
 un tick parallele. Une edition a moitie ecrite sur un fichier partage est pire
 que pas d edition — le defaut est ETABLI, le correctif est concu, il se pose
 au prochain reveil.
+
+### TEST 36 · clause « l effet sur le PLAN » — **MESUREE, et ma premiere lecture etait fausse**
+
+Krank pose sur `T4-MA-STORNO` le **20.08**, le jour exact de sa Schicht
+(`P-TEST17-STORNO`, 07:00–15:00, KW 34). Saisie acceptee :
+`Erfasst — gilt sofort und flieszt in die Planung ein`. **Aucun avertissement
+d impact a la saisie**, alors que ce Krank tombe sur une Schicht planifiee.
+
+Au `Wochenplan`, jour 20, j ai lu ceci :
+
+```
+T4-MA-STORNO  ->  bst-nm-orange
+T14-MA-B      ->  bst-nm-gruen     (meme Schicht, meme jour, pas malade)
+```
+
+J allais ecrire « le plan marque l absent ». **Deux choses m ont retenu.**
+
+1. `App.jsx:3513` donne le sens de la classe, et ce n est pas l absence :
+   `gruen = bestätigt` · `orange = unsicher / neu zu bestätigen` ·
+   `rot = nicht bestätigt`. C est la couleur de la BESTÄTIGUNG.
+2. Je n avais pas mesure sa couleur AVANT. J ai donc retourne la condition
+   (P5) : `→ stornieren` sur mon propre Krank
+   (`Antrag storniert — Tage zurückgebucht`), puis re-lecture :
+
+```
+T4-MA-STORNO  ->  bst-nm-orange     <- INCHANGE, sans Krank
+T14-MA-B      ->  bst-nm-gruen
+```
+
+**L orange etait la avant.** Il ne doit rien a la maladie. Ma correlation
+etait une coincidence : ce salarie n avait simplement jamais confirme.
+
+**CE QUI EST DONC ETABLI** : sur le plan de la semaine, un salarie deja
+affecte qui tombe malade n affiche **aucune marque** — ni classe, ni `title`,
+ni chip. Le differentiel est propre : meme jour, meme Schicht, avec et sans
+Krank, aucune difference.
+
+**CE QUI N EST PAS ETABLI** : que ce soit un defaut. L app promet
+« Abwesende erscheinen nicht im Planungs-Vorschlag, werden **bei der
+Zuweisung** markiert ». Deux lectures tiennent : « au moment d affecter »
+(alors la promesse est tenue et mon test visait a cote) ou « sur
+l affectation existante » (alors c est un manque). **Separateur a jouer** :
+affecter un salarie DEJA malade a un nouveau creneau et voir si une marque
+apparait.
+
+### CANDIDAT ETABLI PAR LE CODE, PAS ENCORE MESURE — l impact calcule que personne ne voit
+
+`App.jsx:5040` calcule `abwesenheitsImpakt(...)` et rend un panneau
+`⚠ Auswirkungen` avec des `vorschlaege` — mais UNIQUEMENT sur une carte
+d Antrag au statut `eingereicht` ou `in_pruefung` :
+
+```js
+(a.typ==="urlaub"||a.typ==="krank") && (st==="eingereicht"||st==="in_pruefung")
+```
+
+Or une saisie telephonique par un role qui `darfEntscheiden` part directement
+en `genehmigt` (`App.jsx:4925`) — elle **saute** ces deux etats. L impact est
+donc calcule et jamais affiche, exactement pour le cas ou la Disposition agit
+vite. Forme du n210 (une valeur que personne ne lit). **A MESURER avant de
+nommer** : saisir un Krank par un role qui ne decide pas, verifier que le
+panneau apparait, puis comparer.
+
+### ⚠ TROISIEME FOIS — une ressemblance a failli devenir un verdict
+
+n200 (des boutons lus comme des donnees), le nom `P-TEST17-STORNO`, deux
+salaries partageant une ligne — et maintenant une couleur preexistante. Le
+reflexe qui a paye les trois fois : **chercher le tiers-temoin ou retourner la
+condition AVANT d ecrire**.
+
+### Terrain rendu
+
+Le Krank `T4-MA-STORNO` 20.08 a ete STORNIERT — le sol est rendu plus propre
+que trouve, un P-* de moins. Restent ceux du tick precedent.
