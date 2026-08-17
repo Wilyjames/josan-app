@@ -108,3 +108,20 @@ n°233 ne touche ni `azkMonat`, ni `azkVormonatAuto`, ni le mémo — il ne chan
 réponse que pour `w.lohn && !w.zuschl`, c'est-à-dire l'Ausfall bezahlt seul.
 
 **Artefact de charge confirmé — aucun FLAKY_INVESTIGATION_REQUIRED ouvert.**
+
+## 17.08 · tick n°234 — même signature, quatre fichiers
+
+Suite complète après le correctif n°234 : **7642/7647**, quatre fichiers rouges
+— `src/__tests__/interaktion.kollision-cas.test.js`,
+`src/__tests__/n170-der-kalender-war-ein-heimlicher-eingang.test.js`,
+`src/__tests__/szenario.15-grenzfaelle.test.js`,
+`src/data/__tests__/planung.test.js`.
+
+Rejoués ENSEMBLE et isolés : **41/41 verts en 2,47 s**. Aucun n'est dans le
+rayon du correctif — celui-ci ne touche que `modules/notifications/*` et le
+bloc `setDay` d'`App.jsx` ; les quatre vivent dans `src/__tests__` et
+`src/data`, et trois d'entre eux attendent un `vi.waitFor` ou une horloge.
+Même artefact de charge que les ticks n°232 et n°233 (durée de suite passée de
+63 s à 95 s ici).
+
+**Aucun FLAKY_INVESTIGATION_REQUIRED ouvert.**

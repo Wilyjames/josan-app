@@ -12965,3 +12965,118 @@ sur une lecture de code.
 
 n°233 ✔ (corrigé, déployé, re-mesuré en production, sol rendu). Les deux clauses
 — payée et non payée — sont jouées et prouvées. **TEST 49 = PASS-JOUÉ.**
+
+
+---
+
+## RETEST P1 · n°234 — LA FAMILLE AVAIT UNE PORTE D'ENTRÉE, PAS UN ÉTAT
+
+*(unité de RETEST-QUEUE, née du constat laissé ouvert au TEST 49 ; jouée le
+17.08.2026 sur `P-TEST48-ZUSCHLAG` · So 23.08.26 · 18:00–02:00 · T14-MA-B ;
+corrélation `P-n234-20260817-001`)*
+
+### Ce que la campagne devait prouver
+
+Le Wortlaut du 16.07 nomme les quatre états un par un :
+
+> « lorsqun schicht est storniert, ou ausfallschicht, ou ausfallschicht nicht
+> bezaht ou ausfallschicht bezallt .il doit pouvoir recevoir la notification
+> qui lui dira juste que le baustelle est storniert. »
+
+La preuve exigée n'est pas dans la paie du mois : elle est **dans la cloche du
+Mitarbeiter**. C'est pour cela que le TEST 49 ne l'a pas fermée sur une lecture
+de code.
+
+### AVANT — chunk `index-Di9UjY9O.js`
+
+**A0, avant tout geste.** Statut de la Schicht : VIDE (rendu en fin de TEST 49).
+Cloche de T14-MA-B, badge **11**, et dedans :
+« *P-TEST48-ZUSCHLAG — Ausfall · bezahlt. Dieser Einsatz findet nicht statt.
+Grund: TEST 49 — Campagne …* » · **40 Min.**
+→ premier constat, gratuit : la journée avait de nouveau lieu depuis 40 minutes
+et sa cloche annonçait toujours le contraire.
+
+**A1 · `geplant → Ausfallschicht bezahlt`** (arête d'ENTRÉE). Le dialogue
+« Grund für diesen Status? » s'ouvre ; motif saisi ; la cloche porte à la
+seconde (« Jetzt ») « Ausfall · bezahlt … Grund: P-n234 A … ». L'entrée
+fonctionne — et le message REMPLACE celui du TEST 49 (badge toujours 11).
+
+**A2 · `Ausfallschicht bezahlt → Ausfallschicht unbezahlt`** (transition
+INTERNE). Le statut s'écrit. **Aucun dialogue.** Rien d'autre.
+
+**A3, deux minutes plus tard.** Sa cloche : « Ausfall · **BEZAHLT** … Grund:
+P-n234 A … » · **2 Min.** Badge **11**, inchangé.
+**A4, le même écran, plus bas.** Son plan : `SONNTAG · P-TEST48-ZUSCHLAG ·
+18:00-02:00 · **AUSFALL · UNBEZAHLT**`.
+
+> En haut de l'écran sa cloche lui dit qu'il sera payé ; au milieu du même
+> écran son plan dit qu'il ne le sera pas. Des deux transitions jouées, la
+> seule qui lui COÛTE quelque chose est la seule dont personne ne l'informe.
+
+Captures : `n234-a0` · `n234-a1` · `n234-a2` · `n234-a3` · `n234-a4`.
+
+### Cause — famille (iii), un déclencheur manquant
+
+```
+wirdStorniert = !istStornoStatus(alt) && istStornoStatus(neu)
+```
+
+Une arête d'**ENTRÉE** : elle ne s'allume qu'au franchissement de la frontière.
+Le Wortlaut ne parle pas d'une frontière, il nomme quatre ÉTATS. Ce qui compte
+n'est pas d'où l'on vient, mais **où l'on arrive**. La même erreur lue par
+l'autre bout donne l'A0 : à la sortie, l'annonce reste et devient fausse.
+
+### Balayage de famille
+
+Motif structurel cherché — *une garde qui teste le franchissement au lieu de
+l'état* : `!ist*(alt) && *(neu)`, `const wird*=`, `alt !== neu &&`. **Un seul
+site dans tout le dépôt** (`App.jsx:2834`) ; les deux gardes voisines du même
+bloc (Verlauf, notification « Problem ») testent bien `altStatus !== neuStatus`,
+donc l'état. Le défaut n'a pas de frère — il a un revers, corrigé au même
+commit.
+
+### Correctif
+
+La règle quitte le monolithe et rejoint son module, avec son banc :
+`stornoMeldungFaellig` (toute ARRIVÉE dans l'un des quatre), `stornoAufgehoben`
+(la SORTIE), `hinfaelligeStornoNotifs` (les annonces devenues fausses, ciblage
+exact semaine + bloc + jour, prédicat partagé avec `veralteteSchichtNotifs`).
+`setDay` décide par le module et câble les deux suites : annoncer, et retirer.
+Le motif est demandé sur la **même** règle que la notification — le dialogue
+promet « Der Grund kommt in den Verlauf und in die Benachrichtigung ».
+
+### Banc
+
+`src/modules/notifications/__tests__/n234-die-familie-hatte-nur-eine-tuer.test.js`
+(19 cas). **UNIT** : les quatre états du Wortlaut, les 4×4 transitions internes,
+l'entrée, la sortie, statut vide = geplant, NO-REENTRY (même statut → rien),
+exclusion mutuelle des deux règles. **KETTE amont** : `statusWirkung`
+(`lib/lohn.js`) établit que `bezahlt → unbezahlt` fait tomber `lohn` de `true` à
+`false`, et que les quatre états ont quatre étiquettes distinctes — c'est ce
+mot-là que la cloche écrit. **KETTE aval** : les VRAIS `stornoNotifikationen`
+avec `wirdGeliefert` / `aktionenFuer` / `zaehleUngelesen`
+(`modules/notifications/logic.js`) — le message part au SEUL destinataire, dit
+le NOUVEL état, porte un geste, et REMPLACE le précédent au lieu de l'empiler.
+**KETTE déclencheur** : le source d'`App.jsx` est lu — la règle est appelée et
+ses deux suites sont câblées (c'est la troisième famille de cette campagne :
+une règle juste que personne n'appelle).
+
+### APRÈS — chunk `index-6CfVH45m.js` (relu dans le DOM)
+
+| geste | dialogue | cloche de T14-MA-B |
+|---|---|---|
+| `unbezahlt → bezahlt` (INTERNE) | **s'ouvre** | — |
+| `bezahlt → unbezahlt` (**le cas exact**) | **s'ouvre** | « Ausfall · **UNBEZAHLT** … Grund: P-n234 R2 … » · **Jetzt** |
+
+Badge **11 inchangé** : deux transitions internes de suite laissent
+**exactement un** message, portant le **dernier** état. NO-REENTRY prouvé à
+l'écran, pas seulement au banc. Captures : `n234-r1` · `n234-r2` · `n234-r2b`.
+
+### Ce qui reste — et pourquoi ce n'est pas fermé
+
+Le **revers** (sortie de la famille → retrait de l'annonce) est écrit, tenu par
+6 cas de banc et déployé — mais **pas re-mesuré à l'écran** : le serveur
+Playwright partagé a cessé de répondre juste après la mesure ci-dessus. Du code
+déployé sans preuve écran ne se déclare pas prouvé : ligne **P1 OPEN** en
+RETEST-QUEUE, avec le geste exact à jouer. Ce même geste rend le sol
+(`P-TEST48-ZUSCHLAG` est resté sur `Ausfallschicht unbezahlt`).

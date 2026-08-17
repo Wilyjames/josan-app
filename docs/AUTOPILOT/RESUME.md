@@ -1,58 +1,58 @@
 PROTOCOL=v6
-PHASE=P1 (TESTS 1..100, ordre strict)
-CURSOR=TEST 50 — BÜROLOHN ET DOUBLE APPARTENANCE (prochaine unité, non entamée).
-  L'INDEX DES VERDICTS de docs/TEST-ULTIME/SZENARIEN.md fait foi (lignes 49/50).
-  ⚠ AVANT le TEST 50 : la RETEST-QUEUE porte une ligne **OPEN P1** (n°234) —
-  le BOOT la traite EN PREMIER, c'est la règle.
-STATUS=TICK CLOS, 17.08.2026 — **TEST 49 CLOS (PASS-JOUÉ)**. n°233 corrigé,
-  déployé, re-mesuré en production ; sol entièrement rendu.
-LAST_CLOSED=TEST 49. **n233 ✔** ; les deux clauses (payée / non payée) jouées.
-  n°233 : la décision « Ausfall (bezahlt): Zuschläge einrechnen » n'atteignait
-  qu'UNE porte sur trois. Même Schicht, même mois, case COCHÉE :
-  écran 621,29 € = DATEV 621,29 € ≠ **Nachweis 558,00 €** ≠ bandeau 526,75 €.
-  63,29 € d'écart entre le document REMIS au Mitarbeiter et la ligne qui le PAIE.
-  Famille (ii). Correctif au procédé maison (setPausenregel/setDurchfuehrung) :
-  drapeau de module `AUSFALL_BEZAHLT_ZUSCHLAEGE` + `zuschlagPflicht(w)` dans
-  lib/lohn.js, injecté par le repository (lecture ET écriture) et au démarrage.
-  Balayage : 9 sites (App.jsx ×6, lib/geld.js) réparés SANS toucher leur code.
-  Bonus : le recalcul respecte enfin `zuschlaegeErlaubt` — un contrat « ohne
-  Zuschläge » était majoré. Re-mesuré : les 4 portes concordent à 621,29 €,
-  différentiel case décochée → 558,00 € PARTOUT. **La porte de paie n'a pas
-  bougé d'un centime** (621,29 € avant et après). Clause « non payée » :
-  423,00 €, soit −198,29 €, Einsätze 2→1 — Wortlaut n°55 tenu.
-  Preuves : local/n233-drei-tueren-ein-euro.txt + t49-a0/a1/b1/b2/b3/c1/d1.
-NEXT_DEFECT=n234 (nextN = 234 ; n°234 est NOMMÉ et documenté, sans banc — voir
-  RETEST-QUEUE P1 OPEN).
-LAST_COMMIT=voir git log — commit de clôture du n°233 / TEST 49
-LAST_BUILD=index-Di9UjY9O.js (déployé et relu dans le DOM ce tick)
+PHASE=P1 (TESTS 1..100) — mais le BOOT traite d'abord la RETEST-QUEUE
+CURSOR=**RETEST P1 : n°234 REVERS** (1 seul geste, voir NEXT_ACTION), puis
+  TEST 50 — BÜROLOHN ET DOUBLE APPARTENANCE (non entamé).
+  L'INDEX DES VERDICTS de docs/TEST-ULTIME/SZENARIEN.md fait foi.
+STATUS=TICK CLOS, 17.08.2026 — **n°234 corrigé, déployé, re-mesuré aux deux
+  bouts en production** pour son volet principal. Volet REVERS déployé mais
+  SANS preuve écran : le serveur Playwright partagé a cessé de répondre juste
+  après la re-mesure (3 appels consécutifs en timeout, puis plus rien).
+LAST_CLOSED=RETEST n°234, volet « transitions INTERNES ». Wortlaut 16.07 nomme
+  les quatre états un par un ; la garde d'App.jsx testait le FRANCHISSEMENT de
+  la famille, pas l'ÉTAT. Mesuré AVANT : `bezahlt → unbezahlt` sans dialogue ni
+  notification — sa cloche disait « Ausfall · bezahlt » (2 Min.) pendant que
+  son plan, même écran, disait AUSFALL · UNBEZAHLT. Famille (iii). Règle sortie
+  du monolithe : `stornoMeldungFaellig` / `stornoAufgehoben` /
+  `hinfaelligeStornoNotifs` (ereignisse.js) + `zieheStornoMeldungZurueck`
+  (App.jsx). Balayage : le motif n'existait qu'à ce seul site du dépôt.
+  APRÈS : dialogue sur les DEUX transitions internes, cloche « Ausfall ·
+  UNBEZAHLT … Grund: P-n234 R2 » (« Jetzt »), badge **11 inchangé** — un seul
+  message, le dernier état (NO-REENTRY à l'écran).
+  Preuves : local/n234-eine-tuer-fuer-die-familie.txt + n234-a0..a4, r1/r2/r2b.
+NEXT_DEFECT=n235 (nextN = 235)
+LAST_COMMIT=34bad03 « n234 : la famille avait une porte d entree, pas un etat »
+  (poussé) + ce commit de ledgers
+LAST_BUILD=index-6CfVH45m.js (déployé et relu dans le DOM ce tick)
 AUTH_STATE=AUTHENTIFIÉ (profil navigateur persistant), Administrator.
-  ⚠ Pièges de ce tick : le statut d'une Schicht se pose dans le **Baustellen-
-  kasten** (`select.st-sel`), qui s'ouvre en CLIQUANT LA CARTE du Wochenplan
-  (`.wm-card:has-text(...)`) — pas dans Durchführung (une Schicht future n'y est
-  pas « beendet »), pas dans le Baustellen-Postfach (c'est le dossier documents).
-  Le modal de motif intercepte les clics latéraux : le lire avant d'insister.
-  Nachweis : le select MA se vise par `select:has(option[value="T14-MA-B"])`.
-  Onglets Lohn : `button:text-is("Nachweis")` — `has-text` attrape aussi
-  « Leistungsnachweise ». Captures jpeg tombent à la RACINE → déplacer dans
-  local/ (`mv` un par un, le glob est refusé).
+  ⚠ SERVEUR NAVIGATEUR TOMBÉ en fin de tick — le prochain worker doit d'abord
+  vérifier `browser_tabs list` ; si le serveur a redémarré, la session est
+  normalement retrouvée sur disque (cookies/localStorage). Ce n'est PAS un
+  logout : ne pas re-jouer de test à cause de ça.
+  Pièges de ce tick : la cloche d'un Mitarbeiter se lit par la sidebar
+  MITARBEITER-ANSICHT (Administrator) → `button.nbell` ; le panneau se déplie
+  avec « einzeln zeigen » — et il faut **un geste par appel** (cliquer et lire
+  dans le même bloc rend l'état d'AVANT). Retour à la Disposition = recharger
+  l'URL (le seul bouton du header MA est « Abmelden »). Le Kasten s'ouvre en
+  cliquant `.wm-card` ; après rechargement le Wochenplan se re-sélectionne.
 OPEN_RESERVES=TEST 8 · 10 · 11 · 12 · 15 (FG sans adresse) · 16 (state:qualis
   vide) · 23 (toast 2600 ms) · 24 (matériel jour NON annulé) · 46 (urlaub:false)
+  + n°234 volet REVERS (preuve écran manquante, en file P1)
 REOPENED_CHAINS=aucune (phase 2 non entamée) · REOPENED_AXES=aucun (phase 3)
-OPEN_RETESTS=**1 OPEN (P1) : n°234** — transitions INTERNES à la famille
-  Ausfall/Storno (bezahlt → unbezahlt) : ni motif demandé, ni notification au
-  Mitarbeiter. `wirdStorniert` est une arête d'ENTRÉE. Wortlaut 16.07 nomme les
-  quatre états. Famille présumée (iii). Non clos au TEST 49 : le prouver exige
-  de jouer la CLOCHE du Mitarbeiter. + 2 lignes RESERVE (TEST 16, TEST 24).
-STALE_PASSES=aucun. Revalidation après n233 au PASS-REGISTRY : `lohnVoll` et
-  `nachweisMonat` ne changent de réponse que pour `w.lohn && !w.zuschl`
-  (l'Ausfall bezahlt SEUL), case cochée ; tout autre statut suit le chemin
-  d'avant. Montants T44..T48 identiques au centime sur le chunk neuf.
-FLAKY_BLOCKERS=aucun. Suite : 491 fichiers / 7628 tests, 7 timeouts (durée
-  passée de 63 s à 243 s sous charge), **7/7 verts isolés en 2,15 s** — dont
-  n228, le seul du lot dans le rayon du correctif : vérifié, pas supposé.
-NEXT_ACTION=traiter d'abord le **RETEST P1 n°234** (jouer la cloche du
-  Mitarbeiter sur bezahlt → unbezahlt), puis ouvrir le **TEST 50** (Bürolohn et
-  double appartenance : deux Nachweise, deux exports, deux comptes d'heures, un
-  jour de congé jamais compté deux fois). Sol : Somme août **88,00 €**, Std de
-  T14-MA-B VIDE, août 2026 ROUVERT (16 OFFEN), case Konditionen COCHÉE, langue
-  DE. Objet conservé : P-TEST48-ZUSCHLAG (So 23.08.26, statut vide).
+OPEN_RETESTS=**1 OPEN (P1)** : n°234 REVERS — 1 geste (voir NEXT_ACTION).
+  + 2 lignes RESERVE (TEST 16, TEST 24).
+STALE_PASSES=aucun. Le correctif ne touche que `modules/notifications/*` et le
+  bloc `setDay` d'App.jsx : aucune fonction de paie, d'heure ou d'export n'est
+  dans son rayon (IMPACT-GRAPH mis à jour).
+FLAKY_BLOCKERS=aucun. Suite : 7642/7647 ; 4 fichiers rouges sous charge
+  (interaktion.kollision-cas, n170, szenario.15-grenzfaelle, data/planung),
+  **41/41 verts isolés en 2,47 s**, aucun dans le rayon. Même artefact que n232/n233.
+NEXT_ACTION=**UN SEUL GESTE, et il rend le sol en même temps** : Wochenplan
+  KW 34 → carte `P-TEST48-ZUSCHLAG` (celle qui porte T14-MA-B, 18:00-02:00,
+  So) → `select.st-sel` de `Ausfallschicht unbezahlt` vers **VIDE** (« — Status
+  — »). Puis MITARBEITER-ANSICHT → T14-MA-B → 🔔 : l'entrée « Baustelle
+  storniert · P-TEST48-ZUSCHLAG » doit AVOIR DISPARU (badge 11 → 10) tandis que
+  celle de P-TEST17-STORNO (autre jour) reste. Cela ferme la ligne P1 et rend
+  le sol. ENSUITE seulement : ouvrir le TEST 50 (deux Nachweise, deux exports,
+  deux comptes d'heures, un jour de congé jamais compté deux fois). Sol du
+  reste : Somme août 88,00 €, Std de T14-MA-B VIDE, août 2026 ROUVERT,
+  case Konditionen COCHÉE, langue DE.
