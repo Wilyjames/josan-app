@@ -251,6 +251,14 @@ PROOF {
      without measuring is worse than a red one. NEVER guard an assertion
      with `if (x)`: assert the fixture produced something FIRST
      (`expect(e).toBeTruthy()`), then assert the rule.
+  P15 THE SCREEN'S LABEL IS NOT THE CODE'S TERM. On 17.08 I swept ELEVEN
+     weeks searching the LN screen for "Ausfallschicht" (the word in
+     `logic.js`), found only the explanatory sentence, concluded "no
+     Ausfallschicht exists in production" — and was about to SEED one. The
+     plan writes `AUSFALL · UNBEZAHLT`. Searching the code's vocabulary in
+     the UI is searching for a word the UI does not use. Before seeding
+     anything into production, look for the fact under the NAME THE SCREEN
+     GIVES IT — a needless seed dirties production for nothing.
   P14 PICK THE PROBE THE FIX ACTUALLY MOVES. The same bench asserted on
      `needsLn`, which stays true until a Nachweis is ACCEPTED — correct
      behaviour the fix never touches. The value the fix moves was

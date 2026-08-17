@@ -1,40 +1,31 @@
 # CAPSULE — reprise immediate
 
 phase  : P1 (TESTS 1..100)
-cursor : **TEST 33 — LN CYCLE COMPLET (n207 a corriger)**
-nextN  : **n207** (a ecrire)
+cursor : **TEST 34 — CONTROLE, REFUS ET ESCALADE**
+nextN  : **n208**
 profil de travail : **Administrator** (rendu comme trouve, I3)
 
 > La capsule dit OU REPRENDRE, pas ce qui s est passe.
 > L histoire est dans `docs/TEST-ULTIME/SZENARIEN.md` (ledger A), et lui seul.
 > Plafond 40 lignes.
 
-## ETAT — TESTS 31 et 32 CLOS · TEST 33 : correctif n207 ecrit
+## ETAT — TESTS 31, 32 et 33 CLOS · curseur -> TEST 34
 
-TEST 33 (LN cycle complet) : 3 clauses PASS-JOUE (periode proposee ET
-modifiable, document produit, stornierten non reclames). Defaut **n207**
-mesure aux deux bouts PUIS corrige ce tick : la periode d un Nachweis
-(`zeitraum`) etait saisie, stockee, REAFFICHEE et lue par personne.
+n203 · n204 · n205 · n206 · n207 : clos, deployes, re-mesures (ledger A).
+TEST 33 clos, 5 clauses. Prochain : **TEST 34 — CONTROLE, REFUS ET ESCALADE**
+(`TEST-ULTIME-COMPLET.md:659`) : accepte · refuse avec motif · corrige ·
+re-soumis · escalade apres plusieurs refus, chaque etape tracee et notifiee
+a la bonne personne. Matiere deja en place : deux LN EINGEREICHT deposes par
+`T4-MA-STORNO` (voir P-* ci-dessous), prets a etre acceptes ou refuses.
 
-Correctif : une regle PURE `deckenderLn(lnState,{tag,bi,dd,key})` dans
-`ln/logic.js`, lue par les DEUX ecrans (`lnEintraege` cote Sakra,
-`lnManagementListe` cote controleur). Couverture DERIVEE, pas recopiee :
-aucune migration, et retirer un Nachweis rend leur du aux journees couvertes.
-Portee = la Baustellenbox, doctrine deja ecrite par la maison. Banc 11/12
-rouge avant, 12/12 apres.
+## ⏳ CANDIDATS ECRITS, NON CONVERTIS
 
-**RESTE A FAIRE sur ce defaut** : suite verte -> deploy -> deux
-rechargements -> re-mesurer a l ecran (le Fr 01.01.27 de
-`P-TEST22-JAHRESWECHSEL` doit cesser d etre ANGEFORDERT) -> commit + push.
-
-## ⏳ AUSSI EN ATTENTE
-
-· **Clause 4 du TEST 33 NON ETABLIE** : verifier a l ecran que
-  `T6-BAU-AUSFALL Mo 10.08` est bien une Ausfallschicht. La regle existe et
-  est ecrite (`management.js` : « SEUL un jour Storniert n exige aucun
-  Nachweis »), mais un code lu est un indice, pas un verdict.
-· **Candidat, ledger TEST 32** : une ligne de journal PERDUE (4 mutations du
-  bareme, 3 traces). `spure()` est best-effort et avale son erreur.
+· **Ledger TEST 32** : une ligne de journal PERDUE (4 mutations du bareme,
+  3 traces). `spure()` est best-effort et avale son erreur. A instruire en
+  differentiel : provoquer des ecritures concurrentes sur `state:eventlog`
+  et COMPTER (P12).
+· **Ledger TEST 31** : `stellungnahmeStatus` (« erledigt ») ne touche aucune
+  cloche — 5e chemin de la famille n204. A mesurer avant de nommer.
 
 ## ⛔ UN SEUL CHANTIER DE CODE A LA FOIS, ET COMMIT TOT
 
@@ -80,6 +71,8 @@ Sur qui : **`T4-MA-STORNO`** — jamais un vrai salarie (I2).
 
 ## P-* a nettoyer en fin de campagne (I4)
 
+**LN deposes au TEST 33** : `P-TEST33-LN.png` (sur `P-TEST17-STORNO`, KW 34)
+et `P-TEST33-LN-B.png` (sur `P-TEST22-JAHRESWECHSEL`, KW 53, couvre 2 jours).
 `P-TEST17-STORNO` (KW 34) · `P-TEST17-MATERIAL` · `P-TEST22-JAHRESWECHSEL`
 + semaine `KW 53` · Fuehrerschein `P-TEST17-FS-0001` · `DA-AB 1100 →
 T4-MA-STORNO` · disponibilite `T4-MA-STORNO` 20.08 · marque « nicht
