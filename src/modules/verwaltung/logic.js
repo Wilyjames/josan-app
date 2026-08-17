@@ -443,6 +443,83 @@ export function urlaubstage(vonIso, bisIso) {
   }
   return n;
 }
+// ============================================================
+//  n°217 — UN JOUR NE COMPTE JAMAIS DEUX FOIS.
+//
+//  Mesuré en production (TEST 37) : Urlaub 24–28.08 genehmigt (5 Tage),
+//  puis un second Antrag 27–28.08 genehmigt — Genommen passait à 7 pour
+//  cinq jours ouvrés de congé réels. `gebuchteAntraege` stockait von/bis
+//  de chaque décompte précisément pour connaître l'histoire, et personne
+//  ne relisait ces périodes au moment de compter : la garde n'existait
+//  que par antragId.
+//
+//  La règle vit ICI, en pur, pour être relue par un banc (doctrine n°53) :
+//  · à la RÉSERVATION, seuls comptent les jours qu'aucune entrée ne
+//    compte déjà ;
+//  · au STORNO, chaque jour de l'entrée annulée se TRANSFÈRE à une entrée
+//    restante dont la période le couvre et qui ne le compte pas encore —
+//    sinon il se libère. Sans ce transfert, annuler le premier congé
+//    ferait disparaître du compte des jours encore pris par le second :
+//    le miroir exact du défaut.
+//  Une entrée d'avant ce correctif n'a pas de `tageListe` : sa période
+//  entière fait foi (elle a compté tous ses jours ouvrés).
+// ============================================================
+/** Les jours OUVRÉS d'une période, en ISO — même règle que `urlaubstage`. */
+export function urlaubstageListe(vonIso, bisIso) {
+  const von = String(vonIso || "").slice(0, 10);
+  const bis = String(bisIso || vonIso || "").slice(0, 10);
+  if (!von) return [];
+  const a = new Date(von + "T12:00:00"), b = new Date((bis || von) + "T12:00:00");
+  if (isNaN(a) || isNaN(b) || b < a) return [];
+  const out = [];
+  for (const d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) {
+    const wd = d.getDay();
+    if (wd !== 0 && wd !== 6) out.push(d.toISOString().slice(0, 10));
+  }
+  return out;
+}
+
+/** Les jours qu'une entrée du registre compte RÉELLEMENT. */
+export function wirksameUrlaubstage(eintrag) {
+  if (!eintrag) return [];
+  if (Array.isArray(eintrag.tageListe)) return eintrag.tageListe;
+  return urlaubstageListe(eintrag.von, eintrag.bis);
+}
+
+/** À la réservation : les jours de [von,bis] qu'AUCUNE entrée existante ne
+ *  compte déjà. C'est eux, et eux seuls, qui s'ajoutent à `genommen`. */
+export function neueUrlaubstage(gebucht, vonIso, bisIso) {
+  const belegt = new Set();
+  for (const e of Object.values(gebucht || {}))
+    for (const t of wirksameUrlaubstage(e)) belegt.add(t);
+  return urlaubstageListe(vonIso, bisIso).filter((t) => !belegt.has(t));
+}
+
+/** Au storno : ce que l'entrée annulée avait AJOUTÉ au compte (`tage`) se
+ *  retire — SAUF les jours qu'un Antrag restant couvre encore sans les
+ *  compter : ceux-là lui sont TRANSFÉRÉS, le jour reste pris. Un jour
+ *  qu'une entrée restante compte déjà (double historique, d'avant ce
+ *  correctif) disparaît sans rien rendre — il n'est ni libre ni à
+ *  transférer.
+ *  Retourne { zurueck, umbuchung: {antragId → [jours]} } — `zurueck` est le
+ *  nombre de jours effectivement rendus au solde. */
+export function urlaubStornoPlan(gebucht, antragId) {
+  const alle = { ...(gebucht || {}) };
+  const eintrag = alle[antragId];
+  const meine = wirksameUrlaubstage(eintrag);
+  delete alle[antragId];
+  const rest = Object.entries(alle);
+  const umbuchung = {};
+  let transferiert = 0;
+  for (const tag of meine) {
+    if (rest.some(([, e]) => wirksameUrlaubstage(e).includes(tag))) continue;
+    const erbe = rest.find(([, e]) => urlaubstageListe(e.von, e.bis).includes(tag));
+    if (erbe) { (umbuchung[erbe[0]] = umbuchung[erbe[0]] || []).push(tag); transferiert++; }
+  }
+  const beitrag = eintrag ? (+eintrag.tage || 0) : 0;
+  return { zurueck: Math.max(0, beitrag - transferiert), umbuchung };
+}
+
 /** Date de remise à zéro du Übertrag pour un Jahr donné : LE 30 MARS.
  *  « Remis à zéro le 30 mars » = le 30, c'est déjà zéro — le report se
  *  prend jusqu'au 29 inclus. */

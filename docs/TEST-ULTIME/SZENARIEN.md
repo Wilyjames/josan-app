@@ -10565,3 +10565,105 @@ Le refus parle desormais aux trois endroits : Antrag, journal, message au
 demandeur (banc). Les deux portes passent par `antragAblehnen`. Banc 9/9,
 rouge-avant 0/2/0 -> 1/0/2 contre `46c1186^`. Commits `46c1186` + `3e1b59b`.
 P-* : `rf8lyzf` reste abgelehnt avec ce motif ; solde revenu a 12.
+
+---
+
+## TEST 37 — URLAUB ET RESET · **CLOS** (17.08, tick du matin)
+
+### 1. La reserve du n215 est PAYEE — le 3e consommateur relu au navigateur
+
+Le groupe `MITARBEITER-ANSICHT` s est deplie sans resistance (un clic sur
+l en-tete, puis `T14-MA-B`). Onglet **Stunden**, section
+`URLAUB & STUNDENKONTO`, lu cellule par cellule :
+
+```
+Urlaubsanspruch 2026 : —
+Genommen 2026        : 5 Tage
+Resturlaub verfuegbar : —   (title « Kein Urlaubsanspruch hinterlegt — Vertragsart pruefen »)
+```
+
+Le −5 a disparu de l ecran du salarie. n215 confirme sur ses TROIS
+consommateurs. La navigation etait un simple depliage — l obstacle des
+trois tentatives du tick precedent etait imaginaire.
+
+### 2. Derniere clause : « un jour ne compte jamais deux fois » → **n°217**
+
+JOUE EN PRODUCTION, profil Administrator :
+
+```
+avant : T14-MA-B · Urlaub 24–28.08 GENEHMIGT (TEST 19) · Genommen 5
+geste : 2e Antrag Urlaub 27–28.08 pose par T14-MA-B (P-TEST37), approuve
+apres : Genommen 7 — pour CINQ jours ouvres de conge reels
+```
+
+La table `URLAUB-VERWALTUNG`, cellules lues une a une :
+`T14-MA-B | — | 7 | 0 | — | 30.03.2026`. Les 27 et 28.08 figuraient dans
+les DEUX entrees de `gebuchteAntraege`.
+
+**FAMILLE (ii) — une valeur que personne ne lit.** Le registre stockait
+`von/bis` de chaque decompte precisement pour connaitre l histoire ; la
+garde d idempotence n existait que par `antragId`, jamais par JOUR.
+
+**ET LE MIROIR, ferme dans le meme geste** : sans transfert au storno,
+annuler le PREMIER conge aurait libere des jours que le second couvre
+encore — un jour pris qui ne compte plus nulle part.
+
+### 3. Correctif — la regle vit en pur dans `verwaltung/logic.js`
+
+`urlaubstageListe` · `wirksameUrlaubstage` (une entree d avant le correctif
+compte sa periode entiere) · `neueUrlaubstage` (reservation = jours neufs
+seulement) · `urlaubStornoPlan` (storno = contribution rendue, jours encore
+couverts TRANSFERES a l Antrag restant). `urlaubVerbuchen` et
+`urlaubStornieren` les appliquent ; l ecran DIT le cas zero-jour :
+toast « Tage schon durch anderen Urlaub gezaehlt — 0 abgezogen »
+(+ fr/en/tr/pl/ro).
+
+**BALAYAGE DE FAMILLE** (le motif : compte additif par periode d Antrag
+sans dedoublonnage par jour) : `kategorienAusDaten` (paie) dedoublonne
+deja via `einTagEineKategorie` (n111) ; `urlaubstageImKrank` dedoublonne
+deja (« un jour chevauche par DEUX conges ne se compte qu une fois ») ;
+`buildAbsences/isAbsent` est un booleen par jour, pas un compte. Une seule
+occurrence vivante — corrigee.
+
+### 4. Banc n217 (12 tests, UNIT + KETTE) · rouge-avant **3/12 contre `ea5171c`**
+
+Les trois rouges sont exactement le defaut (Genommen 7), le miroir
+(storno du premier libere les jours du second) et l ecran muet
+(`schonGedeckt` absent). Suite complete : **475 fichiers, 7482 tests, verts**.
+
+### 5. RE-MESURE en production, chunk `index-CBUaQGVv.js` — DIFFERENTIELLE
+
+```
+storno du 2e Antrag        : Genommen 7 -> 5 · entree retiree, AUCUN transfert
+                             (branche « double historique » : le 1er compte deja 27+28)
+re-approbation du meme     : Genommen RESTE 5 · entree {tage:0, tageListe:[]}
+toast capture a l ecran    : « 🏖 Tage schon durch anderen Urlaub gezaehlt — 0 abgezogen »
+storno final               : Genommen 5 · registre = {5ohgwtc} seul
+table URLAUB-VERWALTUNG    : T14-MA-B | — | 5 | 0 | — · 0 solde negatif sur l ecran
+voisin n215 (non-regress.) : Alain Pierre Nguemnang 12 · 0 · 0 · 12 (aus Vertrag)
+console : 0 erreur · reseau : aucun 4xx/5xx
+```
+
+Avant le correctif, le MEME aller-retour donnait 7. DECISION : le jour
+disputer entre deux conges appartient a l Antrag qui l a compte le premier ;
+au storno il se transfere a l Antrag restant qui le couvre — motive par la
+clause de campagne (« un jour ne compte jamais deux fois ») et son miroir
+(un jour pris doit compter UNE fois, pas zero).
+
+### 6. Verdict TEST 37 — les cinq clauses
+
+| clause | etat |
+|---|---|
+| le solde | PASS apres correctif — n°215, re-mesure |
+| le refus avec motif | PASS apres correctif — n°214, re-mesure |
+| le conge a cheval sur deux mois | PASS-JOUE (`a3a66ad`) |
+| la remise a zero au 30.03 | PASS-JOUE — Wortlaut (144) |
+| un jour ne compte jamais deux fois | **PASS apres correctif — n°217, re-mesure differentielle** |
+
+### P-* de ce tick
+
+Antrag `a1786940168455` (T14-MA-B, Urlaub 27–28.08, « P-TEST37
+Doppelzaehlung ») laisse **storniert**, contribution 0 — sans effet sur le
+compte. Konto `3r9br6e` rendu comme trouve : genommen 5, registre
+`{5ohgwtc}`.
+

@@ -4845,7 +4845,10 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
     if(!m)return;
     verwaltungRepository.urlaubVerbuchen({maId:m.id,antragId:a.id,von:a.von,bis:a.bis,
       akteur:DROLE_LABEL[drole]||"Verwaltung"})
-      .then(r=>{if(r.tage>0)toast(`🏖 ${r.tage} ${tt("Urlaubstag(e) vom Konto abgezogen")}`);})
+      .then(r=>{if(r.tage>0)toast(`🏖 ${r.tage} ${tt("Urlaubstag(e) vom Konto abgezogen")}`);
+        // n°217 : deux Anträge chevauchants — les jours déjà comptés ne se
+        // recomptent pas, et l'écran le DIT au lieu de se taire.
+        else if(r.schonGedeckt)toast(`🏖 ${tt("Tage schon durch anderen Urlaub gezählt — 0 abgezogen")}`,"warn");})
       .catch(e=>console.warn("[urlaub] Verbuchung",e));
     // Wortlaut (33) : le congé ne retire personne du plan tout seul. Si des
     // Schichten sont touchées, l'EINSATZLEITUNG doit libérer d'abord —

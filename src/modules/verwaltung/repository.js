@@ -34,7 +34,8 @@ async function spure(e) {
 }
 import {
   dokumentFehler, dokumentTypFehler, schulungFehler, urlaubFehler, kostenFehler,
-  psaArtikelFehler, psaBestellungFehler, urlaubstage } from "./logic.js";
+  psaArtikelFehler, psaBestellungFehler, urlaubstage,
+  neueUrlaubstage, wirksameUrlaubstage, urlaubStornoPlan } from "./logic.js";
 
 export const VERWALTUNG_KEY = "state:verwaltung";
 
@@ -329,16 +330,21 @@ const kv = {
   /** Décompte des jours d'un congé APPROUVÉ sur le compte du Mitarbeiter.
    *  Idempotent par `antragId` : approuver deux fois (ou rouvrir puis
    *  re-valider) ne décompte jamais deux fois — sans cette garde, le solde
-   *  fondrait à chaque clic. */
+   *  fondrait à chaque clic.
+   *  n°217 : idempotent aussi par JOUR — un jour qu'une autre entrée compte
+   *  déjà ne s'ajoute pas une seconde fois (deux Anträge qui se chevauchent).
+   *  L'Antrag est tout de même inscrit au registre, avec les seuls jours
+   *  qu'il compte réellement, pour que son storno rende juste. */
   async urlaubVerbuchen({ maId, antragId, von, bis, akteur }) {
     if (!maId) throw new Error("Mitarbeiter fehlt");
-    const tage = urlaubstage(von, bis);
-    if (!(tage > 0)) return { tage: 0, konto: null };
+    if (!(urlaubstage(von, bis) > 0)) return { tage: 0, konto: null };
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     const konto = { ...((S.urlaubKonto || {})[maId] || {}) };
     const gebucht = { ...(konto.gebuchteAntraege || {}) };
     if (antragId && gebucht[antragId]) return { tage: 0, konto, schonGebucht: true };
-    if (antragId) gebucht[antragId] = { tage, am: new Date().toISOString(), von, bis };
+    const tageListe = neueUrlaubstage(gebucht, von, bis);
+    const tage = tageListe.length;
+    if (antragId) gebucht[antragId] = { tage, tageListe, am: new Date().toISOString(), von, bis };
     const neu = {
       ...konto,
       genommen: (+konto.genommen || 0) + tage,
@@ -347,7 +353,7 @@ const kv = {
     };
     await sSet(VERWALTUNG_KEY, { ...S, urlaubKonto: { ...(S.urlaubKonto || {}), [maId]: neu } });
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
-    return { tage, konto: neu };
+    return { tage, konto: neu, schonGedeckt: tage === 0 };
   },
 
   // ---------- Le congé face au PLAN (Wortlaut 25.07, 33) ----------
@@ -435,23 +441,33 @@ const kv = {
       .sort((a, b) => String(a.von || "").localeCompare(String(b.von || "")));
   },
 
-  /** Congé annulé / refusé après coup : on rend les jours. */
+  /** Congé annulé / refusé après coup : on rend les jours.
+   *  n°217 : un jour de l'entrée annulée qu'un autre Antrag GENEHMIGT couvre
+   *  encore ne se libère pas — il se transfère à cet Antrag (le jour reste
+   *  pris). Un jour qu'une entrée restante compte déjà disparaît sans rendre
+   *  (double historique). Le plan est calculé en pur par `urlaubStornoPlan`. */
   async urlaubStornieren({ maId, antragId, akteur }) {
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     const konto = { ...((S.urlaubKonto || {})[maId] || {}) };
     const gebucht = { ...(konto.gebuchteAntraege || {}) };
     const eintrag = antragId && gebucht[antragId];
     if (!eintrag) return { tage: 0, konto };
+    const plan = urlaubStornoPlan(gebucht, antragId);
     delete gebucht[antragId];
+    for (const [zuId, tage] of Object.entries(plan.umbuchung)) {
+      const e = gebucht[zuId];
+      const liste = [...wirksameUrlaubstage(e), ...tage].sort();
+      gebucht[zuId] = { ...e, tage: liste.length, tageListe: liste };
+    }
     const neu = {
       ...konto,
-      genommen: Math.max(0, (+konto.genommen || 0) - (+eintrag.tage || 0)),
+      genommen: Math.max(0, (+konto.genommen || 0) - plan.zurueck),
       gebuchteAntraege: gebucht,
       ...herkunftFelder(akteur),
     };
     await sSet(VERWALTUNG_KEY, { ...S, urlaubKonto: { ...(S.urlaubKonto || {}), [maId]: neu } });
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
-    return { tage: eintrag.tage, konto: neu };
+    return { tage: plan.zurueck, konto: neu };
   },
 
   async kostenSpeichern(k) {
