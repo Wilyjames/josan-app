@@ -10840,3 +10840,44 @@ suivre).
 RESTE au TEST 39 : PSA & Kleidung (attribution, commande, livraison,
 stock, couts -> statistique) · Medizinische Unterlagen (qui voit quoi).
 
+
+### TEST 39 · ecran PSA & KLEIDUNG — CLOS, zero defaut nouveau (tick du matin, 3e)
+
+Sonde `P-TEST39-WESTE` (article, Bestand 5, Mindest 2) + Bestellung ×3,
+45 EUR — tout retire en fin de tick, le differentiel EST le nettoyage.
+
+**COMMANDE** : formulaire Artikel/Menge/Lieferant/Betrag/Datum/Status ;
+ligne « 3 · 17.08.26 · 45,00 EUR · offen ».
+**LIVRAISON** : dialogue explicite « Bestand wird erhoeht und die Kosten
+fliessen in die Statistik (PSA & Kleidung) » -> Buchen. Apres :
+**STOCK** 5 -> 8 Stueck (ecran + etat d accord), statut **geliefert**.
+**COUTS -> STATISTIQUE, charniere prouvee aux DEUX bouts (P8)** :
+
+```
+amont (verwaltung)  : kostenPositionen « PSA-Bestellung: P-TEST39-WESTE ×3 » · 45 · psa_kleidung
+aval  (Statistiker) : Kostenmodell « 💶 PSA-Bestellung: P-TEST39-WESTE ×3 · 45,00 EUR ·
+                      PSA & Kleidung · 📅 17.08.26 · 🎯 Pauschal / global »
+```
+
+Le meme nombre, avec son mode d action (Wortlaut 27 : einstellen wie die
+Kosten wirken).
+**ATTRIBUTION — DECISION** : le Wortlaut (130) fixe une FRONTIERE de
+responsabilite — « la BESTELLUNG des PSA/Kleidung releve de la VERWALTUNG
+(pas de Material) » — et (27) l inventaire des couts ; AUCUN registre
+d attribution par Mitarbeiter n est exige. Le hint de l ecran (« Ausgabe &
+Bestellung laufen ueber die Verwaltung ») enonce cette frontiere. Je ne
+fabrique pas un registre (I16). PAS un PASS deguise : le registre n existe
+pas, et rien ne l exige.
+**OBSERVATION (pas un defaut)** : supprimer une Bestellung GELIEFERT
+retracte sa position de cout (le Kostenmodell la perd) mais laisse le
+stock a +3 — geste de correction admin, Bestand editable a la main, le
+Wortlaut ne parle pas. Note pour l axe profondeur (P3) si le sujet revient.
+**NETTOYAGE re-mesure** : PSA-BESTAND (0), zero trace P-TEST39 au
+Kostenmodell, voisin « FINALTEST PSA Simulation 222 EUR » intact.
+Console : 1 × ERR_QUIC_PROTOCOL_ERROR — transport reseau transitoire,
+toutes les mesures ont abouti ; pas un defaut app.
+
+RESTE au TEST 39 : Medizinische Unterlagen — confidentialite stricte, qui
+voit quoi (jouer au moins un profil qui ne DOIT PAS voir ; I3 : annoncer
+et restaurer le profil).
+
