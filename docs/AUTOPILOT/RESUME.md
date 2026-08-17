@@ -1,7 +1,7 @@
 # CAPSULE — reprise immediate
 
 phase  : P1 (TESTS 1..100)
-cursor : **TEST 31 — NOTATION & STELLUNGNAHME : OUVERT**
+cursor : **TEST 31 CLOS → TEST 32 (bareme reglable)**
 nextN  : **n206**
 profil de travail : **Administrator** (rendu comme trouve, I3)
 
@@ -27,14 +27,28 @@ Le 17.08, deux ticks ont travaille en meme temps sur
 `notation/repository.js` et se sont detruits mutuellement (blocs et banc
 effaces du disque, rien de commite). Voir I16.
 
-## PROCHAIN GESTE
+## PROCHAIN GESTE — TEST 32
 
-· **DERNIERE clause du TEST 31** : l **effet de la note sur l assistant de
-  planification** (`hinweiseFuerPersonen`, `App.jsx:3154`). A JOUER a l ecran
-  cote Dispo. Apres elle, le TEST 31 se CLOT et on passe au TEST 32 (bareme
-  reglable : vaut pour l avenir, ne reecrit pas le passe, trace du changement).
-· Candidat non converti : `stellungnahmeStatus` (« erledigt ») ne touche
-  aucune cloche — 5e chemin de la famille n204. A mesurer avant de nommer.
+**TEST 31 EST CLOS** : 6 clauses jouees, 4 defauts corriges (n201, n203, n204,
+n205), 1 retracte (n200). Detail et reserves au ledger A.
+La derniere clause (effet sur l assistant de planification) est PASS-JOUE : le
+signal vit dans le `title` de la pastille `⚙ NN% · <mot>` de la
+Schicht-Bereitschaft — deux pastilles sur deux Schichten, non bloquant, et il
+dit « Schuldfrage OFFEN » avec sa sortie.
+⚠ **Un signal peut etre present et INVISIBLE au texte** : chercher l ATTRIBUT
+(`title`) avant de conclure a l absence.
+
+**TEST 32 — le bareme reglable.** Spec a charger VERBATIM depuis
+`docs/TEST-ULTIME-COMPLET.md`. Trois clauses connues d avance : il vaut pour
+l AVENIR, il ne REECRIT PAS le passe (une note deja posee garde son delta), et
+le changement laisse une TRACE. Ecran : `Notation & Stellungnahme` >
+`⚙ Bewertungsregeln`. Le barème actuel est affiche « Ausgewogen · seit
+2026-08-15 · master ».
+
+**RESERVES OUVERTES du TEST 31, a reprendre plus tard** : la reponse du
+salarie n est pas ATTACHEE a l affaire ; aucune **Frist** n existe (refus d en
+inventer une) ; candidat `stellungnahmeStatus("erledigt")` = 5e chemin de la
+famille n204, a MESURER avant de nommer.
 Sur qui : **`T4-MA-STORNO`** — jamais un vrai salarie (I2).
 
 ## INSTRUMENT — quatre pieges payes

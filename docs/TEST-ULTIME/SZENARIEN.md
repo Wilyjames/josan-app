@@ -7320,3 +7320,71 @@ Di/Mi ». Correct pour une demande d'entretien, un peu de travers pour une
 version des faits. Ce qui manque est un libellé contextuel, pas une porte :
 la porte existe maintenant. Noté, non converti — et à instruire avec la
 réserve « réponse attachée à l'affaire », qui est le même sujet.
+
+### ✅ TEST 31 — DERNIÈRE CLAUSE : l'effet de la note sur l'assistant de planification — PASS-JOUE
+
+Joué en production (17.08 ~02h25), Wochenplan KW 34, profil Administrator,
+carte `P-TEST17-STORNO` dépliée. Le signal ne vit pas dans un libellé mais
+dans le **`title` de la pastille de préparation** — d'où l'invisibilité à
+`innerText`, et la nécessité de lire l'attribut :
+
+    ⚙ 67% · Heute bearbeiten
+      • 2 nicht bestätigt: T4-MA-STORNO, T14-MA-B
+      • T4-MA-STORNO: Schuldfrage offen: P-TEST31 Schuldfrage-Probe
+        (P-TEST31-BAUSTELLE)
+      · T4-MA-STORNO: Schuldfrage offen: P-TEST31 Vorfall (Test): genannt,
+        nicht verurteilt (P-TEST31-NOMMER)
+      → Schuldfrage in Notation & Stellungnahme entscheiden
+
+    ⚙ 79% · Beobachten
+      • T4-MA-STORNO: Schuldfrage offen: … → Schuldfrage in Notation &
+        Stellungnahme entscheiden
+
+**LES QUATRE EXIGENCES DU WORTLAUT §117.2, VÉRIFIÉES UNE À UNE** :
+1. **« le signal suit l'HOMME, pas le chantier »** — DEUX pastilles, sur DEUX
+   Schichten distinctes, portent le même signal. Il apparaît partout où la
+   Disposition le planifie.
+2. **« se voit là où on planifie »** — c'est bien la pastille de
+   Schicht-Bereitschaft, l'outil de décision du planificateur, pas un écran
+   annexe qu'il faudrait penser à ouvrir.
+3. **« NON BLOQUANT »** — 67 % et 79 %, mots « Heute bearbeiten » et
+   « Beobachten ». Une alerte graduée, aucun verrou, aucun refus de planifier.
+   Wilfrid avait explicitement écarté les niveaux 2 et 3 : c'est respecté.
+4. **« nommer n'est pas condamner »** — le texte dit **« Schuldfrage OFFEN »**,
+   la question, jamais la faute. Et il nomme l'affaire pour qu'on puisse la
+   traiter, pas la personne pour qu'on s'en méfie.
+
+**ET LA CONVENTION DE LA MAISON EST TENUE** : le fait est dit AVEC sa sortie —
+« → Schuldfrage in Notation & Stellungnahme entscheiden ». Même règle qu'aux
+n191/n197/n203 : on n'annonce pas un problème sans dire où le résoudre.
+
+**PIÈGE PAYÉ ET ÉVITÉ** : `innerText` ne montrait qu'un seul
+« Stellungnahme » — l'entrée de MENU. J'ai failli conclure « aucun signal ».
+La lecture du code a montré que `hinweiseFuerPersonen` alimente
+`schichtBereitschaft`, donc un `title`. **Un signal peut être présent et
+invisible au texte : chercher l'ATTRIBUT avant de conclure à l'absence** (P4).
+
+---
+
+## 🏁 TEST 31 — CLOS. Six clauses jouées, quatre défauts corrigés, un rétracté.
+
+| clause | verdict |
+|---|---|
+| ce que coûte chaque manquement | PASS-JOUE (barème lu, `MANUELL: -5` visible depuis n200) |
+| la Stellungnahme demandée, sa réponse, son délai | PASS-JOUE **avec RÉSERVES** (n205 : porte ouverte ; réponse non ATTACHÉE à l'affaire, DÉLAI inexistant) |
+| nommer n'est pas condamner | PASS-JOUE (95 → 95 après nommage, témoin à 95) |
+| la décision manuelle | PASS-JOUE (motif obligatoire depuis n203, signée et datée) |
+| sa réversibilité | PASS-JOUE (95 → 90 → 95, et les cloches suivent depuis n204) |
+| l'effet sur l'assistant de planification | PASS-JOUE (ci-dessus) |
+
+**DÉFAUTS DU TEST 31** : n200 (**RÉTRACTÉ** — l'anomalie n'existait pas ;
+gain réel conservé : le malus manuel est enfin visible) · **n201** la note
+objective ne se calculait jamais · **n203** la faute se constatait sans motif ·
+**n204** le chemin de retour laissait les cloches debout · **n205** la demande
+d'explication n'avait pas de porte.
+
+**RÉSERVES NON DÉGUISÉES EN PASS, à reprendre** : la réponse du salarié n'est
+pas rattachée à la Stellungnahme (la Dispo la reçoit comme un Gespräch), et
+aucune **Frist** n'existe — refusé d'en inventer une, un délai finit par
+nourrir une note. Plus le candidat `stellungnahmeStatus("erledigt")`, 5ᵉ
+chemin de la famille n204, à mesurer avant d'être nommé.
