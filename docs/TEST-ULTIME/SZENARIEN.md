@@ -8572,3 +8572,75 @@ onglet resté ouvert pendant un déploiement demande un chunk paresseux
 supprimé, reçoit du HTML avec un code de **succès**, et échoue sur le MIME.
 Aucune surveillance fondée sur le statut ne peut voir ça. Un `/assets/*.js`
 manquant devrait rendre **404**, pas 200.
+
+## TEST 34 — CONTRÔLE, REFUS ET ESCALADE : trois clauses jouées, une bloquée
+
+Spec verbatim (`TEST-ULTIME-COMPLET.md:659`) : « Fais contrôler le Nachweis.
+Teste : accepté · refusé avec motif · corrigé · re-soumis · escalade après
+plusieurs refus. **Chaque étape tracée et notifiée à la bonne personne.** »
+
+### ✅ ACCEPTÉ — PASS-JOUE
+
+`P-TEST17-STORNO` KW 34 : Leistungszeitraum accepté à `01:05:28`, box
+`17.08-23.08.26|2|box` = `bestaetigt:true, tage:[3], akteur:"Administrator"`,
+et le journal central porte `ln_zeitraum_akzeptiert` avec sa Baustelle et ses
+bornes. La ligne du jeudi passe `✓ GEPRÜFT` et `ablehnen` devient inerte —
+une affaire réglée ne se refuse plus.
+
+### ✅ REFUSÉ AVEC MOTIF — PASS-JOUE, et mieux que prévu
+
+`P-TEST22-JAHRESWECHSEL` Mi 30.12 : `st:"abgelehnt"`, motif
+`« P-TEST34 : Stundenzettel unleserlich, bitte neu einreichen »`. Le champ est
+**obligatoire** (`pflicht:true`) et part **vide** — le code explique pourquoi :
+un motif pré-rempli accuserait le déposant d'un défaut qu'on n'a pas constaté.
+
+**ET LA NOTIFICATION EST EXEMPLAIRE** — mesurée dans `state:msgs`, destinée à
+`maId 74mhuf0` :
+
+    ❌ Hizmet belgen (LN) reddedildi · P-TEST22-JAHRESWECHSEL · Çarşamba
+       30.12.26: P-TEST34 : Stundenzettel unleserlich, bitte neu einreichen
+       — lütfen yeniden yükle.
+
+L'enveloppe est **en turc**, la langue du destinataire ; le motif écrit par un
+humain reste **mot pour mot**. C'est exactement la doctrine que le module
+s'était donnée après le S-083 : « le motif standardisé appartient à l'app, il
+se traduit ; la note libre, non — l'app n'invente pas la traduction de
+quelqu'un ». Elle tient.
+
+**CORRECTION DE MA PROPRE LECTURE (P4)** : j'avais d'abord conclu « aucune
+notification de refus » parce que `state:notifv2` n'en portait pas. Le canal
+est `state:msgs`. Une absence dans UN magasin n'est pas une absence.
+
+### ❌ DÉFAUT n°210 — LE REFUS DE LA VUE v1 NE COMPTE PAS, ET NE LAISSE RIEN
+
+Le refus vient d'aboutir. Il n'a pourtant écrit **ni compteur, ni trace** :
+
+| ce que la spec exige | vue `Klassisch` (v1) | module (`managementRepository.ablehnen`) |
+|---|---|---|
+| escalade après plusieurs refus | `anzahlAblehnungen` **jamais écrit** | `anzahl = (rec.anzahlAblehnungen \|\| 0) + 1`, puis `eskalation = anzahl >= LN_ESKALATION_SCHWELLE` |
+| chaque étape **tracée** | **aucune** ligne au journal central | `logEreignis({aktion:"ln_abgelehnt", …, details:{anzahl, eskalation}})` |
+
+**MESURÉ AUX DEUX BOUTS** : le record refusé ne contient que
+`{st, motiv, pruefTs}` — pas de `anzahlAblehnungen` ; et `state:eventlog` n'a
+aucun `ln_abgelehnt` (sa dernière ligne LN est l'acceptation de `01:05:28`,
+alors que le refus porte `pruefTs 01:53:05`).
+
+**CAUSE — la même racine que le n°208** : la vue `Klassisch` est un **chemin
+de décision parallèle** qui ne suit pas les règles du module. Le n°208 touchait
+son AFFICHAGE ; celui-ci touche ses ÉCRITURES. Deux défauts distincts, une
+seule racine — ce que le code appelait déjà « le quatrième lecteur » est aussi
+un quatrième **auteur**.
+
+**CE QUE ÇA COÛTE** : un Sakra peut être refusé indéfiniment depuis cet écran
+sans qu'aucune escalade ne parte au Teamleiter, et sans qu'une seule ligne
+n'en garde mémoire. Le seuil de la maison devient inatteignable **par le
+chemin que la Disposition a sous la main**.
+
+**ÉTABLI, NON CONVERTI.** Correctif + banc au prochain tick, probablement
+commun avec le n°208 : faire passer les écritures de la vue v1 par le
+repository du module, au lieu d'un `setRec` local.
+
+### ⏳ CLAUSES NON ENCORE JOUÉES
+
+`corrigé` et `re-soumis` (le Sakra redépose après refus), puis `escalade` —
+cette dernière **bloquée par le n°210** tant que le compteur n'est pas écrit.

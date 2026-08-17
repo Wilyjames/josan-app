@@ -5523,6 +5523,7 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
   const waErhalten=(r)=>{setRec(r.bi,r.d,{st:"whatsapp",wer:(r.rec&&r.rec.wer)||"",ts:new Date().toISOString()});
     updateWeek(wi,w=>{w.blocks[r.bi].days[r.d].ln="X";});
     lnNotify(r,true);
+    lnLog(r,"ln_erhalten");
     toast(tt("LN als per WhatsApp erhalten markiert ✓"));};
   const sakraAn=(title,dd,team,sakName)=>{const ziel=sakName?team.filter(e=>e.name===sakName):team;
     const now=new Date().toISOString();const add=[];
@@ -5533,6 +5534,25 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
     else toast(tt("Kein Mitarbeiter gefunden"),"warn");};
   const sakraMsg=(r)=>sakraAn(r.title,r.dd,r.team,r.sak);
   const lnMustRead=(r)=>r.rec&&r.rec.fileId&&!seen.has(lnKey(week.tag,r.bi,r.d));
+  // n°210 : LE JOURNAL PROMETTAIT UNE TRACE QUE PERSONNE NE LUI DONNAIT.
+  // `VERLAUF — WER HAT WAS GETAN` annonce « Jede Aktion des LN-Managements
+  // (Pruefung, Ablehnung, Neu-Zuordnung, Loeschung) ». Le module LN tient
+  // parole (`managementRepository.js:117,140`). Cette table-ci, non : ses
+  // quatre decisions changeaient le sort d un Nachweis sans laisser une
+  // ligne. `logEreignis` est pourtant importe ici et appele 19 fois pour
+  // d autres domaines — le fait arrivait, la regle existait, rien ne
+  // l appelait. Famille (iii).
+  // On reprend le vocabulaire du module (`ln_akzeptiert` / `ln_abgelehnt` /
+  // `ln_erhalten`) et sa forme d appel : meme `ref`, meme `details`.
+  const lnLog=(r,aktion,grund)=>{
+    try{
+      logEreignis({aktion,ref:lnKey(week.tag,r.bi,r.d),
+        ...(grund?{grund}:{}),
+        details:{baustelle:r.title||null,wer:(r.rec&&r.rec.wer)||r.sak||null,
+          tag:r.dd||null,quelle:"wochentabelle"}})
+        .catch(e=>console.warn("[ln] verlauf",e));
+    }catch(e){console.warn("[ln] verlauf",e);}
+  };
   const LN_STATI=[["","fehlt"],["hochgeladen","hochgeladen"],["digital","digital erfasst"],["whatsapp","per WhatsApp erhalten"],["geprueft","geprüft ✓"],["abgelehnt","abgelehnt"]];
   const setStatus=(r,st)=>{
     if((st==="geprueft"||st==="abgelehnt")&&lnMustRead(r))return toast("Bitte zuerst den Nachweis öffnen","warn");
@@ -5545,10 +5565,14 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
     updateWeek(wi,w=>{w.blocks[r.bi].days[r.d].ln=(st==="geprueft"||st==="whatsapp")?"X":"";});
     if(st==="geprueft"||st==="whatsapp")lnNotify(r,true);
     if(st==="abgelehnt")lnNotify(r,false,rec.motiv);
+    if(st==="geprueft")lnLog(r,"ln_akzeptiert");
+    else if(st==="whatsapp")lnLog(r,"ln_erhalten");
+    else if(st==="abgelehnt")lnLog(r,"ln_abgelehnt",rec.motiv);
     toast(tt("LN-Status gespeichert"));};
   const pruefen=(r)=>{if(lnMustRead(r))return toast("Bitte zuerst den Nachweis öffnen","warn");setRec(r.bi,r.d,{...(r.rec||{}),st:"geprueft",pruefTs:new Date().toISOString(),pruefer:DROLE_LABEL[drole]||"LN"});
     updateWeek(wi,w=>{w.blocks[r.bi].days[r.d].ln="X";});
     lnNotify(r,true);
+    lnLog(r,"ln_akzeptiert");
     toast(tt("LN geprüft — LN-Haken gesetzt"));};
   const ablehnen=async(r)=>{if(lnMustRead(r))return toast("Bitte zuerst den Nachweis öffnen","warn");
     // Le prompt proposait « unleserlich / unvollständig » PRÉ-REMPLI : valider
@@ -5565,6 +5589,7 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
     setRec(r.bi,r.d,{...(r.rec||{}),st:"abgelehnt",motiv,pruefTs:new Date().toISOString()});
     updateWeek(wi,w=>{w.blocks[r.bi].days[r.d].ln="";});
     lnNotify(r,false,motiv);
+    lnLog(r,"ln_abgelehnt",motiv);
     toast(tt("Abgelehnt — Uploader informiert"));};
   const download=async(r)=>{if(!r.rec||!r.rec.fileId)return;setSeen(s=>new Set(s).add(lnKey(week.tag,r.bi,r.d)));
     const f=await getFile(r.rec.fileId);
