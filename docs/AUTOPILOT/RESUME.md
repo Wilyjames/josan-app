@@ -1,8 +1,7 @@
 # CAPSULE — reprise immediate
 
 phase  : P1 (TESTS 1..100)
-cursor : **TEST 36** — 4 clauses fermees, la demi-clause « effet sur le PLAN »
-         reste OUVERTE (un separateur a jouer, ci-dessous)
+cursor : **TEST 37 — URLAUB ET RESET** (le 36 est CLOS, 5 clauses sur 5)
 nextN  : **n214**
 profil de travail : **Administrator** (rendu comme trouve, I3)
 
@@ -10,47 +9,49 @@ profil de travail : **Administrator** (rendu comme trouve, I3)
 > L histoire est dans `docs/TEST-ULTIME/SZENARIEN.md` (ledger A), et lui seul.
 > Plafond 40 lignes.
 
-## ETAT — n213 CONVERTI, deploye, re-mesure (chunk `index-CqJ-KXCp.js`)
+## ETAT — TEST 36 CLOS, sans code touche ce tick
 
-L app relancait a 3, 7 et 14 jours pour une AU que **personne ne pouvait
-deposer** (mesure a l ecran : 3 dossiers, 0 bouton, 0 `input[type=file]`).
-La porte est posee sur l ecran du manque, franchie par le chemin reel
-(`File`+`DataTransfer`+`change`) : liste **(3) → (2)**, `fileId` + `fname` +
-`auNachgereicht` au magasin, ligne `au nachgereicht` **visible** au Verlauf.
-Banc 14 tests, **13/14 rouges** sur `e8f323e`. 7 chaines i18n × 5 langues.
+Le separateur du PLAN est joue : la promesse « Abwesende … werden **bei der
+Zuweisung** markiert » est **TENUE**. Deux preuves a l ecran, KW 34,
+`T4-MA-STORNO` (krank 20.08, `genehmigt`, planifie ce jour-la) :
+· ecran d ensemble, panneau `Planungsqualität` : `1 × Krank`, avec
+  `title = "Abwesenheit prüfen oder andere Person wählen — P-TEST17-STORNO
+  Donnerstag"` ;
+· **Kasten ouvert** (l ecran de la Zuweisung) : la ligne dont l `input` vaut
+  `T4-MA-STORNO` porte une chip rouge **`KRANK!`**.
+Avant ouverture : 8 `.wchip`, **aucune rouge**. Apres : 8
+`input[list=k2-manames]`, **3 `.wchip.red`**. La marque n etait pas absente —
+l ecran ou elle vit n etait pas ouvert.
 
 ## ▶ REPRENDRE ICI
 
-1. **Le separateur du PLAN, pour fermer le TEST 36** : affecter un salarie
-   **deja malade** (`T14-MA-C`, malade 17→21.08) a un nouveau creneau et voir
-   si une marque apparait. Promesse tenue (« bei der Zuweisung ») ou manque.
-   La Zuweisung n est PAS dans un `<select>` de l ecran d ensemble — elle vit
-   dans le **Kasten ouvert en grand**.
+1. **TEST 37 — URLAUB ET RESET** (spec `TEST-ULTIME-COMPLET.md:688`).
 2. **n214, etabli non converti** : l escalade LN arrive mais ne dit pas OU —
    `Öffnen` ouvre les LN sur la semaine AFFICHEE (KW 34) alors que le cas est
    en KW 53 ; `ziel:{view:"ln"}` **sans `lnKey`**. Le mecanisme existe
-   (`App.jsx:1373`, S-082) et la cle est dans l id `ln-eskalation:…|0|2`.
-3. **Puis TEST 37**, dans l ordre.
-4. **n208 non converti** : la table `Klassisch` v1 reclame un Nachweis pour le
+   (`App.jsx:1373`, S-082), la cle est dans l id `ln-eskalation:…|0|2`.
+3. **n208 non converti** : la table `Klassisch` v1 reclame un Nachweis pour le
    mercredi STORNIERT et pour le vendredi couvert (n207).
-5. **Dette nommee** : la table hebdo de `App.jsx` ecrit en parallele du
+4. **Dette nommee** : la table hebdo de `App.jsx` ecrit en parallele du
    repository (n208, n210, n211 y sont nes).
-6. **Candidats** : `abwesenheitsImpakt` calcule un panneau que seuls
-   `eingereicht`/`in_pruefung` affichent — une saisie directe en `genehmigt`
-   le saute ; un `/assets/*.js` absent repond 200 + `text/html` ; `spure()` a
-   perdu 1 ligne sur 4 mutations ; `stellungnahmeStatus("erledigt")` ne retire
-   aucune cloche.
+5. **Candidats** : `abwesenheitsImpakt` calcule un panneau que seuls
+   `eingereicht`/`in_pruefung` affichent ; le selecteur de candidats
+   (`nichtFrei` + `grund`, `App.jsx:3238`) **non exerce** ; un `/assets/*.js`
+   absent repond 200 + `text/html` ; `spure()` a perdu 1 ligne sur 4
+   mutations ; `stellungnahmeStatus("erledigt")` ne retire aucune cloche.
 
-## ⚠ CE QUE J AI RETIRE CE TICK (I14)
+## ⚠ LA LECON DU TICK — trois retractations sur UNE clause
 
-J avais ecrit « TEST 36 CLOS, 5/5 PASS-JOUE ». Faux : la clause du PLAN est
-mesuree mais **pas tranchee** — le voisin (`63b0626`) l a explicitement
-laissee ouverte. Corrige dans le ledger.
+Une mesure invalide ne devient pas vraie parce qu on avoue qu elle etait
+invalide : il faut la REFAIRE. La 2e retractation avait corrige la methode et
+**garde la conclusion**. Et : quand une promesse nomme un MOMENT (« bei der
+Zuweisung »), aller sur l ecran de ce moment-la — chercher au mauvais moment
+ressemble trait pour trait a une absence.
 
 ## P-* a nettoyer en fin de campagne (I4)
 
-**`P-TEST36-AU.png`** (AU sur le Krank de `T14-MA-C` 17→21.08, `file:nd909f5`
-— la retirer fera reapparaitre le dossier dans les relances, c est voulu) ·
+`P-TEST36-AU.png` (AU sur le Krank de `T14-MA-C` 17→21.08, `file:nd909f5` — la
+retirer fera reapparaitre le dossier dans les relances, c est voulu) ·
 `P-TEST33-LN.png` · `P-TEST33-LN-B.png` · `P-TEST22-JAHRESWECHSEL` KW 53
 (`Mi 30.12.26` `abgelehnt` `anzahlAblehnungen: 2` + notification
 `ln-eskalation:28.12-03.01.27|0|2`) · `P-TEST17-STORNO` (KW 34) ·

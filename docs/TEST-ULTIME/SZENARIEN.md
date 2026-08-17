@@ -9949,3 +9949,97 @@ faute.
 **REGLE AJOUTEE** : avant de reparer, ETABLIR la cible par le journal
 (`state:eventlog`, `aktion: antrag_*`, `ref.antragId`). Deduire d un ecran ce
 qu un journal enonce, c est refaire la faute qu on repare.
+
+---
+
+## TEST 36 · LE SEPARATEUR JOUE — **la promesse est TENUE**, et je retire « aucune marque »
+
+### 1. RETRACTATION (I14) — la phrase etait fausse, et elle etait DEJA corrigee une fois
+
+Le ledger portait, apres la retractation du differentiel :
+
+> « Ce qui reste ouvert, c est seulement "werden bei der Zuweisung markiert" :
+> **rien n apparait sur le plan hebdomadaire lui-meme**. »
+
+**Faux.** La marque existe, a DEUX endroits, et je les ai lues a l ecran.
+La premiere retractation avait corrige la METHODE (un differentiel qui n avait
+jamais eu lieu) mais avait **garde la conclusion** qu elle produisait. Une
+mesure invalide ne devient pas vraie parce qu on avoue qu elle etait invalide :
+il faut la REFAIRE (P16). C est ce tick qui la refait.
+
+### 2. LA MESURE — profil `Administrator`, `Wochenplan` KW 34, sujet `T4-MA-STORNO`
+
+Sujet etabli et non devine : Krank `2026-08-20 → 2026-08-20`, statut
+`genehmigt` (relu dans `state:antraege` avant ET apres ce tick), planifie le
+jeudi 20.08 sur `P-TEST17-STORNO` 07:00–15:00.
+
+**(a) Sur l ecran d ensemble** — panneau `Planungsqualität` :
+
+```
+1 × Krank
+title = "Abwesenheit prüfen oder andere Person wählen — P-TEST17-STORNO Donnerstag"
+```
+
+Il compte, il nomme le chantier, il nomme le jour, et il dit quoi faire.
+
+**(b) DANS LE KASTEN OUVERT — l ecran de la Zuweisung, celui que la promesse
+designe.** Trois marques rouges, dont deux sur mon sujet :
+
+```
+ligne  input value = "T4-MA-STORNO"   ->  chip rouge  KRANK!
+et, a cote                                KRANK → Abwesenheit prüfen oder andere Person wählen
+```
+
+(`innerText` rend le texte transforme par CSS : le code ecrit `Krank!`.)
+
+La marque est donc **exactement la ou la promesse la place** — « **bei der
+Zuweisung** », sur l ecran ou l on affecte, pas sur la vue en lecture seule.
+
+### 3. POURQUOI LA PREMIERE LECTURE NE LA VOYAIT PAS
+
+La vue hebdomadaire a **deux rendus** du meme Kasten : en lecture, les noms
+sont du texte (`T4 | T4-MA-STORNO | 100 SI`) ; en edition, ce sont des
+`<input list="k2-manames">` — et c est CE rendu-la qui porte
+`{a && <span className="wchip red">{a}!</span>}`. Compte fait avant ouverture :
+**8 `.wchip`, aucune rouge**. Apres ouverture du Kasten : **8
+`input[list=k2-manames]`, 3 `.wchip.red`**. La marque n etait pas absente :
+l ecran ou elle vit n etait pas ouvert.
+
+**LECON D INSTRUMENT** : quand une promesse nomme un MOMENT (« bei der
+Zuweisung », « a l acceptation », « au depot »), aller sur l ecran de ce
+moment-la avant de conclure a une absence. Chercher au mauvais moment ressemble
+trait pour trait a une absence.
+
+### 4. CE QUE JE N AI PAS EXERCE, et que je ne compte pas
+
+Le selecteur de candidats (`nichtFrei` + `grund`, `App.jsx:3238`) — celui qui
+liste les gens NON disponibles avec leur motif — n etait pas rendu dans l etat
+ou se trouvait l ecran (`0 .team-pill`). Il n a donc pas ete joue. La clause
+n en depend pas : elle est etablie par (a) et (b). Je l ecris plutot que de le
+faire passer pour mesure.
+
+### 5. TEST 36 — **CLOS · PASS-JOUE**, 5 clauses sur 5
+
+| clause | verdict |
+|---|---|
+| la saisie | **PASS-JOUE** — `antrag_telefonisch`, ref complet |
+| l AU fournie plus tard | **PASS-JOUE** — n°213 converti, porte franchie a l ecran |
+| le chevauchement avec un conge pose | **PASS-JOUE** — `Krank STATT URLAUB`, 24 + 16 = 40 h |
+| l effet sur **Lohn / Nachweis** | **PASS-JOUE** |
+| l effet sur le **PLAN** | **PASS-JOUE** — `1 × Krank` au Planungsqualität, `KRANK!` sur la ligne dans le Kasten |
+| l effet sur le **COCKPIT** | **PASS-JOUE** — `KRITISCH 1 · T4-MA-STORNO ist am Donnerstag krankgemeldet — aber eingeplant` |
+| la notification | **PASS-JOUE** — aux deux services concernes |
+
+**Defaut ne de ce TEST : n°213**, converti, deploye, re-mesure.
+**Aucune donnee touchee ce tick** : le Kasten a ete OUVERT, rien d autre ;
+`T4-MA-STORNO · krank · 20.08 · genehmigt` verifie identique avant et apres.
+
+### 6. TROIS RETRACTATIONS SUR LA MEME CLAUSE — ce que ca dit
+
+`63b0626` (le differentiel), `7c888cb` (la cible du storno), et celle-ci (la
+conclusion survivante). La clause « effet sur le plan » aura coute trois
+lectures fausses avant la bonne, **et l app avait raison a chaque fois**. Le
+denominateur commun n est pas l app : c est nous, trois fois de suite en train
+de conclure a une absence depuis un ecran qui ne la montrait pas. **Un « rien
+n apparait » est une affirmation aussi forte qu un defaut — elle demande la
+meme preuve.**
