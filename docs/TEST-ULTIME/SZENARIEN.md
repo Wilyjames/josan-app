@@ -69,7 +69,7 @@ nommés sont corrigés/re-mesurés, les réserves sont écrites avec leur motif.
 | 45 | **CLOS** (PASS-JOUÉ) ⟵ *n225 corrigé/re-mesuré le 17.08 : Verlauf = Lohn-Monat = 855,00 €* | n223 ✔, n224 ✔, n225 ✔ | écart URLAUB décoché des 7 contrats non-Vollzeit : pré-existant, constaté, pas touché |
 | 46 | **CLOS** (PASS-JOUÉ) | n226 ✔ | les 7 surcharges `urlaub:false` (données réelles, antérieures à la trace) : constatées, laissées telles quelles — décision métier à Wilfrid |
 | 47 | **CLOS** (PASS-JOUÉ) | n227 ✔, n228 ✔ | rétroactivité du volume sur les mois NON clos = design assumé (l'écran l'annonce) — le verrou des mois clos se juge au TEST 53 |
-| 48 | **OUVERT** — A→F joués en production, **n229 corrigé/re-mesuré** ; reste **n230** (l'écart d'un centime entre le Stundenzettel et la porte de paie) à corriger avant clôture | n229 ✔, n230 ⏳ | — |
+| 48 | **OUVERT** — **n229 ET n230 clos et re-mesurés en production** (621,29 € au Stundenzettel = à l'écran = au CSV = somme des Lohnarten DATEV) ; reste la seule **clause F** à jouer : un taux modifié ne réécrit pas un mois CLOS, preuve prise sur le bloc Monatsabschluss | n229 ✔, n230 ✔ | clause F non jouée : les captures du 17.08 montraient le calcul vivant, pas la photo du mois clos |
 | 49..100 | *non entamés* | | |
 
 **CE QUE CETTE TABLE A TROUVÉ.** La campagne se croyait au TEST 43. Elle est en
@@ -12278,7 +12278,7 @@ paient jamais deux fois.
 **487 fichiers / 7580 tests verts** · build ✓ `DiQc1xYb` · deploy ✓ ·
 chunk `index-DiQc1xYb.js` relu dans le DOM ce tick.
 
-### DÉFAUT n°230 — LE STUNDENZETTEL ET LA PORTE DE PAIE NE DISENT PAS LE MÊME EURO — ⏳ OUVERT
+### DÉFAUT n°230 — LE STUNDENZETTEL ET LA PORTE DE PAIE NE DISENT PAS LE MÊME EURO — ✅ CLOS (PASS-JOUÉ 17.08, build `index-wQqmnooE.js`)
 
 **Le fait, mesuré ce tick sur la MÊME sonde, au MÊME instant, même build :**
 
@@ -12333,3 +12333,143 @@ puis `about:blank`). Reconnexion, session Josan intacte, même build ; les
 écritures déjà faites étaient bien persistées, la restauration a repris là
 où elle s'était arrêtée. Consigné ici pour que la prochaine divergence de
 mesure ne soit pas imputée à l'application.
+
+---
+
+## TEST 48 · n°230 CORRIGÉ ET RE-MESURÉ — 17.08.2026, build `index-wQqmnooE.js`
+
+### LA CAUSE, une fois nommée
+
+Les deux camps lisaient bien la MÊME autorité (`lib/lohn.js#zuschlaegeFuer`) —
+ils se séparaient sur ce qu'ils en faisaient. `nachweisMonat` arrondissait
+**chaque ligne de Lohnart** puis additionnait ; `berechneLohnMonat`,
+`maVerlauf` et l'écran legacy additionnaient l'**exact** puis arrondissaient
+le total. Un fait, deux arrondis. Famille (ii) dans sa forme la plus sournoise :
+la valeur était bien lue, et mal recomposée.
+
+### LA DÉCISION, et son motif
+
+**La ligne d'argent est la LIGNE DE LOHNART DU MOIS, et elle s'arrondit UNE
+fois, au centime. Un total n'est QUE la somme de ses lignes déjà arrondies.**
+
+MOTIF : c'est le niveau auquel l'argent est *déclaré* (une ligne DATEV par
+Lohnart), *imprimé* (le Stundenzettel remis au Mitarbeiter) et *versé* — et
+c'était déjà la convention des deux autorités écrites avant nous
+(`kategorienLohn` par catégorie, `ueberzeitZuschlagFuer` par mois). L'autorité
+unique s'appelle `lib/lohn.js#geldLinie`.
+
+COROLLAIRE écrit dans le code pour que personne ne « corrige » l'inverse :
+`zuschlaegeFuer` ne doit PAS arrondir. Ses euros par Einsatz sont la MATIÈRE
+de la ligne mensuelle. Arrondir là rouvrirait le n°65.
+
+### LE MÊME DÉFAUT VU DE L'ÉCRAN — trouvé en re-mesurant, corrigé dans le même acte
+
+La première re-mesure a déplacé la ligne du mois de 63,28 à 63,29 € mais a
+montré la moitié restante du défaut, exactement celle que le constat de la
+veille nommait déjà : la ligne dépliée affichait
+
+    135,00 €  ·  Nachtzuschlag 12,66 €  ·  Sonntagszuschlag 50,63 €  →  198,28 €
+
+Le lecteur additionne ce qu'il voit et trouve 198,29 €. Un total AFFICHÉ est
+la somme de ce que sa ligne AFFICHE : `lib/lohn.js#einsatzAnzeigeTotal`, posé
+sur les quatre surfaces qui peignent une ligne par Einsatz (écran legacy,
+écran module, détail MA-Verlauf, fiche de paie PDF). Capture de l'état
+intermédiaire conservée —
+`docs/AUTOPILOT/local/t48-n230-a-monatslinie-63-29-aber-zeile-198-28.png`.
+
+### LA MESURE FINALE — sonde T14-MA-B, 2026-08, Std 18 €/h
+
+Sonde volontairement SANS contrat et en régime `azk` : aucune ligne ÜZ, donc
+le cumul mesuré est NZ+SZ **seul** — le centime du n°230 nu, sans le n°229
+par-dessus. Le dimanche 23.08, 18:00–02:00, porte le cumul nuit+dimanche
+(NZ 2,81 h · SZ 5,63 h).
+
+| surface | ce qu'elle dit | preuve |
+|---|---|---|
+| Nachweis / Stundenzettel — `Lohnkosten-Gesamt` | **621,29 €** | `t48-n230-d-nachweis-lohnkosten-621-29.png` |
+| Lohn-Monat à l'écran — `BRUTTO €` | **621,29 €** | `t48-n230-b-lohnmonat-198-29-und-63-29-stimmen.png` |
+| CSV `Josan_Lohn_2026-08.csv` — `Brutto`/`Auszahlung` | **621.29** | `t48-n230-exports-621-29.txt` |
+| DATEV `Josan_DATEV_Lohn_2026-08.csv` — somme des Lohnarten | 270.00 + 288.00 + 12.66 + 50.63 = **621.29** | idem |
+| ligne dépliée So 23.08 — `Gesamt` | **198,29 €** = 135,00 + 12,66 + 50,63 | capture `b` |
+
+**CHARNIÈRE PROUVÉE AUX DEUX BOUTS.** Amont, le document remis au
+Mitarbeiter : `Lohnkosten-Std. + Zulagen 621,29 €`. Aval, ce qui est
+effectivement versé et déclaré : `Brutto 621,29 €`, et un fichier DATEV dont
+les quatre lignes **s'additionnent à leur propre Brutto**. Avant n230 ce même
+fichier totalisait 621,29 pendant que la colonne Brutto de son voisin disait
+621,28 : un export ne se réconciliait plus avec l'autre.
+
+Non-régression latérale re-jouée dans la même vue : `T4-MA-STORNO` reste à
+**88,00 €** (le sol des TEST 44→47, module sans majoration — inchangé).
+
+### La portée du correctif (balayage de famille)
+
+Le motif cherché n'était pas un fichier mais une forme : *« un total d'argent
+composé d'euros non arrondis, à côté de lignes qui, elles, s'arrondissent en
+s'affichant ou en s'exportant »*.
+
+| lieu | ce qui a changé |
+|---|---|
+| `lib/lohn.js` | `geldLinie` (l'autorité) + `einsatzAnzeigeTotal` (la règle d'écran) |
+| `modules/lohn/logic.js#berechneLohnMonat` | lignes de Lohnart arrondies ; `zuschlagSum` et `brutto` = somme des lignes |
+| `modules/lohn/logic.js#maVerlauf` | idem, **par Lohnart** — sans quoi le Verlauf du mois cessait d'égaler le Lohn-Monat, c'est-à-dire la promesse du n°225 |
+| `modules/lohn/nachweis.js` | ses `summe` d'argent passent par l'autorité : le résultat était déjà juste, la garantie n'est plus une coïncidence |
+| `legacy/App.jsx` — écran, DATEV, CSV, PDF, détail MA | mêmes lignes, même arrondi ; le DATEV legacy n'invente plus ses propres agrégats, il écrit ceux de l'écran |
+| `modules/lohn/components/LohnBereich.jsx` | les deux tables par Einsatz affichent la somme de ce qu'elles montrent |
+
+Déjà conformes, vérifiés et laissés tels quels : `ueberzeitZuschlagFuer`
+(n°229), `kategorienLohn`, et tout `modules/lohn/buero.js` (qui arrondit à
+chaque accumulation).
+
+### Banc — `src/modules/lohn/__tests__/n230-der-euro-hatte-zwei-rundungen.test.js`
+
+Deux étages. **UNIT** : `geldLinie`, le défaut en deux lignes (67,51 par ligne
+contre 67,50 par total), la règle d'écran, et le corollaire du n°65 (les euros
+de `zuschlaegeFuer` restent exacts). **KETTE** : le plan → `berechneLohnMonat`
+→ `datevZeilen`/`csvMonat`/`csvDatev`, et `nachweisMonat` à l'autre bout, avec
+l'assertion qui a échoué en production (`nachweis.stdUndZulagen === row.brutto`)
+— plus `maVerlauf` pour le n°225, un différentiel (jour de semaine : aucun
+résidu, aucun écart possible) et une non-régression à deux Schichten (la ligne
+du MOIS s'arrondit une fois, pas deux fois par Schicht).
+
+Les attendus sont dérivés des réglages, jamais de l'implémentation : le cahier
+de calcul est écrit en tête du banc (ratio 0,9375 · 16,875 € et 50,625 €, deux
+résidus d'un demi-centime exactement — ils disparaissent additionnés avant
+l'arrondi, ils existent arrondis par ligne).
+
+**Le banc discrimine** : replacé sur le code d'avant (`git stash` du seul
+correctif), **7 de ses 9 cas tombent**, dont le décisif `expected 202.51 to be
+202.5`. Un banc qui passe des deux côtés ne prouve rien — celui-ci a été
+mesuré des deux côtés.
+
+**Pipeline.** eslint 0 sur les 6 fichiers touchés · vitest complet
+**488 fichiers / 7590 tests verts** · build ✓ `wQqmnooE` · deploy ✓ · chunk
+`index-wQqmnooE.js` relu dans le DOM (le service worker servait encore
+`ClcR357r` : caches purgés puis rechargement — un déploiement n'est pas une
+mesure).
+
+### FLAKY consigné (pas un défaut applicatif)
+
+Trois passes complètes de vitest sur cinq ont rendu 2 à 10 échecs, **tous
+« Test timed out in 5000ms »**, et l'ensemble des fichiers concernés **change
+d'une passe à l'autre** (scanners de sources, `vi.waitFor`). Chacun re-joué
+seul : vert. Deux passes complètes vertes de bout en bout. Cause : charge
+machine, pas contenu. Écrit au FLAKY.md pour que la prochaine divergence ne
+soit pas imputée à l'application.
+
+### État rendu / à rendre
+
+Sonde de mesure encore EN PLACE au moment d'écrire ces lignes : `T14-MA-B`
+porte `Std = 18` (elle était vide). **Le sol à restaurer** : Std vidé →
+`T14-MA-B` retombe à `2× ohne Satz · 15:00 · 0,00 €` et la Somme du mois à
+88,00 €. Objet de campagne conservé : Einsatz `P-TEST48-ZUSCHLAG`
+(So 23.08.26, 18:00–02:00).
+
+### TEST 48 — ce qui reste avant clôture
+
+La clause F n'est PAS jouée : *« une règle modifiée ne réécrit pas les mois
+clos »*. Il faut clore août, changer un taux de Zuschlag, et prouver que la
+photo du mois clos reste à 621,29 € pendant que le calcul vivant bouge, **avec
+le bloc Monatsabschluss à l'écran** — les captures f1/f2 du 17.08 montraient
+le calcul vivant, pas la photo. TEST 48 reste donc **OUVERT** sur cette seule
+clause ; les défauts nommés n°229 et n°230 sont, eux, clos et re-mesurés.

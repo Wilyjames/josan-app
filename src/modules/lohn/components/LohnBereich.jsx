@@ -21,7 +21,7 @@ import { tt } from "../../../i18n.js";
 import { euro, fmtH } from "../../../lib/format.js";
 import { dateLabel, monthKey, monthLabel, dayDate, DAYS_S } from "../../../lib/dates.js";
 import { allEinsaetze, FUNKTIONEN } from "../../../lib/woche.js";
-import { setPausenregel, maByName, ZUSCHLAG_DEF } from "../../../lib/lohn.js";
+import { setPausenregel, maByName, einsatzAnzeigeTotal, ZUSCHLAG_DEF } from "../../../lib/lohn.js";
 import { sGet } from "../../../lib/storage.js";
 import { logEreignis } from "../../../lib/verlauf.js";
 import { kategorienAusDaten, kategorienVerlauf, nachweisReihe } from "../nachweis.js";
@@ -432,7 +432,9 @@ function FragmentRow({ A, offen, onToggle, kats }) {
           {/* n°113 : une retenue porte un MOIS de paie, pas une vacation. Elle
               reste donc à la ligne du Mitarbeiter et ne s'éclate pas ici — deux
               cases vides valent mieux qu'un montant réparti au hasard. */}
-          <td className="r fns">{eur(r.L.brutto)}</td><td /><td /><td />
+          {/* n°230 : le total d'une ligne EST la somme de ce que la ligne
+              affiche — Grundlohn et Zuschläge déjà arrondis au centime. */}
+          <td className="r fns">{eur(einsatzAnzeigeTotal(r.L))}</td><td /><td /><td />
         </tr>
       ))}
       {/* n°229 : l'ÜZ du régime « ausbezahlt » est un fait MENSUEL (excédent
@@ -684,7 +686,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
                       <td className="r tnum">{e.L.rate ? eur(e.L.rate) : "—"}</td>
                       <td className="r tnum">{eur(e.L.grund)}</td>
                       <td className="r fns">{(e.L.zuschlaege.list || []).map((z) => `${z.name.split(" ")[0]} ${eur(z.eur)}`).join(" · ") || "–"}</td>
-                      <td className="r tnum b">{eur(e.L.brutto)}</td>
+                      <td className="r tnum b">{eur(einsatzAnzeigeTotal(e.L))}</td>
                     </tr>
                   ))}
                 </tbody>

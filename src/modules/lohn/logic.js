@@ -22,7 +22,7 @@
 //  fonctions. Miroir des règles serveur (lohn_saetze / arbeitszeiten /
 //  lohn_abrechnungen, PLAN-V2 §2.7).
 // ============================================================
-import { lohnVoll, zuschlaegeFuer, statusWirkung, maByName, kategorienLohn, ueberzeitZuschlagFuer, ZUSCHLAG_DEF } from "../../lib/lohn.js";
+import { lohnVoll, zuschlaegeFuer, statusWirkung, maByName, kategorienLohn, ueberzeitZuschlagFuer, geldLinie, ZUSCHLAG_DEF } from "../../lib/lohn.js";
 import { vertragMitVolumen, ueberzeitRegel, zuschlaegeErlaubt } from "../../lib/vertrag.js";
 import { nachweisSaetze } from "./nachweis.js";
 import { isoDay, dateLabel, monthKey, monthLabel, isoWeek } from "../../lib/dates.js";
@@ -253,9 +253,23 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
     });
     if (!uez || !(uez.summe > 0)) continue;
     A.uez = uez;
-    A.zuschlagSum += uez.summe;
-    A.brutto += uez.summe;
     A.zuschlaege["Überzeit (ÜZ)"] = { name: "Überzeit (ÜZ)", h: uez.stunden, eur: uez.summe };
+  }
+  // n°230 : L'ARRONDI, UNE SEULE FOIS, SUR LA LIGNE DE LOHNART DU MOIS.
+  // Jusqu'ici cet agrégat additionnait les euros EXACTS des Einsätze et
+  // n'arrondissait que le Brutto, pendant que `datevZeilen` arrondissait
+  // CHAQUE ligne qu'il écrivait : le fichier remis au Steuerberater ne
+  // s'additionnait donc plus à la colonne Brutto du CSV voisin, ni au
+  // Stundenzettel (355,79 contre 355,78 en production). On arrête ici, à la
+  // seule frontière qui compte : chaque ligne d'argent du mois passe par
+  // `lib/lohn.js#geldLinie`, et le Brutto n'est QUE la somme de ces lignes.
+  // Les euros par Einsatz (`A.rows[].L`) restent exacts — ce sont des détails
+  // de calcul, pas des lignes d'argent (voir le corollaire du n°65).
+  for (const A of Object.values(map)) {
+    for (const z of Object.values(A.zuschlaege)) z.eur = geldLinie(z.eur);
+    A.grund = geldLinie(A.grund);
+    A.zuschlagSum = geldLinie(Object.values(A.zuschlaege).reduce((s, z) => s + z.eur, 0));
+    A.brutto = geldLinie(A.grund + A.zuschlagSum + (A.katBetrag || 0));
   }
   const rows = Object.values(map)
     .map((A) => ({ ...A, bruttoGerundet: rundeBetrag(A.brutto, K.rundung) }))
@@ -301,9 +315,18 @@ export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode 
     const L = lohnEinsatz(sd, K, e, ist[e.id]);
     const g = groups[key] || (groups[key] = {
       key, titel: periodenTitel(key, periode), n: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0, einsatzStd: 0,
+      zuschlaege: {},
     });
-    g.n += 1; g.netMin += L.netMin; g.grund += L.grund; g.zuschlagSum += L.zuschlaege.sum; g.brutto += L.brutto;
+    g.n += 1; g.netMin += L.netMin; g.grund += L.grund; g.brutto += L.brutto;
     g.einsatzStd += rund2(L.netMin / 60); // n°229 : même chemin d'heures que le Lohn-Monat
+    // n°230 : par Lohnart, EXACT — la période arrondit ses lignes à la clôture
+    // ci-dessous. Sans ce détail, `zuschlagSum` était un seul arrondi global et
+    // le Verlauf d'un mois ne pouvait plus égaler le Lohn-Monat au centime,
+    // c'est-à-dire la promesse même du n°225.
+    for (const z of L.zuschlaege.list || []) {
+      const zz = g.zuschlaege[z.name] || (g.zuschlaege[z.name] = { name: z.name, h: 0, eur: 0 });
+      zz.h += z.h; zz.eur += z.eur;
+    }
   }
   // n°225 : les catégories payées (UP/Krank/Urlaub/Feiertag — n°64/n°104)
   // entrent AUSSI dans le Verlauf, groupées par la MÊME clé de période que
@@ -328,9 +351,9 @@ export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode 
       if (!kl.stunden && !Object.keys(kl.je).length) continue;
       const g = groups[key] || (groups[key] = {
         key, titel: periodenTitel(key, periode), n: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0,
+        zuschlaege: {},
       });
       g.katStunden = kl.stunden; g.katBetrag = kl.betrag; g.katJe = kl.je;
-      g.brutto += kl.betrag;
     }
   }
   // n°229 : l'ÜZ est un fait MENSUEL — le Soll du contrat est un volume par
@@ -351,10 +374,21 @@ export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode 
         });
         if (!uez || !(uez.summe > 0)) continue;
         g.uez = uez;
-        g.zuschlagSum += uez.summe;
-        g.brutto += uez.summe;
+        g.zuschlaege["Überzeit (ÜZ)"] = { name: "Überzeit (ÜZ)", h: uez.stunden, eur: uez.summe };
       }
     }
+  }
+  // n°230 : mêmes lignes, même arrondi que le Lohn-Monat — sinon le Verlauf du
+  // mois et l'écran de paie se séparaient d'un centime dès qu'un mois cumulait
+  // deux Zuschläge. Une période plus courte (Tag/Woche) arrondit SES propres
+  // lignes : ses rangées sont donc cohérentes chacune, mais leur somme ne
+  // reconstitue pas forcément le mois au centime — un mois n'est pas une
+  // addition de semaines, c'est sa propre ligne de Lohnart.
+  for (const g of Object.values(groups)) {
+    for (const z of Object.values(g.zuschlaege || {})) z.eur = geldLinie(z.eur);
+    g.grund = geldLinie(g.grund);
+    g.zuschlagSum = geldLinie(Object.values(g.zuschlaege || {}).reduce((s, z) => s + z.eur, 0));
+    g.brutto = geldLinie(g.grund + g.zuschlagSum + (g.katBetrag || 0));
   }
   const rows = Object.values(groups)
     .sort((a, b) => String(a.key).localeCompare(String(b.key)))

@@ -36,3 +36,29 @@ PERFORMANCE-BUDGETS, contexte de mesure).
 tient encore », timed out 5000 ms (5055 ms) sous 486 fichiers. Rejoue
 SEUL : 7/7 verts en 1,58 s. Meme famille d'instrument (charge), liste
 FAIL relue : aucun vrai echec cache. Aucun changement de la regle.
+
+**5e occurrence, tick T48-n230 (17.08) — la preuve differentielle la plus
+nette a ce jour.** CINQ passes completes de la suite sur le MEME code et le
+MEME commit, sous 488 fichiers :
+
+| passe | resultat |
+|---|---|
+| full1 | 10 FAIL, **tous** `Test timed out in 5000ms` |
+| full2 | **488 fichiers / 7589 tests VERTS** |
+| full3 | 6 FAIL, tous timeouts (dont un `vi.waitFor` qui rend `expected [] to have length 1` — un timeout deguise en assertion) |
+| full4 | 2 FAIL, tous timeouts |
+| full5 | **488 fichiers / 7590 tests VERTS** |
+
+Ce qui tranche : **l'ensemble des fichiers concernes change a chaque passe**
+(`design.schrift-einheitlich`, `n91-euro-in-den-texten`,
+`interaktion.cloche-tous-profils`, `szenario.15-grenzfaelle`,
+`szenario.27b-P08-lohn`, `data/planung`, `anschlaege/empfaenger`,
+`n124-keine-systemfenster`, `n163`, `n170`, `lauf500.familie20`). Un defaut de
+contenu frapperait les MEMES fichiers ; une charge machine frappe ceux qui
+passent au mauvais moment. Les 13 fichiers concernes rejoues seuls, en deux
+lots : **131/131 puis 88/88 verts**.
+
+Sous-cas a retenir : `vi.waitFor` qui expire ne dit PAS « timeout », il dit
+« expected [] to have a length of 1 ». Une liste de FAIL se relit
+integralement, ligne par ligne — sinon un artefact de charge se lit comme une
+regression de la persistance KV.

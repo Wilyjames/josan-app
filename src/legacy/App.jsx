@@ -38,7 +38,7 @@ import MaSearch from "../components/MaSearch.jsx";
 import { faul } from "../components/FaulerBildschirm.jsx";
 import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataUrl } from "../lib/files.js";
 import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, DISPO_ALLOW, startAnsicht, darfSchreiben, DARF_RECHTE_AENDERN, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe } from "../lib/roles.js";
-import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, normSd, isSakraFn, netMinutes, maByName, rateFor, zusatzFuer, kategorienLohn, ueberzeitZuschlagFuer } from "../lib/lohn.js";
+import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, normSd, isSakraFn, netMinutes, maByName, rateFor, zusatzFuer, kategorienLohn, ueberzeitZuschlagFuer, geldLinie, einsatzAnzeigeTotal } from "../lib/lohn.js";
 // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
 // dans son module, lisible par un test sans DOM.
 import { mitarbeiterEntfernen } from "../lib/stammdaten.js";
@@ -6581,19 +6581,30 @@ function printLohnabrechnung(data,sd,name,mk,ist,sagen,kategorien){
   if(!all.length&&!(katSum>0)){dire(tt("Keine Einsätze für")+" "+name+" "+tt("in")+" "+monthLabel(mk)+".");return;}
   const eF=(n)=>(n||0).toLocaleString(activeLocale(),{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
   const hF=(min)=>((min||0)/60).toLocaleString(activeLocale(),{minimumFractionDigits:2,maximumFractionDigits:2});
-  let grund=0,zusum=0,brutto=0,neth=0;const zuAgg={};
+  let grund=0,neth=0,zusum,brutto;const zuAgg={};
   const trs=all.map(e=>{const L=lohnVoll(sd,e,e.date,ist&&ist[e.id]);
     // n°195 : une fiche de paie totalise les heures PAYEES. Elle additionnait
     // celles du PLAN et les posait sous un montant calcule sur le REEL — le
     // salarie lisait « Netto-Stunden 7,50 h » au-dessus de 88,00 €, soit
     // 22,00 €/h affiches qui ne redonnaient pas le montant paye.
-    grund+=L.grund;zusum+=L.zu.sum;brutto+=L.total;neth+=L.net;
+    grund+=L.grund;neth+=L.net;
     L.zu.list.forEach(z=>{zuAgg[z.name]=(zuAgg[z.name]||0)+z.eur;});
     const zt=L.zu.list.length?L.zu.list.map(z=>z.name.split(" ")[0]+" "+eF(z.eur)).join("<br>"):"–";
     // Meme regle pour la PLAGE : celle qui a servi au calcul, pas celle prevue.
     const uz=(L.ist&&L.von&&L.bis)?(L.von+"-"+L.bis):(e.uhrzeit||"—");
-    return "<tr><td>"+dateLabel(e.date)+" · <b>"+(e.baustelle||"—")+"</b></td><td>"+(e.funktion||"—")+"</td><td class=r>"+uz+"</td><td class=r>"+hF(L.net)+"</td><td class=r>"+(L.rate?eF(L.rate):"—")+"</td><td class=r>"+eF(L.grund)+"</td><td class=r>"+zt+"</td><td class=r b>"+eF(L.total)+"</td></tr>";
+    // n°230 : sur la fiche REMISE au salarie, le total d une ligne est la somme
+    // de ce que cette ligne imprime — il additionnera lui-meme, a la main.
+    return "<tr><td>"+dateLabel(e.date)+" · <b>"+(e.baustelle||"—")+"</b></td><td>"+(e.funktion||"—")+"</td><td class=r>"+uz+"</td><td class=r>"+hF(L.net)+"</td><td class=r>"+(L.rate?eF(L.rate):"—")+"</td><td class=r>"+eF(geldLinie(L.grund))+"</td><td class=r>"+zt+"</td><td class=r b>"+eF(einsatzAnzeigeTotal(L))+"</td></tr>";
   }).join("");
+  // n°230 : la fiche remise au salarie applique la MEME regle que la porte de
+  // la paie et que le Stundenzettel — chaque ligne de Zuschlag du mois arrondie
+  // au centime (`lib/lohn.js#geldLinie`), et le Brutto n est que la somme des
+  // lignes affichees. Elle additionnait l exact et arrondissait le total : ses
+  // propres puces ne faisaient pas son propre « Brutto gesamt ».
+  for(const k of Object.keys(zuAgg))zuAgg[k]=geldLinie(zuAgg[k]);
+  grund=geldLinie(grund);
+  zusum=geldLinie(Object.values(zuAgg).reduce((s,v)=>s+v,0));
+  brutto=geldLinie(grund+zusum);
   const zuBreak=Object.entries(zuAgg).map(([n,v])=>"<div class=srow><span>"+n+"</span><span>"+eF(v)+"</span></div>").join("");
   const now=new Date().toLocaleDateString(activeLocale());
   const html="<!doctype html><html lang=de><head><meta charset=utf-8><title>Lohnabrechnung "+name+" "+mk+"</title><style>"
@@ -6667,7 +6678,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
   const list=all.filter(e=>monthKey(e.date)===mk&&(!nurOk||e.status==="Erfolgreich"||e.status==="Ausfallschicht bezahlt"));
   const rows=useMemo(()=>{const m={};
     list.forEach(e=>{const L=lohnVoll(sd,e,e.date,ist&&ist[e.id]);
-      const A=m[e.name]=m[e.name]||{count:0,net:0,grund:0,zu:0,brutto:0,noRate:0,rows:[]};
+      const A=m[e.name]=m[e.name]||{count:0,net:0,grund:0,zu:0,brutto:0,noRate:0,rows:[],zuschlaege:{}};
       // n°195 : les heures affichees doivent etre CELLES QUI SONT PAYEES.
       // `L.net` = les minutes que `lohnVoll` a effectivement retenues (le REEL
       // quand une Ist-Zeit existe, le plan sinon) ; `e.net` est toujours le
@@ -6675,6 +6686,11 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
       // avec le GRUNDLOHN de la MEME ligne — et l entete de l ecran affirme
       // pourtant « Grundlohn = Netto-Stunden × Stundenlohn je Funktion ».
       A.count++;A.net+=L.net;A.grund+=L.grund;A.zu+=L.zu.sum;A.brutto+=L.total;
+      // n°230 : les euros de Zuschlag du MOIS s agregent ici, par Lohnart —
+      // `datev()` les recomposait pour lui seul, et personne n arrondissait la
+      // ligne. Ils restent EXACTS jusqu a la passe de cloture ci-dessous.
+      (L.zu.list||[]).forEach(z=>{const zz=A.zuschlaege[z.name]||(A.zuschlaege[z.name]={name:z.name,h:0,eur:0});
+        zz.h+=z.h;zz.eur+=z.eur;});
       if(!L.rate)A.noRate++;
       A.rows.push({...e,L});});
     // n°224 (TEST 45) : les catégories PAYÉES (UP/Krank/Urlaub/Feiertag) entrent
@@ -6688,8 +6704,8 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
       if(!kats.length)continue;
       const kl=kategorienLohn(sd,ma,kats);
       if(!kl.stunden&&!Object.keys(kl.je).length)continue;
-      const A=m[ma.name]=m[ma.name]||{count:0,net:0,grund:0,zu:0,brutto:0,noRate:0,rows:[]};
-      A.katStunden=kl.stunden;A.katBetrag=kl.betrag;A.katJe=kl.je;A.brutto+=kl.betrag;}
+      const A=m[ma.name]=m[ma.name]||{count:0,net:0,grund:0,zu:0,brutto:0,noRate:0,rows:[],zuschlaege:{}};
+      A.katStunden=kl.stunden;A.katBetrag=kl.betrag;A.katJe=kl.je;}
     // n229 : regime « UZ ausbezahlt (+%) » — meme regle, meme fonction que le
     // module (lib/lohn.js#ueberzeitZuschlagFuer). Sans ce bloc, cet ecran et
     // SES exports CSV/DATEV taisaient la majoration que le Nachweis promettait.
@@ -6700,7 +6716,20 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
         erlaubt:zuschlaegeErlaubt(ma),grundStunden:R2c(R2c(eStd)+(A.katStunden||0)),
         satz:Number((sd.loehne?.[ma.id]||{}).std||0),prozent:uezProz});
       if(!uez||!(uez.summe>0))continue;
-      A.uez=uez;A.zu+=uez.summe;A.brutto+=uez.summe;}}
+      A.uez=uez;A.zuschlaege["Überzeit (ÜZ)"]={name:"Überzeit (ÜZ)",h:uez.stunden,eur:uez.summe};}}
+    // n°230 : L ARRONDI, UNE SEULE FOIS, SUR LA LIGNE DE LOHNART DU MOIS.
+    // Cet ecran additionnait les euros EXACTS des Einsaetze et n arrondissait
+    // qu a l affichage, pendant que son propre DATEV arrondissait CHAQUE ligne
+    // ecrite : 355,79 € au Stundenzettel et dans le fichier du Steuerberater,
+    // 355,78 € a l ecran, au CSV, au PDF et a l Excel. Meme autorite que le
+    // module (`lib/lohn.js#geldLinie`) : un total n est que la somme de ses
+    // lignes deja arrondies. Les euros par Einsatz (`A.rows[].L`) restent
+    // exacts — ce sont des details de calcul, pas des lignes d argent.
+    for(const A of Object.values(m)){
+      for(const z of Object.values(A.zuschlaege||{}))z.eur=geldLinie(z.eur);
+      A.grund=geldLinie(A.grund);
+      A.zu=geldLinie(Object.values(A.zuschlaege||{}).reduce((s,z)=>s+z.eur,0));
+      A.brutto=geldLinie(A.grund+A.zu+(A.katBetrag||0));}
     return m;},[list,sd,ist,antraege,vwLohn,mk,all]);
   const tot=Object.values(rows).reduce((s,v)=>({net:s.net+v.net,grund:s.grund+v.grund,zu:s.zu+v.zu,brutto:s.brutto+v.brutto,count:s.count+v.count}),{net:0,grund:0,zu:0,brutto:0,count:0});
   const abM=lohnAb[mk]||{};
@@ -6741,21 +6770,26 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
     let out="Personalnummer;Name;Steuerklasse;Monat;Lohnart;Bezeichnung;Stunden;Betrag\n";
     Object.entries(rows).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([n,v])=>{
       const ma=maByName(sd,n);const pnr=(ma&&(ma.personalnr||ma.id))||n;
-      const stkl=esc((ma&&ma.steuerklasse)||"");let hSum=0;const zAgg={};
+      const stkl=esc((ma&&ma.steuerklasse)||"");let hSum=0;
       // n°195 : le DATEV part au Lohnbuero. Sa colonne « Stunden » additionnait
       // le PLAN pendant que sa colonne « Betrag » venait du REEL — deux
       // colonnes de la MEME ligne qui ne se recoupaient plus.
-      v.rows.forEach(r=>{hSum+=r.L.net;(r.L.zu.list||[]).forEach(z=>{zAgg[z.name]=zAgg[z.name]||{h:0,eur:0};zAgg[z.name].h+=z.h;zAgg[z.name].eur+=z.eur;});});
+      v.rows.forEach(r=>{hSum+=r.L.net;});
+      // n°230 : ce fichier ne recompose plus ses propres lignes de Zuschlag. Il
+      // ecrit CELLES de l ecran (`v.zuschlaege`, deja arrondies au centime) —
+      // sinon la somme de ses lignes ne redonne pas le Brutto de la colonne
+      // voisine, et le Steuerberater arbitre un centime tout seul.
+      const zAgg=v.zuschlaege||{};
       out+=[esc(pnr),esc(n),stkl,mk,1000,"Grundlohn",(hSum/60).toFixed(2),v.grund.toFixed(2)].join(";")+"\n";
       // n°224 : les catégories payées sortent AUSSI par cette porte — mêmes
       // Lohnarten stables (1001..1004) que le DATEV du module, pas de ligne à 0 €.
       Object.entries(v.katJe||{}).forEach(([kid,k])=>{
         if(!KATEGORIE_LOHNART[kid]||!(k&&k.summe>0))return;
         out+=[esc(pnr),esc(n),stkl,mk,KATEGORIE_LOHNART[kid],esc(k.kuerzel),k.stunden.toFixed(2),k.summe.toFixed(2)].join(";")+"\n";});
-      Object.entries(zAgg).forEach(([zn,zv])=>{out+=[esc(pnr),esc(n),stkl,mk,laFor(zn),esc(zn),zv.h.toFixed(2),zv.eur.toFixed(2)].join(";")+"\n";});
-      // n229 : l'UZ mensuel (regime « ausbezahlt ») sort par la meme porte,
-      // sous sa Lohnart — comme chaque autre Zuschlag-Art.
-      if(v.uez&&v.uez.summe>0)out+=[esc(pnr),esc(n),stkl,mk,laFor("Überzeit (ÜZ)"),esc("Überzeit (ÜZ)"),v.uez.stunden.toFixed(2),v.uez.summe.toFixed(2)].join(";")+"\n";});
+      // n229 : l'UZ mensuel (regime « ausbezahlt ») sort par la meme porte, sous
+      // sa Lohnart — comme chaque autre Zuschlag-Art. n°230 : il EST desormais
+      // une entree de `v.zuschlaege`, donc cette boucle l ecrit, une fois.
+      Object.entries(zAgg).forEach(([zn,zv])=>{out+=[esc(pnr),esc(n),stkl,mk,laFor(zn),esc(zn),zv.h.toFixed(2),zv.eur.toFixed(2)].join(";")+"\n";});});
     downloadText("Josan_DATEV_Lohn_"+mk+".csv",out,"text/csv");toast(tt("DATEV-Export erstellt"));};
   // MA-Verlauf: Wochen + Monat des gewählten MA
   const maAll=all.filter(e=>e.name===selMa);
@@ -6835,7 +6869,10 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
             <td className="r fns">{(r.L.ist&&r.L.von&&r.L.bis)?`${r.L.von}-${r.L.bis}`:(r.uhrzeit||"—")} · {fmtH(r.L.net)}</td>
             <td className="r fns">{r.L.rate?euro(r.L.grund):tt("kein Satz")}</td>
             <td className="r fns">{r.L.zu.list.map(z=>`${z.name.split(" ")[0]} ${euro(z.eur)}`).join(" · ")||"–"}</td>
-            <td className="r fns">{euro(r.L.total)}</td><td/><td/></tr>))}
+            {/* n°230 : le total de la ligne = la somme de ce que la ligne
+                MONTRE (135,00 + 12,66 + 50,63 = 198,29), et non l exact
+                non arrondi qui affichait 198,28 sous ses propres puces. */}
+            <td className="r fns">{euro(einsatzAnzeigeTotal(r.L))}</td><td/><td/></tr>))}
           {/* n229 : l'UZ est un fait du MOIS (excedent au-dela du volume du
               contrat) — sans cette ligne, la colonne Zuschlaege du parent dit
               plus que la somme des lignes deroulees. */}
@@ -6908,11 +6945,15 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
             <td>{e.funktion||"—"}</td><td className="r mono">{(L.ist&&L.von&&L.bis)?`${L.von}-${L.bis}`:(e.uhrzeit||"—")} · {fmtH(L.net)}</td>
             <td className="r">{L.rate?euro(L.rate):"—"}</td><td className="r">{euro(L.grund)}</td>
             {zuNames.map(z=><td key={z} className="r fns">{zMap[z]?`${zMap[z].h.toFixed(1)}h · ${euro(zMap[z].eur)}`:"–"}</td>)}
-            <td className="r b">{euro(L.total)}</td></tr>);})}
+            {/* n°230 : ce « Gesamt » est lu a cote des colonnes de Zuschlag
+                deja arrondies — il en EST la somme. */}
+            <td className="r b">{euro(einsatzAnzeigeTotal(L))}</td></tr>);})}
         <tr className="totrow2"><td className="b" colSpan="4">{tt("Summe")} {monthLabel(mk)}</td>
-          <td className="r b">{euro(maMonat.reduce((s,e)=>s+lohnVoll(sd,e,e.date,ist&&ist[e.id]).grund,0))}</td>
+          <td className="r b">{euro(geldLinie(maMonat.reduce((s,e)=>s+lohnVoll(sd,e,e.date,ist&&ist[e.id]).grund,0)))}</td>
           {zuNames.map(z=><td key={z} className="r b">{(()=>{const s=maMonat.reduce((t,e)=>{const zz=lohnVoll(sd,e,e.date,ist&&ist[e.id]).zu.list.find(x=>x.name===z);return t+(zz?zz.eur:0);},0);return s?euro(s):"–";})()}</td>)}
-          <td className="r pet">{euro(maMonat.reduce((s,e)=>s+lohnVoll(sd,e,e.date,ist&&ist[e.id]).total,0))}</td></tr>
+          {/* n°230 : la Summe du mois additionne les TOTAUX AFFICHES de ses
+              lignes — sinon la derniere case contredit la colonne au-dessus. */}
+          <td className="r pet">{euro(maMonat.reduce((s,e)=>s+einsatzAnzeigeTotal(lohnVoll(sd,e,e.date,ist&&ist[e.id])),0))}</td></tr>
         </tbody></table></div>:<Empty>{tt("In diesem Monat keine Einsätze für")} {selMa}.</Empty>}
     </Sec></>}
     {seg==="regeln"&&<ZuschlagConfig sd={sd} setStammdaten={setStammdaten}/>}

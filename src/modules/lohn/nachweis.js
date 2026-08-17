@@ -20,7 +20,7 @@
 //  majoration ÜZ et ne va PAS au compte — jamais les deux à la fois.
 // ============================================================
 import { dayDate, isoDay } from "../../lib/dates.js";
-import { rateFor, zuschlaegeFuer, maByName, zusatzFuer, kategorienLohn, ueberzeitZuschlagFuer, ZUSCHLAG_DEF } from "../../lib/lohn.js";
+import { rateFor, zuschlaegeFuer, maByName, zusatzFuer, kategorienLohn, ueberzeitZuschlagFuer, geldLinie, ZUSCHLAG_DEF } from "../../lib/lohn.js";
 import { funktionsCode, funktionsLabel, FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, zeitKategorie } from "../../lib/funktionen.js";
 import { vertragMitVolumen, vertragsart, zuschlaegeErlaubt, azkMonat, ueberzeitRegel } from "../../lib/vertrag.js";
 
@@ -271,17 +271,23 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     .filter((z) => z.art === "kategorie" && !["azk_auf", "azk_ab"].includes(z.kategorie))
     .reduce((s, z) => s + z.std, 0));
   const azkIstStunden = R2(einsatzStd + azkKategorien);
+  // n°230 : chaque `summe` ci-dessous est une LIGNE D'ARGENT (une Lohnart du
+  // mois). Son arrondi ne s'écrit plus ici : il vit dans
+  // `lib/lohn.js#geldLinie`, la même autorité que lit la porte de la paie.
+  // Le résultat est identique au centime près — c'était déjà le bon niveau
+  // d'arrondi — mais la garantie n'est plus une coïncidence : si la règle
+  // change, les deux documents bougent ensemble.
   const lohnkosten = {
-    grundlohn: { stunden: grundStunden, satz: grundsatz, summe: R2(grundStunden * grundsatz) },
+    grundlohn: { stunden: grundStunden, satz: grundsatz, summe: geldLinie(grundStunden * grundsatz) },
     funktionen: {},   // par code : la ligne ne porte que le ZUSATZ (le Grundlohn est déjà compté)
     kategorien: {},   // UP/Krank/Urlaub/Feiertag : mémo des heures (déjà dans grundlohn)
     zuschlaege: {},   // ÜZ/NZ/SZ/FZ : heures × (Grundlohn+Zusatz moyen) × %
-    vma: R2(zeilen.reduce((s, z) => s + (z.vma || 0), 0)),
+    vma: geldLinie(zeilen.reduce((s, z) => s + (z.vma || 0), 0)),
   };
   for (const f of FUNKTIONS_KATALOG) {
     const std = zaehler.funktionen[f.code];
     const zusatz = zusatzFuer(f.code, lohnRec, sd);
-    if (std || zusatz) lohnkosten.funktionen[f.code] = { stunden: std, zusatz, summe: R2(std * zusatz) };
+    if (std || zusatz) lohnkosten.funktionen[f.code] = { stunden: std, zusatz, summe: geldLinie(std * zusatz) };
   }
   // n°224 : les lignes par catégorie viennent du MÊME moteur (`katLohn.je`) —
   // heures documentées même quand la catégorie n'est pas payée (n°104).
@@ -296,13 +302,13 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   }
   for (const key of ["uez", "nz", "sz", "fz"]) {
     const stunden = R2(zeilen.reduce((s, z) => s + (z[key] || 0), 0));
-    const summe = mitZuschlag ? R2(zuschlagBasis[key] * saetze[key] / 100) : 0;
+    const summe = mitZuschlag ? geldLinie(zuschlagBasis[key] * saetze[key] / 100) : 0;
     lohnkosten.zuschlaege[key] = { stunden, prozent: saetze[key], summe };
   }
-  const zulagenSumme = R2(Object.values(lohnkosten.funktionen).reduce((s, x) => s + x.summe, 0)
+  const zulagenSumme = geldLinie(Object.values(lohnkosten.funktionen).reduce((s, x) => s + x.summe, 0)
     + Object.values(lohnkosten.zuschlaege).reduce((s, x) => s + x.summe, 0));
-  lohnkosten.stdUndZulagen = R2(lohnkosten.grundlohn.summe + zulagenSumme);
-  lohnkosten.gesamt = R2(lohnkosten.stdUndZulagen + lohnkosten.vma);
+  lohnkosten.stdUndZulagen = geldLinie(lohnkosten.grundlohn.summe + zulagenSumme);
+  lohnkosten.gesamt = geldLinie(lohnkosten.stdUndZulagen + lohnkosten.vma);
 
   // ---------- 4. Überzeit & la chaîne AZK (Wortlaut 46) ----------
   // Régime « zuschlag » : l'excédent au-delà du contrat est PAYÉ majoré et ne
@@ -319,10 +325,10 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     lohnkosten.zuschlaege.uez = { stunden: uezRec.stunden, prozent: saetze.uez,
       summe: uezRec.summe };
     // …et les totaux suivent la ligne qui vient de naître.
-    const zulagenNeu = R2(Object.values(lohnkosten.funktionen).reduce((s, x) => s + x.summe, 0)
+    const zulagenNeu = geldLinie(Object.values(lohnkosten.funktionen).reduce((s, x) => s + x.summe, 0)
       + Object.values(lohnkosten.zuschlaege).reduce((s, x) => s + x.summe, 0));
-    lohnkosten.stdUndZulagen = R2(lohnkosten.grundlohn.summe + zulagenNeu);
-    lohnkosten.gesamt = R2(lohnkosten.stdUndZulagen + lohnkosten.vma);
+    lohnkosten.stdUndZulagen = geldLinie(lohnkosten.grundlohn.summe + zulagenNeu);
+    lohnkosten.gesamt = geldLinie(lohnkosten.stdUndZulagen + lohnkosten.vma);
   }
   // n°227 : un mois sans la moindre saisie sur CE Mitarbeiter (sa seule
   // « ligne » est un férié auto-généré du calendrier) ne meut PAS le compte —

@@ -21,6 +21,58 @@ export const ZUSCHLAG_DEF={regeln:[
  {id:"z-sa",name:"Samstagszuschlag",proz:20,typ:"tag",von:"",bis:"",tage:[5],aktiv:false}],
  feiertage:["2026-01-01","2026-04-03","2026-04-06","2026-05-01","2026-05-14","2026-05-25","2026-10-03","2026-12-25","2026-12-26"]};
 export const ZUSCHLAG_TYP={nacht:"Zeitfenster (Nacht)",tag:"Wochentag(e)",feiertag:"Feiertage",immer:"Immer"};
+// ============================================================
+//  TEST 48 · DÉFAUT n°230 — LE STUNDENZETTEL ET LA PORTE DE PAIE
+//  NE DISAIENT PAS LE MÊME EURO.
+//
+//  Mesuré en production le 17.08 (T14-MA-B, 2026-08, cumul NZ+SZ+ÜZ) :
+//  Nachweis 355,79 € · DATEV ligne par ligne 355,79 € · écran de paie, CSV,
+//  PDF, Excel 355,78 €. Un centime — invisible sans cumul de deux Zuschläge,
+//  et le TEST 48 existe pour les cumuls.
+//
+//  La cause n'était pas un mauvais calcul : c'était DEUX arrondis pour UN
+//  fait. `zuschlaegeFuer` rend des euros EXACTS (12,65625 · 50,625) ;
+//  `nachweisMonat` arrondissait CHAQUE ligne de Lohnart puis additionnait
+//  (12,66 + 50,63 = 63,29), pendant que `berechneLohnMonat` et l'écran legacy
+//  additionnaient l'exact puis arrondissaient le total (63,28). L'écran se
+//  contredisait déjà tout seul : ses deux puces affichées ne faisaient pas
+//  son propre total.
+//
+//  DÉCISION — la ligne d'argent est la LIGNE DE LOHNART DU MOIS, et elle
+//  s'arrondit UNE fois, au centime. MOTIF : c'est le niveau auquel l'argent
+//  est déclaré (une ligne DATEV par Lohnart), imprimé (le Stundenzettel remis
+//  au Mitarbeiter) et versé ; et c'est déjà la convention des deux autorités
+//  écrites avant (`kategorienLohn` par catégorie, `ueberzeitZuschlagFuer` par
+//  mois). Un total n'est JAMAIS que la somme de ses lignes déjà arrondies —
+//  sinon le brut versé ne peut pas s'expliquer par les lignes déclarées.
+//
+//  Corollaire, écrit ici pour que personne ne « corrige » l'inverse un jour :
+//  `zuschlaegeFuer` NE DOIT PAS arrondir. Ses euros par Einsatz sont la
+//  MATIÈRE de la ligne mensuelle, pas une ligne d'argent. Arrondir là
+//  rouvrirait le n°65 (arrondir la matière, puis calculer sur l'arrondi).
+//
+//  Invariants : MONEY (l'euro versé = l'euro déclaré) et SINGLE_SOURCE
+//  (un fait, un arrondi, une fonction).
+// ============================================================
+/** L'euro d'UNE ligne de paie, arrondi au centime — l'unique arrondi
+ *  d'argent de l'application. Toute ligne qui part chez le Steuerberater,
+ *  s'imprime sur le Nachweis ou s'affiche comme montant du mois passe par
+ *  ici, et tout total se compose de lignes déjà passées par ici. */
+export const geldLinie=(eur)=>Math.round((+eur||0)*100)/100;
+/** n°230, le même défaut vu depuis L'ÉCRAN. Une ligne de détail par Einsatz
+ *  peint son Grundlohn et ses Zuschläge DÉJÀ arrondis au centime, puis
+ *  affichait un « Gesamt » calculé sur l'exact : mesuré en production le
+ *  17.08 sur So 23.08 — « 135,00 € · Nachtzuschlag 12,66 € · Sonntagszuschlag
+ *  50,63 € » et, au bout de la MÊME ligne, 198,28 €. Le lecteur additionne ce
+ *  qu'il voit (198,29 €) et tombe à côté. Un total affiché est la somme de ce
+ *  que sa ligne affiche — la même règle que `geldLinie`, à l'endroit où
+ *  quelqu'un fait l'addition à la main. */
+/*  Les deux portes nomment le même fait différemment — `L.zu` (lib/lohnVoll)
+ *  et `L.zuschlaege` (module/lohnEinsatz) : on accepte les deux plutôt que
+ *  d'écrire la règle deux fois. */
+export const einsatzAnzeigeTotal=(L)=>{
+  const liste=((L&&L.zu&&L.zu.list)||(L&&L.zuschlaege&&L.zuschlaege.list)||[]);
+  return geldLinie(geldLinie((L&&L.grund)||0)+liste.reduce((s,z)=>s+geldLinie(z.eur),0));};
 export function zuschlaegeFuer(sd,e,date,rate){
   const Z=(sd&&sd.zuschlaege)||ZUSCHLAG_DEF;
   if(!e.von||!e.bis||!rate||!e.net)return{list:[],sum:0};
