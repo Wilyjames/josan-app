@@ -10251,3 +10251,90 @@ d autre que lui ne peut dire laquelle des deux dates fait foi.
 (mecanisme, une fois la date tranchee). La clause « un jour ne compte jamais
 deux fois » est deja PASS-JOUE cote Nachweis au TEST 36 (24 + 16 = 40 h) ;
 cote compteur de conges elle est traitee ci-dessus.
+
+### TEST 37 · « le conge a cheval sur deux mois » + le solde · **PASS-JOUE**
+
+Urlaub pose sur `T4-MA-STORNO` (compte de test), **30.08 → 02.09.2026**, donc
+a cheval sur aout et septembre. Retour de l app, verbatim :
+
+```
+Erfasst — gilt sofort und fließt in die Planung ein
+🏖 3 Urlaubstag(e) vom Konto abgezogen
+```
+
+**3 jours pour une periode de 4** : le 30.08.2026 est un DIMANCHE. L app compte
+les jours OUVRES (lun 31.08, mar 01.09, mer 02.09) et traverse la frontiere de
+mois sans se casser.
+
+**Differentiel complet du solde**, tableau `URLAUB-VERWALTUNG` :
+
+```
+avant l Urlaub   T4-MA-STORNO   genommen 0   Rest 12
+apres l Urlaub                  genommen 3   Rest  9
+apres le refus                  genommen 0   Rest 12   <- rendu
+```
+
+La comptabilite est juste dans les deux sens. `Rest = Anspruch(contrat 12) −
+genommen`, et le refus recredite.
+
+### ⚠ P9 A ENCORE SERVI — bon texte, mauvais objet
+
+En lisant le solde j ai d abord vu `Anspruch: 12 · Genommen: — · Rest: 12` et
+failli ecrire que le decompte n avait pas eu lieu. C etait le **dossier d Alain
+Pierre Nguemnang** — le `<select>` etait reste sur lui. La ligne de
+`T4-MA-STORNO` etait dans le TABLEAU, et elle disait bien `3` et `9`.
+Deuxieme fois ce tick que la question « sur quel objet est-ce que je lis ? »
+sauve une conclusion.
+
+## n214 ETABLI — UN CONGE SE REFUSE EN UN CLIC, SANS UN MOT
+
+`→ ablehnen` sur l Antrag : **aucun dialogue, aucun champ, aucun motif**. Le
+refus part immediatement. Preuve au journal :
+
+```
+antrag_abgelehnt · ref rf8lyzf · grund: ""        <- VIDE
+state:antraege   · status "abgelehnt" · grund: null
+```
+
+Le salarie voit son conge refuse et **ne saura jamais pourquoi**.
+
+### CAUSE — famille (iii) : la regle existe, rien ne l appelle ici
+
+Ce projet a tranche le **09.08 : « un refus exige son motif »**. La regle est
+implementee — et bien — a deux endroits :
+
+- **LN** (`App.jsx:5677` -> `ablehnen(r)`) : dialogue, champ VIDE, `pflicht:
+  true`, bouton desactive tant que rien n est saisi. Mesure au TEST 34.
+- **Notation / Schuldfrage** (n203) : pas de verschulden sans motif ecrit.
+
+Les Antrage, eux, appellent `setStatus(a.id,"abgelehnt")` en direct.
+
+### BALAYAGE — trois portes muettes, une seule qui parle
+
+| site | porte | demande un motif ? |
+|---|---|---|
+| `App.jsx:1838` | `ablehnen` (Ist-Erfassung) | **non** |
+| `App.jsx:5061` | Antrag `Ablehnen` (carte eingereicht) | **non** |
+| `App.jsx:5069` | Antrag `→ ablehnen` (carte genehmigt) | **non** |
+| `App.jsx:5677` | LN `ablehnen` | **oui** — le voisin correct |
+
+Le voisin correct est a 600 lignes, dans le meme fichier, avec sa doctrine
+ecrite dans son propre commentaire (faute n°27).
+
+### CORRECTIF CONCU (a poser au prochain tick)
+
+Reprendre `frage({... eingabe:{pflicht:true, mehrzeilig:true, platzhalter}})`
+du LN — champ VIDE, jamais pre-rempli (n°27) — puis ecrire le motif dans
+l Antrag ET le passer a `logEreignis({grund})`, qui l attend deja (le champ
+existe, il arrive vide). Le motif doit partir chez le demandeur, comme
+`lnNotify` le fait pour le LN.
+
+**NON POSE CE TICK** : la fenetre se remplit et un tick parallele travaille
+`verwaltung/*`. `App.jsx` est libre, mais une edition a moitie ecrite sur le
+fichier le plus partage du depot serait pire que rien — meme raisonnement
+qu au n213, qui a bien fini.
+
+### P-* de ce tick (I4)
+
+Urlaub `T4-MA-STORNO` 30.08 → 02.09 (`rf8lyzf`), laisse **abgelehnt** — les 3
+jours sont revenus au compte, le solde est a son etat initial (12).
