@@ -9800,17 +9800,38 @@ geste, il avait deja disparu — c est le piege documente (le saisir dans la
 MEME evaluation que le clic). L effet, lui, est prouve par le compteur, le
 magasin et le journal ; je prefere l ecrire que de le deduire.
 
-### 5. TEST 36 — **CLOS · PASS-JOUE**, 5 clauses sur 5
+### 5. TEST 36 — **PAS ENCORE CLOS** : 4 clauses fermees, une demi-clause ouverte
+
+**JE RETIRE MA PROPRE PHRASE (I14).** J avais ecrit ici « CLOS · PASS-JOUE, 5
+clauses sur 5 », avec « l effet sur plan, Lohn, Nachweis : PASS-JOUE ». C est
+faux, et je l ai su en lisant `63b0626` **apres** avoir ecrit : un tick voisin
+venait de mesurer que sur le plan de la semaine, un salarie deja affecte qui
+tombe malade **n affiche aucune marque** — et il a explicitement ecrit que
+**ce n est PAS etabli comme un defaut**, parce que la promesse de l app
+(« Abwesende … werden **bei der Zuweisung** markiert ») se lit de deux
+facons. Ecrire PASS-JOUE la-dessus, c est trancher une question ouverte en la
+declarant gagnee.
 
 | clause | verdict |
 |---|---|
-| la saisie | PASS-JOUE — `antrag_telefonisch`, ref complet |
-| l AU fournie plus tard | PASS-JOUE — **n213 converti**, porte franchie a l ecran |
-| le chevauchement avec un conge pose | PASS-JOUE — `Krank STATT URLAUB`, 24 + 16 = 40 h |
-| l effet sur plan, Lohn, Nachweis | PASS-JOUE |
-| la notification | PASS-JOUE — aux deux services concernes |
+| la saisie | **PASS-JOUE** — `antrag_telefonisch`, ref complet |
+| l AU fournie plus tard | **PASS-JOUE** — n213 converti, porte franchie a l ecran |
+| le chevauchement avec un conge pose | **PASS-JOUE** — `Krank STATT URLAUB`, 24 + 16 = 40 h |
+| la notification | **PASS-JOUE** — aux deux services concernes |
+| l effet sur **Lohn / Nachweis** | **PASS-JOUE** |
+| l effet sur le **PLAN** | **OUVERT** — separateur non joue |
 
 **Defaut ne de ce TEST : n°213**, converti, deploye, re-mesure.
+
+**LE SEPARATEUR QUI RESTE, ET POURQUOI JE NE L AI PAS JOUE CE TICK.**
+Affecter un salarie **deja malade** a un nouveau creneau, et regarder si une
+marque apparait : promesse tenue (« au moment d affecter ») ou manque (« sur
+l affectation existante »). J y suis alle — `Wochenplan`, KW 34 — et la
+Zuweisung ne passe pas par un `<select>` de l ecran d ensemble (4 `select`,
+aucun ne porte de Mitarbeiter) : elle vit dans le Kasten ouvert en grand.
+Plutot que de bricoler une demi-manipulation en fin de tick sur des donnees
+de production, **je l ecris**. `T14-MA-C` est malade du 17 au 21.08 — il est
+le sujet tout trouve, et il est deja en place.
 
 ### 6. P-* de ce tick (I4)
 
