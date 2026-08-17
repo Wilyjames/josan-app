@@ -2,24 +2,24 @@
 
 phase  : P1 (TESTS 1..100)
 cursor : **TEST 31 CLOS → TEST 32 (bareme reglable)**
-nextN  : **n206**
+nextN  : **n207**
 profil de travail : **Administrator** (rendu comme trouve, I3)
 
 > La capsule dit OU REPRENDRE, pas ce qui s est passe.
 > L histoire est dans `docs/TEST-ULTIME/SZENARIEN.md` (ledger A), et lui seul.
 > Plafond 40 lignes.
 
-## ✅ n203 + n204 + n205 — detail au ledger A
+## ✅ TEST 31 CLOS · TEST 32 en cours — detail au ledger A
 
-n203 : la faute ne se constate plus sans motif. n204 : le chemin de RETOUR
-reprend enfin ce qu il avait dit (4 chemins). n205 : la demande d explication
-avait une question et aucune porte — « Oeffnen » tombait sur un onglet sans
-formulaire, parce que le routeur ne savait lire que `ziel.bereich` et jamais
-`ziel.modal`. Bancs rouges avant / verts apres : 6/9 -> 9/9 pour n204 ET n205.
+n203 (motif obligatoire) · n204 (le retour reprend ses cloches) · n205 (la
+demande a une porte) : clos, deployes, re-mesures. TEST 31 clos, 6 clauses.
 
-RESERVES ECRITES sur n205, non deguisees en PASS : la reponse n est pas
-ATTACHEE a l affaire (la Dispo la lit comme un Gespraech), et le DELAI n
-existe pas — refuse d etre invente, un delai finit par nourrir une note.
+TEST 32 (bareme reglable) : clauses 1 et 2 PASS-JOUE — le changement vaut
+pour l avenir (nouvel evenement a -10, GESAMT 95 -> 85, pastille passee
+orange sous le nouveau seuil) et **le passe ne bouge pas** (95/95/95, les 4
+anciens gardent -5). Clause 3 = defaut **n206** : le bareme changeait sans
+laisser de trace. Correctif ecrit (journal central + affichage sous le
+panneau). Banc 10/11 rouge avant, 11/11 apres.
 
 ## ⛔ UN SEUL CHANTIER DE CODE A LA FOIS, ET COMMIT TOT
 

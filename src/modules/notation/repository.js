@@ -9,6 +9,7 @@ import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { clean } from "../../lib/format.js";
+import { logEreignis, verlaufListe } from "../../lib/verlauf.js";
 import {
   stellungnahmeFehler, verursacherEreignis, puenktlichkeitDelta, SCHULD_STATUS,
   regelnFehler, notationRegelnMitStandard, schuldEntscheidungFehler,
@@ -83,6 +84,47 @@ async function zieheMeldungenZurueck(stId, maId) {
   }
 }
 
+// ============================================================
+//  n°206 — UN BARÈME CHANGEAIT SANS LAISSER DE TRACE.
+//  Mesuré le 17.08 : `state:notation` ne porte que trois clés
+//  (`bewertungEreignisse`, `stellungnahmen`, `regeln`), et `regeln` est un
+//  INSTANTANÉ — ni auteur, ni date, ni valeur précédente. Le module promet
+//  pourtant « une somme pondérée TRANSPARENTE (Art. 22 DSGVO) ».
+//
+//  Le dégât est concret : depuis le n°206, deux Mitarbeiter peuvent porter
+//  -5 et -10 pour la MÊME faute, chacun légitimement — c'est justement la
+//  règle « le barème ne réécrit pas le passé ». Sans trace, plus personne
+//  ne sait POURQUOI, et la note cesse d'être explicable.
+//
+//  La maison a son journal central (`lib/verlauf.js`, `vorher`/`nachher`),
+//  utilisé par antraege, bestaetigung, durchfuehrung, ln. La notation ne
+//  l'appelait pas.
+// ============================================================
+/** Trace best-effort : un journal muet ne fait jamais échouer l'action. */
+async function spure(e) {
+  try { await logEreignis({ domaene: "notation", ...e }); }
+  catch (err) { console.warn("[notation] Verlauf", err); }
+}
+
+/** Ce qui a VRAIMENT changé entre deux barèmes, à plat. Consigner le blob
+ *  entier rendrait la trace illisible : on ne saurait pas quel chiffre a
+ *  bougé — donc on ne saurait toujours pas expliquer une note. */
+export function regelnDiff(alt, neu) {
+  const plat = (r) => {
+    const R = notationRegelnMitStandard(r);
+    const o = { startwert: R.startwert };
+    for (const [k, v] of Object.entries(R.deltas)) o["delta." + k] = v;
+    for (const [k, v] of Object.entries(R.puenktlichkeit)) o["puenktlichkeit." + k] = v;
+    for (const [k, v] of Object.entries(R.stufen)) o["stufe." + k] = v;
+    for (const [k, v] of Object.entries(R.aktiv)) o["aktiv." + k] = v;
+    return o;
+  };
+  const A = plat(alt), B = plat(neu), vorher = {}, nachher = {};
+  for (const k of new Set([...Object.keys(A), ...Object.keys(B)]))
+    if (A[k] !== B[k]) { vorher[k] = A[k]; nachher[k] = B[k]; }
+  return { vorher, nachher, anzahl: Object.keys(nachher).length };
+}
+
 const norm = (s) => ({ ...LEER, ...(s || {}) });
 const jetzt = () => new Date().toISOString();
 
@@ -91,6 +133,19 @@ const kv = {
     const S = norm(await sGet(NOTATION_KEY, null));
     return { bewertungEreignisse: S.bewertungEreignisse, stellungnahmen: S.stellungnahmen,
       regeln: notationRegelnMitStandard(S.regeln), regelnEigen: !!S.regeln };
+  },
+
+  /** n°206 — l'historique du barème, du plus récent au plus ancien. Une
+   *  trace qu'aucun écran ne lit ne vaut pas mieux que pas de trace. */
+  async regelnVerlauf(limit = 8) {
+    try {
+      const log = await verlaufListe("notation");
+      // `verlaufListe` rend DÉJÀ le plus récent d'abord (convention maison) :
+      // re-inverser remettrait le plus vieux en tête, et l'écran mentirait.
+      return (log || [])
+        .filter((e) => e && String(e.aktion || "").startsWith("bewertungsregeln_"))
+        .slice(0, limit);
+    } catch (e) { console.warn("[notation] Verlauf lesen", e); return []; }
   },
 
   /**
@@ -106,14 +161,24 @@ const kv = {
     if (fehler) throw new Error(fehler);
     const S = norm(await sGet(NOTATION_KEY, null));
     const regeln = notationRegelnMitStandard(r);
+    const d = regelnDiff(S.regeln, regeln);
     await sSet(NOTATION_KEY, { ...S, regeln });
+    // n°206 : enregistrer un barème identique n'est pas un changement — une
+    // trace de non-événement rend le journal illisible, donc inutile.
+    if (d.anzahl) await spure({ aktion: "bewertungsregeln_geaendert",
+      vorher: d.vorher, nachher: d.nachher, details: { geaendert: d.anzahl } });
     return regeln;
   },
 
   /** Revenir au barème d'origine. */
   async regelnZuruecksetzen() {
     const S = norm(await sGet(NOTATION_KEY, null));
+    const d = regelnDiff(S.regeln, null);
     await sSet(NOTATION_KEY, { ...S, regeln: null });
+    // Revenir au standard est un changement comme un autre : il change ce
+    // que coûtera la prochaine faute, donc il se trace.
+    if (d.anzahl) await spure({ aktion: "bewertungsregeln_zurueckgesetzt",
+      vorher: d.vorher, nachher: d.nachher, details: { geaendert: d.anzahl } });
     return notationRegelnMitStandard(null);
   },
 
@@ -327,6 +392,7 @@ const _notationRepositoryRoh = {
   async uebersicht() { return kv.uebersicht(); },
   async regelnSpeichern(a) { return kv.regelnSpeichern(a); },
   async regelnZuruecksetzen() { return kv.regelnZuruecksetzen(); },
+  async regelnVerlauf(n) { return kv.regelnVerlauf(n); },
   async bewertungHinzufuegen(a) { return kv.bewertungHinzufuegen(a); },
   async bewertungEinmalig(a) { return kv.bewertungEinmalig(a); },
   async bewertungZuruecknehmen(a) { return kv.bewertungZuruecknehmen(a); },

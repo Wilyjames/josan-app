@@ -9,11 +9,12 @@
 //      (0–100 : bestätigt-Quote + Pünktlichkeit) + Gesamt-Zuverlässigkeit.
 //      Sichtbar nur für Disposition/Leitung — NIE für den Mitarbeiter (§3.4).
 // ============================================================
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { clean } from "../../../lib/format.js";
 import { useNotation } from "../hooks.js";
+import { notationRepository } from "../repository.js";
 import {
   noteStufe100, NOTE_FARBE, notationFuerMa, offeneStellungnahmen,
   objektivAktionen, quelleLabel, schuldStand, offeneSchuldfragen,
@@ -98,7 +99,53 @@ function Formular({ week, mitarbeiter, akteur, onSave, onClose }) {
 const QUELLEN_REGELBAR = ["stellungnahme", "ln_ablehnung", "ln_verspaetung",
   "tankbeleg_fehlt", "dokument_verspaetung"];
 
-function RegelnPanel({ regeln, eigen, onSave, onReset, toast }) {
+// n°206 — LA TRACE DU CHANGEMENT DE BARÈME, LÀ OÙ ON LE CHANGE.
+// Un barème qui bouge sans laisser d'écrit rend les notes inexplicables :
+// deux Mitarbeiter peuvent porter -5 et -10 pour la même faute — c'est la
+// règle « on ne réécrit pas le passé » — mais sans trace, plus personne ne
+// sait pourquoi. On nomme le réglage, sa valeur d'avant, sa valeur d'après,
+// qui a décidé et quand.
+const REGEL_LABEL = { startwert: "Startwert", "stufe.gut": "Stufe „gut“",
+  "stufe.mittel": "Stufe „mittel“", "puenktlichkeit.bonus": "Pünktlich = Bonus",
+  "puenktlichkeit.toleranzMinuten": "Toleranz (Min.)",
+  "puenktlichkeit.leichtMinuten": "Leichte Verspätung bis (Min.)",
+  "puenktlichkeit.leichtDelta": "Leichte Verspätung kostet",
+  "puenktlichkeit.starkDelta": "Starke Verspätung kostet" };
+const regelLabel = (k) => REGEL_LABEL[k]
+  || (k.startsWith("delta.") ? quelleLabel(k.slice(6))
+    : k.startsWith("aktiv.") ? quelleLabel(k.slice(6)) + " aktiv" : k);
+
+function RegelnVerlauf({ eintraege }) {
+  if (!eintraege.length) return (
+    <div className="hint" style={{ marginTop: 8 }}>
+      {tt("Noch keine Änderung am Bewertungsschema aufgezeichnet.")}</div>
+  );
+  return (
+    <div style={{ marginTop: 10 }}>
+      <div className="lbl">{tt("Änderungen am Bewertungsschema")}</div>
+      <div className="ln-verlauf">
+        {eintraege.map((e) => {
+          const n = e.nachher || {}, v = e.vorher || {};
+          return (
+            <div key={e.id} className="kf-item-z" style={{ flexWrap: "wrap", gap: 6 }}>
+              <span className="fns">{tagLbl(e.ts)}</span>
+              <b>{e.akteur || "—"}</b>
+              {e.rolle && <span className="fns">({e.rolle})</span>}
+              {e.aktion === "bewertungsregeln_zurueckgesetzt" &&
+                <span className="kf-chip grau">{tt("Standard")}</span>}
+              {Object.keys(n).map((k) => (
+                <span key={k} className="kf-chip grau">
+                  {tt(regelLabel(k))}: {String(v[k])} → <b>{String(n[k])}</b></span>
+              ))}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function RegelnPanel({ regeln, eigen, onSave, onReset, toast, verlauf, onVerlauf }) {
   const [r, setR] = useState(regeln);
   const [offen, setOffen] = useState(false);
   const setzeDelta = (q, v) => setR((x) => ({ ...x, deltas: { ...x.deltas, [q]: +v || 0 } }));
@@ -108,7 +155,8 @@ function RegelnPanel({ regeln, eigen, onSave, onReset, toast }) {
 
   if (!offen) return (
     <div className="kf-lt-akt no-print" style={{ marginTop: 8 }}>
-      <button className="btn-ghost sm" onClick={() => { setR(regeln); setOffen(true); }}>
+      <button className="btn-ghost sm"
+        onClick={() => { setR(regeln); setOffen(true); onVerlauf && onVerlauf(); }}>
         ⚙ {tt("Bewertungsregeln")}{eigen ? " ✓" : ""}</button>
     </div>
   );
@@ -175,6 +223,8 @@ function RegelnPanel({ regeln, eigen, onSave, onReset, toast }) {
         }}>↺ {tt("Standard")}</button>}
         <button className="linkbtn" onClick={() => setOffen(false)}>{tt("Abbrechen")}</button>
       </div>
+
+      <RegelnVerlauf eintraege={verlauf || []} />
     </div>
   );
 }
@@ -226,6 +276,13 @@ function SchuldZeile({ stand, name, onEntscheiden }) {
 export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", mitarbeiter = [], week }) {
   const no = useNotation();
   const [form, setForm] = useState(false);
+  // n°206 : la trace du barème se charge à la demande — elle vit dans le
+  // journal central, pas dans `state:notation`.
+  const [regelVerlauf, setRegelVerlauf] = useState([]);
+  const ladeRegelVerlauf = useCallback(async () => {
+    try { setRegelVerlauf(await notationRepository.regelnVerlauf()); }
+    catch { setRegelVerlauf([]); }
+  }, []);
   const offen = useMemo(() => offeneStellungnahmen(no.stellungnahmen), [no.stellungnahmen]);
   const erledigt = useMemo(() => (no.stellungnahmen || []).filter((s) => s.status === "erledigt"), [no.stellungnahmen]);
   const offeneFragen = useMemo(() => offeneSchuldfragen(no.stellungnahmen, no.bewertungEreignisse),
@@ -294,7 +351,9 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
         <div className="sec-b">
           <div className="hint">{tt("Einen Vorfall festhalten und die betroffenen Mitarbeiter nennen. Genannt zu sein senkt KEINE Note: die Schuldfrage wird für jeden einzeln von Hand entschieden — und eine Entscheidung lässt sich zurücknehmen.")}</div>
           <RegelnPanel regeln={regeln} eigen={no.regelnEigen} toast={toast}
-            onSave={no.regelnSpeichern} onReset={no.regelnZuruecksetzen} />
+            verlauf={regelVerlauf} onVerlauf={ladeRegelVerlauf}
+            onSave={async (r) => { await no.regelnSpeichern(r); await ladeRegelVerlauf(); }}
+            onReset={async () => { await no.regelnZuruecksetzen(); await ladeRegelVerlauf(); }} />
           {form && <Formular week={week} mitarbeiter={mitarbeiter} akteur={akteur} onSave={save} onClose={() => setForm(false)} />}
           {!offen.length && !form && <div className="hint" style={{ marginTop: 8 }}>{tt("Keine offenen Stellungnahmen.")}</div>}
           <div className="kf-liste" style={{ marginTop: 10 }}>

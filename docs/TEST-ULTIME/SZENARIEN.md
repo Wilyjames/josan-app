@@ -7447,3 +7447,84 @@ changé a besoin de son état pour finir sa mesure, et écraser son réglage
 serait refaire la collision. **Mais cela ne doit pas rester** : quiconque clôt
 le TEST 32 remet `gut = 80` et `Stellungnahme = -5`, ou justifie par écrit de
 les garder. Le panneau porte un bouton de remise à zéro du barème.
+
+---
+
+# TEST 32 — BARÈME RÉGLABLE
+
+Spec verbatim (`TEST-ULTIME-COMPLET.md:633`) : « Modifie le barème (seuils
+« gut », « mittel », coût des manquements). Vérifie : le changement vaut pour
+l'avenir ; il **ne réécrit pas le passé** — les notes déjà calculées ne
+bougent pas ; la trace du changement de barème. »
+
+Joué en production, chunk `index-BAMJ-Xzk.js`, profil Administrator, écran
+`Notation & Stellungnahme` > ⚙ `Bewertungsregeln`. Barème d'origine : standard
+(`regeln: null`), quatre événements `manuell:-5`.
+
+**LE GESTE** : `Stufe „gut" ab` **80 → 90** et `Stellungnahme` **−5 → −10**,
+enregistrés. État relu au pont : `{gut:90, stellungnahme:-10}`.
+
+### ✅ CLAUSE 2 — LE PASSÉ NE BOUGE PAS : PASS-JOUE
+
+Immédiatement après l'enregistrement, sans aucun autre geste :
+`T4-MA-STORNO 95 · T14-MA-B 95 · T14-MA-C 95` — **inchangés** — et les quatre
+événements stockés portent toujours `manuell:-5` alors que le barème dit −10.
+
+### ✅ CLAUSE 1 — LE CHANGEMENT VAUT POUR L'AVENIR : PASS-JOUE
+
+Nouvelle décision « Verschulden festgestellt » (motivée, depuis le n°203) sur
+`P-TEST31-BAUSTELLE` : l'événement créé porte **−10**, `GESAMT 95 → 85`, et
+les quatre anciens restent à −5. **Le seuil agit aussi à l'affichage** : la
+pastille `GESAMT: 85` est rendue `kf-chip orange` — sous l'ancien « gut » à
+80 elle aurait été verte. Vérifié par la CLASSE de l'élément, pas par le mot.
+
+### ❌ DÉFAUT n°206 — LE BARÈME CHANGEAIT SANS LAISSER DE TRACE
+
+Troisième clause : elle n'existait pas. Après les deux modifications,
+`state:notation` ne portait **que trois clés** — `bewertungEreignisse`,
+`stellungnahmen`, `regeln` — et `regeln` est un **instantané** : ni auteur,
+ni date, ni valeur précédente. Zéro notification, zéro ligne de journal.
+
+**POURQUOI CE N'EST PAS COSMÉTIQUE.** La règle « un barème ne réécrit pas le
+passé » est juste, et elle a un prix : deux Mitarbeiter portent alors **−5 et
+−10 pour la même faute**, chacun légitimement. Sans trace, plus personne ne
+peut dire pourquoi — et le module promet, dans son propre en-tête, « une
+somme pondérée **transparente** (Art. 22 DSGVO) ». Ce n'est pas une
+hypothèse : `T4-MA-STORNO` porte à cet instant un `stellungnahme:-10` à côté
+de quatre `manuell:-5`, et rien à l'écran n'explique l'écart.
+
+**CAUSE — famille (iii), le déclencheur manquant.** La maison a son journal
+central (`lib/verlauf.js`, avec `vorher`/`nachher`), appelé par `antraege`,
+`bestaetigung`, `durchfuehrung` et `ln`. **La notation ne l'appelait pas.**
+Le voisin correct était à trois lignes, encore une fois.
+
+**LE CORRECTIF** : `regelnSpeichern` et `regelnZuruecksetzen` consignent le
+changement au journal central ; `regelnVerlauf()` le relit ; le panneau
+⚙ `Bewertungsregeln` l'affiche sous les réglages — réglage nommé, valeur
+d'avant → valeur d'après, auteur, date.
+
+**DEUX DÉCISIONS ÉCRITES, avec leur motif** :
+· **on consigne le DIFF, pas le blob** — une trace où l'on ne voit pas quel
+  chiffre a bougé ne permet toujours pas d'expliquer une note ;
+· **ré-enregistrer un barème identique n'écrit rien** — une trace de
+  non-événement rend le journal illisible, donc inutile. Revenir au standard,
+  en revanche, **se trace** : ça change ce que coûtera la prochaine faute.
+
+**CE QUI A FAILLI ME TROMPER** : mes deux premiers tests échouaient sur
+l'ORDRE. `verlaufListe` rend déjà le plus récent d'abord — ma fonction le
+ré-inversait, remettant le plus vieux en tête. L'app avait raison, mon banc
+avait tort. Corrigé des deux côtés, et la convention est écrite dans le code.
+
+**BANC** `n206-das-schema-aenderte-sich-spurlos.test.js`, deux étages. UNIT :
+le diff nomme le réglage, atteint les coûts et les activations, et se tait
+quand rien n'a bougé. KETTE : le vrai voisin est le **journal central** — une
+ligne signée et datée y arrive, l'écran la relit dans le bon sens, un barème
+refusé n'écrit rien, et surtout le test qui porte tout : **deux deltas
+différents pour la même faute, et le journal qui explique l'écart** (−5 et
+−10, notes 95 et 90, sur deux personnes de la même affaire).
+
+**LE BANC TOMBE SANS LE CORRECTIF** : `10 échecs / 1 passé`, `11/11` après.
+
+**I6** : deux chaînes allemandes nouvelles livrées avec leurs 5 traductions —
+et cette fois elles passent bien par `tt()` (contrôlé, contrairement au n°205
+où l'ajout aurait été inutile).
