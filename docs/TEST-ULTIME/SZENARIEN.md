@@ -8898,3 +8898,40 @@ casse au lieu de diverger en silence. Commit `a6bcc29`.
 parallele), `Fr 01.01.27` laisse `geprueft · digital` — etait `FEHLT`.
 Motif ecrit du refus joue : `P-TEST34 : Stundenzettel unleserlich, bitte neu
 einreichen`.
+
+### ✅ n°210 (domaine) — RE-MESURÉ À L'ÉCRAN, chunk `index-CyLbvtaf.js`
+
+Cette fois j'ai mesuré **le bout que j'avais sauté** : non pas « la ligne
+est-elle écrite ? » mais « l'écran qui la promet la montre-t-il ? ».
+
+**LE DIFFÉRENTIEL, quatre lignes du même journal, une seule variable** :
+
+| heure | action | `domaene` | dans l'écran `Verlauf` |
+|---|---|---|---|
+| 01:05:28 | `ln_zeitraum_akzeptiert` | `ln` | **oui** (voie module) |
+| 02:05:13 | `ln_akzeptiert` | **`app`** | **non** ← ma re-mesure d'avant |
+| 02:08:12 | `ln_erhalten` | **`app`** | **non** |
+| 02:14:33 | `ln_akzeptiert` | **`ln`** | **oui** ← après le correctif |
+
+Les deux dernières viennent de la **même vue**, sur la **même ligne**
+(`28.12-03.01.27|0|4`), à six minutes d'intervalle : seul le `domaene` change.
+Et l'écran l'a confirmé en direct — le compteur du bandeau est passé de
+**(7)** à **(8)**, la nouvelle entrée en tête :
+
+    ✓ LN akzeptiert · P-TEST22-JAHRESWECHSEL
+      wilfried_r@yahoo.fr · 17.8.2026, 04:14:33
+
+L'en-tête promet « Jede Aktion des LN-Managements (Prüfung, Ablehnung,
+Neu-Zuordnung, Löschung) ». Elle la reçoit enfin de la table hebdomadaire
+aussi — **et elle la montre**.
+
+**LES DEUX LIGNES `app` RESTENT ORPHELINES**, et c'est voulu : ce sont des
+faits réels, écrits avant le correctif ; les réétiqueter serait réécrire le
+passé, ce que cette campagne refuse partout ailleurs (n°206). Elles sont
+citées ici pour qu'on sache pourquoi le compte du journal brut (4) dépasse
+celui de l'écran.
+
+**CE QUI RESTE OUVERT AU n°210, inchangé** : `anzahlAblehnungen` n'est
+toujours pas écrit par la vue hebdomadaire. L'**escalade** au Teamleiter
+reste inatteignable depuis cet écran. Journal réparé — deux fois : écrit,
+puis rendu visible. Compteur : non.
