@@ -34,3 +34,5 @@ supabase/.branches/
 
 # Local working files (imports, generated inspection data, screenshots)
 tmp/
+# JOSAN MARATHON v6 — journal/flags locaux uniquement (jamais dans git)
+docs/AUTOPILOT/local/

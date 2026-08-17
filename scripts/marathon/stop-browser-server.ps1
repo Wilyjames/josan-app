@@ -4,7 +4,7 @@ param(
 
 $ErrorActionPreference = "SilentlyContinue"
 
-$runtime = Join-Path $env:LOCALAPPDATA "JosanAutopilot\runtime"
+$runtime = Join-Path $env:LOCALAPPDATA "JosanMarathon\runtime"
 $pidFile = Join-Path $runtime "playwright-mcp-host.pid"
 
 if (-not (Test-Path $pidFile)) {
@@ -22,7 +22,7 @@ if ($raw -notmatch '^\d+$') {
 $pidValue = [int]$raw
 try {
     $proc = Get-CimInstance Win32_Process -Filter "ProcessId=$pidValue"
-    if ($proc -and $proc.CommandLine -and $proc.CommandLine -match [regex]::Escape("run-persistent-browser-server.ps1")) {
+    if ($proc -and $proc.CommandLine -and $proc.CommandLine -match [regex]::Escape("run-browser-server.ps1")) {
         & taskkill.exe /PID $pidValue /T /F | Out-Null
         Start-Sleep -Seconds 2
         Write-Output "BROWSER_SERVER_STOP=STOPPED"

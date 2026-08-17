@@ -1,4 +1,4 @@
-#!josan-test-ultime v5.4 ONE-DROP CONTINUOUS-BROWSER SMART-PERSISTENT-WORKER-CONTRACT
+#!josan-test-ultime v6 MARATHON CONTINUOUS-BROWSER SMART-PERSISTENT-WORKER-CONTRACT
 
 PURPOSE
 This contract is executed repeatedly by an EXTERNAL SUPERVISOR.
@@ -60,8 +60,8 @@ stopfile  = docs/AUTOPILOT/local/STOP
 pausefile = docs/AUTOPILOT/local/PAUSE
 donefile  = docs/AUTOPILOT/local/DONE
 
-auth_clip = scripts/josan-secret-clipboard.ps1
-auth_clear= scripts/clear-josan-clipboard.ps1
+auth_clip = scripts/marathon/josan-secret-clipboard.ps1
+auth_clear= scripts/marathon/clear-josan-clipboard.ps1
 
 defects   = n<NNN> global series, never restarts.
 nextN     = 1 + max(src/**/n<NNN>-*.test.js)
@@ -71,7 +71,7 @@ scratch   = $SCRATCH or the supervisor runtime directory.
 LEGACY ORCHESTRATION NOTE:
 TEST-ULTIME-COMPLET.md contains legacy instructions that once moved directly
 from TEST 100 to A1. Those legacy phase-transition instructions are superseded
-by THIS v5.4 contract.
+by THIS v6 contract.
 The TEST 1..100 bodies and the A1..A15 definitions remain authoritative.
 The orchestration order is:
 TESTS -> KETTEN -> AXES -> DONE.
@@ -493,7 +493,7 @@ Therefore:
 - cookies/localStorage also persist on disk in the dedicated user-data-dir.
 
 The dedicated browser profile is outside the repository:
-%LOCALAPPDATA%\JosanAutopilot\browser-profile
+%LOCALAPPDATA%\JosanMarathon\browser-profile
 
 The worker MUST NOT:
 - start a second browser MCP for normal work;
@@ -588,7 +588,7 @@ B. Inspect the real login form.
 
 C. Username:
    1. execute:
-      powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\josan-secret-clipboard.ps1 -Field Username
+      powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\marathon\josan-secret-clipboard.ps1 -Field Username
    2. helper output must contain only readiness metadata, never the secret.
    3. focus the genuine username field.
    4. paste with the OS paste gesture (Ctrl+V).
@@ -596,7 +596,7 @@ C. Username:
 
 D. Password:
    1. execute:
-      powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\josan-secret-clipboard.ps1 -Field Password
+      powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\marathon\josan-secret-clipboard.ps1 -Field Password
    2. NEVER inspect clipboard contents.
    3. focus the genuine password field.
    4. paste with Ctrl+V.
@@ -766,11 +766,11 @@ DONE only when:
 - every global invariant is proved or explicitly reserved;
 - every applicable Wortlaut clause is COVERED or honestly RESERVED;
 - DATA-LINEAGE has no unresolved duplicate authority for a critical fact;
-- the mechanical audit-v5-state.ps1 gate reports no administrative blocker.
+- the mechanical audit-campagne.ps1 gate reports no administrative blocker.
 
 DONE-CHECK is an atomic unit:
 
-1. run audit-v5-state.ps1;
+1. run audit-campagne.ps1;
 2. reread the semantic ledgers, not only the audit JSON;
 3. if a blocker is real:
    - reopen/enqueue the exact missing proof;
@@ -796,6 +796,17 @@ Never begin the next independent unit in the same invocation.
 
 The PowerShell supervisor owns the next invocation.
 
+SUPERVISOR TIMEOUT (v6):
+
+The supervisor kills any worker exceeding its wall-clock budget
+(75 minutes by default). Therefore:
+- persist durable state EARLY and OFTEN, not only at tick close;
+- update the local heartbeat before every long step (build, deploy,
+  re-measure) so the kill point is diagnosable;
+- prefer committing a finished defect fix immediately over batching;
+- being killed is normal and recoverable: the next worker adopts your
+  interrupted work through the ADOPTION RULE.
+
 ======================================================================
 PRE-TICK DURABILITY
 ======================================================================
@@ -807,6 +818,29 @@ Before mutation:
 
 If a completed campaign commit is ahead of origin:
 push it before new work.
+
+ADOPTION RULE (v6):
+
+The supervisor enforces a wall-clock timeout per worker. A killed worker can
+leave a dirty tree. That dirt is NOT foreign: it is YOUR OWN campaign work,
+interrupted. Blocking on it forever would stop the marathon — measured on
+v5.4, where BLOCKED_DIRTY_WORKTREE looped every 900s with no exit.
+
+Dirty changes ARE attributable to the campaign when they only touch:
+- docs/TEST-ULTIME/** (ledgers);
+- docs/AUTOPILOT/RESUME.md;
+- src/**/n<NNN>-*.test.js benches;
+- src files whose diff carries the campaign's banner comment style
+  (TEST <n> / DEFAUT n<NNN> headers).
+
+For attributable dirt:
+1. read the diff;
+2. if it is coherent and its bench/lint/tests pass, finish and commit it as:
+   "adoption : travaux du tick precedent interrompu";
+3. if it is incoherent or half-written, revert ONLY those hunks
+   (git checkout -- <file> per file after reading), note the reverted unit in
+   RETEST-QUEUE so it is replayed, and proceed;
+4. never revert human work to make adoption easier.
 
 If the working tree contains unexplained changes that cannot be safely
 attributed to this campaign:
@@ -1081,7 +1115,7 @@ RESUME.md IS DURABLE and committed.
 Keep <= 40 lines.
 
 Must contain:
-PROTOCOL=v5.4
+PROTOCOL=v6
 PHASE=
 CURSOR=
 STATUS=
@@ -1187,7 +1221,7 @@ Write final campaign report including:
 - every remaining P-* object for cleanup.
 
 Before the final business verdict run:
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\audit-v5-state.ps1 -Repo C:\Users\wilfr\josan-app
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\marathon\audit-campagne.ps1 -Repo C:\Users\wilfr\josan-app
 
 The audit is only an administrative guard; semantic proof still comes from the
 campaign evidence.
@@ -1206,4 +1240,4 @@ Commit and push final durable report.
 Final assistant output:
 AUTOPILOT_STATUS=DONE
 
-# END v5.4
+# END v6

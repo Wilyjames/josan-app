@@ -1,20 +1,20 @@
 param(
     [string]$Repo = "C:\Users\wilfr\josan-app",
     [int]$Port = 8931,
-    [string]$ProfilePath = "$env:LOCALAPPDATA\JosanAutopilot\browser-profile",
+    [string]$ProfilePath = "$env:LOCALAPPDATA\JosanMarathon\browser-profile",
     [string]$HostAddress = "127.0.0.1",
     [string]$Viewport = "1440x900"
 )
 
 $ErrorActionPreference = "Stop"
 
-$runtime = Join-Path $env:LOCALAPPDATA "JosanAutopilot\runtime"
+$runtime = Join-Path $env:LOCALAPPDATA "JosanMarathon\runtime"
 New-Item -ItemType Directory -Path $runtime -Force | Out-Null
 New-Item -ItemType Directory -Path $ProfilePath -Force | Out-Null
 
 $log = Join-Path $runtime "playwright-mcp-server.log"
 $pidFile = Join-Path $runtime "playwright-mcp-host.pid"
-$outputDir = Join-Path $env:LOCALAPPDATA "JosanAutopilot\browser-output"
+$outputDir = Join-Path $env:LOCALAPPDATA "JosanMarathon\browser-output"
 New-Item -ItemType Directory -Path $outputDir -Force | Out-Null
 
 Set-Content -Path $pidFile -Value $PID -Encoding ascii

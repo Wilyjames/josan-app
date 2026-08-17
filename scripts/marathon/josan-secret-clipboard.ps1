@@ -3,7 +3,7 @@ param(
     [ValidateSet("Username","Password")]
     [string]$Field,
 
-    [string]$CredentialPath = "$env:LOCALAPPDATA\JosanAutopilot\josan-login.credential.xml",
+    [string]$CredentialPath = "$env:LOCALAPPDATA\JosanMarathon\josan-login.credential.xml",
 
     [int]$AutoClearSeconds = 30
 )
@@ -11,7 +11,7 @@ param(
 $ErrorActionPreference = "Stop"
 
 if (-not (Test-Path $CredentialPath)) {
-    Write-Error "Credential file missing. Run scripts\setup-josan-credentials.ps1 first."
+    Write-Error "Credential file missing. Run scripts\marathon\setup-josan-credentials.ps1 first."
     exit 2
 }
 

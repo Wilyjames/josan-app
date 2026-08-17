@@ -40,7 +40,7 @@ $passLines = Get-Content (Join-Path $Repo "docs\TEST-ULTIME\PASS-REGISTRY.md")
 $passRows = $passLines | Where-Object {
     $_ -match '^\|' -and
     $_ -notmatch '^\|---' -and
-    $_ -notmatch '^\|\s*unité\s*\|'
+    $_ -notmatch '^\|\s*unit'
 }
 if (-not $passRows) {
     Add-Blocker "PASS_REGISTRY_EMPTY" "docs\TEST-ULTIME\PASS-REGISTRY.md" "no durable proof rows"
@@ -120,7 +120,7 @@ if ($resume -match 'STATUS=(PUSH_PENDING|BLOCKED|TRANSIENT_FAILURE)') {
 }
 
 $result = [pscustomobject]@{
-    protocol = "v5.4"
+    protocol = "v6"
     repo = $Repo
     blocker_count = $blockers.Count
     blockers = $blockers

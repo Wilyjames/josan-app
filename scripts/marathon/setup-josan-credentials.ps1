@@ -1,5 +1,5 @@
 param(
-    [string]$CredentialPath = "$env:LOCALAPPDATA\JosanAutopilot\josan-login.credential.xml"
+    [string]$CredentialPath = "$env:LOCALAPPDATA\JosanMarathon\josan-login.credential.xml"
 )
 
 $ErrorActionPreference = "Stop"
@@ -8,7 +8,7 @@ $dir = Split-Path -Parent $CredentialPath
 New-Item -ItemType Directory -Path $dir -Force | Out-Null
 
 Write-Host ""
-Write-Host "JOSAN AUTOPILOT - Enregistrement securise des identifiants"
+Write-Host "JOSAN MARATHON - Enregistrement securise des identifiants"
 Write-Host "Le secret sera chiffre par Windows DPAPI pour cet utilisateur Windows."
 Write-Host ""
 

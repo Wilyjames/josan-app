@@ -1,7 +1,7 @@
 param(
     [string]$Repo = "C:\Users\wilfr\josan-app",
     [int]$Port = 8931,
-    [string]$ProfilePath = "$env:LOCALAPPDATA\JosanAutopilot\browser-profile",
+    [string]$ProfilePath = "$env:LOCALAPPDATA\JosanMarathon\browser-profile",
     [string]$HostAddress = "127.0.0.1",
     [string]$Viewport = "1440x900",
     [int]$StartupTimeoutSeconds = 180,
@@ -10,9 +10,19 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-$runtime = Join-Path $env:LOCALAPPDATA "JosanAutopilot\runtime"
+$runtime = Join-Path $env:LOCALAPPDATA "JosanMarathon\runtime"
 $pidFile = Join-Path $runtime "playwright-mcp-host.pid"
-$runner = Join-Path $Repo "scripts\run-persistent-browser-server.ps1"
+$runner = Join-Path $Repo "scripts\marathon\run-browser-server.ps1"
+
+# Rotation du journal Playwright : sur 6 jours il grossit sans fin, et un
+# disque plein est une cause d'arret que personne ne diagnostique. On tourne
+# a 20 Mo, une seule generation conservee.
+$pwLog = Join-Path $runtime "playwright-mcp-server.log"
+try {
+    if ((Test-Path $pwLog) -and ((Get-Item $pwLog).Length -gt 20MB)) {
+        Move-Item $pwLog "$pwLog.old" -Force
+    }
+} catch {}
 
 New-Item -ItemType Directory -Path $runtime -Force | Out-Null
 New-Item -ItemType Directory -Path $ProfilePath -Force | Out-Null
@@ -51,7 +61,7 @@ function Test-OurHost {
         $proc = Get-CimInstance Win32_Process -Filter "ProcessId=$ProcessId" -ErrorAction Stop
         $portToken = "-Port $Port"
         return ($proc.CommandLine -and
-                $proc.CommandLine -match [regex]::Escape("run-persistent-browser-server.ps1") -and
+                $proc.CommandLine -match [regex]::Escape("run-browser-server.ps1") -and
                 $proc.CommandLine.Contains($portToken))
     } catch {
         return $false
