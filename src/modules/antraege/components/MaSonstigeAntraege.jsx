@@ -172,7 +172,13 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
     if (antwort === "nein") {
       const r = await frage({ titel: tt("Warum geht es nicht?"),
         text: tt("Dein Kollege muss wissen, was er suchen soll."),
-        eingabe: { platzhalter: tt("z. B. Ich bin an dem Tag selbst eingeplant") },
+        // n°220 : la boîte disait « Bemerkung (optional) » et laissait envoyer
+        // à vide — le magasin refusait (« Eine Absage braucht einen Grund »)
+        // et l'écran avalait l'erreur : clic, rien, pas un mot. `pflicht`
+        // verrouille le bouton (leçon n°19 : un motif que l'on peut sauter
+        // n'est pas un motif) et l'étiquette dit enfin la vérité.
+        eingabe: { label: "Grund", pflicht: true,
+          platzhalter: tt("z. B. Ich bin an dem Tag selbst eingeplant") },
         // n°145 : la clé s'appelle `okLabel`. Écrit `ok`, le libellé n'était
         // JAMAIS lu (FrageHost ne transmet que `okLabel`) et le collègue voyait
         // « OK, löschen » pour envoyer une simple absage.

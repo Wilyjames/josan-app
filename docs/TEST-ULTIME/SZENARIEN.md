@@ -10979,3 +10979,55 @@ campagne, comme le protokoll DSGVO).
 · Urlaub/Krank : cycles deja PASS-JOUE aux TESTs 36/37 — a citer, pas a
   rejouer
 
+
+### TEST 40 · SCHICHT-TAUSCH — CLOS · n°220 converti
+
+Tausch `d4edc96a` : T14-MA-B (Schicht 20.08.26 · P-TEST17-STORNO) ->
+Kollege T4-MA-STORNO, grund « privater Termin ». Statut `kollege` — la
+carte du collegue dit juste : « Es ist deine Schicht, die sich aendern
+wuerde — ohne deine Zusage passiert nichts. »
+
+**n°220 — L ABSAGE QUI MOURAIT EN SILENCE.** Mesure au propre, une seule
+evaluation : boite « Warum geht es nicht? · Bemerkung (optional) »,
+« Absage senden » ACTIF a champ vide -> clic -> AUCUN toast, etat
+inchange. Le magasin refusait (« Eine Absage braucht einen Grund — sonst
+weiss niemand, was zu suchen ist ») et l ecran avalait l erreur en
+etiquetant le champ « optional ». **FAMILLE (ii)** : la regle du magasin
+que l ecran ne lisait pas. Freres corrects a trois ecrans : n214 (« Grund
+der Ablehnung … * », bouton verrouille) et la lecon n°19 gravee dans
+Bestaetigen (« un motif que l on peut sauter n est pas un motif »).
+**BALAYAGE** (motif `frage+eingabe` de refus sans `pflicht`) : UNE
+occurrence vivante — celle-ci. Verwaltung (383) et Diagnose (377) l ont ;
+PraesenzKontrolle (60) est un vrai optionnel. Les `window.prompt`
+d Unterkunft/FgVorschlaege : dette SEPAREE, deja nommee aux APP_TRAPS.
+**CORRECTIF** : `eingabe: { label: "Grund", pflicht: true }` — le socle
+(Bestaetigen) fait le reste : etiquette « Grund * », bouton verrouille.
+Banc n220 5 tests UNIT+KETTE, rouge-avant **1/5 contre `d59e655`** (les 4
+autres tiennent le magasin, qui etait deja juste — c est tout le defaut).
+Suite : **7503 tests verts**. Trois bogues de MON banc corriges en route
+(strip des blocs /* */ qui devorait le JSX ; API notifications `list(who)`
+avec `{art,id}` ; magasin demo des notifs HORS MEM, viser l id deduplique).
+
+**RE-MESURE prod, chunk `index-DdUATnEy.js`, differentielle** :
+
+```
+avant : « Bemerkung (optional) » · bouton ACTIF a vide · clic muet
+apres : « Grund * » · bouton DESACTIVE a vide · avec motif -> abgelehnt,
+        kollegeGrund stocke
+```
+
+**LA CLAUSE NOMINALE (« l absage a un collegue avec son libelle propre »)**
+— la traversee, verbatim :
+
+```
+an: ma:3r9br6e (T14-MA-B, le demandeur)
+titel: « Dein Kollege sagt ab » · prioritaet: wichtig
+text : « Begründung: P-TEST40 : Ich bin an dem Tag selbst eingeplant »
+```
+
+P-* : Tausch `d4edc96a` reste abgelehnt avec son motif. Profil
+Administrator restaure (verifie).
+
+RESTE au TEST 40 : Vorschuss a l ecran (cycle) — puis le TEST se clot en
+citant Urlaub (TEST 37/n214/n217) et Krank (TEST 36/38) deja PASS-JOUE.
+
