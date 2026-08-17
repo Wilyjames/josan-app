@@ -7060,3 +7060,34 @@ Disposition ne voit plus (`offeneStellungnahmen` filtre sur `offen`). Cinquième
 chemin de la même famille, plus faible que les quatre autres — **à mesurer à
 l'écran avant de le nommer** (P4). Non embarqué dans le n°204 : un défaut par
 commit, et celui-là n'était pas encore joué.
+
+### ✅ n204 — RE-MESURÉ EN PRODUCTION, PASS-JOUE (17.08 ~02h10)
+
+Chunk `index-Dtyo5z-8.js` vérifié chargé. Différentiel joué à l'écran sur
+`P-TEST31-NOMMER` (id `466ad3f6`), avec `P-TEST31-BAUSTELLE` (`90fcced5`)
+comme TÉMOIN. Cloches lues au pont de l'app à chaque étape :
+
+    avant     erbeten(90fcced5)  ·  erbeten(466ad3f6)
+    tranché   erbeten(90fcced5)  ·  ABGESCHLOSSEN(466ad3f6)
+    repris    erbeten(90fcced5)  ·  ERBETEN(466ad3f6)
+
+**Les DEUX mouvements du retour sont faits** : « affaire close » est retirée,
+ET la demande d'explication revient. Le témoin ne bouge à aucune des trois
+mesures — seule l'affaire touchée réagit (P5 + témoin).
+
+**VERDICT D'ÉCRAN, dans la boîte de `T4-MA-STORNO`** :
+
+    Stellungnahme abgeschlossen : 0   (c'était « 2× » avant le correctif)
+    Stellungnahme erbeten       : présente
+
+et côté Disposition, au même moment : `STELLUNGNAHMEN (2 offen)` ·
+`⚖ 2 SCHULDFRAGE(N) ZU ENTSCHEIDEN`.
+**LES DEUX ÉCRANS CONCORDENT ENFIN** — c'était exactement le défaut : ils se
+contredisaient sur les mêmes affaires. Plus personne ne s'entend dire qu'un
+reproche est réglé pendant qu'il est rouvert, et la question rouverte
+redemande sa version.
+
+Terrain rendu : retour sur la vue Disposition (I3).
+
+Lint 0. Suite, run À VIDE servant de porte : **`Test Files 464 passed (464)`
+· `Tests 7354 passed (7354)` · exit 0.**
