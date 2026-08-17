@@ -7648,3 +7648,66 @@ Pourquoi la mutation B n'a rien écrit. À instruire en différentiel : provoque
 des écritures concurrentes sur `state:eventlog` et compter. Si c'est bien un
 conflit de version, la réponse n'est PAS de faire échouer le changement de
 barème — ce serait pire — mais de réessayer l'écriture du journal.
+
+## ▶ TEST 33 — LN : CYCLE COMPLET · deux clauses PASS-JOUE, trois ouvertes
+
+**Spec verbatim** (`TEST-ULTIME-COMPLET.md:649`) : « Crée un Leistungsnachweis.
+Vérifie : la période proposée et sa modification · l'application à toutes les
+Schichten de la période · les stornierten qui n'en ont pas besoin · les
+Ausfallschichten qui en ont besoin · le document produit. »
+
+**L'app ÉNONCE la règle, mot pour mot** (en-tête de l'écran, KW 34) :
+« Die App schlägt den Zeitraum vor; annehmen oder manuell anpassen. Beim
+Akzeptieren wird der LN auf allen Schichten des Zeitraums gesetzt — **außer
+stornierten: eine Schicht, die nie stattgefunden hat, braucht keinen
+Nachweis. Ausfallschichten dagegen bleiben nachweispflichtig.** »
+Énoncé n'est pas joué : ce qui suit est mesuré.
+
+### ✅ « la période PROPOSÉE » — PASS-JOUE (trois formes, trois boxes)
+
+    T18-BAU-KRANK        🗓 18.08.26 – 22.08.26 · 2 Tage   DI LN? · SA LN?
+    Baustelle 4          🗓 20.08.26                        DO LN?
+    T18-BAU-NACH-KRANK   🗓 23.08.26                        SO LN?
+
+La période n'est PAS la semaine : c'est l'enveloppe **von→bis** des jours qui
+doivent un Nachweis. Un jour isolé donne une date simple, deux jours écartés
+donnent un intervalle et le compte « 2 Tage ».
+
+### ✅ « les STORNIERTEN n'en ont pas besoin » — PASS-JOUE, en DIFFÉRENTIEL
+
+`P-TEST17-STORNO` porte DEUX jours en KW 34 : **Mi 19.08 STORNIERT** et
+Do 20.08. Sa box affiche :
+
+    🗓 20.08.26          ← UN seul jour : le mercredi annulé n'est pas une borne
+    DO LN?              ← et il n'a pas de puce non plus
+
+**Le témoin qui rend la mesure concluante** : `T18-BAU-KRANK`, deux jours
+RÉELS écartés, affiche bien `18.08 – 22.08 · 2 Tage` avec `DI LN?` ET
+`SA LN?`. Donc l'app sait produire un intervalle de deux jours — elle ne l'a
+pas fait ici **parce que le jour annulé est exclu**, pas par incapacité.
+Deux boxes, même écran, même instant (P5).
+
+Cohérent aussi avec le compteur d'en-tête : `P-TEST17-STORNO : 1 erfolgreiche
+Schicht(en)` alors que la box couvre deux jours de plan.
+
+### ▶ RESTE À JOUER — trois clauses, et je ne les déguise pas
+
+1. **« et sa MODIFICATION »** — l'en-tête promet « annehmen oder manuell
+   anpassen ». Le bouton d'acceptation / d'ajustement n'a pas été joué : les
+   quatre boxes sont à l'état `⏳ Wartet auf den Leistungsnachweis des Sakra`
+   et n'offrent que `📨 Team anschreiben` / `🗂 LN selbst hochladen`.
+   **La période ne devient modifiable qu'APRÈS le dépôt d'un LN** — « Der
+   Sakra lädt den Nachweis hoch und setzt dabei den Zeitraum ». Il faut donc
+   d'abord déposer un document.
+2. **« l'application à TOUTES les Schichten de la période »** — non mesurée :
+   elle n'a lieu qu'au moment de l'acceptation, qui n'a pas eu lieu.
+3. **« les AUSFALLSCHICHTEN qui en ont besoin »** — non mesurée. Aucune
+   Ausfallschicht n'existe en KW 34 : il faut un montage (une Schicht marquée
+   Ausfall, non stornierte) pour séparer les deux notions. **Ne PAS conclure
+   du seul énoncé de l'en-tête.**
+4. **« le document produit »** — non mesuré.
+
+**LE CHEMIN POUR LA SUITE** : `🗂 LN selbst hochladen` sur la box
+`P-TEST17-STORNO` (voie (c) du Wortlaut §14, celle qui ne dépend de personne
+d'autre) ouvre le dépôt, donc la période modifiable, donc l'acceptation, donc
+le document. C'est l'ordre naturel des quatre clauses restantes.
