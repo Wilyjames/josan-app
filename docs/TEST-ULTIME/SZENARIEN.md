@@ -7157,3 +7157,56 @@ créer une sanction que personne n'a décidée, exactement ce que le n°203 vien
 d'interdire. La clause « son délai » est donc **RÉSERVE ÉCRITE**, pas PASS :
 elle attend une décision d'entreprise, et je dis ce qui manque plutôt que de
 le combler seul.
+
+### ▶ n205 — ÉTABLI À L'ÉCRAN : on lui demande de s'expliquer, et aucune porte ne s'ouvre
+
+**Clause du TEST 31** : « la Stellungnahme demandée à l'intéressé, **sa
+réponse**, son **délai** ». Jouée en production le 17.08 sur `T4-MA-STORNO`
+(chunk `index-Dtyo5z-8.js`), vue salarié.
+
+**CE QUI MARCHE — la demande arrive, et bien.** Dans sa boîte :
+`2× Stellungnahme erbeten`, comptées dans **ZU ERLEDIGEN (34)**. Le texte
+envoyé par l'app est explicite :
+« <betreff> · <baustelle> — **bitte kurz schildern, was passiert ist.** »
+
+**CE QUI MANQUE — la réponse n'a pas de porte.** La notification porte
+`ziel: { tab: "antr" }`. Suivi ce chemin, l'onglet **Anträge** offre :
+
+    ⛽ Kraftstoff · ⭐ Leistungsnachweise · 🏖 Urlaub · 🤒 Krankmeldung
+    💬 Gespräch · 🔄 Schicht-Tausch · 💶 Vorschuss · 📍 Check-in
+    « Noch keine Anträge. »
+
+**Aucune entrée « Stellungnahme ».** L'app réclame un récit écrit et envoie
+la personne sur l'écran où cet acte n'existe pas.
+
+**P4 — LES DEUX CAUSES SÉPARÉES, pas supposées.** « Pas de porte » ou
+« porte nommée autrement » ? J'ai ouvert `💬 Gespräch` : le modal est bien un
+formulaire (champ + Abbrechen/Senden), mais son placeholder le désigne sans
+ambiguïté — « **z. B. Gespräch über Einsatzgebiet, gern Di/Mi** ». C'est une
+demande d'ENTRETIEN, pas une réponse à une mise en cause. Modal refermé
+par Abbrechen, rien envoyé (I2). La cause est donc établie : **la porte
+n'existe pas**, elle n'est pas seulement mal nommée.
+
+**ET AUCUN DÉLAI.** Nulle part une `Frist` : ni dans la notification, ni dans
+la boîte, ni côté Dispo. La clause « son délai » n'a rien à mesurer.
+
+**CAUSE — famille (iii), déclencheur manquant, côté RÉCEPTION.** L'audit du
+24.07 (cité dans `notation/repository.js`) avait corrigé le premier moitié du
+problème : « une Stellungnahme demandée à un Mitarbeiter ne lui était signalée
+par RIEN — donc jamais répondue ». La notification a été ajoutée. **La réponse,
+elle, n'a jamais été câblée** : on est passé de « il n'est pas prévenu » à
+« il est prévenu et ne peut rien dire ».
+
+**CE QUE LE WORTLAUT AUTORISE ET N'AUTORISE PAS — lu avant de conclure.**
+§32 : « la note reste interne… ni montrée **ni contestable** ». Cela interdit
+de lui montrer le CHIFFRE et de discuter la NOTE — **pas** de recueillir sa
+version des FAITS, que §117 appelle explicitement et que la notification lui
+demande noir sur blanc. Le correctif ne doit donc rien dévoiler de la note.
+
+**LE CORRECTIF, en suivant la convention de la maison** : `Gespräch` est le
+voisin qui fait bien — une tuile dans Anträge, un modal à champ libre, un
+`Senden`, l'entrée classée en Antrag. Une tuile « Stellungnahme » de la même
+facture, liée à la `stellungnahmeId` de la notification, et dont le texte
+atterrit sur la carte côté Dispo à côté de la Schuldfrage. **Prévoir la
+`Frist`** (le délai) et ses 5 traductions (I6).
+**NI PASS NI CLOS** : défaut établi et localisé, correctif conçu, non écrit.

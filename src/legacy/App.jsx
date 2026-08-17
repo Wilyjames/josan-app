@@ -8058,7 +8058,11 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
             }catch(err){toast(tt(err.message),"err");return false;}
           }}
           onOpen={(n)=>{const z=n&&n.ziel;if(!z)return;if(z.tab)setTab(z.tab);
-            if(z.bereich)setAntrOeffne({bereich:z.bereich,t:Date.now()});
+            // n°205 : une notification pouvait viser un `bereich` (un panneau)
+            // mais JAMAIS un `modal` — or la moitie des demandes du
+            // Mitarbeiter sont des modals. « Oeffnen » tombait donc dans le
+            // vide, sans erreur, sur un onglet qui ne portait pas la reponse.
+            if(z.bereich||z.modal)setAntrOeffne({bereich:z.bereich,modal:z.modal,t:Date.now()});
             // Notif dynamique : ouvrir la bonne semaine + agrandir le Schicht concerné (avec qui je suis eingeplant)
             const idx=z.weekTag?data.weeks.findIndex(w=>w.tag===z.weekTag):(z.wi!=null?z.wi:-1);
             if(idx>=0&&data.weeks[idx])setWi(idx);
@@ -8834,7 +8838,8 @@ function MaAntraege({antraege,name,setModal,me,data,toast,setLnState,oeffne}){
       .then(r=>{if(!ab)setLnAnfragen(r||[]);}).catch(()=>{});
     return()=>{ab=true;};},[me,name,bereich]);
   // Notification LN/Kraftstoff cliquée (ziel.bereich) → ouvre directement le Fall.
-  useEffect(()=>{if(oeffne&&oeffne.bereich)setBereich(oeffne.bereich);},[oeffne]);
+  useEffect(()=>{if(oeffne&&oeffne.bereich)setBereich(oeffne.bereich);
+    if(oeffne&&oeffne.modal)setModal(oeffne.modal);},[oeffne]);
   // Resync de l'état React legacy après une écriture du module (clé state:ln partagée avec la vue v1).
   const lnSync=async()=>{if(setLnState)setLnState(await sGet("state:ln",{}));};
   if(bereich==="kraftstoff")

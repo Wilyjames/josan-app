@@ -62,9 +62,15 @@ async function bitteUmStellungnahme(st, maId) {
       an: "ma:" + maId, typ: "stellungnahme_offen", prioritaet: "wichtig",
       id: MELDUNG_BITTE(st.id, maId),
       titel: "Stellungnahme erbeten",
+      // n°205 — LA DEMANDE DOIT ATTERRIR QUELQUE PART. Elle disait « bitte
+      // kurz schildern » et ouvrait un onglet qui ne portait aucun endroit
+      // pour le faire. Elle ouvre maintenant le formulaire « Gespräch » :
+      // c'est le canal que le Mitarbeiter possède DÉJÀ, il remonte à la
+      // Disposition, et il n'oblige pas son navigateur à charger le magasin
+      // des notations — que le Wortlaut n°32 lui interdit de voir.
       text: `${st.betreff}${st.baustelle ? " · " + st.baustelle : ""}`
-        + " — bitte kurz schildern, was passiert ist.",
-      ziel: { tab: "antr" },
+        + " — " + "bitte schildere kurz, was passiert ist — dein Text geht direkt an die Disposition.",
+      ziel: { tab: "antr", modal: "gespraech" },
     });
   } catch (e) { console.warn("[notation] notification", e); }
 }
