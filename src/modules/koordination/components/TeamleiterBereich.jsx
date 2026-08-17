@@ -22,7 +22,8 @@ import KraftstoffAbweichungen from "../../kraftstoff/components/KraftstoffAbweic
 import { useVerwaltung } from "../../verwaltung/hooks.js";
 import { belegFehlt } from "../../kraftstoff/logic.js";
 import { nichtPlanbar } from "../../verwaltung/logic.js";
-import { lnManagementListe, mgmtBilanz } from "../../ln/management.js";
+import { lnManagementListe, mgmtBilanz, eskalierteLn } from "../../ln/management.js";
+import { LN_ESKALATION_SCHWELLE } from "../../ln/managementRepository.js";
 import {
   KOORD_ROLLEN, TODO_PRIO, TODO_STATUS,
   statusInfo, quelleInfo, prioInfo, istUeberfaellig,
@@ -51,7 +52,11 @@ function useKennzahlen({ ko, week, lnState, mitarbeiter, einstellungen }) {
     const npl = nichtPlanbar(mitarbeiter, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, new Date(), einstellungen);
     const lnListe = week ? lnManagementListe(week, lnState || {}) : [];
     const lnBil = mgmtBilanz(lnListe);
-    const lnAbgelehnt = lnListe.filter((e) => e.lnStatus === "abgelehnt");
+    // n°212 : une escalade n'appartient pas à la semaine affichée, et le
+    // paramètre s'appelle `lnAbgelehnt2x` — donc le SEUIL s'applique. On lit
+    // le magasin entier, avec le même seuil que la notification qui part au
+    // Teamleiter : les deux canaux disent enfin la même chose.
+    const lnAbgelehnt = eskalierteLn(lnState || {}, LN_ESKALATION_SCHWELLE);
     const todosUeberfaellig = (ko.todos || []).filter((t) => istUeberfaellig(t)).length;
     return {
       kraftstoffOffen, belegeFehlen,

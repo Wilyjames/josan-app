@@ -273,6 +273,44 @@ export function mgmtBilanz(liste) {
   return z;
 }
 
+/** n°212 — LES ESCALADES LN, TOUTES SEMAINES CONFONDUES.
+ *
+ *  Une escalade n'appartient pas à la semaine qu'on regarde : le Nachweis
+ *  refusé deux fois reste chaud tant que le Sakra n'a pas redéposé, même si
+ *  l'écran affiche une autre semaine. Le radar de la Koordination lisait
+ *  `lnManagementListe(week)` — la SEULE semaine affichée — et retenait tout
+ *  `abgelehnt` sans regarder le compteur, alors que le paramètre qu'il
+ *  alimente s'appelle `lnAbgelehnt2x`. Le nom disait déjà la règle.
+ *
+ *  On lit donc le magasin ENTIER (`state:ln`, clés `<semaine>|<box>|<jour>`)
+ *  et on applique le seuil que la maison a déjà acté — le même que celui de
+ *  la notification (`LN_ESKALATION_SCHWELLE`), passé en paramètre pour
+ *  garder ce fichier libre de toute dépendance au repository.
+ *
+ *  Un redépôt fait retomber `st` sur `hochgeladen` : l'escalade s'éteint
+ *  d'elle-même, ce qui est juste — « Sakra nachfassen » n'a plus d'objet dès
+ *  qu'il a redéposé ; la balle est revenue au LN-Management.
+ */
+export function eskalierteLn(lnState = {}, schwelle = 2) {
+  const out = [];
+  for (const [key, rec] of Object.entries(lnState || {})) {
+    if (!rec || rec.st !== "abgelehnt") continue;
+    const anzahl = +(rec.anzahlAblehnungen || 0);
+    if (!(anzahl >= schwelle)) continue;
+    const teile = String(key).split("|");
+    const d = teile[teile.length - 1];
+    out.push({
+      key, anzahl,
+      tag: teile.slice(0, teile.length - 2).join("|"),
+      bi: +teile[teile.length - 2],
+      d: d === "box" ? "box" : +d,
+      motiv: clean(rec.motiv) || "",
+      wer: clean(rec.wer) || "",
+    });
+  }
+  return out.sort((a, b) => (b.anzahl - a.anzahl) || a.key.localeCompare(b.key));
+}
+
 // ------------------------------------------------------------
 //  P4-KORREKTUR — LN sur Leistungszeitraum (1 LN par Baustellenbox).
 //  Wortlaut : « chaque baustellebox doit avoir un LN zugeordnet et un lN comme

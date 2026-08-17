@@ -9148,6 +9148,105 @@ la boite du Teamleiter. `Fr 01.01.27` reste `geprueft · digital`.
 
 ---
 
+## TEST 34 · ma RESERVE est LEVEE — et le radar, lui, ne savait rien
+
+### 1. La reserve, retiree (I14)
+
+J'avais ecrit, faute d'avoir pu atteindre le selecteur de profil :
+
+> « Je n'ai **pas** verifie qu'elle s'affiche dans la cloche du Teamleiter […]
+> a faire au prochain tick, par `Profil wechseln` vers le Teamleiter. »
+
+**Fait, de mes propres yeux**, profil `Teamleiter` (choisi dans le selecteur,
+sans mot de passe, restaure ensuite — I3). Panneau de notifications, verbatim :
+
+```
+➜ ALS NÄCHSTES
+LN 2× abgelehnt — Eskalation        blockiert einen Vorgang
+ZU ERLEDIGEN  1
+LN 2× abgelehnt — Eskalation
+P-TEST22-JAHRESWECHSEL · T4-MA-STORNO — P-TEST34 B : zweite Ablehnung … 
+8 Min.        ✓ Zur Kenntnis genommen   Öffnen   ⏰ Erinnerung
+```
+
+Magasin, meme instant : **une seule** entree `ln-eskalation:28.12-03.01.27|0|2`
+(`typ ln_eskalation` · `an dispo:teamleiter` · `prioritaet kritisch`) pour deux
+refus — la cle de deduplication tient. `state:ln` : `st abgelehnt`,
+`anzahlAblehnungen 2`. **Les deux bouts disent la meme chose (P8).**
+
+### 2. Ce que la meme page m'a montre juste en dessous — **DEFAUT n°212**
+
+Dans le cockpit du MEME Teamleiter, au meme moment :
+
+```
+🚨 ESKALATIONEN & RADAR (1)
+🧾 1 Tankbeleg(e) fehlen
+```
+
+**Le panneau dont le metier est de porter les escalades n'en portait pas
+une seule** — pendant que la cloche, elle, sonnait. Un Teamleiter qui fait
+confiance a son radar passe a cote.
+
+**CAUSE — FAMILLE (ii), une valeur que personne ne lit.**
+`TeamleiterBereich.jsx:54` alimentait `eskalationen({ lnAbgelehnt2x })` avec
+`lnManagementListe(week).filter(e => e.lnStatus === "abgelehnt")`. Deux
+manquements dans une seule ligne :
+
+1. **le compteur n'est jamais lu.** `anzahlAblehnungen` est ecrit (n°211),
+   affiche par `LnManagementView` (badge « 2× — Eskalation »), expose par
+   `lnManagementListe:184`… et ignore par le seul ecran qui en vit.
+   **Le code se confesse dans son propre nom de parametre** : `lnAbgelehnt2x`
+   dit « refuses DEUX FOIS » et recevait « tous les refuses ».
+2. **la portee, deuxieme deguisement.** Meme compte, l'escalade serait restee
+   invisible : le radar ne lisait que **la semaine affichee**. L'escalade
+   vivait en KW 53, l'ecran montrait la KW 34.
+
+**CE QUI N'EST PAS UN DEFAUT, et que je ne compte pas comme tel** : la phrase
+« Läuft alles reibungslos? … keine Eskalation offen. » n'affirme rien — c'est
+le `hint` statique, la liste des questions que le cockpit pose. Je l'avais
+d'abord lue comme une affirmation contredite par les faits. Elle ne l'est pas.
+
+**BALAYAGE DE FAMILLE** — `grep anzahlAblehnungen` sur tout `src/` :
+`managementRepository:126` et `App.jsx:5538` l'ecrivent, `LnManagementView:339`
+et `LnPruefPanel:32` le lisent, `management.js:184` l'expose, `demoData.js:118`
+le seme en disant « déclenche le badge Eskalation ». **Un seul consommateur
+manquait a l'appel : le radar.** `eskalationen()` n'a qu'un appelant, et
+`GfCockpit` ne calcule pas d'escalade LN — rien d'autre a corriger.
+`problemSchichten: week ? … : []` reste volontairement sur la semaine affichee
+(decision S-075, ecrite dans le code) : je n'y touche pas.
+
+**CORRECTIF** — une regle pure, `eskalierteLn(lnState, schwelle)` dans
+`ln/management.js` : elle lit le magasin **entier** (`state:ln` porte toutes
+les semaines) et applique **le seuil deja acte**, `LN_ESKALATION_SCHWELLE`,
+passe en parametre pour laisser ce fichier libre de toute dependance au
+repository (`managementRepository` importe deja `management` — l'inverse
+serait un cycle). **Cloche et radar basculent desormais au meme refus.**
+
+**DECISION, et son motif** : un redepot fait retomber `st` sur `hochgeladen`,
+donc l'escalade s'eteint d'elle-meme. C'est juste — « Sakra nachfassen » n'a
+plus d'objet des qu'il a redepose ; la balle est revenue au LN-Management.
+
+**BANC** `koordination/__tests__/n212-die-eskalation-fehlte-im-radar.test.js`,
+deux etages. **ROUGE AVANT : 11/13** sur `44499bd`. Les deux survivants sont
+exactement ceux qui decrivent le monde d'AVANT — le seuil de la maison, et la
+lecture d'alors gelee en place (`ancien` est vide, le radar reste muet). Ils
+doivent survivre : c'est le defaut lui-meme, mis sous verre.
+
+L'etage KETTE croise la frontiere dans les deux sens : `ln/management` →
+`koordination/logic` (le magasin devient une ligne rouge `schwere: "rot"`,
+`ziel: "ln"`), et en sens inverse la lecture que faisait le cockpit
+(`lnManagementListe` sur la semaine affichee) est gelee comme temoin. Un test
+balaie 0→4 refus et exige que **cloche et radar basculent au meme refus** :
+si un jour l'un des deux change de seuil, il tombe.
+
+Aucune chaine i18n nouvelle : le libelle
+`« N LN abgelehnt — Eskalation (Sakra nachfassen) »` existait deja (I6).
+
+Lint EXIT=0. Suite **`471 fichiers, 7434 tests`, VITEST_EXIT=0** (lu dans le
+fichier, pas dans la notification).
+
+---
+
 ## TEST 35 — VORLAGE-NACHWEIS · **CLOS**, 4 clauses sur 4
 
 ### CLAUSE « storniert … erscheint hier nie » · **PASS-JOUE**
@@ -9227,3 +9326,105 @@ choix, et il est tenu.
 2. reutilisation — PASS-JOUE (3 salaries x 2 mois, rien ne traverse)
 3. storniert n apparait jamais — PASS-JOUE (differentiel naturel + arithmetique)
 4. creation / modification — PASS-JOUE (decision du Wortlaut, tenue)
+
+---
+
+## TEST 36 — KRANK · **OUVERT**, 4 clauses sur 5 jouees
+
+Spec verbatim (`TEST-ULTIME-COMPLET.md:679`) : « Declare un arret maladie.
+Teste : la saisie · l AU fournie plus tard · le chevauchement avec un conge
+pose · l effet sur plan, Lohn, Nachweis · la notification. »
+
+Joue sur `T14-MA-B` (compte de test, jamais un vrai salarie — I2), Krank
+**25.08 → 27.08.26**, choisi pour tomber EN PLEIN dans son Urlaub deja pose
+(24.08 → 28.08). Un seul geste couvre donc la saisie ET le chevauchement.
+
+### CLAUSE « la saisie » · **PASS-JOUE**
+
+Ecran `Antrage` > `☎ Abwesenheit erfassen` : Mitarbeiter, type
+(`🤒 Krankmeldung (AU)` / `🏖 Urlaub / Abwesenheit`), von, bis, note.
+Retour de l app : `Erfasst — gilt sofort und flieszt in die Planung ein`.
+Journal : `antrag_telefonisch` · `domaene:antraege` · ref complet
+`{antragId, name:T14-MA-B, typ:krank, von:2026-08-25, bis:2026-08-27}`.
+
+### CLAUSE « chevauchement avec un conge pose » · **PASS-JOUE** — la plus belle du tick
+
+L app ne se contente pas de detecter : elle COMPTE juste, SUBSTITUE, et NOMME
+la substitution.
+
+```
+⚠ 3 Urlaubstag(e) fallen in eine Krankmeldung — Urlaubskonto prüfen
+```
+
+3 — exactement 25, 26, 27. Et au Nachweis (`Lohn (automatisch)` > `Nachweis`,
+`T14-MA-B`, Aout 2026) :
+
+```
+Mo  24.08.  Urlaub                8   Urlaub
+Di  25.08.  Krank STATT URLAUB    8   Krank
+Mi  26.08.  Krank STATT URLAUB    8   Krank
+Do  27.08.  Krank STATT URLAUB    8   Krank
+Fr  28.08.  Urlaub                8   Urlaub
+
+colonnes :  KRANK 24  ·  URLAUB 16
+```
+
+**L ARITHMETIQUE FERME LA QUESTION** : 24 + 16 = 40 h, soit EXACTEMENT le
+total d avant la maladie (5 jours d Urlaub x 8). Un jour ne compte jamais deux
+fois. Si le systeme empilait, on lirait URLAUB 40 **et** KRANK 24 = 64 h.
+
+Et le libelle porte sa raison en clair — `Krank STATT URLAUB` — au lieu de
+remplacer en silence. Le salarie peut voir POURQUOI son jour a change de
+nature.
+
+### CLAUSE « la notification » · **PASS-JOUE** — aux deux services concernes
+
+```
+an: dispo:verwaltung · typ: krank_im_urlaub · « Krank im genehmigten Urlaub — Urlaubskonto prüfen »
+an: dispo:lohn       · typ: krank_im_urlaub · « … »
+```
+
+Verwaltung tient le compte de conges, Lohn paie : les deux qui doivent savoir,
+et personne d autre. Pas au salarie — c est lui qui a declare.
+
+### CLAUSE « l AU fournie plus tard » · **PARTIELLEMENT JOUE**
+
+Differentiel a l ecran `Abwesenheiten`, avant -> apres :
+
+```
+KRANKMELDUNG OHNE AU-BESCHEINIGUNG   (1) -> (2)   🤒 T14-MA-B · 25.08–27.08 · 0 Tage ohne AU
+KRANK (BESTÄTIGT)                    (1) -> (2)   T14-MA-B · telefonisch erfasst · kommend
+```
+
+Le Krank vaut IMMEDIATEMENT (`BESTÄTIGT`) tout en etant liste comme sans
+justificatif. La doctrine est ecrite a l ecran, et elle est juste :
+
+> « Die Krankmeldung gilt — die AU darf nachgereicht werden. Nichts wird
+> blockiert und nichts einbehalten; erinnert wird nach 3, 7 und 14 Tagen.
+> Diese Liste zeigt AUCH vergangene Zeitraume: ein Vorgang ohne Beleg
+> verschwindet nicht, weil das Datum vorbei ist. »
+
+**CE QUI RESTE** : je n ai PAS depose d AU. Tant que le fichier n a pas ete
+fourni et la liste re-comptee (2 -> 1), la clause n est pas close. Le depot de
+fichier est faisable (prouve au TEST 33), c est le temps qui a manque.
+
+### CLAUSE « l effet sur plan, Lohn, Nachweis » · **NACHWEIS OUI, PLAN NON MESURE**
+
+Nachweis : prouve ci-dessus. **Plan : NON MESURE** — `T14-MA-B` n a aucune
+Schicht sur 25–27.08, donc il n y avait rien a observer sur ces jours. Pour le
+mesurer il faut un Krank qui COUVRE une Schicht planifiee, et verifier qu elle
+est liberee ou signalee.
+
+### CANDIDAT NON ETABLI — « 0 Tage ohne AU »
+
+Les DEUX entrees affichent `0 Tage ohne AU`, y compris `T14-MA-C` dont le
+Krank a commence le 17.08 (aujourd hui). Pour `T14-MA-B` (debut 25.08, futur)
+zero est juste. Pour `T14-MA-C`, jour 1 = 0 est defendable. Deux lectures
+tiennent : le compteur part du lendemain, ou il ne compte pas du tout.
+**NON ETABLI** — a instruire en differentiel sur un Krank commence il y a
+plusieurs jours, pas a nommer aujourd hui (P4).
+
+### P-* de ce tick (I4)
+
+**Krankmeldung `T14-MA-B` 25.08 → 27.08.26** (`antragId: ffvrtwz`), + ses deux
+notifications `krank_im_urlaub` vers `dispo:verwaltung` et `dispo:lohn`.
