@@ -10548,3 +10548,20 @@ depuis le debut du TEST 37.
 « 30.03 c est la date ». L app etait juste, la spec de campagne portait 31.03
 et a ete corrigee. Wortlaut (144). La clause « remise a zero » reste a jouer
 sur son MECANISME, la date n est plus en question.
+
+### n214 — RE-MESURE EN PRODUCTION · **CLOS**, chunk `index-DpZ6JYsp.js`
+
+Suite `474/474, 7470 tests`. Rejoue sur MON Antrag (`rf8lyzf`, T4-MA-STORNO,
+30.08 → 02.09) :
+
+```
+avant saisie : dialogue « Antrag ablehnen? » · champ VIDE, marque * · Ablehnen DESACTIVE
+apres saisie : Ablehnen actif -> clic
+state:antraege : status abgelehnt · grund "P-TEST37 : Besetzung zu knapp in KW 36"
+state:eventlog : antrag_abgelehnt · grund identique
+```
+
+Le refus parle desormais aux trois endroits : Antrag, journal, message au
+demandeur (banc). Les deux portes passent par `antragAblehnen`. Banc 9/9,
+rouge-avant 0/2/0 -> 1/0/2 contre `46c1186^`. Commits `46c1186` + `3e1b59b`.
+P-* : `rf8lyzf` reste abgelehnt avec ce motif ; solde revenu a 12.

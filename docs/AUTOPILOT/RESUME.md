@@ -2,7 +2,7 @@
 
 phase  : P1 (TESTS 1..100)
 cursor : **TEST 37 — URLAUB ET RESET** (OUVERT : 3 clauses faites, 2 restent)
-nextN  : **n217** (214 et 215 pris — voir la collision plus bas)
+nextN  : **n216**
 profil de travail : **Administrator** (rendu comme trouve, I3)
 
 > La capsule dit OU REPRENDRE, pas ce qui s est passe.
