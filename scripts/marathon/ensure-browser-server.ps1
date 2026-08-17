@@ -98,6 +98,28 @@ function Stop-OrphanProfileBrowser {
     } catch {}
 }
 
+# ----------------------------------------------------------------------
+#  DRAPEAU DE BLOCAGE. Un backend navigateur FIGE garde le port ouvert :
+#  la sonde TCP repond, ensure dit READY, et le superviseur relance
+#  worker apres worker contre un serveur qui ne repond plus a aucun
+#  appel. Mesure du 17.08 (worker 6) : cinq appels browser_* en timeout
+#  de 30 s d'affilee, sur trois outils differents, port 8931 ouvert.
+#  Le port ne prouve que l'ecoute. Seul le worker sait si le backend
+#  repond : il depose ce drapeau, nous seuls le levons - en forcant la
+#  relance, et en l'effacant seulement quand le serveur est pret.
+#  Tant que la relance echoue, le drapeau reste et le superviseur
+#  reessaie toutes les 120 s au lieu de bruler un tick d'API.
+# ----------------------------------------------------------------------
+$wedgeFlag = Join-Path $Repo "docs\AUTOPILOT\local\BROWSER-WEDGED"
+$wedged = Test-Path $wedgeFlag
+$forceRestart = $Restart.IsPresent -or $wedged
+
+function Clear-WedgeFlag {
+    try {
+        if (Test-Path $wedgeFlag) { Remove-Item $wedgeFlag -Force }
+    } catch { }
+}
+
 if (-not (Test-Path $runner)) {
     Write-Output "BROWSER_SERVER_STATUS=MISSING_RUNNER"
     exit 2
@@ -112,10 +134,21 @@ $hostPid = Get-HostPid
 $portOpen = Test-Port $Port
 $ourHost = if ($hostPid) { Test-OurHost $hostPid } else { $false }
 
-if ($Restart) {
+if ($forceRestart) {
+    if ($wedged) {
+        Write-Output "BROWSER_SERVER_NOTE=WEDGE_FLAG_SEEN"
+    }
     Stop-OurTree
     $portOpen = Test-Port $Port
     if ($portOpen) {
+        # Fichier PID perime : Stop-OurTree n'a rien tue et le port tient
+        # toujours. On libere au moins le profil dedie avant d'abandonner,
+        # sinon la relance suivante butera aussi sur le verrou Chromium.
+        Stop-OrphanProfileBrowser
+        $portOpen = Test-Port $Port
+    }
+    if ($portOpen) {
+        # Le drapeau n'est PAS efface : la relance n'a pas abouti.
         Write-Output "BROWSER_SERVER_STATUS=PORT_OCCUPIED_AFTER_RESTART"
         exit 4
     }
@@ -164,6 +197,9 @@ Set-Content -Path $pidFile -Value $proc.Id -Encoding ascii
 $deadline = (Get-Date).AddSeconds($StartupTimeoutSeconds)
 while ((Get-Date) -lt $deadline) {
     if (Test-Port $Port) {
+        # Serveur neuf en ecoute : le blocage constate par le worker est
+        # leve, le drapeau peut tomber.
+        Clear-WedgeFlag
         Write-Output "BROWSER_SERVER_STATUS=READY"
         Write-Output "BROWSER_SERVER_PORT=$Port"
         Write-Output "BROWSER_SERVER_PID=$($proc.Id)"

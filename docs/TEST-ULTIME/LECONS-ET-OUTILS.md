@@ -109,6 +109,40 @@ d'outil déguisé en défaut applicatif (interdit par le contrat).
 
 ---
 
+## PIÈGE OUTIL ⭐⭐ — un port ouvert ne prouve pas un navigateur vivant (17.08)
+
+Worker 6 : **5 appels MCP d'affilée en `TimeoutError: browserBackend.callTool:
+Timeout 30000ms exceeded`**, sur 3 outils différents (`browser_tabs` ×4, dont
+deux après 45 s et 60 s d'attente, `browser_handle_dialog` ×1 pour écarter la
+boîte native bloquante). Pendant ce temps, sonde TCP : **port 8931 OUVERT**.
+
+L'hôte MCP écoutait ; son backend navigateur ne répondait plus. Or la santé du
+serveur était jugée par `Test-Port` seul. Donc `ensure-browser-server.ps1`
+répondait `READY`, le superviseur ne relançait rien, et **chaque worker suivant
+brûlait un tick d'API entier contre un navigateur mort** — la boucle sans
+sortie, exactement la famille de la v5.4 (`BLOCKED_DIRTY_WORKTREE` toutes les
+900 s). Le worker, lui, ne peut pas se sauver : `ensure-browser-server.ps1`
+n'est pas dans `--allowedTools`, et le contrat lui interdit d'abattre le
+serveur.
+
+CORRECTIF (ce tick) : le worker qui constate le blocage (**≥ 3 timeouts
+consécutifs, sur ≥ 2 outils différents, avec des attentes entre eux**) dépose
+`docs/AUTOPILOT/local/BROWSER-WEDGED` et sort en `TRANSIENT_FAILURE` sans
+bouger le curseur. `ensure-browser-server.ps1` lit ce drapeau, **force** la
+relance de l'arbre dédié (même `user-data-dir`, session retrouvée sur disque),
+et n'efface le drapeau **que** lorsque le nouveau serveur écoute — si la
+relance échoue, le drapeau reste et le superviseur réessaie toutes les 120 s,
+ce qui coûte zéro token au lieu d'un worker toutes les 5 min.
+
+RÈGLE : **une sonde de vitalité mesure la RÉPONSE, pas l'écoute.** Un port
+ouvert, un processus vivant, un `HTTP 200` : aucun ne prouve que le service
+fait son travail. Et quand seul l'appelant peut voir la panne, c'est à lui de
+la NOMMER dans un fichier — pas au superviseur de la deviner. Le seuil de 3
+timeouts est là pour qu'un seul appel lent ne coûte jamais la session
+navigateur.
+
+---
+
 ## AUTH — le vrai blocage était le coffre, pas la permission (16.08)
 
 Le 15.08 j'ai écrit que le worker n'avait pas le droit d'exécuter

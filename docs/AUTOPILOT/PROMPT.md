@@ -543,6 +543,33 @@ After such a server restart:
 4. never advance or fail a business test merely because the automation browser
    restarted.
 
+BROWSER WEDGED — OPEN PORT, DEAD BACKEND
+
+A crash is not the only failure. The MCP host can keep LISTENING on the port
+while its browser backend answers nothing. The supervisor's health check is a
+TCP probe: an open port reads as READY, so it never restarts a wedged server
+and every following worker burns a full tick against a dead browser.
+
+Only the worker can see this. Therefore:
+
+If browser_* tool calls time out repeatedly at BOOT (>= 3 consecutive
+timeouts, on at least two DIFFERENT tools, with waits between them):
+
+1. do NOT advance the cursor, and do NOT fail a business test for it;
+2. write the local flag docs/AUTOPILOT/local/BROWSER-WEDGED containing the
+   timestamp, the tools tried and the observed port state;
+3. persist the same cursor in RESUME;
+4. AUTOPILOT_STATUS=TRANSIENT_FAILURE;
+5. exit.
+
+ensure-browser-server.ps1 reads that flag and FORCES a restart of the dedicated
+tree before the next worker, then clears the flag once the new server listens.
+If the restart does not succeed, the flag stays and the supervisor retries.
+
+The worker still never kills the browser server itself. It raises the flag; the
+supervisor acts. Requires >= 3 timeouts precisely so that one slow call never
+costs the live browser session.
+
 SINGLE INSTANCE
 
 The dedicated persistent profile is single-owner.
