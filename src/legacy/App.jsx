@@ -1578,7 +1578,10 @@ function Dispo(props){
         </>}
         {/* n°103 : l'Übersicht des absences — qui manque quand (Urlaub, Krank,
             nicht verfügbar), périodes von–bis, « heute abwesend » en tête. */}
+        {/* n°213 : la porte du « nachreichen » a besoin de l'ECRIVAIN unique de
+            state:antraege — `setAntraege` (n°119 : il rend son verdict). */}
         {view==="abwesenheiten"&&<AbwesenheitenView antraege={props.antraege} verf={props.verf} data={data}
+          setAntraege={props.setAntraege} toast={props.toast}
           drole={drole} akteur={DROLE_LABEL[drole]||"Einsatzleitung"}/>}
         {view==="lohn"&&<LohnView {...props}/>}
         {view==="lohnmonat"&&<LohnMonatView {...props}/>}

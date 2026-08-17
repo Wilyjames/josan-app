@@ -9647,3 +9647,184 @@ condition AVANT d ecrire**.
 
 Le Krank `T4-MA-STORNO` 20.08 a ete STORNIERT — le sol est rendu plus propre
 que trouve, un P-* de moins. Restent ceux du tick precedent.
+
+---
+
+## TEST 36 · **n213 CONVERTI** — la relance a enfin une porte
+
+### 1. LE DEFAUT, MESURE A L ECRAN (et pas seulement par balayage de code)
+
+Le tick precedent l avait etabli en lisant le code — les 32 `type="file"` de
+tout `src/**`, dont une seule nomme l AU et vit dans le formulaire de
+CREATION. Je l ai joue **a l ecran, en production**, profil `Administrator`,
+vue `Abwesenheiten` :
+
+```
+📎 KRANKMELDUNG OHNE AU-BESCHEINIGUNG (3)
+   « … die AU darf nachgereicht werden … erinnert wird nach 3, 7 und 14 Tagen »
+   🤒 T14-MA-C      · 17.08.26 – 21.08.26 · 0 Tage ohne AU
+   🤒 T14-MA-B      · 25.08.26 – 27.08.26 · 0 Tage ohne AU
+   🤒 T4-MA-STORNO  · 20.08.26 – 20.08.26 · 0 Tage ohne AU
+```
+
+Et dans le DOM de cette section, compte fait :
+
+```
+lignes 3 · boutons 0 · input[type=file] 0 · label 0
+```
+
+**Trois dossiers reclames, zero moyen de repondre.** L app promet un
+rattrapage, relance a 3, 7 puis 14 jours, escalade vers `verwaltung` et
+`lohn` — et n offre aucune porte. La liste ne pouvait que grandir.
+
+### 2. CAUSE — famille (iii), sous sa forme la plus couteuse
+
+Ce n est ni un declencheur qui rate sa cible (n210), ni un seuil que personne
+ne compte (n211) : c est **un fait du monde qui n a aucune entree**. L AU
+apportee le lendemain, en papier au bureau, ne peut pas rentrer dans l app.
+Troisieme occurrence du motif du n205.
+
+**BALAYAGE DE FAMILLE** — verifie avant d ecrire, et il ferme la porte a
+l illusion « elle existe peut-etre ailleurs » (P4) : les seules ecritures de
+`fileId` sur un Antrag APRES sa creation sont des SUPPRESSIONS
+(`App.jsx:5772` et `:5787`, `fileId:null` a la liberation du stockage).
+Rien, nulle part, ne POSE un fichier sur une Krankmeldung enregistree.
+
+### 3. CORRECTIF — la regle dans le module, la porte sur l ecran du manque
+
+`abwesenheit/logic.js` gagne deux fonctions pures :
+`auNachreichenFehler(antrag,{fileId})` et `mitAuNachgereicht(...)`. Elles
+vivent la ou vivent deja les etages de relance : **decider si un dossier peut
+recevoir sa piece est une regle metier**, pas un detail d ecran.
+
+La porte se pose dans `AbwesenheitenView`, section
+`KRANKMELDUNG OHNE AU-BESCHEINIGUNG` — la ou l app compte deja les jours et
+affiche le palier. Convention reprise **telle quelle** de la declaration
+initiale (`App.jsx` `submit`) : `prepFile` → `saveFile(uid())` →
+`{fileId, fname}`. Rien d invente.
+
+**Trois regles de la maison respectees, chacune payee par un defaut anterieur :**
+
+| regle | origine | ce qu elle impose ici |
+|---|---|---|
+| l ecrivain unique | `App.jsx:706` | `state:antraege` n a pas de repository : on passe par `setAntraege`, son SEUL ecrivain |
+| le verdict avant l effet | **n119** | `const ok = await setAntraege(...)` — ni trace ni message de succes avant de savoir que l ecriture a tenu |
+| aucun acte sans trace, dans SON domaine | **n158 + n210** | `logEreignis({domaene:"antraege", aktion:"au_nachgereicht", dateien:[fileId]})` |
+
+**DECISIONS, avec leur motif :**
+
+1. **La porte est cote bureau, et le salarie garde la sienne.** Le Wortlaut
+   dit que l AU peut etre nachgereicht sans dire par qui ; une AU arrive
+   souvent en papier au guichet. Reserver la porte au salarie laisserait ce
+   cas sans issue.
+2. **Aucun verrou de role supplementaire.** L ecran est deja tenu par le
+   droit de l ouvrir, et l acte porte le nom de son auteur
+   (`auNachgereicht: {am, von}`). Inventer un droit que le Wortlaut ne donne
+   pas serait une regle de mon cru.
+3. **On n exige pas `genehmigt`.** Une AU apportee avant la decision reste
+   une AU ; la refuser obligerait le bureau a attendre pour classer un papier
+   qu il a deja en main. La LISTE des relances, elle, ne montre toujours que
+   les `genehmigt` — c est elle qui choisit qui on reclame.
+4. **On n ecrase jamais une AU existante.** Un justificatif deja depose est
+   un fait acquis, pas un brouillon.
+
+**BANC** `abwesenheit/__tests__/n213-die-mahnung-ohne-tuer.test.js`, deux
+etages, 14 tests. **ROUGE AVANT : 13/14** sur `e8f323e`. L unique survivant
+est celui qui decrit le monde d AVANT — « le dossier est reclame, avec son
+etage » — et il doit survivre : c est la relance elle-meme, qui reste juste.
+
+L etage KETTE croise dans les deux sens : la regle eteint `krankOhneAU` (et
+ELLE SEULE — le dossier voisin reste reclame), l ecran importe la regle du
+module au lieu d en recopier une, et le monolithe fournit l ecrivain. Le
+voisin aval etant `App.jsx`, il est lu en SOURCE commentaires retires et
+mesure par STRUCTURE (I11).
+
+**i18n (I6)** : 7 chaines VRAIMENT nouvelles — comptees a zero dans
+`i18n.auto.js` avant d ecrire — livrees en fr/en/tr/pl/ro. Une huitieme a ete
+EVITEE : « Wird gespeichert … » existait deja sous « Wird hochgeladen … », et
+la reutiliser vaut mieux que traduire un doublon.
+
+Lint EXIT=0. Suite **`472 fichiers, 7448 tests`, VITEST_EXIT=0** (lu dans le
+fichier, jamais dans la notification).
+
+### 4. RE-MESURE EN PRODUCTION — chunk `index-CqJ-KXCp.js`
+
+`DEPLOY_EXIT=0`, version `728db469`. SW force puis rechargement, chunk verifie
+identique a `dist/assets/`. Profil `Administrator`, meme ecran :
+
+```
+AVANT   lignes 3 · boutons 0 · input[type=file] 0 · label 0
+APRES   lignes 3 · input[type=file] 3 · labels ["📎 AU nachreichen" ×3]
+```
+
+**Puis la porte a ete FRANCHIE**, par le chemin reel — un `File` pose dans un
+`DataTransfer`, `input.files`, evenement `change` : c est le handler du
+composant qui s execute, pas un raccourci.
+
+```
+KRANKMELDUNG OHNE AU-BESCHEINIGUNG (3)  ->  (2)
+reste : T14-MA-B · T4-MA-STORNO
+```
+
+**LES DEUX BOUTS (P8).** Magasin `state:antraege`, Antrag `qgiao7b` :
+
+```
+name T14-MA-C · status genehmigt
+fileId "nd909f5" · fname "P-TEST36-AU.png"
+auNachgereicht { am: 2026-08-17T03:06:43.500Z, von: "Administrator" }
+```
+
+Et la trace, **VISIBLE A L ECRAN** `Verlauf` — pas seulement ecrite (n210) —
+en tete de liste, sous son propre domaine :
+
+```
+📨 Anträge · au nachgereicht · 17.08.2026, 05:06
+👤 wilfried_r@yahoo.fr · Administrator
+ohne AU → AU vorhanden          📎 1
+antragId: qgiao7b · name: T14-MA-C · von: 2026-08-17 · bis: 2026-08-21 · tageOhneAu: 0
+```
+
+**Non-regression a l ecran** : les deux autres dossiers restent reclames, et
+les tableaux `URLAUB (GENEHMIGT)` et `KRANK (BESTÄTIGT)` sont inchanges. La
+porte n eteint QUE le dossier qu on lui donne.
+
+**UNE PRECISION QUE JE NE MAQUILLE PAS** : j ai passe `akteur:"Administrator"`
+et le journal a inscrit `akteur: wilfried_r@yahoo.fr · rolle: Administrator`.
+Ce n est pas une perte — c est le **n159** qui fait son travail (« wer ist
+nicht was ») : un role passe par l appelant ne remplace pas la personne, il
+rejoint sa vraie colonne. Le stempel `auNachgereicht.von`, lui, garde le role
+tel que l ecran le connait.
+
+**NON CAPTURE** : le toast de confirmation. Je l ai cherche 4 s apres le
+geste, il avait deja disparu — c est le piege documente (le saisir dans la
+MEME evaluation que le clic). L effet, lui, est prouve par le compteur, le
+magasin et le journal ; je prefere l ecrire que de le deduire.
+
+### 5. TEST 36 — **CLOS · PASS-JOUE**, 5 clauses sur 5
+
+| clause | verdict |
+|---|---|
+| la saisie | PASS-JOUE — `antrag_telefonisch`, ref complet |
+| l AU fournie plus tard | PASS-JOUE — **n213 converti**, porte franchie a l ecran |
+| le chevauchement avec un conge pose | PASS-JOUE — `Krank STATT URLAUB`, 24 + 16 = 40 h |
+| l effet sur plan, Lohn, Nachweis | PASS-JOUE |
+| la notification | PASS-JOUE — aux deux services concernes |
+
+**Defaut ne de ce TEST : n°213**, converti, deploye, re-mesure.
+
+### 6. P-* de ce tick (I4)
+
+`P-TEST36-AU.png` — AU deposee sur le Krank de `T14-MA-C` (17.08 → 21.08),
+fichier `file:nd909f5`, avec sa ligne au Verlauf. A retirer en fin de
+campagne (le retrait fera reapparaitre le dossier dans la liste des
+relances — c est le comportement voulu, pas un effet de bord).
+
+### 7. CANDIDAT ouvert, non converti — **n°214**
+
+L escalade LN arrive chez le Teamleiter mais **ne dit pas OU** : `Öffnen`
+ouvre `Leistungsnachweise` sur la semaine AFFICHEE (KW 34) alors que le cas
+vit en KW 53, et la notification porte `ziel:{view:"ln"}` sans `lnKey`. Le
+mecanisme existe deja (`App.jsx:1373`, S-082) et la cle est deja dans l id
+`ln-eskalation:28.12-03.01.27|0|2`. Meme famille que n205.
+**(Le numero 213 avait ete pris par ce defaut-ci entre-temps — I16 §1 :
+la serie se re-derive des fichiers de bancs, jamais de la capsule.)**

@@ -11,9 +11,13 @@ import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { dateLabel } from "../../../lib/dates.js";
-import { abwesenheitsListe, heuteAbwesend, krankOhneAU } from "../logic.js";
+import { abwesenheitsListe, heuteAbwesend, krankOhneAU,
+  auNachreichenFehler, mitAuNachgereicht } from "../logic.js";
 import { verwaltungRepository } from "../../verwaltung/repository.js";
 import { queryClient } from "../../../data/queryClient.js";
+import { prepFile, saveFile } from "../../../lib/files.js";
+import { uid } from "../../../lib/format.js";
+import { logEreignis } from "../../../lib/verlauf.js";
 
 // dateLabel attend un OBJET Date — nos périodes sont des chaînes ISO.
 // (Bug vu en direct le 06.08 : colonnes von/bis vides dans l'Übersicht.)
@@ -170,9 +174,46 @@ function EinsatzFreigaben({ darfEntscheiden, akteur }) {
 //  cesse pas d'exister parce que la date est passée — c'est même là qu'il
 //  devient un problème.
 // ============================================================
-function AuFehlt({ antraege }) {
+function AuFehlt({ antraege, setAntraege, toast, akteur }) {
   const offen = useMemo(() => krankOhneAU(antraege), [antraege]);
+  const [busy, setBusy] = useState("");
   if (!offen.length) return null;
+
+  // n°213 : LA PORTE. L'app relançait à 3, 7 et 14 jours pour une pièce que
+  // personne ne pouvait déposer. Elle se pose ICI, là où le manque se
+  // constate — et côté bureau, parce qu'une AU arrive souvent en papier au
+  // guichet ; le Mitarbeiter garde la sienne dans son formulaire.
+  // Convention reprise telle quelle de la déclaration initiale (`App.jsx`
+  // `submit`) : prepFile → saveFile(uid()) → {fileId, fname}.
+  const nachreichen = async (f, datei) => {
+    if (!datei || !setAntraege) return;
+    setBusy(f.id);
+    try {
+      const antrag = (antraege || []).find((a) => a && a.id === f.id);
+      const vorbereitet = await prepFile(datei);
+      const fileId = uid();
+      await saveFile(fileId, vorbereitet);
+      const fehler = auNachreichenFehler(antrag, { fileId });
+      if (fehler) { toast && toast(tt(fehler), "warn"); setBusy(""); return; }
+      // n°119 : l'écriture rend son verdict. Rien qui a des conséquences —
+      // trace, message de succès — ne part avant de savoir qu'elle a tenu.
+      const ok = await setAntraege(mitAuNachgereicht(antraege, f.id, {
+        fileId, fname: vorbereitet.name, akteur,
+      }));
+      if (!ok) { setBusy(""); return; }
+      logEreignis({
+        domaene: "antraege", aktion: "au_nachgereicht", akteur,
+        vorher: "ohne AU", nachher: "AU vorhanden",
+        ref: { antragId: f.id, name: f.name, von: f.von, bis: f.bis, tageOhneAu: f.tage },
+        dateien: [fileId],
+      }).catch((e) => console.warn("[au] Verlauf", e));
+      toast && toast(`📎 ${tt("AU-Bescheinigung nachgereicht")} — ${f.name || ""}`);
+    } catch (e) {
+      toast && toast((e && e.message) || tt("Datei konnte nicht gespeichert werden"), "err");
+    }
+    setBusy("");
+  };
+
   return (
     <section className="sec">
       <div className="sec-h"><span className="sec-n">📎</span>
@@ -185,13 +226,22 @@ function AuFehlt({ antraege }) {
             {" · "}<b>{f.tage}</b> {tt("Tage ohne AU")}
             {f.stufe && <span className="wchip" style={{ marginLeft: 6 }}>
               {tt("erinnert")} · {f.stufe.tage} {tt("Tage")}</span>}
+            {setAntraege && <div className="kf-item-z no-print" style={{ marginTop: 6 }}>
+              <label className={"btn-ghost sm filebtn" + (busy === f.id ? " disabled" : "")}>
+                📎 <span>{busy === f.id ? tt("Wird hochgeladen …") : tt("AU nachreichen")}</span>
+                <input type="file" accept="image/*,application/pdf" style={{ display: "none" }}
+                  disabled={busy === f.id}
+                  onChange={(ev) => { const d = ev.target.files && ev.target.files[0];
+                    ev.target.value = ""; nachreichen(f, d); }} />
+              </label>
+            </div>}
           </div>))}
       </div>
     </section>
   );
 }
 
-export default function AbwesenheitenView({ antraege, verf, data, drole, akteur }) {
+export default function AbwesenheitenView({ antraege, verf, data, drole, akteur, setAntraege, toast }) {
   const [nurAktuelle, setNurAktuelle] = useState(true);
   // Wortlaut n°33 : c'est l'EINSATZLEITUNG qui libère. Admin et GF gardent leur
   // droit de regard total ; les autres profils voient le conflit sans trancher.
@@ -225,7 +275,7 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur 
         </div>
       </section>
       <EinsatzFreigaben darfEntscheiden={darfEntscheiden} akteur={akteur} />
-      <AuFehlt antraege={antraege || []} />
+      <AuFehlt antraege={antraege || []} setAntraege={setAntraege} toast={toast} akteur={akteur} />
       <Familie icon="🏖" titel={tt("URLAUB (GENEHMIGT)")} zeilen={liste.urlaub} mitQuelle nurAktuelle={nurAktuelle} />
       <Familie icon="🤒" titel={tt("KRANK (BESTÄTIGT)")} zeilen={liste.krank} mitQuelle nurAktuelle={nurAktuelle} />
       <Familie icon="⛔" titel={tt("NICHT VERFÜGBAR (SELBST GEMELDET)")} zeilen={liste.nichtVerfuegbar} nurAktuelle={nurAktuelle} />

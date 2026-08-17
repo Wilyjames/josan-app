@@ -189,3 +189,44 @@ export function krankOhneAU(antraege, heute = new Date()) {
     })
     .sort((x, y) => y.tage - x.tage);
 }
+
+// ============================================================
+//  n°213 — LA PROMESSE AVAIT SES RELANCES, PAS SA PORTE.
+//
+//  L'écran promet, mot pour mot : « die AU darf nachgereicht werden […]
+//  erinnert wird nach 3, 7 und 14 Tagen ». Les relances partaient bien
+//  (`AU_MAHN_STUFEN`), l'escalade aussi (`AU_ESKALATION_EMPFAENGER`) — et
+//  aucun écran de l'app ne permettait de DÉPOSER cette AU après coup. Le seul
+//  `input type="file"` qui la mentionne vit dans le formulaire de déclaration
+//  INITIALE : il crée une Krankmeldung, il n'en complète jamais une existante.
+//  Une liste que personne ne peut vider ne peut que grandir.
+//
+//  La règle vit ici, pas dans le composant : décider si un dossier PEUT
+//  recevoir sa pièce est une règle métier — même choix que pour les étages de
+//  relance, et même raison.
+// ============================================================
+
+const txt = (x) => String(x == null ? "" : x).trim();
+
+/** Ce qui empêche de rattacher une AU — ou `null` si la porte est ouverte.
+ *  On n'exige PAS `genehmigt` : une AU apportée avant la décision reste une
+ *  AU, et la refuser obligerait le bureau à attendre pour classer un papier
+ *  qu'il a déjà en main. La liste des relances, elle, ne montre que les
+ *  `genehmigt` (`krankOhneAU`) — c'est elle qui choisit qui on réclame. */
+export function auNachreichenFehler(antrag, { fileId } = {}) {
+  if (!antrag) return "Krankmeldung nicht gefunden";
+  if (antrag.typ !== "krank") return "Nur eine Krankmeldung trägt eine AU-Bescheinigung";
+  if (antrag.fileId) return "Für diese Krankmeldung liegt bereits eine AU vor";
+  if (!txt(fileId)) return "Ohne Datei kann nichts nachgereicht werden";
+  return null;
+}
+
+/** L'Antrag qui reçoit sa pièce — et QUI l'a apportée, QUAND. On ne remplace
+ *  jamais une AU existante (`auNachreichenFehler` l'interdit en amont) : un
+ *  justificatif déjà déposé est un fait acquis, pas un brouillon. */
+export function mitAuNachgereicht(antraege, id, { fileId, fname, akteur, jetzt } = {}) {
+  const stempel = { am: jetzt || new Date().toISOString(), von: txt(akteur) };
+  return (antraege || []).map((a) => (a && a.id === id
+    ? { ...a, fileId, fname: txt(fname) || "AU-Bescheinigung", auNachgereicht: stempel }
+    : a));
+}
