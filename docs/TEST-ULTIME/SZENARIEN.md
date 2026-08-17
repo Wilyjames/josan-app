@@ -13492,3 +13492,184 @@ identiques au sol du n°235 clos au tick précédent.
 **VERDICT TEST 51 — PASS-JOUÉ, FERMÉ.** Les cinq clauses sont prouvées à
 l'écran, la sixième l'est depuis le correctif n°236 déployé et re-mesuré dans
 ce même tick. Le curseur passe au TEST 52.
+
+---
+
+# TEST 52 — ABZÜGE — **EN COURS, NON CLOS** (18.08, worker 10)
+
+> « Teste les retenues sur salaire : motif obligatoire, montant, trace, effet
+> sur le mois. » (docs/TEST-ULTIME-COMPLET.md:816)
+
+Chunk au boot : `index-FnGe9bZ7.js` (lu au `script[src]`). Profils employés :
+**Kraftstoff** (il propose), **Lohnbuchhaltung** (elle tranche), **Administrator
+→ MITARBEITER-ANSICHT** (l'homme concerné). Objet : le compte carburant de
+`T4-MA-STORNO`, seul Mitarbeiter qui produise de l'argent en août (88,00 €).
+
+Wortlaut 25.07 **(24)** : *« si c est confirmer comme Coupure par le lohn
+manager le montant e zurucksztezen »* — et, dans le grand scénario n°6 :
+*« Aucune retenue salariale automatique … Seulement à ce moment Lohn doit
+recevoir la retenue. »*
+
+## SOL AU BOOT
+
+| écran | mesure |
+|---|---|
+| Lohn (automatisch) → Lohn-Monat, août 2026 | `T4-MA-STORNO 1 · 4:00 · 88,00 € · Abzüge – · Auszahlung 88,00 €` ; `Summe 3 · 19:00 · 88,00 € · – · 88,00 €` |
+| Kraftstoff → Belege & Konten | `T4-MA-STORNO −6,98 €` · Verlauf (1) : `storno_vorschuss · « Rückzahlung nicht erfolgt — als fehlendes Geld gebucht » · 14.08. 08:31 · −6,98 €` |
+| témoins | `daniel-hebinger −28,48 €`, `22zxqsj −0,59 €`, `T14-MA-B 0,00 €`, `T14-MA-C 0,00 €` |
+
+## CLAUSE « MOTIF OBLIGATOIRE » — PASS-JOUÉ
+
+Le Kraftstoff propose (`💶 Vom Lohn abziehen`) : la ligne passe à
+`⏳ LOHNABZUG VORGESCHLAGEN: 6,98 €` **et le compte reste `−6,98 €`** — proposer
+ne coupe rien. À la porte du Lohn, la proposition arrive intacte :
+`T4-MA-STORNO · 6,98 € · 2026-08 · Tankbeleg-Differenz · ⏳ WARTET AUF
+ENTSCHEIDUNG · vorgeschlagen von Kraftstoff · 01:04`, en-tête `1 OFFEN · 6,98 €`.
+
+Le refus exige son mot, **mesuré à la propriété `disabled` du bouton, pas à son
+libellé** :
+
+| valeur du champ « Warum wird nicht abgezogen? » | `Ablehnung senden` |
+|---|---|
+| vide | **`disabled: true`** |
+| trois espaces | **`disabled: true`** |
+| « P-TEST52 : Beleg wurde nachgereicht, Differenz wird geprüft » | **`disabled: false`** |
+
+Le garde-fou lit le CONTENU, pas la longueur. Refus envoyé : la ligne devient
+`✕ ABGELEHNT` et porte le motif entre guillemets. **Le refus ne déplace pas un
+centime** — compte carburant toujours `−6,98 €`, Lohn-Monat toujours
+`Abzüge – · Auszahlung 88,00 €`. Et il repart d'où il venait : cloche du
+Kraftstoff **7 → 8**, « Lohnabzug abgelehnt — T4-MA-STORNO: 6,98 € NICHT
+abgezogen — P-TEST52 : Beleg wurde nachgereicht, Differenz wird geprüft. Die
+Differenz bleibt offen. » (`1 Min.`). Preuve : `t52-b1`.
+
+## CLAUSES « MONTANT », « TRACE », « EFFET SUR LE MOIS » — PASS-JOUÉ
+
+Re-proposé (01:07) puis **confirmé** par la Lohnbuchhaltung (01:08).
+
+**Le montant ne change pas de valeur en changeant de main** : `6,98 €` proposé
+= `6,98 €` reçu à la porte du Lohn = `6,98 €` retenu = `6,98 €` rendu au compte.
+
+**Trace, aux deux bouts** : la ligne dit `✓ ABGEZOGEN · vorgeschlagen von
+Kraftstoff · 01:07 · ✓ Lohnbuchhaltung · 01:08` — qui a proposé, qui a tranché,
+quand. Le refus précédent n'est pas effacé : il reste en `✕ ABGELEHNT` avec son
+motif, sous la coupure aboutie. Côté carburant, le Verlauf passe (1) → (2) et la
+nouvelle écriture NOMME le mois contre lequel elle se solde :
+`Lohnabzug · « Tankbeleg-Differenz — mit Lohn 2026-08 verrechnet » · 01:08 · +6,98 €`.
+
+**Effet sur le mois** (`t52-c1`) :
+
+| ligne | Brutto | Abzüge | Auszahlung |
+|---|---|---|---|
+| `T4-MA-STORNO` | `88,00 €` (inchangé) | **`−6,98 €`** | **`81,02 €`** |
+| `Summe` | `88,00 €` | **`−6,98 €`** | **`81,02 €`** |
+
+**Zurücksetzen (Wortlaut 24)** (`t52-c2`) : compte carburant `−6,98 € → 0,00 €`,
+et le bouton `Vom Lohn abziehen` DISPARAÎT — le geste ne peut pas se répéter
+(NO-REENTRY tenu à l'écran, et au magasin par le refus « Keine offene
+Differenz »).
+
+**Invariant MONEY, traversée complète** : les 6,98 € quittent le compte
+carburant (`+6,98 €` compensatoire, solde 0) et arrivent dans le mois
+(`−6,98 €`, versement 81,02 €). Rien de perdu, rien d'inventé, rien compté deux
+fois. Témoins immobiles : `daniel-hebinger −28,48 €`, `22zxqsj −0,59 €`,
+`T14-MA-B 0,00 €`, `T14-MA-C 0,00 €`. 0 erreur console.
+
+> **LE SOL DE LA CAMPAGNE A CHANGÉ, ET C'EST VOULU.** Août 2026 vaut désormais
+> `88,00 € brut / −6,98 € / 81,02 € versés`. Les TESTs 48 à 51 citaient
+> `Summe 19:00 / 88,00 €` : ce chiffre reste le BRUT, c'est la colonne
+> AUSZAHLUNG qui bouge. Confirmer était le seul geste capable de prouver la
+> clause « effet sur le mois » ; il est irréversible et assumé (TEST-DATA).
+
+## CLAUSE « TRACE » — LE TROU : DÉFAUT n°237
+
+En proposant, l'app écrit elle-même au Mitarbeiter :
+« 6,98 € — Tankbeleg-Differenz. **Die Lohnbuchhaltung prüft; du wirst
+informiert.** »
+
+Sept minutes après un refus tranché et motivé, la cloche de `T4-MA-STORNO`
+disait encore exactement cela (`t52-d1`) — et, comme un second Abzug avait
+abouti entre-temps, elle annonçait **deux fois le même euro** :
+
+```
+Abzug vom Lohn vorgeschlagen   6,98 € — … Die Lohnbuchhaltung prüft; du wirst informiert.    7 Min.
+Vom Lohn abgezogen             6,98 € — …, Lohn 2026-08. Dein Kraftstoff-Konto ist wieder ausgeglichen.   4 Min.
+```
+
+Un lecteur de cette cloche pouvait légitimement croire qu'on lui avait pris
+13,96 €.
+
+**DÉFAUT n°237 — famille (iii), LE DÉCLENCHEUR MANQUANT.** La décision existe,
+elle est écrite, tracée, et elle atteint le Kraftstoff-Manager avec son motif.
+Elle n'atteint jamais **la personne dont on parlait de couper le salaire**.
+`lohnabzugAblehnen` ne s'adresse qu'à `dispo:kraftstoff` ; ni `melde` vers
+`ma:`, ni retrait de l'annonce en attente.
+
+**BALAYAGE DE FAMILLE.** Le motif structurel — *une décision terminale sur une
+proposition annoncée au Mitarbeiter, qui ne revient pas vers lui* — a été
+cherché sur tout l'arbre. La promesse « du wirst informiert » n'existe **qu'à un
+seul endroit** du code, et c'est celui qui la rompt. Les trois soeurs respectent
+la convention : `lohnabzugVorschlagen` et `lohnabzugBestaetigen` parlent à
+`ma:`, et `kraftstoffRepository.ablehnen` (refus d'une demande de carburant,
+160 lignes plus haut dans le MÊME fichier) écrit un `melde` vers `ma:` avec
+« Kraftstoff-Anfrage abgelehnt » et le `Grund:`. `fahrgemeinschaft.ablehnen` ne
+notifie que `dispo:` — mais sa proposition n'annonce rien au Mitarbeiter (les
+`ma:` n'arrivent qu'à la confirmation, « du fährst ») : **pas de promesse, donc
+pas de promesse rompue.** Une seule occurrence, corrigée.
+
+**CORRECTIF.** `lohnabzugAblehnen` s'adresse à l'homme, **avec le MÊME id** que
+la proposition (`ks-lohnabzug-ma:` + id) : l'annonce n'est pas doublée, elle est
+REMPLACÉE par son issue — sinon la cloche porterait à la fois une coupure à
+l'étude et une coupure abandonnée pour le même euro. Titre `Kein Abzug vom
+Lohn`, livré avec ses **cinq traductions** (fr/en/tr/pl/ro). Le texte dit le
+montant, le motif de la paie, et que **la dette, elle, reste ouverte** — car
+elle pourra être compensée sur une prochaine demande.
+
+**BANC** `src/modules/kraftstoff/__tests__/n237-der-abgelehnte-abzug-erreichte-den-menschen-nie.test.js`,
+deux étages, **7/7 verts** ; **rouge-avant 4/7** contre `bbdf9e2` — les 3 qui
+passaient déjà tiennent le magasin, la coupure confirmée et le mois voisin, qui
+étaient justes : c'est tout le défaut.
+
+- UNIT : le refus part vers `ma:`, avec motif, montant et sort de la dette ;
+  l'annonce est remplacée et non doublée (une seule entrée) ; la promesse
+  « du wirst informiert » ne traîne plus ; un refus sans mot dit quand même
+  l'issue ; un refus impossible ne raconte rien.
+- KETTE, les deux sens, sans jamais simuler la logique voisine :
+  **Lohn → Kraftstoff** (le geste exact de l'écran de la paie arrive au magasin :
+  `abgelehnt`, motif, nom) et **Kraftstoff → Lohn** (le VRAI
+  `lohn/logic.js#abzuegeJeMitarbeiter` ne retient rien pour un refus, retient
+  10 € pour une confirmation), puis **Kraftstoff → Notifications → cloche**.
+
+**Validation** : lint propre · suite complète **7672/7680** (8 fichiers rouges,
+tous des scanners d'arbre en timeout de charge, **101/101 verts isolés** — voir
+FLAKY ; les deux qui gardent les traductions, `n163` ⑫ et `n171` ⑨, sont verts)
+· build vert `index-CY8XYQjG.js` · `npm run deploy` OK, Version ID
+`e6ef83dd-5868-4a6f-ac09-719c9cf17737` · **chunk neuf vérifié en production au
+`script[src]`**.
+
+**RE-MESURE — FAITE À MOITIÉ, LE RESTE EN FILE.** Sur le chunk neuf, le refus a
+été re-joué côté Lohn (`22zxqsj`, 0,59 €, `✕ ABGELEHNT` + motif). La preuve qui
+compte — la cloche du Mitarbeiter — n'a PAS pu être lue : `22zxqsj` s'est révélé
+être un **id orphelin** (absent de `sd.mitarbeiter`, donc aucune
+MITARBEITER-ANSICHT ne le lit), et le dispositif re-monté sur `daniel-hebinger`
+(état A capturé : « Abzug vom Lohn vorgeschlagen … du wirst informiert »,
+`t52-e1`) s'est arrêté sur un **serveur Playwright figé** — port ouvert, backend
+mort, trois timeouts sur trois outils différents. Drapeau BROWSER-WEDGED posé.
+
+**Du code déployé sans preuve écran ne ferme rien** : n°237 reste OUVERT, TEST 52
+reste OUVERT, la proposition de 28,48 € attend son refus (RETEST-QUEUE P1,
+TEST-DATA).
+
+## CE QUE CE TICK LAISSE AUSSI, SANS EN FAIRE UN DÉFAUT
+
+L'écran latéral **« Lohn-Monat » de la barre de navigation** (titre
+`LOHN-GRUNDLAGE AUGUST 2026`) n'a **ni colonne ABZÜGE ni colonne AUSZAHLUNG** —
+il s'arrête à `BRUTTO €` puis `ABGERECHNET`. Ce n'est pas déclaré défaut : cet
+écran s'annonce comme la *Grundlage* (l'assiette), et l'assiette est bien le
+brut. À trancher au TEST 53 (clôture du mois et DATEV), où la question « quel
+écran fait foi pour ce qui est VERSÉ » se pose pour de bon.
+
+**VERDICT TEST 52 — NON CLOS.** Trois clauses sur quatre sont prouvées à
+l'écran (motif obligatoire, montant, effet sur le mois) ; la quatrième, la
+TRACE, l'est du côté des gestionnaires mais pas encore du côté de l'homme —
+c'est exactement ce que n°237 corrige et ce que la file P1 doit mesurer.

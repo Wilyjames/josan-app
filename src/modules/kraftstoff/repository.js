@@ -697,6 +697,23 @@ const kv = {
       bestaetigtVon: bearbeiter || null, bestaetigtAm: new Date().toISOString() };
     await sSet(FUELREQ_KEY, { ...S,
       lohnabzuege: (S.lohnabzuege || []).map((l) => (l.id === id ? neu : l)) });
+    // n°237 — LA PROMESSE TOMBE ICI.
+    //
+    // En proposant, l'app écrit au Mitarbeiter : « Die Lohnbuchhaltung prüft;
+    // du wirst informiert. » Le refus EST le moment où cette promesse arrive à
+    // échéance — et personne ne l'appelait. Les deux soeurs de cette fonction
+    // parlent à l'homme (vorschlagen, bestaetigen) ; seul le refus l'oubliait.
+    // Il restait devant une coupure « en cours d'examen » tranchée depuis
+    // longtemps, pendant que le motif partait chez le Kraftstoff-Manager.
+    //
+    // MÊME id que la proposition : l'annonce n'est pas doublée, elle est
+    // REMPLACÉE par son issue — sinon la cloche annoncerait à la fois une
+    // coupure à l'étude et une coupure abandonnée pour le même euro.
+    await melde({ an: "ma:" + alt.maId, typ: "kraftstoff_lohnabzug", prioritaet: "wichtig",
+      id: "ks-lohnabzug-ma:" + id,
+      titel: "Kein Abzug vom Lohn",
+      text: `${euro(alt.betrag)} — ${alt.grund}. Nicht vom Lohn abgezogen${neu.abgelehntGrund ? " — " + neu.abgelehntGrund : ""}. Die Differenz bleibt offen.`,
+      ziel: { tab: "antr", bereich: "kraftstoff" } });
     await melde({ an: "dispo:kraftstoff", typ: "kraftstoff_lohnabzug", prioritaet: "wichtig",
       id: "ks-lohnabzug-kf:" + id,
       titel: "Lohnabzug abgelehnt",

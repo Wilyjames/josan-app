@@ -199,3 +199,44 @@ mener jusqu'à `geklärt` **sans** le libérer.
   `T4-MA-STORNO 88,00 €`). **Invariant MONEY tenu : la règle neuve retient un
   geste, elle ne déplace pas un euro.**
 - Sol rendu à l'identique du boot (`16 OFFEN`), 0 erreur console.
+
+---
+
+## TEST 52 / n°237 — la coupure carburant confirmée (18.08, chunk `index-FnGe9bZ7.js`)
+
+Corrélation : `P-TEST52-ABZUG` · objet `T4-MA-STORNO` · mois `2026-08`.
+
+**BEFORE**
+
+```
+Kraftstoff-Konto T4-MA-STORNO   −6,98 €   Verlauf (1)
+Lohn-Monat 2026-08              T4-MA-STORNO  Brutto 88,00 €  Abzüge –  Auszahlung 88,00 €
+Summe                           19:00 · 88,00 € · – · 88,00 €
+témoins                         daniel-hebinger −28,48 € · 22zxqsj −0,59 € · T14-MA-B 0,00 € · T14-MA-C 0,00 €
+```
+
+**ACTION** — Kraftstoff propose 6,98 € (01:07) ; Lohnbuchhaltung confirme (01:08).
+
+**AFTER**
+
+```
+Kraftstoff-Konto T4-MA-STORNO   0,00 €    Verlauf (2)  ← « Tankbeleg-Differenz — mit Lohn 2026-08 verrechnet » +6,98 €
+Lohn-Monat 2026-08              T4-MA-STORNO  Brutto 88,00 €  Abzüge −6,98 €  Auszahlung 81,02 €
+Summe                           19:00 · 88,00 € · −6,98 € · 81,02 €
+témoins                         INCHANGÉS
+```
+
+**EXPECTED_CHANGES** — les deux, et seulement les deux : le compte revient à
+zéro (Wortlaut 24), le mois porte la retenue et le versement baisse d'autant.
+`88,00 − 6,98 = 81,02` ✓ · `−6,98` sorti d'un livre, `+6,98` entré dans l'autre ✓
+
+**UNEXPECTED_CHANGES** — **aucun** sur l'argent. Une seule surprise, et elle
+n'est pas monétaire : la cloche du Mitarbeiter a gardé l'annonce « en cours
+d'examen » du Abzug REFUSÉ, en plus de celle du Abzug confirmé — deux messages
+pour un seul euro. C'est le défaut **n°237** (famille iii), corrigé et déployé,
+preuve écran en file P1.
+
+**ÉTAT INTERMÉDIAIRE MESURÉ (le refus)** — entre BEFORE et ACTION, un premier
+Abzug du même montant a été proposé puis REFUSÉ : compte `−6,98 €` inchangé,
+mois `88,00 €` inchangé, **aucun mouvement écrit**. Un refus ne coûte rien à
+personne — c'est la contre-épreuve du diff ci-dessus.

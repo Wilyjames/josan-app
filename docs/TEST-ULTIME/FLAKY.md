@@ -125,3 +125,35 @@ Même artefact de charge que les ticks n°232 et n°233 (durée de suite passée
 63 s à 95 s ici).
 
 **Aucun FLAKY_INVESTIGATION_REQUIRED ouvert.**
+
+---
+
+## Tick du 18.08 (TEST 52 / n°237) — même artefact de charge, huit fichiers
+
+Suite complète après le correctif n°237 : **7672/7680 verts, 8 fichiers
+rouges** — `src/data/__tests__/planung.test.js`,
+`src/modules/material/__tests__/n147-storno-ruft-die-echte-aktion.test.js`,
+`src/__tests__/n163-die-glocke-spricht-die-sprache-des-lesers.test.js`,
+`src/__tests__/interaktion.cloche-tous-profils.test.js`,
+`src/lib/__tests__/stammdaten.test.js`,
+`src/components/__tests__/n124-keine-systemfenster.test.js`,
+`src/__tests__/n171-belegt-war-kein-gesamt.test.js`,
+`src/__tests__/interaktion.backup-portee.test.js`.
+
+**Rejoués isolés : 101/101 verts** (2 fichiers en 1,24 s, puis 6 en 2,64 s).
+
+Le motif est lisible dans le journal : `Error: Test timed out in 5000ms`. Ces
+huit-là sont des SCANNERS DE L'ARBRE SOURCE — ils ouvrent des centaines de
+fichiers pour vérifier une règle globale. Sous seize workers en concurrence,
+la lecture disque dépasse les 5 s ; seul `planung.test.js` échoue autrement
+(`expected [] to have a length of 1`, un espion de console concurrent).
+
+**Deux d'entre eux sont précisément ceux qui AURAIENT attrapé une traduction
+manquante** (`n163` ⑫ « aucun titre muet NOUVEAU », `n171` ⑨ « ses cinq
+traductions ») : rejoués isolés, ils sont **verts** — la clé
+`Kein Abzug vom Lohn` part bien avec ses cinq langues.
+
+Aucun des huit ne se trouve dans le rayon du correctif (`kraftstoff/repository.js`,
+`i18n.auto.js`). Durée de suite : 137 s.
+
+**Aucun FLAKY_INVESTIGATION_REQUIRED ouvert.**
