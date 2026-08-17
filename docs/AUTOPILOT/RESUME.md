@@ -16,6 +16,8 @@ LAST_BUILD=inconnu — vérifier le chunk chargé en production au premier tick
 AUTH_STATE=coffre à re-seeder — l'ancien coffre DPAPI est parti avec la
   désinstallation ; Wilfrid doit relancer scripts/marathon/setup-josan-credentials.ps1
   avant le premier AUTH_BOOTSTRAP. Sans coffre : WAIT_AUTH + drapeau Bureau.
+  Les identifiants du coffre sont ceux de l'accès DISPOSITION — au login,
+  choisir l'onglet Disposition avant de coller (décision Wilfrid 17.08).
 OPEN_RESERVES=voir ledger A
 REOPENED_CHAINS=aucune connue
 REOPENED_AXES=aucun connu

@@ -57,8 +57,10 @@ Depuis `C:\Users\wilfr\josan-app`, dans un PowerShell **normal** :
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\marathon\setup-josan-credentials.ps1
 ```
 
-Une boîte Windows te demande l'e-mail/profil et le mot de passe Josan. Chiffré
-DPAPI sur place, jamais dans git, jamais lu par le modèle.
+Une boîte Windows te demande l'e-mail/profil et le mot de passe Josan —
+**ceux de l'accès Disposition** : au login, le pilote choisit l'onglet
+Disposition avant de coller. Chiffré DPAPI sur place, jamais dans git,
+jamais lu par le modèle.
 
 **Geste 2 — le CLI** (vérifier qu'il est connecté) :
 

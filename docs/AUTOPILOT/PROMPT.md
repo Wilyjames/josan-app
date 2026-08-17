@@ -582,9 +582,15 @@ A. Confirm the browser is on the genuine josan-cockpit.de login page.
    AUTOPILOT_STATUS=WAIT_AUTH_UNSAFE_ORIGIN
    exit.
 
-B. Inspect the real login form.
+B. Select the DISPOSITION tab/onglet on the login screen FIRST.
+   The vault credentials belong to the Disposition access (Wilfrid,
+   17.08.2026: "au niveau des identifiants ca doit aller a l'onglet
+   disposition"). Pasting them into another tab's form is a wrong-form
+   error, not a retry case.
+   Then inspect the real login form of that tab.
    Identify exactly one username/e-mail field and one password field.
-   Do not guess between multiple ambiguous forms.
+   Do not guess between multiple ambiguous forms - if the Disposition
+   tab cannot be identified unambiguously, WAIT_AUTH.
 
 C. Username:
    1. execute:
