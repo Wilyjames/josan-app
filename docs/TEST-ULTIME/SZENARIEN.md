@@ -9089,3 +9089,59 @@ Teamleiter, puis retour (I3).**
 vérification d'écran de l'escalade. Les autres — accepté, refusé avec motif,
 corrigé, re-soumis, escalade côté données, et « chaque étape tracée » — sont
 jouées.
+
+### n211 — RE-MESURE EN PRODUCTION · **CLOS**, chunk `index-D5a452Km.js`
+
+Suite `470/470 fichiers, 7421 tests`, EXIT=0. Deploy EXIT=0.
+
+**La chaine complete du TEST 34, jouee d un bout a l autre a l ecran** sur
+`P-TEST22-JAHRESWECHSEL` / `Mi 30.12.26` :
+
+| geste | ecran | `anzahlAblehnungen` | escalade |
+|---|---|---|---|
+| re-soumis (`<select>` -> hochgeladen) | `HOCHGELADEN` | — | — |
+| refus 1 « P-TEST34 A : erste Ablehnung nach Korrektur » | `ABGELEHNT(…)` | **1** | **aucune** |
+| re-soumis | `HOCHGELADEN` | — | — |
+| refus 2 « P-TEST34 B : zweite Ablehnung — Eskalation erwartet » | `ABGELEHNT(…)` | **2** | **partie** |
+
+Un refus reste une affaire entre deux personnes ; le second fait monter
+l affaire. C est exactement ce que le module avait ecrit.
+
+**Aval prouve chez le DESTINATAIRE** — profil `Teamleiter` (change et
+RESTAURE, I3), panneau de notifications :
+
+```
+➜ ALS NÄCHSTES
+LN 2× abgelehnt — Eskalation        blockiert einen Vorgang
+ZU ERLEDIGEN  1
+LN 2× abgelehnt — Eskalation
+P-TEST22-JAHRESWECHSEL · T4-MA-STORNO — P-TEST34 B : zweite Ablehnung … 
+1 Min.                              ✓ Zur Kenntnis genommen
+```
+
+`typ: ln_eskalation` · `an: dispo:teamleiter` · `prioritaet: kritisch` ·
+`id: ln-eskalation:28.12-03.01.27|0|2`. **UNE seule entree pour deux refus** :
+la cle de deduplication tient. Et l app la classe d elle-meme « blockiert
+einen Vorgang » — la coordination a bien repris la main.
+
+### ⚠ MA SONDE CHERCHAIT AU MAUVAIS ENDROIT
+
+Premiere lecture : `eskalations: []`. J allais conclure que l escalade n etait
+pas partie. Mais ma sonde n avait JAMAIS rendu autre chose que du vide — donc
+elle ne prouvait rien (P4). Verification des cles :
+
+```
+state:notifications  ABSENT
+state:notifs         ABSENT
+state:benachrichtigungen  ABSENT
+```
+
+Les trois inventees par moi. La vraie est **`state:notifv2`** (286 entrees).
+**« Pas trouve » n est pas « absent »** — et une sonde qui n a jamais rien
+rendu de non vide doit etre suspectee AVANT l application.
+
+### P-* de ce tick (I4)
+
+`P-TEST22-JAHRESWECHSEL` KW 53 `Mi 30.12.26` reste `abgelehnt` avec
+`anzahlAblehnungen: 2` ; notification `ln-eskalation:28.12-03.01.27|0|2` dans
+la boite du Teamleiter. `Fr 01.01.27` reste `geprueft · digital`.
