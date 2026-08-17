@@ -136,7 +136,8 @@ function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zu
       </div>
       <div className="kf-item-z">
         <span>⛽ {lKm(v.wert)}{v.quelle !== "fahrzeug" ? ` (${tt(v.quelle === "einstellung" ? "Einstellung" : "Standard")})` : ""}</span>
-        <span>👤 {f.mitarbeiterId ? ((ma && ma.name) || f.mitarbeiterId) : tt("niemand zugeordnet")}
+        {/* n°218 : un Mitarbeiter disparu se dit, il ne s'affiche pas en id nu. */}
+        <span>👤 {f.mitarbeiterId ? ((ma && ma.name) || f.mitarbeiterId + " · " + tt("nicht mehr vorhanden")) : tt("niemand zugeordnet")}
           {periode && periode.von ? ` · ${tt("seit")} ${tagLbl(periode.von)}` : ""}</span>
         {f.halterName&&<span>🔑 {tt("Halter")}: {f.halterName}</span>}
         {f.versicherungsnummer&&<span>🛡️ {tt("Versicherung")}: {f.versicherungsnummer}</span>}
@@ -384,7 +385,9 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, zuordnen, zuordnenPeriode
   const ma = (mitarbeiter || []).find((m) => m.id === f.mitarbeiterId) || null;
   const eintraege = historieVon(zuordnungen, f.id);
   const offene = eintraege.find((z) => !z.bis);
-  const maName = (ma && ma.name) || (offene && offene.mitarbeiterName) || f.mitarbeiterId;
+  // n°218 : l'id nu ne se montre qu'accompagne de « nicht mehr vorhanden ».
+  const maName = (ma && ma.name) || (offene && offene.mitarbeiterName)
+    || (f.mitarbeiterId ? f.mitarbeiterId + " · " + tt("nicht mehr vorhanden") : f.mitarbeiterId);
 
   // 289 : impossible d'affecter un conducteur à un véhicule au TÜV expiré
   // (interdiction de rouler). L'affectation VIDE (retrait) reste permise.
@@ -482,14 +485,14 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, zuordnen, zuordnenPeriode
             <div key={z.id} className="fp-hist-z">
               {editId === z.id
                 ? <>
-                    <b>{z.mitarbeiterName || z.mitarbeiterId}</b>
+                    <b>{z.mitarbeiterName || (z.mitarbeiterId + " · " + tt("nicht mehr vorhanden"))}</b>
                     <label className="lbl">{tt("Von")} <input className="inp" type="date" value={eVon} onChange={(e) => setEVon(e.target.value)} /></label>
                     <label className="lbl">{tt("Bis")} <input className="inp" type="date" value={eBis} onChange={(e) => setEBis(e.target.value)} /></label>
                     <button className="linkbtn" disabled={busy} onClick={() => editSpeichern(z)}>✓ {tt("Speichern")}</button>
                     <button className="linkbtn" onClick={() => setEditId(null)}>{tt("Abbrechen")}</button>
                   </>
                 : <>
-                    <b>{z.mitarbeiterName || z.mitarbeiterId}</b>
+                    <b>{z.mitarbeiterName || (z.mitarbeiterId + " · " + tt("nicht mehr vorhanden"))}</b>
                     <span>{z.bis ? `${tt("von")} ${tagLbl(z.von)} ${tt("bis")} ${tagLbl(z.bis)}` : `${tt("seit")} ${tagLbl(z.von)}`}</span>
                     {!z.bis && <span className="kf-chip gruen">{tt("aktiv")}</span>}
                     {/* Wortlaut 24.07 : nom + date de CELUI qui a attribué. */}

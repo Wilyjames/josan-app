@@ -232,6 +232,11 @@ export function laeuftAbListe(maDokumente, dokumentTypen, mitarbeiter, now = new
         status: dokumentStatus(d.ablaufAm, t && t.warnungTage, now),
         tage: tageBis(d.ablaufAm, now),
         maName: (maById.get(d.mitarbeiterId) || {}).name || d.mitarbeiterId,
+        // n°218 : le repli `|| mitarbeiterId` imprimait un id technique à un
+        // humain quand le Mitarbeiter a été supprimé. L'échec du lookup est
+        // un FAIT — il se dit (« nicht mehr vorhanden », comme la Baustelle
+        // disparue trois écrans plus loin), il ne se maquille pas en nom.
+        maFehlt: !!d.mitarbeiterId && !maById.has(d.mitarbeiterId),
       };
     })
     .filter((d) => d.status === "laeuft_ab" || d.status === "abgelaufen")
@@ -357,6 +362,9 @@ export function schulungenAngereichert(schulungen, mitarbeiter, now = new Date()
     .map((s) => ({
       ...s,
       maName: s.mitarbeiterId ? ((maById.get(s.mitarbeiterId) || {}).name || s.mitarbeiterId) : null,
+      // n°218 : mesure du 17.08 — la table affichait « 22zxqsj » pour une
+      // Schulung dont le Mitarbeiter (FINALTEST) a quitté les stammdaten.
+      maFehlt: !!s.mitarbeiterId && !maById.has(s.mitarbeiterId),
       status: s.ablaufAm ? dokumentStatus(s.ablaufAm, WARNUNG_STANDARD, now) : "unbefristet",
       tage: s.ablaufAm ? tageBis(s.ablaufAm, now) : null,
     }))

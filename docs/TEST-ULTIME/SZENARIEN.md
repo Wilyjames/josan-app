@@ -10740,3 +10740,69 @@ Docs `2f9b98bb` (P-TEST38-SCHEIN) et `5fd507b4` (Pruefungsschein) restent
 en etat avec `deletedAt` pose — invisibles, sans effet. Type
 `fd65c6cd` retire du register. Aucun objet actif ne survit a ce tick.
 
+
+---
+
+## TEST 39 — SCHULUNGEN, PSA ET MEDICAL · **OUVERT** — n°218 converti au 1er ecran
+
+### 1. Ecran Schulungen, premiere mesure -> **n°218**
+
+JOUE EN PRODUCTION, profil Administrator, table `AUSBILDUNG & SCHULUNGEN` :
+
+```
+THEMA « FINALTEST — Sicherheitsunterweisung » · MITARBEITER « 22zxqsj »
+```
+
+L id `22zxqsj` (FINALTEST-MA-01, retire des stammdaten apres l ancienne
+campagne — verifie : ABSENT des 69 actuels) s affichait TEL QUEL. Un
+identifiant technique imprime a un humain, sans un mot.
+
+**FAMILLE (ii) — une valeur que personne ne lit** : l echec du lookup est
+DETECTE (la branche `|| mitarbeiterId` elle-meme) et converti en silence.
+La regle maison etait a trois lignes : la Baustelle disparue de la table
+Kosten porte « nicht mehr vorhanden » (rameau Baustelle) — le rameau
+Mitarbeiter, non.
+
+### 2. Correctif + BALAYAGE — huit sites, une seule langue
+
+La logique porte le FAIT (`maFehlt` dans `schulungenAngereichert` ET
+`laeuftAbListe`), les ecrans le DISENT : `<id> · nicht mehr vorhanden`
+(id garde pour la tracabilite, chaine DEJA traduite ×5 — aucune nouvelle).
+Sites balayes (motif greppe : repli d affichage `|| x.mitarbeiterId`) :
+
+```
+verwaltung/logic.js            : schulungenAngereichert + laeuftAbListe (maFehlt)
+VerwaltungBereich.jsx          : table Schulungen · affichage baldAb · notification
+                                 dokument_ablauf (cloche) · table Kosten rameau MA ·
+                                 docs medicaux (liste) · journal des acces DSGVO
+FuhrparkBereich.jsx            : carte vehicule · fiche (maName) · historique ×2
+```
+
+Hors famille (verifie, pas touche) : fuhrpark/repository.js:461 (logique
+d affectation) · lohn/pruefassistent.js:44 (matching, pas affichage).
+
+### 3. Banc n218 (10 tests, UNIT + KETTE) · rouge-avant **9/10 contre `c849a26`**
+
+UNIT : maFehlt vrai/faux/absent (Gruppenschulung) sur les deux fonctions.
+KETTE : les huit sites consomment le fait (source, commentaires retires),
+la cloche aussi, et la chaine i18n comptee ×5. Seul le test i18n passait
+avant — la chaine preexistait. Suite complete : **476 fichiers, 7492
+tests, verts**.
+
+### 4. RE-MESURE en production, chunk `index-DafR0AhY.js`
+
+```
+table Schulungen : « 22zxqsj · nicht mehr vorhanden » — le trou se dit
+voisin TEST 38   : radars (0) + (0), intacts
+console          : 0 erreur
+```
+
+### RESTE A JOUER (cursor du TEST 39)
+
+· Schulungen : echeance + rappel (NB : l enrichissement lit `s.ablaufAm`
+  que le FORMULAIRE ne saisit pas — verifier si le rappel a un declencheur)
+· PSA & Kleidung : attribution, commande, livraison, stock, couts ->
+  statistique
+· Medizinische Unterlagen : confidentialite stricte — qui voit quoi
+  (l acces logge DSGVO est cable, le QUI-VOIT-QUOI par profil reste a jouer)
+

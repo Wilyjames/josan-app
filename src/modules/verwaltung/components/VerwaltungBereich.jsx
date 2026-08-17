@@ -75,8 +75,8 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen }) {
           prioritaet: weg ? "hoch" : "wichtig", id: `dok-ablauf:${d.id}:${d.ablaufAm || ""}`,
           titel: weg ? tt("Dokument ABGELAUFEN") : tt("Dokument läuft ab"),
           text: weg
-            ? `${d.maName || ""} · ${d.typName || ""} — ${tt("seit")} ${d.ablaufAm || "?"} ${tt("abgelaufen")} — ${tt("nicht mehr planbar")}`
-            : `${d.maName || ""} · ${d.typName || ""} — ${tt("bis")} ${d.ablaufAm || "?"} (${d.tage} ${tt("Tage")})`,
+            ? `${d.maName || ""}${d.maFehlt ? " (" + tt("nicht mehr vorhanden") + ")" : ""} · ${d.typName || ""} — ${tt("seit")} ${d.ablaufAm || "?"} ${tt("abgelaufen")} — ${tt("nicht mehr planbar")}`
+            : `${d.maName || ""}${d.maFehlt ? " (" + tt("nicht mehr vorhanden") + ")" : ""} · ${d.typName || ""} — ${tt("bis")} ${d.ablaufAm || "?"} (${d.tage} ${tt("Tage")})`,
           ziel: { view: "dokumente" } }).catch(() => {});
       });
   }, [vw.maDokumente, vw.dokumentTypen, mitarbeiter]);
@@ -119,7 +119,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen }) {
                     <b className="kf-item-t">{istMedizinisch(d.kategorie) ? "🔒 " : "📄 "}{d.typName}</b>
                     <StatusChip status={d.status} tage={d.tage} />
                   </div>
-                  <div className="kf-item-z"><span>👤 {d.maName}</span><span>📅 {tt("bis")} {tag(d.ablaufAm)}</span></div>
+                  <div className="kf-item-z"><span>👤 {d.maName}{d.maFehlt ? " · " + tt("nicht mehr vorhanden") : ""}</span><span>📅 {tt("bis")} {tag(d.ablaufAm)}</span></div>
                 </div>
               ))}
             </div>
@@ -568,7 +568,8 @@ function SchulungenTab({ vw, mitarbeiter, toast }) {
                 return (
                 <tr key={s.id}>
                   <td className="b">🎓 {s.thema}{s.notiz ? <span className="kf-item-g"> · {s.notiz}</span> : ""}</td>
-                  <td>{s.maName || tt("alle")}</td>
+                  {/* n°218 : un id sans nom se dit — comme la Baustelle disparue. */}
+                  <td>{s.maName ? s.maName + (s.maFehlt ? " · " + tt("nicht mehr vorhanden") : "") : tt("alle")}</td>
                   <td>{tag(von)} – {tag(bis)}</td>
                   <td><span className={"kf-chip " + (phase === tt("läuft — MA nicht planbar") ? "orange" : "grau")}>{phase}</span></td>
                   <td className="r">{euro(s.kosten)}</td>
@@ -934,7 +935,8 @@ function KostenTab({ vw, mitarbeiter, toast, baustellen = [] }) {
                 <tr key={p.id}>
                   <td className="b">{tt(kostenLabel(p))}</td>
                   <td>{p.bezeichnung || "—"}</td>
-                  <td>{p.fahrzeugId ? "🚗 " + fahrzeugName(p.fahrzeugId) : p.baustelle ? <span className={!baustellen.includes(p.baustelle)?"neg":""}>🏗 {p.baustelle}{!baustellen.includes(p.baustelle)?" · "+tt("nicht mehr vorhanden"):""}</span> : p.mitarbeiterId ? "👤 " + ((mitarbeiter.find((m) => m.id === p.mitarbeiterId) || {}).name || p.mitarbeiterId) : tt("global")}</td>
+                  {/* n°218 : le rameau MA suit la même règle que le rameau Baustelle. */}
+                  <td>{p.fahrzeugId ? "🚗 " + fahrzeugName(p.fahrzeugId) : p.baustelle ? <span className={!baustellen.includes(p.baustelle)?"neg":""}>🏗 {p.baustelle}{!baustellen.includes(p.baustelle)?" · "+tt("nicht mehr vorhanden"):""}</span> : p.mitarbeiterId ? "👤 " + (((mitarbeiter.find((m) => m.id === p.mitarbeiterId) || {}).name) || p.mitarbeiterId + " · " + tt("nicht mehr vorhanden")) : tt("global")}</td>
                   <td>{tt(verteilungLabel(p.verteilungsregel))}</td>
                   <td>{tag(p.datum)}</td>
                   <td className="r b">{euro(p.betrag)}</td>
@@ -962,7 +964,9 @@ function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
     const typById = new Map(vw.dokumentTypen.map((t) => [t.id, t]));
     return vw.maDokumente
       .filter((d) => !d.deletedAt && istMedizinisch((typById.get(d.typId) || {}).kategorie))
-      .map((d) => ({ ...d, typName: (typById.get(d.typId) || {}).name || "?", maName: medById.get(d.mitarbeiterId) || d.mitarbeiterId }));
+      .map((d) => ({ ...d, typName: (typById.get(d.typId) || {}).name || "?",
+        maName: medById.get(d.mitarbeiterId) || d.mitarbeiterId,
+        maFehlt: !!d.mitarbeiterId && !medById.has(d.mitarbeiterId) }));
   }, [vw.maDokumente, vw.dokumentTypen, medById]);
 
   const oeffnen = async (d) => {
@@ -1044,7 +1048,7 @@ function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
                 <div key={d.id} className={"kf-item"}>
                   <div className="kf-item-h">
                     <b className="kf-item-t">🔒 {d.typName}</b>
-                    <span className="kf-chip grau">👤 {d.maName}</span>
+                    <span className="kf-chip grau">👤 {d.maName}{d.maFehlt ? " · " + tt("nicht mehr vorhanden") : ""}</span>
                     {d.ablaufAm && <span className="kf-chip blau">⏳ {tag(d.ablaufAm)}</span>}
                     <span className="grow" />
                     <button className="btn-ghost sm no-print" onClick={() => oeffnen(d)}>🔓 {tt("Öffnen (protokolliert)")}</button>
@@ -1078,7 +1082,7 @@ function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
                 {vw.medizinischZugriffe.map((z) => (
                   <tr key={z.id}>
                     <td>{new Date(z.ts).toLocaleString(activeLocale())}</td>
-                    <td>{medById.get(z.mitarbeiterId) || z.mitarbeiterId}</td>
+                    <td>{medById.get(z.mitarbeiterId) || (z.mitarbeiterId + " · " + tt("nicht mehr vorhanden"))}</td>
                     <td>{z.akteur}</td>
                   </tr>
                 ))}
