@@ -88,6 +88,16 @@ describe("n210 — UNIT : toute decision sur un LN laisse une ligne", () => {
     expect(corps).toMatch(/ref:\s*lnKey\(week\.tag,\s*r\.bi,\s*r\.d\)/);
   });
 
+  it("la trace part dans le domaine QUE LA VUE LIT — sinon elle est ecrite pour personne", () => {
+    // La premiere version de ce correctif ecrivait bien l evenement, en
+    // `domaene:"app"` : `verlaufListe(domaene)` filtre sur
+    // `e.domaene === domaene` et l ecran du LN demande "ln". La ligne
+    // existait dans le KV et n apparaissait nulle part. Un declencheur qui
+    // depose hors de portee ne repare rien.
+    const corps = corpsDe(src, "lnLog");
+    expect(corps).toMatch(/domaene:\s*"ln"/);
+  });
+
   it("une panne du journal ne fait pas echouer la decision", () => {
     // Une trace best-effort qui REMONTE son erreur casserait le refus lui-meme.
     // Elle doit etre attrapee — et dite en console, jamais avalee en silence.
@@ -132,5 +142,18 @@ describe("n210 — KETTE : le vocabulaire du legacy est celui que le Verlauf sai
     const src = sansCommentaires(join("modules", "ln", "managementRepository.js"));
     expect(src).toMatch(/aktion:\s*"ln_akzeptiert"/);
     expect(src).toMatch(/aktion:\s*"ln_abgelehnt"/);
+  });
+
+  it("le domaine choisi par le legacy est celui que le module injecte", () => {
+    // Sens 2 bis — le legacy appelle la lib BRUTE, le module l enveloppe.
+    // Les deux doivent atterrir dans le meme domaine, sinon l ecran du LN ne
+    // montre que la moitie des decisions prises sur les memes Nachweise.
+    const mod = sansCommentaires(join("modules", "ln", "managementRepository.js"));
+    const enveloppe = mod.match(/logEreignisLib\(\{\s*domaene:\s*"([a-z]+)"/);
+    expect(enveloppe, "l enveloppe du module a change de forme").toBeTruthy();
+
+    const leg = sansCommentaires(join("legacy", "App.jsx"));
+    const corps = corpsDe(leg, "lnLog");
+    expect(corps).toMatch(new RegExp(`domaene:\\s*"${enveloppe[1]}"`));
   });
 });

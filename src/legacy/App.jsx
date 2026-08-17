@@ -5546,7 +5546,14 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
   // `ln_erhalten`) et sa forme d appel : meme `ref`, meme `details`.
   const lnLog=(r,aktion,grund)=>{
     try{
-      logEreignis({aktion,ref:lnKey(week.tag,r.bi,r.d),
+      // LE DOMAINE N EST PAS UN DETAIL — il DECIDE qui verra la ligne.
+      // `verlaufListe(domaene)` filtre sur `e.domaene === domaene`, et la vue
+      // du LN demande "ln". Le module y arrive parce qu il enveloppe la lib
+      // (`managementRepository.js:53` injecte `domaene:"ln"`) ; ici on appelle
+      // la version BRUTE, qui retombe sur "app". Premiere version de ce
+      // correctif : l evenement etait bien ecrit — et invisible. Le
+      // declencheur ne suffit pas si la valeur atterrit hors de portee.
+      logEreignis({aktion,domaene:"ln",ref:lnKey(week.tag,r.bi,r.d),
         ...(grund?{grund}:{}),
         details:{baustelle:r.title||null,wer:(r.rec&&r.rec.wer)||r.sak||null,
           tag:r.dd||null,quelle:"wochentabelle"}})
