@@ -3,6 +3,7 @@
 | unité/sonde | fingerprint identique ? | résultat 1 | résultat 2 | divergences | hypothèses | état | défaut |
 |---|---|---|---|---|---|---|---|
 | `npx vitest run` (suite complète) — `n163`, `n171` et un 3ᵉ fichier i18n | oui, même commit | 17.08 · 7 tests FAIL, tous « Test timed out in 5000ms » | mêmes fichiers seuls : 21 tests PASS en 1,56 s | uniquement sous charge parallèle (`import 1053 s` cumulé sur la passe rouge) | ces bancs re-parsent `App.jsx` (≈ 2 Mo) ; sous 480 fichiers concurrents le budget de 5 s est dépassé. **Artefact d'instrument, pas défaut applicatif** | `EXPLIQUÉ` — pas d'investigation ouverte | — |
+| même famille, tick T45-D (17.08) — `n147-storno`, `interaktion.cloche-tous-profils`, `sollist.f01-komplett`, `design.schrift-einheitlich` | oui, même commit | suite complète : 4 FAIL, tous « timed out in 5000ms » (`import 1711 s` cumulé) | mêmes 4 fichiers seuls : **105/105 PASS** en quelques secondes | uniquement sous charge parallèle ; d'autres FICHIERS que la 1ʳᵉ occurrence, même STRUCTURE (scans lourds de src/App.jsx) | même explication d'instrument ; la liste complète des FAIL a été relue — AUCUN vrai échec caché parmi les timeouts cette fois | `EXPLIQUÉ` — même ligne de famille, pas d'investigation ouverte | — |
 
 **⚠ CE QUE CE TIMEOUT A FAILLI CACHER (17.08).** La passe rouge affichait
 `3 failed | 477 passed`. Les trois fichiers étaient des timeouts — donc « rien

@@ -66,7 +66,7 @@ nommés sont corrigés/re-mesurés, les réserves sont écrites avec leur motif.
 | 42 | **CLOS** (zéro défaut) | — | — |
 | 43 | **CLOS** (zéro défaut) ⟵ *ligne ajoutée le 17.08* | — | — |
 | 44 | **CLOS** (PASS-JOUÉ, zéro défaut) | — | note de périmètre : effet paie joué sur 2 codes (100 SI + contrôle 425), les 11 autres par mécanisme unique + 13 emplacements vérifiés |
-| 45 | **OUVERT** — 4 natures jouées, n223+n224 corrigés/re-mesurés (3 surfaces à 1143,00 €), reste n225 | n223 ✔, n224 ✔, **n225 OUVERT** (Verlauf module+legacy sans catégories payées) | écart URLAUB décoché des 7 contrats non-Vollzeit : pré-existant, constaté, pas touché |
+| 45 | **CLOS** (PASS-JOUÉ) ⟵ *n225 corrigé/re-mesuré le 17.08 : Verlauf = Lohn-Monat = 855,00 €* | n223 ✔, n224 ✔, n225 ✔ | écart URLAUB décoché des 7 contrats non-Vollzeit : pré-existant, constaté, pas touché |
 | 46..100 | *non entamés* | | |
 
 **CE QUE CETTE TABLE A TROUVÉ.** La campagne se croyait au TEST 43. Elle est en
@@ -11753,3 +11753,121 @@ férié travaillé ne paie jamais double ; pas de ligne DATEV à 0 €) · TIME
 · SINGLE_SOURCE (kategorienLohn = seule autorité « quelles heures de
 catégorie se paient » ; KATEGORIE_LOHNART = seule table des Lohnarts,
 module + legacy). Captures locales : docs/AUTOPILOT/local/t45-*.png.
+
+---
+
+## TEST 45 — CLÔTURE · DÉFAUT n225 corrigé, joué, re-mesuré (17.08.2026, tick D)
+
+**DÉFAUT n225 — les surfaces VERLAUF ignoraient les catégories payées
+(famille ii, même forme que n224).** Nommé au tick précédent, corrigé ici.
+Le Lohn-Monat disait 1143,00 € pendant que le Mitarbeiter-Verlauf du MÊME
+mois disait 135,00 € — module (`maVerlauf`/`csvVerlauf`) ET legacy
+(`maWochen`). L'argent des journées UP/Krank/Urlaub/Feiertag n'existait
+sur aucune surface Verlauf.
+
+**CORRECTIF (un moteur, un pont, une clé).**
+- `nachweis.js#kategorienVerlauf` (NEUF) : découvre les MOIS où un MA peut
+  porter des journées (Anträge genehmigt, Schulungen, Büro geprüft, liste
+  🎌) puis appelle mois par mois le SEUL pont `kategorienAusDaten` (n223).
+  Les filtres de découverte MIROITENT les siens : un mois exploré en trop
+  rend une liste vide, jamais une journée fausse. Büro reste absent chez
+  les appelants Lohn (n°143 : paie séparée).
+- `logic.js#maVerlauf` : paramètre `kategorien` ; chaque journée rejoint
+  SA période par la MÊME clé que les Einsätze (`periodenKey` sur
+  `k.datum`, minuit LOCAL — piège UTC de dates.js évité) ; moteur
+  `lib/lohn.js#kategorienLohn` ; même critère de création de ligne que
+  `berechneLohnMonat` (les heures non payées documentent, 0 €) ; la
+  retenue (`abzuegeJeKey`) s'applique aussi aux périodes créées par les
+  seules catégories.
+- `csvVerlauf` : colonne `AbwesenheitBezahlt`, même place que `csvMonat`.
+- Écran VerlaufTab : colonne « Abw. bez. » (clé i18n du n224, déjà ×6
+  langues — zéro clé neuve), hint réutilisé « Bezahlte Abwesenheiten … » ;
+  mêmes queryKeys que MonatTab (un seul fetch).
+- PDF Übersicht (`export.js#mitarbeiterVerlaufDokument`) : même colonne.
+- Legacy `maWochen` : mêmes pont+moteur ; la journée rejoint la semaine du
+  planning qui la CONTIENT, sinon le tag canonique `weekTagFor` ; puce
+  « Abw. bez. » (n224) ; les semaines se lisent désormais en ordre
+  chronologique (une semaine de pures catégories arrivait sinon en queue).
+  DÉCISION : le sous-titre « Alle Wochen, in denen der Mitarbeiter
+  gearbeitet hat » reste — la puce dit ce qui est payé sans travail ;
+  MOTIF : moindre geste, la colonne s'explique seule.
+
+**BALAYAGE FAMILLE (même forme : une porte de paie qui ne lit pas les
+catégories).**
+- `printLohnabrechnung` (legacy « Lohnabrechnung als PDF ») : CORRIGÉ au
+  même commit — il refusait même le document d'un mois entièrement payé en
+  Krank (« Keine Einsätze ») et son « Brutto gesamt » contredisait l'écran.
+  La boîte ABRECHNUNG énumère désormais chaque catégorie payée (heures ×
+  Grundlohn nu) et le Brutto gesamt redevient la somme de ce qu'elle
+  énumère ; le tableau reste par Einsatz. Le mois 100 % Krank reçoit sa
+  fiche (leçon n°143).
+- `buildGeld` (Statistiker/Gewinn-Cockpit) : PAS touché. DÉCISION : il
+  attribue le coût aux BAUSTELLEN ; une journée Krank n'a pas de chantier ;
+  l'y forcer fausserait la marge par chantier. MOTIF : concept distinct
+  (coût imputable au chantier ≠ coût personnel total), documenté au
+  DATA-LINEAGE — pas un même-fait à unifier.
+- `maMonatDetail` / legacy « IM DETAIL » : intacts — titrés « JEDER
+  EINSATZ », par Einsatz, le mois complet vit une ligne au-dessus.
+
+**BANC n225** `src/modules/lohn/__tests__/n225-der-verlauf-ignorierte-die-
+bezahlten-kategorien.test.js` — deux étages. UNIT : groupage mois
+(135+864 = 999,00 € — les chiffres mêmes du constat n224), groupage
+semaine (KW32 Einsatz · KW33 Krank 432 · KW34 Feiertag 144 · KW35 Urlaub
+288), samedi 🎌 sans journée, Teilzeit documenté 0 €, CSV
+(entête + 864.00 + Somme). KETTE : AMONT le vrai pont découvre septembre
+depuis une Schulung sans Einsatz (leçon n°143 au Verlauf) et un Einsatz LE
+JOUR du férié éteint la journée (n223, pas d'argent double) ; AVAL
+`maVerlauf` et `berechneLohnMonat` rendent LE MÊME Brutto au centime, et
+la retenue s'applique à une période de pures catégories.
+
+**PIPELINE.** eslint 0 erreur · vitest : suite complète 7542 verts + 4
+timeouts 5000 ms (n147, cloche-tous-profils, sollist.f01,
+design.schrift) — TOUS des scans lourds re-parsant App.jsx sous charge,
+même famille EXPLIQUÉE de FLAKY.md ; rejoués seuls : **105/105 verts en
+quelques secondes**, et la liste complète des FAIL a été relue (leçon du
+17.08 : aucun vrai échec caché parmi les timeouts) · build + deploy ·
+chunk NEUF `index-ChI6apXO.js` lu dans le DOM.
+
+**RE-MESURE (build ChI6apXO, sonde minimale T14-MA-B : Vertrag Vollzeit +
+Std 18, posée à l'écran Stundenlöhne puis RETIRÉE).**
+- Mitarbeiter-Verlauf (module), Monat : `August 2026 · 1 Einsatz · 7:30 ·
+  Grundlohn 135,00 € · Abw. bez. 720,00 € · Brutto 855,00 €`. Les mois
+  SANS Einsatz existent : Januar 144 · April 288 · Mai 432 · Dezember 144
+  (fériés 🎌 Werktag × 8 h × 18 — Feiertagsvergütung n°104/n223, même
+  moteur que le Lohn-Monat). Somme 1863,00 €.
+- Lohn-Monat (module, voisin n224 re-joué) : `T14-MA-B · 🤒 3 Krank · 🏖 2
+  Urlaub · Abw. bez. 720,00 € · 7:30 · Grundlohn 135,00 € · Brutto
+  855,00 €`. **855,00 = 855,00 — la charnière tient aux deux bouts** (le
+  135 vs 1143 d'avant-correctif ne peut pas revenir).
+- Verlauf par Woche : KW34 = 135,00 € (Einsatz) · KW35 = 720,00 € (les 5
+  journées) · fériés en semaines propres (7 × 144,00 €) · Somme 1863,00 €
+  = la vue Monat — chaque jour a UNE période (TIME).
+- Legacy maWochen : `17.08-23.08.26 · 1 · 7:30 · 135,00 €` et
+  `24.08-30.08.26 · Abw. bez. 720,00 € · 720,00 €`, semaines en ordre
+  calendaire — module et legacy racontent la même distribution.
+- Somme du Lohn-Monat suivie à l'euro : 88,00 → 943,00 (= 88 + 855) →
+  **88,00** après restauration (Vertrag « — kein Vertrag — », Std vide,
+  vérifié `input.value`). Sol re-mesuré : `T14-MA-B · 1× ohne Satz · 🤒 3
+  Krank · 🏖 2 Urlaub · 7:30 · 0,00 €`. Zéro erreur console.
+- Constat de sol (nouveau, documenté) : le Verlauf de T14-MA-B montre
+  désormais les mois de fériés à 0,00 € (heures documentées, non payées
+  sans contrat) — miroir exact des puces « FEIERTAG · 0,00 € » du
+  Lohn-Monat, voulu par n°104.
+
+Captures locales : `docs/AUTOPILOT/local/t45-d1-verlauf-monat-855.png` ·
+`t45-d2-lohnmonat-855-accord.png` · `t45-d3-verlauf-woche-720.png` ·
+`t45-d4-legacy-mawochen-720.png` · `t45-d5-sol-restaure-88.png` (dossier
+local non versionné, précédent T44) ; les lectures DOM sont citées
+ci-dessus verbatim et font foi.
+
+**INVARIANTS.** MONEY : Verlauf = Lohn-Monat au centime, Somme = somme des
+lignes (1863), l'euro suivi 88→943→88. TIME : semaine et mois donnent le
+même total — chaque journée une seule période. SINGLE_SOURCE :
+kategorienLohn reste l'unique autorité, désormais lue par TOUTES les
+surfaces (Nachweis, Lohn-Monat ×2, DATEV ×2, CSV ×3, Verlauf ×2,
+Lohnabrechnung PDF, PDF Übersicht).
+
+**TEST 45 : CLOS.** Les quatre natures (UP/Krank/Urlaub/Feiertag) calculent
+individuellement et en cumul du mois, sur toutes les surfaces de paie.
+Défauts : n223 ✔ · n224 ✔ · n225 ✔. Réserve maintenue : écart URLAUB
+décoché des 7 contrats non-Vollzeit (pré-existant, constaté, pas touché).

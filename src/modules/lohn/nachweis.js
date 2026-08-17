@@ -570,6 +570,60 @@ export function kategorienAusDaten({ monat, ma, antraege = [], schulungen = [], 
 }
 
 // ============================================================
+//  17.08 · DÉFAUT n°225 — LES SURFACES VERLAUF IGNORAIENT LES CATÉGORIES.
+//
+//  Mesuré en production (T14-MA-B, 2026-08) : le Lohn-Monat disait
+//  1143,00 € — le Mitarbeiter-Verlauf du MÊME mois, 135,00 €. Les Verlauf-
+//  surfaces (module et legacy) ne sommaient que les Einsätze ; les journées
+//  UP/Krank/Urlaub/Feiertag payées n'y existaient pas. Même famille (ii)
+//  que le n°224 : une valeur que cette porte-là ne lisait pas.
+//
+//  Ce helper ne DÉCOUVRE que les MOIS où ce Mitarbeiter peut porter des
+//  journées de catégorie — l'ÉCRIVAIN reste le SEUL pont
+//  `kategorienAusDaten` (n°223), appelé mois par mois. Les filtres de
+//  découverte MIROITENT les siens (genehmigt / mitarbeiterId / geprueft) :
+//  un mois exploré en trop rend une liste vide, jamais une journée fausse.
+// ============================================================
+/** Toutes les journées de catégorie d'UN Mitarbeiter, tous mois confondus —
+ *  la base des Verlauf-surfaces. Même signature de sources que
+ *  `kategorienAusDaten` ; `buero` reste ABSENT chez les appelants Lohn
+ *  (n°143 : le Büro a sa propre paie). */
+export function kategorienVerlauf({ ma, antraege = [], schulungen = [], buero = [],
+  stundenProTag = 8, feiertage = [], einsaetze = [] }) {
+  const monate = new Set();
+  const span = (von, bis) => {
+    let k = String(von || "").slice(0, 7);
+    const ende = String(bis || von || "").slice(0, 7);
+    if (!/^\d{4}-\d{2}$/.test(k)) return;
+    const fin = /^\d{4}-\d{2}$/.test(ende) && ende >= k ? ende : k;
+    for (let i = 0; k <= fin && i < 1200; i++) { // garde-fou : 100 ans
+      monate.add(k);
+      let [y, m] = k.split("-").map(Number);
+      m += 1; if (m > 12) { m = 1; y += 1; }
+      k = `${y}-${String(m).padStart(2, "0")}`;
+    }
+  };
+  for (const b of buero || []) {
+    if (b && b.maId === (ma && ma.id) && b.geprueft) span(b.datum, b.datum);
+  }
+  for (const a of antraege || []) {
+    if (!a || a.status !== "genehmigt" || a.name !== (ma && ma.name)) continue;
+    if (a.typ !== "krank" && a.typ !== "urlaub") continue;
+    span(a.von, a.bis);
+  }
+  for (const s of schulungen || []) {
+    if (s && s.mitarbeiterId === (ma && ma.id)) span(s.von, s.bis);
+  }
+  for (const f of feiertage || []) span(String(f || ""), String(f || ""));
+  const out = [];
+  for (const monat of [...monate].sort()) {
+    out.push(...kategorienAusDaten({ monat, ma, antraege, schulungen, buero,
+      stundenProTag, feiertage, einsaetze }));
+  }
+  return out;
+}
+
+// ============================================================
 //  12.08 · DÉFAUT n°111 — UN JOUR PAYÉ DEUX FOIS.
 //
 //  S-017 : « Krank pendant un Urlaub déjà approuvé — quelle règle de paie

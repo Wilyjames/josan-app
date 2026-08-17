@@ -21,7 +21,7 @@ function zuschlaegeText(L) {
 /** Baut das vollstaendige Premium-PDF-Modell fuer genau einen Mitarbeiter. */
 export function mitarbeiterVerlaufDokument({ name, periode, verlauf, detail, konfig }) {
   const schichten = Array.isArray(detail) ? detail : [];
-  const summe = verlauf?.summe || { n: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0 };
+  const summe = verlauf?.summe || { n: 0, netMin: 0, grund: 0, zuschlagSum: 0, katBetrag: 0, brutto: 0 };
   const erste = schichten[0]?.date;
   const letzte = schichten[schichten.length - 1]?.date;
   const zeitraum = erste && letzte ? `${dateLabel(erste)} - ${dateLabel(letzte)}` : leer;
@@ -46,12 +46,14 @@ export function mitarbeiterVerlaufDokument({ name, periode, verlauf, detail, kon
       ]),
       tabelleBlock({
         titel: tt("MITARBEITER-VERLAUF"),
-        kopf: [tt("Zeitraum"), tt("Einsätze"), tt("Netto h"), tt("Grundlohn"), tt("Zuschläge"), tt("Gesamt")],
-        ausrichtung: ["l", "r", "r", "r", "r", "r"],
+        // n°225 : la colonne « Abw. bez. » (catégories payées, Grundlohn nu) —
+        // sans elle, Grundlohn + Zuschläge n'expliquait plus le Gesamt.
+        kopf: [tt("Zeitraum"), tt("Einsätze"), tt("Netto h"), tt("Grundlohn"), tt("Zuschläge"), tt("Abw. bez."), tt("Gesamt")],
+        ausrichtung: ["l", "r", "r", "r", "r", "r", "r"],
         zeilen: (verlauf?.rows || []).map((g) => [
-          g.titel, g.n, exStundenDez(g.netMin), exEuro(g.grund), exEuro(g.zuschlagSum), exEuro(g.brutto),
+          g.titel, g.n, exStundenDez(g.netMin), exEuro(g.grund), exEuro(g.zuschlagSum), exEuro(g.katBetrag || 0), exEuro(g.brutto),
         ]),
-        summe: [tt("Summe"), summe.n, exStundenDez(summe.netMin), exEuro(summe.grund), exEuro(summe.zuschlagSum), exEuro(summe.brutto)],
+        summe: [tt("Summe"), summe.n, exStundenDez(summe.netMin), exEuro(summe.grund), exEuro(summe.zuschlagSum), exEuro(summe.katBetrag || 0), exEuro(summe.brutto)],
       }),
       tabelleBlock({
         titel: tt("Schichten"),

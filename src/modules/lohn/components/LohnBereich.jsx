@@ -23,7 +23,7 @@ import { dateLabel, monthKey, monthLabel, dayDate, DAYS_S } from "../../../lib/d
 import { allEinsaetze, FUNKTIONEN } from "../../../lib/woche.js";
 import { setPausenregel, maByName, ZUSCHLAG_DEF } from "../../../lib/lohn.js";
 import { sGet } from "../../../lib/storage.js";
-import { kategorienAusDaten, nachweisReihe } from "../nachweis.js";
+import { kategorienAusDaten, kategorienVerlauf, nachweisReihe } from "../nachweis.js";
 // n°71 : les jours Büro validés nourrissent aussi le PDF du Verlaufs (Bloc 29).
 import { bueroRepository } from "../buero.js";
 import { CONF_KEY, CONF2_KEY } from "../../bestaetigung/repository.js";
@@ -502,9 +502,24 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
     };
   }, [vq.data, kfz.liste, name]);
 
+  // n°225 : les catégories du Mitarbeiter — MÊMES sources que le Lohn-Monat
+  // (kategorienAusDaten, via kategorienVerlauf qui découvre les mois), Büro
+  // exclu (n°143 : paie séparée). Mêmes queryKeys que MonatTab → un seul
+  // fetch, un seul cache. Sans elles, cet onglet disait 135,00 € quand le
+  // Lohn-Monat du même mois payait 1143,00 €.
+  const vwQ = useQuery({ queryKey: ["verwaltung", "lohnsperre"], queryFn: () => verwaltungRepository.uebersicht() });
+  const antraegeQ = useQuery({ queryKey: ["antraege", "lohn"], queryFn: () => sGet("state:antraege", []) });
+  const kategorien = useMemo(() => {
+    const ma = maByName(sd, name);
+    if (!ma) return [];
+    return kategorienVerlauf({ ma, antraege: antraegeQ.data || [],
+      schulungen: (vwQ.data && vwQ.data.schulungen) || [],
+      feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze });
+  }, [antraegeQ.data, vwQ.data, sd, name, einsaetze]);
+
   const verlauf = useMemo(
-    () => maVerlauf({ einsaetze, sd, konfig, ist, name, periode, statusMap, abzuegeJeKey }),
-    [einsaetze, sd, konfig, ist, name, periode, statusMap, abzuegeJeKey]
+    () => maVerlauf({ einsaetze, sd, konfig, ist, name, periode, statusMap, abzuegeJeKey, kategorien }),
+    [einsaetze, sd, konfig, ist, name, periode, statusMap, abzuegeJeKey, kategorien]
   );
   const detail = useMemo(
     () => maMonatDetail({ einsaetze, sd, konfig, ist, name, monat: monthKey(anker), statusMap }),
@@ -566,6 +581,8 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
         <div className="sec-b">
           <PeriodSwitch periode={periode} setPeriode={setPeriode} anker={anker} setAnker={setAnker} />
           <div className="hint">{tt("Basis für den Export (Tag / Woche / Monat) — aufbereitet für den Steuerberater.")}</div>
+          {/* n°225 : la règle de la colonne, dite avec la clé du n°224. */}
+          <div className="hint">{tt("Bezahlte Abwesenheiten (Urlaub, Krank, UP, Feiertag) zählen im Brutto — nackter Grundlohn, ohne Zuschläge.")}</div>
           {!verlauf.rows.length && <div className="hint">{tt("Keine Einsätze für diesen Mitarbeiter.")}</div>}
           {!!verlauf.rows.length && (
             <div className="tbl-wrap">
@@ -573,7 +590,11 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
                 <thead><tr>
                   <th>{tt("Zeitraum")}</th><th className="r">{tt("Einsätze")}</th>
                   <th className="r">{tt("Netto h")}</th><th className="r">{tt("Grundlohn")}</th>
-                  <th className="r">{tt("Zuschläge")}</th><th className="r">{tt("Brutto €")}</th>
+                  {/* n°225 : l'argent des absences payées est nommé — il
+                      explique l'écart entre Grundlohn+Zuschläge et Brutto de
+                      la même ligne (même colonne que le CSV, n°224). */}
+                  <th className="r">{tt("Zuschläge")}</th><th className="r">{tt("Abw. bez.")}</th>
+                  <th className="r">{tt("Brutto €")}</th>
                   {/* 11.08 (Wilfrid) : « on doit voir le montant SANS Abzüge,
                       après le montant AVEC Abzüge » — et « ça doit être dans
                       Lohn », pas au Protokoll global. Ici, à côté des heures
@@ -589,6 +610,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
                       <td className="r tnum">{fmtH(g.netMin)}</td>
                       <td className="r tnum">{eur(g.grund)}</td>
                       <td className="r tnum">{g.zuschlagSum ? eur(g.zuschlagSum) : "–"}</td>
+                      <td className="r tnum">{g.katBetrag ? eur(g.katBetrag) : "–"}</td>
                       <td className="r tnum b">{eur(g.brutto)}</td>
                       <td className="r tnum">{g.abzuege ? minus(eur(-g.abzuege)) : "–"}</td>
                       {/* Un versement NÉGATIF est arithmétiquement juste et
@@ -611,6 +633,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
                     <td className="r"><b>{fmtH(verlauf.summe.netMin)}</b></td>
                     <td className="r"><b>{eur(verlauf.summe.grund)}</b></td>
                     <td className="r"><b>{verlauf.summe.zuschlagSum ? eur(verlauf.summe.zuschlagSum) : "–"}</b></td>
+                    <td className="r"><b>{verlauf.summe.katBetrag ? eur(verlauf.summe.katBetrag) : "–"}</b></td>
                     <td className="r"><b>{eur(verlauf.summe.brutto)}</b></td>
                     <td className="r"><b>{verlauf.summe.abzuege ? minus(eur(-verlauf.summe.abzuege)) : "–"}</b></td>
                     <td className={"r" + (verlauf.summe.auszahlung < 0 ? " red" : "")}>

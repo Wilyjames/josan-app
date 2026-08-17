@@ -258,7 +258,7 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
  *  fonction reste pure et n'invente rien. Rien de fourni → aucune retenue, et
  *  `auszahlung` vaut le Brutto. */
 export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode = "monat",
-  statusMap = null, abzuegeJeKey = null } = {}) {
+  statusMap = null, abzuegeJeKey = null, kategorien = null } = {}) {
   const K = normLohnKonfig(konfig);
   const groups = {};
   for (const e of einsaetze) {
@@ -272,6 +272,34 @@ export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode 
     });
     g.n += 1; g.netMin += L.netMin; g.grund += L.grund; g.zuschlagSum += L.zuschlaege.sum; g.brutto += L.brutto;
   }
+  // n°225 : les catégories payées (UP/Krank/Urlaub/Feiertag — n°64/n°104)
+  // entrent AUSSI dans le Verlauf, groupées par la MÊME clé de période que
+  // les Einsätze (k.datum → periodenKey, minuit LOCAL — le piège UTC de
+  // dates.js). Même moteur que le Lohn-Monat et le Nachweis :
+  // `lib/lohn.js#kategorienLohn` — sans lui, cet écran disait 135,00 €
+  // quand le Lohn-Monat du même mois payait 1143,00 €.
+  if (kategorien && kategorien.length) {
+    const ma = maByName(sd || {}, name) || { name };
+    const jeKey = {};
+    for (const k of kategorien) {
+      const iso = String((k && k.datum) || "");
+      if (!iso) continue;
+      const key = periodenKey(new Date(iso + "T00:00:00"), periode);
+      if (key == null) continue;
+      (jeKey[key] || (jeKey[key] = [])).push(k);
+    }
+    for (const [key, kats] of Object.entries(jeKey)) {
+      const kl = kategorienLohn(sd, ma, kats);
+      // même critère que berechneLohnMonat : une période sans heures de
+      // catégorie ne crée rien ; des heures NON payées documentent (0 €).
+      if (!kl.stunden && !Object.keys(kl.je).length) continue;
+      const g = groups[key] || (groups[key] = {
+        key, titel: periodenTitel(key, periode), n: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0,
+      });
+      g.katStunden = kl.stunden; g.katBetrag = kl.betrag; g.katJe = kl.je;
+      g.brutto += kl.betrag;
+    }
+  }
   const rows = Object.values(groups)
     .sort((a, b) => String(a.key).localeCompare(String(b.key)))
     // Le montant retenu sur CETTE période, et ce qu'il reste à verser.
@@ -284,8 +312,10 @@ export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode 
   const summe = rows.reduce((s, g) => ({
     n: s.n + g.n, netMin: s.netMin + g.netMin, grund: s.grund + g.grund,
     zuschlagSum: s.zuschlagSum + g.zuschlagSum, brutto: s.brutto + g.brutto,
+    katStunden: rund2(s.katStunden + (g.katStunden || 0)),
+    katBetrag: rund2(s.katBetrag + (g.katBetrag || 0)),
     abzuege: s.abzuege + g.abzuege, auszahlung: s.auszahlung + g.auszahlung,
-  }), { n: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0, abzuege: 0, auszahlung: 0 });
+  }), { n: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0, katStunden: 0, katBetrag: 0, abzuege: 0, auszahlung: 0 });
   summe.abzuege = rund2(summe.abzuege); summe.auszahlung = rund2(summe.auszahlung);
   return { name, periode, rows, summe, zielStundenWoche: K.zielStundenWoche };
 }
@@ -502,15 +532,20 @@ export function csvVerlauf(verlauf) {
   // 11.08 : le CSV porte les MEMES deux montants que l'ecran — le Brutto et
   // ce qui reste apres retenues. Un export qui s'arrete au Brutto oblige le
   // Steuerberater a demander le reste par telephone.
-  let out = "Mitarbeiter;Zeitraum;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;Brutto;Abzuege;Auszahlung\n";
+  // n°225 : meme colonne AbwesenheitBezahlt que csvMonat (n°224), meme place —
+  // sans elle, Grundlohn + Zuschlaege n'expliquait plus le Brutto d'une
+  // periode qui porte des categories payees.
+  let out = "Mitarbeiter;Zeitraum;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;Brutto;Abzuege;Auszahlung\n";
   for (const g of verlauf.rows) {
     out += [esc(verlauf.name), esc(g.titel), g.n, h2(g.netMin), rund2(g.grund).toFixed(2),
-      rund2(g.zuschlagSum).toFixed(2), rund2(g.brutto).toFixed(2),
+      rund2(g.zuschlagSum).toFixed(2), rund2(g.katBetrag || 0).toFixed(2),
+      rund2(g.brutto).toFixed(2),
       rund2(g.abzuege || 0).toFixed(2),
       rund2(g.auszahlung != null ? g.auszahlung : g.brutto).toFixed(2)].join(";") + "\n";
   }
   out += [esc(verlauf.name), esc("Summe"), verlauf.summe.n, h2(verlauf.summe.netMin),
     rund2(verlauf.summe.grund).toFixed(2), rund2(verlauf.summe.zuschlagSum).toFixed(2),
+    rund2(verlauf.summe.katBetrag || 0).toFixed(2),
     rund2(verlauf.summe.brutto).toFixed(2),
     rund2(verlauf.summe.abzuege || 0).toFixed(2),
     rund2(verlauf.summe.auszahlung != null ? verlauf.summe.auszahlung : verlauf.summe.brutto).toFixed(2)].join(";") + "\n";

@@ -8,7 +8,7 @@ import { C, css, FONT_STACK } from "../styles.js";
 import { LOGO } from "../lib/logo.js";
 import { LANG, tt, ttFor, LANGS, setActiveLang, activeLocale } from "../i18n.js";
 import { supabase } from "../supabase.js";
-import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel } from "../lib/dates.js";
+import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, montagVonWeekTag, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel } from "../lib/dates.js";
 import { setVerlaufAkteur, logEreignis, verlaufAkteur } from "../lib/verlauf.js";
 import { schichtStatusSpur } from "../lib/planspur.js";
 import { wochenFenster, inBloecken, ordneNachIndex } from "../lib/ladeplan.js";
@@ -95,7 +95,7 @@ import AdressenErfassen from "../modules/einsatzsteuerung/components/AdressenErf
 import { saatSichtbar } from "../modules/einsatzsteuerung/saat.js";
 import { seedeDemoFahrgemeinschaft } from "../modules/fahrgemeinschaft/repository.js";
 import { seedeDemoBuero } from "../modules/lohn/buero.js";
-import { vmaRegel, kategorienAusDaten } from "../modules/lohn/nachweis.js";
+import { vmaRegel, kategorienAusDaten, kategorienVerlauf } from "../modules/lohn/nachweis.js";
 import { KATEGORIE_LOHNART } from "../modules/lohn/logic.js";
 import { kostenJeKopf } from "../modules/unterkunft/logic.js";
 import { seedeDemoLnKlaerung } from "../modules/ln/klaerung.js";
@@ -6540,10 +6540,18 @@ function printEinsatzplan(week,sagen){
   w.document.write(html);w.document.close();setTimeout(()=>{try{w.focus();w.print();}catch{}},400);
 }
 // Prestige-Dokument: Lohnabrechnung als brandiertes PDF (Druck → als PDF speichern)
-function printLohnabrechnung(data,sd,name,mk,ist,sagen){
+// n°225 : la fiche reçoit AUSSI les catégories du mois (kategorienAusDaten,
+// même pont que le Lohn-Monat) — sans elles, elle refusait même le document
+// d'un mois entièrement payé en Krank, et son « Brutto gesamt » contredisait
+// l'écran au-dessus. Le tableau reste par Einsatz ; la boîte ABRECHNUNG dit
+// l'argent complet, catégorie par catégorie (Grundlohn nu, n°224).
+function printLohnabrechnung(data,sd,name,mk,ist,sagen,kategorien){
   const dire=(m)=>{ if(sagen)sagen(m,"warn"); else console.warn("[pdf]",m); };
   const all=allEinsaetze(data).map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date&&e.wirk.zaehlt&&e.name===name&&monthKey(e.date)===mk).sort((a,b)=>a.date-b.date);
-  if(!all.length){dire(tt("Keine Einsätze für")+" "+name+" "+tt("in")+" "+monthLabel(mk)+".");return;}
+  const maK=maByName(sd,name);
+  const kl=(kategorien&&kategorien.length&&maK)?kategorienLohn(sd,maK,kategorien):null;
+  const katSum=(kl&&kl.betrag)||0;
+  if(!all.length&&!(katSum>0)){dire(tt("Keine Einsätze für")+" "+name+" "+tt("in")+" "+monthLabel(mk)+".");return;}
   const eF=(n)=>(n||0).toLocaleString(activeLocale(),{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
   const hF=(min)=>((min||0)/60).toLocaleString(activeLocale(),{minimumFractionDigits:2,maximumFractionDigits:2});
   let grund=0,zusum=0,brutto=0,neth=0;const zuAgg={};
@@ -6577,7 +6585,11 @@ function printLohnabrechnung(data,sd,name,mk,ist,sagen){
     +"<div class=meta><div><span>Mitarbeiter</span><b>"+name+"</b></div><div><span>Zeitraum</span><b>"+monthLabel(mk)+"</b></div><div><span>Einsätze</span><b>"+all.length+"</b></div><div><span>Netto-Stunden</span><b>"+hF(neth)+" h</b></div></div>"
     +"<table><thead><tr><th>Datum · Baustelle</th><th>Funktion</th><th class=r>Uhrzeit</th><th class=r>Netto h</th><th class=r>Satz</th><th class=r>Grundlohn</th><th class=r>Zuschläge</th><th class=r>Gesamt</th></tr></thead><tbody>"
     +trs+"<tr class=tot><td colspan=5>Summe "+monthLabel(mk)+"</td><td class=r>"+eF(grund)+"</td><td class=r>"+eF(zusum)+"</td><td class=r>"+eF(brutto)+"</td></tr></tbody></table>"
-    +"<div class=sum><div class='srow h'><span>Abrechnung</span><span></span></div><div class=srow><span>Grundlohn</span><span>"+eF(grund)+"</span></div>"+zuBreak+"<div class=srow><span><b>Zuschläge gesamt</b></span><span><b>"+eF(zusum)+"</b></span></div><div class='srow big'><span>Brutto gesamt</span><span>"+eF(brutto)+"</span></div></div>"
+    +"<div class=sum><div class='srow h'><span>Abrechnung</span><span></span></div><div class=srow><span>Grundlohn</span><span>"+eF(grund)+"</span></div>"+zuBreak+"<div class=srow><span><b>Zuschläge gesamt</b></span><span><b>"+eF(zusum)+"</b></span></div>"
+    // n°225 : une ligne par catégorie PAYÉE (heures × Grundlohn nu) — le
+    // « Brutto gesamt » redevient la somme de ce que la boîte énumère.
+    +(kl?Object.values(kl.je).filter(k=>k.summe>0).map(k=>"<div class=srow><span>"+k.kuerzel+" "+hF(k.stunden*60)+" h</span><span>"+eF(k.summe)+"</span></div>").join(""):"")
+    +"<div class='srow big'><span>Brutto gesamt</span><span>"+eF(brutto+katSum)+"</span></div></div>"
     +"<div class=foot>Erstellt am "+now+" · Josan-Bahnbetrieb · Grundlage: Einsatzplanung, Stundenlöhne und Zuschlagsregeln (Nacht/Sonntag/Feiertag). Diese Aufstellung dient der Kalkulation und ersetzt keine amtliche Lohn- und Gehaltsabrechnung.</div>"
     +"</body></html>";
   const w=window.open("","_blank");if(!w){dire(tt("Bitte Pop-ups erlauben, um die PDF zu erzeugen."));return;}
@@ -6710,7 +6722,32 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
     const L=lohnVoll(sd,e,e.date,ist&&ist[e.id]);const o=m[t]=m[t]||{net:0,brutto:0,zu:0,n:0};
     // n°195 : meme regle pour le Verlauf par mois — les heures suivent ce qui
     // est paye, pas ce qui etait prevu.
-    o.n++;o.net+=L.net;o.brutto+=L.total;o.zu+=L.zu.sum;});return m;},[maAll,sd]);
+    o.n++;o.net+=L.net;o.brutto+=L.total;o.zu+=L.zu.sum;});
+    // n°225 (TEST 45) : les catégories PAYÉES (UP/Krank/Urlaub/Feiertag)
+    // entrent AUSSI dans ce Wochen-Verlauf — même pont (kategorienVerlauf →
+    // kategorienAusDaten) et même moteur (kategorienLohn) que le Lohn-Monat
+    // au-dessus. Sans elles, ce tableau disait 135,00 € quand le mois payait
+    // 1143,00 €. La journée rejoint la semaine du planning qui la CONTIENT ;
+    // sans semaine planifiée, le tag canonique (weekTagFor) la porte.
+    const maK=maByName(sd,selMa);
+    if(maK){
+      const kats=kategorienVerlauf({ma:maK,antraege:antraege||[],
+        schulungen:(vwLohn&&vwLohn.schulungen)||[],
+        feiertage:(sd.zuschlaege&&sd.zuschlaege.feiertage)||[],einsaetze:all});
+      const proWoche={};
+      for(const k of kats){
+        const d=new Date(String(k.datum)+"T00:00:00");if(isNaN(d))continue;
+        const w=data.weeks.find(x=>{const mo=revDate(x&&x.monday);
+          return mo&&d>=mo&&d<new Date(mo.getTime()+7*86400000);});
+        const mo=new Date(d);mo.setDate(mo.getDate()-((mo.getDay()+6)%7));
+        const t=(w&&w.tag)||weekTagFor(mo);
+        (proWoche[t]||(proWoche[t]=[])).push(k);}
+      for(const[t,liste]of Object.entries(proWoche)){
+        const kl=kategorienLohn(sd,maK,liste);
+        if(!kl.stunden&&!Object.keys(kl.je).length)continue;
+        const o=m[t]=m[t]||{net:0,brutto:0,zu:0,n:0};
+        o.katStunden=kl.stunden;o.katBetrag=kl.betrag;o.brutto+=kl.betrag;}}
+    return m;},[maAll,sd,selMa,antraege,vwLohn,all,data.weeks]);
   const maMonat=maAll.filter(e=>monthKey(e.date)===mk);
   const zuNames=[...new Set(((sd.zuschlaege||ZUSCHLAG_DEF).regeln||[]).filter(r=>r.aktiv).map(r=>r.name))];
   const mp=(<div className="mp"><button onClick={()=>setMk(months[Math.max(0,mi-1)])} disabled={mi<=0}>‹</button>
@@ -6792,12 +6829,19 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
     <div className="plan-toolbar no-print">
       <select className="inp" style={{maxWidth:260}} value={selMa} onChange={e=>setSelMa(e.target.value)}>
         {sd.mitarbeiter.map(m=><option key={m.id} value={m.name}>{m.name}</option>)}</select>
-      <button className="btn-dark sm" onClick={()=>printLohnabrechnung(data,sd,selMa,mk,ist,toast)}>📄 <span>{tt("Lohnabrechnung als PDF")}</span></button>
+      <button className="btn-dark sm" onClick={()=>{const maP=maByName(sd,selMa);
+        // n°225 : la fiche voit les catégories du mois — même pont que le tableau.
+        printLohnabrechnung(data,sd,selMa,mk,ist,toast,maP?kategorienAusDaten({monat:mk,ma:maP,antraege:antraege||[],
+          schulungen:(vwLohn&&vwLohn.schulungen)||[],feiertage:(sd.zuschlaege&&sd.zuschlaege.feiertage)||[],einsaetze:all}):[]);}}>📄 <span>{tt("Lohnabrechnung als PDF")}</span></button>
     </div>
     <Sec n="W" t={`WOCHEN-VERLAUF — ${selMa.toUpperCase()}`} sub="Alle Wochen, in denen der Mitarbeiter gearbeitet hat.">
       {Object.keys(maWochen).length?<div className="table-scroll"><table className="tbl">
         <thead><tr><th>{tt("Woche")}</th><th className="r">{tt("Einsätze")}</th><th className="r">{tt("Netto h")}</th><th className="r">{tt("Zuschläge")}</th><th className="r">{tt("Brutto €")}</th></tr></thead>
-        <tbody>{Object.entries(maWochen).map(([t,o])=>(<tr key={t}><td className="b">{t}</td>
+        {/* n°225 : les semaines se lisent dans l'ordre du calendrier — une
+            semaine de pures catégories (Urlaub entier) arrivait sinon en
+            queue de table ; la puce « Abw. bez. » (n°224) explique le Brutto. */}
+        <tbody>{Object.entries(maWochen).sort((a,b)=>{const A=montagVonWeekTag(a[0]),B=montagVonWeekTag(b[0]);return(A&&B)?A-B:0;}).map(([t,o])=>(<tr key={t}><td className="b">{t}
+          {o.katBetrag>0&&<span className="wchip" style={{marginLeft:6}}>{tt("Abw. bez.")} {euro(o.katBetrag)}</span>}</td>
           <td className="r">{o.n}</td><td className="r pet">{fmtH(o.net)}</td>
           <td className="r">{o.zu?euro(o.zu):"–"}</td><td className="r b">{euro(o.brutto)}</td></tr>))}
         </tbody></table></div>:<Empty>{tt("Keine Einsätze.")}</Empty>}

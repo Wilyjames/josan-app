@@ -77,6 +77,21 @@ Après un code change :
 | `lohn.kategorienLohn` | `AFFECTS_INVARIANT` | MONEY + SINGLE_SOURCE | trois surfaces au même euro | commit T45 |
 | `kategorienAusDaten` | `AFFECTS_TEST` | TEST 45 (+ TEST 43/44 revalidés VALID) | re-mesures du 17.08 | commit T45 |
 
-**Arête volontairement ABSENTE** : `kategorienLohn` → `maVerlauf`/legacy `maWochen`.
-Les surfaces Verlauf n'appellent PAS encore l'autorité — c'est le défaut n225,
-OUVERT, nommé au ledger A. L'arête sera tracée quand le fil existera.
+**Arête tracée le 17.08 (n225 corrigé)** — l'« arête volontairement ABSENTE »
+d'hier existe maintenant :
+
+| `nachweis.kategorienVerlauf` | fonction | découvre les MOIS d'un MA (Anträge/Schulungen/Büro/🎌) puis appelle le pont mois par mois — jamais un second écrivain | `nachweis.js` — n225 ; Büro absent chez les appelants Lohn (n°143) | ACTIF |
+
+| `kategorienVerlauf` | `CALLS` | `kategorienAusDaten` (par mois découvert) | banc n225 KETTE : septembre découvert d'une Schulung seule | commit T45-D |
+| `kategorienVerlauf` | `READS` | `lohn.kategorienLohn` → `logic.maVerlauf` (groupage `periodenKey` sur `k.datum`) | joué : Verlauf Monat 855,00 € = Lohn-Monat 855,00 € | commit T45-D |
+| `maVerlauf` | `DISPLAYS` | VerlaufTab (col. « Abw. bez. ») · `csvVerlauf` (AbwesenheitBezahlt) · `export.js#mitarbeiterVerlaufDokument` (PDF) | joué + banc n225 | commit T45-D |
+| `kategorienVerlauf` | `READS` | legacy `maWochen` (semaine du planning qui contient le jour, sinon `weekTagFor`) | joué : 24.08-30.08.26 · 720,00 € | commit T45-D |
+| `kategorienAusDaten` | `READS` | legacy `printLohnabrechnung` (boîte ABRECHNUNG, gate « Keine Einsätze ») | balayage famille n225 — un mois 100 % Krank reçoit sa fiche | commit T45-D |
+| `maVerlauf` | `AFFECTS_INVARIANT` | MONEY (Verlauf = Lohn-Monat) + TIME (semaine et mois, même total) + SINGLE_SOURCE | Somme 1863 aux deux périodes ; 88→943→88 | commit T45-D |
+
+**Arête volontairement ABSENTE** : `kategorienLohn` → `geld.buildGeld`
+(Statistiker/Gewinn-Cockpit). DÉCISION n225 : buildGeld attribue le coût aux
+BAUSTELLEN — une journée de catégorie n'a pas de chantier ; l'y injecter
+fausserait la marge par chantier. Concept distinct, documenté au DATA-LINEAGE.
+Si un TEST du Statistiker exige un jour le coût personnel TOTAL, l'arête se
+discutera là, pas en silence ici.
