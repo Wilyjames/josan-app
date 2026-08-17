@@ -7091,3 +7091,69 @@ Terrain rendu : retour sur la vue Disposition (I3).
 
 Lint 0. Suite, run À VIDE servant de porte : **`Test Files 464 passed (464)`
 · `Tests 7354 passed (7354)` · exit 0.**
+
+---
+
+## TEST 31 (suite) — LA STELLUNGNAHME DEMANDÉE, SA RÉPONSE, SON DÉLAI
+
+Clause de la spec (`TEST-ULTIME-COMPLET.md:626`), verbatim :
+« la Stellungnahme demandée à l'intéressé, **sa réponse, son délai** ».
+
+### ❌ DÉFAUT n°205 — ON LUI POSE UNE QUESTION QUI N'A NULLE PART OÙ ALLER
+
+**JOUÉ PAR LE CHEMIN RÉEL (P2)**, chunk `index-Dtyo5z-8.js`, dans la vue de
+`T4-MA-STORNO` :
+
+1. sa cloche porte bien `2× Stellungnahme erbeten`, dépliée :
+   « P-TEST31 Schuldfrage-Probe · P-TEST31-BAUSTELLE — **bitte kurz
+   schildern, was passiert ist.** · 7 Min. · `Öffnen` · ⏰ Erinnerung » ;
+2. je clique **son propre `Öffnen`** — pas un raccourci que j'aurais
+   fabriqué ;
+3. j'atterris sur l'onglet `Anträge` : ⛽ Kraftstoff · ⭐ Leistungsnachweise ·
+   🏖 Urlaub · 🤒 Krankmeldung · 💬 Gespräch · 🔄 Schicht-Tausch ·
+   💶 Vorschuss · 📍 Check-in — et **« Noch keine Anträge. »**
+
+Le mot « Stellungnahme » **n'apparaît nulle part sur l'écran d'arrivée**.
+L'app lui demande de raconter ce qui s'est passé et ne lui donne aucun
+endroit pour le faire.
+
+**LE DÉLAI N'EXISTE PAS NON PLUS** : ni sur l'objet (`stellungnahmen[i]` n'a
+aucun champ d'échéance), ni sur la notification. Le « 7 Min. » de la cloche
+est l'ÂGE du message, pas une échéance — piège de lecture, noté ici pour
+qu'on ne le prenne pas pour un délai.
+
+**CAUSE — famille (iii)** : la demande part (le `sende` existe, la cloche est
+là, elle est même correctement reprise depuis le n°204), mais **sa
+destination n'a jamais été construite**. `ziel: {tab:"antr"}` désigne un
+onglet, pas un formulaire.
+
+**ET LE MÉCANISME D'ARRIVÉE NE POUVAIT PAS MARCHER, MÊME BIEN VISÉ** :
+`App.jsx:8061` ne sait router que `ziel.bereich` → `setBereich(...)`, et
+`MaAntraege` ne reconnaît que `kraftstoff · ln · tausch · vorschuss ·
+checkin`. `Gespräch` n'est pas un `bereich` : c'est un `setModal("gespraech")`.
+Un `ziel.bereich:"gespraech"` serait donc tombé dans le vide, sans erreur.
+
+### CE QUE LE WORTLAUT AUTORISE, ET CE QU'IL INTERDIT
+
+Il faut le citer avant de coder, parce qu'il coupe une solution évidente
+(`ANFORDERUNGEN-WORTLAUT.md:392-397`) :
+
+> « corrige tout sauf la note..la note c est interne il nedoit pas la voir »
+> [→ (32) LA LEISTUNGSNOTE RESTE INTERNE. … **L'écran Stellungnahme reste
+> côté Dispo.**]
+
+**Donc : pas d'écran « Notation & Stellungnahme » côté salarié.** Il ne voit
+ni note, ni barème, ni la liste des affaires. Ce qui n'est PAS interdit — et
+que la clause 117 rend au contraire nécessaire — c'est qu'il puisse **rendre
+sa version de l'affaire pour laquelle on l'interroge** : toute la décision du
+08.08 (« la faute se décide, elle ne se déduit pas ») repose sur un humain qui
+pèse une explication avant de trancher. Une explication qu'on ne peut pas
+donner rend la décision manuelle purement décorative.
+
+**DÉCISION — LE DÉLAI NE SERA PAS INVENTÉ.** Le Wortlaut n'en prescrit aucun.
+Motif : dans cette app un délai n'est jamais neutre — il finit par nourrir une
+quote, donc une note. Poser une échéance de ma propre initiative reviendrait à
+créer une sanction que personne n'a décidée, exactement ce que le n°203 vient
+d'interdire. La clause « son délai » est donc **RÉSERVE ÉCRITE**, pas PASS :
+elle attend une décision d'entreprise, et je dis ce qui manque plutôt que de
+le combler seul.
