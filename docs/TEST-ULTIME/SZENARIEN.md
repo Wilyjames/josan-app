@@ -9245,6 +9245,57 @@ Aucune chaine i18n nouvelle : le libelle
 Lint EXIT=0. Suite **`471 fichiers, 7434 tests`, VITEST_EXIT=0** (lu dans le
 fichier, pas dans la notification).
 
+### 3. RE-MESURE EN PRODUCTION — chunk `index-BjiI0ydJ.js`
+
+`DEPLOY_EXIT=0`, version `81bb9cbe`. SW force (`getRegistrations()` →
+`update()` → `location.reload()`), chunk verifie identique a `dist/assets/`.
+Profil `Teamleiter`, meme ecran, meme heure :
+
+```
+AVANT   🚨 ESKALATIONEN & RADAR (1)
+        🧾 1 Tankbeleg(e) fehlen
+
+APRES   🚨 ESKALATIONEN & RADAR (2)
+        ✅ 1 LN abgelehnt — Eskalation (Sakra nachfassen)   [Öffnen]
+        🧾 1 Tankbeleg(e) fehlen                            [Öffnen]
+```
+
+Correctif **derive** : aucun objet neuf n'a ete necessaire, le refus deja
+stocke se met a obeir seul. L'escalade passe **devant** le Tankbeleg — rouge
+avant orange — et **la ligne du Tankbeleg est intacte** : le LN s'ajoute, il
+ne remplace rien (non-regression a l'ecran). Console : aucune erreur.
+Profil rendu a `Administrator` (I3).
+
+### 4. TEST 34 — **CLOS · PASS-JOUE**, 5 clauses sur 5
+
+| clause | verdict | preuve a l'ecran |
+|---|---|---|
+| accepte | PASS-JOUE | Zeitraum accepte, `ln_zeitraum_akzeptiert` au journal |
+| refuse avec motif | PASS-JOUE | motif obligatoire (n°203), notification **dans la langue du destinataire**, motif libre garde mot pour mot |
+| corrige · re-soumis | PASS-JOUE | redepot par `File`+`DataTransfer`, statut `HOCHGELADEN` |
+| escalade | PASS-JOUE | 2e refus → `anzahlAblehnungen: 2` → cloche `kritisch` chez le Teamleiter **et** ligne rouge dans son radar |
+| chaque etape tracee | PASS-JOUE | journal `domaene:"ln"` visible (n°210), compteur `(7)`→`(8)` |
+
+**Defauts nes de ce TEST : n°209, n°210, n°211, n°212** — quatre, tous
+converts, deployes et re-mesures a l'ecran.
+
+### 5. ETABLI, NON CONVERTI — **candidat n°213**
+
+L'escalade arrive, mais **elle ne dit pas OU**. Mesure a l'ecran : clic sur
+`Öffnen` de la ligne rouge → l'ecran `Leistungsnachweise` s'ouvre **sur la
+KW 34 affichee**, alors que le cas est en **KW 53**. Meme chose cote cloche :
+la notification porte `ziel: { view: "ln" }` — sans `lnKey`.
+
+Or la maison a DEJA le mecanisme et l'a deja nomme (`App.jsx:1373`) :
+
+> S-082 : « ouvre PRECISEMENT le LN » — l'ecran seul laissait le manager
+> chercher sa ligne dans une liste de la semaine.
+
+Et la cle est **deja dans l'identifiant de la notification** :
+`ln-eskalation:28.12-03.01.27|0|2`. Personne ne la transporte jusqu'au `ziel`.
+Meme famille que le n°205 : la cible nomme un ecran, pas la ligne.
+**A convertir au prochain tick.**
+
 ---
 
 ## TEST 35 — VORLAGE-NACHWEIS · **CLOS**, 4 clauses sur 4
@@ -9428,3 +9479,25 @@ plusieurs jours, pas a nommer aujourd hui (P4).
 
 **Krankmeldung `T14-MA-B` 25.08 → 27.08.26** (`antragId: ffvrtwz`), + ses deux
 notifications `krank_im_urlaub` vers `dispo:verwaltung` et `dispo:lohn`.
+
+### ⚠ RECTIFICATIF — mon commit a emporte le travail d un voisin
+
+`a8fbf0f`, cense ne porter que le verdict du TEST 36, contient aussi :
+
+```
+src/modules/koordination/components/TeamleiterBereich.jsx          |  9 +-
+src/modules/koordination/__tests__/n212-...-radar.test.js          | 194 +
+src/modules/ln/management.js                                       |  38 +
+```
+
+C est le **n212 d un tick parallele**, en cours d ecriture dans l arbre quand
+j ai fait `git add -A`. Verifie apres coup : le banc passe **13/13**, donc je
+n ai PAS depose de rouge — mais le message de commit ment sur son contenu, et
+un registre qui ment ne sert plus a rien (I14).
+
+**PAS de revert** : annuler detruirait le travail du voisin. Le fait est ecrit
+ici et dans son propre commit, ou il reste tracable.
+
+**REGLE, deuxieme fois qu elle se paie** : tant qu un tick parallele tourne,
+`git add` prend des CHEMINS EXPLICITES. Jamais `-A`. La commodite d un
+raccourci ne vaut pas la lisibilite du registre.
