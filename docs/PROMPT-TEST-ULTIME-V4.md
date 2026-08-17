@@ -325,6 +325,15 @@ INVARIANTS {
       production, under your name, behaviour no one played on a screen.
       Corollary: a defect series can COLLIDE. Before writing nNNN, re-derive
       it from `src/**/n*.test.js` — not from the capsule, which lags.
+      SECOND COROLLARY, paid the same night: two ticks editing the SAME file
+      concurrently DESTROY each other — blocks and a whole bench vanished
+      from disk with nothing committed. ONE CODE SITE AT A TIME, and COMMIT
+      EARLY: the commit is the only thing another writer cannot erase.
+      THIRD: the candidate you set aside is a LEAD, never a patch to apply.
+      Re-establish it by measurement, write the fix yourself, and prove the
+      bench FAILS on the old code (restore the file, run it, read the count)
+      — a bench green before and after measures nothing. n204 was 6/9 red
+      before and 9/9 after; that number is the bench's only credential.
 }
 
 CONTEXT { # "the window is full"

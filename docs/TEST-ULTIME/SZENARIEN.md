@@ -6991,3 +6991,72 @@ supposé — un banc qui passe avant et après ne mesure rien.
 
 **I6** : aucune chaîne allemande nouvelle — le retrait réutilise
 « Stellungnahme erbeten », qui existe déjà dans les 5 langues.
+
+### ⚠⚠ LEÇON D'INSTRUMENT — **trois runs, trois verdicts, un seul code**
+
+Sur le MÊME arbre de travail (correctif n204 en place), trois suites
+consécutives ont rendu :
+
+    run 1   Test Files 1 failed | 463 passed     (fichier non nommé)
+    run 2   notation seul : 8 fichiers VERTS
+    run 3   Test Files 3 failed | 461 passed     — trois AUTRES fichiers
+
+Les trois de la 3ᵉ manche : `audit.last-200` (assertion de **performance** :
+« 8,625 attendu < 6 »), `design.kontrast-kopfzeile` (**timeout 5000 ms**),
+`planung` (attendu 1, reçu 0).
+
+**J'ai refusé de conclure « faux rouge » par confort et je l'ai ÉTABLI par
+deux mesures indépendantes** :
+1. aucun des trois fichiers ne mentionne `notation` — **pas de chemin de code**
+   vers le module modifié ;
+2. rejoués **en isolation** : `Test Files 3 passed (3)`, `Tests 27 passed`,
+   exit 0.
+Puis un run À VIDE, seul processus, a servi de porte :
+**`Test Files 464 passed (464)` · `Tests 7354 passed (7354)` · exit 0.**
+
+**LA CAUSE ÉTAIT MA PROPRE CHARGE** : suites enchaînées, deploys et un tick
+concurrent tournaient en même temps. Un banc de performance ou de timeout ne
+mesure pas seulement l'app — **il mesure aussi la machine qui l'exécute.**
+
+**RÈGLE** : un rouge sur un banc de perf/timeout ne condamne rien tant qu'on
+n'a pas (a) vérifié l'absence de lien de code, (b) rejoué en isolation, et
+(c) refait un run à vide. Sans cela on annule un correctif JUSTE — l'erreur
+symétrique de déployer un rouge, et plus difficile à voir.
+
+**ET LE PIÈGE DU TUBE A RESSERVI** : la notification de tâche annonçait
+« exit code 0 » alors que `EXIT=1` — elle rend le code du DERNIER maillon
+(`grep`). Seule l'extraction inline `echo "EXIT=$?"` l'a montré.
+
+### ✅ n°204 — RE-MESURÉ EN PRODUCTION, chunk `index-Dtyo5z-8.js`
+
+Différentiel joué à l'écran sur `P-TEST31-BAUSTELLE` / `T4-MA-STORNO`, les
+cloches lues au pont à chaque pas :
+
+| geste | ce que porte sa boîte |
+|---|---|
+| décision « Verschulden festgestellt » (motivée) | `["Stellungnahme abgeschlossen"]` |
+| **retrait de la décision** | **`["Stellungnahme erbeten"]`** |
+
+L'issue est reprise, la question est reposée, `GESAMT` revient à `95`.
+
+**LES DEUX BOUTS, DE NOUVEAU D'ACCORD (P8)** — après le même nettoyage
+appliqué au voisin `P-TEST31-NOMMER` par le chemin de l'app (décider puis
+reprendre, donc réversible) :
+
+| écran | avant le correctif | après |
+|---|---|---|
+| boîte de `T4-MA-STORNO` | « 2× Stellungnahme **abgeschlossen** », aucune demande | « 2× Stellungnahme **erbeten** », aucune issue |
+| Disposition | « 2 offen · ⚖ 2 SCHULDFRAGE(N) ZU ENTSCHEIDEN » | inchangé |
+
+Console sans erreur. Le correctif ne réécrit pas le passé : les deux cloches
+héritées ont été corrigées par un GESTE de l'app, pas par une migration.
+
+### ▶ CANDIDAT n°205 — écrit, non converti : l'affaire classée garde sa question
+
+`stellungnahmeStatus({status:"erledigt"})` ne touche aucune cloche. Une
+affaire classée alors qu'une Schuldfrage reste ouverte laisse donc au salarié
+un « bitte kurz schildern, was passiert ist » sur un dossier que la
+Disposition ne voit plus (`offeneStellungnahmen` filtre sur `offen`). Cinquième
+chemin de la même famille, plus faible que les quatre autres — **à mesurer à
+l'écran avant de le nommer** (P4). Non embarqué dans le n°204 : un défaut par
+commit, et celui-là n'était pas encore joué.
