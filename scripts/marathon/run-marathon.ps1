@@ -336,12 +336,11 @@ $AllowedTools = @(
     "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/marathon/audit-campagne.ps1:*)",
     "mcp__josan-playwright__*"
 )
-# Ultracode : le worker recoit le droit d'orchestrer des sous-agents et des
-# workflows A L'INTERIEUR de son tick atomique. Le tick reste unique et
-# sequentiel vu du superviseur ; seul l'interieur se parallelise.
-if ($Ultracode) {
-    $AllowedTools += @("Agent", "Task", "Workflow")
-}
+# REGLE DURE (Wilfrid, 17.08) : JAMAIS d'outils de sous-agents pour les
+# workers — Agent, Task et Workflow ne sont pas dans la liste, quel que soit
+# le reglage ultracode. Le budget de tokens ne supporte pas le fan-out.
+# Ultracode, quand il est actif, n'est qu'une posture d'exhaustivite : le
+# worker travaille plus profond, mais toujours SEUL.
 $AllowedTools = $AllowedTools -join ","
 
 # Etat du superviseur (pour heartbeat et disjoncteur).

@@ -192,10 +192,10 @@ démarrage du superviseur :
 - `model` : le modèle des workers (décision Wilfrid 17.08 : `claude-fable-5` ;
   `opus` reste la valeur par défaut du script).
 - `effort` : `low`..`max` — vide = défaut du CLI.
-- `ultracode` : `true` donne au worker le droit d'orchestrer sous-agents et
-  workflows À L'INTÉRIEUR de son tick (le tick reste unique et séquentiel vu
-  du superviseur). ⚠ Consomme les fenêtres d'usage nettement plus vite — les
-  pauses de limite seront plus fréquentes, c'est un choix assumé.
+- `ultracode` : `true` met le worker en posture d'exhaustivité maximale —
+  **sans jamais lui donner de sous-agents** : les outils Agent/Task/Workflow
+  ne sont accordés à aucun worker, quel que soit ce réglage (règle dure du
+  17.08, budget de tokens). Le worker travaille plus profond, mais seul.
 - `max_turns` n'existe plus : le drapeau `--max-turns` a disparu du CLI — la
   borne d'un tick est la minuterie murale `worker_timeout_min`.
 - La config est lue au démarrage du superviseur : après un changement, faire
