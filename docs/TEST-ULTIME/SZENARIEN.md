@@ -8094,3 +8094,50 @@ par le n207 côté voisin, `document produit` non mesurée (même réserve).
 **TEST 34** : ouvert, bloqué.
 **Défauts de la nuit** : n201, n203, n204, n205, n206, n207 — tous corrigés,
 déployés et re-mesurés ; n200 rétracté.
+
+### ✅ CLAUSE 4 — LES AUSFALLSCHICHTEN EN ONT BESOIN : PASS-JOUE
+
+Mesurée **sans rien modifier**, aux deux bouts, sur le MÊME jour
+(lundi 10.08.26, KW 33) :
+
+| écran | ce qu'il dit |
+|---|---|
+| Wochenplan | `MO T6-BAU-AUSFALL · **AUSFALL · UNBEZAHLT**` |
+| LN-Management, même semaine | `🛠 T6-BAU-AUSFALL 📄 **ANGEFORDERT** OHNE LN OHNE RE · 22:00-06:00` |
+
+La Schicht n'a pas eu lieu et n'est pas payée — et son Nachweis reste dû.
+C'est exactement ce que l'app promet **sur cette même page** :
+« … außer stornierten: eine Schicht, die nie stattgefunden hat, braucht
+keinen Nachweis. **Ausfallschichten dagegen bleiben nachweispflichtig.** »
+Ici la phrase n'est pas la preuve : la preuve est le `📄 ANGEFORDERT` en face
+d'un jour que le plan déclare en AUSFALL.
+
+**MA LECTURE A FAILLI CONCLURE L'INVERSE — et c'est la leçon de ce tick.**
+J'ai balayé les **onze** semaines en cherchant le mot « Ausfallschicht » sur
+l'écran LN : une seule occurrence par semaine, celle de la phrase
+explicative. J'en ai déduit « aucune Ausfallschicht en production » et je
+m'apprêtais à en **semer une**. Le Wochenplan dit `AUSFALL · UNBEZAHLT` —
+le LIBELLÉ D'ÉCRAN n'est pas le terme interne. Chercher le vocabulaire du
+code dans l'interface, c'est chercher un mot que l'interface n'emploie pas
+(P9 : soupçonner la lecture avant l'app). Un semis inutile aurait sali la
+production pour rien.
+
+---
+
+## 🏁 TEST 33 — CLOS. Cinq clauses jouées, un défaut corrigé.
+
+| clause (spec verbatim) | verdict |
+|---|---|
+| la période proposée et sa modification | **PASS-JOUE** — `von = bis` = le jour de la Schicht, champs éditables, période retenue et réaffichée `(eingereicht: 19.08 → 20.08)` |
+| l'application à toutes les Schichten de la période | **PASS-JOUE après correctif** — défaut **n°207**, `Fr 01.01.27` passé de `ANGEFORDERT` à `EINGEREICHT` |
+| les stornierten qui n'en ont pas besoin | **PASS-JOUE** — le Mi 19.08 storniert de `P-TEST17-STORNO` n'est réclamé nulle part, et le magasin ne porte que la clé du jeudi |
+| les Ausfallschichten qui en ont besoin | **PASS-JOUE** — plan `AUSFALL · UNBEZAHLT` / LN `ANGEFORDERT`, même jour |
+| le document produit | **PASS-JOUE** — `ANGEFORDERT → EINGEREICHT`, pièce jointe, « wird vom LN-Management geprüft », `st:"hochgeladen"` en base |
+
+**DÉFAUT** : n°207 (famille ii — une valeur que personne ne lit), corrigé,
+déployé, re-mesuré. Commits `0e4b1b3` et `54e3eb5`.
+
+**P-\* AJOUTÉS CE TEST, à nettoyer** (I4) : deux Leistungsnachweise déposés
+par `T4-MA-STORNO` — `P-TEST33-LN.png` sur `P-TEST17-STORNO` (KW 34,
+période 19→20.08) et `P-TEST33-LN-B.png` sur `P-TEST22-JAHRESWECHSEL`
+(KW 53, période 30.12→01.01, couvrant deux journées).
