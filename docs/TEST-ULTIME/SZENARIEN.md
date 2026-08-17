@@ -9501,3 +9501,76 @@ ici et dans son propre commit, ou il reste tracable.
 **REGLE, deuxieme fois qu elle se paie** : tant qu un tick parallele tourne,
 `git add` prend des CHEMINS EXPLICITES. Jamais `-A`. La commodite d un
 raccourci ne vaut pas la lisibilite du registre.
+
+---
+
+## TEST 36 · clause « l AU fournie plus tard » — **n213 ETABLI**
+
+### La promesse, verbatim a l ecran `Abwesenheiten`
+
+> « Die Krankmeldung gilt — die AU darf **nachgereicht** werden. Nichts wird
+> blockiert und nichts einbehalten; **erinnert wird nach 3, 7 und 14 Tagen**.
+> Diese Liste zeigt AUCH vergangene Zeitraume: ein Vorgang ohne Beleg
+> verschwindet nicht, weil das Datum vorbei ist. »
+
+L app relance donc a 3, 7 et 14 jours (`AU_MAHN_STUFEN`), garde l entree pour
+toujours, et escalade vers `verwaltung` + `lohn`
+(`AU_ESKALATION_EMPFAENGER`).
+
+### LA MESURE — il n existe aucune porte pour y repondre
+
+**Balayage exhaustif, pas un fichier :** `type="file"` sur tout `src/**` hors
+bancs -> **32 portes**. Une seule touche l AU :
+
+```
+App.jsx:9240  <label>AU-Bescheinigung (Foto oder PDF)</label>
+App.jsx:9242  <input type="file" …>
+```
+
+… et elle est DANS le formulaire de declaration INITIALE du salarie — un
+formulaire qui CREE une Krankmeldung, il n en complete jamais une existante.
+
+**Cote Disposition** (`Antrage`, `App.jsx:5053`) : l AU se TELECHARGE
+seulement (`a.fileId && openAU(a)`). Aucun televersement.
+
+**Et la porte pourrait exister sans `input file` (P4)** — verifie : les seules
+ecritures de `fileId` sur un Antrag apres sa creation sont des SUPPRESSIONS
+(`App.jsx:5772` et `:5787`, `fileId:null` a la liberation). Rien, nulle part,
+ne POSE un fichier sur une Krankmeldung deja enregistree.
+
+**Ecran `Abwesenheiten` (`AbwesenheitenView.jsx:182-188`)** : chaque entree
+affiche le nom, les dates, le nombre de jours sans AU et le palier de relance
+— **et aucune action**.
+
+### n213 — CAUSE, famille (iii) : la promesse sans porte
+
+Ce n est pas « une porte de trop » (il n y en a aucune), ni « une valeur que
+personne ne lit » (la valeur ne peut jamais etre ecrite). Le fait — l AU
+apportee le lendemain, en papier au bureau — n a aucun moyen d entrer dans
+l app. La relance part a 3, 7 puis 14 jours et **personne ne peut jamais y
+repondre** : la liste ne peut que grandir.
+
+**C est la forme exacte du n205** (« la demande d explication n avait pas de
+porte »), sur un autre domaine. Troisieme occurrence de ce motif dans la
+campagne.
+
+### CORRECTIF CONCU (a poser au prochain tick)
+
+Site : `AbwesenheitenView.jsx`, section `KRANKMELDUNG OHNE AU-BESCHEINIGUNG`,
+la ou l app compte deja les jours et affiche le palier de relance. C est la
+que l utilisateur constate le manque ; c est la que doit etre la porte.
+
+Convention a reprendre — celle de l app, pas une inventee :
+`prepFile(file)` -> `saveFile(id, f)` (`src/lib/files.js`), puis pose de
+`{fileId, fname}` sur l Antrag, exactement comme `urlaubVorlageSetzen`
+enregistre QUI et QUAND (`VerwaltungBereich.jsx:626`).
+
+**DECISION** : la porte va cote Disposition, pas seulement cote salarie.
+Motif : le Wortlaut dit que l AU peut etre nachgereicht sans dire par qui, et
+une AU arrive souvent en papier au bureau — une porte reservee au salarie
+laisserait ce cas sans issue. Le salarie garde la sienne.
+
+**NON POSE CE TICK** : la fenetre se remplissait et `App.jsx` est partage avec
+un tick parallele. Une edition a moitie ecrite sur un fichier partage est pire
+que pas d edition — le defaut est ETABLI, le correctif est concu, il se pose
+au prochain reveil.
