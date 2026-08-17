@@ -1,44 +1,48 @@
 # CAPSULE — reprise immediate
 
 phase  : P1 (TESTS 1..100)
-cursor : **TEST 35 — VORLAGE-NACHWEIS** (ouvert, 2 clauses sur 4 jouees)
-nextN  : **n208**
+cursor : **TEST 34 — CONTROLE, REFUS ET ESCALADE** (jouable)
+note   : TEST 35 a ete entame par un tick parallele — l ordre est STRICT,
+         on revient au 34 puis on reprend le 35 (2 clauses sur 4 jouees)
+nextN  : **n208** (a ecrire)
 profil de travail : **Administrator** (rendu comme trouve, I3)
 
 > La capsule dit OU REPRENDRE, pas ce qui s est passe.
 > L histoire est dans `docs/TEST-ULTIME/SZENARIEN.md` (ledger A), et lui seul.
 > Plafond 40 lignes.
 
-## ETAT — TEST 34 BLOQUE (ecrit), TEST 35 OUVERT
+## ETAT — TESTS 1..33 CLOS · TEST 34 OUVERT, jouable
 
-**TEST 34** : rien a controler, la file `ZU PRUEFEN` est a 0 et deposer un LN
-exige un fichier que ce panneau ne sait pas fournir. Reserve ecrite au ledger.
-Y revenir si `ZU PRUEFEN` redevient non nul.
+n203..n207 : clos, deployes, re-mesures (ledger A). TEST 35 a ete entame par
+un tick parallele, mais l ordre est STRICT : le curseur est le TEST 34.
 
-**TEST 35 — VORLAGE-NACHWEIS**, ecran `Lohn (automatisch)` > onglet
-`Nachweis`. Clause « ne se substitue jamais aux donnees reelles » = PASS-JOUE
-(le gabarit calcule, les colonnes vides disent `—` et non `0`, et le bouton
-PDF n existe pas sans donnees). Clause « reutilisation » = PASS-JOUE aussi
-(3 salaries x 2 mois, rien ne traverse, un mois vide le DIT).
+**LA RESERVE QUI BLOQUAIT LE TEST 34 EST RETIREE (I14)** : deposer un LN est
+possible et prouve deux fois — File + DataTransfer + `input.files` + event
+`change`. Une reserve d instrument non re-testee avait bloque un TEST entier.
 
-**PROCHAIN GESTE** : clause « creation / modification » — etablir s il existe
-une surface d edition du gabarit, et si non, que l absence est une DECISION
-visible et non un trou. Puis le differentiel storno : storner une Schicht,
-re-remplir, RECOMPTER les lignes — la clause « storniert erscheint hier nie »
-n est toujours PAS prouvee.
-⚠ **DEUX FOIS EN DEUX TICKS** une ressemblance de surface a failli devenir
-un defaut (le nom `P-TEST17-STORNO`, puis deux salaries portant la meme
-ligne du 20.08). Avant de nommer : chercher le TIERS-TEMOIN qui separe les
-deux causes — ici `T14-MA-C`, qui n avait pas cette ligne.
+## ▶ REPRENDRE ICI — TEST 34, un seul verrou a franchir
 
-## ⏳ CANDIDATS ECRITS, NON CONVERTIS
+La file de controle n est plus vide : deux LN `hochgeladen` de
+`T4-MA-STORNO` (KW 34 jour 3 · KW 53 jour 2). Surface de controle = segment
+**`Klassisch`** de l ecran `Leistungsnachweise` : table par jour, `<select>`
+de statut, `⬇`, et bouton `ablehnen`.
 
-· **Ledger TEST 32** : une ligne de journal PERDUE (4 mutations du bareme,
-  3 traces). `spure()` est best-effort et avale son erreur. A instruire en
-  differentiel : provoquer des ecritures concurrentes sur `state:eventlog`
-  et COMPTER (P12).
-· **Ledger TEST 31** : `stellungnahmeStatus` (« erledigt ») ne touche aucune
-  cloche — 5e chemin de la famille n204. A mesurer avant de nommer.
+**`ablehnen` est DESACTIVE, et c est une regle saine, pas un defaut** :
+`entscheidungGesperrt = ungeleseneDateien(e, gelesen).length > 0` — on ne
+refuse pas un document qu on n a pas OUVERT. **Prochain geste : ouvrir la
+piece par le vrai chemin (P2), puis refuser avec motif, corriger,
+re-soumettre, et compter les refus jusqu a l escalade Teamleiter (seuil 2).**
+Chaque etape se verifie a DEUX endroits : le `Verlauf` et la boite de l
+interesse.
+
+## ▶ n208 ETABLI, NON CONVERTI — le quatrieme lecteur, encore
+
+La table `Klassisch` (`App.jsx:5494`) calcule son statut sur le rec BRUT du
+jour. Deja corrigee une fois pour le Zeitraum de la box (defaut n96), elle
+reste aveugle a DEUX regles : le `Mi 19.08` STORNIERT du plan y figure en
+`FEHLT`, et le `Fr 01.01.27` couvert par le n207 y figure en `FEHLT`.
+Correctif : lui faire lire les memes regles que les deux autres lecteurs
+(`deckenderLn` + l exemption `Storniert`). Banc 2 etages, rouge avant.
 
 ## ⛔ UN SEUL CHANTIER DE CODE A LA FOIS, ET COMMIT TOT
 
