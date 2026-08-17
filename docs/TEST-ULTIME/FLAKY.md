@@ -62,3 +62,19 @@ Sous-cas a retenir : `vi.waitFor` qui expire ne dit PAS « timeout », il dit
 « expected [] to have a length of 1 ». Une liste de FAIL se relit
 integralement, ligne par ligne — sinon un artefact de charge se lit comme une
 regression de la persistance KV.
+
+## 17.08 (tick n°232) — troisieme occurrence du meme artefact, un seul fichier
+
+Suite complete apres le correctif i18n du n°232 : **490 fichiers / 7614 tests,
+1 seul echec** — `interaktion.cloche-tous-profils` ⑦, « Test timed out in
+5000ms » (5925 ms mesures sur le fichier). Rejoue ISOLE dans la foulee :
+**27/27 verts en 1,97 s, dont 292 ms de test reel**. Facteur ~20 entre la
+charge et l isole : c est la signature de la famille, pas un contenu.
+
+Le fichier est deja nomme dans la liste du 17.08 ci-dessus. Le correctif de ce
+tick ne touche QUE des valeurs de dictionnaire i18n ; aucun lien plausible avec
+les destinataires de notification, et le fichier passe seul. **Artefact de
+charge confirme — pas de FLAKY_INVESTIGATION_REQUIRED ouvert.**
+
+Ce qui reste vrai : ne jamais lire « 1 failed » comme un verdict. La mesure qui
+tranche est le rejeu ISOLE, et elle coute deux secondes.

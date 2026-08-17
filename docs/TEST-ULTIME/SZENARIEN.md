@@ -69,7 +69,7 @@ nommés sont corrigés/re-mesurés, les réserves sont écrites avec leur motif.
 | 45 | **CLOS** (PASS-JOUÉ) ⟵ *n225 corrigé/re-mesuré le 17.08 : Verlauf = Lohn-Monat = 855,00 €* | n223 ✔, n224 ✔, n225 ✔ | écart URLAUB décoché des 7 contrats non-Vollzeit : pré-existant, constaté, pas touché |
 | 46 | **CLOS** (PASS-JOUÉ) | n226 ✔ | les 7 surcharges `urlaub:false` (données réelles, antérieures à la trace) : constatées, laissées telles quelles — décision métier à Wilfrid |
 | 47 | **CLOS** (PASS-JOUÉ) | n227 ✔, n228 ✔ | rétroactivité du volume sur les mois NON clos = design assumé (l'écran l'annonce) — le verrou des mois clos se juge au TEST 53 |
-| 48 | **OUVERT** — n229 ET n230 clos et re-mesurés ; **clause F JOUÉE et prouvée** (différentiel A→B→A' sur le bloc Monatsabschluss : photo 709,29 € intacte quand SZ passe de 50 % à 100 %, écart nommé +50,62 €, alerte éteinte au retour) ; mais la clause a nommé **deux défauts neufs, ni corrigés ni re-mesurés** | n229 ✔, n230 ✔, **n231 ✘**, **n232 ✘** | n231 : les deux portes d'export d'un mois CLOS émettent 759,91 € contre une photo à 709,29 €, sans un mot — l'écran nomme l'écart, les fichiers non · n232 : « Abschluss » traduit en « diplôme/graduation » dans les 5 langues, sur la phrase même qui alerte |
+| 48 | **CLOS** (PASS-JOUÉ) — les deux clauses (majorations nuit/dimanche/férié/cumuls · une règle modifiée ne réécrit pas les mois clos) jouées et prouvées ; les **quatre** défauts qu'elles ont nommés sont corrigés, déployés et re-mesurés en production | n229 ✔, n230 ✔, n231 ✔, **n232 ✔** | clause F : la photo tient à l'écran ET à la porte d'export (n231) ; le mot qui la nomme dit enfin « clôture » et non « diplôme » dans les 5 langues (n232) — sans qu'un euro bouge |
 | 49..100 | *non entamés* | | |
 
 **CE QUE CETTE TABLE A TROUVÉ.** La campagne se croyait au TEST 43. Elle est en
@@ -12650,8 +12650,119 @@ chaque ligne a celle de l'en-tête — ce qu'il voulait prouver. Sa fixture ne
 produit aucune ligne de données : il n'a jamais prouvé l'échappement du
 point-virgule qu'il nomme. Constat consigné, hors périmètre du n°231.
 
-### TEST 48 — ce qui reste avant clôture
+### TEST 48 · n°232 — LE MOT DE LA CLÔTURE DISAIT « DIPLÔME »
 
-n°229 ✔ · n°230 ✔ · **n°231 ✔ (clos ce tick)**. Reste **n°232** — l'`Abschluss`
-traduit en diplôme dans cinq langues, sur la phrase même qui alerte — sans banc
-ni correctif. TEST 48 reste **OUVERT** sur ce seul point.
+**MESURÉ D'ABORD, À L'ÉCRAN, AVANT DE TOUCHER UNE LIGNE** (chunk
+`index-CO6IyF9m.js`, français, August 2026 clos photo **88,00 €**, Std de
+T14-MA-B porté à 18 → vivant **709,29 €**) :
+
+> ⚠ Le mois a changé depuis **l'obtention du diplôme**: 88,00 € → 709,29 €
+> (+621,29 €). Veuillez expliquer ou **compléter à nouveau** pour le mois.
+
+Les chiffres étaient justes — c'est le n°231 qui les a portés jusqu'aux
+fichiers. Le **mot**, lui, mentait. `Abschluss` avait été lu dans son sens
+scolaire (obtenir un diplôme) et non dans son sens métier (fermer le mois) ;
+`abschließen` dans le sens « compléter » et non « clore ». La seule phrase de
+l'application qui AVERTIT qu'un mois déjà payé a bougé demandait donc de
+**compléter** un mois qu'il faut **re-clore**. LEÇON 48 — un mot est une
+assertion, et se teste comme un calcul.
+
+Famille **(ii)** — une valeur que personne ne lit : le fait métier existait,
+calculé et affiché, mais la couche de traduction ne le lisait pas et le
+remplaçait par un autre.
+
+**BALAYAGE DE FAMILLE.** Le motif n'est pas « une chaîne fausse » mais « le mot
+de la fermeture lu dans son sens scolaire ». Le grep du motif (diplôme ·
+graduation · mezuniyet · ukończenia studiów · absolvire · conclusion ·
+compléter) a nommé **cinq** chaînes allemandes, dans les **cinq** langues —
+**25 lignes** de `src/i18n.auto.js`, pas les 10 annoncées au tick précédent :
+
+| chaîne allemande | écran | avant (fr) | après (fr) |
+|---|---|---|---|
+| `Der Monat hat sich seit dem Abschluss verändert` | Monatsabschluss | l'obtention du diplôme | la clôture |
+| `Unverändert seit dem Abschluss.` | Monatsabschluss | l'obtention du diplôme | la clôture |
+| `Bitte erklären oder Monat neu abschließen.` | Monatsabschluss | compléter à nouveau | clôturer à nouveau |
+| `Die offenen Punkte werden im Abschluss vermerkt.` | Monatsabschluss | en conclusion | dans la clôture |
+| `🔒 Kontrolle abschließen` | **Präsenzkontrolle** | Inspection complète | Clore le contrôle |
+
+**LA VALEUR ATTENDUE NE VIENT PAS DU CODE CORRIGÉ.** Elle vient de la
+convention **déjà juste** de l'application sur le même fait métier :
+`Monats-Abschluss je Mitarbeiter` était rendu depuis toujours « **clôture**
+mensuelle » · « monthly **closing** » · « aylık **kapanış** » · «
+**zamknięcie** miesięczne » · « **închidere** lunară ». L'application détenait
+donc, par langue, **deux rendus justes et cinq faux** du même mot. Le bouton
+`🔒 Kontrolle abschließen` est le cas le plus net : sa propre boîte de
+confirmation `Kontrolle abschließen?` disait « **Clore le contrôle ?** » tandis
+que le bouton promettait « Inspection complète » — deux noms pour un seul acte.
+
+**RE-MESURE EN PRODUCTION** (build `index-CAnXTKTm.js`, chunk relu dans le
+DOM). Le cas exact rejoué, **les cinq langues au même écran, aux mêmes
+chiffres** :
+
+| langue | ligne d'alerte re-mesurée |
+|---|---|
+| fr | ⚠ Le mois a changé depuis **la clôture**: 88,00 € → 709,29 € (+621,29 €). Veuillez expliquer ou **clôturer à nouveau** le mois. |
+| en | ⚠ The month has changed since **the closing**: 88,00 € → 709,29 € (+621,29 €). Please explain or **close the month again**. |
+| tr | ⚠ Ay, **kapanıştan** bu yana değişti: 88,00 € → 709,29 € (+621,29 €). Lütfen açıklayın veya **ayı yeniden kapatın**. |
+| pl | ⚠ Miesiąc się zmienił **od zamknięcia**: 88,00 € → 709,29 € (+621,29 €). Proszę wyjaśnić lub **ponownie zamknąć miesiąc**. |
+| ro | ⚠ Luna s-a schimbat **de la închidere**: 88,00 € → 709,29 € (+621,29 €). Vă rugăm să explicați sau **să închideți din nou luna**. |
+
+**Les deux bouts cités égaux** : amont `abschluss/logic.js#abweichungZumSchnappschuss`
+→ `damals 88` · `jetzt 709.29` · `differenz 621.29` ; aval l'écran →
+`88,00 € → 709,29 € (+621,29 €)`, dans chacune des cinq langues. La `Somme` du
+mois est restée **709,29 €** pendant toute la mesure : **corriger un mot ne
+déplace pas un euro.**
+
+Les deux autres phrases du même écran, re-mesurées : « ✓ **Inchangé depuis la
+clôture.** » (mois clos, Std vidée) et « Les points ouverts sont notés **dans la
+clôture.** » (mois rouvert, sous « 🔒 Fermer quand même »). Et sur l'autre
+écran du balayage, Réalisation → Präsenzkontrolle : « **🔒 Clore le contrôle** »
+sur les trois groupes affichés — le bouton nomme enfin l'acte de sa
+confirmation. *Le bouton n'a pas été actionné : lire l'étiquette suffit à la
+preuve, et fermer un vrai contrôle sortait du périmètre du défaut.*
+
+**Sol rendu, différentiel A→B→A'** : A August clos 88,00 « ✓ Inchangé depuis la
+clôture » → B Std 18, vivant 709,29, écart +621,29 nommé dans 5 langues →
+A' Std vidée, vivant **88,00 €**, alerte éteinte et phrase verte revenue, puis
+August **ROUVERT** par le chemin réversible (motif tracé au Verlauf) — retour à
+`16 EN ATTENTE`, Somme **88,00 €**. Langue de l'interface remise sur **DE**, les
+libellés allemands intacts (`✓ Situation bestätigen` · `🔒 Kontrolle
+abschließen` · `↩ wieder öffnen`).
+
+Preuves : `docs/AUTOPILOT/local/n232-remesure-cinq-langues.txt` · captures
+`t48-n232-avant-1/2/3` et `t48-n232-apres-1/2/3/4/5`.
+
+Banc `src/modules/abschluss/__tests__/n232-der-abschluss-war-kein-diplom.test.js`
+(13 cas) : **UNIT** sur la surface exportée du traducteur (`ttFor`) — aucune des
+cinq chaînes ne rend `Abschluss` dans son sens scolaire, chacune emploie le mot
+de fermeture que l'application emploie déjà ailleurs, la référence
+`Monats-Abschluss je Mitarbeiter` est citée comme source de la valeur attendue,
+et le bouton `🔒 Kontrolle abschließen` doit nommer le même acte que sa
+confirmation. **KETTE dans les deux sens** : *amont* — les VRAIS écrans
+(`MonatsAbschluss.jsx`, `PraesenzKontrolle.jsx`) remettent bien CES clés à
+`tt()`, et aucune clé du panneau n'est absente du dictionnaire dans les cinq
+langues (une clé qui dérive ne casse rien visiblement : `tt()` rend l'allemand,
+et l'alerte redevient muette en français sans qu'un test rougisse) ; *aval* — le
+VRAI `schnappschuss` + `abweichungZumSchnappschuss` produisent l'écart, le VRAI
+`euro()` le formate, et la ligne est recomposée **exactement** comme
+`MonatsAbschluss.jsx:163-169` la rend, puis comparée caractère pour caractère à
+ce qui a été mesuré en production.
+
+*Deux remarques de banc (aucune n'est un défaut applicatif)* : le roumain
+conjugue « a închide » en « **Închizi** controlul? » — le motif de fermeture du
+banc est `nchi(d|z)`, pas `nchid`. Et `DICT.pl["Brutto"] === "Brutto"` parce que
+« brutto » **est** le mot polonais : le banc mesure donc la **présence** de
+l'entrée, pas sa différence avec l'allemand — une traduction identique est une
+décision, une entrée absente est un oubli.
+
+**CONSTAT LAISSÉ EN L'ÉTAT** (hors famille, hors périmètre) : le bouton
+`Monat wieder öffnen` est rendu « **Mois de réouverture** » — un verbe d'action
+devenu groupe nominal. Le motif est différent de celui du n°232 (ce n'est pas un
+contresens de sens, c'est une nominalisation) et le corriger ouvrirait un
+balayage qu'on ne saurait pas borner honnêtement ce tick. Consigné, non touché.
+
+### TEST 48 — CLÔTURE
+
+n°229 ✔ · n°230 ✔ · n°231 ✔ · **n°232 ✔ (clos ce tick)**. Les deux clauses du
+TEST 48 sont jouées et prouvées, les quatre défauts corrigés, déployés et
+re-mesurés en production. **TEST 48 = PASS-JOUÉ.**

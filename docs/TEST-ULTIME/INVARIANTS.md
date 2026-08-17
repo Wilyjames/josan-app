@@ -62,3 +62,22 @@ l'application ne présente plus.
 **Ce qui reste ouvert sur cet invariant** : le TEST 53 hérite de la charnière
 (*ce qui est verrouillé après clôture*), qui n'est pas le même sujet que
 *l'effet d'une règle modifiée sur un mois clos* — celui-ci est soldé.
+
+## MONEY — complément du 17.08 (n°232)
+
+Un correctif de **mots** a été mesuré contre cet invariant comme un correctif de
+calcul. `src/i18n.auto.js` ne contient que des VALEURS de dictionnaire : aucune
+clé, aucun calcul, aucune chaîne source allemande n'a été touchée. Vérifié à
+l'écran plutôt que déduit — pendant toute la re-mesure des cinq langues, la
+`Somme` du mois est restée **709,29 €**, la photo **88,00 €** et l'écart
+**+621,29 €**, identiques au centime au tick n°231.
+
+**Nommer n'est pas déplacer** : c'est le pendant, côté langue, du « nommer
+n'est pas verrouiller » établi au n°231. Un mot faux ne coûte pas un euro — il
+coûte l'action que l'euro appelait. La phrase disait « compléter » là où
+l'application attend « re-clore » : le montant restait juste, et le geste
+demandé était le mauvais.
+
+**STATUS** — la même mesure sert cet invariant : le statut du mois (clos /
+rouvert / jamais clos) est rendu à l'identique dans les cinq langues et ne
+change pas selon la langue de l'écran. Mesuré aux trois états.
