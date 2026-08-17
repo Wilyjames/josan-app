@@ -156,6 +156,10 @@ defaut. Detail, cause, balayage et re-mesure : `docs/TEST-ULTIME/SZENARIEN.md`
 | n230 | der stundenzettel und die lohntuer nennen nicht denselben euro |
 | n231 | die exporttuer liest den monatsabschluss nicht (OUVERT — TEST 48) |
 | n232 | der abschluss wurde in fuenf sprachen zum schulabschluss (OUVERT — TEST 48) |
+| n233 | die entscheidung erreichte nur eine tuer (TEST 49, clos) |
+| n234 | die familie hatte nur eine tuer (RETEST, clos aux deux volets) |
+| n235 | der nicht genommene urlaub (TEST 50, clos) |
+| n236 | die freigabe gab nichts frei (TEST 51, clos) |
 
 ## Retractes (I14 — erreurs de MESURE, pas de l app)
 

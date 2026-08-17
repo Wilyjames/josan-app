@@ -158,3 +158,44 @@ suivants : le serveur Playwright écrit ses captures dans le **répertoire du
 dépôt**, pas dans son dossier de sortie — il faut les déplacer, sinon elles
 apparaissent en `??` à la racine. Les nombres mesurés sont retranscrits
 ci-dessus et au ledger A ; l'image n'est qu'un appui.
+
+## n°236 — « für Lohn freigegeben » ne libérait rien (TEST 51)
+
+Corrélation : cas `P-TEST51-KLAERUNG` puis `P-TEST51-REMESURE`, T4-MA-STORNO,
+août 2026. Chunk d'origine `index-DaSlNqXL.js`, chunk du correctif
+`index-FnGe9bZ7.js`.
+
+**BEFORE (chunk d'origine, aucun cas ouvert)**
+- Lohn-Monat août 2026 : `T4-MA-STORNO | 1 | 4:00 | 88,00 € | – | 88,00 € | – | 88,00 €`, `Summe | 3 | 19:00 | 88,00 €`
+- Monatsabschluss : `16 OFFEN` — `Alle Stunden bestätigt 4` · `Ist-Zeiten ✓` · `Tankbelege ✓` · `Leistungsnachweise 6` · `Kosten-Vorschläge ✓` · `Lohn ohne schwere Auffälligkeit 6`
+- aucun bandeau d'attente
+
+**ACTION 1** — ouvrir un cas de Klärung sur ce Mitarbeiter et ce mois, puis le
+mener jusqu'à `geklärt` **sans** le libérer.
+
+**AFTER 1 (chunk d'origine) — LE DÉFAUT**
+- Lohn-Monat : **inchangé au centime** (`88,00 € · Auszahlung 88,00 €`)
+- Monatsabschluss : **`16 OFFEN`, six points inchangés**
+- EXPECTED_CHANGES : au moins un signe que le point contesté attend
+- **UNEXPECTED_CHANGES : aucun — et c'est précisément le défaut.** Un état
+  métier neuf (un euro en discussion) ne produisait AUCUN effet du côté de la
+  paie. Mesuré aux cinq statuts, y compris avant que la question soit posée.
+
+**ACTION 2** — correctif `0b25208`, déployé, production rechargée
+(`script[src]` = `index-FnGe9bZ7.js`).
+
+**AFTER 2 — LA RÈGLE RENDUE (différentiel A→B→A')**
+
+| | point `Lohn-Klärungen erledigt` | total | bandeau | T4-MA-STORNO | Summe |
+|---|---|---|---|---|---|
+| A — aucun cas | `✓ in Ordnung` | `16 OFFEN` | absent | `88,00 €` | `19:00 / 88,00 €` |
+| B — cas `Klärung erforderlich` | `• 1 offen` | `17 OFFEN` | `Lohn-Freigabe wartet auf Klärung: T4-MA-STORNO (Klärung erforderlich) — erst wenn der Fall für Lohn freigegeben ist, ist dieser Punkt bezahlbar.` | `88,00 €` | `19:00 / 88,00 €` |
+| A' — `für Lohn freigegeben` | `✓ in Ordnung` | `16 OFFEN` | disparu | `88,00 €` | `19:00 / 88,00 €` |
+
+- EXPECTED_CHANGES : le point de contrôle et le bandeau suivent l'état du cas ✔
+- **UNEXPECTED_CHANGES : aucune.** Les six points d'origine restent
+  `4 · ✓ · ✓ · 6 · ✓ · 6` ; les trois lignes d'argent du mois sont identiques
+  dans les trois états (`T14-MA-B 0,00 €`, `T14-MA-C 0,00 €`,
+  `T4-MA-STORNO 88,00 €`). **Invariant MONEY tenu : la règle neuve retient un
+  geste, elle ne déplace pas un euro.**
+- Sol rendu à l'identique du boot (`16 OFFEN`), 0 erreur console.

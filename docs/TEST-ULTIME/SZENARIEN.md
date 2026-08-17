@@ -13365,3 +13365,130 @@ de congés n'a pas déplacé un euro.
 **VERDICT TEST 50 — PASS-JOUÉ, FERMÉ.** Les clauses A–E l'étaient depuis
 `607d5eb` ; la clause « un jour de congé ne compte jamais deux fois » l'est
 depuis cette re-mesure. Le curseur passe au TEST 51.
+
+---
+
+## TEST 51 — KLÄRUNG
+
+> « Ouvre une Klärung entre Lohnmanager et Einsatzleiter. Vérifie : la question,
+> la réponse, le délai, la résolution, la trace — et que la paie du point
+> contesté attend la réponse. » (docs/TEST-ULTIME-COMPLET.md:807)
+
+**Wortlaut de rattachement — BLOC 13** (`docs/MISSION-BLOECKE.md:779-789`, mot à
+mot) : « Le Lohnmanager doit disposer d'une liste des cas à clarifier. Il doit
+pouvoir communiquer avec l'Einsatzleiter directement depuis le cas concerné.
+Statuts suggérés : Klärung erforderlich ; Frage gesendet ; Antwort erhalten ;
+geklärt ; **für Lohn freigegeben**. »
+
+**Objets P-\*** : cas `P-TEST51-KLAERUNG · 2026-08 · 4:00 h / 88,00 €` puis
+`P-TEST51-REMESURE` sur `T4-MA-STORNO`, août 2026. Les deux clos
+(`für Lohn freigegeben`) — inscrits au TEST-DATA.
+
+**Profils réels, pas de raccourci Administrator** : la question part de
+**Lohnbuchhaltung** (`akteur = Lohnbüro`), la réponse vient de **Einsatzleitung**
+(`wilfried_r@yahoo.fr`), la trace se lit en **Administrator**.
+
+### Le point contesté choisi
+`T4-MA-STORNO`, août 2026 — le seul homme du mois qui porte de l'argent :
+`1 Einsatz · 4:00 · 88,00 € Grundlohn · 88,00 € Brutto · 88,00 € Auszahlung`,
+et dont le Prüfassistent dit lui-même « 1 Schicht(en) mit Stunden, aber ohne
+Durchführungs-Nachweis ». Motif du cas, mot pour mot : « Schicht mit Stunden,
+aber ohne Durchführungs-Nachweis: bezahlen oder nicht? Lohn kann nicht allein
+entscheiden. »
+
+### Clause « la question » — PASS-JOUÉ
+Lohn → Klärung → `Fall anlegen` : la carte naît en **`KLÄRUNG ERFORDERLICH`**,
+`18.08.2026, 00:27 · Lohnbüro`. Puis `📨 Frage an Einsatzleitung` → statut
+**`FRAGE GESENDET`**, la question s'affiche sur le cas (`❓ …`) et la carte dit
+« Wartet auf Antwort der Einsatzleitung (Durchführung). »
+**Charnière AMONT mesurée** : cloche de l'Einsatzleitung — « Lohn-Klärung:
+T4-MA-STORNO · P-TEST51-KLAERUNG · 2026-08 · 4:00 h / 88,00 € » avec le texte
+intégral de la question, âge **1 Min.**, et un bouton **`Öffnen`** (pas
+seulement `⏰ Erinnerung` — l'acquis du n°52 tient). **NO-REENTRY** : un clic,
+**une** notification ; la seconde ligne « Lohn-Klärung » de la cloche est celle
+du TEST 30, âgée de 3 Tg.
+
+### Clause « la réponse » — PASS-JOUÉ
+Profil Einsatzleitung → Durchführung → section **`KLÄRUNGEN DES LOHNBÜROS (1)`**,
+qui porte le nom, le motif ET la question. Réponse envoyée ; la section
+**disparaît** aussitôt (la file de l'Einsatzleitung se vide).
+**Charnière AVAL mesurée** : le cas passe à **`ANTWORT ERHALTEN`** et affiche
+`💬 … — Einsatzleitung, 18.08.2026, 00:31` ; la cloche du **Lohn** passe de
+**5 → 6** et porte « Antwort der Einsatzleitung — T4-MA-STORNO », âge
+**Jetzt**, avec `Öffnen`. Les deux bouts de la charnière sont cités.
+
+### Clause « le délai » — PASS-JOUÉ
+Le fil horodate chaque pas et l'écart se lit : question **00:27** → réponse
+**00:31** (**4 minutes**) → décision **00:33** → libération **00:34** (**7
+minutes** en tout). Les cloches redisent le même délai en âge relatif
+(`1 Min.`, `Jetzt`). Aucune notion de *Frist* n'est promise par le Wortlaut :
+rien n'est inventé ici, le délai est **mesurable**, pas *surveillé*.
+
+### Clause « la résolution » — PASS-JOUÉ
+`✔ geklärt …` avec décision obligatoire → **`GEKLÄRT`**, `✔ … — Lohnbüro,
+18.08.2026, 00:33`. Puis `💶 für Lohn freigeben` → **`FÜR LOHN FREIGEGEBEN`**,
+et le cas quitte la liste ouverte (« Keine offenen Fälle — nichts zu klären. »).
+Les cinq statuts de la mission ont été traversés dans l'ordre, aucun sauté.
+
+### Clause « la trace » — PASS-JOUÉ
+Administrator → Verlauf : **cinq** entrées sous **un même ref `#f63573cd`**,
+chacune avec son auteur, son rôle et sa transition —
+`lohnklaerung angelegt` (00:27, Lohnbüro · Lohnbuchhaltung, `— → Klärung
+erforderlich`) · `lohnklaerung gefragt` (00:27, `Klärung erforderlich → Frage
+gesendet`) · `lohnklaerung beantwortet` (00:31, **wilfried_r@yahoo.fr ·
+Einsatzleitung**, `Frage gesendet → Antwort erhalten`) · `lohnklaerung geklaert`
+(00:33, `Antwort erhalten → geklärt`) · `lohnklaerung freigegeben` (00:34,
+`geklärt → für Lohn freigegeben`). Les textes (motif, question, réponse,
+décision) sont dans les détails, pas résumés.
+
+### Clause « LA PAIE DU POINT CONTESTÉ ATTEND LA RÉPONSE » — ÉCHOUÉE → défaut n°236 → RENDUE
+
+**Mesure d'origine (chunk `index-DaSlNqXL.js`).** Différentiel sur la condition
+« un cas est ouvert » :
+
+| état | ligne T4-MA-STORNO | Monatsabschluss |
+|---|---|---|
+| A — aucun cas | `1 · 4:00 · 88,00 € · Auszahlung 88,00 €` | `16 OFFEN`, six points |
+| B — `Klärung erforderlich` | **identique** | **identique** |
+| B' — `geklärt`, PAS libéré | **identique** | **identique** |
+
+La paie n'attendait à aucun moment. Le dernier statut du circuit s'appelle
+« für Lohn freigegeben » et ne libérait rien, puisque rien n'était retenu : la
+clôture du mois n'avait que six points et aucun ne regardait les Klärungen.
+
+**DÉFAUT n°236 — famille (ii), une valeur que personne ne lit.** Le statut était
+écrit, tracé au Verlauf, affiché sur son propre onglet ; aucune porte de la paie
+ne le lisait. Même leçon que le 08.08 pour le Prüfassistent, déjà inscrite dans
+`abschluss/logic.js` : *un garde-fou qui existe et ne se trouve pas sur le
+chemin ne garde rien.*
+
+**Correctif** (`0b25208`) — une seule autorité, `offeneFaelleImMonat`
+(`modules/lohn/klaerung.js`), lue par **deux** portes qui ne refiltrent pas :
+le **septième** point de clôture `Lohn-Klärungen erledigt` et le bandeau rouge
+de l'écran Lohn, dans la forme que l'app emploie déjà pour le verrou
+documentaire. **Aucun euro n'est retiré** : un cas porte un Mitarbeiter et un
+mois, pas un montant — déduire aurait été inventer une règle.
+
+**RE-MESURE EN PRODUCTION** (chunk **`index-FnGe9bZ7.js`**, Version ID
+`d9aca2e1-60f8-4249-b3eb-68cbd2b28baa`), différentiel A→B→A' :
+
+| état | point `Lohn-Klärungen erledigt` | total | bandeau Lohn-Monat | argent |
+|---|---|---|---|---|
+| A — aucun cas | `✓ in Ordnung` | `16 OFFEN` | absent | `88,00 €` · Summe `19:00 / 88,00 €` |
+| B — cas ouvert | **`• 1 offen`** | **`17 OFFEN`** | **`Lohn-Freigabe wartet auf Klärung: T4-MA-STORNO (Klärung erforderlich) — erst wenn der Fall für Lohn freigegeben ist, ist dieser Punkt bezahlbar.`** | `88,00 €` · Summe `19:00 / 88,00 €` |
+| A' — libéré | `✓ in Ordnung` | `16 OFFEN` | disparu | `88,00 €` · Summe `19:00 / 88,00 €` |
+
+La porte s'ouvre et se referme avec le cas, et **l'invariant MONEY est intact
+aux trois états** : pas un centime déplacé, témoins immobiles
+(`T14-MA-B 0,00 €`, `T14-MA-C 0,00 €`). Les six points d'origine sont
+inchangés (`4 · ✓ · ✓ · 6 · ✓ · 6`). Sol rendu à l'identique du boot.
+0 erreur console.
+
+**VOISIN RE-JOUÉ APRÈS DÉPLOIEMENT (étape 8 du pipeline).** Verwaltung → Urlaub
+sur le chunk neuf : `T14-MA-B — · 2 −3 VERDRÄNGT · 0 · —` et témoins
+`Alain Pierre Nguemnang 12 · 0 · 0 · 12`, `T4-MA-STORNO 12 · 0 · 0 · 12` —
+identiques au sol du n°235 clos au tick précédent.
+
+**VERDICT TEST 51 — PASS-JOUÉ, FERMÉ.** Les cinq clauses sont prouvées à
+l'écran, la sixième l'est depuis le correctif n°236 déployé et re-mesuré dans
+ce même tick. Le curseur passe au TEST 52.
