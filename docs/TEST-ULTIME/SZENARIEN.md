@@ -71,7 +71,8 @@ nommés sont corrigés/re-mesurés, les réserves sont écrites avec leur motif.
 | 47 | **CLOS** (PASS-JOUÉ) | n227 ✔, n228 ✔ | rétroactivité du volume sur les mois NON clos = design assumé (l'écran l'annonce) — le verrou des mois clos se juge au TEST 53 |
 | 48 | **CLOS** (PASS-JOUÉ) — les deux clauses (majorations nuit/dimanche/férié/cumuls · une règle modifiée ne réécrit pas les mois clos) jouées et prouvées ; les **quatre** défauts qu'elles ont nommés sont corrigés, déployés et re-mesurés en production | n229 ✔, n230 ✔, n231 ✔, **n232 ✔** | clause F : la photo tient à l'écran ET à la porte d'export (n231) ; le mot qui la nomme dit enfin « clôture » et non « diplôme » dans les 5 langues (n232) — sans qu'un euro bouge |
 | 49 | **CLOS** (PASS-JOUÉ) — Ausfallschicht **payée** et **non payée** dans la paie du mois, jouées sur la même Schicht par différentiel A→B→C→A' | n233 ✔ | la décision « Zuschläge einrechnen » n'atteignait qu'une porte sur trois : le Stundenzettel remis au Mitarbeiter disait 558,00 € quand le DATEV en versait 621,29 € |
-| 50..100 | *non entamés* | | |
+| 50 | **JOUÉ** (PASS-JOUÉ sur 5 clauses : deux Nachweise · deux exports · deux comptes d'heures · le congé ne compte qu'une fois DANS le Nachweis · rien ne se mélange) — **fermeture suspendue au n°235** | n235 ⏳ | le congé compte bien une fois dans le Nachweis, mais l'Urlaub-Verwaltung consomme 5 jours quand le Nachweis n'en reconnaît que 2 — 3 jours déclassés en `Krank` restent débités du solde |
+| 51..100 | *non entamés* | | |
 
 **CE QUE CETTE TABLE A TROUVÉ.** La campagne se croyait au TEST 43. Elle est en
 réalité au **TEST 15** : deux TESTs ont été dépassés sans que leur dernière
@@ -13138,3 +13139,137 @@ dimanche recompte comme Einsatz, puisqu'elle a de nouveau lieu — `T14-MA-C`
 0,00 €, `T4-MA-STORNO` 1 · 4:00 · 88,00 €, **Summe 3 · 19:00 · 88,00 €**.
 Le sol du n°233 est retrouvé au centime. MONEY : les heures reviennent, aucun
 euro ne bouge — T14-MA-B n'a pas de Stundensatz. Capture `n234-revers-a4`.
+
+---
+
+## TEST 50 — BÜROLOHN ET DOUBLE APPARTENANCE
+
+> « Un Mitarbeiter bureau **et** chantier. Vérifie : deux Nachweise · deux
+> exports · deux comptes d'heures · un jour de congé ne compte jamais deux
+> fois · rien ne se mélange. » (docs/TEST-ULTIME-COMPLET.md, TEST 50)
+
+Wortlaut n°143 fait foi : « un mitarbeiter qui trabaille au bureau peu aussi
+aller au baustelle..mais dans ce cas il a deux nachweis independant l un de
+l autre » — **pas un document fusionné, pas un total commun**.
+
+### Le sujet : personne n'a été fabriqué
+
+`T14-MA-B` (`3r9br6e`) fait RÉELLEMENT les deux en août 2026, dans les données
+de production, avant tout geste de campagne :
+6 h de Büro validées le 03.08 · 2 Einsätze (20.08, 23.08) · Urlaub genehmigt
+24.–28.08 · Krank genehmigt 25.–27.08 · Konditionen Büro `fix 3000 €`,
+Büro-Soll 168 h. Aucun semis n'a été nécessaire pour les cinq clauses.
+
+**Sol relu avant le premier geste** (Lohn-Monat, August 2026) : `T14-MA-B`
+2× OHNE SATZ · 15:00 · 0,00 € · `T4-MA-STORNO` 1 · 4:00 · 88,00 € ·
+**Summe 3 · 19:00 · 88,00 €**. Le sol du n°233/234 est retrouvé au centime.
+
+### Clause A — DEUX NACHWEISE. Joué.
+
+Le sélecteur `🛠 Nachweis Baustelle | 🏢 Nachweis Büro` n'apparaît QUE pour qui
+fait les deux (`hatBeides`) — il est là. Les deux documents, même homme, même
+mois, mesurés l'un après l'autre :
+
+| | Baustelle | Büro |
+|---|---|---|
+| Stand – Arbeitsvertrag | `—` | **`Büro-Soll`** |
+| Ges. Lohn Stunden | **31 Std.** | **6 Std.** |
+| damier `BÜRO` | **—** | **6** |
+| damier `URLAUB` | **16** | **—** |
+| damier `KRANK` | 24 | — |
+| lignes du jour | 7 (20, 23, 24, 25, 26, 27, 28.08) | 1 (03.08) |
+
+Le total commun `31 + 6 = 37` **n'existe nulle part à l'écran**. Captures
+`t50-a1`, `t50-a2`.
+
+### Clause B — UN JOUR DE CONGÉ NE COMPTE PAS DEUX FOIS. Joué aux deux bouts.
+
+Le jour d'Urlaub vit dans **UN SEUL** des deux documents : `URLAUB = 16 h` au
+Baustelle, `—` au Büro. Et à l'intérieur du document Baustelle la règle tient
+déjà : 25, 26, 27.08 portent `Krank` avec la puce **`STATT URLAUB`** — la
+catégorie qui a cédé est NOMMÉE, pas escamotée.
+
+**Le cas limite a été joué** (semis `P-TEST50`, 3 h de Büro posées le 24.08,
+un jour d'Urlaub, validées puis effacées) : le jour bascule en `Büro`, la ligne
+du Büro affiche **`Büro STATT URLAUB`**, le Baustelle passe de 31 → 23 Std et
+`URLAUB` de 16 → 8. Le jour compte UNE fois, et l'application dit laquelle a
+cédé. Capture `t50-c1`. Semis retiré, ventilation revenue à `6 h / 3000,00 €`.
+
+### Clause C — DEUX COMPTES D'HEURES. Joué par différentiel A→B→A'.
+
+`azkMerkKey` sépare `maId|monat` de `maId|buero|monat`. Prouvé à l'écran, pas
+au code : `AZK Vormonat = 40` posé sur le document **Büro** → Büro NEU
+`-162 → -122`; bascule sur **Baustelle** → le champ y vaut toujours **`0`**
+avec la puce **`AUTOMATISCH`**, NEU `0`. Les 40 h n'ont pas fui. Restauré :
+champ vidé, puce `AUTOMATISCH` revenue, NEU **`-162`** — l'état A au chiffre
+près. Capture `t50-b1`.
+
+Deux références de Soll pour le même homme et le même mois : `—` (aucun contrat
+chantier) contre **168** (Konditionen Büro). Ist **55** contre Ist **6**.
+« azk bureau pour bureau .. azk baustelle pour baustelle » tient.
+
+### Clause D — DEUX EXPORTS. Joué, contenu capturé à la porte.
+
+Les octets remis au téléchargement ont été lus aux deux portes :
+
+`Josan_DATEV_Lohn_2026-08.csv` — Lohnart **1000** `Grundlohn`
+```
+3r9br6e;T14-MA-B;;2026-08;1000;Grundlohn;15.00;0.00;offen;;
+74mhuf0;T4-MA-STORNO;;2026-08;1000;Grundlohn;4.00;88.00;offen;;
+```
+`DATEV-Buero-2026-08.csv` — Lohnart **1010 / 1011**
+```
+3r9br6e;T14-MA-B;;2026-08;1011;Bürolohn (Fixgehalt);0.00;3000.00
+74mhuf0;T4-MA-STORNO;;2026-08;1010;Bürolohn;4.00;60.00
+```
+
+Le même homme sort par les DEUX portes, sous des Lohnarten DIFFÉRENTES, avec
+des heures différentes (15.00 contre 0.00) et des montants différents (0.00
+contre 3000.00) — **jamais additionnés, jamais dupliqués**. Disjonction
+vérifiée dans les deux sens : `22zxqsj` (que du bureau) est absent du DATEV
+chantier ; `qj97n7h` (que du chantier) est absent du DATEV Büro.
+
+Deux PDF aussi, deux noms qui ne se confondent pas :
+`Nachweis_Baustelle_T14-MA-B_2026-08.pdf` (62 799 o) et
+`Nachweis_Buero_T14-MA-B_2026-08.pdf` (47 669 o). Marqueurs comptés dans les
+octets : `Urlaub` ×12 / `Krank` ×16 côté Baustelle contre ×4 / ×4 côté Büro
+(en-têtes du gabarit seuls) — les journées d'absence ne sont QUE dans le
+document chantier.
+
+### Clause E — RIEN NE SE MÉLANGE. Joué.
+
+La ventilation `BAUSTELLE (H) | BAUSTELLE (€) | BÜRO (H) | BÜRO (€)` est bien
+en colonnes séparées, **sans colonne « Gesamt »**. `T4-MA-STORNO` : 4 h /
+**88,00 €** au chantier — exactement la Summe du Lohn-Monat — et 4 h /
+**60,00 €** au bureau (4 × 15 €/h), jamais additionnés.
+MONEY : aucun euro inventé, aucun compté deux fois. IDENTITY : `3r9br6e` porte
+le même id et le même nom dans les deux documents et les deux exports.
+
+### CE QUE LE TEST A TROUVÉ — DÉFAUT n°235
+
+La clause « un jour de congé ne compte jamais deux fois » tient **dans le
+Nachweis**. Elle ne tient PAS entre le Nachweis et l'**Urlaub-Verwaltung**.
+
+Mesuré en production, données réelles, semis retiré :
+
+* Urlaub genehmigt `24.–28.08` = 5 jours ouvrés → `URLAUB-VERWALTUNG :
+  **GENOMMEN = 5**`
+* Krank genehmigt `25.–27.08` → le Nachweis déclasse ces 3 jours et l'écrit :
+  `Krank` **`STATT URLAUB`**
+* Le Nachweis compte donc **2** jours d'Urlaub réels (`URLAUB = 16 h`)
+* L'Urlaub-Verwaltung en a consommé **5**
+
+**Trois jours de congé sont retirés du solde alors que le document de paie du
+même homme dit qu'ils n'ont pas été pris.** Le même jour calendaire compte
+deux fois : `Krank` dans le Nachweis et le Lohn, `Urlaub consommé` dans le
+solde.
+
+Famille **(iii) — le déclencheur manquant**. La règle existe et elle est LUE
+(`einTagEineKategorie` / `KATEGORIE_VORRANG`, la puce `STATT URLAUB` s'affiche),
+mais elle est calculée au rendu du Nachweis et **rien ne l'apporte au compteur
+d'Urlaub**. `genommen` est un compteur STOCKÉ, incrémenté à l'approbation par
+`neueUrlaubstage()` et décrémenté au storno ; il n'apprend jamais qu'un fait
+postérieur a déclassé un de ses jours.
+
+Le défaut est **antérieur à ce tick** : le semis `P-TEST50` a été effacé avant
+la mesure ci-dessus, les 3 jours fantômes viennent du Krank, pas de la campagne.
