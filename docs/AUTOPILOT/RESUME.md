@@ -1,7 +1,7 @@
 # CAPSULE — reprise immediate
 
 phase  : P1 (TESTS 1..100)
-cursor : **TEST 34 — CONTROLE, REFUS ET ESCALADE**
+cursor : **TEST 35 — VORLAGE-NACHWEIS** (ouvert, 1 clause sur 4 jouee)
 nextN  : **n208**
 profil de travail : **Administrator** (rendu comme trouve, I3)
 
@@ -9,14 +9,20 @@ profil de travail : **Administrator** (rendu comme trouve, I3)
 > L histoire est dans `docs/TEST-ULTIME/SZENARIEN.md` (ledger A), et lui seul.
 > Plafond 40 lignes.
 
-## ETAT — TESTS 31, 32 et 33 CLOS · curseur -> TEST 34
+## ETAT — TEST 34 BLOQUE (ecrit), TEST 35 OUVERT
 
-n203 · n204 · n205 · n206 · n207 : clos, deployes, re-mesures (ledger A).
-TEST 33 clos, 5 clauses. Prochain : **TEST 34 — CONTROLE, REFUS ET ESCALADE**
-(`TEST-ULTIME-COMPLET.md:659`) : accepte · refuse avec motif · corrige ·
-re-soumis · escalade apres plusieurs refus, chaque etape tracee et notifiee
-a la bonne personne. Matiere deja en place : deux LN EINGEREICHT deposes par
-`T4-MA-STORNO` (voir P-* ci-dessous), prets a etre acceptes ou refuses.
+**TEST 34** : rien a controler, la file `ZU PRUEFEN` est a 0 et deposer un LN
+exige un fichier que ce panneau ne sait pas fournir. Reserve ecrite au ledger.
+Y revenir si `ZU PRUEFEN` redevient non nul.
+
+**TEST 35 — VORLAGE-NACHWEIS**, ecran `Lohn (automatisch)` > onglet
+`Nachweis`. Clause « ne se substitue jamais aux donnees reelles » = PASS-JOUE
+(le gabarit calcule, les colonnes vides disent `—` et non `0`, et le bouton
+PDF n existe pas sans donnees). **PROCHAIN GESTE** : remplir le MEME gabarit
+sur un SECOND Mitarbeiter et un SECOND mois (rien du premier ne doit fuir),
+puis chercher une surface d edition du gabarit. Et surtout : la clause
+« storniert n apparait jamais » n est PAS prouvee — `P-TEST17-STORNO` est un
+NOM que j ai donne, pas un ETAT mesure ; il faut storner puis recompter.
 
 ## ⏳ CANDIDATS ECRITS, NON CONVERTIS
 
