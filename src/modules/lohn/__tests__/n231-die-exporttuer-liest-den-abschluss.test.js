@@ -103,13 +103,17 @@ describe("n231 UNIT — abschlussVermerk : nommer l'état du mois, ou se taire",
     expect(vermerkFelder(v)).toBe("geschlossen;300.00;-100.00");
   });
 
-  it("mois ROUVERT : la photo SURVIT, donc le fichier la porte encore", () => {
-    // Le dépôt le dit : « Rouvrir n'efface pas la photo. » L'écran montre
-    // l'écart dès qu'une photo existe, fermé ou non — le fichier suit l'écran.
+  it("mois ROUVERT : l'état est nommé, l'écart NON — le fichier suit l'écran", () => {
+    // La photo survit à une réouverture (le dépôt le dit), mais l'écran ne la
+    // PRÉSENTE plus : le bloc d'écart de MonatsAbschluss vit sous
+    // `geschlossen && schnappschuss`. Mesuré en production le 17.08.2026 sur
+    // August 2026 rouvert : aucune ligne d'écart, alors que la photo existe.
+    // Le fichier n'en dit pas plus que l'écran — sinon on invente une règle.
     const snap = schnappschuss({ monat: MONAT, lohnRes: lohnMonat(20) });
     const v = abschlussVermerk({ status: "offen", schnappschuss: snap }, lohnMonat(30));
     expect(v.status).toBe("offen");
-    expect(vermerkFelder(v)).toBe("offen;200.00;+100.00");
+    expect(v.differenz).toBeNull();
+    expect(vermerkFelder(v)).toBe("offen;;");
   });
 
   it("mois clos SANS photo : l'état est dit, rien n'est inventé autour", () => {
@@ -203,17 +207,18 @@ describe("n231 KETTE — du dépôt de clôture jusqu'aux deux fichiers du Steue
       ["Mitarbeiter", "Steuerklasse", "Einsaetze", "NettoStunden", "Grundlohn", "Zuschlaege",
         "AbwesenheitBezahlt", "Brutto", "Abzuege", "Auszahlung"]);
 
-    // (c) un mois rouvert par le VRAI dépôt, motif exigé : la photo reste,
-    //     donc le fichier continue de la porter — l'écart ne disparaît pas
-    //     parce qu'on a rouvert.
+    // (c) un mois rouvert par le VRAI dépôt, motif exigé : le fichier NOMME
+    //     qu'il est redevenu ouvert, et cesse de le comparer à une photo que
+    //     l'écran ne présente plus. Ni plus ni moins que l'écran.
     await abschlussRepository.schliessen({
       monat: MONAT, akteur: "P-TEST48", schnappschuss: schnappschuss({ monat: MONAT, lohnRes: res }) });
     await abschlussRepository.oeffnen({
       monat: MONAT, akteur: "P-TEST48", grund: "P-TEST48 — sol rendu apres la clause F" });
     const rouvert = await abschlussRepository.fuerMonat(MONAT);
     expect(rouvert.status).toBe("offen");
+    expect(rouvert.schnappschuss).toBeTruthy();          // la photo, elle, reste
     expect(spalten(csvDatev(lohnMonat(30), sdMit(30), rouvert), 1).slice(-3))
-      .toEqual(["offen", "200.00", "+100.00"]);
+      .toEqual(["offen", "", ""]);
   });
 
   it("un export reste une LECTURE : deux appels de suite donnent le même fichier", async () => {

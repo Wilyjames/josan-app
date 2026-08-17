@@ -165,9 +165,14 @@ export function abweichungZumSchnappschuss(snap, lohnRes) {
 export function abschlussVermerk(abschluss, lohnRes) {
   const ab = abschluss || null;
   if (!ab || !ab.status) return null;
-  // La photo SURVIT à une réouverture (cf. repository) et l'écran montre
-  // l'écart dès qu'une photo existe, fermé ou non. On suit l'écran.
-  const abw = ab.schnappschuss ? abweichungZumSchnappschuss(ab.schnappschuss, lohnRes) : null;
+  // L'ÉCART NE SE MONTRE QUE SUR UN MOIS FERMÉ. Mesuré à l'écran le
+  // 17.08.2026 : MonatsAbschluss ne rend ce bloc que sous `geschlossen &&
+  // schnappschuss` — un mois rouvert n'affiche plus d'écart, bien que sa
+  // photo survive. Le fichier dit ce que l'écran dit, ni plus ni moins :
+  // comparer à une photo que l'application ne présente plus serait une règle
+  // inventée. Un mois rouvert est redevenu vivant, et le fichier le NOMME.
+  const abw = (ab.status === "geschlossen" && ab.schnappschuss)
+    ? abweichungZumSchnappschuss(ab.schnappschuss, lohnRes) : null;
   return {
     status: ab.status,
     damals: abw ? abw.damals : null,

@@ -33,3 +33,32 @@ seul geste.
 
 Levée exigée avant `DONE` : une autorité unique lue par les portes d'export,
 ou un refus/avertissement explicite à la porte. À rouvrir : TEST 48, TEST 53.
+
+---
+
+## n°231 — LEVÉE DE LA BRÈCHE (17.08.2026, build `index-CO6IyF9m.js`)
+
+**`MONEY` — repassé `PROUVÉ` pour ce chemin.** Aucun euro ne sortait faux : il
+sortait **sans son contexte**, ce qui revient au même pour qui le book. Les
+quatre portes d'export émettent désormais le montant vivant *accompagné* de la
+photo du mois clos et de l'écart chiffré. Mesuré : `Summe` **709.29** avec
+`MonatAbschlussBrutto=88.00` et `MonatAbweichung=+621.29` sur la même ligne.
+Le montant n'a **pas** été réécrit — nommer n'est pas verrouiller.
+
+**`SINGLE_SOURCE` — levé.** « Le Brutto d'un mois CLOS » avait deux autorités
+qui ne se parlaient pas. Elles ne sont pas fusionnées (ce sont deux faits
+réels : ce sur quoi on a payé, et ce que disent les règles d'aujourd'hui) —
+elles sont **rendues indissociables à la sortie**. La comparaison a une seule
+autorité, `abschluss/logic.js#abschlussVermerk`, bâtie sur celle que l'écran
+lit déjà (`abweichungZumSchnappschuss`) ; aucune porte ne la recalcule.
+
+**Garde-fou contre la re-divergence** : la règle d'affichage de l'écran fait
+foi pour le fichier. L'écart n'est émis que sous `status === "geschlossen"`,
+parce que `MonatsAbschluss.jsx` ne rend son bloc que sous
+`geschlossen && ab.schnappschuss` — vérifié à l'écran, pas supposé. Un mois
+rouvert est **nommé** (`offen;;`) sans être comparé à une photo que
+l'application ne présente plus.
+
+**Ce qui reste ouvert sur cet invariant** : le TEST 53 hérite de la charnière
+(*ce qui est verrouillé après clôture*), qui n'est pas le même sujet que
+*l'effet d'une règle modifiée sur un mois clos* — celui-ci est soldé.

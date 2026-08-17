@@ -12573,3 +12573,85 @@ défauts qu'elle a nommés — **n°231** (la porte d'export ne lit pas la clôt
 et **n°232** (l'Abschluss traduit en diplôme) — qui n'ont ni banc, ni
 correctif, ni re-mesure. Les défauts n°229 et n°230 sont, eux, clos et
 re-mesurés.
+
+### DÉFAUT n°231 — CLOS : la porte d'export lit enfin la clôture
+
+**Correctif** — `abschluss/logic.js#abschlussVermerk` (+ `VERMERK_SPALTEN`,
+`vermerkFelder`) : UNE autorité, bâtie sur `abweichungZumSchnappschuss`, celle
+que l'écran lit déjà. Les **quatre** portes écrivent ce qu'elle dit, aucune ne
+recalcule : `logic.js#csvMonat`/`#csvDatev` (module, 3e paramètre `abschluss`),
+`LohnBereich.jsx` (lecture par la MÊME `queryKey` que le bloc Monatsabschluss),
+et les deux portes du menu legacy (`App.jsx`, lecture à la demande de
+`state:monatsabschluss`).
+
+Trois colonnes **en queue** de ligne — `MonatStatus`, `MonatAbschlussBrutto`,
+`MonatAbweichung` — pour que les colonnes 1..n du lecteur positionnel du
+Steuerberater ne bougent pas. Le préfixe `Monat` dit que le fait est celui du
+MOIS : la photo ne retient que des totaux, jamais un écart par Mitarbeiter.
+
+**DÉCISION (motif)** : *nommer n'est pas verrouiller*. Les montants exportés
+restent ceux du calcul vivant. Interdire l'export d'un mois clos serait une
+porte de plus (famille i) ; réécrire les chiffres inventerait une règle que le
+Wortlaut ne donne pas. La règle appliquée est celle que l'application écrit
+elle-même : *« Beim Schließen wird ein Stand festgehalten — danach ist jede
+Abweichung sichtbar statt unbemerkt. »*
+
+**DÉCISION (motif)** — corrigée EN COURS DE TICK par la mesure à l'écran : la
+première version émettait aussi la photo et l'écart pour un mois **rouvert**,
+au motif supposé que « l'écran montre l'écart dès qu'une photo existe ». Faux.
+Mesuré en production sur August rouvert : aucune ligne d'écart. Le bloc de
+`MonatsAbschluss.jsx` vit sous `geschlossen && ab.schnappschuss`. Le fichier a
+été ramené à la règle de l'écran — un mois rouvert est **nommé** `offen`, et
+n'est plus comparé à une photo que l'application ne présente plus. Une règle
+supposée du produit se vérifie à l'écran avant d'être écrite dans un fichier
+qui part chez un tiers.
+
+**RE-MESURE EN PRODUCTION** (build `index-CO6IyF9m.js`, chunk relu dans le DOM).
+Le cas exact rejoué : August 2026 **clos** (photo **88,00 €**), puis Std de
+T14-MA-B porté à 18 → vivant **709,29 €**, l'écran nommant
+« 88,00 € → 709,29 € (**+621,29 €**) ». Les **quatre** portes, lues sur disque :
+
+| porte | signature | queue de ligne |
+|---|---|---|
+| module DATEV | `8101;Sonntagszuschlag;5.63;50.63` | `geschlossen;88.00;+621.29` |
+| module CSV | `"Summe";…;709.29;0.00;709.29` | `geschlossen;88.00;+621.29` |
+| legacy CSV | colonne `Abgerechnet` (signature de cette porte) | `geschlossen;88.00;+621.29` |
+| legacy DATEV | identique au module — « deux portes, une table » | `geschlossen;88.00;+621.29` |
+
+**Les deux bouts cités égaux** : écran `88,00 € → 709,29 € (+621,29 €)` ·
+fichier `MonatAbschlussBrutto=88.00` / `MonatAbweichung=+621.29`, la `Summe`
+valant toujours **709.29** — l'argent n'a pas été réécrit.
+
+**Voisin qui passait déjà** (non-régression) : Dezember 2026, aucun
+enregistrement de clôture → `;;`, trois champs vides, huit colonnes DATEV à
+leur place et montants intacts (`1004;Feiertag;8.00;144.00`). Un `0.00` ici
+aurait laissé croire qu'un mois a été arrêté à zéro euro.
+
+**Sol rendu, différentiel A→B→A'** : A August clos 88,00 « ✓ Unverändert » →
+B Std 18, vivant 709,29, écart +621,29 nommé → A' Std vidée, vivant **88,00 €**,
+« ✓ Unverändert seit dem Abschluss », puis August **ROUVERT** par le chemin
+réversible (motif tracé au Verlauf) — retour à `16 OFFEN`, Somme **88,00 €**.
+Sonde navigateur (capture des Blob d'export) retirée dans le même tick.
+
+Preuves : `docs/AUTOPILOT/local/n231-correctif-remesure-621-29.txt` ·
+captures `t48-n231-a-monat-geschlossen-88-vs-709-29-ecart-621-29.jpeg` et
+`t48-n231-b-sol-rendu-aout-rouvert-88-00.jpeg`.
+
+Banc `src/modules/lohn/__tests__/n231-die-exporttuer-liest-den-abschluss.test.js`
+(11 cas) : **UNIT** sur la règle du module CLÔTURE (mois inconnu → champs vides
+jamais des zéros ; écart signé dans les deux sens ; mois clos sans photo ; mois
+rouvert nommé sans écart) et **KETTE** dans les deux sens — le VRAI dépôt ferme
+le mois, les VRAIES portes de la paie le nomment, et le chiffre du fichier est
+asserté **égal** à celui que l'écran lit (`abweichungZumSchnappschuss`).
+
+*Remarque de banc (pas un défaut applicatif)* : `szenario.27b I7` comptait
+`8` colonnes DATEV en dur. Il compte désormais la largeur réelle et vérifie que
+chaque ligne a celle de l'en-tête — ce qu'il voulait prouver. Sa fixture ne
+produit aucune ligne de données : il n'a jamais prouvé l'échappement du
+point-virgule qu'il nomme. Constat consigné, hors périmètre du n°231.
+
+### TEST 48 — ce qui reste avant clôture
+
+n°229 ✔ · n°230 ✔ · **n°231 ✔ (clos ce tick)**. Reste **n°232** — l'`Abschluss`
+traduit en diplôme dans cinq langues, sur la phrase même qui alerte — sans banc
+ni correctif. TEST 48 reste **OUVERT** sur ce seul point.

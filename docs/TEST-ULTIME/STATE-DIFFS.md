@@ -46,3 +46,30 @@ AFTER (B) : Lohn-Monat Summe **759,91 €** (Zuschläge 113,91 : NZ 12,66 + SZ *
 EXPECTED_CHANGES : le SZ double (50,63 → 101,25, soit +50,62 au centime affiché) et le vivant seul bouge ; la photo d'un mois clos ne bouge pas. Les deux sont vérifiés.
 UNEXPECTED_CHANGES : **une, et c'est le défaut n231** — les deux portes d'export, ouvertes dans l'état B, sortent **759,91 €** (DATEV `8101;…;101.25` ; CSV `"Summe";…;759.91`) sans nommer ni la clôture ni l'écart. La photo tient à l'écran et cède dans les fichiers. Aucun autre MA n'a bougé (T14-MA-C 0,00 € · T4-MA-STORNO 88,00 € identiques en A et en B).
 RESTORE (A') : SZ remis à `50` → Summe **709,29 €**, Zuschläge **63,29 €**, message remplacé par « ✓ Unverändert seit dem Abschluss. » — le BEFORE est reconstruit **au centime**, l'alerte s'éteint seule (ce n'est pas un verrou), et le taux est prouvé restauré par le chiffre plutôt que par affirmation.
+
+---
+
+## TEST 48 · n231 — RE-MESURE DU CORRECTIF (build `index-CO6IyF9m.js`)
+
+BEFORE (A) : August 2026 **clos**, photo **88,00 €** · Lohn-Monat Summe **88,00 €**
+(`T14-MA-B` `2× OHNE SATZ · 15:00 · 0,00 €`) · Monatsabschluss : « ✓ Unverändert
+seit dem Abschluss » · les quatre portes émettent `geschlossen;88.00;0.00`.
+ACTION : un seul geste — Stundenlöhne, ligne `T14-MA-B`, 1re colonne `Std` : vide → `18`.
+AFTER (B) : Summe **709,29 €** (Grundlohn 358,00 · Zuschläge 63,29 · ABW. BEZ. 288,00)
+· photo **88,00 € INCHANGÉE** · écran : « Der Monat hat sich seit dem Abschluss
+verändert: 88,00 € → 709,29 € (+621,29 €). Bitte erklären oder Monat neu abschließen. »
+EXPECTED_CHANGES : seul le vivant bouge ; la photo d'un mois clos ne bouge pas ;
+**et les fichiers nomment désormais les deux** — vérifiés aux quatre portes :
+`geschlossen;88.00;+621.29`, la `Summe` du CSV valant toujours `709.29`.
+UNEXPECTED_CHANGES : **aucun**. Les huit colonnes DATEV et les dix du CSV sont à
+leur place d'origine ; les montants par Lohnart sont ceux du tick n230 au centime
+(`270.00 · 288.00 · 12.66 · 50.63`) ; `T14-MA-C` 0,00 € et `T4-MA-STORNO` 88,00 €
+identiques en A et en B ; zéro erreur console.
+RESTORE (A') : `Std` vidée → Summe **88,00 €**, « ✓ Unverändert seit dem Abschluss »
+— le BEFORE est reconstruit au centime. Puis August **ROUVERT** par le chemin
+réversible (« Monat wieder öffnen », motif tracé au Verlauf) : retour à `16 OFFEN`,
+Somme 88,00 € — l'état d'origine du tick précédent. Sonde navigateur retirée.
+
+**Contre-état joué le même tick** (mois SANS enregistrement de clôture) :
+Dezember 2026 → `;;` aux trois colonnes, montants intacts
+(`1004;Feiertag;8.00;144.00`). Rien n'est affirmé d'un mois qu'on n'a pas arrêté.
