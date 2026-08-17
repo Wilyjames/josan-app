@@ -8469,3 +8469,42 @@ pas supposées).
 **LE BANC TOMBE SANS LE CORRECTIF** : `2 échecs / 4 passés`, `6/6` après.
 Deux étages : UNIT (un bouton verrouillé dit pourquoi) et KETTE (la porte,
 le motif et les cinq langues).
+
+### n209 — RE-MESURE EN PRODUCTION · **PASS-JOUE**
+
+Suite `468/468 fichiers, 7392 tests`, EXIT=0. Deploy EXIT=0, chunk charge et
+verifie a l ecran : `index-FyHPP5Rs.js`.
+
+| | avant | apres |
+|---|---|---|
+| `ablehnen` disabled | `true` | `true` — la regle tient |
+| `title` | **`null`** | **`Bitte zuerst den Nachweis öffnen`** |
+| indice visible | absent | **`· zuerst öffnen`** |
+
+Non-regression a l ecran : le `<select>` voisin garde son `title="Status
+wählen"`, les 3 selects de la table repondent, le bouton `⬇` est intact.
+Le bouton `✓ geprüft` n est pas rendu sur cette ligne — normal, `r.rec.st`
+vaut deja `geprueft` et la condition l exclut. Ce n est pas une regression.
+
+### CANDIDAT ETABLI, NON CONVERTI — un asset absent repond « 200 OK »
+
+Console apres deploiement, deux erreurs :
+`Failed to load module script ... MIME type "text/html"` sur
+`/assets/VerlaufView-S5iT_guP.js`.
+
+Mesure directe :
+
+```
+fetch('/assets/VerlaufView-S5iT_guP.js') -> status 200 · content-type text/html
+                                            corps: <!DOCTYPE html>...
+```
+
+Le repli SPA repond **200** pour un asset JS disparu. Un onglet ouvert pendant
+un deploiement demande un chunk paresseux, recoit du HTML avec un code de
+SUCCES, et echoue sur le MIME — sans qu aucun garde base sur le statut puisse
+le rattraper.
+
+**CAUSE IMMEDIATE ICI : une course, pas l app.** Deux ticks ont deploye a une
+minute d intervalle ce reveil. **NON CONVERTI** — a re-mesurer sur un
+deploiement calme avant de nommer un defaut (P4). Ce qui reste vrai quelle que
+soit la course : un `/assets/*.js` manquant devrait rendre 404, pas 200.

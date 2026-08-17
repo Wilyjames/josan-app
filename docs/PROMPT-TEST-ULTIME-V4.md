@@ -367,6 +367,14 @@ INVARIANTS {
       from disk with nothing committed. ONE CODE SITE AT A TIME, and COMMIT
       EARLY: the commit is the only thing another writer cannot erase.
       THIRD: the candidate you set aside is a LEAD, never a patch to apply.
+      ESTABLISHING IS NOT REFUSING, THOUGH. When the found change is small,
+      follows a NAMED sibling convention, and its claim is checkable in
+      minutes, VERIFY IT LINE BY LINE and ship it — saying plainly in the
+      ledger where it came from and what you checked. n209 was adopted that
+      way: three source checks, a red-before/green-after count, and one
+      REFINEMENT of its own claim (the toast was unreachable from the two
+      BUTTONS, not from the select, which is not disabled). Blind adoption
+      and reflex rejection are both cheap; verification is the work.
       Re-establish it by measurement, write the fix yourself, and prove the
       bench FAILS on the old code (restore the file, run it, read the count)
       — a bench green before and after measures nothing. n204 was 6/9 red
