@@ -189,6 +189,12 @@ const kv = {
     if (kollegeFehler) throw new Error(kollegeFehler);
     if (status === "rueckfrage" && !clean(notiz))
       throw new Error("Eine Rückfrage braucht eine Frage — bitte die Notiz ausfüllen");
+    // n°221 : la même règle, un cran plus haut — décision du 09.08, déjà
+    // portée par n214 (Anträge) et n220 (Tausch-Absage) : un refus exige son
+    // motif. Mesuré en production : un Vorschuss refusé en un clic, notiz
+    // null, et le demandeur recevait « abgelehnt · (master) » — un motif VIDE.
+    if (status === "abgelehnt" && !clean(notiz))
+      throw new Error("Eine Ablehnung braucht einen Grund — bitte die Notiz ausfüllen");
     const jetztIso = jetzt();
     const neu = { ...a, status, bearbeitungNotiz: clean(notiz) || null,
       bearbeitetVon: bearbeitetVon || null, updatedAt: jetztIso };

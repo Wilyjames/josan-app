@@ -93,7 +93,11 @@ function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }) {
                 title={clean(notiz) ? "" : tt("Eine Rückfrage braucht eine Frage — bitte die Notiz ausfüllen")}
                 onClick={() => wrap("rueckfrage")}>❔ {tt("Rückfrage stellen")}</button>}
             <button className="btn-ghost sm" disabled={!dateiGeprueft} onClick={() => wrap("genehmigt")}>✓ {tt("Genehmigen")}</button>
-            <button className="btn-ghost sm" disabled={!dateiGeprueft} onClick={() => wrap("abgelehnt")}>✕ {tt("Ablehnen")}</button>
+            {/* n°221 : même verrou que la Rückfrage une ligne plus haut —
+                un refus exige son motif (décision 09.08 ; frères n214/n220). */}
+            <button className="btn-ghost sm" disabled={!dateiGeprueft || !clean(notiz)}
+              title={clean(notiz) ? "" : tt("Eine Ablehnung braucht einen Grund — bitte die Notiz ausfüllen")}
+              onClick={() => wrap("abgelehnt")}>✕ {tt("Ablehnen")}</button>
           </div>
         // n°96 : visible pour Verwaltung/Einsatzplanung/Lohn — la décision
         // attend la GF ou le Teamleiter.

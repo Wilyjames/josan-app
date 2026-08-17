@@ -11031,3 +11031,65 @@ Administrator restaure (verifie).
 RESTE au TEST 40 : Vorschuss a l ecran (cycle) — puis le TEST se clot en
 citant Urlaub (TEST 37/n214/n217) et Krank (TEST 36/38) deja PASS-JOUE.
 
+
+### TEST 40 · VORSCHUSS — CLOS · n°221 converti · **TEST 40 ENTIER CLOS**
+
+Vorschuss `72b8e7b8` (T14-MA-B, 200 EUR) : pose depuis la vue MA, carte
+decideur complete (timeline §7, « zustaendig: Geschaeftsfuehrung /
+Teamleiter », montant, grund).
+
+**n°221 — LE VORSCHUSS TOMBAIT SANS UN MOT.** Clic « ✕ Ablehnen » : AUCUN
+dialogue, `status: abgelehnt, notiz: null`, et le demandeur recevait
+« Vorschuss-Antrag abgelehnt · " (master)" » — un motif VIDE. Le
+commentaire du repository, cinq lignes au-dessus du trou, disait deja :
+« un refus sans motif recu ne lui apprend rien ». **FAMILLE (ii)** : la
+regle du 09.08 (un refus exige son motif), portee par n214, n220 et par la
+RUECKFRAGE une ligne au-dessus du bouton — la porte `abgelehnt` ne la
+lisait pas. **CORRECTIF double, meme patron que la voisine** : verrou
+magasin (`antragBearbeiten` refuse abgelehnt sans notiz, avec sa phrase)
++ verrou ecran (bouton desactive + title). Nouvelle chaine « Eine
+Ablehnung braucht einen Grund — bitte die Notiz ausfuellen » ×6 langues.
+Banc n221 6 tests UNIT+KETTE, rouge-avant **3/6 contre `4b4a4df`**.
+Suite : **7509 tests verts** — zero ancien scenario ne refusait sans motif.
+
+**RE-MESURE prod, chunk `index-BRCHcUYw.js`, sonde fraiche `7eb2e8b6`** :
+
+```
+avant : refus en un clic, notiz null, notification « " (master)" »
+apres : bouton DESACTIVE a vide · title « Eine Ablehnung braucht einen
+        Grund — bitte die Notiz ausfuellen » · notiz remplie -> abgelehnt,
+        notification « Begründung: P-TEST40b : Budget des Monats
+        erschoepft. (master) »
+```
+
+**LECON D INSTRUMENT** : une evaluation a 8 etapes est morte a 30 s (pane
+cache) — la sonde etait posee, l etat inconnu. Etapes COURTES, une
+lecture d etat AVANT de rejouer (P4). Rien de perdu.
+
+**LECON DE SOL** : le working tree porte des fichiers ETRANGERS au tick
+(`scripts/marathon/*`, `MARATHON-V6.md`, `PROMPT.md`, `.gitignore` —
+certains STAGES par Wilfrid en parallele). Desormais COMMIT PAR CHEMINS
+EXPLICITES — plus jamais `git add -A` : le staging d autrui ne
+m appartient pas.
+
+### Verdict TEST 40 — chaque type, cycle complet
+
+| type | etat |
+|---|---|
+| Urlaub | PASS-JOUE aux TESTs 37 (n214 refus motive, n217 double comptage) — cite, pas rejoue |
+| Krank | PASS-JOUE aux TESTs 36/38 (AU, telefonisch, verrous) — cite |
+| Gespraech | PASS apres correctif — cycle 5 etats sur UN objet, **n219** (les messages MA nommaient tout « abgelehnt ») |
+| Schicht-Tausch | PASS apres correctif — **n220** (Absage muette) ; libelle propre « Dein Kollege sagt ab » + Begruendung, wichtig |
+| Vorschuss | PASS apres correctif — **n221** (refus sans motif) ; « Begründung: … » traverse |
+
+Notification dans les deux sens : pose -> badge decideur (« Antraege 1 »,
+« Neuer Vorschuss-Antrag ») ; decision -> messages/notifs MA avec les
+VRAIS libelles (n219) et la Begruendung (n220/n221). Le bon role :
+« zustaendig: GF / Teamleiter » affiche et tenu (n96) ; Krank aussi
+Einsatzleitung (TEST 36).
+
+P-* : Gespraech `a1786945429585` storniert · Tausch `d4edc96a` abgelehnt
+avec motif · Vorschuss `72b8e7b8` abgelehnt (notiz null — VESTIGE du
+defaut, temoin historique) · Vorschuss `7eb2e8b6` abgelehnt avec motif ·
+leurs notifications et messages chez T14-MA-B / T4-MA-STORNO.
+
