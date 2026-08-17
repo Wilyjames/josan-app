@@ -65,7 +65,7 @@ import { MitAutoRecap, useLeitstand, useLeitstandBadge, seedeDemoKraftstoff, woc
 // n°110 : le gros Warnung du Mitarbeiters — SES LN manquants (Sakra/BÜP).
 import { lnFehltFuerMa } from "../modules/ln/logic.js";
 import { lnAnfrageRepository } from "../modules/ln/anfrageRepository.js";
-import { seedeDemoLn, seedeDemoLnManagement, seedeDemoSakraKanal, istSakra, istLnPflichtig, tankbelegDateien, lnManagementRepository, TANKBELEG_ZUORDNUNG_QK } from "../modules/ln/index.js";
+import { seedeDemoLn, seedeDemoLnManagement, seedeDemoSakraKanal, istSakra, istLnPflichtig, tankbelegDateien, lnManagementRepository, TANKBELEG_ZUORDNUNG_QK, LN_ESKALATION_SCHWELLE } from "../modules/ln/index.js";
 import { reTageDesBlocks, boxKey } from "../modules/ln/management.js";
 import { seedeDemoChat, chatRepository } from "../modules/chat/index.js";
 import { seedeDemoDateien } from "../modules/dateien/index.js";
@@ -5534,16 +5534,16 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
     else toast(tt("Kein Mitarbeiter gefunden"),"warn");};
   const sakraMsg=(r)=>sakraAn(r.title,r.dd,r.team,r.sak);
   const lnMustRead=(r)=>r.rec&&r.rec.fileId&&!seen.has(lnKey(week.tag,r.bi,r.d));
-  // n°210 : LE JOURNAL PROMETTAIT UNE TRACE QUE PERSONNE NE LUI DONNAIT.
-  // `VERLAUF — WER HAT WAS GETAN` annonce « Jede Aktion des LN-Managements
-  // (Pruefung, Ablehnung, Neu-Zuordnung, Loeschung) ». Le module LN tient
-  // parole (`managementRepository.js:117,140`). Cette table-ci, non : ses
-  // quatre decisions changeaient le sort d un Nachweis sans laisser une
-  // ligne. `logEreignis` est pourtant importe ici et appele 19 fois pour
-  // d autres domaines — le fait arrivait, la regle existait, rien ne
-  // l appelait. Famille (iii).
-  // On reprend le vocabulaire du module (`ln_akzeptiert` / `ln_abgelehnt` /
-  // `ln_erhalten`) et sa forme d appel : meme `ref`, meme `details`.
+  const lnAblehnungZaehlen=(r,motiv)=>{
+    const anzahl=((r.rec&&r.rec.anzahlAblehnungen)||0)+1;
+    if(anzahl>=LN_ESKALATION_SCHWELLE)
+      notificationsRepository.sende({an:"dispo:teamleiter",typ:"ln_eskalation",
+        prioritaet:"kritisch",id:`ln-eskalation:${lnKey(week.tag,r.bi,r.d)}`,
+        titel:`LN ${anzahl}× abgelehnt — Eskalation`,
+        text:`${r.title||"Baustelle"}${((r.rec&&r.rec.wer)||r.sak)?" · "+((r.rec&&r.rec.wer)||r.sak):""}${motiv?" — "+motiv:""}.`,
+        ziel:{view:"ln"}}).catch(e=>console.warn("[ln] eskalation",e));
+    return anzahl;
+  };
   const lnLog=(r,aktion,grund)=>{
     try{
       // LE DOMAINE N EST PAS UN DETAIL — il DECIDE qui verra la ligne.
@@ -5568,6 +5568,7 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
     const rec={...(r.rec&&r.rec.st!=="excel"?r.rec:{}),st,wer:(r.rec&&r.rec.wer)||"",
       ts:new Date().toISOString(),pruefer:DROLE_LABEL[drole]||"LN"};
     if(st==="abgelehnt"&&!rec.motiv)rec.motiv="unleserlich / unvollständig";
+    if(st==="abgelehnt")rec.anzahlAblehnungen=lnAblehnungZaehlen(r,rec.motiv);
     setRec(r.bi,r.d,rec);
     updateWeek(wi,w=>{w.blocks[r.bi].days[r.d].ln=(st==="geprueft"||st==="whatsapp")?"X":"";});
     if(st==="geprueft"||st==="whatsapp")lnNotify(r,true);
@@ -5593,7 +5594,8 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
       okLabel:tt("Ablehnen")});
     if(!a.ok)return;
     const motiv=a.text;
-    setRec(r.bi,r.d,{...(r.rec||{}),st:"abgelehnt",motiv,pruefTs:new Date().toISOString()});
+    const anzahl=lnAblehnungZaehlen(r,motiv);
+    setRec(r.bi,r.d,{...(r.rec||{}),st:"abgelehnt",motiv,anzahlAblehnungen:anzahl,pruefTs:new Date().toISOString()});
     updateWeek(wi,w=>{w.blocks[r.bi].days[r.d].ln="";});
     lnNotify(r,false,motiv);
     lnLog(r,"ln_abgelehnt",motiv);

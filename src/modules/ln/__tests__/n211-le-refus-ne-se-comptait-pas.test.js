@@ -1,0 +1,171 @@
+// n°211 — UN REFUS QUI NE SE COMPTE PAS NE PEUT PAS ESCALADER
+//
+// Le module LN escalade au Teamleiter des le 2e refus, et il dit pourquoi
+// dans son propre commentaire :
+//   « Escalade : au-dela du seuil, ce n est plus une affaire entre deux
+//     personnes — la coordination doit reprendre la main. »
+//   (`managementRepository.js:181`)
+// Mecanique : `anzahl = (rec.anzahlAblehnungen || 0) + 1`, ecrit dans le rec,
+// puis `eskalation = anzahl >= LN_ESKALATION_SCHWELLE`.
+//
+// La table hebdomadaire du legacy refusait sans jamais incrementer ce
+// compteur. MESURE EN PRODUCTION, KW 53, `28.12-03.01.27|0|2` :
+//   refus 1 -> motiv « P-TEST34 : Stundenzettel unleserlich … »
+//   refus 2 -> motiv « P-TEST34 refus n2 : Seiten fehlen … »
+//   anzahlAblehnungen : ABSENT dans les deux cas
+// Deux refus, seuil a 2, et l escalade hors d atteinte pour toujours.
+//
+// Famille (iii) — un declencheur manquant. La regle existe et elle est juste ;
+// le fait arrive ; rien ne maintient la condition qui l appelle.
+//
+// Reference : le seuil du module, JAMAIS une constante recopiee ici — si
+// l entreprise change le seuil, ce banc doit suivre, pas resister.
+
+import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+
+import { LN_ESKALATION_SCHWELLE } from "../managementRepository.js";
+
+const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
+
+function sansCommentaires(rel) {
+  return readFileSync(join(RACINE, rel), "utf8")
+    .replace(/\/\*[\s\S]*?\*\//g, " ")
+    .replace(/^[ \t]*\/\/.*$/gm, " ");
+}
+
+const ANCRE = "const waErhalten=";
+
+function corpsDe(src, nom) {
+  const base = src.indexOf(ANCRE);
+  if (base < 0) return null;
+  const depuis = /^(lnLog|lnAblehnungZaehlen)$/.test(nom) ? 0 : base;
+  const i = src.indexOf(`const ${nom}=`, depuis);
+  if (i < 0) return null;
+  const debut = src.indexOf("{", src.indexOf("=>", i));
+  if (debut < 0) return null;
+  let n = 0;
+  for (let k = debut; k < src.length; k++) {
+    if (src[k] === "{") n++;
+    else if (src[k] === "}" && --n === 0) return src.slice(debut, k + 1);
+  }
+  return null;
+}
+
+/** La regle metier, isolee du JSX : le compteur monte de 1 par refus, et
+ *  l escalade se declenche au seuil — jamais avant. */
+const compte = (rec) => ((rec && rec.anzahlAblehnungen) || 0) + 1;
+const escalade = (n) => n >= LN_ESKALATION_SCHWELLE;
+
+describe("n211 — UNIT : la regle du comptage et du seuil", () => {
+  it("le seuil du module est celui d une entreprise, pas un magique", () => {
+    expect(Number.isInteger(LN_ESKALATION_SCHWELLE)).toBe(true);
+    expect(LN_ESKALATION_SCHWELLE).toBeGreaterThanOrEqual(2);
+  });
+
+  it("un premier refus compte 1 et n escalade pas", () => {
+    // Un seul refus reste une affaire entre deux personnes.
+    expect(compte(undefined)).toBe(1);
+    expect(compte({})).toBe(1);
+    expect(escalade(1)).toBe(false);
+  });
+
+  it("le compteur reprend la ou il en etait — il ne repart pas de zero", () => {
+    expect(compte({ anzahlAblehnungen: 1 })).toBe(2);
+    expect(compte({ anzahlAblehnungen: 4 })).toBe(5);
+  });
+
+  it("l escalade part AU seuil et ne redescend jamais", () => {
+    expect(escalade(LN_ESKALATION_SCHWELLE)).toBe(true);
+    expect(escalade(LN_ESKALATION_SCHWELLE + 3)).toBe(true);
+    expect(escalade(LN_ESKALATION_SCHWELLE - 1)).toBe(false);
+  });
+});
+
+describe("n211 — UNIT : les deux portes de refus du legacy comptent", () => {
+  const src = sansCommentaires(join("legacy", "App.jsx"));
+
+  it("le helper existe et lit le compteur AVANT de l incrementer", () => {
+    const corps = corpsDe(src, "lnAblehnungZaehlen");
+    expect(corps, "lnAblehnungZaehlen introuvable").toBeTruthy();
+    expect(corps).toMatch(/r\.rec\s*&&\s*r\.rec\.anzahlAblehnungen/);
+    expect(corps).toMatch(/\+\s*1/);
+  });
+
+  it("le seuil vient du module, il n est pas recopie en dur", () => {
+    const corps = corpsDe(src, "lnAblehnungZaehlen");
+    expect(corps).toMatch(/LN_ESKALATION_SCHWELLE/);
+    // Un `>= 2` en dur survivrait a un changement de politique d entreprise
+    // sans que personne le remarque.
+    expect(corps).not.toMatch(/anzahl\s*>=\s*\d/);
+    expect(src).toMatch(/import\s*\{[^}]*LN_ESKALATION_SCHWELLE[^}]*\}\s*from\s*"\.\.\/modules\/ln\/index\.js"/);
+  });
+
+  it.each(["ablehnen", "setStatus"])("`%s` ecrit `anzahlAblehnungen` dans le rec", (nom) => {
+    const corps = corpsDe(src, nom);
+    expect(corps, `${nom} introuvable`).toBeTruthy();
+    expect(corps).toMatch(/anzahlAblehnungen\s*[:=]\s*(anzahl|lnAblehnungZaehlen\()/);
+  });
+
+  it("le <select> ne compte QUE quand il refuse", () => {
+    // Passer un LN a « geprueft » ne doit pas gonfler le compteur de refus.
+    const corps = corpsDe(src, "setStatus");
+    expect(corps).toMatch(/st===\s*"abgelehnt"\s*\)\s*rec\.anzahlAblehnungen/);
+  });
+
+  it("une panne de notification ne fait pas echouer le refus", () => {
+    const corps = corpsDe(src, "lnAblehnungZaehlen");
+    expect(corps).toMatch(/catch/);
+    expect(corps).toMatch(/console\.warn/);
+  });
+});
+
+describe("n211 — KETTE : l escalade parle a la coordination, pas au salarie", () => {
+  const leg = sansCommentaires(join("legacy", "App.jsx"));
+  const mod = sansCommentaires(join("modules", "ln", "managementRepository.js"));
+
+  // Sens 1 — AMONT : le legacy vise le MEME destinataire, le meme type et la
+  // meme priorite que le module. Une escalade envoyee au salarie refuse
+  // serait pire que pas d escalade du tout.
+  it("le destinataire du legacy est celui que le module a choisi", () => {
+    const cible = mod.match(/an:\s*"(dispo:[a-z]+)",\s*typ:\s*"ln_eskalation"/);
+    expect(cible, "l escalade du module a change de forme").toBeTruthy();
+
+    const corps = corpsDe(leg, "lnAblehnungZaehlen");
+    expect(corps).toMatch(new RegExp(`an:\\s*"${cible[1]}"`));
+    expect(corps).toMatch(/typ:\s*"ln_eskalation"/);
+    expect(corps).toMatch(/prioritaet:\s*"kritisch"/);
+  });
+
+  it("les deux chemins partagent la meme cle de deduplication", () => {
+    // Sinon le Teamleiter recoit DEUX alertes pour un seul Nachweis, selon
+    // l ecran par lequel le refus est passe.
+    expect(mod).toMatch(/id:\s*`ln-eskalation:\$\{key\}`/);
+    const corps = corpsDe(leg, "lnAblehnungZaehlen");
+    expect(corps).toMatch(/id:\s*`ln-eskalation:\$\{lnKey\(week\.tag,\s*r\.bi,\s*r\.d\)\}`/);
+  });
+
+  // Sens 2 — AVAL : le compteur ecrit par le legacy est celui que le module
+  // relira au refus suivant. Meme nom de champ, sinon chacun compte pour soi
+  // et le seuil n est jamais atteint par personne.
+  it("le champ compte est celui que le module relit", () => {
+    expect(mod).toMatch(/anzahlAblehnungen:\s*anzahl/);
+    expect(mod).toMatch(/rec\.anzahlAblehnungen\)\s*\|\|\s*0\)\s*\+\s*1/);
+
+    const corps = corpsDe(leg, "lnAblehnungZaehlen");
+    expect(corps).toMatch(/anzahlAblehnungen/);
+  });
+
+  it("un refus par le legacy puis un par le module atteint le seuil", () => {
+    // La chaine complete, jouee sur la regle partagee : peu importe par quel
+    // ecran chaque refus passe, le second escalade.
+    const apresLegacy = compte({});
+    expect(escalade(apresLegacy)).toBe(false);
+
+    const apresModule = compte({ anzahlAblehnungen: apresLegacy });
+    expect(apresModule).toBe(2);
+    expect(escalade(apresModule)).toBe(true);
+  });
+});
