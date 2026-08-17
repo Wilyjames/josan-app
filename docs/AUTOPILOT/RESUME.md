@@ -1,8 +1,8 @@
 # CAPSULE — reprise immediate
 
 phase  : P1 (TESTS 1..100)
-cursor : **TEST 39 — SCHULUNGEN, PSA ET MEDICAL** (OUVERT : ecran 1 fait,
-         n218 converti ; RESTENT echeance/rappel Schulungen + PSA + medical)
+cursor : **TEST 39** (OUVERT : Schulungen CLOS ;
+         RESTENT : PSA & Kleidung, puis Medizinische Unterlagen)
 nextN  : **n219**
 profil de travail : **Administrator** (rendu comme trouve, I3)
 pane   : tab `seed` — TOUJOURS verifier l origin au premier geste d un wake

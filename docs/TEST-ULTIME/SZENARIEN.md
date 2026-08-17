@@ -10806,3 +10806,37 @@ console          : 0 erreur
 · Medizinische Unterlagen : confidentialite stricte — qui voit quoi
   (l acces logge DSGVO est cable, le QUI-VOIT-QUOI par profil reste a jouer)
 
+
+### TEST 39 · ecran SCHULUNGEN — CLOS, zero defaut nouveau (tick du matin, 2e)
+
+Sonde `P-TEST39 Sicherheitsschulung` sur `T14-MA-C`, 17-18.08, 120 EUR,
+offen — creee au formulaire, supprimee en fin de tick (le differentiel EST
+le nettoyage).
+
+**SUIVI** : ligne complete, NOM resolu (non-regression n218 sur le cas
+resoluble), statut de paiement « offen — bezahlt? ».
+**ECHEANCE** : periode von-bis (Wortlaut 72.1 — pas d Ablaufdatum), statut
+derive lu a l ecran : « laeuft — MA nicht planbar » ; chip « 1 kommend ».
+**RAPPEL — DECISION** : le Wortlaut (72) n exige AUCUNE cloche pour une
+Schulung qui approche — il exige le verrou motive avec dates, le suivi et
+les Kosten. Ce que la maison offre (chip kommend + statut + verrou motive)
+EST le rappel prevu. Je ne fabrique pas une exigence (lecon I16, precedent
+30.03). Le champ legacy `ablaufAm` de l enrichissement sert la donnee demo
+d avant n72 — mort pour les nouvelles entrees, sans effet.
+**VERROU PLANNING (72.2), differentiel, zero ecriture** :
+
+```
+avec Schulung : « ⛔ T14-MA-C kann nicht eingeplant werden — Krank · 17.08.26 – 21.08.26,
+                 in Schulung (P-TEST39 Sicherheitsschulung) · 17.08.26 – 18.08.26 »
+sans          : « ⛔ T14-MA-C kann nicht eingeplant werden — Krank · 17.08.26 – 21.08.26 »
+```
+
+Les DEUX verrous nommes ensemble avec leurs dates, puis le membre Schulung
+disparait exactement. La cellule K2 se vide dans les deux cas.
+**KOSTEN** : gesamt 450 -> 570 -> 450 EUR, « fliesst in die Statistik »
+(la remontee Statistiker elle-meme se joue avec l ecran PSA/couts, a
+suivre).
+
+RESTE au TEST 39 : PSA & Kleidung (attribution, commande, livraison,
+stock, couts -> statistique) · Medizinische Unterlagen (qui voit quoi).
+
