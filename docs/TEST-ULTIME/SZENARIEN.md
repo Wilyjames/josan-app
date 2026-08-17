@@ -8253,3 +8253,84 @@ tiennent : les Konditionen se reglent par salarie independamment du « Stand »
 du contrat (alors tout est juste), ou un taux par defaut se glisse la ou il
 n y en a pas. **NON ETABLI** — a instruire par un differentiel sur l onglet
 `Konditionen`, pas a nommer aujourd hui.
+
+---
+
+## ⚠ RECTIFICATIF (I14) — LA RÉSERVE QUI BLOQUAIT LE TEST 34 ÉTAIT FAUSSE
+
+L'entrée « TEST 34 — OUVERT, et BLOQUÉ par la réserve d'instrument » affirme
+qu'un dépôt de LN est impossible parce que « créer un nouveau exige un
+**fichier**, ce que le panneau Browser de ce contrat ne sait pas fournir ».
+
+**C'est faux, et ça l'était déjà quand la phrase a été écrite.** Deux
+Leistungsnachweise ont été déposés par ce programme au tick précédent, par le
+chemin du composant lui-même :
+
+```
+const f = new File([octets], "P-TEST33-LN.png", {type:"image/png"});
+const dt = new DataTransfer(); dt.items.add(f);
+input.files = dt.files; input.dispatchEvent(new Event('change',{bubbles:true}));
+```
+
+Toast `Leistungsnachweis hochgeladen — danke!`, et en base
+`st:"hochgeladen", quelle:"sakra", wer:"T4-MA-STORNO"` (commits `0e4b1b3`,
+`54e3eb5`). Le contrat porte d'ailleurs déjà la recette dans APP_TRAPS.
+**Une réserve d'instrument non re-testée bloque un TEST entier** — elle se
+re-vérifie avant de servir d'argument.
+
+## TEST 34 — CONTRÔLE, REFUS ET ESCALADE : OUVERT, la file n'est plus vide
+
+Spec verbatim (`TEST-ULTIME-COMPLET.md:659`) : « Fais contrôler le Nachweis.
+Teste : accepté · refusé avec motif · corrigé · re-soumis · escalade après
+plusieurs refus. Chaque étape tracée et notifiée à la bonne personne. »
+
+**LA SURFACE DE CONTRÔLE EXISTE** — segment `Klassisch` de l'écran
+`Leistungsnachweise` : une table `TAG · BAUSTELLE · SAKRA/TEAM · STATUS · VON`
+avec, par ligne, un `<select>` de statut (`fehlt · hochgeladen · digital
+erfasst · per WhatsApp erhalten · geprüft ✓ · abgelehnt`), un `⬇` de
+téléchargement et un bouton `ablehnen`.
+
+**CE QUI RESTE À FRANCHIR, et ce n'est PAS un défaut** : `ablehnen` est
+**désactivé** sur les deux LN déposés. La raison est écrite dans le module —
+`entscheidungGesperrt = ungeleseneDateien(e, gelesen).length > 0` : **on ne
+refuse pas un document qu'on n'a pas ouvert**. Règle saine. Mon instrument
+doit donc d'abord OUVRIR la pièce (P2 : prendre le vrai chemin, jamais le
+contourner). À faire au prochain tick.
+
+**UNE FAUSSE PISTE ÉCARTÉE EN CHEMIN.** La ligne `Do 20.08.26` affichait
+`✓ GEPRÜFT` pendant que le magasin disait `st:"hochgeladen"` — j'ai cru tenir
+une divergence écran/magasin. Elle n'existe pas : la box
+`17.08-23.08.26|2|box` porte `bestaetigt:true, tage:[3], akteur:"Administrator",
+ts:01:05:27`, postérieure au dépôt de `00:50:29`. Le Leistungszeitraum accepté
+l'emporte, l'horodatage tranche, et `ablehnen` est justement inerte sur une
+affaire déjà réglée. **Deux couches, pas une contradiction.**
+
+### ❌ DÉFAUT n°208 — LE QUATRIÈME LECTEUR, ENCORE
+
+La table `Klassisch` (LNView v1, `App.jsx:5494`) construit ses lignes à partir
+du rec BRUT du jour. Elle a déjà été corrigée une fois pour le
+Leistungszeitraum de la box — le code le raconte lui-même :
+
+> « 12.08 · DÉFAUT n°96 (suite) — LE n°50 AVAIT UN **QUATRIÈME LECTEUR**. Cet
+> écran « Klassisch » lisait le rec BRUT du jour, sans jamais consulter le
+> Leistungszeitraum accepté ni son horodatage. »
+
+Elle est restée aveugle à **deux autres règles** :
+
+| # | ce que la table affiche | ce que disent les autres lecteurs |
+|---|---|---|
+| 1 | `Mi 19.08.26 · P-TEST17-STORNO · **FEHLT**` — et rien sur la ligne ne mentionne l'annulation | le **plan** dit `19 MI · P-TEST17-STORNO · **STORNIERT**` ; `management.js` dit « SEUL un jour Storniert n'exige aucun Nachweis » ; l'écran du Sakra ne le réclame pas |
+| 2 | `Fr 01.01.27 · P-TEST22-JAHRESWECHSEL · **FEHLT**` | l'écran du Sakra le donne `EINGEREICHT · ✓ Durch den Nachweis dieser Baustelle abgedeckt` depuis le **n°207** |
+
+**CAUSE — la même que le n°96, un cran plus loin** : un lecteur qui calcule
+son statut tout seul. Le correctif du n°207 avait partagé une règle pure
+(`deckenderLn`) entre `lnEintraege` et `lnManagementListe` — **mon balayage a
+manqué ce troisième consommateur**, qui vit dans le monolithe et non dans le
+module. C'est ma faute de balayage, et elle est instructive : `grep` le
+PATTERN, pas le module.
+
+**CE QUE ÇA COÛTE** : on réclame un document pour un jour qui n'a jamais eu
+lieu, et pour un jour déjà couvert. Les deux relances tombent sur le même
+salarié, `T4-MA-STORNO`, qui n'a rien à fournir dans les deux cas.
+
+**ÉTABLI, NON CONVERTI.** Correctif + banc au prochain tick.
