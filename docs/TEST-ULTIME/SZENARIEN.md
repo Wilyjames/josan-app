@@ -11147,3 +11147,32 @@ protocole MARATHON v6 en parallele (capsule reecrite, coffre DPAPI) : la
 capsule n est plus a moi, « le ledger fait foi » — cette entree EST la
 reprise.
 
+
+---
+
+## TEST 42 — RECHERCHE ET FICHE (LOHN) · **CLOS** — zero defaut
+
+**RECHERCHE**, differentielle a trois etats (Lohn-Monat, champ
+« Mitarbeiter suchen … ») :
+
+```
+« Nguemnang » : 0 ligne (aucune heure en aout — filtre JUSTE, pas casse)
+vide          : T14-MA-B apparait — « 1× ohne Satz » · 1 · 7:30 · 0,00 EUR
+« T14 »       : T14-MA-B reste
+```
+
+**FICHE COMPLETE** (onglet Mitarbeiter-Verlauf) : selection par NOM
+(T14-MA-B / T14-MA-C), exports PDF (Vorlage) / Uebersicht / CSV, periodes
+Tag / Woche / Monat / Jahr, table ZEITRAUM coherente avec le Lohn-Monat
+(August 2026 · 1 · 7:30 · 0,00 EUR — pas de taux configure, et l ecran le
+DIT : « 1× ohne Satz »).
+
+**AUCUN IDENTIFIANT TECHNIQUE** : scan du `main` (innerText) — zero slug
+avec chiffre, zero UUID. La regle n218 tient sur l ecran Lohn.
+
+LECONS D INSTRUMENT (payees sans degat) : (1) le resultat de la recherche
+GLOBALE (🔎) mene a la VUE MITARBEITER — mon clic a ouvert le profil
+d Alain au lieu de la fiche Lohn (P6), sorti proprement ; (2) un scan de
+`document.body.textContent` lit les balises <style> — pointer/inherit/
+padding matchent [a-z]{7} ; scanner `main.innerText` et exiger un chiffre.
+
