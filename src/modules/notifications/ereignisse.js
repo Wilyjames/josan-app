@@ -26,6 +26,64 @@ export function stornoLabel(status) {
 }
 
 // ============================================================
+//  RETEST n°234 · DÉFAUT — LA FAMILLE AVAIT UNE PORTE D'ENTRÉE,
+//  PAS UN ÉTAT.
+//
+//  Mesuré en production le 17.08 sur P-TEST48-ZUSCHLAG (So 23.08.26),
+//  Mitarbeiter T14-MA-B, deux gestes de suite dans le même Kasten :
+//
+//    1. geplant → Ausfallschicht BEZAHLT
+//       « Grund für diesen Status? » s'ouvre, le motif est saisi, et la
+//       cloche du Mitarbeiter reçoit, à la seconde :
+//         « P-TEST48-ZUSCHLAG — Ausfall · bezahlt. Dieser Einsatz findet
+//           nicht statt. Grund: P-n234 A … »
+//
+//    2. Ausfallschicht bezahlt → Ausfallschicht UNBEZAHLT
+//       AUCUN dialogue. AUCUNE notification. Badge inchangé (11).
+//       Deux minutes plus tard, sa cloche disait encore « bezahlt »
+//       pendant que son propre plan affichait AUSFALL · UNBEZAHLT.
+//
+//  C'est la transition qui lui RETIRE sa paie : la seule des deux qui
+//  lui coûte quelque chose est justement la seule qu'on ne lui dit pas.
+//
+//  CAUSE, famille (iii) — un déclencheur manquant. Le drapeau d'App.jsx
+//      wirdStorniert = !istStornoStatus(alt) && istStornoStatus(neu)
+//  est une arête d'ENTRÉE : il ne s'allume qu'au franchissement de la
+//  frontière. Or le Wortlaut du 16.07 ne parle pas d'une frontière, il
+//  NOMME LES QUATRE ÉTATS un par un — « lorsqun schicht est storniert, ou
+//  ausfallschicht, ou ausfallschicht nicht bezaht ou ausfallschicht
+//  bezallt. il doit pouvoir recevoir la notification ». Ce qui compte
+//  n'est donc pas d'où l'on vient, mais où l'on ARRIVE.
+//
+//  ET L'AUTRE BOUT DE LA MÊME ERREUR : quand la Schicht ressort de la
+//  famille (elle a de nouveau lieu), l'annonce « findet nicht statt »
+//  reste dans la cloche, intacte et fausse. Mesuré aussi : le message du
+//  TEST 49 y dormait encore 40 minutes après que le statut fut rendu à
+//  « geplant ». La doctrine de la maison est écrite depuis le S-077 —
+//  « une consigne périmée ne se corrige pas en ajoutant un message :
+//  elle se retire » — elle n'avait simplement jamais été appliquée à
+//  l'annonce d'annulation elle-même.
+// ============================================================
+
+/** Un statut vide vaut « geplant » : c'est ainsi que l'écran le lit. */
+const statusOderGeplant = (st) => clean(st) || "geplant";
+
+/** VRAI quand ce changement de statut doit être ANNONCÉ au Mitarbeiter :
+ *  toute ARRIVÉE dans l'un des quatre états d'annulation, d'où qu'elle
+ *  vienne — y compris depuis un autre état de la même famille. */
+export function stornoMeldungFaellig(alt, neu) {
+  const a = statusOderGeplant(alt), n = statusOderGeplant(neu);
+  return a !== n && istStornoStatus(n);
+}
+
+/** VRAI quand la Schicht QUITTE la famille : elle a de nouveau lieu, et
+ *  l'annonce « findet nicht statt » qui dort dans la cloche est fausse. */
+export function stornoAufgehoben(alt, neu) {
+  const a = statusOderGeplant(alt), n = statusOderGeplant(neu);
+  return a !== n && istStornoStatus(a) && !istStornoStatus(n);
+}
+
+// ============================================================
 //  TEST 17 · DÉFAUT n°183 — LE MOTIF N'ARRIVAIT JAMAIS AU MITARBEITER.
 //
 //  En annulant une Schicht, l'app ouvre un dialogue qui DEMANDE le motif et
@@ -256,6 +314,20 @@ export const DISPO_BOXEN_BEI_STORNO = ["teamleiter", "material"];
  *  d'être annulée. Le ciblage est exact — semaine + bloc + jour : annuler le
  *  mercredi ne retire pas la demande de confirmation du mardi. */
 export function veralteteSchichtNotifs(liste, ziel) {
+  return notifIdsFuerSchicht(liste, ziel, (n) => VERALTET_BEI_STORNO.includes(n.typ));
+}
+
+/** n°234 — ids des ANNONCES D'ANNULATION devenues fausses parce que LEUR
+ *  Schicht a de nouveau lieu. Même ciblage exact (semaine + bloc + jour) :
+ *  rouvrir le dimanche ne retire pas l'annulation du mercredi. */
+export function hinfaelligeStornoNotifs(liste, ziel) {
+  return notifIdsFuerSchicht(liste, ziel, (n) => n.typ === "baustelle_storniert");
+}
+
+/** Ciblage commun : une notification appartient à CETTE Schicht seulement si
+ *  semaine, bloc et jour concordent tous les trois. Sans ce triplet, on ne
+ *  retire rien — on ne retire que ce qu'on sait périmé. */
+function notifIdsFuerSchicht(liste, ziel, passt) {
   const z = ziel || {};
   if (z.weekTag == null || z.block == null || z.tag == null) return [];
   const gleich = (n) => n && n.ziel
@@ -263,7 +335,7 @@ export function veralteteSchichtNotifs(liste, ziel) {
     && Number(n.ziel.block) === Number(z.block)
     && Number(n.ziel.tag) === Number(z.tag);
   return (liste || [])
-    .filter((n) => n && VERALTET_BEI_STORNO.includes(n.typ) && gleich(n))
+    .filter((n) => n && passt(n) && gleich(n))
     .map((n) => n.id)
     .filter(Boolean);
 }

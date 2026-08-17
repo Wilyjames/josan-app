@@ -57,7 +57,7 @@ import { NotificationBell, PushOptIn } from "../modules/notifications/index.js";
 import { notificationsRepository, seedeDemoNotifications } from "../modules/notifications/repository.js";
 import { KRANK_IM_URLAUB_EMPFAENGER, urlaubstageImKrank, antragStatusMeldung } from "../modules/abwesenheit/logic.js";
 import AbwesenheitWaechter from "../modules/abwesenheit/components/AbwesenheitWaechter.jsx";
-import { stornoNotifikationen, materialGeplantNotif, istStornoStatus, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif, schichtProblemNotif, veralteteSchichtNotifs, DISPO_BOXEN_BEI_STORNO } from "../modules/notifications/ereignisse.js";
+import { stornoNotifikationen, materialGeplantNotif, stornoMeldungFaellig, stornoAufgehoben, hinfaelligeStornoNotifs, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif, schichtProblemNotif, veralteteSchichtNotifs, DISPO_BOXEN_BEI_STORNO } from "../modules/notifications/ereignisse.js";
 import { sicheresZiel } from "../modules/notifications/logic.js";
 import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository, sKey as bstKey, schnappschuss as bstSchnappschuss, alleSchichtenVon as bstAlleSchichten, selbstAntwortErlaubt, wochenBilanz } from "../modules/bestaetigung/index.js";
 import { rueckRepository } from "../modules/bestaetigung/repository.js";
@@ -2779,6 +2779,20 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         fahrgemeinschaftenRepository.stornoKaskade({datum,baustelle,eintraege},"Einsatzleitung")
           .catch(e=>console.warn("[plan] FG-Storno-Kaskade",e));}
     }catch(e){console.warn("[plan] FG-Storno-Kaskade",e);}};
+  // n°234 — LA SCHICHT A DE NOUVEAU LIEU : ON RETIRE L'ANNONCE CONTRAIRE.
+  // Symétrique exact de la purge ci-dessus, appliquée cette fois à l'annonce
+  // d'annulation elle-même. Sans elle, un homme dont la journée est rétablie
+  // garde dans sa cloche « Dieser Einsatz findet nicht statt » — mesuré :
+  // le message du TEST 49 y dormait encore 40 minutes après le rétablissement.
+  // Ciblage exact (semaine + bloc + jour) et best-effort, comme le reste.
+  const zieheStornoMeldungZurueck=(bi,d)=>{
+    const eins=weekEinsaetze(week).filter(e=>e.block===bi&&e.tag===d);
+    const zielFein={wi,weekTag:week.tag,block:bi,tag:d};
+    const maIds=[...new Set(eins.map(e=>maByName(data.stammdaten,e.name)?.id).filter(Boolean))];
+    Promise.all(maIds.map(id=>notificationsRepository.list({art:"ma",id})
+      .then(l=>Promise.all(hinfaelligeStornoNotifs(l,zielFein).map(nid=>notificationsRepository.zurueckziehen(nid))))))
+      .then(()=>queryClient.invalidateQueries({queryKey:["notifications"]}))
+      .catch(e=>console.warn("[plan] Storno-Meldung zurueckziehen",e));};
   // A3 : saisie de matériel par l'Einsatzleiter → « Material geplant » au SEUL
   // profil Materialwirtschaft (déclencheur de son travail, Wortlaut 17.07).
   const meldeMaterial=(bi,d)=>{
@@ -2831,7 +2845,15 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const altStatus=clean(D&&D.status)||"geplant";
     const neuStatus=clean(v)||"geplant";
     const istStatus=f==="status";
-    const wirdStorniert=istStatus&&!istStornoStatus(D&&D.status)&&istStornoStatus(v);
+    // n°234 — CE QUI COMPTE EST OÙ L'ON ARRIVE, PAS D'OÙ L'ON VIENT. Cette
+    // ligne testait autrefois l'entrée dans la famille (`!istStornoStatus(alt)
+    // && istStornoStatus(neu)`) : « bezahlt → unbezahlt » n'allumait donc rien,
+    // et c'est pourtant la transition qui retire sa paie au Mitarbeiter. La
+    // règle vit maintenant dans le module, avec son banc.
+    const wirdStorniert=istStatus&&stornoMeldungFaellig(D&&D.status,v);
+    // …et la sortie de la famille : la Schicht a de nouveau lieu, l'annonce
+    // « findet nicht statt » qui dort dans sa cloche est devenue fausse.
+    const stornoZurueckgenommen=istStatus&&stornoAufgehoben(D&&D.status,v);
     // 1) LA SAISIE, toujours et d'abord.
     mut(w=>{w.blocks[bi].days[d][f]=v;});
     if(nurLesen)return;
@@ -2863,6 +2885,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     }
     if(wirdStorniert){
       try{meldeStorno(bi,d,v,grund);}catch(err){console.warn("[plan] Storno-Notif",err);}
+    }
+    if(stornoZurueckgenommen){
+      try{zieheStornoMeldungZurueck(bi,d);}catch(err){console.warn("[plan] Storno-Meldung zurueckziehen",err);}
     }
     // Test final 09.08 · S-075 — LE CONSTAT « PROBLEM » A ENFIN UN DESTINATAIRE.
     // Mesuré en production : la bascule sur « Problem » n'émettait rien (cloche
