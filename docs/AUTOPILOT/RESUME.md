@@ -1,25 +1,41 @@
 # CAPSULE — reprise immediate
 
 phase  : P1 (TESTS 1..100)
-cursor : **TEST 31 CLOS → TEST 32 (bareme reglable)**
-nextN  : **n207**
+cursor : **TEST 33 — LN CYCLE COMPLET (n207 a corriger)**
+nextN  : **n207** (a ecrire)
 profil de travail : **Administrator** (rendu comme trouve, I3)
 
 > La capsule dit OU REPRENDRE, pas ce qui s est passe.
 > L histoire est dans `docs/TEST-ULTIME/SZENARIEN.md` (ledger A), et lui seul.
 > Plafond 40 lignes.
 
-## ✅ TEST 31 CLOS · TEST 32 en cours — detail au ledger A
+## ETAT — TEST 31 et 32 CLOS · TEST 33 OUVERT
 
-n203 (motif obligatoire) · n204 (le retour reprend ses cloches) · n205 (la
-demande a une porte) : clos, deployes, re-mesures. TEST 31 clos, 6 clauses.
+n203 · n204 · n205 · n206 : clos, deployes, re-mesures (detail au ledger A).
+TEST 33 (LN cycle complet) : 3 clauses PASS-JOUE — periode proposee ET
+modifiable (lue dans les input[type=date]), document produit
+(ANGEFORDERT -> EINGEREICHT + piece jointe), stornierten non reclames.
 
-TEST 32 (bareme reglable) : clauses 1 et 2 PASS-JOUE — le changement vaut
-pour l avenir (nouvel evenement a -10, GESAMT 95 -> 85, pastille passee
-orange sous le nouveau seuil) et **le passe ne bouge pas** (95/95/95, les 4
-anciens gardent -5). Clause 3 = defaut **n206** : le bareme changeait sans
-laisser de trace. Correctif ecrit (journal central + affichage sous le
-panneau). Banc 10/11 rouge avant, 11/11 apres.
+## ▶ REPRENDRE ICI — n207 ETABLI, NON CONVERTI
+
+**Le defaut est mesure aux deux bouts, il reste a corriger.** La periode du
+LN (`zeitraum`) est proposee, modifiable, enregistree et REAFFICHEE — et
+personne ne la lit. Cas qui separe, deja joue en prod :
+`P-TEST22-JAHRESWECHSEL`, Mi 30.12.26 depose avec periode 30.12 -> 01.01.27,
+et le **Fr 01.01.27 (meme Baustelle) reste ANGEFORDERT**. Magasin : cle
+`28.12-03.01.27|0|2` (jour 2) avec `zeitraum {von 2026-12-30, bis
+2027-01-01}`, et AUCUNE cle pour le jour 4. Unite de stockage = la JOURNEE
+(`<semaine>|<bloc>|<jour>`), aucun consommateur ne parcourt la periode.
+Famille (ii) sous sa forme la plus trompeuse : la valeur est visible, donc
+on la croit lue. Correctif + banc (2 etages, rouge avant) au prochain tick.
+
+## ⏳ AUSSI EN ATTENTE
+
+· **Clause 4 du TEST 33 NON ETABLIE** : verifier que `T6-BAU-AUSFALL Mo
+  10.08` est reellement une Ausfallschicht — un nom de fixture n est pas une
+  preuve (P4). A mesurer avec le correctif n207.
+· **Candidat, ledger TEST 32** : une ligne de journal PERDUE (4 mutations du
+  bareme, 3 traces). `spure()` est best-effort et avale son erreur.
 
 ## ⛔ UN SEUL CHANTIER DE CODE A LA FOIS, ET COMMIT TOT
 
