@@ -11106,3 +11106,44 @@ reecriture d historique (le commit est pousse). LECON : quand l index
 porte le travail d autrui, c est `git commit <chemins> -m ...` — le seul
 geste qui ignore le staging etranger ET le laisse intact.
 
+
+---
+
+## TEST 41 — MITTEILUNGEN · **CLOS** — zero defaut nouveau
+
+Joue en production, Administrator <-> vue Mitarbeiter T14-MA-B, sondes
+P-TEST41 (ping supprime en fin de tick, pong reste — trace anodine).
+
+**ENVOI** (dispo -> MA) : composer de la conversation (« Mitteilung
+(Allgemein) an den Mitarbeiter … ») -> etat `from: dispo, 06:37:36`.
+**RECEPTION** : badge Chat du MA **20 -> 21**.
+**LECTURE** : le Chat du MA a DEUX volets — « Schichten » (par Baustelle)
+et « Disposition » ; le ping vit dans Disposition (premiere lecture au
+mauvais volet : ma faute, pas l app — P9). A l ouverture du volet :
+ping visible, badge **eteint** (21 -> rien).
+**REPONSE** (MA -> dispo) : « P-TEST41 pong » -> `from: ma`, lu chez
+l Administrator dans la conversation.
+**SUPPRESSION** : boutons « ✎ bearbeiten / 🗑 löschen » sur la bulle ;
+dialogue de confirmation ; apres : disparu de l ecran ET de l etat
+(suppression franche du magasin partage — les deux ecrans lisent
+state:msgs, la disparition vaut pour les deux bouts).
+**QUI PEUT ECRIRE A QUI** (quatre canaux, lus a l ecran) :
+· MA -> Disposition SEULEMENT (volet unique ; aucun destinataire libre,
+  pas de MA<->MA direct) ;
+· Chat Schichten = les collegues planifies sur SA Baustelle (« mit allen
+  Kolleg:innen, die mit dir auf dieser Baustelle geplant sind ») ;
+· Dispo -> MA par conversation individuelle, topics par role (Allgemein ·
+  Problem · Lohn · Kraftstoff · Material · LN) ;
+· Schwarzes Brett a Zielgruppen (Alle / Alle Mitarbeiter / Sakras /
+  Disposition) avec Lesebestätigung — l aushang S-127 du 10.08 affiche
+  « 1/14 Disposition ».
+Non-regression gratuite : la conversation T14-MA-B affiche « ↩
+Mitarbeitergespräch — storniert » — le vrai libelle n219 en liste.
+
+NOTE DE SEANCE : session perdue au seuil du tick (ecran Anmelden),
+handshake AUTH — Wilfrid a rouvert la session dans le panneau a la
+tentative 1 ; reprise au meme tick, rien de perdu. Wilfrid a pose le
+protocole MARATHON v6 en parallele (capsule reecrite, coffre DPAPI) : la
+capsule n est plus a moi, « le ledger fait foi » — cette entree EST la
+reprise.
+
