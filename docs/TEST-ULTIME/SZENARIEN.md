@@ -7979,3 +7979,32 @@ avant l'app) :
 
 **I6** : une chaîne allemande nouvelle avec ses 5 traductions — et elle passe
 bien par `tt()` (vérifié).
+
+### ✅ TEST 33 — l'étape « GEPRÜFT? » mesurée : une invitation à corriger, pas un accusé
+
+Après acceptation, la box `P-TEST17-STORNO` affiche :
+
+    ✓ AKZEPTIERT · DO ✓
+    GEPRÜFT?
+    Ist dieser LN der richtigen Baustelle zugeordnet?
+    ↔ Anderer Baustelle zuordnen · Bereits zugeordnete Boxen anzeigen
+
+**Un seul acte est offert : RÉASSIGNER.** Il n'existe aucun bouton
+« oui, c'est la bonne » — et `ZU PRÜFEN` est déjà à **0**. La question ne
+bloque donc rien : le défaut par défaut est « le LN reste où il est », et
+seule une CORRECTION demande un geste.
+
+**DÉCISION — je n'en fais PAS un défaut, et voici le motif** : la spec du
+TEST 33 ne demande pas d'accusé de contrôle ; elle demande le cycle de
+création. L'accusé, le refus et l'escalade sont l'objet du **TEST 34**, qui
+suit. Nommer ici un défaut serait juger une clause avec la règle d'une autre.
+**Observé, écrit, non converti.**
+
+### ▶ NOTE DE RELÈVE — le n207 a converti ce que j'avais laissé ouvert
+
+Mon tick précédent écrivait : « la mesure n'établit PAS le cas multi-jours ;
+ce qui l'établirait est l'acceptation sur une box à deux jours ». Un tick
+voisin l'a instruit et en a tiré **n207 — « la période d'un Nachweis couvre
+enfin ses journées »**. La clause ouverte cachait donc bien un défaut.
+**LEÇON : écrire précisément ce qui manque, c'est déjà ouvrir le chantier
+suivant.** Une réserve bien formulée vaut une piste.
