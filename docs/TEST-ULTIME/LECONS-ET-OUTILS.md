@@ -301,3 +301,15 @@ modifier chez elles.
     la forme suffit (`0049…`). Trois vrais portables étaient partis dans mon
     commentaire et mon banc ; `stammdaten.test.js` les a refusés, et il a eu
     raison. Un banc de confidentialité est un collègue, pas un obstacle.
+    40 ⭐ **une mesure trop tôt accuse l'application à la place de l'horloge.**
+    17.08, n°234 REVERS : `select.st-sel` ramené à VIDE, relu à l'appel
+    SUIVANT — il affichait encore `Ausfallschicht unbezahlt`, et la carte
+    encore `AUSFALL · UNBEZAHLT`. Tout était réuni pour écrire « le statut
+    refuse de quitter la famille : famille (i), une porte de trop ». C'était
+    faux : `setDay` écrit par `mut()`, le trajet passe par le KV, et le
+    re-rendu n'était pas revenu. Deux appels plus loin, sans aucun geste :
+    `s.value === ""` et la carte repassée `✓ 1/1`. La règle « un geste par
+    appel » protège du bloc synchrone ; elle ne protège PAS de l'écriture
+    asynchrone. **Avant de nommer un défaut sur une mesure qui contredit
+    l'effet attendu, re-mesurer une fois.** Un défaut inventé coûte un
+    correctif, un banc, un déploiement — et salit un code qui allait bien.

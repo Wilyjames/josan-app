@@ -133,3 +133,28 @@ de la majoration était en cause, jamais la durée.
 correctif n'ajoute pas d'état et n'en change pas le sens ; il ajoute la seule
 chose qui manquait — que la DÉCISION prise sur un état atteigne tous ceux qui
 la lisent.
+
+## 17.08.2026 — n°234 REVERS · STATUS et IDENTITY
+
+**STATUS — prouvé aux deux bouts, dans les deux sens.** L'invariant dit qu'un
+même objet ne peut pas être *actif ici* et *annulé là* sans transition tracée.
+Le n°234 l'a mis en défaut deux fois, et le REVERS ferme la seconde moitié :
+
+- ENTRÉE dans la famille (volet précédent) : le plan disait `unbezahlt`, la
+  cloche disait encore `bezahlt` — deux vérités sur un seul objet.
+- SORTIE de la famille (ce tick) : le plan disait « la Schicht a de nouveau
+  lieu » depuis 40 minutes, la cloche disait encore « findet nicht statt ».
+
+Mesuré ce tick sur `P-TEST48-ZUSCHLAG` (So 23.08.26) : statut ramené à VIDE ⇒
+la carte, la cloche (11 → 10) et le plan du Mitarbeiter (`✓ bestätigt`) disent
+la même chose **dans la même minute**. Plus aucun écran ne porte l'état
+d'avant. La transition est au Verlauf via `schichtStatusSpur`.
+
+**IDENTITY — le retrait vise l'objet, pas la catégorie.** Le même homme portait
+DEUX annonces « Baustelle storniert » ; une seule a été retirée, celle de la
+Schicht qui a changé. L'autre (P-TEST17-STORNO, autre jour) est intacte. Un
+retrait qui aurait balayé la famille entière aurait rendu le même écran « juste »
+pour la mauvaise raison — et aurait effacé une annonce encore vraie.
+
+**MONEY / TIME / MATERIAL — hors rayon** : aucun euro, aucune heure, aucun
+mouvement de stock dans le chemin `stornoAufgehoben → zurueckziehen`.

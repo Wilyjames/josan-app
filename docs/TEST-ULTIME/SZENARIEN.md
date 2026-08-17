@@ -13080,3 +13080,61 @@ Playwright partagé a cessé de répondre juste après la mesure ci-dessus. Du c
 déployé sans preuve écran ne se déclare pas prouvé : ligne **P1 OPEN** en
 RETEST-QUEUE, avec le geste exact à jouer. Ce même geste rend le sol
 (`P-TEST48-ZUSCHLAG` est resté sur `Ausfallschicht unbezahlt`).
+
+### ✅ n°234 REVERS — RE-MESURÉ EN PRODUCTION, PASS-JOUE (17.08 ~23:25)
+
+Chunk `index-6CfVH45m.js` relu dans le DOM. **Aucune ligne de code touchée ce
+tick** : on mesure le correctif `34bad03` tel qu'il est déjà déployé. Profils :
+Administrator (Disposition) puis MITARBEITER-ANSICHT `T14-MA-B`. Corrélation
+`P-n234-20260817-001`, objet `P-TEST48-ZUSCHLAG` (So 23.08.26, 18:00–02:00).
+
+**AVANT** — Wochenplan KW 34 : carte `AUSFALL · UNBEZAHLT`, `select.st-sel` =
+`Ausfallschicht unbezahlt`. Cloche de T14-MA-B : badge **11**, deux entrées
+« Baustelle storniert » :
+
+| annonce | objet | jour | âge |
+|---|---|---|---|
+| « Ausfall · unbezahlt … findet nicht statt. Grund: P-n234 R2 … » | `P-TEST48-ZUSCHLAG` | So 23.08 | 36 Min. |
+| « Storniert … findet nicht statt. Grund: P-TEST21 — Endzustand » | `P-TEST17-STORNO` | Mi 19.08 | 1 Tg. |
+
+**GESTE** — un seul : `select.st-sel` → **VIDE** (« — Status — »).
+
+**APRÈS** — la charnière est prouvée aux deux bouts, et à trois écrans :
+
+| bout | écran | mesure |
+|---|---|---|
+| AMONT | Wochenplan, Kasten | `st-sel` = `""` ; la carte perd `AUSFALL · UNBEZAHLT` et repasse `✓ 1/1` |
+| AVAL 1 | cloche de T14-MA-B | badge **11 → 10** ; **zéro** occurrence de `P-TEST48-ZUSCHLAG` |
+| AVAL 2 | plan du Mitarbeiter, So 23.08 | l'Einsatz réapparaît normalement, `✓ bestätigt`, sans marqueur d'annulation |
+
+**Le retrait est CHIRURGICAL** — et c'est la moitié qui compte. L'annonce sœur
+de la MÊME famille, sur un AUTRE jour (`P-TEST17-STORNO`), est **intacte**, et
+les dix lignes restantes sont identiques une à une à celles d'avant, dans le
+même ordre. Un retrait qui aurait balayé la famille entière aurait produit le
+même badge « 10 » pour une mauvaise raison, en effaçant une annonce encore
+vraie. Le contre-exemple était présent dans l'écran : Mi 19.08 porte toujours
+`STORNIERT`.
+
+Le constat d'origine — annonce vivante 40 minutes après le retour à `geplant` —
+ne se reproduit plus. `EVENT-EFFECT` : ligne `RÉSOLU`. `INVARIANTS` : STATUS et
+IDENTITY. Détail chiffré : `STATE-DIFFS` § n°234 REVERS. Captures :
+`n234-revers-a1` (avant, 11, deux storno) · `n234-revers-a2` (statut vide) ·
+`n234-revers-a3` (après, 10, sœur intacte).
+
+**Piège payé ici, et consigné en LEÇON 40** : relu à l'appel SUIVANT le geste,
+le sélecteur affichait encore `Ausfallschicht unbezahlt` — de quoi écrire un
+faux défaut « le statut refuse de quitter la famille ». `setDay` écrit par
+`mut()`, via le KV : le re-rendu n'était simplement pas revenu. Deux appels plus
+loin, sans aucun geste, la valeur était `""`. Une mesure trop tôt accuse
+l'application à la place de l'horloge.
+
+**Le n°234 est clos aux deux volets** : l'entrée dans la famille (transitions
+internes, `34bad03`) et la sortie. Le sol est rendu du même coup :
+`P-TEST48-ZUSCHLAG` est revenue au statut VIDE.
+
+**Sol re-mesuré dans le même tick** (Lohn-Monat, August 2026, profil
+Administrator) : `T14-MA-B` **2× OHNE SATZ · 15:00 · 0,00 €** — la Schicht du
+dimanche recompte comme Einsatz, puisqu'elle a de nouveau lieu — `T14-MA-C`
+0,00 €, `T4-MA-STORNO` 1 · 4:00 · 88,00 €, **Summe 3 · 19:00 · 88,00 €**.
+Le sol du n°233 est retrouvé au centime. MONEY : les heures reviennent, aucun
+euro ne bouge — T14-MA-B n'a pas de Stundensatz. Capture `n234-revers-a4`.

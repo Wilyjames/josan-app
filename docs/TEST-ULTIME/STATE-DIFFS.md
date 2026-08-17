@@ -73,3 +73,34 @@ Somme 88,00 € — l'état d'origine du tick précédent. Sonde navigateur reti
 **Contre-état joué le même tick** (mois SANS enregistrement de clôture) :
 Dezember 2026 → `;;` aux trois colonnes, montants intacts
 (`1004;Feiertag;8.00;144.00`). Rien n'est affirmé d'un mois qu'on n'a pas arrêté.
+
+## n°234 REVERS — la sortie de la famille retire l'annonce (17.08, chunk `index-6CfVH45m.js`)
+
+Corrélation `P-n234-20260817-001` · objet `P-TEST48-ZUSCHLAG`, So 23.08.26,
+18:00–02:00, T14-MA-B. Aucun code touché ce tick : on mesure le correctif
+`34bad03` déjà déployé, à l'écran, après la relance forcée du navigateur.
+
+BEFORE (A) : Wochenplan KW 34 · carte `AUSFALL · UNBEZAHLT`, `select.st-sel` =
+`Ausfallschicht unbezahlt`. Cloche de T14-MA-B : badge **11**, DEUX entrées
+« Baustelle storniert » — P-TEST48-ZUSCHLAG (« Ausfall · unbezahlt. Dieser
+Einsatz findet nicht statt. Grund: P-n234 R2 … », 36 Min.) et P-TEST17-STORNO
+(« Storniert … Grund: P-TEST21 — Endzustand », 1 Tg.).
+
+ACTION : un seul geste — `select.st-sel` vers **VIDE** (« — Status — »).
+
+AFTER (B) : carte sans mention d'annulation, `✓ 1/1` ; `st-sel` = `""`.
+Cloche : badge **10**, **zéro occurrence** de P-TEST48-ZUSCHLAG. Plan du
+Mitarbeiter, So 23.08 : l'Einsatz est affiché normalement, `✓ bestätigt`,
+sans marqueur d'annulation (à comparer au Mi 19.08 qui, lui, porte toujours
+`STORNIERT`).
+
+EXPECTED_CHANGES : l'annonce devenue fausse est retirée, et elle seule.
+
+UNEXPECTED_CHANGES : **aucun**. Les dix lignes restantes sont identiques une à
+une à celles d'AVANT, dans le même ordre — y compris l'annonce SŒUR de la même
+famille sur un autre jour (P-TEST17-STORNO), qui survit : le retrait vise la
+Schicht, pas le type de message ni le Mitarbeiter. Aucun euro, aucune heure,
+aucun autre statut touché.
+
+**Ce que ce geste rend au sol** : le statut de P-TEST48-ZUSCHLAG revient à VIDE
+— dernier reliquat de la sonde n°234 (voir TEST-DATA).
