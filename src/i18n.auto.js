@@ -1,6 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen": "aucun droit à congés enregistré — vérifier le type de contrat",
     "AU nachreichen": "Fournir l'arrêt de travail",
     "AU-Bescheinigung nachgereicht": "Arrêt de travail fourni",
     "Datei konnte nicht gespeichert werden": "le fichier n'a pas pu être enregistré",
@@ -4378,6 +4379,7 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen": "no holiday entitlement on file — check the contract type",
     "AU nachreichen": "Submit sick note",
     "AU-Bescheinigung nachgereicht": "Sick note submitted",
     "Datei konnte nicht gespeichert werden": "the file could not be saved",
@@ -8755,6 +8757,7 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen": "kayıtlı izin hakkı yok — sözleşme türünü kontrol edin",
     "AU nachreichen": "Rapor sonradan yükle",
     "AU-Bescheinigung nachgereicht": "İstirahat raporu teslim edildi",
     "Datei konnte nicht gespeichert werden": "dosya kaydedilemedi",
@@ -13132,6 +13135,7 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen": "brak zapisanego prawa do urlopu — sprawdź rodzaj umowy",
     "AU nachreichen": "Dostarcz zwolnienie lekarskie",
     "AU-Bescheinigung nachgereicht": "Zwolnienie lekarskie dostarczone",
     "Datei konnte nicht gespeichert werden": "nie udało się zapisać pliku",
@@ -17509,6 +17513,7 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen": "niciun drept de concediu înregistrat — verificați tipul contractului",
     "AU nachreichen": "Trimite concediul medical",
     "AU-Bescheinigung nachgereicht": "Concediu medical trimis",
     "Datei konnte nicht gespeichert werden": "fișierul nu a putut fi salvat",

@@ -27,7 +27,7 @@ import {
   dokumenteVon, nichtPlanbar, laeuftAbListe, funktionenVon,
   dokumentPruefung, PRUEF_LABEL, istVoraussetzung, dokumentRegel,
   schulungenAngereichert, schulungenKosten, kommendeSchulungen,
-  urlaubRest, urlaubAnspruchAnzeige, uebertragVerfaelltAm, uebertragGueltig,
+  urlaubAnspruchAnzeige, urlaubRestAnzeige, uebertragVerfaelltAm, uebertragGueltig,
   kostenSumme, kostenNachKategorie, kostenLabel, istMedizinisch,
   psaStatusInfo, psaUnterMindest, psaBestellungenSumme,
 } from "../logic.js";
@@ -717,7 +717,10 @@ function UrlaubTab({ vw, mitarbeiter, toast }) {
                   {anz.ausVertrag && <i className="hint" style={{ marginLeft: 4 }}>({tt("aus Vertrag")})</i>}</span>
                 <span>{tt("Genommen")}: <b>{k.genommen ?? "—"}</b></span>
                 <span>{tt("Übertrag")}: <b>{k.uebertrag ?? "—"}</b></span>
-                <span>{tt("Rest")}: <b>{urlaubRest(k, now, std)}</b></span>
+                {/* n°215 : même règle qu'au tableau — un solde sans droit
+                    connu se dit « — », il ne s'invente pas en négatif. */}
+                <span>{tt("Rest")}: <b>{(() => { const r = urlaubRestAnzeige(k, now, std);
+                  return r.unbekannt ? "—" : r.wert; })()}</b></span>
               </div>
               {!meine.length && <div className="hint" style={{ marginTop: 6 }}>{tt("Noch kein Urlaubsantrag dieses Mitarbeiters.")}</div>}
               {meine.map((a) => (
@@ -757,7 +760,16 @@ function UrlaubTab({ vw, mitarbeiter, toast }) {
                 // la fiche individuelle, elle, passait bien le standard et disait
                 // « 19 ». Deux écrans, deux vérités, sur un droit du salarié.
                 // Résidu du n°64 : un site d'appel avait été corrigé, pas l'autre.
-                const rest = urlaubRest(k, now, urlaubsAnspruchStandard(m));
+                // n°215 : le RESTE dérivait bien du contrat — la colonne
+                // ANSPRUCH, elle, affichait la valeur BRUTE (`0` quand rien
+                // n'est saisi). Même ligne, quatre nombres qui ne se
+                // réconcilient pas : `0 + 0 − 0` affichait `12`. Et quand le
+                // contrat ne dérive AUCUN droit, le reste tombait en négatif.
+                // Les deux cellules lisent désormais les helpers d'affichage,
+                // ceux que la fiche individuelle utilise 70 lignes plus haut.
+                const std = urlaubsAnspruchStandard(m);
+                const anspr = urlaubAnspruchAnzeige(k, std);
+                const restA = urlaubRestAnzeige(k, now, std);
                 const uebGueltig = uebertragGueltig(k, now);
                 const inEdit = edit === m.id;
                 return (
@@ -771,10 +783,12 @@ function UrlaubTab({ vw, mitarbeiter, toast }) {
                       <td><input className="inp cell" style={{ width: 76 }} type="number" value={entwurf.jahr} onChange={(e) => setEntwurf({ ...entwurf, jahr: e.target.value })} /></td>
                       <td className="no-print"><button className="linkbtn" onClick={() => speichern(m.id)}>✓ {tt("Speichern")}</button> <button className="linkbtn" onClick={() => setEdit(null)}>✕</button></td>
                     </> : <>
-                      <td className="r">{+k.anspruch || 0}</td>
+                      <td className="r" title={anspr.ausVertrag ? tt("aus Vertrag") : ""}>{anspr.wert == null ? "—" : anspr.wert}</td>
                       <td className="r">{+k.genommen || 0}</td>
                       <td className="r">{+k.uebertrag || 0}{(+k.uebertrag > 0) && <span className={"kf-chip " + (uebGueltig ? "gruen" : "rot")} style={{ marginLeft: 6 }}>{uebGueltig ? tt("gültig") : tt("verfallen")}</span>}</td>
-                      <td className="r b" style={{ color: rest < 0 ? "#A2332F" : undefined }}>{rest}</td>
+                      <td className="r b" title={restA.unbekannt ? tt("Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen") : ""}
+                        style={{ color: !restA.unbekannt && restA.wert < 0 ? "#A2332F" : undefined }}>
+                        {restA.unbekannt ? "—" : restA.wert}</td>
                       <td>{uebertragVerfaelltAm(k.jahr || now.getFullYear()).split("-").reverse().join(".")}</td>
                       <td className="no-print"><button className="linkbtn" onClick={() => start(m)}>✎ {tt("bearbeiten")}</button></td>
                     </>}

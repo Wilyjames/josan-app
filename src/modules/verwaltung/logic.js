@@ -390,6 +390,30 @@ export function urlaubRest(konto, now = new Date(), standard = null) {
   return anspruch + uebertrag - (+k.genommen || 0);
 }
 
+/** n°215 — CE QU'IL FAUT AFFICHER COMME SOLDE.
+ *
+ *  `urlaubRest` rend toujours un NOMBRE : c'est juste pour un calcul, et faux
+ *  pour un écran. Quand personne n'a saisi d'Anspruch ET que le contrat n'en
+ *  dérive aucun (ni Vollzeit ni Teilzeit — `urlaubsAnspruchStandard` rend
+ *  `null`), ce nombre n'est pas un solde : c'est l'opposé des jours pris.
+ *  Mesuré en production : `T14-MA-B` affichait `Rest −5` pour cinq jours
+ *  approuvés, en rouge, comme une dette.
+ *
+ *  Le module l'avait déjà écrit trois fonctions plus haut : « un solde négatif
+ *  inventé est pire qu'un solde absent : on le croit. » La correction du 06.08
+ *  a fait dériver le droit du contrat — elle ne pouvait rien pour les contrats
+ *  d'où AUCUN droit ne se dérive. Pour ceux-là, la seule réponse vraie est
+ *  « on ne sait pas », et `urlaubAnspruchAnzeige` sait déjà la dire.
+ *
+ *  Retourne { wert, unbekannt } — `wert` reste le nombre, pour qui calcule ;
+ *  `unbekannt` dit à l'écran de ne pas l'afficher comme un solde. */
+export function urlaubRestAnzeige(konto, now = new Date(), standard = null) {
+  const k = konto || {};
+  const roh = k.anspruch;
+  const unbekannt = (roh == null || String(roh).trim() === "") && standard == null;
+  return { wert: urlaubRest(k, now, standard), unbekannt };
+}
+
 /** Ce qu'il faut AFFICHER comme Anspruch : la saisie si elle existe, sinon le
  *  droit du contrat, sinon rien. Retourne { wert, ausVertrag }. */
 export function urlaubAnspruchAnzeige(konto, standard = null) {

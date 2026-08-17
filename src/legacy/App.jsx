@@ -16,7 +16,7 @@ import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";
 import { emLow, tsLabel, clean, isX, euro, parseHM, fmtH, initials, normTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
 import { planNachricht, planNachrichtenAlle } from "../lib/planNachricht.js";
 import { urlaubsAnspruchStandard } from "../lib/vertrag.js";
-import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, urlaubRest, urlaubAnspruchAnzeige, uebertragGueltig } from "../modules/verwaltung/logic.js";
+import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, urlaubAnspruchAnzeige, urlaubRestAnzeige, uebertragGueltig } from "../modules/verwaltung/logic.js";
 import { istTeamModus, DEMO, setDemo, sGet, sSet, istKollision, modus, schreibFehlerText } from "../lib/storage.js";
 import { distanceKm, naehe } from "../lib/geo.js";
 import { demoData } from "../lib/demoData.js";
@@ -8782,11 +8782,14 @@ function MaStunden({data,name}){
         const total=anz.wert==null?0:anz.wert;
         const usedThis=+konto.genommen||0;
         const uebertrag=uebertragGueltig(konto,now)?(+konto.uebertrag||0):0;
-        const rest=urlaubRest(konto,now,std);
+        // n°215 : le Mitarbeiter lisait « Resturlaub verfügbar : −5 Tage » sur
+        // SON propre écran quand aucun droit ne se dérive de son contrat. Un
+        // solde négatif inventé se croit — surtout quand il vous concerne.
+        const restA=urlaubRestAnzeige(konto,now,std);const rest=restA.wert;
         const ziel=+sd.zielStunden||40;
         const soll=data.weeks.length*ziel*60;const saldo=qNet-soll;
         return(<>
-          <div className="drow"><span className="grow b">{tt("Urlaubsanspruch")} {yr}</span><span className="mono">{total} {tt("Tage")}</span></div>
+          <div className="drow"><span className="grow b">{tt("Urlaubsanspruch")} {yr}</span><span className="mono">{anz.wert==null?"—":total+" "+tt("Tage")}</span></div>
           <div className="drow"><span className="grow b">{tt("Genommen")} {yr}</span><span className="mono">{usedThis} {tt("Tage")}</span></div>
           {/* ============================================================
               14.08 · DÉFAUT n°132 — DEUX DATES POUR LE MÊME DROIT, SUR LE
@@ -8805,7 +8808,7 @@ function MaStunden({data,name}){
               été corrigée, l'affichage du Mitarbeiter ne l'a pas suivi.
               ============================================================ */}
           {uebertrag>0&&<div className="drow"><span className="grow b">{tt("Übertrag aus")} {yr-1} <span className="fns">({tt("verfällt")} 30.03.{yr})</span></span><span className="mono" style={{color:C.amber}}>+{uebertrag} {tt("Tage")}</span></div>}
-          <div className="drow"><span className="grow b">{tt("Resturlaub verfügbar")}</span><span className="b" style={{color:rest<5?C.amber:C.green}}>{rest} {tt("Tage")}</span></div>
+          <div className="drow"><span className="grow b">{tt("Resturlaub verfügbar")}</span><span className="b" title={restA.unbekannt?tt("Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen"):""} style={{color:restA.unbekannt?C.muted:rest<5?C.amber:C.green}}>{restA.unbekannt?"—":rest+" "+tt("Tage")}</span></div>
           <div className="drow" style={{marginTop:6,borderTop:"1px solid "+C.lineSoft,paddingTop:8}}>
             <span className="grow b">{tt("Stundenkonto —")} {data.weeks.length} {tt("Wochen ×")} {ziel} {tt("h Ziel")}</span>
             <span className="b" style={{color:saldo>=0?C.green:C.red}}>{saldo>=0?"+":"−"}{fmtH(Math.abs(saldo))} h</span></div>

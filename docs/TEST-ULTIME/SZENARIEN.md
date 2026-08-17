@@ -10338,3 +10338,114 @@ qu au n213, qui a bien fini.
 
 Urlaub `T4-MA-STORNO` 30.08 → 02.09 (`rf8lyzf`), laisse **abgelehnt** — les 3
 jours sont revenus au compte, le solde est a son etat initial (12).
+
+---
+
+## TEST 37 · clause « le solde », REGARDEE DE PLUS PRES — **DEFAUT n°215**
+
+### 1. Je ne contredis pas `a3a66ad`, je le prolonge
+
+Ce ledger porte deja, pour cette clause, un **PASS-JOUE** dont la these est
+juste : « la regle descend bien du contrat » (Wortlaut l. 808, Vollzeit 24 ·
+Teilzeit 12). Elle l est — **pour la colonne REST**. Le tableau cite par cette
+entree contient pourtant, sous les yeux, deux choses qu elle n a pas relevees.
+Le meme tableau, relu ligne par ligne :
+
+```
+🏖 Alain Pierre Nguemnang   ANSPRUCH 0 · GENOMMEN 0 · ÜBERTRAG 0 · REST 12
+🏖 T4-MA-STORNO             ANSPRUCH 0 · GENOMMEN 0 · ÜBERTRAG 0 · REST 12
+🏖 T14-MA-B                 ANSPRUCH 0 · GENOMMEN 5 · ÜBERTRAG 0 · REST -5
+```
+
+**(1) `0 + 0 − 0` s affiche `12`.** Quatre nombres sur une ligne, et ils ne se
+reconcilient pas. Si la colonne ANSPRUCH montrait le droit derive, elle dirait
+`12`. Elle montre la valeur BRUTE du magasin — verifie en ouvrant la fiche :
+le champ Anspruch de `T14-MA-B` est **VIDE**, et l app y ecrit alors « — ».
+Le `0` du tableau est donc une ignorance deguisee en chiffre.
+
+**(2) `REST -5`, en rouge.** Cinq jours accordes a quelqu un dont aucun contrat
+ne derive de droit : le solde tombe en negatif et se lit comme une dette.
+
+L entree precedente lit ce `0` comme « coherent avec *aus dem Vertrag* : l app
+ne fabrique pas un droit qu aucun contrat ne donne ». C est vrai du DROIT.
+Ca ne l est pas de l AFFICHAGE : ne pas fabriquer un droit, c est ecrire
+« on ne sait pas » — pas ecrire `0` puis en deduire `−5`.
+
+### 2. CAUSE — famille (ii), et le module s etait deja donne la regle
+
+`verwaltung/logic.js`, trois fonctions au-dessus du site fautif :
+
+> « Un solde negatif invente est pire qu un solde absent : **on le croit**. »
+
+Et `VerwaltungBereich.jsx:751-759` porte l AUDIT du 06.08 qui a fait deriver
+le REST du contrat, en concluant : « **un site d appel avait ete corrige, pas
+l autre** ». Le meme constat vaut une colonne plus a gauche : la correction a
+repare `rest` et laisse `{+k.anspruch || 0}`.
+
+**LA CONFESSION EST DANS LE FICHIER LUI-MEME** : `urlaubAnspruchAnzeige` — la
+fonction dont le seul metier est de repondre « qu afficher comme Anspruch » —
+est IMPORTEE dans `VerwaltungBereich.jsx`, UTILISEE par la fiche individuelle
+**70 lignes plus haut** (`anz.wert == null ? "—" : anz.wert`), et le tableau
+ne l appelait pas. Deux rendus du meme fait, dans un seul fichier.
+
+### 3. BALAYAGE DE FAMILLE — trois consommateurs, la meme faute
+
+| site | ce qu il affichait | corrige |
+|---|---|---|
+| `VerwaltungBereich` tableau | ANSPRUCH brut `0` · REST `−5` rouge | oui |
+| `VerwaltungBereich` fiche | Anspruch juste (« — ») · **REST `−5`** | oui |
+| `App.jsx` ecran du MITARBEITER | « Urlaubsanspruch : **0 Tage** » · « Resturlaub verfuegbar : **−5 Tage** » | oui |
+
+Le troisieme est le pire : **c est le salarie qui lit, sur son propre ecran,
+qu il doit cinq jours.**
+
+### 4. CORRECTIF — une regle pure, trois lecteurs
+
+`urlaubRestAnzeige(konto, now, standard)` → `{ wert, unbekannt }`.
+`unbekannt` = aucun Anspruch saisi **et** aucun droit derivable. Le NOMBRE
+reste disponible pour qui calcule — `urlaubRest` garde son contrat intact,
+donc aucun appelant de calcul n est touche. Seul l AFFICHAGE change.
+
+**DECISIONS, avec leur motif :**
+
+1. **Zero SAISI n est pas zero PAR DEFAUT.** Un `0` entre a la main est une
+   decision humaine et reste un solde (`−5` s affiche). Un champ vide est une
+   ignorance et s ecrit « — ». Le banc gele les deux cas.
+2. **On ne fabrique aucun droit.** Le correctif n invente pas 12 ou 24 pour un
+   `geringfuegig` ou un `werkstudent` : il dit qu on ne sait pas, et le `title`
+   envoie ou il faut — « Vertragsart pruefen ». C est exactement la retenue que
+   `a3a66ad` demandait, appliquee a l affichage.
+3. **`urlaubRest` n est pas modifie.** Changer son type de retour aurait
+   ricoche sur tout ce qui calcule ; la verite d ecran se decide a l ecran.
+
+**BANC** `verwaltung/__tests__/n215-das-erfundene-minus.test.js`, deux etages,
+13 tests. **ROUGE AVANT : 11/13** sur `7d11282`. Les deux survivants sont ceux
+qui decrivent ce qui NE DEVAIT PAS bouger : le contrat de `urlaubRest`, et la
+table de verite contrat → droit (`urlaubsAnspruchStandard`). Ils doivent
+survivre.
+
+**i18n (I6)** : UNE chaine nouvelle, comptee a zero dans `i18n.auto.js` avant
+d ecrire — « Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen » — livree
+en fr/en/tr/pl/ro. « aus Vertrag » existait deja (5 traductions), reutilisee.
+
+### 5. LA DATE DU VERFALL — tranchee, et ce n est pas un defaut
+
+La spec de la campagne dit « la remise a zero au **31.03** ». L app dit
+**30.03** partout : le tableau (69 lignes sur 69, `30.03.2026`), l entete, et
+`uebertragVerfaelltAm`. Avant d appeler ca un ecart, j ai demande au Wortlaut —
+il ne parle pas de date. **Mais le code porte la decision deja prise**, en
+citant le cahier verbatim (`verwaltung/logic.js:367`) :
+
+> « Les jours de conge restants de l annee precedente doivent etre
+> automatiquement remis a zero le **30 MARS** de l annee suivante. »
+> CORRECTION 04.08 : le code disait 31.03 — **le Wortlaut fait foi (30.03)**.
+
+Et le defaut **n°132** (14.08) avait deja harmonise l ecran du Mitarbeiter sur
+30.03. **La ligne de la spec est donc perimee, pas l app.** Reste dans
+`i18n.auto.js` une chaine ORPHELINE annoncant 31.03 — verifie : aucun `.jsx`
+ne la rend (`grep` hors i18n : zero). Ce n est pas visible par un utilisateur,
+donc pas un defaut ; je l ecris pour qui nettoiera les traductions mortes.
+
+**LECON** : avant d accuser un ecart entre la spec et l app, chercher si l app
+porte deja une decision ecrite — ici elle etait dans un commentaire, avec sa
+date et sa citation.
