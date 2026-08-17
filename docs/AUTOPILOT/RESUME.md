@@ -2,40 +2,28 @@
 
 phase  : P1 (TESTS 1..100)
 cursor : **TEST 31 — NOTATION & STELLUNGNAHME : OUVERT**
-nextN  : **n204**
+nextN  : **n205**
 profil de travail : **Administrator** (rendu comme trouve, I3)
 
-> La capsule ne raconte pas l histoire : elle dit OU REPRENDRE.
+> La capsule dit OU REPRENDRE, pas ce qui s est passe.
 > L histoire est dans `docs/TEST-ULTIME/SZENARIEN.md` (ledger A), et lui seul.
-> Plafond 40 lignes. Ne jamais y re-empiler un recit.
+> Plafond 40 lignes.
 
-## ✅ n203 CLOS — PASS-JOUE (17.08, chunk `index-C7BzTCEn.js`)
+## ✅ n203 + n204 — detail au ledger A
 
-La faute ne se constate plus sans dire pourquoi. Ecran : motif vide -> bouton
-`⚠ Verschulden festgestellt` INACTIF ; `✓ kein Verschulden` reste actif (on
-motive une sanction, pas une innocence). Motif saisi -> la carte affiche
-`VERSCHULDEN FESTGESTELLT -5 — Warnweste lag im Fahrzeug (master, 17.08.26)`,
-`GESAMT 95 -> 90`, et le motif atteint le `notiz` de l evenement. Voisins a 95.
-Terrain rendu comme trouve (I3). Suite 463 fichiers / 7344 tests verts.
-Trois clauses du TEST 31 jouees au passage : nommer n est pas condamner
-(95 -> 95) · la decision manuelle · sa reversibilite. Detail au ledger A.
+n203 (deploye, `index-C7BzTCEn.js`) : la faute ne se constate plus sans motif.
+n204 : le RETOUR ne reprenait rien — sa boite disait « 2× Stellungnahme
+abgeschlossen » pendant que la Dispo affichait « 2 offen ». Quatre chemins
+corriges. Banc : 6 echecs sur 9 sans le correctif, 9/9 avec.
 
-## PROCHAIN GESTE APRES n203
+## ⛔ UN SEUL CHANTIER DE CODE A LA FOIS, ET COMMIT TOT
 
-· **n204 — MAINTENANT MESURE A L ECRAN, a convertir SEUL.** Les cloches du
-  RETOUR survivent au retrait d une decision. **Le fait est ETABLI** (17.08,
-  chunk `index-De7v_4V-.js`) : boite de `T4-MA-STORNO` = « 2x Stellungnahme
-  abgeschlossen » pendant que la Dispo affiche « 2 offen · 2 Schuldfragen zu
-  entscheiden », et **aucune « Stellungnahme erbeten » ne subsiste**.
-  Cause + correctif LIGNE PAR LIGNE au ledger A (section n202, rebaptisee
-  n204) : deux fabriques d id (`MELDUNG_BITTE`/`MELDUNG_ISSUE`), deux helpers
-  (`bitteUmStellungnahme`/`zieheMeldungenZurueck`), puis les TROIS chemins de
-  retour — `schuldEntscheiden` branche `offen`, `stellungnahmeLoeschen`,
-  `stellungnahmeSpeichern` branche `alt`. Un brouillon dort aussi dans
-  `$SCRATCH/n204-cloches/`.
-  ⛔ **LE FAIRE SEUL** : deux ticks sur `notation/repository.js` se sont
-  detruits mutuellement le 17.08 (blocs + banc effaces du disque, rien de
-  commite). Un seul chantier de code a la fois, et commit tot.
+Le 17.08, deux ticks ont travaille en meme temps sur
+`notation/repository.js` et se sont detruits mutuellement (blocs et banc
+effaces du disque, rien de commite). Voir I16.
+
+## PROCHAIN GESTE
+
 · TEST 31, clause restante : la **Stellungnahme demandee, sa reponse, son
   delai**. La demande PART (notif `stellungnahme_offen`, cible `tab:"antr"`),
   mais aucun module cote salarie ne porte de reponse ni de **Frist**. A JOUER
@@ -44,25 +32,17 @@ Trois clauses du TEST 31 jouees au passage : nommer n est pas condamner
   planification** (`hinweiseFuerPersonen`, `App.jsx:3154`).
 Sur qui : **`T4-MA-STORNO`** — jamais un vrai salarie (I2).
 
-## INSTRUMENT — TROIS PIEGES PAYES CE TICK
+## INSTRUMENT — quatre pieges payes
 
-1. **`resize_window{width:1280,height:900}` AU BOOT.** Le panneau faisait
-   403 px : l app rendait sa mise en page MOBILE, tiroir hors ecran. A 1280
-   le tiroir est ancre et les clics de menu passent meme panneau masque. La
-   CAPTURE, elle, reste morte si le panneau est masque -> lire le DOM.
-2. **La notification de tache annonce le code de sortie du DERNIER maillon.**
-   `vitest ...; echo "EXIT=$?" > f` -> elle dit 0 meme si la suite est ROUGE.
-   Lire le FICHIER, et `Test Files | Tests` du log. A failli deployer rouge.
-2bis. **VITEST LUI-MEME REND 0 QUAND UN FICHIER TOMBE A L IMPORT.**
-   `Test Files 1 failed | 463 passed` avec **exit code 0** — le fichier ne
-   s important pas, aucun de ses tests n a tourne. **LIRE LA LIGNE
-   `Test Files` A CHAQUE SUITE.** Distinct du piege 2 (qui vise la
-   notification de tache) : ici c est vitest qui ment, pas le tube.
-3. **Un banc lent n est pas un banc faux** : `n170` echouait dans la suite
-   complete (5 029 ms) et passe vert en isolation. Rejouer SEUL avant
-   d accuser un correctif.
-4. **Un ecran lu AVANT que son KV arrive** montre un vide qui ressemble a une
-   reponse : « 0 offen » puis « 1 offen » sans rien toucher. Verifier au pont.
+1. **`resize_window{1280x900}` AU BOOT** : a 403 px l app rend sa mise en
+   page MOBILE, tiroir hors ecran. Seule la CAPTURE meurt si le panneau est
+   masque ; le DOM, le menu et le pont vivent.
+2. **La notification de tache donne le code du DERNIER maillon** (`echo`),
+   donc toujours 0. Lire le FICHIER `exit`.
+2bis. **Vitest rend 0 quand un fichier tombe A L IMPORT** — aucun de ses
+   tests n a tourne. Lire la ligne `Test Files` a chaque suite.
+3. **Un banc lent n est pas un banc faux** : rejouer SEUL avant d accuser.
+4. **Un ecran lu avant son KV** montre un vide qui ressemble a une reponse.
 
 ## P-* a nettoyer en fin de campagne (I4)
 

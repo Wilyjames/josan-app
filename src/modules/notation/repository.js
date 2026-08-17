@@ -31,6 +31,52 @@ const uid = () =>
     : "no-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
 
 const LEER = { bewertungEreignisse: [], stellungnahmen: [], regeln: null };
+
+// ============================================================
+//  n°204 — LE RETOUR NE REPRENAIT RIEN DE CE QU'IL AVAIT DIT.
+//  Mesuré à l'écran le 17.08, aux deux bouts et au même instant : la boîte
+//  de `T4-MA-STORNO` annonçait « 2× Stellungnahme abgeschlossen » pendant
+//  que la Disposition affichait « 2 offen · ⚖ 2 Schuldfrage(n) zu
+//  entscheiden ». Les deux décisions avaient été RETIRÉES.
+//
+//  L'app écrit pourtant la règle elle-même, deux lignes plus bas : « une
+//  notification qui reste après coup fait douter de toutes les autres ».
+//  Elle ne l'appliquait qu'aux chemins ALLER.
+//
+//  Et le tort est double, pas simple : il gardait « l'affaire est close »
+//  — c'est faux — ET il n'était PLUS interrogé, alors que la question
+//  venait de se rouvrir. Retirer une décision doit donc rendre la demande
+//  d'explication, pas seulement effacer l'issue.
+//
+//  Les deux identifiants sont dérivés au même endroit : c'est la seule
+//  façon que l'aller et le retour ne divergent plus jamais.
+// ============================================================
+const MELDUNG_BITTE = (stId, maId) => "stellungnahme:" + stId + ":" + maId;
+const MELDUNG_ISSUE = (stId, maId) => "stellungnahme-entschieden:" + stId + ":" + maId;
+
+/** Demande sa version à l'intéressé. Wortlaut n°32 : il apprend l'affaire et
+ *  son issue — JAMAIS le chiffre de sa note. */
+async function bitteUmStellungnahme(st, maId) {
+  try {
+    await notificationsRepository.sende({
+      an: "ma:" + maId, typ: "stellungnahme_offen", prioritaet: "wichtig",
+      id: MELDUNG_BITTE(st.id, maId),
+      titel: "Stellungnahme erbeten",
+      text: `${st.betreff}${st.baustelle ? " · " + st.baustelle : ""}`
+        + " — bitte kurz schildern, was passiert ist.",
+      ziel: { tab: "antr" },
+    });
+  } catch (e) { console.warn("[notation] notification", e); }
+}
+
+/** Retire TOUT ce que cette affaire a pu dire à cette personne. */
+async function zieheMeldungenZurueck(stId, maId) {
+  for (const nid of [MELDUNG_BITTE(stId, maId), MELDUNG_ISSUE(stId, maId)]) {
+    try { await notificationsRepository.zurueckziehen(nid); }
+    catch (e) { console.warn("[notation] Meldung zurückziehen", e); }
+  }
+}
+
 const norm = (s) => ({ ...LEER, ...(s || {}) });
 const jetzt = () => new Date().toISOString();
 
@@ -152,21 +198,25 @@ const kv = {
     // signalée par RIEN — donc jamais répondue, et sa note en pâtissait sans
     // qu'il ait eu la moindre occasion de s'expliquer.
     if (!alt) {
-      for (const maId of neu.verursacher) {
-        try {
-          await notificationsRepository.sende({
-            an: "ma:" + maId, typ: "stellungnahme_offen", prioritaet: "wichtig",
-            id: "stellungnahme:" + neu.id + ":" + maId,
-            titel: "Stellungnahme erbeten",
-            text: `${neu.betreff}${neu.baustelle ? " · " + neu.baustelle : ""}`
-              + " — bitte kurz schildern, was passiert ist.",
-            ziel: { tab: "antr" },
-          });
-        } catch (e) { console.warn("[notation] notification", e); }
-      }
+      for (const maId of neu.verursacher) await bitteUmStellungnahme(neu, maId);
+    } else {
+      // n°204, deuxième chemin de retour : RETIRER QUELQU'UN DE LA LISTE LUI
+      // RETIRE AUSSI SES CLOCHES. Son malus tombait déjà (ci-dessus) ; sa
+      // demande d'explication, elle, restait — on continuait à réclamer sa
+      // version d'une affaire où il n'est plus nommé.
+      const warGenannt = new Set(alt.verursacher || []);
+      for (const maId of warGenannt)
+        if (!nochGenannt.has(maId)) await zieheMeldungenZurueck(neu.id, maId);
+      // Et la lacune symétrique, même motif : quelqu'un AJOUTÉ à une affaire
+      // déjà ouverte n'était prévenu de rien. Nommé sans être interrogé —
+      // exactement l'injustice que le reste de ce correctif répare.
+      if (neu.status === "offen")
+        for (const maId of neu.verursacher)
+          if (!warGenannt.has(maId)) await bitteUmStellungnahme(neu, maId);
     }
     return neu;
   },
+
 
   async stellungnahmeStatus({ id, status }) {
     const S = norm(await sGet(NOTATION_KEY, null));
@@ -218,16 +268,14 @@ const kv = {
     // §11.1 — la demande de Stellungnahme est close : sa cloche se retire.
     // Une notification qui reste après coup fait douter de toutes les autres.
     if (entscheidung !== "offen") {
-      try { await notificationsRepository.zurueckziehen("stellungnahme:" + id + ":" + mitarbeiterId); }
+      try { await notificationsRepository.zurueckziehen(MELDUNG_BITTE(id, mitarbeiterId)); }
       catch (e) { console.warn("[notation] Meldung zurückziehen", e); }
-    }
-    // Le Mitarbeiter apprend l'issue — jamais le chiffre.
-    if (entscheidung !== "offen") {
+      // Le Mitarbeiter apprend l'issue — jamais le chiffre.
       try {
         await notificationsRepository.sende({
           an: "ma:" + mitarbeiterId, typ: "stellungnahme_entschieden",
           prioritaet: entscheidung === "verschuldet" ? "wichtig" : "info",
-          id: "stellungnahme-entschieden:" + id + ":" + mitarbeiterId,
+          id: MELDUNG_ISSUE(id, mitarbeiterId),
           titel: "Stellungnahme abgeschlossen",
           text: `${neu.betreff}${neu.baustelle ? " · " + neu.baustelle : ""} — `
             + (entscheidung === "kein_verschulden"
@@ -236,18 +284,35 @@ const kv = {
           ziel: { tab: "antr" },
         });
       } catch (e) { console.warn("[notation] notification", e); }
+    } else {
+      // n°204 — LE RETRAIT REPREND CE QU'IL AVAIT DIT, ET REPOSE SA QUESTION.
+      // L'issue annoncée devient fausse à la seconde où la décision tombe :
+      // elle part. Et comme la question redevient ouverte, la demande
+      // d'explication revient — sans elle, on rouvrirait un dossier sur le
+      // dos de quelqu'un sans plus jamais lui demander sa version.
+      try { await notificationsRepository.zurueckziehen(MELDUNG_ISSUE(id, mitarbeiterId)); }
+      catch (e) { console.warn("[notation] Meldung zurückziehen", e); }
+      if (neu.status === "offen") await bitteUmStellungnahme(neu, mitarbeiterId);
     }
     return neu;
   },
 
   async stellungnahmeLoeschen(id) {
     const S = norm(await sGet(NOTATION_KEY, null));
+    // Qui était nommé — À LIRE AVANT la suppression, sinon il ne reste
+    // personne à qui reprendre la parole.
+    const alt = S.stellungnahmen.find((x) => x.id === id);
     // Supprimer l'affaire efface le malus qu'elle avait posé : sans cela, la
     // note restait punie pour une Stellungnahme qui n'existe plus.
     await sSet(NOTATION_KEY, { ...S,
       stellungnahmen: S.stellungnahmen.filter((x) => x.id !== id),
       bewertungEreignisse: S.bewertungEreignisse.filter((e) =>
         !(e.quelle === "stellungnahme" && e.refId === id)) });
+    // n°204, troisième chemin de retour : une affaire supprimée ne réclame
+    // plus rien et n'annonce plus rien. Sans cela le Mitarbeiter gardait
+    // « explique-toi » sur un dossier qui n'existe plus — impossible à
+    // classer, impossible à comprendre.
+    for (const maId of ((alt && alt.verursacher) || [])) await zieheMeldungenZurueck(id, maId);
     return { id };
   },
 };

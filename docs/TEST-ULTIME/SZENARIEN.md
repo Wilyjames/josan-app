@@ -6924,3 +6924,70 @@ correictif ligne par ligne, ci-dessus, valent donc pour **n204**.
 trois blocs et mon banc ont disparu du disque en cours d'écriture. Rien n'était
 commité, donc rien à revert. **Ne jamais mener deux chantiers de code en
 parallèle sur un même module** : un seul tick à la fois, et commit tôt.
+
+---
+
+## TEST 31 (suite) — LE CANDIDAT n°204 INSTRUIT, PUIS CONVERTI
+
+Le tick précédent avait mis de côté un correctif tout fait, non mesuré et
+rouge (I16). Je ne l'ai pas repris : je suis reparti de la MESURE.
+
+### ❌ DÉFAUT n°204 — LE RETOUR NE REPRENAIT RIEN DE CE QU'IL AVAIT DIT
+
+**LES DEUX BOUTS, AU MÊME INSTANT, SUR LES DEUX MÊMES OBJETS (P8)** :
+
+| écran | ce qu'il affiche |
+|---|---|
+| boîte de `T4-MA-STORNO` (MITARBEITER-ANSICHT) | **« 2× Stellungnahme abgeschlossen »**, et **aucune** demande d'explication |
+| Disposition, mêmes dossiers | **« STELLUNGNAHMEN (2 offen) · ⚖ 2 SCHULDFRAGE(N) ZU ENTSCHEIDEN »** |
+
+Les deux décisions avaient été **retirées**. Les deux écrans se
+contredisaient. État lu au pont : `schuldfrage.status = "offen"` pour les
+deux, et pourtant les deux cloches `stellungnahme-entschieden:…` présentes,
+les deux cloches `stellungnahme:…` (erbeten) absentes.
+
+**LE TORT EST DOUBLE, et c'est ce qui le rend grave.** Il gardait « l'affaire
+est close » — c'est faux — **et** il n'était plus interrogé, alors que la
+question venait de se rouvrir sur son dos. Un dossier rouvert sans que
+l'intéressé le sache est précisément ce que la décision du 08.08 voulait
+empêcher : on ne juge pas quelqu'un sans lui avoir demandé sa version.
+
+**CAUSE — famille (iii), et le déclencheur manquait TROIS FOIS.** L'app écrit
+la règle elle-même, dans son propre commentaire : « une notification qui
+reste après coup fait douter de toutes les autres ». Elle ne l'appliquait
+qu'aux chemins ALLER. Les deux gardes de `schuldEntscheiden` étaient toutes
+deux `if (entscheidung !== "offen")` — le retrait ne faisait donc
+**rien du tout**.
+
+**BALAYAGE DE FAMILLE — les trois chemins de retour, même commit** :
+1. **retirer une décision** → l'issue est reprise, **et la demande
+   d'explication revient** (la question est de nouveau ouverte) ;
+2. **retirer quelqu'un de la liste des Verursacher** → ses deux cloches
+   partent ; son malus tombait déjà, sa demande restait ;
+3. **supprimer l'affaire** → les cloches de tous les nommés partent. Il
+   fallait lire la liste **avant** la suppression : après, il ne reste
+   personne à qui reprendre la parole.
+4. **LA LACUNE SYMÉTRIQUE**, trouvée en écrivant le balayage : quelqu'un
+   **ajouté** à une affaire déjà ouverte n'était prévenu de rien — nommé
+   sans être interrogé, exactement l'injustice que le reste du correctif
+   répare. Un chemin ALLER, mais le même motif, donc le même commit.
+
+**CE QUI PROTÈGE POUR LA SUITE** : les deux identifiants sont désormais
+dérivés au MÊME endroit (`MELDUNG_BITTE` / `MELDUNG_ISSUE`). Une divergence
+aller/retour ne peut plus naître d'une chaîne recopiée à la main — c'est
+exactement ainsi que celle-ci était née.
+
+**BANC** `n204-der-rueckweg-nahm-nichts-zurueck.test.js`, deux étages.
+UNIT : les sept actes et ce que chacun laisse dans la boîte. KETTE : un
+invariant énoncé une fois — *question ouverte ⇔ demande posée et aucune
+issue ; question tranchée ⇔ issue annoncée et demande close* — vérifié à
+chaque pas du cycle condamner → reprendre, avec la note (100 → 95 → 100) et
+`schuldStand` lus dans le même souffle. Plus un test qui interdit qu'un
+message posé reste orphelin.
+
+**LE BANC TOMBE SANS LE CORRECTIF** : `6 échecs / 3 passés` sur le code
+d'origine, `9/9` avec. Vérifié en remettant l'ancien `repository.js`, pas
+supposé — un banc qui passe avant et après ne mesure rien.
+
+**I6** : aucune chaîne allemande nouvelle — le retrait réutilise
+« Stellungnahme erbeten », qui existe déjà dans les 5 langues.
