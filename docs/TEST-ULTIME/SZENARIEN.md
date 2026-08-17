@@ -7711,3 +7711,75 @@ Schicht(en)` alors que la box couvre deux jours de plan.
 `P-TEST17-STORNO` (voie (c) du Wortlaut §14, celle qui ne dépend de personne
 d'autre) ouvre le dépôt, donc la période modifiable, donc l'acceptation, donc
 le document. C'est l'ordre naturel des quatre clauses restantes.
+
+---
+
+# TEST 33 — LN : CYCLE COMPLET
+
+Spec verbatim (`TEST-ULTIME-COMPLET.md:649`) : « Crée un Leistungsnachweis.
+Vérifie : la période proposée et sa modification · l'application à toutes les
+Schichten de la période · les stornierten qui n'en ont pas besoin · les
+Ausfallschichten qui en ont besoin · le document produit. »
+
+Joué en production, chunk `index-Dv-3QpX8.js`, dans la vue du salarié
+`T4-MA-STORNO` (Sakra) > `Anträge` > ⭐ `Leistungsnachweise` — c'est lui qui
+crée un LN, pas la Disposition. Huit Nachweise ouverts au départ.
+
+### ✅ CLAUSE 1 — LA PÉRIODE PROPOSÉE ET SA MODIFICATION : PASS-JOUE
+
+Chaque carte propose `von = bis = le jour de la Schicht` (lu dans les
+`input[type=date]`, jamais dans `innerText` qui ne montre pas les valeurs de
+formulaire), et les deux champs sont `readOnly:false, disabled:false`.
+Modifié `20.08 → 19.08–20.08` : accepté. Après dépôt, la carte affiche la
+période **retenue** : `(eingereicht: 2026-08-19 → 2026-08-20)`.
+
+### ✅ CLAUSE 5 — LE DOCUMENT PRODUIT : PASS-JOUE
+
+Dépôt par le chemin du composant. La carte passe de `📄 ANGEFORDERT` à
+`⏳ EINGEREICHT`, affiche `📎 P-TEST33-LN.png` et
+`⏳ Wird vom LN-Management geprüft`. Toast : « Leistungsnachweis hochgeladen
+— danke! ». En base : `st:"hochgeladen"`, `quelle:"sakra"`,
+`wer:"T4-MA-STORNO"`.
+
+### ✅ CLAUSE 3 — LES STORNIERTEN N'EN ONT PAS BESOIN : PASS-JOUE
+
+`P-TEST17-STORNO` (KW 34) porte un mercredi **storniert** et un jeudi. La
+liste ne réclame que le **jeudi 20.08** ; le mercredi n'apparaît nulle part.
+Confirmé côté magasin : la seule clé du bloc est `17.08-23.08.26|2|3` — le
+jour 3 (jeudi). Aucune ligne pour le jour 2.
+
+### ❌ DÉFAUT n°207 — LA PÉRIODE EST SAISIE, STOCKÉE, AFFICHÉE… ET LUE PAR PERSONNE
+
+**LE CAS QUI SÉPARE (P5)** — `P-TEST22-JAHRESWECHSEL` porte DEUX Schichten
+non annulées, même Baustelle, même salarié : `Mi 30.12.26` et `Fr 01.01.27`.
+J'ai élargi la période du mercredi à **30.12.26 → 01.01.27**, puis déposé.
+
+| bout | ce qu'il dit |
+|---|---|
+| écran | `P-TEST22-JAHRESWECHSEL ⏳ EINGEREICHT Mi 30.12.26 📎 …` **et** `P-TEST22-JAHRESWECHSEL 📄 ANGEFORDERT Fr 01.01.27` |
+| magasin `state:ln` | clé `28.12-03.01.27\|0\|2` (bloc 0, **jour 2** = mercredi), `zeitraum:{von:"2026-12-30", bis:"2027-01-01"}` — et **aucune** clé pour le jour 4 |
+
+La période couvre explicitement le vendredi. Le vendredi redemande son
+Nachweis. Le salarié est donc sollicité une seconde fois pour un jour que son
+propre document couvre déjà.
+
+**CAUSE — famille (ii), UNE VALEUR QUE PERSONNE NE LIT.** `zeitraum` est
+proposé, modifiable, enregistré, et même **réaffiché** (« eingereicht :
+30.12 → 01.01 »). Il a donc l'air pleinement fonctionnel. Mais l'unité de
+stockage est la JOURNÉE — la clé est `<semaine>|<bloc>|<jour>` — et aucun
+consommateur ne parcourt la période pour éteindre les autres journées.
+C'est la forme la plus trompeuse de la famille (ii) : la valeur est visible,
+donc on la croit lue.
+
+**CE QUE ÇA COÛTE POUR DE VRAI** : le champ n'est pas décoratif, il est
+**contre-productif**. Élargir la période donne au salarié la conviction
+d'avoir couvert ses jours, et l'app continue de le relancer — c'est-à-dire
+exactement le reproche que la maison sait déjà formuler ailleurs (« solange
+nicht bearbeitet, warnt es auch beim Mitarbeiter »).
+
+### ⏳ CLAUSE 4 — LES AUSFALLSCHICHTEN : NON ÉTABLIE, PAS PASS
+
+`T6-BAU-AUSFALL Mo 10.08` figure bien parmi les Nachweise réclamés, mais je
+n'ai **pas vérifié** que cette Schicht est réellement une Ausfallschicht — le
+nom de la Baustelle est un nom de fixture, pas une preuve (P4). À mesurer au
+prochain tick, en même temps que le correctif du n°207.
