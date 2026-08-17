@@ -7920,3 +7920,62 @@ précédent : cette box n'a pas de LN, et en déposer un exige un fichier.
 
 **P-\* (I4)** : LN accepté sur `P-TEST17-STORNO`, KW 34, période 20.08.26,
 état `✓ AKZEPTIERT`, en attente de la question « bonne Baustelle ? ».
+
+### ✅ n°207 — CORRECTIF ÉCRIT : LA COUVERTURE DEVIENT UNE RÈGLE DÉRIVÉE
+
+**CE QUE L'INSTRUCTION A APPRIS EN PLUS.** Deux découvertes changent la forme
+du défaut, et le renforcent :
+
+1. **Le code se l'était déjà promis** (`ln/repository.js:89`) : « le sakra
+   upload un LN met le zeitraum » — la période couverte par CE Nachweis ;
+   **à l'acceptation, le haken couvre tout ». Vérifié : `akzeptieren()`
+   écrit `st:"geprueft"` sur **une seule clé** et ne lit jamais
+   `rec.zeitraum`. La promesse n'est tenue ni au dépôt ni à l'acceptation.
+2. **La maison a déjà la doctrine et le vocabulaire** : côté Disposition,
+   « **Ein LN je Baustellenbox über den ganzen Zeitraum** », avec une
+   mécanique de box (`boxKey`, `boxRec.tage`) qui, elle, fonctionne. C'est
+   le `zeitraum` du Sakra qui était l'orphelin — et c'est cette doctrine qui
+   fixe la PORTÉE du correctif : la Baustellenbox (`semaine|bloc`), jamais
+   au-delà. Deux chantiers le même jour restent deux Nachweise.
+
+**LE CORRECTIF DÉRIVE LA COUVERTURE, IL NE LA RECOPIE PAS.** Une règle pure,
+`deckenderLn(lnState, {tag, bi, dd, key})`, lue par les DEUX lecteurs :
+`lnEintraege` (écran du Sakra) et `lnManagementListe` (écran du contrôleur).
+Conséquences voulues : aucun enregistrement dupliqué, donc **aucune
+migration** — les deux Nachweise déjà déposés en production deviennent
+couvrants — et **retirer** un Nachweis rend aussitôt leur dû aux journées
+qu'il couvrait, sans code de compensation.
+
+**CE QUI NE COUVRE PAS, et pourquoi** : un Nachweis **refusé** (sinon un
+rejet éteindrait ses voisins, l'inverse du but) · un Nachweis **sans
+période** · une **autre** Baustellenbox ou semaine · la ligne `…|box` de la
+Disposition, qui garde sa mécanique propre. Et un Nachweis ne se couvre
+jamais lui-même.
+
+**L'ÉCRAN DIT PAR QUOI** : une journée éteinte sans que le Sakra y ait touché
+affiche « ✓ Durch den Nachweis dieser Baustelle abgedeckt (von → bis) ».
+Sans cette ligne il croirait à un oubli de l'app — ou redéposerait.
+
+**BANC** `n207-die-periode-deckte-nur-ihren-tag.test.js`, deux étages, 12
+tests. UNIT : les bornes incluses, le hors-période, le refus, l'absence de
+période, l'autre box, l'autre semaine, la ligne `|box`, et le fait qu'un
+Nachweis ne se couvre pas lui-même. KETTE : les DEUX écrans, sur un vrai
+gabarit de semaine, avec une seule variable entre les deux mesures — la
+présence de la période sur le MÊME Nachweis du MÊME jour (P5).
+
+**LE BANC TOMBE SANS LE CORRECTIF** : `11 échecs / 1 passé`, `12/12` après.
+
+**DEUX FAUTES DE MON BANC, corrigées et écrites** (P11 — soupçonner le banc
+avant l'app) :
+· mon premier gabarit de semaine était **trop maigre** : `weekEinsaetze` ne
+  produit une journée que si elle a un horaire ou un titre, et lit
+  `blocks[bi].pers[pi].perDay[d].gemeldet`. Il ne sortait **aucune entrée** —
+  et mes gardes `if (e) expect(…)` rendaient les tests **vacants**. Un banc
+  qui passe sans rien mesurer est pire qu'un banc rouge.
+· ma sonde côté Management était `needsLn` : elle reste vraie tant qu'un
+  Nachweis n'est pas **accepté**, et c'est juste. Ce que le correctif change,
+  c'est que le vendredi cesse d'être **réclamé** — donc `lnStatus`, pas la
+  file du contrôleur.
+
+**I6** : une chaîne allemande nouvelle avec ses 5 traductions — et elle passe
+bien par `tt()` (vérifié).

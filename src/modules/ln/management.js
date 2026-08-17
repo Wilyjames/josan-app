@@ -26,7 +26,7 @@ import { weekEinsaetze } from "../../lib/woche.js";
 import { statusWirkung, isSakraFn, maByName } from "../../lib/lohn.js";
 import { isX, clean } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
-import { lnKey, mapStatus, traegtLn } from "./logic.js";
+import { lnKey, mapStatus, traegtLn, deckenderLn } from "./logic.js";
 
 // n°94 : désigner UNE personne pour une box — le Sakra d'abord, le BÜP à
 // défaut. Les deux portent le Nachweis (`traegtLn`) ; quand il faut n'en
@@ -114,7 +114,14 @@ export function lnManagementListe(week, lnState = {}, sd = null) {
       const sakM = sak && sd ? maByName(sd, sak.name) : null;
       const wirk = statusWirkung(D.status);
       const key = lnKey(week.tag, bi, d);
-      const rec = lnState[key] || null;
+      // n°207 : la MEME regle que l ecran du Sakra. A defaut de ligne propre,
+      // le Nachweis d une autre journee de cette box dont la periode englobe
+      // ce jour fait foi — sinon les deux ecrans se contredisent, ce qui est
+      // le defaut que la correction repare.
+      const eigenRec = lnState[key] || null;
+      const deckung = eigenRec ? null
+        : deckenderLn(lnState, { tag: week.tag, bi, dd: dayDate(week.monday, d), key });
+      const rec = eigenRec || (deckung && deckung.rec) || null;
       const planX = isX(D.ln);
       // ------------------------------------------------------------
       //  Test final 11.08 · DÉFAUT n°50 — DEUX VUES DU MÊME JOUR.
@@ -356,7 +363,11 @@ export function lnBaustellenboxen(week, lnState = {}, sd = null) {
     // Jours de la box (pour l'affichage détaillé + Prüfung par jour).
     const tage = aktiveTage.map((d) => {
       const D = (b.days && b.days[d]) || {};
-      const rec = lnState[lnKey(week.tag, bi, d)] || null;
+      const dK = lnKey(week.tag, bi, d);
+      const dEigen = lnState[dK] || null;
+      const dDeck = dEigen ? null
+        : deckenderLn(lnState, { tag: week.tag, bi, dd: dayDate(week.monday, d), key: dK });
+      const rec = dEigen || (dDeck && dDeck.rec) || null;
       const dz = statusWirkung(D.status).zaehlt;
       return {
         d, key: lnKey(week.tag, bi, d), dd: dayDate(week.monday, d),

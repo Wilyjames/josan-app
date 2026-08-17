@@ -283,12 +283,68 @@ export function maSchichten(data, name) {
 // correction, puis angefordert), puis en attente, puis clos.
 const SORT_RANG = { abgelehnt: 0, angefordert: 1, eingereicht: 2, akzeptiert: 3 };
 
+// ============================================================
+//  n°207 — UN NACHWEIS COUVRE SA PÉRIODE, PAS SEULEMENT SON JOUR.
+//
+//  Le dépôt écrit déjà la période, et le code le dit lui-même :
+//    « le sakra upload un LN met le zeitraum » — la période couverte par CE
+//      Nachweis ; à l'acceptation, le haken couvre tout.
+//  La promesse n'était tenue NULLE PART : ni `lnEintraege` (l'écran du
+//  Sakra), ni le constructeur de journées du LN-Management, ni
+//  `akzeptieren` ne lisaient ce champ. Mesuré en production le 17.08 :
+//  `P-TEST22-JAHRESWECHSEL`, Nachweis déposé pour 30.12.26 → 01.01.27, et
+//  le vendredi 01.01 de la MÊME Baustellenbox réclamait toujours le sien.
+//
+//  LA COUVERTURE EST DÉRIVÉE, PAS RECOPIÉE. On ne duplique aucun
+//  enregistrement : une seule règle, lue par les deux écrans. Un LN déjà
+//  stocké devient donc couvrant sans migration — et retirer le Nachweis
+//  rend aussitôt leur dû aux journées qu'il couvrait.
+//
+//  PORTÉE — la BAUSTELLENBOX (`semaine|bloc`), jamais au-delà. Ce n'est pas
+//  mon choix : la maison l'écrit déjà côté Disposition, « Ein LN je
+//  Baustellenbox über den ganzen Zeitraum ». Deux chantiers distincts le
+//  même jour restent deux Nachweise.
+// ============================================================
+/** Les statuts qui VALENT couverture. Un refus ne couvre rien — sinon un
+ *  Nachweis rejeté éteindrait les journées voisines, ce qui est l'inverse
+ *  du but. Une entrée vide non plus. */
+const DECKT = ["hochgeladen", "digital", "geprueft", "whatsapp", "excel"];
+
+/** Le Nachweis d'une AUTRE journée de la même Baustellenbox dont la période
+ *  englobe ce jour — ou null. `key` est la journée examinée : son propre
+ *  enregistrement ne se couvre jamais lui-même. */
+export function deckenderLn(lnState, { tag, bi, dd, key } = {}) {
+  if (!lnState || !tag || bi == null || !dd) return null;
+  const jour = isoDay(dd);
+  if (!jour) return null;
+  const prefix = `${tag}|${bi}|`;
+  for (const k of Object.keys(lnState)) {
+    if (k === key || !k.startsWith(prefix)) continue;
+    // `<tag>|<bi>|box` est le Zeitraum de la Disposition : il a sa propre
+    // mécanique (`boxRec.tage`), on ne la double pas ici.
+    if (!/^\d+$/.test(k.slice(prefix.length))) continue;
+    const r = lnState[k];
+    if (!r || !DECKT.includes(r.st)) continue;
+    const z = r.zeitraum;
+    if (!z || !z.von || !z.bis) continue;
+    if (String(z.von) <= jour && jour <= String(z.bis)) return { key: k, rec: r };
+  }
+  return null;
+}
+
 export function lnEintraege(data, name, lnState = {}) {
   const eintraege = sakraSchichten(data, name).map((s) => {
-    const rec = lnState[s.key] || null;
+    const eigen = lnState[s.key] || null;
+    // Sa propre ligne d'abord ; à défaut, celle qui le couvre déjà.
+    const deckung = eigen ? null : deckenderLn(lnState, s);
+    const rec = eigen || (deckung && deckung.rec) || null;
     const status = mapStatus(rec, s.planX);
     return {
       ...s, rec, status,
+      // Ce qui distingue « j'ai déposé ce jour-là » de « un autre jour me
+      // couvre » : l'écran doit pouvoir le dire, sinon le Sakra ne comprend
+      // pas pourquoi une journée est éteinte sans qu'il y ait touché.
+      gedecktVon: deckung ? deckung.key : null,
       quelle: quelleVon(rec),
       motiv: rec && rec.st === "abgelehnt" ? (rec.motiv || "") : "",
       note: (rec && rec.note) || "",

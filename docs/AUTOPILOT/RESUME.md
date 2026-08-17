@@ -9,31 +9,30 @@ profil de travail : **Administrator** (rendu comme trouve, I3)
 > L histoire est dans `docs/TEST-ULTIME/SZENARIEN.md` (ledger A), et lui seul.
 > Plafond 40 lignes.
 
-## ETAT — TEST 31 et 32 CLOS · TEST 33 OUVERT
+## ETAT — TESTS 31 et 32 CLOS · TEST 33 : correctif n207 ecrit
 
-n203 · n204 · n205 · n206 : clos, deployes, re-mesures (detail au ledger A).
-TEST 33 (LN cycle complet) : 3 clauses PASS-JOUE — periode proposee ET
-modifiable (lue dans les input[type=date]), document produit
-(ANGEFORDERT -> EINGEREICHT + piece jointe), stornierten non reclames.
+TEST 33 (LN cycle complet) : 3 clauses PASS-JOUE (periode proposee ET
+modifiable, document produit, stornierten non reclames). Defaut **n207**
+mesure aux deux bouts PUIS corrige ce tick : la periode d un Nachweis
+(`zeitraum`) etait saisie, stockee, REAFFICHEE et lue par personne.
 
-## ▶ REPRENDRE ICI — n207 ETABLI, NON CONVERTI
+Correctif : une regle PURE `deckenderLn(lnState,{tag,bi,dd,key})` dans
+`ln/logic.js`, lue par les DEUX ecrans (`lnEintraege` cote Sakra,
+`lnManagementListe` cote controleur). Couverture DERIVEE, pas recopiee :
+aucune migration, et retirer un Nachweis rend leur du aux journees couvertes.
+Portee = la Baustellenbox, doctrine deja ecrite par la maison. Banc 11/12
+rouge avant, 12/12 apres.
 
-**Le defaut est mesure aux deux bouts, il reste a corriger.** La periode du
-LN (`zeitraum`) est proposee, modifiable, enregistree et REAFFICHEE — et
-personne ne la lit. Cas qui separe, deja joue en prod :
-`P-TEST22-JAHRESWECHSEL`, Mi 30.12.26 depose avec periode 30.12 -> 01.01.27,
-et le **Fr 01.01.27 (meme Baustelle) reste ANGEFORDERT**. Magasin : cle
-`28.12-03.01.27|0|2` (jour 2) avec `zeitraum {von 2026-12-30, bis
-2027-01-01}`, et AUCUNE cle pour le jour 4. Unite de stockage = la JOURNEE
-(`<semaine>|<bloc>|<jour>`), aucun consommateur ne parcourt la periode.
-Famille (ii) sous sa forme la plus trompeuse : la valeur est visible, donc
-on la croit lue. Correctif + banc (2 etages, rouge avant) au prochain tick.
+**RESTE A FAIRE sur ce defaut** : suite verte -> deploy -> deux
+rechargements -> re-mesurer a l ecran (le Fr 01.01.27 de
+`P-TEST22-JAHRESWECHSEL` doit cesser d etre ANGEFORDERT) -> commit + push.
 
 ## ⏳ AUSSI EN ATTENTE
 
-· **Clause 4 du TEST 33 NON ETABLIE** : verifier que `T6-BAU-AUSFALL Mo
-  10.08` est reellement une Ausfallschicht — un nom de fixture n est pas une
-  preuve (P4). A mesurer avec le correctif n207.
+· **Clause 4 du TEST 33 NON ETABLIE** : verifier a l ecran que
+  `T6-BAU-AUSFALL Mo 10.08` est bien une Ausfallschicht. La regle existe et
+  est ecrite (`management.js` : « SEUL un jour Storniert n exige aucun
+  Nachweis »), mais un code lu est un indice, pas un verdict.
 · **Candidat, ledger TEST 32** : une ligne de journal PERDUE (4 mutations du
   bareme, 3 traces). `spure()` est best-effort et avale son erreur.
 

@@ -145,6 +145,11 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
                   {e.rec && e.rec.zeitraum && <span className="fns">({tt("eingereicht")}: {e.rec.zeitraum.von} → {e.rec.zeitraum.bis})</span>}
                 </div>}
 
+              {/* n°207 : une journée éteinte SANS qu'il y ait touché doit dire
+                  par quoi. Sinon il croit à un oubli de l'app — ou redépose. */}
+              {e.gedecktVon && e.rec && e.rec.zeitraum &&
+                <div className="fns">✓ {tt("Durch den Nachweis dieser Baustelle abgedeckt")} ({e.rec.zeitraum.von} → {e.rec.zeitraum.bis})</div>}
+
               {/* Actions selon statut */}
               <div className="kf-item-z no-print">
                 {e.status === "angefordert" &&
