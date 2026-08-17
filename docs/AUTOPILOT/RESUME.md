@@ -18,14 +18,18 @@ Y revenir si `ZU PRUEFEN` redevient non nul.
 **TEST 35 — VORLAGE-NACHWEIS**, ecran `Lohn (automatisch)` > onglet
 `Nachweis`. Clause « ne se substitue jamais aux donnees reelles » = PASS-JOUE
 (le gabarit calcule, les colonnes vides disent `—` et non `0`, et le bouton
-PDF n existe pas sans donnees). **PROCHAIN GESTE** : clause « creation / modification » — etablir s il existe
+PDF n existe pas sans donnees). Clause « reutilisation » = PASS-JOUE aussi
+(3 salaries x 2 mois, rien ne traverse, un mois vide le DIT).
+
+**PROCHAIN GESTE** : clause « creation / modification » — etablir s il existe
 une surface d edition du gabarit, et si non, que l absence est une DECISION
 visible et non un trou. Puis le differentiel storno : storner une Schicht,
 re-remplir, RECOMPTER les lignes — la clause « storniert erscheint hier nie »
 n est toujours PAS prouvee.
 ⚠ **DEUX FOIS EN DEUX TICKS** une ressemblance de surface a failli devenir
-un defaut (le nom , puis deux salaries portant la meme
-ligne). Avant de nommer : chercher le TIERS-TEMOIN qui separe les deux causes.
+un defaut (le nom `P-TEST17-STORNO`, puis deux salaries portant la meme
+ligne du 20.08). Avant de nommer : chercher le TIERS-TEMOIN qui separe les
+deux causes — ici `T14-MA-C`, qui n avait pas cette ligne.
 
 ## ⏳ CANDIDATS ECRITS, NON CONVERTIS
 
