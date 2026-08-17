@@ -30,3 +30,9 @@ MA : 23 s → vert). Liste FAIL intégralement relue (leçon du 17.08) : aucun
 vrai échec caché. Même ligne de famille EXPLIQUÉE ; règle pratique : un
 verdict de performance ne se prend JAMAIS sur la passe complète (cf.
 PERFORMANCE-BUDGETS, contexte de mesure).
+
+**4e occurrence, tick T47 (17.08).** Suite complete : 1 FAIL —
+« interaktion.kollision-cas > huit navigateurs : le budget de reprises
+tient encore », timed out 5000 ms (5055 ms) sous 486 fichiers. Rejoue
+SEUL : 7/7 verts en 1,58 s. Meme famille d'instrument (charge), liste
+FAIL relue : aucun vrai echec cache. Aucun changement de la regle.

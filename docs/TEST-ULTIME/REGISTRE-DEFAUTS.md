@@ -4,7 +4,7 @@ Un defaut = un banc invariant `n<NNN>-<slug>.test.js`. Le slug EST le resume du
 defaut. Detail, cause, balayage et re-mesure : `docs/TEST-ULTIME/SZENARIEN.md`
 (ledger A). La serie ne redemarre jamais.
 
-131 bancs sur disque.
+133 bancs sur disque.
 
 | n | defaut (slug du banc) |
 |---|---|
@@ -138,7 +138,20 @@ defaut. Detail, cause, balayage et re-mesure : `docs/TEST-ULTIME/SZENARIEN.md`
 | n211 | le refus ne se comptait pas |
 | n212 | die eskalation fehlte im radar |
 | n213 | die mahnung ohne tuer |
+| n214 | le refus de conge etait muet |
 | n215 | das erfundene minus |
+| n217 | ein tag zaehlt einmal |
+| n218 | der verschwundene hat einen status |
+| n219 | ein akt nennt seinen namen |
+| n220 | die absage ohne wort |
+| n221 | der vorschuss fiel ohne wort |
+| n222 | die unbestaetigbaren tage haben namen |
+| n223 | der feiertag hatte keinen schreiber |
+| n224 | bezahlte kategorien erreichen die lohntuer |
+| n225 | der verlauf ignorierte die bezahlten kategorien |
+| n226 | die regeln aenderten sich ohne zeugen |
+| n227 | das konto bewegte sich ohne einen menschen |
+| n228 | die korrektur hatte keinen rueckweg |
 
 ## Retractes (I14 — erreurs de MESURE, pas de l app)
 

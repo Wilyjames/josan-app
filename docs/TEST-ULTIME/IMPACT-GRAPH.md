@@ -104,3 +104,27 @@ setRegel,setLohnSatz,setPause/add/del,setKonfig}` → `lib/verlauf.js#logEreigni
 Les moteurs de paie (`rateFor`, `berechneLohnMonat`, `kategorienLohn`,
 `nachweisMonat`) sont INCHANGÉS — les PASS T43/T44/T45 restent VALID
 (voisin re-joué au sol : 88,00 €, PASS-REGISTRY).
+
+## Sous-graphe AZK (posé au tick T47, 17.08)
+
+| node_id | type | module/fait | source | état |
+|---|---|---|---|---|
+| `vertrag.azkMonat` | fonction | moteur pur d'un mois (soll/ist/vormonat → aufbau/abbau/neu/unterdeckung) | `src/lib/vertrag.js:121` | ACTIF |
+| `nachweis.nachweisMonat.azk` | fonction/fait | l'azk du mois, Y COMPRIS la décision « gefuehrt » (n227 : seule autorité de « quel mois meut le compte ») | `src/modules/lohn/nachweis.js` (§4 du générateur) | ACTIF |
+| `nachweis.azkVormonatAuto` | fonction | la chaîne (remontée 12 mois, merk prioritaire) | `nachweis.js` | ACTIF |
+| `nachweis.azkJournalFuer` | fonction | le journal Bloc 12 (même fenêtre de mois que la chaîne — n227) | `nachweis.js` | ACTIF |
+| `nachweis.azkMerkSchreiben` | fonction | poser/retirer la correction manuelle (n228 : "" au blur = retour chaîne) | `nachweis.js` | ACTIF |
+| `state:nachweis (merk)` | fait | mémoire des corrections Vormonat, clé `azkMerkKey` | storage, écrit par NachweisTab | ACTIF |
+| `ecran.NachweisAZK` | écran | panneau AZK + champ Vormonat + journal | `NachweisTab.jsx` | ACTIF |
+| `sd.vertragStunden` | fait | volumes réglables (Bloc 12) — rétroactif sur mois NON clos (décision T47) | Stundenlöhne, tracé « vertragsvolumen geaendert » | ACTIF |
+| `ma.ueberzeit` | fait | régime ÜZ par MA (W46) | Stundenlöhne, tracé « ueberzeit-regel geaendert » | ACTIF |
+
+| from | relation | to | preuve | dernier commit |
+|---|---|---|---|---|
+| `kategorienAusDaten` | écrit les zeilen kategorie de | `nachweis.nachweisMonat.azk` | banc n227 KETTE + prod (Ist 47,5 = 7,5+24+16) | commit T47 |
+| `nachweis.nachweisMonat.azk` | est lu par | `nachweis.azkVormonatAuto` · `nachweis.azkJournalFuer` · `ecran.NachweisAZK` · série PDF (`nachweisReihe`) | n227 : une autorité, quatre lecteurs | commit T47 |
+| `sd.vertragStunden` | change le Soll de | `nachweis.nachweisMonat.azk` (TOUTE la chaîne non close) | prod : Vormonat −192 (80) → −72 (40) ; écran l'annonce | commit T47 |
+| `ma.ueberzeit` | plafonne l'Ist de | `nachweis.nachweisMonat.azk` (régime zuschlag) | prod : Ist 47,5 → 40, compte immobile | commit T47 |
+| `state:nachweis (merk)` | arrête la remontée de | `nachweis.azkVormonatAuto` | banc n227/n228 + prod (10 prime sur −72) | commit T47 |
+| `nachweis.azkMerkSchreiben` | écrit/détruit | `state:nachweis (merk)` + trace `azk_korrektur` au Verlauf | prod : « -72 → 10 », « -5 → automatisch (Kette) » | commit T47 |
+| `nachweis.azkVormonatAuto` (mois M−1) | fournit le Vormonat de | `ecran.NachweisAZK` (mois M) | charnière jouée aux deux bouts : Dez 7,5 = Aug NEU 7,5 | commit T47 |

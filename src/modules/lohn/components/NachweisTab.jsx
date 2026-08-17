@@ -17,7 +17,7 @@ import { queryClient } from "../../../data/queryClient.js";
 import { logEreignis, verlaufAkteur } from "../../../lib/verlauf.js";
 // n°71 : les jours Büro VALIDÉS remontent dans le Nachweis.
 import { bueroRepository } from "../buero.js";
-import { nachweisMonat, kategorienAusDaten, azkVormonatAuto, azkJournalFuer, azkMerkKey } from "../nachweis.js";
+import { nachweisMonat, kategorienAusDaten, azkVormonatAuto, azkJournalFuer, azkMerkKey, azkMerkSchreiben } from "../nachweis.js";
 
 const NACHWEIS_KEY = "state:nachweis"; // { `${maId}|${monat}`: { azkVormonat, autor?, datum?, grund? } }
 const fh = (h) => (h ? (Math.round(h * 100) / 100).toLocaleString("de-DE") : "—");
@@ -118,25 +118,30 @@ export default function NachweisTab({ einsaetze, sd, toast, suche }) {
   }, [ma, monat, sd, einsaetze, quellen, handWert, aktiv, nurBuero, sollAktiv]);
   const azkVormonat = handWert != null ? handWert : (autoWert || 0);
 
+  // n°228 : la décision (« poser » ou « champ vidé = la chaîne reprend la
+  // main ») vit dans `azkMerkSchreiben` — l'écran ne fait que l'appliquer.
+  // Bloc 12 : une correction manuelle est un MOUVEMENT du journal AZK —
+  // elle porte son auteur, sa date et son motif, et se trace au Verlauf.
   const setVormonat = async (v) => {
     if (!merkKey) return;
-    const merk = await sGet(NACHWEIS_KEY, {});
-    // Bloc 12 : une correction manuelle est un MOUVEMENT du journal AZK —
-    // elle porte son auteur, sa date et son motif, et se trace au Verlauf.
-    const davor = merk[merkKey] && merk[merkKey].azkVormonat != null
-      ? +merk[merkKey].azkVormonat : (autoWert != null ? autoWert : null);
-    const wert = v === "" ? 0 : +v;
+    const alt = await sGet(NACHWEIS_KEY, {});
     const wer = (verlaufAkteur() && verlaufAkteur().name) || "Lohnbüro";
-    await sSet(NACHWEIS_KEY, { ...merk, [merkKey]: {
-      azkVormonat: wert, autor: wer, datum: isoDay(new Date()),
-      grund: "AZK Vormonat von Hand gesetzt" } });
+    const r = azkMerkSchreiben({ merk: alt, key: merkKey, eingabe: v,
+      autoWert, akteur: wer, datum: isoDay(new Date()) });
+    await sSet(NACHWEIS_KEY, r.merk);
     logEreignis({ domaene: "lohn", aktion: "azk_korrektur",
-      vorher: davor == null ? "automatisch" : String(davor),
-      nachher: String(wert), ref: { maId: ma.id, monat },
-      grund: `AZK Vormonat ${ma.name} · ${monat} von Hand gesetzt`,
+      vorher: r.ereignis.vorher, nachher: r.ereignis.nachher,
+      ref: { maId: ma.id, monat },
+      grund: r.zurueck
+        ? `AZK Vormonat ${ma.name} · ${monat} wieder automatisch (Kette)`
+        : `AZK Vormonat ${ma.name} · ${monat} von Hand gesetzt`,
     }).catch(() => {});
     queryClient.invalidateQueries({ queryKey: ["nachweis"] });
   };
+  // n°228 : pendant la frappe, un champ momentanément vide ne doit RIEN
+  // effacer (taper « − » passe par ""). Le retrait de la correction se
+  // décide au BLUR, le geste complet — même règle que la spur du n°226.
+  const [vormTipp, setVormTipp] = useState(null);
 
   const nBaustelle = useMemo(() => {
     if (!ma || nurBuero) return null;
@@ -214,10 +219,13 @@ export default function NachweisTab({ einsaetze, sd, toast, suche }) {
             <select className="inp" value={monat} onChange={(e) => setMonat(e.target.value)}>
               {monate.map((m) => <option key={m} value={m}>{monthLabel(m)}</option>)}
             </select>
-            <label className="fns" title={tt("Kette automatisch: das NEU des Vormonats fließt hierher; eine Hand-Eingabe hat Vorrang")}>
+            <label className="fns" title={tt("Kette automatisch: das NEU des Vormonats fließt hierher; eine Hand-Eingabe hat Vorrang; Feld leeren = zurück zur automatischen Kette")}>
               {tt("AZK Vormonat (h)")}{" "}
-              <input className="inp" style={{ width: 90 }} type="number" step="0.5" value={azkVormonat}
-                onChange={(e) => setVormonat(e.target.value)} disabled={!ma} />
+              <input className="inp" style={{ width: 90 }} type="number" step="0.5"
+                value={vormTipp != null ? vormTipp : azkVormonat}
+                onChange={(e) => { const v = e.target.value; setVormTipp(v); if (v !== "") setVormonat(v); }}
+                onBlur={() => { if (vormTipp === "") setVormonat(""); setVormTipp(null); }}
+                disabled={!ma} />
               {handWert == null && ma && <span className="wchip blue" style={{ marginLeft: 4 }}>{tt("automatisch")}</span>}</label>
             {/* n°143 : deux Nachweise indépendants. Le choix n'apparaît que
                 pour qui fait RÉELLEMENT les deux — sinon il n'y a rien à
@@ -360,12 +368,18 @@ export default function NachweisTab({ einsaetze, sd, toast, suche }) {
                   <tr><td>{tt("Sollstunden (Vertrag)")}</td><td className="r">{ohneBezug ? "—" : fs(n.azk.soll)}</td></tr>
                   <tr><td>{tt("Iststunden")}</td><td className="r">{fs(n.azk.ist)}</td></tr>
                   <tr><td>{tt("Überschreitung")}</td><td className="r">{ohneBezug ? "—" : fs(Math.max(0, n.azk.ist - n.azk.soll))}</td></tr>
-                  <tr><td>{tt("AZK Vormonat")}</td><td className="r">{fh(n.azk.vormonat)}</td></tr>
+                  {/* n°228 : un solde 0 est une information (règle de `fs`),
+                      pas une absence — un Vormonat 0 posé à la main
+                      s'affichait « — », identique à « rien ». Aufbau/Abbau
+                      gardent le « — » du template : là, 0 = pas de mouvement. */}
+                  <tr><td>{tt("AZK Vormonat")}</td><td className="r">{fs(n.azk.vormonat)}</td></tr>
                   <tr><td>{tt("AZK Aufbau (−)")}</td><td className="r">{fh(n.azk.aufbau)}</td></tr>
                   <tr><td>{tt("AZK Abbau (+)")}</td><td className="r">{fh(n.azk.abbau)}</td></tr>
-                  <tr><td className="b">{tt("AZK NEU")}</td><td className={"r b" + (n.azk.unterdeckung ? " red" : "")}>{fh(n.azk.neu)}</td></tr>
+                  <tr><td className="b">{tt("AZK NEU")}</td><td className={"r b" + (n.azk.unterdeckung ? " red" : "")}>{fs(n.azk.neu)}</td></tr>
                 </tbody></table>
                 </div>
+                {n.azk.nichtGefuehrt &&
+                  <div className="hint">{tt("Nicht geführter Monat (nur automatische Feiertage) — das Konto bewegt sich nicht, der Saldo läuft durch.")}</div>}
                 {n.azk.ohneVertrag &&
                   <div className="hint">{tt("Kein Vertrag hinterlegt — das AZK rechnet erst, wenn die Vertragsart (Konditionen/Stundenlöhne) gesetzt ist.")}</div>}
                 {n.azk.ohneBueroSoll &&

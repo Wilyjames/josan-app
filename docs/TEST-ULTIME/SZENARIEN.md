@@ -68,7 +68,8 @@ nommés sont corrigés/re-mesurés, les réserves sont écrites avec leur motif.
 | 44 | **CLOS** (PASS-JOUÉ, zéro défaut) | — | note de périmètre : effet paie joué sur 2 codes (100 SI + contrôle 425), les 11 autres par mécanisme unique + 13 emplacements vérifiés |
 | 45 | **CLOS** (PASS-JOUÉ) ⟵ *n225 corrigé/re-mesuré le 17.08 : Verlauf = Lohn-Monat = 855,00 €* | n223 ✔, n224 ✔, n225 ✔ | écart URLAUB décoché des 7 contrats non-Vollzeit : pré-existant, constaté, pas touché |
 | 46 | **CLOS** (PASS-JOUÉ) | n226 ✔ | les 7 surcharges `urlaub:false` (données réelles, antérieures à la trace) : constatées, laissées telles quelles — décision métier à Wilfrid |
-| 47..100 | *non entamés* | | |
+| 47 | **CLOS** (PASS-JOUÉ) | n227 ✔, n228 ✔ | rétroactivité du volume sur les mois NON clos = design assumé (l'écran l'annonce) — le verrou des mois clos se juge au TEST 53 |
+| 48..100 | *non entamés* | | |
 
 **CE QUE CETTE TABLE A TROUVÉ.** La campagne se croyait au TEST 43. Elle est en
 réalité au **TEST 15** : deux TESTs ont été dépassés sans que leur dernière
@@ -12036,3 +12037,142 @@ d'imposition porte son sens légal et sort par les deux portes ; le net
 in-app est Auszahlung = Brutto − Abzüge et la classe n'y touche pas —
 c'est le Steuerberater qui fait le net fiscal. Défaut : n226 ✔ (corrigé,
 re-mesuré, différentiel 0 → 2 entrées).
+
+---
+
+## TEST 47 — AZK — **CLOS (PASS-JOUÉ)** · 2026-08-17
+
+**Unité (verbatim).** « Teste le compte d'heures : alimentation, retrait,
+solde, report — cohérent avec les heures réellement travaillées. »
+
+**Sonde.** T14-MA-B (celle du T45/T46), posée puis RENDUE le même tick :
+Vertrag `teilzeit_80`, volume 80→40 (différentiel), régime ÜZ
+azk→zuschlag→azk, corrections Vormonat 10 / 0 / −5 / effacées. Données
+réelles d'août : Einsatz confirmé 7,5 h + Krank 24 h + Urlaub 16 h
+(Ist 47,5). Captures : `docs/AUTOPILOT/local/t47-a..j-*.png` (10 pièces —
+l'outil les avait écrites à la racine du repo, rangées au même tick).
+
+**A — Retrait (Abbau), solde signé.** Volume 80 : panneau `Soll 80 ·
+Ist 47,5 · Abbau 32,5 · Vormonat −192 · NEU −224,5` — arithmétique
+exacte (80−47,5=32,5 ; −192−32,5=−224,5), « Unterdeckung: das Konto ist
+im Minus » affiché. (t47-a)
+
+**B — Alimentation (Aufbau).** Volume 40 (blur réel, tracé
+« vertragsvolumen geaendert · — → 40 ») : `Soll 40 · Ist 47,5 ·
+Überschreitung 7,5 · Aufbau 7,5 · NEU = Vormonat + 7,5`. L'Ist ne bouge
+pas quand le Soll bouge : les heures réelles restent les heures réelles.
+(t47-d)
+
+**C — Report (charnière aux deux bouts).** AVANT correctif : Dez
+Vormonat −224,5 = Aug NEU −224,5 (sept./oct./nov. vides traversent).
+APRÈS correctif : Dez Vormonat 7,5 = Aug NEU 7,5. Le NEU d'un mois EST
+le Vormonat du suivant — mesuré aux deux états. (t47-c, t47-j)
+
+**D — Correction manuelle (Wortlaut 47.5).** La main (10) prime sur
+l'auto (−72) : panneau 10, NEU 17,5, journal « Korrektur (Hand) »
+INTERCALÉE avant le calcul du mois, Verlauf « azk korrektur · -72 → 10 »
+richtigstellbar. (t47-f)
+
+**E — Régime ÜZ (Wortlaut 46).** azk : l'excédent va au compte (Aufbau
+7,5), ligne ÜZ vide. zuschlag : Ist plafonné au Soll (40), ni Aufbau ni
+Abbau, NEU = Vormonat — jamais les deux à la fois. Bascules tracées
+(« ueberzeit-regel geaendert » ×2). NB : ici l'« excédent » venait de
+Krank non payé → pas de ligne ÜZ payée non plus (grundStunden 23,5 <
+Soll) — cohérent : personne n'a TRAVAILLÉ au-delà du contrat. (t47-e)
+
+**F — Cohérence avec les heures réelles.** Ist 47,5 = 7,5 (Einsatz
+confirmé, porte `wirk.zaehlt`) + 24 (Krank) + 16 (Urlaub) — les
+catégories documentées comptent (n°104), les mouvements AZK eux-mêmes
+sont exclus (pas de circularité).
+
+**DÉFAUT n227 (famille ii — chaque consommateur refabriquait SA liste
+des mois du compte).** Mesuré : le Vormonat −192 d'août se décompose, à
+l'heure près, en Feiertage AUTO-GÉNÉRÉS d'avril (16 h → Abbau 64), mai
+(24 h → 56) et juin (8 h → 72) — trois mois SANS la moindre saisie sur
+cet homme ; décembre (seul le 25.12 au calendrier) perdait 72 h de plus
+(t47-c). Pendant ce temps le journal du MÊME écran ne parcourait que les
+mois à Einsätze : « 0 → −32,5 » contre « −192 → −224,5 » au panneau
+(t47-b), et le mouvement du mois AFFICHÉ manquait. La règle du code
+lui-même (« un compte ne se vide pas parce qu'un mois n'a pas été tenu
+dans l'app ») était morte : presque chaque mois allemand contient un
+férié. CORRIGÉ : la règle vit UNE fois dans `nachweisMonat` — un mois
+sans saisie humaine (Einsatz, Krank/Urlaub genehmigt, Schulung, Büro
+validé) rend un azk IMMOBILE marqué `nichtGefuehrt`, annoncé à l'écran
+(« Nicht geführter Monat … der Saldo läuft durch », i18n ×6) ; la
+chaîne, le journal, le panneau et la série PDF lisent ce même azk ; le
+journal parcourt la MÊME fenêtre de mois que la chaîne (bisMonat − 12).
+Banc `n227-das-konto-bewegte-sich-ohne-einen-menschen.test.js` : UNIT
+(fériés-seuls immobile + kontrolle ; mois TENU : le férié compte dans
+l'Ist, n°104 ; Krank genehmigt suffit à tenir un mois) ; KETTE (le vrai
+`kategorienAusDaten` alimente la chaîne : mai fériés/juin vide
+traversent, juillet Krank compte ; le journal montre juillet SANS
+Einsatz et pas mai ; dernier `danach` == NEU du panneau ; la main arrête
+la remontée). Re-mesuré build `index-Ct3T4wQJ.js` : Aug Vormonat 0
+(avant : −72 au même volume), journal == panneau (0 → 7,5 des deux
+côtés), Dez `Abbau —` + hint + Vormonat 7,5 = Aug NEU (t47-j).
+
+**DÉFAUT n228 (famille iii — le geste « champ vidé = je retire ma
+correction » n'avait aucun code).** Mesuré : effacer le champ Vormonat
+écrivait un **0 MANUEL** (`v === "" ? 0 : +v`) — panneau « — » (un 0
+mémorisé affiché comme RIEN), la ligne Korrektur DISPARAISSAIT du
+journal (0 == saldo courant → muette), et la chaîne automatique était
+irrécupérable depuis l'écran (t47-g). Wortlaut 47.5 : « rien
+d'automatique n'est définitif » — c'était le MANUEL qui l'était devenu.
+CORRIGÉ : la décision vit dans `nachweis.js#azkMerkSchreiben` — champ
+vidé (au BLUR, pattern spur n226 : un « − » en cours de frappe passe par
+"" sans rien détruire) → le mémo PART, la chaîne reprend la main, tracé
+« … wieder automatisch (Kette) » ; un 0 TAPÉ reste un 0 voulu ; et le
+panneau écrit désormais Vormonat/NEU avec `fs` (0 = une information,
+règle déjà écrite dans le fichier), Aufbau/Abbau gardent le « — » du
+template (0 = pas de mouvement). Banc
+`n228-die-korrektur-hatte-keinen-rueckweg.test.js` : UNIT (poser / 0
+voulu / retirer — les voisins du magasin restent) ; KETTE (le geste
+écran traverse `azkMerkSchreiben` → le VRAI `azkVormonatAuto` rend 10
+puis, après retrait, −56 — la chaîne REVIT ; le journal montre la
+korrektur posée puis plus, sans trou). Re-mesuré en production,
+différentiel A→B→A : pose −5 (panneau −5/NEU 2,5, journal
+0→−5→2,5, t47-h) puis champ vidé au blur → panneau 0 auto/NEU 7,5,
+journal sans korrektur, Verlauf « azk korrektur · **-5 → automatisch
+(Kette)** · wieder automatisch » (t47-i). L'historique d'avant reste
+intact (« -72 → 10 », « 10 → 0 »).
+
+**DÉCISION (rétroactivité du volume).** Le réglage de volume s'applique
+à TOUTE la chaîne des mois NON clos — Vormonat −192 (vol 80) → −72
+(vol 40) mesuré. MOTIF : l'écran l'ANNONCE (« Leeres Feld = Katalogwert;
+das AZK-Soll aller Nachweise folgt sofort »), c'est l'Echtzeit du §39,
+et la clôture (module `abschluss`) protège par SCHNAPPSCHUSS +
+Abweichung — le verrou des mois clos se juge au TEST 53 (déjà dans son
+périmètre : « ce qui est verrouillé après clôture »). Pas un défaut à
+cette unité.
+
+**Pipeline.** eslint 0 · bancs n227+n228 : 12/12 · vitest complet :
+7569 verts + 1 FAIL relu (timeout 5000 ms `interaktion.kollision-cas`
+sous 486 fichiers — rejoué SEUL : 7/7 en 1,58 s ; 4ᵉ occurrence famille
+instrument, FLAKY.md) · build ✓ `Ct3T4wQJ` · deploy ✓ (version
+8a16fb53) · chunk NEUF lu dans le DOM · zéro erreur console.
+
+**Restauration (état rendu).** Volume teilzeit_80 vidé (Katalogwert 80,
+blur réel) · Vertrag « — kein Vertrag — » · mémo Vormonat parti PAR le
+geste n228 (la porte de sortie que le correctif vient de créer) ·
+régime ÜZ « azk » (= défaut ; les deux bascules restent tracées au
+Verlauf). Sol re-mesuré : Nachweis « Kein Vertrag hinterlegt », compte
+immobile (Vormonat 0 auto, NEU 0) ; Lohn-Monat `T14-MA-B · 1× ohne
+Satz · 7:30 · 0,00 €`, **Somme 88,00 €**. Les corrections d'essai ne
+laissent AUCUN résidu de données — seules les traces Verlauf (voulues,
+richtigstellbar) racontent le passage.
+
+**INVARIANTS.** TIME : chaque heure documentée compte UNE fois dans
+l'Ist ; le compte ne bouge plus sur des mois sans fait humain ; NEU =
+Vormonat + Aufbau − Abbau exact à chaque état mesuré ; le NEU d'un mois
+EST le Vormonat du suivant (mesuré aux deux bouts, avant ET après
+correctif). SINGLE_SOURCE : « quel mois meut le compte » a UNE autorité
+(`nachweisMonat`) lue par chaîne/journal/panneau/PDF ; la correction
+manuelle a UN magasin, avec entrée ET sortie tracées. STATUS : un solde
+négatif se SIGNALE (Unterdeckung), un 0 s'écrit « 0 », un mois non tenu
+se NOMME.
+
+**TEST 47 : CLOS.** L'alimentation nourrit le compte quand on travaille
+au-delà du Soll, le retrait reprend le manque réel, le solde se signe et
+se signale, le report court de mois en mois sans invention — et plus
+rien ne bouge sans un fait humain. Défauts : n227 ✔, n228 ✔ (corrigés,
+re-mesurés en différentiel).

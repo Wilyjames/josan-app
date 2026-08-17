@@ -320,10 +320,20 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     lohnkosten.stdUndZulagen = R2(lohnkosten.grundlohn.summe + zulagenNeu);
     lohnkosten.gesamt = R2(lohnkosten.stdUndZulagen + lohnkosten.vma);
   }
-  const azk = vertrag
+  // n°227 : un mois sans la moindre saisie sur CE Mitarbeiter (sa seule
+  // « ligne » est un férié auto-généré du calendrier) ne meut PAS le compte —
+  // le solde traverse, et il le dit. La règle vit ICI, une fois : le panneau,
+  // la chaîne, le journal et la série PDF lisent tous le même azk.
+  const gefuehrt = zeilen.some((z) =>
+    z.art === "einsatz" || (z.art === "kategorie" && z.kategorie !== "feiertag"));
+  const azk = vertrag && gefuehrt
     ? azkMonat({ soll: vertrag.stunden,
         ist: regel === "zuschlag" ? Math.min(azkIstStunden, vertrag.stunden) : azkIstStunden,
         vormonat: azkVormonat })
+    : vertrag
+    ? { soll: vertrag.stunden, ist: azkIstStunden, vormonat: +azkVormonat || 0,
+      aufbau: 0, abbau: 0, neu: +azkVormonat || 0,
+      unterdeckung: (+azkVormonat || 0) < 0, nichtGefuehrt: true }
     // n°63 : deux silences différents — « aucun contrat » et « pas de Soll
     // pour CE document ». Le compte ne bouge ni dans un cas ni dans l'autre,
     // mais l'écran doit pouvoir nommer la bonne cause.
@@ -366,6 +376,33 @@ const monatDavor = (m) => {
   return `${j}-${String(mo).padStart(2, "0")}`;
 };
 
+/** TEST 47 · DÉFAUT n°227 — LE COMPTE BOUGEAIT SUR DES MOIS QUE PERSONNE
+ *  N'AVAIT TENUS, ET SON JOURNAL NE LES VOYAIT PAS.
+ *
+ *  Mesuré en production (T14-MA-B, 17.08) : Vormonat août **−192 h** — soit,
+ *  à l'heure près, les Feiertage AUTO-GÉNÉRÉS d'avril (16 h → Abbau 64),
+ *  mai (24 h → 56) et juin (8 h → 72). Trois mois où cet homme n'a NI
+ *  Einsatz NI la moindre saisie humaine : la seule « donnée » est la liste
+ *  🎌 du calendrier, qui vaut pour tout le monde. La règle écrite ici même —
+ *  « un compte ne se vide pas parce qu'un mois n'a pas été tenu dans
+ *  l'app » — était morte : dès qu'un férié tombe dans le mois (la plupart
+ *  des mois allemands), le mois passait pour « tenu ».
+ *
+ *  Et le journal du MÊME écran racontait une autre histoire : il ne
+ *  parcourait que les mois à Einsätze + corrections — panneau
+ *  « −192 → −224,5 », journal « 0 → −32,5 », et le mouvement du mois
+ *  AFFICHÉ (déc., Abbau 72 du seul 25.12) manquait entièrement. Bloc 12
+ *  (« jede Bewegung ») violé. Famille (ii) : chaque consommateur
+ *  refabriquait SA liste des mois du compte au lieu de lire la même.
+ *
+ *  UNE définition, à UN endroit : `nachweisMonat` décide si le mois est
+ *  gefuehrt (au moins un fait saisi sur CE Mitarbeiter — un Einsatz, ou une
+ *  catégorie d'origine humaine : Krank/Urlaub genehmigt, Schulung, Büro
+ *  validé) et rend sinon un azk IMMOBILE marqué `nichtGefuehrt`. La chaîne,
+ *  le journal, le panneau et la série PDF lisent tous ce même azk — aucun
+ *  ne refait le tri. Dans un mois réellement tenu, le férié compte comme
+ *  avant (n°104 : documenté dans l'Ist). */
+
 /** n°143 : deux Nachweise = DEUX chaînes AZK, chacune avec sa mémoire.
  *  Sans clé distincte, le Vormonat saisi pour le chantier aurait servi de
  *  départ au compte du bureau — deux procédures différentes partageant un
@@ -373,6 +410,38 @@ const monatDavor = (m) => {
  *  ne pas déplacer les valeurs déjà saisies. */
 export const azkMerkKey = (maId, monat, bereich) =>
   bereich === "buero" ? `${maId}|buero|${monat}` : `${maId}|${monat}`;
+
+/** TEST 47 · DÉFAUT n°228 — LA CORRECTION ÉTAIT UNE PORTE SANS RETOUR.
+ *
+ *  Mesuré en production (17.08) : effacer le champ « AZK Vormonat » écrivait
+ *  un **0 MANUEL** (`v === "" ? 0 : +v`). L'écran affichait « — », la ligne
+ *  Korrektur disparaissait du journal (0 == saldo courant → muette), et la
+ *  chaîne automatique (−72) était irrécupérable — AUCUN chemin de l'écran
+ *  n'y ramenait. Wortlaut 47.5 dit « rien d'automatique n'est définitif » ;
+ *  ici c'était le MANUEL qui devenait définitif. Famille (iii) : le geste
+ *  métier « champ vidé = je retire ma correction » existait à l'écran,
+ *  aucun code ne l'implémentait.
+ *
+ *  La règle, en un endroit : champ vidé → le mémo PART, la chaîne reprend la
+ *  main ; un 0 TAPÉ reste un 0 voulu, mémorisé et tracé. Rend le nouveau
+ *  magasin + la forme vorher/nachher à tracer (« automatisch » nomme l'état
+ *  chaîne, comme le Verlauf l'écrivait déjà en sens inverse). */
+export function azkMerkSchreiben({ merk = {}, key, eingabe, autoWert = null,
+  akteur = "Lohnbüro", datum = null, grund = "AZK Vormonat von Hand gesetzt" } = {}) {
+  const alt = merk[key];
+  const davor = alt && alt.azkVormonat != null ? String(+alt.azkVormonat || 0)
+    : autoWert != null ? `${autoWert} (automatisch)` : "automatisch";
+  if (String(eingabe ?? "") === "") {
+    const rest = { ...merk };
+    delete rest[key];
+    return { merk: rest, zurueck: true,
+      ereignis: { vorher: davor, nachher: "automatisch (Kette)" } };
+  }
+  const wert = +eingabe || 0;
+  return { zurueck: false,
+    merk: { ...merk, [key]: { azkVormonat: wert, autor: akteur, datum, grund } },
+    ereignis: { vorher: davor, nachher: String(wert) } };
+}
 
 export function azkVormonatAuto({ monat, name, sd, einsaetze = [], kategorienVon = () => [],
   merk = {}, maId = null, tiefe = 12, bereich = null, sollStunden = null } = {}) {
@@ -387,8 +456,9 @@ export function azkVormonatAuto({ monat, name, sd, einsaetze = [], kategorienVon
       // indépendant, mois après mois et pas seulement sur le mois affiché.
       einsaetze: bereich === "buero" ? [] : einsaetze,
       kategorien: kategorienVon(davor), azkVormonat: vm, sollStunden });
-    // Mois non tenu : le solde traverse, immobile.
-    return n.zeilen.length === 0 ? vm : n.azk.neu;
+    // Mois non tenu : le solde traverse, immobile — `nachweisMonat` rend
+    // alors neu = vormonat (n°227), il n'y a rien à re-trier ici.
+    return n.azk.neu;
   };
   return vormonatVon(monat, tiefe);
 }
@@ -439,6 +509,15 @@ export function azkJournalFuer({ name, sd, einsaetze = [], kategorienVon = () =>
     const m = istBueroKey ? t[2] : t[1];
     if (m) set.add(m);
   }
+  // n°227 : le journal parcourt les MÊMES mois que la chaîne automatique —
+  // toute la fenêtre remontée depuis le mois affiché, pas seulement les mois
+  // à Einsätze. Sans cela, un mois porté par ses seules catégories (Krank
+  // saisi, …) bougeait le compte au panneau et manquait au journal. Le tri
+  // « gefuehrt » ci-dessous laisse traverser les mois vides sans mouvement.
+  if (bisMonat) {
+    let m = String(bisMonat);
+    for (let i = 0; i <= 12; i++) { set.add(m); m = monatDavor(m); }
+  }
   const monate = [...set].sort().filter((m) => !bisMonat || m <= bisMonat);
   const out = [];
   let saldo = 0;
@@ -455,7 +534,7 @@ export function azkJournalFuer({ name, sd, einsaetze = [], kategorienVon = () =>
     }
     const n = nachweisMonat({ monat, name, sd, einsaetze: eig,
       kategorien: kategorienVon(monat), azkVormonat: saldo, sollStunden });
-    if (n.zeilen.length === 0) continue;            // mois non tenu : le solde traverse
+    // Mois non tenu : azk immobile (n°227) — aucun aufbau/abbau à pousser.
     if (n.azk.aufbau > 0) {
       out.push({ datum: monat, monat, art: "aufbau", stunden: n.azk.aufbau, richtung: "+",
         grund: `Ist ${hDe(n.azk.ist)} h über Soll ${hDe(n.azk.soll)} h (Vertrag)`,

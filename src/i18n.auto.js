@@ -1,6 +1,8 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Kette automatisch: das NEU des Vormonats fließt hierher; eine Hand-Eingabe hat Vorrang; Feld leeren = zurück zur automatischen Kette": "Chaîne automatique : le NEU du mois précédent arrive ici ; une saisie manuelle a priorité ; vider le champ = retour à la chaîne automatique",
+    "Nicht geführter Monat (nur automatische Feiertage) — das Konto bewegt sich nicht, der Saldo läuft durch.": "Mois non tenu (uniquement des fériés automatiques) — le compte ne bouge pas, le solde traverse.",
     "Nicht bestätigbar": "Non confirmable",
     "Vorbei — die Einsatzleitung bestätigt": "Terminé — c'est la direction d'intervention qui confirme",
     "Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen": "aucun droit à congés enregistré — vérifier le type de contrat",
@@ -4390,6 +4392,8 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Kette automatisch: das NEU des Vormonats fließt hierher; eine Hand-Eingabe hat Vorrang; Feld leeren = zurück zur automatischen Kette": "Chain automatic: the previous month's NEW flows here; a manual entry has priority; clearing the field = back to the automatic chain",
+    "Nicht geführter Monat (nur automatische Feiertage) — das Konto bewegt sich nicht, der Saldo läuft durch.": "Month not maintained (only automatic public holidays) — the account does not move, the balance passes through.",
     "Nicht bestätigbar": "Cannot be confirmed",
     "Vorbei — die Einsatzleitung bestätigt": "Over — site management confirms these days",
     "Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen": "no holiday entitlement on file — check the contract type",
@@ -8779,6 +8783,8 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Kette automatisch: das NEU des Vormonats fließt hierher; eine Hand-Eingabe hat Vorrang; Feld leeren = zurück zur automatischen Kette": "Zincir otomatik: önceki ayın YENİ değeri buraya akar; elle giriş önceliklidir; alanı boşaltmak = otomatik zincire dönüş",
+    "Nicht geführter Monat (nur automatische Feiertage) — das Konto bewegt sich nicht, der Saldo läuft durch.": "Tutulmamış ay (yalnızca otomatik resmi tatiller) — hesap hareket etmez, bakiye olduğu gibi geçer.",
     "Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen": "kayıtlı izin hakkı yok — sözleşme türünü kontrol edin",
     "Nicht bestätigbar": "Onaylanamaz",
     "Vorbei — die Einsatzleitung bestätigt": "Geçti — bu günleri saha yönetimi onaylar",
@@ -13168,6 +13174,8 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Kette automatisch: das NEU des Vormonats fließt hierher; eine Hand-Eingabe hat Vorrang; Feld leeren = zurück zur automatischen Kette": "Łańcuch automatyczny: NOWE z poprzedniego miesiąca wpływa tutaj; wpis ręczny ma pierwszeństwo; wyczyszczenie pola = powrót do łańcucha automatycznego",
+    "Nicht geführter Monat (nur automatische Feiertage) — das Konto bewegt sich nicht, der Saldo läuft durch.": "Miesiąc nieprowadzony (tylko automatyczne święta) — konto się nie zmienia, saldo przechodzi dalej.",
     "Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen": "brak zapisanego prawa do urlopu — sprawdź rodzaj umowy",
     "Antrag ablehnen?": "Odrzucić wniosek?",
     "Grund der Ablehnung (geht an den Antragsteller)": "Powód odrzucenia (trafia do wnioskodawcy)",
@@ -17557,6 +17565,8 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Kette automatisch: das NEU des Vormonats fließt hierher; eine Hand-Eingabe hat Vorrang; Feld leeren = zurück zur automatischen Kette": "Lanț automat: NOUL din luna precedentă curge aici; o introducere manuală are prioritate; golirea câmpului = revenire la lanțul automat",
+    "Nicht geführter Monat (nur automatische Feiertage) — das Konto bewegt sich nicht, der Saldo läuft durch.": "Lună necondusă (doar sărbători automate) — contul nu se mișcă, soldul trece mai departe.",
     "Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen": "niciun drept de concediu înregistrat — verificați tipul contractului",
     "Antrag ablehnen?": "Respingeți cererea?",
     "Grund der Ablehnung (geht an den Antragsteller)": "Motivul respingerii (transmis solicitantului)",
