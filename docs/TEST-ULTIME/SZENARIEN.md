@@ -9054,3 +9054,38 @@ concurrent. **Rejoue seul : 3/3, exit 0.** Puis suite entiere sur machine
 calme : **470/470, 7421 tests, exit 0**.
 Le `testTimeout` n a PAS ete touche : elargir la porte pour la franchir, c est
 truquer la mesure, pas la reussir.
+
+### ✅ n°211 — RE-MESURÉ EN PRODUCTION, chunk `index-D5a452Km.js`
+
+Service worker forcé, chunk vérifié contre `dist/assets/`.
+
+**L'ÉTAT D'AVANT ÉTAIT PARFAIT POUR MESURER** : deux refus avaient déjà été
+joués sur `28.12-03.01.27|0|2` **avant** le déploiement — `st:"abgelehnt"`,
+**aucun `anzahlAblehnungen`**, et **zéro** escalade en base. Le seuil de 2
+avait donc été franchi deux fois sans que rien ne parte.
+
+**LA CHAÎNE DU TEST 34, JOUÉE** :
+
+| étape | mesure |
+|---|---|
+| `corrigé · re-soumis` | la carte du Sakra portait `✕ ABGELEHNT — P-TEST34 refus n2 : Seiten fehlen, bitte vollstaendig einreichen` ; re-dépôt par le chemin du composant → `st:"hochgeladen"` |
+| `refusé` (post-correctif) | `anzahlAblehnungen: 2` — **le compteur existe enfin** |
+| `escalade` | **1 notification**, `an:"dispo:teamleiter"`, `titel:"LN 2× abgelehnt — Eskalation"`, `prioritaet:"kritisch"`, texte `P-TEST22-JAHRESWECHSEL · T4-MA-STORNO — <motif>` |
+
+Le différentiel est net : **avant**, deux refus et zéro escalade ; **après**,
+le compteur monte et la coordination est alertée, avec la Baustelle, le nom du
+Sakra et le motif — en langue du bureau, comme le module l'exige.
+
+**RÉSERVE ÉCRITE, NON DÉGUISÉE** : j'ai mesuré l'escalade **dans le magasin**,
+avec son adresse (`dispo:teamleiter`) et sa charge complète. Je n'ai **pas**
+vérifié qu'elle s'affiche dans la cloche du Teamleiter — le sélecteur de
+profil n'était pas atteignable dans l'état où l'écran se trouvait, et je
+préfère l'écrire que forcer une navigation qui aurait brouillé la mesure.
+C'est exactement le manquement que je viens de corriger au n°210 (écrire n'est
+pas arriver) : **à faire au prochain tick, par `Profil wechseln` vers le
+Teamleiter, puis retour (I3).**
+
+**CE QUI RESTE DU TEST 34** : la seule clause encore non close est cette
+vérification d'écran de l'escalade. Les autres — accepté, refusé avec motif,
+corrigé, re-soumis, escalade côté données, et « chaque étape tracée » — sont
+jouées.
