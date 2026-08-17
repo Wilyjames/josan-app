@@ -8819,3 +8819,82 @@ n'est toujours pas écrit par ce chemin. L'**escalade** au Teamleiter reste
 donc inatteignable depuis la vue hebdomadaire — un Sakra peut y être refusé
 autant de fois qu'on veut sans que le seuil ne se déclenche jamais. Le
 journal est réparé ; le compteur ne l'est pas.
+
+### ⚠ PRÉCISION SUR MA RE-MESURE DU n°210 — J'AI VÉRIFIÉ L'ÉCRITURE, PAS L'ARRIVÉE
+
+J'ai écrit : « la table hebdomadaire écrit enfin au journal », avec le compte
+`1 ligne avant → 2 après`. **La mesure était juste et incomplète.**
+
+J'avais lu `state:eventlog` **directement, tous domaines confondus**. Or la
+vue `Verlauf` du LN ne lit pas le journal entier : `verlaufListe(domaene)`
+filtre sur `e.domaene === domaene`, et cette vue demande `"ln"`. Le module y
+arrive parce qu'il **enveloppe** la lib — `managementRepository.js:54` injecte
+`domaene:"ln"` — tandis que l'appel brut de la table hebdomadaire retombait
+sur `"app"`.
+
+**Donc la ligne était écrite, et invisible dans l'écran qui la promettait.**
+C'est un manquement à P8 de ma part : j'ai prouvé un seul bout — la valeur
+remise — et pas l'autre — la valeur que l'écran aval montre. Un `logEreignis`
+réussi n'est pas une trace lisible.
+
+**LA LEÇON, qui vaut au-delà du LN** : quand un journal est SEGMENTÉ par un
+champ (`domaene`, `topic`, `kanal`), écrire ne suffit pas — il faut écrire
+DANS LE SEGMENT QUE LE LECTEUR INTERROGE. Chercher l'enveloppe que le voisin
+correct utilise (`managementRepository.logEreignis`) plutôt que la lib nue.
+
+Corrigé par le tick concurrent (`a6bcc29`), vérifié par moi : `domaene:"ln"`
+présent aux **2** points d'appel de `App.jsx`, suite `469 fichiers / 7407
+tests` verte. Re-mesure à l'écran `Verlauf` ci-dessous.
+
+### n210 — RE-MESURE EN PRODUCTION · **CLOS**, chunk `index-CyLbvtaf.js`
+
+Suite `469/469 fichiers, 7407 tests`, EXIT=0. Deploy EXIT=0.
+
+**Differentiel a l ecran, KW 53, ligne `Fr 01.01.27` :**
+
+```
+Verlauf AVANT l acte                      (7)
+statut passe a « geprueft » par le <select>
+Verlauf APRES                             (8)
+   ✓ LN akzeptiert · P-TEST22-JAHRESWECHSEL
+     wilfried_r@yahoo.fr · 17.8.2026, 04:14:33
+```
+
+Le libelle est LISIBLE (« LN akzeptiert », pas `ln_akzeptiert`) : le
+vocabulaire commun tient. Bon chantier, bon acteur, bon horodatage.
+Non-regression : les deux lignes de la table `Klassisch` rendent normalement,
+le `<select>` et le bouton `⬇` repondent.
+
+### ⚠ MA PREMIERE VERSION DE CE CORRECTIF ETAIT A MOITIE FAUSSE
+
+Elle journalisait — en `domaene:"app"`. Or `verlaufListe(domaene)` filtre sur
+`e.domaene === domaene` (`lib/verlauf.js:179`) et l ecran du LN demande `"ln"`.
+Sonde du KV apres le premier deploiement, qui a tout dit :
+
+```
+ln_akzeptiert · domaene:"app" · ref "28.12-03.01.27|0|2" · 02:05:13
+ln_erhalten   · domaene:"app" · ref "28.12-03.01.27|0|4" · 02:08:12
+   -> ecrits, bon ref, bon libelle … et le compteur restait a (7)
+```
+
+Le module y arrivait parce qu il ENVELOPPE la lib
+(`managementRepository.js:53` : `logEreignisLib({domaene:"ln", akteur:
+"LN-Management", ...e})`) ; le legacy appelait la version BRUTE.
+
+**LECON — LA TROISIEME FAMILLE PEUT EN CACHER UNE DEUXIEME.** J avais repare
+un declencheur manquant (iii) et cree a sa place une valeur que personne ne
+lit (ii). Un declencheur ne repare rien s il depose hors de portee du lecteur.
+C est **P8** qui a paye : une charniere se prouve AUX DEUX BOUTS, et je n avais
+prouve que l amont. Sans la sonde du KV, j aurais pu croire que le correctif
+n avait pas ete deploye.
+
+Deux assertions ajoutees, dont une qui lit le domaine DANS l enveloppe du
+module au lieu de le recopier : si le module change de domaine, le legacy
+casse au lieu de diverger en silence. Commit `a6bcc29`.
+
+### P-* de ce tick (I4)
+
+`P-TEST22-JAHRESWECHSEL` KW 53 : `Mi 30.12.26` laisse `geprueft` (tick
+parallele), `Fr 01.01.27` laisse `geprueft · digital` — etait `FEHLT`.
+Motif ecrit du refus joue : `P-TEST34 : Stundenzettel unleserlich, bitte neu
+einreichen`.
