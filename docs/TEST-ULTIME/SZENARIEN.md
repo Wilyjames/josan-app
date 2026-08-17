@@ -31,12 +31,12 @@ nommés sont corrigés/re-mesurés, les réserves sont écrites avec leur motif.
 | 7 | **CLOS** | n161, n162, n163, n164 | — |
 | 8 | **CLOS** ⟵ *backfill* | n165, n166 | délai de mise en file ; collision simultanée non établie |
 | 9 | **CLOS** | n167, n168 | — |
-| 10 | **CLOS** | n171 *(cf. 11)* | deux réserves définitives |
+| 10 | **CLOS** | n169, n170 | deux réserves définitives |
 | 11 | **CLOS** ⟵ *backfill* | n171 | « App-Cache leeren » non cliqué (motivé) ; constat mode local à instruire |
 | 12 | **CLOS** ⟵ *backfill* | n172 | restauration non franchie (H2) ; état d'avant Werksreset ; nettoyage du journal |
 | 13 | **CLOS** | n173 | — |
 | 14 | **CLOS** | — | — |
-| 15 | **OUVERT** | n174, n175 | **reste à jouer : km d'une Unterkunft vers sa Baustelle** |
+| 15 | **OUVERT** | n174, n175, n176 | **reste à jouer : km d'une Unterkunft vers sa Baustelle** |
 | 16 | **CLOS** ⟵ *backfill* | n177, n178, n179, n180, n181 | cas « document invalide » injouable — `state:qualis` vide ET aucun `voraussetzungFuerFunktionen` posé |
 | 17 | **CLOS** (9/9) | n182..n188 | — |
 | 18 | **CLOS** | — | — |
@@ -86,6 +86,15 @@ un corps de section déjà joué en production, avec ses chiffres, sa chaîne
 lint/vitest/deploy et sa re-mesure. Ce qui manquait était la **ligne de
 verdict**, pas la preuve. Là où la preuve manquait — 15 et 27 — la table dit
 OUVERT et ne déguise rien.
+
+**PORTÉE DE LA COLONNE « défauts »** : indicative, reconstruite depuis les
+sections pour donner un point d'entrée — l'attribution qui **fait foi** reste le
+corps de la section, seul endroit où la cause, le balayage et la re-mesure sont
+écrits. Le curseur ne dépend jamais de cette colonne, seulement de la colonne
+« verdict ». Deux attributions déduites de la seule position dans le fichier ont
+d'ailleurs dû être corrigées en écrivant cette table (n169/n170 rendus au
+TEST 10, qui n'a pas de défaut n171) : la position dans un ledger append-only
+n'est pas une preuve d'appartenance.
 
 DÉCISION : la table est posée en tête du ledger plutôt qu'en fichier séparé —
 MOTIF : un worker frais lit déjà le ledger A ; un dix-huitième fichier serait

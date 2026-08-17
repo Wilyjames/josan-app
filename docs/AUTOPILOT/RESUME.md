@@ -1,29 +1,40 @@
 PROTOCOL=v6
 PHASE=P1 (TESTS 1..100, ordre strict)
-CURSOR=RECALC — dériver du ledger A au prochain BOOT : premier TEST sans
-  verdict CLOS dans docs/TEST-ULTIME/SZENARIEN.md. Le ledger fait foi, pas
-  cette capsule.
-STATUS=PRET 17.08.2026 — MARATHON v6 posé ; la campagne a continué en session
-  interactive jusqu'au TEST 41 CLOS inclus (commit 1375ba0, série n221).
-  Aucun verdict perdu ni réécrit. Au premier BOOT le curseur recalculé
-  tombera sur le premier TEST encore ouvert du ledger (42 au moment d'écrire).
-  ⚠ Si une session interactive pilote encore : NE PAS démarrer le marathon
-  en parallèle — un seul pilote à la fois.
-LAST_CLOSED=voir ledger A (SZENARIEN.md, dernier TEST avec verdict CLOS)
-NEXT_DEFECT=RECALC — 1 + max(src/**/n<NNN>-*.test.js)
-LAST_COMMIT=voir git log
-LAST_BUILD=inconnu — vérifier le chunk chargé en production au premier tick
-AUTH_STATE=coffre à re-seeder — l'ancien coffre DPAPI est parti avec la
-  désinstallation ; Wilfrid doit relancer scripts/marathon/setup-josan-credentials.ps1
-  avant le premier AUTH_BOOTSTRAP. Sans coffre : WAIT_AUTH + drapeau Bureau.
-  Les identifiants du coffre sont ceux de l'accès DISPOSITION — au login,
-  choisir l'onglet Disposition avant de coller (décision Wilfrid 17.08).
-OPEN_RESERVES=voir ledger A
-REOPENED_CHAINS=aucune connue
-REOPENED_AXES=aucun connu
-OPEN_RETESTS=voir docs/TEST-ULTIME/RETEST-QUEUE.md
-STALE_PASSES=voir docs/TEST-ULTIME/PASS-REGISTRY.md
-FLAKY_BLOCKERS=voir docs/TEST-ULTIME/FLAKY.md
-NEXT_ACTION=BOOT complet : vérifier la branche v2-socle, adopter l'arbre si
-  campagne-attribuable, recalculer cursor et nextN depuis les ledgers, valider
-  les PASS existants (fraîcheur), puis exécuter UN tick atomique.
+CURSOR=TEST 15 — ADRESSES ET ENTFERNUNGS-MATRIX, clause restante :
+  « km d'une Unterkunft vers sa Baustelle ». Puis TEST 27 (clause 2), puis 43.
+STATUS=TICK DE REPARATION DE PERSISTANCE, 17.08.2026. Aucun test joue ce tick.
+  L'INDEX DES VERDICTS est pose en tete de docs/TEST-ULTIME/SZENARIEN.md et
+  fait desormais foi pour le curseur. Il a trouve que la campagne n'etait PAS
+  au TEST 43 : deux TESTs ont ete depasses sans que leur derniere clause soit
+  jouee. Sept verdicts ont ete backfilles depuis des corps de section deja
+  joues en production (8, 11, 12, 16, 23, 24, 26) ; deux sont declares OUVERTS
+  (15, 27) parce que la preuve manque vraiment.
+LAST_CLOSED=TEST 42 (commit d085429) — dernier TEST joue a l'ecran.
+  Attention : « dernier joue » n'est pas « premier ouvert ». Voir l'INDEX.
+NEXT_DEFECT=n222 (max sur disque = n221)
+LAST_COMMIT=voir git log — ce tick ajoute le commit d'index des verdicts
+LAST_BUILD=non verifie ce tick (aucune preuve production requise pour une
+  reparation de ledger) — le prochain worker doit lire le chunk chargé
+AUTH_STATE=NON ETABLI. Le serveur Playwright partage n'avait qu'un onglet
+  about:blank : navigateur frais, aucune session Josan ouverte. Le coffre DPAPI
+  est a re-seeder par Wilfrid (scripts/marathon/setup-josan-credentials.ps1)
+  avant le premier AUTH_BOOTSTRAP. Les identifiants du coffre sont ceux de
+  l'acces DISPOSITION — choisir cet onglet AVANT de coller (decision 17.08).
+  Sans coffre : WAIT_AUTH.
+OPEN_RESERVES=TEST 11 (App-Cache leeren non clique ; constat mode local) ·
+  TEST 12 (restauration non franchie, etat d'avant Werksreset, nettoyage du
+  journal) · TEST 16 (document invalide : state:qualis vide ET aucun
+  voraussetzungFuerFunktionen pose) · TEST 23 (libelle du toast 2600 ms) ·
+  TEST 24 (materiel a rejouer sur un jour NON annule) · TEST 8 (delai de mise
+  en file ; collision simultanee non etablie) · TEST 10 (deux definitives)
+REOPENED_CHAINS=aucune (phase 2 non entamee)
+REOPENED_AXES=aucun (phase 3 non entamee)
+OPEN_RETESTS=aucun OPEN. Deux lignes RESERVE posees dans RETEST-QUEUE.md
+  (TEST 16 document invalide par semis P-* ; TEST 24 materiel jour non annule)
+STALE_PASSES=aucun connu — PASS-REGISTRY reste a initialiser au HANDOFF-1
+FLAKY_BLOCKERS=aucun
+NEXT_ACTION=BOOT normal, puis jouer le TEST 15, clause « km d'une Unterkunft
+  vers sa Baustelle » : une Unterkunft avec adresse, une Baustelle avec
+  adresse, et lire le km A L'ECRAN. Le TEST 15 a deja ses adresses posees
+  (25/69 avec Startadresse, matrice 23/23 calculee au 16.08) — verifier
+  qu'elles tiennent encore avant de conclure a un defaut.
