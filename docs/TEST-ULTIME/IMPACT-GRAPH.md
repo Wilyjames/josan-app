@@ -63,3 +63,20 @@ Après un code change :
 4. marquer les PASS atteints `STALE` dans PASS-REGISTRY ;
 5. ajouter la file minimale dans RETEST-QUEUE ;
 6. ne pas invalider ce qui n'est pas relié sans justification.
+
+| `nachweis.kategorienAusDaten` | fonction | LE pont des catégories (Antraege/Schulungen/Büro/**Feiertage 🎌**) | `nachweis.js` — n223 : l'écrivain Feiertag vit ici, filtre Werktag + jour travaillé (`einsatzTageVon`) | ACTIF |
+| `lohn.kategorienLohn` | fonction | AUTORITÉ « quelles heures de catégorie se paient, à quel taux » (nu) | `src/lib/lohn.js` — n224 | ACTIF |
+| `sd.zuschlaege.feiertage` | fait | liste 🎌 des dates fériées | écrivain : legacy « Zuschläge & Feiertage » ; lecteurs : `zuschlaegeFuer` (FZ heures travaillées) ET `kategorienAusDaten` (journées chômées) — DEUX effets distincts, documentés | ACTIF |
+| `logic.KATEGORIE_LOHNART` | fait | table stable 1001 UP · 1002 Krank · 1003 Urlaub · 1004 Feiertag | exportée, lue par datevZeilen (module) et le DATEV legacy | ACTIF |
+
+| `sd.zuschlaege.feiertage` | `READS` | `kategorienAusDaten` | joué : 2026-08-11 posé → ligne `Di 11.08. Feiertag 8` ; retiré → disparue | commit T45 |
+| `kategorienAusDaten` | `READS` | `lohn.kategorienLohn` → `berechneLohnMonat` (kategorienJeMa) | joué : ABW. BEZ. 1008,00 €, Brutto 1143,00 € | commit T45 |
+| `lohn.kategorienLohn` | `READS` | `nachweisMonat` (Lohnkosten kategorien + Grundlohn) | joué : 63,5 h × 18 = 1143,00 € | commit T45 |
+| `berechneLohnMonat` | `WRITES` | `datevZeilen`/`csvMonat` (colonne AbwesenheitBezahlt, Lohnarten 1001..1004) | bancs n224 + écran | commit T45 |
+| `berechneLohnMonat` | `DISPLAYS` | legacy `LohnMonatView` rows/CSV/DATEV — non : le legacy recalcule via LE MÊME couple kategorienAusDaten+kategorienLohn | joué : legacy 1143,00 € = module | commit T45 |
+| `lohn.kategorienLohn` | `AFFECTS_INVARIANT` | MONEY + SINGLE_SOURCE | trois surfaces au même euro | commit T45 |
+| `kategorienAusDaten` | `AFFECTS_TEST` | TEST 45 (+ TEST 43/44 revalidés VALID) | re-mesures du 17.08 | commit T45 |
+
+**Arête volontairement ABSENTE** : `kategorienLohn` → `maVerlauf`/legacy `maWochen`.
+Les surfaces Verlauf n'appellent PAS encore l'autorité — c'est le défaut n225,
+OUVERT, nommé au ledger A. L'arête sera tracée quand le fil existera.

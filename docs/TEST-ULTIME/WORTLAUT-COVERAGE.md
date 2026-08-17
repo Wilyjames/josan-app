@@ -15,3 +15,7 @@
 États : `OPEN`, `COVERED`, `RESERVE`, `NOT_APPLICABLE` (motif obligatoire).
 
 A15 ne ferme pas tant qu'une clause applicable reste `OPEN`.
+
+| (63) — LES STATUTS REMONTENT AUSSI DANS LES LOHNS | ANFORDERUNGEN-WORTLAUT.md:798 — « meme dans la planification des salaire il doit avoir les repercutions des differents statut..(krank , urlaub.. » | TEST 45 | — | — | `kategorienAusDaten` → chips jours + `kategorienLohn` → argent (`berechneLohnMonat`) | Lohn-Monat : chips 3 KRANK · 2 URLAUB · 1 UP · 1 FEIERTAG + « ABW. BEZ. 1008,00 € », Brutto 1143,00 € = Nachweis | commit T45 | **COVERED** (Verlauf : reste n225) |
+| (64) — KRANK PAYÉ UNIQUEMENT EN VOLLZEIT | ANFORDERUNGEN-WORTLAUT.md:808 — « le krank est berucksichtigt ( cet a dire payer ) que lorsque il sagit uniquement du vertragart Vollzeit » | TEST 45 (B2) | — | — | `vertrag.js#krankBezahlt`, `absenzBezahlt`, `kategorienLohn` | différentiel joué : sans Vertrag Krank 24 h « — » ; Vollzeit → 432,00 € ; retour → « — » | commit T45 | **COVERED** |
+| (104) — GRILLE VERTRAGSART × CATÉGORIE, CASES « BEZAHLT » | ANFORDERUNGEN-WORTLAUT.md:1211 — « on doit pouvoir einstellen flexiblement quand le urlaub est payer , quand le krankheit est payer » | TEST 45 (B3) | — | — | `sd.absenzRegeln`, grille Konditionen, `absenzBezahlt` | case Krank (Vollzeit) décochée → Grundlohn 855 → 423,00 € IMMÉDIATEMENT ; « Standard » → badge disparu ; constat : 7 contrats non-Vollzeit avec URLAUB décoché (pré-existant, non touché) | commit T45 | **COVERED** |

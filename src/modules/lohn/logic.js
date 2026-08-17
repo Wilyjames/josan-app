@@ -22,7 +22,7 @@
 //  fonctions. Miroir des règles serveur (lohn_saetze / arbeitszeiten /
 //  lohn_abrechnungen, PLAN-V2 §2.7).
 // ============================================================
-import { lohnVoll, zuschlaegeFuer, statusWirkung, maByName, ZUSCHLAG_DEF } from "../../lib/lohn.js";
+import { lohnVoll, zuschlaegeFuer, statusWirkung, maByName, kategorienLohn, ZUSCHLAG_DEF } from "../../lib/lohn.js";
 import { isoDay, dateLabel, monthKey, monthLabel, isoWeek } from "../../lib/dates.js";
 import { wochenStatus } from "../bestaetigung/logic.js";
 
@@ -177,19 +177,28 @@ export function lohnEinsatz(sd, konfig, e, istRec) {
 //  4) Lohn-Monat automatique — agrégat par Mitarbeiter (Wortlaut §24).
 //     einsaetze = allEinsaetze(data).map(e => ({...e, date})).
 // ============================================================
-export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat, statusMap = null } = {}) {
+/** n°224 — `kategorienJeMa` : Map nom → catégories du mois (sortie de
+ *  `kategorienAusDaten`). Les heures PAYÉES (règles n°64/n°104, moteur unique
+ *  `lib/lohn.js#kategorienLohn`) entrent dans le Brutto — au Grundlohn NU,
+ *  jamais de Zuschlag. Un Mitarbeiter SANS Einsatz mais avec des catégories
+ *  payées reçoit sa ligne : sinon il est payé par le Nachweis et invisible à
+ *  la porte du Steuerberater (la leçon du n°143, encore). `grund` reste les
+ *  seuls Einsätze — le DATEV sépare les Lohnarten, l'écran sépare les puces. */
+export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat, statusMap = null, kategorienJeMa = null } = {}) {
   const K = normLohnKonfig(konfig);
   const map = {};
+  const neuA = (name) => ({
+    name, maId: (maByName(sd || {}, name) || {}).id || null,
+    count: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0,
+    ohneSatz: 0, ausfallMin: 0, istCount: 0, zuschlaege: {}, rows: [],
+    katStunden: 0, katBetrag: 0, katJe: {},
+  });
   for (const e of einsaetze) {
     if (!e || !e.date) continue;
     if (monat && monthKey(e.date) !== monat) continue;
     if (!zaehltMit(e, K, statusMap)) continue;
     const L = lohnEinsatz(sd, K, e, ist[e.id]);
-    const A = map[e.name] || (map[e.name] = {
-      name: e.name, maId: (maByName(sd || {}, e.name) || {}).id || null,
-      count: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0,
-      ohneSatz: 0, ausfallMin: 0, istCount: 0, zuschlaege: {}, rows: [],
-    });
+    const A = map[e.name] || (map[e.name] = neuA(e.name));
     A.count += 1;
     A.netMin += L.netMin;
     A.grund += L.grund;
@@ -204,6 +213,18 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
     }
     A.rows.push({ ...e, L });
   }
+  if (kategorienJeMa) {
+    for (const [name, kats] of (kategorienJeMa instanceof Map ? kategorienJeMa : new Map())) {
+      const ma = maByName(sd || {}, name);
+      const kl = kategorienLohn(sd, ma || { name }, kats || []);
+      if (!kl.stunden && !Object.keys(kl.je).length) continue; // rien à documenter
+      const A = map[name] || (map[name] = neuA(name));
+      A.katStunden = kl.stunden;             // heures PAYÉES (h)
+      A.katBetrag = kl.betrag;               // € au Grundlohn nu
+      A.katJe = kl.je;                       // détail par catégorie (aussi non payées)
+      A.brutto += kl.betrag;
+    }
+  }
   const rows = Object.values(map)
     .map((A) => ({ ...A, bruttoGerundet: rundeBetrag(A.brutto, K.rundung) }))
     .sort((a, b) => String(a.name).localeCompare(String(b.name), "de"));
@@ -211,8 +232,10 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
     count: s.count + A.count, netMin: s.netMin + A.netMin,
     grund: s.grund + A.grund, zuschlagSum: s.zuschlagSum + A.zuschlagSum,
     brutto: s.brutto + A.brutto, ausfallMin: s.ausfallMin + A.ausfallMin,
+    katStunden: rund2(s.katStunden + (A.katStunden || 0)),
+    katBetrag: rund2(s.katBetrag + (A.katBetrag || 0)),
     mitarbeiter: s.mitarbeiter + 1,
-  }), { count: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0, ausfallMin: 0, mitarbeiter: 0 });
+  }), { count: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0, ausfallMin: 0, katStunden: 0, katBetrag: 0, mitarbeiter: 0 });
   summe.bruttoGerundet = rundeBetrag(summe.brutto, K.rundung);
   return { monat: monat || null, rows, summe, rundung: K.rundung };
 }
@@ -403,20 +426,29 @@ export function csvMonat(res, sd) {
   const abz = (x) => rund2((x && x.abzuege) || 0).toFixed(2);
   const aus = (x) => rund2(x && x.auszahlung != null ? x.auszahlung
     : ((x && x.bruttoGerundet != null ? x.bruttoGerundet : (x && x.brutto) || 0))).toFixed(2);
-  let out = "Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;Brutto;Abzuege;Auszahlung\n";
+  // n°224 : la colonne AbwesenheitBezahlt (heures de catégorie payées × Grundlohn
+  // nu) — sans elle, Grundlohn + Zuschlaege n'expliquait plus le Brutto.
+  const kat = (x) => rund2((x && x.katBetrag) || 0).toFixed(2);
+  let out = "Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;Brutto;Abzuege;Auszahlung\n";
   for (const A of res.rows) {
     out += [esc(A.name), stkl(A.name), A.count, h2(A.netMin), rund2(A.grund).toFixed(2),
-      rund2(A.zuschlagSum).toFixed(2), rund2(A.brutto).toFixed(2),
+      rund2(A.zuschlagSum).toFixed(2), kat(A), rund2(A.brutto).toFixed(2),
       abz(A), aus(A)].join(";") + "\n";
   }
   out += [esc("Summe"), "", res.summe.count, h2(res.summe.netMin), rund2(res.summe.grund).toFixed(2),
-    rund2(res.summe.zuschlagSum).toFixed(2), rund2(res.summe.brutto).toFixed(2),
+    rund2(res.summe.zuschlagSum).toFixed(2), kat(res.summe), rund2(res.summe.brutto).toFixed(2),
     abz(res.summe), aus(res.summe)].join(";") + "\n";
   return out;
 }
 
 /** Lignes DATEV : Grundlohn + une ligne par Zuschlag-Art (numéros de
  *  Lohnart stables 1000 = Grundlohn, 8100+ pour les Zuschläge). */
+// n°224 : une Lohnart STABLE par catégorie payée — le comptable voit d'où
+// vient chaque euro. 1000 = Grundlohn Baustelle, 1010/1011 = Büro (export
+// séparé, n°143) ; les absences payées du document Baustelle : 1001..1004.
+// Exportée : le DATEV legacy écrit les MÊMES numéros (deux portes, une table).
+export const KATEGORIE_LOHNART = { up: 1001, krank: 1002, urlaub: 1003, feiertag: 1004 };
+
 export function datevZeilen(res, sd) {
   const laMap = {}; let laNext = 8100;
   const laFor = (nm) => (laMap[nm] || (laMap[nm] = laNext++));
@@ -428,6 +460,14 @@ export function datevZeilen(res, sd) {
     const stkl = ma.steuerklasse || "";
     zeilen.push({ personalnr: pnr, name: A.name, steuerklasse: stkl, monat: res.monat, lohnart: 1000,
       bezeichnung: "Grundlohn", stunden: +h2(A.netMin), betrag: rund2(A.grund) });
+    // n°224 : les catégories PAYÉES sortent par la même porte, chacune sous
+    // sa Lohnart. Pas de ligne à 0 € — un fichier relu ne porte pas de bruit.
+    for (const [id, k] of Object.entries(A.katJe || {})) {
+      if (!KATEGORIE_LOHNART[id] || !(k && k.summe > 0)) continue;
+      zeilen.push({ personalnr: pnr, name: A.name, steuerklasse: stkl, monat: res.monat,
+        lohnart: KATEGORIE_LOHNART[id], bezeichnung: k.kuerzel,
+        stunden: rund2(k.stunden), betrag: rund2(k.summe) });
+    }
     for (const z of Object.values(A.zuschlaege)) {
       zeilen.push({ personalnr: pnr, name: A.name, steuerklasse: stkl, monat: res.monat, lohnart: laFor(z.name),
         bezeichnung: z.name, stunden: rund2(z.h), betrag: rund2(z.eur) });

@@ -60,7 +60,10 @@ describe("n°111 · un jour ne se paie qu'une fois", () => {
   });
 
   it("⑥ la priorité est LISIBLE — pas enfouie dans une comparaison (n°53/n°109)", () => {
-    expect(KATEGORIE_VORRANG).toEqual(["Büro", "Krank", "UP", "Urlaub"]);
+    // n°223 (17.08) : « Feiertag » entre dans la liste, au-dessus de Krank et
+    // d'Urlaub — EFZG §4(2) (malade un férié, la paie suit le férié) et
+    // BUrlG §3(2) (un férié pendant les congés n'est pas un jour d'Urlaub).
+    expect(KATEGORIE_VORRANG).toEqual(["Büro", "Feiertag", "Krank", "UP", "Urlaub"]);
   });
 
   it("⑦ Büro l'emporte : un jour réellement travaillé n'est pas une absence", () => {

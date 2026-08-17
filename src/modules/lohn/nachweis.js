@@ -20,9 +20,9 @@
 //  majoration ÜZ et ne va PAS au compte — jamais les deux à la fois.
 // ============================================================
 import { dayDate, isoDay } from "../../lib/dates.js";
-import { rateFor, zuschlaegeFuer, maByName, zusatzFuer, ZUSCHLAG_DEF } from "../../lib/lohn.js";
+import { rateFor, zuschlaegeFuer, maByName, zusatzFuer, kategorienLohn, ZUSCHLAG_DEF } from "../../lib/lohn.js";
 import { funktionsCode, funktionsLabel, FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, zeitKategorie } from "../../lib/funktionen.js";
-import { vertragMitVolumen, vertragsart, zuschlaegeErlaubt, azkMonat, ueberzeitRegel, absenzBezahlt } from "../../lib/vertrag.js";
+import { vertragMitVolumen, vertragsart, zuschlaegeErlaubt, azkMonat, ueberzeitRegel } from "../../lib/vertrag.js";
 
 export const NACHWEIS_SAETZE_STANDARD = { uez: 25, nz: 25, sz: 50, fz: 100 };
 
@@ -248,9 +248,11 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   // sauf réglage contraire dans le panneau Vertragsart × catégorie
   // (sd.absenzRegeln). zk.bezahlt reste le verrou dur : AZK Auf/Ab ne se
   // paient JAMAIS, quel que soit le réglage.
-  const katBezahlt = (zk) => !!(zk && zk.bezahlt && absenzBezahlt(sd, ma, zk.id));
-  const kategorieBezahlt = R2(zeilen.filter((z) => z.art === "kategorie" && katBezahlt(zeitKategorie(z.als)))
-    .reduce((s, z) => s + z.std, 0));
+  // n°224 : la règle vit dans lib/lohn.js#kategorienLohn — UNE autorité que
+  // le Lohn-Monat lit aussi. Deux documents, un moteur.
+  const katLohn = kategorienLohn(sd, ma, zeilen
+    .filter((z) => z.art === "kategorie").map((z) => ({ kuerzel: z.als, stunden: z.std })));
+  const kategorieBezahlt = katLohn.stunden;
 
   // Grundlohn : TOUTES les heures payées (Einsätze + catégories payées) au taux nu.
   const grundStunden = R2(einsatzStd + kategorieBezahlt);
@@ -281,11 +283,9 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     const zusatz = zusatzFuer(f.code, lohnRec, sd);
     if (std || zusatz) lohnkosten.funktionen[f.code] = { stunden: std, zusatz, summe: R2(std * zusatz) };
   }
-  for (const z of ZEIT_KATEGORIEN) {
-    const std = zaehler.kategorien[z.id];
-    const bez = katBezahlt(z); // n°64 : Krank payé seulement en Vollzeit
-    if (std) lohnkosten.kategorien[z.id] = { stunden: std, bezahlt: bez, satz: bez ? grundsatz : 0, summe: R2(bez ? std * grundsatz : 0) };
-  }
+  // n°224 : les lignes par catégorie viennent du MÊME moteur (`katLohn.je`) —
+  // heures documentées même quand la catégorie n'est pas payée (n°104).
+  lohnkosten.kategorien = katLohn.je;
   // Zuschläge : le taux horaire de référence d'une heure majorée est celui de
   // la ligne qui l'a produite (Grundlohn + Zusatz du code exercé ce jour-là).
   const zuschlagBasis = { uez: 0, nz: 0, sz: 0, fz: 0 }; // € de base cumulés (h × satz)
@@ -494,8 +494,38 @@ export function nachweisReihe({ name, sd, einsaetze = [], kategorienVon = () => 
 //  Urlaub/Krank — des Anträge GENEHMIGT (Verwaltung) ; UP — des Schulungen
 //  (« quand un mitarbeiter va au schulung on doit pouvoir faire ce suivi »).
 //  Seuls les Werktage comptent (même règle que urlaubstage() côté Verwaltung).
+//
+//  TEST 45 · DEFAUT n°223 — LE FEIERTAG N'AVAIT AUCUN ÉCRIVAIN.
+//  La catégorie existe partout — catalogue (`ZEIT_KATEGORIEN`), damier du
+//  gabarit, grille n°104, liste 🎌 des dates — mais RIEN n'en faisait une
+//  journée. Mesuré en production le 17.08 : 2026-08-11 posé dans FEIERTAGE
+//  (10 dates), Vollzeit, grille Feiertag cochée — le Nachweis ne bouge pas
+//  (damier FEIERTAG « — », Grundlohn inchangé). La liste ne nourrissait que
+//  le ZUSCHLAG des heures TRAVAILLÉES un jour férié — personne ne payait le
+//  férié CHÔMÉ. Famille (iii) : un déclencheur manquant.
+//
+//  L'écrivain est ICI, dans le seul pont : chaque date de la liste 🎌 qui
+//  tombe un Werktag du mois devient une journée `Feiertag` — SAUF si le
+//  Mitarbeiter a un Einsatz comptant ce jour-là (il a travaillé : ses heures
+//  réelles + le Feiertagszuschlag le paient déjà — une journée de férié EN
+//  PLUS serait de l'argent double, exactement le n°111).
 // ============================================================
-export function kategorienAusDaten({ monat, ma, antraege = [], schulungen = [], buero = [], stundenProTag = 8 }) {
+/** Les jours du mois où CE Mitarbeiter a un Einsatz qui compte. */
+export function einsatzTageVon(einsaetze = [], name, monat) {
+  const tage = new Set();
+  for (const e of einsaetze || []) {
+    if (!e || e.name !== name) continue;
+    if (e.wirk && !e.wirk.zaehlt) continue; // storniert/gelöscht : pas travaillé
+    const d = e.date instanceof Date ? e.date : dayDate(e.monday, e.tag);
+    if (!d || isNaN(d)) continue;
+    const iso = isoDay(d);
+    if (iso.slice(0, 7) === monat) tage.add(iso);
+  }
+  return tage;
+}
+
+export function kategorienAusDaten({ monat, ma, antraege = [], schulungen = [], buero = [],
+  stundenProTag = 8, feiertage = [], einsaetze = [] }) {
   const out = [];
   // n°71 (04.08) : « tout doit remonter dans le Nachweis » — chaque jour
   // Büro VALIDÉ (Bloc 15 : seul le validé fait foi) devient une ligne.
@@ -524,6 +554,17 @@ export function kategorienAusDaten({ monat, ma, antraege = [], schulungen = [], 
   for (const s of schulungen) {
     if (s.mitarbeiterId !== (ma && ma.id)) continue;
     jeTag(s.von, s.bis, (iso) => out.push({ datum: iso, kuerzel: "UP", stunden: +s.stundenProTag || stundenProTag }));
+  }
+  // n°223 : la liste 🎌 écrit enfin ses journées — Werktage du mois, jamais
+  // par-dessus un jour réellement travaillé.
+  const gearbeitet = einsatzTageVon(einsaetze, ma && ma.name, monat);
+  for (const f of feiertage || []) {
+    const iso = String(f || "");
+    if (iso.slice(0, 7) !== monat) continue;
+    const d = new Date(iso + "T00:00:00");
+    if (isNaN(d) || d.getDay() === 0 || d.getDay() === 6) continue; // Werktage
+    if (gearbeitet.has(iso)) continue;
+    out.push({ datum: iso, kuerzel: "Feiertag", stunden: stundenProTag });
   }
   return einTagEineKategorie(out).sort((a, b) => a.datum.localeCompare(b.datum));
 }
@@ -558,12 +599,17 @@ export function kategorienAusDaten({ monat, ma, antraege = [], schulungen = [], 
  *
  *  · `Büro` — le Mitarbeiter a RÉELLEMENT travaillé, et la saisie est validée
  *    (`geprueft`). Un fait constaté prime sur une absence prévue.
+ *  · `Feiertag` (n°223) — DÉCISION : au-dessus de Krank et d'Urlaub, parce que
+ *    c'est la loi du calendrier, pas un choix : EFZG §4(2) — malade un jour
+ *    férié, la paie suit la Feiertagsvergütung ; BUrlG §3(2) — un férié
+ *    pendant les congés n'est PAS un jour d'Urlaub (le jour retourne au
+ *    compte). MOTIF : la règle légale allemande, à un seul endroit, relisible.
  *  · `Krank` — subi, jamais choisi ; et c'est lui qui doit rendre le jour
  *    d'Urlaub, pas l'inverse. Un arrêt ne se paie pas avec ses congés.
  *  · `UP` — la Schulung est ordonnée par la maison.
  *  · `Urlaub` — le plus « rendable » des quatre : il retourne au compte.
  */
-export const KATEGORIE_VORRANG = ["Büro", "Krank", "UP", "Urlaub"];
+export const KATEGORIE_VORRANG = ["Büro", "Feiertag", "Krank", "UP", "Urlaub"];
 
 /** Un jour ne porte qu'une catégorie. L'évincée n'est pas effacée : elle est
  *  NOMMÉE sur l'entrée gagnante (`verdraengt`), pour que l'écran puisse dire

@@ -1,38 +1,32 @@
 PROTOCOL=v6
 PHASE=P1 (TESTS 1..100, ordre strict)
-CURSOR=TEST 45 — non entamé (UP, KRANK, URLAUB, FEIERTAG : calcul individuel
-  et cumul du mois). L'INDEX DES VERDICTS en tête de
-  docs/TEST-ULTIME/SZENARIEN.md fait foi : curseur = premier TEST non CLOS.
-STATUS=TICK CLOS, 17.08.2026. TEST 44 CLOS (4 clauses / 4, zéro défaut).
-LAST_CLOSED=TEST 44 (CODES DES FONCTIONS). SOLL lu dans le PDF gabarit
-  (13 codes 100 SI … 425 WS HFE) — les deux sections de Stundenlöhne les
-  portent à l'identique. Différentiel sur T14-MA-B (P-TEST17-STORNO, 100 SI,
-  7:30) : Zusatz seul → 0,00 + OHNE SATZ ; 18+2 → 150,00 ; indépendance des
-  codes (425=5, Einsatz 100 SI → 135,00) ; Zusatz propre 4 écrase global 2
-  → 165,00, identique sur les DEUX écrans Lohn-Monat (SINGLE_SOURCE).
-  Somme du mois suivie à l'euro : 88→238→223→253→88. Sol rendu à l'identique
-  (13 globaux vides, eigen 2×/1×/1×, Std vide). Zéro erreur console.
-NEXT_DEFECT=n223 (n222 = max sur disque, inchangé — aucun défaut ce tick)
-LAST_COMMIT=voir git log — ce tick ajoute le commit de clôture TEST 44
-LAST_BUILD=index-ByWO_mDG.js (chunk lu dans le DOM en prod — pas de deploy
-  depuis le TEST 27, aucun code produit modifié ce tick)
-AUTH_STATE=AUTHENTIFIÉ, profil Administrator, session restaurée du profil
-  navigateur persistant (l'onglet était about:blank : renaviguer suffit).
-  Pièges connus : « Profil wählen » = choix de profil, PAS une déconnexion ;
-  groupe « Mitarbeiter-Ansicht » replié après rechargement.
-OPEN_RESERVES=TEST 11 (App-Cache leeren non cliqué) · TEST 12 (restauration
-  non franchie) · TEST 16 (document invalide : state:qualis vide) · TEST 23
-  (libellé du toast 2600 ms) · TEST 24 (matériel sur jour NON annulé) ·
-  TEST 8 (délai de mise en file) · TEST 10 (deux définitives) · TEST 15
-  (Fahrgemeinschaft d'un MA sans adresse : non jouée)
+CURSOR=TEST 45 — OUVERT. Les 4 natures (UP/Krank/Urlaub/Feiertag) sont JOUÉES,
+  n223+n224 corrigés/déployés/re-mesurés ; il RESTE n225 avant de clore.
+  L'INDEX DES VERDICTS de docs/TEST-ULTIME/SZENARIEN.md fait foi.
+STATUS=TICK CLOS, 17.08.2026.
+LAST_CLOSED=défauts n223 (Feiertag sans écrivain, famille iii) et n224 (le
+  Nachweis payait 999,00 €, la porte Lohn/DATEV voyait 135,00 €, famille ii).
+  Re-mesuré build 0Ynp7eMY : TROIS surfaces à 1143,00 € (Nachweis = module =
+  legacy), DATEV 1001..1004, sol rendu (0,00 €/88,00 €, FEIERTAGE (9),
+  Schulung P-TEST45 supprimée, Vertrag/Std vides, grille Vollzeit standard).
+NEXT_DEFECT=n226 (n225 est déjà NOMMÉ et réservé au ledger A § TEST 45)
+LAST_COMMIT=voir git log — commit de clôture du tick T45 (n223+n224)
+LAST_BUILD=index-0Ynp7eMY.js (chunk lu dans le DOM en prod après deploy)
+AUTH_STATE=AUTHENTIFIÉ (profil navigateur persistant), Administrator.
+  Piège : « Profil wählen » = choix de profil, pas une déconnexion.
+OPEN_RESERVES=TEST 11 · TEST 12 · TEST 16 (state:qualis vide) · TEST 23
+  (toast 2600 ms) · TEST 24 (matériel jour NON annulé) · TEST 8 · TEST 10 ·
+  TEST 15 (FG sans adresse)
 REOPENED_CHAINS=aucune (phase 2 non entamée)
 REOPENED_AXES=aucun (phase 3 non entamée)
-OPEN_RETESTS=aucun OPEN. Deux lignes RESERVE dans RETEST-QUEUE.md
-STALE_PASSES=aucun. PASS-REGISTRY.md : 6 lignes (TEST 15 ×2, TEST 27 ×2,
-  TEST 43, TEST 44). Registre complet à bâtir au HANDOFF-1.
-FLAKY_BLOCKERS=aucun. Une ligne EXPLIQUÉE dans FLAKY.md (bancs i18n sous
-  charge) — toujours relire la liste complète des FAIL.
-NEXT_ACTION=Jouer le TEST 45. Lire son énoncé VERBATIM dans
-  docs/TEST-ULTIME-COMPLET.md (l.763). T14-MA-B porte déjà 3 Krank + 2
-  Urlaub en 2026-08 : sonde toute prête, mais SANS Grundlohn ces jours
-  paient 0 — poser/rendre le réglage dans le tick qui les mesure.
+OPEN_RETESTS=aucun OPEN (2 RESERVE). TEST 43/44 revalidés VALID au tick T45
+  (nachweis.js/lib lohn.js touchés → re-mesures faites, PASS-REGISTRY).
+STALE_PASSES=aucun.
+FLAKY_BLOCKERS=aucun. (Bancs i18n sous charge : ligne EXPLIQUÉE dans FLAKY.md.)
+NEXT_ACTION=corriger n225 : les surfaces VERLAUF ignorent les catégories
+  payées — module maVerlauf (+csvVerlauf, écran Mitarbeiter-Verlauf) et
+  legacy maWochen ne somment que les Einsätze (135,00 € vs 1143,00 € au
+  Lohn-Monat). Brancher lib/lohn.js#kategorienLohn (groupage par
+  periodenKey sur k.datum), banc UNIT+KETTE, deploy, re-mesure, PUIS clore
+  TEST 45 (index + section). Constat à garder en tête : grille absences,
+  7 contrats non-Vollzeit portent URLAUB décoché (pré-existant, pas touché).

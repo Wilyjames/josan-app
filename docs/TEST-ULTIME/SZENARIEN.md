@@ -66,7 +66,8 @@ nommés sont corrigés/re-mesurés, les réserves sont écrites avec leur motif.
 | 42 | **CLOS** (zéro défaut) | — | — |
 | 43 | **CLOS** (zéro défaut) ⟵ *ligne ajoutée le 17.08* | — | — |
 | 44 | **CLOS** (PASS-JOUÉ, zéro défaut) | — | note de périmètre : effet paie joué sur 2 codes (100 SI + contrôle 425), les 11 autres par mécanisme unique + 13 emplacements vérifiés |
-| 45..100 | *non entamés* | | |
+| 45 | **OUVERT** — 4 natures jouées, n223+n224 corrigés/re-mesurés (3 surfaces à 1143,00 €), reste n225 | n223 ✔, n224 ✔, **n225 OUVERT** (Verlauf module+legacy sans catégories payées) | écart URLAUB décoché des 7 contrats non-Vollzeit : pré-existant, constaté, pas touché |
+| 46..100 | *non entamés* | | |
 
 **CE QUE CETTE TABLE A TROUVÉ.** La campagne se croyait au TEST 43. Elle est en
 réalité au **TEST 15** : deux TESTs ont été dépassés sans que leur dernière
@@ -11637,3 +11638,118 @@ versionnées — le serveur Playwright écrit ses captures à la racine du
 repo, elles ont été rangées là ; les chiffres cités ci-dessus font foi).
 
 Aucun défaut. Aucun code modifié. **TEST 44 CLOS.**
+
+---
+
+## TEST 45 — UP, KRANK, URLAUB, FEIERTAG — **OUVERT (n223+n224 payés, n225 reste)** · 2026-08-17
+
+SOLL (spec verbatim) : « Teste ces quatre natures de journée : calcul
+individuel et cumul du mois. » Clauses dérivées du Wortlaut : n°63 (les
+statuts remontent AUSSI dans les Lohn), n°64 (Krank payé UNIQUEMENT en
+Vollzeit ; documenté sinon), n°104 (grille Vertragsart × catégorie, cases
+« bezahlt », Nachweis/Lohn suivent IMMÉDIATEMENT), n°98/gabarit (damier
+Krank/Urlaub/Feiertag/UP + ligne « heures × Grundlohn NU »), n°111 (un jour,
+une catégorie, l'évincée nommée).
+
+Sonde : T14-MA-B, 2026-08, build lu dans le DOM `index-ByWO_mDG.js` puis
+`index-0Ynp7eMY.js` après correctifs. Profil Administrator.
+
+**SOL A (état trouvé).** Nachweis : lignes Do 20.08 100 SI 7,5 · Mo 24.08
+Urlaub 8 · Di–Do 25–27.08 « Krank STATT URLAUB » 8 (n°111 VISIBLE : l'Urlaub
+évincé est nommé) · Fr 28.08 Urlaub 8. Damier 100 SI 7,5 · KRANK 24 ·
+URLAUB 16 · UP/FEIERTAG/BÜRO « — ». Lohnkosten : Grundlohn 23,5 h × 0,00 €
+(7,5 + 16 payées ; Krank EXCLU — pas de Vollzeit, n°64 exact), Krank 24 h
+« — », Urlaub 16 h « 0,00 € » (payée, taux nul nommé). AZK : Soll « — »
+(pas de Vertrag), Ist 47,5 (TOUTES catégories documentées). Lohn-Monat :
+`T14-MA-B · 1× OHNE SATZ · chips 3 KRANK · 2 URLAUB · 1 · 7:30 · 0,00 €`,
+Somme 88,00 €.
+
+**B1 — KRANK/URLAUB, calcul individuel et cumul (Std=18).** Nachweis :
+Grundlohn 23,5 × 18 = 423,00 €, Urlaub 16 h → 288,00 €, Krank reste « — ».
+Lohn-Monat AU MÊME INSTANT : 135,00 € (7,5 × 18) — **écart 288,00 €** →
+défaut n224 (ci-dessous).
+
+**B2 — n°64 joué en différentiel.** Vertrag → Vollzeit 168 h : Krank 24 h →
+432,00 €, Grundlohn 47,5 × 18 = 855,00 € ; en-tête « Stand – Arbeitsvertrag:
+Vollzeit 168 h » ; AZK vivant (Soll 168 · Ist 47,5 · Abbau 120,5 ·
+NEU −120,5 · « Unterdeckung » nommée · journal « System (berechnet) »).
+
+**B3 — n°104 joué OFF→Standard.** Grille ABSENZEN & LOHN (colonnes
+UP·KRANK·URLAUB·FEIERTAG·BÜRO) : case Krank du Vollzeit décochée → Krank
+« — », Grundlohn 855 → 423,00 € IMMÉDIATEMENT ; bouton « Standard » de la
+ligne → 5/5 cochées, badge « abweichend » disparu. CONSTAT (pas touché) :
+les 7 contrats non-Vollzeit portent un écart PRÉ-EXISTANT « URLAUB
+décoché » (badge ABWEICHEND) — configuration réelle, notée, pas réécrite.
+
+**B4 — UP.** Schulung `P-TEST45-Schulung` (T14-MA-B, 12.08) créée à l'écran
+Verwaltung ; le Nachweis gagne `Mi 12.08. UP 8 · Unproduktiv (Schulung)`,
+damier UP 8, Lohnkosten UP 8 × 18 = 144,00 €, Grundlohn 55,5 = 999,00 €.
+L'écran Schulungen ANNONCE lui-même « Die Tage zählen als UP im Nachweis ».
+
+**DÉFAUT n223 — le Feiertag n'avait aucun écrivain (famille iii).**
+2026-08-11 posé dans 🎌 FEIERTAGE (10 dates) : le Nachweis ne bouge PAS
+(pas de ligne 11.08, damier FEIERTAG « — », Grundlohn 999,00 € inchangé).
+Catalogue, damier, grille n°104, gabarit : tous morts — la liste ne
+nourrissait que le Zuschlag FZ des heures TRAVAILLÉES. Balayage famille :
+aucun autre chemin n'émet `kuerzel:"Feiertag"` (grep src complet).
+CORRECTIF : l'écrivain vit dans le SEUL pont (`kategorienAusDaten`) —
+chaque date 🎌 en Werktag du mois devient une journée Feiertag, SAUF si le
+MA a un Einsatz comptant ce jour (heures réelles + FZ le paient déjà —
+sinon argent double, n°111). DÉCISION : `KATEGORIE_VORRANG = [Büro,
+Feiertag, Krank, UP, Urlaub]` — MOTIF : EFZG §4(2) (malade un férié → la
+paie suit le férié) et BUrlG §3(2) (un férié pendant les congés n'est pas
+un jour d'Urlaub). `einsatzTageVon` exporté. Banc n223 UNIT+KETTE.
+
+**DÉFAUT n224 — le Stundenzettel payait, la porte de la paie ne voyait
+rien (famille ii).** Mesuré aux deux bouts au même instant : Nachweis
+999,00 € (55,5 h) / Lohn-Monat 135,00 € (7,5 h) — module ET legacy
+(135,00 € identiques). 864,00 € de catégories payées n'atteignaient JAMAIS
+CSV/DATEV/PDF/Excel. Même famille que n°143. CORRECTIF : autorité unique
+`lib/lohn.js#kategorienLohn` (zk.bezahlt du catalogue ET grille n°104,
+Grundlohn NU) lue par nachweisMonat ET berechneLohnMonat ; lignes DATEV
+stables 1001 UP · 1002 Krank · 1003 Urlaub · 1004 Feiertag (jamais de
+ligne à 0 €) ; colonne `AbwesenheitBezahlt` aux CSV module ET legacy ;
+un MA SANS Einsatz mais avec catégories payées reçoit sa ligne (leçon
+n°143) ; chips 🎌 FEIERTAG + « Abw. bez. <€> » aux deux écrans ; balayage
+famille : legacy LohnMonatView (rows + CSV + DATEV) corrigé au même
+commit. i18n : 2 clés neuves ×6 langues (i18n.js + i18n.auto.js). Banc
+n224 UNIT+KETTE (accord des deux documents au centime + porte DATEV).
+
+**PIPELINE.** eslint 0 erreur · vitest **482 fichiers / 7537 tests verts**
+(2 passes rouges intermédiaires expliquées : clés i18n à porter dans
+i18n.auto.js — la couverture se mesure LÀ — et banc n111 qui fige la
+priorité : mis à jour avec motif EFZG/BUrlG) · build `DD5FGxoG` puis
+`0Ynp7eMY` · deploy ×2 · chunk NEUF lu dans le DOM.
+
+**RE-MESURE (build 0Ynp7eMY, sonde encore armée).** Nachweis T14-MA-B :
+ligne `Di 11.08. Feiertag 8`, damier `… UP 8 · KRANK 24 · URLAUB 16 ·
+FEIERTAG 8`, Lohnkosten Feiertag 8 × 18 = 144,00 €, **Grundlohn 63,5 h =
+1143,00 €**. Lohn-Monat module : `T14-MA-B … ABW. BEZ. 1008,00 € · Brutto
+1143,00 €` (chips 3 KRANK · 2 URLAUB · 1 UP · 1 FEIERTAG). Legacy :
+**1143,00 €** identique. **1143,00 = 1143,00 = 1143,00 — trois surfaces,
+un moteur.** Effet de bord ATTENDU et documenté : la date-sonde 11.08 paie
+tout MA à Satz (T4-MA-STORNO 88 → 208,00 € = +8×15 ; T14-MA-C 120,00 €) et
+affiche « 1 FEIERTAG · 0,00 € » pour les 66 MAs sans Grundlohn —
+Feiertagsvergütung voulue (n°104 : réglable par Vertragsart), disparue au
+retrait de la date. Somme suivie à l'euro : 88 → 1471 → 88.
+
+**RESTAURATION.** Date 11.08 retirée (FEIERTAGE (9)) · Schulung P-TEST45
+supprimée via la modale « Schulung wirklich entfernen? » (retour à 1) ·
+Vertrag « — kein Vertrag — » · Std vide (ph « — », cellules « · ») ·
+grille Vollzeit standard. Sol re-mesuré : `T14-MA-B · 1× OHNE SATZ ·
+3 KRANK · 2 URLAUB · 7:30 · 0,00 €`, Somme 88,00 €, zéro chip FEIERTAG.
+Zéro erreur console à chaque état.
+
+**DÉFAUT n225 — OUVERT (même famille que n224, vu, pas encore corrigé).**
+Les surfaces VERLAUF ignorent encore les catégories payées : module
+`maVerlauf` (Mitarbeiter-Verlauf + csvVerlauf) et legacy `maWochen` ne
+somment que les Einsätze — le mois y affiche 135,00 € quand le Lohn-Monat
+dit 1143,00 €. À corriger au prochain tick (même moteur kategorienLohn),
+puis TEST 45 pourra CLORE.
+
+**INVARIANTS touchés** : MONEY (988→ trois surfaces au même euro ; un jour
+férié travaillé ne paie jamais double ; pas de ligne DATEV à 0 €) · TIME
+(chaque journée de catégorie a UNE destination — n°111 étendu au Feiertag)
+· SINGLE_SOURCE (kategorienLohn = seule autorité « quelles heures de
+catégorie se paient » ; KATEGORIE_LOHNART = seule table des Lohnarts,
+module + legacy). Captures locales : docs/AUTOPILOT/local/t45-*.png.

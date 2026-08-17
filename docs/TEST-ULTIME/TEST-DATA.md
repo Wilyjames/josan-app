@@ -11,3 +11,7 @@ Règles :
 - réutiliser une fixture seulement si son état peut être restauré proprement ;
 - ne jamais recycler un vrai objet humain comme fixture ;
 - lier les IDs réels entre modules ici quand l'application ne porte pas elle-même le correlation ID.
+| — (P1, TEST 45) | `P-TEST45-Schulung` | Schulung (T14-MA-B, 12.08.26) | Verwaltung → Schulungen | créée au tick, SUPPRIMÉE au tick (modale « wirklich entfernen? ») | TEST 45 (UP) | fait | **NETTOYÉ** |
+| — | date `2026-08-11` dans 🎌 FEIERTAGE | réglage (PAS un objet P-*) | `sd.zuschlaege.feiertage` | posée puis RETIRÉE — liste revenue à 9 dates | TEST 45 (n223) | fait dans le même tick | **RESTAURÉ** |
+| — | T14-MA-B : Std=18 + Vertrag=Vollzeit + grille Krank OFF | réglages | Stundenlöhne / Konditionen | tous rendus : Std vide, « — kein Vertrag — », grille Vollzeit standard (5/5, sans badge) | TEST 45 (B1–B3) | fait | **RESTAURÉ** |
+| — | grille : 7 contrats non-Vollzeit avec URLAUB décoché (ABWEICHEND) | constat pré-existant | `sd.absenzRegeln` | trouvé ainsi AVANT le tick — PAS touché (config réelle possible) | TEST 45 (constat B3) | NON — à trancher par Wilfrid si voulu | **CONSTATÉ** |

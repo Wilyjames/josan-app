@@ -2,8 +2,8 @@ import { clean, parseHM } from "./format.js";
 import { revDate, isoDay } from "./dates.js";
 import { ROLLEN_DEF } from "./roles.js";
 import { mitStandardStammdaten } from "./stammdaten.js";
-import { funktionsCode, normFunktion, funktionsZusatz } from "./funktionen.js";
-import { zuschlaegeErlaubt } from "./vertrag.js";
+import { funktionsCode, normFunktion, funktionsZusatz, zeitKategorie } from "./funktionen.js";
+import { zuschlaegeErlaubt, absenzBezahlt } from "./vertrag.js";
 
 // ---------- Status-Wirkung (V11): Storniert & Ausfall steuern Lohn/Erlös/Kraftstoff ----------
 export function statusWirkung(st){st=clean(st);
@@ -167,3 +167,40 @@ export function zusatzFuer(fn,l={},sd={}){
   const eigen=l&&l.zusaetze&&code&&l.zusaetze[code]!=null&&l.zusaetze[code]!==""
     ?Number(l.zusaetze[code]):null;
   return eigen!=null?eigen:funktionsZusatz(fn,sd.funktionsZusaetze);}
+
+// ============================================================
+//  TEST 45 · DEFAUT n°224 — LE STUNDENZETTEL PAYAIT, LA PORTE DE LA PAIE
+//  NE VOYAIT RIEN.
+//
+//  Mesuré en production le 17.08 (T14-MA-B, 2026-08, Std 18, Vollzeit) :
+//  le Nachweis affiche Grundlohn 55,5 h = 999,00 € (Einsatz 7,5 + UP 8 +
+//  Krank 24 + Urlaub 16), pendant que le Lohn-Monat — l'écran d'où partent
+//  CSV, DATEV, PDF et Excel — affiche 135,00 € (les seuls Einsätze). Les
+//  864,00 € de catégories payées n'atteignaient jamais le Steuerberater.
+//  Même famille que le n°143 (« payé par cet écran, jamais sorti par la
+//  porte ») : une valeur que personne ne lit.
+//
+//  La règle « quelles heures de catégorie se paient, et à quel taux » vit
+//  DÉSORMAIS ICI, et nulle part ailleurs : le Nachweis ET le Lohn-Monat la
+//  lisent (SINGLE_SOURCE). Grundlohn NU — jamais de Zusatz ni de Zuschlag
+//  sur une catégorie (règle du catalogue, `zeitKategorie().zusatz=false`).
+// ============================================================
+/** Le lohn des catégories sans code (UP/Krank/Urlaub/Feiertag/Büro) d'un
+ *  Mitarbeiter : `{ stunden, betrag, satz, je }` — `stunden`/`betrag` ne
+ *  comptent que les catégories PAYÉES (`zk.bezahlt` du catalogue ET la grille
+ *  n°104 `absenzBezahlt`) ; `je[id] = { kuerzel, stunden, bezahlt, satz,
+ *  summe }` documente AUSSI les non payées (heures, 0 €). */
+export function kategorienLohn(sd,ma,kategorien=[]){
+  const R2=(x)=>Math.round(x*100)/100;
+  const l=(sd&&sd.loehne||{})[ma&&ma.id]||{};
+  const satz=Number(l.std||0);
+  const je={};let stunden=0,betrag=0;
+  for(const k of kategorien||[]){
+    const z=zeitKategorie(k&&k.kuerzel);if(!z)continue;
+    const std=+(k.stunden)||0;if(!std)continue;
+    const bez=!!(z.bezahlt&&absenzBezahlt(sd,ma,z.id));
+    const rec=je[z.id]||(je[z.id]={kuerzel:z.kuerzel,stunden:0,bezahlt:bez,satz:bez?satz:0,summe:0});
+    rec.stunden=R2(rec.stunden+std);
+    if(bez){rec.summe=R2(rec.summe+std*satz);stunden=R2(stunden+std);betrag=R2(betrag+std*satz);}
+  }
+  return{stunden,betrag,satz,je};}

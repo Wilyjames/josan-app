@@ -64,8 +64,11 @@ export default function NachweisTab({ einsaetze, sd, toast, suche }) {
       monat, ma, antraege: quellen.antraege || [],
       schulungen: (quellen.verwaltung && quellen.verwaltung.schulungen) || [],
       buero: quellen.buero || [],
+      // n°223 : la liste 🎌 écrit ses journées ; un férié TRAVAILLÉ (Einsatz
+      // comptant ce jour-là) n'en reçoit pas — ses heures + FZ le paient déjà.
+      feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze,
     });
-  }, [ma, monat, quellen]);
+  }, [ma, monat, quellen, sd, einsaetze]);
 
   const istBuero = (k) => k && k.kuerzel === "Büro";
   const einsaetzeVonMa = useMemo(
@@ -103,7 +106,8 @@ export default function NachweisTab({ einsaetze, sd, toast, suche }) {
       const alle = kategorienAusDaten({ monat: m, ma,
         antraege: quellen.antraege || [],
         schulungen: (quellen.verwaltung && quellen.verwaltung.schulungen) || [],
-        buero: quellen.buero || [] });
+        buero: quellen.buero || [],
+        feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze });
       // Chaque chaîne remonte le temps avec SES seules sources.
       if (aktiv !== "buero") return alle.filter((k) => !istBuero(k));
       return nurBuero ? alle : alle.filter(istBuero);
@@ -164,7 +168,8 @@ export default function NachweisTab({ einsaetze, sd, toast, suche }) {
       const alle = kategorienAusDaten({ monat: m, ma,
         antraege: quellen.antraege || [],
         schulungen: (quellen.verwaltung && quellen.verwaltung.schulungen) || [],
-        buero: quellen.buero || [] });
+        buero: quellen.buero || [],
+        feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze });
       if (aktiv !== "buero") return alle.filter((k) => !istBuero(k));
       return nurBuero ? alle : alle.filter(istBuero);
     };

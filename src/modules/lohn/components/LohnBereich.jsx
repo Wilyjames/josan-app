@@ -128,9 +128,28 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   const [open, setOpen] = useState({});
   const mi = monate.indexOf(mk);
 
+  // n°63 (jours) + n°224 (argent) : les catégories du mois par Mitarbeiter —
+  // MÊME source que le Nachweis (kategorienAusDaten), construites UNE fois.
+  // Les puces comptent les jours, le moteur paie les heures : un seul pont.
+  // n°223 : la liste 🎌 (sd.zuschlaege.feiertage) et les Einsätze du mois
+  // voyagent avec — un férié chômé devient une journée, un férié travaillé non.
+  const vwQ = useQuery({ queryKey: ["verwaltung", "lohnsperre"], queryFn: () => verwaltungRepository.uebersicht() });
+  const antraegeQ = useQuery({ queryKey: ["antraege", "lohn"], queryFn: () => sGet("state:antraege", []) });
+  const kategorienJeMa = useMemo(() => {
+    const map = new Map();
+    const antraege = antraegeQ.data || [];
+    const schulungen = (vwQ.data && vwQ.data.schulungen) || [];
+    const feiertage = (sd.zuschlaege && sd.zuschlaege.feiertage) || [];
+    for (const ma of (sd.mitarbeiter || [])) {
+      const kats = kategorienAusDaten({ monat: mk, ma, antraege, schulungen, feiertage, einsaetze });
+      if (kats.length) map.set(ma.name, kats);
+    }
+    return map;
+  }, [antraegeQ.data, vwQ.data, sd, mk, einsaetze]);
+
   const res = useMemo(
-    () => berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: mk, statusMap }),
-    [einsaetze, sd, konfig, ist, mk, statusMap]
+    () => berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: mk, statusMap, kategorienJeMa }),
+    [einsaetze, sd, konfig, ist, mk, statusMap, kategorienJeMa]
   );
 
   // P8 : l'état du mois — ce qui reste ouvert avant de pouvoir le fermer.
@@ -200,23 +219,17 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
 
   // Cahier §12 (Bloc 4.5) : un document bloquant gèle AUSSI la libération du
   // salaire — la ligne du MA le dit en rouge, avec le nom du document.
-  const vwQ = useQuery({ queryKey: ["verwaltung", "lohnsperre"], queryFn: () => verwaltungRepository.uebersicht() });
-  // n°63 (04.08) : « krank , urlaub..tout doit remonter egalement dans les
-  // lohns » — MÊME source que le Nachweis (kategorienAusDaten : Anträge
-  // genehmigt + Schulungen→UP), jamais un deuxième calcul divergent.
-  const antraegeQ = useQuery({ queryKey: ["antraege", "lohn"], queryFn: () => sGet("state:antraege", []) });
+  // (vwQ est déclaré plus haut : il nourrit aussi les catégories du mois.)
+  // Les puces (jours par statut, n°63) dérivent du MÊME pont que l'argent.
   const katsJeMa = useMemo(() => {
     const map = new Map();
-    const antraege = antraegeQ.data || [];
-    const schulungen = (vwQ.data && vwQ.data.schulungen) || [];
-    for (const ma of (sd.mitarbeiter || [])) {
-      const z = { Krank: 0, Urlaub: 0, UP: 0 };
-      for (const k of kategorienAusDaten({ monat: mk, ma, antraege, schulungen }))
-        if (z[k.kuerzel] != null) z[k.kuerzel] += 1;
-      if (z.Krank || z.Urlaub || z.UP) map.set(ma.name, z);
+    for (const [name, kats] of kategorienJeMa) {
+      const z = { Krank: 0, Urlaub: 0, UP: 0, Feiertag: 0 };
+      for (const k of kats) if (z[k.kuerzel] != null) z[k.kuerzel] += 1;
+      if (z.Krank || z.Urlaub || z.UP || z.Feiertag) map.set(name, z);
     }
     return map;
-  }, [antraegeQ.data, vwQ.data, sd, mk]);
+  }, [kategorienJeMa]);
   const lohnSperren = useMemo(() => {
     const vw = vwQ.data;
     if (!vw) return new Map();
@@ -231,8 +244,10 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // --- Modèle commun PDF + Excel premium (gabarit navy/or, §11/§24) ---
   // n°113 : le gabarit porte les deux montants. Il est commun au PDF et à
   // l'Excel — les deux gagnent la colonne du même geste.
-  const lohnKopf = [tt("Mitarbeiter"), tt("Einsätze"), tt("Netto-Std"), tt("Grundlohn"), tt("Zuschläge"), tt("Brutto"),
-    tt("Abzüge"), tt("Auszahlung €")];
+  // n°224 : la colonne « Abw. bez. » (catégories payées, Grundlohn nu) —
+  // sans elle, Grundlohn + Zuschläge n'expliquait plus le Brutto exporté.
+  const lohnKopf = [tt("Mitarbeiter"), tt("Einsätze"), tt("Netto-Std"), tt("Grundlohn"), tt("Zuschläge"),
+    tt("Abw. bez."), tt("Brutto"), tt("Abzüge"), tt("Auszahlung €")];
   const brutto = (A) => (A.bruttoGerundet != null ? A.bruttoGerundet : A.brutto);
   const pdf = async () => {
     try {
@@ -248,12 +263,13 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
           ]),
           tabelleBlock({
             titel: tt("LOHN-MONAT — AUTOMATISCH"),
-            kopf: lohnKopf, ausrichtung: ["l", "r", "r", "r", "r", "r", "r", "r"],
+            kopf: lohnKopf, ausrichtung: ["l", "r", "r", "r", "r", "r", "r", "r", "r"],
             zeilen: resA.rows.map((A) => [A.name, A.count, exStundenDez(A.netMin),
-              exEuro(A.grund), exEuro(A.zuschlagSum), exEuro(brutto(A)),
+              exEuro(A.grund), exEuro(A.zuschlagSum), exEuro(A.katBetrag || 0), exEuro(brutto(A)),
               A.abzuege ? "−" + exEuro(A.abzuege) : "–", exEuro(A.auszahlung)]),
             summe: [tt("Summe"), resA.summe.count, exStundenDez(resA.summe.netMin),
               exEuro(resA.summe.grund), exEuro(resA.summe.zuschlagSum),
+              exEuro(resA.summe.katBetrag || 0),
               exEuro(resA.summe.bruttoGerundet != null ? resA.summe.bruttoGerundet : resA.summe.brutto),
               resA.summe.abzuege ? "−" + exEuro(resA.summe.abzuege) : "–",
               exEuro(resA.summe.auszahlung)],
@@ -272,12 +288,12 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
         titel: tt("Lohn-Monat"), untertitel: monthLabel(mk), dateiname: dateiName("Lohn", "xlsx", mk),
         blaetter: [{
           name: tt("Lohn"), titel: tt("Lohn-Monat"), untertitel: monthLabel(mk),
-          kopf: lohnKopf, format: ["text", "int", "num2", "euro", "euro", "euro", "euro", "euro"],
-          breiten: [28, 10, 12, 14, 14, 14, 14, 16],
+          kopf: lohnKopf, format: ["text", "int", "num2", "euro", "euro", "euro", "euro", "euro", "euro"],
+          breiten: [28, 10, 12, 14, 14, 14, 14, 14, 16],
           zeilen: resA.rows.map((A) => [A.name, A.count, +(A.netMin / 60).toFixed(2), A.grund, A.zuschlagSum,
-            brutto(A), -A.abzuege, A.auszahlung]),
+            A.katBetrag || 0, brutto(A), -A.abzuege, A.auszahlung]),
           summe: [tt("Summe"), resA.summe.count, +(resA.summe.netMin / 60).toFixed(2),
-            resA.summe.grund, resA.summe.zuschlagSum,
+            resA.summe.grund, resA.summe.zuschlagSum, resA.summe.katBetrag || 0,
             resA.summe.bruttoGerundet != null ? resA.summe.bruttoGerundet : resA.summe.brutto,
             -resA.summe.abzuege, resA.summe.auszahlung],
         }],
@@ -314,6 +330,8 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
             {tt("Grundlohn = Netto-Stunden × Stundensatz je Funktion · Zuschläge nach den Regeln (Reiter Konditionen). Storniert & Ausfall (unbezahlt/offen) zählen nicht · Ausfall (bezahlt) = Grundlohn")}
             {" "}{konfig.ausfallBezahltZuschlaege ? tt("inkl. Zuschläge.") : tt("ohne Zuschläge.")}
             {konfig.nurBestaetigt ? " " + tt("Es zählen nur bestätigte Stunden (grün).") : ""}
+            {/* n°224 : le Brutto porte aussi les absences payées — l'écran le dit. */}
+            {" "}{tt("Bezahlte Abwesenheiten (Urlaub, Krank, UP, Feiertag) zählen im Brutto — nackter Grundlohn, ohne Zuschläge.")}
           </div>
           {lohnSperren.size > 0 &&
             <div className="hint" style={{ color: "#C0392B", fontWeight: 600 }}>
@@ -380,6 +398,11 @@ function FragmentRow({ A, offen, onToggle, kats }) {
           {kats && kats.Krank > 0 && <span className="wchip red" style={{ marginLeft: 6 }}>🤒 {kats.Krank} {tt("Krank")}</span>}
           {kats && kats.Urlaub > 0 && <span className="wchip blue" style={{ marginLeft: 6 }}>🏖 {kats.Urlaub} {tt("Urlaub")}</span>}
           {kats && kats.UP > 0 && <span className="wchip" style={{ marginLeft: 6 }}>🎓 {kats.UP} {tt("UP")}</span>}
+          {/* n°223 : le férié chômé est enfin une journée — il se montre ici. */}
+          {kats && kats.Feiertag > 0 && <span className="wchip amber" style={{ marginLeft: 6 }}>🎌 {kats.Feiertag} {tt("Feiertag")}</span>}
+          {/* n°224 : l'argent des catégories payées, nommé à côté des jours —
+              c'est lui qui explique l'écart entre Grundlohn et Brutto. */}
+          {A.katBetrag > 0 && <span className="wchip" style={{ marginLeft: 6 }}>{tt("Abw. bez.")} {eur(A.katBetrag)}</span>}
         </td>
         <td className="r">{A.count}</td>
         <td className="r tnum">{fmtH(A.netMin)}</td>
@@ -505,8 +528,10 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
         sGet("state:antraege", []), sGet("state:verwaltung", {}),
         sGet("state:nachweis", {}), bueroRepository.liste(),
       ]);
+      // n°223 : la Vorlage-Serie voit aussi les fériés — mêmes sources que l'écran.
       const kategorienVon = (m) => kategorienAusDaten({ monat: m, ma, antraege,
-        schulungen: (verwaltung && verwaltung.schulungen) || [], buero });
+        schulungen: (verwaltung && verwaltung.schulungen) || [], buero,
+        feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze });
       const ns = nachweisReihe({ name, sd, einsaetze, kategorienVon, merk, maId: ma.id, monate });
       const { nachweisVerlaufPdfErzeugen } = await import("../nachweisPdf.js");
       await nachweisVerlaufPdfErzeugen(ns);

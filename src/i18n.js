@@ -157,7 +157,7 @@ I18N.fr={
 "Zugänge der Disposition: neue Rolle per E-Mail einladen, die Rolle eines bestehenden Zugangs ändern, Passwort zurücksetzen oder Zugang deaktivieren. Zugang nur auf Einladung — niemand kann sich selbst registrieren.":"Accès du dispatching : inviter un nouveau rôle par e-mail, modifier le rôle d'un accès existant, réinitialiser le mot de passe ou désactiver un accès. Accès uniquement sur invitation — personne ne peut s'inscrire soi-même.",
 "Zurück zur Liste":"Retour à la liste",
 
-"+ Ausgabe":"+ Dépense","+ Feiertag":"+ Jour férié","+ Pauschale":"+ Forfait","+ Rechnung":"+ Facture","+ Woche":"+ Semaine",
+"+ Ausgabe":"+ Dépense","+ Feiertag":"+ Jour férié","Abw. bez.":"Abs. payées","Bezahlte Abwesenheiten (Urlaub, Krank, UP, Feiertag) zählen im Brutto — nackter Grundlohn, ohne Zuschläge.":"Les absences payées (congés, maladie, UP, jour férié) comptent dans le brut — au taux de base nu, sans majorations.","+ Pauschale":"+ Forfait","+ Rechnung":"+ Facture","+ Woche":"+ Semaine",
 "+ Mitarbeiter":"+ Collaborateur","0 = aus":"0 = désactivé","4-stellig":"4 chiffres","A-Nr.":"N° A","A-Nummer":"Numéro A",
 "A-Nummer/Baustelle & Betrag angeben":"Indiquer n° A/chantier & montant",
 "ABGELEGTE ABRECHNUNGEN":"FICHES DE PAIE ARCHIVÉES","ABWEICHUNGS-RADAR":"RADAR DES ÉCARTS",
@@ -642,7 +642,7 @@ I18N.en={
 "Zugänge der Disposition: neue Rolle per E-Mail einladen, die Rolle eines bestehenden Zugangs ändern, Passwort zurücksetzen oder Zugang deaktivieren. Zugang nur auf Einladung — niemand kann sich selbst registrieren.":"Dispatch accounts: invite a new role by email, change the role of an existing account, reset a password or deactivate an account. Access by invitation only — nobody can register themselves.",
 "Zurück zur Liste":"Back to the list",
 
-"+ Ausgabe":"+ Expense","+ Feiertag":"+ Holiday","+ Pauschale":"+ Flat rate","+ Rechnung":"+ Invoice","+ Woche":"+ Week","+ Mitarbeiter":"+ Employee",
+"+ Ausgabe":"+ Expense","+ Feiertag":"+ Holiday","Abw. bez.":"Paid abs.","Bezahlte Abwesenheiten (Urlaub, Krank, UP, Feiertag) zählen im Brutto — nackter Grundlohn, ohne Zuschläge.":"Paid absences (vacation, sick, UP, public holiday) count in gross pay — at the bare base rate, without bonuses.","+ Pauschale":"+ Flat rate","+ Rechnung":"+ Invoice","+ Woche":"+ Week","+ Mitarbeiter":"+ Employee",
 "0 = aus":"0 = off","4-stellig":"4 digits","A-Nr.":"A-no.","A-Nummer":"A-number","A-Nummer/Baustelle & Betrag angeben":"Enter A-number/site & amount",
 "ABGELEGTE ABRECHNUNGEN":"ARCHIVED PAYSLIPS","ABWEICHUNGS-RADAR":"DEVIATION RADAR","ALLE EINSÄTZE PRO TAG (ABGERECHNET ALS)":"ALL SHIFTS PER DAY (BILLED AS)",
 "ALLE OFFENEN FORDERUNGEN":"ALL OPEN RECEIVABLES","AU-Dateien":"Sick notes (AU)","AU-Dateien freigegeben":"AU files released",
@@ -1093,7 +1093,7 @@ I18N.tr={
 "Zugänge der Disposition: neue Rolle per E-Mail einladen, die Rolle eines bestehenden Zugangs ändern, Passwort zurücksetzen oder Zugang deaktivieren. Zugang nur auf Einladung — niemand kann sich selbst registrieren.":"Sevkiyatın erişimleri: yeni rolü e-posta ile davet et, mevcut bir erişimin rolünü değiştir, şifreyi sıfırla veya erişimi devre dışı bırak. Erişim yalnızca davetle — kimse kendini kaydedemez.",
 "Zurück zur Liste":"Listeye dön",
 
-"+ Ausgabe":"+ Gider","+ Feiertag":"+ Tatil günü","+ Pauschale":"+ Götürü","+ Rechnung":"+ Fatura","+ Woche":"+ Hafta","+ Mitarbeiter":"+ Çalışan",
+"+ Ausgabe":"+ Gider","+ Feiertag":"+ Tatil günü","Abw. bez.":"Ücretli dev.","Bezahlte Abwesenheiten (Urlaub, Krank, UP, Feiertag) zählen im Brutto — nackter Grundlohn, ohne Zuschläge.":"Ücretli devamsızlıklar (izin, hastalık, UP, resmi tatil) brüte sayılır — çıplak taban ücretle, zamsız.","+ Pauschale":"+ Götürü","+ Rechnung":"+ Fatura","+ Woche":"+ Hafta","+ Mitarbeiter":"+ Çalışan",
 "4-stellig":"4 haneli","A-Nr.":"A-No","A-Nummer":"A-Numarası","Abgelehnt":"Reddedildi","Ablehnen":"Reddet","Abmelden":"Çıkış","Administrator":"Yönetici",
 "Aktiv":"Aktif","Alle":"Tümü","Alles Gute zum Geburtstag":"Doğum günün kutlu olsun","Allgemein":"Genel","Anmelden":"Giriş yap","Anträge":"Talepler",
 "Art":"Tür","Baustelle":"Şantiye","Baustellen":"Şantiyeler","Bericht":"Rapor","Bestätigen":"Onayla","Betrag €":"Tutar €","Bis":"Bitiş","Chat":"Sohbet",
@@ -1452,7 +1452,7 @@ I18N.pl={
 "Zugänge der Disposition: neue Rolle per E-Mail einladen, die Rolle eines bestehenden Zugangs ändern, Passwort zurücksetzen oder Zugang deaktivieren. Zugang nur auf Einladung — niemand kann sich selbst registrieren.":"Dostępy dyspozycji: zaproś nową rolę przez e-mail, zmień rolę istniejącego dostępu, zresetuj hasło lub dezaktywuj dostęp. Dostęp tylko na zaproszenie — nikt nie może zarejestrować się samodzielnie.",
 "Zurück zur Liste":"Powrót do listy",
 
-"+ Ausgabe":"+ Wydatek","+ Feiertag":"+ Święto","+ Pauschale":"+ Ryczałt","+ Rechnung":"+ Faktura","+ Woche":"+ Tydzień","+ Mitarbeiter":"+ Pracownik",
+"+ Ausgabe":"+ Wydatek","+ Feiertag":"+ Święto","Abw. bez.":"Nieob. płatne","Bezahlte Abwesenheiten (Urlaub, Krank, UP, Feiertag) zählen im Brutto — nackter Grundlohn, ohne Zuschläge.":"Płatne nieobecności (urlop, choroba, UP, święto) liczą się do brutto — po nagiej stawce podstawowej, bez dodatków.","+ Pauschale":"+ Ryczałt","+ Rechnung":"+ Faktura","+ Woche":"+ Tydzień","+ Mitarbeiter":"+ Pracownik",
 "4-stellig":"4 cyfry","A-Nummer":"Numer A","Abgelehnt":"Odrzucono","Ablehnen":"Odrzuć","Abmelden":"Wyloguj","Administrator":"Administrator",
 "Aktiv":"Aktywny","Alle":"Wszystkie","Alles Gute zum Geburtstag":"Wszystkiego najlepszego z okazji urodzin","Allgemein":"Ogólne","Anmelden":"Zaloguj",
 "Anträge":"Wnioski","Art":"Rodzaj","Baustelle":"Budowa","Baustellen":"Budowy","Bericht":"Raport","Bestätigen":"Potwierdź","Betrag €":"Kwota €","Bis":"Do",
@@ -1811,7 +1811,7 @@ I18N.ro={
 "Zugänge der Disposition: neue Rolle per E-Mail einladen, die Rolle eines bestehenden Zugangs ändern, Passwort zurücksetzen oder Zugang deaktivieren. Zugang nur auf Einladung — niemand kann sich selbst registrieren.":"Accesele dispeceratului: invită un rol nou prin e-mail, schimbă rolul unui acces existent, resetează parola sau dezactivează accesul. Acces doar pe bază de invitație — nimeni nu se poate înregistra singur.",
 "Zurück zur Liste":"Înapoi la listă",
 
-"+ Ausgabe":"+ Cheltuială","+ Feiertag":"+ Sărbătoare","+ Pauschale":"+ Forfetar","+ Rechnung":"+ Factură","+ Woche":"+ Săptămână","+ Mitarbeiter":"+ Angajat",
+"+ Ausgabe":"+ Cheltuială","+ Feiertag":"+ Sărbătoare","Abw. bez.":"Abs. plătite","Bezahlte Abwesenheiten (Urlaub, Krank, UP, Feiertag) zählen im Brutto — nackter Grundlohn, ohne Zuschläge.":"Absențele plătite (concediu, boală, UP, sărbătoare) intră în brut — la tariful de bază simplu, fără sporuri.","+ Pauschale":"+ Forfetar","+ Rechnung":"+ Factură","+ Woche":"+ Săptămână","+ Mitarbeiter":"+ Angajat",
 "4-stellig":"4 cifre","A-Nummer":"Număr A","Abgelehnt":"Respins","Ablehnen":"Respinge","Abmelden":"Deconectare","Administrator":"Administrator",
 "Aktiv":"Activ","Alle":"Toate","Alles Gute zum Geburtstag":"La mulți ani","Allgemein":"General","Anmelden":"Conectare","Anträge":"Cereri","Art":"Tip",
 "Baustelle":"Șantier","Baustellen":"Șantiere","Bericht":"Raport","Bestätigen":"Confirmă","Betrag €":"Sumă €","Bis":"Până la","Chat":"Chat","Cockpit":"Cockpit",

@@ -38,7 +38,7 @@ import MaSearch from "../components/MaSearch.jsx";
 import { faul } from "../components/FaulerBildschirm.jsx";
 import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataUrl } from "../lib/files.js";
 import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, DISPO_ALLOW, startAnsicht, darfSchreiben, DARF_RECHTE_AENDERN, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe } from "../lib/roles.js";
-import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, normSd, isSakraFn, netMinutes, maByName, rateFor, zusatzFuer } from "../lib/lohn.js";
+import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, normSd, isSakraFn, netMinutes, maByName, rateFor, zusatzFuer, kategorienLohn } from "../lib/lohn.js";
 // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
 // dans son module, lisible par un test sans DOM.
 import { mitarbeiterEntfernen } from "../lib/stammdaten.js";
@@ -95,7 +95,8 @@ import AdressenErfassen from "../modules/einsatzsteuerung/components/AdressenErf
 import { saatSichtbar } from "../modules/einsatzsteuerung/saat.js";
 import { seedeDemoFahrgemeinschaft } from "../modules/fahrgemeinschaft/repository.js";
 import { seedeDemoBuero } from "../modules/lohn/buero.js";
-import { vmaRegel } from "../modules/lohn/nachweis.js";
+import { vmaRegel, kategorienAusDaten } from "../modules/lohn/nachweis.js";
+import { KATEGORIE_LOHNART } from "../modules/lohn/logic.js";
 import { kostenJeKopf } from "../modules/unterkunft/logic.js";
 import { seedeDemoLnKlaerung } from "../modules/ln/klaerung.js";
 import { seedeDemoStatistik } from "../modules/statistik/index.js";
@@ -6582,7 +6583,7 @@ function printLohnabrechnung(data,sd,name,mk,ist,sagen){
   const w=window.open("","_blank");if(!w){dire(tt("Bitte Pop-ups erlauben, um die PDF zu erzeugen."));return;}
   w.document.write(html);w.document.close();setTimeout(()=>{try{w.focus();w.print();}catch{}},400);
 }
-function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist}){
+function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist,antraege}){
   // §10 : « Son salaire ne doit pas non plus pouvoir être libéré ou payé tant
   // que la Verwaltung n'a pas validé la situation. » (voir JOSAN-P1-047)
   const vwLohn=useVerwaltung();
@@ -6637,7 +6638,20 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
       A.count++;A.net+=L.net;A.grund+=L.grund;A.zu+=L.zu.sum;A.brutto+=L.total;
       if(!L.rate)A.noRate++;
       A.rows.push({...e,L});});
-    return m;},[list,sd,ist]);
+    // n°224 (TEST 45) : les catégories PAYÉES (UP/Krank/Urlaub/Feiertag) entrent
+    // AUSSI ici — même pont (kategorienAusDaten) et même moteur (kategorienLohn)
+    // que le module et le Nachweis. Sans elles, cet écran et son DATEV disaient
+    // 135,00 € pendant que le Stundenzettel du même mois payait 999,00 €.
+    for(const ma of sd.mitarbeiter||[]){
+      const kats=kategorienAusDaten({monat:mk,ma,antraege:antraege||[],
+        schulungen:(vwLohn&&vwLohn.schulungen)||[],
+        feiertage:(sd.zuschlaege&&sd.zuschlaege.feiertage)||[],einsaetze:all});
+      if(!kats.length)continue;
+      const kl=kategorienLohn(sd,ma,kats);
+      if(!kl.stunden&&!Object.keys(kl.je).length)continue;
+      const A=m[ma.name]=m[ma.name]||{count:0,net:0,grund:0,zu:0,brutto:0,noRate:0,rows:[]};
+      A.katStunden=kl.stunden;A.katBetrag=kl.betrag;A.katJe=kl.je;A.brutto+=kl.betrag;}
+    return m;},[list,sd,ist,antraege,vwLohn,mk,all]);
   const tot=Object.values(rows).reduce((s,v)=>({net:s.net+v.net,grund:s.grund+v.grund,zu:s.zu+v.zu,brutto:s.brutto+v.brutto,count:s.count+v.count}),{net:0,grund:0,zu:0,brutto:0,count:0});
   const abM=lohnAb[mk]||{};
   const toggleAb=(name)=>{const id=maByName(sd,name)?.id||name;
@@ -6664,10 +6678,12 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
     // ses exports d'origine et produit le MÊME nom de fichier : le
     // Steuerberater pouvait recevoir deux fichiers homonymes, l'un avec la
     // classe d'imposition, l'autre sans — sans moyen de les distinguer.
-    let out="Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;Brutto;Abgerechnet\n";
+    // n°224 : même colonne AbwesenheitBezahlt que le CSV du module — sans elle,
+    // Grundlohn + Zuschlaege n'expliquait plus le Brutto.
+    let out="Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;Brutto;Abgerechnet\n";
     Object.entries(rows).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([n,v])=>{
       const ma=maByName(sd,n);const id=(ma&&ma.id)||n;
-      out+=[esc(n),esc((ma&&ma.steuerklasse)||""),v.count,(v.net/60).toFixed(2),v.grund.toFixed(2),v.zu.toFixed(2),v.brutto.toFixed(2),abM[id]?"ja":"nein"].join(";")+"\n";});
+      out+=[esc(n),esc((ma&&ma.steuerklasse)||""),v.count,(v.net/60).toFixed(2),v.grund.toFixed(2),v.zu.toFixed(2),(v.katBetrag||0).toFixed(2),v.brutto.toFixed(2),abM[id]?"ja":"nein"].join(";")+"\n";});
     downloadText(`Josan_Lohn_${mk}.csv`,out,"text/csv");toast(tt("Lohn-CSV exportiert"));};
   const datev=()=>{const esc=(x)=>String(x??"").replace(/[;\n"]/g," ").trim();
     const laMap={};let laNext=8100;const laFor=(nm)=>{if(!laMap[nm])laMap[nm]=laNext++;return laMap[nm];};
@@ -6681,6 +6697,11 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
       // colonnes de la MEME ligne qui ne se recoupaient plus.
       v.rows.forEach(r=>{hSum+=r.L.net;(r.L.zu.list||[]).forEach(z=>{zAgg[z.name]=zAgg[z.name]||{h:0,eur:0};zAgg[z.name].h+=z.h;zAgg[z.name].eur+=z.eur;});});
       out+=[esc(pnr),esc(n),stkl,mk,1000,"Grundlohn",(hSum/60).toFixed(2),v.grund.toFixed(2)].join(";")+"\n";
+      // n°224 : les catégories payées sortent AUSSI par cette porte — mêmes
+      // Lohnarten stables (1001..1004) que le DATEV du module, pas de ligne à 0 €.
+      Object.entries(v.katJe||{}).forEach(([kid,k])=>{
+        if(!KATEGORIE_LOHNART[kid]||!(k&&k.summe>0))return;
+        out+=[esc(pnr),esc(n),stkl,mk,KATEGORIE_LOHNART[kid],esc(k.kuerzel),k.stunden.toFixed(2),k.summe.toFixed(2)].join(";")+"\n";});
       Object.entries(zAgg).forEach(([zn,zv])=>{out+=[esc(pnr),esc(n),stkl,mk,laFor(zn),esc(zn),zv.h.toFixed(2),zv.eur.toFixed(2)].join(";")+"\n";});});
     downloadText("Josan_DATEV_Lohn_"+mk+".csv",out,"text/csv");toast(tt("DATEV-Export erstellt"));};
   // MA-Verlauf: Wochen + Monat des gewählten MA
@@ -6720,7 +6741,10 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
           const id=maByName(sd,n)?.id||n;
           return(<React.Fragment key={n}>
           <tr className="lm-row" onClick={()=>setOpen({...open,[n]:!open[n]})}>
-            <td className="b">{n}{v.noRate>0&&<span className="wchip amber" style={{marginLeft:8}}>{v.noRate}{tt("× ohne Satz")}</span>}</td>
+            <td className="b">{n}{v.noRate>0&&<span className="wchip amber" style={{marginLeft:8}}>{v.noRate}{tt("× ohne Satz")}</span>}
+              {/* n°224 : l'argent des absences payées est nommé — il explique
+                  l'écart entre Grundlohn et Brutto de la même ligne. */}
+              {v.katBetrag>0&&<span className="wchip" style={{marginLeft:6}}>{tt("Abw. bez.")} {euro(v.katBetrag)}</span>}</td>
             <td className="r">{v.count}</td><td className="r pet">{fmtH(v.net)}</td>
             <td className="r">{euro(v.grund)}</td><td className="r">{v.zu?euro(v.zu):"–"}</td>
             <td className="r b">{euro(v.brutto)}</td>

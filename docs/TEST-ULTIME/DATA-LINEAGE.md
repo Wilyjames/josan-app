@@ -10,3 +10,6 @@ Exemples de faits à enregistrer lorsqu'ils sont rencontrés :
 heures réelles, coût Kraftstoff, solde Urlaub, stock, coût Unterkunft, budget Projekt, Notation, statut Schicht.
 
 Ne pas pré-remplir la source autoritaire par supposition : la prouver depuis Wortlaut ou le chemin réel de l'application.
+
+| « heures de catégorie payées × taux » (UP/Krank/Urlaub/Feiertag) | `lib/lohn.js#kategorienLohn` (n224) | grille n°104 `sd.absenzRegeln` + catalogue `ZEIT_KATEGORIEN` + `sd.loehne[ma].std` | `nachweisMonat` (Lohnkosten/Grundlohn) · `berechneLohnMonat` (rows/brutto) · `datevZeilen`+`csvMonat` (module) · legacy LohnMonatView rows/CSV/DATEV | double moteur SUPPRIMÉ le 17.08 (le Nachweis calculait seul) ; RESTE n225 : Verlauf module+legacy ne lisent pas encore l'autorité |
+| « journées Feiertag d'un mois » | `nachweis.js#kategorienAusDaten` (n223) | liste 🎌 `sd.zuschlaege.feiertage` (Werktage, sauf jour travaillé) | Nachweis, Lohn-Monat, DATEV, AZK-Ist | à ne pas confondre avec le Zuschlag FZ (heures TRAVAILLÉES un férié) — deux faits, deux moteurs, documentés |

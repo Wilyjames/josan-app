@@ -1,0 +1,116 @@
+// ============================================================
+//  TEST 45 · DÉFAUT n°223 — LE FEIERTAG N'AVAIT AUCUN ÉCRIVAIN.
+//
+//  Mesuré en production le 17.08.2026 (T14-MA-B, 2026-08, build
+//  index-ByWO_mDG.js) : 2026-08-11 posé dans la liste 🎌 FEIERTAGE (10
+//  dates), Vertrag Vollzeit, grille n°104 Feiertag cochée, Std 18 — et le
+//  Nachweis ne bouge pas : pas de ligne 11.08, damier FEIERTAG « — »,
+//  Grundlohn inchangé (55,5 h / 999,00 €). La liste ne nourrissait que le
+//  ZUSCHLAG des heures travaillées un férié ; le férié CHÔMÉ ne devenait
+//  jamais une journée. Famille (iii) : un déclencheur manquant.
+//
+//  SOLL — Wortlaut n°104 (grille Vertragsart × catégorie, « Feiertag »
+//  payé pour tous par défaut), gabarit Vorlage_Nachweis (damier
+//  Krank/Urlaub/Feiertag/UP, ligne « Feiertag — heures × Grundlohn NU »),
+//  n°98. Priorité du jour : EFZG §4(2) — malade un férié, la paie suit le
+//  férié ; BUrlG §3(2) — un férié pendant les congés n'est pas un jour
+//  d'Urlaub. Le férié TRAVAILLÉ (Einsatz comptant) ne reçoit PAS de
+//  journée en plus : ses heures réelles + FZ le paient déjà (règle n°111,
+//  un jour ne se paie qu'une fois).
+// ============================================================
+import { describe, it, expect } from "vitest";
+import { kategorienAusDaten, einsatzTageVon, einTagEineKategorie, KATEGORIE_VORRANG, nachweisMonat } from "../nachweis.js";
+
+const MA = { id: "ma1", name: "P-T45-MA" };
+
+describe("n223 UNIT — la liste 🎌 écrit enfin ses journées", () => {
+  it("un férié en semaine du mois devient une journée Feiertag de 8 h", () => {
+    const out = kategorienAusDaten({ monat: "2026-08", ma: MA, feiertage: ["2026-08-11"] });
+    expect(out).toEqual([{ datum: "2026-08-11", kuerzel: "Feiertag", stunden: 8 }]);
+  });
+
+  it("week-end et hors mois : aucune journée (15.08=Sa, 16.08=So, 25.12 ailleurs)", () => {
+    const out = kategorienAusDaten({ monat: "2026-08", ma: MA,
+      feiertage: ["2026-08-15", "2026-08-16", "2026-12-25"] });
+    expect(out).toEqual([]);
+  });
+
+  it("un férié TRAVAILLÉ ne double pas la paie : pas de journée en plus", () => {
+    const einsaetze = [{ name: MA.name, date: new Date("2026-08-11T00:00:00"), wirk: { zaehlt: true } }];
+    const out = kategorienAusDaten({ monat: "2026-08", ma: MA, feiertage: ["2026-08-11"], einsaetze });
+    expect(out).toEqual([]);
+  });
+
+  it("un Einsatz qui ne compte pas (storniert) ne vaut pas « travaillé »", () => {
+    const einsaetze = [{ name: MA.name, date: new Date("2026-08-11T00:00:00"), wirk: { zaehlt: false } }];
+    const out = kategorienAusDaten({ monat: "2026-08", ma: MA, feiertage: ["2026-08-11"], einsaetze });
+    expect(out.map((k) => k.kuerzel)).toEqual(["Feiertag"]);
+  });
+
+  it("einsatzTageVon ne compte que CE Mitarbeiter, CE mois, ce qui compte", () => {
+    const tage = einsatzTageVon([
+      { name: MA.name, date: new Date("2026-08-11T00:00:00"), wirk: { zaehlt: true } },
+      { name: "quelqu'un d'autre", date: new Date("2026-08-12T00:00:00"), wirk: { zaehlt: true } },
+      { name: MA.name, date: new Date("2026-07-13T00:00:00"), wirk: { zaehlt: true } },
+    ], MA.name, "2026-08");
+    expect([...tage]).toEqual(["2026-08-11"]);
+  });
+});
+
+describe("n223 — la place du férié dans la priorité (EFZG §4(2) / BUrlG §3(2))", () => {
+  it("Feiertag pendant l'Urlaub : le férié garde le jour, l'évincé est nommé", () => {
+    const out = einTagEineKategorie([
+      { datum: "2026-08-11", kuerzel: "Urlaub", stunden: 8 },
+      { datum: "2026-08-11", kuerzel: "Feiertag", stunden: 8 },
+    ]);
+    expect(out).toHaveLength(1);
+    expect(out[0].kuerzel).toBe("Feiertag");
+    expect(out[0].verdraengt).toBe("Urlaub");
+  });
+
+  it("malade un férié : la paie suit le férié (EFZG), le Krank est nommé", () => {
+    const out = einTagEineKategorie([
+      { datum: "2026-08-11", kuerzel: "Krank", stunden: 8 },
+      { datum: "2026-08-11", kuerzel: "Feiertag", stunden: 8 },
+    ]);
+    expect(out[0].kuerzel).toBe("Feiertag");
+    expect(out[0].verdraengt).toBe("Krank");
+  });
+
+  it("Büro validé bat le férié — un fait constaté prime sur le calendrier", () => {
+    const out = einTagEineKategorie([
+      { datum: "2026-08-11", kuerzel: "Feiertag", stunden: 8 },
+      { datum: "2026-08-11", kuerzel: "Büro", stunden: 6 },
+    ]);
+    expect(out[0].kuerzel).toBe("Büro");
+    expect(out[0].verdraengt).toBe("Feiertag");
+  });
+
+  it("l'ordre exporté se relit d'un bloc", () => {
+    expect(KATEGORIE_VORRANG).toEqual(["Büro", "Feiertag", "Krank", "UP", "Urlaub"]);
+  });
+});
+
+describe("n223 KETTE — des vraies sources jusqu'au vrai document", () => {
+  const sd = { mitarbeiter: [{ ...MA }], loehne: { ma1: { std: 18 } } };
+
+  it("amont Antrag/Schulung/liste 🎌 → pont → aval nachweisMonat : damier, ligne, argent", () => {
+    // AMONT : les trois vraies sources traversent le même pont que l'écran.
+    const kats = kategorienAusDaten({
+      monat: "2026-08", ma: MA,
+      antraege: [{ status: "genehmigt", name: MA.name, typ: "urlaub", von: "2026-08-24", bis: "2026-08-25" }],
+      schulungen: [{ mitarbeiterId: MA.id, von: "2026-08-12", bis: "2026-08-12" }],
+      feiertage: ["2026-08-11"],
+    });
+    expect(kats.map((k) => `${k.datum}:${k.kuerzel}`)).toEqual([
+      "2026-08-11:Feiertag", "2026-08-12:UP", "2026-08-24:Urlaub", "2026-08-25:Urlaub",
+    ]);
+    // AVAL : le VRAI générateur du Stundenzettel compte et paie la journée.
+    const n = nachweisMonat({ monat: "2026-08", name: MA.name, sd, einsaetze: [], kategorien: kats });
+    expect(n.zaehler.kategorien.feiertag).toBe(8);
+    expect(n.lohnkosten.kategorien.feiertag).toMatchObject({ stunden: 8, bezahlt: true, satz: 18, summe: 144 });
+    // 4 journées payées (Feiertag + UP + 2 Urlaub) × 8 h × 18 € — pas un euro de plus.
+    expect(n.lohnkosten.grundlohn.summe).toBe(4 * 8 * 18);
+    expect(n.kontrollen.keinZusatzAufKategorien).toBe(true);
+  });
+});
