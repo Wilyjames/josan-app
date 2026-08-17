@@ -8979,3 +8979,78 @@ retourné — est un chantier à part entière, à instruire comme tel.
 **LE BANC TOMBE SANS LE CORRECTIF** : `9 échecs / 5 passés`, `14/14` après.
 Trois blocs : la règle du comptage et du seuil, les DEUX portes de refus, et
 une KETTE qui vérifie que l'escalade parle à la coordination — pas au salarié.
+
+---
+
+## TEST 34 · clause « escalade apres plusieurs refus » — **DEFAUT n211**
+
+### La mesure qui l etablit — DEUX refus, joues a l ecran
+
+Ecran `Leistungsnachweise` > `Klassisch`, KW 53, `Mi 30.12.26`
+(`28.12-03.01.27|0|2`), salarie `T4-MA-STORNO`.
+
+```
+refus 1  ->  motiv « P-TEST34 : Stundenzettel unleserlich, bitte neu einreichen »
+refus 2  ->  motiv « P-TEST34 refus n2 : Seiten fehlen, bitte vollstaendig einreichen »
+state:ln  ->  anzahlAblehnungen : ABSENT  (les DEUX fois)
+```
+
+Les deux motifs sont bien enregistres — donc les deux refus ont eu lieu par ce
+chemin. Le compteur, lui, n a jamais ete ecrit. Le seuil vaut **2**
+(`LN_ESKALATION_SCHWELLE`). L escalade Teamleiter etait donc hors d atteinte
+depuis cet ecran, **quel que soit le nombre de refus**.
+
+### CAUSE — famille (iii), un declencheur manquant
+
+Le module fait tout juste, et il dit pourquoi :
+
+> « Escalade : au-dela du seuil, ce n est plus une affaire entre deux
+> personnes — la coordination doit reprendre la main. »
+> (`managementRepository.js:181`)
+
+`anzahl = (rec.anzahlAblehnungen || 0) + 1` -> ecrit dans le rec ->
+`eskalation = anzahl >= LN_ESKALATION_SCHWELLE` -> notification
+`dispo:teamleiter` en priorite `kritisch`.
+
+La table hebdomadaire refusait sans jamais maintenir la condition. La regle
+existe et elle est juste ; le fait arrive ; rien ne l appelle.
+
+### BALAYAGE — les deux portes de refus
+
+| porte | avant | apres |
+|---|---|---|
+| bouton `ablehnen` | ne comptait pas | compte + escalade au seuil |
+| `<select>` -> `abgelehnt` | ne comptait pas | compte + escalade au seuil |
+
+Le `<select>` ne compte QUE quand il refuse : passer un LN a `geprueft` ne
+gonfle pas le compteur.
+
+**DECISION** : le seuil est IMPORTE du module, jamais recopie. Motif : il est
+decrit comme une decision d entreprise (`app_config`) — si elle change,
+l ecran doit suivre au lieu de resister.
+
+**DECISION** : meme destinataire, meme `typ`, meme `prioritaet` et surtout
+meme cle `ln-eskalation:<key>` que le module. Motif : sans la meme cle de
+deduplication, le Teamleiter recevrait DEUX alertes pour un seul Nachweis
+selon l ecran emprunte.
+
+### Banc `n211-le-refus-ne-se-comptait-pas.test.js` — 14 tests
+
+UNIT : le seuil est un entier >= 2 ; un 1er refus compte 1 et n escalade pas ;
+le compteur REPREND ou il en etait ; l escalade part AU seuil et ne redescend
+jamais ; les deux portes ecrivent le champ ; le `<select>` ne compte que sur
+refus ; une panne de notification ne fait pas echouer le refus.
+KETTE — AMONT : le destinataire, le type et la priorite sont lus DANS le
+module, pas recopies ; meme cle de deduplication. AVAL : le champ ecrit par le
+legacy est celui que le module relit — et un refus par chaque ecran atteint le
+seuil, ce qui est tout l interet d un compteur partage.
+
+### ⚠ UN ROUGE QUI N EN ETAIT PAS
+
+Suite `469 passed | 1 failed`. Le titre accusait
+`design.kontrast-kopfzeile`. L erreur reelle : `Test timed out in 5000ms`
+(5309 ms), avec `import 642 s` au compteur — machine saturee par un tick
+concurrent. **Rejoue seul : 3/3, exit 0.** Puis suite entiere sur machine
+calme : **470/470, 7421 tests, exit 0**.
+Le `testTimeout` n a PAS ete touche : elargir la porte pour la franchir, c est
+truquer la mesure, pas la reussir.
