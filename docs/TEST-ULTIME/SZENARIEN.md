@@ -10449,3 +10449,96 @@ donc pas un defaut ; je l ecris pour qui nettoiera les traductions mortes.
 **LECON** : avant d accuser un ecart entre la spec et l app, chercher si l app
 porte deja une decision ecrite — ici elle etait dans un commentaire, avec sa
 date et sa citation.
+
+### 6. RE-MESURE EN PRODUCTION — chunk `index-CapMDvOc.js`
+
+`DEPLOY_EXIT=0`, version `ea238d95`. Lint EXIT=0. Suite **`473 fichiers,
+7461 tests`, VITEST_EXIT=0** — verdicts lus dans les FICHIERS, jamais dans la
+notification (le fichier d exit s ecrit en `>>` : c est la DERNIERE ligne qui
+compte, la premiere est celle du tick d avant).
+
+Meme ecran, meme profil, 69 lignes :
+
+```
+AVANT   🏖 Alain Pierre Nguemnang    0  ·  0 · 0 ·  12
+APRES   🏖 Alain Pierre Nguemnang   12  ·  0 · 0 ·  12     title="aus Vertrag"
+                                     ^ 12 + 0 − 0 = 12, la ligne s additionne
+
+AVANT   🏖 T14-MA-B                  0  ·  5 · 0 ·  -5     (rouge)
+APRES   🏖 T14-MA-B                  —  ·  5 · 0 ·  —
+        title="Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen"
+```
+
+Compte sur les 69 lignes : **soldes negatifs restants = 0** (il y en avait).
+Colonne Verfall **inchangee**, `30.03.2026` partout — non-regression a l ecran
+sur la clause voisine.
+
+**CE QUE LE CORRECTIF REND VISIBLE, ET QUE JE N HABILLE PAS** : **67 lignes
+sur 69** affichent desormais « — » la ou elles affichaient `0`. Ce n est pas
+un effet de bord, c est le fait : **67 Mitarbeiter n ont aucune Vertragsart
+enregistree**, donc aucun droit aux conges derivable. L app le disait deja —
+elle le disait avec un `0`, qui se lit « zero jour » au lieu de « on ne sait
+pas ». C est une DONNEE MANQUANTE que le correctif met au jour ; elle
+appartient au TEST 38 (Dokumente & Scheine) et a la Verwaltung, pas a moi.
+Le `title` dit ou aller la combler.
+
+### 7. RESERVE ECRITE — le TROISIEME consommateur non re-mesure a l ecran
+
+`App.jsx` (ecran du Mitarbeiter : « Urlaubsanspruch » / « Resturlaub
+verfuegbar ») est corrige et **gele par le banc** (assertion de structure sur
+`restA.unbekannt ? "—"`), mais je ne l ai **pas** relu dans le navigateur : la
+vue ne s atteint que par `MITARBEITER-ANSICHT`, et l element de menu que j ai
+trouve est un GROUPE repliable (« › »), pas un lien — trois tentatives, aucune
+navigation. Je l ecris plutot que de faire passer une assertion de banc pour
+une mesure d ecran.
+**A PAYER AU PROCHAIN TICK** : deplier le groupe `MITARBEITER-ANSICHT`,
+choisir `T14-MA-B`, lire les deux lignes. C est un simple depliage — pas un
+obstacle.
+
+### 8. TEST 37 — **OUVERT**, ce qui reste
+
+| clause | etat |
+|---|---|
+| le solde | **PASS apres correctif** — n°215, re-mesure a l ecran |
+| le conge a cheval sur deux mois | PASS-JOUE (`a3a66ad`) |
+| le refus avec motif | **n°214 etabli** par un tick voisin (`c0a0f4d`), non converti |
+| la remise a zero au 30.03 | **PASS-JOUE** — 69/69 lignes, date tranchee par le Wortlaut |
+| un jour ne compte jamais deux fois | **NON JOUE** |
+
+### 9. COLLISION DE NUMEROS — la deuxieme
+
+`c0a0f4d` a pris **n°214** pour « un conge se refuse en un clic, sans un mot ».
+Ma capsule reservait ce numero au deep-link de l escalade LN. **Ce candidat
+devient n°216** ; le present defaut prend **n°215**. Verifie avant d ecrire :
+`find src -name "n21*.test.js"` ne rendait que 210 a 213.
+
+## ⛔ RETRACTATION (I14) — j ai declare coherente une ligne qui ne s additionne pas
+
+Au commit `a3a66ad` j ai ecrit, sur le tableau `URLAUB-VERWALTUNG` :
+
+> « `Rest = Anspruch(contrat 12) − genommen`, et le refus recredite. »
+> « Les comptes sans contrat affichent 0, ce qui est **coherent** avec "aus
+> dem Vertrag" : l app ne fabrique pas un droit qu aucun contrat ne donne. »
+
+**C ETAIT FAUX**, et le n215 d un tick parallele l a etabli :
+
+> « La colonne ANSPRUCH affichait la valeur brute pendant que REST derivait le
+> droit du contrat : **0 + 0 − 0 s affichait 12**. Et sans droit derivable, le
+> reste tombait en negatif — **sur l ecran du salarie lui-meme**. »
+
+J avais sous les yeux `T4-MA-STORNO 0 0 0 12` et `T14-MA-B 0 5 0 -5`. Une ligne
+dont les quatre colonnes ne s additionnent pas, et un solde NEGATIF montre a un
+salarie. Au lieu de mesurer, **j ai fabrique une explication** — « la colonne 1
+n est pas l anspruch effectif » — et je l ai ecrite comme un constat.
+
+**CE QUI M A TROMPE** : rien. Aucun piege d instrument, aucune homonymie.
+J avais la mesure juste sous les yeux et j ai prefere une hypothese qui
+sauvait l app a un `NON ETABLI` qui l accusait. C est l erreur exactement
+symetrique de I16 : la, je refusais d inventer une EXIGENCE ; ici j ai invente
+une JUSTIFICATION.
+
+**LECON — une ligne qui ne s additionne pas est un fait, pas une enigme.**
+Quand des colonnes affichees ne se recomposent pas, on ecrit « ne
+s additionne pas » et on instruit. On ne comble pas l ecart avec une theorie
+sur ce que la colonne « doit » vouloir dire. Le n215 etait a portee de main
+depuis le debut du TEST 37.
