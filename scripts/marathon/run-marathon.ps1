@@ -529,7 +529,13 @@ try {
         $resultatPropre = (-not $tue) -and ($exitCode -eq 0) -and $json -and
             ($json.is_error -ne $true) -and ($statut -ne "ABSENT")
 
-        $texteLimite = $tout -match "(?i)usage limit|rate.?limit|overloaded|too many requests"
+        # "session limit" et le code 429 dans le JSON : mesures du 17.08 a
+        # 15h - le CLI dit "You've hit your session limit - resets 3:40pm",
+        # que le motif "usage limit" seul ne voyait pas. Resultat : ERREUR_CLI
+        # anonyme, retentatives aveugles, disjoncteur, drapeau - au lieu d'une
+        # attente lue sur l'horloge.
+        $status429 = ($json -and $json.api_error_status -eq 429)
+        $texteLimite = $status429 -or ($tout -match "(?i)usage limit|session limit|rate.?limit|overloaded|too many requests|hit your [a-z ]*limit")
         $texteAuth = $tout -match "(?i)not logged in|not authenticated|invalid api key|please run /login|oauth token"
 
         if ((-not $resultatPropre) -and $texteLimite) {
@@ -539,6 +545,20 @@ try {
             if ($tout -match "(?i)usage limit[^|]*\|(\d{10})") {
                 $epoch = [int64]$Matches[1]
                 $reprise = [DateTimeOffset]::FromUnixTimeSeconds($epoch).LocalDateTime
+                $delta = [int]($reprise - (Get-Date)).TotalSeconds + 120
+                if ($delta -gt 60 -and $delta -lt 21600) {
+                    $attente = $delta
+                    $motif = "Limite d'usage - reprise annoncee a $($reprise.ToString('HH:mm'))"
+                }
+            }
+            elseif ($tout -match "(?i)resets? (\d{1,2})(?::(\d{2}))?\s*(am|pm)") {
+                # Format mesure le 17.08 : "resets 3:40pm (Europe/Berlin)".
+                $h = [int]$Matches[1]
+                $mn = if ($Matches[2]) { [int]$Matches[2] } else { 0 }
+                if ($Matches[3] -eq "pm" -and $h -lt 12) { $h += 12 }
+                if ($Matches[3] -eq "am" -and $h -eq 12) { $h = 0 }
+                $reprise = (Get-Date).Date.AddHours($h).AddMinutes($mn)
+                if ($reprise -lt (Get-Date)) { $reprise = $reprise.AddDays(1) }
                 $delta = [int]($reprise - (Get-Date)).TotalSeconds + 120
                 if ($delta -gt 60 -and $delta -lt 21600) {
                     $attente = $delta
