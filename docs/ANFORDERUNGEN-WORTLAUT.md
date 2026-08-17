@@ -3206,3 +3206,10 @@ demandé pourquoi le compteur Büro était exclu du panneau Lohnkosten du PDF.
    ③ Conséquence directe sur le n°98 : la ligne Büro du panneau Lohnkosten
    n'avait pas à être écartée du PDF — dans le Nachweis Büro, les heures Büro
    SONT les heures. (Correction faite le 09.08.)]
+
+« 30.03 c est la date » (17.08.2026 — reponse a la question ouverte du TEST 37 :
+peremption du report de conges, l app disait 30.03, la spec de campagne 31.03)
+
+[→ (144) LE REPORT (UEBERTRAG) VERFAELLT AM 30.03 — TRANCHE PAR WILFRID.
+   L app etait juste (uebertragVerfaelltAm -> ${jahr}-03-30, coherent en 3
+   endroits). C est la spec de campagne qui portait 31.03 ; corrigee.]

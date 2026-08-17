@@ -10542,3 +10542,9 @@ Quand des colonnes affichees ne se recomposent pas, on ecrit « ne
 s additionne pas » et on instruit. On ne comble pas l ecart avec une theorie
 sur ce que la colonne « doit » vouloir dire. Le n215 etait a portee de main
 depuis le debut du TEST 37.
+
+### TEST 37 · la date de peremption est TRANCHEE — 30.03 (Wilfrid, 17.08)
+
+« 30.03 c est la date ». L app etait juste, la spec de campagne portait 31.03
+et a ete corrigee. Wortlaut (144). La clause « remise a zero » reste a jouer
+sur son MECANISME, la date n est plus en question.

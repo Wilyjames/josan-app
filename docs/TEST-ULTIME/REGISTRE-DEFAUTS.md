@@ -1,0 +1,155 @@
+# REGISTRE DES DEFAUTS — serie n, campagne complete
+
+Un defaut = un banc invariant `n<NNN>-<slug>.test.js`. Le slug EST le resume du
+defaut. Detail, cause, balayage et re-mesure : `docs/TEST-ULTIME/SZENARIEN.md`
+(ledger A). La serie ne redemarre jamais.
+
+131 bancs sur disque.
+
+| n | defaut (slug du banc) |
+|---|---|
+| n50 | zeitraum vs tag |
+| n52 | klaerung porte |
+| n53 | kraftstoff fuhrpark |
+| n54 | lesung je person |
+| n75 | erloes zeitraum |
+| n76 | kategorie label |
+| n83 | unmatched sichtbar |
+| n84 | regel sichtbar |
+| n85 | inventar zaehlt wie motor |
+| n86 | n87 tagesansicht |
+| n88 | csv lesbar |
+| n89 | ist korrigiert budget |
+| n90 | prozent format |
+| n91 | euro in den texten |
+| n92 | prognose ausloeser |
+| n93 | re aus beiden wegen |
+| n94 | buep im sakra kanal |
+| n95 | kontrolle schliesst wirklich |
+| n96 | sakra qualitaet liest dasselbe |
+| n97 | geplant vs tatsaechlich |
+| n98 | team speicher nicht eingefroren |
+| n99 | eine regel fuer alle schirme |
+| n100 | der vertrag macht den preis |
+| n101 | die unsichtbare reservierung |
+| n102 | das erklaerte versprechen |
+| n103 | optimierung zaehler |
+| n104 | zu viel gebucht |
+| n105 | leerkosten teilbelegt |
+| n106 | ueberplant |
+| n107 | fiche und matrix |
+| n108 | der teilweise abschlag |
+| n108 | sakra krank |
+| n109 | der dritte aufseher |
+| n110 | arbitrage kennt die zusage |
+| n111 | ein tag zaehlt einmal |
+| n111 | krank im urlaub |
+| n112 | au nachreichen |
+| n113 | abzuege lohn monat |
+| n114 | nachtrag rahmen |
+| n115 | nachtrag ablehnung grund |
+| n117 | offline ein band |
+| n118 | doppelklick eine spur |
+| n120 | rollen die es gibt |
+| n121 | kaskade kennt die neuen module |
+| n123 | projekt loeschen |
+| n124 | keine systemfenster |
+| n125 | unterkunft kaskade |
+| n126 | projekt nimmt nachtraege mit |
+| n127 | zugaenge im verlauf |
+| n128 | audit tient debout |
+| n129 | n130 loeschung nennt ihr objekt |
+| n131 | woche jahr zwei ziffern |
+| n132 | verfall eine einzige datum |
+| n133 | satz zeigt was er erbt |
+| n134 | lohn aendert sich nie unbemerkt |
+| n135 | motiv spricht deutsch |
+| n136 | bezug nennt son sujet |
+| n137 | kein id als name |
+| n138 | null euro sagt warum |
+| n139 | mehrere belege je anfrage |
+| n140 | grenze bleibt zu |
+| n141 | woher kommt der status |
+| n142 | transfer braucht eine bestaetigung |
+| n143 | transfer am richtigen ort |
+| n144 | ablehnung meldet eine ablehnung |
+| n145 | eine zusage nennt ihre tat |
+| n146 | ein buendel spricht deutsch |
+| n147 | storno ruft die echte aktion |
+| n148 | ein fehlschlag laesst sich melden |
+| n149 | ein bett anderswo ist kein bett hier |
+| n150 | eine miete vor dem vertrag |
+| n151 | kein fahrer ohne schein |
+| n154 | frist am ereignis |
+| n155 | keine rolle ohne sitzung |
+| n156 | eigener startbildschirm |
+| n157 | verlauf nennt die entlastung |
+| n158 | kein akt ohne spur |
+| n159 | wer ist nicht was |
+| n160 | die richtigstellung erreicht den schirm |
+| n161 | ausgabe ist kein problem |
+| n162 | jede menuegruppe spricht sechs sprachen |
+| n163 | die glocke spricht die sprache des lesers |
+| n164 | das jahr klebte am tag |
+| n165 | die anklage war der vorgabefall |
+| n166 | die warteschlange die niemand wieder oeffnet |
+| n167 | die nummer war roh |
+| n168 | was ein abgang mitnimmt |
+| n169 | kein zugang ohne spur |
+| n170 | der kalender war ein heimlicher eingang |
+| n171 | belegt war kein gesamt |
+| n172 | der zaehler verschwieg das rote |
+| n173 | durchgehend mit einem loch |
+| n174 | unbekannt ist eine antwort |
+| n175 | der name war kein ort |
+| n176 | was man eingibt muss man korrigieren koennen |
+| n177 | eine abgesagte schicht bindet nicht |
+| n178 | ein problem zaehlt einmal |
+| n179 | die ruhe plakette folgte der person |
+| n180 | die erneuerung zaehlte nicht |
+| n181 | der hilfetext log ueber die regel |
+| n182 | abgesagt braucht kein material |
+| n183 | der grund erreichte den mitarbeiter nie |
+| n184 | abgesagt behielt seine knoepfe |
+| n185 | kein bett fuer einen tag ohne einsatz |
+| n186 | bezahlter ausfall braucht keine fahrt |
+| n187 | die geisterspur der disposition |
+| n188 | drei monate ohne zugang |
+| n189 | wer nicht mitkommt hat einen namen |
+| n190 | der wochenbericht zaehlte nur das bestaetigte |
+| n191 | ein toter knopf sagt nichts |
+| n192 | die woche nannte ihre tage nicht |
+| n193 | nicht nachgesehen ist nicht abwesend |
+| n194 | zwei fragen eine antwort |
+| n195 | die stunden die man zahlt |
+| n196 | die karte nannte niemanden |
+| n197 | ein knopf ohne empfaenger |
+| n198 | die sammelmahnung nannte nichts |
+| n199 | die sammelmahnung verlor ihre briefe |
+| n200 | die note erklaerte sich nicht |
+| n201 | die objektive note wurde nie berechnet |
+| n203 | die schuld wurde ohne grund festgestellt |
+| n204 | der rueckweg nahm nichts zurueck |
+| n205 | die bitte hatte kein ziel |
+| n206 | das schema aenderte sich spurlos |
+| n207 | die periode deckte nur ihren tag |
+| n209 | le verrou etait muet |
+| n210 | la decision ne laissait pas de trace |
+| n211 | le refus ne se comptait pas |
+| n212 | die eskalation fehlte im radar |
+| n213 | die mahnung ohne tuer |
+| n215 | das erfundene minus |
+
+## Retractes (I14 — erreurs de MESURE, pas de l app)
+
+| affirmation retiree | verite |
+|---|---|
+| n200 « anomalie arithmetique » | n a jamais existe — des boutons lus comme des donnees |
+| « le plan marque l absent » (TEST 36) | couleur preexistante ; mon storno avait frappe l Antrag d un autre |
+| « tableau des soldes coherent » (TEST 37) | il ne s additionnait pas -> n215 |
+| « LN selbst hochladen soumet le LN » (TEST 33) | attribution causale non isolee |
+| « toutes les requetes en 200 » (n209) | la sonde ne prouvait rien |
+
+## Sans banc a ce jour
+
+n208 (4e lecteur `Klassisch`) : etabli au ledger, conversion suivie la-bas.

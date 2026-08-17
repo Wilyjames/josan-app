@@ -690,7 +690,7 @@ posé · l'effet sur plan, Lohn, Nachweis · la notification.
 Pose un congé.
 
 Teste : le solde · le refus avec motif · le congé à cheval sur deux mois · la
-remise à zéro au 31.03 · un jour ne compte jamais deux fois.
+remise à zéro au 30.03 (tranché par Wilfrid 17.08) · un jour ne compte jamais deux fois.
 
 ---
 
@@ -1399,7 +1399,7 @@ des défauts n<NNN> **continue** celle de la phase 1, sans repartir de zéro.
 
   A5  LES BORDS     0, negatif, vide, null, absent, tres grand, decimales,
                     24:00, minuit, passage de KW / mois / annee, KW53, 29.02,
-                    31.03 (Urlaubsverfall), heure d'ete, doublon exact, accents,
+                    30.03 (Urlaubsverfall), heure d'ete, doublon exact, accents,
                     emoji, texte de 5000 signes, fichier de 0 octet, PDF illisible.
                     Sur chaque champ de saisie de l'app, pas sur un echantillon.
 
@@ -1440,7 +1440,7 @@ des défauts n<NNN> **continue** celle de la phase 1, sans repartir de zéro.
                     statut d'argent a celui qui l'ecrit ET celui qui le solde.
 
   A12 LE TEMPS      Ablaufdaten (Scheine, Prufungsscheine, medical), TUV,
-                    Wartung, delai AU, Urlaubsverfall 31.03, escalades a J+n,
+                    Wartung, delai AU, Urlaubsverfall 30.03, escalades a J+n,
                     Prasenz-Kontrolle sur des Schichten FUTURES.
                     Jouer avec des dates reelles passees et futures, pas
                     seulement aujourd'hui : la moitie de ces regles ne se voit
