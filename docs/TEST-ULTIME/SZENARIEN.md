@@ -10165,3 +10165,89 @@ parfois deja dedans, sous un autre titre.**
 TEST 36 : **CLOS**, inchange. Reste au credit du prochain passage la
 proposition automatique (mecanisme 1), qui n a jamais ete exercee et qui
 n appartient pas a ce TEST.
+
+---
+
+## TEST 37 — URLAUB ET RESET · **OUVERT**, clause « le solde » jouee
+
+Spec verbatim (`TEST-ULTIME-COMPLET.md:688`) : « Pose un conge. Teste : le
+solde · le refus avec motif · le conge a cheval sur deux mois · la remise a
+zero au 31.03 · un jour ne compte jamais deux fois. »
+
+Ecran `Urlaub` > `URLAUB-VERWALTUNG`.
+
+### CLAUSE « le solde » · **PASS-JOUE**
+
+Le tableau existe, par Mitarbeiter, avec ses cinq colonnes :
+`Anspruch · genommen · Übertrag · Rest · Verfall`.
+
+```
+🏖 T4-MA-STORNO   0   0   0   12   30.03.2026
+🏖 T14-MA-B       0   5   0   -5   30.03.2026
+🏖 T14-MA-C       0   0   0    0   30.03.2026
+```
+
+Et l entete enonce la regle : « Anspruch-Standard: **Vollzeit 24 · Teilzeit
+12 Tage** (aus dem Vertrag, von Hand aenderbar) ».
+
+**Conforme au Wortlaut, verbatim** (l. 808) :
+
+> « le teilzeit a droit a 12jour de urlaud et le vollzeit a 24 jour de urlaub »
+
+`T4-MA-STORNO` porte un contrat `Teilzeit 80 h` et affiche **12** — la regle
+descend bien du contrat. Les comptes sans contrat affichent 0, ce qui est
+coherent avec « aus dem Vertrag » : l app ne fabrique pas un droit qu aucun
+contrat ne donne.
+
+### `genommen = 5` alors que 3 jours sont devenus KRANK — **DECISION, pas oubli**
+
+`T14-MA-B` avait 5 jours d Urlaub (24→28.08). Mon Krank du TEST 36 en a
+converti **3**. Le Nachweis le chiffre sans ambiguite : `URLAUB 16 h` (2 jours)
+et `KRANK 24 h` (3 jours). Le compteur de conges, lui, reste a **`genommen 5`**.
+
+Deux lectures, et l app tranche elle-meme, a l ecran et par notification :
+
+```
+⚠ 3 Urlaubstag(e) fallen in eine Krankmeldung — Urlaubskonto prüfen
+an: dispo:verwaltung · an: dispo:lohn · typ: krank_im_urlaub
+```
+
+Elle **signale, chiffre juste, previent les deux services competents — et ne
+decide pas a leur place.** Le Wortlaut est MUET sur la restitution des jours.
+
+**DECISION : PASS, pas defaut.** Motif : recrediter automatiquement un droit
+que ni le Wortlaut ni le contrat ne prevoient serait decider seul d une
+question de droit ; l app a choisi d alerter les competents, et elle le fait
+nommement. Ecrire « defaut » ici reviendrait a inventer une exigence.
+**RESERVE** : si Wilfrid tranche un jour pour la restitution automatique, ce
+point se rouvre — le calcul existe deja (`urlaubstageImKrank`), seul l acte
+manque.
+
+### ⚠ DIVERGENCE DE DATE — la spec de campagne dit 31.03, l app dit 30.03
+
+Ecran : « Übertrag aus dem Vorjahr **verfaellt am 30.03** » ; colonne `Verfall`
+de chaque ligne : `30.03.2026`. Le code dit la meme chose en trois endroits,
+sans se contredire :
+
+```
+verwaltung/logic.js:425   uebertragVerfaelltAm(jahr) -> `${jahr}-03-30`
+verwaltung/logic.js:431   new Date(now) < new Date(`${jahr}-03-30T00:00:00`)
+VerwaltungBereich.jsx:645 if (isoDay(now) <= `${jahr}-03-30`) return;
+```
+
+La spec du TEST 37 ecrit « la remise a zero au **31.03** ». **Le Wortlaut est
+MUET** : aucune occurrence de 30.03, 31.03, ni de mars/Maerz.
+
+**NON TRANCHE, et je refuse de trancher.** Motif : la spec de campagne est mon
+document de test, pas la parole de Wilfrid ; le Wortlaut est la seule autorite
+quand une clause est discutee, et il ne dit rien. L app est coherente avec
+elle-meme en trois lieux. **C est une question qui appartient a Wilfrid** — un
+jour d ecart sur une peremption de conges n est pas un detail, et personne
+d autre que lui ne peut dire laquelle des deux dates fait foi.
+
+### RESTE A JOUER
+
+`le refus avec motif` · `le conge a cheval sur deux mois` · `la remise a zero`
+(mecanisme, une fois la date tranchee). La clause « un jour ne compte jamais
+deux fois » est deja PASS-JOUE cote Nachweis au TEST 36 (24 + 16 = 40 h) ;
+cote compteur de conges elle est traitee ci-dessus.
