@@ -1,8 +1,7 @@
 # CAPSULE — reprise immediate
 
 phase  : P1 (TESTS 1..100)
-cursor : **TEST 39** (OUVERT : Schulungen CLOS ;
-         RESTE : Medizinische Unterlagen — qui voit quoi)
+cursor : **TEST 40 — ANTRAEGE** (a ouvrir, spec verbatim)
 nextN  : **n219**
 profil de travail : **Administrator** (rendu comme trouve, I3)
 pane   : tab `seed` — TOUJOURS verifier l origin au premier geste d un wake

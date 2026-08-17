@@ -10881,3 +10881,36 @@ RESTE au TEST 39 : Medizinische Unterlagen — confidentialite stricte, qui
 voit quoi (jouer au moins un profil qui ne DOIT PAS voir ; I3 : annoncer
 et restaurer le profil).
 
+
+### TEST 39 · ecran MEDIZINISCHE UNTERLAGEN — CLOS · **TEST 39 ENTIER CLOS**
+
+**L acces se protocole, a l ecran** (profil Administrator) : la section
+porte sa promesse verbatim — « Art. 9 DSGVO — besondere Kategorie. Jeder
+Zugriff auf den Inhalt wird protokolliert. Der Inhalt erscheint nirgendwo
+sonst in der App. » Clic « Öffnen (protokolliert) » sur le Bahnarzt
+01.08.28 de T14-MA-B : ZUGRIFFSPROTOKOLL (0) -> (1), ligne lue :
+
+```
+17.8.2026, 07:37:28 · T14-MA-B · Administrator
+```
+
+**QUI VOIT QUOI — matrice et ecran d accord** : `roles.js` n accorde
+`medizinisch` qu a master, chefin, verwaltung (lignes 105/106/182).
+Joue par CHANGEMENT DE PROFIL (annonce, restaure — I3) :
+profil **Einsatzleitung** -> AUCUN menu Dokumente & Scheine / Medizin.
+Unterlagen / Schulungen / Urlaub-Verwaltung / PSA, et la recherche globale
+« Bahnarzt » rend « **Nichts gefunden.** » — le contenu ne fuit nulle
+part. Profil Administrator restaure ensuite (verifie : Datencenter).
+
+**P-\*** : l entree du Zugriffsprotokoll (mon acces, 07:37:28) RESTE —
+DECISION : effacer une trace d acces DSGVO contredirait sa raison d etre ;
+elle documente un acces reel de la campagne. Ne PAS nettoyer.
+
+### Verdict TEST 39 — les trois ecrans
+
+| ecran | etat |
+|---|---|
+| Schulungen (suivi, echeance, rappel) | PASS-JOUE + **n218 converti** (id nu -> nicht mehr vorhanden) ; DECISION rappel = Wortlaut 72 |
+| PSA & Kleidung (attribution, commande, livraison, stock, couts) | PASS-JOUE, charniere Statistiker prouvee aux 2 bouts ; DECISION attribution = frontiere (Wortlaut 130) |
+| Medizinische Unterlagen (confidentialite, qui voit quoi) | PASS-JOUE — protokoll (0)->(1), Einsatzleitung ne voit rien, recherche muette |
+
