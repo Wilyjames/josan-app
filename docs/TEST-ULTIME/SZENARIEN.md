@@ -7388,3 +7388,62 @@ pas rattachée à la Stellungnahme (la Dispo la reçoit comme un Gespräch), et
 aucune **Frist** n'existe — refusé d'en inventer une, un délai finit par
 nourrir une note. Plus le candidat `stellungnahmeStatus("erledigt")`, 5ᵉ
 chemin de la famille n204, à mesurer avant d'être nommé.
+
+## ▶ TEST 32 — BARÈME RÉGLABLE : une clause établie, deux ouvertes, et un RETRAIT assumé
+
+**Spec verbatim** (`TEST-ULTIME-COMPLET.md:633`) : « Modifie le barème (seuils
+"gut", "mittel", coût des manquements). Vérifie : le changement vaut pour
+l'avenir ; il **ne réécrit pas le passé** — les notes déjà calculées ne bougent
+pas ; la trace du changement de barème. »
+
+### ⛔ POURQUOI CE TICK N'A RIEN MUTÉ — décision, et son motif
+
+En ouvrant l'écran j'ai trouvé le barème **déjà modifié** : `Stufe "gut" = 90`
+(défaut 80) et `Stellungnahme = -10` (défaut −5). **Un tick concurrent exécute
+ce même TEST 32 en ce moment.**
+
+**DÉCISION : je me retire de la mutation.** Deux ticks qui écrivent le même
+réglage de PRODUCTION, c'est la garantie de laisser un mauvais barème en place
+et de perdre la valeur à restaurer — la collision du 17.08 a déjà coûté un
+correctif et son banc. Un test qui abîme le terrain qu'il mesure ne prouve
+rien. Panneau refermé par `Abbrechen`, **rien enregistré**.
+
+### ✅ CLAUSE « LE CHANGEMENT VAUT POUR L'AVENIR » — ÉTABLIE, sans rien toucher
+
+Lu au pont (`state:notation`, v41), les événements avec leur delta et l'heure :
+
+    manuell        -5   ×4     14:16:21 · 19:46:04 · 00:15:11 · 00:26:42
+    stellungnahme  -10         00:28:55   ← APRÈS le passage du barème à -10
+
+Et l'écran concorde : `T4-MA-STORNO` = `100 − 5 − 10 = 85`, affiché **85**,
+en **orange** parce que `85 < gut(90)`. Le nouvel événement porte le NOUVEAU
+tarif ; le seuil neuf reclasse l'affichage. **Deux bouts, mêmes chiffres (P8).**
+
+### ⚠ CLAUSE « NE RÉÉCRIT PAS LE PASSÉ » — **NON ÉTABLIE**, et je le dis
+
+Les quatre `manuell -5` gardent bien −5, mais **`manuell` n'est pas dans
+`QUELLEN_REGELBAR`** : son delta n'aurait pas bougé de toute façon. **Ce n'est
+donc PAS une preuve** — c'est une coïncidence qui y ressemble, exactement le
+genre de faux PASS que ce programme s'interdit.
+
+**CE QUI L'ÉTABLIRAIT, et rien d'autre** : un événement d'une source RÉGLABLE
+créé AVANT le changement, qui garde son ancien delta à côté d'un nouveau au
+tarif neuf — soit, ici, un `stellungnahme -5` daté d'avant 00:28 coexistant
+avec le `-10`. Il n'en existe aucun : les anciens ont été retirés en même temps
+que leurs décisions (comportement n204, correct).
+**LE MONTAGE** : trancher une Schuldfrage AVANT de changer le barème, changer,
+en trancher une seconde, puis lire les deux deltas côte à côte.
+
+### ⚠ CLAUSE « LA TRACE DU CHANGEMENT » — NON MESURÉE ce tick
+
+À chercher au `Verlauf` (« wer hat was getan ») : le passage de `gut 80 → 90`
+et de `Stellungnahme −5 → −10` doit y figurer, avec auteur et date. Non joué.
+
+### ⛔ ÉTAT DE PRODUCTION LAISSÉ TEL QUEL — à restaurer par qui l'a changé
+
+Le barème est actuellement **hors défaut** : `gut = 90` (défaut 80),
+`Stellungnahme = -10` (défaut −5). Je ne le restaure pas — le tick qui l'a
+changé a besoin de son état pour finir sa mesure, et écraser son réglage
+serait refaire la collision. **Mais cela ne doit pas rester** : quiconque clôt
+le TEST 32 remet `gut = 80` et `Stellungnahme = -5`, ou justifie par écrit de
+les garder. Le panneau porte un bouton de remise à zéro du barème.
