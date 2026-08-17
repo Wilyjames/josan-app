@@ -8935,3 +8935,47 @@ celui de l'écran.
 toujours pas écrit par la vue hebdomadaire. L'**escalade** au Teamleiter
 reste inatteignable depuis cet écran. Journal réparé — deux fois : écrit,
 puis rendu visible. Compteur : non.
+
+### ✅ n°211 — LE REFUS SE COMPTE, ET L'ESCALADE DEVIENT ATTEIGNABLE
+
+C'est la part que j'avais laissée ouverte au n°210 en le disant : « le journal
+est réparé ; le compteur ne l'est pas ». Elle est faite.
+
+**LE DÉFAUT, rappelé** : la table hebdomadaire refusait sans jamais
+incrémenter `anzahlAblehnungen`. Or le module escalade au Teamleiter à partir
+du 2ᵉ refus (`LN_ESKALATION_SCHWELLE = 2`) et le motive dans ses propres
+mots : « au-delà du seuil, ce n'est plus une affaire entre deux personnes —
+la coordination doit reprendre la main ». Le seuil était donc **inatteignable
+par le chemin que la Disposition a sous la main** : un Sakra pouvait y être
+refusé dix fois sans que personne ne soit alerté. Famille (iii).
+
+**LE CORRECTIF** : `lnAblehnungZaehlen(r, motiv)` compte, et au seuil envoie
+la cloche au Teamleiter avec la forme EXACTE du module — `typ:"ln_eskalation"`,
+`prioritaet:"kritisch"`, `id:"ln-eskalation:<clé>"`, titre
+`LN {n}× abgelehnt — Eskalation`, `ziel:{view:"ln"}`. Câblé sur les **deux**
+portes de refus de cette table : le bouton `ablehnen` et la liste déroulante.
+
+**MON APPORT, ET CE QUE J'AI RETIRÉ.** J'avais écrit mon propre helper
+(`lnRefusZaehlen` + `lnEskalieren`) quand un tick concurrent venait de livrer
+`lnAblehnungZaehlen`, équivalent et déjà câblé. **J'ai supprimé le mien** :
+livrer deux implémentations de la même règle dans le même fichier, c'est
+précisément la maladie que ce défaut décrit. Je n'ai gardé que la nuance qui
+manquait — le repli sur `r.sak` quand le déposant n'est pas nommé, motif que
+`lnLog` utilise déjà trois lignes plus bas.
+
+**DÉCISION ÉCRITE, et son motif** : j'ai gardé la notification du legacy
+(`lnNotify` → `state:msgs`) plutôt que de router le refus vers
+`lnManagementRepository.ablehnen`. Router serait la vraie cure
+architecturale — un seul écrivain — mais cela remplacerait aussi la
+notification que j'ai **mesurée fonctionnelle** au tick précédent : le message
+parti **en turc** chez `T4-MA-STORNO`, motif libre gardé mot pour mot. On ne
+casse pas un acquis vérifié pour une élégance non mesurée.
+
+**LA DETTE RESTE NOMMÉE** : la vue hebdomadaire écrit toujours en parallèle du
+repository. Trois défauts sont nés de là (n°208, n°210, n°211). La cure —
+router ses écritures par le module et resynchroniser `lnState` depuis le `ln`
+retourné — est un chantier à part entière, à instruire comme tel.
+
+**LE BANC TOMBE SANS LE CORRECTIF** : `9 échecs / 5 passés`, `14/14` après.
+Trois blocs : la règle du comptage et du seuil, les DEUX portes de refus, et
+une KETTE qui vérifie que l'escalade parle à la coordination — pas au salarié.
