@@ -7210,3 +7210,26 @@ facture, liée à la `stellungnahmeId` de la notification, et dont le texte
 atterrit sur la carte côté Dispo à côté de la Schuldfrage. **Prévoir la
 `Frist`** (le délai) et ses 5 traductions (I6).
 **NI PASS NI CLOS** : défaut établi et localisé, correctif conçu, non écrit.
+
+### ❌ RECTIFICATION du commit `1449588` — il dit « pas écrit » et emporte du code
+
+**Mon `git add -A` a embarqué `src/legacy/App.jsx`**, modifié par un tick
+concurrent : une PREMIÈRE TRANCHE du correctif n205, propre et commentée —
+`onOpen` ne routait que vers un `bereich`, jamais vers un `modal`, alors que
+la moitié des demandes du Mitarbeiter SONT des modals ; « Öffnen » tombait
+donc dans le vide, sans erreur.
+
+**Le message du commit affirme « conçu, pas écrit ». C'est faux pour cette
+ligne-là**, et je le corrige ici plutôt que de laisser le ledger mentir.
+
+**CE QUI N'A PAS ÉTÉ FAIT sur cette tranche, et qu'il ne faut pas supposer** :
+je ne l'ai ni lintée, ni passée à la suite, ni déployée, ni re-mesurée à
+l'écran. **Elle n'est PAS en production.** Le prochain tick qui reprend le
+n205 doit la traiter comme du code neuf : chaîne complète avant tout verdict.
+
+**JE NE L'AI PAS REVERTÉE** — décision, et son motif : annuler écraserait le
+travail d'un tick voisin, exactement la perte déjà payée le 17.08. Un commit
+faux se rectifie ; un travail détruit ne revient pas.
+
+**LEÇON — `git add -A` n'est pas anodin quand deux ticks partagent un arbre.**
+Commiter par chemins explicites, ou lire `git status` AVANT de stager.
