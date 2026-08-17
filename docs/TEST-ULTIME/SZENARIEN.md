@@ -7783,3 +7783,59 @@ nicht bearbeitet, warnt es auch beim Mitarbeiter »).
 n'ai **pas vérifié** que cette Schicht est réellement une Ausfallschicht — le
 nom de la Baustelle est un nom de fixture, pas une preuve (P4). À mesurer au
 prochain tick, en même temps que le correctif du n°207.
+
+### ✅ TEST 33 — « CRÉE un Leistungsnachweis » + « la période proposée ET sa modification » : PASS-JOUE
+
+Joué sur la box `P-TEST17-STORNO`, KW 34, via **`🗂 LN selbst hochladen`** —
+la voie (c) du Wortlaut §14, la seule qui ne dépende de personne d'autre.
+
+**LE PANNEAU NOMME LA CLAUSE, mot pour mot** :
+
+    🗓 Vorschlag Leistungszeitraum: 20.08.26
+    « Ein LN je Baustellenbox über den ganzen Zeitraum. Vorschlag akzeptieren,
+      Zeitraum manuell anpassen — oder einen Leistungszeitraum auf ALLE
+      Baustellen der Periode anwenden. »
+    ✓ Vorschlag akzeptieren · 🗓 Manuell zuordnen · 🗓 Zeitraum auf alle
+      Baustellen · 🔑 Nach A-Nummer · 📨 LN anfordern · 🗄 Aus Datencenter
+
+**La période est un VORSCHLAG** (le mot est à l'écran), et **sa modification a
+son bouton** : `🗓 Manuell zuordnen` ouvre un formulaire avec ses deux
+sélecteurs et `Zuordnen` / `Abbrechen`. Les deux moitiés de la clause 1
+existent et s'ouvrent.
+
+**Et le jour storniert reste exclu JUSQUE DANS LE PANNEAU** : la proposition
+vaut `20.08.26` seul, pas `19.08 – 20.08`. La clause 3 tient donc aux deux
+niveaux — la vignette de box ET le panneau de proposition.
+
+**PREUVE DURABLE DE LA CRÉATION — un compteur, pas un toast** :
+
+    avant :  0 ZU PRÜFEN
+    après :  1 ZU PRÜFEN
+
+et la box est passée de `📄 ANGEFORDERT` à **`⏳ Eingereicht · Quelle: 🦺 Sakra`**.
+Le LN existe et attend le contrôle. Mesuré sur l'état DURABLE de l'écran, pas
+sur un message fugace (leçon des toasts).
+
+### ⚠ CE QUE J'AI CRÉÉ, et qu'il faut savoir
+
+Le geste a **soumis un LN** sur `P-TEST17-STORNO`. Ce n'était pas une simple
+lecture : la box a changé d'état et le compteur `ZU PRÜFEN` avec elle.
+**C'est utile pour la suite** — le TEST 34 (contrôle, refus, escalade) a
+besoin d'un LN à contrôler, et il est maintenant là. Modal `Manuell zuordnen`
+refermé par `Abbrechen`, rien d'autre touché.
+
+**P-\* (I4)** : LN soumis sur `P-TEST17-STORNO`, KW 34, période 20.08.26,
+`Quelle: Sakra`, état `Eingereicht` — à nettoyer en fin de campagne.
+
+### ▶ RESTE AU TEST 33 — deux clauses, écrites telles quelles
+
+· **« l'application à TOUTES les Schichten de la période »** — non mesurée.
+  Elle a lieu à l'acceptation (`✓ Vorschlag akzeptieren`), non jouée : le
+  différentiel utile est une box à DEUX jours réels (`T18-BAU-KRANK`,
+  18.08–22.08) où l'on vérifie que les deux jours reçoivent le LN.
+· **« les AUSFALLSCHICHTEN qui en ont besoin »** — non mesurée, et elle exige
+  un montage : aucune Ausfallschicht n'existe en KW 34. Séparer « annulée »
+  (pas de Nachweis) de « tombée à l'eau » (Nachweis dû) demande une Schicht
+  marquée Ausfall et NON stornierte. **L'en-tête l'annonce ; cela ne prouve
+  rien.**
+· « le document produit » : à voir après acceptation.
