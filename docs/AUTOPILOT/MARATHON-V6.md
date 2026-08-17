@@ -181,14 +181,25 @@ démarrage du superviseur :
 
 ```json
 {
-  "model": "opus",
+  "model": "claude-fable-5",
+  "effort": "max",
+  "ultracode": true,
   "worker_timeout_min": 75,
   "browser_port": 8931
 }
 ```
 
-(`max_turns` n'existe plus : le drapeau `--max-turns` a disparu du CLI — la
-borne d'un tick est la minuterie murale `worker_timeout_min`.)
+- `model` : le modèle des workers (décision Wilfrid 17.08 : `claude-fable-5` ;
+  `opus` reste la valeur par défaut du script).
+- `effort` : `low`..`max` — vide = défaut du CLI.
+- `ultracode` : `true` donne au worker le droit d'orchestrer sous-agents et
+  workflows À L'INTÉRIEUR de son tick (le tick reste unique et séquentiel vu
+  du superviseur). ⚠ Consomme les fenêtres d'usage nettement plus vite — les
+  pauses de limite seront plus fréquentes, c'est un choix assumé.
+- `max_turns` n'existe plus : le drapeau `--max-turns` a disparu du CLI — la
+  borne d'un tick est la minuterie murale `worker_timeout_min`.
+- La config est lue au démarrage du superviseur : après un changement, faire
+  `stop-marathon.ps1` puis `-Reprendre` (ou attendre une résurrection).
 
 ---
 

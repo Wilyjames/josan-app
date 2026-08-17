@@ -27,6 +27,7 @@
 param(
     [string]$Repo = "C:\Users\wilfr\josan-app",
     [string]$Model = "opus",
+    [string]$Effort = "",
     [int]$WorkerTimeoutMin = 75,
     [string]$BrowserMcpName = "josan-playwright",
     [int]$BrowserPort = 8931,
@@ -66,16 +67,22 @@ $DesktopFlag = Join-Path ([Environment]::GetFolderPath("Desktop")) "JOSAN-MARATH
 New-Item -ItemType Directory -Path $RuntimeDir -Force | Out-Null
 New-Item -ItemType Directory -Path $LocalDir -Force | Out-Null
 
-# Configuration optionnelle (memes cles que la v5.4, plus worker_timeout_min).
+# Configuration optionnelle (memes cles que la v5.4, plus worker_timeout_min,
+# effort et ultracode). Lue au demarrage du superviseur uniquement : un
+# changement demande un cycle stop/reprise (ou d'attendre une resurrection).
+$Ultracode = $false
 if (Test-Path $ConfigFile) {
     try {
         $cfg = Get-Content $ConfigFile -Raw | ConvertFrom-Json
         if (-not $PSBoundParameters.ContainsKey("Model") -and $cfg.model) { $Model = [string]$cfg.model }
+        if (-not $PSBoundParameters.ContainsKey("Effort") -and $cfg.effort) { $Effort = [string]$cfg.effort }
+        if ($cfg.PSObject.Properties.Name -contains "ultracode") { $Ultracode = [bool]$cfg.ultracode }
         if (-not $PSBoundParameters.ContainsKey("WorkerTimeoutMin") -and $cfg.worker_timeout_min) { $WorkerTimeoutMin = [int]$cfg.worker_timeout_min }
         if (-not $PSBoundParameters.ContainsKey("BrowserPort") -and $cfg.browser_port) { $BrowserPort = [int]$cfg.browser_port }
         if (-not $PSBoundParameters.ContainsKey("BrowserProfile") -and $cfg.browser_profile) { $BrowserProfile = [string]$cfg.browser_profile }
     } catch { }
 }
+$SettingsFile = Join-Path $Repo "scripts\marathon\marathon-settings.json"
 
 # ----------------------------------------------------------------------
 #  Trace de demarrage AVANT tout le reste - lecon v5.4 : un script qui
@@ -328,7 +335,14 @@ $AllowedTools = @(
     "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\\marathon\\audit-campagne.ps1:*)",
     "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/marathon/audit-campagne.ps1:*)",
     "mcp__josan-playwright__*"
-) -join ","
+)
+# Ultracode : le worker recoit le droit d'orchestrer des sous-agents et des
+# workflows A L'INTERIEUR de son tick atomique. Le tick reste unique et
+# sequentiel vu du superviseur ; seul l'interieur se parallelise.
+if ($Ultracode) {
+    $AllowedTools += @("Agent", "Task", "Workflow")
+}
+$AllowedTools = $AllowedTools -join ","
 
 # Etat du superviseur (pour heartbeat et disjoncteur).
 $script:HbState = "BOOT"
@@ -355,7 +369,7 @@ try {
     $env:DISABLE_AUTOUPDATER = "1"
     $env:MCP_TIMEOUT = "30000"
 
-    Log "JOSAN MARATHON v6 SUPERVISEUR START (pid=$PID, modele=$Model, timeout worker=${WorkerTimeoutMin}min)"
+    Log "JOSAN MARATHON v6 SUPERVISEUR START (pid=$PID, modele=$Model, effort=$(if ($Effort) { $Effort } else { 'defaut' }), ultracode=$Ultracode, timeout worker=${WorkerTimeoutMin}min)"
     if ($mutexAbandonne) {
         Log "Mutex abandonne : le superviseur precedent est mort sans relacher. Reprise normale."
     }
@@ -435,10 +449,13 @@ try {
         # PAS de --max-turns : le drapeau a disparu du CLI (mesure du 17.08 sur
         # 2.1.229, absent de --help) ; le passer tuerait chaque worker a la
         # naissance. La borne du tick est la minuterie murale du superviseur.
+        # --effort et --settings verifies au --help du meme CLI avant cablage.
         $argStr = "-p --output-format json --model $Model" +
             " --permission-mode acceptEdits" +
-            " --mcp-config `"$McpConfig`" --strict-mcp-config" +
-            " --allowedTools `"$AllowedTools`""
+            " --mcp-config `"$McpConfig`" --strict-mcp-config"
+        if ($Effort) { $argStr += " --effort $Effort" }
+        if ($Ultracode -and (Test-Path $SettingsFile)) { $argStr += " --settings `"$SettingsFile`"" }
+        $argStr += " --allowedTools `"$AllowedTools`""
 
         $debut = Get-Date
         $tue = $false
