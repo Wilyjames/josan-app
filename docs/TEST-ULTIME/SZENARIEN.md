@@ -8048,3 +8048,49 @@ Non mesurée ce tick, et donc toujours pas PASS. La règle est pourtant écrite
 noir sur blanc dans `management.js` — « SEUL un jour Storniert n'exige aucun
 Nachweis », l'Ausfall reste dû — mais un code lu reste un indice. À jouer à
 l'écran avant de clore le TEST 33.
+
+## ▶ TEST 34 — CONTRÔLE, REFUS ET ESCALADE : OUVERT, et BLOQUÉ par la réserve d'instrument
+
+**Spec verbatim** (`TEST-ULTIME-COMPLET.md:659`) : « Fais contrôler le
+Nachweis. Teste : accepté · refusé avec motif · corrigé · re-soumis · escalade
+après plusieurs refus. Chaque étape tracée et notifiée à la bonne personne. »
+
+**MESURE — il n'y a rien à contrôler.** Sur l'écran Leistungsnachweise,
+chunk `index-Dv-3QpX8.js` :
+
+    ZU PRÜFEN                     0
+    Ohne LN (Zeitraum)            3      (était 4 — n207 + l'acceptation)
+    0/4 Boxen komplett
+    actions « ablehnen / prüfen / freigeben » visibles :  AUCUNE
+
+Onglets balayés : `Ohne LN (Zeitraum)`, `Nach Tag`, `Präsenz`, `Rechnungen`,
+`Tankbelege`, `Sakra-Kanal`, `Sakra-Qualität`, `Dateien`, `Verlauf`,
+`Klassisch`. **Aucun ne porte de surface de contrôle** tant que la file est
+vide.
+
+**CAUSE — ce n'est pas un défaut, c'est une conséquence.** Un contrôle
+suppose un document à contrôler. Le seul LN de la campagne a été **accepté**
+au tick précédent, ce qui l'a sorti de la file (`ZU PRÜFEN 1 → 0`) — comportement
+correct. Et en créer un nouveau exige un **fichier**, ce que le panneau Browser
+de ce contrat ne sait pas fournir (réserve écrite au tick `067435d`).
+
+**CE QUI DÉBLOQUERAIT LE TEST 34, précisément** :
+1. un LN déposé avec un vrai fichier — donc un instrument capable de
+   téléverser, ou un dépôt fait à la main par Wilfrid sur une box de KW 34 ;
+2. alors seulement : accepter / refuser AVEC MOTIF / corriger / re-soumettre,
+   et compter les refus jusqu'à l'escalade ;
+3. chaque étape se vérifie à deux endroits — le `Verlauf` (trace) et la boîte
+   de l'intéressé (notification), comme au n204.
+
+**NI PASS NI DÉFAUT.** Le TEST 34 est OUVERT et **non jouable en l'état**.
+Le dire est la seule chose honnête : un contrôle qu'on n'a pas pu exercer ne
+devient pas un contrôle réussi parce que l'écran est calme.
+
+### 📌 ÉTAT DE LA CAMPAGNE À CE POINT (P1)
+
+TESTS 1–32 : clos. **TEST 33** : 4 clauses PASS-JOUE (période proposée ·
+stornierte exclues · création · acceptation + application), 1 clause fermée
+par le n207 côté voisin, `document produit` non mesurée (même réserve).
+**TEST 34** : ouvert, bloqué.
+**Défauts de la nuit** : n201, n203, n204, n205, n206, n207 — tous corrigés,
+déployés et re-mesurés ; n200 rétracté.
