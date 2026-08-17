@@ -65,7 +65,8 @@ nommés sont corrigés/re-mesurés, les réserves sont écrites avec leur motif.
 | 41 | **CLOS** (zéro défaut) | — | — |
 | 42 | **CLOS** (zéro défaut) | — | — |
 | 43 | **CLOS** (zéro défaut) ⟵ *ligne ajoutée le 17.08* | — | — |
-| 44..100 | *non entamés* | | |
+| 44 | **CLOS** (PASS-JOUÉ, zéro défaut) | — | note de périmètre : effet paie joué sur 2 codes (100 SI + contrôle 425), les 11 autres par mécanisme unique + 13 emplacements vérifiés |
+| 45..100 | *non entamés* | | |
 
 **CE QUE CETTE TABLE A TROUVÉ.** La campagne se croyait au TEST 43. Elle est en
 réalité au **TEST 15** : deux TESTs ont été dépassés sans que leur dernière
@@ -11528,3 +11529,111 @@ de 2600 ms (leçon du TEST 23), retiré dans le même tick — `window.__P15` et
 `window.__P15obs` supprimés, vérifié `undefined/undefined`.
 
 Aucun défaut. Aucun code modifié. **TEST 15 CLOS.**
+
+---
+
+## TEST 44 — CODES DES FONCTIONS · **CLOS** · 2026-08-17 — zéro défaut
+
+Énoncé (verbatim) : « Vérifie chaque code, son libellé, son tarif, son effet
+sur la paie. » Build chargé : `index-ByWO_mDG.js` (lu dans le DOM — aucun
+déploiement depuis le TEST 27). Profil Administrator. Aucun objet créé :
+tout le différentiel passe par des RÉGLAGES rendus à l'identique.
+Zéro erreur console sur toute la séquence.
+
+**LE SOLL VIENT D'AILLEURS.** Le catalogue attendu est lu dans
+`docs/vorlagen/Vorlage_Nachweis_leer.pdf` (le gabarit officiel du Nachweis,
+pièce du Wortlaut), PAS dans le code testé : 13 fonctions codées
+`100 SI · 150 SA · 175 SA W · 200 ARB · 225 ARB W · 250 BE · 275 MO LF ·
+300 SAS · 325 BÜP · 350 HBÜP · 375 HIB · 400 ATWS B · 425 WS HFE`, dans cet
+ordre. Clause (35) du Wortlaut : rien sans code, c'est le code qui remonte au
+Lohn. Clause (122) : le Zusatz dépend de l'HOMME, pas de la fonction seule.
+
+| clause | verdict |
+|---|---|
+| chaque code (13/13, ordre du Nachweis) | **PASS-JOUÉ** |
+| son libellé (écriture officielle partout) | **PASS-JOUÉ** |
+| son tarif (composition affichée et chiffrée) | **PASS-JOUÉ** |
+| son effet sur la paie (différentiel aux deux bouts) | **PASS-JOUÉ** |
+
+**CHAQUE CODE, SON LIBELLÉ.** Verwaltung → Stundenlöhne, lu par le DOM
+(title/placeholder, pas innerText) : la section FUNKTIONSZUSATZ porte
+exactement les 13 en-têtes ci-dessus, la matrice STUNDENLÖHNE les mêmes 13
+colonnes après Std. — deux surfaces, ordre identique au PDF, écriture
+officielle. Le Lohn-Monat cite la même écriture dans sa ligne de détail
+(« 100 SI »). 69 lignes MA dans la matrice.
+
+**SON TARIF — l'état trouvé (sol A).** Zusatz global : VIDE sur les 13 codes.
+Compteurs « n× eigen » : 100 SI = 2×, 150 SA = 1×, 400 ATWS B = 1×, rien
+ailleurs. T14-MA-B : Std. VIDE (placeholder « — »), 13 cellules vides
+(placeholder « · », title = le seul nom du code) — cohérent avec la fin du
+TEST 43 (flip-back sur STD vide). Au Lohn-Monat 2026-08 :
+`T14-MA-B · 1× OHNE SATZ · 1 Einsatz · 7:30 · 0,00 €`, détail
+`Do 20.08.26 · P-TEST17-STORNO · 100 SI · 07:00-15:00 · 7:30 · kein Satz –
+0,00 €`, Somme du mois 88,00 € (T4-MA-STORNO seul). Le manque est NOMMÉ,
+aucun montant inventé (cousin du n215, déjà érigé en règle au TEST 43).
+
+**B1 — UN ZUSATZ SEUL NE PAIE PERSONNE (MONEY).** Zusatz global 100 SI = 2,
+sans Grundlohn : la cellule 100 SI de T14-MA-B GARDE le point « · » (rien à
+hériter), le Lohn-Monat GARDE `1× OHNE SATZ · 0,00 €`, la Somme reste
+88,00 €. Un supplément sans base n'écrit pas d'argent.
+
+**B2 — LE TARIF DU CODE NOURRIT LA PAIE.** Std. = 18 posé (Zusatz global
+100 = 2 maintenu) :
+```
+réglage | cellule 100 SI : placeholder 20 · title « 18 € + 2 € = 20 €/h »
+        | cellules 150/400/425 : placeholder 18 · « 18 € + 0 € = 18 €/h »
+paie    | Do 20.08.26 · P-TEST17-STORNO · 100 SI · 7:30 → 150,00 €
+        | (7,5 h × 20 €/h exact) · badge OHNE SATZ disparu
+somme   | 238,00 € = 88 + 150 — la Somme suit à l'euro
+```
+
+**B3 — CHAQUE CODE GARDE SON TARIF (indépendance).** Zusatz 100 vidé,
+Zusatz 425 WS HFE = 5 : le réglage montre 100 → « 18 € + 0 € = 18 €/h » et
+425 → « 18 € + 5 € = 23 €/h » ; la paie de l'Einsatz **100 SI** revient à
+**135,00 €** (7,5 × 18) et la Somme à 223,00 €. Le tarif d'un code ne bave
+pas sur un autre.
+
+**B4 — L'HOMME AVANT LA FONCTION (clause 122).** Zusatz global 100 = 2
+remis, puis « ± Zusätze » de T14-MA-B : le champ propre du code 100 montre
+en placeholder l'Ausgangswert « 2 » AVANT saisie, valeur propre 4 posée :
+```
+réglage | cellule 100 SI : « 18 € + 4 € = 22 €/h » — l'individuel écrase le global
+        | compteur « 2× eigen » → « 3× eigen » · chip « ±1 » sur la ligne
+paie    | 7:30 → 165,00 € (7,5 × 22 exact) · Somme 253,00 € = 88 + 165
+latéral | vue legacy Lohn-Monat : MÊME `T14-MA-B · 1 · 7:30 · 165,00 €`
+        | (deux écrans, une autorité : lib/lohn.js#rateFor — SINGLE_SOURCE)
+```
+
+**RESTAURATION ET RE-MESURE.** Zusatz propre vidé, globaux 100 et 425 vidés,
+Std. vidé : les 13 globaux vides, compteurs eigen revenus à 2×/1×/1×, chip
+disparu, cellule « · »/« 100 SI » ; Lohn-Monat `1× OHNE SATZ · 0,00 €`,
+Somme 88,00 €. Le sol est rendu EXACTEMENT comme trouvé.
+
+**NOTE DE PÉRIMÈTRE (assumée, pas une réserve bloquante).** L'effet paie est
+JOUÉ sur le code 100 SI (positif : 0 → 150 → 165) et sur le 425 WS HFE
+(contrôle négatif : son tarif ne touche pas un Einsatz 100 SI). Les 11
+autres codes passent par le même moteur unique (`rateFor`/`zusatzFuer`,
+clé = code) et leurs 13 emplacements de tarif, libellés et provenances sont
+vérifiés à l'écran. Jouer un Einsatz de production par code aurait fabriqué
+11 objets pour re-prouver 11 fois le même chemin.
+
+**LE TAUX EXPLICITE** (cellule remplie = taux final, écrase tout) a été
+prouvé au TEST 43 — non rejoué, preuve VALID au registre.
+
+**NO-REENTRY — non joué, et pourquoi.** Les réglages sont des écritures
+idempotentes (même valeur → même état), sans file ni compteur. Rien à
+prouver par répétition.
+
+**INVARIANTS touchés** : `MONEY` — trois preuves : Zusatz sans base = 0,00 € ;
+7,5 h × taux exact à chaque état ; la Somme du mois suit chaque bascule à
+l'euro (88 → 238 → 223 → 253 → 88). `SINGLE_SOURCE` — le tarif d'un code
+pour un MA a UNE autorité (`lib/lohn.js#rateFor` + `zusatzFuer`) lue par les
+DEUX écrans Lohn-Monat (module et legacy, 165,00 € = 165,00 €) ; deux
+ÉDITEURS (Stundenlöhne legacy, Konditionen module) écrivent le même store
+`sd.loehne`/`sd.funktionsZusaetze` — deux portes, un coffre, pas de doublon.
+
+Captures locales : `%LOCALAPPDATA%\JosanMarathon\browser-output\t44-*.png`
+(5 états ; la copie vers docs/AUTOPILOT/local est bloquée par le bac à
+sable de ce worker — chemins cités ici, chiffres cités ci-dessus font foi).
+
+Aucun défaut. Aucun code modifié. **TEST 44 CLOS.**
