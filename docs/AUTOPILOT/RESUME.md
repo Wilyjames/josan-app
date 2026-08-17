@@ -16,7 +16,7 @@ LAST_CLOSED=**RETEST P1 n°234 REVERS — PASS-JOUE.** Statut de P-TEST48-ZUSCHL
   et le plan du Mitarbeiter réaffiche la Schicht `✓ bestätigt`. **Le n°234 est
   clos aux deux volets.** Détail : ledger A § n°234 REVERS, STATE-DIFFS.
 NEXT_DEFECT=n235 (nextN = 235)
-LAST_COMMIT=voir ci-dessous (commit de ce tick, poussé)
+LAST_COMMIT=060991e (poussé) — registres du n°234 REVERS, aucun code applicatif
 LAST_BUILD=index-6CfVH45m.js (relu dans le DOM ce tick — inchangé, rien déployé)
 AUTH_STATE=**AUTHENTIFIÉ**, profil Administrator. Session persistée sur disque,
   survit au redémarrage du serveur Playwright. ⚠ après chaque `navigate` sur la
