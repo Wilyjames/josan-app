@@ -190,6 +190,52 @@ export const abgelehnteVon = (week, name, statusMap) =>
   zaehlende(week, name).filter((e) => (statusMap.get(e.id) || {}).st === "abgelehnt");
 
 // ------------------------------------------------------------
+//  TEST 27 (Wortlaut) — « les jours inconfirmables sont NOMMÉS »
+// ------------------------------------------------------------
+/** Ce que « Wochenplan bestätigen » va RÉELLEMENT confirmer.
+ *  `offeneVon` liste ce qui attend une réponse ; il ne dit pas si le
+ *  Mitarbeiter a encore le DROIT de la donner. La barre comptait `offeneVon`,
+ *  la commande n'agissait que sur ce filtre-ci : le bouton annonçait (2) et le
+ *  clic ne faisait rien. Un seul juge désormais, pour le compteur et pour
+ *  l'acte (invariant SINGLE_SOURCE). */
+export const faelligeVon = (week, name, statusMap, now = new Date()) =>
+  offeneVon(week, name, statusMap).filter((e) => selbstAntwortErlaubt(e, week.monday, now));
+
+/** Les jours de la semaine que ce Mitarbeiter NE PEUT PAS confirmer, nommés.
+ *  Deux causes distinctes, et aucune des deux n'était dite :
+ *    · `vorbei`       — la Schicht est terminée : `selbstAntwortErlaubt` dit
+ *                       non, `wocheBestaetigen` l'écarte, et rien ne le
+ *                       signalait. Seule l'Einsatzleitung confirme encore.
+ *    · `zaehlt_nicht` — storniert / Ausfall / nicht durchgeführt : la journée
+ *                       est affichée avec son motif, mais la barre concluait
+ *                       « Diese Woche keine Einsätze » alors qu'il y en avait.
+ *  Fonction PURE : ni React ni i18n. `tagName` vient de l'appelant, comme pour
+ *  `gedeckteTage` (lib/verlauf.js), sa sœur du n°192 — un humain lit
+ *  « Mittwoch », pas `b2:t3:p0`.
+ *  Un même jour peut porter deux Schichten : il n'est nommé qu'une fois. */
+export function nichtBestaetigbareTage(
+  week, name, statusMap, { now = new Date(), tagName = (i) => String(i) } = {}
+) {
+  if (!week || !name) return [];
+  const map = statusMap || new Map();
+  const gesehen = new Set();
+  const raus = [];
+  for (const e of weekEinsaetze(week)) {
+    if (e.name !== name) continue;
+    const grund = !(e.wirk.zaehlt || e.unbestaetigt)
+      ? "zaehlt_nicht"
+      : (["offen", "pendeln"].includes((map.get(e.id) || { st: "offen" }).st)
+         && !selbstAntwortErlaubt(e, week.monday, now)) ? "vorbei" : null;
+    if (!grund) continue;
+    const schluessel = `${e.tag}|${grund}`;
+    if (gesehen.has(schluessel)) continue;
+    gesehen.add(schluessel);
+    raus.push({ tag: e.tag, name: String(tagName(e.tag)), grund });
+  }
+  return raus.sort((a, b) => a.tag - b.tag);
+}
+
+// ------------------------------------------------------------
 //  §3.4 — « Ganze Woche bestätigen » ne signe pas de blanc-seing
 // ------------------------------------------------------------
 /** « La confirmation groupée ne couvre que les Schichten présentes au moment

@@ -8559,7 +8559,12 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
       </div>):null;})()}
     {/* §3.4 : ce qui est arrive APRES « Ganze Woche bestaetigen » se nomme. */}
     {week&&(()=>{const ns=best.neueSeit();
-      return <GanzeWocheLeiste anzahl={best.offene.length} neue={ns.neue} gedecktAm={ns.am}
+      // n°222, BALAYAGE DE FAMILLE : ce bandeau comptait `offene` comme la
+      // barre du bas — sur une semaine passée il annonçait « 2 Schichten
+      // warten auf deine Antwort » et offrait un « ✓✓ Ganze Woche bestätigen »
+      // que la commande refusait en silence. Il compte maintenant ce qui est
+      // RÉELLEMENT dû ; les jours écartés sont nommés par la barre du bas.
+      return <GanzeWocheLeiste anzahl={best.faellige.length} neue={ns.neue} gedecktAm={ns.am}
         busy={bstBusy} onAlle={wocheOk}/>;})()}
     <div className="mdays">
       {week?DAYS.map((day,d)=>{const list=eins.filter(e=>e.tag===d);
@@ -8691,9 +8696,28 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
       // du même coup le bouton « Wochenplan bestätigen », précisément dans le
       // seul état où il sert. `SchichtBestaetigung.jsx:25` avait déjà été
       // corrigé pour ce piège ; la barre était restée en arrière.
-      if(!eins.some(e=>e.wirk.zaehlt||e.unbestaetigt))return<button className="cbtn" disabled>{tt("Diese Woche keine Einsätze")}</button>;
-      if(best.alleGruen)return<div className="cok">{tt("✓ Plan bestätigt · danke")}</div>;
-      if(best.offene.length)return<button className="cbtn" disabled={bstBusy} onClick={wocheOk}>{tt("Wochenplan bestätigen")} ({best.offene.length})</button>;
+      // TEST 27 (Wortlaut) : « les jours inconfirmables sont NOMMÉS ». Deux
+      // silences vivaient ici. (1) Le compteur lisait `offene`, l'acte n'agit
+      // que sur `faellige` : sur une semaine passée le bouton annonçait (2),
+      // le clic ne faisait rien, aucun toast — `wocheOk` ne parle que si n>0.
+      // (2) Quand plus rien ne compte (storniert / Ausfall / nicht
+      // durchgeführt), la barre disait « Diese Woche keine Einsätze » avec
+      // quatre journées affichées juste au-dessus. Dans les deux cas la donnée
+      // existait — `selbstAntwortErlaubt` et `e.wirk` — et personne ne la
+      // lisait. On la lit, et on nomme les jours.
+      const nb=best.nichtBestaetigbar||[];
+      const nomme=(l)=>l.map(x=>tt(DAYS[x.tag])).join(" · ");
+      const nbV=nb.filter(x=>x.grund==="vorbei"),nbZ=nb.filter(x=>x.grund==="zaehlt_nicht");
+      const genannt=<>
+        {nbV.length>0&&<div className="cbar-hint">🚫 {tt("Vorbei — die Einsatzleitung bestätigt")}: {nomme(nbV)}</div>}
+        {nbZ.length>0&&<div className="cbar-hint">🚫 {tt("Nicht bestätigbar")}: {nomme(nbZ)}</div>}</>;
+      if(!eins.some(e=>e.wirk.zaehlt||e.unbestaetigt))
+        return nb.length?genannt:<button className="cbtn" disabled>{tt("Diese Woche keine Einsätze")}</button>;
+      if(best.alleGruen)return<>{nb.length>0&&genannt}<div className="cok">{tt("✓ Plan bestätigt · danke")}</div></>;
+      if(best.faellige.length)return<>
+        <button className="cbtn" disabled={bstBusy} onClick={wocheOk}>{tt("Wochenplan bestätigen")} ({best.faellige.length})</button>
+        {nb.length>0&&genannt}</>;
+      if(nb.length)return genannt;
       if(best.geaenderte.length)return<div className="cbar-hint">⚠ {tt("Geänderte Schichten bitte neu bestätigen")}</div>;
       return<div className="cbar-hint rot">✕ {best.abgelehnte.length} {tt("abgelehnt")} — {tt("Einsatzleitung ist informiert")}</div>;})()}
     </div>

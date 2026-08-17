@@ -28,6 +28,23 @@ Construire et maintenir ce graphe depuis le code réel et les preuves jouées. N
 | `sd.baustellenAdr` | `AFFECTS_TEST` | TEST 15 | la clause finale ne se joue qu'avec le carnet renseigné | 486a63a |
 | `unterkunft.entfernungKm` | `AFFECTS_INVARIANT` | SINGLE_SOURCE | une seule autorité d'écriture + saisie manuelle assumée | 486a63a |
 
+| `bestaetigung/logic.js#selbstAntwortErlaubt` | `CALLS` | `logic.js#faelligeVon` | l'autorité « ce que le clic confirmera » est bâtie dessus (`logic.js`) | n222 |
+| `logic.js#faelligeVon` | `READS` | `hooks.js#wocheBestaetigen` | l'acte n'envoie au repository que ce filtre (`hooks.js:66`) | n222 |
+| `logic.js#faelligeVon` | `DISPLAYS` | `App.jsx` barre `.cbar` (compteur) | `App.jsx:8718` — le « (N) » du bouton | n222 |
+| `logic.js#faelligeVon` | `DISPLAYS` | `GanzeWocheLeiste` (`anzahl`) | `App.jsx:8567` — bandeau « N Schichten warten auf deine Antwort » | n222 |
+| `logic.js#nichtBestaetigbareTage` | `DISPLAYS` | `App.jsx` barre `.cbar` (jours nommés) | `App.jsx` — « 🚫 Vorbei … » / « 🚫 Nicht bestätigbar … » | n222 |
+| `hooks.js#wocheBestaetigen` | `WRITES` | `repository.wocheBestaetigen` → `state:conf2` + Verlauf `woche_bestaetigt` | `repository.js:135-158` | n222 |
+| `repository.wocheBestaetigen` | `READS` | `lib/verlauf.js#gedeckteTage` → `VerlaufView#betroffenText` | `details.schichten` est la source des « ✓✓ <jour> » (n°192) | n222 |
+| `logic.js#faelligeVon` | `AFFECTS_INVARIANT` | SINGLE_SOURCE | un seul moteur pour le nombre annoncé et le nombre agi | n222 |
+| `logic.js#nichtBestaetigbareTage` | `AFFECTS_TEST` | TEST 27 (clause 2) | preuve écran KW 32 / KW 33 / KW 34 | n222 |
+
+**Arête volontairement ABSENTE** : `nichtBestaetigbareTage` → boutons `✓ Bestätigen` /
+`✕ Ablehnen` des cartes de jour. Vérifié : ces boutons sont rendus par
+`SchichtBestaetigung.jsx` et gouvernés par la règle de la COMMANDE
+(`schichtBestaetigen`), pas par la barre. Le correctif n°222 ne les touche pas
+et ne prétend pas les couvrir — la question « un refus de confirmation
+individuelle rétroactive dit-il son motif ? » reste à sa propre unité.
+
 **Arête volontairement ABSENTE** : `unterkunft.entfernungKm` → `optimierungsVorschlaege`.
 Vérifié dans `unterkunft/logic.js:897` : l'optimisation appelle `dist(a.u.adresse,
 z.u.adresse)` — une distance **entre deux logements**, et son propre

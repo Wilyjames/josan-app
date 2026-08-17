@@ -48,7 +48,7 @@ nommés sont corrigés/re-mesurés, les réserves sont écrites avec leur motif.
 | 24 | **CLOS** ⟵ *backfill* | n190 | matériel à rejouer sur un jour NON annulé ; `WhatsAppExport`/`MatTeamMsg` non joués |
 | 25 | **CLOS** (5/5, zéro défaut) | — | — |
 | 26 | **CLOS** ⟵ *backfill* | n191 | — |
-| 27 | **OUVERT** | n192 | **clause 2 non jouée : « les jours inconfirmables sont nommés »** |
+| 27 | **CLOS** ⟵ *clause 2 jouée le 17.08* | n192, n222 | — |
 | 28 | **CLOS** (5 clauses) | n193, n194 | — |
 | 29 | **CLOS** (4/4) | n195 | — |
 | 30 | **CLOS** (6/6) | n196..n199 | — |
@@ -64,7 +64,8 @@ nommés sont corrigés/re-mesurés, les réserves sont écrites avec leur motif.
 | 40 | **CLOS** (3 types) | n219, n220, n221 | — |
 | 41 | **CLOS** (zéro défaut) | — | — |
 | 42 | **CLOS** (zéro défaut) | — | — |
-| 43..100 | *non entamés* | | |
+| 43 | **CLOS** (zéro défaut) ⟵ *ligne ajoutée le 17.08* | — | — |
+| 44..100 | *non entamés* | | |
 
 **CE QUE CETTE TABLE A TROUVÉ.** La campagne se croyait au TEST 43. Elle est en
 réalité au **TEST 15** : deux TESTs ont été dépassés sans que leur dernière
@@ -78,10 +79,17 @@ clause soit jouée, et rien dans le ledger ne les rappelait à personne.
   tableau de ce TEST disait encore « NON JOUÉ » alors que le corps, plus bas, la
   joue et la déclare satisfaite (compteur « 31× UNBEKANNT ») : tableau périmé,
   ligne corrigée le 17.08.
-* **TEST 27** — la clause « les jours inconfirmables sont nommés » n'a pas pu
-  être montée (l'app refuse d'ajouter du personnel sur un jour annulé — bon
-  comportement, mesuré en différentiel). Le chemin restant est écrit au ledger :
-  activer le vendredi 21.08 du bloc `P-TEST17-STORNO`, y poser `T4-MA-STORNO`.
+* **TEST 27** — ✅ **payé le 17.08**. La clause « les jours inconfirmables sont
+  nommés » a été jouée sans monter quoi que ce soit : le terrain existait déjà
+  en **KW 32**, une semaine entièrement passée (voir la section du TEST 27
+  ci-dessous). Le montage lourd prévu — activer le vendredi 21.08 — s'est
+  révélé **inutile**, et c'est la leçon : avant de fabriquer un cas, faire le
+  tour des semaines déjà en base.
+
+**MISE À JOUR 17.08 de la table elle-même** : la ligne « 43..100 non entamés »
+était fausse dès son écriture — le TEST 43 avait été clos au commit `3435265`,
+AVANT que cette table soit posée. La table héritait de la même cécité qu'elle
+dénonçait. Ligne 43 ajoutée ; le curseur passe donc au **TEST 44**.
 
 Les **sept backfills** ne sont pas des verdicts inventés : chacun s'appuie sur
 un corps de section déjà joué en production, avec ses chiffres, sa chaîne
@@ -5238,6 +5246,120 @@ d'accuser l'outil.** Trois tentatives d'écriture sans effet ressemblaient à un
 panne d'instrument ; un seul essai sur le champ d'à côté a montré que l'outil
 allait bien et que c'était l'app qui refusait — ce qui a transformé un échec
 supposé en comportement établi.
+
+### TEST 27, clause 2 — **JOUÉE le 17.08. DÉFAUT n°222.** · TEST 27 **CLOS**
+
+**LE MONTAGE N'A PAS EU LIEU — il n'était pas nécessaire.** Le tick précédent
+avait écrit un chemin lourd (activer le vendredi 21.08 du bloc
+`P-TEST17-STORNO`, y poser `T4-MA-STORNO`, puis désactiver ensuite). Avant de
+l'exécuter, tour des semaines déjà en base dans la vue MA de `T4-MA-STORNO` :
+le cas y était **trois fois**, sans qu'on touche à rien. Aucune donnée de
+production n'a été fabriquée pour ce verdict.
+
+**IST, mesuré à l'écran** (https://josan-cockpit.de, profil Administrator,
+vue MA `T4-MA-STORNO`, chunk `index-BRCHcUYw.js`) :
+
+`KW 32 · 03.08-09.08.26` — semaine **entièrement passée** :
+
+    2 Schichten warten auf deine Antwort   [✓✓ Ganze Woche bestätigen]
+    05 Mi  T11-BAU-NACHTRAG   08:00-16:00  NICHT BESTÄTIGT · offen
+    06 Do  T14-BAU-PRAESENZ   07:00-15:00  NICHT BESTÄTIGT · offen
+    barre du bas : « Wochenplan bestätigen (2) »
+
+    CLIC → RIEN. Barre toujours « (2) ». Les deux jours toujours
+    « NICHT BESTÄTIGT · offen ». Aucun toast. Zéro erreur console, zéro
+    warning, aucune requête. **Un bouton mort, et muet.**
+
+`KW 33 · 10.08-16.08.26` — l'en-tête annonce « **4 Einsätze** », quatre
+journées sont affichées (Ausfall · 2× Storniert · Nicht durchgeführt) et la
+barre concluait : « **Diese Woche keine Einsätze** ».
+
+Dans les deux cas, **aucun jour inconfirmable n'est nommé** — ce que le
+Wortlaut exige mot pour mot.
+
+**CAUSE, famille (ii) — une valeur que personne ne lit.** `selbstAntwortErlaubt`
+(`logic.js:59`) sait déjà, Einsatz par Einsatz, si le Mitarbeiter a encore le
+droit de répondre. `wocheBestaetigen` (`hooks.js:66`) s'en servait pour bâtir
+`faellige` — **puis jetait le complément**. L'écran, lui, comptait `offene`,
+un nombre que l'acte ne tient pas : `if(!faellige.length) return 0`, et
+`wocheOk` ne parle que `if(n)`. Deux juges pour une seule question, et le
+perdant était muet. Second visage du même défaut : la barre testait
+`eins.some(zaehlt||unbestaetigt)` et, trouvant faux, **niait l'existence** des
+Einsätze affichés au-dessus au lieu de dire pourquoi ils sont inconfirmables.
+
+**DÉCISION** — on ne retire aucun jour de l'écran et on ne force aucune
+confirmation rétroactive (le cahier §2 réserve celle-ci à l'Einsatzleitung).
+**On nomme.** MOTIF : le Wortlaut demande que les jours soient *nommés*, pas
+qu'ils deviennent confirmables.
+
+**BALAYAGE DE FAMILLE** — le motif structurel « compteur ≠ acte » a été
+cherché sur tous les consommateurs de `best.offene`. Deux occurrences, toutes
+deux corrigées dans le même commit :
+  · `App.jsx:8718` — la barre du bas `.cbar` ;
+  · `App.jsx:8567` — le bandeau `GanzeWocheLeiste` (`anzahl={best.offene.length}`),
+    qui affichait « 2 Schichten warten auf deine Antwort » **et** un
+    « ✓✓ Ganze Woche bestätigen » actif sur la même semaine morte. Sans ce
+    second correctif, le défaut n'était réparé qu'à moitié — le premier
+    déploiement l'a d'ailleurs montré à l'écran, bandeau encore vivant.
+
+**CORRECTIF** — une seule autorité, deux lecteurs :
+  · `logic.js#faelligeVon` — ce que le clic confirmera VRAIMENT ; `hooks.js`
+    l'utilise pour l'acte ET l'expose pour le compteur (invariant
+    SINGLE_SOURCE : le nombre annoncé et le nombre agi sont le même calcul) ;
+  · `logic.js#nichtBestaetigbareTage` — les jours écartés, avec leur motif
+    (`vorbei` / `zaehlt_nicht`), fonction **pure**, sans React ni i18n : elle
+    rend l'index du jour, l'écran le nomme avec son `DAYS` traduit — même
+    partage que `gedeckteTage` (n°192), sa sœur.
+  · 2 libellés neufs × 6 langues (de·fr·en·tr·pl·ro).
+
+**RE-MESURE en production**, chunk `index-ByWO_mDG.js` vérifié chargé :
+
+    KW 32  →  🚫 Vorbei — die Einsatzleitung bestätigt: Mittwoch · Donnerstag
+              (et le bandeau mort a DISPARU : plus de bouton qui ne fait rien)
+    KW 33  →  🚫 Nicht bestätigbar: Montag · Dienstag · Samstag · Sonntag
+              (quatre jours nommés, autant que les « 4 Einsätze » de l'en-tête)
+    KW 34  →  « Wochenplan bestätigen (1) »
+              🚫 Nicht bestätigbar: Mittwoch        ← LE JOUR ANNULÉ, NOMMÉ
+
+**NON-RÉGRESSION, jouée au même écran** — le bouton devait rester capable
+d'agir. `KW 34`, clic sur « Wochenplan bestätigen (1) » :
+
+    Do 20.08  NICHT BESTÄTIGT  →  ✓ bestätigt
+    barre     →  🚫 Nicht bestätigbar: Mittwoch
+                 ✓ Plan bestätigt · danke
+
+**CHARNIÈRE PROUVÉE AUX DEUX BOUTS.** En amont, la barre annonce **(1)** et
+nomme le mercredi comme écarté. En aval, le Verlauf (447 entrées) porte :
+
+    🟢 Bestätigung · woche bestaetigt · 17.08.2026, 09:38
+       👤 T4-MA-STORNO · Administrator
+       — → bestaetigt
+       ✓✓ Donnerstag                    ← UN jour, celui-là même
+       tag: 17.08-23.08.26 · name: T4-MA-STORNO
+
+Un seul jour annoncé, un seul jour confirmé, un seul jour écrit — et le
+mercredi storniert n'y est pas, ce qui est juste : un jour annulé ne doit
+aucune confirmation. Le lecteur du n°192 tient sur du neuf.
+
+Chaîne : lint `LINT_EXIT=0` · vitest **480 fichiers / 7518 tests**
+`VITEST_EXIT=0` · build `EXIT=0` (`index-ByWO_mDG.js`) · deploy `EXIT=0` ·
+re-mesuré en prod avec sa non-régression au même écran.
+
+**VERDICT TEST 27 : CLOS — PASS-JOUÉ, 2 clauses / 2.** Défauts n°192 et n°222,
+tous deux corrigés et re-mesurés.
+
+LEÇON 106 — **un compteur qui n'est pas celui de l'acte est un mensonge qui
+attend son jour.** `offene` et `faellige` donnaient le même nombre sur toutes
+les semaines à venir ; la divergence n'apparaissait que sur une semaine passée,
+là où personne ne regarde. La règle : quand un écran affiche « (N) » à côté
+d'un bouton, N doit venir de la MÊME fonction que celle qui agira — pas d'une
+liste qui lui ressemble.
+
+LEÇON 107 — **faire le tour de l'existant avant de fabriquer un cas.** Le tick
+précédent avait conclu « il faut activer un vendredi et déplacer un
+Mitarbeiter » ; trois semaines déjà en base portaient le cas, dont deux plus
+sévères que celui qu'on allait construire. Une donnée de production non créée,
+c'est aussi un nettoyage qu'on n'aura pas à faire — et un risque en moins.
 
 ---
 

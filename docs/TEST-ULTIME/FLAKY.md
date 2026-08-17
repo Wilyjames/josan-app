@@ -2,6 +2,15 @@
 
 | unité/sonde | fingerprint identique ? | résultat 1 | résultat 2 | divergences | hypothèses | état | défaut |
 |---|---|---|---|---|---|---|---|
+| `npx vitest run` (suite complète) — `n163`, `n171` et un 3ᵉ fichier i18n | oui, même commit | 17.08 · 7 tests FAIL, tous « Test timed out in 5000ms » | mêmes fichiers seuls : 21 tests PASS en 1,56 s | uniquement sous charge parallèle (`import 1053 s` cumulé sur la passe rouge) | ces bancs re-parsent `App.jsx` (≈ 2 Mo) ; sous 480 fichiers concurrents le budget de 5 s est dépassé. **Artefact d'instrument, pas défaut applicatif** | `EXPLIQUÉ` — pas d'investigation ouverte | — |
+
+**⚠ CE QUE CE TIMEOUT A FAILLI CACHER (17.08).** La passe rouge affichait
+`3 failed | 477 passed`. Les trois fichiers étaient des timeouts — donc « rien
+de réel ». C'était faux : la MÊME passe contenait un vrai échec,
+`i18n.coverage.test.js` (5 langues sans traduction pour un libellé neuf), et
+il n'est apparu qu'à la relance, une fois les timeouts partis. **Un banc rouge
+pour cause d'instrument ne dispense pas de relire la liste complète des
+FAIL** — le bruit et le défaut voyagent dans le même rapport.
 
 Règle :
 - 1 divergence : enregistrer et re-prouver différentiellement ;

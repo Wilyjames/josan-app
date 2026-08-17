@@ -2638,6 +2638,28 @@ Object.assign(I18N.ro, {
 //  la couverture, dans les cinq langues d'un coup.)
 // ============================================================
 
+// ============================================================
+//  TEST 27 — « les jours inconfirmables sont NOMMÉS ».
+//  Deux libellés neufs de la barre de confirmation (vue Mitarbeiter). Ils sont
+//  posés ICI, après le merge de I18N_AUTO, pour que le générateur ne les
+//  écrase pas — même précaution que le bloc curé au-dessus.
+// ============================================================
+Object.assign(I18N.fr,{
+  "Nicht bestätigbar":"Non confirmable",
+  "Vorbei — die Einsatzleitung bestätigt":"Terminé — c'est la direction d'intervention qui confirme"});
+Object.assign(I18N.en,{
+  "Nicht bestätigbar":"Cannot be confirmed",
+  "Vorbei — die Einsatzleitung bestätigt":"Over — site management confirms these days"});
+Object.assign(I18N.tr,{
+  "Nicht bestätigbar":"Onaylanamaz",
+  "Vorbei — die Einsatzleitung bestätigt":"Geçti — bu günleri saha yönetimi onaylar"});
+Object.assign(I18N.pl,{
+  "Nicht bestätigbar":"Nie do potwierdzenia",
+  "Vorbei — die Einsatzleitung bestätigt":"Po terminie — te dni potwierdza kierownictwo"});
+Object.assign(I18N.ro,{
+  "Nicht bestätigbar":"Nu poate fi confirmat",
+  "Vorbei — die Einsatzleitung bestätigt":"Trecut — conducerea intervenției confirmă aceste zile"});
+
 const LOCALES={de:"de-DE",fr:"fr-FR",en:"en-GB",tr:"tr-TR",pl:"pl-PL",ro:"ro-RO"};
 function activeLocale(){return LOCALES[LANG]||LOCALES.de;}
 

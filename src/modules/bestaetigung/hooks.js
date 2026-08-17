@@ -21,7 +21,7 @@ import { unbestaetigteZeilen } from "./rueck.js";
 import {
   wochenStatus, legacyProjektion, offeneVon, geaenderteVon, abgelehnteVon,
   wochenBilanz, farbeFuer, sKey, schnappschuss,
-  selbstAntwortErlaubt, neueSeitBestaetigung,
+  neueSeitBestaetigung, faelligeVon, nichtBestaetigbareTage,
 } from "./logic.js";
 
 export function useBestaetigung(week, name, { onLegacy } = {}) {
@@ -63,8 +63,9 @@ export function useBestaetigung(week, name, { onLegacy } = {}) {
 
     const wocheBestaetigen = async () => {
       if (!name || !tag) return 0;
-      const faellige = offeneVon(week, name, statusMap)
-        .filter((e) => selbstAntwortErlaubt(e, week.monday)) // les finies : Einsatzleitung
+      // Le même juge que le compteur du bouton (`faellige` ci-dessous) : sans
+      // ça la barre annonce (2) et l'acte n'en confirme aucune.
+      const faellige = faelligeVon(week, name, statusMap)
         .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday) }));
       if (!faellige.length) return 0;
       const { auswirkungen } = await wocheBefehl({ week, name, faellige });
@@ -83,6 +84,12 @@ export function useBestaetigung(week, name, { onLegacy } = {}) {
       // §3.4 — ce qui est arrivé APRÈS « Ganze Woche bestätigen ».
       neueSeit: (wen) => neueSeitBestaetigung(week, wen || name, daten.conf2, statusMap),
       offene: name ? offeneVon(week, name, statusMap) : [],
+      // TEST 27 — ce que le clic confirmera vraiment, et les jours qu'il ne
+      // peut pas confirmer. Le hook rend l'INDEX du jour (`tag`) et le motif ;
+      // c'est l'écran qui les nomme via son DAYS traduit — le hook reste sans
+      // i18n, et la langue peut changer sans invalider ce useMemo.
+      faellige: name ? faelligeVon(week, name, statusMap) : [],
+      nichtBestaetigbar: name ? nichtBestaetigbareTage(week, name, statusMap) : [],
       geaenderte: name ? geaenderteVon(week, name, statusMap) : [],
       abgelehnte: name ? abgelehnteVon(week, name, statusMap) : [],
       alleGruen: name ? legacyProjektion(week, name, statusMap) : false,

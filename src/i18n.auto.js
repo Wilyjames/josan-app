@@ -1,6 +1,8 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Nicht bestätigbar": "Non confirmable",
+    "Vorbei — die Einsatzleitung bestätigt": "Terminé — c'est la direction d'intervention qui confirme",
     "Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen": "aucun droit à congés enregistré — vérifier le type de contrat",
     "Antrag ablehnen?": "Refuser la demande ?",
     "Grund der Ablehnung (geht an den Antragsteller)": "Motif du refus (transmis au demandeur)",
@@ -4386,6 +4388,8 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Nicht bestätigbar": "Cannot be confirmed",
+    "Vorbei — die Einsatzleitung bestätigt": "Over — site management confirms these days",
     "Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen": "no holiday entitlement on file — check the contract type",
     "Antrag ablehnen?": "Reject the request?",
     "Grund der Ablehnung (geht an den Antragsteller)": "Reason for the rejection (sent to the requester)",
@@ -8772,6 +8776,8 @@ export default {
   },
   "tr": {
     "Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen": "kayıtlı izin hakkı yok — sözleşme türünü kontrol edin",
+    "Nicht bestätigbar": "Onaylanamaz",
+    "Vorbei — die Einsatzleitung bestätigt": "Geçti — bu günleri saha yönetimi onaylar",
     "Antrag ablehnen?": "Talep reddedilsin mi?",
     "Grund der Ablehnung (geht an den Antragsteller)": "Ret gerekçesi (talep sahibine iletilir)",
     "z. B. Besetzung zu knapp in dieser Woche …": "ör. bu hafta kadro çok dar …",
@@ -13160,6 +13166,8 @@ export default {
     "Antrag ablehnen?": "Odrzucić wniosek?",
     "Grund der Ablehnung (geht an den Antragsteller)": "Powód odrzucenia (trafia do wnioskodawcy)",
     "z. B. Besetzung zu knapp in dieser Woche …": "np. zbyt mała obsada w tym tygodniu …",
+    "Nicht bestätigbar": "Nie do potwierdzenia",
+    "Vorbei — die Einsatzleitung bestätigt": "Po terminie — te dni potwierdza kierownictwo",
     "Dein Antrag wurde abgelehnt": "Twój wniosek został odrzucony",
     "AU nachreichen": "Dostarcz zwolnienie lekarskie",
     "AU-Bescheinigung nachgereicht": "Zwolnienie lekarskie dostarczone",
@@ -17546,6 +17554,8 @@ export default {
     "Grund der Ablehnung (geht an den Antragsteller)": "Motivul respingerii (transmis solicitantului)",
     "z. B. Besetzung zu knapp in dieser Woche …": "de ex. personal insuficient în această săptămână …",
     "Dein Antrag wurde abgelehnt": "Cererea ta a fost respinsă",
+    "Nicht bestätigbar": "Nu poate fi confirmat",
+    "Vorbei — die Einsatzleitung bestätigt": "Trecut — conducerea intervenției confirmă aceste zile",
     "AU nachreichen": "Trimite concediul medical",
     "AU-Bescheinigung nachgereicht": "Concediu medical trimis",
     "Datei konnte nicht gespeichert werden": "fișierul nu a putut fi salvat",
