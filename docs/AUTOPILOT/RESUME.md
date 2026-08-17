@@ -2,19 +2,24 @@
 
 phase  : P1 (TESTS 1..100)
 cursor : **TEST 31 — NOTATION & STELLUNGNAHME : OUVERT**
-nextN  : **n205**
+nextN  : **n206**
 profil de travail : **Administrator** (rendu comme trouve, I3)
 
 > La capsule dit OU REPRENDRE, pas ce qui s est passe.
 > L histoire est dans `docs/TEST-ULTIME/SZENARIEN.md` (ledger A), et lui seul.
 > Plafond 40 lignes.
 
-## ✅ n203 + n204 — detail au ledger A
+## ✅ n203 + n204 + n205 — detail au ledger A
 
-n203 (deploye, `index-C7BzTCEn.js`) : la faute ne se constate plus sans motif.
-n204 : le RETOUR ne reprenait rien — sa boite disait « 2× Stellungnahme
-abgeschlossen » pendant que la Dispo affichait « 2 offen ». Quatre chemins
-corriges. Banc : 6 echecs sur 9 sans le correctif, 9/9 avec.
+n203 : la faute ne se constate plus sans motif. n204 : le chemin de RETOUR
+reprend enfin ce qu il avait dit (4 chemins). n205 : la demande d explication
+avait une question et aucune porte — « Oeffnen » tombait sur un onglet sans
+formulaire, parce que le routeur ne savait lire que `ziel.bereich` et jamais
+`ziel.modal`. Bancs rouges avant / verts apres : 6/9 -> 9/9 pour n204 ET n205.
+
+RESERVES ECRITES sur n205, non deguisees en PASS : la reponse n est pas
+ATTACHEE a l affaire (la Dispo la lit comme un Gespraech), et le DELAI n
+existe pas — refuse d etre invente, un delai finit par nourrir une note.
 
 ## ⛔ UN SEUL CHANTIER DE CODE A LA FOIS, ET COMMIT TOT
 
@@ -24,12 +29,12 @@ effaces du disque, rien de commite). Voir I16.
 
 ## PROCHAIN GESTE
 
-· TEST 31, clause restante : la **Stellungnahme demandee, sa reponse, son
-  delai**. La demande PART (notif `stellungnahme_offen`, cible `tab:"antr"`),
-  mais aucun module cote salarie ne porte de reponse ni de **Frist**. A JOUER
-  a l ecran (MITARBEITER-ANSICHT > Antraege) avant de le nommer (P4).
-· TEST 31, clause restante : l **effet de la note sur l assistant de
-  planification** (`hinweiseFuerPersonen`, `App.jsx:3154`).
+· **DERNIERE clause du TEST 31** : l **effet de la note sur l assistant de
+  planification** (`hinweiseFuerPersonen`, `App.jsx:3154`). A JOUER a l ecran
+  cote Dispo. Apres elle, le TEST 31 se CLOT et on passe au TEST 32 (bareme
+  reglable : vaut pour l avenir, ne reecrit pas le passe, trace du changement).
+· Candidat non converti : `stellungnahmeStatus` (« erledigt ») ne touche
+  aucune cloche — 5e chemin de la famille n204. A mesurer avant de nommer.
 Sur qui : **`T4-MA-STORNO`** — jamais un vrai salarie (I2).
 
 ## INSTRUMENT — quatre pieges payes

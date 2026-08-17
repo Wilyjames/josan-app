@@ -7290,3 +7290,33 @@ un retrait de décision, la demande revient **avec son adresse**.
 j'avais comparé le correctif à lui-même, le flux parallèle l'ayant déjà
 commité dans `HEAD`. Leçon : pour la mesure « avant », viser le commit
 d'avant le correctif, pas `HEAD`.
+
+### ✅ n°205 — RE-MESURÉ EN PRODUCTION, chunk `index-BAMJ-Xzk.js`
+
+Deux rechargements, chunk vérifié contre `dist/assets/`. Le correctif ne vaut
+que pour les demandes NEUVES — les cloches déjà posées gardent leur ancienne
+cible. J'ai donc régénéré celle de `P-TEST31-BAUSTELLE` par le chemin du
+n°204 (décider, puis reprendre), ce qui la réémet avec la nouvelle adresse.
+
+**LE DIFFÉRENTIEL VIT DANS LE MÊME ÉCRAN (P5)** — deux cloches côte à côte
+dans la même boîte, le même geste sur chacune :
+
+| cloche | `ziel` | ce que fait son propre `Öffnen` |
+|---|---|---|
+| `466ad3f6` · `P-TEST31-NOMMER` (avant) | `{tab:"antr"}` | l'onglet s'ouvre, **aucun formulaire** |
+| `90fcced5` · `P-TEST31-BAUSTELLE` (après) | `{tab:"antr", modal:"gespraech"}` | **le formulaire s'ouvre** : `THEMA / WUNSCHTERMIN`, zone de texte |
+
+Une seule variable change entre les deux lignes : la présence de `modal` dans
+la cible. Console sans erreur.
+
+**P6 PAYÉ EN DIRECT** : mon premier clic a « échoué » — pas de formulaire. La
+tentation était d'accuser le correctif. J'ai d'abord demandé *sur quel objet
+mon geste a atterri* : le premier `Öffnen` de la liste appartenait à la
+cloche **non régénérée**. Le correctif était bon, ma visée ne l'était pas.
+
+**OBSERVATION, PAS DÉFAUT** : le formulaire s'ouvre avec son libellé
+d'origine — `THEMA / WUNSCHTERMIN`, « z. B. Gespräch über Einsatzgebiet, gern
+Di/Mi ». Correct pour une demande d'entretien, un peu de travers pour une
+version des faits. Ce qui manque est un libellé contextuel, pas une porte :
+la porte existe maintenant. Noté, non converti — et à instruire avec la
+réserve « réponse attachée à l'affaire », qui est le même sujet.
