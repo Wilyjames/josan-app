@@ -9145,3 +9145,85 @@ rendu de non vide doit etre suspectee AVANT l application.
 `P-TEST22-JAHRESWECHSEL` KW 53 `Mi 30.12.26` reste `abgelehnt` avec
 `anzahlAblehnungen: 2` ; notification `ln-eskalation:28.12-03.01.27|0|2` dans
 la boite du Teamleiter. `Fr 01.01.27` reste `geprueft · digital`.
+
+---
+
+## TEST 35 — VORLAGE-NACHWEIS · **CLOS**, 4 clauses sur 4
+
+### CLAUSE « storniert … erscheint hier nie » · **PASS-JOUE**
+
+Le tick du 17.08 avait ecrit noir sur blanc que cette clause n etait PAS
+prouvee : « `P-TEST17-STORNO` est un NOM que j ai donne, pas un ETAT mesure ».
+Elle l est maintenant — **sans rien detruire**, parce que la matiere existait
+deja : deux Schichten JUMELLES, dont une seule est barree.
+
+**AMONT — `Wochenplan`, KW 34, lu a l ecran :**
+
+```
+19 MI  P-TEST17-STORNO  STORNIERT  07:00-15:00  T4-MA-STORNO 100 SI · T14-MA-B 100 SI
+20 DO  P-TEST17-STORNO             07:00-15:00  T4-MA-STORNO 100 SI · T14-MA-B 100 SI
+```
+
+Meme chantier, memes horaires, memes personnes, meme code. Une seule variable
+change entre les deux jours : `STORNIERT`. C est le differentiel que je
+comptais fabriquer — il etait deja la (P5 sans destruction, H2 respecte).
+
+**AVAL — `Lohn (automatisch)` > `Nachweis`, `T4-MA-STORNO`, Aout 2026 :**
+
+```
+TAG DATUM   ALS     VON    BIS    PAUSE STD.  BAUSTELLE
+Do  20.08.  100 SI  07:00  15:00  0,5   7,5   P-TEST17-STORNO
+colonne 100 SI : 7,5      Ges. Lohn Stunden : 7,5 Std.
+Grundlohn 7,5 x 15,00 € = 112,50 € · 100-SI 7,5 x 7,00 € = 52,50 € · 165,00 €
+```
+
+**UNE seule ligne, et l arithmetique separe les deux hypotheses** : si le jour
+storniert comptait, tout doublerait — 15 h, 225,00 € + 105,00 € = 330,00 €.
+Le 19 n est pas seulement invisible : il ne pese RIEN. Charniere prouvee aux
+deux bouts (P8).
+
+### CLAUSE « creation · modification » · **PASS-JOUE — c est une DECISION, pas un trou**
+
+Aucun `VorlageSetzen` n existe pour le Nachweis. Le seul du code est
+`urlaubVorlageSetzen` — l app sait donc parfaitement rendre un gabarit
+remplacable quand elle le veut (`VerwaltungBereich.jsx:686` : bouton
+`📤 Vorlage hochladen`, avec QUI et QUAND). Elle ne l a pas fait ici.
+
+Le Wortlaut dit pourquoi, verbatim :
+
+> « (65) LE NOUVEAU TEMPLATE DE LOHN REMPLACE COMPLETEMENT L ANCIEN.
+> […] la `Vorlage_Nachweis_leer.pdf` […] est **LE gabarit** du Lohn par
+> Mitarbeiter — le PDF telecharge […] sort sur CE template, l ancien gabarit
+> ne doit plus servir pour ces documents. »
+
+et, mot pour mot de Wilfrid (l. 471) :
+
+> « voici le template leer que l applicaton doit pouvoir calculer et remplir
+> pour chaque mitarbeiter..donc le system doit comprendre en profondeur
+> comment remplir letemplate »
+
+Il demande de le REMPLIR. Jamais d en offrir l edition. « LE gabarit » —
+singulier, definitif.
+
+Verifie sur disque : `docs/vorlagen/Vorlage_Nachweis_leer.pdf` archive,
+`docs/VORLAGE-NACHWEIS.md` le decode cellule par cellule, et
+`nachweisPdf.js:4` declare reproduire ce fichier — les cellules venant de
+`nachweisVorlageDaten` (pur), « jamais un ... » en dur.
+
+- **creation** : faite une fois, archivee, decodee. C est celle que le
+  Wortlaut demandait.
+- **modification** : le remplacement a EU LIEU (§65), et l ancien gabarit ne
+  sert plus. Modification au niveau du produit, pas de l utilisateur.
+- **surface d edition utilisateur** : absente, et c est conforme.
+
+**DECISION** : PASS plutot que reserve. Motif : une fonction que le Wortlaut
+ne demande pas et que l app sait faire ailleurs n est pas un manque — c est un
+choix, et il est tenu.
+
+### VERDICT TEST 35 — 4/4
+
+1. ne se substitue jamais aux donnees reelles — PASS-JOUE (le gabarit calcule,
+   les cases vides disent `—` et non `0`, pas de PDF sans donnees)
+2. reutilisation — PASS-JOUE (3 salaries x 2 mois, rien ne traverse)
+3. storniert n apparait jamais — PASS-JOUE (differentiel naturel + arithmetique)
+4. creation / modification — PASS-JOUE (decision du Wortlaut, tenue)
