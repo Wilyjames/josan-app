@@ -18,3 +18,15 @@ Règle :
 - 2 divergences sans changement pertinent : `FLAKY_INVESTIGATION_REQUIRED` ;
 - un retry heureux n'efface pas un FAIL ;
 - `DONE` interdit tant qu'une ligne `FLAKY_INVESTIGATION_REQUIRED` reste ouverte.
+
+**3ᵉ occurrence, tick T46 (17.08).** Suite complète : 14 FAIL — 12 « timed
+out in 5000ms » (n173, lohn logic, stammdaten, szenario.15, n124,
+design.schrift, audit.lohn ×2, n147, cloche-tous-profils) **+ 2 ASSERTIONS
+DE DURÉE** (`audit.last-200` : « Lohnlauf dauerte 23034 ms » et « ratio
+7.36 ») — nouveau sous-cas : les bancs de PERFORMANCE mesurés sous 484
+fichiers concurrents échouent sur leurs seuils sans que l'app ait changé.
+Les 10 fichiers rejoués SEULS : **141/141 verts en 4,98 s** (Lohnlauf 200
+MA : 23 s → vert). Liste FAIL intégralement relue (leçon du 17.08) : aucun
+vrai échec caché. Même ligne de famille EXPLIQUÉE ; règle pratique : un
+verdict de performance ne se prend JAMAIS sur la passe complète (cf.
+PERFORMANCE-BUDGETS, contexte de mesure).

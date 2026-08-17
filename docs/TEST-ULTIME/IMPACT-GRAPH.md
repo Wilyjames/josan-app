@@ -95,3 +95,12 @@ BAUSTELLEN — une journée de catégorie n'a pas de chantier ; l'y injecter
 fausserait la marge par chantier. Concept distinct, documenté au DATA-LINEAGE.
 Si un TEST du Statistiker exige un jour le coût personnel TOTAL, l'arête se
 discutera là, pas en silence ici.
+
+**n226 (17.08, TEST 46)** : nouvelles arêtes de TRACE (pas de changement de
+calcul) — `KonditionenTab#{setAbsenzRegel,absenzStandard,setNachweisSatz,
+setRegel,setLohnSatz,setPause/add/del,setKonfig}` → `lib/verlauf.js#logEreignis`
+→ `state:eventlog` → `verlaufListe("lohn")` → écran VERLAUF. Idem legacy
+`ZuschlagConfig#{upd,updTage,add,del,addF,delF}` et `Stammdaten#Pausenregel`.
+Les moteurs de paie (`rateFor`, `berechneLohnMonat`, `kategorienLohn`,
+`nachweisMonat`) sont INCHANGÉS — les PASS T43/T44/T45 restent VALID
+(voisin re-joué au sol : 88,00 €, PASS-REGISTRY).

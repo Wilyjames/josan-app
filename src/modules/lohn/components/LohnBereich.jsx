@@ -23,6 +23,7 @@ import { dateLabel, monthKey, monthLabel, dayDate, DAYS_S } from "../../../lib/d
 import { allEinsaetze, FUNKTIONEN } from "../../../lib/woche.js";
 import { setPausenregel, maByName, ZUSCHLAG_DEF } from "../../../lib/lohn.js";
 import { sGet } from "../../../lib/storage.js";
+import { logEreignis } from "../../../lib/verlauf.js";
 import { kategorienAusDaten, kategorienVerlauf, nachweisReihe } from "../nachweis.js";
 // n°71 : les jours Büro validés nourrissent aussi le PDF du Verlaufs (Bloc 29).
 import { bueroRepository } from "../buero.js";
@@ -687,8 +688,37 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
 // ============================================================
 //  3) KONDITIONEN EINSTELLBAR
 // ============================================================
+// n°226 : la valeur d'avant de chaque champ à frappe libre, prise au focus,
+// comparée au blur — hors composant pour rester hors du rendu React.
+const spurVorher = {};
 function KonditionenTab({ sd, setStammdaten, kf, toast }) {
   const konfig = kf.konfig;
+  // n°226 (TEST 46, famille du n°134) : CE panneau décide de la paie de tous —
+  // grille n°104, %-Sätze, Pausen, Regeln, Konfig. Mesuré en production : sept
+  // Vertragsarten portaient « urlaub:false » sans auteur, sans date, sans
+  // motif — l'écran écrivait l'état, jamais le journal, pendant que le même
+  // geste legacy (Stundenlöhne) trace depuis le n°134. Même machine ici :
+  // `ref` porte le sujet (leçon n°129 — c'est le seul champ que l'afficheur
+  // rend), a===b n'écrit rien, un champ vide se lit « — », et le journal ne
+  // bloque jamais une saisie. Les champs à frappe libre passent par `spur`
+  // (focus→blur) : une entrée par changement réel, jamais une par caractère.
+  // (Porteur module-scope, pas un useRef : la règle react-hooks/refs interdit
+  // de toucher `current` dans une fonction née au rendu — la sémantique reste
+  // celle du n°134 : clé unique par case, effacée après usage.)
+  const journal = (aktion, ref, vorher, nachher) => {
+    const a = vorher == null || vorher === "" ? "—" : String(vorher);
+    const b = nachher == null || nachher === "" ? "—" : String(nachher);
+    if (a === b) return;
+    try { logEreignis({ domaene: "lohn", aktion, ref, vorher: a, nachher: b }); } catch { /* le journal ne bloque jamais une saisie */ }
+  };
+  const spur = (k, aktion, ref) => ({
+    onFocus: (e) => { spurVorher[k] = e.target.value; },
+    onBlur: (e) => {
+      const v0 = spurVorher[k];
+      if (v0 !== undefined) journal(aktion, ref, v0, e.target.value);
+      delete spurVorher[k];
+    },
+  });
   const setLohnSatz = (id, key, v) => {
     const L = { ...(sd.loehne || {}) };
     L[id] = { ...(L[id] || {}), [key]: v === "" ? "" : +v };
@@ -711,7 +741,20 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
   const addPause = () => pauseSchreiben([...pausen, { h: 0, min: 0 }]);
   const delPause = (i) => pauseSchreiben(pausen.filter((_, j) => j !== i));
 
-  const setKonfig = async (patch) => { await kf.konfigSetzen(patch); toast && toast(tt("Konditionen gespeichert")); };
+  // n°226 : chaque interrupteur du Lohn automatique dit qui l'a tourné.
+  // `zielStundenWoche` tape à chaque frappe → sa trace passe par `spur` sur
+  // le champ, pas ici (sinon une entrée par caractère).
+  const KONFIG_LABEL = {
+    ausfallBezahltZuschlaege: "Ausfall (bezahlt): Zuschläge einrechnen",
+    nurBestaetigt: "Nur bestätigte Stunden zählen",
+    rundung: "Brutto-Rundung",
+  };
+  const konfigWert = (v) => (v === true ? "an" : v === false ? "aus" : v);
+  const setKonfig = async (patch) => {
+    for (const [k, v] of Object.entries(patch || {}))
+      if (KONFIG_LABEL[k]) journal("lohn-regel geaendert", { regel: KONFIG_LABEL[k] }, konfigWert(konfig[k]), konfigWert(v));
+    await kf.konfigSetzen(patch); toast && toast(tt("Konditionen gespeichert"));
+  };
 
   // n°104 : une case réglée = déviation CONSCIENTE du standard (n°64) ;
   // « Standard » efface la ligne et rend la règle de la maison.
@@ -769,6 +812,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
               <label key={k}>{tt(l)}
                 <input className="inp" type="number" step="5" min="0"
                   value={satzWert(k)} placeholder={String(k === "fz" ? 125 : NACHWEIS_SAETZE_STANDARD[k])}
+                  {...spur(`ns|${k}`, "nachweis-satz geaendert", { satz: l, einheit: "%" })}
                   onChange={(e) => setNachweisSatz(k, e.target.value)} /> %
               </label>))}
           </div>
@@ -796,10 +840,20 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
                     <td key={z.id} className="c">
                       <input type="checkbox" checked={absenzBezahlt(sd, { vertrag: v.id }, z.id)}
                         title={`${v.label} · ${tt(z.name)}`}
-                        onChange={(e) => setAbsenzRegel(v.id, z.id, e.target.checked)} />
+                        onChange={(e) => {
+                          // n°226 : la case qui décide si l'Urlaub d'un contrat
+                          // est payé écrit d'abord son témoin, puis la règle.
+                          journal("absenz-regel geaendert", { vertragsart: v.label, kategorie: z.name },
+                            absenzBezahlt(sd, { vertrag: v.id }, z.id) ? "bezahlt" : "unbezahlt",
+                            e.target.checked ? "bezahlt" : "unbezahlt");
+                          setAbsenzRegel(v.id, z.id, e.target.checked);
+                        }} />
                     </td>))}
                   <td className="no-print">{abweichend &&
-                    <button className="linkbtn" onClick={() => absenzStandard(v.id)}>{tt("Standard")}</button>}</td>
+                    <button className="linkbtn" onClick={() => {
+                      journal("absenz-regeln standard", { vertragsart: v.label }, "abweichend", "Standard");
+                      absenzStandard(v.id);
+                    }}>{tt("Standard")}</button>}</td>
                 </tr>);
               })}</tbody>
             </table>
@@ -828,6 +882,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
             </label>
             <label>{tt("Ziel-Wochenstunden")}
               <input className="inp" type="number" step="1" value={konfig.zielStundenWoche}
+                {...spur("kz", "lohn-regel geaendert", { regel: "Ziel-Wochenstunden" })}
                 onChange={(e) => setKonfig({ zielStundenWoche: +e.target.value })} />
             </label>
           </div>
@@ -849,9 +904,11 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
               const L = (sd.loehne || {})[m.id] || {};
               return (<tr key={m.id}><td className="b">{m.name}</td>
                 <td className="r"><input className="inp cell lohn" type="number" step="0.5" value={L.std ?? ""}
-                  placeholder="—" onChange={(e) => setLohnSatz(m.id, "std", e.target.value)} /></td>
+                  placeholder="—" {...spur(`std|${m.id}`, "grundlohn geaendert", { mitarbeiter: m.name, einheit: "EUR/h" })}
+                  onChange={(e) => setLohnSatz(m.id, "std", e.target.value)} /></td>
                 {FUNKTIONEN.map((f) => <td key={f} className="r"><input className="inp cell lohn" type="number" step="0.5"
-                  value={L[f] ?? ""} placeholder="·" onChange={(e) => setLohnSatz(m.id, f, e.target.value)} /></td>)}
+                  value={L[f] ?? ""} placeholder="·" {...spur(`fn|${m.id}|${f}`, "fester stundensatz geaendert", { mitarbeiter: m.name, funktion: f })}
+                  onChange={(e) => setLohnSatz(m.id, f, e.target.value)} /></td>)}
               </tr>);
             })}</tbody></table></div>
         </div>
@@ -869,12 +926,24 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
             </tr></thead>
             <tbody>{regeln.map((r, i) => (
               <tr key={r.id || i}>
-                <td><input type="checkbox" checked={!!r.aktiv} onChange={(e) => setRegel(i, { aktiv: e.target.checked })} /></td>
-                <td><input className="inp cell" style={{ width: 160 }} value={r.name || ""} onChange={(e) => setRegel(i, { name: e.target.value })} /></td>
-                <td className="r"><input className="inp cell" style={{ width: 64 }} type="number" value={r.proz ?? ""} onChange={(e) => setRegel(i, { proz: +e.target.value })} /> %</td>
+                <td><input type="checkbox" checked={!!r.aktiv} onChange={(e) => {
+                  journal("zuschlag-regel geaendert", { regel: r.name || "—", feld: "aktiv" },
+                    r.aktiv ? "an" : "aus", e.target.checked ? "an" : "aus");
+                  setRegel(i, { aktiv: e.target.checked });
+                }} /></td>
+                <td><input className="inp cell" style={{ width: 160 }} value={r.name || ""}
+                  {...spur(`zr|${r.id || i}|name`, "zuschlag-regel geaendert", { regel: r.name || "—", feld: "name" })}
+                  onChange={(e) => setRegel(i, { name: e.target.value })} /></td>
+                <td className="r"><input className="inp cell" style={{ width: 64 }} type="number" value={r.proz ?? ""}
+                  {...spur(`zr|${r.id || i}|proz`, "zuschlag-regel geaendert", { regel: r.name || "—", feld: "prozent" })}
+                  onChange={(e) => setRegel(i, { proz: +e.target.value })} /> %</td>
                 <td>{r.typ === "nacht" ? tt("Nacht (Zeitfenster)") : r.typ === "feiertag" ? tt("Feiertage") : r.typ === "tag" ? tt("Wochentag(e)") : tt("Immer")}</td>
-                <td className="r">{r.typ === "nacht" ? <input className="inp cell" style={{ width: 64 }} value={r.von || ""} onChange={(e) => setRegel(i, { von: e.target.value })} /> : "—"}</td>
-                <td className="r">{r.typ === "nacht" ? <input className="inp cell" style={{ width: 64 }} value={r.bis || ""} onChange={(e) => setRegel(i, { bis: e.target.value })} /> : "—"}</td>
+                <td className="r">{r.typ === "nacht" ? <input className="inp cell" style={{ width: 64 }} value={r.von || ""}
+                  {...spur(`zr|${r.id || i}|von`, "zuschlag-regel geaendert", { regel: r.name || "—", feld: "von" })}
+                  onChange={(e) => setRegel(i, { von: e.target.value })} /> : "—"}</td>
+                <td className="r">{r.typ === "nacht" ? <input className="inp cell" style={{ width: 64 }} value={r.bis || ""}
+                  {...spur(`zr|${r.id || i}|bis`, "zuschlag-regel geaendert", { regel: r.name || "—", feld: "bis" })}
+                  onChange={(e) => setRegel(i, { bis: e.target.value })} /> : "—"}</td>
               </tr>
             ))}</tbody></table></div>
           <div className="hint">{tt("Nacht = Zeitfenster (z. B. 22:00–06:00) · Sonntag/Samstag/Feiertag nach Wochentag bzw. Feiertagsliste.")}</div>
@@ -891,12 +960,22 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
             <thead><tr><th className="r">{tt("ab Std.")}</th><th className="r">{tt("Pause (Min.)")}</th><th /></tr></thead>
             <tbody>{pausen.map((p, i) => (
               <tr key={i}>
-                <td className="r"><input className="inp cell" style={{ width: 72 }} type="number" step="0.5" value={p.h ?? ""} onChange={(e) => setPause(i, "h", e.target.value)} /></td>
-                <td className="r"><input className="inp cell" style={{ width: 72 }} type="number" value={p.min ?? ""} onChange={(e) => setPause(i, "min", e.target.value)} /></td>
-                <td className="r"><button className="btn ghost sm" onClick={() => delPause(i)}>✕</button></td>
+                <td className="r"><input className="inp cell" style={{ width: 72 }} type="number" step="0.5" value={p.h ?? ""}
+                  {...spur(`p|${i}|h`, "pausenregel geaendert", { stufe: String(i + 1), feld: "ab Std." })}
+                  onChange={(e) => setPause(i, "h", e.target.value)} /></td>
+                <td className="r"><input className="inp cell" style={{ width: 72 }} type="number" value={p.min ?? ""}
+                  {...spur(`p|${i}|min`, "pausenregel geaendert", { stufe: String(i + 1), feld: "Pause (Min.)" })}
+                  onChange={(e) => setPause(i, "min", e.target.value)} /></td>
+                <td className="r"><button className="btn ghost sm" onClick={() => {
+                  journal("pausenregel stufe entfernt", { stufe: String(i + 1) }, `${p.h}h → ${p.min}min`, "—");
+                  delPause(i);
+                }}>✕</button></td>
               </tr>
             ))}</tbody></table></div>
-          <button className="btn" onClick={addPause}>{tt("+ Stufe hinzufügen")}</button>
+          <button className="btn" onClick={() => {
+            journal("pausenregel stufe hinzugefuegt", { stufe: String(pausen.length + 1) }, "—", "0h → 0min");
+            addPause();
+          }}>{tt("+ Stufe hinzufügen")}</button>
         </div>
       </section>
     </div>

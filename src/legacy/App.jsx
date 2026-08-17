@@ -6447,30 +6447,57 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
 // ---------- LOHN-MONAT (Kalendermonat · Zuschläge · MA-Verlauf · Monats-Abschluss) ----------
 function ZuschlagConfig({sd,setStammdaten}){
   const Z=sd.zuschlaege||ZUSCHLAG_DEF;
+  // n°226 : ces Regeln et cette liste de Feiertage SONT la paie (NZ/SZ/FZ et
+  // la Feiertagsvergütung n°104/n°223) — même trace que LohnSaetze (n°134) :
+  // `ref` porte le sujet, a===b n'écrit rien, le journal ne bloque jamais.
+  const vorherRef=React.useRef({});
+  const journal=(aktion,ref,vorher,nachher)=>{
+    const a=vorher==null||vorher===""?"—":String(vorher);
+    const b=nachher==null||nachher===""?"—":String(nachher);
+    if(a===b)return;
+    try{logEreignis({domaene:"lohn",aktion,ref,vorher:a,nachher:b});}catch{/* le journal ne bloque jamais une saisie */}};
+  const spur=(k,aktion,ref)=>({
+    onFocus:e=>{vorherRef.current[k]=e.target.value;},
+    onBlur:e=>{const v0=vorherRef.current[k];
+      if(v0!==undefined)journal(aktion,ref,v0,e.target.value);
+      delete vorherRef.current[k];}});
   const upd=(i,f,v)=>{const regeln=Z.regeln.map((r,x)=>x===i?{...r,[f]:v}:r);
     setStammdaten({...sd,zuschlaege:{...Z,regeln}});};
   const updTage=(i,wd)=>{const r=Z.regeln[i];const t=new Set(r.tage||[]);
+    const hatte=t.has(wd);
+    journal("zuschlag-regel geaendert",{regel:r.name||"—",feld:"tag "+DAYS_S[wd]},hatte?"an":"aus",hatte?"aus":"an");
     t.has(wd)?t.delete(wd):t.add(wd);upd(i,"tage",[...t].sort());};
-  const add=()=>setStammdaten({...sd,zuschlaege:{...Z,regeln:[...Z.regeln,{id:uid(),name:"Neuer Zuschlag",proz:10,typ:"nacht",von:"22:00",bis:"06:00",tage:[],aktiv:false}]}});
-  const del=async(i)=>{if(await frage({titel:tt("Zuschlag-Regel löschen?"),text:(Z.regeln[i]||{}).name||undefined}))setStammdaten({...sd,zuschlaege:{...Z,regeln:Z.regeln.filter((_,x)=>x!==i)}});};
+  const add=()=>{journal("zuschlag-regel hinzugefuegt",{regel:"Neuer Zuschlag"},"—","10% nacht (inaktiv)");
+    setStammdaten({...sd,zuschlaege:{...Z,regeln:[...Z.regeln,{id:uid(),name:"Neuer Zuschlag",proz:10,typ:"nacht",von:"22:00",bis:"06:00",tage:[],aktiv:false}]}});};
+  const del=async(i)=>{if(await frage({titel:tt("Zuschlag-Regel löschen?"),text:(Z.regeln[i]||{}).name||undefined})){
+    const r=Z.regeln[i]||{};
+    journal("zuschlag-regel geloescht",{regel:r.name||"—"},`${r.proz??"?"}% ${r.typ||"?"}`,"—");
+    setStammdaten({...sd,zuschlaege:{...Z,regeln:Z.regeln.filter((_,x)=>x!==i)}});}};
   const[fTxt,setFTxt]=useState("");
   const addF=()=>{const d=clean(fTxt);if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return;
-    if(!(Z.feiertage||[]).includes(d))setStammdaten({...sd,zuschlaege:{...Z,feiertage:[...(Z.feiertage||[]),d].sort()}});
+    if(!(Z.feiertage||[]).includes(d)){
+      journal("feiertag hinzugefuegt",{datum:d},"—",d);
+      setStammdaten({...sd,zuschlaege:{...Z,feiertage:[...(Z.feiertage||[]),d].sort()}});}
     setFTxt("");};
-  const delF=(d)=>setStammdaten({...sd,zuschlaege:{...Z,feiertage:(Z.feiertage||[]).filter(x=>x!==d)}});
+  const delF=(d)=>{journal("feiertag entfernt",{datum:d},d,"—");
+    setStammdaten({...sd,zuschlaege:{...Z,feiertage:(Z.feiertage||[]).filter(x=>x!==d)}});};
   return(<div>
     <Sec n="%" t="ZUSCHLAG-REGELN — BEGINN, ENDE, PROZENT: ALLES EINSTELLBAR"
       sub="Jede Regel: Prozentsatz aufs Grundgehalt der Funktion, minutengenau. Nacht = Zeitfenster (auch über Mitternacht, Beginn/Ende frei) · Wochentag(e) = z. B. Sonntag, optional mit Zeitfenster · Feiertage = Datumsliste unten · Regeln addieren sich (Nacht + Sonntag möglich). Ausfall (bezahlt) = Grundlohn ohne Zuschläge.">
       <div className="table-scroll"><table className="tbl">
         <thead><tr><th>{tt("Aktiv")}</th><th>{tt("Name")}</th><th className="r">%</th><th>{tt("Art")}</th><th>{tt("von")}</th><th>{tt("bis")}</th><th>{tt("Tage")}</th><th/></tr></thead>
         <tbody>{Z.regeln.map((r,i)=>(<tr key={r.id||i}>
-          <td><input type="checkbox" checked={!!r.aktiv} onChange={e=>upd(i,"aktiv",e.target.checked)}/></td>
-          <td><input className="inp cell" value={r.name} onChange={e=>upd(i,"name",e.target.value)}/></td>
-          <td className="r"><input className="inp cell lohn" type="number" value={r.proz} onChange={e=>upd(i,"proz",e.target.value===""?"":+e.target.value)}/></td>
-          <td><select className="inp cell" value={r.typ} onChange={e=>upd(i,"typ",e.target.value)}>
+          <td><input type="checkbox" checked={!!r.aktiv} onChange={e=>{
+            journal("zuschlag-regel geaendert",{regel:r.name||"—",feld:"aktiv"},r.aktiv?"an":"aus",e.target.checked?"an":"aus");
+            upd(i,"aktiv",e.target.checked);}}/></td>
+          <td><input className="inp cell" value={r.name} {...spur(`zr|${r.id||i}|name`,"zuschlag-regel geaendert",{regel:r.name||"—",feld:"name"})} onChange={e=>upd(i,"name",e.target.value)}/></td>
+          <td className="r"><input className="inp cell lohn" type="number" value={r.proz} {...spur(`zr|${r.id||i}|proz`,"zuschlag-regel geaendert",{regel:r.name||"—",feld:"prozent"})} onChange={e=>upd(i,"proz",e.target.value===""?"":+e.target.value)}/></td>
+          <td><select className="inp cell" value={r.typ} onChange={e=>{
+            journal("zuschlag-regel geaendert",{regel:r.name||"—",feld:"art"},ZUSCHLAG_TYP[r.typ]||r.typ,ZUSCHLAG_TYP[e.target.value]||e.target.value);
+            upd(i,"typ",e.target.value);}}>
             {Object.entries(ZUSCHLAG_TYP).map(([k,l])=><option key={k} value={k}>{l}</option>)}</select></td>
-          <td><input className="inp cell" style={{width:74}} placeholder={tt("––:––")} value={r.von||""} onChange={e=>upd(i,"von",e.target.value)}/></td>
-          <td><input className="inp cell" style={{width:74}} placeholder={tt("––:––")} value={r.bis||""} onChange={e=>upd(i,"bis",e.target.value)}/></td>
+          <td><input className="inp cell" style={{width:74}} placeholder={tt("––:––")} value={r.von||""} {...spur(`zr|${r.id||i}|von`,"zuschlag-regel geaendert",{regel:r.name||"—",feld:"von"})} onChange={e=>upd(i,"von",e.target.value)}/></td>
+          <td><input className="inp cell" style={{width:74}} placeholder={tt("––:––")} value={r.bis||""} {...spur(`zr|${r.id||i}|bis`,"zuschlag-regel geaendert",{regel:r.name||"—",feld:"bis"})} onChange={e=>upd(i,"bis",e.target.value)}/></td>
           <td style={{whiteSpace:"nowrap"}}>{r.typ==="tag"?DAYS_S.map((d,wd)=>(
             <label key={wd} className="chk" style={{display:"inline-flex",marginRight:4}}>
               <input type="checkbox" checked={(r.tage||[]).includes(wd)} onChange={()=>updTage(i,wd)}/>{d}</label>))
@@ -7844,6 +7871,19 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
   // Seuls Administrator, GF et Teamleiter changent les règles d'exploitation
   // (Wortlaut) : une bascule ici bloque ou débloque toute la planification.
   const darfRegelnAendern=DARF_RECHTE_AENDERN.includes(drole);
+  // n°226 : la Pausenregel décide des NETTO-Stunden de toute la paie — même
+  // trace que LohnSaetze (n°134) : sujet dans `ref`, a===b muet, jamais bloquant.
+  const pauseVorherRef=React.useRef({});
+  const pauseJournal=(aktion,ref,vorher,nachher)=>{
+    const a=vorher==null||vorher===""?"—":String(vorher);
+    const b=nachher==null||nachher===""?"—":String(nachher);
+    if(a===b)return;
+    try{logEreignis({domaene:"lohn",aktion,ref,vorher:a,nachher:b});}catch{/* le journal ne bloque jamais une saisie */}};
+  const pauseSpur=(k,aktion,ref)=>({
+    onFocus:e=>{pauseVorherRef.current[k]=e.target.value;},
+    onBlur:e=>{const v0=pauseVorherRef.current[k];
+      if(v0!==undefined)pauseJournal(aktion,ref,v0,e.target.value);
+      delete pauseVorherRef.current[k];}});
   const upd=(i,f,v)=>{const list=sd.mitarbeiter.slice();
     const alt=list[i]&&list[i][f];
     list[i]={...list[i],[f]:f==="tel"?normTel(v):v};
@@ -7970,14 +8010,14 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
     <Sec n="⏸" t="PAUSENREGEL — FREI WÄHLBAR" sub={'Eigene Stufen: „ab X Std Arbeit → Y Min Pause". Wirkt direkt auf die NETTO-Stunden (Brutto − Pause) in allen Bilanzen und der Lohnberechnung. Standard: ab 5h→30, ab 9h→45, ab 10h→60.'}>
       {(sd.pausenregel&&sd.pausenregel.length?sd.pausenregel:[{h:5,min:30},{h:9,min:45},{h:10,min:60}]).map((r,i,arr)=>(<div key={i} className="pause-row">
         <span className="pause-lbl">{tt("ab")}</span>
-        <input className="inp pause-in" type="number" step="0.5" min="0" value={r.h} onChange={e=>{const nr=arr.map((x,j)=>j===i?{...x,h:+e.target.value||0}:x);setStammdaten({...sd,pausenregel:nr});setPausenregel(nr);}}/>
+        <input className="inp pause-in" type="number" step="0.5" min="0" value={r.h} {...pauseSpur(`p|${i}|h`,"pausenregel geaendert",{stufe:String(i+1),feld:"ab Std."})} onChange={e=>{const nr=arr.map((x,j)=>j===i?{...x,h:+e.target.value||0}:x);setStammdaten({...sd,pausenregel:nr});setPausenregel(nr);}}/>
         <span className="pause-lbl">{tt("Std →")}</span>
-        <input className="inp pause-in" type="number" step="5" min="0" value={r.min} onChange={e=>{const nr=arr.map((x,j)=>j===i?{...x,min:+e.target.value||0}:x);setStammdaten({...sd,pausenregel:nr});setPausenregel(nr);}}/>
+        <input className="inp pause-in" type="number" step="5" min="0" value={r.min} {...pauseSpur(`p|${i}|min`,"pausenregel geaendert",{stufe:String(i+1),feld:"Pause (Min.)"})} onChange={e=>{const nr=arr.map((x,j)=>j===i?{...x,min:+e.target.value||0}:x);setStammdaten({...sd,pausenregel:nr});setPausenregel(nr);}}/>
         <span className="pause-lbl">{tt("Min")} {tt("Pause")}</span>
-        <button className="edp-del" title={tt("Stufe entfernen")} onClick={()=>{const nr=arr.filter((_,j)=>j!==i);setStammdaten({...sd,pausenregel:nr});setPausenregel(nr);}}>{tt("×")}</button></div>))}
+        <button className="edp-del" title={tt("Stufe entfernen")} onClick={()=>{pauseJournal("pausenregel stufe entfernt",{stufe:String(i+1)},`${r.h}h → ${r.min}min`,"—");const nr=arr.filter((_,j)=>j!==i);setStammdaten({...sd,pausenregel:nr});setPausenregel(nr);}}>{tt("×")}</button></div>))}
       <div className="rowbtns" style={{marginTop:8}}>
-        <button className="btn-ghost" onClick={()=>{const cur=(sd.pausenregel&&sd.pausenregel.length?sd.pausenregel:[{h:5,min:30},{h:9,min:45},{h:10,min:60}]);const nr=[...cur,{h:0,min:0}];setStammdaten({...sd,pausenregel:nr});setPausenregel(nr);}}>＋ {tt("Stufe hinzufügen")}</button>
-        <button className="btn-ghost" onClick={()=>{const nr=[{h:5,min:30},{h:9,min:45},{h:10,min:60}];setStammdaten({...sd,pausenregel:nr});setPausenregel(nr);}}>{tt("Standard")}</button></div>
+        <button className="btn-ghost" onClick={()=>{const cur=(sd.pausenregel&&sd.pausenregel.length?sd.pausenregel:[{h:5,min:30},{h:9,min:45},{h:10,min:60}]);pauseJournal("pausenregel stufe hinzugefuegt",{stufe:String(cur.length+1)},"—","0h → 0min");const nr=[...cur,{h:0,min:0}];setStammdaten({...sd,pausenregel:nr});setPausenregel(nr);}}>＋ {tt("Stufe hinzufügen")}</button>
+        <button className="btn-ghost" onClick={()=>{const cur=(sd.pausenregel&&sd.pausenregel.length?sd.pausenregel:[]);pauseJournal("pausenregel standard",{},cur.map(p=>`${p.h}h→${p.min}`).join(" · ")||"—","5h→30 · 9h→45 · 10h→60");const nr=[{h:5,min:30},{h:9,min:45},{h:10,min:60}];setStammdaten({...sd,pausenregel:nr});setPausenregel(nr);}}>{tt("Standard")}</button></div>
       <div className="hint" style={{marginTop:6}}>{tt("Beispiel: Schicht 07:00–19:00 = 12h brutto → bei „ab 10h→60\" = 11:00 Netto. Änderungen wirken sofort.")}</div></Sec>
     {/* Décision 24.07 (Wortlaut) : « on doit pouvoir einstellen la regle par
         rapport au document .. dans les reglages ». Le régime strict bloque

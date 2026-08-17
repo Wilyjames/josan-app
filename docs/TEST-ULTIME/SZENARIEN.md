@@ -67,7 +67,8 @@ nommés sont corrigés/re-mesurés, les réserves sont écrites avec leur motif.
 | 43 | **CLOS** (zéro défaut) ⟵ *ligne ajoutée le 17.08* | — | — |
 | 44 | **CLOS** (PASS-JOUÉ, zéro défaut) | — | note de périmètre : effet paie joué sur 2 codes (100 SI + contrôle 425), les 11 autres par mécanisme unique + 13 emplacements vérifiés |
 | 45 | **CLOS** (PASS-JOUÉ) ⟵ *n225 corrigé/re-mesuré le 17.08 : Verlauf = Lohn-Monat = 855,00 €* | n223 ✔, n224 ✔, n225 ✔ | écart URLAUB décoché des 7 contrats non-Vollzeit : pré-existant, constaté, pas touché |
-| 46..100 | *non entamés* | | |
+| 46 | **CLOS** (PASS-JOUÉ) | n226 ✔ | les 7 surcharges `urlaub:false` (données réelles, antérieures à la trace) : constatées, laissées telles quelles — décision métier à Wilfrid |
+| 47..100 | *non entamés* | | |
 
 **CE QUE CETTE TABLE A TROUVÉ.** La campagne se croyait au TEST 43. Elle est en
 réalité au **TEST 15** : deux TESTs ont été dépassés sans que leur dernière
@@ -11871,3 +11872,167 @@ Lohnabrechnung PDF, PDF Übersicht).
 individuellement et en cumul du mois, sur toutes les surfaces de paie.
 Défauts : n223 ✔ · n224 ✔ · n225 ✔. Réserve maintenue : écart URLAUB
 décoché des 7 contrats non-Vollzeit (pré-existant, constaté, pas touché).
+
+---
+
+## TEST 46 — VERTRAGSART ET LOHNSTEUER — **CLOS (PASS-JOUÉ)** · 2026-08-17
+
+**Spec verbatim (TEST-ULTIME-COMPLET.md:769).** « Teste : chaque type de
+contrat · le temps partiel et ses heures contractuelles · la classe
+d'imposition · l'effet sur le net. » Autorités : Wortlaut n°64 (Krank payé
+UNIQUEMENT Vollzeit ; Urlaub 12/24 dérivé du contrat), n°102 (Steuerklassen
+1–6 §38b, colonne DATEV + CSV, **pas** de calcul de retenue — « l'app livre
+Brutto + classe »), n°104 (grille Vertragsart × catégorie), Bloc 2.2/§6
+(catalogue 36/40/80/100/168 h, volumes configurables), n°144 (report 30.03).
+Profil : Administrator. Builds : mesures sur `index-ChI6apXO.js`, re-mesure
+du défaut sur `index-Ces0J63c.js`. Sonde : T14-MA-B (posée puis RESTAURÉE).
+
+**A — CHAQUE TYPE DE CONTRAT (catalogue et grille).**
+- Stundenlöhne : le sélecteur Vertrag porte « — kein Vertrag — » + les HUIT
+  types du catalogue (Geringfügig 36 SAKRA · Geringfügig 40 · Teilzeit 80 ·
+  Teilzeit 80 oz · Teilzeit 100 · Teilzeit 100 oz · Werkstudent 80 ·
+  Vollzeit 168). Volumes : 8 colonnes, placeholders 36/40/80/80/100/100/80/168.
+- Grille n°104 (Konditionen, lue cellule par cellule) : Vollzeit = 5/5 sans
+  badge (standard exact) ; les 7 non-Vollzeit = `[UP✓ Krank✗ Urlaub✗ 🎌✓ Büro✓]`
+  + badge « abweichend ». Krank✗ = standard n°64 ; **Urlaub✗ = surcharge
+  RÉELLE stockée** : `sd.absenzRegeln = { <7 ids non-Vollzeit>: {urlaub:false} }`
+  (lu au miroir). La grille et la paie lisent LA MÊME `absenzBezahlt` —
+  affichage = règle appliquée (SINGLE_SOURCE).
+- Différentiel type de contrat, même MA/mois/build (T14-MA-B, August, 3 Krank
+  + 2 Urlaub + 1 Einsatz 7:30 × 18 €) : **kein Vertrag → 0,00 € (88 Somme) ·
+  Vollzeit → 855,00 € (135 + Krank 432 + Urlaub 288, T45-D même build) ·
+  Teilzeit 80 → 135,00 €** (Krank non payé = n°64, Urlaub non payé = la
+  surcharge ci-dessus). Les jours restent DOCUMENTÉS en Teilzeit : puces
+  « 🤒 3 Krank · 🏖 2 Urlaub » sur la ligne, damier 24/16, AZK-Ist 47,5 —
+  seul l'argent ne suit pas (n°104). Auszahlung = Brutto (aucun Abzug).
+  Somme suivie : 88 → 223 (= 88 + 135) → 88 après restauration.
+- Legacy Lohn-Grundlage (contrôle latéral) : Brutto Teilzeit 135,00 € =
+  module au centime (pas de puces sur cet écran — état accepté depuis T45).
+
+**B — TEMPS PARTIEL ET HEURES CONTRACTUELLES.**
+- Nachweis (Teilzeit 80) : « Stand – Arbeitsvertrag: Teilzeit 80 h » ·
+  **Sollstunden (Vertrag) 80** · Ist 47,5 (7,5 Einsatz + 24 Krank + 16
+  Urlaub — les catégories mêmes non payées comptent dans l'Ist) · AZK Abbau
+  +32,5 = 80 − 47,5 · NEU −224,5 · « Unterdeckung: das Konto ist im Minus »
+  · le journal AZK motive : « Ist 47,5 h unter Soll 80 h (Vertrag) ».
+- Volumes réglables (Bloc 12) : Stundenlöhne teilzeit_80 = 90 → sélecteur
+  « Teilzeit 80 h → 90 h », Nachweis « Arbeitsvertrag: Teilzeit 80 h → 90 h »,
+  **Soll 90**, Abbau 42,5 = 90 − 47,5. Restauré (miroir revenu à
+  `{vollzeit_168:168}`, seule surcharge pré-existante — redondante, =
+  défaut catalogue, laissée).
+- ⚠ Observation pour TEST 47 : le réglage de volume s'applique à TOUTE la
+  chaîne AZK (Vormonat −192 → −222 avec 90 h) — rétroactif sur les mois
+  passés. À juger à l'unité AZK.
+- Urlaubsanspruch dérivé (n°64.2) : écran Urlaub — Teilzeit 80 →
+  **Anspruch 12, Rest 7** (12 − 5 genommen) ; bascule Vollzeit →
+  **Anspruch 24, Rest 19** — immédiat, mêmes jours pris. « Übertrag
+  verfällt 30.03.2026 » = la date TRANCHÉE (n°144, n132) — pas un défaut.
+
+**C — CLASSE D'IMPOSITION (n°102).**
+- Sélecteur StKl : « — » + 6 classes aux libellés légaux §38b exacts
+  (1 ledig/geschieden/verwitwet · 2 alleinerziehend (Entlastungsbetrag) ·
+  3 verheiratet — höheres Einkommen (mit V) · 4 beide ähnlich · 5 geringeres
+  Einkommen (mit III) · 6 zweites Arbeitsverhältnis), aussi dans `title`.
+- StKl 3 posée sur T14-MA-B → **CSV mensuel** (module) :
+  `"T14-MA-B";3;1;7.50;135.00;0.00;0.00;135.00;0.00;135.00` — et le
+  différentiel PAR MA dans le même fichier : T14-MA-C **5** (la classe du
+  14.08, cohérence historique), T4-MA-STORNO **vide** (pas de classe → pas
+  d'invention). **DATEV** : `3r9br6e;T14-MA-B;3;2026-08;1000;Grundlohn;7.50;135.00`
+  — Personalnummer, classe, heures et euros de la même source. Aucune ligne
+  catégorie à 0 € (n224 : rien de payé en Teilzeit → pas de ligne).
+- Chaque geste StKl est journalisé (n134 re-prouvé sur écritures NEUVES) :
+  « Lohnsteuerklasse geaendert — → 3 » (11:48) puis « 3 → — » (11:53),
+  auteur + mitarbeiter: T14-MA-B.
+
+**D — EFFET SUR LE NET.**
+- La classe ne change RIEN in-app : Brutto/Auszahlung identiques (135,00 €)
+  avec StKl — et StKl 3. C'est le n°102 au mot : le calcul de la retenue
+  (Programmablaufplan BMF) reste chez le Steuerberater ; l'app livre
+  Brutto + classe par les deux portes (CSV + DATEV, mesurées ci-dessus).
+- Le « net » de l'app = **Auszahlung = Brutto − Abzüge** (n113) : colonnes
+  présentes et justes sur le Lohn-Monat module (0 Abzug ce mois → Auszahlung
+  = Brutto, au centime, sur les 3 MA et la Somme) et dans le CSV
+  (`Abzuege;Auszahlung`). Le contrat agit sur le net PAR le Brutto
+  (différentiel A ci-dessus : 855 ↔ 135 ↔ 0).
+
+**DÉFAUT n°226 — LES RÈGLES DE PAIE CHANGEAIENT SANS TÉMOIN (famille iii,
+déclencheur manquant — après n128/n134, la 3ᵉ du genre).**
+- **Constat.** Les 7 surcharges `urlaub:false` n'ont NI auteur NI date NI
+  motif : Verlauf interrogé toutes périodes/tous domaines — « absenz » 0
+  Einträge, « urlaub » (domaine Lohn) 0, « regel » 0. Le tick T45 avait
+  lui-même manœuvré la grille (Krank OFF→ON→Standard) : zéro trace. L'écran
+  Verlauf promet « Jede Entscheidung der App steht hier: wer, wann, was ».
+  Pendant ce temps le MÊME geste legacy trace depuis n134 (mesuré le jour
+  même : 14 entrées « Lohnvertragsart geaendert », 3 « Lohnsteuerklasse »).
+- **Cause.** `LohnBereich.jsx#KonditionenTab` : `setAbsenzRegel`,
+  `absenzStandard`, `setNachweisSatz` (ÜZ + les RÈGLES NZ/SZ/FZ que la paie
+  applique), `setRegel`, `setLohnSatz` (le duplicata module de l'écran
+  n134 !), `pauseSchreiben`/`setPause`/`addPause`/`delPause`,
+  `setKonfig` — tous écrivaient l'état, aucun le journal. Même trou legacy :
+  `ZuschlagConfig` (Regeln + liste des FEIERTAGE du n223) et l'éditeur
+  Pausenregel des `Stammdaten`.
+- **Balayage famille (même commit).** Module KonditionenTab : helper
+  journal/spur du n134 (a===b muet, vide = « — », try/catch jamais
+  bloquant, sujet dans `ref` — leçon n129 ; porteur module-scope, la règle
+  react-hooks/refs refusant `useRef.current` dans une fonction née au
+  rendu) ; TOUTES les portes câblées : absenz-regel geaendert ·
+  absenz-regeln standard · nachweis-satz geaendert · zuschlag-regel
+  geaendert · grundlohn geaendert · fester stundensatz geaendert ·
+  pausenregel (geaendert/stufe entfernt/stufe hinzugefuegt) · lohn-regel
+  geaendert (Konfig ; zielStundenWoche par spur, sinon une entrée par
+  frappe). Legacy : ZuschlagConfig (aktiv/name/prozent/art/von/bis/« tag X »
+  + hinzugefuegt/geloescht + **feiertag hinzugefuegt/entfernt** avec datum)
+  et Stammdaten-Pausenregel (spur par stufe + entfernt/hinzugefuegt/
+  standard). Instrument : `spur` = focus→blur — mes sondes sans blur
+  n'écrivent pas (« volumen » 0 Einträge = artefact d'outil, PAS un
+  défaut ; un utilisateur réel blur toujours).
+- **Banc n226** `src/modules/lohn/__tests__/n226-die-regeln-aenderten-sich-
+  ohne-zeugen.test.js` — deux étages, 12 verts. UNIT : les trois blocs
+  (KonditionenTab, ZuschlagConfig, Stammdaten) portent le helper conforme
+  et chaque porte nommée. KETTE : AMONT la forme exacte émise par la grille
+  traverse le VRAI `logEreignis` (magasin MEM seul I/O mocké) et atterrit
+  avec ts + akteur ; AVAL `verlaufListe("lohn")` — le lecteur de l'écran —
+  rend vertragsart + kategorie intacts, et le domaine Material ne voit rien.
+- **Pipeline.** eslint 0 erreur · vitest complet : 7544 verts + 14 FAIL
+  TOUS relus (12 timeouts 5000 ms + 2 assertions de DURÉE d'audit.last-200
+  — mesures de perf sous 484 fichiers concurrents) ; les 10 fichiers rejoués
+  SEULS : **141/141 verts en 4,98 s** (le Lohnlauf 200 MA : 23 s sous
+  charge → vert seul) — famille d'instrument, 3ᵉ occurrence, FLAKY.md ·
+  build ✓ · deploy ✓.
+- **Re-mesure (build NEUF `index-Ces0J63c.js` lu dans le DOM).** Geste réel
+  re-joué : case Krank Vollzeit décochée puis « Standard ». Verlauf,
+  recherche « absenz » : **2 Einträge** — « absenz-regel geaendert ·
+  bezahlt → unbezahlt · vertragsart: Vollzeit 168 h · kategorie: Krank »
+  et « absenz-regeln standard · abweichend → Standard · vertragsart:
+  Vollzeit 168 h », 17.08.2026 12:15, wilfried_r@yahoo.fr · Administrator,
+  richtigstellbar. Le même filtre rendait 0 une heure avant : différentiel
+  0 → 2. Grille rendue au standard exact (5/5, badge éteint, aucune
+  surcharge vollzeit_168 au miroir) ; les 7 surcharges historiques
+  INTACTES. Voisin : Lohn-Monat sol inchangé (T14-MA-B `1× ohne Satz ·
+  🤒 3 Krank · 🏖 2 Urlaub · 7:30 · 0,00 €`, Somme 88,00 € ×3 colonnes).
+  Zéro erreur console.
+
+**INVARIANTS.** MONEY : le différentiel 0/135/855 est exactement la somme
+des catégories payées par le contrat actif ; Somme 88→223→88 à l'euro ;
+CSV = DATEV = écran au centime. TIME : AZK Ist 47,5 = 7,5 + 24 + 16, une
+journée une période ; Soll suit le contrat (80) puis le réglage (90), Abbau
+= Soll − Ist aux deux états. IDENTITY : Personalnummer stable (3r9br6e)
+dans DATEV ; la classe suit le MA, pas la ligne. STATUS : unbezahlt ≠
+invisible (documenté partout). SINGLE_SOURCE : `absenzBezahlt` seule
+autorité grille + paie ; la classe vit sur le MA et sort par les deux
+portes sans recalcul.
+
+**RÉSERVE (donnée, pas code).** Les 7 `urlaub:false` sont des données
+réelles ANTÉRIEURES à la trace — impossibles à attribuer rétroactivement.
+Elles CONTREDISENT le standard n°64 (« Urlaub payé pour tous ») mais la
+grille n°104 existe précisément pour dévier consciemment. Décision métier
+à Wilfrid : voulues (les garder) ou accidentelles (« Standard » ×7 — 30
+secondes, désormais tracé). Pas touché : changer la paie réelle de tous
+les non-Vollzeit sans décision humaine serait pire que le statu quo.
+
+**TEST 46 : CLOS.** Les 8 types de contrat existent et paient selon la
+grille ; les heures contractuelles font le Soll et se règlent ; la classe
+d'imposition porte son sens légal et sort par les deux portes ; le net
+in-app est Auszahlung = Brutto − Abzüge et la classe n'y touche pas —
+c'est le Steuerberater qui fait le net fiscal. Défaut : n226 ✔ (corrigé,
+re-mesuré, différentiel 0 → 2 entrées).
