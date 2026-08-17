@@ -26,6 +26,9 @@ n209 CORRIGE ce tick : le verrou de lecture ne parle plus par un bouton gris
 muet — l indice ambre `· zuerst öffnen` s affiche et les boutons portent leur
 motif en `title`. Le verrou lui-meme reste (on ne decide pas d un document
 qu on n a pas ouvert).
+Commit `fbd6af5` · suite **468/468 fichiers, 7392 tests** · rouge-avant mesure
+sans toucher au disque (`git show HEAD:` + memes regex) : AVANT 2 boutons
+MUETS et aucun indice, APRES 0 et l indice present.
 
 **PROCHAIN GESTE** : OUVRIR le Nachweis (bouton `⬇`/`📎` de la ligne — le
 `seen` du composant se remplit a l ouverture), ce qui debloque `ablehnen`.
