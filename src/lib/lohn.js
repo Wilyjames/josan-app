@@ -13,6 +13,49 @@ export function statusWirkung(st){st=clean(st);
   if(st==="Ausfallschicht")return{zaehlt:false,lohn:false,zuschl:false,fuel:false,pending:true,label:"Ausfall · Entscheidung offen"};
   return{zaehlt:true,lohn:true,zuschl:true,fuel:true,pending:false,label:""};}
 
+// ============================================================
+//  TEST 49 · DÉFAUT n°233 — L'AUSFALL BEZAHLT AVAIT DEUX RÉPONSES.
+//
+//  « Ausfall (bezahlt): Zuschläge einrechnen » est une DÉCISION HUMAINE : une
+//  case des Konditionen, rangée dans le sidecar `state:lohnkonfig`. Elle
+//  répond à UNE question — une Schicht annulée mais payée gagne-t-elle ses
+//  majorations de nuit / dimanche / férié ?
+//
+//  Mesuré en production le 17.08 (P-TEST48-ZUSCHLAG, So 23.08.26, 18:00-02:00,
+//  T14-MA-B à 18,00 €/h, case COCHÉE) — la même Schicht, le même mois :
+//      écran Lohn-Monat ........ 621,29 €   (lit l'option)
+//      export DATEV ............ 621,29 €   (lit l'option)
+//      Nachweis / Stundenzettel  558,00 €   (ne la lit pas)
+//      bandeau coût du Wochenplan  −63,28 € (ne la lit pas)
+//  63,29 € d'écart sur UNE Schicht, entre le document remis au Mitarbeiter et
+//  la ligne qui le paie.
+//
+//  La cause n'est pas un mauvais calcul : `lohnEinsatz` était le SEUL
+//  consommateur à recevoir la Konfig. Tous les autres passent par `lohnVoll`,
+//  qui ne connaît que `statusWirkung(...).zuschl` — faux par défaut pour un
+//  Ausfall bezahlt (§2.7). Une décision qui n'atteint qu'une porte sur trois
+//  n'est pas une décision : c'est deux règles qui portent le même nom.
+//
+//  La règle vit donc ICI, au moteur bas niveau, exactement comme la Pausenregel
+//  (`setPausenregel`), le constat de Durchführung (`setDurchfuehrung`) et la
+//  porte de confirmation (`setBestaetigungsTor`) : un drapeau de module, écrit
+//  UNE fois depuis le sidecar au démarrage et à chaque changement de la case,
+//  lu par TOUS ceux qui calculent un euro — Lohn, Nachweis, DATEV, Statistik,
+//  Rentabilität, bandeau du plan — sans exception et sans le faire voyager
+//  d'appel en appel.
+//
+//  Défaut par défaut : FALSE (§2.7 — un Ausfall bezahlt vaut le Grundlohn NU,
+//  comme toute absence payée : « Bezahlte Abwesenheiten … nackter Grundlohn,
+//  ohne Zuschläge »). C'est la case qui ouvre, jamais le code qui suppose.
+// ============================================================
+export let AUSFALL_BEZAHLT_ZUSCHLAEGE=false;
+export function setAusfallBezahltZuschlaege(on){AUSFALL_BEZAHLT_ZUSCHLAEGE=!!on;}
+/** LA question, posée une seule fois : cette Wirkung donne-t-elle droit aux
+ *  majorations ? `zuschl` vrai = Schicht normale. `lohn` vrai sans `zuschl` =
+ *  Ausfall bezahlt — et c'est l'option qui tranche. `lohn` faux (Storniert,
+ *  Ausfall unbezahlt, décision ouverte, non durchgeführt) = jamais. */
+export const zuschlagPflicht=(w)=>!!(w&&(w.zuschl||(w.lohn&&AUSFALL_BEZAHLT_ZUSCHLAEGE)));
+
 // ---------- Zuschläge (V11): frei programmierbare Regeln — Beginn/Ende/Prozent/Tage in den Einstellungen ----------
 export const ZUSCHLAG_DEF={regeln:[
  {id:"z-nacht",name:"Nachtzuschlag",proz:25,typ:"nacht",von:"22:00",bis:"06:00",tage:[],aktiv:true},
@@ -112,7 +155,10 @@ export function lohnVoll(sd,e,date,istRec){
   const grund=eff.net/60*rate;
   // Cahier §6 : un contrat « ohne Zuschläge » (Teilzeit-Variante) ne calcule
   // JAMAIS de majoration — quelle que soit l'heure ou le jour travaillé.
-  const zu=(w.zuschl&&zuschlaegeErlaubt(m))?zuschlaegeFuer(sd,eff,date,rate):{list:[],sum:0};
+  // n°233 : `w.zuschl` seul répondait NON à tout Ausfall bezahlt, quelle que
+  // soit la case des Konditionen. La question passe par `zuschlagPflicht`, qui
+  // est la MÊME pour la paie, le Nachweis, le DATEV et le bandeau du plan.
+  const zu=(zuschlagPflicht(w)&&zuschlaegeErlaubt(m))?zuschlaegeFuer(sd,eff,date,rate):{list:[],sum:0};
   // n°195 : `net` seul ne suffisait pas aux ecrans de paie. Ils affichent une
   // PLAGE a cote du montant ; en ne rendant que les minutes, `lohnVoll` les
   // obligeait a reprendre `e.uhrzeit` — le PLAN — a cote d un euro calcule sur

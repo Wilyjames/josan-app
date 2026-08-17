@@ -78,3 +78,33 @@ charge confirme — pas de FLAKY_INVESTIGATION_REQUIRED ouvert.**
 
 Ce qui reste vrai : ne jamais lire « 1 failed » comme un verdict. La mesure qui
 tranche est le rejeu ISOLE, et elle coute deux secondes.
+
+---
+
+## 17.08.2026 — TEST 49 · n°233 · 7 fichiers en timeout, 7 verts isolés
+
+Suite complète après le correctif n°233 : **491 fichiers / 7628 tests, 7 échecs**,
+tous « Test timed out in 5000ms », aucun `AssertionError` :
+
+- `design.klassen-existieren`
+- `design.schrift-einheitlich`
+- `design.sektionen-koerper`
+- `interaktion.cloche-tous-profils`  *(4e occurrence — déjà nommé les 3 fois)*
+- `n163-die-glocke-spricht-die-sprache-des-lesers`
+- `n147-storno-ruft-die-echte-aktion`
+- **`n228-die-korrektur-hatte-keinen-rueckweg`**  ← dans le rayon du correctif
+
+Rejeu ISOLÉ des 7 : **68/68 verts en 2,15 s**.
+
+Le signe qui tranche : la durée de la suite complète est passée de **63,71 s** à
+**243,45 s** entre deux exécutions du même tick, sans changement de code entre
+les deux (seul le correctif de `lohnEinsatz` s'est intercalé, 12 lignes). Six des
+sept bancs scannent des fichiers ; le septième touche l'AZK. Sous cette charge,
+un `it()` de 2 s dépasse le budget de 5 s.
+
+**n228 méritait la vérification et pas la supposition** : c'est le seul des sept
+qui vit dans le module que ce tick a modifié. Il passe seul, et le correctif
+n°233 ne touche ni `azkMonat`, ni `azkVormonatAuto`, ni le mémo — il ne change la
+réponse que pour `w.lohn && !w.zuschl`, c'est-à-dire l'Ausfall bezahlt seul.
+
+**Artefact de charge confirmé — aucun FLAKY_INVESTIGATION_REQUIRED ouvert.**

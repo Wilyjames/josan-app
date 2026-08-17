@@ -70,7 +70,8 @@ nommés sont corrigés/re-mesurés, les réserves sont écrites avec leur motif.
 | 46 | **CLOS** (PASS-JOUÉ) | n226 ✔ | les 7 surcharges `urlaub:false` (données réelles, antérieures à la trace) : constatées, laissées telles quelles — décision métier à Wilfrid |
 | 47 | **CLOS** (PASS-JOUÉ) | n227 ✔, n228 ✔ | rétroactivité du volume sur les mois NON clos = design assumé (l'écran l'annonce) — le verrou des mois clos se juge au TEST 53 |
 | 48 | **CLOS** (PASS-JOUÉ) — les deux clauses (majorations nuit/dimanche/férié/cumuls · une règle modifiée ne réécrit pas les mois clos) jouées et prouvées ; les **quatre** défauts qu'elles ont nommés sont corrigés, déployés et re-mesurés en production | n229 ✔, n230 ✔, n231 ✔, **n232 ✔** | clause F : la photo tient à l'écran ET à la porte d'export (n231) ; le mot qui la nomme dit enfin « clôture » et non « diplôme » dans les 5 langues (n232) — sans qu'un euro bouge |
-| 49..100 | *non entamés* | | |
+| 49 | **CLOS** (PASS-JOUÉ) — Ausfallschicht **payée** et **non payée** dans la paie du mois, jouées sur la même Schicht par différentiel A→B→C→A' | n233 ✔ | la décision « Zuschläge einrechnen » n'atteignait qu'une porte sur trois : le Stundenzettel remis au Mitarbeiter disait 558,00 € quand le DATEV en versait 621,29 € |
+| 50..100 | *non entamés* | | |
 
 **CE QUE CETTE TABLE A TROUVÉ.** La campagne se croyait au TEST 43. Elle est en
 réalité au **TEST 15** : deux TESTs ont été dépassés sans que leur dernière
@@ -12766,3 +12767,201 @@ balayage qu'on ne saurait pas borner honnêtement ce tick. Consigné, non touch�
 n°229 ✔ · n°230 ✔ · n°231 ✔ · **n°232 ✔ (clos ce tick)**. Les deux clauses du
 TEST 48 sont jouées et prouvées, les quatre défauts corrigés, déployés et
 re-mesurés en production. **TEST 48 = PASS-JOUÉ.**
+
+---
+
+## TEST 49 — AUSFALLSCHICHT DANS LE LOHN
+
+> « Vérifie le traitement des Ausfallschichten payées et non payées dans la paie
+> du mois. » (docs/TEST-ULTIME-COMPLET.md, TEST 49)
+
+Wortlaut n°55 (04.08.2026) : « non a ausfallschicht bezahl ou unbezalht le ln ne
+doit pas etre exclu … dans les ausfallschicht l entreprise recoit les sous .. si
+le ausfallschicht est unbezahlt .. l entreprise recoit les sous .. **c est le
+mitarbeiter qui ne recevra rien** ».
+
+**Objet** : `P-TEST48-ZUSCHLAG`, conservé du TEST 48 — So 23.08.2026,
+18:00–02:00 (7:30 net), T14-MA-B, fonction 100 SI, confirmé 1/1. Une Schicht de
+**nuit un dimanche** : c'est le seul gabarit où l'on voit si une majoration
+survit ou meurt. Std posé à 18,00 €/h le temps de la mesure, puis effacé.
+
+### La méthode : un seul objet, quatre états
+
+On ne compare pas quatre Schichten différentes — on prend LA MÊME et on ne
+change QUE son statut. Tout écart est alors imputable au statut, à rien d'autre.
+
+| état | statut | Somme du mois | T14-MA-B |
+|---|---|---|---|
+| A | *(normal)* | 709,29 € | 621,29 € — 135,00 + 12,66 NZ + 50,63 SZ + 288,00 ABW |
+| B | Ausfallschicht **bezahlt** | 709,29 € | 621,29 € |
+| C | Ausfallschicht **unbezahlt** | 511,00 € | **423,00 €** |
+| A' | *(rendu)* | 88,00 € | 0,00 € · 2× OHNE SATZ |
+
+### Clause « non payée » — CONFORME, aucun défaut
+
+État C : la Schicht quitte le compte (Einsätze **2 → 1**), et T14-MA-B passe de
+621,29 € à **423,00 €** — soit **−198,29 €**, la valeur ENTIÈRE de la Schicht,
+Grundlohn ET majorations. Le Mitarbeiter ne reçoit rien : le Wortlaut n°55 est
+tenu au centime.
+
+`statusWirkung("Ausfallschicht unbezahlt")` rend `zaehlt:false, lohn:false`, et
+le Stundenzettel n'affiche pas la ligne — cohérent avec le traitement de tout
+`zaehlt:false` dans l'application (même régime que Storniert, BLOC 3), et avec
+l'ordre explicite de ne PAS toucher aux statuts (Wortlaut 53/54). Rien à
+corriger, et rien à inventer : la question de la VISIBILITÉ d'une Schicht non
+payée chez le Mitarbeiter n'est pas tranchée par le Wortlaut, elle n'est donc
+pas tranchée ici.
+
+### Clause « payée » — DÉFAUT n°233
+
+L'écran de paie annonce sa propre règle, en toutes lettres :
+
+> « … Storniert & Ausfall (unbezahlt/offen) zählen nicht · **Ausfall (bezahlt) =
+> Grundlohn inkl. Zuschläge**. »
+
+Cette phrase n'est pas une constante : elle suit une **case** des Konditionen,
+`Ausfall (bezahlt): Zuschläge einrechnen`, lue à la case elle-même
+(`input.checked`, jamais l'innerText) — **COCHÉE** en production.
+
+Une décision humaine, donc. Sauf qu'elle n'atteignait qu'**une porte sur trois**.
+Mesuré le 17.08 sur la même Schicht, le même homme, le même mois :
+
+| porte | août 2026, T14-MA-B | lit la case ? |
+|---|---|---|
+| écran Lohn-Monat | **621,29 €** | oui |
+| export DATEV, ligne par Lohnart | **621,29 €** | oui |
+| **Nachweis / Stundenzettel** | **558,00 €** | **non** — NZ/SZ à « — » |
+| bandeau de coût du Wochenplan | −63,28 € | **non** |
+
+**63,29 € d'écart sur UNE Schicht — entre le document REMIS au Mitarbeiter et la
+ligne qui le PAIE.** Le DATEV déclarait `8100 Nachtzuschlag 12,66` et
+`8101 Sonntagszuschlag 50,63` que le Stundenzettel du même homme ne mentionnait
+pas.
+
+**Famille (ii) — une valeur que personne ne lit.** `lohnEinsatz` était le SEUL
+consommateur à recevoir la Konfig. Tous les autres calculent par `lohnVoll`, qui
+ne connaissait que `statusWirkung(...).zuschl` — faux par construction pour un
+Ausfall bezahlt. Une décision qui n'atteint qu'une porte n'est pas une décision :
+ce sont deux règles qui portent le même nom.
+
+Le commentaire du bandeau l'affirmait même noir sur blanc — « un Ausfall bezahlt
+garde ses heures sans majoration — **exactement comme au calcul réel** ». La
+phrase était fausse depuis que la case existe.
+
+**BALAYAGE DE FAMILLE** — le motif structurel n'est pas un fichier, c'est
+*« calculer un euro par `lohnVoll` sans la Konfig »*. Neuf sites : le bandeau du
+plan (`App.jsx:3764`), la Wochenbilanz (`:4618`), le Lohn-Monat legacy
+(`:6589`, `:6684`), l'agrégat par période (`:6809`), le Stundenzettel legacy
+(`:6952`–`:6968`) et **`lib/geld.js:115`**, qui alimente Kosten-Zuordnung,
+Rentabilität et le cockpit du Statistiker. Tous réparés par le même geste, sans
+toucher à leur code.
+
+**SOLL — et d'où il vient.** Le Wortlaut ne tranche pas si un Ausfall payé gagne
+ses majorations : c'est précisément pourquoi une case existe. L'autorité est donc
+la case, et la règle est qu'elle vaut pour TOUT LE MONDE. Le défaut par défaut
+reste **FALSE** (§2.7), et il n'est pas arbitraire : c'est déjà la convention
+écrite sur le même écran pour tout ce qui est *payé sans être travaillé* —
+« Bezahlte Abwesenheiten (Urlaub, Krank, UP, Feiertag) zählen im Brutto —
+**nackter Grundlohn, ohne Zuschläge** ». Aucune valeur attendue n'a été prise sur
+le code corrigé.
+
+**LE CORRECTIF** suit un procédé que l'application pratique déjà trois fois —
+`setPausenregel` (règle de pause), `setDurchfuehrung` (constat post-Schicht),
+`setBestaetigungsTor` (porte de confirmation) : une règle transversale vit au
+moteur bas niveau, écrite UNE fois depuis son sidecar, lue par tous sans voyager
+d'appel en appel.
+
+- `lib/lohn.js` — `AUSFALL_BEZAHLT_ZUSCHLAEGE` + `setAusfallBezahltZuschlaege()`
+  + `zuschlagPflicht(w)` : LA question, posée une seule fois. `lohnVoll` la pose.
+- `modules/lohn/nachweis.js` — `e.wirk.zuschl` → `zuschlagPflicht(e.wirk)`.
+- `modules/lohn/repository.js` — appliqué à chaque lecture ET écriture de la
+  case, pour qu'un changement porte immédiatement (même en démo, temps réel
+  coupé).
+- `legacy/App.jsx` — chargé au démarrage, à côté de `setDurchfuehrung` : sans
+  cela, le Nachweis calculait sur le défaut tant que l'écran Lohn n'avait pas
+  été visité.
+- `modules/lohn/logic.js` — la Konfig passée en argument reste **souveraine dans
+  les deux sens** (deux bancs existants l'exigeaient, et le correctif a d'abord
+  cassé cette garantie : elle est maintenant tenue par un cas de banc explicite).
+  Au passage, le recalcul respecte enfin `zuschlaegeErlaubt` : **l'ancien code
+  majorait un contrat « ohne Zuschläge »** dès que la case était cochée sur un
+  Ausfall bezahlt (cahier §6). Défaut latent, corrigé dans le même geste.
+
+### Re-mesure en production — différentiel sur la case
+
+Build `index-Di9UjY9O.js`, relu dans le DOM (pas seulement au Service Worker).
+
+| case | Lohn-Monat | Nachweis | DATEV | bandeau |
+|---|---|---|---|---|
+| **COCHÉE** | 621,29 € | **621,29 €** | 621,29 € | **590,03 €** |
+| **DÉCOCHÉE** | 558,00 € | **558,00 €** | — | **526,75 €** |
+
+Les portes bougent **ensemble**. Avant, le Nachweis et le bandeau étaient bloqués
+sur la réponse « décochée » quoi qu'on décide. Le Stundenzettel documente
+désormais `100 SI AUSFALL · NZ 2,81 · SZ 5,63` → `12,66 €` et `50,63 €` : la
+Schicht est **nommée comme Ausfall ET payée comme telle**, ce qui n'est pas la
+même chose que d'être payée en silence.
+
+**La porte de paie n'a pas bougé d'un centime** pendant toute l'opération :
+621,29 € avant, 621,29 € après. *Réparer les lecteurs ne déplace pas le payeur*
+(invariant MONEY).
+
+### Banc
+
+`src/modules/lohn/__tests__/n233-die-entscheidung-erreichte-nur-eine-tuer.test.js`
+(15 cas). **UNIT** : `zuschlagPflicht` répond pour les cinq statuts × les deux
+états de la case, le défaut est FALSE, une Wirkung absente ne donne droit à rien,
+et `lohnVoll` rend 135,00 € ou 202,51 € selon la seule case — le statut, lui, ne
+bouge pas (`wirk.zuschl` reste `false` dans les deux cas). **KETTE dans les deux
+sens** : *amont* — le VRAI `lohnEinsatz` avec sa Konfig réelle, souverain dans
+les deux sens, sans cumul possible entre les deux chemins, et refusant de majorer
+un contrat `teilzeit_80_oz` ; *aval* — les VRAIS `berechneLohnMonat`,
+`nachweisMonat` et `datevZeilen` doivent tomber sur le MÊME euro, case cochée
+(202,51 €) comme décochée (135,00 €), plus le différentiel (ce que la case achète
+vaut le même euro aux deux portes) et le retour au sol.
+
+*Une remarque de banc, aucune application* : le bandeau du plan écrit « Lohn ≈ »,
+somme les totaux exacts et arrondit UNE fois (202,50 €) ; la ligne de paie
+arrondit par Lohnart et fait 202,51 €. C'est le corollaire assumé du n°230, pas
+une seconde autorité — on exige donc d'une estimation qu'elle bouge avec la
+décision et qu'elle n'en soit jamais à plus d'un centime, pas qu'elle arrondisse
+comme un bulletin.
+
+### Sol rendu
+
+Case **COCHÉE** (telle que trouvée), statut de la Schicht **vide**, Std de
+T14-MA-B **effacé** → `2× OHNE SATZ`, Somme **88,00 €**, August 2026 toujours
+**16 OFFEN**. Sonde `URL.createObjectURL` retirée par rechargement
+(`window.__cap` = undefined).
+
+Preuves : `docs/AUTOPILOT/local/n233-drei-tueren-ein-euro.txt` · captures
+`t49-a0` · `t49-a1` · `t49-b1` · `t49-b2` · `t49-b3` · `t49-c1` · `t49-d1`.
+
+### CONSTAT LAISSÉ OUVERT — n°234, mis en file
+
+Les DEUX changements de statut sont bien entrés au Verlauf avec ancien statut,
+nouveau statut, personne, date et heure (Wortlaut BLOC 3). Mais :
+
+- `geplant → Ausfallschicht bezahlt` : le dialogue « Grund für diesen Status? »
+  s'ouvre, le motif est saisi et il figure au Verlauf.
+- `Ausfallschicht bezahlt → Ausfallschicht unbezahlt` : **aucun dialogue**, donc
+  aucun motif — et c'est la transition qui RETIRE sa paie au Mitarbeiter.
+
+Cause lue au code : `wirdStorniert = !istStornoStatus(alt) && istStornoStatus(neu)`
+est une **arête d'entrée**. Toute transition *à l'intérieur* de la famille
+(bezahlt ↔ unbezahlt, offen → bezahlt, Storniert → Ausfall…) échappe au motif —
+et à `meldeStorno`, donc à la **notification du Mitarbeiter**. Or le Wortlaut du
+16.07 nomme les quatre états un par un : « lorsqun schicht est storniert, ou
+ausfallschicht, ou ausfallschicht nicht bezaht ou ausfallschicht bezallt .il doit
+pouvoir recevoir la notification ».
+
+Famille présumée **(iii) — un déclencheur manquant**. **Non clos ici** : le
+prouver exige de jouer la cloche du Mitarbeiter, ce qui est une autre chaîne de
+preuve que celle du TEST 49 (« dans la paie du mois »). Inscrit en
+**RETEST-QUEUE P1** pour être joué avec son standard de preuve, plutôt que fermé
+sur une lecture de code.
+
+### TEST 49 — CLÔTURE
+
+n°233 ✔ (corrigé, déployé, re-mesuré en production, sol rendu). Les deux clauses
+— payée et non payée — sont jouées et prouvées. **TEST 49 = PASS-JOUÉ.**

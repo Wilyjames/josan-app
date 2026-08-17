@@ -159,14 +159,29 @@ export function lohnEinsatz(sd, konfig, e, istRec) {
   const K = normLohnKonfig(konfig);
   const base = lohnVoll(sd, e, e.date, istRec); // { rate, grund, zu:{list,sum}, total, wirk, net, ist }
   const ausfallBezahlt = istAusfallBezahlt(e);
-  let zuschlaege = base.zu;
-  let brutto = base.total;
   // Ausfall bezahlt : par défaut sans Zuschläge (§2.7) ; option pour les inclure.
-  if (ausfallBezahlt && K.ausfallBezahltZuschlaege && base.rate) {
-    const eff = { ...e, net: base.net };
-    zuschlaege = zuschlaegeFuer(sd, eff, e.date, base.rate);
-    brutto = base.grund + zuschlaege.sum;
+  //
+  // n°233 — `lohnVoll` applique désormais la MÊME règle par le drapeau de
+  // module (`setAusfallBezahltZuschlaege`), pour tous les consommateurs qui
+  // n'ont pas la Konfig en main : Nachweis, DATEV, bandeau du plan, Statistik.
+  // Mais ICI on tient la Konfig RÉELLE, et elle reste SOUVERAINE dans les deux
+  // sens — un appelant qui passe la décision en argument doit être obéi, même
+  // si le drapeau du module n'a pas encore été écrit (hors app, banc, import).
+  // Les deux chemins ne peuvent pas se cumuler : on ne recalcule que si le
+  // moteur n'a rien rendu.
+  let zuschlaege = base.zu;
+  if (ausfallBezahlt) {
+    if (!K.ausfallBezahltZuschlaege) {
+      zuschlaege = { list: [], sum: 0 };
+    } else if (!zuschlaege.list.length && base.rate
+      // Cahier §6 : un contrat « ohne Zuschläge » ne majore JAMAIS. L'ancien
+      // recalcul l'oubliait — il passait par-dessus `lohnVoll`, donc par-dessus
+      // la seule porte qui posait la question.
+      && zuschlaegeErlaubt(maByName(sd, e.name))) {
+      zuschlaege = zuschlaegeFuer(sd, { ...e, net: base.net }, e.date, base.rate);
+    }
   }
+  const brutto = base.grund + zuschlaege.sum;
   return {
     rate: base.rate,
     grund: base.grund,

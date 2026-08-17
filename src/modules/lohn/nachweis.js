@@ -20,7 +20,7 @@
 //  majoration ÜZ et ne va PAS au compte — jamais les deux à la fois.
 // ============================================================
 import { dayDate, isoDay } from "../../lib/dates.js";
-import { rateFor, zuschlaegeFuer, maByName, zusatzFuer, kategorienLohn, ueberzeitZuschlagFuer, geldLinie, ZUSCHLAG_DEF } from "../../lib/lohn.js";
+import { rateFor, zuschlaegeFuer, maByName, zusatzFuer, kategorienLohn, ueberzeitZuschlagFuer, geldLinie, zuschlagPflicht, ZUSCHLAG_DEF } from "../../lib/lohn.js";
 import { funktionsCode, funktionsLabel, FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, zeitKategorie } from "../../lib/funktionen.js";
 import { vertragMitVolumen, vertragsart, zuschlaegeErlaubt, azkMonat, ueberzeitRegel } from "../../lib/vertrag.js";
 
@@ -195,7 +195,12 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     if (!d || isoDay(d).slice(0, 7) !== monat) continue;
     if (!e.wirk || !e.wirk.zaehlt) continue; // storniert / gelöscht / non confirmé : dehors
     const code = funktionsCode(e.funktion);
-    const zs = e.wirk.zuschl ? zuschlagStunden(sd, e, d) : { nz: 0, sz: 0, fz: 0 };
+    // n°233 : le Stundenzettel lisait `e.wirk.zuschl` — toujours faux pour un
+    // Ausfall bezahlt. Il documentait donc NZ/SZ/FZ à « — » pendant que la
+    // ligne de paie et le DATEV les versaient (mesuré : 558,00 € contre
+    // 621,29 €, le même mois, le même homme). Une seule question, posée par
+    // `zuschlagPflicht`, qui connaît la case des Konditionen.
+    const zs = zuschlagPflicht(e.wirk) ? zuschlagStunden(sd, e, d) : { nz: 0, sz: 0, fz: 0 };
     const std = H(e.net);
     zeilen.push({
       art: "einsatz", datum: isoDay(d), tagKurz: TAGE_KURZ[d.getDay() === 0 ? 6 : d.getDay() - 1],

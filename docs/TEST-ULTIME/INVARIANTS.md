@@ -81,3 +81,55 @@ demandé était le mauvais.
 **STATUS** — la même mesure sert cet invariant : le statut du mois (clos /
 rouvert / jamais clos) est rendu à l'identique dans les cinq langues et ne
 change pas selon la langue de l'écran. Mesuré aux trois états.
+
+---
+
+## 17.08.2026 — TEST 49 · n°233 · MONEY et SINGLE_SOURCE
+
+**SINGLE_SOURCE — le cœur du défaut.** Le fait critique était :
+*« une Schicht annulée mais payée gagne-t-elle ses majorations ? »*. Il avait
+DEUX autorités qui n'en savaient rien l'une de l'autre :
+
+1. la case `Ausfall (bezahlt): Zuschläge einrechnen` (sidecar `state:lohnkonfig`),
+   lue par `lohnEinsatz` seul ;
+2. `statusWirkung(...).zuschl`, faux par construction pour un Ausfall bezahlt,
+   lu par `lohnVoll` — donc par TOUS les autres.
+
+Les deux ne tombaient pas d'accord, et **les nombres du jour ne le cachaient
+pas** : 621,29 € contre 558,00 € sur le même homme, le même mois. La règle de
+lignage a été appliquée telle qu'écrite — on n'a pas béni les deux : on a établi
+que c'était **le même fait**, et qu'une seule autorité devait nourrir les
+consommateurs. C'est désormais `lib/lohn.js#zuschlagPflicht`, alimentée par un
+drapeau de module écrit depuis le sidecar (même procédé que `setPausenregel`,
+`setDurchfuehrung`, `setBestaetigungsTor`).
+
+**MONEY — aucun euro perdu, inventé, ni compté deux fois.**
+
+- *Pas inventé* : la porte de paie n'a **pas bougé d'un centime** de tout le
+  tick — 621,29 € avant le correctif, 621,29 € après. Le correctif change ce que
+  les LECTEURS rapportent, jamais ce que le payeur verse.
+- *Pas compté deux fois* : les deux chemins qui savent désormais répondre
+  (`lohnVoll` par le drapeau, `lohnEinsatz` par sa Konfig) ne peuvent pas se
+  cumuler — `lohnEinsatz` ne recalcule que si le moteur n'a rien rendu, et le
+  Brutto se recompose toujours en `Grundlohn + majorations retenues`. Un cas de
+  banc l'exige explicitement (drapeau ET Konfig d'accord → un seul jeu de
+  majorations).
+- *Pas perdu* : le différentiel case cochée / décochée vaut exactement le même
+  euro aux deux portes (67,51 € au banc ; 63,29 € en production, où les fenêtres
+  de nuit diffèrent du gabarit standard).
+- *Un euro latent, retrouvé* : l'ancien recalcul de `lohnEinsatz` court-circuitait
+  `zuschlaegeErlaubt` — un contrat **« ohne Zuschläge »** touchait des majorations
+  dès que la case était cochée sur un Ausfall bezahlt (cahier §6). Personne ne
+  l'avait vu parce que le seul chemin qui posait la question était celui qu'on
+  contournait.
+
+**TIME — chaque heure garde sa destination.** L'Ausfall bezahlt garde ses 7:30
+au compte (`zaehlt:true`), l'unbezahlt les perd entièrement (Einsätze 2 → 1,
+−198,29 €). Aucune heure ne change de camp du fait du correctif : seul l'euro
+de la majoration était en cause, jamais la durée.
+
+**STATUS — intact, et volontairement.** `statusWirkung` n'a pas été touchée
+(Wortlaut 53/54 : « sans modifier les statut de schicht deja existant »). Le
+correctif n'ajoute pas d'état et n'en change pas le sens ; il ajoute la seule
+chose qui manquait — que la DÉCISION prise sur un état atteigne tous ceux qui
+la lisent.

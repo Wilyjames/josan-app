@@ -38,7 +38,7 @@ import MaSearch from "../components/MaSearch.jsx";
 import { faul } from "../components/FaulerBildschirm.jsx";
 import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataUrl } from "../lib/files.js";
 import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, DISPO_ALLOW, startAnsicht, darfSchreiben, DARF_RECHTE_AENDERN, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe } from "../lib/roles.js";
-import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, normSd, isSakraFn, netMinutes, maByName, rateFor, zusatzFuer, kategorienLohn, ueberzeitZuschlagFuer, geldLinie, einsatzAnzeigeTotal } from "../lib/lohn.js";
+import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, netMinutes, maByName, rateFor, zusatzFuer, kategorienLohn, ueberzeitZuschlagFuer, geldLinie, einsatzAnzeigeTotal } from "../lib/lohn.js";
 // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
 // dans son module, lisible par un test sans DOM.
 import { mitarbeiterEntfernen } from "../lib/stammdaten.js";
@@ -97,6 +97,7 @@ import { seedeDemoFahrgemeinschaft } from "../modules/fahrgemeinschaft/repositor
 import { seedeDemoBuero } from "../modules/lohn/buero.js";
 import { vmaRegel, kategorienAusDaten, kategorienVerlauf, nachweisSaetze } from "../modules/lohn/nachweis.js";
 import { KATEGORIE_LOHNART } from "../modules/lohn/logic.js";
+import { LOHN_KONFIG_KEY } from "../modules/lohn/repository.js";
 // n°231 : ce menu-ci a ses propres portes d'export. Elles lisent la clôture
 // par la MEME autorite que le module et que l'ecran (« deux portes, une table »).
 import { abschlussVermerk, VERMERK_SPALTEN, vermerkFelder } from "../modules/abschluss/logic.js";
@@ -556,6 +557,13 @@ export default function App({account,onSignOut}={}){
     setDispoMsgsS(await sGet("state:dispomsgs",[]));
     setShowroomS(await sGet("state:showroom",[]));
     setDurchfuehrung(await sGet("state:durchfuehrung",{})); // constat post-Schicht → Lohn/Statistik
+    // n°233 : la case « Ausfall (bezahlt): Zuschläge einrechnen » vit dans son
+    // sidecar, et le module Lohn ne se monte qu'en visitant son écran. Sans ce
+    // chargement au démarrage, le Nachweis, le DATEV et le bandeau de coût du
+    // plan calculaient sur la valeur par défaut (sans majoration) pendant que
+    // la ligne de paie, elle, appliquait la case. On l'applique ici, à la
+    // source — comme le constat de Durchführung juste au-dessus.
+    setAusfallBezahltZuschlaege((await sGet(LOHN_KONFIG_KEY,{}))?.ausfallBezahltZuschlaege);
     const u=await sGet("app:ui",{theme:"hell",fs:"normal"});setUiS(u);applyUi(u);
     setLoaded(true);
     // Hydratation PROGRESSIVE des semaines hors fenêtre (archives lointaines,
@@ -3759,8 +3767,14 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       // `wirk.lohn` est faux — c'est JUSTE pour la paie, et on n'y touche pas.
       // Ici on veut une ESTIMATION de ce que la semaine va couter : on rejoue
       // donc le meme moteur avec l'effet du seul STATUT (statusWirkung), sans
-      // la porte de confirmation. Un Storniert reste a 0, un Ausfall bezahlt
-      // garde ses heures sans majoration — exactement comme au calcul reel.
+      // la porte de confirmation. Un Storniert reste a 0 ; un Ausfall bezahlt
+      // garde ses heures, et ses majorations suivent la case des Konditionen —
+      // exactement comme au calcul reel.
+      //
+      // n°233 : cette derniere phrase etait FAUSSE. `lohnVoll` ignorait la
+      // case, donc ce bandeau annoncait 63,28 € de moins que ce que la paie
+      // versait pour la meme Schicht. Le drapeau de module le lui apprend
+      // desormais, sans changer une ligne ici.
       const lohnS=EV.reduce((s,x)=>s+lohnVoll(data.stammdaten,
         {...x,wirk:statusWirkung(x.status)},dayDate(week.monday,x.tag),ist&&ist[x.id]).total,0);
       const anrs=new Set(EV.map(x=>x.anr).filter(Boolean));

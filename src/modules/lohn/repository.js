@@ -17,6 +17,7 @@
 //               bascule tables n'est pas câblée.
 // ============================================================
 import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
+import { setAusfallBezahltZuschlaege } from "../../lib/lohn.js";
 import { queryClient } from "../../data/queryClient.js";
 import { LOHN_KONFIG_DEF, normLohnKonfig } from "./logic.js";
 import { LOHN_KLAERUNG_KEY, LOHN_KLAERUNG_QK } from "./klaerung.js";
@@ -63,10 +64,24 @@ async function tUpsertConfig(neu) {
 // ============================================================
 //  Façade
 // ============================================================
+/** n°233 — la case « Ausfall (bezahlt): Zuschläge einrechnen » change la PAIE,
+ *  et pas seulement à l'écran du Lohn : le Nachweis, le DATEV, le bandeau de
+ *  coût du plan et la Statistik calculent tous par `lohnVoll`, qui n'a pas la
+ *  Konfig en main. On la lui donne ICI, à la source — même procédé que
+ *  `setDurchfuehrung` pour le constat et `setPausenregel` pour la pause : à
+ *  chaque lecture ET à chaque écriture, pour qu'un changement de case porte
+ *  immédiatement, sans attendre un rafraîchissement (et même en démo, où le
+ *  temps réel est coupé). */
+const anwenden = (k) => {
+  try { setAusfallBezahltZuschlaege(k && k.ausfallBezahltZuschlaege); }
+  catch { /* hors app */ }
+  return k;
+};
+
 const _lohnRepositoryRoh = {
-  async konfig() { return kv.konfig(); },
+  async konfig() { return anwenden(await kv.konfig()); },
   async konfigSetzen(patch) {
-    const neu = await kv.konfigSetzen(patch);
+    const neu = anwenden(await kv.konfigSetzen(patch));
     if (dualSchreiben()) await tUpsertConfig(neu);
     return neu;
   },
