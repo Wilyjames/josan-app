@@ -13495,7 +13495,7 @@ ce même tick. Le curseur passe au TEST 52.
 
 ---
 
-# TEST 52 — ABZÜGE — **EN COURS, NON CLOS** (18.08, worker 10)
+# TEST 52 — ABZÜGE — **PASS-JOUÉ, CLOS** (18.08, workers 10 et 11)
 
 > « Teste les retenues sur salaire : motif obligatoire, montant, trace, effet
 > sur le mois. » (docs/TEST-ULTIME-COMPLET.md:816)
@@ -13669,7 +13669,73 @@ il s'arrête à `BRUTTO €` puis `ABGERECHNET`. Ce n'est pas déclaré défaut 
 brut. À trancher au TEST 53 (clôture du mois et DATEV), où la question « quel
 écran fait foi pour ce qui est VERSÉ » se pose pour de bon.
 
-**VERDICT TEST 52 — NON CLOS.** Trois clauses sur quatre sont prouvées à
+**VERDICT AU TICK 10 — NON CLOS.** Trois clauses sur quatre sont prouvées à
 l'écran (motif obligatoire, montant, effet sur le mois) ; la quatrième, la
 TRACE, l'est du côté des gestionnaires mais pas encore du côté de l'homme —
 c'est exactement ce que n°237 corrige et ce que la file P1 doit mesurer.
+
+---
+
+## RE-MESURE DU n°237 — LA CLOCHE DE L'HOMME (18.08, worker 11)
+
+Chunk lu au `script[src]` **avant tout geste** : `index-CY8XYQjG.js` — celui du
+correctif. Session retrouvée sur disque (le serveur navigateur avait redémarré :
+un seul `about:blank`), **aucun AUTH_BOOTSTRAP**.
+
+### ÉTAT A — la promesse en attente
+
+| écran | mesure |
+|---|---|
+| Administrator → MITARBEITER-ANSICHT → **Daniel Hebinger** → cloche | badge **6** ; « **Abzug vom Lohn vorgeschlagen** — 28,48 € — Tankbeleg-Differenz. **Die Lohnbuchhaltung prüft; du wirst informiert.** » · `21 Min.` (`n237-A`) |
+| Lohn → Abzüge | `daniel-hebinger · 28,48 € · 2026-08 · Tankbeleg-Differenz · ⏳ WARTET AUF ENTSCHEIDUNG`, en-tête **`1 OFFEN · 28,48 €`** (`n237-A2`) |
+| Kraftstoff → Belege & Konten | `daniel-hebinger −28,48 €` + badge `⏳ LOHNABZUG VORGESCHLAGEN: 28,48 €` ; témoins `22zxqsj −0,59 €`, `T4-MA-STORNO 0,00 €` (`n237-A3`) |
+
+### LE GESTE — un refus motivé, par la vraie porte
+
+Le motif reste une exigence sur ce chunk : `Ablehnung senden` naît
+**`disabled: true`**, et ne s'ouvre qu'une fois le champ « Warum wird nicht
+abgezogen? » rempli (`disabled: false`). Motif envoyé :
+*« P-TEST52 n237 : Beleg nachgereicht, Differenz wird mit dem Mitarbeiter
+geklaert »*.
+
+### ÉTAT B — la parole tenue
+
+| écran | mesure |
+|---|---|
+| **cloche de Daniel Hebinger** | « **Kein Abzug vom Lohn** — 28,48 € — Tankbeleg-Differenz. Nicht vom Lohn abgezogen — *P-TEST52 n237 : Beleg nachgereicht, Differenz wird mit dem Mitarbeiter geklaert*. **Die Differenz bleibt offen.** » · âge **`Jetzt`** (`n237-B2`) |
+| **comptage, filtre « Alle »** | `Abzug vom Lohn vorgeschlagen` : **0 occurrence** · `Kein Abzug vom Lohn` : **1 occurrence** · badge **6 → 6** |
+| Lohn → Abzüge | `daniel-hebinger · 28,48 € · ✕ ABGELEHNT` + motif entre guillemets ; l'en-tête `1 OFFEN · 28,48 €` a **disparu** (`n237-B1`) |
+| Kraftstoff → Belege & Konten | `daniel-hebinger` **toujours `−28,48 €`** ; le badge `⏳ LOHNABZUG VORGESCHLAGEN` cède la place au bouton `💶 Vom Lohn abziehen` — la dette reste offerte à une prochaine proposition (`n237-B3`) |
+| Lohn-Monat, août 2026 | `Summe 3 · 19:00 · 88,00 € · – · 88,00 € · **−6,98 €** · **81,02 €**` — **identique au sol** (`n237-B4`) |
+
+**L'annonce n'a pas été doublée, elle a été REMPLACÉE.** C'est la mesure qui
+compte : le badge ne bouge pas (6 → 6), l'ancienne promesse est introuvable sous
+le filtre le plus large, et la nouvelle entrée est seule. Un homme qui ouvre sa
+cloche ne peut plus lire à la fois « on examine une coupure » et « on y a
+renoncé » pour le même euro.
+
+**Contre-épreuve — un refus ne prend pas un centime.** Le compte carburant reste
+`−28,48 €` au centime près et le mois reste `88,00 € / −6,98 € / 81,02 €` : les
+28,48 € refusés n'ont écrit **aucun** mouvement, nulle part. Témoins immobiles
+(`22zxqsj −0,59 €`, `T4-MA-STORNO 0,00 €`). **0 erreur console.**
+
+**Invariants rendus** : **MONEY** (aucun euro perdu, inventé ni compté deux
+fois — le seul Abzug du mois reste celui de 6,98 € confirmé au tick 10) ·
+**STATUS** (le même Lohnabzug dit désormais la même chose aux trois lectures :
+`abgelehnt` au magasin, `✕ ABGELEHNT` à la paie, « Kein Abzug » à la cloche —
+plus de troisième version périmée).
+
+**VERDICT TEST 52 — PASS-JOUÉ, CLOS.** Les quatre clauses du Wortlaut sont
+prouvées à l'écran : **motif obligatoire** (mesuré à `disabled`, pas au libellé)
+· **montant** (6,98 € identique aux quatre points de la chaîne ; 28,48 € rendu
+intact au refus) · **trace** aux trois bouts — proposant, décideur, **et la
+personne concernée** · **effet sur le mois** (`88,00 € · −6,98 € · 81,02 €`).
+
+**DÉFAUT n°237 — CLOS.** Écrit, banc à deux étages 7/7 (rouge-avant 4/7),
+déployé, **et re-mesuré à l'écran des deux côtés de la charnière**.
+
+> **LEÇON.** Une promesse d'écran (« du wirst informiert ») est une dette de
+> parole, et elle se solde à l'endroit où elle a été contractée : dans la même
+> cloche, sous le même identifiant. Remplacer plutôt qu'ajouter n'est pas un
+> détail d'ergonomie — c'est ce qui empêche deux états contradictoires du même
+> euro de coexister sous les yeux de celui que ça paie.

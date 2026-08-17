@@ -240,3 +240,50 @@ preuve écran en file P1.
 Abzug du même montant a été proposé puis REFUSÉ : compte `−6,98 €` inchangé,
 mois `88,00 €` inchangé, **aucun mouvement écrit**. Un refus ne coûte rien à
 personne — c'est la contre-épreuve du diff ci-dessus.
+
+---
+
+## n°237 REVERS — la promesse remplacée par son issue (18.08, chunk `index-CY8XYQjG.js`)
+
+Corrélation : `P-TEST52-N237-B` · objet `daniel-hebinger` · mois `2026-08` ·
+montant `28,48 €`. Chunk lu au `script[src]` **avant** le geste.
+
+**BEFORE**
+
+```
+cloche daniel-hebinger    badge 6   « Abzug vom Lohn vorgeschlagen — 28,48 € … Die Lohnbuchhaltung prüft; du wirst informiert. »   21 Min.
+Lohn → Abzüge             daniel-hebinger 28,48 € ⏳ WARTET AUF ENTSCHEIDUNG   en-tête « 1 OFFEN · 28,48 € »
+Kraftstoff-Konto          daniel-hebinger −28,48 €   badge ⏳ LOHNABZUG VORGESCHLAGEN: 28,48 €
+Lohn-Monat 2026-08        Summe 19:00 · 88,00 € · −6,98 € · 81,02 €
+témoins                   22zxqsj −0,59 € · T4-MA-STORNO 0,00 €
+```
+
+**ACTION** — Lohnbuchhaltung refuse avec motif : *« P-TEST52 n237 : Beleg
+nachgereicht, Differenz wird mit dem Mitarbeiter geklaert »*. Le bouton
+`Ablehnung senden` naît `disabled: true` et ne s'ouvre qu'au motif rempli.
+
+**AFTER**
+
+```
+cloche daniel-hebinger    badge 6   « Kein Abzug vom Lohn — 28,48 € … Nicht vom Lohn abgezogen — <motif>. Die Differenz bleibt offen. »   Jetzt
+                          filtre « Alle » : 0 × « Abzug vom Lohn vorgeschlagen » · 1 × « Kein Abzug vom Lohn »
+Lohn → Abzüge             daniel-hebinger 28,48 € ✕ ABGELEHNT + motif   en-tête « 1 OFFEN » DISPARU
+Kraftstoff-Konto          daniel-hebinger −28,48 €   ← INCHANGÉ ; badge remplacé par le bouton « 💶 Vom Lohn abziehen »
+Lohn-Monat 2026-08        Summe 19:00 · 88,00 € · −6,98 € · 81,02 €   ← INCHANGÉ
+témoins                   INCHANGÉS
+```
+
+**EXPECTED_CHANGES** — deux, et seulement deux, tous deux non monétaires : le
+statut de la proposition passe à `abgelehnt`, et **la cloche de l'homme échange
+une phrase contre une autre sous le même identifiant**. Le badge reste à 6 :
+c'est la mesure qui prouve le remplacement plutôt que l'ajout.
+
+**UNEXPECTED_CHANGES** — **aucun**. Pas un centime déplacé : la dette reste
+entière au magasin, le mois reste intact à la paie, les témoins ne bougent pas.
+0 erreur console.
+
+**CE QUE CE DIFF ÉTABLIT** — un refus est une décision *terminale* qui ne touche
+pas l'argent mais qui **doit** toucher la parole donnée. C'est la contre-épreuve
+symétrique du diff précédent : là, confirmer déplaçait 6,98 € d'un livre à
+l'autre ; ici, refuser ne déplace rien mais rend la promesse à celui qui
+l'attendait. Invariants rendus : **MONEY** et **STATUS**.
