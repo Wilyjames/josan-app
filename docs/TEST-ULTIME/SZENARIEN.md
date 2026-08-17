@@ -8141,3 +8141,77 @@ déployé, re-mesuré. Commits `0e4b1b3` et `54e3eb5`.
 par `T4-MA-STORNO` — `P-TEST33-LN.png` sur `P-TEST17-STORNO` (KW 34,
 période 19→20.08) et `P-TEST33-LN-B.png` sur `P-TEST22-JAHRESWECHSEL`
 (KW 53, période 30.12→01.01, couvrant deux journées).
+
+---
+
+## TEST 35 — VORLAGE-NACHWEIS · **OUVERT**, 1 clause sur 4 jouee
+
+Spec verbatim (`TEST-ULTIME-COMPLET.md:668`) : « Teste le gabarit : creation,
+reutilisation, modification — et le fait qu il ne se substitue jamais aux
+donnees reelles. »
+
+Ecran : `Lohn (automatisch)` > onglet `Nachweis`. Chunk `index-Dv-3QpX8.js`.
+
+### Ce que le gabarit EST — et la clause que cela reclasse
+
+Le Vorlage-Nachweis n est PAS un modele que l utilisateur cree. C est **LE**
+formulaire officiel de l entreprise, et l app le remplit. L en-tete le dit
+lui-meme, mot pour mot :
+
+> « Das offizielle Vorlage-Nachweis, von der App gefuellt — je Mitarbeiter,
+> je Monat, mit SEINEN Werten. Storniert, geloescht oder nicht bestaetigt:
+> erscheint hier nie. »
+
+Donc « creation » et « modification » ne sont pas des gestes d utilisateur ici
+— c est la decision du 08.08 (« Nachweis garde le gabarit »). Cela ne dispense
+pas de les mesurer : cela change ce qu il faut mesurer. A instruire au
+prochain tick.
+
+### CLAUSE 4 — « il ne se substitue jamais aux donnees reelles » · **PASS-JOUE**
+
+Rempli sur `T4-MA-STORNO`, Aout 2026. Le formulaire affiche :
+
+```
+Stand – Arbeitsvertrag: Teilzeit 80 h
+Do  20.08.  100 SI  07:00–15:00  Pause 0,5  7,5 Std  Baustelle P-TEST17-STORNO
+colonnes 150 SA · 175 SA W · 200 ARB · ... · URLAUB · FEIERTAG · BUERO :  —
+Grundlohn            7,5 x 15,00 €  = 112,50 €
+100 – SI             7,5 x  7,00 €  =  52,50 €
+Lohnkosten-Gesamt                     165,00 €
+AZK : Soll 80 · Ist 7,5 · Abbau (+) 72,5 · AZK NEU  -72,5
+```
+
+Trois mesures, pas une impression :
+
+1. **Aucun nombre n est invente** — chacun se refait a la main depuis l unique
+   Schicht reelle : 7,5x15=112,50 ; 7,5x7=52,50 ; somme 165,00 ; 80−7,5=72,5 ;
+   0−72,5=−72,5. Le gabarit CALCULE, il ne pre-remplit pas.
+2. **Une case vide DIT son vide** : les 17 colonnes non utilisees portent `—`,
+   jamais `0`. Un gabarit qui se substituerait aux donnees ecrirait des zeros.
+3. **Differentiel (P5)** : avant selection d un Mitarbeiter, les boutons
+   `⬇ PDF (Vorlage)` et `🖨 Drucken` sont ABSENTS ; apres, presents. Le
+   document n existe pas tant qu il n a pas de donnees a porter — il ne
+   propose pas un gabarit vide a imprimer.
+
+Le journal AZK confirme au meme ecran, avec son motif en clair :
+`2026-08 | AZK Abbau | −72,5 | « Ist 7,5 h unter Soll 80 h (Vertrag) » |
+System (berechnet) | 0 → -72,5`.
+
+Et la separation Buero/Baustelle est portee par deux onglets distincts avec sa
+raison ecrite : « ein Urlaubstag ist EIN Tag, er darf nicht in beiden
+Dokumenten zaehlen » — conforme au Wortlaut n°143.
+
+### RESTE A JOUER (prochain tick)
+
+- **reutilisation** : remplir le MEME gabarit sur un second Mitarbeiter et un
+  second mois, et verifier que rien du premier ne fuit dans le second.
+- **creation / modification** : etablir s il existe une surface d edition du
+  gabarit, et si non, que l absence est une DECISION visible et non un trou.
+- la clause « storniert / geloescht / nicht bestaetigt erscheint hier nie »
+  n est PAS prouvee par ce tick : le nom `P-TEST17-STORNO` est un nom que
+  j ai donne, pas un etat que j ai mesure. Il faut un differentiel reel —
+  storner une Schicht, re-remplir, compter les lignes.
+
+**DECISION** : TEST 35 reste OUVERT plutot que clos sur une clause. Motif : une
+clause jouee sur quatre ne devient pas un TEST reussi parce que celle-la est
+la plus importante.
