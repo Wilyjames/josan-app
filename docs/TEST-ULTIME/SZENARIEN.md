@@ -36,7 +36,7 @@ nommés sont corrigés/re-mesurés, les réserves sont écrites avec leur motif.
 | 12 | **CLOS** ⟵ *backfill* | n172 | restauration non franchie (H2) ; état d'avant Werksreset ; nettoyage du journal |
 | 13 | **CLOS** | n173 | — |
 | 14 | **CLOS** | — | — |
-| 15 | **OUVERT** | n174, n175, n176 | **reste à jouer : km d'une Unterkunft vers sa Baustelle** |
+| 15 | **CLOS** ⟵ *clause finale jouée le 17.08* | n174, n175, n176 | Fahrgemeinschaft d'un MA sans adresse non jouée |
 | 16 | **CLOS** ⟵ *backfill* | n177, n178, n179, n180, n181 | cas « document invalide » injouable — `state:qualis` vide ET aucun `voraussetzungFuerFunktionen` posé |
 | 17 | **CLOS** (9/9) | n182..n188 | — |
 | 18 | **CLOS** | — | — |
@@ -70,12 +70,14 @@ nommés sont corrigés/re-mesurés, les réserves sont écrites avec leur motif.
 réalité au **TEST 15** : deux TESTs ont été dépassés sans que leur dernière
 clause soit jouée, et rien dans le ledger ne les rappelait à personne.
 
-* **TEST 15** — le km d'une **Unterkunft** vers sa Baustelle n'a jamais été
-  mesuré. Écrit noir sur blanc au 16.08 (« RESTE À JOUER »), puis le tick
-  suivant est passé au TEST 16. La ligne « une adresse introuvable » du tableau
-  de ce TEST dit encore « NON JOUÉ » alors que le corps, plus bas, la joue et la
-  déclare satisfaite (compteur « 31× UNBEKANNT ») : le tableau était périmé, la
-  vraie dette est le km d'Unterkunft.
+* **TEST 15** — ✅ **payé le 17.08**. Le km d'une **Unterkunft** vers sa Baustelle
+  n'avait jamais été mesuré : écrit noir sur blanc au 16.08 (« RESTE À JOUER »),
+  puis le tick suivant est passé au TEST 16. Joué en production le 17.08 en
+  différentiel A → B → A : refus nommé sans adresse, **22.7 km** avec, valeur
+  recoupée sur le module Kraftstoff. La ligne « une adresse introuvable » du
+  tableau de ce TEST disait encore « NON JOUÉ » alors que le corps, plus bas, la
+  joue et la déclare satisfaite (compteur « 31× UNBEKANNT ») : tableau périmé,
+  ligne corrigée le 17.08.
 * **TEST 27** — la clause « les jours inconfirmables sont nommés » n'a pas pu
   être montée (l'app refuse d'ajouter du personnel sur un jour annulé — bon
   comportement, mesuré en différentiel). Le chemin restant est écrit au ledger :
@@ -2341,7 +2343,11 @@ portait déjà, en commentaire, l'erreur exacte que j'étais en train de refaire
 
 ---
 
-## TEST 15 — ADRESSES ET ENTFERNUNGS-MATRIX · **OUVERT** · 2026-08-16
+## TEST 15 — ADRESSES ET ENTFERNUNGS-MATRIX · **CLOS le 17.08** · 2026-08-16
+
+> **⚠ SECTION DÉPASSÉE PAR SA SUITE.** Les deux lignes « NON JOUÉ » du tableau
+> ci-dessous ont été jouées le 17.08.2026 — voir **TEST 15 — CLAUSE FINALE**
+> en fin de ledger. Ce corps reste tel quel (append-only), il ne fait plus foi.
 
 C'est le chaînon manquant du TEST 14 : sans adresses, l'assistant ne peut pas
 juger la proximité. Joué sur ma semaine de test, jamais sur un chantier réel.
@@ -2351,9 +2357,9 @@ juger la proximité. Joué sur ma semaine de test, jamais sur un chantier réel.
 | saisie des adresses dans le Stammblatt | **PASS-JOUÉ** |
 | « Adressen erfassen » pour celles qui manquent | **PASS-JOUÉ** ⭐ |
 | la matrice : calcul, cache, rafraîchissement | **PASS-JOUÉ** ⭐ |
-| une adresse introuvable — le cas est nommé | **NON JOUÉ** |
+| une adresse introuvable — le cas est nommé | **PASS-JOUÉ** ⟵ *ligne périmée, corrigée le 17.08 : le corps ci-dessous la joue (« 31× UNBEKANNT »)* |
 | un Mitarbeiter sans adresse : ce que l'assistant en fait | **PASS-JOUÉ** (FG non jouée) |
-| km d'une Unterkunft vers sa Baustelle | **NON JOUÉ** |
+| km d'une Unterkunft vers sa Baustelle | **PASS-JOUÉ** ⟵ *joué le 17.08, voir la section finale* |
 
 **L'état de la géographie, lu à l'écran** : « **25 / 69 MIT STARTADRESSE** »,
 « KEINE BAUSTELLEN-ADRESSE HINTERLEGT », et un panneau Planungsqualität qui
@@ -11305,3 +11311,98 @@ rendu comme trouve. Zero defaut.
 NOTE : Wilfrid commite en parallele (a370882, marathon v6 auth). Branche a
 deux mains — commit par chemins, pull avant push si besoin.
 
+
+
+---
+
+## TEST 15 — CLAUSE FINALE · **CLOS** · 2026-08-17 — le km d'une Unterkunft vers sa Baustelle
+
+Le TEST 15 avait été dépassé sans sa dernière clause : l'INDEX DES VERDICTS l'a
+rattrapé le 17.08. Cette clause est maintenant **jouée en production**, avec son
+différentiel complet A → B → A. Build chargé : `index-BRCHcUYw.js`. Profil
+Disposition. Objet de campagne : `P-TEST49-Unterkunft` (Bahnhofstr. 12, 67346
+Speyer · Baustelle `T12-C`). Zéro erreur console sur toute la séquence.
+
+| clause du Wortlaut | verdict |
+|---|---|
+| km d'une Unterkunft vers sa Baustelle | **PASS-JOUÉ** ⭐ |
+| une adresse introuvable — le cas est nommé | **PASS-JOUÉ** — *rectification de ligne périmée* |
+
+**RECTIFICATION D'UNE LIGNE PÉRIMÉE.** Le tableau du 16.08 portait « NON JOUÉ »
+pour « une adresse introuvable », alors que le corps de cette même section la
+joue et la déclare satisfaite (compteur « 31× UNBEKANNT », deux compteurs
+distincts pour deux causes distinctes). C'est le tableau qui mentait, pas la
+mesure. Ligne corrigée en tête de section.
+
+**ÉTAT DE DÉPART, lu à l'écran.** Carnet d'adresses des chantiers
+(Kraftstoff → Auswertung → 📍 Adressen) : **0 / 14 chantiers adressés**. Les 4
+Unterkünfte n'affichent **aucun** `🌍 … km`. Le terrain est donc vierge : rien
+n'a jamais été calculé ici.
+
+**MESURE A — le refus est nommé.** Clic sur « 🌍 km berechnen » de
+P-TEST49-Unterkunft, dont la Baustelle `T12-C` n'a pas d'adresse :
+
+```
+toast err | Für diese Baustelle ist keine Adresse hinterlegt
+carte     | 📍 Bahnhofstr. 12, 67346 Speyer · 🏗 T12-C · (aucune ligne 🌍)
+```
+
+C'est la **non-régression du n°175 mesurée en production** : l'app ne géocode
+plus le NOM du chantier faute d'adresse, elle refuse AVANT l'appel et dit quoi
+faire. Aucun chiffre écrit. Le « 482.8 km » inventé du 16.08 n'est pas revenu.
+
+**BASCULE.** Adresse posée sur `T12-C` : `Hauptstr. 12, 67059 Ludwigshafen`.
+Le chip de vérification, cliqué, répond « **✓ GEPRÜFT** » — l'adresse existe
+dans la base réelle (OpenStreetMap). La valeur attendue ne sort donc pas du
+code testé.
+
+**MESURE B — le calcul, prouvé aux deux bouts.**
+
+```
+AMONT (geo)      : distanceKm(Bahnhofstr. 12, 67346 Speyer → Hauptstr. 12, 67059 Ludwigshafen)
+AVAL (toast)     : toast ok | Entfernung berechnet: 22.7 km
+AVAL (carte)     : 🌍 22.7 km
+AVAL (durable)   : rechargement complet de la page → la carte affiche toujours 🌍 22.7 km
+AVAL (formulaire): ✏️ Ändern → champ KM · input.value = "22.7"  (lu en value, pas en innerText)
+```
+
+**LA VALEUR ATTENDUE VIENT D'AILLEURS.** Le module Kraftstoff calcule, de son
+côté et par un autre chemin, le trajet `Hauptstr. 12, 67059 Ludwigshafen ◉
+Bahnhofstr. 5, 67346 Speyer` **aller-retour ≈ 43,6 km**, soit **21,8 km** à
+l'aller. L'Unterkunft est au n° **12** de la Bahnhofstr. et non au n° 5 : les
+22,7 km mesurés ici sont à **0,9 km** de la mesure indépendante du module
+voisin, et la route Speyer–Ludwigshafen fait bien une vingtaine de km. Deux
+modules, deux chemins, un même ordre de grandeur — et tous deux à deux ordres
+de grandeur du 482,8 km inventé.
+
+**RESTAURATION ET RE-MESURE.** Adresse de `T12-C` remise à vide (**0 / 14**
+chantiers adressés, exactement l'état de départ). Nouveau clic sur
+« 🌍 km berechnen » :
+
+```
+toast err | Für diese Baustelle ist keine Adresse hinterlegt
+carte     | 🌍 22.7 km   ← le km déjà calculé N'EST PAS effacé
+```
+
+Les deux comportements sont justes et il faut les distinguer : retirer
+l'adresse du chantier **empêche un nouveau calcul**, elle ne **détruit pas**
+une valeur acquise — le champ reste éditable à la main (n°176). Le sol est
+rendu comme trouvé.
+
+**NO-REENTRY — non joué, et pourquoi.** Le geste est un recalcul qui écrase
+(`aendern(id, { entfernungKm })`) : pas de compteur, pas de file, pas
+d'accumulation. Même entrée → même valeur. Rien à prouver par répétition ;
+je l'écris plutôt que de fabriquer une preuve sans objet.
+
+**INVARIANTS touchés** : `SINGLE_SOURCE` — l'autorité du fait « distance
+Unterkunft → Baustelle » est `lib/geo.js#distanceKm`, alimentée par
+`stammdaten.baustellenAdr` via `lib/baustellen-adresse.js#baustellenAdresse`,
+écrite par `unterkunftRepository.aendern`, lue par la carte Unterkunft et par
+le formulaire Ändern. Aucune seconde autorité n'écrit ce champ hors saisie
+manuelle assumée. `MONEY`/`TIME`/`MATERIAL` non touchés.
+
+**INSTRUMENT.** Un MutationObserver posé sur `.toasts` pour capturer les toasts
+de 2600 ms (leçon du TEST 23), retiré dans le même tick — `window.__P15` et
+`window.__P15obs` supprimés, vérifié `undefined/undefined`.
+
+Aucun défaut. Aucun code modifié. **TEST 15 CLOS.**

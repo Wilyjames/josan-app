@@ -6,11 +6,33 @@ Construire et maintenir ce graphe depuis le code réel et les preuves jouées. N
 
 | node_id | type | module/fait | source | état |
 |---|---|---|---|---|
+| `geo.distanceKm` | fonction | `src/lib/geo.js` — géocodage + distance routière | export lu dans le code, appelé à l'écran le 17.08 | ACTIF |
+| `geo.adressePruefen` | fonction | `src/lib/geo.js` — contrôle d'existence OSM | idem | ACTIF |
+| `baustellenAdresse` | fonction | `src/lib/baustellen-adresse.js` — carnet → adresse, **sans repli sur le nom** (n°175) | `src/lib/baustellen-adresse.js:24` | ACTIF |
+| `sd.baustellenAdr` | fait | carnet d'adresses des chantiers (Stammdaten) | `App.jsx:5955` (écriture), `App.jsx:6059` (écran 📍 Adressen) | ACTIF |
+| `unterkunft.entfernungKm` | fait | distance logement → chantier | `unterkunft/repository.js:44` | ACTIF |
+| `UnterkunftHaeuser.kmBerechnen` | fonction | garde métier avant l'appel géo | `UnterkunftHaeuser.jsx:149` | ACTIF |
+| `ecran.UnterkunftKarte` | écran | carte Unterkunft, ligne `🌍 … km` | `UnterkunftHaeuser.jsx:266` | ACTIF |
+| `ecran.UnterkunftAendern` | écran | formulaire Ändern, champ KM | `UnterkunftHaeuser.jsx:85`, `felderVon` l.117 | ACTIF |
 
 ## Arêtes
 
 | from | relation | to | preuve | dernier commit |
 |---|---|---|---|---|
+| `ecran.📍Adressen` | `WRITES` | `sd.baustellenAdr` | posé puis retiré à l'écran le 17.08, table relue à chaque fois (1/14 puis 0/14) | 486a63a |
+| `sd.baustellenAdr` | `READS` | `baustellenAdresse` | `UnterkunftHaeuser.jsx:153` | 486a63a |
+| `baustellenAdresse` | `CALLS` | `geo.distanceKm` | `UnterkunftHaeuser.jsx:155` ; joué : sans adresse → l'appel **n'a pas lieu**, refus nommé | 486a63a |
+| `geo.distanceKm` | `WRITES` | `unterkunft.entfernungKm` | `UnterkunftHaeuser.jsx:335` via `unterkunftRepository.aendern` ; joué : 22.7 | 486a63a |
+| `unterkunft.entfernungKm` | `DISPLAYS` | `ecran.UnterkunftKarte` | `🌍 22.7 km` lu à l'écran, survit au rechargement complet | 486a63a |
+| `unterkunft.entfernungKm` | `DISPLAYS` | `ecran.UnterkunftAendern` | `input.value = "22.7"` lu en valeur de champ | 486a63a |
+| `sd.baustellenAdr` | `AFFECTS_TEST` | TEST 15 | la clause finale ne se joue qu'avec le carnet renseigné | 486a63a |
+| `unterkunft.entfernungKm` | `AFFECTS_INVARIANT` | SINGLE_SOURCE | une seule autorité d'écriture + saisie manuelle assumée | 486a63a |
+
+**Arête volontairement ABSENTE** : `unterkunft.entfernungKm` → `optimierungsVorschlaege`.
+Vérifié dans `unterkunft/logic.js:897` : l'optimisation appelle `dist(a.u.adresse,
+z.u.adresse)` — une distance **entre deux logements**, et son propre
+`entfernungKm` (l.905) est celui de la proposition, pas celui de l'Unterkunft.
+Aucun consommateur ne relie les deux. L'arête n'est pas tracée « par sécurité ».
 
 Relations usuelles :
 `CALLS`, `WRITES`, `EMITS`, `READS`, `DISPLAYS`, `AFFECTS_TEST`, `AFFECTS_KETTE`, `AFFECTS_AXIS`, `AFFECTS_INVARIANT`.

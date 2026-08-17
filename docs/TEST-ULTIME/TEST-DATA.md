@@ -2,6 +2,8 @@
 
 | correlation_id | objet P-* | type | vrais IDs liés | état de départ | utilisé par | nettoyage requis | état |
 |---|---|---|---|---|---|---|---|
+| — (phase 1, pas de chaîne K) | `P-TEST49-Unterkunft` | Unterkunft | adresse `Bahnhofstr. 12, 67346 Speyer` · Baustelle `T12-C` · contrat 2027-02-01 → 2027-03-31 | `entfernungKm` vide au 17.08 avant le tick | TEST 15, clause finale | non — objet de campagne ; porte désormais `entfernungKm = 22.7`, valeur juste et documentée | **ACTIF** |
+| — | `stammdaten.baustellenAdr["T12-C"]` | réglage (PAS un objet P-*) | carnet d'adresses des chantiers, **vraie configuration** | vide (0/14 chantiers adressés) | TEST 15, bascule du différentiel | **fait dans le même tick** : `Hauptstr. 12, 67059 Ludwigshafen` posé puis **remis à vide**, re-vérifié 0/14 | **RESTAURÉ** |
 
 Règles :
 - tout objet créé par la campagne commence par `P-` ;
