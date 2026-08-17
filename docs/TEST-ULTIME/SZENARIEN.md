@@ -11632,8 +11632,8 @@ DEUX écrans Lohn-Monat (module et legacy, 165,00 € = 165,00 €) ; deux
 ÉDITEURS (Stundenlöhne legacy, Konditionen module) écrivent le même store
 `sd.loehne`/`sd.funktionsZusaetze` — deux portes, un coffre, pas de doublon.
 
-Captures locales : `%LOCALAPPDATA%\JosanMarathon\browser-output\t44-*.png`
-(5 états ; la copie vers docs/AUTOPILOT/local est bloquée par le bac à
-sable de ce worker — chemins cités ici, chiffres cités ci-dessus font foi).
+Captures locales : `docs/AUTOPILOT/local/t44-*.png` (5 états, non
+versionnées — le serveur Playwright écrit ses captures à la racine du
+repo, elles ont été rangées là ; les chiffres cités ci-dessus font foi).
 
 Aucun défaut. Aucun code modifié. **TEST 44 CLOS.**
