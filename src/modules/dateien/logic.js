@@ -26,19 +26,54 @@ import { materialPlanStatus, keinMaterialAusgang } from "../material/logic.js";
 
 const normTitle = (s) => clean(s).toLowerCase().replace(/\s+/g, " ");
 
+// n°116 — « lorsqu'un Schicht est storniert … tout ce qui le concerne est
+// storniert dans TOUTE l'application ». UNE seule définition pour le module :
+// le ciblage (`zielBefund`) et le dossier (`postfachBaustellen`) la partagent,
+// et c'est leur divergence qui a fait le n°262. Le mot est comparé exactement —
+// les `Ausfallschicht` gardent leur dossier, donc restent ciblables.
+const tagStorniert = (D) => clean(D && D.status) === "Storniert";
+
 // Toutes les Baustellen ciblées pour la Zuordnung LN/RE/Tankbeleg (Wortlaut
 // 19.07 : « avant de zuordnen on choisit le Leistungszeitraum, le nom du
 // chantier ET l'A-Nummer »). Filtre par nom ET par A-Nummer (chacun OPTIONNEL :
 // vide = pas de filtre sur ce critère) parmi TOUTES les semaines, en ne gardant
 // que les jours actifs qui tombent dans [vonISO, bisISO]. Renvoie, par cible,
 // les jours couverts. Renvoie [] si aucun critère n'est fourni (garde-fou).
-export function zielBaustellen(weeks, { name, anr, vonISO, bisISO }) {
+//
+// ============================================================
+//  19.08 · DÉFAUT n°262 — ON POUVAIT CLASSER UN DOCUMENT DANS UN DOSSIER
+//  QUE PERSONNE NE PEUT OUVRIR.
+//
+//  MESURÉ EN PRODUCTION (Baustellen-Postfach, KW 07 · 15.02-21.02.27) :
+//  `Baustelle (Name) = T12-C` + Zeitraum 15.02→21.02.27 annonçait
+//  « 🎯 1 BAUSTELLE », alors que la liste des dossiers de cette semaine
+//  n'offre QUE `T12-B` et `T12-D-APRES`. Le seul jour planifié de T12-C
+//  (Mi 17.02, 08:00-16:00) est `Storniert`.
+//
+//  CAUSE, famille (ii) — une valeur que personne ne lit : DEUX fonctions du
+//  MÊME module donnaient deux définitions du « jour actif d'un chantier ».
+//  `postfachBaustellen` (plus bas) applique le n°116 — « lorsqu'un Schicht
+//  est storniert … tout ce qui le concerne est storniert dans TOUTE
+//  l'application » — et saute les jours stornierts ; le CIBLAGE, lui, ne
+//  regardait pas le statut. Ce qu'on y déposait était donc écrit pour de
+//  bon (`lnHochladen`, `boxManuellZuordnen`, `rechnung.zeitraumZuordnen`,
+//  et les coches `ln`/`re` posées SUR LE JOUR ANNULÉ) sans qu'aucun écran
+//  ne puisse jamais le montrer.
+//
+//  LA RÈGLE EST CELLE DU LECTEUR, mot pour mot : un jour storniert ne
+//  reçoit plus rien. Elle n'est PAS étendue aux `Ausfallschicht` — le
+//  dossier, lui, reste ouvert pour eux : les en exclure creuserait le trou
+//  symétrique (un dossier qu'on voit mais qu'on ne peut plus remplir).
+//
+//  INVARIANT tenu par le banc `n262` : ciblable ⇒ le dossier existe.
+// ============================================================
+export function zielBefund(weeks, { name, anr, vonISO, bisISO }) {
   const von = vonISO ? new Date(vonISO + "T00:00:00") : null;
   const bis = bisISO ? new Date(bisISO + "T23:59:59") : null;
   const nName = name ? normTitle(name) : "";
   const nAnr = anr ? clean(anr) : "";
-  if (!nName && !nAnr) return [];
-  const out = [];
+  if (!nName && !nAnr) return { ziele: [], storniert: [] };
+  const out = [], storniert = [];
   (weeks || []).forEach((w, wi) => {
     const monday = w && w.monday ? new Date(w.monday) : null;
     (w.blocks || []).forEach((b, bi) => {
@@ -46,18 +81,29 @@ export function zielBaustellen(weeks, { name, anr, vonISO, bisISO }) {
       const bAnrs = new Set((b.days || []).map((D) => clean(D && D.anr)).filter(Boolean));
       if (nName && normTitle(bTitle) !== nName) return;
       if (nAnr && !bAnrs.has(nAnr)) return;
-      const tage = [];
+      const tage = []; let storniertImZeitraum = 0;
       for (let d = 0; d < 7; d++) {
         const D = b.days && b.days[d];
         if (!D || !(clean(D.uhrzeit) || clean(D.kunde) || clean(D.anr))) continue;
         if (von && bis && monday) { const dd = dayDate(monday, d); if (!dd || dd < von || dd > bis) continue; }
+        // n°262 : le jour annulé ne reçoit rien — même règle que le dossier.
+        if (tagStorniert(D)) { storniertImZeitraum++; continue; }
         tage.push(d);
       }
-      if (!tage.length) return;
+      // Le refus doit dire POURQUOI (décision 09.08) : le chantier existait
+      // bien dans la période, c'est son jour qui est annulé.
+      if (!tage.length) {
+        if (storniertImZeitraum) storniert.push(bTitle || name);
+        return;
+      }
       out.push({ key: `${w.tag}|${bi}`, weekTag: w.tag, wi, bi, title: bTitle || name, tage });
     });
   });
-  return out;
+  return { ziele: out, storniert };
+}
+
+export function zielBaustellen(weeks, kriterien) {
+  return zielBefund(weeks, kriterien).ziele;
 }
 
 // ------------------------------------------------------------
@@ -112,7 +158,7 @@ export function postfachBaustellen(weeks) {
       // sont stornierts disparaît de la liste.
       for (let d = 0; d < 7; d++) {
         const D = (b.days && b.days[d]) || {};
-        if (clean(D.status) === "Storniert") continue;
+        if (tagStorniert(D)) continue;
         if (D.uhrzeit || D.kunde || D.anr) tage.push(d);
         if (D.anr) anrs.add(clean(D.anr));
         if (D.pnr) pnrs.add(clean(D.pnr));

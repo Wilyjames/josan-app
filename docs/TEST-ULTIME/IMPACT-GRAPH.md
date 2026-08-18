@@ -622,3 +622,11 @@ plan (b.mat + b.days[].status)
   (vérifié à l'écran : la boîte du Journal dit toujours `Grund des Stornos?`).
 - Preuves rendues STALE par ce changement : aucune — le magasin n'a pas bougé
   (mêmes effets avant/après, mesurés) ; seule l'annonce a changé.
+
+## n°262 — le ciblage d'un document et le dossier qui l'ouvre
+
+- `plan (statut du jour) → dateien/logic.js#tagStorniert → #zielBefund → BaustellenPostfach.jsx (panneau DOKUMENT HINZUFÜGEN) → addLn/addRechnung/addTankbeleg → ln/managementRepository#lnHochladen · ln/rechnungRepository#zeitraumZuordnen · kraftstoffRepository → coches `ln`/`re` du jour → volet LEISTUNGSNACHWEISE & RECHNUNG du dossier`
+- `dateien/logic.js#tagStorniert → #postfachBaustellen → sélecteur 🗂 Baustelle du Postfach → tous les volets du dossier` (l'arête qui manquait : les deux lecteurs partagent désormais UNE définition).
+- Arêtes établies par la mesure, pas par prudence : `legacy/App.jsx#dayActive` (grille) et `#dayLabels` (Einsatztabelle Material) lisent le même jour **sans** le statut — volontairement, ils AFFICHENT. Aucun des deux n'écrit une Zuordnung.
+- Preuves rendues STALE par ce changement : les Zuordnungen RÉELLES du Postfach (LN/Rechnung/Tankbeleg) — enfilées en `P1` dans RETEST-QUEUE. Le reste du dossier ne bouge pas : `postfachBaustellen` rend exactement ce qu'il rendait (liste `KW 07` re-mesurée identique).
+

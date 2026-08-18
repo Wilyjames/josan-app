@@ -46,7 +46,7 @@ import { usePostfachSidecars } from "../hooks.js";
 import { dateienRepository, FOTOS_QK } from "../repository.js";
 import {
   postfachBaustellen, baustelleAusKey, postfachLn, postfachKraftstoff,
-  postfachMaterial, postfachEreignisse, postfachTeam, zielBaustellen,
+  postfachMaterial, postfachEreignisse, postfachTeam, zielBefund,
 } from "../logic.js";
 import { useMaterial } from "../../material/hooks.js";
 import { offeneRueckgaben, normName as matNormName } from "../../material/logic.js";
@@ -151,11 +151,17 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
   const bD_iso = von <= bis ? bis : von;
   // Cibles = TOUTES les Baustellen qui satisfont les critères choisis (nom ET
   // A-Nummer, chacun optionnel) et dont un jour actif tombe dans le Zeitraum.
-  const ziele = useMemo(() => zielBaustellen(weeks || (week ? [week] : []),
+  // n°262 : un jour storniert n'est plus une cible — et le refus dit lequel.
+  const befund = useMemo(() => zielBefund(weeks || (week ? [week] : []),
     { name: zielName, anr: zielAnr, vonISO: vD_iso, bisISO: bD_iso }),
     [weeks, week, zielName, zielAnr, vD_iso, bD_iso]);
+  const ziele = befund.ziele;
   const zeitraumLabel = `${dateLabel(new Date(vD_iso))} – ${dateLabel(new Date(bD_iso))}`;
   const cibleWort = (n) => ` · ${n} ${n > 1 ? tt("Baustellen") : tt("Baustelle")}`;
+  // Le motif exact du refus (décision 09.08 : un refus nomme sa cause).
+  const keinZielWort = () => (befund.storniert.length
+    ? tt("Baustelle im Zeitraum ist storniert — keine Zuordnung möglich")
+    : tt("Keine Baustelle im Zeitraum"));
 
   /** `file` = nouveau fichier à téléverser ; `vorhanden` = document DÉJÀ dans
    *  le Datencenter (Wortlaut 24.07, 21 : « pour remplir le baustelle box on
@@ -163,7 +169,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
    *  recopié : on réutilise le fichier existant, on ne fait que le rattacher. */
   const addLn = async (file, vorhanden = null) => {
     if (!file && !vorhanden) return;
-    if (!ziele.length) return toast && toast(tt("Keine Baustelle im Zeitraum"), "warn");
+    if (!ziele.length) return toast && toast(keinZielWort(), "warn");
     setBusy(true);
     try {
       let pf, fileId;
@@ -198,7 +204,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
   const addRechnung = async () => {
     const n = clean(nr);
     if (!n) return toast && toast(tt("Bitte Rechnungs-Nr. wählen"), "warn");
-    if (!ziele.length) return toast && toast(tt("Keine Baustelle im Zeitraum"), "warn");
+    if (!ziele.length) return toast && toast(keinZielWort(), "warn");
     setBusy(true);
     try {
       const row = (rechnreg && rechnreg.rows || []).find((r) => clean(r.nr) === n) || null;
@@ -223,7 +229,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
 
   const addTankbeleg = async (file) => {
     if (!file) return;
-    if (!ziele.length) return toast && toast(tt("Keine Baustelle im Zeitraum"), "warn");
+    if (!ziele.length) return toast && toast(keinZielWort(), "warn");
     setBusy(true);
     try {
       const pf = await prepFile(file, 1600);
@@ -323,9 +329,14 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
           <input type="date" className="inp" value={bis} onChange={(e) => setBis(e.target.value)} disabled={busy} />
         </label>
         <span className={"wchip " + (ziele.length ? "blue" : "amber")} style={{ alignSelf: "center" }}
-          title={ziele.map((z) => z.title).join(", ")}>
+          title={ziele.length ? ziele.map((z) => z.title).join(", ") : keinZielWort()}>
           🎯 {ziele.length} {ziele.length > 1 ? tt("Baustellen") : tt("Baustelle")}
         </span>
+        {/* n°262 : zéro cible se lit AVANT le clic, avec sa cause. */}
+        {!ziele.length && befund.storniert.length > 0 && (
+          <span className="fns" style={{ alignSelf: "center", color: C.amber }}>
+            ⚠ {tt("Baustelle im Zeitraum ist storniert — keine Zuordnung möglich")}
+          </span>)}
       </div>
 
       {/* Formulaire selon le type */}

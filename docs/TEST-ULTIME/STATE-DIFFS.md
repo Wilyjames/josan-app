@@ -1778,3 +1778,24 @@ Captures : `local/n261-A1-uebersicht-dialog-3-ohne-zahl-der-ausgaben.png`,
 `local/n261-B1-journal-zwei-ausgaben-storniert-ein-dialog.png`,
 `local/n261-C1-nach-fix-zwei-uebergaben-benannt.png`,
 `local/n261-C2-gegenprobe-eine-einzige-ausgabe.png`.
+
+## n°262 · 19.08 — deux diffs : celui que j'ai causé et rendu, celui que le correctif ferme
+
+### ① LE MIEN — une puce de jour n'est pas un onglet de lecture (sol rendu)
+
+**BEFORE** (Wochenplan `KW 07`, 7 cartes) : `T12-C` lundi = `name T12-C · state "" · meta "" · crew "" · conf 0/0 · span ⇥ Mo–Mi · 2 Tage`.
+**ACTION** : clic sur la puce `Mo` de l'éditeur, croyant sélectionner un jour à lire. `toggleDay` (App.jsx l. 2743) **ACTIVE** le jour : `D.uhrzeit="07:00-15:00"`, `titles[0]="T12-C"`.
+**AFTER (fautif)** : la carte du lundi affichait `meta 07:00-15:00`. Aucune personne n'était posée ce jour-là ⇒ aucune notification émise, aucun retrait (branche `betroffen` vide, vérifiée dans le code AVANT de rejouer).
+**RETOUR** : puce `Mo` (désactive, vide le jour ET son titre — la carte disparaît, le span tombe à `""`) → **insuffisant**, puis re-activation + **champ Uhrzeit vidé par le chemin de l'app** (`setDay(bi,d,"uhrzeit","")`, qui n'écrit que ce champ). **AFTER = BEFORE**, carte par carte, sur les 7 cartes — et re-vérifié après déploiement sur le chunk neuf.
+**UNEXPECTED_CHANGES** : aucun. **LEÇON** : dans cet éditeur, la puce de jour est une COMMANDE, pas un onglet — lire un autre jour se paie d'une écriture si on ne le sait pas.
+
+### ② CELUI QUE LE CORRECTIF FERME — `DOKUMENT HINZUFÜGEN`
+
+**BEFORE** (`index-CdpKXgYp.js`) : `Baustelle (Name) = T12-C` + `Einsatzzeitraum 15.02.2027 → 21.02.2027` → **`🎯 1 BAUSTELLE`** (puce bleue), alors que le sélecteur de dossiers de cette semaine n'offre QUE `15.02-21.02.27|1` (T12-B) et `|3` (T12-D-APRES).
+**EXPECTED_CHANGES** après correctif : cette cible tombe, et le refus dit pourquoi.
+**AFTER** (`index-BMIaj4gX.js`) : **`🎯 0 BAUSTELLE`** (puce ambre) + **`⚠ Baustelle im Zeitraum ist storniert — keine Zuordnung möglich`**. Idem `T12-A` (0 + motif).
+**CONTRE-ÉPREUVES, même écran, même geste** : `T12-B` sur la même période → `🎯 1 BAUSTELLE`, **sans** ligne de motif ; `T12-B` sur 01.03→07.03.27 (hors période) → `🎯 0 BAUSTELLE` **sans** motif — le message discrimine bien « annulé » de « absent » ; le dossier d'ouverture `T11-BAU-NACHTRAG · 05.08.26` (cas du n°251) → `🎯 1 BAUSTELLE` inchangé.
+**UNEXPECTED_CHANGES** : aucun. La liste des dossiers `KW 07` est identique avant/après (`|1` et `|3`), console 0, réseau 463× `200`.
+
+Capture : `local/n262-t12a-zero-baustelle-motif.png` (le serveur Playwright l'écrit dans SON répertoire de travail — ici la racine du dépôt — et elle a été rangée dans `docs/AUTOPILOT/local/`).
+

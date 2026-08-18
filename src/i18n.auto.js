@@ -1,6 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Baustelle im Zeitraum ist storniert — keine Zuordnung möglich": "Le chantier de la période est annulé — aucune affectation possible",
     "Tankbeleg nachgereicht — bitte erneut prüfen": "Justificatif de carburant ajouté — à contrôler de nouveau",
     "Tankbeleg-Konto angepasst": "Compte carburant ajusté",
     "Beleg nachreichen": "Fournir un justificatif supplémentaire",
@@ -4434,6 +4435,7 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Baustelle im Zeitraum ist storniert — keine Zuordnung möglich": "Site in this period is cancelled — no assignment possible",
     "Tankbeleg nachgereicht — bitte erneut prüfen": "Fuel receipt added — please check again",
     "Tankbeleg-Konto angepasst": "Fuel account adjusted",
     "Beleg nachreichen": "Add another receipt",
@@ -8867,6 +8869,7 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Baustelle im Zeitraum ist storniert — keine Zuordnung möglich": "Bu dönemdeki şantiye iptal edildi — atama yapılamaz",
     "Tankbeleg nachgereicht — bitte erneut prüfen": "Yakıt belgesi sonradan eklendi — lütfen tekrar kontrol edin",
     "Tankbeleg-Konto angepasst": "Yakıt hesabı güncellendi",
     "Beleg nachreichen": "Belgeyi sonradan ekle",
@@ -13300,6 +13303,7 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Baustelle im Zeitraum ist storniert — keine Zuordnung möglich": "Budowa w tym okresie jest anulowana — przypisanie niemożliwe",
     "Tankbeleg nachgereicht — bitte erneut prüfen": "Dokument paliwowy dołączony — proszę sprawdzić ponownie",
     "Tankbeleg-Konto angepasst": "Konto paliwowe skorygowane",
     "Beleg nachreichen": "Dołącz kolejny dokument",
@@ -17733,6 +17737,7 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Baustelle im Zeitraum ist storniert — keine Zuordnung möglich": "Șantierul din perioadă este anulat — nicio alocare posibilă",
     "Tankbeleg nachgereicht — bitte erneut prüfen": "Bon de carburant adăugat — vă rugăm verificați din nou",
     "Tankbeleg-Konto angepasst": "Cont de carburant ajustat",
     "Beleg nachreichen": "Adaugă un bon ulterior",
