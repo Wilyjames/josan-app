@@ -14922,3 +14922,117 @@ Capture du sol : `t56-D4`.
 > règle refuse quelque chose, vérifier que l'objet refusé arrive jusqu'à elle :
 > une garde que rien n'atteint ne garde rien, et l'écran, faute de mieux,
 > racontera à sa place.**
+
+---
+
+## RETEST P2 — revalidation après le n°243 : les quatre portes qui restaient
+
+**18.08, chunk `index-uFjM8ZXK.js`** relu au `script[src]` avant le premier
+geste — **le même qu'aux deux ticks précédents** : aucun code n'a été touché
+depuis le correctif, et le serveur Playwright relancé entre-temps n'a rien
+changé d'autre que son propre processus (session retrouvée sur disque, écran
+`Profil wählen`, aucun `AUTH_BOOTSTRAP`).
+
+Le n°243 a modifié `legacy/App.jsx#MaAntraege` — le routeur de l'onglet Anträge
+du Mitarbeiter. Un déploiement livre un paquet entier : ce qui passait avant
+doit être re-mesuré. Le tick précédent avait déjà rendu la grille, le Bereich
+Kraftstoff, `⛽ Meine Anfragen`, les comptes et le sol. Restaient **quatre
+branches du même `setBereich`** : `ln`, `tausch`, `vorschuss`, `checkin`.
+
+Homme mesuré : `T4-MA-STORNO`, celui du TEST 56, semaine courante `KW 34`.
+
+**① `ln` — `SakraLnBereich`.** Le bouton `⭐ Leistungsnachweise` est présent
+(donc `istLnPflichtig` répond toujours vrai pour cet homme, et la branche est
+atteignable). Le Bereich monte et rend ses données : `⭐ LEISTUNGSNACHWEISE`,
+compteur **`6` offene Nachweise**, sept cartes — une `✕ ABGELEHNT`
+(`P-TEST22-JAHRESWECHSEL`, Mi 30.12.26, avec le motif du refus et sa pièce
+jointe `P-TEST33-LN-B.png`), cinq `📄 ANGEFORDERT`, une `⏳ EINGEREICHT`
+(`P-TEST17-STORNO`, Do 20.08.26, `📎 P-TEST33-LN.png`). Le compteur **est
+cohérent avec sa propre phrase** : `6 offene … bitte hochladen bzw.
+korrigieren` = 5 demandées + 1 refusée à corriger ; celle qui est déjà déposée
+n'est plus « offene » pour l'homme. `‹ Zurück zu den Anträgen` rend la grille.
+Capture : `p2-n243-A-ln-bereich-6-offene`.
+
+**Recoupement d'identité au passage** : les trois Schichten que le correctif du
+n°243 fait apparaître côté Kraftstoff avec `⛔ NICHT BESTÄTIGT` — `05.08
+T11-BAU-NACHTRAG`, `06.08 T14-BAU-PRAESENZ`, `18.02 T12-D-APRES` — sont
+**exactement** trois des cartes `ANGEFORDERT` de cet écran-ci. Deux modules,
+deux listes construites séparément, le même homme et les mêmes jours.
+
+**② `tausch` — `MaSonstigeAntraege ansicht="tausch"`.** Écran propre :
+`🔄 SCHICHT-TAUSCH BEANTRAGEN`, la phrase de procédure (« Zuerst sagt dein
+Kollege zu, dann entscheidet die Einsatzleitung »), `WELCHE SCHICHT`,
+`TAUSCH MIT`, `GRUND / WUNSCH`, `DOKUMENT (OPTIONAL)`. La liste des collègues
+compte **68 noms sur les 69 Mitarbeiter** : le sien est absent — on ne
+s'échange pas avec soi-même (invariant IDENTITY). `Antrag senden` naît
+**`disabled: true`** avec sa raison à côté : `Grund oder Schicht angeben`.
+
+**③ `vorschuss` — même composant, autre vue.** Écran **distinct** de celui du
+tausch (c'est la séparation P5 : plus aucun `select` de Schicht ni de collègue)
+— `💶 VORSCHUSS BEANTRAGEN`, `Diese Anfrage geht an Lohnbuchhaltung und
+Geschäftsführung`, `BETRAG *` obligatoire. Garde prouvée **en différentiel
+A→B→A', sans rien envoyer** : `Antrag senden` `disabled: true` + `Betrag
+angeben` → champ à `250` → **`disabled: false`**, la phrase disparaît → champ
+revidé → `disabled: true` + `Betrag angeben` de nouveau. La garde est vivante,
+pas un bouton mort.
+
+**④ `checkin`.** `📍 CHECK-IN — ICH BIN VOR ORT`, deux entrées de la semaine
+courante : `Mittwoch · P-TEST17-STORNO · 07:00` et `Donnerstag ·
+P-TEST17-STORNO · 07:00`, chacune avec son bouton `📍 Ich bin vor Ort`.
+`← Zurück` rend la grille (8 boutons, 2 Anträge dans la liste — inchangée).
+
+**Sol re-mesuré, identique au repère.** Lohn-Monat August 2026 :
+`T14-MA-B 0,00 €`, `T14-MA-C 0,00 €`, `T4-MA-STORNO 88,00 € · −6,98 € ·
+81,02 €`, **`Summe 3 · 19:00 · 88,00 € · −6,98 € · 81,02 €`**, `16 OFFEN`.
+Comptes carburant (4) : `daniel-hebinger −28,48 €`, `22zxqsj −0,59 €`,
+`T14-MA-B 0,00 €`, `T4-MA-STORNO 0,00 €`. **0 erreur console.** Aucune donnée
+métier touchée de tout le tick. Capture : `p2-n243-C-sol-quatre-comptes-au-repere`.
+
+**Verdict : PASS-JOUÉ.** Les quatre branches montent, rendent de vraies
+données et reviennent. La ligne P2 se ferme.
+
+### Ce que la mesure a trouvé en chemin — la Schicht annulée reste offerte
+
+Le Check-in propose `📍 Ich bin vor Ort` sur le **Mittwoch 19.08.26**, et le
+Schicht-Tausch propose `19.08.26 · P-TEST17-STORNO · 07:00` dans son menu.
+
+Or, dans le Plan **du même homme, de la même semaine, mesuré dans le même
+tick**, ce jour-là porte `STORNIERT` — et le Plan le refuse de sa propre
+bouche : **`🚫 Nicht bestätigbar: Mittwoch`**. Le jeudi 20.08, lui, est
+`✓ bestätigt`. Deux jours de suite, même Baustelle : le discriminant est net.
+
+Trois consommateurs du même fait, trois réponses :
+
+| écran | 19.08 STORNIERT |
+|---|---|
+| Plan | le montre et **refuse** — `🚫 Nicht bestätigbar` |
+| Kraftstoff (depuis le n°243) | **exclu** de la liste (§508/509) |
+| Check-in | **offre** `📍 Ich bin vor Ort` |
+| Schicht-Tausch | **offre** la Schicht au menu |
+
+Le fait est écrit, il est lisible, deux modules le lisent — le troisième ne le
+consulte pas. Ce n'est **pas une régression du n°243** :
+`MaSonstigeAntraege.jsx` n'a pas été touché par ce correctif, et le constat
+vaut donc pour l'état d'avant comme d'après. Il n'est pas non plus corrigé ici
+— un tick ne fait qu'une unité. Il part en file avec sa preuve.
+
+Ce qui le rend sérieux et non cosmétique : un Check-in écrit une **présence**,
+et la présence est, de l'aveu du code au n°95, « die Grundlage der
+LN-Prüfung ». Une présence posée sur un jour que personne ne travaille entre
+dans la chaîne qui finit en argent. Capture :
+`p2-n243-B-checkin-offre-le-mercredi-storniert`.
+
+Écarté en chemin, sans suite : le `select.ma-lang` de l'en-tête affiche `TR`
+pendant que l'écran rend en allemand. Ce n'est pas un défaut —
+`App.jsx:8314` lie ce select à `me.sprache` (la langue **de l'homme**), tandis
+que `App.jsx:953` choisit la langue de l'interface sur `session.name`, **le
+vrai connecté**. Un GF qui regarde par-dessus l'épaule lit donc en allemand ce
+que l'homme, sur son téléphone, lit en turc. Et `m.sprache` est tout sauf une
+valeur morte : les notifications (`ttFor(m.sprache…)`), le chat et l'export
+Excel la relisent.
+
+> **LEÇON.** Réparer une porte apprend où sont les autres. Le n°243 a appris à
+> la liste Kraftstoff de lire l'état d'une Schicht ; la même question, posée aux
+> écrans voisins pendant leur simple revalidation, a montré que deux d'entre eux
+> ne la posent pas. **Le balayage de famille ne s'arrête pas au fichier corrigé :
+> il s'arrête quand tous les consommateurs du même fait ont été interrogés.**
