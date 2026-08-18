@@ -508,3 +508,32 @@ Ce que cette arête impose désormais à la campagne :
 - l'arête latérale (Wochenplan → `state:lohnkonfig`) est la plus fragile : c'est le
   consommateur d'une clé fermée qui n'est **pas** dans le menu de la paie. À
   re-jouer à chaque modification de `app_state_ist_lohn`.
+
+## n°257 (18.08) — le statut d'une position de plan : une autorité, quatre lecteurs
+
+Fait : **statut réel d'une position de matériel du plan** (et son Standort).
+
+```
+mouvements QR (material.bewegungen) ─┐
+Rückgaben en Prüfung (material.rueckgaben) ─┼─► materialPlanStatus()  ◄── AUTORITÉ
+inventaire (material.inventar) ──────┘            │
+                                                  ├─► materialVerlauf()  (m.status || dérivé)
+                                                  │       ├─► Verlauf, Bestand, radars, Kachel
+                                                  │       └─► echtzeitUebersicht()  ← n°257 : ne le lisait pas
+                                                  ├─► Einsatztabelle (App.jsx l. 6308) « Automatisch: … »
+                                                  ├─► Kasten du Wochenplan (App.jsx l. 3691) « QR · … »
+                                                  ├─► Ampel de clôture (App.jsx l. 3232) ← n°257 : lisait la surcharge brute
+                                                  └─► postfachMaterial() (dateien) ← n°257 : ne le recevait pas
+```
+
+Arêtes établies **par le code lu et par l'écran mesuré** (TEST 59) :
+- `echtzeitUebersicht` → `ECHTZEIT-ÜBERSICHT` (Material ▸ QR-Verfolgung ▸ Übersicht)
+- `materialPlanStatus` → select « Automatisch: … » + badge « QR · … » (Einsatztabelle)
+- `artikelStand` → colonnes `DRAUSSEN` / `DEFEKT` / `VERFÜGBAR` (Bestand & Radar)
+  et KPI `AKTUELL DRAUSSEN`, `LAGERWERT`
+- `abschlussAmpel` ← `materialOffen` ← `DRAUSSEN_STATUS(statut de position)`
+- `postfachMaterial` → volet `MATERIAL` du Baustellen-Postfach (colonnes Status/Standort)
+
+**Nœud à surveiller** : `materialPlanStatus#pendingUebergabe` ne filtre pas
+`storniert/fehlgeschlagen/annahme` — arête suspecte vers TOUS les lecteurs
+ci-dessus (RETEST-QUEUE `P1`, candidat `n258`).

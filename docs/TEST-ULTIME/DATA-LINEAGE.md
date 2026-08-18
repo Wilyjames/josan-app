@@ -314,3 +314,25 @@ un seul choix de source, une seule arithmétique, un seul total affiché.
 *terme*. Elle est portée par le contrat (pas par la maison), elle a sa propre
 date limite, et une maison peut être dans l'une sans l'autre. Le KPI les
 ADDITIONNE sans les confondre.
+
+## STATUT D'UNE POSITION DE MATÉRIEL (plan) — n°257, 18.08
+
+| | |
+|---|---|
+| **Fait** | le statut réel d'une position de matériel du plan (et son Standort) |
+| **Autorité** | `material/logic.js#materialPlanStatus(m, baustelle, inventar, bewegungen, rueckgaben)` — dérivé des mouvements QR ; `m.status` n'est **pas** le fait, c'est une **surcharge manuelle** (l'écran l'écrit : « Automatisch: … ») |
+| **Écrivains** | `materialRepository` (ausgabe / rueckgabe / Prüfung) ; `setPlanMaterial`/`setMat` pour la seule surcharge |
+| **Déclencheur** | invalidation de la clé `["material", …]` + réécriture de la semaine |
+| **Consommateurs** | Einsatztabelle · Kasten du Wochenplan · `materialVerlauf` (Verlauf, Bestand, radars, Kachel) · `echtzeitUebersicht` · `abschlussAmpel` (via `materialOffen`) · `postfachMaterial` (dateien) |
+| **Mesure du 18.08** | trois positions, trois statuts (`nicht im Bestand`, `im Lager`, `Ausgabe in Prüfung`) : **quatre** consommateurs les lisaient, **trois** ne les lisaient pas (aperçu Echtzeit, Ampel, volet Postfach). Corrigé — une seule autorité, tous branchés dessus |
+| **Reste ouvert** | l'autorité elle-même compte une Übergabe `FEHLGESCHLAGEN` comme en attente (RETEST-QUEUE `P1`, candidat `n258`) |
+
+## QUANTITÉ DEHORS / DISPONIBLE / DÉFECTUEUX — recompté le 18.08
+
+| | |
+|---|---|
+| **Fait** | `draußen`, `verfügbar`, `defekt` par article |
+| **Autorité** | `material/logic.js#artikelStand(artikel, bewegungen)` — `draußen` = somme par Baustelle des soldes positifs ; `defekt` = somme des `rueckgabe` portant `zustand === "defekt"` ; `imLager = bestand − draußen − defekt` |
+| **Consommateurs** | `lagerInventar` (colonnes `DRAUSSEN`/`DEFEKT`/`VERFÜGBAR`), `inventarKennzahlen` (KPI), `inventarRadar` (Nachbestell), `echtzeitUebersicht`, `offeneRueckgaben`, `meinMaterial`, `materialPlanStatus` |
+| **Preuve** | `P-TEST40-Kegel` : 28 mouvements au Journal recomptés à la main → T12-A `4−4=0`, T12-B `26−26=0`, T12-C `20−14=6` ⇒ `draußen 6`, `verfügbar 10−6−0=4`. L'écran dit `10 | 6 | – | 4`. **MATERIAL tenu** |
+| **Non éprouvé** | `defekt` : aucun mouvement `zustand: "defekt"` n'existe (RETEST-QUEUE `P3`) |

@@ -17130,3 +17130,160 @@ Planungsqualität` — `3× UNTERKUNFT`, `Unterkunft-Fälle 0`,
 
 Captures : `n256-A-kpi-0-mais-vertrag-endet-28-tagen.jpeg` (l'écran qui se
 contredit), `n256-B-kpi-1-accorde-au-panneau.jpeg`.
+
+---
+
+# TEST 59 — APERÇU EN TEMPS RÉEL (MATÉRIEL)
+
+**Spec** (`TEST-ULTIME-COMPLET.md` l. 883, § « X. MATÉRIEL ») : « Vérifie
+l'écran d'ensemble : par article, par chantier, par Mitarbeiter, avec le statut
+réel de chaque position — et que disponible, dehors et défectueux sont exacts. »
+
+Profil **Administrator / Disposition** → `📦 Material`, onglets
+`Woche (bearbeiten)` · `Bestand & Radar` · `📷 QR-Verfolgung` (`📊 Übersicht`,
+`📋 Bericht`, `🕓 Journal`). Chunk d'état A **`index-DUeums3w.js`**,
+chunk de re-mesure **`index-BQ6_N5qv.js`** — Version ID
+`3d90f420-9028-4b29-aaf9-6d8955f797a9`, relu au `script[src]` AVANT chaque geste.
+
+## ① PAR ARTICLE — exact, et recompté à la main
+
+`Bestand & Radar` : `ARTIKEL IM LAGER 25 · AKTUELL DRAUSSEN 6 · UNTER MINDEST 0
+· LAGERWERT 600,00 €`. Les lignes qui portent tout le mouvement :
+
+```
+P-TEST40-Kegel · GESAMT 10 Stück · DRAUSSEN 6 · DEFEKT – · VERFÜGBAR 4 · MINDEST 3
+FINALTEST Funkgerät · GESAMT 5 · DRAUSSEN – · DEFEKT – · VERFÜGBAR 5 · MINDEST 3 · WERT 120,00 €
+```
+
+**Recompté depuis le `🕓 Journal` (28 mouvements), sans croire l'écran** :
+T12-A `4 sortis − 4 rendus = 0` · T12-B `26 − 26 = 0` · T12-C
+`(2+10+2+2+4) − (2+4+2+2+4) = 20 − 14 = 6`. Donc `draußen 6`,
+`verfügbar 10 − 6 − 0 = 4`, `LAGERWERT 5 × 120,00 = 600,00 €`. **Les trois
+colonnes sont exactes**, et `NACHBESTELL-RADAR (0)` / `RÜCKGABE-RADAR (0)` le
+sont aussi (4 ≥ 3, 5 ≥ 3, 37 ≥ 6).
+
+⚠ **`DEFEKT` n'est exact que par le vide** : aucun retour ne porte
+`zustand: "defekt"` en production — les Rückgaben dont le MOTIF dit pourtant
+« Annahme abgelehnt — Material defekt » sont enregistrées `einsatzbereit`. La
+colonne est donc juste (0 = 0) mais **non éprouvée par un différentiel**
+(RÉSERVE ci-dessous, et non un PASS déguisé).
+
+## ② PAR CHANTIER — exact
+
+`📋 Bericht je Baustelle (3)` : `T12-C ➡ 20 · ↩ 14 · OFFEN 6` (P-TEST40-KEGEL: 6)
+· `T12-A ➡ 4 · ↩ 4 · OFFEN 0 ✓ alles zurück` · `T12-B ➡ 26 · ↩ 26 · OFFEN 0`.
+Accordé au Journal au mouvement près (① ci-dessus).
+
+## ③ PAR MITARBEITER — la colonne existe et dit vrai ici
+
+`EMPFÄNGER` : `P-TEST40-Kegel · 6 · Alex Nguefack · T12-C · ZUGEWIESEN`, et
+`RÜCKGABEN OFFEN (1)` nomme le porteur (`👤 zuletzt bei Alex Nguefack`).
+**Limite mesurée, pas supposée** : `echtzeitUebersicht` groupe le « draußen »
+**par Baustelle**, jamais par personne, et prend l'`empfaenger` de la DERNIÈRE
+`ausgabe` du chantier. Toutes les sorties de T12-C étant allées à Alex, aucun
+écran ne peut aujourd'hui le contredire ; la question est inscrite en RÉSERVE
+avec le geste exact qui la trancherait.
+
+## ④ LE STATUT RÉEL DE CHAQUE POSITION — **DÉFAUT n°257**
+
+L'écran s'appelle `ECHTZEIT-ÜBERSICHT — MATERIAL (29)` et promet, sous le
+tableau : « Jede Zeile sagt : was, wie viel, wo, für welche Baustelle, bei wem,
+letzte Bewegung, wann, **Status** — live aus QR-Bewegungen UND Einsatzplan ».
+
+**ÉTAT A — trois positions au plan, trois statuts réels DIFFÉRENTS**, lus dans
+l'Einsatztabelle **par la valeur du champ** (`select.value` + option
+sélectionnée, jamais l'innerText — leçon de la campagne) :
+
+| position | Einsatztabelle (autorité) | aperçu « temps réel » |
+|---|---|---|
+| `P-TEST17-MATERIAL` · P-TEST17-STORNO · 19.08.26 · Mg 3 | value `""` → **`Automatisch: nicht im Bestand`** · badge `QR · nicht im Bestand` | **`AUSGABE GEPLANT`** |
+| `P-TEST40-Kegel` · T12-A · 15.02.27 | value `""` → **`Automatisch: im Lager`** · badge `QR · im Lager` | **`AUSGABE GEPLANT`** |
+| `P-TEST40-Kegel` · T12-C · 17.02.27 · Mg 3 | value `""` → **`Automatisch: Ausgabe in Prüfung`** · badge `QR · Ausgabe in Prüfung` | **`AUSGABE GEPLANT`** |
+
+**Trois sur trois faux.** Et « nicht im Bestand » n'est pas un détail
+d'affichage : l'article n'existe **pas** à l'inventaire (25 articles, celui-là
+n'y est pas) — l'aperçu annonçait du matériel « prévu à la sortie » qui n'a
+aucun stock derrière lui.
+
+**DIFFÉRENTIEL A→B→A′, par la porte du produit** (le sélecteur de statut de la
+position, pas la console) : poser la surcharge manuelle `defekt` →
+l'aperçu affiche **`DEFEKT`** ; revenir à `Automatisch` → **`AUSGABE GEPLANT`**
+revient. La table ne lit donc **que** `m.status`, qui n'est pas le statut mais
+la **surcharge manuelle**, vide dans la vie normale — l'écran l'écrit lui-même
+(« Automatisch: … »). Production rendue à l'identique (`value=""` re-vérifié,
+badge `QR · nicht im Bestand` de retour).
+
+**LA CAUSE** : `echtzeitUebersicht` (logic.js l. 646-660) re-parcourait la
+mosaïque de son côté et écrivait `status: clean(m.status) || "Ausgabe geplant"`,
+`standort: clean(m.standort) || titel`. Or `materialPlanStatus` dérive le statut
+des mouvements QR **depuis toujours**, `materialVerlauf` le lit déjà
+(`m.status || ableitung.status`, idem Standort) et l'Einsatztabelle l'affiche.
+**Famille (ii)** — une valeur que personne ne lit, ici l'autorité elle-même.
+Au passage, la Baustelle affichée n'était même pas celle sur laquelle le statut
+était calculé (`titles[m.tag]` ici, `titles.find(Boolean)` dans l'autorité).
+
+**BALAYAGE DE FAMILLE (même commit)** — deux autres écrans lisaient la
+surcharge brute là où l'autorité existait :
+- **Ampel de clôture** (`App.jsx` l. 3232) : `materialOffen` comptait
+  `DRAUSSEN_STATUS.includes(clean(m.status))` ⇒ **toujours 0**, et la Schicht
+  passait « vollständig » ; son voisin `matProblem`, quarante lignes plus haut,
+  lit pourtant déjà `clean(m.status)||materialPlanStatus(...).status`.
+- **Volet Material du Baustellen-Postfach** (`dateien/logic.js`) : promet
+  « mit Menge, **Status** und Standort » et affichait `—` pour les deux. Appelé
+  sans magasin (2 arguments), le comportement d'avant est gardé tel quel.
+
+**RE-MESURE EN PRODUCTION** — chunk **`index-BQ6_N5qv.js`** relu au
+`script[src]` AVANT le geste :
+
+```
+📦 P-TEST40-Kegel     3  Alex Nguefack  T12-C            Plan (Mosaik) 17.02.2027  AUSGABE IN PRÜFUNG
+📦 P-TEST40-Kegel     0  Lager          T12-A            Plan (Mosaik) 15.02.2027  IM LAGER
+📦 P-TEST17-MATERIAL  3  —              P-TEST17-STORNO  Plan (Mosaik) 19.08.2026  NICHT IM BESTAND
+```
+
+Les trois lignes disent désormais **exactement** ce que dit l'Einsatztabelle —
+et la colonne `STANDORT` se dérive aussi (`Alex Nguefack` / `Lager` / `—`, là
+où elle recopiait le nom de la Baustelle).
+
+**TÉMOINS IMMOBILES** : `ECHTZEIT-ÜBERSICHT (29)` (même nombre de lignes),
+KPI `1 ARTIKEL DRAUSSEN · 1 BAUSTELLEN MIT MATERIAL · 6 MENGE DRAUSSEN ·
+0 ÜBERFÄLLIG`, et le voisin re-joué `Bestand & Radar` :
+`25 · 6 · 0 · 600,00 €`, `P-TEST40-Kegel 10 | 6 | – | 4 | 3`,
+`FINALTEST 5 | – | – | 5 | 3 | 120,00 €`, les deux radars `(0)`.
+
+**0 erreur console · 467 requêtes `/rest/v1/` mesurées, toutes `200`** (aucune
+3xx/4xx/5xx, aucune sur `/storage/`).
+
+**Banc `n257`** — `n257-die-echtzeit-zeigte-einen-vorgabewert.test.js`,
+**14/14 à deux étages** (UNIT 9 · KETTE 5), **rouge-avant 8/14**. La KETTE
+franchit une frontière de module **dans les deux sens** : `dateien` appelle
+l'autorité et reçoit le statut (les deux écrans disent la même chose de la même
+position), puis le statut dérivé traverse jusqu'à `abschlussAmpel`
+(`durchfuehrung`), qui nomme enfin « 1 Material-Position(en) nicht
+zurückgemeldet » là où la lecture brute rendait un vert mensonger.
+Suite complète : **514/515 fichiers, 7 959/7 960 tests** — le seul rouge est
+`planung.test.js` (`vi.waitFor` sur `SYNC_LOG_KEY`, l. 168), **la flaky de
+contention déjà documentée cinq fois** ; contre-épreuve refaite ce tick :
+rejoué ISOLÉ, **18/18 en 1,73 s**.
+
+**VERDICT : `PASS-JOUE`** — l'aperçu par article, par chantier et par
+Mitarbeiter est mesuré et exact ; le statut réel de chaque position l'est
+**après** le n°257 ; `disponible` et `dehors` sont exacts et recomptés à la
+main depuis le Journal.
+
+**RÉSERVES INSCRITES** (aucune n'est déguisée en PASS) :
+1. **`défectueux` n'est prouvé que par le vide** — aucun `zustand: "defekt"`
+   n'existe en production. Sortie : jouer une Rückgabe `defekt` sur
+   `P-TEST40-Kegel` (`↩ Zurücknehmen / Details`) et vérifier `DEFEKT 1`,
+   `VERFÜGBAR 3`, puis supprimer le mouvement par le 🗑 audité du Journal.
+2. **« par Mitarbeiter » n'a qu'un seul porteur en base** — toutes les sorties
+   de T12-C sont allées à Alex Nguefack, donc le regroupement par Baustelle
+   (et non par personne) ne peut pas être pris en défaut aujourd'hui. Sortie :
+   sortir 2 pièces vers T12-C au nom d'un AUTRE Mitarbeiter et vérifier si
+   l'aperçu rend **deux** lignes ou **une seule** au nom du dernier porteur.
+3. **le volet Material du Baustellen-Postfach n'a pas pu être vu rempli** — le
+   dossier `P-TEST17-STORNO · 20.08.26` rend `MATERIAL 0 · Kein Material
+   geplant` (le correctif y est prouvé au banc, pas à l'écran). Voir
+   RETEST-QUEUE `P2`.
+4. **`materialPlanStatus` compte une Übergabe FEHLGESCHLAGEN comme en
+   attente** — candidat défaut `n258`, voir RETEST-QUEUE `P1`.

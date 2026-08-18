@@ -1351,3 +1351,31 @@ toute session connectée — parce que `state:verwaltung` porte à la fois les
 dossiers du personnel **et** le modèle d'Urlaubsantrag que chaque Mitarbeiter
 doit télécharger. Dette nommée dans le fichier, pas oubli. Vérifié comme tel :
 `VERWALTUNG 3108,00 €` et `Doku läuft ab: 0` rendent toujours au Zahlen-Cockpit.
+
+## n°257 — DIFFÉRENTIEL A→B→A′ sur le statut d'une position (18.08, production)
+
+**BEFORE (A)** — `Material ▸ Woche KW 34`, position `P-TEST17-MATERIAL` (Mg 3,
+Mi 19.08, Baustelle P-TEST17-STORNO) : `select.value === ""`, option
+sélectionnée `Automatisch: nicht im Bestand`, badge `QR · nicht im Bestand`,
+Standort `""`. Aperçu temps réel : `AUSGABE GEPLANT`.
+
+**ACTION (B)** — par la porte du produit : sélectionner `defekt` dans le
+sélecteur de statut de la position (aucune notification, `setPlanMaterial`
+n'écrit que la semaine).
+
+**AFTER (B)** — aperçu temps réel : `DEFEKT`. **Cause isolée** : la table ne lit
+que la surcharge manuelle.
+
+**RESTAURATION (A′)** — remettre `Automatisch` : `select.value === ""`,
+`Automatisch: nicht im Bestand`, badge `QR · nicht im Bestand` de retour ;
+aperçu : `AUSGABE GEPLANT` (le défaut revient — c'est la preuve).
+
+**EXPECTED_CHANGES** : la seule ligne de l'aperçu correspondant à cette
+position. **UNEXPECTED_CHANGES** : aucune — `ECHTZEIT-ÜBERSICHT (29)` inchangé,
+KPI `1 · 1 · 6 · 0` inchangés, `Bestand & Radar` `25 · 6 · 0 · 600,00 €`
+inchangé, `P-TEST40-Kegel 10 | 6 | – | 4 | 3` inchangé.
+
+**APRÈS CORRECTIF** (chunk `index-BQ6_N5qv.js`) : mêmes témoins, et les trois
+lignes de plan passent à `AUSGABE IN PRÜFUNG` / `IM LAGER` / `NICHT IM BESTAND`
+avec les Standorte `Alex Nguefack` / `Lager` / `—`. Aucun objet P-* créé, aucune
+donnée de production laissée modifiée.
