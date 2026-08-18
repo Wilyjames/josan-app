@@ -71,13 +71,17 @@ beforeEach(() => { MEM.clear(); });
 describe("n231 UNIT — abschlussVermerk : nommer l'état du mois, ou se taire", () => {
   const res = () => lohnMonat(20);            // 10 h × 20 € = 200,00 €
 
-  it("mois INCONNU : on n'affirme rien — trois champs vides, pas des zéros", () => {
+  // n°240 : la queue compte désormais CINQ champs — les deux derniers disent
+  // le VERSÉ. `berechneLohnMonat` seul ne calcule pas de retenues, donc ces
+  // deux-là sortent VIDES ici : c'est la même règle qu'au premier jour, un
+  // champ vide plutôt qu'un zéro inventé.
+  it("mois INCONNU : on n'affirme rien — cinq champs vides, pas des zéros", () => {
     expect(abschlussVermerk(null, res())).toBeNull();
     expect(abschlussVermerk({}, res())).toBeNull();
-    // ";;" = trois champs vides. Un « 0.00 » ici serait un mensonge : il
+    // ";;;;" = cinq champs vides. Un « 0.00 » ici serait un mensonge : il
     // laisserait croire qu'un mois a été arrêté à zéro euro.
-    expect(vermerkFelder(null)).toBe(";;");
-    expect(vermerkFelder(null).split(";")).toEqual(["", "", ""]);
+    expect(vermerkFelder(null)).toBe(";;;;");
+    expect(vermerkFelder(null).split(";")).toEqual(["", "", "", "", ""]);
   });
 
   it("mois CLOS et intact : la photo est citée, l'écart est nul et le dit", () => {
@@ -85,7 +89,7 @@ describe("n231 UNIT — abschlussVermerk : nommer l'état du mois, ou se taire",
     const v = abschlussVermerk({ status: "geschlossen", schnappschuss: snap }, res());
     expect(v).toMatchObject({ status: "geschlossen", damals: 200, jetzt: 200, differenz: 0 });
     expect(v.auffaellig).toBe(false);
-    expect(vermerkFelder(v)).toBe("geschlossen;200.00;0.00");
+    expect(vermerkFelder(v)).toBe("geschlossen;200.00;0.00;;");
   });
 
   it("mois CLOS puis règle changée : l'écart est nommé, signé, au centime", () => {
@@ -93,14 +97,14 @@ describe("n231 UNIT — abschlussVermerk : nommer l'état du mois, ou se taire",
     const v = abschlussVermerk({ status: "geschlossen", schnappschuss: snap }, lohnMonat(30));
     expect(v).toMatchObject({ damals: 200, jetzt: 300, differenz: 100, auffaellig: true });
     // Le signe voyage : « +100.00 » se lit comme l'écran l'écrit.
-    expect(vermerkFelder(v)).toBe("geschlossen;200.00;+100.00");
+    expect(vermerkFelder(v)).toBe("geschlossen;200.00;+100.00;;");
   });
 
   it("un écart NÉGATIF garde son signe — on ne montre pas que ce qui grossit", () => {
     const snap = schnappschuss({ monat: MONAT, lohnRes: lohnMonat(30) });   // photo 300,00
     const v = abschlussVermerk({ status: "geschlossen", schnappschuss: snap }, lohnMonat(20));
     expect(v.differenz).toBe(-100);
-    expect(vermerkFelder(v)).toBe("geschlossen;300.00;-100.00");
+    expect(vermerkFelder(v)).toBe("geschlossen;300.00;-100.00;;");
   });
 
   it("mois ROUVERT : l'état est nommé, l'écart NON — le fichier suit l'écran", () => {
@@ -113,13 +117,13 @@ describe("n231 UNIT — abschlussVermerk : nommer l'état du mois, ou se taire",
     const v = abschlussVermerk({ status: "offen", schnappschuss: snap }, lohnMonat(30));
     expect(v.status).toBe("offen");
     expect(v.differenz).toBeNull();
-    expect(vermerkFelder(v)).toBe("offen;;");
+    expect(vermerkFelder(v)).toBe("offen;;;;");
   });
 
   it("mois clos SANS photo : l'état est dit, rien n'est inventé autour", () => {
     const v = abschlussVermerk({ status: "geschlossen", schnappschuss: null }, lohnMonat(20));
     expect(v).toMatchObject({ status: "geschlossen", damals: null, differenz: null });
-    expect(vermerkFelder(v)).toBe("geschlossen;;");
+    expect(vermerkFelder(v)).toBe("geschlossen;;;;");
   });
 });
 
@@ -146,9 +150,12 @@ describe("n231 KETTE — du dépôt de clôture jusqu'aux deux fichiers du Steue
     // Les deux fichiers portent les trois mêmes colonnes, au même endroit :
     // EN QUEUE, pour qu'un lecteur positionnel garde ses colonnes d'origine.
     for (const f of [csv, datev]) {
-      expect(kopf(f).slice(-3)).toEqual(["MonatStatus", "MonatAbschlussBrutto", "MonatAbweichung"]);
+      expect(kopf(f).slice(-5)).toEqual(["MonatStatus", "MonatAbschlussBrutto", "MonatAbweichung",
+        "MonatAbschlussAuszahlung", "MonatAbweichungAuszahlung"]);
       for (const ligne of f.trim().split("\n").slice(1)) {
-        expect(ligne.split(";").slice(-3)).toEqual(["geschlossen", "200.00", "+100.00"]);
+        // n°240 : le versé reste vide tant que l'appelant n'a pas fait passer
+        // le calcul par `mitAbzuegen` — ce cas-ci mesure le BRUT.
+        expect(ligne.split(";").slice(-5)).toEqual(["geschlossen", "200.00", "+100.00", "", ""]);
       }
     }
     // Le fait est dans le FICHIER, pas seulement à l'écran.
@@ -166,8 +173,10 @@ describe("n231 KETTE — du dépôt de clôture jusqu'aux deux fichiers du Steue
     // Ce que l'écran affiche (MonatsAbschluss lit CETTE fonction) :
     const ecran = abweichungZumSchnappschuss(satz.schnappschuss, apres);
     // Ce que le fichier écrit :
+    // n°240 : les colonnes du BRUT sont désormais suivies de celles du versé —
+    // on lit les siennes par leur place dans la queue de cinq.
     const ligne = spalten(csvDatev(apres, sdMit(30), satz), 1);
-    const fichier = { damals: +ligne.at(-2), differenz: +ligne.at(-1) };
+    const fichier = { damals: +ligne.at(-4), differenz: +ligne.at(-3) };
 
     // Les deux bouts sont cités, et ils sont ÉGAUX — c'est la charnière.
     expect(ecran.damals).toBe(200);
@@ -197,7 +206,7 @@ describe("n231 KETTE — du dépôt de clôture jusqu'aux deux fichiers du Steue
     const res = lohnMonat(20);
     // (a) aucun enregistrement : rien n'est affirmé.
     const inconnu = csvDatev(res, sdMit(20), await abschlussRepository.fuerMonat(MONAT));
-    expect(spalten(inconnu, 1).slice(-3)).toEqual(["", "", ""]);
+    expect(spalten(inconnu, 1).slice(-5)).toEqual(["", "", "", "", ""]);
 
     // (b) les huit colonnes du DATEV restent EXACTEMENT à leur place — c'est
     //     la promesse faite au lecteur positionnel du Steuerberater.
@@ -217,8 +226,8 @@ describe("n231 KETTE — du dépôt de clôture jusqu'aux deux fichiers du Steue
     const rouvert = await abschlussRepository.fuerMonat(MONAT);
     expect(rouvert.status).toBe("offen");
     expect(rouvert.schnappschuss).toBeTruthy();          // la photo, elle, reste
-    expect(spalten(csvDatev(lohnMonat(30), sdMit(30), rouvert), 1).slice(-3))
-      .toEqual(["offen", "", ""]);
+    expect(spalten(csvDatev(lohnMonat(30), sdMit(30), rouvert), 1).slice(-5))
+      .toEqual(["offen", "", "", "", ""]);
   });
 
   it("un export reste une LECTURE : deux appels de suite donnent le même fichier", async () => {

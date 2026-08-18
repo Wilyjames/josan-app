@@ -376,3 +376,26 @@ annulée.
 **SOL RENDU** — contrôle re-confirmé avec motif (`P-n239 Sol wiederhergestellt
 …`), mois rouvert avec motif : `16 OFFEN`, `Summe 19:00 · 88,00 € · −6,98 € ·
 81,02 €`, bandeau et 🔒 disparus, **0 erreur console**.
+## n°240 — LA PHOTO NE RETENAIT QUE LE BRUT (18.08.2026, chunk `index-B4sXBZmR.js`)
+
+**BEFORE (A)** — August 2026 OUVERT. Lohn-Monat : `Summe 3 · 19:00 · 88,00 € · −6,98 € · 81,02 €`. `MONATSABSCHLUSS 16 OFFEN`.
+
+**ACTION 1** — `🔒 Trotzdem schließen`.
+
+**AFTER 1** — la photo affiche `MITARBEITER 3 · NETTO-STUNDEN 19:00 · BRUTTO 88,00 € · AUSZAHLUNG € 81,02 €`.
+*EXPECTED_CHANGES* : la case AUSZAHLUNG apparaît — **elle n'existait pas avant le n°240**. `✓ Unverändert seit dem Abschluss`.
+*UNEXPECTED_CHANGES* : aucun. Aucune note « keine Auszahlung festgehalten » : la photo neuve porte bien le versé.
+
+**ACTION 2 (B)** — Stammdaten, `T4-MA-STORNO` : taux de base `15` → `25` (fonction 100 SI : `22` → `32 €/h`). Aucune Schicht touchée.
+
+**AFTER 2** — Lohn-Monat `Summe 3 · 19:00 · 128,00 € · −6,98 € · 121,02 €`. MONATSABSCHLUSS :
+- `⚠ Der Monat hat sich seit dem Abschluss verändert: 88,00 € → 128,00 € (+40,00 €).`
+- `⚠ Die Auszahlung hat sich seit dem Abschluss verändert: 81,02 € → 121,02 € (+40,00 €).`
+*EXPECTED_CHANGES* : **le second bandeau**. Le `81,02 €` qu'il cite est un nombre qui NE POUVAIT PAS EXISTER avant le correctif — la photo n'avait pas de champ où le mettre.
+*UNEXPECTED_CHANGES* : aucun. Les 8 colonnes d'origine du DATEV restent en position 1..8.
+
+**ACTION 3 (A')** — taux ramené à `15`, puis `Monat wieder öffnen` (motif `P-n240`).
+
+**AFTER 3** — les deux bandeaux disparaissent (`✓ Unverändert seit dem Abschluss`), puis `16 OFFEN` et `Summe 3 · 19:00 · 88,00 € · −6,98 € · 81,02 €` — **identique au relevé de boot**. 0 erreur console.
+
+**PORTES D'EXPORT (mesurées en B)** — module : `…;geschlossen;88.00;+40.00;81.02;+40.00` ; legacy : `…;geschlossen;88.00;+40.00;81.02;` (écart du versé VIDE — cette porte ne calcule pas les retenues). Détail : `docs/AUTOPILOT/local/n240-cinq-portes-le-verse.txt`.

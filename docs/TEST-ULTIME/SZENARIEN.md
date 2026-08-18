@@ -14020,3 +14020,64 @@ se déplacent plus sans trace. **MONEY** — le correctif ne touche pas un centi
 > que personne n'avait regardées, parce qu'elles n'ont pas de repository où
 > aller chercher une règle. **Une porte sans repository n'est pas une porte de
 > moins : c'est une porte sans serrure.**
+
+---
+
+### RETEST P1 du TEST 53 — DÉFAUT n°240 : LA PHOTO NE RETENAIT QUE LE BRUT
+
+**18.08.2026 · chunk `index-B4sXBZmR.js` · Version ID `a25fd7e8-c831-484a-9d23-bd2bcefccd4d`**
+
+Le TEST 53 avait laissé cette ligne ouverte : `schnappschuss` figeait `summe.brutto`
+et rien d'autre, alors que le TEST 52 avait établi que l'**AUSZAHLUNG** est le
+montant que l'homme touche. Un Abzug déplacé après la clôture ne bouge pas le
+brut — l'écran continuait donc d'afficher « ✓ Unverändert seit dem Abschluss »
+pendant que le versé avait changé, et les portes d'export écrivaient
+`MonatAbweichung 0.00` au Steuerberater.
+
+**Famille (ii) — une valeur que personne ne lit.** `auszahlung` était calculée,
+juste, et lue par le tableau, le PDF, l'Excel, le CSV et le DATEV. La clôture
+était le seul lecteur de cet écran à ne pas la voir — et `LohnBereich.jsx` lui
+passait `res`, le calcul **nu**, là où tout le reste de l'écran lit `resA`.
+Le commentaire du fichier énumérait déjà les lecteurs de `resA` ; la clôture
+manquait à la liste.
+
+**Ce que le correctif pose.** `schnappschuss` fige `abzuege` et `auszahlung` —
+`null` et jamais `0` quand l'appelant fournit un calcul sans retenues, parce
+qu'« aucune retenue » et « on n'a pas regardé » sont deux faits différents.
+`abweichungZumSchnappschuss` compare les deux montants **séparément**, puisqu'ils
+bougent séparément, et `auffaellig` se déclenche sur l'un OU l'autre.
+`VERMERK_SPALTEN` passe de trois à cinq colonnes, toujours EN QUEUE de ligne :
+les huit colonnes d'origine du DATEV restent à leur place.
+
+**Joué en production, différentiel A→B→A'.**
+- **A** — mois ouvert, `Summe 3 · 19:00 · 88,00 € · −6,98 € · 81,02 €`, `16 OFFEN`.
+- **Clôture** — la photo affiche `BRUTTO 88,00 €` **et** `AUSZAHLUNG € 81,02 €`.
+  Cette seconde case n'existait pas avant ce tick. `✓ Unverändert seit dem Abschluss`.
+- **B** — taux de base de `T4-MA-STORNO` 15 → 25 (fonction 100 SI : 22 → 32 €/h),
+  aucune Schicht touchée. **Deux** bandeaux apparaissent :
+  `Der Monat hat sich seit dem Abschluss verändert: 88,00 € → 128,00 € (+40,00 €)`
+  et `Die Auszahlung hat sich seit dem Abschluss verändert: 81,02 € → 121,02 € (+40,00 €)`.
+  Le `81,02 €` cité est un nombre qui **ne pouvait pas exister** avant le correctif.
+- **A'** — taux rendu : les deux bandeaux disparaissent, `✓ Unverändert` ; mois
+  rouvert (motif `P-n240`) → `16 OFFEN` et sol identique au boot. 0 erreur console.
+
+**Quatre portes d'export re-lues.** Les deux du module écrivent
+`MonatAbschlussAuszahlung=81.02` et `MonatAbweichungAuszahlung=+40.00` — **égales
+au centime à ce que l'écran affiche** : la charnière est prouvée aux deux bouts.
+Les deux du menu legacy écrivent la photo `81.02` et laissent l'écart **vide**,
+ce qui est exact : elles ne calculent pas les retenues, et un `0.00` y
+affirmerait « rien n'a bougé » sur un fait qu'elles n'ont jamais mesuré.
+
+**RÉSERVE assumée.** Le cas le plus pur — *le brut immobile pendant que le versé
+bouge* — est prouvé au BANC (`n240` ③ et ④, plus la KETTE), pas à l'écran.
+Déplacer un Abzug sur un mois clos est **irréversible en production** :
+`lohnabzugBestaetigen` n'a pas d'inverse et un abzug `bestaetigt` ne peut pas
+être re-refusé. Fabriquer une retenue irréversible sur la paie d'un homme pour
+satisfaire un test est exactement ce que la section SAFETY interdit. Le levier
+choisi — le taux horaire — est celui que la campagne a déjà posé et rendu
+(TESTs 44, 45, 48), et il déplace les deux montants à la fois.
+
+> **LEÇON.** Un montant dérivé n'hérite pas de la protection de ses parents.
+> Le brut était figé, comparé, exporté ; le versé se calculait à partir de lui et
+> personne n'a remarqué qu'il n'était rien de tout cela. La question à poser
+> devant toute photo : **de quoi exactement est-ce la photo ?**

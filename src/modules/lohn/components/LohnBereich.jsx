@@ -409,9 +409,13 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
           )}
         </div>
       </section>
-      {/* P8 : fermer le mois — et garder la photo de ce qu'on a arrêté. */}
+      {/* P8 : fermer le mois — et garder la photo de ce qu'on a arrêté.
+          n°240 : `resA`, pas `res`. La photo doit figer ce que les hommes
+          TOUCHENT, pas seulement ce que les Schichten produisent ; `res` nu
+          n'a ni `abzuege` ni `auszahlung`, et la clôture était le seul lecteur
+          de cet écran à ne pas les voir. */}
       <MonatsAbschluss monat={mk} monatLabel={monthLabel(mk)} pruefung={pruefung}
-        lohnRes={res} drole={drole} toast={toast} goto={goto} />
+        lohnRes={resA} drole={drole} toast={toast} goto={goto} />
     </div>
   );
 }

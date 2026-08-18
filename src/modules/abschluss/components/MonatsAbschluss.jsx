@@ -151,6 +151,13 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
                 <b>{std(ab.schnappschuss.lohn.netMin)}</b></div>
               <div className="kf-lt-b frei"><span className="lbl" style={{ margin: 0 }}>{tt("Brutto")}</span>
                 <b>{euro(ab.schnappschuss.lohn.brutto)}</b></div>
+              {/* n°240 : ce que les hommes ont RÉELLEMENT touché ce mois-là.
+                  Même libellé que la table du Lohn — un seul mot pour un seul
+                  montant. Absent des photos prises avant le n°240 : on ne
+                  fabrique pas un versé qu'on n'a pas figé. */}
+              {ab.schnappschuss.lohn.auszahlung != null &&
+                <div className="kf-lt-b frei"><span className="lbl" style={{ margin: 0 }}>{tt("Auszahlung €")}</span>
+                  <b>{euro(ab.schnappschuss.lohn.auszahlung)}</b></div>}
               {ab.schnappschuss.rentabilitaet &&
                 <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("Gewinn")}</span>
                   <b>{euro(ab.schnappschuss.rentabilitaet.gewinn)}</b></div>}
@@ -160,16 +167,33 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
                 ⚠ {tt("Beim Schließen waren noch")} {ab.schnappschuss.offenBeimSchliessen} {tt("Punkte offen.")}
                 {ab.notiz ? ` „${ab.notiz}“` : ""}
               </div>}
-            {abweichung && abweichung.auffaellig &&
+            {/* n°240 — DEUX montants, donc DEUX écarts. Le brut peut ne pas
+                bouger pendant que le versé bouge : un Abzug posé ou retiré
+                après la clôture ne touche que le second. Chaque ligne ne
+                s'affiche que si SON montant a bougé. */}
+            {abweichung && Math.abs(abweichung.differenz) >= 1 &&
               <div className="hint" style={{ color: C.red, fontWeight: 700 }}>
                 ⚠ {tt("Der Monat hat sich seit dem Abschluss verändert")}:
                 {" "}{euro(abweichung.damals)} → {euro(abweichung.jetzt)}
                 {" "}({abweichung.differenz > 0 ? "+" : ""}{euro(abweichung.differenz)}).
                 {" "}{tt("Bitte erklären oder Monat neu abschließen.")}
               </div>}
+            {abweichung && abweichung.auszahlungDifferenz != null
+              && Math.abs(abweichung.auszahlungDifferenz) >= 1 &&
+              <div className="hint" style={{ color: C.red, fontWeight: 700 }}>
+                ⚠ {tt("Die Auszahlung hat sich seit dem Abschluss verändert")}:
+                {" "}{euro(abweichung.auszahlungDamals)} → {euro(abweichung.auszahlungJetzt)}
+                {" "}({abweichung.auszahlungDifferenz > 0 ? "+" : ""}{euro(abweichung.auszahlungDifferenz)}).
+                {" "}{tt("Bitte erklären oder Monat neu abschließen.")}
+              </div>}
             {abweichung && !abweichung.auffaellig &&
               <div className="hint" style={{ color: C.green }}>
                 ✓ {tt("Unverändert seit dem Abschluss.")}</div>}
+            {/* Une photo prise avant le n°240 n'a pas de versé. Le dire, plutôt
+                que de laisser croire que le ✓ vert couvre aussi ce montant. */}
+            {abweichung && abweichung.auszahlungDamals == null &&
+              <div className="fns" style={{ color: C.amber }}>
+                {tt("Beim Abschluss wurde keine Auszahlung festgehalten — nur der Brutto-Vergleich ist möglich.")}</div>}
 
             {darfSchliessen && !oeffnenOffen &&
               <button className="linkbtn" onClick={() => setOeffnenOffen(true)}>

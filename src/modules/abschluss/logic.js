@@ -104,6 +104,29 @@ const monatVon = (d) => {
   return isNaN(x) ? null : `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}`;
 };
 
+// ============================================================
+//  n°240 — LA PHOTO NE RETENAIT QUE LE BRUT
+//
+//  Le TEST 52 a établi qui reçoit quoi : l'AUSZAHLUNG est ce que l'homme
+//  touche, le Brutto est ce que la Schicht produit avant retenues. La photo du
+//  mois, elle, ne gardait que le Brutto. Conséquence exacte : déplacer un Abzug
+//  sur un mois CLOS ne changeait pas le brut, donc `abweichungZumSchnappschuss`
+//  ne voyait rien, et l'écran continuait d'afficher « ✓ Unverändert seit dem
+//  Abschluss » pendant que le versé avait bougé. La chose que la clôture existe
+//  pour rendre visible restait « unbemerkt » — le mot même du n°231.
+//
+//  La valeur existait pourtant, calculée et juste : `mitAbzuegen` pose
+//  `summe.auszahlung`, et le tableau, le PDF, l'Excel, le CSV et le DATEV la
+//  lisent tous. Seule la clôture ne la lisait pas — et le composant lui passait
+//  d'ailleurs `res` (le calcul NU) là où tout le reste de l'écran lit `resA`.
+//  Famille (ii) : une valeur que personne ne lit.
+//
+//  Une photo d'AVANT ce correctif n'a pas de versé. On ne l'invente pas : le
+//  champ reste `null`, l'écart de versé reste `null`, et l'écran dit qu'il ne
+//  peut pas comparer. Un zéro serait un mensonge — la règle de `vermerkFelder`,
+//  appliquée à la photo elle-même.
+// ============================================================
+
 /** LA PHOTO. C'est elle qui fait la clôture — pas le drapeau.
  *  On garde les totaux tels qu'ils étaient au moment de fermer : si quelqu'un
  *  corrige une Schicht le mois suivant, on peut MONTRER l'écart au lieu de le
@@ -120,6 +143,11 @@ export function schnappschuss({ monat, lohnRes = null, rentabilitaet = null, pru
       grund: r2(summe.grund),
       zuschlaege: r2(summe.zuschlagSum),
       brutto: r2(summe.bruttoGerundet != null ? summe.bruttoGerundet : summe.brutto),
+      // n°240 : ce qui est RETENU et ce qui est VERSÉ. `null` — et non zéro —
+      // quand l'appelant fournit un calcul sans retenues : on distingue « rien
+      // n'a été retenu » de « on n'a pas regardé ».
+      abzuege: summe.abzuege != null ? r2(summe.abzuege) : null,
+      auszahlung: summe.auszahlung != null ? r2(summe.auszahlung) : null,
     },
     rentabilitaet: rentabilitaet && rentabilitaet.summe ? {
       erloes: r2(rentabilitaet.summe.erloes),
@@ -144,10 +172,21 @@ export function abweichungZumSchnappschuss(snap, lohnRes) {
     ? lohnRes.summe.bruttoGerundet : lohnRes.summe.brutto);
   const damals = r2(snap.lohn.brutto);
   const diff = r2(jetzt - damals);
+  // n°240 — LE SECOND MONTANT. Un Abzug posé ou retiré après la clôture ne
+  // touche pas le brut : sans cette comparaison-ci, le mois se déclarait
+  // « unverändert » pendant que le versé avait bougé. Les deux montants sont
+  // comparés séparément, parce qu'ils bougent séparément.
+  const ausDamals = snap.lohn.auszahlung != null ? r2(snap.lohn.auszahlung) : null;
+  const ausJetzt = lohnRes.summe.auszahlung != null ? r2(lohnRes.summe.auszahlung) : null;
+  // Comparer exige les DEUX bouts. Une photo d'avant le n°240, ou un calcul
+  // sans retenues, donne `null` : on ne compare pas ce qu'on ne sait pas.
+  const ausDiff = (ausDamals != null && ausJetzt != null) ? r2(ausJetzt - ausDamals) : null;
   return {
     damals, jetzt, differenz: diff,
-    // Le centime d'arrondi n'intéresse personne ; l'euro, si.
-    auffaellig: Math.abs(diff) >= 1,
+    auszahlungDamals: ausDamals, auszahlungJetzt: ausJetzt, auszahlungDifferenz: ausDiff,
+    // Le centime d'arrondi n'intéresse personne ; l'euro, si. Un euro de VERSÉ
+    // alerte autant qu'un euro de BRUT — c'est celui-là que l'homme touche.
+    auffaellig: Math.abs(diff) >= 1 || (ausDiff != null && Math.abs(ausDiff) >= 1),
     minuten: (lohnRes.summe.netMin || 0) - (snap.lohn.netMin || 0),
   };
 }
@@ -190,24 +229,35 @@ export function abschlussVermerk(abschluss, lohnRes) {
     damals: abw ? abw.damals : null,
     jetzt: abw ? abw.jetzt : null,
     differenz: abw ? abw.differenz : null,
+    // n°240 : le fichier porte le VERSÉ comme l'écran le porte. Une porte qui
+    // ne connaît pas les retenues (le menu legacy, le DATEV du Büro) laisse ces
+    // champs vides — elle ne prétend pas un versé qu'elle n'a pas calculé.
+    auszahlungDamals: abw ? abw.auszahlungDamals : null,
+    auszahlungJetzt: abw ? abw.auszahlungJetzt : null,
+    auszahlungDifferenz: abw ? abw.auszahlungDifferenz : null,
     auffaellig: !!(abw && abw.auffaellig),
   };
 }
 
-/** Les trois colonnes ajoutées EN QUEUE de ligne : un lecteur positionnel
+/** Les colonnes ajoutées EN QUEUE de ligne : un lecteur positionnel
  *  (l'import DATEV du Steuerberater) garde ses colonnes 1..n intactes.
  *  Le préfixe `Monat` dit que le fait est celui du MOIS, pas de la ligne —
- *  la photo ne retient que des totaux, jamais un écart par Mitarbeiter. */
-export const VERMERK_SPALTEN = "MonatStatus;MonatAbschlussBrutto;MonatAbweichung";
+ *  la photo ne retient que des totaux, jamais un écart par Mitarbeiter.
+ *
+ *  n°240 : les deux dernières disent le VERSÉ. Sans elles, un mois dont seul
+ *  un Abzug a bougé partait chez le Steuerberater marqué « MonatAbweichung
+ *  0.00 » — la porte répétait le silence que l'écran venait de perdre. */
+export const VERMERK_SPALTEN =
+  "MonatStatus;MonatAbschlussBrutto;MonatAbweichung;MonatAbschlussAuszahlung;MonatAbweichungAuszahlung";
 
-/** Les trois champs, dans l'ordre de `VERMERK_SPALTEN`. Vides quand on ne
+/** Les cinq champs, dans l'ordre de `VERMERK_SPALTEN`. Vides quand on ne
  *  sait pas : un champ vide est honnête, un zéro serait un mensonge. */
 export function vermerkFelder(v) {
-  if (!v || !v.status) return ";;";
+  if (!v || !v.status) return ";;;;";
   const z = (x) => (x == null ? "" : r2(x).toFixed(2));
-  const d = v.differenz == null ? ""
-    : (v.differenz > 0 ? "+" : "") + z(v.differenz);
-  return [v.status, z(v.damals), d].join(";");
+  const vz = (x) => (x == null ? "" : (x > 0 ? "+" : "") + z(x));
+  return [v.status, z(v.damals), vz(v.differenz),
+    z(v.auszahlungDamals), vz(v.auszahlungDifferenz)].join(";");
 }
 
 export function abschlussFehler(a) {

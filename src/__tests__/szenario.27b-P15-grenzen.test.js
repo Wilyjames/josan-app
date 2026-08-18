@@ -661,7 +661,7 @@ describe("I · Lohn aux limites", () => {
     // n'ouvre pas de colonne : l'en-tête et les lignes ont la MÊME largeur.
     const zeilen = csv.trim().split("\n").map((l) => l.split(";"));
     const breite = zeilen[0].length;
-    expect(breite).toBe(11);                       // 8 (n°102) + 3 (n°231)
+    expect(breite).toBe(13);            // 8 (n°102) + 3 (n°231) + 2 (n°240)
     for (const z of zeilen.slice(1)) expect(z).toHaveLength(breite);
   });
   it("I8 · des heures IST à 0 minute : payé 0, jamais négatif", async () => {

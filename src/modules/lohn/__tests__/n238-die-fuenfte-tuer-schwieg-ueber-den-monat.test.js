@@ -179,14 +179,18 @@ describe("n238 KETTE — la clôture parle, les DEUX portes du même mois répon
     const bueroCsv = bueroCsvDatev(bueroLohn(), SD, MONAT, abschlussVermerk(ab, jetzt));
     const bauCsv = csvDatev(jetzt, SD, ab);          // la porte CHANTIER, telle quelle
 
-    // Les trois colonnes de queue sont identiques des deux côtés — c'est la
+    // Les colonnes de queue sont identiques des deux côtés — c'est la
     // définition même de SINGLE_SOURCE : un seul fait de mois, deux fichiers.
-    const troisVon = (csv) => VERMERK_SPALTEN.split(";").map((c) => feld(csv, 1, c));
-    expect(troisVon(bueroCsv)).toEqual(troisVon(bauCsv));
-    expect(troisVon(bueroCsv)).toEqual(["geschlossen", "200.00", "+100.00"]);
+    const queueVon = (csv) => VERMERK_SPALTEN.split(";").map((c) => feld(csv, 1, c));
+    expect(queueVon(bueroCsv)).toEqual(queueVon(bauCsv));
+    // n°240 : les deux derniers champs disent le VERSÉ. Aucune de ces deux
+    // portes ne passe par `mitAbzuegen` — elles sortent donc VIDES, des deux
+    // côtés pareil. Un « 0.00 » ici affirmerait un versé que personne n'a
+    // calculé, et les deux fichiers mentiraient de la même façon.
+    expect(queueVon(bueroCsv)).toEqual(["geschlossen", "200.00", "+100.00", "", ""]);
     // et les en-têtes se terminent pareil : « que le comptable lise les deux
     // pareil » (Wortlaut n°143)
-    expect(kopf(bueroCsv).slice(-3)).toEqual(kopf(bauCsv).slice(-3));
+    expect(kopf(bueroCsv).slice(-5)).toEqual(kopf(bauCsv).slice(-5));
   });
 
   it("aval : la RÉOUVERTURE du mois se lit aussi dans le fichier du Büro", async () => {
