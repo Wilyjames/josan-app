@@ -24,7 +24,7 @@ STATUS=✅ **TICK_CLOSED — les deux « Storno » sont départagés : celui qui
   `1 · 1 · 6 · 0`, `ECHTZEIT (29)`. Banc `n261` **15/15** (rouge-avant **15/15**) · `eslint` 0 ·
   suite **8 015 tests verts** · console **0** · réseau **1 063× `200`, 0 4xx/5xx**.
 LAST_CLOSED=**RETEST `P2` deux « Storno »** + **`n261`** + **`P3` Verlauf/TEST 46** · `PASS-JOUE` · `FRESH`
-NEXT_DEFECT=**n262** (candidat mesuré, voir OPEN_RETESTS) · LAST_COMMIT=voir `git log` ·
+NEXT_DEFECT=**n262** (candidat mesuré, voir OPEN_RETESTS) · LAST_COMMIT=`5d478fc` (poussé) ·
 LAST_BUILD=**`index-CdpKXgYp.js`** · Version ID `5d1045b3-9165-4bcd-9b74-10f4f389b25b` ·
 AUTH_STATE=**authentifié** (session retrouvée sur disque, Administrator ; aucun re-login)
 OPEN_RESERVES=inchangées (`materialOffen` l. 3238 · `P0` paie sous compte non-Lohn · `RESERVE
