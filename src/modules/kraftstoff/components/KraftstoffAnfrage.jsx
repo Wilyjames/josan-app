@@ -182,15 +182,24 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
   };
   const zurueck = () => { setFehler(""); setSchritt((s) => Math.max(1, s - 1)); };
 
+  // n°243 : UNE règle, UN refus — la porte primaire et le choix « diese Fahrt
+  // diente auch » appartiennent à la MÊME Anfrage, donc au même Bloc 17.
+  // Le second sélecteur, lui, ne demandait rien : il n'a jamais laissé passer
+  // de Schicht non confirmée uniquement parce que le filtre amont les avait
+  // déjà toutes retirées. En rendant ces Schichten visibles, on ouvrait une
+  // porte qui n'avait pas de serrure.
+  const bestaetigungFehlt = (s) => {
+    if (s.bestaetigt) return false;
+    setFehler(tt("Diese Schicht ist noch NICHT bestätigt — erst bestätigen, dann Kraftstoff anfragen."));
+    toast && toast(tt("Schicht zuerst bestätigen (Meine Schichten)"), "warn");
+    return true;
+  };
+
   const waehleSchicht = (s) => {
     // Bloc 17 : « Une Tank-Anfrage ne peut être créée que pour une Schicht
     // confirmée » — bloqué ICI, avec notification et chemin vers la
     // confirmation (bouton « Zur Bestätigung » sous la liste).
-    if (!s.bestaetigt) {
-      setFehler(tt("Diese Schicht ist noch NICHT bestätigt — erst bestätigen, dann Kraftstoff anfragen."));
-      toast && toast(tt("Schicht zuerst bestätigen (Meine Schichten)"), "warn");
-      return;
-    }
+    if (bestaetigungFehlt(s)) return;
     patch({
       besonderheit: false, besonderheitGrund: "",
       schichtId: s.schichtId, zielAdresse: s.zielAdresse,
@@ -227,12 +236,13 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
     // Bloc 17 : la porte de CONFIRMATION — pas de Tank-Anfrage pour une
     // Schicht non confirmée (blocage + notification + chemin étape ①).
     if (!entwurf.besonderheit && entwurf.schichtId) {
-      const s = schichten.find((x) => x.schichtId === entwurf.schichtId);
-      if (s && !s.bestaetigt) {
-        setFehler(tt("Diese Schicht ist noch NICHT bestätigt — erst bestätigen, dann Kraftstoff anfragen."));
-        toast && toast(tt("Schicht zuerst bestätigen (Meine Schichten)"), "warn");
-        setSchritt(1);
-        return;
+      // n°243 : au DÉPART on vérifie la Schicht principale ET chaque Baustelle
+      // ajoutée — une Schicht peut avoir perdu sa confirmation entre le choix
+      // et l'envoi (plan déplacé → « geändert », donc à re-confirmer).
+      const zuPruefen = [entwurf.schichtId, ...(entwurf.baustellen || []).map((b) => b.schichtId)];
+      for (const id of zuPruefen) {
+        const s = schichten.find((x) => x.schichtId === id);
+        if (s && bestaetigungFehlt(s)) { setSchritt(1); return; }
       }
     }
     setBusy(true);
@@ -366,9 +376,20 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
                   {entwurf.schichtId === s.schichtId && <span className="kfs-check">✓</span>}
                 </button>
               ))}
-              {schichten.some((s) => !s.bestaetigt) && onZurBestaetigung &&
-                <button className="btn-ghost sm no-print" style={{ marginTop: 6 }} onClick={onZurBestaetigung}>
-                  ✅ {tt("Zur Bestätigung — Meine Schichten")}</button>}
+              {/* n°243 : « ramène à l'étape manquante » — le bouton portait le
+                  mot « Meine Schichten » et appelait le MÊME handler que
+                  « ‹ Zurück zu den Anträgen » : il ramenait à la grille des
+                  demandes, où la confirmation ne se fait pas. Il emporte
+                  maintenant l'ADRESSE de l'étape : la semaine et la Schicht à
+                  confirmer, celle-là même que le MA vient de se voir refuser. */}
+              {schichten.some((s) => !s.bestaetigt) && onZurBestaetigung && (() => {
+                const ziel = schichten.find((s) => !s.bestaetigt);
+                return (
+                  <button className="btn-ghost sm no-print" style={{ marginTop: 6 }}
+                    onClick={() => onZurBestaetigung({ weekTag: ziel.weekTag, block: ziel.block, tag: ziel.tag })}>
+                    ✅ {tt("Zur Bestätigung — Meine Schichten")}</button>
+                );
+              })()}
             </div>
             {/* Multi-Baustelle : « pour combien de chantiers » (Wortlaut 19.07) */}
             {entwurf.schichtId && schichten.length > 1 && (
@@ -378,10 +399,17 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
                   const on = (entwurf.baustellen || []).some((b) => b.schichtId === s.schichtId);
                   return (
                     <button key={s.schichtId} className={"kfs-schicht" + (on ? " on" : "")}
+                      style={!s.bestaetigt ? { opacity: 0.6 } : undefined}
+                      title={!s.bestaetigt ? tt("Erst bestätigen, dann Kraftstoff anfragen") : undefined}
                       onClick={() => { const cur = entwurf.baustellen || [];
+                        // n°243 : DÉCOCHER reste toujours possible — on ne
+                        // piège pas un choix fait avant que la Schicht ne
+                        // perde sa confirmation.
+                        if (!on && bestaetigungFehlt(s)) return;
                         patch({ baustellen: on ? cur.filter((b) => b.schichtId !== s.schichtId)
                           : [...cur, { schichtId: s.schichtId, baustelle: s.baustelle, tag: s.tag, datum: dateLabel(s.datum) }] }); }}>
                       <span className="kfs-sm"><b>{s.baustelle}</b><span>{dateLabel(s.datum)} · {s.uhrzeit}</span></span>
+                      {!s.bestaetigt && <span className="kf-chip rot">⛔ {tt("nicht bestätigt")}</span>}
                       {on && <span className="kfs-check">✓</span>}
                     </button>
                   );

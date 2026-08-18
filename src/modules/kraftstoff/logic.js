@@ -209,6 +209,34 @@ export function ocrSummeAusTexten(texte) {
 }
 
 // ============================================================
+//  BLOC 17 — QUELLES SCHICHTEN LA TANK-ANFRAGE PROPOSE (n°243)
+//
+//  DEUX questions, longtemps confondues sous le seul `wirk.fuel` :
+//
+//    1. « cette Schicht déclenche-t-elle des frais de route ? »
+//       Storniert, Ausfallschicht (payée ou non) : JAMAIS. Elles n'ont pas
+//       à être proposées, et l'écran dit pourquoi (§508/509).
+//
+//    2. « cette Schicht est-elle DÉJÀ confirmée ? »
+//       Non ⇒ la demande est refusée — mais la Schicht doit être VUE, le
+//       refus MOTIVÉ, et le chemin vers la confirmation OUVERT (Bloc 17).
+//
+//  `statusWirkung` répond `fuel:false` aux DEUX (woche.js l. 306 remplace
+//  `wirk` par NICHT_BESTAETIGT). Filtrer là-dessus, c'est traiter « pas
+//  encore confirmée » comme « n'ouvre aucun droit » : la Schicht disparaît
+//  en silence et le Mitarbeiter n'a plus qu'une porte, la Besonderheit —
+//  celle qui se passe justement de confirmation.
+//
+//  Le drapeau `unbestaetigt` sépare les deux : woche.js ne le pose que sur
+//  une Schicht qui compterait autrement (`zusagePflicht`), donc jamais sur
+//  un Storno ni sur un Ausfall. C'est le seul point de passage de la règle.
+// ============================================================
+export function schichtWaehlbar(e) {
+  if (!e || !e.wirk) return false;
+  return !!e.wirk.fuel || !!e.unbestaetigt;
+}
+
+// ============================================================
 //  ARGENT MANQUANT — cahier §7 : « avance non remboursée sur Schicht
 //  annulée = argent manquant ». La machine LISTE les candidats (l'avance
 //  est partie, la Schicht ne compte plus, aucun Beleg) ; l'humain TRANCHE

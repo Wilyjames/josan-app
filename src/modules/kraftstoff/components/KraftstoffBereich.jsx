@@ -8,7 +8,7 @@ import { tt } from "../../../i18n.js";
 import KraftstoffAnfrage from "./KraftstoffAnfrage.jsx";
 import MeineAnfragen from "./MeineAnfragen.jsx";
 
-export default function KraftstoffBereich({ me, name, sd, toast, onZurueck }) {
+export default function KraftstoffBereich({ me, name, sd, toast, onZurueck, onZuSchichten }) {
   const [seg, setSeg] = useState("liste");
   return (
     <div className="kf-bereich">
@@ -22,7 +22,11 @@ export default function KraftstoffBereich({ me, name, sd, toast, onZurueck }) {
       {seg === "liste"
         ? <MeineAnfragen me={me} toast={toast} />
         : <KraftstoffAnfrage me={me} name={name} sd={sd} toast={toast} onFertig={() => setSeg("liste")}
-            onZurBestaetigung={onZurueck} /> /* Bloc 17 : le chemin vers la confirmation */}
+            /* Bloc 17 : le chemin vers la confirmation. n°243 : il mène au PLAN,
+               sur la semaine et la Schicht concernées — pas à la liste des
+               demandes. Sans `onZuSchichten`, le bouton ne s'affiche plus :
+               mieux vaut pas de chemin qu'un chemin qui ment. */
+            onZurBestaetigung={onZuSchichten} /> }
     </div>
   );
 }

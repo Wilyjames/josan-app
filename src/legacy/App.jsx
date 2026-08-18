@@ -8398,7 +8398,13 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
         anwesen={anwesen} setAnwesen={setAnwesen} schichtZiel={schichtZiel}/>}
       {tab==="stunden"&&<MaStunden data={data} name={name}/>}
       {tab==="chat"&&<MaChat data={data} name={name} me={me} msgs={msgs} setMsgs={setMsgs} toast={toast}/>}
-      {tab==="antr"&&<MaAntraege antraege={antraege} name={name} setModal={setModal} me={me} data={data} toast={toast} setLnState={setLnState} oeffne={antrOeffne}/>}
+      {tab==="antr"&&<MaAntraege antraege={antraege} name={name} setModal={setModal} me={me} data={data} toast={toast} setLnState={setLnState} oeffne={antrOeffne}
+        /* n°243 : « ramene a l'etape manquante » — le Plan, sur la bonne
+           semaine, la Schicht depliee. Meme trajet que la notification. */
+        zurSchicht={(z)=>{const idx=z&&z.weekTag?data.weeks.findIndex(w=>w.tag===z.weekTag):-1;
+          if(idx>=0)setWi(idx);
+          if(z&&z.block!=null&&z.tag!=null)setSchichtZiel({block:z.block,tag:z.tag,t:Date.now()});
+          setTab("plan");}}/>}
       {tab==="material"&&<MaterialMaBereich maName={name} maId={me?.id} weeks={data.weeks} toast={toast}
         openId={matDeepId} openEinheit={matDeepUnit} onOpenConsumed={()=>{setMatDeepId(null);setMatDeepUnit(null);}} updateWeek={updateWeek}/>}
       {tab==="profil"&&<MaProfil me={me} data={data} lohn={lohn} setStammdaten={setStammdaten} toast={toast} qualis={qualis} setQualis={setQualis} verf={verf} setVerf={setVerf} antraege={antraege} viewAs={viewAs}/>}
@@ -9183,7 +9189,7 @@ function MaChat({data,name,me,msgs,setMsgs,toast}){
 }
 
 // ---------- MA · ANTRÄGE (+ entrée Kraftstoff v2 — module P3) ----------
-function MaAntraege({antraege,name,setModal,me,data,toast,setLnState,oeffne}){
+function MaAntraege({antraege,name,setModal,me,data,toast,setLnState,oeffne,zurSchicht}){
   const[bereich,setBereich]=useState(null); // null | "kraftstoff" | "ln" — monte le module v2
   const meine=antraege.filter(a=>a.name===name).sort((a,b)=>b.erstellt.localeCompare(a.erstellt));
   // Wortlaut 24.07 : le Bereich LN s'ouvre à QUICONQUE répond d'un LN — le
@@ -9203,7 +9209,11 @@ function MaAntraege({antraege,name,setModal,me,data,toast,setLnState,oeffne}){
   const lnSync=async()=>{if(setLnState)setLnState(await sGet("state:ln",{}));};
   if(bereich==="kraftstoff")
     return<KraftstoffBereich me={me} name={name} sd={data.stammdaten} toast={toast}
-      onZurueck={()=>setBereich(null)}/>;
+      onZurueck={()=>setBereich(null)}
+      /* n°243 : le chemin vers l'etape manquante — meme mecanique que la
+         cloche (setWi + setSchichtZiel), le Plan s'ouvre sur la semaine ET
+         deplie la Schicht a confirmer. */
+      onZuSchichten={zurSchicht?(ziel)=>{setBereich(null);zurSchicht(ziel);}:null}/>;
   if(bereich==="ln")
     return<SakraLnBereich data={data} name={name} me={me} toast={toast} onSync={lnSync}
       onZurueck={()=>setBereich(null)}/>;

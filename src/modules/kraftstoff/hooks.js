@@ -13,6 +13,7 @@ import { weekEinsaetze } from "../../lib/woche.js";
 import { dayDate } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
 import { kraftstoffRepository } from "./repository.js";
+import { schichtWaehlbar } from "./logic.js";
 // Bloc 17 : « une Tank-Anfrage ne peut être créée que pour une Schicht
 // CONFIRMÉE » — l'état Bestätigung voyage avec chaque Schicht proposée.
 import { sGet } from "../../lib/storage.js";
@@ -178,13 +179,30 @@ export function useMeineSchichten(name, sd) {
           // Comparaison INSENSIBLE à la casse et aux espaces : « Franck Nami »
           // et « franck  nami » sont la même personne. Une différence de frappe
           // dans le plan ne doit pas priver le MA de sa demande.
-          if (!gleicherName(e.name, name) || !e.wirk.fuel) continue;
+          //
+          // n°243 — `wirk.fuel` répond à DEUX questions à la fois, et le Bloc 17
+          // n'en pose qu'une. Une Schicht NON CONFIRMÉE reçoit elle aussi
+          // NICHT_BESTAETIGT (fuel:false, woche.js l. 306) : filtrée ici, elle
+          // n'atteignait JAMAIS la liste, et toute la machinerie du Bloc 17 en
+          // aval — la puce « ⛔ nicht bestätigt », le blocage au clic, celui de
+          // `senden`, le bouton « Zur Bestätigung » — était du code mort. Le MA
+          // lisait « Keine anstehende Schicht gefunden … außer Storniert und
+          // Ausfallschicht » : un motif FAUX, qui l'envoyait déclarer une
+          // Besonderheit, c'est-à-dire contourner la confirmation manquante.
+          //   « ne déclenche jamais de frais » (Storniert/Ausfall) → exclue ;
+          //   « pas ENCORE confirmée »                             → MONTRÉE, bloquée.
+          // La règle vit désormais sous un nom, dans `logic.js` — un seul point
+          // de passage, lisible par un banc sans monter React.
+          if (!gleicherName(e.name, name) || !schichtWaehlbar(e)) continue;
           const datum = dayDate(week.monday, e.tag);
           if (!datum || datum < ab) continue;
           const bst = (bstMap.get(e.id) || { st: "offen" }).st;
           out.push({
             schichtId: e.id, datum, baustelle: e.baustelle, uhrzeit: e.uhrzeit,
             funktion: e.funktion, tag: e.tag,
+            // n°243 : « ramène à l'étape manquante » a besoin de l'ADRESSE de
+            // l'étape — la semaine et le bloc du plan, pas seulement un id.
+            weekTag: week.tag, block: e.block,
             zielAdresse: zielAdresseVon(week, e, sd),
             // Bloc 17 : seule une Schicht CONFIRMÉE ouvre la Tank-Anfrage.
             bestaetigt: bst === "bestaetigt", bestaetigungSt: bst,
