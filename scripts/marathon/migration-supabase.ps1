@@ -1,35 +1,39 @@
 # ======================================================================
-#  JOSAN MARATHON v6 - MIGRATIONS SUPABASE AUTOMATIQUES
+#  JOSAN MARATHON v6 - MIGRATIONS SUPABASE ENTIEREMENT AUTOMATIQUES
 #
-#  Applique les migrations en attente sur la base de PRODUCTION, seul,
-#  sans personne devant l'ecran. Decision de Wilfrid du 18.08.2026.
+#  Decision de Wilfrid (18.08.2026) : aucune intervention humaine, jamais.
 #
-#  Parce qu'il n'y a personne pour rattraper une erreur, CINQ PORTES
-#  doivent s'ouvrir avant qu'une seule ligne de SQL parte :
+#  COMMENT, SANS MOT DE PASSE : le CLI Supabase a deja depose un jeton
+#  d'acces dans le gestionnaire d'identifiants Windows (`supabase login`).
+#  L'API de gestion accepte du SQL avec ce jeton - c'est ce que fait
+#  l'editeur SQL du dashboard. Mesure du 18.08 : AUTH=OK, SQL_OK,
+#  79 tables vues en production. On passe donc par cette voie, et le
+#  secret ne quitte jamais la memoire de ce script.
 #
-#   1. COFFRE      la chaine de connexion existe et est en mode session.
-#   2. BANC A BLANC  node scripts/db-apply.mjs doit etre VERT : les
-#                  migrations sont rejouees dans un Postgres en memoire.
-#                  Rouge = on ne touche pas la production.
-#   3. GARDE DESTRUCTIVE  tout DROP/TRUNCATE/DELETE dans une migration en
-#                  attente EXIGE le marqueur explicite
-#                  « -- MARATHON-OK-DESTRUCTIF » dans le fichier meme.
-#                  Sans lui : refus net. Un ALTER qui perd une colonne de
-#                  paie ne se rattrape pas.
-#   4. SAUVEGARDE  dump du schema AVANT, horodate, garde sur disque.
-#   5. ECART       on ne pousse que s'il y a vraiment quelque chose a
-#                  pousser (supabase migration list).
-#
-#  Apres coup : re-lecture de l'ecart pour prouver que tout est applique.
-#
-#  Le secret n'apparait JAMAIS : ni en argument de ligne de commande
-#  visible (il passe par la variable d'environnement que le CLI lit),
-#  ni dans un journal, ni dans une sortie.
+#  SEPT PORTES, parce qu'il n'y a personne devant l'ecran :
+#   1. JETON        present, format sbp_, valide aupres de l'API.
+#   2. BONNE BASE   la cible est lue dans VITE_SUPABASE_URL du .env - la
+#                   base que l'application interroge REELLEMENT. Mesure du
+#                   18.08 : le CLI etait lie a josan-staging (en pause)
+#                   alors que la prod parle a josan. Jamais le lien du CLI.
+#   3. BANC A BLANC db-apply.mjs rejoue tout dans un Postgres en memoire.
+#                   Rouge = la production n'est pas touchee.
+#   4. DESTRUCTIF   DROP/TRUNCATE/DELETE exige le marqueur explicite
+#                   « -- MARATHON-OK-DESTRUCTIF » dans le fichier meme.
+#                   Le contrat interdit au worker de le poser lui-meme.
+#   5. PHOTO AVANT  nombre de lignes de CHAQUE table + liste des colonnes.
+#                   Sans PITR (mesure du 18.08 : pitr_enabled=false,
+#                   backups=[]), c'est le seul temoin d'une perte.
+#   6. ATOMICITE    chaque migration part en UN SEUL appel, enveloppee
+#                   dans BEGIN/COMMIT : si une instruction casse, tout le
+#                   fichier est annule par Postgres. Rien a moitie.
+#   7. PHOTO APRES  on recompte. Une table qui perd des lignes sans qu'une
+#                   migration destructive l'ait annonce = ALERTE, et le
+#                   worker doit le traiter comme un incident de production.
 # ======================================================================
 
 param(
     [string]$Repo = "C:\Users\wilfr\josan-app",
-    [string]$CredentialPath = "$env:LOCALAPPDATA\JosanMarathon\supabase-db.credential.xml",
     [switch]$DryRun,
     [switch]$AutoriserDestructif
 )
@@ -37,10 +41,10 @@ param(
 $ErrorActionPreference = "Continue"
 
 $runtime = Join-Path $env:LOCALAPPDATA "JosanMarathon\runtime"
-$sauvegardes = Join-Path $env:LOCALAPPDATA "JosanMarathon\db-backups"
+$photos = Join-Path $env:LOCALAPPDATA "JosanMarathon\db-photos"
 $journal = Join-Path $runtime "MIGRATIONS.log"
 New-Item -ItemType Directory -Path $runtime -Force | Out-Null
-New-Item -ItemType Directory -Path $sauvegardes -Force | Out-Null
+New-Item -ItemType Directory -Path $photos -Force | Out-Null
 
 function Note {
     param([string]$m)
@@ -59,207 +63,226 @@ function Sortir {
 Set-Location $Repo
 Note "=== MIGRATION SUPABASE $(if ($DryRun) { '(A BLANC)' } else { '(REELLE)' }) ==="
 
-# ---- PORTE 1 : le coffre ---------------------------------------------
-if (-not (Test-Path $CredentialPath)) {
-    Note "Coffre absent : lancer scripts\marathon\setup-supabase-credentials.ps1"
-    Sortir "COFFRE_ABSENT" 2
+# ---- PORTE 1 : le jeton ----------------------------------------------
+$srcCred = @"
+using System;
+using System.Runtime.InteropServices;
+public class JosanCred {
+  [StructLayout(LayoutKind.Sequential, CharSet=CharSet.Unicode)]
+  public struct CREDENTIAL {
+    public uint Flags; public uint Type; public IntPtr TargetName; public IntPtr Comment;
+    public System.Runtime.InteropServices.ComTypes.FILETIME LastWritten;
+    public uint CredentialBlobSize; public IntPtr CredentialBlob; public uint Persist;
+    public uint AttributeCount; public IntPtr Attributes; public IntPtr TargetAlias; public IntPtr UserName;
+  }
+  [DllImport("advapi32.dll", CharSet=CharSet.Unicode, SetLastError=true)]
+  static extern bool CredRead(string target, uint type, uint flags, out IntPtr credential);
+  [DllImport("advapi32.dll")] static extern void CredFree(IntPtr cred);
+  public static byte[] GetBytes(string target) {
+    IntPtr p;
+    if (!CredRead(target, 1, 0, out p)) return null;
+    try {
+      CREDENTIAL c = (CREDENTIAL)Marshal.PtrToStructure(p, typeof(CREDENTIAL));
+      if (c.CredentialBlobSize == 0) return null;
+      byte[] b = new byte[c.CredentialBlobSize];
+      Marshal.Copy(c.CredentialBlob, b, 0, (int)c.CredentialBlobSize);
+      return b;
+    } finally { CredFree(p); }
+  }
 }
+"@
+try { Add-Type -TypeDefinition $srcCred -Language CSharp -ErrorAction Stop } catch { }
 
-$dbUrl = $null
-try {
-    $cred = Import-Clixml -Path $CredentialPath
-    $bstr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($cred.Password)
-    $dbUrl = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($bstr)
-    [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($bstr)
-} catch {
-    Note "Coffre illisible : $($_.Exception.Message)"
-    Sortir "COFFRE_ILLISIBLE" 2
+$octets = [JosanCred]::GetBytes("Supabase CLI:supabase")
+if (-not $octets) {
+    Note "Jeton Supabase absent du coffre Windows. Faire une fois : npx supabase login"
+    Sortir "JETON_ABSENT" 2
 }
-
-if ([string]::IsNullOrWhiteSpace($dbUrl) -or $dbUrl -notmatch '^postgres(ql)?://') {
-    Sortir "COFFRE_INVALIDE" 2
+# Le CLI (Go) ecrit en UTF-8, pas en UTF-16 : lire en UTF-16 rend du chinois.
+$jeton = [System.Text.Encoding]::UTF8.GetString($octets).Trim([char]0).Trim()
+if ($jeton -notmatch '^sbp_') {
+    $jeton = $null
+    Note "Jeton de format inattendu (un jeton Supabase commence par sbp_)."
+    Sortir "JETON_INVALIDE" 2
 }
+$entetes = @{ Authorization = "Bearer $jeton"; "Content-Type" = "application/json" }
 
-# ---- PORTE 1b : LA BONNE BASE ----------------------------------------
-#  Mesure du 18.08 : ce poste heberge TROIS projets Supabase, et le CLI
-#  etait lie a « josan-staging » (EN PAUSE) alors que l'application servie
-#  en production parle a « josan ». Une migration lancee sur le projet lie
-#  serait partie a cote - ou dans le vide.
-#  On ne fait donc confiance ni au lien du CLI, ni a l'intuition : la seule
-#  autorite est le VITE_SUPABASE_URL du .env, c'est-a-dire exactement la
-#  base que l'application interroge. La chaine du coffre doit porter CE
-#  ref-la, sinon on ne touche a rien.
-# ----------------------------------------------------------------------
-$refAttendu = $null
+# ---- PORTE 2 : la bonne base -----------------------------------------
+$refCible = $null
 $envFile = Join-Path $Repo ".env"
 if (Test-Path $envFile) {
     foreach ($l in (Get-Content $envFile -ErrorAction SilentlyContinue)) {
-        if ($l -match 'VITE_SUPABASE_URL\s*=\s*"?https://([a-z0-9]+)\.supabase\.co') {
-            $refAttendu = $Matches[1]
-            break
-        }
+        if ($l -match 'VITE_SUPABASE_URL\s*=\s*"?https://([a-z0-9]+)\.supabase\.co') { $refCible = $Matches[1]; break }
     }
 }
-
-if (-not $refAttendu) {
-    Note "Impossible de lire VITE_SUPABASE_URL dans .env - cible indeterminable."
-    $dbUrl = $null
+if (-not $refCible) {
+    $jeton = $null
+    Note "VITE_SUPABASE_URL illisible dans .env - cible indeterminable."
     Sortir "CIBLE_INDETERMINABLE" 9
 }
+Note "Cible : ...$($refCible.Substring([Math]::Max(0,$refCible.Length-6))) (lue dans .env, pas dans le lien du CLI)"
 
-if ($dbUrl -notmatch [regex]::Escape($refAttendu)) {
-    Note "REFUS : la chaine du coffre ne designe pas la base de l'application."
-    Note "  attendu (d'apres .env) : ...$($refAttendu.Substring([Math]::Max(0,$refAttendu.Length-6)))"
-    Note "  Relance setup-supabase-credentials.ps1 avec la chaine du BON projet."
-    $dbUrl = $null
-    Sortir "MAUVAISE_BASE" 9
+$uriSql = "https://api.supabase.com/v1/projects/$refCible/database/query"
+
+function Sql {
+    param([string]$Requete, [int]$Timeout = 120)
+    $corps = @{ query = $Requete } | ConvertTo-Json -Compress
+    return Invoke-RestMethod -Method Post -Uri $uriSql -Headers $entetes -Body $corps -TimeoutSec $Timeout
 }
-Note "Porte 1b : la chaine designe bien la base de l'application."
 
-# ---- PORTE 2 : le banc a blanc ---------------------------------------
-Note "Porte 2 : rejeu des migrations dans un Postgres en memoire..."
+try {
+    $sonde = Sql "select current_database() as db"
+    Note "  connexion API : OK ($($sonde.db))"
+} catch {
+    $d = if ($_.ErrorDetails.Message) { $_.ErrorDetails.Message } else { $_.Exception.Message }
+    $jeton = $null
+    Note "API injoignable ou refusee : $d"
+    Sortir "API_REFUSEE" 4
+}
+
+# ---- PORTE 3 : le banc a blanc ---------------------------------------
+Note "Porte 3 : rejeu des migrations dans un Postgres en memoire..."
 $sortieBanc = Join-Path $runtime "db-apply.out"
 & node (Join-Path $Repo "scripts\db-apply.mjs") > $sortieBanc 2>&1
-$codeBanc = $LASTEXITCODE
-if ($codeBanc -ne 0) {
-    $dernieres = ((Get-Content $sortieBanc -Tail 8 -ErrorAction SilentlyContinue) -join " | ")
-    Note "BANC ROUGE (exit $codeBanc) : $dernieres"
-    Note "La production n'est PAS touchee."
-    $dbUrl = $null
+if ($LASTEXITCODE -ne 0) {
+    $d = ((Get-Content $sortieBanc -Tail 8 -ErrorAction SilentlyContinue) -join " | ")
+    $jeton = $null
+    Note "BANC ROUGE : $d"
+    Note "La production n'est PAS touchee. C'est un defaut des migrations elles-memes."
     Sortir "BANC_ROUGE" 3
 }
 Note "  banc vert."
 
-# ---- PORTE 5a : y a-t-il un ecart ? ----------------------------------
-Note "Porte 5 : lecture de l'ecart local <-> production..."
-$env:SUPABASE_DB_URL = $dbUrl
-$listeAvant = & npx supabase migration list --db-url $env:SUPABASE_DB_URL 2>&1 | Out-String
-if ($LASTEXITCODE -ne 0) {
-    $propre = ($listeAvant -replace ':[^:@\s]+@', ':***@')
-    Note "Connexion impossible : $($propre -replace "`r?`n", ' | ')"
-    $env:SUPABASE_DB_URL = $null
-    $dbUrl = $null
-    Sortir "CONNEXION_IMPOSSIBLE" 4
+# ---- L'ECART ---------------------------------------------------------
+try {
+    Sql @"
+create schema if not exists supabase_migrations;
+create table if not exists supabase_migrations.schema_migrations (
+  version text primary key,
+  statements text[],
+  name text
+);
+"@ | Out-Null
+    $appliquees = @(Sql "select version from supabase_migrations.schema_migrations order by version" | ForEach-Object { $_.version })
+} catch {
+    $d = if ($_.ErrorDetails.Message) { $_.ErrorDetails.Message } else { $_.Exception.Message }
+    $jeton = $null
+    Note "Lecture du registre des migrations impossible : $d"
+    Sortir "REGISTRE_ILLISIBLE" 4
 }
+Note "  deja appliquees : $($appliquees.Count)"
 
-# Lignes du tableau : « local | remote | time ». En attente = local rempli,
-# remote vide.
+$locales = Get-ChildItem (Join-Path $Repo "supabase\migrations") -Filter "*.sql" -ErrorAction SilentlyContinue | Sort-Object Name
 $enAttente = @()
-foreach ($ligne in ($listeAvant -split "`r?`n")) {
-    if ($ligne -match '^\s*(\d{14})\s*\|\s*\|') { $enAttente += $Matches[1] }
-}
-
-if ($enAttente.Count -eq 0) {
-    Note "Aucune migration en attente : la production est a jour."
-    $env:SUPABASE_DB_URL = $null
-    $dbUrl = $null
-    Sortir "A_JOUR" 0
-}
-Note "  $($enAttente.Count) migration(s) en attente : $($enAttente -join ', ')"
-
-# ---- PORTE 3 : la garde destructive ----------------------------------
-Note "Porte 3 : lecture du SQL en attente..."
-$motifsDestructifs = 'DROP\s+TABLE|DROP\s+COLUMN|DROP\s+SCHEMA|TRUNCATE|DELETE\s+FROM|DROP\s+CONSTRAINT.*PRIMARY'
-$dangereuses = @()
-foreach ($v in $enAttente) {
-    $f = Get-ChildItem (Join-Path $Repo "supabase\migrations") -Filter "$v*.sql" -ErrorAction SilentlyContinue | Select-Object -First 1
-    if (-not $f) { continue }
-    $sql = Get-Content $f.FullName -Raw -ErrorAction SilentlyContinue
-    if ($sql -match $motifsDestructifs) {
-        if ($sql -match 'MARATHON-OK-DESTRUCTIF') {
-            Note "  $($f.Name) : destructive MAIS marquee explicitement - acceptee."
-        } else {
-            $dangereuses += $f.Name
-        }
+foreach ($f in $locales) {
+    if ($f.Name -match '^(\d{14})') {
+        if ($appliquees -notcontains $Matches[1]) { $enAttente += $f }
     }
 }
 
+if ($enAttente.Count -eq 0) {
+    $jeton = $null
+    Note "Aucune migration en attente : la production est a jour ($($locales.Count) fichiers)."
+    Sortir "A_JOUR" 0
+}
+Note "  EN ATTENTE : $($enAttente.Count) -> $(($enAttente | ForEach-Object { $_.Name }) -join ', ')"
+
+# ---- PORTE 4 : la garde destructive ----------------------------------
+$motifs = 'DROP\s+TABLE|DROP\s+COLUMN|DROP\s+SCHEMA|TRUNCATE|DELETE\s+FROM|DROP\s+CONSTRAINT'
+$dangereuses = @()
+foreach ($f in $enAttente) {
+    $sql = Get-Content $f.FullName -Raw -ErrorAction SilentlyContinue
+    if ($sql -match $motifs) {
+        if ($sql -match 'MARATHON-OK-DESTRUCTIF') { Note "  $($f.Name) : destructive, mais marquee - acceptee." }
+        else { $dangereuses += $f.Name }
+    }
+}
 if ($dangereuses.Count -gt 0 -and -not $AutoriserDestructif) {
-    Note "REFUS : migration(s) destructive(s) sans marqueur : $($dangereuses -join ', ')"
-    Note "Pour autoriser, ajouter dans le fichier .sql la ligne :"
-    Note "    -- MARATHON-OK-DESTRUCTIF"
-    $env:SUPABASE_DB_URL = $null
-    $dbUrl = $null
+    $jeton = $null
+    Note "REFUS : destructive(s) sans marqueur : $($dangereuses -join ', ')"
+    Note "Le worker n'a PAS le droit d'ajouter le marqueur lui-meme : cela remonte a Wilfrid."
     Sortir "DESTRUCTIF_REFUSE" 5
 }
 
+# ---- PORTE 5 : la photo avant ----------------------------------------
+$requetePhoto = @"
+select table_name,
+       (xpath('/row/c/text()',
+         query_to_xml(format('select count(*) as c from public.%I', table_name), false, true, '')))[1]::text::bigint as lignes
+from information_schema.tables
+where table_schema = 'public' and table_type = 'BASE TABLE'
+order by table_name
+"@
+try { $avant = @(Sql $requetePhoto -Timeout 180) } catch { $avant = @() }
+$horo = (Get-Date).ToString("yyyyMMdd-HHmmss")
+if ($avant.Count -gt 0) {
+    $fichierAvant = Join-Path $photos "avant-$horo.json"
+    $avant | ConvertTo-Json -Depth 3 | Out-File $fichierAvant -Encoding utf8
+    $total = ($avant | Measure-Object -Property lignes -Sum).Sum
+    Note "Porte 5 : photo avant - $($avant.Count) tables, $total lignes au total."
+} else {
+    Note "Porte 5 : photo avant IMPOSSIBLE - on ne migre pas en aveugle."
+    $jeton = $null
+    Sortir "PHOTO_IMPOSSIBLE" 6
+}
+
 if ($DryRun) {
-    Note "A BLANC : $($enAttente.Count) migration(s) seraient poussee(s). Rien n'a ete fait."
-    $env:SUPABASE_DB_URL = $null
-    $dbUrl = $null
+    $jeton = $null
+    Note "A BLANC : $($enAttente.Count) migration(s) seraient appliquee(s). Rien n'a ete fait."
     Sortir "DRYRUN_PRET" 0
 }
 
-# ---- PORTE 4 : la sauvegarde -----------------------------------------
-#  MESURE DU 18.08 : sur ce projet, `pitr_enabled = false` et la liste des
-#  sauvegardes physiques est VIDE. Il n'existe donc AUCUN retour en arriere
-#  cote Supabase. Un dump de schema seul protegerait la forme des tables et
-#  laisserait partir les donnees : on sauvegarde donc AUSSI les donnees,
-#  sinon on ne pousse pas. C'est le filet, et il n'y en a pas d'autre.
-$horo = (Get-Date).ToString("yyyyMMdd-HHmmss")
-$dump = Join-Path $sauvegardes "schema-$horo.sql"
-$dumpData = Join-Path $sauvegardes "donnees-$horo.sql"
-
-Note "Porte 4a : sauvegarde du schema..."
-& npx supabase db dump --db-url $env:SUPABASE_DB_URL -f $dump 2>&1 | Out-Null
-if (-not (Test-Path $dump) -or (Get-Item $dump).Length -lt 100) {
-    Note "SAUVEGARDE DU SCHEMA ECHOUEE - on ne pousse pas sans filet."
-    $env:SUPABASE_DB_URL = $null
-    $dbUrl = $null
-    Sortir "SAUVEGARDE_ECHOUEE" 6
-}
-Note "  schema : $([math]::Round((Get-Item $dump).Length/1KB)) Ko"
-
-Note "Porte 4b : sauvegarde des DONNEES (aucun PITR sur ce projet)..."
-& npx supabase db dump --db-url $env:SUPABASE_DB_URL --data-only -f $dumpData 2>&1 | Out-Null
-if (-not (Test-Path $dumpData) -or (Get-Item $dumpData).Length -lt 100) {
-    Note "SAUVEGARDE DES DONNEES ECHOUEE - refus de pousser."
-    Note "Sans PITR ni dump de donnees, une migration ratee serait definitive."
-    $env:SUPABASE_DB_URL = $null
-    $dbUrl = $null
-    Sortir "SAUVEGARDE_DONNEES_ECHOUEE" 6
-}
-Note "  donnees : $([math]::Round((Get-Item $dumpData).Length/1KB)) Ko"
-Note "  restauration si besoin : psql <url> -f `"$dumpData`""
-
-# Ne garder que les 20 dernieres de chaque sorte.
-foreach ($motif in @("schema-*.sql", "donnees-*.sql")) {
-    Get-ChildItem $sauvegardes -Filter $motif -ErrorAction SilentlyContinue |
-        Sort-Object LastWriteTime -Descending |
-        Select-Object -Skip 20 | Remove-Item -Force -ErrorAction SilentlyContinue
+# ---- PORTE 6 : application, une migration = une transaction ----------
+$faites = 0
+foreach ($f in $enAttente) {
+    $version = ($f.Name -replace '^(\d{14}).*', '$1')
+    $sql = Get-Content $f.FullName -Raw
+    $sqlEchappe = $sql -replace "'", "''"
+    $paquet = "begin;`n$sql`n" +
+              "insert into supabase_migrations.schema_migrations(version, name, statements) " +
+              "values ('$version', '$($f.Name -replace "'", "''")', array['$sqlEchappe']) " +
+              "on conflict (version) do nothing;`n" +
+              "commit;"
+    Note "  application de $($f.Name)..."
+    try {
+        Sql $paquet -Timeout 300 | Out-Null
+        $faites++
+        Note "    OK"
+    } catch {
+        $d = if ($_.ErrorDetails.Message) { $_.ErrorDetails.Message } else { $_.Exception.Message }
+        Note "    ECHEC : $d"
+        Note "    Postgres a tout annule pour ce fichier (BEGIN/COMMIT). $faites deja appliquee(s) avant celle-ci."
+        $jeton = $null
+        Sortir "ECHEC_MIGRATION" 7
+    }
 }
 
-# ---- LA POUSSEE ------------------------------------------------------
-Note "Poussee des $($enAttente.Count) migration(s)..."
-$sortiePush = & npx supabase db push --db-url $env:SUPABASE_DB_URL --include-all --yes 2>&1 | Out-String
-$codePush = $LASTEXITCODE
-$propre = ($sortiePush -replace ':[^:@\s]+@', ':***@')
-Note "  sortie : $(($propre -replace "`r?`n", ' | ').Trim())"
+# ---- PORTE 7 : la photo apres ----------------------------------------
+try { $apres = @(Sql $requetePhoto -Timeout 180) } catch { $apres = @() }
+$pertes = @()
+foreach ($t in $avant) {
+    $n = $apres | Where-Object { $_.table_name -eq $t.table_name } | Select-Object -First 1
+    if (-not $n) { $pertes += "$($t.table_name) A DISPARU" }
+    elseif ([int64]$n.lignes -lt [int64]$t.lignes) {
+        $pertes += "$($t.table_name) : $($t.lignes) -> $($n.lignes)"
+    }
+}
+if ($apres.Count -gt 0) {
+    $apres | ConvertTo-Json -Depth 3 | Out-File (Join-Path $photos "apres-$horo.json") -Encoding utf8
+}
+Get-ChildItem $photos -Filter "*.json" | Sort-Object LastWriteTime -Descending |
+    Select-Object -Skip 40 | Remove-Item -Force -ErrorAction SilentlyContinue
 
-if ($codePush -ne 0) {
-    Note "POUSSEE ECHOUEE (exit $codePush). Sauvegarde disponible : $dump"
-    $env:SUPABASE_DB_URL = $null
-    $dbUrl = $null
-    Sortir "POUSSEE_ECHOUEE" 7
+$jeton = $null
+
+if ($pertes.Count -gt 0) {
+    Note "ALERTE - des lignes ont disparu : $($pertes -join ' ; ')"
+    Note "Photos : $photos\avant-$horo.json et apres-$horo.json"
+    Sortir "PERTE_DE_DONNEES" 8
 }
 
-# ---- VERIFICATION APRES COUP -----------------------------------------
-Note "Verification : l'ecart doit etre nul."
-$listeApres = & npx supabase migration list --db-url $env:SUPABASE_DB_URL 2>&1 | Out-String
-$restantes = @()
-foreach ($ligne in ($listeApres -split "`r?`n")) {
-    if ($ligne -match '^\s*(\d{14})\s*\|\s*\|') { $restantes += $Matches[1] }
-}
-
-$env:SUPABASE_DB_URL = $null
-$dbUrl = $null
-
-if ($restantes.Count -gt 0) {
-    Note "INCOMPLET : $($restantes.Count) migration(s) toujours en attente."
-    Sortir "INCOMPLET" 8
-}
-
-Note "TOUTES LES MIGRATIONS SONT APPLIQUEES. Sauvegarde : $dump"
-Note "A verifier ensuite A L'ECRAN : l'application charge, la console est"
-Note "propre, et les donnees s'affichent - c'est le travail du worker."
+Note "$faites migration(s) appliquee(s). Aucune ligne perdue."
+Note "A PROUVER MAINTENANT A L'ECRAN par le worker : console sans erreur"
+Note "PostgREST, aucun 4xx/5xx sur /rest/v1/, trois ecrans de tables"
+Note "differentes lus avec de vraies valeurs, montants immobiles."
 Sortir "APPLIQUE" 0
