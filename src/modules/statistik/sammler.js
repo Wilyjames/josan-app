@@ -289,7 +289,9 @@ export function kostenAusUnterkunft(unterkunft = {}, { bisMonat = null,
     const vertraege = (unterkunftVertraege || []).filter((v) => v && v.unterkunftId === u.id);
     // Les mois de vie : le regard legacy (vertragsBeginn/Belegungen/Zahlungen)
     // UNION les mois couverts par un Vertrag de la clé sœur (Konzept 07.08).
-    const monate = new Set(unterkunftMonate(u, bisMonat));
+    // n°253 : les mois de vie se bornaient au `vertragsEnde` de la FICHE
+    // pendant que la ligne suivante chiffrait au CONTRAT. Même autorité.
+    const monate = new Set(unterkunftMonate(u, bisMonat, vertraege));
     for (const v of vertraege)
       for (const mm of monateImBereich(v.von, v.bis, bisMonat)) monate.add(mm);
     for (const monat of [...monate].sort()) {

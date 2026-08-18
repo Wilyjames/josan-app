@@ -111,6 +111,51 @@ export function maUnterkunftAm(unterkuenfte, maIdOderName, datum) {
 //
 //  Le loyer d'une maison à une date a donc UN SEUL point de lecture.
 // ============================================================
+// ============================================================
+//  18.08 · DÉFAUT n°253 — LE CONTRAT D'UNE UNTERKUNFT AVAIT DEUX AUTORITÉS.
+//
+//  Le n°100 a tranché le MONTANT : « der Vertrag macht den Preis ». Il a
+//  laissé le TERME derrière lui. Depuis, le même fait — « jusqu'à quand
+//  cette maison est-elle engagée ? » — se lisait à deux endroits :
+//
+//    · la collection `vertraege` (v.bis)   → le KPI « Verträge: Frist im
+//      Blick », les rappels de la cloche, la deadline de résiliation ;
+//    · le champ de la FICHE (u.vertragsEnde) → `monatsKostenAm`, `monateVon`
+//      (donc le Soll de chaque mois), `unterkunftImpakt`, `verschwendung`.
+//
+//  Mesuré à l'écran le 18.08 sans rien écrire : le KPI annonçait `0` pendant
+//  que le panneau, quinze centimètres plus bas, écrivait « P-TEST51-FRIST-NAH:
+//  Vertrag endet in 28 Tagen (2026-09-15) », et que les QUATRE fiches
+//  portaient chacune son « 📄 Vertrag <von> → <bis> ». Puis, contrat réel
+//  créé par l'écran sur P-TEST49 (2026-08-18 → 2026-09-30) : la MÊME carte
+//  affichait « 1,00 €/MONAT » (venu du contrat) au-dessus de « 📄 Vertrag
+//  2027-02-01 → 2027-03-31 » (venu de la fiche). Un loyer et une période
+//  qui ne parlent pas du même engagement, sur la même carte.
+//
+//  DÉCISION (ordre 2 — la convention que l'application s'est déjà donnée) :
+//  UN fait, UNE autorité. Le Vertrag fait foi ; `u.vertragsEnde` devient le
+//  repli legacy, exactement comme `u.kostenMonat` depuis le n°100. Motifs
+//  déjà inscrits dans le produit : l'onglet 📄 déclare lui-même que le
+//  contrat « macht das Soll des Monats » et que sa Kündigungsfrist calcule
+//  la deadline ; et `repository.planErzeugen` fabriquait DÉJÀ un proxy
+//  `{ vertragsEnde: v.bis }` pour faire lire le contrat à `monateVon`.
+//
+//  `bis` vide = « offen » : un contrat sans terme n'en invente pas un.
+// ============================================================
+/** L'autorité UNIQUE du terme : d'où sort la fin d'engagement, et laquelle.
+ *  `quelle: "vertrag"` quand la collection répond, `"fiche"` pour le repli. */
+export function vertragsEndeAm(u, vertraege = null, datum = new Date()) {
+  const eigene = (vertraege || []).filter((v) => v && v.unterkunftId === (u && u.id)
+    && clean(v.status) !== "Beendet");
+  if (eigene.length) {
+    // celui qui couvre le jour ; sinon l'engagement le plus récent.
+    const v = vertragAktivAm(eigene, u && u.id, datum)
+      || eigene.sort((a, b) => String(b.von || "").localeCompare(String(a.von || "")))[0];
+    return { ende: tag(v && v.bis) || null, quelle: "vertrag" };
+  }
+  return { ende: tag(u && u.vertragsEnde) || null, quelle: "fiche" };
+}
+
 export function monatsKostenAm(u, vertraege = null, datum = new Date()) {
   const v = vertragAktivAm(vertraege || [], u && u.id, datum);
   if (v) return R2((+v.betrag || 0) + (+v.nebenkosten || 0));
@@ -127,8 +172,9 @@ export function monatsKostenAm(u, vertraege = null, datum = new Date()) {
   const mois = tag(datum).slice(0, 7);
   const ab = aktivAb(u);
   if (ab && mois < ab) return 0;
-  const ende = u && u.vertragsEnde ? String(u.vertragsEnde).slice(0, 7) : null;
-  if (ende && mois > ende) return 0;
+  // n°253 : le TERME vient de la même autorité que le montant.
+  const ende = vertragsEndeAm(u, vertraege, datum).ende;
+  if (ende && mois > ende.slice(0, 7)) return 0;
   return R2(+(u && u.kostenMonat) || 0);   // repli legacy — compat sans perte
 }
 
@@ -207,15 +253,20 @@ export function verschwendung(unterkuenfte, { datum = new Date(), baustellenAkti
         kostenMonat: kosten,
         text: `${u.name}: nutzlos — leer und ohne aktive Baustelle (${euro(kosten)}/Monat)` });
     // ④ CONTRAT QUI EXPIRE : décider avant l'échéance, pas après.
-    if (u.vertragsEnde) {
-      const rest = Math.round((new Date(u.vertragsEnde + "T00:00:00") - new Date(heute + "T00:00:00")) / 86400000);
+    // n°253 : le terme sort de l'autorité unique. Quand c'est la COLLECTION
+    // qui répond, `vertragsAlarm` (Übersicht) dit déjà l'échéance — on ne la
+    // répète pas ici, sinon le même contrat s'annonce deux fois dans le même
+    // panneau. Ce bloc reste la voix des maisons SANS contrat saisi.
+    const term = vertragsEndeAm(u, vertraege, heute);
+    if (term.ende && term.quelle === "fiche") {
+      const rest = Math.round((new Date(term.ende + "T00:00:00") - new Date(heute + "T00:00:00")) / 86400000);
       if (rest >= 0 && rest <= warnTage)
         funde.push({ typ: "vertrag_endet", unterkunftId: u.id, name: u.name,
-          vertragsEnde: u.vertragsEnde, tage: rest,
-          text: `${u.name}: Vertrag endet in ${rest} Tagen (${u.vertragsEnde})` });
+          vertragsEnde: term.ende, tage: rest,
+          text: `${u.name}: Vertrag endet in ${rest} Tagen (${term.ende})` });
       else if (rest < 0 && (kosten > 0 || belegt > 0))
         funde.push({ typ: "vertrag_abgelaufen", unterkunftId: u.id, name: u.name,
-          vertragsEnde: u.vertragsEnde, text: `${u.name}: Vertrag ist am ${u.vertragsEnde} abgelaufen` });
+          vertragsEnde: term.ende, text: `${u.name}: Vertrag ist am ${term.ende} abgelaufen` });
     }
   }
   return funde;
@@ -284,10 +335,13 @@ export function aktivAb(u) {
 
 /** Les mois de vie du logement, du début jusqu'à `bisMonat` (ou au terme
  *  du contrat si plus tôt). */
-export function monateVon(u, bisMonat) {
+export function monateVon(u, bisMonat, vertraege = null) {
   const ab = aktivAb(u);
   if (!ab || !bisMonat) return [];
-  const ende = u && u.vertragsEnde ? String(u.vertragsEnde).slice(0, 7) : null;
+  // n°253 : même autorité que le montant. `planErzeugen` passe déjà un proxy
+  // porteur du `bis` du contrat — il tombe sur le repli et ne change pas.
+  const e = vertragsEndeAm(u, vertraege, `${bisMonat}-15`).ende;
+  const ende = e ? e.slice(0, 7) : null;
   const stop = ende && ende < bisMonat ? ende : bisMonat;
   const out = [];
   let [j, m] = ab.split("-").map(Number);
@@ -306,8 +360,16 @@ export function monateVon(u, bisMonat) {
  *  le promet mot pour mot (« Sein Betrag macht das Soll des Monats »), et
  *  `kostenMonat` n'est plus renseignable après la création de la maison. */
 export function zahlungsStand(u, bisMonat, zahlungen = null, vertraege = null) {
-  const soll = monatsKostenAm(u, vertraege, bisMonat ? `${bisMonat}-15` : new Date());
-  if (!soll) return { zeilen: [], summeOffen: 0 };
+  // n°253 — LE TAUX D'UN SEUL MOIS GOUVERNAIT TOUS LES AUTRES. L'attendu se
+  // sondait une fois, au 15 du DERNIER mois demandé, et ce chiffre servait
+  // pour chaque ligne. Tant que le loyer ne bougeait jamais, cela passait.
+  // Dès que le terme fait foi (ci-dessus), un contrat fini en septembre rend
+  // 0 € au sondage de décembre — et TOUTE la dette d'août et septembre
+  // disparaissait de l'écran. Une dette ne s'efface pas parce qu'on la
+  // regarde plus tard. Chaque mois porte donc son propre Soll, par la même
+  // porte que le Statistiker (`sollKostenMonat`), et un mois sans loyer ne
+  // fait toujours pas de ligne.
+  if (!bisMonat) return { zeilen: [], summeOffen: 0 };
   const je = new Map();
   // AUDIT G05 — LES PAIEMENTS ONT DÉMÉNAGÉ, PAS LE COMPTEUR D'IMPAYÉS.
   // Le §5D range les Zahlungen dans leur PROPRE clé, avec betragSoll /
@@ -329,11 +391,14 @@ export function zahlungsStand(u, bisMonat, zahlungen = null, vertraege = null) {
     if (!z.monat || neueMonate.has(z.monat)) continue;
     je.set(z.monat, Math.round(((je.get(z.monat) || 0) + (+z.betrag || 0)) * 100) / 100);
   }
-  const zeilen = monateVon(u, bisMonat).map((monat) => {
-    const ist = je.get(monat) || 0;
-    return { monat, soll, ist,
-      status: ist >= soll ? "bezahlt" : ist > 0 ? "teilweise" : "offen" };
-  });
+  const zeilen = monateVon(u, bisMonat, vertraege)
+    .map((monat) => ({ monat, soll: sollKostenMonat(u, vertraege, monat) }))
+    .filter((z) => z.soll > 0)                 // un mois sans loyer ne se réclame pas
+    .map(({ monat, soll }) => {
+      const ist = je.get(monat) || 0;
+      return { monat, soll, ist,
+        status: ist >= soll ? "bezahlt" : ist > 0 ? "teilweise" : "offen" };
+    });
   const summeOffen = Math.round(zeilen.reduce((s, z) => s + Math.max(0, z.soll - z.ist), 0) * 100) / 100;
   return { zeilen, summeOffen };
 }
@@ -357,9 +422,10 @@ export function unterkunftImpakt(unterkuenfte = [], datumIso, zuordnungen = null
   const auslaufend = [], abgelaufen = [];
   for (const u of unterkuenfte || []) {
     const miete = monatsKostenAm(u, vertraege, heute);   // n°100 : le contrat fait foi
-    const abg = u.vertragsEnde && String(u.vertragsEnde).slice(0, 10) < heute;
+    const term = vertragsEndeAm(u, vertraege, heute);    // n°253 : et son terme aussi
+    const abg = term.ende && term.ende < heute;
     if (abg) {
-      abgelaufen.push({ id: u.id, name: u.name, ende: u.vertragsEnde, miete });
+      abgelaufen.push({ id: u.id, name: u.name, ende: term.ende, miete });
       continue; // un contrat fini ne coûte plus — mais il se signale
     }
     gesamtMiete += miete;
@@ -368,8 +434,8 @@ export function unterkunftImpakt(unterkuenfte = [], datumIso, zuordnungen = null
     const belegt = koepfeAm(u, heute, zuordnungen);
     koepfe += belegt;
     if (miete > 0 && belegt === 0) leerKosten += miete;
-    if (u.vertragsEnde) {
-      const rest = Math.round((new Date(String(u.vertragsEnde).slice(0, 10) + "T00:00:00")
+    if (term.ende) {
+      const rest = Math.round((new Date(term.ende + "T00:00:00")
         - new Date(heute + "T00:00:00")) / 86400000);
       if (rest >= 0 && rest <= 60) auslaufend.push({ id: u.id, name: u.name, tage: rest, miete });
     }
