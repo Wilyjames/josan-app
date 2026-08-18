@@ -74,8 +74,9 @@ nommés sont corrigés/re-mesurés, les réserves sont écrites avec leur motif.
 | 50 | **JOUÉ** (PASS-JOUÉ sur 5 clauses : deux Nachweise · deux exports · deux comptes d'heures · le congé ne compte qu'une fois DANS le Nachweis · rien ne se mélange) — **fermeture suspendue au n°235** | n235 ⏳ | le congé compte bien une fois dans le Nachweis, mais l'Urlaub-Verwaltung consomme 5 jours quand le Nachweis n'en reconnaît que 2 — 3 jours déclassés en `Krank` restent débités du solde |
 | 51 | **CLOS** (PASS-JOUÉ) | n236 ✔ | la libération du point contesté ne libérait rien : la clôture ne l'entendait pas |
 | 52 | **CLOS** (PASS-JOUÉ) | n237 ✔ | un Abzug refusé n'arrivait jamais jusqu'à l'homme dont on parlait de couper le salaire |
-| 53 | **JOUÉ** (PASS-JOUÉ sur 4 clauses : récapitulatif du mois · export DATEV séparé bureau/chantier · réouverture et sa trace · ce qui reste modifiable) — **fermeture suspendue au n°239** | n238 ✔, n239 ⏳ | le verrou : la Präsenz-Kontrolle d'un mois clos se retourne **sans motif, sans contrôle de profil et sans nom** — la règle §5.2 existe, une seule porte l'appelle |
-| 54..100 | *non entamés* | | |
+| 53 | **CLOS** (PASS-JOUÉ sur les 5 clauses) — les trois défauts nommés par la clause du verrou et par ses RETESTs sont corrigés, déployés et re-mesurés | n238 ✔, n239 ✔, n240 ✔, n241 ✔ | le verrou tient aux cinq portes ; la photo du mois retient enfin le versé ; et deux portes d'export ne partagent plus un nom |
+| 54 | **CLOS** (PASS-JOUÉ, **zéro défaut**) — cycle complet joué de bout en bout : dépôt → contrôle → arbitrage → approbation **et** refus motivé → paiement ; chaque notification, chaque trace et le compte du Mitarbeiter mesurés aux deux bouts | *aucun* | l'arbitrage garde **les deux** montants (proposé 8,62 € / libéré 7,00 €) et porte l'écart **et son motif** jusqu'à l'homme ; une question de lignage reste ouverte (voir DATA-LINEAGE) — non un défaut |
+| 55..100 | *non entamés* | | |
 
 **CE QUE CETTE TABLE A TROUVÉ.** La campagne se croyait au TEST 43. Elle est en
 réalité au **TEST 15** : deux TESTs ont été dépassés sans que leur dernière
@@ -14185,3 +14186,249 @@ lui, ne casse rien.
 > devant son écran, deviennent une seule vérité arbitraire dès qu'elles partagent
 > un nom. **La question à poser devant toute porte d'export : si quelqu'un clique
 > les deux, que reste-t-il ?**
+
+---
+
+# TEST 54 — DEMANDE DE CARBURANT : CYCLE COMPLET — **CLOS** (18.08, worker 13)
+
+> **Wortlaut du TEST (verbatim, `docs/TEST-ULTIME-COMPLET.md` l. 837)**
+> « Dépôt → contrôle → arbitrage → approbation / refus avec motif → paiement.
+> Vérifie chaque notification, chaque trace, et le compte du Mitarbeiter. »
+
+Chunk servi `index-Bwz-hTro.js`, lu au `script[src]` **avant** le premier geste.
+Aucun code touché ce tick. Profil **Geschäftsführung** (Disposition) +
+**MITARBEITER-ANSICHT `T14-MA-B`**. Corrélation `P-K54-20260818-001`.
+
+## Sol au boot
+
+`Leitstand` → **ANFRAGEN — FREIGABE (0 offen)** · `6,98 € bisher diesen Monat` ·
+`12,02 € hochgerechnet` · bandeau `🚨 1 Tankbeleg(e) FEHLEN … T4-MA-STORNO` ·
+barre latérale `Kraftstoff` **sans badge**.
+`T14-MA-B` → cloche **10** · `MEIN KRAFTSTOFF-KONTO` **0,00 €** ·
+« Noch keine Kraftstoff-Anfrage ».
+
+## Étape 1 — DÉPÔT
+
+Deux demandes déposées par le Mitarbeiter lui-même, dans son propre écran
+(`Anträge → ⛽ Kraftstoff → + Neue Anfrage`), assistant en **5 pas**
+(SCHICHT · START · UMWEGE · FAHRZEUG · SENDEN).
+
+**A — liée à une Schicht.** Seules les Schichten **confirmées** sont proposées
+(Do 20.08 `P-TEST17-STORNO`, So 23.08 `P-TEST48-ZUSCHLAG`) ; la Schicht
+**storniert** du Mi 19.08 n'est pas offerte. Umweg saisi avec sa justification
+(« Adresse UND Begründung » exigées) : `Industriestr. 40, 68169 Mannheim —
+P-K54 Material fuer die Baustelle im Lager abgeholt`. Véhicule **libre**
+(clause 120) : `Auto · DA-AB 1100 · 8 l/100 km` ; les véhicules à TÜV périmé
+sont marqués `⛔ TÜV abgelaufen — bitte melden`. Hin & zurück.
+→ **≈ 53,9 km** (43,6 sans l'Umweg : le détour **change le trajet**),
+**Vorschlag 8,62 €**. Arithmétique vérifiée : 53,9 × 8/100 × 2,00 €/l = 8,62 €.
+Déposée à **03:52**, statut `EINGEREICHT`.
+
+**B — Besonderheit (hors Schicht).** `GRUND DER BESONDERHEIT (PFLICHT)` rempli,
+**Startadresse offerte aussi dans ce mode** (clause 118) ; véhicule **Bus**
+`DA-AB 3900 · 12 l/100 km` — le Bus a bien sa propre consommation, distincte des
+8 l/100 de l'Auto ; `Nur Hinfahrt`. → **≈ 24 km**, **Vorschlag 5,76 €**
+(24 × 12/100 × 2,00 = 5,76 ✓ — avec le taux Auto on aurait lu 3,84 €).
+Déposée à **04:02**.
+
+### Clause n°76 — l'adresse doit être GENAU, aux DEUX bouts : **tenue**
+
+Sonde jouée **avant** de remplir quoi que ce soit. L'adresse de destination
+arrive **pré-remplie avec le NOM du chantier** (`P-TEST17-STORNO`) — ni rue ni
+ville. Les deux gardes se sont déclenchées, l'une après l'autre :
+
+| geste | réponse de l'écran | pas |
+|---|---|---|
+| `Weiter ›` avec départ vide | **« Startadresse angeben »** | reste au pas 2 |
+| départ rempli, arrivée = `P-TEST17-STORNO` | **« Ziel-Adresse muss genau sein: Straße + Ort »** | reste au pas 2 |
+| les deux précises | `✓ ADRESSE GEPRÜFT` des deux côtés | passe au pas 3 |
+
+## Étape 2 — NOTIFICATION DU DÉPÔT, puis CONTRÔLE
+
+Barre latérale `Kraftstoff` : **sans badge → `1`**.
+Cloche de la Disposition : **« Neue Kraftstoff-Anfrage — T14-MA-B — 8,62 € ·
+4 Min. »**.
+
+> **LEÇON — j'ai failli écrire un faux défaut.** Au premier comptage la cloche
+> ne montrait *rien* de neuf : l'entrée la plus récente datait de « 2 Std. ».
+> Elle était là, **repliée** dans le groupe `3× Neue Kraftstoff-Anfrage ▸`.
+> Le piège connu (« déplier avant de compter ») ne se contente pas de fausser
+> un total : il fabrique une absence. J'ai déplié, et les trois lignes se sont
+> nommées une par une.
+
+**Contrôle.** `ANFRAGEN — FREIGABE (0 offen) → (1 offen)`. La fiche porte
+l'intégralité du trajet : départ, **l'Umweg AVEC sa justification**, arrivée,
+`… und zurück`, véhicule, `≈ 53,9 km`, `Vorschlag 8,62 €`, un champ
+`Freigegeben` **pré-rempli à la valeur proposée**, et les deux gestes
+`✓ Annehmen` / `✕ Ablehnen`.
+
+**Charnière amont→aval** — mêmes valeurs citées des deux côtés :
+`53,9 km` / `8,62 €` / Umweg + motif à l'écran du **Mitarbeiter** ==
+`53,9 km` / `8,62 €` / Umweg + motif au **Leitstand**.
+
+## Étape 3 — ARBITRAGE (le cœur du test)
+
+> Wortlaut : « sur proposition du tableau celui qui soccupe des tank fixe le
+> montant … on doit pouvoir voir le montant proposer par le tableau et le
+> montant freigegeben pour la transaction. »
+
+Montant libéré porté à **7,00 €** contre une proposition de **8,62 €**.
+L'écran nomme l'écart **avant** la décision :
+
+`⚠ Abweichung zum Vorschlag: -1,62 € — bitte unten begründen (für
+Teamleitung/GF/Administrator sichtbar).`
+
+et le libellé du champ **change de sens** selon qu'il y a écart ou non :
+`BEGRÜNDUNG DER ABWEICHUNG (PFLICHT …)` au lieu de `Bearbeitungs-Notiz`.
+
+**Le motif est réellement exigé** — sonde jouée, enregistreur de toasts armé
+**avant** le geste, désarmé dans le même tick :
+
+| geste | toast capturé | statut après |
+|---|---|---|
+| `✓ Annehmen & senden · 7,00 €`, motif **vide** | **« Bearbeitungs-Notiz ist Pflicht »** | **`EINGEREICHT`** — rien n'a bougé |
+| le même, motif rempli | `✓ Angenommen — 7,00 €` | `ANGENOMMEN` |
+
+Le bouton n'est pas `disabled` : la garde vit dans le geste
+(`LeitstandAnfragen.jsx#tuAnnehmen`) et **refuse en nommant ce qui manque**.
+
+## Étape 4 — APPROBATION, et ce que le mois en fait
+
+Statut `ANGENOMMEN`. **Les DEUX montants restent lisibles** — `Vorschlag 8,62 €`
+et `Freigegeben 7,00 €` — plus la trace `📝 P-K54 Arbitrage: Umweg Mannheim nur
+zur Haelfte betrieblich — freigegeben 7,00 statt 8,62 EUR`.
+
+Le tableau se met à jour **au même geste** (Wortlaut : « cela doit update
+completement le tableau de Kraftstoß et les kosten doivent s actualiser ») :
+
+| repère | avant | après |
+|---|---|---|
+| ANFRAGEN — FREIGABE | `1 offen` | `0 offen` |
+| bisher diesen Monat | `6,98 €` | **`13,98 €`** (= 6,98 + **7,00**, le montant *libéré*) |
+| hochgerechnet | `12,02 €` | `24,08 €` |
+| `🧾 Belege & Konten` | `1` | `2` |
+| bandeau Tankbeleg | `1 … T4-MA-STORNO` | `2 … T4-MA-STORNO, T14-MA-B` |
+
+## Étape 5 — CHAQUE NOTIFICATION
+
+Quatre destinataires, tous vérifiés **à l'écran** (pas seulement en magasin) :
+
+| destinataire | ce qu'il lit | âge |
+|---|---|---|
+| **le Mitarbeiter** (`ma:3r9br6e`) | « Kraftstoff freigegeben: 7,00 € — Gesendet: 7,00 €. **Abweichung zum Vorschlag (8,62 €): -1,62 € — Grund: P-K54 Arbitrage: …** Bitte Tankbeleg einreichen. » | `1 Min.` |
+| **Chefin** (`dispo:chefin`) | « Kraftstoff-Freigabe: 7,00 € — T14-MA-B — Vorschlag 8,62 € → freigegeben 7,00 €. » | `Jetzt` |
+| **Teamleiter** (`dispo:teamleiter`) | idem | `Jetzt` |
+| **Statistiker** (`dispo:statistiker`) | idem | `Jetzt` |
+
+Les **trois** surveillants du Wortlaut §1 sont là (c'est la liste rétablie par le
+n°109 — elle tient encore). Cloche du Mitarbeiter **10 → 11**.
+
+**Ce qui compte le plus ici** : l'écart n'est pas seulement *tracé* côté
+gestionnaire, il est **dit à l'homme dont c'est l'argent**, avec son motif, dans
+sa propre cloche. Un arbitrage muet aurait passé tous les autres contrôles.
+
+## Étape 6 — PAIEMENT et COMPTE DU MITARBEITER
+
+Écran du Mitarbeiter, même demande : `ANGENOMMEN` · `🧾 TANKBELEG FEHLT` ·
+`Vorschlag: 8,62 €` · `✓ Freigegeben: 7,00 €` · **`Gesendet: 7,00 €`** ·
+`🧾 Tankbeleg fehlt — bitte Foto + Betrag einreichen` · dépôt du Beleg +
+rattachement aux Baustellen + `💬 Nachrichten zum Tankbeleg (0)`.
+
+**`MEIN KRAFTSTOFF-KONTO` reste `0,00 €`** — et c'est **juste** : le compte porte
+la **différence** (argent envoyé − Tankbeleg), pas le versement. Tant qu'aucun
+Beleg n'est déposé, il n'y a pas de dette. Le paiement, lui, est nommé
+ailleurs — `Gesendet: 7,00 €` — et l'obligation qu'il crée est nommée deux fois
+(sur la fiche et dans le bandeau rouge du Leitstand).
+
+## Étape 7 — REFUS AVEC MOTIF
+
+Sur la demande **B** (Besonderheit, 5,76 €), même exigence, même preuve :
+
+| geste | toast capturé | statut après |
+|---|---|---|
+| `✕ Ablehnen`, motif **vide** | **« Ablehnungsgrund ist Pflicht »** | **`EINGEREICHT`** — rien n'a bougé |
+| le même, motif rempli | `✕ Anfrage abgelehnt — der Mitarbeiter wurde benachrichtigt` | `ABGELEHNT` |
+
+Le libellé du champ le dit d'avance : `ABLEHNUNGSGRUND (PFLICHT — **DER
+MITARBEITER SIEHT IHN**)`. Et il le voit :
+
+- **Leitstand** : `ABGELEHNT` · `Freigegeben —` · `✕ Ablehnungsgrund: P-K54-B
+  Ablehnung: Werkzeugabholung war nicht beauftragt — bitte vorher bei der
+  Einsatzleitung anmelden`
+- **cloche du Mitarbeiter** (**11 → 12**) : « Kraftstoff-Anfrage abgelehnt —
+  **Grund:** *le même texte, mot pour mot* » · `Jetzt`
+- **écran du Mitarbeiter** : la demande porte le motif en clair sous sa ligne
+
+**Un refus ne coûte rien** : `bisher diesen Monat` reste **`13,98 €`**,
+`Freigegeben —`, et `MEIN KRAFTSTOFF-KONTO` reste `0,00 €`.
+
+## Étape 8 — l'aval que le Wortlaut réclame nommément
+
+`Kraftstoff → 📊 Auswertung (Wochen-Tabelle)` :
+
+`Do · T14-MA-B · Hauptstr. 12, 67059 Ludwigshafen **+1 UMWEG(E)** ·
+Bahnhofstr. 5, 67346 Speyer · **53,9** ⛽ AUS ANFRAGE · 4.3 · **7,00 €**`
+`Summe (Hin & Rück) 53.9 · 4.3 · 7,00 €`
+
+L'en-tête énonce la règle appliquée : « GENEHMIGTE ANFRAGEN überschreiben ihre
+Zeile: km inkl. Umwege, echter Start & Ziel, Kosten = **freigegebener** Betrag ».
+Les trois sont vérifiées : km **avec** le détour (53,9), **vraies** adresses, et
+le coût est bien le montant **libéré** (7,00 €) — **pas** la proposition
+(8,62 €). Litres 53,9 × 8/100 = 4,3 ✓.
+
+**Charnière aval citée** : Leitstand `freigegeben 7,00 €` == Auswertung
+`KOSTEN 7,00 €`.
+
+## Ce que ce tick laisse ouvert, sans en faire un défaut
+
+Le récapitulatif « **PLAN DER WOCHE (LESEN) — NUR MITARBEITER MIT AUTO** » de la
+KW 34/2026 affiche `🚗 0 Einsätze mit Auto · ✓ 0 mit freigegebener Anfrage ·
+0,00 €`, alors qu'une demande **libérée à 7,00 €** existe pour le Do 20.08, qui
+est dans cette semaine. Ce n'est pas une contradiction : ce panneau se déclare
+lui-même « **Nur die Mitarbeiter mit Auto — nicht der ganze Plan** », et lit la
+colonne « mit Auto » de l'Einsatzplanung, que `T14-MA-B` ne porte pas ce jour-là.
+
+Mais deux faits différents répondent alors à la même question — *qui prend la
+voiture pour aller au chantier ?* — l'un dans le plan, l'autre dans la demande
+de carburant approuvée. Le Wortlaut demande « un recapitulatif de tout les
+mitarbeiter qui ont la voirture pour aller au schicht ». **Question de lignage
+ouverte, portée en DATA-LINEAGE**, à instruire au TEST 57 (adresses, kilomètres
+et véhicule) — je ne la tranche pas ici sans l'avoir mesurée des deux côtés.
+
+Deux broutilles, notées et non retenues comme défauts : la cloche du Mitarbeiter
+colle le motif à la phrase suivante sans ponctuation (« … 8,62 EUR Bitte
+Tankbeleg einreichen. ») ; et le profil `master` reçoit **trois** copies
+identiques de la Freigabe (une par canal de surveillance) — comportement
+antérieur, déjà visible sur les lignes du 14.08.
+
+## Invariants rendus
+
+| invariant | état |
+|---|---|
+| **MONEY** | `6,98 € → 13,98 €` = exactement le montant **libéré** (7,00 €), pas le proposé (8,62 €) ; le refus n'ajoute pas un centime ; sol de paie d'août **`88,00 € · −6,98 € · 81,02 €` intact** |
+| **STATUS** | `eingereicht → angenommen` et `eingereicht → abgelehnt` ; aucune transition sans son motif ; les deux essais à motif vide laissent le statut **inchangé** |
+| **IDENTITY** | la même demande porte le même Mitarbeiter, la même Schicht et le même véhicule au dépôt, au Leitstand, dans la cloche et dans la Wochen-Tabelle |
+| **SINGLE_SOURCE** | `betragFreigegeben` est l'autorité du coût : la Wochen-Tabelle et le cumul du mois lisent **7,00 €**, jamais 8,62 € |
+| **TIME** | hors périmètre de ce test (aucune heure déplacée) |
+
+## Sol rendu
+
+Les deux demandes `P-K54` restent en production (une `ANGENOMMEN` avec Tankbeleg
+dû, une `ABGELEHNT`) — enregistrées en TEST-DATA pour le nettoyage. Le mois de
+carburant passe de `6,98 €` à `13,98 €` : **c'est l'effet mesuré du test, pas un
+résidu**, et il est nommé partout où il apparaît.
+
+Captures (hors dépôt git, `%LOCALAPPDATA%\JosanMarathon\browser-output\`) :
+`t54-A1-depot-53-9km-vorschlag-8-62` · `t54-A2-cloche-dispo-neue-anfrage-8-62-4min` ·
+`t54-B1-arbitrage-vorschlag-8-62-freigegeben-7-00-abweichung` ·
+`t54-B2-angenommen-8-62-vs-7-00-monat-13-98` · `t54-B3-cloche-ma-7-00-abweichung-et-grund` ·
+`t54-B4-ma-konto-0-00-gesendet-7-00-tankbeleg-fehlt` ·
+`t54-C1-abgelehnt-avec-motif-monat-13-98-inchange` · `t54-C2-cloche-ma-abgelehnt-avec-grund` ·
+`t54-D1-auswertung-53-9km-aus-anfrage-kosten-7-00`.
+
+> **LEÇON.** Un arbitrage qui ne garde qu'un seul chiffre n'est pas un
+> arbitrage : c'est une décision qui efface sa question. Ici les deux montants
+> survivent côte à côte — sur les deux écrans, dans la notification, dans la
+> trace — et l'écart voyage avec **son motif** jusqu'à celui qu'il ampute.
+> **La question à poser devant toute décision qui change un montant : celui qui
+> perd la différence apprend-il pourquoi, et par quel écran ?**

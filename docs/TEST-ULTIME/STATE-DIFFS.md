@@ -483,3 +483,42 @@ seul endroit du fichier où l'argent retenu était nommé.
 > partagent un nom — et c'est l'ordre des clics qui tranche. **La question à
 > poser devant toute porte d'export : si quelqu'un clique les deux, que
 > reste-t-il ?**
+
+## TEST 54 — le cycle complet du carburant (18.08, chunk `index-Bwz-hTro.js`)
+
+**BEFORE** — Leitstand `ANFRAGEN — FREIGABE (0 offen)` · `bisher diesen Monat
+6,98 €` · `hochgerechnet 12,02 €` · `🧾 Belege & Konten 1` · bandeau `🚨 1
+Tankbeleg(e) FEHLEN … T4-MA-STORNO` · barre latérale `Kraftstoff` sans badge.
+`T14-MA-B` : cloche **10** · `MEIN KRAFTSTOFF-KONTO 0,00 €` · aucune demande.
+Paie d'août : `Summe 3 · 19:00 · 88,00 € · −6,98 € · 81,02 €`.
+
+**ACTION** — ① dépôt d'une demande liée à la Schicht `P-TEST17-STORNO`
+(Umweg Mannheim, Auto `DA-AB 1100`, 53,9 km, Vorschlag 8,62 €) ; ② approbation
+**à un montant différent** : `freigegeben 7,00 €`, motif obligatoire ;
+③ dépôt d'une seconde demande `Besonderheit` (Bus, 24 km, Vorschlag 5,76 €) ;
+④ **refus motivé** de celle-ci.
+
+**AFTER** — Leitstand `0 offen` · `bisher diesen Monat` **`13,98 €`** ·
+`hochgerechnet 24,08 €` · `🧾 Belege & Konten 2` · bandeau `🚨 2 Tankbeleg(e)
+FEHLEN … T4-MA-STORNO, T14-MA-B`. `T14-MA-B` : cloche **12** ·
+`MEIN KRAFTSTOFF-KONTO` **`0,00 €`** · une demande `ANGENOMMEN · 🧾 TANKBELEG
+FEHLT · Gesendet: 7,00 €` et une `ABGELEHNT · Freigegeben —`.
+Wochen-Tabelle : ligne neuve `Do · T14-MA-B · … +1 UMWEG(E) · 53,9 · 4.3 ·
+7,00 € ⛽ AUS ANFRAGE`.
+
+**EXPECTED_CHANGES** — file des demandes (+2, l'une approuvée l'autre refusée) ·
+cumul du mois **+7,00 €** (le *libéré*) · une obligation de Tankbeleg de plus ·
+4 notifications (1 MA + 3 surveillants) puis 1 de plus au refus · une ligne
+réécrite dans la Wochen-Tabelle. **Tous observés.**
+
+**UNEXPECTED_CHANGES** — **aucun.** Vérifiés immobiles : la paie d'août
+(`88,00 € · −6,98 € · 81,02 €`), le compte carburant du Mitarbeiter (`0,00 €`
+aux deux issues — il porte la *différence*, pas le versement), les deux demandes
+historiques de `T4-MA-STORNO` (`ANGENOMMEN 6,98 €` et `ABGELEHNT`), et le cumul
+du mois **après le refus** (`13,98 €`, pas un centime). 0 erreur console.
+
+**CONTRE-ÉPREUVES DE GARDE** (rien ne devait bouger, rien n'a bougé) : deux
+gestes de décision joués **motif vide** — `✓ Annehmen & senden` → toast
+« Bearbeitungs-Notiz ist Pflicht », statut resté `EINGEREICHT` ; `✕ Ablehnen` →
+toast « Ablehnungsgrund ist Pflicht », statut resté `EINGEREICHT`. Enregistreur
+de toasts armé **avant** chaque geste, désarmé dans le même tick.
