@@ -375,3 +375,48 @@ la Belegung — il ne lit aucun terme. L'inscrire « par sécurité » serait un
 
 `vertragsHinweis` est le seul nœud neuf ; ses consommateurs à ce jour : la colonne 🏠. Les
 deux écrans du module gardent leur propre arithmétique du reste en jours (file `P2`).
+
+
+---
+
+## n°255 — LE SEUIL DEVIENT UN NŒUD, ET IL A QUATRE CONSOMMATEURS
+
+Le n°254 laissait cette phrase : « les deux écrans du module gardent leur propre
+arithmétique du reste en jours (file `P2`) ». La file a été jouée : ce n'est pas
+l'arithmétique qui divergeait, c'est **l'autorité du seuil**. Le graphe gagne donc un
+nœud qui n'y était pas — non pas une fonction, mais un **fait réglable**.
+
+```
+state:unterkunft_regeln  (clé KV, Bereich « verwaltung » au sens phase M)
+   └─ écrit par : UnterkunftVertraege.jsx (⚙ REGELN → ✏ Regeln ändern → Speichern)
+        └─ garde : repository.js#_regeln.setzen  (refuse <= 0, trace `regeln_geaendert`)
+             └─ lu par : unterkunftRegelnRepository.lesen
+                  ├─ UnterkunftUebersicht#vertragsAlarm      (KPI « Frist im Blick »)
+                  ├─ UnterkunftUebersicht → verschwendung(warnTage)      (panneau FRISTEN)
+                  ├─ UnterkunftUebersicht → unterkunftImpakt(warnTage)   [n°255 — NEUF]
+                  ├─ UnterkunftUebersicht → auslastungsScore(regeln)     (warnAuslastung)
+                  ├─ UnterkunftUebersicht → verschwendung(warnAuslastung)[n°255 — NEUF]
+                  └─ legacy/App.jsx#PlanEdit (ukRegeln, l. 2218)
+                       ├─ hausStufeVon → maHausStatus(regeln)   (arête ancienne)
+                       └─ uhTitel → vertragsHinweis(warnTage)   [n°255 — NEUF, LE DÉFAUT]
+```
+
+**Ce que l'arête neuve change pour la campagne** : `ukRegeln` était déjà chargé dans
+`PlanEdit` (l. 2218, pour `hausStufeVon`) — **aucune requête, aucune source de données
+n'a été ajoutée au monolithe**, seul un argument. Mais le Wochenplan est désormais
+sensible à `state:unterkunft_regeln` par **deux** chemins au lieu d'un : toute migration
+de cette clé (phase M) a un consommateur de plus, et tout changement de règle invalide
+une preuve du Wochenplan.
+
+**Arêtes NON créées, volontairement** :
+· `unterkunftImpakt#auslaufend → écran` : **aucun écran ne la lit** (grep : zéro). Le
+  nœud existe, son arête sortante n'existe pas — c'est le sujet de la ligne `P3` neuve,
+  pas une arête à inventer.
+· `vertragsAlarm → colonne 🏠` : le KPI compte la COLLECTION des contrats, la colonne lit
+  l'autorité unique du n°253. Ils répondent à deux questions différentes ; les relier
+  ferait croire à une duplication qui n'existe pas.
+
+**Ce que le n°255 rend faux dans les preuves antérieures** : toute preuve écran qui citait
+un `Vertrag endet in N Tagen` l'a fait sous la règle `60`. La règle est un réglage de
+production : une preuve de ce type n'est valable que **fenêtre citée**. Les preuves du
+n°253 et du n°254 le sont (60), elles restent VALID.

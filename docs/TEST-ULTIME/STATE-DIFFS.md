@@ -944,3 +944,57 @@ armée AVANT le geste : **restée vide**, le bouton `Beenden` naît `disabled`).
 Amont et aval **identiques à A, chiffre par chiffre** : `2300,00 €` · KPI `0` ·
 `FRISTEN (8)` · 5 positions · `Summe KOSTEN 20308,36 €`.
 **0 erreur console · 3067/3067 `/rest/v1/` en `200`.**
+
+
+---
+
+## n°255 — A → B → (correctif) → B' → A' : UNE RÈGLE, DEUX ÉCRANS
+
+**Objet muté** : `state:unterkunft_regeln`, champ `vertragWarnTage`. **Aucun objet
+métier créé, aucun objet P-\* ajouté** — la seule écriture de production de ce tick est
+un réglage, fait et défait par la porte du produit (`⚙ REGELN → ✏ Regeln ändern →
+Speichern`, tracé `regeln_geaendert` par le dépôt).
+
+### BEFORE (A) — chunk `index-0WhD2wZH.js`, règle `60`
+
+| où | ce qui est écrit |
+|---|---|
+| Verträge ▸ ⚙ REGELN | `📏 Bedarf ab Entfernung: fern` · `📉 Warnung unterbelegt unter: 50 %` · `⏰ Vertragswarnung Tage vorher: 60` |
+| Übersicht — KPI | `KAPAZITÄT 1/14 · 13 frei` · `MIETE GESAMT 2300,00 €` · `LEERSTAND 2300,00 €` · `VERTRÄGE: FRIST IM BLICK 0` |
+| Übersicht — panneau | `FRISTEN (8)`, dont **une seule** ligne `VERTRAG ENDET` : `P-TEST51-FRIST-NAH: Vertrag endet in 28 Tagen (2026-09-15)` ; `UNTERBELEGT P-TEST51-TEILBELEGT: 1/4 belegt — 1000,00 € je Kopf · 750,00 €/Monat für 3 leere Plätze` |
+| Wochenplan ▸ Do 20.08 ▸ colonne 🏠 `T14-MA-B` | `🏠 P-TEST51-TEILBELEGT · Marktplatz 1, 67059 Ludwigshafen · Zeitraum: 2026-08-01 – 2026-12-31 · Baustelle: T12-D-APRES · Vertragsende: 2026-12-31 · ⚠ Unterkunft gehört zu einer anderen Baustelle` |
+| Wochenplan ▸ Planungsqualität | `Optimierbar 0/6` · `Unterkunft-Fälle 0` · `2× NICHT BEURTEILBAR` · `Plan/Ist 1/6 gemessen` |
+
+### ACTION — `vertragWarnTage : 60 → 140` (une seule frappe, un seul Speichern)
+
+### AFTER (B) — même chunk, avant tout correctif
+
+`EXPECTED_CHANGES` — l'Übersicht doit annoncer les termes désormais dans la fenêtre :
+✅ `FRISTEN (8) → (10)`, deux lignes neuves — `P-TEST51-LEER-OHNE-BAUSTELLE: Vertrag endet
+in 135 Tagen (2026-12-31)` et `P-TEST51-TEILBELEGT: Vertrag endet in 135 Tagen
+(2026-12-31)`. La ligne des 28 jours est inchangée.
+
+`UNEXPECTED_CHANGES` — **aucun**. `MIETE GESAMT 2300,00 €`, `LEERSTAND 2300,00 €`,
+`KAPAZITÄT 1/14`, `FRIST IM BLICK 0`, `UNTERBELEGT … 750,00 €/Monat` : immobiles.
+**Une fenêtre d'alerte ne déplace pas un euro** — MONEY tient.
+
+`CHANGE QUI AURAIT DÛ SE PRODUIRE ET NE S'EST PAS PRODUIT` — **c'est le défaut** : la
+colonne 🏠 de `T14-MA-B`, même maison, même jour, rend **exactement la même chaîne qu'en
+A**, sans `⚠ Vertrag endet in 135 Tagen`.
+
+### AFTER (B') — chunk `index-DXCfsFb7.js`, règle toujours `140`
+
+Colonne 🏠 : `… Vertragsende: 2026-12-31 · ⚠ Unterkunft gehört zu einer anderen Baustelle
+· **⚠ Vertrag endet in 135 Tagen**`. Amont `135` = aval `135`.
+Témoin voisin `T4-MA-STORNO` : `Adresse prüfen — Bedarf unklar`, inchangé.
+Übersicht : `FRISTEN (10)` et les deux lignes de 135 jours, inchangées par le correctif.
+Planungsqualité re-mesurée sur le nouveau chunk : `0/6` · `0` · `2×` — identiques.
+
+### RESTORE (A') — `vertragWarnTage : 140 → 60`
+
+Les deux écrans se taisent **ensemble** : Übersicht `FRISTEN (8)` avec la seule ligne des
+28 jours ; colonne 🏠 sans avertissement de terme, **identique au caractère près à A**.
+KPI `MIETE GESAMT 2300,00 €` · `LEERSTAND 2300,00 €` · `FRIST IM BLICK 0` ·
+`UNTERBELEGT … 1000,00 € je Kopf · 750,00 €/Monat`.
+Sol `Lohn-Monat Summe 3 · 19:00 · 88,00 €`.
+**0 erreur console · 0 réponse 4xx/5xx sur `/rest/v1/`** (189 requêtes au relevé final).

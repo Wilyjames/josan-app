@@ -1,43 +1,45 @@
 PROTOCOL=v6
 PHASE=P1 (TESTS 1..100)
 CURSOR=**TEST 59 — APERÇU EN TEMPS RÉEL** (`TEST-ULTIME-COMPLET.md` l. 883,
-  section « X. MATÉRIEL »). ⚠ La file RETEST porte **1 ligne `OPEN`** (la `P2`
-  « revalidation après le n°254 ») : le mode au prochain boot est **RETEST**.
-STATUS=✅ **TICK_CLOSED — RETEST P3 tranché ⇒ DÉFAUT n°254, corrigé, déployé, joué.**
-LAST_CLOSED=**n°254 — la colonne 🏠 de l'Einsatztabelle lisait encore la FICHE.**
-  ① **LA QUESTION DE LA FILE** : « la bulle passe par l'autorité, ou disparaît avec le
-  module ? » **Tranché : elle passe par l'autorité.** Ses deux objections sont tombées
-  par la mesure — la portée coûte UNE ligne (`PlanEdit` tenait déjà `useQuery`, et la clé
-  `["unterkunft","vertraege"]` est **celle du module** : même cache, pas de 2ᵉ source),
-  et une infobulle **se mesure** (`select.title` est du DOM ; la leçon n°149 dit qu'elle
-  ne suffit pas à INFORMER, pas qu'elle est immesurable).
-  ② **AUTORITÉ** : Wortlaut 06.08 « on doit savoir … **si c est abgelaufen** ». Famille
-  **(ii)**, balayage clos en un commit : hors module/tests, `vertragsEnde` n'était plus lu
-  que là (`MaUnterkunftPanel` n'affiche que la Belegung).
-  ③ **CE QUE ÇA COÛTAIT** : une maison dont le contrat finit dans **28 jours** ne disait
-  RIEN — sa fiche annonce `2026-12-31`, à 135 jours, hors fenêtre de 60. Faux négatif :
-  un homme logé sous un contrat qui n'existe plus.
-  ④ **DIFFÉRENTIEL A→B→C→A'** (Kasten `P-TEST17-STORNO`, Do 20.08, les 2 hommes) :
-  A `2026-12-31` sans alerte → **B identique au caractère près** (le repli tient) →
-  **C** contrat P-* contredisant la fiche ⇒ **`2026-09-15` + `⚠ Vertrag endet in 28 Tagen`**
-  → A' rendu. `Zeitraum` (la Belegung) n'a jamais bougé.
-  ⑤ **CHARNIÈRE AUX DEUX BOUTS** : amont FRISTEN `TEILBELEGT — endet in 28 Tagen
-  (2026-09-15)` = aval colonne 🏠 ; KPI `0→1→0`, `FRISTEN (8)→(9)→(8)`.
-  ⑥ **NON-DÉFAUT NOMMÉ** : `MIETE GESAMT 2300,00 €` immobile pendant que la carte passe à
-  `1,00 €` — mesuré 2× puis **expliqué** : le Soll se sonde au **15**, le contrat commence
-  le **18**. Aucune ligne de file ouverte.
-  ⑦ Sol `Summe 3 · 19:00 · 88,00 €` · **0 erreur console · 1478/1478 `/rest/v1/` en `200`**.
-  Banc `n254` **16/16** à deux étages, **rouge-avant 11/16 dont les 5 KETTE**.
-NEXT_DEFECT=n255 (nextN = 255)
-LAST_COMMIT=`135b6b5` — poussé sur origin/v2-socle
-LAST_BUILD=**index-0WhD2wZH.js** — Version ID `72f2568d-ac4f-458b-9094-3789dfc0fa62`
-AUTH_STATE=**AUTHENTIFIÉ** — onglet retrouvé sur disque, aucun bootstrap. Un seul timeout
-  Playwright du tick (`browser_take_screenshot`, rejoué OK) : jamais 3 → pas de drapeau.
-  ⚠ **MIGRATIONS NON VÉRIFIÉES (7ᵉ fois)** : `migration-supabase.ps1` de nouveau refusé par
-  la garde de permissions du worker (« This command requires approval »). Aucune autre route
-  vers la base tentée (contrat). **À DÉBLOQUER PAR WILFRID.**
-  ⚠ **TRAVAIL HUMAIN DANS L'ARBRE, NON TOUCHÉ** : `package.json`, `package-lock.json`,
-  `capacitor.config.json` — commit par chemins explicites.
+  section « X. MATÉRIEL »). ⚠ La file RETEST porte **2 lignes `OPEN`** (une `P2`
+  « revalidation après le n°255 », une `P3` « `auslaufend` n'est lu par aucun
+  écran ») : le mode au prochain boot est **RETEST**.
+STATUS=✅ **TICK_CLOSED — RETEST P2 joué ⇒ DÉFAUT n°255, corrigé, déployé, joué, rendu.**
+LAST_CLOSED=**RETEST P2 « revalidation après le n°254 » + n°255 — le seuil était réglable
+  à l'écran et écrit dans le code.**
+  ① **LES QUATRE ÉCRANS DEMANDÉS** : Wochen-Übersicht (`5 MA · 11 Wochen`, Σ h
+  `7:30/15:00/15:00/7:30/52:30`, `Σ Schichten KW34 = 4`) · Wochenbilanz KW34
+  (`4 SCHICHTEN · 30:00 · 5 OHNE LN`, §03 = 4×7:30 = 30:00, §07 = 5 lignes) ·
+  Planungsqualität (`Optimierbar 0/6` · `Unterkunft-Fälle 0` · `2× NICHT BEURTEILBAR`,
+  **avant ET après déploiement**) · semaine sans Unterkunft (3 lignes sans nom :
+  `value=""`, `disabled`, `title="Keine Unterkunft an diesem Tag"` — le repli vit).
+  ② **LA VÉRIFICATION DEMANDÉE A MORDU** : ce n'est pas l'arithmétique qui divergeait,
+  c'est **l'autorité du seuil**. `⚙ REGELN` promet « nirgends im Code fest verdrahtet » ;
+  la colonne 🏠 gardait `60` en dur. Règle `60 → 140` : l'Übersicht passe
+  `FRISTEN (8) → (10)` et dit `Vertrag endet in 135 Tagen` — **la colonne ne bouge pas
+  d'un caractère**. L'Einsatzplaner élargit la fenêtre, l'écran où il loge se tait.
+  ③ **FAMILLE (ii), 3 occurrences en un commit** : `uhTitel` (prouvée à l'écran),
+  `verschwendung` (`0.5` en dur vs `warnAuslastung`), `unterkunftImpakt` (`60` en dur,
+  invisible car `auslaufend` n'est lu par personne). **+1 trouvée par le banc** : le
+  défaut de paramètre ne rattrape que `undefined` — un `null` éteignait l'alerte.
+  ④ **A→B→B'→A'** : après correctif `⚠ Vertrag endet in 135 Tagen` des deux côtés
+  (**135 = 135**), puis règle rendue à `60` et les deux écrans se taisent ensemble.
+  Témoin voisin `T4-MA-STORNO` (`Adresse prüfen — Bedarf unklar`) immobile aux 4 états.
+  ⑤ **MONEY** : `MIETE GESAMT 2300,00 €` · `LEERSTAND 2300,00 €` · `750,00 €/Monat für 3
+  leere Plätze` identiques en A, B, B', A' — une fenêtre d'alerte ne déplace pas un euro.
+  ⑥ Sol `Summe 3 · 19:00 · 88,00 €` · **0 erreur console · 0 4xx/5xx sur `/rest/v1/`**.
+  Banc `n255` **15/15** à deux étages, **rouge-avant 7/15 dont 3 des 5 KETTE**.
+NEXT_DEFECT=n256 (nextN = 256)
+LAST_COMMIT=`(ce tick)` — voir git log
+LAST_BUILD=**index-DXCfsFb7.js** — Version ID `07e4002b-d0f9-4a7a-95f3-4977a4d1f10f`
+AUTH_STATE=**AUTHENTIFIÉ** — onglet retrouvé, aucun bootstrap. 2 timeouts Playwright et
+  1 transport drop, **jamais consécutifs, chaque geste ayant abouti** → pas de drapeau.
+  ⚠ **MIGRATIONS NON VÉRIFIÉES (8ᵉ fois) — DIAGNOSTIC ENFIN PRÉCIS** : la commande du
+  contrat (`scripts\marathon\...`, antislashs) est **mangée par bash** et devient
+  `scriptsmarathonmigration-supabase.ps1` (erreur PowerShell « fichier inexistant ») ;
+  la même commande en chemin absolu à barres obliques est **refusée par la garde de
+  permissions** (« This command requires approval »). Aucune autre route tentée (contrat).
+  **À DÉBLOQUER PAR WILFRID** : autoriser `powershell.exe … migration-supabase.ps1`.
 OPEN_RESERVES=TEST 8 · 10 · 11 · 12 · 15 · 16 (semis P-* à faire) · 23 · 24 · 46
   · n°240 · n°242 · TEST 56 porte ③ · n°245 · TEST 57 (a)(b) · n°247 (a)(b)(c)
   · TEST 58 (a)(b) · n°249 · n°250 `wiederherstellen` sans bouton à son nom
@@ -45,14 +47,15 @@ OPEN_RESERVES=TEST 8 · 10 · 11 · 12 · 15 · 16 (semis P-* à faire) · 23 ·
   · `heuteMonat` RESERVE(écran) · limite mensuelle Kraftstoff RESERVE(écran)
   · refus de `schichtTor` non observable depuis un écran (profondeur de défense)
 REOPENED_CHAINS=aucune (phase 2 non entamée) · REOPENED_AXES=aucun (phase 3)
-OPEN_RETESTS=**1 ligne** — `P2` **revalidation après le n°254** : un `useQuery` de plus dans
-  `PlanEdit` (le plus gros composant), façade `unterkunft/index.js` élargie de 3 exports, et
-  **deux copies volontaires** de l'arithmétique du reste en jours (`verschwendung` l. 269,
-  `unterkunftImpakt` l. 465) à vérifier non divergentes. À jouer : Wochen-Übersicht,
-  Wochenbilanz, panneau Planungsqualität, et une semaine SANS Unterkunft assignée.
-STALE_PASSES=aucun.
-FLAKY_BLOCKERS=aucun blocage. Re-mesuré ce tick : suite complète **6 fichiers rouges SOUS
-  CHARGE**, **tous verts rejoués isolément (94/94)** ; aucun ne touche l'Unterkunft. **Règle :
-  ne jamais déclarer défaut un échec de suite complète sans l'avoir rejoué isolément.**
-NEXT_ACTION=**RETEST P2 « revalidation après le n°254 »**, puis **TEST 59 — Aperçu en temps
-  réel** (`TEST-ULTIME-COMPLET.md` l. 883).
+OPEN_RETESTS=**2 lignes** — (a) `P2` **revalidation après le n°255** : `logic.js` change de
+  surface (`WARN_AUSLASTUNG` exporté, 2 signatures élargies) ; **à jouer** l'onglet
+  `🏠 Unterkünfte`, le bloc `💡 OPTIMIERUNG (7)` poste par poste, et surtout
+  **`warnAuslastung` réglé pour de bon** — la seule des 3 occurrences dont l'effet écran
+  n'a pas été joué. (b) `P3` **`auslaufend` n'est lu par aucun écran** : décision d'écran,
+  pas de banc — soit un écran l'affiche, soit elle disparaît.
+STALE_PASSES=aucun. Les preuves n°253/n°254 citent la fenêtre `60` : elles restent VALID.
+FLAKY_BLOCKERS=aucun blocage. **Un seul** fichier rouge sous charge ce tick
+  (`src/data/__tests__/planung.test.js`, un `vi.waitFor`), **18/18 rejoué isolément** ;
+  six au tick précédent, sans un octet de code changé entre les deux → artefact de banc.
+NEXT_ACTION=**RETEST P2 « revalidation après le n°255 »** (jouer `warnAuslastung` à
+  l'écran), puis la `P3`, puis **TEST 59 — Aperçu en temps réel** (l. 883).

@@ -190,3 +190,55 @@ loge un homme, et elle se taisait sur un contrat fini.
 (`verschwendung` l. 269, `unterkunftImpakt` l. 465). Elles ne sont pas une double autorité —
 elles lisent toutes deux `vertragsEndeAm` — mais elles sont une duplication de calcul, avec
 leurs bancs propres. Inscrite en file `P2` : vérifier qu'elles ne divergent pas.
+
+
+---
+
+## FENÊTRE D'ALERTE AVANT ÉCHÉANCE (`vertragWarnTage`) — et le seuil de sous-occupation
+
+Le n°254 fermait sur : « **deux copies subsistent VOLONTAIREMENT** … inscrite en file
+`P2` : vérifier qu'elles ne divergent pas. » Vérifié. **Elles divergeaient — pas par
+leur arithmétique, par l'autorité de leur seuil.** La lignée manquait un fait : le seuil
+lui-même en est un.
+
+**FAIT** : « à partir de combien de jours avant son terme un contrat doit-il être
+annoncé ? » — et son frère : « en dessous de quel taux une maison est-elle
+sous-occupée ? »
+
+**SOURCE AUTORITAIRE** : `state:unterkunft_regeln`, champs `vertragWarnTage` et
+`warnAuslastung`. C'est écrit dans le produit, deux fois : l'écran, au-dessus du réglage
+— « Die Schwellen des Moduls — einstellbar hier, **nirgends im Code fest verdrahtet** » ;
+le dépôt, dans son en-tête (`repository.js` l. 358) — « les seuils réglables, **rien codé
+en dur** ».
+
+**ÉCRIVAIN** : `UnterkunftVertraege.jsx` (⚙ REGELN) → `unterkunftRegelnRepository.setzen`,
+qui **garde** (`vertragWarnTage` doit être > 0 ; `warnAuslastung` dans ]0,1]) et **trace**
+(`regeln_geaendert`, `vorher`/`nachher` complets).
+
+**REPLI** : `REGELN_STANDARD`. Depuis le n°255 il ne recopie plus de nombre : il cite
+`VERTRAG_WARNUNG_TAGE` (60) et `WARN_AUSLASTUNG` (0,5), les deux seules écritures de ces
+valeurs dans le code. Les trois fonctions retombent sur ce même repli quand la règle
+arrive absente, nulle ou illisible — le défaut de paramètre JavaScript ne rattrapant que
+`undefined`, un `null` venu d'une règle jamais saisie éteignait l'alerte en silence.
+
+**CONSOMMATEURS** (tous par la règle, aucun par un littéral) :
+
+| consommateur | ce qu'il en fait | avant le n°255 |
+|---|---|---|
+| `UnterkunftUebersicht#vertragsAlarm` | KPI « Verträge: Frist im Blick » (la COLLECTION des contrats) | lisait déjà la règle ✅ |
+| `verschwendung` (panneau FRISTEN) | ligne `VERTRAG ENDET` des maisons **sans** contrat saisi | lisait `warnTage`, **mais 0,5 en dur** pour `unterbelegt` |
+| `unterkunftImpakt` | `auslaufend` / `abgelaufen` | **60 en dur** |
+| `auslastungsScore` | verdict `unterbelegt` / `optimal` | lisait déjà la règle ✅ |
+| `legacy/App.jsx#uhTitel` (colonne 🏠) | `⚠ Vertrag endet in N Tagen` | **60 en dur — LE DÉFAUT** |
+
+**PAS DE DOUBLE AUTORITÉ, ET C'EST MESURÉ** : `vertragsAlarm` (KPI) et `verschwendung`
+(panneau) répondent à **deux questions différentes** — l'un compte les contrats de la
+collection, l'autre parle des maisons dont seule la fiche porte un terme (décision du
+n°253 : ne pas annoncer deux fois le même contrat dans le même panneau). L'état A le
+montre : KPI `0` **et** panneau `Vertrag endet in 28 Tagen`, sans contradiction. Ce sont
+des ensembles complémentaires, pas deux calculs du même fait.
+
+**CE QUI RESTE OUVERT** : `unterkunftImpakt#auslaufend` est calculée et **lue par personne**
+(`grep auslaufend src/` hors module/tests ⇒ zéro). Le n°255 lui a ôté son seuil en dur —
+elle ne peut plus diverger en silence — mais la valeur reste morte. Ligne `P3` ouverte :
+soit un écran la lit, soit elle disparaît. C'est une décision d'écran, pas de banc.

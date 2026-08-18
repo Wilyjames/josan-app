@@ -16800,3 +16800,136 @@ existaient déjà et passent par `tt()`. Rien à traduire.
 **PASS-JOUE.** La question ouverte par le n°253 est tranchée, appliquée, prouvée aux deux
 bouts en production, et la production rendue à son état trouvé. Un seul objet P-* créé,
 beendet dans le même tick.
+
+---
+
+## RETEST P2 — « revalidation après le n°254 » ⇒ **DÉFAUT n°255**
+
+**Mode** RETEST · file `P2` · ouverte au tick du n°254 · **CLOSE ce tick**.
+Chunk mesuré `index-0WhD2wZH.js` (état trouvé), correctif déployé et re-mesuré sur
+`index-DXCfsFb7.js` — Version ID `07e4002b-d0f9-4a7a-95f3-4977a4d1f10f`, `script[src]`
+relu avant chaque geste.
+
+### ① CE QUE LA LIGNE DEMANDAIT, ET CE QUI A ÉTÉ JOUÉ
+
+La file demandait quatre écrans de `PlanEdit` (le `useQuery` de plus y change l'ordre des
+hooks) **et** une vérification : « `vertragsHinweis` est neuve mais `verschwendung` et
+`unterkunftImpakt` gardent LEUR arithmétique — vérifier qu'elles ne divergent pas ».
+
+| demandé | mesuré |
+|---|---|
+| **Wochen-Übersicht** | `Übersicht · 5 MA · 11 Wochen` ; Σ h par homme `7:30 / 15:00 / 15:00 / 7:30 / 52:30` ; `Σ Schichten` KW32 `2` · KW33 `1` · KW34 `4` · KW53 `2` · KW7 `2` · KW9 `1` · KW10 `1` = **13**, et 1+2+2+1+7 = **13** côté hommes : **TIME tient** |
+| **Wochenbilanz** (KW 34) | `7 BAUSTELLEN-TAGE · 4 SCHICHTEN · 30:00 NETTO-STUNDEN · 3 MITARBEITER · 5 OHNE LN · 0 DOPPEL` ; §03 `T14-MA-B 2/15:00`, `T14-MA-C 1/7:30`, `T4-MA-STORNO 1/7:30` = 4 × 7:30 = **30:00** ; §07 compte **5** lignes = le KPI `5 OHNE LN` ; §02 `100 SI 30:00 · 4×` |
+| **Planungsqualität** | `Optimierbar 0 / 6` · `6× FAHRZEUGANTEIL` · `6× KRAFTSTOFF` · `3× LOHN + ZUSCHLÄGE` · `3× UNTERKUNFT` · `Unterkunft-Fälle 0` · `2× NICHT BEURTEILBAR` · `Plan/Ist 1/6 gemessen` · `1/5 ACHSEN` · `Entfernungs-Matrix 23/23` — **les trois valeurs attendues au caractère près**, re-mesurées après déploiement |
+| **une semaine SANS Unterkunft** | Di 18.08, Kasten `T18-BAU-KRANK`, **trois lignes sans nom** : `select.value = ""`, `disabled = true`, `title = "Keine Unterkunft an diesem Tag"` — le repli **n'est pas mort**. Et la nuance mesurée : une ligne AVEC un nom mais sans logement ne dit pas cette phrase — `T4-MA-STORNO` porte `"Adresse prüfen — Bedarf unklar"`, le `stufeText` du Konzept §7 qui passe devant (App.jsx l. 3582) |
+| **les deux copies du seuil** | **elles divergeaient — voir ②** |
+
+Croisement des deux premiers écrans : Wochen-Übersicht `KW34 Σ Schichten 4` et
+`T14-MA-B 2 · 15:00` = Wochenbilanz `4 SCHICHTEN` et `T14-MA-B 2 · 15:00`. Deux écrans de
+`PlanEdit`, mêmes nombres.
+
+### ② LE DÉFAUT n°255 — LE SEUIL ÉTAIT RÉGLABLE À L'ÉCRAN ET ÉCRIT DANS LE CODE
+
+L'écran `Unterkunft ▸ Verträge ▸ ⚙ REGELN` porte, au-dessus du réglage, la phrase du
+produit lui-même : **« Die Schwellen des Moduls — einstellbar hier, nirgends im Code fest
+verdrahtet »** ; le dépôt la répète dans son en-tête (`repository.js` l. 358 : « les seuils
+réglables, rien codé en dur »). C'est l'autorité, et elle était fausse.
+
+**A** — `⏰ Vertragswarnung Tage vorher: 60`. Übersicht `FRISTEN (8)`, rien sur
+`P-TEST51-TEILBELEGT` (terme `2026-12-31`, **135 jours**). Colonne 🏠 de `T14-MA-B`,
+Do 20.08 : `… Vertragsende: 2026-12-31 · ⚠ Unterkunft gehört zu einer anderen Baustelle`
+— muette. **Les deux écrans sont d'accord.**
+
+**B** — la règle passée à **140** par la porte du produit (`✏ Regeln ändern` → `Speichern`).
+L'Übersicht **obéit aussitôt** : `FRISTEN (8) → (10)`, deux lignes neuves dont
+`P-TEST51-TEILBELEGT: Vertrag endet in 135 Tagen (2026-12-31)`. La colonne 🏠, **au même
+instant, sur la même maison** : `… Vertragsende: 2026-12-31` — **pas un caractère de plus**.
+
+Un fait, un jour, une maison, **deux réponses**. Le grave est le sens : l'Einsatzplaner
+élargit la fenêtre pour voir les échéances **plus tôt**, le module l'écoute, et l'écran où
+il loge réellement un homme continue de se taire. Wortlaut 06.08.2026 — « on doit savoir
+l impact des unterkunft pris, **si c est abgelaufen** ».
+
+### ③ FAMILLE (ii) — UNE VALEUR QUE CE CONSOMMATEUR NE LIT PAS
+
+`vertragWarnTage` est saisi, **validé par le dépôt**, affiché en clair, obéi par
+`vertragsAlarm` et `verschwendung` — et ignoré par le troisième consommateur.
+**Balayage, un seul commit, trois occurrences du même motif structurel** :
+
+1. `legacy/App.jsx` l. 3590 — `vertragsHinweis(u, ukVertraege, heute)` sans la règle.
+   **PROUVÉ À L'ÉCRAN.** Correctif : un argument (`ukRegeln` est chargé l. 2218 — aucune
+   source de plus).
+2. `unterkunft/logic.js` l. 240 — `quote < 0.5` dans `verschwendung` ignore
+   `warnAuslastung`, que `auslastungsScore` (l. 924) lit pourtant : deux verdicts
+   possibles pour « cette maison est-elle sous-occupée ? », sur le même écran.
+3. `unterkunft/logic.js` l. 468 — `rest <= 60` dans `unterkunftImpakt`. **La plus
+   dangereuse**, parce qu'invisible : `auslaufend` n'est lu par AUCUN écran aujourd'hui
+   (`grep auslaufend src/` hors module/tests ⇒ zéro). Elle diverge en silence jusqu'au
+   jour où on l'affiche.
+
+Et un quatrième, trouvé **par le banc, pas par l'œil** : le défaut de paramètre
+(`warnTage = VERTRAG_WARNUNG_TAGE`) ne rattrape que `undefined` — un `null` ou un `0`
+venu d'une règle jamais saisie serait passé tel quel et **aurait éteint l'alerte en
+silence**. Les trois fonctions ont désormais le **même** repli explicite.
+`REGELN_STANDARD` ne recopie plus les nombres : il cite `VERTRAG_WARNUNG_TAGE` et
+`WARN_AUSLASTUNG`.
+
+### ④ DIFFÉRENTIEL A → B → (correctif) → B' → A'
+
+**B'** (après déploiement, règle toujours à 140) — colonne 🏠 de `T14-MA-B` :
+`🏠 P-TEST51-TEILBELEGT · Marktplatz 1, 67059 Ludwigshafen · Zeitraum: 2026-08-01 –
+2026-12-31 · Baustelle: T12-D-APRES · Vertragsende: 2026-12-31 · ⚠ Unterkunft gehört zu
+einer anderen Baustelle · **⚠ Vertrag endet in 135 Tagen**`.
+
+**A'** (règle rendue à 60) — l'avertissement disparaît, **le reste identique au caractère
+près** ; Übersicht revenue à `FRISTEN (8)` avec la seule ligne `P-TEST51-FRIST-NAH:
+Vertrag endet in 28 Tagen (2026-09-15)`.
+
+**CHARNIÈRE AUX DEUX BOUTS** — amont panneau `Vertrag endet in 135 Tagen (2026-12-31)`
+= aval colonne `⚠ Vertrag endet in 135 Tagen`. **135 = 135.**
+
+**Témoin qui ne bouge pas** — `T4-MA-STORNO`, la ligne voisine qui passait déjà :
+`"Adresse prüfen — Bedarf unklar"` en A, en B, en B' et en A'.
+
+### ⑤ INVARIANTS
+
+**MONEY** — régler une **fenêtre d'alerte** ne déplace pas un euro : `MIETE GESAMT
+2300,00 €` et `LEERSTAND 2300,00 €` identiques en A, B, B' et A' ; `UNTERBELEGT
+P-TEST51-TEILBELEGT: 1/4 belegt — 1000,00 € je Kopf · 750,00 €/Monat für 3 leere Plätze`
+inchangé (la règle vaut 0,5 : le correctif ne change RIEN tant qu'on ne la change pas).
+**STATUS** — jamais « abgelaufen » d'un côté et « endet bald » de l'autre : balayé au banc
+sur 5 termes × 3 fenêtres.
+**Sol** — Lohn-Monat `Summe 3 · 19:00 · 88,00 € · – · 88,00 €`.
+**0 erreur console · 0 réponse 4xx/5xx sur `/rest/v1/`** (189 requêtes au relevé final).
+
+### ⑥ BANC
+
+`src/modules/unterkunft/__tests__/n255-die-schwelle-stand-im-code.test.js` — **15/15**,
+deux étages. **Rouge-avant 7/15** (`git stash` du seul correctif source, banc inchangé) :
+UNIT ⑤ repli, ⑥ `warnAuslastung`, ⑦ `unterkunftImpakt`, ⑧ replis à une seule écriture ;
+**KETTE AMONT ①, AVAL ①, AVAL ③** — **trois des cinq cas KETTE sont dans le rouge**.
+UNIT : le défaut lui-même (135 jours à 140 réglés), les bornes 135/134, le resserrement
+(28 j muet à 20), le passé qui ne se règle pas, les replis, les deux autres membres de la
+famille. KETTE : **amont le VRAI dépôt** — `unterkunftRegelnRepository.setzen/lesen`
+(seul le stockage est en mémoire) — la règle relue pilote les trois consommateurs, et sa
+garde refuse `0` ; **aval** la colonne et l'Übersicht tranchent ensemble sur 10 fenêtres ×
+2 maisons, `verschwendung` dit le même nombre de jours, `auslastungsScore` et
+`verschwendung` s'accordent sur 5 seuils, et **`statistik/sammler.js#kostenAusUnterkunft`**
+ne bouge pas d'un centime (MONEY).
+
+Suite complète : **7933/7934**, l'unique rouge (`src/data/__tests__/planung.test.js`, un
+`vi.waitFor`) **rejoué isolément 18/18** — flakiness sous charge déjà consignée, sans
+rapport avec l'Unterkunft. `eslint` propre sur les quatre fichiers touchés.
+
+### ⑦ I18N
+
+**Aucune chaîne nouvelle.** Le correctif ne fait que passer un nombre ; tous les libellés
+(`Vertrag endet in`, `Tagen`, `Vertragswarnung Tage vorher`) existaient et passent par
+`tt()`.
+
+### ⑧ VERDICT
+
+**PASS-JOUE** pour le RETEST P2 **et** pour le n°255. La question posée par la file —
+« ces copies divergent-elles ? » — a reçu sa réponse : **oui, et l'écran l'a montrée**.
+Aucun objet P-* créé ce tick ; la seule écriture de production est le réglage, rendu à sa
+valeur trouvée (`60`) dans le même tick.

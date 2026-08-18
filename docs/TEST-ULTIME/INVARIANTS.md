@@ -296,3 +296,40 @@ le mouvement de la seule maison touchée. Aucun euro n'a reparu ailleurs :
 `T12-D-APRES 1000,00 €`, `T12-A 6,98 €`, `LOHN 253,00 €`, `KRAFTSTOFF 13,98 €`,
 `Pauschal-Umlage 17541,38 €` et `Lohn-Monat 88,00 €` immobiles en A, B et A'.
 Retour exact en A' : `20308,36 €`.
+
+
+---
+
+## n°255 — MONEY et STATUS sous un réglage qui bouge
+
+**MONEY — une fenêtre d'alerte ne déplace pas un euro.** C'était l'hypothèse à abattre :
+le seuil traverse `verschwendung` et `unterkunftImpakt`, deux fonctions qui manipulent
+aussi des montants (`kostenMonat`, `leerKosten`, `je Kopf`). Mesuré en production sur
+quatre états successifs — A (règle 60), B (140), B' (140, après correctif), A' (60) :
+
+| grandeur | A | B | B' | A' |
+|---|---|---|---|---|
+| `MIETE GESAMT / MONAT` | `2300,00 €` | `2300,00 €` | `2300,00 €` | `2300,00 €` |
+| `LEERSTAND (BEZAHLT, UNBEWOHNT)` | `2300,00 €` | `2300,00 €` | `2300,00 €` | `2300,00 €` |
+| `UNTERBELEGT P-TEST51-TEILBELEGT` | `1000,00 € je Kopf · 750,00 €/Monat für 3 leere Plätze` | idem | idem | idem |
+| `KAPAZITÄT GESAMT` | `1/14 · 13 frei` | idem | idem | idem |
+| sol `Lohn-Monat` | `Summe 3 · 19:00 · 88,00 €` | — | — | `Summe 3 · 19:00 · 88,00 €` |
+
+Seul le **nombre de lignes d'avertissement** bouge : `FRISTEN (8) → (10) → (8)`.
+Au banc, la même chose prouvée en traversant un module voisin réel :
+`statistik/sammler.js#kostenAusUnterkunft` rend **le même total** que la fenêtre vaille
+60 ou 140 (banc `n255` AVAL ④), et ce total n'est pas zéro — la mesure porte sur quelque
+chose.
+
+**STATUS — jamais « abgelaufen » ici et « endet bald » là.** Le risque était réel : trois
+fonctions décidaient chacune, dont une avec un seuil différent. Balayé au banc sur
+**5 termes × 3 fenêtres** (`n255` AVAL ⑤) : `unterkunftImpakt.abgelaufen` et
+`vertragsHinweis.art === "abgelaufen"` s'accordent toujours, et un contrat fini n'est
+jamais **aussi** « bientôt fini ». À l'écran, les deux bouts de la charnière disent le
+même nombre : panneau `Vertrag endet in 135 Tagen (2026-12-31)` = colonne 🏠
+`⚠ Vertrag endet in 135 Tagen`.
+
+**SINGLE_SOURCE — le seuil rejoint les faits qui ont UNE autorité.** Après le montant
+(n°100), la période (n°253) et le terme (n°254), c'est **la fenêtre** qui cesse d'avoir
+deux voix. Reste nommé, non traité : `unterkunftImpakt#auslaufend` — un résultat que
+personne ne lit (ligne `P3`).

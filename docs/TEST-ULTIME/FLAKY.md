@@ -286,3 +286,26 @@ limite de 5 s.
 jamais défaut** sans avoir été rejoué isolément. Ce qui décide, c'est le module touché
 joué seul — et l'écran. Aucun de ces échecs n'a jamais touché `unterkunft` ni
 `statistik`, les deux modules modifiés.
+
+
+---
+
+## 18.08 · tick n°255 — la liste des rouges sous charge RÉTRÉCIT à un seul
+
+Suite complète pendant le tick du n°255 : **7933 / 7934**, **un seul fichier rouge** —
+`src/data/__tests__/planung.test.js` › « écrit le KV même si l'écriture tables échoue, et
+journalise l'échec », un `vi.waitFor` sur `SYNC_LOG_KEY` qui attend une longueur `1` et
+reçoit `0`. **Rejoué isolément : 18 / 18.**
+
+C'est la même famille que les six déjà consignées — un `waitFor` qui expire quand la
+machine porte 513 fichiers de test en parallèle — et le même verdict : **pas un défaut**.
+La règle tient sans changement : *un échec de la suite complète ne se déclare jamais
+défaut sans avoir été rejoué isolément.*
+
+Ce qui est neuf et mérite d'être noté : le tick précédent en comptait **six**, celui-ci
+**un**. Rien dans le code de ces fichiers n'a bougé entre les deux ticks. La différence
+est donc dans la charge de la machine, pas dans le produit — ce qui **confirme** la
+lecture « artefact de banc » plutôt que « défaut intermittent », et interdit de compter
+la variation elle-même comme un signal produit.
+
+Aucun de ces échecs n'a jamais touché `unterkunft`, le module modifié ce tick.
