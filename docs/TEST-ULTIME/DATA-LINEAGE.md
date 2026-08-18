@@ -336,6 +336,7 @@ ADDITIONNE sans les confondre.
 | **Consommateurs** | `lagerInventar` (colonnes `DRAUSSEN`/`DEFEKT`/`VERFÜGBAR`), `inventarKennzahlen` (KPI), `inventarRadar` (Nachbestell), `echtzeitUebersicht`, `offeneRueckgaben`, `meinMaterial`, `materialPlanStatus` |
 | **Preuve** | `P-TEST40-Kegel` : 28 mouvements au Journal recomptés à la main → T12-A `4−4=0`, T12-B `26−26=0`, T12-C `20−14=6` ⇒ `draußen 6`, `verfügbar 10−6−0=4`. L'écran dit `10 | 6 | – | 4`. **MATERIAL tenu** |
 | **Non éprouvé** | `defekt` : aucun mouvement `zustand: "defekt"` n'existe (RETEST-QUEUE `P3`) |
+| **À NE PAS CONFONDRE** (19.08) | **`Mg.` planifiée ≠ `draußen`** — deux faits, deux autorités, et le même article les porte tous les deux. Sur `P-TEST40-Kegel`/`T12-C` : la **position du plan** dit `Mg. 3` (autorité `b.mat[].mg`, écrite par l'Einsatztabelle, lue aux `input.value` du module Material — l'`innerText` ne la contient PAS) ; l'**inventaire** dit `draußen 6` (autorité `artikelStand`, somme des mouvements). Le `6` ne contredit pas le `3` : on peut avoir sorti plus que le plan du jour, ou sorti sur plusieurs jours. RESUME avait écrit « `T12-C` porte `P-TEST40-Kegel: 6` » en fusionnant les deux — relu tel quel, cela fabrique un faux défaut « la quantité a changé de 6 à 3 ». Les deux valeurs ont été re-mesurées le 19.08 sur `index-BMIaj4gX.js` : `Mg. 3` **et** `10 \| 6 \| – \| 4 \| 3`, chacune conforme à son autorité |
 
 ### Fait critique — « le matériel de CE jour sort-il ? » (établi n°185, complété n°260)
 
