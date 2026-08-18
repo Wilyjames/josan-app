@@ -818,3 +818,52 @@ du magasin. Aucun autre ecart : sol `Summe 3 · 19:00 · 88,00 € · −6,98 �
 `🧾 RECHNUNGEN: FEHLT` et `⛽ TANKBELEGE: FEHLT` **conservés** sur le même chantier (le nouveau canal n'avale pas les autres manques) · témoin `P-TEST22-JAHRESWECHSEL` **immobile à `1/4`** avec ses trois `FEHLT` · **Abbrechen n'écrit rien** (chip reste `1`) · MONEY/TIME intacts : sol identique au centime · `0` erreur console.
 
 **A' (après 3)** — `📷 FOTOS` `0` / « Noch keine Fotos. » · PRÜFUNG `P-TEST17-STORNO 1/4` avec `📷 BAUSTELLEN-FOTOS: FEHLT` de retour et l'ordre de tri du boot · `P-N250` absent de toute la page · sol inchangé. **Production rendue à l'identique — aucun objet `P-*` résiduel.**
+
+---
+
+## n°252 — différentiel A → B à HORLOGE IDENTIQUE
+
+Le fait mesuré ne dépend pas d'une donnée mais de l'heure : la condition qu'on retourne
+n'est donc pas l'état de l'application, c'est **le code servi**. Les deux mesures sont
+prises à la MÊME heure simulée (00:30 locale, `2026-08-18`), sous la même session.
+
+**BEFORE (A)** — chunk `index-Cs6x6Yyt.js`
+```
+horloge page      : Tue Aug 18 2026 00:30:00 GMT+0200
+ancienne formule  : new Date().toISOString().slice(0,10) = 2026-08-17
+jour local réel   : 2026-08-18
+Fahrgemeinschaft  · input[type=date]           = 2026-08-17   ✗
+Unterkunft/Verträge · form.von                 = 2026-08-17   ✗
+```
+
+**ACTION** — correctif n°252 (`heuteIso`/`heuteMonat`), build, `npm run deploy`
+(Version ID `abb354e6-35a8-496e-a1fe-2ead9276d8ab`), chunk `index-C3RR-e-o.js` relu au
+`script[src]`.
+
+**AFTER (B)** — chunk `index-C3RR-e-o.js`, **même horloge simulée**
+```
+horloge page      : Tue Aug 18 2026 00:30:09 GMT+0200
+ancienne formule  : 2026-08-17   ← inchangée : la preuve que l'instant est le même
+Fahrgemeinschaft  · input[type=date]           = 2026-08-18   ✓
+Unterkunft/Verträge · form.von                 = 2026-08-18   ✓
+```
+
+**A′ — horloge rendue (11:59 réelle)** : shim retiré, rechargement complet, profil
+Administrator. Fahrgemeinschaft = `2026-08-18` (jour local = jour UTC à cette heure :
+l'ancienne formule y tombait juste, ce qui est exactement pourquoi le défaut a survécu
+si longtemps).
+
+**EXPECTED_CHANGES** : les valeurs par défaut de date passent de la veille au jour local
+dans la fenêtre 00:00–02:00. Rien d'autre.
+
+**UNEXPECTED_CHANGES** : **aucun**. Sol identique au centime —
+`LOHN-GRUNDLAGE AUGUST 2026 Summe 3 · 19:00 · 88,00 € · – · 88,00 €`,
+`MONATSABSCHLUSS — August 2026 · 16 OFFEN`,
+`KONTEN — SALDEN & AUFRECHNUNG (4)` = `daniel-hebinger −28,48 € · 22zxqsj −0,59 € ·
+T14-MA-B 0,00 € · T4-MA-STORNO 0,00 €`, badges de navigation `PLANUNG 6 · Kraftstoff 1 ·
+Leistungsnachweise 5 · KOMMUNIKATION 4 · Bestätigungen 2 · Mitteilungen 1 · Anträge 1`.
+**0 erreur console**, **705/706 requêtes en `200`, aucune `4xx/5xx`** sur
+`/rest/v1/`, `/storage/v1/`, `/auth/v1/`.
+
+**Aucun objet `P-*` créé** : les deux écrans mesurés sont des valeurs par défaut de
+formulaire, lues sans jamais valider. La production est rendue à l'identique.

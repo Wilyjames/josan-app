@@ -16167,3 +16167,123 @@ famille qui lit les sources. **Rouge-avant : 4 échecs** (`6 + 5 + 1` occurrence
 (1er passage : 12 échecs / 10 fichiers, **tous verts en isolation — 139 tests** ; 9ᵉ
 occurrence de la famille de contention, motifs lus un par un, voir FLAKY).
 Captures `p2-n250-B1` (la persistance après reload), `n251-B1` (le Zeitraum et la cible).
+
+---
+
+# RETEST P3 « famille HEUTE » → DÉFAUT n°252 — « quel jour sommes-nous » était posé à UTC
+
+**Mode du tick : RETEST** (la file portait une ligne `OPEN`). L'unité demandait de
+TRANCHER une question laissée ouverte par le n°251 : « est-ce UN défaut avec un helper
+unique `heuteIso()`, ou faut-il le mesurer module par module ? »
+
+## ① La décision, et son motif
+
+**C'est UN défaut.** « Quel jour sommes-nous » est **un fait**, et l'invariant
+SINGLE_SOURCE veut qu'un fait critique ait une autorité dont les consommateurs se
+servent. ~30 sites le recalculaient chacun dans son coin : c'est la dérive elle-même,
+pas huit défauts distincts.
+
+**MOTIF** — aucune clause du Wortlaut ne parle de fuseaux horaires : la règle vient donc
+de la convention **déjà tranchée deux fois par l'application** (ordre de décision 2).
+`isoDay()` vit dans `lib/dates.js` et rend le jour LOCAL depuis toujours ; le n°251 y a
+ramené 12 sites du jour d'Einsatz. `heuteIso()` / `heuteMonat()` ne sont **pas une
+neuvième façon de compter** : ce sont cette même autorité, nommée pour le jour courant.
+Le banc ⑥ le verrouille (`heuteIso() === isoDay(new Date())`).
+
+## ② La fenêtre était décrite à l'envers dans la file
+
+La ligne RETEST disait « le décalage ne mord qu'entre **22:00 et minuit** ». C'est faux :
+à 22:00 locale il est 20:00 UTC — **même jour**. Le mal frappe **entre 00:00 et 02:00**
+(CEST) / 00:00 et 01:00 (CET), quand UTC est encore la veille. Cela ne change rien à
+l'existence du défaut, mais beaucoup à qui le subit : ce sont les **gardes de nuit**,
+c'est-à-dire précisément le moment où une équipe ferroviaire saisit sa journée.
+
+## ③ Rouge-avant À L'ÉCRAN, avant toute modification
+
+Chunk `index-Cs6x6Yyt.js`. Horloge de la page portée à **00:30 locale** (jour local
+`2026-08-18`, UTC encore `2026-08-17`) :
+
+| écran | champ | rendu | attendu |
+|---|---|---|---|
+| Fahrgemeinschaft | `input[type=date]` (état initial) | **`2026-08-17`** | `2026-08-18` |
+| Unterkunft → 📄 Verträge & Zahlungen | `von` du formulaire de contrat | **`2026-08-17`** | `2026-08-18` |
+
+Horloge rendue au même écran : **`2026-08-18`**. L'instrument n'est donc pas la cause —
+à 11:07 le jour UTC et le jour local coïncident, et l'ancienne formule tombe juste **par
+hasard**. C'est cette coïncidence, vraie 22 heures sur 24, qui a caché le défaut si
+longtemps. Captures `n252-A1`, `n252-A2`.
+
+## ④ Ce que le balayage de famille a trouvé EN PLUS
+
+La ligne RETEST annonçait « ~25 sites » du **jour**. Le balayage structurel (le motif,
+pas le fichier) en a ajouté cinq du **MOIS** — `toISOString().slice(0,7)` :
+
+- `kraftstoff/repository.js` l. 653 : le mois qui décide de la **limite mensuelle** de
+  carburant. Le 1ᵉʳ du mois à 00:30, la limite était jugée sur le mois **précédent** —
+  donc de l'argent accordé ou refusé sur le mauvais compteur.
+- `LeitstandAnfragen.jsx` l. 256 : **les deux autorités dans la même expression** —
+  `heute.getDate()` (jour du mois, LOCAL) pour la prévision, `toISOString()` (mois, UTC)
+  pour filtrer les Anfragen. Un module qui tient deux horloges ne se dénonce sur aucun
+  écran pris isolément.
+- `lohn/repository.js`, `unterkunft/repository.js`, `FuhrparkBereich#unnoetig`.
+
+## ⑤ Ce qui n'a PAS été touché, et pourquoi
+
+`Date.UTC(...)` (`durchfuehrung/repository.js` l. 67), l'arithmétique tout-UTC
+(`einsatzsteuerung/logic.js` l. 1709), et les sites gardés par `T12:00:00`
+(`verwaltung/logic.js` l. 494, `unterkunft/repository.js#tagSetzen` l. 248) : **corrects
+par construction** — midi local tombe dans le même jour UTC pour tout fuseau de −11 à
++12. Les « corriger » aurait été du bruit dans un commit qui touche déjà 25 fichiers.
+
+## ⑥ Le banc, à deux étages
+
+`src/lib/__tests__/n252-welcher-tag-ist-heute.test.js` — **9/9 verts**, **rouge-avant
+8/9 en échec**. Seule ① passe contre l'ancien code : c'est la garde de fuseau, qui
+vérifie que le banc tourne bien en `Europe/Berlin` — sans elle, un runner en UTC ferait
+passer tout le fichier **à vide**.
+
+- **UNIT** ②–⑥ : jour local à 00:30 (été **et** hiver), mois local au changement de
+  mois, non-régression à midi, et l'égalité `heuteIso() === isoDay(new Date())`.
+- **KETTE** ⑦⑧⑨, modules voisins RÉELS, dans les deux sens :
+  - *appelant → module* : `unterkunftRepository.freigeben(…, bis="")` à 00:30 écrit
+    `bis = 2026-08-18` et non `2026-08-17` ;
+  - *module → consommateur* : cette borne, relue par le vrai
+    `unterkunft/logic.js#belegungAm`/`#deckt`, laisse l'occupant **compté aujourd'hui** —
+    là où la borne d'hier le faisait **disparaître du décompte** (assertion du
+    rouge-avant conservée dans le banc) ;
+  - *autre bout* : `export/brand.js#dateiName` nomme le fichier
+    `Josan_Lohn_2026-08-18.csv` — un comptable ne doit pas recevoir la veille.
+
+## ⑦ Vert-après À L'ÉCRAN, à horloge identique
+
+Chunk `index-C3RR-e-o.js` (Version ID `abb354e6-35a8-496e-a1fe-2ead9276d8ab`), relu au
+`script[src]` avant les gestes. **Même heure simulée**, ce que prouve l'ancienne formule
+mesurée dans le même souffle : elle rend toujours `2026-08-17`.
+
+| écran | avant | après |
+|---|---|---|
+| Fahrgemeinschaft | `2026-08-17` | **`2026-08-18`** |
+| Unterkunft → Verträge, `von` | `2026-08-17` | **`2026-08-18`** |
+
+Captures `n252-B1`, `n252-B2`. Sol re-mesuré horloge rendue :
+`LOHN-GRUNDLAGE AUGUST 2026 Summe 3 · 19:00 · 88,00 € · – · 88,00 €` ·
+`MONATSABSCHLUSS — August 2026 · 16 OFFEN` · `KONTEN (4)` =
+`−28,48 / −0,59 / 0,00 / 0,00` · badges `6 · 1 · 5 · 4 · 2 · 1 · 1` ·
+**0 erreur console** · **705/706 requêtes `200`, 0 `4xx/5xx`**.
+
+## ⑧ Deux artefacts d'outil, nommés pour n'être pris pour rien d'autre
+
+1. **La sonde d'horloge en AVANT casse la session.** Portée à +13,4 h, le jeton Supabase
+   paraît **expiré** : refresh en `429`, puis 34 requêtes en `401`, session perdue,
+   `AUTH_BOOTSTRAP` nécessaire. **Ce n'est pas un défaut de l'application** — c'est la
+   sonde qui a menti à la couche d'authentification. La bonne sonde va en **ARRIÈRE**
+   (−10,6 h) : le jeton y paraît valide plus longtemps, et rien ne casse. Cette
+   distinction est ce qui rend la mesure du n°252 possible ; elle est notée au
+   PASS-REGISTRY pour tout futur test dépendant de l'heure.
+2. **`git stash` a changé les fins de ligne.** Le rouge-avant exige de retirer le
+   correctif : `git stash push -- src/` puis `pop` a fait **récrire les 25 fichiers par
+   git**, qui les a rendus en **CRLF** alors qu'ils étaient en LF. Le banc `n136` ⑫, qui
+   scanne le TEXTE SOURCE de `VerlaufView.jsx` avec un motif contenant `\n`, s'est mis à
+   échouer — **de façon reproductible**, donc ce n'était pas de la contention. Le dépôt
+   n'avait pourtant pas bougé (git normalise : `git diff` restait propre à 80
+   insertions). Remise en LF → vert. Voir FLAKY.md.

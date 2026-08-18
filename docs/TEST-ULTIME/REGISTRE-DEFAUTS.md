@@ -173,6 +173,9 @@ defaut. Detail, cause, balayage et re-mesure : `docs/TEST-ULTIME/SZENARIEN.md`
 | n247 | der echte kraftstoff fand seine spalte nicht (clos — l euro etait au bon chantier, pas au bon poste) |
 | n248 | die anerkannte verlust hatte keine tuer (TEST 58, clos — famille (iii), 1re occurrence) |
 | n249 | das spaeter gefundene ticket hatte keine tuer (RETEST P2, clos — famille (iii), 2e occurrence ; + OCR qui faisait foi + absence de rebooking) |
+| n250 | die app verlangte ein foto, das kein bildschirm geben konnte (RETEST P2, clos — famille (iii), 3e occurrence ; + autorite double sur le cycle de vie) |
+| n251 | der vorausgefuellte zeitraum begann einen tag zu frueh (clos — `isoDay` manquait a 12 sites du jour d Einsatz) |
+| n252 | welcher tag ist heute wurde UTC gefragt (RETEST P3, clos — famille (ii) ; ~30 sites, une seule autorite `heuteIso`/`heuteMonat`) |
 
 ## Retractes (I14 — erreurs de MESURE, pas de l app)
 

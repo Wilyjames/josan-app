@@ -78,3 +78,30 @@ fraîchement chargée. Le commentaire de `logic.js` l. 85 annonce pourtant « ba
 **+ badge de navigation** ». Forme (ii), *une valeur que personne ne lit*. **Non traité
 ici** : ce tick portait déjà le n°251, et le contrat interdit d'ouvrir une seconde unité
 dans la même invocation. À nommer au prochain tick disponible.
+
+---
+
+## n°252 · « quel jour sommes-nous » — RETEST P3 « famille HEUTE », clos
+
+| champ | valeur |
+|---|---|
+| unité | RETEST P3 « famille HEUTE » → **DÉFAUT n°252** |
+| verdict | **PASS-JOUE** |
+| fraîcheur | **FRESH** |
+| commit | `b17de7d` |
+| build chargé | `index-C3RR-e-o.js` · Version ID `abb354e6-35a8-496e-a1fe-2ead9276d8ab` (relu au `script[src]` AVANT chaque geste) |
+| profils / écrans pivots | Administrator → **Fahrgemeinschaft** (champ date) · **Unterkunft → 📄 Verträge & Zahlungen** (`von` du formulaire) · Lohn-Monat · Kraftstoff → Belege & Konten · Monatsabschluss |
+| nœuds traversés | `dates.js#heuteIso`, `#heuteMonat`, `#isoDay`, `#monthKey`, `export/brand.js#dateiName`, `unterkunftRepository.freigeben`, `unterkunft/logic.js#belegungAm`/`#deckt`, `kraftstoff/repository.js` (limite mensuelle) |
+| faits d'autorité | **le jour courant local** et **le mois courant local** — désormais une seule source |
+| empreinte source | `src/lib/dates.js` (ajout `heuteIso`/`heuteMonat`) + 24 fichiers consommateurs dans 12 modules |
+| preuve | différentiel A→B **à horloge identique** (00:30 locale) : `2026-08-17` → **`2026-08-18`** sur les deux écrans, alors que l'ancienne formule rend toujours `2026-08-17` au même instant ; captures `n252-A1/A2/B1/B2` |
+| sol re-mesuré | `LOHN-GRUNDLAGE AUGUST 2026 — Summe 3 · 19:00 · 88,00 € · – · 88,00 €` · `MONATSABSCHLUSS — August 2026 · 16 OFFEN` · `KONTEN (4)` = `−28,48 / −0,59 / 0,00 / 0,00` · badges nav `6 · 1 · 5 · 4 · 2 · 1 · 1` · **0 erreur console** · **705/706 requêtes en `200`, 0 `4xx/5xx`** |
+
+⚠ **L'INSTRUMENT, ET CE QU'IL A COÛTÉ.** Ce défaut n'est observable qu'entre 00:00 et
+02:00 ; il a fallu déplacer l'horloge de la PAGE (chaos-light : perturbation
+réversible, côté client, retirée dans le même tick). **Premier essai en AVANT
+(+13,4 h) : le jeton Supabase a paru expiré, refresh en `429`, puis 34 requêtes en
+`401` et la session perdue** — artefact d'outil, **pas** un défaut de l'application ;
+re-`AUTH_BOOTSTRAP` par l'onglet Disposition. **La sonde correcte est un décalage en
+ARRIÈRE** (−10,6 h) : le jeton paraît alors valide plus longtemps, et rien ne casse.
+À réutiliser telle quelle pour toute mesure dépendant de l'heure.

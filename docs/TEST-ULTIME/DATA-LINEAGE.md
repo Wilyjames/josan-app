@@ -59,3 +59,21 @@ Ne pas pré-remplir la source autoritaire par supposition : la prouver depuis Wo
 - **déclencheur** : Baustellen-Postfach → `➕ DOKUMENT HINZUFÜGEN` → mode `📷 Foto` (dépôt) et `🗑 entfernen` sous la vignette
 - **consommateurs** : `BaustellenPostfach.jsx` (section `📷 FOTOS`) ; `datencenter/repository.js#quellen` → `logic.js#sammleDokumente` (catégorie `foto`, `bezug` = le NOM du chantier) → `DokumentPruefung` §12.2, où la photo est l'un des **quatre** attendus par Baustelle
 - **portée** : une photo appartient à UN Kasten. Elle n'est jamais recopiée sur les autres Baustellen d'un Zeitraum — l'état d'un lieu à un moment ne se duplique pas.
+
+---
+
+## n°252 — « aujourd'hui » et « ce mois-ci » : deux faits, désormais une autorité chacun
+
+| fait | autorité (après n°252) | écrivains | déclencheur | consommateurs |
+|---|---|---|---|---|
+| **le jour courant, heure locale** | `lib/dates.js#heuteIso()` (= `isoDay(new Date())`) | formulaires (valeur par défaut) ; `unterkunftRepository.freigeben`/`zahlungErfassen` ; `fuhrparkRepository` ; `VerwaltungBereich#vpfSpeichern` | ouverture d'écran, clic de validation | `deckt`/`belegungAm`, `mitarbeiterFuerFahrzeugAm`, LN/Lohn, `dateiName` |
+| **le mois courant, heure locale** | `lib/dates.js#heuteMonat()` (= `monthKey(new Date())`) | `kraftstoff/repository.js` (limite mensuelle) ; seeds démo | dépôt d'un Beleg, amorce démo | `LeitstandAnfragen#prognose`, `FuhrparkBereich#unnoetig`, Lohn-Klärung |
+
+**AVANT ce tick, il n'y avait pas d'autorité : il y avait ~30 calculs indépendants**, et
+ils étaient tous faux aux mêmes heures. C'est le cas d'école de l'invariant
+SINGLE_SOURCE — non pas deux calculs qui divergent, mais N calculs qui convergent vers
+la même erreur, ce qui les rend invisibles les uns par les autres.
+
+**Ne pas confondre avec le jour d'un EINSATZ** (n°251) : celui-là naît de `dayDate()` et
+se lit par `isoDay(d)`. Même autorité de formatage, fait différent — un jour d'Einsatz
+n'est pas « aujourd'hui », et les deux ne doivent jamais se substituer l'un à l'autre.

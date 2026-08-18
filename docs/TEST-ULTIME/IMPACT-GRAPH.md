@@ -274,3 +274,46 @@ Arête établie par le code lu ET par la mesure d'écran, pas par prudence :
 multi-jours, une borne décalée d'un cran rend toujours `1` — en visant le **mauvais jour**
 (cas `P-TEST17-STORNO` : `19.08 Storniert` au lieu de `20.08` travaillé). Le chip n'est
 donc **pas** un détecteur suffisant pour cette famille ; il faut lire la DATE.
+
+---
+
+## n°252 — « aujourd'hui » : d'un fait éparpillé à une autorité
+
+```
+                       ┌─ heuteIso()  (jour local)
+lib/dates.js#isoDay ───┤
+                       └─ heuteMonat() (mois local, via monthKey)
+        │
+        ├─► FORMULAIRES (valeur par défaut, visible avant toute écriture)
+        │     FahrgemeinschaftBereich#datum · UnterkunftZuordnungen#form.von
+        │     UnterkunftVertraege#form.von · UnterkunftHaeuser#setBeleg.von
+        │
+        ├─► ÉCRITURES DE MAGASIN (la date part dans la donnée)
+        │     unterkunftRepository.freigeben/#zahlungErfassen/#beenden
+        │       └─► unterkunft/logic.js#deckt ─► #belegungAm ─► écran d'occupation
+        │     fuhrparkRepository (#geprueftAm, #panne.datum)
+        │     VerwaltungBereich#vpfSpeichern ─► kostenPositionen ─► mois de coût
+        │
+        ├─► LECTURES « à la date du jour »
+        │     FuhrparkBereich#mitarbeiterFuerFahrzeugAm · BaustellenPostfach#belegungAm
+        │     LohnBereich · PruefassistentPanel · unterkunft/logic.js#…(datumIso)
+        │
+        ├─► MOIS COURANT (heuteMonat / monthKey)
+        │     kraftstoff/repository.js  ─► LIMITE MENSUELLE (accorde ou refuse)
+        │     FuhrparkBereich#unnoetig · LeitstandAnfragen#monatAnfragen+prognose
+        │     lohn/repository.js · unterkunft/repository.js (seeds démo)
+        │
+        └─► IDENTITÉ D'EXPORT (n°241 : brand.js est l'autorité des noms)
+              export/brand.js#dateiName ─► TOUTES les portes d'export
+              excel.js ×2 · legacy/App.jsx#downloadHtml · VerlaufView#csvExport
+```
+
+**Arêtes établies par le code lu ce tick**, pas supposées. Deux enseignements pour la
+suite :
+
+1. `LeitstandAnfragen` mélangeait les DEUX autorités dans la **même expression**
+   (`heute.getDate()` local pour le jour du mois, `toISOString()` UTC pour le mois) :
+   quand un module tient deux horloges, l'incohérence ne se voit sur aucun écran isolé.
+2. `lib/dates.js` est atteint par **presque tout** : une faute d'export y casse
+   l'application entière, pas un écran. C'est pourquoi la revalidation ouverte après ce
+   commit est classée P2 et non P3.

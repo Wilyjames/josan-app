@@ -230,3 +230,24 @@ avait manqué à l'audit du 23.07, lequel avait posé la règle sans la faire te
 **Ce que l'invariant NE couvre pas encore** : la famille « HEUTE » (~25 sites), ouverte en
 `P3` dans RETEST-QUEUE. Tant qu'elle est ouverte, `SINGLE_SOURCE` sur « quel jour
 sommes-nous » reste **non prouvé** — dit ici pour ne pas le laisser sous-entendre.
+
+---
+
+## 18.08 · n°252 — SINGLE_SOURCE et TIME
+
+**SINGLE_SOURCE — violé, puis réparé.** Le fait « quel jour sommes-nous » n'avait aucune
+autorité : ~30 sites le recalculaient. Rétabli : `heuteIso()` / `heuteMonat()` dans
+`lib/dates.js`, l'autorité que `isoDay` portait déjà (n°251). Garde-fou au banc (`n252`
+⑥) : `heuteIso()` doit rester égal à `isoDay(new Date())` — si quelqu'un le réécrit dans
+son coin, le banc le dit.
+
+**TIME — une heure réelle a une destination correcte.** Le défaut ne créait ni ne
+détruisait d'heure, mais il en changeait la **destination** : une saisie de 00:30
+tombait la veille, et le 1ᵉʳ du mois à 00:30 dans le mois précédent — c'est-à-dire
+potentiellement dans un mois **clos et payé** (§5.2). L'invariant TIME est donc touché
+par la voie de la datation, pas du comptage.
+
+**MONEY — non touché, vérifié.** Sol re-mesuré au centime après déploiement :
+`88,00 € · – · 88,00 €`, `16 OFFEN`, comptes `−28,48 / −0,59 / 0,00 / 0,00`. Aucun
+enregistrement existant n'est réécrit par ce correctif : il change des valeurs par
+défaut de formulaire, des bornes écrites À PARTIR DE MAINTENANT et des noms de fichiers.

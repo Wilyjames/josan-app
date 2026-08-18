@@ -221,3 +221,37 @@ la contention sans rien changer au métier.
 
 Classé **contention** — `FLAKY_INVESTIGATION_REQUIRED` non déclenché : aucune divergence
 n'est restée inexpliquée, et aucun de ces bancs n'a changé d'issue en isolation.
+
+---
+
+## 18.08 · n°252 — **10ᵉ occurrence** de la famille de contention
+
+Trois passages complets de la suite dans le même tick, **trois sous-ensembles
+DIFFÉRENTS en échec** — la signature même de la contention, pas d'un défaut :
+
+| passage | fichiers | échecs | motifs |
+|---|---|---|---|
+| ① après correctif (avant remise en LF) | 510 | **14** | dont `n136` ⑫ — voir ci-dessous, celui-là était RÉEL |
+| ② même code | 510 | **6** | `design.klassen-existieren`, `interaktion.cloche-tous-profils`, `stammdaten` ×2, `n221`, `n136` |
+| ③ après remise en LF | 510 | **9** | `interaktion.kollision-cas` ×3, `n163` ⑫, `n166` ⑦, `n91` ①, `stammdaten` ×2, `planung` (dual) |
+
+**Rejoués en isolation : 61/61 verts** (les 6 fichiers du passage ③), et
+`src/modules/fuhrpark` **101/101**. Motifs lus un par un comme l'exige la leçon du
+n°163 : collisions de clés concurrentes, file hors ligne, écriture duale, scans de
+source — **aucune assertion métier**. `FLAKY_INVESTIGATION_REQUIRED` **non déclenché** :
+aucune divergence n'est restée inexpliquée.
+
+### Un faux frère qu'il ne faut pas confondre avec la contention
+
+`n136` ⑫ échouait aux passages ① et ② de façon **reproductible en isolation** — donc
+pas de la contention. Cause trouvée : mon propre `git stash push` / `pop` (utilisé pour
+mesurer le rouge-avant) a fait **récrire les 25 fichiers par git**, qui les a rendus en
+**CRLF** alors qu'ils étaient en LF dans la copie de travail. Le banc `n136` ⑫ scanne le
+TEXTE SOURCE de `VerlaufView.jsx` avec un motif contenant `\n` : `\r\n` ne correspond
+plus. Le dépôt, lui, n'a jamais bougé (git normalise en LF — le `git diff` restait
+propre à 80 insertions), mais **la copie de travail suffit à faire mentir la suite**.
+
+Remise en LF des 25 fichiers → `n136` ⑫ vert. **Leçon** : dans ce dépôt les fins de
+ligne sont MIXTES (`durchfuehrung/repository.js` en LF, `einsatzsteuerung/logic.js` en
+CRLF) ; tout aller-retour par git peut donc basculer un fichier et casser un banc qui
+lit du source, sans que le diff n'en montre rien. Vérifier après tout `stash`/`checkout`.
