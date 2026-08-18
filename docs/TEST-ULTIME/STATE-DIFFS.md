@@ -340,3 +340,39 @@ UNEXPECTED_CHANGES  en restaurant l'état, l'attestation d'origine est
 EXPECTED (§5.2)  profil autorisé · motif obligatoire · entrée Verlauf nommée
         korrektur_spaet / korrektur_nachtrag
 ```
+
+## n°239 — LE VERROU DU MOIS CLOS (18.08.2026, chunk `index-8kawEb7z.js`)
+
+**BEFORE** — août 2026 **CLOS** (photo `3 / 19:00 / 88,00 €`, `⚠ 16 Punkte
+offen`). `P-TEST17-STORNO · Do 20.08.26` = `VOM EINSATZLEITER BESTÄTIGT ·
+wilfried_r@yahoo.fr · 18.08.2026, 02:08`. Lohn-Monat `Summe 3 · 19:00 ·
+88,00 € · −6,98 € · 81,02 €`.
+
+**ACTION 1** — `↩ wieder öffnen` puis **`Abbrechen`** (correction refusée).
+
+**AFTER 1** — attestation `18.08.2026, 02:08` **inchangée mot pour mot**,
+statut toujours `VOM EINSATZLEITER BESTÄTIGT`, aucune entrée au Verlauf.
+`EXPECTED_CHANGES` : aucun. `UNEXPECTED_CHANGES` : **aucun**.
+*(Avant le correctif, ce même clic écrivait `bestaetigt → offen` et écrasait
+l'horodatage de l'attestation.)*
+
+**ACTION 2** — `↩ wieder öffnen` + motif `P-n239 Stundenzettel nachgereicht —
+Ist-Zeiten stimmen nicht` → `Korrektur speichern`.
+
+**AFTER 2** — statut `ABWEICHUNG GEMELDET` ; Verlauf `✓ Durchführung ·
+korrektur nachtrag · 18.08.2026, 02:49 · 👤 wilfried_r@yahoo.fr ·
+Administrator · bestaetigt → offen · 💬 P-n239 … · tag: 17.08-23.08.26 · bi: 2 ·
+d: 3 · schichtDatum: 2026-08-20 · baustelle: P-TEST17-STORNO`.
+`EXPECTED_CHANGES` : statut + une entrée Verlauf nommée.
+`UNEXPECTED_CHANGES` : **aucun** — Lohn-Monat `88,00 € / −6,98 € / 81,02 €`
+immobile, photo du mois `✓ Unverändert seit dem Abschluss`.
+
+**ACTION 3** (famille) — `🔴 abwesend` sur `T14-MA-B`, boîte ouverte puis
+annulée.
+
+**AFTER 3** — les deux boutons de présence restent **éteints** (`on: false`),
+`state:anwesen` intact. `UNEXPECTED_CHANGES` : **aucun**.
+
+**SOL RENDU** — contrôle re-confirmé avec motif (`P-n239 Sol wiederhergestellt
+…`), mois rouvert avec motif : `16 OFFEN`, `Summe 19:00 · 88,00 € · −6,98 € ·
+81,02 €`, bandeau et 🔒 disparus, **0 erreur console**.

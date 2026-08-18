@@ -14,10 +14,12 @@
 import { useMemo, useState, useEffect } from "react";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
-import { DAYS_S, dayDate, dateLabel, berlinZeit } from "../../../lib/dates.js";
+import { DAYS_S, dayDate, dateLabel, berlinZeit, isoDay, monthLabel } from "../../../lib/dates.js";
 import { praesenzVergleich, klaerungRepository } from "../../ln/klaerung.js";
 import { kontrolleRepository, kontrollKey, kontrollStatus } from "../kontrolle.js";
-import { verlaufAkteur } from "../../../lib/verlauf.js";
+import { korrekturKontext } from "../repository.js";
+import { abschlussRepository } from "../../abschluss/repository.js";
+import { verlaufAkteur, logEreignis } from "../../../lib/verlauf.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 
 const STATUS_FARBE = {
@@ -33,15 +35,28 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
   const akteur = (verlaufAkteur() && verlaufAkteur().name) || null;
   const [klaerungen, setKlaerungen] = useState([]);
   const [elk, setElk] = useState({});
+  const [abschluesse, setAbschluesse] = useState({});
   const [nachladen, setNachladen] = useState(0);
   const wochenTag = (week && week.tag) || null;
   useEffect(() => { let ok = true;
     klaerungRepository.liste().then((l) => { if (ok) setKlaerungen(l || []); }).catch(() => {});
     kontrolleRepository.liste(wochenTag).then((m) => { if (ok) setElk(m || {}); }).catch(() => {});
+    // §5.2 (n°239) — l'écran doit SAVOIR que le mois est clos AVANT de buter
+    // dessus : c'est ce qui lui permet de réclamer le motif au lieu de se
+    // faire refuser l'écriture avec un message d'erreur.
+    abschlussRepository.list().then((a) => { if (ok) setAbschluesse(a || {}); }).catch(() => {});
     return () => { ok = false; };
   }, [wochenTag, nachladen]);
 
   const gruppen = useMemo(() => praesenzVergleich(week, { ist, anwesen }), [week, ist, anwesen]);
+  // Le jour RÉEL d'un groupe (le magasin ne connaît que l'index du jour).
+  const gruppenDatum = (g) => isoDay(dayDate(week && week.monday, g.tag));
+  const monatZu = (m) => !!(abschluesse && abschluesse[m] && abschluesse[m].status === "geschlossen");
+  const imAbschluss = (g) => monatZu(String(gruppenDatum(g) || "").slice(0, 7));
+  // Une semaine peut enjamber deux mois : celui d'avant peut être fermé et
+  // celui d'après non.
+  const geschlosseneMonate = [...new Set((gruppen || [])
+    .map((g) => String(gruppenDatum(g) || "").slice(0, 7)).filter((m) => m && monatZu(m)))].sort();
   if (!week) return null;
 
   const klaerungenVon = (bi, d) => (klaerungen || []).filter((k) =>
@@ -49,14 +64,38 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
 
   const entscheiden = async (g, status) => {
     try {
-      // Clôturer une Präsenz-Kontrolle : la remarque est facultative, mais elle
-      // entre au Verlauf. La réponse est { ok, text } — un texte vide n'est PAS
-      // une annulation, et une annulation n'écrit rien du tout.
+      const dd = dayDate(week.monday, g.tag);
+      const schichtDatum = gruppenDatum(g);
+      const wann = dd ? dateLabel(dd) : (g.datum || "");
+      // ============================================================
+      //  n°239 — §5.2 : SUR UN MOIS CLOS, CE N'EST PLUS UNE DÉCISION,
+      //  C'EST UNE CORRECTION.
+      //
+      //  Le motif devient OBLIGATOIRE — pour les trois statuts, y compris
+      //  « ↩ wieder öffnen », qui est précisément le geste par lequel une
+      //  attestation payée se défaisait en silence. La garde tient de toute
+      //  façon dans le repository ; ici on la DEMANDE, pour que la personne
+      //  voie la règle avant de buter dessus.
+      // ============================================================
       let bemerkung = null;
-      if (status === "abgeschlossen") {
+      if (imAbschluss(g)) {
+        const a = await frage({
+          titel: tt("Korrektur in einem abgeschlossenen Monat — Grund ist Pflicht"), gefahr: false,
+          text: `${g.baustelle || "—"}${wann ? " · " + wann : ""}`,
+          details: tt("Der Monat ist abgeschlossen und bezahlt. Diese Änderung wird im Verlauf als späte Korrektur bzw. Nachtrag geführt — mit deinem Namen und diesem Grund."),
+          eingabe: { label: "Warum wird das nachträglich geändert?",
+            pflicht: true, mehrzeilig: true },
+          okLabel: tt("Korrektur speichern"),
+        });
+        if (!a.ok) return;
+        bemerkung = a.text.trim() || null;
+      } else if (status === "abgeschlossen") {
+        // Clôturer une Präsenz-Kontrolle : la remarque est facultative, mais elle
+        // entre au Verlauf. La réponse est { ok, text } — un texte vide n'est PAS
+        // une annulation, et une annulation n'écrit rien du tout.
         const a = await frage({
           titel: tt("Kontrolle abschließen?"), gefahr: false,
-          text: `${g.baustelle || "—"}${g.datum ? " · " + g.datum : ""}`,
+          text: `${g.baustelle || "—"}${wann ? " · " + wann : ""}`,
           eingabe: { label: "Bemerkung zum Abschluss? (optional — kommt in den Verlauf)", mehrzeilig: true },
           okLabel: tt("Abschließen"),
         });
@@ -64,10 +103,63 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
         bemerkung = a.text.trim() || null;
       }
       await kontrolleRepository.setzen({ tag: week.tag, bi: g.bi, d: g.tag, status,
-        wer: akteur || null, bemerkung, baustelle: g.baustelle });
+        wer: akteur || null, bemerkung, baustelle: g.baustelle,
+        // §5.2 : sans la DATE la commande ne sait pas si le mois est clos,
+        // sans le PROFIL elle ne sait pas qui écrit.
+        schichtDatum, rolle: drole });
       setNachladen((x) => x + 1);
       toast && toast(status === "offen" ? tt("Kontrolle wieder geöffnet") : tt("Gespeichert — im Verlauf dokumentiert"));
     } catch (e) { toast && toast(e.message, "err"); }
+  };
+
+  // ============================================================
+  //  n°239 · BALAYAGE DE FAMILLE — LES QUATRE AUTRES PORTES DE CET ÉCRAN.
+  //
+  //  La décision de contrôle n'était pas seule à écrire un fait d'un mois
+  //  clos. Les Ist-Zeiten (× 2) et la présence par personne (× 2) écrivaient
+  //  DROIT dans `state:ist` / `state:anwesen` — sans motif, sans contrôle de
+  //  profil, et sans la moindre ligne de Verlauf. Ce sont pourtant elles qui
+  //  portent l'argent : « une Ist-Zeit CONFIRMÉE est exactement ce que le
+  //  Lohn paiera » (DurchfuehrungBoard, famille 08).
+  //
+  //  La leçon du n°238 tenait en une phrase : quand on corrige une famille de
+  //  portes, IL FAUT COMPTER LES PORTES. Il y en a cinq ici.
+  //
+  //  Rend `false` quand la correction est refusée ou annulée. Sur un mois
+  //  OUVERT, la fonction rend `true` sans rien demander : le geste de tous les
+  //  jours ne change pas d'un pouce.
+  // ============================================================
+  const korrekturFreigabe = async (g, was) => {
+    if (!imAbschluss(g)) return true;
+    const dd = dayDate(week.monday, g.tag);
+    const a = await frage({
+      titel: tt("Korrektur in einem abgeschlossenen Monat — Grund ist Pflicht"), gefahr: false,
+      text: `${was.person || "—"} · ${g.baustelle || "—"}${dd ? " · " + dateLabel(dd) : ""}`,
+      details: `${was.text} — ${tt("Der Monat ist abgeschlossen und bezahlt. Diese Änderung wird im Verlauf als späte Korrektur bzw. Nachtrag geführt — mit deinem Namen und diesem Grund.")}`,
+      eingabe: { label: "Warum wird das nachträglich geändert?",
+        pflicht: true, mehrzeilig: true },
+      okLabel: tt("Korrektur speichern"),
+    });
+    if (!a.ok) return false;
+    const grund = a.text.trim();
+    // La règle §5.2 est la MÊME que pour la décision de contrôle : profil
+    // autorisé, motif, et un nom au Verlauf. Ici elle se consulte à la main
+    // parce que ces deux faits n'ont pas de repository — la trace non plus
+    // n'existait pas.
+    const k = await korrekturKontext({ schichtDatum: gruppenDatum(g), rolle: drole, notiz: grund });
+    if (k && !k.erlaubt) { toast && toast(k.fehler.join(" · "), "err"); return false; }
+    try {
+      await logEreignis({ domaene: "durchfuehrung",
+        aktion: k ? "korrektur_" + k.art : "praesenz_" + was.feld,
+        akteur: akteur || null, vorher: was.vorher, nachher: was.nachher,
+        grund,
+        ref: { tag: week.tag, bi: g.bi, d: g.tag, schichtDatum: gruppenDatum(g),
+          baustelle: g.baustelle || null, name: was.person || null },
+        details: k ? { was: was.feld, art: k.art, wort: k.wort,
+          wirktAuf: k.wirktAuf, hinweis: k.hinweis } : { was: was.feld },
+      });
+    } catch (e) { console.warn("[praesenz] Verlauf", e); }
+    return true;
   };
 
   // La clé anwesen/ist = l'id EXACT de l'Einsatz (`tag_bi_d_pi`), porté par
@@ -76,6 +168,12 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
 
   return (<div className="pkx">
     <div className="hint">{tt("Der Plan ist NICHT automatisch die Realität — hier steht, wer wirklich da war, wer ersetzt hat, und die echten Zeiten. Der SAKRA meldet, die Einsatzleitung korrigiert, bestätigt und schließt ab.")}</div>
+    {/* §5.2 (n°239) — LE MOIS EST-IL ENCORE OUVERT ? La règle se lit AVANT
+        de buter dessus, comme dans la Durchführung : sur un mois clos, une
+        décision de contrôle n'est plus une décision, c'est une correction. */}
+    {geschlosseneMonate.length > 0 &&
+      <div className="hint">🔒 {tt("Abgeschlossener Monat")}: {geschlosseneMonate.map(monthLabel).join(" · ")}.
+        {" "}{tt("Eine Änderung der Präsenz-Kontrolle ist dann eine Korrektur: Grund ist Pflicht, sie wird im Verlauf als späte Korrektur bzw. Nachtrag geführt.")}</div>}
     {!gruppen.length && <div className="hint">{tt("Keine zählenden Schichten in dieser Woche.")}</div>}
     {gruppen.map((g) => {
       const kl = klaerungenVon(g.bi, g.tag);
@@ -102,6 +200,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
       //  qui disparaît, c'est la modification SILENCIEUSE sous un cadenas.
       // ============================================================
       const zu = st === "abgeschlossen";
+      const zuMonat = imAbschluss(g);   // n°239 — le mois, pas le contrôle
       const dd = dayDate(week.monday, g.tag);
       return (<div key={`${g.bi}|${g.tag}`} className="pkx-card">
         <div className="pkx-h">
@@ -117,10 +216,31 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
         {g.personen.map((p, i) => {
           const pk = personKey(p);
           // Les setters d'App persistent la VALEUR (pas d'updater-fonction).
-          const istSetzen = (feld, wert) => setIst && setIst({ ...ist,
-            [pk]: { ...(ist[pk] || {}), st: "ok",
-              von: feld === "von" ? wert : (ist[pk] && ist[pk].von) || (p.real && p.real.von) || "",
-              bis: feld === "bis" ? wert : (ist[pk] && ist[pk].bis) || (p.real && p.real.bis) || "" } });
+          // n°239 : sur un mois clos, l'écriture passe d'abord par le motif.
+          // `el` sert à RENDRE la valeur saisie quand la correction est
+          // refusée — le champ est non contrôlé, sans quoi il afficherait une
+          // heure que personne n'a enregistrée.
+          const istSetzen = async (feld, wert, el) => {
+            const alt = (ist[pk] && ist[pk][feld]) || (p.real && p.real[feld]) || "";
+            if (String(wert || "") !== String(alt || "")
+              && !await korrekturFreigabe(g, { feld: "ist_" + feld, person: p.name,
+                text: tt(feld === "von" ? "Ist von" : "Ist bis"),
+                vorher: alt || "—", nachher: wert || "—" })) {
+              if (el) el.value = alt;
+              return;
+            }
+            setIst && setIst({ ...ist,
+              [pk]: { ...(ist[pk] || {}), st: "ok",
+                von: feld === "von" ? wert : (ist[pk] && ist[pk].von) || (p.real && p.real.von) || "",
+                bis: feld === "bis" ? wert : (ist[pk] && ist[pk].bis) || (p.real && p.real.bis) || "" } });
+          };
+          const anwesenSetzen = async (s) => {
+            if (p.anwesend !== s
+              && !await korrekturFreigabe(g, { feld: "anwesenheit", person: p.name,
+                text: tt("Anwesenheit"),
+                vorher: p.anwesend || "—", nachher: s })) return;
+            setAnwesen({ ...anwesen, [pk]: { st: s, ts: new Date().toISOString(), name: akteur || drole } });
+          };
           return (<div key={pk || i} className="pkx-row">
             <span className="pkx-name"><b>{p.name}</b> <em className="tagfn">{p.funktion}</em>
               {p.ersatz && <span className="wchip amber" title={tt("gemeldet ≠ abgerechnet — Ersatz")}>{tt("Ersatz")}: {p.gemeldet} → {p.abgerechnet}</span>}
@@ -128,24 +248,28 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
             <span className="pkx-zeit fns">{tt("geplant")} {p.geplant.von || "—"}–{p.geplant.bis || "—"}</span>
             {darf && !zu ? (<span className="pkx-ist">
               <input className="inp mini" placeholder={tt("Ist von")} defaultValue={(p.real && p.real.von) || ""}
-                onBlur={(ev) => istSetzen("von", ev.target.value)}/>
+                onBlur={(ev) => istSetzen("von", ev.target.value, ev.target)}/>
               <input className="inp mini" placeholder={tt("Ist bis")} defaultValue={(p.real && p.real.bis) || ""}
-                onBlur={(ev) => istSetzen("bis", ev.target.value)}/>
+                onBlur={(ev) => istSetzen("bis", ev.target.value, ev.target)}/>
             </span>) : (p.real && <span className="pkx-ist fns">{tt("Ist")} {p.real.von}–{p.real.bis}</span>)}
             {darf && !zu && setAnwesen ? (<span className="anw-btns">
               {[["anwesend", "🟢"], ["abwesend", "🔴"]].map(([s, ic]) => (
                 <button key={s} className={"anw" + (p.anwesend === s ? " on" : "")}
-                  onClick={() => setAnwesen({ ...anwesen, [pk]: { st: s, ts: new Date().toISOString(), name: akteur || drole } })}>
-                  {ic} {tt(s)}</button>))}
+                  title={zuMonat ? tt("Abgeschlossener Monat — Grund angeben") : ""}
+                  onClick={() => anwesenSetzen(s)}>
+                  {ic} {tt(s)}{zuMonat ? " 🔒" : ""}</button>))}
             </span>) : (p.anwesend && <span className={"wchip " + (p.anwesend === "abwesend" ? "red" : "green")}>{tt(p.anwesend)}</span>)}
           </div>);
         })}
         {zu && darf && <div className="fns">🔒 {tt("Kontrolle abgeschlossen — zum Ändern zuerst wieder öffnen.")}</div>}
         {kl.length > 0 && <div className="fns">💬 {tt("Klärungen")}: {kl.map((k) => `${k.status === "abgeschlossen" ? "✓" : "…"} ${k.frage}`).join(" · ")}</div>}
         {darf && (<div className="pkx-actions no-print">
-          {st !== "abgeschlossen" && <button className="btn-ghost sm" onClick={() => entscheiden(g, "bestaetigt")}>{tt("✓ Situation bestätigen")}</button>}
-          {st !== "abgeschlossen" && <button className="btn-ghost sm" onClick={() => entscheiden(g, "abgeschlossen")}>{tt("🔒 Kontrolle abschließen")}</button>}
-          {e && <button className="linkbtn" onClick={() => entscheiden(g, "offen")}>{tt("↩ wieder öffnen")}</button>}
+          {st !== "abgeschlossen" && <button className="btn-ghost sm" title={zuMonat ? tt("Abgeschlossener Monat — Grund angeben") : ""}
+            onClick={() => entscheiden(g, "bestaetigt")}>{tt("✓ Situation bestätigen")}{zuMonat ? " 🔒" : ""}</button>}
+          {st !== "abgeschlossen" && <button className="btn-ghost sm" title={zuMonat ? tt("Abgeschlossener Monat — Grund angeben") : ""}
+            onClick={() => entscheiden(g, "abgeschlossen")}>{tt("🔒 Kontrolle abschließen")}</button>}
+          {e && <button className="linkbtn" title={zuMonat ? tt("Abgeschlossener Monat — Grund angeben") : ""}
+            onClick={() => entscheiden(g, "offen")}>{tt("↩ wieder öffnen")}{zuMonat ? " 🔒" : ""}</button>}
         </div>)}
       </div>);
     })}

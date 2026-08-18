@@ -13919,3 +13919,104 @@ BESTÄTIGT` · **0 erreur console**.
 > muets. La deuxième leçon est plus dure : quand on corrige une famille de
 > portes, **il faut compter les portes**. Le n°231 en a trouvé quatre. Il y en
 > avait cinq.
+
+---
+
+# TEST 53 — CLAUSE 5 FERMÉE · DÉFAUT n°239 CLOS
+
+**18.08.2026 ~02:50** · chunk `index-8kawEb7z.js` (lu au `script[src]` avant
+chaque geste) · Version ID `feaf022f-13d7-46ee-a7c4-4471ebb9b3b3` · profil
+**Administrator**, écran `Durchführung → Präsenz-Kontrolle`.
+
+## Ce qui était faux
+
+La règle §5.2 existait, elle était juste, et `durchfuehrungRepository.setzen`
+l'appelait bien. **`PraesenzKontrolle.jsx#entscheiden` ne l'appelait jamais** :
+il allait droit à `kontrolleRepository.setzen`. Famille **(iii)** — le
+déclencheur manquant.
+
+Et il n'y avait pas UNE porte sur cet écran. Il y en avait **CINQ** :
+
+| # | porte | ce qu'elle écrit | garde AVANT |
+|---|---|---|---|
+| 1 | `✓ Situation bestätigen` | `state:elkontrolle` | aucune |
+| 2 | `🔒 Kontrolle abschließen` | `state:elkontrolle` | aucune |
+| 3 | `↩ wieder öffnen` | `state:elkontrolle` | aucune |
+| 4 | `Ist von` / `Ist bis` | **`state:ist` — les heures qui partent en paie** | **aucune, et AUCUNE trace Verlauf** |
+| 5 | `🟢 anwesend` / `🔴 abwesend` | `state:anwesen` | **aucune, et AUCUNE trace Verlauf** |
+
+Les portes 4 et 5 sont les pires : ce sont elles qui portent l'argent — « une
+Ist-Zeit CONFIRMÉE est exactement ce que le Lohn paiera » (famille 08) — et
+elles n'écrivaient pas une ligne d'histoire.
+
+## Le correctif
+
+La garde vit au **point de passage unique** `kontrolle.js#setzen` : elle appelle
+`korrekturKontext`, refuse ce qui n'est pas recevable, et nomme l'entrée du
+Verlauf `korrektur_<art>` en y attachant **l'attestation qu'elle remplace**
+(`details.ersetzt`). Elle tient donc quel que soit l'appelant — pas seulement
+quand l'écran a bien voulu la demander (leçon S-072). L'écran, lui, la
+**demande** : bandeau du mois clos, 🔒 sur les cinq portes, boîte à motif
+obligatoire. Les portes 4 et 5 n'ont pas de repository : la même règle y est
+consultée à la main, avec sa trace, et **seulement quand la valeur change
+vraiment** — un `onBlur` qui n'a rien modifié ne réclame rien.
+
+## Ce qui a été mesuré — différentiel A → B → A'
+
+**A · mois OUVERT.** Un seul `hint`, aucun 🔒 sur aucun bouton.
+`P-TEST17-STORNO · Do 20.08.26 · VOM EINSATZLEITER BESTÄTIGT ·
+wilfried_r@yahoo.fr · 18.08.2026, 02:08`.
+
+**B · mois CLOS** (photo `3 / 19:00 / 88,00 €`, `⚠ 16 Punkte offen`) :
+
+- bandeau **`🔒 Abgeschlossener Monat: August 2026. Eine Änderung der
+  Präsenz-Kontrolle ist dann eine Korrektur: Grund ist Pflicht, sie wird im
+  Verlauf als späte Korrektur bzw. Nachtrag geführt.`** ;
+- les **cinq** portes portent 🔒 et le titre `Abgeschlossener Monat — Grund
+  angeben` ;
+- clic sur `↩ wieder öffnen` — **le geste exact qui réussissait en silence** :
+  la boîte `Korrektur in einem abgeschlossenen Monat — Grund ist Pflicht`
+  s'ouvre, `Korrektur speichern` naît **`disabled: true`**, et la **sonde
+  `prompt`/`confirm` armée AVANT le clic reste VIDE** — aucune fenêtre système,
+  la boîte est celle de la maison ;
+- **`Abbrechen` n'écrit RIEN** : l'attestation reste `18.08.2026, 02:08`, mot
+  pour mot. C'est précisément ce que l'ancien clic écrasait ;
+- avec motif, la correction passe (`ABWEICHUNG GEMELDET`) et le **Verlauf** dit
+  `✓ Durchführung · korrektur nachtrag · 18.08.2026, 02:49 · 👤
+  wilfried_r@yahoo.fr · Administrator · bestaetigt → offen · 💬 P-n239
+  Stundenzettel nachgereicht — Ist-Zeiten stimmen nicht · tag: 17.08-23.08.26 ·
+  bi: 2 · d: 3 · schichtDatum: 2026-08-20 · baustelle: P-TEST17-STORNO`.
+  L'entrée juste en dessous — `kontrolle offen · 18.08.2026, 02:07`, **sans
+  motif et sans `schichtDatum`** — est le geste muet d'il y a 42 minutes : les
+  deux se lisent côte à côte, et ne se ressemblent plus ;
+- **famille** : clic sur `🔴 abwesend` de `T14-MA-B` → la même boîte s'ouvre,
+  nommant la personne et le champ (`T14-MA-B · P-TEST17-STORNO · 20.08.26` ·
+  `Anwesenheit — …`), bouton `disabled`. Annulé : **les deux boutons restent
+  éteints**, rien n'a été écrit.
+
+**A' · mois ROUVERT** (motif `P-n239 — Sol wiederhergestellt …`) : bandeau
+disparu, 🔒 disparus des cinq portes, `VOM EINSATZLEITER BESTÄTIGT` rendu —
+avec, en plus, le motif visible sur la carte.
+
+## Sol rendu
+
+`Summe 3 · 19:00 · 88,00 € · – · 88,00 € · −6,98 € · 81,02 €` ·
+`MONATSABSCHLUSS — August 2026 : 16 OFFEN` (mois **ouvert**, comme au boot) ·
+`P-TEST17-STORNO` de nouveau `VOM EINSATZLEITER BESTÄTIGT` · **0 erreur
+console**.
+
+## Invariants rendus
+
+**STATUS** — un mois clos ne peut plus changer de fondement sans que quelqu'un
+le nomme : profil, motif, et une entrée qui porte SON nom. **TIME** — les
+heures réelles (`state:ist`) et la présence (`state:anwesen`) d'un mois payé ne
+se déplacent plus sans trace. **MONEY** — le correctif ne touche pas un centime :
+`88,00 € / −6,98 € / 81,02 €` identiques aux trois états du mois.
+
+> **LEÇON.** Le n°238 avait laissé une phrase : « quand on corrige une famille
+> de portes, il faut COMPTER LES PORTES ». Le n°239 la reprend au mot. Le
+> constat de départ en nommait une ; l'écran en avait cinq — et les deux qui
+> portaient l'argent, les Ist-Zeiten et la présence, étaient précisément celles
+> que personne n'avait regardées, parce qu'elles n'ont pas de repository où
+> aller chercher une règle. **Une porte sans repository n'est pas une porte de
+> moins : c'est une porte sans serrure.**

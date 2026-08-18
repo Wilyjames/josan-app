@@ -17,6 +17,7 @@ import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js";
+import { korrekturKontext } from "./repository.js";
 
 export const KONTROLLE_KEY = "state:elkontrolle";
 export const KONTROLLE_QK = ["elkontrolle"];
@@ -63,11 +64,42 @@ const _roh = {
 
   /** La décision de l'Einsatzleiter : 'bestaetigt' (situation finale validée),
    *  'abgeschlossen' (contrôle clôturé) ou 'offen' (retirer la décision).
-   *  Tracée au Verlauf central : ancien→nouveau, acteur+rôle, date+heure, motif. */
-  async setzen({ tag, bi, d, status, wer, bemerkung, baustelle }) {
+   *  Tracée au Verlauf central : ancien→nouveau, acteur+rôle, date+heure, motif.
+   *
+   *  ============================================================
+   *  18.08 · DÉFAUT n°239 — LE VERROU DU MOIS CLOS N'ÉTAIT POSÉ QU'À UNE
+   *  PORTE.
+   *
+   *  §5.2 dit qu'après le Monatsabschluss une modification n'est plus un
+   *  constat mais une CORRECTION : profil autorisé, motif obligatoire,
+   *  entrée au Verlauf sous son nom (« späte Korrektur » / « Nachtrag
+   *  nötig »). La règle EXISTE (`korrekturPruefen`), elle est JUSTE, et
+   *  `durchfuehrungRepository.setzen` l'appelle bien. Cette porte-ci ne
+   *  l'appelait pas.
+   *
+   *  Mesuré à l'écran (TEST 53), sur un mois fermé trois minutes plus tôt :
+   *  « VOM EINSATZLEITER BESTÄTIGT · 16.08.2026, 17:17 » redevenait
+   *  « ABWEICHUNG GEMELDET » en UN clic — sonde `prompt`/`confirm` restée
+   *  VIDE, aucun motif, aucun contrôle de profil, une ligne de Verlauf
+   *  indiscernable d'une réouverture ordinaire, et l'attestation d'origine
+   *  ÉCRASÉE. Or cette Präsenz est, de l'aveu du code (n°95), « die
+   *  Grundlage der LN-Prüfung » : les heures réellement faites, celles qui
+   *  justifient le Nachweis puis la facture.
+   *
+   *  Famille (iii) — un déclencheur manquant : la règle est écrite, elle est
+   *  lue, et rien ne l'appelle quand le fait arrive par CETTE porte. Elle
+   *  vit désormais au point de passage unique (comme le motif d'Ausfall,
+   *  S-072) : elle tient quel que soit l'appelant, pas seulement quand
+   *  l'écran a bien voulu la demander.
+   *  ============================================================ */
+  async setzen({ tag, bi, d, status, wer, bemerkung, baustelle, schichtDatum, rolle }) {
     if (!tag || bi == null || d == null) throw new Error("Schicht unvollständig");
     if (!["bestaetigt", "abgeschlossen", "offen"].includes(status))
       throw new Error("Unbekannter Kontroll-Status");
+    // §5.2 — `null` tant que le mois est ouvert (ou que la date est inconnue) :
+    // le cas de tous les jours ne change pas d'un pouce.
+    const korrektur = await korrekturKontext({ schichtDatum, rolle, notiz: bemerkung });
+    if (korrektur && !korrektur.erlaubt) throw new Error(korrektur.fehler.join(" · "));
     const S = await sGet(KONTROLLE_KEY, {});
     const k = kontrollKey(tag, bi, d);
     const alt = (S || {})[k] || null;
@@ -78,11 +110,25 @@ const _roh = {
     await sSet(KONTROLLE_KEY, neu);
     try {
       await logEreignis({
-        domaene: "durchfuehrung", aktion: "kontrolle_" + status,
+        domaene: "durchfuehrung",
+        // §5.2 : « nouvelle entrée Verlauf, correction tardive ou Nachtrag
+        // IDENTIFIÉE ». Le mois OUVERT garde son nom ordinaire — c'est le cas
+        // de tous les jours, et le renommer noierait la distinction qu'on
+        // cherche justement à rendre lisible.
+        aktion: korrektur ? "korrektur_" + korrektur.art : "kontrolle_" + status,
         akteur: wer || null,
         vorher: (alt && alt.status) || "offen", nachher: status,
         grund: clean(bemerkung) || null,
-        ref: { tag, bi, d, baustelle: clean(baustelle) || null },
+        ref: { tag, bi, d, schichtDatum: clean(schichtDatum) || null,
+          baustelle: clean(baustelle) || null },
+        // Ce que la correction va faire bouger, et l'attestation qu'elle
+        // remplace : sans elle, « bestätigt le 16.08 à 17:17 » disparaîtrait
+        // sans laisser de trace de ce qu'elle disait.
+        ...(korrektur ? { details: { was: "kontrolle", status,
+          art: korrektur.art, wort: korrektur.wort,
+          wirktAuf: korrektur.wirktAuf, hinweis: korrektur.hinweis,
+          ersetzt: alt ? { status: alt.status, wer: alt.wer || null, ts: alt.ts || null } : null } }
+          : {}),
       });
     } catch (e) { console.warn("[kontrolle] Verlauf", e); }
     try { queryClient.invalidateQueries({ queryKey: KONTROLLE_QK }); } catch { /* hors React */ }
