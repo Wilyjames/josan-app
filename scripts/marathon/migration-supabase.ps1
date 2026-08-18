@@ -297,15 +297,23 @@ foreach ($f in $enAttente) {
             #  - politique trop stricte -> aucune erreur, mais le role voit
             #    MOINS de lignes que le proprietaire : l'ecran serait vide en
             #    silence. On compte donc avant/apres bascule de role.
+            #  L'extraction attrape parfois des FONCTIONS ou d'autres objets
+            #  (mesure du 18.08 16:23 : app_state_ist_lohn est une fonction,
+            #  la sonde count(*) a leve 42P01 et annule tout le fichier 5).
+            #  Plutot que raffiner la regex, on demande a Postgres lui-meme :
+            #  to_regclass rend NULL pour tout ce qui n'est pas une relation,
+            #  et la garde ne sonde que ce qui se lit vraiment.
             $lignes = foreach ($t in $touchees) {
                 $tq = $t -replace '"', '""'
                 @"
-  select count(*) into n_prop from public."$tq";
-  set local role authenticated;
-  select count(*) into n_app from public."$tq";
-  reset role;
-  if n_app < n_prop then
-    raise exception 'GARDE DROITS : authenticated ne voit que % lignes sur % dans $t', n_app, n_prop;
+  if to_regclass('public."$tq"') is not null then
+    select count(*) into n_prop from public."$tq";
+    set local role authenticated;
+    select count(*) into n_app from public."$tq";
+    reset role;
+    if n_app < n_prop then
+      raise exception 'GARDE DROITS : authenticated ne voit que % lignes sur % dans $t', n_app, n_prop;
+    end if;
   end if;
 "@
             }
