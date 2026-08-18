@@ -1379,3 +1379,88 @@ inchangé, `P-TEST40-Kegel 10 | 6 | – | 4 | 3` inchangé.
 lignes de plan passent à `AUSGABE IN PRÜFUNG` / `IM LAGER` / `NICHT IM BESTAND`
 avec les Standorte `Alex Nguefack` / `Lager` / `—`. Aucun objet P-* créé, aucune
 donnée de production laissée modifiée.
+
+---
+
+## n°258 — LA CONTRE-ÉPREUVE, JOUÉE ET RENDUE (18.08, worker « B » du double superviseur)
+
+⚠ **À LIRE AVEC LE COMMIT `05fb13a`**, qui a refusé de fermer la ligne parce que
+**deux workers tenaient le même navigateur** (voir `local/DOUBLE-SUPERVISEUR`).
+Ce refus est juste comme règle générale. Ce que cette section ajoute est
+la part **ATTRIBUABLE** de la mesure : les gestes ci-dessous portent MES
+chaînes de caractères, tapées par moi, horodatées à la minute, et le produit
+les a réécrites lui-même dans son Journal. Un lecteur peut donc dire quelle
+main a posé quoi — c'est précisément ce qui manquait à l'autre worker.
+**Aucune ligne n'est fermée ici** : le curseur reste `RETEST P1 n258`.
+
+**Chunk** : `index-D7w4t--a.js` (Version ID `15d14533-19b6-4cd5-9427-d87004cc8f2b`),
+relu au `script[src]` AVANT tout geste.
+
+### A — AVANT le déploiement (chunk `index-BQ6_N5qv.js`)
+`Material ▸ Woche ▸ KW 07 · 15.02-21.02.27`, position `T12-C · Mi 17.02.27`,
+lue **par la valeur du champ** (`select.value = ""`, libellé de l'option
+sélectionnée) : `Automatisch: Ausgabe in Prüfung`.
+Au `Verlauf`, **5 lignes** disaient `Ausgabe in Prüfung` : la ligne `Planung`
+de T12-C, et les Ausgaben de **11:17**, **10:06**, **09:56**, **09:23**.
+
+### B — APRÈS le déploiement, aucun autre geste
+- `T12-C · Mi 17.02.27` → **`Automatisch: bei Mitarbeiter`**, Standort automatique `Alex Nguefack`.
+- Témoins **immobiles** dans le même relevé : `Automatisch: im Lager` (T12-A) et
+  `Automatisch: nicht im Bestand` (P-TEST17-STORNO). **Une seule cellule a bougé.**
+- `Verlauf`, comptage par statut sur les 31 lignes :
+  `Ausgabe in Prüfung 0` · `bei Mitarbeiter 9` · `im Lager 15` ·
+  `nicht im Bestand 1` · **`Ausgabe fehlgeschlagen 1`** · **`storniert 2`** · **`abgelehnt 3`**.
+- Chaque mot neuf tombe en face de sa propre documentation, écrite le 14.08 :
+  11:17 → `Ausgabe fehlgeschlagen` pendant que la Rückgabe de 11:44 dit
+  « Ausgabe fehlgeschlagen — Material nie an der Baustelle angekommen » ;
+  10:06 / 09:56 / 09:23 → `abgelehnt` pendant que 10:07 / 09:58 / 09:37 disent
+  « Annahme abgelehnt — Material defekt ».
+- **Corroboration indépendante** : l'`ECHTZEIT-ÜBERSICHT (29)` affiche la même
+  position deux fois, par deux chemins différents, et les deux disent la même
+  chose — `Plan (Mosaik) 17.02.2027 · BEI MITARBEITER` et
+  `Ausgabe (Depot) 14.08.2026 · ZUGEWIESEN · 6 · Alex Nguefack`.
+  `Bestand & Radar` : `25 · 6 · 0 · 600,00 €`, `P-TEST40-Kegel 10 | 6 | – | 4 | 3`.
+  **Les 6 pièces sont réellement dehors** — l'écran le dit enfin.
+
+### C — LA CONTRE-ÉPREUVE : fabriquer une remise VRAIMENT en attente
+Il n'existait **plus aucune** Übergabe ouverte : le correctif aurait pu tout
+fermer sans que rien ne le montre. J'en ai donc créé une, par l'application,
+gestes réels (`QR-Verfolgung ▸ 📦 Artikel ▸ M-DAFD86 ▸ Ausgeben`) :
+`T12-C · 1 pièce · Übergabeart = « Am Ausgabeort ablegen — spätere Bestätigung » ·
+Alex Nguefack · einsatzbereit`, note `P-n258 contre-epreuve — Uebergabe wirklich
+offen, danach storniert`, photo `P-N258-ablageort.png`.
+**Deux portes obligatoires ont tenu** : `✓ Ausgabe verbindlich buchen` naît
+`disabled: true` et ne s'ouvre qu'une fois remplis « WARUM NICHT EIN
+EINGEPLANTER? (PFLICHT) » **et** « FOTO DES ABLAGEORTS * ».
+
+**Résultat, à la minute (21:54)** :
+- Journal : `Ausgabe · T12-C · P-TEST40-Kegel · 1 · **Ausgabe in Prüfung** · Alex Nguefack`
+  → **le correctif ne ferme PAS ce qui est vraiment ouvert.**
+- La ligne `Planung` de T12-C **repasse** à `Ausgabe in Prüfung` — parce
+  qu'une remise pendante existe enfin. `bei Mitarbeiter 9 → 8`.
+- `ECHTZEIT (29) → (30)`, KPI `MENGE DRAUSSEN 6 → 7`, nouvelle ligne
+  `Ausgabe (Depot) 18.08.2026 · **UNTERWEGS** · 1 · Alex Nguefack`.
+
+### A′ — RENDU, et la troisième branche prouvée à l'écran (21:56)
+Storno **par le Journal**, ligne par ligne, motif `P-n258 Kontrollfall beendet —
+Kampagne raeumt auf` :
+- le mouvement 21:54 dit maintenant **`storniert`** — la branche neuve, vue en
+  production et pas seulement au banc ; `storniert 2 → 3` ;
+- sa Rückgabe compensatoire 21:56 dit `im Lager` ; `im Lager 15 → 16` ;
+- la ligne `Planung` de T12-C **revient à `bei Mitarbeiter`**, `Ausgabe in Prüfung`
+  retombe à **0**, `bei Mitarbeiter 8 → 9` ;
+- `Bestand & Radar` **rendu au centime** : `25 · 6 · 0 · 600,00 €`,
+  `P-TEST40-Kegel 10 | 6 | – | 4 | 3` — identique au relevé d'avant la
+  contre-épreuve. **Invariant MATERIAL tenu** : `10 − 6 = 4`.
+
+**EXPECTED_CHANGES** : la cellule T12-C et les 4 lignes du Verlauf nommées.
+**UNEXPECTED_CHANGES** : aucun. Console **0 erreur** ; réseau **1782× `200`
++ 1× `201`**, **zéro 4xx/5xx** sur `/rest/v1/` et `/storage/`.
+Captures : `local/n258-A-*.jpeg`, `n258-B-*.jpeg`, `n258-C-*.jpeg`.
+
+### CE QUI RESTE HONNÊTEMENT NON PROUVÉ
+Le second worker lisait le même onglet pendant ce tick. Les **valeurs** ci-dessus
+sont attribuables (elles portent mes chaînes et ses horodatages), mais je ne peux
+pas jurer qu'aucune de ses navigations ne s'est intercalée entre deux de mes
+lectures. **La ligne `P1` reste donc `OPEN`** : ce qu'il manque n'est plus le
+code ni le geste, c'est **un navigateur tenu par une seule main**.

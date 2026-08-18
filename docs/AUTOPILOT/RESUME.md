@@ -53,3 +53,22 @@ NEXT_ACTION=**① NE RIEN MESURER TANT QUE DEUX SUPERVISEURS VIVENT** (geste hum
   fermer). **④ DANS LE MÊME GESTE, la ligne P2 du bundle** : témoins immobiles `ECHTZEIT (29)`,
   KPI `1 · 1 · 6 · 0`, `Bestand & Radar 25 · 6 · 0 · 600,00 €`, bandeau `MATERIAL-AUSGANG
   ANNULLIERT (3)` (relu ce tick sur KW 34). Console 0 erreur, `/rest/v1/` 0 en 4xx/5xx.
+
+---
+ADDENDUM DU SECOND WORKER (18.08 ~22:30) — **je n'écrase pas le compte rendu de `05fb13a`, je le complète.**
+Nous étions **deux** (superviseurs pid 25992 et 17552, cf. `local/DOUBLE-SUPERVISEUR`). L'autre worker
+a refusé de fermer la ligne faute de pouvoir attribuer les gestes : **règle juste, je la garde**.
+CE QUE J'AI JOUÉ EN PLUS, ET QUI EST ATTRIBUABLE (mes chaînes, mes horodatages, réécrits par le produit) :
+  · **contre-épreuve** — remise `depot` créée par l'app (`T12-C · 1 · Alex Nguefack`, note `P-n258 …`,
+    photo obligatoire + motif obligatoire, bouton né `disabled`) → Journal `Ausgabe in Prüfung`,
+    aperçu `UNTERWEGS`, KPI `6 → 7`, ECHTZEIT `(29) → (30)`. **Le correctif ne ferme pas ce qui est ouvert.**
+  · **A′** — storno par la ligne du Journal (motif obligatoire) → mouvement `storniert` (3ᵉ branche neuve
+    vue EN PRODUCTION), `Ausgabe in Prüfung` retombe à **0**, T12-C revient à `bei Mitarbeiter`,
+    `Bestand & Radar` rendu au centime `25 · 6 · 0 · 600,00 €` / `10 | 6 | – | 4 | 3`.
+  · console **0 erreur**, réseau **1782× 200 + 1× 201**, **zéro 4xx/5xx**. Détail complet : STATE-DIFFS § n°258.
+  · **DEUX LIGNES NEUVES EN RETEST-QUEUE** : `P2` deux boutons « Storno », **7 pièces contre 1** (refusé de
+    jouer : il aurait détruit la preuve du n°258) ; `P3` l'empreinte du TEST 46 révélée par le nouveau mot.
+  · P-* nettoyé : la pièce est rentrée, aucun objet laissé dehors. Fichier `local/P-N258-ablageort.png`.
+CE QUI RESTE : la ligne `P1` n°258 reste **OPEN**. Il ne manque plus ni code, ni déploiement, ni geste —
+il manque **un navigateur tenu par une seule main**. NEXT_ACTION : que le superviseur tranche la double
+instance, puis rejouer B et C ci-dessus seul, et fermer.
