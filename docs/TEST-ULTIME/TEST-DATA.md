@@ -90,3 +90,17 @@ miens — la lecon du double superviseur du 18.08.
 | Kasten `P-N260-AUSFALL` créé par erreur en `KW 35 · 26.08-27.08.26` | Wochenplan août 2026 | **SUPPRIMÉ dans le même tick** (LÖSCHEN complet) — motif : un `Ausfallschicht bezahlt` PAIE, et août porte les témoins d'argent de la campagne ; le semis a été refait en mars 2027 |
 | projet `P-N260-PROJEKT` (`Projekt-Nr. P-N260`, Baustelle `P-TEST13-BAU`, Soll `P-N260-KABEL: 3`) | Projekte & Nachträge | **CONSERVÉ, à nettoyer en fin de campagne** |
 | Nachtrag `N-001` (`Material über Soll`, `4 Stück`, `0,00 €`) | dans ce projet | **CONSERVÉ** — **DÉCISION** : la boîte de suppression du projet annonce elle-même « 1 Nachtrag/Nachträge … bleiben bestehen » ; supprimer le projet ferait de `N-001` un orphelin injoignable. **MOTIF** : mieux vaut un objet `P-*` nommé et atteignable qu'un enregistrement sans porte. L'app n'offre aucune suppression de Nachtrag (seulement le circuit `Prüfung → eingereicht → abgelehnt`) |
+
+## `P-n263` — semis du 19.08 (tous rendus, sauf un blob)
+
+| objet | créé | effacé | reste |
+|---|---|---|---|
+| Rückgabe 1× `P-TEST40-Kegel` `zustand=defekt` (T12-C) | 19.08 01:23 | 🗑 audité, motif `P-n263 Sol rendu - Zustandsprobe defekt entfernt` | — |
+| Rückgabe 1× `P-TEST40-Kegel` `zustand=einsatzbereit` (T12-C) | 19.08 01:25 | 🗑 audité, motif `P-n263 Sol rendu - Gegenprobe einsatzbereit entfernt` | — |
+| Ausgabe (Depot) 1× `P-TEST40-Kegel` → Alex Nguefack, T12-C | 19.08 01:33 | 🗑 audité, motif `P-n263 Sol rendu - Ausgabe der Ablehnungsprobe entfernt` | — |
+| Rückgabe compensatoire du refus (`defekt`, `Annahme abgelehnt`) | 19.08 01:34 | 🗑 audité, motif `P-n263 Sol rendu - Rueckgabe der Ablehnungsprobe entfernt` | — |
+| **photo de l'Ablageort** (`P-N258-ablageort.png`, clé `file:` + entrée `state:fileindex` v21→22) | 19.08 01:33 | **non effacée** — le `🗑` supprime le mouvement, pas le fichier | ⚠ **blob orphelin, à retirer au ménage final** |
+
+Sol vérifié rendu deux fois : `Bestand & Radar` = `10 Stück \| 6 \| – \| 4 \| 3`, KPI `AKTUELL DRAUSSEN 6 ·
+UNTER MINDEST 0 · LAGERWERT 600,00 €`, `ECHTZEIT (29)`, `RÜCKGABEN OFFEN (1)`, et les quatre lignes Kegel
+identiques au relevé de boot.

@@ -349,3 +349,24 @@ ADDITIONNE sans les confondre.
 | **Consommateurs** | `App.jsx` l. 4546, `stornoMaterial`, pénurie l. 1043, `postfachMaterial` (n°259), `projektIst` (n°260) |
 | **Preuve** | 18.08, un seul plan, deux lecteurs : Wochenbilanz `Mg. 2` vs projet `7 Stück` → après correctif, `2` des deux côtés (candidat matériel éteint, `2 ≤ 3` du Soll) |
 | **Non éprouvé** | `lib/planNachricht.js` l. 70 — le message envoyé au Mitarbeiter ne lit pas le statut du jour (RETEST-QUEUE `P3`) |
+
+## Fait critique : `defekt` d'un article (établi à l'écran le 19.08)
+
+- **AUTORITÉ** : `material/logic.js#artikelStand` — `defekt = Σ menge` des mouvements
+  `typ === "rueckgabe" && zustand === "defekt"`, borné à `[0, bestand]` ; et
+  `imLager = bestand − draussen − defekt`. Strictement `defekt` : `beschaedigt` et `unvollstaendig`
+  restent disponibles (décision du 09.08, écrite dans le code et affichée par l'écran).
+- **ÉCRIVAINS** : `repository.js#bewegungBuchen` (retour direct au Lager, `<select>` `ZUSTAND BEI
+  RÜCKGABE`) · `#uebergabeBestaetigen` (refus/Teilannahme au Einsatzort — traduit `defekt|beschaedigt`
+  → `defekt` sur le mouvement compensatoire) · `#transferBuchen` (`<select>` du formulaire de transfert)
+  · la Sammel-Rückgabe (`rueckgabeAusnahme`, exception `defekt`) · `#rueckgabeEntscheiden` (reprend le
+  `zustand` de la Rückgabe soumise ; un refus ne crée AUCUN mouvement).
+- **CONSOMMATEURS PROUVÉS** : `lagerInventar` → `Material ▸ Bestand & Radar`, colonnes `DEFEKT` et
+  `VERFÜGBAR` (mesurées `1`/`4` puis `1`/`3`) ; `Material-QR ▸ Journal` (colonne `ZUSTAND`) ;
+  `MEIN VERLAUF` du Mitarbeiter.
+- **CONSOMMATEUR DÉFAILLANT** : `echtzeitUebersicht` ne lit PAS `st.defekt` — il affiche `st.imLager`
+  (qui l'exclut) sous un statut tiré du DERNIER mouvement. Voir `n°263`.
+
+⚠ **À NE PAS CONFONDRE** — `DEFEKT` (colonne de `Bestand & Radar`, autorité `artikelStand.defekt`) et
+le **statut** `defekt` de l'`ECHTZEIT-ÜBERSICHT` (dérivé du dernier mouvement) : deux faits, deux
+autorités, et le second ne compte rien. Même piège que `draußen` vs quantité planifiée (n°262).

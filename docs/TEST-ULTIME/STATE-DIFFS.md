@@ -1902,3 +1902,66 @@ toujours cassée** — la cassée n'a plus de ligne du tout. Voir la ligne `n°2
 einsatzbereit) + `state:notifv2` 743→744, `state:material` v76→77 et v77→78 (les deux suppressions).
 Aucun `POST`/`PUT`/`DELETE`. Contre-mesure indépendante par le Resource Timing de la page : 188 entrées,
 toutes `200`. **Aucun code touché.** Captures : `n263-A-sol-bestand-radar`, `n263-B-defekt-1-verfuegbar-4`.
+
+## RETEST `P3` n°DEFEKT — SECONDE MOITIÉ : LE REFUS PORTE L'ÉTAT (19.08 01:33→01:36, `index-BMIaj4gX.js`)
+
+La ligne de file soupçonnait : « trois Rückgaben portent le motif *Annahme abgelehnt — Material defekt* et
+sont pourtant enregistrées `ZUSTAND: einsatzbereit` — le matériel refusé POUR CAUSE DE CASSE revient donc
+dans le disponible ». **Mesuré : c'est faux, et la mesure dit pourquoi.**
+
+**Pourquoi il a fallu semer** : `MITARBEITER-ANSICHT ▸ Alex Nguefack ▸ Material` ne rendait AUCUNE section
+`ÜBERGABE AM EINSATZORT BESTÄTIGEN` — la seule Depot-Ausgabe en attente avait été stornée au n°258
+(18.08 22:21). Le formulaire de refus n'existe qu'en présence d'une remise à juger. Semis `P-*`, joué et
+effacé dans le même tick.
+
+**BEFORE (sol)** — `10 | 6 | – | 4 | 3`.
+
+**ACTION ① — semis** : `Material-QR ▸ QR-Verfolgung ▸ ↩ Zurücknehmen / Details ▸ ➡ Materialausgabe starten`,
+champs relus à leur `value` : `T12-C · 1 · ÜBERGABEART=depot · Alex Nguefack · ZUSTAND BEI AUSGABE=einsatzbereit
+· FOTO DES ABLAGEORTS=P-N258-ablageort.png`. Le bouton `✓ Ausgabe verbindlich buchen` naît **`disabled: true`**
+et ne s'ouvre qu'une fois la photo jointe ; le placeholder de Menge dit `max 4` (= le `VERFÜGBAR` du sol) ;
+Alex n'étant pas planifié sur T12-C, le champ `WARUM NICHT EIN EINGEPLANTER? (PFLICHT)` apparaît et exige
+son motif. → `MENGE DRAUSSEN 6→7`, `ECHTZEIT (29)→(30)`, ligne neuve `1 · Alex Nguefack · T12-C · UNTERWEGS`.
+
+**ACTION ② — LE REFUS, PAR L'ÉCRAN DE L'HOMME** (`MITARBEITER-ANSICHT ▸ Alex Nguefack ▸ Material`).
+**La réponse à la question de la file, lue au `<select>`** : le formulaire de refus **PORTE** un état —
+`einsatzbereit · gebraucht · beschaedigt · unvollstaendig · defekt` — au-dessus des trois issues
+`✓ Alles annehmen · ◐ Nur teilweise … · ✗ Ablehnen`. Choisi `defekt` → le champ
+**`Mängel beschreiben (Pflicht)`** APPARAÎT dans le même geste (il n'existe pas pour un état sain).
+Motif + Mängel remplis, `✗ Ablehnen` → boîte `Material wirklich KOMPLETT ablehnen? · Es geht zurück ins
+Lager.` dont le bouton dit **`Ja, komplett ablehnen`** (le n°145 tient : le geste affiché est le geste
+demandé). Sonde `prompt`/`confirm` armée AVANT, restée **VIDE**.
+
+**AFTER (état D) — LA CHARNIÈRE PROUVÉE AUX DEUX BOUTS, MÊME OBJET** :
+- **AMONT**, écran du Mitarbeiter, `MEIN VERLAUF (16)` : `↩ P-TEST40-Kegel · zurückgebracht · T12-C ·
+  **Zustand: defekt** · Annahme abgelehnt — P-n263 … · 1 · 19.08.2026, 01:34` — et juste au-dessus la
+  remise d'origine, `➡ … **Zustand: einsatzbereit**` : le Lager a livré du sain, l'homme a refusé du
+  cassé, et **les deux états coexistent sans s'écraser**. `Teile bei dir 7→6`.
+- **AVAL**, Journal du Lager : `↩ Rückgabe · P-TEST40-Kegel · 1 · T12-C · Lager · **defekt** · Annahme
+  abgelehnt — …`, l'Ausgabe d'origine marquée `ANNAHME ABGELEHNT` avec sa photo (`📎 Foto öffnen`).
+- **AVAL**, `Bestand & Radar` : **`10 Stück | 6 | 1 | 3 | 3`**.
+
+**EXPECTED_CHANGES** — dérivés, pas copiés : sol `10/6/0/4` → semis d'1 pièce (`draußen 7`, `verfügbar 3`)
+→ refus rendant 1 pièce `defekt` (`draußen 6`, `defekt 1`, `verfügbar 10−6−1=3`). **`6+1+3=10` ✓.**
+**Ce que cela réfute** : la pièce refusée pour casse **ne revient PAS dans le disponible** — `VERFÜGBAR`
+tombe de 4 à 3 et y reste. Les trois lignes du 14.08 portent `einsatzbereit` parce que le `<select>` du
+refus est resté à sa valeur PAR DÉFAUT pendant que le motif libre disait « Material defekt » :
+**saisie de campagne, pas défaut** — c'est la première branche de l'alternative posée par la file.
+Note : `VERFÜGBAR 3` = `MINDEST 3` et `UNTER MINDEST` reste **0** — le radar se déclenche STRICTEMENT
+en dessous du seuil, pas à l'égalité.
+
+**ACTION ③ — SOL RENDU**, deux suppressions par le `🗑` audité (motifs `P-n263 Sol rendu - …`).
+**AFTER (A′)** : `10 | 6 | – | 4 | 3`, KPI `AKTUELL DRAUSSEN 6 · UNTER MINDEST 0 · LAGERWERT 600,00 €`,
+`ECHTZEIT (29)`, `RÜCKGABEN OFFEN (1)`, et les **quatre** lignes Kegel identiques à l'état A.
+Chunk `index-BMIaj4gX.js` re-relu au `script[src]` APRÈS le dernier geste.
+
+**Console 0 erreur.** Réseau de cette moitié : **1 063 requêtes `/rest/v1/`, zéro 4xx/5xx** — 1 053 `GET`,
+**9 `PATCH`** et **1 `POST` (`201`)**, tous expliqués : `POST` = création de la clé `file:` de la photo,
+`state:fileindex` v21→22, `state:material` v78→79 (semis) + `notifv2` 744→745, `state:material` v79→80
+(refus) + `notifv2` 745→746 + `state:eventlog` 686→687 + `eventlog_archiv` 99→100 (`logEreignis`),
+`state:material` v80→81 et v81→82 (les deux suppressions). Aucun `PUT`/`DELETE`. **Aucun code touché.**
+Capture : `n263-D-refus-defekt-1-verfuegbar-3`.
+
+⚠ **RESTE P-\* À NETTOYER** : le blob photo uploadé à 01:33 (`P-N258-ablageort.png`) demeure dans
+`state:fileindex` (v21→22) — le mouvement qui le portait a été supprimé, le fichier est donc **orphelin**.
+Rien ne l'affiche ; à retirer au ménage de fin de campagne.

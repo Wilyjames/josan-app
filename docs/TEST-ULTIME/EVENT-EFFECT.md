@@ -179,3 +179,29 @@ Chemin INVERSE, prouve le meme jour : `🗑 LN entfernen` -> `frage(...)` -> `da
 ⚠ Lecon d instrument : le bouton d upload n est PAS `disabled` quand la cible est vide. Lire l ecran
 (`🎯 0 BAUSTELLE` + motif) prouve l intention ; seul le depot REEL prouve que la garde tient. La difference
 entre les deux, ici, valait la moitie du tick.
+
+## Refus d'une remise au Einsatzort → l'état du matériel remonte au stock (établi le 19.08, à l'écran)
+
+Chaîne mesurée aux deux bouts, sur un semis `P-*` joué puis effacé (`index-BMIaj4gX.js`) :
+
+`MITARBEITER-ANSICHT ▸ <homme> ▸ Material ▸ ÜBERGABE AM EINSATZORT BESTÄTIGEN` (geste `✗ Ablehnen`,
+`<select>` d'état + `Mängel beschreiben` obligatoire dès `defekt`/`beschaedigt`)
+→ `MaterialMaBereich.jsx` (bouton `✗ Ablehnen`, `frage()` « Ja, komplett ablehnen »)
+→ `materialRepository.uebergabeBestaetigen(id, maName, { zustand, notiz, maengel, annahme: "abgelehnt" })`
+→ ÉCRITURE : l'Ausgabe d'origine reçoit `annahme: "abgelehnt"` + `empfangZustand` **et** un mouvement
+   compensatoire `typ: "rueckgabe"` naît avec `zustand: (zs === "defekt" || zs === "beschaedigt")
+   ? "defekt" : "einsatzbereit"` (repository.js l. 357)
+→ ÉVÉNEMENTS : `materialMelden(...)` (`state:notifv2`) et `logEreignis({domaene:"material",
+   aktion:"annahme_abgelehnt"})` (`state:eventlog` + `eventlog_archiv`) — les quatre écritures ont été
+   vues au réseau
+→ CONSOMMATEURS PROUVÉS À L'ÉCRAN : `MEIN VERLAUF` de l'homme (`Zustand: defekt`) · `Material-QR ▸ Journal`
+   (`defekt`, Ausgabe marquée `ANNAHME ABGELEHNT`) · `artikelStand` → `lagerInventar` →
+   `Material ▸ Bestand & Radar` (`DEFEKT 1`, `VERFÜGBAR 3`).
+
+**Ce que cette entrée ferme** : le déclencheur EXISTE et il est appelé au bon moment — ce n'est pas une
+famille (iii). L'état saisi au refus atteint le stock sans être remplacé par un défaut de repli.
+
+**Ce qu'elle ouvre** : la porte SŒUR — `MaterialAktionSheet ▸ ↩ Zurücknehmen` — accepte `defekt` **sans**
+exiger de `Mängel`, là où `uebergabeBestaetigen` lève « Mängel beschreiben — was genau ist
+defekt/beschädigt? ». Deux portes, une seule exigence : à surveiller (non nommé défaut ce tick, aucune
+clause du Wortlaut n'a encore été lue sur ce point).
