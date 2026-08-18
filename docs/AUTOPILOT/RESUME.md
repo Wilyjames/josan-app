@@ -1,63 +1,62 @@
 PROTOCOL=v6
 PHASE=P1 (TESTS 1..100)
 CURSOR=**TEST 59 — APERÇU EN TEMPS RÉEL** (`TEST-ULTIME-COMPLET.md` l. 883, § « X. MATÉRIEL »).
-  ✅ La file RETEST est **VIDE** (0 ligne `OPEN`) : le mode au prochain boot est **TESTS**.
-STATUS=✅ **TICK_CLOSED — RETEST P3 tranché à l'écran ; il a livré le DÉFAUT n°256, corrigé et prouvé.**
-LAST_CLOSED=**RETEST P3 « `auslaufend` n'est lu par aucun écran » → n°256 — le KPI ne comptait qu'une moitié du fait.**
-  ① **LA MESURE A RETOURNÉ LA QUESTION.** La file demandait : un écran la lit, ou elle
-  disparaît. Avant d'écrire une ligne, les trois onglets du module se contredisaient —
-  KPI `VERTRÄGE: FRIST IM BLICK` = **0** ; 12 cm plus bas `VERTRAG ENDET ·
-  P-TEST51-FRIST-NAH: Vertrag endet in 28 Tagen (2026-09-15)` ; fiche de la même maison
-  `AKTIV · 📄 Vertrag 2026-06-01 → 2026-09-15`. La valeur n'était pas seulement morte :
-  **son absence faisait mentir un chiffre.**
-  ② **LA CAUSE** : les 3 Verträge sont `BEENDET` (bis 2026-08-18) ⇒ `vertragsAlarm`
-  (qui parcourt la collection) rend `[]` ; or `verschwendung` n'écrit sa ligne que pour
-  `quelle === "fiche"` (l. 302), **exprès** pour ne pas la doubler. Les deux moitiés se
-  complètent dans le PANNEAU ; le KPI n'en lisait qu'une. `impakt.auslaufend` **était
-  déjà** la liste complète (les deux sources, par l'autorité n°253/254).
-  ③ **DÉCISION : un écran la lit** — motif : le KPI promet le fait par son propre titre
-  et le contredisait sur le même écran. Balayage de famille : `unterkunftImpakt` ne
-  recopie plus l'arithmétique du terme (il appelle `vertragsHinweis`), et le total sort
-  du JSX pour devenir `fristenImBlick`, écrit une seule fois.
-  ④ **DIFFÉRENTIEL A→B→C→A′** par la porte du produit (`⏰ Vertragswarnung`) : `60`→KPI
-  **1** · `27`→**0** et la ligne du panneau DISPARAÎT (`8→7`) · `28` (borne exacte)→les
-  deux REVIENNENT · `60` rendu → sol identique. **Même frontière ET même `≤` inclusif**,
-  pas seulement un nombre partagé.
-  ⑤ **MONEY** : `MIETE GESAMT 2300,00 €` · `LEERSTAND 2300,00 €` · `KAPAZITÄT 1/14` ·
-  `OPTIMIERUNG (7)` immobiles aux 4 états. **Le panneau n'a gagné aucune ligne.**
-  ⑥ **0 erreur console · 1 241 requêtes `/rest/v1/`, toutes `200`.** Banc `n256` **12/12**
-  à deux étages, rouge-avant **1/12** au message exact de la mesure (`expected +0 to be 1`).
-NEXT_DEFECT=n257 (nextN = 257)
+  Le curseur **n'a pas avancé** : ce tick était une vérification de production, pas un TEST.
+STATUS=✅ **TICK_CLOSED — 4 MIGRATIONS ONT TOUCHÉ LA PRODUCTION ; VÉRIFIÉES UNE PAR UNE, L'APP EST SAINE.**
+  ① **LE STATUT MENTAIT PAR OMISSION.** Le superviseur a conclu `ECHEC_MIGRATION`
+  (exit 7) à `16:23:59` — donc **aucun drapeau `MIGRATION-FRAICHE`**, donc personne
+  n'aurait vérifié. Or le journal (`MIGRATIONS.log` l. 47-60) montre **4 migrations
+  ÉCRITES EN PRODUCTION** à `16:23:55-57` avant l'échec de la 5ème, dont **deux sur
+  les droits de `app_state`** — la table où vit tout l'état de l'app. Vérifier fut
+  donc le tick : s'arrêter au statut, c'était refaire juillet.
+  ② **PHOTO D'AVANT GRATUITE** : l'onglet partagé portait encore le rendu du worker
+  précédent (`16:23:12`), **43 s avant** la 1ère migration. État pré-migration réel.
+  ③ **VÉRIFIÉ UN PAR UN (migration → table → écran, valeurs citées)** — voir
+  STATE-DIFFS § MIGRATIONS DU 18.08 : `version` **adoptée sur 185/185 lectures**
+  (0 repli) · RLS passante **pour la bonne raison** (JWT `role: authenticated`) ·
+  `Mein Konto ▸ TEAM & ROLLEN` **sans « Unbekannte Rolle »**, les 3 nouveaux profils
+  rendus (🏠 Unterkunft · 🚗 Fahrgemeinschaft · 📐 Projektmanager).
+  ④ **LA PREUVE D'ÉCRITURE — une requête tranche les deux migrations `app_state`** :
+  `[PATCH] app_state?key=eq.state%3Aunterkunft_regeln&version=eq.8&select=version => [200]`.
+  L'écran seul ne prouvait rien (`sSet` met à jour le miroir **même hors ligne**).
+  **A→B→A′ constaté APRÈS RECHARGEMENT** (donc relu de la table) : `60`→KPI **1** ·
+  `27`→KPI **0**, ligne disparue · `60` rendu→KPI **1**, ligne revenue. Le n°256 a
+  survécu aux 4 migrations.
+  ⑤ **INVARIANTS AU CENTIME** : `MIETE 2300,00 €` · `LEERSTAND 2300,00 €` ·
+  `Lohn ≈ 256,75 €` · Lohn-Monat août `Summe 88,00 €` (3 Einsätze, `19:00` netto) ·
+  `2/3 bestätigt · 22:30 h` · `KAPAZITÄT 1/14` · `OPTIMIERUNG (7)` — tous inchangés.
+  ⑥ **0 erreur console · 187 requêtes `/rest/v1/`, toutes `200`** (0 sur `/storage/`).
+NEXT_DEFECT=n257 (nextN = 257) — **aucun défaut produit trouvé ce tick.**
 LAST_COMMIT=`(ce tick)` — voir git log
-LAST_BUILD=**index-DUeums3w.js** · Version ID `b044c557-9700-412c-8a86-fdbdc972ab1e`
-AUTH_STATE=**AUTHENTIFIÉ** — onglet retrouvé, aucun bootstrap. Un timeout et deux
-  transport drops sur `browser_evaluate`, **jamais 3 de suite** (`browser_tabs` a répondu
-  entre-temps) → pas de drapeau BROWSER-WEDGED.
-  ⚠ **MIGRATIONS — LE SUPERVISEUR A ESSAYÉ ET ÉCHOUÉ À 15:35, PUIS WILFRID A RÉPARÉ LA
-  PORTE À 15:37.** Log : `Migrations : ECHEC_MIGRATION` (exit 7) sur
-  `20260806000000_app_state_version_cas.sql` — **erreur JSON, pas Postgres** : PS 5.1
-  envoyait le corps en Latin-1 et le premier accent (le tiret cadratin ligne 2) cassait
-  le JSON chez l'API. **PRODUCTION INTACTE** (« 0 deja appliquee(s) avant celle-ci »,
-  BEGIN/COMMIT annulé). Statut hors nomenclature ⇒ enregistré, tick poursuivi sans
-  migrations, aucun contournement inventé. Wilfrid a corrigé lui-même (`7969dba`, envoi
-  en OCTETS UTF-8) — **poussé par ce tick**. **CONSÉQUENCE POUR LE PROCHAIN WORKER** :
-  la porte devrait passer, **5 migrations sont EN ATTENTE**
-  (`app_state_version_cas`, `app_state_rls`, `rolle_unterkunft_fg_pm`,
-  `rolle_zuordnung_drei_neue`, `app_state_lohn_rollen`) ; si `MIGRATION-FRAICHE` apparaît,
-  la vérification écran+console **un par un** est le PREMIER travail du tick.
-OPEN_RESERVES=TEST 8 · 10 · 11 · 12 · 15 · 16 (semis P-* à faire) · 23 · 24 · 46 · n°240
-  · n°242 · TEST 56 porte ③ · n°245 · TEST 57 (a)(b) · TEST 58 (a)(b) · n°247 (a)(b)(c)
-  · n°249 · n°250 `wiederherstellen` sans bouton à son nom · `datencenterBadge` lu par
-  aucun écran · `heuteMonat` RESERVE(écran) · limite mensuelle Kraftstoff RESERVE(écran)
-  · refus de `schichtTor` non observable · `unterkunftImpakt` multi-jours RESERVE(écran)
-  · **NOUVEAU** colonne 🏠 de l'Einsatztabelle non rouverte au n°256 (code intact, jouée
-  au tick précédent, accord colonne↔KPI prouvé au banc sur 7 fenêtres × 2 maisons).
+LAST_BUILD=**index-DUeums3w.js** (inchangé, aucun déploiement ce tick)
+AUTH_STATE=**AUTHENTIFIÉ** — onglet retrouvé, aucun bootstrap. JWT `role/aud =
+  authenticated`, non expiré. 2 timeouts isolés (`screenshot`, `click`), **jamais 3
+  de suite**, appels réussis entre les deux → pas de drapeau BROWSER-WEDGED.
+  ⚠ **ARBRE DE TRAVAIL SALE, ET CE N'EST PAS LA CAMPAGNE** : `package.json`,
+  `package-lock.json` (+8 dépendances `@capacitor/*`) et `capacitor.config.json`
+  (non suivi, `appId de.josancockpit.app`) = **travail iOS/mobile de Wilfrid**.
+  **Non touchés, non commités** ; ce tick n'a commité que des chemins nommés
+  explicitement. Ne jamais les inclure dans un commit de campagne.
+OPEN_RESERVES=**⚠ EN TÊTE — `P0` LA PAIE RESTE LISIBLE PAR TOUTE SESSION CONNECTÉE.**
+  La migration `20260813120000_app_state_lohn_rollen.sql` a été **refusée à tort** :
+  son SQL est sain (rejeu mémoire vert), mais la vérification des droits de
+  `migration-supabase.ps1` interroge les identifiants **comme des tables** —
+  `select count(*) from public."app_state_ist_lohn"` — alors que c'est une
+  **FONCTION** → `42P01` → Postgres annule un fichier correct. Forme **(i) une porte
+  de trop**, dans l'outil. **La porte appartient au superviseur : constaté, documenté,
+  aucun contournement, aucune autre route vers la base.** À trancher par Wilfrid.
+  · **`RESERVE(compte)`** écriture d'un rôle (`✎ Rollen`→`Speichern`) non rejouée :
+  mute un compte Disposition réel + Verlauf irréversible, comptes Zugänge désactivés.
+  · **Anciennes** : TEST 8 · 10 · 11 · 12 · 15 · 16 · 23 · 24 · 46 · n°240 · n°242 ·
+  TEST 56 porte ③ · n°245 · TEST 57 (a)(b) · TEST 58 (a)(b) · n°247 (a)(b)(c) · n°249
+  · n°250 · `datencenterBadge` · `heuteMonat` · limite mensuelle Kraftstoff · refus de
+  `schichtTor` · `unterkunftImpakt` multi-jours · colonne 🏠 de l'Einsatztabelle.
 REOPENED_CHAINS=aucune (phase 2 non entamée) · REOPENED_AXES=aucun (phase 3)
-OPEN_RETESTS=**aucun** — la dernière ligne `OPEN` (`P3 auslaufend`) est CLOSED par le n°256.
-STALE_PASSES=aucun. Le n°256 ne touche que `unterkunft/logic.js` et `UnterkunftUebersicht`;
-  leurs consommateurs (KPI ×3, panneaux) ont été re-mesurés dans le même tick.
-FLAKY_BLOCKERS=aucun. Une ligne `EXPLIQUÉ` ajoutée : suite complète rouge sous charge
-  (8 puis 9 FAIL, ensembles DIFFÉRENTS, presque tous des timeouts 5 s) — **7 945/7 946 à
-  `--testTimeout=25000`**, et les 7 fichiers rejoués seuls font 68/68. Listes complètes
-  relues : aucun vrai échec caché.
-NEXT_ACTION=**TEST 59 — Aperçu en temps réel** (`TEST-ULTIME-COMPLET.md` l. 883).
+OPEN_RETESTS=**aucun `OPEN`** — les 2 lignes ajoutées ce tick sont en `RESERVE` **à
+  dessein** : injouables par un worker (porte du superviseur ; compte inexistant). Les
+  laisser `OPEN` mettrait chaque tick en mode RETEST sans issue — la boucle de v5.4.
+STALE_PASSES=aucun. Aucun code applicatif modifié ce tick ; la base a changé sous les
+  preuves, et c'est précisément ce qui vient d'être re-mesuré à l'écran.
+FLAKY_BLOCKERS=aucun.
+NEXT_ACTION=**TEST 59 — Aperçu en temps réel** (`TEST-ULTIME-COMPLET.md` l. 883) :
+  par article, par chantier, par Mitarbeiter — et `disponible`/`dehors`/`défectueux` exacts.

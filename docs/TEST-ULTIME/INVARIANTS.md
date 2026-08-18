@@ -372,3 +372,34 @@ quatre réglages ; les 3 `KRITISCH LEER` (branche `koepfe === 0`, avant la compa
   (n256 AVAL ③), et à l'écran le suffixe rouge « abgelaufen » est resté absent
   aux quatre états.
 - **IDENTITY / MATERIAL / TIME** — non touchés par ce tick.
+
+## 18.08 — APRÈS QUATRE MIGRATIONS APPLIQUÉES EN PRODUCTION
+
+Contexte : la base a changé **sous les preuves déjà acquises** (colonne `version`
+sur `app_state`, RLS + `revoke … from anon`, enum `rolle` + rattrapage
+`profiles.rolle`). Aucune ligne de code applicatif n'a bougé — c'est donc la
+seule situation où un invariant peut se rompre **sans commit**. Re-mesuré à
+l'écran, en production, après rechargement complet.
+
+- **MONEY** — ✅ tenu, au centime et sur quatre écrans indépendants :
+  `MIETE GESAMT / MONAT 2300,00 €`, `LEERSTAND (BEZAHLT, UNBEWOHNT) 2300,00 €`
+  (Unterkunft ▸ Übersicht), `Lohn ≈ 256,75 €` (Wochenplan KW 34), et
+  `LOHN-GRUNDLAGE AUGUST 2026 · Summe 88,00 €` brutto (Lohn-Monat, 3 Einsätze).
+  Aucun euro perdu, inventé ni compté deux fois par le changement de schéma.
+- **TIME** — ✅ tenu. `✓ 2/3 bestätigt · 22:30 h` et `30:00 h geplant`
+  (Wochenplan) inchangés ; Lohn-Monat `NETTO H 19:00` = `15:00` + `0:00` + `4:00`,
+  la somme des trois lignes rendues. Chaque heure a gardé sa destination.
+- **SINGLE_SOURCE** — ✅ non régressé. Le fait « une échéance à surveiller »
+  (autorité posée aux n°253/254/256) traverse la migration intact : le
+  différentiel `60 → 27 → 60` rejoué **à travers la table** rend au KPI et au
+  panneau la même frontière et le même `≤` inclusif.
+- **STATUS** — ✅ tenu. Aucun objet ne s'est mis à dire deux choses : la ligne
+  `VERTRAG ENDET · P-TEST51-FRIST-NAH … 28 Tagen (2026-09-15)` disparaît et
+  revient **avec** son KPI, jamais l'un sans l'autre.
+- **IDENTITY** — ✅ tenu, et c'est l'invariant que la migration ④ menaçait le
+  plus : `profiles.rolle` a été réécrite côté serveur. `Mein Konto ▸ TEAM & ROLLEN`
+  rend le compte `wilfried_r@yahoo.fr (du)` avec ses **14 profils**, sans
+  « Unbekannte Rolle ». L'app cliente ne lit d'ailleurs jamais `rolle` (seulement
+  `role`/`drole`/`droles`/`aktiv`, `AuthGate.jsx` l. 133/149) — l'identité vue par
+  les écrans n'a pas de second visage.
+- **MATERIAL** — non touché par ce tick (c'est l'objet du TEST 59, à venir).

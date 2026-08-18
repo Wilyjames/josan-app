@@ -1095,3 +1095,126 @@ règles jamais touchées (`fern`, `50 %`).
 Détecté par relecture des `input.value` AVANT toute sauvegarde, champ remis à
 vide, aucune écriture en production. Le piège « vérifier la cible réelle »
 vaut aussi pour un `nth=` de sélecteur.
+
+## MIGRATIONS DU 18.08 — QUATRE ONT TOUCHÉ LA PRODUCTION, VÉRIFIÉES UNE PAR UNE
+
+**CE QUI S'EST PASSÉ, ET POURQUOI CE TICK EST UNE VÉRIFICATION.** Le superviseur
+a ouvert la porte à `16:23:46` et a conclu `ECHEC_MIGRATION` (exit 7). Le statut
+est trompeur : le journal
+(`%LOCALAPPDATA%\JosanMarathon\runtime\MIGRATIONS.log`, l. 47-60) montre que
+**quatre migrations ont bel et bien été écrites en production** avant l'échec de
+la cinquième — dont **deux touchent les droits de `app_state`**, la table où vit
+TOUT l'état de l'app. Aucun drapeau `MIGRATION-FRAICHE` n'a donc été posé, et
+personne n'aurait vérifié. S'arrêter au statut, c'était refaire l'erreur de
+juillet : croire une mécanique au lieu de regarder l'écran.
+
+**PHOTO D'AVANT — gratuite, et c'est une chance.** L'onglet partagé était encore
+chargé de la session du worker précédent (dernier rendu `16:23:12`), soit
+**43 secondes avant** la première migration. Ses valeurs sont donc l'état
+pré-migration réel, pas une reconstitution :
+`✓ 2/3 bestätigt · 22:30 h` · `🕒 30:00 h geplant · Lohn ≈ 256,75 €` ·
+`Benachrichtigungen (72)` · `Entfernungs-Matrix 23 / 23` · `44× ohne Startadresse` ·
+`Optimierbar 0 / 6` · `Unterkunft-Fälle 0 · 2× nicht beurteilbar` ·
+`Plan / Ist 1 / 6 gemessen · 1 / 5 Achsen`.
+Capture : `migration-18-08-A-avant-reload-wochenplan.jpeg`.
+
+### ① `20260806000000_app_state_version_cas.sql` — colonne `version` sur `app_state`
+
+| objet touché | consommateur | écran | mesure |
+|---|---|---|---|
+| `app_state.version` (bigint not null default 0) | `src/supabase.js` `window.storage.get/set` → **tout écran** | Wochenplan, Unterkunft, Lohn-Monat, Mein Konto | **185 / 185** lectures `app_state` partent en `select=value,version` — **0 repli** sur l'ancien `select=value` |
+
+La colonne n'est pas seulement présente : le client l'a **constatée et adoptée**
+(`versionSpalteDa = true`), sur toutes les lectures sans exception.
+
+### ② `20260807000000_app_state_rls.sql` — RLS + `revoke … from anon`
+
+| objet touché | consommateur | écran | mesure |
+|---|---|---|---|
+| `app_state` : RLS activée, policies `app_state_lesen` / `_einfuegen` / `_aendern` (`to authenticated`), droits retirés à `anon` | tout écran | rechargement complet + 4 Bereiche | **187 requêtes `/rest/v1/`, toutes `200`** · **0 erreur console** |
+
+Et la RLS passe **pour la bonne raison** : le JWT de la session porte
+`role: "authenticated"`, `aud: "authenticated"`, non expiré — ce n'est donc pas
+une RLS inerte qui laisse tout passer, c'est la session qui satisfait la policy.
+
+### ③ + ④ `rolle_unterkunft_fg_pm` et `rolle_zuordnung_drei_neue`
+
+| objet touché | consommateur | écran | mesure |
+|---|---|---|---|
+| enum `public.rolle` + 3 valeurs · `profiles.rolle` (rattrapage) | `AuthGate.jsx` l. 133/149 (`role, drole, droles, aktiv`) ; l'éditeur de rôles via `callAdmin({action:"setDroles"})` | **Mein Konto ▸ TEAM & ROLLEN** | **aucun « Unbekannte Rolle »** — le symptôme exact que ③ devait éteindre. Les trois profils s'affichent : **🏠 UNTERKUNFT · 🚗 FAHRGEMEINSCHAFT · 📐 PROJEKTMANAGER**, sur le compte (14 profils) **et** dans la liste d'invitation. `profiles` : 2 requêtes, `200`/`200` |
+
+**Ce que ④ ne pouvait pas changer à l'écran, et il faut le dire** : l'app cliente
+ne lit jamais `profiles.rolle` — elle lit `role`, `drole`, `droles`, `aktiv`
+(seuls appels : `AuthGate.jsx`). `rolle` est la colonne **serveur**, consommée
+par `authorize()` dans les policies. Comme ⑤ a été annulée, les policies de
+`app_state` restent `using (true)` : **l'effet applicatif de ④ est nul par
+construction aujourd'hui**. Ce n'est pas un trou de vérification, c'est la
+topologie — et c'est écrit ici pour qu'on ne cherche pas un effet qui n'existe pas.
+
+### LA PREUVE D'ÉCRITURE — une seule requête tranche ① et ②
+
+L'écran seul ne prouve RIEN ici : `sSet` met à jour le miroir local **même quand
+le réseau refuse** (file hors-ligne, `storage.js` l. 156-163). Un « 27 » affiché
+pouvait donc être un mensonge. Geste joué par la porte du produit
+(Unterkunft ▸ Verträge ▸ `✏ Regeln ändern`), cible relue en `input.value` avant
+chaque sauvegarde (`VERTRAGSWARNUNG TAGE VORHER` — le piège `nth=` du n°256 ne
+s'est pas refermé) :
+
+```
+[PATCH] app_state?key=eq.state%3Aunterkunft_regeln&version=eq.8&select=version => [200]
+```
+
+Une requête, deux migrations prouvées **vivantes sur une écriture réelle** :
+`version=eq.8` est le compare-and-swap de ① (prédicat construit sur la colonne
+née à 16:23:55) ; le `200` avec `select=version` rendu est la policy UPDATE **et**
+la policy SELECT de ② accordées à `authenticated`.
+
+**A → B → A′, chaque état constaté APRÈS rechargement complet** (donc relu depuis
+la table, jamais depuis le miroir) :
+
+| état | `Vertragswarnung` | `VERTRÄGE: FRIST IM BLICK` | ligne du panneau |
+|---|---|---|---|
+| A (sol trouvé) | `60` | **1** | `VERTRAG ENDET · P-TEST51-FRIST-NAH … 28 Tagen (2026-09-15)` |
+| B (écrit) | `27` | **0** | **disparue** |
+| A′ (rendu) | `60` | **1** | **revenue, à l'identique** |
+
+C'est exactement le différentiel du n°256 rejoué à travers la base : le correctif
+du tick précédent a survécu aux quatre migrations.
+
+### INVARIANTS — aucun euro, aucune heure n'a bougé
+
+| invariant | témoin | avant | après |
+|---|---|---|---|
+| MONEY | `MIETE GESAMT / MONAT` | `2300,00 €` | `2300,00 €` |
+| MONEY | `LEERSTAND (BEZAHLT, UNBEWOHNT)` | `2300,00 €` | `2300,00 €` |
+| MONEY | Wochenplan `Lohn ≈` | `256,75 €` | `256,75 €` |
+| MONEY | Lohn-Monat août `Summe` | `88,00 €` | `88,00 €` (3 Einsätze, brutto `88,00 €`) |
+| TIME | `bestätigt` | `2/3 · 22:30 h` | `2/3 · 22:30 h` |
+| TIME | Lohn-Monat `NETTO H` | — | `19:00` (`15:00` + `0:00` + `4:00`) |
+| — | `KAPAZITÄT GESAMT` | `1/14 · 13 frei · 7.14 %` | `1/14 · 13 frei · 7.14 % · 92.86 % leer` |
+| — | `OPTIMIERUNG` | `(7) · bis zu 1000,00 €/Monat` | `(7) · bis zu 1000,00 €/Monat` |
+
+La paie se lit encore : ⑤ ayant été annulée, `app_state_lesen` reste
+`using (true)` — les clés `state:lohn*` répondent comme avant. Constaté, pas déduit.
+
+### ⑤ `20260813120000_app_state_lohn_rollen.sql` — REFUSÉE, ET CE N'EST PAS SA FAUTE
+
+Erreur rendue :
+`42P01: relation "public.app_state_ist_lohn" does not exist`,
+`QUERY: select count(*) from public."app_state_ist_lohn"`,
+`CONTEXT: PL/pgSQL function inline_code_block line 6`.
+
+Ce `select count(*)` **n'est pas dans le fichier de migration** — le fichier ne
+contient aucun bloc `DO`. Il vient de la **vérification des droits de la porte**
+(`migration-supabase.ps1`, ligne de journal « migration sensible aux droits →
+verification du role applicatif sur : app_state_ist_lohn, app_state_lesbar,
+app_state »). La porte extrait les identifiants du SQL et les interroge **comme
+des tables** ; or `app_state_ist_lohn` et `app_state_lesbar` sont des
+**FONCTIONS**. Le rejeu en mémoire était vert (l. 43) : le SQL de la migration
+est sain, c'est le contrôle d'après qui se trompe d'objet — et il a fait annuler
+un fichier correct. Forme **(i) une porte de trop**.
+
+Conséquence à ne pas perdre de vue : la faille que ⑤ devait fermer — **toute
+session connectée lit `state:lohn`** — est TOUJOURS OUVERTE en production.
+Portée en `P0` dans RETEST-QUEUE. La porte appartient au superviseur : constaté
+et documenté, **aucun contournement inventé**, aucune autre route vers la base.
