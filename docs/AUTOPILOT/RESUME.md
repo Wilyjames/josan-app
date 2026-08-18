@@ -28,10 +28,15 @@ LAST_BUILD=**index-DXCfsFb7.js** (relu en fin de tick) — aucun code changé, a
 AUTH_STATE=**AUTHENTIFIÉ** — onglet retrouvé, aucun bootstrap. 3 timeouts Playwright et 1
   transport drop, **jamais consécutifs sur le même geste** (chaque action ayant abouti au
   contrôle DOM suivant) → pas de drapeau BROWSER-WEDGED.
-  ⚠ **MIGRATIONS NON VÉRIFIÉES (9ᵉ fois)** — `migration-supabase.ps1` reste **refusé par la
-  garde de permissions** dans les deux écritures du chemin (antislashs et barres obliques :
-  « This command requires approval »). Aucune autre route tentée (contrat).
-  **À DÉBLOQUER PAR WILFRID** : autoriser `powershell.exe … migration-supabase.ps1`.
+  ✅ **MIGRATIONS — LA PORTE A CHANGÉ DE MAIN PENDANT CE TICK** (commit `f2a2ffc`, 15:16,
+  Wilfrid) : ce n'est plus le worker qui franchit l'étape 10b — **le superviseur exécute
+  `migration-supabase.ps1` avant chaque worker** et pose `localdir/MIGRATION-FRAICHE` sur
+  `APPLIQUE`. Le devoir du worker : **si ce drapeau existe, la vérification écran+console
+  est son PREMIER travail**, et il n'efface le drapeau qu'après preuve écrite dans RESUME.
+  État à la clôture : **drapeau absent**, et le log superviseur ne porte pas encore de
+  ligne « Migrations » — la mécanique neuve est arrivée **après** le lancement du worker 4
+  (15:09). Rien à vérifier ce tick ; **plus rien à débloquer par Wilfrid**. Pour mémoire :
+  les 9 refus précédents venaient bien du mur de permissions, dans les trois orthographes.
 OPEN_RESERVES=TEST 8 · 10 · 11 · 12 · 15 · 16 (semis P-* à faire) · 23 · 24 · 46 · n°240
   · n°242 · TEST 56 porte ③ · n°245 · TEST 57 (a)(b) · n°247 (a)(b)(c) · TEST 58 (a)(b)
   · n°249 · n°250 `wiederherstellen` sans bouton à son nom · `datencenterBadge` lu par
