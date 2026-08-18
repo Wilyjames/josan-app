@@ -1,61 +1,60 @@
 PROTOCOL=v6
 PHASE=P1 (TESTS 1..100)
-CURSOR=**TEST 56 — DEMANDE SANS SCHICHT CONFIRMÉE — TOUJOURS OUVERT.**
-  Le curseur N'A PAS avancé : le navigateur s'est figé avant la dernière
-  preuve. Mode de travail au prochain boot = **RETEST** (3 lignes OPEN).
-STATUS=⚠ **TRANSIENT_FAILURE — navigateur figé (port ouvert, backend mort).**
-  `browser_navigate` 60 s · `browser_tabs` 30 s · `browser_evaluate` muet
-  300 s → drapeau `docs/AUTOPILOT/local/BROWSER-WEDGED` posé pour que
-  `ensure-browser-server.ps1` FORCE la relance. Le code, lui, est **complet** :
-  lint propre, banc 14/14, suite complète passée, build vert, **déployé ET
-  re-mesuré à l'écran** sur trois clauses.
-LAST_CLOSED=**n°243 — CORRIGÉ, DÉPLOYÉ, RE-JOUÉ (le TEST 56, lui, reste ouvert).**
-  `useMeineSchichten` filtrait sur `!e.wirk.fuel` — or `woche.js` l. 306 pose
-  `fuel:false` AUSSI quand la confirmation manque. Le même faux répondait à
-  deux questions : « n'ouvre aucun droit » (Storniert/Ausfall) et « pas ENCORE
-  confirmée ». La Schicht disparaissait en silence, l'écran inventait un motif
-  FAUX (« außer Storniert und Ausfallschicht ») et poussait vers la
-  **Besonderheit** — la porte qui se passe justement de confirmation. Toute la
-  machinerie du Bloc 17 (puce, blocage au clic, blocage à l'envoi, bouton
-  « Zur Bestätigung ») était du **code mort**. Famille **(iii)**.
-  Balayage : **trois portes** (liste ①, sélecteur Multi-Baustelle qui n'avait
-  AUCUNE serrure, `senden` qui ne voyait que la Schicht principale) + **un
-  chemin qui mentait** (`Zur Bestätigung` appelait le même handler que
-  `‹ Zurück zu den Anträgen`).
-NEXT_DEFECT=n244 (nextN = 244 — n°243 nommé et corrigé ce tick)
-LAST_COMMIT=`8e7280b` — n243 (poussé sur origin/v2-socle)
+CURSOR=**TEST 57 — ADRESSES, KILOMÈTRES ET VÉHICULE** (`TEST-ULTIME-COMPLET.md`
+  l. 864) — MAIS le mode de travail au prochain boot reste **RETEST** : deux
+  lignes restent `OPEN` (P2 et P3 ci-dessous) et le BOOT les traite d'abord.
+STATUS=✅ **TICK_CLOSED — TEST 56 CLOS (PASS-JOUÉ), file RETEST P1 vidée.**
+  Aucun code touché ce tick : uniquement des lectures à l'écran + registres.
+  Le navigateur figé du tick précédent était un incident d'OUTIL — le
+  superviseur a relancé le serveur, la session était sur disque, **et le chunk
+  servi est le MÊME** (`index-uFjM8ZXK.js`) : rien n'a été re-joué « à cause du
+  redémarrage », la preuve manquante a simplement été prise là où elle s'était
+  arrêtée.
+LAST_CLOSED=**TEST 56 — les quatre clauses rendues à l'écran.**
+  La 4ᵉ (« proposées ou volontairement exclues ») : la liste rend **SEPT**
+  Schichten là où l'ancien filtre en montrait quatre. Les 4 d'origine sont
+  intactes et **sans puce** ; les 3 neuves portent `⛔ NICHT BESTÄTIGT`
+  (`opacity 0.6`, `title="Erst bestätigen, dann Kraftstoff anfragen"`) et le
+  clic les refuse ; `Mi 19.08 STORNIERT` **toujours absent** — l'exclusion
+  §508/509 n'a pas bougé. ⚠ **L'attente écrite en file (« aucune puce ⛔ »)
+  venait de la liste d'AVANT le correctif : les 3 puces sont le défaut réparé
+  qui se voit, pas une régression.** Charnière prouvée **aux deux bouts**
+  contre le plan du même homme ; discriminant : `P-TEST17-STORNO` storniert le
+  19.08 (absent) / bestätigt le 20.08 (offert). Porte ② (« diente auch »)
+  mesurée en différentiel : refuse la non confirmée **et accepte** la
+  confirmée. Cas neuf mesuré : Schicht **passée** → le bouton fait passer le
+  plan `KW 34` → **`KW 32`** sur la bonne Schicht, `✓ Bestätigen` offert.
+NEXT_DEFECT=n244 (nextN = 244 — aucun défaut nommé ce tick)
+LAST_COMMIT=(voir git log — commit des registres du TEST 56, poussé)
 LAST_BUILD=**index-uFjM8ZXK.js**, Version ID `8c6b5739-daa7-4868-9ffc-135a3015f397`
-AUTH_STATE=**AUTHENTIFIÉ** (GESCHÄFTSFÜHRUNG) au moment du figeage, session sur
-  disque. Aucun AUTH_BOOTSTRAP ce tick. Après relance du serveur : inspecter,
-  ne PAS re-jouer un test à cause du redémarrage.
-  ⚠ **MITARBEITER-ANSICHT prend tout l'écran** : pour en sortir, `browser_navigate`
-  sur la racine (la session survit). ⚠ `browser_take_screenshot` écrit dans le
-  **cwd = racine du dépôt** — les 3 captures `t56-*` ont été déplacées dans
+AUTH_STATE=**AUTHENTIFIÉ**, profil GESCHÄFTSFÜHRUNG, session retrouvée sur
+  disque après la relance du serveur — **aucun AUTH_BOOTSTRAP nécessaire**.
+  ⚠ Le groupe latéral **MITARBEITER-ANSICHT se replie** à chaque re-rendu :
+  cliquer `button.side-grp-h:has-text("Mitarbeiter-Ansicht")` AVANT l'homme,
+  sinon l'en-tête intercepte le clic. ⚠ Sortir de la vue MA = `browser_navigate`
+  sur la racine. ⚠ `browser_take_screenshot` écrit dans le **cwd = racine du
+  dépôt** — les 5 captures `t56-D*` ont été déplacées dans
   `docs/AUTOPILOT/local/captures/` avant le commit.
 OPEN_RESERVES=TEST 8 · 10 · 11 · 12 · 15 · 16 (semis P-* à faire) · 23 · 24 · 46
-  · n°240 « brut immobile / versé qui bouge » (banc seul, injouable sans
-  fabriquer une retenue irréversible) · n°242 « OCR échoue et ne produit AUCUN
-  ticket » (banc seul).
+  · n°240 « brut immobile / versé qui bouge » (banc seul) · n°242 « OCR échoue
+  et ne produit AUCUN ticket » (banc seul) · TEST 56 porte ③ `senden` (prouvée
+  au banc seulement : l'atteindre exigerait d'envoyer une vraie demande).
 REOPENED_CHAINS=aucune (phase 2 non entamée) · REOPENED_AXES=aucun (phase 3)
-OPEN_RETESTS=**TROIS.**
-  · **P1 — TEST 56, preuve manquante** : `T4-MA-STORNO` → Anträge → ⛽ →
-    + Neue Anfrage : les **4** Schichten (`20.08`, `30.12`, `01.01`, `16.02`),
-    **aucune** puce `⛔`, `Mi 19.08 STORNIERT` toujours **absent** ; puis le
-    sélecteur « Diese Fahrt diente auch » (la 2ᵉ porte) ; puis le sol.
+OPEN_RETESTS=**DEUX** (le P1 est CLOSED ce tick).
   · **P2 — revalidation après n°243** (`legacy/App.jsx` touché : tout l'onglet
-    Anträge du MA, Bereich LN, tausch/vorschuss/checkin).
-  · **P3 — la garde du Bloc 17 ne vit qu'à l'écran** : `einreichen` ne vérifie
-    PAS la confirmation. À trancher explicitement.
-STALE_PASSES=**aucun.** Sol NON re-mesuré ce tick (navigateur figé) ; dernier
-  relevé au boot : `Summe 3 · 19:00 · 88,00 €`, `daniel-hebinger −28,48 €`,
-  `22zxqsj −0,59 €`, `T14-MA-B 0,00 €`, `T4-MA-STORNO 0,00 €`. **Aucun geste de
-  ce tick n'a muté une donnée métier** (le seul clic mutant a été refusé par la
-  règle — c'est la preuve elle-même).
-FLAKY_BLOCKERS=aucun. 5 échecs à la suite complète, **tous** « Test timed out in
-  5000ms », sur des fichiers DIFFÉRENTS d'un passage à l'autre (run 1 : n170 ;
-  run 2 : backup-portee, cloche-tous-profils, n163) — les 4 fichiers rejoués en
-  isolé passent en **1,65 s / 57 tests**. Famille de charge déjà consignée.
-NEXT_ACTION=le superviseur relance le serveur Playwright (drapeau posé). Au
-  prochain boot : vider la file RETEST **P1 d'abord** (la preuve manquante du
-  TEST 56, ci-dessus) — et **seulement ensuite** clore TEST 56 et passer au
-  TEST 57 (adresses, kilomètres et véhicule, `TEST-ULTIME-COMPLET.md` l. 864).
+    Anträge du MA, Bereich LN, tausch/vorschuss/checkin, `⛽ Meine Anfragen`).
+    Déjà traversés ce tick sans anomalie : grille Anträge, Kraftstoff-Bereich,
+    `Meine Anfragen` (T12-A `ANGENOMMEN · TANKBELEG FEHLT`), comptes et sol.
+    Restent **LN**, **tausch**, **vorschuss**, **checkin**.
+  · **P3 — la garde du Bloc 17 ne vit qu'à l'écran** : `einreichen` ne relit pas
+    la confirmation. À trancher explicitement (règle de magasin ou d'écran).
+STALE_PASSES=**aucun.** Sol re-mesuré ce tick et **identique au repère** :
+  `Summe 3 · 19:00 · 88,00 € · −6,98 € · 81,02 €`, `16 OFFEN`,
+  `daniel-hebinger −28,48 €`, `22zxqsj −0,59 €`, `T14-MA-B 0,00 €`,
+  `T4-MA-STORNO 0,00 €`, **0 erreur console**. Aucune donnée métier touchée.
+FLAKY_BLOCKERS=aucun. (Famille de charge déjà consignée : « Test timed out in
+  5000ms » sur des fichiers DIFFÉRENTS d'un passage à l'autre, tous verts en
+  isolé. Aucune suite lancée ce tick — aucun code touché.)
+NEXT_ACTION=vider les deux lignes RETEST restantes (**P2 d'abord** : LN, tausch,
+  vorschuss, checkin ; puis **P3**, une décision à écrire, pas une mesure) —
+  **ensuite seulement** TEST 57 (adresses, kilomètres et véhicule).

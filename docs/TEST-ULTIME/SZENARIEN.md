@@ -14683,19 +14683,19 @@ ouvert conserve à l'écran la preuve vivante du n°242.
 
 ---
 
-# TEST 56 — DEMANDE SANS SCHICHT CONFIRMÉE — **OUVERT** (défaut n°243 corrigé, preuve incomplète)
+# TEST 56 — DEMANDE SANS SCHICHT CONFIRMÉE — **PASS-JOUÉ** (défaut n°243 corrigé, quatre clauses rendues)
 
 > Wortlaut / spec (l. 854, verbatim) : « Dépose une demande liée à une Schicht
 > **non confirmée**. Vérifie que l'application bloque, dit pourquoi, ramène à
 > l'étape manquante — et quelles Schichten sont proposées ou volontairement
 > exclues (Storniert, Ausfall). »
 
-**Statut : NON CLOS.** Trois clauses sur quatre sont re-jouées à l'écran sur le
-chunk du correctif. La quatrième — l'exclusion volontaire mesurée sur un
-Mitarbeiter qui a plusieurs Schichten — et la re-mesure du sol n'ont pas pu
-être jouées : le serveur Playwright s'est figé juste après (port ouvert,
-backend mort — trois timeouts sur trois outils différents). **Un tick technique
-n'avance pas le curseur.** La preuve manquante est inscrite en RETEST-QUEUE.
+**Statut : CLOS le 18.08 (tick RETEST P1).** Les trois premières clauses
+avaient été rendues au tick précédent ; la quatrième — l'exclusion volontaire
+mesurée sur un Mitarbeiter qui a plusieurs Schichten — et le sol l'ont été
+ce tick, sur le **même chunk** `index-uFjM8ZXK.js` (aucun code touché entre
+les deux : le figeage du navigateur était un incident d'outil, pas de produit).
+Voir **§ D bis**.
 
 ## A — Le terrain, mesuré avant tout geste (chunk `index-DQj3LORe.js`)
 
@@ -14752,7 +14752,7 @@ Chunk vérifié au `script[src]` **AVANT** le geste (Version ID
 | **bloque** | la carte `23.08.26 · SONNTAG · T18-BAU-NACH-KRANK · 09:00-17:00 · 100 SI` **apparaît**, `opacity 0.6`, `title="Erst bestätigen, dann Kraftstoff anfragen"`. Le clic **ne la sélectionne pas** : `on:false`, aucun `✓` |
 | **dit pourquoi** | puce `⛔ NICHT BESTÄTIGT` sur la carte **+** `Diese Schicht ist noch NICHT bestätigt — erst bestätigen, dann Kraftstoff anfragen.` sous la liste |
 | **ramène à l'étape manquante** | `✅ Zur Bestätigung — Meine Schichten` → onglet **Plan** actif, semaine **KW 34 · 17.08-23.08.26**, Schicht `NICHT BESTÄTIGT · offen` avec son `✓ Bestätigen`. Auparavant : la grille des Anträge, où l'on ne confirme rien |
-| **proposées / exclues** | **NON RE-JOUÉ** — mesuré seulement AVANT le correctif (voir D) |
+| **proposées / exclues** | **RE-JOUÉ le 18.08 sur le même chunk** — voir **§ D bis** : sept Schichten rendues, quatre offertes sans puce, trois montrées-et-refusées, deux Storniert absentes |
 
 Captures : `t56-A1` (liste vide + motif faux), `t56-B1` (montrée, bloquée,
 motivée), `t56-B2` (ramenée au Plan, KW 34, sur la Schicht).
@@ -14773,6 +14773,104 @@ volontaire, conforme. Le banc prouve que le correctif ne la lève pas (`⑧`,
 `⑬` : `zusagePflicht` ne pose jamais `unbestaetigt` sur un Storno ni sur un
 Ausfall). **Mais cette liste n'a pas été re-lue sur le chunk neuf** : c'est
 précisément la re-mesure du voisin que le figeage du navigateur a interrompue.
+
+## D bis — Proposées / volontairement exclues — **RE-MESURÉ** sur `index-uFjM8ZXK.js`
+
+Chunk relu au `script[src]` avant le geste : **identique** à celui de C —
+`index-uFjM8ZXK.js`. Aucun code n'a été touché entre les deux ticks.
+
+`T4-MA-STORNO` → `Anträge` → `⛽ Kraftstoff` → `+ Neue Anfrage`, étape ① rend
+désormais **SEPT** Schichten là où l'ancien filtre n'en montrait que quatre :
+
+| Schicht | puce | `opacity` | `title` | clic |
+|---|---|---|---|---|
+| `05.08.26 · MITTWOCH · T11-BAU-NACHTRAG · 08:00-16:00` | `⛔ NICHT BESTÄTIGT` | `0.6` | `Erst bestätigen, dann Kraftstoff anfragen` | **refusé** |
+| `06.08.26 · DONNERSTAG · T14-BAU-PRAESENZ · 07:00-15:00` | `⛔ NICHT BESTÄTIGT` | `0.6` | idem | **refusé** |
+| `20.08.26 · DONNERSTAG · P-TEST17-STORNO · 07:00-15:00` | — | `1` | — | **accepté** (`on`, `✓`) |
+| `30.12.26 · MITTWOCH · P-TEST22-JAHRESWECHSEL` | — | `1` | — | offerte |
+| `01.01.27 · FREITAG · P-TEST22-JAHRESWECHSEL` | — | `1` | — | offerte |
+| `16.02.27 · DIENSTAG · T12-B · 08:00-16:00` | — | `1` | — | offerte |
+| `18.02.27 · DONNERSTAG · T12-D-APRES · 05:00-13:00` | `⛔ NICHT BESTÄTIGT` | `0.6` | idem | **refusé** |
+
+**Les quatre d'origine sont toutes là, aucune n'a pris de puce**, et le
+`Mi 19.08 STORNIERT` reste **absent** : le correctif n'a pas levé l'exclusion
+§508/509. Les trois entrées neuves sont exactement ce que le n°243 rend
+visible — `7 cartes · 3 puces`, aucune occurrence du mot `Storniert` ni
+`Ausfall` dans la liste.
+
+> **La ligne de RETEST attendait « les 4 mêmes Schichten, aucune puce ⛔ ».**
+> Elle avait été écrite d'après la liste d'AVANT le correctif, qui ne pouvait
+> pas montrer les non confirmées. La clause à tenir est celle de la spec —
+> « proposées ou **volontairement exclues** (Storniert, Ausfall) » — et elle
+> est tenue : les exclues restent exclues, les confirmées restent offertes, et
+> les non confirmées cessent de disparaître sans mot. **Trois chips de plus
+> ne sont pas une régression : c'est le défaut réparé qui se voit.**
+
+### Les deux bouts de la charnière — le plan dit la même chose que la liste
+
+Le statut n'est pas déduit de la liste : il est relu **à la source**, dans le
+plan du même homme.
+
+| plan (amont) | liste Kraftstoff (aval) |
+|---|---|
+| `KW 32` · `05.08 T11-BAU-NACHTRAG · NICHT BESTÄTIGT · offen · ✓ Bestätigen ✕ Ablehnen` | montrée, `⛔`, refusée |
+| `KW 32` · `06.08 T14-BAU-PRAESENZ · NICHT BESTÄTIGT · offen` | montrée, `⛔`, refusée |
+| `KW 34` · **`19.08 P-TEST17-STORNO · STORNIERT`** | **absente** |
+| `KW 34` · **`20.08 P-TEST17-STORNO · ✓ bestätigt`** | **offerte, sans puce, sélectionnable** |
+| `KW 07` · `15.02 T12-A · STORNIERT` · `17.02 T12-C · STORNIERT` | **absentes** |
+| `KW 07` · `16.02 T12-B · ✓ bestätigt` | offerte |
+| `KW 07` · `18.02 T12-D-APRES · NICHT BESTÄTIGT · offen` | montrée, `⛔`, refusée |
+
+**Le discriminant le plus net tient en deux jours consécutifs de la MÊME
+Baustelle** : `P-TEST17-STORNO` le mercredi 19.08 est `STORNIERT` et n'apparaît
+pas ; le jeudi 20.08 il est `✓ bestätigt` et s'offre au clic. Même nom, même
+homme, même semaine — seul le statut change, et le traitement change avec lui.
+`KW 07` rend les trois états sur un seul écran : deux `STORNIERT` exclues, une
+`bestätigt` offerte, une `NICHT BESTÄTIGT` montrée-et-refusée.
+
+Captures : `t56-D1` (les sept cartes), `t56-D3` (le plan KW 07, quatre cas).
+
+### La deuxième porte — « Diese Fahrt/Tankfüllung diente auch »
+
+C'est la porte qui, avant le n°243, **n'avait aucune serrure** : elle ne fuyait
+que parce que le filtre amont vidait la liste. Elle est maintenant mesurée
+pour elle-même, en différentiel :
+
+1. `20.08.26` choisie → le sélectionneur s'ouvre avec les **six** autres
+   Schichten, dont les trois `⛔ NICHT BESTÄTIGT` à `opacity 0.6` ;
+2. clic sur `T11-BAU-NACHTRAG · 05.08.26 · ⛔` → **refusé** (`on:false`,
+   aucun `✓`) et le motif paraît sous la liste :
+   `Diese Schicht ist noch NICHT bestätigt — erst bestätigen, dann Kraftstoff anfragen.` ;
+3. clic sur `P-TEST22-JAHRESWECHSEL · 30.12.26` (confirmée) → **accepté**
+   (`on:true`, `✓`), et le message de refus disparaît ;
+4. re-clic → désélectionnée, formulaire rendu neutre.
+
+**La serrure discrimine, elle ne bloque pas tout** : c'est le point 3 qui le
+prouve, et c'est lui qui manquait à la mesure d'avant. Capture : `t56-D2`.
+
+### Le cas que le correctif fait NAÎTRE : une Schicht **passée** non confirmée
+
+Avant le n°243, une Schicht passée non confirmée était invisible ; la question
+« où mène le bouton ? » ne se posait donc pas pour elle. Elle se pose
+maintenant, et la réponse a été mesurée plutôt que supposée.
+
+Plan positionné sur `KW 34` **avant** le geste (`select.value === "2"`, relevé
+au DOM, pas à l'`innerText`). Étape ① → clic sur `05.08.26` (refusé, motif
+affiché) → `✅ Zur Bestätigung — Meine Schichten` :
+
+```
+onglet Plan actif · select.value === "0" → KW 32 · 03.08-09.08.26
+05 Mi MITTWOCH · T11-BAU-NACHTRAG · 08:00-16:00 · NICHT BESTÄTIGT · offen
+   ✓ Bestätigen   ✕ Ablehnen
+```
+
+**Le trajet est bon jusque dans le passé** : il change de semaine (34 → 32),
+ouvre le bon onglet et se pose sur la bonne Schicht — et `✓ Bestätigen` y est
+réellement offert, donc l'issue n'est pas un cul-de-sac. Capture : `t56-D5`.
+
+**Détail relevé au passage, non défectueux** : le clic refusé sur `05.08` n'a
+pas détruit la sélection valide de `20.08` (`on:true` après le refus). Un refus
+qui effacerait le choix légitime punirait l'homme d'avoir essayé.
 
 ## Banc `n243` — deux étages, **14/14** (rouge-avant **5/14 en échec**)
 
@@ -14798,14 +14896,23 @@ n'établit que la disponibilité de l'adresse (`weekTag`, `block`, `tag`) sur
 l'Einsatz ; le trajet lui-même n'existe qu'à l'écran, et c'est à l'écran qu'il
 a été mesuré (C).
 
-## Sol
+## Sol — **RE-MESURÉ le 18.08, identique au repère**
 
-**NON RE-MESURÉ ce tick** (navigateur figé). Dernier relevé connu, au boot :
-`Summe 3 · 19:00 · 88,00 €`, comptes `daniel-hebinger −28,48 €`,
-`22zxqsj −0,59 €`, `T14-MA-B 0,00 €`, `T4-MA-STORNO 0,00 €`. **Aucun geste de
-ce tick n'a créé, modifié ni supprimé une donnée métier** : toutes les mesures
-sont des lectures, et le seul clic mutant tenté (la carte non confirmée) a été
-**refusé par la règle** — c'est même ce refus qui est la preuve.
+| point | relevé | repère |
+|---|---|---|
+| Lohn-Monat (module) | `Summe 3 · 19:00 · 88,00 € · −6,98 € · 81,02 €` | identique |
+| `LOHN-GRUNDLAGE` (legacy) | `Summe 3 · 19:00 · 88,00 €` | identique |
+| Monatsabschluss | `MONATSABSCHLUSS — August 2026 : 16 OFFEN` (`4 offen · ✓ · ✓ · 6 offen · ✓ · …`) | identique |
+| comptes Kraftstoff | `daniel-hebinger −28,48 €` · `22zxqsj −0,59 €` · `T14-MA-B 0,00 €` · `T4-MA-STORNO 0,00 €` | identiques |
+| console | **0 erreur** | — |
+
+**Aucun geste de ce tick n'a créé, modifié ni supprimé une donnée métier** :
+toutes les mesures sont des lectures, et les deux clics mutants tentés (les
+cartes non confirmées, aux deux portes) ont été **refusés par la règle** —
+c'est même ce refus qui est la preuve. Le seul état laissé derrière est celui
+d'un formulaire jamais envoyé, effacé par le rechargement.
+
+Capture du sol : `t56-D4`.
 
 > **LEÇON.** Un même `false` peut répondre à deux questions différentes. Ici,
 > « cette Schicht n'ouvre aucun droit » et « cette Schicht n'est pas encore
