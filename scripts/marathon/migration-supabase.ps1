@@ -80,6 +80,42 @@ if ([string]::IsNullOrWhiteSpace($dbUrl) -or $dbUrl -notmatch '^postgres(ql)?://
     Sortir "COFFRE_INVALIDE" 2
 }
 
+# ---- PORTE 1b : LA BONNE BASE ----------------------------------------
+#  Mesure du 18.08 : ce poste heberge TROIS projets Supabase, et le CLI
+#  etait lie a « josan-staging » (EN PAUSE) alors que l'application servie
+#  en production parle a « josan ». Une migration lancee sur le projet lie
+#  serait partie a cote - ou dans le vide.
+#  On ne fait donc confiance ni au lien du CLI, ni a l'intuition : la seule
+#  autorite est le VITE_SUPABASE_URL du .env, c'est-a-dire exactement la
+#  base que l'application interroge. La chaine du coffre doit porter CE
+#  ref-la, sinon on ne touche a rien.
+# ----------------------------------------------------------------------
+$refAttendu = $null
+$envFile = Join-Path $Repo ".env"
+if (Test-Path $envFile) {
+    foreach ($l in (Get-Content $envFile -ErrorAction SilentlyContinue)) {
+        if ($l -match 'VITE_SUPABASE_URL\s*=\s*"?https://([a-z0-9]+)\.supabase\.co') {
+            $refAttendu = $Matches[1]
+            break
+        }
+    }
+}
+
+if (-not $refAttendu) {
+    Note "Impossible de lire VITE_SUPABASE_URL dans .env - cible indeterminable."
+    $dbUrl = $null
+    Sortir "CIBLE_INDETERMINABLE" 9
+}
+
+if ($dbUrl -notmatch [regex]::Escape($refAttendu)) {
+    Note "REFUS : la chaine du coffre ne designe pas la base de l'application."
+    Note "  attendu (d'apres .env) : ...$($refAttendu.Substring([Math]::Max(0,$refAttendu.Length-6)))"
+    Note "  Relance setup-supabase-credentials.ps1 avec la chaine du BON projet."
+    $dbUrl = $null
+    Sortir "MAUVAISE_BASE" 9
+}
+Note "Porte 1b : la chaine designe bien la base de l'application."
+
 # ---- PORTE 2 : le banc a blanc ---------------------------------------
 Note "Porte 2 : rejeu des migrations dans un Postgres en memoire..."
 $sortieBanc = Join-Path $runtime "db-apply.out"
@@ -155,21 +191,43 @@ if ($DryRun) {
 }
 
 # ---- PORTE 4 : la sauvegarde -----------------------------------------
+#  MESURE DU 18.08 : sur ce projet, `pitr_enabled = false` et la liste des
+#  sauvegardes physiques est VIDE. Il n'existe donc AUCUN retour en arriere
+#  cote Supabase. Un dump de schema seul protegerait la forme des tables et
+#  laisserait partir les donnees : on sauvegarde donc AUSSI les donnees,
+#  sinon on ne pousse pas. C'est le filet, et il n'y en a pas d'autre.
 $horo = (Get-Date).ToString("yyyyMMdd-HHmmss")
 $dump = Join-Path $sauvegardes "schema-$horo.sql"
-Note "Porte 4 : sauvegarde du schema avant migration..."
+$dumpData = Join-Path $sauvegardes "donnees-$horo.sql"
+
+Note "Porte 4a : sauvegarde du schema..."
 & npx supabase db dump --db-url $env:SUPABASE_DB_URL -f $dump 2>&1 | Out-Null
 if (-not (Test-Path $dump) -or (Get-Item $dump).Length -lt 100) {
-    Note "SAUVEGARDE ECHOUEE - on ne pousse pas sans filet."
+    Note "SAUVEGARDE DU SCHEMA ECHOUEE - on ne pousse pas sans filet."
     $env:SUPABASE_DB_URL = $null
     $dbUrl = $null
     Sortir "SAUVEGARDE_ECHOUEE" 6
 }
-Note "  sauvegarde : $dump ($([math]::Round((Get-Item $dump).Length/1KB)) Ko)"
+Note "  schema : $([math]::Round((Get-Item $dump).Length/1KB)) Ko"
 
-# Ne garder que les 20 dernieres sauvegardes.
-Get-ChildItem $sauvegardes -Filter "schema-*.sql" | Sort-Object LastWriteTime -Descending |
-    Select-Object -Skip 20 | Remove-Item -Force -ErrorAction SilentlyContinue
+Note "Porte 4b : sauvegarde des DONNEES (aucun PITR sur ce projet)..."
+& npx supabase db dump --db-url $env:SUPABASE_DB_URL --data-only -f $dumpData 2>&1 | Out-Null
+if (-not (Test-Path $dumpData) -or (Get-Item $dumpData).Length -lt 100) {
+    Note "SAUVEGARDE DES DONNEES ECHOUEE - refus de pousser."
+    Note "Sans PITR ni dump de donnees, une migration ratee serait definitive."
+    $env:SUPABASE_DB_URL = $null
+    $dbUrl = $null
+    Sortir "SAUVEGARDE_DONNEES_ECHOUEE" 6
+}
+Note "  donnees : $([math]::Round((Get-Item $dumpData).Length/1KB)) Ko"
+Note "  restauration si besoin : psql <url> -f `"$dumpData`""
+
+# Ne garder que les 20 dernieres de chaque sorte.
+foreach ($motif in @("schema-*.sql", "donnees-*.sql")) {
+    Get-ChildItem $sauvegardes -Filter $motif -ErrorAction SilentlyContinue |
+        Sort-Object LastWriteTime -Descending |
+        Select-Object -Skip 20 | Remove-Item -Force -ErrorAction SilentlyContinue
+}
 
 # ---- LA POUSSEE ------------------------------------------------------
 Note "Poussee des $($enAttente.Count) migration(s)..."
