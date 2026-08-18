@@ -108,3 +108,36 @@ peuplent réellement, la voie « contrat » est celle que l'écran déclare fair
 
 Mis en file `RETEST-QUEUE` (P2, `OPEN`). Invariants touchés : **SINGLE_SOURCE**, et
 **MONEY** par le Soll mensuel.
+
+## FAIT — « jusqu'à quand cette Unterkunft est-elle engagée ? » (terme du contrat)
+
+**Tranché le 18.08 par le n°253. Autorité : la collection `vertraege`.**
+
+- **source faisant foi** : `vertraege[].bis` du contrat non-`Beendet` de la maison —
+  celui qui couvre le jour, sinon l'engagement au `von` le plus récent. `bis` vide =
+  **offen**, sans terme inventé.
+- **repli legacy** : `u.vertragsEnde` (fiche), quand la maison n'a **aucune** ligne de
+  contrat. Aucune base ancienne ne perd son terme.
+- **porte unique** : `unterkunft/logic.js#vertragsZeitraum(u, vertraege, datum)` →
+  `{ von, bis, quelle }`. `quelle` (`"vertrag"` | `"fiche"`) est *dans* la réponse :
+  c'est ce qui permet à `verschwendung` de céder l'échéance à `vertragsAlarm` sans
+  deviner. `vertragsEndeAm` en dérive — la règle de choix n'est écrite qu'une fois.
+- **écrivains** : l'onglet 📄 (`UnterkunftVertraege`) pour le contrat ;
+  `UnterkunftHaeuser` (formulaire de création) pour les champs de fiche.
+- **consommateurs** : `monatsKostenAm` → `kostenJeKopf`, `sollKostenMonat` ·
+  `monateVon` → `zahlungsStand` (dettes) et `repository.planErzeugen` ·
+  `unterkunftImpakt` (`auslaufend`, `abgelaufen`, KPI) · `verschwendung` ·
+  `UnterkunftUebersicht#vertragsAlarm` (KPI + cloche) · `UnterkunftHaeuser` (puce 📄) ·
+  **`statistik/sammler.js#kostenAusUnterkunft`** (le loyer qui monte en coût).
+- **doublure connue, non résorbée** : `legacy/App.jsx` l. 3575-3581 (infobulle 🏠) lit
+  encore la fiche seule — RESERVE motivée, en file `P3`. Elle ne diverge que pour une
+  maison **ayant** un contrat.
+
+## FAIT — « le Soll d'un mois de loyer »
+
+Précision apportée par le n°253 : l'autorité était déjà le contrat (n°100), mais
+`zahlungsStand` ne l'interrogeait qu'**une fois**, au 15 du *dernier* mois demandé, et
+appliquait ce taux à tous les mois. Le taux d'un mois gouvernait les autres — et une
+dette passée s'effaçait dès que le contrat était fini au moment du regard. Désormais
+**chaque mois interroge `sollKostenMonat(u, vertraege, monat)`**, la même porte que le
+Statistiker. Un mois sans loyer ne fait toujours pas de ligne.

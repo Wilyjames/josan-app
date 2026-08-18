@@ -16413,3 +16413,130 @@ STAND` des maisons (`2026-08 · 800,00 € · — · OFFEN`) est calculé depuis
 courant) et ce n'est pas fondu ici : trancher « qui fait foi » est une décision de
 lignée, avec sa propre preuve d'écran et son propre balayage. Consigné en DATA-LINEAGE
 et mis en file `OPEN`.
+
+---
+
+## RETEST P2 — « le contrat d'une Unterkunft a DEUX autorités » → **DÉFAUT n°253**
+
+**Verdict : PASS-JOUE.** Tranché, corrigé, déployé, rejoué en production, et l'écran
+rendu à l'état trouvé. Chunks : mesure sur `index-C3RR-e-o.js`, correctif ①
+`index-DAcPx_g1.js`, correctif ② `index-BzHGVGly.js`.
+
+### ① CE QUE L'ÉCRAN DISAIT, AVANT TOUT GESTE
+
+Sur **une seule page** (Unterkunft → 📊 Übersicht), sans rien écrire :
+
+- KPI `VERTRÄGE: FRIST IM BLICK` = **`0`**
+- quinze centimètres plus bas : `VERTRAG ENDET · P-TEST51-FRIST-NAH: Vertrag endet
+  in 28 Tagen (2026-09-15)` — dans un panneau `FRISTEN (8)`
+- onglet 📄 : `VERTRÄGE (0)` « Noch kein Vertrag hinterlegt. »
+- onglet 🏠 : **les quatre** fiches portant chacune `📄 Vertrag <von> → <bis>`
+- et le réglage lu à l'écran : `⏰ Vertragswarnung Tage vorher: 60` — 28 ≤ 60, le KPI
+  aurait dû compter.
+
+### ② LE DIFFÉRENTIEL — A → B → A'
+
+Un **contrat réel** créé par l'écran (P-* enregistré) : `P-TEST49-Unterkunft ·
+P-N253-VERMIETER`, `2026-08-18 → 2026-09-30`, `1,00 €/Monat`, Kündigungsfrist vide.
+Choix du sujet motivé : `aktivAb(P-TEST49)` = `2027-02`, donc son loyer legacy vaut
+`0` et l'argent des autres maisons ne bouge pas.
+
+| | KPI | FRISTEN | la carte de P-TEST49 |
+|---|---|---|---|
+| **A** (trouvé) | `0` | `(8)` | pas de chip €/Monat · `📄 Vertrag 2027-02-01 → 2027-03-31` |
+| **B** (contrat créé) | `1` | `(10)` | **`1,00 €/MONAT`** · `📄 Vertrag **2027-02-01 → 2027-03-31**` |
+| **A'** (contrat beendet) | `0` | `(8)` | pas de chip €/Monat · `📄 Vertrag 2027-02-01 → 2027-03-31` |
+
+**B est le défaut, photographié** : la MÊME carte affiche le prix d'un engagement
+(le contrat d'août-septembre) au-dessus de la période d'un autre (la fiche, 2027).
+Et le panneau imprimait alors **deux** `VERTRAG ENDET` de deux plumes différentes —
+`P-TEST49-Unterkunft — endet in 43 Tagen (2026-09-30)` (collection) et
+`P-TEST51-FRIST-NAH: Vertrag endet in 28 Tagen (2026-09-15)` (fiche).
+
+### ③ LA DÉCISION, ET SON MOTIF
+
+**Un fait, une autorité : le Vertrag fait foi ; `u.vertragsEnde` devient le repli
+legacy** — exactement comme `u.kostenMonat` depuis le n°100.
+
+MOTIF (ordre de décision **2**, la convention que l'application s'était déjà donnée) :
+- le n°100 a tranché le **montant** (« der Vertrag macht den Preis ») et a laissé le
+  **terme** derrière lui — ce n'est pas deux concepts, c'est une moitié de décision ;
+- l'onglet 📄 **déclare lui-même**, à l'écran, que le contrat « macht das Soll des
+  Monats » et que sa Kündigungsfrist calcule la deadline ;
+- `repository.planErzeugen` fabriquait **déjà** un proxy `{ vertragsEnde: v.bis }`
+  pour faire lire le contrat à `monateVon` — le produit traduisait donc déjà
+  contrat → forme-fiche, en un seul endroit, en douce.
+
+Famille **(ii)** — une valeur que personne ne lit : `v.bis` était écrit par l'écran,
+lu par le seul KPI, et ignoré par tout ce qui compte l'argent.
+
+### ④ LE BALAYAGE DE FAMILLE
+
+| lecteur | lisait | corrigé |
+|---|---|---|
+| `monatsKostenAm` l. 130 | `u.vertragsEnde` | `vertragsEndeAm` |
+| `verschwendung` ④ | `u.vertragsEnde` | idem + **cède** l'échéance à `vertragsAlarm` quand la collection répond (sinon doublon dans le même panneau) |
+| `monateVon` | `u.vertragsEnde` | idem (`vertraege` optionnel : `planErzeugen` tombe sur le repli, inchangé) |
+| `unterkunftImpakt` (`abgelaufen`, `auslaufend`) | `u.vertragsEnde` | idem |
+| **`statistik/sammler.js` l. 292** | importait `monateVon` et l'appelait **sans les contrats**, à la ligne d'au-dessus de celle qui chiffrait au contrat | `unterkunftMonate(u, bisMonat, vertraege)` |
+| `UnterkunftHaeuser.jsx` l. 266 | recopiait `u.vertragsBeginn/Ende` sous un loyer venu du contrat | `vertragsZeitraum` |
+
+### ⑤ CE QUE LA CORRECTION A MIS À NU — ET QUI TOUCHE L'ARGENT
+
+`zahlungsStand` sondait l'attendu **une seule fois**, au **15 du dernier mois demandé**,
+et ce taux gouvernait toutes les lignes. Tant que le loyer ne bougeait jamais, cela
+passait. Dès que le terme fait foi, un contrat fini en septembre rend `0 €` au sondage
+de décembre — et **toute la dette d'août et septembre disparaissait de l'écran**.
+Une dette ne s'efface pas parce qu'on la regarde plus tard : chaque mois porte
+désormais son propre Soll, par la même porte que le Statistiker (`sollKostenMonat`),
+et un mois sans loyer ne fait toujours pas de ligne. Banc ⑭bis.
+
+### ⑥ LE PREMIER CORRECTIF NE SUFFISAIT PAS — l'écran l'a dit
+
+Déployé en `index-DAcPx_g1.js`, tous les calculs corrigés, la carte affichait
+**encore** `1,00 €/MONAT` au-dessus de `📄 Vertrag 2027-02-01 → 2027-03-31`. Le défaut
+n'était pas clos : la puce était un **écho brut de la fiche**, pas un calcul. C'est la
+re-mesure d'écran qui l'a trouvé, pas le banc — lequel était vert.
+
+### ⑦ LA PREUVE APRÈS CORRECTIF (`index-BzHGVGly.js`)
+
+- P-TEST49 : `1,00 €/MONAT · 1,00 € JE KOPF` · **`📄 Vertrag 2026-08-18 → 2026-09-30`**
+  — le prix et la période disent enfin le même engagement ;
+- **les trois maisons sans contrat, inchangées au centime** : `800,00 €/MONAT` ·
+  `📄 Vertrag 2026-08-01 → 2026-12-31` · SOLL `2026-08 800,00 € — OFFEN` ;
+  `500,00 €/MONAT` · `📄 Vertrag 2026-06-01 → 2026-09-15` · SOLL `2026-06 / 2026-07 /
+  2026-08` à `500,00 €` chacun (la réécriture per-mois de `zahlungsStand` n'a **rien**
+  déplacé) ; `1000,00 €/MONAT` sur P-TEST51-TEILBELEGT ;
+- Übersicht : `MIETE GESAMT 2300,00 €`, `LEERSTAND 2300,00 €`, KPI `1`,
+  `OPTIMIERUNG (7)`, `FRISTEN (10)` — **une seule** ligne `VERTRAG ENDET` par maison ;
+- **0 erreur console · 441 requêtes `/rest/v1/`, 441 en `200`, aucune 4xx/5xx.**
+
+### ⑧ RESTAURATION — l'écran rendu tel qu'il a été trouvé
+
+Contrat `⏹ Vertrag beenden` (le motif est **obligatoire** et a été donné : « P-N253 :
+contrat de mesure du défaut n253, retiré après la preuve d'écran »). Il passe à
+`BEENDET`, `📆 2026-08-18 → 2026-08-18`, et **reste lisible** comme l'onglet le promet.
+A' mesuré : KPI `0`, `FRISTEN (8)`, `MIETE GESAMT 2300,00 €`, et la carte de P-TEST49
+de nouveau sans chip €/Monat avec `📄 Vertrag 2027-02-01 → 2027-03-31`. Ce geste
+**prouve à l'écran** le cas ④ du banc : un contrat beendet ne dicte plus le terme,
+la fiche reprend la parole.
+
+### ⑨ LE BANC
+
+`src/modules/unterkunft/__tests__/n253-der-vertrag-hatte-zwei-autoritaeten.test.js` —
+**17/17**, deux étages, **rouge-avant 13/16 en échec** (les 3 qui passaient déjà sont
+celles que l'ancien code satisfaisait par coïncidence).
+UNIT : la règle par la surface exportée (`vertragsZeitraum`, `vertragsEndeAm`) et les
+consommateurs d'argent. KETTE : **`statistik/sammler.js`**, le vrai module voisin —
+« die Mieten steigen automatisch zu den Kosten des Statistikers auf » — prouvé dans
+les deux sens et **au centime** (`stand.summeOffen` = somme des positions du
+Statistiker), repli legacy compris pour qu'il reste **symétrique**.
+
+### ⑩ RESERVE
+
+`legacy/App.jsx` l. 3575-3581 porte la même lecture dans **l'infobulle** de la colonne
+🏠 de la table d'Einsatz. `vertraege` n'y est **pas en portée** — l'y amener veut dire
+brancher une nouvelle source dans le monolithe que la campagne cherche à démonter — et
+une infobulle ne se prouve pas à l'écran (leçon du n°149). Elle reste **juste** pour
+toute maison sans contrat, c'est-à-dire les quatre d'aujourd'hui. Mise en file, non
+maquillée en PASS.

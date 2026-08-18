@@ -255,3 +255,34 @@ Remise en LF des 25 fichiers → `n136` ⑫ vert. **Leçon** : dans ce dépôt l
 ligne sont MIXTES (`durchfuehrung/repository.js` en LF, `einsatzsteuerung/logic.js` en
 CRLF) ; tout aller-retour par git peut donc basculer un fichier et casser un banc qui
 lit du source, sans que le diff n'en montre rien. Vérifier après tout `stash`/`checkout`.
+
+## 18.08 — la suite complète est ROUGE sous charge disque, et le jeu d'échecs CHANGE à chaque tour
+
+Constaté pendant le n°253, deux tours complets de `npx vitest run` :
+
+| tour | durée | échecs | dont `Test timed out in 5000ms` | assertions réelles |
+|---|---|---|---|---|
+| 1 | 417 s (transform 2042 s) | 27 | **25** | 2 |
+| 2 | 458 s (transform 1617 s) | 19 | **18** | 1 |
+
+**Le jeu d'échecs n'est pas le même d'un tour à l'autre** (`design.klassen-existieren`,
+`szenario.17`, `n228` apparaissent au tour 2 ; `n166`, `szenario.14/15/27b`, `n124`
+disparaissent). Rejoués **isolément**, ils passent tous :
+`planung.test.js` 18/18 en 2,7 s (contre un timeout à 5,3 s en groupe) ;
+`n166` vert ; `n247` vert en 1,6 s (contre 9,9 s en groupe) ;
+`src/modules/unterkunft` + `src/modules/statistik` : **547/547**.
+
+Les deux « assertions réelles » sont elles-mêmes des courses :
+`planung` attend un journal via `vi.waitFor`, et `n166` ⑧ lisait l'état laissé par
+son frère ⑦ qui venait de **timeouter** — cascade, pas défaut.
+
+**Cause probable identifiée le jour même** : Wilfrid installait Capacitor pendant la
+campagne (9 paquets `@capacitor/*` apparus dans `package.json` en cours de tick). Un
+`npm install` concurrent affame le disque, et les bancs qui **scannent tout l'arbre
+source** (`design.schrift`, `n91-euro`, `stammdaten`, `n163-glocke`) dépassent la
+limite de 5 s.
+
+**Règle pour les prochains tours** : un échec de la suite complète **ne se déclare
+jamais défaut** sans avoir été rejoué isolément. Ce qui décide, c'est le module touché
+joué seul — et l'écran. Aucun de ces échecs n'a jamais touché `unterkunft` ni
+`statistik`, les deux modules modifiés.

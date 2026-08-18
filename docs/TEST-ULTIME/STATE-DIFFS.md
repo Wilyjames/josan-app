@@ -867,3 +867,38 @@ Leistungsnachweise 5 · KOMMUNIKATION 4 · Bestätigungen 2 · Mitteilungen 1 ·
 
 **Aucun objet `P-*` créé** : les deux écrans mesurés sont des valeurs par défaut de
 formulaire, lues sans jamais valider. La production est rendue à l'identique.
+
+## n°253 — le contrat d'une Unterkunft, A → B → A' (18.08, aucune donnée métier hors le contrat P-*)
+
+**BEFORE (A)** — `index-C3RR-e-o.js`, avant tout geste
+`KPI VERTRÄGE: FRIST IM BLICK = 0` · `FRISTEN (8)` · `MIETE GESAMT 2300,00 €` ·
+`LEERSTAND 2300,00 €` · `OPTIMIERUNG (7)` · onglet 📄 `VERTRÄGE (0)` ·
+carte P-TEST49 : pas de chip €/Monat, `📄 Vertrag 2027-02-01 → 2027-03-31`.
+
+**ACTION** — création par l'écran d'un Vertrag P-* sur P-TEST49
+(`P-N253-VERMIETER`, `2026-08-18 → 2026-09-30`, `1,00 €`, Kündigungsfrist vide).
+
+**AFTER (B)**
+`KPI = 1` · `FRISTEN (10)` · carte P-TEST49 : **`1,00 €/MONAT · 1,00 € JE KOPF`**
+au-dessus de **`📄 Vertrag 2027-02-01 → 2027-03-31`**.
+
+**EXPECTED_CHANGES** — KPI `0 → 1` (le KPI lit la collection) ; `VERTRÄGE (0) → (1)`.
+
+**UNEXPECTED_CHANGES — et c'est le défaut :**
+1. la carte affiche le **prix** d'un engagement et la **période** d'un autre ;
+2. le panneau imprime **deux** `VERTRAG ENDET` de deux plumes différentes
+   (`— endet in 43 Tagen` depuis la collection, `: Vertrag endet in 28 Tagen` depuis
+   la fiche) : deux gabarits de phrase pour un même fait, dans un même panneau ;
+3. `MIETE GESAMT` reste `2300,00 €` alors que le panneau facture `1,00 €/Monat` à
+   P-TEST49 — parce que `sollKostenMonat` sonde le **15 du mois** (le contrat commence
+   le 18) tandis que `verschwendung` sonde **aujourd'hui**. Convention d'échantillonnage
+   assumée, **notée mais non fondue** dans ce défaut : c'est un autre fait.
+
+**AFTER FIX** — `index-BzHGVGly.js`, contrat toujours actif :
+carte P-TEST49 `1,00 €/MONAT · 1,00 € JE KOPF` · **`📄 Vertrag 2026-08-18 → 2026-09-30`** ;
+`FRISTEN (10)` avec **une seule** ligne par maison ; les trois maisons sans contrat
+identiques au centime ; `MIETE GESAMT 2300,00 €`.
+
+**RESTORE (A')** — `⏹ Vertrag beenden` (motif obligatoire donné) :
+`KPI = 0` · `FRISTEN (8)` · `MIETE GESAMT 2300,00 €` · carte P-TEST49 sans chip
+€/Monat et `📄 Vertrag 2027-02-01 → 2027-03-31`. **Identique à A, chiffre par chiffre.**

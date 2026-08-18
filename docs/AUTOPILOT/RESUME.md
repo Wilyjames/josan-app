@@ -1,65 +1,66 @@
 PROTOCOL=v6
 PHASE=P1 (TESTS 1..100)
 CURSOR=**TEST 59 — APERÇU EN TEMPS RÉEL** (`TEST-ULTIME-COMPLET.md` l. 883,
-  section « X. MATÉRIEL »). ⚠ La file RETEST porte **1 ligne `OPEN`** (P2, neuve,
-  posée par CE tick) : le mode au prochain boot est donc **RETEST**, pas TEST 59.
-STATUS=✅ **TICK_CLOSED — RETEST P2 « revalidation après n°252 » JOUÉ ET FERMÉ.**
-  Aucune donnée métier écrite de tout le tick.
-LAST_CLOSED=**RETEST P2 — revalidation après le n°252** (chunk `index-C3RR-e-o.js`
-  relu au `script[src]` avant tout geste). **Rien de ce qui passait n'a cassé.**
-  ① **LA LEÇON DE MÉTHODE** : un défaut de fuseau ne se re-prouve pas en plein
-  midi — à 12:15 UTC et l'heure locale s'accordent, donc un champ pré-rempli
-  afficherait la bonne valeur **même avec le code fautif**. Ce qui discrimine
-  sans toucher à l'horloge, c'est l'**arithmétique dérivée d'aujourd'hui** :
-  `Vertrag endet in 28 Tagen (2026-09-15)` = 18.08+28 ; les **quatre** retards
-  TÜV (`22.07→27`, `09.08→9`, `01.02→198`, `01.03→170`) retombent **tous** sur
-  le 18.08 local ; et Kraftstoff `6,98 € bisher diesen Monat → 12,02 €
-  hochgerechnet` = 6,98 × **31/18** — **l'expression même que le n°252 a
-  réparée**, qui prouve maintenant que jour local et mois local s'accordent.
-  ② **ÉCRANS REJOUÉS** : Unterkunft ×4 vues (`1/14 · 13 frei`, `2300,00 €`,
-  `UNTERKÜNFTE (4)`, `BEDARF (10)` dont le `FREI GESAMT 13` recoupe l'Übersicht,
-  `VON` = `2026-08-18` à `input.value`) · Fuhrpark (`44` véhicules, `TÜV (4)`,
-  `TERMINE (20)`) · Verlauf (`500 · 25 HEUTE · 16 · 61`) · Datencenter (`(5)`,
-  `3·1·1·0`, `(4)`, `◔ 2`, cinq `<select>` `neu·in_bearbeitung·neu·neu·bearbeitet`
-  — identiques aux n°250/251) · Kraftstoff (`KONTEN (4)` = `−28,48 / −0,59 /
-  0,00 / 0,00`) · Lohn (`Summe 3 · 19:00 · 88,00 €`, `PRÜFASSISTENT · 2026-08`)
-  · Fahrgemeinschaft (`2026-08-18`). ③ **UNE IMPRÉCISION DE LA FILE CORRIGÉE** :
-  `dateiName` ne nomme **pas** les cinq portes du n°241 — celles-ci viennent de
-  `lohnDateiname`, qui ne demande jamais la date du jour et ne pouvait donc pas
-  régresser. Porte réellement concernée jouée : Lohn-Monat → **Excel** →
-  **`Josan_Lohn_2026-08_2026-08-18.xlsx`** réellement descendu. ④ **0 erreur
-  console · 2370/2370 requêtes `/rest/v1/` en `200`.**
-NEXT_DEFECT=n253 (nextN = 253)
-LAST_COMMIT=`1f12a42` — les registres de CE tick partent juste après
-LAST_BUILD=**index-C3RR-e-o.js** (inchangé : aucun code touché ce tick)
-AUTH_STATE=**AUTHENTIFIÉ** — session retrouvée sur disque, **aucun bootstrap
-  nécessaire**. ⚠ Playwright est reparti à `about:blank` (3ᵉ fois) : naviguer
-  vers la cible suffit, la session survit. ⚠ **MIGRATIONS NON VÉRIFIÉES (4ᵉ
-  fois)** : `migration-supabase.ps1` de nouveau refusé par la garde de
-  permissions du worker, sous deux formes (tube `2>&1 | tail`, puis la forme
-  exacte du contrat). Aucune autre route vers la base tentée (contrat).
-  **À DÉBLOQUER PAR WILFRID** : autoriser ce script.
+  section « X. MATÉRIEL »). ⚠ La file RETEST porte **2 lignes `OPEN`** (une P2 et
+  une P3, neuves, posées par CE tick) : le mode au prochain boot est **RETEST**.
+STATUS=✅ **TICK_CLOSED — RETEST P2 tranché, corrigé (n°253), déployé, rejoué.**
+LAST_CLOSED=**RETEST P2 « le contrat d'une Unterkunft a DEUX autorités » → n°253.**
+  ① **TRANCHÉ : un fait, une autorité — le Vertrag fait foi**, `u.vertragsEnde`
+  devient le repli legacy comme `u.kostenMonat` depuis le n°100. MOTIF (ordre 2) :
+  le n°100 avait tranché le *montant* et laissé le *terme* ; l'onglet 📄 déclare
+  lui-même que le contrat « macht das Soll des Monats » ; et `planErzeugen`
+  fabriquait DÉJÀ un proxy `{vertragsEnde: v.bis}` pour `monateVon`.
+  ② **DIFFÉRENTIEL A→B→A'** joué en production : KPI `0`/`FRISTEN (8)` → contrat
+  P-* créé par l'écran (2026-08-18 → 2026-09-30, 1,00 €) → KPI `1`/`FRISTEN (10)`
+  avec la MÊME carte affichant `1,00 €/MONAT` au-dessus de `📄 Vertrag 2027-02-01
+  → 2027-03-31` → contrat beendet → retour exact à `0`/`(8)`/`2300,00 €`.
+  ③ **BALAYAGE** : `monatsKostenAm`, `verschwendung` (cède l'échéance à
+  `vertragsAlarm`, sinon doublon), `monateVon`, `unterkunftImpakt`,
+  **`statistik/sammler.js` l. 292** (appelait `monateVon` SANS les contrats juste
+  au-dessus de la ligne qui chiffrait au contrat), `UnterkunftHaeuser` l. 266.
+  ④ **MIS À NU** : `zahlungsStand` sondait l'attendu UNE fois au 15 du dernier
+  mois — un contrat fini en septembre rendait 0 € au sondage de décembre et **toute
+  la dette d'août-septembre disparaissait**. Chaque mois porte son propre Soll.
+  ⑤ **L'ÉCRAN A CORRIGÉ LE BANC** : après le 1ᵉʳ correctif (banc VERT,
+  `index-DAcPx_g1.js`) la carte contredisait encore le loyer — la puce était un écho
+  brut de la fiche. 2ᵉ correctif : `📄 Vertrag 2026-08-18 → 2026-09-30`.
+  ⑥ Trois maisons sans contrat **inchangées au centime** (`800` · `500×3` · `1000`).
+  **0 erreur console · 441/441 `/rest/v1/` en `200`.** Banc `n253` **17/17**,
+  rouge-avant **13/16**.
+NEXT_DEFECT=n254 (nextN = 254)
+LAST_COMMIT=`27dd748` — les registres de CE tick partent juste après
+LAST_BUILD=**index-BzHGVGly.js** (déployé et vérifié au `script[src]` en production)
+AUTH_STATE=**AUTHENTIFIÉ** — session retrouvée sur disque, aucun bootstrap.
+  ⚠ Playwright reparti à `about:blank` (4ᵉ fois) + une page perdue en cours de tick :
+  re-naviguer suffit, la session survit. ⚠ **MIGRATIONS NON VÉRIFIÉES (5ᵉ fois)** :
+  `migration-supabase.ps1` de nouveau refusé par la garde de permissions du worker.
+  Aucune autre route vers la base tentée (contrat). **À DÉBLOQUER PAR WILFRID.**
+  ⚠ **TRAVAIL HUMAIN DANS L'ARBRE, NON TOUCHÉ** : `package.json`, `package-lock.json`
+  et `capacitor.config.json` (9 paquets `@capacitor/*`, appId `de.josancockpit.app`)
+  sont apparus EN COURS DE TICK. Non attribuables à la campagne → laissés tels quels,
+  commits faits par chemins explicites. C'est aussi l'explication des bancs rouges.
 OPEN_RESERVES=TEST 8 · 10 · 11 · 12 · 15 · 16 (semis P-* à faire) · 23 · 24 · 46
   · n°240 · n°242 · TEST 56 porte ③ · n°245 · TEST 57 (a)(b) · n°247 (a)(b)(c)
   · TEST 58 (a)(b) · n°249 · n°250 `wiederherstellen` sans bouton à son nom
   · `datencenterBadge` n'est lu par AUCUN écran (forme (ii), non traité)
-  · `heuteMonat` RESERVE(écran) — visible le 1ᵉʳ d'un mois entre 00:00 et 02:00
-  · **NEUVE — limite mensuelle Kraftstoff RESERVE(écran)** : aucun affichage en
-  lecture seule (`belegverlustErlaubt` n'a aucun appelant hors bancs) et la
-  jouer exige un `belegverlust` **sans inverse**. Banc `n252` ④ la couvre.
+  · `heuteMonat` RESERVE(écran) · limite mensuelle Kraftstoff RESERVE(écran)
+  · **NEUVE — `legacy/App.jsx` l. 3575-3581** : `vertraege` hors portée du monolithe
+  et une infobulle ne se prouve pas à l'écran (n°149). Juste pour toute maison sans
+  contrat. En file `P3`.
 REOPENED_CHAINS=aucune (phase 2 non entamée) · REOPENED_AXES=aucun (phase 3)
-OPEN_RETESTS=**1 ligne P2, NEUVE** — « le contrat d'une Unterkunft a DEUX
-  autorités ». Mesuré sans rien écrire, sur UNE page : KPI `VERTRÄGE: FRIST IM
-  BLICK` = **`0`** pendant que le panneau dit `Vertrag endet in 28 Tagen
-  (2026-09-15)` et que l'onglet 📄 dit `VERTRÄGE (0)` — alors que les **quatre**
-  fiches maison portent chacune leur `📄 Vertrag <von> → <bis>`. Le KPI parcourt
-  la collection `vertraege`, l'avertissement parcourt `u.vertragsEnde` (champ de
-  la MAISON). Va jusqu'à l'argent : l'onglet déclare que le contrat « macht das
-  Soll des Monats », mais le tableau `SOLL` sort de `u.kostenMonat`.
-  **SINGLE_SOURCE + MONEY.** Sans rapport avec le n°252. Voir DATA-LINEAGE.
-STALE_PASSES=**aucun.** Aucun code touché ce tick.
-FLAKY_BLOCKERS=aucun. Rappel du piège de la veille : après tout `stash`/`checkout`,
-  vérifier les fins de ligne (dépôt MIXTE LF/CRLF ; les bancs qui scannent le
-  TEXTE SOURCE avec `\n` cassent pendant que `git diff` reste propre).
-NEXT_ACTION=**RETEST P2 « les deux autorités du contrat d'Unterkunft »** (file non
-  vide → mode RETEST), puis TEST 59 — Aperçu en temps réel (l. 883).
+OPEN_RETESTS=**2 lignes, NEUVES.** ① **P2 — revalidation après n°253** : `zahlungsStand`
+  a changé de forme (Soll par mois) et `statistik#kostenAusUnterkunft` alimente
+  Rentabilität/Defizit/Kostenmodell. Déjà mesuré côté Unterkunft (identique au
+  centime) mais **le Statistiker n'a pas été rouvert à l'écran** — c'est là que la
+  borne des mois compte en euros. ② **P3 — `legacy/App.jsx`** (ci-dessus).
+STALE_PASSES=aucun non traité. Les preuves touchées par n°253 sont couvertes par la
+  ligne de revalidation P2 ci-dessus.
+FLAKY_BLOCKERS=aucun blocage, mais **fait nouveau consigné** : la suite complète est
+  rouge SOUS CHARGE et le jeu d'échecs CHANGE à chaque tour (27 puis 19 échecs, dont
+  25 puis 18 `Test timed out in 5000ms`). Tous verts rejoués isolément ;
+  `unterkunft` + `statistik` **547/547**. Cause probable : `npm install` Capacitor
+  concurrent. **Règle : ne jamais déclarer défaut un échec de suite complète sans
+  l'avoir rejoué isolément.** Voir FLAKY.md.
+NEXT_ACTION=**RETEST P2 « revalidation après n°253 » au STATISTIKER** (Rentabilität je
+  Baustelle · Kosten & Erlöse, poste `unterkunft`), puis la P3 `legacy/App.jsx`,
+  puis TEST 59 — Aperçu en temps réel (l. 883).

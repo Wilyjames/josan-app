@@ -134,3 +134,5 @@ rebours, un retard en jours, une extrapolation en 31/quantième. Quatre retards 
 retombent tous sur le même jour, ou un `×31/18`, disent quel jour le module croit qu'il
 est ; un champ de formulaire, non. À réemployer pour toute revalidation d'un défaut de
 date jouée hors de sa fenêtre.
+
+| RETEST P2 « les deux autorités du contrat d'Unterkunft » → n°253 | retest | **PASS-JOUE** | FRESH | `27dd748` | `index-BzHGVGly.js` | Administrator · Unterkunft (📊 Übersicht, 🏠 Unterkünfte, 📄 Verträge & Zahlungen) | `vertragsZeitraum`, `vertragsEndeAm`, `monatsKostenAm`, `monateVon`, `zahlungsStand`, `unterkunftImpakt`, `verschwendung`, `sollKostenMonat`, `kostenAusUnterkunft`, `UnterkunftHaeuser` | terme du contrat d'une Unterkunft ; Soll mensuel du loyer | `unterkunft/logic.js`, `unterkunft/components/UnterkunftHaeuser.jsx`, `statistik/sammler.js` | SZENARIEN § n°253 ; captures `n253-A1`, `n253-B1`, `n253-B2`, `n253-C1` ; 18.08 |

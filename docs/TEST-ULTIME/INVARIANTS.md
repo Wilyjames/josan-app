@@ -251,3 +251,25 @@ par la voie de la datation, pas du comptage.
 `88,00 € · – · 88,00 €`, `16 OFFEN`, comptes `−28,48 / −0,59 / 0,00 / 0,00`. Aucun
 enregistrement existant n'est réécrit par ce correctif : il change des valeurs par
 défaut de formulaire, des bornes écrites À PARTIR DE MAINTENANT et des noms de fichiers.
+
+## 18.08 · n°253 — SINGLE_SOURCE et MONEY
+
+**SINGLE_SOURCE — violé, puis rétabli.** « Jusqu'à quand cette Unterkunft est-elle
+engagée » avait deux autorités : la collection `vertraege` (KPI, cloche, deadline de
+résiliation) et le champ de fiche `u.vertragsEnde` (loyer, mois de vie, dettes,
+Impakt, repérage, Statistiker). Une seule porte désormais : `vertragsZeitraum`, qui
+rend aussi **d'où** vient sa réponse. Doublure résiduelle nommée et mise en file :
+`legacy/App.jsx` (infobulle). Voir DATA-LINEAGE.
+
+**MONEY — un euro ne se perd pas.** Deux effets mesurés :
+1. le loyer legacy continuait de courir après la fin du **contrat** (le terme lu sur
+   la fiche pouvait être des mois plus tard) — de l'argent facturé sans engagement ;
+2. à l'inverse, `zahlungsStand` **effaçait** les dettes passées dès que le mois du
+   regard tombait après la fin du contrat : la dette d'août-septembre disparaissait
+   si on la consultait en décembre. Corrigé : chaque mois porte son propre Soll.
+
+Vérifié à l'écran, avant/après, au centime : `MIETE GESAMT 2300,00 €`,
+`LEERSTAND 2300,00 €`, et les SOLL des trois maisons sans contrat
+(`800,00 €` · `500,00 € ×3` · `1000,00 €`) **inchangés**.
+Prouvé au banc dans les deux sens avec `statistik/sammler.js` : `stand.summeOffen`
+égale la somme des positions du Statistiker, repli legacy compris (symétrie).

@@ -317,3 +317,30 @@ suite :
 2. `lib/dates.js` est atteint par **presque tout** : une faute d'export y casse
    l'application entière, pas un écran. C'est pourquoi la revalidation ouverte après ce
    commit est classée P2 et non P3.
+
+## n°253 — le terme du contrat d'Unterkunft
+
+```
+vertraege[].bis (écrit par UnterkunftVertraege, onglet 📄)
+  └─> unterkunft/logic.js#vertragsZeitraum(u, vertraege, datum)   ← AUTORITÉ UNIQUE
+        ├─> #vertragsEndeAm
+        │     ├─> #monatsKostenAm ──> #kostenJeKopf ──> écran 🏠 (chip « je Kopf »)
+        │     │                   └─> #sollKostenMonat ──> statistik/sammler.js
+        │     │                            #kostenAusUnterkunft ──> Rentabilität je
+        │     │                            Baustelle · Defizit-Analyse · Kostenmodell
+        │     ├─> #monateVon ──> #zahlungsStand ──> écran 🏠 (tableau MONAT/SOLL) et
+        │     │             │                       Übersicht (« MIETE OFFEN »)
+        │     │             └─> repository#planErzeugen (proxy — repli, inchangé)
+        │     ├─> #unterkunftImpakt ──> KPI « … abgelaufen » · auslaufend
+        │     └─> #verschwendung ──> panneau FRISTEN (cède si quelle === "vertrag")
+        └─> UnterkunftHaeuser.jsx ──> puce « 📄 Vertrag <von> → <bis> »
+
+u.vertragsEnde / u.vertragsBeginn (fiche)  ── repli legacy de la MÊME porte
+legacy/App.jsx#uhTitel  ── lecteur NON rattaché (RESERVE P3, vertraege hors portée)
+
+UnterkunftUebersicht#vertragsAlarm  ── lit la collection en direct (KPI + cloche) ;
+     c'est LUI qui dit l'échéance quand un contrat existe.
+```
+
+Arêtes établies par lecture du code et par la mesure d'écran du 18.08 (différentiel
+A→B→A'), pas par précaution.
