@@ -231,3 +231,21 @@ Les moteurs de paie (`rateFor`, `berechneLohnMonat`, `kategorienLohn`,
 | `kraftstoff/repository.js#belegErgaenzen` (n°249) | ecrit | `beleg.dateien[]` + `beleg.belegBetrag` + `beleg.ocrBetrag/ocrTickets/ocrNichtGelesen` + `beleg.verbuchtDifferenz` + `bewegung(korrektur)` + `logEreignis(beleg_ergaenzt)` + 2 notifications | consommateurs prouves a l ecran le 18.08 : `MeineAnfragen#kf-belegok` (les 📎 du MA), `LeitstandBelege#BelegPruefung` (📎 Beleg 1..5 + montants), `logic.js#ocrLuecken` (l avertissement du decideur), `logic.js#nachPhasen` (la file reste en Pruefung), `logic.js#saldoAus` (le compte), `repository.js#belegPruefen` (tranche sur le NOUVEAU montant) |
 | `kraftstoff/logic.js#ocrLuecken` | **arete cachee, decouverte au n°249** | `beleg.ocrNichtGelesen` (mesure) **ou** `beleg.ocrTickets` (deduction) | la fonction bascule d un regime a l autre selon la seule PRESENCE du champ mesure. Tout ecrivain qui **cree** ce champ sur un Beleg qui ne l avait pas **eteint la deduction** et fait disparaitre des doutes deja affiches. Verifier cette bascule avant d ecrire `ocrNichtGelesen` depuis un nouvel appelant |
 | `data/repositories/*` — **balayage de famille du n°249** | pattern « commande metier exportee, aucune porte d ecran » | balaye sur TOUS les `*/repository.js` | faux positifs ecartes en lisant le code : `anschlaege#invalidate`, `bestaetigung#setz`, `chat#schichtKonvId` (appele dans son propre fichier), `*/seriellesRepository`, `unterkunft#planen` (appele l. 575), `fuhrpark#seedeDemoFuhrpark` (amorce de demo). **VRAIE 3e occurrence** : `dateien/repository.js` — `statusSetzen`, `wiederherstellen`, `fotoHinzufuegen`, `fotoLoeschen` n ont **aucun appelant** ; `dateien/hooks.js` n expose que des LECTURES (`statusList`, `fotosList`). Mise en file RETEST, pas fondue ici |
+
+## n°250 — les arêtes de la photo de chantier et du cycle de vie (18.08)
+
+Écran `BaustellenPostfach.jsx#AktionenPanel.addFoto` (NEUF, garde `DARF_FOTO` + `kannSchreiben`)
+→ `lib/files.js#prepFile`/`#saveFile` (le binaire) + `dateien/repository.js#fotoHinzufuegen`
+→ `state:baustellenfotos[<weekTag>|<bi>]`
+→ `dateien/hooks.js#usePostfachSidecars` → section `📷 FOTOS` du Postfach
+→ `datencenter/repository.js#quellen` → `datencenter/logic.js#sammleDokumente` (kategorie `foto`, `bezug` = titre du Kasten via `wochenTitel`)
+→ `DatencenterView.jsx` (ligne + `<select>` de cycle de vie) **et** `DokumentPruefung.jsx` → `dateien/qualitaet.js#vollstaendigkeit` (§12.2, 4 attendus) → chip `◔ n unvollständig` + quote par Baustelle
+
+Écran `BaustellenPostfach.jsx#delFoto` (NEUF) → `lib/frage.js` (confirmation) → `dateien/repository.js#fotoLoeschen` → mêmes consommateurs, en sens inverse.
+
+Arête CORRIGÉE (autorité unique) :
+`DatencenterView.jsx` `<select>` → `datencenter/repository.js#bearbStatusSetzen` → **`dateien/repository.js#statusSetzen`** → `state:dateien_status`
+→ `datencenter/logic.js#bearbStatusVon` / `#bearbBilanz` / `#wendeOverlayAn` / `#datencenterBadge`
+(avant le n°250 : deux écrivains parallèles sur deux files `sSeriell` distinctes — arête de perte, mesurée au banc ⑬.)
+
+Arête OUTIL (garde-fou) : `dateien/repository.js#invalidateStatus`/`#invalidateFotos` portent les littéraux `["dateien","status"]`/`["dateien","fotos"]` que `interaktion.invalidation-clefs` sait lire — la délégation avait supprimé le seul littéral visible.

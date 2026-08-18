@@ -790,3 +790,31 @@ l ecran : le second geste a **fait revenir** le doute perdu (`2 Datei(en) … P-
 P-N249-zweiter-beleg.pdf`) — le Beleg ampute se repare de lui-meme au nachreichen suivant, sans reecriture manuelle
 du magasin. Aucun autre ecart : sol `Summe 3 · 19:00 · 88,00 € · −6,98 € · 81,02 €`, `16 OFFEN`, comptes
 `−28,48 / −0,59 / 0,00 / 0,00`, **0 erreur console**.
+
+## n°250 — la photo qui manquait, et le reproche qui se lève puis revient
+
+*18.08 · chunk `index-CeQROZBm.js` · corrélation `P-N250` · `P-TEST17-STORNO`, Kasten `17.08-23.08.26|2`*
+
+**BEFORE (A)**
+- Postfach → `📷 FOTOS` : chip `0`, « Noch keine Fotos. », `0` bouton, `0` `input[type=file]` dans la section
+- `➕ DOKUMENT HINZUFÜGEN` : 3 modes ; `input[type=file]` de l'écran : `2`
+- Datencenter → PRÜFUNG : `P-TEST17-STORNO 1/4` (RECHNUNGEN, TANKBELEGE, **BAUSTELLEN-FOTOS** = FEHLT) · `P-TEST22-JAHRESWECHSEL 1/4` (idem)
+- Sol : `Summe 3 · 19:00 · 88,00 € · −6,98 € · 81,02 €` · `16 OFFEN` · comptes `−28,48 / −0,59 / 0,00 / 0,00`
+
+**ACTION**
+1. 4ᵉ mode `📷 Foto` → note `P-N250 Zustand bei Ankunft` → dépôt de `P-N250-zustand-bei-ankunft.png`
+2. `🗑 entfernen` → **Abbrechen** (contre-épreuve)
+3. `🗑 entfernen` → **OK, löschen**
+
+**AFTER (B, après 1)**
+- `📷 FOTOS` : chip **`1`**, vignette + nom + note + `👤 Administrator` + `🗑 entfernen`
+- Datencenter : ligne neuve `📷 Baustellen-Fotos · P-N250-zustand-bei-ankunft.png · P-TEST17-STORNO · 18.08.26 · Administrator`
+- PRÜFUNG : `P-TEST17-STORNO` **`2/4`**, `📷 BAUSTELLEN-FOTOS: FEHLT` **absent**
+
+**EXPECTED_CHANGES** — exactement trois, toutes vérifiées :
+`state:baustellenfotos[<kasten>]` `0 → 1` · un document `kategorie:"foto"` de plus au Datencenter · la quote §12.2 de CE chantier `1/4 → 2/4` avec la seule ligne `foto` qui change d'état.
+
+**UNEXPECTED_CHANGES** — aucune :
+`🧾 RECHNUNGEN: FEHLT` et `⛽ TANKBELEGE: FEHLT` **conservés** sur le même chantier (le nouveau canal n'avale pas les autres manques) · témoin `P-TEST22-JAHRESWECHSEL` **immobile à `1/4`** avec ses trois `FEHLT` · **Abbrechen n'écrit rien** (chip reste `1`) · MONEY/TIME intacts : sol identique au centime · `0` erreur console.
+
+**A' (après 3)** — `📷 FOTOS` `0` / « Noch keine Fotos. » · PRÜFUNG `P-TEST17-STORNO 1/4` avec `📷 BAUSTELLEN-FOTOS: FEHLT` de retour et l'ordre de tri du boot · `P-N250` absent de toute la page · sol inchangé. **Production rendue à l'identique — aucun objet `P-*` résiduel.**

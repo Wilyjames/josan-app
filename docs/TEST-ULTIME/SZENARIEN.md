@@ -16016,3 +16016,41 @@ Le Beleg ampute se repare de lui-meme au nachreichen suivant.
 `daniel-hebinger −28,48 € · 22zxqsj −0,59 € · T14-MA-B 0,00 € · T4-MA-STORNO 0,00 €` (4) ; phases `1 / 1 / 0` ;
 **0 erreur console**. Banc `n249` **13/13** a deux etages (rouge-avant **10/11** contre la version d origine) ;
 suite complete **507 fichiers / 7849 tests, 0 echec**. Captures `n249-A1/B1/B2/C1`.
+
+## RETEST P2 — `dateien` : l'application réclamait une photo qu'aucun écran ne pouvait donner (DÉFAUT n°250)
+
+*18.08 ~10:14 · chunk `index-CeQROZBm.js` (Version ID `23a60ffb-e321-4791-8a60-290c7cdc9c15`), relu au `script[src]` AVANT chaque geste · profil Administrator*
+
+**LA MESURE D'ABORD, AUX DEUX BOUTS, AVANT TOUT GESTE.**
+
+*Côté DEMANDE* — Datencenter → `🔍 PRÜFUNG` → `◔ 2 unvollständig` (dépliée : le panneau est replié par défaut) :
+`Erwartet wird je Baustelle: Leistungsnachweis, Rechnung, Tankbeleg, Foto. Das ist ein sinnvoller Ausgangspunkt — kein Gesetz.`
+`🚧 P-TEST17-STORNO · 1/4 · 🧾 RECHNUNGEN: FEHLT · ⛽ TANKBELEGE: FEHLT · 📷 BAUSTELLEN-FOTOS: FEHLT`
+`🚧 P-TEST22-JAHRESWECHSEL · 1/4 · 🧾 RECHNUNGEN: FEHLT · ⛽ TANKBELEGE: FEHLT · 📷 BAUSTELLEN-FOTOS: FEHLT`
+
+*Côté OFFRE* — Baustellen-Postfach → `P-TEST17-STORNO`, section `📷 FOTOS` : chip `0`, « Noch keine Fotos. ».
+Sonde DOM dans le `.sec-b` de CETTE section : `button` = **0**, `input[type=file]` = **0**.
+Panneau `➕ DOKUMENT HINZUFÜGEN` : **TROIS** modes — `✅ Leistungsnachweis`, `🧾 Rechnung`, `⛽ Tankbeleg`.
+`input[type=file]` de l'écran entier : **2**.
+
+**L'app exigeait une pièce qu'aucun écran ne pouvait fournir.** Famille (iii), 3ᵉ occurrence après les n°248/n°249.
+
+**CE QUE LA LIGNE DE FILE DISAIT DE TROP.** Elle annonçait QUATRE commandes sans porte. `statusSetzen` et `wiederherstellen` écrivent `state:dateien_status`, et ce fait A une porte d'écran : le `<select>` de chaque ligne du Datencenter (`● Neu ◐ In Bearbeitung ✓ Bearbeitet 📦 Archiviert`), mesuré en production avec des valeurs réellement divergentes. Pas une porte manquante — une **autorité double**, qui cachait une perte : `seriellesRepository` sérialise PAR CLÉ, donc les deux portes vivaient sur deux files et pouvaient s'écraser. Banc ⑬ : cinq ordres alternés, **trois survivants** avant correctif.
+
+**B — LA PORTE.** 4ᵉ mode `📷 Foto` : cible `🎯 P-TEST17-STORNO`, champ `Notiz (erklärend)`, `📷 Foto hochladen`, `accept="image/*"`, phrase `Das Foto gehört zu DIESER Baustelle — Zeitraum und A-Nummer gelten hier nicht.` — et les deux sélecteurs Ziel + le bloc Einsatzzeitraum **masqués** (`offsetParent === null`).
+Dépôt réel de `P-N250-zustand-bei-ankunft.png` avec la note `P-N250 Zustand bei Ankunft` :
+section `📷 FOTOS` **`0 → 1`**, vignette, nom, note, `👤 Administrator`, lien `🗑 entfernen`.
+
+**LA CHARNIÈRE, PROUVÉE AU BOUT AVAL.** Datencenter, ligne neuve :
+`📷 Baustellen-Fotos · P-N250-zustand-bei-ankunft.png · P-TEST17-STORNO · 18.08.26 · Administrator · ● Neu ◐ In Bearbeitung ✓ Bearbeitet 📦 Archiviert · 👁 Ansehen ✎ Bearbeiten 🗑`
+— la pièce porte le NOM du chantier (`bezug`), ce que la Prüfung compare, et entre du même coup dans le cycle de vie.
+Prüfung : `🚧 P-TEST17-STORNO · **2/4** · 🧾 RECHNUNGEN: FEHLT · ⛽ TANKBELEGE: FEHLT` — **`📷 BAUSTELLEN-FOTOS: FEHLT` a disparu**, les deux autres manques **restent** (rien n'a été avalé au passage), et le **témoin `P-TEST22-JAHRESWECHSEL` est immobile à `1/4`** avec ses trois `FEHLT`.
+
+**LE REFUS N'ÉCRIT RIEN.** `🗑 entfernen` ouvre `Dieses Foto wirklich entfernen?` avec le nom du fichier ; **`Abbrechen`** → chip toujours `1`, photo intacte (leçon du n°239).
+
+**A' — LE RETOUR.** `OK, löschen` → FOTOS `0`, « Noch keine Fotos. » ; Datencenter → Prüfung : `🚧 P-TEST17-STORNO · 1/4` avec `📷 BAUSTELLEN-FOTOS: FEHLT` **de retour**, ordre de tri revenu à celui du boot, et `P-N250` **nulle part** dans la page. Production rendue à l'identique.
+
+**SOL RE-MESURÉ, IDENTIQUE AU CENTIME.** `Lohn (automatisch)` : `Summe 3 · 19:00 · 88,00 € · – · 88,00 € · −6,98 € · 81,02 €` ; `MONATSABSCHLUSS — August 2026 · 16 OFFEN` ; `Lohn-Monat` legacy : `Summe 3 · 19:00 · 88,00 €` ; Kraftstoff `🧾 Belege & Konten` : `KONTEN — SALDEN & AUFRECHNUNG (4)` = `daniel-hebinger −28,48 € · 22zxqsj −0,59 € · T14-MA-B 0,00 € · T4-MA-STORNO 0,00 €`. **0 erreur console.**
+
+Banc `n250` **16/16** à deux étages, rouge-avant **1/15** (la course — les autres cas passaient déjà, la commande n'a jamais été cassée : c'est l'ABSENCE D'APPELANT qui l'était, et cette preuve-là vit dans la mesure d'écran ci-dessus). Suite complète **508 fichiers / 7865 tests, 0 échec**.
+Captures `n250-A1` (les FOTOS sans porte), `n250-B1` (la porte et la photo), `n250-B2` (2/4 et le témoin), `n250-A2` (le reproche revenu).
