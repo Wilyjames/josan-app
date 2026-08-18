@@ -513,3 +513,23 @@ re-mesure, après rechargement complet, sur des écrans indépendants.
 - **SINGLE_SOURCE** : la question « quelles remises ce storno ferme-t-il ? » a
   désormais une seule autorité (`stornoReichweite`), lue par l'annonce ET par
   l'exécution — auparavant elle n'existait que dans la boucle, après le oui.
+
+## MATERIAL — 19.08 01:23→01:27 : la conservation tient quand le DÉFECTUEUX entre en jeu
+
+`stock0 + entrées − sorties + retours = stock1`, décliné ici en `gesamt = draußen + defekt + verfügbar`
+sur `P-TEST40-Kegel`, mesuré à `Material ▸ Bestand & Radar` en production (`index-BMIaj4gX.js`) :
+
+| état | geste | GESAMT | DRAUSSEN | DEFEKT | VERFÜGBAR | somme |
+|---|---|---|---|---|---|---|
+| A | — | 10 | 6 | – (0) | 4 | **10** ✓ |
+| B | 1 rendue `defekt` | 10 | 5 | 1 | 4 | **10** ✓ |
+| C | 1 rendue `einsatzbereit` | 10 | 4 | 1 | 5 | **10** ✓ |
+| A′ | 2 suppressions auditées | 10 | 6 | – (0) | 4 | **10** ✓ |
+
+Ce que cette table ajoute à l'invariant : le `defekt` n'est pas un simple libellé, c'est un **troisième
+seau**. Une pièce cassée quitte `draußen` sans entrer dans `verfügbar` — sinon la somme ferait 11 à
+l'état B. Aucun euro, aucune pièce inventée ni perdue sur les quatre états.
+
+⚠ Le même fait, lu par un AUTRE écran, ne conserve PAS : l'`ECHTZEIT-ÜBERSICHT` affiche à l'état B
+`4 … DEFEKT` (4 pièces saines nommées cassées, la cassée absente) — voir `n°263` en RETEST-QUEUE.
+L'invariant est tenu par l'autorité (`artikelStand`) ; c'est un consommateur qui le trahit à l'affichage.

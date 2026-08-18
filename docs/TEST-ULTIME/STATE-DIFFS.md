@@ -1829,3 +1829,76 @@ Wochenplan : **une seule pastille passe `on`** — `Di 16.02 · T12-B · 08:00-1
 **AFTER** (après rechargement) : `OHNE LN: 1 · OHNE RE: 1`, `LN —`, `DATEI —` ; `KW 07` = 7 cartes / **0** pastille `on` ; panneau revenu à `🎯 1 BAUSTELLE` · `T12-B` · `2027-02-16`.
 **UNEXPECTED_CHANGES** : la colonne `ZUGEORDNET VON` conserve `Administrator · 19.08.26` là où le sol disait `—`. **Expliqué, non défectueux** : `dateiLoeschen` (`ln/managementRepository.js` l. 332-338) garde le `rec` et n'annule que `fileId` ; `postfachLn` (`dateien/logic.js` l. 203) en tire `lnHerkunft`, sous le commentaire « Wortlaut 24.07 : *dans tout les zuordnung il doit avoir le nom et la date* ». Le compteur métier, lui, est juste (`OHNE LN: 1`) — la trace documente qui a rattaché puis retiré, elle ne prétend pas qu'un LN existe.
 
+
+## RETEST `P3` n°DEFEKT — LA COLONNE PROUVÉE DANS LES DEUX SENS (19.08 01:23→01:27, `index-BMIaj4gX.js`)
+
+Chunk relu au `script[src]` **AVANT le premier geste ET après le dernier** : `/assets/index-BMIaj4gX.js`
+des deux côtés — un seul bundle sur toute la mesure. Sonde `prompt`/`confirm` **armée avant** la première
+suppression, **restée VIDE** (`[]`), puis **retirée** dans le même tick (`window.prompt`/`window.confirm`
+re-testés `native code`).
+
+La question de la file : la colonne `DEFEKT` vaut `–` partout et c'est exact — mais rien ne l'avait jamais
+éprouvée dans l'autre sens. Un `–` qui ne peut pas devenir `1` ne prouve rien.
+
+**BEFORE (état A)** — `Material ▸ Bestand & Radar`, ligne `P-TEST40-Kegel` :
+`10 Stück | DRAUSSEN 6 | DEFEKT – | VERFÜGBAR 4 | MINDEST 3` · KPI `AKTUELL DRAUSSEN 6 · UNTER MINDEST 0 ·
+LAGERWERT 600,00 €`. Troisième écran d'accord : le sheet d'action dit `4 im Lager · 6 draußen · Bestand
+gesamt: 10 · T12-C 6` ; quatrième : `Material-QR ▸ Artikel` dit `4 im Lager · 6 draußen`.
+
+**ACTION ①** — `Material-QR ▸ 📷 QR-Verfolgung ▸ RÜCKGABEN OFFEN (1) ▸ ↩ Zurücknehmen / Details ▸
+↩ Zurücknehmen (zurück ins Lager)`. **Le formulaire porte bien la question** : `ZUSTAND BEI RÜCKGABE *`,
+cinq options lues aux valeurs du `<select>` — `einsatzbereit · gebraucht · beschaedigt · unvollstaendig ·
+defekt`. Bouton `✓ Zurücknehmen` **né `disabled: true`** (Menge vide). Champs remplis, relus à leur
+`value` : `T12-C · 1 · defekt · P-n263 Zustandsprobe defekt`.
+
+**AFTER (état B)** — `10 Stück | DRAUSSEN 5 | DEFEKT 1 | VERFÜGBAR 4 | MINDEST 3` · KPI `AKTUELL DRAUSSEN 5`.
+`RÜCKGABEN OFFEN` : `5 draußen`. **La colonne s'allume.**
+
+**ACTION ② — LA CONTRE-ÉPREUVE, MÊME GESTE, UN SEUL CHAMP CHANGÉ** : même porte, même quantité (1), même
+Baustelle, `ZUSTAND = einsatzbereit` (`P-n263 Gegenprobe einsatzbereit`).
+
+**AFTER (état C)** — `10 Stück | DRAUSSEN 4 | DEFEKT 1 | VERFÜGBAR 5` · KPI `AKTUELL DRAUSSEN 4`.
+
+**CE QUE LE DIFFÉRENTIEL PROUVE, ET QU'UN SEUL ÉTAT N'AURAIT PAS DIT** — le `VERFÜGBAR` :
+| état | geste | GESAMT | DRAUSSEN | DEFEKT | VERFÜGBAR |
+|---|---|---|---|---|---|
+| A | — | 10 | 6 | – | 4 |
+| B | 1 rendue **defekt** | 10 | 5 | **1** | **4** (ne bouge pas) |
+| C | 1 rendue **einsatzbereit** | 10 | 4 | 1 | **5** (+1) |
+
+Deux retours identiques à un champ près : celui qui rentre `einsatzbereit` **augmente** le disponible,
+celui qui rentre `defekt` **ne l'augmente pas**. La règle du 09.08 — « ce qui est cassé n'est pas
+disponible » — est donc prouvée **à l'écran**, dans les deux sens, et pas seulement par un vide.
+L'écran énonce lui-même sa règle au-dessus du tableau : « Verfügbar = Gesamtbestand − aktuell auf
+Baustellen/bei Mitarbeitern − **als defekt zurückgegeben** … Defektes bleibt im Lager, zählt aber nicht
+als einsatzbereit » — et la mesure la vérifie au lieu de la croire.
+
+**EXPECTED_CHANGES** — dérivés de l'invariant MATERIAL (`gesamt = draußen + defekt + verfügbar`), **pas**
+de l'implémentation : A `6+0+4=10` · B `5+1+4=10` · C `4+1+5=10`. **Les trois tiennent au centime.**
+⚠ La file annonçait `DEFEKT 1 · VERFÜGBAR 3 · AKTUELL DRAUSSEN 5` : le `3` était une **erreur
+d'arithmétique de la ligne de file** (elle laissait `draußen` à 6 tout en ajoutant un `defekt`, soit
+`6+1+3=10` — la pièce rendue comptée à la fois dehors ET cassée). La conservation impose `VERFÜGBAR 4`,
+et c'est ce que l'écran affiche.
+
+**ACTION ③ — SOL RENDU** par la porte auditée du produit (`Journal ▸ 🗑`), deux fois. La boîte annonce sa
+cible (`P-TEST40-Kegel · 1 · T12-C`), exige `Grund der Löschung (wird mit Ihrem Namen protokolliert) *`
+et son bouton `OK, löschen` naît **`disabled: true`**. Motifs : `P-n263 Sol rendu - …`.
+
+**AFTER (état A′)** — `10 Stück | 6 | – | 4 | 3`, KPI `AKTUELL DRAUSSEN 6 · UNTER MINDEST 0 · LAGERWERT
+600,00 €`, et les **quatre** lignes Kegel de l'`ECHTZEIT-ÜBERSICHT` **identiques à l'état A** :
+`3 · Alex Nguefack · T12-C · BEI MITARBEITER` / `0 · Lager · T12-A · IM LAGER` /
+`4 · Lager · Rückgabe · 18.08.2026 · ZURÜCK IM LAGER` / `6 · Alex Nguefack · T12-C · ZUGEWIESEN`.
+`ECHTZEIT (29)`, `RÜCKGABEN OFFEN (1)`.
+
+**UNEXPECTED_CHANGES — un vrai, et il devient le n°263.** À l'état B, la ligne LAGER de
+l'`ECHTZEIT-ÜBERSICHT` disait `📦 P-TEST40-Kegel | 4 | Lager | — | — | Rückgabe | 19.08.2026 | **DEFEKT**`
+pendant que `Bestand & Radar` disait `DEFEKT 1 · VERFÜGBAR 4`. Les **4** nommés « DEFEKT » sont exactement
+les 4 qui ne le sont PAS. À l'état C, la même ligne dit `5 | … | ZURÜCK IM LAGER` alors qu'**une pièce est
+toujours cassée** — la cassée n'a plus de ligne du tout. Voir la ligne `n°263` de la RETEST-QUEUE.
+
+**Console 0 erreur.** Réseau : **1 605 requêtes `/rest/v1/`, toutes `200`, zéro 4xx/5xx** — 1 599 `GET` et
+**exactement 6 `PATCH`**, qui sont les quatre écritures voulues et leurs notifications :
+`state:material` v74→75 (retour defekt) + `state:notifv2` 742→743, `state:material` v75→76 (retour
+einsatzbereit) + `state:notifv2` 743→744, `state:material` v76→77 et v77→78 (les deux suppressions).
+Aucun `POST`/`PUT`/`DELETE`. Contre-mesure indépendante par le Resource Timing de la page : 188 entrées,
+toutes `200`. **Aucun code touché.** Captures : `n263-A-sol-bestand-radar`, `n263-B-defekt-1-verfuegbar-4`.
