@@ -15756,3 +15756,182 @@ console** · aucune donnée métier touchée.
 Banc `n247` **14/14** à deux étages (UNIT 8 · KETTE 6), rouge-avant **9/14 en
 échec**. Suite complète **505 fichiers / 7830 tests, 0 échec** (au 2ᵉ passage
 — voir FLAKY.md, 4ᵉ occurrence de la famille de contention déjà documentée).
+
+---
+
+# TEST 58 — BELEGVERLUST ET REMBOURSEMENT
+
+**Spec** (`TEST-ULTIME-COMPLET.md` l. 872) : « Teste la perte d'un
+justificatif : la limite par mois · l'avertissement · l'argent à rembourser ·
+le compte du Mitarbeiter · la régularisation. »
+
+Profil **Kraftstoff** → `⛽ Leitstand (Anfragen & Belege)`, onglets
+`🧾 Belege & Konten` et `↩ Rückzahlungen`. Chunk d'état A `index-DL6I_P48.js`,
+chunk de re-mesure **`index-BuWM6pTz.js`** (relu au `script[src]` AVANT chaque
+geste). Version ID `b86a4ebf-b21f-4c26-aef6-369912366750`.
+
+## ① État A — la chasse au reçu, mesurée avant tout geste
+
+Bandeau rouge en tête du Leitstand :
+`🚨 1 Tankbeleg(e) FEHLEN — Geld ist ausgezahlt: T4-MA-STORNO`.
+
+Section `FREIGEGEBEN — BELEG FEHLT (1)` :
+
+```
+T4-MA-STORNO · 🛠 T12-A · 🧾 BELEG FEHLT SEIT 3 TAGEN · 14.08. 08:29
+Vorschlag: 6,98 €   Freigegeben: 6,98 €   Gesendet: 6,98 €
+[🔔 Erinnern]  [💬 Chat zur Transaktion (0)]
+```
+
+**Deux boutons, et c'est tout.** Aucune porte pour reconnaître une perte.
+
+## ② L'argent à rembourser, le compte, la régularisation — CE QUI MARCHE
+
+Onglet `↩ Rückzahlungen` : `ERKANNTE FÄLLE — GELD MUSS ZURÜCK (0)`,
+`OFFENE RÜCKZAHLUNGEN (0)`, `ERLEDIGTE RÜCKZAHLUNGEN (3)` — dont
+`👤 T4-MA-STORNO · 6,98 € · FEHLENDES GELD GEBUCHT · 📅 14.08.26`.
+
+**Charnière prouvée aux DEUX bouts**, compte de `T4-MA-STORNO`,
+`Verlauf (2)` déplié :
+
+| sens | écriture | montant |
+|---|---|---|
+| AMONT (Rückzahlung non honorée) | `storno_vorschuss` — « Rückzahlung nicht erfolgt — als fehlendes Geld gebucht » · 14.08. 08:31 | **−6,98 €** |
+| AVAL (régularisation) | `Lohnabzug` — « Tankbeleg-Differenz — mit Lohn 2026-08 verrechnet » · 01:08 | **+6,98 €** |
+
+Solde **`0,00 €`**. L'euro sorti est l'euro revenu : `6,98 € = 6,98 €`.
+**MONEY tenu** — l'argent n'est ni perdu, ni inventé, ni compté deux fois, et
+la régularisation porte son canal (`mit Lohn 2026-08 verrechnet`).
+
+## ③ Le défaut — DÉFAUT n°248, famille (iii) : LE DÉCLENCHEUR MANQUANT
+
+Le reçu de `T4-MA-STORNO` n'existe plus dans le monde. La chasse ne pouvait
+donc **jamais** s'arrêter : `belegFehlt` n'a qu'**une seule** sortie écrite, le
+Belegverlust — et cette sortie n'avait aucune porte.
+
+La règle, elle, était complète et même **dédoublonnée exprès** (Wortlaut 136) :
+
+| pièce | état avant |
+|---|---|
+| `plausibilitaet.js#belegverlustPruefung` (§4.3) | ✅ limite mensuelle réglée, garde de profil, refus qui NOMME le compte et la limite |
+| `repository.js#belegverlustErfassen` | ✅ motif obligatoire, drapeau sur l'Anfrage, entrée au Verlauf |
+| `hooks.js#useLeitstand` | ❌ ne l'exposait PAS — aucun composant ne *pouvait* l'appeler |
+| `repository.js#leitstand()` | ❌ ne rapportait pas `belegverluste` — la perte serait restée un booléen muet |
+
+**Intention établie, pas interprétée** — trois lecteurs attendaient déjà le
+fait, chacun avec son commentaire dans le code :
+
+1. `logic.js#belegFehlt` l. 181-183 : « un Belegverlust ENREGISTRÉ par le
+   Tank-Manager clôt la chasse au Beleg — plus de badge, plus de Mahnungen » ;
+2. `logic.js#stornoKandidaten` l. 256 : « perte reconnue : autre régime » ;
+3. le Verlauf de §4.3 lui-même.
+
+Trois consommateurs, un écrivain, **aucune porte entre les deux**.
+
+## Balayage de famille — une commande métier sans appelant
+
+Recherche du **motif structurel** (fonction exportée par un repository que
+personne n'atteint depuis un écran), sur la façade Kraftstoff entière :
+
+| commande | appelant écran | verdict |
+|---|---|---|
+| `vorschussFehlend` | `LeitstandRueckzahlungen.jsx#alsFehlend` | ✅ |
+| `tankbelegDirektAnlegen` / `…Loeschen` | `BaustellenPostfach.jsx` | ✅ |
+| `aufrechnungFreischalten` · `lohnabzugVorschlagen` | `LeitstandBelege.jsx` | ✅ |
+| `belegverlustErfassen` | **aucun** | ❌ **n°248** |
+| `belegErgaenzen` (2ᵉ PDF retrouvé plus tard) | **aucun** | ❌ **2ᵉ occurrence** |
+
+`belegEinreichen` accepte déjà `dateiIds[]` (plusieurs PDF d'un coup) et refuse
+un second dépôt (`Tankbeleg bereits eingereicht`) : le ticket **retrouvé plus
+tard** est donc bien sans porte. Corriger cela demande un second widget
+d'upload avec OCR — une unité à part entière, avec sa propre preuve écran.
+**Inscrite en RETEST-QUEUE P2**, pas fondue ici : une porte d'upload à moitié
+câblée est pire que pas de porte.
+
+## Ce que le correctif ne fait pas — décisions écrites
+
+- **DÉCISION** — il n'invente **aucune seconde sortie** à la chasse au Beleg.
+  On pouvait croire que « l'argent est revenu » (② ci-dessus) suffit à taire le
+  bandeau. **MOTIF** : le Wortlaut n'a prévu qu'une sortie, le Belegverlust ;
+  en ajouter une deuxième serait inventer une règle métier.
+- **DÉCISION** — aucune dette créée. **MOTIF** : §4.3 l'écrit noir sur blanc
+  (`erzeugtSchuld: false`).
+- **DÉCISION** — la carte **reste** dans la file avec son Verlauf. **MOTIF** :
+  reconnaître une perte n'est pas l'effacer.
+
+## Correctif
+
+Point de passage unique côté écriture (`belegverlustErfassen`, inchangé) ;
+ce qui manquait était la **route** :
+
+1. `repository.js#leitstand()` rapporte `belegverluste` (+ `LEER`) ;
+2. `hooks.js#useLeitstand` expose la donnée **et** l'action, à la signature
+   `(args, akteur, rolle)` déjà employée par `vorschussFehlend` ;
+3. `KraftstoffLeitstand.jsx` passe `drole` à `LeitstandBelege` ;
+4. `LeitstandBelege.jsx#TransaktionsKarte` : bouton `🚫 Beleg verloren`
+   (profils `kraftstoff`/`master`), motif **saisi sur la carte** — comme la
+   correction manuelle juste au-dessus, jamais un `window.prompt` qui fait
+   croire à un bouton mort ; et la ligne de Verlauf qui remplace `Erinnern`
+   une fois la perte reconnue.
+
+Sept chaînes neuves en **six langues**, posées dans `i18n.auto.js` : le fichier
+voisin le dit lui-même (n°168, `i18n.js` l. 2639) — les poser dans `i18n.js`
+seul casse la couverture **dans les cinq langues d'un coup**. Mesuré (5 échecs),
+puis corrigé.
+
+## Banc `n248` — deux étages
+
+`src/modules/kraftstoff/__tests__/n248-die-anerkannte-verlust-hatte-keine-tuer.test.js`
+— **6/6**.
+
+- **UNIT** : la règle §4.3 par sa surface exportée — limite mensuelle **et par
+  personne** (le mois suivant rouvre le droit, un autre MA garde le sien),
+  refus littéral `bereits 1× in AAAA-MM — Grenze 1/Monat`, garde de profil, et
+  les deux garanties écrites (`erzeugtSchuld:false`,
+  `inErstattungStatistik:false`) ; **+ le modèle de lecture** qui doit porter
+  le Verlauf jusqu'à l'écran (l'assertion qui tombe sans le correctif).
+- **KETTE** : **AMONT** le vrai magasin — `einreichen` puis `annehmen`, la
+  décision voisine qui fait *sortir* l'argent → `belegverlustErfassen` à la
+  signature exacte de l'écran (motif obligatoire, profil gardé, et un refus
+  n'écrit rien) ; **AVAL** `leitstand()` → les vrais consommateurs de
+  `logic.js` : `belegFehlt` s'éteint, `stornoKandidaten` lâche le cas,
+  `saldoAus` ne bouge pas d'un centime, et le Verlauf transversal
+  (`verlaufListe("kraftstoff")`) porte l'acte sous son nom.
+
+## Re-mesure en production — chunk `index-BuWM6pTz.js`
+
+Motif laissé **vide** : `✓ Verlust erfassen` mesuré `disabled: true` (à
+`button.disabled`, pas à l'`innerText`). Motif saisi → `disabled: false`
+(à `input.value`).
+
+Après `✓ Verlust erfassen` :
+
+| lecteur | avant | après |
+|---|---|---|
+| bandeau du Leitstand | `🚨 1 Tankbeleg(e) FEHLEN — … T4-MA-STORNO` | **absent** |
+| badge de la carte | `🧾 BELEG FEHLT SEIT 3 TAGEN` | **absent** |
+| action offerte | `🔔 Erinnern` | **retirée** |
+| Verlauf de la carte | — | `🚫 Belegverlust erfasst · P-N248 Tankstelle hat den Beleg nicht mehr — Ausdruck nicht rekonstruierbar · Kraftstoff · 08:22` |
+| compte `T4-MA-STORNO` | `0,00 € · Verlauf (2)` | **`0,00 € · Verlauf (2)`** |
+
+Montants de la carte **immobiles** : `Vorschlag 6,98 € · Freigegeben 6,98 € ·
+Gesendet 6,98 €`. Les trois autres comptes intacts (`daniel-hebinger −28,48 €`,
+`22zxqsj −0,59 €`, `T14-MA-B 0,00 €`). Voisin qui passait déjà — la Prüfung de
+`T14-MA-B` — inchangée au centime (`8,62 / 7,00 / 7,00 / Beleg 7,00`, panneau
+OCR et avertissement n°242 intacts). **0 erreur console.**
+
+Suite complète **506 fichiers / 7836 tests, 0 échec** (2ᵉ passage — voir
+FLAKY.md). Build `index-BuWM6pTz.js`, 0 erreur.
+
+## RESERVE — la limite mensuelle et son avertissement, à l'écran
+
+Le refus `bereits 1× in 2026-08 — Grenze 1/Monat` est prouvé **au banc à
+travers le vrai magasin** (étage KETTE, 3ᵉ cas), et le texte est celui que
+l'écran affiche tel quel (`toast(e.message, "err")`).
+
+**Injouable à l'écran ce tick** : il faudrait une **deuxième** transaction
+libérée et sans Beleg pour `T4-MA-STORNO` dans le mois courant ; la file n'en
+contient qu'une, et le compte a déjà consommé son droit du mois.
+**Condition de sortie** : un semis `P-*` d'une seconde Anfrage carburant
+libérée pour le même Mitarbeiter en août 2026 — puis re-jouer le refus et
+lire le toast.

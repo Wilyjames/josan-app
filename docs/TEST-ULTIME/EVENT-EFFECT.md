@@ -75,3 +75,57 @@ Depuis le n°244, ③ et ④ passent par `schichtFindetStatt`, qui delegue a
 regle **a l'ecran seulement**. `checkinBuchen` ne relit pas le plan, exactement
 comme `kraftstoffRepository.einreichen`. La decision « regle de magasin ou
 regle d'ecran » couvre desormais ces TROIS portes.
+
+---
+
+## §4.3 BELEGVERLUST — geste d'ecran → commande → ecriture → consommateurs (n°248)
+
+Chasse a la famille (iii) : la regle etait juste, elle etait meme dedoublonnee
+expres (Wortlaut 136), et **rien ne l'appelait quand le fait arrivait**.
+
+Chemin **AVANT** le 18.08 :
+
+```
+[geste d'ecran]            ABSENT       <-- le maillon manquant
+       |
+commande   repository.js#belegverlustErfassen   (ecrite, gardee, tracee)
+       |
+regle      plausibilitaet.js#belegverlustPruefung (§4.3, limite + profil + motif du refus)
+       |
+ecriture   fuelreq.belegverluste[] + anfrage.belegVerlust = true + logEreignis
+       |
+consommateurs
+       |-- logic.js#belegFehlt              -> badge + Mahnungen s'arretent
+       |-- logic.js#belegFehltSeitTagen     -> « BELEG FEHLT SEIT n TAGEN »
+       |-- KraftstoffLeitstand#ohneBeleg    -> bandeau rouge « n Tankbeleg(e) FEHLEN »
+       |-- logic.js#stornoKandidaten        -> « perte reconnue : autre regime »
+       +-- Verlauf §4.3 (qui, quand, pourquoi)  <-- NE RECEVAIT RIEN :
+                                                    leitstand() ne rapportait pas
+                                                    `belegverluste`
+```
+
+Chemin **APRES** :
+
+```
+LeitstandBelege.jsx#TransaktionsKarte  « 🚫 Beleg verloren » + motif obligatoire
+       |  (profils kraftstoff/master ; le repository regarde le role de toute facon)
+hooks.js#useLeitstand.belegverlustErfassen   (akteur, rolle) — meme signature
+       |                                      que vorschussFehlend
+repository.js#belegverlustErfassen  ->  plausibilitaet.js#belegverlustPruefung
+       |
+repository.js#leitstand()  rapporte desormais `belegverluste`
+       |
+les CINQ consommateurs ci-dessus, dont le Verlauf, tous mesures a l'ecran
+le 18.08 sur `index-BuWM6pTz.js`.
+```
+
+**Lecon generale, deja vue au n°247 et confirmee ici** : une commande metier
+exportee par un repository n'est pas un chemin. Le balayage utile ne cherche
+pas un fichier, il cherche le motif — *une commande sans appelant d'ecran*.
+Sur la facade Kraftstoff il en restait **deux** : `belegverlustErfassen`
+(corrige) et `belegErgaenzen` (ligne P2 de la file).
+
+**Corollaire** : `leitstand()` est le goulot de TOUT ce que cet ecran peut
+dire. Exposer l'action sans elargir le modele de lecture aurait donne une
+perte enregistree mais muette — le motif de « garde-fou qui cache le manque »,
+retourne : ici c'est le modele de lecture qui cachait le fait.

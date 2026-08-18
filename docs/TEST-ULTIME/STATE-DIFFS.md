@@ -693,3 +693,63 @@ cout NON carburant (`T12-B 1500,00 €`, `T12-D-APRES 1000,00 €`) restent en
 SONSTIGE : la troisieme porte n'a pas avale les autres. Sol de campagne au
 repere (`88,00 € · −6,98 € · 81,02 €`, `16 OFFEN`, `−28,48 / −0,59 / 0,00 /
 0,00`), **0 erreur console**.
+
+---
+
+## n°248 — BELEGVERLUST sur `T4-MA-STORNO` (18.08, `index-BuWM6pTz.js`)
+
+**BEFORE**
+
+```
+Bandeau Leitstand : 🚨 1 Tankbeleg(e) FEHLEN — Geld ist ausgezahlt: T4-MA-STORNO
+FREIGEGEBEN — BELEG FEHLT (1)
+  T4-MA-STORNO · 🛠 T12-A · 🧾 BELEG FEHLT SEIT 3 TAGEN · 14.08. 08:29
+  Vorschlag 6,98 €  Freigegeben 6,98 €  Gesendet 6,98 €
+  actions : [🔔 Erinnern] [🚫 Beleg verloren] [💬 Chat (0)]
+MITARBEITER-KONTEN (4) : daniel-hebinger −28,48 € · 22zxqsj −0,59 €
+                         T14-MA-B 0,00 € · T4-MA-STORNO 0,00 € (Verlauf 2)
+BELEG ERHALTEN — PRUEFUNG (1) : T14-MA-B · 8,62 / 7,00 / 7,00 · Beleg 7,00 €
+```
+
+**ACTION**
+
+`🚫 Beleg verloren` → motif **laisse vide** : `✓ Verlust erfassen`
+mesure `disabled:true` (a `button.disabled`). Motif saisi
+« P-N248 Tankstelle hat den Beleg nicht mehr — Ausdruck nicht
+rekonstruierbar » → `disabled:false` (a `input.value`) → clic.
+
+**AFTER**
+
+```
+Bandeau Leitstand : ABSENT (aucune occurrence de « Tankbeleg(e) »)
+FREIGEGEBEN — BELEG FEHLT (1)          <- la carte RESTE
+  T4-MA-STORNO · 🛠 T12-A · 14.08. 08:29     (plus de badge « seit 3 Tagen »)
+  Vorschlag 6,98 €  Freigegeben 6,98 €  Gesendet 6,98 €
+  🚫 Belegverlust erfasst · P-N248 Tankstelle hat den Beleg nicht mehr —
+     Ausdruck nicht rekonstruierbar · Kraftstoff · 08:22
+  « Keine Erinnerung mehr — der Beleg wird nicht weiter verfolgt.
+    Ein Verlust erzeugt KEINE automatische Schuld. »
+  actions : [💬 Chat (0)]                (« 🔔 Erinnern » retire)
+MITARBEITER-KONTEN (4) : IDENTIQUES au centime
+BELEG ERHALTEN — PRUEFUNG (1) : IDENTIQUE au centime
+```
+
+**EXPECTED_CHANGES** — les cinq lecteurs de `belegVerlust` documentes dans le
+code : bandeau eteint, badge eteint, `Erinnern` retire, Verlauf affiche, carte
+conservee. Tous observes.
+
+**UNEXPECTED_CHANGES** — **aucun**. MONEY : `T4-MA-STORNO 0,00 € · Verlauf (2)`
+avant et apres, les trois autres comptes intacts, les trois montants de la
+carte immobiles a `6,98 €`. §4.3 l'exige explicitement (`erzeugtSchuld:false`)
+et c'est mesure, pas suppose. STATUS : la phase de la transaction ne bouge pas
+(`transaktionsPhase` lit `a.status`, que la perte ne touche pas) — la carte
+reste donc dans « FREIGEGEBEN », ce qui est le comportement voulu : reconnaitre
+une perte n'est pas l'effacer. **0 erreur console.**
+
+**Objet P-\* cree** : aucun. L'acte porte sur une transaction de campagne
+existante (`T4-MA-STORNO`, 6,98 € deja rembourses et regularises le 14.08) ;
+le motif enregistre est prefixe `P-N248`. Le Belegverlust est l'issue metier
+CORRECTE de cette transaction — le recu n'existe plus dans le monde — et non
+un artefact a nettoyer. **Consequence a retenir** : le droit mensuel de
+`T4-MA-STORNO` pour aout 2026 est desormais consomme (voir la RESERVE de
+TEST 58).
