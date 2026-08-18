@@ -13,6 +13,8 @@ import { describe, it, expect } from "vitest";
 import { normSd, statusWirkung } from "../../../lib/lohn.js";
 import { nachweisMonat, azkMerkKey, azkVormonatAuto, azkJournalFuer } from "../nachweis.js";
 import { bueroLohnMonat, bueroDatevZeilen, bueroCsvDatev } from "../buero.js";
+// n°238 : l'en-tête du chantier se LIT à sa source, il ne se recopie plus.
+import { berechneLohnMonat, csvDatev } from "../logic.js";
 
 const sd = normSd({
   mitarbeiter: [
@@ -62,10 +64,17 @@ describe("① l'homme de bureau pur atteint enfin le Steuerberater", () => {
     expect(z.lohnart).toBe(1011);
   });
 
+  // n°238 : cette assertion recopiait l'en-tête du chantier À LA MAIN. Quand le
+  // n°231 a ajouté les trois colonnes de clôture à la porte chantier, la copie
+  // est restée figée — et le banc a alors GARDÉ EN PLACE l'écart qu'il existait
+  // pour interdire : il exigeait que le Büro n'ait PAS les colonnes que le
+  // chantier venait de gagner. Un banc qui fige une valeur au lieu de la
+  // comparer à sa source devient, en silence, le gardien du défaut.
+  // Désormais la comparaison se fait contre la VRAIE porte chantier.
   it("le CSV porte l'en-tête du DATEV chantier — le comptable lit les deux pareil", () => {
     const csv = bueroCsvDatev(lohn, sd, "2026-08");
-    expect(csv.split("\n")[0])
-      .toBe("Personalnummer;Name;Steuerklasse;Monat;Lohnart;Bezeichnung;Stunden;Betrag");
+    const chantier = csvDatev(berechneLohnMonat({ einsaetze: [], sd, konfig: {}, monat: "2026-08" }), sd, null);
+    expect(csv.split("\n")[0]).toBe(chantier.split("\n")[0]);
     expect(csv).toMatch(/P-100;Sabine Büro;1;2026-08;1010;Bürolohn;16\.00;320\.00/);
   });
 });

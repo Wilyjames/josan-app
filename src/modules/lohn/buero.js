@@ -14,6 +14,9 @@ import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { netMinutes } from "../../lib/lohn.js";
+// n°238 : la porte du Büro écrit le vermerk de l'AUTORITÉ, elle n'en fabrique
+// aucun — mêmes colonnes, même source que les quatre portes du n°231.
+import { VERMERK_SPALTEN, vermerkFelder } from "../abschluss/logic.js";
 
 export const BUERO_KEY = "state:buero"; // [{id, maId, datum, von, bis, stunden, notiz, akteur, ts, geprueft?}]
 export const BUERO_QK = ["lohn", "buero"];
@@ -275,13 +278,46 @@ export function bueroDatevZeilen(lohn, sd, monat) {
   return zeilen.sort((a, b) => String(a.name).localeCompare(String(b.name), "de"));
 }
 
-/** CSV DATEV du Büro — mêmes colonnes que le DATEV chantier. */
-export function bueroCsvDatev(lohn, sd, monat) {
+// ============================================================
+//  n°238 — LA CINQUIÈME PORTE N'AVAIT PAS ENTENDU LE n°231.
+//
+//  Le n°231 a appris aux fichiers qui sortent de la maison à NOMMER l'état du
+//  mois : « MonatStatus;MonatAbschlussBrutto;MonatAbweichung ». Il a traité les
+//  quatre portes qu'il connaissait — CSV et DATEV, module et legacy. Le DATEV
+//  du BÜRO est une cinquième porte, ouverte plus tôt par le n°143, et personne
+//  n'est repassé par elle.
+//
+//  Mesuré en production le 18.08.2026, août 2026, chunk index-CY8XYQjG.js :
+//  le mois est passé de « offen » à « ✓ GESCHLOSSEN · photo 88,00 € » sous les
+//  yeux de l'écran ; le DATEV chantier a suivi (`offen;;` → `geschlossen;88.00;
+//  0.00`) et le DATEV Büro est resté OCTET POUR OCTET IDENTIQUE. 3 195,00 € de
+//  Bürolohn partaient chez le Steuerberater sans un mot sur l'état du mois,
+//  pendant que le fichier voisin, pour le MÊME mois et la MÊME clôture, le
+//  disait. Famille (ii) : le fait existe, il est calculé, il est affiché — la
+//  porte ne le lit pas.
+//
+//  Aggravant : le commentaire de cette fonction promettait « mêmes colonnes que
+//  le DATEV chantier ». Depuis le n°231 c'était faux, et c'est ce genre de
+//  promesse qu'on relit six mois plus tard en croyant qu'elle a été tenue.
+//
+//  UNE SEULE AUTORITÉ, la même que les quatre autres : `abschlussVermerk`.
+//  Cette porte n'en recalcule rien — elle reçoit le vermerk déjà établi et
+//  l'écrit. Les colonnes portent le préfixe `Monat` parce que le fait est celui
+//  du MOIS, pas de la ligne : un Bürolohn ne fabrique pas sa propre photo.
+// ============================================================
+
+/** CSV DATEV du Büro — mêmes colonnes que le DATEV chantier, n°231 compris.
+ *  `vermerk` = sortie d'`abschlussVermerk(abschluss, lohnRes)`, ou `null` quand
+ *  le mois est inconnu : `vermerkFelder` écrit alors trois champs vides — un
+ *  champ vide est honnête, un « offen » inventé serait un mensonge. */
+export function bueroCsvDatev(lohn, sd, monat, vermerk = null) {
   const esc = (x) => String(x == null ? "" : x).replace(/[;\n"]/g, " ").trim();
-  let out = "Personalnummer;Name;Steuerklasse;Monat;Lohnart;Bezeichnung;Stunden;Betrag\n";
+  const vm = vermerkFelder(vermerk);
+  let out = "Personalnummer;Name;Steuerklasse;Monat;Lohnart;Bezeichnung;Stunden;Betrag;"
+    + VERMERK_SPALTEN + "\n";
   for (const z of bueroDatevZeilen(lohn, sd, monat)) {
     out += [esc(z.personalnr), esc(z.name), z.steuerklasse || "", z.monat, z.lohnart,
-      esc(z.bezeichnung), z.stunden.toFixed(2), z.betrag.toFixed(2)].join(";") + "\n";
+      esc(z.bezeichnung), z.stunden.toFixed(2), z.betrag.toFixed(2), vm].join(";") + "\n";
   }
   return out;
 }

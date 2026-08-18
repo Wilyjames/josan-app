@@ -15,6 +15,8 @@ import { euro } from "../../../lib/format.js";
 import { monthKey, monthLabel, berlinZeit } from "../../../lib/dates.js";
 import { berechneLohnMonat } from "../logic.js";
 import { bueroRepository, bueroMonat, bueroLohnMonat, bueroSoll, ventilation, bueroCsvDatev, BUERO_QK } from "../buero.js";
+// n°238 : l'état du mois vient de son autorité, jamais d'un second calcul.
+import { abschlussRepository, abschlussVermerk } from "../../abschluss/index.js";
 
 const fh = (h) => (Math.round((+h || 0) * 100) / 100).toLocaleString("de-DE");
 
@@ -111,7 +113,15 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
           <button className="btn-ghost sm no-print"
             title={tt("Eigener DATEV-Export für die Bürolöhne — getrennt vom Baustellen-Export")}
             onClick={async () => {
-              const csv = bueroCsvDatev(buero, sd, monat);
+              // n°238 : l'état du MOIS (Monatsabschluss), lu au moment d'écrire
+              // le fichier — même autorité que les quatre portes du n°231, et
+              // la même paire d'arguments (`abschluss`, Lohn Baustelle vivant).
+              // Un magasin illisible ne bloque pas l'export : le vermerk reste
+              // `null` et les trois colonnes sortent vides.
+              let vermerk = null;
+              try { vermerk = abschlussVermerk(await abschlussRepository.fuerMonat(monat), baustelle); }
+              catch (e) { console.warn("[buero] Abschluss-Vermerk", e); }
+              const csv = bueroCsvDatev(buero, sd, monat, vermerk);
               const zeilen = csv.trim().split("\n").length - 1;
               if (!zeilen) return toast && toast(tt("Keine validierten Bürostunden in diesem Monat"), "warn");
               const a = document.createElement("a");
