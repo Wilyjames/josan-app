@@ -74,8 +74,10 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
     .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))), [rueckgaben]);
   const baustellen = useMemo(() => aktiveBaustellenNamen(weeks), [weeks]);
   // Bloc 18 : l'aperçu Echtzeit — recalculé à chaque invalidation (QR + plan).
-  const echtzeit = useMemo(() => echtzeitUebersicht({ inventar, bewegungen, weeks }),
-    [inventar, bewegungen, weeks]);
+  // n°257 : les Rückgaben en Prüfung font partie du statut réel d'une position
+  // — sans elles, `materialPlanStatus` ne peut pas le dire.
+  const echtzeit = useMemo(() => echtzeitUebersicht({ inventar, bewegungen, weeks, rueckgaben }),
+    [inventar, bewegungen, weeks, rueckgaben]);
   const [echtzeitStatus, setEchtzeitStatus] = useState("");
   // Bloc 22 : « le matériel retourne AUTOMATIQUEMENT au Lager » — une
   // Übergabe jamais répondue depuis 14 jours est verbuchée fehlgeschlagen

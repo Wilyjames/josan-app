@@ -3230,8 +3230,14 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 statusGesetzt:!!clean(D.status),
                 teamErfasst:leute.some(pd=>clean(pd.abgerechnet)),
                 zeitenErfasst:zeitOk,
-                materialOffen:b.mat.filter(m=>(+(m.tag??0))===d
-                  &&DRAUSSEN_STATUS.includes(clean(m.status))).length});
+                /* n°257 — MÊME FAMILLE : `m.status` est la surcharge MANUELLE,
+                   vide dans la vie normale. L'Ampel comptait donc TOUJOURS zéro
+                   matériel dehors et déclarait la Schicht close ; son voisin
+                   `matProblem`, quarante lignes plus haut, lit pourtant déjà
+                   `clean(m.status)||materialPlanStatus(...).status`. */
+                materialOffen:b.mat.filter(m=>(+(m.tag??0))===d&&clean(m.name)
+                  &&DRAUSSEN_STATUS.includes(clean(m.status)
+                    ||materialPlanStatus(m,title,planMat.inventar,planMat.bewegungen,planMat.rueckgaben).status)).length});
               const t=am.punkte.length
                 ?am.punkte.map(p=>"• "+p.was+" → "+p.wo).join(String.fromCharCode(10))
                 :tt("Schicht ist vollständig");

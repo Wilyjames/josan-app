@@ -22,6 +22,7 @@ import { clean } from "../../lib/format.js";
 import { herkunftText } from "../../lib/herkunft.js";
 import { dayDate } from "../../lib/dates.js";
 import { kraftstoffProBaustelle } from "../kraftstoff/logic.js";
+import { materialPlanStatus } from "../material/logic.js";
 
 const normTitle = (s) => clean(s).toLowerCase().replace(/\s+/g, " ");
 
@@ -195,18 +196,34 @@ export function postfachKraftstoff(fuelreq, kasten, tbZuordnung = {}, verbrauch 
   };
 }
 
-/** Volet Material du dossier : lignes b.mat groupées par jour actif. */
-export function postfachMaterial(week, bi) {
+/** Volet Material du dossier : lignes b.mat groupées par jour actif.
+ *
+ *  n°257 (18.08) — MÊME FAMILLE que l'aperçu Echtzeit : ce volet promet
+ *  « mit Menge, Status und Standort » et affichait « — » pour les deux,
+ *  parce qu'il lisait `m.status`, la surcharge MANUELLE, vide tant que
+ *  personne ne l'a forcée. Le statut réel est dérivé des mouvements QR par
+ *  `materialPlanStatus` ; on le lit, on ne le refait pas. Sans le magasin
+ *  (appel historique à deux arguments), le comportement d'avant est gardé
+ *  tel quel plutôt que d'inventer un statut. */
+export function postfachMaterial(week, bi, { inventar = [], bewegungen = [], rueckgaben = [] } = {}) {
   const b = week && week.blocks && week.blocks[bi];
   const mat = (b && b.mat) || [];
+  const titel = ((b && b.titles) || []).find(Boolean) || "";
   return mat
     .filter((m) => m && (clean(m.name) || clean(m.menge) || clean(m.status)))
-    .map((m) => ({
-      d: +m.tag || 0, dd: dayDate(week.monday, +m.tag || 0),
-      // JOSAN-P1-027 : l'unite accompagne la Menge partout — ici aussi.
-      name: m.name || "", menge: m.menge || "", einheit: clean(m.einheit) || "",
-      status: m.status || "", standort: m.standort || "",
-    }))
+    .map((m) => {
+      // une ligne sans nom n'a pas de statut à dériver — elle n'est encore
+      // rien ; lui coller « nicht im Bestand » serait un faux.
+      const auto = clean(m.name) && (inventar || []).length
+        ? materialPlanStatus(m, titel, inventar, bewegungen, rueckgaben) : null;
+      return {
+        d: +m.tag || 0, dd: dayDate(week.monday, +m.tag || 0),
+        // JOSAN-P1-027 : l'unite accompagne la Menge partout — ici aussi.
+        name: m.name || "", menge: m.menge || "", einheit: clean(m.einheit) || "",
+        status: m.status || (auto ? auto.status : ""),
+        standort: m.standort || (auto ? auto.standort : ""),
+      };
+    })
     .sort((a, b2) => (a.d - b2.d) || String(a.name).localeCompare(String(b2.name)));
 }
 

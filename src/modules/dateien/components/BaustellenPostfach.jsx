@@ -474,9 +474,13 @@ export default function BaustellenPostfach(props) {
   }, [kanalQ.data, kasten]);
   const ln = useMemo(() => (week && kasten ? postfachLn(week, kasten.bi, lnState) : null), [week, kasten, lnState]);
   const kraftstoff = useMemo(() => postfachKraftstoff(fuelreq, kasten, tbZuordnung, sd && +sd.verbrauch), [fuelreq, kasten, tbZuordnung, sd]);
-  const material = useMemo(() => (week && kasten ? postfachMaterial(week, kasten.bi) : []), [week, kasten]);
   // Suivi QR : matériel actuellement sorti sur CETTE Baustelle (lien Lager ↔ chantier).
   const matHook = useMaterial();
+  // n°257 : le statut d'une position se DÉRIVE des mouvements QR — le volet
+  // affichait « — » parce qu'il ne recevait pas le magasin.
+  const material = useMemo(() => (week && kasten ? postfachMaterial(week, kasten.bi,
+    { inventar: matHook.inventar, bewegungen: matHook.bewegungen, rueckgaben: matHook.rueckgaben }) : []),
+  [week, kasten, matHook.inventar, matHook.bewegungen, matHook.rueckgaben]);
   const matVorOrt = useMemo(() => (!kasten ? [] :
     offeneRueckgaben(matHook.inventar, matHook.bewegungen, weeks)
       .filter((o) => matNormName(o.baustelle) === matNormName(kasten.title))),

@@ -589,7 +589,7 @@ export function fehlgeschlageneKandidaten(bewegungen = [], now = new Date(), tag
 //  draußen (Baustelle/Mitarbeiter/unterwegs), plus les positions du plan
 //  (mosaïque). Pur — l'Echtzeit vient des invalidations existantes.
 // ============================================================
-export function echtzeitUebersicht({ inventar = [], bewegungen = [], weeks = [] } = {}) {
+export function echtzeitUebersicht({ inventar = [], bewegungen = [], weeks = [], rueckgaben = [] } = {}) {
   const rows = [];
   const bewegungLabel = (b) => !b ? "—"
     : (b.typ === "ausgabe" ? "Ausgabe" : b.typ === "rueckgabe" ? "Rückgabe" : clean(b.typ) || "—")
@@ -643,20 +643,34 @@ export function echtzeitUebersicht({ inventar = [], bewegungen = [], weeks = [] 
         status: bei ? "zugewiesen" : "auf Baustelle angekommen" });
     }
   }
-  // ---- les positions du PLAN (mosaïque Material des Kästen) ----
-  for (const w of weeks || []) {
-    const monday = w && w.monday ? revDate(w.monday) : null;
-    for (const b of (w && w.blocks) || []) {
-      for (const m of b.mat || []) {
-        if (!m || !clean(m.name)) continue;
-        const titel = (b.titles || [])[m.tag] || (b.titles || []).find(Boolean) || "—";
-        const d = monday ? dayDate(monday, m.tag) : null;
-        rows.push({ material: clean(m.name), menge: mengeZahl(m.menge) || 0,
-          standort: clean(m.standort) || titel, baustelle: titel, empfaenger: "—",
-          letzteBewegung: "Plan (Mosaik)", datum: d ? d.toISOString() : null,
-          status: clean(m.status) || "Ausgabe geplant" });
-      }
-    }
+  // ------------------------------------------------------------------
+  //  ---- les positions du PLAN (mosaïque Material des Kästen) ----
+  //
+  //  n°257 (18.08) — CETTE TABLE S'APPELLE « ECHTZEIT » ET DISAIT
+  //  « AUSGABE GEPLANT » À TOUT LE MONDE.
+  //
+  //  Mesuré en production : trois positions au plan, trois statuts réels
+  //  différents — « nicht im Bestand » (l'article n'existe pas à
+  //  l'inventaire), « im Lager », « Ausgabe in Prüfung » — et les trois
+  //  lignes de l'aperçu affichaient AUSGABE GEPLANT. Le tableau ne lisait
+  //  que `m.status`, qui n'est PAS le statut : c'est la surcharge MANUELLE,
+  //  vide tant que personne ne l'a forcée (l'Einsatztabelle l'écrit
+  //  elle-même : « Automatisch: … »). Vide → on inventait un défaut.
+  //
+  //  La règle existe et n'a jamais bougé : `materialPlanStatus` dérive le
+  //  statut des mouvements QR, et `materialVerlauf` la lit déjà pour tout
+  //  le reste (`m.status || ableitung.status`, idem pour le Standort). Un
+  //  écran de plus qui recalculait à côté de l'autorité au lieu de la lire.
+  //  On ne remarche plus la mosaïque ici : on prend le Verlauf, qui la
+  //  parcourt AVEC l'autorité — et la Baustelle devient la même que celle
+  //  sur laquelle le statut a été calculé (elle ne l'était pas : cette
+  //  boucle prenait `titles[m.tag]`, l'autorité `titles.find(Boolean)`).
+  // ------------------------------------------------------------------
+  for (const v of materialVerlauf(weeks, { inventar, bewegungen, rueckgaben })) {
+    rows.push({ material: clean(v.name), menge: mengeZahl(v.menge) || 0,
+      standort: clean(v.standort) || v.baustelle, baustelle: v.baustelle, empfaenger: "—",
+      letzteBewegung: "Plan (Mosaik)", datum: v.date ? v.date.toISOString() : null,
+      status: clean(v.status) || "Ausgabe geplant" });
   }
   return rows.sort((x, y) => String(y.datum || "").localeCompare(String(x.datum || "")));
 }
