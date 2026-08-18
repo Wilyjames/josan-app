@@ -1,70 +1,71 @@
 PROTOCOL=v6
 PHASE=P1 (TESTS 1..100)
 CURSOR=**TEST 58 — BELEGVERLUST ET REMBOURSEMENT** (`TEST-ULTIME-COMPLET.md`
-  l. 872). ⚠ La file RETEST a **UNE ligne P2 OPEN** (`geld.js`) : le mode au
-  prochain boot est donc **RETEST**, pas TESTS.
-STATUS=✅ **TICK_CLOSED — TEST 57 PASS-JOUÉ, défaut n°246 corrigé et re-mesuré.**
-  Les six points de la spec sont rendus, et la question de lignage laissée
-  ouverte au TEST 54 est **TRANCHÉE**.
-LAST_CLOSED=**TEST 57 (adresses, kilomètres et véhicule).** ① Départ/détour/
-  arrivée + `↩ und zurück` rendus, l'explication du détour lue au `title`
-  (pas à l'innerText). ② L'arithmétique tient sur **trois lignes
-  indépendantes** : `53,9 = 43,6 + 10,3` (détour), `43,6/2 = 21,8` (simple),
-  et les 3 Vorschläge tombent **au centime** (`8,62 · 6,98 · 5,76`) — la 3ᵉ
-  avec le l/100 du **Bus**. ③ Véhicule nommé par type + plaque. ④ Réglages
-  réels `8 · 12 · 2` à `input.value` ; **différentiel A→B→A′** `8→10→8` :
-  LITER `4.3 → 5.4 → 4.3` et **KOSTEN `7,00 €` immobile** — un réglage ne
-  réécrit pas une somme déjà libérée (MONEY par le négatif). ⑤ Trace de la
-  main humaine : `Vorschlag 8,62` / `Freigegeben 7,00` + `📝 Arbitrage…`, les
-  deux montants gardés. ⑥ `⛽ AUS ANFRAGE` : km détour compris, adresses de la
-  demande, euro **libéré**. **DÉFAUT n°246** : deux panneaux du MÊME écran se
-  contredisaient — la Wochen-Tabelle affichait les `7,00 €` de T14-MA-B
-  pendant que le récapitulatif annonçait `✓ 0 mit freigegebener Anfrage ·
-  0,00 €`. Famille **(ii)** : `mitAutoRecap` filtrait sur `f.auto` seul et ne
-  lisait les `anfragen` que comme **décoration**. Tranché **sans interpréter**
-  parce que `wocheDynamisch`, dans le **même fichier**, traitait déjà une
-  Anfrage genehmigt comme source de ligne. Balayage des **11** lecteurs de
-  `e.auto` : **un seul** en défaut, les autres bornés au plan par leur propre
-  Wortlaut. Après : récap `1 Einsatz · ✓ 1 · 7,00 €`, filtres Tag/Woche/Monat
-  re-joués, voisin inchangé.
-NEXT_DEFECT=n247 (nextN = 247)
-LAST_COMMIT=`44aa766` — n°246 + registres du TEST 57 (poussé sur origin/v2-socle)
-LAST_BUILD=**index-CjbboNC5.js**, Version ID `6cdd5cee-1308-4ec8-a3df-abda51ba6f11`
+  l. 872). ✅ La file RETEST est **VIDE** (aucune ligne `OPEN`) : le mode au
+  prochain boot est donc **TESTS**.
+STATUS=✅ **TICK_CLOSED — ligne P2 `geld.js` close par RÉFUTATION, défaut
+  n°247 corrigé, déployé et re-mesuré à l'écran.**
+LAST_CLOSED=**RETEST P2 `geld.js` (estimation du plan vs montant libéré).**
+  ① **La prémisse de la ligne est FAUSSE** : le `betragFreigegeben` atteint
+  bien la Baustelle — `P-TEST17-STORNO` portait `SONSTIGE 7,00 €` et `T12-A`
+  `6,98 €`, exactement les montants libérés. Il n'y passe pas par `fuelBy`
+  mais par `sammler.js#kostenAusKraftstoff` (position de coût). ② **Pas deux
+  autorités concurrentes, une PRÉCÉDENCE écrite et datée du 25.07** :
+  `baustellenBasis` fait taire l'estimation là où le réel existe
+  (`echterKraftstoff`). **DÉCISION : deux concepts légitimes documentés, rien
+  à unifier** — l'estimation dit « combien cela coûtera », le libéré « combien
+  on a versé ». ③ **DÉFAUT n°247** : cette garde correcte VIDAIT la colonne
+  KRAFTSTOFF et **personne ne venait la remplir** — le canal des Kosten ne
+  connaissait que deux portes (`material`/`sonstige`). L'euro au bon chantier,
+  au mauvais poste. Famille **(ii)**, motif du « garde-fou qui cache le
+  manque ». Intention **établie, pas interprétée** : trois lecteurs
+  attendaient la colonne (colonne, poste de la Defizit-Analyse, drapeau
+  `Kraftstoff geschätzt` du Cockpit) et la catégorie se nomme déjà
+  `Kraftstoff (tatsächlich ausgezahlt)`. Correctif au **point de passage
+  unique** `kostenSpalte`, appelé par les 3 sites de ventilation. Après :
+  `KRAFTSTOFF 0,00 → 7,00 €` et `0,00 → 6,98 €`, Summe `0,00 → 13,98 €`
+  contre `SONSTIGE 2513,98 → 2500,00 €` (**−13,98 des deux côtés**), **KOSTEN
+  20308,36 € et GEWINN −20308,36 € immobiles** ; Defizit-Analyse `Kraftstoff
+  7,00 € · Δ +7,00 €` (disait `0,00 €`) ; témoins non-carburant intacts.
+NEXT_DEFECT=n248 (nextN = 248)
+LAST_COMMIT=`904f2fb` — n°247 (code + banc) ; registres du tick à pousser
+LAST_BUILD=**index-DL6I_P48.js**, Version ID `6a51b6b8-b6b1-4e88-a626-7089f78a00f7`
 AUTH_STATE=**AUTHENTIFIÉ**, profil Administrator. Session retrouvée sur disque,
   aucun AUTH_BOOTSTRAP. ⚠ Playwright était à `about:blank` : naviguer d'abord.
-  ⚠ Le tableau Kraftstoff a **deux onglets** : `⛽ Leitstand` et `📊 Auswertung`
-  — le récapitulatif « MIT AUTO » vit sous l'Auswertung et a sa **propre**
-  navigation de période, indépendante du sélecteur de semaine du haut.
-  ⚠ La colonne « mit Auto » du plan se coche **dans le Kasten-Detail**
-  (`table.k2-team`, colonne `🚗`), pas dans la mosaïque `.wm-card`.
-  ⚠ Les réglages `.fuel-params input` écrivent les Stammdaten **à chaque
-  frappe** (`onChange`) — tout différentiel doit être restauré aussitôt.
+  ⚠ L'écran « Rentabilität je Baustelle » est rendu par **`modules/statistik`**,
+  PAS par `RentabilitaetBereich` du monolithe legacy — viser le mauvais fichier
+  fait conclure à l'envers.
+  ⚠ Le bouton `Details` d'une ligne de rentabilité **navigue** vers la
+  Defizit-Analyse : ce n'est pas un dépliant, la page change.
+  ⚠ Le sol `−6,98 € / 81,02 €` vit sous `Lohn (automatisch) → Lohn-Monat` ;
+  l'entrée de barre latérale `Lohn-Monat` ouvre la **LOHN-GRUNDLAGE legacy**,
+  qui s'arrête au brut (n°241).
 OPEN_RESERVES=TEST 8 · 10 · 11 · 12 · 15 · 16 (semis P-* à faire) · 23 · 24 · 46
   · n°240 « brut immobile / versé qui bouge » (banc seul) · n°242 « OCR échoue
   et ne produit AUCUN ticket » (banc seul) · TEST 56 porte ③ `senden` (banc
   seul) · n°245 « le refus de `schichtTor` n'est pas observable depuis un
-  écran » (banc `n245` 25/25) · **NEUVES — TEST 57** : (a) la **surcharge
-  manuelle** de km/Start d'une ligne d'estimation n'a pas pu être jouée — il
-  n'existe **aucune** ligne « mit Auto » en base (`🚗 0 Einsätze` partout,
-  KW 33 rend « Kein Auto-Einsatz. ») ; exit = semis P-* cochant `🚗` dans le
-  Kasten-Detail ; (b) le **refus** d'une adresse non *genau* (n°76) vit dans le
-  stepper de la Tank-Anfrage côté MA, pas dans l'Auswertung — le sens positif
-  est observé sur 4 adresses réelles.
+  écran » · TEST 57 (a) surcharge manuelle km/Start (aucune ligne « mit Auto »
+  en base) et (b) refus d'une adresse non *genau* · **NEUVES — n°247** :
+  (a) les sites `aufteilung` et `leistungszeitraum` de `kostenSpalte` sont
+  **injouables** pour la catégorie `kraftstoff` (absente d'`EIGEN_KATEGORIEN`,
+  et les positions dérivées ne portent ni `verteilungsregel` ni `von`/`bis`) —
+  couverts par construction et au banc ; (b) la **redistribution pauschale**
+  d'une Besondere Fahrt (Wortlaut 64, 1ʳᵉ moitié) est nommée à l'écran mais
+  mesurée à **0,00 €** : aucune Anfrage `besonderheit` genehmigt en base ;
+  (c) le CSV de la rentabilité n'a pas été **téléchargé** ce tick (colonne
+  `Kraftstoff = 7,00` gardée au banc seulement).
 REOPENED_CHAINS=aucune (phase 2 non entamée) · REOPENED_AXES=aucun (phase 3)
-OPEN_RETESTS=**UNE ligne P2 OPEN** — `lib/geld.js#calcFuelWeek`/`#fuelBy`
-  nourrissent la Rentabilität je Baustelle avec l'**estimation** du plan
-  (`e.auto && e.wirk.fuel` × OSM × réglages) et non le montant **libéré**.
-  Même famille (ii) que le n°246, mais c'est l'**argent des Baustellen** :
-  **volontairement non corrigé** sans mesure d'écran, pour ne pas répéter
-  l'erreur que le n°244 a évitée en refusant de recopier le §508/509.
-  (La ligne P2 « revalidation après n°246 » a été **close dans le même tick**.)
-STALE_PASSES=**aucun.** Le n°246 ajoute des lignes à un panneau en **lecture
-  seule** : il n'écrit rien, ne touche ni heures, ni jours, ni euros. Sol
-  re-mesuré sur le chunk neuf, identique au centime.
-FLAKY_BLOCKERS=aucun. **3ᵉ occurrence** de la famille déjà documentée :
-  `planung.test.js` (`vi.waitFor` sur `SYNC_LOG_KEY`) est tombé au 1ᵉʳ passage
-  de la suite puis **504/7816 verts** au 2ᵉ, et **18/18 isolé**. L'échec n'est
-  pas effacé — il est inscrit dans FLAKY.md avec sa contre-épreuve.
-NEXT_ACTION=**RETEST P2 `geld.js`** (l'estimation du plan vs le montant libéré,
-  côté Rentabilität je Baustelle) — la file passe avant la progression. Le
-  TEST 58 (Belegverlust et remboursement) vient ensuite.
+OPEN_RETESTS=**AUCUN.** Les deux lignes du tick (P2 `geld.js` et la
+  revalidation P2 après n°247) sont closes ; la revalidation a été faite dans
+  le même tick sur le chunk neuf.
+STALE_PASSES=**aucun.** Le n°247 déplace un euro de colonne à l'intérieur du
+  même total : `KOSTEN` et `GEWINN` sont immobiles au centime, ligne par ligne
+  comme à la somme. Il n'écrit rien, ne touche ni heures, ni jours, ni paie.
+  Sol re-mesuré sur le chunk neuf, identique.
+FLAKY_BLOCKERS=aucun. **4ᵉ occurrence** de la famille de contention déjà
+  documentée : `planung.test.js` (même assertion `SYNC_LOG_KEY`) **et**
+  `n170` (horloge simulée) tombés au 1ᵉʳ passage, puis **505/7830 verts** au
+  2ᵉ, et **0 échec** en isolé. Les deux fichiers étaient déjà nommés dans
+  FLAKY.md ; l'échec n'est pas effacé, il y est inscrit avec sa contre-épreuve.
+NEXT_ACTION=**TEST 58 — Belegverlust et remboursement** (`TEST-ULTIME-COMPLET.md`
+  l. 872). La file est vide, la progression reprend son cours normal.

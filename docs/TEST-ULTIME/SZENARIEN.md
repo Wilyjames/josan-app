@@ -15614,3 +15614,145 @@ Captures : `t57-A-tabelle-53-9-aus-anfrage-4-3-l-7-00-recap-0`,
 > interpréter, c'est d'avoir trouvé, dans le même fichier, une fonction voisine
 > qui répondait déjà correctement : quand l'application se contredit
 > **elle-même**, il n'y a plus de place pour une opinion.
+
+---
+
+## RETEST P2 — `geld.js` : la question était mal posée, et la réponse était ailleurs
+
+**Mode** RETEST (la file passe avant la progression) · **Ligne** P2 ouverte au
+tick du n°246 · **Chunk A** `index-CjbboNC5.js` · **Chunk B**
+`index-DL6I_P48.js` (Version ID `6a51b6b8-b6b1-4e88-a626-7089f78a00f7`), relu
+au `script[src]` avant chaque geste · profil **Administrator** · vue **Jahr
+2026**.
+
+### ① Ce que la ligne craignait — et ce que l'écran a répondu
+
+La file disait : « la Rentabilität d'une Baustelle est nourrie par
+l'**estimation** du plan (`fuelBy` = km OSM × verbrauch × preis), et le
+`betragFreigegeben` d'une Anfrage approuvée ne semble PAS y entrer ». Elle en
+tirait la crainte, légitime, qu'« un homme payé 7,00 € pour aller au chantier
+n'apporte aucun coût à ce chantier ».
+
+Premier relevé, avant tout geste, table `RENTABILITÄT JE BAUSTELLE` :
+
+    BAUSTELLE          LOHN      KRAFTSTOFF   SONSTIGE   KOSTEN      GEWINN
+    P-TEST17-STORNO    88,00 €     0,00 €      7,00 €    5942,12 €  −5942,12 €
+    T12-A               0,00 €     0,00 €      6,98 €       6,98 €     −6,98 €
+
+**Les 7,00 € sont là.** Et les 6,98 € aussi — ce sont **exactement** les deux
+montants libérés de la campagne (`betragFreigegeben` du TEST 54/57, arbitré à
+la main depuis un `betragVorschlag` de 8,62 €). Ils n'arrivent simplement pas
+par `fuelBy` : `statistik/sammler.js#kostenAusKraftstoff` transforme chaque
+Anfrage genehmigt en **position de coût** (`quelle: "kraftstoff_anfrage"`,
+montant = `betragDerAnfrage`, « le freigegeben … **JAMAIS** le Vorschlag
+seul », Wortlaut 19.07). Et l'écran joué n'est pas `RentabilitaetBereich` du
+monolithe legacy comme la ligne le supposait : c'est `modules/statistik`.
+
+### ② Il n'y a pas deux autorités concurrentes — il y a une précédence écrite
+
+`statistik/logic.js#baustellenBasis` (l. 382-408) porte un ANTI-DOUBLE-COMPTE
+daté du 25.07, en toutes lettres :
+
+> « `fuelBy` est une ESTIMATION … Depuis que le carburant RÉEL remonte en
+> positions de coût, additionner les deux compterait la même essence deux
+> fois — une fois vraie, une fois devinée. **Là où le réel existe,
+> l'estimation se tait. Ailleurs, elle reste : mieux vaut un ordre de grandeur
+> que rien.** »
+
+`echterKraftstoff` est **exactement** l'ensemble des Baustellen portant une
+position `kraftstoff_anfrage`. Les deux ne se rencontrent jamais sur la même
+Baustelle.
+
+**DÉCISION : deux concepts légitimes, documentés, avec une précédence prouvée
+— pas une autorité à unifier.** *MOTIF* : l'estimation répond « combien cela
+COÛTERA-t-il ? » sur un plan, le libéré répond « combien a-t-on VERSÉ ? » ; la
+garde nomme déjà laquelle gagne, et l'ordre de décision 2 (convention
+existante et correcte de l'application) s'applique.
+
+### ③ DÉFAUT n°247 — la garde a vidé la colonne, personne n'est venu la remplir
+
+C'est en vérifiant la précédence que le vrai défaut est apparu, et il est du
+même genre que le n°246 : **un panneau qui contredit la réalité**.
+
+La colonne littéralement nommée **KRAFTSTOFF** affiche `0,00 €` pour un
+chantier qui a consommé 7,00 € de carburant. Sur la **Defizit-Analyse** du
+même chantier (bouton `Details`), c'est encore plus net :
+
+    KOSTENPOSTEN       BETRAG     ANTEIL   MEDIAN VERGL.   ABWEICHUNG
+    Pauschal-Umlage   5847,12 €    98.4 %
+    Lohn                88,00 €     1.5 %
+    Sonstige Kosten      7,00 €     0.1 %
+    Kraftstoff           0,00 €       0 %     0,00 €         0,00 €
+
+L'euro était au bon **CHANTIER** — le total et le Gewinn sont justes, MONEY
+tient. Il n'était pas au bon **POSTE**. Capture `n247-A`.
+
+**Cause.** La garde vide la colonne ; le canal qui devait la remplir ne
+connaissait que **deux portes** : `kp.kategorie === "material" ? materialCt :
+sonstigeCt`. Il n'y avait pas de troisième porte, et rien ne le signalait.
+
+**Famille (ii)** — une valeur que personne ne lit. C'est le motif du
+« garde-fou qui cache le manque » : la garde était juste, et c'est justement
+pour cela que le trou était invisible.
+
+**L'intention n'a pas été interprétée, elle a été établie** — trois lecteurs
+indépendants attendaient cette colonne : ① la colonne KRAFTSTOFF de la
+rentabilité ; ② le poste `Kraftstoff` de la Defizit-Analyse, avec sa
+comparaison au médian et son entrée dans les leviers ; ③ le drapeau qualité
+`Kraftstoff geschätzt — keine echten Belege` du Gewinn-Cockpit
+(`WirtschaftCockpit.jsx`), qui ne se lève que si `z.kraftstoff > 0` et ne
+pouvait donc **jamais** discriminer un chantier à carburant réel. Et
+l'application avait déjà nommé la catégorie elle-même :
+`kraftstoff: "Kraftstoff (tatsächlich ausgezahlt)"`.
+
+**Correctif au point de passage unique** — `kostenSpalte(kategorie)` nomme la
+colonne, et les **trois** sites de ventilation l'appellent (affectation
+directe · `aufteilung` par pourcentage · `leistungszeitraum` au prorata des
+jours) ; aucun ne peut redériver. Aucun double compte n'est possible :
+`echterKraftstoff` est exactement l'ensemble des chantiers concernés, où
+l'estimation est déjà muette.
+
+**Portée honnête du balayage** : `kraftstoff` n'est **pas** dans
+`EIGEN_KATEGORIEN` — un humain ne peut pas saisir un coût de cette catégorie,
+et les positions dérivées ne portent ni `verteilungsregel: "aufteilen"` ni
+`von`/`bis`. **Seul le site « affectation directe » est donc atteignable
+aujourd'hui à l'écran** ; les deux autres sont couverts par construction et au
+banc, et c'est écrit comme tel dans ABDECKUNG.
+
+### ④ Après — mesuré sur le chunk neuf
+
+    BAUSTELLE          LOHN      KRAFTSTOFF   SONSTIGE   KOSTEN      GEWINN
+    P-TEST17-STORNO    88,00 €     7,00 €      0,00 €    5942,12 €  −5942,12 €
+    T12-A               0,00 €     6,98 €      0,00 €       6,98 €     −6,98 €
+    Summe             253,00 €    13,98 €   2500,00 €   20308,36 €  −20308,36 €
+
+**MONEY prouvé par le négatif, à trois échelles** : la ligne bouge de colonne
+sans bouger de total ; la somme voit `KRAFTSTOFF 0,00 → 13,98 €` contre
+`SONSTIGE 2513,98 → 2500,00 €` — **le même −13,98 des deux côtés** — et
+`KOSTEN 20308,36 €` comme `GEWINN −20308,36 €` restent **strictement
+immobiles**. Capture `n247-B`.
+
+La Defizit-Analyse dit désormais `Kraftstoff 7,00 € · 0.1 % · médian 0,00 € ·
+Δ +7,00 €` et `Sonstige Kosten 0,00 €` : le poste entre enfin dans la
+comparaison au médian, donc dans l'analyse des leviers d'un chantier
+déficitaire. Capture `n247-C`.
+
+**Contre-épreuve — la troisième porte n'a pas avalé les autres** : `T12-B`
+(`SONSTIGE 1500,00 €`) et `T12-D-APRES` (`SONSTIGE 1000,00 €`), deux coûts
+NON carburant, sont immobiles ; `P-TEST22 165,00 €` et `P-TEST48 5847,13 €`
+aussi ; 13 lignes, même tri, `Pauschal-Umlage 17541,38 € auf 3 Baustellen …
+davon Besondere Fahrten (Kraftstoff) 0,00 € … Schlüssel pro Kopf & Tag` au
+mot près ; `BAUSTELLEN-PILOTAGE 🔴 0 · 🟠 0 · ⚪ 13 · 🟢 0`,
+`WIRTSCHAFTS-ALARME (1)`, `DEFIZITÄR 0 · PROFITABEL 13` inchangés.
+
+### ⑤ Sol de campagne — identique au repère
+
+`Lohn-Monat` module : `Summe 3 · 19:00 · 88,00 € · – · 88,00 € · −6,98 € ·
+81,02 €` · `LOHN-GRUNDLAGE AUGUST 2026` legacy : `Summe 3 · 19:00 · 88,00 €` ·
+`16 OFFEN` · `KONTEN — SALDEN & AUFRECHNUNG (4)` : `daniel-hebinger −28,48 €`,
+`22zxqsj −0,59 €`, `T14-MA-B 0,00 €`, `T4-MA-STORNO 0,00 €` · **0 erreur
+console** · aucune donnée métier touchée.
+
+Banc `n247` **14/14** à deux étages (UNIT 8 · KETTE 6), rouge-avant **9/14 en
+échec**. Suite complète **505 fichiers / 7830 tests, 0 échec** (au 2ᵉ passage
+— voir FLAKY.md, 4ᵉ occurrence de la famille de contention déjà documentée).

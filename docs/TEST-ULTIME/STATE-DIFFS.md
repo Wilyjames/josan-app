@@ -609,3 +609,87 @@ seule (« Grund **ODER** Schicht »).
 
 **Aucun.** Le voisin immediat (`TAUSCH MIT`, 69 entrees) est immobile, le Plan
 n'a rien perdu, la paie et les quatre comptes sont au centime du repere.
+
+---
+
+## n°247 — LA GARDE A VIDE LA COLONNE, PERSONNE N'EST VENU LA REMPLIR
+
+Chunk AVANT `index-CjbboNC5.js` · chunk APRES **`index-DL6I_P48.js`**
+(Version ID `6a51b6b8-b6b1-4e88-a626-7089f78a00f7`), relu au `script[src]`
+AVANT le geste. Ecran : **Rentabilität je Baustelle**, vue **Jahr 2026**,
+profil Administrator. Aucune donnee metier touchee — tout est en lecture.
+
+### BEFORE (mesure de boot, avant tout correctif)
+
+| BAUSTELLE | LOHN | **KRAFTSTOFF** | MATERIAL | **SONSTIGE** | DAVON PAUSCHAL | KOSTEN | GEWINN |
+|---|---|---|---|---|---|---|---|
+| P-TEST17-STORNO | 88,00 € | **0,00 €** | 0,00 € | **7,00 €** | 5847,12 € | 5942,12 € | −5942,12 € |
+| T12-A | 0,00 € | **0,00 €** | 0,00 € | **6,98 €** | 0,00 € | 6,98 € | −6,98 € |
+| T12-B (temoin) | 0,00 € | 0,00 € | 0,00 € | 1500,00 € | 0,00 € | 1500,00 € | −1500,00 € |
+| P-TEST22 (temoin) | 165,00 € | 0,00 € | 0,00 € | 0,00 € | 5847,13 € | 6012,13 € | −6012,13 € |
+| **Summe** | 253,00 € | **0,00 €** | 0,00 € | **2513,98 €** | 17541,38 € | **20308,36 €** | **−20308,36 €** |
+
+Defizit-Analyse de `P-TEST17-STORNO`, postes tries par montant :
+
+    Pauschal-Umlage   5847,12 €   98.4 %
+    Lohn                88,00 €    1.5 %
+    Sonstige Kosten      7,00 €    0.1 %
+    Kraftstoff           0,00 €      0 %   median 0,00 €   Δ 0,00 €
+    Material             0,00 €      0 %
+
+7,00 € de carburant **reellement liberes** pour ce chantier (TEST 54/57,
+`betragVorschlag 8,62 €` → `betragFreigegeben 7,00 €`), et la ligne qui
+porte le nom « Kraftstoff » affiche zero. Capture `n247-A`.
+
+### ACTION
+
+Aucun geste metier. Correctif deploye, puis rechargement de la production et
+relecture des memes ecrans.
+
+`kostenSpalte(kategorie)` — point de passage unique — appele par les **trois**
+sites de ventilation de `verteileKostenPositionen` : affectation directe,
+`aufteilung` par pourcentage, `leistungszeitraum` au prorata des jours.
+
+### AFTER
+
+| BAUSTELLE | LOHN | **KRAFTSTOFF** | MATERIAL | **SONSTIGE** | DAVON PAUSCHAL | KOSTEN | GEWINN |
+|---|---|---|---|---|---|---|---|
+| P-TEST17-STORNO | 88,00 € | **7,00 €** | 0,00 € | **0,00 €** | 5847,12 € | 5942,12 € | −5942,12 € |
+| T12-A | 0,00 € | **6,98 €** | 0,00 € | **0,00 €** | 0,00 € | 6,98 € | −6,98 € |
+| T12-B (temoin) | 0,00 € | 0,00 € | 0,00 € | 1500,00 € | 0,00 € | 1500,00 € | −1500,00 € |
+| P-TEST22 (temoin) | 165,00 € | 0,00 € | 0,00 € | 0,00 € | 5847,13 € | 6012,13 € | −6012,13 € |
+| **Summe** | 253,00 € | **13,98 €** | 0,00 € | **2500,00 €** | 17541,38 € | **20308,36 €** | **−20308,36 €** |
+
+Defizit-Analyse du meme chantier, apres :
+
+    Pauschal-Umlage   5847,12 €   98.4 %
+    Lohn                88,00 €    1.5 %
+    Kraftstoff           7,00 €    0.1 %   median 0,00 €   Δ +7,00 €
+    Material             0,00 €      0 %
+    Sonstige Kosten      0,00 €      0 %
+
+Captures `n247-B` (la table) et `n247-C` (la Defizit-Analyse).
+
+### EXPECTED_CHANGES
+
+1. `KRAFTSTOFF` de `P-TEST17-STORNO` : `0,00 → 7,00 €` — le montant **libere**,
+   pas le `betragVorschlag` de 8,62 €. ✅
+2. `SONSTIGE` du meme : `7,00 → 0,00 €`. ✅
+3. `T12-A` : `0,00 → 6,98 €` en Kraftstoff, `6,98 → 0,00 €` en Sonstige. ✅
+4. Somme : `KRAFTSTOFF 0,00 → 13,98 €` et `SONSTIGE 2513,98 → 2500,00 €`
+   — **le meme −13,98 des deux cotes**. ✅
+5. Le poste `Kraftstoff` de la Defizit-Analyse chiffre et **entre dans la
+   comparaison au median** (`Δ +7,00 €`), donc dans l'analyse des leviers. ✅
+
+### UNEXPECTED_CHANGES
+
+**Aucun.** `KOSTEN 20308,36 €` et `GEWINN −20308,36 €` strictement immobiles,
+ligne par ligne comme a la somme. Les 13 lignes, leur ordre de tri, le
+`Pauschal-Umlage 17541,38 € auf 3 Baustellen … Schlüssel pro Kopf & Tag`, le
+`BAUSTELLEN-PILOTAGE 🔴 0 · 🟠 0 · ⚪ 13 · 🟢 0`, les `WIRTSCHAFTS-ALARME (1)`,
+le `DEFIZITÄR 0 · PROFITABEL 13` et les deux `MASSNAHMEN & HEBEL`
+(`5942,12 €`, `5847,12 €`) sont identiques au mot pres. Les deux temoins a
+cout NON carburant (`T12-B 1500,00 €`, `T12-D-APRES 1000,00 €`) restent en
+SONSTIGE : la troisieme porte n'a pas avale les autres. Sol de campagne au
+repere (`88,00 € · −6,98 € · 81,02 €`, `16 OFFEN`, `−28,48 / −0,59 / 0,00 /
+0,00`), **0 erreur console**.
