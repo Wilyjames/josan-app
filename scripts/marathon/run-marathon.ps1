@@ -437,6 +437,32 @@ try {
             continue
         }
 
+        # --- Porte des migrations : le SUPERVISEUR la franchit --------
+        # Mesure du 18.08 : deux generations de workers ont obei a l'etape
+        # 10b et se sont fait refuser par le mur des permissions - trois
+        # orthographes du meme chemin, toutes rejetees ou presque. Courir
+        # apres les ecritures est un jeu perdu : la mecanique revient au
+        # superviseur, deterministe et sans mur. Le worker garde le
+        # JUGEMENT : verifier l'ecran et la console quand le drapeau
+        # MIGRATION-FRAICHE l'attend.
+        $script:HbState = "MIGRATIONS"
+        Write-Heartbeat
+        $migScript = Join-Path $Repo "scripts\marathon\migration-supabase.ps1"
+        $migStatus = "SCRIPT_ABSENT"
+        if (Test-Path $migScript) {
+            $migOut = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $migScript -Repo $Repo 2>&1 | Out-String
+            if ($migOut -match "MIGRATION_STATUS=([A-Z_]+)") { $migStatus = $Matches[1] }
+            else { $migStatus = "SORTIE_ILLISIBLE" }
+        }
+        Log "Migrations : $migStatus"
+        if ($migStatus -eq "APPLIQUE") {
+            New-Item -ItemType File -Path (Join-Path $LocalDir "MIGRATION-FRAICHE") -Force | Out-Null
+            Log "MIGRATION-FRAICHE pose : le worker doit verifier l'ecran AVANT tout test."
+        }
+        elseif ($migStatus -eq "PERTE_DE_DONNEES") {
+            Write-DesktopFlag "La porte des migrations signale une PERTE DE LIGNES en production (voir MIGRATIONS.log et db-photos). Le marathon continue ses tests mais N'APPLIQUERA plus rien tant que ce n'est pas eclairci."
+        }
+
         # --- Lancement du worker, PROCESSUS SEPARE + MINUTERIE --------
         # -ErrorAction Stop obligatoire : l'echec de Copy-Item est NON
         # terminant en PS 5.1, sans lui le catch ne se declenche jamais.

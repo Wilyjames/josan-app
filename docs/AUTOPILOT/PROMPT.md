@@ -230,20 +230,36 @@ BOOT — EVERY INVOCATION, FIRST
 
 10b. DATABASE MIGRATIONS (v6, Wilfrid 18.08.2026 — autonomous by decision).
 
-   Run at EVERY boot, before browser work:
+   THE SUPERVISOR RUNS THE DOOR, NOT YOU. Before launching you, the
+   supervisor executed scripts\marathon\migration-supabase.ps1 and logged
+   one MIGRATION_STATUS line (mirror: the supervisor log and
+   %LOCALAPPDATA%\JosanMarathon\runtime\MIGRATIONS.log — read the repo
+   mirror docs/AUTOPILOT/local/SUPERVISOR.log line "Migrations : ...").
+
+   YOUR duty at boot:
+
+   - If the file localdir/MIGRATION-FRAICHE exists: migrations were JUST
+     applied to production. The VERIFICATION below is your FIRST work,
+     before any test. Delete MIGRATION-FRAICHE only AFTER the
+     verification passed and is recorded in RESUME.
+   - If it does not exist: continue the tick normally.
+
+   During phase M you may also call the door yourself after writing new
+   migration files (repo-relative backslash form preferred):
 
      powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\marathon\migration-supabase.ps1
 
-   It prints exactly one MIGRATION_STATUS= line. React to it:
+   Statuses you may see in the log:
 
    - A_JOUR            -> nothing pending, continue the tick normally.
    - APPLIQUE          -> migrations were pushed to PRODUCTION. You MUST now
                           prove the database is healthy before any test work
                           (see VERIFICATION below). This verification IS the
                           tick if it reveals anything wrong.
-   - COFFRE_ABSENT     -> vault not seeded by Wilfrid. Do not retry, do not
-                          improvise another route to the database. Record it
-                          in RESUME and continue the tick without migrations.
+   - JETON_ABSENT      -> the Supabase CLI token is gone from the Windows
+                          credential store. Do not retry, do not improvise
+                          another route to the database. Record it in RESUME
+                          and continue the tick without migrations.
    - BANC_ROUGE        -> the migrations fail their in-memory replay. This is
                           a REAL DEFECT in the migration files: name it
                           n<NNN>, fix the SQL, re-run the bench, and treat it
