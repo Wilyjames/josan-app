@@ -152,9 +152,26 @@ function BelegPruefung({ a, belegPruefen, toast }) {
 }
 
 // ---------- Une transaction dans la file ----------
-function TransaktionsKarte({ a, phase, lt, wer, toast }) {
+function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
   const tage = belegFehltSeitTagen(a);
   const [busy, setBusy] = useState(false);
+  // DEFAUT n248 — §4.3 BELEGVERLUST. Le motif est OBLIGATOIRE (le repository
+  // le refuse sans), donc il se saisit ICI, sur la carte, comme la correction
+  // manuelle du montant juste au-dessus : un `window.prompt` fait croire a un
+  // bouton mort quand la fenetre ne s'ouvre pas.
+  const [verlustAn, setVerlustAn] = useState(false);
+  const [verlustGrund, setVerlustGrund] = useState("");
+  const darfVerlust = drole === "kraftstoff" || drole === "master";
+  const verlustErfassen = async () => {
+    setBusy(true);
+    try {
+      await lt.belegverlustErfassen({ transaktionId: a.transaktion.id, grund: verlustGrund,
+        akteur: wer || "Kraftstoff", rolle: drole });
+      setVerlustAn(false); setVerlustGrund("");
+      toast && toast("🚫 " + tt("Belegverlust erfasst — die Beleg-Verfolgung ist beendet."));
+    } catch (e) { toast && toast(e.message, "err"); }
+    setBusy(false);
+  };
   const erinnere = async () => {
     setBusy(true);
     try {
@@ -190,10 +207,37 @@ function TransaktionsKarte({ a, phase, lt, wer, toast }) {
         {a.beleg && a.beleg.status !== "fehlt" && a.beleg.belegBetrag != null &&
           <span>🧾 {tt("Beleg")}: <b>{euro(a.beleg.belegBetrag)}</b></span>}
       </div>
-      {phase === "freigegeben" && <div className="kf-lt-akt no-print">
+      {/* §4.3 : une perte RECONNUE clot la chasse — plus de badge, plus de
+          Mahnungen. La carte reste visible avec son Verlauf (qui, quand,
+          pourquoi) : reconnaitre une perte n'est pas l'effacer. */}
+      {phase === "freigegeben" && a.belegVerlust && <div className="kf-belegok">
+        🚫 {tt("Belegverlust erfasst")}
+        {verlust && verlust.grund ? " · " + verlust.grund : ""}
+        {verlust && verlust.akteur ? " · " + verlust.akteur : ""}
+        {verlust && verlust.ts ? " · " + tsLabel(verlust.ts) : ""}
+        <div className="hint" style={{ margin: 0 }}>
+          {tt("Keine Erinnerung mehr — der Beleg wird nicht weiter verfolgt. Ein Verlust erzeugt KEINE automatische Schuld.")}
+        </div>
+      </div>}
+      {phase === "freigegeben" && !a.belegVerlust && <div className="kf-lt-akt no-print">
         <button className="btn-ghost sm" disabled={busy} onClick={erinnere}>
           🔔 {tt("Erinnern")}{a.beleg && a.beleg.erinnerungsStufe > 1 ? ` (${a.beleg.erinnerungsStufe - 1}× ${tt("erinnert")})` : ""}
         </button>
+        {darfVerlust && !verlustAn &&
+          <button className="btn-ghost sm" disabled={busy} onClick={() => setVerlustAn(true)}
+            title={tt("§4.3: einmal pro Monat und Mitarbeiter, nur durch den Kraftstoff-Manager, mit Grund")}>
+            🚫 {tt("Beleg verloren")}
+          </button>}
+        {darfVerlust && verlustAn && <>
+          <input className="inp sm" style={{ minWidth: 220 }} value={verlustGrund}
+            placeholder={tt("Grund des Verlusts (Pflicht)")}
+            onChange={(e) => setVerlustGrund(e.target.value)} />
+          <button className="bst-ok" disabled={busy || !verlustGrund.trim()} onClick={verlustErfassen}>
+            ✓ {tt("Verlust erfassen")}
+          </button>
+          <button className="btn-ghost sm" disabled={busy}
+            onClick={() => { setVerlustAn(false); setVerlustGrund(""); }}>✕ {tt("Abbrechen")}</button>
+        </>}
         <span className="hint" style={{ margin: 0 }}>{tt("Erinnerung ohne Blockade — neue Anfragen bleiben möglich.")}</span>
       </div>}
       {phase === "beleg_erhalten" && a.beleg &&
@@ -219,10 +263,13 @@ const PHASEN_UI = [
   ["abgeschlossen", "✓", "ABGESCHLOSSEN"],
 ];
 
-export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisEurL = null }) {
+export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisEurL = null, drole }) {
   const phasen = nachPhasen(lt.anfragen);
   const salden = saldenListe(lt);
   const [verlaufVon, setVerlaufVon] = useState(null);
+  // n248 : le Verlauf de la perte se lit par transaction — c'est la que la
+  // carte le montre.
+  const verlustVon = new Map((lt.belegverluste || []).map((v) => [v.transaktionId, v]));
 
   return (<>
     {PHASEN_UI.map(([phase, ic, titel]) => {
@@ -241,7 +288,8 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
           <div className="sec-b">
             {liste.length
               ? <div className="kf-liste">{liste.map((a) => (
-                  <TransaktionsKarte key={a.id} a={a} phase={phase} lt={lt} wer={wer} toast={toast} />
+                  <TransaktionsKarte key={a.id} a={a} phase={phase} lt={lt} wer={wer} toast={toast}
+                    drole={drole} verlust={a.transaktion ? verlustVon.get(a.transaktion.id) : null} />
                 ))}</div>
               : <div className="hint">{tt("Nichts in dieser Stufe.")}</div>}
           </div>

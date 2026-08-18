@@ -77,7 +77,7 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
       </div>
       {seg === "anfragen" && <LeitstandAnfragen lt={lt} fahrzeuge={fahrzeuge} toast={toast} weeks={weeks} />}
       {seg === "belege" && <LeitstandBelege lt={lt} wer={wer} toast={toast}
-        fahrzeuge={fahrzeuge} preisEurL={preisEurL} />}
+        fahrzeuge={fahrzeuge} preisEurL={preisEurL} drole={drole} />}
       {seg === "rueck" && <LeitstandRueckzahlungen lt={lt} weeks={weeks} toast={toast}
         drole={drole} durchfuehrungNicht={durchfuehrungNicht} />}
       {seg === "zuordnung" && kannZuordnen &&

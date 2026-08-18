@@ -63,7 +63,7 @@ const uid = () =>
     : "kf-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
 
 const LEER = { anfragen: [], transaktionen: [], belege: [], bewegungen: [], konten: {}, chats: [],
-  rueckzahlungen: [], lohnabzuege: [] };
+  rueckzahlungen: [], lohnabzuege: [], belegverluste: [] };
 const norm = (s) => ({ ...LEER, ...(s || {}) });
 
 // ------------------------------------------------------------
@@ -424,8 +424,13 @@ const kv = {
       const transaktion = txVon.get(a.id) || null;
       return { ...a, transaktion, beleg: transaktion ? belegVon.get(transaktion.id) || null : null };
     });
+    // DEFAUT n248 — §4.3 exige un VERLAUF de la perte (« qui, quand, pourquoi »).
+    // Le Belegverlust s'ecrivait dans `belegverluste`, mais le modele de lecture
+    // du Leitstand ne le rapportait pas : l'ecran n'avait aucun moyen de dire
+    // autre chose que le drapeau booleen pose sur l'Anfrage.
     return { anfragen, bewegungen: S.bewegungen, konten: S.konten || {}, chats: S.chats || [],
-      rueckzahlungen: S.rueckzahlungen || [], lohnabzuege: S.lohnabzuege || [] };
+      rueckzahlungen: S.rueckzahlungen || [], lohnabzuege: S.lohnabzuege || [],
+      belegverluste: S.belegverluste || [] };
   },
 
   /** Miroir de la RPC anfrage_annehmen : notiz OBLIGATOIRE, betrag fixé par

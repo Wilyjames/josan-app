@@ -79,7 +79,8 @@ export function useLeitstand({ enabled = true, bearbeiter } = {}) {
     queryFn: () => kraftstoffRepository.leitstand(),
     enabled: !!enabled,
   });
-  const daten = q.data || { anfragen: [], bewegungen: [], konten: {}, chats: [], rueckzahlungen: [], lohnabzuege: [] };
+  const daten = q.data || { anfragen: [], bewegungen: [], konten: {}, chats: [], rueckzahlungen: [],
+    lohnabzuege: [], belegverluste: [] };
 
   return useMemo(() => {
     const refresh = () => {
@@ -110,6 +111,14 @@ export function useLeitstand({ enabled = true, bearbeiter } = {}) {
       // Bloc 17 : « si elle n'est pas remboursée → argent manquant » — la
       // dette part au KONTO carburant du MA (jamais mélangée au salaire).
       vorschussFehlend: aktion(({ akteur, rolle, ...a }) => kraftstoffRepository.vorschussFehlend(a, akteur, rolle)),
+      // DEFAUT n248 — §4.3 Belegverlust. La regle, la limite mensuelle, le
+      // motif de refus et l'ecriture existaient depuis longtemps ; AUCUN ecran
+      // ne pouvait les appeler, faute d'etre exposees ici. Trois lecteurs
+      // attendaient pourtant le fait : `belegFehlt` (arret du badge et des
+      // Mahnungen), `stornoKandidaten` (« perte reconnue : autre regime ») et
+      // le Verlauf de §4.3.
+      belegverluste: daten.belegverluste || [],
+      belegverlustErfassen: aktion(({ akteur, rolle, ...a }) => kraftstoffRepository.belegverlustErfassen(a, akteur, rolle)),
       // Coupure sur salaire (Wortlaut 25.07, 24) : le gestionnaire PROPOSE.
       lohnabzuege: daten.lohnabzuege || [],
       lohnabzugVorschlagen: aktion((a) => kraftstoffRepository.lohnabzugVorschlagen(a)),
