@@ -74,7 +74,18 @@ from TEST 100 to A1. Those legacy phase-transition instructions are superseded
 by THIS v6 contract.
 The TEST 1..100 bodies and the A1..A15 definitions remain authoritative.
 The orchestration order is:
-TESTS -> KETTEN -> AXES -> DONE.
+TESTS -> BEREICH-MIGRATION (phase M) -> KETTEN -> AXES -> DONE.
+
+Phase M exists by decision of Wilfrid (18.08.2026): every Bereich must leave
+the shared app_state KV store and read from its own tables — no more write
+collisions through the shared blob. The July attempt (p9 series, 24.07) was
+rolled back (p9n_rollback_lesequelle_kv) because — Wilfrid, verbatim —
+« je n'avais pas pris la peine de vérifier sur la console, j'avais juste
+fait la migration au banc sans vérifier sur l'app et les valeurs de la
+console ». Phase M is that migration REDONE UNDER THE CAMPAIGN'S LAW:
+bench first, screen and console as the only verdict. It runs AFTER TEST 100
+and BEFORE the K chains, so the transversal phases validate the FINAL
+architecture, not the one about to disappear.
 
 ======================================================================
 PERSISTENCE INVARIANT
@@ -176,6 +187,10 @@ BOOT — EVERY INVOCATION, FIRST
 
    else TESTS:
      any TEST 1..100 lacks a CLOSED verdict in ledgerA.
+
+   else MIGRATION (phase M):
+     any Bereich in app_config.read_from is not "table"
+     OR docs/TEST-ULTIME/MIGRATION-BEREICHE.md has a row not CLOS/RESERVE.
 
    else KETTEN:
      any hinge of K0..K12 is open
@@ -816,6 +831,57 @@ HANDOFF-1:
 - commit and push;
 - AUTOPILOT_STATUS=TICK_CLOSED;
 - exit.
+
+PHASE M — BEREICH-MIGRATION (after TEST 100, before HANDOFF-1)
+
+Ledger: docs/TEST-ULTIME/MIGRATION-BEREICHE.md — one row per Bereich of
+app_config.read_from: planung, notifications, chat, kraftstoff, ln, lohn,
+material, verwaltung. ONE BEREICH = ONE OR MORE ATOMIC TICKS. Strict order:
+smallest blast radius first — notifications, chat, material, kraftstoff,
+ln, verwaltung, planung, lohn (lohn LAST: it carries the money).
+
+Per Bereich, the tick protocol:
+
+M1. INVENTORY — list the KV keys the Bereich reads/writes today, the
+    target tables (p9 series built most of them), and every consumer
+    screen. Since the July rollback the KV is authoritative and the tables
+    are STALE by weeks: never assume table content.
+M2. PLUMBING — repair/write the repository path and the backfill for this
+    Bereich. Missing schema changes go through migration files + the
+    migration-supabase.ps1 door (never hand SQL to production directly).
+M3. BACKFILL — copy current KV truth into the tables. Then PARITY at the
+    bench: every field, every row, KV vs table. Bench green is the
+    ENTRY ticket, never the verdict.
+M4. PARITY ON SCREEN, BEFORE THE FLIP — read the Bereich's screens under
+    read_from=kv and record the values (numbers, names, statuses, counts).
+M5. FLIP — set app_config.read_from.<bereich> = "table". One Bereich only.
+    The flip is one reversible write: that is the whole safety model.
+M6. VERDICT ON SCREEN — reload, and replay the SAME screens: every value
+    of M4 must reappear IDENTICAL (cite them, one by one);
+    browser_console_messages at error level: ZERO;
+    browser_network_requests: ZERO 4xx/5xx on /rest/v1/;
+    then play one WRITE through the app (create/modify something real in
+    the Bereich, P-* object) and prove the write lands in the TABLE and
+    renders back on screen.
+M7. ON ANY MISMATCH — flip back to "kv" IMMEDIATELY (the lever is the
+    rollback), name the defect n<NNN>, fix, and only re-flip after the fix
+    is deployed and the bench parity re-ran. The July failure mode —
+    trusting the bench — is the ONE mistake this phase exists to not
+    repeat.
+M8. CLOSE — ledger row CLOS with: keys, tables, screens replayed, values
+    cited, console/network verdicts, flip timestamp, commit. Update
+    IMPACT-GRAPH (consumers now point at tables) and enqueue the minimal
+    RETEST set for every P1 proof the flip touches.
+
+Collision rule: after the flip a Bereich writes ONLY its own tables —
+never the shared app_state blob. Writes that still land in KV after the
+flip are defects, family (ii). The KV keys of a flipped Bereich are FROZEN
+as archive — the worker never deletes them (werksreset rules own that).
+
+Phase M is DONE when read_from = "table" for all eight Bereiche, every
+ledger row is CLOS (or RESERVE with its exact reason), and a full
+console+network sweep across all Bereiche shows zero error. Then HANDOFF-1
+builds ABDECKUNG on the NEW architecture.
 
 P2 — K0..K12
 
