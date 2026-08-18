@@ -3586,8 +3586,16 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                     // Cette colonne était le dernier lecteur du champ nu : elle
                     // pouvait annoncer « abgelaufen » sur une maison dont le
                     // contrat court encore, et se taire sur celle dont il est fini.
+                    // n°255 : la FENÊTRE d'alerte est une RÈGLE du module, pas un
+                    // chiffre du code — l'écran Regeln le promet en toutes lettres :
+                    // « Die Schwellen des Moduls — einstellbar hier, nirgends im
+                    // Code fest verdrahtet ». Cette colonne gardait 60 en dur : à
+                    // 140 réglés, l'Übersicht annonçait « endet in 135 Tagen » et
+                    // elle se taisait sur la même maison, le même jour.
+                    // `ukRegeln` est déjà chargé ici (l. 2218) — aucune source de
+                    // plus, un argument. Règle absente ⇒ le défaut du module parle.
                     const heute=isoDay(new Date());let problem="";
-                    const vh=vertragsHinweis(u,ukVertraege,heute);
+                    const vh=vertragsHinweis(u,ukVertraege,heute,ukRegeln.vertragWarnTage);
                     if(vh.art==="abgelaufen")problem=tt("Vertrag abgelaufen");
                     else if(vh.art==="endet_bald")problem=tt("Vertrag endet in")+" "+vh.tage+" "+tt("Tagen");
                     return `🏠 ${u.name}${u.adresse?" · "+u.adresse:""}`

@@ -181,7 +181,12 @@ export function vertragsHinweis(u, vertraege = null, datum = new Date(),
   if (!ende) return { ende: null, quelle, art: null, tage: null };
   const tage = Math.round((new Date(ende + "T00:00:00") - new Date(heute + "T00:00:00")) / 86400000);
   if (tage < 0) return { ende, quelle, art: "abgelaufen", tage };
-  return { ende, quelle, art: tage <= warnTage ? "endet_bald" : null, tage };
+  // n°255 : la fenêtre vient du réglage — donc elle peut arriver VIDE (règle
+  // jamais saisie), à zéro ou illisible. Le défaut de paramètre ne rattrape
+  // que `undefined` ; un `null` passerait tel quel et éteindrait l'alerte en
+  // silence. Un seul repli, le même que ses deux sœurs.
+  const fenster = +warnTage > 0 ? +warnTage : VERTRAG_WARNUNG_TAGE;
+  return { ende, quelle, art: tage <= fenster ? "endet_bald" : null, tage };
 }
 
 export function monatsKostenAm(u, vertraege = null, datum = new Date()) {
@@ -220,9 +225,17 @@ export function kostenJeKopf(u, datum, zuordnungen = null, vertraege = null) {
 //  un changement de planning ».
 // ============================================================
 export const VERTRAG_WARNUNG_TAGE = 60;
+// n°255 : le SECOND seuil du module a droit au même statut que le premier —
+// un nom, une valeur par défaut, et un seul endroit où elle est écrite.
+// `verschwendung` le tenait en dur (`quote < 0.5`) pendant que le verdict
+// `stufe` (l. 924) lisait `regeln.warnAuslastung` : deux réponses possibles à
+// « cette maison est-elle sous-occupée ? », sur le même écran.
+export const WARN_AUSLASTUNG = 0.5;
 
 export function verschwendung(unterkuenfte, { datum = new Date(), baustellenAktiv = null,
-  warnTage = VERTRAG_WARNUNG_TAGE, zuordnungen = null, vertraege = null } = {}) {
+  warnTage = VERTRAG_WARNUNG_TAGE, warnAuslastung = WARN_AUSLASTUNG,
+  zuordnungen = null, vertraege = null } = {}) {
+  const schwelle = +warnAuslastung > 0 ? +warnAuslastung : WARN_AUSLASTUNG;
   const heute = tag(datum);
   const aktiv = baustellenAktiv ? new Set([...baustellenAktiv].map((x) => clean(x).toLowerCase())) : null;
   const funde = [];
@@ -237,7 +250,7 @@ export function verschwendung(unterkuenfte, { datum = new Date(), baustellenAkti
       funde.push({ typ: "leer", unterkunftId: u.id, name: u.name, kostenMonat: kosten,
         text: `${u.name}: leer — ${euro(kosten)}/Monat für niemanden` });
     // ② SOUS-OCCUPÉE : moins de la moitié des places.
-    else if (quote != null && quote < 0.5 && belegt > 0) {
+    else if (quote != null && quote < schwelle && belegt > 0) {
       // ============================================================
       //  12.08 · DÉFAUT n°105 — LA VACANCE N'ÉTAIT CHIFFRÉE QUE SI ELLE
       //  ÉTAIT TOTALE.
@@ -444,7 +457,8 @@ export function unterkunftFehler(u) {
 //  Loyer total/mois, coût des logements VIDES (Leer-Kosten), coût moyen
 //  par tête logée, et les contrats qui expirent (auslaufend/abgelaufen).
 // ============================================================
-export function unterkunftImpakt(unterkuenfte = [], datumIso, zuordnungen = null, vertraege = null) {
+export function unterkunftImpakt(unterkuenfte = [], datumIso, zuordnungen = null,
+  vertraege = null, warnTage = VERTRAG_WARNUNG_TAGE) {
   const heute = datumIso || heuteIso();
   let gesamtMiete = 0, leerKosten = 0, koepfe = 0;
   const auslaufend = [], abgelaufen = [];
@@ -465,7 +479,12 @@ export function unterkunftImpakt(unterkuenfte = [], datumIso, zuordnungen = null
     if (term.ende) {
       const rest = Math.round((new Date(term.ende + "T00:00:00")
         - new Date(heute + "T00:00:00")) / 86400000);
-      if (rest >= 0 && rest <= 60) auslaufend.push({ id: u.id, name: u.name, tage: rest, miete });
+      // n°255 : la fenêtre vient de la RÈGLE, comme partout ailleurs. Elle était
+      // écrite `60` ici — invisible aujourd'hui (aucun écran ne lit `auslaufend`,
+      // voir le registre), mais c'est précisément ainsi qu'une copie diverge : le
+      // jour où quelqu'un l'affiche, elle répond déjà autre chose que le reste.
+      const fenster = +warnTage > 0 ? +warnTage : VERTRAG_WARNUNG_TAGE;
+      if (rest >= 0 && rest <= fenster) auslaufend.push({ id: u.id, name: u.name, tage: rest, miete });
     }
   }
   const r2 = (x) => Math.round(x * 100) / 100;
@@ -498,7 +517,8 @@ export const VERTRAG_ZYKLEN = ["monatlich", "woechentlich", "pauschal", "pro_per
  *                     probable : "fern" (défaut) ou "mittel".
  *  `warnAuslastung` — sous ce taux, une maison occupée est sous-utilisée.
  *  `vertragWarnTage`— fenêtre d'alerte avant l'échéance du contrat. */
-export const REGELN_STANDARD = { bedarfAbStufe: "fern", warnAuslastung: 0.5, vertragWarnTage: 60 };
+export const REGELN_STANDARD = { bedarfAbStufe: "fern", warnAuslastung: WARN_AUSLASTUNG,
+  vertragWarnTage: VERTRAG_WARNUNG_TAGE };
 export const regelnMitStandard = (r) => ({ ...REGELN_STANDARD, ...(r || {}) });
 
 const R2 = (x) => Math.round(x * 100) / 100;
@@ -921,7 +941,7 @@ export function auslastungsScore(u, zuordnungen = [], datum = new Date(), regeln
   const stufe = b.ueberbelegt ? "ueberbelegt"
     : b.ueberplant ? "ueberplant"
       : koepfe === 0 ? "kritisch_leer"
-        : quote < (+R.warnAuslastung || 0.5) ? "unterbelegt" : "optimal";
+        : quote < (+R.warnAuslastung || WARN_AUSLASTUNG) ? "unterbelegt" : "optimal";
   // ============================================================
   //  12.08 · DÉFAUT n°97 — « NIEMAND UNTERGEBRACHT » SUR UNE MAISON DONT
   //  TROIS PLACES SONT RÉSERVÉES.

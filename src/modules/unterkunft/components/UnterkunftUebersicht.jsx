@@ -86,15 +86,21 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
   // AUDIT G05 : ces trois-la lisaient l'ANCIEN modele pendant que le bloc
   // ci-dessus lisait le nouveau. Le meme ecran affichait « 11/30 belegt »
   // puis « leer — 3 000 EUR/Monat fuer niemanden ». Meme source pour tous.
-  const impakt = useMemo(() => unterkunftImpakt(unterkuenfte, tag, zuordnungen, vertraege),
-    [unterkuenfte, tag, zuordnungen, vertraege]);
+  // n°255 : la fenêtre d'alerte est la RÈGLE, ici aussi — `unterkunftImpakt`
+  // la tenait en dur (60) pendant que le panneau d'à côté suivait le réglage.
+  const impakt = useMemo(() => unterkunftImpakt(unterkuenfte, tag, zuordnungen, vertraege,
+    regeln.vertragWarnTage),
+  [unterkuenfte, tag, zuordnungen, vertraege, regeln.vertragWarnTage]);
   // n°100 : sans `vertraege`, ce panneau chiffrait en euros sur `kostenMonat`
   // — un champ que plus aucun écran ne renseigne. Il annonçait « 0,00 € je
   // Kopf » sur une maison à 3 000 €, dix lignes sous le KPI qui le disait.
   const funde = useMemo(() => verschwendung(unterkuenfte,
     { datum: tag, baustellenAktiv: baustellen, warnTage: regeln.vertragWarnTage,
-      zuordnungen, vertraege }),
-  [unterkuenfte, baustellen, tag, regeln.vertragWarnTage, zuordnungen, vertraege]);
+      // n°255 : le seuil de sous-occupation aussi — il était en dur à 0,5 dans
+      // `verschwendung` pendant que le verdict `stufe` lisait le réglage.
+      warnAuslastung: regeln.warnAuslastung, zuordnungen, vertraege }),
+  [unterkuenfte, baustellen, tag, regeln.vertragWarnTage, regeln.warnAuslastung,
+    zuordnungen, vertraege]);
   const doppel = useMemo(() => doppelBelegungen(unterkuenfte, tag), [unterkuenfte, tag]);
   const rueckstaende = useMemo(() => unterkuenfte
     .map((u) => ({ u, stand: zahlungsStand(u, monat, zahlungen, vertraege) }))
