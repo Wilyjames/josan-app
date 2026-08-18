@@ -95,3 +95,54 @@ export function dateiName(bereich, ext, suffix) {
   const teil = [bereich, suffix].filter(Boolean).join("_").replace(/[^\w.-]+/g, "-");
   return `Josan_${teil}_${iso}.${ext}`;
 }
+
+// ============================================================
+//  n°241 — LE NOM DU FICHIER DIT PAR QUELLE PORTE IL EST SORTI
+//
+//  Trois écrans exportent la paie d'un MÊME mois, et chacun exporte un fait
+//  différent. Deux d'entre eux écrivaient le même nom de fichier :
+//
+//      module Lohn (onglet)  ->  Josan_DATEV_Lohn_2026-08.csv   AVEC Lohnart
+//                                                               2000 (−6,98 €)
+//      legacy LOHN-GRUNDLAGE ->  Josan_DATEV_Lohn_2026-08.csv   SANS
+//
+//  Chacun est juste devant son écran (l'un dit le versé, l'autre le brut),
+//  mais le Steuerberater qui reçoit les deux ne peut pas les distinguer — et
+//  dans un dossier de téléchargement le second EFFACE le premier. Le brut et
+//  le versé se sont retrouvés sous un seul nom, et c'est le hasard de l'ordre
+//  des clics qui décidait lequel survivait.
+//
+//  Famille (ii) — une valeur que personne ne lit : la porte est connue de
+//  l'écran (son titre le dit), elle n'était écrite nulle part dans le fichier.
+//
+//  L'en-tête de ce fichier revendique déjà les NOMS DE FICHIERS comme part de
+//  l'identité d'export. Les quatre portes de paie l'avaient contourné avec des
+//  chaînes en ligne ; elles passent désormais toutes par ici, et la porte est
+//  un argument OBLIGATOIRE — on ne peut plus l'oublier en silence.
+// ============================================================
+
+/** Les portes d'export de la paie d'un mois. Une porte = un écran = un fait.
+ *
+ *  `monat`     — module Lohn (Brutto + Abzüge + AUSZAHLUNG). C'est le fichier
+ *                de référence : il garde le nom que le Steuerberater connaît.
+ *  `grundlage` — écran legacy « LOHN-GRUNDLAGE » : le BRUT seul, sans retenue.
+ *  `buero`     — salaires de bureau (Wortlaut n°143), comptés séparément.
+ *                Cette porte nommait DÉJÀ sa portée et garde son nom exact ;
+ *                elle entre ici pour que la table dise toutes les portes, pas
+ *                seulement celles qui se marchaient dessus. */
+export const LOHN_PORTEN = ["monat", "grundlage", "buero"];
+
+/** Nom de fichier d'un export de paie. `porte` est obligatoire : c'est elle
+ *  qui empêche deux écrans d'écrire le même fichier pour le même mois. */
+export function lohnDateiname(art, porte, monat) {
+  const m = String(monat || "").replace(/[^\w.-]+/g, "-");
+  const a = String(art || "").replace(/[^\w.-]+/g, "-");
+  switch (porte) {
+    case "monat":     return `Josan_${a}_${m}.csv`;
+    case "grundlage": return `Josan_${a}-Grundlage_${m}.csv`;
+    // n°143/n°238 : nom d'origine, déjà distinct et déjà prouvé à l'écran.
+    case "buero":     return `DATEV-Buero-${m}.csv`;
+    default:
+      throw new Error(`lohnDateiname: unbekannte Export-Porte "${porte}"`);
+  }
+}

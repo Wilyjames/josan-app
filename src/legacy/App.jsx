@@ -37,6 +37,10 @@ import DurchfuehrungBoard from "../modules/durchfuehrung/components/Durchfuehrun
 import MaSearch from "../components/MaSearch.jsx";
 import { faul } from "../components/FaulerBildschirm.jsx";
 import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataUrl } from "../lib/files.js";
+// n°241 : les noms des fichiers de paie ont UNE autorite (lib/export/brand.js),
+// et la PORTE y est un argument obligatoire — deux ecrans ne peuvent plus
+// ecrire le meme fichier pour le meme mois.
+import { lohnDateiname } from "../lib/export/brand.js";
 import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, DISPO_ALLOW, startAnsicht, darfSchreiben, DARF_RECHTE_AENDERN, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe } from "../lib/roles.js";
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, netMinutes, maByName, rateFor, zusatzFuer, kategorienLohn, ueberzeitZuschlagFuer, geldLinie, einsatzAnzeigeTotal } from "../lib/lohn.js";
 // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
@@ -6813,7 +6817,10 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
     Object.entries(rows).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([n,v])=>{
       const ma=maByName(sd,n);const id=(ma&&ma.id)||n;
       out+=[esc(n),esc((ma&&ma.steuerklasse)||""),v.count,(v.net/60).toFixed(2),v.grund.toFixed(2),v.zu.toFixed(2),(v.katBetrag||0).toFixed(2),v.brutto.toFixed(2),abM[id]?"ja":"nein",vm].join(";")+"\n";});
-    downloadText(`Josan_Lohn_${mk}.csv`,out,"text/csv");toast(tt("Lohn-CSV exportiert"));};
+    // n°241 : cet ecran est LOHN-GRUNDLAGE — le brut seul. Son fichier le dit
+    // maintenant dans son NOM (`Josan_Lohn-Grundlage_<mois>.csv`) : il ecrivait
+    // le meme nom que le CSV du module, qui porte les Abzuege et l AUSZAHLUNG.
+    downloadText(lohnDateiname("Lohn","grundlage",mk),out,"text/csv");toast(tt("Lohn-CSV exportiert"));};
   const datev=async()=>{const vm=await vermerkFuerExport();
     const esc=(x)=>String(x??"").replace(/[;\n"]/g," ").trim();
     const laMap={};let laNext=8100;const laFor=(nm)=>{if(!laMap[nm])laMap[nm]=laNext++;return laMap[nm];};
@@ -6841,7 +6848,11 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
       // sa Lohnart — comme chaque autre Zuschlag-Art. n°230 : il EST desormais
       // une entree de `v.zuschlaege`, donc cette boucle l ecrit, une fois.
       Object.entries(zAgg).forEach(([zn,zv])=>{out+=[esc(pnr),esc(n),stkl,mk,laFor(zn),esc(zn),zv.h.toFixed(2),zv.eur.toFixed(2),vm].join(";")+"\n";});});
-    downloadText("Josan_DATEV_Lohn_"+mk+".csv",out,"text/csv");toast(tt("DATEV-Export erstellt"));};
+    // n°241 : le DATEV du BRUT porte desormais son propre nom. Il n a pas de
+    // ligne `Lohnart 2000` (les retenues) : sous le nom du fichier de
+    // reference, le Steuerberater ne pouvait pas savoir lequel des deux il
+    // avait ouvert — et le second effacait le premier dans son dossier.
+    downloadText(lohnDateiname("DATEV_Lohn","grundlage",mk),out,"text/csv");toast(tt("DATEV-Export erstellt"));};
   // MA-Verlauf: Wochen + Monat des gewählten MA
   const maAll=all.filter(e=>e.name===selMa);
   const maWochen=useMemo(()=>{const m={};maAll.forEach(e=>{const t=data.weeks[e.wi]?.tag||"?";

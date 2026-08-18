@@ -14081,3 +14081,107 @@ choisi — le taux horaire — est celui que la campagne a déjà posé et rendu
 > Le brut était figé, comparé, exporté ; le versé se calculait à partir de lui et
 > personne n'a remarqué qu'il n'était rien de tout cela. La question à poser
 > devant toute photo : **de quoi exactement est-ce la photo ?**
+
+---
+
+## TEST 53 — RETEST P2 : **DÉFAUT n°241, DEUX PORTES ET UN SEUL NOM DE FICHIER**
+
+**Joué en production le 18.08.2026 ~03:40**, chunk `index-Bwz-hTro.js` vérifié au
+`script[src]` AVANT le geste (Version ID `1b874854-0718-4dc3-9192-8a5b7835e352`),
+profil GESCHÄFTSFÜHRUNG, mois August 2026, **0 erreur console**.
+
+### Ce qui était mesuré, et pourquoi c'était grave
+
+Le TEST 53 avait constaté que la barre latérale « Lohn-Monat » (legacy,
+`LOHN-GRUNDLAGE`) et l'onglet « Lohn-Monat » du module émettaient tous deux
+`Josan_DATEV_Lohn_2026-08.csv`. Chacun est juste devant son écran — l'un dit le
+BRUT (88,00 €), l'autre ce que l'homme touche (81,02 €, TEST 52). Mais le
+Steuerberater qui reçoit les deux ne peut pas savoir lequel il a ouvert, et dans
+un dossier de téléchargement **le second efface le premier**.
+
+Mesuré ce tick, la différence exacte entre les deux fichiers :
+
+| fichier | lignes | Lohnarten |
+|---|---|---|
+| `Josan_DATEV_Lohn_2026-08.csv` (module) | 4 | `1000,1000,1000,`**`2000`** |
+| même nom, écran Grundlage | 3 | `1000,1000,1000` |
+
+La ligne en trop est `2000;Abzuege (Vorschuss/Kraftstoff);0.00;`**`-6.98`**.
+**La différence entre les deux fichiers était la retenue** — le seul endroit du
+fichier où l'argent retenu est nommé. Et c'est l'ordre des clics qui décidait
+lequel des deux survivait sur le disque.
+
+### DÉCISION (et son motif)
+
+Il n'existe **aucune clause du Wortlaut** sur les noms de fichiers. La règle vient
+donc de la convention de l'application (ordre de décision 2) — et l'application
+l'avait déjà tranchée deux fois :
+
+- `lib/export/brand.js` se déclare, dans son propre en-tête, « EINZIGE Quelle der
+  Export-Identität (Navy/Gold, Logo, Typo, Zahlen-/Datums-Formate, **Dateinamen**) » ;
+- la porte du Büro (n°143) nomme sa portée : « Eigener DATEV-Export für die
+  Bürolöhne — **getrennt** vom Baustellen-Export ».
+
+**DÉCISION : nom distinct pour la porte Grundlage** — pas « une seule porte ».
+**MOTIF** : fermer une porte qui marche est irréversible pour qui s'en sert ; la
+renommer ne l'est pas. Et le fichier de RÉFÉRENCE — celui du module, qui porte
+les Abzüge et l'AUSZAHLUNG — **garde le nom que le Steuerberater connaît déjà**,
+pour ne pas casser les archives livrées ; c'est l'écran du BRUT qui prend un nom
+à lui.
+
+### Famille et correctif
+
+Famille **(ii) — une valeur que personne ne lit** : la porte est connue de
+l'écran (son titre le dit, `LOHN-GRUNDLAGE` contre `Lohn-Monat`), elle n'était
+écrite nulle part dans ce qui sort de l'application.
+
+Le correctif tient au **point de passage unique** — la leçon du n°239 appliquée
+au nommage : `lohnDateiname(art, porte, monat)`, où `porte` est un argument
+**OBLIGATOIRE**. L'oublier lève une erreur ; aucune porte ne peut retomber en
+silence sur le nom d'une autre, et une sixième porte ne pourra pas rouvrir le
+défaut.
+
+**BALAYAGE DE FAMILLE — les deux portes CSV mensuelles collidaient AUSSI**
+(`Josan_Lohn_2026-08.csv` des deux côtés), ce que la ligne de file n'avait pas
+vu. Corrigé dans le même commit. En-têtes mesurés, différents sous l'ancien nom
+commun : module `…;Brutto;Abzuege;Auszahlung;MonatStatus;…` contre Grundlage
+`…;Brutto;Abgerechnet;MonatStatus;…`.
+
+### Les cinq portes jouées à l'écran
+
+| # | écran | fichier | verdict |
+|---|---|---|---|
+| 1 | module Lohn-Monat | `Josan_DATEV_Lohn_2026-08.csv` | inchangé (référence) |
+| 2 | module Lohn-Monat | `Josan_Lohn_2026-08.csv` | inchangé (référence) |
+| 3 | legacy LOHN-GRUNDLAGE | `Josan_DATEV_Lohn-Grundlage_2026-08.csv` | **NOUVEAU** |
+| 4 | legacy LOHN-GRUNDLAGE | `Josan_Lohn-Grundlage_2026-08.csv` | **NOUVEAU** |
+| 5 | Büro (n°143) | `DATEV-Buero-2026-08.csv` | inchangé (prouvé n°238) |
+
+**5 noms distincts sur 5 portes, aucun doublon.** Les fichiers sont réellement
+descendus sur disque (événements Playwright « Downloaded file »).
+
+### Non-régression mesurée dans le même geste
+
+`Summe 3 · 19:00 · 88,00 € · −6,98 € · 81,02 €` · `16 OFFEN` · écran legacy
+`88,00 € – 88,00 €` (brut seul) · `VERMERK_SPALTEN` toujours **5** colonnes en
+queue et les **8** colonnes DATEV d'origine en position 1..8 · Büro
+`1010,1011,1010` · **0 erreur console**.
+
+Banc `n241` **12/12** à deux étages (UNIT : l'autorité de nommage ; KETTE : du
+calcul de paie réel jusqu'au dossier de téléchargement, `berechneLohnMonat` →
+`mitAbzuegen` → `csvDatev`/`csvMonat`/`bueroCsvDatev` → `lohnDateiname` →
+dossier). **Rouge-avant 11/12 en échec.**
+
+### Ce qui n'est PAS fait, et pourquoi
+
+Nommer n'est pas expliquer. Le fichier du BRUT ne porte toujours pas, **dans ses
+colonnes**, la phrase « ceci est le brut seul » : ses 8 colonnes d'origine
+restent en position 1..8 (n°231, n°240) et je ne déplace pas un import
+positionnel chez le Steuerberater pour un confort de lecture. Le nom du fichier,
+lui, ne casse rien.
+
+> **LEÇON.** Un fichier qui sort de l'application n'emporte pas le titre de
+> l'écran qui l'a produit. Deux vérités différentes, également justes chacune
+> devant son écran, deviennent une seule vérité arbitraire dès qu'elles partagent
+> un nom. **La question à poser devant toute porte d'export : si quelqu'un clique
+> les deux, que reste-t-il ?**

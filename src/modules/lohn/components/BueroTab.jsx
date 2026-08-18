@@ -13,6 +13,7 @@ import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { euro } from "../../../lib/format.js";
 import { monthKey, monthLabel, berlinZeit } from "../../../lib/dates.js";
+import { lohnDateiname } from "../../../lib/export/brand.js";
 import { berechneLohnMonat } from "../logic.js";
 import { bueroRepository, bueroMonat, bueroLohnMonat, bueroSoll, ventilation, bueroCsvDatev, BUERO_QK } from "../buero.js";
 // n°238 : l'état du mois vient de son autorité, jamais d'un second calcul.
@@ -126,7 +127,11 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
               if (!zeilen) return toast && toast(tt("Keine validierten Bürostunden in diesem Monat"), "warn");
               const a = document.createElement("a");
               a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
-              a.download = `DATEV-Buero-${monat}.csv`;
+              // n°241 : même autorité de nommage que les quatre portes du
+              // chantier. Nom INCHANGÉ (il nommait déjà sa portée, et il est
+              // prouvé à l'écran sous ce nom au n°238) — cette porte entre
+              // dans la table pour qu'elle dise TOUTES les portes.
+              a.download = lohnDateiname("DATEV", "buero", monat);
               a.click(); URL.revokeObjectURL(a.href);
               toast && toast(tt("DATEV-Export Büro erzeugt") + ` · ${zeilen}`);
             }}>⬇ {tt("DATEV (Büro)")}</button>

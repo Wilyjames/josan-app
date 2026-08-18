@@ -68,7 +68,7 @@ import { lohnZeilenAus, lohnAnomalien, lohnBlocker as lohnBlockerVon } from "../
 import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/export/dokument.js";
 import { erzeugePremiumPdf } from "../../../lib/export/pdf.js";
 import { erzeugePremiumExcel } from "../../../lib/export/excel.js";
-import { exEuro, exStundenDez, dateiName } from "../../../lib/export/brand.js";
+import { exEuro, exStundenDez, dateiName, lohnDateiname } from "../../../lib/export/brand.js";
 import { mitarbeiterVerlaufDokument } from "../export.js";
 
 // Bloc 11 (mission 48) : le filtre de la recherche globale par Mitarbeiter.
@@ -258,8 +258,12 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   const abschlussSatz = abschlussQ.data || null;
 
   // n°102 : sd voyage avec — la Steuerklasse sort dans le CSV du mois.
-  const csv = () => { ladeCsv(`Josan_Lohn_${mk}.csv`, csvMonat(resA, sd, abschlussSatz)); toast && toast(tt("Lohn-CSV exportiert")); };
-  const datev = () => { ladeCsv(`Josan_DATEV_Lohn_${mk}.csv`, csvDatev(resA, sd, abschlussSatz)); toast && toast(tt("DATEV-Export erstellt")); };
+  // n°241 : la porte est nommée (`monat` = ce module, celui qui porte les
+  // Abzüge et l'AUSZAHLUNG). Le nom produit est celui d'avant — c'est le
+  // fichier de référence du Steuerberater ; c'est l'écran du BRUT qui a pris
+  // un nom à lui, pas celui-ci.
+  const csv = () => { ladeCsv(lohnDateiname("Lohn", "monat", mk), csvMonat(resA, sd, abschlussSatz)); toast && toast(tt("Lohn-CSV exportiert")); };
+  const datev = () => { ladeCsv(lohnDateiname("DATEV_Lohn", "monat", mk), csvDatev(resA, sd, abschlussSatz)); toast && toast(tt("DATEV-Export erstellt")); };
 
   // --- Modèle commun PDF + Excel premium (gabarit navy/or, §11/§24) ---
   // n°113 : le gabarit porte les deux montants. Il est commun au PDF et à

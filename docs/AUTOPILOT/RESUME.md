@@ -1,28 +1,31 @@
 PROTOCOL=v6
 PHASE=P1 (TESTS 1..100)
-CURSOR=**RETEST — la ligne P2 « deux portes DATEV, un seul nom de fichier »**,
-  seule ligne OPEN restante. Le **TEST 53 est FERMÉ** et sa file P1 est CLOSE.
+CURSOR=**TEST 54 — DEMANDE DE CARBURANT : CYCLE COMPLET**
+  (`docs/TEST-ULTIME-COMPLET.md` ligne 837). La file RETEST est **VIDE** :
+  plus aucune ligne OPEN. Mode de travail = TESTS.
 STATUS=✅ **SAIN.** Sol rendu à l'identique. Navigateur vivant, session
   retrouvée sur disque, aucun AUTH_BOOTSTRAP. Aucun STOP/PAUSE/DONE.
-LAST_CLOSED=**DÉFAUT n°240 — CLOS** (file P1 du TEST 53). La photo du mois ne
-  figeait que le BRUT ; l'AUSZAHLUNG — le montant que l'homme touche (TEST 52) —
-  n'était ni figée ni comparée. Un Abzug déplacé après clôture laissait l'écran
-  dire « ✓ Unverändert » et les portes écrire « MonatAbweichung 0.00 ».
-  Famille (ii). Moitié cachée : `LohnBereich.jsx` passait `res` (calcul NU) à la
-  clôture là où tout le reste de l'écran lit `resA`. `VERMERK_SPALTEN` : 3 → 5
-  colonnes, toujours en queue. Déployé et re-mesuré en différentiel A→B→A'.
-NEXT_DEFECT=n241 (nextN = 241)
-LAST_COMMIT=voir `git log -1` — correctif n240 + registres
-LAST_BUILD=**index-B4sXBZmR.js**, Version ID `a25fd7e8-c831-484a-9d23-bd2bcefccd4d`
-AUTH_STATE=**AUTHENTIFIÉ**, session sur disque.
+LAST_CLOSED=**DÉFAUT n°241 — CLOS** (dernière ligne OPEN de la file, P2).
+  Deux écrans exportaient la paie du même mois sous LE MÊME NOM de fichier —
+  et la différence entre les deux fichiers était la ligne `2000 … −6,98 €`,
+  la retenue. Le second clic effaçait le premier. Famille (ii). Balayage :
+  **les deux portes CSV collidaient aussi** (jamais constaté avant).
+  Correctif au point de passage unique `brand.js#lohnDateiname`, où `porte`
+  est OBLIGATOIRE. Cinq portes jouées, cinq noms distincts.
+NEXT_DEFECT=n242 (nextN = 242)
+LAST_COMMIT=voir `git log -1` — correctif n241 + registres
+LAST_BUILD=**index-Bwz-hTro.js**, Version ID `1b874854-0718-4dc3-9192-8a5b7835e352`
+AUTH_STATE=**AUTHENTIFIÉ** (GESCHÄFTSFÜHRUNG), session sur disque.
   ⚠ après un `navigate` sur la racine, l'app peut redemander le choix du profil.
   ⚠ **DEUX écrans s'appellent « Lohn-Monat »** : la barre latérale = legacy
   `LOHN-GRUNDLAGE` (brut seul) ; `Lohn (automatisch)` → onglet = le module
   (ABZÜGE + AUSZAHLUNG + MONATSABSCHLUSS). Ne pas les confondre en cliquant.
-  ⚠ pour lire un export : hooker `URL.createObjectURL` AVANT le clic, puis lire
-  les blobs dans un appel SÉPARÉ (un geste par appel).
-  ⚠ rouvrir un mois : le bouton ouvre un champ de motif INLINE (pas de boîte) ;
-  `Öffnen` reste `disabled` tant que le motif est vide.
+  ⚠ pour lire un export : hooker `URL.createObjectURL` **et**
+  `HTMLAnchorElement.prototype.click` AVANT le clic (le nom vit sur l'ancre,
+  pas dans le blob), garder le Blob en registre — la blob-URL est révoquée —
+  puis lire dans un appel SÉPARÉ. Désarmer dans le même tick.
+  ⚠ `button:text-is("…")` échoue sur ces libellés ; passer par
+  `browser_snapshot` ciblé et cliquer la `ref`.
   ⚠ **un Abzug approuvé est IRRÉVERSIBLE** (`lohnabzugBestaetigen` sans inverse,
   et un `bestaetigt` ne se re-refuse pas). Pour bouger l'argent d'un mois de
   façon réversible : le taux de base en `Stammdaten` (colonne `Std.`).
@@ -30,20 +33,16 @@ OPEN_RESERVES=TEST 8 · 10 · 11 · 12 · 15 · 16 (semis P-* à faire) · 23 ·
   · n°240 « brut immobile / versé qui bouge » : prouvé au BANC, injouable à
   l'écran sans fabriquer une retenue irréversible sur la paie d'un homme.
 REOPENED_CHAINS=aucune (phase 2 non entamée) · REOPENED_AXES=aucun (phase 3)
-OPEN_RETESTS=**UNE seule OPEN :**
-  **P2** — les deux portes DATEV écrivent le **même nom de fichier**
-  (`Josan_DATEV_Lohn_2026-08.csv`) avec un contenu différent : la porte legacy
-  sans la ligne d'Abzug `Lohnart 2000` (−6.98), celle du module avec. Un
-  comptable qui reçoit les deux ne peut pas les distinguer, et le second écrase
-  le premier dans un dossier de téléchargement. **À TRANCHER** : nom distinct
-  pour la porte Grundlage, ou une seule porte.
+OPEN_RETESTS=**AUCUNE.** La file est vide pour la première fois depuis le 17.08.
 STALE_PASSES=**aucun.** Sol d'août 2026 inchangé : `88,00 € brut · −6,98 € ·
   81,02 € versés`, `Summe 3 · 19:00`, Monatsabschluss **16 OFFEN** (mois OUVERT),
   `P-TEST17-STORNO` = `VOM EINSATZLEITER BESTÄTIGT`.
-FLAKY_BLOCKERS=aucun. Suite complète **7708/7711** ; les rouges sont des
-  scanners d'arbre en timeout de charge, **verts en isolé** (5 fichiers rejoués
-  ensemble : 162/162 ; puis 2 autres : 17/17). L'ensemble tourne, pas le contenu.
-NEXT_ACTION=traiter la file **P2** (deux portes DATEV, un seul nom de fichier) :
-  décider le nom distinct de la porte Grundlage — décision de convention, pas de
-  calcul — poser le banc à deux étages, puis JOUER les DEUX portes à l'écran et
-  vérifier que les deux fichiers coexistent sans s'écraser.
+FLAKY_BLOCKERS=aucun. Suite complète **7722/7723** ; le seul rouge est le
+  scanner d'arbre `lib/__tests__/stammdaten.test.js` en timeout de charge
+  (5 s), **7/7 vert en isolé**. L'ensemble tourne, pas le contenu.
+NEXT_ACTION=jouer **TEST 54 — DEMANDE DE CARBURANT : CYCLE COMPLET** verbatim
+  depuis `docs/TEST-ULTIME-COMPLET.md` (ligne 837). Question de lignage laissée
+  ouverte par le n°241, à instruire si le TEST y touche : une TROISIÈME porte
+  DATEV (`statistik#datevLohn`) calcule le Bruttolohn mensuel par `buildGeld`
+  et non par `berechneLohnMonat` — pas de collision de nom, mais deux autorités
+  pour un fait critique (voir DATA-LINEAGE, dernière ligne).

@@ -399,3 +399,87 @@ annulée.
 **AFTER 3** — les deux bandeaux disparaissent (`✓ Unverändert seit dem Abschluss`), puis `16 OFFEN` et `Summe 3 · 19:00 · 88,00 € · −6,98 € · 81,02 €` — **identique au relevé de boot**. 0 erreur console.
 
 **PORTES D'EXPORT (mesurées en B)** — module : `…;geschlossen;88.00;+40.00;81.02;+40.00` ; legacy : `…;geschlossen;88.00;+40.00;81.02;` (écart du versé VIDE — cette porte ne calcule pas les retenues). Détail : `docs/AUTOPILOT/local/n240-cinq-portes-le-verse.txt`.
+
+## n°241 — DEUX PORTES, UN SEUL NOM DE FICHIER (TEST 53, RETEST P2)
+
+Production, 18.08.2026 ~03:40 · chunk `index-Bwz-hTro.js` vérifié au `script[src]`
+AVANT le geste · Version ID `1b874854-0718-4dc3-9192-8a5b7835e352` · profil
+GESCHÄFTSFÜHRUNG · mois August 2026 · **0 erreur console**.
+
+**SONDE.** `URL.createObjectURL` et `HTMLAnchorElement.prototype.click` hookés
+AVANT tout clic, dans un appel SÉPARÉ (un geste par appel). Le clic réel est
+relayé : les fichiers descendent vraiment sur disque, et Playwright les nomme
+dans ses événements « Downloaded file ». Sonde **désarmée dans le même tick**,
+les deux originaux rendus (vérifié par identité de référence).
+
+### BEFORE — ce que mesurait le TEST 53
+
+Deux écrans, deux faits, **un seul nom** :
+
+| écran | fichier | contenu |
+|---|---|---|
+| module `Lohn (automatisch)` → Lohn-Monat | `Josan_DATEV_Lohn_2026-08.csv` | Lohnarten `1000,1000,1000,`**`2000`** |
+| legacy `Lohn-Monat` (LOHN-GRUNDLAGE) | `Josan_DATEV_Lohn_2026-08.csv` | Lohnarten `1000,1000,1000` |
+
+Et la même collision sur le CSV mensuel (`Josan_Lohn_2026-08.csv` des deux
+côtés) — **que la ligne de file n'avait pas vue**, trouvée au balayage de
+famille.
+
+### ACTION
+
+Les cinq portes d'export de paie du mois, jouées une par une à l'écran, dans
+l'ordre : module DATEV → module CSV → Grundlage DATEV → Grundlage CSV → Büro
+DATEV.
+
+### AFTER — cinq portes, cinq noms
+
+```
+1  module Lohn-Monat      -> Josan_DATEV_Lohn_2026-08.csv            (inchangé)
+2  module Lohn-Monat      -> Josan_Lohn_2026-08.csv                  (inchangé)
+3  legacy LOHN-GRUNDLAGE  -> Josan_DATEV_Lohn-Grundlage_2026-08.csv  NOUVEAU
+4  legacy LOHN-GRUNDLAGE  -> Josan_Lohn-Grundlage_2026-08.csv        NOUVEAU
+5  Büro (n°143)           -> DATEV-Buero-2026-08.csv                 (inchangé)
+
+distincts = 5 / 5 · aucun doublon
+```
+
+### EXPECTED_CHANGES
+
+- les deux portes de l'écran du BRUT prennent un nom qui dit leur portée ;
+- le fichier de RÉFÉRENCE garde le nom des archives déjà livrées ;
+- la porte du Büro ne bouge pas d'un caractère (prouvée au n°238 sous ce nom).
+
+Les trois sont tenus.
+
+### UNEXPECTED_CHANGES — aucun
+
+Ce qui aurait pu bouger et n'a pas bougé, mesuré dans le même geste :
+
+- sol du mois, écran module : `Summe 3 · 19:00 · 88,00 € · −6,98 € · 81,02 €` ;
+- `MONATSABSCHLUSS — August 2026 · 16 OFFEN` (identique au boot) ;
+- écran legacy : `Summe 3 · 19:00 · 88,00 € – 88,00 €` (le brut seul, inchangé) ;
+- `VERMERK_SPALTEN` (n°231/238/240) : toujours **5** colonnes, toujours en queue
+  (`offen;;;;`), les **8** colonnes DATEV d'origine en position 1..8 — l'import
+  positionnel du Steuerberater n'a pas été touché ;
+- porte Büro : Lohnarten `1010,1011,1010` — nom ET contenu intacts.
+
+### CE QUE LE NOM PARTAGÉ DÉTRUISAIT
+
+```
+Josan_DATEV_Lohn_2026-08.csv            4 lignes
+  74mhuf0;T4-MA-STORNO;;2026-08;2000;Abzuege (Vorschuss/Kraftstoff);0.00;-6.98;offen;;;;
+
+Josan_DATEV_Lohn-Grundlage_2026-08.csv  3 lignes
+  AUCUNE ligne 2000
+```
+
+La différence entre les deux fichiers **était la retenue de −6,98 €**. Sous un
+seul nom, ce n'était pas une préférence de lecture qui se perdait : c'était le
+seul endroit du fichier où l'argent retenu était nommé.
+
+> **LEÇON.** Un fichier qui sort de l'application n'emporte pas le titre de
+> l'écran qui l'a produit. Deux vérités différentes, également justes chacune
+> devant son écran, deviennent une seule vérité arbitraire dès qu'elles
+> partagent un nom — et c'est l'ordre des clics qui tranche. **La question à
+> poser devant toute porte d'export : si quelqu'un clique les deux, que
+> reste-t-il ?**
