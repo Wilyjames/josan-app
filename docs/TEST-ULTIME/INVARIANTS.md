@@ -333,3 +333,25 @@ même nombre : panneau `Vertrag endet in 135 Tagen (2026-12-31)` = colonne 🏠
 (n°100), la période (n°253) et le terme (n°254), c'est **la fenêtre** qui cesse d'avoir
 deux voix. Reste nommé, non traité : `unterkunftImpakt#auslaufend` — un résultat que
 personne ne lit (ligne `P3`).
+
+### RETEST P2 du 18.08 — le SECOND seuil passe du banc à l'écran
+
+**SINGLE_SOURCE — `warnAuslastung` : prouvé à l'écran, plus seulement au banc.** Le n°255
+avait corrigé le seuil de sous-occupation dans le même commit que la fenêtre de contrat,
+mais **sans le jouer**. C'est fait : `50 % → 20 % → 25 % → 50 %`, et les deux
+consommateurs (`auslastungsScore#stufe` dans `💡 OPTIMIERUNG`, `verschwendung` dans
+`⚠ KOSTET FÜR NICHTS`) apparaissent et disparaissent **ensemble**, aux quatre états.
+La borne `25 %` sur une maison à `25 %` ajoute ce qu'un seul nombre ne prouve pas :
+**le même opérateur strict des deux côtés**. Un fait, une autorité, une frontière.
+
+**MONEY — régler un seuil d'alerte ne déplace aucun euro (2ᵉ mesure, autre seuil).**
+`MIETE GESAMT 2300,00 €` et `LEERSTAND (BEZAHLT, UNBEWOHNT) 2300,00 €` identiques **au
+centime** en A (`50 %`), B (`20 %`), B2 (`25 %`) et A' (`50 %`) ; `BIS ZU 1000,00 €/MONAT`
+et les trois `ZUSAMMENLEGEN? … spart 1000,00 €/Monat` idem. La ligne qui bouge ne porte
+pas d'argent neuf : elle **nomme** une perte déjà comptée ailleurs (`750,00 €/Monat für 3
+leere Plätze` est une lecture de `LEERSTAND`, pas une addition).
+
+**STATUS — une maison n'est pas `UNTERBELEGT` ici et `OPTIMAL` là.** C'était exactement le
+risque du seuil dupliqué, sur **le même écran, à dix lignes d'écart**. Mesuré éteint aux
+quatre réglages ; les 3 `KRITISCH LEER` (branche `koepfe === 0`, avant la comparaison) et
+`VERTRAG ENDET … 28 Tagen` restent immobiles — les deux seuils du module sont indépendants.

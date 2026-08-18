@@ -998,3 +998,52 @@ KPI `MIETE GESAMT 2300,00 €` · `LEERSTAND 2300,00 €` · `FRIST IM BLICK 0` 
 `UNTERBELEGT … 1000,00 € je Kopf · 750,00 €/Monat`.
 Sol `Lohn-Monat Summe 3 · 19:00 · 88,00 €`.
 **0 erreur console · 0 réponse 4xx/5xx sur `/rest/v1/`** (189 requêtes au relevé final).
+
+---
+
+## RETEST P2 après le n°255 — `warnAuslastung` : 50 % → 20 % → 25 % → 50 %
+
+Chunk `index-DXCfsFb7.js` aux quatre états (aucun code changé, aucun déploiement).
+Écran : `Unterkunft ▸ 📊 Übersicht` ; levier : `Unterkunft ▸ 📄 Verträge ▸ ⚙ REGELN`.
+Objet observable unique en production : `P-TEST51-TEILBELEGT`, **1/4 = 25 %**.
+
+### BEFORE (A) — `📉 Warnung unterbelegt unter: 50 %`
+
+`OPTIMIERUNG (7)` dont `UNTERBELEGT · P-TEST51-TEILBELEGT: 1/4 belegt (25 %)`.
+`KOSTET FÜR NICHTS · OFFENE MIETEN · FRISTEN (8)` dont `UNTERBELEGT · P-TEST51-TEILBELEGT:
+1/4 belegt — 1000,00 € je Kopf · 750,00 €/Monat für 3 leere Plätze`.
+`KAPAZITÄT 1/14 · 13 frei · 7.14 %` · `MIETE GESAMT 2300,00 €` · `LEERSTAND 2300,00 €` ·
+`FRIST IM BLICK 0` · `BIS ZU 1000,00 €/MONAT`.
+
+### ACTION — un seul champ, trois écritures
+
+`⚙ REGELN ▸ ✏ Regeln ändern ▸ WARNUNG UNTERBELEGT UNTER (0–1)` : `0.5 → 0.2`, `Speichern`
+(le panneau relit `20 %`) ; puis `0.25` (`25 %`) ; puis `0.5` (`50 %`).
+`VERTRAGSWARNUNG TAGE VORHER` **jamais touché** — relu `60` avant et après chaque écriture.
+
+### AFTER (B) — `20 %`
+
+`OPTIMIERUNG (6)` · `FRISTEN (7)` · **`UNTERBELEGT` absent de tout l'écran** (0 occurrence).
+
+### AFTER (B2) — `25 %`, la borne exacte
+
+`OPTIMIERUNG (6)` · `FRISTEN (7)` · **`UNTERBELEGT` toujours absent des deux**.
+`25 % < 25 %` est faux **des deux côtés** : même seuil, **même opérateur strict**.
+
+### RESTORE (A') — `50 %`
+
+`OPTIMIERUNG (7)` · `FRISTEN (8)` · les **deux** lignes `UNTERBELEGT` revenues, avec leurs
+textes exacts de A (`1/4 belegt (25 %)` et `1000,00 € je Kopf · 750,00 €/Monat für 3 leere
+Plätze`). Écran **identique au caractère près à A**.
+
+### EXPECTED_CHANGES
+
+La seule ligne dont l'apparition dépend du seuil, dans les **deux** panneaux à la fois.
+
+### UNEXPECTED_CHANGES
+
+**Aucun.** `MIETE GESAMT 2300,00 €`, `LEERSTAND 2300,00 €`, `KAPAZITÄT 1/14 · 13 frei ·
+7.14 %`, `FRIST IM BLICK 0`, `BIS ZU 1000,00 €/MONAT`, les 3 `ZUSAMMENLEGEN?`, les 3
+`KRITISCH LEER`, `VERTRAG ENDET … 28 Tagen (2026-09-15)` : identiques aux quatre états.
+Les 4 cartes de `🏠 Unterkünfte` : identiques en A et en B.
+**0 erreur console · 0 réponse 4xx/5xx sur `/rest/v1/`** (1 040 requêtes au relevé final).

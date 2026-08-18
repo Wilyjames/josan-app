@@ -242,3 +242,41 @@ des ensembles complémentaires, pas deux calculs du même fait.
 (`grep auslaufend src/` hors module/tests ⇒ zéro). Le n°255 lui a ôté son seuil en dur —
 elle ne peut plus diverger en silence — mais la valeur reste morte. Ligne `P3` ouverte :
 soit un écran la lit, soit elle disparaît. C'est une décision d'écran, pas de banc.
+
+---
+
+## FAIT — LE SEUIL DE SOUS-OCCUPATION (`warnAuslastung`)
+
+*(le second seuil du module ; sa lignée était supposée depuis le n°255, elle est **jouée**
+depuis le RETEST P2 du 18.08)*
+
+**AUTORITÉ** : `unterkunftRegelnRepository` (`lesen`/`setzen`, clé `UNTERKUNFT_REGELN_KEY`).
+Une seule porte d'écriture : `Unterkunft ▸ 📄 Verträge & Zahlungen ▸ ⚙ REGELN ▸
+WARNUNG UNTERBELEGT UNTER (0–1)`. Garde du dépôt : `> 0` et `<= 1`, sinon refus motivé.
+**REPLI** : `REGELN_STANDARD.warnAuslastung`, qui cite `WARN_AUSLASTUNG` (0,5) — seule
+écriture de cette valeur dans le code depuis le n°255. `UnterkunftBereich` l. 39 pose
+`qR.data || REGELN_STANDARD` : le champ est **toujours défini** à l'écran, chargement compris.
+
+**CONSOMMATEURS** — deux, et **il n'y en a que deux** :
+
+| consommateur | ce qu'il en fait | mesuré à l'écran (18.08) |
+|---|---|---|
+| `auslastungsScore#stufe` → `UnterkunftUebersicht#scores` | verdict `unterbelegt` vs `optimal` → panneau `💡 OPTIMIERUNG` | `(7) ↔ (6)` selon le seuil |
+| `verschwendung` (branche ②) → `UnterkunftUebersicht#funde` | ligne `UNTERBELEGT … je Kopf · … für N leere Plätze` → panneau `⚠ KOSTET FÜR NICHTS` | `(8) ↔ (7)`, **toujours ensemble** |
+
+**CE QUI NE LE CONSOMME PAS, ET QUI AURAIT PU LE LAISSER CROIRE** :
+`unterkunftZusammenlegung` reçoit `regeln` et appelle `auslastungsScore`, mais **ne filtre
+jamais sur `stufe`** (elle filtre `kapazitaet > 0` et `tatsaechlich > 0`) — les 3 lignes
+`ZUSAMMENLEGEN?` sont immobiles aux quatre réglages. Les cartes de `🏠 Unterkünfte` lisent
+`belegungsAnzeige`/`kapazitaetsBilanz`, **pas** `auslastungsScore` : témoins, pas
+consommateurs. La supposition inverse figurait dans la file `P2` ; la mesure l'a corrigée.
+
+**UNE SEULE AUTORITÉ, ET UN SEUL OPÉRATEUR** : à seuil `25 %` sur une maison à `25 %`, les
+deux consommateurs se taisent **ensemble** — donc tous deux comparent `quote < seuil` en
+strict. Avant le n°255, `verschwendung` portait `0.5` en dur : le même écran pouvait dire
+`OPTIMAL` en haut et `UNTERBELEGT` dix lignes plus bas. Ce n'est plus possible, et ce
+n'est pas déduit du code : c'est joué (STATE-DIFFS § RETEST P2 après le n°255).
+
+**RESERVE(écran)** : la dimension **multi-jours** de ce fait (et de `unterkunftImpakt`)
+n'est pas jouable — `UnterkunftUebersicht` calcule `tag = heute()` et l'écran n'offre
+aucun sélecteur de date. Couverte au banc seulement, jamais déclarée jouée.

@@ -420,3 +420,30 @@ une preuve du Wochenplan.
 un `Vertrag endet in N Tagen` l'a fait sous la règle `60`. La règle est un réglage de
 production : une preuve de ce type n'est valable que **fenêtre citée**. Les preuves du
 n°253 et du n°254 le sont (60), elles restent VALID.
+
+### RETEST P2 du 18.08 — les arêtes du SECOND seuil, mesurées et non supposées
+
+**Arêtes CONFIRMÉES à l'écran** (levier → consommateur → panneau) :
+· `⚙ REGELN ▸ WARNUNG UNTERBELEGT UNTER` → `unterkunftRegelnRepository.setzen` →
+  `.lesen` → `UnterkunftBereich#regeln` → **deux** branches :
+  · → `auslastungsScore#stufe` → `UnterkunftUebersicht#scores` → panneau
+    `💡 OPTIMIERUNG (n)` — vu bouger `(7) ↔ (6)` ;
+  · → `verschwendung` (branche ②) → `UnterkunftUebersicht#funde` → panneau
+    `⚠ KOSTET FÜR NICHTS · OFFENE MIETEN · FRISTEN (n)` — vu bouger `(8) ↔ (7)`.
+  Les deux **au même réglage, dans le même rendu** : l'arête n'est pas seulement présente,
+  elle est **synchrone**.
+
+**Arêtes SUPPRIMÉES du graphe — elles étaient supposées, la mesure les refuse** :
+· `warnAuslastung → UnterkunftHaeuser (cartes 🏠)` : **n'existe pas**. Les cartes lisent
+  `belegungsAnzeige`/`kapazitaetsBilanz` (l. 234) ; `auslastungsScore` n'a qu'un lecteur
+  d'écran, `UnterkunftUebersicht` (l. 137). Vérifié aussi à l'écran : cartes identiques
+  à `50 %` et à `20 %`. La file `P2` portait cette arête ; elle est retirée.
+· `warnAuslastung → unterkunftZusammenlegung → ZUSAMMENLEGEN?` : l'argument `regeln`
+  traverse bien la fonction, mais **aucun filtre n'y dépend de `stufe`** — les 3 lignes
+  sont immobiles aux quatre réglages. Arête de **passage**, pas d'effet : notée comme
+  telle pour qu'un futur worker ne la re-suppose pas.
+
+**Ce que ce RETEST rend faux dans les preuves antérieures** : rien. Aucun code changé,
+chunk `index-DXCfsFb7.js` inchangé, réglage rendu à sa valeur trouvée dans le même tick —
+aucune preuve ne passe STALE. Symétriquement à la règle du n°255 : toute preuve écran
+citant un `UNTERBELEGT` ne vaut que **seuil cité** ; celles du n°255 le sont (0,5).

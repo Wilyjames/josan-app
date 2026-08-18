@@ -16933,3 +16933,127 @@ rapport avec l'Unterkunft. `eslint` propre sur les quatre fichiers touchés.
 « ces copies divergent-elles ? » — a reçu sa réponse : **oui, et l'écran l'a montrée**.
 Aucun objet P-* créé ce tick ; la seule écriture de production est le réglage, rendu à sa
 valeur trouvée (`60`) dans le même tick.
+
+---
+
+## RETEST P2 — REVALIDATION APRÈS LE n°255 : LE SECOND SEUIL RÉGLÉ POUR DE BON
+
+**Unité** : file `RETEST-QUEUE`, ligne `P2` ouverte par le n°255 lui-même.
+**Chunk** : `index-DXCfsFb7.js` (`script[src]` relu en fin de tick) — **aucun code changé
+ce tick**, donc aucun déploiement : la preuve porte sur le build qui a livré le correctif.
+**Profil** : Administration / Disposition. **Écran** : `Unterkunft` ▸ `📊 Übersicht`,
+`🏠 Unterkünfte`, `📄 Verträge & Zahlungen` (⚙ REGELN).
+
+### ① CE QUE LA FILE DEMANDAIT, ET CE QUI RESTAIT VRAIMENT À PROUVER
+
+Le n°255 avait montré la divergence sur le **premier** seuil (`vertragWarnTage`, réglé
+`60 → 140`, la colonne 🏠 muette pendant que l'Übersicht parlait). Le **second**
+(`warnAuslastung`) avait été corrigé dans le même commit — `verschwendung` tenait `0.5`
+en dur pendant que `auslastungsScore#stufe` lisait le réglage — mais **son effet à
+l'écran n'avait jamais été joué**. C'était la seule des trois occurrences de la famille
+sans preuve écran. C'est elle que ce tick règle.
+
+### ② L'ÉTAT TROUVÉ (A) — `Warnung unterbelegt unter: 50 %`
+
+⚙ REGELN : `📏 Bedarf ab Entfernung: fern (andere Region)` · **`📉 Warnung unterbelegt
+unter: 50 %`** · `⏰ Vertragswarnung Tage vorher: 60`. Le panneau promet, en toutes
+lettres : « Die Schwellen des Moduls — einstellbar hier, **nirgends im Code fest
+verdrahtet** ».
+
+Übersicht, les deux panneaux, poste par poste :
+
+`OPTIMIERUNG (7)` · `BIS ZU 1000,00 €/MONAT`
+1. `ZUSAMMENLEGEN?` P-TEST51-TEILBELEGT: 1/4 · P-TEST49-Unterkunft: 0/4 — 1 Mitarbeiter
+   passen in P-TEST49-Unterkunft (spart 1000,00 €/Monat)
+2. `ZUSAMMENLEGEN?` P-TEST51-TEILBELEGT: 1/4 · P-TEST51-LEER-OHNE-BAUSTELLE: 0/4 (idem)
+3. `ZUSAMMENLEGEN?` P-TEST51-TEILBELEGT: 1/4 · P-TEST51-FRIST-NAH: 0/2 (idem)
+4. `KRITISCH LEER` P-TEST49-Unterkunft: 4 Plätze, niemand untergebracht
+5. `KRITISCH LEER` P-TEST51-LEER-OHNE-BAUSTELLE: 4 Plätze, niemand untergebracht
+6. `KRITISCH LEER` P-TEST51-FRIST-NAH: 2 Plätze, niemand untergebracht
+7. **`UNTERBELEGT` P-TEST51-TEILBELEGT: 1/4 belegt (25 %)**
+
+`KOSTET FÜR NICHTS · OFFENE MIETEN · FRISTEN (8)` — 3 × `MIETE OFFEN` (800,00 € · 2026-08 ;
+1500,00 € · 2026-06/07/08 ; 1000,00 € · 2026-08), `LEER` ×2 (800,00 €/Monat, 500,00 €/Monat),
+`NUTZLOS` (800,00 €/Monat), `VERTRAG ENDET` (28 Tagen, 2026-09-15), et
+**`UNTERBELEGT` P-TEST51-TEILBELEGT: 1/4 belegt — 1000,00 € je Kopf · 750,00 €/Monat für
+3 leere Plätze**.
+
+KPI : `KAPAZITÄT GESAMT 1/14 · 13 frei · 7.14 % genutzt` · `MIETE GESAMT 2300,00 €` ·
+`LEERSTAND 2300,00 €` · `VERTRÄGE: FRIST IM BLICK 0`.
+
+### ③ LA MESURE DIFFÉRENTIELLE — TROIS RÉGLAGES, DEUX PANNEAUX QUI NE SE QUITTENT PAS
+
+Une seule maison de production est occupée : `P-TEST51-TEILBELEGT`, **1/4 = 25 %**. C'est
+elle qui rend le seuil observable, et **le sens qui discrimine est la baisse** (monter au
+delà de 50 % ne changerait rien : elle resterait sous-occupée des deux côtés).
+
+| réglage | `OPTIMIERUNG` | `KOSTET FÜR NICHTS` | la ligne `UNTERBELEGT` |
+|---|---|---|---|
+| **A** `50 %` (trouvé) | **(7)** | **(8)** | présente **dans les deux** |
+| **B** `20 %` | **(6)** | **(7)** | **partie des deux, ensemble** |
+| **B2** `25 %` (la borne exacte) | **(6)** | **(7)** | **absente des deux** |
+| **A'** `50 %` (rendu) | **(7)** | **(8)** | revenue **dans les deux**, au caractère près |
+
+**B2 est la mesure qui vaut le déplacement** : à seuil `25 %` sur une maison à `25 %`, les
+deux panneaux se taisent — donc les deux consommateurs comparent avec un `<` **strict**.
+Ce n'est plus seulement le même nombre : c'est la même frontière. Avant le n°255, à `20 %`
+comme à `25 %`, `OPTIMIERUNG` aurait lâché sa ligne pendant que `KOSTET FÜR NICHTS`
+l'aurait gardée — deux verdicts sur la même maison, à dix lignes d'écart, sur le même écran.
+
+### ④ LES TÉMOINS QUI NE DOIVENT PAS BOUGER — ET N'ONT PAS BOUGÉ
+
+**MONEY** : `MIETE GESAMT 2300,00 €` et `LEERSTAND 2300,00 €` identiques en A, B, B2, A'.
+Régler un seuil d'alerte ne déplace pas un euro. `BIS ZU 1000,00 €/MONAT` idem.
+**Les 3 `ZUSAMMENLEGEN?`** : identiques aux quatre états — `unterkunftZusammenlegung` filtre
+sur `kapazitaet > 0` et `tatsaechlich > 0`, jamais sur `stufe` ; le seuil ne la traverse pas.
+**Les 3 `KRITISCH LEER`** : identiques — la branche `koepfe === 0` précède la comparaison.
+**`VERTRAG ENDET … 28 Tagen (2026-09-15)`** et `⏰ Vertragswarnung Tage vorher: 60` :
+inchangés aux quatre états. Les deux seuils du module sont **indépendants**, comme voulu.
+
+### ⑤ UNE PRÉMISSE DE LA FILE CORRIGÉE PAR LA MESURE
+
+La file écrivait : « l'onglet `🏠 Unterkünfte` (les cartes par maison, **qui lisent
+`auslastungsScore` et les mêmes seuils**) ». **C'est faux, et c'est mesuré** : les cartes
+lisent `belegungsAnzeige`/`kapazitaetsBilanz` (`UnterkunftHaeuser.jsx` l. 234) ;
+`auslastungsScore` n'a **qu'un seul lecteur d'écran**, `UnterkunftUebersicht` (l. 137).
+Joué quand même en A et en B — les quatre cartes sont **identiques au caractère près** :
+`P-TEST49-Unterkunft 0/4 BELEGT · 4 Plätze frei` · `P-TEST51-LEER-OHNE-BAUSTELLE 0/4 ·
+800,00 €/MONAT · 800,00 € JE KOPF · 800,00 € MIETE OFFEN` · `P-TEST51-FRIST-NAH 0/2 ·
+500,00 €/MONAT · 1500,00 € MIETE OFFEN` · `P-TEST51-TEILBELEGT 1/4 BELEGT ·
+1000,00 €/MONAT · 1000,00 € JE KOPF · 1000,00 € MIETE OFFEN · 3 Plätze frei`.
+Elles ne sont donc pas un consommateur du seuil : **elles en sont un témoin**, et c'est
+à ce titre qu'elles entrent au registre.
+
+### ⑥ LE POINT (b) DE LA FILE, HONNÊTEMENT RENDU EN RÉSERVE
+
+La file demandait `unterkunftImpakt` sur plus qu'« une seule journée ». Mesuré :
+`UnterkunftUebersicht` calcule `const tag = heute()` (l. 30) et `UnterkunftBereich` ne lui
+passe **aucune** date ; **l'écran n'expose aucun sélecteur de jour**. La dimension
+multi-jours de `MIETE GESAMT` / `LEERSTAND` / `abgelaufen` n'est donc pas jouable depuis
+cet écran — `RESERVE(écran) : pas de sélecteur de date sur Unterkunft ▸ Übersicht`.
+Elle reste couverte au banc (`n253`, `n255`), jamais déclarée jouée.
+
+### ⑦ CE QUE LE BALAYAGE A TROUVÉ, ET POURQUOI CE N'EST PAS UN DÉFAUT
+
+`UnterkunftVertraege.jsx` l. 208-209 affiche `Math.round((regeln.warnAuslastung || 0.5) *
+100)` et `{regeln.vertragWarnTage || 60}` — **deux littéraux dans le panneau même qui
+promet « nirgends im Code fest verdrahtet »**. Vérifié avant de conclure :
+`UnterkunftBereich` l. 39 pose `const regeln = qR.data || REGELN_STANDARD`, et
+`unterkunftRegelnRepository.lesen()` applique `regelnMitStandard` — les deux champs sont
+**toujours définis**, y compris pendant le chargement. Ces replis sont donc **morts** :
+inatteignables, et de toute façon égaux aux constantes. **Consigné, pas numéroté** — un
+défaut se nomme quand un écran peut mentir, et celui-ci ne le peut pas.
+
+### ⑧ SOL
+
+**0 erreur console.** **0 réponse 4xx/5xx sur `/rest/v1/`** — 1 040 requêtes au relevé
+final, toutes `200`. Captures : `n255-retest-A-uebersicht.png`, `n255-retest-B-20prozent.png`,
+`n255-retest-Aprime-50prozent.png`.
+
+### ⑨ VERDICT
+
+**PASS-JOUE.** La file `P2` est close **sans nouveau défaut** : les trois consommateurs du
+seuil de sous-occupation (`verschwendung`, `auslastungsScore`, et le compteur d'écran qui
+les additionne) tranchent au même nombre **et au même opérateur**. Aucun objet P-* créé ;
+la seule écriture de production est le réglage, **rendu à sa valeur trouvée (`50 %`) dans
+le même tick**.
