@@ -21,7 +21,7 @@ LAST_CLOSED=**RETEST P2 — les quatre branches restantes de `MaAntraege`.**
   Les quatre montent, rendent et reviennent.
 NEXT_DEFECT=n244 (nextN = 244 — aucun défaut nommé ce tick ; le constat neuf
   ci-dessous est en file, pas encore corrigé)
-LAST_COMMIT=(voir git log — commit de ce tick, poussé sur origin/v2-socle)
+LAST_COMMIT=`f142eb7` — RETEST P2 clos (poussé sur origin/v2-socle)
 LAST_BUILD=**index-uFjM8ZXK.js**, Version ID `8c6b5739-daa7-4868-9ffc-135a3015f397`
 AUTH_STATE=**AUTHENTIFIÉ**, profil GESCHÄFTSFÜHRUNG. ⚠ Le groupe latéral
   **MITARBEITER-ANSICHT se replie** à chaque re-rendu : cliquer
