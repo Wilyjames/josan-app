@@ -264,7 +264,61 @@ foreach ($f in $enAttente) {
     $version = ($f.Name -replace '^(\d{14}).*', '$1')
     $sql = Get-Content $f.FullName -Raw
     $sqlEchappe = $sql -replace "'", "''"
-    $paquet = "begin;`n$sql`n" +
+
+    # ---- GARDE DES DROITS ---------------------------------------------
+    #  Une migration qui touche RLS ou les privileges peut rendre
+    #  l'application AVEUGLE sans rien casser de visible cote base : les
+    #  tables sont intactes, les lignes aussi, et l'ecran est vide.
+    #  La photo des lignes ne verrait rien. On verifie donc, DANS LA MEME
+    #  TRANSACTION, que le role applicatif peut encore lire chaque table
+    #  touchee. S'il ne peut plus, Postgres leve, et TOUT le fichier est
+    #  annule : la production n'aura jamais connu l'etat casse.
+    #  Cas reel : app_state_rls.sql retire les droits a `anon` sur
+    #  app_state, le coeur de l'application.
+    $garde = ""
+    if ($sql -match '(?i)row\s+level\s+security|revoke|grant|create\s+policy|drop\s+policy') {
+        $touchees = @()
+        foreach ($m in [regex]::Matches($sql, '(?i)(?:on|table)\s+public\.([a-z_][a-z0-9_]*)')) {
+            $t = $m.Groups[1].Value.ToLower()
+            if ($touchees -notcontains $t) { $touchees += $t }
+        }
+        if ($touchees.Count -gt 0) {
+            Note "    migration sensible aux droits -> verification du role applicatif sur : $($touchees -join ', ')"
+            #  Deux pieges distincts, deux detections :
+            #  - privilege retire -> l'acces LEVE une erreur (catch when others) ;
+            #  - politique trop stricte -> aucune erreur, mais le role voit
+            #    MOINS de lignes que le proprietaire : l'ecran serait vide en
+            #    silence. On compte donc avant/apres bascule de role.
+            $lignes = foreach ($t in $touchees) {
+                $tq = $t -replace '"', '""'
+                @"
+  select count(*) into n_prop from public."$tq";
+  set local role authenticated;
+  select count(*) into n_app from public."$tq";
+  reset role;
+  if n_app < n_prop then
+    raise exception 'GARDE DROITS : authenticated ne voit que % lignes sur % dans $t', n_app, n_prop;
+  end if;
+"@
+            }
+            $garde = @"
+
+do `$verif`$
+declare
+  n_prop bigint;
+  n_app bigint;
+begin
+$($lignes -join "`n")
+exception when others then
+  reset role;
+  raise;
+end
+`$verif`$;
+"@
+        }
+    }
+
+    $paquet = "begin;`n$sql`n$garde`n" +
               "insert into supabase_migrations.schema_migrations(version, name, statements) " +
               "values ('$version', '$($f.Name -replace "'", "''")', array['$sqlEchappe']) " +
               "on conflict (version) do nothing;`n" +
