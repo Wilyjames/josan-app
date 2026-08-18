@@ -1,70 +1,65 @@
 PROTOCOL=v6
 PHASE=P1 (TESTS 1..100)
 CURSOR=**TEST 59 — APERÇU EN TEMPS RÉEL** (`TEST-ULTIME-COMPLET.md` l. 883,
-  section « X. MATÉRIEL »). ⚠ La file RETEST porte **1 ligne `OPEN`** (P2,
-  revalidation après n°252) : le mode au prochain boot est **RETEST**.
-STATUS=✅ **TICK_CLOSED — RETEST P3 « famille HEUTE » TRANCHÉ, corrigé, déployé
-  et rejoué à l'écran dans le même tick.**
-LAST_CLOSED=**RETEST P3 → DÉFAUT n°252 « quel jour sommes-nous ne se demande
-  pas à UTC ».** ① **DÉCISION** : c'est UN défaut, pas huit. « Aujourd'hui » est
-  UN fait ⇒ UNE autorité (SINGLE_SOURCE). `heuteIso()`/`heuteMonat()` entrent
-  dans `lib/dates.js` — pas une 9ᵉ façon de compter, mais l'autorité qu'`isoDay`
-  portait déjà (n°251), nommée pour le jour courant. ② **LA FENÊTRE ÉTAIT
-  DÉCRITE À L'ENVERS** dans la file : à 22:00 locale il est 20:00 UTC, même
-  jour. Le mal frappe **00:00–02:00** (CEST), quand UTC est encore la veille —
-  soit pendant les **gardes de nuit**. ③ **ROUGE-AVANT À L'ÉCRAN** (chunk
-  `index-Cs6x6Yyt.js`, horloge de page à 00:30, jour local `2026-08-18`) :
-  Fahrgemeinschaft = **`2026-08-17`**, Unterkunft/Verträge `von` =
-  **`2026-08-17`**. ④ **+5 SITES DU MOIS** que la file n'avait pas vus, dont
-  `kraftstoff/repository.js` l. 653 (**limite mensuelle** : le 1ᵉʳ à 00:30 elle
-  jugeait sur le mois précédent) et `LeitstandAnfragen` l. 256 qui tenait **les
-  deux autorités dans la même expression** (jour local, mois UTC). ⑤ **SITES
-  LÉGITIMES INTACTS** : `Date.UTC`, arithmétique tout-UTC, gardes `T12:00:00`.
-  ⑥ **VERT-APRÈS à horloge IDENTIQUE** (`index-C3RR-e-o.js`) : les deux champs
-  disent **`2026-08-18`** pendant que l'ancienne formule rend toujours
-  `2026-08-17` au même instant. Captures `n252-A1/A2/B1/B2`.
+  section « X. MATÉRIEL »). ⚠ La file RETEST porte **1 ligne `OPEN`** (P2, neuve,
+  posée par CE tick) : le mode au prochain boot est donc **RETEST**, pas TEST 59.
+STATUS=✅ **TICK_CLOSED — RETEST P2 « revalidation après n°252 » JOUÉ ET FERMÉ.**
+  Aucune donnée métier écrite de tout le tick.
+LAST_CLOSED=**RETEST P2 — revalidation après le n°252** (chunk `index-C3RR-e-o.js`
+  relu au `script[src]` avant tout geste). **Rien de ce qui passait n'a cassé.**
+  ① **LA LEÇON DE MÉTHODE** : un défaut de fuseau ne se re-prouve pas en plein
+  midi — à 12:15 UTC et l'heure locale s'accordent, donc un champ pré-rempli
+  afficherait la bonne valeur **même avec le code fautif**. Ce qui discrimine
+  sans toucher à l'horloge, c'est l'**arithmétique dérivée d'aujourd'hui** :
+  `Vertrag endet in 28 Tagen (2026-09-15)` = 18.08+28 ; les **quatre** retards
+  TÜV (`22.07→27`, `09.08→9`, `01.02→198`, `01.03→170`) retombent **tous** sur
+  le 18.08 local ; et Kraftstoff `6,98 € bisher diesen Monat → 12,02 €
+  hochgerechnet` = 6,98 × **31/18** — **l'expression même que le n°252 a
+  réparée**, qui prouve maintenant que jour local et mois local s'accordent.
+  ② **ÉCRANS REJOUÉS** : Unterkunft ×4 vues (`1/14 · 13 frei`, `2300,00 €`,
+  `UNTERKÜNFTE (4)`, `BEDARF (10)` dont le `FREI GESAMT 13` recoupe l'Übersicht,
+  `VON` = `2026-08-18` à `input.value`) · Fuhrpark (`44` véhicules, `TÜV (4)`,
+  `TERMINE (20)`) · Verlauf (`500 · 25 HEUTE · 16 · 61`) · Datencenter (`(5)`,
+  `3·1·1·0`, `(4)`, `◔ 2`, cinq `<select>` `neu·in_bearbeitung·neu·neu·bearbeitet`
+  — identiques aux n°250/251) · Kraftstoff (`KONTEN (4)` = `−28,48 / −0,59 /
+  0,00 / 0,00`) · Lohn (`Summe 3 · 19:00 · 88,00 €`, `PRÜFASSISTENT · 2026-08`)
+  · Fahrgemeinschaft (`2026-08-18`). ③ **UNE IMPRÉCISION DE LA FILE CORRIGÉE** :
+  `dateiName` ne nomme **pas** les cinq portes du n°241 — celles-ci viennent de
+  `lohnDateiname`, qui ne demande jamais la date du jour et ne pouvait donc pas
+  régresser. Porte réellement concernée jouée : Lohn-Monat → **Excel** →
+  **`Josan_Lohn_2026-08_2026-08-18.xlsx`** réellement descendu. ④ **0 erreur
+  console · 2370/2370 requêtes `/rest/v1/` en `200`.**
 NEXT_DEFECT=n253 (nextN = 253)
-LAST_COMMIT=`b17de7d` (poussé) — les registres partent dans ce tick
-LAST_BUILD=**index-C3RR-e-o.js**, Version ID `abb354e6-35a8-496e-a1fe-2ead9276d8ab`
-AUTH_STATE=**AUTHENTIFIÉ**. ⚠ **La session a été PERDUE en cours de tick** : la
-  1ʳᵉ sonde d'horloge (+13,4 h) a fait paraître le jeton Supabase expiré →
-  refresh `429`, 34 requêtes `401`. **Artefact d'outil, PAS un défaut de l'app.**
-  `AUTH_BOOTSTRAP` par l'onglet Disposition : les champs étaient déjà remplis
-  par le profil de navigateur. **La bonne sonde va en ARRIÈRE (−10,6 h)** — le
-  jeton y paraît valide plus longtemps. ⚠ **`browser_snapshot` RÉVÈLE LE MOT DE
-  PASSE EN CLAIR** dans le champ `Passwort` autorempli — le contrat interdit
-  qu'il atteigne mon contexte ; préférer `browser_evaluate` sur `!!input.value`.
-  ⚠ Playwright est reparti à `about:blank` **une fois** de plus.
-  ⚠ **MIGRATIONS NON VÉRIFIÉES CE TICK (3ᵉ fois)** : `migration-supabase.ps1`
-  refusé par la garde de permissions du worker, sous trois formes (tube, `echo
-  $?`, redirection hors dépôt). Aucune autre route vers la base tentée
-  (contrat). Aucun SQL postérieur au `20260813120000` → `A_JOUR` très probable,
-  **non prouvé**. **À DÉBLOQUER PAR WILFRID** : autoriser ce script.
+LAST_COMMIT=`1f12a42` — les registres de CE tick partent juste après
+LAST_BUILD=**index-C3RR-e-o.js** (inchangé : aucun code touché ce tick)
+AUTH_STATE=**AUTHENTIFIÉ** — session retrouvée sur disque, **aucun bootstrap
+  nécessaire**. ⚠ Playwright est reparti à `about:blank` (3ᵉ fois) : naviguer
+  vers la cible suffit, la session survit. ⚠ **MIGRATIONS NON VÉRIFIÉES (4ᵉ
+  fois)** : `migration-supabase.ps1` de nouveau refusé par la garde de
+  permissions du worker, sous deux formes (tube `2>&1 | tail`, puis la forme
+  exacte du contrat). Aucune autre route vers la base tentée (contrat).
+  **À DÉBLOQUER PAR WILFRID** : autoriser ce script.
 OPEN_RESERVES=TEST 8 · 10 · 11 · 12 · 15 · 16 (semis P-* à faire) · 23 · 24 · 46
   · n°240 · n°242 · TEST 56 porte ③ · n°245 · TEST 57 (a)(b) · n°247 (a)(b)(c)
   · TEST 58 (a)(b) · n°249 · n°250 `wiederherstellen` sans bouton à son nom
   · `datencenterBadge` n'est lu par AUCUN écran (forme (ii), non traité)
-  · **NEUVE — `heuteMonat` RESERVE(écran)** : sa bascule ne se voit que le 1ᵉʳ
-  d'un mois entre 00:00 et 02:00, et la jouer exigerait une écriture d'argent
-  irréversible (dépôt de Beleg). Prouvée au banc ④ seulement.
+  · `heuteMonat` RESERVE(écran) — visible le 1ᵉʳ d'un mois entre 00:00 et 02:00
+  · **NEUVE — limite mensuelle Kraftstoff RESERVE(écran)** : aucun affichage en
+  lecture seule (`belegverlustErlaubt` n'a aucun appelant hors bancs) et la
+  jouer exige un `belegverlust` **sans inverse**. Banc `n252` ④ la couvre.
 REOPENED_CHAINS=aucune (phase 2 non entamée) · REOPENED_AXES=aucun (phase 3)
-OPEN_RETESTS=**1 ligne P2** — revalidation après n°252 : 25 fichiers, 12 modules.
-  Trois raisons : (a) `lib/dates.js` est lu par PRESQUE TOUT ; (b) `brand.js`
-  nomme TOUTES les portes d'export (n°241) ; (c) `kraftstoff` y décide d'une
-  limite mensuelle. Sol DÉJÀ re-mesuré ce tick (voir STALE_PASSES) — il reste à
-  rejouer les écrans Unterkunft/Fuhrpark/Verlauf/Datencenter sur le chunk neuf.
-STALE_PASSES=**aucun.** Le correctif ne réécrit aucun enregistrement : valeurs
-  par défaut de formulaire, bornes écrites à partir de maintenant, noms de
-  fichiers. Sol re-mesuré au centime après deploy : `Summe 3 · 19:00 · 88,00 € ·
-  – · 88,00 €`, `16 OFFEN`, `KONTEN (4)` = `−28,48 / −0,59 / 0,00 / 0,00`,
-  badges `6·1·5·4·2·1·1`, 0 erreur console, **705/706 requêtes en `200`**.
-FLAKY_BLOCKERS=aucun. **10ᵉ occurrence** de la contention : 3 passages complets,
-  **3 sous-ensembles DIFFÉRENTS** (14 / 6 / 9 échecs) ; rejoués en isolation
-  **61/61** + fuhrpark **101/101**. ⚠ **UN FAUX FRÈRE, à retenir** : `n136` ⑫
-  échouait de façon REPRODUCTIBLE — cause = mon `git stash push/pop` (nécessaire
-  au rouge-avant) a fait récrire les 25 fichiers **en CRLF** alors qu'ils
-  étaient en LF ; les bancs qui scannent le TEXTE SOURCE avec `\n` cassent, et
-  **le `git diff` reste propre** (git normalise). Fins de ligne MIXTES dans ce
-  dépôt : vérifier après tout `stash`/`checkout`.
-NEXT_ACTION=**RETEST P2 « revalidation après n°252 »** (file non vide → mode
-  RETEST), puis TEST 59 — Aperçu en temps réel (`TEST-ULTIME-COMPLET.md` l. 883).
+OPEN_RETESTS=**1 ligne P2, NEUVE** — « le contrat d'une Unterkunft a DEUX
+  autorités ». Mesuré sans rien écrire, sur UNE page : KPI `VERTRÄGE: FRIST IM
+  BLICK` = **`0`** pendant que le panneau dit `Vertrag endet in 28 Tagen
+  (2026-09-15)` et que l'onglet 📄 dit `VERTRÄGE (0)` — alors que les **quatre**
+  fiches maison portent chacune leur `📄 Vertrag <von> → <bis>`. Le KPI parcourt
+  la collection `vertraege`, l'avertissement parcourt `u.vertragsEnde` (champ de
+  la MAISON). Va jusqu'à l'argent : l'onglet déclare que le contrat « macht das
+  Soll des Monats », mais le tableau `SOLL` sort de `u.kostenMonat`.
+  **SINGLE_SOURCE + MONEY.** Sans rapport avec le n°252. Voir DATA-LINEAGE.
+STALE_PASSES=**aucun.** Aucun code touché ce tick.
+FLAKY_BLOCKERS=aucun. Rappel du piège de la veille : après tout `stash`/`checkout`,
+  vérifier les fins de ligne (dépôt MIXTE LF/CRLF ; les bancs qui scannent le
+  TEXTE SOURCE avec `\n` cassent pendant que `git diff` reste propre).
+NEXT_ACTION=**RETEST P2 « les deux autorités du contrat d'Unterkunft »** (file non
+  vide → mode RETEST), puis TEST 59 — Aperçu en temps réel (l. 883).

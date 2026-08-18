@@ -77,3 +77,34 @@ la même erreur, ce qui les rend invisibles les uns par les autres.
 **Ne pas confondre avec le jour d'un EINSATZ** (n°251) : celui-là naît de `dayDate()` et
 se lit par `isoDay(d)`. Même autorité de formatage, fait différent — un jour d'Einsatz
 n'est pas « aujourd'hui », et les deux ne doivent jamais se substituer l'un à l'autre.
+
+---
+
+## ⚠ NON RÉSOLU — « le contrat d'une Unterkunft » a DEUX autorités
+
+Trouvé le 18.08 pendant la revalidation du n°252 (chunk `index-C3RR-e-o.js`). **Le
+n°252 n'en est pas la cause** : aucun des deux chemins ne demande le jour courant.
+
+| fait | autorité A | autorité B |
+|---|---|---|
+| **fin du contrat** | `u.vertragsEnde` — champ de la MAISON, saisi dans `UnterkunftHaeuser.jsx` l. 92 | `v.bis` — objet CONTRAT de la collection `vertraege` |
+| écrivains | formulaire de maison (`+ Neue Unterkunft`, `✏️ Ändern`) | onglet 📄 `+ Neuer Vertrag` |
+| consommateurs | `unterkunft/logic.js` l. 210-218 (`vertrag_endet`, `vertrag_abgelaufen`), l. 130 / 290 / 360-372, `legacy/App.jsx` l. 3575-3581, fiche maison l. 266 | `UnterkunftUebersicht.jsx#vertragsAlarm` l. 110-124 (KPI + `kuendigungsDeadline`), onglet 📄 |
+| **montant dû par mois** | `u.kostenMonat` → tableau `MONAT / SOLL / BEZAHLT / STAND` | « Miete + Nebenkosten » du contrat — l'onglet 📄 dit textuellement que c'est lui qui « macht das Soll des Monats » |
+
+**La contradiction est visible sur UN écran, sans rien écrire** : KPI
+`VERTRÄGE: FRIST IM BLICK` = **0** ; dix centimètres plus bas, `P-TEST51-FRIST-NAH:
+Vertrag endet in 28 Tagen (2026-09-15)` ; onglet 📄 `VERTRÄGE (0)` « Noch kein Vertrag
+hinterlegt. » ; et **les quatre** fiches maison portant chacune leur `📄 Vertrag
+<von> → <bis>`. Aujourd'hui la maison est seule peuplée : la voie « contrat » — celle
+qui porte la Kündigungsfrist, les Nebenkosten et la Kaution — est vide, donc le KPI
+censé surveiller les échéances **annonce 0 pendant qu'une échéance est à 28 jours**.
+
+Ce sont probablement le **même fait** (une Unterkunft a un contrat, qui a une fin et un
+loyer) et non deux concepts. La loi DATA-LINEAGE interdit de bénir les deux : il faut
+trancher qui fait foi, faire suivre les consommateurs, et prouver la bascule à l'écran.
+**Ne pas trancher au banc** : la voie « maison » est celle que le seed et l'usage
+peuplent réellement, la voie « contrat » est celle que l'écran déclare faire foi.
+
+Mis en file `RETEST-QUEUE` (P2, `OPEN`). Invariants touchés : **SINGLE_SOURCE**, et
+**MONEY** par le Soll mensuel.

@@ -16287,3 +16287,129 @@ Captures `n252-B1`, `n252-B2`. Sol re-mesuré horloge rendue :
    échouer — **de façon reproductible**, donc ce n'était pas de la contention. Le dépôt
    n'avait pourtant pas bougé (git normalise : `git diff` restait propre à 80
    insertions). Remise en LF → vert. Voir FLAKY.md.
+
+---
+
+## RETEST P2 — REVALIDATION APRÈS LE n°252 (18.08, chunk `index-C3RR-e-o.js`)
+
+**Ce que la file demandait** : le n°252 a touché 25 fichiers dans 12 modules ; tout
+déploiement livre un bundle entier, donc il faut re-mesurer ce qui passait avant. Trois
+raisons y étaient nommées — (a) `lib/dates.js` est lu par presque tout, (b)
+`export/brand.js#dateiName` nomme les portes d'export, (c) `kraftstoff` y décide d'une
+limite mensuelle. Le sol Lohn/Abschluss/comptes avait déjà été re-mesuré dans le tick du
+correctif ; restaient les écrans **Unterkunft · Fuhrpark · Verlauf · Datencenter**, les
+portes d'export, et la limite.
+
+**Verdict : PASS-JOUE. Rien de ce qui passait n'a cassé.** Chunk relu au `script[src]`
+avant tout geste : `index-C3RR-e-o.js`. Aucune donnée métier écrite de tout le tick.
+
+### (a) `lib/dates.js` est lu par presque tout — l'application entière répond
+
+Une faute d'export y casserait l'app, pas un écran : la mesure est donc d'abord que
+**tout se rend**. Sélecteur de profil, puis Administrator avec ses badges de navigation
+**`6 · 1 · 5 · 4 · 2 · 1 · 1`** — identiques au repère.
+
+**Unterkunft, ses quatre vues :**
+
+| vue | ce qui a été lu |
+|---|---|
+| 📊 Übersicht | `KAPAZITÄT 1/14 · 13 frei` · `7.14 % genutzt · 92.86 % leer (heute)` · `MIETE GESAMT/MONAT 2300,00 €` · `LEERSTAND 2300,00 €` · `OPTIMIERUNG (7)` jusqu'à `1000,00 €/Monat` · `KOSTET FÜR NICHTS · OFFENE MIETEN · FRISTEN (8)` |
+| 🏠 Unterkünfte | `UNTERKÜNFTE (4)` — `P-TEST49` 0/4 (Vertrag 2027-02-01 → 2027-03-31, paiement `2027-02: 900,00 € (2026-08-14)`) · `P-TEST51-LEER-OHNE-BAUSTELLE` 0/4, 800,00 €/Monat, `2026-08 OFFEN` · `P-TEST51-FRIST-NAH` 0/2, 500,00 €/Monat, `2026-06 / 07 / 08 OFFEN` · `P-TEST51-TEILBELEGT` 1/4 (T14-MA-B), 1000,00 €/Monat |
+| 🏗 Baustellen | `BEDARF JE BAUSTELLE (10)` · `FREI GESAMT 13` sur chaque ligne — **le même 13 que l'Übersicht**, deux vues du même fait qui s'accordent |
+| 📄 Verträge | formulaire `VON` = **`2026-08-18`** (lu à `input.value`, pas à l'`innerText`) |
+
+**LE COMPTE À REBOURS EST LA VRAIE PREUVE.** À 12:15 locale, UTC et l'heure locale
+disent le même jour : un champ pré-rempli ne discrimine plus rien. Ce qui discrimine,
+c'est l'**arithmétique** qui part d'« aujourd'hui » :
+
+- Unterkunft → `P-TEST51-FRIST-NAH: Vertrag endet in **28 Tagen** (2026-09-15)` →
+  18.08 + 28 = 15.09 ✓
+- Fuhrpark → TÜV & Wartung, les **quatre** échéances dépassées :
+  `22.07.26` → **27 Tage überfällig** · `09.08.26` → **9** · `01.02.26` → **198** ·
+  `01.03.26` → **170**. Les quatre retombent exactement sur **2026-08-18**, le jour
+  LOCAL. Le module sait quel jour on est.
+- Verlauf → `500 EINTRÄGE (AKTUELL)` · **`25 HEUTE`** · `16 BEREICHE` · `61 IM ARCHIV`,
+  et les entrées de tête sont bien datées `18.08.2026` (09:31 · 09:08 · 08:22 · 07:03).
+- Kraftstoff → Leitstand : **`6,98 € bisher diesen Monat` → `12,02 € hochgerechnet auf
+  den Monat`**. Or 6,98 × 31/18 = **12,024** → `12,02 €`. C'est **l'expression même que
+  le n°252 a réparée** (elle tenait le jour local et le mois UTC dans un seul calcul) :
+  le résultat prouve que les deux autorités s'accordent — mois = août, quantième = **18
+  en heure locale**.
+
+**Fuhrpark** : `FUHRPARK — FAHRZEUGE (44)`, TÜV, Halter, `👤 T4-MA-STORNO · seit
+16.08.26` ; `TÜV FÄLLIG / DEMNÄCHST (4)` et `ALLE TÜV-TERMINE (20)`.
+**Datencenter** : `DATENCENTER (5)`, KPI **`3 NEU · 1 IN BEARBEITUNG · 1 BEARBEITET ·
+0 ARCHIVIERT`**, `Nur unerledigte (4)`, `◔ 2 unvollständig`, et les cinq `<select>` de
+cycle de vie lus à `.value` : `neu · in_bearbeitung · neu · neu · bearbeitet` —
+**identiques au relevé des n°250/251**.
+**Kraftstoff** : `KONTEN — SALDEN & AUFRECHNUNG (4)` = **`−28,48 / −0,59 / 0,00 /
+0,00`**, file `FREIGEGEBEN — BELEG FEHLT (1)`.
+**Lohn** : legacy `LOHN-GRUNDLAGE AUGUST 2026 — Summe 3 · 19:00 · 88,00 € · – ·
+88,00 €` ; module `PRÜFASSISTENT · 2026-08` avec `88,00 € Brutto · 19 h`.
+**Fahrgemeinschaft** : champ date = **`2026-08-18`** — le second des deux points du
+rouge-avant.
+
+### (b) les portes d'export — et une imprécision de la file, corrigée
+
+La file disait « `brand.js#dateiName` nomme **toutes** les portes d'export (n°241) ».
+**C'est inexact, et la lecture du code le montre** : les cinq noms prouvés au n°241
+viennent de **`lohnDateiname(art, porte, monat)`**, qui ne demande **jamais** la date du
+jour — elle ne compose qu'à partir du mois choisi. Le n°252 n'a touché que `dateiName`.
+Les cinq noms du n°241 ne pouvaient donc pas régresser, et ce n'est pas eux qu'il fallait
+mesurer.
+
+Ce qu'il fallait mesurer, ce sont les **consommateurs réels de `dateiName`** : Lohn
+PDF/Excel, Mitarbeiter-Verlauf, Nachtrag, Projekt, Rentabilität. Porte jouée —
+Lohn (automatisch) → Lohn-Monat → **Excel** : le fichier est réellement descendu sur
+disque sous le nom **`Josan_Lohn_2026-08_2026-08-18.xlsx`** (événement Playwright
+« Downloaded file »). Le segment de date est bien le jour **local** rendu par
+`heuteIso()`.
+
+### (c) la limite mensuelle de Kraftstoff — RESERVE(écran), motivée
+
+Le mois de la limite est lu à `kraftstoff/repository.js#belegverlustErfassen`
+(`heuteMonat()`), puis remis à `belegverlustPruefung`. **Il n'existe aucun affichage en
+lecture seule de cette limite** : `logic.js#belegverlustErlaubt`, qui la rendrait, n'a
+**aucun appelant** hors bancs — la règle, elle, est bien appliquée à l'écriture par
+`belegverlustPruefung`, donc le fait est gardé ; c'est seulement l'enveloppe de confort
+qui est morte (à porter à l'ABDECKUNG, ce n'est pas un déclencheur manquant).
+
+Conséquence : la jouer en différentiel exigerait **d'enregistrer un Belegverlust**, qui
+pose `belegVerlust: true` et arrête la chasse au Beleg (« Keine Erinnerung mehr — der
+Beleg wird nicht weiter verfolgt ») **sans inverse dans le repository**. On ne fabrique
+pas un fait irréversible sur le dossier d'un homme pour un test. **RESERVE**, avec deux
+mesures d'écran qui l'entourent tout de même : le Verlauf rend l'entrée existante avec
+son mois (`belegverlust · maId: 74mhuf0 · monat: **2026-08**`), et la file Kraftstoff
+l'affiche sur sa transaction (`🚫 Belegverlust erfasst · P-N248 … · 08:22`). Le banc
+`n252` ④ couvre le reste.
+
+### Console et réseau
+
+**0 erreur console** (niveau `error`, toute la session) · **2370 requêtes `/rest/v1/`,
+2370 en `200`, aucune en `4xx/5xx`.**
+
+### Ce que la re-mesure a TROUVÉ — un fait à deux autorités (n'appartient pas au n°252)
+
+Sur l'écran Unterkunft, **la même page se contredit** :
+
+- le KPI **`VERTRÄGE: FRIST IM BLICK` = `0`** ;
+- et, quelques centimètres plus bas, **`P-TEST51-FRIST-NAH: Vertrag endet in 28 Tagen
+  (2026-09-15)`** ;
+- pendant que l'onglet 📄 rend **`VERTRÄGE (0)` — « Noch kein Vertrag hinterlegt. »**,
+  alors que **les quatre** fiches maison affichent chacune une ligne `📄 Vertrag
+  2026-06-01 → 2026-09-15` (etc.).
+
+Lecture du code : le KPI (`UnterkunftUebersicht.jsx#vertragsAlarm`, l. 110-124) parcourt
+la collection **`vertraege`** (les contrats-objets, avec Miete + Nebenkosten +
+Kündigungsfrist) ; l'avertissement du panneau parcourt le champ **`u.vertragsEnde`**
+porté par la MAISON (`unterkunft/logic.js` l. 210-218), saisi dans le formulaire de
+maison (`UnterkunftHaeuser.jsx` l. 92). **Deux modèles parallèles pour le même fait
+métier** — et cela va jusqu'à l'argent : l'onglet Verträge affirme « Sein Betrag (Miete +
+Nebenkosten) macht das **Soll des Monats** », mais le tableau `MONAT / SOLL / BEZAHLT /
+STAND` des maisons (`2026-08 · 800,00 € · — · OFFEN`) est calculé depuis
+`u.kostenMonat`, pas depuis un contrat — il y en a zéro.
+
+**Ce n'est pas une régression du n°252** (aucun de ces deux chemins ne demande le jour
+courant) et ce n'est pas fondu ici : trancher « qui fait foi » est une décision de
+lignée, avec sa propre preuve d'écran et son propre balayage. Consigné en DATA-LINEAGE
+et mis en file `OPEN`.

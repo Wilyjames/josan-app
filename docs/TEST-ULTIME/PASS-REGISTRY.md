@@ -105,3 +105,32 @@ réversible, côté client, retirée dans le même tick). **Premier essai en AVA
 re-`AUTH_BOOTSTRAP` par l'onglet Disposition. **La sonde correcte est un décalage en
 ARRIÈRE** (−10,6 h) : le jeton paraît alors valide plus longtemps, et rien ne casse.
 À réutiliser telle quelle pour toute mesure dépendant de l'heure.
+
+---
+
+## RETEST P2 — revalidation après le n°252
+
+| champ | valeur |
+|---|---|
+| unité | `RETEST P2 · revalidation après n°252` (25 fichiers, 12 modules) |
+| verdict | **PASS-JOUE** (avec une RESERVE nommée : la limite mensuelle de Kraftstoff) |
+| fraîcheur | **FRESH** |
+| commit | `1f12a42` (HEAD au moment du jeu) |
+| build chargé | **`index-C3RR-e-o.js`**, relu au `script[src]` avant tout geste |
+| profils / écrans pivots | Administrator (session Disposition) — Unterkunft ×4 vues · Fuhrpark (Fahrzeugliste, TÜV & Wartung) · Verlauf · Datencenter · Kraftstoff (Leitstand, Belege & Konten) · Lohn (legacy Grundlage + module) · Fahrgemeinschaft |
+| nœuds traversés | `dates.js#heuteIso`/`#heuteMonat`/`#isoDay`/`#monthKey`, `export/brand.js#dateiName`, `lohnDateiname` (**écarté** : n'utilise pas la date du jour), `unterkunft/logic.js`, `fuhrpark` TÜV, `verlauf`, `datencenter/logic.js#bearbStatusVon`/`#bearbBilanz`, `LeitstandAnfragen#prognose`, `saldenListe`, `PruefassistentPanel` |
+| faits d'autorité | le jour courant local · le mois courant local · les quatre soldes Kraftstoff · le sol Lohn d'août |
+| empreinte source | HEAD = `1f12a42`, aucun fichier modifié pendant le tick (`git status` propre au geste) |
+| preuve | **arithmétique**, faute de différentiel possible à 12:15 (UTC = jour local) : `28 Tagen → 2026-09-15` ; TÜV `27 / 9 / 198 / 170` retombant tous sur le 18.08 local ; `6,98 € → 12,02 €` = ×31/18 ; export réellement descendu `Josan_Lohn_2026-08_2026-08-18.xlsx` |
+| sol re-mesuré | `Summe 3 · 19:00 · 88,00 € · – · 88,00 €` · `KONTEN (4)` = `−28,48 / −0,59 / 0,00 / 0,00` · Datencenter `3·1·1·0` / `(4)` / `◔ 2` · badges `6·1·5·4·2·1·1` · **0 erreur console** · **2370/2370 requêtes `/rest/v1/` en `200`** |
+| réserve | **limite mensuelle Kraftstoff** — aucun affichage en lecture seule, et la jouer exige un `belegverlust` sans inverse. Couverte au banc `n252` ④ |
+
+⚠ **CE QUE CE TICK APPREND SUR LA PREUVE ELLE-MÊME.** Un défaut de fuseau ne se
+re-prouve pas en plein midi : à 12:15, UTC et l'heure locale s'accordent, donc un champ
+pré-rempli affiche la bonne valeur **même avec le code fautif**. La revalidation ne peut
+donc pas s'appuyer sur les mêmes captures que le correctif. **Ce qui reste discriminant
+sans toucher à l'horloge, c'est l'arithmétique dérivée d'« aujourd'hui »** — un compte à
+rebours, un retard en jours, une extrapolation en 31/quantième. Quatre retards TÜV qui
+retombent tous sur le même jour, ou un `×31/18`, disent quel jour le module croit qu'il
+est ; un champ de formulaire, non. À réemployer pour toute revalidation d'un défaut de
+date jouée hors de sa fenêtre.
