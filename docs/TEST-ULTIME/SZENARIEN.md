@@ -15935,3 +15935,84 @@ contient qu'une, et le compte a déjà consommé son droit du mois.
 **Condition de sortie** : un semis `P-*` d'une seconde Anfrage carburant
 libérée pour le même Mitarbeiter en août 2026 — puis re-jouer le refus et
 lire le toast.
+
+
+---
+
+## RETEST P2 — `belegErgaenzen` : le ticket retrouve plus tard n avait aucune porte (DEFAUT n°249)
+
+**Mode RETEST** (file non vide au boot). Unite : la ligne P2 ouverte par le balayage de famille du n°248.
+
+### A — l etat AVANT, mesure aux DEUX bouts sur `index-BuWM6pTz.js`, avant tout geste
+
+· **Cote MITARBEITER** (Administrator -> MITARBEITER-ANSICHT -> T14-MA-B -> Antraege -> ⛽ Kraftstoff) : la demande sur
+  `P-TEST17-STORNO` est `BELEG ERHALTEN`, le bloc rend `🧾 Beleg: 7,00 € 📎 1 📎 2 📎 3 · 🔍 Erkannt: 7,00 €` — **en
+  lecture seule**. Sonde DOM : `.kf-beleg` (le widget d upload) = **0**. Il a disparu au premier depot, parce que
+  `belegFehlt(a)` est faux des que le Beleg existe ; et `belegEinreichen` refuse un second envoi.
+· **Cote GESTIONNAIRE** (Kraftstoff -> 🧾 Belege & Konten -> `BELEG ERHALTEN — PRUEFUNG (1)`) : pieces `📎 Beleg 1/2/3`,
+  et les SEULES actions sont `✓ Eingabe behalten (7,00 €)`, `🔍 OCR übernehmen (7,00 €)`, `✎ Korrigieren`. Sonde DOM :
+  `input[type=file]` dans `.kf-pruef` = **0** (la seule de la page est l import `.xlsx` global). Aucune occurrence de
+  « nachreichen / hinzufügen / ergänz » dans tout le document.
+
+Le ticket qu on retrouve dans une poche le lendemain n avait donc **litteralement aucun chemin** — ni chez celui qui
+le retrouve, ni chez celui qui le reclame.
+
+### B — la cause, et les deux trous trouves en branchant le premier
+
+**FAMILLE (iii), le declencheur manquant — 2e occurrence apres le n°248.** `belegErgaenzen` est ecrite, porte sa regle
+en commentaire (cahier §7 : « un deuxieme ticket retrouve se NACHREICHT, il n ecrase jamais le premier »), ecrit son
+Verlauf, est testee par `bloc42.test.js`, et est exportee **par le KV et par la facade**. Aucun hook ne l expose.
+
+**Intention ETABLIE, pas interpretee** — le cahier §7 est verbatim (`docs/CAHIER-2026-07-25.md` l. 201) : « **Plusieurs
+PDF par demande** — une meme Tank-Anfrage doit permettre d **ajouter** plusieurs fichiers PDF ». Le mot est « ajouter ».
+La clause etait couverte a moitie : plusieurs PDF au DEPOT (prouve au TEST 55), aucun ensuite.
+
+**N ayant jamais rencontre d ecran, la commande n avait jamais eu a affronter les regles d argent de son module :**
+· **(a) l OCR faisait foi a la place de l homme** — elle n acceptait qu un `ocrBetrag` et le versait DIRECTEMENT dans
+  `belegBetrag`. Wortlaut 17.07 : « lecture automatique du montant sur la photo, **mais ca doit etre un Vorschlag** ».
+  Corrige : la saisie du MA s ajoute, l OCR s archive a cote.
+· **(b) un Beleg qui grandit rend de l argent — et elle n en rendait aucun.** La dette portee au konto au depot est
+  calculee sur l ANCIEN montant. Sans rebooking, le MA restait debiteur d un euro qu il venait de justifier.
+  Corrige avec la mecanique deja en place (`verbuchtDifferenz` + delta), la meme que `belegPruefen`.
+· **(c) garde de phase** au point de passage unique (convention n°239/n°245) : `fehlt` -> « zuerst den Beleg senden » ;
+  `geprueft` -> « bereits geprüft — Nachreichen nicht mehr möglich … bitte im Chat melden ». Un refus dit son motif.
+
+**DECISION — la porte va au MITARBEITER, pas au gestionnaire.** *Motif* : le cahier §7 attache « plusieurs PDF » a la
+**Tank-Anfrage**, et l Anfrage est celle du MA ; et l application l avait deja tranche en nommant l acteur par defaut
+de `belegErgaenzen` « Mitarbeiter ». La garde, elle, vit au MAGASIN — elle tient quel que soit l appelant.
+
+### C — apres, joue en production (`index-DqE10blv.js` puis `index-BXwscLlZ.js`, relus au `script[src]` AVANT chaque geste)
+
+· **La porte existe** : `➕ Beleg nachreichen` la ou il n y avait que trois liens 📎. Ouverte, elle rend son en-tete
+  `➕ Beleg nachreichen — weiteres Ticket später gefunden?`, un champ `Betrag des Nachtrags €`, un `input[type=file]`
+  `accept="image/*,application/pdf" multiple`, et sa phrase : « Trage 0 € ein, wenn es nur ein weiteres Foto desselben
+  Tickets ist. Deine Eingabe zählt — der erkannte Betrag bleibt ein Vorschlag für die Prüfung. »
+· **Differentiel sur la garde, sans rien envoyer** : `Nachreichen` nait `disabled: true` ; fichier depose -> toujours
+  `disabled` ; `0` tape -> `disabled: false`.
+· **L OCR dit honnetement son echec** sur le PDF minimal : `⚠️ 1 Datei(en) ohne lesbaren Betrag — Summe bitte selbst
+  prüfen` — le chemin du n°242 vit aussi dans la porte neuve.
+· **Apres l acte** : toast `Beleg nachgereicht — danke!`, `📎 1 📎 2 📎 3 📎 4` puis `📎 5` au second geste, **les
+  precedentes intactes** ; `Beleg: 7,00 €` et `Erkannt: 7,00 €` **immobiles** (0 € declare n invente aucun euro) ;
+  solde `0,00 €`. Magasin relu en lecture seule : `dateien [goy9x7c, sangioy, x2lybwm, bqj4fup, 9lfpc1e]`,
+  `verbuchtDifferenz 0`, `ocrTickets` 4 -> 6.
+· **CHARNIERE PROUVEE AU BOUT AVAL** : la Pruefung du gestionnaire montre `📎 Beleg 1 · 2 · 3 · 4 · 5` et
+  `Eingabe Mitarbeiter 7,00 € = OCR gelesen 7,00 €`. La file **ne bouge pas de phase** (`BELEG ERHALTEN — PRUEFUNG (1)`) :
+  nachreichen ajoute une piece, il ne tranche rien.
+
+### D — ce que la mesure d ecran a trouve que le banc n avait pas vu
+
+Apres la PREMIERE passe, l avertissement OCR du gestionnaire ne nommait plus que le fichier neuf : le doute sur
+`P-T55-beleg-C-unleserlich.pdf` **avait disparu**. `ocrLuecken` a deux regimes — champ `ocrNichtGelesen` ABSENT
+(Belege d avant le n°242) => il DEDUIT les trous des tickets sans montant ; champ PRESENT => il ne lit plus que lui.
+Mon ecriture transformait « absent » en « present mais partiel » : **un garde-fou qui cache le manque**, et le
+gestionnaire decidait avec MOINS d information qu avant l ajout. Corrige dans le meme tick — la base est desormais
+l UNION des deux regimes, dedoublonnee par nom de fichier — puis **re-deploye et re-joue** : le second geste a FAIT
+REVENIR le doute perdu, `⚠️ 2 Datei(en) ohne lesbaren Betrag … P-T55-beleg-C-unleserlich.pdf · P-N249-zweiter-beleg.pdf`.
+Le Beleg ampute se repare de lui-meme au nachreichen suivant.
+
+### E — sol re-mesure, identique au centime
+
+`Summe 3 · 19:00 · 88,00 € · – · 88,00 € · −6,98 € · 81,02 €` ; `MONATSABSCHLUSS — August 2026 · 16 OFFEN` ; comptes
+`daniel-hebinger −28,48 € · 22zxqsj −0,59 € · T14-MA-B 0,00 € · T4-MA-STORNO 0,00 €` (4) ; phases `1 / 1 / 0` ;
+**0 erreur console**. Banc `n249` **13/13** a deux etages (rouge-avant **10/11** contre la version d origine) ;
+suite complete **507 fichiers / 7849 tests, 0 echec**. Captures `n249-A1/B1/B2/C1`.

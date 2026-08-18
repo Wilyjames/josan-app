@@ -160,6 +160,19 @@ defaut. Detail, cause, balayage et re-mesure : `docs/TEST-ULTIME/SZENARIEN.md`
 | n234 | die familie hatte nur eine tuer (RETEST, clos aux deux volets) |
 | n235 | der nicht genommene urlaub (TEST 50, clos) |
 | n236 | die freigabe gab nichts frei (TEST 51, clos) |
+| n237 | der abgelehnte abzug erreichte den menschen nie (TEST 52, clos) |
+| n238 | die fuenfte tuer schwieg ueber den monat (clos) |
+| n239 | der monat hat mehr als eine tuer (TEST 53, clos — cinq portes, pas une) |
+| n240 | die fotografie vergass die auszahlung (clos — RESERVE : brut immobile / verse qui bouge, banc seul) |
+| n241 | zwei tueren ein dateiname (clos — cinq portes, cinq noms) |
+| n242 | die unsicherheit erreichte den entscheider nie (clos — RESERVE : OCR qui ne produit AUCUN ticket, banc seul) |
+| n243 | die unbestaetigte schicht verschwand lautlos (TEST 56, clos) |
+| n244 | die stornierte schicht blieb im angebot (clos — sept actes balayes) |
+| n245 | die regel lebte nur am bildschirm (DECISION : la garde vit au magasin ; RESERVE : le refus de schichtTor n est pas observable depuis un ecran) |
+| n246 | der bezahlte fahrer fehlte in der uebersicht (TEST 57, clos) |
+| n247 | der echte kraftstoff fand seine spalte nicht (clos — l euro etait au bon chantier, pas au bon poste) |
+| n248 | die anerkannte verlust hatte keine tuer (TEST 58, clos — famille (iii), 1re occurrence) |
+| n249 | das spaeter gefundene ticket hatte keine tuer (RETEST P2, clos — famille (iii), 2e occurrence ; + OCR qui faisait foi + absence de rebooking) |
 
 ## Retractes (I14 — erreurs de MESURE, pas de l app)
 

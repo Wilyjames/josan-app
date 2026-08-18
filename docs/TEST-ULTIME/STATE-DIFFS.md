@@ -753,3 +753,40 @@ CORRECTE de cette transaction — le recu n'existe plus dans le monde — et non
 un artefact a nettoyer. **Consequence a retenir** : le droit mensuel de
 `T4-MA-STORNO` pour aout 2026 est desormais consomme (voir la RESERVE de
 TEST 58).
+
+
+## n°249 — LE TICKET RETROUVE PLUS TARD (18.08, chunks index-DqE10blv puis index-BXwscLlZ)
+
+**BEFORE** (chunk `index-BuWM6pTz.js`, mesure de boot, AUCUN geste)
+· Cote MITARBEITER, T14-MA-B -> Antraege -> Kraftstoff : `🧾 Beleg: 7,00 € 📎 1 📎 2 📎 3 · 🔍 Erkannt: 7,00 €` en lecture seule.
+  Sonde DOM : `.kf-beleg` (le widget d upload) = **0**. La seule `input[type=file]` de la page est l import `.xlsx` global.
+· Cote GESTIONNAIRE, Kraftstoff -> Belege & Konten -> BELEG ERHALTEN — PRUEFUNG (1) : pieces `📎 Beleg 1/2/3`,
+  actions offertes = `✓ Eingabe behalten (7,00 €)` · `🔍 OCR übernehmen (7,00 €)` · `✎ Korrigieren`. Sonde DOM :
+  `input[type=file]` dans `.kf-pruef` = **0**. Aucune occurrence de « nachreichen / hinzufügen / ergänz » dans la page.
+· Comptes : `daniel-hebinger −28,48 € · 22zxqsj −0,59 € · T14-MA-B 0,00 € · T4-MA-STORNO 0,00 €`.
+
+**ACTION**
+· ① porte neuve « ➕ Beleg nachreichen » -> `P-N249-zweiter-beleg.pdf` + **0 €** declare -> `Nachreichen`.
+· ② apres le 2e correctif (voir UNEXPECTED), meme geste une seconde fois avec le meme fichier.
+
+**AFTER**
+· MA : `📎 1 📎 2 📎 3 📎 4 📎 5`, toast `Beleg nachgereicht — danke!`, `Beleg: 7,00 €`, `Erkannt: 7,00 €`, solde `0,00 €`.
+· Magasin (`state:fuelreq`, lecture seule par `window.storage.get`) : `dateien` `[goy9x7c, sangioy, x2lybwm, bqj4fup, 9lfpc1e]`,
+  `belegBetrag 7`, `ocrBetrag 7`, `verbuchtDifferenz 0`, `ocrTickets` 4 -> 6.
+· GESTIONNAIRE : `📎 Beleg 1..5`, `Eingabe Mitarbeiter 7,00 € = OCR gelesen 7,00 €`,
+  `⚠️ 2 Datei(en) ohne lesbaren Betrag — Summe bitte selbst prüfen: P-T55-beleg-C-unleserlich.pdf · P-N249-zweiter-beleg.pdf`.
+· Phases : `FREIGEGEBEN — BELEG FEHLT (1)` / `BELEG ERHALTEN — PRUEFUNG (1)` / `ABGESCHLOSSEN (0)` — **inchangees**.
+
+**EXPECTED_CHANGES** — une piece de plus a chaque geste, sans en effacer aucune ; aucun euro deplace (0 € declare) ;
+la transaction reste en Pruefung (nachreichen ne tranche rien) ; le gestionnaire apprend que le dossier a change.
+
+**UNEXPECTED_CHANGES** — **OUI, et c est la mesure d ecran qui l a trouve.** Apres la PREMIERE passe (chunk
+`index-DqE10blv.js`), l avertissement OCR du gestionnaire ne nommait plus que `P-N249-zweiter-beleg.pdf` : le doute
+sur `P-T55-beleg-C-unleserlich.pdf` avait DISPARU. Cause : `ocrLuecken` a deux regimes — champ `ocrNichtGelesen`
+ABSENT (Belege d avant le n°242) => il DEDUIT les trous des tickets sans montant ; champ PRESENT => il ne lit plus
+que lui. Le nachreichen transformait « absent » en « present mais partiel ». **Corrige dans le meme tick** : la base
+est desormais l UNION des deux regimes (deduit + mesure + nouveau), dedoublonnee par nom de fichier. Prouve a
+l ecran : le second geste a **fait revenir** le doute perdu (`2 Datei(en) … P-T55-beleg-C-unleserlich.pdf ·
+P-N249-zweiter-beleg.pdf`) — le Beleg ampute se repare de lui-meme au nachreichen suivant, sans reecriture manuelle
+du magasin. Aucun autre ecart : sol `Summe 3 · 19:00 · 88,00 € · −6,98 € · 81,02 €`, `16 OFFEN`, comptes
+`−28,48 / −0,59 / 0,00 / 0,00`, **0 erreur console**.

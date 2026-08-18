@@ -129,3 +129,23 @@ Sur la facade Kraftstoff il en restait **deux** : `belegverlustErfassen`
 dire. Exposer l'action sans elargir le modele de lecture aurait donne une
 perte enregistree mais muette — le motif de « garde-fou qui cache le manque »,
 retourne : ici c'est le modele de lecture qui cachait le fait.
+
+
+### n°249 — le geste « j ai retrouve mon ticket » n avait aucun handler
+
+`MeineAnfragen#kf-belegok` (l ecran ou le MA relit son Beleg depose) -> **RIEN** : aucun bouton, aucun handler,
+aucune entree de hook. La commande `kraftstoffRepository.belegErgaenzen` existait au bout de la chaine, mais rien
+ne partait vers elle. Chemin complet apres correctif, mesure en production le 18.08 :
+
+`➕ Beleg nachreichen` (geste) -> `BelegNachreichen#senden` -> `saveFile(uid)` (I/O fichier) ->
+`useKraftstoff#belegErgaenzen` (porte du hook, akteur = nom du MA) -> `kraftstoffRepository.belegErgaenzen` ->
+ecriture `state:fuelreq` -> **trois effets aval, tous constates a l ecran** :
+  ① `invalidateQueries([kraftstoff])` -> l ecran du MA rend la piece de plus (`📎 4`, puis `📎 5`) ;
+  ② `melde(dispo:kraftstoff, tankbeleg_ergaenzt)` -> la Pruefung du gestionnaire montre la piece **et** son doute OCR
+     (`⚠️ 2 Datei(en) ohne lesbaren Betrag … P-N249-zweiter-beleg.pdf`) — un dossier qui change pendant qu il decide
+     doit se dire, meme raison que le n°242 ;
+  ③ `melde(ma:<id>, tankbeleg_korrektur)` **seulement si l euro bouge** (`delta !== 0`) — au geste joue, 0 € declare,
+     donc **aucune** notification inutile : le silence est ici la bonne reponse.
+
+⚠ Ce que la mesure a ajoute a la lecon du n°248 : ouvrir la porte ne suffit pas, il faut verifier ce que le nouvel
+ecrivain fait aux LECTEURS deja en place. Ici `ocrLuecken` changeait de regime en silence (voir IMPACT-GRAPH).
