@@ -15181,3 +15181,124 @@ Captures : `n244-A1-checkin-offre-le-storniert`,
 > logés ailleurs ont gardé le défaut quatre jours de plus. Un balayage de
 > famille se termine quand tous les consommateurs du fait ont été interrogés —
 > pas quand l'écran mesuré est vert.
+
+---
+
+## RETEST P2 — LA COURSE QUI NE POUVAIT PAS ETRE GAGNEE
+
+**Unite** : ligne `P2` de la RETEST-QUEUE nee de la portee du n°245 — « le refus
+du magasin n'a pas encore ete VU a l'ecran », + re-mesure du sol.
+**Chunk** : `index-B9xWgcGe.js` relu au `script[src]` AVANT les gestes — le meme
+qu'au n°245. Aucun code touche ce tick.
+
+### Ce qui etait demande, et qui a ete monte
+
+La ligne prescrivait une course : batir la liste dans un onglet, annuler la
+Schicht depuis un autre, cliquer sur la carte perimee. Elle a ete montee.
+
+Le Check-in n'a pas pu la porter : la vue Antraege prend **toujours la semaine
+COURANTE** (`week={twi>=0?data.weeks[twi]:null}`, `twi=weekIndexForDate(today0())`,
+App.jsx l. 9222) — la seule Schicht KW34 de `T4-MA-STORNO` est le `20.08`, et
+elle porte **deja** le check-in du n°245 (`schonEingecheckt` est par reference).
+Aucun bouton a cliquer. La course est donc passee par le **Schicht-Tausch**,
+l'une des trois portes que la decision n°245 verrouille, sur la meme Schicht.
+
+- **Onglet A** : `T4-MA-STORNO` → Antraege → Schicht-Tausch, arme sur
+  `20.08.26 · P-TEST17-STORNO · 07:00`. `Antrag senden` **actif**
+  (`disabled:false`) — le correctif du n°244 qui se voit.
+- **Onglet B** : Wochenplan KW34, carte `P-TEST17-STORNO`, selecteur du
+  **Donnerstag** (identifie par son `.k2-day` AVANT d'ecrire, pour ne pas
+  toucher le Mittwoch deja storniert) → `Storniert`. Matrice : `20 DO`
+  `st-b` → `st-x`.
+- **Retour onglet A** : l'option avait disparu, `Antrag senden` etait
+  `disabled`. **L'ecran s'etait repare tout seul.**
+
+### Pourquoi — mesure, pas suppose
+
+Sonde de latence armee dans A **avant** l'ecriture (un geste par appel, lecon
+`sonde-react-un-geste`), relevee apres :
+
+| ms | etat |
+|---|---|
+| 118 | `opt:ja btn:aktiv` |
+| 6616 | `opt:weg btn:disabled` |
+
+L'ecriture de l'onglet B tombe vers 4,5 s : **la guerison arrive ~1,5–2 s apres
+l'ecriture**, et elle a eu lieu **pendant que l'onglet A etait en ARRIERE-PLAN**.
+Ce n'est donc pas un rafraichissement au retour de focus, mais l'abonnement
+temps reel `window.storage.subscribe` (`legacy/App.jsx` l. 672, debounce 180 ms ;
+le `setInterval` de 15 s n'est qu'un filet de securite).
+
+Un clic ne se place pas dans cette fenetre de facon reproductible. Une preuve
+qui dependrait de gagner 1,5 s serait **FLAKY par construction** — exactement ce
+que FLAKY.md interdit d'appeler un PASS.
+
+### Aucun autre chemin d'ecran — les predicats compares, pas devines
+
+| porte | predicat de l'ECRAN | predicat du MAGASIN | verdict |
+|---|---|---|---|
+| Check-in | `schichtFindetStatt` → `niemandVorOrt` | `niemandVorOrt` | identique |
+| Schicht-Tausch | `schichtFindetStatt` → `niemandVorOrt` | `niemandVorOrt` | identique |
+| Kraftstoff (liste) | `schichtWaehlbar = wirk.fuel \|\| unbestaetigt` | `niemandVorOrt` | plus STRICT |
+| Kraftstoff (2e selecteur) | `schichten.filter(...)` sur la **meme** liste deja filtree | `niemandVorOrt` par Baustelle | plus STRICT |
+
+`unbestaetigt` n'est pose « jamais sur un Storno ni sur un Ausfall »
+(`kraftstoff/logic.js` l. 230-232) : le drapeau qui rend une Schicht visible
+malgre l'absence de confirmation ne peut pas rendre visible une Schicht annulee.
+
+Et il **n'existe aucune outbox** qui rejouerait un ordre pris hors ligne :
+`outbox` n'est qu'un mot de commentaire dans `kraftstoff/repository.js`, ou seule
+l'idempotence par `clientRequestId` existe.
+
+### Conclusion — une reserve qui est un resultat
+
+**Le refus du magasin est de la PROFONDEUR DE DEFENSE.** Toutes les portes
+d'ecran verrouillent au moins aussi fort que lui et se reparent en temps reel ;
+le magasin ne parle que pour ce qui **ne passe pas par l'ecran** — RPC, console,
+et le hors-ligne du jour ou il existera. C'est precisement ce que la decision
+n°245 disait vouloir (« l'ecran garde le refus motive ; il n'est plus la SEULE
+serrure »), et la mesure le confirme au lieu de le supposer.
+
+Ce qui est prouve du correctif, et par quoi :
+- le sens **dangereux** — la garde **laisse passer** l'acte legitime : n°245, a
+  l'ecran, `Vor Ort gemeldet · 18.08.26` ;
+- le refus **lui-meme** : banc `n245` **25/25** a deux etages, dont **6 cas
+  KETTE rouges avant** le correctif.
+
+**RESERVE inscrite** : « le refus de `schichtTor` n'est pas observable depuis un
+ecran ». Ce n'est pas une preuve qui manque par manque de temps — c'est une
+preuve dont on a **montre qu'aucun ecran ne peut la produire**.
+
+### Sol re-mesure — identique au centime
+
+- Lohn-Monat (module) : `Summe 3 · 19:00 · 88,00 € · – · 88,00 € · −6,98 € · 81,02 €`
+- `MONATSABSCHLUSS — August 2026` : **16 OFFEN**
+- LOHN-GRUNDLAGE (legacy) : `Summe 3 · 19:00 · 88,00 €`
+- Comptes Kraftstoff (4) : `daniel-hebinger −28,48 €` · `22zxqsj −0,59 €` ·
+  `T14-MA-B 0,00 €` · `T4-MA-STORNO 0,00 €`
+- **0 erreur console**
+
+### Production rendue a l'identique
+
+- `Mittwoch = Storniert`, `Donnerstag = (leer)` ; matrice `19 MI st-x` /
+  `20 DO st-b,st-b` — l'etat exact du boot.
+- Les **deux** dialogues « Grund fuer diesen Status? » nes des annulations
+  fermes par **Abbrechen** : aucun motif, aucune notification emise (lecon du
+  n°239 — Abbrechen n'ecrit rien).
+- **Aucun Antrag cree** : la liste rend les 2 memes entrees
+  (`Urlaub/Abwesenheit ABGELEHNT`, `Krankmeldung STORNIERT`).
+- **Aucun check-in cree** : 1 carte, `Vor Ort gemeldet · 18.08.26`, horodatage
+  inchange.
+- Tausch revenu a 2 options, `19.08` toujours absent (la regle du n°244 tient).
+
+Captures : `p2-n245-A-tausch-arme-20-08-senden-actif`,
+`p2-n245-sol-grundlage-summe-3-19-00-88-00`,
+`p2-n245-sol-lohnmonat-88-00-moins-6-98-81-02-16-offen`.
+
+> **LECON.** Une ligne de file peut prescrire un geste **impossible** sans le
+> savoir : celle-ci supposait qu'un ecran garde sa liste perimee. Avant de
+> declarer une preuve « pas encore faite », il faut mesurer si elle est
+> **faisable** — ici la latence de guerison et la comparaison des predicats ont
+> transforme « il reste a voir le refus » en « aucun ecran ne peut le montrer,
+> et voici pourquoi ». Le negatif etabli vaut mieux qu'un OPEN qui revient a
+> chaque tick.
