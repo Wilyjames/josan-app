@@ -80,3 +80,13 @@ avant et après.
 dans la base ; les deux horodatages (`22:20`, `22:21`) sont ecrits **par le
 produit**, pas par le worker. C'est ce qui permet de dire que ces gestes sont les
 miens — la lecon du double superviseur du 18.08.
+
+### n°260 — objets `P-*` du 18.08 (corrélation `P-N260`)
+
+| objet | où | état à la fin du tick |
+|---|---|---|
+| positions `P-N260-KABEL` (Mg. 5 lundi, Mg. 2 mardi) et `P-N260-ROLLE` (Mg. 4 lundi) | `P-TEST13-BAU · KW 10 · 08.03-14.03.27` | **SUPPRIMÉES** — le Kasten est rendu tel quel |
+| statut du lundi 08.03.27 (`Ausfallschicht bezahlt`, deux fois) | même Kasten | **RENDU VIDE** ; les deux `Grund` restent au Verlauf (trace d'audit, jamais effacée) |
+| Kasten `P-N260-AUSFALL` créé par erreur en `KW 35 · 26.08-27.08.26` | Wochenplan août 2026 | **SUPPRIMÉ dans le même tick** (LÖSCHEN complet) — motif : un `Ausfallschicht bezahlt` PAIE, et août porte les témoins d'argent de la campagne ; le semis a été refait en mars 2027 |
+| projet `P-N260-PROJEKT` (`Projekt-Nr. P-N260`, Baustelle `P-TEST13-BAU`, Soll `P-N260-KABEL: 3`) | Projekte & Nachträge | **CONSERVÉ, à nettoyer en fin de campagne** |
+| Nachtrag `N-001` (`Material über Soll`, `4 Stück`, `0,00 €`) | dans ce projet | **CONSERVÉ** — **DÉCISION** : la boîte de suppression du projet annonce elle-même « 1 Nachtrag/Nachträge … bleiben bestehen » ; supprimer le projet ferait de `N-001` un orphelin injoignable. **MOTIF** : mieux vaut un objet `P-*` nommé et atteignable qu'un enregistrement sans porte. L'app n'offre aucune suppression de Nachtrag (seulement le circuit `Prüfung → eingereicht → abgelehnt`) |

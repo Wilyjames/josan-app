@@ -480,3 +480,20 @@ re-mesure, après rechargement complet, sur des écrans indépendants.
   matériel de deux Kästen de test, rendue dans le même tick). Une arête vers
   l'argent a été **nommée sans être touchée** : `projekte/logic.js` l. 175
   (ligne `P1` de la file).
+
+### MONEY / MATERIAL — n°260 (18.08) : l'argent qu'on ne facture PAS
+
+- **MONEY** : la seule chose qu'un `Ausfallschicht` doit au client est l'Ausfall
+  lui-même (n°108). Le matériel d'un jour où personne n'est venu n'est **pas** un
+  euro à facturer — il l'était : `4 Stück` de `P-N260-KABEL` sont partis en
+  `Nachtrag N-001` avec son PDF client. Après correctif : candidat matériel
+  absent, candidat `AUSFALLSCHICHT (BEZAHLT)` **conservé** — rien de dû n'a été
+  perdu, rien d'indu n'est proposé. **Tenu.**
+- **MATERIAL** : aucun mouvement de stock n'a été créé par ce tick (positions de
+  PLAN seulement, article hors inventaire → `nicht im Bestand`) ; `Bestand & Radar`
+  n'a pas été touché. **Tenu.**
+- **TIME** : les heures n'ont jamais bougé du fait du correctif — `7.5 h` avec le
+  jour Ausfall, `15.0 h` sans, dans les deux versions du code. **Tenu.**
+- **SINGLE_SOURCE** : la question « du matériel sort-il ce jour-là ? » n'a plus
+  qu'une autorité, `keinMaterialAusgang` ; le cinquième lecteur cesse d'en avoir
+  une seconde définition, plus courte, dans un module qui facture.

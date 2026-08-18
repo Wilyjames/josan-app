@@ -13,6 +13,11 @@
 //  l'homme erfasst → eingereicht → genehmigt/abgelehnt → abgerechnet.
 // ============================================================
 import { weekEinsaetze } from "../../lib/woche.js";
+// n°260 : la question « du matériel sort-il ce jour-là ? » a UNE seule réponse
+// dans la maison — celle du module Material, sous son nom métier. On l'importe
+// plutôt que d'en réécrire une variante qui divergerait (le voisin `dateien`
+// fait de même depuis le n°259).
+import { keinMaterialAusgang } from "../material/logic.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { clean, euro } from "../../lib/format.js";
 // n°114 : la règle « seul un Nachtrag accordé compte » vit déjà là — on la
@@ -171,8 +176,25 @@ export function projektIst({ weeks = [], projekt, katalogKunde = {} } = {}) {
         // du projet — et en ressortait en candidat Nachtrag FACTURABLE. On
         // proposait de facturer au client le matériel d'un chantier qui n'a pas
         // eu lieu.
+        //
+        // DÉFAUT n°260 (18.08) — LA MOITIÉ DE LA RÈGLE MANQUAIT ICI.
+        // La garde ci-dessus ne fermait que sur le mot EXACT « Storniert ».
+        // Or la maison juge cette question sous son nom métier depuis le
+        // n°185 : `keinMaterialAusgang(dayStatus)` → `niemandVorOrt` =
+        // Storniert OU /^Ausfallschicht/i — « vaut pour TOUS les Ausfall, y
+        // compris BEZAHLT : la Schicht est payée, mais personne n'est allé sur
+        // le chantier, donc aucun matériel n'en sort ». Quatre lecteurs
+        // l'appliquaient déjà (stornoMaterial, la pré-saisie d'Ausgabe, le
+        // radar de sortie, le volet Material du Postfach au n°259) ; ce
+        // cinquième lisait le jour, mais n'en retenait qu'un statut sur deux.
+        // Mesuré en production le 18.08 sur P-N260-PROJEKT : Wochenbilanz
+        // « Material im Einsatz » = Dienstag · Mg. 2 (le lundi Ausfall exclu),
+        // et au même instant le projet proposait « P-N260-KABEL : 7 Stück
+        // geplant, 3 vereinbart » → Nachtrag N-001 de 4 Stück, document client
+        // à l'appui. Famille (ii) : la valeur est lue, la règle est écrite,
+        // et c'est le jugement qui était incomplet.
         const tagStatus = clean((b.days && b.days[m.tag ?? 0] && b.days[m.tag ?? 0].status) || "");
-        if (tagStatus === "Storniert") continue;
+        if (keinMaterialAusgang(tagStatus)) continue;
         // JOSAN-P1-030 — l'unité était ignorée : 400 Meter + 2 Rolle donnaient
         // « 402 » sous une étiquette « Stück » codée en dur, dans un PDF envoyé
         // au client. On agrège désormais par nom ET unité — additionner des

@@ -1688,3 +1688,34 @@ Captures : `local/postfach-material-A-p-test17-rempli.png`,
 `local/postfach-material-B-t12b-im-lager.png`,
 `local/n259-B-dossier-dit-storniert.png`,
 `local/n259-C-contre-epreuve-t12b-im-lager.png`.
+
+### n°260 — BEFORE / ACTION / AFTER (18.08, `P-TEST13-BAU · KW 10 · 08.03-14.03.27`)
+
+**BEFORE (A)** — lundi et mardi ordinaires, `P-N260-KABEL` 5 + 2 :
+`VERLAUF 2 Schichten · 15.0 h` · candidat `P-N260-KABEL: 7 Stück geplant, 3 vereinbart`.
+
+**ACTION 1** — le statut du **lundi seul** passe à `Ausfallschicht bezahlt` (motif
+« P-N260 Kampagnenpruefung — Material eines Ausfalltages », Grund écrit au Verlauf).
+
+**AFTER (B, ancien code)** — `VERLAUF 1 Schicht · 7.5 h` (attendu),
+Wochenbilanz § 06 `DIENSTAG · Mg. 2` (attendu), **candidat matériel toujours
+`7 Stück`** (INATTENDU = le défaut) + `AUSFALLSCHICHT (BEZAHLT)` (attendu).
+`⚖ Als Nachtrag erfassen` → `N-001 · 4 Stück` + PDF client (INATTENDU).
+
+**ACTION 2** — correctif déployé (`index-Cn_507Rb.js`).
+
+**AFTER (B, code neuf)** — candidat matériel **absent**, `AUSFALLSCHICHT (BEZAHLT)`
+présent, `7.5 h` inchangées. **UNEXPECTED_CHANGES : aucun** — `N-001`, déjà
+`erfasst`, garde sa photo (`7 Stück geplant` / `4 Stück`) : un Nachtrag est un
+ACTE, pas une vue ; le correctif empêche le suivant, il ne réécrit pas le passé.
+
+**ACTION 3 (contre-épreuve, article vierge `P-N260-ROLLE · Mg. 4` sur le lundi)** :
+jour `Erfolgreich` → candidat `P-N260-ROLLE ist nicht im Soll vereinbart`, `15.0 h` ;
+jour `Ausfallschicht bezahlt` → candidat absent, `7.5 h`. Restauration : positions
+supprimées, statut vidé, `0/1 · 0/0 · 0/0` comme avant le tick.
+
+Captures : `local/n260-A1-stage-A-7-stueck-geplant-3-vereinbart.png`,
+`local/n260-B1-defaut-7-stueck-obwohl-ausfall.png`,
+`local/n260-B2-wochenbilanz-nur-dienstag-mg2.png`,
+`local/n260-C1-nach-fix-kein-materialkandidat.png`,
+`local/n260-C2-gegenprobe-rolle-verschwindet.png`.

@@ -577,3 +577,26 @@ une en production**, pas déduites :
   (`=== "Storniert"`) que la règle de la maison : de l'argent en dépend.
 - **Arête à établir** : `postfachBaustellen` (l. 113-123) décide quels Kästen
   ont un dossier ; deux Kästen porteurs de matériel n'en ont aucun (ligne `P2`).
+
+### n°260 — l'arête d'argent qui manquait au graphe (établie le 18.08)
+
+```
+plan (b.mat + b.days[].status)
+   └─ material/logic.js#keinMaterialAusgang → lib/woche.js#niemandVorOrt   [AUTORITÉ]
+        ├─ App.jsx l. 4546  Wochenbilanz § 06 « MATERIAL IM EINSATZ »      (applique)
+        ├─ material/logic.js#stornoMaterial, liste de pénurie l. 1043      (applique)
+        ├─ dateien/logic.js#postfachMaterial  (n°259)                      (applique)
+        └─ projekte/logic.js#projektIst → ist.material                     (n°260 : applique ENFIN)
+                └─ #nachtragKandidaten  ref `mat:`/`matf:`
+                        └─ repository#nachtragErfassen → state:nachtraege
+                                └─ projekte/export.js#nachtragDokument → PDF CLIENT
+```
+
+- **Arête mesurée, pas supposée** : le même plan donne `Mg. 2` à la Wochenbilanz et
+  donnait `7 Stück` au projet ; après le correctif les deux disent 2.
+- **Nœud à retenir pour les prochains ticks** : un `Nachtrag` déjà `erfasst` GÈLE
+  sa `ref` — `nachtragKandidaten` ne re-propose pas une ref déjà prise (l. 275-277).
+  Toute contre-épreuve sur les candidats doit donc utiliser un **article vierge**,
+  sinon l'absence de candidat ne prouve rien.
+- **Reste ouvert (déjà en file)** : `lib/planNachricht.js` l. 70 ne lit AUCUN statut
+  de jour (`P3`) ; `postfachBaustellen` décide seul quels Kästen ont un dossier (`P2`).

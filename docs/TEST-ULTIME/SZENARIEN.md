@@ -17287,3 +17287,39 @@ main depuis le Journal.
    RETEST-QUEUE `P2`.
 4. **`materialPlanStatus` compte une Übergabe FEHLGESCHLAGEN comme en
    attente** — candidat défaut `n258`, voir RETEST-QUEUE `P1`.
+
+
+### RETEST `P1` — le matériel d'un `Ausfallschicht` était facturable au client (18.08, défaut `n°260`)
+
+**Ligne de file jouée** : « le matériel d'un `Ausfallschicht` entre dans l'Ist du
+PROJET et peut être facturé au client » — trouvée par le balayage de famille du
+n°259, non corrigée alors, à dessein.
+
+**Mesure différentielle, une seule main, production** (chunk d'ouverture
+`index-CUBvK4ZI.js`, relu au `script[src]` avant les gestes) :
+
+| état | ce qui change | Wochenbilanz KW 10 § 06 | Projekt `P-N260-PROJEKT` |
+|---|---|---|---|
+| A | deux jours ordinaires | — | candidat `P-N260-KABEL: 7 Stück geplant, 3 vereinbart` |
+| B | **le lundi seul** passe à `Ausfallschicht bezahlt` | `DIENSTAG · P-N260-KABEL · Mg. 2` | **toujours** `7 Stück geplant` + `AUSFALLSCHICHT (BEZAHLT)` |
+
+Deux lecteurs de la même donnée, **2 contre 7**, et celui qui se trompe est celui
+qui facture : le bouton `⚖ Als Nachtrag erfassen` a produit `N-001 · ERFASST ·
+Material über Soll · 4 Stück` avec son `📄 PDF (für den Kunden)`.
+
+**Correctif `n°260`** — `projekte/logic.js` l. 175 : `=== "Storniert"` →
+`keinMaterialAusgang(tagStatus)`. Famille **(ii)**, une valeur lue à moitié : le
+jour était bien lu, mais jugé sur un statut sur deux, alors que quatre lecteurs
+appliquaient déjà la règle entière.
+
+**Après déploiement** (`index-Cn_507Rb.js`, Version ID
+`8fdf1a48-4b94-4636-890e-1b1cc2d32257`) : candidat matériel disparu, candidat
+`AUSFALLSCHICHT (BEZAHLT)` conservé, heures inchangées. **Contre-épreuve** sur le
+chunk neuf avec un article vierge (`P-N260-ROLLE · Mg. 4`, pour échapper à la
+dé-duplication par `ref` que `N-001` provoquait) : jour `Erfolgreich` → candidat
+présent ; jour `Ausfallschicht bezahlt` → candidat absent. **Sol rendu** :
+`P-TEST13-BAU` retrouve ses trois statuts vides et zéro position matériel.
+
+Banc `n260` **13/13** (rouge-avant **6/13**) · `eslint` 0 · suite complète
+**8 000 tests, 2 rouges de charge** re-joués verts en isolement (voir FLAKY) ·
+console 0 · réseau 1 416× `200`.

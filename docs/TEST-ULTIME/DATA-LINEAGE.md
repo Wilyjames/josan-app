@@ -336,3 +336,15 @@ ADDITIONNE sans les confondre.
 | **Consommateurs** | `lagerInventar` (colonnes `DRAUSSEN`/`DEFEKT`/`VERFÜGBAR`), `inventarKennzahlen` (KPI), `inventarRadar` (Nachbestell), `echtzeitUebersicht`, `offeneRueckgaben`, `meinMaterial`, `materialPlanStatus` |
 | **Preuve** | `P-TEST40-Kegel` : 28 mouvements au Journal recomptés à la main → T12-A `4−4=0`, T12-B `26−26=0`, T12-C `20−14=6` ⇒ `draußen 6`, `verfügbar 10−6−0=4`. L'écran dit `10 | 6 | – | 4`. **MATERIAL tenu** |
 | **Non éprouvé** | `defekt` : aucun mouvement `zustand: "defekt"` n'existe (RETEST-QUEUE `P3`) |
+
+### Fait critique — « le matériel de CE jour sort-il ? » (établi n°185, complété n°260)
+
+| | |
+|---|---|
+| **Fait** | pour une position du plan, la sortie de matériel a-t-elle lieu ce jour-là |
+| **Autorité** | `lib/woche.js#niemandVorOrt` → exposée au métier par `material/logic.js#keinMaterialAusgang` (`Storniert` OU `/^Ausfallschicht/i`) |
+| **Écrivain** | l'Einsatzleitung, par le statut du jour du Kasten (`b.days[d].status`) |
+| **Déclencheur** | tout rendu qui lit `b.mat` : Wochenbilanz § 06, module Material, dossier du chantier, Ist du projet |
+| **Consommateurs** | `App.jsx` l. 4546, `stornoMaterial`, pénurie l. 1043, `postfachMaterial` (n°259), `projektIst` (n°260) |
+| **Preuve** | 18.08, un seul plan, deux lecteurs : Wochenbilanz `Mg. 2` vs projet `7 Stück` → après correctif, `2` des deux côtés (candidat matériel éteint, `2 ≤ 3` du Soll) |
+| **Non éprouvé** | `lib/planNachricht.js` l. 70 — le message envoyé au Mitarbeiter ne lit pas le statut du jour (RETEST-QUEUE `P3`) |
