@@ -72,7 +72,10 @@ nommés sont corrigés/re-mesurés, les réserves sont écrites avec leur motif.
 | 48 | **CLOS** (PASS-JOUÉ) — les deux clauses (majorations nuit/dimanche/férié/cumuls · une règle modifiée ne réécrit pas les mois clos) jouées et prouvées ; les **quatre** défauts qu'elles ont nommés sont corrigés, déployés et re-mesurés en production | n229 ✔, n230 ✔, n231 ✔, **n232 ✔** | clause F : la photo tient à l'écran ET à la porte d'export (n231) ; le mot qui la nomme dit enfin « clôture » et non « diplôme » dans les 5 langues (n232) — sans qu'un euro bouge |
 | 49 | **CLOS** (PASS-JOUÉ) — Ausfallschicht **payée** et **non payée** dans la paie du mois, jouées sur la même Schicht par différentiel A→B→C→A' | n233 ✔ | la décision « Zuschläge einrechnen » n'atteignait qu'une porte sur trois : le Stundenzettel remis au Mitarbeiter disait 558,00 € quand le DATEV en versait 621,29 € |
 | 50 | **JOUÉ** (PASS-JOUÉ sur 5 clauses : deux Nachweise · deux exports · deux comptes d'heures · le congé ne compte qu'une fois DANS le Nachweis · rien ne se mélange) — **fermeture suspendue au n°235** | n235 ⏳ | le congé compte bien une fois dans le Nachweis, mais l'Urlaub-Verwaltung consomme 5 jours quand le Nachweis n'en reconnaît que 2 — 3 jours déclassés en `Krank` restent débités du solde |
-| 51..100 | *non entamés* | | |
+| 51 | **CLOS** (PASS-JOUÉ) | n236 ✔ | la libération du point contesté ne libérait rien : la clôture ne l'entendait pas |
+| 52 | **CLOS** (PASS-JOUÉ) | n237 ✔ | un Abzug refusé n'arrivait jamais jusqu'à l'homme dont on parlait de couper le salaire |
+| 53 | **JOUÉ** (PASS-JOUÉ sur 4 clauses : récapitulatif du mois · export DATEV séparé bureau/chantier · réouverture et sa trace · ce qui reste modifiable) — **fermeture suspendue au n°239** | n238 ✔, n239 ⏳ | le verrou : la Präsenz-Kontrolle d'un mois clos se retourne **sans motif, sans contrôle de profil et sans nom** — la règle §5.2 existe, une seule porte l'appelle |
+| 54..100 | *non entamés* | | |
 
 **CE QUE CETTE TABLE A TROUVÉ.** La campagne se croyait au TEST 43. Elle est en
 réalité au **TEST 15** : deux TESTs ont été dépassés sans que leur dernière
@@ -13739,3 +13742,180 @@ déployé, **et re-mesuré à l'écran des deux côtés de la charnière**.
 > cloche, sous le même identifiant. Remplacer plutôt qu'ajouter n'est pas un
 > détail d'ergonomie — c'est ce qui empêche deux états contradictoires du même
 > euro de coexister sous les yeux de celui que ça paie.
+
+---
+
+# TEST 53 — LOHN-MONAT, MONATSABSCHLUSS ET DATEV — **JOUÉ** (18.08, worker 12)
+
+**Wortlaut du TEST** (`docs/TEST-ULTIME-COMPLET.md:823`, lu verbatim) :
+« Clôture un mois. Vérifie : le récapitulatif du mois · l'export DATEV (séparé
+bureau/chantier) · ce qui est verrouillé après clôture · ce qui reste
+modifiable · la réouverture si elle existe, avec sa trace. »
+
+Joué en production sur **août 2026**, profil **Administrator**, chunk vérifié au
+`script[src]` avant chaque geste : `index-CY8XYQjG.js` (mesure), puis
+`index-BRufC70E.js` (re-mesure du correctif). **0 erreur console.**
+
+## La question laissée ouverte au TEST 52 est tranchée
+
+Le TEST 52 demandait : *quel écran fait foi pour ce qui est VERSÉ ?* Il y a
+**deux écrans qui s'appellent tous deux « Lohn-Monat »**, et ils ne répondent
+pas à la même question :
+
+| | barre latérale → **Lohn-Monat** (legacy) | **Lohn (automatisch)** → onglet **Lohn-Monat** (module) |
+|---|---|---|
+| titre réel | `LOHN-GRUNDLAGE AUGUST 2026` | `LOHN-MONAT — AUTOMATISCH` |
+| colonnes | … BRUTTO € · ABGERECHNET | … BRUTTO € · **ABZÜGE** · **AUSZAHLUNG €** |
+| août 2026 | `Summe 3 · 19:00 · 88,00 € · – · 88,00 €` | `… 88,00 € · −6,98 € · **81,02 €**` |
+| portes | CSV exportieren · DATEV-Export · Drucken | PDF · Excel · CSV · DATEV |
+
+**DÉCISION (motif)** : l'écran qui fait foi pour ce qui est VERSÉ est celui du
+**module** — c'est le seul qui porte la colonne `AUSZAHLUNG` et le seul dont le
+DATEV émet la ligne d'Abzug (`Lohnart 2000`, `−6.98`). Le legacy dit ce que son
+titre annonce : la **Grundlage**, le brut. Les deux sont cohérents — le brut est
+identique au centime des deux côtés — mais **ils écrivent un fichier du même
+nom** (`Josan_DATEV_Lohn_2026-08.csv`) avec un contenu différent. Noté en
+DATA-LINEAGE ; ce n'est pas une double autorité sur un même fait (brut ≠ versé),
+c'est une **collision de noms de fichiers** à surveiller.
+
+## Clause 1 — le récapitulatif du mois : **PASS-JOUÉ**
+
+`Summe 3 Mitarbeiter · 19:00 · 88,00 € brut · −6,98 € · 81,02 € versés`, sol
+identique à celui des TESTs 48–52. Le **Prüfassistent** annonce au-dessus
+`⚠ 4 SCHWERE PUNKTE OFFEN` et nomme chaque homme et chaque point.
+
+## Clause 2 — DATEV séparé bureau/chantier : **PASS-JOUÉ**, un défaut nommé
+
+La séparation existe et est réelle — **deux fichiers, deux Lohnarten, deux
+montants** :
+
+| | fichier | Lohnart | août 2026 |
+|---|---|---|---|
+| chantier | `Josan_DATEV_Lohn_2026-08.csv` | `1000` Grundlohn, `2000` Abzüge | 88,00 € − 6,98 € |
+| bureau | `DATEV-Buero-2026-08.csv` | `1010` Bürolohn, `1011` Fixgehalt | 135,00 + 3 000,00 + 60,00 = **3 195,00 €** |
+
+La `Steuerklasse` sort bien des deux côtés (Wortlaut n°102 : `T14-MA-C` = `5`).
+
+**MAIS** — mesuré en différentiel dans le même tick, le mois passant de `offen`
+à `GESCHLOSSEN` sous les yeux de l'écran :
+
+```
+porte CHANTIER   …;Grundlohn;4.00;88.00;offen;;
+              →  …;Grundlohn;4.00;88.00;geschlossen;88.00;0.00
+
+porte BÜRO       Personalnummer;…;Stunden;Betrag
+              →  Personalnummer;…;Stunden;Betrag        ← OCTET POUR OCTET IDENTIQUE
+```
+
+**DÉFAUT n°238 — la cinquième porte se taisait sur le mois.** 3 195,00 € de
+Bürolohn partaient chez le Steuerberater sans un mot sur l'état du mois,
+pendant que le fichier voisin, pour le **même mois** et la **même clôture**, le
+disait. Famille **(ii)** — le fait existe (`abschlussVermerk`), il est calculé,
+il est affiché ; la porte ne le lit pas. Le n°231 avait traité les **quatre**
+portes qu'il connaissait ; celle du Büro, ouverte plus tôt par le n°143, est une
+**cinquième** que la règle n'a jamais atteinte.
+
+**Aggravant, et c'est la leçon** : le banc `buero-getrennt.test.js` recopiait
+l'en-tête du chantier **à la main**. Quand le n°231 a ajouté ses trois colonnes,
+la copie est restée figée — le banc **exigeait donc que le Büro n'ait PAS** ce
+que le chantier venait de gagner. Il gardait le défaut au lieu de l'interdire.
+
+**CORRIGÉ, DÉPLOYÉ, RE-MESURÉ AUX TROIS ÉTATS DU MOIS** (chunk
+`index-BRufC70E.js`, Version ID `d746948d-b178-45bc-8d0a-1420a11be602`) :
+
+| état du mois | `MonatStatus` | `MonatAbschlussBrutto` | `MonatAbweichung` | Betrag |
+|---|---|---|---|---|
+| ouvert (A) | `offen` | — | — | 135,00 / 3000,00 / 60,00 |
+| clos (B) | `geschlossen` | `88.00` | `0.00` | **identiques** |
+| rouvert (A′) | `offen` | — | — | **identiques** |
+
+**Nommer n'est pas réécrire** : les trois montants du Büro sont au centime les
+mêmes aux trois états. Invariant **MONEY** tenu. Voisin re-joué sur le chunk
+neuf (porte chantier legacy, même mois clos) : `geschlossen;88.00;0.00`,
+inchangé — aucune régression.
+
+## Clause 3 — la réouverture et sa trace : **PASS-JOUÉ**
+
+Le bouton `Monat wieder öffnen` ouvre un champ **`Warum wird der Monat wieder
+geöffnet?`**, et le bouton de confirmation `Öffnen` naît **`disabled: true`** —
+mesuré au **`disabled`**, pas au libellé. Motif saisi → `disabled: false` → le
+mois repasse à `16 OFFEN`.
+
+Et la trace **cite le motif mot pour mot** : au re-verrouillage, le panneau
+affiche **« 11 Einträge im Verlauf · zuletzt geöffnet: „P-TEST53 —
+Wiedereroeffnung zur Pruefung des DATEV-Exports (Kampagne n238), Sol wird
+danach wiederhergestellt“ »** — compteur passé de **9 → 11** sur mes deux
+gestes. Capture `t53-b1-monat-geschlossen-trace-11-eintraege.jpeg`.
+
+**La clôture forcée dit ce qu'elle laisse derrière elle** : le mois avait
+`16 OFFEN` (4 Bestätigungen + 6 LN + 6 Lohn-Auffälligkeiten) ; une fois fermé
+le panneau écrit **« ⚠ Beim Schließen waren noch 16 Punkte offen. »** — la photo
+est prise malgré tout, et elle porte le compte de ce qui manquait.
+
+## Clause 4 — ce qui reste modifiable : **PASS-JOUÉ**
+
+La photo fige `3 MA / 19:00 / 88,00 €` et l'écran annonce **« ✓ Unverändert seit
+dem Abschluss »**. Le calcul, lui, reste **vivant** : c'est le design assumé
+depuis le TEST 48 — l'écran ne verrouille pas, il **compare** et nomme l'écart.
+
+> **RÉSERVE — la photo ne retient que le BRUT.** `schnappschuss` fige
+> `summe.brutto` (88,00 €), jamais l'`AUSZAHLUNG` (81,02 €). Un Abzug modifié
+> après clôture ne peut donc pas être détecté par `abweichungZumSchnappschuss` :
+> le mois continuerait d'afficher « unverändert » pendant que le versé aurait
+> bougé. Non joué ce tick (il faudrait déplacer un Abzug réel sur un mois clos) —
+> **inscrit en RETEST-QUEUE P1**.
+
+## Clause 5 — ce qui est verrouillé après clôture : **DÉFAUT n°239, OUVERT**
+
+C'est ici que le TEST 53 ne ferme pas.
+
+La règle **existe et est juste** : `korrekturPruefen` (§5.2) — profil autorisé,
+motif obligatoire, et la correction entre au Verlauf **sous son nom** (« späte
+Korrektur » / « Nachtrag nötig »). `durchfuehrungRepository.setzen` l'appelle
+correctement via `korrekturKontext`.
+
+**Mais la Präsenz-Kontrolle ne l'appelle jamais.** Mesuré à l'écran, sur
+`P-TEST17-STORNO · Do 20.08.26`, **dans un mois fermé trois minutes plus tôt** :
+
+- état avant : `VOM EINSATZLEITER BESTÄTIGT · wilfried_r@yahoo.fr ·
+  **16.08.2026, 17:17**` ;
+- un clic sur `↩ wieder öffnen` → `ABWEICHUNG GEMELDET` ;
+- **aucun dialogue, aucun `prompt`, aucun `confirm`** (sonde installée avant le
+  geste : le journal des demandes est resté **vide**), **aucun motif**, **aucun
+  contrôle de profil** ;
+- au Verlauf : `kontrolle offen · bestaetigt → offen`, **sans Grund**, sous le
+  nom ordinaire — indiscernable d'une réouverture dans un mois ouvert ;
+- et en restaurant l'état, l'attestation d'origine est **définitivement
+  écrasée** : `18.08.2026, 02:08` a remplacé `16.08.2026, 17:17`.
+
+Cette Präsenz est, de l'aveu même du code (n°95), **« die Grundlage der
+LN-Prüfung »** : les heures réellement faites, celles qui justifient le Nachweis
+puis la facture. Famille **(iii) — un déclencheur manquant** : la règle est
+écrite, elle est lue, et **rien ne l'appelle quand le fait arrive** par cette
+porte. Même forme que le n°236 et le n°233 : une décision qui n'atteint qu'une
+porte sur les deux qui la commandent.
+
+**Inscrit en RETEST-QUEUE P0** (traçabilité d'un mois clos et payé).
+
+## Invariants rendus
+
+**MONEY** — 3 195,00 € (Büro) et 88,00 € / −6,98 € / 81,02 € (chantier) : aucun
+euro perdu, inventé ni compté deux fois aux trois états du mois. **STATUS** — le
+même mois dit désormais la même chose à ses **cinq** portes d'export et à
+l'écran. **SINGLE_SOURCE** — un seul `abschlussVermerk` ; la porte du Büro le
+**lit**, elle ne le recalcule pas (prouvé au banc : les trois colonnes de queue
+des deux fichiers sont assertées **égales**).
+
+## Sol rendu
+
+`Lohn-Monat 88,00 € · −6,98 € · 81,02 €` · `Monatsabschluss : 16 OFFEN` (mois
+**ouvert**, comme au boot) · `P-TEST17-STORNO` de nouveau `VOM EINSATZLEITER
+BESTÄTIGT` · **0 erreur console**.
+
+> **LEÇON.** Un banc qui **recopie** une valeur au lieu de la **comparer à sa
+> source** finit par garder le défaut qu'il existait pour interdire. Celui du
+> Büro affirmait « le comptable lit les deux pareil » tout en exigeant que les
+> deux fichiers diffèrent — et il est resté vert pendant que 3 195 € sortaient
+> muets. La deuxième leçon est plus dure : quand on corrige une famille de
+> portes, **il faut compter les portes**. Le n°231 en a trouvé quatre. Il y en
+> avait cinq.

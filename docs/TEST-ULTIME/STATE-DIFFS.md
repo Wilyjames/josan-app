@@ -287,3 +287,56 @@ pas l'argent mais qui **doit** toucher la parole donnée. C'est la contre-épreu
 symétrique du diff précédent : là, confirmer déplaçait 6,98 € d'un livre à
 l'autre ; ici, refuser ne déplace rien mais rend la promesse à celui qui
 l'attendait. Invariants rendus : **MONEY** et **STATUS**.
+### n°238 — la cinquième porte, différentiel A → B → A′ (18.08, TEST 53)
+
+```
+BEFORE (A, août 2026 « offen », chunk index-CY8XYQjG.js)
+  Büro     Personalnummer;Name;Steuerklasse;Monat;Lohnart;Bezeichnung;Stunden;Betrag
+           -> 8 colonnes, aucun mot du mois
+  Chantier ...;Betrag;MonatStatus;MonatAbschlussBrutto;MonatAbweichung  ->  offen;;
+  Lohn-Monat  Summe 3 · 19:00 · 88,00 € · −6,98 € · 81,02 €
+  Monatsabschluss  16 OFFEN  (4 bestätigt + 6 LN + 6 lohnpruefung)
+
+ACTION   « 🔒 Trotzdem schließen » — clôture forcée, profil Administrator/GESCHÄFTSFÜHRUNG
+
+AFTER (B, août 2026 « geschlossen »)
+  panneau  ✓ GESCHLOSSEN · GESCHÄFTSFÜHRUNG · photo 3 / 19:00 / 88,00 €
+           ⚠ Beim Schließen waren noch 16 Punkte offen.
+           ✓ Unverändert seit dem Abschluss.
+  Chantier ->  geschlossen;88.00;0.00        (la porte SUIT)
+  Büro     ->  OCTET POUR OCTET IDENTIQUE À A   <-- LE DÉFAUT
+
+EXPECTED_CHANGES    les deux fichiers du mois nomment la clôture
+UNEXPECTED_CHANGES  aucun montant n'a bougé (correct), mais un fichier sur deux est resté muet
+
+APRÈS CORRECTIF (chunk index-BRufC70E.js, Version ID d746948d-b178-45bc-8d0a-1420a11be602)
+  B   ...;135.00;geschlossen;88.00;0.00
+      ...;3000.00;geschlossen;88.00;0.00
+      ...;60.00;geschlossen;88.00;0.00
+  A'  (réouverture motivée)
+      ...;135.00;offen;;   ...;3000.00;offen;;   ...;60.00;offen;;
+  montants identiques aux trois états · voisin chantier legacy inchangé · 0 erreur console
+
+SOL RENDU   16 OFFEN, mois ouvert, 88,00 € / −6,98 € / 81,02 €
+```
+
+### n°239 — le verrou d'un mois clos, mesuré (18.08, TEST 53)
+
+```
+BEFORE  P-TEST17-STORNO · Do 20.08.26  (mois clos 3 minutes plus tôt)
+        VOM EINSATZLEITER BESTÄTIGT · wilfried_r@yahoo.fr · 16.08.2026, 17:17
+
+ACTION  un clic sur « ↩ wieder öffnen »
+        sonde prompt/confirm/alert installée AVANT le geste
+
+AFTER   ABWEICHUNG GEMELDET
+        journal des demandes VIDE  -> aucun motif exigé, aucun contrôle de profil
+        Verlauf : « kontrolle offen · bestaetigt → offen », SANS Grund,
+                  sous le nom ordinaire (indiscernable d'un mois ouvert)
+
+UNEXPECTED_CHANGES  en restaurant l'état, l'attestation d'origine est
+        DÉFINITIVEMENT ÉCRASÉE : 18.08.2026, 02:08 remplace 16.08.2026, 17:17
+
+EXPECTED (§5.2)  profil autorisé · motif obligatoire · entrée Verlauf nommée
+        korrektur_spaet / korrektur_nachtrag
+```
