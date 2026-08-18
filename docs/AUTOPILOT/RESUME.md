@@ -28,7 +28,7 @@ LAST_CLOSED=**TEST 57 (adresses, kilomètres et véhicule).** ① Départ/détou
   Wortlaut. Après : récap `1 Einsatz · ✓ 1 · 7,00 €`, filtres Tag/Woche/Monat
   re-joués, voisin inchangé.
 NEXT_DEFECT=n247 (nextN = 247)
-LAST_COMMIT=(commit du n°246 — voir git log ; poussé sur origin/v2-socle)
+LAST_COMMIT=`44aa766` — n°246 + registres du TEST 57 (poussé sur origin/v2-socle)
 LAST_BUILD=**index-CjbboNC5.js**, Version ID `6cdd5cee-1308-4ec8-a3df-abda51ba6f11`
 AUTH_STATE=**AUTHENTIFIÉ**, profil Administrator. Session retrouvée sur disque,
   aucun AUTH_BOOTSTRAP. ⚠ Playwright était à `about:blank` : naviguer d'abord.
