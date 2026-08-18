@@ -157,3 +157,7 @@ Aucun des huit ne se trouve dans le rayon du correctif (`kraftstoff/repository.j
 `i18n.auto.js`). Durée de suite : 137 s.
 
 **Aucun FLAKY_INVESTIGATION_REQUIRED ouvert.**
+
+| `npx vitest run` (suite complete), tick TEST 55 / n°242 | oui, meme arbre de travail | 18.08 04:37 · **4 fichiers FAIL**, dont `n91-euro-in-den-texten` et un test `SYNC_LOG_KEY` — tous « Test timed out in 5000ms », aucun echec d'assertion | 18.08 04:39 · **500 fichiers / 7737 tests, 0 echec** | aucune : rien n'a change entre les deux passages | **MEME FAMILLE que les lignes ci-dessus** : premier passage a froid, `import 1401,53 s` cumule sur 500 fichiers ; les cas a plafond 5 s tombent sous la contention du transform. Le second passage, cache chaud, est vert integralement | EXPLIQUE — pas d'investigation | — |
+
+**Aucun FLAKY_INVESTIGATION_REQUIRED ouvert.**

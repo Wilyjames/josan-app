@@ -14432,3 +14432,251 @@ Captures (hors dépôt git, `%LOCALAPPDATA%\JosanMarathon\browser-output\`) :
 > trace — et l'écart voyage avec **son motif** jusqu'à celui qu'il ampute.
 > **La question à poser devant toute décision qui change un montant : celui qui
 > perd la différence apprend-il pourquoi, et par quel écran ?**
+
+---
+
+# TEST 55 — PLUSIEURS JUSTIFICATIFS ET OCR
+
+> **Wortlaut / spec, verbatim** (`docs/TEST-ULTIME-COMPLET.md` l. 845) :
+> « Joins plusieurs PDF à une même demande. Vérifie : tous conservés et
+> consultables · la lecture automatique des montants · plusieurs pleins sur un
+> justificatif · l'échec de lecture, nommé. »
+
+**Verdict : PASS-JOUÉ — 1 défaut (n°242), corrigé, déployé et re-mesuré.**
+Joué le 18.08 entre 04:20 et 04:50 sur `T14-MA-B`, demande `P-K54`
+(`P-TEST17-STORNO · Do 20.08.26`), `Freigegeben 7,00 €`, `Gesendet 7,00 €`.
+Chunk **`index-Bwz-hTro.js`** pour la mesure d'origine, **`index-DQj3LORe.js`**
+(Version ID `dc10a5ee-1a83-4a89-b99e-9518e4f0b083`) pour la re-mesure.
+
+## Le terrain fabriqué — trois justificatifs, un semis P-*
+
+Trois PDF Helvetica engendrés hors dépôt (`%LOCALAPPDATA%\JosanMarathon\t55\`),
+texte net pour la lecture, montants choisis pour que la somme lue tombe **au
+centime sur le montant versé** — donc `belegDifferenz = 0` et pas un euro
+déplacé sur le compte d'un homme pour un test :
+
+| fichier | pages | contenu | attendu |
+|---|---|---|---|
+| `P-T55-beleg-A-aral.pdf` | 1 | ARAL · Beleg Nr. 445120 · 12.08.2026 · DIESEL 1,95 L · HER-JS 214 · **SUMME EUR 3,00** | 3,00 € · **les 8 champs lus** |
+| `P-T55-beleg-B-zwei-tankungen.pdf` | 2 | S.1 SHELL · Nr 778901 · SUPER E10 · **2,00 €** ; S.2 SHELL **MULTITANK** · Nr 778902 · `Betrag 1,20` + `Betrag 0,80` + **`GESAMT 2,00`** | 2 tickets · 2,00 € + 2,00 € · S.2 porte **plusieurs montants** |
+| `P-T55-beleg-C-unleserlich.pdf` | 1 | impression effacée : `TANKSTELLE / BELEG / DATUM / SUMME EUR / xxxxxxxxxxxx` — **aucun chiffre de montant** | **aucun montant lu**, et l'échec NOMMÉ |
+
+Total attendu : **3,00 + 2,00 + 2,00 = 7,00 €**, sur **4 tickets**, avec
+**1 fichier illisible**.
+
+## ① Plusieurs PDF sur une même demande — tous conservés, tous consultables
+
+**Deux gestes distincts, tous deux mesurés.** D'abord `📷 Beleg oder PDF
+hinzufügen` avec **A + B sélectionnés ensemble** (l'input porte `multiple`) ;
+puis `📷 weiteren Beleg hinzufügen` pour **C**, ajouté après coup — la liste
+s'allonge (`[...fotos, ...neue]`) au lieu de remplacer.
+
+Après `Beleg senden`, le statut passe `ANGENOMMEN · 🧾 TANKBELEG FEHLT` →
+**`BELEG ERHALTEN`**, et l'écran du Mitarbeiter rend
+`🧾 Beleg: 7,00 € 📎 1 📎 2 📎 3 · 🔍 Erkannt: 7,00 €`.
+
+**Consultables : prouvé au fichier, pas au libellé.** Les trois `📎` ont été
+cliqués un par un ; les trois téléchargements sont descendus sur disque **sous
+leur nom d'origine**, et les octets ont été comparés :
+
+```
+P-T55-beleg-A-aral.pdf             origine 44ca458f8cace63a  telecharge 44ca458f8cace63a  IDENTIQUE
+P-T55-beleg-B-zwei-tankungen.pdf   origine 3fed57aabd2f95d9  telecharge 3fed57aabd2f95d9  IDENTIQUE
+P-T55-beleg-C-unleserlich.pdf      origine 1ab2969d28512854  telecharge 1ab2969d28512854  IDENTIQUE
+```
+
+Trois fichiers **distincts** revenus intacts : ce n'est pas le premier
+justificatif rendu trois fois. Côté gestionnaire, la même demande porte
+`📎 Beleg 1 · 📎 Beleg 2 · 📎 Beleg 3`.
+
+## ② La lecture automatique des montants
+
+`🔍 Erkannt: 7,00 € (4 Tickets)` — **exactement la somme attendue**, et la
+lecture est rendue **ticket par ticket**, champ par champ :
+
+```
+🎫 P-T55-beleg-A-aral.pdf · S.1 — 3,00 € · 2026-08-12 · ARAL · DIESEL · 1,95 L · Nr. 445120 · HER-JS 214 · EUR
+🎫 P-T55-beleg-B-zwei-tankungen.pdf · S.1 — 2,00 € · 2026-08-13 · SHELL · SUPER E10 · 1,3 L · Nr. 778901 · EUR · ⚠ unsicher : fahrzeug
+🎫 P-T55-beleg-B-zwei-tankungen.pdf · S.2 — 2,00 € · … · mehrere Beträge: 1,20 € / 0,80 € / 2,00 € · ⚠ unsicher : fahrzeug
+🎫 P-T55-beleg-C-unleserlich.pdf · S.1 — TANKSTELLE · EUR · ⚠ unsicher : betrag, datum, kraftstoff, menge, ticketNr, fahrzeug
+```
+
+Le ticket A rend **les huit champs** du Bloc 16 (montant, date, station,
+carburant, quantité, n° de ticket, véhicule, devise) et n'a **rien** dans
+`unsicher`. Les tickets B, sans plaque sur le justificatif, nomment le seul
+champ manquant : `fahrzeug`. **Ce qui n'est pas lu est dit, pas deviné.**
+
+Et la lecture **n'arbitre pas** : le champ `Betrag €` reste vide et exigé, le
+bouton `Beleg senden` reste `disabled` tant que le Mitarbeiter n'a pas saisi
+son montant. `Deine Eingabe zählt — der erkannte Betrag ist nur ein Vorschlag.`
+
+## ③ Plusieurs pleins sur un justificatif — prouvé deux fois
+
+Le fichier B est **un seul justificatif** et il porte **deux pleins**, sous les
+deux formes que le cahier distingue :
+
+- **deux pages** → `erkenneDateien` fait `UNE page = UN ticket` : `S.1` et `S.2`
+  apparaissent séparément, chacune avec son n° de ticket (`778901`, `778902`) ;
+- **un document Multitank sur UNE page** → `S.2` porte trois montants sur des
+  lignes à mot-clé (`Betrag 1,20`, `Betrag 0,80`, `GESAMT 2,00`). L'écran les
+  nomme tous : `mehrere Beträge: 1,20 € / 0,80 € / 2,00 €`.
+
+**Le point qui compte :** le ticket vaut **2,00 €**, pas 4,00 €. La lecture
+retient le total de la page et **n'additionne pas ses parts** — sinon un
+Multitank aurait compté chaque plein deux fois. Somme finale : `3,00 + 2,00 +
+2,00 = 7,00 €`, jamais `3,00 + 2,00 + 4,00`.
+
+## ④ L'échec de lecture, nommé — mesuré en DIFFÉRENTIEL
+
+C'est ici que la mesure vaut : le même écran a été lu **avant** et **après**
+l'ajout du fichier illisible, sans rien changer d'autre.
+
+| | fichiers | `Erkannt` | avertissement |
+|---|---|---|---|
+| **A** (A + B) | 2 | `7,00 € (3 Tickets)` | **aucun** (`.kf-ocr.warn` : 0 élément) |
+| **B** (A + B + C) | 3 | `7,00 € (4 Tickets)` | `⚠️ 1 Datei(en) ohne lesbaren Betrag — Summe bitte selbst prüfen` |
+
+Deux choses au même instant : le fichier illisible **n'a pas bougé la somme**
+(7,00 € avant, 7,00 € après — aucun zéro inventé, aucun montant deviné), **et**
+il a ajouté **une phrase**. Ce qui manque se dit, et ce qui est lu reste exact.
+
+---
+
+# DÉFAUT n°242 — L'INCERTITUDE ALLAIT À CELUI QUI DÉPOSE, PAS À CELUI QUI DÉCIDE
+
+**Mesuré à l'écran, chunk `index-Bwz-hTro.js`, avant tout correctif.**
+
+Le Mitarbeiter, qui ne tranche rien, recevait l'avertissement. Le Kraftstoff-
+Manager, dont l'écran s'intitule **« 🔍 Prüfung — du entscheidest, welcher
+Betrag gilt »** et porte le bouton **`🔍 OCR übernehmen (7,00 €)`**, n'en
+recevait **rien** :
+
+| ce que l'OCR a mesuré | écran du Mitarbeiter | écran de la **Prüfung** (avant) |
+|---|---|---|
+| 1 fichier sans montant lisible | `⚠️ 1 Datei(en) ohne lesbaren Betrag — Summe bitte selbst prüfen` | **ABSENT** |
+| S.2 porte 1,20 / 0,80 / 2,00 | `mehrere Beträge: 1,20 € / 0,80 € / 2,00 €` | **ABSENT** |
+
+**Ce n'est pas cosmétique : c'est le point où la lecture devient de l'argent.**
+`belegPruefen({ ocrUebernommen: true })` prend `b.ocrBetrag` comme montant
+retenu ; s'il est sous le montant versé, la différence est **débitée du compte
+du Mitarbeiter** (`bewegung grund: "korrektur"`). Le gestionnaire pouvait donc
+transformer une lecture **partielle** en dette, sans savoir qu'elle était
+partielle.
+
+**Famille (ii) — une valeur que personne ne lit.** `ungeleseneDateien` était
+calculé au dépôt et mourait dans l'état d'un composant : jamais enregistré sur
+le Beleg, donc illisible en aval. Le commentaire d'`ocr.js` nommait pourtant
+le risque **et sa victime** : « le Tank-Manager pouvait la reprendre telle
+quelle (`belegPruefen · ocrUebernommen`) ». Le garde-fou avait été posé du seul
+côté qui ne décide rien.
+
+## Balayage de famille
+
+Trois occurrences du même motif, toutes corrigées dans le même commit :
+
+1. **l'avertissement agrégé** absent de la Prüfung ;
+2. **les montants multiples d'un ticket** absents de la Prüfung ;
+3. **`.kf-ocr.warn` n'existait pas dans `styles.js`** — la classe était écrite
+   dans le JSX depuis le premier jour et n'était lue nulle part. L'avertissement
+   du Mitarbeiter sortait donc dans le **même bleu** que le chiffre lu. *Un
+   avertissement qui a l'air d'une information n'avertit personne.*
+
+Vérifié qu'il n'y a **que deux** rendus d'`ocrTickets` dans tout `src/`
+(`MeineAnfragen.jsx`, `LeitstandBelege.jsx`) : le balayage est complet.
+
+## Le correctif — une seule autorité
+
+`kraftstoff/logic.js#ocrLuecken(beleg)` dit ce que l'OCR n'a pas su trancher,
+et les deux écrans le lisent. La **mesure du dépôt** (`ocrNichtGelesen`,
+désormais enregistrée par `belegEinreichen`) fait foi ; à défaut — Belege
+d'avant ce champ — elle se **déduit** des tickets avec la MÊME règle que
+`ungeleseneDateien` (un fichier compte comme lu dès qu'un de ses tickets porte
+un montant). Un fichier qui n'a produit **aucun** ticket ne se déduit pas :
+son silence reste un silence plutôt qu'un faux zéro.
+
+> **DÉCISION — on NOMME, on ne BLOQUE pas.**
+> **MOTIF :** le Wortlaut dit que l'OCR est une aide et jamais un arbitre
+> (PLAN-V2 §2.3), et l'application tranche déjà ainsi ailleurs (« Erinnerung
+> ohne Blockade », « Kein Beleg-Foto — nur die Angabe des Mitarbeiters »).
+> Le module LN, lui, BLOQUE (`entscheidungGesperrt`) — mais il y bloque sur un
+> document que l'humain n'a **pas ouvert**, pas sur une machine qui n'a pas su
+> lire. La saisie du Mitarbeiter fait foi ; c'est au gestionnaire de savoir sur
+> quoi il tranche, pas à la machine de trancher pour lui.
+
+## Banc — deux étages
+
+`src/modules/kraftstoff/__tests__/n242-die-unsicherheit-erreichte-den-entscheider-nie.test.js`
+— **14/14 verts**, **rouge-avant 12/14 en échec**.
+
+- **UNIT** (7 cas) — `ocrLuecken` par la surface exportée : nommer le fichier
+  sans montant · distinguer *lu-sans-montant* de *rien-produit-du-tout* · se
+  taire quand tout est lu · nommer les montants multiples avec fichier et page ·
+  un Beleg d'avant le champ (ce qui se déduit se déduit, ce qui ne se déduit pas
+  se tait) · un fichier reste lu dès qu'UNE page porte un montant · un Beleg
+  sans OCR ne raconte rien.
+- **KETTE amont** (3 cas) — la lecture RÉELLE (`ocrFelderAusText`,
+  `ungeleseneDateien`) → `belegEinreichen` : la mesure arrive intacte sur le
+  Beleg ; le total Multitank est retenu **sans additionner ses parts** ; le
+  fichier illisible n'ajoute ni n'enlève un centime, il ajoute une phrase.
+- **KETTE aval** (4 cas) — `belegEinreichen` → **module `notifications`** (le
+  gestionnaire est convoqué : `Tankbeleg eingereicht`, 1 seule) → `nachPhasen`
+  (la file qu'il lit) → `ocrLuecken` ; puis `belegPruefen({ocrUebernommen})` →
+  `saldenListe` : une lecture à `3,00 €` contre `7,00 €` versés **creuse le
+  compte de −4,00 €**. C'est la démonstration que l'avertissement manquant
+  était un avertissement sur de l'argent.
+
+Assertions traversant une frontière de module dans **chaque** sens ; aucun
+voisin métier simulé — seuls le stockage (`MEM`) et le mode démo.
+
+## Re-mesure en production — chunk `index-DQj3LORe.js`
+
+Chunk vérifié au `script[src]` **AVANT** le geste. Le Beleg re-lu est celui
+déposé **avant** le correctif (donc **sans** `ocrNichtGelesen`) : c'est le
+chemin **déduit** qui est prouvé ici, en vrai.
+
+```
+🔍 Prüfung — du entscheidest, welcher Betrag gilt
+Eingabe Mitarbeiter 7,00 €  =  OCR gelesen 7,00 €
+⚠️ 1 Datei(en) ohne lesbaren Betrag — Summe bitte selbst prüfen: P-T55-beleg-C-unleserlich.pdf
+📎 Beleg 1  📎 Beleg 2  📎 Beleg 3
+🎫 … S.2 — 2,00 € · … · mehrere Beträge: 1,20 € / 0,80 € / 2,00 € · ⚠ unsicher: fahrzeug
+✓ Eingabe behalten (7,00 €)   🔍 OCR übernehmen (7,00 €)   ✎ Korrigieren
+```
+
+L'avertissement **nomme le fichier** — ce que la version du Mitarbeiter ne
+faisait même pas — et il se tient **entre** le chiffre lu et le bouton qui le
+reprend. Style mesuré au `getComputedStyle` : `rgb(162,51,47)` sur
+`rgb(247,233,231)`, graisse `900` — c'est-à-dire `C.red` sur `C.redSoft`, là
+où la classe `warn` ne produisait aucun effet avant.
+
+**Voisins re-joués, inchangés :** `T4-MA-STORNO` reste `FREIGEGEBEN — BELEG
+FEHLT SEIT 3 TAGEN · 6,98 €` et **ne porte aucun avertissement** (aucun OCR →
+`ocrLuecken` se tait) ; les quatre comptes sont au repère du tick précédent
+(`daniel-hebinger −28,48 €`, `22zxqsj −0,59 €`, `T14-MA-B 0,00 €`,
+`T4-MA-STORNO 0,00 €`) ; `LOHN-GRUNDLAGE AUGUST 2026` rend
+`Summe 3 · 19:00 · 88,00 €`, identique au relevé de boot. **0 erreur console.**
+
+## Invariants rendus
+
+| invariant | état |
+|---|---|
+| **MONEY** | **TENU.** Le Beleg déposé à `7,00 €` contre `7,00 €` versés : `belegDifferenz = 0`, **aucune** `bewegung` créée, compte de `T14-MA-B` **`0,00 €` avant et après**. Les trois autres comptes immobiles. Brut d'août `88,00 €` inchangé. |
+| **STATUS** | **TENU.** `angenommen · beleg fehlt → beleg_erhalten`, une seule transition, déclenchée par le seul geste `Beleg senden`. La relance « Tankbeleg fehlt » est retirée par le dépôt (§11.1). |
+| **IDENTITY** | **TENU.** Les trois justificatifs restent attachés au même Beleg, de la même demande, du même homme, sur la même Schicht — et reviennent **octet pour octet** sous leurs trois noms distincts. |
+| **SINGLE_SOURCE** | **TENU après correctif.** `ocrLuecken` devient l'unique autorité de « ce que l'OCR n'a pas su trancher », lue par les deux écrans. Avant, la même question avait deux réponses selon l'écran : une phrase d'un côté, le silence de l'autre. |
+| **TIME / MATERIAL** | hors périmètre (aucune heure, aucun article déplacé). |
+
+## Sol rendu
+
+Les trois justificatifs restent attachés à la demande `P-K54` en production
+(enregistrés en TEST-DATA pour le nettoyage) ; le Beleg reste **`BELEG
+ERHALTEN`**, volontairement **non tranché** : la Prüfung elle-même appartient
+au TEST 58 (Belegverlust et remboursement) et au cycle de la dette. Le laisser
+ouvert conserve à l'écran la preuve vivante du n°242.
+
+> **LEÇON.** Un avertissement ne vaut rien là où il n'y a rien à décider. Ici
+> la machine disait ses trous à l'homme qui apporte les papiers, et se taisait
+> devant l'homme qui transforme ces papiers en salaire. **La question à poser
+> devant toute incertitude affichée : est-elle affichée à celui qui la subit,
+> ou à celui qui en décide ? Et si les deux écrans répondent différemment à la
+> même question, l'un des deux ment.**

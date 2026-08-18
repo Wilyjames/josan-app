@@ -522,3 +522,43 @@ gestes de décision joués **motif vide** — `✓ Annehmen & senden` → toast
 « Bearbeitungs-Notiz ist Pflicht », statut resté `EINGEREICHT` ; `✕ Ablehnen` →
 toast « Ablehnungsgrund ist Pflicht », statut resté `EINGEREICHT`. Enregistreur
 de toasts armé **avant** chaque geste, désarmé dans le même tick.
+
+## n°242 — l'incertitude de l'OCR devant celui qui decide (TEST 55, 18.08)
+
+**BEFORE** — chunk `index-Bwz-hTro.js`. Demande `P-K54` de `T14-MA-B`,
+`ANGENOMMEN · 🧾 TANKBELEG FEHLT`, `Freigegeben 7,00 €`, `Gesendet 7,00 €`.
+Compte Kraftstoff du MA `0,00 €`. Comptes voisins `daniel-hebinger −28,48 €`,
+`22zxqsj −0,59 €`, `T4-MA-STORNO 0,00 €`. Brut d'aout `Summe 3 · 19:00 · 88,00 €`.
+
+**ACTION ①** — depot de TROIS justificatifs sur la MEME demande, en DEUX gestes
+(A+B ensemble par `multiple`, puis C par `weiteren Beleg hinzufügen`), puis
+`Beleg senden` avec `Betrag 7,00`.
+
+**ACTION ②** — correctif n°242 deploye (`index-DQj3LORe.js`), puis relecture du
+MEME Beleg a l'ecran de la Prüfung.
+
+**AFTER**
+
+| mesure | avant depot | apres depot | apres correctif |
+|---|---|---|---|
+| statut de la demande | `ANGENOMMEN · TANKBELEG FEHLT` | **`BELEG ERHALTEN`** | `BELEG ERHALTEN` |
+| pieces jointes (MA) | — | `📎 1 📎 2 📎 3` | idem |
+| pieces jointes (Leitstand) | — | `📎 Beleg 1 · 2 · 3` | idem |
+| `Erkannt` (MA, 2 fichiers) | — | `7,00 € (3 Tickets)`, **aucun** `.kf-ocr.warn` | — |
+| `Erkannt` (MA, 3 fichiers) | — | `7,00 € (4 Tickets)` + `⚠️ 1 Datei(en) ohne lesbaren Betrag` | — |
+| avertissement a la **Prüfung** | — | **ABSENT** ← le defaut | `⚠️ 1 Datei(en) ohne lesbaren Betrag — Summe bitte selbst prüfen: P-T55-beleg-C-unleserlich.pdf` |
+| `mehrere Beträge` a la **Prüfung** | — | **ABSENT** ← le defaut | `1,20 € / 0,80 € / 2,00 €` |
+| couleur de `.kf-ocr.warn` | classe non definie (bleu de `.kf-ocr`) | idem | `rgb(162,51,47)` / `rgb(247,233,231)` / `900` |
+
+**EXPECTED_CHANGES** — statut → `beleg_erhalten` ; trois pieces attachees ;
+`ocrBetrag 7,00` et 4 `ocrTickets` archives ; relance « Beleg fehlt » retiree.
+
+**UNEXPECTED_CHANGES** — **aucun.** `belegDifferenz = 7,00 − 7,00 = 0` : pas de
+`bewegung`, pas de notification de difference au MA, compte `0,00 €` avant ET
+apres. Les trois autres comptes immobiles. Brut d'aout inchange. 0 erreur console.
+
+**PREUVE MATIERE** — les trois `📎` cliques un par un, trois telechargements
+descendus sur disque sous leurs noms d'origine, sha256 (16) compares aux
+fichiers semes : `44ca458f8cace63a`, `3fed57aabd2f95d9`, `1ab2969d28512854` —
+**IDENTIQUE** pour les trois. Trois fichiers distincts, pas le premier rendu
+trois fois.
