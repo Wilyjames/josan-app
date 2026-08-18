@@ -23,7 +23,7 @@ STATUS=✅ **TICK_CLOSED — la `P1` d'argent est jouée : le matériel d'un `Au
   charge** re-joués **verts en isolement** (30/30, motif au FLAKY) · console **0** · réseau **1 416×
   `200`, zéro 4xx/5xx**.
 LAST_CLOSED=**RETEST `P1` matériel d'un `Ausfallschicht`** + **défaut `n260`** · `PASS-JOUE` · `FRESH`
-NEXT_DEFECT=**n261** · LAST_COMMIT=(ce tick) · LAST_BUILD=**`index-Cn_507Rb.js`** · Version ID
+NEXT_DEFECT=**n261** · LAST_COMMIT=`40a7965` (poussé) · LAST_BUILD=**`index-Cn_507Rb.js`** · Version ID
   `8fdf1a48-4b94-4636-890e-1b1cc2d32257` · AUTH_STATE=**authentifié**, session retrouvée sur disque
   (Administrator) ; le navigateur partagé est repassé une fois par `about:blank` — pas de re-login.
 OPEN_RESERVES=inchangées (`materialOffen` l. 3238 · `DEFEKT` par le vide · `P0` paie sous compte
