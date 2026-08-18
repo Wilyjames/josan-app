@@ -14680,3 +14680,138 @@ ouvert conserve à l'écran la preuve vivante du n°242.
 > devant toute incertitude affichée : est-elle affichée à celui qui la subit,
 > ou à celui qui en décide ? Et si les deux écrans répondent différemment à la
 > même question, l'un des deux ment.**
+
+---
+
+# TEST 56 — DEMANDE SANS SCHICHT CONFIRMÉE — **OUVERT** (défaut n°243 corrigé, preuve incomplète)
+
+> Wortlaut / spec (l. 854, verbatim) : « Dépose une demande liée à une Schicht
+> **non confirmée**. Vérifie que l'application bloque, dit pourquoi, ramène à
+> l'étape manquante — et quelles Schichten sont proposées ou volontairement
+> exclues (Storniert, Ausfall). »
+
+**Statut : NON CLOS.** Trois clauses sur quatre sont re-jouées à l'écran sur le
+chunk du correctif. La quatrième — l'exclusion volontaire mesurée sur un
+Mitarbeiter qui a plusieurs Schichten — et la re-mesure du sol n'ont pas pu
+être jouées : le serveur Playwright s'est figé juste après (port ouvert,
+backend mort — trois timeouts sur trois outils différents). **Un tick technique
+n'avance pas le curseur.** La preuve manquante est inscrite en RETEST-QUEUE.
+
+## A — Le terrain, mesuré avant tout geste (chunk `index-DQj3LORe.js`)
+
+`Bestätigungen` → `WER HAT NICHT BESTÄTIGT (1)` : **T14-MA-C**, `1 offen`.
+Son plan (MITARBEITER-ANSICHT → Plan, KW 34) porte **une seule** Schicht :
+
+```
+23 So SONNTAG · T18-BAU-NACH-KRANK · 09:00-17:00 · NICHT BESTÄTIGT · 100 SI
+   · offen        ✓ Bestätigen   ✕ Ablehnen
+```
+
+Ni stornierte, ni Ausfall : exactement le cas du TEST 56.
+
+## B — Ce que l'application répondait — **DÉFAUT n°243**
+
+`Anträge → ⛽ Kraftstoff → + Neue Anfrage`, étape ① :
+
+```
+Keine anstehende Schicht gefunden — wähle Besonderheit und beschreibe die Fahrt.
+Angezeigt werden Schichten der letzten 3 Wochen und alle kommenden — außer
+Storniert und Ausfallschicht, die keine Fahrtkosten auslösen.
+```
+
+Trois fautes dans une phrase :
+
+1. **la Schicht n'est pas montrée** — donc rien à bloquer, rien à motiver ;
+2. **le motif donné est FAUX** — elle n'est ni stornierte ni Ausfall ;
+3. **la seule issue offerte est la Besonderheit** — la porte qui se passe
+   justement de confirmation. Le refus du Bloc 17 devenait une invitation à
+   le contourner.
+
+**Cause.** `useMeineSchichten` filtrait sur `!e.wirk.fuel`. `woche.js` (l. 306)
+remplace `wirk` par `NICHT_BESTAETIGT` — donc `fuel:false` — quand la
+confirmation manque : **le même faux répondait à deux questions distinctes.**
+Toute la machinerie du Bloc 17 écrite en aval (puce `⛔ nicht bestätigt`,
+blocage au clic, blocage à l'envoi, bouton `Zur Bestätigung`) ne pouvait
+**jamais** s'exécuter. **Famille (iii) — le déclencheur manquant.**
+
+**Trois portes, pas une** (balayage de famille, même commit) : la liste de
+l'étape ① ; le sélecteur « Diese Fahrt/Tankfüllung diente auch », qui ne
+demandait **rien** et ne fuyait que parce que le filtre amont vidait la liste ;
+et `senden`, qui ne vérifiait que la Schicht principale. **Et un chemin qui
+mentait** : le bouton `Zur Bestätigung — Meine Schichten` appelait le **même**
+handler que `‹ Zurück zu den Anträgen`.
+
+## C — Re-mesure en production — chunk `index-uFjM8ZXK.js`
+
+Chunk vérifié au `script[src]` **AVANT** le geste (Version ID
+`8c6b5739-daa7-4868-9ffc-135a3015f397`). Même Mitarbeiter, même Schicht, même
+état de confirmation — **seul le code a changé.**
+
+| clause du TEST | mesure |
+|---|---|
+| **bloque** | la carte `23.08.26 · SONNTAG · T18-BAU-NACH-KRANK · 09:00-17:00 · 100 SI` **apparaît**, `opacity 0.6`, `title="Erst bestätigen, dann Kraftstoff anfragen"`. Le clic **ne la sélectionne pas** : `on:false`, aucun `✓` |
+| **dit pourquoi** | puce `⛔ NICHT BESTÄTIGT` sur la carte **+** `Diese Schicht ist noch NICHT bestätigt — erst bestätigen, dann Kraftstoff anfragen.` sous la liste |
+| **ramène à l'étape manquante** | `✅ Zur Bestätigung — Meine Schichten` → onglet **Plan** actif, semaine **KW 34 · 17.08-23.08.26**, Schicht `NICHT BESTÄTIGT · offen` avec son `✓ Bestätigen`. Auparavant : la grille des Anträge, où l'on ne confirme rien |
+| **proposées / exclues** | **NON RE-JOUÉ** — mesuré seulement AVANT le correctif (voir D) |
+
+Captures : `t56-A1` (liste vide + motif faux), `t56-B1` (montrée, bloquée,
+motivée), `t56-B2` (ramenée au Plan, KW 34, sur la Schicht).
+
+## D — Proposées / volontairement exclues — mesuré AVANT le correctif
+
+Sur `T4-MA-STORNO` (chunk `index-DQj3LORe.js`), l'étape ① proposait :
+
+```
+20.08.26 DONNERSTAG P-TEST17-STORNO 07:00-15:00 · 100 SI
+30.12.26 MITTWOCH   P-TEST22-JAHRESWECHSEL
+01.01.27 FREITAG    P-TEST22-JAHRESWECHSEL
+16.02.27 DIENSTAG   T12-B
+```
+
+Le **Mi 19.08 · P-TEST17-STORNO · STORNIERT** est **absent** — exclusion
+volontaire, conforme. Le banc prouve que le correctif ne la lève pas (`⑧`,
+`⑬` : `zusagePflicht` ne pose jamais `unbestaetigt` sur un Storno ni sur un
+Ausfall). **Mais cette liste n'a pas été re-lue sur le chunk neuf** : c'est
+précisément la re-mesure du voisin que le figeage du navigateur a interrompue.
+
+## Banc `n243` — deux étages, **14/14** (rouge-avant **5/14 en échec**)
+
+`src/modules/kraftstoff/__tests__/n243-die-unbestaetigte-schicht-verschwand-lautlos.test.js`
+
+- **UNIT** `schichtWaehlbar` : « n'ouvre aucun droit » et « pas encore
+  confirmée » cessent d'être indiscernables.
+- **KETTE amont** plan réel (`planungRepository`) + porte réelle
+  (`bestaetigungRepository.list` → `setBestaetigungsTor`, `state:conf`/`conf2`)
+  + `weekEinsaetze` → la sélection. Différentiel joué au banc : la même Schicht
+  passe de `unbestaetigt` à `wirk.fuel === true` après une confirmation réelle
+  (`⑨`), et un **refus** la laisse visible (`⑩` — « es gilt immer die ZULETZT
+  getroffene Entscheidung » : la faire disparaître interdirait de revenir).
+- **KETTE aval** la sélection → `kraftstoffRepository.einreichen` : la confirmée
+  entre au magasin **avec son `schichtId`** (`⑪`), la non confirmée est proposée
+  et **n'y entre pas** (`⑫`), Storniert et Ausfall ne sont **même pas** proposés
+  (`⑬`).
+
+Aucun voisin métier simulé — seuls le stockage (`MEM`) et le mode démo.
+
+**Ce que le banc NE prouve pas** : le trajet du bouton vers le Plan. `⑭`
+n'établit que la disponibilité de l'adresse (`weekTag`, `block`, `tag`) sur
+l'Einsatz ; le trajet lui-même n'existe qu'à l'écran, et c'est à l'écran qu'il
+a été mesuré (C).
+
+## Sol
+
+**NON RE-MESURÉ ce tick** (navigateur figé). Dernier relevé connu, au boot :
+`Summe 3 · 19:00 · 88,00 €`, comptes `daniel-hebinger −28,48 €`,
+`22zxqsj −0,59 €`, `T14-MA-B 0,00 €`, `T4-MA-STORNO 0,00 €`. **Aucun geste de
+ce tick n'a créé, modifié ni supprimé une donnée métier** : toutes les mesures
+sont des lectures, et le seul clic mutant tenté (la carte non confirmée) a été
+**refusé par la règle** — c'est même ce refus qui est la preuve.
+
+> **LEÇON.** Un même `false` peut répondre à deux questions différentes. Ici,
+> « cette Schicht n'ouvre aucun droit » et « cette Schicht n'est pas encore
+> confirmée » étaient devenus un seul silence — et le silence a été relu comme
+> une absence : l'écran a inventé un motif (« außer Storniert und
+> Ausfallschicht ») pour un cas qui n'était ni l'un ni l'autre. **Quand une
+> règle refuse quelque chose, vérifier que l'objet refusé arrive jusqu'à elle :
+> une garde que rien n'atteint ne garde rien, et l'écran, faute de mieux,
+> racontera à sa place.**

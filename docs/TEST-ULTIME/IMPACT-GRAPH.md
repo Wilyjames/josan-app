@@ -184,3 +184,17 @@ Les moteurs de paie (`rateFor`, `berechneLohnMonat`, `kategorienLohn`,
 | `repository.js#belegEinreichen` | declenche | `melde({an:"dispo:kraftstoff"})` « Tankbeleg eingereicht — bitte prüfen » **et** `notificationsRepository.zurueckziehen("beleg-fehlt:"+id)` | le gestionnaire est convoque, la relance devenue sans objet se retire (§11.1) |
 | `repository.js#belegEinreichen` | ecrit | `state:tankbelegzuordnung[belegId]` depuis les Baustellen cochees | classement du justificatif par chantier |
 | `styles.js#.kf-ocr.warn` | est lu par | `MeineAnfragen` **et** `LeitstandBelege` | classe ecrite dans le JSX depuis le premier jour, absente de la feuille de style jusqu'au n°242 |
+
+## n°243 — la porte de confirmation et la liste des Schichten (TEST 56)
+
+| noeud | relation | noeud | ce que l'arete etablit |
+|---|---|---|---|
+| `lib/woche.js#weekEinsaetze` (l. 306) | ecrit | `e.wirk = NICHT_BESTAETIGT` **et** `e.unbestaetigt = true` | la porte de confirmation pose DEUX marques : l'effet (`fuel:false`) et la CAUSE (`unbestaetigt`). Sans la seconde, « pas de droit » et « pas encore confirmee » sont indiscernables |
+| `lib/woche.js#weekEinsaetze` | ne pose PAS | `unbestaetigt` sur Storniert / Ausfall | `zusagePflicht = !nd && !ausfallBezahlt && basis.zaehlt` — l'exclusion §508/509 ne peut donc pas revenir par la nouvelle regle |
+| `bestaetigung/repository.js#list` | arme | `setBestaetigungsTor({conf, conf2})` | point de passage unique de la porte ; toute lecture de `state:conf`/`state:conf2` la rafraichit |
+| `kraftstoff/logic.js#schichtWaehlbar` | lit | `e.wirk.fuel` · `e.unbestaetigt` | **NOEUD NEUF (n°243)** — la regle « quelles Schichten la Tank-Anfrage propose » sous un nom, testable sans React |
+| `kraftstoff/hooks.js#useMeineSchichten` | appelle | `schichtWaehlbar` | remplace le filtre `!e.wirk.fuel` qui confondait les deux questions |
+| `useMeineSchichten` | fournit | `bestaetigt` · `bestaetigungSt` · **`weekTag`** · **`block`** | les deux derniers sont neufs : « ramener a l'etape manquante » exige une ADRESSE, pas un id |
+| `KraftstoffAnfrage#bestaetigungFehlt` | garde | `waehleSchicht` **et** le selecteur Multi-Baustelle **et** `senden` | **trois portes**, une seule regle. La deuxieme n'avait aucune serrure : elle ne fuyait que parce que le filtre amont vidait la liste |
+| `KraftstoffAnfrage` (bouton `Zur Bestätigung`) | declenche | `onZurBestaetigung(ziel)` → `KraftstoffBereich#onZuSchichten` → `MaAntraege#zurSchicht` → `setWi` + `setSchichtZiel` + `setTab("plan")` | **chemin neuf** : il appelait auparavant `onZurueck`, le MEME handler que « Zurueck zu den Antraegen » |
+| `schichtWaehlbar` | **ne touche pas** | `legacy/App.jsx` l. 4539/6007/7106 (`e.auto && e.wirk.fuel`) | ces lecteurs repondent a l'AUTRE question — « cette Schicht produit-elle un cout de carburant ? ». Une Schicht non confirmee ne doit pas en produire : ils restent sur `wirk.fuel`, volontairement |
