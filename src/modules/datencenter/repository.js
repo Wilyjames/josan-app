@@ -17,7 +17,7 @@ import { FUELREQ_KEY } from "../kraftstoff/repository.js";
 import { FUHRPARK_KEY } from "../fuhrpark/repository.js";
 import { VERWALTUNG_KEY } from "../verwaltung/repository.js";
 import { LN_KEY } from "../ln/repository.js";
-import { DATEIEN_STATUS_KEY } from "../dateien/repository.js";
+import { dateienRepository } from "../dateien/repository.js";
 
 export const DATENCENTER_KEY = "state:datencenter";
 export const DATENCENTER_QK = ["datencenter"];
@@ -87,17 +87,23 @@ const _datencenterRepositoryRoh = {
 
   /** Cycle de vie d'une pièce (neu → in_bearbeitung → bearbeitet → archiviert).
    *  Écrit dans le MÊME sidecar que l'ancien Eingang : les statuts déjà saisis
-   *  par les profils restent valables après la fusion. */
+   *  par les profils restent valables après la fusion.
+   *
+   *  n°250 — UNE SEULE AUTORITÉ. Ce statut avait DEUX écrivains
+   *  (`dateienRepository.statusSetzen` et celui-ci), chacun recopiant le même
+   *  read-modify-write sur `state:dateien_status`. Or `seriellesRepository`
+   *  sérialise PAR CLÉ : `state:datencenter` ici, `state:dateien_status`
+   *  là-bas — deux files différentes, donc AUCUNE protection entre les deux
+   *  portes. C'est exactement la perte que la sérialisation avait été écrite
+   *  pour empêcher (« cinq enregistrements lancés ensemble n'en laissaient
+   *  qu'un »). On délègue : une seule écriture, une seule file, un seul
+   *  invalidate. */
   async bearbStatusSetzen(dokId, status, akteur = "") {
     if (!dokId || !status) return null;
-    const S = await sGet(DATEIEN_STATUS_KEY, {});
-    const neu = { ...S, [dokId]: { status, ts: new Date().toISOString(), bearbeiter: akteur } };
-    await sSet(DATEIEN_STATUS_KEY, neu);
-    try { queryClient.invalidateQueries({ queryKey: ["dateien", "status"] }); } catch { /* hors React */ }
-    return neu;
+    return (await dateienRepository.statusSetzen(dokId, status, akteur)) || null;
   },
 
-  async bearbStatusList() { return sGet(DATEIEN_STATUS_KEY, {}); },
+  async bearbStatusList() { return dateienRepository.statusList(); },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.

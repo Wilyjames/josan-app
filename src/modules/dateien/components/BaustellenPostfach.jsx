@@ -43,6 +43,7 @@ import { rechnungRepository } from "../../ln/rechnungRepository.js";
 import { ausgangNummern } from "../../ln/rechnung.js";
 import { kraftstoffRepository } from "../../kraftstoff/repository.js";
 import { usePostfachSidecars } from "../hooks.js";
+import { dateienRepository, FOTOS_QK } from "../repository.js";
 import {
   postfachBaustellen, baustelleAusKey, postfachLn, postfachKraftstoff,
   postfachMaterial, postfachEreignisse, postfachTeam, zielBaustellen,
@@ -55,6 +56,12 @@ import { offeneRueckgaben, normName as matNormName } from "../../material/logic.
 const DARF_LN   = ["master", "chefin", "teamleiter", "lnb"];
 const DARF_RECH = ["master", "chefin", "teamleiter", "lnb"];
 const DARF_TANK = ["master", "chefin", "teamleiter", "kraftstoff", "lnb"];
+// n°250 — la photo du chantier. Le propriétaire n'est PAS choisi ici : le
+// Datencenter le déclare déjà en toutes lettres pour cette catégorie
+// (`{ id: "foto", label: "Baustellen-Fotos", rollen: ["einsatzleiter"] }`), et
+// le seed du module attribue le suivi à « Einsatzleitung ». On ajoute
+// seulement les trois profils universels, comme chaque liste ci-dessus.
+const DARF_FOTO = ["master", "chefin", "teamleiter", "einsatzleiter"];
 
 function Sec({ ic, t, sub, chip, children }) {
   return (
@@ -100,15 +107,17 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
   const qc = useQueryClient();
   const lnFile = useRef(null);
   const tbFile = useRef(null);
+  const fotoFile = useRef(null);
   const canLn = DARF_LN.includes(drole);
   const canRech = DARF_RECH.includes(drole);
   const canTank = DARF_TANK.includes(drole);
+  const canFoto = DARF_FOTO.includes(drole);
   const tage = (kasten && kasten.tage) || [];
   const ersterTag = tage[0] != null ? tage[0] : 0;
   const letzterTag = tage.length ? tage[tage.length - 1] : 6;
   const isoOf = (d) => dayDate(week.monday, d).toISOString().slice(0, 10);
 
-  const [typ, setTyp] = useState(canLn ? "ln" : canRech ? "rechnung" : "tankbeleg");
+  const [typ, setTyp] = useState(canLn ? "ln" : canRech ? "rechnung" : canTank ? "tankbeleg" : "foto");
   // Wortlaut 24.07 (21) : garnir la box DEPUIS le Datencenter, sans re-téléverser.
   const [dcOffen, setDcOffen] = useState(false);
   // Cible : le LN-Manager choisit AUSSI le nom de la Baustelle et l'A-Nummer
@@ -232,17 +241,43 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
     } finally { setBusy(false); }
   };
 
-  if (!canLn && !canRech && !canTank) return null;
+  /** n°250 — la PHOTO du chantier. Elle ne suit PAS la logique des `ziele` :
+   *  le sidecar est indexé par Kasten (`${weekTag}|${bi}`) et une photo est
+   *  l'état d'UN lieu à UN moment. La recopier sur toutes les Baustellen du
+   *  Zeitraum inventerait un fait. Elle va donc au dossier ouvert, et à lui
+   *  seul — ce que le panneau annonce à l'écran. */
+  const addFoto = async (file) => {
+    if (!file) return;
+    if (!kasten) return;
+    setBusy(true);
+    try {
+      const pf = await prepFile(file, 1600);
+      const fileId = uid();
+      await saveFile(fileId, pf);
+      await dateienRepository.fotoHinzufuegen(kasten.key, {
+        fileId, name: pf.name || tt("Foto"), note: clean(note), von: akteur,
+      });
+      qc.invalidateQueries({ queryKey: FOTOS_QK });
+      setNote("");
+      toast && toast(tt("Foto hinzugefügt"));
+      onDone && onDone();
+    } catch (e) {
+      toast && toast(tt("Upload fehlgeschlagen") + (e && e.message ? `: ${e.message}` : ""), "err");
+    } finally { setBusy(false); }
+  };
+
+  if (!canLn && !canRech && !canTank && !canFoto) return null;
 
   const modi = [
     canLn && ["ln", "✅ " + tt("Leistungsnachweis")],
     canRech && ["rechnung", "🧾 " + tt("Rechnung")],
     canTank && ["tankbeleg", "⛽ " + tt("Tankbeleg")],
+    canFoto && ["foto", "📷 " + tt("Foto")],
   ].filter(Boolean);
 
   return (
     <Sec ic="➕" t="DOKUMENT HINZUFÜGEN"
-      sub="Leistungsnachweis, Rechnung oder Tankbeleg zu dieser Baustelle hinzufügen — mit Einsatzzeitraum.">
+      sub="Leistungsnachweis, Rechnung, Tankbeleg oder Foto zu dieser Baustelle hinzufügen — mit Einsatzzeitraum.">
       {/* Choix du type */}
       <div className="seg" style={{ marginBottom: 10 }}>
         {modi.map(([v, label]) => (
@@ -251,8 +286,9 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
       </div>
 
       {/* Ziel : Baustelle (Name) + A-Nummer — Wortlaut 19.07 : « avant de zuordnen
-          on choisit aussi le nom du chantier et l'A-Nummer ». */}
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-end", marginBottom: 10 }}>
+          on choisit aussi le nom du chantier et l'A-Nummer ». La photo n'a pas
+          de Zeitraum : elle va au dossier ouvert (voir addFoto). */}
+      <div style={{ display: typ === "foto" ? "none" : "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-end", marginBottom: 10 }}>
         <label className="fns" style={{ display: "flex", flexDirection: "column", gap: 2 }}>
           {tt("Baustelle (Name)")}
           <select className="inp" value={zielName} onChange={(e) => setZielName(e.target.value)} disabled={busy} style={{ minWidth: 210 }}>
@@ -270,7 +306,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
       </div>
 
       {/* Einsatzzeitraum (dates absolues — peut couvrir plusieurs Wochen) */}
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-end", marginBottom: 10 }}>
+      <div style={{ display: typ === "foto" ? "none" : "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-end", marginBottom: 10 }}>
         <label className="fns" style={{ display: "flex", flexDirection: "column", gap: 2 }}>
           {tt("Einsatzzeitraum von")}
           <input type="date" className="inp" value={von} onChange={(e) => setVon(e.target.value)} disabled={busy} />
@@ -333,6 +369,26 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
           <button className="btn-dark sm" disabled={busy} onClick={() => tbFile.current && tbFile.current.click()}>
             {busy ? tt("lädt…") : "📎 " + tt("Tankbeleg hochladen")}
           </button>
+        </div>
+      )}
+
+      {/* n°250 — la photo du chantier. Une seule cible : le dossier ouvert. */}
+      {typ === "foto" && (
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-end" }}>
+          <span className="wchip blue" style={{ alignSelf: "center" }}>🎯 {kasten ? kasten.title : ""}</span>
+          <label className="fns grow" style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 200 }}>
+            {tt("Notiz (erklärend)")}
+            <input className="inp" value={note} onChange={(e) => setNote(e.target.value)}
+              placeholder={tt("z. B. Zustand bei Ankunft, Absperrung…")} disabled={busy} />
+          </label>
+          <input ref={fotoFile} type="file" accept="image/*" style={{ display: "none" }}
+            onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; addFoto(f); }} />
+          <button className="btn-dark sm" disabled={busy} onClick={() => fotoFile.current && fotoFile.current.click()}>
+            {busy ? tt("lädt…") : "📷 " + tt("Foto hochladen")}
+          </button>
+          <span className="fns" style={{ flexBasis: "100%" }}>
+            {tt("Das Foto gehört zu DIESER Baustelle — Zeitraum und A-Nummer gelten hier nicht.")}
+          </span>
         </div>
       )}
 
@@ -458,6 +514,19 @@ export default function BaustellenPostfach(props) {
   const canLn = DARF_LN.includes(drole);
   const canRech = DARF_RECH.includes(drole);
   const canTank = DARF_TANK.includes(drole);
+  const canFoto = DARF_FOTO.includes(drole);
+
+  // n°250 — « ce qu'on ajoute, on doit pouvoir le löschen — partout où on
+  // upload » (Wortlaut 19.07, la même clause que les trois autres pièces).
+  const delFoto = async (f) => {
+    if (!kannSchreiben || !kasten || !f) return;
+    if (!await frage({ titel: tt("Dieses Foto wirklich entfernen?"), text: f.name || "" })) return;
+    try {
+      await dateienRepository.fotoLoeschen(kasten.key, f.id);
+      qc.invalidateQueries({ queryKey: FOTOS_QK });
+      toast && toast(tt("Foto entfernt"));
+    } catch (e) { toast && toast(tt("Löschen fehlgeschlagen") + (e && e.message ? `: ${e.message}` : ""), "err"); }
+  };
 
   const delLn = async () => {
     if (!kannSchreiben || !kasten) return;
@@ -673,7 +742,14 @@ export default function BaustellenPostfach(props) {
           sub="Baustellen-Fotos — Zustand, Sicherung, Lieferungen. Zum Öffnen anklicken.">
           {kFotos.length
             ? <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-                {kFotos.map((f) => <FotoThumb key={f.id} fileId={f.fileId} name={f.name} note={f.note} onOpen={setVorschau} />)}
+                {kFotos.map((f) => (
+                  <div key={f.id} style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+                    <FotoThumb fileId={f.fileId} name={f.name} note={f.note} onOpen={setVorschau} />
+                    {f.von && <div className="fns" style={{ maxWidth: 120, color: C.slate }}>👤 {f.von}</div>}
+                    {canFoto && kannSchreiben &&
+                      <button className="linkbtn" style={{ color: C.red, textAlign: "left" }}
+                        title={tt("Foto entfernen")} onClick={() => delFoto(f)}>🗑 {tt("entfernen")}</button>}
+                  </div>))}
               </div>
             : <div className="fns">{tt("Noch keine Fotos.")}</div>}
         </Sec>

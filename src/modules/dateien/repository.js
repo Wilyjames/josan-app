@@ -18,8 +18,19 @@ export const BAUSTELLENFOTOS_KEY = "state:baustellenfotos";
 export const STATUS_QK = ["dateien", "status"];
 export const FOTOS_QK = ["dateien", "fotos"];
 
-function invalidate(qk) {
-  try { queryClient.invalidateQueries({ queryKey: qk }); } catch { /* hors React */ }
+// n°250 — LES DEUX RACINES SONT ÉCRITES EN TOUTES LETTRES ICI. Le garde-fou
+// `interaktion.invalidation-clefs` LIT les sources : une clé passée par
+// variable lui est invisible, et l'écran attendrait alors les 15 s du balayage
+// aveugle sans que rien ne le dise (n°39 : « immédiatement »). Depuis que le
+// Datencenter délègue son écriture ici, ce fichier est le SEUL endroit qui
+// invalide `["dateien", …]` — donc le seul où le littéral peut vivre.
+// `STATUS_QK`/`FOTOS_QK` restent la forme lue par les hooks ; le banc n250 ⑯
+// vérifie que les deux formes ne divergent jamais.
+function invalidateStatus() {
+  try { queryClient.invalidateQueries({ queryKey: ["dateien", "status"] }); } catch { /* hors React */ }
+}
+function invalidateFotos() {
+  try { queryClient.invalidateQueries({ queryKey: ["dateien", "fotos"] }); } catch { /* hors React */ }
 }
 
 const _dateienRepositoryRoh = {
@@ -34,7 +45,7 @@ const _dateienRepositoryRoh = {
     const S = await sGet(DATEIEN_STATUS_KEY, {});
     const neu = { ...S, [dateiId]: { status, ts: new Date().toISOString(), bearbeiter } };
     await sSet(DATEIEN_STATUS_KEY, neu);
-    invalidate(STATUS_QK);
+    invalidateStatus();
     return neu;
   },
 
@@ -56,7 +67,7 @@ const _dateienRepositoryRoh = {
     }];
     const neu = { ...S, [baustelleKey]: liste };
     await sSet(BAUSTELLENFOTOS_KEY, neu);
-    invalidate(FOTOS_QK);
+    invalidateFotos();
     return neu;
   },
 
@@ -65,7 +76,7 @@ const _dateienRepositoryRoh = {
     const liste = (S[baustelleKey] || []).filter((f) => f.id !== fotoId);
     const neu = { ...S, [baustelleKey]: liste };
     await sSet(BAUSTELLENFOTOS_KEY, neu);
-    invalidate(FOTOS_QK);
+    invalidateFotos();
     return neu;
   },
 };
@@ -114,7 +125,7 @@ export async function seedeDemoDateien(weeks = []) {
       { id: "foto-demo-3", fileId: "foto-demo-3", name: "Materiallieferung", note: "Anlieferung 07:30", von: "Daniel Hebinger", ts: new Date(Date.now() - 1 * 3600000).toISOString(), demo: true },
     ];
     await sSet(BAUSTELLENFOTOS_KEY, { ...fotos, [baustelleKey]: [...(fotos[baustelleKey] || []), ...liste] });
-    invalidate(FOTOS_QK);
+    invalidateFotos();
   }
 
   // 2) Statuts de suivi : montrer les 3 états dans l'Eingang.
@@ -128,6 +139,6 @@ export async function seedeDemoDateien(weeks = []) {
     if (belegMitDatei) neu["tankbeleg:" + belegMitDatei.id] = { status: "in_bearbeitung", ts: new Date().toISOString(), bearbeiter: "Kraftstoff" };
     neu["foto:foto-demo-1"] = { status: "bearbeitet", ts: new Date().toISOString(), bearbeiter: "Einsatzleitung" };
     await sSet(DATEIEN_STATUS_KEY, neu);
-    invalidate(STATUS_QK);
+    invalidateStatus();
   }
 }
