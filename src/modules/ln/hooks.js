@@ -340,7 +340,8 @@ export function useLnManagement(data, week, wi, opts = {}) {
           box.gedeckteTage.forEach((d) => { if (b.days[d]) b.days[d].ln = "X"; });
         });
       });
-      const iso = (dd) => (dd instanceof Date ? dd.toISOString().slice(0, 10) : dd || null);
+      // n°251 — même règle qu'à la l. 283, restée inappliquée ici : LOCAL.
+      const iso = (dd) => (dd instanceof Date ? isoDay(dd) : dd || null);
       const von = iso(dayDate(week.monday, Math.min(vonD, bisD)));
       const bis = iso(dayDate(week.monday, Math.max(vonD, bisD)));
       // Box recs seulement pour les boxes ENTIÈREMENT couvertes (honnête vis-à-vis
@@ -464,7 +465,8 @@ export function useLnManagement(data, week, wi, opts = {}) {
       const pf = await prepFile(file, 1600);
       const fileId = uid();
       await saveFile(fileId, pf);
-      const iso = (dd) => (dd instanceof Date ? dd.toISOString().slice(0, 10) : dd || null);
+      // n°251 — même règle qu'à la l. 283, restée inappliquée ici : LOCAL.
+      const iso = (dd) => (dd instanceof Date ? isoDay(dd) : dd || null);
       const r = await lnManagementRepository.lnHochladen({
         key, fileId, fname: pf.name, akteur: ref.current.akteur, baustelle: box.title,
         von: iso(box.von), bis: iso(box.bis), tage,
@@ -580,7 +582,8 @@ export function useLnManagement(data, week, wi, opts = {}) {
       if (vonD == null || bisD == null) { toast && toast(tt("Bitte einen Zeitraum wählen"), "warn"); return 0; }
       const ziele = kaestenImZeitraum(week, vonD, bisD);
       if (!ziele.length) { toast && toast(tt("Keine Baustelle in diesem Zeitraum"), "warn"); return 0; }
-      const iso = (dd) => (dd instanceof Date ? dd.toISOString().slice(0, 10) : dd || null);
+      // n°251 — même règle qu'à la l. 283, restée inappliquée ici : LOCAL.
+      const iso = (dd) => (dd instanceof Date ? isoDay(dd) : dd || null);
       await lnManagementRepository.tankbelegMehrfachZuordnen({
         belegId: b.belegId, ziele: ziele.map((k) => ({ baustelleKey: k.key, baustelle: k.title })),
         note, modus: "zeitraum",
@@ -597,7 +600,8 @@ export function useLnManagement(data, week, wi, opts = {}) {
       if (!anr || !String(anr).trim()) { toast && toast(tt("Bitte eine A-Nummer wählen"), "warn"); return 0; }
       const ziele = kaestenNachAnr(week, anr, vonD, bisD);
       if (!ziele.length) { toast && toast(tt("Keine Baustelle mit dieser A-Nummer"), "warn"); return 0; }
-      const iso = (dd) => (dd instanceof Date ? dd.toISOString().slice(0, 10) : dd || null);
+      // n°251 — même règle qu'à la l. 283, restée inappliquée ici : LOCAL.
+      const iso = (dd) => (dd instanceof Date ? isoDay(dd) : dd || null);
       const hatZr = vonD != null && bisD != null;
       await lnManagementRepository.tankbelegMehrfachZuordnen({
         belegId: b.belegId, ziele: ziele.map((k) => ({ baustelleKey: k.key, baustelle: k.title })),
@@ -689,7 +693,8 @@ export function useLnManagement(data, week, wi, opts = {}) {
           (o.tage || []).forEach((d) => { if (b.days[d]) b.days[d].re = "X"; });
         });
       });
-      const iso = (dd) => (dd instanceof Date ? dd.toISOString().slice(0, 10) : dd || null);
+      // n°251 — même règle qu'à la l. 283, restée inappliquée ici : LOCAL.
+      const iso = (dd) => (dd instanceof Date ? isoDay(dd) : dd || null);
       await rechnungRepository.zeitraumZuordnen({
         keys: ziele.map((o) => o.key), nr, betrag,
         von: iso(dayDate(week.monday, Math.min(vonD, bisD))),
@@ -721,7 +726,8 @@ export function useLnManagement(data, week, wi, opts = {}) {
           (o.gedeckteTage || []).forEach((d) => { if (b.days[d]) b.days[d].re = "X"; });
         });
       });
-      const iso = (dd) => (dd instanceof Date ? dd.toISOString().slice(0, 10) : dd || null);
+      // n°251 — même règle qu'à la l. 283, restée inappliquée ici : LOCAL.
+      const iso = (dd) => (dd instanceof Date ? isoDay(dd) : dd || null);
       const hatZr = vonD != null && bisD != null;
       await rechnungRepository.zeitraumZuordnen({
         keys: ziele.map((o) => o.key), nr, betrag, anr: String(anr).trim(),

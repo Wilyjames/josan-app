@@ -183,3 +183,41 @@ Pendant le tick du n°250, la suite complète a rendu **1 échec / 508 fichiers*
 - aucun rapport avec les modules touchés par le n°250 (`dateien`, `datencenter`) — ce banc lit les cloches de tous les profils.
 
 Classé **contention**, pas défaut. Aucun blocage : `FLAKY_INVESTIGATION_REQUIRED` non déclenché (une seule divergence sur ce banc, non reproductible en isolation).
+
+## 18.08 · 10 fichiers d'un coup — 9ᵉ occurrence, et la plus large
+
+Tick RETEST P2 (après n°250) / défaut n°251. Suite complète : **12 échecs / 10 fichiers**
+sur 509 fichiers · 7877 tests. Durée du passage : **374,53 s**, dont `import` cumulé
+**4 237,65 s** — soit ~4× la charge des passages précédents (la machine portait le
+navigateur du marathon *et* le serveur Playwright).
+
+**LES MOTIFS ONT ÉTÉ LUS AVANT DE CLASSER** (leçon du n°163 : dans cette famille,
+un banc peut tomber par ASSERTION et n'avoir rien de commun avec la contention) :
+
+| motif | nb | lecture |
+|---|---|---|
+| `Test timed out in 5000ms` | **10** | signature classique de la famille |
+| `AssertionError: 100→200 hat den Aufwand ver-6.5facht: expected 6.5 to be less than 6` | 1 | `audit.last-200` ⑤ — une assertion de **performance**, donc contention-sensible **par construction** : elle mesure un RATIO de temps sur une machine chargée |
+| `AssertionError: expected [] to have a length of 1 but got +0` | 1 | `planung.test.js`, `vi.waitFor` sur `SYNC_LOG_KEY` — **exactement l'assertion déjà nommée aux occurrences 1 à 4** de cette page |
+
+**Aucune assertion métier n'a divergé.**
+
+**CONTRE-ÉPREUVE DÉCISIVE, faite ce tick** : les **10 fichiers rejoués en isolation**
+rendent **139/139 verts** — 27 tests en 1,96 s pour les trois bancs sensibles à la date
+(`n170`, `n215`, `n228`), 112 tests en 3,72 s pour les sept autres. Contre un plafond de
+5 000 ms atteint sous charge.
+
+**VÉRIFICATION STRUCTURELLE** — le correctif du n°251 ne change qu'un **formatage de
+date** (`toISOString().slice(0,10)` → `isoDay`) dans `ln/hooks.js`,
+`ln/components/LnPruefPanel.jsx` et `dateien/components/BaustellenPostfach.jsx`.
+Le seul suspect plausible était `n170-der-kalender-war-ein-heimlicher-eingang`, qui
+mesure des **échéances de calendrier** : il est vert en isolation, et il est **déjà nommé
+deux fois** dans cette page (occurrences 4 et 6-7) pour la même raison — il dépend de
+`vi.useFakeTimers()` et du registre de modules, donc du voisinage d'exécution. Aucun des
+neuf autres fichiers n'importe `lib/dates.js` par un chemin que ce correctif modifie.
+
+Le fichier neuf `n251-*.test.js` porte la suite de 508 à 509 fichiers : il **augmente**
+la contention sans rien changer au métier.
+
+Classé **contention** — `FLAKY_INVESTIGATION_REQUIRED` non déclenché : aucune divergence
+n'est restée inexpliquée, et aucun de ces bancs n'a changé d'issue en isolation.

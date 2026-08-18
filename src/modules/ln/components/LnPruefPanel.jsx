@@ -10,6 +10,10 @@
 import { useMemo } from "react";
 import { tt } from "../../../i18n.js";
 import { euro, clean } from "../../../lib/format.js";
+// n°251 — `e.dd` est une Date LOCALE à minuit (elle vient de `dayDate`).
+// `toISOString()` la bascule en UTC et retombe sur la VEILLE : le score et le
+// Mehrerlöspotenzial comparaient donc des jours décalés d'un cran.
+import { isoDay } from "../../../lib/dates.js";
 import { lnPriorisieren, mehrerloesPotenzial, lnPruefscore, LN_STUFE_WORT } from "../pruefscore.js";
 
 const STUFE_FARBE = { sauber: "gruen", kleine_abweichung: "grau",
@@ -28,7 +32,7 @@ export default function LnPruefPanel({ liste = [], alleWochen = [], stundensatz 
       .filter((e) => e.nachweisPflichtig && e.needsLn)
       .map((e) => ({
         lnId: e.key, baustelle: e.title,
-        zeitraumBis: e.dd ? new Date(e.dd).toISOString().slice(0, 10) : "",
+        zeitraumBis: e.dd ? isoDay(new Date(e.dd)) : "",
         abgelehntZaehler: e.anzahlAblehnungen || 0,
         // « partiellement facturé » : le LN manque mais la RE est posée.
         teilFakturiert: !!e.reFlag,
@@ -42,12 +46,12 @@ export default function LnPruefPanel({ liste = [], alleWochen = [], stundensatz 
     const schichten = (alleWochen || [])
       .filter((e) => e.statusLabel === "Erfolgreich" || e.zaehlt)
       .map((e) => ({ baustelle: e.title, status: "Erfolgreich",
-        datum: e.dd ? new Date(e.dd).toISOString().slice(0, 10) : "",
+        datum: e.dd ? isoDay(new Date(e.dd)) : "",
         stunden: e.stunden || 0 }));
     const lns = (alleWochen || []).filter((e) => e.lnStatus === "akzeptiert")
       .map((e) => ({ baustelle: e.title,
-        zeitraumVon: e.dd ? new Date(e.dd).toISOString().slice(0, 10) : "",
-        zeitraumBis: e.dd ? new Date(e.dd).toISOString().slice(0, 10) : "" }));
+        zeitraumVon: e.dd ? isoDay(new Date(e.dd)) : "",
+        zeitraumBis: e.dd ? isoDay(new Date(e.dd)) : "" }));
     return mehrerloesPotenzial(schichten, lns, { stundensatz }).slice(0, 6);
   }, [alleWochen, stundensatz]);
 
@@ -55,7 +59,7 @@ export default function LnPruefPanel({ liste = [], alleWochen = [], stundensatz 
   const scores = useMemo(() => (liste || [])
     .filter((e) => e.lnStatus === "eingereicht" && e.rec)
     .map((e) => ({ e, s: lnPruefscore(
-      { id: e.key, zeitraumVon: e.dd ? new Date(e.dd).toISOString().slice(0, 10) : "",
+      { id: e.key, zeitraumVon: e.dd ? isoDay(new Date(e.dd)) : "",
         baustelle: (e.rec && e.rec.baustelle) || e.title,
         anr: (e.rec && e.rec.anr) || e.anr,
         personen: (e.rec && e.rec.personen) || [],

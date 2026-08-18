@@ -249,3 +249,28 @@ Arête CORRIGÉE (autorité unique) :
 (avant le n°250 : deux écrivains parallèles sur deux files `sSeriell` distinctes — arête de perte, mesurée au banc ⑬.)
 
 Arête OUTIL (garde-fou) : `dateien/repository.js#invalidateStatus`/`#invalidateFotos` portent les littéraux `["dateien","status"]`/`["dateien","fotos"]` que `interaktion.invalidation-clefs` sait lire — la délégation avait supprimé le seul littéral visible.
+
+## 18.08 · n°251 — le jour d'Einsatz, de sa fabrication à l'argent
+
+Arête établie par le code lu ET par la mesure d'écran, pas par prudence :
+
+`lib/dates.js#dayDate` (Date LOCALE minuit)
+→ **formatage** `lib/dates.js#isoDay` *(unique autorité depuis le n°251)*
+→ producteurs :
+  · `dateien/components/BaustellenPostfach.jsx#AktionenPanel.isoOf` → état `von`/`bis` du panneau
+  · `ln/hooks.js` × 6 → `lnManagementRepository.lnHochladen`, `#tankbelegMehrfachZuordnen`, `rechnungRepository.zeitraumZuordnen`
+  · `ln/components/LnPruefPanel.jsx` × 5 → `pruefscore#lnPriorisieren`, `#mehrerloesPotenzial`, `#lnPruefscore`
+→ consommateurs :
+  · `dateien/logic.js#zielBaustellen` → **écran** : le chip `🎯 n BAUSTELLE` du Postfach
+  · `lib/geld.js#buildGeld` (via `tagStart`/`tagEnde`) → **écran** : Erlös, `unmatched`, Rentabilité
+  · `ln/management.js` (recs `von`/`bis`) → **écran** : `LEISTUNGSNACHWEISE & RECHNUNG` du Postfach
+
+**Nœud à retenir** : `isoDay` est un **point de passage unique**. Toute modification de
+`dayDate` ou `isoDay` atteint désormais le Postfach, le LN-Management, la Rechnung et
+`buildGeld` — donc l'argent. Une preuve à re-jouer ne peut pas s'arrêter au Postfach.
+
+**Arête que le compteur d'écran ne révèle PAS** (mesurée, pas supposée) :
+`🎯 n BAUSTELLE` ne vaut `0` que si le Kasten n'a qu'UN jour actif. Sur un Kasten
+multi-jours, une borne décalée d'un cran rend toujours `1` — en visant le **mauvais jour**
+(cas `P-TEST17-STORNO` : `19.08 Storniert` au lieu de `20.08` travaillé). Le chip n'est
+donc **pas** un détecteur suffisant pour cette famille ; il faut lire la DATE.

@@ -206,3 +206,27 @@ mouvement de stock dans le chemin `stornoAufgehoben → zurueckziehen`.
 | SINGLE_SOURCE | **§4.3 — TENU, l'autorite unique est enfin ATTEIGNABLE (18.08)** | la regle du Belegverlust avait deja ete ramenee a un seul exemplaire (Wortlaut 136 : `belegverlustErlaubt` delegue a `belegverlustPruefung`, qui lit la limite dans les reglages et normalise les identifiants). Le n°248 ne cree aucune seconde autorite : l'ecran appelle `belegverlustErfassen`, qui appelle cette meme fonction. **Le defaut n'etait pas une autorite en trop, c'etait l'absence de chemin vers l'autorite** — famille (iii) |
 
 | MONEY | **RETEST P2 / n°249 — TENU par immobilite a l ecran, et TENU au banc sur le cas qui bouge (18.08)** | ① **A l ecran** : les deux nachreichen ont ete joues avec **0,00 € declare** (« seulement une autre photo du meme ticket »). Resultat mesure des deux cotes ET dans le magasin : `belegBetrag 7,00 €` et `ocrBetrag 7,00 €` **immobiles**, `verbuchtDifferenz 0` inchange, **aucune** `bewegung` ecrite, compte `T14-MA-B 0,00 €`, les trois autres comptes au centime (`−28,48 / −0,59 / 0,00`), `Summe 3 · 19:00 · 88,00 € · −6,98 € · 81,02 €` et `16 OFFEN` identiques au repere. Une piece jointe de plus n invente pas un euro. ② **Le cas qui BOUGE est prouve au banc, a deux etages** (`n249` ③ et KETTE) : `belegEinreichen 4,00 €` sur `7,00 € gesendet` -> dette `−3,00 €` (Wortlaut : « si la somme du beleg … est inferieur au trajet, cette somme est ajouter a son compte et lui ai reclammer ») ; `belegErgaenzen 3,00 €` -> `korrektur +3,00 €`, solde **0,00 €**, **UNE seule** ecriture `korrektur` (le delta, jamais le montant entier), puis `belegPruefen` tranche sur 7,00 € avec `korrektur 0` : **l euro n est rendu qu une fois sur toute la chaine**. AVANT le correctif, `belegErgaenzen` changeait `belegBetrag` **sans aucun rebooking** — le MA restait debiteur d un euro qu il venait de justifier. ③ **RESERVE** : le sens « la dette diminue » n a PAS ete joue a l ecran — il faudrait un Beleg partiel sur une transaction reelle, et `belegErgaenzen` n a pas d inverse |
+
+## 18.08 · n°251 — MONEY et SINGLE_SOURCE, par le producteur cette fois
+
+**MONEY.** Le n°75 avait prouvé le consommateur (`tagStart`/`tagEnde`, `lib/geld.js`) ;
+le n°251 prouve le **producteur**. Banc `n251` ⑥/⑦, sur les vrais modules : une Rechnung
+dont le Leistungszeitraum vient de la règle (`isoDay`) **crédite 900,00 €** et laisse
+`unmatched = 0` ; avec l'ancienne borne décalée d'un jour, elle crédite **0,00 €** et
+tombe dans `unmatched = 1`. Un consommateur corrigé ne peut rien pour un producteur qui
+décale : l'invariant se tient aux DEUX bouts ou pas du tout.
+
+**Sol re-mesuré en production après déploiement, identique au centime** :
+`Summe 3 · 19:00 · 88,00 € · – · 88,00 € · −6,98 € · 81,02 €`, `16 OFFEN`.
+Aucun euro déplacé : le correctif ne réécrit **aucun** enregistrement existant — il change
+la valeur par défaut d'un formulaire et le formatage des Zeiträume **à venir**.
+
+**SINGLE_SOURCE.** Un jour de calendrier a désormais **un seul** formatage :
+`isoDay` (`lib/dates.js`). Le garde de famille du banc `n251` lit les sources de
+`ln/hooks.js`, `ln/components/LnPruefPanel.jsx` et `dateien/components/BaustellenPostfach.jsx`
+et refuse tout retour de `toISOString().slice(0,10)` sur une date-jour — la moitié qui
+avait manqué à l'audit du 23.07, lequel avait posé la règle sans la faire tenir.
+
+**Ce que l'invariant NE couvre pas encore** : la famille « HEUTE » (~25 sites), ouverte en
+`P3` dans RETEST-QUEUE. Tant qu'elle est ouverte, `SINGLE_SOURCE` sur « quel jour
+sommes-nous » reste **non prouvé** — dit ici pour ne pas le laisser sous-entendre.

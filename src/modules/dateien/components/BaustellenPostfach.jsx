@@ -16,7 +16,7 @@ import DokumentWaehler from "../../datencenter/components/DokumentWaehler.jsx";
 import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { C } from "../../../styles.js";
-import { DAYS_S, dateLabel, dayDate } from "../../../lib/dates.js";
+import { DAYS_S, dateLabel, dayDate, isoDay } from "../../../lib/dates.js";
 import { clean, uid, euro } from "../../../lib/format.js";
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { maByName } from "../../../lib/lohn.js";
@@ -115,7 +115,14 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
   const tage = (kasten && kasten.tage) || [];
   const ersterTag = tage[0] != null ? tage[0] : 0;
   const letzterTag = tage.length ? tage[tage.length - 1] : 6;
-  const isoOf = (d) => dayDate(week.monday, d).toISOString().slice(0, 10);
+  // n°251 — `toISOString()` bascule en UTC : une Date LOCALE à minuit (UTC+2 en
+  // été) retombe sur la VEILLE. Mesuré à l'écran sur T11-BAU-NACHTRAG, dont le
+  // seul Einsatztag est Mi 05.08.26 : le Zeitraum pré-rempli affichait
+  // 04.08 → 04.08 et le panneau annonçait « 🎯 0 Baustelle ». Le dossier ouvert
+  // ne se visait donc PAS lui-même, et un LN/Rechnung/Tankbeleg déposé sans
+  // corriger les dates à la main ne se rattachait à rien. `isoDay` formate en
+  // LOCAL — c'est la règle écrite par l'audit du 23.07 (ln/hooks.js l. 283).
+  const isoOf = (d) => isoDay(dayDate(week.monday, d));
 
   const [typ, setTyp] = useState(canLn ? "ln" : canRech ? "rechnung" : canTank ? "tankbeleg" : "foto");
   // Wortlaut 24.07 (21) : garnir la box DEPUIS le Datencenter, sans re-téléverser.

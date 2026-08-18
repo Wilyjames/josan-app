@@ -16054,3 +16054,116 @@ Prüfung : `🚧 P-TEST17-STORNO · **2/4** · 🧾 RECHNUNGEN: FEHLT · ⛽ TAN
 
 Banc `n250` **16/16** à deux étages, rouge-avant **1/15** (la course — les autres cas passaient déjà, la commande n'a jamais été cassée : c'est l'ABSENCE D'APPELANT qui l'était, et cette preuve-là vit dans la mesure d'écran ci-dessus). Suite complète **508 fichiers / 7865 tests, 0 échec**.
 Captures `n250-A1` (les FOTOS sans porte), `n250-B1` (la porte et la photo), `n250-B2` (2/4 et le témoin), `n250-A2` (le reproche revenu).
+
+---
+
+## RETEST P2 (après n°250) — et le défaut n°251 : LE ZEITRAUM COMMENÇAIT UN JOUR TROP TÔT
+
+**Tick du 18.08 ~10:2x–11:1x.** Mode RETEST (la file portait une ligne `OPEN`).
+Chunk de départ `index-CeQROZBm.js`, relu au `script[src]` avant chaque geste.
+
+### (a) Le cycle de vie du Datencenter sous son NOUVEL écrivain — PASS-JOUE
+
+Le n°250 a fait déléguer `datencenterRepository.bearbStatusSetzen` à
+`dateienRepository.statusSetzen` (une autorité, une file). Toute la vitrine du cycle
+de vie passe donc par une route neuve. Différentiel **A → B → A'** :
+
+| | KPI `NEU · IN BEARB. · BEARBEITET · ARCHIVIERT` | `Nur unerledigte` | total |
+|---|---|---|---|
+| **A** | `3 · 1 · 1 · 0` | `(4)` | `DATENCENTER (5)` |
+| **B** (`P-TEST33-LN.png` → `📦 Archiviert`) | `2 · 1 · 1 · 1` | `(3)` | `(5)` |
+| **A'** (retour `● Neu`) | `3 · 1 · 1 · 0` | `(4)` | `(5)` |
+
+Les cinq `<select>` reviennent à `neu · in_bearbeitung · neu · neu · bearbeitet`, et les
+catégories ne bougent pas (`📄 2 · ⛽ 1 · 📎 1 · 🩺 1`).
+
+**La preuve qui compte n'est pas l'écran qui bouge, c'est le magasin qui garde.**
+Entre B et A' la page a été **entièrement rechargée** : la ligne rendait toujours
+`archiviert`. La délégation écrit donc bien dans `state:dateien_status` — ce n'était pas
+un état React qui s'affichait tout seul. **Papierkorb** (`wendeOverlayAn`) : `DATENCENTER (0)`,
+KPI tout à zéro, « Noch keine Dokumente vorhanden. » — vide **parce que rien n'a été
+supprimé**, pas parce qu'il casse ; le `LÖSCH-PROTOKOLL (14)` en dessous reste lisible.
+
+### (b) Les trois autres portes — DÉFAUT n°251, famille (i)
+
+**MESURÉ AVANT TOUT GESTE.** Dossier `T11-BAU-NACHTRAG`, dont le tableau
+`LEISTUNGSNACHWEISE & RECHNUNG` ne porte qu'**UN** Einsatztag : `Mi 05.08.26`.
+Le panneau `➕ DOKUMENT HINZUFÜGEN` ouvrait sur :
+
+`Einsatzzeitraum von 2026-08-04 · bis 2026-08-04` → **`🎯 0 BAUSTELLE`**
+
+*(valeurs lues sur `input.value`, jamais sur l'`innerText` — leçon des pièges de l'app :
+le libellé affichait « — alle Baustellen — » alors que le `select` valait
+`T11-BAU-NACHTRAG`.)*
+
+**Le dossier ouvert ne se visait pas LUI-MÊME.** Les trois portes (LN, Rechnung,
+Tankbeleg) s'ouvrent sur cet état : un dépôt sans rectification manuelle des dates ne se
+rattachait à rien. **Différentiel immédiat, à la main** : `05.08 → 05.08` rendait
+**`🎯 1 BAUSTELLE`**. La borne, pas la pièce.
+
+**LA CAUSE.** `isoOf = (d) => dayDate(week.monday, d).toISOString().slice(0, 10)`.
+`dayDate` rend une Date **locale à minuit** ; `toISOString()` la bascule en UTC et, à
+UTC+2, retombe sur la **veille**.
+
+**CE QUI FAIT DE CE DÉFAUT AUTRE CHOSE QU'UN BOGUE DE DATE : LA RÈGLE ÉTAIT DÉJÀ ÉCRITE.**
+`ln/hooks.js` l. 283, audit du **23.07** : « *toISOString() bascule en UTC — une date locale
+à minuit (UTC+2) retombait sur la VEILLE : le dernier jour du Leistungszeitraum était
+exclu. isoDay (lib/dates) formate en LOCAL.* » Cette règle avait été appliquée à **TROIS**
+appels (l. 286, 426, 445) et laissée sur **DOUZE** autres : six dans ce même fichier, cinq
+dans `LnPruefPanel.jsx`, un dans `BaustellenPostfach.jsx`. Le rouge-avant du banc le
+chiffre exactement : `6 + 5 + 1`, et `isoDay` employé **3** fois au lieu de 9.
+
+**ET LE MÊME ARGENT AVAIT DÉJÀ ÉTÉ PERDU UNE FOIS.** Le **n°75** (« le fuseau horaire
+avalait la facture » — 1 800 € encaissés, `0 MIT ERLÖS`) a corrigé le **CONSOMMATEUR** :
+`tagStart`/`tagEnde` comparent en jours locaux. Son commentaire dit « *le formulaire
+pré-remplit justement von = bis = le jour de l'Einsatz* ». **Il ne le pré-remplissait pas :
+il pré-remplissait la veille.** Le n°75 a réparé le bout qui lit, le n°251 le bout qui
+écrit — et `ln/hooks.js` l. 692/724 (`rechnungRepository.zeitraumZuordnen`, un nœud
+nommé par la ligne de file elle-même) écrivait ce Zeitraum décalé.
+
+**LE PIÈGE QUE LE COMPTEUR NE MONTRE PAS.** Sur `P-TEST17-STORNO` (deux jours :
+`Mi 19.08 Storniert`, `Do 20.08` travaillé), le panneau annonçait `🎯 1 BAUSTELLE`
+**avant comme après**. Le défaut y était pourtant : la borne visait le **19.08**, le jour
+**annulé**, au lieu du **20.08** dont le dossier porte le nom. **Un compteur à 1 ne prouve
+pas la bonne cible** — seul un Kasten d'UN SEUL jour fait tomber le compteur à 0 et rend
+le défaut visible. C'est pourquoi il a survécu aux TEST 22/33/53.
+
+### La correction, et ce qu'elle ne fait pas
+
+Douze sites ramenés à `isoDay` (`lib/dates.js`), qui existait déjà et **était déjà la forme
+employée trois fois dans le fichier même** — la valeur attendue ne vient donc pas de
+l'implémentation mesurée, mais de la convention écrite de la maison.
+
+**DÉCISION — la famille « HEUTE » reste dehors, et on dit pourquoi.** ~25 autres
+`new Date().toISOString().slice(0,10)` existent, employés comme *date du jour*
+(Unterkunft, Fuhrpark, Lohn, Fahrgemeinschaft, Verlauf…). Ce n'est **pas le même fait** :
+là il s'agit d'un jour d'Einsatz, ici d'« aujourd'hui », et le décalage n'y mord qu'entre
+22:00 et minuit. Les corriger d'un bloc ferait un commit sur huit modules sans une preuve
+d'écran par module. **Ligne `P3` ouverte dans RETEST-QUEUE** — pas un oubli, un report nommé.
+Restent volontairement intacts : `Date.UTC(…)` (`durchfuehrung` l. 67), l'arithmétique
+tout-UTC (`einsatzsteuerung` l. 1709) et le garde `T12:00:00` (`verwaltung` l. 494), qui
+sont **corrects** — le balayage a distingué le motif de la simple ressemblance textuelle.
+
+### Preuve en production après déploiement
+
+Chunk **`index-Cs6x6Yyt.js`**, Version ID `08395853-1284-4b96-9ab6-8019fa96b24d`, relu au
+`script[src]` :
+
+- `T11-BAU-NACHTRAG` → `2026-08-05 → 2026-08-05`, **`🎯 1 BAUSTELLE`** *(le cas exact qui échouait)* ;
+- `P-TEST17-STORNO` → **`2026-08-20`** (le jour travaillé), plus `19.08` (le jour `Storniert`) ;
+- les **trois** modes `✅ Leistungsnachweis` / `🧾 Rechnung` / `⛽ Tankbeleg` ciblent `🎯 1 BAUSTELLE`, et `🗑 LN entfernen` répond *(le voisin qui passait avant passe toujours)* ;
+- Datencenter sur le chunk neuf : `DATENCENTER (5)`, `3 · 1 · 1 · 0`, `Nur unerledigte (4)`, `◔ 2 unvollständig`, cinq lignes identiques à A ;
+- **0 erreur console** ; **638 requêtes `/rest/v1/`, toutes `200`**, aucun 4xx/5xx ;
+- **sol identique au centime** : `Summe 3 · 19:00 · 88,00 € · – · 88,00 € · −6,98 € · 81,02 €`, `MONATSABSCHLUSS — August 2026 · 16 OFFEN`.
+
+**Aucun objet `P-*` créé** : tout le tick s'est joué sur des bornes et un `<select>`, tous
+rendus à leur valeur d'origine.
+
+Banc `n251` **12/12** à deux étages — UNIT (`lib/dates`), KETTE dans les **deux sens**
+(`dateien/logic#zielBaustellen` en amont, `lib/geld#buildGeld` en aval : 900 € crédités
+avec la bonne borne, `0` et une facture `unmatched` avec l'ancienne) — plus un garde de
+famille qui lit les sources. **Rouge-avant : 4 échecs** (`6 + 5 + 1` occurrences, `isoDay`
+à `3` au lieu de `9`). Suite complète **509 fichiers / 7877 tests, 0 échec** au re-run
+(1er passage : 12 échecs / 10 fichiers, **tous verts en isolation — 139 tests** ; 9ᵉ
+occurrence de la famille de contention, motifs lus un par un, voir FLAKY).
+Captures `p2-n250-B1` (la persistance après reload), `n251-B1` (le Zeitraum et la cible).
