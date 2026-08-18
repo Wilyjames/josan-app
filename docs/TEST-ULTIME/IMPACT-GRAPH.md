@@ -558,3 +558,22 @@ une en production**, pas déduites :
   correctif — son filtre ne contient ni `Ausgabe in Prüfung` ni `bei Mitarbeiter`.
 - `postfachMaterial` → volet `MATERIAL` du Postfach : **toujours non vu rempli**
   (ligne `P2` ouverte) — c'est le prochain curseur.
+
+### n°259 (18.08) — le jour du plan atteint le dossier du chantier
+
+- `b.days[tag].status` (fait : le jour a-t-il lieu) → `lib/woche.js#niemandVorOrt`
+  → `material/logic.js#keinMaterialAusgang` → **cinq** lecteurs désormais :
+  Wochenbilanz § 06 (`App.jsx` l. 4545), `stornoMaterial` (l. 1108), pré-saisie
+  d'Ausgabe (Bloc 23), liste de pénurie (l. 1043) et — arête NEUVE —
+  `dateien/logic.js#postfachMaterial` → volet `MATERIAL` du Postfach
+  (`BaustellenPostfach.jsx` l. 724-733).
+- `postfachMaterial` → volet `MATERIAL` : **vu rempli** le 18.08, sur deux
+  dossiers, colonne par colonne. L'arête « toujours non vu rempli » est fermée.
+- `postfachMaterial` ↔ `materialPlanStatus` : sur un jour NON annulé, le volet
+  et l'Einsatztabelle citent la même valeur (mesuré : `im Lager`/`Lager`).
+- **Arête connue et NON suivie ce tick** (ligne `P1` de la file) :
+  `b.days[tag].status` → `projekte/logic.js` l. 175 → Ist du projet → candidat
+  **Nachtrag facturable** → PDF client. Le test y est plus étroit
+  (`=== "Storniert"`) que la règle de la maison : de l'argent en dépend.
+- **Arête à établir** : `postfachBaustellen` (l. 113-123) décide quels Kästen
+  ont un dossier ; deux Kästen porteurs de matériel n'en ont aucun (ligne `P2`).

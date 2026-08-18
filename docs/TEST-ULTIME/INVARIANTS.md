@@ -465,3 +465,18 @@ re-mesure, après rechargement complet, sur des écrans indépendants.
 - **MONEY / TIME / IDENTITY** — non touches par ce tick (aucune ecriture hors du
   magasin materiel ; l'operateur des deux mouvements est `wilfried_r@yahoo.fr`,
   ecrit par le produit).
+
+### Tick n°259 (18.08 22:33→23:00)
+
+- **STATUS** — invariant SERVI par ce tick : « le même objet ne peut pas être
+  actif ici et annulé là sans transition tracée ». Le 19.08.26 était `Storniert`
+  au volet LN et aux Ereignisse, et ordinairement planifié au volet Material du
+  MÊME dossier. Les trois volets disent désormais le même mot du même jour.
+- **MATERIAL** — `stock0 + entrées − sorties + retours` intact : le tick n'a
+  produit **aucun** mouvement QR. Le semis `P-*` était une position de PLAN
+  (`b.mat`), effacée par la croix de sa propre ligne ; témoins de stock relus
+  après restauration : `T12-A` et `T12-C` inchangés, `📦 3 Positionen`.
+- **MONEY / TIME / IDENTITY** — non touchés (aucune écriture hors du plan
+  matériel de deux Kästen de test, rendue dans le même tick). Une arête vers
+  l'argent a été **nommée sans être touchée** : `projekte/logic.js` l. 175
+  (ligne `P1` de la file).

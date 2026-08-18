@@ -1564,3 +1564,127 @@ Captures : `local/n258-w4-A-kw07-t12c-bei-mitarbeiter.jpeg`,
 `n258-w4-A2-verlauf-fehlgeschlagen-abgelehnt.jpeg`,
 `n258-w4-B-gegenprobe-ausgabe-in-pruefung.jpeg`,
 `n258-w4-A2prime-bestand-radar-zurueck.jpeg`.
+
+---
+
+## n°259 — LE DOSSIER DU CHANTIER TAISAIT L'ANNULATION DU JOUR
+
+**Tick du 18.08 22:33→23:00 (worker 4, superviseur `pid 17552` — un seul).**
+Curseur d'origine : ligne `P2` « le volet Material du Baustellen-Postfach n'a pas
+pu être VU rempli ». Le volet a été vu rempli **puis** il a livré un défaut.
+
+### ① LE VOLET, VU REMPLI (chunk `index-D7w4t--a.js`, relu au `script[src]` avant tout geste)
+
+`Baustellen-Postfach ▸ P-TEST17-STORNO · 20.08.26` (clé `17.08-23.08.26|2`) :
+
+    📦 MATERIAL  1
+    TAG           MATERIAL            MENGE  STATUS             STANDORT
+    Mi 19.08.26   P-TEST17-MATERIAL   3      nicht im Bestand   —
+
+La mesure du tick précédent (« MATERIAL 0 · Kein Material geplant ») portait sur
+le dossier affiché **par défaut** à l'ouverture de l'écran — `T11-BAU-NACHTRAG ·
+05.08.26`, qui n'a effectivement aucun matériel (relu ce tick : `MATERIAL 0`).
+Le volet n'a jamais été vide pour ce dossier-ci.
+
+**Charnière prouvée aux deux bouts, même position :** `Material ▸ Woche
+(bearbeiten) ▸ KW 34`, Kasten `02 P-TEST17-STORNO`, **valeurs de champ** —
+`<select>` jour `value="2"` → `Mi`, date `19.08.26`, `input Material =
+"P-TEST17-MATERIAL"`, `input Mg. = "3"`, `<select>` statut `value=""` (aucune
+surcharge manuelle), option zéro `Automatisch: nicht im Bestand`, mention
+`QR · nicht im Bestand`. Amont et aval citent **le même mot de la même position**.
+
+### ② LE DÉFAUT — trois volets du MÊME dossier, deux vérités
+
+Dans ce même écran, sans changer de dossier :
+
+| volet | ce qu'il dit du **19.08.26** |
+|---|---|
+| LEISTUNGSNACHWEISE & RECHNUNG | `Mi 19.08.26 · — · **Storniert** · — · — · — · —` |
+| EREIGNISSE | `⚠ **Storniert** · 19.08.26` |
+| MATERIAL (avant correctif) | `Mi 19.08.26 · P-TEST17-MATERIAL · 3 · nicht im Bestand · —` |
+
+Le dossier annonce l'annulation deux fois et présente le matériel de ce jour
+comme ordinairement planifié. **Wortlaut n°116 (06.08)** : « lorsque un schicht
+est storniert ou manuellement gelöscht..tout ce qui concerne le schicht doit etre
+storniert ou geloscht dans toute l application ». La règle porte son nom métier
+dans la maison — `niemandVorOrt` (woche.js l. 487), à qui `keinMaterialAusgang`
+délègue — et **quatre** lecteurs l'appliquaient déjà : Wochenbilanz § 06
+(App.jsx l. 4545), `stornoMaterial` (l. 1108), la pré-saisie d'Ausgabe (Bloc 23),
+la liste de pénurie (l. 1043). `postfachMaterial` ne lisait pas le jour **du
+tout** : famille **(ii)**, une valeur que personne ne lit ici.
+
+### ③ CE QUI A ÉTÉ ÉCRIT — et ce qui a été refusé
+
+Le jour parle par-dessus la dérivation QR, avec **le mot brut du plan**
+(`Storniert`, `Ausfallschicht bezahlt`…), exactement comme le volet LN voisin :
+aucun mot neuf, donc **aucune traduction inventée** (i18n intact).
+La ligne **RESTE** : un dossier ne perd pas de données, et « Kein Material
+geplant » ne saurait pas dire s'il n'y avait rien ou si tout est annulé — c'est
+déjà la réserve écrite au TEST 24. `standort` garde sa dérivation (où le
+matériel se trouve, c'est ce qu'il faut pour le rentrer).
+
+**DÉCISION — le second cas de la famille n'a PAS été corrigé dans ce commit.**
+`projekte/logic.js` l. 175 écarte le matériel d'un jour `Storniert` mais **pas**
+celui d'un `Ausfallschicht` (test `tagStatus === "Storniert"` là où la maison
+dit `keinMaterialAusgang`). **MOTIF** : cette ligne-là touche l'**Ist du projet**
+et le **candidat Nachtrag facturable au client** — de l'argent ; un changement
+de chiffre exige sa propre mesure d'écran, que ce tick ne pouvait plus porter.
+Elle part en `RETEST P1` avec son emplacement exact, pas en correction aveugle.
+
+### ④ A → B → A' SUR LE CHUNK NEUF `index-CUBvK4ZI.js`
+
+Version ID `bfcfa3a4-e317-4eae-bcf3-6f0ceb97b15d`, `script[src]` relu **avant**
+tout geste (le premier chargement servait encore `index-D7w4t--a.js` : c'est le
+Service Worker ; le rechargement suivant a livré le neuf — vérifié, pas supposé).
+
+**B — le cas qui échouait** · `P-TEST17-STORNO · 20.08.26` :
+
+    Mi 19.08.26   P-TEST17-MATERIAL   3   **Storniert**   —      ← était « nicht im Bestand »
+
+et les deux volets voisins, inchangés, disent le même mot du même jour.
+
+**C — contre-épreuve dans le même geste : le correctif ne ferme pas ce qui est
+ouvert.** Semis `P-*` sur un jour **non annulé** : `Material ▸ KW 07 ▸ Kasten 02
+T12-B`, `+ Material` → `P-TEST40-Kegel`, `Mg. 2`, jour `Di 16.02.27`
+(`📦 3 → 4 Positionen`), statut dérivé `Automatisch: im Lager`, placeholder de
+Standort `Lager`. Le dossier `T12-B · 16.02.27` répond :
+
+    Di 16.02.27   P-TEST40-Kegel   2   im Lager   Lager
+
+— cinq colonnes, **même valeur qu'à l'Einsatztabelle**, et le volet LN du même
+dossier confirme que ce jour n'a **aucun** statut (`Di 16.02.27 · — · — · …`).
+La dérivation QR est donc intacte : seul un jour annulé change de mot.
+
+**A' — sol rendu** : la ligne semée effacée par la croix `×` de sa propre ligne
+(cible relue avant le clic : `T12-B [Material="P-TEST40-Kegel" Mg.="2"]`) →
+`📦 4 → 3 Positionen`, `T12-B · Kein Material erfasst`, dossier `T12-B` de
+nouveau `MATERIAL 0 · Kein Material geplant`. **Témoins immobiles** : `T12-A`
+(deux lignes, `im Lager` / `nicht im Bestand`), `T12-C` (`P-TEST40-Kegel · 3 ·
+Alex Nguefack · bei Mitarbeiter`).
+
+### ⑤ VERDICTS TECHNIQUES
+
+- banc `n259` **11/11** à deux étages · **rouge-avant 8/11 en échec** (les 3 qui
+  passent avant sont les contre-épreuves — elles doivent passer des deux côtés) ;
+- `eslint` sur les deux fichiers touchés : **exit 0**, aucune remarque ;
+- suite complète **au calme** (aucun geste navigateur pendant) :
+  **517 fichiers / 7 987 tests, 0 échec, 80 s** ;
+- build `✓ built in 2.51s`, SW étampé `CUBvK4ZI` ; déploiement 30 fichiers,
+  domaines `josan-cockpit.de` + `www` ;
+- console **0 erreur** ; réseau **816 requêtes, 816× `200`, zéro 4xx/5xx**
+  (toutes sur `/rest/v1/`) — `local/n259-reseau.txt`.
+
+### ⑥ CE QUE LE TICK A MESURÉ SANS LE CORRIGER
+
+`Material ▸ KW 07` porte quatre Kästen ; **deux** portent du matériel
+(`T12-A` bi=0, `T12-C` bi=2) et **aucun des deux n'a de dossier** dans le
+Postfach — la liste n'offre que `15.02-21.02.27|1` (T12-B) et `|3`
+(T12-D-APRES), les deux SANS matériel. `postfachBaustellen` (logic.js l. 116)
+n'ouvre un dossier que si un jour non storniert porte `uhrzeit|kunde|anr`. Le
+matériel de T12-C — `3 · bei Mitarbeiter · Alex Nguefack`, six pièces dehors —
+n'est donc atteignable par aucun dossier. Mesuré, non tranché : ligne `P2`.
+
+Captures : `local/postfach-material-A-p-test17-rempli.png`,
+`local/postfach-material-B-t12b-im-lager.png`,
+`local/n259-B-dossier-dit-storniert.png`,
+`local/n259-C-contre-epreuve-t12b-im-lager.png`.

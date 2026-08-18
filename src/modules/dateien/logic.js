@@ -22,7 +22,7 @@ import { clean } from "../../lib/format.js";
 import { herkunftText } from "../../lib/herkunft.js";
 import { dayDate } from "../../lib/dates.js";
 import { kraftstoffProBaustelle } from "../kraftstoff/logic.js";
-import { materialPlanStatus } from "../material/logic.js";
+import { materialPlanStatus, keinMaterialAusgang } from "../material/logic.js";
 
 const normTitle = (s) => clean(s).toLowerCase().replace(/\s+/g, " ");
 
@@ -212,15 +212,38 @@ export function postfachMaterial(week, bi, { inventar = [], bewegungen = [], rue
   return mat
     .filter((m) => m && (clean(m.name) || clean(m.menge) || clean(m.status)))
     .map((m) => {
+      const tag = +m.tag || 0;
+      // n°259 (18.08) — LE DOSSIER TAISAIT L'ANNULATION DU JOUR.
+      //
+      // Wortlaut n°116 (06.08) : « lorsque un schicht est storniert ou
+      // manuellement gelöscht..tout ce qui concerne le schicht doit etre
+      // storniert ou geloscht dans toute l application ». La maison a écrit
+      // la règle sous son nom métier — `keinMaterialAusgang(dayStatus)`
+      // (`niemandVorOrt` : personne sur le chantier, donc rien ne sort du
+      // Lager) — et QUATRE lecteurs l'appliquaient déjà : la Wochenbilanz
+      // « Material im Einsatz », `stornoMaterial`, la pré-saisie d'Ausgabe
+      // et la liste de pénurie. Ce volet-ci, le cinquième, ne lisait pas
+      // le jour du tout : il affichait la position comme un matériel
+      // ordinairement planifié, alors que le volet LN du MÊME dossier écrit
+      // « Storniert » sur ce jour et que les Ereignisse l'annoncent.
+      // Famille (ii) — une valeur que personne ne lit ici.
+      //
+      // On ne cache pas la ligne (un dossier ne perd pas de données) : le
+      // jour parle par-dessus la dérivation QR, exactement comme le volet
+      // voisin, avec le mot brut du plan (« Storniert », « Ausfallschicht »…)
+      // — donc sans inventer ni statut ni traduction.
+      const dayStatus = clean((b.days && b.days[tag] && b.days[tag].status) || "");
+      const ohneAusgang = keinMaterialAusgang(dayStatus);
       // une ligne sans nom n'a pas de statut à dériver — elle n'est encore
       // rien ; lui coller « nicht im Bestand » serait un faux.
       const auto = clean(m.name) && (inventar || []).length
         ? materialPlanStatus(m, titel, inventar, bewegungen, rueckgaben) : null;
       return {
-        d: +m.tag || 0, dd: dayDate(week.monday, +m.tag || 0),
+        d: tag, dd: dayDate(week.monday, tag),
         // JOSAN-P1-027 : l'unite accompagne la Menge partout — ici aussi.
         name: m.name || "", menge: m.menge || "", einheit: clean(m.einheit) || "",
-        status: m.status || (auto ? auto.status : ""),
+        dayStatus, ohneAusgang,
+        status: ohneAusgang ? dayStatus : (m.status || (auto ? auto.status : "")),
         standort: m.standort || (auto ? auto.standort : ""),
       };
     })
