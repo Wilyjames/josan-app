@@ -31,7 +31,7 @@ import { frage } from "../../../lib/frage.js";
 import { baustellenAdresse } from "../../../lib/baustellen-adresse.js";
 import { belegungAm, auslastungAm, kostenJeKopf, zahlungsStand,
   unterkunftStatus, UNTERKUNFT_STATUS, UNTERKUNFT_TYPEN, kapazitaetsBilanz,
-  belegungsAnzeige, monatsKostenAm } from "../logic.js";
+  belegungsAnzeige, monatsKostenAm, vertragsZeitraum } from "../logic.js";
 
 const FORM_LEER = { name: "", typ: "", adresse: "", baustelle: "", entfernungKm: "", plaetze: "",
   kostenMonat: "", vertragsBeginn: "", vertragsEnde: "", kontakt: "", eigentuemer: "", notiz: "" };
@@ -233,6 +233,12 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
           // n°99 : la SEULE source de la façon de dire une occupation.
           const anzeige = belegungsAnzeige(u, zuordnungen, heute(), belegt.length);
           const miete = monatsKostenAm(u, vertraege, heute());
+          // n°253 : la puce « 📄 Vertrag » recopiait les champs de la FICHE
+          // pendant que le loyer juste au-dessus venait du CONTRAT. Mesuré à
+          // l'écran : « 1,00 €/MONAT » sur la même carte que « 📄 Vertrag
+          // 2027-02-01 → 2027-03-31 ». Une carte qui affiche le prix d'un
+          // engagement et la période d'un autre ne se lit pas : elle trompe.
+          const zeitraum = vertragsZeitraum(u, vertraege, heute());
           return (
             <div key={u.id} className="uk-karte">
               <div className="uk-kopf">
@@ -263,7 +269,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                 {u.adresse && <span>📍 {u.adresse}</span>}
                 {u.baustelle && <span>🏗 {u.baustelle}</span>}
                 {u.entfernungKm ? <span>🌍 {u.entfernungKm} km</span> : null}
-                {(u.vertragsBeginn || u.vertragsEnde) && <span>📄 {tt("Vertrag")} {u.vertragsBeginn || "…"} → {u.vertragsEnde || tt("offen")}</span>}
+                {(zeitraum.von || zeitraum.bis) && <span>📄 {tt("Vertrag")} {zeitraum.von || "…"} → {zeitraum.bis || tt("offen")}</span>}
                 {u.plaetze > 0 ? <span>🛏 {bilanz.frei} {tt("Plätze frei")}</span> : null}
                 {u.kontakt && <span>☎ {u.kontakt}</span>}
                 {u.eigentuemer && <span>👤 {u.eigentuemer}</span>}

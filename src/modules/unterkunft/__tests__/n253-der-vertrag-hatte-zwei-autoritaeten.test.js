@@ -36,7 +36,7 @@
 //  n°100, jamais recopiés de l'implémentation.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { vertragsEndeAm, monatsKostenAm, monateVon, zahlungsStand,
+import { vertragsEndeAm, vertragsZeitraum, monatsKostenAm, monateVon, zahlungsStand,
   unterkunftImpakt, verschwendung } from "../logic.js";
 // KETTE — le vrai module voisin, celui vers qui les loyers montent
 // (« die Mieten steigen automatisch zu den Kosten des Statistikers auf »).
@@ -78,6 +78,20 @@ describe("n°253 · UNIT — le terme du contrat a UNE autorité", () => {
   it("④ un contrat BEENDET ne dicte plus le terme — la fiche reprend la parole", () => {
     const fini = [{ ...VERTRAG[0], status: "Beendet" }];
     expect(vertragsEndeAm(HAUS, fini, HEUTE)).toEqual({ ende: "2027-03-31", quelle: "fiche" });
+  });
+
+  it("④bis la PÉRIODE affichée est celle du contrat, pas celle de la fiche", () => {
+    // Le re-jeu en production a montré que corriger les calculs ne suffit
+    // pas : la puce « 📄 Vertrag » de la carte recopiait encore la fiche,
+    // sous un loyer venu du contrat. Une carte qui affiche le prix d'un
+    // engagement et la période d'un autre trompe son lecteur.
+    expect(vertragsZeitraum(HAUS, VERTRAG, HEUTE))
+      .toEqual({ von: "2026-08-01", bis: "2026-09-30", quelle: "vertrag" });
+    expect(vertragsZeitraum(HAUS, [], HEUTE),
+      "sans contrat : la fiche, inchangée")
+      .toEqual({ von: "2027-02-01", bis: "2027-03-31", quelle: "fiche" });
+    // …et « bis » vide reste « offen » côté affichage aussi.
+    expect(vertragsZeitraum(HAUS, [{ ...VERTRAG[0], bis: "" }], HEUTE).bis).toBe(null);
   });
 
   it("⑤ deux contrats : celui qui COUVRE le jour l'emporte", () => {

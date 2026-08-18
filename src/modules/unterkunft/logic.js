@@ -144,16 +144,23 @@ export function maUnterkunftAm(unterkuenfte, maIdOderName, datum) {
 // ============================================================
 /** L'autorité UNIQUE du terme : d'où sort la fin d'engagement, et laquelle.
  *  `quelle: "vertrag"` quand la collection répond, `"fiche"` pour le repli. */
-export function vertragsEndeAm(u, vertraege = null, datum = new Date()) {
+export function vertragsZeitraum(u, vertraege = null, datum = new Date()) {
   const eigene = (vertraege || []).filter((v) => v && v.unterkunftId === (u && u.id)
     && clean(v.status) !== "Beendet");
   if (eigene.length) {
     // celui qui couvre le jour ; sinon l'engagement le plus récent.
     const v = vertragAktivAm(eigene, u && u.id, datum)
       || eigene.sort((a, b) => String(b.von || "").localeCompare(String(a.von || "")))[0];
-    return { ende: tag(v && v.bis) || null, quelle: "vertrag" };
+    return { von: tag(v && v.von) || null, bis: tag(v && v.bis) || null, quelle: "vertrag" };
   }
-  return { ende: tag(u && u.vertragsEnde) || null, quelle: "fiche" };
+  return { von: tag(u && u.vertragsBeginn) || null,
+    bis: tag(u && u.vertragsEnde) || null, quelle: "fiche" };
+}
+
+/** Le TERME seul — même règle de choix, une seule fois écrite. */
+export function vertragsEndeAm(u, vertraege = null, datum = new Date()) {
+  const z = vertragsZeitraum(u, vertraege, datum);
+  return { ende: z.bis, quelle: z.quelle };
 }
 
 export function monatsKostenAm(u, vertraege = null, datum = new Date()) {
