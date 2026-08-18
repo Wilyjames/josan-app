@@ -187,10 +187,26 @@ export function materialDokumentVerlauf(weeks, {
     const a = artikel.get(b.artikelId);
     const d = b.ts ? new Date(b.ts) : null;
     const istRueckgabe = b.typ === "rueckgabe";
+    // n°258 — BALAYAGE DE FAMILLE, MÊME MOTIF, AUTRE ÉCRAN.
+    //
+    // Le Verlauf portait la même lecture trop courte que `materialPlanStatus`
+    // et affichait « Ausgabe in Prüfung » sur des Übergaben CLOSES. Mesuré en
+    // production, deux lignes du même tableau : le 14.08 11:17 (fehlgeschlagen,
+    // rebooké 11:44) et le 14.08 10:06 (annahme abgelehnt, rendu 10:07).
+    //
+    // On ne renomme rien : le mot de chaque issue est celui que le REPOSITORY
+    // écrit déjà dans son audit et dans `logEreignis` (`nachher:`) —
+    // « storniert » (l. 561), « Ausgabe fehlgeschlagen » (l. 419),
+    // « abgelehnt » (l. 365). Ils sont dans MAT_STATUS, l'écran les peint déjà
+    // en rouge (MaterialVerfolgung l. 496) et ils sont traduits en 6 langues.
+    // La seule chose qui manquait, c'est que quelqu'un les dise ici.
     const status = istRueckgabe
       ? (b.zustand === "defekt" ? "defekt" : "im Lager")
-      : (b.uebergabeArt === "depot" && !b.empfangBestaetigt ? "Ausgabe in Prüfung"
-        : (clean(b.empfaenger) ? "bei Mitarbeiter" : "auf Baustelle"));
+      : b.storniert ? "storniert"
+        : b.fehlgeschlagen ? "Ausgabe fehlgeschlagen"
+          : b.annahme === "abgelehnt" ? "abgelehnt"
+            : (b.uebergabeArt === "depot" && !b.empfangBestaetigt && !b.annahme ? "Ausgabe in Prüfung"
+              : (clean(b.empfaenger) ? "bei Mitarbeiter" : "auf Baustelle"));
     return {
       id: b.id, quelle: b.quelle || "qr", aktion: istRueckgabe
         ? (b.quelle === "rueckgabe_pruefung" ? "Rückgabe freigegeben" : "Rückgabe")
@@ -695,8 +711,33 @@ export function materialPlanStatus(m, baustelle, inventar = [], bewegungen = [],
   const bs = clean(baustelle) || "—";
   const pending = offeneRueckgabeMenge(rueckgaben, { artikelId: artikel.id, baustelle: bs });
   if (pending > 0) return { artikelId: artikel.id, status: "Rückgabe in Prüfung", standort: bs, mengeDraussen: pending };
+  // ------------------------------------------------------------------
+  //  n°258 (18.08) — UNE LIVRAISON RATÉE RESTAIT « EN PRÜFUNG » POUR
+  //  TOUJOURS.
+  //
+  //  Mesuré en production sur `P-TEST40-Kegel · T12-C · 17.02.2027` :
+  //  l'Einsatztabelle disait « Automatisch: Ausgabe in Prüfung » alors que
+  //  l'Übergabe qui la mettait dans cet état — celle du 14.08 11:17 — est
+  //  marquée FEHLGESCHLAGEN et son matériel a été rebooké au Lager à 11:44
+  //  (`fehlschlagVerbuchen`, mouvement compensatoire). Six pièces étaient
+  //  réellement dehors, chez Alex Nguefack, et l'écran l'ignorait.
+  //
+  //  `empfangBestaetigt` ne suffit pas à dire « on attend encore » : une
+  //  Übergabe se ferme de QUATRE façons, et TROIS d'entre elles laissent ce
+  //  drapeau à false —
+  //    · `annahme: "abgelehnt"`  (repository l. 347 : `empfangBestaetigt`
+  //      vaut `annahme !== "abgelehnt"`, donc false sur un refus) ;
+  //    · `storniert: true`       (l'Ausgabe est annulée, matériel rendu) ;
+  //    · `fehlgeschlagen: true`  (elle n'est jamais arrivée, matériel rendu).
+  //
+  //  La convention de l'app était DÉJÀ écrite — à un seul endroit : son
+  //  frère `echtzeitUebersicht` (l. 622-623) applique les trois conditions
+  //  pour sa ligne « unterwegs ». Famille (ii) : la valeur existe sur le
+  //  mouvement, le repository l'écrit, et ce lecteur-ci ne la lisait pas.
+  // ------------------------------------------------------------------
   const pendingUebergabe = [...(bewegungen || [])].filter((b) => b && b.artikelId === artikel.id
     && b.typ === "ausgabe" && b.uebergabeArt === "depot" && !b.empfangBestaetigt
+    && !b.annahme && !b.storniert && !b.fehlgeschlagen
     && normName(b.baustelle) === normName(bs))
     .sort((a, b) => String(b.ts || "").localeCompare(String(a.ts || "")))[0];
   if (pendingUebergabe) return { artikelId: artikel.id, status: "Ausgabe in Prüfung",
