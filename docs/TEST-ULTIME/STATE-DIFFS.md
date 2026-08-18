@@ -1464,3 +1464,103 @@ sont attribuables (elles portent mes chaînes et ses horodatages), mais je ne pe
 pas jurer qu'aucune de ses navigations ne s'est intercalée entre deux de mes
 lectures. **La ligne `P1` reste donc `OPEN`** : ce qu'il manque n'est plus le
 code ni le geste, c'est **un navigateur tenu par une seule main**.
+
+---
+
+## n°258 — LA MESURE D'ÉCRAN, D'UNE SEULE MAIN (18.08 22:14→22:23, production)
+
+**Ce tick a la main seule, et il le prouve avant de mesurer** — pas après :
+- le navigateur partagé n'avait **qu'un seul onglet, `about:blank`** à la reprise :
+  aucun autre worker n'y tenait de page Josan ;
+- `SUPERVISOR.log` n'a **plus une seule ligne du pid 25992** depuis 21:34:05 ;
+  toute la chaîne depuis 21:38 est celle du pid 17552, et l'arithmétique le dit
+  (`21:38:52 + 965 s = 21:54:57`, `21:58:07 + 626 s = 22:08:33`) ;
+- l'URL n'a **jamais** porté de paramètre étranger (`?n258=remesure` absent d'un
+  bout à l'autre) et **aucun** de mes appels n'a perdu sa référence d'élément ;
+- pendant tout le tick : **aucun commit étranger, aucune écriture étrangère** dans
+  les registres (`git status` en fin de tick = mes seules captures) ;
+- chaque geste porte enfin **ma** marque, réécrite par le produit :
+  `P-n258-W4`, horodatée `22:20` / `22:21`.
+
+Chunk servi, relu au `script[src]` **avant tout geste** : **`index-D7w4t--a.js`**.
+
+### A — l'état trouvé (aucun geste préalable)
+Lu **par la valeur des champs**, jamais par le texte de la page :
+- `Material ▸ Woche ▸ KW 07 · 15.02-21.02.27`, position **T12-C · Mi 17.02.27** :
+  `<select>` de statut `value=""` (donc **aucune surcharge manuelle**),
+  option zéro **`Automatisch: bei Mitarbeiter`**, `selectedIndex 0`, mention
+  `QR · bei Mitarbeiter`, `Menge = 3`, **placeholder de Standort `Alex Nguefack`**.
+  → **le défaut n'est plus là** : il disait `Automatisch: Ausgabe in Prüfung`.
+- témoins immobiles de la même semaine : `T12-A` ligne 1 `Automatisch: im Lager`
+  (placeholder `Lager`), ligne 2 `Automatisch: nicht im Bestand`.
+- `Material ▸ Verlauf` (33 entrées, toutes semaines) — les deux lignes exigées :
+  `QR 14.08.26 11:17 · Ausgabe · T12-C · 2 · **Ausgabe fehlgeschlagen** · Alex Nguefack`
+  et `QR 14.08.26 10:06 · Ausgabe · T12-C · 2 · **abgelehnt** · Alex Nguefack`.
+  La famille entière parle : `09:56 abgelehnt`, `09:23 abgelehnt`, `09:04 storniert`,
+  `10:59 storniert`.
+- témoins chiffrés : `Bestand & Radar` **`25 · 6 · 0 · 600,00 €`**,
+  `P-TEST40-Kegel 10 | 6 | – | 4 | 3` ; `QR-Verfolgung ▸ Übersicht`
+  **`1 · 1 · 6 · 0`**, `ECHTZEIT-ÜBERSICHT — MATERIAL (29)` ; bandeau
+  `MATERIAL-AUSGANG ANNULLIERT (3)` (relu aussi sur KW 34 au démarrage).
+
+### ACTION — fabriquer une remise VRAIMENT en attente (contre-épreuve)
+`QR-Verfolgung ▸ 📦 Artikel ▸ P-TEST40-Kegel ▸ Ausgeben` — `T12-C`, **1 pièce**,
+`Übergabeart = Am Ausgabeort ablegen — spätere Bestätigung` (`depot`),
+`Empfänger = Alex Nguefack`, motif `P-n258-W4 Gegenprobe`, photo `Foto des
+Ablageorts *`. Le bouton `✓ Ausgabe verbindlich buchen` **naît `disabled: true`**
+et ne s'ouvre qu'une fois **motif ET photo** fournis — la garde tient.
+
+### B — ce que la remise ouverte change (et ce qu'elle ne change pas)
+- position **T12-C** : `Automatisch: **Ausgabe in Prüfung**` — **le correctif ne
+  ferme pas ce qui est ouvert.** C'est la moitié qui manquait à la preuve.
+- `ECHTZEIT (29) → (30)`, `MENGE DRAUSSEN 6 → 7`, ligne neuve
+  `P-TEST40-Kegel · 1 · Alex Nguefack · T12-C · Ausgabe (Depot) · **UNTERWEGS**`,
+  ligne de stock `… 3 · Lager · IM LAGER` ;
+- **invariant MATERIAL tenu pendant le mouvement** : `3 im Lager + 7 draußen = 10`.
+
+### A′ — rendu par la porte réversible, sol recomposé
+Storno **par la ligne du Journal** (jamais par le bouton d'Übersicht : celui-là
+vise **7 pièces**, cf. ligne `P2` de la RETEST-QUEUE). La boîte annonce sa cible
+`P-TEST40-Kegel · 1 · T12-C` et `Stornieren` naît `disabled: true` sans motif.
+- Journal : mon Ausgabe `22:20` porte **`STORNIERT`**, sa Rückgabe compensatoire
+  `22:21` est écrite sous mon nom avec le motif ;
+- `ECHTZEIT` **(30) → (29)**, KPI **`1 · 1 · 6 · 0`**, la ligne `UNTERWEGS`
+  disparaît, la ligne `Plan (Mosaik)` de T12-C **revient à `BEI MITARBEITER`** ;
+- `Bestand & Radar` rendu **au centime** : `25 · 6 · 0 · 600,00 €`,
+  `P-TEST40-Kegel 10 | 6 | – | 4 | 3` ;
+- position T12-C de nouveau `Automatisch: bei Mitarbeiter` / `Alex Nguefack`.
+
+### LES QUATRE LECTEURS DE `materialPlanStatus`, UN PAR UN
+La ligne `P2` du bundle neuf exigeait de savoir si **un mot qui change peut
+changer un COMPTE**. Réponse mesurée, lecteur par lecteur :
+1. **Einsatztabelle du module Material** (`App.jsx` l. 6314) — lue par la valeur
+   du champ : `bei Mitarbeiter` (A), `Ausgabe in Prüfung` (B), `bei Mitarbeiter` (A′).
+2. **Aperçu temps réel** (l. 3189 → `echtzeitUebersicht`) — `BEI MITARBEITER`,
+   puis `AUSGABE IN PRÜFUNG`, puis `BEI MITARBEITER`. Les deux écrans disent
+   **le même mot de la même position**, à chaque état.
+3. **Kasten du Wochenplan** (l. 3700) — ouvert sur `KW 07 ▸ Mi 17.02 ▸ T12-C`,
+   section `🧰 MATERIAL` : `P-TEST40-Kegel · 3 · select value "" ·
+   **Automatisch: bei Mitarbeiter** · QR · bei Mitarbeiter · placeholder
+   `Alex Nguefack``. Troisième écran, même autorité, même mot.
+4. **Le COMPTEUR `materialOffen`** (l. 3238, Abschluss-Ampel) — **RESERVE, motif
+   cité dans le code** : `if(!dd||dd>new Date())return null;` (l. 3222) — l'Ampel
+   de clôture n'existe **qu'une fois le jour passé**. Or le `Verlauf` « ALLE
+   WOCHEN » donne la population complète des positions de plan : **trois**, aux
+   dates `17.02.2027`, `15.02.2027`, `19.08.2026` — **toutes à venir** le 18.08.26.
+   Le compteur ne peut donc rien compter aujourd'hui, et le correctif ne peut pas
+   le faire bouger. Ce n'est pas « non mesuré » : c'est mesuré **vide**, et la
+   raison est structurelle. **Condition de sortie** : un jour PASSÉ portant une
+   position dont le statut dérivé est `bei Mitarbeiter`/`auf Baustelle`.
+   Le voisin `matProblem` (l. 3187) est, lui, insensible : son filtre est
+   `/nicht im Bestand|fehlgeschlagen|defekt|nicht geliefert|abgelehnt/` — ni
+   `Ausgabe in Prüfung` ni `bei Mitarbeiter` n'y entrent.
+
+**EXPECTED_CHANGES** : la cellule T12-C sur les trois écrans, la ligne
+`UNTERWEGS`, `ECHTZEIT ±1`, `MENGE DRAUSSEN ±1`, deux lignes de Journal.
+**UNEXPECTED_CHANGES** : **aucun**. Console **0 erreur** (`level=error`, toute la
+session) ; réseau **1798× `200` + 1× `201`**, **zéro 4xx/5xx** sur `/rest/v1/`,
+`/storage/v1/` et `/auth/v1/`.
+Captures : `local/n258-w4-A-kw07-t12c-bei-mitarbeiter.jpeg`,
+`n258-w4-A2-verlauf-fehlgeschlagen-abgelehnt.jpeg`,
+`n258-w4-B-gegenprobe-ausgabe-in-pruefung.jpeg`,
+`n258-w4-A2prime-bestand-radar-zurueck.jpeg`.

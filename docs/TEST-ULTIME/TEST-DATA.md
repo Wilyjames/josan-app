@@ -69,3 +69,14 @@ reste lisible à côté des deux contrats P-* du n°253 et de son RETEST, dans l
 Belegung, aucune Schicht, aucun statut de plan. La sélection 🏠 des deux hommes du Kasten
 `P-TEST17-STORNO` (Do 20.08) est restée sur la même maison, valeur `23cf259e-…` inchangée
 avant et après.
+
+## n°258 (re-mesure d'ecran) — objet P-* cree et rendu dans le MEME tick (18.08 22:20→22:21)
+
+| objet | identite reelle | cree | rendu | a nettoyer ? |
+|---|---|---|---|---|
+| Uebergabe de controle `P-n258-W4` | `P-TEST40-Kegel` · **1 piece** · Baustelle `T12-C` · `Übergabeart = depot` · Empfaenger `Alex Nguefack` · photo `P-N258-ablageort.png` · motif `P-n258-W4 Gegenprobe - Uebergabe wirklich offen` · bemerkung `P-n258-W4 Kontrollfall - danach sofort storniert` | `18.08.2026, 22:20` par `QR-Verfolgung ▸ 📦 Artikel ▸ Ausgeben` | `18.08.2026, 22:21` — storno **par la ligne du Journal** (cible annoncee `P-TEST40-Kegel · 1 · T12-C`), motif `P-n258-W4 Kontrollfall beendet - Kampagne raeumt auf` | **non** — le mouvement reste au Journal marque `STORNIERT` avec sa Rueckbuchung compensatoire ; c'est la trace d'audit, elle ne se supprime pas. **Le stock est rendu au centime** : `10 \| 6 \| – \| 4 \| 3`, `ECHTZEIT (29)`, KPI `1 · 1 · 6 · 0` |
+
+**Marqueur d'attribution** : la chaine `P-n258-W4` n'existe nulle part ailleurs
+dans la base ; les deux horodatages (`22:20`, `22:21`) sont ecrits **par le
+produit**, pas par le worker. C'est ce qui permet de dire que ces gestes sont les
+miens — la lecon du double superviseur du 18.08.

@@ -537,3 +537,24 @@ Arêtes établies **par le code lu et par l'écran mesuré** (TEST 59) :
 **Nœud à surveiller** : `materialPlanStatus#pendingUebergabe` ne filtre pas
 `storniert/fehlgeschlagen/annahme` — arête suspecte vers TOUS les lecteurs
 ci-dessus (RETEST-QUEUE `P1`, candidat `n258`).
+
+**RÉSOLU — n°258 corrigé, déployé et mesuré à l'écran le 18.08 (22:14→22:23).**
+Le filtre porte les trois conditions ; les arêtes ont été **parcourues une par
+une en production**, pas déduites :
+- `materialPlanStatus` → **Einsatztabelle** (l. 6314) : lu par la valeur du champ ;
+- `materialPlanStatus` → **Kasten du Wochenplan** (l. 3700) : ouvert sur
+  `KW 07 ▸ Mi 17.02 ▸ T12-C`, section `🧰 MATERIAL`, même mot que l'Einsatztabelle ;
+- `materialPlanStatus` → `materialVerlauf` → **aperçu temps réel** (l. 3189) :
+  même mot, même position, aux trois états d'un différentiel A→B→A′ ;
+- `materialDokumentVerlauf` → **Verlauf** : dit désormais l'ISSUE
+  (`Ausgabe fehlgeschlagen`, `abgelehnt`, `storniert`) au lieu de l'attente ;
+- `abschlussAmpel` ← `materialOffen` ← `DRAUSSEN_STATUS(statut)` — **arête réelle
+  mais NON PARCOURABLE aujourd'hui** : `App.jsx` l. 3222 ferme l'Ampel de clôture
+  aux jours à venir (`if(!dd||dd>new Date())return null;`) et les **trois**
+  positions de plan de la base sont futures (`17.02.2027`, `15.02.2027`,
+  `19.08.2026`). Arête marquée **connue et non éprouvée** — condition de sortie
+  écrite en RETEST-QUEUE, pas d'arête inventée pour faire propre.
+- `matProblem` (l. 3187) : arête **inerte par construction** vis-à-vis de ce
+  correctif — son filtre ne contient ni `Ausgabe in Prüfung` ni `bei Mitarbeiter`.
+- `postfachMaterial` → volet `MATERIAL` du Postfach : **toujours non vu rempli**
+  (ligne `P2` ouverte) — c'est le prochain curseur.

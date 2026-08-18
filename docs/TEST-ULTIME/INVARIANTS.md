@@ -436,3 +436,32 @@ re-mesure, après rechargement complet, sur des écrans indépendants.
   l'autorisation, sans que l'app change de visage.
 - **MATERIAL** — non touché (écran Material relu pour non-régression :
   `1 Positionen · KW 34`, `MATERIAL-AUSGANG ANNULLIERT (3)`).
+
+## RETEST n°258 — MATERIAL, prouve par un mouvement reel puis rendu (18.08 22:23)
+
+- **MATERIAL** — ✅ **tenu aux TROIS etats d'un differentiel joue en production**,
+  et pas seulement lu au repos. `stock0 + sorties − retours` recompte a chaque fois
+  sur `P-TEST40-Kegel` (`Gesamt 10`) :
+  - **A** (etat trouve) : `4 im Lager + 6 draussen = 10` ; `Bestand & Radar`
+    `25 · 6 · 0 · 600,00 €`, ligne `10 | 6 | – | 4 | 3` ;
+  - **B** (une Uebergabe `depot` de 1 piece, vraiment en attente) :
+    `3 im Lager + 7 draussen = 10` — la piece a change d'etat, **pas de nombre** ;
+    `MENGE DRAUSSEN 6 → 7`, `ECHTZEIT (29) → (30)` ;
+  - **A′** (storno par la ligne du Journal, motif obligatoire) :
+    `4 im Lager + 6 draussen = 10`, temoins rendus **au centime**
+    (`25 · 6 · 0 · 600,00 €`, `10 | 6 | – | 4 | 3`, KPI `1 · 1 · 6 · 0`).
+  **Aucune piece inventee, aucune perdue** : le storno ecrit sa Rueckbuchung
+  compensatoire (`22:21`, sous le nom de l'operateur, avec son motif) au lieu
+  d'effacer le mouvement d'origine, qui reste au Journal marque `STORNIERT`.
+- **STATUS** — ✅ tenu, et c'est le fond du n°258 : une Uebergabe se ferme de
+  QUATRE facons (`empfangBestaetigt`, `annahme`, `storniert`, `fehlgeschlagen`) et
+  l'ecran ne peut plus dire « en attente » de trois d'entre elles. Verifie dans les
+  deux sens : ce qui est clos ne dit plus `Ausgabe in Prüfung`, ce qui est
+  **vraiment** ouvert le dit encore.
+- **SINGLE_SOURCE** — ✅ tenu : `materialPlanStatus` est l'unique autorite du
+  statut d'une position, et **trois ecrans** l'ont dite identique au meme instant
+  (Einsatztabelle du module, apercu temps reel, Kasten du Wochenplan). La surcharge
+  manuelle reste vide (`select value=""`) — elle ne masque rien.
+- **MONEY / TIME / IDENTITY** — non touches par ce tick (aucune ecriture hors du
+  magasin materiel ; l'operateur des deux mouvements est `wilfried_r@yahoo.fr`,
+  ecrit par le produit).
