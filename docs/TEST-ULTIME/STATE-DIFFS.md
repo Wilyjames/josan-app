@@ -902,3 +902,45 @@ identiques au centime ; `MIETE GESAMT 2300,00 €`.
 **RESTORE (A')** — `⏹ Vertrag beenden` (motif obligatoire donné) :
 `KPI = 0` · `FRISTEN (8)` · `MIETE GESAMT 2300,00 €` · carte P-TEST49 sans chip
 €/Monat et `📄 Vertrag 2027-02-01 → 2027-03-31`. **Identique à A, chiffre par chiffre.**
+
+---
+
+## RETEST P2 — revalidation après le n°253 · le Statistiker suit le contrat
+
+**Chunk** `index-BzHGVGly.js` · **correlation** `P-N254-RETEST-VERMIETER` ·
+invariants touchés : **SINGLE_SOURCE**, **MONEY**.
+
+**BEFORE (A)** — aucun contrat actif dans la collection.
+Amont (Unterkunft) : `MIETE GESAMT 2300,00 €` · `LEERSTAND 2300,00 €` · KPI `0` ·
+`FRISTEN (8)` · `FRIST-NAH 1500,00 € offen — 2026-06, 2026-07, 2026-08` ·
+`LEER-OHNE-BAUSTELLE 800,00 € — 2026-08` · `TEILBELEGT 1000,00 € — 2026-08`.
+Aval (Statistiker) : **5** positions `unterkunft` = `800 + 500 + 1000 + 500 + 500` =
+`3300,00 €` ; `T12-B 1500,00 €` · `T12-D-APRES 1000,00 €` ·
+`Summe SONSTIGE 2500,00 €` · `Summe KOSTEN 20308,36 €` · `Umlage 17541,38 €`.
+
+**ACTION** — création par l'écran d'un contrat P-* sur `P-TEST51-FRIST-NAH` :
+`1,00 €/MONAT`, `2026-06-01 → 2026-07-31`. Le terme s'arrête avant le mois courant et
+le loyer contredit la fiche : les deux autorités du n°253 mises en désaccord exprès.
+
+**AFTER (B)**
+Amont : `MIETE GESAMT 1800,00 €` (`−500`) · `LEERSTAND 1800,00 €` · KPI `0 · 1 abgelaufen` ·
+`FRISTEN (6)` · **`FRIST-NAH 2,00 € offen — 2026-06, 2026-07`**.
+Aval : **4** positions — `FRIST-NAH · 2026-08` **disparue**, `2026-07` et `2026-06` à
+**`1,00 €`** ; `T12-B 1500,00 € → 2,00 €` · `Summe SONSTIGE 1002,00 €` ·
+`Summe KOSTEN 18810,36 €`.
+
+**EXPECTED_CHANGES** — le jeu de mois et le montant du seul logement sous contrat, aux
+deux écrans, dans le même sens et pour le même montant.
+`Δ KOSTEN = 20308,36 − 18810,36 = 1498,00 € = 1500,00 − 2,00` : **MONEY tient**, l'euro
+retiré à `T12-B` n'a reparu nulle part ailleurs.
+`amont 2,00 € == aval 1,00 + 1,00` : **SINGLE_SOURCE tient**, un fait, une autorité.
+
+**UNEXPECTED_CHANGES** — **aucun**. Témoins immobiles : `LEER-OHNE-BAUSTELLE 800,00 €`,
+`TEILBELEGT 1000,00 €`, `T12-D-APRES 1000,00 €`, `T12-A 6,98 €`, `LOHN 253,00 €`,
+`KRAFTSTOFF 13,98 €`, `Pauschal-Umlage 17541,38 €`, `Lohn-Monat Summe 3 · 19:00 · 88,00 €`.
+
+**RESTORE (A')** — `⏹ Vertrag beenden`, motif obligatoire donné (sonde `prompt`/`confirm`
+armée AVANT le geste : **restée vide**, le bouton `Beenden` naît `disabled`).
+Amont et aval **identiques à A, chiffre par chiffre** : `2300,00 €` · KPI `0` ·
+`FRISTEN (8)` · 5 positions · `Summe KOSTEN 20308,36 €`.
+**0 erreur console · 3067/3067 `/rest/v1/` en `200`.**

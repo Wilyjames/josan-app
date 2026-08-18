@@ -45,3 +45,12 @@ Règles :
 
 Aucune Unterkunft, Zuordnung, Zahlung ni Belegung créée ou modifiée. `MIETE GESAMT`
 avant et après : `2300,00 €`.
+
+## RETEST n°253 — objet P-* du différentiel (18.08)
+
+| objet | corrélation | état final | à nettoyer ? |
+|---|---|---|---|
+| Vertrag `P-TEST51-FRIST-NAH · P-N254-RETEST-VERMIETER` | `P-N254-RETEST-VERMIETER` | **`BEENDET`** dans le MÊME tick (`📆 2026-06-01 → 2026-08-18`), motif obligatoire consigné | **non** — même raison qu'au n°253 : « ein Vertrag wird nie gelöscht — er wird beendet und bleibt lesbar ». Beendet ⇒ `vertragsZeitraum` l'ignore : ni terme, ni loyer, aucun effet sur l'argent. Vérifié à l'écran : `MIETE GESAMT 2300,00 €` et `Summe KOSTEN 20308,36 €` **identiques avant/après**. |
+
+Aucune Unterkunft, Zuordnung, Zahlung, Belegung ni donnée d'un autre module créée ou
+modifiée. Le seul écrit de tout le tick est ce contrat, et son inverse.

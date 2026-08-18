@@ -16540,3 +16540,137 @@ brancher une nouvelle source dans le monolithe que la campagne cherche à démon
 une infobulle ne se prouve pas à l'écran (leçon du n°149). Elle reste **juste** pour
 toute maison sans contrat, c'est-à-dire les quatre d'aujourd'hui. Mise en file, non
 maquillée en PASS.
+
+---
+
+## RETEST P2 — revalidation après le n°253 (le Statistiker rouvert à l'écran)
+
+**Mode** RETEST · **file** `P2` posée par le tick du n°253 · **chunk** `index-BzHGVGly.js`
+relu au `script[src]` AVANT tout geste (le même que celui du 2ᵉ correctif : aucun code
+touché entre les deux ticks) · profils joués : **Statistiker** (celui qui possède les
+écrans) puis **Administrator** pour la porte des contrats.
+
+### ① CE QUE LA LIGNE DEMANDAIT
+
+Le n°253 a changé `zahlungsStand` (le Soll se calcule par mois), `monateVon` (le terme
+sort de l'autorité unique) et **`statistik/sammler.js#kostenAusUnterkunft`**. Les trois
+maisons sans contrat avaient déjà été mesurées identiques au centime côté Unterkunft —
+mais **le Statistiker n'avait jamais été rouvert**, et c'est là que la borne des mois
+se compte en euros.
+
+### ② LES DEUX BOUTS DE LA CHARNIÈRE, ÉTAT A
+
+**AMONT — Unterkunft → 📊 Übersicht** (l'autorité) :
+`KAPAZITÄT 1/14 · 13 frei` · `MIETE GESAMT / MONAT 2300,00 €` · `LEERSTAND 2300,00 €` ·
+`VERTRÄGE: FRIST IM BLICK 0` · `OPTIMIERUNG (7)` · `FRISTEN (8)`, et les dettes par mois :
+
+| maison | offen | mois nommés |
+|---|---|---|
+| P-TEST51-LEER-OHNE-BAUSTELLE | `800,00 €` | `2026-08` |
+| P-TEST51-FRIST-NAH | `1500,00 €` | `2026-06, 2026-07, 2026-08` |
+| P-TEST51-TEILBELEGT | `1000,00 €` | `2026-08` |
+
+`P-TEST49-Unterkunft` n'y figure pas : son loyer est nul, et `2300 = 800 + 500 + 1000`.
+
+**AVAL — Statistiker → Kosten-Zuordnung** (le consommateur), **cinq** positions dérivées
+nommées mois par mois, avec leur date et leur cible :
+
+| position | betrag | datum | Vorschlag |
+|---|---|---|---|
+| `Unterkunft P-TEST51-LEER-OHNE-BAUSTELLE · 2026-08 [unterkunft]` | `800,00 €` | `01.08.26` | Pauschal auf alle Baustellen |
+| `Unterkunft P-TEST51-FRIST-NAH · 2026-08 [unterkunft]` | `500,00 €` | `01.08.26` | `T12-B` |
+| `Unterkunft P-TEST51-TEILBELEGT · 2026-08 [unterkunft]` | `1000,00 €` | `01.08.26` | `T12-D-APRES` |
+| `Unterkunft P-TEST51-FRIST-NAH · 2026-07 [unterkunft]` | `500,00 €` | `01.07.26` | `T12-B` |
+| `Unterkunft P-TEST51-FRIST-NAH · 2026-06 [unterkunft]` | `500,00 €` | `01.06.26` | `T12-B` |
+
+**Le même ensemble de mois des deux côtés, au centime** : ni un mois de trop, ni un de
+moins. Total `3300,00 €` = `800 + 1500 + 1000`, exactement les trois lignes de l'amont.
+
+**AVAL — Rentabilität je Baustelle** (l'argent) : `T12-B` SONSTIGE `1500,00 €` (= 500×3),
+`T12-D-APRES` `1000,00 €`, `Summe SONSTIGE 2500,00 €`, `Summe KOSTEN 20308,36 €`,
+`🔁 Pauschal-Umlage 17541,38 €` (où tombe la maison sans Baustelle).
+Capture `retest-n253-A1-fuenf-posten-3300`.
+
+### ③ POURQUOI CELA NE SUFFISAIT PAS — ET LE DIFFÉRENTIEL QUI TRANCHE
+
+**Aucun contrat n'existe aujourd'hui dans la collection.** Or le n°253 a précisément
+donné les contrats à lire à `sammler.js`. Sur cette donnée, l'ancien code et le neuf
+rendent le MÊME chiffre : la mesure ci-dessus prouve que rien n'a cassé, elle ne prouve
+pas que **la route neuve est vivante**. Un état statique est une preuve faible.
+
+**A→B→A' joué en production, par la porte de l'application** — contrat P-* créé à
+l'écran (Unterkunft → 📄 Verträge & Zahlungen → `Anlegen`) :
+`P-TEST51-FRIST-NAH · P-N254-RETEST-VERMIETER`, **AKTIV**, `1,00 €/MONAT`,
+`📆 2026-06-01 → 2026-07-31`. Le terme s'arrête **avant** le mois courant, et le loyer
+du contrat (`1,00 €`) contredit celui de la fiche (`500,00 €`) : les deux autorités que
+le n°253 a fondues en une sont mises en désaccord **exprès**.
+
+**ÉTAT B — l'amont** : `MIETE GESAMT 2300,00 € → 1800,00 €` · `LEERSTAND 1800,00 €` ·
+KPI `0 → 0 · 1 abgelaufen` · `FRISTEN (8) → (6)` ·
+**`P-TEST51-FRIST-NAH: 2,00 € offen — 2026-06, 2026-07`** (le mois `2026-08` a disparu).
+La ligne `Vertrag endet in 28 Tagen (2026-09-15)` s'efface : dès qu'un contrat existe,
+`verschwendung` cède l'échéance à `vertragsAlarm` — le n°253 par sa face visible.
+Capture `retest-n253-B1-autoritaet-2-euro-zwei-monate`.
+
+**ÉTAT B — l'aval : LE STATISTIKER SUIT LE CONTRAT AUX DEUX TITRES.**
+**QUATRE** positions au lieu de cinq :
+
+| position | A | B |
+|---|---|---|
+| `FRIST-NAH · 2026-08` | `500,00 €` | **disparue** — le contrat ne couvre pas ce mois |
+| `FRIST-NAH · 2026-07` | `500,00 €` | **`1,00 €`** |
+| `FRIST-NAH · 2026-06` | `500,00 €` | **`1,00 €`** |
+| `LEER-OHNE-BAUSTELLE · 2026-08` | `800,00 €` | `800,00 €` (témoin immobile) |
+| `TEILBELEGT · 2026-08` | `1000,00 €` | `1000,00 €` (témoin immobile) |
+
+`1,00 + 1,00 = 2,00 €` — **égal au centime** au `2,00 € offen — 2026-06, 2026-07` de
+l'amont. **La borne des mois ET le montant sortent de la même autorité.** C'est le
+défaut d'origine mis à l'épreuve : avant le n°253, `sammler.js` appelait `monateVon`
+**sans** les contrats, donc le jeu de mois aurait suivi la FICHE (terme 2026-09-15) et
+gardé une position `2026-08`, pendant que la ligne d'à côté la chiffrait au CONTRAT.
+
+**ÉTAT B — en euros** : `T12-B` SONSTIGE `1500,00 € → 2,00 €`, KOSTEN idem,
+`Summe SONSTIGE 2500,00 € → 1002,00 €`, `Summe KOSTEN 20308,36 € → 18810,36 €` —
+un écart de **`1498,00 € = 1500 − 2`, exactement le mouvement de l'amont**. Rien ne
+s'est déplacé ailleurs : `T12-D-APRES 1000,00 €`, `T12-A 6,98 €`, `LOHN 253,00 €`,
+`KRAFTSTOFF 13,98 €`, `Pauschal-Umlage 17541,38 €` **immobiles**.
+Capture `retest-n253-B2-t12b-1500-wird-2-euro`.
+
+### ④ A' — LA PRODUCTION RENDUE À L'IDENTIQUE
+
+`⏹ Vertrag beenden` (la voie réversible de l'application : « Ein Vertrag wird nie
+gelöscht — er wird beendet und bleibt lesbar »). **Sonde `prompt`/`confirm` armée AVANT
+le geste, restée VIDE** : aucune fenêtre système, la boîte est celle de l'app, et son
+bouton `Beenden` naît **`disabled`** tant que le `Grund (Pflicht)` est vide.
+
+**A' amont** : `MIETE GESAMT 2300,00 €` · `LEERSTAND 2300,00 €` · KPI `0` ·
+`FRISTEN (8)` · `FRIST-NAH 1500,00 € offen — 2026-06, 2026-07, 2026-08` · la ligne
+`Vertrag endet in 28 Tagen (2026-09-15)` de retour.
+**A' aval** : les **cinq** positions rendues (`800 · 500 · 1000 · 500 · 500`, mêmes mois,
+mêmes dates), `T12-B 1500,00 €`, `Summe SONSTIGE 2500,00 €`,
+`Summe KOSTEN 20308,36 €`, `Umlage 17541,38 €`. **Identique à A, chiffre par chiffre.**
+Capture `retest-n253-A2-fuenf-posten-wiederhergestellt`.
+
+### ⑤ SOL ET VERDICTS
+
+`LOHN-MONAT AUGUST 2026 — Summe 3 · 19:00 · 88,00 € · – · 88,00 €`, identique au repère.
+**0 erreur console** · **3067 requêtes `/rest/v1/`, 3067 en `200`** — aucune `4xx/5xx`,
+aucune `3xx` (`docs/AUTOPILOT/local/retest-n253-network.txt`).
+
+### ⑥ MESURES DE PASSAGE (re-mesures gratuites, consignées)
+
+- Le champ `VON` du formulaire de contrat pré-remplit **`2026-08-18`** — le jour LOCAL :
+  le n°252 tient.
+- La paire KPI `0` / panneau `endet in 28 Tagen` que le n°253 avait trouvée **existe
+  toujours en A, et c'est voulu** : lu dans le code, `verschwendung` ne parle du terme
+  que lorsque `quelle === "fiche"` — elle est « la voix des maisons SANS contrat ». En B,
+  dès qu'un contrat existe, elle se tait et le KPI prend la parole. Ce n'est pas un
+  reliquat du défaut : c'est la décision du n°253 qui se voit à l'écran.
+- `Vertrag beenden` exige son motif et refuse le bouton sans lui (convention n°239).
+
+### ⑦ VERDICT
+
+**PASS-JOUE.** La revalidation ne se contente pas de constater que rien n'a cassé :
+elle établit **que la route du n°253 est vivante dans le Statistiker**, prouvée aux deux
+bouts, au centime, et rendue à son état d'origine. Un seul objet P-* créé, beendet dans
+le même tick, inscrit en TEST-DATA.

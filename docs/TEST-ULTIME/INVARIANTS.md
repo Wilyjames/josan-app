@@ -273,3 +273,26 @@ Vérifié à l'écran, avant/après, au centime : `MIETE GESAMT 2300,00 €`,
 (`800,00 €` · `500,00 € ×3` · `1000,00 €`) **inchangés**.
 Prouvé au banc dans les deux sens avec `statistik/sammler.js` : `stand.summeOffen`
 égale la somme des positions du Statistiker, repli legacy compris (symétrie).
+
+## RETEST P2 après le n°253 — MONEY et SINGLE_SOURCE prouvés À L'ÉCRAN, pas au banc
+
+Le n°253 avait prouvé la symétrie `zahlungsStand` ↔ `sammler.js` **au banc**. La ligne
+de revalidation reprochait l'essentiel : le Statistiker n'avait jamais été rouvert.
+Fait le 18.08, sur `index-BzHGVGly.js`, en différentiel A→B→A'.
+
+**SINGLE_SOURCE — un fait, une autorité, mesuré des deux côtés.**
+Le fait « quels mois une Unterkunft coûte, et combien » a désormais une seule porte.
+En A (aucun contrat), amont et aval nomment **le même ensemble de mois** :
+`FRIST-NAH → 2026-06, 2026-07, 2026-08` · `LEER-OHNE-BAUSTELLE → 2026-08` ·
+`TEILBELEGT → 2026-08`, et les mêmes euros (`3300,00 €` au total).
+En B (contrat `2026-06-01 → 2026-07-31`, `1,00 €/Monat`), les deux écrans **bougent
+ensemble** : l'amont dit `2,00 € offen — 2026-06, 2026-07`, l'aval rend deux positions
+à `1,00 €` et **supprime celle de `2026-08`**. Aucun écran n'a gardé son ancienne
+autorité. En A' les deux reviennent ensemble.
+
+**MONEY — aucun euro perdu, inventé ni compté deux fois.**
+`Summe KOSTEN 20308,36 € → 18810,36 €` ; `Δ = 1498,00 €` = exactement `1500,00 − 2,00`,
+le mouvement de la seule maison touchée. Aucun euro n'a reparu ailleurs :
+`T12-D-APRES 1000,00 €`, `T12-A 6,98 €`, `LOHN 253,00 €`, `KRAFTSTOFF 13,98 €`,
+`Pauschal-Umlage 17541,38 €` et `Lohn-Monat 88,00 €` immobiles en A, B et A'.
+Retour exact en A' : `20308,36 €`.

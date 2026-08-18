@@ -141,3 +141,22 @@ appliquait ce taux à tous les mois. Le taux d'un mois gouvernait les autres —
 dette passée s'effaçait dès que le contrat était fini au moment du regard. Désormais
 **chaque mois interroge `sollKostenMonat(u, vertraege, monat)`**, la même porte que le
 Statistiker. Un mois sans loyer ne fait toujours pas de ligne.
+
+### Le même fait, vu du consommateur (RETEST 18.08)
+
+Le n°253 avait établi la lignée par le code et le banc. Elle est désormais **mesurée
+chez le consommateur** :
+
+`fait` mois de vie + Soll d'une Unterkunft
+→ `autorité` `vertragsZeitraum` / `sollKostenMonat` (le Vertrag ; fiche = repli legacy)
+→ `écrivains` `unterkunftVertragRepository.anlegen` / `.beenden` (écran 📄 Verträge)
+→ `consommateurs` `zahlungsStand` (Unterkunft → 📊 Übersicht, « MIETE OFFEN »)
+   **et** `kostenAusUnterkunft` → `abgeleiteteKosten` → `alleKosten`
+   (Statistiker → Kosten-Zuordnung, Rentabilität je Baustelle, Kostenmodell,
+   Defizit-Analyse)
+→ `preuve` un contrat P-* qui **contredit** la fiche (terme plus court, loyer différent)
+   déplace les DEUX consommateurs du même montant et sur le même jeu de mois, puis les
+   rend tous deux à l'identique quand il est beendet.
+
+**Pas de double autorité résiduelle** : le seul autre lecteur du champ de la fiche est
+`legacy/App.jsx` l. 3575-3581 (infobulle), déjà en file `P3` et sans effet sur l'argent.
