@@ -1047,3 +1047,51 @@ La seule ligne dont l'apparition dépend du seuil, dans les **deux** panneaux à
 `KRITISCH LEER`, `VERTRAG ENDET … 28 Tagen (2026-09-15)` : identiques aux quatre états.
 Les 4 cartes de `🏠 Unterkünfte` : identiques en A et en B.
 **0 erreur console · 0 réponse 4xx/5xx sur `/rest/v1/`** (1 040 requêtes au relevé final).
+
+## n°256 — le KPI ne comptait qu'une moitié du fait (18.08)
+
+Écran : `Unterkunft ▸ 📊 Übersicht`. Chunk **`index-DUeums3w.js`**
+(Version ID `b044c557-9700-412c-8a86-fdbdc972ab1e`), vérifié au `script[src]`
+AVANT tout geste. Levier : la porte du produit `📄 Verträge & Zahlungen ▸
+⚙ REGELN ▸ ✏ Regeln ändern ▸ ⏰ Vertragswarnung Tage vorher`.
+
+**BEFORE (avant correctif, chunk `index-DXCfsFb7.js`)**
+- KPI `VERTRÄGE: FRIST IM BLICK` = **0**
+- panneau `KOSTET FÜR NICHTS · OFFENE MIETEN · FRISTEN (8)`, dont
+  `VERTRAG ENDET · P-TEST51-FRIST-NAH: Vertrag endet in 28 Tagen (2026-09-15)`
+- fiche 🏠 de la même maison : `AKTIV` · `📄 Vertrag 2026-06-01 → 2026-09-15`
+- onglet 📄 : les **trois** Verträge sont `BEENDET` (bis `2026-08-18`)
+
+**ACTION** — correctif n°256 déployé, puis la fenêtre réglée en quatre états.
+
+**AFTER**
+
+| état | fenêtre | KPI | panneau | ligne `VERTRAG ENDET` |
+|---|---|---|---|---|
+| A  | `60` (trouvé) | **1** | `FRISTEN (8)` | présente (28 Tagen · 2026-09-15) |
+| B  | `27`          | **0** | `FRISTEN (7)` | **absente** |
+| C  | `28` (borne)  | **1** | `FRISTEN (8)` | présente |
+| A′ | `60` (rendu)  | **1** | `FRISTEN (8)` | présente |
+
+**EXPECTED_CHANGES** — le KPI suit désormais la même frontière que le panneau :
+ils entrent et sortent ENSEMBLE, et la borne `28` (le terme exact) est DEDANS
+des deux côtés ⇒ même nombre **et** même comparaison `≤` inclusive.
+
+**UNEXPECTED_CHANGES** — aucun. Immobiles aux quatre états :
+`KAPAZITÄT GESAMT 1/14 · 13 frei · 7.14 % genutzt · 92.86 % leer`,
+`MIETE GESAMT / MONAT 2300,00 €`, `LEERSTAND (BEZAHLT, UNBEWOHNT) 2300,00 €`,
+`OPTIMIERUNG (7)` (3× `ZUSAMMENLEGEN?`, 3× `KRITISCH LEER`,
+`UNTERBELEGT · P-TEST51-TEILBELEGT 1/4 belegt (25 %)`), et les 7 autres lignes
+du panneau au caractère près. **Le panneau n'a gagné AUCUNE ligne** : le
+correctif touche le compteur, pas l'affichage — la moitié « fiche » y était
+déjà écrite par `verschwendung`.
+
+**Console : 0 erreur.** **Réseau : 1 241 requêtes `/rest/v1/`, toutes `200`**
+(aucune 4xx/5xx). Réglage rendu à sa valeur trouvée (`60`), les deux autres
+règles jamais touchées (`fern`, `50 %`).
+
+**Note de geste** — le premier `fill` a visé `KAUTION €` (les six `input
+[type=number]` de l'onglet incluent le formulaire « + Neuer Vertrag »).
+Détecté par relecture des `input.value` AVANT toute sauvegarde, champ remis à
+vide, aucune écriture en production. Le piège « vérifier la cible réelle »
+vaut aussi pour un `nth=` de sélecteur.

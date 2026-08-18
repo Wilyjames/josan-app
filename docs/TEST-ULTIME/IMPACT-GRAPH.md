@@ -447,3 +447,34 @@ n°253 et du n°254 le sont (60), elles restent VALID.
 chunk `index-DXCfsFb7.js` inchangé, réglage rendu à sa valeur trouvée dans le même tick —
 aucune preuve ne passe STALE. Symétriquement à la règle du n°255 : toute preuve écran
 citant un `UNTERBELEGT` ne vaut que **seuil cité** ; celles du n°255 le sont (0,5).
+
+### n°256 — `auslaufend` a enfin un consommateur (18.08)
+
+Arête **CRÉÉE** (elle manquait, et c'est tout le défaut) :
+
+```
+vertragsEndeAm/vertragsHinweis (autorité du terme, n°253/254)
+  -> unterkunftImpakt#auslaufend        (liste complète : Vertrag ET fiche)
+  -> fristenImBlick(impakt, alarm)      (le total, écrit une seule fois)
+  -> UnterkunftUebersicht KPI « Verträge: Frist im Blick »   [ÉCRAN]
+```
+
+Arête **RETIRÉE** : `vertragsAlarm.length -> KPI`. La collection des Verträge
+ne peut pas répondre pour une maison dont le terme vit sur la fiche ; elle
+reste la source des **Kündigungsfristen** (fait distinct, porté par le contrat),
+et à ce titre elle alimente toujours le KPI par la seconde moitié de la somme.
+
+Arête **CONFIRMÉE PAR LA MESURE** (elle existait, elle était juste incomplète
+côté KPI) :
+
+```
+verschwendung#vertrag_endet  (quelle === "fiche" SEULEMENT, logic.js l. 302)
+  -> panneau « KOSTET FÜR NICHTS · OFFENE MIETEN · FRISTEN »   [ÉCRAN]
+```
+
+Arête **INTERNE SUPPRIMÉE** (balayage de famille) : `unterkunftImpakt` ne
+recalcule plus le terme — il appelle `vertragsHinweis`. Une seule écriture de
+l'arithmétique, donc plus de divergence possible entre le KPI et le panneau.
+
+Consommateurs de `unterkunftImpakt` à re-tester si sa surface rebouge :
+`UnterkunftUebersicht` (KPI × 3 : Miete, Leerstand, Fristen).

@@ -355,3 +355,20 @@ leere Plätze` est une lecture de `LEERSTAND`, pas une addition).
 risque du seuil dupliqué, sur **le même écran, à dix lignes d'écart**. Mesuré éteint aux
 quatre réglages ; les 3 `KRITISCH LEER` (branche `koepfe === 0`, avant la comparaison) et
 `VERTRAG ENDET … 28 Tagen` restent immobiles — les deux seuils du module sont indépendants.
+
+### Tick n°256 (18.08) — invariants touchés
+
+- **MONEY** — ✅ prouvé. `MIETE GESAMT 2300,00 €` et `LEERSTAND 2300,00 €`
+  IDENTIQUES aux quatre états de la fenêtre d'alerte (60 · 27 · 28 · 60).
+  Régler une fenêtre de surveillance ne déplace pas un euro : mesuré à l'écran
+  et re-prouvé au banc contre le VRAI module voisin (`statistik/sammler.js#
+  kostenAusUnterkunft`, n256 AVAL ④).
+- **SINGLE_SOURCE** — ✅ resserré. Le fait « une échéance à surveiller » avait
+  une autorité (n°253/254) mais `unterkunftImpakt` en tenait une COPIE de
+  l'arithmétique, et le KPI lisait une source incomplète. Une seule écriture
+  désormais, un seul total (`fristenImBlick`). Voir DATA-LINEAGE.
+- **STATUS** — ✅ tenu. Aucune maison ne peut être comptée « bientôt finie » et
+  « déjà finie » à la fois : prouvé au banc sur 5 termes × 3 fenêtres
+  (n256 AVAL ③), et à l'écran le suffixe rouge « abgelaufen » est resté absent
+  aux quatre états.
+- **IDENTITY / MATERIAL / TIME** — non touchés par ce tick.

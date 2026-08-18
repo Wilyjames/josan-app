@@ -21,7 +21,9 @@ import { verschwendung, doppelBelegungen, zahlungsStand, unterkunftImpakt,
   auslastungsScore, AUSLASTUNG_WORT, unterkunftZusammenlegung,
   kuendigungsEmpfehlung,
   // §13 — l occupation en pourcentage (inventaire 08.08 : jamais appelee).
-  sollIstLeerstand, kostenProNacht, belegungSagen } from "../logic.js";
+  sollIstLeerstand, kostenProNacht, belegungSagen,
+  // n°256 — le total du KPI des échéances, écrit une seule fois.
+  fristenImBlick } from "../logic.js";
 
 
 export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = [],
@@ -131,6 +133,34 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
     return out.sort((a, b) => a.tage - b.tage);
   }, [vertraege, unterkuenfte, tag, regeln.vertragWarnTage]);
 
+  // ============================================================
+  //  18.08 · DÉFAUT n°256 — LE KPI NE COMPTAIT QU'UNE MOITIÉ DU FAIT.
+  //
+  //  « Verträge: Frist im Blick » comptait `vertragsAlarm`, qui parcourt la
+  //  COLLECTION des Verträge et saute les `Beendet`. Or le terme d'une maison
+  //  a DEUX sources depuis le n°253 : le Vertrag quand il répond, la fiche
+  //  sinon — et `verschwendung` n'écrit sa ligne « Vertrag endet » QUE pour
+  //  la fiche (logic.js l. 302), précisément pour ne pas doubler celle-ci.
+  //  Les deux moitiés se complètent DANS LE PANNEAU. Le KPI, lui, n'en
+  //  regardait qu'une.
+  //
+  //  Mesuré en production le 18.08 avant toute écriture : les trois Verträge
+  //  sont `BEENDET` (bis 2026-08-18), donc `vertragsAlarm` = [] et le KPI
+  //  affichait « 0 » — pendant que le panneau juste dessous écrivait
+  //  « P-TEST51-FRIST-NAH: Vertrag endet in 28 Tagen (2026-09-15) » et que la
+  //  fiche de la même maison, AKTIV, portait « 📄 Vertrag 2026-06-01 →
+  //  2026-09-15 ». Un chiffre qui dit « rien à surveiller » au-dessus d'une
+  //  échéance que l'écran nomme : c'est le zéro du n°103, une porte plus loin.
+  //
+  //  `impakt.auslaufend` EST déjà cette liste complète — les deux sources,
+  //  par l'autorité unique — et personne ne la lisait (forme (ii), inscrite
+  //  au registre par le balayage du n°255). Elle a maintenant son lecteur.
+  //  On additionne les Kündigungsfristen, qui sont un AUTRE fait (le délai
+  //  pour résilier, pas le terme) et vivent bien, eux, sur le contrat.
+  // ============================================================
+  const fristenZahl = useMemo(() => fristenImBlick(impakt, vertragsAlarm),
+    [impakt, vertragsAlarm]);
+
   // §4.4 — l'OPTIMISATION : score par maison, regroupements possibles,
   // résiliations à ne pas rater. Tout est proposé, rien n'est décidé.
   const scores = useMemo(() => unterkuenfte
@@ -233,9 +263,9 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
         <div className="kpi"><div className="ka" style={{ background: kosten.leerstand > 0 ? "#A2332F" : "#3E7A4C" }} />
           <div className="kpi-row"><span className="lbl">{tt("Leerstand (bezahlt, unbewohnt)")}</span></div>
           <b style={{ fontSize: "var(--fs-3xl)", color: kosten.leerstand > 0 ? "#A2332F" : undefined }}>{euro(kosten.leerstand)}</b></div>
-        <div className="kpi"><div className="ka" style={{ background: (vertragsAlarm.length + impakt.abgelaufen.length) ? "#B06A22" : "#3E7A4C" }} />
+        <div className="kpi"><div className="ka" style={{ background: (fristenZahl + impakt.abgelaufen.length) ? "#B06A22" : "#3E7A4C" }} />
           <div className="kpi-row"><span className="lbl">{tt("Verträge: Frist im Blick")}</span></div>
-          <b style={{ fontSize: "var(--fs-3xl)" }}>{vertragsAlarm.length}
+          <b style={{ fontSize: "var(--fs-3xl)" }}>{fristenZahl}
             {impakt.abgelaufen.length ? <span style={{ color: "#A2332F" }}> · {impakt.abgelaufen.length} {tt("abgelaufen")}</span> : null}</b></div>
       </div>
 

@@ -464,10 +464,14 @@ export function unterkunftImpakt(unterkuenfte = [], datumIso, zuordnungen = null
   const auslaufend = [], abgelaufen = [];
   for (const u of unterkuenfte || []) {
     const miete = monatsKostenAm(u, vertraege, heute);   // n°100 : le contrat fait foi
-    const term = vertragsEndeAm(u, vertraege, heute);    // n°253 : et son terme aussi
-    const abg = term.ende && term.ende < heute;
-    if (abg) {
-      abgelaufen.push({ id: u.id, name: u.name, ende: term.ende, miete });
+    // n°256 : le TERME et son problème ne se recalculent plus ici. `vertragsHinweis`
+    // (n°254) est l'autorité — même source (Vertrag puis fiche), même arithmétique,
+    // même fenêtre réglée. Cette boucle en tenait une COPIE : deux écritures de la
+    // même règle, dont une seule était lue. C'est ainsi qu'un KPI et le panneau
+    // quinze centimètres plus bas finissent par ne pas dire le même nombre.
+    const hinweis = vertragsHinweis(u, vertraege, heute, warnTage);
+    if (hinweis.art === "abgelaufen") {
+      abgelaufen.push({ id: u.id, name: u.name, ende: hinweis.ende, miete });
       continue; // un contrat fini ne coûte plus — mais il se signale
     }
     gesamtMiete += miete;
@@ -476,21 +480,38 @@ export function unterkunftImpakt(unterkuenfte = [], datumIso, zuordnungen = null
     const belegt = koepfeAm(u, heute, zuordnungen);
     koepfe += belegt;
     if (miete > 0 && belegt === 0) leerKosten += miete;
-    if (term.ende) {
-      const rest = Math.round((new Date(term.ende + "T00:00:00")
-        - new Date(heute + "T00:00:00")) / 86400000);
-      // n°255 : la fenêtre vient de la RÈGLE, comme partout ailleurs. Elle était
-      // écrite `60` ici — invisible aujourd'hui (aucun écran ne lit `auslaufend`,
-      // voir le registre), mais c'est précisément ainsi qu'une copie diverge : le
-      // jour où quelqu'un l'affiche, elle répond déjà autre chose que le reste.
-      const fenster = +warnTage > 0 ? +warnTage : VERTRAG_WARNUNG_TAGE;
-      if (rest >= 0 && rest <= fenster) auslaufend.push({ id: u.id, name: u.name, tage: rest, miete });
-    }
+    // `quelle` voyage avec la ligne : le lecteur sait si c'est le Vertrag ou la
+    // fiche qui a répondu, sans refaire le choix pour son compte.
+    if (hinweis.art === "endet_bald")
+      auslaufend.push({ id: u.id, name: u.name, tage: hinweis.tage,
+        ende: hinweis.ende, quelle: hinweis.quelle, miete });
   }
   const r2 = (x) => Math.round(x * 100) / 100;
   return { gesamtMiete: r2(gesamtMiete), leerKosten: r2(leerKosten),
     jeKopf: koepfe > 0 ? r2(gesamtMiete / koepfe) : null, koepfe,
     auslaufend: auslaufend.sort((a, b) => a.tage - b.tage), abgelaufen };
+}
+
+// ============================================================
+//  n°256 — LE TOTAL DU KPI « Verträge: Frist im Blick », écrit UNE fois.
+//
+//  Il additionne DEUX faits distincts, et c'est voulu :
+//   · les TERMES qui tombent dans la fenêtre — par MAISON, via l'autorité
+//     du n°253/254, donc les deux sources (le Vertrag quand il répond, la
+//     fiche sinon). C'est `impakt.auslaufend` ;
+//   · les DÉLAIS DE RÉSILIATION — par CONTRAT, car c'est le contrat qui
+//     porte sa Kündigungsfrist. Une maison peut être dans l'un sans l'autre.
+//
+//  Le KPI comptait autrefois `vertragsAlarm.length` tout entier : il prenait
+//  les termes VUS PAR LA COLLECTION (donc jamais ceux de la fiche) et il
+//  aurait compté deux fois une maison présente dans les deux moitiés. Le
+//  total vit ici pour qu'aucun écran ne se réinvente sa propre addition.
+// ============================================================
+export function fristenImBlick(impakt, vertragsAlarm = []) {
+  const termine = ((impakt && impakt.auslaufend) || []).length;
+  const kuendigungen = (vertragsAlarm || [])
+    .filter((a) => a && a.art === "kuendigung").length;
+  return termine + kuendigungen;
 }
 
 

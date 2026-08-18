@@ -17057,3 +17057,76 @@ seuil de sous-occupation (`verschwendung`, `auslastungsScore`, et le compteur d'
 les additionne) tranchent au même nombre **et au même opérateur**. Aucun objet P-* créé ;
 la seule écriture de production est le réglage, **rendu à sa valeur trouvée (`50 %`) dans
 le même tick**.
+
+## RETEST P3 — « `auslaufend` n'est lu par aucun écran » → DÉFAUT n°256 (18.08)
+
+**LA QUESTION POSÉE PAR LA FILE** : forme (ii), nommée par le balayage du
+n°255 et laissée ouverte — soit un écran lit `unterkunftImpakt.auslaufend`,
+soit elle disparaît. Décision d'écran, **interdiction de fermer par un banc**.
+
+**LA MESURE A RETOURNÉ LA QUESTION.** Avant d'écrire une ligne de code, les
+trois onglets du module disaient trois choses du même fait :
+
+| onglet | ce que l'écran affichait |
+|---|---|
+| `📊 Übersicht` | KPI **`VERTRÄGE: FRIST IM BLICK` = 0** |
+| `📊 Übersicht`, 12 cm plus bas | `VERTRAG ENDET · P-TEST51-FRIST-NAH: Vertrag endet in 28 Tagen (2026-09-15)` |
+| `🏠 Unterkünfte` | `P-TEST51-FRIST-NAH` · **`AKTIV`** · `📄 Vertrag 2026-06-01 → 2026-09-15` |
+| `📄 Verträge & Zahlungen` | les **trois** Verträge `BEENDET`, `bis 2026-08-18` |
+
+La valeur n'était donc pas seulement morte : **son absence faisait mentir un
+chiffre**. Un KPI qui dit « rien à surveiller » au-dessus d'une échéance que
+l'écran nomme lui-même, c'est le zéro du n°103, une porte plus loin.
+
+**LA CAUSE, prouvée à l'écran** : `vertragsAlarm` parcourt la COLLECTION et
+saute les `Beendet` ⇒ `[]`. Or `verschwendung` n'écrit sa ligne que pour
+`quelle === "fiche"` (logic.js l. 302), **exprès** pour ne pas doubler
+`vertragsAlarm`. Les deux moitiés se complètent dans le PANNEAU ; le KPI n'en
+comptait qu'une. `impakt.auslaufend` était **déjà** la liste complète — les
+deux sources, par l'autorité du n°253/254.
+
+**DÉCISION** : un écran la lit. **MOTIF** : le KPI promet le fait par son
+propre titre (« Frist im Blick ») et le contredisait sur le même écran ; et le
+n°254 a déjà tranché qu'un fait a UNE autorité, que les consommateurs doivent
+lire au lieu de recalculer. Supprimer `auslaufend` aurait supprimé la seule
+liste complète du produit.
+
+**BALAYAGE DE FAMILLE (même commit)** : `unterkunftImpakt` tenait une COPIE de
+l'arithmétique du terme (fenêtre, comparaison, signe) — supprimée, il appelle
+`vertragsHinweis`. Le total du KPI sort du JSX et devient `fristenImBlick`,
+écrit une seule fois.
+
+**VERDICT : `PASS-JOUE`** — chunk `index-DUeums3w.js`, Version ID
+`b044c557-9700-412c-8a86-fdbdc972ab1e`, vérifié au `script[src]` AVANT le geste.
+KPI **0 → 1**, accordé à la ligne que l'écran écrivait déjà.
+
+**DIFFÉRENTIEL A→B→C→A′** par la porte du produit (`⏰ Vertragswarnung`) :
+`60` → KPI **1** · `FRISTEN (8)` ; `27` → KPI **0** · `FRISTEN (7)`, ligne
+**disparue** ; `28` (borne exacte) → KPI **1** · `FRISTEN (8)`, ligne revenue ;
+`60` rendu → sol identique. Le KPI et le panneau partagent **la même frontière
+et le même `≤` inclusif**, pas seulement un nombre.
+
+**TÉMOINS IMMOBILES aux 4 états** : `KAPAZITÄT 1/14 · 13 frei · 7.14 % genutzt`,
+`MIETE GESAMT 2300,00 €`, `LEERSTAND 2300,00 €`, `OPTIMIERUNG (7)` (3×
+`ZUSAMMENLEGEN?`, 3× `KRITISCH LEER`, `UNTERBELEGT 1/4 (25 %)`), et les 7
+autres lignes du panneau au caractère près. **Le panneau n'a gagné aucune
+ligne** — le correctif touche le compteur, pas l'affichage.
+
+**0 erreur console · 1 241 requêtes `/rest/v1/`, toutes `200`.**
+
+**Banc `n256`** — 12/12 à deux étages (UNIT 6 · KETTE 6), rouge-avant **1/12**
+avec le message exact de la mesure : `mesuré à l'écran : le KPI disait 0, il
+doit dire 1: expected +0 to be 1`. Suite complète : **7 945 / 7 946** à
+`--testTimeout=25000` (le seul rouge est un timeout de concurrence, voir FLAKY).
+
+**RÉSERVE conservée** : la colonne 🏠 de l'Einsatztabelle (consommateur direct
+de `vertragsHinweis`) n'a **pas** été rouverte à l'écran ce tick — elle exige
+d'ouvrir un jour précis du Wochenplan. Elle n'est pas touchée par le correctif
+(sa signature et son comportement sont inchangés) et elle a été jouée au tick
+précédent ; l'accord colonne↔KPI est prouvé au banc sur 7 fenêtres × 2 maisons
+(n256 AVAL ②). Voisin latéral re-joué à l'écran à sa place : `Wochenplan ▸
+Planungsqualität` — `3× UNTERKUNFT`, `Unterkunft-Fälle 0`,
+`2× NICHT BEURTEILBAR`, rendu sans erreur.
+
+Captures : `n256-A-kpi-0-mais-vertrag-endet-28-tagen.jpeg` (l'écran qui se
+contredit), `n256-B-kpi-1-accorde-au-panneau.jpeg`.

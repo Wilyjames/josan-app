@@ -1,54 +1,63 @@
 PROTOCOL=v6
 PHASE=P1 (TESTS 1..100)
 CURSOR=**TEST 59 — APERÇU EN TEMPS RÉEL** (`TEST-ULTIME-COMPLET.md` l. 883, § « X. MATÉRIEL »).
-  ⚠ La file RETEST porte encore **1 ligne `OPEN`** (`P3` « `auslaufend` n'est lu par aucun
-  écran ») : le mode au prochain boot est **RETEST**, pas TESTS.
-STATUS=✅ **TICK_CLOSED — RETEST P2 joué et CLOS, sans nouveau défaut, sans une ligne de code.**
-LAST_CLOSED=**RETEST P2 « revalidation après le n°255 » — le second seuil réglé pour de bon.**
-  ① **LE GESTE** : `⚙ REGELN ▸ WARNUNG UNTERBELEGT UNTER` en quatre états —
-  `50 %` (trouvé) → `20 %` → **`25 %`** → `50 %` (rendu). Seule maison observable en prod :
-  `P-TEST51-TEILBELEGT`, **1/4 = 25 %** ; le sens qui discrimine est la **baisse**.
-  ② **LES DEUX PANNEAUX NE SE QUITTENT PAS** : `💡 OPTIMIERUNG (7)↔(6)` et
-  `⚠ KOSTET FÜR NICHTS (8)↔(7)`, la ligne `UNTERBELEGT · P-TEST51-TEILBELEGT` présente ou
-  absente **des deux à la fois**. C'était l'unique occurrence de la famille du n°255 dont
-  l'effet écran n'avait jamais été joué.
-  ③ **LA MESURE QUI VAUT LE DÉPLACEMENT** : à seuil `25 %` sur une maison à `25 %`, les deux
-  se taisent ⇒ même nombre **ET même `<` strict**. Pas seulement une valeur partagée : la
-  même frontière.
-  ④ **UNE PRÉMISSE DE LA FILE CORRIGÉE PAR LA MESURE** : les cartes de `🏠 Unterkünfte` ne
-  lisent PAS `auslastungsScore` (elles lisent `belegungsAnzeige`) — jouées quand même,
-  **identiques** en A et B. Témoin, pas consommateur ; arête retirée d'IMPACT-GRAPH.
-  ⑤ **MONEY** : `MIETE GESAMT 2300,00 €` · `LEERSTAND 2300,00 €` · `BIS ZU 1000,00 €/MONAT`
-  identiques aux 4 états. Immobiles aussi : 3× `ZUSAMMENLEGEN?`, 3× `KRITISCH LEER`,
-  `VERTRAG ENDET … 28 Tagen (2026-09-15)`, `⏰ Vertragswarnung 60`.
-  ⑥ **0 erreur console · 0 réponse 4xx/5xx sur `/rest/v1/`** (1 040 requêtes, toutes 200).
-NEXT_DEFECT=n256 (nextN = 256)
+  ✅ La file RETEST est **VIDE** (0 ligne `OPEN`) : le mode au prochain boot est **TESTS**.
+STATUS=✅ **TICK_CLOSED — RETEST P3 tranché à l'écran ; il a livré le DÉFAUT n°256, corrigé et prouvé.**
+LAST_CLOSED=**RETEST P3 « `auslaufend` n'est lu par aucun écran » → n°256 — le KPI ne comptait qu'une moitié du fait.**
+  ① **LA MESURE A RETOURNÉ LA QUESTION.** La file demandait : un écran la lit, ou elle
+  disparaît. Avant d'écrire une ligne, les trois onglets du module se contredisaient —
+  KPI `VERTRÄGE: FRIST IM BLICK` = **0** ; 12 cm plus bas `VERTRAG ENDET ·
+  P-TEST51-FRIST-NAH: Vertrag endet in 28 Tagen (2026-09-15)` ; fiche de la même maison
+  `AKTIV · 📄 Vertrag 2026-06-01 → 2026-09-15`. La valeur n'était pas seulement morte :
+  **son absence faisait mentir un chiffre.**
+  ② **LA CAUSE** : les 3 Verträge sont `BEENDET` (bis 2026-08-18) ⇒ `vertragsAlarm`
+  (qui parcourt la collection) rend `[]` ; or `verschwendung` n'écrit sa ligne que pour
+  `quelle === "fiche"` (l. 302), **exprès** pour ne pas la doubler. Les deux moitiés se
+  complètent dans le PANNEAU ; le KPI n'en lisait qu'une. `impakt.auslaufend` **était
+  déjà** la liste complète (les deux sources, par l'autorité n°253/254).
+  ③ **DÉCISION : un écran la lit** — motif : le KPI promet le fait par son propre titre
+  et le contredisait sur le même écran. Balayage de famille : `unterkunftImpakt` ne
+  recopie plus l'arithmétique du terme (il appelle `vertragsHinweis`), et le total sort
+  du JSX pour devenir `fristenImBlick`, écrit une seule fois.
+  ④ **DIFFÉRENTIEL A→B→C→A′** par la porte du produit (`⏰ Vertragswarnung`) : `60`→KPI
+  **1** · `27`→**0** et la ligne du panneau DISPARAÎT (`8→7`) · `28` (borne exacte)→les
+  deux REVIENNENT · `60` rendu → sol identique. **Même frontière ET même `≤` inclusif**,
+  pas seulement un nombre partagé.
+  ⑤ **MONEY** : `MIETE GESAMT 2300,00 €` · `LEERSTAND 2300,00 €` · `KAPAZITÄT 1/14` ·
+  `OPTIMIERUNG (7)` immobiles aux 4 états. **Le panneau n'a gagné aucune ligne.**
+  ⑥ **0 erreur console · 1 241 requêtes `/rest/v1/`, toutes `200`.** Banc `n256` **12/12**
+  à deux étages, rouge-avant **1/12** au message exact de la mesure (`expected +0 to be 1`).
+NEXT_DEFECT=n257 (nextN = 257)
 LAST_COMMIT=`(ce tick)` — voir git log
-LAST_BUILD=**index-DXCfsFb7.js** (relu en fin de tick) — aucun code changé, aucun déploiement
-AUTH_STATE=**AUTHENTIFIÉ** — onglet retrouvé, aucun bootstrap. 3 timeouts Playwright et 1
-  transport drop, **jamais consécutifs sur le même geste** (chaque action ayant abouti au
-  contrôle DOM suivant) → pas de drapeau BROWSER-WEDGED.
-  ✅ **MIGRATIONS — LA PORTE A CHANGÉ DE MAIN PENDANT CE TICK** (commit `f2a2ffc`, 15:16,
-  Wilfrid) : ce n'est plus le worker qui franchit l'étape 10b — **le superviseur exécute
-  `migration-supabase.ps1` avant chaque worker** et pose `localdir/MIGRATION-FRAICHE` sur
-  `APPLIQUE`. Le devoir du worker : **si ce drapeau existe, la vérification écran+console
-  est son PREMIER travail**, et il n'efface le drapeau qu'après preuve écrite dans RESUME.
-  État à la clôture : **drapeau absent**, et le log superviseur ne porte pas encore de
-  ligne « Migrations » — la mécanique neuve est arrivée **après** le lancement du worker 4
-  (15:09). Rien à vérifier ce tick ; **plus rien à débloquer par Wilfrid**. Pour mémoire :
-  les 9 refus précédents venaient bien du mur de permissions, dans les trois orthographes.
+LAST_BUILD=**index-DUeums3w.js** · Version ID `b044c557-9700-412c-8a86-fdbdc972ab1e`
+AUTH_STATE=**AUTHENTIFIÉ** — onglet retrouvé, aucun bootstrap. Un timeout et deux
+  transport drops sur `browser_evaluate`, **jamais 3 de suite** (`browser_tabs` a répondu
+  entre-temps) → pas de drapeau BROWSER-WEDGED.
+  ⚠ **MIGRATIONS — LE SUPERVISEUR A ESSAYÉ ET ÉCHOUÉ À 15:35, PUIS WILFRID A RÉPARÉ LA
+  PORTE À 15:37.** Log : `Migrations : ECHEC_MIGRATION` (exit 7) sur
+  `20260806000000_app_state_version_cas.sql` — **erreur JSON, pas Postgres** : PS 5.1
+  envoyait le corps en Latin-1 et le premier accent (le tiret cadratin ligne 2) cassait
+  le JSON chez l'API. **PRODUCTION INTACTE** (« 0 deja appliquee(s) avant celle-ci »,
+  BEGIN/COMMIT annulé). Statut hors nomenclature ⇒ enregistré, tick poursuivi sans
+  migrations, aucun contournement inventé. Wilfrid a corrigé lui-même (`7969dba`, envoi
+  en OCTETS UTF-8) — **poussé par ce tick**. **CONSÉQUENCE POUR LE PROCHAIN WORKER** :
+  la porte devrait passer, **5 migrations sont EN ATTENTE**
+  (`app_state_version_cas`, `app_state_rls`, `rolle_unterkunft_fg_pm`,
+  `rolle_zuordnung_drei_neue`, `app_state_lohn_rollen`) ; si `MIGRATION-FRAICHE` apparaît,
+  la vérification écran+console **un par un** est le PREMIER travail du tick.
 OPEN_RESERVES=TEST 8 · 10 · 11 · 12 · 15 · 16 (semis P-* à faire) · 23 · 24 · 46 · n°240
-  · n°242 · TEST 56 porte ③ · n°245 · TEST 57 (a)(b) · n°247 (a)(b)(c) · TEST 58 (a)(b)
+  · n°242 · TEST 56 porte ③ · n°245 · TEST 57 (a)(b) · TEST 58 (a)(b) · n°247 (a)(b)(c)
   · n°249 · n°250 `wiederherstellen` sans bouton à son nom · `datencenterBadge` lu par
   aucun écran · `heuteMonat` RESERVE(écran) · limite mensuelle Kraftstoff RESERVE(écran)
-  · refus de `schichtTor` non observable · **NOUVEAU** `unterkunftImpakt` multi-jours
-  RESERVE(écran) : `UnterkunftUebersicht` calcule `tag = heute()`, l'écran n'a **aucun**
-  sélecteur de date — dimension couverte au banc seulement.
+  · refus de `schichtTor` non observable · `unterkunftImpakt` multi-jours RESERVE(écran)
+  · **NOUVEAU** colonne 🏠 de l'Einsatztabelle non rouverte au n°256 (code intact, jouée
+  au tick précédent, accord colonne↔KPI prouvé au banc sur 7 fenêtres × 2 maisons).
 REOPENED_CHAINS=aucune (phase 2 non entamée) · REOPENED_AXES=aucun (phase 3)
-OPEN_RETESTS=**1 ligne** — `P3` **`unterkunftImpakt.auslaufend` n'est lu par AUCUN écran**
-  (forme (ii) nommée, non traitée) : décision d'écran, **pas de banc** — soit un écran
-  l'affiche, soit elle disparaît. Voisine de `datencenterBadge` et `heuteMonat`.
-STALE_PASSES=aucun. Tick sans code : chunk inchangé, réglage rendu à sa valeur trouvée.
-FLAKY_BLOCKERS=aucun.
-NEXT_ACTION=**RETEST `P3` « `auslaufend` sans lecteur »** (trancher à l'écran), puis
-  **TEST 59 — Aperçu en temps réel** (`TEST-ULTIME-COMPLET.md` l. 883).
+OPEN_RETESTS=**aucun** — la dernière ligne `OPEN` (`P3 auslaufend`) est CLOSED par le n°256.
+STALE_PASSES=aucun. Le n°256 ne touche que `unterkunft/logic.js` et `UnterkunftUebersicht`;
+  leurs consommateurs (KPI ×3, panneaux) ont été re-mesurés dans le même tick.
+FLAKY_BLOCKERS=aucun. Une ligne `EXPLIQUÉ` ajoutée : suite complète rouge sous charge
+  (8 puis 9 FAIL, ensembles DIFFÉRENTS, presque tous des timeouts 5 s) — **7 945/7 946 à
+  `--testTimeout=25000`**, et les 7 fichiers rejoués seuls font 68/68. Listes complètes
+  relues : aucun vrai échec caché.
+NEXT_ACTION=**TEST 59 — Aperçu en temps réel** (`TEST-ULTIME-COMPLET.md` l. 883).

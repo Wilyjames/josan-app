@@ -280,3 +280,37 @@ n'est pas déduit du code : c'est joué (STATE-DIFFS § RETEST P2 après le n°2
 **RESERVE(écran)** : la dimension **multi-jours** de ce fait (et de `unterkunftImpakt`)
 n'est pas jouable — `UnterkunftUebersicht` calcule `tag = heute()` et l'écran n'offre
 aucun sélecteur de date. Couverte au banc seulement, jamais déclarée jouée.
+
+## « une échéance de contrat à surveiller » — tranché le 18.08 (n°256)
+
+**LE FAIT** : cette maison a-t-elle un engagement qui se termine bientôt ?
+
+**AUTORITÉ** : `vertragsEndeAm` / `vertragsHinweis` (n°253 puis n°254) — le
+Vertrag actif fait foi, la fiche (`u.vertragsEnde`) est le repli. UNE règle de
+choix, écrite une fois.
+
+**ÉCRIVAINS** : l'onglet `📄 Verträge & Zahlungen` (collection) et la fiche
+`🏠 Unterkünfte` (champ `vertragsEnde`).
+
+**DÉCLENCHEUR** : rendu de `UnterkunftUebersicht` au jour `heute()`.
+
+**CONSOMMATEURS** (tous prouvés à l'écran) :
+- `verschwendung#vertrag_endet` → ligne du panneau **pour la source « fiche »
+  uniquement** (l. 302) ;
+- `vertragsAlarm` (écran) → ligne du panneau **pour la collection**, plus les
+  **Kündigungsfristen** ;
+- `unterkunftImpakt#auslaufend` → **le KPI**, via `fristenImBlick` (n°256) ;
+- `unterkunftImpakt#abgelaufen` → le suffixe rouge « · N abgelaufen » ;
+- colonne 🏠 de l'Einsatztabelle → `vertragsHinweis` directement (n°254/255).
+
+**CE QUI EST TRANCHÉ** : il n'y avait pas deux autorités concurrentes, mais
+**deux moitiés d'une même liste** réparties exprès entre deux consommateurs
+d'écran — et un troisième consommateur (le KPI) qui n'en lisait qu'une. La
+liste complète existait déjà (`auslaufend`) ; le correctif la branche au lieu
+d'en fabriquer une quatrième. `SINGLE_SOURCE` est donc satisfait pour ce fait :
+un seul choix de source, une seule arithmétique, un seul total affiché.
+
+**RESTE DISTINCT, ET DOIT LE RESTER** : la *Kündigungsfrist* n'est pas le
+*terme*. Elle est portée par le contrat (pas par la maison), elle a sa propre
+date limite, et une maison peut être dans l'une sans l'autre. Le KPI les
+ADDITIONNE sans les confondre.
