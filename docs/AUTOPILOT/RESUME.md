@@ -25,7 +25,7 @@ LAST_CLOSED=**TEST 56 — les quatre clauses rendues à l'écran.**
   confirmée. Cas neuf mesuré : Schicht **passée** → le bouton fait passer le
   plan `KW 34` → **`KW 32`** sur la bonne Schicht, `✓ Bestätigen` offert.
 NEXT_DEFECT=n244 (nextN = 244 — aucun défaut nommé ce tick)
-LAST_COMMIT=(voir git log — commit des registres du TEST 56, poussé)
+LAST_COMMIT=`39f2a58` — TEST 56 clos (poussé sur origin/v2-socle)
 LAST_BUILD=**index-uFjM8ZXK.js**, Version ID `8c6b5739-daa7-4868-9ffc-135a3015f397`
 AUTH_STATE=**AUTHENTIFIÉ**, profil GESCHÄFTSFÜHRUNG, session retrouvée sur
   disque après la relance du serveur — **aucun AUTH_BOOTSTRAP nécessaire**.
