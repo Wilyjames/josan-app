@@ -23,7 +23,8 @@ LAST_CLOSED=**RETEST P1 — n°244 : la Schicht ANNULÉE retirée des deux actes
   le « ou » de « Grund ODER Schicht angeben » ne tenait jamais, alors que le
   magasin l'acceptait déjà. Banc `n244` **23/23** (rouge-avant **9/18**).
 NEXT_DEFECT=n245 (nextN = 245)
-LAST_COMMIT=`9567acf` — n244 (à pousser avec les registres de ce tick)
+LAST_COMMIT=`a08fe34` — registres du n244 (poussé sur origin/v2-socle ;
+  le correctif lui-même est `9567acf`)
 LAST_BUILD=**index-9eGpAGQS.js**, Version ID `043839b5-6003-4fcc-a239-a1d8cefb4d8f`
 AUTH_STATE=**AUTHENTIFIÉ**, profil Administrator. Session retrouvée sur disque
   au boot (`Profil wählen`), aucun AUTH_BOOTSTRAP. ⚠ Le serveur Playwright
