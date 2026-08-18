@@ -75,6 +75,9 @@ function BelegUpload({ anfrage, onEinreichen, toast }) {
         // Bloc 16 : TOUS les champs lus (par ticket, avec incertitudes) —
         // archivés sur le Beleg pour la Prüfung du gestionnaire.
         ocrTickets: tickets,
+        // n°242 : l'avertissement affiché juste au-dessus voyage AVEC le
+        // Beleg. Il ne servait qu'ici, à celui qui n'arbitre pas.
+        ocrNichtGelesen: ungelesen,
         baustellen: belegOpt.filter((o) => served.has(o.schichtId)),
         trajektReal: trajekt, kmStand,
       });

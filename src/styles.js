@@ -2197,6 +2197,11 @@ button.kf-item-z-klick:hover .kf-spring{opacity:.9}
 .inp.kf-betrag{width:120px;flex:0 0 auto}
 .kf-ocr{font-size:var(--fs-sm);font-weight:800;color:${C.blue};background:#E7EEF6;border-radius:9px;padding:5px 9px}
 .kf-ocr.laeuft{color:${C.slate};background:${C.lineSoft};animation:pulse 1s infinite alternate}
+/* n°242 : la classe "warn" était écrite dans le JSX depuis le premier jour et
+   n'existait nulle part ici — l'avertissement « fichier sans montant lisible »
+   sortait dans le MÊME bleu que le chiffre lu. Un avertissement qui a l'air
+   d'une information n'avertit personne. */
+.kf-ocr.warn{color:${C.red};background:${C.redSoft};font-weight:900}
 .btn-prim.kf-beleg-send{width:auto;padding:10px 16px;font-size:var(--fs-md);margin-left:auto}
 .kf-belegok{font-size:var(--fs-sm);color:${C.body}}
 [data-theme=dark] .kfs-head,[data-theme=dark] .kfs-body,[data-theme=dark] .kf-item,

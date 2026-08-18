@@ -484,6 +484,40 @@ export function ocrAbweichung(beleg) {
   return { differenz, weicht: Math.abs(differenz) >= 0.01 };
 }
 
+/** n°242 — CE QUE L'OCR N'A PAS SU TRANCHER, pour l'écran qui DÉCIDE.
+ *  `ungeleseneDateien` et les montants multiples d'un ticket étaient calculés
+ *  au dépôt et montrés au SEUL Mitarbeiter — celui qui n'arbitre rien. Le
+ *  gestionnaire, lui, voyait « OCR gelesen 7,00 € » avec un bouton pour en
+ *  faire le montant payé, sans savoir qu'un fichier n'avait pas été lu ni
+ *  qu'une page portait plusieurs montants. Une seule autorité, lue par les
+ *  deux écrans.
+ *
+ *  `dateien` : fichiers sans montant lisible — la mesure du dépôt
+ *  (`ocrNichtGelesen`) fait foi ; à défaut (Belege d'avant ce champ) on
+ *  déduit des tickets, avec la MÊME règle que `ungeleseneDateien` : un
+ *  fichier compte comme lu dès qu'un de ses tickets porte un montant. Un
+ *  fichier qui n'a produit AUCUN ticket ne se déduit pas — il ne se mesure
+ *  qu'au dépôt, et son silence reste un silence plutôt qu'un faux zéro.
+ *  `mehrfach` : les tickets qui portaient PLUSIEURS montants (Multitank). */
+export function ocrLuecken(beleg) {
+  const b = beleg || {};
+  const tickets = Array.isArray(b.ocrTickets) ? b.ocrTickets : [];
+  const gemessen = Array.isArray(b.ocrNichtGelesen) ? b.ocrNichtGelesen : null;
+  let dateien;
+  if (gemessen) {
+    dateien = gemessen.map((x) => ({ datei: (x && x.datei) || "", ticket: !!(x && x.ticket) }));
+  } else {
+    const mitBetrag = new Set(tickets.filter((t) => t && t.betrag != null).map((t) => t.datei));
+    dateien = [...new Set(tickets.map((t) => t && t.datei))]
+      .filter((d) => !mitBetrag.has(d))
+      .map((datei) => ({ datei: datei || "", ticket: true }));
+  }
+  const mehrfach = tickets
+    .filter((t) => t && Array.isArray(t.betraege) && t.betraege.length > 1)
+    .map((t) => ({ datei: t.datei || "", seite: t.seite == null ? null : t.seite, betraege: t.betraege }));
+  return { dateien, mehrfach };
+}
+
 /** Saldi par Mitarbeiter (dérivés des bewegungen — jamais stockés) +
  *  Freischaltung de l'Aufrechnung. Inclut chaque MA qui a une Anfrage,
  *  une bewegung ou un konto. */

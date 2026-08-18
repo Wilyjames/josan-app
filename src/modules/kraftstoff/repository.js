@@ -252,7 +252,7 @@ const kv = {
   /** Upload du Tankbeleg par le MA (cahier §15) : la SAISIE du MA fait foi,
    *  l'OCR n'est stocké que comme Vorschlag ; Beleg < gesendet → bewegung
    *  négative (dette) sur le konto — miroir exact de la RPC serveur. */
-  async belegEinreichen({ maId, transaktionId, dateiId, dateiIds = [], belegBetrag, ocrBetrag, ocrTickets = [], baustellen = [], trajektReal = "", kmStand = null }) {
+  async belegEinreichen({ maId, transaktionId, dateiId, dateiIds = [], belegBetrag, ocrBetrag, ocrTickets = [], ocrNichtGelesen = [], baustellen = [], trajektReal = "", kmStand = null }) {
     const S = norm(await sGet(FUELREQ_KEY, null));
     const tx = S.transaktionen.find((t) => t.id === transaktionId);
     if (!tx) throw new Error("Transaktion nicht gefunden");
@@ -273,6 +273,13 @@ const kv = {
       // station, kraftstoff, menge, ticketNr, fahrzeug, waehrung, unsicher)
       // — des VORSCHLÄGE archivés pour la Prüfung, jamais la vérité.
       ocrTickets: Array.isArray(ocrTickets) ? ocrTickets : [],
+      // n°242 : ce que l'OCR n'a PAS su lire se mesure ICI, au dépôt — un
+      // fichier qui a fait échouer la lecture ne produit aucun ticket, donc
+      // rien en aval ne peut le déduire. Sans cette ligne, le gestionnaire
+      // reprenait « OCR gelesen » pour un tout, alors qu'il n'en couvrait
+      // qu'une partie.
+      ocrNichtGelesen: (Array.isArray(ocrNichtGelesen) ? ocrNichtGelesen : [])
+        .map((x) => ({ datei: (x && x.datei) || "", ticket: !!(x && x.ticket) })),
       status: "eingereicht", createdAt: jetzt,
       verbuchtDifferenz: Math.min(diff, 0), // pour le rebooking de la Prüfung
       // Wortlaut 19.07 : le MA déclare le trajet RÉEL + les Baustellen servies.

@@ -9,7 +9,7 @@
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro, tsLabel } from "../../../lib/format.js";
-import { nachPhasen, belegFehltSeitTagen, ocrAbweichung, saldenListe,
+import { nachPhasen, belegFehltSeitTagen, ocrAbweichung, ocrLuecken, saldenListe,
   echterVerbrauch, verbrauchAbweichung } from "../logic.js";
 import DateiLink from "./DateiLink.jsx";
 // Le fil vit maintenant dans son propre fichier : le MITARBEITER le voit aussi
@@ -28,6 +28,8 @@ const BEWEGUNG_LABEL = {
 function BelegPruefung({ a, belegPruefen, toast }) {
   const b = a.beleg;
   const abw = ocrAbweichung(b);
+  // n°242 : ce que l'OCR n'a pas su trancher — lu ici, devant la décision.
+  const luecken = ocrLuecken(b);
   const [korrektur, setKorrektur] = useState("");
   const [korrOffen, setKorrOffen] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -58,6 +60,17 @@ function BelegPruefung({ a, belegPruefen, toast }) {
         {abw && abw.weicht &&
           <span className="kf-pruef-abw">⚠ {tt("Abweichung")} {euro(abw.differenz)}</span>}
       </div>
+      {/* n°242 : le chiffre lu ne vaut que pour ce qui a PU être lu. Le
+           Mitarbeiter en était averti ; celui qui DÉCIDE, non — juste à côté
+           du bouton « OCR übernehmen » qui en fait le montant payé. On NOMME,
+           on ne bloque pas : l'OCR est une aide, jamais un arbitre, et la
+           saisie du Mitarbeiter fait foi. */}
+      {luecken.dateien.length > 0 && (
+        <span className="kf-ocr warn">
+          ⚠️ {luecken.dateien.length} {tt("Datei(en) ohne lesbaren Betrag")} — {tt("Summe bitte selbst prüfen")}
+          {": "}{luecken.dateien
+            .map((d) => d.datei + (d.ticket ? "" : ` (${tt("nichts erkannt")})`)).join(" · ")}
+        </span>)}
       {/* CORRECTION 25.07 : le Mitarbeiter saisissait le TRAJET RÉEL et le
           COMPTEUR à chaque plein — et personne ne les relisait jamais. Deux
           gestes demandés pour rien. Ce sont pourtant les deux seules choses
@@ -102,6 +115,11 @@ function BelegPruefung({ a, belegPruefen, toast }) {
               t.menge != null && `${String(t.menge).replace(".", ",")} L`,
               t.ticketNr && `Nr. ${t.ticketNr}`, t.fahrzeug, t.waehrung,
             ].filter(Boolean).join(" · ") || tt("nichts erkannt")}
+              {/* n°242 : plusieurs pleins sur un même justificatif — le
+                   Mitarbeiter voyait les montants côte à côte, le gestionnaire
+                   n'avait que celui retenu. C'est pourtant lui qui tranche. */}
+              {Array.isArray(t.betraege) && t.betraege.length > 1 &&
+                <span> · {tt("mehrere Beträge")}: {t.betraege.map((x) => euro(x)).join(" / ")}</span>}
               {t.unsicher && t.unsicher.length > 0 &&
                 <span style={{ color: "#B4530A" }}> · ⚠ {tt("unsicher")}: {t.unsicher.join(", ")}</span>}
             </div>))}
