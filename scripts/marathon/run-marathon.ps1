@@ -334,6 +334,13 @@ $AllowedTools = @(
     "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\marathon\audit-campagne.ps1:*)",
     "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\\marathon\\audit-campagne.ps1:*)",
     "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/marathon/audit-campagne.ps1:*)",
+    # Migrations Supabase (decision Wilfrid, 18.08). Le script porte
+    # lui-meme ses cinq portes : coffre, banc a blanc, garde destructive,
+    # sauvegarde, ecart. Le worker peut l'appeler ; il ne peut PAS parler a
+    # la base autrement - ni psql, ni supabase brut, ni node arbitraire.
+    "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\marathon\migration-supabase.ps1:*)",
+    "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\\marathon\\migration-supabase.ps1:*)",
+    "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/marathon/migration-supabase.ps1:*)",
     "mcp__josan-playwright__*"
 )
 # REGLE DURE (Wilfrid, 17.08) : JAMAIS d'outils de sous-agents pour les
