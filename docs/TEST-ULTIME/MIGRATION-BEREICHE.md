@@ -23,6 +23,7 @@ Ordre imposé (rayon d'impact croissant, l'argent en dernier) :
 | M-6 | verwaltung | | | | | | OUVERT | |
 | M-7 | planung | | | | | | OUVERT | |
 | M-8 | lohn | | | | | | OUVERT | |
+| M-9 | dateien (binaires) | `file:*` + `state:fileindex` | Storage-Buckets + dateien/tankbelege/ma_dokumente/fahrzeug_dokumente | chaque document ROUVERT à l'écran | | | OUVERT | |
 
 États : `OUVERT`, `EN COURS`, `CLOS`, `RESERVE(motif)`.
 Un flip raté se re-flippe à `kv` IMMÉDIATEMENT, porte un n<NNN>, et ne se

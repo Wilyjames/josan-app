@@ -878,10 +878,37 @@ never the shared app_state blob. Writes that still land in KV after the
 flip are defects, family (ii). The KV keys of a flipped Bereich are FROZEN
 as archive — the worker never deletes them (werksreset rules own that).
 
-Phase M is DONE when read_from = "table" for all eight Bereiche, every
-ledger row is CLOS (or RESERVE with its exact reason), and a full
-console+network sweep across all Bereiche shows zero error. Then HANDOFF-1
-builds ABDECKUNG on the NEW architecture.
+M-9 — DATEIEN (binaries), last of phase M. Measured 18.08: every file
+(photo, AU, Lohnabrechnung, Beleg) lives as base64 inside app_state via
+`sSet("file:"+id)` (src/lib/files.js), capped at ~2.5 MB by the store, not
+by need; Supabase Storage is never used; the metadata tables (dateien,
+tankbelege, ma_dokumente, fahrzeug_dokumente) exist in production with
+ZERO rows. The `state:fileindex` key exists only because file:* keys were
+already LOST once at a restore (audit 23.07 — the code comment says so).
+
+Protocol, same law as M1..M8:
+  a. create the buckets and their policies BY MIGRATION FILE
+     (storage.buckets/storage.objects are tables — the
+     migration-supabase.ps1 door applies, authenticated-only access);
+  b. enumerate file:* through state:fileindex AND by scanning keys
+     (the index has lost files before — trust neither alone);
+  c. upload each binary to its domain bucket, write its metadata row,
+     link it to its business object;
+  d. switch the readers (getFile/saveFile) to Storage with short-lived
+     signed URLs; new uploads stop writing base64 to KV;
+  e. VERDICT ON SCREEN, file by file: every migrated document must
+     REOPEN and RENDER in the app (a Beleg that no longer displays is a
+     defect, not a statistic); console zero, network zero on /storage/;
+  f. the 2.5 MB compression cap may then be raised — decide from what the
+     screens need, not from what the store tolerated;
+  g. file:* keys stay FROZEN as archive — never deleted by the worker.
+  ⚠ browser-side work uses the PAGE's own loaded modules — never
+  import('/src/...') from the console (second-instance trap, documented).
+
+Phase M is DONE when read_from = "table" for all eight Bereiche, M-9 is
+CLOS, every ledger row is CLOS (or RESERVE with its exact reason), and a
+full console+network sweep across all Bereiche shows zero error. Then
+HANDOFF-1 builds ABDECKUNG on the NEW architecture.
 
 P2 — K0..K12
 
