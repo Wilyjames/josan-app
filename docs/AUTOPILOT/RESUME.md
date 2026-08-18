@@ -24,7 +24,7 @@ LAST_CLOSED=**RETEST P2 (né de la portée du n°245).** ① La course prescrite
   légitime) est prouvé à l'écran au n°245 ; le refus lui-même l'est au banc
   `n245` **25/25**, 6 cas KETTE rouges avant.
 NEXT_DEFECT=n246 (nextN = 246)
-LAST_COMMIT=voir `git log` — registres du RETEST P2 (poussé sur origin/v2-socle)
+LAST_COMMIT=`63006c6` — registres du RETEST P2 (poussé sur origin/v2-socle)
 LAST_BUILD=**index-B9xWgcGe.js**, Version ID `9f98a96e-bd05-4120-b44e-f022fe9ad905`
   (inchangé — aucun code touché ce tick)
 AUTH_STATE=**AUTHENTIFIÉ**, profil Administrator. Session retrouvée sur disque
