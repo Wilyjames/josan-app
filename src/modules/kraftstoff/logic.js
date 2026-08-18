@@ -748,16 +748,22 @@ export function mitAutoRecap({ fahrten, anfragen, periode = "woche", ankerIso })
         && String(a.createdAt || "").localeCompare(String(alt.createdAt || "")) > 0))
       jeSchicht.set(a.schichtId, a);
   }
+  // n°246 : une Anfrage GENEHMIGT est elle-meme une source de ligne — comme
+  // dans `wocheDynamisch` (« le tableau suit la realite »). Le Wortlaut veut
+  // « un recapitulatif de TOUT les mitarbeiter qui ont la voirture pour aller
+  // au schicht » : un homme dont le carburant est libere pour sa Schicht a la
+  // voiture, que la case « mit Auto » du plan soit cochee ou non.
   const zeilen = (fahrten || [])
-    .filter((f) => f && f.auto && f.zaehlt !== false && f.datumIso
-      && key != null && periodenKey(f.datumIso, "tag") != null
-      && periodenKey(f.datumIso, periode) === key)
     .map((f) => {
-      const anfrage = (f.schichtId && jeSchicht.get(f.schichtId)) || null;
+      const anfrage = (f && f.schichtId && jeSchicht.get(f.schichtId)) || null;
       return { ...f, anfrage,
+        ausAnfrage: !!(anfrage && istGenehmigt(anfrage.status) && !(f && f.auto)),
         belegFehlt: !!(anfrage && istGenehmigt(anfrage.status)
           && (!anfrage.beleg || anfrage.beleg.status === "fehlt")) };
     })
+    .filter((f) => f && (f.auto || f.ausAnfrage) && f.zaehlt !== false && f.datumIso
+      && key != null && periodenKey(f.datumIso, "tag") != null
+      && periodenKey(f.datumIso, periode) === key)
     .sort((a, b) => a.datumIso.localeCompare(b.datumIso) || a.name.localeCompare(b.name));
   const genehmigt = zeilen.filter((z) => z.anfrage && istGenehmigt(z.anfrage.status));
   return {

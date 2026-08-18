@@ -15302,3 +15302,315 @@ Captures : `p2-n245-A-tausch-arme-20-08-senden-actif`,
 > transforme « il reste a voir le refus » en « aucun ecran ne peut le montrer,
 > et voici pourquoi ». Le negatif etabli vaut mieux qu'un OPEN qui revient a
 > chaque tick.
+
+---
+
+# TEST 57 — ADRESSES, KILOMÈTRES ET VÉHICULE — **PASS-JOUÉ** (défaut n°246 corrigé, question de lignage du TEST 54 **TRANCHÉE**)
+
+Spec (`TEST-ULTIME-COMPLET.md` l. 864) : « départ et arrivée · km et aller-retour
+· le véhicule choisi · consommation et coût · la modification manuelle et sa
+trace · une demande approuvée écrase sa ligne d'estimation ».
+
+Joué en production le 18.08, profil **Administrator**, écran **Kraftstoff →
+📊 Auswertung (Wochen-Tabelle)**, **KW 34 · 17.08-23.08.26**.
+Chunk de départ `index-B9xWgcGe.js`, chunk d'arrivée `index-CjbboNC5.js`
+(Version ID `6cdd5cee-1308-4ec8-a3df-abda51ba6f11`), relu au `script[src]`
+AVANT chaque geste.
+
+## Ce que l'écran déclare lui-même
+
+L'en-tête de la section porte son propre contrat, mot pour mot :
+
+> « Angezeigte km = HIN- & RÜCKFAHRT (Straßenroute OpenStreetMap × 2) · Liter =
+> km × 8 l/100 (Bus 12 l/100) · Kosten = Liter × 2,00 € · Start je Zeile frei
+> änderbar (nur hier — Stammdaten bleibt unberührt) · km manuell überschreibbar
+> (Eingabe = Hin+Rück) · **GENEHMIGTE ANFRAGEN überschreiben ihre Zeile: km
+> inkl. Umwege, echter Start & Ziel, Kosten = freigegebener Betrag** »
+
+Les six points de la spec sont donc vérifiables **contre une promesse écrite**,
+pas contre une intuition. C'est ce qui a été fait.
+
+## ① Départ, arrivée, détour — et son explication
+
+Ligne mesurée (Leitstand ET Wochen-Tabelle, deux écrans, même objet) :
+
+| | valeur rendue |
+|---|---|
+| `●` Startpunkt | `Hauptstr. 12, 67059 Ludwigshafen` |
+| `○` Umweg | `Industriestr. 40, 68169 Mannheim — P-K54 Material fuer die Baustelle im Lager abgeholt` |
+| `◉` Endpunkt | `Bahnhofstr. 5, 67346 Speyer` |
+| `↩` | `… und zurück` |
+
+Dans la Wochen-Tabelle le détour est **replié** en puce `+1 UMWEG(E)`, et son
+texte complet vit dans l'attribut `title` — relevé au DOM, **pas** à
+l'`innerText` (leçon des pièges) : le `title` rend l'adresse **et son motif**.
+Wortlaut clause 10 : « mettre son adresse de depard, **ses umwegs avc
+Explications** et tout ses endpunkt aller retour » — les trois y sont, et
+l'explication du détour aussi.
+
+Les deux adresses sont **genau** au sens du n°76 (Straße + PLZ + Ort des deux
+côtés), la règle du 04.08 : « il doit avoir la straße la rue et la ville
+obligatoirement … au depart comme a l arrivee ».
+
+## ② km et aller-retour — l'arithmétique tient sur TROIS lignes indépendantes
+
+Le Leitstand porte trois demandes, de véhicules et de formes différentes. Elles
+donnent trois équations que rien n'oblige à concorder :
+
+| demande | trajet | véhicule | km | Vorschlag |
+|---|---|---|---|---|
+| T14-MA-B · Schicht | LU → **Umweg Mannheim** → Speyer, **und zurück** | 🚗 Auto DA-AB 1100 Opel Astra | `53,9` | `8,62 €` |
+| T4-MA-STORNO · Schicht | LU → Speyer, **und zurück** | 🚗 Auto DA-AB 1100 | `43,6` | `6,98 €` |
+| T14-MA-B · Besonderheit | LU → Heidelberg, **SANS retour** | 🚐 Bus DA-AB 3900 Mercedes | `24` | `5,76 €` |
+
+- **Aller-retour** : LU→Speyer simple = `43,6 / 2 = 21,8 km`. La Besonderheit,
+  elle, n'affiche **aucun** `↩` et ses 24 km sont un simple. Le doublement
+  n'est donc pas décoratif : il suit le drapeau.
+- **Détour** : `53,9 − 43,6 = 10,3 km` de plus pour le crochet par Mannheim,
+  sur le même couple départ/arrivée. Le détour entre dans les km, comme la
+  clause 52 l'exige.
+- **Coût** : `53,9 × 8/100 × 2,00 = 8,624 → 8,62 €` · `43,6 × 8/100 × 2,00 =
+  6,976 → 6,98 €` · `24 × 12/100 × 2,00 = 5,76 €`. **Les trois tombent juste au
+  centime**, dont une avec la consommation du **Bus** — le modèle est le même
+  pour les deux véhicules, seul le l/100 change.
+
+## ③ Le véhicule choisi
+
+Chaque demande nomme son véhicule **par son type ET sa plaque** : `🚗 Auto ·
+DA-AB 1100 · Opel Astra`, `🚐 Bus · DA-AB 3900 · Mercedes-Benz`. Wortlaut
+clause 10 : « le mitarbeiter doit pouvoir choisir entre 2 sorte de voiture
+( Auto ou Bus) » et « quand le mitarbeiter fait le anfrage de carburant il doit
+signaler sa voiture ». Rendu.
+
+## ④ Consommation et coût — DIFFÉRENTIEL A→B→A′ sur le réglage
+
+Les trois réglages sont **à l'écran, en champs réels** (valeurs relevées à
+`input.value`, pas au texte) : `VERBRAUCH L/100 KM = 8`, `VERBRAUCH BUS
+L/100 KM = 12`, `KRAFTSTOFFPREIS €/L = 2`. Ce sont exactement les trois
+nombres que l'arithmétique du § ② avait fait sortir des données — **la mesure
+et le calcul se rejoignent sans avoir été mis d'accord**.
+
+Différentiel joué :
+
+| | Verbrauch | LITER de la ligne | KOSTEN |
+|---|---|---|---|
+| **A** | `8` | `4.3` | `7,00 €` |
+| **B** | `10` | **`5.4`** | **`7,00 €`** |
+| **A′** | `8` | `4.3` | `7,00 €` |
+
+`53,9 × 10/100 = 5,39 → 5.4` ✓. L'en-tête se réécrit dans le même geste
+(« Liter = km × **10** l/100 »). Wortlaut clause 52 : « on doit aussi pouvoir
+einstellen le verbrauch de la voiture et du bus » — **programmable, et c'est
+bien ce réglage qui fait autorité sur les litres**.
+
+**Le point important est la colonne qui n'a PAS bougé.** Le coût reste
+`7,00 €` en B : le montant **libéré** est immunisé contre un changement de
+paramètre. Sans quoi toucher un réglage réécrirait des sommes déjà décidées —
+c'est l'invariant MONEY, prouvé par un négatif.
+
+## ⑤ La modification manuelle et sa trace
+
+Deux formes de main humaine, toutes deux rendues :
+
+- **Sur le montant** : `Vorschlag 8,62 €` / `Freigegeben 7,00 €`, avec sa trace
+  en toutes lettres — `📝 P-K54 Arbitrage: Umweg Mannheim nur zur Haelfte
+  betrieblich — freigegeben 7,00 statt 8,62 EUR`. Le pied de l'écran l'écrit
+  comme une règle : « **Beide Beträge bleiben dauerhaft gespeichert** — der
+  Vorschlag ist eine Rechenhilfe, freigegeben wird, was du einträgst. »
+  L'estimation n'est pas effacée par la décision : les deux coexistent, et le
+  motif dit **pourquoi** elles diffèrent.
+- **Sur la ligne** : `Start je Zeile frei änderbar` et `km manuell
+  überschreibbar` — champs `input` présents sur une ligne d'estimation. Sur la
+  ligne **AUS ANFRAGE**, ces champs **n'existent pas** (vérifié au DOM : aucun
+  `input` dans les cellules START et KM H+R). Ce n'est pas un manque, c'est le
+  contrat : une demande approuvée n'est pas une estimation qu'on retouche.
+  **RÉSERVE assumée** : la surcharge manuelle elle-même n'a pas pu être jouée
+  — il n'existe **aucune** ligne d'estimation dans la base (`🚗 0 Einsätze mit
+  Auto` sur toutes les semaines ; KW 33 rend « Kein Auto-Einsatz. »). Elle
+  demande un semis P-\* « mit Auto » dans l'Einsatzplanung.
+
+## ⑥ Une demande approuvée écrase sa ligne d'estimation
+
+Ligne rendue : `Do · T14-MA-B · Hauptstr. 12, 67059 Ludwigshafen +1 UMWEG(E) ·
+Bahnhofstr. 5, 67346 Speyer · **53,9 ⛽ AUS ANFRAGE** · 4.3 · **7,00 €**`.
+
+Les trois écrasements annoncés sont vérifiés séparément :
+- **km** = `53,9`, ceux de la demande **détour compris** — pas une distance
+  OSM recalculée ;
+- **Start & Ziel** = les adresses **réelles de la demande**, pas l'adresse
+  Stammdaten du Mitarbeiter ni celle de la Baustelle ;
+- **Kosten** = `7,00 €`, le montant **libéré** — et non `8,62 €`, ni
+  `4,3 L × 2,00 €`. La ligne se laisse contredire par la décision humaine.
+
+> **Noté, et non retenu comme défaut** : sur cette ligne `LITER 4.3` et
+> `KOSTEN 7,00 €` ne sont pas cohérents entre eux (4,3 L × 2,00 € = 8,62 €).
+> C'est **voulu et juste** : les litres sont un fait **physique** (la route a
+> bien été faite), l'euro une décision **financière** (le détour n'était
+> qu'à moitié professionnel). Les confondre serait l'erreur.
+
+---
+
+# DÉFAUT n°246 — LE CONDUCTEUR PAYÉ MANQUAIT AU RÉCAPITULATIF
+
+## Ce qui a été mesuré
+
+**Deux panneaux du MÊME écran, la même semaine, le même homme — et ils se
+contredisaient.** Sous la Wochen-Tabelle qui venait d'afficher les `7,00 €` de
+T14-MA-B, le panneau « PLAN DER WOCHE (LESEN) — NUR MITARBEITER MIT AUTO »
+annonçait :
+
+```
+🚗 0 Einsätze mit Auto
+✓ 0 mit freigegebener Anfrage · 0,00 €
+Keine Auto-Einsätze in diesem Zeitraum.
+```
+
+`✓ 0 mit freigegebener Anfrage · 0,00 €` est **faux au sens strict** : il y a
+bien, cette semaine-là, **une** demande libérée, à **7,00 €**, rattachée à une
+Schicht (`P-TEST17-STORNO`, Do 20.08.26) et nommant son véhicule (`DA-AB 1100`,
+Opel Astra). L'homme a la voiture pour aller au chantier — mais la case
+« mit Auto » du plan n'est pas cochée pour lui ce jour-là.
+
+**C'est la question laissée OUVERTE au TEST 54**, portée en DATA-LINEAGE et
+renvoyée ici. Elle est maintenant **tranchée**.
+
+## Le Wortlaut d'abord — lu avant que la règle ne soit nommée
+
+Clause 54 (16.07) : « il doit aussi avoir acces a un recapitulatif de **tout**
+les mitarbeiter qui ont la voirture pour aller au schicht. il peut filtrer par
+jour par semaine et par moi..**et chaque afrage accepter doit avoir son
+tankbeleg**. »
+
+Le mot est « **tout** ». Et la seconde moitié de la phrase dit à quoi ce
+panneau sert vraiment : c'est **là** que les Tankbelege manquants se voient
+(`🧾 Beleg fehlt`, en rouge). Une demande libérée invisible ici est un reçu que
+ce panneau ne réclamera jamais.
+
+## Cause — FAMILLE (ii), UNE VALEUR QUE PERSONNE NE LIT
+
+`mitAutoRecap` (`kraftstoff/logic.js`) construisait ses lignes depuis `fahrten`
+seul, et le composant lui livrait déjà une liste **pré-filtrée**
+(`weekEinsaetze(w).filter(e => e.auto)`). Les `anfragen` n'y servaient que de
+**décoration** : une jointure par `schichtId` posée sur des lignes que le plan
+avait déjà produites. Le `schichtId` d'une Anfrage approuvée n'était donc
+**jamais lu comme source de ligne**.
+
+**Ce qui rend le diagnostic sûr plutôt qu'interprétatif** : la fonction voisine
+`wocheDynamisch`, dans le **même fichier**, fait déjà exactement l'inverse — et
+le dit dans son propre commentaire : « une Anfrage genehmigt sur une Schicht
+sans ligne auto **AJOUTE sa propre ligne** (le tableau suit la réalité) ». Deux
+fonctions, un seul fait métier, une seule des deux suivait la réalité. Ce n'est
+pas ma lecture du Wortlaut contre le code : c'est le code contre lui-même.
+
+## Balayage de famille — discriminant, pas mécanique
+
+Onze lecteurs de `e.auto` ont été relus. **Un seul est en défaut.** Les autres
+sont bornés au plan **par leur propre Wortlaut**, et les recopier aurait été la
+faute inverse :
+
+| lecteur | verdict | motif |
+|---|---|---|
+| `MitAutoRecap` / `mitAutoRecap` | **CORRIGÉ** | clause 54 dit « tout les mitarbeiter » |
+| `fuhrpark/logic.js` l. 430, `FuhrparkBereich` l. 1138 | **JUSTE** | Wortlaut : suivre les voitures « **du moins en fonction du einsatzplannung** » — le plan EST la borne voulue |
+| `App.jsx` l. 6056 (prognose) | **JUSTE** | se déclare « Voraussichtlicher … **Indikativ** — der Wochen-Verlauf unten bleibt maßgeblich » |
+| `App.jsx` l. 4539 (`autos` de la Wochen-Tabelle) | **JUSTE** | c'est `wocheDynamisch` qui ajoute ensuite les Anfragen |
+| `chat/logic.js`, `planNachricht.js`, `excel.js` | **JUSTE** | qui est planifié avec une voiture — question du plan |
+| `lib/geld.js` l. 111/126/145 | **QUESTION OUVERTE → file P2** | voir ci-dessous |
+
+**`geld.js` n'a PAS été touché.** `calcFuelWeek` calcule une **estimation** de
+semaine depuis les Einsätze `auto` du plan (distances OSM × réglages), et
+`fuelBy` répartit cet euro estimé sur les Baustellen pour la Rentabilität. Le
+montant **libéré** ne semble pas y entrer. C'est peut-être un second défaut de
+la même famille, et il touche l'argent des Baustellen — donc il mérite sa
+propre unité, sa propre mesure d'écran et sa propre décision. **Le corriger en
+aveugle dans ce commit aurait été exactement l'erreur que le n°244 a évitée en
+refusant de recopier le §508/509.** Ligne P2 ouverte.
+
+## Ce que le correctif ne fait pas — décisions écrites
+
+- **DECISION** — les **Besonderheiten** (Anfrage sans `schichtId`) restent
+  dehors. *Motif* : le panneau parle d'aller « **au schicht** », et le Wortlaut
+  leur donne déjà leur propre volet, « BESONDERE FAHRTEN (OHNE SCHICHT) ».
+- **DECISION** — une Anfrage seulement `eingereicht` n'ouvre **aucune** ligne.
+  *Motif* : c'est la **décision de libérer** qui établit qu'un homme a la
+  voiture ; une demande en attente ne prouve rien encore.
+- **DECISION** — le garde `zaehlt !== false` n'est **pas** touché. *Motif* : le
+  changer serait une autre question (le carburant versé sur une Schicht
+  annulée, clause 203 « doivent etre remboursés »), non mesurée ce tick ;
+  l'élargir en passant aurait été une règle métier inventée en silence.
+- **DECISION** — la ligne née d'une Anfrage porte la puce **`⛽ aus Anfrage`**.
+  *Motif* : elle ne doit pas se faire passer pour une case cochée du plan —
+  l'Einsatzplaner doit voir d'où elle vient. La clé i18n `aus Anfrage` existait
+  **déjà dans les six langues** (elle sert à la Wochen-Tabelle voisine) :
+  vocabulaire réutilisé, aucune chaîne neuve, aucune traduction due.
+
+## Correctif
+
+- `kraftstoff/logic.js#mitAutoRecap` — la jointure passe **avant** le filtre ;
+  une ligne est retenue si `f.auto` **OU** si elle porte une Anfrage approuvée
+  (`ausAnfrage`).
+- `kraftstoff/components/MitAutoRecap.jsx` — ne pré-filtre plus sur `e.auto` ;
+  c'est la logique qui tranche (un seul point de décision, testable), et la
+  puce `⛽ aus Anfrage` s'affiche sur la ligne concernée.
+
+## Banc `n246` — deux étages
+
+`src/modules/kraftstoff/__tests__/n246-der-bezahlte-fahrer-fehlte-in-der-uebersicht.test.js`
+— **17/17 verts**, rouge-avant **9/17 en échec** (dont **4 cas KETTE**).
+
+- **UNIT** (11) : ce qui ouvre une ligne et ce qui n'en ouvre pas — case
+  cochée · Anfrage libérée sans case · ni l'un ni l'autre · `eingereicht` ·
+  `abgelehnt` · les deux à la fois (**une seule ligne, pas deux**) · le garde
+  `zaehlt` · la période · le Tankbeleg · la Besonderheit exclue.
+- **KETTE** (6) : **AMONT** le plan réel (`planungRepository` + `weekEinsaetze`)
+  **et le vrai magasin** (`kraftstoffRepository.einreichen` puis `annehmen`) —
+  la garde du Bloc 17 s'est d'ailleurs **déclenchée pour de bon** au premier
+  jet, obligeant le banc à passer par la vraie porte de confirmation
+  (`bestaetigungRepository.wocheBestaetigen`) ; **AVAL** le récapitulatif **↔**
+  `wocheDynamisch` : les deux panneaux doivent nommer le même homme, le même
+  euro et les mêmes adresses.
+
+Lint propre. Suite complète **504 fichiers / 7816 tests, 0 échec** (2ᵉ passage —
+voir FLAKY.md : un `vi.waitFor` de `planung.test.js` a cédé sous charge au 1ᵉʳ
+passage et passe seul 18/18 ; l'échec n'est pas effacé, il est inscrit).
+
+## Re-mesure en production — chunk `index-CjbboNC5.js`
+
+| | AVANT | APRÈS |
+|---|---|---|
+| Récap, KW 34 | `🚗 0 Einsätze mit Auto` · `✓ 0 mit freigegebener Anfrage · 0,00 €` | **`🚗 1 Einsätze mit Auto`** · **`✓ 1 mit freigegebener Anfrage · 7,00 €`** |
+| ligne | *« Keine Auto-Einsätze in diesem Zeitraum. »* | `Do 20.08.26 · T14-MA-B · P-TEST17-STORNO · 07:00-15:00 · **⛽ AUS ANFRAGE** · ✓ FREIGEGEBEN 7,00 € · 🧾 BELEG DA` |
+| Wochen-Tabelle (voisin) | `53,9 ⛽ AUS ANFRAGE · 4.3 · 7,00 €` | **identique** |
+
+**Le filtre du Wortlaut re-joué sur la ligne neuve** (« par jour par semaine et
+par moi ») : `Tag` au 17.08.2026 → la ligne **disparaît** (`0 Einsätze`,
+« Keine Auto-Einsätze ») ; `Monat` → `August 2026`, **1 Einsatz · 7,00 €** ;
+retour `Woche` → KW 34, 1 Einsatz. La ligne obéit aux trois périodes.
+
+**Sol re-mesuré, identique** : comptes Kraftstoff `daniel-hebinger −28,48 € ·
+22zxqsj −0,59 € · T14-MA-B 0,00 € · T4-MA-STORNO 0,00 €` (4 comptes),
+Lohn-Monat `Summe 3 · 19:00 · 88,00 € · – · 88,00 €`, **0 erreur console**.
+Réglages rendus à `8 · 12 · 2`.
+
+Captures : `t57-A-tabelle-53-9-aus-anfrage-4-3-l-7-00-recap-0`,
+`t57-B-n246-recap-1-einsatz-1-freigegeben-7-00-aus-anfrage`.
+
+## Invariants rendus
+
+| invariant | état |
+|---|---|
+| **MONEY** | le différentiel sur le réglage **ne bouge pas** le montant libéré (`7,00 €` en A, B et A′) ; les 4 comptes Kraftstoff sont identiques au centime ; le récapitulatif **lit** l'euro, il ne l'écrit pas |
+| **SINGLE_SOURCE** | tranché : `betragFreigegeben` + `startAdresse`/`zielAdresse` de l'Anfrage sont l'autorité unique, et les **deux** panneaux la citent désormais (banc KETTE ③ l'assert des deux côtés) |
+| **IDENTITY** | même homme, même Schicht, même véhicule dans les deux panneaux ; le collègue du même jour sans demande reste dehors |
+| **STATUS** | seule une Anfrage **approuvée** ouvre une ligne ; `eingereicht` et `abgelehnt` restent muets |
+
+> **LEÇON.** Deux panneaux peuvent être **chacun cohérent avec sa propre
+> définition** et former ensemble un mensonge. Au TEST 54 j'avais écrit « chaque
+> panneau est cohérent avec sa propre définition » et laissé la question
+> ouverte — c'était prudent, mais insuffisant : la bonne question n'était pas
+> « se contredisent-ils sur leur propre écran ? » mais « **le Wortlaut leur
+> demande-t-il de répondre à la même question ?** ». Ici oui, et le mot
+> « **tout** » le disait depuis le début. Ce qui a permis de trancher sans
+> interpréter, c'est d'avoir trouvé, dans le même fichier, une fonction voisine
+> qui répondait déjà correctement : quand l'application se contredit
+> **elle-même**, il n'y a plus de place pour une opinion.

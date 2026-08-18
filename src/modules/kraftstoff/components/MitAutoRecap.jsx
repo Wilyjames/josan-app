@@ -27,6 +27,8 @@ function AnfrageChips({ z }) {
   if (!a) return <span className="kf-chip grau">{tt("ohne Anfrage")}</span>;
   if (istGenehmigt(a.status))
     return (<>
+      {/* n°246 : la ligne existe grace a l'Anfrage, pas grace au plan — le dire. */}
+      {z.ausAnfrage && <span className="kf-chip amber">⛽ {tt("aus Anfrage")}</span>}
       <span className="kf-chip gruen">✓ {tt("freigegeben")} {a.betragFreigegeben != null ? euro(a.betragFreigegeben) : ""}</span>
       {z.belegFehlt
         ? <span className="kf-chip rot">🧾 {tt("Beleg fehlt")}</span>
@@ -42,12 +44,15 @@ export default function MitAutoRecap({ weeks, anfragen, startIso }) {
   const [anker, setAnker] = useState(
     () => startIso || isoDay(new Date()));
 
-  // Tous les Einsätze « mit Auto » de toutes les semaines — datés.
+  // Tous les Einsätze de toutes les semaines — datés. n°246 : on ne filtre
+  // PLUS « mit Auto » ici ; c'est `mitAutoRecap` qui tranche, car une Anfrage
+  // genehmigt est elle aussi une source de ligne (un homme dont le carburant
+  // est libéré a la voiture, même si la case du plan n'est pas cochée).
   const fahrten = useMemo(() => (weeks || []).flatMap((w) =>
-    weekEinsaetze(w).filter((e) => e.auto).map((e) => ({
+    weekEinsaetze(w).map((e) => ({
       schichtId: e.id, name: e.name, baustelle: e.baustelle,
       uhrzeit: e.uhrzeit, funktion: e.funktion, tag: e.tag,
-      auto: true, zaehlt: e.wirk.zaehlt,
+      auto: !!e.auto, zaehlt: e.wirk.zaehlt,
       datumIso: isoDay(dayDate(w.monday, e.tag)) || null,
     }))), [weeks]);
 
