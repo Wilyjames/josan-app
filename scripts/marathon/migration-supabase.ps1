@@ -205,26 +205,52 @@ if ($dangereuses.Count -gt 0 -and -not $AutoriserDestructif) {
 }
 
 # ---- PORTE 5 : la photo avant ----------------------------------------
-$requetePhoto = @"
-select table_name,
-       (xpath('/row/c/text()',
-         query_to_xml(format('select count(*) as c from public.%I', table_name), false, true, '')))[1]::text::bigint as lignes
-from information_schema.tables
-where table_schema = 'public' and table_type = 'BASE TABLE'
-order by table_name
-"@
-try { $avant = @(Sql $requetePhoto -Timeout 180) } catch { $avant = @() }
+#  La photo se prend en DEUX temps. La ruse xpath/query_to_xml d'une seule
+#  requete rendait UNE ligne au lieu de 79 (mesure du 18.08) : un compteur
+#  qui ne compte pas est pire que pas de compteur, puisqu'il rassure.
+#  On liste donc les tables, puis on fabrique un UNION ALL explicite -
+#  du SQL banal, verifiable, et exact.
+function Prendre-Photo {
+    $tables = @()
+    try {
+        $tables = @(Sql "select table_name from information_schema.tables where table_schema='public' and table_type='BASE TABLE' order by table_name" -Timeout 60 |
+                    ForEach-Object { $_.table_name } | Where-Object { $_ })
+    } catch { return @() }
+    if ($tables.Count -eq 0) { return @() }
+
+    $morceaux = foreach ($t in $tables) {
+        $nom = $t -replace '"', '""'
+        $lit = $t -replace "'", "''"
+        "select '$lit' as table_name, count(*)::bigint as lignes from public.""$nom"""
+    }
+    try {
+        return @(Sql ($morceaux -join " union all ") -Timeout 240)
+    } catch {
+        return @()
+    }
+}
+
+$avant = Prendre-Photo
 $horo = (Get-Date).ToString("yyyyMMdd-HHmmss")
-if ($avant.Count -gt 0) {
-    $fichierAvant = Join-Path $photos "avant-$horo.json"
-    $avant | ConvertTo-Json -Depth 3 | Out-File $fichierAvant -Encoding utf8
-    $total = ($avant | Measure-Object -Property lignes -Sum).Sum
-    Note "Porte 5 : photo avant - $($avant.Count) tables, $total lignes au total."
-} else {
-    Note "Porte 5 : photo avant IMPOSSIBLE - on ne migre pas en aveugle."
+
+# Une photo qui ne voit qu'une poignee de tables n'est pas une photo : elle
+# laisserait passer une perte sans rien dire. On exige qu'elle couvre au
+# moins la moitie des tables connues, sinon on refuse de migrer.
+$tablesConnues = 0
+try { $tablesConnues = [int](Sql "select count(*)::int as n from information_schema.tables where table_schema='public' and table_type='BASE TABLE'" -Timeout 60).n } catch { }
+
+if ($avant.Count -eq 0 -or ($tablesConnues -gt 0 -and $avant.Count -lt [Math]::Ceiling($tablesConnues / 2))) {
+    Note "Porte 5 : photo avant INCOMPLETE ($($avant.Count) tables vues sur $tablesConnues)."
+    Note "On ne migre pas en aveugle."
     $jeton = $null
     Sortir "PHOTO_IMPOSSIBLE" 6
 }
+
+$fichierAvant = Join-Path $photos "avant-$horo.json"
+$avant | ConvertTo-Json -Depth 3 | Out-File $fichierAvant -Encoding utf8
+$total = 0
+foreach ($t in $avant) { $total += [int64]$t.lignes }
+Note "Porte 5 : photo avant - $($avant.Count) tables sur $tablesConnues, $total lignes au total."
 
 if ($DryRun) {
     $jeton = $null
@@ -258,13 +284,17 @@ foreach ($f in $enAttente) {
 }
 
 # ---- PORTE 7 : la photo apres ----------------------------------------
-try { $apres = @(Sql $requetePhoto -Timeout 180) } catch { $apres = @() }
+$apres = Prendre-Photo
 $pertes = @()
-foreach ($t in $avant) {
-    $n = $apres | Where-Object { $_.table_name -eq $t.table_name } | Select-Object -First 1
-    if (-not $n) { $pertes += "$($t.table_name) A DISPARU" }
-    elseif ([int64]$n.lignes -lt [int64]$t.lignes) {
-        $pertes += "$($t.table_name) : $($t.lignes) -> $($n.lignes)"
+if ($apres.Count -eq 0) {
+    $pertes += "PHOTO APRES IMPOSSIBLE - impossible de prouver qu'aucune ligne n'a disparu"
+} else {
+    foreach ($t in $avant) {
+        $n = $apres | Where-Object { $_.table_name -eq $t.table_name } | Select-Object -First 1
+        if (-not $n) { $pertes += "$($t.table_name) A DISPARU" }
+        elseif ([int64]$n.lignes -lt [int64]$t.lignes) {
+            $pertes += "$($t.table_name) : $($t.lignes) -> $($n.lignes)"
+        }
     }
 }
 if ($apres.Count -gt 0) {
