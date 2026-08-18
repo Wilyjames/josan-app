@@ -478,3 +478,33 @@ l'arithmétique, donc plus de divergence possible entre le KPI et le panneau.
 
 Consommateurs de `unterkunftImpakt` à re-tester si sa surface rebouge :
 `UnterkunftUebersicht` (KPI × 3 : Miete, Leerstand, Fristen).
+
+## 18.08 16:44 — UNE ARÊTE NEUVE, ET ELLE N'EST PAS DANS LE CODE
+
+`20260813120000_app_state_lohn_rollen.sql` insère une **porte de base de données**
+entre le magasin `app_state` et **tous** ses consommateurs. Aucun fichier de `src/`
+n'a changé : l'arête vit dans Postgres, et c'est pour cela qu'elle mérite d'être
+écrite ici — un worker qui ne lit que le code ne la verrait jamais.
+
+```
+jeton JWT (user_role | user_roles)
+  -> public.authorize('lohn.select')            [role_permissions : lohn, geschaeftsfuehrung, administrator]
+  -> public.app_state_lesbar(key)               [security definer]
+       ^ public.app_state_ist_lohn(key)         [like 'state:lohn%' OU in (nachweis, buero, buerokonfig, bueroabschluss, lohnklaerung)]
+  -> policies app_state_lesen / _aendern / _einfuegen
+  -> sGet/sSet  (src/lib/store.js)
+  -> state:lohn · lohnkonfig · lohnabschluss · lohnklaerung · nachweis · buero · buerokonfig · bueroabschluss
+  -> ÉCRANS : Lohn-Monat · Konditionen · Nachweis · Büro · Klärung · Monatsabschluss   [mesurés 18.08]
+  -> ÉCRAN LATÉRAL : Wochenplan « Lohn ≈ »  (lit state:lohnkonfig sans être un écran de paie)
+```
+
+Ce que cette arête impose désormais à la campagne :
+
+- toute preuve d'un écran de paie dépend d'un **fait serveur** (`role_permissions`)
+  qu'aucun écran n'affiche : le jour où la liste des rôles autorisés change, ces
+  preuves deviennent `STALE` **sans qu'un seul commit applicatif ne bouge** ;
+- le repli silencieux `[]` du client fait que la panne, ici, **ne dit rien** — la
+  seule sonde valable est une **valeur non vide citée**, jamais l'absence d'erreur ;
+- l'arête latérale (Wochenplan → `state:lohnkonfig`) est la plus fragile : c'est le
+  consommateur d'une clé fermée qui n'est **pas** dans le menu de la paie. À
+  re-jouer à chaque modification de `app_state_ist_lohn`.

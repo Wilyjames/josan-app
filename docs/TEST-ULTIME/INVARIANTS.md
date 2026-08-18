@@ -403,3 +403,36 @@ l'écran, en production, après rechargement complet.
   `role`/`drole`/`droles`/`aktiv`, `AuthGate.jsx` l. 133/149) — l'identité vue par
   les écrans n'a pas de second visage.
 - **MATERIAL** — non touché par ce tick (c'est l'objet du TEST 59, à venir).
+
+## 18.08 16:44 — APRÈS LA MIGRATION QUI FERME LA PAIE
+
+La 5ème migration (`app_state_lohn_rollen`) est passée. Un droit de lecture qui
+se resserre peut faire disparaître de l'argent d'un écran **sans une seule
+erreur** : le repli du client est `[]`, silencieux par conception. D'où la
+re-mesure, après rechargement complet, sur des écrans indépendants.
+
+- **MONEY** — ✅ tenu, au centime. `Lohn-Monat août Summe 88,00 € · −6,98 € ·
+  81,02 €` (identique avant/après, et re-constaté une 2ᵉ fois après l'aller-retour
+  d'écriture) · `Nachweis T4-MA-STORNO Lohnkosten-Gesamt 165,00 €` ·
+  `Büro-Ventilation 3000,00 € (FIX) / 60,00 € / 135,00 €` · `MIETE 2300,00 €` ·
+  `LEERSTAND 2300,00 €` · `Wochenplan Lohn ≈ 256,75 €` · `Zahlen-Cockpit LOHN
+  660,00 € · VERWALTUNG 3108,00 € · GEWINN −3768,00 €`. Aucun euro perdu ni
+  inventé par le changement de droits.
+- **TIME** — ✅ tenu. `19:00` netto au Lohn-Monat (`15:00` + `0:00` + `4:00`),
+  `✓ 2/3 bestätigt · 22:30 h` et `30:00 h geplant` au Wochenplan, `AZK Ist 7,5 /
+  Soll 80 / NEU −72,5` au Nachweis : chaque heure a gardé sa destination.
+  L'heure de sonde (`1 h`, Büro, P-*) n'a **pas** été payée — Ventilation `4+1`
+  avec `60,00 €` inchangé, puisque seules les heures validées comptent — puis
+  elle a été retirée.
+- **SINGLE_SOURCE** — ✅ tenu, et éprouvé par le bon côté : `Lohn ≈ 256,75 €`
+  s'affiche sur un écran **qui n'est pas la paie** (Wochenplan) en lisant une clé
+  **désormais fermée** (`state:lohnkonfig`). Une seule autorité, deux écrans, et
+  la fermeture n'a pas coupé le fil.
+- **STATUS** — ✅ tenu. La ligne P-* écrite est passée `Validieren` (non validée)
+  et n'a jamais compté ailleurs comme validée ; à sa suppression, aucun résidu
+  dans la Ventilation.
+- **IDENTITY** — ✅ tenu. Le compte reste `administrator` (14 profils rendus) ;
+  c'est `jwt_rolle()` — et non `user_roles`, absent du jeton courant — qui porte
+  l'autorisation, sans que l'app change de visage.
+- **MATERIAL** — non touché (écran Material relu pour non-régression :
+  `1 Positionen · KW 34`, `MATERIAL-AUSGANG ANNULLIERT (3)`).

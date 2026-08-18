@@ -1218,3 +1218,136 @@ Conséquence à ne pas perdre de vue : la faille que ⑤ devait fermer — **tou
 session connectée lit `state:lohn`** — est TOUJOURS OUVERTE en production.
 Portée en `P0` dans RETEST-QUEUE. La porte appartient au superviseur : constaté
 et documenté, **aucun contournement inventé**, aucune autre route vers la base.
+
+---
+
+## 18.08 16:44 — ⑤ EST PASSÉE : LA PAIE SE FERME, ET RIEN NE S'ÉTEINT
+
+La porte a été réparée entre les deux ticks (`8e1dd1c` — ne sonder que ce qui est
+une **relation**, Postgres en juge). Journal `MIGRATIONS.log` l. 61-76 :
+`EN ATTENTE : 1` → `application de 20260813120000_app_state_lohn_rollen.sql…` →
+`OK` à `16:44:40` → **« 1 migration(s) appliquee(s). Aucune ligne perdue »**
+(photo avant : 75 tables sur 75, 4857 lignes). Drapeau `MIGRATION-FRAICHE` posé
+`16:44:43`. Ce tick **est** la vérification ; le curseur TEST 59 n'a pas bougé.
+
+### CE QUE LA MIGRATION TOUCHE, OBJET PAR OBJET
+
+| objet | nature | effet |
+|---|---|---|
+| `public.role_permissions` | table | +3 lignes : `lohn`, `geschaeftsfuehrung`, `administrator` → `lohn.select` |
+| `public.app_state_ist_lohn(text)` | fonction (neuve) | nomme les clés de paie : `like 'state:lohn%'` **ou** `in (state:nachweis, state:buero, state:buerokonfig, state:bueroabschluss, state:lohnklaerung)` |
+| `public.app_state_lesbar(text)` | fonction (neuve, `security definer`) | `si clé de paie → authorize('lohn.select') ; sinon → true` |
+| `app_state_lesen` (SELECT) | policy remplacée | `using (app_state_lesbar(key))` — avant : `using (true)` |
+| `app_state_aendern` (UPDATE) | policy remplacée | `using` + `with check` sur la même fonction |
+| `app_state_einfuegen` (INSERT) | policy remplacée | `with check` sur la même fonction |
+
+Deux tables touchées : **`app_state`** (tout l'état de l'app y vit) et
+**`role_permissions`** (aucun consommateur client — `grep role_permissions src/`
+= 0 ; son seul lecteur est `authorize()` dans la base, donc sa preuve est
+**indirecte et à l'écran** : voir le paragraphe « pourquoi ça passe »).
+
+### LES ÉCRANS, UN PAR UN — clé → écran → valeurs citées
+
+Session : compte Disposition, `Mein Konto` annonce 14 profils dont Administrator ·
+Lohnbuchhaltung · Geschäftsführung. Build chargé `index-DUeums3w.js` (inchangé).
+Toutes les lectures ci-dessous ont eu lieu **après rechargement complet**.
+
+| clé fermée | écran ouvert | ce qui s'affiche (relevé) |
+|---|---|---|
+| `state:lohn` + `state:lohnkonfig` | Lohn (automatisch) ▸ **Lohn-Monat** août 2026 | `Summe 3 · 19:00 · 88,00 € · 88,00 € · −6,98 € · 81,02 €` ; lignes `T14-MA-B 2× OHNE SATZ 15:00 0,00 €`, `T14-MA-C 0:00`, `T4-MA-STORNO 4:00 88,00 €` ; Prüfassistent `88,00 € Brutto gesamt · 19 h · 4 SCHWERE PUNKTE` |
+| `state:lohnkonfig` | ▸ **Konditionen** | valeurs de champ (pas d'innerText) : `NZ 25` · `SZ 50` · `FZ 125` · ÜZ vide=Standard ; 7 Vertragsarten portent `ABWEICHEND` ; `Ausfall (bezahlt): Zuschläge einrechnen` cochée |
+| `state:nachweis` | ▸ **Nachweis** · T4-MA-STORNO · août | `Teilzeit 80 h` ; `Do 20.08. · 100 SI · 07:00-15:00 · Pause 0,5 · 7,5` ; `Grundlohn 7,5 × 15,00 € = 112,50 €` ; `100–SI 7,5 × 7,00 € = 52,50 €` ; **`Lohnkosten-Gesamt 165,00 €`** ; AZK `Soll 80 / Ist 7,5 / Abbau 72,5 / NEU −72,5` |
+| `state:buero` + `state:buerokonfig` | ▸ **Büro** août | 3 lignes : `2026-08-03 T14-MA-B 6 ✓ADMIN`, `2026-08-10 T4-MA-STORNO 4 ✓ADMIN`, `2026-08-26 ⚠UNBEKANNT·22ZXQSJ 7,5 ✓ADMIN` ; Ventilation `T14-MA-B FIX 15 h/0,00 € · 6 h/3000,00 € · Soll 168`, `T4-MA-STORNO 4 h/88,00 € · 4 h/60,00 €`, `UNBEKANNT 7,5 h/135,00 €` |
+| `state:lohnklaerung` | ▸ **Klärung** août | `FÜR LOHN FREIGEGEBEN · 3` ; 3 candidats nommés (`T4-MA-STORNO 06.08 T14-BAU-PRAESENZ`, `Daniel Hebinger 16.08 T10-BAU-CONFIRM`, `T14-MA-C 23.08 T18-BAU-NACH-KRANK`) |
+| `state:lohnabschluss` | ▸ **Monatsabschluss** août | `16 OFFEN` (`4 · ✓ · ✓ · 6 · ✓ · 6`) — **non discriminant**, voir RÉSERVE (b) |
+
+Un écran vide après migration serait un défaut, pas un creux : **aucun ne l'est**.
+
+### POURQUOI ÇA PASSE — et pourquoi c'est la preuve de l'insertion
+
+Jeton de la session : `role: authenticated`, **`user_role: administrator`**,
+`user_roles` **absent** (jeton émis avant que le compte porte ses `droles`).
+`authorize('lohn.select')` accorde donc par `jwt_rolle()` — **à condition que la
+ligne `('administrator','lohn.select')` existe**. Elle n'existait pas avant :
+« les 51 permissions de `role_permissions` n'en portaient aucune » (§1 du
+fichier). Si l'insertion avait manqué, `app_state_lesbar` aurait rendu `false` et
+les six écrans ci-dessus seraient **vides**. Ils sont pleins : l'insertion dans
+`role_permissions` est prouvée **par l'écran**, sans jamais interroger la table.
+
+### ÉCRITURE — A → B → A′ sur une clé fermée (`state:buero`)
+
+Les policies UPDATE/INSERT ont changé aussi : lire sans écrire n'aurait rien prouvé.
+
+| état | geste | écran | table |
+|---|---|---|---|
+| **A** | — | 3 lignes ; Ventilation `T4-MA-STORNO · Büro 4 h · 60,00 €` | — |
+| **B** | `🕐 Büro-Tag erfassen` : `2026-08-18 · T4-MA-STORNO · 1 h · P-N257-RLS-SCHREIBPROBE` | 4ème ligne rendue, `Validieren` en attente ; Ventilation `4+1` h, **`60,00 €` inchangé** (seules les heures validées comptent) | **rechargement complet → la ligne est toujours là** : l'écriture a atteint la table, pas le miroir |
+| **A′** | `×` sur la ligne P-* | retour à 3 lignes ; Ventilation `4`, `60,00 €` | `[PATCH] app_state?key=eq.state%3Abuero&version=eq.11&select=version => [200]` ; rechargement → la ligne P-* a disparu |
+
+Aucun objet P-* ne reste en production. `Lohn-Monat` après l'aller-retour :
+`Summe 3 · 19:00 · 88,00 € · −6,98 € · 81,02 €`, `16 OFFEN` — **au centime près
+identique** au relevé d'avant migration.
+
+### CE QUI N'EST PAS DE LA PAIE N'A PAS BOUGÉ (branche `else true`)
+
+| écran | valeurs lues | sol du tick précédent |
+|---|---|---|
+| Unterkunft ▸ Übersicht | `KAPAZITÄT 1/14 · 13 frei · 7.14 %` · `MIETE 2300,00 €` · `LEERSTAND 2300,00 €` · `FRIST IM BLICK 1` · `OPTIMIERUNG (7) · bis zu 1000,00 €/Monat` | identiques |
+| Wochenplan KW 34 (17.08-23.08.26) | `✓ 2/3 bestätigt · 22:30 h` · `🕒 30:00 h geplant · Lohn ≈ 256,75 €` · `Entfernungs-Matrix 23/23` | identiques |
+| Zahlen-Cockpit | `ERLÖSE 0,00 €` · `KOSTEN 3768,00 €` · `GEWINN −3768,00 €` · `LOHN 660,00 €` · `VERWALTUNG 3108,00 €` · Lohnbuchhaltung `660,00 € · 69 Mitarbeiter · 45 Netto-Stunden` | — (nouveau témoin) |
+| Material KW 34 | `📦 1 Positionen` · `MATERIAL-AUSGANG ANNULLIERT (3)` | — |
+| Kraftstoff ▸ Leitstand | `6,98 € bisher diesen Monat` · `12,02 € hochgerechnet` · `Freigegeben 7,00 €` contre `Vorschlag 8,62 €` | cohérent avec l'`Abzug −6,98 €` du Lohn-Monat |
+| Datencenter | `DATENCENTER (5)` · `3 NEU · 1 IN BEARBEITUNG · 1 BEARBEITET · 0 ARCHIVIERT` · `LÖSCH-PROTOKOLL (14)` | identiques |
+
+**Le témoin le plus parlant est le Wochenplan** : `Lohn ≈ 256,75 €` est calculé
+sur un écran **qui n'est pas de la paie** à partir d'une clé **fermée**
+(`state:lohnkonfig`, les Stundensätze). Si la policy avait mordu trop large, ce
+nombre se serait effondré à `0,00 €` sans la moindre erreur — la valeur de repli
+du client est `[]`, silencieuse par conception (§3 du fichier). Il est intact.
+
+### CONSOLE ET RÉSEAU
+
+`browser_console_messages` niveau error : **0 message**.
+`browser_network_requests` : **880 requêtes `/rest/v1/`, toutes `200`** — aucune
+`4xx/5xx`, aucun `42501`, aucun `column/relation does not exist`. `0` requête
+`/storage/`. Une seule requête d'auth : `[POST] /auth/v1/token?grant_type=
+refresh_token => [200]` (le jeton expirait dans 11 min ; il s'est renouvelé
+pendant la vérification et les lectures suivantes sont restées `200`).
+Journal complet : `docs/AUTOPILOT/local/migr-1308-network-rest.txt`.
+Captures : `migr-1308-B-buero-schreibprobe-avant-reload.jpeg`,
+`migr-1308-C-wochenplan-kw34-256-75-inchange.jpeg`.
+
+### DEUX RÉSERVES, DITES FRANCHEMENT
+
+**(a) La fermeture elle-même n'est pas jouable depuis cette session.** Ce qui est
+prouvé ci-dessus, c'est que **l'autorisé lit et écrit encore**. Que
+`materialwirtschaft`, `kraftstoff`, `fuhrpark`, `mitarbeiter` **ne lisent plus**
+`state:lohn` reste mesuré **au banc** (`db-test.mjs` section X, en-tête du
+fichier), jamais à l'écran : le compte porte `administrator`, et
+`🔀 Profil wechseln` ne change **que le profil affiché** — le jeton ne bouge pas,
+c'est écrit noir sur blanc dans `20260724160000_p9g_jwt_multi_rollen.sql`. Les
+comptes Zugänge sont désactivés (Wilfrid, 18.08) : ni réactivation, ni
+déconnexion pour tester l'anon. **Condition de sortie** : un compte non-Lohn
+réactivé par Wilfrid. Portée en `RESERVE(compte)` dans RETEST-QUEUE.
+
+**(b) `state:lohnabschluss` et `state:bueroabschluss` n'ont aucun témoin
+aujourd'hui.** Aucune clôture n'existe en production : août a été **rouvert** par
+la campagne (n°231b) et la flèche `‹` du navigateur de mois est **disabled** —
+août est le mois le plus ancien. Or le panneau rend exactement la même chose que
+la lecture soit accordée ou refusée (repli `{}`) : **non discriminant**, donc
+non déclaré prouvé. Ce qui est établi : ces deux clés passent par la **même
+policy** et la **même branche** que des clés prouvées à l'écran —
+`state:lohnabschluss` par `like 'state:lohn%'` (prouvée trois fois : `state:lohn`,
+`state:lohnkonfig`, `state:lohnklaerung`), `state:bueroabschluss` par la liste
+`in (…)` (prouvée en **lecture et en écriture** par `state:buero`).
+**Condition de sortie** : à la prochaine clôture de mois jouée par la campagne,
+relire la photo. Je n'ai pas clôturé un mois pour le plaisir de la preuve — la
+case `abgerechnet` **est la libération d'un salaire** (audit 06.08) et déclenche
+notification et Verlauf : trop cher pour une sonde.
+
+**Ce que la migration laisse ouvert, et le dit** : `state:verwaltung`,
+`state:qualis`, `state:psaq`, `state:antraege` et le plan restent lisibles par
+toute session connectée — parce que `state:verwaltung` porte à la fois les
+dossiers du personnel **et** le modèle d'Urlaubsantrag que chaque Mitarbeiter
+doit télécharger. Dette nommée dans le fichier, pas oubli. Vérifié comme tel :
+`VERWALTUNG 3108,00 €` et `Doku läuft ab: 0` rendent toujours au Zahlen-Cockpit.
