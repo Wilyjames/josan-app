@@ -434,6 +434,47 @@ const leereZeile = (key) => ({ baustelle: key, kunde: "", anr: "",
   lohnCt: 0, kraftstoffCt: 0, materialCt: 0, sonstigeCt: 0, pauschalCt: 0,
   erloesCt: 0, anzahl: 0, tage: 0, _tage: new Set() });
 
+// ------------------------------------------------------------
+//  DÉFAUT n°247 — LA GARDE ANTI-DOUBLE-COMPTE A VIDÉ LA COLONNE,
+//  ET PERSONNE N'EST VENU LA REMPLIR.
+//
+//  `baustellenBasis` fait taire l'ESTIMATION hebdomadaire (`fuelBy`) là où
+//  le carburant RÉEL est connu — « Là où le réel existe, l'estimation se
+//  tait ». La garde est juste. Mais le réel, lui, arrivait par le canal des
+//  Kosten-Positionen (`quelle: kraftstoff_anfrage`, montant = celui qui a
+//  été LIBÉRÉ), et ce canal ne connaissait que deux portes :
+//
+//      kp.kategorie === "material" ? materialCt : sonstigeCt
+//
+//  Il n'y avait pas de troisième porte. Résultat mesuré en production sur
+//  P-TEST17-STORNO : 7,00 € de carburant réellement libérés pour ce
+//  chantier, la ligne « Sonstige Kosten » les porte, et la ligne
+//  « Kraftstoff » de la Defizit-Analyse affiche 0,00 €. L'euro était au bon
+//  chantier — il n'était pas au bon poste.
+//
+//  Trois lecteurs attendaient pourtant cette colonne : la colonne KRAFTSTOFF
+//  de la rentabilité, le poste « Kraftstoff » de la Defizit-Analyse (avec sa
+//  comparaison au médian), et le drapeau qualité « Kraftstoff geschätzt —
+//  keine echten Belege » du Cockpit, qui ne se lève que si `z.kraftstoff > 0`
+//  — donc jamais pour un chantier au carburant réel.
+//
+//  L'application avait déjà nommé la catégorie elle-même :
+//  `kraftstoff: "Kraftstoff (tatsächlich ausgezahlt)"`.
+//
+//  Famille (ii) : une valeur que personne ne lit. Le correctif tient au POINT
+//  DE PASSAGE UNIQUE — les trois sites de ventilation appellent la même
+//  fonction, aucun ne peut redériver.
+// ------------------------------------------------------------
+
+/** La colonne de rentabilité qui reçoit une position de coût. Les catégories
+ *  qui ont leur PROPRE colonne y vont ; tout le reste tombe dans « Sonstige ».
+ *  Une seule autorité : ajouter une colonne se fait ICI, pas sur trois sites. */
+export function kostenSpalte(kategorie) {
+  if (kategorie === "material") return "materialCt";
+  if (kategorie === "kraftstoff") return "kraftstoffCt";
+  return "sonstigeCt";
+}
+
 export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions = {},
   periode = "jahr", ankerIso = new Date(), satzBasis = {}, einsaetze = [],
   einstellungen = null } = {}) {
@@ -472,7 +513,7 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
         if (!bs.has(key)) bs.set(key, { baustelle: key, kunde: "", anr: "", lohnCt: 0, kraftstoffCt: 0, materialCt: 0, sonstigeCt: 0, pauschalCt: 0, erloesCt: 0, anzahl: 0, tage: 0, _tage: new Set() });
         const teilCt = i === teile.length - 1 ? rest : Math.round(betragCt * (+a.prozent || 0) / totalPz);
         rest -= teilCt;
-        if (kp.kategorie === "material") bs.get(key).materialCt += teilCt; else bs.get(key).sonstigeCt += teilCt;
+        bs.get(key)[kostenSpalte(kp.kategorie)] += teilCt;
       });
       continue;
     }
@@ -497,7 +538,7 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
             if (!bs.has(k)) bs.set(k, leereZeile(k));
             const teilCt = i === keys.length - 1 ? rest : Math.round(betragCt * tageBy[k] / totalT);
             rest -= teilCt;
-            if (kp.kategorie === "material") bs.get(k).materialCt += teilCt; else bs.get(k).sonstigeCt += teilCt;
+            bs.get(k)[kostenSpalte(kp.kategorie)] += teilCt;
           });
           pauschalItems.push({ id: kp.id, betrag: eur2(betragCt), label: kostenPositionLabel(kp), schluessel: "leistungszeitraum" });
           continue;
@@ -533,10 +574,9 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
         erloesCt: 0, anzahl: 0, tage: 0, _tage: new Set(),
       });
     }
-    // Catégorie « Material » → colonne Material de la rentabilité (Wortlaut 19.07) ;
-    // le reste → « Sonstige ».
-    if (kp.kategorie === "material") bs.get(key).materialCt += betragCt;
-    else bs.get(key).sonstigeCt += betragCt;
+    // Catégorie « Material » → colonne Material de la rentabilité (Wortlaut 19.07),
+    // « Kraftstoff » → colonne Kraftstoff (n°247) ; le reste → « Sonstige ».
+    bs.get(key)[kostenSpalte(kp.kategorie)] += betragCt;
   }
   // pauschalCt : total (compat) ; détail par clé pour la répartition.
   return { pauschalCt: pauschalTageCt + pauschalUmsatzCt + pauschalSchichtenCt + pauschalGleichCt,
