@@ -188,8 +188,23 @@ Trace-Boot "  CLI resolu : $cliBoot"
 # ----------------------------------------------------------------------
 #  Instance unique. AbandonedMutexException = le detenteur precedent est
 #  mort sans relacher : on prend la main, et on l'ecrit. Lecon v5.4.
+#
+#  PREFIXE "Global\" OBLIGATOIRE - lecon du 18.08.2026, mesuree.
+#  Un nom de mutex NON qualifie vit dans "Local\", dont la portee est LA
+#  SESSION Terminal Services, pas la machine. Deux superviseurs lances
+#  depuis deux sessions differentes (tache planifiee -LogonType Interactive
+#  d'un cote, shell package MSIX de l'autre - dont la vue est virtualisee)
+#  voyaient donc DEUX objets distincts : chacun croyait etre seul, et les
+#  deux ont demarre. Constat du 18.08 21:33:39 (pid=25992) et 21:38:41
+#  (pid=17552), soit les 5 minutes exactes du declencheur de repetition.
+#  Consequence pour la campagne : deux workers sur UN navigateur partage et
+#  UN meme arbre git - plus aucune preuve n'est attribuable, donc plus aucun
+#  PASS-JOUE ne peut etre ecrit honnetement, et le marathon se bloque sans
+#  qu'aucun defaut produit ne soit en cause.
+#  "Global\" porte sur toute la machine, toutes sessions confondues : c'est
+#  la primitive qui correspond a ce que la regle SINGLE INSTANCE demande.
 # ----------------------------------------------------------------------
-$mutex = New-Object System.Threading.Mutex($false, "JosanMarathonSupervisor-v6")
+$mutex = New-Object System.Threading.Mutex($false, "Global\JosanMarathonSupervisor-v6")
 $mutexAbandonne = $false
 try {
     $mutexAcquis = $mutex.WaitOne(0)

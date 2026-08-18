@@ -34,7 +34,10 @@ if ($t) {
 # --- Superviseur vivant ? (mutex, pas de grep auto-piegeant) ----------
 $vivant = $false
 try {
-    $m = [System.Threading.Mutex]::OpenExisting("JosanMarathonSupervisor-v6")
+    # Meme portee que run-marathon.ps1 : "Global\" (machine), jamais "Local\"
+    # (session). Les deux noms doivent rester identiques, sinon ce tableau de
+    # bord annonce "absent" alors que le superviseur tient bien son verrou.
+    $m = [System.Threading.Mutex]::OpenExisting("Global\JosanMarathonSupervisor-v6")
     $vivant = $true
     $m.Dispose()
 } catch { }

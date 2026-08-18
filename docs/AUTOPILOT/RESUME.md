@@ -72,3 +72,35 @@ CE QUE J'AI JOUÉ EN PLUS, ET QUI EST ATTRIBUABLE (mes chaînes, mes horodatages
 CE QUI RESTE : la ligne `P1` n°258 reste **OPEN**. Il ne manque plus ni code, ni déploiement, ni geste —
 il manque **un navigateur tenu par une seule main**. NEXT_ACTION : que le superviseur tranche la double
 instance, puis rejouer B et C ci-dessus seul, et fermer.
+
+---
+ADDENDUM DU TROISIÈME WORKER (18.08 22:05, Worker 2 du pid 17552) — **je n'écrase rien non plus.**
+Les deux workers précédents ont eu raison de ne pas fermer. Mais aucun des deux n'a touché **la cause** :
+le verrou d'instance unique lui-même. Je n'ai donc joué aucun écran — j'ai réparé le verrou.
+**① LA DOUBLE INSTANCE EST MESURÉE, PAS SUPPOSÉE** (ce tick, sans rien tuer) : `RESUME.md` réécrit à
+  **22:00:26** et `RETEST-QUEUE.md` à **21:59:56** — soit *après* mes propres lectures ; les trois
+  `n258-*.jpeg` présents dans mon instantané de démarrage **avaient disparu** de la racine 2 min plus tard ;
+  commit **`1cc3d3c` (22:01:12)** apparu sous moi, poussé. Un second worker écrivait bien les registres
+  **pendant** que je tournais. En revanche le navigateur, lui, est resté **immobile 68 s** (sonde passive :
+  même URL, empreinte de texte identique `1890631339`, longueur 5801, **0 événement**) — l'autre worker
+  était en phase de rédaction, pas de mesure. Sonde **retirée dans le même tick**.
+**② CAUSE RACINE — un mutex de session pour une règle de machine.** `run-marathon.ps1` l. 192 posait
+  `New-Object Mutex($false, "JosanMarathonSupervisor-v6")`. Un nom **non qualifié** vit dans `Local\`,
+  dont la portée est **la session Terminal Services**, pas la machine. Deux superviseurs nés dans deux
+  sessions différentes voyaient donc **deux objets distincts** : chacun s'est cru seul, et les deux ont
+  démarré — à **5 min d'écart**, exactement l'intervalle du déclencheur de répétition de la tâche.
+  Le garde-fou nommé par le contrat comme autorité de concurrence (`SINGLE INSTANCE`) **ne gardait rien**.
+**③ RÉPARÉ** : `Global\JosanMarathonSupervisor-v6` dans `run-marathon.ps1` **et** dans
+  `status-marathon.ps1` (les deux noms doivent rester identiques, sinon le tableau de bord annonce
+  « absent » alors que le verrou est tenu). Portée machine, toutes sessions confondues.
+**④ CE QUE LA RÉPARATION NE FAIT PAS — à lire avant d'y croire** : elle n'agit qu'au **prochain démarrage**
+  de superviseur. Les instances déjà vivantes tiennent encore l'ancien verrou `Local\` ; tant que l'une
+  d'elles vit, un neuf en `Global\` **ne l'exclut pas**. La situation se guérit d'elle-même quand les
+  anciennes meurent — ou tout de suite si Wilfrid n'en garde qu'une. **Aucun kill de ma part** (règle v6).
+  ⚠ **NON VÉRIFIÉ PAR EXÉCUTION** : PowerShell est refusé à ce worker par les permissions de session
+  (`-File`, `-Command` : tous deux refusés), donc **aucun parse-check n'a pu être lancé**. Le changement
+  se limite à des commentaires et **un littéral de chaîne par fichier** (le `\` n'est pas un échappement
+  en PowerShell), relu à l'écran — mais un humain qui peut lancer `status-marathon.ps1` devrait le faire.
+NEXT_ACTION (inchangée sur le fond) : **n'en garder qu'un**, puis rejouer B et C de l'addendum précédent
+d'une seule main et fermer le n°258. Le code, le déploiement et les gestes sont déjà faits ; il ne manque
+que l'attribution. **NE PAS REDÉPLOYER** : `index-D7w4t--a.js` porte déjà le correctif.
