@@ -244,26 +244,49 @@ BOOT — EVERY INVOCATION, FIRST
    command, no service key, no SQL from the browser. That one script is the
    only door, and it carries the safety gates.
 
-   VERIFICATION AFTER `APPLIQUE` — mandatory, in this order:
+   VERIFICATION AFTER `APPLIQUE` — mandatory, EXHAUSTIVE, ON SCREEN.
+   Wilfrid, 18.08, verbatim: « tout ne se passe pas uniquement au banc..
+   tout doit etre strictement verifie sur l'application, un par un ».
+   The bench and the row-count photo prove NOTHING by themselves. The
+   screen is the only verdict, and it is given PER MIGRATION, PER TABLE.
 
-   1. reload production in the shared browser;
-   2. `browser_console_messages` at error level: a schema error surfaces as
-      a failing PostgREST call (`column ... does not exist`, `relation ...
-      does not exist`, 400/404 on /rest/v1/). ZERO such error is required;
-   3. `browser_network_requests`: no 4xx/5xx on /rest/v1/ endpoints;
-   4. open at least THREE screens fed by different tables (a planning
-      screen, a payroll screen, a master-data screen) and read real values
-      on each — an empty screen after a migration is a defect, not a lull;
-   5. compare against the state you measured before the migration where you
-      have it: money, hours and counts must be UNCHANGED unless the
-      migration was explicitly about them;
-   6. record the verification in RESUME (migrations applied, screens read,
-      console clean) and in STATE-DIFFS if any value moved.
+   For EACH migration applied this boot, ONE BY ONE, in order:
 
-   If verification fails: this is a production incident, not a test result.
+   a. read its SQL and list EVERY object it touches (tables, policies,
+      functions, triggers, columns);
+   b. for EACH touched table, find its consumers
+      (grep `.from("<table>")` in src/) and open EACH consuming screen in
+      production; READ REAL VALUES on each — names, numbers, statuses —
+      and CITE them in the ledger. An empty screen after a migration is a
+      DEFECT, not a lull;
+   c. `browser_console_messages` at error level AFTER this navigation
+      sweep: ZERO PostgREST/schema error (`column ... does not exist`,
+      `relation ... does not exist`, 400/404/42501 on /rest/v1/);
+   d. `browser_network_requests`: ZERO 4xx/5xx on /rest/v1/;
+   e. money, hours and counters must be UNCHANGED to the cent versus the
+      pre-migration state, unless the migration was explicitly about them —
+      cite the numbers before/after;
+   f. for a rights migration (RLS/policy/grant/revoke): additionally
+      verify that every screen consuming the touched table still LOADS ITS
+      DATA under the app session — the in-transaction SQL guard tested the
+      role, only the screen proves the app;
+   g. record each triplet migration -> table -> screen(+values cited) in
+      RESUME/STATE-DIFFS: one line per verification, so the trace shows
+      « un par un », not a summary.
+
+   ACCESS CONSTRAINT during the campaign: employee/Zugaenge accounts are
+   DEACTIVATED (Wilfrid, 18.08). Verify with the access that works — the
+   Administrator/Disposition session and its profile selector (droles) for
+   every Bereich it exposes. NEVER re-enable an account, NEVER log out to
+   test anon. A screen reachable ONLY through a deactivated account is
+   recorded as RESERVE with that exact reason — never skipped silently,
+   never faked.
+
+   If ANY check fails: this is a production incident, not a test result.
    Emit AUTOPILOT_STATUS=TRANSIENT_FAILURE, write in RESUME exactly which
-   screen/console error appeared and which backup file protects the schema
-   (path is in the migration log), and do NOT continue campaign work.
+   migration, which screen, which console/network error, and where the
+   row-count photos live (path in the migration log), and do NOT continue
+   campaign work.
 
 11. Open production browser and perform AUTH_PROBE.
 
