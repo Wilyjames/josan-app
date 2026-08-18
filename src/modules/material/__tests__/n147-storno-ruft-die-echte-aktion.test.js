@@ -59,6 +59,13 @@ import process from "node:process";
 const SRC = path.resolve(process.cwd(), "src");
 const REPO = fs.readFileSync(path.join(SRC, "modules/material/repository.js"), "utf8");
 const VERF = fs.readFileSync(path.join(SRC, "modules/material/components/MaterialVerfolgung.jsx"), "utf8");
+/** n°261 : le choix des cibles vit désormais dans la règle du module. */
+const LOGIC = (() => {
+  const src = fs.readFileSync(path.join(SRC, "modules/material/logic.js"), "utf8");
+  const d = src.indexOf("export function stornoReichweite(");
+  const suite = src.indexOf("\nexport function ", d + 10);
+  return src.slice(d, suite > 0 ? suite : d + 4000);
+})();
 
 /** Le corps de la fonction locale `ausgabeStornieren` du composant. */
 const HANDLER = (() => {
@@ -80,9 +87,15 @@ describe("n°147 · le bouton storne vraiment", () => {
   });
 
   it("③ une ligne agrège plusieurs Ausgaben — le geste vise les BONNES", () => {
-    expect(HANDLER).toMatch(/b\.typ === "ausgabe" && b\.artikelId === o\.artikelId/);
-    expect(HANDLER).toMatch(/normName\(b\.baustelle\) === normName\(o\.baustelle\)/);
-    expect(HANDLER, "ni les déjà stornées ni les échouées").toMatch(/!b\.storniert && !b\.fehlgeschlagen/);
+    // n°261 : le choix des cibles a QUITTÉ le composant pour la règle du
+    // module (`stornoReichweite`), afin que l'écran puisse ANNONCER la portée
+    // avant le geste avec exactement la liste que la boucle parcourra. La
+    // garantie ne change pas, son adresse si — et le composant part de là.
+    expect(HANDLER, "le composant prend sa cible dans la règle du module")
+      .toMatch(/stornoReichweite\(bewegungen, o\)/);
+    expect(LOGIC).toMatch(/b\.typ === "ausgabe" && b\.artikelId === p\.artikelId/);
+    expect(LOGIC).toMatch(/normName\(b\.baustelle\) === normName\(p\.baustelle\)/);
+    expect(LOGIC, "ni les déjà stornées ni les échouées").toMatch(/!b\.storniert && !b\.fehlgeschlagen/);
   });
 
   it("④ LES PLUS RÉCENTES D'ABORD — mesuré en production, l'inverse ment", () => {
@@ -92,9 +105,9 @@ describe("n°147 · le bouton storne vraiment", () => {
     // les retours sont des écritures compensatoires séparées, donc TOUTE
     // Ausgabe jamais faite passe ce filtre. Les récentes sont celles qui ont
     // réellement déposé ce qui est dehors maintenant.
-    expect(HANDLER, "ordre décroissant : y avant x")
+    expect(LOGIC, "ordre décroissant : y avant x")
       .toMatch(/\.sort\(\(x, y\) => String\(y\.ts \|\| ""\)\.localeCompare\(String\(x\.ts \|\| ""\)\)\)/);
-    expect(HANDLER, "l'ordre croissant est interdit ici")
+    expect(LOGIC, "l'ordre croissant est interdit ici")
       .not.toMatch(/String\(x\.ts \|\| ""\)\.localeCompare\(String\(y\.ts \|\| ""\)\)/);
   });
 

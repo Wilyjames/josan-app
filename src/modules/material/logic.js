@@ -832,6 +832,46 @@ export function verfolgungKennzahlen(inventar = [], bewegungen = [], weeks = [],
   };
 }
 
+/** n°261 — LA PORTÉE D'UN STORNO DE POSITION, CALCULÉE AVANT LE GESTE.
+ *
+ *  Une ligne de « RÜCKGABEN OFFEN » AGRÈGE (clé artikel|baustelle) : un seul
+ *  « Stornieren » ferme TOUTES les Ausgaben encore dehors de cette position —
+ *  y compris celles d'un AUTRE porteur que celui affiché, puisque la ligne ne
+ *  nomme que le DERNIER (`letzterEmpfaenger`, juste en dessous).
+ *
+ *  Mesuré en production le 18.08 sur un article jetable : la boîte disait
+ *  « FINALTEST Funkgerät · 3 · T12-B », et le geste a storné DEUX remises —
+ *  dont les 2 pièces de Bertan Bogazkaya, nom absent de la boîte comme de la
+ *  ligne. La cible se calculait APRÈS la confirmation : famille (ii), une
+ *  valeur que personne ne lit. Elle se calcule maintenant AVANT, et l'écran
+ *  l'écrit.
+ *
+ *  `kandidaten` — ce que la boucle parcourra, dans son ordre (les PLUS
+ *  RÉCENTES d'abord : ce sont elles qui ont déposé ce qui est dehors
+ *  maintenant ; l'inverse a marqué un transfert du TEST 42, voir n°147).
+ *  `ausgaben` — le préfixe réellement atteint pour couvrir ce qui est dehors :
+ *  c'est CE QUE LE GESTE VA TOUCHER, donc ce qui doit être annoncé.
+ *  Le magasin plafonne ensuite chaque appel à ce qui reste dehors ; on
+ *  n'annonce donc jamais plus que ce que la boucle visitera.
+ */
+export function stornoReichweite(bewegungen, position) {
+  const p = position || {};
+  const menge = Math.max(0, (Number(p.menge) || 0) - (Number(p.inPruefung) || 0));
+  const kandidaten = (bewegungen || [])
+    .filter((b) => b.typ === "ausgabe" && b.artikelId === p.artikelId
+      && normName(b.baustelle) === normName(p.baustelle)
+      && !b.storniert && !b.fehlgeschlagen)
+    .sort((x, y) => String(y.ts || "").localeCompare(String(x.ts || "")));
+  const ausgaben = [];
+  let rest = menge;
+  for (const b of kandidaten) {
+    if (rest <= 0) break;
+    ausgaben.push(b);
+    rest -= Math.max(0, Number(b.menge) || 0);
+  }
+  return { menge, ausgaben, kandidaten };
+}
+
 // ---------- Qui a eu le matériel en dernier (pour ouvrir une conversation) ----------
 export function letzterEmpfaenger(bewegungen, artikelId, baustelle) {
   const ziel = clean(baustelle) || "—";

@@ -27,6 +27,7 @@ import {
   matKategorieIcon, materialVorschlaege, letzterEmpfaenger, materialWochenBericht,
   qrEinheiten, geplanteAusgabe, MAT_LAGER, artikelLager, matLagerIcon,
   echtzeitUebersicht, MAT_STATUS, normName, fehlgeschlageneKandidaten,
+  stornoReichweite,
 } from "../logic.js";
 import MaterialAktionSheet from "./MaterialAktionSheet.jsx";
 import MaterialScan from "./MaterialScan.jsx";
@@ -265,15 +266,30 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   // matériel jamais abgeholt) : Rückbuchung immédiate de la menge encore
   // dehors (moins ce qui est déjà in Prüfung), motif obligatoire → Journal.
   const ausgabeStornieren = async (o) => {
-    const offenJetzt = Math.max(0, (o.menge || 0) - (o.inPruefung || 0));
+    // n°261 — LA PORTÉE SE DIT AVANT LE GESTE, PAS APRÈS.
+    // Cette ligne AGRÈGE : le geste ferme TOUTES les Ausgaben encore dehors de
+    // la position, et la ligne ne nomme que le DERNIER porteur. Mesuré en
+    // production : « FINALTEST Funkgerät · 3 · T12-B » a storné DEUX remises,
+    // dont les 2 pièces de Bertan Bogazkaya — nom que la boîte ne montrait
+    // nulle part. La cible est désormais calculée AVANT (`stornoReichweite`,
+    // règle du module) et ÉCRITE dans la boîte, remise par remise.
+    const reich = stornoReichweite(bewegungen, o);
+    const offenJetzt = reich.menge;
     if (!(offenJetzt > 0)) return toast && toast(tt("Alles bereits in Prüfung — zuerst dort entscheiden."), "warn");
+    // Le refus « rien à storner » vient AVANT la question : on ne fait pas
+    // taper un motif pour un geste qui ne se produira pas.
+    if (!reich.ausgaben.length) return toast && toast(tt("Keine offene Ausgabe zu dieser Position."), "warn");
+    const einheit = (artById.get(o.artikelId) || {}).einheit || tt("Stück");
     // Deux fenêtres système pour un seul geste — le motif PUIS la confirmation.
     // Une seule boîte : le motif y est obligatoire (le bouton reste fermé tant
     // qu'il manque), et ce qu'on va faire est écrit au-dessus.
     const a = await frage({
-      titel: tt("Ausgabe stornieren?"),
-      text: `${o.name} · ${offenJetzt} · ${o.baustelle}`,
-      details: "→ " + tt("zurück ins Lager (sofort, ohne Prüfung)"),
+      titel: tt("Ganze Position stornieren?"),
+      text: `${o.name} · ${offenJetzt} ${einheit} · ${o.baustelle}`,
+      details: "⚠ " + tt("Betrifft die GANZE Position — nicht nur eine Übergabe")
+        + `\n${reich.ausgaben.length}× ${tt("Ausgabe")}:\n`
+        + reich.ausgaben.map((b) => `• ${zeitLang(b.ts)} · ${b.menge || 0} · ${b.empfaenger || "—"}`).join("\n")
+        + "\n→ " + tt("zurück ins Lager (sofort, ohne Prüfung)"),
       eingabe: { label: "Grund (Pflicht — z. B. Baustelle storniert, nicht abgeholt)", pflicht: true },
       okLabel: tt("Stornieren"),
     });
@@ -297,12 +313,9 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
     // qui est dehors maintenant. Le repository plafonne chaque appel à
     // `draussen` et refuse quand il ne reste rien — donc on s'arrête sur les
     // écritures du jour et on ne remonte jamais dans l'histoire.
-    const ziele = (bewegungen || [])
-      .filter((b) => b.typ === "ausgabe" && b.artikelId === o.artikelId
-        && normName(b.baustelle) === normName(o.baustelle)
-        && !b.storniert && !b.fehlgeschlagen)
-      .sort((x, y) => String(y.ts || "").localeCompare(String(x.ts || "")));
-    if (!ziele.length) return toast && toast(tt("Keine offene Ausgabe zu dieser Position."), "warn");
+    // La cible est relue MAINTENANT : ce qui a été annoncé l'a été à la
+    // lecture, ce qui s'exécute part de l'état du magasin à la seconde du oui.
+    const ziele = stornoReichweite(bewegungen, o).kandidaten;
     let rest = offenJetzt;
     try {
       for (const b of ziele) {
@@ -628,7 +641,13 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                           {/* 23.07 : le Manager peut STORNIEREN une Ausgabe déjà freigegeben
                               (chantier storniert, matériel jamais récupéré) — retour direct
                               au Lager, motif obligatoire, tracé dans le Journal. */}
-                          <button className="btn-ghost sm" onClick={() => ausgabeStornieren(o)}>✕ {tt("Ausgabe stornieren")}</button>
+                          {/* n°261 : le bouton NOMME sa portée. Son homonyme du
+                              Journal (↩ Storno) ne vise qu'UNE remise ; celui-ci
+                              ferme la position entière. Deux gestes de même nom
+                              à deux portées, dont l'un est sans retour par la
+                              Prüfung, ne se distinguaient que par l'endroit du
+                              clic. */}
+                          <button className="btn-ghost sm" onClick={() => ausgabeStornieren(o)}>✕ {tt("Ganze Position stornieren")}</button>
                           {/* n°143 : le transfert est ICI, avec un LIBELLÉ — troisième
                               option naturelle d'un matériel dehors, après « le faire
                               revenir » et « annuler la sortie ». Il n'existait que dans

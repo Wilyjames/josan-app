@@ -1719,3 +1719,62 @@ Captures : `local/n260-A1-stage-A-7-stueck-geplant-3-vereinbart.png`,
 `local/n260-B2-wochenbilanz-nur-dienstag-mg2.png`,
 `local/n260-C1-nach-fix-kein-materialkandidat.png`,
 `local/n260-C2-gegenprobe-rolle-verschwindet.png`.
+
+## n°261 — LA PORTÉE D'UN STORNO, MESURÉE AVANT ET APRÈS (18.08 23:41 → 19.08 00:01)
+
+Article JETABLE (`FINALTEST Funkgerät`, 5 im Lager) : les 6 pièces de
+`P-TEST40-Kegel` chez Alex Nguefack — témoins du n°258 — n'ont pas bougé.
+
+BEFORE (chunk `index-Cn_507Rb.js`)
+- `FINALTEST Funkgerät` : `5 im Lager · 0 draußen` ; KPI `1 · 1 · 6 · 0` ; `ECHTZEIT (29)`.
+
+ACTION 1 — deux remises sur la MÊME position, à DEUX porteurs
+- `23:41 · Ausgabe · 2 · T12-B · Bertan Bogazkaya`
+- `23:42 · Ausgabe · 1 · T12-B · Chris Tekoh`
+- état : `2 im Lager · 3 draußen` ; KPI `2 · 2 · 9 · 0` ; `ECHTZEIT (30)`.
+
+MESURE — les deux boîtes, au même instant, sur la même position
+- Übersicht `✕ Ausgabe stornieren` → `Ausgabe stornieren?` (SINGULIER) ·
+  `FINALTEST Funkgerät · 3 · T12-B` · `→ zurück ins Lager (sofort, ohne Prüfung)`
+- Journal `↩ Storno` → `Grund des Stornos?` · `FINALTEST Funkgerät · 2 · T12-B`
+- MÊME FORME, DEUX PORTÉES. Aucune des deux ne dit combien de remises tombent.
+
+ACTION 2 — un seul `Stornieren` depuis l'Übersicht
+- `23:42 · 1 · Chris Tekoh` → **STORNIERT**
+- `23:41 · 2 · Bertan Bogazkaya` → **STORNIERT**
+- `23:44` deux `STORNO-RÜCKBUCHUNG` (`2` puis `1`), retour au Lager.
+
+UNEXPECTED_CHANGES — c'est LE défaut : le matériel de **Bertan Bogazkaya** est
+rentré par un geste qui ne l'a nommé NULLE PART (la ligne disait
+`👤 zuletzt bei Chris Tekoh`, la boîte ne portait qu'un total).
+
+APRÈS CORRECTIF (chunk `index-CdpKXgYp.js`, Version ID
+`5d1045b3-9165-4bcd-9b74-10f4f389b25b`, `script[src]` relu AVANT chaque geste)
+- bouton : `✕ Ganze Position stornieren`
+- boîte : `Ganze Position stornieren?` · `FINALTEST Funkgerät · 3 Stück · T12-B`
+  `⚠ Betrifft die GANZE Position — nicht nur eine Übergabe`
+  `2× Ausgabe:`
+  `• 18.08.2026, 23:58 · 1 · Chris Tekoh`
+  `• 18.08.2026, 23:57 · 2 · Bertan Bogazkaya`
+  `→ zurück ins Lager (sofort, ohne Prüfung)`
+- exécuté : **mêmes effets qu'avant** (deux `STORNIERT`, deux Rückbuchungen) —
+  seule l'ANNONCE a changé, jamais le magasin.
+
+CONTRE-ÉPREUVE — une position à UNE seule remise
+- `1 Stück` · `1× Ausgabe:` · `• 18.08.2026, 23:59 · 1 · Bertan Bogazkaya`
+  (le correctif ne gonfle pas ce qui est étroit).
+
+VOISIN re-joué sur le bundle neuf — `↩ Storno` du Journal
+- `Grund des Stornos?` · `FINALTEST Funkgerät · 1 · T12-B` → ne touche que sa
+  ligne (`00:00 · STORNO-RÜCKBUCHUNG · 1`).
+
+AFTER — SOL RENDU
+- `FINALTEST Funkgerät 5 · Lager · ZURÜCK IM LAGER` ; KPI `1 · 1 · 6 · 0` ;
+  `ECHTZEIT (29)` ; `RÜCKGABEN OFFEN (1)` = `P-TEST40-Kegel · T12-C · 6 draußen`.
+- Invariant MATERIAL tenu à chaque état : `5 = 2 + 3`, puis `5 + 0`.
+- Console **0 erreur** · réseau **1 063× `200` sur `/rest/v1/`, zéro 4xx/5xx**.
+
+Captures : `local/n261-A1-uebersicht-dialog-3-ohne-zahl-der-ausgaben.png`,
+`local/n261-B1-journal-zwei-ausgaben-storniert-ein-dialog.png`,
+`local/n261-C1-nach-fix-zwei-uebergaben-benannt.png`,
+`local/n261-C2-gegenprobe-eine-einzige-ausgabe.png`.

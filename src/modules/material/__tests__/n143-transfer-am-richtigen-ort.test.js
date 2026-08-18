@@ -72,9 +72,10 @@ describe("n°143 · le bouton se voit et se lit", () => {
   });
 
   it("⑧ il est dans la rangée d'actions du matériel dehors", () => {
-    // Juste après « ✕ Ausgabe stornieren » : les trois gestes possibles d'un
-    // matériel sorti se suivent.
-    const i = VUE.indexOf('✕ {tt("Ausgabe stornieren")}');
+    // Juste après le storno de la position — depuis le n°261 il porte sa
+    // portée dans son nom, « ✕ Ganze Position stornieren » : les trois gestes
+    // possibles d'un matériel sorti se suivent.
+    const i = VUE.indexOf('✕ {tt("Ganze Position stornieren")}');
     const j = VUE.indexOf('⇄ {tt("Transferieren")}', i);
     expect(i, "le bouton stornieren existe").toBeGreaterThan(0);
     expect(j, "et le transfert le suit").toBeGreaterThan(i);

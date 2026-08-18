@@ -600,3 +600,25 @@ plan (b.mat + b.days[].status)
   sinon l'absence de candidat ne prouve rien.
 - **Reste ouvert (déjà en file)** : `lib/planNachricht.js` l. 70 ne lit AUCUN statut
   de jour (`P3`) ; `postfachBaustellen` décide seul quels Kästen ont un dossier (`P2`).
+
+## n°261 — la portée d'un storno de position (nœud neuf)
+
+- `material/logic.js#stornoReichweite` **(export neuf)** — autorité unique de la
+  question « QUELLES remises ce storno va-t-il fermer ? ». Écrite une fois, lue
+  DEUX fois par le même appelant : pour ANNONCER (boîte) et pour EXÉCUTER
+  (boucle). Avant, la réponse n'existait qu'APRÈS la confirmation.
+- Chemin mesuré : `offeneRueckgaben` (ligne agrégée `artikel|baustelle`) →
+  `stornoReichweite` → `frage()` / `Bestaetigen.jsx` (`details`, `pre-line`) →
+  `materialRepository.ausgabeStornieren` (une fois par remise) → `bewegungen`
+  (`storniert` + `STORNO-RÜCKBUCHUNG`) → `artikelStand` → KPI · `ECHTZEIT` ·
+  `RÜCKGABEN OFFEN` · Journal.
+- Arête à connaître : `letzterEmpfaenger` alimente le `👤 zuletzt bei` de la
+  ligne — donc **la ligne nomme UN porteur là où la commande en touche
+  plusieurs**. C'est ce décalage qui rendait la portée invisible (et c'est le
+  candidat `n°262`, déjà en file, pour `echtzeitUebersicht`).
+- Consommateurs du libellé changé (`Ausgabe stornieren` → `Ganze Position
+  stornieren`) : `MaterialVerfolgung.jsx` (Übersicht) seulement — le `↩ Storno`
+  du Journal et le titre `A_STORNO_LANG` de son infobulle sont INCHANGÉS
+  (vérifié à l'écran : la boîte du Journal dit toujours `Grund des Stornos?`).
+- Preuves rendues STALE par ce changement : aucune — le magasin n'a pas bougé
+  (mêmes effets avant/après, mesurés) ; seule l'annonce a changé.

@@ -497,3 +497,19 @@ re-mesure, après rechargement complet, sur des écrans indépendants.
 - **SINGLE_SOURCE** : la question « du matériel sort-il ce jour-là ? » n'a plus
   qu'une autorité, `keinMaterialAusgang` ; le cinquième lecteur cesse d'en avoir
   une seconde définition, plus courte, dans un module qui facture.
+
+## n°261 — MATERIAL et IDENTITY, mesurés dans le même geste (19.08)
+
+- **MATERIAL** : `stock0 + entrées − sorties + retours = stock1`, tenu à chaque
+  état de l'article jetable — `5 = 2 im Lager + 3 draußen` (deux remises), puis
+  `5 im Lager + 0 draußen` après storno de position ; deux
+  `STORNO-RÜCKBUCHUNG` (`2` + `1`) pour trois pièces sorties. Témoins immobiles
+  du n°258 : `P-TEST40-Kegel · 6 draußen`, KPI `1 · 1 · 6 · 0`, `ECHTZEIT (29)`.
+- **IDENTITY** : mesuré et **NON tenu** sur l'aperçu — deux porteurs
+  (`Bertan Bogazkaya 2`, `Chris Tekoh 1`) sur la même Baustelle rendent UNE
+  ligne au nom du dernier (`3 · Chris Tekoh`). La commande, elle, les touche
+  tous les deux. Le n°261 rend cette portée VISIBLE avant le geste ; nommer
+  chaque porteur dans l'APERÇU reste ouvert (candidat `n°262`, file `P3`).
+- **SINGLE_SOURCE** : la question « quelles remises ce storno ferme-t-il ? » a
+  désormais une seule autorité (`stornoReichweite`), lue par l'annonce ET par
+  l'exécution — auparavant elle n'existait que dans la boucle, après le oui.

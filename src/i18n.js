@@ -2460,6 +2460,38 @@ Object.assign(I18N.ro, {
   "Zustand bei Ausgabe":"Starea la ieșire", "Rückgabe akzeptiert":"Retur acceptat" });
 
 // ============================================================
+//  18.08 · DÉFAUT n°261 — DEUX GESTES DE MÊME NOM, DEUX PORTÉES.
+//
+//  Le bouton de la liste opérationnelle ferme la POSITION ENTIÈRE (toutes les
+//  remises encore dehors, tous porteurs confondus, « sofort, ohne Prüfung ») ;
+//  son homonyme du Journal ne vise QU'UNE remise. Les deux disaient
+//  « Ausgabe stornieren ». Le premier porte désormais sa portée dans son nom,
+//  et sa boîte liste les remises qu'il va fermer.
+//
+//  Le vocabulaire suit celui déjà curé au-dessus (sortie · hand-out · çıkış ·
+//  wydanie · ieșire) ; « Position » est le mot que l'app emploie déjà pour une
+//  ligne de matériel planifiée.
+// ============================================================
+const G_POS_FRAGE = "Ganze Position stornieren?";
+const G_POS_BTN = "Ganze Position stornieren";
+const G_POS_WARN = "Betrifft die GANZE Position — nicht nur eine Übergabe";
+Object.assign(I18N.fr, {
+  [G_POS_FRAGE]:"Annuler toute la position ?", [G_POS_BTN]:"Annuler toute la position",
+  [G_POS_WARN]:"Concerne TOUTE la position — pas seulement une remise" });
+Object.assign(I18N.en, {
+  [G_POS_FRAGE]:"Cancel the entire position?", [G_POS_BTN]:"Cancel the entire position",
+  [G_POS_WARN]:"Affects the ENTIRE position — not just one hand-over" });
+Object.assign(I18N.tr, {
+  [G_POS_FRAGE]:"Tüm pozisyon iptal edilsin mi?", [G_POS_BTN]:"Tüm pozisyonu iptal et",
+  [G_POS_WARN]:"TÜM pozisyonu etkiler — yalnızca bir teslimatı değil" });
+Object.assign(I18N.pl, {
+  [G_POS_FRAGE]:"Anulować całą pozycję?", [G_POS_BTN]:"Anuluj całą pozycję",
+  [G_POS_WARN]:"Dotyczy CAŁEJ pozycji — nie tylko jednego przekazania" });
+Object.assign(I18N.ro, {
+  [G_POS_FRAGE]:"Anulați întreaga poziție?", [G_POS_BTN]:"Anulează întreaga poziție",
+  [G_POS_WARN]:"Afectează ÎNTREAGA poziție — nu doar o predare" });
+
+// ============================================================
 //  15.08 · DÉFAUT n°162 — TROIS GROUPES DE MENU PARLAIENT ALLEMAND À TOUT LE
 //  MONDE.
 //
