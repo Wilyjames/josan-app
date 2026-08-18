@@ -13,7 +13,7 @@ import { weekEinsaetze } from "../../../lib/woche.js";
 import { useSonstigeAntraege } from "../hooks.js";
 import {
   ANTRAG_TYP, typInfo, statusInfo, antragFehler, antraegeVon,
-  schichtStartIso, puenktlichkeitInfo, schonEingecheckt,
+  schichtStartIso, puenktlichkeitInfo, schonEingecheckt, schichtFindetStatt,
 } from "../logic.js";
 
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
@@ -23,7 +23,8 @@ function CheckinBlock({ me, week, sa, toast }) {
   const schichten = useMemo(() => {
     if (!week || !me) return [];
     return weekEinsaetze(week)
-      .filter((e) => e.name === me.name)
+      // n°244 : une Schicht qui n'a pas lieu n'a pas de « vor Ort ».
+      .filter((e) => e.name === me.name && schichtFindetStatt(e))
       .map((e) => {
         const dd = dayDate(week.monday, e.tag);
         return {
@@ -84,7 +85,9 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week }) {
   const meineSchichten = useMemo(() => {
     if (!week || !me) return [];
     return weekEinsaetze(week)
-      .filter((e) => e.name === me.name)
+      // n°244 : on n'échange pas un jour qui n'a lieu pour personne — même
+      // règle et même autorité que le Check-in ci-dessus.
+      .filter((e) => e.name === me.name && schichtFindetStatt(e))
       .map((e) => {
         const dd = dayDate(week.monday, e.tag);
         return {
@@ -112,7 +115,14 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week }) {
       toast && toast("✓ " + tt("Antrag gesendet")); setF({ ...LEER, typ: fixTyp || "tausch" }); setDatei(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
-  const fehler = antragFehler({ ...f, mitarbeiterId: me.id });
+  // n°244, balayage de famille — MÊME DÉFAUT (ii), MÊME ÉCRAN : la règle dit
+  // « Grund ODER Schicht angeben » et lit `schichtRef` ; l'écran ne lui passait
+  // que `f`, qui ne porte que `schichtKey` (la valeur du <select>). `schichtRef`
+  // n'était construit que dans `stellen()`, trop tard pour le bouton. Choisir sa
+  // Schicht ne levait donc JAMAIS le verrou : le message promettait un « ou »
+  // que le code ne tenait pas. Le magasin, lui, l'acceptait déjà — `antragStellen`
+  // appelle la même règle AVEC `schichtRef` : l'écran était plus strict que lui.
+  const fehler = antragFehler({ ...f, mitarbeiterId: me.id, schichtRef: gewaehlt });
   return (
     <div>
       {!fixTyp &&

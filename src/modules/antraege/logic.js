@@ -8,6 +8,7 @@
 //      la Schicht alimente la composante PÜNKTLICHKEIT de la note (§2.6).
 // ============================================================
 import { clean } from "../../lib/format.js";
+import { niemandVorOrt } from "../../lib/woche.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -234,6 +235,53 @@ export function puenktlichkeitInfo(stufe) {
 /** A-t-on déjà pointé pour cette Zuweisung/Schicht ? */
 export function schonEingecheckt(checkins, ref) {
   return (checkins || []).some((c) => c.zuweisungRef === ref);
+}
+
+// ============================================================
+//  DÉFAUT n°244 — LA SCHICHT ANNULÉE RESTAIT OFFERTE AU MITARBEITER.
+//
+//  Wortlaut 06.08.2026, verbatim : « lorsque un schicht est storniert ou
+//  manuellement gelöscht..tout ce qui concerne le schicht doit etre storniert
+//  ou geloscht dans toute l application..MEME CHEZ LES MITARBEITER ».
+//
+//  Mesuré en production le 18.08, T4-MA-STORNO, KW 34 — trois consommateurs du
+//  MÊME fait, trois réponses :
+//      Plan ............ refuse   « 🚫 Nicht bestätigbar: Mittwoch »
+//      Kraftstoff ...... exclut   (§508/509, n°243)
+//      Check-in ........ OFFRE    « 📍 Ich bin vor Ort »   ← 19.08 STORNIERT
+//      Schicht-Tausch .. OFFRE    « 19.08.26 · P-TEST17-STORNO · 07:00 »
+//  Discriminant net : le 20.08, même Baustelle, jour suivant, `✓ bestätigt`,
+//  est offert partout — c'est bien le STATUT qui n'était pas lu, pas la semaine.
+//
+//  Famille (ii) — UNE VALEUR QUE PERSONNE NE LIT. `weekEinsaetze` ne filtre
+//  rien : chaque Einsatz porte son `status` et son `wirk`, et c'est au LECTEUR
+//  de trier (woche.js l. 444). Ces deux lecteurs-ci ne triaient pas.
+//  C'est le MÊME défaut que le n°184 (« une Schicht annulée gardait ses actions
+//  dans la vue du Mitarbeiter ») : le balayage d'alors s'était arrêté à l'écran
+//  où on l'avait mesuré, et n'avait pas suivi les deux actes qui vivent dans un
+//  autre fichier.
+//
+//  CE QUE PÈSE LE CHECK-IN : il écrit une PRÉSENCE, et la présence est, de
+//  l'aveu du code au n°95, « die Grundlage der LN-Prüfung ». Une présence posée
+//  sur un jour que personne ne travaille entre dans la chaîne qui finit en euros.
+//
+//  CHOIX DE LA RÈGLE — surtout pas `wirk.zaehlt`, et surtout pas une copie du
+//  §508/509 : la question posée ici n'est ni « ça compte pour la paie ? » ni
+//  « ça engage des frais ? », c'est « QUELQU'UN VA-T-IL SUR PLACE ? ».
+//  L'application l'a déjà tranchée sous ce nom exact — `niemandVorOrt` (n°185),
+//  qui prévient noir sur blanc que `.zaehlt` rend TRUE pour « Ausfallschicht
+//  bezahlt » : la Schicht est payée, mais personne n'y va. Le matériel
+//  (`keinMaterialAusgang`) et l'Unterkunft y délèguent déjà ; les actes du
+//  Mitarbeiter y délèguent à leur tour. Une seule autorité, un seul verdict.
+// ============================================================
+
+/** La Schicht a-t-elle encore lieu ? Seul cas où un acte du Mitarbeiter
+ *  (Check-in, Schicht-Tausch) a un objet. Storniert et TOUTE Ausfallschicht —
+ *  bezahlt comprise — sont exclues : la paie n'y change rien, personne n'y va.
+ *  Une Schicht simplement PAS ENCORE CONFIRMÉE reste offerte : ne pas confirmer
+ *  n'est pas annuler, et le n°243 a montré ce que coûte une liste qui se tait. */
+export function schichtFindetStatt(e) {
+  return !!e && !niemandVorOrt(e.status);
 }
 
 // ============================================================
