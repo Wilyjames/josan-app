@@ -38,6 +38,33 @@ export function revDate(x){if(x instanceof Date)return x;if(typeof x==="string")
 export const today0=()=>{const t=new Date();t.setHours(0,0,0,0);return t;};
 
 // ------------------------------------------------------------
+//  n°252 — « QUEL JOUR SOMMES-NOUS ? » NE SE DEMANDE PAS À UTC.
+//
+//  `new Date().toISOString().slice(0,10)` rend le jour **UTC**. En Allemagne
+//  l'heure locale est UTC+2 (été) ou UTC+1 (hiver) : entre **00:00 et 02:00**
+//  du matin, UTC est encore la VEILLE. Une application ouverte à 00:30 croit
+//  donc être hier — et pas seulement pour l'affichage : elle DATE ce qu'elle
+//  écrit.
+//
+//  Mesuré à l'écran le 18.08 (horloge du navigateur portée à 00:30, jour
+//  local 2026-08-18) : le champ date de Fahrgemeinschaft et le `von` du
+//  formulaire de contrat d'Unterkunft affichaient tous deux **2026-08-17**.
+//  Un contrat signé cette nuit-là commence la veille ; une Verpflegung
+//  saisie le 1ᵉʳ à 00:30 tombe dans le mois PRÉCÉDENT, déjà clos.
+//
+//  Le fait « aujourd'hui » est UN fait : il a UNE autorité. `isoDay` la
+//  portait déjà pour un jour d'Einsatz (n°251) ; ces deux fonctions sont la
+//  même autorité, nommée pour le jour courant, afin qu'aucun module ne la
+//  recalcule dans son coin — c'est ainsi que ~30 sites avaient dérivé.
+// ------------------------------------------------------------
+
+/** Le jour courant, heure LOCALE, en `AAAA-MM-JJ`. */
+export const heuteIso=()=>isoDay(new Date());
+
+/** Le mois courant, heure LOCALE, en `AAAA-MM`. */
+export const heuteMonat=()=>monthKey(new Date());
+
+// ------------------------------------------------------------
 //  11.08 — UN LEISTUNGSZEITRAUM DÉSIGNE DES JOURS, PAS DES INSTANTS.
 //
 //  `new Date("2026-08-11")` vaut minuit **UTC** — soit 02:00 locale en été

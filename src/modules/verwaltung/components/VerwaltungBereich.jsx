@@ -12,7 +12,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
-import { dateLabel, berlinZeit, isoDay } from "../../../lib/dates.js";
+import { dateLabel, berlinZeit, isoDay, heuteIso } from "../../../lib/dates.js";
 import { clean, euro } from "../../../lib/format.js";
 import { prepFile, saveFile, getFile, downloadDataUrl } from "../../../lib/files.js";
 import { sGet } from "../../../lib/storage.js";
@@ -859,7 +859,7 @@ function KostenTab({ vw, mitarbeiter, toast, baustellen = [] }) {
     if (!(betrag >= 0)) { toast && toast(tt("Betrag angeben")); return; }
     try {
       await vw.kostenSpeichern({ kategorie: "verpflegung", kategorieFrei: "", bezeichnung: "Verpflegung " + b,
-        betrag, datum: new Date().toISOString().slice(0, 10), baustelle: b, fahrzeugId: "", mitarbeiterId: "", verteilungsregel: "direkt" });
+        betrag, datum: heuteIso(), baustelle: b, fahrzeugId: "", mitarbeiterId: "", verteilungsregel: "direkt" });
       setVpf((x) => ({ ...x, [b]: "" }));
       toast && toast("✓ " + tt("Verpflegung gespeichert"));
     } catch (e) { toast && toast(tt(e.message), "err"); }

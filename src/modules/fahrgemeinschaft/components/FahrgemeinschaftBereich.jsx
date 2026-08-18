@@ -22,7 +22,7 @@ import { freiePlaetze, zusammenlegungsVorschlaege, leerfahrten, doppelFahrer,
 import { useFuhrpark, fahrzeugNutzungssperre } from "../../fuhrpark/index.js";
 import { unterkunftRepository, UNTERKUNFT_QK } from "../../unterkunft/repository.js";
 import { weekEinsaetze } from "../../../lib/woche.js";
-import { dayDate, isoDay } from "../../../lib/dates.js";
+import { dayDate, isoDay, heuteIso as heute } from "../../../lib/dates.js";
 import { sGet } from "../../../lib/storage.js";
 import FgVorschlaege from "./FgVorschlaege.jsx";
 import FgNichtOptimiert from "./FgNichtOptimiert.jsx";
@@ -32,7 +32,6 @@ import FgStatistik from "./FgStatistik.jsx";
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
 
-const heute = () => new Date().toISOString().slice(0, 10);
 
 export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen = [], weeks = [], baustellenAdr = {}, toast, akteur = "Einsatzplanung", drole = "einsatzleiter" }) {
   const fpk = useFuhrpark();

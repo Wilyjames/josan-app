@@ -12,6 +12,7 @@
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro, clean } from "../../../lib/format.js";
+import { heuteIso } from "../../../lib/dates.js";
 import { lohnAnomalien, lohnSimulation, lohnErklaerung, gemischteStunden, lohnZeilenAus } from "../pruefassistent.js";
 
 const SCHWERE_FARBE = { hoch: "rot", mittel: "orange", niedrig: "grau" };
@@ -36,7 +37,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
   // calendrier — la logique pure ne lit pas l'horloge. Sans elle, le panneau
   // annonçait « abschlussbereit » sur un mois contenant des Schichten à venir.
   const anomalien = useMemo(() => lohnAnomalien(zeilen, null,
-    new Date().toISOString().slice(0, 10)), [zeilen]);
+    heuteIso()), [zeilen]);
   const sim = useMemo(() => lohnSimulation({ zeilen, anomalien, vormonatBrutto }),
     [zeilen, anomalien, vormonatBrutto]);
   const jeMa = useMemo(() => {

@@ -31,7 +31,7 @@ import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { herkunftText } from "../../../lib/herkunft.js";
-import { dateLabel, isoDay, dayDate } from "../../../lib/dates.js";
+import { dateLabel, isoDay, dayDate, heuteIso, monthKey } from "../../../lib/dates.js";
 import { clean, euro } from "../../../lib/format.js";
 import { allEinsaetze } from "../../../lib/woche.js";
 import { prepFile, saveFile, getFile, downloadDataUrl } from "../../../lib/files.js";
@@ -118,7 +118,7 @@ function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zu
   // n'était appelée par personne (inventaire 08.08). La carte disait QUI
   // conduit — jamais depuis quand, alors que la période est historisée juste
   // à côté, dans l'onglet Zuordnung.
-  const periode = mitarbeiterFuerFahrzeugAm(zuordnungen, f.id, new Date().toISOString().slice(0, 10));
+  const periode = mitarbeiterFuerFahrzeugAm(zuordnungen, f.id, heuteIso());
 
   return (
     <div className={"kf-item " + st.farbe}>
@@ -236,7 +236,7 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast }) {
   // (pannes, coûts) et Kfz-Kosten. Ce qui n'est pas connu se tait.
   const unnoetig = useMemo(() => {
     const heute = new Date();
-    const monat = heute.toISOString().slice(0, 7);
+    const monat = monthKey(heute);
     const daten = {};
     for (const f of fp.fahrzeuge || []) {
       const eig = (fp.ereignisse || []).filter((e) => e.fahrzeugId === f.id

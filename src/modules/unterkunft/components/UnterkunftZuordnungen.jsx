@@ -14,10 +14,10 @@ import { unterkunftZuordnungRepository } from "../repository.js";
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
 import { baustellenAdresse } from "../../../lib/baustellen-adresse.js";
+import { heuteIso as heute } from "../../../lib/dates.js";
 import { bedarfJeBaustelle, kapazitaetsBilanz,
   zuordnungLage, zuordnungenJeUnterkunft } from "../logic.js";
 
-const heute = () => new Date().toISOString().slice(0, 10);
 const FORM_LEER = { unterkunftId: "", baustelle: "", von: "", bis: "", geplant: "", tatsaechlich: "" };
 
 export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen = [],

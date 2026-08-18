@@ -11,7 +11,7 @@
 import { useEffect, useMemo } from "react";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
-import { monthKey } from "../../../lib/dates.js";
+import { monthKey, heuteIso as heute } from "../../../lib/dates.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { UNTERKUNFT_ZAHLUNG_EMPFAENGER, UNTERKUNFT_VERTRAG_EMPFAENGER } from "../repository.js";
 import { verschwendung, doppelBelegungen, zahlungsStand, unterkunftImpakt,
@@ -23,7 +23,6 @@ import { verschwendung, doppelBelegungen, zahlungsStand, unterkunftImpakt,
   // §13 — l occupation en pourcentage (inventaire 08.08 : jamais appelee).
   sollIstLeerstand, kostenProNacht, belegungSagen } from "../logic.js";
 
-const heute = () => new Date().toISOString().slice(0, 10);
 
 export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = [],
   vertraege = [], zahlungen = [], regeln = {}, baustellen = [] }) {

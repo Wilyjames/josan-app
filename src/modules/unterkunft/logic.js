@@ -13,7 +13,7 @@
 //      belegungen: [{ maId, name, von, bis }] }   — périodes d'occupation
 // ============================================================
 import { clean, euro } from "../../lib/format.js";
-import { isoDay } from "../../lib/dates.js";
+import { isoDay, heuteIso } from "../../lib/dates.js";
 import { naehe } from "../../lib/geo.js";
 
 const tag = (d) => (d instanceof Date ? isoDay(d) : String(d || "").slice(0, 10));
@@ -352,7 +352,7 @@ export function unterkunftFehler(u) {
 //  par tête logée, et les contrats qui expirent (auslaufend/abgelaufen).
 // ============================================================
 export function unterkunftImpakt(unterkuenfte = [], datumIso, zuordnungen = null, vertraege = null) {
-  const heute = datumIso || new Date().toISOString().slice(0, 10);
+  const heute = datumIso || heuteIso();
   let gesamtMiete = 0, leerKosten = 0, koepfe = 0;
   const auslaufend = [], abgelaufen = [];
   for (const u of unterkuenfte || []) {

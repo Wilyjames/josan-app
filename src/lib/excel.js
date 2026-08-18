@@ -1,7 +1,7 @@
 import * as XLSX from "xlsx";
 import { tt } from "../i18n.js";
 import { clean, isX, normTel, slug, fmtH } from "./format.js";
-import { DAYS, DAYS_S, excelDate, isoDay, isoWeek, revDate } from "./dates.js";
+import { DAYS, DAYS_S, excelDate, isoDay, isoWeek, revDate, heuteIso } from "./dates.js";
 import { ROLLEN_DEF } from "./roles.js";
 import { emptyBlock, weekEinsaetze } from "./woche.js";
 
@@ -95,7 +95,7 @@ export function exportWorkbook(data){
     Tag:DAYS_S[e.tag],Gemeldet:e.gm,Abgerechnet:e.ab,Funktion:e.funktion,Baustelle:e.baustelle,Uhrzeit:e.uhrzeit,
     Treffpunkt:e.tp,Ansprechpartner:e.ap,Kunde:e.kunde,ANr:e.anr,NettoH:fmtH(e.net),Status:e.status})));
   XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(flat),"Einsätze flach");
-  XLSX.writeFile(wb,`Josan_Einsatzplanung_${new Date().toISOString().slice(0,10)}.xlsx`);}
+  XLSX.writeFile(wb,`Josan_Einsatzplanung_${heuteIso()}.xlsx`);}
 export function parseZeitraum(v){
   if(v instanceof Date)return{von:v,bis:v};
   const s=clean(v);if(!s)return{von:null,bis:null};
@@ -170,7 +170,7 @@ export async function exportBaukastenExcel(data,toast){
     });
     const buf=await wb.xlsx.writeBuffer();
     const blob=new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
-    const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="Josan_Einsatzplan_Baukasten_"+new Date().toISOString().slice(0,10)+".xlsx";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="Josan_Einsatzplan_Baukasten_"+heuteIso()+".xlsx";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
     toast&&toast(tt("Excel (Baukasten-Format) erstellt"));
   }catch(err){toast&&toast("Excel-Export fehlgeschlagen: "+(err&&err.message||err),"err");}
 }

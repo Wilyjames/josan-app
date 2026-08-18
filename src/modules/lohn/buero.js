@@ -14,6 +14,7 @@ import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { netMinutes } from "../../lib/lohn.js";
+import { isoDay } from "../../lib/dates.js";
 // n°238 : la porte du Büro écrit le vermerk de l'AUTORITÉ, elle n'en fabrique
 // aucun — mêmes colonnes, même source que les quatre portes du n°231.
 import { VERMERK_SPALTEN, vermerkFelder } from "../abschluss/logic.js";
@@ -154,7 +155,7 @@ const _roh = {
 //  Nachweis, n°71) + un à valider. Sans ça, l'onglet Büro était VIDE.
 // ============================================================
 export async function seedeDemoBuero(jetztD = new Date()) {
-  const iso = (t) => new Date(jetztD.getTime() + t * 86400000).toISOString().slice(0, 10);
+  const iso = (t) => isoDay(new Date(jetztD.getTime() + t * 86400000));
   const ts = new Date(jetztD).toISOString();
   await sSet(BUERO_KEY, [
     { id: "bo-1", maId: "daniel-hebinger", datum: iso(-2), von: "08:00", bis: "16:30",

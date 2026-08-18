@@ -23,7 +23,7 @@
 import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
 import { herkunftFelder } from "../../lib/herkunft.js";
 import { queryClient } from "../../data/queryClient.js";
-import { isoDay } from "../../lib/dates.js";
+import { isoDay, heuteIso } from "../../lib/dates.js";
 import { clean, euro } from "../../lib/format.js";
 import {
   kennzeichenNorm, fahrzeugFehler, einstellungenFehler,
@@ -378,7 +378,7 @@ const kv = {
     const S = norm(await sGet(FUHRPARK_KEY, null));
     const alt = (S.fuehrerscheine || {})[maId] || {};
     const neu = { ...alt, nummer: clean(daten?.nummer) || null, klasse: clean(daten?.klasse) || "B",
-      gueltigBis: daten?.gueltigBis || null, geprueftAm: new Date().toISOString().slice(0, 10),
+      gueltigBis: daten?.gueltigBis || null, geprueftAm: heuteIso(),
       geprueftVon: clean(daten?.geprueftVon) || null,
       privatAuto: !!daten?.privatAuto }; // Wortlaut 23.07 (11) : voiture privée ?
     await sSet(FUHRPARK_KEY, { ...S, fuehrerscheine: { ...(S.fuehrerscheine || {}), [maId]: neu } });
@@ -488,7 +488,7 @@ const kv = {
     const fz = S.fahrzeuge.find((f) => f.id === fahrzeugId);
     if (!fz) throw new Error("Fahrzeug wählen");
     if (!clean(beschreibung)) throw new Error("Beschreibung der Panne ist Pflicht");
-    const neu = { id: uid(), fahrzeugId, typ: "panne", datum: new Date().toISOString().slice(0, 10),
+    const neu = { id: uid(), fahrzeugId, typ: "panne", datum: heuteIso(),
       beschreibung: clean(beschreibung), kosten: null, fotoId: fotoId || null,
       panneStatus: "gemeldet", meldungVon: clean(maName) || null, meldungMaId: maId || null,
       createdAt: new Date().toISOString() };

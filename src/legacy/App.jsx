@@ -8,7 +8,7 @@ import { C, css, FONT_STACK } from "../styles.js";
 import { LOGO } from "../lib/logo.js";
 import { LANG, tt, ttFor, LANGS, setActiveLang, activeLocale } from "../i18n.js";
 import { supabase } from "../supabase.js";
-import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, montagVonWeekTag, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel } from "../lib/dates.js";
+import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, montagVonWeekTag, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel, heuteIso } from "../lib/dates.js";
 import { setVerlaufAkteur, logEreignis, verlaufAkteur } from "../lib/verlauf.js";
 import { schichtStatusSpur } from "../lib/planspur.js";
 import { wochenFenster, inBloecken, ordneNachIndex } from "../lib/ladeplan.js";
@@ -253,7 +253,7 @@ function exportSeedApp(data,hinweise,toast){
     const babel=doc.querySelector('script[type="text/babel"]');
     if(!babel)throw new Error("Quelltext nicht gefunden");
     babel.parentNode.insertBefore(s,babel);
-    downloadText(`Josan_App_mit_Daten_${new Date().toISOString().slice(0,10)}.html`,"<!DOCTYPE html>\n"+doc.outerHTML,"text/html");
+    downloadText(`Josan_App_mit_Daten_${heuteIso()}.html`,"<!DOCTYPE html>\n"+doc.outerHTML,"text/html");
     toast&&toast(tt("App-Datei mit eingebetteten Daten erzeugt — an die Mitarbeiter weitergeben"));
   }catch(e){toast&&toast("Export fehlgeschlagen: "+e.message,"err");}}
 

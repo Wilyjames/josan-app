@@ -13,6 +13,7 @@
 import { LOGO, LOGO_GOLD } from "../logo.js";
 
 import { activeLocale } from "../../i18n.js";
+import { heuteIso } from "../dates.js";
 export { LOGO, LOGO_GOLD };
 
 // ---------- Farbpalette (Hex, ohne #) — gespiegelt aus styles.js C.* ----------
@@ -91,7 +92,7 @@ export function exJetzt() {
 
 /** Standard-Dateiname: Josan_<Bereich>_<ISO-Datum>.<ext>. */
 export function dateiName(bereich, ext, suffix) {
-  const iso = new Date().toISOString().slice(0, 10);
+  const iso = heuteIso();
   const teil = [bereich, suffix].filter(Boolean).join("_").replace(/[^\w.-]+/g, "-");
   return `Josan_${teil}_${iso}.${ext}`;
 }

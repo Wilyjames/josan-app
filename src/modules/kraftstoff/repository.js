@@ -26,6 +26,7 @@ import { backendFuer } from "../../data/backendFlag.js";
 import { queryClient } from "../../data/queryClient.js";
 import { packWeek } from "../../lib/woche.js";
 import { clean, euro } from "../../lib/format.js";
+import { heuteMonat } from "../../lib/dates.js";
 import { demoPreviewDataUrl } from "../../lib/files.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { fuhrparkRepository, seedeDemoFuhrpark, FUHRPARK_KEY } from "../fuhrpark/repository.js";
@@ -650,7 +651,7 @@ const kv = {
     if (!tx) throw new Error("Transaktion nicht gefunden");
     const a = S.anfragen.find((x) => x.id === tx.anfrageId);
     const maId = tx.maId || (a && a.maId);
-    const monat = new Date().toISOString().slice(0, 7);
+    const monat = heuteMonat();
     const verluste = S.belegverluste || [];
     // §4.3 — profil, limite mensuelle et MOTIF DU REFUS viennent d'un seul
     // endroit. Le message dit désormais combien de fois et sur quelle limite,

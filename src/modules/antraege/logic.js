@@ -9,6 +9,7 @@
 // ============================================================
 import { clean } from "../../lib/format.js";
 import { niemandVorOrt } from "../../lib/woche.js";
+import { isoDay } from "../../lib/dates.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -109,7 +110,7 @@ export function abzugStand(antrag, heute = new Date()) {
     return { ...teil, stufe: "abgezogen", faellig: antrag.abzugFaellig || null, am: antrag.abgezogenAm || null };
   if (antrag.status !== "genehmigt") return null;
   const faellig = antrag.abzugFaellig || abzugFaelligkeit(antrag.entschiedenAm || antrag.updatedAt || antrag.createdAt);
-  const heuteIso = heute instanceof Date ? heute.toISOString().slice(0, 10) : String(heute).slice(0, 10);
+  const heuteIso = heute instanceof Date ? isoDay(heute) : String(heute).slice(0, 10);
   if (!faellig) return { ...teil, stufe: "offen", faellig: null };
   return { ...teil, stufe: heuteIso > faellig ? "ueberfaellig" : "offen", faellig };
 }

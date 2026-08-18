@@ -19,6 +19,7 @@
 import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
 import { setAusfallBezahltZuschlaege } from "../../lib/lohn.js";
 import { queryClient } from "../../data/queryClient.js";
+import { monthKey } from "../../lib/dates.js";
 import { LOHN_KONFIG_DEF, normLohnKonfig } from "./logic.js";
 import { LOHN_KLAERUNG_KEY, LOHN_KLAERUNG_QK } from "./klaerung.js";
 
@@ -106,7 +107,7 @@ export function seedeDemoLohn(jetztD = new Date()) {
   // Trois cas = trois moments du circuit : question en route (visible chez
   // l'Einsatzleitung), réponse revenue, cas libéré (l'historique).
   const vor = (h) => new Date(jetztD.getTime() - h * 3600000).toISOString();
-  const monat = new Date(jetztD).toISOString().slice(0, 7);
+  const monat = monthKey(new Date(jetztD));
   sSet(LOHN_KLAERUNG_KEY, [
     { id: "lk-frage", name: "Mesut Akbas", monat, schicht: "Speyer Bf · Di",
       grund: "Ausfallschicht — Entscheidung bezahlt/unbezahlt offen",

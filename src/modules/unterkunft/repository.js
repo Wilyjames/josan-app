@@ -8,6 +8,7 @@ import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { clean, euro } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
+import { isoDay, heuteIso, monthKey } from "../../lib/dates.js";
 import { unterkunftFehler, deckt, tagVorher, kapazitaetsBilanz,
   zuordnungFehler, vertragFehler, zahlungFehler, regelnMitStandard, monateVon } from "./logic.js";
 import { notificationsRepository } from "../notifications/repository.js";
@@ -275,7 +276,7 @@ const _roh = {
     const u = alt.find((x) => x.id === id);
     if (!u) throw new Error("Unterkunft nicht gefunden.");
     const z = { id: rid(), monat, betrag: +betrag,
-      bezahltAm: bezahltAm || new Date().toISOString().slice(0, 10), notiz, akteur: akteur || "Verwaltung" };
+      bezahltAm: bezahltAm || heuteIso(), notiz, akteur: akteur || "Verwaltung" };
     const neu = { ...u, zahlungen: [...(u.zahlungen || []), z] };
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "zahlung_erfasst", akteur,
@@ -303,7 +304,7 @@ const _roh = {
     const u = alt.find((x) => x.id === id);
     const b = u && (u.belegungen || []).find((x) => x.id === belegungId);
     if (!b) throw new Error("Belegung nicht gefunden.");
-    const ende = bis || new Date().toISOString().slice(0, 10);
+    const ende = bis || heuteIso();
     const neu = { ...u, belegungen: u.belegungen.map((x) => (x.id === belegungId ? { ...x, bis: ende } : x)) };
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((x) => (x.id === u.id ? neu : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "freigegeben", akteur, ref: id,
@@ -321,8 +322,8 @@ export const unterkunftRepository = seriellesRepository(UNTERKUNFT_KEY, _roh, { 
 //  contrat, contact. Sans ça, le module Unterkunft était VIDE au banc.
 // ============================================================
 export async function seedeDemoUnterkunft(jetztD = new Date()) {
-  const iso = (t) => new Date(jetztD.getTime() + t * 86400000).toISOString().slice(0, 10);
-  const monat = new Date(jetztD).toISOString().slice(0, 7);
+  const iso = (t) => isoDay(new Date(jetztD.getTime() + t * 86400000));
+  const monat = monthKey(new Date(jetztD));
   await sSet(UNTERKUNFT_KEY, { unterkuenfte: [
     { id: "uk-pension", name: "Pension Bahnblick", adresse: "Bahnhofstr. 12, 67346 Speyer",
       baustelle: "Speyer Bf", entfernungKm: 2, plaetze: 3, kostenMonat: 1350,
@@ -453,7 +454,7 @@ const _zuordnungen = {
     const alt = await _zuordnungen.liste();
     const z = alt.find((x) => x.id === id);
     if (!z) throw new Error("Zuordnung nicht gefunden.");
-    const ende = bis || new Date().toISOString().slice(0, 10);
+    const ende = bis || heuteIso();
     const nz = { ...z, beendet: true, bis: ende };
     await sSet(UNTERKUNFT_ZUORDNUNG_KEY, { zuordnungen: alt.map((x) => (x.id === id ? nz : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "zuordnung_beendet", akteur,
@@ -517,7 +518,7 @@ const _vertraege = {
     const alt = await _vertraege.liste();
     const v = alt.find((x) => x.id === id);
     if (!v) throw new Error("Vertrag nicht gefunden.");
-    const ende = bis || new Date().toISOString().slice(0, 10);
+    const ende = bis || heuteIso();
     const nv = { ...v, status: "Beendet", bis: ende };
     await sSet(UNTERKUNFT_VERTRAG_KEY, { vertraege: alt.map((x) => (x.id === id ? nv : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "vertrag_beendet", akteur,
@@ -587,7 +588,7 @@ const _zahlungenNeu = {
     const z = alt.find((x) => x.id === id);
     if (!z) throw new Error("Zahlung nicht gefunden.");
     const nz = { ...z, betragIst: Math.round(((+z.betragIst || 0) + +betrag) * 100) / 100,
-      bezahltAm: bezahltAm || new Date().toISOString().slice(0, 10),
+      bezahltAm: bezahltAm || heuteIso(),
       notiz: notiz || z.notiz };
     await sSet(UNTERKUNFT_ZAHLUNG_KEY, { zahlungen: alt.map((x) => (x.id === id ? nz : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "zahlung_erfasst", akteur, ref: id,

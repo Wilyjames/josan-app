@@ -10,7 +10,7 @@
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
-import { monthKey } from "../../../lib/dates.js";
+import { monthKey, heuteIso as heute } from "../../../lib/dates.js";
 import { unterkunftVertragRepository, unterkunftZahlungRepository,
   unterkunftRegelnRepository } from "../repository.js";
 import { zahlungStatus, zahlungDifferenz, kuendigungsDeadline, VERTRAG_ZYKLEN } from "../logic.js";
@@ -18,7 +18,6 @@ import { zahlungStatus, zahlungDifferenz, kuendigungsDeadline, VERTRAG_ZYKLEN } 
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
 
-const heute = () => new Date().toISOString().slice(0, 10);
 const FORM_LEER = { unterkunftId: "", partner: "", von: "", bis: "", betrag: "",
   nebenkosten: "", kaution: "", zyklus: "monatlich", kuendigungsfristTage: "" };
 const Z_FARBE = { Bezahlt: "green", Teilbezahlt: "amber", Überfällig: "red",

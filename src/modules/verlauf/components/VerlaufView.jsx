@@ -18,7 +18,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { verlaufListe, verlaufArchiv, gedeckteTage } from "../../../lib/verlauf.js";
-import { berlinZeit, DAYS } from "../../../lib/dates.js";
+import { berlinZeit, DAYS, isoDay, heuteIso } from "../../../lib/dates.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { downloadText } from "../../../lib/files.js";
 // §12.3 — les conséquences d'un changement, et la règle « un événement ne
@@ -202,7 +202,7 @@ export default function VerlaufView({ toast }) {
       : fPeriode === "woche" ? 7 * 86400000
         : fPeriode === "monat" ? 31 * 86400000 : null;
     const von = fenster && jetzt
-      ? new Date(jetzt - fenster).toISOString().slice(0, 10) : "";
+      ? isoDay(new Date(jetzt - fenster)) : "";
     return verlaufSuchen(quelle, { bereich: fDomaene, akteur: fAkteur.trim(),
       von, text: q.trim() });
   }, [quelle, fDomaene, fAkteur, fPeriode, q, jetzt]);
@@ -220,7 +220,7 @@ export default function VerlaufView({ toast }) {
       personText(e.akteur), e.rolle ? tt(DROLE_LABEL[e.rolle] || e.rolle) : "", personText(e.vorher), personText(e.nachher), e.grund,
       // n°136 : la colonne « Bezug » de l'export sortait l'UUID nu, comme l'écran.
       bezugText(e)]);
-    downloadText(`Verlauf_${new Date().toISOString().slice(0, 10)}.csv`,
+    downloadText(`Verlauf_${heuteIso()}.csv`,
       [kopf, ...zeilen].map((r) => r.map(esc).join(";")).join("\n"));
     toast && toast("✓ " + tt("Verlauf exportiert"));
   };

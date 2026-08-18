@@ -8,6 +8,7 @@ import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { clean } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
+import { isoDay } from "../../lib/dates.js";
 import { fahrtFehler, freiePlaetze, fahrzeugEinsatzFehler, fuehrerscheinPruefen } from "./logic.js";
 // La règle du TÜV vit chez le Fuhrpark : on l'importe, on ne la recopie pas.
 import { fahrzeugNutzungssperre } from "../fuhrpark/logic.js";
@@ -144,7 +145,7 @@ export const fahrgemeinschaftRepository = seriellesRepository(FAHRG_KEY, _roh, {
 //  (Bloc 25). Sans ça, le menu Fahrgemeinschaft était VIDE au banc.
 // ============================================================
 export async function seedeDemoFahrgemeinschaft(jetztD = new Date()) {
-  const iso = (t) => new Date(jetztD.getTime() + t * 86400000).toISOString().slice(0, 10);
+  const iso = (t) => isoDay(new Date(jetztD.getTime() + t * 86400000));
   await sSet(FAHRG_KEY, { fahrten: [
     { id: "fg-speyer", datum: iso(0), baustelle: "Speyer Bf",
       abfahrtOrt: "Lager Groß-Gerau", abfahrtZeit: "05:45", zielOrt: "Speyer Bf, Bahnhofstr. 1",

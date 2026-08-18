@@ -19,7 +19,7 @@ import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { euro, fmtH } from "../../../lib/format.js";
-import { dateLabel, monthKey, monthLabel, dayDate, DAYS_S } from "../../../lib/dates.js";
+import { dateLabel, monthKey, monthLabel, dayDate, DAYS_S, heuteIso } from "../../../lib/dates.js";
 import { allEinsaetze, FUNKTIONEN } from "../../../lib/woche.js";
 import { setPausenregel, maByName, einsatzAnzeigeTotal, ZUSCHLAG_DEF } from "../../../lib/lohn.js";
 import { sGet } from "../../../lib/storage.js";
@@ -208,7 +208,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   const lohnBlocker = useMemo(() => lohnBlockerVon(res, lohnAnomalien(
     lohnZeilenAus({ res, vorschuesse: vorschuesseOffen,
       kraftstoff: kraftstoffOffen, statusMap, sd }),
-    null, new Date().toISOString().slice(0, 10))),
+    null, heuteIso())),
   [res, vorschuesseOffen, kraftstoffOffen, statusMap, sd]);
 
   // n°236 : les cas de Klärung encore ouverts sur CE mois. MÊME queryKey que

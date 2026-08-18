@@ -10,6 +10,7 @@
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
+import { isoDay } from "../../lib/dates.js";
 import { baueAnschlag, migriereBrett } from "./logic.js";
 
 export const ANSCHLAEGE_KEY = "state:anschlaege";
@@ -97,7 +98,7 @@ export function seedeDemoAnschlaege() {
   const store = sGet(ANSCHLAEGE_KEY, { items: [] });
   if (store && Array.isArray(store.items) && store.items.some((a) => a.demo)) return store; // déjà semé
   const t = (min) => new Date(Date.now() - min * 60000).toISOString();
-  const inTagen = (d) => { const x = new Date(); x.setDate(x.getDate() + d); return x.toISOString().slice(0, 10); };
+  const inTagen = (d) => { const x = new Date(); x.setDate(x.getDate() + d); return isoDay(x); };
   const mk = (o) => ({ ...baueAnschlag(o), demo: true });
   const items = [
     mk({ titel: "Betriebsversammlung am Freitag", zielgruppe: "alle",

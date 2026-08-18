@@ -8,7 +8,7 @@
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
-import { monthKey } from "../../../lib/dates.js";
+import { monthKey, heuteIso as heute } from "../../../lib/dates.js";
 import { unterkunftRepository } from "../repository.js";
 import { unterkunftZuordnen } from "../../../lib/befehle.metier.js";
 // ============================================================
@@ -33,7 +33,6 @@ import { belegungAm, auslastungAm, kostenJeKopf, zahlungsStand,
   unterkunftStatus, UNTERKUNFT_STATUS, UNTERKUNFT_TYPEN, kapazitaetsBilanz,
   belegungsAnzeige, monatsKostenAm } from "../logic.js";
 
-const heute = () => new Date().toISOString().slice(0, 10);
 const FORM_LEER = { name: "", typ: "", adresse: "", baustelle: "", entfernungKm: "", plaetze: "",
   kostenMonat: "", vertragsBeginn: "", vertragsEnde: "", kontakt: "", eigentuemer: "", notiz: "" };
 

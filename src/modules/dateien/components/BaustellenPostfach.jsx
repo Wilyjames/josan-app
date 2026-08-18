@@ -16,7 +16,7 @@ import DokumentWaehler from "../../datencenter/components/DokumentWaehler.jsx";
 import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { C } from "../../../styles.js";
-import { DAYS_S, dateLabel, dayDate, isoDay } from "../../../lib/dates.js";
+import { DAYS_S, dateLabel, dayDate, isoDay, heuteIso } from "../../../lib/dates.js";
 import { clean, uid, euro } from "../../../lib/format.js";
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { maByName } from "../../../lib/lohn.js";
@@ -828,7 +828,7 @@ export default function BaustellenPostfach(props) {
             {kUnterkuenfte.map((u) => (
               <div key={u.id} className="drow">
                 <span className="b w150">🏠 {u.name}</span>
-                <span className="grow fns">{u.adresse || "—"} · {belegungAm(u, new Date().toISOString().slice(0, 10)).length}/{u.plaetze || "?"} {tt("belegt")}</span>
+                <span className="grow fns">{u.adresse || "—"} · {belegungAm(u, heuteIso()).length}/{u.plaetze || "?"} {tt("belegt")}</span>
                 <span className="fns">{u.kostenMonat ? euro(u.kostenMonat) + "/" + tt("Monat") : ""}</span>
               </div>))}
           </Sec>}
