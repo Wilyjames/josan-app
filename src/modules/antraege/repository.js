@@ -15,6 +15,10 @@ import { vorschussAbzugFehler, antragUebergangFehler, vorschussRest,
   tauschKollegeFehler, tauschUmsetzbarFehler, abzugKappung } from "./timeline.js";
 import { notationRepository } from "../notation/repository.js";
 import { logEreignis } from "../../lib/verlauf.js";
+// DÉCISION n°245 : une règle qui filtre une Schicht vit AU MAGASIN — l'écran
+// garde le refus motivé, il n'est plus la seule serrure. Voir schichtTor.js
+// pour la décision, son motif et ce qu'elle ne dit volontairement pas.
+import { schichtTorFehler } from "../../data/schichtTor.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 /** §7 — les coupes d'UN Vorschuss, y compris celles enregistrées avant que
@@ -73,6 +77,12 @@ const kv = {
   async antragStellen(a) {
     const fehler = antragFehler(a);
     if (fehler) throw new Error(fehler);
+    // n°245 — `antragFehler` est une règle de FORME (le « ou » du Grund et de
+    // la Schicht) : elle ne connaît pas le statut du jour qu'on lui nomme. On
+    // n'échange pas une Schicht qui n'a lieu pour personne, même si le geste
+    // n'est pas venu de l'écran qui le refuse.
+    const torFehler = await schichtTorFehler(a && a.schichtRef);
+    if (torFehler) throw new Error(torFehler);
     const S = norm(await sGet(SONSTIGE_KEY, null));
     const neu = {
       id: a.id || uid(), mitarbeiterId: a.mitarbeiterId || null,
@@ -421,6 +431,11 @@ const kv = {
   /** MA « ich bin vor Ort » : am = maintenant (jamais antidaté, comme le
    *  serveur) ; l'écart au début planifié alimente la note (Pünktlichkeit). */
   async checkinBuchen({ zuweisungRef, mitarbeiterId, startIso, baustelle }) {
+    // n°245 — un check-in écrit une PRÉSENCE, et la présence est « die
+    // Grundlage der LN-Prüfung » (n°95) : elle entre dans la chaîne qui finit
+    // en euros. Sa seule serrure ne peut pas être une condition d'affichage.
+    const torFehler = await schichtTorFehler(zuweisungRef);
+    if (torFehler) throw new Error(torFehler);
     const S = norm(await sGet(SONSTIGE_KEY, null));
     const am = jetzt();                                    // horodaté serveur-like
     const p = startIso ? puenktlichkeit(am, startIso) : { minuten: 0, stufe: "puenktlich" };

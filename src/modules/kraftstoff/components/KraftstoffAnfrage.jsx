@@ -300,7 +300,11 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
       setDateien([]); setSchritt(1);
       toast && toast(tt("Anfrage gesendet — die Disposition prüft"));
       onFertig && onFertig();
-    } catch (err) { toast && toast(err.message, "err"); }
+    // n°245 : le magasin refuse désormais lui aussi (Schicht annulée / non
+    // confirmée) et il refuse EN ALLEMAND. Ce toast était le seul de l'écran
+    // à ne pas passer par `tt` — un Mitarbeiter polonais y lisait le refus
+    // dans une langue qu'il n'a pas choisie.
+    } catch (err) { toast && toast(tt(err.message), "err"); }
     setBusy(false);
   };
 

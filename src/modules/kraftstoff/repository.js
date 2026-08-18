@@ -31,6 +31,12 @@ import { notificationsRepository } from "../notifications/repository.js";
 import { fuhrparkRepository, seedeDemoFuhrpark, FUHRPARK_KEY } from "../fuhrpark/repository.js";
 import { rund2, belegDifferenz, saldoAus, baustellenkaesten } from "./logic.js";
 import { belegverlustPruefung } from "./plausibilitaet.js";
+// DÉCISION n°245 : le §6 que ce fichier cite déjà (« bloquer une demande
+// invalide MÊME SI L'UI EST CONTOURNÉE ») ne couvrait que l'identité du MA.
+// Il couvre désormais aussi la Schicht. Motif complet : data/schichtTor.js.
+import { schichtLage, SCHICHT_FINDET_NICHT_STATT } from "../../data/schichtTor.js";
+import { wochenStatus } from "../bestaetigung/logic.js";
+import { CONF_KEY, CONF2_KEY } from "../bestaetigung/repository.js";
 
 export const FUELREQ_KEY = "state:fuelreq";    // sidecar v2 (jamais state:fuelwk)
 // Même clé que le LN-Management (state:tankbelegzuordnung). Déclarée ici et
@@ -182,6 +188,43 @@ async function meldeUeberwachung(a, betrag) {
 }
 
 // ============================================================
+//  n°245 — LES DEUX PORTES DU BLOC 17, TENUES AU MAGASIN.
+//
+//  L'écran (`KraftstoffAnfrage.jsx`) pose les mêmes questions, mieux : il
+//  montre la Schicht, motive le refus et ramène à l'étape manquante. Il garde
+//  ce rôle. Ce qui change, c'est qu'il n'est plus la SEULE serrure.
+//
+//  ① « a-t-elle encore lieu ? »  → `niemandVorOrt` via schichtTor (n°185/244)
+//  ② « est-elle confirmée ? »    → Bloc 17, la règle écrite du module
+//
+//  On juge la Schicht PRIMAIRE **et** chaque Baustelle du multi-Baustelle :
+//  l'écran le fait déjà depuis le n°243 (« une Schicht peut avoir perdu sa
+//  confirmation entre le choix et l'envoi »), et une porte fermée à côté
+//  d'une porte ouverte ne ferme rien.
+//
+//  Le doute ne refuse jamais : plan illisible, semaine purgée ou Schicht
+//  absente de la carte des confirmations → on laisse passer. Bloquer sur une
+//  panne de lecture, ce serait retenir un remboursement de frais réels.
+// ============================================================
+async function torPruefen(anfrage) {
+  const ids = [
+    anfrage && anfrage.schichtId,
+    ...(((anfrage && anfrage.baustellen) || []).map((b) => b && b.schichtId)),
+  ].filter(Boolean);
+  if (!ids.length) return;
+  let conf = null, conf2 = null;
+  for (const id of [...new Set(ids)]) {
+    const lage = await schichtLage(id);
+    if (!lage.gefunden) continue;
+    if (!lage.findetStatt) throw new Error(SCHICHT_FINDET_NICHT_STATT);
+    if (conf === null) { conf = await sGet(CONF_KEY, {}); conf2 = await sGet(CONF2_KEY, {}); }
+    const stand = wochenStatus(lage.week, conf, conf2).get(id);
+    if (stand && stand.st !== "bestaetigt")
+      throw new Error("Erst bestätigen, dann Kraftstoff anfragen");
+  }
+}
+
+// ============================================================
 //  Backend KV — sidecar state:fuelreq (source de lecture partout)
 // ============================================================
 const kv = {
@@ -230,6 +273,12 @@ const kv = {
     if (anfrage.clientRequestId &&
         S.anfragen.some((a) => a.clientRequestId === anfrage.clientRequestId))
       return S.anfragen.find((a) => a.clientRequestId === anfrage.clientRequestId);
+    // n°245 — LA SCHICHT, ET PAS SEULEMENT LE DESTINATAIRE. La garde ci-dessus
+    // est arrivée APRÈS l'idempotence à dessein : un rejeu d'outbox porte le
+    // même clientRequestId, il rend l'enregistrement existant et n'a rien de
+    // neuf à juger. Ce qui suit ne concerne donc que les demandes NEUVES.
+    // Une Besonderheit (`schichtId: null`) se passe de Schicht : rien à juger.
+    await torPruefen(anfrage);
     const neu = {
       id: uid(), status: "eingereicht",
       createdAt: new Date().toISOString(),
