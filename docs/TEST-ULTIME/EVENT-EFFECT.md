@@ -42,3 +42,36 @@ Un `useEffect` à l'ouverture d'un écran n'est pas automatiquement un déclench
 **Déclencheur qui manquait (famille iii)** : entre « la Schicht est non
 confirmée » et « la règle du Bloc 17 s'exécute », il n'y avait **rien** — le
 filtre `!e.wirk.fuel` retirait l'objet avant que la règle ne le voie.
+
+## n°244 — l'annulation d'une Schicht et les deux actes qu'elle ne coupait pas
+
+    geste          Einsatzleitung passe le jour a « Storniert »
+      ↓
+    ecriture       `D.status = "Storniert"` dans le bloc du plan (`state:plan…`)
+      ↓
+    lecture        `lib/woche.js#weekEinsaetze` — pose `e.status` et `e.wirk`
+                   (`zaehlt:false`), MAIS NE FILTRE RIEN : « c'est au LECTEUR
+                   de trier » (woche.js l. 444)
+      ↓
+    consommateurs  ① Plan du MA .......... `geplanteSchicht` → refuse (n°184)
+                   ② Kraftstoff .......... `schichtWaehlbar` → exclut (n°243)
+                   ③ Check-in ............ **AUCUN LECTEUR** → offrait
+                   ④ Schicht-Tausch ...... **AUCUN LECTEUR** → offrait
+      ↓
+    ecran aval     ③ `📍 Ich bin vor Ort` sur un jour que personne ne travaille
+                   → `checkinBuchen` → `puenktlichkeitBuchen` → note → LN → paie
+
+**Ce que le chemin apprend.** Ici l'evenement ARRIVE bien jusqu'aux quatre
+consommateurs — la donnee est la, sur l'objet, correcte. Ce n'est donc **pas**
+la famille (iii) : rien ne manque au declenchement. C'est la famille **(ii)** —
+deux consommateurs recevaient le fait et ne le lisaient pas. La difference
+compte pour le remede : il n'y avait pas un appel a ajouter quelque part, mais
+une **question a poser** dans deux `filter`.
+
+Depuis le n°244, ③ et ④ passent par `schichtFindetStatt`, qui delegue a
+`niemandVorOrt` — et le chemin se referme au meme endroit que ① et ②.
+
+**Reste ouvert** (ligne P3 de la file, elargie ce tick) : ③ et ④ gardent leur
+regle **a l'ecran seulement**. `checkinBuchen` ne relit pas le plan, exactement
+comme `kraftstoffRepository.einreichen`. La decision « regle de magasin ou
+regle d'ecran » couvre desormais ces TROIS portes.

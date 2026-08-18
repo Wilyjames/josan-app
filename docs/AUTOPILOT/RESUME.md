@@ -1,59 +1,63 @@
 PROTOCOL=v6
 PHASE=P1 (TESTS 1..100)
 CURSOR=**TEST 57 — ADRESSES, KILOMÈTRES ET VÉHICULE** (`TEST-ULTIME-COMPLET.md`
-  l. 864) — MAIS le mode de travail au prochain boot reste **RETEST** : deux
-  lignes restent `OPEN` (le **P1 neuf** puis le P3 ci-dessous), et le BOOT les
-  traite d'abord, par priorité.
-STATUS=✅ **TICK_CLOSED — RETEST P2 (n°243) CLOS (PASS-JOUÉ).** Aucun code
-  touché : lectures à l'écran + registres. Serveur Playwright relancé à neuf
-  (`about:blank`), mais **session retrouvée sur disque** (écran `Profil wählen`,
-  aucun AUTH_BOOTSTRAP) et **chunk servi identique** (`index-uFjM8ZXK.js`) :
-  rien n'a été re-joué « à cause du redémarrage ».
-LAST_CLOSED=**RETEST P2 — les quatre branches restantes de `MaAntraege`.**
-  Sur `T4-MA-STORNO`, `KW 34`. ① `ln` : `6 offene` + 7 cartes (1 refusée avec
-  motif, 5 demandées, 1 déposée), compteur cohérent avec sa phrase ; **3 des
-  cartes `ANGEFORDERT` sont les 3 Schichten `⛔ NICHT BESTÄTIGT` du n°243** —
-  deux listes séparées, même homme, mêmes jours. ② `tausch` : **68/69**
-  collègues (le sien absent), `Antrag senden` `disabled` + `Grund oder Schicht
-  angeben`. ③ `vorschuss` : écran distinct (0 select — la séparation P5 tient),
-  garde en différentiel A→B→A' (`disabled` → `250` → ouvert → revidé →
-  `disabled`), **rien envoyé**. ④ `checkin` : 2 entrées, retour à la grille.
-  Les quatre montent, rendent et reviennent.
-NEXT_DEFECT=n244 (nextN = 244 — aucun défaut nommé ce tick ; le constat neuf
-  ci-dessous est en file, pas encore corrigé)
-LAST_COMMIT=`f142eb7` — RETEST P2 clos (poussé sur origin/v2-socle)
-LAST_BUILD=**index-uFjM8ZXK.js**, Version ID `8c6b5739-daa7-4868-9ffc-135a3015f397`
-AUTH_STATE=**AUTHENTIFIÉ**, profil GESCHÄFTSFÜHRUNG. ⚠ Le groupe latéral
-  **MITARBEITER-ANSICHT se replie** à chaque re-rendu : cliquer
-  `button.side-grp-h:has-text("MITARBEITER-ANSICHT")` AVANT l'homme. ⚠ Sortir
-  de la vue MA = `browser_navigate` sur la racine (le profil GF y survit).
-  ⚠ `browser_take_screenshot` accepte un chemin ABSOLU — les 3 captures
-  `p2-n243-*` sont allées directement dans `docs/AUTOPILOT/local/captures/`.
-  ⚠ « Belege & Konten » existe en DEUX exemplaires (`.linkbtn` et `[role=tab]`) :
-  viser `[role="tab"]`.
+  l. 864) — MAIS le mode de travail au prochain boot reste **RETEST** : une
+  ligne reste `OPEN` (le **P3** ci-dessous), et le BOOT la traite d'abord.
+STATUS=✅ **TICK_CLOSED — RETEST P1 (n°244) CLOS (PASS-JOUÉ).** Code touché,
+  testé, déployé et re-joué à l'écran. Deux chunks servis dans le tick :
+  `index-z6a6bd7C.js` (1er correctif) puis **`index-9eGpAGQS.js`** (après le
+  balayage de famille) — les deux relus au `script[src]` AVANT les gestes.
+LAST_CLOSED=**RETEST P1 — n°244 : la Schicht ANNULÉE retirée des deux actes du
+  Mitarbeiter.** Wortlaut lu AVANT de nommer la règle (06.08 : « …tout ce qui
+  concerne le schicht doit etre storniert ou geloscht dans toute l
+  application..**meme chez les mitarbeiter** »). Famille **(ii)** : `weekEinsaetze`
+  ne filtre rien, c'est au LECTEUR de trier — et **le n°184 n'avait pas fini**
+  son balayage (il avait couvert le Plan, pas les actes logés ailleurs).
+  Règle : **`niemandVorOrt`**, l'autorité qui portait déjà ce nom (n°185) ;
+  `schichtFindetStatt` y **délègue** (ni `wirk.zaehlt`, vrai pour « Ausfall
+  bezahlt », ni le §508/509 qui parle de frais). Mesures : Check-in **2 → 1**
+  carte, Tausch **3 → 2** options, le `Mi 19.08 STORNIERT` parti des deux, le
+  `Do 20.08` conservé — et **le Plan le montre toujours** (on retire l'acte,
+  pas l'information). **Balayage → 2ᵉ défaut de la même famille corrigé** :
+  `antragFehler` lit `schichtRef`, l'écran ne lui passait que `schichtKey` —
+  le « ou » de « Grund ODER Schicht angeben » ne tenait jamais, alors que le
+  magasin l'acceptait déjà. Banc `n244` **23/23** (rouge-avant **9/18**).
+NEXT_DEFECT=n245 (nextN = 245)
+LAST_COMMIT=`9567acf` — n244 (à pousser avec les registres de ce tick)
+LAST_BUILD=**index-9eGpAGQS.js**, Version ID `043839b5-6003-4fcc-a239-a1d8cefb4d8f`
+AUTH_STATE=**AUTHENTIFIÉ**, profil Administrator. Session retrouvée sur disque
+  au boot (`Profil wählen`), aucun AUTH_BOOTSTRAP. ⚠ Le serveur Playwright
+  était à `about:blank` : naviguer d'abord. ⚠ Le **Service Worker sert l'ancien
+  chunk** après un deploy : `getRegistrations()` → `update()` → `SKIP_WAITING`,
+  puis recharger avec un query neuf (`?n244=2`) et RELIRE le `script[src]`.
+  ⚠ MITARBEITER-ANSICHT se replie : cliquer `button.side-grp-h` AVANT l'homme.
+  ⚠ « Lohn-Monat » existe en DEUX portes : la latérale est `LOHN-GRUNDLAGE`
+  (le BRUT, sans Abzug — n°241) ; le sol `−6,98 / 81,02` est dans
+  `Lohn (automatisch)`. ⚠ `[role="tab"]` pour « Belege & Konten ».
 OPEN_RESERVES=TEST 8 · 10 · 11 · 12 · 15 · 16 (semis P-* à faire) · 23 · 24 · 46
   · n°240 « brut immobile / versé qui bouge » (banc seul) · n°242 « OCR échoue
   et ne produit AUCUN ticket » (banc seul) · TEST 56 porte ③ `senden` (banc seul).
 REOPENED_CHAINS=aucune (phase 2 non entamée) · REOPENED_AXES=aucun (phase 3)
-OPEN_RETESTS=**DEUX** (le P2 est CLOSED ce tick ; une ligne NEUVE est née).
-  · **P1 — la Schicht ANNULÉE reste offerte au Check-in et au Schicht-Tausch.**
-    Mesuré ce tick, même homme/semaine/jour : Check-in offre `📍 Ich bin vor
-    Ort` sur le **Mi 19.08.26** et Tausch l'offre au menu, pendant que le Plan
-    dit `STORNIERT` et refuse (`🚫 Nicht bestätigbar: Mittwoch`) et que
-    Kraftstoff l'exclut (§508/509). Contre-épreuve : le Do 20.08 `✓ bestätigt`
-    est offert partout. **Pas une régression** (`MaSonstigeAntraege.jsx` n'a pas
-    été touché par le n°243). **P1 parce qu'un Check-in écrit une présence**, et
-    la présence est « die Grundlage der LN-Prüfung » (n°95) → LN → argent.
-    Lire le Wortlaut AVANT de nommer la règle ; balayer TOUS les actes que le MA
-    peut poser sur une Schicht, pas ces deux-là seulement.
-  · **P3 — la garde du Bloc 17 ne vit qu'à l'écran** : `kraftstoffRepository.
-    einreichen` ne relit pas la confirmation. À trancher explicitement (règle de
-    magasin ou d'écran), pas à mesurer.
-STALE_PASSES=**aucun.** Sol re-mesuré ce tick, identique au repère :
-  `Summe 3 · 19:00 · 88,00 € · −6,98 € · 81,02 €`, `16 OFFEN`,
-  `daniel-hebinger −28,48 €`, `22zxqsj −0,59 €`, `T14-MA-B 0,00 €`,
-  `T4-MA-STORNO 0,00 €`, **0 erreur console**. Aucune donnée métier touchée.
-FLAKY_BLOCKERS=aucun. Aucune suite lancée ce tick — aucun code touché.
-NEXT_ACTION=traiter le **P1 neuf** (Schicht annulée offerte au Check-in et au
-  Tausch : Wortlaut, famille, balayage, banc deux étages, i18n, re-jeu écran) ;
-  puis le **P3** (une décision à écrire) ; **ensuite seulement** TEST 57.
+OPEN_RETESTS=**UNE** (le P1 est CLOSED ce tick ; aucune ligne neuve n'est née).
+  · **P3 — la règle qui filtre une Schicht vit-elle au magasin ou à l'écran ?**
+    La question a GRANDI ce tick : elle ne vise plus une porte mais **trois**.
+    `kraftstoffRepository.einreichen` (Bloc 17), et depuis le n°244
+    `sonstigeAntraegeRepository.checkinBuchen` (accepte n'importe quel
+    `zuweisungRef` sans relire le plan) et `antragStellen` (ne juge que par
+    `antragFehler`, qui ignore le statut). **À trancher UNE fois pour les
+    trois**, pas trois fois séparément. C'est une décision à écrire, pas une
+    mesure à prendre.
+STALE_PASSES=**aucun.** Le correctif retire des entrées de deux listes et
+  élargit une validation d'écran : aucun calcul d'heures, de jours ou d'euros
+  n'est touché. Sol re-mesuré au centime : `Summe 3 · 19:00 · 88,00 € ·
+  −6,98 € · 81,02 €`, `16 OFFEN`, `LOHN-GRUNDLAGE 88,00 €`, comptes
+  `−28,48 / −0,59 / 0,00 / 0,00`, **0 erreur console**.
+FLAKY_BLOCKERS=aucun. Deux passages de la suite complète, **un fichier rouge
+  chacun mais PAS LE MÊME** (`planung.test.js`, puis `interaktion.backup-portee`),
+  tous deux `Test timed out in 5000ms`. Rejoués isolés : **9/9 en 276 ms** et
+  **18/18 en 1,36 s** (contre 8070 ms sous charge). Famille déjà documentée —
+  scanners d'arbre source sous contention ; `import` cumulé 763 s puis 1097 s.
+  Vérifié aussi structurellement : rien dans `src/data/` ni `src/lib/`
+  n'importe `antraege/logic`. Inscrit dans FLAKY.md.
+NEXT_ACTION=traiter le **P3** (une décision à écrire, portée sur les trois
+  portes) ; **ensuite seulement** TEST 57.

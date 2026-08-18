@@ -15036,3 +15036,148 @@ Excel la relisent.
 > écrans voisins pendant leur simple revalidation, a montré que deux d'entre eux
 > ne la posent pas. **Le balayage de famille ne s'arrête pas au fichier corrigé :
 > il s'arrête quand tous les consommateurs du même fait ont été interrogés.**
+
+---
+
+## RETEST P1 — n°244 : LA SCHICHT ANNULÉE RESTAIT OFFERTE AU MITARBEITER
+
+*(tick du 18.08 ~06:00 — file de retest, priorité P1. Ligne née pendant la
+revalidation P2 du tick précédent : mesurée, mais pas encore corrigée.)*
+
+### La règle, lue avant d'être nommée
+
+La consigne de la ligne disait : **lire le Wortlaut AVANT de nommer la règle**,
+et surtout ne pas recopier le §508/509 (qui parle de *carburant*) sur d'autres
+actes. Le texte existe, et il est frontal — 06.08.2026 :
+
+> « pourquoi voit on encore les einsatz dans le wocheübersicht alors que le
+> schicht est stoniert? … je t ai donner une regle..lorsque un schicht est
+> storniert ou manuellement gelöscht..**tout ce qui concerne le schicht doit
+> etre storniert ou geloscht dans toute l application..meme chez les
+> mitarbeiter** »
+
+Il n'y avait donc rien à inventer : la clause nomme elle-même le destinataire
+(« même chez les Mitarbeiter »). Et le garde-fou du 04.08 (n°55) borne la
+portée dans l'autre sens — « l'exclusion est juste pour les schicht
+storniert » — ce qui interdit de recopier en aveugle l'exclusion carburant.
+
+### Ce qui a été mesuré — trois lecteurs, trois réponses
+
+Chunk `index-uFjM8ZXK.js`, `T4-MA-STORNO`, `KW 34`, avant tout geste :
+
+| lecteur du même fait | réponse sur le **Mi 19.08 STORNIERT** |
+|---|---|
+| Plan (écran du MA) | **refuse** — `🚫 Nicht bestätigbar: Mittwoch` |
+| Kraftstoff (depuis le n°243) | **exclut** (§508/509) |
+| **Check-in** | **OFFRE** — `📍 Ich bin vor Ort` |
+| **Schicht-Tausch** | **OFFRE** — `19.08.26 · P-TEST17-STORNO · 07:00` |
+
+Le discriminant est net et tient sur deux jours consécutifs de la **même**
+Baustelle : le **Do 20.08**, `✓ bestätigt`, est offert partout. Ce n'est donc
+pas la semaine qui départage, c'est le **statut** — celui que deux lecteurs sur
+quatre ne consultaient pas.
+
+Ce que pèse le Check-in : il écrit une **présence**, et la présence est, de
+l'aveu du code au n°95, « die Grundlage der LN-Prüfung ». Une présence posée
+sur un jour que personne ne travaille entre dans la chaîne qui finit en euros.
+
+### La famille — (ii), et déjà connue
+
+`weekEinsaetze` ne filtre rien (`woche.js` l. 444) : chaque Einsatz porte son
+`status` et son `wirk`, **et c'est au LECTEUR de trier**. Ces deux lecteurs-ci
+prenaient tout Einsatz portant le bon nom.
+
+C'est mot pour mot le **n°184** — « une Schicht annulée gardait ses actions
+dans la vue du Mitarbeiter », famille (ii), « le statut est LU par la pastille,
+pas par les actions ». Le n°184 avait posé `geplanteSchicht(e)` sur le LN, le
+bouton « Problem » et le « Kann nicht » de l'écran Plan. **Son balayage s'était
+arrêté à l'écran où on l'avait mesuré** : les deux actes qui vivent dans
+`MaSonstigeAntraege.jsx` n'ont jamais été interrogés.
+
+### Le choix de la règle — le piège que le n°185 avait déjà nommé
+
+Trois candidats, et deux mauvais :
+
+* `wirk.zaehlt` — **faux ici**. Il rend `true` pour « Ausfallschicht bezahlt » :
+  la Schicht est payée, mais **personne n'y va**. Le n°185 l'a écrit noir sur
+  blanc en toutes lettres (« ATTENTION AU CHOIX DE LA REGLE »).
+* le §508/509 du carburant — **hors sujet**. Il répond « ça engage des frais ? »,
+  pas « quelqu'un va-t-il sur place ? ».
+* **`niemandVorOrt`** — la bonne. Elle porte déjà ce nom métier dans
+  `lib/woche.js`, elle a déjà deux clients (le matériel via
+  `keinMaterialAusgang`, l'Unterkunft au n°185), et elle répond exactement à la
+  question posée par un Check-in.
+
+`schichtFindetStatt(e)` (module `antraege`) y **délègue** — une seule autorité,
+aucun second calcul du même fait (invariant SINGLE_SOURCE). Et elle laisse
+passer la Schicht simplement **non confirmée** : ne pas confirmer n'est pas
+annuler, et le n°243 a montré ce que coûte une liste qui se tait.
+
+### Le balayage, et ce qu'il a trouvé de plus
+
+Tous les actes que le Mitarbeiter peut poser sur une Schicht ont été
+interrogés :
+
+| acte | lit le statut ? | verdict |
+|---|---|---|
+| Plan — LN, Problem, « Kann nicht » | oui (`geplanteSchicht`, n°184) | déjà juste |
+| Plan — Ist-Zeit | oui (`e.wirk.zaehlt`) | déjà juste |
+| Kraftstoff-Anfrage | oui (`schichtWaehlbar`, n°243) | déjà juste |
+| Bestätigung (confirmer/refuser) | oui (`wirk.zaehlt \|\| unbestaetigt`) | déjà juste |
+| **Check-in** | **non** | **corrigé** |
+| **Schicht-Tausch** | **non** | **corrigé** |
+| Urlaub · Krank · Gespräch · Vorschuss | sans objet (aucune Schicht) | hors portée |
+
+**DÉCISION — le chat par Schicht (`chat/logic.js#maSchichten`) reste ouvert sur
+une Schicht annulée.** *Motif :* le chat est précisément l'endroit où l'on dit
+qu'elle est annulée ; le Wortlaut demande pour lui un cycle de vie qui
+**archive en lecture seule**, jamais qui supprime. Fermer ce canal punirait la
+communication au lieu de l'acte.
+
+**Et un second défaut de la même famille, trouvé en jouant le correctif :** la
+Schicht survivante était bien proposée, mais **la choisir ne déverrouillait pas
+« Antrag senden »**. `antragFehler` dit « Grund **ODER** Schicht angeben » et
+lit `schichtRef` ; l'écran ne lui passait que `f`, qui ne porte que
+`schichtKey` (la valeur du `<select>`). `schichtRef` n'était construit que dans
+`stellen()`, trop tard pour le bouton. Le magasin, lui, l'acceptait déjà —
+`antragStellen` appelle la **même** règle *avec* `schichtRef` : **l'écran était
+plus strict que son propre magasin, et son message promettait un « ou » que le
+code ne tenait pas.** Corrigé dans le même commit.
+
+### Le re-jeu à l'écran — chunk `index-9eGpAGQS.js`
+
+Chunk relu au `script[src]` **avant** chaque geste (Version ID
+`043839b5-6003-4fcc-a239-a1d8cefb4d8f`).
+
+* **Check-in : 2 cartes → 1.** Seul `Donnerstag · P-TEST17-STORNO` subsiste, avec
+  son `📍 Ich bin vor Ort`. **0 occurrence de « Mittwoch »** dans l'écran.
+* **Tausch : 3 options → 2.** `— keine bestimmte —` et
+  `20.08.26 · P-TEST17-STORNO · 07:00`. Le `19.08.26` a disparu ;
+  `TAUSCH MIT` reste à **69** entrées (68 collègues + « egal ») — le voisin n'a
+  pas bougé.
+* **Contre-épreuve tenue** : le 20.08 reste offert des deux côtés, et se
+  sélectionne (`value = "2:3:0"`, soit bloc 2 · jour 3 · pi 0).
+* **Rien n'est caché au Mitarbeiter** : le **Plan** montre TOUJOURS le Mittwoch,
+  avec son `STORNIERT` et son `🚫 Nicht bestätigbar: Mittwoch`. La règle retire
+  l'**acte**, pas l'**information**.
+* **Différentiel A→B→A' sur le « ou »**, sans rien envoyer :
+  `disabled:true` + `Grund oder Schicht angeben` → Schicht choisie →
+  **`disabled:false`, message disparu** → sélection revidée → `disabled:true`
+  et le message revient.
+
+### Le sol, re-mesuré
+
+`Summe 3 · 19:00 · 88,00 € · −6,98 € · 81,02 €` · `16 OFFEN` ·
+`LOHN-GRUNDLAGE AUGUST 2026 = Summe 3 · 19:00 · 88,00 €` (porte du brut, n°241) ·
+comptes `daniel-hebinger −28,48 €`, `22zxqsj −0,59 €`, `T14-MA-B 0,00 €`,
+`T4-MA-STORNO 0,00 €` · **0 erreur console**. Aucune donnée métier touchée.
+
+Captures : `n244-A1-checkin-offre-le-storniert`,
+`n244-A2-tausch-offre-le-storniert`, `n244-B1-checkin-seul-le-jeudi`,
+`n244-B2-tausch-seul-le-20-08`, `n244-B3-la-schicht-seule-ouvre-le-bouton`.
+
+> **LEÇON.** Le n°184 avait la bonne règle et le bon nom ; il ne lui manquait
+> qu'un balayage qui suive **le fait** au lieu de **le fichier**. Deux actes
+> logés ailleurs ont gardé le défaut quatre jours de plus. Un balayage de
+> famille se termine quand tous les consommateurs du fait ont été interrogés —
+> pas quand l'écran mesuré est vert.

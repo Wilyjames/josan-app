@@ -562,3 +562,50 @@ descendus sur disque sous leurs noms d'origine, sha256 (16) compares aux
 fichiers semes : `44ca458f8cace63a`, `3fed57aabd2f95d9`, `1ab2969d28512854` —
 **IDENTIQUE** pour les trois. Trois fichiers distincts, pas le premier rendu
 trois fois.
+
+## n°244 — la Schicht annulee retiree des deux actes du Mitarbeiter
+
+**Contexte** : `T4-MA-STORNO`, `KW 34`, `P-TEST17-STORNO`. Le `Mi 19.08` est
+`STORNIERT`, le `Do 20.08` est `✓ bestätigt` — meme Baustelle, deux jours de
+suite : le discriminant est le statut, pas la semaine.
+
+### BEFORE (chunk `index-uFjM8ZXK.js`)
+
+| point de mesure | valeur |
+|---|---|
+| Plan — refus | `🚫 Nicht bestätigbar: Mittwoch` |
+| Check-in — cartes | **2** : `Mittwoch · P-TEST17-STORNO` **et** `Donnerstag · P-TEST17-STORNO`, toutes deux avec `📍 Ich bin vor Ort` |
+| Tausch — options | **3** : `— keine bestimmte —`, **`19.08.26 · P-TEST17-STORNO · 07:00`**, `20.08.26 · P-TEST17-STORNO · 07:00` |
+| Tausch — bouton, Schicht choisie | `disabled: true` + `Grund oder Schicht angeben` |
+| Sol | `Summe 3 · 19:00 · 88,00 € · −6,98 € · 81,02 €` · `16 OFFEN` |
+
+### ACTION
+
+Aucune donnee metier touchee. Deploiement du correctif n°244 (`9567acf`,
+Version ID `043839b5-6003-4fcc-a239-a1d8cefb4d8f`), puis lectures d'ecran et un
+differentiel A→B→A' sur le seul `<select>` du Tausch — **rien envoye**.
+
+### AFTER (chunk `index-9eGpAGQS.js`, relu au `script[src]` avant chaque geste)
+
+| point de mesure | valeur |
+|---|---|
+| Plan — refus | `🚫 Nicht bestätigbar: Mittwoch` — **inchange**, et le Mittwoch reste VISIBLE avec son `STORNIERT` |
+| Check-in — cartes | **1** : `Donnerstag · P-TEST17-STORNO` seul ; **0** occurrence de « Mittwoch » |
+| Tausch — options | **2** : `— keine bestimmte —`, `20.08.26 · P-TEST17-STORNO · 07:00` |
+| Tausch — `TAUSCH MIT` | **69** — inchange (68 collegues + « egal ») |
+| Tausch — bouton, Schicht choisie | **`disabled: false`**, message disparu (`value = "2:3:0"`) |
+| Tausch — apres re-vidage | `disabled: true` + `Grund oder Schicht angeben` — l'etat A' est rendu |
+| Sol | `Summe 3 · 19:00 · 88,00 € · −6,98 € · 81,02 €` · `16 OFFEN` · `LOHN-GRUNDLAGE 88,00 €` |
+| Comptes carburant | `daniel-hebinger −28,48 €` · `22zxqsj −0,59 €` · `T14-MA-B 0,00 €` · `T4-MA-STORNO 0,00 €` |
+| Console | **0 erreur** |
+
+### EXPECTED_CHANGES
+
+Les deux listes du Mitarbeiter perdent le jour annule ; le jour qui a lieu
+reste offert des deux cotes ; le bouton du Tausch s'ouvre enfin sur une Schicht
+seule (« Grund **ODER** Schicht »).
+
+### UNEXPECTED_CHANGES
+
+**Aucun.** Le voisin immediat (`TAUSCH MIT`, 69 entrees) est immobile, le Plan
+n'a rien perdu, la paie et les quatre comptes sont au centime du repere.
