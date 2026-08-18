@@ -22,6 +22,7 @@ import { wochenStatus } from "../bestaetigung/logic.js";
 
 export function useKraftstoff(me) {
   const maId = (me && me.id) || null;
+  const maName = (me && me.name) || "";
   const q = useQuery({
     queryKey: ["kraftstoff", "uebersicht", maId || "?"],
     queryFn: () => kraftstoffRepository.uebersicht(maId),
@@ -57,9 +58,23 @@ export function useKraftstoff(me) {
         refresh();
         return r;
       },
+      // DEFAUT n249 — cahier §7 : « un deuxieme ticket retrouve se NACHREICHT,
+      // il n ecrase jamais le premier ». La commande existait au magasin,
+      // documentee et testee ; aucun hook ne l exposait, donc aucun ecran ne
+      // pouvait l appeler. Le ticket retrouve APRES coup n avait pas de porte :
+      // `belegFehlt` devient faux des le premier depot, l upload disparait, et
+      // `belegEinreichen` refuse un second envoi (« Tankbeleg bereits
+      // eingereicht »). Famille (iii), 2e occurrence apres le n248.
+      belegErgaenzen: async (args) => {
+        const r = await kraftstoffRepository.belegErgaenzen(args, maName || "Mitarbeiter");
+        refresh();
+        // La piece nouvelle change la file du gestionnaire et sa cloche.
+        queryClient.invalidateQueries({ queryKey: ["notifications"] });
+        return r;
+      },
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [maId, q.data, q.isLoading]);
+  }, [maId, maName, q.data, q.isLoading]);
 }
 
 export function useFahrzeuge() {

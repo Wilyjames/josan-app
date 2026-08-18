@@ -1,6 +1,15 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Tankbeleg nachgereicht — bitte erneut prüfen": "Justificatif de carburant ajouté — à contrôler de nouveau",
+    "Tankbeleg-Konto angepasst": "Compte carburant ajusté",
+    "Beleg nachreichen": "Fournir un justificatif supplémentaire",
+    "weiteres Ticket später gefunden?": "un autre ticket retrouvé plus tard ?",
+    "Betrag des Nachtrags €": "Montant du justificatif ajouté €",
+    "Wird nachgereicht …": "Envoi en cours …",
+    "Nachreichen": "Ajouter",
+    "Beleg nachgereicht — danke!": "Justificatif ajouté — merci !",
+    "Trage 0 € ein, wenn es nur ein weiteres Foto desselben Tickets ist. Deine Eingabe zählt — der erkannte Betrag bleibt ein Vorschlag für die Prüfung.": "Saisis 0 € s'il ne s'agit que d'une autre photo du même ticket. Ta saisie fait foi — le montant détecté reste une proposition pour le contrôle.",
     "verdrängt": "évincé",
     "gebucht": "réservé",
     "Gebucht": "Réservé",
@@ -4414,6 +4423,15 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Tankbeleg nachgereicht — bitte erneut prüfen": "Fuel receipt added — please check again",
+    "Tankbeleg-Konto angepasst": "Fuel account adjusted",
+    "Beleg nachreichen": "Add another receipt",
+    "weiteres Ticket später gefunden?": "another ticket found later?",
+    "Betrag des Nachtrags €": "Amount of the added receipt €",
+    "Wird nachgereicht …": "Submitting …",
+    "Nachreichen": "Add",
+    "Beleg nachgereicht — danke!": "Receipt added — thank you!",
+    "Trage 0 € ein, wenn es nur ein weiteres Foto desselben Tickets ist. Deine Eingabe zählt — der erkannte Betrag bleibt ein Vorschlag für die Prüfung.": "Enter 0 € if this is only another photo of the same ticket. Your entry is what counts — the detected amount stays a suggestion for the review.",
     "verdrängt": "displaced",
     "gebucht": "booked",
     "Gebucht": "Booked",
@@ -8827,6 +8845,15 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Tankbeleg nachgereicht — bitte erneut prüfen": "Yakıt belgesi sonradan eklendi — lütfen tekrar kontrol edin",
+    "Tankbeleg-Konto angepasst": "Yakıt hesabı güncellendi",
+    "Beleg nachreichen": "Belgeyi sonradan ekle",
+    "weiteres Ticket später gefunden?": "sonradan başka bir fiş mi bulundu?",
+    "Betrag des Nachtrags €": "Eklenen belgenin tutarı €",
+    "Wird nachgereicht …": "Gönderiliyor …",
+    "Nachreichen": "Ekle",
+    "Beleg nachgereicht — danke!": "Belge eklendi — teşekkürler!",
+    "Trage 0 € ein, wenn es nur ein weiteres Foto desselben Tickets ist. Deine Eingabe zählt — der erkannte Betrag bleibt ein Vorschlag für die Prüfung.": "Aynı fişin yalnızca başka bir fotoğrafıysa 0 € girin. Sizin girdiğiniz tutar geçerlidir — okunan tutar kontrol için yalnızca bir öneridir.",
     "verdrängt": "yerini aldı",
     "gebucht": "ayrıldı",
     "Gebucht": "Ayrılan",
@@ -13240,6 +13267,15 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Tankbeleg nachgereicht — bitte erneut prüfen": "Dokument paliwowy dołączony — proszę sprawdzić ponownie",
+    "Tankbeleg-Konto angepasst": "Konto paliwowe skorygowane",
+    "Beleg nachreichen": "Dołącz kolejny dokument",
+    "weiteres Ticket später gefunden?": "znaleziono później kolejny paragon?",
+    "Betrag des Nachtrags €": "Kwota dołączonego dokumentu €",
+    "Wird nachgereicht …": "Wysyłanie …",
+    "Nachreichen": "Dołącz",
+    "Beleg nachgereicht — danke!": "Dokument dołączony — dziękujemy!",
+    "Trage 0 € ein, wenn es nur ein weiteres Foto desselben Tickets ist. Deine Eingabe zählt — der erkannte Betrag bleibt ein Vorschlag für die Prüfung.": "Wpisz 0 €, jeśli to tylko kolejne zdjęcie tego samego paragonu. Liczy się Twój wpis — odczytana kwota pozostaje propozycją do kontroli.",
     "verdrängt": "wyparte",
     "gebucht": "zarezerwowane",
     "Gebucht": "Zarezerwowane",
@@ -17653,6 +17689,15 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Tankbeleg nachgereicht — bitte erneut prüfen": "Bon de carburant adăugat — vă rugăm verificați din nou",
+    "Tankbeleg-Konto angepasst": "Cont de carburant ajustat",
+    "Beleg nachreichen": "Adaugă un bon ulterior",
+    "weiteres Ticket später gefunden?": "ai găsit mai târziu un alt bon?",
+    "Betrag des Nachtrags €": "Suma bonului adăugat €",
+    "Wird nachgereicht …": "Se trimite …",
+    "Nachreichen": "Adaugă",
+    "Beleg nachgereicht — danke!": "Bon adăugat — mulțumim!",
+    "Trage 0 € ein, wenn es nur ein weiteres Foto desselben Tickets ist. Deine Eingabe zählt — der erkannte Betrag bleibt ein Vorschlag für die Prüfung.": "Introdu 0 € dacă este doar o altă fotografie a aceluiași bon. Introducerea ta contează — suma detectată rămâne o propunere pentru verificare.",
     "verdrängt": "înlocuit",
     "gebucht": "rezervat",
     "Gebucht": "Rezervat",

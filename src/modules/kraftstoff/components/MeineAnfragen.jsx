@@ -162,8 +162,120 @@ function BelegUpload({ anfrage, onEinreichen, toast }) {
   );
 }
 
+// ============================================================
+//  DÉFAUT n°249 — LE TICKET RETROUVÉ PLUS TARD N'AVAIT PAS DE PORTE.
+//  Cahier §7 : « une même Tank-Anfrage doit permettre d'ajouter plusieurs
+//  fichiers PDF » — et le magasin savait déjà le faire (`belegErgaenzen`,
+//  documentée et testée). Mais `belegFehlt` devient faux dès le PREMIER
+//  dépôt : le widget ci-dessus disparaît, et `belegEinreichen` refuse un
+//  second envoi (« Tankbeleg bereits eingereicht »). Le deuxième ticket —
+//  celui qu'on retrouve dans une poche le lendemain — n'avait AUCUN chemin.
+//  Famille (iii), le déclencheur manquant, 2ᵉ occurrence après le n°248.
+//
+//  La saisie du MA reste l'autorité : le montant qu'il tape s'AJOUTE au
+//  Beleg, l'OCR n'accompagne que comme Vorschlag (Wortlaut 17.07). Tant que
+//  le gestionnaire n'a pas tranché, le nachreichen est ouvert ; après, le
+//  magasin le refuse avec son motif et renvoie au fil de discussion.
+// ============================================================
+function BelegNachreichen({ anfrage, onErgaenzen, toast }) {
+  const [offen, setOffen] = useState(false);
+  const [fotos, setFotos] = useState([]);
+  const [betrag, setBetrag] = useState("");
+  const [ocr, setOcr] = useState(null);
+  const [tickets, setTickets] = useState([]);
+  const [ungelesen, setUngelesen] = useState([]);
+  const [ocrLaeuft, setOcrLaeuft] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const ref = useRef();
+
+  const lesen = (liste) => {
+    setOcr(null); setTickets([]); setUngelesen([]); setOcrLaeuft(true);
+    erkenneDateien(liste).then((r) => {
+      setOcr(r.summe); setTickets(r.tickets); setUngelesen(r.nichtGelesen || []); setOcrLaeuft(false); });
+  };
+
+  const fotoWaehlen = async (ev) => {
+    const files = [...(ev.target.files || [])];
+    ev.target.value = "";
+    if (!files.length) return;
+    try {
+      const neue = [];
+      for (const f of files) neue.push(await prepFile(f, 1600));
+      const alle = [...fotos, ...neue];
+      setFotos(alle); lesen(alle);
+    } catch (err) { toast && toast(err.message, "err"); }
+  };
+
+  const zuruecksetzen = () => {
+    setOffen(false); setFotos([]); setBetrag("");
+    setOcr(null); setTickets([]); setUngelesen([]); setOcrLaeuft(false);
+  };
+
+  const senden = async () => {
+    if (!fotos.length) { toast && toast(tt("Beleg oder PDF hinzufügen"), "warn"); return; }
+    const b = parseFloat(String(betrag).replace(",", "."));
+    if (!(b >= 0)) { toast && toast(tt("Betrag angeben"), "warn"); return; }
+    setBusy(true);
+    try {
+      const ids = [];
+      for (const f of fotos) { const id = uid(); await saveFile(id, f); ids.push(id); }
+      const r = await onErgaenzen({
+        transaktionId: anfrage.transaktion.id,
+        dateiId: ids[0], dateiIds: ids.slice(1),
+        belegBetrag: b, ocrBetrag: ocr,
+        ocrTickets: tickets, ocrNichtGelesen: ungelesen,
+      });
+      const korr = r && r.korrektur;
+      toast && toast(korr
+        ? `${tt("Beleg nachgereicht — danke!")} · ${tt("Konto")} ${korr > 0 ? "+" : ""}${euro(korr)}`
+        : tt("Beleg nachgereicht — danke!"));
+      zuruecksetzen();
+    } catch (err) { toast && toast(err.message, "err"); }
+    setBusy(false);
+  };
+
+  if (!offen)
+    return (
+      <button className="linkbtn no-print" style={{ marginLeft: 6 }} onClick={() => setOffen(true)}>
+        ➕ {tt("Beleg nachreichen")}
+      </button>
+    );
+
+  return (
+    <div className="kf-beleg no-print">
+      <div className="kf-beleg-h">➕ <b>{tt("Beleg nachreichen")}</b> — {tt("weiteres Ticket später gefunden?")}</div>
+      <div className="kf-beleg-row">
+        {fotos.map((f, i) => (
+          <span key={i} className="kfs-upok">📷 {f.name}
+            <button className="linkbtn del" onClick={() => {
+              const rest = fotos.filter((_, j) => j !== i);
+              setFotos(rest);
+              if (rest.length) lesen(rest);
+              else { setOcr(null); setTickets([]); setUngelesen([]); setOcrLaeuft(false); }
+            }}>✕</button></span>))}
+        <button className="btn-ghost sm" onClick={() => ref.current && ref.current.click()}>
+          📷 {fotos.length ? tt("weiteren Beleg hinzufügen") : tt("Beleg oder PDF hinzufügen")}</button>
+        <input ref={ref} type="file" accept="image/*,application/pdf" multiple style={{ display: "none" }} onChange={fotoWaehlen} />
+      </div>
+      <div className="kf-beleg-row">
+        <input className="inp kf-betrag" type="number" step="0.01" min="0" inputMode="decimal"
+          value={betrag} placeholder={tt("Betrag des Nachtrags €")} onChange={(e) => setBetrag(e.target.value)} />
+        {ocrLaeuft && <span className="kf-ocr laeuft">🔍 {tt("Beleg wird gelesen …")}</span>}
+        {!ocrLaeuft && ocr != null && <span className="kf-ocr">🔍 {tt("Erkannt:")} {euro(ocr)}{tickets.length > 1 ? ` (${tickets.length} ${tt("Tickets")})` : ""}</span>}
+        {!ocrLaeuft && ungelesen.length > 0 && (
+          <span className="kf-ocr warn">⚠️ {ungelesen.length} {tt("Datei(en) ohne lesbaren Betrag")} — {tt("Summe bitte selbst prüfen")}</span>)}
+        <button className="btn-prim kf-beleg-send" disabled={busy || !fotos.length || !String(betrag).trim()} onClick={senden}>
+          {busy ? tt("Wird nachgereicht …") : tt("Nachreichen")}
+        </button>
+        <button className="linkbtn" disabled={busy} onClick={zuruecksetzen}>{tt("Abbrechen")}</button>
+      </div>
+      <div className="hint">{tt("Trage 0 € ein, wenn es nur ein weiteres Foto desselben Tickets ist. Deine Eingabe zählt — der erkannte Betrag bleibt ein Vorschlag für die Prüfung.")}</div>
+    </div>
+  );
+}
+
 export default function MeineAnfragen({ me, toast }) {
-  const { laedt, anfragen, bewegungen, saldo, chats, lohnabzuege, belegEinreichen, chatSenden } = useKraftstoff(me);
+  const { laedt, anfragen, bewegungen, saldo, chats, lohnabzuege, belegEinreichen, belegErgaenzen, chatSenden } = useKraftstoff(me);
   const [verlaufOffen, setVerlaufOffen] = useState(false);
 
   return (
@@ -266,6 +378,10 @@ export default function MeineAnfragen({ me, toast }) {
                 {a.beleg.ocrBetrag != null && <span className="kf-ocr"> · 🔍 {tt("Erkannt:")} {euro(a.beleg.ocrBetrag)}</span>}
                 {belegDifferenz(a.beleg.belegBetrag, a.beleg.betragGesendet) < 0 &&
                   <span className="kf-bew-b neg"> · {tt("Differenz")} {euro(belegDifferenz(a.beleg.belegBetrag, a.beleg.betragGesendet))}</span>}
+                {/* n°249 : la porte du ticket retrouvé plus tard — ouverte tant
+                     que le gestionnaire n'a pas tranché, fermée ensuite. */}
+                {a.beleg.status === "eingereicht" &&
+                  <BelegNachreichen anfrage={a} onErgaenzen={belegErgaenzen} toast={toast} />}
               </div>
             )}
           </div>

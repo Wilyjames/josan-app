@@ -29,7 +29,7 @@ import { clean, euro } from "../../lib/format.js";
 import { demoPreviewDataUrl } from "../../lib/files.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { fuhrparkRepository, seedeDemoFuhrpark, FUHRPARK_KEY } from "../fuhrpark/repository.js";
-import { rund2, belegDifferenz, saldoAus, baustellenkaesten } from "./logic.js";
+import { rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken } from "./logic.js";
 import { belegverlustPruefung } from "./plausibilitaet.js";
 // DÉCISION n°245 : le §6 que ce fichier cite déjà (« bloquer une demande
 // invalide MÊME SI L'UI EST CONTOURNÉE ») ne couvrait que l'identité du MA.
@@ -519,19 +519,125 @@ const kv = {
   /** Miroir de la RPC anfrage_ablehnen : motif OBLIGATOIRE, notification MA. */
   /** PDF SUPPLÉMENTAIRE sur un Beleg existant (cahier §7 : plusieurs PDF
    *  par demande — un deuxième ticket retrouvé se NACHREICHT, il n'écrase
-   *  jamais le premier). */
-  async belegErgaenzen({ transaktionId, dateiId, ocrBetrag = null }, akteur) {
-    if (!dateiId) throw new Error("Datei fehlt");
+   *  jamais le premier).
+   *
+   *  DÉFAUT n°249 — cette commande était écrite, documentée et testée, et
+   *  AUCUN écran ne pouvait l'appeler (famille (iii), 2ᵉ occurrence après le
+   *  n°248). N'ayant jamais rencontré d'écran, elle n'avait jamais eu à
+   *  affronter les deux règles d'argent du module :
+   *
+   *  ① L'OCR N'EST QU'UN VORSCHLAG (Wortlaut 17.07 : « lecture automatique du
+   *     montant sur la photo, mais ça doit être un Vorschlag validé par celui
+   *     qui s'occupe des carburants »). Elle faisait GRANDIR `belegBetrag` —
+   *     le montant qui FAIT FOI — avec le montant LU. Le MA n'avait aucun
+   *     moyen de déclarer ce que son ticket portait vraiment : la machine
+   *     décidait à sa place, dans le seul module dont chaque écran répète
+   *     « Deine Eingabe zählt ». C'est désormais `belegBetrag` (sa saisie) qui
+   *     s'ajoute ; l'OCR s'archive à côté, pour la Prüfung.
+   *
+   *  ② UN BELEG QUI GRANDIT REND DE L'ARGENT. La dette portée au konto au
+   *     dépôt (`tankbeleg_differenz`) a été calculée sur l'ANCIEN montant.
+   *     Sans rebooking, un ticket retrouvé laissait la dette intacte : le MA
+   *     restait débiteur d'un euro qu'il venait de justifier. Même mécanique
+   *     que la Prüfung — `verbuchtDifferenz` porte ce qui est déjà passé au
+   *     compte, seul le DELTA est écrit.
+   *
+   *  ③ GARDE DE PHASE au point de passage unique (convention n°239/n°245 :
+   *     elle tient quel que soit l'appelant). Après la Prüfung, le montant est
+   *     tranché et l'Anfrage close — la faire grandir en douce rouvrirait une
+   *     décision sans décideur. On refuse AVEC LE MOTIF (n°xxx : un refus
+   *     exige son motif), le fil de discussion reste ouvert pour la suite. */
+  async belegErgaenzen({ transaktionId, dateiId, dateiIds = [], belegBetrag = null,
+    ocrBetrag = null, ocrTickets = [], ocrNichtGelesen = [] }, akteur) {
+    const neueDateien = [dateiId, ...(Array.isArray(dateiIds) ? dateiIds : [])].filter(Boolean);
+    if (!neueDateien.length) throw new Error("Datei fehlt");
     const S = norm(await sGet(FUELREQ_KEY, null));
     const alt = S.belege.find((b) => b.transaktionId === transaktionId);
     if (!alt) throw new Error("Kein Beleg zu dieser Transaktion");
-    const dateien = [...new Set([...(alt.dateien || [alt.dateiId].filter(Boolean)), dateiId])];
-    const beleg = { ...alt, dateien,
-      belegBetrag: ocrBetrag != null ? rund2((+alt.belegBetrag || 0) + (+ocrBetrag || 0)) : alt.belegBetrag };
-    await sSet(FUELREQ_KEY, { ...S, belege: S.belege.map((b) => (b.id === alt.id ? beleg : b)) });
+    // ③ — chaque refus dit POURQUOI, et ce qu'il faut faire à la place.
+    if (alt.status === "fehlt")
+      throw new Error("Noch kein Tankbeleg eingereicht — bitte zuerst den Beleg senden");
+    if (alt.status !== "eingereicht")
+      throw new Error("Tankbeleg bereits geprüft — Nachreichen nicht mehr möglich (Status "
+        + alt.status + "). Bitte im Chat zur Transaktion melden.");
+    const tx = S.transaktionen.find((t) => t.id === alt.transaktionId);
+    const a = tx && S.anfragen.find((x) => x.id === tx.anfrageId);
+    const maId = (tx && tx.maId) || (a && a.maId) || null;
+
+    const dateien = [...new Set([...(alt.dateien || [alt.dateiId].filter(Boolean)), ...neueDateien])];
+    // ① la saisie du MA fait foi ; l'OCR s'accumule à côté, en Vorschlag.
+    const zusatz = belegBetrag == null || belegBetrag === "" ? 0 : rund2(+belegBetrag || 0);
+    const summe = rund2((+alt.belegBetrag || 0) + zusatz);
+    const ocrSumme = ocrBetrag == null
+      ? (alt.ocrBetrag == null ? null : alt.ocrBetrag)
+      : rund2((+alt.ocrBetrag || 0) + (+ocrBetrag || 0));
+    // ② rebooking : seul le DELTA par rapport à ce qui est déjà au compte.
+    const verbucht = alt.verbuchtDifferenz != null ? alt.verbuchtDifferenz
+      : Math.min(belegDifferenz(alt.belegBetrag, alt.betragGesendet), 0);
+    const neuDiff = Math.min(belegDifferenz(summe, alt.betragGesendet), 0);
+    const delta = rund2(neuDiff - verbucht);
+
+    const jetzt = new Date().toISOString();
+    const beleg = { ...alt, dateien, belegBetrag: summe,
+      ocrBetrag: ocrSumme,
+      ocrStatus: ocrSumme == null ? alt.ocrStatus : (alt.ocrStatus || "vorschlag"),
+      ocrTickets: [...(alt.ocrTickets || []), ...(Array.isArray(ocrTickets) ? ocrTickets : [])],
+      // MESURÉ À L'ÉCRAN, sur le chunk du correctif — un garde-fou qui cachait
+      // le manque. `ocrLuecken` a DEUX régimes : tant que `ocrNichtGelesen`
+      // est ABSENT (les Belege d'avant le n°242), il DÉDUIT les trous des
+      // tickets sans montant ; dès que le champ existe, il ne fait plus
+      // confiance qu'à lui. Ajouter naïvement la seule nouvelle mesure
+      // transformait donc « absent » en « présent mais partiel », et le
+      // gestionnaire PERDAIT un doute qu'il avait avant : le
+      // `P-T55-beleg-C-unleserlich.pdf` a disparu de son avertissement au
+      // premier nachreichen. On repart de l'AUTORITÉ (`ocrLuecken`), pas du
+      // champ brut, et on dédoublonne par nom de fichier.
+      ocrNichtGelesen: (() => {
+        // Les DEUX régimes réunis, jamais l'un à la place de l'autre :
+        //  · MESURÉ  — ce que le client a constaté au dépôt (un fichier qui
+        //    fait échouer la lecture ne produit AUCUN ticket : rien en aval ne
+        //    peut le déduire — c'est le n°242) ;
+        //  · DÉDUIT  — les tickets dont le montant n'a pas pu être lu ; on le
+        //    tire de l'autorité `ocrLuecken`, en la privant du champ mesuré
+        //    pour la forcer sur sa branche de déduction.
+        const ohneMessung = { ...alt };
+        delete ohneMessung.ocrNichtGelesen;
+        const abgeleitet = ocrLuecken(ohneMessung).dateien;
+        const gemessen = (Array.isArray(alt.ocrNichtGelesen) ? alt.ocrNichtGelesen : [])
+          .map((x) => ({ datei: (x && x.datei) || "", ticket: !!(x && x.ticket) }));
+        const neue = (Array.isArray(ocrNichtGelesen) ? ocrNichtGelesen : [])
+          .map((x) => ({ datei: (x && x.datei) || "", ticket: !!(x && x.ticket) }));
+        const gesehen = new Set();
+        return [...abgeleitet, ...gemessen, ...neue].filter((x) => {
+          if (gesehen.has(x.datei)) return false;
+          gesehen.add(x.datei); return true;
+        });
+      })(),
+      verbuchtDifferenz: neuDiff };
+    await sSet(FUELREQ_KEY, {
+      ...S,
+      belege: S.belege.map((b) => (b.id === alt.id ? beleg : b)),
+      bewegungen: delta !== 0 && maId
+        ? [...S.bewegungen, { id: uid(), maId, betrag: delta, grund: "korrektur",
+            refId: alt.id, notiz: `Beleg nachgereicht: ${euro(summe)}`, createdAt: jetzt }]
+        : S.bewegungen,
+    });
     await logEreignis({ domaene: "kraftstoff", aktion: "beleg_ergaenzt", akteur: akteur || "Mitarbeiter",
-      ref: alt.id, details: { transaktionId, dateien: dateien.length } });
-    return beleg;
+      ref: alt.id, details: { transaktionId, dateien: dateien.length,
+        betragVorher: alt.belegBetrag, betragNachher: summe, kontoKorrektur: delta } });
+    // Le gestionnaire décide sur pièces : si une pièce arrive après qu'il a
+    // ouvert la Prüfung, il doit l'apprendre — sinon il tranche sur un dossier
+    // périmé (même raison que le n°242).
+    await melde({ an: "dispo:kraftstoff", typ: "tankbeleg_ergaenzt", prioritaet: "info",
+      titel: "Tankbeleg nachgereicht — bitte erneut prüfen",
+      text: `${dateien.length} Datei(en) · Beleg jetzt ${euro(summe)} (gesendet ${euro(alt.betragGesendet)})`,
+      ziel: { view: "fuel" } });
+    if (delta !== 0 && maId)
+      await melde({ an: "ma:" + maId, typ: "tankbeleg_korrektur", prioritaet: "info",
+        titel: "Tankbeleg-Konto angepasst",
+        text: `Nachgereichter Beleg: ${euro(summe)} — Konto um ${euro(delta)} angepasst.`,
+        ziel: { tab: "antr" } });
+    return { beleg, korrektur: delta };
   },
 
   /** BELEGVERLUST — cahier §7 : « une fois par mois et par personne,

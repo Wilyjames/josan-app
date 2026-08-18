@@ -105,10 +105,19 @@ describe("Plusieurs PDF par demande — Multitank", () => {
       dateiId: "f1", dateiIds: ["f2"], belegBetrag: 45.2 });
     let b = (await sGet(FUELREQ_KEY, {})).belege[0];
     expect(b.dateien, "① deux PDF dès le dépôt").toEqual(["f1", "f2"]);
-    await fuelRepository.belegErgaenzen({ transaktionId: "t1", dateiId: "f3", ocrBetrag: 34.8 }, "Anna");
+    // CORRIGÉ AU n°249 — cette ligne passait `ocrBetrag: 34.8` et attendait un
+    // Beleg à 80,00 €, c'est-à-dire un montant qui FAIT FOI construit par la
+    // machine. C'était l'implémentation copiée dans son propre banc : le
+    // Wortlaut du 17.07 dit l'inverse (« lecture automatique du montant sur la
+    // photo, MAIS ça doit être un Vorschlag validé par celui qui s'occupe des
+    // carburants ») et chaque écran du module répète « Deine Eingabe zählt ».
+    // C'est donc la SAISIE du Mitarbeiter qui s'ajoute ; l'OCR s'archive à côté.
+    await fuelRepository.belegErgaenzen({ transaktionId: "t1", dateiId: "f3",
+      belegBetrag: 34.8, ocrBetrag: 34.8 }, "Anna");
     b = (await sGet(FUELREQ_KEY, {})).belege[0];
     expect(b.dateien, "② le troisième s'ajoute").toEqual(["f1", "f2", "f3"]);
-    expect(b.belegBetrag, "③ le montant grandit avec lui").toBe(80);
+    expect(b.belegBetrag, "③ le montant grandit avec ce que le Mitarbeiter déclare").toBe(80);
+    expect(b.ocrBetrag, "④ et l'OCR reste un Vorschlag, à côté").toBe(34.8);
     const v = await verlaufListe("kraftstoff");
     expect(v[0].aktion).toBe("beleg_ergaenzt");
   });
