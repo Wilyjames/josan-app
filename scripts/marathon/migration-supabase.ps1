@@ -127,7 +127,13 @@ $uriSql = "https://api.supabase.com/v1/projects/$refCible/database/query"
 function Sql {
     param([string]$Requete, [int]$Timeout = 120)
     $corps = @{ query = $Requete } | ConvertTo-Json -Compress
-    return Invoke-RestMethod -Method Post -Uri $uriSql -Headers $entetes -Body $corps -TimeoutSec $Timeout
+    # PS 5.1 envoie une CHAINE en Latin-1 : au premier accent du SQL, le JSON
+    # arrive casse chez l'API (« Expected ',' or '}' ... position 126 »,
+    # mesure du 18.08 15:35 - le tiret cadratin de la ligne 2 du fichier).
+    # On envoie donc des OCTETS UTF-8, et le charset est annonce.
+    $octets = [System.Text.Encoding]::UTF8.GetBytes($corps)
+    return Invoke-RestMethod -Method Post -Uri $uriSql -Headers $entetes `
+        -ContentType "application/json; charset=utf-8" -Body $octets -TimeoutSec $Timeout
 }
 
 try {
@@ -262,7 +268,9 @@ if ($DryRun) {
 $faites = 0
 foreach ($f in $enAttente) {
     $version = ($f.Name -replace '^(\d{14}).*', '$1')
-    $sql = Get-Content $f.FullName -Raw
+    # -Encoding UTF8 : sans BOM, PS 5.1 lirait le fichier en ANSI et les
+    # commentaires accentues partiraient en mojibake dans le registre.
+    $sql = Get-Content $f.FullName -Raw -Encoding UTF8
     $sqlEchappe = $sql -replace "'", "''"
 
     # ---- GARDE DES DROITS ---------------------------------------------
