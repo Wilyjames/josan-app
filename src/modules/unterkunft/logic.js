@@ -163,6 +163,27 @@ export function vertragsEndeAm(u, vertraege = null, datum = new Date()) {
   return { ende: z.bis, quelle: z.quelle };
 }
 
+/** n°254 — LE TERME ET SON PROBLEME, dits une seule fois.
+ *  Wortlaut 06.08.2026 : « on doit savoir l impact des unterkunft pris, SI
+ *  C EST ABGELAUFEN ». Plusieurs ecrans doivent le savoir — le module, et la
+ *  colonne 🏠 de l Einsatztabelle (45bis). Chacun le recalculait chez lui a
+ *  partir du champ de la FICHE : c est exactement la double autorite que le
+ *  n°253 a tranchee pour le montant et pour la periode. Ici l arithmetique
+ *  elle-meme devient commune, pour qu un consommateur ne puisse plus repondre
+ *  autre chose que les autres sur le meme jour.
+ *  `art` : null (rien a dire) · "abgelaufen" (le terme est passe) ·
+ *  "endet_bald" (il tombe dans les `warnTage` jours qui viennent).
+ *  `tage` : le reste en jours, negatif quand c est deja fini. */
+export function vertragsHinweis(u, vertraege = null, datum = new Date(),
+  warnTage = VERTRAG_WARNUNG_TAGE) {
+  const heute = tag(datum);
+  const { ende, quelle } = vertragsEndeAm(u, vertraege, heute);
+  if (!ende) return { ende: null, quelle, art: null, tage: null };
+  const tage = Math.round((new Date(ende + "T00:00:00") - new Date(heute + "T00:00:00")) / 86400000);
+  if (tage < 0) return { ende, quelle, art: "abgelaufen", tage };
+  return { ende, quelle, art: tage <= warnTage ? "endet_bald" : null, tage };
+}
+
 export function monatsKostenAm(u, vertraege = null, datum = new Date()) {
   const v = vertragAktivAm(vertraege || [], u && u.id, datum);
   if (v) return R2((+v.betrag || 0) + (+v.nebenkosten || 0));

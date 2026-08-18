@@ -81,7 +81,9 @@ import { seedeDemoVerwaltung, useVerwaltung, nichtPlanbar } from "../modules/ver
 import { unterkunftRepository, UNTERKUNFT_QK, maUnterkunftAm, maHausStatus,
   unterkunftFuerBaustelle, unterkunftPasstZuBaustelle,
   unterkunftRegelnRepository, unterkunftProblemMelden, UNTERKUNFT_PROBLEM_EMPFAENGER, REGELN_STANDARD,
-  unterkunftZuordnungRepository, kapazitaetsBilanz } from "../modules/unterkunft/index.js";
+  unterkunftZuordnungRepository, kapazitaetsBilanz,
+  // n°254 : le terme du contrat ne se lit plus dans la fiche.
+  unterkunftVertragRepository, vertragsHinweis } from "../modules/unterkunft/index.js";
 import { fahrgemeinschaftenRepository, fgProblemRepository, fgVorschlagRepository, maFgStatusAm, kraftstoffKonflikte, FG_PROBLEM_EMPFAENGER } from "../modules/fahrgemeinschaft/index.js";
 import { schichtBereitschaft, BEREITSCHAFT_FARBE, BEREITSCHAFT_WORT } from "../lib/bereitschaft.js";
 // §5.2 : ce qui est PRÊT avant la Schicht, ce qui est COMPLET après.
@@ -2042,6 +2044,14 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // où dort-il ce jour-là, d'après le module Unterkunft.
   const ukQ=useQuery({queryKey:UNTERKUNFT_QK,queryFn:()=>unterkunftRepository.liste()});
   const unterkuenfte=ukQ.data||[];
+  // n°254 : la colonne 🏠 doit dire « si c'est abgelaufen » (Wortlaut 06.08), et
+  // depuis le n°253 c'est le CONTRAT qui le sait — pas le champ de la fiche.
+  // MEME clé de cache que le module Unterkunft (UnterkunftBereich l. 32) : une
+  // seule lecture, pas une seconde source de vérité dans le monolithe. Si la
+  // requête échoue, la liste reste vide et le terme retombe sur la fiche —
+  // le doute ne fait pas taire l'infobulle.
+  const ukVertragQ=useQuery({queryKey:["unterkunft","vertraege"],queryFn:()=>unterkunftVertragRepository.liste()});
+  const ukVertraege=ukVertragQ.data||[];
   // REVUE 08.08 (§3.1) : sans les Zuordnungen, « places libres » compterait
   // les lits promis à une autre Baustelle — on proposerait une solution qui
   // n'existe pas. Mieux vaut ne rien proposer que proposer du vide.
@@ -3571,14 +3581,19 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                   // Baustelle, date de fin, problèmes éventuels.
                   const uhTitel=(()=>{if(!uh)return stufeText||tt("Keine Unterkunft an diesem Tag");
                     const u=uh.unterkunft,b=uh.belegung||{};
+                    // n°254 : le terme sort de l'AUTORITÉ UNIQUE du n°253 — le
+                    // contrat fait foi, `u.vertragsEnde` n'est plus que le repli.
+                    // Cette colonne était le dernier lecteur du champ nu : elle
+                    // pouvait annoncer « abgelaufen » sur une maison dont le
+                    // contrat court encore, et se taire sur celle dont il est fini.
                     const heute=isoDay(new Date());let problem="";
-                    if(u.vertragsEnde&&u.vertragsEnde<heute)problem=tt("Vertrag abgelaufen");
-                    else if(u.vertragsEnde){const rest=Math.round((new Date(u.vertragsEnde+"T00:00:00")-new Date(heute+"T00:00:00"))/86400000);
-                      if(rest<=60)problem=tt("Vertrag endet in")+" "+rest+" "+tt("Tagen");}
+                    const vh=vertragsHinweis(u,ukVertraege,heute);
+                    if(vh.art==="abgelaufen")problem=tt("Vertrag abgelaufen");
+                    else if(vh.art==="endet_bald")problem=tt("Vertrag endet in")+" "+vh.tage+" "+tt("Tagen");
                     return `🏠 ${u.name}${u.adresse?" · "+u.adresse:""}`
                       +` · ${tt("Zeitraum")}: ${b.von||"?"} – ${b.bis||tt("offen")}`
                       +` · ${tt("Baustelle")}: ${u.baustelle||"—"}`
-                      +` · ${tt("Vertragsende")}: ${u.vertragsEnde||"—"}`
+                      +` · ${tt("Vertragsende")}: ${vh.ende||"—"}`
                       // n°149 : l'écart de Baustelle était DÉJÀ dans cette
                       // infobulle — « Baustelle: T12-C » — et personne ne
                       // pouvait le voir : une infobulle n'existe pas au doigt.

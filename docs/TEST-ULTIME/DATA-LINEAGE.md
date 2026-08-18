@@ -158,5 +158,35 @@ chez le consommateur** :
    déplace les DEUX consommateurs du même montant et sur le même jeu de mois, puis les
    rend tous deux à l'identique quand il est beendet.
 
-**Pas de double autorité résiduelle** : le seul autre lecteur du champ de la fiche est
-`legacy/App.jsx` l. 3575-3581 (infobulle), déjà en file `P3` et sans effet sur l'argent.
+**Pas de double autorité résiduelle** — et depuis le **n°254**, plus aucun lecteur du champ
+nu hors du module. Cette ligne portait jusqu'ici la réserve « le seul autre lecteur est
+`legacy/App.jsx` l. 3575-3581 (infobulle), en file `P3` et sans effet sur l'argent » : elle
+est **levée**, et l'argument « sans effet sur l'argent » s'est révélé être le mauvais critère
+— la colonne 🏠 ne chiffre rien, mais c'est elle que l'Einsatzplaner regarde au moment où il
+loge un homme, et elle se taisait sur un contrat fini.
+
+---
+
+## `fait` TERME du contrat d'une Unterkunft — « est-ce abgelaufen ? » *(n°254)*
+
+`fait` la fin d'engagement d'une Unterkunft, et le problème qu'elle pose aujourd'hui
+→ `autorité` **`vertragsEndeAm`** (le Vertrag ; `u.vertragsEnde` = repli legacy, n°253),
+   et **`vertragsHinweis`** pour la *qualification* (`abgelaufen` / `endet_bald` / rien)
+   avec le seuil unique `VERTRAG_WARNUNG_TAGE = 60`
+→ `écrivains` `unterkunftVertragRepository.anlegen` / `.beenden` (écran 📄 Verträge) ;
+   `unterkunftRepository` pour le champ de repli (écran 🏠 Unterkünfte)
+→ `consommateurs`
+   · `unterkunftImpakt` → KPI « Verträge: Frist im Blick » + `abgelaufen` (📊 Übersicht)
+   · `verschwendung` → panneau FRISTEN — **la voix des maisons SANS contrat** : il se tait
+     quand `quelle === "vertrag"`, sinon le même contrat s'annoncerait deux fois (n°253)
+   · **`legacy/App.jsx#uhTitel` → colonne 🏠 de l'Einsatztabelle** *(rattaché au n°254 ;
+     lisait `u.vertragsEnde` nu depuis l'origine)*
+→ `preuve` un contrat P-* dont le terme contredit la fiche déplace **les deux écrans du
+   même nombre de jours et de la même date** (amont FRISTEN `28 Tagen (2026-09-15)` = aval
+   colonne 🏠 `2026-09-15 · 28 Tagen`), puis les rend tous deux à l'identique une fois
+   beendet. Banc `n254` AVAL ③ : sur 5 termes, jamais abgelaufen ici et intact là.
+
+**Deux copies subsistent VOLONTAIREMENT** de l'arithmétique du reste en jours
+(`verschwendung` l. 269, `unterkunftImpakt` l. 465). Elles ne sont pas une double autorité —
+elles lisent toutes deux `vertragsEndeAm` — mais elles sont une duplication de calcul, avec
+leurs bancs propres. Inscrite en file `P2` : vérifier qu'elles ne divergent pas.

@@ -16674,3 +16674,129 @@ aucune `3xx` (`docs/AUTOPILOT/local/retest-n253-network.txt`).
 elle établit **que la route du n°253 est vivante dans le Statistiker**, prouvée aux deux
 bouts, au centime, et rendue à son état d'origine. Un seul objet P-* créé, beendet dans
 le même tick, inscrit en TEST-DATA.
+
+
+---
+
+## DÉFAUT n°254 — LA COLONNE 🏠 DE L'EINSATZTABELLE LISAIT ENCORE L'ANCIENNE SOURCE
+*(18.08 · issu de la file `RETEST P3` ouverte par le balayage du n°253)*
+
+### ① CE QUE LA FILE DEMANDAIT DE TRANCHER
+
+« Soit la bulle passe par `vertragsZeitraum` quand `App.jsx` recevra les contrats, soit
+cette lecture disparaît avec le module. » Deux objections y étaient inscrites : `vertraege`
+n'est pas en portée dans le monolithe, et « une infobulle ne se prouve pas à l'écran »
+(leçon n°149).
+
+**Les deux ont été levées par la mesure, pas par l'argument.** La portée coûte **une ligne** :
+`PlanEdit` tenait déjà `useQuery(UNTERKUNFT_QK)` (l. 2043) ; la clé `["unterkunft","vertraege"]`
+est **exactement celle du module** (`UnterkunftBereich.jsx` l. 32) — même cache React Query,
+donc une seule lecture, pas une seconde source de vérité dans le monolithe. Et une infobulle
+**se mesure** : `select.title` est un attribut du DOM, lu tel quel, cité tel quel.
+
+### ② L'AUTORITÉ — LE WORTLAUT AVANT LA RÈGLE
+
+06.08.2026, mot pour mot : « les unterkunft c est egalememnt pour l optimisation , le suivie
+des unterkunft qu on a prie..on doit savoir l impact des unterkunft pris , **si c est
+abgelaufen** ». La colonne 🏠 est l'un des endroits qui le disent (45bis : « une VRAIE
+colonne »). Elle doit donc dire le VRAI. Depuis le n°253, le vrai vient du contrat.
+
+**DÉCISION : la colonne passe par l'autorité unique.** L'arithmétique du terme devient
+elle-même commune — `vertragsHinweis(u, vertraege, datum, warnTage)` — pour qu'un
+consommateur ne puisse plus répondre autre chose que les autres sur le même jour.
+*MOTIF* (ordre 2) : c'est la convention que l'application s'est déjà donnée au n°100 (le
+montant) puis au n°253 (la période). Troisième moitié de la même décision.
+
+**FAMILLE (ii)** — une valeur que ce consommateur ne lit pas. **Balayage** : `grep
+vertragsEnde src/` hors module et hors tests ⇒ `App.jsx` l. 3575/3576/3581, **et rien
+d'autre**. `MaUnterkunftPanel` (l. 8441) n'affiche que la Belegung, pas le terme :
+hors famille. La famille est close en un commit.
+
+### ③ CE QUE ÇA COÛTAIT — LES DEUX SENS
+
+- **faux positif** : fiche périmée + contrat vivant ⇒ « ⚠ Vertrag abgelaufen » sur une maison saine ;
+- **faux négatif** : contrat fini + fiche à 2027 ⇒ **silence**, et l'homme est logé sous un
+  contrat qui n'existe plus. C'est le grave, et c'est celui que l'écran a montré.
+
+### ④ DIFFÉRENTIEL A → B → C → A', JOUÉ EN PRODUCTION
+
+Kasten `P-TEST17-STORNO`, **Do 20.08**, KW 34 — les DEUX hommes (`T4-MA-STORNO`, `T14-MA-B`),
+mesure au `select.title`, jamais au texte de la page.
+
+| état | chunk | `Vertragsende` | avertissement |
+|---|---|---|---|
+| **A** avant correctif | `index-BzHGVGly.js` | `2026-12-31` *(la fiche)* | aucun |
+| **B** après correctif, sans contrat | `index-0WhD2wZH.js` | `2026-12-31` | aucun |
+| **C** contrat P-* qui contredit | `index-0WhD2wZH.js` | **`2026-09-15`** *(le contrat)* | **`⚠ Vertrag endet in 28 Tagen`** |
+| **A'** contrat beendet | `index-0WhD2wZH.js` | `2026-12-31` | aucun |
+
+**B est la non-régression** : au caractère près identique à A — le repli legacy tient, aucune
+base ancienne ne perd son terme. **B ne prouvait rien d'autre**, et le tick ne s'en est pas
+contenté : sans contrat dans la collection, l'ancien code et le neuf rendent le même
+caractère. D'où C.
+
+**C est la preuve.** Contrat créé **par l'écran** (Unterkunft → 📄 Verträge & Zahlungen) :
+`P-TEST51-TEILBELEGT · P-N254-VERMIETER · 1,00 €/MONAT · 📆 2026-08-18 → 2026-09-15`.
+L'avertissement `⚠ Vertrag endet in 28 Tagen` **ne pouvait pas exister sous l'ancien code** :
+la fiche dit `2026-12-31`, à 135 jours, très au-delà de la fenêtre de 60. C'est le faux
+négatif rendu visible. `Zeitraum: 2026-08-01 – 2026-12-31` **n'a pas bougé** — c'est la
+Belegung de l'homme, un autre fait ; il ne devait pas bouger.
+
+### ⑤ CHARNIÈRE PROUVÉE AUX DEUX BOUTS, À L'ÉCRAN, AU MÊME NOMBRE
+
+- **amont** — module Unterkunft, panneau FRISTEN : `P-TEST51-TEILBELEGT — endet in 28 Tagen (2026-09-15)`
+- **aval** — colonne 🏠 du plan : `Vertragsende: 2026-09-15 · ⚠ Vertrag endet in 28 Tagen`
+
+`28 Tagen = 28 Tagen`, `2026-09-15 = 2026-09-15`. Deux modules, deux écrans, un fait.
+Témoins du basculement : KPI `VERTRÄGE: FRIST IM BLICK` **0 → 1 → 0**, `FRISTEN` **(8) → (9) → (8)**.
+
+### ⑥ CE QUI A FAILLI ÊTRE DÉCLARÉ DÉFAUT, ET NE L'EST PAS
+
+`MIETE GESAMT 2300,00 €` n'a **pas** bougé pendant que la carte de la maison passait à
+`1,00 €/MONAT`. Mesuré deux fois, sur deux rendus, avant d'écrire quoi que ce soit — puis
+**expliqué par le code** : le Soll d'un mois se sonde **au 15** (`sollKostenMonat` →
+`monat+"-15"`), or ce contrat commence le **18**. Août reste donc à 1000 € par le repli, ce
+qui est juste. Et `LEERSTAND` compte des **lits-nuits**, pas des maisons vides : `1/14`
+occupé laisse la quasi-totalité vacante. **Aucune ligne de file ouverte** — une impression
+n'est pas une mesure, et une mesure expliquée n'est pas un défaut.
+
+### ⑦ RESTITUTION ET SOL
+
+`⏹ Vertrag beenden` (voie réversible du produit), **sonde `prompt`/`confirm` armée AVANT le
+geste et restée VIDE** : la boîte est celle de l'application, `Beenden` né `disabled` sans
+motif (convention n°239), puis ouvert par le motif — différentiel sur la garde sans rien
+envoyer. Contrat `BEENDET`, jamais supprimé (règle 13). Amont rendu chiffre par chiffre :
+KPI `0`, `FRISTEN (8)`, `MIETE GESAMT 2300,00 €`, `LEERSTAND 2300,00 €`, `KAPAZITÄT 1/14`,
+`OPTIMIERUNG (7)`.
+
+**Sol** : Lohn-Monat `Summe 3 · 19:00 · 88,00 € · – · 88,00 €`.
+**0 erreur console · 1478 requêtes `/rest/v1/`, 1478 en `200`** (aucun 4xx/5xx).
+
+### ⑧ BANC
+
+`src/modules/unterkunft/__tests__/n254-die-hausspalte-las-die-alte-quelle.test.js` —
+**16/16**, deux étages. **Rouge-avant 11/16**, obtenu en remettant la lecture d'origine
+(`u.vertragsEnde` nu) dans la fonction : **les 5 cas KETTE en font partie**.
+UNIT : faux négatif, faux positif, comptage des jours, repli sans contrat, sans terme du
+tout, bornes exactes (`ende == heute` ⇒ pas encore abgelaufen), seuil pris au module
+(`VERTRAG_WARNUNG_TAGE`), contrat `Beendet`, contrat d'une autre maison, accord avec
+`vertragsEndeAm`. KETTE : amont `maUnterkunftAm` → la maison → son terme ; aval
+`unterkunftImpakt` (les deux écrans tranchent pareil sur 5 termes — invariant **STATUS**),
+`verschwendung` (ne répète pas l'échéance quand le contrat parle, garde la parole sans
+contrat), et `statistik/sammler.js#kostenAusUnterkunft` (**MONEY** : aucun mois facturé
+après le terme que la colonne affiche).
+
+Voisins : `unterkunft` + `statistik` **41 fichiers / 536 tests, 0 échec**. Suite complète :
+6 fichiers rouges **sous charge**, **tous verts rejoués isolément** (94/94) — aucun ne touche
+l'Unterkunft ; comportement déjà consigné en FLAKY.md.
+
+### ⑨ I18N
+
+**Aucune chaîne nouvelle** : `Vertrag abgelaufen`, `Vertrag endet in`, `Tagen`, `Vertragsende`
+existaient déjà et passent par `tt()`. Rien à traduire.
+
+### ⑩ VERDICT
+
+**PASS-JOUE.** La question ouverte par le n°253 est tranchée, appliquée, prouvée aux deux
+bouts en production, et la production rendue à son état trouvé. Un seul objet P-* créé,
+beendet dans le même tick.

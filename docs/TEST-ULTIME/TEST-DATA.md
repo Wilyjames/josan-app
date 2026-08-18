@@ -54,3 +54,18 @@ avant et après : `2300,00 €`.
 
 Aucune Unterkunft, Zuordnung, Zahlung, Belegung ni donnée d'un autre module créée ou
 modifiée. Le seul écrit de tout le tick est ce contrat, et son inverse.
+
+---
+
+## n°254 — objet P-* créé et rendu dans le même tick (18.08)
+
+| objet | identité réelle | créé | rendu |
+|---|---|---|---|
+| Vertrag `P-N254-VERMIETER` | id `ca8abf95-c2ee-42f1-bc20-f8cc4d84e184`, Unterkunft `23cf259e-8004-428e-89d6-3335d96be502` (`P-TEST51-TEILBELEGT`) | 📄 Verträge & Zahlungen → `Anlegen` · `2026-08-18 → 2026-09-15` · `1,00 €/MONAT` · Zyklus `monatlich` | `⏹ Vertrag beenden` avec motif « P-N254 Kampagnen-Test beendet — Ausgangszustand wird wiederhergestellt » ⇒ **`BEENDET`, `📆 2026-08-18 → 2026-08-18`** |
+
+L'objet n'est **pas supprimé** — règle 13 du module : « ein Vertrag wird nie gelöscht ». Il
+reste lisible à côté des deux contrats P-* du n°253 et de son RETEST, dans le même état.
+**Rien d'autre n'a été écrit de tout le tick** : aucune Unterkunft, Zuordnung, Zahlung,
+Belegung, aucune Schicht, aucun statut de plan. La sélection 🏠 des deux hommes du Kasten
+`P-TEST17-STORNO` (Do 20.08) est restée sur la même maison, valeur `23cf259e-…` inchangée
+avant et après.

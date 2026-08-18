@@ -15,6 +15,7 @@ export {
   REGELN_STANDARD, regelnMitStandard, zeitraumUeberlappt, naechteImMonat,
   kapazitaetsBilanz, unterkunftStatus, maBedarfStufe, bedarfJeBaustelle,
   maHausStatus, unterkunftPasstZuBaustelle, vertragAktivAm, sollKostenMonat, sollIstLeerstand,
+  vertragsZeitraum, vertragsEndeAm, vertragsHinweis,
   kostenProNacht, aufteilungJeBaustelle, zahlungStatus, zahlungDifferenz,
   kuendigungsDeadline, zuordnungFehler, vertragFehler, zahlungFehler,
 } from "./logic.js";

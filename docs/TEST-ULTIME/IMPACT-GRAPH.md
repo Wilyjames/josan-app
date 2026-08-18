@@ -344,3 +344,34 @@ UnterkunftUebersicht#vertragsAlarm  ── lit la collection en direct (KPI + cl
 
 Arêtes établies par lecture du code et par la mesure d'écran du 18.08 (différentiel
 A→B→A'), pas par précaution.
+
+---
+
+## n°254 — le terme du contrat atteint la colonne 🏠 du plan
+
+Arête **nouvelle**, établie par lecture du code puis par la mesure d'écran du 18.08
+(différentiel A→B→C→A' sur `select.title`), pas par précaution :
+
+```
+unterkunftVertragRepository.anlegen/.beenden   (écran 📄 Verträge & Zahlungen)
+  └─> KV/table  state:unterkunft_vertraege
+       └─> useQuery ["unterkunft","vertraege"]        ← MÊME clé pour les deux lecteurs
+            ├─> UnterkunftBereich.jsx l. 32 ──> UnterkunftUebersicht
+            │     ├─> unterkunftImpakt  ──> KPI « Verträge: Frist im Blick »
+            │     └─> verschwendung     ──> panneau FRISTEN
+            └─> legacy/App.jsx#PlanEdit l. 2049 (ukVertragQ)      ← ARÊTE NOUVELLE
+                  └─> uhTitel ──> vertragsHinweis ──> vertragsEndeAm ──> vertragsZeitraum
+                        └─> select.title de la colonne 🏠  (Wochenplan → Kasten → table des personnes)
+```
+
+**Ce que l'arête implique** — tout changement de `vertragsZeitraum`, `vertragsEndeAm`,
+`vertragsHinweis`, `vertragAktivAm` ou `VERTRAG_WARNUNG_TAGE` atteint désormais **le
+Wochenplan**, pas seulement le module Unterkunft. Et réciproquement : le Wochenplan lit la
+collection des contrats, donc toute migration de `state:unterkunft_vertraege` (phase M) a un
+consommateur de plus.
+
+**Arête NON créée, volontairement** : `MaUnterkunftPanel` (`App.jsx` l. 8441) n'affiche que
+la Belegung — il ne lit aucun terme. L'inscrire « par sécurité » serait une arête inventée.
+
+`vertragsHinweis` est le seul nœud neuf ; ses consommateurs à ce jour : la colonne 🏠. Les
+deux écrans du module gardent leur propre arithmétique du reste en jours (file `P2`).
