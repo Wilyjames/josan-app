@@ -149,3 +149,33 @@ ecriture `state:fuelreq` -> **trois effets aval, tous constates a l ecran** :
 
 ⚠ Ce que la mesure a ajoute a la lecon du n°248 : ouvrir la porte ne suffit pas, il faut verifier ce que le nouvel
 ecrivain fait aux LECTEURS deja en place. Ici `ocrLuecken` changeait de regime en silence (voir IMPACT-GRAPH).
+
+---
+
+## `📎 LN hochladen` — LE CHEMIN COMPLET, MESURE LE 19.08 (RETEST P1 n°262)
+
+Geste ecran : `Baustellen-Postfach ▸ <Kasten> ▸ DOKUMENT HINZUFUEGEN ▸ ✅ Leistungsnachweis ▸ 📎 LN hochladen`
+  -> `BaustellenPostfach.jsx#addLn(file)`
+  -> **GARDE d abord** : `zielBefund(...)` -> `ziele` ; si `ziele.length === 0`, `toast(keinZielWort(), "warn")`
+     et **retour AVANT `prepFile`/`saveFile`** — donc aucun blob, aucun rec, aucune requete d ecriture.
+     Mesure : deux depots refuses sur `T12-C` = **939 GET 200, zero POST/PATCH** sur `/rest/v1`.
+  -> si `ziele` non vide : `prepFile(file, 1600)` + `uid()` + `saveFile(fileId, pf)` (`lib/files.js`, base64 dans `app_state`)
+  -> pour CHAQUE cible :
+     ① `lnManagementRepository.lnHochladen({key: "<weekTag>|<bi>|<jour>", fileId, fname, akteur, baustelle, von, bis, tage})`
+        -> `state:ln` recoit le `rec` **et** `state:eventlog` recoit `datei_hochgeladen`
+        -> **effet aval 1** : volet `LEISTUNGSNACHWEISE & RECHNUNG` du dossier — `postfachLn` lit `lnState[key]`
+           et rend `LN ✓`, `📎 öffnen` (ouvre le blob dans un `iframe blob:`) et `ZUGEORDNET VON <nom · date>` ;
+           le chip `OHNE LN` decroit (`1 → 0` a la mesure).
+     ② `lnManagementRepository.boxManuellZuordnen({...})` -> la box porte son Leistungszeitraum.
+     ③ `updateWeek(z.wi, ...)` -> `week.blocks[bi].days[d].ln = "X"`
+        -> **effet aval 2** : `Wochenplan` — pastille `wm-tick` prend la classe `on` sur **le seul jour vise**.
+  -> `setLnState(await sGet("state:ln", {}))` -> le volet du dossier se rafraichit sans rechargement.
+
+Chemin INVERSE, prouve le meme jour : `🗑 LN entfernen` -> `frage(...)` -> `dateiLoeschen` par cle
+  -> `sSet("file:"+fileId, null)` (le blob est rendu) + le `rec` **survit** avec `fileId: null`
+  -> `updateWeek` remet `days[d].ln = ""` -> les deux ecrans reviennent au sol,
+  **sauf** `ZUGEORDNET VON` qui garde nom+date : c est l audit voulu (Wortlaut 24.07), pas un residu.
+
+⚠ Lecon d instrument : le bouton d upload n est PAS `disabled` quand la cible est vide. Lire l ecran
+(`🎯 0 BAUSTELLE` + motif) prouve l intention ; seul le depot REEL prouve que la garde tient. La difference
+entre les deux, ici, valait la moitie du tick.

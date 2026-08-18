@@ -1799,3 +1799,33 @@ Captures : `local/n261-A1-uebersicht-dialog-3-ohne-zahl-der-ausgaben.png`,
 
 Capture : `local/n262-t12a-zero-baustelle-motif.png` (le serveur Playwright l'écrit dans SON répertoire de travail — ici la racine du dépôt — et elle a été rangée dans `docs/AUTOPILOT/local/`).
 
+---
+
+## RETEST `P1` n°262 — L'ÉCRITURE, ET CE QUE LE REFUS NE FAIT PAS (19.08, `index-BMIaj4gX.js`)
+
+### ① LA ZUORDNUNG QUI DOIT PASSER — `T12-B · Di 16.02.27`
+
+**BEFORE** — dossier : `OHNE LN: 1 · OHNE RE: 1`, ligne `Di 16.02.27 | — | — | — | — | — | —`.
+Wochenplan `KW 07` : 7 cartes, **21 pastilles, 0 en classe `wm-tick on`**.
+En-tête : `🕒 15:00 h geplant · Lohn ≈ 281,02 €` · `✓ 0/1 bestätigt · 7:30 h`.
+**ACTION** — `DOKUMENT HINZUFÜGEN ▸ ✅ Leistungsnachweis ▸ 📎 LN hochladen` →
+`P-N262R-leistungsnachweis.pdf` (cible `T12-B`, Zeitraum `2027-02-16 → 2027-02-16`, `🎯 1 BAUSTELLE`).
+**AFTER** — dossier : **`OHNE LN: 0 · OHNE RE: 1`**, ligne `Di 16.02.27 · LN ✓ · 📎 öffnen · Administrator · 19.08.26`, bouton `🗑 LN entfernen` apparu.
+Wochenplan : **une seule pastille passe `on`** — `Di 16.02 · T12-B · 08:00-16:00 · T4-MA-STORNO · 100 SI`.
+**EXPECTED_CHANGES** : `days[16.02].ln = "X"` (via `updateWeek`), un `rec` dans `state:ln` avec `fileId`+`fname`+akteur, un `file:<id>`, un `boxManuellZuordnen` sur le Zeitraum. Tous constatés à l'écran, **et survivants à un rechargement complet**.
+**UNEXPECTED_CHANGES** : **aucun**. En particulier ni heure ni euro ne bougent (en-tête identique), et aucune autre carte de la semaine — dont `T12-A` et `T12-C`, stornierts — ne prend la pastille.
+
+### ② LE DÉPÔT QUI DOIT ÊTRE REFUSÉ — `T12-C · Mi 17.02.27` (storniert)
+
+**BEFORE** — panneau : `select[3]=T12-C`, dates `2027-02-17/2027-02-17`, puce `wchip amber` `🎯 0 BAUSTELLE` + `⚠ Baustelle im Zeitraum ist storniert — keine Zuordnung möglich`. Compteur réseau du chargement en cours : 755 requêtes `/rest/v1`, **toutes `GET 200`**.
+**ACTION** — dépôt réel du MÊME fichier, **deux fois** (le bouton n'est pas `disabled` : la garde est dans `addLn` l. 172, avant `prepFile`/`saveFile`).
+**AFTER** — un unique nœud ajouté au DOM, capté par une sonde `MutationObserver` armée dans un appel séparé du geste : `toast warn :: Baustelle im Zeitraum ist storniert — keine Zuordnung möglich`. Réseau après les deux dépôts : **939 requêtes `/rest/v1`, 939× `GET 200`, 0 `POST`/`PATCH`/`PUT`/`DELETE`, 0 4xx/5xx**.
+**EXPECTED_CHANGES** : aucun — le refus doit être stérile.
+**UNEXPECTED_CHANGES** : **aucun**. `T12-C · Mi 17.02` reste `LN=off` après rechargement complet, la Zuordnung de `T12-B` n'est pas touchée, et aucun blob n'a été créé (une écriture KV serait un `PATCH`/`POST` sur `app_state` — `supabase.js` l. 86-104).
+
+### ③ LE RETOUR AU SOL — et la seule trace qui reste
+
+**ACTION** — `🗑 LN entfernen` → `Leistungsnachweis dieser Baustelle wirklich entfernen?` → `OK, löschen`.
+**AFTER** (après rechargement) : `OHNE LN: 1 · OHNE RE: 1`, `LN —`, `DATEI —` ; `KW 07` = 7 cartes / **0** pastille `on` ; panneau revenu à `🎯 1 BAUSTELLE` · `T12-B` · `2027-02-16`.
+**UNEXPECTED_CHANGES** : la colonne `ZUGEORDNET VON` conserve `Administrator · 19.08.26` là où le sol disait `—`. **Expliqué, non défectueux** : `dateiLoeschen` (`ln/managementRepository.js` l. 332-338) garde le `rec` et n'annule que `fileId` ; `postfachLn` (`dateien/logic.js` l. 203) en tire `lnHerkunft`, sous le commentaire « Wortlaut 24.07 : *dans tout les zuordnung il doit avoir le nom et la date* ». Le compteur métier, lui, est juste (`OHNE LN: 1`) — la trace documente qui a rattaché puis retiré, elle ne prétend pas qu'un LN existe.
+

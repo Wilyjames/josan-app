@@ -17323,3 +17323,101 @@ présent ; jour `Ausfallschicht bezahlt` → candidat absent. **Sol rendu** :
 Banc `n260` **13/13** (rouge-avant **6/13**) · `eslint` 0 · suite complète
 **8 000 tests, 2 rouges de charge** re-joués verts en isolement (voir FLAKY) ·
 console 0 · réseau 1 416× `200`.
+
+---
+
+## RETEST `P1` — LA ZUORDNUNG RÉELLE, APRÈS LE n°262 : `PASS-JOUE`
+
+Le tick du n°262 avait prouvé le **refus** (`🎯 0 BAUSTELLE` + son motif) et laissé
+l'**écriture** non mesurée. C'est elle qui portait le risque : `zielBefund`
+alimente les TROIS commandes d'ajout du Postfach, et une garde neuve qui bloque
+tout le monde ressemble, à l'écran, à une garde qui marche.
+
+**Joué en production** le 19.08 ~00:50, chunk `index-BMIaj4gX.js` relu au
+`script[src]` AVANT le premier geste, profil Administrator.
+
+### ① LE SOL — mesuré aux VALEURS DE CHAMPS, jamais au texte de page
+
+`Baustellen-Postfach ▸ 15.02-21.02.27|1 · T12-B · 16.02.27` :
+`OHNE LN: 1 · OHNE RE: 1`, ligne `Di 16.02.27 | — | — | — | — | — | —`.
+Panneau `DOKUMENT HINZUFÜGEN` : `select[2]=15.02-21.02.27|1`, `select[3]=T12-B`,
+`select[4]=""` (alle A-Nr), `input[type=date] = 2027-02-16 / 2027-02-16`,
+puce `🎯 1 BAUSTELLE`.
+`Wochenplan ▸ KW 07 · 15.02-21.02.27` : **7 cartes**, et les 21 pastilles
+`LN`/`RE`/`LO` lues à la CLASSE (`wm-tick` vs `wm-tick on`, `styles.js` l. 1723-1724)
+— **0 pastille `on`**. En-tête `🕒 15:00 h geplant · Lohn ≈ 281,02 €`,
+`✓ 0/1 bestätigt · 7:30 h`.
+
+### ② L'ÉCRITURE — les DEUX bouts, puis un rechargement complet
+
+`📎 LN hochladen` → `P-N262R-leistungsnachweis.pdf`.
+
+| bout | avant | après |
+|---|---|---|
+| **dossier** (Postfach) | `OHNE LN: 1 · OHNE RE: 1` · `Di 16.02.27 · LN —· DATEI —· ZUGEORDNET VON —` | **`OHNE LN: 0 · OHNE RE: 1`** · `Di 16.02.27 · LN ✓ · 📎 öffnen · Administrator · 19.08.26` + bouton `🗑 LN entfernen` |
+| **Wochenplan** (jour) | `Di 16.02 · T12-B · 08:00-16:00 · T4-MA-STORNO · 100 SI` → `LN=off` | **`LN=ON`** — et **elle seule** : les 6 autres cartes restent `off`, `T12-A` et `T12-C` (stornierts) compris |
+
+**Le rechargement complet est la vraie mesure** (une écriture React qui s'effondre
+rend le même écran qu'une écriture qui tient) : après `goto` et re-sélection,
+`LN=ON` sur la seule Di 16.02, `OHNE LN: 0`, `📎 öffnen` toujours là. En-tête de
+semaine **identique au sol** — un LN ne déplace ni heure ni euro : `15:00 h`,
+`281,02 €`, `0/1 bestätigt`.
+
+**TROISIÈME bout, non demandé mais décisif** : `📎 öffnen` **rouvre le document**
+— visionneuse `P-N262R-leistungsnachweis.pdf` + `⬇ Herunterladen`, PDF rendu dans
+un `iframe src="blob:https://josan-cockpit.de/1001efc5-…"`. Le blob a donc bien
+été écrit ET relu ; une Zuordnung qui ne rouvre pas son fichier n'est pas une
+Zuordnung.
+
+### ③ LA CONTRE-ÉPREUVE — le même dépôt visant `T12-C` n'écrit RIEN
+
+Même Kasten, `select[3] = T12-C`, `Zeitraum 2027-02-17 → 2027-02-17` :
+puce `wchip amber` · `🎯 0 BAUSTELLE` + `⚠ Baustelle im Zeitraum ist storniert —
+keine Zuordnung möglich`.
+
+Le bouton `📎 LN hochladen` **n'est pas désactivé** (`disabled={busy}` seul,
+`BaustellenPostfach.jsx` l. 348) : la garde vit dans `addLn` l. 172, AVANT
+`prepFile`/`saveFile`. Il fallait donc réellement déposer le fichier pour savoir.
+Fait — **deux fois**.
+
+- **le refus parle** : sonde `MutationObserver` armée dans un appel SÉPARÉ du
+  geste, puis relue dans un troisième — elle a capté **un seul nœud** :
+  `toast warn :: Baustelle im Zeitraum ist storniert — keine Zuordnung möglich`.
+  Sonde déconnectée et supprimée dans le même tick.
+- **le refus n'écrit rien** : sur toute la fenêtre postérieure au rechargement,
+  qui couvre les DEUX dépôts refusés, `/rest/v1` compte **939 requêtes, 939×
+  `GET 200`, ZÉRO `POST`/`PATCH`/`PUT`/`DELETE`, zéro 4xx/5xx**. Les écritures
+  KV passent par `supabase.from("app_state").update()/upsert()` (`supabase.js`
+  l. 86-104) — elles seraient PATCH/POST sur ce même chemin. Rien n'est parti :
+  ni le rattachement, ni le blob.
+- **rien n'a bougé à l'écran** : dossier `OHNE LN: 0` inchangé (la Zuordnung de
+  T12-B intacte), et après un second rechargement complet, `T12-C · Mi 17.02` →
+  `LN=off`.
+- **NO-REENTRY** : le second dépôt identique donne le même toast et le même
+  néant — répéter la commande refusée ne produit toujours aucun effet.
+
+### ④ SOL RENDU — par le chemin de l'app
+
+`🗑 LN entfernen` → boîte `Leistungsnachweis dieser Baustelle wirklich entfernen?`
+(`Abbrechen` / `OK, löschen`) → confirmé. Après rechargement :
+`OHNE LN: 1 · OHNE RE: 1`, `LN —`, `DATEI —`, panneau revenu à
+`🎯 1 BAUSTELLE` / `T12-B` / `2027-02-16`, et `KW 07` = **7 cartes, 0 pastille
+`on`** — le sol du n°262, au trait près.
+
+**Une seule trace demeure, et elle est VOULUE** : la colonne `ZUGEORDNET VON`
+garde `Administrator · 19.08.26`. Ce n'est pas un résidu : `dateiLoeschen`
+(`ln/managementRepository.js` l. 332-338) conserve le `rec` et n'annule que son
+`fileId`, et `postfachLn` (`dateien/logic.js` l. 203) tire `lnHerkunft` de ce
+`rec` — commentaire du code à l'appui : « Wortlaut 24.07 : *dans tout les
+zuordnung il doit avoir le nom et la date* ». Les compteurs métier, eux, sont
+justes (`OHNE LN: 1`). **Un nom qui survit à la pièce n'est pas un mensonge,
+c'est l'audit.** Consigné comme `UNEXPECTED_CHANGES` expliqué, pas comme défaut.
+
+**DÉCISION** : rendre le sol plutôt que laisser le LN en place.
+**MOTIF** : le sol `KW 07 = 7 cartes / 0 pastille` est cité comme référence par
+la preuve du n°262 ; un LN de test y déplacerait en silence les compteurs
+`OHNE LN` que d'autres unités relisent — et `🗑 LN entfernen` est le chemin
+réversible de l'application (ordre de sûreté 1).
+
+Aucun code touché ce tick. `console` **0 erreur** (session entière) ·
+`/rest/v1` **0 4xx/5xx**. Captures `n262r-A1`, `n262r-B1`, `n262r-B2`, `n262r-B3`.
