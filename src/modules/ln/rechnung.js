@@ -18,7 +18,8 @@
 //  Fonctions pures, testables sans React.
 // ============================================================
 import { statusWirkung } from "../../lib/lohn.js";
-import { isRegStorno, istSammelZeile, doppelteZuordnung, doppeltMitFuer } from "../../lib/geld.js";
+import { isRegStorno, istSammelZeile, doppelteZuordnung, doppeltMitFuer,
+  manuelleRechnungenFuer } from "../../lib/geld.js";
 import { clean } from "../../lib/format.js";
 import { revDate } from "../../lib/dates.js";
 
@@ -99,13 +100,35 @@ export function baustellenDerWoche(week) {
 //    @param week       semaine legacy (blocks/days/rechnr)
 //    @param rechnreg   { stand, rows } — Rechnungsausgang (v1)
 //    @param zuordnung  sidecar state:rechnungzuordnung (audit « bestätigt von »)
+//    @param fin        state:finanzen — les recettes SAISIES A LA MAIN (n°279)
 //  Renvoie { eintraege, bilanz }. Classes d'une Baustelle :
 //    · 'zugeordnet' : rechnr posé, facture valide au registre → OK (RE à cocher)
 //    · 'vorschlag'  : rechnr vide, EXACTEMENT une facture valide 1:1 → à confirmer
 //    · 'manuell'    : Storno / avoir / Sammel / plusieurs candidats → file manuelle
 //    · 'offen'      : aucune facture au registre → rien à proposer
+//
 // ------------------------------------------------------------
-export function rechnungAbgleich(week, rechnreg, zuordnung = {}, data = null) {
+//  n°279 — LE TROISIEME ECRAN MONTRAIT UN NUMERO SANS ARGENT.
+//
+//  Mesure en production le 19.08 sur P-TEST17-STORNO : 250,00 EUR saisis par
+//  la porte « 2 · Manuell » de la carte Kosten & Erloese. La carte affiche
+//  `250,00 EUR / GEWINN 162,00 EUR` ; le Baustellen-Postfach affiche
+//  `P-N279-M · MANUELL ERFASST · 250,00 EUR · BEZAHLT · <auteur>` ; le module
+//  LN, lui, classe bien le chantier en ZUGEORDNET (1) et nomme l'ecart
+//  (« nicht im Register · manuell · <auteur> »), mais N'AFFICHE AUCUN EURO :
+//  `betrag` ne se lisait QUE dans `regByNr` (le Rechnungsausgang importe).
+//  Famille (ii) : la valeur existe, elle a deja une autorite unique
+//  (`lib/geld.js#manuelleRechnungenFuer`, posee au n°278), deux ecrans la
+//  lisent — le troisieme, non.
+//
+//  Wortlaut 155 : « une seule autorite, lue par les TROIS ecrans » et « tout
+//  ecart doit etre VISIBLE, jamais resolu en silence ». Donc les DEUX a la
+//  fois : l'euro s'affiche, ET « manuell erfasst / nicht im Register » reste
+//  ecrit. Ignorer la recette manuelle etait la troisieme option possible ;
+//  elle est refusee parce que l'ecran qui GERE les Rechnungen serait le seul
+//  a taire l'argent que les deux autres montrent.
+// ------------------------------------------------------------
+export function rechnungAbgleich(week, rechnreg, zuordnung = {}, data = null, fin = null) {
   const bst = baustellenDerWoche(week);
   // n°274 — la même facture écrite à la main sur DEUX chantiers. `nrTreffer`
   // ci-dessous ne peut pas la voir : il compte les Baustellen que la LIGNE DU
@@ -145,8 +168,17 @@ export function rechnungAbgleich(week, rechnreg, zuordnung = {}, data = null) {
       const doppeltMit = doppeltMitFuer(doppelt, o.rechnr, o.title);
       if (reg && istStorno(reg))
         return { ...base, klasse: "manuell", manuellGrund: "storno_konflikt", reg, betrag: null, doppeltMit };
-      return { ...base, klasse: "zugeordnet", reg, betrag: reg ? reg.eingNetto : null,
-        imRegister: !!reg, doppeltMit };
+      // n°279 : pas de ligne au registre ? la recette a pu etre SAISIE A LA
+      // MAIN. Meme autorite que la carte et le Postfach — jamais un troisieme
+      // filtre recopie. `null` reste `null` si personne n'a rien saisi : on
+      // n'invente pas un montant pour faire joli.
+      const manu = reg ? [] : manuelleRechnungenFuer(fin, { title: o.title, anrs: o.anrs })
+        .filter((r) => clean(r.nr) === o.rechnr);
+      const manuBetrag = manu.length
+        ? manu.reduce((s, r) => s + (+r.betrag || 0), 0) : null;
+      return { ...base, klasse: "zugeordnet", reg,
+        betrag: reg ? reg.eingNetto : manuBetrag,
+        imRegister: !!reg, manuellErfasst: !reg && manu.length > 0, doppeltMit };
     }
 
     // 1b) Vorschlag explicitement REFUSÉ par le LN-Manager (Wortlaut : « le

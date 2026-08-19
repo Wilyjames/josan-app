@@ -7208,8 +7208,10 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
   //      a marquer. Sur la periode que la carte propose elle-meme (le seul jour
   //      d'Einsatz), il n'en trouve aucun — 500,00 EUR poses le 19.08 sur
   //      P-TEST17-STORNO, Verlauf inchange a 500 entrees / 32 aujourd'hui.
-  //      Elargie a la semaine, la MEME saisie a ecrit sa ligne. (La cause de ce
-  //      silence est un defaut a part : voir n°279.)
+  //      Elargie a la semaine, la MEME saisie a ecrit sa ligne. (Cette cause-la
+  //      — `revDate` rendait minuit UTC contre une Schicht nee minuit LOCALE —
+  //      est traitee DANS le n°278 : `lib/geld.js#kaestenFuerZeitraum` borne
+  //      par `tagStart`/`tagEnde`, et le banc n278 l'execute.)
   //
   //  La lecon est la meme qu'au n°93 et au n°273, un cran plus loin : le
   //  journal ne doit pas dependre d'un EFFET DE BORD reussi. C'est l'ACTE qui

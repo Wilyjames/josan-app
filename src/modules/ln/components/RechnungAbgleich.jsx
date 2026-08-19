@@ -370,8 +370,17 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast }) {
           <div key={e.key} className="drow">
             <span className="b w150">{e.title}</span>
             <span className="wchip green" style={{ fontFamily: "var(--jf-mono)" }}>{tt("Nr.")} {e.rechnr}</span>
-            <span className="grow fns">{e.imRegister ? `${eur(e.betrag)} · ${tt("im Register")}` : tt("nicht im Register")}
-              {e.bestaetigt && e.zrec ? ` · ${e.zrec.manuell ? tt("manuell") : tt("bestätigt")} · ${e.zrec.von}` : ""}</span>
+            {/* n°279 : l'euro s'affiche AUSSI quand la recette a été saisie à la
+                main — et l'écart reste nommé. Deux écrans montraient 250,00 €,
+                celui-ci montrait un numéro et rien d'autre. */}
+            <span className="grow fns">{e.betrag != null ? `${eur(e.betrag)} · ` : ""}
+              {e.imRegister ? tt("im Register")
+                : e.manuellErfasst ? `${tt("manuell erfasst")} · ${tt("nicht im Register")}`
+                  : tt("nicht im Register")}
+              {e.bestaetigt && e.zrec
+                ? (e.manuellErfasst ? ` · ${e.zrec.von}`
+                  : ` · ${e.zrec.manuell ? tt("manuell") : tt("bestätigt")} · ${e.zrec.von}`)
+                : ""}</span>
             {/* n°274 : le montant ci-dessus est celui de la FACTURE, pas la part de
                 ce chantier. Tant que deux chantiers la portent, le dire. */}
             {(e.doppeltMit || []).length > 0 &&

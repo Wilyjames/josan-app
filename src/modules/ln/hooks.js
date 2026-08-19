@@ -130,6 +130,11 @@ export function useLnManagement(data, week, wi, opts = {}) {
   const tbZuordnungQ = useQuery({ queryKey: TANKBELEG_ZUORDNUNG_QK, queryFn: () => lnManagementRepository.tankbelegZuordnungList() });
   // Réclamations de LN en cours (Wortlaut 24.07 : une Anfrage, pas un message).
   const anfragenQ = useQuery({ queryKey: LNANFRAGE_QK, queryFn: () => lnAnfrageRepository.list() });
+  // n°279 : les recettes SAISIES A LA MAIN (state:finanzen). MÊME queryKey que
+  // le Baustellen-Postfach — un seul cache, donc les deux écrans ne peuvent pas
+  // diverger, et l'invalidation de `["fin"]` après une saisie les rafraîchit
+  // tous les deux.
+  const finQ = useQuery({ queryKey: ["fin", "raw"], queryFn: () => sGet("state:finanzen", null) });
 
   const liste = useMemo(() => lnManagementListe(week, lnState, sd),
     [week, lnState, sd]);
@@ -142,8 +147,10 @@ export function useLnManagement(data, week, wi, opts = {}) {
     [fuelreqQ.data, sd, tbZuordnungQ.data]);
   // n°274 : `data` en 4ᵉ argument — la double affectation d'une facture se voit
   // sur TOUTES les semaines, pas seulement celle affichée.
-  const abgleich = useMemo(() => rechnungAbgleich(week, rechnreg, zuordnungQ.data || {}, data),
-    [week, rechnreg, zuordnungQ.data, data]);
+  // n°279 : `fin` en 5ᵉ argument — le montant d'une recette manuelle est lu
+  // par la MÊME autorité que la carte et le Postfach.
+  const abgleich = useMemo(() => rechnungAbgleich(week, rechnreg, zuordnungQ.data || {}, data, finQ.data),
+    [week, rechnreg, zuordnungQ.data, data, finQ.data]);
 
   // Refs pour garder des callbacks stables malgré le flux de props legacy.
   const ref = useRef({});
