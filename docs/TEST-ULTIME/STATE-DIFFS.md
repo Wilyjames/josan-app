@@ -2603,3 +2603,54 @@ et aucun article réellement sous son seuil n'a perdu le sien.
 sur `T12-C` : ses 8 avis de remise (non signés, d'avant le correctif) sont
 INTACTS. C'est la loi du balayage tenue à la lettre : un avis qu'on ne sait pas
 rattacher ne tombe que si son destinataire n'a plus AUCUNE obligation.
+
+---
+
+## n°268 — LE DIFF DE FERMETURE (19.08 07:26–07:31, chunk `index-rX2WSb4-.js`)
+
+Le diff ci-dessus était mesuré au KV. Celui-ci est mesuré **à l'écran**, et il
+porte sur ce que le tick précédent n'avait pas pu lire.
+
+```
+BEFORE (repère du 19.08 04:36 / 02:14, chunk index-BnEeSyBk.js)
+  cloche T14-MA-C            badge 6 · ZU ERLEDIGEN 6
+                             = 2× Material übernommen + 3× Neue Schicht + 1× NICHT durchgeführt
+  cloche Alex Nguefack       (non relevée à cette date ; KV = 8 avis)
+  cloche Materialwirtschaft  (non relevée ; Disposition portait 2× Mindestbestand unterschritten)
+  cloche Disposition         badge 77 · ZU ERLEDIGEN 40 · 2× Mindestbestand unterschritten
+
+ACTION  aucune. Lecture seule : ouverture des cloches, filtre `Alle`, dépliage
+        des groupes. Le seul changement d'état est le DÉPLOIEMENT du n°268,
+        déjà fait au tick précédent.
+
+AFTER (19.08 07:26-07:31, chunk index-rX2WSb4-.js)
+  cloche T14-MA-C            badge 4 · ZU ERLEDIGEN 4 · Material übernommen 0
+  cloche Alex Nguefack       badge 12 = 8× Material übernommen + 4× INFOS
+  cloche Materialwirtschaft  badge 9  = ZU ERLEDIGEN 8 + INFOS 1 · Mindestbestand 0
+  cloche Disposition         badge 75 · ZU ERLEDIGEN 38 · Mindestbestand 0
+
+EXPECTED_CHANGES
+  T14-MA-C     −2  (ses deux Material übernommen, ses deux Ausgaben stornierten)
+  Disposition  −2  (les deux avis de seuil, 2e occurrence du motif)
+  Alex          0  (il porte encore 6 pièces : RIEN ne doit partir)
+
+UNEXPECTED_CHANGES
+  aucun. Les 4 survivants de T14-MA-C sont les 4 non-matériels du relevé
+  d'origine, ligne pour ligne. Les 4× `Material geplant` sont TOUJOURS là,
+  aux deux cloches qui les reçoivent — 3e occurrence laissée exprès.
+  `Material-Rückgabe fällig` = 0 partout : le n°266 n'a pas régressé.
+```
+
+**ÉCRITURES DU TICK — une seule, et elle n'est pas métier.** Sur 480 requêtes
+`/rest/v1/app_state`, un unique verbe d'écriture :
+`[PATCH] key=eq.state:dispoprofiles&version=eq.2922 => [200]`. C'est l'effet de
+`legacy/App.jsx` l. 1272-1275, qui enregistre le `drole` courant du compte
+connecté — la conséquence mécanique de `🔀 Profil wechseln ▸ Materialwirtschaft`,
+puis du retour à `Administrator`. **`state:notifv2`, `state:material`,
+`state:fuelreq` : aucun `PATCH`, aucun `POST`, aucun `DELETE`.** Le sol est rendu
+(profil `Administrator`), aucun objet `P-*` n'a été créé.
+
+**LEÇON DE MESURE, à garder** : le panneau de notifications s'ouvre par défaut
+sur le filtre **`Woche`**, pas `Alle`. Ici les deux rendaient le même compte —
+mais lire `4` sous `Woche` et l'écrire comme un total aurait été un PASS obtenu
+par accident. Le filtre est vérifié à `aria-selected`, jamais à l'œil.

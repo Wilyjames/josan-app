@@ -76,7 +76,12 @@ nommés sont corrigés/re-mesurés, les réserves sont écrites avec leur motif.
 | 52 | **CLOS** (PASS-JOUÉ) | n237 ✔ | un Abzug refusé n'arrivait jamais jusqu'à l'homme dont on parlait de couper le salaire |
 | 53 | **CLOS** (PASS-JOUÉ sur les 5 clauses) — les trois défauts nommés par la clause du verrou et par ses RETESTs sont corrigés, déployés et re-mesurés | n238 ✔, n239 ✔, n240 ✔, n241 ✔ | le verrou tient aux cinq portes ; la photo du mois retient enfin le versé ; et deux portes d'export ne partagent plus un nom |
 | 54 | **CLOS** (PASS-JOUÉ, **zéro défaut**) — cycle complet joué de bout en bout : dépôt → contrôle → arbitrage → approbation **et** refus motivé → paiement ; chaque notification, chaque trace et le compte du Mitarbeiter mesurés aux deux bouts | *aucun* | l'arbitrage garde **les deux** montants (proposé 8,62 € / libéré 7,00 €) et porte l'écart **et son motif** jusqu'à l'homme ; une question de lignage reste ouverte (voir DATA-LINEAGE) — non un défaut |
-| 55..100 | *non entamés* | | |
+| 55 | **CLOS** (PASS-JOUÉ) ⟵ *ligne écrite le 19.08 depuis le corps l. 14445* | n242 ✔ | — |
+| 56 | **CLOS** (PASS-JOUÉ, 4 clauses rendues) ⟵ *ligne écrite le 19.08 depuis le corps l. 14686* | n243 ✔ | clause ③ (réserve inscrite au corps) |
+| 57 | **CLOS** (PASS-JOUÉ) ⟵ *ligne écrite le 19.08 depuis le corps l. 15308* | n246 ✔ | la question de lignage du TEST 54 y est TRANCHÉE |
+| 58 | **CLOS** (PASS-JOUÉ) ⟵ *ligne écrite le 19.08 depuis le corps l. 15762* | n248 ✔ | la limite mensuelle et son avertissement : prouvés au banc KETTE, **injouables à l'écran** (le compte a consommé son droit du mois) — condition de sortie écrite |
+| 59 | **CLOS** (PASS-JOUÉ, verdict au corps l. 17269) ⟵ *ligne écrite le 19.08* | n257 ✔ | **4 réserves écrites** : `défectueux` prouvé par le vide *(levée depuis, RETEST P3 n°263)* ; « par Mitarbeiter » à un seul porteur *(levée depuis, n°264)* ; volet Material du Postfach non vu rempli *(levée depuis, n°259)* ; `materialPlanStatus` compte une Übergabe FEHLGESCHLAGEN comme en attente |
+| 60..100 | *non entamés* | **⚠ TEST 60 n'a AUCUN corps** alors que quatre défauts (n258..n261) ont été nommés sur son terrain par des RETESTs — il n'est **ni clos ni sautable** : c'est le prochain arrêt du curseur en mode TESTS, et son corps devra être écrit quand il sera joué | |
 
 **CE QUE CETTE TABLE A TROUVÉ.** La campagne se croyait au TEST 43. Elle est en
 réalité au **TEST 15** : deux TESTs ont été dépassés sans que leur dernière
@@ -101,6 +106,20 @@ clause soit jouée, et rien dans le ledger ne les rappelait à personne.
 était fausse dès son écriture — le TEST 43 avait été clos au commit `3435265`,
 AVANT que cette table soit posée. La table héritait de la même cécité qu'elle
 dénonçait. Ligne 43 ajoutée ; le curseur passe donc au **TEST 44**.
+
+**TROISIÈME MENSONGE DE LA TABLE — RÉPARÉ LE 19.08.** La ligne « 55..100 non
+entamés » avalait **cinq TESTs joués et clos** : 55 (n°242), 56 (n°243),
+57 (n°246), 58 (n°248), 59 (n°257) — chacun avec son corps, ses chiffres, sa
+chaîne lint/vitest/deploy et sa re-mesure, et pour 59 le mot `VERDICT :
+PASS-JOUE` écrit noir sur blanc (l. 17269). La cécité était **exactement celle
+de 2017.08** : un verdict vit dans le corps, personne ne le remonte en tête, et
+le curseur d'un worker frais lit une table qui dit le contraire. Le contrat v6
+en a fait une loi (§6b) ; cette réparation en est la première application.
+**Ce que la réparation ne déguise pas** : le **TEST 60 n'a aucun corps** dans ce
+ledger, alors que quatre défauts (n°258, n°259, n°260, n°261) ont été nommés et
+corrigés **sur son terrain** par des RETESTs. Des correctifs sur le terrain d'un
+TEST ne sont pas le TEST : il reste **le prochain arrêt** du curseur dès que la
+file RETEST sera vide, et son corps sera écrit à ce moment-là.
 
 Les **sept backfills** ne sont pas des verdicts inventés : chacun s'appuie sur
 un corps de section déjà joué en production, avec ses chiffres, sa chaîne
@@ -18332,3 +18351,112 @@ d'**Alex Nguefack** comme témoin visuel, la cloche **Materialwirtschaft**
 (`dispo:material`), et le balayage **console `error` = 0 / `/rest/v1` sans
 4xx-5xx**. Tant que ces quatre-là ne sont pas lus, la ligne reste `OPEN` et
 aucune ligne de PASS-REGISTRY n'est écrite.
+
+---
+
+## ⑩ LES QUATRE MESURES MANQUANTES — LUES LE 19.08 07:26–07:31 · **LA LIGNE `P2` l.96 SE FERME**
+
+Serveur de navigateur relancé par le superviseur (drapeau `BROWSER-WEDGED`
+effacé) ; onglet retrouvé sur `about:blank`, session **retrouvée sur disque, sans
+aucun re-login**. Chunk **`index-rX2WSb4-.js`** lu au `script[src]` **AVANT le
+premier geste** et **re-lu après le dernier** — le même bundle d'un bout à
+l'autre, celui du correctif `n°268`.
+
+**① LA CLOCHE DE `T14-MA-C` — 6 → 4, et les deux qui partent sont les bons.**
+Filtre `Alle` **vérifié à `aria-selected="true"`** (piège évité : le panneau
+s'ouvre sur `Woche`, qui aurait montré les mêmes 4 pour une raison qui n'est pas
+celle-là), **zéro groupe replié** (`einzeln zeigen` = 0 occurrence). Badge lu à
+l'attribut : `aria-label="Benachrichtigungen (4)"`, `ZU ERLEDIGEN` **4**. Les
+quatre, un par un :
+
+```
+Neue Schicht zugewiesen          T18-BAU-KRANK — bitte bestätigen.            2 Tg.
+Neue Schicht zugewiesen          T18-BAU-NACH-KRANK — bitte bestätigen.       5 Tg.
+Schicht als NICHT durchgeführt   Deine Schicht (06.08.26) · T14-BAU-PRAESENZ  5 Tg.
+Neue Schicht zugewiesen          T14-BAU-PRAESENZ — bitte bestätigen.         5 Tg.
+```
+
+**`Material übernommen` = 0 occurrence · `Rückgabe im Blick behalten` = 0.**
+Repère durable (19.08 04:36, chunk `index-BnEeSyBk.js`, tick du `n°266`) : badge
+**6** = `2× Material übernommen` + `3× Neue Schicht zugewiesen` + `1× Schicht als
+NICHT durchgeführt erfasst`. **Delta −2**, et les quatre survivants sont les
+quatre non-matériels du relevé d'alors, **ligne pour ligne**. C'est le second
+homme du cas primaire : le `n°268` tient chez les deux.
+
+**② LE TÉMOIN, VU DE SES PROPRES YEUX — ALEX NGUEFACK GARDE SES HUIT AVIS.**
+`MITARBEITER-ANSICHT ▸ Alex Nguefack`, filtre `Alle` (`aria-selected="true"`),
+groupe **déplié** par `einzeln zeigen`. Badge `Benachrichtigungen (12)` ·
+`ZU ERLEDIGEN` **8**. Les huit `Material übernommen`, lus un par un :
+
+```
+P-TEST40-Kegel ·  1 Stück · T12-C — bitte Rückgabe im Blick behalten.   5 Std.
+P-TEST40-Kegel ·  1 Stück · T12-C — …                                    9 Std.
+P-TEST40-Kegel ·  1 Stück · T12-C — …                                    9 Std.
+P-TEST40-Kegel ·  2 Stück · T12-C — …                                    4 Tg.
+P-TEST40-Kegel · 10 Stück · T12-C — …                                    4 Tg.
+P-TEST40-Kegel ·  2 Stück · T12-C — …                                    4 Tg.
+P-TEST40-Kegel ·  2 Stück · T12-C — …                                    4 Tg.
+P-TEST40-Kegel ·  4 Stück · T12-C — …                                    4 Tg.
+```
+
+plus `INFOS` = **4× `Material-Rückgabe akzeptiert`** (les contre-épreuves du
+`n°263`). **8 + 4 = 12 = le badge** — l'arithmétique tombe juste, aucun message
+n'est caché derrière un pli. Le KV du tick précédent disait « les 8 d'Alex
+restent » ; **l'écran le dit maintenant aussi**. Il porte encore 6
+`P-TEST40-Kegel` sur `T12-C` : le ménage retire l'obsolète, **il ne balaie pas la
+famille**.
+
+**③ LA CLOCHE `Materialwirtschaft` (`dispo:material`) — PLUS UN SEUL AVIS DE
+SEUIL.** Profil ouvert par `🔀 Profil wechseln ▸ 📦 Materialwirtschaft`, filtre
+`Alle` (`aria-selected="true"`), groupe déplié. Badge
+`Benachrichtigungen (9)` = `ZU ERLEDIGEN` **8** + `INFOS` **1**.
+**`Mindestbestand unterschritten` = 0 occurrence · `nachbestellen` = 0.** Les
+huit, un par un : `3× Material-Übergabe abgelehnt`, **`4× Material geplant`**
+(3× `P-TEST13-BAU` + 1× `P-TEST17-STORNO`), `1× Material-Übergabe nur teilweise
+angenommen` ; `INFOS` : `1× Material-Uebergabe bestaetigt`. Les quatre `Material
+geplant` **doivent** être là : c'est la 3ᵉ occurrence du motif, laissée exprès
+(ligne `P2` de la file) — leur présence prouve que le balayage a pris ce qu'il
+savait lire et **rien de plus**. Les `Übergabe abgelehnt / teilweise /
+bestaetigt` restent aussi : ils énoncent un FAIT, pas une obligation — hors
+famille, comme décidé.
+
+**④ CONSOLE ET RÉSEAU.** `browser_console_messages` niveau `error`, **toute la
+session** : **0 erreur** (1 message en tout, aucun de niveau `error`).
+Réseau : **480 requêtes `/rest/v1/app_state`, toutes `[200]`** ; contre-mesure
+indépendante par le Resource Timing de la page : **187 entrées `/rest/v1/`,
+`responseStatus 200` pour toutes**, et **250 ressources au total, zéro ≥ 400**.
+
+**⑤ BONUS — LA QUATRIÈME CLOCHE, celle de la Disposition, referme
+l'arithmétique du seuil.** Non demandée par la file, lue au retour sur
+`Administrator` : badge **77 → 75**, `ZU ERLEDIGEN` **40 → 38** (repère : ligne
+`P2` l.98 du 19.08 02:14, chunk `index-BnEeSyBk.js`), filtre `Alle`, **groupe
+déplié**. `Mindestbestand unterschritten` **2 → 0** · `nachbestellen` 0 ·
+`Material-Rückgabe fällig` **0** (le `n°266` tient toujours) · `Material geplant`
+**4** (cohérent avec ③, à l'unité près, sur une AUTRE surface). Le **−2** des
+deux niveaux est **exactement** les deux avis de seuil : la 2ᵉ occurrence du
+motif est close sur une surface indépendante de celle qui l'a nommée.
+
+**⑥ LA SEULE ÉCRITURE DU TICK, NOMMÉE.** Sur 480 requêtes, **un seul verbe
+d'écriture** : `[PATCH] app_state?key=eq.state:dispoprofiles&version=eq.2922 =>
+[200]`. Ce n'est pas une écriture métier : `legacy/App.jsx` l. 1272-1275 est un
+effet qui enregistre le `drole` courant du compte connecté — c'est la
+conséquence mécanique de mon propre `Profil wechseln`. **Zéro écriture** sur
+`state:notifv2`, `state:material`, `state:fuelreq` ou quoi que ce soit d'autre :
+aucun `POST`, aucun `DELETE`, aucun autre `PATCH` de tout le tick.
+
+**⑦ SOL RENDU** : profil ramené à `Administrator`, l'état d'entrée du tick.
+Aucun objet `P-*` créé, aucun semis, aucun geste métier joué.
+
+**VERDICT : `PASS-JOUE` — LA LIGNE `P2` l.96 EST `CLOSED`.** Le `n°268` est
+prouvé sur **quatre cloches** (T14-MA-B au tick précédent, T14-MA-C, Alex
+Nguefack en témoin, Materialwirtschaft) plus la Disposition en prime, avec la
+contre-épreuve de famille lue à l'écran et l'arithmétique de chaque badge
+recomptée message par message.
+
+**CE QUI N'EST PAS PROUVÉ À L'ÉCRAN, dit sans détour** : la garde STRICTE du
+préfixe (un `material_ausgegeben` portant un id NON déterministe — d'avant le
+correctif — doit survivre tant que son destinataire porte encore quelque chose)
+est prouvée **par les 8 avis d'Alex**, qui sont précisément de cette espèce ;
+mais le cas symétrique — un id non déterministe chez un homme qui ne porte plus
+rien — a **disparu du produit** avec le correctif, et aucun écran ne peut plus
+le fabriquer. Il reste tenu par le banc `n268` (étage UNIT, la règle de sortie).

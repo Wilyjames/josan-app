@@ -762,3 +762,30 @@ et la sentinelle (`MaterialWaechter`). Deux fabriques d'id auraient divergé, et
 la divergence est exactement ce qui laisse un avis survivre à son fait. Idem
 pour le seuil : `artikelStand().imLager`, l'autorité que le producteur lisait
 déjà, décide maintenant aussi de la survie.
+
+### 19.08 07:31 — STATUS : la vérification à l'écran, sur les cinq cloches
+
+L'entrée ci-dessus a été écrite avec le KV pour témoin. **Elle est maintenant
+tenue à l'écran, cloche par cloche**, sur le chunk `index-rX2WSb4-.js` :
+
+| destinataire | badge | avis « Material übernommen » | ce que dit le magasin |
+|---|---|---|---|
+| `T14-MA-B` | **12 → 10** | groupe disparu | ne porte plus rien |
+| `T14-MA-C` | **6 → 4** | **0** occurrence | `NOCH BEI MIR (0)` |
+| **`Alex Nguefack`** | **12** (8 + 4 INFOS) | **8, lus un par un** | porte **6** `P-TEST40-Kegel` sur `T12-C` |
+| `Materialwirtschaft` | **9** | — · `Mindestbestand unterschritten` **0** | `VERFÜGBAR 5 ≥ 3` et `4 ≥ 3` |
+| Disposition | **77 → 75** | — · seuils **2 → 0** | idem |
+
+**STATUS est tenu dans les DEUX sens, et c'est le point** : un objet ne peut pas
+être « rendu » au magasin et « encore à rendre » dans la cloche (les quatre
+premiers) — **mais il ne peut pas non plus être « encore porté » au magasin et
+muet dans la cloche** (le cinquième). Un balayage qui n'aurait prouvé que le
+premier sens serait indiscernable d'un balayage qui efface tout : le témoin
+d'Alex est ce qui sépare « la règle a jugé » de « le ménage a passé ».
+
+**MATERIAL — re-vérifié non touché** : `state:material` **v98** au boot comme à
+la fin du tick de fermeture ; `GESAMT 5` / `GESAMT 10` inchangés.
+**MONEY · TIME · IDENTITY — non touchés** : le tick de fermeture est en lecture
+seule, **une seule écriture** au total (`state:dispoprofiles`, le `drole` courant
+du compte — conséquence du changement de profil, aucun fait métier).
+
