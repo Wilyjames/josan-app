@@ -19270,3 +19270,178 @@ qu'aucun euro dû ne part avec. **TIME** — les 8 h quittent aussi l'AZK-Ist, c
 le Wortlaut exige explicitement (« aucune heure ») ; à re-lire à l'écran.
 **SINGLE_SOURCE** — le férié garde UN seul écrivain, le pont ; ce qui change est
 ce qu'il a le droit d'écrire.
+
+---
+
+## RETEST `P0` l.7 — RECHNUNG ↔ BAUSTELLE (Wortlaut 155) · **DÉFAUT `n°273`**
+
+*(19.08.2026 · mode RETEST · chunk de preuve `index-C2rmGkpH.js`)*
+
+**⓪ CE QUE LA LIGNE AFFIRMAIT — ET QUI ÉTAIT FAUX.** La file de RETEST ouvrait
+sur un constat tiré d'une **lecture de code**, jamais joué : « `geld.js` ne lit
+JAMAIS le sidecar `state:rechnungzuordnung` → une affectation humaine faite au
+Postfach ou au LN ne déplace **AUCUN euro** de recette dans la Statistique ».
+La recherche croisée était exacte ; la **conclusion**, non. Le canal partagé
+n'est pas le sidecar : c'est **`week.blocks[bi].rechnr`**, que les TROIS portes
+écrivent et que `geld.js#rnOf` lit en **règle ①** — commentée dans la source
+« maßgebliche, explizite Zuordnung → greift IMMER ». Le sidecar, lui, est
+l'**audit** (qui/quand), pas l'argent. C'est la loi de la campagne qui a tranché
+— *un banc n'est pas un navigateur*, et une lecture de code encore moins.
+
+**① LA MESURE D'OUVERTURE, À L'ÉCRAN** (Administrator, session reprise sur
+disque, KW 34). *Statistik ▸ Rentabilität je Baustelle* : **13 chantiers, Erlös
+`0,00 €` partout**, Summe Erlös `0,00 €` pour `20 308,36 €` de coûts.
+*Statistik ▸ Kosten & Erlöse · AUGUST 2026* : **2 Baustellen**, `0` mit Erlös,
+**Erlös der Periode `0,00 €`** — `P-TEST17-STORNO` (Do 20.08, 15,0 h)
+« NOCH OHNE ERLÖS · ⬆ 88,00 € · **VERLUST −88,00 €** », `P-TEST48-ZUSCHLAG`
+(So 23.08, 7,5 h) `0,00 €`. Registre : **362 lignes**, dont quatre avec un
+montant encaissé. Choix : **`RK-2026-3`**, `eingNetto` **337,80 €**, A613758,
+DB Infra Go — et sa colonne « Baustelle » dit **« Mainz-Bischofsheim »**, pas
+notre chantier. Seule une affectation humaine peut donc faire le lien : le cas
+est *exactement* celui que le Wortlaut veut faire primer.
+
+**② A → B — LA PLACE ① DÉPLACE L'ARGENT.** `RK-2026-3` saisie dans
+« 1 · Automatisch : Rechnungs-Nr. (Kasten) » de `P-TEST17-STORNO` :
+**`0` → `1` mit Erlös**, **Erlös der Periode `0,00 €` → `337,80 €`**, la carte
+passe de « VERLUST −88,00 € » à **« ⬇ 337,80 € · GEWINN 249,80 € »**, le jour
+Do 20.08 porte `337,80 €`, et la case affiche
+« ✓ IM REGISTER: 337,80 € EINGEGANGEN · BEZ. ». Témoin `P-TEST48-ZUSCHLAG` :
+**immobile**.
+
+**③ ET ELLE ARRIVE AUX DEUX AUTRES PLACES.** *Baustellen-Postfach*, même
+chantier : chip **`🧾 RK-2026-3`**, section RECHNUNG
+« RK-2026-3 · A613758 · DB Infra Go · **414,42 €** · BEZ. », RE ✓ posé sur
+Do 20.08. *LN-Management ▸ Rechnungen* : **`1/5 ZUGEORDNET`**,
+« **P-TEST17-STORNO · NR. RK-2026-3 · 338 € · im Register · RE ✓** ».
+**Le constat ⓪ est réfuté par l'écran.**
+
+**④ B → A → B, PAR L'AUTRE BOUT.** « **✕ aufheben** » cliqué **au module LN** :
+`0/5 zugeordnet`, le chantier retombe dans « OHNE RECHNUNG » — et la
+**Statistik** repasse à **`0` mit Erlös / `0,00 €` / VERLUST −88,00 €**. Puis
+`RK-2026-3` ré-attribuée **depuis le LN** (mode « Manuell (eine Baustelle) ») :
+la Statistik remonte à **`337,80 €` / GEWINN 249,80 €**. **Les deux sens
+marchent. L'argent EST synchrone aux trois endroits.**
+
+**⑤ CE QUI NE L'ÉTAIT PAS — ET C'EST LE DÉFAUT.** La **même** affectation, selon
+la porte, n'arrive pas avec la même chose :
+
+| affectation faite depuis | ① Statistik Erlös | ② Postfach, ligne 🧾 | ③ LN, ligne ZUGEORDNET |
+|---|---|---|---|
+| ① Statistik (Kasten) | `337,80 €` ✅ | `… · BEZ.` — **aucune provenance** | `338 € · im Register` — **aucune provenance** |
+| ③ LN (manuell) | `337,80 €` ✅ | `… · BEZ. · Administrator · 19.08.26` | `338 € · im Register · manuell · Administrator` |
+
+**⑥ LA PREUVE DÉCISIVE — LE JOURNAL.** *LN ▸ Verlauf « wer hat was getan »*,
+**15 entrées**. Les deux gestes faits **au module LN** y sont, horodatés :
+« Rechnungs-Zuordnung aufgehoben · P-TEST17-STORNO · **11:01:31** » et
+« Rechnung manuell zugeordnet · P-TEST17-STORNO · **11:02:25** ». Le geste ②,
+fait **à la Statistik vers 10:59** et qui a fait entrer **337,80 €** sur un
+chantier, **n'existe nulle part** : aucune ligne entre `00:55:40` et `11:01:31`.
+Puis le **retrait** fait à la Statistik vers 11:04, qui **retire** ces mêmes
+337,80 € : le compteur reste **figé à 15**. Deux mouvements d'argent, zéro trace.
+
+**⑦ ET LE MENSONGE QUI EN DÉCOULE.** Le sidecar est indexé par **KASTEN**
+(`wtag|bi`), jamais par numéro. Une trace que personne ne nettoie se recolle donc
+à la facture suivante. Mesuré : `RK-2026-2` posée à la Statistik →
+**`⬇ 2 035,55 €`, GEWINN 1 947,55 €** — et le Postfach affiche
+« **🧾 RK-2026-2 · A626524 · DB Fahrwegdienste · 2 497,22 € · BEZ. ·
+Administrator · 19.08.26** », alors qu'**Administrator n'a jamais touché
+RK-2026-2** : c'était la trace de `RK-2026-3`, retirée trois minutes plus tôt.
+Un auteur signait l'acte d'un autre, sur un montant six fois plus grand.
+
+**⑧ LE DÉFAUT — `n°273`, FAMILLE (ii).** Deux moitiés, une racine :
+**(a)** `legacy/App.jsx` — les **deux** portes du module Statistique
+(`setKasten`, le champ « Rechnungs-Nr. (Kasten) », et `propagateNr`, la voie
+« 2 · Manuell ») écrivaient `blocks[bi].rechnr` **sans** `rechnungRepository`
+ni `logEreignis` — une valeur que personne n'écrit ;
+**(b)** `BaustellenPostfach.jsx` — la provenance se lisait par clé de Kasten
+**sans jamais comparer `rec.nr`** au numéro affiché — une valeur (`rec.nr`) que
+personne ne lit.
+C'est la structure du **`n°93`**, un cran plus loin : « deux portes pour le même
+acte, une seule referme la boucle ». Le `n°93` avait rendu le drapeau **RE** ;
+il restait le **journal**.
+
+**⑨ LE CORRECTIF.** `legacy/App.jsx` : un seul `auditZuordnung(ziele, nr)` au
+niveau de `FinanzenView` — `bestaetigen({manuell:true})` quand un numéro est
+posé, `aufheben` quand il est retiré, `akteur = verlaufAkteur()?.name` ; appelé
+par `setKasten` **et** par `propagateNr`. `propagateNr` choisit désormais ses
+cibles **avant** la mutation, sur `data.weeks` (leçon « un geste par appel » :
+compter depuis l'intérieur d'un updater React, c'est lire un état qui n'est pas
+encore le sien) ; son comportement métier est inchangé — seul un Kasten
+**encore vide** reçoit le numéro. `lib/herkunft.js` : nouvelle surface exportée
+**`herkunftFuerRechnung(rec, nr)`** — trace absente → rien ; même numéro → la
+provenance ; **numéro différent → texte vide + le numéro dont la trace parle**,
+que le Postfach affiche en `⚠ Protokoll nennt eine andere Rechnung: …` ; trace
+ancienne **sans** numéro → affichée telle quelle, on ne l'accuse pas de diverger.
+Deux phrases neuves, **six langues**, posées dans `i18n.auto.js` (le banc de
+couverture les y exige).
+
+**⑩ LE BANC — DEUX ÉTAGES, VRAIS VOISINS.**
+`src/__tests__/n273-die-dritte-tuer-fuehrte-kein-buch.test.js` : **UNIT 6**
+(la règle propre de `herkunftFuerRechnung`, y compris les espaces et le cas
+ancien) + **KETTE 6** dans les deux directions — *amont → module* :
+`lib/geld.js#buildGeld` transforme le `rechnr` du Kasten en **337,80 €** puis
+**2 035,55 €** puis **0**, et rend la facture à `unmatched` quand on retire ;
+*module → aval* : `modules/ln/rechnungRepository` → `lib/herkunft` (l'écran du
+Postfach) et → `modules/ln/rechnung#rechnungAbgleich` (la ligne du LN, `klasse`
+`zugeordnet`, `betrag` **337,80 €** — **le même euro que la Statistik**,
+invariant SINGLE_SOURCE écrit en assertion). **ROUGE-AVANT MESURÉ** : l'ancienne
+règle restaurée le temps d'une course fait tomber ③ et ⑫ avec
+`expected 'Administrator · 19.08.26' to be ''` — le mensonge de l'écran,
+reproduit au banc. Suite complète **8180/8180**, `eslint` **0**, build vert.
+
+**⑩bis UN BANC EXISTANT RÉPARÉ, PAS CONTOURNÉ.**
+`kasten-rechnungsnr-refus.test.js` (`n°82`) découpait la source de `setKasten`
+sur **400 octets en dur** : ajouter deux lignes de commentaire *dans* la
+fonction poussait `return true` hors de la fenêtre et rendait le banc rouge
+**sans que la règle ait bougé**. Une fenêtre en octets mesure la mise en page,
+pas le comportement. Elle se borne désormais à la **fin de la fonction**. Les
+trois assertions du `n°82` sont intactes.
+
+**⑪ LA RE-MESURE, SUR LE CHUNK NEUF `index-C2rmGkpH.js`** (vérifié chargé) —
+trois gestes, tous faits **à la porte Statistik** :
+
+* pose de `RK-2026-3` → Erlös **`337,80 €`**, GEWINN **249,80 €** (identique au
+  SOLL : le correctif ne devait déplacer **aucun** euro) ;
+  **Verlauf `16` → `17`**, entrée neuve « **Rechnung manuell zugeordnet ·
+  P-TEST17-STORNO** · wilfried_r@yahoo.fr · **11:25:10** » ;
+  LN : « 338 € · im Register · **manuell · wilfried_r@yahoo.fr** » ;
+  Postfach : « 🧾 RK-2026-3 … BEZ. · **wilfried_r@yahoo.fr · 19.08.26** » ;
+* remplacement par `RK-2026-2` → Postfach
+  « 🧾 **RK-2026-2** … · wilfried_r@yahoo.fr · 19.08.26 » **et aucun chip `⚠`** :
+  l'absence de l'alerte **est** la mesure — si la trace était restée sur
+  `RK-2026-3`, le garde-fou l'aurait nommée. **Verlauf `17` → `18`** (11:26:22) ;
+* retrait → Erlös **`0,00 €`**, carte « NOCH OHNE ERLÖS · VERLUST −88,00 € »,
+  Postfach « **Noch keine Rechnung zugeordnet.** » (sidecar nettoyé, plus
+  d'orphelin possible), **Verlauf `18` → `19`** avec « **Rechnungs-Zuordnung
+  aufgehoben** · 11:27:09 ».
+
+**Trois gestes, trois lignes de journal.** Avant : trois gestes, **zéro**.
+Témoin `P-TEST48-ZUSCHLAG` **immobile à `0,00 €`** du début à la fin. **État A
+restauré** à l'identique. **Console : 0 erreur.** Réseau : **1 136 requêtes
+`/rest/v1/`, toutes `200`** — aucun 4xx/5xx.
+
+**⑫ CE QUI N'EST PAS PROUVÉ, ÉCRIT TEL QUEL.**
+1. Le chip **`⚠ Protokoll nennt eine andere Rechnung`** n'est **pas** reproductible
+   à l'écran **par construction** : la source qui fabriquait l'orphelin est
+   réparée. Il est le **second rideau** — prouvé aux deux étages du banc (③, ⑫),
+   pas à l'écran. Sa condition de sortie : un sidecar écrit par une version
+   antérieure, ou une future porte qui oublierait de nettoyer.
+2. **Un quatrième champ écrit `rechnr` sans trace** : `App.jsx` l. 3120, la case
+   du **Wochenplan**. **DÉCISION — je ne l'ai pas tracé. MOTIF** : le Wortlaut 155
+   nomme trois endroits d'affectation **métier** ; cette case est celle où
+   l'**import Excel** dépose sa proposition (`lib/excel.js` l. 50 y écrit
+   directement), et la tracer ferait passer chaque import pour une décision
+   humaine — précisément ce que le Wortlaut interdit (« l'import propose, il ne
+   tranche pas »). Réserve nommée, pas silence.
+3. **CE QUI RESTE DU WORTLAUT 155** : « deux personnes peuvent affecter la même
+   facture à deux chantiers différents **sans alerte** ». **NON TRAITÉ.**
+   `geld.js#alloc` répartirait alors le montant au prorata entre les deux, en
+   silence. Ligne **`P1` NEUVE** ouverte avec son protocole.
+
+**INVARIANTS.** **MONEY** — aucun euro n'a bougé du fait du correctif : `337,80`,
+`2 035,55` et `0,00` sont identiques avant et après, au cent près.
+**SINGLE_SOURCE** — l'autorité de l'affectation reste **une** (`blocks[bi].rechnr`,
+lue par les trois) ; ce qui change est que la **trace** de cette autorité devient
+elle aussi unique, écrite par les trois portes dans le même sidecar.
+**IDENTITY** — un acte porte désormais le nom de qui l'a fait, et **seulement**
+la facture qu'il a touchée.

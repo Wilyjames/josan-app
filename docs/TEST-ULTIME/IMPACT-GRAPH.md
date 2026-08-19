@@ -818,3 +818,71 @@ l'écran, et le lien `waLink(curTel, curMsg)`.
 seule fabrique pour le message ET pour les compteurs de l'écran (SINGLE_SOURCE).
 Toute modification de `niemandVorOrt` touche donc désormais **onze** familles :
 les neuf modules connus, plus le message et le calendrier.
+
+---
+
+## 19.08.2026 · `n°273` — L'AFFECTATION RECHNUNG → BAUSTELLE : UN CANAL, TROIS PORTES, UN JOURNAL
+
+**ARÊTE ÉTABLIE À L'ÉCRAN (et qui corrige une arête supposée).** La file de
+RETEST posait « Statistik et LN/Postfach sont deux autorités qui ne se parlent
+pas ». **Faux, mesuré :**
+
+```
+[porte ① Statistik]  legacy/App.jsx#setKasten, #propagateNr  ─┐
+[porte ② Postfach]   BaustellenPostfach#addRechnung          ─┼─► week.blocks[bi].rechnr
+[porte ③ LN]         ln/hooks#rechnungBestaetigen,            │      (LE canal unique)
+                     #rechnungZeitraumZuordnen, #rechnungAnrZuordnen ┘
+                                                                   │
+        ┌──────────────────────────────────────────────────────────┴──────────┐
+        ▼                                                                     ▼
+ lib/geld.js#rnOf  ── règle ① « greift IMMER » ──►  #alloc ──► erloes[einsatzId]
+        │                                                            │
+        │                                                            ├─► Statistik ▸ Kosten & Erlöse (carte Baustelle, Gewinn/Verlust)
+        │                                                            ├─► Statistik ▸ Rentabilität je Baustelle
+        │                                                            ├─► Defizit-Analyse · Gewinn-Cockpit
+        │                                                            └─► #unmatched (l'alarme « bezahlt, aber keiner Baustelle zugeordnet »)
+        ▼
+ ln/rechnung.js#baustellenDerWoche → #rechnungAbgleich (l.134 : `if (o.rechnr)` → klasse `zugeordnet`)
+                                                            └─► LN ▸ Rechnungen (ZUGEORDNET / OHNE RECHNUNG / bilanz)
+```
+
+**ARÊTE MANQUANTE — c'était le défaut.** La porte ① n'atteignait pas le second
+canal, celui de l'AUDIT :
+
+```
+[porte ②] [porte ③] ──► ln/rechnungRepository#bestaetigen/#aufheben ──► state:rechnungzuordnung
+                                                    └──► lib/verlauf#logEreignis ──► LN ▸ Verlauf « wer hat was getan »
+[porte ①] ──────────────────── (RIEN) ────────────────────►
+```
+
+Depuis le `n°273`, la porte ① emprunte le même chemin via
+`legacy/App.jsx#auditZuordnung`, appelée par `setKasten` **et** `propagateNr`.
+
+**ARÊTE DE LECTURE, corrigée elle aussi.** `state:rechnungzuordnung` est indexé
+par **Kasten** (`wtag|bi`), pas par numéro de facture. L'écran qui affiche la
+provenance passe désormais par `lib/herkunft.js#herkunftFuerRechnung(rec, nr)`,
+qui compare `rec.nr` au numéro affiché :
+
+```
+state:rechnungzuordnung[wtag|bi] ──► lib/herkunft#herkunftFuerRechnung(rec, nr)
+                                          ├─ nr identique  → herkunftText(rec)  → « wilfried_r@yahoo.fr · 19.08.26 »
+                                          ├─ nr différent  → { fremd: rec.nr }  → chip ⚠ « Protokoll nennt eine andere Rechnung: … »
+                                          └─ rec.nr absent → herkunftText(rec)  (trace ancienne : on ne l'accuse pas)
+                                          ▼
+                                   BaustellenPostfach ▸ section RECHNUNG
+```
+
+**NŒUD NEUF EXPORTÉ** (à porter en ABDECKUNG au HANDOFF-1) :
+`src/lib/herkunft.js#herkunftFuerRechnung` — appelé par
+`modules/dateien/components/BaustellenPostfach.jsx`, prouvé par le banc
+`n273` (UNIT ① à ⑥, KETTE ⑨ et ⑫), preuve écran indirecte (l'**absence** du chip
+`⚠` après un changement de facture atteste que `rec.nr` a bien suivi).
+
+**ARÊTE CONNUE ET LAISSÉE OUVERTE.** `App.jsx` l.3120 (case `rechnr` du
+Wochenplan) écrit le même canal **sans** audit — c'est la porte de l'IMPORT
+(`lib/excel.js` l.50 y écrit directement), décision motivée au ledger.
+
+**CE QUE TOUCHE UNE MODIFICATION DE `blocks[bi].rechnr`** : les quatre écrans de
+la Statistik, le LN (`rechnungAbgleich`, `bilanz`, compteur `OHNE RE`), le
+Postfach (chip 🧾 + section RECHNUNG), le drapeau `days[d].re` (via `reSync` /
+`zeitraumZuordnen`), et — depuis ce tick — le **Verlauf**. Sept familles.

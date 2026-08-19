@@ -812,3 +812,44 @@ déploiement suivant n'a rien corrigé.
 **Aucun invariant écrit ce tick** : zéro verbe `POST`/`PATCH`/`PUT`/`DELETE` sur
 les 872 requêtes `/rest/v1/`. Rien à restaurer, rien à nettoyer.
 
+
+---
+
+## 19.08.2026 · `n°273` — RECHNUNG ↔ BAUSTELLE (RETEST `P0` l.7)
+
+**MONEY — tenu, et prouvé par l'immobilité.** Le correctif ne devait déplacer
+**aucun** euro : il n'ajoute qu'une trace. Mesuré des deux côtés du déploiement,
+sur le même chantier et les mêmes factures — `RK-2026-3` → **337,80 €**
+(GEWINN 249,80 €), `RK-2026-2` → **2 035,55 €** (GEWINN 1 947,55 €), Kasten vide
+→ **0,00 €** (VERLUST −88,00 €). **Identique au cent avant et après.** Témoin
+`P-TEST48-ZUSCHLAG` **immobile à 0,00 €** pendant les six mutations du tick.
+
+**SINGLE_SOURCE — établi, et pour la première fois VÉRIFIÉ des deux bouts.**
+La ligne de RETEST supposait deux autorités concurrentes ; l'écran dit qu'il n'y
+en a qu'une, `week.blocks[bi].rechnr`, lue en règle ① par `lib/geld.js#rnOf`
+(« maßgebliche, explizite Zuordnung → greift IMMER ») **et** par
+`modules/ln/rechnung.js#rechnungAbgleich` (l.134). Le banc `n273` ⑪ l'écrit en
+assertion : `box.betrag === erloesGesamt(...)` — le montant du LN et celui de la
+Statistik sont **le même euro**, `337,80 €`. Le sidecar
+`state:rechnungzuordnung` n'est **pas** une seconde autorité de l'argent : c'est
+l'**audit**. La confusion des deux est ce qui a produit un constat faux.
+
+**IDENTITY — réparé.** Un acte porte désormais le nom de qui l'a fait
+(`verlaufAkteur()?.name`), **quelle que soit la porte**, et **seulement** la
+facture qu'il a touchée. Avant : une affectation faite à la Statistik était
+anonyme, et sa trace périmée se recollait à la facture suivante — mesuré, un
+auteur signait un acte qu'il n'avait pas fait sur `2 497,22 €`.
+
+**STATUS — inchangé.** Le drapeau `days[d].re` continue d'être RECALCULÉ par
+`reSync` depuis les factures qui couvrent le bloc (`n°93`) ; le `n°273` n'y
+touche pas. Vérifié : RE ✓ posé avec la facture, retiré avec elle.
+
+**ÉCRITURES DE CE TICK, ET LEUR NETTOYAGE.** Six mutations réelles sur
+`P-TEST17-STORNO` (KW 34) — trois avant le correctif (pose `RK-2026-3`, retrait,
+pose `RK-2026-2`) et trois après (pose `RK-2026-3`, bascule `RK-2026-2`,
+retrait). **État A restauré et vérifié à l'écran** : Erlös `0,00 €`, Kasten vide,
+Postfach « Noch keine Rechnung zugeordnet. », sidecar nettoyé. **Aucun objet
+`P-*` créé** — les deux chantiers et les deux factures préexistaient.
+⚠ Trace laissée **à dessein** : les six lignes ajoutées au Verlauf
+(11:01:31 · 11:02:25 · 11:06:44 · 11:25:10 · 11:26:22 · 11:27:09) sont un
+**journal d'audit** — on ne les efface pas, c'est tout leur sens.

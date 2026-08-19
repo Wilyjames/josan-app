@@ -69,7 +69,7 @@ import { MitAutoRecap, useLeitstand, useLeitstandBadge, seedeDemoKraftstoff, woc
 // n°110 : le gros Warnung du Mitarbeiters — SES LN manquants (Sakra/BÜP).
 import { lnFehltFuerMa } from "../modules/ln/logic.js";
 import { lnAnfrageRepository } from "../modules/ln/anfrageRepository.js";
-import { seedeDemoLn, seedeDemoLnManagement, seedeDemoSakraKanal, istSakra, istLnPflichtig, tankbelegDateien, lnManagementRepository, TANKBELEG_ZUORDNUNG_QK, LN_ESKALATION_SCHWELLE } from "../modules/ln/index.js";
+import { seedeDemoLn, seedeDemoLnManagement, seedeDemoSakraKanal, istSakra, istLnPflichtig, tankbelegDateien, lnManagementRepository, rechnungRepository, TANKBELEG_ZUORDNUNG_QK, LN_ESKALATION_SCHWELLE } from "../modules/ln/index.js";
 import { reTageDesBlocks, boxKey } from "../modules/ln/management.js";
 import { seedeDemoChat, chatRepository } from "../modules/chat/index.js";
 import { seedeDemoDateien } from "../modules/dateien/index.js";
@@ -7139,6 +7139,49 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
   const computeFuel=async()=>{if(busyFuel||!setFuelwk)return;setBusyFuel(true);const acc={...fuelwk};
     try{for(const w of fuelMissing){const rec=await calcFuelWeek(data,sd,w.tag,acc,()=>{},toast);if(rec)acc[w.tag]=rec;}setFuelwk(acc);}
     finally{setBusyFuel(false);}};
+  // ------------------------------------------------------------
+  //  19.08 · DEFAUT n°273 — LA TROISIEME PORTE N'AVAIT PAS DE JOURNAL.
+  //
+  //  Wortlaut 155 : « cet endroit doit etre synchrone avec le zuordnung qui
+  //  sefait au baustellepostfach et dans le module leistungsnachweis ».
+  //  L'ARGENT, lui, l'etait deja — et c'est la premiere chose que la mesure a
+  //  corrigee, contre le constat de code qui ouvrait cette ligne : les trois
+  //  portes ecrivent le MEME `blocks[bi].rechnr`, que `geld.js#rnOf` lit en
+  //  regle ①. Joue le 19.08 sur P-TEST17-STORNO : RK-2026-3 posee ICI fait
+  //  passer le chantier de « noch ohne Erlos » a 337,80 EUR, et le module LN
+  //  l'affiche « zugeordnet » dans la seconde ; « ✕ aufheben » au LN ramene la
+  //  Statistik a 0,00 EUR. Les deux sens marchent.
+  //
+  //  Ce qui manquait, c'est la TRACE. Les deux autres portes ecrivent le
+  //  sidecar `state:rechnungzuordnung` + un event_log ; celle-ci n'ecrivait
+  //  rien. Mesure a l'ecran, symptome par symptome :
+  //    · au Postfach la facture s'affichait SANS provenance, la ou le meme
+  //      geste fait au LN affiche « Administrator · 19.08.26 » ;
+  //    · au LN la ligne ZUGEORDNET perdait son « manuell · Administrator » ;
+  //    · au Verlauf « wer hat was getan » le geste N'EXISTAIT PAS — ni la
+  //      pose, ni le retrait, alors qu'il deplace des centaines d'euros.
+  //  Une affectation HUMAINE devenait indiscernable d'une deduction
+  //  automatique de l'import : exactement ce que le Wortlaut interdit.
+  //
+  //  Meme famille que le n°93, un cran plus loin : « deux portes pour le meme
+  //  acte, une seule referme la boucle ». Le n°93 a rendu le drapeau RE ; il
+  //  restait le journal. Et le module en a DEUX, pas une : le champ
+  //  « Rechnungs-Nr. (Kasten) » (`setKasten`) et la voie manuelle
+  //  (`propagateNr`) — les deux passent desormais par ici.
+  // ------------------------------------------------------------
+  const auditZuordnung=(ziele,nr)=>{
+    if(!ziele||!ziele.length)return;
+    const akteur=verlaufAkteur()?.name||"Statistik";
+    const rg=nr?(((rechnreg&&rechnreg.rows)||[]).find(x=>clean(x.nr)===nr)||null):null;
+    const betrag=(rg&&rg.eingNetto!=null)?rg.eingNetto:null;
+    ziele.forEach(z=>{const key=`${z.wtag}|${z.bi}`;
+      const p=nr
+        ?rechnungRepository.bestaetigen({key,nr,betrag,akteur,baustelle:z.title,manuell:true})
+        :rechnungRepository.aufheben({key,akteur,baustelle:z.title});
+      // n°82 : ne jamais annoncer ce qui n'a pas eu lieu. Le rattachement est
+      // deja ecrit ; si le journal echoue, on le DIT au lieu de se taire.
+      p.catch(e=>{console.warn("[statistik] Zuordnungs-Audit",e);
+        toast(tt("Zuordnung gespeichert — der Verlauf konnte nicht geschrieben werden"),"warn");});});};
   // Rechnungs-Nr auf alle betroffenen Kästen (A-Nr + Einsatzzeitraum) schreiben — "alles beginnt bei der Baustelle"
   const propagateNr=(nrv,anr,von,bis,titel)=>{if(!updateWeek||!clean(nrv))return 0;
     const v=von?revDate(von):null,b2=bis?revDate(bis):null;
@@ -7148,10 +7191,21 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
       if(v&&e.date<v)return;if(b2&&e.date>new Date(b2.getTime()+86399000))return;
       if(!anr&&!v&&!b2&&!titel)return;
       (hit[e.wi]=hit[e.wi]||new Set()).add(e.block);});
-    let n=0;
-    Object.entries(hit).forEach(([wiK,blocks])=>{updateWeek(+wiK,w=>{blocks.forEach(bi=>{
-      if(!clean(w.blocks[bi].rechnr||"")){w.blocks[bi].rechnr=clean(nrv);n++;}});});});
-    return n;};
+    // n°273 — les cibles sont choisies AVANT la mutation, sur `data.weeks` :
+    // compter et journaliser depuis l'interieur d'un updater React, c'est lire
+    // un etat qui n'est pas encore le sien (LECON « un geste par appel »).
+    // Meme regle qu'avant : seul un Kasten ENCORE vide recoit le numero.
+    const ziele=[];
+    Object.entries(hit).forEach(([wiK,blocks])=>{const wi=+wiK;const wk=data.weeks[wi];if(!wk)return;
+      [...blocks].forEach(bi=>{const b=wk.blocks[bi];
+        if(!b||clean(b.rechnr||""))return;
+        ziele.push({wi,bi,wtag:wk.tag,title:((b.titles||[]).find(Boolean))||titel||("Baustelle "+(bi+1))});});});
+    if(!ziele.length)return 0;
+    const proWoche={};ziele.forEach(z=>{(proWoche[z.wi]=proWoche[z.wi]||[]).push(z.bi);});
+    Object.entries(proWoche).forEach(([wiK,bis2])=>{updateWeek(+wiK,w=>{
+      bis2.forEach(bi=>{if(w.blocks[bi])w.blocks[bi].rechnr=clean(nrv);});});});
+    auditZuordnung(ziele,clean(nrv));
+    return ziele.length;};
   const inPeriodD=(dstr)=>{const d=revDate(dstr);if(!d)return false;
     if(mode==="monat")return monthKey(d)===selM;
     const i=weekIndexForDate(data,d);return i>=0&&data.weeks[i].tag===selW;};
@@ -7352,6 +7406,9 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
         if(clean(nr)&&stornoNr(nr)){toast(`Rechnung ${clean(nr)} ist storniert — kann nicht zugeordnet werden`,"err");return false;}
         updateWeek(r.wi,w=>{w.blocks[r.bi].rechnr=clean(nr);});
         reSync(r,reQuellen(r,{nr}));
+        // n°273 — la trace, dans les DEUX sens (poser / retirer). Voir le bloc
+        // de commentaire au-dessus de `auditZuordnung`.
+        auditZuordnung([{wtag:r.wtag,bi:r.bi,title:r.title}],clean(nr));
         return true;};
       const offenB=rowsB.filter(r=>r.ein<=0.005);
       return(<>

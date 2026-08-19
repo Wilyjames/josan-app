@@ -22,7 +22,7 @@ import { weekEinsaetze } from "../../../lib/woche.js";
 import { maByName } from "../../../lib/lohn.js";
 import { getFile, prepFile, saveFile } from "../../../lib/files.js";
 import { sGet } from "../../../lib/storage.js";
-import { herkunftText } from "../../../lib/herkunft.js";
+import { herkunftFuerRechnung } from "../../../lib/herkunft.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import ContactActions from "../../../components/ContactActions.jsx";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
@@ -506,10 +506,27 @@ export default function BaustellenPostfach(props) {
 
   // Wortlaut 24.07 : la Zuordnung de la Rechnung doit dire QUI et QUAND.
   const reZuordnungQ = useQuery({ queryKey: ["ln", "rechnungzuordnung"], queryFn: () => rechnungRepository.list() });
-  const reHerkunft = useMemo(() => {
-    const rec = kasten ? (reZuordnungQ.data || {})[`${kasten.weekTag}|${kasten.bi}`] : null;
-    return rec ? herkunftText(rec) : "";
-  }, [reZuordnungQ.data, kasten]);
+  // ------------------------------------------------------------
+  //  19.08 · DEFAUT n°273, second volet — UNE PROVENANCE NE PARLE QUE DE SA
+  //  FACTURE. Le sidecar est indexe par KASTEN (`wtag|bi`), pas par numero :
+  //  la provenance s'affichait a cote de n'importe quelle facture que le
+  //  Kasten porte au moment du rendu. Mesure du 19.08, sur le meme chantier
+  //  et a trois minutes d'intervalle : RK-2026-3 attribuee puis retiree
+  //  depuis la Statistik, puis RK-2026-2 posee — et l'ecran annoncait
+  //  « 🧾 RK-2026-2 … · Administrator · 19.08.26 », alors qu'Administrator
+  //  n'avait jamais touche RK-2026-2. Une trace perimee se recollait a la
+  //  facture suivante.
+  //
+  //  Le Wortlaut 155 dit ce qu'il faut faire de l'ecart : le RENDRE VISIBLE,
+  //  jamais le resoudre en silence. On ne masque donc pas la trace divergente
+  //  — on la NOMME, avec le numero dont elle parle. Un sidecar ancien sans
+  //  numero (`rec.nr` vide) garde l'affichage d'avant : on ne peut pas
+  //  affirmer qu'il diverge.
+  // ------------------------------------------------------------
+  const reZuRec = useMemo(
+    () => (kasten ? (reZuordnungQ.data || {})[`${kasten.weekTag}|${kasten.bi}`] : null) || null,
+    [reZuordnungQ.data, kasten]);
+  const reHerkunftFuer = (nr) => herkunftFuerRechnung(reZuRec, nr);
 
   // Rechnung : n° du Kasten + lignes du Registre correspondantes (par Nr ou A-Nr).
   const rechnungen = useMemo(() => {
@@ -692,15 +709,18 @@ export default function BaustellenPostfach(props) {
 
           <h4 className="ln-h4">{tt("RECHNUNG")}</h4>
           {rechnungen.length
-            ? rechnungen.map((r, i) => (
+            ? rechnungen.map((r, i) => {
+                const hk = reHerkunftFuer(r.nr);
+                return (
                 <div key={r.nr || i} className="drow">
                   <span className="b w150">🧾 {r.nr || "—"}</span>
                   <span className="fns">{r.anr || ""}{r.kunde ? ` · ${r.kunde}` : ""}</span>
                   <span className="grow" />
                   <span className="mono">{eur(r.brutto != null ? r.brutto : r.betrag)}</span>
                   {r.status && <span className="wchip blue">{r.status}</span>}
-                  {reHerkunft && <span className="fns">· {reHerkunft}</span>}
-                </div>))
+                  {hk.text && <span className="fns">· {hk.text}</span>}
+                  {hk.fremd && <span className="wchip amber">⚠ {tt("Protokoll nennt eine andere Rechnung")}: {hk.fremd}</span>}
+                </div>);})
             : <div className="fns">{kasten.rechnr
                 ? tt("Rechnungs-Nr. am Kasten hinterlegt — keine Registerzeile gefunden.")
                 : tt("Noch keine Rechnung zugeordnet.")}</div>}

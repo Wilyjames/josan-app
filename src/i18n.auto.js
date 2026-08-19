@@ -1,6 +1,8 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Zuordnung gespeichert — der Verlauf konnte nicht geschrieben werden": "Affectation enregistrée — le journal n'a pas pu être écrit",
+    "Protokoll nennt eine andere Rechnung": "Le journal nomme une autre facture",
     "Baustelle im Zeitraum ist storniert — keine Zuordnung möglich": "Le chantier de la période est annulé — aucune affectation possible",
     "Tankbeleg nachgereicht — bitte erneut prüfen": "Justificatif de carburant ajouté — à contrôler de nouveau",
     "Tankbeleg-Konto angepasst": "Compte carburant ajusté",
@@ -4435,6 +4437,8 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Zuordnung gespeichert — der Verlauf konnte nicht geschrieben werden": "Assignment saved — the audit trail could not be written",
+    "Protokoll nennt eine andere Rechnung": "Audit trail names a different invoice",
     "Baustelle im Zeitraum ist storniert — keine Zuordnung möglich": "Site in this period is cancelled — no assignment possible",
     "Tankbeleg nachgereicht — bitte erneut prüfen": "Fuel receipt added — please check again",
     "Tankbeleg-Konto angepasst": "Fuel account adjusted",
@@ -8869,6 +8873,8 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Zuordnung gespeichert — der Verlauf konnte nicht geschrieben werden": "Atama kaydedildi — geçmiş kaydı yazılamadı",
+    "Protokoll nennt eine andere Rechnung": "Kayıt başka bir faturayı gösteriyor",
     "Baustelle im Zeitraum ist storniert — keine Zuordnung möglich": "Bu dönemdeki şantiye iptal edildi — atama yapılamaz",
     "Tankbeleg nachgereicht — bitte erneut prüfen": "Yakıt belgesi sonradan eklendi — lütfen tekrar kontrol edin",
     "Tankbeleg-Konto angepasst": "Yakıt hesabı güncellendi",
@@ -13303,6 +13309,8 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Zuordnung gespeichert — der Verlauf konnte nicht geschrieben werden": "Przypisanie zapisane — nie udało się zapisać historii",
+    "Protokoll nennt eine andere Rechnung": "Protokół wskazuje inną fakturę",
     "Baustelle im Zeitraum ist storniert — keine Zuordnung möglich": "Budowa w tym okresie jest anulowana — przypisanie niemożliwe",
     "Tankbeleg nachgereicht — bitte erneut prüfen": "Dokument paliwowy dołączony — proszę sprawdzić ponownie",
     "Tankbeleg-Konto angepasst": "Konto paliwowe skorygowane",
@@ -17737,6 +17745,8 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Zuordnung gespeichert — der Verlauf konnte nicht geschrieben werden": "Alocare salvată — jurnalul nu a putut fi scris",
+    "Protokoll nennt eine andere Rechnung": "Jurnalul indică o altă factură",
     "Baustelle im Zeitraum ist storniert — keine Zuordnung möglich": "Șantierul din perioadă este anulat — nicio alocare posibilă",
     "Tankbeleg nachgereicht — bitte erneut prüfen": "Bon de carburant adăugat — vă rugăm verificați din nou",
     "Tankbeleg-Konto angepasst": "Cont de carburant ajustat",

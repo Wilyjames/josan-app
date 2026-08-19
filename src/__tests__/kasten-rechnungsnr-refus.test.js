@@ -29,7 +29,15 @@ const SRC = fs.readFileSync(path.resolve(process.cwd(), "src/legacy/App.jsx"), "
 const bloc = (() => {
   const i = SRC.indexOf("const setKasten=");
   expect(i, "setKasten doit exister").toBeGreaterThan(-1);
-  return SRC.slice(i, i + 400);
+  // 19.08 (n°273) — la fenêtre était de 400 caractères EN DUR. Ajouter deux
+  // lignes de commentaire DANS la fonction poussait `return true` hors de la
+  // fenêtre : le banc rougissait alors que la règle n'avait pas bougé d'un
+  // iota. Une fenêtre en octets mesure la mise en page, pas le comportement.
+  // Elle se borne désormais à la FIN de la fonction — la déclaration suivante
+  // au même niveau d'indentation.
+  const fin = SRC.indexOf("\n      const ", i + 1);
+  expect(fin, "la fonction doit être suivie d'une autre déclaration").toBeGreaterThan(i);
+  return SRC.slice(i, fin);
 })();
 const onBlur = (() => {
   const i = SRC.indexOf("Rechnungs-Nr. ${v} am Kasten gespeichert");

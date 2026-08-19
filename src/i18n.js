@@ -2706,6 +2706,10 @@ Object.assign(I18N.pl,{
 Object.assign(I18N.ro,{
   "Fällt aus":"Anulat","Bitte nicht anreisen.":"Te rugăm să nu te deplasezi.","Ausfall":"Anulare"});
 
+// n°273 — les deux phrases neuves de la trace de Zuordnung (Statistik) vivent
+// dans `i18n.auto.js`, PAS ici : le banc `i18n.coverage` exige que toute chaîne
+// d'interface y figure, et il a raison. Même règle que le bloc curé du n°168.
+
 const LOCALES={de:"de-DE",fr:"fr-FR",en:"en-GB",tr:"tr-TR",pl:"pl-PL",ro:"ro-RO"};
 function activeLocale(){return LOCALES[LANG]||LOCALES.de;}
 

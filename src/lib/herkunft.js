@@ -68,6 +68,35 @@ export function herkunftText(rec) {
 // qui affichent une provenance utilisent `herkunftText` et écrivent leur
 // propre verbe autour. Une seule mise en forme, celle qui sert.
 
+// ============================================================
+//  n°273 (19.08) — UNE PROVENANCE NE VAUT QUE POUR SA FACTURE.
+//
+//  Le sidecar `state:rechnungzuordnung` est indexé par KASTEN (`wtag|bi`), pas
+//  par numéro de facture. Un écran qui affiche « qui a attribué » à côté d'un
+//  numéro lisait donc la trace du Kasten, quelle que soit la facture affichée.
+//  Mesuré en production le 19.08, sur le même chantier et à trois minutes
+//  d'intervalle : RK-2026-3 attribuée puis retirée depuis le module Statistique
+//  (qui, avant ce défaut, n'écrivait NI ne nettoyait le sidecar), puis
+//  RK-2026-2 posée — et le Baustellen-Postfach annonçait
+//  « 🧾 RK-2026-2 … · Administrator · 19.08.26 » alors qu'Administrator n'avait
+//  jamais touché RK-2026-2. Une trace périmée se recollait à la suivante.
+//
+//  Wortlaut 155 : « tout écart doit être VISIBLE, jamais résolu en silence ».
+//  On ne masque donc pas la trace divergente — on RETOURNE le numéro dont elle
+//  parle, à charge de l'écran de le nommer. Trois cas, et un seul silence :
+//    · rec absent            → rien (il n'y a pas de trace) ;
+//    · rec.nr vide (ancien)  → la trace s'affiche : on ne peut pas AFFIRMER
+//                              qu'elle diverge, et l'inventer serait pire ;
+//    · rec.nr ≠ nr affiché   → texte vide + `fremd` = le numéro de la trace.
+// ============================================================
+export function herkunftFuerRechnung(rec, nr) {
+  if (!rec || typeof rec !== "object") return { text: "", fremd: "" };
+  const recNr = leer(rec.nr) ? "" : String(rec.nr).trim();
+  const zeigNr = leer(nr) ? "" : String(nr).trim();
+  if (recNr && zeigNr && recNr !== zeigNr) return { text: "", fremd: recNr };
+  return { text: herkunftText(rec), fremd: "" };
+}
+
 /** Champs à ÉCRIRE dans un nouveau rec de Zuordnung — un seul appel pour que
  *  tous les domaines stockent la même paire, quel que soit leur historique. */
 export function herkunftFelder(akteur, jetzt) {
