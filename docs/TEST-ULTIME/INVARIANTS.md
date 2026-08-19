@@ -1107,3 +1107,43 @@ atteigne la comptabilité. L'export DATEV emporte `fin.ausgaben` mais pas
 `fin.rechnungen` — **de l'argent qui sort de la maison sans sa ligne** : file
 RETEST `P1`, non corrigé à l'aveugle (le choix du compte et du sens est une
 règle métier, pas une évidence de code).
+
+---
+
+## `n°280` — MONEY : L'ARGENT QUI **SORT** DE LA MAISON (20.08.2026)
+
+**L'invariant que le `n°279` avait laissé ouvert est refermé, et il l'est sur
+le fichier lui-même, pas sur une lecture de code.**
+
+**MONEY — aucun euro perdu.** Le CSV livré au Steuerberater emportait
+`fin.ausgaben` (les SEPT dépenses saisies à la main, 3 108,00 €) et laissait
+`fin.rechnungen` à la maison. Mesuré, pas déduit : **13 écritures ·
+5 871,98 €** avec une recette de 1 234,56 € affichée sur l'écran qui **porte**
+le bouton. Après correctif : **14 écritures · 7 106,54 €** — l'écart vaut
+**exactement** l'`ERLÖS DER PERIODE`, et les treize lignes de charges sont
+inchangées, même ordre, même centime. L'euro que trois fenêtres montrent est
+désormais celui que la comptabilité reçoit.
+
+**MONEY — aucun euro compté deux fois.** Le revers a été joué, et c'est lui
+qui manquait aux preuves du moteur : une saisie manuelle portant le numéro
+**vivant** `2167` du Rechnungsausgang ajoute un chip de 999,99 € à l'écran, et
+le fichier reste **identique à l'octet** (2 086 o, 14 écritures, 7 106,54 €).
+Le registre est l'autorité de ce numéro ; l'export s'efface devant elle.
+
+**SINGLE_SOURCE.** La règle « quels numéros vivent au registre » avait deux
+lecteurs possibles et **un seul corps caché** — la boucle de `buildGeld`
+(`usedNr.add`). Un consommateur hors du moteur d'argent ne pouvait que la
+recopier, donc en fabriquer une seconde qui dérive. Elle s'appelle maintenant
+`geld.js#registerNummern`, et le moteur comme l'export l'appellent. Une règle,
+une maison.
+
+**STATUS.** Un `storno` du registre n'est pas de l'argent : son numéro ne
+bloque rien, ni au moteur ni à l'export — même lecture des deux côtés, prouvée
+au banc (⑫) dans les deux sens.
+
+**CE QUI RESTE ÉCRIT, NON PROUVÉ ICI.** Le rapprochement des recettes avec
+des factures **réelles** (réserve (k)) : ce tick n'a joué que des objets
+`P-*`. Et le `Konto`/`Gegenkonto` reste **vide** dans le fichier — c'est la
+convention de tout le stapel depuis l'origine, le mapping appartient au
+Steuerberater à l'import ; si Wilfrid veut des comptes nommés, c'est une
+décision qui lui revient et qui n'a **pas** été prise ici.

@@ -320,3 +320,33 @@ geste **`✕ aufheben`** (bloc `ZUGEORDNET` du LN) → efface `rechnr` au Kasten
 le chantier revient dans `OHNE RECHNUNG IM REGISTER`. C'est le second temps du
 différentiel : le montant et le NUMÉRO sont deux faits distincts, retirés par
 deux gestes distincts — et l'écran le montre entre les deux.
+
+---
+
+## `n°280` — LE GESTE QUI ATTEINT LA COMPTABILITÉ (20.08.2026)
+
+geste **`speichern ✓`** (porte « 2 · Manuell », carte de chantier)
+→ `App.jsx#BstManuell` → `setFin` → `state:finanzen.rechnungen`
+→ **quatre consommateurs**, tous mesurés à l'écran ou dans le fichier :
+① la carte (`buildGeld` → `ERLÖS DER PERIODE`), ② le Baustellen-Postfach
+(`manuelleRechnungenFuer`), ③ le module LN (`rechnungAbgleich`, `n°279`),
+④ **et désormais l'export DATEV** (`manuelleRechnungenZuBuchungen`) — le
+quatrième était le trou du `n°280`.
+
+geste **`DATEV Buchungen`** (table `Rentabilität je Baustelle`)
+→ `StatistikBereich#datevBuchungen` → `buchungsstapelSaetze`
+→ `datevBuchungenCsv` → `csvDownload` → **fichier remis au Steuerberater**.
+
+**CE N'EST PAS UN DÉCLENCHEUR MANQUANT (famille iii), C'EST UN LECTEUR
+MANQUANT (famille ii).** La distinction a été vérifiée, pas devinée : le geste
+appelait bien la porte d'export, la porte s'exécutait bien, le fichier
+descendait bien — il lui manquait un **canal dans sa liste**. Le déclencheur
+existait ; c'est la valeur que personne ne relisait. C'est pourquoi le
+correctif ne pose aucun appel neuf : il ajoute un canal à une composition, et
+sort cette composition du JSX pour qu'un banc puisse la compter (`13/13`,
+cas ⑬ : « les QUATRE canaux sont dans le stapel »).
+
+**CE QUE LE GESTE N'A PAS DÉCLENCHÉ, ET QUI EST NORMAL.** Le bouton d'export
+est une **lecture** : il n'écrit rien, ne journalise rien, et rejoué deux fois
+il rend le même octet (mesuré : `A` et `A′`, 2 004 o tous les deux). Aucun
+NO-REENTRY à prouver ici — il n'y a pas d'effet de bord à répéter.

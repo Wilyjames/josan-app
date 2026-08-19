@@ -133,3 +133,29 @@ ne serait pas un journal. Rien à nettoyer de ce côté.
 **Aucun objet `P-N279-*` ne subsiste en production.** Le sol des trois
 surfaces a été re-mesuré après retrait et il est identique au sol d'avant le
 geste, au centime.
+
+---
+
+## `n°280` — OBJETS `P-*` DE CE TICK (20.08.2026)
+
+Corrélation : `P-N280-20260820-001`. Terrain : `P-TEST17-STORNO`, Kasten
+`17.08-23.08.26|2`, jeudi 20.08.26, période d'export **août 2026**.
+
+| objet | où | valeur | créé | retiré |
+|---|---|---|---|---|
+| recette manuelle `P-N280-M` | `state:finanzen.rechnungen` (id `lhl5os0`) | **1 234,56 €**, `bezahlt`, période `2026-08-20 → 2026-08-20` | tick précédent (interrompu), retrouvée VIVANTE en production au boot de ce tick | **oui**, par le `×` de la carte |
+| recette manuelle `2167` | `state:finanzen.rechnungen` | **999,99 €**, `bezahlt` — numéro **VIVANT** du Rechnungsausgang, posé exprès pour éprouver la garde du double comptage | ce tick | **oui**, par le `×` de la carte |
+| numéro au Kasten `P-N280-M` | `plan:week:17.08-23.08.26` → `blocks[2].rn` | — (propagé par la saisie manuelle, `n°278`) | tick précédent | **oui**, effacé par son propre champ |
+
+**VÉRIFICATION DU SOL, LUE ET NON SUPPOSÉE** : `state:finanzen` →
+`rechnungen = []` ; les **deux** champs Kasten relus **vides à
+`input.value`** ; carte `0 MIT ERLÖS · 2 NOCH OHNE ERLÖS · 0,00 €` ;
+`VERLUST -88,00 €` ; bandeau `323 bezahlte Rechnung(en)` inchangé ; et le
+fichier DATEV re-exporté **identique à l'octet** au rouge-avant (2 004 o,
+13 écritures, 5 871,98 €), **zéro résidu `P-*`**.
+
+**Le Verlauf GARDE ses lignes** — voulu depuis le `n°278` : la saisie
+manuelle est un ACTE qui se raconte, et un journal qu'un ménage effacerait ne
+serait pas un journal. Rien à nettoyer de ce côté.
+
+**Aucun objet `P-N280-*` ne subsiste en production.**

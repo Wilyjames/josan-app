@@ -1183,3 +1183,46 @@ consommateurs qui ne connaissent QUE `rechnreg.rows`) : `lib/globalSuche.js`
 5ᵉ paramètre **optionnel** — l'appel à 4 arguments reste debout (banc ⑥) — et
 la voie du registre est inchangée au centime (banc ②, plus la carte et le
 Postfach rejoués à l'écran sans régression).
+
+---
+
+## `n°280` — ARÊTES NEUVES : LE CANAL MANUEL ATTEINT LA COMPTABILITÉ (20.08.2026)
+
+**Nœuds neufs**
+- `lib/geld.js#registerNummern` — autorité « numéros vivants du registre »,
+  extraite de la boucle de `buildGeld`.
+- `lib/export/datev.js#manuelleRechnungenZuBuchungen` — le 4ᵉ canal
+  d'écritures.
+- `lib/export/datev.js#buchungsstapelSaetze` — la **composition** des canaux,
+  sortie du JSX pour devenir une surface testable.
+
+**Arêtes établies par le code et prouvées à l'écran**
+- `porte « 2 · Manuell » (BstManuell)` → `state:finanzen.rechnungen` →
+  `datev.js#manuelleRechnungenZuBuchungen` → `#buchungsstapelSaetze` →
+  `#datevBuchungenCsv` → **fichier `DATEV_Buchungen_2026-08.csv`** remis au
+  Steuerberater. *(Mesurée : 13 → 14 écritures, 5 871,98 → 7 106,54 €.)*
+- `state:rechnreg.rows` → `geld.js#registerNummern` → **deux** consommateurs :
+  `geld.js#buildGeld` (écran) **et**
+  `datev.js#manuelleRechnungenZuBuchungen` (fichier). *(Mesurée : chip `2167`
+  visible à l'écran, absent du fichier.)*
+- `modules/statistik/logic.js#rentabilitaetJeBaustelle` → la table qui
+  **porte** le bouton d'export ; l'euro qu'elle affiche et celui du fichier
+  sont désormais le même (banc ⑨ + mesure `ERLÖS 1234,56 €` / ligne CSV
+  `1234,56`).
+
+**Arêtes RETIRÉES**
+- `StatistikBereich#datevBuchungen` n'assemble plus les canaux en ligne : le
+  JSX appelle `buchungsstapelSaetze`. Toute arête « JSX → `rechnungenZuBuchungen`
+  / `kostenZuBuchungen` » passe désormais par ce nœud.
+
+**Preuves invalidées par ce changement** : **aucune, et c'est mesuré, pas
+supposé.** `buildGeld` produit exactement le même ensemble `usedNr` qu'avant
+(la fonction extraite applique le même test `isRegStorno` que la boucle) — la
+carte, le Postfach et le module LN ont été rejoués à l'écran dans les quatre
+états du différentiel sans un centime d'écart, et le CSV `A′` est revenu à
+l'octet du CSV `A`. Les autres canaux du stapel (`rechnungenZuBuchungen`,
+`kostenZuBuchungen` ×2) sont inchangés : leurs 13 lignes sortent identiques,
+même ordre.
+
+**Consommateur encore aveugle à `fin.rechnungen`** : `lib/globalSuche.js`
+(l. 93) → loupe globale — file RETEST `P2`, toujours ouverte.

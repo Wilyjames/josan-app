@@ -610,3 +610,41 @@ les deux autres écrans affichent le cent) — nommé en file RETEST `P3`.
 `lib/globalSuche.js` (la loupe) et l'export DATEV
 (`StatistikBereich#datevBuchungen`), qui emporte pourtant `fin.ausgaben`.
 Files RETEST `P2` et `P1`.
+
+---
+
+## `n°280` — LE FAIT « NUMÉROS VIVANTS DU REGISTRE » PREND UNE AUTORITÉ (20.08.2026)
+
+**Fait critique** : « ce numéro de facture est-il DÉJÀ porté par le
+Rechnungsausgang importé ? » — c'est lui qui décide si une recette saisie à
+la main est un euro de plus ou le **même** euro par une autre porte.
+
+- **autorité** : `lib/geld.js#registerNummern(reg)` — l'ensemble des `nr` des
+  lignes **non stornées** du registre importé (`state:rechnreg.rows`).
+- **écrivain** : l'import de la table Excel du Rechnungsausgang
+  (`state:rechnreg`, stand `2026-08-11T18:39:57.184Z`, 413 lignes).
+- **déclencheur** : toute lecture du moteur d'argent ou toute construction du
+  Buchungsstapel.
+- **consommateurs prouvés** : `geld.js#buildGeld` (l'écran — carte
+  `Kosten & Erlöse`, table `Rentabilität je Baustelle`) et
+  `export/datev.js#manuelleRechnungenZuBuchungen` via
+  `StatistikBereich#datevBuchungen` (le fichier remis au Steuerberater).
+
+**AVANT LE `n°280`, IL N'Y AVAIT PAS D'AUTORITÉ — il y avait un effet de
+bord.** La règle vivait dans la boucle de `buildGeld`, sous la forme
+`usedNr.add(r.nr)` : elle n'existait que pendant le calcul, et seulement pour
+qui passait par le moteur. L'export, qui ne passe pas par lui, ne pouvait
+l'appliquer qu'en la **recopiant** — c'est-à-dire en créant une seconde règle
+condamnée à diverger. Extraite, nommée, appelée par les deux : `buildGeld` ne
+recopie rien, il **appelle** la même fonction (`usedNr = registerNummern(reg)`).
+
+**PIÈGE NOMMÉ, ET ÉVITÉ.** Le dédoublonnage se demande au registre **ENTIER**,
+jamais aux seules lignes de la période exportée : une saisie d'août peut
+porter le numéro d'une facture datée de décembre — et c'est bien la même
+facture. Mesuré en production : le numéro `2167` du registre est daté de
+décembre 2025, la saisie manuelle d'août, et le fichier d'août refuse
+correctement la seconde.
+
+**CONSOMMATEUR ENCORE AVEUGLE À `fin.rechnungen`, écrit pour ne pas se
+perdre** : `lib/globalSuche.js` (la loupe globale) — file RETEST `P2`.
+L'export DATEV, lui, **sort de cette liste** : il lit désormais le canal.

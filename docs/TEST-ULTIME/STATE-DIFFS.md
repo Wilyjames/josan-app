@@ -2896,3 +2896,70 @@ inchangés — pas de régression du `n°278`.
 **Aucun objet `P-*` laissé en production.** `browser_console_messages` niveau
 `error` : **0**. `browser_network_requests` sur `/rest/v1/` : **458 requêtes,
 toutes `[200]`**, zéro 4xx/5xx.
+
+---
+
+## `n°280` — DIFF D'ÉTAT : L'ÉCRAN **ET** LE FICHIER, QUATRE ÉTATS (20.08.2026)
+
+Build `index-XkzTkqXL.js` (Version ID `e91c8560-ad5e-44ab-a86d-fc11e26063cf`),
+profil **Geschäftsführung**, `P-TEST17-STORNO`, Kasten `17.08-23.08.26|2`,
+jeudi 20.08.26, période d'export **août 2026**.
+
+**BEFORE (A)**
+- carte `Kosten & Erlöse ▸ Baustellen` : `2 BAUSTELLEN · 0 MIT ERLÖS ·
+  2 NOCH OHNE ERLÖS · 0,00 € ERLÖS DER PERIODE` ; `P-TEST17-STORNO` à
+  `⬆ 88,00 € · VERLUST -88,00 €` ; deux champs Kasten **vides**.
+- fichier `DATEV_Buchungen_2026-08.csv` : **2 004 o · 13 écritures ·
+  5 871,98 €**, toutes en `S`.
+
+**ACTION 1** — porte « 2 · Manuell », `Nr. = P-N280-M`, `Betrag = 1234.56`,
+période pré-remplie `2026-08-20 → 2026-08-20` gardée, `bezahlt` coché
+(valeurs relues à `input.value` avant `speichern ✓`).
+
+**AFTER (B)**
+- carte : `1 MIT ERLÖS · 1 NOCH OHNE ERLÖS · 1234,56 € ERLÖS DER PERIODE`,
+  `GEWINN 1146,56 €`, ligne `Do., 20.08. = 1234,56 € | 88,00 € | – | – |
+  1146,56 €`, chip `NR. P-N280-M · 1234,56 € · BEZAHLT`.
+- table `Rentabilität je Baustelle` (août 2026) : `P-TEST17-STORNO · ERLÖS
+  1234,56 € · LOHN 88,00 € · KRAFTSTOFF 7,00 €`.
+- fichier : **2 086 o · 14 écritures · 7 106,54 €**, ligne neuve
+  `1234,56;"S";"EUR";;;;19082026;"P-N280-M";"";"P-TEST17-STORNO · manuell erfasst"`.
+
+**EXPECTED_CHANGES** : +1 écriture, +1 234,56 € au total du fichier, les 13
+charges intactes. **Observé : exactement cela** (5 871,98 + 1 234,56 =
+7 106,54).
+**UNEXPECTED_CHANGES** : aucun.
+
+**ACTION 2** — seconde saisie manuelle sur la MÊME carte, `Nr. = 2167`
+(numéro **vivant** du Rechnungsausgang importé, ligne datée de décembre 2025),
+`Betrag = 999.99`, même période, `bezahlt`.
+
+**AFTER (B′)**
+- carte : **DEUX chips** — `NR. P-N280-M · 1234,56 € · BEZAHLT` et
+  `NR. 2167 · 999,99 € · BEZAHLT` — et `ERLÖS DER PERIODE` **reste
+  1234,56 €**, `GEWINN 1146,56 €`, `1 MIT ERLÖS`.
+- table : `ERLÖS 1234,56 €`, inchangée.
+- fichier : **2 086 o · 14 écritures · 7 106,54 €** — **identique à l'octet**,
+  **zéro ligne** portant `2167` ou `999,99`.
+
+**EXPECTED_CHANGES** : aucun euro nulle part — le registre est l'autorité de
+ce numéro. **Observé : exactement cela.**
+**UNEXPECTED_CHANGES** : aucun.
+
+**ACTION 3** — retrait des deux chips par leur `×`, puis effacement du numéro
+`P-N280-M` resté au champ Kasten.
+
+**AFTER (A′)**
+- carte : `0 MIT ERLÖS · 2 NOCH OHNE ERLÖS · 0,00 €`, `VERLUST -88,00 €`,
+  **deux champs Kasten vides relus à `input.value`**, `state:finanzen`
+  `rechnungen = []`, bandeau `323 bezahlte Rechnung(en)` inchangé.
+- fichier : **2 004 o · 13 écritures · 5 871,98 €** — **identique à A**,
+  aucun résidu `P-*`.
+
+**Aucun objet `P-*` laissé en production.** `browser_console_messages` niveau
+`error` : **0**. `browser_network_requests` sur `/rest/v1/` : **891 requêtes,
+toutes `[200]`** (874 `GET` + 17 `PATCH`), zéro 4xx/5xx.
+
+**Instrumentation** : un seul crochet passif sur `URL.createObjectURL` pour
+relire les blobs CSV ; **retiré dans le même tick** par rechargement de la
+page. Aucune perturbation injectée dans l'application.

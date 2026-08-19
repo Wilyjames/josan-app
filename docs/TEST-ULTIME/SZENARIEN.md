@@ -20345,3 +20345,134 @@ cas réel. La boucle du registre (l.155) porte **déjà** sa tolérance d'un jou
 `modules/ln/rechnung.js#baustellenImZeitraum` compare des **index de jour**
 (0..6), pas des `Date` : hors famille. Aucune autre occurrence.
 
+
+---
+
+## RETEST `P1` (file, l.124) — LA MAISON EXPORTAIT SES DÉPENSES ET GARDAIT SES RECETTES · DÉFAUT `n°280` — `CLOSED`, PASS-JOUÉ
+
+**⓪ CE TICK EST UNE ADOPTION.** Le worker précédent a été tué par le
+superviseur au bout de ses 75 minutes, l'arbre laissé sale : le correctif
+écrit et **déjà déployé en production**, mais **pas commité**. Le dépôt
+disait une chose, la production en disait une autre. La première dette payée
+ici a donc été la durabilité — relire le diff, prouver les bancs, commiter
+(`84089ed7`), pousser — **avant** de toucher à un seul écran. Le reste du
+tick a rendu le sol et fermé la preuve.
+
+**① LE DÉFAUT, MESURÉ SUR LE FICHIER RÉELLEMENT REMIS.** Pas sur une lecture
+de code : sur le CSV que le bouton `DATEV Buchungen` livre au Steuerberater,
+blob intercepté à `URL.createObjectURL` et relu caractère par caractère.
+Avant le correctif (chunk `index-uddCsTrv.js`) : **2 004 octets, 13
+écritures, 5 871,98 €**, toutes en sens `S`, **dont les SEPT dépenses saisies
+à la main** (`fin.ausgaben` : 222 + 111 + 333 + 444 + 555 + 666 + 777 =
+**3 108,00 €**). **Aucune ligne de recette.** Une porte pour faire sortir
+l'argent de la maison, aucune pour l'y faire rentrer.
+
+**② FAMILLE (ii) — une valeur que personne ne relit.** `fin.rechnungen` est
+le SECOND canal de recette, celui de la porte « 2 · Manuell » de
+`Kosten & Erlöse`. Le `n°278` l'a rendu visible à la carte et au Postfach, le
+`n°279` lisible au module LN — et l'export, lui, ne le lisait toujours pas.
+L'asymétrie EST le fait : les dépenses manuelles partaient, les recettes
+manuelles restaient.
+
+**③ RIEN N'A ÉTÉ INVENTÉ — la convention était déjà écrite.** Le compte, le
+sens et la date ne sont pas un arbitrage neuf : ils sont ceux que
+`rechnungenZuBuchungen` applique **dans le même fichier**, et que les treize
+lignes du rouge-avant portent déjà. `Konto`/`Gegenkonto` restent **vides**
+(le Steuerberater les mappe à l'import) ; le sens est `S`, comme **toutes**
+les écritures du stapel sans exception ; le `Belegdatum` est `datum` ;
+l'encaissement ne conditionne rien, le registre exportant déjà ses lignes
+sans le regarder. Une recette manuelle est le **même fait comptable** entré
+par une autre porte — pas une règle métier nouvelle, l'application d'une
+règle existante à un canal qu'on avait oublié de brancher.
+
+**④ LA GARDE DU DOUBLE COMPTAGE, ET POURQUOI ELLE A UN NOM.** Une saisie
+manuelle qui porte le numéro d'une facture **vivante** du Rechnungsausgang
+est déjà portée par le registre : l'exporter serait la compter deux fois.
+Cette règle existait — mais **cachée dans la boucle de `buildGeld`**
+(`usedNr.add`). Un consommateur qui ne passe pas par le moteur d'argent ne
+pouvait donc l'appliquer qu'en la **recopiant**, c'est-à-dire en créant une
+seconde règle qui dérive le jour où la première change. Elle a désormais un
+nom et **un seul corps** : `geld.js#registerNummern`, appelé par le moteur
+**et** par l'export. `storniert` n'est pas de l'argent : son numéro ne bloque
+rien, exactement comme au moteur.
+
+**⑤ ET LE DÉFAUT NE VIVAIT PAS DANS UNE FONCTION, MAIS DANS UNE LISTE.** Les
+canaux du Buchungsstapel étaient assemblés **en ligne dans le JSX** de
+`StatistikBereich.jsx` : trois spreads, aucune surface testable, et un
+quatrième canal oublié sans que rien ne puisse le dire.
+`datev.js#buchungsstapelSaetze` donne un corps nommable à la composition —
+donc vérifiable, donc capable de **refuser le prochain oubli** (banc ⑬).
+
+**⑥ LE DIFFÉRENTIEL COMPLET, JOUÉ EN PRODUCTION SUR LE BUILD NEUF**
+(`index-XkzTkqXL.js`, Version ID `e91c8560-ad5e-44ab-a86d-fc11e26063cf`,
+chunk relu au `script[src]` ; profil **Geschäftsführung**) — quatre états,
+l'écran ET le fichier à chaque fois :
+
+| | écran (carte / table Rentabilität août 2026) | fichier remis |
+|---|---|---|
+| **A · sol** | `0 MIT ERLÖS · 2 NOCH OHNE ERLÖS · 0,00 €` · `VERLUST -88,00 €` | **13 écritures · 5 871,98 € · 2 004 o** |
+| **B · recette manuelle `P-N280-M` / 1 234,56 €** | `1 MIT ERLÖS` · `1234,56 € ERLÖS DER PERIODE` · **`GEWINN 1146,56 €`** ; table `ERLÖS 1234,56 €` | **14 écritures · 7 106,54 € · 2 086 o** |
+| **B′ · + 2ᵉ chip `NR. 2167 · 999,99 €`** (numéro **vivant** du registre) | **DEUX chips**, et `ERLÖS DER PERIODE` reste **`1234,56 €`** ; table `ERLÖS 1234,56 €` | **14 écritures · 7 106,54 € · 2 086 o — INCHANGÉ** |
+| **A′ · sol rendu** | `0 MIT ERLÖS · 2 NOCH OHNE ERLÖS · 0,00 €` · `VERLUST -88,00 €` ; **deux champs Kasten vides lus à `input.value`** ; `fin.rechnungen = []` | **13 écritures · 5 871,98 € · 2 004 o** |
+
+La ligne née en `B` :
+`1234,56;"S";"EUR";;;;19082026;"P-N280-M";"";"P-TEST17-STORNO · manuell erfasst"`.
+L'écart `B − A` = **1 234,56 €**, exactement l'Erlös de l'écran, et les treize
+lignes de charges sont **inchangées, même ordre, même centime**.
+
+**⑦ CE QUE `B′` PROUVE, ET QUE NI LE BANC NI L'ÉCRAN SEULS NE PROUVAIENT.**
+`2167` est un numéro vivant du Rechnungsausgang importé : le registre en est
+l'autorité. Deux chips sur la même carte, 999,99 € de plus affichés à
+l'écran — et le fichier livré au Steuerberater est **identique à l'octet**
+(2 086 o), **zéro ligne** portant `2167` ou `999,99`. La garde ne tient pas
+seulement dans le moteur d'argent : elle tient **dans le document qui sort de
+la maison**. Invariant **MONEY** sur l'argent qui part en comptabilité.
+
+**⑧ SOL RENDU, ET RIEN LAISSÉ.** Les deux chips retirés par leur `×`, puis le
+numéro `P-N280-M` retiré du Kasten par son propre champ. `fin.rechnungen`
+relu **vide**, les deux champs Kasten relus **vides à `input.value`** (pas au
+texte), `323 bezahlte Rechnung(en)` inchangé. Le fichier re-exporté est
+revenu **exactement** au rouge-avant : 2 004 octets, 13 écritures,
+5 871,98 €, **aucun résidu `P-*`**. **Aucun objet de campagne ne subsiste en
+production.**
+
+**⑨ CONSOLE ET RÉSEAU.** `browser_console_messages` niveau `error` : **0**.
+`browser_network_requests` sur `/rest/v1/` : **891 requêtes, TOUTES `[200]`**
+(874 `GET` + 17 `PATCH`), **zéro 4xx/5xx**.
+
+**⑩ BANC `n280`, DEUX ÉTAGES, 13/13.** UNIT (7 cas) : la règle par la surface
+exportée de `export/datev.js` et de `geld.js#registerNummern` — montant, sens,
+date, numéro ; numéro vivant refusé ; numéro storné accepté ; non encaissée
+exportée quand même ; zéro euro n'invente rien. KETTE (6 cas), assertions
+dans les **DEUX** sens : `geld.js#buildGeld → datev.js` (l'euro de la carte
+**est** celui du fichier), `statistik/logic.js#rentabilitaetJeBaustelle →
+datev.js` (la table qui **porte** le bouton et le fichier au même centime),
+`datev.js →` le CSV que le Steuerberater ouvre (ligne présente, format DATEV,
+à côté de la dépense), et la garde du double comptage prouvée des deux côtés
+(337,80 € une seule fois, jamais 675,60 €). **Rouge-avant contre le moteur
+d'avant : 4/13.** Valeurs attendues tirées du montant **saisi** (310,45 puis
+1 234,56) et du montant **réel du registre mesuré au `n°274`** (337,80) —
+jamais recopiées de l'implémentation sous test.
+
+**⑪ VALIDATION.** `eslint` **0**. Suite complète : **8 274 passed / 8 280**
+(538 fichiers) — les **6** rouges sont les **timeouts de contention du
+`n°271`** (`20 000 ms`, `waitFor 15 000 ms`, durée totale 697 s) ; les 5
+fichiers concernés rejoués **seuls** : **74/74 verts en 3,28 s**. Aucun
+d'eux ne touche `datev.js`, `geld.js` ni `StatistikBereich.jsx`.
+
+**⑫ CE QUI N'A PAS ÉTÉ FAIT, ET POURQUOI.** Le **NO-REENTRY** n'est pas joué
+comme épreuve dédiée : « erfassen » est additif par nature — deux saisies
+**doivent** faire deux recettes — et l'export n'est pas une commande à effet
+de bord, c'est une lecture. Rejouer le bouton produit le même fichier, ce que
+les trois exports successifs de ce tick montrent au passage (A et A′ rendent
+le **même** octet).
+
+**⑬ CE QUE J'AI VU SANS LE NOMMER DÉFAUT.** Retirer la recette manuelle par
+son `×` **ne vide pas** le champ Kasten que la saisie y avait posé (`n°278`,
+`propagateNr`) : il reste `P-N280-M · NICHT IM REGISTER`, sans un euro
+derrière. Ce n'est pas nommé défaut ici, et le motif est écrit : le Kasten est
+une porte **indépendante**, qui peut aussi avoir été remplie à la main, et
+l'effacer d'office détruirait une affectation que personne n'a demandé de
+retirer. L'application offre déjà deux chemins pour le vider (le champ
+lui-même, et `✕ aufheben` au module LN, employé au `n°279`). Le trancher
+exigerait une mesure différentielle qui n'est pas celle de cette ligne.

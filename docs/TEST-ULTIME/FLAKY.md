@@ -514,3 +514,38 @@ reste insuffisante — la ligne `P3` de la file garde donc son motif, enrichi de
 **ÉTAT** : inchangé — `FLAKY` documenté, **pas** `FLAKY_INVESTIGATION_REQUIRED`. Aucune preuve
 du `n°277` ne repose sur ce banc : le banc `n277` est vert en isolation (`19/19`) **et** dans
 la suite complète.
+
+---
+
+## 20.08.2026 — CONTENTION `n°271`, 4ᵉ MESURE : **6 rouges, 5 fichiers, tous verts seuls**
+
+Suite complète lancée pendant le tick `n280` : **8 274 passed / 8 280**
+(538 fichiers), durée **697,47 s** (`transform` 2 144,93 s, `import`
+8 024,40 s cumulés — la signature même de la famine).
+
+Les 6 rouges, **tous** des expirations de délai, aucun échec d'assertion
+métier :
+
+| fichier | cas | symptôme |
+|---|---|---|
+| `src/__tests__/n170-…heimlicher-eingang` | ⑥ et ⑦ | `Test timed out in 20000ms` |
+| `src/__tests__/n163-…sprache-des-lesers` | ⑫ | `Test timed out in 20000ms` (39 575 ms observés) |
+| `src/__tests__/interaktion.cloche-tous-profils` | ⑦ | `Test timed out in 20000ms` |
+| `src/__tests__/design.schrift-einheitlich` | 1 | `Test timed out in 20000ms` |
+| `src/data/__tests__/planung.test.js` | 1 | `vi.waitFor` 15 000 ms épuisé |
+
+**PREUVE DIFFÉRENTIELLE, FAITE DANS LE MÊME TICK** : ces **5 fichiers rejoués
+SEULS** → **74/74 verts en 3,28 s**. Le même code, la même minute, sans les
+537 autres fichiers : deux cent fois plus rapide et intégralement vert. La
+cause reste celle du `n°271` — famine d'un worker pendant une phase d'import
+coûteuse — et non un test lent en soi.
+
+Un run antérieur du même soir (00:25) s'était même terminé par
+`Worker exited unexpectedly` après deux `Timeout terminating forks worker`.
+
+**ÉTAT** : inchangé — `FLAKY` documenté, **pas**
+`FLAKY_INVESTIGATION_REQUIRED`. **Aucune preuve du `n°280` ne repose sur ces
+bancs** : aucun des 5 fichiers ne touche `datev.js`, `geld.js` ni
+`StatistikBereich.jsx`, et le banc `n280` est vert en isolation (`13/13`)
+**comme** dans la suite complète. La ligne `P3` de la file garde son motif,
+enrichie de cette quatrième mesure.
