@@ -10,7 +10,7 @@ STATUS=✅ **TICK_CLOSED — la SORTIE du `FuhrparkWaechter` est prouvée à l'�
   ⑧ **Piège consigné** : le panneau ouvre sur le filtre **`Woche`** et disait « Keine Benachrichtigungen » avec un badge à 12 — messages datés du 08/10.08. Il faut l'onglet **`Alle`** ; sans cela on invente un défaut.
 LAST_CLOSED=**RETEST `P1` l.93 — sentinelle ② `FuhrparkWaechter`** · registres : SZENARIEN (§ sentinelle ②, ①–⑧), STATE-DIFFS (§ TÜV repoussée), PASS-REGISTRY (`PASS-JOUE`/`FRESH`), EVENT-EFFECT (arête complète + même réserve de déclencheur qu'en ①), IMPACT-GRAPH (arête `fz_tuev` fermée + 5 consommateurs latéraux de `tuevBis`), INVARIANTS (STATUS et IDENTITY tenus ; MONEY/TIME/MATERIAL non touchés et vérifiés), ABDECKUNG (+5 lignes), WORTLAUT-COVERAGE (23.07 (3) `COVERED`), TEST-DATA (aucun `P-*` créé — `FINALTEST-FZ-02` **RESTAURÉ**)
 NEXT_DEFECT=**n267** · **aucun code touché ce tick** (mesure seule : ni lint, ni banc, ni déploiement)
-LAST_COMMIT=`a07c678` (poussé) · LAST_BUILD=**`index-BnEeSyBk.js`** (inchangé, rien de déployé)
+LAST_COMMIT=`dee40d1` (poussé) · LAST_BUILD=**`index-BnEeSyBk.js`** (inchangé, rien de déployé)
   · AUTH_STATE=**authentifié** (serveur Playwright relancé — onglet unique `about:blank` au boot ; session retrouvée sur disque, AUCUN re-login ; Administrator)
 OPEN_RESERVES=inchangées : 2ᵉ écran Bertan/Chris · `materialOffen` l. 3238 · `P0` paie hors Lohn ·
   `state:lohnabschluss` · écriture d'un rôle · TEST 8·10·11·12·15·16·23·24·46·56③·57·58 ·
