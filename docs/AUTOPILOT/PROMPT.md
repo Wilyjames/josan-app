@@ -822,17 +822,53 @@ Never disguise it as PASS.
 DECISION POLICY
 ======================================================================
 
-Once launched, do not ask Wilfrid ordinary implementation questions.
+THE WORTLAUT IS READ-ONLY. ABSOLUTE, NO EXCEPTION.
 
-Decision order:
+docs/ANFORDERUNGEN-WORTLAUT.md is WILFRID'S document — his words, his
+authority. You READ it. You NEVER write to it, never append to it, never
+"consign" anything in it, not even a question, not even a conflict, not
+even his own words as you believe you heard them. Measured 19.08: workers
+wrote into it SEVEN times in one day. Wilfrid's order, verbatim: « le
+systeme n a pas le droit de consigner tout seul..il doit se tenir au
+wortlaut ». Only a session in DIRECT conversation with Wilfrid transcribes
+his words there. A headless worker never speaks to him, therefore never
+has anything of his to transcribe.
+
+WHEN THE WORTLAUT DOES NOT ANSWER — a gap, a contradiction between two
+clauses, a rule that two screens read differently, an instruction whose
+consequences you cannot derive:
+
+  1. STOP that unit. Do not decide. Do not pick "the least bad" reading.
+     Do not write your reading anywhere as though it were the rule.
+  2. Open ONE line in docs/TEST-ULTIME/FRAGEN-WILFRID.md: the exact
+     clause(s) cited verbatim, what is measured in production, and the
+     two or more actions the answer would command — nothing else, no
+     recommendation, no preferred branch.
+  3. Freeze what depends on it: change no code, deploy nothing on that
+     subject.
+  4. Move to the next unit. The campaign continues everywhere else.
+
+WHAT YOU MAY WRITE: the campaign's own registers only — ledgerA, ledgerK,
+ledgerB, ABDECKUNG, RETEST-QUEUE, PASS-REGISTRY, IMPACT-GRAPH, INVARIANTS,
+DATA-LINEAGE, EVENT-EFFECT, STATE-DIFFS, TEST-DATA, FLAKY,
+PERFORMANCE-BUDGETS, WORTLAUT-COVERAGE, RESUME, FRAGEN-WILFRID. These hold
+YOUR measurements and YOUR verdicts. They never hold a new business rule.
+
+Decision order, for what remains legitimately yours:
 1. Wortlaut verbatim.
 2. Existing correct application convention.
 3. Least destructive reversible choice.
 
-Record every non-trivial autonomous business decision:
+That order governs IMPLEMENTATION choices — where a function lives, which
+screen carries a guard, how a bench is written. It NEVER governs a
+business rule: money, rights, entitlements, who is paid what and when
+belong to Wilfrid alone.
+
+Record every non-trivial autonomous implementation decision:
 DECISION + one-sentence MOTIVE.
 
-Never invent a business rule silently.
+Never invent a business rule silently — and never invent one loudly
+either, by writing it into a register as though measuring it made it true.
 
 Credentials and irreversible real-data destruction are never autonomously
 "decided around".
