@@ -79,7 +79,11 @@ describe("n°142 · seconde face — le receveur est prévenu", () => {
   });
 
   it("⑧ la notification porte l'article, la quantité ET la Baustelle d'arrivée", () => {
-    expect(TRANSFER).toMatch(/artikel: artikel\.name, menge: `\$\{m\} \$\{artikel\.einheit \|\| "Stück"\}`, baustelle: aus\.baustelle/);
+    // n°268 — `artikelId` s'est ajouté entre les deux (la clé déterministe de
+    // l'avis, position × personne). Les trois champs de ce test-ci restent
+    // exigés ; on ne fige plus ce qui les sépare, sinon un champ NEUF et
+    // légitime fait rougir un banc qui parle d'autre chose.
+    expect(TRANSFER).toMatch(/artikel: artikel\.name,.*menge: `\$\{m\} \$\{artikel\.einheit \|\| "Stück"\}`, baustelle: aus\.baustelle/);
   });
 
   it("⑨ c'est la MÊME notification que la sortie de Lager — une seule règle", () => {

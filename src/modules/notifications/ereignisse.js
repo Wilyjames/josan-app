@@ -374,10 +374,34 @@ export function materialGeplantNotif(baustelle, ziel = {}) {
   };
 }
 
+/** La marque de la famille « Material übernommen » — n°268. Le préfixe est la
+ *  SIGNATURE de l'émetteur : sans lui, le balayage retirerait des messages du
+ *  même type écrits par quelqu'un d'autre. */
+export const UEBERNOMMEN_PRAEFIX = "material-uebernommen:";
+
+/** n°268 — la clé DÉTERMINISTE d'un avis de remise : (position × personne).
+ *  Le producteur (`materialRepository`, au moment du geste) et la sentinelle
+ *  (`MaterialWaechter`, qui repasse devant le fait) la composent avec la MÊME
+ *  fonction — deux fabriques d'id finissent par diverger, et c'est alors
+ *  l'avis qui survit à son fait. */
+export function uebernommenBasis(o = {}) {
+  return `${UEBERNOMMEN_PRAEFIX}${o.artikelId}:${String(o.baustelle || "").toLowerCase().replace(/\s+/g, "-")}`;
+}
+export function uebernommenId(maId, o = {}) {
+  return (o && o.artikelId && maId) ? `${uebernommenBasis(o)}:ma:${maId}` : null;
+}
+
 /** Ausgabe an einen Mitarbeiter: erscheint zusätzlich in seiner Glocke und
- * öffnet direkt „Mein Material“. */
-export function materialAusgegebenNotif(maId, { artikel, menge, baustelle } = {}) {
+ * öffnet direkt „Mein Material“.
+ * n°268 — l'id est DÉTERMINISTE dès que la position et la personne sont
+ * connues : une seconde remise de la même position au même homme REMPLACE
+ * (Wortlaut §39, pas de doublons), et la sentinelle sait quoi retirer le jour
+ * où il ne porte plus rien. Sans `artikelId` (appel ancien), pas de clé : on
+ * n'écrit surtout pas `id: undefined`, qui écraserait l'id généré par `sende`. */
+export function materialAusgegebenNotif(maId, { artikel, artikelId, menge, baustelle } = {}) {
+  const id = uebernommenId(maId, { artikelId, baustelle });
   return {
+    ...(id ? { id } : {}),
     an: "ma:" + maId,
     typ: "material_ausgegeben",
     prioritaet: "wichtig",
@@ -385,6 +409,28 @@ export function materialAusgegebenNotif(maId, { artikel, menge, baustelle } = {}
     text: `${artikel || "Material"}${menge ? " · " + menge : ""}${baustelle ? " · " + baustelle : ""} — bitte Rückgabe im Blick behalten.`,
     ziel: { tab: "material" },
   };
+}
+
+/** n°268 — LA SORTIE DE « Material übernommen », qui a DEUX populations.
+ *
+ *  · MARQUÉE — l'id porte la signature (position × personne) : le soll décide,
+ *    exactement comme pour les relances des sentinelles (`hinfaelligeMeldungIds`).
+ *  · NON MARQUÉE — les avis posés AVANT le n°268 ont un id aléatoire : aucune
+ *    position ne peut leur être rattachée. On ne juge QUE ce qu'on sait lire
+ *    (loi du balayage groupé) : ceux-là ne tombent que lorsque leur
+ *    destinataire ne porte PLUS RIEN nulle part — son obligation est éteinte,
+ *    quel que soit l'avis qui la rappelait. Tant qu'il porte quelque chose, on
+ *    ne peut pas savoir si l'avis parlait de ça : on le laisse.
+ */
+export function hinfaelligeUebernommenIds(liste = [], sollIds = [], traegerMitBestand = []) {
+  const behalten = new Set((sollIds || []).filter(Boolean).map(String));
+  const traegt = new Set((traegerMitBestand || []).filter(Boolean).map((x) => "ma:" + x));
+  return (liste || [])
+    .filter((n) => n && n.id && n.typ === "material_ausgegeben")
+    .filter((n) => (String(n.id).startsWith(UEBERNOMMEN_PRAEFIX)
+      ? !behalten.has(String(n.id))
+      : !traegt.has(String(n.an))))
+    .map((n) => n.id);
 }
 
 /** Ein Mitarbeiter hat Material selbst per QR mitgenommen. */
@@ -397,11 +443,15 @@ export function materialMitgenommenNotif({ artikel, menge, baustelle, maName, zu
   };
 }
 
+/** La marque de la famille « Mindestbestand » — n°268, même raison que
+ *  `UEBERNOMMEN_PRAEFIX` : l'émetteur signe, donc il peut retirer. */
+export const BESTAND_NIEDRIG_PRAEFIX = "material-bestand:";
+
 /** Lagerbestand unter Mindestbestand: wichtige Meldung für Materialwirtschaft. */
 export function materialBestandNiedrigNotif({ id, name, bestand, mindest } = {}) {
   const leer = Number(bestand) <= 0;
   return {
-    id: id ? "material-bestand:" + id : undefined,
+    id: id ? BESTAND_NIEDRIG_PRAEFIX + id : undefined,
     an: "dispo:material",
     typ: "material_bestand_niedrig",
     prioritaet: leer ? "kritisch" : "wichtig",

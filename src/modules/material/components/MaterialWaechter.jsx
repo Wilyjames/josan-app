@@ -9,8 +9,9 @@
 import { useEffect, useMemo, useRef } from "react";
 import { clean } from "../../../lib/format.js";
 import { useMaterial } from "../hooks.js";
-import { offeneRueckgaben, traegerAnteile } from "../logic.js";
-import { rueckgabeFaelligNotifikationen, RUECKGABE_FAELLIG_PRAEFIX }
+import { artikelStand, offeneRueckgaben, traegerAnteile } from "../logic.js";
+import { rueckgabeFaelligNotifikationen, RUECKGABE_FAELLIG_PRAEFIX,
+  BESTAND_NIEDRIG_PRAEFIX, hinfaelligeUebernommenIds, uebernommenId }
   from "../../notifications/ereignisse.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 
@@ -43,9 +44,9 @@ export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
     // L'id vient du mouvement (`empfaengerId`, écrit par le repository à
     // l'Ausgabe) ; le rapprochement par NOM ne sert que de repli pour les
     // remises anciennes qui n'en portent pas.
-    const traegerVon = (o) => traegerAnteile(mat.bewegungen,
-      { artikelId: o.artikelId, baustelle: o.baustelle,
-        menge: Math.round(((o.menge || 0) - (o.inPruefung || 0)) * 100) / 100 })
+    const traegerVon = (o, menge = Math.round(((o.menge || 0) - (o.inPruefung || 0)) * 100) / 100) =>
+      traegerAnteile(mat.bewegungen,
+        { artikelId: o.artikelId, baustelle: o.baustelle, menge })
       .anteile.map((t) => {
         const ausId = clean(t.bewegung && t.bewegung.empfaengerId);
         const m = !ausId && t.name
@@ -53,7 +54,23 @@ export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
         return { id: ausId || (m && m.id) || null, name: t.name, menge: t.menge };
       });
     const notifs = rueckgabeFaelligNotifikationen(offen, traegerVon);
-    const signatur = notifs.map((n) => n.id + "|" + n.text).join(";");
+    // n°268 — CE QUE LES AVIS DU GESTE DEVRAIENT ENCORE DIRE, AUJOURD'HUI.
+    // `traegerVon` avec la menge PLEINE (sans retirer l'inPrüfung) : « Material
+    // übernommen » s'adresse au MA, et l'écran du MA (`meinMaterial`, NOCH BEI
+    // MIR) compte encore chez lui ce dont la Rückgabe attend sa Freigabe. Une
+    // Rückgabe déposée n'est pas une Rückgabe bookée.
+    const porteurs = offen.map((o) => ({ o, t: traegerVon(o, o.menge).filter((x) => x && x.id && (x.menge || 0) > 0) }));
+    const uebernommenSoll = porteurs.flatMap(({ o, t }) => t.map((x) => uebernommenId(x.id, o)).filter(Boolean));
+    const traegerMitBestand = [...new Set(porteurs.flatMap(({ t }) => t.map((x) => x.id)))];
+    // Le stock est repassé au-dessus du Mindestbestand → « bitte nachbestellen »
+    // n'a plus d'objet. `artikelStand().imLager` est la règle du module, celle
+    // que le producteur lit déjà avant d'alerter.
+    const bestandSoll = (mat.inventar || [])
+      .filter((a) => a && a.mindest != null
+        && Number(artikelStand(a, mat.bewegungen).imLager) < Number(a.mindest))
+      .map((a) => BESTAND_NIEDRIG_PRAEFIX + a.id);
+    const signatur = [notifs.map((n) => n.id + "|" + n.text).join(";"),
+      uebernommenSoll.join(","), traegerMitBestand.join(","), bestandSoll.join(",")].join("#");
     if (signatur === zuletzt.current) return;
     zuletzt.current = signatur;
     // ENTRER puis SORTIR, dans cet ordre et dans le même tour (n°266).
@@ -69,6 +86,20 @@ export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
       // l'émission ET de la survie.
       await notificationsRepository.raeumeAuf({ praefix: RUECKGABE_FAELLIG_PRAEFIX,
         typen: ["material_rueckgabe_faellig"], sollIds: notifs.map((n) => n.id) });
+      // n°268 — LA SORTIE DES AVIS ÉCRITS PAR LE GESTE, pas par une sentinelle.
+      // Le n°266 avait donné la sortie aux sentinelles : elles repassent devant
+      // leur fait, donc elles peuvent constater qu'il a cessé. « Material
+      // übernommen » et « Mindestbestand unterschritten » sont émis UNE FOIS,
+      // au moment du geste — personne ne repassait jamais devant eux. Mesuré en
+      // production le 19.08 : deux hommes qui ne portaient plus rien gardaient
+      // leur « bitte Rückgabe im Blick behalten », et un article revenu à 5 au
+      // Lager gardait son « Bestand 2, Mindestbestand 3 ». Famille (iii), une
+      // porte plus loin. La sentinelle, qui repasse déjà, porte leur sortie.
+      const posee = await notificationsRepository.meldungenVomTyp(["material_ausgegeben"]);
+      const weg = hinfaelligeUebernommenIds(posee, uebernommenSoll, traegerMitBestand);
+      if (weg.length) await notificationsRepository.zurueckziehenAlle(weg);
+      await notificationsRepository.raeumeAuf({ praefix: BESTAND_NIEDRIG_PRAEFIX,
+        typen: ["material_bestand_niedrig"], sollIds: bestandSoll });
     })().catch((e) => console.warn("[material] waechter", e));
   }, [offen, mat.laedt, mat.inventar, mat.bewegungen, mitarbeiter]);
 

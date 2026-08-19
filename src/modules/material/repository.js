@@ -247,7 +247,7 @@ const kv = {
     await sSet(MATERIAL_KEY, { ...S, bewegungen: [...S.bewegungen, neu], audit });
     if (typ === "ausgabe" && neu.empfaengerId)
       materialMelden(materialAusgegebenNotif(neu.empfaengerId, {
-        artikel: artikel.name, menge: `${m} ${artikel.einheit || "Stück"}`, baustelle: neu.baustelle,
+        artikel: artikel.name, artikelId, menge: `${m} ${artikel.einheit || "Stück"}`, baustelle: neu.baustelle,
       }));
     if (typ === "ausgabe" && clean(neu.empfaenger)
       && clean(neu.empfaenger).toLowerCase() === clean(neu.wer).toLowerCase())
@@ -528,7 +528,7 @@ const kv = {
     // l'intéressé l'apprenne — il le découvrait dans « NOCH BEI MIR ».
     if (aus.empfaengerId)
       materialMelden(materialAusgegebenNotif(aus.empfaengerId, {
-        artikel: artikel.name, menge: `${m} ${artikel.einheit || "Stück"}`, baustelle: aus.baustelle,
+        artikel: artikel.name, artikelId, menge: `${m} ${artikel.einheit || "Stück"}`, baustelle: aus.baustelle,
       }));
     return { transferId, rueck, aus };
   },
