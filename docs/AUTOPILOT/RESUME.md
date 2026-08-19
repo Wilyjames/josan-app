@@ -18,7 +18,7 @@ LAST_CLOSED=**RETEST `P2` l.91 — `n°266`** · registres : SZENARIEN ⑦⑧, S
   console/réseau), PASS-REGISTRY (n°266 et n°265 : `PASS-PARTIEL` → **`PASS-JOUE`**), EVENT-EFFECT
   (retour prouvé + ligne neuve), INVARIANTS (STATUS rétabli pour les relances, **violé pour les avis**)
 NEXT_DEFECT=**n267** · **aucun code touché ce tick** (mesure seule : ni lint, ni banc, ni déploiement)
-LAST_COMMIT=`fecbee7` (poussé) · LAST_BUILD=**`index-BnEeSyBk.js`** · Version `5b9975e2-02e1-4877-bdc5-6de26f90bc0a`
+LAST_COMMIT=`e4df6e3` (poussé) · LAST_BUILD=**`index-BnEeSyBk.js`** · Version `5b9975e2-02e1-4877-bdc5-6de26f90bc0a`
   · AUTH_STATE=**authentifié** (serveur Playwright redémarré, session retrouvée sur disque, AUCUN re-login ; profil Administrator)
 OPEN_RESERVES=inchangées : 2ᵉ écran Bertan/Chris · `materialOffen` l. 3238 · `P0` paie hors Lohn ·
   `state:lohnabschluss` · écriture d'un rôle · TEST 8·10·11·12·15·16·23·24·46·56③·57·58 ·
