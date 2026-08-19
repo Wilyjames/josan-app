@@ -19695,3 +19695,133 @@ pas les sources. Famille **(ii)**.
 `p2-n272-B-nachweis-buero-feiertag-25-12-120-euro.jpeg` ·
 `p2-n272-C-lohnmonat-dez-165-inchange.jpeg` · `p2-n272-D-sol-rendu-dez-165-buero-efface.jpeg` ·
 réseau `p2-n272-reseau-rest.txt`.
+
+---
+
+## RETEST `P0` (l.110) — LE STUNDENZETTEL LISAIT LE PLAN, LA PAIE PAYAIT LE RÉEL · **DÉFAUT `n°275`** — `CLOSED`
+
+**Statut : ✅ PASS-JOUÉ — défaut nommé au tick précédent, corrigé, déployé et RE-MESURÉ SUR LE CHUNK NEUF.**
+Builds : rouge `index-BpHsg73n.js` → correctif `index-DRc-yh0y.js` (Version ID `37ebcae9-04f3-4fcd-b88f-e40687eebf75`) → balayage de famille `index-BMYiMHUq.js` (Version ID `5a768e93-4f11-4ebe-886b-bd0c1bbfb7ae`). `script[src]` relu AVANT chaque mesure.
+
+### ⓪ LE SOLL, ÉCRIT AVANT LE GESTE, DÉRIVÉ DE LA PRODUCTION — jamais de l'implémentation
+
+La Ist-Zeit a d'abord été **lue à la source**, dans `Durchführung ▸ Präsenz-Kontrolle`, en inspectant les **valeurs de formulaire** (`input.value`) et non le texte — le piège documenté :
+
+| champ | valeur mesurée |
+|---|---|
+| `P-TEST17-STORNO · Do 20.08.26 · T4-MA-STORNO · 100 SI` | `geplant 07:00–15:00` |
+| `Ist von` | **`09:00`** |
+| `Ist bis` | **`13:00`** |
+| les trois autres lignes du même écran (`T14-MA-C`, `T14-MA-B ×2`) | `Ist von`/`Ist bis` **vides** |
+
+Le SOLL s'en déduit par les seules règles de la maison :
+`09:00–13:00` = 240 min bruts ; la Pausenregel (`≥5 h → 30 min`) **ne mord pas** sous 5 h → pause **0** → **240 min nettes = 4,00 h**.
+Taux : `Grundlohn 15,00 €/h` + `Zusatz 100 SI 7,00 €/h` = **22,00 €/h** (les deux lus sur le document lui-même).
+→ `4 × 15,00 = **60,00 €**` · `4 × 7,00 = **28,00 €**` · **total `88,00 €`**.
+AZK : `Soll 80 h`, `Ist 4 h` → `Abbau **76**` → `AZK NEU **-76**`.
+VMA : `4 h < 8 h` → `0` (inchangé : le plan à 7,5 h n'en ouvrait pas non plus).
+
+### ① LE DÉFAUT, MESURÉ À L'ÉCRAN AVANT TOUT CORRECTIF (`index-BpHsg73n.js`)
+
+`Lohn ▸ Nachweis · T4-MA-STORNO · August 2026` — Nachweis **Baustelle** :
+
+| ligne du gabarit | AVANT |
+|---|---|
+| En-tête `Grundlohn` / `Ges. Lohn Stunden` | `7,5 Std.` |
+| Damier `100 SI` | `7,5` |
+| Ligne journalière `Do 20.08.` | `VON **07:00** · BIS **15:00** · PAUSE **0,5** · STD. **7,5**` |
+| `Grundlohn` | `7,5 × 15,00 € = **112,50 €**` |
+| `100 – SI` | `7,5 × 7,00 € = **52,50 €**` |
+| **`Lohnkosten-Gesamt`** | **`165,00 €`** |
+| `AZK Iststunden` / `Abbau (+)` / `AZK NEU` | `7,5` / `72,5` / **`-72,5`** |
+| Journal AZK | `AZK Abbau −72,5 · **Ist 7,5 h unter Soll 80 h (Vertrag)** · 0 → -72,5` |
+
+`Lohn ▸ Lohn-Monat`, **même homme, même mois, même unique Schicht** : `1 · **4:00** · **88,00 €** · −6,98 € · 81,02 €`.
+
+**`77,00 €` d'écart entre la feuille d'heures que l'homme signe et la ligne envoyée au Steuerberater — et `3,5 h` d'écart sur son compte-temps officiel.**
+Capture : `n275-A-defaut-nachweis-7-5h-165-euro-contre-lohn-4h-88.png`.
+
+### ② LA CAUSE — famille **(ii)**, une valeur que ce document-là ne lisait pas
+
+`logic.js#lohnEinsatz` passe `ist[e.id]` à `lib/lohn.js#lohnVoll`, qui **substituait déjà** von/bis/net dès `istRec.st === "ok"`. Mais la substitution vivait **enfouie dans le corps de `lohnVoll`** : seul son appelant en profitait. `nachweis.js#nachweisMonat` n'avait **aucun paramètre `ist`** et bâtissait chaque ligne sur `e.von` / `e.bis` / `H(e.net)` — le **PLAN**.
+
+### ③ LE CORRECTIF — la question sort du corps et prend un nom
+
+`lib/lohn.js#istEinsatz(e, istRec) → { e, ist }` : **UNE** autorité pour « quelles heures comptent vraiment », exactement comme `zuschlagPflicht` (n°233) et `geldLinie` (n°230) avant elle. `lohnVoll` l'appelle ; `nachweisMonat` l'appelle ; le reste suit.
+Un relevé absent, `offen`, vide ou impossible (`07:00-07:00`, `25:99` — `netMinutes`) rend le **plan intact** : on ne devine jamais une durée.
+`ist` descend ensuite à `azkVormonatAuto`, `azkJournalFuer` et `nachweisReihe` (série PDF), et le câblage écran passe par `LohnBereich → NachweisTab`.
+**Les Zuschläge suivent la MÊME plage** (`zuschlagStunden(sd, eff, d)`) : une fenêtre de nuit qu'on n'a pas atteinte ne se majore plus.
+
+### ④ LA RE-MESURE, AU CENT, SUR LE CHUNK NEUF (`index-DRc-yh0y.js`)
+
+| ligne du gabarit | AVANT | **APRÈS** | SOLL ⓪ |
+|---|---|---|---|
+| En-tête `Grundlohn` / `Ges. Lohn Stunden` | `7,5 Std.` | **`4 Std.`** | 4 |
+| Damier `100 SI` | `7,5` | **`4`** | 4 |
+| `VON` / `BIS` | `07:00` / `15:00` | **`09:00` / `13:00`** | 09:00–13:00 |
+| `PAUSE` | `0,5` | **`—`** | 0 |
+| `STD.` | `7,5` | **`4`** | 4 |
+| `Grundlohn` | `112,50 €` | **`4 × 15,00 € = 60,00 €`** | 60,00 |
+| `100 – SI` | `52,50 €` | **`4 × 7,00 € = 28,00 €`** | 28,00 |
+| **`Lohnkosten-Gesamt`** | **`165,00 €`** | **`88,00 €`** | **88,00** |
+| `AZK Iststunden` | `7,5` | **`4`** | 4 |
+| `AZK Abbau (+)` | `72,5` | **`76`** | 76 |
+| `AZK NEU` | `-72,5` | **`-76`** | -76 |
+| Journal AZK · motif | `Ist **7,5** h unter Soll 80 h` | **`Ist 4 h unter Soll 80 h (Vertrag)`** | Ist 4 h |
+| Journal AZK · solde | `0 → -72,5` | **`0 → -76`** | 0 → -76 |
+
+**Les deux documents officiels disent désormais le même nombre.** Capture : `n275-B-apres-correctif-nachweis-4h-88-euro-azk-76.png`.
+
+### ⑤ LE BALAYAGE DE FAMILLE A TROUVÉ UNE SECONDE OCCURRENCE — CORRIGÉE DANS LE MÊME COMMIT
+
+Le Nachweis réparé, la relecture du `Mitarbeiter-Verlauf` a montré, **sur la même Schicht** :
+`Do 20.08.26 · P-TEST17-STORNO · 100 SI · **07:00-15:00 · 4:00** · 22,00 € · 88,00 €`.
+La durée et l'argent étaient justes — **la plage restait celle du plan**. `07:00–15:00` ne fait pas 4 h : la cellule affichait deux faits qui se nient. C'est **exactement la leçon `n°195`**, deuxième occurrence, dans les deux surfaces du MODULE (`LohnBereich.jsx` l.465 `MonatTab` et l.723 `VerlaufTab`) — l'écran **legacy** l'avait déjà, lui, depuis le `n°195`.
+
+**Cause** : `lohnEinsatz` ne rendait pas la plage retenue ; les écrans reprenaient `e.uhrzeit`. **Correctif** : `lohnEinsatz` rend `von`/`bis` et `logic.js#lohnZeitraum(e, L)` pose **la** question une seule fois, avec la condition qu'appliquait déjà la fiche legacy (`L.ist` d'abord — sans relevé, la graphie d'import de la Schicht reste **mot pour mot**).
+
+**Re-mesure sur `index-BMYiMHUq.js`** :
+
+| surface | AVANT | **APRÈS** |
+|---|---|---|
+| `Mitarbeiter-Verlauf ▸ MONATS-DETAIL` | `07:00-15:00 · 4:00` | **`09:00-13:00 · 4:00`** |
+| `Lohn-Monat ▸ ligne dépliée` | `07:00-15:00 · 4:00` | **`09:00-13:00 · 4:00`** |
+
+Capture : `n275-C-balayage-verlauf-09-13-au-lieu-de-07-15.png`.
+
+**Troisième occurrence corrigée sans preuve écran** (le chemin n'est atteignable qu'avec un `Ausfall bezahlt` PORTANT une Ist-Zeit — cas qui n'existe pas en production) : `logic.js#lohnEinsatz` recalculait les Zuschläge d'un `Ausfall bezahlt` avec `{...e, net: base.net}` — les minutes RÉELLES mais la plage du PLAN. Il passe désormais par `istEinsatz`. **RÉSERVE écrite**, prouvée au banc seulement.
+
+### ⑥ TÉMOINS — CE QUI NE DEVAIT PAS BOUGER N'A PAS BOUGÉ
+
+* **Le voisin qui passait avant** : `Lohn-Monat` inchangé au cent sur les deux chunks — `T4-MA-STORNO 1 · 4:00 · 88,00 € · −6,98 € · 81,02 €`, `Summe 3 · 19:00 · 88,00 € · 81,02 €`.
+* **L'homme sans relevé** : `Nachweis · T14-MA-B · August 2026` **identique** — `Do 20.08. 07:00/15:00 · Pause 0,5 · 7,5` ; `So 23.08. 18:00/02:00 · Pause 0,5 · 7,5 · NZ 2,81 · SZ 5,63` ; damier `100 SI 15 · KRANK 24 · URLAUB 16` ; `Grundlohn 31 Std.` ; `Iststunden 55`. **Le correctif ne touche que celui qui a un relevé.**
+* **Les mois sans relevé du même homme** : `Dezember 2026 · 7:30 · 165,00 €`, `Januar 2027 · 7:30 · 165,00 €`, `Februar 2027 · 7:30 · 165,00 €`, `Summe 4 · 26:30 · 583,00 €` — inchangés.
+
+### ⑦ CONSOLE · RÉSEAU · ÉCRITURES
+
+* `browser_console_messages` niveau **error** : **0** (les deux chunks).
+* Chunk `index-DRc-yh0y.js` : **577** requêtes `/rest/v1/`, **toutes `[200]`** — zéro 1xx/3xx/4xx/5xx.
+* Chunk `index-BMYiMHUq.js` : **188** requêtes `/rest/v1/`, **zéro 3xx/4xx/5xx**.
+* **ZÉRO écriture** : aucun `POST` / `PATCH` / `PUT` / `DELETE` sur les deux passes. Ce tick est **purement lecteur** — aucun objet `P-*` créé, aucun effacé, sol rendu à l'identique **par construction**.
+
+### ⑧ BANC `n275` — DEUX ÉTAGES, ROUGE-AVANT MESURÉ
+
+`src/modules/lohn/__tests__/n275-der-stundenzettel-las-den-plan.test.js`.
+**ROUGE-AVANT : `11 failed | 4 passed (15)`** (`vitest-n275-rouge-avant.log`) — les 4 verts sont ceux qui **constatent le défaut** (`netMinutes`, l'état `sansIst`).
+**APRÈS : `16 passed (16)`**. Suite complète : **`533 fichiers · 8208 tests`, verts**. `eslint` sur les 6 fichiers touchés : **0**.
+
+* **UNIT** — `netMinutes` ; `istEinsatz` (le réel remplace le plan, et **cinq silences** rendent le plan INTACT par identité d'objet) ; la ligne du Nachweis avant/après ; en-tête + damier + les deux `kontrollen` du gabarit ; l'AZK (`ist 4 · abbau 76 · neu -76` contre `7,5 · 72,5 · -72,5`) ; **contre-témoin Zuschläge** (dimanche prévu `18:00–02:00`, réel `18:00–22:00` → `NZ` passe de `>0` à **`0`**, `SZ = 4 h`).
+* **KETTE** — `lohnVoll` → les DEUX portes (`nachweisMonat` **et** `berechneLohnMonat`) rendent **le même `88,00 €`** ; **AVAL** `nachweisVorlageDaten` (les **cellules** du gabarit imprimé : `von`, `bis`, `Std.`, `Pause`, `Gesamt`, `azk`), `azkJournalFuer` (motif `« Ist 4 h unter Soll 80 h (Vertrag) »`, jamais `7,5`), `nachweisReihe` (série PDF), `maVerlauf`, `maMonatDetail` + `lohnZeitraum` ; **NON-RÉGRESSION** (sans relevé rien ne bouge ; un relevé d'une AUTRE Schicht ne déteint pas) ; **DIFFÉRENTIEL** (deux hommes, un seul relevé : seul le sien bouge).
+
+Les attendus viennent **de la production et des règles** (`4:00 h`, `88,00 €`, `-76`) — **jamais** de l'implémentation.
+
+### ⑨ CE QUI RESTE OUVERT, ET POURQUOI
+
+* Le **PDF de la série Verlauf** (`nachweisReihe` → `nachweisVerlaufPdfErzeugen`) est prouvé au **banc** (cellules du gabarit) et son câblage est lu dans le code (`ist` en portée dans `VerlaufTab`), **pas ouvert à l'écran** : le fichier part en téléchargement `doc.save()`, hors du canal de mesure du navigateur partagé. **RÉSERVE** avec sa condition de sortie : rejouer avec le lecteur `pdfjs` déjà écrit (`t55-verif-pdf.mjs`).
+  Le **PDF d'un seul mois**, lui, est prouvé : `NachweisTab` lui passe **l'objet `n` exactement mesuré à l'écran** au ④.
+* Les **5 portes d'export et le DATEV** n'étaient **pas** touchés par ce défaut : ils lisent `berechneLohnMonat`, ist-conscient depuis toujours — **mesuré**, `88,00 €` avant comme après.
+
+### ⑩ DÉCISIONS AUTONOMES
+
+* **DÉCISION** : aucun marqueur visuel « Ist » n'est ajouté à la ligne du Stundenzettel. **MOTIF** : la plage imprimée EST désormais la vraie ; un chip exigerait une chaîne neuve en six langues, et les traductions automatiques de `"Ist"` sont fausses (`en` « Is », `tr` « öyle mi », `pl` « jest », `ro` « este » — le verbe, pas le substantif). Poser un mot faux sur un document officiel serait pire que le silence.
+* **DÉCISION** : `lohnZeitraum` teste `L.ist` **avant** `von`/`bis`. **MOTIF** : c'est la condition qu'appliquait déjà la fiche de paie legacy depuis le `n°195` ; sans relevé, l'écran garde MOT POUR MOT la graphie de la Schicht (`uhrzeit` peut porter une forme d'import que `von-bis` réécrirait en silence).

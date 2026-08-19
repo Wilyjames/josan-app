@@ -2736,3 +2736,54 @@ Büro (voir INVARIANTS · SINGLE_SOURCE, et RETEST-QUEUE `P1`).
 
 **RESTORE** — sol rendu à l'identique : les deux onglets disparaissent, `FEIERTAG —`,
 `BÜRO —`, `165,00 €` au Nachweis comme au Lohn-Monat. **Aucun objet `P-*` ne subsiste.**
+
+---
+
+## 19.08.2026 · `n°275` — UN TICK QUI N'A RIEN ÉCRIT, ET COMMENT ON LE PROUVE
+
+Ce RETEST corrige un **calcul de lecture** : rien n'y est saisi, validé, supprimé
+ni déplacé. Le STATE-DIFF ne porte donc pas sur une donnée mutée, mais sur ce
+que les **écrans** rendent du MÊME sol, avant et après le correctif.
+
+### BEFORE — production, chunk `index-BpHsg73n.js`
+
+| surface | valeur lue |
+|---|---|
+| `Durchführung ▸ Präsenz-Kontrolle` · `P-TEST17-STORNO · Do 20.08.26` | `VOM EINSATZLEITER BESTÄTIGT · geplant: 2 · **mit Ist-Zeit: 1**` ; **`Ist von 09:00` / `Ist bis 13:00`** sur la ligne `T4-MA-STORNO` (valeurs de formulaire), les 3 autres lignes **vides** |
+| `Lohn ▸ Lohn-Monat · 2026-08` | `T4-MA-STORNO 1 · **4:00** · **88,00 €** · −6,98 € · 81,02 €` — `Summe 3 · 19:00 · 88,00 € · 81,02 €` |
+| `Lohn ▸ Nachweis · T4-MA-STORNO` | `07:00 / 15:00 · Pause 0,5 · **7,5** · Grundlohn 112,50 € · 100–SI 52,50 € · **Gesamt 165,00 €**` — `AZK Ist 7,5 · Abbau 72,5 · **NEU -72,5**` — journal `« Ist 7,5 h unter Soll 80 h (Vertrag) » · 0 → -72,5` |
+| `Lohn ▸ Mitarbeiter-Verlauf ▸ MONATS-DETAIL` | `**07:00-15:00** · 4:00 · 22,00 € · 88,00 €` |
+| `Lohn ▸ Nachweis · T14-MA-B` (témoin sans relevé) | `Do 20.08. 07:00/15:00 · 0,5 · 7,5` ; `So 23.08. 18:00/02:00 · 0,5 · 7,5 · NZ 2,81 · SZ 5,63` ; damier `100 SI 15 · KRANK 24 · URLAUB 16` ; `Grundlohn 31 Std.` ; `Iststunden 55` |
+
+### ACTION
+
+**Aucune sur la donnée.** Deux déploiements de code :
+`index-DRc-yh0y.js` (Version ID `37ebcae9-04f3-4fcd-b88f-e40687eebf75`) puis
+`index-BMYiMHUq.js` (Version ID `5a768e93-4f11-4ebe-886b-bd0c1bbfb7ae`).
+Les seuls gestes joués dans l'app sont des **lectures** : choix de profil, de
+Reiter, de Mitarbeiter, dépli d'une ligne.
+
+### AFTER — chunk `index-BMYiMHUq.js`
+
+| surface | valeur lue | verdict |
+|---|---|---|
+| `Lohn ▸ Nachweis · T4-MA-STORNO` | `**09:00 / 13:00** · Pause **—** · **4** · Grundlohn **60,00 €** · 100–SI **28,00 €** · **Gesamt 88,00 €** · en-tête **4 Std.** · damier **4**` — `AZK Ist **4** · Abbau **76** · **NEU -76**` — journal **`« Ist 4 h unter Soll 80 h (Vertrag) » · 0 → -76`** | **CHANGEMENT ATTENDU** — exactement le SOLL écrit avant le geste |
+| `Lohn ▸ Mitarbeiter-Verlauf ▸ MONATS-DETAIL` | `**09:00-13:00** · 4:00 · 22,00 € · 88,00 €` | **CHANGEMENT ATTENDU** (balayage de famille) |
+| `Lohn ▸ Lohn-Monat` ligne dépliée | `**09:00-13:00** · 4:00 · 88,00 € · – · 88,00 €` | **CHANGEMENT ATTENDU** (balayage de famille) |
+| `Lohn ▸ Lohn-Monat` agrégats | `T4-MA-STORNO 1 · 4:00 · 88,00 € · −6,98 € · 81,02 €` — `Summe 3 · 19:00 · 88,00 € · 81,02 €` | **INCHANGÉ** ✔ |
+| `Lohn ▸ Nachweis · T14-MA-B` | **identique ligne à ligne** à l'état BEFORE | **INCHANGÉ** ✔ |
+| `Mitarbeiter-Verlauf` périodes du même homme | `Dez 2026 7:30 · 165,00 €` · `Jan 2027 7:30 · 165,00 €` · `Feb 2027 7:30 · 165,00 €` · `Summe 4 · 26:30 · 583,00 €` | **INCHANGÉ** ✔ |
+
+### EXPECTED_CHANGES
+
+Les quatre lignes marquées **CHANGEMENT ATTENDU** — et rien d'autre : seules les
+surfaces qui affichaient une durée ou une plage issue du PLAN pour une Schicht
+**porteuse d'une Ist-Zeit tranchée**.
+
+### UNEXPECTED_CHANGES
+
+**AUCUN.** Et la preuve ne repose pas seulement sur la relecture des écrans :
+sur les deux passes cumulées, **765 requêtes `/rest/v1/`, zéro `3xx`/`4xx`/`5xx`,
+et zéro `POST` / `PATCH` / `PUT` / `DELETE`**. Aucune clé n'a changé de version,
+aucun objet `P-*` n'a été créé, donc **aucun n'a eu à être effacé** : le sol est
+rendu à l'identique par construction, pas par nettoyage. Console `error` : **0**.

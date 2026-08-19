@@ -20,7 +20,7 @@
 //  majoration ÜZ et ne va PAS au compte — jamais les deux à la fois.
 // ============================================================
 import { dayDate, isoDay } from "../../lib/dates.js";
-import { rateFor, zuschlaegeFuer, maByName, zusatzFuer, kategorienLohn, ueberzeitZuschlagFuer, geldLinie, zuschlagPflicht, ZUSCHLAG_DEF } from "../../lib/lohn.js";
+import { rateFor, zuschlaegeFuer, maByName, zusatzFuer, kategorienLohn, ueberzeitZuschlagFuer, geldLinie, zuschlagPflicht, istEinsatz, ZUSCHLAG_DEF } from "../../lib/lohn.js";
 import { funktionsCode, funktionsLabel, FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, zeitKategorie } from "../../lib/funktionen.js";
 import { vertragMitVolumen, vertragsart, zuschlaegeErlaubt, azkMonat, ueberzeitRegel } from "../../lib/vertrag.js";
 
@@ -171,8 +171,14 @@ const TAGE_KURZ = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
  *  Mettre le Soll à 0 ne vaut pas mieux : l'écart deviendrait un Aufbau de
  *  +7,5 h, un crédit d'heures tout aussi imaginaire.
  *  Sans Soll propre, il n'y a pas d'AZK — on le DIT au lieu de l'inventer. */
+/** `ist` — RETEST P0 · DÉFAUT n°275 (19.08). Le constat de Durchführung
+ *  (`state:ist`, `{ [einsatzId]: { st, von, bis } }`) : quand une Ist-Zeit est
+ *  TRANCHÉE, elle remplace le plan — c'est déjà ce que fait la porte de paie
+ *  depuis toujours (`lohnEinsatz` → `lohnVoll`). Ce document ne le savait pas
+ *  et imprimait 7,5 h · 165,00 € là où l'homme était payé 4 h · 88,00 €.
+ *  L'autorité de la substitution est UNE : `lib/lohn.js#istEinsatz`. */
 export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = [],
-  azkVormonat = 0, sollStunden = null, ohneEigenenSoll = false }) {
+  azkVormonat = 0, sollStunden = null, ohneEigenenSoll = false, ist = {} }) {
   const ma = maByName(sd, name) || { name };
   // Bloc 12 : le Soll vient du contrat, mais son VOLUME reste réglable
   // (sd.vertragStunden) — le catalogue ne fournit que les défauts.
@@ -194,18 +200,23 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     const d = dayDate(e.monday, e.tag);
     if (!d || isoDay(d).slice(0, 7) !== monat) continue;
     if (!e.wirk || !e.wirk.zaehlt) continue; // storniert / gelöscht / non confirmé : dehors
+    // n°275 : à partir d'ici, `eff` — le réel constaté quand il est tranché,
+    // le plan sinon. Toute la ligne (plage, pause, heures, Zuschläge, VMA) se
+    // bâtit sur LUI : une heure qui n'a pas été travaillée ne s'imprime pas,
+    // et une fenêtre de nuit qu'on n'a pas atteinte ne se majore pas.
+    const { e: eff } = istEinsatz(e, (ist || {})[e.id]);
     const code = funktionsCode(e.funktion);
     // n°233 : le Stundenzettel lisait `e.wirk.zuschl` — toujours faux pour un
     // Ausfall bezahlt. Il documentait donc NZ/SZ/FZ à « — » pendant que la
     // ligne de paie et le DATEV les versaient (mesuré : 558,00 € contre
     // 621,29 €, le même mois, le même homme). Une seule question, posée par
     // `zuschlagPflicht`, qui connaît la case des Konditionen.
-    const zs = zuschlagPflicht(e.wirk) ? zuschlagStunden(sd, e, d) : { nz: 0, sz: 0, fz: 0 };
-    const std = H(e.net);
+    const zs = zuschlagPflicht(e.wirk) ? zuschlagStunden(sd, eff, d) : { nz: 0, sz: 0, fz: 0 };
+    const std = H(eff.net);
     zeilen.push({
       art: "einsatz", datum: isoDay(d), tagKurz: TAGE_KURZ[d.getDay() === 0 ? 6 : d.getDay() - 1],
       als: code ? funktionsLabel(code) : "", code,
-      von: e.von || "", bis: e.bis || "", pause: e.net && e.von && e.bis ? R2(H((parseHMdiff(e.von, e.bis)) - e.net)) : 0,
+      von: eff.von || "", bis: eff.bis || "", pause: eff.net && eff.von && eff.bis ? R2(H((parseHMdiff(eff.von, eff.bis)) - eff.net)) : 0,
       std, uez: 0, ...zs,
       baustelle: e.baustelle || "", anr: e.anr || "",
       vma: std >= vma.abStunden ? vma.satz : 0,
@@ -459,7 +470,7 @@ export function azkMerkSchreiben({ merk = {}, key, eingabe, autoWert = null,
 }
 
 export function azkVormonatAuto({ monat, name, sd, einsaetze = [], kategorienVon = () => [],
-  merk = {}, maId = null, tiefe = 12, bereich = null, sollStunden = null } = {}) {
+  merk = {}, maId = null, tiefe = 12, bereich = null, sollStunden = null, ist = {} } = {}) {
   const vormonatVon = (m, rest) => {
     const gespeichert = merk[azkMerkKey(maId, m, bereich)];
     if (gespeichert && gespeichert.azkVormonat != null) return +gespeichert.azkVormonat || 0;
@@ -470,7 +481,9 @@ export function azkVormonatAuto({ monat, name, sd, einsaetze = [], kategorienVon
       // Le compte du bureau ne connaît aucun Einsatz — c'est ce qui le rend
       // indépendant, mois après mois et pas seulement sur le mois affiché.
       einsaetze: bereich === "buero" ? [] : einsaetze,
-      kategorien: kategorienVon(davor), azkVormonat: vm, sollStunden });
+      // n°275 : le compte remonte le temps sur les heures RÉELLES, comme le
+      // mois affiché — sinon le Vormonat contredirait le solde qu'il nourrit.
+      kategorien: kategorienVon(davor), azkVormonat: vm, sollStunden, ist });
     // Mois non tenu : le solde traverse, immobile — `nachweisMonat` rend
     // alors neu = vormonat (n°227), il n'y a rien à re-trier ici.
     return n.azk.neu;
@@ -492,7 +505,7 @@ export function azkVormonatAuto({ monat, name, sd, einsaetze = [], kategorienVon
 //  laisse passer le solde sans mouvement.
 // ============================================================
 export function azkJournalFuer({ name, sd, einsaetze = [], kategorienVon = () => [],
-  merk = {}, maId = null, bisMonat = null, bereich = null, sollStunden = null } = {}) {
+  merk = {}, maId = null, bisMonat = null, bereich = null, sollStunden = null, ist = {} } = {}) {
   const R = (x) => Math.round(x * 100) / 100;
   // n°135 : le motif est la SEULE colonne du journal que le calcul écrit en
   // toutes lettres — les autres passent par le formateur de l'écran. Il
@@ -547,8 +560,10 @@ export function azkJournalFuer({ name, sd, einsaetze = [], kategorienVon = () =>
         davor: R(saldo), danach: R(wert) });
       saldo = wert;
     }
+    // n°275 : le motif du journal cite des heures (« Ist 4 h unter Soll 80 h »).
+    // Sans le constat, il citait le plan et contredisait le panneau au-dessus.
     const n = nachweisMonat({ monat, name, sd, einsaetze: eig,
-      kategorien: kategorienVon(monat), azkVormonat: saldo, sollStunden });
+      kategorien: kategorienVon(monat), azkVormonat: saldo, sollStunden, ist });
     // Mois non tenu : azk immobile (n°227) — aucun aufbau/abbau à pousser.
     if (n.azk.aufbau > 0) {
       out.push({ datum: monat, monat, art: "aufbau", stunden: n.azk.aufbau, richtung: "+",
@@ -572,12 +587,12 @@ export function azkJournalFuer({ name, sd, einsaetze = [], kategorienVon = () =>
 //  un mois vide laisse passer le solde et ne produit PAS de page).
 // ============================================================
 export function nachweisReihe({ name, sd, einsaetze = [], kategorienVon = () => [],
-  merk = {}, maId = null, monate = [] } = {}) {
+  merk = {}, maId = null, monate = [], ist = {} } = {}) {
   const out = [];
   for (const monat of [...monate].sort()) {
-    const azkVormonat = azkVormonatAuto({ monat, name, sd, einsaetze, kategorienVon, merk, maId });
+    const azkVormonat = azkVormonatAuto({ monat, name, sd, einsaetze, kategorienVon, merk, maId, ist });
     const n = nachweisMonat({ monat, name, sd, einsaetze,
-      kategorien: kategorienVon(monat), azkVormonat });
+      kategorien: kategorienVon(monat), azkVormonat, ist });
     if (n.zeilen.length) out.push(n);
   }
   return out;

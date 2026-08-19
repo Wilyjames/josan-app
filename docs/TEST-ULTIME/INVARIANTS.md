@@ -914,3 +914,49 @@ Büro (`Ges. Lohn Stunden 16`) ; le chantier reste à `7,5`. Le palier B0 prouve
 · **AZK Büro** (P1) — le solde du compte-temps Büro a **deux autorités** sur le MÊME
   document : panneau `-76`, journal `-140`, et le journal juge contre le contrat de chantier
   que le panneau déclare inapplicable.
+
+---
+
+## 19.08.2026 · `n°275` — MONEY, TIME et SINGLE_SOURCE recousus sur la Schicht
+
+**MONEY — la brèche est FERMÉE, mesurée à l'écran.**
+Elle valait `77,00 €` sur une seule Schicht (`T4-MA-STORNO · Do 20.08.26 ·
+P-TEST17-STORNO`) : `165,00 €` au Stundenzettel signé contre `88,00 €` versés.
+Après correctif, les deux documents disent **`88,00 €`**, et le total du mois
+n'a pas bougé d'un cent : `Summe 3 · 19:00 · 88,00 € · −6,98 € · 81,02 €`.
+Aucun euro inventé, aucun perdu : **la seule ligne modifiée est celle qui était
+fausse**, et elle a été ramenée sur la valeur déjà versée — pas l'inverse.
+
+**TIME — une heure réelle, une seule destination.**
+Le compte-temps du même document était faux de `3,5 h` : `Iststunden 7,5`,
+`Abbau 72,5`, `AZK NEU -72,5` sur des heures que personne n'avait travaillées.
+Après : `Iststunden 4`, `Abbau 76`, `AZK NEU -76`, et le journal cite le fait
+au lieu de le contredire — `« Ist 4 h unter Soll 80 h (Vertrag) »`, `0 → -76`.
+Le contrôle `azkKette` du gabarit (`neu === vormonat + aufbau − abbau`) est
+vérifié au banc et reste vrai.
+
+**SINGLE_SOURCE — la règle avait un corps, elle a maintenant un nom.**
+« Quelles heures comptent vraiment » vivait **enfouie dans le corps de
+`lohnVoll`**. Une règle sans nom n'est lisible que par son appelant : c'est très
+exactement pourquoi le Nachweis ne la connaissait pas. Elle s'appelle désormais
+`lib/lohn.js#istEinsatz`, au même rang que `zuschlagPflicht` (n°233) et
+`geldLinie` (n°230) — **la paie, le Stundenzettel, le gabarit PDF, le journal
+AZK et la Statistik posent la même question au même endroit.**
+
+**STATUS · IDENTITY — non touchés.** Aucun statut de Schicht n'a changé, aucun
+Mitarbeiter n'a changé d'identité ; le tick n'a **écrit nulle part** (zéro
+`POST`/`PATCH`/`PUT`/`DELETE` sur 765 requêtes `/rest/v1/` cumulées).
+
+**⚠ CE QUI RESTE OUVERT AU REGISTRE DES INVARIANTS** (inchangé par ce tick) :
+· **SINGLE_SOURCE / AZK Büro** (P1) — deux autorités pour le solde du même
+  document : panneau `-76`, journal `-140`. **Toujours OUVERT** — c'est la
+  ligne suivante de la file.
+· **SINGLE_SOURCE / clé de répartition de l'Erlös** (nouveau, consigné, **non
+  tranché**) — `lib/geld.js#alloc` répartit au prorata de `e.net` (le PLAN)
+  pendant que `netBy[e.id]`, calculé deux lignes plus haut par `lohnVoll`, porte
+  le RÉEL. Aujourd'hui sans effet visible (un seul relevé en production, un seul
+  chantier ce jour-là), mais deux nombres pour une même notion d'« heures d'une
+  Schicht ». **MOTIF DU NON-CORRECTIF** : la clé de répartition d'un chiffre
+  d'affaires n'est pas la même question métier que les heures payées, et le
+  Wortlaut ne tranche pas laquelle doit servir. Écrit à DATA-LINEAGE plutôt que
+  décidé en silence.

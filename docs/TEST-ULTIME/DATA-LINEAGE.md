@@ -471,3 +471,46 @@ serait un défaut IDENTITY, pas une préférence.
 l'écran du MA compte encore chez lui ce dont la Rückgabe attend sa Freigabe
 (`meinMaterial` ne lit que les `bewegungen` ; `rueckgabeEinreichen` n'en écrit
 pas). Une Rückgabe déposée n'est pas une Rückgabe bookée.
+
+---
+
+## 19.08.2026 · `n°275` — « LES HEURES D'UNE SCHICHT » : UNE AUTORITÉ, ET UNE QUESTION LAISSÉE OUVERTE
+
+**LE FAIT** : *les heures d'une Schicht qui comptent pour l'argent et pour le temps.*
+
+| | |
+|---|---|
+| **source autoritaire** | `state:ist[einsatzId] = { st, von, bis }` — le constat de `Durchführung ▸ Präsenz-Kontrolle`, **quand il est tranché** (`st === "ok"`) ; le plan de la Schicht (`e.von`/`e.bis`/`e.net`) sinon |
+| **écrivain** | l'Einsatzleitung, via `Präsenz-Kontrolle` (« Ist von » / « Ist bis », puis *Situation bestätigen*) |
+| **la règle, nommée** | `lib/lohn.js#istEinsatz(e, istRec) → { e, ist }` — **posée ce tick**. Un relevé absent, `offen`, vide ou impossible rend le plan **intact, par identité d'objet** |
+| **déclencheur** | aucun événement : lecture pure, à chaque calcul |
+| **consommateurs prouvés** | `lohnVoll` → `lohnEinsatz` → `berechneLohnMonat` (Lohn-Monat, CSV, DATEV, PDF, Excel) · `maVerlauf` · `maMonatDetail` · `lohnZeitraum` (affichage de la plage) · `buildGeld` (`lohnBy`, `zuBy`, `netBy`) · **et désormais** `nachweisMonat` → Nachweis écran, `nachweisVorlageDaten`, PDF, `azk`, `azkJournalFuer`, `azkVormonatAuto`, `nachweisReihe` |
+
+**AVANT CE TICK, DEUX CALCULS PRODUISAIENT LE MÊME FAIT** — et ils ne disaient pas
+la même chose : `4:00 h · 88,00 €` à la porte de paie, `7,5 h · 165,00 €` au
+Stundenzettel. La question posée par la loi de la campagne (« même fait, ou deux
+concepts ? ») est tranchée : **le même fait**. Un seul des deux avait raison —
+celui qui lisait le constat — et il est désormais **l'unique** autorité.
+
+### ⚠ UNE DUPLICATION SUBSISTE, NOMMÉE ET NON TRANCHÉE
+
+`lib/geld.js` calcule **deux fois** les heures d'une Schicht, à deux lignes
+d'écart :
+
+```
+l.174   netBy[e.id] = lohnVoll(sd, e, e.date, istMap[e.id]).net     ← le RÉEL
+l.117   alloc: base.forEach(e => erloes[e.id] += betrag * e.net / tot)  ← le PLAN
+l.220   idem pour la clé kilométrique
+```
+
+Sur `Do 20.08.26`, `e.net = 450` et `netBy = 240` : deux nombres pour « les
+heures de cette Schicht ». Aujourd'hui **sans effet visible** (une seule Ist-Zeit
+en production, une seule Baustelle ce jour-là — le prorata vaut 1), mais la
+divergence est structurelle et grandira avec le pointage.
+
+**QUESTION MÉTIER OUVERTE, À TRANCHER PAR LE WORTLAUT** : quand on répartit une
+facture entre les Einsätze d'un chantier, la clé est-elle *ce qui était prévu*
+(l'engagement vendu au client) ou *ce qui a été fait* (les heures réelles) ?
+Les deux réponses sont défendables et **le Wortlaut ne les départage pas**.
+**MOTIF DU NON-CORRECTIF** : poser cette règle ici serait inventer une règle
+métier en silence — ce que la campagne s'interdit. Écrit pour être décidé.

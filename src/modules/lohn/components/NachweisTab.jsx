@@ -25,7 +25,11 @@ const fh = (h) => (h ? (Math.round(h * 100) / 100).toLocaleString("de-DE") : "�
 // à zéro est une information, pas une absence.
 const fs = (h) => (Math.round((+h || 0) * 100) / 100).toLocaleString("de-DE");
 
-export default function NachweisTab({ einsaetze, sd, toast, suche }) {
+/** `ist` — n°275 : le constat de Durchführung (`state:ist`). Ce document
+ *  imprime une PLAGE HORAIRE à côté d'un EURO ; les deux doivent venir de la
+ *  même durée. La porte de paie lisait déjà le réel, ce Nachweis lisait le
+ *  plan : 4 h · 88,00 € contre 7,5 h · 165,00 € pour la même Schicht. */
+export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche }) {
   const [name, setName] = useState("");
   const [monat, setMonat] = useState(monthKey(new Date()));
   // Wortlaut n°143 (09.08) : « un mitarbeiter qui travaille au bureau peut
@@ -117,10 +121,10 @@ export default function NachweisTab({ einsaetze, sd, toast, suche }) {
       if (aktiv !== "buero") return alle.filter((k) => !istBuero(k));
       return nurBuero ? alle : alle.filter(istBuero);
     };
-    return azkVormonatAuto({ monat, name: ma.name, sd, einsaetze,
+    return azkVormonatAuto({ monat, name: ma.name, sd, einsaetze, ist,
       kategorienVon, merk: quellen.merk || {}, maId: ma.id,
       bereich: aktiv, sollStunden: sollAktiv });
-  }, [ma, monat, sd, einsaetze, quellen, handWert, aktiv, nurBuero, sollAktiv]);
+  }, [ma, monat, sd, einsaetze, ist, quellen, handWert, aktiv, nurBuero, sollAktiv]);
   const azkVormonat = handWert != null ? handWert : (autoWert || 0);
 
   // n°228 : la décision (« poser » ou « champ vidé = la chaîne reprend la
@@ -150,9 +154,9 @@ export default function NachweisTab({ einsaetze, sd, toast, suche }) {
 
   const nBaustelle = useMemo(() => {
     if (!ma || nurBuero) return null;
-    return nachweisMonat({ monat, name: ma.name, sd, einsaetze,
+    return nachweisMonat({ monat, name: ma.name, sd, einsaetze, ist,
       kategorien: kategorienAlle.filter((k) => !istBuero(k)), azkVormonat });
-  }, [ma, monat, sd, einsaetze, kategorienAlle, azkVormonat, nurBuero]);
+  }, [ma, monat, sd, einsaetze, ist, kategorienAlle, azkVormonat, nurBuero]);
 
   const nBuero = useMemo(() => {
     if (!ma || !bueroTage.length) return null;
@@ -183,10 +187,10 @@ export default function NachweisTab({ einsaetze, sd, toast, suche }) {
       if (aktiv !== "buero") return alle.filter((k) => !istBuero(k));
       return nurBuero ? alle : alle.filter(istBuero);
     };
-    return azkJournalFuer({ name: ma.name, sd, einsaetze, kategorienVon,
+    return azkJournalFuer({ name: ma.name, sd, einsaetze, ist, kategorienVon,
       merk: quellen.merk || {}, maId: ma.id, bisMonat: monat,
       bereich: aktiv, sollStunden: sollAktiv });
-  }, [ma, monat, sd, einsaetze, quellen, aktiv, nurBuero, sollAktiv]);
+  }, [ma, monat, sd, einsaetze, ist, quellen, aktiv, nurBuero, sollAktiv]);
 
   const monate = useMemo(() => {
     const s = new Set([monat]);

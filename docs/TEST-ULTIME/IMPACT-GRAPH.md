@@ -971,3 +971,60 @@ modifié dans le code, l'objet `P-*` a été retiré, et le sol est rendu à l'i
 revanche **`n°275` rend SUSPECTE toute preuve citant un montant du Nachweis Baustelle pour
 une Schicht porteuse d'une Ist-Zeit** — à re-mesurer après correctif (TEST 45, TEST 49,
 TEST 50, les 5 portes d'export, DATEV, Lohnabrechnung PDF).
+
+---
+
+## 19.08.2026 · `n°275` — LES HEURES QUI PAIENT : L'ARÊTE MANQUANTE, POSÉE
+
+**LE NŒUD NEUF, ET IL EST UNIQUE.**
+`lib/lohn.js#istEinsatz(e, istRec) → { e, ist }` — l'autorité de « quelles heures
+comptent vraiment ». Elle n'est pas une invention : elle **extrait** la règle qui
+vivait déjà, enfouie, dans le corps de `lohnVoll` — et c'est précisément parce
+qu'elle y était enfouie qu'un seul consommateur en profitait.
+
+```
+state:ist  (Durchführung ▸ Präsenz-Kontrolle : « Ist von » / « Ist bis », st:"ok")
+      │
+      ├──► lib/lohn.js#istEinsatz  ◄── L'AUTORITÉ (neuve, une seule)
+      │         │
+      │         ├──► lib/lohn.js#lohnVoll ──► logic.js#lohnEinsatz
+      │         │        │                         ├──► berechneLohnMonat ──► Lohn-Monat · CSV · DATEV · PDF · Excel
+      │         │        │                         ├──► maVerlauf         ──► Mitarbeiter-Verlauf (périodes)
+      │         │        │                         └──► maMonatDetail     ──► MONATS-DETAIL + ligne dépliée du Lohn-Monat
+      │         │        └──► lib/geld.js#buildGeld (lohnBy, zuBy, netBy) ──► Statistik · Rentabilität
+      │         │
+      │         └──► nachweis.js#nachweisMonat   ◄── ARÊTE QUI N'EXISTAIT PAS (n°275)
+      │                   ├──► zeilen[].von/bis/pause/std   ──► Nachweis (écran) · Vorlage · PDF d'un mois
+      │                   ├──► zuschlagStunden(sd, eff, d)  ──► NZ / SZ / FZ du gabarit
+      │                   ├──► lohnkosten.*                 ──► Lohnkosten-Gesamt
+      │                   └──► azk / kontrollen             ──► panneau AZK + journal AZK
+      │
+      └──► nachweis.js#azkVormonatAuto · #azkJournalFuer · #nachweisReihe (param `ist` propagé)
+```
+
+**ARÊTES POSÉES CE TICK** (chacune établie par un chemin de code lu ET une mesure
+d'écran, jamais par prudence) :
+
+| de | vers | ce qui l'établit |
+|---|---|---|
+| `state:ist` | `nachweisMonat` | `LohnBereich` (prop `ist`) → `NachweisTab` → `nachweisMonat({ ist })` ; mesuré : `7,5 h · 165,00 €` → `4 h · 88,00 €` |
+| `istEinsatz` | `zuschlagStunden` | la plage effective décide des fenêtres NZ/SZ/FZ ; prouvé au banc (dimanche `18:00–02:00` réel `18:00–22:00` → `NZ 0`, `SZ 4 h`) |
+| `nachweisMonat` | `azk` + `azkJournalFuer` | `Iststunden 7,5 → 4`, `Abbau 72,5 → 76`, motif `« Ist 7,5 h »` → `« Ist 4 h »` — mesurés à l'écran |
+| `lohnEinsatz.von/bis` | `lohnZeitraum` | nœud d'affichage neuf ; `MonatTab` l.465 et `VerlaufTab` l.723 ; mesuré `07:00-15:00 · 4:00` → `09:00-13:00 · 4:00` |
+| `nachweisReihe` | `nachweisVerlaufPdfErzeugen` | arête **lue dans le code**, prouvée au **banc** — pas ouverte à l'écran (`doc.save()`), RÉSERVE écrite |
+
+**ARÊTE EXPLICITEMENT NON POSÉE.** `lib/geld.js#alloc` répartit l'Erlös au prorata de
+`e.net` — le PLAN — alors que `netBy[e.id]` (calculé deux lignes plus haut par
+`lohnVoll`) porte le RÉEL. Ce n'est **pas** tranché ici : la clé de répartition
+d'un chiffre d'affaires n'est pas la même question métier que les heures payées,
+et le Wortlaut ne dit pas laquelle doit servir. **Consigné à DATA-LINEAGE, pas
+corrigé en silence.**
+
+**PREUVES QUE CE TICK REND À NOUVEAU VALIDES.** Le `n°275` avait rendu SUSPECTE
+« toute preuve citant un montant du Nachweis Baustelle pour une Schicht porteuse
+d'une Ist-Zeit ». La suspicion **tombe pour l'unique Schicht concernée en
+production** (`T4-MA-STORNO · Do 20.08.26`), re-mesurée ici. Les autres preuves
+citées (TEST 45, 49, 50, exports, DATEV, PDF) portaient sur `T14-MA-B` et
+`T14-MA-C`, **dont aucune Schicht ne porte d'Ist-Zeit** (`Ist von`/`Ist bis`
+vides, vérifié à l'écran ce tick) : elles restaient donc justes, et le sont
+toujours. **Aucune n'est remise STALE.**

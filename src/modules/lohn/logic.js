@@ -22,7 +22,7 @@
 //  fonctions. Miroir des règles serveur (lohn_saetze / arbeitszeiten /
 //  lohn_abrechnungen, PLAN-V2 §2.7).
 // ============================================================
-import { lohnVoll, zuschlaegeFuer, statusWirkung, maByName, kategorienLohn, ueberzeitZuschlagFuer, geldLinie, ZUSCHLAG_DEF } from "../../lib/lohn.js";
+import { lohnVoll, zuschlaegeFuer, statusWirkung, maByName, kategorienLohn, ueberzeitZuschlagFuer, geldLinie, istEinsatz, ZUSCHLAG_DEF } from "../../lib/lohn.js";
 import { vertragMitVolumen, ueberzeitRegel, zuschlaegeErlaubt } from "../../lib/vertrag.js";
 import { nachweisSaetze } from "./nachweis.js";
 import { isoDay, dateLabel, monthKey, monthLabel, isoWeek } from "../../lib/dates.js";
@@ -178,7 +178,12 @@ export function lohnEinsatz(sd, konfig, e, istRec) {
       // recalcul l'oubliait — il passait par-dessus `lohnVoll`, donc par-dessus
       // la seule porte qui posait la question.
       && zuschlaegeErlaubt(maByName(sd, e.name))) {
-      zuschlaege = zuschlaegeFuer(sd, { ...e, net: base.net }, e.date, base.rate);
+      // n°275 (balayage de famille) : ce recalcul reprenait `base.net` — les
+      // minutes RÉELLES — mais `e.von`/`e.bis` — la plage du PLAN. Les fenêtres
+      // de nuit / dimanche se comptaient donc sur des heures qui n'ont pas eu
+      // lieu. La plage et la durée viennent désormais du MÊME endroit que la
+      // paie et le Stundenzettel : `lib/lohn.js#istEinsatz`.
+      zuschlaege = zuschlaegeFuer(sd, istEinsatz(e, istRec).e, e.date, base.rate);
     }
   }
   const brutto = base.grund + zuschlaege.sum;
@@ -190,8 +195,22 @@ export function lohnEinsatz(sd, konfig, e, istRec) {
     netMin: base.net,
     ausfallBezahlt,
     ist: base.ist,        // true = heures IST (pointage) utilisées
+    // n°275 (balayage de famille) : la PLAGE effectivement retenue voyage avec
+    // le montant. Sans elle, les écrans reprenaient `e.uhrzeit` — le plan — à
+    // côté d'un `netMin` réel : mesuré le 19.08, « 07:00-15:00 · 4:00 » sur la
+    // MÊME ligne du Mitarbeiter-Verlauf. `lohnVoll` les rend déjà (n°195).
+    von: base.von, bis: base.bis,
   };
 }
+
+/** La plage horaire qui CORRESPOND à l'euro affiché : le réel constaté quand
+ *  il a servi au calcul, le plan sinon. Une seule question, posée par tous les
+ *  écrans qui peignent une heure à côté d'un montant (leçon n°195, défaut
+ *  n°275). La condition est celle qu'appliquait déjà la fiche de paie legacy —
+ *  `L.ist` d'abord : sans Ist-Zeit, l'affichage du plan reste MOT POUR MOT
+ *  celui de la Schicht (`uhrzeit` peut porter une graphie d'import). */
+export const lohnZeitraum = (e, L) =>
+  (L && L.ist && L.von && L.bis) ? `${L.von}-${L.bis}` : ((e && e.uhrzeit) || "");
 
 // ============================================================
 //  4) Lohn-Monat automatique — agrégat par Mitarbeiter (Wortlaut §24).

@@ -143,15 +143,45 @@ export function zuschlaegeFuer(sd,e,date,rate){
       if(hit)m++;}
     if(m>0){const h=m*ratio/60;res.push({name:r.name,proz:+r.proz,h,eur:h*rate*(+r.proz)/100});}}
   return{list:res,sum:res.reduce((s,x)=>s+x.eur,0)};}
+// ============================================================
+//  RETEST P0 · DÉFAUT n°275 — LE STUNDENZETTEL LISAIT LE PLAN, LA PAIE
+//  PAYAIT LE RÉEL.
+//
+//  Mesuré en production le 19.08 (T4-MA-STORNO, 2026-08, sa SEULE Schicht —
+//  Do 20.08, P-TEST17-STORNO, prévue 07:00-15:00, réellement 09:00-13:00) :
+//      Lohn-Monat · Mitarbeiter-Verlauf ..  4:00 h ·  88,00 €
+//      Nachweis / Stundenzettel ......... 7,5   h · 165,00 €
+//  77,00 EUR d'écart entre la feuille d'heures que l'homme SIGNE et la ligne
+//  envoyée au Steuerberater — plus 3,5 h d'écart sur son compte-temps AZK.
+//
+//  La substitution « le réel constaté remplace le plan » vivait ENFOUIE dans
+//  `lohnVoll`, donc seul son appelant en profitait. `nachweisMonat` n'avait
+//  aucun paramètre `ist` et relisait `e.von`/`e.bis`/`e.net`. Famille (ii) :
+//  une valeur que ce document-là ne lisait pas.
+//
+//  La question « quelles heures comptent vraiment » est donc sortie ici, en
+//  UNE fonction nommée, exactement comme `zuschlagPflicht` (n°233) et
+//  `geldLinie` (n°230) avant elle : la paie, le Stundenzettel, le gabarit
+//  PDF, le journal AZK et la Statistik la posent tous au même endroit.
+//
+//  Invariants : MONEY · TIME · SINGLE_SOURCE.
+// ============================================================
+/** L'Einsatz EFFECTIF et la marque de son origine : `{ e, ist }`.
+ *  Une Ist-Zeit TRANCHÉE (`st === "ok"`) et exploitable remplace von/bis/net ;
+ *  tout le reste de la Schicht est intact. Un relevé absent, encore ouvert,
+ *  vide ou impossible (07:00-07:00, 25:99 — voir `netMinutes`) rend le PLAN
+ *  tel quel : on ne devine jamais une durée. */
+export function istEinsatz(e,istRec){
+  if(e&&istRec&&istRec.st==="ok"&&istRec.von&&istRec.bis){
+    const n=netMinutes(istRec.von,istRec.bis);
+    if(n>0)return{e:{...e,von:istRec.von,bis:istRec.bis,net:n},ist:true};}
+  return{e,ist:false};}
 export function lohnVoll(sd,e,date,istRec){
   const w=e.wirk||statusWirkung(e.status);
   const m=maByName(sd,e.name);const id=m?.id;
   const rate=id?rateFor(sd,id,e.funktion):0;
   if(!w.lohn)return{rate,grund:0,zu:{list:[],sum:0},total:0,wirk:w,net:0,ist:false,von:e.von,bis:e.bis};
-  let eff=e;let useIst=false;
-  if(istRec&&istRec.st==="ok"&&istRec.von&&istRec.bis){
-    const n=netMinutes(istRec.von,istRec.bis);
-    if(n>0){eff={...e,von:istRec.von,bis:istRec.bis,net:n};useIst=true;}}
+  const {e:eff,ist:useIst}=istEinsatz(e,istRec);
   const grund=eff.net/60*rate;
   // Cahier §6 : un contrat « ohne Zuschläge » (Teilzeit-Variante) ne calcule
   // JAMAIS de majoration — quelle que soit l'heure ou le jour travaillé.

@@ -60,7 +60,7 @@ import {
   PERIODEN, periodeLabel, periodenKey, periodenTitel,
   berechneLohnMonat, maVerlauf, maMonatDetail, monateVerfuegbar,
   statusMapAlle, csvMonat, csvDatev, csvVerlauf, normLohnKonfig,
-  abzuegeJeMitarbeiter, mitAbzuegen,
+  abzuegeJeMitarbeiter, mitAbzuegen, lohnZeitraum,
 } from "../logic.js";
 // §8.2 — le Prüfassistent alimente AUSSI le contrôle de clôture (08.08).
 import { lohnZeilenAus, lohnAnomalien, lohnBlocker as lohnBlockerVon } from "../pruefassistent.js";
@@ -462,7 +462,9 @@ function FragmentRow({ A, offen, onToggle, kats }) {
             {r.wirk && r.wirk.label ? ` · ${tt(r.wirk.label)}` : ""}
           </td>
           <td className="r fns">{r.funktion || "—"}</td>
-          <td className="r fns">{r.uhrzeit || "—"} · {fmtH(r.L.netMin)}</td>
+          {/* n°275 : la plage et la durée viennent du MÊME endroit — sinon la
+              cellule affiche « 07:00-15:00 · 4:00 », deux faits qui se nient. */}
+          <td className="r fns">{lohnZeitraum(r, r.L) || "—"} · {fmtH(r.L.netMin)}</td>
           <td className="r fns">{r.L.rate ? eur(r.L.grund) : tt("kein Satz")}</td>
           <td className="r fns">{(r.L.zuschlaege.list || []).map((z) => `${z.name.split(" ")[0]} ${eur(z.eur)}`).join(" · ") || "–"}</td>
           {/* n°113 : une retenue porte un MOIS de paie, pas une vacation. Elle
@@ -598,7 +600,9 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
       const kategorienVon = (m) => kategorienAusDaten({ monat: m, ma, antraege,
         schulungen: (verwaltung && verwaltung.schulungen) || [], buero,
         feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze });
-      const ns = nachweisReihe({ name, sd, einsaetze, kategorienVon, merk, maId: ma.id, monate });
+      // n°275 : le PDF remis au Mitarbeiter est le MÊME document que l'écran —
+      // il compte donc les heures réellement constatées, jamais le plan.
+      const ns = nachweisReihe({ name, sd, einsaetze, kategorienVon, merk, maId: ma.id, monate, ist });
       const { nachweisVerlaufPdfErzeugen } = await import("../nachweisPdf.js");
       await nachweisVerlaufPdfErzeugen(ns);
       toast && toast(tt("PDF (Vorlage) exportiert"));
@@ -718,7 +722,8 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
                       <td className="b">{tt(DAYS_S[e.tag])} {dateLabel(e.date)} · <span className="fns">{e.baustelle}</span>
                         {e.wirk && e.wirk.label && <span className="wchip amber" style={{ marginLeft: 6 }}>{tt(e.wirk.label)}</span>}</td>
                       <td>{e.funktion || "—"}</td>
-                      <td className="r mono">{e.uhrzeit || "—"} · {fmtH(e.L.netMin)}</td>
+                      {/* n°275 : même règle qu'au Lohn-Monat — la plage suit l'euro. */}
+                      <td className="r mono">{lohnZeitraum(e, e.L) || "—"} · {fmtH(e.L.netMin)}</td>
                       <td className="r tnum">{e.L.rate ? eur(e.L.rate) : "—"}</td>
                       <td className="r tnum">{eur(e.L.grund)}</td>
                       <td className="r fns">{(e.L.zuschlaege.list || []).map((z) => `${z.name.split(" ")[0]} ${eur(z.eur)}`).join(" · ") || "–"}</td>
@@ -1142,7 +1147,10 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
       </div>
       {seg === "monat" && <MonatTab {...gemein} />}
       {seg === "verlauf" && <VerlaufTab {...gemein} />}
-      {seg === "nachweis" && <NachweisTab einsaetze={einsaetze} sd={sd} toast={toast} suche={suche} />}
+      {/* n°275 : le Stundenzettel reçoit le constat de Durchführung, comme la
+          porte de paie. Sans lui il imprimait le PLAN à côté d'un euro calculé
+          sur le RÉEL — 7,5 h · 165,00 € contre 4 h · 88,00 € le 19.08. */}
+      {seg === "nachweis" && <NachweisTab einsaetze={einsaetze} sd={sd} ist={ist} toast={toast} suche={suche} />}
       {seg === "buero" && <BueroTab {...gemein} />}
       {/* 11.08 — « refuse la coupe qui dépasse, reporte le reste au mois
           suivant ». Pour connaître le plafond, celui qui coupe doit connaître
