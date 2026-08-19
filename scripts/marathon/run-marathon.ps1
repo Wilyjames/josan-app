@@ -621,7 +621,7 @@ try {
             $motif = "CLI deconnecte - claude auth login attendu"
             Write-DesktopFlag "Le CLI claude n'est plus connecte. Ouvre un terminal et lance : claude auth login (le marathon reprend tout seul ensuite)."
         }
-        elseif ($tout -match "(?i)ENOTFOUND|ECONNREFUSED|ETIMEDOUT|Can't reach the API|fetch failed|network error") {
+        elseif ($tout -match "(?i)ENOTFOUND|ECONNREFUSED|ETIMEDOUT|Connection ?refused|Connection ?reset|Can't reach the API|firewall or proxy|fetch failed|network error|socket hang ?up") {
             # Panne reseau/DNS : mesuree le 17.08 au soir, une heure de
             # ENOTFOUND a 190s par worker - juste au-dessus du seuil du
             # disjoncteur, donc aucun drapeau. On nomme la famille.
