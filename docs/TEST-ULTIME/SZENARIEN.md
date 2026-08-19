@@ -18236,3 +18236,99 @@ lecture : la correction rend visible un euro qui était déjà en base, elle n'e
 
 **Console `error` 0** · réseau : toutes les requêtes `/rest/v1` en **`[200]`**, aucune
 4xx/5xx. Aucun objet `P-*` créé, rien à nettoyer.
+
+## RETEST `P2` l. 96 — n°268 · « l'avis du geste survivait à son fait » (19.08, chunk `index-rX2WSb4-.js`)
+
+**VERDICT : LIGNE TOUJOURS `OPEN`.** Le défaut est nommé, corrigé, déployé et
+le cas primaire est prouvé à l'écran ; le serveur du navigateur s'est figé avant
+les trois mesures corroborantes. Rien n'est présenté comme joué qui ne l'a pas été.
+
+**① LE RELEVÉ DE LA FILE ÉTAIT INCOMPLET, ET LA MESURE L'A CORRIGÉ.** La file
+disait « T14-MA-B a rendu son matériel normalement et gardait son avis ». Sa vue
+Mitarbeiter, ce tick, dit autre chose — `MEIN VERLAUF (4)` : `03:11 ➡ mitgenommen
+⊘ storniert` · `03:27 ↩ Ausgabe storniert` · `03:39 ➡ mitgenommen ⊘ storniert` ·
+`03:41 ↩ Ausgabe storniert`. **Lui aussi a été déchargé par Storno.** La question
+« au seul Storno, ou aussi à la restitution normale ? » n'avait donc PAS de témoin
+de restitution normale. Elle a été tranchée autrement : par le code, qui est sans
+ambiguïté — **`material/repository.js` n'appelle `zurueckziehen` NULLE PART**
+(relevé sur tout `src/` hors tests). L'avis ne tombe JAMAIS, à aucune des CINQ
+portes de décharge (Storno, Rückgabe scannée, reprise par le Lager, transfert,
+refus d'Übergabe).
+
+**② DÉCISION, ET SON MOTIF.** L'avis « bitte Rückgabe im Blick behalten » vit
+tant que l'homme porte encore quelque chose de cette position — peu importe
+COMMENT il a été déchargé. MOTIF : gager la sortie sur UNE porte, c'est réécrire
+le même défaut à chacune des quatre autres. La sortie est donc portée par celui
+qui REPASSE devant le fait (la sentinelle `MaterialWaechter`), jamais par la
+porte qui agit. Famille **(iii)**, et c'est une FORME NOUVELLE : le n°266 avait
+une sentinelle qui ne savait pas conclure ; ici il n'y avait pas de sentinelle
+du tout.
+
+**③ BALAYAGE PAR LE MOTIF, PAS PAR LE FICHIER.** Motif cherché : « avis écrit
+par un producteur d'ÉVÉNEMENT, formulé comme une obligation, que personne ne
+relit ». Trois occurrences trouvées :
+· `material_ausgegeben` — le défaut mesuré. **CORRIGÉ.**
+· `material_bestand_niedrig` (« bitte nachbestellen ») — réévalué SEULEMENT à
+  une `ausgabe` (`if (typ === "ausgabe")`), jamais au retour. La production
+  portait « FINALTEST Funkgerät: Bestand 2, Mindestbestand 3 » pendant que la
+  table disait `VERFÜGBAR 5 · MINDEST 3`. **CORRIGÉ dans le même commit.**
+· `material_geplant` (« bitte Status & Bestand pflegen ») — **PAS corrigé, et
+  c'est délibéré** : sa condition de clôture n'est pas lisible (« pflegen » ne
+  dit pas quand c'est fait). La loi du balayage groupé l'interdit ; inventer la
+  règle serait écrire une règle métier en silence. Nouvelle ligne `P2` ouverte,
+  avec les trois lectures possibles et les 4 messages mesurés.
+· Hors famille, et il faut le dire : `material_mitgenommen` (miroir Dispo)
+  énonce un FAIT, pas une obligation. Un fait passé reste vrai.
+
+**④ A→B À L'ÉCRAN — LE CAS PRIMAIRE.** Cloche de **T14-MA-B**, vue Mitarbeiter
+ouverte depuis l'Administrator :
+· AVANT (`index-L0XS2Cyp.js`) : `ZU ERLEDIGEN` **12**, groupe `2× Material
+  übernommen` déplié → deux fois « FINALTEST Funkgerät · 2 Stück ·
+  T10-BAU-CONFIRM — bitte Rückgabe im Blick behalten. » (3 Std.)
+· APRÈS (`index-rX2WSb4-.js`) : `ZU ERLEDIGEN` **10**, groupe **absent**. Les
+  huit autres groupes sont inchangés, ligne pour ligne (`2× Baustelle
+  storniert`, `Kraftstoff-Anfrage abgelehnt`, `Kraftstoff freigegeben: 7,00 €`,
+  `2× Vorschuss-Antrag abgelehnt`, `Dein Kollege sagt ab`, `Unterkunft
+  zugewiesen`, `Schicht als NICHT durchgeführt erfasst`, `Neue Schicht
+  zugewiesen`).
+Delta = **−2**, exactement les deux avis qui mentaient.
+
+**⑤ CONTRE-ÉPREUVE DU SEUIL, avec les chiffres de l'app.** `Material ▸ Bestand
+& Radar` : `FINALTEST Funkgerät · GESAMT 5 · DRAUSSEN – · VERFÜGBAR 5 · MINDEST
+3` et `P-TEST40-Kegel · GESAMT 10 · DRAUSSEN 6 · VERFÜGBAR 4 · MINDEST 3`. Les
+deux avis retirés affirmaient bien un fait devenu faux, et **aucun article
+réellement sous son seuil n'a perdu le sien**.
+
+**⑥ TÉMOIN QUI DEVAIT SURVIVRE — ET QUI SURVIT.** `state:notifv2` **v776 → v778**,
+354 → 333 messages (**−21** = 19 avis de remise + 2 avis de seuil, le compte
+tombe juste). Les 19 partis sont ceux de SIX hommes qui ne portent plus rien ;
+les **8 d'Alex Nguefack restent**, aux mêmes ids — il porte encore 6
+`P-TEST40-Kegel` sur `T12-C`, seule ligne de `RÜCKGABEN OFFEN (1)`. C'est la loi
+du balayage tenue à la lettre : un avis NON SIGNÉ (id aléatoire, d'avant le
+correctif) ne peut être rattaché à aucune position, donc il ne tombe que si son
+destinataire n'a plus AUCUNE obligation.
+
+**⑦ AUCUNE ÉCRITURE MÉTIER DE TOUT LE TICK.** `state:material` **v98** au boot
+comme à la fin : aucun semis, aucun geste d'Ausgabe, aucun Storno joué en
+production. Le seul changement est le retrait de phrases périmées. Le défaut
+était dans la SURVIE d'un message, pas dans un objet.
+
+**⑧ BANCS.** `n268` à deux étages : **16/16** (UNIT ①–⑪ sur la clé et la règle de
+sortie ; KETTE ⑫–⑯ sur les VRAIS `materialRepository` ↔ `notificationsRepository`,
+dans les deux sens — la remise écrit l'avis signé dans la cloche, le Storno et la
+Rückgabe l'en retirent, le voisin qui porte encore le garde, NO-REENTRY sur deux
+passages). **Rouge-avant mesuré : 2/16** en retirant la seule clé du producteur
+(`git stash` de `material/repository.js`) — le KETTE mord donc bien sur le
+producteur, pas seulement sur la règle pure. Suite complète : **8120/8120**
+(526 fichiers, `--maxWorkers=4` ; voir FLAKY pour la contention à pleine charge).
+`n142` ⑧ a dû être élargi : il figeait le TEXTE SOURCE du call site, qu'un champ
+neuf et légitime (`artikelId`) cassait — les trois champs qu'il prouve restent
+exigés, ce qui les sépare ne l'est plus.
+
+**⑨ CE QUI RESTE À MESURER** (le serveur MCP du navigateur s'est figé juste après
+⑥ — quatre timeouts sur quatre outils différents, drapeau `BROWSER-WEDGED` posé,
+le worker n'a pas tué le serveur) : la cloche de **T14-MA-C** à l'écran, la vue
+d'**Alex Nguefack** comme témoin visuel, la cloche **Materialwirtschaft**
+(`dispo:material`), et le balayage **console `error` = 0 / `/rest/v1` sans
+4xx-5xx**. Tant que ces quatre-là ne sont pas lus, la ligne reste `OPEN` et
+aucune ligne de PASS-REGISTRY n'est écrite.

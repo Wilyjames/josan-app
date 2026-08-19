@@ -734,3 +734,31 @@ la discipline : chaque justificatif rentré faisait rétrécir le total.
 compte ; elle lit `GENEHMIGT_STATUS`, et le banc `n267` ⑦ exige désormais que la
 population et `istGenehmigt` rendent le MÊME verdict sur chaque statut connu — y compris
 un statut inconnu. Deux règles jumelles ne peuvent plus diverger en silence.
+
+## 19.08 · n°268 — invariants touchés
+
+**STATUS — tenu, et c'est l'invariant du défaut.** Un même objet ne peut pas être
+rendu ici et encore dû là-bas. AVANT : `state:material` disait `NOCH BEI MIR (0)`
+et `RÜCKGABEN OFFEN (1)` (une seule position, chez un autre homme), pendant que
+six hommes portaient 19 avis « bitte Rückgabe im Blick behalten ». APRÈS : la
+cloche dit la même chose que le magasin, homme par homme — seul Alex Nguefack,
+qui porte réellement 6 pièces, garde des avis.
+
+**MATERIAL — non touché, et VÉRIFIÉ non touché.** `state:material` v98 avant,
+v98 après : `stock0 + entrées − sorties + retours` est le même à l'unité. Le
+correctif ne bouge aucun objet ; il retire une phrase qui parlait d'objets déjà
+revenus. `GESAMT 5` / `GESAMT 10` inchangés à l'écran.
+
+**MONEY — non touché.** Aucun chemin de ce tick ne traverse un montant ; aucune
+notification retirée ne portait un euro.
+
+**TIME · IDENTITY — non touchés.** Aucune heure, aucun rattachement de personne
+n'est modifié. L'identification des porteurs passe par `traegerAnteile`, la
+MÊME autorité que les n°264 et n°265 — aucune nouvelle règle d'identité.
+
+**SINGLE_SOURCE — renforcé.** La clé de l'avis (`uebernommenBasis`) est écrite
+en UN endroit et lue par les DEUX bouts : le producteur (`materialRepository`)
+et la sentinelle (`MaterialWaechter`). Deux fabriques d'id auraient divergé, et
+la divergence est exactement ce qui laisse un avis survivre à son fait. Idem
+pour le seuil : `artikelStand().imLager`, l'autorité que le producteur lisait
+déjà, décide maintenant aussi de la survie.

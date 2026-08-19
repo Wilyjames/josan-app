@@ -728,3 +728,46 @@ et elle est rentrée dans le rang.
 export, aucune fonction existante modifiée) et `LeitstandAnfragen.jsx` (une ligne de
 filtre). Portée d'impact directe : le seul panneau de prévision. Portée indirecte :
 le bundle entier, traitée par la ligne `P2` l.98 de la RETEST-QUEUE.
+
+## 19.08 · n°268 — l'arête qui manquait : du geste à la sortie de l'avis
+
+Établie par le code (chemins lus, pas supposés) et par la mesure d'écran du tick.
+
+`materialRepository.bewegungBuchen({typ:"ausgabe"})` (l. 248) ─┐
+`materialRepository.transferBuchen()` (l. 529) ───────────────┴→
+  `ereignisse#materialAusgegebenNotif` → `notificationsRepository.sende`
+  → `state:notifv2` → cloche `ma:<id>` → vue Mitarbeiter, onglet cloche
+  → groupe « Material übernommen » (compté dans `ZU ERLEDIGEN`)
+
+**L'arête qui n'existait pas** — et c'est tout le défaut :
+  décharge (`ausgabeStornieren` · `bewegungBuchen({typ:"rueckgabe"})` ·
+  `rueckgabeEntscheiden` · `uebergabeBestaetigen` · `transferBuchen`)
+  ⇢ *(rien)* ⇢ l'avis
+Relevé sur tout `src/` hors tests : **`material/repository.js` n'appelle
+`zurueckziehen` NULLE PART**. Aucune des cinq portes de décharge ne parlait à
+l'avis. C'est pourquoi la sortie est posée chez celui qui REPASSE, pas chez
+celui qui agit.
+
+**Arête neuve, posée par ce tick** :
+  `material/logic.js#offeneRueckgaben` + `#traegerAnteile` (autorité « qui porte
+  quoi », déjà celle du n°264 et du n°265)
+  → `MaterialWaechter` (soll : position × personne encore porteuse)
+  → `ereignisse#hinfaelligeUebernommenIds`
+  → `notificationsRepository.meldungenVomTyp` / `#zurueckziehenAlle`
+  → la cloche de chaque MA
+
+**Seconde arête neuve, même motif** :
+  `material/logic.js#artikelStand.imLager` (l'autorité que le producteur lit
+  déjà avant d'alerter, `meldeNiedrigenBestand`)
+  → `MaterialWaechter` (soll : articles sous leur `mindest`)
+  → `notificationsRepository.raeumeAuf({praefix:"material-bestand:"})`
+  → cloche `dispo:material` ; écran témoin : `Material ▸ Bestand & Radar`,
+    colonnes `VERFÜGBAR` et `MINDEST`.
+
+**PORTÉE D'IMPACT DIRECTE** : les cloches `ma:*` (groupe « Material übernommen »)
+et `dispo:material` (groupe « Mindestbestand unterschritten »). Aucun écran de
+matériel, aucun mouvement, aucun euro n'est touché — prouvé par `state:material`
+v98 = v98 (STATE-DIFFS).
+**PORTÉE INDIRECTE** : le bundle entier (`ereignisse.js` est lu par TOUTES les
+familles de la cloche) — portée déjà tenue par la ligne `P2` l. 98 de la
+RETEST-QUEUE, à re-cibler sur `index-rX2WSb4-.js`.

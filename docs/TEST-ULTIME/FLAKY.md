@@ -354,3 +354,28 @@ passages**, et **7/12 en échec** contre le code d'avant.
 Classé **contention**. `FLAKY_INVESTIGATION_REQUIRED` non déclenché : chaque divergence
 est expliquée (charge machine, et pour `n170` ⑦ une cascade lisible), et aucune n'est
 reproductible en isolation.
+
+## 19.08 (tick n°268) — 11ᵉ occurrence de contention, de la SUITE cette fois
+
+Trois exécutions de `npx vitest run` sur le MÊME arbre, à quelques minutes :
+· exécution 1 — `6 failed | 520 passed (526)` fichiers, `6 failed (8120)` tests ;
+· exécution 2 et 3 — `1 failed (526)`, et c'était un VRAI rouge (`n142` ⑧, une
+  assertion sur le TEXTE SOURCE du call site, cassée par l'ajout légitime du
+  champ `artikelId` — corrigée, la règle des trois champs restant exigée) ;
+· exécution 4, après correction — `7 failed`, mais une famille TOUTE AUTRE :
+  `design.kontrast-kopfzeile`, `interaktion.backup-portee`, `n163` ⑫, `n170` ⑥⑦,
+  `planung.test` (mode dual), `stammdaten` (numéros de portable). Aucune ne
+  touche au matériel ni aux notifications.
+
+**PREUVE DIFFÉRENTIELLE** : les six fichiers rejoués ENSEMBLE et SEULS →
+`6 passed (6) · 58 tests passed`. Puis la suite entière relancée avec
+`--maxWorkers=4` → **526/526 fichiers, 8120/8120 tests**. La variable est la
+CHARGE, pas le produit : ces bancs-là lisent l'arborescence `src/` entière et
+souffrent quand tous les workers tirent en même temps.
+
+Classé **contention du banc**, comme les dix précédentes.
+`FLAKY_INVESTIGATION_REQUIRED` non déclenché : la divergence est expliquée,
+non reproductible en isolation, et la mesure de référence de ce tick est celle
+à 4 workers. **RÈGLE POUR LES PROCHAINS TICKS** : un rouge de suite complète se
+rejoue en isolation AVANT d'être nommé défaut — et le verdict de déploiement se
+prend sur la course à 4 workers.

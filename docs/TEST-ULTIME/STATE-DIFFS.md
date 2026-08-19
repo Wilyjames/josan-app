@@ -2557,3 +2557,49 @@ le Tankbeleg est arrivé.
 **UNEXPECTED_CHANGES** : aucun. Le total n'est pas devenu `26,72 €` (les deux refusées
 sont restées dehors), la file affiche les mêmes cartes avec les mêmes statuts, aucun
 compte n'a bougé d'un centime, et la paie est identique au centime.
+
+## 19.08 · n°268 — la sortie des deux avis écrits par le geste
+
+**CONTEXTE** — RETEST `P2` l. 96, chunk d'arrivée `index-L0XS2Cyp.js`,
+chunk de sortie `index-rX2WSb4-.js` (Version ID `abc1b79d-5d55-46ab-bea6-4db9511c9823`).
+
+**BEFORE** — `state:notifv2` **v776**, **354** messages.
+· `material_ausgegeben` : **27**, chez **6 destinataires** —
+`ma:74mhuf0` 8 · `ma:alex-nguefack` 8 · `ma:bertan-bogazkaya` 4 ·
+`ma:chris-tekoh` 3 · `ma:3r9br6e` 2 · `ma:qj97n7h` 2.
+· `material_bestand_niedrig` : **2** — `material-bestand:8437e1c3…`
+« P-TEST40-Kegel: Bestand 2, Mindestbestand 3 » et `material-bestand:95212e15…`
+« FINALTEST Funkgerät: Bestand 2, Mindestbestand 3 ».
+· `state:material` **v98**, 54 mouvements, 25 articles ; `RÜCKGABEN OFFEN (1)` :
+`P-TEST40-Kegel · T12-C · 6 draußen · seit 14.08.2026 · zuletzt bei Alex Nguefack`.
+· Cloche de T14-MA-B : `ZU ERLEDIGEN` **12**, dont `2× Material übernommen`.
+
+**ACTION** — déploiement du correctif, puis UN chargement de l'app en
+Administrator (aucun geste métier, aucune écriture volontaire) : la sentinelle
+`MaterialWaechter` fait son tour d'entrée puis de sortie.
+
+**AFTER** — `state:notifv2` **v778**, **333** messages (**−21**).
+· `material_ausgegeben` : **8**, chez **UN SEUL** destinataire —
+`ma:alex-nguefack` (les mêmes 8 ids qu'avant, à la lettre).
+· `material_bestand_niedrig` : **0**.
+· Cloche de T14-MA-B : `ZU ERLEDIGEN` **10**, `Material übernommen` absent.
+
+**EXPECTED_CHANGES** — 19 avis de remise (les 6 hommes qui ne portent plus rien)
++ 2 avis de seuil = **21**. Mesuré : **354 − 333 = 21**. Le compte tombe juste,
+sans reste.
+
+**UNEXPECTED_CHANGES** — **aucun**. `state:material` n'a pas bougé (**v98** avant
+comme après) : la correction ne touche QUE la lecture des avis, elle ne déplace
+pas un seul objet physique. Aucun autre `typ` de la cloche n'a changé de compte :
+les 8 autres groupes de T14-MA-B sont inchangés, ligne pour ligne.
+
+**CONTRE-ÉPREUVE DES DEUX RETRAITS DE SEUIL**, avec les chiffres de l'app
+(`Material ▸ Bestand & Radar`) : `FINALTEST Funkgerät · GESAMT 5 · DRAUSSEN – ·
+VERFÜGBAR 5 · MINDEST 3` et `P-TEST40-Kegel · GESAMT 10 · DRAUSSEN 6 ·
+VERFÜGBAR 4 · MINDEST 3`. Les deux avis affirmaient bien un fait devenu faux —
+et aucun article réellement sous son seuil n'a perdu le sien.
+
+**TÉMOIN QUI DEVAIT SURVIVRE** — Alex Nguefack porte encore 6 `P-TEST40-Kegel`
+sur `T12-C` : ses 8 avis de remise (non signés, d'avant le correctif) sont
+INTACTS. C'est la loi du balayage tenue à la lettre : un avis qu'on ne sait pas
+rattacher ne tombe que si son destinataire n'a plus AUCUNE obligation.

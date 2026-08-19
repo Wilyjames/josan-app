@@ -215,3 +215,34 @@ clause du Wortlaut n'a encore été lue sur ce point).
 | **la TÜV d'un véhicule est repoussée** (et la relance qui doit se retirer) | `Fuhrpark ▸ Fahrzeugliste ▸ ✎ Bearbeiten ▸ TÜV bis ▸ Speichern` | `fuhrparkRepository` (écriture du véhicule) → la dépendance `[fp.fahrzeuge]` de `FuhrparkWaechter` change | `fahrzeug.tuevBis` dans le store Fuhrpark ; le `soll` recalculé par `tuevMeldungStufen` perd les 3 étages du véhicule | `FuhrparkWaechter` → `notificationsRepository.raeumeAuf({praefix:"fz-tuev:", typen:["fz_tuev"], sollIds})` → `hinfaelligeMeldungIds` → `zurueckziehenAlle` → `invalidateQueries(["notifications"])` | cloches `dispo:fuhrpark` **et** `dispo:chefin` ; KPI `⚠ TÜV fällig` ; écran `TÜV & Wartung ▸ TÜV FÄLLIG / DEMNÄCHST` | `Fuhrpark ▸ 🔔` · `Geschäftsführung ▸ 🔔` · `TÜV & Wartung` | **19.08 05:20** : `2026-08-09 → 2027-06-30` → **sans rechargement** cloches `12 → 9` et `29 → 26`, KPI `4 → 3`, panneau `(4) → (3)`, véhicule `30.06.27 · ✓ IN ORDNUNG`, `FINALTEST-FZ-02` = 0 occurrence dans les panneaux, les 3 véhicules témoins gardent 3 messages chacun ; 2 rechargements complets → 9 puis 9 ; A′ `2026-08-09` → `12 / 29 / KPI 4` | `PROUVÉ` — aux **deux** destinataires, à l'aller et au retour. Le déclencheur n'est pas un événement métier mais le **montage du composant sur une source changée** : même forme que la sentinelle ①, même réserve — hors session ouverte, personne ne balaie (aucun trigger serveur) |
 
 | **l'AU manquante arrive enfin** (la SORTIE de la sentinelle Abwesenheit) | ① le bureau dépose la pièce : `Abwesenheiten ▸ 📎 KRANKMELDUNG OHNE AU-BESCHEINIGUNG ▸ 📎 AU nachreichen` (porte du n°213) — ② **aucun geste** pour la sortie elle-même : `AbwesenheitWaechter` est monté dans le shell Dispo (`legacy/App.jsx` l. 1542) et son effet rejoue à chaque changement de `antraege` | ① `prepFile` → `saveFile(uid())` → `auNachreichenFehler` → `mitAuNachgereicht` → `setAntraege` → `logEreignis(au_nachgereicht)` — ② l'effet recalcule `soll` par `krankOhneAU` / `AU_MAHN_STUFEN` / `AU_ESKALATION_EMPFAENGER` puis appelle `notificationsRepository.raeumeAuf({praefix:"au-fehlt:", typen:["au_fehlt"], sollIds})` | ① `antrag.fileId` + `fname` + `auNachgereicht{am,von}` dans `state:antraege`, blob `file:<id>` + `state:fileindex` — ② `hinfaelligeMeldungIds` → `zurueckziehenAlle` sur `state:notifv2` | **le déclencheur est la DÉPENDANCE `[antraege]` de l'effet** — donc la sortie part **dans le même rendu** que le dépôt, sans rechargement : c'est mieux que ① (Kraftstoff) et ② (Fuhrpark), où il fallait un montage. Même réserve de fond malgré tout : hors session Dispo ouverte, aucun trigger serveur ne balaie | cloche du Mitarbeiter (`an:"ma:<maId>"`) **et**, à 14 j, `dispo:verwaltung` **et** `dispo:lohn` (l'id porte le rôle) | `Mitarbeiter-Ansicht ▸ <MA> ▸ 🔔` · `Verwaltung ▸ 🔔` · `Lohnbuchhaltung ▸ 🔔` · `Abwesenheiten ▸ 📎 KRANKMELDUNG OHNE AU-BESCHEINIGUNG` | **JOUÉ 19.08 05:47–06:02** (`index-BnEeSyBk.js`, semis `P-N266A` par le chemin de l'app) : `(3) → (2)` sans rechargement ; cloches `master 81→79`, `verwaltung 24→23`, `lohn 12→11`, `ma 39→38` ; la sœur (même préfixe, même typ, même étage) survit **aux trois adresses** ; `state:notifv2` figée à **v775** aux 2 rechargements ; argent immobile (`Summe 3 · 19:00 · 88,00 €`) | `PROUVÉ` — aux **trois** destinataires, à l'aller et au retour, **et une seconde porte de sortie** : l'Antrag effacé fait tomber ses relances tout seul (`354 = compte de départ`) |
+
+## 19.08 · n°268 — le déclencheur manquant, une porte plus loin que le n°266
+
+**Ce que le n°266 avait réglé** : une SENTINELLE qui savait entrer et pas sortir.
+Elle repasse devant son fait à chaque tour ; il suffisait de lui donner le geste
+de retrait.
+
+**Ce que le n°268 règle** : un avis écrit par le GESTE, que personne ne relit.
+Ce n'est pas la même forme du défaut (iii) — la première est « la sentinelle ne
+sait pas conclure », la seconde est « il n'y a pas de sentinelle du tout ».
+
+| geste d'écran | commande | écriture | déclencheur | conséquence | écran aval |
+|---|---|---|---|---|---|
+| Ausgabe QR / remise au Lager | `bewegungBuchen({typ:"ausgabe"})` | `state:material.bewegungen` | `materialAusgegebenNotif` | avis « bitte Rückgabe im Blick behalten » | cloche du MA |
+| Transfert entre chantiers | `transferBuchen` | idem (rueck + aus) | `materialAusgegebenNotif` | même avis, au receveur | cloche du MA |
+| **Storno de l'Ausgabe** | `ausgabeStornieren` | mouvement compensatoire | **AUCUN — c'était le trou** | l'avis survivait | cloche du MA (mesuré) |
+| **Rückgabe scannée / bookée** | `bewegungBuchen({typ:"rueckgabe"})` | idem | **AUCUN — même trou** | l'avis survivait | cloche du MA |
+| Chargement de l'app (Dispo) | `MaterialWaechter` | — | **arête neuve** | l'avis tombe si l'homme ne porte plus rien | cloche du MA |
+| Ausgabe qui passe sous le seuil | `meldeNiedrigenBestand` | — | `materialBestandNiedrigNotif` | « bitte nachbestellen » | cloche `dispo:material` |
+| **Retour qui repasse au-dessus** | `bewegungBuchen({typ:"rueckgabe"})` | — | **AUCUN** (`if (typ === "ausgabe")`) | l'avis de seuil survivait | cloche `dispo:material` (mesuré) |
+| Chargement de l'app (Dispo) | `MaterialWaechter` | — | **arête neuve** | l'avis de seuil tombe si `imLager ≥ mindest` | cloche `dispo:material` |
+
+**LA LEÇON, à relire avant les prochains axes** : chercher les avis dont le
+producteur est un ÉVÉNEMENT et dont le texte est une OBLIGATION. Un producteur
+d'événement ne repasse jamais ; sa phrase, elle, continue de réclamer. Le bon
+porteur de la sortie est celui qui repasse — la sentinelle —, jamais la porte
+qui a agi (il y en a toujours une de plus qu'on ne croit : ici cinq).
+
+**HORS FAMILLE, et il faut le dire** : `materialMitgenommenNotif`
+(« X a Y mitgenommen ») énonce un FAIT, pas une obligation. Un fait passé reste
+vrai : il ne se retire pas. C'est la frontière du balayage.

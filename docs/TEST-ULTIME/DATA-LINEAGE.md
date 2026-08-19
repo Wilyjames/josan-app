@@ -440,3 +440,34 @@ pas découper le mois à deux endroits différents.
 l'application (les deux surfaces mensuelles la partagent) et aucune clause du Wortlaut
 ne la contredit ; changer d'axe déplacerait de l'argent d'un mois à l'autre et serait
 une décision de Wilfrid, pas une correction.
+
+## 19.08 · n°268 — « qui porte encore quoi » : une seule autorité, deux lecteurs de plus
+
+**FAIT CRITIQUE** : « cet homme porte-t-il encore du matériel de cette position ».
+**SOURCE AUTORITAIRE** : `material/logic.js#traegerAnteile`, appliquée aux
+positions de `#offeneRueckgaben`. C'est déjà l'autorité tranchée au n°264
+(l'aperçu par porteur) et au n°265 (la relance par porteur) ; ce tick n'en crée
+pas une troisième, il l'abonne.
+**ÉCRIVAINS** : `materialRepository.bewegungBuchen` / `#transferBuchen` /
+`#ausgabeStornieren` / `#rueckgabeEntscheiden` (`state:material.bewegungen`).
+**DÉCLENCHEUR** : `MaterialWaechter`, au chargement du shell Dispo.
+**CONSOMMATEURS** : la relance `material_rueckgabe_faellig` (n°265/266), et
+DEPUIS CE TICK la survie de l'avis `material_ausgegeben`. Côté MA, l'écran
+`MaterialMaBereich` (`NOCH BEI MIR`) lit le même fait par `#meinMaterial`.
+
+**DOUBLE AUTORITÉ EXAMINÉE, ET TRANCHÉE COMME NON-DOUBLON** : `meinMaterial`
+(vue personnelle) et `traegerAnteile` (répartition d'une position) calculent
+tous deux « qui porte quoi » — mais pas le même objet : `meinMaterial` part de
+la personne et plafonne par ce qui est réellement dehors ; `traegerAnteile` part
+de la position et la répartit du dernier servi au premier. Les deux se sont
+accordées à l'écran ce tick (T14-MA-B : `NOCH BEI MIR (0)` d'un côté, absent des
+porteurs de l'autre). **À SURVEILLER** : si un jour elles divergent, c'est la
+position (`traegerAnteile`) qui a raison sur la répartition et la personne
+(`meinMaterial`) qui a raison sur le plafond — les faire se contredire à l'écran
+serait un défaut IDENTITY, pas une préférence.
+
+**AXE DE DÉCISION, consigné** : la survie de l'avis se juge sur la menge PLEINE
+(`o.menge`), sans retirer l'`inPruefung`. MOTIF : l'avis s'adresse au MA, et
+l'écran du MA compte encore chez lui ce dont la Rückgabe attend sa Freigabe
+(`meinMaterial` ne lit que les `bewegungen` ; `rueckgabeEinreichen` n'en écrit
+pas). Une Rückgabe déposée n'est pas une Rückgabe bookée.
