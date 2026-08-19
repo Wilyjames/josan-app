@@ -638,8 +638,23 @@ valeurs propres à CHAQUE Mitarbeiter, chaque mois.
    ② Baustellen-Postfach, quand on rattache une facture au dossier ;
    ③ module Leistungsnachweis, au rapprochement facture ↔ semaine.
 
-   CONSTAT MESURÉ DANS LE CODE, 19.08 — elles sont DEUX, et elles ne se
-   parlent pas :
+   CONSTAT MESURÉ À L'ÉCRAN, 19.08 (Kosten & Erlöse, production, lecture
+   seule) — l'application NOMME elle-même ses deux voies d'affectation,
+   et aucune des deux n'est celle du Postfach ni du LN :
+   · onglet `Stammdaten` → « RECHNUNGSAUSGANG — STILLE DATENBANK », état
+     du 11.08.2026, **413 lignes chargées**. Son propre texte : « elle ne
+     montre rien d'elle-même, elle répond EXCLUSIVEMENT quand un numéro
+     de facture valide est posé SUR UN CHANTIER ». La table est donc
+     PASSIVE — elle attend qu'on lui désigne le chantier.
+   · onglet `Baustellen` → « Erlös zuordnen : AUTOMATISCH — Rechnungs-Nr.
+     am Kasten (lue de l'Excel OU SAISIE ICI) ; ou MANUELL — n° + montant
+     pour la période ». Chaque carte de chantier porte les deux champs.
+   · au même écran : « **323 factures payées concernent des périodes pour
+     lesquelles aucune semaine n'est chargée** — elles ne sont pas
+     comptées ici et ne sont pas signalées comme erreur ». 323 sur 413.
+
+   CONSTAT MESURÉ DANS LE CODE, 19.08 — les autorités sont DEUX, et elles
+   ne se parlent pas :
    · `lib/geld.js` calcule les recettes à partir de la table importée et
      d'une correspondance interne `baustelle|A-Nr → rechnr` reconstruite
      depuis les blocs de planning (l. 25-32, 75, 95) ;
@@ -657,11 +672,22 @@ valeurs propres à CHAQUE Mitarbeiter, chaque mois.
    rentabilité par chantier est calculée sur celle des deux qui n'a pas
    été décidée par un humain.
 
-   EXIGENCE : une seule autorité, lue par les trois. L'affectation
-   humaine (sidecar, tracée) prime sur la déduction automatique de
-   l'import ; l'import propose, il ne tranche pas. Tout écart entre les
-   deux doit être VISIBLE, jamais résolu en silence. Famille (ii) — une
-   valeur que personne ne lit — et invariant SINGLE_SOURCE.]
+   EXIGENCE : une seule autorité, lue par les TROIS écrans. Poser un
+   numéro au Kasten, le rattacher au Baustellen-Postfach ou le
+   rapprocher au module LN doivent être LE MÊME acte, avec la même
+   trace — pas trois gestes qui s'ignorent. L'affectation humaine
+   (tracée : qui, quand, pourquoi) prime sur la déduction automatique de
+   l'import ; l'import PROPOSE, il ne tranche pas. Tout écart entre les
+   sources doit être VISIBLE, jamais résolu en silence.
+   Famille (ii) — une valeur que personne ne lit — invariant
+   SINGLE_SOURCE.
+
+   ⚠ QUESTION OUVERTE, POSÉE À WILFRID, non tranchée ici : les **323
+   factures payées sans semaine chargée** (sur 413) sont-elles un état
+   NORMAL — des périodes anciennes que le plan ne couvre plus — ou un
+   TROU de recettes ? L'écran dit lui-même qu'il ne les compte pas « et
+   ne les signale pas comme erreur ». Tant que Wilfrid ne le dit pas,
+   personne ne doit décider à sa place, ni les compter, ni les taire.]
 
 « la cloture se fait selon le kalendermonat..  L'Urlaub et le Krank côté Büro est berucksitigt pour tout ceux qui ont le conrat vollzeit cote bureau..ca c est le standart mais  c est mieux en fait de creer un systeme de reglage ou on peut decider comment tout ca interagie avec la paie selon tel type de contrat..mais ca doit etre tester en profondeur..pour voir si tout fonctionne bien » (19.08.2026)
 
