@@ -1238,11 +1238,40 @@ Lohn (automatisch)→Konditionen pour ÜZ/NZ/SZ/FZ % ; →Büro pour Fixgehalt/S
 
    Le discriminant du cas ① / ② est donc l'EINSATZ RÉEL au chantier ce
    jour-là, tel que le plan et la Durchführung l'établissent — la même
-   autorité qui décide déjà des heures ordinaires.
+   autorité qui décide déjà des heures ordinaires.]
 
-   La ligne « Urlaub/Feiertag/UP/Büro payés pour tous » du n°104 est donc
-   MODIFIÉE pour le Feiertag : elle ne vaut plus que pour le Büro.
-   La grille reste réglable — c'est son DÉFAUT qui change.
+« je t ai dit que les urlaub ne st payer que pour les contrat vollzeit cote baustelle » · « n226...ce n est que le contrat vollzeit qui a droit aux urlaub et krankschreibung » (19.08.2026)
+
+[→ (153) URLAUB ET KRANKSCHREIBUNG — LE SEUL CONTRAT VOLLZEIT Y A DROIT.
+   Réponse de Wilfrid à la question que la campagne lui avait laissée
+   ouverte au n°226, et elle vaut pour les DEUX catégories.
+
+   Côté Baustelle, seul le contrat Vollzeit ouvre droit à l'Urlaub payé
+   ET au Krank payé. Les SEPT Vertragsarten non-Vollzeit —
+   geringfuegig_36, geringfuegig_40, teilzeit_80, teilzeit_80_oz,
+   teilzeit_100, teilzeit_100_oz, werkstudent_80 — n'y ont droit ni pour
+   l'un ni pour l'autre.
+
+   CE QUI EST EN PRODUCTION EST DONC JUSTE : les sept surcharges
+   `urlaub:false` sont VOULUES, pas une dérive. Le worker du n°226 avait
+   eu raison de les CONSTATER sans y toucher et de renvoyer la décision
+   ici ; la réserve « décision métier à Wilfrid » est LEVÉE et l'état de
+   production confirmé conforme. AUCUNE DONNÉE À CHANGER.
+   ⚠ Le vrai défaut du n°226 n'a jamais été la valeur : c'était l'ABSENCE
+   DE TRACE quand la grille est réglée. C'est cela seul qui a été corrigé,
+   et c'est cela seul qu'il fallait corriger.
+
+   Cette phrase CONFIRME aussi le n°64 (« Krank payé UNIQUEMENT en
+   Vollzeit ») déjà porté par la liste du n°104 : rien n'y change.
+   Ce qu'elle ne dit PAS, et qu'il ne faut donc pas supposer : le régime
+   de l'Urlaub et du Krank côté BÜRO. Il reste sur son défaut actuel tant
+   que Wilfrid ne le tranche pas.
+
+   PORTÉE DE CETTE ENTRÉE : elle ne touche QUE le Feiertag. Dans la
+   liste « Urlaub/Feiertag/UP/Büro payés pour tous » du n°104, seul le
+   mot `Feiertag` change de défaut. Urlaub, UP et Büro gardent le leur,
+   inchangés. La grille reste réglable — c'est le DÉFAUT du Feiertag qui
+   change, pas le mécanisme.
 
    ⚠ CE QUI EST EN PRODUCTION EST FAUX : le défaut n°223 (17.08) crée une
    journée de `stundenProTag` heures PAYÉES pour chaque férié NON
