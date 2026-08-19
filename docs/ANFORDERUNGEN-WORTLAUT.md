@@ -631,8 +631,21 @@ valeurs propres à CHAQUE Mitarbeiter, chaque mois.
 
 « il ya un endroit dans le module statistique ou on importe le rechnungsausgangstabelle excel pour tirer le einahmen d un baustelle..on zuordnen donc un rechnungsnummer au baustelle..cet endroit doit etre synchrone avec le zuordnung qui sefait au baustellepostfach et dans le module leistungsnachweis » (19.08.2026)
 
-[→ (155) UNE FACTURE, UN CHANTIER, UNE SEULE AUTORITÉ. L'affectation
-   Rechnungsnummer → Baustelle doit être LA MÊME aux trois endroits :
+[→ (155) UNE FACTURE, UN CHANTIER, UNE SEULE AUTORITÉ.
+
+   ★ LE PROBLÈME, DIT PAR WILFRID LE 19.08 ET QUI COMMANDE TOUT LE
+   RESTE : « mon probleme c est que l affectation des Rechnung doit etre
+   synchroniser quelquen soit l endroit ».
+
+   Donc : affecter une facture à un chantier est UN SEUL FAIT, pas trois
+   gestes parallèles. Où qu'il soit posé, il doit être VU partout,
+   IMMÉDIATEMENT, et porter la MÊME trace. Une affectation faite au
+   Kasten doit apparaître au Postfach et au LN ; une affectation faite au
+   Postfach doit déplacer la recette dans la Statistique. Il n'y a pas
+   « la version de cet écran-ci » — il y a le fait, et trois fenêtres
+   qui le regardent.
+
+   Les trois endroits où ce fait se pose aujourd'hui :
    ① module Statistique, à l'import du Rechnungsausgang (Excel) d'où
      sortent les Einnahmen du chantier ;
    ② Baustellen-Postfach, quand on rattache une facture au dossier ;
