@@ -12,7 +12,9 @@ import { sucheAlles, MIN_ZEICHEN } from "../lib/globalSuche.js";
 
 const norm = (s) => String(s || "").toLowerCase();
 
-export default function GlobalSearch({ data, antraege = [], rechnreg = null, allow = [], onNavigate, onClose }) {
+// n°281 : `fin` descend jusqu'ici — les factures saisies A LA MAIN vivent là,
+// et seul le registre importé (`rechnreg`) était relu par la loupe.
+export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin = null, allow = [], onNavigate, onClose }) {
   const material = useMaterial();
   const [q, setQ] = useState("");
   const [sel, setSel] = useState({ q: "", i: 0 }); // navigation clavier ↑/↓ + Enter (dérivée par requête)
@@ -32,8 +34,8 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, all
   // verrous (`allow`) : une recherche traverse tous les domaines à la fois,
   // c'est la porte la plus large de l'app.
   const results = useMemo(
-    () => sucheAlles(query, { sd, weeks, material, antraege, rechnreg, allow, uebersetze: tt }),
-    [query, sd, weeks, antraege, rechnreg, allow, material],
+    () => sucheAlles(query, { sd, weeks, material, antraege, rechnreg, fin, allow, uebersetze: tt }),
+    [query, sd, weeks, antraege, rechnreg, fin, allow, material],
   );
 
   // Sélection clavier DÉRIVÉE : nouvelle requête → index 0 (aucun effet).

@@ -14,7 +14,8 @@
 //  caractères, insensible à la casse, sous-chaîne (pas de recherche floue),
 //  dédup des chantiers par titre+adresse, 50 résultats au plus.
 // ============================================================
-import { clean } from "./format.js";
+import { clean, euro } from "./format.js";
+import { registerNummern } from "./geld.js";
 import { artikelStand, matArtikelCode } from "../modules/material/logic.js";
 
 export const MIN_ZEICHEN = 2;
@@ -28,7 +29,7 @@ const ersteErlaubte = (allow, ...kandidaten) =>
 
 /**
  * @param {string} q       texte tapé
- * @param {object} quellen { sd, weeks, material, antraege, rechnreg, allow }
+ * @param {object} quellen { sd, weeks, material, antraege, rechnreg, fin, allow }
  * @returns {Array} [{ art, ic, titel, sub, view, ziel }]
  */
 export function sucheAlles(q, quellen = {}) {
@@ -40,6 +41,7 @@ export function sucheAlles(q, quellen = {}) {
   const q0 = quellen || {};
   const sd = q0.sd || {}, weeks = q0.weeks || [], material = q0.material || {};
   const antraege = q0.antraege || [], rechnreg = q0.rechnreg || null;
+  const fin = q0.fin || null;
   const allow = q0.allow || [], uebersetze = q0.uebersetze || ((s) => s);
   const tt = uebersetze;
   const out = [];
@@ -58,7 +60,11 @@ export function sucheAlles(q, quellen = {}) {
     const titel = (b.titles || []).find(Boolean) || "";
     const anrs = [...new Set((b.days || []).map((d) => clean(d && d.anr)).filter(Boolean))];
     const kunden = [...new Set((b.days || []).map((d) => clean(d && d.kunde)).filter(Boolean))];
-    const hay = norm([titel, b.addr, ...anrs, ...kunden].join(" "));
+    // n°281, balayage : le Kasten porte AUSSI un numéro de facture (`rechnr`,
+    // saisi en « 1 · Automatisch »). L'A-Nummer du même bloc était relue, pas
+    // lui — taper le numéro qu'on vient d'écrire sur le Kasten ne ramenait
+    // donc pas le chantier qui le porte.
+    const hay = norm([titel, b.addr, clean(b.rechnr), ...anrs, ...kunden].join(" "));
     const key = titel + "|" + (b.addr || "");
     if (titel && hay.includes(query) && !seen.has(key)) {
       seen.add(key);
@@ -95,6 +101,35 @@ export function sucheAlles(q, quellen = {}) {
     if (hay.includes(query))
       add(tt("Rechnung"), "🧾", `Nr. ${r.nr}`, [r.kunde, r.baustelle, r.anr].filter(Boolean).join(" · "),
         ersteErlaubte(allow, "finanzen", "ln"));
+  }
+  // ------------------------------------------------------------
+  //  n°281 — LA DEUXIÈME PORTE DES FACTURES.
+  //
+  //  L'app encaisse par DEUX portes : le Rechnungsausgang importé (`rechnreg`)
+  //  et la saisie manuelle « 2 · Manuell » de Kosten & Erlöse (`fin.rechnungen`).
+  //  La loupe ne relisait que la première. Mesuré en production le 20.08 :
+  //  `P-N281-M · 777,77 €` écrit NOIR SUR BLANC trois fois sur l'écran qui
+  //  vient de l'enregistrer — et « Nichts gefunden. » dans la loupe, pendant
+  //  que le numéro `2167` du registre répondait au même instant.
+  //
+  //  Même phrase que le n°279 et le n°280 : un canal que personne ne relit.
+  //
+  //  Le numéro VIVANT du registre l'emporte : une saisie manuelle qui porte
+  //  un numéro déjà vivant au Rechnungsausgang est la MÊME facture — c'est la
+  //  règle du moteur d'argent (`buildGeld`) et de l'export DATEV, et elle a
+  //  un seul corps depuis le n°280 : `registerNummern`. Une troisième
+  //  recopie ici dériverait le jour où la première change.
+  // ------------------------------------------------------------
+  const lebendig = registerNummern((rechnreg && rechnreg.rows) || []);
+  for (const r of ((fin && fin.rechnungen) || [])) {
+    if (!r) continue;
+    const nr = clean(String(r.nr || r.anr || ""));
+    if (nr && lebendig.has(nr)) continue;          // même facture que le registre
+    const hay = norm([r.nr, r.anr, r.baustelle].filter(Boolean).join(" "));
+    if (!hay.includes(query)) continue;
+    add(tt("Rechnung"), "🧾", `Nr. ${r.nr || "—"}`,
+      [r.baustelle, r.anr, euro(r.betrag), tt(r.bezahlt ? "bezahlt" : "offen")].filter(Boolean).join(" · "),
+      ersteErlaubte(allow, "finanzen", "ln"));
   }
   return out.slice(0, MAX_TREFFER);
 }

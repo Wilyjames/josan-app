@@ -1557,7 +1557,9 @@ function Dispo(props){
           <button className="mbt" title={tt("Abmelden")} onClick={onHome}>{I.logout}</button>
         </div>
       </header>
-      {sucheOpen&&<GlobalSearch data={data} antraege={antraege} rechnreg={props.rechnreg} allow={allow}
+      {/* n°281 : `fin` porte les factures SAISIES A LA MAIN — sans lui la loupe
+          ne relit qu'une des deux portes par lesquelles l'argent entre. */}
+      {sucheOpen&&<GlobalSearch data={data} antraege={antraege} rechnreg={props.rechnreg} fin={props.fin} allow={allow}
         onClose={()=>setSucheOpen(false)}
         onNavigate={(v,z)=>{if(!v)return;
           if(z&&z.weekTag){const idx=data.weeks.findIndex(w=>w.tag===z.weekTag);if(idx>=0)setWi(idx);}
