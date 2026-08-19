@@ -597,6 +597,28 @@ valeurs propres à CHAQUE Mitarbeiter, chaque mois.
    Le réglage vit dans l'app (écran Stundenlöhne), par personne, tenu
    par le Lohn-Manager — comme le contrat et la Steuerklasse (37).]
 
+« les heres supplementaire vont tjrs au compteur » (19.08.2026)
+
+[→ (154) ÜBERZEIT — TOUJOURS AU COMPTEUR. Cette phrase de Wilfrid entre
+   en CONFLIT DIRECT avec le n°46 ci-dessus, qui offre DEUX régimes
+   réglables par Mitarbeiter (« AZK » par défaut, « Zuschlag » payé).
+   Prise au mot, elle supprime le second : les heures au-delà du contrat
+   vont TOUJOURS au compte (Aufbau), et ne se paient JAMAIS en plus.
+
+   ⚠ CE QUE J'IGNORE, ET QUE JE NE SUPPOSE PAS — la question est posée à
+   Wilfrid, la réponse conditionne tout :
+     (a) le régime « Zuschlag » DISPARAÎT du produit (écran, réglage,
+         calcul), et le défaut n°229 — qui a fait remonter la majoration
+         ÜZ jusqu'aux portes d'export le 17.08 — doit être RÉTRACTÉ
+         comme le n°223 ; ou
+     (b) le régime RESTE disponible mais n'est employé chez personne :
+         alors rien ne change au code, et il faut seulement vérifier
+         qu'aucun Mitarbeiter n'est réglé dessus en production.
+
+   Tant que ce point n'est pas tranché, AUCUNE modification du calcul de
+   l'Überzeit : ni par un worker, ni à la main. Le n°46 reste en vigueur
+   tel qu'il est écrit.]
+
 « 2,3,5,6 » (réponse au point d'état du 04.08 — les chantiers ouverts retenus)
 
 [→ (47) QUATRE CHANTIERS OUVERTS, COMMANDÉS :
