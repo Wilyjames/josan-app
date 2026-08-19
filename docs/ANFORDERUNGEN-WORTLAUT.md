@@ -615,6 +615,16 @@ valeurs propres à CHAQUE Mitarbeiter, chaque mois.
          alors rien ne change au code, et il faut seulement vérifier
          qu'aucun Mitarbeiter n'est réglé dessus en production.
 
+   ⟶ PRÉCISION DU 19.08, qui vaut quelle que soit la réponse ci-dessus :
+   « les heures suplementaire du moi precedent doivent etre
+   berucksictigtet reporter pour le moi suivant ». Le solde du compteur
+   ne se remet JAMAIS à zéro d'un mois sur l'autre : le NEU d'un mois est
+   le Vormonat du suivant, sans rupture et sans saisie humaine. C'est la
+   chaîne AZK automatique, et les défauts n°227 (le compte bougeait sur
+   des mois que personne n'avait tenus) et n°228 (la correction manuelle
+   était une porte sans retour) l'ont déjà touchée : ils doivent être
+   RE-MESURÉS sur cette exigence, pas seulement sur la leur.]
+
    Tant que ce point n'est pas tranché, AUCUNE modification du calcul de
    l'Überzeit : ni par un worker, ni à la main. Le n°46 reste en vigueur
    tel qu'il est écrit.]
@@ -652,6 +662,41 @@ valeurs propres à CHAQUE Mitarbeiter, chaque mois.
    l'import ; l'import propose, il ne tranche pas. Tout écart entre les
    deux doit être VISIBLE, jamais résolu en silence. Famille (ii) — une
    valeur que personne ne lit — et invariant SINGLE_SOURCE.]
+
+« la cloture se fait selon le kalendermonat..  L'Urlaub et le Krank côté Büro est berucksitigt pour tout ceux qui ont le conrat vollzeit cote bureau..ca c est le standart mais  c est mieux en fait de creer un systeme de reglage ou on peut decider comment tout ca interagie avec la paie selon tel type de contrat..mais ca doit etre tester en profondeur..pour voir si tout fonctionne bien » (19.08.2026)
+
+[→ (156) LA CLÔTURE SUIT LE MOIS CALENDAIRE. Le Monatsabschluss se fait
+   par KALENDERMONAT — du 1er au dernier jour du mois civil, sans
+   période décalée ni semaine à cheval qui déborderait. Une semaine qui
+   enjambe deux mois se répartit entre eux ; c'est le mois calendaire
+   qui décide, jamais la semaine.]
+
+[→ (157) BÜRO — STANDARD, PUIS GRILLE. Deux choses, dans cet ordre.
+
+   ① LE STANDARD, à tenir dès maintenant : côté BÜRO, l'Urlaub ET le
+     Krank sont pris en compte pour TOUS ceux qui ont un contrat
+     Vollzeit côté bureau. C'est la réponse à la question laissée
+     ouverte au n°153 — et elle est SYMÉTRIQUE du chantier : Vollzeit
+     ouvre le droit, des deux côtés.
+     ⚠ MESURÉ le 19.08 : `lib/vertrag.js#absenzBezahlt` résout bien la
+     règle par Vertragsart, MAIS `modules/lohn/buero.js` ne référence
+     `absenzRegeln` NULLE PART. La paie du Büro ne passe donc pas par
+     cette porte — à vérifier à l'écran avant toute conclusion.
+
+   ② CE QUE WILFRID PRÉFÈRE, et qui est la vraie cible : un SYSTÈME DE
+     RÉGLAGE où l'on décide comment chaque catégorie interagit avec la
+     paie, PAR TYPE DE CONTRAT. La grille du n°104 en est le début —
+     elle existe (`sd.absenzRegeln`, Vertragsart × catégorie) mais ne
+     gouverne aujourd'hui que le chantier. La cible est UNE grille qui
+     gouverne les DEUX paies, chantier et bureau, chacune avec ses
+     propres Vertragsarten, sans qu'aucun calcul ne garde de règle en
+     dur à côté d'elle.
+
+   ⚠ SA CONDITION, ÉCRITE TELLE QU'IL LA POSE : « ca doit etre tester en
+   profondeur..pour voir si tout fonctionne bien ». Ce chantier touche
+   l'argent de tout le monde : il ne se livre pas sans que CHAQUE case
+   de la grille ait été jouée À L'ÉCRAN, sur les deux paies, avec le
+   montant lu avant et après. Un banc vert ne vaut rien ici.]
 
 « 2,3,5,6 » (réponse au point d'état du 04.08 — les chantiers ouverts retenus)
 
