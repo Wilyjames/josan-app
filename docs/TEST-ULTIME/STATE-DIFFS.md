@@ -2226,17 +2226,37 @@ plus (`notificationsRepository.raeumeAuf`).
 |---|---|
 | cloche Disposition | badge **77** · filtre `Alle` : **0×** `Material-Rückgabe fällig`, **0×** `Material noch draußen`, **0×** `FINALTEST Funkgerät` |
 | cloche T14-MA-B | badge **12** · filtre `Alle` : **0×** relance, **0×** `FINALTEST Funkgerät`, **`Material übernommen` toujours présent (1)** |
-| cloche T14-MA-C | **non re-mesuré** — serveur Playwright figé (voir `BROWSER-WEDGED`) |
+| cloche T14-MA-C | badge **6** (`aria-label="Benachrichtigungen (6)"`, `ZU ERLEDIGEN 6`) · filtre `Alle` **et groupes dépliés** (`einzeln zeigen`) : **0×** relance, **0×** `noch draußen`, **0×** `T10-BAU-CONFIRM` dans une relance · les six restants lus un par un : `2× Material übernommen` (56 Min., 1 Std.), `Neue Schicht zugewiesen` ×3 (`T18-BAU-KRANK` 2 Tg., `T18-BAU-NACH-KRANK` 5 Tg., `T14-BAU-PRAESENZ` 5 Tg.), `Schicht als NICHT durchgeführt erfasst` (06.08.26 · `T14-BAU-PRAESENZ`, 5 Tg.) — **2+3+1 = 6** · *mesuré le 19.08 04:36, même chunk `index-BnEeSyBk.js` relu au `script[src]`* |
 
 **EXPECTED_CHANGES** — trois relances retirées, trois badges à −1.
-**MESURÉ** : deux badges sur trois (`78→77`, `13→12`), le troisième reste dû.
+**MESURÉ** : **les trois** (`78→77`, `13→12`, `7→6`). Aucune relance ne survit
+chez aucun des trois destinataires.
 
-**UNEXPECTED_CHANGES** — aucun. Les familles voisines de la même cloche sont
-intactes des deux côtés : `Material-Übergabe abgelehnt (3×)`, `Mindestbestand
-unterschritten (2×)`, `Material geplant (4×)`, `LN 2× abgelehnt — Eskalation`,
-`ZU ERLEDIGEN 40` côté Dispo ; `Material übernommen` côté T14-MA-B — c'est
-précisément le message voisin que le `n°265` avait pris pour discriminant, et
-il n'a pas bougé.
+**UNEXPECTED_CHANGES** — aucun **du fait du correctif**. Les familles voisines
+de la même cloche sont intactes des deux côtés : `Material-Übergabe abgelehnt
+(3×)`, `Mindestbestand unterschritten (2×)`, `Material geplant (4×)`,
+`LN 2× abgelehnt — Eskalation`, `ZU ERLEDIGEN 40` côté Dispo ; `Material
+übernommen` côté T14-MA-B et T14-MA-C — c'est précisément le message voisin que
+le `n°265` avait pris pour discriminant, et il n'a pas bougé.
+
+**MAIS l'immobilité de ce voisin, elle, n'était pas la bonne nouvelle qu'on a
+crue** (relevé au tick de la 3ᵉ cloche, 19.08 04:38). Confronté au module
+Material du même homme, il ment :
+
+| lieu | valeur lue |
+|---|---|
+| cloche T14-MA-C | `2× Material übernommen — FINALTEST Funkgerät · 1 Stück · T10-BAU-CONFIRM — **bitte Rückgabe im Blick behalten.**`, comptés dans `ZU ERLEDIGEN` |
+| `T14-MA-C ▸ 📦 MEIN MATERIAL` | `0 offene Positionen` · `0 Teile bei dir` · `0 Baustellen` · `0 in Prüfung` · **`NOCH BEI MIR (0)`** · « ✓ Alles zurückgegeben » |
+| `MEIN VERLAUF (4)` | 03:25 ➡ `mitgenommen` **⊘ storniert** · 03:27 ↩ `Ausgabe storniert` · 03:39 ➡ `mitgenommen` **⊘ storniert** · 03:41 ↩ `Ausgabe storniert` — 1 pièce chacune |
+
+Les DEUX remises qui ont produit les deux avis ont été **annulées** deux
+minutes après chacune ; l'homme porte **0** et sa cloche lui demande deux fois
+de garder la restitution à l'œil. Même famille (iii), **une porte plus loin** :
+`Material übernommen` n'est pas émis par une sentinelle (donc hors périmètre du
+balayage du `n°266`) mais par `materialRepository.bewegungBuchen`, au moment du
+geste — personne ne repasse jamais devant lui. Les deux remises datent de 03:25
+et 03:39, **après** le déploiement de 02:14 : ce n'est pas une régression, c'est
+un angle mort jamais couvert. → file `P2`.
 
 ### VERDICTS TECHNIQUES
 Banc `n266` **15/15 à deux étages** (UNIT 9 · KETTE 6), **rouge-avant 11/15**
@@ -2245,5 +2265,7 @@ jamais par un import manquant. `eslint` **0** sur les 7 fichiers touchés. Suite
 complète **524 fichiers / 8 092 tests verts** (2ᵉ passage ; le 1ᵉʳ portait un
 `Test timed out in 5000ms` de charge sur `szenario.27b · J5`, vert seul en
 139 ms — voir `FLAKY.md`). Build vert `index-BnEeSyBk.js`, déploiement `EXIT=0`.
-Console et réseau de la fenêtre AFTER : **non relevés** — le navigateur s'est
-figé avant ce relevé, il fait partie de ce qui reste à mesurer.
+Console et réseau de la fenêtre AFTER, relevés le 19.08 04:37 sur la fenêtre de
+la 3ᵉ cloche : **console niveau `error` = 0** (1 message en tout, ni erreur ni
+avertissement) ; **réseau = 772 requêtes REST/Supabase, toutes `[200]`**, zéro
+4xx et zéro 5xx sur `/rest/v1/`.

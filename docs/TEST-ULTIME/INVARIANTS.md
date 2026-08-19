@@ -593,9 +593,25 @@ sur le même fait, donc plus de divergence à surveiller.
 **Ce que cela ne couvre PAS encore, et qui reste dû** : les trois autres
 familles de relances (`tankbeleg_mahnung`, `fz_tuev`, `au_fehlt`) portent le
 même correctif mais n ont **aucune preuve écran** de leur sortie — l invariant
-STATUS n est donc rétabli *à l écran* que pour la famille matériel, et pour deux
-de ses trois destinataires. Fichier `RETEST-QUEUE`, lignes `P1` et `P2` du
-`n°266`.
+STATUS n est donc rétabli *à l écran* que pour la famille matériel.
+`RETEST-QUEUE`, ligne `P1` du `n°266`.
+
+**MISE À JOUR 19.08 04:36 — la famille matériel est rétablie sur ses TROIS
+destinataires** : Dispo `78→77`, T14-MA-B `13→12`, **T14-MA-C `7→6`** (`0×`
+relance, `0×` « noch draußen » sous filtre `Alle`, groupes dépliés). Plus une
+seule cloche ne dit « dehors » sur un objet que le module Material dit rentré.
+
+**MAIS L INVARIANT STATUS EST VIOLÉ UNE PORTE PLUS LOIN, ET C EST NEUF**
+(mesuré en fermant cette même cloche, 19.08 04:38) : l avis `Material
+übernommen` de T14-MA-C affirme une obligation (« bitte Rückgabe im Blick
+behalten », comptée dans `ZU ERLEDIGEN`) sur **deux** Ausgaben que le `MEIN
+VERLAUF` du même homme marque `⊘ storniert`, et alors que son `NOCH BEI MIR`
+affiche `0`. Même objet, **annulé ici, ouvert là**, sans transition tracée —
+exactement la forme de l invariant, mais chez un producteur d ÉVÉNEMENT
+(`bewegungBuchen`) que le balayage du `n°266`, limité aux sentinelles, ne
+pouvait pas atteindre. `RETEST-QUEUE`, nouvelle ligne `P2`. **Tant qu elle est
+ouverte, STATUS n est pas prouvé pour le module Material** : il l est pour les
+relances, pas pour les avis de remise.
 
 **Contre-épreuve tenue au banc (`n266 ⑦`, ⑫, ⑭)** : le rétablissement ne se paie
 pas en messages perdus — une relance encore due reste (⑫ : la position Kegel

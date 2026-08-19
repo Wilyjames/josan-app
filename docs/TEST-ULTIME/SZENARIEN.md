@@ -17634,10 +17634,104 @@ Rien à cliquer : la sentinelle travaille au chargement du shell Dispo.
 * **T14-MA-B — badge `13` → `12`.** Sous `Alle` : **0** relance, **0**
   `FINALTEST Funkgerät` — et **`Material übernommen` est TOUJOURS LÀ (1)** : le
   balayage n'a pris que ce qu'il avait écrit.
-* **T14-MA-C — NON RE-MESURÉ** : le serveur Playwright s'est figé juste avant
-  (trois timeouts sur trois outils différents, drapeau `BROWSER-WEDGED` posé).
-  **Cette ligne ne se déclare donc pas prouvée** ; la file garde son `P2`
-  ouvert pour ce seul écran.
+* **T14-MA-C — NON RE-MESURÉ CE TICK-LÀ** : le serveur Playwright s'est figé
+  juste avant (trois timeouts sur trois outils différents, drapeau
+  `BROWSER-WEDGED` posé). Voir ⑦ : mesuré au tick suivant.
 
-**VERDICT : `PASS-PARTIEL` — deux destinataires sur trois prouvés à l'écran.**
-Le correctif est déployé et mesuré ; il manque la troisième cloche.
+**VERDICT INTERMÉDIAIRE : `PASS-PARTIEL`** — deux destinataires sur trois.
+
+### ⑦ LA TROISIÈME CLOCHE — T14-MA-C, MESURÉE LE 19.08 04:36
+
+**Même bundle `index-BnEeSyBk.js`**, relu au `script[src]` AVANT le premier
+geste (`/assets/index-BnEeSyBk.js`, seul script de la page) : la preuve porte
+donc sur le sol déployé du `n°266`, pas sur un chargement d'après.
+Chemin : session retrouvée sur disque (aucun re-login) → profil
+**Administrator** → `MITARBEITER-ANSICHT ▸ T14-MA-C` → cloche.
+
+*Le clic sur l'entrée de barre latérale était intercepté par l'en-tête de
+groupe `MITARBEITER-ANSICHT` (sticky), et le « scroll into view » de l'outil
+défaisait chaque repositionnement. Activation par **le clavier** sur le vrai
+contrôle (`focus()` vérifié — `document.activeElement === el` — puis `Enter`).
+Artefact d'outil, pas défaut d'application : consigné comme tel.*
+
+* **Badge `7` → `6`** — lu à l'attribut, pas à l'œil :
+  `button.nbell[aria-label="Benachrichtigungen (6)"]`, et `ZU ERLEDIGEN 6`
+  dans le panneau.
+* **Filtre `Alle`** sélectionné (`role=tab`, `aria-selected=true` vérifié sur
+  l'onglet `Alle`, les trois autres non sélectionnés), **et groupes dépliés**
+  par `einzeln zeigen` — la LEÇON « déplier avant de compter » : les six sont
+  lus un par un, pas résumés par leurs en-têtes de groupe.
+* **0× `Material-Rückgabe fällig`**, **0× `noch draußen`**, **0×
+  `T10-BAU-CONFIRM` dans une relance**. La relance `· 1 ·` du `n°265` — celle
+  qui était là à 01:42 — **est partie**.
+* Les six qui restent, dans l'ordre de l'écran :
+  `Material übernommen` (56 Min.) · `Material übernommen` (1 Std.) ·
+  `Neue Schicht zugewiesen — T18-BAU-KRANK` (2 Tg.) ·
+  `Neue Schicht zugewiesen — T18-BAU-NACH-KRANK` (5 Tg.) ·
+  `Schicht als NICHT durchgeführt erfasst — 06.08.26 · T14-BAU-PRAESENZ`
+  (5 Tg.) · `Neue Schicht zugewiesen — T14-BAU-PRAESENZ` (5 Tg.).
+  **2 + 3 + 1 = 6 = le badge.**
+* **Console niveau `error` : 0** (1 message en tout sur la fenêtre, aucun
+  d'erreur ni d'avertissement).
+* **Réseau : 772 requêtes REST/Supabase, TOUTES en `[200]`** — zéro 4xx, zéro
+  5xx sur `/rest/v1/`.
+
+**VERDICT : `PASS-JOUE` — les TROIS destinataires sont prouvés à l'écran.**
+Dispo `78 → 77`, T14-MA-B `13 → 12`, T14-MA-C `7 → 6`. La ligne `P2` de la
+file (l. 91) est `CLOSED`.
+
+### ⑧ CE QUE LA TROISIÈME CLOCHE A MONTRÉ EN PLUS — LE BALAYAGE S'ARRÊTAIT UNE PORTE TROP TÔT
+
+Le tick précédent avait noté, pour T14-MA-B, que `Material übernommen` restait
+en place et y avait vu la preuve que **« le balayage n'a pris que ce qu'il a
+écrit »**. Vrai sur le geste. **Faux sur le fond** — et c'est l'écran de
+T14-MA-C qui le dit, en confrontant sa cloche à son propre module Material :
+
+| ce que dit la cloche | ce que dit `📦 MEIN MATERIAL` du même homme |
+|---|---|
+| `2× Material übernommen — FINALTEST Funkgerät · 1 Stück · T10-BAU-CONFIRM — **bitte Rückgabe im Blick behalten.**`, comptés dans `ZU ERLEDIGEN` | `0 offene Positionen` · `0 Teile bei dir` · `0 Baustellen` · `0 in Prüfung` · **`NOCH BEI MIR (0)`** · « ✓ **Alles zurückgegeben** — Du hast aktuell kein Lager-Material bei dir. » |
+
+Et son `MEIN VERLAUF (4)` nomme la raison, ligne par ligne :
+
+| heure | ligne lue à l'écran |
+|---|---|
+| 19.08 **03:25** | ➡ `FINALTEST Funkgerät · mitgenommen · T10-BAU-CONFIRM` — **⊘ storniert** · 1 |
+| 19.08 **03:27** | ↩ `Ausgabe storniert · T10-BAU-CONFIRM` · 1 |
+| 19.08 **03:39** | ➡ `FINALTEST Funkgerät · mitgenommen · T10-BAU-CONFIRM` — **⊘ storniert** · 1 |
+| 19.08 **03:41** | ↩ `Ausgabe storniert · T10-BAU-CONFIRM` · 1 |
+
+Les **deux** remises qui ont produit les deux `Material übernommen` ont été
+**annulées** — 2 minutes après chacune. L'homme porte **0**. Sa cloche lui
+demande toujours, **deux fois**, de « garder la restitution à l'œil ».
+
+**C'est la MÊME famille (iii), une porte plus loin.** Le `n°266` a donné la
+sortie aux **sentinelles** (`MaterialWaechter`, `Kraftstoff`, `Fuhrpark`,
+`Abwesenheit`) — celles qui réémettent tant que le fait dure. `Material
+übernommen` n'est pas émis par une sentinelle mais par
+`materialRepository.bewegungBuchen`, **au moment du geste** : personne ne
+repasse jamais devant lui. Le balayage du `n°266` ne pouvait donc pas
+l'atteindre, et le motif « sait entrer, ne sait pas sortir » y survit intact.
+
+Le geste qui l'annule existe pourtant et est nommé à l'écran
+(`Ausgabe storniert`) : **le déclencheur manque, pas la règle.**
+
+**Portée à établir au tick du correctif** : le `Storno` (mesuré ici) *et* la
+restitution normale — T14-MA-B a rendu son matériel et gardait lui aussi son
+`Material übernommen` (relevé durable du tick précédent, à re-mesurer). Idem
+côté Disposition, qui reçoit ses propres avis de remise.
+**Ce n'est pas une régression du `n°266`** : les deux remises sont de **03:25 et
+03:39**, donc **après** le déploiement de **02:14** — écrites par le sol déjà
+corrigé. C'est la confirmation directe que le producteur d'événement n'a jamais
+été dans le périmètre du balayage, et non qu'il en serait sorti.
+
+**Origine des deux avis** : gestes de contre-épreuve de la campagne — leurs
+motifs sont lisibles à l'écran (`P-n265 Gegenprobe Traeger 2`,
+`P-n265 Kampagnenkontrolle beendet — Sol wird zurueckgegeben`). Un aller-retour
+remise → Storno joué par une vraie Disposition laisserait exactement la même
+fausse tâche : le défaut ne tient pas au caractère P-*. Les deux avis sont
+**aussi** du résidu de campagne à nettoyer, et le correctif les emportera.
+
+→ Consigné en file `P2` (RETEST-QUEUE) : « `Material übernommen` survit au
+Storno de sa propre Ausgabe ». **Non nommé `n°267` tant qu'il n'est pas
+tranché et corrigé** — la file d'abord, comme la ligne 91 l'a été pour le
+`n°266`.
