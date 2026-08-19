@@ -650,3 +650,24 @@ fait tomber `ks-beleg-mahnung:P-N266K-BELEG-1:3` et **rien d'autre** : la sœur
 ici et encore réclamé là ». Et le second passage complet ne retire ni n'ajoute
 rien — `state:notifv2` reste à la version **768** : le ménage n'écrit pas quand
 il n'y a rien d'obsolète.
+
+**STATUS — TENU pour la famille des relances TÜV (sentinelle ②, 19.08).** Une
+échéance ne peut pas être « périmée » dans la cloche et « en ordre » à l'écran.
+Les CINQ surfaces branchées sur `fahrzeug.tuevBis` ont dit la même chose à
+chaque état : cloche `dispo:fuhrpark`, cloche `dispo:chefin`, KPI `⚠ TÜV fällig`,
+panneau `TÜV FÄLLIG / DEMNÄCHST`, colonne `ERINNERUNG` de `ALLE TÜV-TERMINE`.
+`A` → `12 / 29 / 4 / (4) / ABGELAUFEN` ; `B` → `9 / 26 / 3 / (3) / ✓ IN ORDNUNG` ;
+`A′` → `12 / 29 / 4 / (4) / ABGELAUFEN`. Aucune transition n'a été partielle.
+
+**IDENTITY — TENU pour la même famille.** Le ménage a retiré les trois messages
+**du véhicule réparé** et aucun autre, alors que les neuf survivants portent le
+**même préfixe `fz-tuev:` et le même typ `fz_tuev`** : `FINALTEST-FZ-02` = 0
+occurrence dans les panneaux, `DA-AB 2070` / `DA-AB 4100` / `DA-ERB 550` = 3
+messages chacun, avant comme après. Le second passage complet ne retire ni
+n'ajoute rien (deux rechargements → 9 puis 9) : le ménage n'écrit pas quand il
+n'y a rien d'obsolète.
+
+**MONEY / TIME / MATERIAL — NON TOUCHÉS, et vérifiés comme tels.** Le geste ne
+change qu'un champ de date. Les 17 notifications non-TÜV de la chefin sont
+restées intactes aux trois états (29 − 12 = 17 ; 26 − 9 = 17), y compris les six
+`Kraftstoff-Freigabe` qui portent des euros.

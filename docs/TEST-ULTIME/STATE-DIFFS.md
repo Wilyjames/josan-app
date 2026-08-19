@@ -2373,3 +2373,71 @@ nettoyage). Réseau de la fenêtre finale : **448 requêtes `/rest/v1`, toutes
 latérale reste intercepté par l'en-tête sticky (`.side-grp-h`) → activation **au
 clavier** sur le vrai contrôle, comme au tick précédent. Ce n'est pas un défaut
 d'application.
+
+---
+
+## SENTINELLE ② `FuhrparkWaechter` — LA TÜV REPOUSSÉE (19.08, chunk `index-BnEeSyBk.js`)
+
+### BEFORE (A) — 4 véhicules à TÜV périmée, aucun semis
+
+    fahrzeug FINALTEST-FZ-02   tuevBis = 2026-08-09   (« abgelaufen », 10 jours)
+    cloche dispo:fuhrpark      12   = 4× « TÜV läuft JETZT ab » + 8× « TÜV-Termin planen »
+    cloche dispo:chefin        29   dont les 12 mêmes (groupe « 4× » + 8 INFOS)
+    KPI cockpit                ⚠ TÜV fällig: 4
+    écran TÜV & Wartung        TÜV FÄLLIG / DEMNÄCHST (4)
+    témoins non touchés        DA-ERB 550 (01.02.26) · DA-AB 4100 (01.03.26) · DA-AB 2070 (22.07.26)
+
+### ACTION
+
+    Fuhrpark ▸ Fahrzeugliste ▸ FINALTEST-FZ-02 ▸ ✎ Bearbeiten
+      TÜV bis : 2026-08-09 → 2027-06-30      (valeur relue dans input[type=date].value)
+    ▸ Speichern
+
+### AFTER (B) — sans rechargement
+
+    cloche dispo:fuhrpark      12 → 9     (−3 : les 3 étages du véhicule réparé)
+    cloche dispo:chefin        29 → 26    (−3 : les mêmes, à l'autre bout)
+    KPI cockpit                4 → 3
+    écran TÜV & Wartung        (4) → (3) ; ligne du véhicule  30.06.27 · ✓ IN ORDNUNG
+    panneau (les 2 profils)    FINALTEST-FZ-02 : 0 occurrence
+                               9 messages restants = 3 PAR véhicule survivant
+
+### EXPECTED_CHANGES
+
+Le retrait des 3 messages `fz-tuev:<id>:{60,30,7}` du véhicule réparé, à ses
+DEUX adresses ; la baisse des deux badges de 3 ; la bascule du véhicule en
+« ✓ IN ORDNUNG » ; le KPI et le panneau `TÜV FÄLLIG` qui passent de 4 à 3.
+
+### UNEXPECTED_CHANGES
+
+**Aucun.** Les trois véhicules témoins gardent leurs 3 messages chacun, aux deux
+adresses. Les 17 autres notifications de la chefin (Kraftstoff-Freigabe,
+Wirtschaftlichkeit, Nachtrag, Urlaubsantrag) sont intactes : 29 − 12 = 17, et
+26 − 9 = 17. Aucun euro, aucune heure, aucun statut d'un autre module n'a bougé —
+le geste ne touche qu'un champ de date sur un objet de campagne.
+
+### DURABILITÉ / NO-REENTRY
+
+    rechargement complet n°1   → 9    (le retrait a survécu au store)
+    rechargement complet n°2   → 9    (rien retiré, rien ré-émis)
+
+Le cache `gesendet` du composant repart vide à chaque montage : le lot complet
+est réémis à chaque fois et le résultat ne bouge pas.
+
+### A′ — SOL RENDU
+
+    TÜV bis remis à 2026-08-09
+    cloche dispo:fuhrpark      9 → 12    cloche dispo:chefin   26 → 29
+    KPI                        3 → 4     panneau chefin  groupe « 4× » + 8 INFOS
+    ligne du véhicule          TÜV 09.08.26 · ABGELAUFEN
+
+Le sol est rendu au message près, et l'ENTRÉE est prouvée une seconde fois —
+déclenchée par le changement, non par un premier chargement.
+
+### VERDICTS TECHNIQUES
+
+Aucun code touché. Console `error` : **0**. Réseau : **1 242 requêtes
+`/rest/v1`, toutes `[200]`**. Invariants touchés : **STATUS** (une échéance ne
+peut pas être « périmée » ici et « en ordre » là — les cinq surfaces disent la
+même chose à chaque état) et **IDENTITY** (le message retiré est celui du
+véhicule réparé, pas celui d'un homonyme de famille).

@@ -17843,3 +17843,136 @@ comme défaut : le clic de barre latérale reste intercepté par l'en-tête stic
 (`.side-grp-h`) → activation au clavier sur le vrai contrôle.
 
 **Restent ouvertes : ② `FuhrparkWaechter` et ③ `AbwesenheitWaechter`.**
+
+---
+
+## RETEST `P1` (file, ligne 93) — SENTINELLE ② `FuhrparkWaechter` : LA TÜV REPOUSSÉE RETIRE SES PROPRES RELANCES
+
+**Tick du 19.08.2026 ~05:20 · aucun code touché · chunk `index-BnEeSyBk.js`**
+(relu au `script[src]` AVANT le premier geste, puis après chaque rechargement —
+le même bundle d'un bout à l'autre du tick).
+
+### ① LE FAIT EXISTAIT DÉJÀ — AUCUN SEMIS N'A ÉTÉ NÉCESSAIRE
+
+Contrairement à la sentinelle ①, la matière était là : quatre véhicules portent
+une TÜV périmée.
+
+    DA-ERB 550 · Honda                      01.02.26   199 jours de retard
+    DA-AB 4100 · Mercedes-Benz              01.03.26   171 jours
+    DA-AB 2070 · WV                         22.07.26    28 jours
+    FINALTEST-FZ-02 · FINALTEST TÜV heute   09.08.26    10 jours   ← objet de campagne
+
+Le véhicule modifié est **`FINALTEST-FZ-02`**, un objet de campagne — pas une
+donnée d'exploitation. Les trois autres sont réels et n'ont **pas été touchés** :
+ils servent de témoins vivants.
+
+**Pourquoi trois messages par véhicule et non un.** `tuevMeldungStufen` filtre
+`TUEV_STUFEN = [60, 30, 7]` sur `tage <= s`. Une TÜV **périmée** (`tage < 0`)
+franchit donc les trois étages à la fois, et chaque étage part à deux adresses
+(`dispo:fuhrpark`, `dispo:chefin`). D'où **3 × 2 = 6 messages par véhicule
+périmé**, et 12 par destinataire pour quatre véhicules. Le compte de la cloche
+n'est pas un hasard : il se dérive de la règle.
+
+### ② ENTRÉE — MESURÉE AUX DEUX BOUTS, PAS À UN SEUL
+
+    dispo:fuhrpark   cloche 12
+                     ZU ERLEDIGEN : 4× « TÜV läuft JETZT ab »  (étage 7, kritisch)
+                       FINALTEST-FZ-02 · FINALTEST TÜV heute — TÜV ist ABGELAUFEN (2026-08-09).
+                       DA-AB 2070 · WV — TÜV ist ABGELAUFEN (2026-07-22).
+                       DA-AB 4100 · Mercedes-Benz — TÜV ist ABGELAUFEN (2026-03-01).
+                       DA-ERB 550 · Honda — TÜV ist ABGELAUFEN (2026-02-01).
+                     INFOS : 8× « TÜV-Termin planen »  (étages 60 et 30, 2 par véhicule)
+
+    dispo:chefin     cloche 29 (tous types) — dont les 12 mêmes messages TÜV :
+                     groupe replié « 4× TÜV läuft JETZT ab », déplié par
+                     `einzeln zeigen` → les 4 véhicules nommés un par un ;
+                     8 INFOS « TÜV-Termin planen »
+                     KPI du cockpit : « ⚠ TÜV fällig: 4 »
+
+    écran TÜV & Wartung : « TÜV FÄLLIG / DEMNÄCHST (4) »
+
+⚠ **Piège de lecture consigné** : le panneau s'ouvre sur le filtre **`Woche`** et
+affichait « Keine Benachrichtigungen » alors que le badge disait 12 — les
+messages datent du 08.08/10.08. Il faut l'onglet **`Alle`**. Un worker pressé
+aurait écrit « la cloche est vide » et inventé un défaut.
+
+### ③ SORTIE — PAR LE CHEMIN DE L'APPLICATION, ET ELLE EST IMMÉDIATE
+
+Geste : `Fuhrpark ▸ Fahrzeugliste ▸ FINALTEST-FZ-02 ▸ ✎ Bearbeiten ▸
+TÜV bis : 2026-08-09 → 2027-06-30 ▸ Speichern`.
+La valeur est relue dans `input[type=date].value` **avant** et **après** la
+saisie (`2026-08-09`, puis `2027-06-30`) — jamais dans l'`innerText`.
+
+**Sans aucun rechargement**, la dépendance `[fp.fahrzeuge]` de l'effet change,
+le `soll` du véhicule devient vide, et `raeumeAuf` retire ses trois étages :
+
+    dispo:fuhrpark   12 → 9     dispo:chefin   29 → 26     KPI  4 → 3
+    TÜV FÄLLIG / DEMNÄCHST      (4) → (3)
+    ligne du véhicule           30.06.27 · ✓ IN ORDNUNG
+
+−3 **de chaque côté** : les deux destinataires tombent ensemble, ce qui est
+précisément ce que le `n°266` promettait et que le code déployé n'avait pas
+encore prouvé à l'écran.
+
+### ④ CONTRE-ÉPREUVE DE FAMILLE — LE MÉNAGE NE BALAIE PAS SES VOISINS
+
+Mesure restreinte au **panneau de notifications** (et non au corps de page, où
+le nom du véhicule figure encore dans la liste — l'erreur était facile) :
+
+    FINALTEST-FZ-02 dans le panneau  : 0 occurrence
+    messages TÜV restants            : 9
+      DA-AB 2070   : 3      DA-AB 4100 : 3      DA-ERB 550 : 3
+
+Trois messages **par** véhicule survivant, exactement comme avant. Or ces neuf
+messages portent le **même préfixe `fz-tuev:`** et le **même typ `fz_tuev`** que
+les trois retirés. Le balayage discrimine donc bien par `sollIds`, et non par
+préfixe seul — c'est la garde qui empêche une sentinelle d'effacer toute sa
+propre famille en voulant retirer un membre.
+
+### ⑤ DURABILITÉ ET NO-REENTRY
+
+Deux rechargements complets successifs (`https://josan-cockpit.de/`, chunk relu
+identique) :
+
+    1er rechargement  → cloche 9      (le retrait a survécu au store, il n'était pas
+                                       qu'un état de cache React)
+    2e rechargement   → cloche 9      (rien retiré de plus, rien ré-émis)
+
+Le `gesendet` de session repart pourtant **vide** à chaque montage : le
+composant réémet donc son lot complet, et le résultat reste stable. C'est le
+sens de la clé déterministe (`sende` remplace) **et** du `soll` (le véhicule
+réparé n'y figure plus).
+
+### ⑥ A → B → A′ : LE SOL EST RENDU AU MESSAGE PRÈS
+
+`TÜV bis` remis à **`2026-08-09`** par le même chemin :
+
+    dispo:fuhrpark   9 → 12     dispo:chefin   26 → 29     KPI  3 → 4
+    panneau chefin   groupe « 4× TÜV läuft JETZT ab » + 8 « TÜV-Termin planen »
+    panneau fuhrpark 12 messages, 3 par véhicule × 4
+    ligne du véhicule  TÜV 09.08.26 · ABGELAUFEN
+
+Deux résultats en un : le sol est rendu **exactement** (aucun message perdu, aucun
+en trop), et l'ENTRÉE est prouvée une **seconde** fois — déclenchée cette fois par
+le changement lui-même, pas par un premier chargement.
+
+### ⑦ CE QUI N'EST PAS PROUVÉ À L'ÉCRAN, ET POURQUOI
+
+La garde **stricte** du préfixe — un message de typ `fz_tuev` portant un id
+**non déterministe** (envoi manuel, seed, futur trigger serveur) doit survivre —
+n'a **aucun chemin d'application** : rien dans le produit n'écrit un `fz_tuev` à
+la main. Elle reste couverte par le banc `n266` ⑦, qui l'éprouve sur
+`hinfaelligeMeldungIds`, l'autorité **unique** appelée par les quatre Wächter.
+Ce qui a été prouvé ici est le cas voisin et plus dangereux : des **frères sous
+le même préfixe et le même typ** survivent au ménage de l'un d'eux.
+
+### ⑧ VERDICTS TECHNIQUES
+
+Aucun code touché : ni lint, ni banc, ni build, ni déploiement — la mesure seule.
+Console niveau `error` : **0** (relevé `all`, sur toute la session du tick).
+Réseau : **1 242 requêtes `/rest/v1`, toutes `[200]`** — zéro 4xx, zéro 5xx.
+Captures (dossier local, hors dépôt) : `n266-w2-A1`, `A2`, `B1`, `B2`, `C1`, `C2`
+et le relevé `n266-w2-reseau.txt`.
+
+**VERDICT : `PASS-JOUE`.** La sentinelle ② sait entrer **et** sortir, aux deux
+destinataires, sans emporter sa famille, et sans dériver au second passage.
