@@ -9,9 +9,10 @@
 import { useEffect, useMemo, useRef } from "react";
 import { clean } from "../../../lib/format.js";
 import { useMaterial } from "../hooks.js";
-import { artikelStand, offeneRueckgaben, traegerAnteile } from "../logic.js";
+import { artikelStand, baustellenMitMaterialbedarf, offeneRueckgaben, traegerAnteile } from "../logic.js";
 import { rueckgabeFaelligNotifikationen, RUECKGABE_FAELLIG_PRAEFIX,
-  BESTAND_NIEDRIG_PRAEFIX, hinfaelligeUebernommenIds, uebernommenId }
+  BESTAND_NIEDRIG_PRAEFIX, hinfaelligeUebernommenIds, uebernommenId,
+  hinfaelligeMaterialGeplantIds, materialGeplantId }
   from "../../notifications/ereignisse.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 
@@ -69,8 +70,19 @@ export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
       .filter((a) => a && a.mindest != null
         && Number(artikelStand(a, mat.bewegungen).imLager) < Number(a.mindest))
       .map((a) => BESTAND_NIEDRIG_PRAEFIX + a.id);
+    // n°269 — « Material geplant » : les chantiers qui ont encore un besoin
+    // ouvert. `null` (et non `[]`) tant que le PLAN n'est pas lisible : un
+    // `weeks` vide ne se distingue pas de « plus rien à préparer », et le
+    // balayage effacerait alors TOUS les avis (garde du n°266, autre source).
+    // L'id est composé par la fabrique de l'ÉMETTEUR, jamais réécrit ici.
+    const geplantSoll = (weeks || []).length
+      ? baustellenMitMaterialbedarf(mat.inventar, mat.bewegungen, weeks,
+        { entscheidungen: mat.vorschlagEntscheidungen, rueckgaben: mat.rueckgaben })
+        .map(materialGeplantId).filter(Boolean)
+      : null;
     const signatur = [notifs.map((n) => n.id + "|" + n.text).join(";"),
-      uebernommenSoll.join(","), traegerMitBestand.join(","), bestandSoll.join(",")].join("#");
+      uebernommenSoll.join(","), traegerMitBestand.join(","), bestandSoll.join(","),
+      geplantSoll === null ? "?" : geplantSoll.join(",")].join("#");
     if (signatur === zuletzt.current) return;
     zuletzt.current = signatur;
     // ENTRER puis SORTIR, dans cet ordre et dans le même tour (n°266).
@@ -100,8 +112,28 @@ export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
       if (weg.length) await notificationsRepository.zurueckziehenAlle(weg);
       await notificationsRepository.raeumeAuf({ praefix: BESTAND_NIEDRIG_PRAEFIX,
         typen: ["material_bestand_niedrig"], sollIds: bestandSoll });
+      // n°269 — 3ᵉ occurrence du même motif, celle que le balayage du n°268
+      // avait laissée : « Material geplant — bitte Status & Bestand pflegen »
+      // est écrit par le GESTE de planification. Sa condition de clôture était
+      // illisible (« pflegen » ne dit pas QUAND c'est fait) ; elle l'est
+      // devenue en la lisant dans le module (`baustellenMitMaterialbedarf`)
+      // au lieu de l'inventer. Mesuré en production le 19.08 : trois avis pour
+      // `P-TEST13-BAU`, qui n'a plus AUCUN matériel planifié, et un pour
+      // `P-TEST17-STORNO`, dont le jour est storniert.
+      if (geplantSoll) {
+        const geplantPosee = await notificationsRepository.meldungenVomTyp(["material_geplant"]);
+        const wegGeplant = hinfaelligeMaterialGeplantIds(geplantPosee, geplantSoll);
+        if (wegGeplant.length) await notificationsRepository.zurueckziehenAlle(wegGeplant);
+      }
     })().catch((e) => console.warn("[material] waechter", e));
-  }, [offen, mat.laedt, mat.inventar, mat.bewegungen, mitarbeiter]);
+    // n°269 — `weeks`, `vorschlagEntscheidungen` et `rueckgaben` entrent dans
+    // les dépendances : le soll des avis de planification les lit. Sans elles,
+    // une ligne de matériel retirée du plan ou un Vorschlag refusé ne
+    // réveillait la sentinelle que par le rebond d'identité d'un autre champ —
+    // une sortie qui dépend d'un hasard de rendu n'est pas une sortie. Le
+    // garde de signature absorbe les tours superflus.
+  }, [offen, mat.laedt, mat.inventar, mat.bewegungen, mat.rueckgaben,
+    mat.vorschlagEntscheidungen, mitarbeiter, weeks]);
 
   return null;
 }

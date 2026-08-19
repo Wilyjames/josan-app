@@ -19,7 +19,7 @@ export {
   // Suivi QR (Lager ↔ Baustelle)
   MAT_BEWEGUNG_TYP, matArtikelCode, scanArtikelId, artikelStand,
   baustelleEnde, offeneRueckgaben, verfolgungKennzahlen,
-  letzterEmpfaenger, MAT_VORSCHLAG_TYP, materialVorschlaege,
+  letzterEmpfaenger, MAT_VORSCHLAG_TYP, materialVorschlaege, baustellenMitMaterialbedarf,
   meinMaterial, materialEngpass, materialWochenBericht, offeneRueckgabeMenge, materialPlanStatus,
 } from "./logic.js";
 export { materialRepository, materialBackend, seedeDemoMaterial, MATERIAL_KEY } from "./repository.js";

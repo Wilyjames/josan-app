@@ -361,10 +361,32 @@ export function anschlagNotif(an, anschlag = {}) {
   };
 }
 
+/** La marque de la famille « Material geplant » — n°269, même raison que
+ *  `UEBERNOMMEN_PRAEFIX` : l'émetteur signe, donc il peut retirer. */
+export const MATERIAL_GEPLANT_PRAEFIX = "material-geplant:";
+
+/** n°269 — la clé DÉTERMINISTE de l'avis « Material geplant » : la BAUSTELLE.
+ *  L'avis ne parle de rien d'autre — il dit à la Materialwirtschaft d'aller
+ *  regarder CE chantier. Le producteur (le geste de planification, dans
+ *  `App.jsx`) et la sentinelle (`MaterialWaechter`, qui repasse devant le fait)
+ *  la composent avec la MÊME fonction : deux fabriques d'id finissent par
+ *  diverger, et c'est alors l'avis qui survit à son fait (leçon du n°268).
+ *  Sans nom de chantier, pas de clé — surtout pas `id: undefined`, qui
+ *  écraserait l'id généré par `sende`. */
+export function materialGeplantId(baustelle) {
+  const b = String(baustelle == null ? "" : baustelle).trim().toLowerCase().replace(/\s+/g, "-");
+  return (b && b !== "—") ? MATERIAL_GEPLANT_PRAEFIX + b : null;
+}
+
 /** A3 — payload « Material geplant » pour le SEUL profil Materialwirtschaft.
- *  ziel ouvre la vue matériel (view:'material'), déclencheur de son travail. */
+ *  ziel ouvre la vue matériel (view:'material'), déclencheur de son travail.
+ *  n°269 — l'id est déterministe par chantier : replanifier le même chantier
+ *  REMPLACE au lieu d'empiler (Wortlaut §39, pas de doublons — mesuré en
+ *  production le 19.08 : `P-TEST13-BAU` en portait TROIS, mot pour mot). */
 export function materialGeplantNotif(baustelle, ziel = {}) {
+  const id = materialGeplantId(baustelle);
   return {
+    ...(id ? { id } : {}),
     an: "dispo:material",
     typ: "material_geplant",
     prioritaet: "wichtig",
@@ -372,6 +394,28 @@ export function materialGeplantNotif(baustelle, ziel = {}) {
     text: `${baustelle || "—"}: Material wurde vom Einsatzleiter geplant — bitte Status & Bestand pflegen.`,
     ziel: { view: "material", ...ziel },
   };
+}
+
+/** n°269 — LA SORTIE DE « Material geplant », qui a DEUX populations, comme
+ *  « Material übernommen » au n°268.
+ *
+ *  · MARQUÉE — l'id porte la signature (le chantier) : le soll décide.
+ *  · NON MARQUÉE — les avis posés AVANT le n°269 ont un id aléatoire ; leur
+ *    chantier n'est lisible que dans le TEXTE, et juger sur du texte, c'est se
+ *    casser au premier changement de formulation. On ne juge QUE ce qu'on sait
+ *    lire : ceux-là ne tombent que lorsque PLUS AUCUN chantier n'a de besoin
+ *    matériel ouvert — l'obligation est éteinte partout, quel que soit l'avis
+ *    qui la rappelait. Tant qu'un chantier en a un, on ne peut pas savoir si
+ *    l'avis parlait de celui-là : on le laisse.
+ */
+export function hinfaelligeMaterialGeplantIds(liste = [], sollIds = []) {
+  const behalten = new Set((sollIds || []).filter(Boolean).map(String));
+  return (liste || [])
+    .filter((n) => n && n.id && n.typ === "material_geplant")
+    .filter((n) => (String(n.id).startsWith(MATERIAL_GEPLANT_PRAEFIX)
+      ? !behalten.has(String(n.id))
+      : behalten.size === 0))
+    .map((n) => n.id);
 }
 
 /** La marque de la famille « Material übernommen » — n°268. Le préfixe est la

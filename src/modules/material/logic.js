@@ -1128,6 +1128,51 @@ export function materialVorschlaege(inventar = [], bewegungen = [], weeks = [], 
   return vor.sort((a, z) => (VOR_RANG[a.prioritaet] - VOR_RANG[z.prioritaet]) || String(a.titel).localeCompare(String(z.titel)));
 }
 
+// ============================================================
+//  n°269 — LES CHANTIERS QUI ONT ENCORE UN BESOIN MATÉRIEL OUVERT.
+//
+//  L'avis « Material geplant — bitte Status & Bestand pflegen » est écrit par
+//  le GESTE de planification, et personne ne repassait jamais devant lui.
+//  Mesuré en production le 19.08 : `P-TEST13-BAU` n'avait plus AUCUN matériel
+//  (« Kein Material erfasst. », 0 Positionen) et gardait TROIS fois l'avis ;
+//  `P-TEST17-STORNO` en gardait un alors que son jour est storniert. Le radar
+//  qu'ils ouvrent disait, lui, « Keine offenen Vorschläge ».
+//
+//  La condition de clôture n'est pas inventée ici : c'est celle du module.
+//  ① `materialVorschlaege` fait déjà foi — un `ausgeben_geplant` ouvert = du
+//     travail qui reste. Elle porte à elle seule les trois lectures possibles
+//     de « pflegen » : la quantité prévue est sortie (`fehlt <= 0`), le
+//     chantier est fini (`ende < now`), un humain a tranché (`entscheidungen`),
+//     plus la loi du n°260 (un jour storniert/Ausfall n'a AUCUN besoin).
+//  ② Elle se tait EXPRÈS sur une moitié : `if (!art) continue` — un article
+//     que le Lager ne connaît pas ne peut pas être proposé à la sortie.
+//     L'écran l'affiche « nicht im Bestand », et c'est LITTÉRALEMENT le
+//     « Bestand pflegen » de l'avis. Sortir l'avis là aussi, ce serait
+//     réparer un défaut en en écrivant un autre — famille (ii).
+//
+//  Ce n'est donc pas une seconde autorité sur le même fait : ① délègue à
+//  l'autorité, ② couvre la seule branche qu'elle exclut, avec ses propres
+//  gardes (jour qui compte, chantier pas fini).
+// ============================================================
+export function baustellenMitMaterialbedarf(inventar = [], bewegungen = [], weeks = [], opt = {}) {
+  const { now = new Date(), entscheidungen = {}, rueckgaben = [] } = opt;
+  const raus = new Set();
+  for (const v of materialVorschlaege(inventar, bewegungen, weeks, { now, entscheidungen, rueckgaben }))
+    if (v.typ === "ausgeben_geplant" && v.baustelle) raus.add(normName(v.baustelle));
+  for (const v of materialVerlauf(weeks)) {
+    if (!v.name || !v.baustelle || v.status === "im Lager") continue;
+    if (raus.has(normName(v.baustelle))) continue;
+    const w = v.dayStatus ? statusWirkung(v.dayStatus) : null;
+    if (w && (!w.zaehlt || /Ausfall/.test(w.label || ""))) continue; // n°260
+    if (!(mengeZahl(v.menge) > 0)) continue;
+    if ((inventar || []).some((a) => normName(a.name) === normName(v.name))) continue;
+    const ende = baustelleEnde(weeks, v.baustelle);
+    if (ende && ende < now) continue;
+    raus.add(normName(v.baustelle));
+  }
+  return [...raus];
+}
+
 // ---------- Côté Mitarbeiter : « Mein Material » (à rapporter) ----------
 //  Ce qu'un MA a pris (ausgabe où il est empfänger) moins ce qu'il a rendu
 //  (rueckgabe où il est `wer`), par article × Baustelle, jamais négatif.

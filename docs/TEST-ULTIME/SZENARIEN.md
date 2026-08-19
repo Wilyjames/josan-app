@@ -18566,3 +18566,123 @@ Captures : `retest-l98-A-material-qr-uebersicht-1-1-6-0-echtzeit-29.png`,
 `retest-l98-D-postfach-p-test17-storno-ln-ok-7-00-eur-54km.png`,
 `retest-l98-reseau-rest.txt`.
 
+
+---
+
+## RETEST `P2` l.99 — `material_geplant`, 3ᵉ occurrence du motif du n°268 → **DÉFAUT `n°269`** — `CLOSED`, PASS-JOUE
+
+**Chunk aux deux bouts** : constat sur `index-rX2WSb4-.js` (Version `abc1b79d-…`), verdict sur `index-C6TYLDCD.js`
+(Version `039b23db-c8a5-4902-945c-e694d4f48eaa`), `script[src]` relu avant chaque geste.
+
+### ① LE CONSTAT — deux écrans qui se contredisent (19.08 07:57→08:01)
+
+Profil **Materialwirtschaft**, cloche `ZU ERLEDIGEN 8`, groupe **déplié** (jamais compté replié) :
+
+| avis | chantier | âge |
+|---|---|---|
+| `Material geplant` | `P-TEST17-STORNO` | 2 Tg. |
+| `Material geplant` | `P-TEST13-BAU` | 8 Std. |
+| `Material geplant` | `P-TEST13-BAU` | 8 Std. |
+| `Material geplant` | `P-TEST13-BAU` | 8 Std. |
+
+Texte identique aux quatre : « <Baustelle>: Material wurde vom Einsatzleiter geplant — bitte Status & Bestand pflegen. »
+**Trois fois mot pour mot pour un seul chantier** = doublon au sens du Wortlaut §39.
+
+L'écran que l'avis OUVRE (`ziel: view "material"`), au même instant :
+
+* `Material ▸ QR-Verfolgung ▸ 🤖 Vorschläge` (onglet vérifié à `className="on"`) —
+  `KW 34 · 17.08-23.08.26` → **`VORSCHLÄGE DES RADARS (0)`** « Keine offenen Vorschläge — alles im grünen Bereich. »
+  `KW 10 · 08.03-14.03.27` → **`VORSCHLÄGE DES RADARS (0)`** (la semaine de `P-TEST13-BAU`)
+* `Material ▸ Woche (bearbeiten)`, KW 10 → **`📦 0 Positionen`**, Kasten `01 P-TEST13-BAU`
+  (Baustellen-Tage : Mo 08.03.27 · Di 09.03.27 · Mi 10.03.27) → **« Kein Material erfasst. »**
+* `P-TEST17-STORNO` : la seule ligne est `P-TEST17-MATERIAL · Mi 19.08.26`, et ce jour-là est **Storniert**
+  (panneau `MATERIAL-AUSGANG ANNULLIERT (3)`) ; l'article n'est pas au Lager (`NICHT IM BESTAND`).
+
+**L'avis ordonne un travail ; l'écran qu'il ouvre répond qu'il n'y en a pas.**
+
+### ② FAMILLE (iii) — le déclencheur manquant, 3ᵉ occurrence
+
+`materialGeplantNotif` est émis par le GESTE de planification (`App.jsx#meldeMaterial`, l. 2812-2817), id NON
+déterministe, et **personne ne repasse jamais devant lui** : ni quand la ligne est retirée, ni quand la quantité
+est sortie, ni quand le jour est storniert, ni quand le chantier est fini. Le n°268 l'avait laissée **exprès** :
+« pflegen » ne dit pas QUAND c'est fait, et inventer la règle en silence est interdit.
+
+### ③ LA CONDITION DE CLÔTURE A ÉTÉ TROUVÉE, PAS INVENTÉE
+
+`materialVorschlaege#ausgeben_geplant` (`material/logic.js` l. 1093-1126) la portait déjà, et elle couvre à elle
+seule les **trois** lectures possibles de « pflegen » : (a) la quantité prévue est sortie → `fehlt <= 0` ;
+(b) le chantier est fini → `ende < now` ; (c) un humain a tranché → `entscheidungen[key]` ; plus la loi du n°260
+— un jour `storniert`/`Ausfall` n'a AUCUN besoin actif.
+
+**La moitié où le radar se tait EXPRÈS est gardée** : `if (!art) continue` — un article que le Lager ne connaît
+pas ne peut pas être proposé à la sortie, l'écran l'affiche « nicht im Bestand », et c'est LITTÉRALEMENT le
+« **Bestand** pflegen » de l'avis. La sortir aussi aurait été réparer un défaut en en écrivant un autre,
+famille (ii).
+
+### ④ RE-MESURE — LE CAS DU DÉFAUT (chunk `index-C6TYLDCD.js`)
+
+| | avant | après |
+|---|---|---|
+| badge cloche Materialwirtschaft | **9** | **5** |
+| `ZU ERLEDIGEN` | **8** | **4** |
+| `Material geplant` sur toute la page | **4** | **0** |
+
+Les quatre voisins **intacts**, lus un par un :
+`Material-Übergabe abgelehnt · Alex Nguefack: P-TEST40-Kegel · 1 zurück ins Lager · T12-C · defekt · Grund: P-n263…` ;
+`Material-Übergabe nur teilweise angenommen · 6 angenommen, 4 zurück ins Lager · T12-C` ;
+deux fois `Material-Übergabe abgelehnt · 2 zurück ins Lager · T12-C · Grund: Material defekt` ;
+INFO `Material-Uebergabe bestaetigt · P-TEST40-Kegel · 4 · T12-C · einsatzbereit`.
+
+### ⑤ DIFFÉRENTIEL A/B/A EN PRODUCTION — le contre-poison du correctif
+
+Un correctif qui se contenterait d'**effacer la famille** rendrait exactement le même écran que ④. Il fallait donc
+prouver que l'avis **naît, vit et meurt** au bon moment. Joué sur `T18-BAU-NACH-KRANK` (KW 34, So 23.08.26) :
+
+* **A** — rien de planifié : radar `(0)`, badge Administrator **71**, aucun `Material geplant`.
+* **B** — matériel planifié par le VRAI geste (Kasten du Wochenplan, `+ Material`, nom saisi) :
+  `P-TEST40-Kegel · Mg. 2 · So` → radar **`(1)`** :
+  `➡ P-TEST40-Kegel für „T18-BAU-NACH-KRANK" ausgeben · GEPLANTE MATERIALAUSGABE · Im Plan 2 vorgesehen, per QR erst 0 ausgegeben.`
+  badge **71 → 72**. **L'avis SURVIT à un rechargement complet** (donc à un passage entier de la sentinelle) :
+  `ZU ERLEDIGEN 35`, texte lu déplié —
+  « **T18-BAU-NACH-KRANK: Material wurde vom Einsatzleiter geplant — bitte Status & Bestand pflegen.** · Jetzt ».
+  **UN SEUL avis alors que le geste a été joué DEUX fois** → §39 tenu à l'écran, pas seulement au banc.
+* **A′** — les deux lignes de matériel retirées : **la sentinelle retire l'avis DANS LA MÊME SESSION**,
+  badge **72 → 71**, `ZU ERLEDIGEN 35 → 34`, `Material geplant` **0**, radar de retour à **`(0)`**.
+  *C'est le déclencheur manquant qui tombe sous les yeux.*
+
+### ⑥ SOL RENDU · CONSOLE · RÉSEAU
+
+Sol : **0 ligne de matériel** sur `T18-BAU-NACH-KRANK`, radar `(0)`, aucun objet `P-*` laissé derrière.
+**Console `error` = 0** (1 message sur toute la session). **Réseau : 581 requêtes `/rest/v1/`, TOUTES `[200]`,
+zéro 4xx/5xx.** Les **trois** seules écritures de la dernière session sont nommées et attendues :
+`plan:week:17.08-23.08.26` **v115** et **v116** (les deux suppressions de ligne) et **`state:notifv2` v780 —
+le retrait de l'avis par la sentinelle**.
+
+### ⑦ CODE, BANC, DÉCISION
+
+* `notifications/ereignisse.js` : `MATERIAL_GEPLANT_PRAEFIX`, `materialGeplantId` (**une seule fabrique d'id**,
+  celle de l'émetteur, utilisée aussi par la sentinelle — leçon du n°268), l'id déterministe sur
+  `materialGeplantNotif`, et `hinfaelligeMaterialGeplantIds` (deux populations : marquée → le soll décide ;
+  non marquée → ne tombe que si PLUS AUCUN chantier n'a de besoin, car son chantier n'est lisible que dans le
+  TEXTE et juger sur du texte casse à la première reformulation).
+* `material/logic.js` : `baustellenMitMaterialbedarf` — ① délègue à `materialVorschlaege` (l'autorité, décisions
+  humaines déjà appliquées) ② couvre sa **seule** branche muette. Ce n'est donc pas une seconde autorité sur le
+  même fait (SINGLE_SOURCE tenu).
+* `MaterialWaechter.jsx` : 3ᵉ balayage, après ceux du n°266 et du n°268, avec le **garde `weeks` vide**
+  (`null` ≠ `[]` : un plan pas encore chargé ne se distingue pas de « plus rien à préparer ») ; et les trois
+  dépendances manquantes du `useEffect` (`weeks`, `vorschlagEntscheidungen`, `rueckgaben`) — une sortie qui
+  dépend d'un rebond d'identité d'un autre champ n'est pas une sortie.
+* Banc `src/modules/material/__tests__/n269-der-auftrag-blieb-nachdem-nichts-geplant-war.test.js`, **deux
+  étages**, **18/18**, **rouge-avant 17/18** (UNIT ①–⑫ ; KETTE ⑬–⑱ sur les VRAIS voisins : le geste de
+  planification écrit dans le vrai magasin des notifications, la règle du module material décide la sortie,
+  et ⑯ passe par la VRAIE porte QR `materialRepository.bewegungBuchen`).
+* **DÉCISION** — l'avis vit tant que le chantier a un besoin matériel ouvert, au sens du module.
+  **MOTIF** : la file demandait de trancher entre trois lectures ; la règle déjà écrite les porte toutes les
+  trois, donc aucune règle métier n'a été inventée.
+
+### ⑧ PREUVES
+
+`n269-A-cloche-material-4x-geplant-avant.png`, `n269-B-cloche-4-zu-erledigen-material-geplant-parti.png`,
+`n269-C-un-seul-avis-t18-bau-nach-krank-survit.png`, `n269-reseau-rest.txt`,
+`n269-reseau-rest-final.txt`, `vitest-n269b.log`, `vitest-n269-rouge-avant.log`,
+`eslint-n269b.log` (0 problème), `build-n269.log`, `deploy-n269.log`.

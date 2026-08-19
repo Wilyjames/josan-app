@@ -379,3 +379,32 @@ non reproductible en isolation, et la mesure de référence de ce tick est celle
 à 4 workers. **RÈGLE POUR LES PROCHAINS TICKS** : un rouge de suite complète se
 rejoue en isolation AVANT d'être nommé défaut — et le verdict de déploiement se
 prend sur la course à 4 workers.
+
+---
+
+## 19.08 08:12 — TICK `n°269` : DEUX ROUGES DE SUITE COMPLÈTE, DEUX FICHIERS DIFFÉRENTS, AUCUN DÉFAUT
+
+La règle du tick précédent (« un rouge de suite complète se rejoue en isolation
+AVANT d'être nommé défaut ») a été appliquée, et elle a payé deux fois.
+
+| course | commande | rouge | verdict isolé |
+|---|---|---|---|
+| A — AVEC le banc `n269` | `npx vitest run` | `n170` ⑥ et ⑦ (**8136/8138**) | `n170` seul : **9/9 vert** |
+| B — SANS le banc `n269` (fichier déplacé) | `npx vitest run` | `data/planung.test.js` « écrit le KV même si l'écriture tables échoue » (**8119/8120**) | les deux ensemble : **27/27 vert** |
+
+**Ce que la course B tranche** : le rouge n'est PAS attribuable au correctif du
+n°269 — sans lui la suite est rouge AILLEURS. Deux courses, deux fichiers
+différents, aucun des deux reproductible seul : c'est de la **contention de
+banc** (forks parallèles sous Windows, avec le navigateur de campagne et le
+superviseur en concurrence), pas un défaut produit.
+
+**La signature du rouge `n170`** mérite d'être écrite, parce qu'elle est
+diagnostique : `echeanceAm("2026-08-15")` rendait `"2026-09-15"`, c'est-à-dire
+EXACTEMENT ce que donne l'horloge RÉELLE du jour (19.08, après le 15). Le
+`vi.setSystemTime` du fichier n'avait donc pas pris — un artefact d'horloge
+feinte sous charge, jamais une règle métier fausse. Le même fichier repasse au
+vert dès qu'il court seul.
+
+`FLAKY_INVESTIGATION_REQUIRED` **non déclenché** : la divergence est expliquée,
+non reproductible en isolation, et elle ne touche aucune unité de ce tick.
+Elle est portée en file `P3` pour être traitée pour elle-même.
