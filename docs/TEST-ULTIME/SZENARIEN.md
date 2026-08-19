@@ -20003,3 +20003,213 @@ qui relisent l'arbre des sources), pas du côté du chronomètre.
 * **DÉCISION** : `NachweisTab` remplace son `!bueroSollMonat` en clair par un appel à la même fonction, bien que le résultat soit identique. **MOTIF** : tant que la question se pose à deux endroits, elle peut recevoir deux réponses — c'est la définition de ce défaut. Une seule autorité, trois lecteurs.
 * **DÉCISION** : la 3ᵉ occurrence (`nachweisReihe`) est **nommée et mise en file**, pas corrigée. **MOTIF** : autre règle (`n°143`, pas `n°63`), canal **non mesurable à l'écran**, et le correctif exige une décision de structure (deux documents par mois) que le Wortlaut n'écrit pas pour la série. La loi du balayage groupé ne balaie que ce qu'on sait lire.
 * **DÉCISION** : la ligne d'index du **TEST 45** est réparée dans ce commit (`OUVERT` → `CLOS`). **MOTIF** : contrat v6 §6b — son corps (l. 19566) porte le PASS-JOUÉ du cas ③ Büro depuis ce matin, et la réparation de persistance prime sur le travail de campagne.
+
+---
+
+## RETEST `P1` (file, l.117) — LA SÉRIE PDF DU MITARBEITER-VERLAUF **FUSIONNAIT** LE DOCUMENT DE BUREAU ET CELUI DU CHANTIER · DÉFAUT `n°277` — `CLOSED`, PASS-JOUÉ
+
+**Unité** : RETEST-QUEUE l.117, ouverte par le balayage de famille du `n°276`.
+**Chunk du constat** : `index-sGLLex_l.js` (relu au `script[src]` avant le premier geste).
+**Chunk de la re-mesure** : `index-DgUm5uUn.js` — Version ID `1c53a704-b4c6-4ded-90f0-8ab6593bcc35`.
+**Profil** : Administrator (`👑`), porte `Lohn (automatisch)` ▸ onglets `Nachweis` et `Mitarbeiter-Verlauf`.
+**Sujets** : `T4-MA-STORNO` (le défaut) et `T14-MA-B` (le contre-témoin) — **données natives d'août 2026, aucun objet `P-*`, aucune écriture de tout le tick.**
+
+### ⓪ LA RÉSERVE (g) EST LEVÉE — LE PDF SE LIT, ET C'EST LE VRAI FICHIER
+
+Depuis le `n°275`, ce canal était sous réserve : `doc.save()` sortait le document du canal de
+mesure. **C'était faux** — mesuré ce tick : le serveur MCP **écrit le téléchargement sur le
+disque** et le nomme dans son événement (`Downloaded file … to
+…\browser-output\Nachweis-T4-MA-STORNO-2026-08-bis-2027-02.pdf`). Le PDF **remis au
+Mitarbeiter** est donc relisible page par page (`pdfjs-dist`, `docs/AUTOPILOT/local/n277-lire-pdf.mjs`).
+Une interception de `URL.createObjectURL` posée AVANT le geste a corroboré l'octet :
+`application/pdf`, **185 024 octets** — la même taille que le fichier écrit. **Aucune mesure
+n'a été faite hors du geste réel de l'application** : c'est le bouton `PDF (Vorlage)` qui a été
+cliqué, rien d'autre.
+
+### ① LE SOLL, ÉCRIT AVANT LE GESTE — ET LU SUR L'ÉCRAN LUI-MÊME
+
+L'écran du `Nachweis` **affiche la règle en toutes lettres**, au-dessus de ses deux onglets :
+
+> « **Zwei getrennte Nachweise: Baustelle und Büro werden nie zusammengerechnet.**
+> Abwesenheiten (Urlaub · Krank · UP · Feiertag) stehen im Nachweis Baustelle — ein
+> Urlaubstag ist EIN Tag, er darf nicht in beiden Dokumenten zählen. »
+
+et le Wortlaut la tranche mot à mot (`n°143`, 09.08) : « *mais un mitarbeiter qui trabaille au
+bureau peu aussi aller au baustelle..mais dans ce cas il a **deux nachweis independant l un de
+l autre*** » → « **Pas un document fusionné, pas un total commun qui les additionne.** »
+
+**LES DEUX DOCUMENTS DE L'ÉCRAN, RELEVÉS AVANT** (`T4-MA-STORNO`, août 2026) :
+
+| | 🛠 **Nachweis Baustelle** | 🏢 **Nachweis Büro** |
+|---|---|---|
+| en-tête | `Teilzeit 80 h` | `Büro-Soll nicht hinterlegt` |
+| damier | `100 SI = 4`, **`BÜRO —`** | **`BÜRO = 4`**, `100 SI —` |
+| ligne | `Do 20.08. · 100 SI · 09:00–13:00 · 4 · P-TEST17-STORNO` | `Mo 10.08. · Büro · 4 · Büro` |
+| **Gesamt** | **`88,00 €`** | **`60,00 €`** |
+| AZK | `Soll 80 · Ist 4 · Abbau 76 · **NEU −76**` | `Soll — · Ist 4 · **NEU 0**` + « *Der Baustellen-Vertrag gilt hier NICHT* » |
+
+Le panneau **Ventilation** du même module l'écrit une **troisième** fois :
+`T4-MA-STORNO · BAUSTELLE 4 h / 88,00 € · BÜRO 4 h / 60,00 €`, **côte à côte, jamais additionnés**.
+
+### ② LE DÉFAUT, MESURÉ SUR LE DOCUMENT LUI-MÊME
+
+`Nachweis_T4-MA-STORNO_2026-08_bis_2027-02.pdf` — **4 pages**. **SA PAGE 1**, « Monat: August 2026 » :
+
+| | |
+|---|---|
+| titre | `Stundenzettel – Zusammenstellung` *(aucune marque)* |
+| damier | **`100 = 4` ET `Büro = 4`** — les deux natures sur la même grille |
+| tableau | `Mo 10.08. · Büro · 4 · « Büro »` **et** `Do 20.08. · 100 SI · 09:00 · 13:00 · 4 · « P-TEST17-STORNO »` · **`Gesamt 8`** |
+| argent | `Grundlohn 8 × 15,00 = 120,00` · `100-SI 4 × 7,00 = 28,00` · `Büro 4 × 15,00 = 60,00` → **`Lohnkosten-Gesamt 148,00`** |
+| AZK | `Abbau (+) 72` · **`AZK NEU −72`** |
+
+**UN TOTAL COMMUN DE 148,00 € SUR UN DOCUMENT DE PAIE**, là où l'écran tient `88,00 €` et
+`60,00 €` séparés — et **quatre heures de bureau qui remboursent le compte-temps du chantier**
+(`−72` au lieu de `−76`).
+
+### ③ ET L'ÉCART COURT SUR TOUT LE DOCUMENT — LA CASCADE, MESURÉE AUX DEUX BOUTS
+
+| mois | **PDF (défaut)** | **ÉCRAN (autorité)** |
+|---|---|---|
+| Dezember 2026 | `Vormonat −72` → `NEU **−144,5**` | `AZK Vormonat` **`-76`** *(lu à `input.value`)* → `NEU **−148,5**` |
+| Januar 2027 | `NEU −217` | — |
+| Februar 2027 | `NEU **−289,5**` | — |
+| März 2027 | *(mois vide, pas de page)* | `AZK Vormonat` **`-293,5`** |
+
+Le journal AZK de l'écran, en décembre, l'écrit ligne à ligne : `2026-08 · −76 · 0 → -76`, puis
+`2026-12 · −72,5 · -76 → -148,5`. **Le document officiel et l'écran divergeaient de 4 h,
+pour toujours.**
+
+### ④ LA CAUSE — FAMILLE (ii), ET C'EST LE MOTIF DU `n°276`
+
+La répartition du `n°143` existait depuis dix jours, mais elle vivait **en privé dans l'écran** :
+le prédicat `istBuero` et la coupe `nurBuero`/`bueroTage` étaient des variables locales de
+`NachweisTab.jsx`. `LohnBereich.jsx` l.600-605 bâtissait donc `kategorienVon` **sans aucun
+filtre** et le remettait à `nachweisReihe` **avec les Einsätze entiers** — un seul document par
+mois, et l'AZK de cette page jugeait les heures de bureau contre le **contrat de chantier**.
+`nachweisReihe` ne recevait ni `bereich`, ni `sollStunden`, ni le Büro-Soll : elle n'avait
+littéralement **aucun moyen** de tenir la règle. Même motif que le `n°276` — *la décision ne
+voyage pas* — **autre règle** : celle du `n°143`, pas celle du `n°63`.
+
+### ⑤ LE CORRECTIF — LA COUPE SORT DE L'ÉCRAN ET PREND UN NOM
+
+Dans `modules/lohn/nachweis.js`, au même rang que `ohneEigenenSollFuer` (`n°276`) et
+`istEinsatz` (`n°275`) :
+
+* `istBueroKategorie(k)` — le prédicat du `n°143`, **une** fois ;
+* `nachweisAufteilung({ monat, name, kategorien, einsaetze })` — la coupe entière
+  (`nurBuero`, `hatBeides`, `baustelleKategorien`, `bueroKategorien`) ;
+* `nachweisReihe` émet, **par mois, LES MÊMES documents que l'écran** — Baustelle puis Büro,
+  chacun avec ses sources, son `sollStunden` et **sa propre chaîne AZK** ; chaque page porte
+  sa marque `bereich`.
+
+`NachweisTab.jsx` **y lit désormais la même réponse** (son `istBuero` local a disparu) : une
+autorité, deux lecteurs. `nachweisPdf.js#verlaufSeiten` (extraite pour être mesurable) estampe
+le titre `· Baustelle` / `· Büro` — **exactement la marque que le `n°143` avait déjà imposée au
+PDF d'un mois seul**, parce que deux documents du même mois portant le même titre ne se
+distinguent pas. `LohnBereich.jsx#pdf()` lit enfin `bueroRepository.konfigListe()` (le Büro-Soll)
+et **unit** les mois des Einsätze à ceux des jours Büro validés. **Aucune chaîne d'interface
+neuve — donc aucune i18n à livrer.**
+
+### ⑥ LA RE-MESURE — LE MÊME GESTE, SUR LE CHUNK NEUF (`index-DgUm5uUn.js`)
+
+Le PDF passe de **4 à 5 pages** :
+
+| page | mois | document | Vormonat | **NEU** | **Gesamt** |
+|---|---|---|---|---|---|
+| 1 | August 2026 | `… · **Baustelle**` — damier `100 = 4`, **`Büro = 0`**, 1 ligne (20.08), `Gesamt 4` | `0` | **`−76`** | **`88,00`** |
+| 2 | August 2026 | `… · **Büro**` — `Büro-Soll nicht hinterlegt`, damier `Büro = 4`, **`100 = 0`**, 1 ligne (10.08) | `0` | **`0`** | **`60,00`** |
+| 3 | Dezember 2026 | `… · Baustelle` | **`−76`** | **`−148,5`** | `165,00` |
+| 4 | Januar 2027 | `… · Baustelle` | `−148,5` | **`−221`** | `165,00` |
+| 5 | Februar 2027 | `… · Baustelle` | `−221` | **`−293,5`** | `165,00` |
+
+**Chaque chiffre est celui de l'écran**, et le dernier le prouve à l'autre bout : `−293,5` en
+février au PDF **est** le `AZK Vormonat −293,5` que l'écran affiche en mars. La mention
+`AZK-Unterdeckung: das Konto ist im Minus.` figure sur la page Baustelle et **pas** sur la page
+Büro — le compte sans référence ne se déclare pas en manque.
+
+**INVARIANT MONEY** : `88,00 + 60,00 = 148,00` — **les mêmes euros**, sur deux documents. Rien
+n'est perdu, rien n'est inventé ; seule la répartition change.
+
+### ⑦ LE DIFFÉRENTIEL QUI INTERDIT LE FAUX CORRECTIF — `T14-MA-B`
+
+Un correctif qui se contenterait de **retirer** le bureau du document aurait fait disparaître
+les heures de bureau du PDF. Le contre-témoin le mesure : `T14-MA-B` a un **Büro-Soll de 168 h**.
+Son PDF de série rend **2 pages** — `… · Baustelle` (`Büro = 0`) et `… · Büro`
+(`Büro = 6`, **`Abbau 162`, `NEU −162`**) — **identiques à son écran** (`Stand – Arbeitsvertrag:
+Büro-Soll` · `Soll 168 · Ist 6 · Abbau 162 · NEU −162`, journal une ligne « *Ist 6 h unter Soll
+168 h (Vertrag)* »). **Même code, deux hommes, deux issues opposées, les deux justes** — et
+c'est la preuve que le Büro-Soll voyage vraiment jusqu'à la série : l'ancien code ne pouvait
+pas produire ce chiffre, il n'avait pas la donnée.
+
+### ⑧ TÉMOINS DE NON-RÉGRESSION — L'ÉCRAN N'A PAS BOUGÉ D'UN CENT
+
+`NachweisTab` a été rebranché sur la nouvelle autorité ; il devait donc rendre **exactement**
+ce qu'il rendait avant, et c'est mesuré :
+
+* `Nachweis Baustelle` `T4-MA-STORNO` août : `4 h · 88,00 € · Soll 80 · Abbau 76 · NEU −76`,
+  journal **une** ligne — **identique** ;
+* `Nachweis Büro` `T4-MA-STORNO` août : `60,00 € · NEU 0` + la phrase du `n°276`, journal
+  **muet** (« *Noch keine AZK-Bewegung…* ») — **identique** ;
+* `Nachweis Baustelle` `T14-MA-B` : `Stand —`, `NEU 0`, « *Kein Vertrag hinterlegt* », journal
+  muet — **identique** ;
+* `Lohn-Monat` août : `T4-MA-STORNO 1 · 4:00 · 88,00 €` · **`Summe 3 · 19:00 · 88,00 €`** —
+  **pas un cent**.
+
+### ⑨ CONSOLE, RÉSEAU, ÉCRITURES
+
+**Console `error` = 0.** **526 requêtes `/rest/v1/`, TOUTES `[200]`** (`{"200":526}`), zéro
+4xx/5xx. **ZÉRO écriture** : `{"GET":526}`, aucun POST/PATCH/PUT/DELETE de tout le tick. Aucun
+objet `P-*` créé, **sol rendu à l'identique par construction**.
+
+### ⑩ BANC `n277` — DEUX ÉTAGES, ROUGE-AVANT MESURÉ
+
+`src/modules/lohn/__tests__/n277-die-serie-mischte-buero-und-baustelle.test.js` — **19/19 vert**.
+
+* **UNIT** : le prédicat, la coupe (les trois cas : les deux natures / bureau seul / chantier
+  seul), les deux pages marquées, `88,00` et `60,00` séparés, **aucune page à `148,00`**,
+  `−76` et non `−72`, la cascade de décembre, le contre-témoin à `−162`, et le mois de
+  bureau seul qui **existe** dans la série.
+* **KETTE**, dans **les deux sens** : *amont* — le vrai pont `kategorienAusDaten` livre le
+  férié `buero:true` du `n°272`, et la série le range au document Büro (`Feiertag 0` côté
+  chantier, `8` côté bureau ; l'argent du férié payé **une** fois) ; *aval* — `verlaufSeiten`
+  de **`nachweisPdf.js`** (autre module) reçoit la série et nomme les pages, et le **damier
+  imprimé** ne porte jamais les deux natures.
+* **ROUGE-AVANT, mesuré deux fois** : ① la suite complète du banc contre le moteur d'avant
+  (restauré depuis le stash) → **18 échecs / 1 passé** ; ② et surtout, **l'ancien chemin
+  reconstitué à la main rend EXACTEMENT les chiffres du PDF de production** — une seule page
+  d'août, `Gesamt 8`, `148,00 €`, `AZK NEU −72`, damier `Büro = 4` **et** `100 = 4`, puis
+  décembre à `Vormonat −72 → −144,5`. Les valeurs attendues du banc viennent de l'**écran**,
+  celles de l'ancien code du **PDF** : le banc mesure l'écart exact qui a été constaté.
+
+`eslint` **0** sur les cinq fichiers · build **vert** (`✓ built in 2.75s`, SW `DgUm5uUn`) ·
+suite complète **8239 passed / 1 failed (8240)** — l'unique rouge est le `Test timed out in
+20000ms` de `src/data/__tests__/planung.test.js`, **vert seul (18/18, 1,56 s)** : 3ᵉ mesure de
+la famille « timeout sous charge » déjà en file `P3` (voir FLAKY).
+
+### ⑪ DÉCISIONS AUTONOMES
+
+* **DÉCISION** : la série émet **DEUX documents par mois**, jamais un seul filtré.
+  **MOTIF** : ordre 1 du contrat — le **Wortlaut le tranche mot à mot** (`n°143` ② :
+  « deux Nachweise INDÉPENDANTS l'un de l'autre — pas un document fusionné, pas un total
+  commun »). Filtrer aurait fait **disparaître** les heures de bureau du document remis au
+  Mitarbeiter, ce que la même clause interdit (« le bureau se remplit exactement comme les
+  schicht du baustelle »). La question de structure que la file déclarait ouverte **ne
+  l'était pas** : elle était écrite, il fallait la lire.
+* **DÉCISION** : les deux pages restent dans **UN seul fichier**. **MOTIF** : le Wortlaut 50
+  parle du « PDF du Lohn d'un Mitarbeiter » au singulier, et l'écran présente lui aussi les
+  deux documents sous un seul onglet. Deux documents indépendants ≠ deux fichiers : ce qui
+  est exigé, c'est qu'aucun total ne les additionne — et aucun ne le fait.
+* **DÉCISION** : **chaque** page de la série porte sa marque, même quand le mois n'en a
+  qu'une. **MOTIF** : convention déjà posée par le `n°143` sur le PDF d'un mois seul, et pour
+  la raison exacte qui vaut ici — deux pages du même mois sans marque ne se distinguent pas.
+* **DÉCISION** : les mois de la série deviennent l'**union** des mois d'Einsätze et des mois
+  de jours Büro validés. **MOTIF** : conséquence directe de « deux Nachweise » — un mois de
+  bureau seul a bel et bien un Nachweis, et le compter par les seuls Einsätze le faisait
+  disparaître du document officiel. **Non joué en production** : les trois jours Büro de la
+  base vivent tous en août 2026, et deux appartiennent à des hommes qui ont aussi des
+  Einsätze ce mois-là — le cas est **prouvé au banc**, pas à l'écran, et c'est écrit tel quel.
+* **DÉCISION** : la chaîne AZK de chaque document remonte le temps avec **la coupe du mois
+  affiché**, comme l'écran le fait déjà. **MOTIF** : moindre changement réversible — rendre
+  la coupe mensuelle aurait déplacé le comportement de l'écran, donc périmé les preuves du
+  `n°276`, pour un cas qu'aucune donnée de production n'exhibe. Point **noté**, non supposé.

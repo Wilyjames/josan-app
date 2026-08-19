@@ -2814,3 +2814,26 @@ d'écriture** (`POST`/`PATCH`/`PUT`/`DELETE`) dans toute la session — pas mêm
 cours de route. **188 requêtes `/rest/v1/`, toutes `200`** (`{"200":188}`), 250 ressources au
 Resource Timing. Aucun objet `P-*` créé : il n'y a donc rien à nettoyer, et le sol est rendu
 à l'identique **par construction**, pas par restauration.
+
+---
+
+## 19.08.2026 — `n°277` : UN TICK **SANS AUCUNE ÉCRITURE**
+
+**BEFORE** — production, chunk `index-sGLLex_l.js`. `T4-MA-STORNO`, août 2026 : deux Nachweise
+à l'écran (`88,00 €` / `NEU −76` et `60,00 €` / `NEU 0`), `Lohn-Monat` `Summe 3 · 19:00 ·
+88,00 €`. PDF de la série : **4 pages**, page d'août fusionnée (`Gesamt 8`, `148,00`, `−72`).
+
+**ACTION** — un seul geste applicatif répété : le bouton `PDF (Vorlage)` du
+`Mitarbeiter-Verlauf` (2× avant/après correctif sur `T4-MA-STORNO`, 1× sur `T14-MA-B`), plus
+des lectures d'écran. **Aucune création, aucune modification, aucun objet `P-*`.**
+
+**AFTER** — chunk `index-DgUm5uUn.js`. PDF : **5 pages**, deux documents marqués pour août.
+Écran : **strictement identique** aux quatre témoins relevés (les deux Nachweise de
+`T4-MA-STORNO`, le Nachweis Baustelle de `T14-MA-B`, le `Lohn-Monat`).
+
+**EXPECTED_CHANGES** — le contenu du fichier PDF, et lui seul.
+
+**UNEXPECTED_CHANGES** — **aucun**, et c'est vérifié plutôt que supposé : `browser_network_requests`
+sur `/rest/v1/` rend **526 requêtes, toutes `[200]`, verbes `{"GET":526}`** — pas un POST, pas
+un PATCH, pas un PUT, pas un DELETE de tout le tick. Le sol est rendu à l'identique **par
+construction**, pas par nettoyage. Console `error` : **0**.

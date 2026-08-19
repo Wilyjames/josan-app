@@ -540,3 +540,39 @@ personne — elle n'a ni `bereich` ni `sollStunden`. Ce n'est pas une troisième
 fait-ci ; c'est un document dont la **composition** (quelles catégories lui appartiennent) est
 décidée à l'écran et ne voyage pas. Règle du `n°143`, file `P1` — écrit ici pour que la
 question ne se perde pas.
+
+---
+
+## 19.08.2026 — FAIT : « la répartition Büro / Baustelle d'un mois » (`n°277`)
+
+**La question laissée ouverte quatre heures plus haut est tranchée.** Le paragraphe précédent
+notait que la composition du document « est décidée à l'écran et ne voyage pas ». C'était le
+bon diagnostic ; voici l'autorité.
+
+| | |
+|---|---|
+| **fait** | quelles journées appartiennent au document **Büro**, lesquelles au document **Baustelle**, pour un Mitarbeiter et un mois |
+| **autorité** | `modules/lohn/nachweis.js#nachweisAufteilung` (+ son prédicat `#istBueroKategorie`) — **unique** |
+| **source amont** | `#kategorienAusDaten` : jours Büro **validés** (`geprueft`, Bloc 15) et férié `buero:true` (`n°272`, cas ③) ; Einsätze du MA pour le mois |
+| **écrivains** | aucun — fait **dérivé**, jamais stocké |
+| **consommateurs** | `NachweisTab#nBaustelle` / `#nBuero` (l'écran) · `nachweisReihe` (la série PDF) → `nachweisMonat` × 2 → `azkVormonatAuto` × 2 → `nachweisVorlageDaten` → `verlaufSeiten` → le fichier PDF |
+| **règle** | Wortlaut `n°143` ② : « **deux nachweis independant l un de l autre** … pas un document fusionné, pas un total commun qui les additionne » ; et « ein Urlaubstag ist EIN Tag » — les absences restent au document Baustelle, sauf pour qui ne fait QUE du bureau ce mois-là |
+
+**LA DUPLICATION QUI EXISTAIT, ET SA FORME PARTICULIÈRE.** Ce n'était pas « deux calculs qui
+donnent le même nombre » — le cas classique. C'était **un calcul et un silence** : l'écran
+répondait, la série ne se posait pas la question et retombait sur un défaut implicite (« tout
+sur un seul document »). Cette forme-là est plus difficile à voir que la duplication franche,
+parce qu'il n'y a **rien à comparer** : aucun second calcul à repérer dans le code, aucune
+divergence de nombres entre deux fonctions. La divergence n'apparaît qu'**en sortie**, sur
+deux surfaces qu'aucun test ne lisait ensemble — l'écran et le PDF.
+
+**MÉTHODE QUI L'A TROUVÉE** : lire le document produit, pas le code qui le produit. La réserve
+qui déclarait ce canal « non mesurable » a protégé le défaut dix jours ; elle était fausse, et
+la vérifier a coûté deux appels d'outil.
+
+**RESTE OUVERT, NOMMÉ** : la chaîne AZK de chaque document remonte le temps avec la coupe **du
+mois affiché** (l'écran fait de même depuis le `n°143`). Si un Mitarbeiter alternait des mois
+« bureau seul » et des mois « les deux », la remontée jugerait les mois antérieurs avec la
+coupe du mois courant. **Aucune donnée de production n'exhibe ce cas** (les trois jours Büro
+de la base vivent tous en août 2026) — écrit ici pour que la question ne se perde pas, non
+supposé résolu.

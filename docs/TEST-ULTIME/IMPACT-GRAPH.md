@@ -1070,3 +1070,40 @@ seules preuves citant un solde AZK du **document Büro** sont celles de ce tick.
 citant l'AZK du **chantier** (TEST 47, `n°227`, `n°228`) passent par la branche
 `ohneEigenenSoll = false`, **inchangée** — et re-vérifiées à l'écran ici même
 (`T4-MA-STORNO` chantier : `Soll 80 · Abbau 76 · NEU -76`, journal une ligne, identique).
+
+---
+
+## 19.08.2026 — `n°277` : LA RÉPARTITION `n°143`, ET LA SÉRIE QUI NE LA CONNAISSAIT PAS
+
+**Nœud neuf** : `nachweis.js#nachweisAufteilung` — la coupe Büro / Baustelle d'un mois, avec
+son prédicat `#istBueroKategorie`. Elle vivait jusqu'ici **en variables locales de
+`NachweisTab.jsx`** : le graphe ne pouvait pas la voir, et c'est précisément pourquoi
+personne n'a remarqué qu'un second consommateur (la série) ne la traversait pas.
+
+| source | consommateur | ce qui l'établit |
+|---|---|---|
+| `kategorienAusDaten` (jours Büro validés + férié `buero:true` du `n°272`) | `nachweisAufteilung` | l'entrée unique de la coupe — même pont pour l'écran et pour la série |
+| `nachweisAufteilung` | `NachweisTab#nBaustelle` / `#nBuero` | l.159 et l.167 — l'écran **lit** désormais l'autorité au lieu de la recalculer |
+| `nachweisAufteilung` | `nachweisReihe` | **arête NEUVE — c'était le défaut** : la série n'avait aucun chemin vers la coupe |
+| `nachweisReihe` | `nachweisMonat` × **2 par mois** (`baustelle`, `buero`) | une page par document, chacune avec ses sources |
+| `nachweisReihe` | `azkVormonatAuto` × **2 par mois** (`bereich` + `sollStunden`) | **arête NEUVE** : deux chaînes AZK au lieu d'une |
+| `bkonfig[maId].stundenMonat` → `LohnBereich#pdf()` | `nachweisReihe#bueroSoll` | **arête NEUVE** : le Büro-Soll atteint enfin la série (`konfigListe()`) |
+| `bueroRepository.liste()` (mois des jours Büro) | `LohnBereich#pdf()#monate` | **arête NEUVE** : l'union des mois — un mois de bureau seul a un Nachweis |
+| `nachweisReihe#bereich` | `nachweisPdf#verlaufSeiten` | la marque `· Baustelle` / `· Büro` du titre |
+| `verlaufSeiten` | `nachweisVerlaufPdfErzeugen` → **le fichier PDF** | 5 pages relues à `pdfjs` en production |
+
+**CE QUE LA TOPOLOGIE APPREND.** `nachweisMonat` avait déjà **trois** consommateurs sur
+l'écran (`n°276`) ; il en a **deux de plus** par mois dans la série, et ceux-là n'étaient
+reliés à **aucune** des deux décisions déjà nommées (`ohneEigenenSollFuer`, la coupe `n°143`).
+La leçon est structurelle : **une décision qui n'est pas un nœud du graphe ne peut pas être
+tracée jusqu'à ses consommateurs** — elle n'a pas d'arêtes, donc le balayage de famille ne la
+suit pas. C'est exactement pourquoi le `n°276` a pu corriger trois portes et en laisser une
+quatrième ouverte : la quatrième dépendait d'une décision qui n'existait pas encore comme
+nœud. Sortir la coupe de l'écran ne rend pas seulement le code plus propre — cela rend
+l'oubli **visible**.
+
+**ARÊTE DE 19.08 (matin) DÉSORMAIS RÉSOLUE** : « `ohneEigenenSollFuer` → `nachweisReihe` :
+explicitement NON posée, la série est une série de CHANTIER par construction ». Le constat
+était juste sur le fait et faux sur la cause : la série n'était de chantier que **par
+omission**. L'arête est aujourd'hui posée — `nachweisReihe` transmet `bereich` et
+`sollStunden` à `nachweisMonat` **et** à `azkVormonatAuto`, pour chacune de ses deux pages.

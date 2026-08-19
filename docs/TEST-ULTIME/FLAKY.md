@@ -491,3 +491,26 @@ de l'arbre des sources de ces six bancs), pas du chronomètre.
 **ÉTAT** : `FLAKY` documenté, cause mécanique établie, **pas** `FLAKY_INVESTIGATION_REQUIRED`
 — les deux issues sont expliquées par la même cause mesurée, et l'isolation les départage
 sans ambiguïté. Aucune preuve de campagne ne repose sur ces deux bancs.
+
+---
+
+## 19.08.2026 — 3ᵉ MESURE DE LA FAMILLE « TIMEOUT SOUS CHARGE » (tick `n°277`)
+
+**Ce qui a été mesuré, sans rien changer au chronomètre** :
+
+* suite complète, après le correctif `n°277` : **8239 passed / 1 failed (8240)** — l'unique
+  rouge est `src/data/__tests__/planung.test.js > mode 'dual' … > écrit le KV même si
+  l'écriture tables échoue`, `Test timed out in 20000ms` à **20 601 ms** ;
+* **le même fichier, seul : `18 passed (18)` en `1,56 s`** — soit un facteur **~13 000** entre
+  les deux contextes sur le même test.
+
+**CE QUE CETTE 3ᵉ MESURE APPREND.** Le tick précédent avait **deux** rouges de cette famille,
+celui-ci en a **un** — sur une suite qui a *grandi* de 19 tests. Le nombre de victimes n'est
+donc pas monotone avec la taille de la suite : il dépend de l'ordonnancement des workers, ce
+qui **confirme** la cause déjà établie (famine d'un worker pendant une phase d'import coûteuse)
+et **infirme** définitivement l'hypothèse d'un test lent en soi. La marge posée par le `n°271`
+reste insuffisante — la ligne `P3` de la file garde donc son motif, enrichi de cette mesure.
+
+**ÉTAT** : inchangé — `FLAKY` documenté, **pas** `FLAKY_INVESTIGATION_REQUIRED`. Aucune preuve
+du `n°277` ne repose sur ce banc : le banc `n277` est vert en isolation (`19/19`) **et** dans
+la suite complète.

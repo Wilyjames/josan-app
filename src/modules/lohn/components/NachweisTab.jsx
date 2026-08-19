@@ -17,7 +17,7 @@ import { queryClient } from "../../../data/queryClient.js";
 import { logEreignis, verlaufAkteur } from "../../../lib/verlauf.js";
 // n°71 : les jours Büro VALIDÉS remontent dans le Nachweis.
 import { bueroRepository } from "../buero.js";
-import { nachweisMonat, kategorienAusDaten, azkVormonatAuto, azkJournalFuer, azkMerkKey, azkMerkSchreiben, ohneEigenenSollFuer } from "../nachweis.js";
+import { nachweisMonat, kategorienAusDaten, azkVormonatAuto, azkJournalFuer, azkMerkKey, azkMerkSchreiben, ohneEigenenSollFuer, istBueroKategorie, nachweisAufteilung } from "../nachweis.js";
 
 const NACHWEIS_KEY = "state:nachweis"; // { `${maId}|${monat}`: { azkVormonat, autor?, datum?, grund? } }
 const fh = (h) => (h ? (Math.round(h * 100) / 100).toLocaleString("de-DE") : "—");
@@ -77,16 +77,16 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche }) {
   }, [ma, monat, quellen, sd, einsaetze]);
 
   // « Appartient au document Büro » — le jour Büro lui-même, et la journée de
-  // férié que le n°272 lui réserve. Ce prédicat est la répartition du n°143 :
-  // ce qu'il retient ne peut plus atterrir sur le Nachweis Baustelle.
-  const istBuero = (k) => k && (k.kuerzel === "Büro" || k.buero === true);
-  const einsaetzeVonMa = useMemo(
-    () => (ma ? (einsaetze || []).filter((e) => e.name === ma.name
-      && e.date && monthKey(e.date) === monat) : []),
-    [ma, einsaetze, monat]);
-  const bueroTage = kategorienAlle.filter(istBuero);
-  const nurBuero = bueroTage.length > 0 && einsaetzeVonMa.length === 0;
-  const hatBeides = bueroTage.length > 0 && einsaetzeVonMa.length > 0;
+  // férié que le n°272 lui réserve. Ce prédicat est la répartition du n°143.
+  // n°277 : il ne vit plus ici en privé — la coupe entière (`nachweisAufteilung`)
+  // est au moteur, et la SÉRIE du Mitarbeiter-Verlauf y lit la même réponse.
+  const aufteilung = useMemo(
+    () => nachweisAufteilung({ monat, name: ma ? ma.name : null,
+      kategorien: kategorienAlle, einsaetze }),
+    [monat, ma, kategorienAlle, einsaetze]);
+  const bueroTage = aufteilung.bueroKategorien.filter(istBueroKategorie);
+  const nurBuero = aufteilung.nurBuero;
+  const hatBeides = aufteilung.hatBeides;
   // Ce qui s'affiche : le Büro s'impose quand il n'y a que lui.
   const aktiv = nurBuero ? "buero" : bereich;
 
@@ -118,8 +118,8 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche }) {
         buero: quellen.buero || [],
         feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze });
       // Chaque chaîne remonte le temps avec SES seules sources.
-      if (aktiv !== "buero") return alle.filter((k) => !istBuero(k));
-      return nurBuero ? alle : alle.filter(istBuero);
+      if (aktiv !== "buero") return alle.filter((k) => !istBueroKategorie(k));
+      return nurBuero ? alle : alle.filter(istBueroKategorie);
     };
     return azkVormonatAuto({ monat, name: ma.name, sd, einsaetze, ist,
       kategorienVon, merk: quellen.merk || {}, maId: ma.id,
@@ -155,22 +155,22 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche }) {
   const nBaustelle = useMemo(() => {
     if (!ma || nurBuero) return null;
     return nachweisMonat({ monat, name: ma.name, sd, einsaetze, ist,
-      kategorien: kategorienAlle.filter((k) => !istBuero(k)), azkVormonat });
-  }, [ma, monat, sd, einsaetze, ist, kategorienAlle, azkVormonat, nurBuero]);
+      kategorien: aufteilung.baustelleKategorien, azkVormonat });
+  }, [ma, monat, sd, einsaetze, ist, aufteilung, azkVormonat, nurBuero]);
 
   const nBuero = useMemo(() => {
     if (!ma || !bueroTage.length) return null;
     // Le document Büro ignore les Einsätze — c'est ce qui le rend indépendant —
     // et se juge contre son propre Soll.
     return nachweisMonat({ monat, name: ma.name, sd, einsaetze: [],
-      kategorien: nurBuero ? kategorienAlle : bueroTage, azkVormonat,
+      kategorien: aufteilung.bueroKategorien, azkVormonat,
       // n°63 : sans Konditionen Büro, ce document ne se juge contre RIEN — et
       // surtout pas contre le contrat de chantier.
       // n°276 : la question se pose UNE fois, dans `ohneEigenenSollFuer` — le
       // panneau, la chaîne et le journal y lisent tous la même réponse.
       sollStunden: bueroSollMonat,
       ohneEigenenSoll: ohneEigenenSollFuer("buero", bueroSollMonat) });
-  }, [ma, monat, sd, kategorienAlle, bueroTage, azkVormonat, nurBuero, bueroSollMonat]);
+  }, [ma, monat, sd, aufteilung, bueroTage, azkVormonat, bueroSollMonat]);
 
   const n = aktiv === "buero" ? nBuero : nBaustelle;
   // n°63 : le compte n'a AUCUNE référence — ni contrat, ni Soll propre au
@@ -187,8 +187,8 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche }) {
         schulungen: (quellen.verwaltung && quellen.verwaltung.schulungen) || [],
         buero: quellen.buero || [],
         feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze });
-      if (aktiv !== "buero") return alle.filter((k) => !istBuero(k));
-      return nurBuero ? alle : alle.filter(istBuero);
+      if (aktiv !== "buero") return alle.filter((k) => !istBueroKategorie(k));
+      return nurBuero ? alle : alle.filter(istBueroKategorie);
     };
     return azkJournalFuer({ name: ma.name, sd, einsaetze, ist, kategorienVon,
       merk: quellen.merk || {}, maId: ma.id, bisMonat: monat,

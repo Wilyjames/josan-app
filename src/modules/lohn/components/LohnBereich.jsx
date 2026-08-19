@@ -590,19 +590,34 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
   const pdf = async () => {
     try {
       const ma = maByName(sd, name);
-      const monate = [...new Set(alleDetails.map((e) => monthKey(e.date)))].sort();
-      if (!ma || !monate.length) { toast && toast(tt("Keine Einsätze für diesen Mitarbeiter.")); return; }
-      const [antraege, verwaltung, merk, buero] = await Promise.all([
+      if (!ma) { toast && toast(tt("Keine Einsätze für diesen Mitarbeiter.")); return; }
+      const [antraege, verwaltung, merk, buero, bkonfig] = await Promise.all([
         sGet("state:antraege", []), sGet("state:verwaltung", {}),
         sGet("state:nachweis", {}), bueroRepository.liste(),
+        // n°143 : le Soll du document Büro vient de SES Konditionen — sans lui,
+        // la série jugerait les heures de bureau contre le contrat de chantier.
+        bueroRepository.konfigListe(),
       ]);
+      // n°277 : les mois de la série sont ceux des Einsätze ET ceux des jours
+      // Büro validés. Un mois où le Mitarbeiter n'a fait QUE du bureau a bel et
+      // bien un Nachweis — le compter par les seuls Einsätze le faisait
+      // disparaître du document officiel.
+      const bueroMonate = (buero || [])
+        .filter((b) => b && b.maId === ma.id && b.geprueft && b.datum)
+        .map((b) => String(b.datum).slice(0, 7));
+      const monate = [...new Set([...alleDetails.map((e) => monthKey(e.date)), ...bueroMonate])].sort();
+      if (!monate.length) { toast && toast(tt("Keine Einsätze für diesen Mitarbeiter.")); return; }
       // n°223 : la Vorlage-Serie voit aussi les fériés — mêmes sources que l'écran.
       const kategorienVon = (m) => kategorienAusDaten({ monat: m, ma, antraege,
         schulungen: (verwaltung && verwaltung.schulungen) || [], buero,
         feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze });
+      const bk = (bkonfig || {})[ma.id];
+      const bueroSoll = bk && +bk.stundenMonat > 0 ? +bk.stundenMonat : null;
       // n°275 : le PDF remis au Mitarbeiter est le MÊME document que l'écran —
       // il compte donc les heures réellement constatées, jamais le plan.
-      const ns = nachweisReihe({ name, sd, einsaetze, kategorienVon, merk, maId: ma.id, monate, ist });
+      // n°277 : …et c'est bien « le MÊME » : deux documents par mois quand le
+      // Mitarbeiter a fait les deux, jamais un total commun.
+      const ns = nachweisReihe({ name, sd, einsaetze, kategorienVon, merk, maId: ma.id, monate, ist, bueroSoll });
       const { nachweisVerlaufPdfErzeugen } = await import("../nachweisPdf.js");
       await nachweisVerlaufPdfErzeugen(ns);
       toast && toast(tt("PDF (Vorlage) exportiert"));

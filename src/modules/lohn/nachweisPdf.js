@@ -227,8 +227,26 @@ export async function nachweisPdfErzeugen(n, { dateiname, bereich } = {}) {
 
 /** Bloc 29 (Wortlaut 50) : le PDF du Mitarbeiter-Verlaufs — UNE page de
  *  Vorlage PAR MOIS, dans l'ordre chronologique, même gabarit strict. */
+/** n°277 : LES PAGES DE LA SÉRIE, CHACUNE AVEC SA MARQUE.
+ *
+ *  La série porte désormais DEUX documents pour un mois où le Mitarbeiter a
+ *  fait les deux — « deux nachweis independant l un de l autre » (Wortlaut
+ *  n°143). Sans la marque, deux pages du même mois portent le même titre et
+ *  rien ne dit laquelle est laquelle : c'est le motif exact qui a imposé la
+ *  marque au PDF d'un mois seul (voir `nachweisPdfErzeugen`), et il vaut ici
+ *  page à page. */
+export function verlaufSeiten(ns) {
+  return (Array.isArray(ns) ? ns : []).map((n) => {
+    const d = nachweisVorlageDaten(n);
+    if (!d) return null;
+    const marke = n && n.bereich === "buero" ? "Büro"
+      : n && n.bereich === "baustelle" ? "Baustelle" : "";
+    return marke ? { ...d, kopf: { ...d.kopf, titel: `${d.kopf.titel} · ${marke}` } } : d;
+  }).filter(Boolean);
+}
+
 export async function nachweisVerlaufPdfErzeugen(ns, { dateiname } = {}) {
-  const daten = (Array.isArray(ns) ? ns : []).map(nachweisVorlageDaten).filter(Boolean);
+  const daten = verlaufSeiten(ns);
   if (!daten.length) throw new Error("Kein Nachweis berechnet");
   const { doc, autoTable } = await neuesDok();
   daten.forEach((d, i) => { if (i) doc.addPage(); zeichneSeite(doc, autoTable, d); });

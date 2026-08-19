@@ -992,3 +992,39 @@ Le document Büro lui-même : `Grundlohn 4 × 15,00 = 60,00 €`, `Büro 4 × 15
 autorité. Le contrôle utile n'est donc pas « ce fait a-t-il une fonction unique ? » mais
 « **tous ses appelants lui posent-ils la même question ?** » — vérifié ici paramètre par
 paramètre, appel par appel (tableau au SZENARIEN § ⑩).
+
+---
+
+## 19.08.2026 — `n°277` : **TIME**, **MONEY** et **SINGLE_SOURCE** sur le document remis au Mitarbeiter
+
+**TIME — « chaque heure réelle a la bonne destination et n'est jamais comptée deux fois ».**
+Le PDF du Mitarbeiter-Verlauf faisait pire que compter deux fois : il **déplaçait** les
+heures. Les 4 h de bureau du lundi 10.08 arrivaient dans le compte-temps du **chantier** et y
+remboursaient 4 h de sous-couverture — `AZK NEU −72` au document contre **`−76`** à l'écran.
+Et l'écart ne restait pas sur sa page : il ouvrait décembre à `−72`, janvier à `−144,5`,
+février à `−217`. Un compte-temps officiel faux **pour toujours**, sur le papier remis au
+salarié. **RÉTABLI ET RE-MESURÉ** : les deux comptes sont séparés — chantier `−76 → −148,5 →
+−221 → −293,5`, bureau `0` (sans Konditionen Büro, il ne se mesure contre rien, `n°63`) — et
+la dernière valeur du PDF **est** le `AZK Vormonat` que l'écran affiche au mois suivant.
+
+**MONEY — « aucun euro perdu, inventé ni compté deux fois ».** L'argent n'a jamais été faux,
+il était **mal réparti** : `Lohnkosten-Gesamt 148,00` sur une page unique, là où la règle
+exige `88,00 €` (chantier) et `60,00 €` (bureau) sur deux documents. Après correction :
+`88,00 + 60,00 = 148,00` — **les mêmes euros**, deux documents, aucun total commun.
+`Lohn-Monat` d'août **inchangé** (`Summe 3 · 19:00 · 88,00 €`), et le tick n'a produit
+**aucune écriture** (`{"GET":526}` sur `/rest/v1/`).
+
+**SINGLE_SOURCE — le fait « la répartition Büro / Baustelle d'un mois ».** Il avait, jusqu'à
+ce tick, **une autorité et demie** : la coupe complète dans `NachweisTab` (locale, invisible),
+et *rien du tout* dans la série — qui produisait donc sa propre réponse par défaut (« tout sur
+un document »). Deux réponses, un fait. **RÉSOLU** : `nachweis.js#nachweisAufteilung` est
+l'autorité, l'écran et la série y lisent la même chose, et le banc KETTE éprouve l'égalité des
+deux côtés. Troisième fait de la même famille rendu à une autorité unique en une journée,
+après « le Soll d'un compte AZK » (`n°276`) et « la durée d'une Schicht » (`n°275`).
+
+**CE QUE L'INVARIANT APPREND POUR LA SUITE** : les trois défauts du 19.08 ont la même forme —
+une décision juste, prise au bon endroit, **qui ne voyage pas jusqu'à tous ceux qui en
+dépendent**. Le contrôle qui les aurait tous attrapés n'est pas « ce calcul est-il correct ? »
+mais « **qui d'autre produit ce même fait, et avec quelle réponse ?** ». Un consommateur qui
+n'a AUCUN chemin vers la décision (la série, ici) est le plus dangereux des trois : il ne se
+trompe pas, il ignore — et rien dans le code ne signale une question qu'on n'a pas posée.

@@ -454,6 +454,53 @@ export const azkMerkKey = (maId, monat, bereich) =>
 export const ohneEigenenSollFuer = (bereich, sollStunden) =>
   bereich === "buero" && !(+sollStunden > 0);
 
+/** n°277 (19.08) — LA RÉPARTITION DU n°143 VIVAIT DANS L'ÉCRAN.
+ *
+ *  Wortlaut, mot à mot : « mais un mitarbeiter qui trabaille au bureau peu
+ *  aussi aller au baustelle..mais dans ce cas il a DEUX NACHWEIS INDEPENDANT
+ *  L UN DE L AUTRE » — « Pas un document fusionné, pas un total commun qui
+ *  les additionne ». L'écran le tient depuis le n°143 ; la SÉRIE du
+ *  Mitarbeiter-Verlauf, elle, ne connaissait qu'un document par mois et y
+ *  versait tout. Mesuré en production sur T4-MA-STORNO, août 2026 : le PDF
+ *  remis au Mitarbeiter portait les DEUX natures sur une page — 148,00 €
+ *  là où l'écran tient 88,00 € (Baustelle) et 60,00 € (Büro) séparés, et
+ *  un AZK à −72 là où le compte du chantier est à −76, l'écart courant
+ *  ensuite sur tous les mois suivants du document.
+ *
+ *  Le prédicat et la coupe sortent donc de l'écran et prennent un nom, au
+ *  même rang que `ohneEigenenSollFuer` (n°276) et `istEinsatz` (n°275) : une
+ *  seule autorité, lue par l'écran ET par la série. */
+export const istBueroKategorie = (k) => !!k && (k.kuerzel === "Büro" || k.buero === true);
+
+/** Le mois d'un Einsatz — `date` côté application, `monday`+`tag` côté
+ *  fixtures et générateur. Même lecture que le journal AZK. */
+const einsatzMonat = (e) => {
+  if (!e) return null;
+  const d = e.date || dayDate(e.monday, e.tag);
+  if (!d) return null;
+  const iso = d instanceof Date ? (isNaN(d) ? null : isoDay(d)) : String(d);
+  return iso ? iso.slice(0, 7) : null;
+};
+
+/** LA COUPE DU n°143 POUR UN MOIS — ce que l'écran calculait en privé.
+ *
+ *  · `baustelle` : les Einsätze + les absences, SANS les jours Büro ;
+ *  · `buero`     : les jours Büro seuls, sans aucun Einsatz.
+ *  Les absences restent au document Baustelle — « ein Urlaubstag ist EIN Tag,
+ *  er darf nicht in beiden Dokumenten zählen ». Pour qui ne fait QUE du
+ *  bureau ce mois-là il n'y a pas de document Baustelle du tout, et ses
+ *  absences reviennent alors au document Büro (`nurBuero`). */
+export function nachweisAufteilung({ monat, name, kategorien = [], einsaetze = [] } = {}) {
+  const bueroTage = (kategorien || []).filter(istBueroKategorie);
+  const eigene = (einsaetze || []).filter((e) => e && e.name === name && einsatzMonat(e) === monat);
+  const nurBuero = bueroTage.length > 0 && eigene.length === 0;
+  return {
+    nurBuero, hatBuero: bueroTage.length > 0, hatBeides: bueroTage.length > 0 && eigene.length > 0,
+    baustelleKategorien: (kategorien || []).filter((k) => !istBueroKategorie(k)),
+    bueroKategorien: nurBuero ? (kategorien || []) : bueroTage,
+  };
+}
+
 /** TEST 47 · DÉFAUT n°228 — LA CORRECTION ÉTAIT UNE PORTE SANS RETOUR.
  *
  *  Mesuré en production (17.08) : effacer le champ « AZK Vormonat » écrivait
@@ -611,14 +658,41 @@ export function azkJournalFuer({ name, sd, einsaetze = [], kategorienVon = () =>
 //  (mêmes règles que la chaîne automatique : la main garde la priorité,
 //  un mois vide laisse passer le solde et ne produit PAS de page).
 // ============================================================
+/*  n°277 : la série émet, pour chaque mois, LES MÊMES documents que l'écran —
+ *  Baustelle puis Büro, jamais fusionnés. Chaque page porte sa marque
+ *  (`bereich`) et sa PROPRE chaîne AZK : le compte du bureau ne connaît aucun
+ *  Einsatz et ne se juge que contre son Soll à lui (`bueroSoll`), le compte du
+ *  chantier ignore les jours Büro. Sans cela le document officiel payait un
+ *  total commun et soldait le compte-temps du chantier avec des heures de
+ *  bureau. */
 export function nachweisReihe({ name, sd, einsaetze = [], kategorienVon = () => [],
-  merk = {}, maId = null, monate = [], ist = {} } = {}) {
+  merk = {}, maId = null, monate = [], ist = {}, bueroSoll = null } = {}) {
   const out = [];
+  // Chaque chaîne remonte le temps avec SES seules sources — même règle que
+  // l'écran (`NachweisTab`), et c'est la même coupe qui la donne.
+  const katsFuer = (bereich, nurBuero) => (m) => {
+    const alle = kategorienVon(m) || [];
+    if (bereich !== "buero") return alle.filter((k) => !istBueroKategorie(k));
+    return nurBuero ? alle : alle.filter(istBueroKategorie);
+  };
   for (const monat of [...monate].sort()) {
-    const azkVormonat = azkVormonatAuto({ monat, name, sd, einsaetze, kategorienVon, merk, maId, ist });
-    const n = nachweisMonat({ monat, name, sd, einsaetze,
-      kategorien: kategorienVon(monat), azkVormonat, ist });
-    if (n.zeilen.length) out.push(n);
+    const auf = nachweisAufteilung({ monat, name, kategorien: kategorienVon(monat) || [], einsaetze });
+    const teile = [];
+    if (!auf.nurBuero) {
+      teile.push({ bereich: "baustelle", einsaetze, kategorien: auf.baustelleKategorien, soll: null });
+    }
+    if (auf.hatBuero) {
+      teile.push({ bereich: "buero", einsaetze: [], kategorien: auf.bueroKategorien, soll: bueroSoll });
+    }
+    for (const t of teile) {
+      const kats = katsFuer(t.bereich, auf.nurBuero);
+      const azkVormonat = azkVormonatAuto({ monat, name, sd, einsaetze: t.einsaetze,
+        kategorienVon: kats, merk, maId, ist, bereich: t.bereich, sollStunden: t.soll });
+      const n = nachweisMonat({ monat, name, sd, einsaetze: t.einsaetze,
+        kategorien: t.kategorien, azkVormonat, ist, sollStunden: t.soll,
+        ohneEigenenSoll: ohneEigenenSollFuer(t.bereich, t.soll) });
+      if (n.zeilen.length) out.push({ ...n, bereich: t.bereich });
+    }
   }
   return out;
 }
