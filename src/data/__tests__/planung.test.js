@@ -164,9 +164,16 @@ describe("mode 'dual' — KV d'abord (vérité), tables best-effort", () => {
     await planungRepository.writeWeek(w.tag, w); // ne doit PAS rejeter
     expect(MEM["plan:week:" + w.tag]).toEqual(packWeek(w)); // KV = source de vérité, écrit
     // L'échec tables (pas de Supabase en environnement de test) finit dans le journal local.
+    // DÉFAUT n°271 — échéance explicite. `vi.waitFor` attend 1000 ms par défaut, et
+    // le chemin d'échec passe par `sb()`, c'est-à-dire un `import()` À FROID du client
+    // Supabase et de tout son graphe. Sous contention, cet import seul dépasse la
+    // seconde : le banc rendait alors `expected [] to have a length of 1` — non parce
+    // que le journal ne s'écrit pas, mais parce qu'on cessait de regarder trop tôt.
+    // Le chemin d'échec RÉEL est gardé exprès (c'est ce que le banc prouve) ; seule
+    // la fenêtre d'observation devient assez large pour le voir arriver.
     await vi.waitFor(() => {
       expect(JSON.parse(store[SYNC_LOG_KEY] || "[]")).toHaveLength(1);
-    });
+    }, { timeout: 15000, interval: 50 });
     expect(JSON.parse(store[SYNC_LOG_KEY])[0].tag).toBe(w.tag);
     err.mockRestore();
   });
