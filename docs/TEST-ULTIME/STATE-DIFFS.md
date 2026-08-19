@@ -2441,3 +2441,88 @@ Aucun code touché. Console `error` : **0**. Réseau : **1 242 requêtes
 peut pas être « périmée » ici et « en ordre » là — les cinq surfaces disent la
 même chose à chaque état) et **IDENTITY** (le message retiré est celui du
 véhicule réparé, pas celui d'un homonyme de famille).
+
+---
+
+## § sentinelle ③ `AbwesenheitWaechter` — l'AU nachgereicht (19.08, corrélation `P-N266A-20260819-001`)
+
+Chunk `index-BnEeSyBk.js`. Aucun code touché.
+
+### BEFORE — le sol
+
+    Abwesenheiten   KRANKMELDUNG OHNE AU-BESCHEINIGUNG (1)
+                    T14-MA-B · 25.08–27.08 · 0 Tage ohne AU (sans puce ERINNERT)
+    cloches         master 77 · verwaltung 22 · lohn 10 · ma:74mhuf0 37
+    state:antraege  v82 · 10 Antraege · aucun krank genehmigt sans fileId en retard
+    state:notifv2   v772 · 354 entrees · 0 id « au-fehlt: »
+    Lohn-Monat      T4-MA-STORNO 1 · 4:00 · 88,00 €   |   Summe 3 · 19:00 · 88,00 €
+
+### ACTION 1 — le semis, par le chemin de l'app
+
+`Anträge ▸ ☎ Abwesenheit erfassen` ×2 sur `T4-MA-STORNO` :
+`758vf1f` 01.08→02.08 (18 j) et `p8t34vp` 04.08→05.08 (15 j), tous deux
+`genehmigt`, sans `fileId`, `quelle: buero`, `detail` portant `P-N266A`.
+
+### AFTER 1 — l'entrée
+
+    Abwesenheiten   (1) → (3)   18 Tage / 15 Tage, chacune « ERINNERT · 14 TAGE »
+    master          77 → 79 → 81   (+2 par Antrag, sans rechargement)
+    verwaltung      22 → 24        lohn  10 → 12        ma:74mhuf0  37 → 39
+    state:antraege  v82 → v84 · 12 Antraege
+    state:notifv2   v772 → v774 · 354 → 360 · 6 ids :
+                      au-fehlt:758vf1f:14              → ma:74mhuf0
+                      au-fehlt:758vf1f:14:verwaltung   → dispo:verwaltung
+                      au-fehlt:758vf1f:14:lohn         → dispo:lohn
+                      au-fehlt:p8t34vp:14 / :verwaltung / :lohn
+
+EXPECTED_CHANGES : la liste des dossiers sans pièce, les 4 cloches, `state:antraege`,
+`state:notifv2`. UNEXPECTED_CHANGES : **aucun** — `Lohn-Monat` inchangé au centime,
+`URLAUB (GENEHMIGT) (2)` et `KRANK (BESTÄTIGT) (2)` inchangés, aucun
+`krank_im_urlaub` émis (les périodes ne recouvrent aucun Urlaub genehmigt).
+
+### ACTION 2 — la sortie, par le chemin de l'app
+
+`Abwesenheiten ▸ ligne 01.08.26 – 02.08.26 ▸ 📎 AU nachreichen ▸
+P-N266A-au-bescheinigung.pdf`.
+
+### AFTER 2 — le retrait, aux TROIS destinataires
+
+    Abwesenheiten   (3) → (2)                       (sans rechargement)
+    master          81 → 79      verwaltung 24 → 23      lohn 12 → 11
+    ma:74mhuf0      39 → 38
+    reste a l ecran      partout : « 2026-08-04 – 2026-08-05 — 15 Tage » (la soeur)
+    disparu partout      « 2026-08-01 – 2026-08-02 — 18 Tage »
+    state:notifv2   v774 → v775 · 360 → 357 · restent au-fehlt:p8t34vp:14 / :verwaltung / :lohn
+    antrag 758vf1f  fileId g7rt4y6 · fname P-N266A-au-bescheinigung.pdf
+                    auNachgereicht { am 2026-08-19T03:54:35Z, von Administrator }
+
+EXPECTED_CHANGES : les 3 relances de la cible, aux 3 adresses ; l'Antrag reçoit sa
+pièce. UNEXPECTED_CHANGES : **aucun** — la sœur intacte aux 3 adresses,
+`Lohn-Monat` inchangé, le témoin `T14-MA-B · 0 Tage` intact.
+
+### NO-REENTRY
+
+    rechargement complet n°1   → cloche 79 · state:notifv2 v775 · 357
+    rechargement complet n°2   → cloche 79 · state:notifv2 v775 · 357
+
+Le cache `gesendet` repart vide à chaque montage : le lot est ré-évalué en entier
+et le résultat ne bouge pas.
+
+### A′ — SOL RENDU (et seconde porte de sortie)
+
+    semis efface : 758vf1f + p8t34vp retires   state:antraege v85 → v86 · 10 Antraege
+    → la sentinelle retire d ELLE-MEME les 3 relances de la soeur (plus dans le soll)
+    state:notifv2   v775 → v776 · 357 → 354 = le compte de depart · 0 id « au-fehlt: »
+    cloches         77 · 22 · 10 · 37          (les quatre, au chiffre pres)
+    Abwesenheiten   KRANKMELDUNG OHNE AU-BESCHEINIGUNG (1) · T14-MA-B · 0 Tage
+    Lohn-Monat      T4-MA-STORNO 1 · 4:00 · 88,00 €   |   Summe 3 · 19:00 · 88,00 €
+    state:fileindex 22 → 21 (g7rt4y6 retire) · blob file:g7rt4y6 vide
+
+### VERDICTS TECHNIQUES
+
+Aucun code touché. Console `error` : **0** (relevé `all`). Réseau : **202 requêtes
+`/rest/v1`, toutes `[200]`** sur le dernier chargement complet. Invariants touchés :
+**MONEY** (pas un centime, avant/pendant/après), **IDENTITY** (le retrait vise le
+dossier qui a reçu sa pièce, pas un frère de famille), **STATUS** (un dossier ne
+peut pas être « sans pièce » chez le Lohn et « réglé » chez la Verwaltung — les
+trois boîtes disent la même chose au même instant).

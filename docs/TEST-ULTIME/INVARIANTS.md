@@ -671,3 +671,42 @@ n'y a rien d'obsolète.
 change qu'un champ de date. Les 17 notifications non-TÜV de la chefin sont
 restées intactes aux trois états (29 − 12 = 17 ; 26 − 9 = 17), y compris les six
 `Kraftstoff-Freigabe` qui portent des euros.
+
+---
+
+## RETEST `P1` l. 93 ③ — `AbwesenheitWaechter` : l'AU fournie (19.08, `index-BnEeSyBk.js`)
+
+**MONEY — TENU, au centime, et mesuré trois fois.** `Lohn-Monat ▸ LOHN-GRUNDLAGE
+AUGUST 2026` : `T4-MA-STORNO · 1 Einsatz · 4:00 · 88,00 € · – · 88,00 €` et
+`Summe 3 · 19:00 · 88,00 € · – · 88,00 €` — **avant** le semis (relevé du 18.08),
+**avec** deux Krankmeldungen `genehmigt` rétrodatées en place, et **après**
+l'effacement du semis. Deux arrêts maladie approuvés et une AU déposée n'ont
+déplacé aucun euro : c'est exactement la règle voulue (« erinnert wird … nichts
+wird blockiert und nichts einbehalten »), et elle est vérifiée, pas supposée.
+
+**STATUS — TENU sur trois boîtes à la fois.** Un même dossier ne peut pas être
+« sans pièce » chez le Lohn et « réglé » chez la Verwaltung. Aux trois états
+mesurés (sol → entrée → sortie), les trois cloches disent la même chose au même
+instant : `22 / 10 / 37` → `24 / 12 / 39` → `23 / 11 / 38` → `22 / 10 / 37`. Le
+delta est **identique à l'unité** sur chaque adresse, parce que l'id porte le
+rôle et que le ménage les traverse tous.
+
+**IDENTITY — TENU pour la même famille, et sur trois adresses.** Le ménage a
+retiré les trois messages **du dossier qui a reçu sa pièce** et aucun autre,
+alors que les trois survivants portent le **même préfixe `au-fehlt:`, le même typ
+`au_fehlt`, le même étage `14` et le même Mitarbeiter** : `2026-08-01 –
+2026-08-02` = 0 occurrence dans les trois panneaux, `2026-08-04 – 2026-08-05` = 1
+occurrence dans chacun. Le second passage complet ne retire ni n'ajoute rien
+(deux rechargements → 79 puis 79, `state:notifv2` figée à `v775`).
+
+**SINGLE_SOURCE — TENU.** Une seule autorité décide « qui est en retard d'AU » :
+`krankOhneAU`, lue par la sentinelle (pour émettre **et** pour composer le
+`soll`) **et** par l'écran `AuFehlt` (pour lister). Les deux surfaces bougent
+ensemble et dans le même rendu : `(1) → (3)` en même temps que `77 → 81`,
+`(3) → (2)` en même temps que `81 → 79`. Aucun second calcul concurrent du même
+fait n'a été trouvé.
+
+**TIME / MATERIAL — NON TOUCHÉS, et vérifiés comme tels.** `Lohn-Monat` affiche
+les mêmes `19:00` de netto-heures aux trois états ; aucune Schicht n'existe sur
+les périodes semées, et le témoin `T14-MA-B · 25.08–27.08 · 0 Tage ohne AU` est
+resté à l'écran, inchangé, du premier au dernier relevé.

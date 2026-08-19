@@ -17976,3 +17976,152 @@ et le relevé `n266-w2-reseau.txt`.
 
 **VERDICT : `PASS-JOUE`.** La sentinelle ② sait entrer **et** sortir, aux deux
 destinataires, sans emporter sa famille, et sans dériver au second passage.
+
+---
+
+## RETEST `P1` (file, ligne 93) — sentinelle ③ `AbwesenheitWaechter` : l'AU fournie retire ses relances, au Mitarbeiter **et** à chaque rôle escaladé
+
+Tick du 19.08.2026, 05:47–06:02. Chunk `index-BnEeSyBk.js`, relu au `script[src]`
+**avant le premier geste** et après chaque rechargement. Profils `Administrator`
+(sélecteur de profils) + `Verwaltung` + `Lohnbuchhaltung` + `MITARBEITER-ANSICHT
+▸ T4-MA-STORNO`. **Aucun code touché** : ni lint, ni banc, ni build, ni déploiement.
+Corrélation : `P-N266A-20260819-001`.
+
+### ① LE SOL, AVANT TOUT GESTE
+
+Écran `Abwesenheiten` : `📎 KRANKMELDUNG OHNE AU-BESCHEINIGUNG (1)` — une seule
+ligne, `🤒 T14-MA-B · 25.08.26 – 27.08.26 · 0 Tage ohne AU`, **sans** puce
+`ERINNERT`. C'est le cas « trop tôt » de `krankOhneAU` (`stufe = null`) : la
+Verwaltung le VOIT, mais rien n'est réclamé. Il est resté **témoin** d'un bout à
+l'autre du tick.
+
+Cloches : `dispo:master` **77** · `dispo:verwaltung` **22** · `dispo:lohn` **10** ·
+`ma:74mhuf0` (T4-MA-STORNO) **37**. Magasin : `state:notifv2` **v772, 354 entrées,
+ZÉRO id `au-fehlt:`** ; `state:antraege` **v82, 10 Anträge**, aucun `krank`
+`genehmigt` sans `fileId` en retard.
+
+### ② LE SEMIS EST PASSÉ PAR L'APPLICATION, PAS PAR LE MAGASIN
+
+Le fait manquait. Il a été **saisi par le chemin de l'app** — `Anträge ▸ ☎
+TELEFONISCH GEMELDET — ABSENZ ERFASSEN`, la porte bureau du n°103, qui vaut
+`genehmigt` tout de suite quand le rôle a le droit de décider. Deux
+Krankmeldungen rétrodatées sur le Mitarbeiter **de campagne** `T4-MA-STORNO`
+(`74mhuf0`) — jamais un vrai salarié :
+
+| id | von – bis | jours | rôle dans la preuve |
+|---|---|---|---|
+| `758vf1f` | 01.08.26 – 02.08.26 | **18** | **CIBLE** — recevra l'AU |
+| `p8t34vp` | 04.08.26 – 05.08.26 | **15** | **SŒUR** — contre-épreuve, doit survivre |
+
+Les deux atteignent l'étage **14** (`AU_MAHN_STUFEN` = 3 / 7 / 14, `tage >= s`),
+donc les deux escaladent. Périodes **disjointes**, aucun `Urlaub` genehmigt en
+regard : `krankImUrlaubWirkung` ne s'est pas déclenché, et aucun avis parasite
+n'est venu brouiller le compte.
+
+### ③ ENTRÉE, MESURÉE AUX DEUX BOUTS ET SANS RECHARGEMENT
+
+**AMONT (la source)** — `Abwesenheiten` : `(1) → (3)`, avec
+`🤒 T4-MA-STORNO · 01.08.26 – 02.08.26 · 18 Tage ohne AU · ERINNERT · 14 TAGE`
+et `… 04.08.26 – 05.08.26 · 15 Tage ohne AU · ERINNERT · 14 TAGE`.
+
+**AVAL (les destinataires)** — la cloche `master` monte **77 → 79 → 81**, +2 à
+chaque `☎ Erfassen` : c'est l'escalade des DEUX rôles, comptée à la seconde du
+geste. Puis, un profil après l'autre :
+
+| adresse | avant | après | ce qui est lu, déplié par `einzeln zeigen` |
+|---|---|---|---|
+| `dispo:master` | 77 | **81** | `4× AU-Bescheinigung seit zwei Wochen offen` → 4 lignes : `T4-MA-STORNO: 2026-08-01 – 2026-08-02 — 18 Tage ohne AU. Bitte klären.` **×2** et `…2026-08-04 – 2026-08-05 — 15 Tage…` **×2** (master voit les deux boîtes) |
+| `dispo:verwaltung` | 22 | **24** | les 2 mêmes textes, **une fois chacun** |
+| `dispo:lohn` | 10 | **12** | les 2 mêmes textes, **une fois chacun** |
+| `ma:74mhuf0` | 37 | **39** | `Bitte umgehend nachreichen oder mit der Verwaltung klären. (2026-08-01 – 2026-08-02 · 18 Tage)` et son homologue `(2026-08-04 – 2026-08-05 · 15 Tage)` |
+
+Le magasin confirme les **6** ids déterministes **portant le rôle** —
+`au-fehlt:758vf1f:14` → `ma:74mhuf0`, `…:14:verwaltung` → `dispo:verwaltung`,
+`…:14:lohn` → `dispo:lohn`, et les trois mêmes pour `p8t34vp`. `state:notifv2`
+**v772 → v774**, **354 → 360**. Un rechargement complet ne change rien : cloche
+**81**, aucun doublon — la sentinelle n'écrit qu'une fois ce que la règle dit.
+
+### ④ SORTIE PAR LE CHEMIN DE L'APP
+
+`Abwesenheiten ▸ ligne 01.08.26 – 02.08.26 ▸ 📎 AU nachreichen` (la porte du
+n°213) ▸ `P-N266A-au-bescheinigung.pdf`. **Sans rechargement** : la section passe
+`(3) → (2)` et la cloche `master` **81 → 79**. Le magasin : `state:notifv2`
+**v775, 357 entrées**, et il ne reste QUE `au-fehlt:p8t34vp:14`,
+`…:14:verwaltung`, `…:14:lohn`. L'Antrag `758vf1f` porte désormais
+`fileId g7rt4y6` · `fname P-N266A-au-bescheinigung.pdf` ·
+`auNachgereicht { am 2026-08-19T03:54:35Z, von Administrator }`.
+
+### ⑤ LE RETRAIT COUVRE LES TROIS DESTINATAIRES — VÉRIFIÉS UN PAR UN, À L'ÉCRAN
+
+C'était l'enjeu exact de cette ligne : l'id porte le rôle, donc un ménage qui
+n'oublierait qu'une adresse serait invisible au magasin comme au banc.
+
+| adresse | avant | après | reste à l'écran |
+|---|---|---|---|
+| `dispo:master` | 81 | **79** | 2 lignes AU, **toutes deux** `2026-08-04 – 2026-08-05 — 15 Tage` ; **0** ligne AU pour `01.08 – 02.08` |
+| `dispo:verwaltung` | 24 | **23** | **une** entrée AU, dépliée : `T4-MA-STORNO: 2026-08-04 – 2026-08-05 — 15 Tage ohne AU. Bitte klären.` |
+| `dispo:lohn` | 12 | **11** | la même, une fois |
+| `ma:74mhuf0` | 39 | **38** | `2026-08-01 – 2026-08-02` = **0** occurrence dans le panneau ; `2026-08-04 – 2026-08-05` = **1** |
+
+⚠ Piège de lecture consigné : dans le panneau `master`, `2026-08-01` apparaît
+encore **deux** fois — ce sont deux avis `Unterkunft zugeordnet:
+FINALTEST-BAU-VERIF · 2 Mitarbeiter geplant, 2026-08-01 → offen.`, sans rapport
+avec l'AU. Compter les dates sans regarder la ligne qui les porte aurait fabriqué
+un défaut.
+
+### ⑥ CONTRE-ÉPREUVE DE FAMILLE
+
+La sœur `p8t34vp` porte **le même préfixe** `au-fehlt:`, **le même typ**
+`au_fehlt`, **le même étage** `14`, **le même Mitarbeiter**, et elle survit aux
+**trois** adresses. Le ménage retire l'obsolète ; il ne balaie pas la famille.
+
+### ⑦ NO-REENTRY, ET UNE SECONDE PORTE DE SORTIE
+
+Deux rechargements complets successifs : cloche **79** puis **79**,
+`state:notifv2` figée à **v775**, 357 entrées, exactement les 3 ids de la sœur —
+alors que le cache de session `gesendet` repart vide à chaque montage.
+
+Puis, en effaçant le semis (les deux Anträge retirés de `state:antraege`, v85 →
+v86), la sentinelle retire **d'elle-même** les 3 relances de la sœur : l'Antrag
+n'est plus dans le `soll`, donc `raeumeAuf` le déclare caduc. `state:notifv2`
+**v776, 354 entrées = le compte de départ**, **0** id `au-fehlt:`, cloche **77**.
+La SORTIE a donc **deux** déclencheurs prouvés à l'écran : la pièce arrive, ou le
+dossier disparaît.
+
+### ⑧ ARGENT
+
+`Lohn-Monat ▸ LOHN-GRUNDLAGE AUGUST 2026` : `T4-MA-STORNO · 1 · 4:00 · 88,00 € ·
+– · 88,00 €` et `Summe 3 · 19:00 · 88,00 € · – · 88,00 €` — **identiques** au
+relevé du 18.08 (avant le semis), **avec** le semis en place, et **après** le
+ménage. Deux Krankmeldungen genehmigt rétrodatées, une AU déposée, un semis
+effacé : **pas un centime**. Invariant MONEY tenu.
+
+### ⑨ CE QUI N'EST PAS PROUVÉ À L'ÉCRAN, ET POURQUOI
+
+Comme pour ① et ②, la garde **stricte** du préfixe — un message de typ `au_fehlt`
+portant un id **non déterministe** doit survivre — n'a **aucun chemin
+d'application** : rien dans le produit n'écrit un `au_fehlt` à la main. Elle
+reste couverte par le banc `n266` ⑦ sur `hinfaelligeMeldungIds`, l'autorité
+**unique** appelée par les quatre Wächter. Ce qui a été prouvé ici est le cas
+voisin et plus dangereux : des **frères sous le même préfixe et le même typ**,
+adressés à **trois boîtes différentes**, survivent au ménage de l'un d'eux.
+
+### ⑩ SOL RENDU, ET VERDICTS TECHNIQUES
+
+`KRANKMELDUNG OHNE AU-BESCHEINIGUNG (1)` = `T14-MA-B · 25.08.26 – 27.08.26 ·
+0 Tage ohne AU` sans puce ; `KRANK (BESTÄTIGT) (2)` = `T14-MA-C 17–21.08` +
+`T14-MA-B 25–27.08` ; `URLAUB (GENEHMIGT) (2)` inchangé ; cloches **77 / 22 / 10
+/ 37** ; `state:notifv2` **354**. Blob de l'AU vidé et retiré de
+`state:fileindex` (22 → 21).
+
+Console niveau `error` : **0** (relevé `all`, toute la session du tick).
+Réseau : **202 requêtes `/rest/v1`, toutes `[200]`** sur le dernier chargement
+complet — zéro 4xx, zéro 5xx. Captures (dossier local, hors dépôt) :
+`n266c-e1-master-4-au.png`, `n266c-e2-ma-cloche-39.png`,
+`n266c-s1-abwesenheiten-3-vers-2.png`, `n266c-s2-ma-cloche-38-soeur-survit.png`.
+
+**VERDICT : `PASS-JOUE`.** La sentinelle ③ sait entrer **et** sortir, au
+Mitarbeiter et à **chacun** des rôles de `AU_ESKALATION_EMPFAENGER`, sans
+emporter sa famille, et sans dériver au second passage. **La ligne `P1` l.93 est
+close : les quatre Wächter du balayage du n°266 ont désormais leur preuve
+écran** (① Kraftstoff, ② Fuhrpark, ③ Abwesenheit ; ⓪ Material fermée au n°266).
