@@ -110,6 +110,27 @@ export function manuelleRechnungenFuer(fin,{title,anrs}={}){
     if(eigen&&nrmBst(r.baustelle)===eigen)return true;
     return !!(clean(r.anr)&&anrSet.has(clean(r.anr)));});}
 // ------------------------------------------------------------
+//  n°280 — QUELS NUMEROS VIVENT DANS LE REGISTRE.
+//
+//  La regle « une saisie manuelle qui porte le numero d'une facture VIVANTE du
+//  Rechnungsausgang ne compte pas une seconde fois » existe depuis longtemps —
+//  mais elle vivait CACHEE dans la boucle de `buildGeld` (`usedNr.add`). Un
+//  consommateur qui ne passe pas par le moteur d'argent — l'export DATEV — ne
+//  pouvait donc pas l'appliquer sans la recopier, c'est-a-dire sans creer une
+//  seconde regle qui derive le jour ou la premiere change.
+//
+//  Une regle, une maison : elle a maintenant un nom et un seul corps.
+//  `storniert` = pas d'argent, donc son numero ne bloque rien (meme lecture
+//  qu'au moteur, ou le `return` sur storno precede l'enregistrement).
+// ------------------------------------------------------------
+/** Numeros de facture VIVANTS du Rechnungsausgang importe (storno exclus).
+ *  Rendus tels que le registre les porte — la comparaison cote saisie manuelle
+ *  se fait avec `clean()`, exactement comme dans `buildGeld`. */
+export function registerNummern(reg){
+  const s=new Set();
+  (reg||[]).forEach(r=>{if(r&&!isRegStorno(r.status))s.add(r.nr);});
+  return s;}
+// ------------------------------------------------------------
 //  n°278, balayage de famille — LA REGLE DE PERIODE SORT DE L'ECRAN.
 //
 //  « A quels Kaesten ce numero de facture doit-il aller ? » se decidait dans
@@ -181,12 +202,11 @@ export function buildGeld(data,fin,opts){
     if(!v&&!b)return false;              // sans periode ni chantier connu : hors de portee
     return (b||v)>=spanVon && (v||b)<=spanBis;};
   const erloes={};const unmatched=[];const forderungen=[];
-  const usedNr=new Set();
+  const usedNr=registerNummern(reg);   // n°280 : la meme regle que l'export DATEV
   const alloc=(betrag,base)=>{const tot=base.reduce((s,e)=>s+e.net,0);if(!tot)return false;
     base.forEach(e=>{erloes[e.id]=(erloes[e.id]||0)+betrag*e.net/tot;});return true;};
   reg.forEach(r=>{
     if(isRegStorno(r.status))return;
-    usedNr.add(r.nr);
     const ov=F.regZeit[r.nr]||null;const hasOv=!!(ov&&(ov.von||ov.bis));
     const von=ov&&ov.von?revDate(ov.von):(r.von?new Date(r.von):null),bis=ov&&ov.bis?revDate(ov.bis):(r.bis?new Date(r.bis):null);
     const inZ=(e)=>{if(von&&e.date<new Date(von.getTime()-86399000))return false;

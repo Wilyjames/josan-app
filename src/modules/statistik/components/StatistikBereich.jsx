@@ -52,9 +52,9 @@ import { erzeugePremiumExcel } from "../../../lib/export/excel.js";
 import { exEuro, dateiName, FARBEN } from "../../../lib/export/brand.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { herkunftText } from "../../../lib/herkunft.js";
-import { normFin, isRegStorno } from "../../../lib/geld.js";
+import { normFin, isRegStorno, registerNummern } from "../../../lib/geld.js";
 import {
-  datevLohnCsv, datevBuchungenCsv, rechnungenZuBuchungen, kostenZuBuchungen, csvDownload,
+  datevLohnCsv, datevBuchungenCsv, buchungsstapelSaetze, csvDownload,
 } from "../../../lib/export/datev.js";
 
 // « Erstellt von » (639) : traçabilité de l'auteur + horodatage sur les exports.
@@ -520,11 +520,14 @@ function RentabilitaetTab({ ctx, goto }) {
         .map((a) => ({ id: a.id, kategorie: a.typ, bezeichnung: a.notiz, betrag: a.betrag, datum: a.datum }));
       // Les MÊMES positions que la colonne Kosten de la table (Verwaltung/Fuhrpark/eigene)
       const positionen = expandRecurring(ctx.st.alleKosten).filter((k) => k && inP(k.datum));
-      const saetze = [
-        ...rechnungenZuBuchungen(regRows),
-        ...kostenZuBuchungen(ausgaben),
-        ...kostenZuBuchungen(positionen),
-      ];
+      // n°280 : la SECONDE porte de recette. Les dépenses saisies à la main
+      // partaient déjà (`fin.ausgaben`, juste au-dessus) ; les recettes, non.
+      // Le dédoublonnage se demande au registre ENTIER, jamais à `regRows` :
+      // une saisie d'août peut porter le numéro d'une facture datée de juillet,
+      // et c'est bien la même facture. `buildGeld` interroge le même ensemble.
+      const manuelle = (fin2.rechnungen || []).filter((r) => inP(r.datum));
+      const lebendeNr = registerNummern((ctx.rechnreg && ctx.rechnreg.rows) || []);
+      const saetze = buchungsstapelSaetze({ regRows, manuelle, usedNr: lebendeNr, ausgaben, positionen });
       if (!saetze.length) { ctx.toast && ctx.toast(tt("Keine Buchungen im Zeitraum.")); return; }
       csvDownload(datevBuchungenCsv(saetze, { bezeichnung: "Josan " + res.ankerKey }), `DATEV_Buchungen_${res.ankerKey}.csv`);
       ctx.toast && ctx.toast("✓ " + tt("DATEV-Buchungen exportiert") + " (" + saetze.length + ")");

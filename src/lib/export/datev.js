@@ -119,6 +119,53 @@ export function rechnungenZuBuchungen(rows) {
     }));
 }
 
+// ------------------------------------------------------------
+//  n°280 — LA MAISON EXPORTAIT SES DÉPENSES ET GARDAIT SES RECETTES.
+//
+//  Mesuré à l'écran le 19.08, sur le fichier réellement remis : la table
+//  « Rentabilität je Baustelle » affichait 310,46 € d'Erlös, et le CSV que le
+//  bouton d'à côté livre au Steuerberater était identique au cent près à celui
+//  d'avant la recette — 13 lignes, 5 871,98 €, toutes en `S`. Dans ce MÊME
+//  fichier, les SEPT dépenses saisies à la main (3 108,00 €) étaient là.
+//  Une porte pour sortir l'argent, aucune pour le faire rentrer.
+//
+//  Famille (ii) — une valeur que personne ne relit. `fin.rechnungen` est le
+//  second canal de recette (porte « 2 · Manuell » de Kosten & Erlöse) ; le
+//  n°278 l'a rendu visible à la carte et au Postfach, le n°279 au module LN,
+//  et l'export, lui, ne le lisait toujours pas.
+//
+//  RIEN N'EST INVENTÉ ICI — chaque champ suit la convention déjà écrite :
+//  · Konto/Gegenkonto restent VIDES (le Steuerberater les mappe à l'import) ;
+//  · le sens est `S`, comme toute facture de vente (débit client, cf.
+//    `rechnungenZuBuchungen`) — une recette manuelle est le MÊME fait ;
+//  · le Belegdatum est `datum`, comme partout ailleurs dans ce fichier ;
+//  · payée ou non ne change rien : une facture se comptabilise quand elle est
+//    émise, et le registre exporte déjà ses lignes sans regarder l'encaissement.
+//  Le texte reste en allemand fixe, comme « EXTF » et les en-têtes : un
+//  document comptable ne doit pas changer de mot selon la langue de l'écran.
+// ------------------------------------------------------------
+/** Recettes SAISIES À LA MAIN (`fin.rechnungen`) → mêmes écritures que le
+ *  registre, parce que c'est le même fait comptable entré par une autre porte.
+ *  @param usedNr numéros vivants du Rechnungsausgang — `geld.js#registerNummern`.
+ *    Une saisie manuelle qui porte l'un d'eux est DÉJÀ portée par le registre :
+ *    l'exporter serait la compter deux fois. Cette règle est celle du moteur
+ *    d'argent (`buildGeld`), appelée ici — jamais recopiée. */
+export function manuelleRechnungenZuBuchungen(rows, usedNr) {
+  const bekannt = usedNr instanceof Set ? usedNr : new Set(usedNr || []);
+  const clean = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim();
+  return (rows || [])
+    .filter((r) => r && +r.betrag)
+    .filter((r) => { const n = clean(r.nr || r.anr); return !(n && bekannt.has(n)); })
+    .map((r) => ({
+      betrag: +r.betrag || 0,
+      sollHaben: "S",
+      datum: r.datum || null,
+      belegfeld1: r.nr || "",
+      belegfeld2: r.anr || "",
+      buchungstext: [r.baustelle, "manuell erfasst"].filter(Boolean).join(" · ").slice(0, 60),
+    }));
+}
+
 /** Kostenpositionen → écritures de charges (S sur compte de charge). */
 export function kostenZuBuchungen(kosten) {
   return (kosten || [])
@@ -131,6 +178,28 @@ export function kostenZuBuchungen(kosten) {
       belegfeld2: k.baustelle || "",
       buchungstext: [k.kategorie, k.bezeichnung].filter(Boolean).join(" · ").slice(0, 60),
     }));
+}
+
+// ------------------------------------------------------------
+//  n°280 — LA LISTE DES CANAUX SORT DU JSX.
+//
+//  Le defaut n'etait pas dans une fonction : il etait dans la LISTE des canaux
+//  assemblee en ligne dans `StatistikBereich.jsx`. Trois spreads, aucun test
+//  possible, et un quatrieme canal oublie sans que rien ne puisse le dire.
+//  La composition a maintenant un corps nommable — donc verifiable, donc
+//  capable de refuser le prochain oubli.
+// ------------------------------------------------------------
+/** Toutes les ecritures d'un Buchungsstapel, dans l'ordre du fichier :
+ *  recettes du registre, recettes saisies a la main, depenses saisies a la
+ *  main, positions de couts. `usedNr` = `geld.js#registerNummern`. */
+export function buchungsstapelSaetze({ regRows = [], manuelle = [], usedNr = null,
+  ausgaben = [], positionen = [] } = {}) {
+  return [
+    ...rechnungenZuBuchungen(regRows),
+    ...manuelleRechnungenZuBuchungen(manuelle, usedNr),
+    ...kostenZuBuchungen(ausgaben),
+    ...kostenZuBuchungen(positionen),
+  ];
 }
 
 // ============================================================
