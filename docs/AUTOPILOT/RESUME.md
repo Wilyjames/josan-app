@@ -25,7 +25,7 @@ STATUS=⚠ **TRANSIENT_FAILURE — le navigateur s'est figé APRÈS le déploiem
 LAST_CLOSED=**aucune ligne fermée ce tick** (la `P2` reste ouverte pour un écran) · banc `n266`
   **15/15** à deux étages · rouge-avant **11/15** par MUTATION de la règle de sortie · suite
   **524 fichiers / 8 092 verts** (2ᵉ passe ; 1 timeout de charge, cf. FLAKY) · `eslint` 0 · NEXT_DEFECT=**n267**
-LAST_COMMIT=(ce tick) · LAST_BUILD=**`index-BnEeSyBk.js`** · Version `5b9975e2-02e1-4877-bdc5-6de26f90bc0a`
+LAST_COMMIT=`fecbee7` (poussé) · LAST_BUILD=**`index-BnEeSyBk.js`** · Version `5b9975e2-02e1-4877-bdc5-6de26f90bc0a`
   · AUTH_STATE=**authentifié** (session retrouvée sur disque, AUCUN re-login ; profil Administrator)
 OPEN_RESERVES=inchangées : 2ᵉ écran Bertan/Chris · `materialOffen` l. 3238 · `P0` paie hors Lohn ·
   `state:lohnabschluss` · écriture d'un rôle · TEST 8·10·11·12·15·16·23·24·46·56③·57·58 ·
