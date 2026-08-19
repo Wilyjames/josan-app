@@ -589,20 +589,17 @@ export function nachweisReihe({ name, sd, einsaetze = [], kategorienVon = () => 
 //  (« quand un mitarbeiter va au schulung on doit pouvoir faire ce suivi »).
 //  Seuls les Werktage comptent (même règle que urlaubstage() côté Verwaltung).
 //
-//  TEST 45 · DEFAUT n°223 — LE FEIERTAG N'AVAIT AUCUN ÉCRIVAIN.
-//  La catégorie existe partout — catalogue (`ZEIT_KATEGORIEN`), damier du
-//  gabarit, grille n°104, liste 🎌 des dates — mais RIEN n'en faisait une
-//  journée. Mesuré en production le 17.08 : 2026-08-11 posé dans FEIERTAGE
-//  (10 dates), Vollzeit, grille Feiertag cochée — le Nachweis ne bouge pas
-//  (damier FEIERTAG « — », Grundlohn inchangé). La liste ne nourrissait que
-//  le ZUSCHLAG des heures TRAVAILLÉES un jour férié — personne ne payait le
-//  férié CHÔMÉ. Famille (iii) : un déclencheur manquant.
-//
-//  L'écrivain est ICI, dans le seul pont : chaque date de la liste 🎌 qui
-//  tombe un Werktag du mois devient une journée `Feiertag` — SAUF si le
-//  Mitarbeiter a un Einsatz comptant ce jour-là (il a travaillé : ses heures
-//  réelles + le Feiertagszuschlag le paient déjà — une journée de férié EN
-//  PLUS serait de l'argent double, exactement le n°111).
+//  TEST 45 · n°223 (17.08) PUIS n°272 (19.08) — L'ÉCRIVAIN DU FEIERTAG, ET
+//  CE QU'IL N'AVAIT PAS LE DROIT D'ÉCRIRE.
+//  Le n°223 avait constaté un déclencheur manquant — famille (iii) : la
+//  catégorie existait partout (catalogue `ZEIT_KATEGORIEN`, damier du gabarit,
+//  grille n°104, liste 🎌 des dates) sans que RIEN n'en fasse une journée. Il
+//  a donc posé l'écrivain ici, dans le seul pont. Mais il l'a fait payer le
+//  férié CHÔMÉ à tout le monde, et c'était faux : Wilfrid a tranché le 19.08
+//  (Wortlaut 152) que le férié ne se paie qu'au travail RÉELLEMENT FAIT au
+//  chantier, le Büro gardant sa règle propre. Le n°272 retire donc au n°223
+//  le cas qu'il n'aurait jamais dû écrire — la règle complète, avec ses trois
+//  cas et ses deux discriminants, vit au-dessus de la boucle `feiertage`.
 // ============================================================
 /** Les jours du mois où CE Mitarbeiter a un Einsatz qui compte. */
 export function einsatzTageVon(einsaetze = [], name, monat) {
@@ -623,11 +620,13 @@ export function kategorienAusDaten({ monat, ma, antraege = [], schulungen = [], 
   const out = [];
   // n°71 (04.08) : « tout doit remonter dans le Nachweis » — chaque jour
   // Büro VALIDÉ (Bloc 15 : seul le validé fait foi) devient une ligne.
+  let bueroImMonat = 0;
   for (const b of buero) {
     if (!b || b.maId !== (ma && ma.id) || !b.geprueft) continue;
     if (String(b.datum || "").slice(0, 7) !== monat) continue;
     out.push({ datum: b.datum, kuerzel: "Büro", stunden: +b.stunden || 0,
       von: b.von || "", bis: b.bis || "" });
+    bueroImMonat++;
   }
   const jeTag = (von, bis, f) => {
     if (!von) return;
@@ -649,16 +648,49 @@ export function kategorienAusDaten({ monat, ma, antraege = [], schulungen = [], 
     if (s.mitarbeiterId !== (ma && ma.id)) continue;
     jeTag(s.von, s.bis, (iso) => out.push({ datum: iso, kuerzel: "UP", stunden: +s.stundenProTag || stundenProTag }));
   }
-  // n°223 : la liste 🎌 écrit enfin ses journées — Werktage du mois, jamais
-  // par-dessus un jour réellement travaillé.
+  // ── DÉFAUT n°272 (19.08) — LE FÉRIÉ NE SE PAIE QU'AU TRAVAIL RÉELLEMENT FAIT.
+  //  Wortlaut 152, correction de Wilfrid, qui PRIME sur le défaut de la grille
+  //  n°104 : « Un salarié à temps plein a un jour férié dans son mois, sans
+  //  travailler ce jour-là N EST PAS PAYER...il est payer si et seulement si il
+  //  travaille ce jour la » · « mais pour le buro c est payer ».
+  //
+  //  ① CHANTIER + Einsatz réel ce jour-là → ses heures effectuées + le FZ le
+  //     paient déjà ; aucune journée n'est créée ici (c'est `gearbeitet`, et
+  //     c'était déjà le n°111 : une journée EN PLUS serait de l'argent double).
+  //  ② CHANTIER sans Einsatz ce jour-là → RIEN. Aucune journée, aucune heure,
+  //     aucun euro — Vollzeit comprise, quelle qu'en soit la raison.
+  //  ③ BÜRO → payé, travaillé ou non (règle propre, n°143).
+  //
+  //  LE n°223 FAISAIT L'INVERSE DU CAS ② : il créait `stundenProTag` heures
+  //  PAYÉES par férié chômé, pour tout le monde et sans distinguer les deux
+  //  côtés. Mesuré en production le 19.08 sur décembre 2026 (férié du 25.12,
+  //  un vendredi) : les 71 Mitarbeiter portaient « 🎌 1 FEIERTAG », et
+  //  240,00 € d'argent indu étaient payés — T14-MA-C 120,00 € sans AUCUN
+  //  Einsatz du mois, T4-MA-STORNO 120,00 € en plus de ses 7,5 h d'un AUTRE
+  //  jour. Le cas ③ n'était juste que par accident.
+  //
+  //  LE DISCRIMINANT ① / ② est l'EINSATZ RÉEL au chantier — la même autorité
+  //  que les heures ordinaires. LE DISCRIMINANT ③ est la présence du côté
+  //  BÜRO dans les SOURCES : les surfaces de paie chantier (Lohn-Monat,
+  //  Mitarbeiter-Verlauf, Lohnabrechnung) n'envoient jamais `buero`, elles ne
+  //  peuvent donc plus fabriquer un férié — ce qui EST la règle, et non un
+  //  effet de bord. La journée du Büro part marquée `buero:true` pour que la
+  //  répartition n°143 la range au document Büro et jamais au chantier.
+  //
+  //  ⚠ CE QUE LE WORTLAUT NE TRANCHE PAS, et qui n'est donc pas supposé ici :
+  //  un Mitarbeiter Büro qui n'a AUCUN jour Büro validé dans le mois ne reçoit
+  //  pas de journée de férié. Le seul autre discriminant possible seraient ses
+  //  Büro-Konditionen ; aucune surface ne les transmet aujourd'hui, et les
+  //  inventer serait poser une règle métier en silence.
   const gearbeitet = einsatzTageVon(einsaetze, ma && ma.name, monat);
   for (const f of feiertage || []) {
     const iso = String(f || "");
     if (iso.slice(0, 7) !== monat) continue;
     const d = new Date(iso + "T00:00:00");
     if (isNaN(d) || d.getDay() === 0 || d.getDay() === 6) continue; // Werktage
-    if (gearbeitet.has(iso)) continue;
-    out.push({ datum: iso, kuerzel: "Feiertag", stunden: stundenProTag });
+    if (gearbeitet.has(iso)) continue;   // ① travaillé : heures réelles + FZ
+    if (!bueroImMonat) continue;         // ② chantier chômé : RIEN
+    out.push({ datum: iso, kuerzel: "Feiertag", stunden: stundenProTag, buero: true }); // ③
   }
   return einTagEineKategorie(out).sort((a, b) => a.datum.localeCompare(b.datum));
 }

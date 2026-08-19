@@ -64,13 +64,18 @@ export default function NachweisTab({ einsaetze, sd, toast, suche }) {
       monat, ma, antraege: quellen.antraege || [],
       schulungen: (quellen.verwaltung && quellen.verwaltung.schulungen) || [],
       buero: quellen.buero || [],
-      // n°223 : la liste 🎌 écrit ses journées ; un férié TRAVAILLÉ (Einsatz
-      // comptant ce jour-là) n'en reçoit pas — ses heures + FZ le paient déjà.
+      // n°272 (Wortlaut 152) : la liste 🎌 n'écrit plus de journée côté
+      // CHANTIER. Un férié travaillé est payé par ses heures + le FZ (① — déjà
+      // le n°111) ; un férié chômé au chantier ne vaut RIEN (②) ; seul le côté
+      // BÜRO en reçoit une, marquée `buero:true` (③, règle propre du n°143).
       feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze,
     });
   }, [ma, monat, quellen, sd, einsaetze]);
 
-  const istBuero = (k) => k && k.kuerzel === "Büro";
+  // « Appartient au document Büro » — le jour Büro lui-même, et la journée de
+  // férié que le n°272 lui réserve. Ce prédicat est la répartition du n°143 :
+  // ce qu'il retient ne peut plus atterrir sur le Nachweis Baustelle.
+  const istBuero = (k) => k && (k.kuerzel === "Büro" || k.buero === true);
   const einsaetzeVonMa = useMemo(
     () => (ma ? (einsaetze || []).filter((e) => e.name === ma.name
       && e.date && monthKey(e.date) === monat) : []),

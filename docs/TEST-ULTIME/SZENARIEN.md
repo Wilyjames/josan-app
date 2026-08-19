@@ -66,7 +66,7 @@ nommés sont corrigés/re-mesurés, les réserves sont écrites avec leur motif.
 | 42 | **CLOS** (zéro défaut) | — | — |
 | 43 | **CLOS** (zéro défaut) ⟵ *ligne ajoutée le 17.08* | — | — |
 | 44 | **CLOS** (PASS-JOUÉ, zéro défaut) | — | note de périmètre : effet paie joué sur 2 codes (100 SI + contrôle 425), les 11 autres par mécanisme unique + 13 emplacements vérifiés |
-| 45 | **CLOS** (PASS-JOUÉ) ⟵ *n225 corrigé/re-mesuré le 17.08 : Verlauf = Lohn-Monat = 855,00 €* | n223 ✔, n224 ✔, n225 ✔ | écart URLAUB décoché des 7 contrats non-Vollzeit : pré-existant, constaté, pas touché |
+| 45 | **ROUVERT le 19.08** ⟵ *Wortlaut 152 : le férié ne se paie qu'au travail réellement fait. Le **n223 est RÉTRACTÉ côté chantier** — mesuré en production, décembre 2026 payait **240,00 €** pour un jour que personne n'a travaillé. Correctif `n272` écrit + banc vert/rouge-avant ; **re-mesure à l'écran non encore faite***. | n223 ⟲ *rétracté*, n224 ✔, n225 ✔, **n272 en cours** | écart URLAUB décoché des 7 contrats non-Vollzeit : **levé le 19.08 par le Wortlaut 153** (voulu, production conforme) |
 | 46 | **CLOS** (PASS-JOUÉ) | n226 ✔ | les 7 surcharges `urlaub:false` (données réelles, antérieures à la trace) : constatées, laissées telles quelles — décision métier à Wilfrid |
 | 47 | **CLOS** (PASS-JOUÉ) | n227 ✔, n228 ✔ | rétroactivité du volume sur les mois NON clos = design assumé (l'écran l'annonce) — le verrou des mois clos se juge au TEST 53 |
 | 48 | **CLOS** (PASS-JOUÉ) — les deux clauses (majorations nuit/dimanche/férié/cumuls · une règle modifiée ne réécrit pas les mois clos) jouées et prouvées ; les **quatre** défauts qu'elles ont nommés sont corrigés, déployés et re-mesurés en production | n229 ✔, n230 ✔, n231 ✔, **n232 ✔** | clause F : la photo tient à l'écran ET à la porte d'export (n231) ; le mot qui la nomme dit enfin « clôture » et non « diplôme » dans les 5 langues (n232) — sans qu'un euro bouge |
@@ -19021,3 +19021,190 @@ manque**, ce qui vaut mieux qu'un « non reproductible » sec.
 **Aucun kill**, conformément au contrat : le worker ne tue jamais, le
 superviseur est l'autorité de concurrence. Le fait est déposé ici et dans
 RESUME.
+
+---
+
+## RETEST `P0` (RETEST-QUEUE l.8) — TEST 45 ROUVERT · DÉFAUT `n°272` — LE FÉRIÉ PAYAIT UN JOUR QUE PERSONNE N'AVAIT TRAVAILLÉ (19.08.2026)
+
+### ⓪ POURQUOI CETTE UNITÉ, ET PAS CELLE QUE RESUME ANNONÇAIT
+
+RESUME (écrit par le worker 27) donnait `OPEN_RETESTS=1 ligne — P3`. Le registre
+en dit autre chose : **deux lignes `P0` OPEN** y ont été ajoutées pendant ce même
+tick par le SECOND worker (`ab399f7` 09:26, `c802e01` 09:56) — la condition
+DOUBLE-SUPERVISEUR du 18.08, toujours pas résorbée. Le registre fait foi ; RESUME
+était simplement plus vieux que lui de trente minutes.
+
+Des deux `P0`, l'ordre de fichier désignait la l.7 (Rechnung ↔ Baustelle). J'ai
+pris la l.8. **DÉCISION + MOTIF** : la file de RETEST est, par définition du
+contrat, la file des **revalidations** — la l.8 en est une vraie (le TEST 45, clos
+le 17.08, est invalidé par une correction du Wortlaut, et porte un commit
+déclencheur, `0243a38`), tandis que la l.7 est une **exigence neuve** déposée là
+faute de meilleur endroit, étiquetée « constat, pas une régression », sans commit
+déclencheur. À priorité égale, la revalidation passe avant — et l'argent indu
+vient de NOTRE propre commit.
+
+### ① CE QUE WILFRID A TRANCHÉ (Wortlaut 152, verbatim, trois messages)
+
+« Un salarié à temps plein a un jour férié dans son mois, sans travailler ce
+jour-là **N EST PAS PAYER**...il est payer **si et seulement si** il travaille ce
+jour la » · « non c est payer avec zuschlag si le travail a ete geleistet pour
+tous..**mais pour le buro c est payer** » · « pour le baustelle c est si la
+personne a travailler au chantier ce jour la ».
+
+**TROIS CAS.** ① chantier + Einsatz réel ce jour-là → heures effectuées + FZ,
+toutes Vertragsarten · ② chantier sans Einsatz ce jour-là → **RIEN** (aucune
+journée, aucune heure, aucun euro, Vollzeit comprise) · ③ Büro → payé, travaillé
+ou non. Discriminant ①/② = l'**Einsatz réel au chantier**. Cette correction
+**PRIME** sur le défaut « Feiertag payé pour tous » de la grille n°104.
+
+### ② LA MESURE AVANT, À L'ÉCRAN — L'ARGENT INDU A UN MONTANT
+
+Chunk `index-D7rSPc0j.js`, profil Administrator. La liste 🎌 de production porte
+**9 dates** ; **août 2026 n'en a aucune**, ce qui explique que le défaut ait pu
+vivre invisible depuis le 17.08 sur le mois courant. **Décembre 2026** en porte
+une exploitable : le **25.12.2026, un vendredi** (le 26.12 est un samedi, la
+boucle l'écarte). Aucune donnée `P-*` n'a donc été fabriquée — la condition
+existait déjà en production.
+
+**Lohn-Monat · DÉCEMBRE 2026 — les 71 lignes affichées portent toutes
+`🎌 1 FEIERTAG`** (les 69 sans Stundensatz le portent à 0,00 € : la journée est
+créée pour tout le monde, seule l'absence de taux masque l'argent).
+
+| MA | Einsätze | Netto h | Grundlohn | Brutto | Auszahlung |
+|---|---|---|---|---|---|
+| **T14-MA-C** · 🎌 1 FEIERTAG · ABW. BEZ. 120,00 € | **0** | 0:00 | 0,00 € | **120,00 €** | **120,00 €** |
+| **T4-MA-STORNO** · 🎌 1 FEIERTAG · ABW. BEZ. 120,00 € | 1 | 7:30 | 165,00 € | **285,00 €** | **285,00 €** |
+| **Summe** | 1 | 7:30 | 165,00 € | **405,00 €** | **405,00 €** |
+
+**ARGENT INDU MESURÉ = 2 × 120,00 € = 240,00 €.** T14-MA-C n'a **aucun** Einsatz
+de tout décembre et touche 120,00 €. T4-MA-STORNO travaille 7:30 h **un autre
+jour** (le 30.12) et reçoit 120,00 € en plus.
+
+**Le Stundenzettel le disait ligne à ligne** (T4-MA-STORNO, décembre 2026) :
+Vertrag **Teilzeit 80 h** — pas même le cas que la grille n°104 croyait servir ;
+damier `FEIERTAG` = **8** ; ligne `Fr 25.12. · Feiertag · — · — · — · STD. 8 ·
+Baustelle « Feiertag »` ; Lohnkosten `Feiertag 8 × 15,00 € = 120,00 €`, Gesamt
+**285,00 €** ; et l'**AZK comptait ces 8 h en Ist** (15,5 au lieu de 7,5,
+AZK NEU −137).
+
+Témoin cité pour la re-mesure : **août 2026**, mois SANS férié — Summe 3 · 19:00 ·
+88,00 € · −6,98 € · **81,02 €**. Il ne doit pas bouger d'un cent.
+
+### ③ LA CAUSE, ET POURQUOI ELLE EST DE LA FAMILLE (ii)
+
+`nachweis.js`, boucle `feiertage` du pont `kategorienAusDaten` (posée par le
+n°223 le 17.08) : chaque date 🎌 tombant un Werktag du mois devenait une journée
+`Feiertag` de `stundenProTag` heures PAYÉES, avec pour seul garde-fou
+`if (gearbeitet.has(iso)) continue` — c'est-à-dire **exactement le cas ①**, et
+rien pour le cas ②. Le n°223 avait raison sur le **constat** (famille (iii) : la
+catégorie existait partout sans écrivain) et raison sur la **place** (le seul
+pont) ; il a écrit la **mauvaise journée**. Famille **(ii)** : une valeur que
+personne n'aurait dû écrire — aucun fait de travail ne l'autorisait.
+
+Le cas ③ n'était juste **que par accident** : la journée atterrissait au Nachweis
+Baustelle (le filtre `istBuero` de `NachweisTab` ne retenait que
+`kuerzel === "Büro"`), sauf pour un `nurBuero` où tout bascule au document Büro.
+
+### ④ LE CORRECTIF, ET SES DEUX DISCRIMINANTS
+
+- `nachweis.js` — la boucle compte d'abord les **jours Büro validés du mois**
+  (`bueroImMonat`, alimenté par la boucle `buero` déjà présente au-dessus), puis :
+  `if (gearbeitet.has(iso)) continue;` (①) · `if (!bueroImMonat) continue;` (②) ·
+  et la journée survivante part **marquée `buero:true`** (③).
+- `NachweisTab.jsx` — le prédicat de répartition n°143 devient « appartient au
+  document Büro » : `k.kuerzel === "Büro" || k.buero === true`. Ce qu'il retient
+  ne peut plus atterrir sur le Nachweis Baustelle.
+
+**Le second discriminant tient à une propriété déjà vraie du code, vérifiée une
+par une** : les surfaces de paie CHANTIER ne transmettent **jamais** `buero` —
+`LohnBereich.jsx` l.147 (Lohn-Monat), `App.jsx` l.6780 (Lohn-Monat legacy),
+l.7014 (Lohnabrechnung PDF), l.6903 (`kategorienVerlauf`, Wochen-Verlauf). Seuls
+`NachweisTab.jsx` (l.66/109/176) et `LohnBereich.jsx` l.599 (série Vorlage) le
+transmettent — et ce sont les surfaces **Nachweis**, celles où la répartition
+n°143 s'applique. Le cas ② se referme donc **à la source**, pas par filtrage.
+
+### ⑤ BALAYAGE DE FAMILLE — LES AUTRES ÉCRIVAINS DE `Feiertag`
+
+Trois seulement. `lib/funktionen.js` l.63 = le **catalogue** (déclaration, pas un
+écrivain). `nachweis.js` l.693 = celui qu'on vient de corriger.
+`verwaltung/logic.js` l.561 (`belegteTageAusFakten`, n°235) = **LAISSÉ INTACT, et
+c'est une décision** : il répond à « qu'est **devenu** ce jour » pour le décompte
+d'Urlaub — un férié pendant les congés ne doit pas manger un jour d'Urlaub
+(BUrlG §3(2)). C'est un **fait de calendrier**, indépendant de la paie ; le
+Wortlaut 152 change ce qui est **payé**, pas ce que le calendrier **est**. Le
+retirer là fabriquerait un défaut neuf. (Son appelant `VerwaltungBereich.jsx`
+l.622 passe d'ailleurs `feiertage: []`.)
+
+### ⑥ LE BANC — DEUX ÉTAGES, ET LE ROUGE-AVANT
+
+`src/modules/lohn/__tests__/n272-der-feiertag-bezahlte-einen-tag-den-niemand-arbeitete.test.js`
+
+- **UNIT** (6 cas) : ② chômé → rien, **Vollzeit ET Teilzeit** ; ② la raison de
+  l'absence est indifférente (malade ce jour-là → le jour reste documenté `Krank`,
+  seule la journée de férié PAYÉE disparaît) ; ① travaillé → aucune journée en
+  plus ; ③ Büro → journée créée et **marquée** ; ③ le jour Büro d'un AUTRE
+  Mitarbeiter n'ouvre aucun droit ; ③ un jour Büro **non validé** ne vaut rien.
+- **KETTE** (3 cas, deux directions, vrais modules voisins, aucun mock métier) :
+  amont **Lohn-Monat** (sources telles que `LohnBereich` les assemble, **sans**
+  `buero`) → pont → aval **`berechneLohnMonat`** (`modules/lohn/logic.js`, autre
+  module) : `katJe.feiertag` **absent**, et le **témoin Urlaub reste payé**
+  (8 h × 15 € = 120 €) — ce n'est pas la catégorie qui est cassée, c'est le férié
+  qui est retiré · amont **Nachweis** (**avec** `buero`) → pont → **répartition
+  n°143** → aval `nachweisMonat` **des deux côtés** : le chantier n'en reçoit
+  RIEN, le Büro compte 8 h et **120,00 €** · la **scène exacte de décembre 2026**,
+  où les deux lignes de production cessent d'exister.
+- **ROUGE-AVANT mesuré** (garde retirée, ancienne règle rétablie) :
+  **11 rouges / 20**, les deux étages touchés. Après correctif : **20/20 verts**
+  (`n272` + `n223` retourné). `eslint` sur les 4 fichiers : **0**.
+
+### ⑦ LE BANC DU n°223 EST RETOURNÉ, PAS COMPLÉTÉ
+
+Comme l'exigeait la ligne de file. Ses assertions « un férié en semaine devient
+une journée de 8 h » et la KETTE qui payait `4 × 8 × 18 €` encodaient la règle
+inverse ; elles disent maintenant l'inverse exact (`3 × 8 × 18 €`, plus de ligne
+`feiertag`). **Ce qui reste vrai y reste** : la priorité du jour (EFZG §4(2),
+BUrlG §3(2), Büro > Feiertag) est intacte — elle ne dépendait pas du cas ②. Et la
+KETTE **garde la date 🎌 dans ses sources** : c'est le pont qui doit décider de
+n'en rien faire ; un banc qui retirerait la date ne prouverait plus rien.
+
+### ⑧ CE QUI N'EST PAS ENCORE FAIT — ÉCRIT TEL QUEL
+
+**La re-mesure à l'écran n'a pas eu lieu**, et sans elle il n'y a **pas de
+PASS-JOUÉ** : ce tick livre le correctif, ses preuves de banc et la mesure AVANT.
+Restent dus, dans cet ordre : suite complète verte → build → déploiement →
+rechargement → **Lohn-Monat décembre 2026 doit rendre Summe 165,00 €
+(T4-MA-STORNO 165,00 €, T14-MA-C disparue ou 0,00 €) et AUCUNE des 71 lignes ne
+doit porter `🎌 1 FEIERTAG`** → Stundenzettel T4-MA-STORNO : damier FEIERTAG
+« — », plus de ligne 25.12, Gesamt **165,00 €**, **AZK Ist 7,5** (il change, et
+c'est voulu : « aucune heure ») → **témoin août 2026 immobile à 81,02 €** →
+console 0, réseau 0 sur `/rest/v1/`.
+
+**Le cas ③ n'est pas jouable en l'état à l'écran** : les jours Büro validés de
+production sont tous en **août 2026** (T14-MA-B 03.08 · 6 h, T4-MA-STORNO 10.08 ·
+4 h, un troisième sur un `maId` inconnu `22ZXQSJ`), **mois sans aucun férié** ;
+décembre n'a aucun jour Büro. Le prouver à l'écran demande de saisir un jour Büro
+`P-*` en décembre par la porte « 🕐 Büro-Tag erfassen », de le valider, de
+mesurer, puis de le retirer. **RÉSERVE tant que ce n'est pas fait** — le cas ③
+n'est aujourd'hui prouvé qu'au banc, aux deux étages.
+
+### ⑨ CE QUE LE WORTLAUT NE TRANCHE PAS, ET QUE JE N'AI PAS SUPPOSÉ
+
+Un Mitarbeiter **Büro sans aucun jour Büro validé dans le mois** (congé complet,
+mois vide) ne reçoit pas de journée de férié. Le seul autre discriminant possible
+serait ses **Büro-Konditionen** (`bkonfig`, l'engrenage ⚙ vu en production sur
+T14-MA-B) — mais **aucune surface ne les transmet aujourd'hui** au pont, et les
+brancher pour ce seul besoin serait poser une règle métier en silence, plus un
+paramètre que personne n'alimente (le piège du garde-fou qui cache le manque).
+C'est écrit ici et dans le code pour que Wilfrid tranche s'il le souhaite.
+
+Deuxième non-dit assumé : la journée de férié du Büro garde `stundenProTag`
+(l'heure du contrat chantier) et non le Soll/Tag du Büro. C'est le comportement
+existant ; le Wortlaut 152 ne dit rien de la **durée**, seulement du **droit**.
+
+### ⑩ INVARIANTS TOUCHÉS
+
+**MONEY** — 240,00 € indûment payés cessent de l'être ; le témoin Urlaub prouve
+qu'aucun euro dû ne part avec. **TIME** — les 8 h quittent aussi l'AZK-Ist, ce que
+le Wortlaut exige explicitement (« aucune heure ») ; à re-lire à l'écran.
+**SINGLE_SOURCE** — le férié garde UN seul écrivain, le pont ; ce qui change est
+ce qu'il a le droit d'écrire.
