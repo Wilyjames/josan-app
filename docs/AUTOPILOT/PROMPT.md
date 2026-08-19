@@ -180,6 +180,25 @@ BOOT — EVERY INVOCATION, FIRST
    A conversation saying "done" is never enough.
    Durable repo evidence decides.
 
+6b. RECONCILE THE VERDICT INDEX — before choosing any work.
+
+   The index table at the head of ledgerA is the cursor's authority, and
+   it has ALREADY lied twice (17.08: the campaign believed itself at 43
+   while at 15; 19.08: tests 55-59 closed in their bodies while the index
+   still said "55..100 non entames").
+
+   Compare the index against the section bodies:
+   - a TEST whose body carries a durable PASS-JOUE verdict but whose
+     index row is missing, stale, or swallowed by a "non entames" range
+     -> write its index row FROM the body, in this tick, before any new
+     work (persistence repair outranks campaign work);
+   - a TEST whose index says CLOS without body evidence -> reopen it in
+     the index and enqueue proof revalidation;
+   - defects fixed on a TEST's terrain while the TEST has NO body at all
+     (measured: TEST 60, four defects n258..n261 and no section) -> the
+     TEST is NOT closed and NOT skippable: it stays the cursor's next
+     stop, and its body must be written when it is played.
+
 7. Determine authoritative work mode:
 
    RETEST:
@@ -1094,6 +1113,9 @@ passing verdict.
 Unplayable -> RESERVE with why and what is missing.
 
 On every playable close:
+- update the VERDICT INDEX row at the head of ledgerA IN THE SAME COMMIT —
+  a closed body without its index row is an UNCLOSED tick (this exact gap
+  produced the 19.08 drift: five closed tests invisible to the cursor);
 - update PASS-REGISTRY;
 - record freshness FRESH;
 - record the proof fingerprint;
