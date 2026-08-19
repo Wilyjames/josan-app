@@ -662,3 +662,14 @@ plan (b.mat + b.days[].status)
 - **Arête MANQUANTE, nommée** : `MaterialWaechter → rueckgabeFaelligNotifikationen → notification « Rückgabe fällig »` ne lit PAS la vérité par porteur — un seul destinataire, la quantité de toute la position (candidat `n°265`, `P1` en file, injouable tant que `ÜBERFÄLLIG = 0`).
 - Preuves rendues STALE par ce changement : aucune hors du module Material — `echtzeitUebersicht` n'a **qu'un** consommateur (`MaterialVerfolgung.jsx` l. 80, vérifié par recherche), et les témoins des n°258/n°261/n°263 ont été relus identiques sur le bundle neuf.
 
+
+### n°265 (19.08) — l'arête manquante nommée au n°264 est POSÉE, et le nœud d'autorité extrait
+
+- **Nœud neuf** `material/logic.js#traegerAnteile` — la répartition d'une position entre ses porteurs. Elle vivait **dans** `echtzeitUebersicht` (n°264) ; elle en sort et devient l'autorité.
+  - `#traegerAnteile → #echtzeitUebersicht → MaterialVerfolgung.jsx` (l'aperçu, seul consommateur — re-vérifié)
+  - `#traegerAnteile → MaterialWaechter.jsx → notifications/ereignisse.js#rueckgabeFaelligNotifikationen → notificationsRepository.sendeAlle → state:notifv2 → cloche de CHAQUE porteur`
+  - amont : `materialRepository.bewegungBuchen` (écrit `empfaenger` **et** `empfaengerId`), `#ausgabeStornieren`/`#fehlschlagVerbuchen` (posent `storniert`/`fehlgeschlagen`, que la règle exclut)
+- **Nœud neuf** `notifications/ereignisse.js#rueckgabeFaelligBasis` — la clé déterministe d'une position. Deux lecteurs : le producteur (pour composer `…:ma:<maId>` et `…:dispo`) et `MaterialWaechter` (pour **retirer** l'ancien `…:ma`, §11.1). Une seule fabrique de clé.
+- **Arête retirée** : `MaterialWaechter → #letzterEmpfaenger`. `letzterEmpfaenger` garde ses deux consommateurs d'affichage (`RÜCKGABEN OFFEN` et la carte `🤖 Vorschläge`), qui écrivent « 👤 zuletzt bei » — ils nomment ce qu'ils montrent.
+- **Preuves rendues STALE par ce changement, et leur sort** : `n°264` (`echtzeitUebersicht`) → **re-jouée dans le même tick** sur `index-DKoRjjLf.js` puis `index-B0HKIlEv.js`, deux lignes `1 · T14-MA-C` et `2 · T14-MA-B`, `1+2+2 = 5` → `FRESH`. Hors module : aucune — `rueckgabeFaelligNotifikationen` n'avait qu'un appelant (`MaterialWaechter`, recherche faite) et n'était couverte par AUCUN banc avant le `n265`.
+- **Arête d'IMPACT encore ouverte, mesurée et inscrite en file** : `position rentrée → (rien) → la relance reste dans les trois cloches`. Le retour de l'événement n'a pas de nœud ; c'est la ligne `P2` de `RETEST-QUEUE`.

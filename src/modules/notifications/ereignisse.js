@@ -423,22 +423,54 @@ export function materialRueckgabeFaelligNotif(maId, { artikel, menge, baustelle 
   };
 }
 
+/** La clé DÉTERMINISTE d'une position (article × Baustelle) — UNE seule
+ *  autorité : le producteur compose ses ids avec, et la sentinelle retire avec
+ *  la même l'ancienne notification globale `…:ma` héritée d'avant le n°265.
+ *  Deux endroits qui fabriquent la même clé finissent par diverger. */
+export function rueckgabeFaelligBasis(o = {}) {
+  return `material-rg-faellig:${o.artikelId}:${String(o.baustelle || "").toLowerCase().replace(/\s+/g, "-")}`;
+}
+
 /** PRODUCTEUR « Rückgabe fällig » (pure) : à partir des offeneRueckgaben
- *  überfällig, fabrique DEUX payloads par (article × Baustelle) à ID
+ *  überfällig, fabrique les payloads d'une position (article × Baustelle) à ID
  *  DÉTERMINISTE — sende remplace au lieu d'empiler (pas de spam) :
- *    · ma:<dernierEmpfängerId>  → « bitte zurückbringen »
- *    · dispo:material           → « zurückholen / Mitarbeiter anschreiben ».
- *  `empfaengerIdVon(o)` résout l'id du dernier détenteur (null → pas de notif MA). */
-export function rueckgabeFaelligNotifikationen(offen = [], empfaengerIdVon = () => null) {
+ *    · ma:<porteur>   → « bitte zurückbringen », UN MESSAGE PAR PORTEUR,
+ *                       chacun avec SA quantité (n°265) ;
+ *    · dispo:material → « zurückholen / Mitarbeiter anschreiben » (le total).
+ *
+ *  n°265 (19.08) — LA RELANCE PARTAIT AU DERNIER SERVI, AVEC LA QUANTITÉ DE
+ *  TOUS. Mesuré en production : `FINALTEST Funkgerät · T10-BAU-CONFIRM`, 3
+ *  pièces dehors chez DEUX porteurs — T14-MA-B en portait 2 et n'a reçu AUCUNE
+ *  demande de retour ; T14-MA-C, qui en portait 1, s'est vu réclamer **3**,
+ *  dans la même cloche que son « Material übernommen · 1 Stück ». Un homme ne
+ *  peut pas rapporter ce qu'il n'a pas, et celui qui l'a n'était pas prévenu :
+ *  famille (ii), une valeur que personne ne lit — la vérité par personne existe
+ *  (`traegerAnteile`, la règle que l'aperçu du n°264 applique déjà).
+ *
+ *  `traegerVon(o)` rend la liste `[{ id, name, menge }]`, du dernier servi au
+ *  premier ; liste vide → seule la Disposition est alertée (inchangé).
+ *
+ *  L'ID D'UN MESSAGE NE DÉPEND QUE DE (position × personne) — jamais de la
+ *  composition du groupe. Le premier correctif donnait l'id historique `…:ma`
+ *  au premier porteur : MESURÉ EN PRODUCTION le 19.08 01:27, un storno de
+ *  position (qui rend les Übergaben UNE PAR UNE) a fait passer la position de
+ *  deux porteurs à un seul le temps d'un battement — le survivant est alors
+ *  devenu « le premier » et a reçu `…:ma` EN PLUS de son `…:ma:<id>` : DEUX
+ *  relances identiques dans la même cloche. Wortlaut §39 : « pas de doublons
+ *  ni de bruit […] remplacement des anciennes par les nouvelles quand elles
+ *  portent sur le même objet ». L'ancienne notification globale `…:ma` est
+ *  RETIRÉE par la sentinelle (§11.1 : l'émetteur retire avec l'id qu'il avait
+ *  utilisé), pas recyclée. */
+export function rueckgabeFaelligNotifikationen(offen = [], traegerVon = () => []) {
   const out = [];
   for (const o of offen) {
     if (!o || !o.ueberfaellig) continue;
     const faellig = Math.round(((o.menge || 0) - (o.inPruefung || 0)) * 100) / 100;
     if (faellig <= 0) continue; // tout est déjà en Prüfung
-    const basis = `material-rg-faellig:${o.artikelId}:${String(o.baustelle || "").toLowerCase().replace(/\s+/g, "-")}`;
-    const maId = empfaengerIdVon(o);
-    if (maId) out.push({ id: basis + ":ma",
-      ...materialRueckgabeFaelligNotif(maId, { artikel: o.name, menge: faellig, baustelle: o.baustelle }) });
+    const basis = rueckgabeFaelligBasis(o);
+    for (const t of (traegerVon(o) || []).filter((x) => x && x.id && (x.menge || 0) > 0))
+      out.push({ id: basis + ":ma:" + t.id,
+        ...materialRueckgabeFaelligNotif(t.id, { artikel: o.name, menge: t.menge, baustelle: o.baustelle }) });
     out.push({
       id: basis + ":dispo",
       an: "dispo:material",

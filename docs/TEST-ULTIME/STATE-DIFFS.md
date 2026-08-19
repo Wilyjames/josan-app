@@ -2100,3 +2100,103 @@ Console **0 erreur**. Réseau de la navigation du verdict : **398 appels `/rest/
 v89→90 (les deux stornos et leurs Rückbuchungen), `state:eventlog` v687→688 et v688→689,
 `state:eventlog_archiv` v100→101 et v101→102. Aucun blob photo créé (l'Ausgabe directe n'en
 demande pas) : rien d'orphelin. Dump : `docs/AUTOPILOT/local/n264-reseau.txt`.
+
+---
+
+## n°265 — LA RELANCE « RÜCKGABE FÄLLIG » PARTAIT AU DERNIER SERVI, AVEC LA QUANTITÉ DE TOUS
+
+Tick du 19.08 01:04→01:45. Production, profil **Administrator** (session retrouvée sur disque,
+AUCUN re-login). Trois bundles successifs, `script[src]` relu AVANT chaque geste :
+`index-C8RPg4sN.js` (état du défaut) → `index-DKoRjjLf.js` (1er correctif, Version ID
+`73944eca-07e8-4384-b915-fd2332422e27`) → `index-B0HKIlEv.js` (2e correctif, Version ID
+`3894eba8-1ace-4515-9d06-90a04603ddde`).
+
+### BEFORE — le sol, mesuré avant tout geste
+`Material-QR ▸ 📊 Übersicht` : KPI **`1 · 1 · 6 · 0`** (Artikel draußen · Baustellen mit Material ·
+Menge draußen · **überfällig**), `ECHTZEIT-ÜBERSICHT (29)`, `RÜCKGABEN OFFEN (1)`,
+`FINALTEST Funkgerät 5 im Lager`. Cloches : **T14-MA-B = 10**, **T14-MA-C = 4**, aucune
+« Material-Rückgabe fällig » chez l'un ni chez l'autre.
+
+### ACTION 1 — le semis qui rend le cas jouable
+La relance n'existe que si `baustelleEnde(weeks, baustelle) < now` : il fallait un Einsatz
+**terminé**. `T10-BAU-CONFIRM` (KW 33 · 10.08-16.08.26, dernier jour planifié **So 16.08**,
+`08:00-16:00`) est passée depuis trois jours — aucune mutation du PLAN n'a donc été nécessaire.
+Deux Ausgaben par la vraie porte (`📦 Artikel ▸ Ausgeben ▸ ➡ Materialausgabe starten`, champs relus
+à leur `value`, bouton né `disabled: true` jusqu'au motif obligatoire « Warum NICHT ein
+Eingeplanter? ») : **2 pièces à T14-MA-B**, puis **1 à T14-MA-C** — deux Mitarbeiter **de la
+campagne**, jamais un vrai salarié : une notification part sur un téléphone.
+
+### AFTER 1 — LE DÉFAUT, DIT PAR LES CLOCHES
+* KPI **`2 · 2 · 9 · 1`** — `ÜBERFÄLLIG` passe de 0 à **1** ; `ECHTZEIT (31)` ;
+  `RÜCKGABEN OFFEN (2)` avec `📦 FINALTEST Funkgerät · 🚧 T10-BAU-CONFIRM · ⏰ ÜBERFÄLLIG ·
+  3 draußen · 👤 zuletzt bei T14-MA-C`.
+* **T14-MA-C (1 pièce) : `4 → 6`** — « Material-Rückgabe fällig — FINALTEST Funkgerät · **3** ·
+  T10-BAU-CONFIRM — bitte ins Lager zurückbringen. »
+* **T14-MA-B (2 pièces sur 3) : `10 → 11`, et AUCUNE relance.** Celui qui en porte le plus
+  n'est prévenu de rien.
+* **LE DISCRIMINANT EST DANS LA MÊME CLOCHE** : sous la relance à 3, T14-MA-C lit
+  « Material übernommen — FINALTEST Funkgerät · **1 Stück** · T10-BAU-CONFIRM ». L'application
+  connaît le bon nombre pour cet homme, et lui en réclame trois fois plus dans le message d'à côté.
+
+### CORRECTIF 1 — la règle sort de l'aperçu et devient l'autorité des deux lecteurs
+`material/logic.js#traegerAnteile` (neuf) porte la répartition par porteur que le n°264 avait
+écrite DANS `echtzeitUebersicht` ; l'aperçu l'appelle désormais au lieu de la refaire, et
+`rueckgabeFaelligNotifikationen` la lit aussi. L'id du destinataire vient du mouvement
+(`empfaengerId`, écrit par le repository à l'Ausgabe) ; le rapprochement par NOM ne sert plus que
+de repli. Effet de bord réparé au passage : `letzterEmpfaenger` se rabat sur `b.wer` quand
+l'`empfaenger` manque — c'est-à-dire sur **l'opérateur du Lager**, à qui on demandait de rapporter
+ce qu'il n'a jamais pris.
+
+### AFTER 2 — le verdict d'écran (`index-DKoRjjLf.js`)
+* **T14-MA-B : `11 → 12`** — « Material-Rückgabe fällig · **2** · T10-BAU-CONFIRM », et juste
+  dessous son propre « Material übernommen · **2 Stück** » : **les deux messages disent enfin le
+  même nombre**.
+* **T14-MA-C : `6 → 6`** — la même entrée passe de **3** à **1** (id repris, donc remplacée et non
+  doublée), d'accord avec son « Material übernommen · 1 Stück ».
+* **VOISIN RE-JOUÉ (n°264, que le refactor rendait STALE)** : `ECHTZEIT (31)` rend toujours DEUX
+  lignes — `1 · T14-MA-C · T10-BAU-CONFIRM · ZUGEWIESEN` et `2 · T14-MA-B · … · ZUGEWIESEN` —
+  plus `2 · Lager · IM LAGER` : **1+2+2 = 5 = bestand** (invariant MATERIAL). Témoins immobiles :
+  `P-TEST40-Kegel 4 · Lager` et `6 · Alex Nguefack · T12-C · 14.08.2026 · ZUGEWIESEN`.
+
+### AFTER 3 — CE QUE LE SOL RENDU A RÉVÉLÉ : LE CORRECTIF AVAIT CRÉÉ UN DOUBLON
+`✕ Ganze Position stornieren` (boîte du n°261, re-jouée sur le bundle neuf : `FINALTEST Funkgerät ·
+3 Stück · T10-BAU-CONFIRM` · `2× Ausgabe: • 1 · T14-MA-C • 2 · T14-MA-B`, motif obligatoire) rend
+bien le sol — KPI `1 · 1 · 6 · 0`, `ECHTZEIT (29)`, `5 im Lager`, `RÜCKGABEN OFFEN (1)`. **Mais la
+cloche de T14-MA-B passe `12 → 13` et porte DEUX « Material-Rückgabe fällig · 2 ·
+T10-BAU-CONFIRM » identiques.** Cause : un storno de position rend les Übergaben **une par une** ;
+le temps d'un battement la position n'a plus qu'UN porteur, le survivant devient « le premier », et
+mon id `…:ma` réservé au premier porteur s'ajoute à son `…:ma:<id>`. **Un id qui dépend de la
+COMPOSITION DU GROUPE n'est pas déterministe.**
+
+### CORRECTIF 2 — l'id ne dépend que de (position × personne), et l'ancien se RETIRE
+`rueckgabeFaelligBasis(o)` (neuf, une seule autorité pour la clé) ; chaque porteur reçoit
+`…:ma:<maId>`, jamais `…:ma`. L'ancienne notification globale d'avant le n°265 n'a plus d'émetteur
+pour la remplacer : la sentinelle la **retire** (`notificationsRepository.zurueckziehen`, §11.1 —
+« l'émetteur du fait est celui qui la retire, avec l'id déterministe qu'il avait utilisé » ; une
+lecture, écriture seulement s'il retire vraiment).
+
+### AFTER 4 — le verdict d'écran du 2e correctif (`index-B0HKIlEv.js`)
+Même semis rejoué (2 → T14-MA-B, 1 → T14-MA-C, `T10-BAU-CONFIRM`) :
+* **T14-MA-B : exactement UNE relance**, « · **2** · » (badge 13, inchangé : l'ancienne `…:ma`
+  retirée compense la nouvelle « Material übernommen ») ;
+* **T14-MA-C : exactement UNE relance**, « · **1** · » (`6 → 7`) ;
+* **LE CAS QUI AVAIT ÉCHOUÉ, RE-JOUÉ TEL QUEL** : `✕ Ganze Position stornieren` → sol rendu
+  (`1 · 1 · 6 · 0`, `ECHTZEIT (29)`, `5 im Lager`, `RÜCKGABEN OFFEN (1)`, témoins Kegel intacts)
+  **et T14-MA-B garde UNE seule relance, badge 13 inchangé**. Le doublon ne revient pas.
+
+### UNEXPECTED_CHANGES
+Aucun sur les témoins de la campagne : `P-TEST40-Kegel` n'a pas bougé d'une pièce (4 im Lager /
+6 chez Alex Nguefack sur T12-C, `seit 14.08.2026`) à AUCUN des six états.
+**UN CONSTAT NEUF, non corrigé à dessein (unité atomique)** : après le retour du matériel, les
+relances **restent** — T14-MA-B, T14-MA-C et la Disposition (« FINALTEST Funkgerät · 2 ·
+T10-BAU-CONFIRM — Einsatz beendet, Material noch draußen ») portent encore une demande de retour
+alors que `ÜBERFÄLLIG = 0` et que les 5 pièces sont au Lager. C'est la **sortie de la famille**,
+la même forme que le n°234 REVERS, et la doctrine existe déjà (§11.1). Inscrit en `RETEST-QUEUE`,
+`P2` — pas dans ce commit : décider QUAND la relance devient caduque est une décision d'écran.
+
+### VERDICTS TECHNIQUES
+Console **0 erreur** aux deux mesures. Réseau `/rest/v1/` : **195× `200`** (fenêtre du 1er
+correctif) et **253× `200`** (fenêtre du 2e), **zéro 4xx/5xx** — dumps
+`docs/AUTOPILOT/local/n265-reseau.txt` et `n265b-reseau.txt`. Banc `n265` **23/23 à deux étages**,
+rouge-avant **10/19** (1er correctif) puis **4/23** (2e), les deux par MUTATION du producteur —
+jamais par un import manquant. Suite complète **523 fichiers / 8 077 tests verts**, `eslint` 0.

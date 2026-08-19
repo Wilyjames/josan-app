@@ -729,42 +729,17 @@ export function echtzeitUebersicht({ inventar = [], bewegungen = [], weeks = [],
       const angekommen = Math.round((menge - (unterwegsJeBaustelle[bs] || 0)) * 100) / 100;
       if (angekommen <= 0) continue;      // tout est encore en route
       const aufBs = meine.filter((x) => normName(x.baustelle) === normName(bs));
-      // Solde par porteur. DEUX exclusions, toutes deux déjà écrites dans ce
-      // fichier :
-      //  · les Übergaben encore EN ROUTE — elles ont leur propre ligne
-      //    « unterwegs » juste au-dessus (audit G07 : jamais deux fois) ;
-      //  · les remises STORNIERT / FEHLGESCHLAGEN — même garde que
-      //    `fehlgeschlageneKandidaten` (l. 595) et que la boucle « unterwegs »
-      //    (l. 675). MESURÉ EN PRODUCTION le 19.08 : sur `FINALTEST Funkgerät ·
-      //    T12-B`, le Journal porte trois Ausgaben annulées du 18.08 (23:41,
-      //    23:42, 23:58, 23:59) dont les STORNO-RÜCKBUCHUNGEN sont bookées par
-      //    le LAGER — `wer` = l'opérateur, jamais le porteur. Le chantier
-      //    retombe donc juste (elles s'annulent dans `jeBaustelle`), mais le
-      //    solde PERSONNEL, lui, gardait un fantôme pour toujours : Chris Tekoh
-      //    pesait 3 au lieu de 1, absorbait tout le disponible, et la ligne
-      //    redevenait celle du défaut — `3 · Chris Tekoh`. Ce qui a été annulé
-      //    n'est chez personne.
-      const saldo = new Map(); const letzteJe = new Map();
-      for (const b of aufBs) {
-        if (unterwegs.has(b) || b.storniert || b.fehlgeschlagen) continue;
-        const wer = clean(b.typ === "rueckgabe" ? b.wer : b.empfaenger);
-        if (!wer) continue;
-        const k = wer.toLowerCase();
-        saldo.set(k, (saldo.get(k) || 0) + (b.typ === "rueckgabe" ? -1 : 1) * (mengeZahl(b.menge) || 0));
-        // `meine` est trié du plus récent au plus ancien : le premier vu est le dernier servi.
-        if (b.typ === "ausgabe" && !letzteJe.has(k)) letzteJe.set(k, b);
-      }
-      const traeger = [...letzteJe.keys()].filter((k) => (saldo.get(k) || 0) > 0)
-        .sort((x, y) => String(letzteJe.get(y).ts || "").localeCompare(String(letzteJe.get(x).ts || "")));
-      let rest = angekommen;
-      for (const k of traeger) {
-        if (rest <= 0) break;
-        const b = letzteJe.get(k);
-        const teil = Math.round(Math.min(saldo.get(k), rest) * 100) / 100;
-        if (teil <= 0) continue;
-        rest = Math.round((rest - teil) * 100) / 100;
-        const bei = clean(b.empfaenger);
-        rows.push({ material: a.name, menge: teil, standort: bei || bs,
+      // Le solde par porteur est une RÈGLE DU MODULE, plus un calcul local :
+      // `traegerAnteile` (n°265). Elle exclut ce qui est encore EN ROUTE (ces
+      // Übergaben ont leur propre ligne « unterwegs » juste au-dessus — audit
+      // G07, jamais deux fois) ainsi que les remises STORNIERT/FEHLGESCHLAGEN.
+      // La notification « Rückgabe fällig » lit désormais la MÊME règle.
+      const { anteile, rest } = traegerAnteile(bewegungen, { artikelId: a.id, baustelle: bs,
+        menge: angekommen }, (b) => unterwegs.has(b));
+      for (const t of anteile) {
+        const b = t.bewegung;
+        const bei = t.name;
+        rows.push({ material: a.name, menge: t.menge, standort: bei || bs,
           baustelle: bs, empfaenger: bei || "—",
           letzteBewegung: bewegungLabel(b), datum: b.ts || null,
           // Mission Bloc 18 : chez un Mitarbeiter = ZUGEWIESEN ;
@@ -993,6 +968,64 @@ export function stornoReichweite(bewegungen, position) {
     rest -= Math.max(0, Number(b.menge) || 0);
   }
   return { menge, ausgaben, kandidaten };
+}
+
+// ------------------------------------------------------------------
+//  n°265 — QUI PORTE QUOI, SOUS UNE SEULE AUTORITÉ.
+//
+//  Le n°264 a dédoublé la ligne de l'aperçu par porteur ; sa règle de
+//  répartition vivait à l'intérieur de `echtzeitUebersicht`. La notification
+//  « Rückgabe fällig », elle, n'avait pas accès à cette vérité et repartait de
+//  `letzterEmpfaenger` — UN seul nom, celui du dernier servi, avec la quantité
+//  de TOUTE la position. Mesuré en production le 19.08 : T14-MA-B portait 2
+//  pièces sur 3 et n'a reçu AUCUNE demande de retour ; T14-MA-C, qui en portait
+//  1, s'est vu réclamer 3 — dans la même cloche que son « Material übernommen ·
+//  1 Stück ». Deux calculs pour le même fait métier : la règle sort donc ici,
+//  et les DEUX lecteurs la lisent (DATA-LINEAGE, autorité unique).
+//
+//  `menge` est le plafond à répartir — ce qui est réellement dû à cet instant :
+//  `angekommen` pour l'aperçu (ce qui est arrivé), `fällig` pour la relance (ce
+//  qui n'est pas déjà en Prüfung). `istAusgeschlossen` retire les Übergaben qui
+//  ont déjà leur propre ligne ailleurs (« unterwegs », audit G07).
+//
+//  Deux exclusions valent partout, et sont écrites trois fois dans ce fichier
+//  (`fehlgeschlageneKandidaten` l. 595, boucle « unterwegs », `stornoReichweite`) :
+//  ce qui est STORNIERT ou FEHLGESCHLAGEN n'est chez personne — les
+//  Rückbuchungen correspondantes sont bookées par le LAGER (`wer` = l'opérateur,
+//  jamais le porteur), donc le solde du chantier retombe juste pendant que le
+//  solde PERSONNEL garderait un fantôme.
+//
+//  On sert les porteurs les PLUS RÉCEMMENT servis d'abord : ce sont eux qui ont
+//  déposé ce qui est dehors maintenant. `rest` = ce qu'aucun porteur ne réclame.
+// ------------------------------------------------------------------
+export function traegerAnteile(bewegungen, { artikelId, baustelle, menge } = {},
+  istAusgeschlossen = () => false) {
+  const aufBs = [...(bewegungen || [])]
+    .filter((x) => x && x.artikelId === artikelId && normName(x.baustelle) === normName(baustelle))
+    .sort((x, y) => String(y.ts || "").localeCompare(String(x.ts || "")));
+  const saldo = new Map(); const letzteJe = new Map();
+  for (const b of aufBs) {
+    if (b.storniert || b.fehlgeschlagen || istAusgeschlossen(b)) continue;
+    const wer = clean(b.typ === "rueckgabe" ? b.wer : b.empfaenger);
+    if (!wer) continue;
+    const k = wer.toLowerCase();
+    saldo.set(k, (saldo.get(k) || 0) + (b.typ === "rueckgabe" ? -1 : 1) * (mengeZahl(b.menge) || 0));
+    // `aufBs` est trié du plus récent au plus ancien : le premier vu est le dernier servi.
+    if (b.typ === "ausgabe" && !letzteJe.has(k)) letzteJe.set(k, b);
+  }
+  const traeger = [...letzteJe.keys()].filter((k) => (saldo.get(k) || 0) > 0)
+    .sort((x, y) => String(letzteJe.get(y).ts || "").localeCompare(String(letzteJe.get(x).ts || "")));
+  const anteile = [];
+  let rest = Math.round((Number(menge) || 0) * 100) / 100;
+  for (const k of traeger) {
+    if (rest <= 0) break;
+    const b = letzteJe.get(k);
+    const teil = Math.round(Math.min(saldo.get(k), rest) * 100) / 100;
+    if (teil <= 0) continue;
+    rest = Math.round((rest - teil) * 100) / 100;
+    anteile.push({ name: clean(b.empfaenger), menge: teil, bewegung: b });
+  }
+  return { anteile, rest };
 }
 
 // ---------- Qui a eu le matériel en dernier (pour ouvrir une conversation) ----------
