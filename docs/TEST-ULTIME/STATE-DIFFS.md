@@ -2269,3 +2269,107 @@ Console et réseau de la fenêtre AFTER, relevés le 19.08 04:37 sur la fenêtre
 la 3ᵉ cloche : **console niveau `error` = 0** (1 message en tout, ni erreur ni
 avertissement) ; **réseau = 772 requêtes REST/Supabase, toutes `[200]`**, zéro
 4xx et zéro 5xx sur `/rest/v1/`.
+
+---
+
+# § SENTINELLE ① `KraftstoffWaechter` — LA SORTIE DU TANKBELEG (19.08, 04:57 → 05:06)
+
+Unité : RETEST `P1`, file ligne 93 (balayage de famille du `n°266` : quatre
+Wächter portaient le même motif « elle sait entrer, pas sortir » ; une seule
+avait été mesurée). **Aucun code touché ce tick** — mesure seule sur le chunk
+déployé `index-BnEeSyBk.js`, relu au `script[src]` AVANT le premier geste.
+
+## POURQUOI UN SEMIS
+
+Le fait à juger n'existait plus. `state:fuelreq` ne portait qu'**une** Anfrage
+« Beleg fehlt » (`3bc1df9c`, 6,98 €), et elle est sous `Belegverlust` depuis le
+18.08 08:22 : `belegFehlt()` répond `false`, la chasse est close **par la
+règle** (§4.3) — pas par un défaut. Sans fait, pas d'unité. Semis `P-N266K`
+(cf. TEST-DATA), écrit par le pont de la page `window.storage.set` — jamais par
+un `import('/src/…')` console, qui fabriquerait une seconde instance.
+
+## BEFORE (sol, 19.08 04:56)
+
+    Leitstand ▸ Belege & Konten   FREIGEGEBEN — BELEG FEHLT (1) · BELEG ERHALTEN — PRÜFUNG (1) · ABGESCHLOSSEN (0)
+    Anfragen ▸ en-tête           6,98 € bisher diesen Monat · 11,39 € hochgerechnet
+    Konten (4)                   daniel-hebinger −28,48 € · 22zxqsj −0,59 € · T14-MA-B 0,00 € · T4-MA-STORNO 0,00 €
+    Cloche T4-MA-STORNO          aria-label="Benachrichtigungen (37)" · ZU ERLEDIGEN 35 · 0 ligne « Tankbeleg »
+    state:notifv2                v764 · 354 entrées · 0 id `ks-beleg-mahnung:` · 0 id `beleg-fehlt:`
+    state:fuelreq                v67 · 4 anfragen / 5 transaktionen / 5 belege
+
+## ACTION
+
+1. semis `P-N266K-ANFRAGE-1/-TX-1/-BELEG-1` (5,00 €, transaktion datée du
+   14.08 02:57Z = **5 jours**), puis rechargement complet ;
+2. semis `P-N266K-ANFRAGE-2/…-BELEG-2` (4,00 €, même âge) — **contre-épreuve** :
+   même préfixe, même typ, elle doit SURVIVRE ;
+3. dépôt du justificatif **par le chemin de l'app**, côté Mitarbeiter :
+   `Öffnen` de la notification (son `ziel {tab:"antr", bereich:"kraftstoff"}`
+   ouvre `⛽ Meine Anfragen`) → `📷 Beleg oder PDF hinzufügen`
+   (`P-N266K-tankbeleg.pdf`, OCR lu **5,00 €**) → `Betrag 5.00` → Baustelle
+   `T12-A` (déjà cochée) → `Beleg senden` ;
+4. rechargement complet (le shell Dispo remonte la sentinelle) ;
+5. second rechargement complet — épreuve de NO-REENTRY ;
+6. purge du semis, puis re-mesure du sol.
+
+## AFTER — CE QUI DEVAIT CHANGER
+
+    Sentinelle → ENTRÉE (après 1 et 2)
+      Leitstand                  FREIGEGEBEN — BELEG FEHLT (1) → (3), les 2 semis portant « 🧾 BELEG FEHLT SEIT 5 TAGEN »
+      bandeau                    « 🚨 2 Tankbeleg(e) FEHLEN — Geld ist ausgezahlt: T4-MA-STORNO, T4-MA-STORNO »
+      Cloche T4-MA-STORNO        37 → 39 · INFOS = 2× « Tankbeleg fehlt noch — Bitte lade den Beleg deiner
+                                 letzten Tankfüllung hoch. (5 Tage offen) »   (priorité `normal` → INFOS, pas ZU ERLEDIGEN)
+      state:notifv2              v764 → v768 · ids `ks-beleg-mahnung:P-N266K-BELEG-1:3` et `…-BELEG-2:3`, typ `tankbeleg_mahnung`
+
+    Sentinelle → SORTIE (après 3 et 4)
+      Cloche T4-MA-STORNO        INFOS = 1× « Tankbeleg fehlt noch » · badge 37
+      survivante                 `ks-beleg-mahnung:P-N266K-BELEG-2:3` — LE MÉNAGE RETIRE L'OBSOLÈTE, IL NE BALAIE PAS LA FAMILLE
+      Leitstand                  FREIGEGEBEN — BELEG FEHLT (3) → (2) · BELEG ERHALTEN — PRÜFUNG (1) → (2)
+
+    ARITHMÉTIQUE DE LA CLOCHE, RÉCONCILIÉE (et pas arrondie)
+      37 (sol) + 2 (mahnungen) − 1 (lue) − 1 (retirée, non lue) = 37.
+      `state:notifstatus` v87 porte `ks-beleg-mahnung:P-N266K-BELEG-2:3 → {g:"…T02:59:45Z"}` :
+      le `Öffnen` que j'ai cliqué appartenait au semis 2, pas au 1. C'est bien
+      UNE notification qui a été retirée, pas deux.
+
+## AFTER — CE QUI NE DEVAIT PAS CHANGER (et n'a pas changé)
+
+    MONEY   MEIN KRAFTSTOFF-KONTO (côté MA)    0,00 € avant → 0,00 € après
+            Konten du Leitstand (4)            −28,48 · −0,59 · 0,00 · 0,00 — identiques au centime
+            Beleg déposé                       belegBetrag 5,00 = betragGesendet 5,00 · `verbuchtDifferenz: 0`
+            notification de différence         AUCUNE (`tankbeleg_differenz` : les 2 en base sont celles de `22zxqsj`, −0,12 € et −0,17 €, antérieures)
+    STATUS  la sœur `…BELEG-2:3`               présente avant ET après — aucune transition muette sur un objet non concerné
+    NO-REENTRY  2ᵉ chargement complet          `state:notifv2` toujours **v768**, 356 entrées, 1 seul `ks-beleg-mahnung:` — le ménage
+                                               n'écrit RIEN quand il n'y a rien d'obsolète (pas même une version)
+
+## CHANGEMENT INATTENDU — ET IL EST RÉEL
+
+    Anfragen ▸ « bisher diesen Monat »   15,98 € → 10,98 € quand le Beleg de 5,00 € arrive.
+
+L'argent est sorti, le justificatif le confirme, et le total du mois **baisse
+de 5,00 €**. Cause lue dans le code : `LeitstandAnfragen.jsx` l. 256 ne compte
+que `status === "angenommen"` ; `beleg_erhalten` quitte la population, et
+`kraftstoffPrognose` extrapole le mois sur ce reste. Antérieur au `n°266`, donc
+**pas une régression** — et **pas un euro perdu en base** : c'est la lecture qui
+est fausse, pas l'écriture. Consigné en file `P1` (famille (ii)), non traité
+ici : une unité atomique, un défaut.
+
+## NETTOYAGE ET RE-MESURE DU SOL (05:05)
+
+    state:fuelreq   v70 → v71 · retour à 4 anfragen / 5 transaktionen / 5 belege
+    state:notifv2   v768 → v770 · retour à **354** entrées (mahnung de la sœur + avis `tankbeleg_eingereicht` du semis retirés)
+    state:notifstatus v87 → v88 · entrée `P-N266K` purgée
+    file:6owuwvx    vidé · retiré de `state:fileindex` (22 → 21) — la ligne KV subsiste en coquille : `window.storage` n'efface pas une clé
+    ÉCRAN           6,98 € bisher diesen Monat · 11,39 € hochgerechnet · plus de bandeau 🚨
+                    FREIGEGEBEN — BELEG FEHLT (1) · BELEG ERHALTEN — PRÜFUNG (1) · ABGESCHLOSSEN (0)
+                    Konten (4) identiques · cloche T4-MA-STORNO **37** · 0 ligne « Tankbeleg »
+
+## VERDICTS TECHNIQUES
+
+Aucun code touché : ni lint, ni banc, ni build, ni déploiement — la mesure seule.
+Console niveau `error` : **0**, aux deux relevés (après la sortie, puis après le
+nettoyage). Réseau de la fenêtre finale : **448 requêtes `/rest/v1`, toutes
+`[200]`** — zéro 4xx, zéro 5xx. Artefact d'outil consigné : le clic de la barre
+latérale reste intercepté par l'en-tête sticky (`.side-grp-h`) → activation **au
+clavier** sur le vrai contrôle, comme au tick précédent. Ce n'est pas un défaut
+d'application.

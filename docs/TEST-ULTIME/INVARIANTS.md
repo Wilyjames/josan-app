@@ -618,3 +618,35 @@ pas en messages perdus — une relance encore due reste (⑫ : la position Kegel
 survit au retour du Funkgerät), une notification d une AUTRE famille reste (⑭),
 et une notification de la MÊME famille écrite par un autre chemin (id non
 déterministe) reste aussi (⑦).
+
+---
+
+## MONEY · STATUS — sentinelle ① `KraftstoffWaechter` (19.08, `index-BnEeSyBk.js`)
+
+**MONEY — TENU, et prouvé par un différentiel, pas par une capture unique.** Le
+justificatif d'une avance de **5,00 €** est déposé par le chemin de l'app avec
+le montant EXACT du versement. Rien ne bouge : `MEIN KRAFTSTOFF-KONTO` du
+Mitarbeiter reste `0,00 €` avant comme après ; les quatre comptes carburant du
+Leitstand sont identiques au centime (`daniel-hebinger −28,48 €` ·
+`22zxqsj −0,59 €` · `T14-MA-B 0,00 €` · `T4-MA-STORNO 0,00 €`) ; l'enregistrement
+porte `verbuchtDifferenz: 0` ; **aucune** notification `tankbeleg_differenz`
+n'est émise (les deux en base appartiennent à `22zxqsj`, −0,12 € et −0,17 €, et
+sont antérieures). Un euro justifié à son montant exact ne crée ni dette ni
+crédit — c'est bien ce que fait l'application.
+
+**MONEY — UNE OMBRE, NOMMÉE : la totalisation du mois, elle, oublie l'euro
+versé.** `bisher diesen Monat` passe de `15,98 €` à `10,98 €` au moment où le
+Beleg arrive, parce que `LeitstandAnfragen.jsx` l. 256 ne compte que les
+Anfragen restées `angenommen`. Aucun euro n'est perdu **en base** — l'écriture
+est intacte, c'est la lecture qui rétrécit sa population — mais la surface qui
+annonce la dépense du mois (et l'`hochgerechnet` qui s'en déduit) sous-estime
+d'autant. **Tant que la ligne `P1` de la file est ouverte, MONEY est prouvé pour
+le mouvement, pas pour le TOTAL du mois carburant.**
+
+**STATUS — TENU pour la famille des relances carburant.** Le justificatif arrivé
+fait tomber `ks-beleg-mahnung:P-N266K-BELEG-1:3` et **rien d'autre** : la sœur
+`…-BELEG-2:3`, même préfixe et même typ, survit à la même passe de ménage
+(`INFOS` `2× → 1×`, cloche `39 → 37`). Le même objet n'est donc jamais « rentré
+ici et encore réclamé là ». Et le second passage complet ne retire ni n'ajoute
+rien — `state:notifv2` reste à la version **768** : le ménage n'écrit pas quand
+il n'y a rien d'obsolète.

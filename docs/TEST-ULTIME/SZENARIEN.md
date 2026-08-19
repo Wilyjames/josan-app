@@ -17735,3 +17735,111 @@ fausse tâche : le défaut ne tient pas au caractère P-*. Les deux avis sont
 Storno de sa propre Ausgabe ». **Non nommé `n°267` tant qu'il n'est pas
 tranché et corrigé** — la file d'abord, comme la ligne 91 l'a été pour le
 `n°266`.
+
+---
+
+# ⑨ RETEST `P1` (l. 93) — SENTINELLE ① `KraftstoffWaechter` : LA SORTIE DU TANKBELEG
+
+19.08, 04:57 → 05:06. Chunk `index-BnEeSyBk.js`, relu au `script[src]` **avant
+le premier geste** — même sol que le déploiement du `n°266`. Profil
+**Administrator**, plus la MITARBEITER-ANSICHT de `T4-MA-STORNO` (`74mhuf0`).
+**Aucun code touché** : mesure seule.
+
+## LE FAIT MANQUAIT — ET LE DIRE EST LA MOITIÉ DU TRAVAIL
+
+Le balayage de famille du `n°266` avait trouvé le même motif structurel — « elle
+sait entrer, pas sortir » — dans **quatre** Wächter, et corrigé les quatre d'un
+même geste (`raeumeAuf`). Une seule avait rencontré l'écran. Pour jouer la
+première des trois autres, il fallait une Anfrage dont le Beleg manque depuis au
+moins trois jours. **Il n'y en avait plus.** La seule candidate en production
+(`3bc1df9c`, 6,98 €, versée le 14.08) porte un `Belegverlust` enregistré le
+18.08 à 08:22 : `belegFehlt()` répond `false`, la relance est éteinte **par la
+règle §4.3** — « Keine Erinnerung mehr » — et c'est exact. Aucun autre justificatif
+n'était en retard.
+
+Une règle sans fait à juger ne se prouve pas. D'où le **semis `P-N266K`** : deux
+Anfragen `angenommen` sur `T4-MA-STORNO`, transaktions datées de cinq jours,
+Belege `fehlt`, **5,00 €** et **4,00 €**. La seconde existe pour une raison
+précise — c'est la **contre-épreuve** : même préfixe `ks-beleg-mahnung:`, même
+typ `tankbeleg_mahnung`, elle doit survivre au ménage déclenché par la première.
+Un ménage qui balaie sa propre famille serait un défaut pire que celui qu'il
+corrige. (Écriture par `window.storage.set`, le pont de la page — jamais par un
+`import('/src/…')` console, qui ouvrirait une seconde instance.)
+
+## L'ENTRÉE, AUX DEUX BOUTS
+
+**Amont, Leitstand ▸ Belege & Konten** : `FREIGEGEBEN — BELEG FEHLT (1)` devient
+**(3)**, les deux cartes du semis portant `🧾 BELEG FEHLT SEIT 5 TAGEN` — la
+règle a bien lu l'âge — et l'en-tête lève son bandeau
+`🚨 2 Tankbeleg(e) FEHLEN — Geld ist ausgezahlt: T4-MA-STORNO, T4-MA-STORNO`.
+La carte sous `Belegverlust`, elle, reste sans puce : la chasse close le reste.
+
+**Aval, la cloche du Mitarbeiter** : `aria-label="Benachrichtigungen (37)"` →
+**39**, et la section `INFOS` porte **2×**
+« Tankbeleg fehlt noch — Bitte lade den Beleg deiner letzten Tankfüllung hoch.
+**(5 Tage offen)** ». `ZU ERLEDIGEN` ne bouge pas (35) : l'étage 3 jours est de
+priorité `normal`, il va aux INFOS. C'est cohérent, et ça se lit.
+
+## LA SORTIE, PAR LE CHEMIN DE L'APP
+
+`Öffnen` sur la notification — son `ziel {tab:"antr", bereich:"kraftstoff"}`
+ouvre bien `⛽ Meine Anfragen` (la cible n'est pas morte) → `📷 Beleg oder PDF
+hinzufügen` (`P-N266K-tankbeleg.pdf`, l'OCR lit `🔍 Erkannt: 5,00 €`) →
+`Betrag 5.00` → Baustelle `T12-A` déjà cochée → `Beleg senden`. Rechargement
+complet, le shell Dispo remonte la sentinelle.
+
+**`INFOS` = 1× « Tankbeleg fehlt noch ». Cloche 37. Et la survivante est la
+sœur** — `ks-beleg-mahnung:P-N266K-BELEG-2:3`, même préfixe, même typ, toujours
+dans le `soll`. Le ménage retire l'obsolète ; **il ne balaie pas la famille**.
+Amont d'accord : `FREIGEGEBEN — BELEG FEHLT (3) → (2)`, `BELEG ERHALTEN —
+PRÜFUNG (1) → (2)`.
+
+## L'ARITHMÉTIQUE DE LA CLOCHE, RÉCONCILIÉE PLUTÔT QU'ARRONDIE
+
+39 puis 37, alors qu'une seule notification est partie : le compte ne tombait
+pas juste au premier regard. `state:notifstatus` tranche —
+`ks-beleg-mahnung:P-N266K-BELEG-2:3 → {g:"2026-08-19T02:59:45Z"}` : le `Öffnen`
+que j'avais cliqué appartenait au **semis 2**, pas au 1. Donc 37 + 2 − 1 (lue)
+− 1 (retirée, non lue) = **37**. Une notification retirée, pas deux. Le badge
+compte les non-lues : lire n'est pas retirer, et il ne faut pas confondre les
+deux quand on mesure une disparition.
+
+## CE QUI NE DEVAIT PAS BOUGER
+
+`MEIN KRAFTSTOFF-KONTO` du Mitarbeiter : `0,00 €` avant, `0,00 €` après. Les
+quatre comptes du Leitstand identiques au centime. `verbuchtDifferenz: 0` sur
+l'enregistrement, et **aucune** notification `tankbeleg_differenz` émise — le
+montant justifié égale le montant versé, l'application n'invente ni dette ni
+crédit. **NO-REENTRY** : un second chargement complet ne retire ni n'ajoute
+rien — `state:notifv2` reste à la version **768**. Le ménage n'écrit même pas
+une version quand il n'y a rien d'obsolète.
+
+## LE CHANGEMENT INATTENDU — ET IL EST RÉEL
+
+`bisher diesen Monat` : **15,98 € → 10,98 €** à l'arrivée du justificatif de
+5,00 €. L'argent est sorti, le Beleg le confirme, et le total du mois **baisse
+du montant justifié**. `LeitstandAnfragen.jsx` l. 256 ne compte que les Anfragen
+restées `angenommen` : `beleg_erhalten` quitte la population, et
+`kraftstoffPrognose` extrapole le mois sur ce reste. Famille (ii) — une valeur
+que personne ne relit au bon endroit. **Antérieur au `n°266`, donc pas une
+régression**, et **pas un euro perdu en base** : l'écriture est intacte, c'est
+la lecture qui rétrécit. Consigné en file `P1`. Non traité ici : une unité
+atomique, un défaut.
+
+## NETTOYAGE, PUIS RE-MESURE DU SOL
+
+Semis effacé (`state:fuelreq` v70 → **v71**, retour à 4/5/5 ; `state:notifv2`
+v768 → **v770**, retour aux **354** entrées de départ ; `state:notifstatus`
+purgé ; blob `file:6owuwvx` vidé et retiré de `state:fileindex`, 22 → 21 — la
+ligne KV subsiste en coquille, `window.storage` n'efface pas une clé). Puis
+l'écran, à nouveau : `6,98 € bisher diesen Monat`, `11,39 € hochgerechnet`, plus
+de bandeau 🚨, `FREIGEGEBEN — BELEG FEHLT (1)`, `BELEG ERHALTEN (1)`,
+`ABGESCHLOSSEN (0)`, les quatre comptes identiques, cloche de `T4-MA-STORNO`
+revenue à **37** avec **zéro** ligne `Tankbeleg`. Le sol est rendu.
+
+**Console `error` : 0** aux deux relevés. **Réseau : 448 requêtes `/rest/v1`,
+toutes `[200]`** — zéro 4xx, zéro 5xx. Artefact d'outil, consigné et non compté
+comme défaut : le clic de barre latérale reste intercepté par l'en-tête sticky
+(`.side-grp-h`) → activation au clavier sur le vrai contrôle.
+
+**Restent ouvertes : ② `FuhrparkWaechter` et ③ `AbwesenheitWaechter`.**
