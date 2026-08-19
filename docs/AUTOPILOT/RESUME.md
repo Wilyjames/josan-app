@@ -9,7 +9,7 @@ STATUS=✅ **TICK_CLOSED — la SORTIE du `KraftstoffWaechter` est prouvée à l
   ⑥ **Badge réconcilié, pas arrondi** : le `Öffnen` cliqué appartenait au semis **2** (`notifstatus` le prouve) → 37+2−1(lue)−1(retirée)=37. ⑦ **Console `error` 0 · réseau 448 requêtes `/rest/v1` toutes `[200]`.** ⑧ Clic de barre latérale intercepté par l'en-tête sticky → activation **au clavier** : artefact d'outil, pas défaut d'application.
 LAST_CLOSED=**RETEST `P1` l.93 — sentinelle ① `KraftstoffWaechter`** · registres : SZENARIEN ⑨, STATE-DIFFS (§ sentinelle ①), PASS-REGISTRY (`PASS-JOUE`/`FRESH`), EVENT-EFFECT (arête complète + réserve du déclencheur), IMPACT-GRAPH, INVARIANTS (MONEY tenu pour le mouvement, **pas** pour le total du mois ; STATUS tenu), TEST-DATA (`P-N266K` — **EFFACÉ**)
 NEXT_DEFECT=**n267** · **aucun code touché ce tick** (mesure seule : ni lint, ni banc, ni déploiement)
-LAST_COMMIT=`a3f0575` → commit de ce tick · LAST_BUILD=**`index-BnEeSyBk.js`** (inchangé, rien de déployé)
+LAST_COMMIT=`f780f39` (poussé) · LAST_BUILD=**`index-BnEeSyBk.js`** (inchangé, rien de déployé)
   · AUTH_STATE=**authentifié** (serveur Playwright relancé, session retrouvée sur disque, AUCUN re-login ; Administrator)
 OPEN_RESERVES=inchangées : 2ᵉ écran Bertan/Chris · `materialOffen` l. 3238 · `P0` paie hors Lohn ·
   `state:lohnabschluss` · écriture d'un rôle · TEST 8·10·11·12·15·16·23·24·46·56③·57·58 ·
