@@ -886,3 +886,48 @@ Wochenplan) écrit le même canal **sans** audit — c'est la porte de l'IMPORT
 la Statistik, le LN (`rechnungAbgleich`, `bilanz`, compteur `OHNE RE`), le
 Postfach (chip 🧾 + section RECHNUNG), le drapeau `days[d].re` (via `reSync` /
 `zeitraumZuordnen`), et — depuis ce tick — le **Verlauf**. Sept familles.
+
+---
+
+## `n°274` — L'ARÊTE QUI MANQUAIT : `rechnr` écrit à la main → conflit inter-chantiers
+
+Le tick précédent (`n°273`) avait établi le **canal** : `week.blocks[bi].rechnr`
+est le champ que les trois portes écrivent et que `geld.js#rnOf` lit en règle ①.
+Ce tick ajoute le **nœud de contrôle** qui manquait au bout de ce canal.
+
+**NŒUDS NEUFS** (`lib/geld.js`) :
+· `kaestenJeRechnungsNr(data)` — `nr → [{wi,bi,key,titel,tag}]`, la carte des
+  Kästen portant explicitement une Nr ;
+· `doppelteZuordnung(data, rechnreg)` — `nr → {nr, baustellen, kaesten}`, la
+  même facture sur plusieurs **noms de chantier** distincts, hors Sammelrechnung ;
+· `doppeltMitFuer(doppelt, nr, titel)` — les **autres** chantiers, nommés ;
+· `istSammelZeile` — **déplacée ici** depuis `modules/ln/rechnung.js`, qui la
+  ré-exporte : une seule définition pour deux consommateurs.
+
+**ARÊTES NEUVES** :
+`plan (blocks[].rechnr)` → `kaestenJeRechnungsNr` → `doppelteZuordnung`
+  → `buildGeld.doppelt` → **carte *Kosten & Erlöse*** (`legacy/App.jsx`)
+  → `rechnungAbgleich(week, rechnreg, zuordnung, data)` → `eintrag.doppeltMit`
+    + `bilanz.doppelt` → **ligne `ZUGEORDNET`** (`RechnungAbgleich.jsx`)
+  → **bloc `RECHNUNG`** (`BaustellenPostfach.jsx`)
+`rechnreg.rows[].anr` → `istSammelZeile` → dispense du conflit (les deux
+  consommateurs : `doppelteZuordnung` **et** `rechnungAbgleich#istMultiChantier`).
+
+**ARÊTE DE PORTÉE, ET ELLE EST NOUVELLE** : `rechnungAbgleich` ne voyait
+jusqu'ici que **sa** semaine. Le 4ᵉ argument `data` (fourni par
+`modules/ln/hooks.js`) lui donne accès à **toutes** les semaines chargées — deux
+personnes qui affectent la même facture ne travaillent pas forcément la même
+semaine. Sans `data`, la fonction reste rétro-compatible et **n'invente rien**
+(`doppeltMit = []`, `bilanz.doppelt = 0`) : prouvé au banc ⑨.
+
+**CE QUE TOUCHE DÉSORMAIS UNE MODIFICATION DE `blocks[bi].rechnr`** : les quatre
+écrans de la Statistik, le LN (`rechnungAbgleich`, `bilanz` — **`doppelt`
+compris**, compteur `OHNE RE`), le Postfach (chip 🧾 + section RECHNUNG), le
+drapeau `days[d].re`, le **Verlauf** (`n°273`) et — depuis ce tick — le **chip de
+double affectation sur trois surfaces**. Huit familles.
+
+**PREUVES `P1` À REVALIDER SI CE NŒUD CHANGE** : RETEST `P0` l.7 (`n°273`, même
+canal), TEST 17 / TEST 48 (les deux chantiers témoins), et toute preuve citant
+`ERLÖS DER PERIODE` ou `ZUGEORDNET (n)`. **Aucune n'est invalidée par ce tick** :
+l'argent est identique au cent avant/après, mesuré à l'écran, et la classe métier
+`zugeordnet` est inchangée — le correctif n'ajoute qu'une trace visible.

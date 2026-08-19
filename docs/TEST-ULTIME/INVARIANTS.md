@@ -853,3 +853,40 @@ Postfach « Noch keine Rechnung zugeordnet. », sidecar nettoyé. **Aucun objet
 ⚠ Trace laissée **à dessein** : les six lignes ajoutées au Verlauf
 (11:01:31 · 11:02:25 · 11:06:44 · 11:25:10 · 11:26:22 · 11:27:09) sont un
 **journal d'audit** — on ne les efface pas, c'est tout leur sens.
+
+---
+
+## `n°274` — MONEY / SINGLE_SOURCE / IDENTITY : la même facture sur deux chantiers
+
+**MONEY — aucun euro perdu, inventé ni compté deux fois.** Le partage lui-même
+était juste : `225,20 + 112,60 = 337,80 €`, exactement la facture, vérifié à
+l'écran **avant et après** le correctif (`ERLÖS DER PERIODE 337,80 €` dans les
+deux états) et en assertion au banc (`somme = 337,80`, et **explicitement pas**
+`675,60`). Le défaut n'était pas arithmétique : **c'était l'affichage** — le LN
+montrait `338 €` sur *chacune* des deux lignes, soit **676 € annoncés pour 338 €
+encaissés**, et les deux cartes de la Statistik proclamaient chacune
+`im Register: 337,80 € eingegangen` en n'en recevant qu'une fraction. Un invariant
+peut donc tenir dans les données et **être rompu à l'écran** : c'est là que les
+décisions se prennent.
+
+**SINGLE_SOURCE — une autorité, et une seule, pour deux questions voisines.**
+`istSammelZeile` existait dans `modules/ln/rechnung.js` ; la détection de la
+double affectation en avait besoin dans `lib/geld.js`. Elle **déménage** vers la
+couche basse et le module LN la **ré-exporte** — deux écritures de la même règle
+finissent par diverger (leçon `n°267`, écrite en assertion : `toBe`, pas
+`toEqual`). Même logique pour le conflit : `doppelteZuordnung` est calculée **une
+fois**, dans `lib/geld.js`, et les **trois** écrans du Wortlaut la lisent.
+
+**IDENTITY — la maille du chantier est le NOM, pas le Kasten.** Le discriminant
+retenu compare des noms de chantier distincts : un même chantier étalé sur deux
+semaines porte deux Kästen avec la même facture, et c'est **normal** — le prorata
+y est même le bon calcul. C'est aussi la maille de `Rentabilität je Baustelle`,
+qui groupe par nom : l'invariant d'identité et l'écran disent la même chose.
+
+**CE QUI RESTE VRAI ET N'A PAS BOUGÉ** : la classe métier reste `zugeordnet`, le
+partage pro-rata subsiste, `0 MIT ERLÖS · 2 NOCH OHNE ERLÖS · 0,00 €` au sol.
+**Aucun objet `P-*` créé**, aucun euro déplacé — les **8 écritures** du tick sont
+les deux gestes de retrait (`state:rechnungzuordnung` v26→v27,
+`plan:week:17.08-23.08.26` v138→v139, `state:eventlog_archiv` v122→v123,
+`state:eventlog` v709→v710), c'est-à-dire l'audit du `n°273` qui fonctionne
+toujours sur le bundle neuf.

@@ -23,6 +23,7 @@ import { maByName } from "../../../lib/lohn.js";
 import { getFile, prepFile, saveFile } from "../../../lib/files.js";
 import { sGet } from "../../../lib/storage.js";
 import { herkunftFuerRechnung } from "../../../lib/herkunft.js";
+import { doppelteZuordnung, doppeltMitFuer } from "../../../lib/geld.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import ContactActions from "../../../components/ContactActions.jsx";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
@@ -527,6 +528,10 @@ export default function BaustellenPostfach(props) {
     () => (kasten ? (reZuordnungQ.data || {})[`${kasten.weekTag}|${kasten.bi}`] : null) || null,
     [reZuordnungQ.data, kasten]);
   const reHerkunftFuer = (nr) => herkunftFuerRechnung(reZuRec, nr);
+  // n°274 : la même facture posée sur un AUTRE chantier. Le Postfach affiche la
+  // facture ENTIÈRE ; sans ce chip, rien ne dit qu'un second chantier la porte.
+  const doppelt = useMemo(() => doppelteZuordnung(data, rechnreg), [data, rechnreg]);
+  const doppeltMitFuerNr = (nr) => doppeltMitFuer(doppelt, nr, kasten && kasten.title);
 
   // Rechnung : n° du Kasten + lignes du Registre correspondantes (par Nr ou A-Nr).
   const rechnungen = useMemo(() => {
@@ -711,6 +716,7 @@ export default function BaustellenPostfach(props) {
           {rechnungen.length
             ? rechnungen.map((r, i) => {
                 const hk = reHerkunftFuer(r.nr);
+                const dmit = doppeltMitFuerNr(r.nr);
                 return (
                 <div key={r.nr || i} className="drow">
                   <span className="b w150">🧾 {r.nr || "—"}</span>
@@ -720,6 +726,7 @@ export default function BaustellenPostfach(props) {
                   {r.status && <span className="wchip blue">{r.status}</span>}
                   {hk.text && <span className="fns">· {hk.text}</span>}
                   {hk.fremd && <span className="wchip amber">⚠ {tt("Protokoll nennt eine andere Rechnung")}: {hk.fremd}</span>}
+                  {dmit.length > 0 && <span className="wchip red">⚠ {tt("Dieselbe Rechnung liegt auch auf:")} {dmit.join(", ")} — {tt("Betrag wird pro-rata geteilt")}</span>}
                 </div>);})
             : <div className="fns">{kasten.rechnr
                 ? tt("Rechnungs-Nr. am Kasten hinterlegt — keine Registerzeile gefunden.")

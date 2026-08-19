@@ -18,6 +18,65 @@ export const nrmBst=(s)=>String(s==null?"":s).trim().toLowerCase().replace(/\s+/
 // Une facture peut porter PLUSIEURS A-Nummern (Sammelrechnung « A-2270, A-2280 »).
 // On matche CHAQUE A-Nummer, pas la chaîne entière (Wortlaut 18.07).
 const splitAnrs=(s)=>new Set(String(s||"").split(/[,;/]/).map(x=>clean(x)).filter(Boolean));
+// ------------------------------------------------------------
+//  19.08 — DEFAUT n°274 · UNE FACTURE POSEE SUR DEUX CHANTIERS,
+//  ET PERSONNE N'EST PREVENU (Wortlaut 155, seconde moitie).
+//
+//  Mesure a l'ecran : `RK-2026-3` (337,80 EUR) posee sur P-TEST17-STORNO
+//  PUIS sur P-TEST48-ZUSCHLAG. `alloc` a coupe le montant au prorata des
+//  minutes nettes — 225,20 / 112,60 — et QUATRE surfaces ont menti sans
+//  un mot : les deux cartes de Kosten & Erloese annoncaient chacune
+//  « im Register: 337,80 EUR eingegangen » en n'en recevant qu'une
+//  fraction ; le LN listait DEUX lignes a 338 EUR (676 EUR affiches pour
+//  338 EUR encaisses) ; le Postfach affichait la facture entiere.
+//
+//  La garde `istMultiChantier` du module LN existait deja mais ne pouvait
+//  pas voir ce cas : elle compte les Baustellen que la LIGNE DU REGISTRE
+//  *matche* (A-Nummer ou nom), pas les Kaesten ou un humain a ECRIT le
+//  numero a la main. Famille (ii) — une valeur que personne ne relit.
+//
+//  On NOMME, on ne resout pas : le Wortlaut exige que l'ecart soit
+//  VISIBLE, jamais tranche en silence.
+//
+//  DEUX CAS QUI NE SE RESSEMBLENT PAS, et le discriminant :
+//   · un chantier qui court sur DEUX SEMAINES a deux Kaesten portant la
+//     meme facture — c'est normal, et le prorata est meme le bon calcul.
+//     On compare donc des NOMS DE CHANTIER distincts, pas des Kaesten.
+//   · une Sammelrechnung assumee se declare elle-meme (plusieurs
+//     A-Nummern sur la ligne, ou drapeau `sammel`) : elle a le droit de
+//     couvrir plusieurs chantiers, on ne lui crie pas dessus.
+// ------------------------------------------------------------
+/** Sammelrechnung declaree par la ligne du registre elle-meme.
+ *  AUTORITE UNIQUE : `modules/ln/rechnung.js` la re-exporte sous son nom
+ *  historique plutot que d'en ecrire une seconde (lecon du n°267). */
+export const istSammelZeile=(row)=>splitAnrs(row&&row.anr).size>1||!!(row&&row.sammel);
+/** Kaesten portant EXPLICITEMENT une Rechnungs-Nr. : nr → [{wi,bi,key,titel,tag}]. */
+export function kaestenJeRechnungsNr(data){
+  const m={};
+  ((data&&data.weeks)||[]).forEach((w,wi)=>(((w&&w.blocks)||[]).forEach((b,bi)=>{
+    const nr=clean((b&&b.rechnr)||"");if(!nr)return;
+    const titel=(b.titles&&b.titles.find(Boolean))||("Baustelle "+(bi+1));
+    (m[nr]=m[nr]||[]).push({wi,bi,key:`${w.tag}|${bi}`,titel,tag:w.tag});})));
+  return m;}
+/** La MEME facture sur PLUSIEURS chantiers distincts, hors Sammelrechnung
+ *  assumee. Rend nr → {nr, baustellen:[titres], kaesten:[…]}. */
+export function doppelteZuordnung(data,rechnreg){
+  const rows=(rechnreg&&rechnreg.rows)||(Array.isArray(rechnreg)?rechnreg:[]);
+  const byNr={};rows.forEach(r=>{if(r&&r.nr!=null)byNr[clean(r.nr)]=r;});
+  const alle=kaestenJeRechnungsNr(data);const out={};
+  Object.keys(alle).forEach(nr=>{
+    const kaesten=alle[nr];
+    const namen=[];const gesehen=new Set();
+    kaesten.forEach(k=>{const n=nrmBst(k.titel);if(!n||gesehen.has(n))return;gesehen.add(n);namen.push(k.titel);});
+    if(namen.length<2)return;                       // un seul chantier (meme sur plusieurs semaines) : normal
+    if(istSammelZeile(byNr[nr]))return;             // Sammelrechnung assumee : normal
+    out[nr]={nr,baustellen:namen,kaesten};});
+  return out;}
+/** Les AUTRES chantiers qui portent la meme facture que `titel`. */
+export function doppeltMitFuer(doppelt,nr,titel){
+  const d=(doppelt||{})[clean(nr||"")];if(!d)return [];
+  const eigen=nrmBst(titel||"");
+  return d.baustellen.filter(b=>nrmBst(b)!==eigen);}
 export function buildGeld(data,fin,opts){
   const sd=data.stammdaten;const F=normFin(fin);
   const O=opts||{};
@@ -119,7 +178,9 @@ export function buildGeld(data,fin,opts){
     m[e.anr]=m[e.anr]||{anr:e.anr,baustelle:e.baustelle,kunde:e.kunde||"",net:0,n:0,letzter:e.date};
     m[e.anr].net+=e.net;m[e.anr].n++;if(e.date>m[e.anr].letzter)m[e.anr].letzter=e.date;}});
     return Object.values(m);})();
-  return{all,valid,erloes,lohnBy,zuBy,netBy,fuelBy,unmatched,forderungen,anrOffen,F,rnOf};}
+  // n°274 : la meme facture sur deux chantiers — nommee, jamais resolue en silence.
+  const doppelt=doppelteZuordnung(data,O.rechnreg);
+  return{all,valid,erloes,lohnBy,zuBy,netBy,fuelBy,unmatched,forderungen,anrOffen,F,rnOf,doppelt};}
 
 export async function calcFuelWeek(data,sd,wt,fuelwk,setFuelwk,toast){
   const week=data.weeks.find(x=>x.tag===wt);if(!week)return null;

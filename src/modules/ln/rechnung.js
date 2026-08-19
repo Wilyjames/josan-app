@@ -18,7 +18,7 @@
 //  Fonctions pures, testables sans React.
 // ============================================================
 import { statusWirkung } from "../../lib/lohn.js";
-import { isRegStorno } from "../../lib/geld.js";
+import { isRegStorno, istSammelZeile, doppelteZuordnung, doppeltMitFuer } from "../../lib/geld.js";
 import { clean } from "../../lib/format.js";
 import { revDate } from "../../lib/dates.js";
 
@@ -42,8 +42,11 @@ export function rowAnrs(row) {
     .split(/[,;/]+/).map((x) => clean(x)).filter(Boolean);
 }
 
-/** Sammelrechnung (multi-Auftrag) déclarée sur la ligne elle-même. */
-export const istSammelZeile = (row) => rowAnrs(row).length > 1 || !!(row && row.sammel);
+/** Sammelrechnung (multi-Auftrag) déclarée sur la ligne elle-même.
+ *  n°274 : la règle n'est plus écrite ici — elle vit dans `lib/geld.js`, où
+ *  la détection de la double affectation la lit aussi. Deux écritures de la
+ *  même règle finissent par diverger (leçon du n°267) : on la ré-exporte. */
+export { istSammelZeile };
 
 // ------------------------------------------------------------
 //  Motifs de mise en file manuelle (pas de rapprochement auto)
@@ -102,8 +105,14 @@ export function baustellenDerWoche(week) {
 //    · 'manuell'    : Storno / avoir / Sammel / plusieurs candidats → file manuelle
 //    · 'offen'      : aucune facture au registre → rien à proposer
 // ------------------------------------------------------------
-export function rechnungAbgleich(week, rechnreg, zuordnung = {}) {
+export function rechnungAbgleich(week, rechnreg, zuordnung = {}, data = null) {
   const bst = baustellenDerWoche(week);
+  // n°274 — la même facture écrite à la main sur DEUX chantiers. `nrTreffer`
+  // ci-dessous ne peut pas la voir : il compte les Baustellen que la LIGNE DU
+  // REGISTRE matche (A-Nr / nom), pas les Kästen où un humain a posé le
+  // numéro. La détection traverse TOUTES les semaines, pas seulement celle
+  // affichée — deux personnes ne travaillent pas forcément la même semaine.
+  const doppelt = data ? doppelteZuordnung(data, rechnreg) : {};
   const rows = (rechnreg && rechnreg.rows) || [];
   const regByNr = {};
   rows.forEach((r) => { if (r && r.nr != null) regByNr[clean(r.nr)] = r; });
@@ -133,10 +142,11 @@ export function rechnungAbgleich(week, rechnreg, zuordnung = {}) {
     // 1) Déjà attribué au Kasten (rechnr posé).
     if (o.rechnr) {
       const reg = regByNr[o.rechnr] || null;
+      const doppeltMit = doppeltMitFuer(doppelt, o.rechnr, o.title);
       if (reg && istStorno(reg))
-        return { ...base, klasse: "manuell", manuellGrund: "storno_konflikt", reg, betrag: null };
+        return { ...base, klasse: "manuell", manuellGrund: "storno_konflikt", reg, betrag: null, doppeltMit };
       return { ...base, klasse: "zugeordnet", reg, betrag: reg ? reg.eingNetto : null,
-        imRegister: !!reg };
+        imRegister: !!reg, doppeltMit };
     }
 
     // 1b) Vorschlag explicitement REFUSÉ par le LN-Manager (Wortlaut : « le
@@ -187,8 +197,9 @@ export function rechnungAbgleich(week, rechnreg, zuordnung = {}) {
   const bilanz = eintraege.reduce((z, e) => {
     z.gesamt++; z[e.klasse] = (z[e.klasse] || 0) + 1;
     if (e.klasse === "zugeordnet" && !e.reGesetzt) z.ohneRe++;
+    if ((e.doppeltMit || []).length) z.doppelt++;   // n°274 : compté, donc visible en KPI
     return z;
-  }, { gesamt: 0, zugeordnet: 0, vorschlag: 0, manuell: 0, abgelehnt: 0, offen: 0, ohneRe: 0 });
+  }, { gesamt: 0, zugeordnet: 0, vorschlag: 0, manuell: 0, abgelehnt: 0, offen: 0, ohneRe: 0, doppelt: 0 });
   return { eintraege, bilanz };
 }
 

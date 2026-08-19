@@ -19445,3 +19445,118 @@ lue par les trois) ; ce qui change est que la **trace** de cette autorité devie
 elle aussi unique, écrite par les trois portes dans le même sidecar.
 **IDENTITY** — un acte porte désormais le nom de qui l'a fait, et **seulement**
 la facture qu'il a touchée.
+
+---
+
+## RETEST `P1` (l.111) — UNE MÊME FACTURE SUR DEUX CHANTIERS · DÉFAUT `n°274`
+
+**Wortlaut 155, seconde moitié, verbatim** : « Deux personnes peuvent affecter la
+même facture à deux chantiers différents **sans que rien ne le signale** — et la
+rentabilité par chantier est calculée sur celle des deux qui n'a pas été décidée
+par un humain. […] Tout écart entre les deux doit être **VISIBLE**, jamais résolu
+en silence. »
+
+### ⓪ SOL (état A), lu à l'écran — `Kosten & Erlöse ▸ Baustellen ▸ Monat ▸ August 2026`
+chunk `index-C2rmGkpH.js`, profil **Administrator** choisi à l'écran d'accueil
+(aucun changement de profil en cours de route → aucune écriture `state:dispoprofiles`).
+
+`2 BAUSTELLEN IN DER PERIODE · 0 MIT ERLÖS · 2 NOCH OHNE ERLÖS · 0,00 € ERLÖS DER PERIODE`
+· `P-TEST17-STORNO` — `17.08-23.08.26 · 20.08.26 · ohne A-Nr. · 15.0 h` — `NOCH OHNE ERLÖS`, `⬆ 88,00 €`, `VERLUST -88,00 €`
+· `P-TEST48-ZUSCHLAG` — `17.08-23.08.26 · 23.08.26 · ohne A-Nr. · 7.5 h` — `NOCH OHNE ERLÖS`, `⬆ 0,00 €`, `GEWINN 0,00 €`
+Les **deux** champs `Rechnungs-Nr. (Kasten)` vides — lus par `input.value`, **pas** par
+`innerText` (piège maison). Capture `n274-A-sol-deux-chantiers-0-euro`.
+
+### ① B1 — un seul chantier : la porte Statistik fait ce que le `n°273` avait prouvé
+`RK-2026-3` posée sur `P-TEST17-STORNO` → `1 MIT ERLÖS · 337,80 € ERLÖS DER PERIODE`,
+carte `⬇ 337,80 € · ⬆ 88,00 € · GEWINN 249,80 €`, chip `✓ im Register: 337,80 € eingegangen · bez.`
+— identique au tick précédent, au cent.
+
+### ② B2 — LE DÉFAUT. **SOLL écrit AVANT le geste**, dérivé du code et de l'arithmétique :
+`337,80 × 15/22,5 = 225,20` et `337,80 × 7,5/22,5 = 112,60` ; total inchangé ; **aucune alerte**.
+**MESURÉ : exactement cela, au cent.** La même `RK-2026-3` posée aussi sur `P-TEST48-ZUSCHLAG` :
+
+**(1) `Kosten & Erlöse`** — `2 MIT ERLÖS · 0 NOCH OHNE ERLÖS · 337,80 € ERLÖS DER PERIODE`
+· `P-TEST17-STORNO` **`337,80 € → 225,20 €`**, `GEWINN 249,80 € → 137,20 €`
+· `P-TEST48-ZUSCHLAG` **`0,00 € → 112,60 €`**, `GEWINN 112,60 €`
+· et **LES DEUX cartes affichent `✓ im Register: 337,80 € eingegangen · bez.`** — chacune
+annonce le TOUT en n'en recevant qu'une fraction.
+
+**(2) `Rentabilität je Baustelle`**, seconde surface Statistik, indépendante :
+`ERLÖSE` `P-TEST48-ZUSCHLAG 112,60 €` · `P-TEST17-STORNO 225,20 €`. Le seul `⚠` de la page
+est « 2 Baustelle(n) im Minus » (une alerte de marge, sans rapport) ; **`RK-2026-3` n'y est
+pas même nommée**. `WIRTSCHAFTS-ALARME (3)` parle de rentabilité, jamais de la facture.
+
+**(3) `Leistungsnachweise ▸ Rechnungen ▸ ZUGEORDNET (2)`** — la surface la plus bruyante :
+`P-TEST17-STORNO · NR. RK-2026-3 · 338 € · im Register · manuell · wilfried_r@yahoo.fr · RE ✓`
+`P-TEST48-ZUSCHLAG · NR. RK-2026-3 · 338 € · im Register · manuell · wilfried_r@yahoo.fr · RE ✓`
+→ **676 € affichés pour 338 € encaissés.** Et `MANUELL (STORNO/SAMMEL)` = **0** : la garde
+`istMultiChantier`, qui existe pourtant, **n'a pas tiré**.
+
+**(4) `Baustellen-Postfach ▸ P-TEST48-ZUSCHLAG`** (sélecteur vérifié à `select.value =
+"17.08-23.08.26|4"`) : `RECHNUNG 🧾 RK-2026-3 · A613758 · DB Infra Go · 414,42 € · BEZ. ·
+wilfried_r@yahoo.fr · 19.08.26` — la facture **entière**, sans le moindre signe qu'un autre
+chantier la porte aussi.
+
+**Balayage textuel des quatre écrans** : aucune occurrence de `doppelt|zweimal|mehrfach|Konflikt`.
+Le silence est mesuré, pas supposé. Captures `n274-B-defaut-337-80-coupe-en-deux-sans-alerte`,
+`n274-B2-ln-zugeordnet-deux-fois-338-euro`.
+
+### ③ POURQUOI LA GARDE EXISTANTE NE POUVAIT PAS VOIR CE CAS
+`rechnung.js` l.112-124 : `nrTreffer` compte les Baustellen que la **ligne du registre**
+*matche* (par A-Nummer ou par nom de chantier), **pas** les Kästen où un humain a **écrit**
+le numéro à la main. Ici les deux Kästen sont `ohne A-Nr.` et ne s'appellent pas
+« Mainz-Bischofsheim » → `nrTreffer` vide → `istMultiChantier` faux → classe `zugeordnet`,
+zéro bruit. Côté argent, `geld.js` l.68 `byNr = valid.filter(e => rnOf(e) === r.nr)` ramasse
+les Einsätze des **deux** chantiers et `alloc` (l.58) répartit au prorata **sans rien dire**.
+**Famille (ii)** — une valeur que personne ne relit au bon endroit.
+
+### ④ DÉCISION, ET SON MOTIF
+**DECISION : on NOMME, on ne résout pas.** **MOTIF** : le Wortlaut exige que l'écart soit
+*visible*, jamais tranché en silence — bloquer la seconde saisie ou redistribuer d'office
+serait décider à la place de l'humain, c'est-à-dire refaire dans l'autre sens exactement ce
+que la clause reproche à l'import (« l'import propose, il ne tranche pas »).
+
+**LE DISCRIMINANT — deux cas qui se ressemblent et ne sont pas le même :**
+· **un chantier qui court sur DEUX SEMAINES** a deux Kästen portant la même facture : c'est
+  **normal**, et le prorata y est même le bon calcul. On compare donc des **NOMS DE CHANTIER
+  distincts**, jamais des Kästen — c'est aussi la maille de `Rentabilität je Baustelle`.
+· **une Sammelrechnung assumée se déclare elle-même** (plusieurs A-Nummern sur la ligne, ou
+  drapeau `sammel`) : elle a le droit de couvrir plusieurs chantiers, on ne lui crie pas dessus.
+
+### ⑤ CORRECTIF — UNE SEULE AUTORITÉ, LUE PAR LES TROIS ENDROITS DU WORTLAUT
+`lib/geld.js` (la couche la plus basse, celle qui possède déjà `rnOf`/`alloc`) :
+· `kaestenJeRechnungsNr(data)` — les Kästen portant explicitement une Nr ;
+· `doppelteZuordnung(data, rechnreg)` — la même facture sur **plusieurs chantiers distincts**,
+  hors Sammelrechnung assumée ;
+· `doppeltMitFuer(doppelt, nr, titel)` — les **autres** chantiers, **nommés** ;
+· `buildGeld` rend désormais `doppelt`.
+· **`istSammelZeile` DÉMÉNAGE ICI** et `modules/ln/rechnung.js` la **ré-exporte** sous son nom
+  historique : deux écritures de la même règle finissent par diverger (leçon du `n°267`) —
+  la détection de la double affectation et le rapprochement du LN lisent **la même**.
+
+Les trois écrans, chacun avec le même chip rouge `⚠ Dieselbe Rechnung liegt auch auf: <noms>
+— Betrag wird pro-rata geteilt` :
+· `legacy/App.jsx` carte *Kosten & Erlöse*, juste après le chip `im Register` — l'endroit exact
+  où l'écran annonçait `337,80 €` en n'en versant que `225,20 €` ;
+· `modules/ln/components/RechnungAbgleich.jsx`, ligne `ZUGEORDNET` ; `rechnungAbgleich` prend un
+  **4ᵉ argument `data`** (la double affectation traverse **toutes** les semaines — deux personnes
+  ne travaillent pas forcément la même) et pose `doppeltMit` sur l'entrée + `bilanz.doppelt` ;
+· `modules/dateien/components/BaustellenPostfach.jsx`, bloc `RECHNUNG`.
+**i18n ×6** (`de` natif + `fr/en/tr/pl/ro` dans `i18n.auto.js`, où le banc de couverture les exige).
+
+⚠ **CE QUI NE CHANGE PAS, ET C'EST VOULU** : la classe métier reste `zugeordnet` et le partage
+pro-rata **subsiste**. Le défaut n'était pas le partage — c'était son silence.
+
+### ⑥ BANC `n274-eine-rechnung-zwei-baustellen.test.js` — DEUX ÉTAGES, **12/12**
+**UNIT (6)** : le conflit nommé des deux côtés · un chantier sur deux semaines **muet** ·
+Sammelrechnung assumée (A-Nummern **et** drapeau `sammel`) muette · deux factures différentes
+muettes · facture absente du registre **quand même nommée** · `istSammelZeile` du LN **est
+identiquement** celle de `lib/geld.js` (`toBe`, pas `toEqual`).
+**KETTE (6)**, vrais voisins (`buildGeld`, `modules/ln/rechnung.js#rechnungAbgleich`), **deux
+directions** : aval plan→Statistique (le partage vaut **225,20 / 112,60**, *les chiffres de la
+production*) · amont registre+plan→LN (`doppeltMit` des deux côtés, `bilanz.doppelt = 2`) ·
+rétro-compatibilité sans 4ᵉ argument · le cas légitime traverse la chaîne entière sans bruit ·
+**invariant MONEY** (`somme = 337,80`, et explicitement **pas** `675,60` — ce que le LN affichait) ·
+une Nr `storniert` posée deux fois **garde son motif** `storno_konflikt` ET reçoit la trace.
+**ROUGE-AVANT MESURÉ** : règle d'avant restaurée le temps d'une course → **5/12 rouges**, dont
+les **deux** directions de la chaîne (⑦ aval et ⑧ amont).

@@ -140,8 +140,10 @@ export function useLnManagement(data, week, wi, opts = {}) {
     [data, lnState]);
   const tankbelege = useMemo(() => tankbelegDateien(fuelreqQ.data, sd, tbZuordnungQ.data || {}),
     [fuelreqQ.data, sd, tbZuordnungQ.data]);
-  const abgleich = useMemo(() => rechnungAbgleich(week, rechnreg, zuordnungQ.data || {}),
-    [week, rechnreg, zuordnungQ.data]);
+  // n°274 : `data` en 4ᵉ argument — la double affectation d'une facture se voit
+  // sur TOUTES les semaines, pas seulement celle affichée.
+  const abgleich = useMemo(() => rechnungAbgleich(week, rechnreg, zuordnungQ.data || {}, data),
+    [week, rechnreg, zuordnungQ.data, data]);
 
   // Refs pour garder des callbacks stables malgré le flux de props legacy.
   const ref = useRef({});

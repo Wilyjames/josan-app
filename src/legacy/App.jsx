@@ -120,7 +120,7 @@ import { installFehlerCapture, seedeDemoDiagnose, ladeDiagnose } from "../module
 import { seedeDemoSonstigeAntraege, tauschImPlan, TAUSCH_REFUS, TAUSCH_REFUS_TEXT } from "../modules/antraege/index.js";
 import { seedeDemoAnschlaege, anschlaegeRepository } from "../modules/anschlaege/index.js";
 import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, keinMaterialAusgang, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, useMaterial, seedeDemoMaterial, lagerInventar, inventarRadar, inventarKennzahlen, MAT_KATEGORIEN, MAT_LAGER, artikelLager, matLagerIcon, matKategorieLabel, MaterialWaechter, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben, DRAUSSEN_STATUS, normName, mengeZahl } from "../modules/material/index.js";
-import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen } from "../lib/geld.js";
+import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen, doppeltMitFuer } from "../lib/geld.js";
 import { baustellenLoeschplan, baustelleSidecarsLoeschen } from "../lib/baustelleCascade.js";
 import { VERTRAGSARTEN, STEUERKLASSEN, steuerklasseLabel, UEBERZEIT_REGELN, ueberzeitRegelLabel, vertragMitVolumen, ueberzeitRegel, zuschlaegeErlaubt } from "../lib/vertrag.js";
 // Bloc 6 (Wortlaut 41/42) : les deux interrupteurs du master.
@@ -7464,6 +7464,10 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
           const vorschlaege=!kastenNr?regRows.filter(x=>(x.anr&&anrArr.includes(x.anr))||(F.reglinks[x.nr]===r.title)):[];
           const manuelle=F.rechnungen.filter(x=>(x.baustelle===r.title)||(x.anr&&anrArr.includes(clean(x.anr))));
           const kastenStorno=kastenNr?stornoNr(kastenNr):null;
+          // n°274 : la meme facture posee sur un AUTRE chantier. La carte annonce
+          // « im Register: 337,80 EUR eingegangen » alors qu'elle n'en recoit
+          // qu'une part — sans ce chip, l'ecart n'a aucun nom.
+          const doppeltMit=doppeltMitFuer(G.doppelt,kastenNr,r.title);
           const manuStorno=manuelle.filter(m=>stornoNr(m.nr));
           const es=pe.filter(e=>e.wi===r.wi&&e.block===r.bi);
           const kost={lohn:0,fuel:0,aus:0};const tage={};
@@ -7511,6 +7515,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
                 :reg?<span className="wchip" style={{background:"#E9F3EA",color:C.green}}>
                   {tt("✓ im Register:")} {euro(reg.eingNetto)} {tt("eingegangen")}{reg.offen>0.005?` · ${euro(reg.offen)} offen`:""} · {reg.status||"—"}</span>
                 :kastenNr?<span className="wchip red">{tt("Nr.")} {kastenNr} {tt("nicht im Register")}</span>:null}
+              {doppeltMit.length>0&&<span className="wchip red">⚠ {tt("Dieselbe Rechnung liegt auch auf:")} {doppeltMit.join(", ")} — {tt("Betrag wird pro-rata geteilt")}</span>}
               {kastenNr&&<span className="fns lz-edit" style={{display:"inline-flex",alignItems:"center",gap:6,flexWrap:"wrap"}}>
                 📅 {tt("Leistungszeitraum")}:
                 <input className="inp cell" type="date" style={{width:150}}

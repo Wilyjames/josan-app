@@ -1,6 +1,8 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Dieselbe Rechnung liegt auch auf:": "La même facture figure aussi sur :",
+    "Betrag wird pro-rata geteilt": "le montant est réparti au prorata",
     "Zuordnung gespeichert — der Verlauf konnte nicht geschrieben werden": "Affectation enregistrée — le journal n'a pas pu être écrit",
     "Protokoll nennt eine andere Rechnung": "Le journal nomme une autre facture",
     "Baustelle im Zeitraum ist storniert — keine Zuordnung möglich": "Le chantier de la période est annulé — aucune affectation possible",
@@ -4437,6 +4439,8 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Dieselbe Rechnung liegt auch auf:": "The same invoice is also on:",
+    "Betrag wird pro-rata geteilt": "amount is split pro-rata",
     "Zuordnung gespeichert — der Verlauf konnte nicht geschrieben werden": "Assignment saved — the audit trail could not be written",
     "Protokoll nennt eine andere Rechnung": "Audit trail names a different invoice",
     "Baustelle im Zeitraum ist storniert — keine Zuordnung möglich": "Site in this period is cancelled — no assignment possible",
@@ -8873,6 +8877,8 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Dieselbe Rechnung liegt auch auf:": "Aynı fatura şurada da var:",
+    "Betrag wird pro-rata geteilt": "tutar oranlı olarak bölünür",
     "Zuordnung gespeichert — der Verlauf konnte nicht geschrieben werden": "Atama kaydedildi — geçmiş kaydı yazılamadı",
     "Protokoll nennt eine andere Rechnung": "Kayıt başka bir faturayı gösteriyor",
     "Baustelle im Zeitraum ist storniert — keine Zuordnung möglich": "Bu dönemdeki şantiye iptal edildi — atama yapılamaz",
@@ -13309,6 +13315,8 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Dieselbe Rechnung liegt auch auf:": "Ta sama faktura jest też na:",
+    "Betrag wird pro-rata geteilt": "kwota jest dzielona proporcjonalnie",
     "Zuordnung gespeichert — der Verlauf konnte nicht geschrieben werden": "Przypisanie zapisane — nie udało się zapisać historii",
     "Protokoll nennt eine andere Rechnung": "Protokół wskazuje inną fakturę",
     "Baustelle im Zeitraum ist storniert — keine Zuordnung möglich": "Budowa w tym okresie jest anulowana — przypisanie niemożliwe",
@@ -17745,6 +17753,8 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Dieselbe Rechnung liegt auch auf:": "Aceeași factură se află și pe:",
+    "Betrag wird pro-rata geteilt": "suma este împărțită proporțional",
     "Zuordnung gespeichert — der Verlauf konnte nicht geschrieben werden": "Alocare salvată — jurnalul nu a putut fi scris",
     "Protokoll nennt eine andere Rechnung": "Jurnalul indică o altă factură",
     "Baustelle im Zeitraum ist storniert — keine Zuordnung möglich": "Șantierul din perioadă este anulat — nicio alocare posibilă",

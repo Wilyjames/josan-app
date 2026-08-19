@@ -2654,3 +2654,57 @@ puis du retour à `Administrator`. **`state:notifv2`, `state:material`,
 sur le filtre **`Woche`**, pas `Alle`. Ici les deux rendaient le même compte —
 mais lire `4` sous `Woche` et l'écrire comme un total aurait été un PASS obtenu
 par accident. Le filtre est vérifié à `aria-selected`, jamais à l'œil.
+
+---
+
+## `n°274` — STATE DIFF : la même facture posée sur un second chantier
+
+**BEFORE** (état A, `index-C2rmGkpH.js`) — `Kosten & Erlöse ▸ Monat ▸ August 2026` :
+`2 BAUSTELLEN · 0 MIT ERLÖS · 2 NOCH OHNE ERLÖS · 0,00 € ERLÖS DER PERIODE`,
+`323 bezahlte Rechnung(en)` hors portée ; `P-TEST17-STORNO` `VERLUST -88,00 €`,
+`P-TEST48-ZUSCHLAG` `GEWINN 0,00 €` ; les deux champs `Rechnungs-Nr. (Kasten)`
+vides (lus à `input.value`).
+
+**ACTION 1** — `RK-2026-3` sur `P-TEST17-STORNO` (porte Statistik, `onBlur`).
+**AFTER 1** : `1 MIT ERLÖS · 337,80 € ERLÖS DER PERIODE` ; carte `⬇ 337,80 € ·
+⬆ 88,00 € · GEWINN 249,80 €` ; chip `✓ im Register: 337,80 € eingegangen · bez.`
+**EXPECTED_CHANGES** : ceux-là exactement (déjà prouvés au `n°273`). **UNEXPECTED** : aucun.
+
+**ACTION 2** — la **MÊME** `RK-2026-3` sur `P-TEST48-ZUSCHLAG`.
+**AFTER 2** : `2 MIT ERLÖS · 0 NOCH OHNE ERLÖS · 337,80 € ERLÖS DER PERIODE` ;
+`P-TEST17-STORNO` **`337,80 → 225,20 €`** (`GEWINN 249,80 → 137,20`) ;
+`P-TEST48-ZUSCHLAG` **`0,00 → 112,60 €`**.
+**EXPECTED_CHANGES** (SOLL écrit **avant** le geste, dérivé du prorata des minutes
+nettes 15,0 h / 7,5 h) : `225,20` et `112,60`, total inchangé. ✅ au cent.
+**UNEXPECTED_CHANGES — ET C'EST LE DÉFAUT** : ① les **deux** cartes continuent
+d'afficher `im Register: 337,80 € eingegangen`, chacune annonçant le tout ;
+② `Rentabilität je Baustelle` bascule `P-TEST17-STORNO` et `P-TEST48-ZUSCHLAG`
+en `ROT` avec `ERLÖSE 225,20` / `112,60` **sans nommer la cause** ; ③ `LN ▸
+ZUGEORDNET (2)` affiche **`338 €` sur chaque ligne** — `676 €` pour `338 €` ;
+④ `Postfach P-TEST48-ZUSCHLAG` affiche `414,42 €`, la facture entière.
+Un état correct dans les données, **quatre écrans faux**.
+
+**ACTION 3** — déploiement `index-BpHsg73n.js` (Version ID
+`bf318351-95e1-4804-80fe-2585ff488da5`), chunk relu au `script[src]`.
+**AFTER 3** : chiffres **identiques au cent** (`225,20` / `112,60` / `337,80`),
+**plus** `⚠ DIESELBE RECHNUNG LIEGT AUCH AUF: <l'autre> — BETRAG WIRD PRO-RATA
+GETEILT` sur la carte Statistik, sur la ligne `ZUGEORDNET` et dans le Postfach.
+**EXPECTED** : une trace, pas un euro. ✅ **UNEXPECTED** : aucun — `2/5
+ZUGEORDNET`, `VORSCHLÄGE 0`, `MANUELL 0`, `ABGELEHNT 0`, `OHNE RECHNUNG 3` (les
+trois mêmes chantiers) inchangés.
+
+**ACTION 4** — retrait de la 2ᵉ affectation (contre-épreuve).
+**AFTER 4** : alerte **0 occurrence** sur toute la page, `P-TEST17-STORNO`
+retrouve `337,80 €` entiers et `GEWINN 249,80 €`, `P-TEST48-ZUSCHLAG` retombe à
+`NOCH OHNE ERLÖS`. **L'alerte suit le fait** — ce n'est pas une décoration.
+
+**ACTION 5** — retrait de la 1ʳᵉ affectation : **sol rendu à l'identique de A**
+(`0 MIT ERLÖS · 2 NOCH OHNE ERLÖS · 0,00 €`, `VERLUST -88,00 €`,
+`323 bezahlte Rechnung(en)`, deux champs vides).
+
+**ÉCRITURES DE TOUT LE TICK — 8, toutes nommées** : les deux gestes de retrait,
+chacun en quatre clés (`state:rechnungzuordnung` v26→v27,
+`plan:week:17.08-23.08.26` v138→v139, `state:eventlog_archiv` v122→v123,
+`state:eventlog` v709→v710). Aucune écriture n'est venue du correctif — il lit et
+affiche. **console `error` = 0** ; **843 requêtes `/rest/v1/`, toutes `[200]`** ;
+Resource Timing : 250 ressources, 189 `/rest/v1/`, **zéro ≥ 400**.
