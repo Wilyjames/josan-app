@@ -682,12 +682,18 @@ valeurs propres à CHAQUE Mitarbeiter, chaque mois.
    Famille (ii) — une valeur que personne ne lit — invariant
    SINGLE_SOURCE.
 
-   ⚠ QUESTION OUVERTE, POSÉE À WILFRID, non tranchée ici : les **323
-   factures payées sans semaine chargée** (sur 413) sont-elles un état
-   NORMAL — des périodes anciennes que le plan ne couvre plus — ou un
-   TROU de recettes ? L'écran dit lui-même qu'il ne les compte pas « et
-   ne les signale pas comme erreur ». Tant que Wilfrid ne le dit pas,
-   personne ne doit décider à sa place, ni les compter, ni les taire.]
+   QUESTION FERMÉE PAR WILFRID le 19.08, verbatim : « nn c est normal il
+   ya pas encore de baustelle fait..ca sera fait quand l app entrera en
+   reel production ». Les **323 factures payées sans semaine chargée**
+   (sur 413) et les **0,00 € de recettes** d'août 2026 sont donc l'état
+   NORMAL d'une application qui n'a pas encore de chantier réel — ni un
+   trou, ni un défaut. Le rapprochement se fera à l'entrée en production
+   réelle.
+   ⚠ CONSÉQUENCE POUR LA CAMPAGNE : cette exigence ne peut pas être
+   prouvée sur des recettes réelles aujourd'hui. Elle se joue donc sur
+   des objets `P-*` — poser un même numéro aux TROIS endroits et mesurer
+   que la recette suit — et la réserve doit dire, si le cas manque, que
+   la preuve définitive appartient à la mise en production.]
 
 « la cloture se fait selon le kalendermonat..  L'Urlaub et le Krank côté Büro est berucksitigt pour tout ceux qui ont le conrat vollzeit cote bureau..ca c est le standart mais  c est mieux en fait de creer un systeme de reglage ou on peut decider comment tout ca interagie avec la paie selon tel type de contrat..mais ca doit etre tester en profondeur..pour voir si tout fonctionne bien » (19.08.2026)
 
