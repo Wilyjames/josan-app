@@ -66,7 +66,7 @@ nommés sont corrigés/re-mesurés, les réserves sont écrites avec leur motif.
 | 42 | **CLOS** (zéro défaut) | — | — |
 | 43 | **CLOS** (zéro défaut) ⟵ *ligne ajoutée le 17.08* | — | — |
 | 44 | **CLOS** (PASS-JOUÉ, zéro défaut) | — | note de périmètre : effet paie joué sur 2 codes (100 SI + contrôle 425), les 11 autres par mécanisme unique + 13 emplacements vérifiés |
-| 45 | **ROUVERT le 19.08** ⟵ *Wortlaut 152 : le férié ne se paie qu'au travail réellement fait. Le **n223 est RÉTRACTÉ côté chantier** — mesuré en production, décembre 2026 payait **240,00 €** pour un jour que personne n'a travaillé. Correctif `n272` écrit + banc vert/rouge-avant ; **re-mesure à l'écran non encore faite***. | n223 ⟲ *rétracté*, n224 ✔, n225 ✔, **n272 en cours** | écart URLAUB décoché des 7 contrats non-Vollzeit : **levé le 19.08 par le Wortlaut 153** (voulu, production conforme) |
+| 45 | **OUVERT le 19.08 — une seule clause reste** ⟵ *Wortlaut 152 : le férié ne se paie qu'au travail réellement fait. `n272` **corrigé, déployé et RE-MESURÉ** (`index-DpKQAzZi.js`) : décembre 2026 passe de **405,00 € à 165,00 €**, les **240,00 € indus** ne sont plus payés, damier FEIERTAG « — », AZK Ist 15,5 → 7,5, témoin août **immobile à 81,02 €**, console 0 / réseau 218× `200`. **Cas ① et ② = PASS-JOUÉ. Reste le cas ③ (Büro), prouvé aux deux étages du banc mais PAS à l'écran*** | n223 ⟲ *rétracté*, n224 ✔, n225 ✔, **n272 ✔ (①②)** | **cas ③ Büro non joué** : tous les jours Büro validés sont en août, mois sans férié — exige un jour Büro `P-*` en décembre (saisi/validé/mesuré/retiré) · écart URLAUB des 7 contrats non-Vollzeit : **levé** par le Wortlaut 153 (voulu, production conforme) |
 | 46 | **CLOS** (PASS-JOUÉ) | n226 ✔ | les 7 surcharges `urlaub:false` (données réelles, antérieures à la trace) : constatées, laissées telles quelles — décision métier à Wilfrid |
 | 47 | **CLOS** (PASS-JOUÉ) | n227 ✔, n228 ✔ | rétroactivité du volume sur les mois NON clos = design assumé (l'écran l'annonce) — le verrou des mois clos se juge au TEST 53 |
 | 48 | **CLOS** (PASS-JOUÉ) — les deux clauses (majorations nuit/dimanche/férié/cumuls · une règle modifiée ne réécrit pas les mois clos) jouées et prouvées ; les **quatre** défauts qu'elles ont nommés sont corrigés, déployés et re-mesurés en production | n229 ✔, n230 ✔, n231 ✔, **n232 ✔** | clause F : la photo tient à l'écran ET à la porte d'export (n231) ; le mot qui la nomme dit enfin « clôture » et non « diplôme » dans les 5 langues (n232) — sans qu'un euro bouge |
@@ -19167,17 +19167,79 @@ BUrlG §3(2), Büro > Feiertag) est intacte — elle ne dépendait pas du cas �
 KETTE **garde la date 🎌 dans ses sources** : c'est le pont qui doit décider de
 n'en rien faire ; un banc qui retirerait la date ne prouverait plus rien.
 
-### ⑧ CE QUI N'EST PAS ENCORE FAIT — ÉCRIT TEL QUEL
+### ⑧ DEUX BANCS VOISINS PORTAIENT LA MÊME RÈGLE — RETOURNÉS AUSSI
 
-**La re-mesure à l'écran n'a pas eu lieu**, et sans elle il n'y a **pas de
-PASS-JOUÉ** : ce tick livre le correctif, ses preuves de banc et la mesure AVANT.
-Restent dus, dans cet ordre : suite complète verte → build → déploiement →
-rechargement → **Lohn-Monat décembre 2026 doit rendre Summe 165,00 €
-(T4-MA-STORNO 165,00 €, T14-MA-C disparue ou 0,00 €) et AUCUNE des 71 lignes ne
-doit porter `🎌 1 FEIERTAG`** → Stundenzettel T4-MA-STORNO : damier FEIERTAG
-« — », plus de ligne 25.12, Gesamt **165,00 €**, **AZK Ist 7,5** (il change, et
-c'est voulu : « aucune heure ») → **témoin août 2026 immobile à 81,02 €** →
-console 0, réseau 0 sur `/rest/v1/`.
+La suite complète a rendu **7 rouges / 8166**, tous dans `n225` (5) et `n227`
+(2). Aucune régression : ces bancs encodaient, comme `n223`, le férié chômé payé.
+Retournés de la même main, et le geste apprend quelque chose à chaque fois :
+
+- **`n225`** passait par `999,00 €` (135 + 864, dont **144,00 € de férié
+  chômé**) ; il rend maintenant **855,00 €** (135 + 720). Or **855,00 € est
+  EXACTEMENT le chiffre que le n°225 avait mesuré À L'ÉCRAN le 17.08** — sa
+  preuve de production avait été prise sur un août **sans férié**. C'était donc
+  le BANC qui s'était éloigné de l'écran, pas l'inverse : le `n°272` les
+  réaccorde. Sa KW34, qui ne contenait que le férié, disparaît.
+- **`n227`** (le compte AZK) : `ist 23,5 → 7,5`, `abbau 56,5 → 72,5`. Son sujet
+  survit et se **déplace** : la maladie qu'il gardait — des journées AUTO-générées
+  qui meuvent un compte que personne n'a tenu — devient impossible côté chantier.
+  Un **témoin Büro neuf** garde la porte là où elle reste ouverte, et il a corrigé
+  ma propre hypothèse : avec un jour Büro validé, le mois EST tenu, donc le compte
+  a le droit de bouger (`ist 22 = 6 + 2×8`, `abbau 58`, `neu −68`). Ma première
+  assertion disait le contraire — c'est la mesure qui a tranché, pas moi.
+
+**Suite complète : 530 fichiers, 8168/8168 VERTS.** `eslint` 0. Build vert
+(`✓ built in 6.10s`), déployé — chunk **`index-D7rSPc0j.js` → `index-DpKQAzZi.js`**,
+vérifié chargé à l'écran (pas seulement au service worker).
+
+### ⑧bis LA RE-MESURE — LE VERDICT, SUR LE CHUNK NEUF
+
+**Lohn-Monat · DÉCEMBRE 2026** — de **71 lignes à UNE SEULE**, `🎌` compté à
+**ZÉRO** (71 avant), `ABW. BEZ.` à **ZÉRO** (2 avant) :
+
+| MA | Einsätze | Netto h | Grundlohn | Brutto | Auszahlung |
+|---|---|---|---|---|---|
+| T4-MA-STORNO | 1 | 7:30 | 165,00 € | **165,00 €** | **165,00 €** |
+| **Summe** | 1 | 7:30 | 165,00 € | **165,00 €** | **165,00 €** |
+
+**T14-MA-C a DISPARU de l'écran** : elle n'y était que par le férié fantôme.
+**405,00 € → 165,00 € : les 240,00 € indus ne sont plus payés**, au cent près et
+exactement comme le SOLL l'avait écrit AVANT le déploiement.
+
+**Stundenzettel T4-MA-STORNO · décembre 2026** — chaque valeur cible atteinte :
+Grundlohn **7,5 Std.** (15,5 avant) · damier `FEIERTAG` **« — »** (8 avant) · la
+ligne `Fr 25.12. · Feiertag · STD. 8` **n'existe plus**, il ne reste que
+`Mi 30.12. · 100 SI · 07:00–15:00 · 0,5 · 7,5 · P-TEST22-JAHRESWECHSEL` ·
+Lohnkosten `Grundlohn 7,5 × 15,00 € = 112,50 €` + `100–SI 7,5 × 7,00 € =
+52,50 €`, **plus AUCUNE ligne Feiertag**, **Gesamt 165,00 €** (285,00 € avant).
+
+**AZK — il bouge, et c'est le Wortlaut qui l'exige** (« aucune heure ») :
+`Iststunden` **7,5** (15,5 avant) · `Abbau` **72,5** (64,5) · `AZK NEU` **−145**
+(−137). Le journal reste cohérent de bout en bout : `2026-08 Abbau −72,5
+(0 → −72,5)` puis `2026-12 Abbau −72,5 (−72,5 → −145)`.
+
+**TÉMOIN AOÛT 2026 — IMMOBILE AU CENT** : T14-MA-B `2 · 15:00 · 0,00 €` ·
+T14-MA-C `0 · 0:00 · 0,00 €` · T4-MA-STORNO `1 · 4:00 · 88,00 € · −6,98 €` ·
+**Summe `3 · 19:00 · 88,00 € · −6,98 € · 81,02 €`** — identique à la mesure
+d'avant, et **zéro `🎌`**. Le correctif n'a rien emporté avec lui.
+
+**Console : 0 erreur.** **Réseau : 218 requêtes `/rest/v1/`, TOUTES `200`** —
+aucune 4xx, aucune 5xx.
+
+**VERDICT : PASS-JOUÉ pour les cas ① et ②.** Le cas ③ reste en RÉSERVE (⑧ter).
+
+### ⑧ter LE CAS ③ RESTE EN RÉSERVE — ET VOICI POURQUOI, EXACTEMENT
+
+**Le cas ③ (Büro) n'est pas jouable en l'état à l'écran** : les jours Büro
+validés de production sont tous en **août 2026** (T14-MA-B 03.08 · 6 h,
+T4-MA-STORNO 10.08 · 4 h, un troisième sur un `maId` inconnu `22ZXQSJ`), **mois
+sans aucun férié** ; décembre, qui porte le férié, n'a aucun jour Büro. Le
+prouver à l'écran demande de saisir un jour Büro `P-*` en décembre par la porte
+« 🕐 Büro-Tag erfassen », de le valider, de mesurer, puis de le retirer.
+**RÉSERVE tant que ce n'est pas fait** — le cas ③ est aujourd'hui prouvé aux
+DEUX étages du banc (dont la répartition n°143 jusqu'au `nachweisMonat` du côté
+Büro : 8 h, 120,00 €), et **pas** à l'écran. Écrit ainsi plutôt que déguisé en
+PASS : c'est le seul des trois cas qui ajoute de l'argent, et c'est précisément
+celui qu'aucune donnée de production ne peut montrer aujourd'hui.
 
 **Le cas ③ n'est pas jouable en l'état à l'écran** : les jours Büro validés de
 production sont tous en **août 2026** (T14-MA-B 03.08 · 6 h, T4-MA-STORNO 10.08 ·

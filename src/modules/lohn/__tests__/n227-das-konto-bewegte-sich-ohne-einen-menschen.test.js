@@ -44,24 +44,49 @@ const kategorienVon = (m) => kategorienAusDaten({ monat: m, ma, antraege,
   schulungen: [], buero: [], feiertage: sd.zuschlaege.feiertage, einsaetze });
 
 describe("n227 UNIT — un mois sans saisie humaine ne meut pas le compte", () => {
-  it("mois féries-seuls : azk immobile, marqué, la kontrolle tient", () => {
+  // ⚠ RETOURNÉ PAR LE n°272 (19.08, Wortlaut 152). Ce banc était né des fériés
+  // AUTO-GÉNÉRÉS qui faisaient bouger un compte que personne n'avait tenu ; le
+  // n°272 supprime cette auto-génération côté chantier, ce qui rend la maladie
+  // du n°227 IMPOSSIBLE par ce chemin-là. La règle qu'il garde — « un mois non
+  // tenu laisse le solde immobile » — reste due, et se prouve désormais sur un
+  // mois VIDE. Le côté BÜRO, lui, génère toujours : c'est par lui que le banc
+  // continue de garder la vraie porte.
+  it("mois féries-seuls, côté chantier : plus AUCUNE ligne, et le compte ne bouge pas", () => {
     const n = nachweisMonat({ monat: "2026-05", name: ma.name, sd, einsaetze,
       kategorien: kategorienVon("2026-05"), azkVormonat: -10 });
-    expect(n.zeilen).toHaveLength(2);              // les 2 fériés sont documentés
-    expect(n.azk).toMatchObject({ soll: 80, ist: 16, aufbau: 0, abbau: 0,
+    expect(n.zeilen).toHaveLength(0);              // n°272 : le férié chômé n'existe plus
+    expect(n.azk).toMatchObject({ soll: 80, ist: 0, aufbau: 0, abbau: 0,
       vormonat: -10, neu: -10, nichtGefuehrt: true, unterdeckung: true });
     expect(n.kontrollen.azkKette).toBe(true);
   });
 
-  it("n°104 : dans un mois TENU (Einsatz), le férié compte comme avant", () => {
+  it("côté BÜRO le férié naît toujours — et le jour Büro validé TIENT le mois", () => {
+    // Le n°272 ne ferme pas la porte du n°227, il la déplace : côté Büro, une
+    // journée de férié naît encore sans geste sur CE jour-là. Mais elle ne naît
+    // QUE si un jour Büro validé existe — c'est-à-dire si un humain a tenu le
+    // mois. Le compte a donc le droit de bouger, et `nichtGefuehrt` doit tomber.
+    const kv = kategorienAusDaten({ monat: "2026-05", ma, antraege, schulungen: [],
+      buero: [{ maId: ma.id, datum: "2026-05-04", stunden: 6, geprueft: true }],
+      feiertage: sd.zuschlaege.feiertage, einsaetze });
+    expect(kv.filter((k) => k.kuerzel === "Feiertag")).toHaveLength(2);
+    const n = nachweisMonat({ monat: "2026-05", name: ma.name, sd, einsaetze,
+      kategorien: kv, azkVormonat: -10 });
+    expect(n.azk.nichtGefuehrt).toBeUndefined();
+    expect(n.azk).toMatchObject({ soll: 80, ist: 22, aufbau: 0, abbau: 58,
+      vormonat: -10, neu: -68 });                  // 6 h Büro + 2 × 8 h fériées
+  });
+
+  it("Wortlaut 152 : dans un mois TENU, le férié CHÔMÉ ne compte plus (il comptait)", () => {
     const mitArbeit = [...einsaetze, E("2026-05-04", 0)];   // lundi 04.05, 7,5 h
     const kv = kategorienAusDaten({ monat: "2026-05", ma, antraege, schulungen: [],
       buero: [], feiertage: sd.zuschlaege.feiertage, einsaetze: mitArbeit });
     const n = nachweisMonat({ monat: "2026-05", name: ma.name, sd,
       einsaetze: mitArbeit, kategorien: kv, azkVormonat: 0 });
     expect(n.azk.nichtGefuehrt).toBeUndefined();
-    expect(n.azk.ist).toBe(23.5);                  // 7,5 travaillées + 16 fériées
-    expect(n.azk.abbau).toBe(56.5);                // 80 − 23,5
+    // Il a travaillé le 04.05 — mais NI le 01.05 NI le 14.05. Ces deux jours-là
+    // ne valent RIEN : ni heure, ni euro. Avant le n°272 : ist 23,5 / abbau 56,5.
+    expect(n.azk.ist).toBe(7.5);
+    expect(n.azk.abbau).toBe(72.5);                // 80 − 7,5
   });
 
   it("une saisie humaine (Krank genehmigt) suffit : le mois est tenu", () => {

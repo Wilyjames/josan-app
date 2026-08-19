@@ -19,8 +19,15 @@
 //  Chiffres attendus DÉRIVÉS des règles (jamais du code sous test) :
 //  Std 18 €/h Vollzeit — Einsatz 03.08. 7,5 h = 135,00 € ; Krank genehmigt
 //  11.–13.08. = 24 h = 432,00 € ; Urlaub genehmigt 24.–25.08. = 16 h =
-//  288,00 € ; Feiertag 🎌 17.08. (Werktag chômé) = 8 h = 144,00 €.
-//  Mois : 135 + 864 = 999,00 € — les chiffres mêmes du constat n°224.
+//  288,00 €. Mois : 135 + 720 = **855,00 €**.
+//
+//  ⚠ CHIFFRES RÉVISÉS PAR LE n°272 (19.08, Wortlaut 152). Ce banc comptait
+//  aussi le Feiertag 🎌 du 17.08. CHÔMÉ (8 h = 144,00 €), et arrivait à
+//  999,00 €. Wilfrid a tranché que le férié ne se paie qu'au travail
+//  réellement fait au chantier : ces 144,00 € n'étaient pas dus. Le SUJET du
+//  n°225 — « le Verlauf et le Lohn-Monat disent le MÊME Brutto » — est
+//  intact et reste prouvé aux mêmes endroits ; seule la somme change, et
+//  c'est bien la preuve que les deux portes bougent ENSEMBLE.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { kategorienVerlauf, kategorienAusDaten } from "../nachweis.js";
@@ -54,19 +61,19 @@ describe("n225 UNIT — maVerlauf groupe les catégories par la même clé de p�
       periode: "monat", kategorien: kats.filter((k) => k.datum.startsWith("2026-08")) });
     expect(v.rows).toHaveLength(1);
     expect(v.rows[0]).toMatchObject({ key: "2026-08", n: 1, grund: 135,
-      katStunden: 48, katBetrag: 864, brutto: 999 });
-    expect(v.summe.katBetrag).toBe(864);
-    expect(v.summe.brutto).toBe(999);
+      katStunden: 40, katBetrag: 720, brutto: 855 });
+    expect(v.summe.katBetrag).toBe(720);
+    expect(v.summe.brutto).toBe(855);
   });
 
   it("à la SEMAINE : chaque journée rejoint SA semaine (periodenKey sur k.datum)", () => {
     const v = maVerlauf({ einsaetze: [EINSATZ], sd: SD, konfig: {}, name: "P-T45-VERLAUF",
       periode: "woche", kategorien: kats.filter((k) => k.datum.startsWith("2026-08")) });
     const je = Object.fromEntries(v.rows.map((g) => [g.key, g]));
-    expect(Object.keys(je).sort()).toEqual(["2026-W32", "2026-W33", "2026-W34", "2026-W35"]);
+    // n°272 : la KW34 n'existe plus — le férié chômé du 17.08. y était SEUL.
+    expect(Object.keys(je).sort()).toEqual(["2026-W32", "2026-W33", "2026-W35"]);
     expect(je["2026-W32"]).toMatchObject({ n: 1, brutto: 135 });          // Einsatz seul
     expect(je["2026-W33"]).toMatchObject({ katBetrag: 432, brutto: 432 }); // Krank 3 j
-    expect(je["2026-W34"]).toMatchObject({ katBetrag: 144, brutto: 144 }); // Feiertag chômé
     expect(je["2026-W35"]).toMatchObject({ katBetrag: 288, brutto: 288 }); // Urlaub 2 j
   });
 
@@ -90,8 +97,8 @@ describe("n225 UNIT — maVerlauf groupe les catégories par la même clé de p�
     const csv = csvVerlauf(v);
     const [kopf, zeile, summe] = csv.trim().split("\n");
     expect(kopf).toBe("Mitarbeiter;Zeitraum;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;Brutto;Abzuege;Auszahlung");
-    expect(zeile).toContain(";864.00;999.00;");
-    expect(summe).toContain(";864.00;999.00;");
+    expect(zeile).toContain(";720.00;855.00;");
+    expect(summe).toContain(";720.00;855.00;");
   });
 });
 
@@ -105,12 +112,26 @@ describe("n225 KETTE — du vrai pont (nachweis) à la porte du Lohn-Monat", () 
     expect(v.rows[1]).toMatchObject({ n: 0, katStunden: 16, katBetrag: 288, brutto: 288 }); // UP Schulung
   });
 
-  it("AMONT : un Einsatz LE JOUR du férié éteint la journée Feiertag (n°223, pas d'argent double)", () => {
+  it("AMONT : le Verlauf CHANTIER ne porte plus AUCUN férié — travaillé ou non (n°272)", () => {
+    // Avant le n°272, ce cas prouvait le seul cas ① : un Einsatz LE JOUR du
+    // férié éteignait la journée. Le Wortlaut 152 va plus loin — le cas ②
+    // l'éteint AUSSI quand personne n'a travaillé. Les deux branches doivent
+    // donc rendre la même chose côté chantier, et c'est cela qu'on mesure.
     const mitArbeit = kategorienVerlauf({ ...QUELLEN,
       einsaetze: [EINSATZ, { id: "e2", name: "P-T45-VERLAUF", status: "Erfolgreich",
         net: 480, date: new Date(2026, 7, 17) }] });
-    expect(mitArbeit.some((k) => k.kuerzel === "Feiertag")).toBe(false);
-    expect(kats.some((k) => k.kuerzel === "Feiertag")).toBe(true);
+    expect(mitArbeit.some((k) => k.kuerzel === "Feiertag")).toBe(false);   // ①
+    expect(kats.some((k) => k.kuerzel === "Feiertag")).toBe(false);        // ②
+  });
+
+  it("AMONT : le même Verlauf, côté BÜRO, porte TOUJOURS le férié (③, règle propre)", () => {
+    // Le témoin qui empêche de confondre « la règle a changé » avec « le pont
+    // est cassé » : la journée existe encore, elle a seulement changé de côté.
+    const mitBuero = kategorienVerlauf({ ...QUELLEN,
+      buero: [{ maId: "v1", datum: "2026-08-18", stunden: 6, geprueft: true }] });
+    const feiertage = mitBuero.filter((k) => k.kuerzel === "Feiertag");
+    expect(feiertage).toHaveLength(1);
+    expect(feiertage[0]).toMatchObject({ datum: "2026-08-17", stunden: 8, buero: true });
   });
 
   it("AVAL : le Verlauf et le Lohn-Monat disent LE MÊME Brutto — 135 vs 1143 ne peut pas revenir", () => {
@@ -122,9 +143,9 @@ describe("n225 KETTE — du vrai pont (nachweis) à la porte du Lohn-Monat", () 
     const lm = berechneLohnMonat({ einsaetze: [EINSATZ], sd: SD, konfig: {}, monat: "2026-08",
       kategorienJeMa: new Map([["P-T45-VERLAUF", augustKats]]) });
     expect(lm.rows).toHaveLength(1);
-    expect(v.rows[0].brutto).toBe(lm.rows[0].brutto);       // 999,00 = 999,00
-    expect(v.rows[0].katBetrag).toBe(lm.rows[0].katBetrag); // 864,00 = 864,00
-    expect(lm.rows[0].brutto).toBe(999);
+    expect(v.rows[0].brutto).toBe(lm.rows[0].brutto);       // 855,00 = 855,00
+    expect(v.rows[0].katBetrag).toBe(lm.rows[0].katBetrag); // 720,00 = 720,00
+    expect(lm.rows[0].brutto).toBe(855);
   });
 
   it("AVAL : la retenue s'applique aussi à une période créée par les seules catégories", () => {
