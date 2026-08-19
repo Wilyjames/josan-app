@@ -238,6 +238,7 @@ function Write-Heartbeat {
         breaker_count = $script:BreakerCount
         waiting_until = $script:HbWaitUntil
         waiting_why = $script:HbWaitWhy
+        boucle_ts = $script:HbBoucle
         cli = $script:HbCli
         model = $Model
         worker_timeout_min = $WorkerTimeoutMin
@@ -296,17 +297,68 @@ function Wait-Marathon {
     return $true
 }
 
+# ----------------------------------------------------------------------
+#  TOUT APPEL ENFANT EST BORNE DANS LE TEMPS.
+#
+#  Mesure du 19.08 : le superviseur est reste VIVANT et MUET pendant
+#  2 h 45. Le filet des 5 min ne l'a pas releve — et il a eu raison, sa
+#  regle est « relever un superviseur MORT », or celui-la respirait.
+#  La cause : ses deux appels enfants — la verification du navigateur et
+#  la porte des migrations — etaient lances SANS borne. Un enfant qui se
+#  fige figeait le pere, indefiniment.
+#
+#  « Vivant » n'est pas « utile » : la meme lecon que le port ouvert qui
+#  ne prouvait pas un navigateur vivant. On borne donc, et au-dela du
+#  delai on tue l'arbre de l'enfant et on rend la main a la boucle.
+# ----------------------------------------------------------------------
+function Invoke-Borne {
+    param([string]$Script, [string[]]$Arguments, [int]$TimeoutSec, [string]$Nom)
+
+    $sortie = Join-Path $RuntimeDir "enfant-$Nom.out"
+    Remove-Item $sortie -Force -ErrorAction SilentlyContinue
+
+    $liste = @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "`"$Script`"") + $Arguments
+    try {
+        $p = Start-Process powershell.exe -ArgumentList $liste -WindowStyle Hidden -PassThru `
+             -RedirectStandardOutput $sortie -RedirectStandardError "$sortie.err" -ErrorAction Stop
+        $null = $p.Handle
+    } catch {
+        return @{ Texte = "LANCEMENT_IMPOSSIBLE : $($_.Exception.Message)"; Code = -3; Tue = $false }
+    }
+
+    $tue = $false
+    if (-not $p.WaitForExit($TimeoutSec * 1000)) {
+        Log "  [$Nom] depasse ${TimeoutSec}s - taskkill de l'arbre."
+        & taskkill.exe /PID $p.Id /T /F 2>$null | Out-Null
+        $tue = $true
+        Start-Sleep -Seconds 2
+    }
+
+    $txt = ""
+    try { if (Test-Path $sortie) { $txt = Get-Content $sortie -Raw } } catch { }
+    try { if (Test-Path "$sortie.err") { $txt += "`n" + (Get-Content "$sortie.err" -Raw) } } catch { }
+    $code = if ($tue) { -1 } else { try { $p.ExitCode } catch { -2 } }
+    return @{ Texte = $txt; Code = $code; Tue = $tue }
+}
+
 function Ensure-BrowserServer {
     $ensure = Join-Path $Repo "scripts\marathon\ensure-browser-server.ps1"
     if (-not (Test-Path $ensure)) {
         Log "ensure-browser-server.ps1 introuvable."
         return $false
     }
-    $out = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $ensure `
-        -Repo $Repo -Port $BrowserPort -ProfilePath $BrowserProfile -Viewport "1440x900"
-    $text = ($out | Out-String)
-    if ($LASTEXITCODE -ne 0 -or $text -notmatch "BROWSER_SERVER_STATUS=READY") {
-        Log "Serveur navigateur pas pret : $($text -replace "`r?`n", ' | ')"
+    # Le script s'accorde 180 s pour demarrer le serveur : on lui laisse
+    # 300 s au total, puis on coupe.
+    $r = Invoke-Borne -Script $ensure -TimeoutSec 300 -Nom "browser" -Arguments @(
+        "-Repo", "`"$Repo`"", "-Port", "$BrowserPort",
+        "-ProfilePath", "`"$BrowserProfile`"", "-Viewport", "1440x900")
+
+    if ($r.Tue) {
+        Log "Verification du navigateur FIGEE - arbre tue, on reessaiera."
+        return $false
+    }
+    if ($r.Code -ne 0 -or $r.Texte -notmatch "BROWSER_SERVER_STATUS=READY") {
+        Log "Serveur navigateur pas pret : $(($r.Texte -replace "`r?`n", ' | ').Trim())"
         return $false
     }
     return $true
@@ -370,6 +422,7 @@ $script:HbState = "BOOT"
 $script:HbLastStatus = ""
 $script:HbWaitUntil = ""
 $script:HbWaitWhy = ""
+$script:HbBoucle = ""
 $script:HbCli = "$cliBoot"
 $script:TicksTotal = 0
 $script:TicksClosed = 0
@@ -397,6 +450,12 @@ try {
     }
 
     while ($true) {
+        # Battement de BOUCLE, distinct du battement d'etat : il date le
+        # dernier passage ici. Un superviseur vivant dont ce battement a
+        # plus de 20 min est FIGE, meme s'il respire — c'est ce que le
+        # tableau de bord regarde depuis le 19.08.
+        $script:HbBoucle = (Get-Date).ToString("o")
+
         # --- Ordres d'arret -------------------------------------------
         if (Test-Path $DoneFile) {
             Log "DONE present - campagne terminee, sortie."
@@ -465,8 +524,12 @@ try {
         $migScript = Join-Path $Repo "scripts\marathon\migration-supabase.ps1"
         $migStatus = "SCRIPT_ABSENT"
         if (Test-Path $migScript) {
-            $migOut = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $migScript -Repo $Repo 2>&1 | Out-String
-            if ($migOut -match "MIGRATION_STATUS=([A-Z_]+)") { $migStatus = $Matches[1] }
+            # Bornee elle aussi : la porte parle a une base distante, et une
+            # requete qui ne revient pas ne doit pas figer la campagne.
+            $rm = Invoke-Borne -Script $migScript -TimeoutSec 900 -Nom "migration" `
+                  -Arguments @("-Repo", "`"$Repo`"")
+            if ($rm.Tue) { $migStatus = "FIGEE" }
+            elseif ($rm.Texte -match "MIGRATION_STATUS=([A-Z_]+)") { $migStatus = $Matches[1] }
             else { $migStatus = "SORTIE_ILLISIBLE" }
         }
         Log "Migrations : $migStatus"

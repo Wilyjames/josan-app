@@ -77,6 +77,19 @@ if (Test-Path $hbPath) {
     Write-Host "Battement       : $($hb.ts)"
     Write-Host ("  etat={0} dernier_statut={1} ticks={2} fermes={3}" -f $hb.state, $hb.last_status, $hb.ticks_total, $hb.ticks_closed)
     if ($hb.waiting_why) { Write-Host ("  attend : {0} (jusqu'a {1})" -f $hb.waiting_why, $hb.waiting_until) }
+    # Un superviseur peut respirer sans rien faire : c'est le battement de
+    # BOUCLE qui le dit, pas le mutex (mesure du 19.08, 2 h 45 de mutisme).
+    if ($hb.boucle_ts) {
+        try {
+            $age = [int]((Get-Date) - [datetime]$hb.boucle_ts).TotalMinutes
+            if ($age -gt 20) {
+                Write-Host ("  /!\ BOUCLE FIGEE depuis {0} min - le superviseur respire mais n'avance pas." -f $age)
+                Write-Host "      Remede : stop-marathon.ps1 -Hart puis -Reprendre."
+            } else {
+                Write-Host ("  boucle : passage il y a {0} min" -f $age)
+            }
+        } catch { }
+    }
 } else {
     Write-Host "Battement       : aucun HEARTBEAT.json (superviseur jamais lance ?)"
 }
