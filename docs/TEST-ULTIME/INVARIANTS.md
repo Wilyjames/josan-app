@@ -890,3 +890,27 @@ les deux gestes de retrait (`state:rechnungzuordnung` v26→v27,
 `plan:week:17.08-23.08.26` v138→v139, `state:eventlog_archiv` v122→v123,
 `state:eventlog` v709→v710), c'est-à-dire l'audit du `n°273` qui fonctionne
 toujours sur le bundle neuf.
+
+---
+
+## 19.08 — RETEST `P2` l.109 · le férié du BÜRO (`n°272` cas ③)
+
+**MONEY — TENU.** Le férié du Büro ajoute `120,00 €` (8 h × 15,00 €) **sur le document Büro
+et nulle part ailleurs** ; les trois surfaces de la paie chantier (Nachweis Baustelle,
+Lohn-Monat, Mitarbeiter-Verlauf) restent **à `165,00 €` au cent**, avant, pendant et après.
+Aucun euro n'est compté deux fois : le même jour n'apparaît jamais sur les deux documents.
+
+**TIME — TENU côté Büro.** Les 8 h du férié et les 8 h du jour Büro se rangent au compte du
+Büro (`Ges. Lohn Stunden 16`) ; le chantier reste à `7,5`. Le palier B0 prouve en plus que
+**les heures SAISIES mais non VALIDÉES ne comptent nulle part** (Bloc 15).
+
+**STATUS / IDENTITY — TENUS.** Le marqueur `buero:true` posé par `kategorienAusDaten` suffit
+à trancher la destination ; l'homme garde un seul `maId` (`74mhuf0`) sur les cinq écrans.
+
+**SINGLE_SOURCE — DEUX BRÈCHES NOMMÉES CE TICK, non refermées :**
+· **`n°275`** (MONEY, P0) — les heures nettes d'UNE Schicht ont **deux autorités** : la paie
+  applique l'Ist-Zeit (`4:00 h → 88,00 €`), le Stundenzettel applique le plan
+  (`7,5 h → 165,00 €`). **77,00 € d'écart sur `Do 20.08.26`**, donnée native de production.
+· **AZK Büro** (P1) — le solde du compte-temps Büro a **deux autorités** sur le MÊME
+  document : panneau `-76`, journal `-140`, et le journal juge contre le contrat de chantier
+  que le panneau déclare inapplicable.

@@ -2708,3 +2708,31 @@ chacun en quatre clés (`state:rechnungzuordnung` v26→v27,
 `state:eventlog` v709→v710). Aucune écriture n'est venue du correctif — il lit et
 affiche. **console `error` = 0** ; **843 requêtes `/rest/v1/`, toutes `[200]`** ;
 Resource Timing : 250 ressources, 189 `/rest/v1/`, **zéro ≥ 400**.
+
+---
+
+## 19.08 — STATE DIFF · RETEST `P2` (jour Büro `P-N272-BUERO-DEZ`)
+
+**BEFORE** — Lohn-Monat Dez `Summe 1 · 7:30 · 165,00 €` ; Büro Dez **aucune écriture**,
+ventilation `T4-MA-STORNO 7,5 · 165,00 € · — · — · —` ; Nachweis **document unique**,
+`FEIERTAG —`, `BÜRO —`, `Lohnkosten-Gesamt 165,00 €`.
+
+**ACTION 1** — « 🕐 Büro-Tag erfassen » : `T4-MA-STORNO · 2026-12-22 · 8 Std · P-N272-BUERO-DEZ`.
+**ACTION 2** — `Validieren` (→ `✓ ADMIN`).
+**ACTION 3** — `×` (suppression du jour `P-*`).
+
+**AFTER (état B, entre ACTION 2 et 3)** — Nachweis **dédoublé** ; Büro : `FEIERTAG = 8`,
+`BÜRO = 8`, `Grundlohn 16 × 15,00 = 240,00 €` dont `Feiertag 120,00 €` ; Baustelle
+**inchangé** ; Lohn-Monat **inchangé** ; ventilation `… 7,5 · 165,00 € · 8 · 120,00 € · —`.
+
+**EXPECTED_CHANGES** — exactement ceux-là, et écrits **avant** le geste (SOLL ⓪).
+
+**UNEXPECTED_CHANGES** — **aucun sur les surfaces métier.** Les écritures du magasin sont
+les **6** attendues : `state:buero` v12→v13→v14, `state:eventlog_archiv` v124→v125→v126,
+`state:eventlog` v711→v712→v713. **Aucune clé de paie, aucun `plan:week:`, aucune clé
+`state:nachweis`.** console `error` **0** ; **2407 `/rest/v1/`, toutes `[200]`**.
+⚠ Ce que le diff a RÉVÉLÉ sans que le geste en soit la cause : le journal AZK du document
+Büro (voir INVARIANTS · SINGLE_SOURCE, et RETEST-QUEUE `P1`).
+
+**RESTORE** — sol rendu à l'identique : les deux onglets disparaissent, `FEIERTAG —`,
+`BÜRO —`, `165,00 €` au Nachweis comme au Lohn-Monat. **Aucun objet `P-*` ne subsiste.**

@@ -19560,3 +19560,138 @@ rétro-compatibilité sans 4ᵉ argument · le cas légitime traverse la chaîne
 une Nr `storniert` posée deux fois **garde son motif** `storno_konflikt` ET reçoit la trace.
 **ROUGE-AVANT MESURÉ** : règle d'avant restaurée le temps d'une course → **5/12 rouges**, dont
 les **deux** directions de la chaîne (⑦ aval et ⑧ amont).
+
+---
+
+## RETEST `P2` (l.109) — `n°272` cas ③ : **LE FÉRIÉ DU BÜRO, JOUÉ À L'ÉCRAN**
+
+**Unité** : RETEST-QUEUE l.109, ouverte par le `n°272` lui-même — le seul des trois cas du
+férié qui **AJOUTE** de l'argent, et le seul qu'aucune donnée de production ne montrait
+(les jours Büro validés étaient **tous** en août 2026, mois sans férié ; décembre, qui porte
+le 25.12, n'avait **aucun** jour Büro).
+**Chunk chargé** : `index-BpHsg73n.js` (relu au `script[src]` AVANT le premier geste).
+**Profil** : Administrator (`👑`), porte `Lohn (automatisch)`.
+**Sujet** : `T4-MA-STORNO` (`maId 74mhuf0`) — choisi parce que c'est **lui** qui porte les
+`165,00 €` de décembre : la clause (b) (« le Lohn-Monat n'en porte AUCUNE trace ») se mesure
+alors sur l'homme dont l'argent est en jeu, pas sur un compte vide.
+
+### ⓪ LE SOLL, ÉCRIT AVANT LE GESTE — ET DÉRIVÉ DE LA PRODUCTION, PAS DU BANC
+Lu à l'écran **avant** toute action, au Nachweis Baustelle de décembre :
+`Grundlohn 7,5 h × **15,00 €** = 112,50 €`. Le **satz du Grundlohn nu de cet homme vaut donc
+15,00 €/h** — mesuré, pas recopié du banc. `stundenProTag = 8`.
+→ **SOLL du férié : 8 h × 15,00 € = `120,00 €`**, au Grundlohn **nu** (`zeitKategorie().zusatz
+= false` : ni Funktionszusatz, ni Zuschlag), **sur le document BÜRO et lui seul**.
+→ **SOLL du chantier : INCHANGÉ AU CENT — `165,00 €`.**
+Le discriminant ① est écarté par les données : l'unique Einsatz de décembre est le **30.12**,
+pas le 25.12 — `gearbeitet` ne contient donc pas le férié.
+
+### ① ÉTAT A — mesuré, cité
+· **Lohn-Monat · Dezember 2026** : `T4-MA-STORNO · 1 · 7:30 · 165,00 € · – · 165,00 € · – ·
+  165,00 €` ; **Summe `1 · 7:30 · 165,00 €`**.
+· **Büro · Dezember 2026** : **aucune écriture** (pas de tableau `Erfasst von`) ; ventilation
+  `T14-MA-B ᶠⁱˣ 0 · 0,00 € · — · 3000,00 € · 168` et `T4-MA-STORNO 7,5 · 165,00 € · — · — · —`.
+· **Nachweis · T4-MA-STORNO · Dezember 2026** : **un seul document** (ni onglet
+  `Nachweis Baustelle` ni `Nachweis Büro` — `bueroTage = 0`), `Teilzeit 80 h`,
+  ligne de catégories `100 SI = 7,5` et **`FEIERTAG —` · `BÜRO —`**, jour unique
+  `Mi 30.12. · 100 SI · 07:00–15:00 · Pause 0,5 · 7,5 · P-TEST22-JAHRESWECHSEL`,
+  `Lohnkosten-Gesamt **165,00 €**`.
+  *(C'est le `n°272` qui tient : avant lui, ce document portait `🎌 1 FEIERTAG` et 120,00 € indus.)*
+
+### ② LE GESTE, EN DEUX TEMPS — ET LE PALIER INTERMÉDIAIRE QUI PROUVE LE BLOC 15
+Porte « 🕐 **Büro-Tag erfassen** » (Lohn ▸ Büro) : `T4-MA-STORNO`, `2026-12-22`, `8` Std.,
+notice `P-N272-BUERO-DEZ · RETEST P2 cas 3` → **Erfassen**.
+**PALIER B0 — saisi, PAS ENCORE VALIDÉ** : la ventilation dit `BÜRO (h) — ⁺⁸` (puce rouge)
+et `BÜRO (€) —` ; et surtout **le Nachweis est RIGOUREUSEMENT identique à l'état A** —
+toujours un seul document, toujours `FEIERTAG —`, toujours `165,00 €`.
+→ **Bloc 15 tenu : seules les heures VALIDÉES font foi.** Le férié du Büro ne naît pas d'une
+saisie, il naît d'une **décision**.
+Puis **Validieren** → la ligne porte `✓ ADMIN`.
+
+### ③ ÉTAT B — LA CLAUSE (a), SUR LE DOCUMENT BÜRO
+Le Nachweis se **dédouble** (`Nachweis Baustelle` ⇄ `Nachweis Büro` — `hatBeides`).
+**Nachweis Büro · T4-MA-STORNO · Dezember 2026** :
+· en-tête `Stand – Arbeitsvertrag: **Büro-Soll nicht hinterlegt**` ;
+· ligne de catégories : **`FEIERTAG = 8`** · **`BÜRO = 8`**, tout le reste `—` ;
+· deux journées : `Di 22.12. · Büro · 8 · Büro` et **`Fr 25.12. · Feiertag · 8 · Feiertag`** ;
+· Lohnkosten : `Grundlohn 16 × 15,00 € = 240,00 €` · **`Feiertag 8 × 15,00 € = 120,00 €`** ·
+  `Büro 8 × 15,00 € = 120,00 €` · `UEZ/NZ/SZ/FZ` **tous `—`** (Grundlohn **nu**, confirmé à
+  l'écran) · `Lohnkosten-Gesamt 240,00 €`.
+→ **`120,00 €` au cent, exactement le SOLL de ⓪ — le cas ③ du `n°272` est PROUVÉ EN PRODUCTION.**
+
+### ④ ÉTAT B — LA CLAUSE (b), SUR LES TROIS SURFACES DU CHANTIER
+· **Nachweis Baustelle** (même homme, même mois, à côté) : **identique à l'état A** —
+  `100 SI = 7,5`, **`FEIERTAG —`, `BÜRO —`**, un seul jour (30.12), `165,00 €`, AZK inchangée.
+· **Lohn-Monat · Dezember 2026** : `Summe 1 · 7:30 · 165,00 € · – · 165,00 € · – · 165,00 €`,
+  **inchangé au cent** ; détail déplié : **une seule ligne**, `Mi 30.12.26 · P-TEST22-
+  JAHRESWECHSEL · 100 SI · 07:00-15:00 · 7:30 · 165,00 €`. Ni journée Büro, ni férié.
+· **Mitarbeiter-Verlauf** (consommateur latéral) : `Dezember 2026 · 1 · 7:30 · 165,00 € · – ·
+  **ABW. BEZ. –** · 165,00 € · – · 165,00 €`. La colonne des absences payées reste vide.
+→ **Le marqueur `buero:true` fait son office : la journée se range au document Büro, et les
+trois portes de la paie chantier n'en voient rien** (elles n'envoient jamais `buero` en source).
+
+### ⑤ CONSOLE · RÉSEAU · ÉCRITURES
+`browser_console_messages` niveau `error` : **0**.
+`/rest/v1/` : **2407 requêtes, TOUTES `[200]`** — zéro 4xx/5xx.
+**6 écritures, et exactement les deux gestes** : `state:buero` v12→v13 puis v13→v14,
+`state:eventlog_archiv` v124→v125 puis v125→v126, `state:eventlog` v711→v712 puis v712→v713.
+**Aucune clé de paie, aucun `plan:week:` touché** — la séparation est vraie jusque dans le magasin.
+
+### ⑥ DIFFÉRENTIEL A → B0 → B → A **FERMÉ**
+Jour `P-*` retiré par la croix `×` de sa ligne. Re-mesuré :
+· Büro décembre : plus aucune écriture, ventilation `T4-MA-STORNO 7,5 · 165,00 € · — · — · —` ;
+· Nachweis : **le document redevient unique** (les deux onglets disparaissent), `FEIERTAG —`,
+  `BÜRO —`, `165,00 €` ;
+· Lohn-Monat décembre : `Summe 1 · 7:30 · 165,00 €`.
+**Sol rendu à l'identique — aucun objet `P-*` ne subsiste en production.**
+
+### ⑦ VERDICT
+**PASS-JOUÉ.** Les deux moitiés de la clause sont tenues : le férié du Büro **est payé**
+(8 h, `120,00 €`, Grundlohn nu, sur le document Büro), et le chantier **n'en porte aucune
+trace** (`165,00 €` au cent, sur les trois surfaces). RETEST-QUEUE l.109 → `CLOSED`.
+
+### ⑧ ⚠ DEUX DÉFAUTS RENCONTRÉS EN CHEMIN, NOMMÉS ICI, MESURÉS À L'ÉCRAN
+Ils ne sont **pas** un effet du geste : le premier se mesure sur **août**, donnée native de
+production, sans aucun objet `P-*`.
+
+**(A) `n°275` — LE STUNDENZETTEL IGNORE L'IST-ZEIT QUE LA PAIE APPLIQUE.** *(MONEY, P0)*
+Même homme, même mois, **même unique Schicht** — `Do 20.08.26 · P-TEST17-STORNO · 100 SI ·
+07:00–15:00` — et **deux documents officiels qui ne disent pas la même chose** :
+· **Lohn-Monat août** (et `Mitarbeiter-Verlauf`) : `1 · **4:00** · **88,00 €**` ;
+· **Nachweis Baustelle août** : `Pause 0,5 · **7,5** · Grundlohn 7,5 × 15,00 € = 112,50 € ·
+  100–SI 7,5 × 7,00 € = 52,50 € · **Lohnkosten-Gesamt 165,00 €**`.
+**`77,00 €` d'écart** entre la feuille d'heures que l'homme signe et la ligne de paie envoyée
+au Steuerberater. **Confirmé par l'application elle-même** (écran `Durchführung` ▸ *Präsenz-
+Kontrolle*) : `P-TEST17-STORNO · Do 20.08.26 · VOM EINSATZLEITER BESTÄTIGT · geplant: 2 ·
+Ersatz: 0 · abwesend: 0 · **mit Ist-Zeit: 1**` — l'Ist-Zeit **existe** et **a été décidée**.
+**CAUSE, lue au code** : `logic.js#lohnEinsatz` passe `ist[e.id]` à `lib/lohn.js#lohnVoll`,
+qui substitue `eff = {...e, von: istRec.von, bis: istRec.bis, net: netMinutes(...)}` dès que
+`istRec.st === "ok"` ; `nachweis.js#nachweisMonat` **n'a pas de paramètre `ist` du tout** et
+construit chaque ligne sur `e.von` / `e.bis` / `H(e.net)` — **le PLAN**. Famille **(ii)** :
+une valeur décidée par un humain, exigée par la porte du Monatsabschluss (« Ist-Zeiten
+entschieden »), et que ce document-là ne lit jamais. Le commentaire du `n°195` **disait déjà
+la règle** (« ils affichent une PLAGE à côté d'un euro calculé sur le RÉEL ») — elle n'a pas
+traversé jusqu'au Stundenzettel.
+
+**(B) LE JOURNAL AZK DU DOCUMENT BÜRO JUGE CONTRE LE CONTRAT DE CHANTIER — QUE LE PANNEAU
+AU-DESSUS DÉCLARE INAPPLICABLE.** *(SINGLE_SOURCE, P1)*
+Mesuré sur le Nachweis Büro de décembre (état B), et **présent aussi sur août** sans objet
+`P-*` : le **panneau** dit `Sollstunden (Vertrag) —`, `Abbau (+) —`, **`AZK NEU -76`** et
+imprime en toutes lettres « *Kein Büro-Soll hinterlegt — dieses Konto rechnet erst mit eigenen
+Büro-Konditionen. **Der Baustellen-Vertrag gilt hier NICHT.*** » ; le **journal, deux lignes
+plus bas**, écrit `2026-12 · AZK Abbau · −64 · **Ist 16 h unter Soll 80 h (Vertrag)** · davor
+-76 · **danach -140**`. **Deux soldes pour un seul compte sur un seul document : `-76` contre
+`-140`.** Pire : le `-76` du panneau vient de la ligne d'août du même journal
+(`Ist 4 h unter Soll 80 h`) — **le panneau affiche donc un Vormonat calculé avec le contrat
+qu'il déclare inapplicable**.
+**CAUSE, lue au code** : `NachweisTab` calcule `ohneEigenenSoll = !bueroSollMonat` et ne le
+passe qu'à **UN** des trois appels de `nachweisMonat` (celui du panneau, l.165).
+`nachweis.js#azkVormonatAuto` (l.469) et `#azkJournalFuer` (l.550) ne le transmettent pas :
+`nachweisMonat` retombe alors sur `ohneEigenenSoll ? null : vertragRoh` → **le contrat de
+chantier**. Les deux fonctions avaient pourtant pris soin de neutraliser `einsaetze`
+(`bereich === "buero" ? [] : einsaetze`) — c'est **la décision du `n°63` qui n'a pas voyagé**,
+pas les sources. Famille **(ii)**.
+
+**CAPTURES** : `docs/AUTOPILOT/local/p2-n272-A-nachweis-dez-feiertag-vide-165.png` ·
+`p2-n272-B-nachweis-buero-feiertag-25-12-120-euro.jpeg` ·
+`p2-n272-C-lohnmonat-dez-165-inchange.jpeg` · `p2-n272-D-sol-rendu-dez-165-buero-efface.jpeg` ·
+réseau `p2-n272-reseau-rest.txt`.

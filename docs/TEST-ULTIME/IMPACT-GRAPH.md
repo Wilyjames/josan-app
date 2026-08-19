@@ -931,3 +931,43 @@ canal), TEST 17 / TEST 48 (les deux chantiers témoins), et toute preuve citant
 `ERLÖS DER PERIODE` ou `ZUGEORDNET (n)`. **Aucune n'est invalidée par ce tick** :
 l'argent est identique au cent avant/après, mesuré à l'écran, et la classe métier
 `zugeordnet` est inchangée — le correctif n'ajoute qu'une trace visible.
+
+---
+
+## 19.08 — arêtes établies par le RETEST `P2` (le férié du BÜRO)
+
+**Toutes mesurées à l'écran ce tick, aucune inventée par prudence.**
+
+`bueroRepository.eintragen` → `state:buero` → `bueroRepository.liste`
+  → **(a)** `BueroTab#eintraege` (tableau des écritures du mois) ;
+  → **(b)** `bueroLohnMonat` → `ventilation` (colonnes `BÜRO (h)` / `BÜRO (€)`) ;
+  → **(c)** `NachweisTab#quellen.buero` → `nachweis.js#kategorienAusDaten`.
+`bueroRepository.pruefen` → `geprueft` → **c'est LUI le déclencheur** : `kategorienAusDaten`
+  ignore toute écriture sans `geprueft` (**mesuré au palier B0** : le Nachweis n'a pas bougé
+  d'un chiffre entre la saisie et la validation).
+
+`kategorienAusDaten#bueroImMonat` (> 0) **×** `einsatzTageVon` (le jour férié **absent** des
+Einsätze) → journée `{ kuerzel:"Feiertag", stunden:8, **buero:true** }`
+  → `NachweisTab#istBuero` → `bueroTage` → `nBuero` (`nachweisMonat`)
+  → `lib/lohn.js#kategorienLohn` (`satz = sd.loehne[maId].std`, Grundlohn **nu**)
+  → écran **Nachweis Büro** : `Feiertag 8 × 15,00 € = 120,00 €`.
+
+**ARÊTE NÉGATIVE, tout aussi mesurée** (elle est la clause (b) du Wortlaut 152) :
+`legacy/App.jsx` / `LohnBereich` **n'envoient jamais `buero`** en source à
+`kategorienAusDaten` → `logic.js#berechneLohnMonat` (Lohn-Monat), `#maVerlauf`
+(Mitarbeiter-Verlauf) et `nBaustelle` **ne peuvent pas** fabriquer de férié.
+Vérifié à l'écran sur les trois : `165,00 €`, `ABW. BEZ. –`, détail à **une seule ligne**.
+
+**NŒUDS NEUFS, ouverts par les deux défauts nommés ce tick :**
+· `logic.js#lohnEinsatz` → `lib/lohn.js#lohnVoll(…, istRec)` → `state:ist` — **arête ABSENTE
+  côté `nachweis.js#nachweisMonat`** (aucun paramètre `ist`). C'est `n°275` : la même Schicht
+  vaut `88,00 €` à la paie et `165,00 €` au Stundenzettel.
+· `NachweisTab#ohneEigenenSoll` → `nachweisMonat` (panneau) — **arête ABSENTE** vers
+  `azkVormonatAuto` et `azkJournalFuer`, qui retombent alors sur `vertragMitVolumen`
+  (le contrat de **chantier**). C'est la ligne `P1`.
+
+**PREUVES TOUCHÉES.** Aucune preuve existante n'est invalidée par ce tick : rien n'a été
+modifié dans le code, l'objet `P-*` a été retiré, et le sol est rendu à l'identique. En
+revanche **`n°275` rend SUSPECTE toute preuve citant un montant du Nachweis Baustelle pour
+une Schicht porteuse d'une Ist-Zeit** — à re-mesurer après correctif (TEST 45, TEST 49,
+TEST 50, les 5 portes d'export, DATEV, Lohnabrechnung PDF).
