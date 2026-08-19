@@ -6,6 +6,8 @@
 //  d'empiler (jamais de spam) ; cache de session pour ne pas réécrire.
 //  Destinataires : Fuhrpark-Manager + Leitung (« on doit recevoir »).
 // ============================================================
+//  n°266 — et elle sait SORTIR : une TÜV renouvelée (ou un véhicule mis hors
+//  service) retire ses propres relances. Voir `hinfaelligeMeldungIds`.
 import { useEffect, useRef } from "react";
 import { useFuhrpark } from "../hooks.js";
 import { tuevMeldungStufen } from "../logic.js";
@@ -22,16 +24,19 @@ export default function FuhrparkWaechter() {
     // On rassemble d'abord, on envoie ensuite EN UN LOT : avec vingt véhicules
     // à deux destinataires, la boucle relisait quarante fois la même liste.
     const lot = [];
+    const soll = []; // ce que la règle émettrait MAINTENANT — cache ignoré
     for (const f of fp.fahrzeuge) {
       if (f.status === "stillgelegt") continue;
       for (const { stufe, tage } of tuevMeldungStufen(f)) {
         const key = `fz-tuev:${f.id}:${stufe}`;
+        const empfaenger = ["dispo:fuhrpark", "dispo:chefin"];
+        for (const an of empfaenger) soll.push(`${key}:${an}`);
         if (gesendet.current.has(key)) continue;
         gesendet.current.add(key);
         const text = tage < 0
           ? `${f.kennzeichen}${f.name ? " · " + f.name : ""} — TÜV ist ABGELAUFEN (${f.tuevBis}).`
           : `${f.kennzeichen}${f.name ? " · " + f.name : ""} — TÜV läuft ${STUFE_TEXT[stufe]} ab (${f.tuevBis}).`;
-        for (const an of ["dispo:fuhrpark", "dispo:chefin"]) {
+        for (const an of empfaenger) {
           lot.push({
             id: `${key}:${an}`, an, typ: "fz_tuev",
             prioritaet: stufe <= 7 ? "kritisch" : stufe <= 30 ? "hoch" : "normal",
@@ -41,8 +46,13 @@ export default function FuhrparkWaechter() {
         }
       }
     }
-    if (lot.length) notificationsRepository.sendeAlle(lot)
-      .catch((e) => console.warn("[fuhrpark] tuev notification", e));
+    // n°266 — SORTIE (§11.1) : une TÜV repoussée, un véhicule `stillgelegt`,
+    // et l'étage franchi ne concerne plus personne. La source est chargée (le
+    // garde ci-dessus), donc une famille absente du soll est vraiment réglée.
+    (async () => {
+      if (lot.length) await notificationsRepository.sendeAlle(lot);
+      await notificationsRepository.raeumeAuf({ praefix: "fz-tuev:", typen: ["fz_tuev"], sollIds: soll });
+    })().catch((e) => console.warn("[fuhrpark] tuev notification", e));
   }, [fp.fahrzeuge]);
 
   return null;

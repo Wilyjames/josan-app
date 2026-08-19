@@ -2200,3 +2200,50 @@ correctif) et **253× `200`** (fenêtre du 2e), **zéro 4xx/5xx** — dumps
 `docs/AUTOPILOT/local/n265-reseau.txt` et `n265b-reseau.txt`. Banc `n265` **23/23 à deux étages**,
 rouge-avant **10/19** (1er correctif) puis **4/23** (2e), les deux par MUTATION du producteur —
 jamais par un import manquant. Suite complète **523 fichiers / 8 077 tests verts**, `eslint` 0.
+
+---
+
+## § `n°266` — LA RELANCE RESTAIT APRÈS QUE TOUT SOIT RENTRÉ
+
+**BEFORE** (19.08 01:55→02:02, chunk `index-B0HKIlEv.js`, profil Administrator)
+
+| lieu | valeur lue |
+|---|---|
+| `Material-QR ▸ Übersicht` | `ARTIKEL DRAUSSEN 1` · `BAUSTELLEN MIT MATERIAL 1` · `MENGE DRAUSSEN 6` · **`ÜBERFÄLLIG 0`** · `ECHTZEIT (29)` |
+| `RÜCKGABEN OFFEN (1)` | le seul témoin `P-TEST40-Kegel · T12-C · 6 draußen · seit 14.08.2026 · zuletzt bei Alex Nguefack` — **la position `FINALTEST Funkgerät · T10-BAU-CONFIRM` a disparu** |
+| cloche Disposition | badge **78** · `FINALTEST Funkgerät · 2 · T10-BAU-CONFIRM — Einsatz beendet, Material noch draußen. Zurückholen oder Träger anschreiben.` (16 Min.) |
+| cloche T14-MA-B | badge **13** · `FINALTEST Funkgerät · 2 · T10-BAU-CONFIRM — bitte ins Lager zurückbringen.` (34 Min.) |
+| cloche T14-MA-C | badge **7** · `FINALTEST Funkgerät · 1 · T10-BAU-CONFIRM — bitte ins Lager zurückbringen.` (20 Min.) |
+
+**ACTION** — aucun geste métier. Le correctif déployé (`index-BnEeSyBk.js`,
+Version ID `5b9975e2-02e1-4877-bdc5-6de26f90bc0a`) fait travailler la sentinelle
+au chargement du shell Dispo : elle se relit et retire ce qu'elle n'émettrait
+plus (`notificationsRepository.raeumeAuf`).
+
+**AFTER** (19.08 02:14→02:19, chunk `index-BnEeSyBk.js` relu au `script[src]`)
+
+| lieu | valeur lue |
+|---|---|
+| cloche Disposition | badge **77** · filtre `Alle` : **0×** `Material-Rückgabe fällig`, **0×** `Material noch draußen`, **0×** `FINALTEST Funkgerät` |
+| cloche T14-MA-B | badge **12** · filtre `Alle` : **0×** relance, **0×** `FINALTEST Funkgerät`, **`Material übernommen` toujours présent (1)** |
+| cloche T14-MA-C | **non re-mesuré** — serveur Playwright figé (voir `BROWSER-WEDGED`) |
+
+**EXPECTED_CHANGES** — trois relances retirées, trois badges à −1.
+**MESURÉ** : deux badges sur trois (`78→77`, `13→12`), le troisième reste dû.
+
+**UNEXPECTED_CHANGES** — aucun. Les familles voisines de la même cloche sont
+intactes des deux côtés : `Material-Übergabe abgelehnt (3×)`, `Mindestbestand
+unterschritten (2×)`, `Material geplant (4×)`, `LN 2× abgelehnt — Eskalation`,
+`ZU ERLEDIGEN 40` côté Dispo ; `Material übernommen` côté T14-MA-B — c'est
+précisément le message voisin que le `n°265` avait pris pour discriminant, et
+il n'a pas bougé.
+
+### VERDICTS TECHNIQUES
+Banc `n266` **15/15 à deux étages** (UNIT 9 · KETTE 6), **rouge-avant 11/15**
+par MUTATION de la règle de sortie (`hinfaelligeMeldungIds` rendue muette) —
+jamais par un import manquant. `eslint` **0** sur les 7 fichiers touchés. Suite
+complète **524 fichiers / 8 092 tests verts** (2ᵉ passage ; le 1ᵉʳ portait un
+`Test timed out in 5000ms` de charge sur `szenario.27b · J5`, vert seul en
+139 ms — voir `FLAKY.md`). Build vert `index-BnEeSyBk.js`, déploiement `EXIT=0`.
+Console et réseau de la fenêtre AFTER : **non relevés** — le navigateur s'est
+figé avant ce relevé, il fait partie de ce qui reste à mesurer.

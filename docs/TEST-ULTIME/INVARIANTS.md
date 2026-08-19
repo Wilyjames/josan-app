@@ -572,3 +572,33 @@ Les KPI du suivi le confirment de leur côté : `6 → 9 → 6` pièces dehors, 
 Baustellen, `1 → 2 → 1` articles — la position est répartie, jamais dupliquée. Le banc
 `n264 ④/⑦/⑨/⑩/⑭` fige la conservation, y compris quand l'histoire porte des mouvements
 annulés (qui, eux, ne sont chez personne).
+
+---
+
+## `n°266` — STATUS : UN OBJET NE PEUT PAS ÊTRE RENTRÉ ICI ET DEHORS LÀ
+
+L invariant **STATUS** dit qu un même objet ne peut pas être actif ici et annulé là
+sans transition tracée. Le `n°266` en est la violation la plus nue rencontrée
+jusqu ici : la position `FINALTEST Funkgerät · T10-BAU-CONFIRM` était **rentrée**
+dans le module Material (`ÜBERFÄLLIG 0`, sortie de `RÜCKGABEN OFFEN`) et
+**dehors** dans les trois cloches, qui affirmaient « Einsatz beendet, Material
+noch draußen » — pendant 16 à 34 minutes, et sans limite : rien, dans
+l ancienne architecture, ne les aurait jamais retirées.
+
+**Ce qui rétablit l invariant** : la survie d une notification de relance est
+désormais décidée par la MÊME autorité que son émission. Tant que le producteur
+la rééméttrait, elle vit ; sinon elle part. Il n y a plus deux vérités possibles
+sur le même fait, donc plus de divergence à surveiller.
+
+**Ce que cela ne couvre PAS encore, et qui reste dû** : les trois autres
+familles de relances (`tankbeleg_mahnung`, `fz_tuev`, `au_fehlt`) portent le
+même correctif mais n ont **aucune preuve écran** de leur sortie — l invariant
+STATUS n est donc rétabli *à l écran* que pour la famille matériel, et pour deux
+de ses trois destinataires. Fichier `RETEST-QUEUE`, lignes `P1` et `P2` du
+`n°266`.
+
+**Contre-épreuve tenue au banc (`n266 ⑦`, ⑫, ⑭)** : le rétablissement ne se paie
+pas en messages perdus — une relance encore due reste (⑫ : la position Kegel
+survit au retour du Funkgerät), une notification d une AUTRE famille reste (⑭),
+et une notification de la MÊME famille écrite par un autre chemin (id non
+déterministe) reste aussi (⑦).

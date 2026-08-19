@@ -17548,3 +17548,96 @@ vérités).
 
 **VERDICT : `PASS-JOUE`** — les quatre écrans rendent le sol au centime sur le
 bundle `index-43JwmQQ0.js`. La ligne `P2` de la file est `CLOSED`.
+
+---
+
+## RETEST `P2` — LA RELANCE « RÜCKGABE FÄLLIG » NE SE RETIRAIT PAS · DÉFAUT `n°266`
+
+**19.08 01:55 → 02:20** · chunk `index-B0HKIlEv.js` relu au `script[src]` AVANT
+le premier geste, puis `index-BnEeSyBk.js` (Version ID
+`5b9975e2-02e1-4877-bdc5-6de26f90bc0a`) après le déploiement.
+Profil **Administrator** (session retrouvée sur disque, aucun re-login).
+
+### ① LE SOL MESURÉ AVANT — LE MATÉRIEL EST RENTRÉ, LES CLOCHES DISENT NON
+
+`Material-QR ▸ 📊 Übersicht` :
+`ARTIKEL DRAUSSEN 1` · `BAUSTELLEN MIT MATERIAL 1` · `MENGE DRAUSSEN 6` ·
+**`ÜBERFÄLLIG 0`** · `ECHTZEIT-ÜBERSICHT — MATERIAL (29)`.
+`RÜCKGABEN OFFEN (1)` ne porte plus que le **témoin** :
+`📦 P-TEST40-Kegel · 🚧 T12-C · 6 draußen · seit 14.08.2026 · 👤 zuletzt bei
+Alex Nguefack`. **La position `FINALTEST Funkgerät · T10-BAU-CONFIRM` a
+DISPARU** de la liste : tout est revenu au Lager.
+
+Et pourtant, les **TROIS** cloches :
+
+| destinataire | badge | texte lu à l'écran |
+|---|---|---|
+| Disposition | **78** | `Material-Rückgabe fällig — FINALTEST Funkgerät · 2 · T10-BAU-CONFIRM — Einsatz beendet, Material noch draußen. Zurückholen oder Träger anschreiben.` (16 Min.) |
+| T14-MA-B | **13** | `Material-Rückgabe fällig — FINALTEST Funkgerät · 2 · T10-BAU-CONFIRM — bitte ins Lager zurückbringen.` (34 Min.) |
+| T14-MA-C | **7** | `Material-Rückgabe fällig — FINALTEST Funkgerät · 1 · T10-BAU-CONFIRM — bitte ins Lager zurückbringen.` (20 Min.) |
+
+### ② LA CAUSE — FAMILLE (iii), LE DÉCLENCHEUR MANQUANT CÔTÉ SORTIE
+
+La sentinelle savait **entrer** : tant que le fait dure, elle réémet le même id
+déterministe et `sende` remplace. Elle ne savait pas **sortir** : le jour où le
+fait cesse, elle n'émet plus rien — donc plus personne ne parle de l'ancien
+message. Pire, `if (!notifs.length …) return` faisait sortir l'effet **avant
+tout**, précisément dans le seul cas où il y avait quelque chose à retirer ; et
+le cache de signature partait de `""`, donc au premier tour d'une page où plus
+rien n'est dû, la signature vide *égalait déjà* le cache.
+
+### ③ LA DÉCISION (autonome) — LA RELANCE VIT TANT QUE LA RÈGLE LA RÉÉMETTRAIT
+
+La file demandait de trancher : caduque quand la position n'a plus rien dehors,
+ou dès qu'elle cesse d'être `überfällig` ? **MOTIF** : le message affirme DEUX
+faits (« Einsatz beendet » ET « Material noch draußen ») ; aucune des deux
+branches seule ne suffit. Le SOLL est donc **ce que le producteur émettrait
+maintenant** — une seule autorité décide de l'émission ET de la survie. Cela
+couvre les deux branches, plus le porteur qui a rendu SA part quand un autre
+garde la sienne, plus le « tout est en Prüfung », plus l'ancien id global
+`…:ma` d'avant le `n°265`.
+
+### ④ LE BALAYAGE DE FAMILLE — ELLES ÉTAIENT QUATRE
+
+Le motif structurel « une sentinelle qui sait entrer et pas sortir » a été
+cherché, pas seulement le fichier. **Quatre** Wächter le portaient :
+
+| sentinelle | ce qui restait dit alors que c'était réglé |
+|---|---|
+| `MaterialWaechter` | le matériel rentré, la relance reste (**mesuré**) |
+| `KraftstoffWaechter` | le Tankbeleg enfin téléversé, la mahnung reste ; et l'étage 14 j s'AJOUTE au 3 j / 7 j au lieu de les remplacer |
+| `FuhrparkWaechter` | la TÜV repoussée (ou le véhicule `stillgelegt`), « TÜV ist ABGELAUFEN » reste |
+| `AbwesenheitWaechter` | l'AU enfin fournie, « AU fehlt » reste chez le MA **et** chez la Verwaltung |
+
+Le geste de sortie vit désormais en **UN seul endroit**
+(`notificationsRepository.raeumeAuf`), pas en quatre copies : quatre copies
+auraient divergé, et c'est cette divergence-là qui laisse une cloche mentir.
+
+### ⑤ LE GARDE QUI COMPTE AUTANT QUE LA RÈGLE
+
+Une source **pas encore chargée** ressemble trait pour trait à un problème
+résolu : `offeneRueckgaben([], …)` rend `[]` exactement comme « tout est
+rentré ». Sans garde, le premier render d'une page effacerait **toutes** les
+relances en cours. Chaque sentinelle refuse donc de balayer tant que sa source
+n'est pas là (`mat.laedt`, inventaire vide, **personnel vide** — il sert de
+repli d'identification pour les remises anciennes sans `empfaengerId`).
+
+### ⑥ VERDICT À L'ÉCRAN, SUR LE CHUNK NEUF `index-BnEeSyBk.js`
+
+Rien à cliquer : la sentinelle travaille au chargement du shell Dispo.
+
+* **Disposition — badge `78` → `77`.** Sous le filtre `Alle` : **0** occurrence
+  de `Material-Rückgabe fällig`, **0** de `Material noch draußen`, **0** de
+  `FINALTEST Funkgerät`. Les voisines sont intactes : `3× Material-Übergabe
+  abgelehnt`, `2× Mindestbestand unterschritten`, `4× Material geplant`,
+  `LN 2× abgelehnt — Eskalation`, `ZU ERLEDIGEN 40`.
+* **T14-MA-B — badge `13` → `12`.** Sous `Alle` : **0** relance, **0**
+  `FINALTEST Funkgerät` — et **`Material übernommen` est TOUJOURS LÀ (1)** : le
+  balayage n'a pris que ce qu'il avait écrit.
+* **T14-MA-C — NON RE-MESURÉ** : le serveur Playwright s'est figé juste avant
+  (trois timeouts sur trois outils différents, drapeau `BROWSER-WEDGED` posé).
+  **Cette ligne ne se déclare donc pas prouvée** ; la file garde son `P2`
+  ouvert pour ce seul écran.
+
+**VERDICT : `PASS-PARTIEL` — deux destinataires sur trois prouvés à l'écran.**
+Le correctif est déployé et mesuré ; il manque la troisième cloche.

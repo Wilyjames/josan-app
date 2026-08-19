@@ -1,40 +1,42 @@
 PROTOCOL=v6
-PHASE=P1 → **mode RETEST** (2 lignes `OPEN` : une `P2` née de ce tick, une `P3` ancienne)
-CURSOR=**RETEST `P2` — la relance « Rückgabe fällig » ne se retire pas quand le matériel est rentré** (RETEST-QUEUE, dernière ligne)
-STATUS=✅ **TICK_CLOSED — défaut `n°265` joué, corrigé DEUX FOIS, prouvé à l'écran.** Chunks relus au
-  `script[src]` AVANT chaque geste : `index-C8RPg4sN.js` (défaut) → **`index-DKoRjjLf.js`** →
-  **`index-B0HKIlEv.js`**. ① **JOUABLE SANS TOUCHER AU PLAN** : la relance exige `baustelleEnde < now`,
-  et `T10-BAU-CONFIRM` (KW 33, dernier jour **So 16.08**) est terminée. Semis sur l'article jetable
-  `FINALTEST Funkgerät` : **2 → T14-MA-B**, **1 → T14-MA-C**, deux Mitarbeiter DE LA CAMPAGNE — une
-  notification part sur un téléphone, jamais celui d'un vrai salarié. ② **DÉFAUT** : `ÜBERFÄLLIG 0→1`,
-  **T14-MA-C (1 pièce) reçoit « Rückgabe fällig · 3 »**, **T14-MA-B (2 pièces sur 3) RIEN** — et dans la
-  même cloche, juste dessous, « Material übernommen · **1 Stück** ». ③ **CORRECTIF 1** : la répartition
-  sort de `echtzeitUebersicht` (n°264) → `material/logic.js#traegerAnteile`, **une autorité, deux
-  lecteurs** ; l'id vient du mouvement (`empfaengerId`), plus d'un nom qui se rabattait sur `b.wer` =
-  **l'opérateur du Lager**. Verdict : B `· 2 ·`, C passe de 3 à 1 (même entrée, badge inchangé).
-  ④ **LE SOL RENDU A RÉVÉLÉ UN DOUBLON, ET IL ÉTAIT DE MOI** : le storno rend les Übergaben UNE PAR UNE,
-  le survivant devient « le premier » et mon id `…:ma` s'ajoutait à son `…:ma:<id>` (badge 12→13). **Un id
-  qui dépend de la composition du groupe n'est pas déterministe.** ⑤ **CORRECTIF 2** : id = **(position ×
-  personne)** (`rueckgabeFaelligBasis`), l'ancienne `…:ma` sans émetteur est **RETIRÉE** (`zurueckziehen`,
-  §11.1). ⑥ **VERDICT, même semis rejoué** : **exactement UNE** relance chacun (`· 2 ·` / `· 1 ·`), **le
-  geste qui avait échoué ne double plus** (badge 13), sol rendu `1 · 1 · 6 · 0` · `ECHTZEIT (29)` ·
-  `5 im Lager`. ⑦ **VOISIN re-joué** (n°264, rendu STALE par le refactor) :
-  `ECHTZEIT (31)` = `1 · T14-MA-C` + `2 · T14-MA-B` + `2 · Lager` = **5** ; témoins `P-TEST40-Kegel`
-  immobiles aux six états. Console **0**, réseau **zéro 4xx/5xx**. Détail : STATE-DIFFS § n°265.
-LAST_CLOSED=**`n°265`** · banc 23/23 à deux étages · rouge-avant **10/19** puis **4/23** (par MUTATION du producteur) · suite **523 fichiers / 8 077 verts** · `eslint` 0 · NEXT_DEFECT=**n266**
-LAST_COMMIT=`daf5e54` · LAST_BUILD=**`index-B0HKIlEv.js`** · Version `3894eba8-1ace-4515-9d06-90a04603ddde`
+PHASE=P1 → **mode RETEST** (4 lignes `OPEN` : `P1` neuve, `P2` du n°266 encore due, `P2` bundle, `P3` ancienne)
+CURSOR=**RETEST `P2` — finir le n°266 : la cloche de T14-MA-C** (RETEST-QUEUE, ligne 91)
+STATUS=⚠ **TRANSIENT_FAILURE — le navigateur s'est figé APRÈS le déploiement, avant le 3ᵉ écran.**
+  Défaut `n°266` mesuré, corrigé, déployé, prouvé **aux deux tiers**. ① **SOL AVANT**
+  (`index-B0HKIlEv.js`) : `FINALTEST Funkgerät` est INTÉGRALEMENT rentré — `1 · 1 · 6 · 0`
+  (**ÜBERFÄLLIG 0**), la position a quitté `RÜCKGABEN OFFEN (1)` où ne reste que le témoin
+  `P-TEST40-Kegel · T12-C · 6` — et **les TROIS cloches disent le contraire** : Dispo (78)
+  « Einsatz beendet, **Material noch draußen** », T14-MA-B (13) « · 2 · », T14-MA-C (7) « · 1 · ».
+  ② **FAMILLE (iii), CÔTÉ SORTIE** : la sentinelle savait ENTRER (id déterministe, `sende`
+  remplace) et pas SORTIR ; pire, `if (!notifs.length) return` sortait AVANT tout, précisément
+  quand il y avait à retirer, et le cache partait de `""` = la signature vide. ③ **DÉCISION** :
+  la relance vit **tant que la règle la rééméttrait** — le message affirme DEUX faits (« beendet »
+  ET « noch draußen »), aucune des deux branches proposées ne suffit ; une seule autorité pour
+  l'émission ET la survie. ④ **BALAYAGE DE FAMILLE : ELLES ÉTAIENT QUATRE** — Material, Kraftstoff
+  (Beleg arrivé), Fuhrpark (TÜV repoussée), Abwesenheit (AU fournie) ; le geste de sortie vit en
+  **UN** endroit, `notificationsRepository.raeumeAuf`. ⑤ **LE GARDE QUI COMPTE AUTANT QUE LA
+  RÈGLE** : une source pas encore chargée est indiscernable d'un problème résolu → aucune
+  sentinelle ne balaie sans sa source (banc ⑨/⑮). ⑥ **VERDICT ÉCRAN** (`index-BnEeSyBk.js`, relu
+  au `script[src]`) : Dispo **78 → 77**, filtre `Alle` = **0×** relance, **0×** « noch draußen »,
+  voisines intactes (`3× Übergabe abgelehnt`, `2× Mindestbestand`, `4× Material geplant`,
+  `ZU ERLEDIGEN 40`) ; T14-MA-B **13 → 12**, **0×** relance et **`Material übernommen` toujours
+  là** — le balayage n'a pris que ce qu'il a écrit. ⑦ **MANQUE** : T14-MA-C (7 → 6 attendu) +
+  console/réseau — 3 timeouts sur 3 outils, drapeau `BROWSER-WEDGED` posé pour le superviseur.
+LAST_CLOSED=**aucune ligne fermée ce tick** (la `P2` reste ouverte pour un écran) · banc `n266`
+  **15/15** à deux étages · rouge-avant **11/15** par MUTATION de la règle de sortie · suite
+  **524 fichiers / 8 092 verts** (2ᵉ passe ; 1 timeout de charge, cf. FLAKY) · `eslint` 0 · NEXT_DEFECT=**n267**
+LAST_COMMIT=(ce tick) · LAST_BUILD=**`index-BnEeSyBk.js`** · Version `5b9975e2-02e1-4877-bdc5-6de26f90bc0a`
   · AUTH_STATE=**authentifié** (session retrouvée sur disque, AUCUN re-login ; profil Administrator)
-OPEN_RESERVES=inchangées : second écran de Bertan/Chris (flux de bienvenue, écriture sur profil RÉEL
-  refusée) · `materialOffen` l. 3238 · `P0` paie sous compte non-Lohn · `state:lohnabschluss` · écriture
-  d'un rôle · TEST 8·10·11·12·15·16·23·24·46·56③·57·58 · n°240·242·245·247·249·250 · `datencenterBadge`
-  · `heuteMonat` · limite Kraftstoff · `schichtTor` · 🏠 · `bestandsLage`/`lageVon`
-REOPENED_CHAINS=aucun · REOPENED_AXES=aucun · STALE_PASSES=**aucune** (n°264 re-joué) · FLAKY_BLOCKERS=**aucun**
-OPEN_RETESTS=**2** — `P2` : la relance **reste** dans les trois cloches quand le matériel est rentré
-  (`ÜBERFÄLLIG 0`, `5 im Lager`, la Disposition lit encore « Material noch draußen ») — famille (iii) côté
-  SORTIE, doctrine §11.1 déjà écrite ; `P3` : `lib/planNachricht.js` annonce le matériel d'un jour annulé.
-NEXT_ACTION=jouer le `P2` : trancher QUAND la relance devient caduque (position vidée, ou fin de
-  l'`überfällig`), retirer par les ids déterministes connus, re-mesurer les TROIS cloches — ce
-  retrait nettoie aussi les 3 notifications `P-n265` laissées en production (TEST-DATA). ⚠ Autres
-  nettoyages : `P-N260-PROJEKT` + `N-001` ; blob photo orphelin du 19.08 01:33 ; article `FINALTEST
-  Funkgerät`. ⚠ Arbre : `package*.json` + `capacitor.config.json` = Capacitor/iOS de Wilfrid, jamais
-  touchés ; les dumps du MCP tombent à la RACINE du dépôt — déplacés ce tick dans `docs/AUTOPILOT/local/`.
+OPEN_RESERVES=inchangées : 2ᵉ écran Bertan/Chris · `materialOffen` l. 3238 · `P0` paie hors Lohn ·
+  `state:lohnabschluss` · écriture d'un rôle · TEST 8·10·11·12·15·16·23·24·46·56③·57·58 ·
+  n°240·242·245·247·249·250 · `datencenterBadge` · `heuteMonat` · limite Kraftstoff · `schichtTor` · 🏠
+REOPENED_CHAINS=aucun · REOPENED_AXES=aucun · FLAKY_BLOCKERS=**aucun** (9ᵉ contention, EXPLIQUÉ)
+STALE_PASSES=**`n°265` côté T14-MA-C** (sa cloche n'a pas été rouverte après le déploiement)
+OPEN_RETESTS=**4** — `P2` n°266 : la cloche de T14-MA-C ; `P1` : la SORTIE des 3 autres sentinelles
+  (déployée, jamais rencontrée par l'écran) ; `P2` : le bundle `index-BnEeSyBk.js` doit rendre
+  Material-QR, Lohn-Monat, Kraftstoff, Projekte, Postfach ; `P3` : `planNachricht.js`.
+NEXT_ACTION=rouvrir la cloche de **T14-MA-C** (Administrator → MITARBEITER-ANSICHT → T14-MA-C →
+  cloche, filtre `Alle`) : badge **7 → 6** et **0×** « Material-Rückgabe fällig » ; puis console
+  (error) + réseau sur la fenêtre. Alors seulement la `P2` ferme. ⚠ Nettoyages : `P-N260-PROJEKT`
+  + `N-001` ; blob photo orphelin du 19.08 01:33 ; `FINALTEST Funkgerät`. ⚠ Arbre : `package*.json`
+  + `capacitor.config.json` = Capacitor/iOS de Wilfrid, jamais touchés.

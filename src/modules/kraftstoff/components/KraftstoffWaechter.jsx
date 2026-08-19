@@ -19,6 +19,8 @@
 //  Ce composant ne rend RIEN : il vit à côté de la cloche, comme ses frères
 //  MaterialWaechter et FuhrparkWaechter.
 // ============================================================
+//  n°266 — et elle sait SORTIR : le Beleg arrivé (ou l'étage supérieur
+//  atteint) retire ses propres relances. Voir `hinfaelligeMeldungIds`.
 import { useEffect, useRef } from "react";
 import { useLeitstand } from "../hooks.js";
 import { belegFehltSeitTagen, MAHN_STUFEN } from "../logic.js";
@@ -34,6 +36,7 @@ export default function KraftstoffWaechter({ aktiv = true }) {
     const jetzt = new Date();
     // Rassembler puis envoyer EN UN LOT — une lecture pour tout le paquet.
     const lot = [];
+    const soll = []; // ce que la règle émettrait MAINTENANT — cache ignoré
     for (const a of lt.anfragen) {
       const tage = belegFehltSeitTagen(a, jetzt);
       if (tage == null) continue;
@@ -44,6 +47,8 @@ export default function KraftstoffWaechter({ aktiv = true }) {
       const beleg = a.beleg;
       const belegId = (beleg && beleg.id) || a.id;
       const key = `ks-beleg-mahnung:${belegId}:${stufe.tage}`;
+      if (a.maId) soll.push(key);
+      if (stufe.tage >= 14) soll.push(key + ":kf");
       if (gesendet.current.has(key)) continue;
       gesendet.current.add(key);
 
@@ -67,8 +72,14 @@ export default function KraftstoffWaechter({ aktiv = true }) {
         });
       }
     }
-    if (lot.length) notificationsRepository.sendeAlle(lot)
-      .catch((e) => console.warn("[kraftstoff] Mahnungen", e));
+    // n°266 — SORTIE (§11.1) : le Beleg arrivé fait taire sa relance, et
+    // l'étage franchi remplace le précédent au lieu de s'y ajouter (Wortlaut
+    // §39 : pas de doublons). Le garde plus haut assure que la source existe.
+    (async () => {
+      if (lot.length) await notificationsRepository.sendeAlle(lot);
+      await notificationsRepository.raeumeAuf({ praefix: "ks-beleg-mahnung:",
+        typen: ["tankbeleg_mahnung"], sollIds: soll });
+    })().catch((e) => console.warn("[kraftstoff] Mahnungen", e));
   }, [aktiv, lt.anfragen]);
 
   return null;

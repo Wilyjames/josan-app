@@ -22,6 +22,8 @@
 //  Ce composant ne rend RIEN : il vit à côté de la cloche, comme ses frères
 //  KraftstoffWaechter, MaterialWaechter et FuhrparkWaechter.
 // ============================================================
+//  n°266 — et elle sait SORTIR : l'AU enfin fournie retire ses propres
+//  relances, à tous ses destinataires. Voir `hinfaelligeMeldungIds`.
 import { useEffect, useRef } from "react";
 import { krankOhneAU, AU_ESKALATION_EMPFAENGER } from "../logic.js";
 import { notificationsRepository } from "../../notifications/repository.js";
@@ -30,17 +32,24 @@ export default function AbwesenheitWaechter({ antraege = [], mitarbeiter = [], a
   const gesendet = useRef(new Set());
 
   useEffect(() => {
-    if (!aktiv || !antraege.length) return;
+    // n°266 — le balayage de sortie a besoin de TOUTES ses sources : sans le
+    // personnel, `maId` reste vide et le soll perdrait les avis adressés aux
+    // Mitarbeiter, qu'on retirerait alors comme s'ils étaient réglés.
+    if (!aktiv || !antraege.length || !(mitarbeiter || []).length) return;
     const idVon = new Map((mitarbeiter || [])
       .filter((m) => m && m.name).map((m) => [String(m.name).trim().toLowerCase(), m.id]));
     const lot = [];
+    const soll = []; // ce que la règle émettrait MAINTENANT — cache ignoré
     for (const f of krankOhneAU(antraege)) {
       if (!f.stufe) continue;                      // trop tôt : la liste suffit
       const cle = `au-fehlt:${f.id}:${f.stufe.tage}`;
-      if (gesendet.current.has(cle)) continue;
-      gesendet.current.add(cle);
       const zeitraum = `${f.von} – ${f.bis}`;
       const maId = idVon.get(String(f.name || "").trim().toLowerCase());
+      if (maId) soll.push(cle);
+      if (f.stufe.tage >= 14)
+        for (const rolle of AU_ESKALATION_EMPFAENGER) soll.push(`${cle}:${rolle}`);
+      if (gesendet.current.has(cle)) continue;
+      gesendet.current.add(cle);
       if (maId) {
         lot.push({ id: cle, an: "ma:" + maId, typ: "au_fehlt",
           prioritaet: f.stufe.prioritaet, titel: f.stufe.titel,
@@ -55,8 +64,13 @@ export default function AbwesenheitWaechter({ antraege = [], mitarbeiter = [], a
             ziel: { view: "abwesenheiten" } });
       }
     }
-    if (lot.length) notificationsRepository.sendeAlle(lot)
-      .catch((e) => console.warn("[abwesenheit] AU-Mahnungen", e));
+    // n°266 — SORTIE (§11.1) : l'AU fournie, l'Antrag retiré, l'étage franchi
+    // qui remplace le précédent. Le garde plus haut assure que la source
+    // existe : sur une liste vide on ne balaie pas, on ne sait rien.
+    (async () => {
+      if (lot.length) await notificationsRepository.sendeAlle(lot);
+      await notificationsRepository.raeumeAuf({ praefix: "au-fehlt:", typen: ["au_fehlt"], sollIds: soll });
+    })().catch((e) => console.warn("[abwesenheit] AU-Mahnungen", e));
   }, [aktiv, antraege, mitarbeiter]);
 
   return null;

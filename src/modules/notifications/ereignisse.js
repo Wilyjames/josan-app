@@ -484,6 +484,47 @@ export function rueckgabeFaelligNotifikationen(offen = [], traegerVon = () => []
   return out;
 }
 
+/** n°266 — LA SORTIE D'UNE FAMILLE DE RELANCES AUTOMATIQUES (§11.1).
+ *
+ *  Une sentinelle sait ENTRER : tant que le fait dure, elle réémet le même id
+ *  déterministe et `sende` remplace. Elle ne savait pas SORTIR : le jour où le
+ *  fait cesse, elle n'émet plus rien — donc plus personne ne parle de l'ancien
+ *  message, et il reste, à affirmer un fait qui n'est plus vrai. Mesuré en
+ *  production le 19.08 : le matériel `FINALTEST Funkgerät` était intégralement
+ *  rentré (`ÜBERFÄLLIG 0`, la position avait quitté `RÜCKGABEN OFFEN`) et les
+ *  TROIS cloches disaient encore « Einsatz beendet, Material noch draußen ».
+ *  Famille (iii), le déclencheur manquant, côté sortie.
+ *
+ *  LA RÈGLE : ce que l'émetteur émettrait MAINTENANT (`sollIds`) est la seule
+ *  liste légitime. Tout ce qui porte SA marque (préfixe d'id ET, si donné, un
+ *  de ses types) sans y figurer n'a plus d'objet. Une seule autorité décide de
+ *  l'émission ET de la survie — deux règles séparées finissent par diverger.
+ *
+ *  LE PRÉFIXE EST LA SIGNATURE DE L'ÉMETTEUR : sans lui on retirerait les
+ *  messages du même type écrits par quelqu'un d'autre (un envoi manuel, un
+ *  seed, un futur trigger serveur), qui portent un id non déterministe.
+ *
+ *  APPELANT : ne jamais balayer sur une source VIDE — une donnée pas encore
+ *  chargée ressemble trait pour trait à un fait résolu, et le balayage
+ *  effacerait tout. Le garde est chez l'appelant, qui seul sait lire sa source.
+ */
+export function hinfaelligeMeldungIds(liste = [], sollIds = [], { praefix, typen } = {}) {
+  const marke = clean(praefix);
+  if (!marke) return []; // sans signature, on ne retire rien
+  const behalten = new Set((sollIds || []).filter(Boolean).map(String));
+  const arten = typen && typen.length ? new Set(typen) : null;
+  return (liste || [])
+    .filter((n) => n && n.id && String(n.id).startsWith(marke)
+      && (!arten || arten.has(n.typ))
+      && !behalten.has(String(n.id)))
+    .map((n) => n.id);
+}
+
+/** La marque de la famille « Rückgabe fällig » : le préfixe que
+ *  `rueckgabeFaelligBasis` pose devant TOUS ses ids (position, porteur, dispo,
+ *  et l'ancien `…:ma` global d'avant le n°265). */
+export const RUECKGABE_FAELLIG_PRAEFIX = "material-rg-faellig:";
+
 /** Décision sur un Vorschlag du radar → l'Einsatzplanung est informée
  *  (Wortlaut : les Vorschläge sont connectés à l'Einsatztabelle). */
 export function materialVorschlagEntschiedenNotif({ titel, status, wer, notiz } = {}) {

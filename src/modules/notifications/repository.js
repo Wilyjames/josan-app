@@ -22,6 +22,7 @@ import { backendFuer } from "../../data/backendFlag.js";
 import { DISPO_ALLOW } from "../../lib/roles.js";
 import { queryClient } from "../../data/queryClient.js";
 import { hinweiseZuNotifications, wendeStatusAn, wirdGeliefert } from "./logic.js";
+import { hinfaelligeMeldungIds } from "./ereignisse.js";
 
 export function notificationsBackend() {
   if (DEMO) return "demo";
@@ -201,6 +202,19 @@ const demo = {
   async zurueckziehen(id) {
     const avant = demoListe().length;
     demoStore = demoListe().filter((n) => n.id !== id);
+    return { entfernt: avant - demoStore.length };
+  },
+  // n°266 — la SORTIE des sentinelles, même règle en démo (sinon le banc de
+  // recette montrerait une cloche qui ne sait qu'entrer).
+  async meldungenVomTyp(typen) {
+    const arten = typen && typen.length ? new Set(typen) : null;
+    return demoListe().filter((n) => n && (!arten || arten.has(n.typ)));
+  },
+  async zurueckziehenAlle(ids) {
+    const weg = new Set((Array.isArray(ids) ? ids : []).filter(Boolean).map(String));
+    if (!weg.size) return { entfernt: 0 };
+    const avant = demoListe().length;
+    demoStore = demoListe().filter((n) => !weg.has(String(n.id)));
     return { entfernt: avant - demoStore.length };
   },
   async savePushSubscription(sub, userAgent) {
@@ -494,6 +508,35 @@ const kv = {
     kvSendeKette = kvSendeKette.then(schreiben, schreiben);
     return kvSendeKette;
   },
+  /** n°266 — L'ÉMETTEUR DOIT POUVOIR SE RELIRE POUR SORTIR (§11.1).
+   *  `list(who)` filtre par DESTINATAIRE : une sentinelle qui écrit au porteur
+   *  ET à la Disposition ne se retrouve dans aucune des deux listes, donc ne
+   *  peut pas savoir ce qu'elle a laissé derrière elle. Cette lecture-ci est
+   *  celle de l'émetteur, pas d'un écran : aucun statut lu/accusé n'y est
+   *  appliqué, et rien n'en sort vers la cloche. */
+  async meldungenVomTyp(typen) {
+    const v2 = (await sGet(KV_NOTIF_V2_KEY, [])) || [];
+    const arten = typen && typen.length ? new Set(typen) : null;
+    return v2.filter((n) => n && (!arten || arten.has(n.typ)));
+  },
+  /** Retrait EN LOT — une seule lecture-écriture pour tout le paquet. Le
+   *  retrait un-par-un réécrivait la liste entière autant de fois qu'il y
+   *  avait d'ids, et deux retraits concurrents se perdaient : même file
+   *  sérielle que l'émission. N'écrit que s'il retire vraiment. */
+  async zurueckziehenAlle(ids) {
+    const weg = new Set((Array.isArray(ids) ? ids : []).filter(Boolean).map(String));
+    if (!weg.size) return { entfernt: 0 };
+    let entfernt = 0;
+    const schreiben = async () => {
+      const alt = (await sGet(KV_NOTIF_V2_KEY, [])) || [];
+      const bleibt = alt.filter((n) => !(n && weg.has(String(n.id))));
+      entfernt = alt.length - bleibt.length;
+      if (entfernt) await sSet(KV_NOTIF_V2_KEY, bleibt);
+      return { entfernt };
+    };
+    kvSendeKette = kvSendeKette.then(schreiben, schreiben);
+    return kvSendeKette;
+  },
 };
 
 // ------------------------------------------------------------
@@ -655,6 +698,34 @@ export const notificationsRepository = {
   async erinnern(who, id, stunden) { return backends[notificationsBackend()].erinnern(who, id, stunden); },
   // §11.1 — l'émetteur retire sa cloche quand le fait est réglé.
   async zurueckziehen(id) { return backends[notificationsBackend()].zurueckziehen(id); },
+  // n°266 — la SORTIE d'une sentinelle : se relire, puis retirer en lot. Comme
+  // `sende`/`sendeAlle`, ces deux-là travaillent TOUJOURS sur le sidecar KV,
+  // qui reste écrit même en mode tables (Doppelschreiben 24.07) : lire ailleurs
+  // laisserait la sentinelle aveugle sur ce qu'elle a elle-même posé.
+  async meldungenVomTyp(typen) {
+    const be = notificationsBackend();
+    return backends[be === "tables" ? "kv" : be].meldungenVomTyp(typen);
+  },
+  async zurueckziehenAlle(ids) {
+    const be = notificationsBackend();
+    const r = await backends[be === "tables" ? "kv" : be].zurueckziehenAlle(ids);
+    if (r && r.entfernt) queryClient.invalidateQueries({ queryKey: ["notifications"] });
+    return r;
+  },
+  /** n°266 — LE GESTE DE SORTIE D'UNE SENTINELLE, EN UN SEUL ENDROIT.
+   *  Se relire, comparer au soll, retirer. Les quatre Wächter l'appellent :
+   *  quatre copies de ce geste auraient fini par diverger, et c'est cette
+   *  divergence-là qui laisse une cloche affirmer un fait périmé.
+   *  ⚠ L'appelant garantit que sa source est CHARGÉE — un soll vide sur une
+   *  donnée absente ne se distingue pas d'un problème résolu. */
+  async raeumeAuf({ praefix, typen, sollIds } = {}) {
+    if (!praefix) return { entfernt: 0, ids: [] };
+    const posee = await this.meldungenVomTyp(typen);
+    const ids = hinfaelligeMeldungIds(posee, sollIds, { praefix, typen });
+    if (!ids.length) return { entfernt: 0, ids };
+    const r = await this.zurueckziehenAlle(ids);
+    return { entfernt: (r && r.entfernt) || 0, ids };
+  },
   async savePushSubscription(sub, userAgent) { return backends[notificationsBackend()].savePushSubscription(sub, userAgent); },
   async deletePushSubscription(endpoint) { return backends[notificationsBackend()].deletePushSubscription(endpoint); },
   async hatPushSubscription(endpoint) { return backends[notificationsBackend()].hatPushSubscription(endpoint); },
