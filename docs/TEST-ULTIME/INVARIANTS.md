@@ -789,3 +789,26 @@ la fin du tick de fermeture ; `GESAMT 5` / `GESAMT 10` inchangés.
 seule, **une seule écriture** au total (`state:dispoprofiles`, le `drole` courant
 du compte — conséquence du changement de profil, aucun fait métier).
 
+### 19.08 07:47 — MONEY · MATERIAL · STATUS · SINGLE_SOURCE : le même fait, lu de deux écrans
+
+Mesuré pendant la garde de bundle de la ligne `P2` l.98 (RETEST en lecture pure,
+`index-rX2WSb4-.js`). Une garde de bundle relit ; elle n'est pas obligée de
+recouper. Ces deux recoupements s'offraient sur le dossier `P-TEST17-STORNO` et
+valent d'être inscrits, parce qu'ils testent l'autorité d'un fait, pas l'aspect
+d'un écran :
+
+| fait | écran A (autorité) | écran B (consommateur) | verdict |
+|---|---|---|---|
+| **l'euro de carburant de la Schicht du 20.08** | `Kraftstoff ▸ Leitstand` : `Vorschlag 8,62 €` / **`Freigegeben 7,00 €`** / `Beleg 7,00 €` | `Baustellen-Postfach ▸ P-TEST17-STORNO ▸ KRAFTSTOFF & TANKBELEGE` : **`7,00 €`** · `54 km` · `4.3 L` · `1 TANKBELEG` (`T14-MA-B · Speyer · 18.08.26`) | **MONEY / SINGLE_SOURCE tenus** — c'est le **libéré** qui voyage, pas le **proposé**. Le dossier de chantier ne recalcule pas l'euro, il le reçoit |
+| **les 3 pièces de `P-TEST17-MATERIAL`** | `Material-QR ▸ Echtzeit` : `3 · P-TEST17-STORNO · NICHT IM BESTAND` | `Postfach ▸ MATERIAL` : `Mi 19.08.26 · 3 · Storniert` | **MATERIAL / STATUS tenus** — même quantité, et un objet annulé ici n'est pas actif là |
+
+**MONEY, chiffre pour chiffre, inchangé au repère** : `Summe 3 · 19:00 ·
+88,00 € · −6,98 € · 81,02 €` (Lohn automatique) ; comptes MA Kraftstoff
+`−28,48 / −0,59 / 0,00 / 0,00` ; `13,98 € bisher diesen Monat` — cette dernière
+valeur étant celle **corrigée** par le `n°267`, sa persistance sur le bundle
+suivant est la vraie mesure : un correctif d'argent qui ne survit pas au
+déploiement suivant n'a rien corrigé.
+
+**Aucun invariant écrit ce tick** : zéro verbe `POST`/`PATCH`/`PUT`/`DELETE` sur
+les 872 requêtes `/rest/v1/`. Rien à restaurer, rien à nettoyer.
+

@@ -18460,3 +18460,109 @@ est prouvée **par les 8 avis d'Alex**, qui sont précisément de cette espèce 
 mais le cas symétrique — un id non déterministe chez un homme qui ne porte plus
 rien — a **disparu du produit** avec le correctif, et aucun écran ne peut plus
 le fabriquer. Il reste tenu par le banc `n268` (étage UNIT, la règle de sortie).
+
+---
+
+## RETEST `P2` l.98 — LA GARDE DE BUNDLE SUR `index-rX2WSb4-.js` · **CLOSED**
+
+**19.08.2026 07:44 → 07:47 · production · Administrator · zéro code touché**
+
+La règle de la maison posée au `n°246` : **tout déploiement livre un bundle
+ENTIER**, donc un correctif d'un module oblige à relire ce que les autres
+rendaient. La ligne `P2` l.98 poursuivait cette dette depuis trois bundles
+successifs (`index-BnEeSyBk.js` → `index-L0XS2Cyp.js` → `index-rX2WSb4-.js`),
+chaque déploiement re-ciblant la ligne avant qu'elle soit soldée. Les cinq
+cloches et `Bestand & Radar` ont été relus aux deux ticks du `n°268`. **Restaient
+cinq surfaces. Elles sont lues. Toutes les cinq rendent ce qu'elles rendaient.**
+
+**LE CHUNK, AUX DEUX BOUTS.** `script[src]` = `index-rX2WSb4-.js` **avant le
+premier geste** et **après le dernier** — identique, Version ID
+`abc1b79d-5d55-46ab-bea6-4db9511c9823`. Aucun déploiement intercalé : la mesure
+porte bien sur un seul et même produit.
+
+**① `Material-QR ▸ Übersicht`** — onglet actif vérifié à `className="on"`, pas
+au coup d'œil. KPI **`1 ARTIKEL DRAUSSEN · 1 BAUSTELLEN MIT MATERIAL · 6 MENGE
+DRAUSSEN · 0 ÜBERFÄLLIG`** = le `1 · 1 · 6 · 0` du sol rendu du `n°265`.
+**`ECHTZEIT-ÜBERSICHT — MATERIAL (29)`** — 29 lignes, à l'unité.
+**`RÜCKGABEN OFFEN (1)`** = `P-TEST40-Kegel · 🚧 T12-C · 6 draußen · seit
+14.08.2026 · 👤 zuletzt bei Alex Nguefack`. **Le témoin Kegel est intact** : le
+ménage du `n°268` a retiré l'avis obsolète sans emporter la position réelle —
+c'est la même chose vue d'un autre écran que la cloche d'Alex.
+
+**② `Lohn` — LES DEUX PORTES DU `n°241`, OUVERTES TOUTES LES DEUX.** Le piège
+d'homonymie de menu est reconsigné : deux entrées de navigation mènent à deux
+écrans différents qui parlent du même mois.
+
+* porte `Lohn-Monat` → `LOHN-GRUNDLAGE AUGUST 2026 — ALLE MITARBEITER` :
+  `Summe 3 · 19:00 · 88,00 € · – · 88,00 €`, plus le panneau
+  `LOHN-FREIGABE (LO) — OFFEN IM AUGUST 2026` (11 jours de chantier sans coche).
+* porte `Lohn (automatisch)` → `LOHN-MONAT — AUTOMATISCH` : **`Summe 3 · 19:00 ·
+  88,00 € · – · 88,00 € · −6,98 € · 81,02 €`** — au centime, colonnes `ABZÜGE` et
+  `AUSZAHLUNG €` comprises. Et **`MONATSABSCHLUSS — August 2026 · 16 OFFEN`**,
+  dont le 16 **se décompose à l'écran** au lieu d'être cru sur parole :
+  `4 offen` (Alle Stunden bestätigt) + `6 offen` (Leistungsnachweise vollständig)
+  + `6 offen` (Lohn ohne schwere Auffälligkeit) ; les quatre autres portes
+  (`Ist-Zeiten`, `Tankbelege`, `Kosten-Vorschläge`, `Lohn-Klärungen`) disent
+  `in Ordnung`. Le `PRÜFASSISTENT · 2026-08` annonce `⚠ 4 SCHWERE PUNKTE OFFEN`
+  (T14-MA-B 2 · T4-MA-STORNO 2).
+
+**③ `Kraftstoff`** — `ANFRAGEN — FREIGABE (0 offen)` ; **`13,98 € bisher diesen
+Monat`** : **la correction du `n°267` tient sur le bundle neuf** — le mois ne
+remaigrit plus quand le justificatif rentre ; `22,81 € hochgerechnet auf den
+Monat` ; `imp-da-ab-1100 · teuerstes Fahrzeug · 13,98 €`. Onglet `🧾 Belege &
+Konten` : les trois phases **`FREIGEGEBEN — BELEG FEHLT (1)`** ·
+**`BELEG ERHALTEN — PRÜFUNG (1)`** · **`ABGESCHLOSSEN (0)`** ; et
+**`MITARBEITER-KONTEN — SALDEN & AUFRECHNUNG (4)`** = **`daniel-hebinger
+−28,48 €` · `22zxqsj −0,59 €` · `T14-MA-B 0,00 €` · `T4-MA-STORNO 0,00 €`**.
+
+**④ `Projekte & Nachträge`** — `PROJEKTE & NACHTRÄGE (8)` ; **`P-N260-PROJEKT ·
+📋 P-N260 · ⚖ 1 NACHTRAG OFFEN · 2 Schichten · 15.0 h`** : le sol rendu du
+`n°260` est là, avec son nachtrag ouvert. Registre : `— ohne Kunde — ·
+11 Baustelle(n) · 17 Schichten`.
+
+**⑤ `Baustellen-Postfach`** — `P-TEST17-STORNO · 20.08.26`, sélection vérifiée à
+**`select.value = "17.08-23.08.26|2"`**, la propriété DOM et non l'`innerText`
+(piège maison : un `innerText` ne prouve jamais l'état d'un `select`).
+`OHNE LN: 1 · OHNE RE: 2` ; `Do 20.08.26 — LN ✓ · 📎 öffnen · zugeordnet von
+T4-MA-STORNO · 17.08.26` — **le dossier du `n°262R` survit au bundle** ;
+`Mi 19.08.26 — Storniert` ; `EREIGNISSE 1 · Storniert 19.08.26`.
+
+**DEUX CROISEMENTS LATÉRAUX, GRATUITS, MESURÉS DANS LA FOULÉE.** Une garde de
+bundle relit ; elle n'est pas obligée de recouper. Ces deux-là s'offraient :
+
+* le bloc `KRAFTSTOFF & TANKBELEGE` du Postfach dit **`7,00 € · 54 km · 4.3 L ·
+  1 TANKBELEG`** (`⛽ T14-MA-B · 7,00 € · Bahnhofstr. 5, 67346 Speyer ·
+  18.08.26`) — **exactement le `Freigegeben 7,00 €`** que le Leitstand Kraftstoff
+  affiche pour la même Schicht `P-TEST17-STORNO` du jeudi 20.08. Deux modules,
+  un seul euro (invariant MONEY, `SINGLE_SOURCE`).
+* le bloc `MATERIAL` du Postfach dit `Mi 19.08.26 · P-TEST17-MATERIAL · 3 ·
+  Storniert` — **le même objet** que la ligne `📦 P-TEST17-MATERIAL · 3 ·
+  P-TEST17-STORNO · NICHT IM BESTAND` de l'Echtzeit-Übersicht. Même quantité,
+  même statut de fond, deux écrans (invariants MATERIAL et STATUS).
+
+**⑥ CONSOLE ET RÉSEAU.** Console niveau `error` = **0** (1 message en tout sur
+toute la session). Réseau : **872 requêtes `/rest/v1/`, toutes `[200]`, ZÉRO
+4xx/5xx**. Resource Timing en contre-mesure : 250 ressources, dont 189
+`/rest/v1/` toutes `200`, **zéro ≥ 400**.
+
+**⑦ ZÉRO ÉCRITURE DE TOUT LE TICK.** Pas un seul verbe `POST`, `PATCH`, `PUT`
+ou `DELETE` dans les 872 requêtes — **pas même `state:dispoprofiles`**, qui
+s'était écrit au tick précédent. La différence est instructive et vaut d'être
+notée : ce PATCH est l'effet de `legacy/App.jsx` l. 1272-1275 sur un **changement**
+de profil en cours de session ; ici le profil a été **CHOISI à l'écran d'accueil
+`Profil wählen`**, et ce premier choix n'écrit rien. Aucun objet `P-*` créé,
+aucun semis, rien à nettoyer. Le sol est rendu par construction.
+
+**VERDICT : `PASS-JOUE` — LA LIGNE `P2` l.98 EST `CLOSED`.** La dette de bundle
+ouverte par le `n°266` et repoussée par deux déploiements successifs est soldée :
+les onze surfaces qu'elle nommait (5 cloches + `Bestand & Radar` aux ticks du
+`n°268`, puis `Material-QR ▸ Übersicht`, les **deux** portes du Lohn, `Kraftstoff`
+aux deux onglets, `Projekte & Nachträge`, `Baustellen-Postfach`) ont toutes été
+relues sur `index-rX2WSb4-.js`, valeurs citées, aucune divergence.
+
+Captures : `retest-l98-A-material-qr-uebersicht-1-1-6-0-echtzeit-29.png`,
+`retest-l98-B-lohn-automatisch-summe-3-19h-88-00-moins-6-98-81-02-16-offen.png`,
+`retest-l98-C-kraftstoff-konten-28-48-0-59-0-00-0-00-bisher-13-98.png`,
+`retest-l98-D-postfach-p-test17-storno-ln-ok-7-00-eur-54km.png`,
+`retest-l98-reseau-rest.txt`.
+
