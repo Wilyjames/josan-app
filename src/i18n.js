@@ -2692,6 +2692,20 @@ Object.assign(I18N.ro,{
   "Nicht bestätigbar":"Nu poate fi confirmat",
   "Vorbei — die Einsatzleitung bestätigt":"Trecut — conducerea intervenției confirmă aceste zile"});
 
+// n°270 — le message du plan nomme desormais la journee annulee au lieu d y
+// envoyer quelqu un. Ces phrases partent sur le telephone du salarie : elles ne
+// doivent retomber en allemand dans aucune des cinq autres langues.
+Object.assign(I18N.fr,{
+  "Fällt aus":"Annulé","Bitte nicht anreisen.":"Merci de ne pas te déplacer.","Ausfall":"Annulation"});
+Object.assign(I18N.en,{
+  "Fällt aus":"Cancelled","Bitte nicht anreisen.":"Please do not travel there.","Ausfall":"Cancellation"});
+Object.assign(I18N.tr,{
+  "Fällt aus":"İptal","Bitte nicht anreisen.":"Lütfen gelmeyin.","Ausfall":"İptal"});
+Object.assign(I18N.pl,{
+  "Fällt aus":"Odwołane","Bitte nicht anreisen.":"Prosimy nie przyjeżdżać.","Ausfall":"Odwołanie"});
+Object.assign(I18N.ro,{
+  "Fällt aus":"Anulat","Bitte nicht anreisen.":"Te rugăm să nu te deplasezi.","Ausfall":"Anulare"});
+
 const LOCALES={de:"de-DE",fr:"fr-FR",en:"en-GB",tr:"tr-TR",pl:"pl-PL",ro:"ro-RO"};
 function activeLocale(){return LOCALES[LANG]||LOCALES.de;}
 

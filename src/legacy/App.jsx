@@ -14,7 +14,7 @@ import { schichtStatusSpur } from "../lib/planspur.js";
 import { wochenFenster, inBloecken, ordneNachIndex } from "../lib/ladeplan.js";
 import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";
 import { emLow, tsLabel, clean, isX, euro, parseHM, fmtH, initials, normTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
-import { planNachricht, planNachrichtenAlle } from "../lib/planNachricht.js";
+import { planNachricht, planNachrichtenAlle, findetStatt } from "../lib/planNachricht.js";
 import { urlaubsAnspruchStandard } from "../lib/vertrag.js";
 import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, urlaubAnspruchAnzeige, urlaubRestAnzeige, uebertragGueltig, belegteTageAusFakten, urlaubGenommenEffektiv } from "../modules/verwaltung/logic.js";
 import { istTeamModus, DEMO, setDemo, sGet, sSet, istKollision, modus, schreibFehlerText } from "../lib/storage.js";
@@ -4862,7 +4862,10 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
   const curMsg=cur?planNachricht(cur,week,eins,wi,hinweise,data.stammdaten):"";
   const curTel=telOf(cur);const curKey=`${week.tag}_${cur}`;
   const curSent=!!waState[curKey];const curOk=!!conf[curKey];
-  const curCount=eins.filter(e=>e.name===cur).length;
+  // n°270 : le compteur de l ecran doit dire le MEME nombre que l apercu du
+  // message qu il affiche a cote — sinon la meme page annonce « 2 Einsatze »
+  // au-dessus d un texte qui en annonce 1 et un Ausfall.
+  const curCount=eins.filter(e=>e.name===cur&&findetStatt(e)).length;
   const nSent=names.filter(n=>waState[`${week.tag}_${n}`]).length;
   const nOk=names.filter(n=>conf[`${week.tag}_${n}`]).length;
   return(<div className="wax">
@@ -4877,7 +4880,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
     </div>
     {names.length?<div className="wax-grid">
       <div className="wax-list">
-        {names.map(n=>{const sent=!!waState[`${week.tag}_${n}`];const ok=!!conf[`${week.tag}_${n}`];const cnt=eins.filter(e=>e.name===n).length;
+        {names.map(n=>{const sent=!!waState[`${week.tag}_${n}`];const ok=!!conf[`${week.tag}_${n}`];const cnt=eins.filter(e=>e.name===n&&findetStatt(e)).length;
           return(<button key={n} className={"wax-row"+(n===cur?" on":"")} onClick={()=>setSelName(n)}>
             <span className={"wax-dot"+(ok?" ok":sent?" sent":"")}/>
             <span className="wax-rn">{n}</span>

@@ -574,6 +574,19 @@ export function buildICS(name,data,hinweise){
     const en=new Date(s);const tb=parseHM(bis||"16:00"),tv=parseHM(von||"07:00");
     en.setHours(Math.floor(tb/60),tb%60,0,0);if(tb<=tv)en.setDate(en.getDate()+1);
     const hw=hinweise[`${e.wi}_${e.block}`]||"";
+    // n°270 · 2e occurrence de la meme famille que planNachricht : le fichier
+    // calendrier est l autre document qui dit au salarie « sois la ». Il naissait
+    // de `nextShifts` -> `geplanteSchicht` -> `wirk.zaehlt`, donc VRAI pour un
+    // « Ausfallschicht bezahlt » : le telephone posait un rendez-vous complet et
+    // TROIS rappels (dont « Schicht MORGEN — PSA bereitlegen ») pour une Schicht
+    // qui n a pas lieu. L evenement n est pas retire — un calendrier deja importe
+    // ne se corrige que par le MEME UID — il est marque annule : STATUS:CANCELLED
+    // est le mot de la norme iCalendar, les applications de calendrier le lisent.
+    const faellt=niemandVorOrt(e.status);
+    if(faellt){
+      const grund=(e.wirk&&e.wirk.label)||e.status||"Ausfall";
+      ics+=`BEGIN:VEVENT\r\nUID:josan-${slug(name)}-${i}@josan\r\nDTSTAMP:${icsStamp(new Date())}\r\nDTSTART:${icsStamp(s)}\r\nDTEND:${icsStamp(en)}\r\nSTATUS:CANCELLED\r\nSUMMARY:ENTFÄLLT: ${e.baustelle}\r\nDESCRIPTION:${grund} — bitte nicht anreisen.\r\nEND:VEVENT\r\n`;
+      return;}
     const desc=[`Funktion: ${e.funktion}`,e.tp?`Treffpunkt: ${e.tp}`:"",e.ap?`Ansprechpartner: ${e.ap}`:"",
       `Kunde: ${e.kunde||"-"}${e.anr?` · A-Nr. ${e.anr}`:""}`,hw?`HINWEIS: ${hw}`:"","",
       "PSA:",...psaFor(data.stammdaten,e.funktion).map(x=>"• "+x),"","SICHERHEIT:",...safeFor(data.stammdaten,e.funktion).slice(0,4).map(x=>"• "+x)]
