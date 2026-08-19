@@ -18990,3 +18990,34 @@ réponse, rouvrir.
   celui déjà déployé — la clé `test` est lue par vitest, pas par le build
 * **aucun déploiement** : aucun fichier de production touché
 * **aucun objet `P-*`** créé, rien à nettoyer
+
+### ⑩ UN SECOND WORKER TOURNAIT PENDANT CE TICK — et c'est matériel pour ⑧
+
+Constaté **après coup**, en relisant `git log` avant de pousser : le commit
+`c802e01` (« une facture, un chantier, une seule autorité ») a été écrit
+**pendant ce tick**, à 09:56:03 — 29 secondes avant le mien. Ce n'est pas
+mon travail. La condition **DOUBLE-SUPERVISEUR** du 18.08 (deux `START` à
+5 minutes d'écart, le mutex n'a pas tenu) **n'est pas résorbée**.
+
+**Ce que cela ne change pas** : ce tick est une unité d'**outillage**, jouée
+au banc. Le commit concurrent ne touche que `docs/` — **aucun fichier source
+n'a bougé pendant mes courses**, donc aucune mesure n'est faussée.
+Vérifié aussi qu'aucun contenu n'a été perdu dans les deux sens : les deux
+workers ont indexé le fichier de l'autre, `git diff c802e01 HEAD` sur
+`RETEST-QUEUE.md` est **vide** et la ligne `P0` du voisin est **présente**
+dans `HEAD`.
+
+**Ce que cela change, et qui compte pour ⑧** : la charge machine pendant mes
+courses comportait **un second worker dont je ne contrôlais pas l'activité**.
+C'est très probablement l'explication de ce que ⑧ constate sans pouvoir le
+résoudre — la course qui a rougi (`import 1860 s`) tombait dans une phase
+lourde du voisin, et mes quatre tentatives de reproduction (692 → 1346 s)
+dans des phases plus calmes. **Je ne pouvais pas convoquer une charge dont
+je n'étais pas la source.**
+
+Cela ne réhabilite pas le différentiel manquant — cela **nomme pourquoi il
+manque**, ce qui vaut mieux qu'un « non reproductible » sec.
+
+**Aucun kill**, conformément au contrat : le worker ne tue jamais, le
+superviseur est l'autorité de concurrence. Le fait est déposé ici et dans
+RESUME.
