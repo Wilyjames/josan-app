@@ -614,14 +614,51 @@ export function echtzeitUebersicht({ inventar = [], bewegungen = [], weeks = [],
     const st = artikelStand(a, bewegungen);
     const meine = [...(bewegungen || [])].filter((b) => b && b.artikelId === a.id)
       .sort((x, y) => String(y.ts || "").localeCompare(String(x.ts || "")));
-    const letzteAll = meine[0] || null;
+    // ------------------------------------------------------------------
+    //  n°263 (19.08) — LA LIGNE LAGER NOMMAIT « DEFEKT » CE QUI NE L'EST PAS.
+    //
+    //  Mesuré en production, aux deux états d'un différentiel : sur 10 cônes
+    //  dont 5 dehors et 1 rendu cassé, la ligne disait `4 · … · DEFEKT`
+    //  pendant que `Bestand & Radar` disait `DEFEKT 1 · VERFÜGBAR 4`. Les 4
+    //  nommés « defekt » étaient EXACTEMENT les 4 qui ne le sont pas, et la
+    //  cassée n'apparaissait nulle part. Une remise saine de plus, et le mot
+    //  disparaissait tout entier (`5 · ZURÜCK IM LAGER`) alors qu'une pièce
+    //  est toujours cassée : le statut suivait le DERNIER mouvement.
+    //
+    //  Les deux moitiés de la même ligne se contredisaient par construction :
+    //  `imLager` = bestand − draußen − defekt EXCLUT la casse, et on lui
+    //  collait le mot de la casse. Un chef de dépôt lisait « 4 cassés » là où
+    //  il y en avait 1, et le filtre `defekt` du sélecteur rendait cette ligne.
+    //
+    //  `st.defekt` existe, il est exact, et l'inventaire l'affiche déjà dans
+    //  sa propre colonne (App.jsx l. 6463) — ce lecteur-ci ne le lisait pas :
+    //  famille (ii), une valeur que personne ne lit.
+    //
+    //  DÉCISION : la ligne se DÉDOUBLE, comme partout ailleurs dans le module
+    //  (`lagerInventar` a sa colonne DEFEKT, `bestandsLage` son état `defekt`
+    //  parmi les neuf). Une ligne pour le disponible, une ligne pour la casse,
+    //  chacune portant SA quantité, SON dernier mouvement et SON mot. Le
+    //  disponible cesse de parler de la casse ; la casse cesse de dépendre de
+    //  ce qui a bougé en dernier.
+    // ------------------------------------------------------------------
+    const istDefektRueckgabe = (b) => !!b && b.typ === "rueckgabe" && b.zustand === "defekt";
+    // Le dernier mouvement qui a touché le DISPONIBLE : un retour cassé n'y
+    // change rien (il déplace la pièce de `draußen` vers `defekt`).
+    const letzteVerfuegbar = meine.find((b) => !istDefektRueckgabe(b)) || null;
+    const letzteDefekt = meine.find(istDefektRueckgabe) || null;
     // ---- la ligne LAGER (le stock réel, même à zéro) ----
     rows.push({
       material: a.name, menge: st.imLager, standort: clean(a.standort) || "Lager",
       baustelle: "—", empfaenger: "—",
-      letzteBewegung: bewegungLabel(letzteAll), datum: (letzteAll && letzteAll.ts) || null,
-      status: letzteAll && letzteAll.typ === "rueckgabe"
-        ? (letzteAll.zustand === "defekt" ? "defekt" : "zurück im Lager") : "im Lager",
+      letzteBewegung: bewegungLabel(letzteVerfuegbar), datum: (letzteVerfuegbar && letzteVerfuegbar.ts) || null,
+      status: letzteVerfuegbar && letzteVerfuegbar.typ === "rueckgabe" ? "zurück im Lager" : "im Lager",
+    });
+    // ---- la ligne DEFEKT : au dépôt, et hors du disponible ----
+    if (st.defekt > 0) rows.push({
+      material: a.name, menge: st.defekt, standort: clean(a.standort) || "Lager",
+      baustelle: "—", empfaenger: "—",
+      letzteBewegung: bewegungLabel(letzteDefekt), datum: (letzteDefekt && letzteDefekt.ts) || null,
+      status: "defekt",
     });
     // ---- unterwegs : Depot-Ausgaben pas encore bestätigt (Bloc 22 : les
     //      répondues/storniert/fehlgeschlagen ne sont plus « en route ») ----

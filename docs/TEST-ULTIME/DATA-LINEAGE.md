@@ -369,4 +369,17 @@ ADDITIONNE sans les confondre.
 
 ⚠ **À NE PAS CONFONDRE** — `DEFEKT` (colonne de `Bestand & Radar`, autorité `artikelStand.defekt`) et
 le **statut** `defekt` de l'`ECHTZEIT-ÜBERSICHT` (dérivé du dernier mouvement) : deux faits, deux
-autorités, et le second ne compte rien. Même piège que `draußen` vs quantité planifiée (n°262).
+autorités, et le second ne comptait rien. Même piège que `draußen` vs quantité planifiée (n°262).
+
+✅ **19.08 — LE DOUBLE EMPLOI EST SUPPRIMÉ (`n°263`).** C'était le cas « deux calculs pour un même
+fait » que ce registre existe pour trancher, et il est tranché dans le sens de l'autorité : le statut
+`defekt` de l'aperçu ne se dérive plus du dernier mouvement, il **porte `st.defekt`** sur une ligne à
+lui. Lignage désormais unique et vérifié à l'écran aux deux bouts :
+
+`zustand: "defekt"` d'une `rueckgabe` (écrit par `repository.js#bewegungBuchen`, formulaire
+`↩ Zurücknehmen` ou `#uebergabeBestaetigen`) → **autorité `logic.js#artikelStand.defekt`** →
+consommateurs : `lagerInventar.defekt` (colonne DEFEKT de `Bestand & Radar`, App.jsx l. 6463) ·
+`lagerInventar.verfuegbar` (qui le soustrait) · **`echtzeitUebersicht` ligne `defekt`** (nouveau
+lecteur) · `bestandsLage.defekt` via le statut de cette ligne (`bestandslage.js#lageVon`).
+Mesure du 19.08 02:00 : à l'état B, `Bestand & Radar` dit `DEFEKT 1 · VERFÜGBAR 4` et l'aperçu dit
+`1 defekt` + `4 zurück im Lager` — **les mêmes nombres, du même calcul**.

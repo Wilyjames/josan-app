@@ -1965,3 +1965,68 @@ Capture : `n263-D-refus-defekt-1-verfuegbar-3`.
 ⚠ **RESTE P-\* À NETTOYER** : le blob photo uploadé à 01:33 (`P-N258-ablageort.png`) demeure dans
 `state:fileindex` (v21→22) — le mouvement qui le portait a été supprimé, le fichier est donc **orphelin**.
 Rien ne l'affiche ; à retirer au ménage de fin de campagne.
+
+---
+
+## `n°263` — LA LIGNE DU DISPONIBLE PORTAIT LE NOM DE LA CASSE (19.08 01:56→02:01)
+
+Chunk **`index-43JwmQQ0.js`**, Version ID `1bfbc438-9184-4a18-b8f2-78302f6cf768`, relu au `script[src]`
+AVANT le premier geste et APRÈS le dernier. Article `P-TEST40-Kegel` (`bestand 10`, `mindest 3`).
+Sonde `prompt`/`confirm`/`alert` armée AVANT, restée VIDE, retirée dans le tick.
+
+**BEFORE (état A)** — `ECHTZEIT (29)` · KPI `1 · 1 · 6 · 0` · `RÜCKGABEN OFFEN (1)`
+`Bestand & Radar` : `10 Stück | 6 | – | 4 | 3`
+Aperçu, lignes de l'article : `4 | Lager | — | — | Rückgabe | 18.08.2026 | zurück im Lager` ·
+`6 | Alex Nguefack | T12-C | Alex Nguefack | Ausgabe (Depot) | 18.08.2026 | zugewiesen` ·
+2 lignes `Plan (Mosaik)` (`3 bei Mitarbeiter` 17.02.2027, `0 im Lager` 15.02.2027).
+**Aucune ligne `defekt`** — et c'est exact : `DEFEKT` vaut `–`.
+
+**ACTION 1** — `Material-QR ▸ 📊 Übersicht ▸ RÜCKGABEN OFFEN ▸ ↩ Zurücknehmen / Details ▸
+↩ Zurücknehmen (zurück ins Lager)` : `Baustelle = T12-C (6)`, `Menge = 1`, `Zustand = defekt`,
+`Notiz = P-N263 Kontrolle — Kegel gebrochen`. Champs relus à leur `value` ; `✓ Zurücknehmen` né
+`disabled: true`, ouvert par la saisie.
+
+**AFTER (état B)** — `ECHTZEIT (30)` — la table gagne UNE ligne, et c'est la bonne :
+
+| | menge | standort | letzte Bewegung | datum | status |
+|---|---|---|---|---|---|
+| ligne DEFEKT (**neuve**) | **1** | Lager | Rückgabe | **19.08.2026** | **`defekt`** |
+| ligne LAGER | **4** | Lager | Rückgabe | **18.08.2026** | **`zurück im Lager`** |
+| ligne draußen | 5 | Alex Nguefack | Ausgabe (Depot) | 18.08.2026 | `zugewiesen` |
+
+`Bestand & Radar` : `10 | 5 | 1 | 4 | 3`. **Somme des lignes = 4 + 1 + 5 = 10 = Bestand.**
+AVANT le correctif, la même mesure donnait UNE ligne `4 … DEFEKT` et une somme de **9**.
+Noter la date de la ligne LAGER : elle reste au **18.08** — un retour cassé ne change pas le
+disponible, donc il ne date pas sa ligne. Chaque ligne date de SON propre dernier mouvement.
+
+**ACTION 2** — sélecteur de statut de l'aperçu → `defekt`.
+**AFTER** — **une seule ligne rendue : `📦 P-TEST40-Kegel | 1 | Lager | — | — | Rückgabe |
+19.08.2026 | defekt`**. C'est la conséquence que la file nommait (« un chef de dépôt lit *4 cassés*
+là où il y en a 1 ») : elle est levée. Capture `n263-B-filtre-defekt-une-ligne-1`.
+
+**ACTION 3 (contre-épreuve)** — même porte, un seul champ changé : `Menge = 1`,
+`Zustand = einsatzbereit`, `Notiz = P-N263 Gegenprobe — heil zurueck`.
+**AFTER (état C)** — ligne LAGER `5 … 19.08.2026 … zurück im Lager` (le retour sain l'a datée) et
+**la ligne `1 … defekt` EST TOUJOURS LÀ**. Avant le correctif, l'état C effaçait le mot :
+l'écran disait `5 … ZURÜCK IM LAGER` pendant qu'une pièce restait cassée.
+`Bestand & Radar` : `10 | 4 | 1 | 5 | 3`. Somme `5 + 1 + 4 = 10`.
+Capture `n263-C-etat-C-5-zurueck-et-1-defekt-persiste`.
+
+**ACTION 4 (sol rendu)** — `🕓 Journal ▸ 🗑` sur les deux mouvements de campagne. La boîte auditée
+nomme sa cible (`P-TEST40-Kegel · 1 · T12-C`) et exige un motif (`P-N263 Sol rendu - Kontrollfall
+beendet`), sous le nom de l'opérateur.
+
+**AFTER (état A′)** — `ECHTZEIT (29)` · KPI `1 · 1 · 6 · 0` · `RÜCKGABEN OFFEN (1)` ·
+`Bestand & Radar` `10 | 6 | – | 4 | 3` · les 4 lignes de l'article **identiques à l'état A**.
+Capture `n263-D-sol-rendu-10-6-tiret-4-3`.
+
+**EXPECTED_CHANGES** — la ligne LAGER perd le mot `defekt` ; une ligne `defekt` apparaît avec la
+quantité de `artikelStand.defekt` ; le filtre `defekt` rend cette ligne ; la somme des lignes de
+l'article vaut le `Bestand` à chaque état.
+**UNEXPECTED_CHANGES** — **aucun**. Témoins immobiles sur le bundle neuf : `ARTIKEL IM LAGER 25`,
+`AKTUELL DRAUSSEN 6`, `UNTER MINDEST 0`, `LAGERWERT 600,00 €`, `INVENTAR (25)`, et les 6 pièces du
+n°258 chez Alex Nguefack rendues intactes. Console **0 erreur** ; réseau **1 315 requêtes
+`/rest/v1/`, toutes `2xx`, zéro 4xx/5xx**, dont **6 écritures et pas une de plus** :
+`state:material` v82→83 · `state:notifv2` v746→747 · `state:material` v83→84 ·
+`state:notifv2` v747→748 · `state:material` v84→85 · `state:material` v85→86.
+**Aucun blob photo** cette fois (le formulaire de Rückgabe n'en demande pas) : rien d'orphelin.

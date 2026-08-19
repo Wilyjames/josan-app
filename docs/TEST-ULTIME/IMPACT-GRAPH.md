@@ -534,6 +534,29 @@ Arêtes établies **par le code lu et par l'écran mesuré** (TEST 59) :
 - `abschlussAmpel` ← `materialOffen` ← `DRAUSSEN_STATUS(statut de position)`
 - `postfachMaterial` → volet `MATERIAL` du Baustellen-Postfach (colonnes Status/Standort)
 
+**Arêtes ajoutées au `n°263` (19.08), mesurées à l'écran** — la topologie a changé : l'aperçu était
+branché sur le DERNIER MOUVEMENT pour dire `defekt`, il est désormais branché sur l'AUTORITÉ.
+
+```
+zustand:"defekt" d'une rueckgabe ──► artikelStand()  ◄── AUTORITÉ du fait « cassé »
+   (bewegungBuchen · uebergabeBestaetigen)   │  .defekt   .imLager   .draussen
+                                             ├─► lagerInventar() ─► colonnes DEFEKT / VERFÜGBAR
+                                             │                       (Bestand & Radar, App.jsx 6463)
+                                             ├─► echtzeitUebersicht() ─┬─► ligne LAGER (imLager)
+                                             │        ▲ n°263 : arête   └─► ligne DEFEKT (st.defekt)  ◄ NEUVE
+                                             │        NEUVE — avant, le             │
+                                             │        mot venait du dernier         └─► filtre de statut
+                                             │        mouvement, pas d'ici              « defekt » (MaterialVerfolgung)
+                                             └─► inventarRadar / nachbestellRadar (via imLager)
+
+echtzeitUebersicht() ──(menge + status)──► bestandsLage() ─► les neuf états (§6.3)
+        arête établie au banc n°263 ⑨ ; écran `📉 Lage & Analyse` = RESERVE
+```
+
+Conséquence pour les futurs balayages : **toute preuve portant sur `DEFEKT` doit désormais atteindre
+DEUX écrans** — `Bestand & Radar` (colonne) et `ECHTZEIT-ÜBERSICHT` (ligne + filtre). Les deux lisent
+le même `artikelStand.defekt` ; un écart entre eux serait une régression de SINGLE_SOURCE.
+
 **Nœud à surveiller** : `materialPlanStatus#pendingUebergabe` ne filtre pas
 `storniert/fehlgeschlagen/annahme` — arête suspecte vers TOUS les lecteurs
 ci-dessus (RETEST-QUEUE `P1`, candidat `n258`).

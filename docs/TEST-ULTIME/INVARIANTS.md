@@ -530,6 +530,21 @@ Ce que cette table ajoute à l'invariant : le `defekt` n'est pas un simple libel
 seau**. Une pièce cassée quitte `draußen` sans entrer dans `verfügbar` — sinon la somme ferait 11 à
 l'état B. Aucun euro, aucune pièce inventée ni perdue sur les quatre états.
 
-⚠ Le même fait, lu par un AUTRE écran, ne conserve PAS : l'`ECHTZEIT-ÜBERSICHT` affiche à l'état B
-`4 … DEFEKT` (4 pièces saines nommées cassées, la cassée absente) — voir `n°263` en RETEST-QUEUE.
-L'invariant est tenu par l'autorité (`artikelStand`) ; c'est un consommateur qui le trahit à l'affichage.
+⚠ Le même fait, lu par un AUTRE écran, ne conservait PAS : l'`ECHTZEIT-ÜBERSICHT` affichait à l'état B
+`4 … DEFEKT` (4 pièces saines nommées cassées, la cassée absente) — défaut `n°263`.
+L'invariant était tenu par l'autorité (`artikelStand`) ; c'est un consommateur qui le trahissait.
+
+✅ **19.08 02:00 — LE CONSOMMATEUR CONSERVE À SON TOUR** (correctif `n°263`, chunk `index-43JwmQQ0.js`).
+La ligne LAGER de l'aperçu s'est dédoublée : une ligne pour le disponible, une ligne pour la casse,
+chacune portant SA quantité. La somme des lignes de l'article y vaut désormais le `Bestand` à chaque
+état — c'est le même invariant, mais mesuré **sur l'écran qui le trahissait** :
+
+| état | lignes de l'`ECHTZEIT-ÜBERSICHT` (Lager + Lager + draußen) | somme |
+|---|---|---|
+| A | `4 zurück im Lager` + — + `6 zugewiesen` | **10** ✓ |
+| B | `4 zurück im Lager` + **`1 defekt`** + `5 zugewiesen` | **10** ✓ |
+| C | `5 zurück im Lager` + **`1 defekt`** + `4 zugewiesen` | **10** ✓ |
+| A′ | `4 zurück im Lager` + — + `6 zugewiesen` | **10** ✓ |
+
+Avant le correctif la somme de l'état B faisait **9** : la pièce cassée n'était comptée nulle part,
+et les 4 saines portaient son nom. Le banc `n263 ④` fige cette conservation aux trois états.
