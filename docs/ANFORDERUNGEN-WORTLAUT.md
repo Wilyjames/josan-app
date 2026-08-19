@@ -1220,21 +1220,36 @@ Lohn (automatisch)→Konditionen pour ÜZ/NZ/SZ/FZ % ; →Büro pour Fixgehalt/S
    DOCUMENTÉE (lignes, damier, AZK-Ist) — seul l'argent ne suit pas,
    même mécanique que le Krank Teilzeit d'aujourd'hui.]
 
-« ATTENTION  Un salarié à temps plein a un jour férié dans son mois, sans travailler ce jour-là N EST PAS PAYER...il est payer si et seulement si il travaille ce jour la » (19.08.2026)
+« ATTENTION  Un salarié à temps plein a un jour férié dans son mois, sans travailler ce jour-là N EST PAS PAYER...il est payer si et seulement si il travaille ce jour la » — puis, en précision : « non c est payer avec zuschlag si le travail a ete geleistet pour tous..mais pour le buro c est payer » (19.08.2026)
 
-[→ (152) FEIERTAG — PAYÉ SEULEMENT S'IL EST TRAVAILLÉ. CORRECTION DE
-   WILFRID, ET ELLE PRIME SUR LE DÉFAUT DE LA GRILLE n°104.
-   La ligne « Urlaub/Feiertag/UP/Büro payés pour tous » du n°104 est
-   MODIFIÉE pour le Feiertag : un jour férié CHÔMÉ ne produit AUCUNE
-   journée payée, pour AUCUNE Vertragsart, Vollzeit comprise. Le férié
-   ne se paie que lorsqu'il est TRAVAILLÉ — et il se paie alors par les
-   heures réelles plus le Feiertagszuschlag, comme avant.
-   ⚠ CE QUI EST EN PRODUCTION EST FAUX : le défaut n°223 (17.08) a fait
-   l'inverse — il ajoute une journée de `stundenProTag` heures payées
-   pour chaque férié NON travaillé (`nachweis.js`, boucle `feiertage`
-   avec `if (gearbeitet.has(iso)) continue`). À défaire, avec le TEST 45
-   rouvert et une re-mesure à l'écran.
-   La grille du n°104 reste réglable — c'est son DÉFAUT qui change.]
+[→ (152) FEIERTAG — TROIS CAS, ET LE BÜRO FAIT EXCEPTION. CORRECTION DE
+   WILFRID, ELLE PRIME SUR LE DÉFAUT DE LA GRILLE n°104.
+
+   ① CHANTIER, la personne a TRAVAILLÉ AU CHANTIER ce jour-là → payé,
+      heures réellement effectuées PLUS le Feiertagszuschlag. Vaut pour
+      TOUTES les Vertragsarten. C'est le travail au chantier ce jour
+      précis qui ouvre le droit — pas le contrat, pas le calendrier.
+   ② CHANTIER, la personne n'a PAS travaillé au chantier ce jour-là →
+      RIEN. Aucune journée créée, aucune heure, aucun euro — Vollzeit
+      comprise, et quelle que soit la raison de son absence ce jour-là.
+   ③ BÜRO → PAYÉ, travaillé ou non. Le Büro garde sa règle propre,
+      cohérente avec le n°143 (Büro = paie séparée : deux Nachweise,
+      deux DATEV, deux AZK).
+
+   Le discriminant du cas ① / ② est donc l'EINSATZ RÉEL au chantier ce
+   jour-là, tel que le plan et la Durchführung l'établissent — la même
+   autorité qui décide déjà des heures ordinaires.
+
+   La ligne « Urlaub/Feiertag/UP/Büro payés pour tous » du n°104 est donc
+   MODIFIÉE pour le Feiertag : elle ne vaut plus que pour le Büro.
+   La grille reste réglable — c'est son DÉFAUT qui change.
+
+   ⚠ CE QUI EST EN PRODUCTION EST FAUX : le défaut n°223 (17.08) crée une
+   journée de `stundenProTag` heures PAYÉES pour chaque férié NON
+   travaillé, sans distinguer chantier et Büro (`nachweis.js`, boucle
+   `feiertage`, `if (gearbeitet.has(iso)) continue`). Le cas ③ est le
+   seul qu'il rendait juste, par accident. À défaire côté chantier, à
+   garder côté Büro, TEST 45 rouvert et re-mesure à l'écran.]
 
 « et ce nest plus neccessaire d importer le einsatzplann la disposition se fait directemnt de l application » (06.08.2026)
 
