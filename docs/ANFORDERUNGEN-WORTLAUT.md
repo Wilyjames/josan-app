@@ -1220,6 +1220,22 @@ Lohn (automatisch)→Konditionen pour ÜZ/NZ/SZ/FZ % ; →Büro pour Fixgehalt/S
    DOCUMENTÉE (lignes, damier, AZK-Ist) — seul l'argent ne suit pas,
    même mécanique que le Krank Teilzeit d'aujourd'hui.]
 
+« ATTENTION  Un salarié à temps plein a un jour férié dans son mois, sans travailler ce jour-là N EST PAS PAYER...il est payer si et seulement si il travaille ce jour la » (19.08.2026)
+
+[→ (152) FEIERTAG — PAYÉ SEULEMENT S'IL EST TRAVAILLÉ. CORRECTION DE
+   WILFRID, ET ELLE PRIME SUR LE DÉFAUT DE LA GRILLE n°104.
+   La ligne « Urlaub/Feiertag/UP/Büro payés pour tous » du n°104 est
+   MODIFIÉE pour le Feiertag : un jour férié CHÔMÉ ne produit AUCUNE
+   journée payée, pour AUCUNE Vertragsart, Vollzeit comprise. Le férié
+   ne se paie que lorsqu'il est TRAVAILLÉ — et il se paie alors par les
+   heures réelles plus le Feiertagszuschlag, comme avant.
+   ⚠ CE QUI EST EN PRODUCTION EST FAUX : le défaut n°223 (17.08) a fait
+   l'inverse — il ajoute une journée de `stundenProTag` heures payées
+   pour chaque férié NON travaillé (`nachweis.js`, boucle `feiertage`
+   avec `if (gearbeitet.has(iso)) continue`). À défaire, avec le TEST 45
+   rouvert et une re-mesure à l'écran.
+   La grille du n°104 reste réglable — c'est son DÉFAUT qui change.]
+
 « et ce nest plus neccessaire d importer le einsatzplann la disposition se fait directemnt de l application » (06.08.2026)
 
 [→ (105) L'EXCEL N'EST PLUS LA PORTE D'ENTRÉE — L'APP EST LA SOURCE.
