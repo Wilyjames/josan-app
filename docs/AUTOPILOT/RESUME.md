@@ -12,7 +12,7 @@ STATUS=✅ **TICK_CLOSED — la ligne `P2` l.99 est `CLOSED` : DÉFAUT `n°269` 
   ⑧ **BANC** `n269-…` deux étages **18/18**, **rouge-avant 17/18** · **eslint 0 problème** (les 3 deps du `useEffect` réparées au passage) · **build vert** · déployé.
 LAST_CLOSED=**RETEST `P2` l.99 — `CLOSED`, PASS-JOUE, DÉFAUT `n°269`** · registres écrits : SZENARIEN (§ RETEST `P2` l.99, ①→⑧), RETEST-QUEUE (l.99 `CLOSED` + **ligne `P3` l.101 NEUVE**), PASS-REGISTRY (ligne `n°269`, `FRESH`), FLAKY (§ 19.08 08:12, les deux courses)
 NEXT_DEFECT=**n270**
-LAST_COMMIT=*(voir git — commit de fermeture de la ligne `P2` l.99)* · LAST_BUILD=**`index-C6TYLDCD.js`** · Version ID `039b23db-c8a5-4902-945c-e694d4f48eaa`
+LAST_COMMIT=**`1bb278e`** (poussé, `HEAD == origin/v2-socle`) · LAST_BUILD=**`index-C6TYLDCD.js`** · Version ID `039b23db-c8a5-4902-945c-e694d4f48eaa`
   · AUTH_STATE=**authentifié** (session retrouvée sur disque au boot, AUCUN re-login ; Materialwirtschaft puis Administrator)
 OPEN_RESERVES=inchangées : 2ᵉ écran Bertan/Chris · `materialOffen` l. 3238 · `P0` paie hors Lohn ·
   `state:lohnabschluss` · écriture d'un rôle · TEST 8·10·11·12·15·16·23·24·46·56③·57·58·59④ ·
