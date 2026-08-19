@@ -653,3 +653,12 @@ plan (b.mat + b.days[].status)
 - Arêtes établies par la mesure, pas par prudence : `legacy/App.jsx#dayActive` (grille) et `#dayLabels` (Einsatztabelle Material) lisent le même jour **sans** le statut — volontairement, ils AFFICHENT. Aucun des deux n'écrit une Zuordnung.
 - Preuves rendues STALE par ce changement : les Zuordnungen RÉELLES du Postfach (LN/Rechnung/Tankbeleg) — enfilées en `P1` dans RETEST-QUEUE. Le reste du dossier ne bouge pas : `postfachBaustellen` rend exactement ce qu'il rendait (liste `KW 07` re-mesurée identique).
 
+## n°264 — la répartition du matériel dehors par porteur
+
+- `material/repository.js#bewegungBuchen (empfaenger) → state:material → logic.js#artikelStand.jeBaustelle → #echtzeitUebersicht (boucle « draußen », UNE ligne par porteur) → MaterialVerfolgung.jsx table ECHTZEIT-ÜBERSICHT + son filtre de statut`
+- `même écriture → logic.js#meinMaterial → MaterialMaBereich.jsx « NOCH BEI MIR » + badge + MaSearch` — **l'autre bout de la charnière IDENTITY** : les deux lecteurs doivent dire le même nombre du même homme (mesuré : `6 · T12-C · seit 14.08` des deux côtés).
+- `#ausgabeStornieren / #fehlschlagVerbuchen → drapeaux storniert/fehlgeschlagen → l'attribution par porteur les EXCLUT` (leurs Rückbuchungen portent le `wer` de l'opérateur : sans cette arête, un solde fantôme survit à l'annulation — mesuré en production).
+- Arêtes voisines **relues et discriminées, pas supposées** : `#letzterEmpfaenger → RÜCKGABEN OFFEN` et `→ materialVorschlaege (carte 🤖)` affichent le dernier porteur **sous le libellé « zuletzt bei »** — ils nomment ce qu'ils montrent, donc hors famille. `#verfolgungKennzahlen` agrège par `offeneRueckgaben` (par Baustelle) et **ne bouge pas** avec la répartition : mesuré `2 · 2 · 9 · 0` puis `1 · 1 · 6 · 0`.
+- **Arête MANQUANTE, nommée** : `MaterialWaechter → rueckgabeFaelligNotifikationen → notification « Rückgabe fällig »` ne lit PAS la vérité par porteur — un seul destinataire, la quantité de toute la position (candidat `n°265`, `P1` en file, injouable tant que `ÜBERFÄLLIG = 0`).
+- Preuves rendues STALE par ce changement : aucune hors du module Material — `echtzeitUebersicht` n'a **qu'un** consommateur (`MaterialVerfolgung.jsx` l. 80, vérifié par recherche), et les témoins des n°258/n°261/n°263 ont été relus identiques sur le bundle neuf.
+

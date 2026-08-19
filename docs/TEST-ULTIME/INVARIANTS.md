@@ -548,3 +548,27 @@ chacune portant SA quantité. La somme des lignes de l'article y vaut désormais
 
 Avant le correctif la somme de l'état B faisait **9** : la pièce cassée n'était comptée nulle part,
 et les 4 saines portaient son nom. Le banc `n263 ④` fige cette conservation aux trois états.
+
+## 19.08.2026 — n°264 · IDENTITY et MATERIAL, sur la répartition par porteur
+
+**IDENTITY — un même homme, un même nombre, d'un module à l'autre.** Mesuré sur
+`FINALTEST Funkgerät · T12-B` avec DEUX porteurs (`2 · Bertan Bogazkaya`, `1 · Chris Tekoh`) :
+l'`ECHTZEIT-ÜBERSICHT` rendait **une** ligne, `3 · Chris Tekoh` — le total des deux au nom du
+dernier servi. Bertan, qui en portait la majorité, n'était nommé sur aucun écran de suivi.
+Après correctif, deux lignes, chacune avec SA quantité et SON dernier mouvement. Charnière
+prouvée à l'autre bout sur `Alex Nguefack` : `NOCH BEI MIR` dit `6 · T12-C · seit 14.08.2026,
+09:23`, l'aperçu dit `6 · Alex Nguefack · T12-C · 14.08.2026` — même nombre, même chantier,
+même date.
+
+**MATERIAL — la répartition ne crée ni ne perd rien.** `bestand 5` de bout en bout :
+
+| état | lignes de l'article | somme |
+|---|---|---|
+| A | `5 im Lager` | **5** ✓ |
+| B | `2 im Lager` + `1 Chris Tekoh` + `2 Bertan Bogazkaya` | **5** ✓ |
+| A′ (sol rendu) | `5 zurück im Lager` | **5** ✓ |
+
+Les KPI du suivi le confirment de leur côté : `6 → 9 → 6` pièces dehors, `1 → 2 → 1`
+Baustellen, `1 → 2 → 1` articles — la position est répartie, jamais dupliquée. Le banc
+`n264 ④/⑦/⑨/⑩/⑭` fige la conservation, y compris quand l'histoire porte des mouvements
+annulés (qui, eux, ne sont chez personne).

@@ -1,40 +1,41 @@
 PROTOCOL=v6
-PHASE=P1 → **mode RETEST** (2 lignes `OPEN`, toutes deux `P3`)
-CURSOR=**RETEST `P3` — « par Mitarbeiter » : l'aperçu nomme UN porteur pour deux** (RETEST-QUEUE l. 70)
-STATUS=✅ **TICK_CLOSED — garde de bundle levée : les 4 écrans restants rendent le sol au centime.**
-  Aucun code touché, aucune écriture, aucun objet `P-*`. Chunk `index-43JwmQQ0.js` (Version
-  `1bfbc438-9184-4a18-b8f2-78302f6cf768`) lu au `script[src]` AVANT le 1er geste ET après le dernier ;
-  détail et valeurs dans SZENARIEN § « RETEST `P2` — le bundle `index-43JwmQQ0.js` ».
-  ① **LOHN, LES DEUX PORTES** — module : `Summe 3 · 19:00 · 88,00 € · – · 88,00 € · −6,98 € ·
-  81,02 €`, `MONATSABSCHLUSS 16 OFFEN` (= `4·✓·✓·6·✓·6·✓`), puces `🏖 2 URLAUB`/`🤒 KRANK` intactes ;
-  brut (`LOHN-GRUNDLAGE`) : **sans colonne ABZÜGE**, `Summe 3 · 19:00 · 88,00 € · – · 88,00 €` — la
-  séparation du n°241 tient. ⚠ **PIÈGE DE MENU** : l'entrée de barre latérale nommée `Lohn-Monat`
-  ouvre la `LOHN-GRUNDLAGE`, PAS la table du n°241 (elle vit sous `Lohn (automatisch)`, onglet
-  homonyme) — s'arrêter au nom du menu fabriquait « la colonne ABZÜGE a disparu ».
-  ② **KRAFTSTOFF** — `0 offen`, `6,98 € bisher`, `11,39 € hochgerechnet` ; 4 demandes, DEUX montants
-  chacune ; `Belegverlust` (n°248) et OCR `7,00 € = 7,00 €` (n°249) tiennent ; **comptes MA
-  `daniel-hebinger −28,48 € · 22zxqsj −0,59 € · T14-MA-B 0,00 € · T4-MA-STORNO 0,00 €`** — le refus
-  du n°237 n'a pris aucun centime. ③ **PROJEKTE (8)** — `P-N260-PROJEKT ⚖ 1 NACHTRAG OFFEN ·
-  2 Schichten · 15.0 h` ; `VERLAUF 2 · 15.0 h · 0,00 €`, `KANDIDATEN (0)`, `NACHTRÄGE (1) N-001`.
-  ④ **POSTFACH `P-TEST17-STORNO · 20.08.26`** — `OHNE LN: 1 · OHNE RE: 2` ; `Mi 19.08 Storniert` /
-  `Do 20.08 LN ✓` ; MATERIAL `P-TEST17-MATERIAL · 3 · Storniert` (n°259 intact) ; KRAFTSTOFF
-  `7,00 € · 54 km · 4.3 L · 1 TANKBELEGE` = **le même 7,00 € que l'écran Kraftstoff du même tick**.
-  Console **0** · réseau **854× `/rest/v1/app_state`, 854 `[GET] => [200]`, ZÉRO verbe d'écriture** —
-  les écritures KV passant par `app_state.update()/upsert()`, cette absence EST la preuve.
-LAST_CLOSED=**RETEST `P2` bundle `index-43JwmQQ0.js`** · `PASS-JOUE` · `FRESH` · NEXT_DEFECT=**n264**
-LAST_COMMIT=voir `git log` · LAST_BUILD=**`index-43JwmQQ0.js`** · Version `1bfbc438-9184-4a18-b8f2-78302f6cf768`
-  · AUTH_STATE=**authentifié** (navigateur trouvé sur `about:blank` — serveur Playwright redémarré —
-  session retrouvée sur disque, AUCUN re-login ; profil Administrator choisi)
-OPEN_RESERVES=inchangées : `materialOffen` l. 3238 · `P0` paie sous compte non-Lohn · `state:lohnabschluss`
-  · écriture d'un rôle · TEST 8·10·11·12·15·16·23·24·46·56③·57·58 · n°240·242·245·247·249·250 ·
-  `datencenterBadge` · `heuteMonat` · limite Kraftstoff · `schichtTor` · 🏠 · `bestandsLage`/`lageVon`
-  (banc seul, `📉 Lage & Analyse` non ouvert). REOPENED_CHAINS/AXES=aucun
-OPEN_RETESTS=**2**, toutes `P3` : « par Mitarbeiter » (l. 70 — IDENTITY mesuré, non corrigé :
-  l'`ECHTZEIT-ÜBERSICHT` nomme UN porteur pour deux ; `meinMaterial` porte déjà la vérité par personne)
-  · `planNachricht` (l. 80 — le message du plan annonce le matériel sans lire le statut du jour, non
-  mesuré). STALE_PASSES=**aucune** · FLAKY_BLOCKERS=**aucun**
-NEXT_ACTION=Traiter le `P3` « par Mitarbeiter » : d'abord la DÉCISION d'écran (deux lignes par porteur,
-  ou « +1 weitere »), motivée au Wortlaut, puis banc à deux étages, puis re-mesure aux deux écrans.
-  ⚠ Nettoyage de fin : `P-N260-PROJEKT` + `N-001` ; blob photo orphelin du 19.08 01:33. ⚠ Arbre :
-  `package*.json` + `capacitor.config.json` = Capacitor/iOS de Wilfrid, jamais touchés ; les dumps du
-  MCP réseau tombent à la RACINE du dépôt — effacés ce tick.
+PHASE=P1 → **mode RETEST** (1 ligne `OPEN`, `P1` — née du balayage de famille de ce tick)
+CURSOR=**RETEST `P1` — `n°265` : la notification « Rückgabe fällig » ne part qu'au DERNIER porteur** (RETEST-QUEUE l. 71)
+STATUS=✅ **TICK_CLOSED — défaut `n°264` décidé, corrigé DEUX FOIS, prouvé à l'écran.** Chunk
+  **`index-C8RPg4sN.js`** (Version `bf898af3-6f12-4d68-880e-e125ef6387a5`) relu au `script[src]` AVANT le
+  premier geste ET après le dernier. Objet jetable `FINALTEST Funkgerät` sur `T12-B` ; `P-TEST40-Kegel` =
+  témoin immobile. Détail complet : STATE-DIFFS § n°264. ① **DÉCISION** : la ligne se DÉDOUBLE par porteur ;
+  « +1 weitere » écarté — la colonne s'appelle `Empfänger`, pas « zuletzt bei », et l'abrégé laisserait la
+  quantité des deux sous un seul nom. ② **LE PREMIER CORRECTIF N'A PAS TENU L'ÉCRAN** (banc 14/14 vert,
+  `index-B6lhuXa_.js`) : l'aperçu a rendu la ligne du défaut, `3 · Chris Tekoh`. Cause LUE AU JOURNAL :
+  quatre Ausgaben **STORNIERT** du 18.08, dont les Rückbuchungen sont bookées par le LAGER (`wer` =
+  l'opérateur), laissaient un solde PERSONNEL fantôme — Chris pesait 3 au lieu de 1. Garde ajoutée
+  `!storniert && !fehlgeschlagen`, déjà écrite deux fois dans le même fichier. **Un banc n'est pas un
+  navigateur : il jouait des données propres, la production porte l'HISTOIRE.** ③ **VERDICT** :
+  `ECHTZEIT (29)→(31)`, DEUX lignes — `1 · Chris Tekoh` **et** `2 · Bertan Bogazkaya`, même Baustelle ;
+  `1+2+2 = 5` = bestand ; KPI `2·2·9·0`. ④ **CONTRE-ÉPREUVE, même écran** : la position à un seul porteur
+  reste **une** ligne (`6 · Alex Nguefack · T12-C`). ⑤ **CHARNIÈRE AVAL** : `NOCH BEI MIR` dit `6 · T12-C ·
+  seit 14.08.2026, 09:23` — même nombre, même chantier, **même date** que l'aperçu ; la ligne du Kegel est
+  passée de `18.08` à `14.08` parce que ce mouvement-là était **storné** : une ligne ne date plus d'un
+  mouvement annulé. ⑥ **VOISIN re-joué** (n°261) : `✕ Ganze Position stornieren` annonce `3 Stück · 2×
+  Ausgabe · 1 Chris / 2 Bertan` AVANT le geste, **et rend le sol** — `(29)`, KPI `1·1·6·0`, `FINALTEST 5 ·
+  Lager`, `Kegel 4 im Lager · 6 draußen`, `RÜCKGABEN OFFEN (1)`. Console **0** ; réseau **398× `/rest/v1/`,
+  zéro 4xx/5xx** (391 `GET`, 6 `PATCH` nommées).
+LAST_CLOSED=**`n°264`** · banc 16/16 à deux étages (rouge-avant 8/14) · suite **522 fichiers / 8 054 verts** · `eslint` 0 · NEXT_DEFECT=**n265**
+LAST_COMMIT=voir `git log` · LAST_BUILD=**`index-C8RPg4sN.js`** · Version `bf898af3-6f12-4d68-880e-e125ef6387a5`
+  · AUTH_STATE=**authentifié** (session retrouvée sur disque, AUCUN re-login ; profil Administrator)
+OPEN_RESERVES=inchangées, **plus une neuve** : le second écran de Bertan/Chris est illisible — leur
+  `MITARBEITER-ANSICHT` s'ouvre sur le flux de bienvenue et le clore écrirait sur un profil RÉEL (refusé) ;
+  sortie : un MA déjà onboardé, ou l'accord de Wilfrid. Les autres : `materialOffen` l. 3238 · `P0` paie sous
+  compte non-Lohn · `state:lohnabschluss` · écriture d'un rôle · TEST 8·10·11·12·15·16·23·24·46·56③·57·58 ·
+  n°240·242·245·247·249·250 · `datencenterBadge` · `heuteMonat` · limite Kraftstoff · `schichtTor` · 🏠 ·
+  `bestandsLage`/`lageVon`. REOPENED_CHAINS/AXES=aucun · STALE_PASSES=**aucune** · FLAKY_BLOCKERS=**aucun**
+OPEN_RETESTS=**1**, `P1` : `n°265` — `MaterialWaechter` + `rueckgabeFaelligNotifikationen` n'émettent qu'UNE
+  notification, au dernier porteur, avec la quantité des DEUX. Établi par lecture de code au balayage de
+  famille ; **injouable ce tick** (`ÜBERFÄLLIG = 0`) et non livrable sans écran (vrais destinataires).
+NEXT_ACTION=`n°265` : semer au PLAN un Einsatz déjà terminé portant du matériel à DEUX porteurs (seul moyen
+  d'atteindre `ueberfaellig`), constater les notifications, puis corriger — une par porteur avec SA quantité,
+  en gardant l'`id` `…:ma` quand il n'y a qu'un porteur. ⚠ Nettoyage de fin : `P-N260-PROJEKT` + `N-001` ;
+  blob photo orphelin du 19.08 01:33 ; article `FINALTEST Funkgerät`. ⚠ Arbre : `package*.json` +
+  `capacitor.config.json` = Capacitor/iOS de Wilfrid, jamais touchés ; les dumps du MCP réseau tombent à la
+  RACINE du dépôt — déplacés dans `docs/AUTOPILOT/local/` ce tick (2 captures + 1 dump réseau).

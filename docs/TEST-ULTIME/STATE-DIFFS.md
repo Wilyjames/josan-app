@@ -2030,3 +2030,73 @@ n°258 chez Alex Nguefack rendues intactes. Console **0 erreur** ; réseau **1 3
 `state:material` v82→83 · `state:notifv2` v746→747 · `state:material` v83→84 ·
 `state:notifv2` v747→748 · `state:material` v84→85 · `state:material` v85→86.
 **Aucun blob photo** cette fois (le formulaire de Rückgabe n'en demande pas) : rien d'orphelin.
+
+## n°264 — L'APERÇU NOMMAIT UN PORTEUR, ET COMPTAIT POUR DEUX (19.08 02:40 → 02:51)
+
+Chunk `index-C8RPg4sN.js` · Version ID `bf898af3-6f12-4d68-880e-e125ef6387a5` —
+`script[src]` relu AVANT le premier geste ET après le dernier.
+Objet jetable : `FINALTEST Funkgerät` (`M-4C3708`, bestand 5) sur `T12-B`.
+`P-TEST40-Kegel` n'a pas bougé d'un centime : c'est le témoin immobile.
+
+### BEFORE (état A, sur le bundle neuf, avant tout geste)
+| écran | valeur |
+|---|---|
+| `ECHTZEIT-ÜBERSICHT — MATERIAL` | **(29)** lignes |
+| KPI du suivi | `1 ARTIKEL DRAUSSEN · 1 BAUSTELLE MIT MATERIAL · 6 MENGE DRAUSSEN · 0 ÜBERFÄLLIG` |
+| `FINALTEST Funkgerät` | `5 \| Lager \| — \| — \| Rückgabe \| 19.08.2026 \| ZURÜCK IM LAGER` |
+| `P-TEST40-Kegel` (dehors) | `6 \| Alex Nguefack \| T12-C \| Alex Nguefack \| Ausgabe (Depot) \| ZUGEWIESEN` |
+| `RÜCKGABEN OFFEN` | (1) |
+
+### ACTION
+Deux Ausgaben par la vraie porte (`📦 Artikel ▸ Ausgeben / Zurücknehmen ▸ ➡ Materialausgabe
+starten`), champs relus à leur `value`, bouton né `disabled: true` jusqu'au motif obligatoire
+« Warum NICHT ein Eingeplanter? » :
+
+1. `T12-B` · Menge **2** · `direkt` · **Bertan Bogazkaya** · `einsatzbereit` · « P-N264 Kampagnenkontrolle »
+2. `T12-B` · Menge **1** · `direkt` · **Chris Tekoh** · `einsatzbereit` · « P-N264 … zweiter Traeger »
+
+### AFTER (état B — LE VERDICT)
+| écran | valeur |
+|---|---|
+| `ECHTZEIT-ÜBERSICHT` | **(31)** — deux lignes là où il y en avait une |
+| ligne 1 | `📦 FINALTEST Funkgerät \| **1** \| Chris Tekoh \| T12-B \| Chris Tekoh \| Ausgabe \| 19.08.2026 \| ZUGEWIESEN` |
+| ligne 2 | `📦 FINALTEST Funkgerät \| **2** \| Bertan Bogazkaya \| T12-B \| Bertan Bogazkaya \| Ausgabe \| 19.08.2026 \| ZUGEWIESEN` |
+| ligne LAGER | `📦 FINALTEST Funkgerät \| 2 \| Lager \| — \| — \| Ausgabe \| 19.08.2026 \| IM LAGER` |
+| KPI | `2 · 2 · 9 · 0` — la répartition ne crée ni article, ni chantier, ni pièce |
+| contre-épreuve, même écran | `P-TEST40-Kegel \| 6 \| Alex Nguefack \| T12-C` — **UNE** ligne, un seul porteur |
+| second écran | `MITARBEITER-ANSICHT ▸ Alex Nguefack ▸ Material` → `NOCH BEI MIR (1)` · `P-TEST40-Kegel · **6** · 🚧 T12-C · 🕒 seit **14.08.2026, 09:23**` |
+
+**EXPECTED_CHANGES** — deux lignes au lieu d'une, `1 + 2 + 2 = 5` = le bestand (invariant
+MATERIAL), compteur `(29) → (31)`, aucune valeur du Kegel touchée.
+
+**UNEXPECTED_CHANGES** — **une seule, et c'est une correction** : la ligne du Kegel était
+datée `18.08.2026`, elle dit désormais `14.08.2026`. Motif mesuré : l'Ausgabe du 18.08 22:21
+a été **stornée** au n°258 ; la garde `!storniert` la retire donc du choix du « dernier
+mouvement ». Le `14.08` est exactement le `seit 14.08.2026, 09:23` que « Noch bei mir »
+affiche de son côté : les deux écrans se recoupent, et une ligne ne date plus d'un mouvement
+annulé.
+
+### ÉTAT INTERMÉDIAIRE — LE PREMIER CORRECTIF N'A PAS TENU L'ÉCRAN
+Chunk `index-B6lhuXa_.js` (Version `a0f492b5-5939-4ab1-82a5-8f60e5e2dda9`), banc 14/14 vert :
+l'aperçu a rendu `(30)` et **UNE** ligne `FINALTEST Funkgerät \| 3 \| Chris Tekoh \| T12-B` —
+la ligne du défaut, mot pour mot. Cause lue au `🕓 Journal`, pas devinée : quatre Ausgaben
+**STORNIERT** du 18.08 (`23:41 · 2 Bertan`, `23:42 · 1 Chris`, `23:58 · 1 Chris`,
+`23:59 · 1 Bertan`) dont les `STORNO-RÜCKBUCHUNG` sont bookées par le LAGER
+(`erfasst von wilfried_r@yahoo.fr`) : le solde du CHANTIER retombe juste, le solde PERSONNEL
+gardait un fantôme — Chris pesait 3 au lieu de 1 et absorbait tout le disponible. Garde
+ajoutée : `!storniert && !fehlgeschlagen`, déjà écrite deux fois dans le même fichier.
+
+### SOL RENDU
+`✕ Ganze Position stornieren` (n°261, re-joué sur le bundle neuf) : la boîte annonce
+`FINALTEST Funkgerät · 3 Stück · T12-B` · `⚠ Betrifft die GANZE Position` · `2× Ausgabe:` ·
+`• 19.08.2026, 02:40 · 1 · Chris Tekoh` · `• 19.08.2026, 02:40 · 2 · Bertan Bogazkaya`,
+Grund obligatoire, bouton né `disabled: true`. Après : `ECHTZEIT (29)`, KPI `1 · 1 · 6 · 0`,
+`FINALTEST Funkgerät 5 \| Lager \| ZURÜCK IM LAGER` (`5 im Lager` sur sa carte),
+`P-TEST40-Kegel · 4 im Lager · 6 draußen`, `RÜCKGABEN OFFEN (1)` — état A à l'identique.
+
+### CONSOLE / RÉSEAU
+Console **0 erreur**. Réseau de la navigation du verdict : **398 appels `/rest/v1/`, ZÉRO
+4xx/5xx** — 391 `GET 200` et **6 `PATCH 200`, toutes nommées** : `state:material` v88→89 puis
+v89→90 (les deux stornos et leurs Rückbuchungen), `state:eventlog` v687→688 et v688→689,
+`state:eventlog_archiv` v100→101 et v101→102. Aucun blob photo créé (l'Ausgabe directe n'en
+demande pas) : rien d'orphelin. Dump : `docs/AUTOPILOT/local/n264-reseau.txt`.

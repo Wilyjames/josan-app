@@ -672,28 +672,114 @@ export function echtzeitUebersicht({ inventar = [], bewegungen = [], weeks = [],
     // article qui en compte 6. On retient ce qui est en route, et on le
     // retranche de ce qui est déjà là-bas.
     const unterwegsJeBaustelle = {};
+    const unterwegs = new Set();
     for (const b of meine.filter((x) => x.typ === "ausgabe" && x.uebergabeArt === "depot"
       && !x.empfangBestaetigt && !x.annahme && !x.storniert && !x.fehlgeschlagen)) {
       const menge = mengeZahl(b.menge) || 0;
       const bs = clean(b.baustelle) || "—";
+      unterwegs.add(b);
       unterwegsJeBaustelle[bs] = (unterwegsJeBaustelle[bs] || 0) + menge;
       rows.push({ material: a.name, menge,
         standort: clean(b.empfaenger) || bs,
         baustelle: bs, empfaenger: clean(b.empfaenger) || "—",
         letzteBewegung: bewegungLabel(b), datum: b.ts || null, status: "unterwegs" });
     }
-    // ---- draußen : une ligne par Baustelle qui porte encore du matériel ----
+    // ------------------------------------------------------------------
+    //  ---- draußen : une ligne par PORTEUR (n°264) ----
+    //
+    //  n°264 (19.08) — UNE LIGNE NOMMAIT UN PORTEUR, ET COMPTAIT POUR DEUX.
+    //
+    //  Mesuré en production le 18.08 (semis du n°261, article jetable) : deux
+    //  Mitarbeiter portaient du matériel sur la MÊME Baustelle `T12-B` —
+    //  2 pièces chez Bertan Bogazkaya, 1 chez Chris Tekoh — et l'aperçu rendait
+    //  UNE ligne : `FINALTEST Funkgerät · 3 · Chris Tekoh · T12-B`. Le total des
+    //  deux, au nom du DERNIER servi. Celui qui en portait le plus n'était nommé
+    //  sur aucun écran de suivi, et celui qui était nommé s'en voyait attribuer
+    //  trois fois sa part : qui réclame son matériel appelle la mauvaise
+    //  personne. Invariant IDENTITY — un même homme, une même vérité partout.
+    //
+    //  La vérité par personne EXISTE et elle est exacte : `meinMaterial`
+    //  (l. 1016) la calcule déjà, avec la même attribution — on PREND comme
+    //  `empfaenger`, on REND comme `wer` (sur une Rückgabe, `empfaenger` est
+    //  null par construction). Ce lecteur-ci ne la lisait pas : famille (ii),
+    //  une valeur que personne ne lit — la même que le n°263, un écran plus
+    //  haut, dans la même fonction.
+    //
+    //  DÉCISION : la ligne se DÉDOUBLE, par porteur — la convention du module,
+    //  écrite trois fois (le n°263 vient de dédoubler la ligne LAGER par état ;
+    //  `lagerInventar` donne à la casse sa colonne ; `bestandsLage` son état).
+    //  L'autre branche possible, « nommer le dernier + “+1 weitere” », a été
+    //  écartée : la colonne s'appelle `Empfänger`, pas « zuletzt bei », et elle
+    //  laisserait la QUANTITÉ des deux sous le nom d'un seul — c'est-à-dire le
+    //  défaut lui-même, abrégé. (La ligne de `RÜCKGABEN OFFEN`, elle, DIT son
+    //  mot — « 👤 zuletzt bei … » — et reste donc juste.)
+    //
+    //  L'AUTORITÉ DU TOTAL NE CHANGE PAS : la somme des lignes vaut toujours
+    //  `angekommen` (invariant MATERIAL). Les soldes par personne ne sont
+    //  qu'une RÉPARTITION de ce qui est réellement dehors — un retour booké par
+    //  le Lager porte le `wer` de l'opérateur et non celui du porteur, et
+    //  `meinMaterial` se plafonne déjà pour la même raison (l. 1037-1047). On
+    //  sert donc les porteurs les PLUS RÉCEMMENT servis d'abord : ce sont eux
+    //  qui ont déposé ce qui est dehors maintenant, exactement la règle déjà
+    //  écrite dans `stornoReichweite` (l. 894). Ce qu'aucun porteur ne réclame
+    //  reste sur la ligne sans nom, « auf Baustelle angekommen », telle qu'elle
+    //  était.
+    // ------------------------------------------------------------------
     for (const [bs, menge] of Object.entries(st.jeBaustelle)) {
       const angekommen = Math.round((menge - (unterwegsJeBaustelle[bs] || 0)) * 100) / 100;
       if (angekommen <= 0) continue;      // tout est encore en route
-      const letzte = meine.find((x) => x.typ === "ausgabe" && normName(x.baustelle) === normName(bs)) || null;
-      const bei = clean(letzte && letzte.empfaenger);
-      rows.push({ material: a.name, menge: angekommen, standort: bei || bs,
-        baustelle: bs, empfaenger: bei || "—",
-        letzteBewegung: bewegungLabel(letzte), datum: (letzte && letzte.ts) || null,
-        // Mission Bloc 18 : chez un Mitarbeiter = ZUGEWIESEN ;
-        // sur le chantier = AUF BAUSTELLE ANGEKOMMEN.
-        status: bei ? "zugewiesen" : "auf Baustelle angekommen" });
+      const aufBs = meine.filter((x) => normName(x.baustelle) === normName(bs));
+      // Solde par porteur. DEUX exclusions, toutes deux déjà écrites dans ce
+      // fichier :
+      //  · les Übergaben encore EN ROUTE — elles ont leur propre ligne
+      //    « unterwegs » juste au-dessus (audit G07 : jamais deux fois) ;
+      //  · les remises STORNIERT / FEHLGESCHLAGEN — même garde que
+      //    `fehlgeschlageneKandidaten` (l. 595) et que la boucle « unterwegs »
+      //    (l. 675). MESURÉ EN PRODUCTION le 19.08 : sur `FINALTEST Funkgerät ·
+      //    T12-B`, le Journal porte trois Ausgaben annulées du 18.08 (23:41,
+      //    23:42, 23:58, 23:59) dont les STORNO-RÜCKBUCHUNGEN sont bookées par
+      //    le LAGER — `wer` = l'opérateur, jamais le porteur. Le chantier
+      //    retombe donc juste (elles s'annulent dans `jeBaustelle`), mais le
+      //    solde PERSONNEL, lui, gardait un fantôme pour toujours : Chris Tekoh
+      //    pesait 3 au lieu de 1, absorbait tout le disponible, et la ligne
+      //    redevenait celle du défaut — `3 · Chris Tekoh`. Ce qui a été annulé
+      //    n'est chez personne.
+      const saldo = new Map(); const letzteJe = new Map();
+      for (const b of aufBs) {
+        if (unterwegs.has(b) || b.storniert || b.fehlgeschlagen) continue;
+        const wer = clean(b.typ === "rueckgabe" ? b.wer : b.empfaenger);
+        if (!wer) continue;
+        const k = wer.toLowerCase();
+        saldo.set(k, (saldo.get(k) || 0) + (b.typ === "rueckgabe" ? -1 : 1) * (mengeZahl(b.menge) || 0));
+        // `meine` est trié du plus récent au plus ancien : le premier vu est le dernier servi.
+        if (b.typ === "ausgabe" && !letzteJe.has(k)) letzteJe.set(k, b);
+      }
+      const traeger = [...letzteJe.keys()].filter((k) => (saldo.get(k) || 0) > 0)
+        .sort((x, y) => String(letzteJe.get(y).ts || "").localeCompare(String(letzteJe.get(x).ts || "")));
+      let rest = angekommen;
+      for (const k of traeger) {
+        if (rest <= 0) break;
+        const b = letzteJe.get(k);
+        const teil = Math.round(Math.min(saldo.get(k), rest) * 100) / 100;
+        if (teil <= 0) continue;
+        rest = Math.round((rest - teil) * 100) / 100;
+        const bei = clean(b.empfaenger);
+        rows.push({ material: a.name, menge: teil, standort: bei || bs,
+          baustelle: bs, empfaenger: bei || "—",
+          letzteBewegung: bewegungLabel(b), datum: b.ts || null,
+          // Mission Bloc 18 : chez un Mitarbeiter = ZUGEWIESEN ;
+          // sur le chantier = AUF BAUSTELLE ANGEKOMMEN.
+          status: "zugewiesen" });
+      }
+      // Ce qu'aucun porteur ne réclame : arrivé sur le chantier, sans nom.
+      if (rest > 0) {
+        const ohne = aufBs.find((x) => x.typ === "ausgabe" && !clean(x.empfaenger))
+          || aufBs.find((x) => x.typ === "ausgabe") || null;
+        rows.push({ material: a.name, menge: rest, standort: bs,
+          baustelle: bs, empfaenger: "—",
+          letzteBewegung: bewegungLabel(ohne), datum: (ohne && ohne.ts) || null,
+          status: "auf Baustelle angekommen" });
+      }
     }
   }
   // ------------------------------------------------------------------

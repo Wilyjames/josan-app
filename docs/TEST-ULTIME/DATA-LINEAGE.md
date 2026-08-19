@@ -383,3 +383,32 @@ consommateurs : `lagerInventar.defekt` (colonne DEFEKT de `Bestand & Radar`, App
 lecteur) · `bestandsLage.defekt` via le statut de cette ligne (`bestandslage.js#lageVon`).
 Mesure du 19.08 02:00 : à l'état B, `Bestand & Radar` dit `DEFEKT 1 · VERFÜGBAR 4` et l'aperçu dit
 `1 defekt` + `4 zurück im Lager` — **les mêmes nombres, du même calcul**.
+
+## `matériel dehors PAR PORTEUR` — établi au n°264 (19.08)
+
+**Fait critique** : combien de pièces d'un article un Mitarbeiter donné détient sur une
+Baustelle donnée.
+
+- **Autorité** : les `bewegungen` du magasin, lues selon UNE règle d'attribution —
+  on PREND comme `empfaenger`, on REND comme `wer` (sur une Rückgabe, `empfaenger`
+  est null par construction, cf. `MaterialVerfolgung.jsx` l. 800-812).
+- **Écrivains** : `material/repository.js#bewegungBuchen`, `#uebergabeBestaetigen`,
+  `#ausgabeStornieren`, `#fehlschlagVerbuchen`.
+- **Déclencheur** : chaque écriture invalide le cache du module (Echtzeit).
+- **Consommateurs** : `logic.js#meinMaterial` (carte `NOCH BEI MIR` du Mitarbeiter, badge,
+  `MaSearch`) · **`#echtzeitUebersicht` boucle « draußen »** (nouveau lecteur depuis le
+  n°264 : une ligne par porteur) · `#letzterEmpfaenger` (ligne `RÜCKGABEN OFFEN` et carte
+  `Vorschläge`, qui disent « **zuletzt bei** » — ils nomment le DERNIER et le disent) ·
+  `MaterialWaechter` → `rueckgabeFaelligNotifikationen` (**ne lit PAS encore cette vérité** :
+  candidat n°265, RETEST-QUEUE).
+- **Le total reste l'autorité** : `artikelStand.jeBaustelle` dit ce qui est dehors sur le
+  chantier ; la répartition par porteur ne peut pas le dépasser (même plafond que
+  `meinMaterial`, l. 1037-1047), et ce que personne ne réclame reste sur la ligne sans nom
+  « auf Baustelle angekommen ».
+- **Ce qui est ANNULÉ n'est chez personne** : `storniert` / `fehlgeschlagen` sont exclus de
+  l'attribution — leurs Rückbuchungen sont bookées par le LAGER (`wer` = l'opérateur), donc
+  sans cette garde le porteur gardait un solde fantôme pour toujours (mesuré en production
+  le 19.08 : Chris Tekoh pesait 3 au lieu de 1).
+- **Mesure du 19.08 02:47** : l'aperçu dit `6 · Alex Nguefack · T12-C · seit 14.08` et
+  `NOCH BEI MIR` dit `6 · T12-C · seit 14.08.2026, 09:23` — **même nombre, même chantier,
+  même date, deux modules**. Autorité unique tenue.
