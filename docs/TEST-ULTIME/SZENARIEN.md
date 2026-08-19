@@ -18686,3 +18686,166 @@ le retrait de l'avis par la sentinelle**.
 `n269-C-un-seul-avis-t18-bau-nach-krank-survit.png`, `n269-reseau-rest.txt`,
 `n269-reseau-rest-final.txt`, `vitest-n269b.log`, `vitest-n269-rouge-avant.log`,
 `eslint-n269b.log` (0 problème), `build-n269.log`, `deploy-n269.log`.
+
+---
+
+## RETEST `P3` l.81 — `planNachricht.js` : LE MESSAGE ENVOYAIT QUELQU'UN SUR UNE SCHICHT ANNULÉE → **DÉFAUT `n°270`** — `CLOSED`, PASS-JOUÉ
+
+**Tick du 19.08 08:36–09:00 · chunk avant `index-C6TYLDCD.js` → après `index-D7rSPc0j.js` (Version `f58258b2-76d2-4ee5-80b8-9aaebf6f56bd`) · commit `5a247d5` · profil Administrator · KW 34.**
+
+### ① CE QUE LA LIGNE DEMANDAIT, ET CE QUE LA MESURE A RÉPONDU
+
+La ligne (relevé du balayage de famille du n°259, **jamais mesuré**) supposait
+que « rien ne filtre `e.wirk` » et demandait de jouer un **jour `Storniert`**.
+La mesure a **réfuté l'hypothèse et trouvé le vrai trou à côté** :
+
+* `Storniert` → le jour **disparaît complètement** du message. Mesuré : la même
+  journée passée en Storniert fait tomber les destinataires **2 → 1**
+  (`T4-MA-STORNO` sort de la liste), et `T14-MA-B` **2 Einsätze · 15:00 h →
+  1 Einsätze · 7:30 h**. L'écran lisait donc bien un statut.
+* `Ausfallschicht bezahlt` → **le message ne bouge pas d'un caractère.**
+
+### ② LE CONSTAT, DEUX ÉCRANS À DEUX CLICS L'UN DE L'AUTRE
+
+Terrain : `KW 34`, **Do 20.08**, `P-TEST17-STORNO`, `✓ 2/2 bestätigt`, matériel
+posé par le VRAI geste (Kasten du Wochenplan) : `P-N270-Warnkegel · Mg. 3 ·
+LKW 7`. Une seule variable change entre A et B — le statut du jour.
+
+| | Wochenplan (la case) | message WhatsApp du même jour |
+|---|---|---|
+| **A** statut vide | `07:00-15:00`, 2 personnes | `🏗 P-TEST17-STORNO — 100 SI` · `🕒 Arbeitszeit: 07:00-15:00` · `👥 Team: T4-MA-STORNO` · `🧰 Material: P-N270-Warnkegel ×3 (LKW 7)` |
+| **B** `Ausfallschicht bezahlt` | **`AUSFALL · BEZAHLT`** écrit sur la case | **le même texte, caractère pour caractère** |
+| **C** `Storniert` | `STORNIERT` | le bloc **disparaît** (2→1 destinataires, 15:00→7:30 h) |
+
+L'aperçu de tête annonçait en B `*Deine Woche im Überblick:* 2 Einsätze ·
+15:00 h netto` — **deux nombres qui annoncent du travail à faire**. C'est le
+document que le salarié lit sur son téléphone pour savoir où il travaille : il
+part, avec son matériel, sur une Schicht qui n'a pas lieu.
+
+### ③ LA CAUSE — LA BONNE QUESTION POSÉE À LA MAUVAISE RÈGLE
+
+`App.jsx` l. 4832 : `weekEinsaetze(week).filter(e => e.wirk.zaehlt)`.
+
+`zaehlt` répond « **est-ce que ça compte** (paie, statistique) ? ». La question
+posée ici est « **est-ce que quelqu'un y va ?** ». L'application a déjà tranché
+celle-là, sous un nom, à un seul endroit — `niemandVorOrt` (woche.js l. 487) —
+et **neuf modules la consultent** : `schichtTor`, `antraege`, `dateien`,
+`fahrgemeinschaft` (×5), `kraftstoff`, `material` (`keinMaterialAusgang`),
+`projekte`, `unterkunft`. Son commentaire prévient noir sur blanc :
+« ATTENTION AU CHOIX DE LA REGLE : `statusWirkung(...).zaehlt` ne convient PAS
+ici — il rend TRUE pour « Ausfallschicht bezahlt » ». Prouvé au banc ⑦ :
+`statusWirkung("Ausfallschicht bezahlt").zaehlt === true` **et**
+`niemandVorOrt("Ausfallschicht bezahlt") === true`.
+
+**Famille (ii)** — la valeur existe et voyage sur l'Einsatz (`status`, `wirk`,
+posés par `weekEinsaetze`) ; le seul document remis au salarié ne la lisait pas.
+
+### ④ BALAYAGE DE FAMILLE — 2ᵉ OCCURRENCE, CORRIGÉE DANS LE MÊME COMMIT
+
+Motif cherché : *un document remis à un humain, qui lui dit d'être quelque part,
+construit sans lire `niemandVorOrt`*. Les quatre porteurs du plan ont été relus :
+
+| document | verdict |
+|---|---|
+| `planNachricht` (WhatsApp / Mitteilung) | **DÉFAUT** — corrigé |
+| `buildICS` (fichier calendrier) | **DÉFAUT** — corrigé. Né de `nextShifts` → `geplanteSchicht` → `wirk.zaehlt` : le téléphone posait un rendez-vous complet et **TROIS rappels**, dont `Schicht MORGEN — PSA bereitlegen`, pour une Schicht annulée |
+| `printEinsatzplan` (Plan als PDF) | **sain** — l. 6619 imprime déjà `D.status` sur le jour |
+| carte in-app du Mitarbeiter (`mcard`) | **sain** — l. 8852 porte la puce `wchip` avec `wirk.label` |
+
+Les deux documents sains donnent la **convention de la maison**, et c'est elle
+qui a été appliquée plutôt qu'une troisième inventée.
+
+### ⑤ DÉCISION — LE JOUR N'EST PAS SUPPRIMÉ, IL EST NOMMÉ
+
+**DECISION** : un jour annulé reste dans le message, sans aucune consigne, avec
+son statut. **MOTIVE** : un `Ausfall bezahlt` est **payé** ; l'effacer ferait
+mentir le message face au bulletin de paie — et c'est déjà le choix du PDF et de
+la carte in-app (ordre de décision n°2 : convention existante de l'application).
+Le comportement du `Storniert`, lui, n'a **pas** été changé côté écran : il ne
+franchit toujours pas le filtre, c'est l'état de longue date et il n'est pas payé.
+
+### ⑥ CORRECTIF
+
+* `planNachricht.js` — `findetStatt(e)` (délègue à `niemandVorOrt`, **une seule
+  fabrique**, exportée et réutilisée par l'écran → SINGLE_SOURCE tenu) ; le jour
+  annulé rend `🚫 Fällt aus — <label>` + le chantier + `Bitte nicht anreisen.`
+  et **rien d'autre** ; l'aperçu ne compte plus que les jours qui ont lieu et
+  nomme les autres (`· N× Ausfall`).
+* `woche.js#buildICS` — `STATUS:CANCELLED` (le mot de la norme iCalendar, lu par
+  les applications de calendrier) sur le **MÊME UID**, pour que le rendez-vous
+  déjà importé se corrige au lieu de rester ; `SUMMARY:ENTFÄLLT: …` ; **zéro
+  VALARM**, zéro `LOCATION`.
+* `App.jsx` — les compteurs de l'écran (`cnt` de la liste, `curCount` de
+  l'en-tête) passent par `findetStatt` : la même page ne peut plus annoncer
+  « 2 Einsätze » au-dessus d'un texte qui en annonce 1 et un Ausfall.
+* `i18n.js` — `Fällt aus`, `Bitte nicht anreisen.`, `Ausfall` en **fr·en·tr·pl·ro**.
+
+### ⑦ RE-MESURE EN PRODUCTION — chunk `index-D7rSPc0j.js` vérifié chargé
+
+Le cas exact du défaut, rejoué :
+
+```
+*Deine Woche im Überblick:* 1 Einsätze · 7:30 h netto · 1× Ausfall
+
+*Donnerstag, 20.08.*
+🚫 Fällt aus — Ausfall · bezahlt
+🏗 P-TEST17-STORNO
+ℹ️ Bitte nicht anreisen.
+
+*Sonntag, 23.08.*
+🏗 P-TEST48-ZUSCHLAG — 100 SI
+🕒 Arbeitszeit: 18:00-02:00
+```
+
+* aperçu **2 Einsätze · 15:00 h → 1 Einsätze · 7:30 h netto · 1× Ausfall** ;
+* la ligne `🧰 Material: P-N270-Warnkegel ×3 (LKW 7)` **a disparu**, avec
+  l'horaire et l'équipe ;
+* compteurs de la liste : `T14-MA-B` **2 → 1**, `T4-MA-STORNO` **1 → 0** ;
+* **`T4-MA-STORNO`, dont TOUTE la semaine était ce jour-là, reste destinataire**
+  et lit `*Deine Woche im Überblick:* 0 Einsätze · 0:00 h netto · 1× Ausfall`
+  puis l'avis d'annulation — il est payé, il apprend l'annulation ;
+* **VOISIN INTACT** : `So 23.08 · P-TEST48-ZUSCHLAG` inchangé caractère pour
+  caractère ;
+* **i18n vérifiée À L'ÉCRAN** (pas seulement au dictionnaire) : en français le
+  même message rend `🚫 Annulé — Annulation · payée`, `ℹ️ Merci de ne pas te
+  déplacer.`, `1× Annulation`.
+
+### ⑧ SOL RENDU · CONSOLE · RÉSEAU
+
+Statut du Do 20.08 **revenu à vide**, ligne de matériel `P-N270-Warnkegel`
+**retirée** ; A′ re-mesuré = état A caractère pour caractère (2 destinataires,
+`2 Einsätze · 15:00 h netto`). Le `Mittwoch 19.08` `STORNIERT` et son
+`P-TEST17-MATERIAL` sont **antérieurs au tick**, non touchés. **Aucun objet
+`P-*` laissé.**
+
+**Console `error` = 0** · **RÉSEAU : 932 requêtes `/rest/v1/`, TOUTES `[200]`,
+zéro 4xx/5xx** ; **13 écritures**, toutes `PATCH app_state`, toutes `200`.
+
+### ⑨ BANC — DEUX ÉTAGES
+
+`src/lib/__tests__/n270-der-plan-schickte-zu-einer-abgesagten-schicht.test.js`
+**10/10**, **rouge-avant 8/10**. Les deux verts d'avance sont exactement ceux
+qui doivent l'être : ⑤ le voisin non régressé, ⑦ la caractérisation de l'amont.
+
+* **UNIT** : la règle sur les 4 statuts « personne sur place » ; les 9 lignes de
+  consigne absentes ; le jour nommé ; l'aperçu ; le voisin intact.
+* **KETTE** (les deux sens) — **amont** : le message est nourri par le VRAI
+  `weekEinsaetze`, qui pose `status` et `wirk`, et l'ancienne règle est prise en
+  flagrant délit de contradiction ; **aval** : `planNachrichtenAlle` (le TXT
+  « Alle Texte kopieren ») porte l'annulation aux **deux** collègues, et
+  `buildICS` rend `STATUS:CANCELLED` sans un seul `VALARM` là où le jour normal
+  en garde **trois**.
+
+`eslint` **0 problème** · `build` vert (`index-D7rSPc0j.js`) · déployé.
+Suite complète **8144/8148** — les 4 rouges passent **43/43 relancés seuls** :
+contention de banc, déjà en file (`P3` l.101), mesure ajoutée là-bas.
+
+### ⑩ CE QUI RESTE OBSERVÉ, PAS JUGÉ
+
+* la carte in-app du Mitarbeiter **nomme** le jour annulé (puce `Ausfall ·
+  bezahlt`) mais affiche encore `📍 Treffpunkt` / `👤 Ansprechpartner` en
+  dessous. Elle remplit son devoir d'information ; l'alléger est une **autre**
+  décision, non mesurée ici — **non jugée**.
+* `Storniert` / `Ausfallschicht unbezahlt` / `Ausfallschicht` (offen) ne
+  franchissent toujours pas le filtre de l'écran et n'apparaissent donc dans
+  aucun message. Comportement de longue date, non payé — **non jugé**.

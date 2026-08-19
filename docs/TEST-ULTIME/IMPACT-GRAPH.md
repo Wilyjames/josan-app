@@ -771,3 +771,50 @@ v98 = v98 (STATE-DIFFS).
 **PORTÉE INDIRECTE** : le bundle entier (`ereignisse.js` est lu par TOUTES les
 familles de la cloche) — portée déjà tenue par la ligne `P2` l. 98 de la
 RETEST-QUEUE, à re-cibler sur `index-rX2WSb4-.js`.
+
+---
+
+## n°270 — « CETTE SCHICHT A-T-ELLE LIEU ? » : LE FAIT, SES QUATRE DOCUMENTS, ET LA RÈGLE QUI LES GOUVERNE
+
+Posé le 19.08 (RETEST `P3` l.81, commit `5a247d5`). Ce sous-graphe existait
+déjà **à moitié** : les neuf consommateurs de `niemandVorOrt` étaient connus,
+mais **aucune arête ne partait vers les documents remis au salarié**. C'est
+exactement dans ce trou que le défaut vivait.
+
+**FAIT D'AUTORITÉ** : « quelqu'un se rend-il sur le chantier ce jour-là ? »
+**SOURCE UNIQUE** : `lib/woche.js#niemandVorOrt(dayStatus)` — vrai pour
+`Storniert` et pour **tous** les `Ausfallschicht*`, y compris `bezahlt`.
+
+**ÉCRITURE DU FAIT** : `Kasten du Wochenplan ▸ select.st-sel` (+ dialogue de
+motif obligatoire) → `b.days[d].status` → `lib/woche.js#weekEinsaetze` pose
+`e.status` **et** `e.wirk` sur chaque Einsatz.
+
+**NE PAS CONFONDRE — deux règles voisines, deux questions différentes** :
+
+* `lib/lohn.js#statusWirkung(...).zaehlt` → « **est-ce que ça compte** (paie,
+  statistique) ? » — **VRAI** pour `Ausfallschicht bezahlt`.
+* `lib/woche.js#niemandVorOrt(...)` → « **est-ce que quelqu'un y va** ? » —
+  **VRAI** (personne) pour `Ausfallschicht bezahlt`.
+
+Toute arête qui répond à la 2ᵉ question avec la 1ᵉ règle est un défaut de
+famille (ii). C'est la signature à chercher lors d'un balayage.
+
+**LES QUATRE DOCUMENTS QUI DISENT AU SALARIÉ « SOIS LÀ »** (arêtes neuves) :
+
+| document | chemin | état |
+|---|---|---|
+| message du plan (WhatsApp / Mitteilung) | `WhatsAppExport` (`App.jsx` l. 4832) → `planNachricht#findetStatt` → `niemandVorOrt` | **réparé** `n°270` |
+| fichier calendrier `.ics` | `buildICS` → `nextShifts` → `geplanteSchicht` (`zaehlt`) **puis** `niemandVorOrt` par événement | **réparé** `n°270` |
+| Plan als PDF | `printEinsatzplan` (`App.jsx` l. 6619) imprime `D.status` sur le jour | sain |
+| carte in-app du Mitarbeiter | `mcard` (`App.jsx` l. 8852) rend `wirk.label` dans une puce `wchip` | sain |
+
+**CONSOMMATEURS AVAL DU MÊME MESSAGE** (à réveiller si `planNachricht` rebouge) :
+`planNachrichtenAlle` (bouton « Alle Texte kopieren » + export `TXT`),
+`planEmpfaenger` (liste des destinataires **et** cible de `📨 Plan an alle
+senden`, qui écrit de vraies Mitteilungen), les compteurs `cnt` / `curCount` de
+l'écran, et le lien `waLink(curTel, curMsg)`.
+
+**PORTÉE INDIRECTE** : `findetStatt` est exportée et lue par `App.jsx` — une
+seule fabrique pour le message ET pour les compteurs de l'écran (SINGLE_SOURCE).
+Toute modification de `niemandVorOrt` touche donc désormais **onze** familles :
+les neuf modules connus, plus le message et le calendrier.
