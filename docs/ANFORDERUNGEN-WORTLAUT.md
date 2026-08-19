@@ -619,6 +619,40 @@ valeurs propres à CHAQUE Mitarbeiter, chaque mois.
    l'Überzeit : ni par un worker, ni à la main. Le n°46 reste en vigueur
    tel qu'il est écrit.]
 
+« il ya un endroit dans le module statistique ou on importe le rechnungsausgangstabelle excel pour tirer le einahmen d un baustelle..on zuordnen donc un rechnungsnummer au baustelle..cet endroit doit etre synchrone avec le zuordnung qui sefait au baustellepostfach et dans le module leistungsnachweis » (19.08.2026)
+
+[→ (155) UNE FACTURE, UN CHANTIER, UNE SEULE AUTORITÉ. L'affectation
+   Rechnungsnummer → Baustelle doit être LA MÊME aux trois endroits :
+   ① module Statistique, à l'import du Rechnungsausgang (Excel) d'où
+     sortent les Einnahmen du chantier ;
+   ② Baustellen-Postfach, quand on rattache une facture au dossier ;
+   ③ module Leistungsnachweis, au rapprochement facture ↔ semaine.
+
+   CONSTAT MESURÉ DANS LE CODE, 19.08 — elles sont DEUX, et elles ne se
+   parlent pas :
+   · `lib/geld.js` calcule les recettes à partir de la table importée et
+     d'une correspondance interne `baustelle|A-Nr → rechnr` reconstruite
+     depuis les blocs de planning (l. 25-32, 75, 95) ;
+   · `modules/ln/rechnungRepository.js` écrit l'affectation humaine dans
+     le sidecar `state:rechnungzuordnung` (`bestaetigen`,
+     `zeitraumZuordnen`), avec auteur, date et motif — et c'est CE
+     chemin qu'empruntent le Baustellen-Postfach et le module LN.
+   · Recherche croisée : `geld.js` ne lit JAMAIS
+     `state:rechnungzuordnung`. AUCUNE référence, dans aucun sens.
+
+   CONSÉQUENCE : affecter une facture à un chantier depuis le Postfach ou
+   depuis le LN ne change RIEN aux recettes de la Statistique, qui reste
+   sur la table importée. Deux personnes peuvent affecter la même facture
+   à deux chantiers différents sans que rien ne le signale — et la
+   rentabilité par chantier est calculée sur celle des deux qui n'a pas
+   été décidée par un humain.
+
+   EXIGENCE : une seule autorité, lue par les trois. L'affectation
+   humaine (sidecar, tracée) prime sur la déduction automatique de
+   l'import ; l'import propose, il ne tranche pas. Tout écart entre les
+   deux doit être VISIBLE, jamais résolu en silence. Famille (ii) — une
+   valeur que personne ne lit — et invariant SINGLE_SOURCE.]
+
 « 2,3,5,6 » (réponse au point d'état du 04.08 — les chantiers ouverts retenus)
 
 [→ (47) QUATRE CHANTIERS OUVERTS, COMMANDÉS :
