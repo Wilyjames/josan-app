@@ -18125,3 +18125,114 @@ Mitarbeiter et à **chacun** des rôles de `AU_ESKALATION_EMPFAENGER`, sans
 emporter sa famille, et sans dériver au second passage. **La ligne `P1` l.93 est
 close : les quatre Wächter du balayage du n°266 ont désormais leur preuve
 écran** (① Kraftstoff, ② Fuhrpark, ③ Abwesenheit ; ⓪ Material fermée au n°266).
+
+---
+
+## RETEST `P1` l.94 — n°267 : LE MOIS MAIGRISSAIT QUAND LES JUSTIFICATIFS RENTRAIENT
+
+**Unité** : file RETEST, ligne `P1` l.94 — « l'argent du carburant du mois DIMINUE quand
+le justificatif arrive ». **Chunk mesuré** : `index-BnEeSyBk.js` pour l'état A,
+`index-L0XS2Cyp.js` (Version ID `70ef0d5a-d702-4d81-8dea-23f81ca7458d`) pour l'état B,
+relu au `script[src]` AVANT le premier geste dans les deux cas. **Profils** :
+Administrator → sélecteur → `Kraftstoff`, puis retour `Administrator` pour la paie.
+
+### ① LE FAIT ÉTAIT DÉJÀ LÀ — aucun semis n'a été nécessaire
+
+Le panneau §4.3 était à l'écran dès le boot, sans un geste : **`6,98 € bisher diesen
+Monat`**, **`11,39 € hochgerechnet auf den Monat`**, **`imp-da-ab-1100 · teuerstes
+Fahrzeug · 6,98 €`**.
+
+La file de ce même écran montrait **quatre** Anfragen, toutes nées en août 2026 —
+relevées à l'écran, puis recoupées au magasin (`state:fuelreq`, **version 71**) :
+
+| Mitarbeiter | statut | créée | Vorschlag | **Freigegeben** | véhicule |
+|---|---|---|---|---|---|
+| `74mhuf0` | `ABGELEHNT` | 14.08 | 6,98 € | — | `imp-da-ab-1100` |
+| `74mhuf0` | `ANGENOMMEN` | 14.08 | 6,98 € | **6,98 €** | `imp-da-ab-1100` |
+| `3r9br6e` | `BELEG ERHALTEN` | 18.08 | 8,62 € | **7,00 €** | `imp-da-ab-1100` |
+| `3r9br6e` | `ABGELEHNT` | 18.08 | 5,76 € | — | `imp-da-ab-3900` |
+
+**Les 7,00 € du 18.08 n'étaient nulle part.** De l'argent réellement sorti — la
+transaction existe, le Mitarbeiter a reçu son virement, il a même rapporté son ticket —
+et le total du mois l'ignorait. Le défaut EMPIRAIT donc avec la discipline : plus les
+justificatifs rentraient, plus le carburant du mois paraissait petit.
+
+⚠ **Piège du magasin, consigné** : `window.storage.get(clé)` rend `{value, version, da}`
+et `value` est une **chaîne JSON**. La première sonde faisait `(r && r.anfragen) || []`
+et rendait `[]` — un garde-fou qui aurait fait conclure « aucune Anfrage » sur une base
+qui en contient quatre. C'est exactement la famille du n°? « le garde-fou qui cache le
+manque » : sonder la FORME avant de lire le fond.
+
+### ② LA RÈGLE EST VENUE DU WORTLAUT, PAS DE L'IMPLÉMENTATION
+
+`LeitstandAnfragen.jsx` l. 256 : `sortiert.filter(a => a.status === "angenommen" && …)`.
+Or `angenommen` n'est pas l'état de l'argent, c'est une **étape de file** : le dépôt du
+Tankbeleg pose `beleg_erhalten`, la Prüfung pose `abgeschlossen`, et chacune faisait
+sortir la dépense de la population.
+
+**DÉCISION** : la population de la prévision est `istGenehmigt(status)` —
+`angenommen · ausgezahlt · beleg_erhalten · abgeschlossen`.
+**MOTIF** : Wortlaut 17.07, verbatim — « chaque afrage accepter doit avoir son tankbeleg.
+chaque anfrage accepter change dynamiquement le tableau de carburant correspondant » :
+le justificatif est la SUITE d'une demande acceptée, pas sa sortie. Et l'application
+avait déjà nommé cette autorité, `GENEHMIGT_STATUS` (« l'argent est engagé »), que
+lisent déjà `genehmigteJeSchicht`, `wocheDynamisch`, `besondereFahrten`,
+`kraftstoffProBaustelle`, `pauschalKraftstoff` et les cas de remboursement. On la lit ;
+on n'en écrit pas une quatrième — le S-078 avait déjà payé cette leçon.
+
+### ③ BALAYAGE DE FAMILLE — le motif, pas le fichier
+
+Motif cherché : *une surface qui TOTALISE de l'argent en filtrant sur un statut de
+FILE*. Résultat sur tout `src/` hors tests : **une seule occurrence**, celle-ci. Les
+autres totaux du module passent déjà par `istGenehmigt` (7 sites) ou par « tout sauf
+`abgelehnt` » (`berichtAggregat`) ; les `status === "eingereicht"` restants sont des
+compteurs de file d'attente — ils comptent la file **exprès**.
+
+La garde vit au point de passage unique : `logic.js#genehmigteDesMonats(anfragen, monat)`,
+testable, et le banc ⑦ exige qu'elle rende le **même verdict que `istGenehmigt`** sur
+chaque statut connu — y compris un statut inconnu. Deux règles jumelles ne peuvent plus
+diverger en silence.
+
+### ④ ÉTAT B — MESURÉ À L'ÉCRAN, SUR LES MÊMES DONNÉES
+
+Banc `n267` **12/12** à deux étages (rouge-avant **7/12 en échec**), lint propre, suite
+complète passée, build vert, déployé, chunk relu.
+
+| | A (`index-BnEeSyBk.js`) | B (`index-L0XS2Cyp.js`) |
+|---|---|---|
+| `bisher diesen Monat` | **6,98 €** | **13,98 €** |
+| `hochgerechnet auf den Monat` | **11,39 €** | **22,81 €** |
+| `teuerstes Fahrzeug` | `imp-da-ab-1100 · 6,98 €` | `imp-da-ab-1100 · 13,98 €` |
+
+Le delta est **+7,00 €** : exactement le `betragFreigegeben` de l'Anfrage dont le
+Tankbeleg était arrivé. L'extrapolation suit son propre calcul — `13,98 × 31 / 19 =
+22,81 €` au 19ᵉ jour d'un mois de 31.
+
+### ⑤ CONTRE-ÉPREUVE — ce qui NE doit PAS entrer
+
+Le total n'est **pas** `26,72 €` : les deux Anfragen `ABGELEHNT` (6,98 € et 5,76 €) sont
+restées dehors — une demande refusée ne coûte rien. **La file est intacte** : les mêmes
+4 cartes, les mêmes statuts, les mêmes montants, les motifs de refus toujours affichés.
+La tuile `mit Fahrgemeinschaft vermeidbar` reste **absente** : les deux dépenses portent
+des jours différents (`20.08.26` et `15.02.27`), donc `fgPotenzial 0` — la correction
+n'a pas inventé un covoiturage pour faire joli.
+
+### ⑥ AUCUNE ÉCRITURE — la preuve la plus nette du tick
+
+`state:fuelreq` était en **version 71** au boot et en **version 71** à la fin, avec les
+quatre mêmes statuts. Le défaut n'a jamais été dans l'écriture, seulement dans la
+lecture : la correction rend visible un euro qui était déjà en base, elle n'en crée pas.
+
+### ⑦ SOL — identique au repère, aux trois surfaces
+
+- comptes Mitarbeiter (Kraftstoff ▸ Belege & Konten) : `daniel-hebinger −28,48 €` ·
+  `22zxqsj −0,59 €` · `T14-MA-B 0,00 €` · `T4-MA-STORNO 0,00 €` ;
+- phases du Leitstand : `FREIGEGEBEN — BELEG FEHLT (1)` · `BELEG ERHALTEN — PRÜFUNG (1)`
+  · `ABGESCHLOSSEN (0)` ;
+- paie (Lohn automatique) : `Summe 3 · 19:00 · 88,00 € · – · 88,00 € · −6,98 € ·
+  81,02 €` et `MONATSABSCHLUSS — August 2026 · 16 OFFEN` ; la vue legacy
+  `LOHN-GRUNDLAGE AUGUST 2026` dit `Summe 3 · 19:00 · 88,00 €` (le brut, conformément au
+  n°241).
+
+**Console `error` 0** · réseau : toutes les requêtes `/rest/v1` en **`[200]`**, aucune
+4xx/5xx. Aucun objet `P-*` créé, rien à nettoyer.

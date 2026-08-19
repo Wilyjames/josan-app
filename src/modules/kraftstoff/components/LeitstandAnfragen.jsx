@@ -10,7 +10,8 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro, clean, tsLabel } from "../../../lib/format.js";
 import { monthKey } from "../../../lib/dates.js";
-import { statusInfo, leitstandSortiert, routenPunkte, gegenstandslosIndex } from "../logic.js";
+import { statusInfo, leitstandSortiert, routenPunkte, gegenstandslosIndex,
+  genehmigteDesMonats } from "../logic.js";
 import { tuevInfo } from "../../fuhrpark/logic.js";
 // §4.3 — le score de plausibilité, le traitement groupé et la prévision.
 import { plausibilitaet, plausiUmfeldAus, PLAUSI_WORT, gruppierbar, kraftstoffPrognose } from "../plausibilitaet.js";
@@ -253,8 +254,9 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [] }) 
   // §4.3 — LA PRÉVISION du mois : coût probable, dépassement, véhicules et
   // Baustellen les plus chers, et ce qu'une Fahrgemeinschaft aurait évité.
   const heute = new Date();
-  const monatAnfragen = sortiert.filter((a) => a.status === "angenommen"
-    && String(a.createdAt || "").slice(0, 7) === monthKey(heute));
+  // DEFAUT n267 : la population est ce que le mois a ENGAGÉ — le Tankbeleg
+  // qui rentre ne fait pas rentrer l'argent parti (voir logic.js).
+  const monatAnfragen = genehmigteDesMonats(sortiert, monthKey(heute));
   const prognose = kraftstoffPrognose(monatAnfragen, {
     tagImMonat: heute.getDate(),
     tageImMonat: new Date(heute.getFullYear(), heute.getMonth() + 1, 0).getDate() });

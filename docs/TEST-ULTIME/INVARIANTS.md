@@ -710,3 +710,27 @@ fait n'a été trouvé.
 les mêmes `19:00` de netto-heures aux trois états ; aucune Schicht n'existe sur
 les périodes semées, et le témoin `T14-MA-B · 25.08–27.08 · 0 Tage ohne AU` est
 resté à l'écran, inchangé, du premier au dernier relevé.
+
+## 19.08 · n°267 — MONEY : un euro sorti ne redevient pas invisible
+
+**Invariant touché : MONEY** (aucun euro perdu, inventé ou compté deux fois).
+**Non touchés et vérifiés immobiles** : MATERIAL, TIME (Lohn `Summe 3 · 19:00` identique),
+IDENTITY, STATUS (les 4 statuts de `state:fuelreq` inchangés).
+
+**Le manque, formulé comme un invariant** : la somme affichée d'un mois de carburant
+doit être ≥ ce qui est réellement sorti ce mois-là. Elle valait `6,98 €` pendant que
+`13,98 €` avaient quitté la maison — **7,00 € invisibles**, et le défaut EMPIRAIT avec
+la discipline : chaque justificatif rentré faisait rétrécir le total.
+
+**MONEY tenu, dans les deux sens** :
+- rien d'inventé — le total après correction (`13,98 €`) est la somme exacte des deux
+  `betragFreigegeben` engagés (`6,98` + `7,00`), et **pas** `26,72 €` : les deux
+  Anfragen refusées n'ont jamais coûté un centime et restent dehors ;
+- rien de déplacé — `state:fuelreq` est resté à la **version 71** du début à la fin du
+  tick ; les comptes Mitarbeiter (`−28,48 / −0,59 / 0,00 / 0,00`) et la paie
+  (`88,00 € · −6,98 € · 81,02 €`) sont identiques au centime avant et après.
+
+**SINGLE_SOURCE renforcé** : la prévision ne définit plus « l'argent engagé » pour son
+compte ; elle lit `GENEHMIGT_STATUS`, et le banc `n267` ⑦ exige désormais que la
+population et `istGenehmigt` rendent le MÊME verdict sur chaque statut connu — y compris
+un statut inconnu. Deux règles jumelles ne peuvent plus diverger en silence.

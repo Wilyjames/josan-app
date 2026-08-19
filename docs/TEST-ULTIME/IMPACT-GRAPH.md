@@ -692,3 +692,39 @@ plan (b.mat + b.days[].status)
 - **SECONDE PORTE DE SORTIE, etablie a l ecran** : `antrag supprime → plus dans le soll → raeumeAuf le declare caduc`. La sortie d une relance `au_fehlt` a donc DEUX causes, pas une : la piece arrive, ou le dossier disparait. Mesure : semis efface → `state:notifv2` **354 = compte de depart**, 0 id `au-fehlt:`, cloches `77 / 22 / 10 / 37`.
 - **NOEUDS NEUFS DANS LE GRAPHE (chemin de depot de l AU)** : `AbwesenheitenView#AuFehlt` → `lib/files.js#prepFile` → `#saveFile` (ecrit `file:<id>` **puis le relit**, garde du n°250 ; met a jour `state:fileindex`) → `abwesenheit/logic.js#auNachreichenFehler` (la garde metier) → `#mitAuNachgereicht` → `setAntraege` → `logEreignis(domaene:"antraege", aktion:"au_nachgereicht", dateien:[fileId])`. Tout changement de `saveFile` ou de `state:fileindex` atteint donc AUSSI ce chemin, et pas seulement les photos/Belege.
 - **CONSOMMATEURS LATERAUX DU MEME FAIT, mesures dans le meme tick** : `antrag.fileId` → `Abwesenheiten ▸ 📎 KRANKMELDUNG OHNE AU-BESCHEINIGUNG` (le compte `(n)`), → `Anträge ▸ GENEHMIGT ▸ 📎 AU-Bescheinigung herunterladen` (la piece devient telechargeable), → les trois cloches ci-dessus. **NON atteint, et verifie a l ecran** : `Lohn-Monat` — un Krank `genehmigt` retrodate et une AU deposee ne bougent AUCUN euro (`Summe 3 · 19:00 · 88,00 €` avant, pendant, apres). L autorite de la paie ne lit pas `fileId` : c est voulu (Wortlaut — on rappelle, on ne retient pas).
+
+## 19.08 · n°267 — l'arête « argent engagé du mois »
+
+Arête établie par le code lu et par l'écran joué (chunk `index-L0XS2Cyp.js`) :
+
+```
+kraftstoffRepository.annehmen  ──> anfrage.status = "angenommen" + transaktion + beleg "fehlt"
+kraftstoffRepository.belegEinreichen ──> anfrage.status = "beleg_erhalten"
+kraftstoffRepository.belegPruefen    ──> anfrage.status = "abgeschlossen"
+        |
+        v
+kraftstoffRepository.leitstand()  (modèle de lecture de l'écran)
+        |
+        v
+logic.js#genehmigteDesMonats  ──lit──>  logic.js#GENEHMIGT_STATUS / #istGenehmigt
+        |
+        v
+plausibilitaet.js#kraftstoffPrognose  ──>  #gruppierbar (volet Fahrgemeinschaft)
+        |
+        v
+LeitstandAnfragen.jsx  ──>  .kf-zahlen : « bisher diesen Monat » · « hochgerechnet
+                            auf den Monat » · « teuerstes Fahrzeug » · « mit
+                            Fahrgemeinschaft vermeidbar »
+```
+
+**Ce que l'arête a appris** : les trois écritures de statut ci-dessus sont TOUTES des
+étapes d'un même argent déjà sorti. Tout consommateur qui totalise du carburant doit
+donc lire `istGenehmigt`, pas un statut isolé. C'est déjà le cas de
+`genehmigteJeSchicht`, `wocheDynamisch`, `besondereFahrten`, `kraftstoffProBaustelle`,
+`pauschalKraftstoff` et `rueckzahlungsFaelle` ; la prévision était la seule exception,
+et elle est rentrée dans le rang.
+
+**Nœuds atteints par le déploiement de ce tick** : `kraftstoff/logic.js` (ajout d'un
+export, aucune fonction existante modifiée) et `LeitstandAnfragen.jsx` (une ligne de
+filtre). Portée d'impact directe : le seul panneau de prévision. Portée indirecte :
+le bundle entier, traitée par la ligne `P2` l.98 de la RETEST-QUEUE.

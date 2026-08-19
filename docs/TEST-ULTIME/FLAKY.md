@@ -320,3 +320,37 @@ Aucun de ces échecs n'a jamais touché `unterkunft`, le module modifié ce tick
 | `npx vitest run` (suite complète, timeout par défaut **5 000 ms**), tick du `n°263` — 19.08 01:48→01:53 | oui, **même arbre exactement** : les deux passages portent le correctif `n°263`, aucun code retouché entre eux | passe 1 (`Duration 136,49 s`, `import` cumulé **1 466 s**) : **4 FAIL / 8 038** sur 3 fichiers — `interaktion.cloche-tous-profils ⑦`, `n170 ⑥` et `⑦` (bornes de calendrier), `data/planung.test.js` › `mode 'dual'` (`vi.waitFor` sur `SYNC_LOG_KEY`) | passe 2 (`Duration 62,71 s`, `import` cumulé **512 s**) : **521 fichiers / 8 038 tests, 0 échec** | **PREUVE DIFFÉRENTIELLE À QUATRE PASSAGES, et elle disculpe le correctif ligne par ligne** : ① les 3 fichiers rejoués SEULS **sans** le correctif → `3 fichiers / 54 tests verts` ; ② les 3 fichiers rejoués SEULS **avec** le correctif → `3 fichiers / 54 tests verts` ; ③ la suite COMPLÈTE **sans** le correctif → **seul le banc `n263` est rouge** (10/11, le rouge-avant attendu), les 3 fichiers y **passent** ; ④ la suite COMPLÈTE **avec** le correctif, au calme → **tout vert**. Le correctif ne touche que `material/logic.js#echtzeitUebersicht` : ni `interaktion.cloche-*`, ni `n170` (échéances de Lohn), ni `data/repositories/planung.js` n'importent ce module | **HUITIÈME occurrence de la famille de contention déjà consignée sept fois** — le rapport de durées le dit seul : 136 s contre 63 s pour la même suite, `import` cumulé 1 466 s contre 512 s. La machine portait encore le build et le navigateur du marathon au premier passage. `n170` est en outre un banc de **bornes de dates** (« le 15 est encore du bon côté ») : sous famine, `await` + horloge est exactement ce qui glisse. **La règle de la maison tient et a été appliquée** : la suite se juge au calme, et c'est le passage au calme qui a autorisé le déploiement | `EXPLIQUÉ` — aucune enquête ouverte, aucun `FLAKY_INVESTIGATION_REQUIRED` | `n263` → déployé `1bfbc438-9184-4a18-b8f2-78302f6cf768` |
 
 | `npx vitest run` (suite complete, timeout par defaut **5 000 ms**), tick du `n°266` — 19.08 04:09→04:13 | oui, **meme arbre exactement** : les deux passages portent le correctif `n°266`, aucun code retouche entre eux | passe 1 (`Duration 83,19 s`, `import` cumule **782 s**) : **1 FAIL / 8 092** — `szenario.27b-P14-alltag.test.js` › `J5 · la Verwaltung documente PENDANT que le Statistiker decide`, **`Test timed out in 5000ms`** (mesure : 6 001 ms) | passe 2 (`Duration 90,91 s`, `import` cumule **929 s**) : **524 fichiers / 8 092 tests, 0 echec** | **PREUVE DIFFERENTIELLE EN TROIS TEMPS** : ① le fichier rejoue SEUL, meme arbre → `100/100 en 139 ms` (`Duration 2,37 s`) ; ② la suite complete rejouee sans rien toucher → tout vert ; ③ le correctif ne touche que `notifications/{ereignisse,repository}.js` et les quatre `*Waechter.jsx` — `szenario.27b` ne charge aucun Waechter et son cas J5 est une concurrence Verwaltung/Statistiker. Le nom du cas le dit lui-meme : il **attend** deux ecritures concurrentes, c est exactement ce qui glisse sous famine | **NEUVIEME occurrence de la famille de contention deja consignee huit fois** — 6 001 ms mesures contre 139 ms au calme pour le meme fichier. La machine portait le serveur navigateur partage du marathon pendant la passe 1. La regle de la maison tient et a ete appliquee : **c est le passage au calme qui a autorise le deploiement** | `EXPLIQUE` — aucune enquete ouverte, aucun `FLAKY_INVESTIGATION_REQUIRED` | `n266` → deploye `5b9975e2-02e1-4877-bdc5-6de26f90bc0a` |
+
+## 19.08 · tick n°267 — 10ᵉ occurrence de la famille de contention, et la plus instructive
+
+Deux passages COMPLETS de la suite, **sans qu'une ligne de code bouge entre les deux** :
+
+| passage | échecs | fichiers |
+|---|---|---|
+| 1 | **1** / 525 fichiers · 8104 tests | `interaktion.cloche-tous-profils` ⑦ |
+| 2 | **3** / 525 fichiers · 8104 tests | `n170` ⑥ et ⑦, `data/planung` |
+
+**Les fichiers ne sont pas les mêmes d'un passage à l'autre** — celui qui tombe au
+premier est vert au second, et réciproquement. Signature de contention, pas de défaut.
+
+**LES MOTIFS ONT ÉTÉ LUS AVANT DE CLASSER** (leçon du n°163) :
+
+| motif | lecture |
+|---|---|
+| `Test timed out in 5000ms` (`cloche-tous-profils` ⑦, `n170` ⑥) | signature classique de la famille |
+| `AssertionError: expected [] to have a length of 1 but got +0` (`data/planung`) | **exactement** l'assertion `vi.waitFor` sur `SYNC_LOG_KEY` déjà nommée aux occurrences 1–4 et 9 |
+| `AssertionError: expected '2026-09-15' to be '2026-08-15'` (`n170` ⑦) | **une assertion métier — donc examinée, pas classée d'office.** Elle suit IMMÉDIATEMENT le timeout de ⑥ *dans le même fichier* : ⑥ manipule la date du jour (« posé le 10 → août ; posé le 20 → septembre ») et, tué en vol, n'a pas rendu son horloge. ⑦ hérite d'un « aujourd'hui » de septembre. **Cascade du timeout, pas divergence de règle** |
+
+**CONTRE-ÉPREUVE** : les deux fichiers du 2ᵉ passage rejoués ensemble en isolation →
+**27/27 verts en 619 ms de tests** ; `cloche-tous-profils` seul → **27/27 en 683 ms**.
+Aucune assertion métier ne diverge quand le banc a le processeur.
+
+**AUCUN LIEN AVEC LE TICK** : le n°267 touche `kraftstoff/logic.js` (un export ajouté)
+et `LeitstandAnfragen.jsx` (une ligne de filtre). Ni `n170` (calendrier / échéances de
+salaire), ni `planung` (double écriture KV/tables), ni `cloche-tous-profils` (routage
+des cloches) n'importe ces fichiers. Le banc `n267` lui-même : **12/12 aux deux
+passages**, et **7/12 en échec** contre le code d'avant.
+
+Classé **contention**. `FLAKY_INVESTIGATION_REQUIRED` non déclenché : chaque divergence
+est expliquée (charge machine, et pour `n170` ⑦ une cascade lisible), et aucune n'est
+reproductible en isolation.

@@ -414,3 +414,29 @@ Baustelle donnée.
   même date, deux modules**. Autorité unique tenue.
 
 | **part de matériel portée par UNE personne sur UNE Baustelle** (« combien CET homme doit rendre ») | `material/logic.js#traegerAnteile` — solde par `empfaenger` (Ausgabe `+`, Rückgabe `wer` `−`), **hors** `storniert`/`fehlgeschlagen` et hors Übergaben encore « unterwegs », plafonné à ce qui est réellement dû, les porteurs les plus récemment servis d'abord | `materialRepository.bewegungBuchen` (Ausgabe : `empfaenger` **obligatoire** + `empfaengerId`) · `#ausgabeStornieren` · `#fehlschlagVerbuchen` | Ausgabe/Rückgabe QR ; puis `MaterialWaechter` quand `baustelleEnde(weeks, baustelle) < now` | `echtzeitUebersicht` (une ligne par porteur, n°264) · `rueckgabeFaelligNotifikationen` (une relance par porteur, n°265) · `meinMaterial` (« Noch bei mir ») | **oui, et c'était le défaut `n°265`** : la relance repartait de `letzterEmpfaenger` — UN nom, celui du dernier servi — et lui collait la quantité de toute la position. Deux calculs pour un seul fait métier. La règle est sortie de `echtzeitUebersicht` et les **deux** lecteurs la lisent ; `letzterEmpfaenger` reste, mais pour ce qu'il dit vraiment (« 👤 zuletzt bei ») et pour ouvrir une conversation, jamais pour chiffrer une dette | n°265, 19.08 : sur `T10-BAU-CONFIRM`, l'aperçu dit `2 · T14-MA-B` et `1 · T14-MA-C`, « Noch bei mir » dit la même chose, et chaque relance porte le même nombre que le « Material übernommen » du même homme — trois surfaces, un seul chiffre par personne | **PROUVÉ** |
+
+## 19.08 · n°267 — fait critique : « le carburant engagé du mois »
+
+| | |
+|---|---|
+| **fait** | le coût carburant que le mois a ENGAGÉ (base de `bisher diesen Monat`, de l'extrapolation, du classement des véhicules et du potentiel Fahrgemeinschaft) |
+| **source autoritaire** | `anfrage.betragFreigegeben` (à défaut `betragVorschlag`) des Anfragen dont le statut est dans `GENEHMIGT_STATUS`, découpées par `createdAt` — `state:fuelreq` |
+| **écrivains** | `kraftstoffRepository.annehmen` (pose `angenommen` + crée la transaktion : c'est LÀ que l'argent part), `belegEinreichen` (`beleg_erhalten`), `belegPruefen` (`abgeschlossen`), `ablehnen` (`abgelehnt` — sort du fait) |
+| **déclencheur** | aucun : fait DÉRIVÉ, recalculé à chaque rendu du Leitstand |
+| **consommateurs** | `LeitstandAnfragen.jsx` (prévision du mois) ; `berichtAggregat` (le Bericht, qui découpe aussi par `createdAt`) ; `kraftstoffProBaustelle` et `pauschalKraftstoff` (l'imputation par chantier) ; `mitAutoRecap` |
+
+**AUTORITÉ UNIQUE — tranchée ce tick.** Deux découpages du mois coexistaient dans le
+module : la prévision (`status === "angenommen"`) et le Bericht (`status !== "abgelehnt"`,
+avec le montant `freigegeben` seul compté). Ce ne sont PAS deux concepts différents :
+les deux répondent « combien de carburant ce mois ». La prévision avait la population
+la plus étroite, et c'est elle qui mentait. Elle lit désormais `GENEHMIGT_STATUS` —
+la liste que le module utilisait déjà partout ailleurs — et garde le **même axe de
+mois que `berichtAggregat`, le `createdAt`**, pour que les deux surfaces ne puissent
+pas découper le mois à deux endroits différents.
+
+**Reste consigné, non tranché** : `createdAt` (quand la demande est née) et `datum`
+(quand on roule) peuvent tomber dans des mois différents — une Anfrage acceptée le
+14.08 pour une Schicht du 15.02.27 compte dans août. C'est la convention constante de
+l'application (les deux surfaces mensuelles la partagent) et aucune clause du Wortlaut
+ne la contredit ; changer d'axe déplacerait de l'argent d'un mois à l'autre et serait
+une décision de Wilfrid, pas une correction.

@@ -676,6 +676,36 @@ export function berichtAggregat(anfragen, periode = "woche") {
 export const GENEHMIGT_STATUS = ["angenommen", "ausgezahlt", "beleg_erhalten", "abgeschlossen"];
 export const istGenehmigt = (status) => GENEHMIGT_STATUS.includes(status);
 
+// ------------------------------------------------------------
+//  DEFAUT n267 — LE MOIS MAIGRISSAIT QUAND LES JUSTIFICATIFS RENTRAIENT.
+//
+//  La prévision §4.3 se construisait sur `status === "angenommen"` seul.
+//  Or « angenommen » n'est pas l'état de l'argent, c'est une ÉTAPE de la
+//  file : dès que le Tankbeleg arrive, l'Anfrage passe `beleg_erhalten`
+//  puis `abgeschlossen` — et sortait de la population. Plus les
+//  justificatifs rentraient, plus le carburant du mois paraissait petit.
+//  Mesuré le 19.08 : 7,00 € réellement versés le 18.08 (Beleg reçu)
+//  absents d'un « bisher diesen Monat » qui annonçait 6,98 €.
+//
+//  Wortlaut 17.07 : « chaque afrage accepter doit avoir son tankbeleg.
+//  chaque anfrage accepter change dynamiquement le tableau de carburant
+//  correspondant » — le Beleg est la SUITE d'une demande acceptée, pas
+//  sa sortie. La liste qui dit déjà cela existe : GENEHMIGT_STATUS.
+//  On la lit, on n'en écrit pas une quatrième (leçon S-078).
+// ------------------------------------------------------------
+
+/** §4.3 — LA POPULATION de la prévision : ce que le mois a ENGAGÉ.
+ *  Une demande sort quand elle est REFUSÉE (elle ne coûte rien), jamais
+ *  quand elle AVANCE. `monat` = "YYYY-MM" ; la clé du mois est le
+ *  `createdAt` — la même que `berichtAggregat`, pour que les deux
+ *  surfaces du module découpent le mois au même endroit. */
+export function genehmigteDesMonats(anfragen = [], monat = "") {
+  const m = clean(monat);
+  if (!m) return [];
+  return (anfragen || []).filter((a) => a && istGenehmigt(a.status)
+    && String(a.createdAt || "").slice(0, 7) === m);
+}
+
 /** Anfragen genehmigt liées à une Schicht — par schichtId, optionnellement
  *  restreintes à une semaine (schichtId = `${week.tag}_${bi}_${d}_${pi}`). */
 export function genehmigteJeSchicht(anfragen, weekTag) {

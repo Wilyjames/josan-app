@@ -2526,3 +2526,34 @@ Aucun code touché. Console `error` : **0** (relevé `all`). Réseau : **202 req
 dossier qui a reçu sa pièce, pas un frère de famille), **STATUS** (un dossier ne
 peut pas être « sans pièce » chez le Lohn et « réglé » chez la Verwaltung — les
 trois boîtes disent la même chose au même instant).
+
+## 19.08 · n°267 — la prévision du mois comptait une étape de file, pas de l'argent
+
+**Objet** : panneau §4.3 « prévision du mois », profil ⛽ Kraftstoff → ⛽ Anfragen.
+**Particularité de ce diff** : la condition retournée n'est PAS un état métier — c'est
+le CODE. Aucune donnée de production n'a bougé de tout le tick, et c'est la preuve
+la plus forte disponible ici : `state:fuelreq` est resté à la **version 71**, avec les
+mêmes quatre Anfragen et les mêmes quatre statuts, avant comme après.
+
+| | BEFORE (`index-BnEeSyBk.js`) | AFTER (`index-L0XS2Cyp.js`) |
+|---|---|---|
+| `bisher diesen Monat` | **6,98 €** | **13,98 €** |
+| `hochgerechnet auf den Monat` | **11,39 €** | **22,81 €** |
+| `teuerstes Fahrzeug` | `imp-da-ab-1100 · 6,98 €` | `imp-da-ab-1100 · 13,98 €` |
+| `mit Fahrgemeinschaft vermeidbar` | absente | absente (`fgPotenzial 0`) |
+| cartes de la file | 4 (`ABGELEHNT 5,76` · `BELEG ERHALTEN 8,62→7,00` · `ANGENOMMEN 6,98→6,98` · `ABGELEHNT 6,98`) | **les mêmes 4, inchangées** |
+| `state:fuelreq` | **v71** | **v71** |
+| comptes MA | `−28,48 / −0,59 / 0,00 / 0,00` | `−28,48 / −0,59 / 0,00 / 0,00` |
+| Lohn | `Summe 3 · 19:00 · 88,00 € · −6,98 € · 81,02 €` · `16 OFFEN` | **identique** |
+
+**ACTION** : `LeitstandAnfragen.jsx` ne filtre plus sur `a.status === "angenommen"` ;
+il appelle `genehmigteDesMonats(sortiert, monthKey(heute))`, qui lit l'autorité
+`GENEHMIGT_STATUS` déjà en place dans le module.
+
+**EXPECTED_CHANGES** : les trois chiffres du panneau, et eux seuls. Le delta est
+**+7,00 €** — exactement le `betragFreigegeben` de l'Anfrage `3r9br6e` du 18.08, dont
+le Tankbeleg est arrivé.
+
+**UNEXPECTED_CHANGES** : aucun. Le total n'est pas devenu `26,72 €` (les deux refusées
+sont restées dehors), la file affiche les mêmes cartes avec les mêmes statuts, aucun
+compte n'a bougé d'un centime, et la paie est identique au centime.
