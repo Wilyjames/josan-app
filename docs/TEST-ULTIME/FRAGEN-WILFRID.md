@@ -22,7 +22,7 @@ l'arbitrage qui n'appartient pas au système.
 
 | # | sujet | clauses en conflit (verbatim) | mesuré en production | ce que la réponse commande | état | tranché le |
 |---|---|---|---|---|---|---|
-| Q1 | Überzeit — compteur ou majoration ? | « les heres supplementaire vont tjrs au compteur » (19.08) · n°46 : deux régimes coexistent, `AZK` (au compteur) et `Zuschlag` (payées avec majoration, sans aller au compte) | régime `ÜZ ausbezahlt` employé et porté jusqu'aux portes d'export depuis le n°229 (17.08) | **(a)** le régime `Zuschlag` disparaît → le n°229 doit être RÉTRACTÉ comme le n°223 · **(b)** le régime reste mais n'est réglé chez personne → aucun code ne bouge, seulement vérifier en production qu'aucun Mitarbeiter n'y est réglé | OUVERT | |
+| Q1 | Überzeit — compteur ou majoration ? | « les heres supplementaire vont tjrs au compteur » (19.08) · n°46 : deux régimes coexistent, `AZK` (au compteur) et `Zuschlag` (payées avec majoration, sans aller au compte) | régime `ÜZ ausbezahlt` employé et porté jusqu'aux portes d'export depuis le n°229 (17.08) | **(a)** le régime `Zuschlag` disparaît → le n°229 doit être RÉTRACTÉ comme le n°223 · **(b)** le régime reste mais n'est réglé chez personne → aucun code ne bouge, seulement vérifier en production qu'aucun Mitarbeiter n'y est réglé | **TRANCHÉ → (a)** · Wortlaut 154 : « les heures supplementaire vont au compteur » · « et sont considerer le moi d apres ». Le régime `Zuschlag` N'EXISTE PLUS ; le report au mois suivant fait partie de la règle. Ligne P0 ouverte à la RETEST-QUEUE. | 19.08 |
 
 États : `OUVERT`, `TRANCHÉ`.
 Une ligne `OUVERT` **gèle** son sujet : aucun code touché, aucun déploiement,

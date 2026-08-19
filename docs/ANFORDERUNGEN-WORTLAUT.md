@@ -599,21 +599,26 @@ valeurs propres à CHAQUE Mitarbeiter, chaque mois.
 
 « les heres supplementaire vont tjrs au compteur » (19.08.2026)
 
-[→ (154) ÜBERZEIT — TOUJOURS AU COMPTEUR. Cette phrase de Wilfrid entre
-   en CONFLIT DIRECT avec le n°46 ci-dessus, qui offre DEUX régimes
-   réglables par Mitarbeiter (« AZK » par défaut, « Zuschlag » payé).
-   Prise au mot, elle supprime le second : les heures au-delà du contrat
-   vont TOUJOURS au compte (Aufbau), et ne se paient JAMAIS en plus.
+[→ (154) ÜBERZEIT — TOUJOURS AU COMPTEUR, ET REPORTÉES AU MOIS SUIVANT.
+   TRANCHÉ PAR WILFRID LE 19.08 : « les heures supplementaire vont au
+   compteur » · « et sont considerer le moi d apres ».
 
-   ⚠ CE QUE J'IGNORE, ET QUE JE NE SUPPOSE PAS — la question est posée à
-   Wilfrid, la réponse conditionne tout :
-     (a) le régime « Zuschlag » DISPARAÎT du produit (écran, réglage,
-         calcul), et le défaut n°229 — qui a fait remonter la majoration
-         ÜZ jusqu'aux portes d'export le 17.08 — doit être RÉTRACTÉ
-         comme le n°223 ; ou
-     (b) le régime RESTE disponible mais n'est employé chez personne :
-         alors rien ne change au code, et il faut seulement vérifier
-         qu'aucun Mitarbeiter n'est réglé dessus en production.
+   La règle est donc entière et sans variante :
+   ① toute heure au-delà du contrat va au COMPTE (Aufbau). Toujours.
+   ② elle ne se paie JAMAIS en plus le mois où elle est faite.
+   ③ elle est prise en compte le MOIS SUIVANT — c'est là qu'elle produit
+      son effet, par le report du compteur.
+
+   Le n°46 ci-dessus est MODIFIÉ en conséquence : le régime « Zuschlag »
+   (heures au-delà du contrat payées avec majoration sans aller au
+   compte) N'EXISTE PLUS. Il ne reste qu'un régime, l'AZK, et il n'y a
+   plus rien à régler par Mitarbeiter sur ce point.
+
+   ⚠ CONSÉQUENCE DIRECTE, à exécuter : le défaut n°229 — qui a fait
+   remonter la majoration ÜZ jusqu'aux portes d'export le 17.08 — doit
+   être RÉTRACTÉ comme le n°223. Et il faut MESURER en production si un
+   Mitarbeiter est aujourd'hui réglé sur le régime disparu : sa paie
+   change, et ce changement doit être vu avant d'être subi.
 
    ⟶ PRÉCISION DU 19.08, qui vaut quelle que soit la réponse ci-dessus :
    « les heures suplementaire du moi precedent doivent etre
@@ -625,6 +630,8 @@ valeurs propres à CHAQUE Mitarbeiter, chaque mois.
    était une porte sans retour) l'ont déjà touchée : ils doivent être
    RE-MESURÉS sur cette exigence, pas seulement sur la leur.]
 
+   LE POINT EST TRANCHÉ (19.08) : le gel est LEVÉ. Ce qui suit reste vrai
+   comme rappel de ce qui était interdit pendant l'attente.
    Tant que ce point n'est pas tranché, AUCUNE modification du calcul de
    l'Überzeit : ni par un worker, ni à la main. Le n°46 reste en vigueur
    tel qu'il est écrit.]
