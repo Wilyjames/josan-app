@@ -20476,3 +20476,132 @@ l'effacer d'office détruirait une affectation que personne n'a demandé de
 retirer. L'application offre déjà deux chemins pour le vider (le champ
 lui-même, et `✕ aufheben` au module LN, employé au `n°279`). Le trancher
 exigerait une mesure différentielle qui n'est pas celle de cette ligne.
+
+---
+
+## RETEST `P2` (file, l.126) — LA LOUPE NE RELISAIT QU'UNE DES DEUX PORTES PAR LESQUELLES L'ARGENT ENTRE · DÉFAUT `n°281` — `CLOSED`, PASS-JOUÉ
+
+**Unité** : RETEST-QUEUE l.126, ouverte le 19.08 par le **balayage de famille du
+`n°279`**, qui l'avait nommée sans la corriger — « pour ne pas mélanger deux
+racines, et parce que la correction demande de faire descendre `fin` jusqu'à
+`GlobalSearch` (App → props), ce qui mérite sa propre mesure ». C'est cette
+mesure.
+
+**① LE DÉFAUT, MESURÉ À L'ÉCRAN — pas dans le code.** Build
+`index-XkzTkqXL.js`, profil **Geschäftsführung**. Geste : recette manuelle
+**`P-N281-M` / 777,77 €** posée sur `P-TEST17-STORNO` par la porte
+« 2 · Manuell » de `Kosten & Erlöse`. L'écran qui vient de l'enregistrer
+l'écrit **noir sur blanc trois fois** :
+
+* la carte de période — `1 MIT ERLÖS`, **`777,77 € ERLÖS DER PERIODE`** (avant :
+  `0 MIT ERLÖS`, `0,00 €`) ;
+* le Kasten — `⬇ 777,77 €`, `⬆ 88,00 €`, **`VERLUST -88,00 €` → `GEWINN
+  689,77 €`**, et la ligne `Do., 20.08. · 777,77 € · 88,00 € · 689,77 €` ;
+* la puce — **`NR. P-N281-M · 777,77 € · BEZAHLT`**.
+
+Puis la loupe (🔎 « Suche in der ganzen App »), requête **`P-N281-M`** :
+**0 résultat**, `Nichts gefunden.` — lu à `input.value` et au compte des
+`[role="option"]`, pas à l'œil.
+
+**② LE TÉMOIN, AU MÊME INSTANT, DANS LA MÊME FENÊTRE.** Requête **`2167`**
+(numéro du Rechnungsausgang importé, `stand 2026-08-11`, 413 lignes) :
+**1 résultat** — `🧾 Nr. 2167 · Rechnung · DB Fahrwegdienste · Pirmasens ·
+A628884`. Et `2169`, **storniert** au registre, répond aussi. Un canal répond,
+l'autre est muet : ce n'est pas la loupe qui est cassée, c'est **un canal
+qu'elle ne relit pas**.
+
+**③ FAMILLE (ii) — une valeur que personne ne relit, pour la QUATRIÈME fois.**
+`fin.rechnungen` est le second canal de recette. Le `n°278` l'a rendu visible à
+la carte et au Postfach, le `n°279` au module LN, le `n°280` à l'export
+DATEV — et la loupe, **la porte la plus large de l'app**, celle qui traverse
+tous les domaines à la fois, ne le lisait toujours pas.
+
+**④ RIEN N'A ÉTÉ INVENTÉ, ET LA GARDE N'A PAS ÉTÉ RECOPIÉE.** La cible
+(`finanzen` puis `ln`) et le verrou `allow` sont **exactement** ceux de la
+boucle du registre, dix lignes plus haut : deux résultats `🧾` ne peuvent pas
+se comporter différemment dans la même liste. Et la règle du double comptage —
+« une saisie manuelle qui porte un numéro **vivant** du registre est la MÊME
+facture » — n'est pas réécrite : la loupe **appelle** `geld.js#registerNummern`,
+l'autorité que le `n°280` a sortie de la boucle de `buildGeld` et nommée. Une
+troisième recopie aurait dérivé le jour où la première change.
+
+**⑤ BALAYAGE DE FAMILLE, DANS LE MÊME FICHIER.** Le Kasten porte **aussi** un
+numéro de facture (`blocks[].rechnr`, saisi en « 1 · Automatisch »).
+L'A-Nummer du **même bloc** était relue par la recherche ; lui, non. Taper le
+numéro qu'on vient d'écrire sur le Kasten ne ramenait donc pas le chantier qui
+le porte. Ajouté au foin des Baustellen — et c'est lui qui produit la **2ᵉ
+ligne** de la re-mesure ci-dessous.
+
+**⑥ LE BANC, DEUX ÉTAGES, ROUGE-AVANT MESURÉ.**
+`src/lib/__tests__/n281-die-lupe-las-nur-eine-tuer.test.js` — **13/13**.
+UNIT 8 : trouvaille par les trois clés (numéro, A-Nr., chantier), sous-titre
+portant l'euro et l'état, verrou `allow` aux quatre positions, garde du double
+comptage (avec espaces autour du numéro), storno, robustesse (`fin: null`,
+`rechnungen: null`, éléments `null`, requête d'un caractère), et le balayage du
+Kasten. KETTE 5 avec les **vrais** voisins métier — `buildGeld`,
+`registerNummern`, `manuelleRechnungenFuer` — assertions dans les **deux**
+sens : l'euro que le moteur porte à l'écran est l'euro que la loupe montre
+(amont), et la ligne trouvée mène à la vue qui détient **réellement** l'objet,
+où `manuelleRechnungenFuer` retrouve le **même** enregistrement (aval).
+**Rouge-avant** obtenu par `git stash` des trois fichiers du correctif :
+**9 rouges / 4 verts** — les 4 verts sont précisément les gardes qui tenaient
+déjà (robustesse et témoin du registre).
+
+**⑦ LA PORTE.** `eslint` **0**. Suite complète : **premier passage 8 286/8 293,
+7 rouges — TOUS `Test timed out in 20000ms`**, aucune assertion métier ; second
+passage, **même code, même minute** : **8 293/8 293, 539/539 fichiers, 212 s,
+`EXIT=0`**. C'est la 5ᵉ mesure de la contention du `n°271`, et la plus nette :
+la suite **entière** verte, quatre fois plus vite. `npm run build` vert (`✓ built
+in 5,45 s`), garde de déploiement vert (« il parle à `uvtruhrykxkvjutbzkup` —
+cohérent avec produktion »), `wrangler deploy` → chunk **`index-BiQaXqKH.js`**,
+Version ID **`63625e7c-7fa6-48d7-8bd0-3025309ea02b`**, vérifié au `script[src]`
+de la page rechargée.
+
+**⑧ RE-MESURE — ÉTAT `B`.** Requête `P-N281-M` : **2 lignes, toutes deux
+cliquables (`→`)** —
+
+* `🛠 P-TEST17-STORNO · Baustelle` — le balayage du ⑤ ;
+* `🧾 Nr. P-N281-M · Rechnung · P-TEST17-STORNO · 777,77 € · bezahlt` — la
+  facture, avec **son euro exact**.
+
+Et le témoin : requête `2167` → **1 ligne**,
+`🧾 Nr. 2167 · Rechnung · DB Fahrwegdienste · Pirmasens · A628884` —
+**identique au caractère près** à la mesure d'avant le correctif. Le canal qui
+répondait répond toujours, de la même façon.
+
+**⑨ DIFFÉRENTIEL `B′` — LA GARDE DU DOUBLE COMPTAGE, PROUVÉE EN PRODUCTION.**
+Seconde saisie manuelle sur le **même** Kasten, portant le numéro **VIVANT**
+`2167` : **`NR. 2167 · 111,11 € · BEZAHLT`**. À l'écran, **deux puces** — et
+`ERLÖS DER PERIODE` **reste 777,77 €**, `GEWINN 689,77 €` inchangé : le moteur
+d'argent avale la seconde, les 111,11 € ne deviennent pas un euro de plus.
+La loupe, interrogée sur `2167` dans cet état, rend **toujours UNE seule
+ligne**, celle du **registre**. L'écran et la loupe appliquent la même règle,
+parce que c'est **la même fonction**.
+
+**⑩ ÉTAT `A′` — LE SOL EST RENDU.** Puce retirée par son `×`, puis le champ
+Kasten vidé (le `n°280` ⑬ avait nommé qu'il ne se vide pas tout seul) :
+`fin.rechnungen = []`, **les deux champs Kasten relus VIDES à `input.value`**,
+carte revenue à `0 MIT ERLÖS · 2 NOCH OHNE ERLÖS · 0,00 € · VERLUST -88,00 €` —
+le sol exact du boot. **Aucun objet `P-*` laissé en production.**
+`console error` **0**, **303 requêtes `/rest/v1/`, toutes `200`**.
+
+**⑪ CE QUE J'AI VU ET QUI N'EST PAS DE CETTE LIGNE — ET QUI N'EST PAS NOMMÉ
+DÉFAUT.** La seconde saisie du `B′` (`2167 · 111,11 €`) **a disparu seule**.
+Elle a été relue **deux fois** à l'écran — à `innerText`, puis au compte des
+boutons `×` (**2 puces**) — sur plus d'une minute. Puis, **sans un seul geste
+de la campagne** (le seul clic tenté a échoué sur « does not match any
+elements », donc n'a rien touché), elle n'était plus dans `fin.rechnungen`. Et
+**après un rechargement complet de la page**, le serveur ne connaît que
+`P-N281-M` : l'écriture **n'a jamais atterri durablement**, et l'application
+**n'a rien dit**. La différence avec la première saisie, qui a survécu au
+rechargement, est visible dans le code : `propagateNr` a trouvé un Kasten libre
+pour la première (`n>0`) et **aucun** pour la seconde (`n===0` → `auditManuell`,
+une promesse). **Ce n'est pas nommé défaut ici** : une seule occurrence, aucun
+différentiel, et l'hypothèse du chemin `auditManuell` reste une hypothèse. La
+ligne `P0` NEUVE de la file porte le différentiel exact à jouer — sur Kasten
+rempli **et** sur Kasten libre, avec lecture de `ausstand:schreiben` avant et
+après. Tant qu'il n'est pas fait, **une porte d'argent peut perdre une écriture
+en silence**, et c'est écrit comme tel.
+
+**Verdict** : **PASS-JOUÉ**. Commits `84ef9aad` (code + banc) et `732f0753`
+(registres).

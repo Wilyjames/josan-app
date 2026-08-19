@@ -549,3 +549,36 @@ bancs** : aucun des 5 fichiers ne touche `datev.js`, `geld.js` ni
 `StatistikBereich.jsx`, et le banc `n280` est vert en isolation (`13/13`)
 **comme** dans la suite complète. La ligne `P3` de la file garde son motif,
 enrichie de cette quatrième mesure.
+
+---
+
+## 20.08.2026 (tick `n°281`) — CONTENTION `n°271`, 5ᵉ MESURE : **LA SUITE ENTIÈRE, DEUX FOIS, MÊME CODE**
+
+C'est la mesure différentielle la plus nette obtenue jusqu'ici, parce qu'elle ne
+porte pas sur cinq fichiers rejoués à part : elle porte sur **la suite
+complète, deux fois de suite, sur le même arbre de travail**.
+
+| passage | fichiers | tests | durée | `import` cumulé | verdict |
+|---|---|---|---|---|---|
+| 1ᵉʳ | 533 / **539** | 8 286 / **8 293** | **802,18 s** | 9 151,36 s | **7 rouges** |
+| 2ᵉ | **539 / 539** | **8 293 / 8 293** | **212,43 s** | 2 420,60 s | **`EXIT=0`** |
+
+Les **7 rouges** du premier passage sont **tous** `Test timed out in 20000ms` —
+**aucune assertion métier**. Deux d'entre eux sont nommés au journal :
+`src/modules/ln/__tests__/warnung.test.js` (« le Sakra (150/175) et le BÜP
+(325/350) ») et `src/modules/notation/__tests__/repository.test.js` (« ajoute un
+événement manuel »). **Ce ne sont pas les mêmes fichiers qu'au 4ᵉ passage** — la
+famine se déplace, ce qui **confirme** le mécanisme (un worker affamé pendant
+une phase d'import coûteuse) et **infirme** une nouvelle fois l'hypothèse d'un
+test lent en soi.
+
+**Le même code, la même minute, sans rien changer : quatre fois plus vite et
+intégralement vert.** Le premier passage tournait pendant que rien d'autre ne
+tournait — c'est la charge de la suite elle-même qui produit la famine.
+
+**ÉTAT** : inchangé — `FLAKY` documenté, **pas**
+`FLAKY_INVESTIGATION_REQUIRED`. **Aucune preuve du `n°281` ne repose sur ces
+bancs** : ni `warnung.test.js` ni `notation/repository.test.js` ne touchent
+`globalSuche.js`, `GlobalSearch.jsx` ou `geld.js`, et le banc `n281` est vert
+en isolation (`13/13`) **comme** dans la suite complète des deux passages. La
+ligne `P3` de la file garde son motif, enrichie de cette cinquième mesure.

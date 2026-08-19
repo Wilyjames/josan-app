@@ -648,3 +648,38 @@ correctement la seconde.
 **CONSOMMATEUR ENCORE AVEUGLE À `fin.rechnungen`, écrit pour ne pas se
 perdre** : `lib/globalSuche.js` (la loupe globale) — file RETEST `P2`.
 L'export DATEV, lui, **sort de cette liste** : il lit désormais le canal.
+
+---
+
+## `n°281` — LA LISTE DES AVEUGLES EST VIDE (20.08.2026)
+
+`lib/globalSuche.js` **sort à son tour** : la loupe lit `fin.rechnungen` par
+ses trois clés (numéro, A-Nummer, nom de chantier) et rend l'euro dans le
+sous-titre. **Il ne reste aucun consommateur connu aveugle à ce fait.**
+
+**Fait « numéros vivants du registre » — TROISIÈME consommateur prouvé.**
+L'autorité reste `lib/geld.js#registerNummern` ; ses consommateurs prouvés à
+l'écran sont désormais :
+
+1. `geld.js#buildGeld` → la carte `Kosten & Erlöse` et la table
+   `Rentabilität je Baustelle` ;
+2. `export/datev.js#manuelleRechnungenZuBuchungen` → le CSV du Steuerberater ;
+3. `lib/globalSuche.js#sucheAlles` → la loupe.
+
+**AUTORITÉ DUPLIQUÉE ? NON — et c'est l'écran qui le dit.** Différentiel `B′`
+du 20.08 : deux saisies manuelles à l'écran dont une porte le numéro **vivant**
+`2167`. Le moteur laisse `ERLÖS DER PERIODE` à `777,77 €` (il avale la
+seconde), **et** la loupe rend une seule ligne `2167`, celle du registre. Les
+deux surfaces répondent pareil parce qu'elles appellent la **même fonction** —
+pas parce que leurs deux copies s'accordent aujourd'hui.
+
+**FAIT NOUVEAU AU LIGNAGE — `week.blocks[bi].rechnr` a un lecteur de plus.**
+Écrivains : la case « 1 · Automatisch » du Kasten, `propagateNr` (porte
+manuelle), l'import du Wochenplan. Lecteurs prouvés : `geld.js#rnOf` (règle ①
+de l'affectation), le Postfach, le module LN — et maintenant `sucheAlles`, qui
+rend le **chantier** portant ce numéro.
+
+**RÉSERVE OUVERTE SUR LA DURABILITÉ DU FAIT `fin.rechnungen[]`** : une écriture
+de ce canal, visible à l'écran plus d'une minute, **n'a pas survécu** au
+rechargement (mesure du 20.08, file RETEST `P0`). Le lignage du fait est écrit
+et prouvé ; **sa persistance ne l'est pas encore**.

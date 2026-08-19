@@ -1226,3 +1226,39 @@ même ordre.
 
 **Consommateur encore aveugle à `fin.rechnungen`** : `lib/globalSuche.js`
 (l. 93) → loupe globale — file RETEST `P2`, toujours ouverte.
+
+---
+
+## `n°281` — LA LOUPE ENTRE DANS LE GRAPHE (20.08.2026)
+
+**Arêtes NOUVELLES, établies par le code ET par l'écran :**
+
+`fin.rechnungen[]` (porte « 2 · Manuell » de `Kosten & Erlöse`, écrivain
+`App.jsx#BstManuell.add` → `setFin` → `state:finanzen`)
+→ `legacy/App.jsx` l.1560 (`fin={props.fin}`)
+→ `components/GlobalSearch.jsx` (prop `fin`, dépendance du `useMemo`)
+→ `lib/globalSuche.js#sucheAlles`
+→ résultat `🧾 Nr. … · chantier · A-Nr. · euro · bezahlt/offen`
+→ vue `finanzen` (repli `ln`), verrou `allow`.
+
+`geld.js#registerNummern` → `lib/globalSuche.js#sucheAlles` : **arête
+d'AUTORITÉ, pas de recopie.** La loupe devient le **troisième** consommateur de
+la règle « numéro vivant du registre », après `buildGeld` (l'écran) et
+`export/datev.js#manuelleRechnungenZuBuchungen` (le fichier). Prouvé à l'écran
+par le différentiel `B′` : deux puces, un seul résultat, `ERLÖS` immobile.
+
+`week.blocks[bi].rechnr` → `sucheAlles` (foin des Baustellen) → résultat
+`🛠 <chantier>` : **balayage de famille**. L'A-Nummer du même bloc était déjà
+une arête ; le numéro de facture du **même** bloc n'en était pas une.
+
+**Preuves invalidées par ce changement : aucune.** `sucheAlles` ne perd aucun
+canal — le témoin `2167` du registre rend la **même ligne au caractère près**
+avant et après — et `geld.js` n'est pas modifié : les quatre états du
+différentiel ont rejoué la carte sans un centime d'écart (`A′` identique à `A`).
+
+**ARÊTE SUSPECTE, NOMMÉE PLUTÔT QUE TUE** (mesure du même tick, non prouvée) :
+`App.jsx#BstManuell.add` → `propagateNr` **n===0** → `auditManuell` (promesse)
+→ ? → `state:finanzen` **sans** la dernière écriture. Une saisie manuelle
+présente à l'écran plus d'une minute a disparu seule et n'a pas survécu au
+rechargement. File RETEST `P0` NEUVE — le différentiel décidera si l'arête
+existe.
