@@ -682,18 +682,32 @@ valeurs propres à CHAQUE Mitarbeiter, chaque mois.
    Famille (ii) — une valeur que personne ne lit — invariant
    SINGLE_SOURCE.
 
-   QUESTION FERMÉE PAR WILFRID le 19.08, verbatim : « nn c est normal il
-   ya pas encore de baustelle fait..ca sera fait quand l app entrera en
-   reel production ». Les **323 factures payées sans semaine chargée**
-   (sur 413) et les **0,00 € de recettes** d'août 2026 sont donc l'état
-   NORMAL d'une application qui n'a pas encore de chantier réel — ni un
-   trou, ni un défaut. Le rapprochement se fera à l'entrée en production
-   réelle.
-   ⚠ CONSÉQUENCE POUR LA CAMPAGNE : cette exigence ne peut pas être
-   prouvée sur des recettes réelles aujourd'hui. Elle se joue donc sur
-   des objets `P-*` — poser un même numéro aux TROIS endroits et mesurer
-   que la recette suit — et la réserve doit dire, si le cas manque, que
-   la preuve définitive appartient à la mise en production.]
+   QUESTION FERMÉE PAR WILFRID le 19.08, en deux temps, verbatim : « nn
+   c est normal il ya pas encore de baustelle fait..ca sera fait quand
+   l app entrera en reel production » · « non les facture du
+   rechnungsausgang seront zugeordnet apres ».
+
+   Les **323 factures payées sans semaine chargée** (sur 413) ne sont NI
+   un trou, NI du bruit à ignorer : ce sont des factures **en attente
+   d'affectation**. Elles seront `zugeordnet` PLUS TARD, quand les
+   chantiers réels existeront. Les **0,00 € de recettes** d'août 2026
+   sont l'état normal d'une base sans chantier réel.
+
+   ⚠ CE QUE CELA EXIGE DU PRODUIT, et qui n'est donc PAS optionnel :
+   · ces 413 lignes doivent SURVIVRE — un nouvel import « remplace
+     l'ancienne version » (texte de l'écran) : il ne doit jamais faire
+     perdre une affectation déjà décidée ;
+   · l'affectation TARDIVE doit être possible et simple : une facture
+     importée aujourd'hui doit pouvoir être rattachée à un chantier
+     créé dans six mois ;
+   · le compte des non affectées doit rester VISIBLE — c'est le travail
+     restant, pas une statistique.
+
+   ⚠ CONSÉQUENCE POUR LA CAMPAGNE : l'exigence ne peut pas se prouver
+   sur des recettes réelles aujourd'hui. Elle se joue sur des objets
+   `P-*` — poser un même numéro aux TROIS endroits, mesurer que la
+   recette suit, puis réimporter la table et vérifier que l'affectation
+   TIENT. La preuve définitive appartient à la mise en production.]
 
 « la cloture se fait selon le kalendermonat..  L'Urlaub et le Krank côté Büro est berucksitigt pour tout ceux qui ont le conrat vollzeit cote bureau..ca c est le standart mais  c est mieux en fait de creer un systeme de reglage ou on peut decider comment tout ca interagie avec la paie selon tel type de contrat..mais ca doit etre tester en profondeur..pour voir si tout fonctionne bien » (19.08.2026)
 
