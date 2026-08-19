@@ -2837,3 +2837,62 @@ des lectures d'écran. **Aucune création, aucune modification, aucun objet `P-*
 sur `/rest/v1/` rend **526 requêtes, toutes `[200]`, verbes `{"GET":526}`** — pas un POST, pas
 un PATCH, pas un PUT, pas un DELETE de tout le tick. Le sol est rendu à l'identique **par
 construction**, pas par nettoyage. Console `error` : **0**.
+
+## n°279 — la recette manuelle vue par trois fenêtres (19.08, worker 37)
+
+**BEFORE** (`index-BQF7cRSz.js`, Geschäftsführung, KW 34 · 17.08-23.08.26 /
+août 2026, chantier `P-TEST17-STORNO`)
+* ① `Kosten & Erlöse ▸ Baustellen` : `2 BAUSTELLEN · 0 MIT ERLÖS · 2 NOCH OHNE
+  ERLÖS · 0,00 € ERLÖS DER PERIODE` ; carte = `NOCH OHNE ERLÖS`, `⬆ 88,00 €`,
+  `VERLUST -88,00 €` ; ligne `Do., 20.08. = – | 88,00 € | – | – | -88,00 €` ;
+  la ligne des `323 bezahlte Rechnung(en)` présente (Wortlaut 155).
+* ② `Baustellen-Postfach` : `OHNE LN: 1 · OHNE RE: 2` ; `Do 20.08.26` = `LN ✓ /
+  RE —` ; bloc `RECHNUNG` = « Noch keine Rechnung zugeordnet. ».
+* ③ `LN ▸ Rechnungen` : `0/5 ZUGEORDNET · 0 VORSCHLÄGE · 0 MANUELL · 0
+  ABGELEHNT · 5 OHNE RECHNUNG` ; en-tête `5 OHNE LN · 6 OHNE RE · 0/6 KOMPLETT` ;
+  `ZUGEORDNET (0)` vide ; `OHNE RECHNUNG IM REGISTER (5)` contient le chantier.
+
+**ACTION** — porte « 2 · Manuell » de la carte : `Nr. = P-N279-M`,
+`Betrag = 250`, période **pré-remplie gardée** (`2026-08-20 → 2026-08-20`),
+`bezahlt` coché, `speichern ✓`. Valeurs relues à `input.value` avant l'envoi.
+
+**AFTER**
+* ① `1 MIT ERLÖS · 1 NOCH OHNE ERLÖS · **250,00 €** ERLÖS DER PERIODE` ; carte =
+  `⬇ 250,00 € · ⬆ 88,00 € · **GEWINN 162,00 €**` ; `Do., 20.08. = 250,00 € |
+  88,00 € | – | – | 162,00 €` ; chips `NR. P-N279-M NICHT IM REGISTER` et
+  `Manuell erfasst: NR. P-N279-M · 250,00 € · BEZAHLT`.
+* ② `OHNE RE: **1**` ; `Do 20.08.26` = `LN ✓ / **RE ✓**` ; `RECHNUNG` = « 🧾
+  P-N279-M · MANUELL ERFASST · 2026-08-20 · **250,00 €** · BEZAHLT ·
+  wilfried_r@yahoo.fr · 19.08.26 ».
+* ③ `**1/5** ZUGEORDNET · **4** OHNE RECHNUNG` ; en-tête `5 OHNE RE · **1/6**
+  KOMPLETT` ; `ZUGEORDNET (1)` = « P-TEST17-STORNO · NR. P-N279-M · nicht im
+  Register · manuell · wilfried_r@yahoo.fr · RE ✓ » — **sans un euro**.
+
+**EXPECTED_CHANGES** : la recette apparaît, le bénéfice devient `250 − 88 =
+162,00 €`, le `RE` du jour se coche, le chantier quitte « ohne Rechnung ».
+**Tous observés, au centime.**
+
+**UNEXPECTED_CHANGES** : **aucun**. Le Lohn du jour (`88,00 €`), le Kraftstoff
+(`7,00 €` / `54 km` / `4.3 L`), le matériel (`P-TEST17-MATERIAL`, `Storniert`),
+le jour `Mi 19.08.26 Storniert`, le chantier voisin `P-TEST48-ZUSCHLAG`
+(`0,00 €`) et la ligne des 323 factures sont inchangés. **Le défaut mesuré
+n'est pas un changement inattendu mais une ABSENCE** : sur l'écran ③ le nombre
+`250` n'apparaît nulle part (6 occurrences dans la page, toutes dans la liste
+déroulante du Rechnungsausgang).
+
+**AFTER-FIX** (`index-uddCsTrv.js`) : ③ devient « NR. P-N279-M · **250 € ·
+manuell erfasst · nicht im Register** · wilfried_r@yahoo.fr · RE ✓ ». ① et ②
+inchangés — pas de régression du `n°278`.
+
+**RETOUR A′ (différentiel en deux temps, chacun mesuré)**
+1. `×` sur la chip manuelle de la carte → ① retombe à `0,00 € / VERLUST
+   -88,00 €` **et** ③ perd son euro dans le même mouvement : « NR. P-N279-M ·
+   nicht im Register · **RE FEHLT** ». L'écran ③ **lit** le fait, il ne le
+   mémorise pas. Le numéro reste au Kasten — c'est un fait distinct.
+2. `✕ aufheben` au LN → sol rendu **à l'identique sur les trois surfaces** :
+   `0 MIT ERLÖS · 0,00 €` / `OHNE RE: 2` + « Noch keine Rechnung zugeordnet. » /
+   `0/5 ZUGEORDNET · 5 OHNE RECHNUNG` avec `P-TEST17-STORNO` de retour.
+
+**Aucun objet `P-*` laissé en production.** `browser_console_messages` niveau
+`error` : **0**. `browser_network_requests` sur `/rest/v1/` : **458 requêtes,
+toutes `[200]`**, zéro 4xx/5xx.

@@ -1076,3 +1076,34 @@ déclencheur** dès que `propagateNr` ne trouvait pas de cible — la fonction �
 juste, personne ne l'appelait au moment où le fait arrivait.
 geste **« × » (retrait)** → `auditManuellWeg` → `aufheben` **ou** `logEreignis` →
 Verlauf. **AVANT** : aucun déclencheur du tout.
+
+## n°279 — MONEY et SINGLE_SOURCE sur la recette manuelle (19.08, worker 37)
+
+**MONEY** — `250,00 €` posés une fois, lus **au même euro** par les trois
+fenêtres (carte `250,00 €` / Postfach `250,00 €` / LN `250 €`, arrondi de
+format nommé en file `P3`), jamais additionnés deux fois : le bénéfice du
+chantier vaut exactement `250,00 − 88,00 = 162,00 €`, et le Lohn témoin
+(`88,00 €`) n'a pas bougé d'un centime. Au retrait, l'argent **disparaît des
+trois** — sol rendu à `0,00 € ERLÖS DER PERIODE` / `VERLUST -88,00 €`. Aucun
+euro perdu, inventé ni compté deux fois. Le banc ⑤ fixe la règle voulue pour
+deux lignes du même numéro sur le même chantier : elles **s'additionnent**
+(`250 + 50 = 300`), ce n'est pas un doublon mais deux encaissements.
+
+**SINGLE_SOURCE** — le fait « montant d'une recette manuelle » n'a **qu'une**
+autorité, `lib/geld.js#manuelleRechnungenFuer`, désormais lue par les trois
+consommateurs. Aucun troisième filtre n'a été recopié dans le module LN. La
+`queryKey ["fin","raw"]` est partagée avec le Baustellen-Postfach : un seul
+cache, donc pas de divergence possible entre deux écrans ouverts en même
+temps. **Ce qui reste écrit deux fois** : le FORMAT de l'euro (`eur()` du
+composant LN arrondit à l'entier) — nommé, pas tu, file RETEST `P3`.
+
+**STATUS** — le `RE ✓` et la ligne `ZUGEORDNET` ne peuvent plus apparaître
+sans que la facture qui les justifie soit **chiffrée** sur la même page ; et
+quand le fait est retiré, le statut suit dans le même mouvement (`RE FEHLT`),
+sans état fantôme.
+
+**INVARIANT NON PROUVÉ, ÉCRIT TEL QUEL** : que cette même recette manuelle
+atteigne la comptabilité. L'export DATEV emporte `fin.ausgaben` mais pas
+`fin.rechnungen` — **de l'argent qui sort de la maison sans sa ligne** : file
+RETEST `P1`, non corrigé à l'aveugle (le choix du compte et du sens est une
+règle métier, pas une évidence de code).

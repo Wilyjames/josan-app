@@ -117,3 +117,19 @@ d'effacement de clé — c'est une limite du magasin, pas un oubli) :
 `file:6owuwvx` (semis `P-N266K`, 19.08) et `file:g7rt4y6` (semis `P-N266A`,
 19.08). Les deux sont hors de `state:fileindex` et ne sont référencées par aucun
 objet métier.
+
+## n°279 — objets `P-*` du 19.08 (worker 37) : créés et **retirés dans le même tick**
+
+| objet | où | créé | retiré | reste-t-il quelque chose ? |
+|---|---|---|---|---|
+| recette manuelle `P-N279-M` · **250,00 €** · `bezahlt` · Leistungszeitraum `2026-08-20 → 2026-08-20` | `state:finanzen ▸ rechnungen[]`, chantier `P-TEST17-STORNO` (KW 34 · `17.08-23.08.26`, bloc `0`) | 19.08 ~16:01, porte « 2 · Manuell » de la carte `Kosten & Erlöse` | 19.08 ~16:36, bouton `×` de la chip « Manuell erfasst » | **non** — la carte est retombée à `0,00 € ERLÖS DER PERIODE` / `VERLUST -88,00 €` |
+| `rechnr = P-N279-M` + haken `RE` sur le jour `Do 20.08.26` | `week.blocks[0].rechnr` et `.days[3].re` | posé par `propagateNr` lors du même `speichern ✓` | `RE` retiré par le `×` ; `rechnr` retiré par `✕ aufheben` (bloc `ZUGEORDNET` du LN) | **non** — `OHNE RECHNUNG IM REGISTER (5)` retrouve le chantier, Postfach `OHNE RE: 2` |
+| trace d'audit `state:rechnungzuordnung` du Kasten `17.08-23.08.26\|0` | sidecar | même geste | retirée avec la Zuordnung (le LN n'affiche plus d'auteur) | **non** |
+
+**Le Verlauf, lui, GARDE ses lignes** — et c'est voulu : le `n°278` a fait de
+la saisie manuelle un ACTE qui se raconte. Un journal qu'un ménage effacerait
+ne serait pas un journal. Rien à nettoyer de ce côté.
+
+**Aucun objet `P-N279-*` ne subsiste en production.** Le sol des trois
+surfaces a été re-mesuré après retrait et il est identique au sol d'avant le
+geste, au centime.

@@ -1155,3 +1155,31 @@ déclencheur** dès que `propagateNr` ne trouvait pas de cible — la fonction �
 juste, personne ne l'appelait au moment où le fait arrivait.
 geste **« × » (retrait)** → `auditManuellWeg` → `aufheben` **ou** `logEreignis` →
 Verlauf. **AVANT** : aucun déclencheur du tout.
+
+## n°279 — l'arête qui manquait au TROISIÈME écran (19.08, worker 37)
+
+`fin.rechnungen` → **`lib/geld.js#manuelleRechnungenFuer`** (autorité posée au
+`n°278`) → **`modules/ln/rechnung.js#rechnungAbgleich`** (`fin` en 5ᵉ argument,
+NŒUD NEUF sur cette arête) → `zugeordnetListe` → **LN ▸ Rechnungen ▸ bloc
+`ZUGEORDNET`**. **AVANT** : `rechnungAbgleich` ne lisait `betrag` que dans
+`regByNr` (Rechnungsausgang importé) ; l'arête n'existait pas, et l'écran
+affichait un numéro sans argent.
+
+`state:finanzen` → `useQuery(["fin","raw"])` — **la MÊME clé de cache que
+`BaustellenPostfach`**. C'est une arête de CACHE autant que de données : les
+deux écrans ne peuvent plus lire deux vérités, et l'invalidation de `["fin"]`
+après une saisie les rafraîchit tous les deux.
+
+`e.betrag` + `e.imRegister` + `e.manuellErfasst` → `RechnungAbgleich.jsx` (bloc
+`ZUGEORDNET`) → la ligne rendue = **montant → écart → auteur**.
+
+**Arêtes NON créées, nommées plutôt que tues** (balayage de famille, deux
+consommateurs qui ne connaissent QUE `rechnreg.rows`) : `lib/globalSuche.js`
+(l. 93) → loupe globale ; `lib/export/datev.js#rechnungenZuBuchungen` ←
+`StatistikBereich#datevBuchungen` → CSV DATEV. Les deux sont en file RETEST
+(`P2` et `P1`), pas corrigés à l'aveugle.
+
+**Preuves invalidées par ce changement** : aucune. `rechnungAbgleich` gagne un
+5ᵉ paramètre **optionnel** — l'appel à 4 arguments reste debout (banc ⑥) — et
+la voie du registre est inchangée au centime (banc ②, plus la carte et le
+Postfach rejoués à l'écran sans régression).

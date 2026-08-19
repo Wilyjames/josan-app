@@ -576,3 +576,37 @@ mois affiché** (l'écran fait de même depuis le `n°143`). Si un Mitarbeiter a
 coupe du mois courant. **Aucune donnée de production n'exhibe ce cas** (les trois jours Büro
 de la base vivent tous en août 2026) — écrit ici pour que la question ne se perde pas, non
 supposé résolu.
+
+## n°279 — « le montant d'une recette manuelle » : une autorité, TROIS lecteurs (19.08)
+
+**FAIT** : le montant encaissé sur un chantier **hors registre**, saisi par la
+porte « 2 · Manuell — Betrag für Einsatzzeitraum eintragen » de la carte
+`Kosten & Erlöse ▸ Baustellen`.
+
+| | |
+|---|---|
+| **source autoritaire** | `state:finanzen ▸ rechnungen[]` (champ `betrag`) |
+| **écrivain** | carte `Kosten & Erlöse` ▸ `BstManuell` (`speichern ✓`) — journalise l'ACTE depuis le `n°278` |
+| **lecteur unique** | **`lib/geld.js#manuelleRechnungenFuer(fin, {title, anrs})`** — rattache par nom de chantier NORMALISÉ (`nrmBst`) ou par A-Nummer |
+| **consommateurs** | ① carte `Kosten & Erlöse` (via `buildGeld` → `erloes`) · ② `BaustellenPostfach ▸ RECHNUNG` (arête posée au `n°278`) · ③ **`modules/ln ▸ Rechnungen ▸ ZUGEORDNET`** (arête posée ICI, `n°279`) |
+| **mesure** | `P-TEST17-STORNO`, 20.08.2026, `P-N279-M` = **250,00 €** — lu identique aux trois fenêtres, puis disparu des trois au retrait |
+
+**LE PIÈGE QUE CETTE LIGNE FERME** : il n'y a pas deux faits « montant de la
+facture ». Il y a UN fait à deux **canaux d'entrée** — le Rechnungsausgang
+importé (`rechnreg.rows[].eingNetto`) et la saisie manuelle
+(`fin.rechnungen[].betrag`). Un consommateur qui n'en connaît qu'un ne montre
+pas « une autre valeur » : il montre **le vide**, ce qui est plus difficile à
+voir qu'un désaccord. `rechnungAbgleich` connaissait le premier canal
+seulement ; il connaît désormais les deux, et **dit lequel** (`imRegister` /
+`manuellErfasst`) au lieu de les confondre.
+
+**AUTORITÉ DUPLIQUÉE ? NON** — vérifié plutôt que supposé : `manuelleRechnungenFuer`
+est appelée par la carte, par le Postfach et maintenant par le LN ; aucun des
+trois ne recopie la règle de rattachement. La seule règle encore écrite deux
+fois est le **format** de l'euro (`eur()` du composant LN arrondit à l'entier,
+les deux autres écrans affichent le cent) — nommé en file RETEST `P3`.
+
+**CONSOMMATEURS ENCORE AVEUGLES À CE FAIT, écrits pour ne pas se perdre** :
+`lib/globalSuche.js` (la loupe) et l'export DATEV
+(`StatistikBereich#datevBuchungen`), qui emporte pourtant `fin.ausgaben`.
+Files RETEST `P2` et `P1`.

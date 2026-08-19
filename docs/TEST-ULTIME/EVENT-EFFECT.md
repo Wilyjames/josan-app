@@ -294,3 +294,29 @@ déclencheur** dès que `propagateNr` ne trouvait pas de cible — la fonction �
 juste, personne ne l'appelait au moment où le fait arrivait.
 geste **« × » (retrait)** → `auditManuellWeg` → `aufheben` **ou** `logEreignis` →
 Verlauf. **AVANT** : aucun déclencheur du tout.
+
+## n°279 — du geste à l'euro du troisième écran (19.08, worker 37)
+
+geste **`speichern ✓`** (carte `Kosten & Erlöse ▸ Baustellen`, porte
+« 2 · Manuell ») → `BstManuell` → écriture dans `state:finanzen ▸ rechnungen[]`
+(+ `propagateNr` marque le Kasten et coche le `RE`, + le journal de l'ACTE posé
+au `n°278`) → `queryClient.invalidateQueries(["fin"])` → **trois** requêtes
+`["fin","raw"]` réveillées : la carte, le Baustellen-Postfach **et, depuis ce
+tick, `useLnManagement`** → `rechnungAbgleich(week, rechnreg, zuordnung, data,
+fin)` → `zugeordnetListe` → **LN ▸ Rechnungen ▸ ZUGEORDNET** affiche montant,
+écart et auteur.
+
+**AVANT** : le déclencheur existait, la donnée existait, l'autorité existait —
+**le consommateur ne s'était jamais abonné**. Ce n'est pas la famille (iii)
+(rien ne l'appelle) mais bien la (ii) : la valeur arrivait jusqu'au bord de
+l'écran et personne ne la relisait.
+
+geste **`×`** (retrait de la chip manuelle) → `auditManuellWeg` → la recette
+quitte `fin.rechnungen` → **le même chemin en sens inverse** : l'euro du LN
+disparaît dans le même mouvement, `RE ✓` devient `RE FEHLT`. Mesuré, pas
+supposé.
+
+geste **`✕ aufheben`** (bloc `ZUGEORDNET` du LN) → efface `rechnr` au Kasten →
+le chantier revient dans `OHNE RECHNUNG IM REGISTER`. C'est le second temps du
+différentiel : le montant et le NUMÉRO sont deux faits distincts, retirés par
+deux gestes distincts — et l'écran le montre entre les deux.
