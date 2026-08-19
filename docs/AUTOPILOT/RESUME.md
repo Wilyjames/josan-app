@@ -10,7 +10,7 @@ STATUS=✅ **TICK_CLOSED — la SORTIE de l'`AbwesenheitWaechter` est prouvée �
   ⑧ **ARGENT** : `Lohn-Monat` août `T4-MA-STORNO 1 · 4:00 · 88,00 €` · `Summe 3 · 19:00 · 88,00 €` — identiques **avant, pendant et après**. ⑨ **Piège consigné** : dans le panneau `master`, `2026-08-01` apparaît encore 2× — ce sont des avis `Unterkunft zugeordnet`, sans rapport ; compter la date sans lire la ligne fabriquerait un défaut.
 LAST_CLOSED=**RETEST `P1` l.93 ENTIÈRE (①②③)** · registres : SZENARIEN (§ sentinelle ③, ①–⑩), STATE-DIFFS (§ AU nachgereicht), PASS-REGISTRY (2 lignes : sentinelle ③ + `n°213` re-validé), EVENT-EFFECT (arête complète, **déclencheur sur `[antraege]` = pas de montage requis**), IMPACT-GRAPH (arête `au_fehlt` fermée + chemin `prepFile/saveFile` + 0 impact paie), INVARIANTS (MONEY/STATUS/IDENTITY/SINGLE_SOURCE tenus ; TIME/MATERIAL non touchés et vérifiés), ABDECKUNG (+10 lignes), WORTLAUT-COVERAGE (promesse « 3, 7 und 14 Tage » `COVERED` + §11.1 `COVERED` pour les 4 sentinelles), TEST-DATA (semis `P-N266A` **EFFACÉ**)
 NEXT_DEFECT=**n267** · **aucun code touché ce tick** (mesure seule : ni lint, ni banc, ni déploiement)
-LAST_COMMIT=`59102ee` (poussé) · LAST_BUILD=**`index-BnEeSyBk.js`** (inchangé, rien de déployé)
+LAST_COMMIT=`c900d08` (poussé) · LAST_BUILD=**`index-BnEeSyBk.js`** (inchangé, rien de déployé)
   · AUTH_STATE=**authentifié** (onglet unique `about:blank` au boot ; session retrouvée sur disque, AUCUN re-login ; Administrator)
 OPEN_RESERVES=inchangées : 2ᵉ écran Bertan/Chris · `materialOffen` l. 3238 · `P0` paie hors Lohn ·
   `state:lohnabschluss` · écriture d'un rôle · TEST 8·10·11·12·15·16·23·24·46·56③·57·58 ·
