@@ -23,7 +23,7 @@ import { maByName } from "../../../lib/lohn.js";
 import { getFile, prepFile, saveFile } from "../../../lib/files.js";
 import { sGet } from "../../../lib/storage.js";
 import { herkunftFuerRechnung } from "../../../lib/herkunft.js";
-import { doppelteZuordnung, doppeltMitFuer } from "../../../lib/geld.js";
+import { doppelteZuordnung, doppeltMitFuer, manuelleRechnungenFuer } from "../../../lib/geld.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import ContactActions from "../../../components/ContactActions.jsx";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
@@ -544,6 +544,21 @@ export default function BaustellenPostfach(props) {
       return rAnrs.some((a) => a && anrs.has(a));
     });
   }, [rechnreg, kasten]);
+  // ------------------------------------------------------------
+  //  19.08 · DEFAUT n°278 — LE POSTFACH NE LISAIT QUE LE REGISTRE.
+  //
+  //  Une recette saisie A LA MAIN a la carte « Kosten & Erloese » vit dans
+  //  `fin.rechnungen`, pas dans le Rechnungsausgang importe. Ce bloc ne lisait
+  //  QUE le registre : mesure du 19.08 sur P-TEST17-STORNO — 500,00 EUR
+  //  encaisses cote Statistik, et ici « Noch keine Rechnung zugeordnet »
+  //  affiche a cote d'un RE deja coche, sur la MEME page. Le Wortlaut 155 veut
+  //  que les trois ecrans lisent la MEME reponse ; l'autorite est donc dans
+  //  `lib/geld.js`, pas un troisieme filtre recopie ici.
+  // ------------------------------------------------------------
+  const finQ = useQuery({ queryKey: ["fin", "raw"], queryFn: () => sGet("state:finanzen", null) });
+  const manuelleRechnungen = useMemo(
+    () => (kasten ? manuelleRechnungenFuer(finQ.data, { title: kasten.title, anrs: kasten.anrs || [] }) : []),
+    [finQ.data, kasten]);
 
   const dl = async (fileId, name) => {
     if (!fileId) return toast && toast(tt("Keine Datei"), "warn");
@@ -728,9 +743,23 @@ export default function BaustellenPostfach(props) {
                   {hk.fremd && <span className="wchip amber">⚠ {tt("Protokoll nennt eine andere Rechnung")}: {hk.fremd}</span>}
                   {dmit.length > 0 && <span className="wchip red">⚠ {tt("Dieselbe Rechnung liegt auch auf:")} {dmit.join(", ")} — {tt("Betrag wird pro-rata geteilt")}</span>}
                 </div>);})
-            : <div className="fns">{kasten.rechnr
+            : !manuelleRechnungen.length && <div className="fns">{kasten.rechnr
                 ? tt("Rechnungs-Nr. am Kasten hinterlegt — keine Registerzeile gefunden.")
                 : tt("Noch keine Rechnung zugeordnet.")}</div>}
+          {/* n°278 : les recettes saisies à la main — même bloc, même page. */}
+          {manuelleRechnungen.map((r, i) => {
+            const hk = reHerkunftFuer(r.nr);
+            return (
+            <div key={"man" + (r.id || r.nr || i)} className="drow">
+              <span className="b w150">🧾 {r.nr || "—"}</span>
+              <span className="wchip amber">{tt("manuell erfasst")}</span>
+              <span className="fns">{r.anr || ""}{r.von ? ` · ${r.von}${r.bis && r.bis !== r.von ? `–${r.bis}` : ""}` : ""}</span>
+              <span className="grow" />
+              <span className="mono">{eur(r.betrag)}</span>
+              <span className="wchip blue">{r.bezahlt ? tt("bezahlt") : tt("offen")}</span>
+              {hk.text && <span className="fns">· {hk.text}</span>}
+              {hk.fremd && <span className="wchip amber">⚠ {tt("Protokoll nennt eine andere Rechnung")}: {hk.fremd}</span>}
+            </div>);})}
           {canRech && kannSchreiben && (kasten.rechnr || rechnungen.length) &&
             <div style={{ marginTop: 6 }}><button className="linkbtn" style={{ color: C.red }} onClick={delRechnung}>🗑 {tt("Rechnungs-Zuordnung entfernen")}</button></div>}
         </Sec>

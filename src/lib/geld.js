@@ -77,6 +77,74 @@ export function doppeltMitFuer(doppelt,nr,titel){
   const d=(doppelt||{})[clean(nr||"")];if(!d)return [];
   const eigen=nrmBst(titel||"");
   return d.baustellen.filter(b=>nrmBst(b)!==eigen);}
+// ------------------------------------------------------------
+//  19.08 — DEFAUT n°278 · LA QUATRIEME PORTE (Wortlaut 155).
+//
+//  La clause nomme TROIS endroits d'affectation facture -> chantier et exige
+//  qu'ils soient « LE MEME acte, avec la meme trace ». La carte de chantier de
+//  « Kosten & Erloese » en porte une QUATRIEME, que la campagne n'avait jamais
+//  jouee : « 2 · Manuell — Betrag fuer Einsatzzeitraum eintragen ». Elle ecrit
+//  une facture dans `fin.rechnungen`, un canal que NI le Baustellen-Postfach NI
+//  le module LN ne lisent. Famille (ii) — une valeur que personne ne relit.
+//
+//  Mesure en production le 19.08 sur P-TEST17-STORNO : 500,00 EUR saisis a la
+//  main font passer le chantier de VERLUST -88,00 EUR a GEWINN 412,00 EUR ;
+//  le Postfach coche son RE et ecrit sur la MEME page « Noch keine Rechnung
+//  zugeordnet » ; le module LN reste a « ZUGEORDNET (0) » et range le chantier
+//  dans « OHNE RECHNUNG IM REGISTER » ; le Verlauf « wer hat was getan » ne
+//  bouge pas d'une ligne (500 entrees, 32 aujourd'hui, avant comme apres).
+//
+//  Une autorite unique, donc, plutot qu'un troisieme filtre recopie : la carte,
+//  le Postfach et le LN posent la meme question et recoivent la meme reponse.
+//  Le nom du chantier est compare NORMALISE (`nrmBst`) — le Postfach et la
+//  carte n'ecrivent pas toujours la casse de la meme facon.
+// ------------------------------------------------------------
+/** Factures saisies A LA MAIN qui portent sur ce chantier : par nom de
+ *  chantier ou par A-Nummer. `anrs` = iterable d'A-Nummern du Kasten. */
+export function manuelleRechnungenFuer(fin,{title,anrs}={}){
+  const rows=(fin&&fin.rechnungen)||[];
+  const eigen=nrmBst(title||"");
+  const anrSet=new Set([...(anrs||[])].map(a=>clean(a)).filter(Boolean));
+  return rows.filter(r=>{
+    if(!r)return false;
+    if(eigen&&nrmBst(r.baustelle)===eigen)return true;
+    return !!(clean(r.anr)&&anrSet.has(clean(r.anr)));});}
+// ------------------------------------------------------------
+//  n°278, balayage de famille — LA REGLE DE PERIODE SORT DE L'ECRAN.
+//
+//  « A quels Kaesten ce numero de facture doit-il aller ? » se decidait dans
+//  `App.jsx#propagateNr`, avec sa PROPRE comparaison de bornes : `revDate(iso)`
+//  rend minuit UTC, soit 02:00 LOCALE en ete, quand une Schicht naît a minuit
+//  locale. Elle tombait donc AVANT sa propre borne de debut — et la periode que
+//  la carte PRE-REMPLIT (von = bis = le jour de l'Einsatz) etait justement la
+//  seule qui ne pouvait jamais correspondre. Le piege a ete nomme le 11.08
+//  (`lib/dates.js#tagStart`) et repare le meme jour dans la boucle manuelle
+//  ci-dessous ; cette troisieme ecriture, elle, est restee nue jusqu'ici.
+//
+//  Une regle, une maison. Les bornes passent par `tagStart`/`tagEnde`.
+// ------------------------------------------------------------
+/** Kaesten ENCORE VIDES a marquer pour une facture : chantier (`titel`) et/ou
+ *  A-Nummer, borne au Leistungszeitraum [von,bis] (jours LOCAUX).
+ *  @param valid Einsaetze retenus (`buildGeld(...).valid`).
+ *  @returns [{wi,bi,wtag,title}] — vide si aucun critere n'est donne. */
+export function kaestenFuerZeitraum(data,valid,{anr,von,bis,titel}={}){
+  const v=von?tagStart(von):null,b2=bis?tagEnde(bis):null;
+  const anrC=clean(anr||"");const tit=titel||"";
+  if(!anrC&&!v&&!b2&&!tit)return [];
+  const hit={};
+  (valid||[]).forEach(e=>{
+    if(tit&&e.baustelle!==tit)return;
+    if(anrC&&e.anr!==anrC)return;
+    if(v&&e.date<v)return;
+    if(b2&&e.date>b2)return;
+    (hit[e.wi]=hit[e.wi]||new Set()).add(e.block);});
+  const ziele=[];
+  Object.entries(hit).forEach(([wiK,blocks])=>{
+    const wi=+wiK;const wk=((data&&data.weeks)||[])[wi];if(!wk)return;
+    [...blocks].forEach(bi=>{const b=(wk.blocks||[])[bi];
+      if(!b||clean(b.rechnr||""))return;   // seul un Kasten ENCORE vide reçoit le numero
+      ziele.push({wi,bi,wtag:wk.tag,title:((b.titles||[]).find(Boolean))||tit||("Baustelle "+(bi+1))});});});
+  return ziele;}
 export function buildGeld(data,fin,opts){
   const sd=data.stammdaten;const F=normFin(fin);
   const O=opts||{};

@@ -120,7 +120,7 @@ import { installFehlerCapture, seedeDemoDiagnose, ladeDiagnose } from "../module
 import { seedeDemoSonstigeAntraege, tauschImPlan, TAUSCH_REFUS, TAUSCH_REFUS_TEXT } from "../modules/antraege/index.js";
 import { seedeDemoAnschlaege, anschlaegeRepository } from "../modules/anschlaege/index.js";
 import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, keinMaterialAusgang, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, useMaterial, seedeDemoMaterial, lagerInventar, inventarRadar, inventarKennzahlen, MAT_KATEGORIEN, MAT_LAGER, artikelLager, matLagerIcon, matKategorieLabel, MaterialWaechter, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben, DRAUSSEN_STATUS, normName, mengeZahl } from "../modules/material/index.js";
-import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen, doppeltMitFuer } from "../lib/geld.js";
+import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen, doppeltMitFuer, kaestenFuerZeitraum } from "../lib/geld.js";
 import { baustellenLoeschplan, baustelleSidecarsLoeschen } from "../lib/baustelleCascade.js";
 import { VERTRAGSARTEN, STEUERKLASSEN, steuerklasseLabel, UEBERZEIT_REGELN, ueberzeitRegelLabel, vertragMitVolumen, ueberzeitRegel, zuschlaegeErlaubt } from "../lib/vertrag.js";
 // Bloc 6 (Wortlaut 41/42) : les deux interrupteurs du master.
@@ -740,7 +740,11 @@ export default function App({account,onSignOut}={}){
   const setWaState=(v)=>{setWaStateS(v);spiegelSchreiben("state:wa",v);};
   const setMsgs=(v)=>{setMsgsS(v);spiegelSchreiben("state:msgs",v);};
   const setLohn=(v)=>{setLohnS(v);spiegelSchreiben("state:lohn",v);};
-  const setFin=(v)=>{setFinS(v);spiegelSchreiben("state:finanzen",v);};
+  // n°278 : depuis que le Baustellen-Postfach lit les recettes saisies à la
+  // main, une écriture ici doit l'atteindre TOUT DE SUITE — le balayage global
+  // des 15 s est un filet, pas le mécanisme (n°39, banc invalidation-clefs).
+  const setFin=(v)=>{setFinS(v);spiegelSchreiben("state:finanzen",v);
+    queryClient.invalidateQueries({queryKey:["fin"]});};
   const setFuelwk=(v)=>{setFuelwkS(v);spiegelSchreiben("state:fuelwk",v);};
   const setLohnAb=(v)=>{setLohnAbS(v);spiegelSchreiben("state:lohnabschluss",v);};
   const setAbschluss=(v)=>{setAbschlussS(v);spiegelSchreiben("state:abschluss",v);};
@@ -7094,7 +7098,7 @@ function StackBars({items,h=130}){
    <div className="chart-legend">{names.map((p,i)=><span key={i} className="cl-item"><i style={{background:p.color}}/>{p.name}</span>)}
      <span className="cl-x">{tt("Balkenhöhe = € der Woche")}</span></div>
   </div>);}
-function BstManuell({r,anrArr,F,setFin,toast,propagateNr,stornoNr,reSync,reQuellen,kastenNr}){
+function BstManuell({r,anrArr,F,setFin,toast,propagateNr,stornoNr,reSync,reQuellen,kastenNr,auditManuell}){
   const[openM,setOpenM]=useState(false);
   const[m,setM]=useState({nr:"",betrag:"",von:isoDay(r.von),bis:isoDay(r.bis),bezahlt:true});
   const add=()=>{if(!(+m.betrag))return toast(tt("Betrag angeben"),"warn");
@@ -7104,7 +7108,13 @@ function BstManuell({r,anrArr,F,setFin,toast,propagateNr,stornoNr,reSync,reQuell
     setFin({...F,rechnungen:neu});
     // n°93 : la saisie manuelle ferme la box LN elle aussi, sur SA période.
     reSync&&reSync(r,reQuellen(r,{nr:kastenNr,rechnungen:neu}));
-    const n=clean(m.nr)?propagateNr(m.nr,anrArr[0]||"",m.von,m.bis,r.title):0;
+    // n°278 : l'acte se journalise TOUJOURS, avec SON montant — mais UNE seule
+    // fois. `propagateNr` écrit déjà la trace quand il trouve un Kasten à
+    // marquer ; on ne complète que le cas où il ne journalise rien (pas de
+    // numéro, ou aucun Kasten libre sur la période). Un acte, une ligne.
+    const n=clean(m.nr)?propagateNr(m.nr,anrArr[0]||"",m.von,m.bis,r.title,
+      {betrag:+m.betrag,zrVon:m.von,zrBis:m.bis}):0;
+    if(n===0)auditManuell&&auditManuell(r,{nr:clean(m.nr),betrag:+m.betrag,von:m.von,bis:m.bis});
     setOpenM(false);setM({...m,nr:"",betrag:""});
     toast(`${euro(+m.betrag)} für ${r.title} (${m.von} – ${m.bis}) erfasst${n>0?` — Nr. auf ${n} Kasten übertragen`:""}`);};
   return(<div className="bst-r">
@@ -7169,42 +7179,94 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
   //  « Rechnungs-Nr. (Kasten) » (`setKasten`) et la voie manuelle
   //  (`propagateNr`) — les deux passent desormais par ici.
   // ------------------------------------------------------------
-  const auditZuordnung=(ziele,nr)=>{
+  const auditZuordnung=(ziele,nr,opt)=>{
     if(!ziele||!ziele.length)return;
     const akteur=verlaufAkteur()?.name||"Statistik";
     const rg=nr?(((rechnreg&&rechnreg.rows)||[]).find(x=>clean(x.nr)===nr)||null):null;
-    const betrag=(rg&&rg.eingNetto!=null)?rg.eingNetto:null;
+    // n°278 : un montant SAISI A LA MAIN n'est dans aucun registre — sans cet
+    // argument explicite, le journal note l'attribution et perd les euros.
+    const betrag=(opt&&opt.betrag!=null)?opt.betrag:((rg&&rg.eingNetto!=null)?rg.eingNetto:null);
+    const zr=(opt&&(opt.zrVon||opt.zrBis))?{zrVon:opt.zrVon||null,zrBis:opt.zrBis||null}:{};
     ziele.forEach(z=>{const key=`${z.wtag}|${z.bi}`;
       const p=nr
-        ?rechnungRepository.bestaetigen({key,nr,betrag,akteur,baustelle:z.title,manuell:true})
+        ?rechnungRepository.bestaetigen({key,nr,betrag,akteur,baustelle:z.title,manuell:true,...zr})
         :rechnungRepository.aufheben({key,akteur,baustelle:z.title});
       // n°82 : ne jamais annoncer ce qui n'a pas eu lieu. Le rattachement est
       // deja ecrit ; si le journal echoue, on le DIT au lieu de se taire.
       p.catch(e=>{console.warn("[statistik] Zuordnungs-Audit",e);
         toast(tt("Zuordnung gespeichert — der Verlauf konnte nicht geschrieben werden"),"warn");});});};
+  // ------------------------------------------------------------
+  //  19.08 · DEFAUT n°278 — L'ACTE MANUEL SE JOURNALISE LUI-MEME.
+  //
+  //  Le n°273 a donne un journal aux deux portes du module en l'accrochant a
+  //  `propagateNr`. La voie manuelle passait par la MEME fonction, on l'a donc
+  //  crue couverte. Elle ne l'etait pas, pour deux raisons mesurees a l'ecran :
+  //    · `propagateNr` sort AVANT tout si aucun numero n'est saisi — or le
+  //      formulaire n'exige QUE le montant (`if(!(+m.betrag))return`). On peut
+  //      donc encaisser 500,00 EUR sans numero : zero ligne de journal ;
+  //    · avec un numero, `propagateNr` ne journalise que s'il TROUVE un Kasten
+  //      a marquer. Sur la periode que la carte propose elle-meme (le seul jour
+  //      d'Einsatz), il n'en trouve aucun — 500,00 EUR poses le 19.08 sur
+  //      P-TEST17-STORNO, Verlauf inchange a 500 entrees / 32 aujourd'hui.
+  //      Elargie a la semaine, la MEME saisie a ecrit sa ligne. (La cause de ce
+  //      silence est un defaut a part : voir n°279.)
+  //
+  //  La lecon est la meme qu'au n°93 et au n°273, un cran plus loin : le
+  //  journal ne doit pas dependre d'un EFFET DE BORD reussi. C'est l'ACTE qui
+  //  se raconte — ici la saisie manuelle elle-meme, avec SON montant, celui
+  //  qu'aucun registre ne porte. Famille (iii) : la regle existe, elle est
+  //  juste, et rien ne l'appelait au moment ou le fait arrive.
+  // ------------------------------------------------------------
+  const zielFuer=(r)=>{const wk=data.weeks[r.wi];if(!wk)return null;
+    return {wi:r.wi,bi:r.bi,wtag:wk.tag,title:r.title};};
+  const auditManuell=(r,{nr,betrag,von,bis})=>{const z=zielFuer(r);if(!z)return;
+    const num=clean(nr||"");
+    // Sans numéro, il n'y a RIEN à attribuer : on n'écrit pas le sidecar (il est
+    // indexé par Kasten — une trace sans numéro se recollerait à la facture
+    // suivante, la faute même du n°273). L'acte, lui, se journalise toujours.
+    if(!num){const akteur=verlaufAkteur()?.name||"Statistik";
+      logEreignis({domaene:"ln",aktion:"rechnung_manuell_erfasst",akteur,ref:`${z.wtag}|${z.bi}`,
+        details:{baustelle:z.title,nr:"",betrag:betrag==null?null:+betrag,von:von||null,bis:bis||null}})
+        .catch(e=>{console.warn("[statistik] manuelle Rechnung — Verlauf",e);
+          toast(tt("Zuordnung gespeichert — der Verlauf konnte nicht geschrieben werden"),"warn");});
+      return;}
+    auditZuordnung([z],num,{betrag:betrag==null?null:+betrag,zrVon:von||null,zrBis:bis||null});};
+  // Retrait : l'acte se journalise TOUJOURS, mais on n'efface la trace du
+  // Kasten que si elle parle bien de CETTE facture — sinon on detruirait
+  // l'audit d'une autre (le sidecar est indexe par Kasten, lecon n°273).
+  const auditManuellWeg=(r,nr)=>{const z=zielFuer(r);if(!z)return;
+    const key=`${z.wtag}|${z.bi}`;const akteur=verlaufAkteur()?.name||"Statistik";
+    rechnungRepository.list().then(alle=>{
+      const rec=(alle||{})[key];
+      if(rec&&clean(rec.nr||"")&&clean(rec.nr)===clean(nr||""))
+        return rechnungRepository.aufheben({key,akteur,baustelle:z.title});
+      return logEreignis({domaene:"ln",aktion:"rechnung_manuell_entfernt",akteur,ref:key,
+        details:{baustelle:z.title,nr:clean(nr||"")}});})
+      .catch(e=>{console.warn("[statistik] manuelle Rechnung entfernt — Verlauf",e);
+        toast(tt("Rechnung entfernt — der Verlauf konnte nicht geschrieben werden"),"warn");});};
   // Rechnungs-Nr auf alle betroffenen Kästen (A-Nr + Einsatzzeitraum) schreiben — "alles beginnt bei der Baustelle"
-  const propagateNr=(nrv,anr,von,bis,titel)=>{if(!updateWeek||!clean(nrv))return 0;
-    const v=von?revDate(von):null,b2=bis?revDate(bis):null;
-    const hit={};
-    G.valid.forEach(e=>{if(titel&&e.baustelle!==titel)return;
-      if(anr&&e.anr!==clean(anr))return;
-      if(v&&e.date<v)return;if(b2&&e.date>new Date(b2.getTime()+86399000))return;
-      if(!anr&&!v&&!b2&&!titel)return;
-      (hit[e.wi]=hit[e.wi]||new Set()).add(e.block);});
-    // n°273 — les cibles sont choisies AVANT la mutation, sur `data.weeks` :
-    // compter et journaliser depuis l'interieur d'un updater React, c'est lire
-    // un etat qui n'est pas encore le sien (LECON « un geste par appel »).
-    // Meme regle qu'avant : seul un Kasten ENCORE vide recoit le numero.
-    const ziele=[];
-    Object.entries(hit).forEach(([wiK,blocks])=>{const wi=+wiK;const wk=data.weeks[wi];if(!wk)return;
-      [...blocks].forEach(bi=>{const b=wk.blocks[bi];
-        if(!b||clean(b.rechnr||""))return;
-        ziele.push({wi,bi,wtag:wk.tag,title:((b.titles||[]).find(Boolean))||titel||("Baustelle "+(bi+1))});});});
+  // n°278, balayage de famille — LA RÈGLE DE PÉRIODE SORT DE L'ÉCRAN.
+  // C'était la TROISIÈME écriture de la même règle, et la seule restée sans
+  // protection : `revDate("2026-08-20")` rend minuit UTC, soit 02:00 LOCALE en
+  // été, quand une Schicht du 20.08 naît à minuit locale — elle tombait donc
+  // AVANT sa propre borne de début. Le piège a été nommé le 11.08
+  // (`lib/dates.js#tagStart`) et réparé le même jour dans `lib/geld.js` ; ici,
+  // jamais. Conséquence mesurée le 19.08 : la période que la carte PRÉ-REMPLIT
+  // (von = bis = le jour de l'Einsatz) ne trouvait jamais un seul Kasten —
+  // donc ni numéro transmis, ni journal écrit. Une règle, une maison :
+  // `lib/geld.js#kaestenFuerZeitraum`.
+  // n°273 — les cibles sont choisies AVANT la mutation, sur `data.weeks` :
+  // compter et journaliser depuis l'interieur d'un updater React, c'est lire
+  // un etat qui n'est pas encore le sien (LECON « un geste par appel »).
+  // `opt.betrag` : montant SAISI À LA MAIN — il n'est dans aucun registre, et
+  // sans lui le journal noterait l'attribution en perdant les euros (n°278).
+  const propagateNr=(nrv,anr,von,bis,titel,opt)=>{if(!updateWeek||!clean(nrv))return 0;
+    const ziele=kaestenFuerZeitraum(data,G.valid,{anr,von,bis,titel});
     if(!ziele.length)return 0;
     const proWoche={};ziele.forEach(z=>{(proWoche[z.wi]=proWoche[z.wi]||[]).push(z.bi);});
     Object.entries(proWoche).forEach(([wiK,bis2])=>{updateWeek(+wiK,w=>{
       bis2.forEach(bi=>{if(w.blocks[bi])w.blocks[bi].rechnr=clean(nrv);});});});
-    auditZuordnung(ziele,clean(nrv));
+    auditZuordnung(ziele,clean(nrv),opt);
     return ziele.length;};
   const inPeriodD=(dstr)=>{const d=revDate(dstr);if(!d)return false;
     if(mode==="monat")return monthKey(d)===selM;
@@ -7534,7 +7596,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
                 {tt("Vorschlag: Nr.")} {v0.nr} ({euro(v0.eingNetto)}{tt(") übernehmen")}</button>))}
             </div>
             <BstManuell r={r} anrArr={anrArr} F={F} setFin={setFin} toast={toast} propagateNr={propagateNr} stornoNr={stornoNr}
-              reSync={reSync} reQuellen={reQuellen} kastenNr={kastenNr}/>
+              reSync={reSync} reQuellen={reQuellen} kastenNr={kastenNr} auditManuell={auditManuell}/>
             {manuelle.length>0&&<div className="bst-r"><span className="fns">{tt("Manuell erfasst:")}</span>
               {manuelle.map(m=><span key={m.id} className="wchip" style={stornoNr(m.nr)?{background:C.redSoft,color:C.red}:m.bezahlt?{background:"#E9F3EA",color:C.green}:{background:C.amberSoft,color:C.amber}}>
                 {tt("Nr.")} {m.nr||"—"} · {euro(m.betrag)} · {stornoNr(m.nr)?tt("⚠ STORNIERT — ändern"):(m.bezahlt?tt("bezahlt"):tt("offen"))}
@@ -7545,6 +7607,8 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
                   // n°93 : retirer une facture rend le « ohne RE » — sinon la
                   // box resterait close sur une recette qui n'existe plus.
                   reSync(r,reQuellen(r,{nr:kastenNr,rechnungen:neu}));
+                  // n°278 : retirer une recette est un acte, pas un silence.
+                  auditManuellWeg(r,m.nr);
                 }}>{tt("×")}</button></span>)}</div>}
           </div>);})}
         {!rowsB.length&&<Empty>{tt("Keine Baustellen in dieser Periode.")}</Empty>}

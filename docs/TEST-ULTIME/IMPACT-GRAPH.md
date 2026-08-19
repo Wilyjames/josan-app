@@ -1107,3 +1107,51 @@ explicitement NON posée, la série est une série de CHANTIER par construction 
 était juste sur le fait et faux sur la cause : la série n'était de chantier que **par
 omission**. L'arête est aujourd'hui posée — `nachweisReihe` transmet `bereich` et
 `sollStunden` à `nachweisMonat` **et** à `azkVormonatAuto`, pour chacune de ses deux pages.
+
+## 19.08 · `n°278` — arêtes NEUVES (la quatrième porte)
+
+`BstManuell#add` (geste écran) → `fin.rechnungen` (écriture) → `buildGeld#alloc`
+→ `G.erloes` → **carte *Kosten & Erlöse*** (`500,00 €`, `GEWINN 412,00 €`).
+`BstManuell#add` → `propagateNr` → **`lib/geld.js#kaestenFuerZeitraum`** (NŒUD
+NEUF, autorité unique) → `updateWeek` → `blocks[bi].rechnr` → `geld.js#rnOf`.
+`propagateNr` → `auditZuordnung(…,{betrag})` → `rechnungRepository.bestaetigen`
+→ `state:rechnungzuordnung` **+** `logEreignis` → **Verlauf** (une ligne, une
+seule) et → `herkunftFuerRechnung` → **Baustellen-Postfach**.
+`BstManuell#add` → `auditManuell` (NŒUD NEUF) → **même journal**, seulement
+quand `propagateNr` n'a rien écrit (pas de numéro / aucun Kasten libre).
+`BstManuell#×` → `auditManuellWeg` (NŒUD NEUF) → `aufheben` **si la trace parle
+de CETTE facture**, sinon `logEreignis` seul — l'audit d'une autre facture
+n'est jamais détruit.
+`fin.rechnungen` → **`lib/geld.js#manuelleRechnungenFuer`** (NŒUD NEUF) →
+**Baustellen-Postfach ▸ RECHNUNG** (l'arête qui MANQUAIT : le Postfach ne lisait
+que `rechnreg.rows`).
+`setFin` → `queryClient.invalidateQueries(["fin"])` → la requête `["fin","raw"]`
+du Postfach (arête exigée par le banc `interaktion.invalidation-clefs`).
+
+**ARÊTE QUI N'EXISTE TOUJOURS PAS, nommée** : `LN ▸ Rechnungen` ne lit pas
+`fin.rechnungen` — il ne connaît que le Rechnungsausgang importé. Une recette
+manuelle y reste donc « OHNE RECHNUNG IM REGISTER ». Vrai par construction (le
+LN rapproche des factures du **registre**), mais non prouvé comme voulu :
+inscrit en RETEST `P2`.
+
+## 19.08 · `n°278` — INVARIANTS touchés
+
+**MONEY** : 500,00 € entrés puis retirés ; la carte et le Postfach affichent le
+**même** euro (`500,00 €`) ; sol rendu à `0,00 € ERLÖS DER PERIODE` /
+`VERLUST -88,00 €`. Aucun euro perdu, inventé ni compté deux fois.
+**SINGLE_SOURCE** : deux autorités neuves (`kaestenFuerZeitraum`,
+`manuelleRechnungenFuer`) remplacent deux règles recopiées ; la borne de période
+n'a plus qu'une maison (`lib/dates.js#tagStart`/`#tagEnde`).
+**STATUS** : le `RE ✓` du Postfach ne peut plus apparaître seul — la facture qui
+le justifie est nommée sur la même page.
+
+## 19.08 · `n°278` — EVENT → EFFECT (famille iii)
+
+geste **« speichern ✓ » de la voie Manuell** → `BstManuell#add` → écriture
+`state:finanzen` **+** `blocks[bi].rechnr` **+** `state:rechnungzuordnung` **+**
+`state:eventlog` → consommateurs : carte *Kosten & Erlöse*, Baustellen-Postfach,
+Verlauf. **AVANT** : les trois dernières écritures n'avaient **aucun
+déclencheur** dès que `propagateNr` ne trouvait pas de cible — la fonction était
+juste, personne ne l'appelait au moment où le fait arrivait.
+geste **« × » (retrait)** → `auditManuellWeg` → `aufheben` **ou** `logEreignis` →
+Verlauf. **AVANT** : aucun déclencheur du tout.

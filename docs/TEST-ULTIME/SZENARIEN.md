@@ -20213,3 +20213,135 @@ la famille « timeout sous charge » déjà en file `P3` (voir FLAKY).
   affiché**, comme l'écran le fait déjà. **MOTIF** : moindre changement réversible — rendre
   la coupe mensuelle aurait déplacé le comportement de l'écran, donc périmé les preuves du
   `n°276`, pour un cas qu'aucune donnée de production n'exhibe. Point **noté**, non supposé.
+
+---
+
+## RETEST `P1` (file, l.119) — LA **QUATRIÈME** PORTE : 500,00 € ENCAISSÉS SANS UNE LIGNE DE JOURNAL · DÉFAUT `n°278` — `CLOSED`, PASS-JOUÉ
+
+**Unité** : RETEST-QUEUE l.119, ouverte le 19.08 à 13:52 après la réécriture du
+Wortlaut 155 (commit `e8044537`), et complétée par Wilfrid lui-même à 14:35
+(commit `3e02298d`) : « *nn c est normal il ya pas encore de baustelle
+fait..ca sera fait quand l app entrera en reel production* » — donc la preuve
+se joue **sur des objets `P-*`**, et la preuve définitive appartient à la mise
+en production. C'est exactement ce qui a été fait.
+
+**⓪ CE QUE LA LIGNE DEMANDAIT, ET CE QUE LA MESURE A CORRIGÉ.** La ligne disait
+« le **3ᵉ** point d'affectation n'a jamais été joué ». Faux d'un cran, et c'est
+l'écran qui l'a dit : le `n°273` avait déjà joué le champ `Rechnungs-Nr.
+(Kasten)`. Ce qui n'avait **jamais** été touché, c'est la **seconde voie de la
+même carte** — « **2 · Manuell : Betrag für Einsatzzeitraum eintragen …** ».
+Une **quatrième** porte, donc, que les trois autres ignorent.
+
+**① SOL, RELEVÉ AVANT TOUT GESTE** (`index-DgUm5uUn.js`, profil
+**Geschäftsführung** choisi à l'écran d'accueil) — Statistik ▸ *Kosten &
+Erlöse* ▸ `Baustellen`, août 2026 : `2 BAUSTELLEN IN DER PERIODE · **0 MIT
+ERLÖS** · 2 NOCH OHNE ERLÖS · **0,00 € ERLÖS DER PERIODE**` ; carte
+`P-TEST17-STORNO` (Kasten `17.08-23.08.26|2`) à `NOCH OHNE ERLÖS · ⬆ 88,00 € ·
+**VERLUST -88,00 €**`, **les deux champs Kasten vides lus à `input.value`** ;
+Postfach `OHNE LN: 1 · **OHNE RE: 2**` et « **Noch keine Rechnung
+zugeordnet.** » ; LN `5 OHNE LN · **6 OHNE RE** · 0/6 KOMPLETT` ; Verlauf
+« wer hat was getan » **`500 entrées · 32 aujourd'hui · 16 Bereiche · 126
+archivées`**.
+
+**② LE DÉFAUT, MESURÉ.** Une saisie manuelle de **500,00 €** sur la période que
+la carte **pré-remplit elle-même** (`20.08 → 20.08`, le seul jour d'Einsatz) :
+la carte passe à `⬇ **500,00 €** · ⬆ 88,00 € · **GEWINN 412,00 €**`, le panneau
+à `**1 MIT ERLÖS** · **500,00 € ERLÖS DER PERIODE**`, et la ligne du jeudi
+20.08 porte `500,00 €` en `EINNAHMEN`. Puis les trois autres surfaces :
+· **Verlauf : `500 · 32 · 126` — IDENTIQUE, pas une ligne.** Zéro occurrence du
+  numéro. **Un humain a fait entrer 500,00 € et l'application ne sait pas qui.**
+· **Postfach** : `OHNE RE: 2 → **1**`, le jeudi 20.08 gagne son `**RE ✓**` —
+  et le bloc `RECHNUNG` dit toujours « **Noch keine Rechnung zugeordnet.** »
+  **sur la même page**. Une libération de facturation sans facture.
+· **LN ▸ Rechnungen** : `**ZUGEORDNET (0)**`, « Noch keine bestätigten
+  Rechnungen », `OHNE RECHNUNG IM REGISTER (**5**)` — `P-TEST17-STORNO` y est
+  encore listé, pendant que la Statistik lui compte 500,00 €.
+· Champ Kasten : **resté vide** (`input.value` = `""`).
+
+**③ LE DIFFÉRENTIEL QUI DÉSIGNE LA CAUSE — une seule condition changée.** Même
+porte, même chantier, même minute : seconde saisie (`P-N278-B`, 1,00 €) dont on
+n'a modifié **que la période**, `20.08–20.08` → `17.08–23.08`. Résultat : le
+Kasten **reçoit** le numéro (`input.value` = `P-N278-B`, chip `NR. P-N278-B
+NICHT IM REGISTER`) **et** le Verlauf gagne **une** ligne — `33 aujourd'hui`,
+« rechnung manuell zugeordnet · **14:52** · wilfried_r@yahoo.fr ·
+Geschäftsführung · `17.08-23.08.26|2` ». **La période que l'application propose
+par défaut était la seule qui ne pouvait jamais correspondre.**
+
+**④ CAUSE — DEUX RACINES, ET UNE TROISIÈME ÉCRITURE DE LA MÊME RÈGLE.**
+· famille **(iii)**, *le déclencheur manquant* : le journal pendait à un EFFET
+  DE BORD réussi (`propagateNr`) au lieu de pendre à l'**ACTE**. Sans numéro —
+  que le formulaire autorise, il n'exige que `+m.betrag` — `propagateNr`
+  n'était même pas appelé. Le `n°273` avait accroché la trace là, et l'a crue
+  couverte parce que la voie manuelle *passait par la même fonction*.
+· la raison de l'échec : `propagateNr` comparait `revDate("2026-08-20")` —
+  **minuit UTC**, soit 02:00 locale en été — à une Schicht née à **minuit
+  LOCALE**. Elle tombait donc **avant sa propre borne de début**. Ce piège a un
+  nom depuis le 11.08 (`lib/dates.js#tagStart`, « une facture payée dont la
+  période était le jour même de l'Einsatz ne trouvait jamais aucune Schicht ») ;
+  il a été réparé **ce jour-là dans `lib/geld.js`** et nulle part ailleurs.
+  **Une règle, trois écritures, deux protégées** — c'est le balayage de famille.
+· famille **(ii)** pour le Postfach : `fin.rechnungen` était une valeur que
+  personne ne relisait — il n'interrogeait que `rechnreg.rows`.
+
+**⑤ CORRECTIF — LA RÈGLE SORT DE L'ÉCRAN ET PREND UN NOM.**
+`lib/geld.js#kaestenFuerZeitraum` (autorité unique de « quels Kästen marquer »,
+bornes par `tagStart`/`tagEnde`, seul un Kasten **encore vide** est marqué) ;
+`lib/geld.js#manuelleRechnungenFuer` (autorité unique des recettes manuelles,
+lue par la carte **et** par le Postfach) ; `auditZuordnung` accepte le montant
+**SAISI** et le Leistungszeitraum ; `BstManuell` journalise **l'acte**, une
+**seule** fois (`propagateNr` d'abord, complément uniquement s'il n'a rien
+écrit), et son **retrait** aussi — sans jamais effacer la trace d'une **autre**
+facture (leçon `n°273` : le sidecar est indexé par Kasten) ; le Postfach rend la
+recette manuelle avec sa nature, sa période, son montant et sa provenance ;
+`setFin` invalide `["fin"]`. **i18n ×6.** Aucune chaîne d'interface neuve hormis
+le toast d'échec de journal.
+
+**⑥ RE-MESURE, SUR LE CHUNK NEUF** (`index-BQF7cRSz.js`, Version ID
+`875efa04-8c61-4f49-9df3-d3ea80518ee3`, **relu au `script[src]` avant le premier
+geste**), **même geste, même période par défaut** :
+· champ Kasten → `**P-N278-S**` (avant : `""`), chip `NR. P-N278-S NICHT IM
+  REGISTER`, bloc `📅 Leistungszeitraum` apparu ;
+· Verlauf **`38 → 39 aujourd'hui`** (`132 → 133` archivées) — **exactement +1**,
+  « rechnung manuell zugeordnet · **15:22** · wilfried_r@yahoo.fr ·
+  Geschäftsführung · `17.08-23.08.26|2` ». *(Une mesure intermédiaire sur
+  `index-B5TLUjzw.js` avait rendu **+2** pour un seul geste — deux traces pour
+  un acte. Corrigé et re-déployé avant de clore : un acte, une ligne.)*
+· **Postfach** : « 🧾 **P-N278-S** · **MANUELL ERFASST** · 2026-08-20 ·
+  **500,00 €** · BEZAHLT · **wilfried_r@yahoo.fr · 19.08.26** », là où l'écran
+  écrivait « Noch keine Rechnung zugeordnet » à côté d'un `RE ✓`.
+· **MONEY / SINGLE_SOURCE** : `500,00 €` à la carte, `500,00 €` au Postfach —
+  le même euro, une seule autorité.
+
+**⑦ SOL RENDU À L'IDENTIQUE** : `0 MIT ERLÖS · 2 NOCH OHNE ERLÖS · 0,00 € ERLÖS
+DER PERIODE`, `VERLUST -88,00 €`, **les deux champs Kasten vides** (`input.value`),
+`323 bezahlte Rechnung(en)` inchangé, **zéro résidu `P-N278*`**. Chaque retrait a
+écrit **sa** ligne de journal — un retrait est un acte.
+
+**⑧ CONSOLE `error` = 0** · **381 requêtes `/rest/v1/`, TOUTES `[200]`**, zéro
+4xx/5xx (372 `GET` + **9 `PATCH`** — les écritures des gestes et de leur retrait).
+
+**⑨ BANC `n278` deux étages — 16/16** (UNIT 6 sur `manuelleRechnungenFuer`,
+KETTE 10 dans les deux directions : `fin.rechnungen` → `buildGeld` → l'argent,
+et l'acte → `rechnungRepository` → `herkunftFuerRechnung` → l'écran du Postfach).
+**Rouge-avant mesuré DEUX fois** : `7 failed / 6 passed` contre le moteur d'avant
+(autorité absente), puis — après extraction de la racine — **`1 failed / 15
+passed` sur le défaut lui-même** : `expected +0 to be 1`, l'ancienne borne ne
+trouvait **aucun** Kasten sur la période pré-remplie. `eslint` **0** ; build
+vert ; suite **8256 passed / 0 failed (536 fichiers)**.
+
+**⑩ CE QUE LE CORRECTIF A CASSÉ, ET QUI L'A DIT.** Le banc
+`interaktion.invalidation-clefs` (canal 3, 06.08) a refusé le premier jet : la
+nouvelle requête `["fin","raw"]` du Postfach n'avait **aucune invalidation
+ciblée**, donc l'écran n'aurait vu la recette qu'au balayage aveugle des 15 s —
+« pas *immédiatement* » (n°39). Corrigé (`setFin` invalide `["fin"]`) **avant**
+tout déploiement. Un invariant de la campagne a attrapé une régression de la
+campagne : c'est exactement à quoi il sert.
+
+**⑪ BALAYAGE DE FAMILLE — les deux autres écritures, inspectées et LAISSÉES,
+avec leur motif.** `lib/geld.js#imBereich` (l.112) compare sur l'empan COMPLET
+des semaines chargées : un décalage de deux heures ne peut pas y renverser un
+cas réel. La boucle du registre (l.155) porte **déjà** sa tolérance d'un jour
+(`±86399000`) — c'est sa protection, nommée le 11.08.
+`modules/ln/rechnung.js#baustellenImZeitraum` compare des **index de jour**
+(0..6), pas des `Date` : hors famille. Aucune autre occurrence.
+
