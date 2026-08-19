@@ -514,3 +514,29 @@ facture entre les Einsätze d'un chantier, la clé est-elle *ce qui était prév
 Les deux réponses sont défendables et **le Wortlaut ne les départage pas**.
 **MOTIF DU NON-CORRECTIF** : poser cette règle ici serait inventer une règle
 métier en silence — ce que la campagne s'interdit. Écrit pour être décidé.
+
+---
+
+## `n°276` (19.08) — « le Soll d'un compte AZK » : une autorité, trois lecteurs
+
+**FAIT CRITIQUE** : *contre quel volume d'heures se juge le compte AZK de CE document ?*
+
+| | |
+|---|---|
+| **source autoritaire** | `bkonfig[maId].stundenMonat` (Konditionen Büro) pour le document Büro ; `vertragMitVolumen(ma, sd)` (contrat + `sd.vertragStunden`) pour le chantier |
+| **arbitre** | `nachweis.js#ohneEigenenSollFuer(bereich, sollStunden)` — **neuf ce tick** |
+| **écrivain** | `nachweisMonat` (l.188-191) : Soll propre > décision `n°63` > contrat |
+| **déclencheur** | tout rendu du Nachweis, à ses **trois** portes |
+| **consommateurs** | panneau AZK · journal AZK · chaîne `AZK Vormonat` · gabarit imprimé (`nachweisVorlageDaten`) |
+
+**DUPLICATION D'AUTORITÉ NOMMÉE ET SUPPRIMÉE** : avant ce tick, `NachweisTab` répondait à la
+question en clair (`!bueroSollMonat`) pendant que `azkVormonatAuto` et `azkJournalFuer` y
+répondaient implicitement par leur valeur par défaut (`false`). Deux réponses, un fait — donc
+deux soldes, **mesurés à l'écran** (`0` au panneau, `−76` au journal). La duplication est
+levée : les trois portes lisent la même fonction.
+
+**CE QUI RESTE OUVERT ET NON TRANCHÉ** : `nachweisReihe` (série PDF) ne pose la question à
+personne — elle n'a ni `bereich` ni `sollStunden`. Ce n'est pas une troisième autorité sur ce
+fait-ci ; c'est un document dont la **composition** (quelles catégories lui appartiennent) est
+décidée à l'écran et ne voyage pas. Règle du `n°143`, file `P1` — écrit ici pour que la
+question ne se perde pas.

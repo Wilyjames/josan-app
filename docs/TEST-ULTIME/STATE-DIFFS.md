@@ -2787,3 +2787,30 @@ sur les deux passes cumulées, **765 requêtes `/rest/v1/`, zéro `3xx`/`4xx`/`5
 et zéro `POST` / `PATCH` / `PUT` / `DELETE`**. Aucune clé n'a changé de version,
 aucun objet `P-*` n'a été créé, donc **aucun n'a eu à être effacé** : le sol est
 rendu à l'identique par construction, pas par nettoyage. Console `error` : **0**.
+
+---
+
+## `n°276` (19.08) — STATE DIFF : un tick sans la moindre écriture
+
+**BEFORE** — `T4-MA-STORNO`, Nachweis Büro août : panneau `AZK NEU 0`, journal
+`2026-08 · Abbau · −76 · « Ist 4 h unter Soll 80 h (Vertrag) » · 0 → -76` ; décembre
+`AZK Vormonat` = `-76`. `T14-MA-B` Büro : `Soll 168 · Abbau 162 · NEU -162`, journal `−162`.
+`Lohn-Monat` août : `Summe 3 · 19:00 · 88,00 € · −6,98 € · 81,02 €`.
+
+**ACTION** — aucune sur les données. Le seul « geste » du tick est un **déploiement de code**
+(`index-BMYiMHUq.js` → `index-sGLLex_l.js`). Navigation en lecture seule : profil choisi à
+l'écran d'accueil, sélecteurs de Mitarbeiter/mois, onglets Baustelle/Büro.
+
+**AFTER** — panneau `AZK NEU 0` (inchangé), journal « *Noch keine AZK-Bewegung: kein Monat
+lag über oder unter dem Vertragsvolumen.* », décembre `AZK Vormonat` = `0`.
+`T14-MA-B` Büro **inchangé** (`-162` aux deux bouts). `Lohn-Monat` **inchangé au cent**.
+
+**EXPECTED_CHANGES** — exactement deux, et tous deux sur des surfaces de LECTURE : la ligne
+du journal disparaît ; le Vormonat de décembre passe de `-76` à `0`.
+
+**UNEXPECTED_CHANGES** — **aucun**. Vérifié par la seule preuve qui vaut ici : **zéro verbe
+d'écriture** (`POST`/`PATCH`/`PUT`/`DELETE`) dans toute la session — pas même
+`state:dispoprofiles`, parce que le profil a été **choisi à l'accueil** et jamais changé en
+cours de route. **188 requêtes `/rest/v1/`, toutes `200`** (`{"200":188}`), 250 ressources au
+Resource Timing. Aucun objet `P-*` créé : il n'y a donc rien à nettoyer, et le sol est rendu
+à l'identique **par construction**, pas par restauration.

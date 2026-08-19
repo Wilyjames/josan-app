@@ -66,7 +66,7 @@ nommés sont corrigés/re-mesurés, les réserves sont écrites avec leur motif.
 | 42 | **CLOS** (zéro défaut) | — | — |
 | 43 | **CLOS** (zéro défaut) ⟵ *ligne ajoutée le 17.08* | — | — |
 | 44 | **CLOS** (PASS-JOUÉ, zéro défaut) | — | note de périmètre : effet paie joué sur 2 codes (100 SI + contrôle 425), les 11 autres par mécanisme unique + 13 emplacements vérifiés |
-| 45 | **OUVERT le 19.08 — une seule clause reste** ⟵ *Wortlaut 152 : le férié ne se paie qu'au travail réellement fait. `n272` **corrigé, déployé et RE-MESURÉ** (`index-DpKQAzZi.js`) : décembre 2026 passe de **405,00 € à 165,00 €**, les **240,00 € indus** ne sont plus payés, damier FEIERTAG « — », AZK Ist 15,5 → 7,5, témoin août **immobile à 81,02 €**, console 0 / réseau 218× `200`. **Cas ① et ② = PASS-JOUÉ. Reste le cas ③ (Büro), prouvé aux deux étages du banc mais PAS à l'écran*** | n223 ⟲ *rétracté*, n224 ✔, n225 ✔, **n272 ✔ (①②)** | **cas ③ Büro non joué** : tous les jours Büro validés sont en août, mois sans férié — exige un jour Büro `P-*` en décembre (saisi/validé/mesuré/retiré) · écart URLAUB des 7 contrats non-Vollzeit : **levé** par le Wortlaut 153 (voulu, production conforme) |
+| 45 | **CLOS le 19.08** ⟵ *ligne réparée depuis le corps l. 19566 — la clause qui restait est JOUÉE À L'ÉCRAN.* Wortlaut 152 : le férié ne se paie qu'au travail réellement fait. Cas ① et ② : `n272` corrigé, déployé, re-mesuré (`index-DpKQAzZi.js`) — décembre 2026 passe de **405,00 € à 165,00 €**, les **240,00 € indus** ne sont plus payés, damier FEIERTAG « — », AZK Ist 15,5 → 7,5, témoin août **immobile à 81,02 €**. **Cas ③ (Büro) = PASS-JOUÉ le 19.08** sur `index-BpHsg73n.js`, sujet `T4-MA-STORNO` : jour Büro `P-N272-BUERO-DEZ` saisi puis validé → **Nachweis Büro** porte `Fr 25.12. Feiertag 8` et **`120,00 €` au Grundlohn NU** (UEZ/NZ/SZ/FZ tous `—`), pendant que **Nachweis Baustelle** et **Lohn-Monat** restent à **`165,00 €`** ; différentiel A→B0→B→A **fermé**, aucun `P-*` ne subsiste | n223 ⟲ *rétracté*, n224 ✔, n225 ✔, **n272 ✔ (①②③)** | écart URLAUB des 7 contrats non-Vollzeit : **levé** par le Wortlaut 153 (voulu, production conforme) |
 | 46 | **CLOS** (PASS-JOUÉ) | n226 ✔ | les 7 surcharges `urlaub:false` (données réelles, antérieures à la trace) : constatées, laissées telles quelles — décision métier à Wilfrid |
 | 47 | **CLOS** (PASS-JOUÉ) | n227 ✔, n228 ✔ | rétroactivité du volume sur les mois NON clos = design assumé (l'écran l'annonce) — le verrou des mois clos se juge au TEST 53 |
 | 48 | **CLOS** (PASS-JOUÉ) — les deux clauses (majorations nuit/dimanche/férié/cumuls · une règle modifiée ne réécrit pas les mois clos) jouées et prouvées ; les **quatre** défauts qu'elles ont nommés sont corrigés, déployés et re-mesurés en production | n229 ✔, n230 ✔, n231 ✔, **n232 ✔** | clause F : la photo tient à l'écran ET à la porte d'export (n231) ; le mot qui la nomme dit enfin « clôture » et non « diplôme » dans les 5 langues (n232) — sans qu'un euro bouge |
@@ -19825,3 +19825,181 @@ Les attendus viennent **de la production et des règles** (`4:00 h`, `88,00 €`
 
 * **DÉCISION** : aucun marqueur visuel « Ist » n'est ajouté à la ligne du Stundenzettel. **MOTIF** : la plage imprimée EST désormais la vraie ; un chip exigerait une chaîne neuve en six langues, et les traductions automatiques de `"Ist"` sont fausses (`en` « Is », `tr` « öyle mi », `pl` « jest », `ro` « este » — le verbe, pas le substantif). Poser un mot faux sur un document officiel serait pire que le silence.
 * **DÉCISION** : `lohnZeitraum` teste `L.ist` **avant** `von`/`bis`. **MOTIF** : c'est la condition qu'appliquait déjà la fiche de paie legacy depuis le `n°195` ; sans relevé, l'écran garde MOT POUR MOT la graphie de la Schicht (`uhrzeit` peut porter une forme d'import que `von-bis` réécrirait en silence).
+
+---
+
+## RETEST `P1` (file, l.113) — LE COMPTE AZK DU DOCUMENT BÜRO AVAIT **DEUX SOLDES** · DÉFAUT `n°276` — `CLOSED`, PASS-JOUÉ
+
+**Unité** : RETEST-QUEUE l.113, ouverte par le tick du `n°272` cas ③.
+**Chunk du constat** : `index-BMYiMHUq.js` (relu au `script[src]` avant le premier geste).
+**Chunk de la re-mesure** : `index-sGLLex_l.js` — Version ID `6b94894b-447e-41f4-b5a6-4cb1900bf7c4`.
+**Profil** : Administrator (`👑`), porte `Lohn (automatisch)` ▸ onglet `Nachweis`.
+**Sujets** : `T4-MA-STORNO` (le défaut) et `T14-MA-B` (le contre-témoin) — **données natives d'août 2026, aucun objet `P-*` en cause, aucune écriture de tout le tick**.
+
+### ⓪ LE SOLL, ÉCRIT AVANT LE GESTE — ET LU SUR L'ÉCRAN LUI-MÊME
+
+Le panneau AZK du Nachweis Büro **énonce la règle en toutes lettres**, en allemand, sur le
+document : « *Kein Büro-Soll hinterlegt — dieses Konto rechnet erst mit eigenen
+Büro-Konditionen. **Der Baustellen-Vertrag gilt hier NICHT.*** » C'est la décision du `n°63`.
+Le SOLL n'a donc pas eu à être inventé — il a été **cité** :
+
+1. le **journal** de ce compte ne porte **AUCUN mouvement** (ni Aufbau ni Abbau) : on ne
+   mesure pas un écart contre une référence absente ;
+2. la **chaîne** rend **0** pour tout mois : rien ne peut s'accumuler sans référence ;
+3. le **panneau** ne bouge pas : `AZK NEU 0`, et il dit pourquoi.
+
+Mettre le Soll à `0` ne vaudrait pas mieux — l'écart deviendrait un Aufbau de `+4 h`, un
+crédit d'heures tout aussi imaginaire (`n°63`, verbatim).
+**Le mot exact du journal muet** a lui aussi été relevé AVANT, sur le Nachweis Baustelle de
+`T14-MA-B` (compte sans contrat) : « *Noch keine AZK-Bewegung: kein Monat lag über oder
+unter dem Vertragsvolumen.* » — c'est cette phrase-là qui devait apparaître.
+
+### ① LE DÉFAUT, MESURÉ — UN DOCUMENT QUI SE CONTREDIT EN DEUX LIGNES
+
+`Nachweis Büro`, `T4-MA-STORNO`, **août 2026** (onglet vérifié à `className="anw on"`) :
+
+| | |
+|---|---|
+| en-tête | `Stand – Arbeitsvertrag: **Büro-Soll nicht hinterlegt**` |
+| damier | `BÜRO = 4`, toutes les autres colonnes `—` |
+| ligne | `Mo 10.08. · Büro · — · — · — · **4** · Büro` |
+| Lohnkosten | `Grundlohn 4 × 15,00 = 60,00 €` · `Büro 4 × 15,00 = 60,00 €` · **Gesamt 60,00 €** |
+| **PANNEAU** | `Sollstunden (Vertrag) **—**` · `Iststunden 4` · `Abbau (+) **—**` · **`AZK NEU 0`** + la phrase « *Der Baustellen-Vertrag gilt hier NICHT* » |
+| **JOURNAL** *(deux lignes plus bas, MÊME document)* | `2026-08 · AZK Abbau · **−76** · « **Ist 4 h unter Soll 80 h (Vertrag)** » · System (berechnet) · davor `0` · danach **`-76`** |
+
+**DEUX SOLDES POUR UN COMPTE : `0` au panneau, `−76` au journal.** Et le motif du journal
+cite les **80 h du contrat de CHANTIER** — celui-là même que le panneau, deux lignes plus
+haut, déclare inapplicable ici. Invariants **SINGLE_SOURCE** et **TIME** : un compte-temps
+officiel faux de **76 h** sur un document remis au Mitarbeiter.
+
+### ② LA SECONDE MOITIÉ — LE PANNEAU SE CONTREDIT AVEC SON PROPRE CHIFFRE D'ENTRÉE
+
+Même document, **décembre 2026** : le champ `AZK Vormonat (h)` affiche **`-76`** — lu à
+**`input.value`**, jamais à l'`innerText` (piège maison). La **CHAÎNE** remonte jusqu'à août,
+y juge les 4 h de bureau contre les 80 h du chantier, et sert ce solde d'ouverture au panneau
+qui vient d'écrire que ce contrat ne s'applique pas. Le défaut n'était donc pas « le journal
+se trompe » : **deux des trois portes du document ignoraient la décision**.
+
+### ③ CAUSE — FAMILLE (ii) : UNE VALEUR QUE PERSONNE NE LIT
+
+`NachweisTab` calcule `ohneEigenenSoll = !bueroSollMonat` et ne le remet qu'à **UN** de ses
+trois appels de `nachweisMonat` (le panneau, l.165-169). `azkVormonatAuto` (l.472) et
+`azkJournalFuer` (l.507) transmettent déjà `bereich` **et** `sollStunden`, neutralisent déjà
+`einsaetze` pour le bureau (l.483, l.519) — mais retombent sur `vertragRoh`.
+**Ce ne sont donc pas les sources qui manquaient : c'est la DÉCISION qui n'avait pas voyagé.**
+Exactement la forme du `n°275`, un cran plus loin dans le même document.
+
+### ④ CORRECTIF — LA QUESTION SORT ET PREND UN NOM
+
+`nachweis.js#ohneEigenenSollFuer(bereich, sollStunden)` — au même rang que `istEinsatz`
+(`n°275`), `zuschlagPflicht` (`n°233`) et `geldLinie` (`n°230`). Les **trois** portes y lisent
+la même réponse : le panneau (`NachweisTab` l.172), la chaîne (`nachweis.js` l.507) et le
+journal (l.591). Aucun appelant ne peut plus l'oublier en chemin, parce qu'il n'a plus rien à
+transmettre — `bereich` et `sollStunden` voyagent déjà, et ils suffisent à répondre.
+**Aucune chaîne d'interface neuve** : le correctif ne fait qu'éteindre un calcul qui n'aurait
+jamais dû tourner — la phrase que l'écran affiche à la place existait déjà en six langues.
+
+### ⑤ RE-MESURE À L'ÉCRAN, SUR LE CHUNK NEUF `index-sGLLex_l.js`
+
+`Nachweis Büro · T4-MA-STORNO · août 2026` :
+
+* panneau **inchangé** — `Sollstunden (Vertrag) —` · `Iststunden 4` · `Abbau (+) —` · **`AZK NEU 0`** ;
+* **JOURNAL : « *Noch keine AZK-Bewegung: kein Monat lag über oder unter dem Vertragsvolumen.* »** — la ligne `−76 · « Ist 4 h unter Soll 80 h (Vertrag) »` **a disparu** ;
+* **décembre 2026 : `AZK Vormonat` = `0`** (lu à `input.value`, contre `-76` avant) ;
+* le document lui-même **n'a pas bougé d'un cent** : `Mo 10.08. Büro 4`, `Grundlohn 4 × 15,00 = 60,00 €`, `Büro 4 × 15,00 = 60,00 €`, `Gesamt 60,00 €`, en-tête `Büro-Soll nicht hinterlegt`.
+
+**Le panneau et le journal disent enfin la même chose, et pour la même raison.**
+
+### ⑥ LE DIFFÉRENTIEL QUI PROUVE QU'ON N'A PAS SIMPLEMENT TOUT ÉTEINT
+
+Un correctif qui se contenterait de faire taire le journal du Büro rendrait le **même écran**
+sur `T4-MA-STORNO`. Le contre-témoin l'interdit : `Nachweis Büro · **T14-MA-B** · août`,
+sur le **même chunk neuf**, en-tête `Stand – Arbeitsvertrag: **Büro-Soll**` :
+
+* panneau `Sollstunden (Vertrag) **168**` · `Iststunden 6` · `Abbau (+) **162**` · **`AZK NEU -162`** ;
+* journal `2026-08 · AZK Abbau · **−162** · « Ist 6 h unter Soll **168** h (Vertrag) » · `0` → **`-162`**.
+
+**Identique à avant le correctif.** Un compte Büro qui **A** sa référence continue de calculer,
+et ses deux bouts s'accordent. Même code, deux hommes, deux issues opposées — **et les deux
+justes**. C'est le discriminant : ce n'est pas « le Büro ne compte pas », c'est « un compte
+sans référence ne se mesure pas ».
+
+### ⑦ TÉMOINS INCHANGÉS, CITÉS UN PAR UN
+
+* `Nachweis Baustelle · T4-MA-STORNO · août` : `Stand Teilzeit 80 h`, ligne `Do 20.08. · 100 SI · **09:00 · 13:00** · 4 · P-TEST17-STORNO`, panneau `Soll 80 · Ist 4 · Abbau 76 · **NEU -76**`, journal **1 ligne** `−76 · « Ist 4 h unter Soll 80 h (Vertrag) » · 0 → -76`. Le chantier juge toujours contre son contrat — **la correction ne l'a pas touché**.
+* `Nachweis Baustelle · T14-MA-B` : `Stand —`, `Ist 55`, `NEU 0`, journal muet, « Kein Vertrag hinterlegt » — le **troisième** silence, celui du `n°63` côté chantier, intact.
+* `Lohn-Monat août 2026` : `T4-MA-STORNO **1 · 4:00 · 88,00 € · −6,98 € · 81,02 €**`, `Summe **3 · 19:00 · 88,00 € · −6,98 € · 81,02 €**`, `MONATSABSCHLUSS — August 2026 · **16 OFFEN**`. **Pas un cent n'a bougé** — et c'est attendu : le défaut portait sur un compte d'HEURES, jamais sur un euro.
+
+### ⑧ CONSOLE, RÉSEAU, ÉCRITURES
+
+`browser_console_messages` niveau `error` : **0** (1 message en tout sur la session).
+**188 requêtes `/rest/v1/`, toutes `200`** — décompte par code : `{ "200": 188 }`, **zéro 3xx/4xx/5xx** ; 250 ressources au Resource Timing.
+**ZÉRO ÉCRITURE** : aucun `POST`/`PATCH`/`PUT`/`DELETE` dans toute la session — le profil a été **choisi à l'écran d'accueil**, jamais changé en cours de route. **Aucun objet `P-*` créé, rien à nettoyer, sol rendu à l'identique par construction.**
+
+### ⑨ BANC `n276-das-buerokonto-hatte-zwei-salden.test.js` — DEUX ÉTAGES
+
+**Rouge-avant MESURÉ** (helper posé, câblage pas encore fait) : **`4 failed | 9 passed (13)`** — et les 4 rouges sont les 4 visages du défaut : le journal rend un mouvement au lieu de `[]`, la chaîne rend `-76` au lieu de `0`, panneau et journal divergent, et un `Abbau` parasite se colle derrière une correction manuelle.
+**Vert après** : **`13/13`**.
+
+* **UNIT** — `nachweisMonat` par sa surface : le compte sans référence (`soll 0`, `neu 0`, `ohneBueroSoll`, en-tête `Büro-Soll nicht hinterlegt`) ; **le défaut lui-même** (le même appel privé de la décision → `soll 80`, `abbau 76`, `neu -76`) ; le Soll propre qui **PRIME** sur le drapeau ; les quatre réponses de `ohneEigenenSollFuer`.
+* **KETTE** — vrais voisins, deux directions : **amont** un jour Büro validé traverse `kategorienAusDaten` (le vrai pont de données) et arrive au panneau (`zaehler.kategorien.buero = 4`) ; **aval** les deux vrais consommateurs (`azkJournalFuer` → `[]`, `azkVormonatAuto` → `0`) **et** le vrai module de rendu (`nachweisVorlage.js#nachweisVorlageDaten` → cellules `soll 0 · ist 4 · neu 0`) ; la **jointure** (les trois portes rendent le même nombre) ; le **contre-témoin `T14-MA-B` à −162** ; le **discriminant absent de la production** (contrat 80 h **et** Büro-Soll 168 h → les trois portes suivent 168) ; le **témoin chantier** intact ; et la **mémoire manuelle** qui reste souveraine (une correction du Vormonat Büro se trace toujours, seul le CALCUL se tait).
+* Valeurs attendues **dérivées de la production et du Wortlaut**, jamais recopiées de l'implémentation : `4 h`/`80 h`/`−76` et `6 h`/`168 h`/`−162` sont les nombres lus à l'écran.
+
+`eslint` : **0 problème** sur les 3 fichiers touchés. `npm run build` : **vert** (`✓ built in 13.13s`).
+**Suite complète : `8219 passed | 2 failed (8221)`, 534 fichiers.** Les 2 rouges sont `Test timed out in 20000ms` sur `interaktion.cloche-tous-profils` (**32929 ms**) et `stammdaten` (**28359 ms**) — **relancés SEULS : `34/34` verts en 8,82 s**. Ce sont deux des bancs d'analyse statique nommés par le `n°271`, et la course portait `import 2465.92 s`, **la charge la plus lourde jamais mesurée** (contre 1860 s pour la course qui avait produit les 11 rouges d'origine). **Aucun rapport avec ce correctif** — et une mesure de plus pour la file `P3` (voir ⑪).
+
+### ⑩ BALAYAGE DE FAMILLE — CE QU'IL A TROUVÉ, ET CE QUE JE N'AI PAS ÉCRIT
+
+Le motif cherché n'est pas « ce fichier » mais **« une décision qui identifie le document ne
+voyage pas jusqu'à l'appel frère »**. La surface complète de `nachweisMonat` porte **trois**
+paramètres d'identité de document : `einsaetze` (vidé pour le Büro), `sollStunden`,
+`ohneEigenenSoll`. Vérification faite appel par appel :
+
+| appel | `einsaetze` | `sollStunden` | `ohneEigenenSoll` |
+|---|---|---|---|
+| panneau (`NachweisTab` l.165) | ✔ | ✔ | ✔ |
+| chaîne (`azkVormonatAuto`) | ✔ l.483 | ✔ | **✗ → corrigé** |
+| journal (`azkJournalFuer`) | ✔ l.519 | ✔ | **✗ → corrigé** |
+
+**Exactement un paramètre manquant, exactement deux endroits.** Les deux sont dans ce commit.
+
+**3ᵉ OCCURRENCE DU MOTIF, TROUVÉE ET NON CORRIGÉE — et le motif est écrit** :
+`nachweisReihe` (la série PDF du Verlauf, `LohnBereich.jsx` l.600-605) reçoit un
+`kategorienVon` **non filtré** et `einsaetze` complet — les jours **Büro** atterrissent donc
+dans le document de **CHANTIER** de la série, jugés contre le contrat de chantier. C'est le
+même motif (la décision de répartition reste à l'écran), mais **une autre règle** : celle du
+`n°143` (« Zwei getrennte Nachweise … werden nie zusammengerechnet »), pas celle du `n°63`.
+**POURQUOI PAS DANS CE COMMIT** : ① ce canal est **sous RÉSERVE** depuis le `n°275` —
+`doc.save()` sort le PDF du canal de mesure du navigateur, je ne peux donc pas re-mesurer à
+l'écran ce que j'écrirais ; ② le correctif suppose de trancher si la série doit émettre
+**DEUX documents par mois** au lieu d'un — ce que le `n°143` laisse entendre mais n'écrit pas
+pour la série. Écrire cela **en aveugle, sur un document de paie non mesurable**, serait
+précisément la faute que cette campagne existe pour ne pas commettre. **Ligne `P1` déposée en
+file avec son terrain et sa condition de sortie.**
+
+### ⑪ CE QUE CE TICK APPREND À LA FILE `P3` (`n°271`), SANS LA CLORE
+
+La file `P3` l.105 demandait : « *à la prochaine course rouge sous charge, lire la durée de
+chaque rouge AVANT tout autre geste. Si les durées sont proches de 20 s → le délai n'était pas
+la réponse, rouvrir.* » **La condition s'est représentée**, et voici la lecture, faite avant
+tout autre geste :
+
+* les deux rouges sont bien des **`Test timed out in 20000ms`** — la nouvelle échéance, pas l'ancienne ;
+* durées **32929 ms** et **28359 ms**, soit **1,65×** et **1,42×** l'échéance. Le `n°271` avait déjà mesuré `n163` **tué à 12815 ms** sous une échéance de **5000 ms** (**2,56×**) et en avait tiré « worker **affamé**, pas arrêté » : ces deux-ci dépassent **moins** que ce précédent, donc la signature ne change pas de nature ;
+* victimes : **deux des six bancs d'analyse statique** que le `n°271` avait nommément listés — la population n'a pas changé ;
+* **verts en isolation, `34/34` en 8,82 s** (`import 12,18 s` contre **2465,92 s** sous charge).
+
+**CE QUE ÇA NE PROUVE PAS, ET QUI EST ÉCRIT TEL QUEL** : relever l'échéance de 5 s à 20 s
+**n'a PAS suffi** à cette charge-là. Le mécanisme du `n°271` tient, mais **sa marge ne tient
+pas** : la charge a monté de 32 % au-dessus de la course rouge d'origine et les rouges sont
+revenus. La ligne `P3` **reste OUVERTE** et gagne un fait qu'elle n'avait pas : le seuil n'est
+pas une constante à choisir, c'est une course entre l'échéance et une charge d'import qui,
+elle, n'est pas bornée. Le vrai correctif se trouvera du côté du **coût d'import** (les bancs
+qui relisent l'arbre des sources), pas du côté du chronomètre.
+
+### ⑫ DÉCISIONS AUTONOMES
+
+* **DÉCISION** : la réponse est **dérivée** de `(bereich, sollStunden)` dans une fonction unique, au lieu d'ajouter un 4ᵉ paramètre à passer aux deux fonctions. **MOTIF** : un paramètre de plus, c'est un oubli de plus — c'est exactement ce défaut. `bereich` et `sollStunden` voyagent déjà et suffisent à répondre ; il n'y a désormais plus rien à transmettre, donc plus rien à oublier.
+* **DÉCISION** : `NachweisTab` remplace son `!bueroSollMonat` en clair par un appel à la même fonction, bien que le résultat soit identique. **MOTIF** : tant que la question se pose à deux endroits, elle peut recevoir deux réponses — c'est la définition de ce défaut. Une seule autorité, trois lecteurs.
+* **DÉCISION** : la 3ᵉ occurrence (`nachweisReihe`) est **nommée et mise en file**, pas corrigée. **MOTIF** : autre règle (`n°143`, pas `n°63`), canal **non mesurable à l'écran**, et le correctif exige une décision de structure (deux documents par mois) que le Wortlaut n'écrit pas pour la série. La loi du balayage groupé ne balaie que ce qu'on sait lire.
+* **DÉCISION** : la ligne d'index du **TEST 45** est réparée dans ce commit (`OUVERT` → `CLOS`). **MOTIF** : contrat v6 §6b — son corps (l. 19566) porte le PASS-JOUÉ du cas ③ Büro depuis ce matin, et la réparation de persistance prime sur le travail de campagne.

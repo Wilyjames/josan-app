@@ -437,6 +437,23 @@ const monatDavor = (m) => {
 export const azkMerkKey = (maId, monat, bereich) =>
   bereich === "buero" ? `${maId}|buero|${monat}` : `${maId}|${monat}`;
 
+/** n°276 (19.08) — LA DÉCISION DU n°63 N'AVAIT PAS VOYAGÉ.
+ *
+ *  L'écran calculait « ce document a-t-il sa propre référence ? » et ne
+ *  remettait la réponse qu'à UN de ses trois appels de `nachweisMonat`. Le
+ *  panneau du Nachweis Büro disait donc « AZK NEU 0 · Der Baustellen-Vertrag
+ *  gilt hier NICHT », et le journal, deux lignes plus bas, écrivait
+ *  « −76 · Ist 4 h unter Soll 80 h (Vertrag) » — deux soldes pour un compte,
+ *  le second mesuré contre le contrat que le premier venait d'écarter.
+ *  Mesuré en production sur T4-MA-STORNO, août 2026, donnée native.
+ *
+ *  La question ne se repose donc plus à chaque porte : elle vit ICI, et les
+ *  trois portes la lisent. `bereich` et `sollStunden` voyagent déjà — c'est
+ *  tout ce qu'il faut pour y répondre, et aucun appelant ne peut plus
+ *  l'oublier en chemin. */
+export const ohneEigenenSollFuer = (bereich, sollStunden) =>
+  bereich === "buero" && !(+sollStunden > 0);
+
 /** TEST 47 · DÉFAUT n°228 — LA CORRECTION ÉTAIT UNE PORTE SANS RETOUR.
  *
  *  Mesuré en production (17.08) : effacer le champ « AZK Vormonat » écrivait
@@ -483,7 +500,11 @@ export function azkVormonatAuto({ monat, name, sd, einsaetze = [], kategorienVon
       einsaetze: bereich === "buero" ? [] : einsaetze,
       // n°275 : le compte remonte le temps sur les heures RÉELLES, comme le
       // mois affiché — sinon le Vormonat contredirait le solde qu'il nourrit.
-      kategorien: kategorienVon(davor), azkVormonat: vm, sollStunden, ist });
+      // n°276 : …et contre la MÊME référence. Sans cette ligne, la chaîne
+      // jugeait les heures de bureau contre le contrat de chantier et servait
+      // au panneau un solde d'ouverture que le panneau déclarait impossible.
+      kategorien: kategorienVon(davor), azkVormonat: vm, sollStunden, ist,
+      ohneEigenenSoll: ohneEigenenSollFuer(bereich, sollStunden) });
     // Mois non tenu : le solde traverse, immobile — `nachweisMonat` rend
     // alors neu = vormonat (n°227), il n'y a rien à re-trier ici.
     return n.azk.neu;
@@ -562,8 +583,12 @@ export function azkJournalFuer({ name, sd, einsaetze = [], kategorienVon = () =>
     }
     // n°275 : le motif du journal cite des heures (« Ist 4 h unter Soll 80 h »).
     // Sans le constat, il citait le plan et contredisait le panneau au-dessus.
+    // n°276 : il citait aussi un SOLL que le panneau déclare inapplicable. Un
+    // compte sans référence n'a pas de mouvement à inscrire — le journal se
+    // tait comme le panneau, et pour la même raison.
     const n = nachweisMonat({ monat, name, sd, einsaetze: eig,
-      kategorien: kategorienVon(monat), azkVormonat: saldo, sollStunden, ist });
+      kategorien: kategorienVon(monat), azkVormonat: saldo, sollStunden, ist,
+      ohneEigenenSoll: ohneEigenenSollFuer(bereich, sollStunden) });
     // Mois non tenu : azk immobile (n°227) — aucun aufbau/abbau à pousser.
     if (n.azk.aufbau > 0) {
       out.push({ datum: monat, monat, art: "aufbau", stunden: n.azk.aufbau, richtung: "+",

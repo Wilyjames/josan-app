@@ -17,7 +17,7 @@ import { queryClient } from "../../../data/queryClient.js";
 import { logEreignis, verlaufAkteur } from "../../../lib/verlauf.js";
 // n°71 : les jours Büro VALIDÉS remontent dans le Nachweis.
 import { bueroRepository } from "../buero.js";
-import { nachweisMonat, kategorienAusDaten, azkVormonatAuto, azkJournalFuer, azkMerkKey, azkMerkSchreiben } from "../nachweis.js";
+import { nachweisMonat, kategorienAusDaten, azkVormonatAuto, azkJournalFuer, azkMerkKey, azkMerkSchreiben, ohneEigenenSollFuer } from "../nachweis.js";
 
 const NACHWEIS_KEY = "state:nachweis"; // { `${maId}|${monat}`: { azkVormonat, autor?, datum?, grund? } }
 const fh = (h) => (h ? (Math.round(h * 100) / 100).toLocaleString("de-DE") : "—");
@@ -166,7 +166,10 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche }) {
       kategorien: nurBuero ? kategorienAlle : bueroTage, azkVormonat,
       // n°63 : sans Konditionen Büro, ce document ne se juge contre RIEN — et
       // surtout pas contre le contrat de chantier.
-      sollStunden: bueroSollMonat, ohneEigenenSoll: !bueroSollMonat });
+      // n°276 : la question se pose UNE fois, dans `ohneEigenenSollFuer` — le
+      // panneau, la chaîne et le journal y lisent tous la même réponse.
+      sollStunden: bueroSollMonat,
+      ohneEigenenSoll: ohneEigenenSollFuer("buero", bueroSollMonat) });
   }, [ma, monat, sd, kategorienAlle, bueroTage, azkVormonat, nurBuero, bueroSollMonat]);
 
   const n = aktiv === "buero" ? nBuero : nBaustelle;

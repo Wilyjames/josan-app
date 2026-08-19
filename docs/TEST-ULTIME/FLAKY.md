@@ -451,3 +451,43 @@ contre-mesurée**. La vérification est portée en file `P3` avec son critère d
 lecture — *à la prochaine course rouge sous charge, lire la durée de chaque
 rouge avant tout autre geste* : proche de 20 s → le délai n'était pas la
 réponse, rouvrir.
+
+---
+
+## 19.08 (tick `n°276`) — 2ᵉ MESURE DE LA FAMILLE « TIMEOUT SOUS CHARGE ». LE DÉLAI DU `n°271` N'A PAS SUFFI.
+
+**Course** : suite complète pendant le tick du `n°276`, navigateur de campagne ouvert.
+**Résultat** : `8219 passed | 2 failed (8221)`, 534 fichiers.
+**Charge** : `import` **2465,92 s** — *la plus lourde jamais enregistrée*, **32 % au-dessus**
+des 1860 s de la course qui avait produit les 11 rouges d'origine.
+
+| banc | durée | verdict |
+|---|---|---|
+| `interaktion.cloche-tous-profils` ⑦ | **32929 ms** | `Test timed out in 20000ms` |
+| `lib/stammdaten` (« aucun numéro de portable… ») | **28359 ms** | `Test timed out in 20000ms` |
+
+**RELANCÉS SEULS** : `34/34` verts en **8,82 s** (`import` **12,18 s**).
+
+**LECTURE, FAITE AVANT TOUT AUTRE GESTE** — c'est ce que la file `P3` exigeait :
+
+* dépassement relatif **1,65×** et **1,42×** l'échéance. Le précédent que le `n°271` avait
+  déjà attribué à la famine (`n163`, **12815 ms** sous une échéance de **5000 ms**) valait
+  **2,56×** : ces deux-ci dépassent **moins**. La signature « worker affamé, pas arrêté » ne
+  change donc pas de nature — un blocage réel resterait bloqué, et ils finissent en 8,82 s dès
+  qu'on leur laisse la machine ;
+* la **population n'a pas changé** : ce sont deux des six bancs d'**analyse statique** que le
+  `n°271` avait nommément listés (ils relisent l'arbre des sources à chaque course) ;
+* **aucun défaut produit** : ni argent, ni écran, ni règle métier.
+
+**CE QUE CETTE MESURE INFIRME, ET QUI EST ÉCRIT SANS ARRANGEMENT** : relever l'échéance de
+5 s à 20 s (`n°271`) **n'a pas empêché les rouges** à cette charge. Le mécanisme tient ;
+**la marge, non**. La ligne `P3` reste `OPEN` et gagne le fait qui lui manquait : **le seuil
+n'est pas une constante à choisir** — c'est une course entre une échéance fixe et un coût
+d'import qui, lui, croît avec la suite. Un `testTimeout` plus grand ne ferait que déplacer le
+point de rupture, et finirait par masquer un vrai rouge, ce que la file cherchait justement à
+empêcher. **Le correctif est du côté du coût d'import** (mettre en cache ou hisser la lecture
+de l'arbre des sources de ces six bancs), pas du chronomètre.
+
+**ÉTAT** : `FLAKY` documenté, cause mécanique établie, **pas** `FLAKY_INVESTIGATION_REQUIRED`
+— les deux issues sont expliquées par la même cause mesurée, et l'isolation les départage
+sans ambiguïté. Aucune preuve de campagne ne repose sur ces deux bancs.

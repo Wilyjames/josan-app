@@ -1028,3 +1028,45 @@ citées (TEST 45, 49, 50, exports, DATEV, PDF) portaient sur `T14-MA-B` et
 `T14-MA-C`, **dont aucune Schicht ne porte d'Ist-Zeit** (`Ist von`/`Ist bis`
 vides, vérifié à l'écran ce tick) : elles restaient donc justes, et le sont
 toujours. **Aucune n'est remise STALE.**
+
+---
+
+## `n°276` (19.08) — LE NŒUD `ohneEigenenSollFuer` ET LES TROIS PORTES D'UN MÊME DOCUMENT
+
+**NŒUD NEUF** — `modules/lohn/nachweis.js#ohneEigenenSollFuer(bereich, sollStunden)`
+« ce document a-t-il sa propre référence ? ». L'autorité UNIQUE de la décision du `n°63`.
+
+**ARÊTES POSÉES** (chacune établie par un chemin de code lu **et** par une conséquence
+mesurée à l'écran, jamais « au cas où ») :
+
+| de | vers | établie par |
+|---|---|---|
+| `bkonfig[maId].stundenMonat` (Konditionen Büro) | `NachweisTab#bueroSollMonat` | lecture directe, l.97-101 |
+| `NachweisTab#bueroSollMonat` | `ohneEigenenSollFuer` | l.172 (panneau) et l.102 → `sollAktiv` → l.126 / l.192 |
+| `ohneEigenenSollFuer` | `nachweisMonat#vertrag` | l.191 : `+sollStunden > 0 ? {…} : ohneEigenenSoll ? null : vertragRoh` |
+| `ohneEigenenSollFuer` | `azkVormonatAuto` → `nachweisMonat` | l.507 — **arête NEUVE, c'était le défaut** |
+| `ohneEigenenSollFuer` | `azkJournalFuer` → `nachweisMonat` | l.591 — **arête NEUVE, c'était le défaut** |
+| `nachweisMonat#azk` | panneau AZK (écran) | `AZK NEU 0` mesuré |
+| `nachweisMonat#azk` | `nachweisVorlageDaten#azk` | cellules du gabarit imprimé (banc KETTE) |
+| `azkVormonatAuto` | champ `AZK Vormonat (h)` (écran) | `input.value` **`-76` → `0`** mesuré en décembre |
+| `azkJournalFuer` | tableau `AZK-Journal` (écran) | ligne `−76` **disparue**, phrase muette à la place |
+
+**CE QUE LA TOPOLOGIE APPREND, ET QUI N'ÉTAIT PAS VISIBLE AVANT** : `nachweisMonat` n'a pas
+un consommateur mais **TROIS**, et deux d'entre eux le rappellent en boucle pour d'AUTRES
+mois (la chaîne remonte 12 mois, le journal en parcourt 13). Un paramètre oublié à ces
+deux-là ne produit donc pas une erreur locale : il produit **un second compte parallèle**,
+qui traverse le temps et ressort au panneau comme solde d'ouverture. C'est pourquoi le défaut
+se voyait à deux endroits (le journal d'août ET le Vormonat de décembre) pour **une seule**
+cause.
+
+**ARÊTE EXPLICITEMENT NON POSÉE** : `ohneEigenenSollFuer` → `nachweisReihe`.
+`nachweisReihe` ne reçoit ni `bereich` ni `sollStunden` — c'est une série de CHANTIER par
+construction. L'arête serait fausse. Le vrai problème de `nachweisReihe` est ailleurs
+(son `kategorienVon` n'est pas filtré, donc les jours Büro entrent dans son document) et
+relève de la règle du `n°143` : **file `P1`**, pas une arête de ce nœud.
+
+**PROPAGATION — CE QUI DEVIENT `STALE`** : aucune preuve existante n'est invalidée. Les
+seules preuves citant un solde AZK du **document Büro** sont celles de ce tick. Les preuves
+citant l'AZK du **chantier** (TEST 47, `n°227`, `n°228`) passent par la branche
+`ohneEigenenSoll = false`, **inchangée** — et re-vérifiées à l'écran ici même
+(`T4-MA-STORNO` chantier : `Soll 80 · Abbau 76 · NEU -76`, journal une ligne, identique).

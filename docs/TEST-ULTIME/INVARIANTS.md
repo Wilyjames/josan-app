@@ -960,3 +960,35 @@ Mitarbeiter n'a changé d'identité ; le tick n'a **écrit nulle part** (zéro
   d'affaires n'est pas la même question métier que les heures payées, et le
   Wortlaut ne tranche pas laquelle doit servir. Écrit à DATA-LINEAGE plutôt que
   décidé en silence.
+
+---
+
+## `n°276` (19.08) — SINGLE_SOURCE et TIME, sur un compte-temps officiel
+
+**SINGLE_SOURCE — RECOUSU.** Le fait « **le solde AZK du compte Büro de cet homme** » avait
+**deux autorités** sur le MÊME document : le panneau (qui appliquait la décision du `n°63` et
+disait `0`) et le journal (qui l'ignorait et disait `−76`). Ce n'était pas deux concepts
+voisins qu'on pouvait documenter comme distincts — c'est **le même fait**, sur la même page,
+avec deux valeurs. Une seule autorité désormais : `nachweis.js#ohneEigenenSollFuer`, lue par
+les trois portes. **Prouvé à l'écran** : panneau `AZK NEU 0` ⇄ journal « *Noch keine
+AZK-Bewegung* » ⇄ chaîne (Vormonat de décembre) `0`.
+
+**TIME — RÉPARÉ.** Un compte-temps officiel, sur un document remis au Mitarbeiter, portait
+un **Abbau de 76 h** qui n'avait aucune référence pour exister : les 4 h de bureau étaient
+mesurées contre les **80 h du contrat de CHANTIER**, celui-là même que la page déclarait
+inapplicable deux lignes plus haut. L'heure de bureau était donc comptée dans un budget qui
+n'était pas le sien. Après correctif, elle est **documentée** (`Iststunden 4`, damier
+`BÜRO 4`, ligne `Mo 10.08.`) sans être **jugée** — ce que le `n°63` avait tranché et que la
+campagne n'avait câblé qu'à une porte sur trois.
+
+**MONEY — NON TOUCHÉ, ET VÉRIFIÉ.** Aucun euro n'était en jeu : l'AZK est un compte
+d'heures. Témoin re-lu après déploiement : `Lohn-Monat` août `T4-MA-STORNO
+1 · 4:00 · 88,00 € · −6,98 € · 81,02 €`, `Summe 3 · 19:00 · 88,00 €` — identique au cent.
+Le document Büro lui-même : `Grundlohn 4 × 15,00 = 60,00 €`, `Büro 4 × 15,00 = 60,00 €`,
+`Gesamt 60,00 €`, inchangé.
+
+**CE QUE L'INVARIANT APPREND POUR LA SUITE** : un fait calculé peut avoir **une** autorité et
+**plusieurs points d'appel**, et c'est le point d'appel oublié qui fabrique la seconde
+autorité. Le contrôle utile n'est donc pas « ce fait a-t-il une fonction unique ? » mais
+« **tous ses appelants lui posent-ils la même question ?** » — vérifié ici paramètre par
+paramètre, appel par appel (tableau au SZENARIEN § ⑩).
