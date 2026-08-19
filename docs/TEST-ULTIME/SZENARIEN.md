@@ -18849,3 +18849,144 @@ contention de banc, déjà en file (`P3` l.101), mesure ajoutée là-bas.
 * `Storniert` / `Ausfallschicht unbezahlt` / `Ausfallschicht` (offen) ne
   franchissent toujours pas le filtre de l'écran et n'apparaissent donc dans
   aucun message. Comportement de longue date, non payé — **non jugé**.
+
+---
+
+## RETEST `P3` l.101 — LA SUITE ROUGISSAIT SOUS CONTENTION → **DÉFAUT `n°271`** — `CLOSED`
+
+**Commit** `3baa6ff` · **aucun déploiement** (aucun fichier de production touché)
+**Banc** `src/__tests__/n271-die-bank-log-unter-last.test.js` — **8/8**, rouge-avant **4/8**
+
+### ① CE QUE LA LIGNE CROYAIT, ET POURQUOI C'ÉTAIT LA MAUVAISE QUESTION
+
+Trois courses avaient rougi sur trois jeux de fichiers différents, et la file
+cherchait donc **pourquoi le fichier changeait** — `isolate`/`pool` vitest,
+forks Windows, horloge feinte sous charge. La question n'avait pas de réponse
+parce qu'elle n'avait pas d'objet : **le fichier n'a jamais eu de raison
+d'être le même.**
+
+### ② LA 4ᵉ MESURE, CELLE QUI TRANCHE
+
+Course à froid du 19.08 09:28, `npx vitest run` :
+
+```
+Test Files  9 failed | 519 passed (528)
+     Tests  11 failed | 8137 passed (8148)
+  Duration  185.23s (transform 554.47s, import 1860.74s, tests 177.26s)
+```
+
+**DIX des onze rouges sont `Test timed out in 5000ms`**, mesurés entre
+**5.3 s et 6.3 s** — tous à quelques centaines de ms de la ligne :
+
+| banc | durée |
+|---|---|
+| `n173` ⑩ | 5324 ms |
+| `interaktion.backup-portee` | 5523 ms |
+| `n171` ⑨ | 6164 ms |
+| `n124` ① | 6243 ms |
+| + `design.schrift`, `interaktion.cloche-tous-profils`, `interaktion.kollision-cas` (×2), `n170` ⑥⑦ | idem |
+
+Et le jeu de fichiers est **ENTIÈREMENT différent** des trois courses
+précédentes (`n91`, `stammdaten`, `n163`, `n170`, `planung`).
+
+### ③ LA CAUSE — UN RÉGLAGE ABSENT, PAS UN DÉFAUT DE BANC
+
+`vite.config.js` n'avait **AUCUNE section `test`**. Toute la suite courait
+donc sur le **`testTimeout` de 5 s par défaut** — une valeur pensée pour un
+test unitaire, pas pour une suite dont la même course annonce **`import
+1860.74s`** contre 177 s de tests.
+
+**Seuil global, victime tirée au sort.** Ce que trois entrées de FLAKY
+lisaient comme trois défauts distincts était un seul réglage manquant.
+
+### ④ LES PERDANTS SONT TOUJOURS LES MÊMES NATURES DE BANC — vérifié, pas supposé
+
+* **six bancs d'analyse statique** lisent l'arbre des sources — `n124`,
+  `n171`, `n173`, `design.schrift`, `interaktion.backup-portee`,
+  `interaktion.cloche-tous-profils`. Vérifié : **tous** portent
+  `readFileSync`/`readdirSync` (25 occurrences sur les six).
+* **`interaktion.kollision-cas`** — chaque onglet simulé est un
+  `import("../lib/storage.js?kollision=" + Math.random())`, donc **un graphe
+  de modules transformé à neuf par onglet**. C'est ce qui explique que
+  **seuls les cas à 5 et 8 onglets tombent, jamais ceux à 2** : le coût suit
+  le nombre d'onglets. Ce banc n'a pas échoué sur son budget de reprises —
+  **il n'a jamais atteint son assertion.**
+* **`n170` ⑥⑦** — `await import()` à froid du graphe des Antraege, horloge
+  feinte posée.
+
+### ⑤ LE SYMPTÔME DU `n170` ÉTAIT UNE CONSÉQUENCE, PAS UNE CAUSE
+
+La file le décrivait comme sa « signature diagnostique » : *`vi.setSystemTime`
+sans effet, la valeur rendue est celle de l'horloge RÉELLE du jour*.
+
+**L'horloge n'était pas démentie.** Le test était **avorté en plein vol**
+pendant ses `await import()`. On avait pris l'effet de l'avortement pour la
+maladie — et c'est ce qui envoyait l'enquête vers « l'horloge feinte sous
+charge », qui n'existe pas.
+
+### ⑥ ET `planung.test.js`, LE SEUL ROUGE NON-TIMEOUT, A LA MÊME CAUSE
+
+```
+AssertionError: expected [] to have a length of 1 but got +0
+  src/data/__tests__/planung.test.js:168
+```
+
+La file en avait fait « celui qui mérite la vraie enquête ». Il la méritait,
+et elle donne la **même** réponse sous un autre délai : `vi.waitFor` attend
+**1000 ms par défaut**, et le chemin d'échec passe par `sb()` —
+`await import("../../supabase.js")`, donc un **import à froid** du client
+Supabase et de tout son graphe. **Le journal s'écrivait bien ; on cessait de
+regarder avant.**
+
+### ⑦ CORRECTIF
+
+* `vite.config.js` — `testTimeout` et `hookTimeout` déclarés à **20000**,
+  contre un **pire cas jamais mesuré de 12815 ms** (`n163`, tick n270).
+* `planung.test.js` — attente bornée explicitement (`timeout: 15000`). **Le
+  chemin d'échec réel est GARDÉ** : c'est ce que ce banc prouve. Seule la
+  fenêtre d'observation s'élargit.
+* **Commande de référence du verdict de déploiement : `npx vitest run`**,
+  sans bridage des workers — brider ralentirait chaque verdict alors que le
+  problème n'était pas la charge mais l'échéance.
+
+Relever le délai **ne masque aucun rouge** : une assertion fausse reste
+fausse, seul le temps accordé change. Un vrai blocage échoue en 20 s au lieu
+de 5 s — on paie 15 s pour ne plus jamais confondre « lent » et « faux ».
+
+### ⑧ CE QUE JE N'AI PAS PU PROUVER — écrit tel quel
+
+**Le différentiel ne se ferme pas.** Rejouée avec `--testTimeout=5000`,
+c'est-à-dire l'ancienne échéance restaurée, la suite est restée **VERTE**
+dans quatre conditions de charge croissante :
+
+| condition | `import` | verdict à 5 s |
+|---|---|---|
+| tiède | 692 s | **8156/8156 vert** |
+| cache vite effacé | 823 s | **8156/8156 vert** |
+| cache effacé + build concurrent + navigateur ouvert | 1346 s | **8156/8156 vert** |
+| *(la course qui avait rougi)* | *1860 s* | *11 rouges* |
+
+La condition qui produisait les rouges **ne s'est pas représentée**. Le
+correctif repose donc sur **la marge** (20 s contre 12.8 s) et sur **le
+mécanisme** — pas sur une contre-mesure.
+
+Le mécanisme, lui, n'est pas une hypothèse : **un test qui rend
+`Test timed out in 5000ms` après 5.3 s est mort de l'échéance. C'est le
+coureur qui le dit, pas moi.**
+
+La vérification manquante est portée en file `P3` avec **son critère de
+lecture** : *à la prochaine course rouge sous charge, lire la durée de chaque
+rouge AVANT tout autre geste* — proche de 20 s → le délai n'était pas la
+réponse, rouvrir.
+
+### ⑨ VALIDATION
+
+* `eslint` **0 problème** (les 3 fichiers touchés)
+* banc `n271` **8/8** · **rouge-avant 4/8** — ①②③ (la config) et ⑦ (l'attente
+  de `planung`) tombent quand on retire le correctif ; ④⑤⑥ restent verts,
+  ce sont eux qui **caractérisent la cause** et non la réparation
+* suite complète **8156/8156 verte**, à froid comme à tiède
+* `build` **vert** (`built in 5.53s`), **même chunk `index-D7rSPc0j.js`** que
+  celui déjà déployé — la clé `test` est lue par vitest, pas par le build
+* **aucun déploiement** : aucun fichier de production touché
+* **aucun objet `P-*`** créé, rien à nettoyer

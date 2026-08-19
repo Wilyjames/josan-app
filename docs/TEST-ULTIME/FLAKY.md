@@ -408,3 +408,46 @@ vert dès qu'il court seul.
 `FLAKY_INVESTIGATION_REQUIRED` **non déclenché** : la divergence est expliquée,
 non reproductible en isolation, et elle ne touche aucune unité de ce tick.
 Elle est portée en file `P3` pour être traitée pour elle-même.
+
+---
+
+## 19.08 — RÉSOLUTION : la divergence avait un nom, `n°271`
+
+Les entrées ci-dessus décrivaient une suite qui rougissait « sur un fichier
+différent à chaque course ». La **4ᵉ mesure** (19.08 09:28, course à froid)
+a donné la réponse, et ce n'était pas une flakiness :
+
+* **11 rouges sur 8148**, dont **DIX `Test timed out in 5000ms`**, mesurés
+  entre **5.3 s et 6.3 s** — tous à quelques centaines de ms de la ligne ;
+* `vite.config.js` n'avait **aucune section `test`** : toute la suite courait
+  sur le `testTimeout` de **5 s par défaut**, quand la même course annonce
+  **`import 1860.74s`** pour 177 s de tests.
+
+**Le fichier changeait parce qu'il n'avait aucune raison d'être le même.**
+Un seuil global, une victime tirée au sort parmi les bancs coûteux. Ce que
+les trois premières entrées lisaient comme trois défauts distincts était un
+seul réglage absent.
+
+Deux symptômes qui semblaient indépendants s'y rattachent :
+
+* `n170` ⑥⑦ — « `vi.setSystemTime` sans effet, la valeur rendue est celle de
+  l'horloge RÉELLE ». L'horloge n'était pas démentie : le test était **avorté
+  en plein vol** pendant ses `await import()`. **Conséquence, pas cause.**
+* `planung.test.js` — seul rouge non-timeout, même cause sous un autre délai :
+  `vi.waitFor` attend **1000 ms par défaut** et le chemin d'échec traverse un
+  `import()` **à froid** du client Supabase.
+
+### Ce qui reste honnêtement ouvert
+
+Le différentiel **ne se ferme pas**. Rejouée avec `--testTimeout=5000`, la
+suite est restée **VERTE** dans quatre conditions de charge croissante
+(`import` 692 s → 823 s → 1346 s, cette dernière avec un build concurrent et
+le navigateur ouvert). La condition qui produisait les rouges — `import`
+**1860 s** — ne s'est pas représentée.
+
+`FLAKY_INVESTIGATION_REQUIRED` **non déclenché**, mais pour une raison qu'il
+faut dire : la divergence n'est plus inexpliquée, elle est expliquée **et non
+contre-mesurée**. La vérification est portée en file `P3` avec son critère de
+lecture — *à la prochaine course rouge sous charge, lire la durée de chaque
+rouge avant tout autre geste* : proche de 20 s → le délai n'était pas la
+réponse, rouvrir.
