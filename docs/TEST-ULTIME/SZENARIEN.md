@@ -17421,3 +17421,130 @@ réversible de l'application (ordre de sûreté 1).
 
 Aucun code touché ce tick. `console` **0 erreur** (session entière) ·
 `/rest/v1` **0 4xx/5xx**. Captures `n262r-A1`, `n262r-B1`, `n262r-B2`, `n262r-B3`.
+
+---
+
+## RETEST `P2` — LE BUNDLE `index-43JwmQQ0.js` REND CE QUI PASSAIT
+
+**19.08.2026 ~02:15** — mode `RETEST`, première ligne `OPEN` par priorité
+(`P2` avant les deux `P3`). Aucun code touché : ni lint, ni banc, ni
+déploiement. Aucun objet `P-*` créé, aucun geste d'écriture.
+
+Chunk **`index-43JwmQQ0.js`** (Version ID `1bfbc438-9184-4a18-b8f2-78302f6cf768`)
+lu au `script[src]` **avant le premier geste** et **relu après le dernier** —
+même bundle d'un bout à l'autre du balayage.
+
+La règle posée au n°246 : *un déploiement livre un bundle ENTIER*. Le correctif
+du n°263 ne touchait qu'une fonction pure (`material/logic.js#echtzeitUebersicht`),
+mais le fichier servi a changé pour TOUS les écrans. Cette ligne n'est pas un
+soupçon nommé — c'est une garde de bundle. Les quatre écrans que le tick du
+n°263 n'avait pas rouverts sont donc relus, valeur par valeur.
+
+### ① LOHN — LES DEUX PORTES, ET UN PIÈGE DE MENU
+
+**Porte du module** — `Lohn (automatisch)` ▸ `LOHN-MONAT — AUTOMATISCH`,
+colonnes `MITARBEITER · EINSÄTZE · NETTO H · GRUNDLOHN · ZUSCHLÄGE · BRUTTO € ·
+ABZÜGE · AUSZAHLUNG €` :
+
+| Mitarbeiter | Eins. | Netto h | Grundlohn | Zuschl. | Brutto | Abzüge | Auszahlung |
+|---|---|---|---|---|---|---|---|
+| `T14-MA-B` `2× OHNE SATZ` `🤒 3 KRANK` `🏖 2 URLAUB` | 2 | 15:00 | 0,00 € | – | 0,00 € | – | 0,00 € |
+| `T14-MA-C` `🤒 5 KRANK` | 0 | 0:00 | 0,00 € | – | 0,00 € | – | 0,00 € |
+| `T4-MA-STORNO` | 1 | 4:00 | 88,00 € | – | 88,00 € | −6,98 € | 81,02 € |
+| **Summe** | **3** | **19:00** | **88,00 €** | **–** | **88,00 €** | **−6,98 €** | **81,02 €** |
+
+`MONATSABSCHLUSS — August 2026` = **`16 OFFEN`**, et les six points le redisent
+un par un : `Alle Stunden bestätigt` **4 offen** · `Ist-Zeiten entschieden` ✓ ·
+`Tankbelege eingereicht` ✓ · `Leistungsnachweise vollständig` **6 offen** ·
+`Kosten-Vorschläge entschieden` ✓ · `Lohn ohne schwere Auffälligkeit` **6 offen**
+· `Lohn-Klärungen erledigt` ✓ — soit `4 + 6 + 6 = 16`. Le `PRÜFASSISTENT`
+annonce les mêmes `⚠ 4 SCHWERE PUNKTE OFFEN` (`T14-MA-B` 2, `T4-MA-STORNO` 2)
+pour `88,00 € Brutto gesamt · 19 h`.
+
+**Porte du BRUT** — entrée `Lohn-Monat` de la barre latérale →
+`LOHN-GRUNDLAGE AUGUST 2026 — ALLE MITARBEITER` : **aucune colonne `ABZÜGE`**,
+`Summe 3 · 19:00 · 88,00 € · – · 88,00 €`. Les deux portes du n°241 restent
+distinctes et chacune fidèle à sa portée. Les puces `🏖 2 URLAUB` (n°235) et
+`🤒 KRANK` sont intactes.
+
+**PIÈGE DE MENU — à retenir (famille des homonymes).** L'entrée de barre
+latérale nommée `Lohn-Monat` **n'ouvre pas** la table Lohn-Monat : elle ouvre la
+`LOHN-GRUNDLAGE`. La table du n°241 vit sous `Lohn (automatisch)`, dans un
+onglet portant le **même nom**. S'arrêter au nom du menu aurait fait déclarer
+« la colonne `ABZÜGE` a disparu du bundle neuf » — une fausse régression née
+d'une homonymie, pas d'un défaut. Le nom d'un item de menu ne prouve pas quel
+écran on regarde ; les colonnes, oui.
+
+### ② KRAFTSTOFF — LES QUATRE COMPTES, AU CENTIME
+
+`⛽ Anfragen` : `ANFRAGEN — FREIGABE (0 offen)` · `6,98 € bisher diesen Monat` ·
+`11,39 € hochgerechnet auf den Monat` · `imp-da-ab-1100 teuerstes Fahrzeug ·
+6,98 €`. Les quatre demandes rendent leurs **deux** montants :
+`T14-MA-B ABGELEHNT 5,76 € / —` (motif `P-K54-B`) ·
+`T14-MA-B BELEG ERHALTEN 8,62 € / 7,00 €` (arbitrage `P-K54`) ·
+`T4-MA-STORNO ANGENOMMEN 6,98 € / 6,98 €` ·
+`T4-MA-STORNO ABGELEHNT 6,98 € / —` (`VOR DER ENTSCHEIDUNG ÖFFNEN (0/3)`).
+
+`🧾 Belege & Konten` : le `Belegverlust` du n°248 tient
+(`FREIGEGEBEN — BELEG FEHLT (1)`, `🚫 Belegverlust erfasst · P-N248 …`), et
+l'OCR du n°249 aussi (`Eingabe Mitarbeiter 7,00 € = OCR gelesen 7,00 €`,
+`⚠️ 2 Datei(en) ohne lesbaren Betrag`).
+
+**`MITARBEITER-KONTEN — SALDEN & AUFRECHNUNG (4)`** :
+`daniel-hebinger` **−28,48 €** (`Verlauf (1)`) · `22zxqsj` **−0,59 €**
+(`Verlauf (4)`) · `T14-MA-B` **0,00 €** · `T4-MA-STORNO` **0,00 €**.
+Le refus du n°237 n'a toujours pris aucun centime, et le bouton
+`💶 Vom Lohn abziehen` reste offert sur les deux comptes négatifs.
+
+### ③ PROJEKTE & NACHTRÄGE
+
+`PROJEKTE & NACHTRÄGE (8)`. `P-N260-PROJEKT · 📋 P-N260 · ⚖ 1 NACHTRAG OFFEN ·
+2 Schichten · 15.0 h`. Au détail : `VERLAUF — 2 Schichten · 15.0 h · 0,00 €`
+(`KW 01.03-07.03.27 · 1 · 7.5 · 0,00 €` et `KW 08.03-14.03.27 · 1 · 7.5 ·
+0,00 €`), `NACHTRAG-KANDIDATEN (0) — Nichts über dem Soll`, et
+`NACHTRÄGE (1) · N-001 · ERFASST · Material über Soll · 0,00 € ·
+P-N260-KABEL: 7 Stück geplant, 3 vereinbart · 4 Stück`. La preuve du n°260,
+entière.
+
+### ④ BAUSTELLEN-POSTFACH ▸ `P-TEST17-STORNO · 20.08.26`
+
+Dossier `17.08-23.08.26|2`, sélectionné par le `<select>` `🗂 Baustelle`
+(valeur d'option, pas le texte de page). `OHNE LN: 1 · OHNE RE: 2` :
+
+| Tag | A-Nr. | Status | LN | RE | Datei | Zugeordnet von |
+|---|---|---|---|---|---|---|
+| `Mi 19.08.26` | — | **`Storniert`** | — | — | — | — |
+| `Do 20.08.26` | — | — | **✓** | — | `📎 öffnen` | `T4-MA-STORNO · 17.08.26` |
+
+Volet `📦 MATERIAL 1` = `Mi 19.08.26 · P-TEST17-MATERIAL · 3 · Storniert · —`
+— la preuve du n°259 intacte. Volet `⛽ KRAFTSTOFF & TANKBELEGE` =
+`7,00 € · 54 km STRECKE · 4.3 L VERBRAUCH · 7,00 € KOSTEN · 1 TANKBELEGE`,
+ligne `⛽ T14-MA-B · 7,00 € · Bahnhofstr. 5, 67346 Speyer · 18.08.26`.
+
+**Charnière inter-modules, re-prouvée aux deux bouts sans qu'on la cherche** :
+ce `7,00 €` du dossier est exactement le montant `Freigegeben`/`Beleg` lu à
+l'écran Kraftstoff du **même tick** — amont `kraftstoff` (`8,62 €` proposé,
+`7,00 €` accordé), aval `dateien` (`7,00 €` au dossier du chantier).
+
+`EREIGNISSE 1` = `⚠ Storniert · 19.08.26` · `FOTOS 0` ·
+`RECHNUNG — Noch keine Rechnung zugeordnet`.
+
+### VERDICTS TECHNIQUES
+
+`console` niveau `error` : **0** (1 message en tout sur la session, aucun de
+niveau `error`).
+
+Réseau, mesure finale : **854 requêtes `/rest/v1/app_state`, 854×
+`[GET] => [200]`, ZÉRO `POST` / `PATCH` / `PUT` / `DELETE`**. C'est la preuve
+utile, et pas seulement un compte : les écritures KV de l'app passent toutes par
+`app_state.update()/upsert()` (`supabase.js` l. 86-104), donc **l'absence de
+verbe d'écriture démontre qu'un balayage de relecture n'a rien écrit**. Relevé
+intermédiaire pris au moment de Projekte : `734` requêtes `/rest/v1/`,
+`734× [GET] => [200]`, zéro 4xx/5xx. Contre-mesure indépendante par le Resource
+Timing de la page : 188 entrées vivantes, `responseStatus 200` pour **toutes**
+(le tampon Resource Timing plafonne à 250 et l'app le fait tourner — c'est
+pourquoi il dit 188 là où le journal réseau dit 854 : deux fenêtres, pas deux
+vérités).
+
+**VERDICT : `PASS-JOUE`** — les quatre écrans rendent le sol au centime sur le
+bundle `index-43JwmQQ0.js`. La ligne `P2` de la file est `CLOSED`.
