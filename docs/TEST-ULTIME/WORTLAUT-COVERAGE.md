@@ -277,3 +277,25 @@ fois, par la maison elle-même.
 |---|---|---|---|
 | **l. 12** — « on doit avoir un verlauf dans l application pour savoir **qui a fait quoi** et ce verlauf est accessible pr l administrateur , le geschaffuhrung et le chef d equipe » | `COVERED` **pour la quittance de lecture** — `n°302` : la vue empruntée n'écrit plus « il a lu » à la place de quelqu'un (mesuré à l'écran, badge `15` inchangé, cloche `30`) | `OPEN` **pour les actes métier** : un Antrag déposé depuis la vue empruntée s'écrit encore `akteur:<le salarié>, rolle:"mitarbeiter"` (App l. 8459-8462), une Bestätigung `akteur:<le salarié>, quelle:"app"` (repository l. 129). Gelé par `Q7` — c'est la branche **(b)** qui commanderait la correction |
 | **l. 167** — « le einsatzplanner peut neamoins confirmer a sa place..lui ayant confirmer via whassap pas via l app » | `COVERED` pour ce qu'elle dit : le relais existe, tracé (`quelle:"whatsapp"`, `entschiedenVon`, repository l. 363) | La clause **ne couvre pas** la vue empruntée : autre profil, autre acte, autre origine. Le silence du Wortlaut sur cette vue est **le motif** de `Q7` |
+
+
+## 21.08 — TEST 60 CLOS : les six clauses du scénario ont chacune leur preuve d'écran
+
+Le TEST 60 n'est pas un article du Wortlaut : c'est un **scénario de la
+campagne** (`docs/TEST-ULTIME-COMPLET.md` l. 891-895), lu VERBATIM et cité dans
+son corps. Il sert la clause matérielle du Wortlaut **l. 124** (le matériel
+suivi en temps réel — il ne « rentre » pas quand il change de chantier) et
+**l. 137** (l'inventaire du Lager suivi pièce par pièce).
+
+| clause du TEST 60 | état | preuve d'écran (21.08, `index-DOh7t1Rx.js`) |
+|---|---|---|
+| ① impression des étiquettes | `COVERED` | 25 cartes, un seul doublon `M-MAGNET`, 2 chips qui se nomment |
+| ② scan à la prise | `COVERED` | refus nommé du code ambigu ; code d'unité imprimé → article **et** unité |
+| ③ scan au retour | `COVERED` | 37 → 36+1 → 37, deux lignes au Journal (85) |
+| ④ un QR périmé | `COVERED` | « Artikel nicht gefunden (QR veraltet?) », rien d'ouvert ; contre-épreuve id vivant |
+| ⑤ catégories à QR individuel | `COVERED` | (17)→(13)→(0) `disabled`, `window.open` 0, contre-épreuve (7) |
+| ⑥ remise déposée avec photo | `COVERED` | `depot` : « FOTO DES ABLAGEORTS * » + bouton `disabled` ; `direkt` : ni l'un ni l'autre |
+
+**RESTE `OPEN`, ET CE N'EST PAS UNE CLAUSE DU TEST** : `Q6` — quel profil a le
+droit de voir « Individuelle QR-Codes je Kategorie ». Le Wortlaut ne le dit
+pas ; la fonction, elle, est prouvée sous Administrator. **Sujet gelé.**

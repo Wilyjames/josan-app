@@ -4090,3 +4090,35 @@ pictogramme inchangé.
 **UNEXPECTED_CHANGES** — **aucun.** `app_state` : **578 `GET`, 0 `POST`/`PATCH`/`PUT`/`DELETE`**. Réseau : **191 appels `rest/v1|storage/v1|auth/v1`, 191 × `200`**. Console : **0 `error`, 0 `warning`**. Aucune clé KV n'a changé de version — aucune écriture n'a eu lieu, ni pendant le recensement (six onglets, chunk `CCWaamHi`) ni pendant la re-mesure.
 
 **CONTRE-ÉPREUVE, MÊME BUILD** : retour à la Disposition (`Zurück zur Disposition` — session intacte, jeton **1922** caractères), cloche du profil ouverte : « **Alle als gelesen markieren** » **présent**, comme avant le tick. Le voisin qui passait passe encore.
+
+
+## 21.08 · TEST 60 ③ — SORTIE PUIS RETOUR D'UNE UNITÉ NUMÉROTÉE
+
+**BEFORE** — `SH2 Scheibe · Einheit 1` : `37 im Lager`, `0 draußen`,
+`Bestand gesamt: 37`, `↩ Zurücknehmen` `disabled`, garde « bereits im Lager ».
+Témoins : `P-TEST40-Kegel` `4 im Lager · 6 draußen · gesamt 10` ;
+`JOURNAL (83)` ; `state:material` version **139**.
+
+**ACTION** — ① Ausgabe `P-TEST13-BAU` / `P-TEST13-ABR` / `direkt` /
+`einsatzbereit`, Menge 1 *readOnly* ; ② re-scan du même QR (lecture seule) ;
+③ Rückgabe, formulaire prérempli.
+
+**AFTER** — `37 im Lager` de nouveau ; `JOURNAL (85)` avec `00:01 ➡ Ausgabe`
+et `00:02 ↩ Rückgabe` ; `state:material` version **141**.
+
+**EXPECTED_CHANGES** : stock 37→36→37 ; une pièce dehors puis rentrée ; deux
+lignes de journal ; deux versions de `state:material` ; la garde d'unité qui
+**bascule de sens** entre les deux états.
+
+**UNEXPECTED_CHANGES** : **aucun**. Témoin `P-TEST40-Kegel` inchangé au chiffre
+près ; aucun autre article touché ; console 0/0 ; **986 `rest/v1` toutes
+`[200]`** ; **zéro `POST` / `PUT` / `DELETE`**.
+
+## 21.08 · TEST 60 ⑤ — INTERRUPTEUR EINZEL-QR `ATWS`
+
+**BEFORE** six interrupteurs `false`, groupé **(17)**, 0 chip, 0 garde.
+**ACTION** `🚨 ATWS / Warnsysteme` allumé, puis éteint.
+**AFTER (B)** 4 chips « 0 ETIKETTEN », 4 gardes « 🚫 KEIN BESTAND », groupé
+**(13)**, portée `atws` → **(0) `disabled`**.
+**AFTER (A′)** identique au BEFORE, **revérifié après rechargement complet**.
+**UNEXPECTED_CHANGES** : aucun — aucun autre réglage, aucun stock touché.

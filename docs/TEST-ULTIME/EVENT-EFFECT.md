@@ -896,3 +896,19 @@ lectures. Confirmé au réseau — **307** requêtes `/rest/v1/`, **toutes des
 **Le chemin, après `n°302`** : même clic → `maAnsichtLesequittung(viewAs)` → `quittiert === false` → **aucune écriture** ; la conversation s'affiche entièrement (18 bulles mesurées), le badge reste à 15. Dans la vue propre du salarié, le chemin est **identique à avant** (`quittiert === true`).
 
 **Les deux autres portes du même balayage** : `NotificationBell.oeffne` → `markGelesen` (geste = « ouvrir la notification ») et `MaAnschlaege` → `alsGelesen` (geste = signer). Toutes deux passent désormais par le même drapeau. **Laissée intacte, et motivée** : l'écriture d'anniversaire de `MA` (l. 8491) — elle n'affirme aucun acte du salarié.
+
+
+## 21.08 · TEST 60 ③ — le déclencheur est là **avant** le geste, plus après
+
+| geste écran | commande | écriture | effet lu à l'écran |
+|---|---|---|---|
+| scan QR d'une unité **au Lager** | ouverture du sheet | *aucune* | `↩ Zurücknehmen` **`disabled`** + « 🚫 bereits im Lager » |
+| `✓ Ausgabe verbindlich buchen` | `ausgabe` | `state:material` v139→140 | toast « ✓ Ausgegeben an P-TEST13-BAU · 1 » · carte `36 im Lager · 1 draußen` · Journal +1 |
+| scan du **même** QR, unité **dehors** | ouverture du sheet | *aucune* | `➡ Materialausgabe starten` **`disabled`** + « 🚫 bereits ausgegeben » · **le formulaire ne s'ouvre pas** |
+| `✓ Zurücknehmen` | `rueckgabe` | `state:material` v140→141 | toast « ✓ Zurück ins Lager · 1 » · carte `37 im Lager` · Journal +1 |
+
+**CE QUE CE TABLEAU PROUVE, ET QUI EST LA FORME MÊME DU `n°288`** : la règle
+n'a jamais été fausse — elle était **lue trop tard**, par le magasin, après que
+l'homme ait rempli tout le formulaire. Famille **(iii)**. Le déclencheur est
+désormais **l'ouverture du sheet**, pas le clic final : deux lignes de ce
+tableau sont des refus **sans aucune écriture**.

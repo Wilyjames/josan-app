@@ -2044,3 +2044,27 @@ Ce que le banc garde : la condition **structurelle** qui rendait l'invariant inf
 **Ce que le banc garde** (`n302`, 16 assertions) : la règle et son repli (`undefined`/`null`/`""` = sa propre vue, jamais un silence par accident), le branchement des trois portes, l'**intégrité des actes métier** (Bestätigen/Ablehnen inchangés — la garde ne doit pas déborder sur un droit), et le compteur réel : `30` restent `30` sous des yeux étrangers, `30` deviennent `29` dans sa propre vue.
 
 **Non re-prouvés ce tick, et c'est dit** : `MONEY`, `MATERIAL`, `TIME`, `SINGLE_SOURCE` — motif : **zéro écriture** de tout le tick, aucun euro, aucune heure, aucune pièce n'a bougé. Le prétendre serait de la décoration.
+
+
+## 21.08 · TEST 60 · INVARIANT `MATERIAL` — REFERMÉ À L'UNITÉ PRÈS SUR LE BUILD COURANT
+
+**Énoncé** : `stock0 + entrées − sorties + retours = stock1`.
+
+**Mesuré**, `SH2 Scheibe` unité 1, en trois temps sur `index-DOh7t1Rx.js` :
+**37 im Lager · 0 draußen** → *Ausgabe 1* → **36 im Lager · 1 draußen**
+(`Bestand gesamt: 37` **inchangé**) → *Rückgabe 1* → **37 im Lager**. Le total
+ne bouge jamais ; seule la **répartition** bouge. Deux lignes au
+`JOURNAL — MATERIALBEWEGUNGEN (85)`, horodatées et signées de l'opérateur.
+
+**Et l'invariant vaut aussi pour ce qui N'A PAS bougé** : `P-TEST40-Kegel` lu
+au début et à la fin — **4 im Lager · 6 draußen · gesamt 10**, `🚧 T12-C 6` —
+identique à la fiche du 20.08. Une clôture qui déplace une pièce doit prouver
+que **les autres** n'ont pas bougé.
+
+**`STATUS` (touché, prouvé)** : la même unité ne peut pas être « déjà sortie »
+et « sortable » en même temps — les deux boutons du sheet sont `disabled` en
+**alternance stricte**, jamais tous les deux ouverts, jamais tous les deux
+fermés.
+
+**Non re-prouvés ce tick, et c'est dit** : `MONEY`, `TIME`, `IDENTITY`,
+`SINGLE_SOURCE` — aucun euro, aucune heure, aucune identité n'a été touchée.

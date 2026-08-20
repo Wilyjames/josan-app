@@ -2218,3 +2218,27 @@ onClose / setAnsicht(null) / stopKamera()  —  JAMAIS APPELÉ   ← famille (ii
 **Ce que le tick établit sur la topologie** : `viewAs` était tendu au sommet (l. 1039) et **relu à trois endroits seulement** — deux sections de `MaProfil` (l. 9614/9617) et la sortie du `n°297` (l. 8578). Le sous-arbre `MA` (six onglets, ~60 contrôles armés) ne le recevait nulle part ailleurs : **un drapeau d'identité qui ne descend pas est un drapeau qui ne garde qu'un étage**. C'est la forme structurelle à chercher ailleurs — un contexte d'identité passé par props qui s'arrête au premier composant qui s'en sert.
 
 **Conséquence pour les preuves antérieures :** **aucune** preuve PASS n'est marquée `STALE`. Motif — le changement **retire une écriture** qui n'aurait jamais dû avoir lieu et **n'ajoute, ne modifie ni ne retire aucune valeur, aucun droit, aucun calcul** ; les deux composants de module gardent `quittiert = true` par défaut, donc **tout montage autre que la vue empruntée est bit-à-bit inchangé** (mesuré à l'écran : la cloche de la Disposition rend les trois boutons comme avant). La re-mesure du tick n'a produit **aucune écriture** (`578 GET`, `0` `POST/PATCH/PUT/DELETE`).
+
+
+## 21.08 · TEST 60 — arêtes confirmées à l'écran, et une **règle de fraîcheur** qui manquait
+
+**ARÊTES REJOUÉES** (aucune neuve — elles sont **vérifiées**, ce qui est le
+travail d'une clôture) :
+
+* `etikettenDrucken` → texte `matEinheitCode` → **œil humain** → `scanTreffer`
+  → `scanArtikel` → `MaterialAktionSheet` : la boucle imprimeuse ↔ lecteur,
+  fermée sur le build courant avec `M-DAFD86-002`.
+* `MaterialAktionSheet` → `einheitFehler` → **état des deux boutons** : arête à
+  **deux sens**, prouvée dans les deux (au Lager ↔ dehors).
+* `App.jsx` deep-link → `setMatDeepUnit` → `MaterialVerfolgung` → fiche **sur
+  l'unité** : le maillon du `n°300`, revérifié par la contre-épreuve de ④.
+* `druckAuswahl` → `etikettenAnzahl` → `etikettenFehler` → `window.open` :
+  l'arête que le `n°289` a **coupée au bon endroit** — 0 étiquette, 0 fenêtre.
+
+**RÈGLE DE FRAÎCHEUR ÉCRITE ICI PARCE QU'ELLE A FAILLI COÛTER UNE FAUSSE
+CLÔTURE** : un TEST dont les clauses ont été prouvées **dans des ticks
+différents et sur des chunks différents** n'est PAS clôturable par recopie. Sa
+fraîcheur est celle de sa clause **la plus ancienne**, comparée aux fichiers
+touchés depuis. Ici : ⑤ prouvée sur `index-CC1A6IK4.js`, puis
+`MaterialVerfolgung.jsx` modifié **deux fois**. Le nœud à interroger n'est pas
+« le TEST », c'est **chaque clause × chaque fichier de son chemin**.

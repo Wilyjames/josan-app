@@ -472,3 +472,16 @@ une destruction, pas un nettoyage.
 **Zéro objet `P-N286*` restant en production**, vérifié **après rechargement
 complet** (et non sur l'écran vivant, qui n'aurait rien prouvé du serveur).
 | `P-RETEST-l148-20260820-001` | 3 mouvements Material (2 `ausgabe` + 1 `rueckgabe`) | mouvements QR — **pas** des objets nommés | article `P-TEST40-Kegel` / code `M-DAFD86` · Baustelle `T6-BAU-AUSFALL` (plan KW 33, seul jour Mo 10.08.26) · empfänger `Alain Pierre Nguemnang` (2) et `Azem Alija` (1) · corrélation écrite dans la **Notiz** des trois mouvements, l'application n'ayant pas de champ de corrélation | `4 im Lager · 6 draußen` (10 gesamt) ; `ÜBERFÄLLIG 0` ; `VORSCHLÄGE (0)` | RETEST `P3` l.148 (surface `MaterialVorschlaege` du `n°294`) — et, incidemment, `RESERVE (t)` levée + divergence `Q5`/l.146 rendue observable | **stock rendu dans le même tick** par `✓ Rückgabe-Prozess öffnen · 3` : `4 im Lager · 6 draußen` retrouvé, KPI `1 · 1 · 6 · 0`, `VORSCHLÄGE (0)`. **Les 3 mouvements RESTENT au Journal** : c'est de l'historique, et l'historique ne se supprime pas — les supprimer détruirait une trace réelle pour faire joli | **RESTAURÉ** (stock) · **HISTORIQUE CONSERVÉ** (mouvements) |
+
+
+## 21.08 · TEST 60 — CLÔTURE · objets touchés et **rendus**
+
+| objet | nature | ce qui a été fait | état à la fin |
+|---|---|---|---|
+| `SH2 Scheibe` unité 1 (`M-CHEIBE-001`) | article **réel** du Baustellen-Lager | Ausgabe puis Rückgabe (compensées) | **37 im Lager**, comme avant |
+| `P-TEST13-BAU` / `P-TEST13-ABR` | objets `P-*` **préexistants** | destinataires de la sortie, puis source du retour | inchangés |
+| `P-TEST40-Kegel` | objet `P-*` préexistant | **lu seulement** (témoin) | `4 im Lager · 6 draußen` |
+| réglage `qrEinzelKategorien.atws` | réglage de production | `false → true → false` | **`false`**, revérifié après rechargement |
+
+**Aucun objet `P-*` créé ce tick, donc aucun à nettoyer.** Les deux lignes de
+journal (`00:01`, `00:02`) restent — c'est la trace, elle ne s'efface pas.
