@@ -81,7 +81,7 @@ nommés sont corrigés/re-mesurés, les réserves sont écrites avec leur motif.
 | 57 | **CLOS** (PASS-JOUÉ) ⟵ *ligne écrite le 19.08 depuis le corps l. 15308* | n246 ✔ | la question de lignage du TEST 54 y est TRANCHÉE |
 | 58 | **CLOS** (PASS-JOUÉ) ⟵ *ligne écrite le 19.08 depuis le corps l. 15762* | n248 ✔ | la limite mensuelle et son avertissement : prouvés au banc KETTE, **injouables à l'écran** (le compte a consommé son droit du mois) — condition de sortie écrite |
 | 59 | **CLOS** (PASS-JOUÉ, verdict au corps l. 17269) ⟵ *ligne écrite le 19.08* | n257 ✔ | **4 réserves écrites** : `défectueux` prouvé par le vide *(levée depuis, RETEST P3 n°263)* ; « par Mitarbeiter » à un seul porteur *(levée depuis, n°264)* ; volet Material du Postfach non vu rempli *(levée depuis, n°259)* ; `materialPlanStatus` compte une Übergabe FEHLGESCHLAGEN comme en attente |
-| 60 | **OUVERT le 20.08** ⟵ *corps ÉCRIT à son premier passage réel (l. 21692). Six clauses jouées à l'écran sur `index-B2n9kXbV.js`, profil Administrator.* **`PASS-JOUÉ`** : ③ scan au retour (37 → 36 + 1 dehors → 37, invariant MATERIAL fermé) · ④ QR périmé (« Artikel nicht gefunden (QR veraltet? ) », aucun article voisin ouvert) · ⑥ remise déposée (différentiel `depot`/`direkt` : « FOTO DES ABLAGEORTS \* » exigé, bouton bloqué, puis champ disparu et bouton actif) · et la **porte QR** de ② (`?mat=std-sh2-scheibe&unit=1` → « SH2 Scheibe · Einheit 1 », Ausgabe bookée, toast et stock cités). **RESTE OUVERT** sur ① (deux étiquettes livrées portent le même code `M-MAGNET`), la **porte manuelle** de ② et ⑤ (un bouton d'étiquette ouvre une page vide) : **les trois défauts sont mesurés, `n°287` est corrigé et prouvé au banc deux étages (14/14, rouge-avant 7/14) mais NON DÉPLOYÉ — la suite est rouge sur `Q4`**. **MISE À JOUR 20.08 (tick suivant)** : le sens `rueckgabe` du `n°288`, écrit comme non joué, **A ÉTÉ JOUÉ** — `?mat=8437e1c3-…-2f37c4dafd86&unit=3` sur `P-TEST40-Kegel` (4 im Lager · 6 draußen sur `T12-C`) : bouton **ACTIF**, formulaire entier ouvert (`bereits` : 0 occurrence / 360 car., `.warnrow` : 0), refus `.toast err` « **Diese QR-Einheit ist bereits im Lager** » **au seul clic final**, stock **4 · 6** intact, console `error` 0, réseau 563 `/rest/v1/` **zéro 4xx/5xx**. **`n°288` CORRIGÉ AU DÉPÔT** dans les deux sens + porte Mitarbeiter balayée ; banc **16/16**, **rouge-avant 6/16** (les six sont l'étage ÉCRAN — signature de la famille (iii)) ; suite **8352/8353**. **NON DÉPLOYÉ (`Q4`)**. **MISE À JOUR 20.08 (tick suivant)** : la clause ⑤ — « un bouton promet une étiquette et ouvre une page vide » — reçoit son **chemin GROUPÉ**, qui n'était qu'écrit : `Einzel-QR` sur `ATWS / Warnsysteme`, **quatre** articles à « **0 ETIKETTEN** », bouton relu `disabled: false`, fenêtre `Material-Etiketten · atws` à **0 `.etikett` · 0 `svg` · 0 toast**. Les deux appels du **Fuhrpark** (l. 721, 844) sont **VÉRIFIÉS à l'écran** — 1 étiquette chacun, non touchés. **`n°289` CORRIGÉ AU DÉPÔT** (porte qui juge et nomme, quatre appelants qui relisent son motif) ; banc **trois étages 21/21**, **rouge-avant 21/21** ; suite **8 373/8 374**. **NON DÉPLOYÉ (`Q4`)** | n287 ✔ *(déployé, clos)*, **n288 ✔ DÉPLOYÉ ET RE-MESURÉ À L'ÉCRAN le 20.08 (10:37→10:49, `index-CsxoSj3H.js`)**, n289 ✎ *(déployé 08:40, re-mesure écran encore due)* | **levées** : le sens `rueckgabe` du `n°288` **et** le chemin groupé du `n°289` sont joués. **MISE À JOUR 20.08 (RETEST `P1` l.137 CLOS)** : le `n°288` est **fermé pour de bon** — cinq mesures sur `index-CsxoSj3H.js`, différentiel `im Lager ↔ ausgegeben` joué dans les deux sens, contre-épreuve sans numéro d'unité, **porte du Mitarbeiter balayée à l'écran** (les deux cas nommés, du même texte), **sol rendu** (`4 im Lager · 6 draußen · gesamt 10`), console `error` 0, **350 `/rest/v1/` toutes `[200]`**. Reste au TEST 60 : **`n°289` et `n°286`** à re-mesurer à l'écran. ⚠ **DÉFAUT ADJACENT NÉ DE CETTE RE-MESURE** : `n°293` — une unité rendue **côté Lager** laisse la carte « NOCH BEI MIR » du Mitarbeiter debout (famille (ii), `meinMaterial` ne lit pas l'`einheitNr`) ; ligne `P1` neuve à la `RETEST-QUEUE`. **MISE À JOUR 20.08 (RETEST `P1` l.144 CLOS, corps l. 22981)** : le **`n°293` est corrigé, déployé (`index-DNwK51yk.js`) et re-mesuré à l'écran dans le même tick** — `NOCH BEI MIR (0)`, KPI `0 · 0 · 0 · 0`, badge d'onglet éteint, `MEIN VERLAUF` 19 → 20 avec le retour de 10:45, et l'aperçu du suivi rend ses **six** pièces à Alex Nguefack (avant : `1` + `5`). Aucune écriture, `10 = 4+6` avant comme après. **STATUS et IDENTITY refermés.** Nouveau défaut adjacent : **`n°294`** — `letzterEmpfaenger` ignore les retours, la puce « zuletzt bei » nomme encore l'homme qui a rendu ; ligne `P2` neuve |
+| 60 | **OUVERT le 20.08** ⟵ *corps ÉCRIT à son premier passage réel (l. 21692). Six clauses jouées à l'écran sur `index-B2n9kXbV.js`, profil Administrator.* **`PASS-JOUÉ`** : ③ scan au retour (37 → 36 + 1 dehors → 37, invariant MATERIAL fermé) · ④ QR périmé (« Artikel nicht gefunden (QR veraltet? ) », aucun article voisin ouvert) · ⑥ remise déposée (différentiel `depot`/`direkt` : « FOTO DES ABLAGEORTS \* » exigé, bouton bloqué, puis champ disparu et bouton actif) · et la **porte QR** de ② (`?mat=std-sh2-scheibe&unit=1` → « SH2 Scheibe · Einheit 1 », Ausgabe bookée, toast et stock cités). **RESTE OUVERT** sur ① (deux étiquettes livrées portent le même code `M-MAGNET`), la **porte manuelle** de ② et ⑤ (un bouton d'étiquette ouvre une page vide) : **les trois défauts sont mesurés, `n°287` est corrigé et prouvé au banc deux étages (14/14, rouge-avant 7/14) mais NON DÉPLOYÉ — la suite est rouge sur `Q4`**. **MISE À JOUR 20.08 (tick suivant)** : le sens `rueckgabe` du `n°288`, écrit comme non joué, **A ÉTÉ JOUÉ** — `?mat=8437e1c3-…-2f37c4dafd86&unit=3` sur `P-TEST40-Kegel` (4 im Lager · 6 draußen sur `T12-C`) : bouton **ACTIF**, formulaire entier ouvert (`bereits` : 0 occurrence / 360 car., `.warnrow` : 0), refus `.toast err` « **Diese QR-Einheit ist bereits im Lager** » **au seul clic final**, stock **4 · 6** intact, console `error` 0, réseau 563 `/rest/v1/` **zéro 4xx/5xx**. **`n°288` CORRIGÉ AU DÉPÔT** dans les deux sens + porte Mitarbeiter balayée ; banc **16/16**, **rouge-avant 6/16** (les six sont l'étage ÉCRAN — signature de la famille (iii)) ; suite **8352/8353**. **NON DÉPLOYÉ (`Q4`)**. **MISE À JOUR 20.08 (tick suivant)** : la clause ⑤ — « un bouton promet une étiquette et ouvre une page vide » — reçoit son **chemin GROUPÉ**, qui n'était qu'écrit : `Einzel-QR` sur `ATWS / Warnsysteme`, **quatre** articles à « **0 ETIKETTEN** », bouton relu `disabled: false`, fenêtre `Material-Etiketten · atws` à **0 `.etikett` · 0 `svg` · 0 toast**. Les deux appels du **Fuhrpark** (l. 721, 844) sont **VÉRIFIÉS à l'écran** — 1 étiquette chacun, non touchés. **`n°289` CORRIGÉ AU DÉPÔT** (porte qui juge et nomme, quatre appelants qui relisent son motif) ; banc **trois étages 21/21**, **rouge-avant 21/21** ; suite **8 373/8 374**. **NON DÉPLOYÉ (`Q4`)**. **MISE À JOUR 20.08 17:45 (RETEST `P3` l.138 CLOS)** : la clause ⑤ est **PAYÉE À L’ÉCRAN** — `Box` à Bestand 0 rend son bouton `disabled: true` + « 🚫 KEIN BESTAND — KEINE EINZEL-ETIKETTEN », le groupé ATWS rend **(0)** grisé + « 🚫 KEINE ETIKETTEN FÜR DIESE AUSWAHL », **aucune fenêtre ouverte** (`window.open` compté à **0** sur deux gestes), le titre porte le **libellé** `ATWS / Warnsysteme` et non la clé, la contre-épreuve à **10 étiquettes** tient, et les **cinq** portes de la famille sont jouées une par une. ⚠ **CE QUI RESTE AVANT DE DÉCLARER LE TEST 60 CLOS** — et ce tick ne le déclare PAS : il faut relire clause par clause que ① (`n°287`), ② (`n°288`) et ⑤ (`n°289`) ont chacune leur verdict d’écran DANS CE CORPS, l’index ne suffisant pas (loi §6b). ⚠ **CONSTAT NEUF NÉ DE CETTE RE-MESURE** : le panneau Einzel-QR de cet écran est **invisible sous `Geschäftsführung`** (`admin={drole==="master"}`) alors que l’application dit partout ailleurs `master` **ou** `chefin` — ligne `RESERVE` l.151 + `Q6`, **gelé, aucun code touché** | n287 ✔ *(déployé, clos)*, **n288 ✔ DÉPLOYÉ ET RE-MESURÉ À L'ÉCRAN le 20.08 (10:37→10:49, `index-CsxoSj3H.js`)**, **n289 ✔ DÉPLOYÉ ET RE-MESURÉ À L’ÉCRAN le 20.08 (17:26→17:45, `index-CC1A6IK4.js`)** | **levées** : le sens `rueckgabe` du `n°288` **et** le chemin groupé du `n°289` sont joués. **MISE À JOUR 20.08 (RETEST `P1` l.137 CLOS)** : le `n°288` est **fermé pour de bon** — cinq mesures sur `index-CsxoSj3H.js`, différentiel `im Lager ↔ ausgegeben` joué dans les deux sens, contre-épreuve sans numéro d'unité, **porte du Mitarbeiter balayée à l'écran** (les deux cas nommés, du même texte), **sol rendu** (`4 im Lager · 6 draußen · gesamt 10`), console `error` 0, **350 `/rest/v1/` toutes `[200]`**. Reste au TEST 60 : **`n°289` et `n°286`** à re-mesurer à l'écran. ⚠ **DÉFAUT ADJACENT NÉ DE CETTE RE-MESURE** : `n°293` — une unité rendue **côté Lager** laisse la carte « NOCH BEI MIR » du Mitarbeiter debout (famille (ii), `meinMaterial` ne lit pas l'`einheitNr`) ; ligne `P1` neuve à la `RETEST-QUEUE`. **MISE À JOUR 20.08 (RETEST `P1` l.144 CLOS, corps l. 22981)** : le **`n°293` est corrigé, déployé (`index-DNwK51yk.js`) et re-mesuré à l'écran dans le même tick** — `NOCH BEI MIR (0)`, KPI `0 · 0 · 0 · 0`, badge d'onglet éteint, `MEIN VERLAUF` 19 → 20 avec le retour de 10:45, et l'aperçu du suivi rend ses **six** pièces à Alex Nguefack (avant : `1` + `5`). Aucune écriture, `10 = 4+6` avant comme après. **STATUS et IDENTITY refermés.** Nouveau défaut adjacent : **`n°294`** — `letzterEmpfaenger` ignore les retours, la puce « zuletzt bei » nomme encore l'homme qui a rendu ; ligne `P2` neuve |
 | 61 | **CLOS le 20.08** (PASS-JOUÉ, **7 clauses / 7**) ⟵ *corps l. 22258. Umbuchung `T12-C → T12-A` puis retour, joué à l'écran sur `index-B2n9kXbV.js`, profil Geschäftsführung, corrélation `P-K61-20260820-001`/`-002`.* **① motif obligatoire** : `.toast err` « Beide Baustellen angeben » puis « Der Grund des Transfers ist Pflicht », zéro écriture. **② destinataire planifié ou non** : `optgroup` « Auf der Ziel-Baustelle eingeplant » (1) vs « Andere (Grund Pflicht) » (68) ; le champ « Warum NICHT ein Eingeplanter? (Pflicht) » s'affiche **avant** le geste, et sans lui le refus est nommé — **avec** lui le transfert passe. **③ stock des deux chantiers** : T12-C **6 → 4**, T12-A **0 → 2**, Lager **immobile à 4**, `MENGE DRAUSSEN` **immobile à 6** — le matériel ne rentre pas, il continue (Wortlaut 124). **④ compte du Mitarbeiter** : `NOCH BEI MIR` 2 · T12-A, Verlauf en tête avec le motif. **⑤ confirmation du receveur** aux deux bouts : bloc « ÜBERGABE AM EINSATZORT BESTÄTIGEN (1) » → « Empfang bestätigt — alles angenommen ✓ », et côté Lager `⚠ Nicht angekommen` disparaît + statut **`UNTERWEGS → ZUGEWIESEN`**. **⑥ sa notification** : cloche du MA, « Material übernommen · P-TEST40-Kegel · 2 Stück · T12-A », âge « 5 Min. ». **⑦ le journal** : **56 → 58**, deux écritures `⇄ TRANSFER` au même horodatage. **SOL RENDU** à l'identique (4 im Lager · 6 draußen, KPI 1/1/6/0), console `error` **0**, **4 136** appels `/rest/v1/` **tous `[200]`** | **n290 ✔** *(corrigé `44ed09e2`, déployé le 20.08 à 08:40, **et RE-MESURÉ À L'ÉCRAN le 20.08 sur `index-DNwK51yk.js`** — RETEST `P2` l.139 `CLOSED`, différentiel complet A « seit 07:45 » → B « 08:24 » + « 12:26 » → A′ « 08:24 », corps du verdict en fin de ledger)*| **RÉSERVE (r) LEVÉE** : l'écran du Mitarbeiter EST atteignable par le groupe de nav « Mitarbeiter-Ansicht › » du Master — sans compte et sans déconnexion. Constat adjacent ouvert (`P3`) : le bouton de sortie de cette vue porte `title="Abmelden"` et ne déconnecte pas |
 | 62 | **ENTAMÉ le 20.08, NON CLOS — ET SANS CORPS** ⟵ *ligne écrite le 20.08 au titre du §6b : un TEST dont le terrain a produit un défaut ne peut pas rester rangé sous « non entamés ».* Sa clause ① (« motif obligatoire ») a été **jouée à l'écran** sur `index-B2n9kXbV.js` (vue `Mitarbeiter-Ansicht ›` de `T4-MA-STORNO`) et a produit le **`n°291`** — corrigé, poussé (`7ffb8a53`) et **déployé** (08:40). Le worker a été **tué** avant d'écrire le corps et avant la re-mesure. **MISE À JOUR 20.08 (RETEST `P1` l.141, corps l. 22833) : la dette de re-mesure est PAYÉE** — le `n°291` est rejoué à l'écran sur `index-CsxoSj3H.js`, motif nommé AVANT le geste, zéro fenêtre sans motif, refus avec motif abouti, avis lu chez le Lager. **Cela ne clôt PAS le TEST** : « retour au stock » et « ce que le Lager lit » ont été joués au titre du `n°291`, pas au titre des clauses du TEST 62, qui reste **sans corps**. | n291 ✔ *(déployé **et re-mesuré à l'écran le 20.08**)* | **NON CLOS ET NON SAUTABLE** — reste l'arrêt suivant du curseur en mode TESTS ; son corps s'écrit quand il est joué. Dette de re-mesure : **éteinte** (`RETEST-QUEUE` `P1` l.141 `CLOSED`). |
 | 63..100 | *non entamés* | — | |
@@ -23476,3 +23476,205 @@ du chemin modifié. **Aucune ligne de RETEST-QUEUE n'est ouverte par ce tick.**
 `n286-reseau-tout.txt` (530 requêtes, 530 GET) · et, pour la comparaison
 directe, la capture du tick précédent `n286-avant-LN-250-euros.png` — le même
 écran, le même cas, **`250 €`**.
+
+---
+
+# RETEST · `P3` l.138 — `n°289` : LE BOUTON QUI PROMETTAIT UNE ÉTIQUETTE EST FERMÉ, ET IL DIT POURQUOI · **`PASS-JOUÉ`**
+
+**Tick du 20.08, 17:26 → 17:45. Aucun code touché : ce tick MESURE.** Le
+`n°289` était nommé, corrigé au dépôt, prouvé au banc trois étages (21/21,
+rouge-avant 21/21) et déployé le 20.08 à 08:40. Il lui manquait la seule
+chose qui fait verdict ici : **l'écran**. Ni eslint, ni vitest, ni build, ni
+deploy — la chaîne de validation ne s'arme que sur un changement de code.
+
+## ⓪ LE CHUNK EST RELU SUR LA PAGE, ET LE CORRECTIF EST DANS SON ANCÊTRE
+
+`script[src]` de la page = **`/assets/index-CC1A6IK4.js`** (relu deux fois :
+au boot et après le rechargement final). Le commit du correctif,
+`8ac4617b` — *n289 : quatre articles selectionnes, zero etiquette, et pas un
+mot* — est vérifié **ancêtre de `HEAD`** (`git merge-base --is-ancestor`).
+La preuve ne porte donc pas sur un chunk d'hier.
+
+## ① CE QUE LE PROFIL A EXIGÉ — ET CE QUE ÇA A FAIT SORTIR
+
+Le panneau `◈ Individuelle QR-Codes je Kategorie` **n'existe pas** sous
+`Geschäftsführung` : `App.jsx` l. 6417 monte l'écran avec
+`admin={drole==="master"}`. Il a fallu passer par **🔀 Profil wechseln →
+👑 Administrator** (`sessionStorage.josan_drole` relu : `chefin` → `master`),
+jamais par `Abmelden`. **Constat neuf, mis en file, aucun code touché** :
+voir §⑧.
+
+## ② ÉTAT A — LE SOL, LU AVANT TOUT GESTE
+
+`Material-QR ▸ 📦 Artikel`, onglet `🏗 Baustellen-Lager (17)`. Les **six**
+interrupteurs Einzel-QR relus à `input.checked` : **tous `false`**. Barre
+d'impression : « 🖨 Etiketten drucken **(17)** », `disabled: false`, **0
+chip**. `Box` (`M-STDBOX · Sonstiges`, **0 im Lager**) : bouton
+« 🖨 Einzeletikett » **actif**, **0 chip** — correct, sans Einzel-QR un
+article vaut UNE étiquette d'article.
+
+## ③ SOLL ④ — « BOX » EN EINZEL-QR : LE BOUTON SE FERME ET NOMME SON MOTIF
+
+Geste : l'interrupteur **`📦 Sonstiges`** coché. Relu `on: true`, les cinq
+autres restent `false`. La carte `Box` rend alors, **avant tout clic** :
+
+| | mesuré à l'écran |
+|---|---|
+| chip orange | « EINZEL-QR AKTIV · **0 ETIKETTEN** » |
+| chip rouge | « **🚫 KEIN BESTAND — KEINE EINZEL-ETIKETTEN** » |
+| bouton | « 🖨 Einzeletikett » — **`disabled: true`** |
+
+**C'est exactement le cas du défaut.** Le 20.08 au matin, ce même bouton
+était `disabled: false` et ouvrait une fenêtre `Material-Etiketten · Box`
+contenant **0 élément `.etikett`**, sans un mot. Capture :
+`docs/AUTOPILOT/local/n289-remesure-01-box-bestand0-grise.png`.
+
+**Et le compte du bouton groupé a suivi le même mouvement** : `(17)` →
+**`(29)`**. Il ne compte plus les ARTICLES mais les ÉTIQUETTES —
+14 articles hors Sonstiges + `Box` **0** + `P-TEST40-Kegel` **10** +
+`FINALTEST Funkgerät` **5** = **29**. Le nombre se vérifie à la main.
+
+## ④ SOLL ⑤ — CONTRE-ÉPREUVE : CE QUI EST PROMIS EST CE QUI EST RENDU
+
+Même condition, même écran, article qui a du stock : `P-TEST40-Kegel`
+(`M-DAFD86`, **4 im Lager · 6 draußen**, Bestand gesamt **10**).
+Chip « EINZEL-QR AKTIV · **10 ETIKETTEN** », bouton « 🖨 **10** Etiketten auf
+einmal drucken (Nr. 1–10) » **actif**. Clic → planche ouverte :
+
+> titre `Material-Etiketten · P-TEST40-Kegel` — **10 `.etikett`**,
+> **10 `svg`**, codes **`M-DAFD86-001` … `M-DAFD86-010`** lus un par un.
+
+**Le bouton promettait 10, la planche en rend 10.** C'est la moitié qui
+manquait au défaut : la garde n'est pas un blocage aveugle, elle suit ce que
+la sélection produit vraiment. Capture :
+`n289-remesure-02-planche-kegel-10-etiketten.png`.
+
+⚠ **PIÈGE CONFIRMÉ** : `browser_click` a rendu `TimeoutError` sur ce bouton
+**alors que le clic était passé** — la fenêtre d'impression vole le focus.
+L'état a été vérifié AVANT de recliquer (leçon du tick précédent) : la liste
+des onglets montrait déjà la planche. **Ne jamais recliquer sur un
+`TimeoutError` sans mesurer d'abord.**
+
+## ⑤ SOLL ③ — LE CHEMIN GROUPÉ, CELUI QUI OUVRAIT LA PAGE BLANCHE
+
+`📦 Sonstiges` **décoché** (relu `false`, `Box` reperd ses deux chips et son
+bouton redevient actif : **la garde est inerte hors Einzel-QR**), puis
+`🚨 ATWS / Warnsysteme` **coché**. Sélecteurs relus à `select.value` :
+`kategorie` / **`atws`**. Les quatre articles ATWS sont à **0 im Lager**.
+
+| | mesuré à l'écran |
+|---|---|
+| bouton groupé | « 🖨 Etiketten drucken **(0)** » — **`disabled: true`** |
+| chip de barre | « **🚫 KEINE ETIKETTEN FÜR DIESE AUSWAHL — NICHTS ZU DRUCKEN** » |
+| les 4 cartes ATWS | chacune « EINZEL-QR AKTIV · 0 ETIKETTEN » **+** « 🚫 KEIN BESTAND — KEINE EINZEL-ETIKETTEN », bouton unitaire **grisé** |
+
+Avant le correctif : bouton **`disabled: false`**, **aucun** chip, fenêtre
+`Material-Etiketten · atws` ouverte à **0 `.etikett` · 0 `svg` · 0 toast**.
+Capture : `n289-remesure-03-groupee-atws-grisee.png`.
+
+**« AUCUNE FENÊTRE OUVERTE » EST PROUVÉ, PAS SUPPOSÉ.** `window.open`
+instrumenté (compteur), puis **deux** gestes sur le bouton fermé — `click()`
+natif **et** un `MouseEvent('click')` dispatché : **`fenêtresOuvertes: 0`**,
+et la liste des onglets reste à **1**. L'instrumentation a été **restaurée
+dans le même tick**, vérifiée `native code`.
+
+## ⑥ SOLL ⑥ — LE TITRE DIT LE LIBELLÉ, PLUS LA CLÉ · DIFFÉRENTIEL FERMÉ
+
+**La sélection ATWS ne bouge pas** ; seul l'interrupteur Einzel-QR est
+décoché. Le bouton passe de **`(0)` grisé + chip rouge** à **`(4)` actif,
+0 chip** — la condition retournée par l'application elle-même. Clic →
+
+> titre **`Material-Etiketten · ATWS / Warnsysteme`** — le **LIBELLÉ**.
+> `/· atws/` : **0 occurrence**. **4 `.etikett`, 4 `svg`** :
+> `M-OLLNER` · `M-LNERTD` · `M-ATWSSE` · `M-WSSETD`.
+
+Capture : `n289-remesure-04-planche-atws-titre-libelle.png`.
+
+## ⑦ SOLL ⑦ — LES PORTES DE LA FAMILLE, JOUÉES UNE PAR UNE
+
+La porte `druckeQrEtiketten` a quatre appelants. Tous relus **à l'écran**,
+pas au dépôt :
+
+| porte | geste joué | mesuré |
+|---|---|---|
+| `MaterialVerfolgung` unitaire | `Box` à Bestand 0 | **fermée + motif** (§③) |
+| `MaterialVerfolgung` groupée | catégorie ATWS à 0 | **fermée + motif** (§⑤) |
+| `FuhrparkBereich` l. 721 (*Übergabe-Protokolle*) | `🖨 Fahrzeug-QR` sur **DA-AB 1070** | `Fahrzeug-QR · DA-AB 1070`, **1 `.etikett`, 1 `svg`** |
+| `FuhrparkBereich` l. 844 (*Auto ↔ Mitarbeiter*) | idem, **DA-AB 1070 · 👤 DANIEL HEBINGER** | **1 `.etikett`, 1 `svg`**, texte identique au caractère près |
+
+**Cinquième porte jouée en plus du SOLL** — `MaterialAktionSheet` : le sheet
+de `Box` (« 📦M-STDBOX · Sonstiges · Einheit: Stück · **0 im Lager · 0
+draußen · Bestand gesamt: 0** ») → « 🖨 Etikett drucken » → titre
+`Material-Etiketten`, **1 `.etikett`, 1 `svg`** (« Box | Sonstiges |
+M-STDBOX »). **Correct et important** : cette porte imprime le QR
+d'ARTICLE, pas des unités — à Bestand 0 elle doit rendre UNE étiquette, et
+elle la rend. La garde n'a pas débordé sur un cas légitime.
+
+## ⑧ CE QUE LA RE-MESURE A FAIT SORTIR — **UNE PROMESSE ET UNE PORTE QUI SE CONTREDISENT**
+
+Pour atteindre les interrupteurs il a fallu quitter `Geschäftsführung`. Or
+l'écran de choix de profil écrit, mot pour mot :
+**« 💼 Geschäftsführung — voller Zugriff (wie Master) »**
+(`roles.js` l. 39, `DROLE_DESC.chefin`). Mesuré au dépôt :
+
+- `App.jsx` l. **6223** et l. **6417** montent `MaterialVerfolgung` avec
+  **`admin={drole==="master"}`** — `chefin` **exclu** ;
+- **six** autres sites du MÊME fichier calculent
+  `isAdmin = drole==="master" || drole==="chefin"` (l. 1529, 1593, 7837,
+  8053, 8229, 8291) — c'est la convention de l'application ;
+- l. 1668 (`DiagnoseView`) est master-seul **et a sa base** : `roles.js`
+  l. 103 « Accessible uniquement à l'Administrator », et `diagnose` est
+  **absent** de la liste `chefin` (l. 106). Ce n'est donc PAS un outlier ;
+- `matverfolgung`, lui, **EST** dans la liste `chefin` (l. 106) : la
+  Geschäftsführung atteint l'écran, et n'en voit que la moitié.
+
+Ce que `chefin` perd sur ce seul écran : les `Administrator-Werkzeuge`
+(l. 813), le **Storno** d'une Ausgabe au journal (l. 907), la suppression
+d'une ligne de journal (l. 917), l'`Audit der administrativen Aktionen`
+(l. 920) et les interrupteurs Einzel-QR (l. 951 — **mesuré absent**).
+
+**JE NE TRANCHE PAS.** « La Geschäftsführung peut-elle storno une Ausgabe
+de matériel ? » est une **règle de droits**, donc à Wilfrid. Le Wortlaut
+l. 2433 ne répond pas : il statue sur les **entrées de menu** (« seuls
+`gfcockpit`, `berichte` et `diagnose` restent volontairement réservés ») et
+ne dit rien des sous-portes **à l'intérieur** d'une vue. **Aucun code n'est
+touché** : `Q6` ouverte à `FRAGEN-WILFRID.md`, ligne `P2` neuve à la
+`RETEST-QUEUE`, sujet **gelé**.
+
+## ⑨ SOL RENDU — ET RENDU PAR LE SERVEUR, PAS PAR L'ÉCRAN VIVANT
+
+Leçon du tick précédent appliquée : **rechargement complet de `/`**, seul
+geste qui refait venir la vérité du serveur. Après reload,
+`Material-QR ▸ 📦 Artikel` relu :
+
+- **six interrupteurs `false`** — les deux catégories basculées sont revenues
+  d'elles-mêmes au sol côté serveur ;
+- bouton groupé **`(17)`**, `disabled: false`, **0 chip de barre** ;
+- `Box` : **0 chip**, bouton actif ;
+- `P-TEST40-Kegel` : **4 im Lager · 6 draußen** — identique à l'état A.
+
+**Invariant MATERIAL intact** : aucun mouvement, aucun stock touché.
+**Aucun objet `P-*` créé** — ce tick n'a fait qu'imprimer et lire.
+**Profil restauré** : `sessionStorage.josan_drole` relu **`chefin`**, session
+jamais déconnectée.
+
+## ⑩ SANTÉ
+
+Console niveau **`warning`** après le balayage complet : **0 erreur,
+0 avertissement**. Réseau : **253 `/rest/v1/`, TOUTES `[200]`**, zéro
+4xx/5xx, **zéro écriture**
+(`docs/AUTOPILOT/local/n289-remesure-reseau-restv1.txt`).
+
+⚠ **ET CE ZÉRO ÉCRITURE NE DIT PAS « RIEN N'A ÉTÉ ÉCRIT »** — j'ai bien
+basculé quatre fois des interrupteurs. Le journal réseau ne couvre que
+**depuis le dernier chargement de page**, et le rechargement du §⑨ est venu
+après les écritures. La restauration n'est pas prouvée par ce zéro : elle est
+prouvée par le **reload**, qui a refait descendre les six `false` du serveur.
+
+## ⑪ PORTÉE SUR LES PREUVES EXISTANTES
+
+Aucun code modifié ⇒ **aucun nœud d'`IMPACT-GRAPH` déplacé, aucune preuve
+`STALE` créée**. Les preuves `n°287` et `n°288`, qui traversent les mêmes
+écrans Material, restent **`VALID`** : leur chemin n'a pas bougé, et les deux
+cartes à chip `⚠ Code nicht eindeutig` du `n°287` ont d'ailleurs été relues
+intactes au passage (`FA Magnet` / `Gleismagnet bis 1000 Hz`).
