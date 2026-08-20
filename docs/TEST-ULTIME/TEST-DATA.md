@@ -500,3 +500,18 @@ journal (`00:01`, `00:02`) restent — c'est la trace, elle ne s'efface pas.
 un refus **est** un acte métier abouti. Les 2 pièces restent au Lager, la
 remise reste marquée — inventer un chemin pour « dé-refuser » serait fabriquer
 une règle.
+
+
+### Corrélation `P-N304-20260821-001` — Storno par la Geschäftsführung (21.08)
+
+| objet | nature | état final |
+|---|---|---|
+| Ausgabe `P-TEST40-Kegel · 1 · P-TEST17-STORNO · T4-MA-STORNO` | mouvement créé pour prouver le Storno | **SUPPRIMÉ** par `🗑` (le geste même que le Wortlaut demandait de prouver) |
+| `STORNO-RÜCKBUCHUNG` engendrée par le Storno | mouvement compensatoire | **SUPPRIMÉ** par `🗑` |
+| réglage Einzel-QR `absperrung`… `signalmittel` | paramètre | **RESTAURÉ** : `🚩 Signalmittel` remis à `OFF`, étiquettes revenues à **17** |
+| 6 lignes d'`audit` (`qr_einzel_kategorie` ×2, `ausgabe_gebucht`, `ausgabe_storniert`, `bewegung_geloescht` ×2) | trace | **CONSERVÉES À DESSEIN** — un audit qui s'efface n'est pas un audit ; la boîte `Administrator-Werkzeuge` le promet en toutes lettres |
+
+**RIEN À NETTOYER** : le stock (`6 im Lager · 4 draußen`), le Journal (**86**) et
+le compteur d'étiquettes (**17**) sont revenus à leurs valeurs d'avant, relues à
+l'écran. Les objets réels employés (`P-TEST40-Kegel`, `P-TEST17-STORNO`,
+`T4-MA-STORNO`) sont des objets de campagne déjà en place, non créés ici.

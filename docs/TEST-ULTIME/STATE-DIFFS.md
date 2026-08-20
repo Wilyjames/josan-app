@@ -4217,3 +4217,36 @@ changé ». Ce n'est pas un fait sur un salarié — c'est le visiteur sous son 
 
 **SOL** : aucun à rendre. Aucun objet `P-*` créé, aucune donnée modifiée, aucun
 semis posé. Journal réseau : `docs/AUTOPILOT/local/n303-reseau-visite.txt`.
+
+
+### `n°304` — trois mutations, un sol rendu au chiffre près (21.08, `index-BMvYRbO1.js`)
+
+**BEFORE** (profil GESCHÄFTSFÜHRUNG, Material-QR) :
+`P-TEST40-Kegel` = **6 im Lager · 4 draußen** · `JOURNAL — MATERIALBEWEGUNGEN (86)`
+· `Audit der administrativen Aktionen (98)` · `🖨 Etiketten drucken (17)` ·
+6 interrupteurs Einzel-QR **tous OFF**.
+
+**ACTION 1** — interrupteur `🚩 Signalmittel` OFF→ON.
+**AFTER 1** : étiquettes **17 → 47**, Audit **(98) → (99)**, stock **inchangé**.
+**ACTION 1′** — retour ON→OFF. **AFTER 1′** : étiquettes **47 → 17**.
+
+**ACTION 2** — Ausgabe P-* (`P-TEST40-Kegel · 1 · P-TEST17-STORNO · T4-MA-STORNO`,
+notiz `P-N304-20260821-001`). **AFTER 2** : stock **6·4 → 5·5**, Journal **86 → 87**.
+
+**ACTION 3** — `↩ Storno` avec motif. **AFTER 3** : Journal **87 → 88** (origine
+`STORNIERT` + `STORNO-RÜCKBUCHUNG`), stock **5·5 → 6·4**, Audit **(99) → (102)**.
+
+**ACTION 4** — `🗑` ×2 sur les deux lignes `P-N304`. **AFTER 4** : Journal
+**88 → 87 → 86**, `P-N304` **0 ligne**, stock **6·4**, Audit **(102) → (104)**.
+
+**EXPECTED_CHANGES** : `state:material` six fois (les six actes), les compteurs
+d'écran ci-dessus, l'Audit qui grossit et n'oublie rien.
+**UNEXPECTED_CHANGES** : **aucun sur le matériel**. Le réseau montre en revanche
+**26 `PATCH state:dispoprofiles`** (v.3372→3422) qu'aucun geste n'a demandés —
+c'est le défaut déjà enfilé `P3` l.10, ici **confirmé et aggravé** (6 le 20.08).
+Il ne touche aucun fait de salarié : c'est le visiteur sous son propre nom.
+
+**SOL** : rendu à l'identique — stock, Journal et étiquettes retrouvent leurs
+nombres d'avant ; **aucun objet `P-*` laissé en production**. L'Audit garde les
+six traces, et c'est correct : la boîte le promet en toutes lettres.
+Journal réseau : `docs/AUTOPILOT/local/n304-reseau.txt`.

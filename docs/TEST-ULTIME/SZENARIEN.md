@@ -25934,3 +25934,171 @@ SORTIE DE RÉSERVE : un Einsatz du jour, une FG confirmée, un bulletin déposé
 ------
 Rien à rendre : aucun objet créé, aucune donnée modifiée, aucun semis posé.
 La visite a été une LECTURE — c'est très exactement ce que le tick prouve.
+
+## RETEST `P1` l.8 — « LA GESCHÄFTSFÜHRUNG N'AVAIT PAS LE `VOLLER ZUGRIFF` QUE SON ÉCRAN LUI PROMETTAIT » · **DÉFAUT `n°304`** · `CLOSED`, PASS-JOUÉ — 21.08.2026
+
+CORRÉLATION : `P-N304-20260821-001`
+CHUNK D'AVANT : `index-DIK-kUDf.js` · CHUNK D'APRÈS : `index-BMvYRbO1.js`
+(Version Cloudflare `6ae701d3-e88e-4808-884f-b0340ce0c7c1`, relu au `script[src]`
+AVANT le moindre geste.)
+
+① LA RÈGLE EST DE WILFRID — Wortlaut 161, lu VERBATIM, jamais écrit
+------------------------------------------------------------------
+« LA RÈGLE : la phrase de l'écran devient VRAIE. Sur l'écran Material-QR /
+MaterialVerfolgung, la Geschäftsführung reçoit les mêmes pouvoirs que le
+Master : Administrator-Werkzeuge, Storno d'une Ausgabe, suppression d'une
+ligne de journal, Audit, interrupteurs Einzel-QR. […] LIMITE INCHANGÉE :
+`diagnose` reste réservé à l'Administrator — l.2433 le dit nommément, et
+cette entrée ne le touche pas. »
+Réponse de Wilfrid à Q6, 21.08 : « corrige le 1.2.3 » (le 2 = Q6) = branche (a).
+
+② LE ROUGE-AVANT, MESURÉ À L'ÉCRAN — pas déduit du code
+-------------------------------------------------------
+Profil GESCHÄFTSFÜHRUNG, `Material-QR`, chunk `index-DIK-kUDf.js` :
+  · onglet `📦 Artikel`  — `.mat-qr-settings` **0**, `input[type=checkbox]`
+    **0**, « Individuelle QR-Codes je Kategorie » **0 occurrence** ;
+  · onglet `🕓 Journal`  — `JOURNAL — MATERIALBEWEGUNGEN (86)` et pourtant
+    `.mat-admin-danger` **0**, « Administrator-Werkzeuge » **0**,
+    « Audit der administrativen Aktionen » **0**, `↩ Storno` **0**, `🗑` **0**.
+AU MÊME INSTANT, sous `master` (atteint par 🔀 Profil wechseln, JAMAIS par
+Abmelden) : **1** panneau, **6** cases (🚧 Absperrung · 🚨 ATWS / Warnsysteme ·
+💻 IT & Technik · 🪑 Büromöbel & Ausstattung · 🚩 Signalmittel · 📦 Sonstiges),
+**1** boîte Administrator-Werkzeuge, **28** `↩ Storno`, **86** `🗑`,
+**Audit (98)**. Menu : `System-Health` **présent** sous master, **absent**
+sous chefin — la limite tenait déjà AVANT.
+
+③ LA CAUSE — famille (i), une porte de trop
+-------------------------------------------
+Deux montages de `MaterialVerfolgung` (`App.jsx` l.6230 et l.6424) répondaient
+`admin={drole==="master"}` à une question que SIX autres sites du MÊME fichier —
+ceux que le Wortlaut nomme (l.1533, 1600, 7844, 8060, 8236, 8298) — résolvaient
+déjà par `master || chefin`. Huit sites, une seule question, deux réponses.
+
+④ LE CORRECTIF — UNE SEULE AUTORITÉ, et la divergence devient impossible
+------------------------------------------------------------------------
+`lib/roles.js#istAdmin(drole)`, posée à côté de `maAnsichtSchreibrecht`
+(`n°303`). **Les HUIT sites que le Wortlaut nomme** la lisent désormais ; le
+littéral `drole==="master"||drole==="chefin"` a **0 occurrence** dans le fichier,
+et le banc l'EXIGE — recopier une neuvième fois rendrait la même dérive possible.
+DÉCISION D'IMPLÉMENTATION (ordre #2, convention correcte existante) : le fichier
+nommait déjà le concept (`isAdmin` en trois endroits) ; on le pose une fois au
+lieu de le recopier. MOTIF : le défaut n'était pas une porte fausse, c'était HUIT
+copies d'une même réponse.
+
+CE QUI N'A PAS BOUGÉ, ET C'EST DÉLIBÉRÉ : `view==="diagnose"&&drole==="master"`
+(l.1675) — seul `drole==="master"` restant du fichier, gardé par décision de
+Wilfrid, avec le commentaire qui le dit. Et les autres portes master-seules du
+dépôt (`modules/demo/global.js`, `einsatzsteuerung/saat.js#werksReset`, le
+Verlust du Kraftstoff, `notifications#SIEHT_ALLE_DISPO`) répondent à d'AUTRES
+questions qu'aucun Wortlaut n'a tranchées : **le 161 parle d'un écran**, pas d'un
+niveau global. Balayage de famille fait (104 occurrences de la chaîne `master`
+hors tests, relues une par une), portée bornée à ce que le Wortlaut dit.
+
+⑤ VERDICT ÉCRAN SOUS `chefin` — chunk `index-BMvYRbO1.js`
+------------------------------------------------------------
+| pouvoir (Wortlaut 161) | AVANT | APRÈS | `master` (témoin) |
+|---|---|---|---|
+| interrupteurs Einzel-QR | `.mat-qr-settings` **0**, cases **0** | **1** panneau, **6** cases, **0 désarmée** | 1 / 6 — **inchangé** |
+| Administrator-Werkzeuge | **0** | **1** : « 🔐 Administrator-Werkzeuge · Material-Dashboard zurücksetzen · Jede Löschung wird mit Name, Zeitpunkt, Grund und den gelöschten Daten im Audit dokumentiert. » | 1 — **inchangé** |
+| Storno d'une Ausgabe | `↩ Storno` **0** | **28**, **0 désarmé** | 28 — **inchangé** |
+| suppression d'une ligne | `🗑` **0** | **86**, **0 désarmé** | 86 — **inchangé** |
+| Audit | **0** | **Audit der administrativen Aktionen (98)** | (98) — **inchangé** |
+
+CONTRE-ÉPREUVE ③ : `System-Health` — **0 entrée** de menu sous `chefin`,
+**1** sous `master`. La limite tient APRÈS le correctif.
+
+⑥ LES TROIS ACTES, JOUÉS EN PRODUCTION PAR LA GF — clause ④ prouvée
+--------------------------------------------------------------------
+Aucun n'a été déduit : chacun a été fait à l'écran, et sa trace relue.
+  a. **INTERRUPTEUR EINZEL-QR** (différentiel A→B→A′) : 🚩 Signalmittel
+     `OFF → ON` ; le VRAI consommateur suit — `🖨 Etiketten drucken`
+     **17 → 47** ; Audit **(98) → (99)**, ligne neuve
+     `21.08.2026, 01:43 · wilfried_r@yahoo.fr · qr_einzel_kategorie` ;
+     puis `ON → OFF` et `🖨 Etiketten drucken` **47 → 17**. Sol rendu.
+  b. **STORNO D'UNE AUSGABE**, sur un objet P-* créé pour ça :
+     Ausgabe `P-TEST40-Kegel · 1 · P-TEST17-STORNO · T4-MA-STORNO`, notiz
+     `P-N304-20260821-001` → stock **6 im Lager · 4 draußen → 5 · 5** ;
+     le dialogue NOMME l'article (`P-TEST40-Kegel · 1 · P-TEST17-STORNO`) et
+     `Stornieren` est **DÉSARMÉ tant que le `Grund *` est vide** — la règle
+     « un refus dit pourquoi » vaut aussi pour la GF ; après motif, armé, joué :
+     Journal **87 → 88** (la Buchung d'origine RESTE, marquée **STORNIERT**, une
+     **STORNO-RÜCKBUCHUNG** la compense), stock **rendu 6 · 4**, Audit **(99) →
+     (102)**, ligne
+     `21.08.2026, 01:46 · wilfried_r@yahoo.fr · ausgabe_storniert · P-N304 …`.
+  c. **SUPPRESSION D'UNE LIGNE DE JOURNAL**, ×2, qui sert AUSSI de nettoyage :
+     dialogue « Diese Verlaufszeile wirklich löschen? », `OK, löschen`
+     **DÉSARMÉ** sans motif ; joué deux fois → Journal **88 → 87 → 86**
+     (le compte EXACT d'avant), `P-N304` **0 ligne restante**, Audit **(102) →
+     (104)** avec les deux `bewegung_geloescht` signées du même nom.
+
+**CHAQUE acte porte le nom de la GF** — `wilfried_r@yahoo.fr`, l'identité de
+SON accès Dispo (`roles.js#dispoName`), jamais « Administrator », jamais
+« Master ». C'est exactement ce que le Wortlaut 162 ② préserve.
+
+⑦ LA PREUVE CHIFFRÉE
+---------------------
+**2 122 appels** `/rest/v1/` + `/auth/v1/`, **TOUS [200]**, **ZÉRO 4xx/5xx**.
+Console : **0 erreur, 0 avertissement**. **40 écritures** en tout, toutes lues :
+  · **6 `PATCH state:material`** (v.142→147) = EXACTEMENT les six actes
+    (2 interrupteurs + 1 Ausgabe + 1 Storno + 2 suppressions). Pas une de plus.
+  · 6 `PATCH state:notifv2`, 2 `PATCH state:eventlog`/`eventlog_archiv`
+    (le `logEreignis` du Storno) — conséquences attendues.
+  · **26 `PATCH state:dispoprofiles`** (v.3372→3422) = **le défaut déjà enfilé
+    `P3` l.10**, confirmé et AGGRAVÉ en volume (6 relevés le 20.08, 26 ici).
+    Aucun code touché sur ce sujet ce tick. Ce n'est pas un fait sur un salarié.
+Journal réseau : `docs/AUTOPILOT/local/n304-reseau.txt`.
+
+⑧ BANC `n304` — TROIS ÉTAGES, ROUGE-AVANT MESURÉ
+--------------------------------------------------
+`src/lib/__tests__/n304-die-geschaeftsfuehrung-hatte-keinen-vollen-zugriff.test.js`
+**21/21 vert**. **ROUGE-AVANT MESURÉ 11/21** en restaurant les deux fichiers à
+HEAD (copie de sauvegarde, `git checkout --`, mesure, restauration) : rouges =
+les 5 UNIT, les 4 SOURCE qui jugent le branchement, et les 2 AMONT du KETTE.
+Restent verts à HEAD ⑩ et ⑪ — ils décrivent ce qui NE doit PAS changer.
+  · UNIT (5) : master oui · chefin oui, avec `DROLE_DESC.chefin` cité comme
+    SOLL · « wie Master » = IDENTIQUE (anti-divergence) · **aucun** des 12 autres
+    profils de `DISPO_ALLOW` · vide/casse/objet = non.
+  · SOURCE (6) : 2 montages sur l'autorité · 0 `admin={drole==="master"}` ·
+    0 littéral recopié et ≥8 lectures de l'autorité · import réel · la limite
+    `diagnose` (1 porte propre, 0 appel à `istAdmin`, absente de
+    `DISPO_ALLOW.chefin`) · les CINQ pouvoirs pendus au MÊME drapeau.
+  · KETTE (9), VRAIS voisins, DEUX sens : AMONT `roles.js` (DISPO_ALLOW +
+    dispoName) → l'écran, avec la contre-épreuve « voir l'écran ne donne pas les
+    outils » sur teamleiter/einsatzleiter/material ; AVAL `material/repository`
+    (le VRAI magasin, seul le KV simulé) → `material/logic`
+    (`echtzeitUebersicht`, `artikelStand`, `etikettenAnzahl`) : le Storno rend
+    la menge (6→10 au Lager), l'acte est signé, la suppression est signée,
+    l'interrupteur change le compteur d'étiquettes (1→6), le Storno est
+    IDEMPOTENT (rejeu = 1 seule trace, stock rendu UNE fois), et le motif reste
+    obligatoire.
+
+VALIDATION : `eslint` **0** sur les 3 fichiers · suite complète
+**8 611 / 8 611** (560 fichiers) — **aucun banc existant retourné**, ce qui est
+le signe attendu : les huit sites lisent la même décision qu'avant.
+`build EXIT=0` · `deploy EXIT=0`.
+
+⑨ INVARIANTS
+-------------
+**MATERIAL** — tenu à l'unité près et prouvé aux DEUX bouts : `P-TEST40-Kegel`
+**6 im Lager · 4 draußen** avant → 5·5 → 6·4 (Storno) → 6·4 (nettoyage). Journal
+**86 → 86**. `🖨 Etiketten drucken` **17 → 17**.
+**IDENTITY** — re-prouvé : les SIX écritures portent le nom de celle qui a agi.
+**STATUS** — une Buchung stornée reste visible, marquée `STORNIERT`, compensée.
+Non re-prouvés, et c'est dit : **MONEY, TIME, SINGLE_SOURCE**.
+
+⑩ SOL — aucun objet P-* laissé en production
+----------------------------------------------
+Les deux lignes `P-N304-20260821-001` ont été retirées par le geste même que
+le Wortlaut demandait de prouver. L'Audit garde leurs six traces — c'est CORRECT :
+la boîte le promet en toutes lettres (« Jede Löschung wird … im Audit
+dokumentiert »), et un audit qui s'efface ne serait pas un audit.
+RESERVE : **aucune**. Les cinq pouvoirs se sont rendus et ont été exercés.
+
+⑪ INSTRUMENTATION
+------------------
+Aucune. Aucun `addInitScript`, aucun observateur, aucune variable sur `window`,
+aucun `import('/src/…')` (piège de la 2ᵉ instance). Les seuls attributs posés
+(`data-n304*`) servaient à viser un bouton et disparaissent au prochain rendu.
+Les artefacts de l'outil ont été déplacés dans `docs/AUTOPILOT/local/` ; racine
+revérifiée propre. Fichiers de Wilfrid (`.claude/launch.json`, `package*.json`,
+`capacitor.config.json`, `Stellungnahme-…docx`) : **intacts, jamais commités**.

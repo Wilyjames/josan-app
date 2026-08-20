@@ -2133,3 +2133,15 @@ drapeau ne divergent jamais.* Le banc `n303` ⑦ vérifie que
 `maAnsichtSchreibrecht(v).darfSchreiben === maAnsichtLesequittung(v).quittiert`
 pour toute valeur de `v`. Le jour où quelqu'un assouplira l'une des deux, le
 banc le dira — c'est le garde-fou qui empêche la règle de se dédoubler.
+
+
+### `n°304` (21.08) — MATERIAL prouvé par un aller-retour complet, sous la main de la GF
+
+| id | invariant | formule / question | unités qui le prouvent | dernière preuve | état |
+|---|---|---|---|---|---|
+| MATERIAL | `stock0 + entrées − sorties + retours = stock1` | l'aller-retour le plus long qu'un écran permette : **Ausgabe → Storno → suppression des deux lignes** rend-il EXACTEMENT le sol ? | `n304` (banc ⑮⑲) + écran | **écran** : `P-TEST40-Kegel` **6 im Lager · 4 draußen** → 5·5 (Ausgabe) → **6·4** (Storno) → **6·4** (nettoyage) ; `JOURNAL — MATERIALBEWEGUNGEN` **86 → 87 → 88 → 87 → 86** ; `🖨 Etiketten drucken` **17 → 47 → 17**. **banc** : Lager 6 → 10 après Storno, et le REJEU du Storno ne rend pas la menge deux fois (idempotence). | **PROUVÉ** |
+| IDENTITY | un fait sur quelqu'un ne naît que de lui — et un acte porte le nom de qui l'a fait | les six écritures de ce tick nomment-elles leur auteur ? | `n304` (banc ⑯⑰⑱, KETTE `dispoName` → `repository`) + écran | **écran** : Audit **(98) → (104)**, SIX lignes, toutes `wilfried_r@yahoo.fr` — jamais « Administrator », jamais « Master », jamais un rôle. `roles.js#dispoName` est l'unique source du nom tendu au magasin. | **PROUVÉ** |
+| STATUS | le même objet ne peut pas être actif ici et annulé là sans transition tracée | une Ausgabe stornée disparaît-elle, ou reste-t-elle avec son statut ? | `n304` + écran | **écran** : la Buchung d'origine RESTE au Journal, marquée **STORNIERT**, et une **STORNO-RÜCKBUCHUNG** distincte porte la compensation — deux lignes, une transition lisible. | **PROUVÉ** |
+
+NON RE-PROUVÉS CE TICK, et c'est dit : **MONEY**, **TIME**, **SINGLE_SOURCE** au sens des
+montants — ce tick n'a touché ni euro ni heure.

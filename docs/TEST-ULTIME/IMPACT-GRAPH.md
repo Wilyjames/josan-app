@@ -2338,3 +2338,25 @@ restent `VALID`.
 **NŒUD VOISIN NOMMÉ, PAS TOUCHÉ** : `Dispo` → `state:dispoprofiles`. Il écrit
 au montage de la Disposition, sous le nom du visiteur. Sa répétition (6 `PATCH`
 identiques mesurés) est un constat enfilé `P3`, hors de cette arête.
+
+
+### `n°304` — le nœud `roles#istAdmin` et ses arêtes (21.08)
+
+| noeud | relation | noeud | ce que l'arete etablit |
+|---|---|---|---|
+| `lib/roles.js#istAdmin` | EST LU PAR | `legacy/App.jsx` l.6230 (`MatVerfolgungStandalone`) | la prop `admin` de la vue dédiée Material-QR ; mesuré à l'écran, entrée de menu `Material-QR` |
+| `lib/roles.js#istAdmin` | EST LU PAR | `legacy/App.jsx` l.6424 (`MaterialView`, onglet `verfolgung`) | le second montage, via l'écran `Material` ; même prop, même décision |
+| `lib/roles.js#istAdmin` | EST LU PAR | `legacy/App.jsx` l.1533 · 1600 · 7844 · 8060 · 8236 · 8298 | les six sites que le Wortlaut 161 nomme ; ils lisaient le littéral, ils lisent l'autorité — **la divergence n'a plus d'endroit où naître** |
+| `legacy/App.jsx` (prop `admin`) | COMMANDE | `MaterialVerfolgung.jsx` — 5 pouvoirs | `Administrator-Werkzeuge` (l.821) · `↩ Storno` (l.915) · `🗑` (l.925) · `Audit` (l.928) · `.mat-qr-settings` (l.959) : **un seul drapeau, cinq pouvoirs** (banc ⑪) |
+| `MaterialVerfolgung.jsx` | APPELLE | `material/repository.js#ausgabeStornieren` | avec `wer` = `roles.js#dispoName(account.email, dispoProfiles)` — la signature vient de l'annuaire Dispo, pas du rôle |
+| `MaterialVerfolgung.jsx` | APPELLE | `material/repository.js#bewegungLoeschen` · `#qrEinzelKategorieSetzen` | mêmes `wer`, mêmes traces d'audit |
+| `material/repository.js#ausgabeStornieren` | ÉCRIT | `state:material` (`bewegungen` + `audit`) puis `lib/verlauf.js#logEreignis` | mesuré au réseau : `PATCH state:material` v.145 + `PATCH state:eventlog`/`eventlog_archiv` |
+| `state:material` | EST LU PAR | `material/logic.js#echtzeitUebersicht` · `#artikelStand` · `#etikettenAnzahl` | les trois lecteurs dont j'ai relu les nombres à l'écran (tableau Echtzeit, carte `6 im Lager · 4 draußen`, `🖨 Etiketten drucken (17)`) |
+| `lib/roles.js#DISPO_ALLOW` | BORNE | l'accès à l'écran, PAS les pouvoirs dedans | `chefin` a `matverfolgung` (elle entre) et n'a pas `diagnose` (elle n'entre pas) ; `teamleiter`/`einsatzleiter`/`material` entrent SANS les outils — arête prouvée au banc ⑬ |
+| `legacy/App.jsx` l.1675 (`DiagnoseView`) | NE LIT PAS | `lib/roles.js#istAdmin` | **arête volontairement absente**, par décision de Wilfrid (Wortlaut 161, LIMITE INCHANGÉE) ; le banc ⑩ interdit qu'elle apparaisse |
+
+**NŒUDS NOMMÉS, NON TOUCHÉS** — d'autres portes réservées au Master existent
+(`modules/demo/global.js`, `einsatzsteuerung/saat.js#werksReset`, le Verlust du
+Kraftstoff, `notifications#SIEHT_ALLE_DISPO`). Elles répondent à d'AUTRES
+questions, qu'aucun Wortlaut n'a tranchées : aucune arête vers `istAdmin`, et ce
+n'est pas un oubli — c'est la portée du 161, qui parle d'UN écran.

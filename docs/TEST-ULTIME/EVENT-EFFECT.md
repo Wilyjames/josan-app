@@ -959,3 +959,18 @@ nommé trois ; en voici trois de plus, mesurées au code et fermées ce jour.
 qui écrit est suspect par construction — il se déclenche au REGARD. Les cinq
 ci-dessus n'avaient aucun clic derrière eux. Quand une vue peut être ouverte
 par quelqu'un d'autre que son sujet, « monter » n'est pas « agir ».
+
+
+### `n°304` — les trois actes de la Geschäftsführung, du clic à l'écran aval (21.08)
+
+| événement métier | geste écran | commande/handler | écriture | trigger/event | consommateur(s) | écran aval | preuve | état |
+|---|---|---|---|---|---|---|---|---|
+| une catégorie reçoit un QR par pièce | case `🚩 Signalmittel` dans `◈ Individuelle QR-Codes je Kategorie` | `qrEinzelKategorieSetzen(k, checked, wer)` | `state:material.qrEinzelKategorien` + ligne `audit` | aucun (réglage) | `material/logic.js#etikettenAnzahl`, `#qrEinheiten` | `🖨 Etiketten drucken (n)` | **joué** : 17 → **47** → 17 ; Audit `01:43 · wilfried_r@yahoo.fr · qr_einzel_kategorie` | **PROUVÉ** |
+| une Ausgabe est annulée, la menge revient | `↩ Storno` sur une ligne du Journal → dialogue `Grund des Stornos?` (motif OBLIGATOIRE) | `ausgabeStornieren(id, wer, grund)` | `bewegungen` (origine marquée `storniert` + mouvement compensatoire) + `audit` + `logEreignis` | `logEreignis` → `state:eventlog`/`eventlog_archiv` | `echtzeitUebersicht`, `artikelStand`, la carte de l'article | Journal (2 lignes) + carte `6 im Lager · 4 draußen` | **joué** sur objet P-* : 87→88, stock rendu, Audit `01:46 · … · ausgabe_storniert` | **PROUVÉ** |
+| une ligne de Verlauf est retirée | `🗑` sur une ligne du Journal → dialogue `Diese Verlaufszeile wirklich löschen?` (motif OBLIGATOIRE) | `bewegungLoeschen(id, wer, grund)` | `bewegungen` (ligne retirée) + `audit` (avec les DONNÉES supprimées) | aucun | `echtzeitUebersicht`, `artikelStand` | Journal + carte de l'article | **joué ×2** : 88→87→86, `P-N304` 0 ligne restante, Audit (102)→(104) | **PROUVÉ** |
+
+**CE QUE CE TICK CONFIRME SUR LE DÉCLENCHEUR** : les cinq pouvoirs n'étaient pas
+absents du code — ils étaient **inatteignables** pour un profil que la règle
+autorise. Une fonction correcte que rien n'appelle au moment métier requis reste
+défectueuse ; ici la variante est plus discrète encore — la fonction était
+appelable, mais l'écran refusait de la rendre à celle qui y avait droit.
