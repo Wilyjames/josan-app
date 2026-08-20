@@ -1929,8 +1929,9 @@ dans l'histoire.
 |---|---|---|
 | `scripts/githooks/pre-commit` | tout auteur qui commit dans un clone **armé** — agent comme éditeur de texte | `--no-verify` reste ouvert : **un garde, pas une serrure**. Wilfrid reste maître de son document |
 | `core.hooksPath` | ce clone-ci (**armé et vérifié** : `git rev-parse --git-path hooks/pre-commit` → `scripts/githooks/pre-commit`) | réglage **local au clone** : dans un clone neuf le garde est **inerte** tant qu'on ne l'arme pas |
-| `run-marathon.ps1` (bloc registre) | ré-arme à chaque tick + journalise | **écrit, pas encore observé** → `RETEST-QUEUE` `P2` l.153 |
-| banc `n298` ⑪ | fait **rougir la suite** si `core.hooksPath` est désarmé | c'est le filet du filet : il voit le désarmage, pas le doublon |
+| ~~`run-marathon.ps1` (bloc registre)~~ | **RETIRÉ le 20.08** (`RETEST` `P2` l.153) | le superviseur **ne relit jamais son fichier tant qu'il vit** : bloc écrit à 19:07:18, processus démarré à 02:50:25 → **inobservable par tout worker**. Un garde que personne ne peut éprouver n'est pas un garde. Ce qui est PERDU et assumé : plus de ré-armage automatique |
+| banc `n298` ⑪ | fait **rougir la suite** si `core.hooksPath` est désarmé | c'est le filet du filet : il voit le désarmage, pas le doublon ; son message porte la commande qui arme |
+| banc `n298` ⑫ | **mesure le prix** de l'absence d'armage : même doublon, même crochet livré, clone **non armé** → `git commit` **passe** (`status 0`) | ne protège rien : il **chiffre** ce que ⑪ garde, pour que la limite ne redevienne jamais une supposition |
 | `szenario.28` § 1.4 | second filet, **même implémentation** (plus de regex recopiée) | ne sort qu'au bout de la suite — c'est le retard que ce défaut corrige |
 
 **PREUVE** : `SZENARIEN.md` l. 23900 · différentiel sur le VRAI document via un

@@ -658,9 +658,9 @@ devient `STALE`**.
 | commit | *(commit de ce tick — `n298 : le registre du Wortlaut se verifie a l instant ou il s ecrit`)* |
 | build production chargé | **AUCUN — rien n'a été déployé.** Chunk inchangé : `index-CmRK5kEf.js` (Version `62117c06-d944-4729-80de-5f7a761e0d84`). Aucun fichier livrable touché |
 | profils / écrans pivots | **sans objet — ce défaut n'a pas d'écran.** Session de campagne inchangée pendant tout le tick (`chefin`, jeton **1921**, `Zahlen-Cockpit`) |
-| modules / nœuds traversés | `scripts/wortlaut-registre.mjs#pruefeRegister` · `#formatiereBefund` · `#REGISTRE_AB` · `#main` (CLI) · `scripts/githooks/pre-commit` · `core.hooksPath` (résolu par git) · `src/__tests__/szenario.28-rezeptur.test.js#1.4` · `scripts/marathon/run-marathon.ps1` (bloc « Porte du registre du Wortlaut ») |
+| modules / nœuds traversés | `scripts/wortlaut-registre.mjs#pruefeRegister` · `#formatiereBefund` · `#REGISTRE_AB` · `#main` (CLI) · `scripts/githooks/pre-commit` · `core.hooksPath` (résolu par git) · `src/__tests__/szenario.28-rezeptur.test.js#1.4` · ~~`scripts/marathon/run-marathon.ps1` (bloc « Porte du registre du Wortlaut »)~~ **— nœud RETIRÉ le 20.08, jamais traversé par personne (voir la correction en bas de fiche)** |
 | faits d'autorité utilisés | registre du Wortlaut : **140 numéros ≥ 10, aucun doublon, le plus haut = 159**, trous voulus 13/15/145-151 · le doublon historique **`(155)`** aux lignes **696 et 3499** · `git rev-parse --git-path hooks/pre-commit` → **`scripts/githooks/pre-commit`** |
-| empreintes | Wortlaut **`0b02c0470ead2ef4bfe33f958b5168cddb7f8722`** — **identique avant et après la preuve** (jamais ouvert en écriture) · `run-marathon.ps1` : accolades **208/208**, parenthèses **313/313** (HEAD : 203/203, 305/305) |
+| empreintes | Wortlaut **`0b02c0470ead2ef4bfe33f958b5168cddb7f8722`** — **identique avant et après la preuve** (jamais ouvert en écriture) · ~~`run-marathon.ps1` : accolades **208/208**, parenthèses **313/313**~~ → **empreinte revenue à `5cfe08321b77ebe4624ed68580faa558b3f04780`** le 20.08, identique à `24ac32c8` : la version réellement chargée par le superviseur `pid=26096` |
 | preuve | `SZENARIEN.md` l. 23900 · `docs/AUTOPILOT/local/n298-preuve-depot-reel.txt` · `n298-banc.txt` · `n298-rouge-A/B/C.txt` · `n298-suite.txt` · `n298-cli-reel.txt` |
 | banc | `src/__tests__/n298-registre-ausloeser.test.js` — **14/14**, deux étages (UNIT 5 + KETTE 9) ; **rouge-avant 9/14** en union de trois états ; suite complète **8 513/8 513** ; `eslint` **0** |
 
@@ -675,6 +675,20 @@ du crochet par le superviseur n'est pas encore **observé** : le mur des
 permissions interdit au worker d'exécuter `powershell.exe` hors
 `migration-supabase.ps1`, donc la ligne `Registre Wortlaut : OK` du
 `SUPERVISOR.log` se lit au **prochain boot**).
+
+🔻 **CORRECTION DU 20.08 (`RETEST` `P2` l.153, CLOSE)** — la ligne a été lue :
+**absente du journal, sur 32 ticks**. Et la cause n'était aucune des deux que
+la ligne prévoyait : le superviseur `pid=26096` a démarré à **02:50:25**, le
+bloc a été écrit à **19:07:18**, et **PowerShell ne relit jamais son fichier
+tant que le processus vit** — le bloc était **inobservable par construction**,
+par tout worker, indéfiniment. **Il a été RETIRÉ** ; `run-marathon.ps1` est
+revenu **à l'octet près** (`5cfe0832…`) à la version que ce processus exécute
+depuis 32 ticks — le seul texte dont un vrai PowerShell ait prouvé qu'il
+l'accepte. **Cette ligne de registre reste valable** : le garde prouvé
+(crochet + `core.hooksPath` + recette § 1.4) n'a pas bougé d'un octet ; seul
+un accessoire jamais éprouvé a disparu. Le banc ⑫, qui affirmait le
+superviseur, mesure désormais **le prix de l'absence d'armage** (clone neuf →
+le doublon **passe**, `status 0`) — 14/14, rouge-avant mesuré.
 
 ⚠ **CE QUE CETTE LIGNE DE REGISTRE NE PROUVE PAS** : que le garde soit armé
 dans un clone NEUF. `core.hooksPath` est un réglage **local au clone** ; là où

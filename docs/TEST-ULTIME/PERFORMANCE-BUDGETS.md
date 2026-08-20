@@ -51,3 +51,23 @@ nombre de fichiers. **Ce qui est mesuré et vaut promesse : `timed out = 0`.**
 Ce qui reste à surveiller, et qui est écrit ici pour ne pas se raconter
 d'histoire : si une expiration revient, on lit la **durée de chaque rouge**
 avant tout autre geste (leçon du `n°271`).
+
+---
+
+## Suite complète — relevé du 20.08 (tick `RETEST` `P2` l.153)
+
+| mesure | valeur |
+|---|---|
+| `Test Files` / `Tests` | **554 / 554** · **8 513 / 8 513** verts |
+| `Duration` | **122,58 s** |
+| `transform` | 58,49 s |
+| `import` cumulé | **249,53 s** |
+| `timed out` | **0** |
+
+**LECTURE.** Volume en hausse (554 fichiers contre 549 au relevé précédent),
+`Duration` quasi stable (**+2,38 s**), `import` cumulé **en baisse**
+(300,50 → 249,53 s) alors que la suite a grossi : la variation d'un tick à
+l'autre suit la machine, pas le dépôt — exactement ce que la clôture de la
+ligne `P3` l.106 avait établi en retirant le seuil des 200 s. **Le seul
+verdict, tenu : `timed out = 0`.** `transform` monte à 58,49 s (contre 30,49),
+sans expiration ni rouge : relevé, sans verdict.

@@ -2038,9 +2038,8 @@ docs/ANFORDERUNGEN-WORTLAUT.md  --ecrit par-->  session en conversation directe 
                                                               l'histoire du depot
 
 szenario.28-rezeptur#1.4  --importe-->  pruefeRegister      [SECOND FILET, meme regle]
-run-marathon.ps1 (bloc registre) --git config--> core.hooksPath   [RE-ARMAGE, chaque tick]
-run-marathon.ps1 (bloc registre) --& node--> main --> SUPERVISOR.log « Registre Wortlaut : … »
 n298 ⑪ (banc) --lit--> core.hooksPath        [le desarmage rougit la suite]
+n298 ⑫ (banc) --mesure--> depot NON arme --> le doublon PASSE   [le prix de l'armage]
 n298 ⑭ (banc) --scanne--> scripts/ + src/__tests__/   [interdit une 2e copie de la regle]
 ```
 
@@ -2052,11 +2051,22 @@ recette, un bloc ajouté au superviseur. Aucun nœud applicatif existant n'a
 bougé, aucun chunk n'a été reconstruit, **rien n'a été déployé** — donc
 **aucune ligne du `PASS-REGISTRY` ne devient `STALE`**.
 
-### Arête connue mais NON encore observée
+### Arête RETIRÉE le 20.08 — `run-marathon.ps1 → core.hooksPath`
 
-`run-marathon.ps1 → core.hooksPath` et `run-marathon.ps1 → SUPERVISOR.log`
-sont **écrites, pas encore vues tourner** : le worker n'a pas le droit
-d'exécuter `powershell.exe` hors `migration-supabase.ps1`. La lecture est
-posée en `RETEST-QUEUE` `P2` l.153, au prochain boot. Le crochet et le banc
-tiennent **sans** cette arête ; c'est elle qui rendrait le ré-armage
-automatique, pas le garde.
+Les deux arêtes `run-marathon.ps1 → core.hooksPath` et
+`run-marathon.ps1 → SUPERVISOR.log` **n'existent plus** : le bloc a été retiré
+du superviseur au tick suivant (`RETEST-QUEUE` `P2` l.153, CLOS).
+
+**LA MESURE QUI A TRANCHÉ** : le superviseur `pid=26096` a démarré le 20.08 à
+**02:50:25** ; le bloc a été écrit à **19:07:18**. Un processus PowerShell ne
+relit **jamais** son fichier tant qu'il vit — donc **aucun worker ne pouvait
+observer cette arête**, ni ce jour-là ni les suivants. Le journal le confirme
+sur **32 ticks** : `Migrations : A_JOUR` est suivi ~100 ms plus tard de
+`Worker N : lancement`, sans la ligne qui aurait dû s'intercaler.
+
+Une arête que personne ne peut éprouver n'est pas une arête : elle a été
+**supprimée**, et le fichier ramené **à l'octet près** (`5cfe0832…`) à la
+version que ce processus exécute réellement depuis 32 ticks.
+
+Ce qui reste, et qui est PROUVÉ : `core.hooksPath` armé dans ce dépôt (⑪) et
+le **prix** de son absence, mesuré par différentiel dans un clone neuf (⑫).

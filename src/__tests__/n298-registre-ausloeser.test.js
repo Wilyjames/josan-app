@@ -58,13 +58,15 @@ const SOUSPUNKTE = [
  *  quels), dans la même disposition que le vrai dépôt : le crochet
  *  résout son vérificateur par `git rev-parse --show-toplevel`, donc
  *  c'est bien le câblage d'exploitation qui est éprouvé. */
-function baueDepot(inhalt, { mitPruefer = true } = {}) {
+function baueDepot(inhalt, { mitPruefer = true, mitHooksPath = true } = {}) {
   const dir = mkdtempSync(join(tmpdir(), "n298-"));
   git(dir, ["init", "-q"]);
   git(dir, ["config", "user.email", "banc@n298.local"]);
   git(dir, ["config", "user.name", "banc n298"]);
   git(dir, ["config", "commit.gpgsign", "false"]);
-  git(dir, ["config", "core.hooksPath", "scripts/githooks"]);
+  // `mitHooksPath: false` = le clone NEUF, celui où personne n'a encore armé
+  // le dossier de crochets versionné. C'est l'état que ⑫ mesure.
+  if (mitHooksPath) git(dir, ["config", "core.hooksPath", "scripts/githooks"]);
   mkdirSync(join(dir, "scripts", "githooks"), { recursive: true });
   mkdirSync(join(dir, "docs"), { recursive: true });
   copyFileSync(HOOK, join(dir, "scripts", "githooks", "pre-commit"));
@@ -212,13 +214,30 @@ describe("n°298 · KETTE — armé ici, et une seule implémentation pour deux 
     expect(existsSync(join(RACINE, pfad, "pre-commit")), "le crochet designe doit exister").toBe(true);
   });
 
-  it("⑫ le superviseur le ré-arme à chaque tick et journalise l'état du registre", () => {
-    // `core.hooksPath` est un réglage LOCAL au clone : sans ce ré-armage,
-    // le déclencheur disparaîtrait sans bruit au premier clone neuf.
-    const sup = readFileSync(join(RACINE, "scripts", "marathon", "run-marathon.ps1"), "utf8");
-    expect(sup).toContain('config core.hooksPath "scripts/githooks"');
-    expect(sup).toContain("WORTLAUT_REGISTRE=");
-    expect(sup).toContain("Registre Wortlaut :");
+  // Ce test a REMPLACÉ, le 20.08, une assertion qui lisait le superviseur
+  // (`run-marathon.ps1` portait un bloc de ré-armage). Le bloc a été RETIRÉ :
+  // PowerShell ne relit jamais son fichier tant que le processus vit, donc
+  // aucun worker ne pouvait l'exécuter — mesuré, superviseur `pid=26096`
+  // démarré à 02:50:25, bloc écrit à 19:07:18, 32 ticks sans la ligne de
+  // journal attendue (RETEST-QUEUE `P2` l.153). Un garde que personne ne peut
+  // éprouver n'est pas un garde : ce qui reste ici, c'est la MESURE du prix
+  // à payer pour son absence — et ⑪ qui crie dès que ce dépôt se désarme.
+  it("⑫ sans `core.hooksPath`, le garde est INERTE — le prix de l'armage, mesuré", () => {
+    // A — dépôt ARMÉ : le doublon est refusé (le garde travaille).
+    const arme = baueDepot(DOUBLON);
+    try {
+      expect(commit(arme, "doublon, depot arme").status).not.toBe(0);
+    } finally { weg(arme); }
+
+    // B — MÊME contenu, MÊME crochet livré, MÊME vérificateur : seul
+    // `core.hooksPath` manque. Le commit passe, et le doublon entre.
+    const nu = baueDepot(DOUBLON, { mitHooksPath: false });
+    try {
+      const r = commit(nu, "doublon, depot non arme");
+      expect(r.status, "un clone neuf n'exécute PAS le crochet versionné").toBe(0);
+      expect(r.texte).not.toContain("COMMIT REFUSE");
+      expect(git(nu, ["log", "--oneline"]).stdout).toContain("doublon, depot non arme");
+    } finally { weg(nu); }
   });
 
   it("⑬ la recette § 1.4 lit la MÊME implémentation — les deux appelants ne peuvent plus diverger", () => {

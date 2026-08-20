@@ -23990,7 +23990,7 @@ mesurés, et **aucun des trois n'était le bon** :
 |---|---|
 | `scripts/wortlaut-registre.mjs` **(neuf)** | l'unique implémentation : `pruefeRegister(text)` → `{gesamt, registre, max, hoechste, doublons:[{nummer, zeilen[]}], ok}` · `formatiereBefund(befund)` · `REGISTRE_AB = 10` · CLI `WORTLAUT_REGISTRE=OK\|DOUBLON\|ILLISIBLE` |
 | `scripts/githooks/pre-commit` **(neuf)** | le déclencheur : ne s'exécute que si le Wortlaut est INDEXÉ, juge la version **indexée** (`git show :…`), refuse le commit sur un doublon |
-| `scripts/marathon/run-marathon.ps1` | ré-arme `core.hooksPath` à **chaque tick** (réglage local au clone, donc perdable sans bruit) et journalise `Registre Wortlaut : OK` — bloc **sans aucun `continue`**, il ne peut pas arrêter le marathon |
+| ~~`scripts/marathon/run-marathon.ps1`~~ | ~~ré-arme `core.hooksPath` à chaque tick et journalise `Registre Wortlaut : OK`~~ → **BLOC RETIRÉ le 20.08 au tick suivant** : inobservable par construction (voir § ⑦, `RETEST` `P2` l.153). Le fichier est revenu à l'octet près à `5cfe0832…` |
 | `src/__tests__/szenario.28-rezeptur.test.js` § 1.4 | ne recopie plus la regex : **importe** la même implémentation |
 | `src/__tests__/n298-registre-ausloeser.test.js` **(neuf)** | le banc, deux étages |
 
@@ -24118,6 +24118,69 @@ honnêtement moins qu'une exécution :
 **`P2` NEUVE ouverte** au `RETEST-QUEUE` pour aller la lire — et si elle
 manque, c'est le bloc qu'il faut retirer, pas le garde : **le banc ⑪ tient
 le désarmement tout seul** (`core.hooksPath` absent → suite rouge).
+
+---
+
+### ⑦-bis · LA LECTURE A EU LIEU — ET ELLE A TROUVÉ UNE TROISIÈME CAUSE (20.08, `RETEST` `P2` l.153, **CLOSE**)
+
+**LA LIGNE EST ABSENTE.** `grep "Wortlaut" SUPERVISOR.log` (614 lignes) →
+**zéro occurrence**.
+
+**MAIS LA LIGNE `P2` NE PRÉVOYAIT QUE DEUX CAUSES** — présente, ou bloc fautif.
+La vraie est une troisième, et elle est **datée** :
+
+| fait | mesure |
+|---|---|
+| superviseur en service | `pid=26096`, `SUPERVISEUR START` le **20.08 à 02:50:25** (dernière ligne `START` du journal ; la numérotation des workers repart à `Worker 1` juste après, et j'écris ceci depuis le **worker 32** du même processus) |
+| bloc écrit | commit `9ecf6098`, **20.08 à 19:07:18** — **16 h 17 après** le chargement |
+| dernier commit du fichier **avant** ce démarrage | `24ac32c8`, **00:23:18** → l'objet git chargé en mémoire est `5cfe0832…` |
+| ce que fait PowerShell | il **parse le fichier une fois, au démarrage du processus** : un script en cours d'exécution **ne relit jamais** sa source |
+| corroboration dans le journal, **32 fois** | `Migrations : A_JOUR` puis, ~**100 ms** plus tard, `Worker N : lancement` — **sans rien entre les deux**, alors que le bloc s'insère exactement là (l. 535 → 563 → 579) |
+
+**CONCLUSION MESURÉE** : le bloc n'était pas fautif — il était **inobservable
+par construction**. Aucun worker ne pouvait l'exécuter : le superviseur ne
+relit pas son fichier tant qu'il vit, aucun worker n'a le droit de le
+redémarrer, et le mur des permissions n'ouvre **aucune** forme de
+`powershell.exe` (vérifié dans `.claude/settings.local.json` : il n'existe
+pas une seule règle `Bash(powershell.exe …)`, et `defaultMode` est `dontAsk`).
+La preuve attendue n'était donc pas « en retard » : elle était **impossible**,
+indéfiniment.
+
+**CE QUI A ÉTÉ DÉCIDÉ, ET POURQUOI** — `DECISION` : le bloc est **retiré**.
+`MOTIF` : le seul texte dont un vrai PowerShell ait prouvé qu'il l'accepte est
+le texte qu'un vrai PowerShell a déjà exécuté. Retirer le bloc **ramène le
+fichier à l'octet près** à `5cfe08321b77ebe4624ed68580faa558b3f04780` — la
+version que `pid=26096` a parsée et exécutée **32 fois** ; le garder, c'était
+laisser du code **jamais parsé** dans le seul fichier dont l'échec de parse
+est **silencieux et fatal** (au prochain redémarrage : plus de `Log`, plus de
+drapeau bureau, la tâche relance toutes les 5 min et échoue toutes les 5 min).
+Bénéfice perdu, chiffré : le ré-armage automatique d'un réglage qui, dans ce
+clone, **ne disparaît pas tout seul** — et dont l'absence fait **rougir ⑪**.
+
+**CE QUI N'A PAS BOUGÉ D'UN OCTET** : `scripts/githooks/pre-commit`,
+`scripts/wortlaut-registre.mjs`, `core.hooksPath` (toujours armé ici),
+`szenario.28` § 1.4. **Le garde prouvé le 20.08 est intact** ; seul un
+accessoire jamais éprouvé a disparu.
+
+**LE BANC A SUIVI, SANS ÊTRE ALLÉGÉ** : ⑫ affirmait le superviseur — une
+assertion sur du texte que personne n'exécutait. Il mesure désormais le
+**prix** de l'absence d'armage, par différentiel : **A** clone armé + doublon →
+`git commit` **refusé** (`status ≠ 0`) ; **B** *même* doublon, *même* crochet
+livré, *même* vérificateur, `core.hooksPath` **absent** → `git commit`
+**accepté** (`status 0`), le doublon entre dans l'histoire. **Rouge-avant
+mesuré** : en ré-armant B, ⑫ échoue (`un clone neuf n'exécute PAS le crochet
+versionné: expected 1 to be +0`) — l'assertion est porteuse, pas décorative.
+Banc **14/14** · `eslint` **0** · suite complète **8 513/8 513** (554 fichiers,
+122,58 s, `import` cumulé 249,53 s, **zéro expiration**).
+
+**AUCUN DÉPLOIEMENT** : aucun fichier livrable touché (`scripts/` +
+`src/__tests__/` seulement), chunk de production inchangé.
+
+**LA LEÇON, POUR LA CAMPAGNE** : un outil qu'on modifie *pendant* qu'il tourne
+ne se vérifie pas en lisant son journal — le journal parle de la version
+chargée, pas de celle écrite. Avant d'ouvrir une ligne « à observer au
+prochain boot », vérifier que le porteur de la preuve **relira** le fichier :
+un processus long ne relit rien, un script invoqué à chaque tick, si.
 
 **Limite assumée et écrite** : `core.hooksPath` est un réglage **local au
 clone**. Dans un clone neuf, le garde est **inerte** tant que personne n'a
