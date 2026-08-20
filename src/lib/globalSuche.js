@@ -16,7 +16,7 @@
 // ============================================================
 import { clean, euro } from "./format.js";
 import { registerNummern } from "./geld.js";
-import { artikelStand, matArtikelCode } from "../modules/material/logic.js";
+import { artikelStand, matArtikelCode, matEinheitCode, scanTreffer } from "../modules/material/logic.js";
 
 export const MIN_ZEICHEN = 2;
 export const MAX_TREFFER = 50;
@@ -72,6 +72,17 @@ export function sucheAlles(q, quellen = {}) {
         ersteErlaubte(allow, "plan"), { weekTag: w.tag, bi });
     }
   }));
+  // ------------------------------------------------------------
+  //  n°300 — LA LOUPE INTERROGE LE LECTEUR, ELLE NE RÉÉCRIT PAS SA RÈGLE.
+  //
+  //  « M-XXXXXX-002 » n'est PAS une sous-chaîne de « M-XXXXXX » : le moteur
+  //  est en sous-chaîne stricte, donc la botte de foin ne pouvait pas
+  //  contenir le code d'unité, quoi qu'on y mette. Ce n'est pas un oubli de
+  //  champ, c'est une question de RÉSOLUTION — et elle appartient à
+  //  `scanTreffer`, l'autorité que le champ de scan interroge déjà.
+  //  Une deuxième règle de chaîne ici recréerait la dette du n°299.
+  // ------------------------------------------------------------
+  const gescannt = scanTreffer(q, material.inventar || []);
   // Material/QR — nom, code, catégorie, Lagerort, chantier, détenteur, état
   for (const a of (material.inventar || [])) {
     const stand = artikelStand(a, material.bewegungen || []);
@@ -81,10 +92,21 @@ export function sucheAlles(q, quellen = {}) {
     const hay = norm([a.name, matArtikelCode(a), a.kategorie, a.gruppe, a.standort,
       ...orte, letzte && letzte.empfaenger, letzte && letzte.wer, letzte && letzte.zustand]
       .filter(Boolean).join(" "));
-    if (hay.includes(query)) add(tt("Material"), "📦", a.name,
-      [matArtikelCode(a), `${stand.imLager} ${tt("im Lager")}`, orte.join(", "), letzte && letzte.empfaenger]
+    const perScan = gescannt.ids.has(a.id);
+    if (!hay.includes(query) && !perScan) continue;
+    // L'homme a tapé « -002 » : lui rendre l'article sans un mot sur l'unité
+    // serait un demi-refus muet. Le texte vient de l'autorité d'ÉCRITURE
+    // (`matEinheitCode`, n°299) — sans unité, elle rend le code d'article,
+    // donc la ligne d'un résultat ordinaire ne change pas d'un caractère.
+    const nr = perScan ? gescannt.einheitNr : null;
+    add(tt("Material"), "📦", a.name,
+      [matEinheitCode(a, nr), `${stand.imLager} ${tt("im Lager")}`, orte.join(", "), letzte && letzte.empfaenger]
         .filter(Boolean).join(" · "),
-      ersteErlaubte(allow, "material", "matverfolgung"), { matId: a.id });
+      ersteErlaubte(allow, "material", "matverfolgung"),
+      // L'unité voyage jusqu'à l'écran : `MaterialVerfolgung` l'ouvre sur
+      // CETTE unité (`openEinheit`). La taire ici rendrait le mot « Nr. 002 »
+      // décoratif — une valeur que personne ne lit, la famille même du défaut.
+      nr ? { matId: a.id, einheitNr: nr } : { matId: a.id });
   }
   for (const k of (sd.kunden || [])) if (norm(k).includes(query))
     add(tt("Kunde"), "🏢", k, tt("Kunden-Stammdaten"), ersteErlaubte(allow, "stamm", "plan"));

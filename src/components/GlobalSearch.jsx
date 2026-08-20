@@ -33,9 +33,12 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin
   // Le moteur vit dans lib/globalSuche.js — testable, et testé jusqu'à ses
   // verrous (`allow`) : une recherche traverse tous les domaines à la fois,
   // c'est la porte la plus large de l'app.
+  // n°300 : le texte BRUT descend au moteur — il interroge l'autorité de
+  // lecture du matériel, qui distingue la casse sur l'id complet. `query`
+  // (minuscules) reste la botte de foin des sous-chaînes.
   const results = useMemo(
-    () => sucheAlles(query, { sd, weeks, material, antraege, rechnreg, fin, allow, uebersetze: tt }),
-    [query, sd, weeks, antraege, rechnreg, fin, allow, material],
+    () => sucheAlles(q, { sd, weeks, material, antraege, rechnreg, fin, allow, uebersetze: tt }),
+    [q, sd, weeks, antraege, rechnreg, fin, allow, material],
   );
 
   // Sélection clavier DÉRIVÉE : nouvelle requête → index 0 (aucun effet).

@@ -12,7 +12,7 @@ import { clean } from "../lib/format.js";
 import { dateLabel } from "../lib/dates.js";
 import { weekEinsaetze } from "../lib/woche.js";
 import { useMaterial } from "../modules/material/hooks.js";
-import { meinMaterial, matArtikelCode, matKategorieLabel } from "../modules/material/logic.js";
+import { meinMaterial, matArtikelCode, matEinheitCode, matKategorieLabel, scanTreffer } from "../modules/material/logic.js";
 
 const norm = (s) => String(s || "").toLowerCase();
 
@@ -50,18 +50,33 @@ export default function MaSearch({ data, name, antraege = [], onNavigate, onClos
       }
     }
     // Matériel : « Mein Material » d'abord (bei mir), puis le reste de l'inventaire.
+    // n°300, même famille que la loupe de la Dispo : le salarié LIT le code
+    // d'unité sur sa propre fiche (`MaterialMaBereich`, n°299) — sa recherche
+    // à lui doit donc l'accepter, et par la MÊME autorité que le scan.
+    const gescannt = scanTreffer(q, material.inventar || []);
+    const artById = new Map((material.inventar || []).map((a) => [a.id, a]));
     const mein = meinMaterial(material.inventar, material.bewegungen, name);
     const meinIds = new Set(mein.map((m) => m.artikelId));
     for (const m of mein) {
       const hay = norm([m.name, m.code, m.baustelle].join(" "));
-      if (hay.includes(query))
-        add(tt("Mein Material"), "📦", m.name, `${m.menge} · ${m.baustelle}`, "material", { matId: m.artikelId });
+      const perScan = gescannt.ids.has(m.artikelId);
+      if (!hay.includes(query) && !perScan) continue;
+      // Cette ligne-ci ne portait AUCUN code : quand l'homme en a tapé un, le
+      // lui rendre muet serait un demi-refus. Le texte vient de l'autorité.
+      const nr = perScan ? gescannt.einheitNr : null;
+      add(tt("Mein Material"), "📦", m.name,
+        [nr ? matEinheitCode(artById.get(m.artikelId), nr) : null, `${m.menge} · ${m.baustelle}`]
+          .filter(Boolean).join(" · "),
+        "material", nr ? { matId: m.artikelId, einheitNr: nr } : { matId: m.artikelId });
     }
     for (const a of (material.inventar || [])) {
       if (meinIds.has(a.id)) continue;
       const hay = norm([a.name, matArtikelCode(a), matKategorieLabel(a.kategorie)].join(" "));
-      if (hay.includes(query))
-        add(tt("Material"), "📦", a.name, matArtikelCode(a) + " · " + tt(matKategorieLabel(a.kategorie)), "material", { matId: a.id });
+      const perScan = gescannt.ids.has(a.id);
+      if (!hay.includes(query) && !perScan) continue;
+      const nr = perScan ? gescannt.einheitNr : null;
+      add(tt("Material"), "📦", a.name, matEinheitCode(a, nr) + " · " + tt(matKategorieLabel(a.kategorie)),
+        "material", nr ? { matId: a.id, einheitNr: nr } : { matId: a.id });
     }
     // Mes Anträge.
     for (const a of (antraege || [])) {
@@ -71,7 +86,10 @@ export default function MaSearch({ data, name, antraege = [], onNavigate, onClos
         add(tt("Antrag"), "📩", a.typ || tt("Antrag"), [a.status, a.detail || a.grund].filter(Boolean).join(" · "), "antr", null);
     }
     return out.slice(0, 40);
-  }, [query, weeks, name, antraege, material.inventar, material.bewegungen]);
+    // `q` BRUT en dépendance, pas seulement `query` : l'autorité de lecture
+    // distingue la casse sur l'id complet — « ab » et « AB » donnent le même
+    // `query` mais pas le même verdict de scan.
+  }, [q, query, weeks, name, antraege, material.inventar, material.bewegungen]);
 
   const aktiv = sel.q === query ? Math.min(sel.i, Math.max(0, results.length - 1)) : 0;
   const setAktiv = (fn) => setSel({ q: query, i: typeof fn === "function" ? fn(aktiv) : fn });

@@ -27,7 +27,7 @@ import {
   matKategorieIcon, materialVorschlaege, positionsTraeger, materialWochenBericht,
   qrEinheiten, etikettenAnzahl, geplanteAusgabe, MAT_LAGER, artikelLager, matLagerIcon,
   echtzeitUebersicht, MAT_STATUS, normName, fehlgeschlageneKandidaten,
-  stornoReichweite, matCodeMehrdeutig,
+  stornoReichweite, matCodeMehrdeutig, scanTreffer,
 } from "../logic.js";
 import MaterialAktionSheet from "./MaterialAktionSheet.jsx";
 import MaterialScan from "./MaterialScan.jsx";
@@ -235,12 +235,20 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   const maByName = (name) => (mitarbeiter || []).find((m) => clean(m.name).toLowerCase() === clean(name).toLowerCase()) || null;
 
   const q = clean(suche).toLowerCase();
+  // n°300 — TROISIÈME SURFACE DE LA MÊME FAMILLE, ET C'EST CELLE QUI IMPRIME.
+  // Le champ dit « Artikel / Code suchen … » ; le code que cet écran-ci vient
+  // de poser sous le QR est « M-XXXXXX-002 », et il n'y répondait pas. Même
+  // autorité de lecture que le scan, jamais une deuxième règle de chaîne.
+  // La carte, elle, garde le code d'ARTICLE : elle produit les étiquettes
+  // Nr. 1–N, la nommer d'après une seule unité la ferait mentir.
+  const gescannt = useMemo(() => scanTreffer(suche, inventar), [suche, inventar]);
   const liste = useMemo(() => inventar
     .filter((a) => artikelLager(a) === lager)
     .map((a) => ({ a, st: artikelStand(a, bewegungen), code: matArtikelCode(a) }))
-    .filter(({ a, code }) => !q || `${a.name} ${code} ${matKategorieLabel(a.kategorie)}`.toLowerCase().includes(q))
+    .filter(({ a, code }) => !q || gescannt.ids.has(a.id)
+      || `${a.name} ${code} ${matKategorieLabel(a.kategorie)}`.toLowerCase().includes(q))
     .sort((x, y) => (y.st.draussen - x.st.draussen) || String(x.a.name).localeCompare(String(y.a.name))),
-    [inventar, bewegungen, q, lager]);
+    [inventar, bewegungen, q, lager, gescannt]);
 
   const journal = useMemo(() => [...bewegungen].sort((a, b) => String(b.ts).localeCompare(String(a.ts))).slice(0, 300), [bewegungen]);
   const bericht = useMemo(() => materialWochenBericht(inventar, bewegungen), [inventar, bewegungen]);

@@ -1588,7 +1588,10 @@ function Dispo(props){
         onClose={()=>setSucheOpen(false)}
         onNavigate={(v,z)=>{if(!v)return;
           if(z&&z.weekTag){const idx=data.weeks.findIndex(w=>w.tag===z.weekTag);if(idx>=0)setWi(idx);}
-          if(z&&z.matId){setMatDeepId(z.matId);setMatDeepUnit(null);}
+          // n°300 : la loupe a RÉSOLU l'unité que l'homme a tapée — la jeter
+          // ici rouvrirait l'article « sur aucune unité », et le mot
+          // « Nr. 002 » du résultat serait décoratif.
+          if(z&&z.matId){setMatDeepId(z.matId);setMatDeepUnit(z.einheitNr||null);}
           go(v);
           if(v==="plan"&&z&&z.bi!=null)setPlanZiel({bi:z.bi,weekTag:z.weekTag||null,t:Date.now()});}}/>}
       <div className="content">
@@ -8616,7 +8619,9 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
       onNavigate={(zielTab,z)=>{if(zielTab)setTab(zielTab);
         if(zielTab==="plan"&&z){if(z.wi!=null&&data.weeks[z.wi])setWi(z.wi);
           if(z.block!=null&&z.tag!=null)setSchichtZiel({block:z.block,tag:z.tag,t:Date.now()});}
-        if(zielTab==="material"&&z&&z.matId){setMatDeepId(z.matId);setMatDeepUnit(null);}}}/>}
+        // n°300 : côté salarié aussi — sa recherche résout l'unité, son écran
+        // doit s'ouvrir dessus.
+        if(zielTab==="material"&&z&&z.matId){setMatDeepId(z.matId);setMatDeepUnit(z.einheitNr||null);}}}/>}
     {modal&&<AntragModal typ={modal} maName={name} onClose={()=>setModal(null)} onSubmit={submit}
       shifts={nextShifts(data,name).slice(0,15)}/>}
     {me&&!me.setupOk&&<FirstLogin me={me} sd={data.stammdaten} setStammdaten={setStammdaten} toast={toast}/>}

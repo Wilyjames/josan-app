@@ -538,19 +538,38 @@ function matTrefferListe(t, list) {
   return [];
 }
 
-/** Résout un texte scanné/saisi (deep-link ?mat=…, id complet, code court ou
- *  code d'unité « M-XXXXXX-007 ») vers l'id d'un article de l'inventaire.
- *  · null                                → aucun article ;
- *  · { artikelId, einheitNr, mehrdeutig:[] } → un seul, résolu ;
- *  · { artikelId: null, mehrdeutig:[noms] }  → PLUSIEURS : à refuser en les
- *    nommant. L'appelant ne doit JAMAIS en choisir un. */
-export function scanArtikel(text, inventar = []) {
+// ------------------------------------------------------------------
+//  DÉFAUT n°300 — LA LOUPE REFUSAIT LE CODE QUE L'IMPRIMEUSE VENAIT
+//  D'ÉCRIRE.
+//
+//  Mesuré en production le 20.08 : « M-DAFD86 » → 1 résultat ;
+//  « M-DAFD86-002 » — le texte que l'app a imprimé ELLE-MÊME sous le QR,
+//  et que le champ de scan accepte sans broncher — → « Nichts gefunden. ».
+//  Famille (ii), une valeur que personne ne lit : le suffixe d'unité,
+//  écrit par `matEinheitCode` (n°299), lu par `scanArtikel` (n°287),
+//  n'entrait dans AUCUNE des trois surfaces de recherche de l'app.
+//
+//  La résolution d'un code a UNE autorité, et deux métiers en ont besoin
+//  différemment : le LECTEUR tranche — un seul article, sinon il refuse en
+//  nommant (n°287) ; la LOUPE liste — montrer les deux candidats, c'est
+//  déjà les nommer. `scanTreffer` rend donc la matière brute, et
+//  `scanArtikel` n'est plus que le JUGE qui la lit. Une recherche qui
+//  recopierait la règle de lecture re-divergerait le jour où celle-ci
+//  change : c'est exactement la dette que le n°299 vient de payer.
+// ------------------------------------------------------------------
+
+/** Tous les articles qu'un texte désigne (deep-link ?mat=…, id complet,
+ *  code court ou code d'unité « M-XXXXXX-007 »), plus le numéro d'unité lu.
+ *  Rien n'est tranché ici : `{ artikel: [], ids: Set(), einheitNr: null }`
+ *  quand le texte ne résout rien. */
+export function scanTreffer(text, inventar = []) {
+  const leer = { artikel: [], ids: new Set(), einheitNr: null };
   let t = String(text == null ? "" : text).trim();
   const unitMatch = t.match(/[?&]unit=(\d+)/i);
   let einheitNr = unitMatch ? Math.max(1, parseInt(unitMatch[1], 10)) : null;
   const m = t.match(/[?&]mat=([^&\s]+)/i);
   if (m) t = decodeURIComponent(m[1]);
-  if (!t) return null;
+  if (!t) return leer;
   const list = inventar || [];
   let treffer = matTrefferListe(t, list);
   if (!treffer.length) {
@@ -562,10 +581,22 @@ export function scanArtikel(text, inventar = []) {
       if (treffer.length && einheitNr == null) einheitNr = Math.max(1, parseInt(mitNr[2], 10));
     }
   }
-  if (!treffer.length) return null;
-  if (treffer.length > 1)
-    return { artikelId: null, einheitNr, mehrdeutig: treffer.map((a) => clean(a.name) || a.id) };
-  return { artikelId: treffer[0].id, einheitNr, mehrdeutig: [] };
+  if (!treffer.length) return leer;
+  return { artikel: treffer, ids: new Set(treffer.map((a) => a.id)), einheitNr };
+}
+
+/** Résout un texte scanné/saisi vers l'id d'un SEUL article — le verdict du
+ *  lecteur, lu sur `scanTreffer`.
+ *  · null                                → aucun article ;
+ *  · { artikelId, einheitNr, mehrdeutig:[] } → un seul, résolu ;
+ *  · { artikelId: null, mehrdeutig:[noms] }  → PLUSIEURS : à refuser en les
+ *    nommant. L'appelant ne doit JAMAIS en choisir un. */
+export function scanArtikel(text, inventar = []) {
+  const { artikel, einheitNr } = scanTreffer(text, inventar);
+  if (!artikel.length) return null;
+  if (artikel.length > 1)
+    return { artikelId: null, einheitNr, mehrdeutig: artikel.map((a) => clean(a.name) || a.id) };
+  return { artikelId: artikel[0].id, einheitNr, mehrdeutig: [] };
 }
 
 export function scanArtikelId(text, inventar = []) {
