@@ -1971,3 +1971,33 @@ elles descendent maintenant d'une seule.
 **CONSÉQUENCE POUR LES PREUVES** : toute retouche de `verteilungRejeu` atteint
 désormais **six** consommateurs d'écran, pas quatre. Les rendre `STALE` ensemble
 est la règle ; c'est le prix de l'autorité unique, et il est voulu.
+
+### n°297 — la sortie de la vue Mitarbeiter (nœud NEUF, 20.08)
+
+```
+App.jsx l.1035  <MA viewAs onHome={()=>setViewAsMa(null)}>   ─┐  (le Master regarde)
+App.jsx l.1047  <MA        onHome={déconnexion réelle}>       ─┤  (le salarié chez lui)
+                                                              │
+                                    drapeau viewAs ───────────┘
+                                            │
+                            lib/roles.js#maAnsichtAustritt(viewAs)
+                                            │  {art, titel, ikone}
+                        ┌───────────────────┴───────────────────┐
+                        │                                       │
+             i18n.js#ttFor(LANG, titel)                  I[ikone]  (App l.278 zurueck)
+                        │                                       │
+                        └────────► en-tête MA (App l.8571-8576) ◄┘
+                                            │
+                                    ÉCRAN : le mot + le dessin
+```
+
+**Arêtes établies par le code et par l'écran**, pas par prudence :
+`viewAs` → `maAnsichtAustritt` (App l. 8575, lu à la source par le banc ⑥) ;
+`maAnsichtAustritt` → `ttFor` (banc ⑬ ⑭, et mesuré à l'écran en `fr` et `tr`) ;
+`maAnsichtAustritt` → `I[ikone]` (banc ⑨, SVG relu à l'écran avant et après).
+`onHome` reste **hors** de cette chaîne : l'acte n'a pas changé de main.
+
+**Portée** : nœud NEUF sans appelant existant déplacé ⇒ **aucune preuve tierce
+`STALE`**. Les trois autres consommateurs de `I.logout` (`ProfilWahl`, tiroir
+Dispo, en-tête Dispo) sont **hors** de cette arête — vérifié à l'écran et
+verrouillé au banc (⑫).

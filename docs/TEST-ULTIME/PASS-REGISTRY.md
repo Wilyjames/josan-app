@@ -637,3 +637,11 @@ encore prise.
 
 **AUCUNE ligne de RETEST-QUEUE ouverte par ce tick.** Aucun code modifié, donc
 aucun nœud d'IMPACT-GRAPH déplacé, donc aucune preuve tierce invalidée.
+
+| RETEST `P3` l.140 · « le bouton de sortie de la Mitarbeiter-Ansicht dit Abmelden et ne déconnecte pas » → défaut `n°297` **CLOS** | RETEST/DEFAUT | **PASS-JOUE** | **`FRESH`** | correctif de ce tick — `src/lib/roles.js` (fonction neuve `maAnsichtAustritt`), `src/legacy/App.jsx` (en-tête `MA` l. 8575 + icône `zurueck` l. 278), `src/i18n.auto.js` (5 ajouts) | **`index-CmRK5kEf.js`** — Version ID `62117c06-d944-4729-80de-5f7a761e0d84` ; chunk relu au `script[src]` après rechargement complet, l'ancien `index-CC1A6IK4.js` disparu | **Geschäftsführung (`chefin`)**, session reprise du profil disque — jamais de `Abmelden`, jamais de bascule de profil ; écran pivot : vue `Mitarbeiter-Ansicht ›` de `T4-MA-STORNO`, plus l'en-tête Disposition pour la contre-épreuve | `lib/roles.js#maAnsichtAustritt` · `legacy/App.jsx` en-tête `MA` (l. 8571-8576), montages l. 1035-1036 et l. 1047-1048, `I.zurueck` (l. 278) · `i18n.js#ttFor` · `i18n.auto.js` (fr/en/tr/pl/ro) | « ce que dit l'unique sortie de la vue Mitarbeiter, et l'acte qu'elle accomplit » — le mot, le pictogramme et le `onHome` ; jeton d'authentification et `josan_drole` comme témoins de l'acte | banc `n297` **15/15**, rouge-avant **4/15** (⑥ ⑧ ⑨ ⑫, tous à l'étage ÉCRAN/AMONT) ; suite **8499/8499** | **FRESH** | preuves : `n297-avant-01-vue-ma-bouton-abmelden.jpeg` · `n297-apres-01-vue-ma-bouton-retour.jpeg` · `n297-reseau-restv1.txt` (**1005 `/rest/v1/`, toutes `[200]`**) — 20.08 |
+
+**UNE ligne de RETEST-QUEUE ouverte par ce tick** (`P3` l.152 — la vue empruntée
+écrit la langue du salarié : mesuré, **non tranché**, règle de droits à Wilfrid).
+Le code touché n'a **déplacé aucun nœud existant** de l'IMPACT-GRAPH (fonction
+neuve, un `title`, une icône, cinq traductions) : **aucune preuve tierce ne
+devient `STALE`**.

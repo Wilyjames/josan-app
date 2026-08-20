@@ -254,6 +254,39 @@ export function startAnsicht(drole){
   const allow=DISPO_ALLOW[drole]||DISPO_ALLOW.master;
   const s=DROLE_START[drole];
   return (s&&allow.includes(s))?s:(allow[0]||"cockpit");}
+// ------------------------------------------------------------
+//  n°297 (20.08.2026) — LA SORTIE DIT L'ACTE QU'ELLE ACCOMPLIT.
+//
+//  La vue `MA` sert DEUX cas, et un seul drapeau les sépare :
+//   · le Mitarbeiter chez lui — `screen==="ma"`, `onHome` = déconnexion
+//     réelle (`onSignOut`, sinon `setSession(null)`) ;
+//   · le Master / la GF qui regarde par ses yeux — `screen==="dispo"` +
+//     `viewAsMa`, `onHome` = `setViewAsMa(null)`, c'est-à-dire un RETOUR
+//     à la Disposition, sans toucher à la session de personne.
+//
+//  `viewAs` décidait déjà de l'acte. Ni le mot ni le pictogramme ne le
+//  lisaient — famille (ii), une valeur que personne ne relit, au seul
+//  endroit où elle change le SENS de la commande.
+//
+//  MESURÉ EN PRODUCTION le 20.08 (chunk `index-CC1A6IK4.js`), vue
+//  Mitarbeiter de `T4-MA-STORNO` sous `chefin` : le SEUL bouton de sortie
+//  de cet écran portait `title="Abmelden"` et l'icône porte-avec-flèche-
+//  sortante ; au clic, la Disposition revenait avec la session INTACTE —
+//  `sb-…-auth-token` toujours là (1921 caractères), `josan_drole` toujours
+//  `chefin`, aucun écran de connexion, aucun toast. Le mot annonçait un
+//  acte qui n'avait pas lieu.
+//
+//  Le mot « Disposition » est celui de l'application elle-même (onglet de
+//  connexion, section du tiroir) : convention existante, pas une règle
+//  métier neuve. L'ACTE NE CHANGE PAS — seul son nom devient vrai.
+// ------------------------------------------------------------
+/** Ce que doit dire l'unique bouton de sortie de la vue Mitarbeiter.
+ *  `viewAs` vrai = on regarde par les yeux de quelqu'un → on REVIENT ;
+ *  faux = c'est sa propre session → on se DÉCONNECTE. */
+export function maAnsichtAustritt(viewAs){
+  return viewAs
+    ? {art:"zurueck",  titel:"Zurück zur Disposition", ikone:"zurueck"}
+    : {art:"abmelden", titel:"Abmelden",               ikone:"logout"};}
 // ---------- Multi-profils par compte (un e-mail → plusieurs rôles) ----------
 // Wortlaut 18.07 : « le multiple profil pour un email ». Un compte peut porter
 // plusieurs droles (profiles.droles = tableau). On renvoie la liste dédupliquée

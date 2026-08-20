@@ -4004,3 +4004,33 @@ SOL RENDU    identique a A sur les 4 surfaces. Zero objet P-* restant.
 journal réseau peut ne montrer aucune écriture alors que deux écritures ont eu
 lieu — la lire comme « rien n'a été écrit » est un faux soulagement, et lire
 l'écran vivant comme preuve de serveur est un faux verdict.
+
+### n°297 — sortie de la Mitarbeiter-Ansicht, avant et après correctif (20.08)
+
+**BEFORE** (`index-CC1A6IK4.js`, vue MA de `T4-MA-STORNO`, profil `chefin`)
+écran = `T4-MA-STORNO` · `.mvs-grp` = absent · `josan_drole` = `chefin` ·
+`sb-uvtruhrykxkvjutbzkup-auth-token` = présent, **1921 caractères** ·
+sortie unique : `title="Abmelden"`, texte vide, SVG porte + flèche sortante.
+
+**ACTION** un clic sur cette sortie, rien d'autre.
+
+**AFTER** écran = `Zahlen-Cockpit` · `.mvs-grp` = présent · `josan_drole` =
+`chefin` · jeton = présent, **1921 caractères** · `input[type=password]` = 0 ·
+toasts = 0.
+
+**EXPECTED_CHANGES** l'écran change (retour à la Disposition).
+**UNEXPECTED_CHANGES** **aucun** — et c'est précisément le défaut : le mot
+annonçait un changement de session qui n'a pas lieu.
+
+---
+
+**APRÈS CORRECTIF** (`index-CmRK5kEf.js`, même sujet, même geste)
+sortie unique : `title="Zurück zur Disposition"`, SVG `M19 12H5M12 19l-7-7 7-7` ·
+`button[title="Abmelden"]` dans cette vue = **0** (était 1) ·
+après clic : `Zahlen-Cockpit`, jeton **1921**, `chefin` — **le diff d'état est
+IDENTIQUE à celui d'avant**. L'acte n'a pas bougé d'un octet ; seul son nom
+est devenu vrai. Contre-épreuve côté Dispo : `title="Abmelden"` toujours là,
+pictogramme inchangé.
+
+**Différentiel de langue A→B→C→A** (réglage du Master seul) : `de` → `fr`
+« Retour à l'Exploitation » → `tr` « Sevkiyata dön » → `de` rendu.

@@ -1,6 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Zurück zur Disposition": "Retour à l'Exploitation",
     "Aus dem Lager auf eine Baustelle ausgegeben und noch nicht zurück. „Überfällig“ = Einsatz laut Plan vorbei. Bei Nichtrückgabe direkt die Träger anschreiben, die es noch haben.": "Sorti du magasin vers un chantier et pas encore rentré. « En retard » = mission terminée selon le plan. En cas de non-retour, écrire directement aux porteurs qui l'ont encore.",
     "noch bei": "encore chez",
     "Noch bei": "Encore chez",
@@ -4452,6 +4453,7 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Zurück zur Disposition": "Back to Dispatch",
     "Aus dem Lager auf eine Baustelle ausgegeben und noch nicht zurück. „Überfällig“ = Einsatz laut Plan vorbei. Bei Nichtrückgabe direkt die Träger anschreiben, die es noch haben.": "Issued from the warehouse to a site and not yet returned. “Overdue” = job finished according to plan. If it is not returned, write directly to the carriers who still have it.",
     "noch bei": "still with",
     "Noch bei": "Still with",
@@ -8903,6 +8905,7 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Zurück zur Disposition": "Sevkiyata dön",
     "Aus dem Lager auf eine Baustelle ausgegeben und noch nicht zurück. „Überfällig“ = Einsatz laut Plan vorbei. Bei Nichtrückgabe direkt die Träger anschreiben, die es noch haben.": "Depodan şantiyeye verildi ve henüz iade edilmedi. “Gecikmiş” = plana göre iş bitti. İade edilmezse, hâlâ elinde tutan taşıyıcılara doğrudan yazın.",
     "noch bei": "hâlâ şunda:",
     "Noch bei": "Hâlâ şunda",
@@ -13354,6 +13357,7 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Zurück zur Disposition": "Powrót do Dyspozycji",
     "Aus dem Lager auf eine Baustelle ausgegeben und noch nicht zurück. „Überfällig“ = Einsatz laut Plan vorbei. Bei Nichtrückgabe direkt die Träger anschreiben, die es noch haben.": "Wydane z magazynu na plac budowy i jeszcze nie zwrócone. „Zaległe” = zadanie zakończone zgodnie z planem. W razie braku zwrotu napisz bezpośrednio do osób, które nadal je mają.",
     "noch bei": "nadal u",
     "Noch bei": "Nadal u",
@@ -17805,6 +17809,7 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Zurück zur Disposition": "Înapoi la Dispecerat",
     "Aus dem Lager auf eine Baustelle ausgegeben und noch nicht zurück. „Überfällig“ = Einsatz laut Plan vorbei. Bei Nichtrückgabe direkt die Träger anschreiben, die es noch haben.": "Predat din depozit pe un șantier și încă nereturnat. „Întârziat” = misiune încheiată conform planului. Dacă nu este returnat, scrieți direct purtătorilor care îl mai au.",
     "noch bei": "încă la",
     "Noch bei": "Încă la",

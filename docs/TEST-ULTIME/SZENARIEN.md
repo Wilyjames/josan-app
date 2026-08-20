@@ -82,7 +82,7 @@ nommés sont corrigés/re-mesurés, les réserves sont écrites avec leur motif.
 | 58 | **CLOS** (PASS-JOUÉ) ⟵ *ligne écrite le 19.08 depuis le corps l. 15762* | n248 ✔ | la limite mensuelle et son avertissement : prouvés au banc KETTE, **injouables à l'écran** (le compte a consommé son droit du mois) — condition de sortie écrite |
 | 59 | **CLOS** (PASS-JOUÉ, verdict au corps l. 17269) ⟵ *ligne écrite le 19.08* | n257 ✔ | **4 réserves écrites** : `défectueux` prouvé par le vide *(levée depuis, RETEST P3 n°263)* ; « par Mitarbeiter » à un seul porteur *(levée depuis, n°264)* ; volet Material du Postfach non vu rempli *(levée depuis, n°259)* ; `materialPlanStatus` compte une Übergabe FEHLGESCHLAGEN comme en attente |
 | 60 | **OUVERT le 20.08** ⟵ *corps ÉCRIT à son premier passage réel (l. 21692). Six clauses jouées à l'écran sur `index-B2n9kXbV.js`, profil Administrator.* **`PASS-JOUÉ`** : ③ scan au retour (37 → 36 + 1 dehors → 37, invariant MATERIAL fermé) · ④ QR périmé (« Artikel nicht gefunden (QR veraltet? ) », aucun article voisin ouvert) · ⑥ remise déposée (différentiel `depot`/`direkt` : « FOTO DES ABLAGEORTS \* » exigé, bouton bloqué, puis champ disparu et bouton actif) · et la **porte QR** de ② (`?mat=std-sh2-scheibe&unit=1` → « SH2 Scheibe · Einheit 1 », Ausgabe bookée, toast et stock cités). **RESTE OUVERT** sur ① (deux étiquettes livrées portent le même code `M-MAGNET`), la **porte manuelle** de ② et ⑤ (un bouton d'étiquette ouvre une page vide) : **les trois défauts sont mesurés, `n°287` est corrigé et prouvé au banc deux étages (14/14, rouge-avant 7/14) mais NON DÉPLOYÉ — la suite est rouge sur `Q4`**. **MISE À JOUR 20.08 (tick suivant)** : le sens `rueckgabe` du `n°288`, écrit comme non joué, **A ÉTÉ JOUÉ** — `?mat=8437e1c3-…-2f37c4dafd86&unit=3` sur `P-TEST40-Kegel` (4 im Lager · 6 draußen sur `T12-C`) : bouton **ACTIF**, formulaire entier ouvert (`bereits` : 0 occurrence / 360 car., `.warnrow` : 0), refus `.toast err` « **Diese QR-Einheit ist bereits im Lager** » **au seul clic final**, stock **4 · 6** intact, console `error` 0, réseau 563 `/rest/v1/` **zéro 4xx/5xx**. **`n°288` CORRIGÉ AU DÉPÔT** dans les deux sens + porte Mitarbeiter balayée ; banc **16/16**, **rouge-avant 6/16** (les six sont l'étage ÉCRAN — signature de la famille (iii)) ; suite **8352/8353**. **NON DÉPLOYÉ (`Q4`)**. **MISE À JOUR 20.08 (tick suivant)** : la clause ⑤ — « un bouton promet une étiquette et ouvre une page vide » — reçoit son **chemin GROUPÉ**, qui n'était qu'écrit : `Einzel-QR` sur `ATWS / Warnsysteme`, **quatre** articles à « **0 ETIKETTEN** », bouton relu `disabled: false`, fenêtre `Material-Etiketten · atws` à **0 `.etikett` · 0 `svg` · 0 toast**. Les deux appels du **Fuhrpark** (l. 721, 844) sont **VÉRIFIÉS à l'écran** — 1 étiquette chacun, non touchés. **`n°289` CORRIGÉ AU DÉPÔT** (porte qui juge et nomme, quatre appelants qui relisent son motif) ; banc **trois étages 21/21**, **rouge-avant 21/21** ; suite **8 373/8 374**. **NON DÉPLOYÉ (`Q4`)**. **MISE À JOUR 20.08 17:45 (RETEST `P3` l.138 CLOS)** : la clause ⑤ est **PAYÉE À L’ÉCRAN** — `Box` à Bestand 0 rend son bouton `disabled: true` + « 🚫 KEIN BESTAND — KEINE EINZEL-ETIKETTEN », le groupé ATWS rend **(0)** grisé + « 🚫 KEINE ETIKETTEN FÜR DIESE AUSWAHL », **aucune fenêtre ouverte** (`window.open` compté à **0** sur deux gestes), le titre porte le **libellé** `ATWS / Warnsysteme` et non la clé, la contre-épreuve à **10 étiquettes** tient, et les **cinq** portes de la famille sont jouées une par une. ⚠ **CE QUI RESTE AVANT DE DÉCLARER LE TEST 60 CLOS** — et ce tick ne le déclare PAS : il faut relire clause par clause que ① (`n°287`), ② (`n°288`) et ⑤ (`n°289`) ont chacune leur verdict d’écran DANS CE CORPS, l’index ne suffisant pas (loi §6b). ⚠ **CONSTAT NEUF NÉ DE CETTE RE-MESURE** : le panneau Einzel-QR de cet écran est **invisible sous `Geschäftsführung`** (`admin={drole==="master"}`) alors que l’application dit partout ailleurs `master` **ou** `chefin` — ligne `RESERVE` l.151 + `Q6`, **gelé, aucun code touché** | n287 ✔ *(déployé, clos)*, **n288 ✔ DÉPLOYÉ ET RE-MESURÉ À L'ÉCRAN le 20.08 (10:37→10:49, `index-CsxoSj3H.js`)**, **n289 ✔ DÉPLOYÉ ET RE-MESURÉ À L’ÉCRAN le 20.08 (17:26→17:45, `index-CC1A6IK4.js`)** | **levées** : le sens `rueckgabe` du `n°288` **et** le chemin groupé du `n°289` sont joués. **MISE À JOUR 20.08 (RETEST `P1` l.137 CLOS)** : le `n°288` est **fermé pour de bon** — cinq mesures sur `index-CsxoSj3H.js`, différentiel `im Lager ↔ ausgegeben` joué dans les deux sens, contre-épreuve sans numéro d'unité, **porte du Mitarbeiter balayée à l'écran** (les deux cas nommés, du même texte), **sol rendu** (`4 im Lager · 6 draußen · gesamt 10`), console `error` 0, **350 `/rest/v1/` toutes `[200]`**. Reste au TEST 60 : **`n°289` et `n°286`** à re-mesurer à l'écran. ⚠ **DÉFAUT ADJACENT NÉ DE CETTE RE-MESURE** : `n°293` — une unité rendue **côté Lager** laisse la carte « NOCH BEI MIR » du Mitarbeiter debout (famille (ii), `meinMaterial` ne lit pas l'`einheitNr`) ; ligne `P1` neuve à la `RETEST-QUEUE`. **MISE À JOUR 20.08 (RETEST `P1` l.144 CLOS, corps l. 22981)** : le **`n°293` est corrigé, déployé (`index-DNwK51yk.js`) et re-mesuré à l'écran dans le même tick** — `NOCH BEI MIR (0)`, KPI `0 · 0 · 0 · 0`, badge d'onglet éteint, `MEIN VERLAUF` 19 → 20 avec le retour de 10:45, et l'aperçu du suivi rend ses **six** pièces à Alex Nguefack (avant : `1` + `5`). Aucune écriture, `10 = 4+6` avant comme après. **STATUS et IDENTITY refermés.** Nouveau défaut adjacent : **`n°294`** — `letzterEmpfaenger` ignore les retours, la puce « zuletzt bei » nomme encore l'homme qui a rendu ; ligne `P2` neuve |
-| 61 | **CLOS le 20.08** (PASS-JOUÉ, **7 clauses / 7**) ⟵ *corps l. 22258. Umbuchung `T12-C → T12-A` puis retour, joué à l'écran sur `index-B2n9kXbV.js`, profil Geschäftsführung, corrélation `P-K61-20260820-001`/`-002`.* **① motif obligatoire** : `.toast err` « Beide Baustellen angeben » puis « Der Grund des Transfers ist Pflicht », zéro écriture. **② destinataire planifié ou non** : `optgroup` « Auf der Ziel-Baustelle eingeplant » (1) vs « Andere (Grund Pflicht) » (68) ; le champ « Warum NICHT ein Eingeplanter? (Pflicht) » s'affiche **avant** le geste, et sans lui le refus est nommé — **avec** lui le transfert passe. **③ stock des deux chantiers** : T12-C **6 → 4**, T12-A **0 → 2**, Lager **immobile à 4**, `MENGE DRAUSSEN` **immobile à 6** — le matériel ne rentre pas, il continue (Wortlaut 124). **④ compte du Mitarbeiter** : `NOCH BEI MIR` 2 · T12-A, Verlauf en tête avec le motif. **⑤ confirmation du receveur** aux deux bouts : bloc « ÜBERGABE AM EINSATZORT BESTÄTIGEN (1) » → « Empfang bestätigt — alles angenommen ✓ », et côté Lager `⚠ Nicht angekommen` disparaît + statut **`UNTERWEGS → ZUGEWIESEN`**. **⑥ sa notification** : cloche du MA, « Material übernommen · P-TEST40-Kegel · 2 Stück · T12-A », âge « 5 Min. ». **⑦ le journal** : **56 → 58**, deux écritures `⇄ TRANSFER` au même horodatage. **SOL RENDU** à l'identique (4 im Lager · 6 draußen, KPI 1/1/6/0), console `error` **0**, **4 136** appels `/rest/v1/` **tous `[200]`** | **n290 ✔** *(corrigé `44ed09e2`, déployé le 20.08 à 08:40, **et RE-MESURÉ À L'ÉCRAN le 20.08 sur `index-DNwK51yk.js`** — RETEST `P2` l.139 `CLOSED`, différentiel complet A « seit 07:45 » → B « 08:24 » + « 12:26 » → A′ « 08:24 », corps du verdict en fin de ledger)*| **RÉSERVE (r) LEVÉE** : l'écran du Mitarbeiter EST atteignable par le groupe de nav « Mitarbeiter-Ansicht › » du Master — sans compte et sans déconnexion. Constat adjacent ouvert (`P3`) : le bouton de sortie de cette vue porte `title="Abmelden"` et ne déconnecte pas |
+| 61 | **CLOS le 20.08** (PASS-JOUÉ, **7 clauses / 7**) ⟵ *corps l. 22258. Umbuchung `T12-C → T12-A` puis retour, joué à l'écran sur `index-B2n9kXbV.js`, profil Geschäftsführung, corrélation `P-K61-20260820-001`/`-002`.* **① motif obligatoire** : `.toast err` « Beide Baustellen angeben » puis « Der Grund des Transfers ist Pflicht », zéro écriture. **② destinataire planifié ou non** : `optgroup` « Auf der Ziel-Baustelle eingeplant » (1) vs « Andere (Grund Pflicht) » (68) ; le champ « Warum NICHT ein Eingeplanter? (Pflicht) » s'affiche **avant** le geste, et sans lui le refus est nommé — **avec** lui le transfert passe. **③ stock des deux chantiers** : T12-C **6 → 4**, T12-A **0 → 2**, Lager **immobile à 4**, `MENGE DRAUSSEN` **immobile à 6** — le matériel ne rentre pas, il continue (Wortlaut 124). **④ compte du Mitarbeiter** : `NOCH BEI MIR` 2 · T12-A, Verlauf en tête avec le motif. **⑤ confirmation du receveur** aux deux bouts : bloc « ÜBERGABE AM EINSATZORT BESTÄTIGEN (1) » → « Empfang bestätigt — alles angenommen ✓ », et côté Lager `⚠ Nicht angekommen` disparaît + statut **`UNTERWEGS → ZUGEWIESEN`**. **⑥ sa notification** : cloche du MA, « Material übernommen · P-TEST40-Kegel · 2 Stück · T12-A », âge « 5 Min. ». **⑦ le journal** : **56 → 58**, deux écritures `⇄ TRANSFER` au même horodatage. **SOL RENDU** à l'identique (4 im Lager · 6 draußen, KPI 1/1/6/0), console `error` **0**, **4 136** appels `/rest/v1/` **tous `[200]`** | **n290 ✔** *(corrigé `44ed09e2`, déployé le 20.08 à 08:40, **et RE-MESURÉ À L'ÉCRAN le 20.08 sur `index-DNwK51yk.js`** — RETEST `P2` l.139 `CLOSED`, différentiel complet A « seit 07:45 » → B « 08:24 » + « 12:26 » → A′ « 08:24 », corps du verdict en fin de ledger)*| **RÉSERVE (r) LEVÉE** : l'écran du Mitarbeiter EST atteignable par le groupe de nav « Mitarbeiter-Ansicht › » du Master — sans compte et sans déconnexion. Constat adjacent ouvert (`P3`) : le bouton de sortie de cette vue porte `title="Abmelden"` et ne déconnecte pas. ⟵ **RÉGLÉ LE 20.08** : le constat a été **JOUÉ** (RETEST `P3` l.140, corps l. 23684) et il était vrai — clic mesuré, session **intacte** (jeton `1921` caractères, `chefin`), retour à `Zahlen-Cockpit`. Défaut **`n°297`** nommé (famille (ii) : `viewAs` non relu là où il décide du SENS), corrigé par une règle exportée unique (`lib/roles.js#maAnsichtAustritt`), déployé (`index-CmRK5kEf.js`) et **re-mesuré à l'écran dans le même tick** : `title="Zurück zur Disposition"` + flèche de retour, `Abmelden` = **0** dans cette vue, l'acte inchangé, et l'i18n prouvée à l'écran en `fr` et `tr`. Constat neuf, **non tranché** : la même vue **écrit** la langue du salarié (`P3` l.152) |
 | 62 | **ENTAMÉ le 20.08, NON CLOS — ET SANS CORPS** ⟵ *ligne écrite le 20.08 au titre du §6b : un TEST dont le terrain a produit un défaut ne peut pas rester rangé sous « non entamés ».* Sa clause ① (« motif obligatoire ») a été **jouée à l'écran** sur `index-B2n9kXbV.js` (vue `Mitarbeiter-Ansicht ›` de `T4-MA-STORNO`) et a produit le **`n°291`** — corrigé, poussé (`7ffb8a53`) et **déployé** (08:40). Le worker a été **tué** avant d'écrire le corps et avant la re-mesure. **MISE À JOUR 20.08 (RETEST `P1` l.141, corps l. 22833) : la dette de re-mesure est PAYÉE** — le `n°291` est rejoué à l'écran sur `index-CsxoSj3H.js`, motif nommé AVANT le geste, zéro fenêtre sans motif, refus avec motif abouti, avis lu chez le Lager. **Cela ne clôt PAS le TEST** : « retour au stock » et « ce que le Lager lit » ont été joués au titre du `n°291`, pas au titre des clauses du TEST 62, qui reste **sans corps**. | n291 ✔ *(déployé **et re-mesuré à l'écran le 20.08**)* | **NON CLOS ET NON SAUTABLE** — reste l'arrêt suivant du curseur en mode TESTS ; son corps s'écrit quand il est joué. Dette de re-mesure : **éteinte** (`RETEST-QUEUE` `P1` l.141 `CLOSED`). |
 | 63..100 | *non entamés* | — | |
 
@@ -23678,3 +23678,219 @@ Aucun code modifié ⇒ **aucun nœud d'`IMPACT-GRAPH` déplacé, aucune preuve
 écrans Material, restent **`VALID`** : leur chemin n'a pas bougé, et les deux
 cartes à chip `⚠ Code nicht eindeutig` du `n°287` ont d'ailleurs été relues
 intactes au passage (`FA Magnet` / `Gleismagnet bis 1000 Hz`).
+
+---
+
+# RETEST `P3` l.140 — « LE MOT DISAIT ABMELDEN ET NE DÉCONNECTAIT PERSONNE »
+
+**VERDICT : `PASS-JOUÉ`, ligne `CLOSED`. DÉFAUT `n°297` nommé, corrigé, déployé
+(`index-CmRK5kEf.js`, Version ID `62117c06-d944-4729-80de-5f7a761e0d84`) et
+RE-MESURÉ SUR LE CHUNK NEUF, dans le même tick.**
+
+Sujet : `T4-MA-STORNO`, atteint par le groupe de navigation
+« Mitarbeiter-Ansicht › » sous le profil **Geschäftsführung (`chefin`)**.
+Aucun objet `P-*` créé, aucune donnée d'exploitation touchée.
+
+## ⓪ CE QUI ÉTAIT EN FILE, ET CE QUE CE TICK EN A FAIT
+
+La ligne `P3` l.140 était un **constat écrit, pas joué** : elle décrivait, au vu
+du code, un bouton dont le mot ne correspondait pas à l'acte. Le contrat exige
+l'inverse — l'écran est le seul verdict. Ce tick a donc commencé par **jouer le
+geste**, et le constat est devenu une mesure.
+
+## ① AVANT — LE GESTE, JOUÉ EN PRODUCTION SUR `index-CC1A6IK4.js`
+
+Vue Mitarbeiter de `T4-MA-STORNO`, en-tête relu bouton par bouton :
+
+| bouton | `title` | texte | pictogramme |
+|---|---|---|---|
+| 1 | `Suchen` | 🔎 | — |
+| 2 | `Hell / Dunkel` | 🌙 | — |
+| 3 | `Benachrichtigungen` | `30` | cloche |
+| 4 | **`Abmelden`** | **VIDE** (icône seule) | `M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4` + `M16 17l5-5-5-5M21 12H9` |
+
+**Quatre boutons, une seule sortie.** Et sur cette sortie, le mot ET le dessin
+disaient la même chose : une porte, une flèche qui sort, « Abmelden ».
+
+État relevé **avant** le clic : en-tête `T4-MA-STORNO` · sidebar Dispo absente
+(`.mvs-grp` : 0) · `sessionStorage.josan_drole:…` = **`chefin`** ·
+`localStorage.sb-uvtruhrykxkvjutbzkup-auth-token` présent, **1921 caractères**.
+
+**UN clic sur ce bouton, et rien d'autre.**
+
+État relevé **après** : en-tête **`Zahlen-Cockpit`** · sidebar Dispo **revenue**
+(`.mvs-grp` présent) · `josan_drole` **toujours `chefin`** · jeton d'auth
+**toujours là, toujours 1921 caractères** · `input[type="password"]` : **0** ·
+toast : **aucun**.
+
+**Personne n'a été déconnecté.** Le bouton a rendu la main à la Disposition —
+ce qui est le bon **acte**. C'est son **nom** qui était faux.
+
+## ② LA CAUSE — FAMILLE (ii), UNE VALEUR QUE PERSONNE NE RELIT
+
+Le composant `MA` sert deux écrans, et un seul drapeau les sépare :
+
+* `screen==="ma"` (le salarié chez lui) → `onHome` = déconnexion réelle
+  (`App.jsx` l. 1048) ;
+* `screen==="dispo"` + `viewAsMa` (le Master qui regarde par ses yeux) →
+  `onHome` = `setViewAsMa(null)` (l. 1036), et le drapeau `viewAs` **est bien
+  passé** (l. 1035).
+
+Ce drapeau **était lu ailleurs** : `MaProfil` s'en sert pour masquer
+« BENACHRICHTIGUNGEN » et « Passwort ändern » (l. 9600/9603). Il n'était pas lu
+**au seul endroit où il change le SENS d'une commande** — l'unique porte de
+sortie de l'écran. C'est la signature exacte de la famille (ii).
+
+**Conséquence, dans les deux sens.** Celui qui veut vraiment se déconnecter
+depuis cette vue presse un bouton qui ne le fait pas ; celui qui veut seulement
+revenir hésite devant un bouton qui annonce qu'il va perdre sa session. Un seul
+bouton, deux malentendus.
+
+## ③ LE CORRECTIF — LE MOT SUIT L'ACTE, ET L'ACTE NE BOUGE PAS
+
+`onHome` **n'est pas touché**. Une règle neuve, exportée et benchable, décide le
+mot et le dessin — **un seul producteur**, lu par l'écran :
+
+```js
+// src/lib/roles.js
+export function maAnsichtAustritt(viewAs){
+  return viewAs
+    ? {art:"zurueck",  titel:"Zurück zur Disposition", ikone:"zurueck"}
+    : {art:"abmelden", titel:"Abmelden",               ikone:"logout"};}
+```
+
+`App.jsx` l. 8575 lit cette règle (`title={tt(a.titel)}`, `{I[a.ikone]}`), et
+l'icône `zurueck` — la flèche qui REVIENT, `M19 12H5M12 19l-7-7 7-7` — rejoint
+le jeu. **Le pictogramme compte autant que le mot** : sur un téléphone, le
+`title` ne se survole pas, on ne voit que le dessin.
+
+**AUCUNE RÈGLE MÉTIER N'EST INVENTÉE.** Ni droit, ni euro, ni statut ne bouge.
+Le SOLL vient de la mesure (l'acte réel est un retour) et de la **convention de
+l'application elle-même** : « Disposition » est son propre mot (onglet de
+connexion l. 1112, section du tiroir l. 1244), et `tt("Zurück zur Liste")`
+existe déjà (l. 5337) — même tournure, même verbe.
+**DÉCISION** : nommer l'acte est un choix d'implémentation, pas une règle de
+Wilfrid — **MOTIF** : l'acte, les droits et les données restent identiques ;
+seul le libellé d'une commande de navigation devient vrai.
+
+## ④ APRÈS — LE MÊME GESTE, LE MÊME SUJET, SUR `index-CmRK5kEf.js`
+
+Chunk relu au `script[src]` après rechargement complet : **`index-CmRK5kEf.js`**
+(l'ancien `index-CC1A6IK4.js` a disparu). Session reprise, `chefin`.
+
+| bouton | `title` | pictogramme |
+|---|---|---|
+| 4 | **`Zurück zur Disposition`** | **`M19 12H5M12 19l-7-7 7-7`** (flèche de retour) |
+
+`button[title="Abmelden"]` **dans cette vue = 0** (était 1).
+`button[title="Zurück zur Disposition"]` = **1**.
+
+Clic → en-tête `Zahlen-Cockpit`, sidebar revenue, `josan_drole` **`chefin`**,
+jeton **1921 caractères**, aucun écran de connexion. **L'acte est identique ;
+seul son nom a changé.**
+
+## ⑤ L'i18n EST PROUVÉE À L'ÉCRAN, PAS SEULEMENT AU BANC
+
+Différentiel **A → B → C → A** sur la langue **de la Disposition** (réglage du
+Master, `select.mbt-lang` — le sélecteur du salarié n'a **pas** été touché) :
+
+| langue | `title` lu sur le bouton, dans la vue MA |
+|---|---|
+| `de` | `Zurück zur Disposition` |
+| `fr` | **`Retour à l'Exploitation`** |
+| `tr` | **`Sevkiyata dön`** |
+| `de` (rendu) | `Zurück zur Disposition` |
+
+Les six langues vivent dans `i18n.auto.js` — et le générateur les préserve, car
+`scripts/complete-i18n.cjs` l. 106 moissonne déjà `lib/roles.js`. Le banc
+vérifie les cinq traductions **et** qu'aucune langue ne donne le même mot aux
+deux actes (assertions ⑬ ⑭).
+
+## ⑥ CONTRE-ÉPREUVE — LE VOISIN QUI PASSAIT DÉJÀ
+
+Côté Disposition, relu après déploiement : `button[title="Abmelden"]` = **1**,
+pictogramme **inchangé** (porte + flèche sortante), et le tiroir garde son
+`.side-out` « Abmelden ». **Le correctif n'a pas débordé sur les cas légitimes.**
+
+## ⑦ BALAYAGE DE FAMILLE — LE MOTIF, PAS LE FICHIER
+
+Motif cherché : **un libellé FIXE sur une commande dont l'acte DÉPEND du mode.**
+Quatre commandes portaient `I.logout` + « Abmelden » :
+
+| ligne | composant | acte de son `onHome` | verdict |
+|---|---|---|---|
+| 1232 | `ProfilWahl` | déconnexion réelle (l. 1038) | mot juste, intact |
+| 1544 | tiroir Dispo | déconnexion réelle (l. 1046) | mot juste, intact |
+| 1578 | en-tête Dispo | déconnexion réelle (l. 1046) | mot juste, intact |
+| 8575 | en-tête `MA` | **deux actes selon `viewAs`** | **le défaut, corrigé** |
+
+**Une seule occurrence à double sens dans toute l'application.** Le banc le
+verrouille : `{I.logout}` restants = **3** (assertion ⑫), et les trois montages
+qui déconnectent vraiment sont comptés eux aussi.
+
+## ⑧ LE BANC — TROIS ÉTAGES, ET LE ROUGE-AVANT QUI COMPTE
+
+`src/lib/__tests__/n297-das-wort-sagte-abmelden-und-meldete-niemanden-ab.test.js`
+
+* **UNIT** — la règle par la surface exportée de `lib/roles.js` (① à ⑤,
+  différentiel et repli inclus) ;
+* **ÉCRAN** — le dépôt n'a ni jsdom ni testing-library : le manque est prouvé
+  **sur la source** (⑥ à ⑨), comme `n°291`, `n°288` et `n°261` ;
+* **KETTE amont** — `legacy/App.jsx` → `lib/roles.js` : les deux montages
+  tendent vraiment le drapeau et l'acte mesurés (⑩ ⑪ ⑫) ;
+* **KETTE aval** — `lib/roles.js` → `i18n.js` : le mot traverse le vrai
+  traducteur et revient traduit dans les cinq langues (⑬ ⑭ ⑮).
+
+**15/15 vert. ROUGE-AVANT : 4/15 — ⑥ ⑧ ⑨ ⑫, TOUTES à l'étage ÉCRAN/AMONT.**
+C'est la mesure qui compte : la règle seule était déjà juste, et un banc qui ne
+l'aurait testée qu'elle aurait laissé le défaut revenir intact. Avec `roles.js`
+retiré en plus, la suite ne se collecte même pas (0 test).
+
+Suite complète : **8499/8499**. `eslint` : propre. Build : propre.
+
+## ⑨ BALAYAGE FINAL ET SOL RENDU
+
+* console niveau `warning` : **0 erreur, 0 avertissement** ;
+* réseau : **1005 appels `/rest/v1/`, tous `[200]`** — zéro 4xx/5xx ;
+* sol rendu : langue **`de`**, écran `Zahlen-Cockpit`, groupe
+  `MITARBEITER-ANSICHT ›`, `josan_drole` **`chefin`**, jeton **1921**, et le
+  seul `Abmelden` de la Dispo à sa place.
+
+**Invariant IDENTITY** : la session du Master traverse le geste sans changer —
+même jeton, même longueur, même profil, avant comme après, sur les deux chunks.
+MONEY, MATERIAL, TIME, STATUS : non touchés (aucune écriture métier).
+
+## ⑩ RÉSERVE HONNÊTE — LA CONTRE-ÉPREUVE DANS LA VUE MA RÉELLE
+
+Le cas symétrique — la vue Mitarbeiter **réelle** (`screen==="ma"`), où le mot
+« Abmelden » est **juste** — est **injouable à l'écran** : les comptes
+Mitarbeiter sont **désactivés** (Wilfrid, 18.08), et le contrat interdit d'en
+réactiver un pour un test. Il est prouvé **au banc**, assertion ⑪ : ce montage
+porte la déconnexion réelle **et ne passe pas** le drapeau `viewAs`.
+**Condition de sortie : un compte Mitarbeiter réactivé.**
+
+## ⑪ CE QUE LA RE-MESURE A FAIT SORTIR — ET QUE JE NE TRANCHE PAS
+
+Le sélecteur de langue de cette vue (`select.lang-sel.ma-lang`) a été relu à
+**`value = "tr"`** — la langue **du salarié** — pendant que l'écran s'affichait
+en allemand. Ce n'est pas incohérent : `setActiveLang` (l. 979-981) n'adopte la
+langue du salarié que si `screen==="ma"`.
+
+**Mais ce sélecteur n'est pas un témoin, c'est un CHAMP** : son `onChange`
+appelle `setStammdaten(...)` (l. 8501-8503) et **écrit pour de bon la langue de
+l'homme**, depuis une vue qui n'existe que pour regarder — et sans lire `viewAs`
+non plus, **même famille (ii)**, alors que `MaProfil` s'en sert deux lignes plus
+loin. **RIEN N'A ÉTÉ TOUCHÉ** : ce sélecteur n'a pas été manœuvré en production.
+**JE NE TRANCHE PAS** — « le Master peut-il modifier les réglages d'un salarié
+depuis la vue empruntée ? » est une règle de **droits**, donc à Wilfrid. Ligne
+`P3` neuve à la `RETEST-QUEUE` (l.152) : mesurer d'abord TOUT ce que cette vue
+peut écrire, puis poser la question avec la liste en main.
+
+## ⑫ PORTÉE SUR LES PREUVES EXISTANTES
+
+Le code touché est `lib/roles.js` (fonction **neuve**, aucun appelant existant
+déplacé), l'en-tête de `MA` dans `legacy/App.jsx` (un `title` et une icône) et
+cinq entrées de `i18n.auto.js` (**ajouts** seuls). L'`IMPACT-GRAPH` gagne un
+nœud ; **aucun nœud existant n'est déplacé**, donc **aucune preuve tierce ne
+devient `STALE`**. Les trois `STALE` connues (TEST 45 · n223, TEST 45 CLÔTURE,
+TEST 47 · n227) restent inchangées.

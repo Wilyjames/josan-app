@@ -745,3 +745,20 @@ C'est la règle du `n°266`, ici vérifiée sur l'autorité **neuve** du `n°295
 17.02.2027). Le `n°295` n'a pas touché ce garde. Sortie de réserve : une
 position dehors sur une Baustelle dont l'Einsatz au plan est **passé**
 (même condition que `RETEST-QUEUE` `P3` l.148).
+
+### n°297 — « sortir de la vue empruntée » (20.08)
+
+| geste écran | commande / handler | écriture | déclencheur | consommateur | écran aval |
+|---|---|---|---|---|---|
+| clic sur l'unique sortie de l'en-tête, vue `Mitarbeiter-Ansicht ›` | `onHome` = `setViewAsMa(null)` (App l. 1036) | **AUCUNE** — état React local, rien ne part au serveur | démontage de `<MA>`, montage de `<Dispo>` | `screen==="dispo" && !viewAsMa` (App l. 1039) | **`Zahlen-Cockpit`**, sidebar Dispo revenue |
+
+**Mesuré des deux côtés, avant et après correctif** : le jeton
+`sb-…-auth-token` reste présent et de **longueur identique (1921)**, et
+`sessionStorage.josan_drole` reste **`chefin`** — la session ne traverse aucun
+effet. **Le déclencheur ne manquait pas** (l'acte partait bien) : ce que le
+`n°297` a corrigé, c'est le NOM que l'écran donnait à cet effet.
+
+Le geste jumeau — clic sur `Abmelden` **de la Disposition** — mène, lui, à
+`onSignOut` (App l. 1046). **Non joué volontairement** : il détruirait la
+session de campagne, et l'invariant qui compte ici (l'acte du bouton de la vue
+empruntée) est prouvé sans lui.

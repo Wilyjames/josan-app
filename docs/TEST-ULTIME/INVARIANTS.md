@@ -1886,3 +1886,17 @@ deux variantes privées qui doublaient la première n'existent plus.
 
 **MATERIAL / TIME / IDENTITY / STATUS** — non touchés : ce tick n'a modifié
 aucun code et n'a laissé aucun objet en production.
+
+### n°297 (20.08) — IDENTITY, prouvée par ce que le geste NE change pas
+
+**IDENTITY** — « le même utilisateur garde une identité cohérente à travers les
+modules ». Le passage Disposition → vue empruntée → Disposition a été mesuré
+aux deux bouts, **avant et après correctif** : `sessionStorage.josan_drole` =
+`chefin` inchangé, et `localStorage.sb-…-auth-token` présent et de **longueur
+identique (1921 caractères)** aux quatre relevés. Aucun écran de connexion,
+aucun toast. **L'invariant tient — et c'était le cœur du défaut** : un bouton
+annonçait la rupture de cette identité alors que rien ne la touchait.
+
+**MONEY · MATERIAL · TIME · STATUS** : non touchés — le tick n'écrit aucune
+donnée métier (aucun objet `P-*` créé, aucun stock, aucune heure, aucun euro).
+Réseau du tick : **1005 appels `/rest/v1/`, tous `[200]`**.
