@@ -577,3 +577,40 @@ des `ausgabe`). Lecteurs : `offeneRueckgaben` (Lager) et `meinMaterial`
 `MaterialMaBereich` l.225 · `BaustellenPostfach` l.813 · `legacy/App.jsx`
 l.3159 et l.6508. **Avant le `n°290` il y avait DEUX calculs pour le même
 fait** — et tous deux comptaient des sorties éteintes.
+
+---
+
+## `n°287` — DE L'ÉTIQUETTE AU LECTEUR : la boucle fermée en production
+
+Mesuré de bout en bout le 20.08 09:23-09:24 sur `index-2U8b9eXL.js`. Ce
+chemin n'était **pas** dans ce registre : jusqu'ici on prouvait l'impression
+d'un côté et la lecture de l'autre, jamais le passage de l'une à l'autre.
+
+geste écran **« 🖨 3 Etiketten auf einmal drucken (Nr. 1–3) »**
+→ `MaterialVerfolgung.jsx#etikettenDrucken` (l. 269)
+→ `#etikettenListe` (l. 264) — `qrEinheiten(a, mat.qrEinzelKategorien)`
+   rend `[1,2,3]`, et **fabrique le texte du code** :
+   `matArtikelCode(a) + "-" + String(nr).padStart(3,"0")`
+→ `QrCode.jsx#druckeQrEtiketten` (l. 51) → fenêtre « Material-Etiketten ·
+   P-TEST40-Kegel », `.et-code` = **`M-DAFD86-002`** (lu dans son DOM)
+⟹ **l'objet physique porte maintenant ce texte**
+→ un humain le retape dans `Material-QR ▸ 📷 Scannen`
+→ `MaterialScan.jsx#treffer` (l. 29) → `logic.js#scanArtikel` (l. 517)
+→ `matTrefferListe("M-DAFD86-002")` **vide** → repli suffixe (l. 529) →
+   base `M-DAFD86` résolue, `einheitNr = 2`
+→ `onErkannt(id, 2)` (`MaterialVerfolgung.jsx` l. 995) → `setAktivEinheit(2)`
+→ `MaterialAktionSheet` : titre **`📦 P-TEST40-Kegel · Einheit 2`**, code
+   recomposé l. 77 par **la même expression** que l'imprimeuse →
+   **`📦M-DAFD86-002`**, et `matDeepLink(id, undefined, 2)` pour son QR.
+
+**Le déclencheur existe et il est appelé** — contre-épreuve de la famille (iii)
+sur ce chemin. Et la boucle est **fermée sur elle-même** : ce que
+l'imprimeuse écrit (l. 266) et ce que la fiche réaffiche après lecture
+(l. 77) sont la même expression ; c'est ce qui interdit à l'étiquette et au
+lecteur de re-diverger sans qu'un banc le voie.
+
+**Le chemin du REFUS, lui, s'arrête volontairement avant l'effet** :
+`M-MAGNET` → `scanArtikel` rend `{artikelId: null, mehrdeutig:[…]}` →
+`treffer` **retourne `false` sans appeler `onErkannt`** → le panneau de scan
+reste ouvert. Mesuré : aucun article ouvert. **Un non-effet est ici l'effet
+correct**, et il se prouve par ce que l'écran n'a PAS fait.

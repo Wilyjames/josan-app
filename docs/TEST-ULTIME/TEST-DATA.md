@@ -324,3 +324,26 @@ test existant. **Restent en production** : 4 mouvements de journal
 (`P-K61-20260820-001` ×2, `-002` ×2) — un mouvement ne s'efface pas, c'est la
 loi du module (`ausgabeStornieren` marque, ne supprime pas). Le **solde** est
 rendu à l'identique. Rien à nettoyer d'autre.
+
+---
+
+## RETEST `P1` l.135 — `n°287` · 20.08.2026 09:23-09:25
+
+**Aucun objet `P-*` neuf.** Un seul objet emprunté, et rendu :
+
+| rôle | objet | identifiant mesuré | état rendu |
+|---|---|---|---|
+| article support de la planche | `P-TEST40-Kegel` | `8437e1c3-1789-4b3f-974c-2f37c4dafd86` · code `M-DAFD86` | `qrAnzahl` **remis à vide**, vérifié à l'écran (bouton redevenu « 🖨 Einzeletikett »), stock intact `4 im Lager · 6 draußen · Bestand gesamt 10` |
+| article de contre-épreuve (lecture seule) | `GMSR` | code `M-TDGMSR` · Bestand 0 | non touché — ouvert, refermé |
+| articles de la collision (lecture seule) | `FA Magnet`, `Gleismagnet bis 1000 Hz` | tous deux code `M-MAGNET` | non touchés |
+
+**RIEN À NETTOYER.** Aucune Bewegung créée, aucune étiquette persistée (la
+planche est une fenêtre d'impression éphémère), aucun compte touché. Les
+deux seules écritures du tick sont l'aller-retour de `qrAnzahl`
+(`state:material` 114 → 115 → 116), tracées dans `STATE-DIFFS`.
+
+⚠ **À signaler à Wilfrid, pas à corriger par le worker** : `FA Magnet` et
+`Gleismagnet bis 1000 Hz` portent réellement le même code court `M-MAGNET`
+en production. L'application le NOMME désormais partout (chip + refus de
+scan) ; la **donnée** reste ambiguë. Changer le nom d'un article de
+Stammdaten est une décision métier.

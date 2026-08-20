@@ -3465,3 +3465,50 @@ confirmation à obtenir avant que la ligne quitte `UNTERWEGS`.
 à 07:35, s'affiche « 14.08.2026 » (Lager) et « 14.08.2026, 08:48 » (porteur).
 → défaut **`n°290`**, famille (ii), corrigé au dépôt, non déployé.
 Rien d'autre n'a bougé : ni euro, ni heure, ni statut de Schicht, ni compte.
+
+---
+
+## RETEST `P1` l.135 — `n°287` · emprunt et restitution de `qrAnzahl` · 20.08.2026 09:23-09:25
+
+Pourquoi une écriture en production : la clause ④ du retest exige un code
+d'unité **imprimé**. Or, mesuré à l'écran ce tick, **aucun** des 25 articles
+n'avait d'Einzel-QR actif — les 25 boutons disaient « 🖨 Einzeletikett »,
+donc aucune planche d'unités n'existait. Plutôt que de déclarer la clause
+prouvée par lecture de code, j'ai fabriqué la donnée manquante sur un objet
+**de la campagne** (`P-*`), joué la chaîne complète, puis restitué
+(semis `P-*`, leçon du 10.08).
+
+**BEFORE** — `Material ▸ Bestand & Radar`, fiche `P-TEST40-Kegel`
+(`8437e1c3-1789-4b3f-974c-2f37c4dafd86`) : champ « Anzahl Einzel-QR
+(optional) » = **vide**. Ligne d'inventaire : `10 Stück · 6 draußen · 4 Lager
+· Mindest 3`. Carte QR : bouton « **🖨 Einzeletikett** ». `state:material`
+version **114**.
+
+**ACTION** — ① `qrAnzahl = 3`, `Speichern` (toast « ✓ Artikel gespeichert ») ;
+② impression de la planche ; ③ lecture du code de l'étiquette n°2 dans le DOM
+de la fenêtre d'impression ; ④ saisie de ce code à la porte manuelle du scan ;
+⑤ `qrAnzahl` remis à **vide**, `Speichern`.
+
+**AFTER (après ①)** — carte QR : « **🖨 3 Etiketten auf einmal drucken
+(Nr. 1–3)** ». Planche : **3** étiquettes, `M-DAFD86-001 / -002 / -003`.
+Ligne d'inventaire **inchangée** : `10 Stück · 6 draußen · 4 Lager · Mindest 3`.
+`state:material` **115**.
+
+**AFTER (restitué)** — champ vide, carte QR revenue à « **🖨 Einzeletikett** »,
+ligne d'inventaire identique au BEFORE (`4 im Lager · 6 draußen`).
+`state:material` **116**.
+
+**EXPECTED_CHANGES** — un seul paramètre d'impression change, deux fois, sur
+un seul article. `qrAnzahl` ne crée aucun mouvement, ne touche ni le Bestand
+ni un chantier ni un compte.
+
+**UNEXPECTED_CHANGES** — **AUCUN**, et c'est mesuré, pas supposé : le journal
+réseau de la session ne contient que **deux** écritures, les miennes —
+`PATCH app_state key=state:material version=114` puis `version=115`, toutes
+deux `[200]`, chacune accompagnée de son `eventlog` (775 puis 776) et de son
+`eventlog_archiv` (189 puis 190). Aucune autre `PATCH`/`POST` de toute la
+session. Ni euro, ni heure, ni statut, ni mouvement de matériel.
+
+⚠ **Note d'architecture** : `state:material` est encore une clé du blob KV
+`app_state` — le Bereich `material` n'est pas migré ; c'est la **phase M**,
+postérieure au TEST 100. Rien à corriger ici, c'est l'état attendu.

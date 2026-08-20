@@ -1510,3 +1510,46 @@ bout de la suite complète. Deux ticks se sont fermés entre l'écriture fautive
 **MONEY / MATERIAL / TIME / STATUS — non touchés** par ce tick : aucune
 écriture en production, aucun geste métier joué.
 **SINGLE_SOURCE — non touché.**
+
+---
+
+## RETEST `P1` l.135 — `n°287` · 20.08.2026
+
+**MATERIAL — PROUVÉ, et sur les trois temps de l'emprunt.**
+`P-TEST40-Kegel` : `Bestand gesamt 10 = 4 im Lager + 6 draußen` — identique
+**avant** la pose de `qrAnzahl=3`, **pendant** (carte QR relue : `4 im Lager ·
+6 draußen`), et **après** la restitution. `stock0 + entrées - sorties +
+retours = stock1` tient trivialement : **aucune entrée, aucune sortie, aucun
+retour** n'ont été créés. `qrAnzahl` est un paramètre d'impression, pas une
+quantité — l'écran vient de le démontrer plutôt que de le supposer.
+
+**IDENTITY — PROUVÉ PAR SON CAS LE PLUS DUR : deux objets, un seul code.**
+`FA Magnet` (Absperrung, groupe FA) et `Gleismagnet bis 1000 Hz`
+(Signalmittel, groupe Signalisierung) portent réellement `M-MAGNET` en
+production. L'invariant ne dit pas « un code = un objet » — il dit que le
+même objet garde **une** identité cohérente d'un module à l'autre. Ici
+l'application refuse d'**élire** l'un des deux et les **nomme** tous les
+deux, aux deux endroits qui comptent : là où l'étiquette se fabrique (chip
+sur chaque carte, nommant l'autre) et là où elle se lit (refus nommé). Un
+code ambigu ne fabrique donc plus une fausse identité.
+⚠ **La donnée, elle, reste ambiguë** : l'écran la signale, il ne la répare
+pas. Réparer une Stammdaten est une décision de Wilfrid.
+
+**MONEY / TIME — non touchés** : les deux seules écritures du tick sont
+l'aller-retour de `qrAnzahl` (`state:material` 114→115→116), sans euro ni
+heure. Vérifié au journal réseau : aucune autre `PATCH`/`POST` de la session.
+
+**STATUS — non touché** : aucun objet n'a changé d'état. La garde d'unité
+« 🚫 Diese QR-Einheit ist bereits im Lager » s'est affichée sur les deux
+fiches ouvertes par code d'unité — elle **empêche** une transition, elle n'en
+provoque aucune.
+
+**SINGLE_SOURCE — un point renforcé.** Le texte du code d'unité a **deux**
+producteurs (`MaterialVerfolgung.jsx` l. 266 pour l'imprimeuse,
+`MaterialAktionSheet.jsx` l. 77 pour la fiche) — mais c'est **la même
+expression** `matArtikelCode(a) + "-" + padStart(nr,3,"0")`, et la boucle
+imprimée → relue l'a confirmée à l'écran (`M-DAFD86-002` des deux côtés).
+Ce n'est pas encore **une** autorité au sens strict : deux copies d'une
+expression peuvent diverger en silence. **Consigné, non traité** — extraire
+un `matEinheitCode(artikel, nr)` unique serait un refactor, hors de la SOLL
+de ce retest.

@@ -21924,6 +21924,75 @@ en commentaire) ; aucune règle métier touchée.
 loi de campagne interdit de déployer sur une suite rouge. Le correctif
 attend au dépôt comme celui du `n°286`.
 
+#### ⚑ RE-MESURE À L'ÉCRAN — 20.08.2026 09:15→09:31 · `n°287` REFERMÉ
+
+Le gel a été levé par Wilfrid (`44ed09e2`), le correctif est parti à 08:40.
+Ce qui suit est la **re-mesure en production** exigée par la loi de campagne,
+sur le build **`index-2U8b9eXL.js`** relu au `script[src]`, session
+**Geschäftsführung**. Verdict : **`PASS-JOUÉ`**.
+
+**① LE REFUS EST NOMMÉ, ET IL N'OUVRE RIEN.** `M-MAGNET` saisi dans
+`Material-QR ▸ 📷 Scannen` → « **Dieser Code gehört zu mehreren Artikeln —
+bitte in der Artikelliste öffnen: FA Magnet / Gleismagnet bis 1000 Hz** ».
+Aucun article ouvert. La preuve n'est pas seulement l'absence de fiche : le
+**panneau de scan est resté ouvert avec sa valeur**, or `MaterialScan.jsx`
+ne le ferme que par `onErkannt` — donc `onErkannt` n'a pas été appelé.
+
+**② LE CODE D'UNITÉ, BOUCLÉ DE BOUT EN BOUT SUR UNE PLANCHE RÉELLEMENT
+IMPRIMÉE.** La clause exigeait un code d'unité **imprimé** ; or aucun des
+25 articles n'avait d'Einzel-QR actif — les 25 boutons disaient « 🖨
+Einzeletikett », donc **aucune planche d'unités n'existait**. Plutôt que de
+déclarer la clause prouvée par lecture de code, j'ai fabriqué la donnée
+manquante sur un objet de campagne : `qrAnzahl = 3` posé sur
+`P-TEST40-Kegel`. Bouton devenu « 🖨 3 Etiketten auf einmal drucken
+(Nr. 1–3) » ; planche ouverte ; **code lu DANS le DOM de l'étiquette n°2 =
+`M-DAFD86-002`** ; ce code retapé à la porte manuelle → « **📦
+P-TEST40-Kegel · Einheit 2** », ligne de code `📦M-DAFD86-002`, `4 im Lager
+· 6 draußen · Bestand gesamt: 10`, `Aktuell auf Baustellen: 🚧 T12-C 6`.
+**`qrAnzahl` restitué à vide et vérifié à l'écran** (bouton redevenu « 🖨
+Einzeletikett », stock intact). Contrôle secondaire : `M-TDGMSR-003` →
+« 📦 GMSR · Einheit 3 ».
+
+**③ LE CHIP, SUR LES DEUX CARTES, CHACUNE NOMMANT L'AUTRE.** `FA Magnet`
+→ « ⚠ CODE NICHT EINDEUTIG · **AUCH: GLEISMAGNET BIS 1000 HZ** » ;
+`Gleismagnet bis 1000 Hz` → « ⚠ CODE NICHT EINDEUTIG · **AUCH: FA MAGNET** ».
+
+**④ CONTRE-ÉPREUVE.** `M-TDGMSR` → ouvre « 📦 GMSR » (`🚩M-TDGMSR`,
+Signalmittel, Bestand 0), sans un toast. Le différentiel est complet : même
+geste, même écran, code ambigu → refusé en nommant ; code unique → ouvert.
+Ce n'est donc **pas** « une porte de trop ».
+
+**⑤ CONTRE-ÉPREUVE D'ABSENCE DE FAUX POSITIF, SUR LA GRILLE ENTIÈRE.** Et
+c'est **la capture d'écran** qui m'a sauvé d'une mesure partielle : le DOM
+seul ne montrait que 17 cartes, l'image a révélé un **second onglet de
+Lager**. `Baustellen-Lager` **17** + `Büro & Firmen-Inventar` **8** = **25**
+cartes ; **un seul** code en doublon dans tout l'inventaire (`M-MAGNET`) ;
+**exactement 2 chips** ; les **23** codes uniques n'en portent aucun.
+
+**⑥ SANTÉ.** Console `error` = **1** : l'unique `ERR_CONNECTION_CLOSED` vers
+`*.supabase.co`, **présent avant le premier geste** et jamais reparu →
+artefact machine (leçon `n°271`), pas un défaut d'application. Réseau :
+**2754 appels Supabase, TOUS `[200]`**, zéro 4xx/5xx — dont mes **deux
+seules** écritures (`state:material` v114 → 115 → 116, journalisées
+`eventlog` 775 puis 776, `eventlog_archiv` 189 puis 190). Aucune autre
+`PATCH`/`POST` de toute la session.
+
+**CE QUE CETTE RE-MESURE NE FERME PAS**, et qui est écrit plutôt que tu :
+· la **donnée** reste ambiguë — `FA Magnet` et `Gleismagnet bis 1000 Hz`
+  portent réellement `M-MAGNET` ; l'écran le **nomme**, il ne le **corrige**
+  pas, et renommer une Stammdaten est une décision de Wilfrid ;
+· `matCodeKollisionen` n'a toujours **aucun consommateur d'écran** (revérifié
+  au dépôt) → RESERVE (q) maintenue ;
+· le texte du code d'unité a **deux producteurs** (`MaterialVerfolgung.jsx`
+  l. 266 et `MaterialAktionSheet.jsx` l. 77) — identiques aujourd'hui,
+  prouvés égaux à l'écran, mais deux copies d'une même règle peuvent
+  re-diverger : c'est **exactement** la forme de dette qui a produit le
+  `n°287`. Ligne `P3` neuve à la `RETEST-QUEUE`, invariant SINGLE_SOURCE.
+
+⇒ **RESERVE (p) LEVÉE** : `matCodeMehrdeutig` passe `COVERED` à
+l'`ABDECKUNG`. Clauses **TEST 60.①** et **TEST 60.②** passent `COVERED` à
+la `WORTLAUT-COVERAGE`.
+
 ---
 
 ### DÉFAUT `n°288` — LE REFUS DE LA DOUBLE SORTIE N'EXISTE QU'À L'ÉCRITURE, JAMAIS À L'ÉCRAN

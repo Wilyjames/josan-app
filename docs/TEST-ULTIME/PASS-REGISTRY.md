@@ -328,3 +328,25 @@ objet neuf, aucun compte touché.
 | empreinte | banc `szenario.28-rezeptur` **33/33** (08:53:38, 2,36 s) · scripts de mesure `docs/AUTOPILOT/local/mesure-registre.mjs` et `mesure-registre-avant.mjs` (état `44ed09e2~1` extrait par `git show`) |
 | invariants | **IDENTITY** rétabli et re-mesuré |
 | ce qui reste | famille (iii) : le garde d'unicité n'a pas de déclencheur à l'écriture → ligne `P3` neuve |
+
+---
+
+## RETEST `P1` l.135 — `n°287` · 20.08.2026
+
+| champ | valeur |
+|---|---|
+| unité | RETEST `P1` l.135 — `n°287`, « l'étiquette et le lecteur parlaient différemment » |
+| type | re-mesure **À L'ÉCRAN** d'un correctif déployé et jamais rejoué |
+| verdict | **PASS-JOUÉ** |
+| freshness | **FRESH** — joué le 20.08 entre 09:15 et 09:31 sur le build actuellement en production |
+| commit | correctif `7c71d363`…`539a123c` (série `n°286`–`n°291`), déployé 08:40 ; ce commit porte la preuve |
+| build chargé en production | **`index-2U8b9eXL.js`** — relu au `script[src]` au boot de ce tick |
+| profils / écrans | **Geschäftsführung** (accès Administration/Disposition) · `Material-QR ▸ 📷 Scannen` · `Material-QR ▸ 📦 Artikel` (onglets `Baustellen-Lager` **et** `Büro & Firmen-Inventar`) · `Material ▸ Bestand & Radar` (fiche article) · fenêtre d'impression `Material-Etiketten · P-TEST40-Kegel` |
+| nœuds traversés | `material/logic.js#scanArtikel` · `#matTrefferListe` (privée) · `#matCodeMehrdeutig` · `#matArtikelCode` · `#qrEinheiten` · `#etikettenAnzahl` · `#einheitFehler` · `components/MaterialScan.jsx#treffer` · `components/MaterialVerfolgung.jsx` (carte QR, `etikettenListe`, `etikettenDrucken`, `onErkannt`) · `components/MaterialAktionSheet.jsx` (titre, `code`, garde d'unité) · `components/QrCode.jsx#druckeQrEtiketten` · `lib/qr.js#matDeepLink` |
+| faits autoritaires | **refus nommé** : « Dieser Code gehört zu mehreren Artikeln — bitte in der Artikelliste öffnen: FA Magnet / Gleismagnet bis 1000 Hz » · **chips** : `FA Magnet` → « ⚠ CODE NICHT EINDEUTIG · AUCH: GLEISMAGNET BIS 1000 HZ », `Gleismagnet bis 1000 Hz` → « ⚠ CODE NICHT EINDEUTIG · AUCH: FA MAGNET » · **planche imprimée** : 3 étiquettes, `M-DAFD86-001 / -002 / -003` · **lecture** : `M-DAFD86-002` → `📦 P-TEST40-Kegel · Einheit 2`, `4 im Lager · 6 draußen · Bestand gesamt: 10`, `🚧 T12-C 6` · `M-TDGMSR` → `📦 GMSR` · `M-TDGMSR-003` → `📦 GMSR · Einheit 3` · **25 cartes, 1 collision, 2 chips** |
+| empreinte | `src/modules/material/logic.js` l. 473-544 (`matCodeMehrdeutig`, `matCodeKollisionen`, `matTrefferListe`, `scanArtikel`) · l. 548-571 (`qrEinheiten`, `etikettenAnzahl`) · `MaterialScan.jsx` l. 29-47 · `MaterialVerfolgung.jsx` l. 264-268 (`etikettenListe`), l. 957-976 (chip + bouton), l. 995 (`onErkannt`) · `MaterialAktionSheet.jsx` l. 77, l. 119 · `QrCode.jsx` l. 51-79. **Équivalence de forme prouvée par le code ET par l'écran** : `MaterialVerfolgung.jsx` l. 266 (ce qu'on IMPRIME) et `MaterialAktionSheet.jsx` l. 77 (ce qu'on AFFICHE après lecture) construisent la même expression `matArtikelCode(a) + "-" + padStart(nr,3,"0")` — et la planche réellement imprimée a rendu `M-DAFD86-002`, que la porte manuelle a rouvert |
+| corrélation | objet de campagne `P-TEST40-Kegel` = `8437e1c3-1789-4b3f-974c-2f37c4dafd86` (`M-DAFD86`) — **emprunté puis restauré dans le même tick** (voir `STATE-DIFFS`) |
+| invariants | **MATERIAL** : `Bestand gesamt 10 = 4 im Lager + 6 draußen` avant, pendant et après l'emprunt — aucun mouvement créé, `qrAnzahl` n'est qu'un paramètre d'impression · **IDENTITY** : `M-MAGNET` désigne deux objets distincts, l'écran le DIT au lieu d'en élire un |
+| console / réseau | console `error` = **1**, l'unique `ERR_CONNECTION_CLOSED` vers `*.supabase.co` **antérieur au premier geste** et jamais reparu → artefact machine (leçon `n°271`) · réseau : **2754 appels Supabase, tous `[200]`**, zéro 4xx/5xx |
+| ce qui reste | RESERVE (q) **maintenue** : `matCodeKollisionen` n'a toujours aucun consommateur d'écran (revérifié au dépôt : seuls `logic.js` et les bancs l'appellent) · la collision `M-MAGNET` **elle-même n'est pas réparée** — l'écran la NOMME, il ne la corrige pas ; corriger une Stammdaten est une décision de Wilfrid, pas du worker |
+| preuves | `docs/AUTOPILOT/local/n287-chips-magnet.png` · `n287-refus-M-MAGNET.png` · `n287-reseau.txt` (2754 lignes) |
