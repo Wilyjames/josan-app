@@ -4034,3 +4034,41 @@ pictogramme inchangé.
 
 **Différentiel de langue A→B→C→A** (réglage du Master seul) : `de` → `fr`
 « Retour à l'Exploitation » → `tr` « Sevkiyata dön » → `de` rendu.
+
+## RETEST `P3` l.148 — semis `P-RETEST-l148-20260820-001` (20.08.2026, `index-CFQtxrWI.js`)
+
+**BEFORE**
+- `P-TEST40-Kegel` (`M-DAFD86`, bestand **10**) : `4 im Lager · 6 draußen`
+- KPI `Material-QR ▸ 📊 Übersicht` : `1 ARTIKEL DRAUSSEN · 1 BAUSTELLEN MIT MATERIAL · 6 MENGE DRAUSSEN · **0 ÜBERFÄLLIG**`
+- `RÜCKGABEN OFFEN (1)` : « 📦 P-TEST40-Kegel · 🚧 T12-C · 6 draußen · seit 20.08.2026 · 👤 noch bei Alex Nguefack · 6 »
+- `🤖 VORSCHLÄGE DES RADARS (0)` — « Keine offenen Vorschläge — alles im grünen Bereich. »
+- `Material ▸ Bestand & Radar` : `RÜCKGABE-RADAR (0)`
+- `state:material` **v133**, `state:notifv2` **v889**
+
+**ACTION**
+1. Ausgabe `T6-BAU-AUSFALL` · **2** · `Alain Pierre Nguemnang` (motif d'écart exigé et fourni)
+2. Ausgabe `T6-BAU-AUSFALL` · **1** · `Azem Alija` (idem)
+3. lecture de la carte `rueckgabe_faellig`, du radar, des KPI
+4. Rückgabe `T6-BAU-AUSFALL` · **3**, ouverte par `✓ Rückgabe-Prozess öffnen · 3` **de la carte elle-même**
+
+**AFTER (au pic, avant nettoyage)**
+- `1 im Lager · 9 draußen` — `10 = 1 + 9`
+- KPI : `1 · **2** · **9** · **1 ÜBERFÄLLIG**`
+- `RÜCKGABEN OFFEN (2)` : la ligne semée porte `⏰ ÜBERFÄLLIG`, « 3 draußen · seit 20.08.2026 · 👤 noch bei Azem Alija · 1 · 👤 noch bei Alain Pierre Nguemnang · 2 » + « 📵 AZEM ALIJA — KEINE KONTAKTDATEN HINTERLEGT »
+- `🤖 VORSCHLÄGE DES RADARS (2)` : `rueckgabe_faellig` + `nachbestellen`
+- `RÜCKGABE-RADAR (1)` : « P-TEST40-Kegel · 3 draußen (T6-BAU-AUSFALL · **seit 20.08.26**) »
+- `NACHBESTELL-RADAR (1)` : « Verfügbar 1 < Mindest 3 — fehlen 2 Stück · 9 draußen »
+
+**AFTER (après nettoyage) = BEFORE, à la pièce près**
+`4 im Lager · 6 draußen` · KPI `1 · 1 · 6 · 0` · `RÜCKGABEN OFFEN (1)` (T12-C seule) · `VORSCHLÄGE (0)`
+
+**EXPECTED_CHANGES** — `+3` dehors puis `−3` ; `BAUSTELLEN MIT MATERIAL` 1→2→1 ; `ÜBERFÄLLIG` 0→1→0 ; les deux radars allumés puis éteints ; `state:material` v133→**v137** (4 écritures), `state:notifv2` v889→**v900** (11).
+
+**UNEXPECTED_CHANGES** — **AUCUN.**
+- La position voisine `T12-C` est restée **mot pour mot** identique aux trois états, y compris pendant que le radar comptait `1 ÜBERFÄLLIG` : « 6 draußen · seit 20.08.2026 · 👤 noch bei Alex Nguefack · 6 ».
+- `ARTIKEL DRAUSSEN` est resté **1** au pic (même article, deux chantiers) — le compteur ne s'est pas laissé tromper par la seconde position.
+- **Aucune autre clé du KV n'a été écrite** que `state:material` et `state:notifv2` : le geste Material n'a pas débordé sur un autre Bereich (règle de collision).
+- Verrou optimiste `version=eq.N` **chaîné sans trou** sur les 15 écritures — aucune écriture perdue.
+- Console `error` **et** `warning` : **0 / 0**. `/rest/v1/` : **1 840 appels, 1840 × [200]**.
+
+**INVARIANT** `MATERIAL` : `stock0 + entrées − sorties + retours = stock1` → `4 − 3 + 3 = 4` ✓, somme = **10** aux quatre états.

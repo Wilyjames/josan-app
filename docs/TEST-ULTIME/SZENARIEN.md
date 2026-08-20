@@ -24717,3 +24717,255 @@ réactivé ni désactivé, aucun `Abmelden`. Navigateur laissé authentifié sur
 ⚠ **QUATRIÈME TICK CONSÉCUTIF** : l'outil a déposé ses fichiers (capture,
 journal réseau) à la **racine du dépôt** malgré un nom relatif ; déplacés à la
 main dans `docs/AUTOPILOT/local/`, racine revérifiée **vide** de `.png`.
+
+---
+
+# RETEST `P3` l.148 — LA SURFACE `MaterialVorschlaege` DU `n°294` : **`PASS-JOUE`**
+
+**Mode** RETEST · **curseur** `P3` l.148 (`node docs/AUTOPILOT/local/compte-file.cjs`) ·
+**build** `index-CFQtxrWI.js` · **profil** Disposition / `GESCHÄFTSFÜHRUNG`,
+session du profil disque **reprise, pas rejouée**.
+
+## ① POURQUOI CE TICK N'A PAS REQUALIFIÉ LA LIGNE EN `RESERVE`
+
+Le `NEXT_ACTION` du tick précédent proposait de traiter la l.148 comme la
+l.146 : elle porte `RESERVE` dans son propre texte et `OPEN` dans sa colonne
+d'état. **Les deux situations ne sont pas de même nature, et la différence
+commande tout :**
+
+- la l.146 est bloquée par une **RÈGLE** — quel seuil le `RÜCKGABE-RADAR`
+  applique appartient à Wilfrid (`Q5`, `OUVERT`). Aucune donnée ne la
+  débloque : c'est la définition d'`injouable` ;
+- la l.148 était bloquée par une **DONNÉE** — « aucune position échue
+  n'existe aujourd'hui ». Or la campagne **sait fabriquer une donnée** : un
+  semis `P-*`, joué par les gestes de l'application, puis défait. C'est
+  jouable, donc cela se joue.
+
+Requalifier la l.148 en `RESERVE` aurait été **classer sans instruire**.
+
+## ② LE SEMIS — CE QU'IL FALLAIT, ET COMMENT IL A ÉTÉ CONSTRUIT
+
+La carte `rueckgabe_faellig` n'existe que si `offeneRueckgaben` rend
+`ueberfaellig = !!(ende && ende < now)` — donc il fallait **du matériel
+dehors sur une Baustelle dont le dernier jour au plan est passé**, porté par
+**deux** personnes dont **une sans téléphone ni e-mail**.
+
+**Le chantier.** `Material ▸ semaine KW 33 · 10.08-16.08.26` :
+`T6-BAU-AUSFALL — Baustellen-Tage: **Mo 10.08.26**`, un seul jour, **dix
+jours avant aujourd'hui**. Onze semaines existent au plan (KW 32 … KW 33/76) ;
+`T6-BAU-AUSFALL` n'apparaît que dans celle-là.
+
+**Les porteurs.** `Stammdaten ▸ MITARBEITER (69)`, lus **dans les `input.value`
+et non dans l'`innerText`** (les cellules sont des champs) : **40** des 69
+n'ont **ni** téléphone **ni** e-mail. Choisis :
+- `Alain Pierre Nguemnang` — tel `004917662415655`, mail `anguemnang@yahoo.fr`
+  (les **deux** coordonnées, pour éprouver les **deux** boutons) ;
+- `Azem Alija` — **tel vide, mail vide**.
+
+**L'article.** `P-TEST40-Kegel`, code `M-DAFD86`, **4 im Lager · 6 draußen**
+(sur `T12-C`, position préexistante, laissée intacte).
+
+**Les deux gestes**, par la vraie porte (`Material-QR ▸ 📦 Artikel ▸
+Ausgeben / Zurücknehmen ▸ ➡ Materialausgabe starten`), corrélation
+`P-RETEST-l148-20260820-001` écrite dans la Notiz des deux mouvements :
+1. `T6-BAU-AUSFALL` · **2** · `Alain Pierre Nguemnang` → `4 → 2 im Lager` ;
+2. `T6-BAU-AUSFALL` · **1** · `Azem Alija` → `2 → 1 im Lager`.
+
+**Garde rencontrée et honorée** : aucun des deux n'étant planifié sur
+`T6-BAU-AUSFALL`, le formulaire a **ouvert un champ de motif obligatoire**
+(`z. B. kurzfristig eingesprungen, holt für das Team ab`) — la règle « un
+écart exige son motif » s'applique aussi à l'Ausgabe, et elle a été servie.
+
+## ③ LE VERDICT — LA CARTE EXISTE, ET C'EST BIEN CELLE DU `n°294`
+
+`Material-QR ▸ 🤖 Vorschläge` est passé de **(0)** à **(2)**. La carte
+`.mat-vorschlag-card.rot`, lue au DOM :
+
+| élément | mesuré à l'écran |
+|---|---|
+| titre | `↩ P-TEST40-Kegel von „T6-BAU-AUSFALL“ zurückholen` |
+| chip | `RÜCKGABE FÄLLIG` (classe `rot`, `prioritaet: hoch`) |
+| détail | `3 noch draußen — Einsatz laut Plan beendet (**2026-08-10**).` |
+| porteurs | `👤 Noch bei: **Azem Alija · 1**` · `👤 Noch bei: **Alain Pierre Nguemnang · 2**` |
+| contact 1 | `span.fns` : `💬 **Kontakt zu Azem Alija nicht hinterlegt**` |
+| contact 2 | `span.contact-actions` : `💬` + `✉` |
+| bouton | `✓ Rückgabe-Prozess öffnen · **3**` |
+
+**C'est mot pour mot ce que le `n°294` a corrigé** — et les deux moitiés du
+correctif sont prouvées séparément :
+
+- **la part par porteur** : `1 + 2 = 3`, la quantité de la position. Avant le
+  `n°294`, la carte nommait **le dernier servi** avec **toute** la quantité ;
+- **le contact par porteur** : celui **sans** coordonnées est **nommé**, et il
+  **ne masque pas** celui qu'on peut joindre — les deux tiennent la même
+  ligne, côte à côte.
+
+**Charnière prouvée aux deux bouts** :
+- **amont Einsatzplan → aval carte** : `KW 33`, `T6-BAU-AUSFALL`, `Mo
+  **10.08.26**` (écran Material) → détail de la carte `Einsatz laut Plan
+  beendet (**2026-08-10**)`. Même date, deux écrans, deux modules ;
+- **amont Stammdaten → aval `ContactActions`** : `tel 004917662415655` /
+  `anguemnang@yahoo.fr` (champs Stammdaten) →
+  `href="https://wa.me/**4917662415655**?text=Hallo **Alain**, bitte bring
+  das Material „**P-TEST40-Kegel**“ von der Baustelle „**T6-BAU-AUSFALL**“
+  zurück ins Lager. Danke!"`, `title="WhatsApp · Alain Pierre Nguemnang"` et
+  `href="mailto:**anguemnang@yahoo.fr**"`,
+  `title="E-Mail schreiben · Alain Pierre Nguemnang"`. **Le bon objet, la
+  bonne personne, le bon chantier** — le `00` initial tombé pour `wa.me`,
+  le prénom seul dans le message (`.split(" ")[0]`) ;
+- **carte → procédure** : `✓ Rückgabe-Prozess öffnen · 3` ouvre la
+  confirmation `Baustelle: T6-BAU-AUSFALL · Menge: 3 · Die Buchung erfolgt
+  erst am Ende der geöffneten QR-Prozedur.`, puis la fiche de Rückgabe
+  **pré-remplie sur `T6-BAU-AUSFALL` et `3`** — et **non** sur `T12-C`, qui
+  est pourtant **premier** dans la liste. La pré-sélection vient donc bien du
+  Vorschlag, pas du hasard de l'ordre.
+
+**Second Vorschlag, cohérent** : `🛒 Nachbestellen: P-TEST40-Kegel — Nur 1 im
+Lager (Mindest 3).` → `✓ Übernehmen · **2**`. `3 − 1 = 2`.
+
+## ④ CE QUE LE MÊME SEMIS A RÉVÉLÉ AILLEURS — DEUX FAITS, AUCUNE DÉCISION
+
+**(t) EST LEVÉE.** La `RESERVE (t)` (« le `RÜCKGABE-RADAR` est vide par son
+propre filtre », l.139 ⑤ du `n°290`) demandait une donnée : la voici.
+`Material ▸ Bestand & Radar` rend **`RÜCKGABE-RADAR (1)`** —
+`P-TEST40-Kegel · 3 draußen (T6-BAU-AUSFALL · seit 20.08.26)`. La branche
+non vide du radar **est rendue**, sans erreur console.
+
+**LA DIVERGENCE DE `Q5` / l.146 EST DÉSORMAIS OBSERVABLE — sur une seule
+ligne.** Le tick précédent a conclu, à raison sur la donnée du jour, que les
+deux règles rendaient toutes deux `0` et qu'aucune donnée ne les séparait.
+**Le semis les sépare** :
+
+> section : « Material, dessen letzter Stand **älter als 7 Tage** ist … »
+> ligne   : « P-TEST40-Kegel · 3 draußen (T6-BAU-AUSFALL · **seit 20.08.26**) »
+
+**Dehors depuis zéro jour, listé par une section qui promet sept.** Le
+`RÜCKGABE-RADAR` affiche donc une position que **son propre sous-titre
+exclut**. La règle du **code** (`ueberfaellig`, Einsatz fini le 10.08) la
+retient ; la règle du **texte** (ancienneté > 7 j) la rejette. Les deux ne
+disent plus la même chose sur une donnée réelle.
+
+**AUCUN SEUIL N'A ÉTÉ CHOISI. `Q5` reste `OUVERT`, la l.146 reste `RESERVE`,
+aucun défaut n'est nommé.** Ce tick ne fait que retirer la seconde moitié du
+motif de la réserve : elle ne tient plus que par `Q5`, c'est-à-dire par la
+décision de Wilfrid — pas par un manque de mesure. La mesure est faite.
+
+## ⑤ STATE DIFF — RIEN N'A BOUGÉ QUI NE DEVAIT BOUGER
+
+| | AVANT | APRÈS SEMIS | APRÈS NETTOYAGE |
+|---|---|---|---|
+| `ARTIKEL DRAUSSEN` | 1 | 1 | **1** |
+| `BAUSTELLEN MIT MATERIAL` | 1 | 2 | **1** |
+| `MENGE DRAUSSEN` | 6 | 9 | **6** |
+| `ÜBERFÄLLIG` | **0** | **1** | **0** |
+| `VORSCHLÄGE DES RADARS` | (0) | (2) | **(0)** |
+| `RÜCKGABEN OFFEN` | (1) | (2) | **(1)** |
+| `P-TEST40-Kegel` | 4 im Lager · 6 draußen | 1 · 9 | **4 · 6** |
+
+`EXPECTED_CHANGES` : les sept lignes ci-dessus, `+3` puis `−3`.
+`UNEXPECTED_CHANGES` : **aucun**. La position voisine `T12-C` est restée
+**mot pour mot** identique d'un bout à l'autre — « `📦 P-TEST40-Kegel · 🚧
+T12-C · 6 draußen · seit 20.08.2026 · 👤 noch bei Alex Nguefack · 6` » —
+avant comme après, y compris pendant que le radar comptait `1 ÜBERFÄLLIG`.
+
+`MATERIAL` (invariant) tenu à chaque étape : `10 = 4+6` → `10 = 2+8` →
+`10 = 1+9` → `10 = 4+6`. `stock0 + entrées − sorties + retours = stock1` :
+`4 − 3 + 3 = 4`.
+
+## ⑥ NETTOYAGE — PAR LE BOUTON DE LA CARTE ELLE-MÊME
+
+Le semis a été défait par `✓ Rückgabe-Prozess öffnen · 3` **de la carte
+mesurée**, ce qui prouve le bouton et rend le matériel du même geste :
+Rückgabe `T6-BAU-AUSFALL · 3 · einsatzbereit`, Notiz
+`P-RETEST-l148-20260820-001 · Saat zurueckgenommen (Aufraeumen)`. Les deux
+Vorschläge ont disparu ensemble — le `rueckgabe_faellig` (plus rien dehors)
+et le `nachbestellen` (Lager revenu à 4 ≥ Mindest 3).
+
+**Ce qui reste en production** : les **trois mouvements** au Journal (2
+Ausgaben + 1 Rückgabe), tous portant `P-RETEST-l148-20260820-001`. C'est de
+l'**historique**, et l'historique ne se supprime pas — le supprimer serait
+détruire une trace réelle pour faire joli. Registré à `TEST-DATA`.
+
+## ⑦ SANTÉ — CONSOLE, RÉSEAU, ET CE QUI A ÉTÉ ÉCRIT
+
+- `browser_console_messages` niveau `error` **et** `warning` : **0 / 0**, sur
+  toute la durée du tick, semis compris.
+- `/rest/v1/` : **1 840 appels, `1840 × [200]`** — **zéro 4xx, zéro 5xx**
+  (journal `docs/AUTOPILOT/local/l148-network-final.txt`).
+- **15 écritures**, toutes `[200]`, **et rien d'autre n'a été touché** :
+  `state:material` **×4** (`v133→134` Ausgabe 1, `134→135` Ausgabe 2,
+  `135→136` puis `136→137` Rückgabe) et `state:notifv2` **×11**
+  (`v889→…`). Aucune autre clé du KV n'a été écrite : le geste Material
+  n'a **pas** débordé sur un autre Bereich. Le verrou optimiste
+  (`version=eq.N`) est resté **chaîné sans trou** — aucune écriture perdue.
+- Capture : `docs/AUTOPILOT/local/l148-vorschlag-rueckgabe-faellig.png`.
+  ⚠ la capture **par élément** a expiré (`Timeout 4987 ms`, « waiting for
+  element to be stable ») ; la capture **de viewport** a réussi. Le verdict
+  ci-dessus ne repose de toute façon pas sur l'image mais sur le DOM lu
+  champ par champ — c'est la règle de la campagne, et c'est heureux.
+
+## ⑧ CONSTAT NÉ EN CHEMIN — LE `×` D'UNE MODALE EST INCLIQUABLE
+
+En ouvrant `Material-QR ▸ 📷 Scannen`, **le clic sur le `×` de la modale a
+été refusé par le navigateur** : « `<header class="mainbar no-print">`
+intercepts pointer events ». Ce n'est **pas** un artefact d'automate — mesuré
+à la main :
+
+```
+document.elementFromPoint(1012.7, 51.7)  →  <header class="mainbar no-print">
+```
+
+Le bouton de fermeture est à `y = 52`, l'en-tête fait **69 px** de haut : le
+`×` est **dessous**. `Escape` ne ferme pas. Les autres commandes de la même
+modale (`M-XXXXXX`, `Öffnen`, à `y = 246` et `314`) sont, elles, atteignables.
+**La modale s'utilise mais ne se ferme pas par son propre bouton.**
+
+**Le mécanisme est au dépôt, et il est général** — `src/styles.js` **l.1001** :
+
+```css
+.content>*{animation:fadeUp .30s ease both}
+```
+
+`animation-fill-mode: both` **fige l'état final pour toujours** ; l'état final
+est un `transform`, que Chromium calcule en `matrix(1, 0, 0, 1, 0, 0)` —
+identité, mais **différent de `none`**. Un `transform` non nul crée un **bloc
+conteneur** pour les descendants `position: fixed` **et** un **contexte
+d'empilement**. Conséquence mesurée : le `.modal-bg` (`z-index: 50`) n'est
+plus fixé au **viewport** mais à `.ln-mgmt.mat-verf`, et son `z-index` est
+**enfermé** sous celui de l'en-tête (`z-index: 15`) — dont il ne peut plus
+passer devant. La preuve tient dans une seule mesure : le « fond » de la
+modale, qui devrait couvrir `0,0 → 1440,900`, mesure
+`x=262 · y=91 · 1152 × 197` — **la boîte de `.ln-mgmt`**, pas l'écran.
+
+**Famille (iii), le déclencheur manquant** : le `onClick` est juste, il est
+lu, il ne sera jamais appelé — rien ne peut plus l'atteindre.
+
+**Portée** : la règle vise `.content > *`, soit **toute vue de premier
+niveau** ; toute modale `position: fixed` non portée par un portail y est
+soumise. La **conséquence visible** (le `×` sous l'en-tête) dépend de la
+géométrie de chaque modale et **n'a été mesurée que sur celle-ci**. Le
+balayage de famille est **dû au moment où le défaut sera joué**, pas
+supposé ici.
+
+**NON CORRIGÉ, ET VOLONTAIREMENT** : hors unité de ce tick (§ATOMIC TICK).
+Porté à la `RETEST-QUEUE` en `P2`, comme le `n°297` l'a été depuis le
+TEST 61. Il n'est **pas** nommé `n<NNN>` tant qu'il n'est pas joué : le
+numéro se prend avec le banc à deux étages, le correctif et la re-mesure.
+
+## ⑨ CE QUI N'A PAS ÉTÉ JOUÉ, ET POURQUOI
+
+- **`✕ Ablehnen` de la carte** : hors du `n°294` (le correctif porte les
+  l.73, 82-88, 97-102 — porteurs et contacts). De plus le refus écrit une
+  décision durable dans `state:material.vorschlagEntscheidungen`, sans porte
+  d'annulation à l'écran : la jouer laisserait un résidu en production pour
+  éprouver une surface qui n'est pas celle de cette ligne.
+- **Aucun compte n'a été activé, désactivé ni déconnecté.** Tout a été joué
+  sous l'accès qui fonctionne, comme l'exige la contrainte d'accès du 18.08.
+- `docs/ANFORDERUNGEN-WORTLAUT.md` **jamais ouvert en écriture**.
+
+## ⑩ FICHIERS DE L'OUTIL
+
+⚠ **CINQUIÈME TICK CONSÉCUTIF** : capture et journaux réseau déposés à la
+**racine du dépôt** malgré un nom relatif ; déplacés à la main dans
+`docs/AUTOPILOT/local/`, racine revérifiée **vide** de `.png` et de
+`l148-*`.
