@@ -12,7 +12,7 @@ STATUS=✅ **TICK FERMÉ — TEST 61 JOUÉ ET CLOS, 7 CLAUSES SUR 7, PASS-JOUÉ.
   **⑧ ÉCRIT COMME NON PROUVÉ** : rien n'est déployé, donc le `n°290` n'est **pas** re-mesuré à l'écran. Ligne `P2` ouverte à la file avec sa procédure de dégel.
 LAST_CLOSED=**TEST 61** (PASS-JOUÉ, 7/7). Le **TEST 60 reste OUVERT** — dette de déploiement seule.
 NEXT_DEFECT=**n291**
-LAST_COMMIT=*(commit du tick, voir git log)* · LAST_BUILD=**`index-B2n9kXbV.js` EN PRODUCTION, INCHANGÉ** — **CINQ** correctifs prouvés attendent au dépôt : `n°286`, `n°287`, `n°288`, `n°289`, `n°290`
+LAST_COMMIT=`cb55d819` (commit du tick, poussé) · LAST_BUILD=**`index-B2n9kXbV.js` EN PRODUCTION, INCHANGÉ** — **CINQ** correctifs prouvés attendent au dépôt : `n°286`, `n°287`, `n°288`, `n°289`, `n°290`
 AUTH_STATE=**authentifié** — onglet Josan retrouvé au boot, aucun re-login, profil **Geschäftsführung** (jamais déconnecté ; la sortie de la Mitarbeiter-Ansicht n'est PAS une déconnexion malgré son libellé)
 OPEN_RESERVES=inchangées sauf une : (a) Büro sans jour Büro validé ; (b) durée du férié Büro ; (c) chip `⚠` du `n°273` ; (d) case `rechnr` du Wochenplan ; (e) les deux dispenses du `n°274` ; (h) 3ᵉ occurrence du `n°275` ; (j) mois de BUREAU SEUL ; (k) recettes ↔ chantiers sur factures RÉELLES ; (l) `Konto`/`Gegenkonto` DATEV vides ; (n) destruction serveur du `n°283` ; (o) Lohnart DATEV — `RESERVE(Q3)` ; (p) chip `matCodeMehrdeutig` ; (q) `matCodeKollisionen` sans consommateur ; (s) refus de la fenêtre bloquée (`n°289`) injouable. ⟵ **(r) SUPPRIMÉE : l'écran du Mitarbeiter EST atteignable** (voir ③).
 REOPENED_CHAINS=aucun · REOPENED_AXES=aucun · REOPENED_TESTS=aucun
