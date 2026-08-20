@@ -485,3 +485,18 @@ complet** (et non sur l'écran vivant, qui n'aurait rien prouvé du serveur).
 
 **Aucun objet `P-*` créé ce tick, donc aucun à nettoyer.** Les deux lignes de
 journal (`00:01`, `00:02`) restent — c'est la trace, elle ne s'efface pas.
+
+## TEST 62 — REFUS DU MATÉRIEL · corrélation `P-K62-20260821-001` · 21.08.2026
+
+| objet | nature | rôle dans la chaîne | état à la fin |
+|---|---|---|---|
+| remise `depot` du **20.08 12:44** · `P-TEST40-Kegel` · **2** · T12-C · dest. **Alex Nguefack** | mouvement **préexistant**, réellement ouvert (jambe du différentiel `n°290`, jamais répondue) | **l'objet refusé** | `annahme: "abgelehnt"`, `empfangBestaetigt: false`, chip rouge au Journal, `⚠ Nicht angekommen` retiré — **état métier définitif, non réversible par l'application** |
+| remise `depot` du **20.08 12:26** · `P-TEST40-Kegel` · **2** · T12-B · dest. **Alex Nguefack** | mouvement **préexistant** | **TÉMOIN — délibérément non touché** | **inchangée** : `UNTERWEGS`, chip `⇄ Transfer` seul, `⚠ Nicht angekommen` toujours offert. **Terrain déjà prêt pour le TEST 63** (réception partielle) |
+| mouvement `rueckgabe` **2** · T12-C · `quelle: annahme_abgelehnt` | **créé par le refus lui-même**, pas par un montage | le retour au stock | présent au Journal (l. 1), `notiz` = « Annahme abgelehnt — P-K62-20260821-001 Falsche Ware — Kegel nicht bestellt » |
+| `P-TEST40-Kegel` | article `P-*` préexistant | support de la mesure | **6 im Lager · 4 draußen** (était 4 / 6), gesamt **10** inchangé |
+| `Alex Nguefack` | compte réel de production | auteur du refus | **aucun compte activé, désactivé ni déconnecté** — joué par la vue `Mitarbeiter-Ansicht ›` de l'Administrator |
+
+**AUCUN OBJET `P-*` CRÉÉ CE TICK, DONC AUCUN À NETTOYER.** Et rien à rendre :
+un refus **est** un acte métier abouti. Les 2 pièces restent au Lager, la
+remise reste marquée — inventer un chemin pour « dé-refuser » serait fabriquer
+une règle.

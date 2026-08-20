@@ -836,3 +836,38 @@ verdicts d'origine du TEST 60 étaient **`STALE` sans que personne l'ait
 code modifié sous lui. Les six clauses sont donc **rejouées**, et les lignes
 `l.137` / `l.138` / `l.155` gardent leur valeur d'**historique**, pas de preuve
 courante.
+
+| **TEST 62 — REFUS DU MATÉRIEL**, **3 clauses / 3** | TEST (P1) | **PASS-JOUE** | **`FRESH`** | `2c3b4ea0` (état au boot ; **aucune ligne de code touchée de tout le tick**, aucun déploiement) | **`index-DOh7t1Rx.js`** (relu au `script[src]` au début ET à la fin, inchangé) | **Administrator** + vue `Mitarbeiter-Ansicht › Alex Nguefack` ; écrans pivots : carte `ÜBERGABE AM EINSATZORT BESTÄTIGEN`, `NOCH BEI MIR`, `MEIN VERLAUF`, Material ▸ QR-Verfolgung ▸ (📦 Artikel, 🕓 Journal, 📡 Echtzeit), centre de notifications, Protokoll (Verlauf — wer hat was getan) | `material/repository.js#uebergabeBestaetigen` · `notifications/ereignisse.js#materialUebergabeAnnahmeNotif` · `material/logic.js#artikelStand`, `#meinMaterial`, `#materialPlanStatus` · `MaterialMaBereich.jsx` (branche `abgelehnt`) · `MaterialVerfolgung.jsx` (chip `annahme==="abgelehnt"`, garde `⚠ Nicht angekommen`) · `lib/ereignislog#logEreignis` | faits : quantité refusée **2**, `erhalten` **0**, stock Lager **4→6**, draußen **6→4**, gesamt **10**, Journal **85→86**, cloche **83→84**, MEIN VERLAUF **24→25**, ÜBERGABE **(2)→(1)**, NOCH BEI MIR **6→4** | corrélation `P-K62-20260821-001` ; preuve : corps `SZENARIEN.md` § « TEST 62 » (l. 25451), captures `T62-c1-modal-refus.png`, `T62-c2-ma-apres-refus.png`, `T62-c3-journal-lager.png`, `T62-c3-protokoll.png`, journaux `T62-net-clause1.txt` / `T62-net-final.txt` / `T62-console.txt` (21.08) |
+
+**FRAÎCHEUR — POURQUOI CETTE PREUVE EST `FRESH` ET NON HÉRITÉE.** Le `n°291`
+du terrain du TEST 62 avait été joué le 20.08 sur `index-CsxoSj3H.js`. Depuis,
+`MaterialMaBereich.jsx` n'a pas bougé, mais **le chunk, si** (`n°299`,
+`n°300`, `n°301`, `n°302`). La règle posée à la clôture du TEST 60 —
+*« la fraîcheur d'un TEST est celle de sa clause la plus ancienne »* — a donc
+été appliquée : **les trois clauses sont jouées sur `index-DOh7t1Rx.js`, dans
+ce tick, sur une remise réelle**. Aucune valeur n'est recopiée d'un tick
+antérieur.
+
+**⚠ PÉREMPTION ANNONCÉE, ÉCRITE LE JOUR MÊME — Q7 (Wortlaut 162) RENDRA CETTE
+PREUVE `STALE`.** Pendant ce tick, Wilfrid a tranché Q7 (`c8ba06bd`) : la
+`Mitarbeiter-Ansicht` **devient LECTURE SEULE**. Or c'est **par cette vue** que
+le geste du TEST 62 a été joué — les comptes salariés sont désactivés pendant
+la campagne, il n'existait aucune autre porte. Ce que cela change, et ce que
+cela ne change pas :
+
+* **NE CHANGE PAS** — les trois clauses portent sur `uebergabeBestaetigen` et
+  ses consommateurs : motif obligatoire, retour au stock, ce que le Lager lit.
+  Ce sont des propriétés du **fait métier**, mesurées avec de vraies valeurs.
+  Elles restent vraies quel que soit l'écran qui déclenche le refus.
+* **CHANGE** — le **point d'entrée** du geste. Dès que la `P1` **l.7** sera
+  livrée, le bouton `✗ Ablehnen` sous `viewAs` sera masqué ou inerte, et
+  **cette preuve-ci ne sera plus rejouable telle quelle**.
+
+**DONC** : la ligne TEST 62 ci-dessus est `FRESH` **au commit `c8ba06bd`**, et
+elle passe `STALE` **le jour où la `P1` l.7 est déployée** — sans attendre
+qu'un worker s'en aperçoive. Le re-jeu minimal exigé à ce moment : **clause ①
+seulement** (le différentiel motif vide / motif renseigné), par le chemin qui
+survit — la **procuration nommée** que Q7 préserve explicitement
+(« l'Einsatzplanner confirme depuis SON écran ») ou un compte salarié réel si
+la campagne en récupère un. Les clauses ② et ③ ne dépendent d'aucun écran
+d'entrée : elles restent acquises.

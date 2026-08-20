@@ -83,7 +83,7 @@ nommés sont corrigés/re-mesurés, les réserves sont écrites avec leur motif.
 | 59 | **CLOS** (PASS-JOUÉ, verdict au corps l. 17269) ⟵ *ligne écrite le 19.08* | n257 ✔ | **4 réserves écrites** : `défectueux` prouvé par le vide *(levée depuis, RETEST P3 n°263)* ; « par Mitarbeiter » à un seul porteur *(levée depuis, n°264)* ; volet Material du Postfach non vu rempli *(levée depuis, n°259)* ; `materialPlanStatus` compte une Übergabe FEHLGESCHLAGEN comme en attente |
 | 60 | **CLOS le 21.08** (PASS-JOUÉ, **6 clauses / 6**) ⟵ *CLÔTURE écrite en fin de ledger. Les six clauses sont **REJOUÉES À L'ÉCRAN** sur le build courant `index-DOh7t1Rx.js`, profil Administrator — pas héritées : `MaterialVerfolgung.jsx` avait bougé **deux fois** (`n°299`, `n°300`) et `App.jsx` une fois depuis les preuves d'origine, et la preuve de ⑤ datait d'AVANT les deux.* **① étiquettes** : 25 cartes sur deux Lager, `M-MAGNET` seul doublon, **exactement 2 chips** se nommant l'un l'autre, 23 codes uniques sans chip. **② scan à la prise** : `M-MAGNET` → refus nommé au caractère près, modal resté ouvert, aucune fiche ; `M-DAFD86-002` → **`📦 P-TEST40-Kegel · Einheit 2`**, `4 im Lager · 6 draußen · gesamt 10`, `🚧 T12-C 6`, et la garde « 🚫 bereits im Lager » **avant** le formulaire. **③ scan au retour** : course **A→B→B′→A′** entière rejouée sur `SH2 Scheibe` unité 1 — **37 → 36+1 → 37**, toasts `✓ Ausgegeben an P-TEST13-BAU · 1` puis `✓ Zurück ins Lager · 1`, **Journal (85)** avec ses deux lignes horodatées ; et **B′ paie le `n°288` dans le sens `ausgabe`** : « 🚫 bereits ausgegeben », bouton `disabled`, **le formulaire ne s'ouvre pas**. **④ QR périmé** : `toast warn` « Artikel nicht gefunden (QR veraltet?) » capturé par un observateur posé **avant le premier script de la page**, URL nettoyée, rien d'ouvert — contre-épreuve id vivant → la fiche s'ouvre (le maillon du `n°300` tient). **⑤ Einzel-QR** : ATWS allumé → 4 chips « 0 ETIKETTEN » + « 🚫 KEIN BESTAND », boutons `disabled`, groupé **(17)→(13)** puis **(0) `disabled`** + « 🚫 KEINE ETIKETTEN FÜR DIESE AUSWAHL », **`window.open` = 0** sur deux gestes ; contre-épreuve `signalmittel` **(7)** → planche titrée du **libellé**, 7 `.etikett` / 7 `svg`. **⑥ photo** : différentiel `direkt` (0 `input[type=file]`, bouton **actif**) ↔ `depot` (« FOTO DES ABLAGEORTS \* », bouton **`disabled`**). **SANTÉ** : console **0 erreur / 0 avertissement**, **986 `rest/v1` toutes `[200]`**, **983 `GET` pour 3 `PATCH`** (`state:material` 138→141), sol rendu et revérifié (37 im Lager, 6 interrupteurs éteints, (17), 0 chip) | **n287 ✔**, **n288 ✔**, **n289 ✔** — les trois déployés, re-mesurés, et **chacun avec son verdict d'écran DANS le corps** : la dette du §6b est éteinte | **(q)** collision `M-MAGNET` dans les Stammdaten **livrées** : nommée partout, non réparée — renommer une Stammdaten appartient à Wilfrid ; `matCodeKollisionen` sans consommateur d'écran · branche **caméra** de `MaterialScan` injouable (pas de caméra au poste de campagne) · **`Q6`** panneau Einzel-QR invisible sous `Geschäftsführung` — **règle de droits, pas une clause du TEST**, gelée |
 | 61 | **CLOS le 20.08** (PASS-JOUÉ, **7 clauses / 7**) ⟵ *corps l. 22258. Umbuchung `T12-C → T12-A` puis retour, joué à l'écran sur `index-B2n9kXbV.js`, profil Geschäftsführung, corrélation `P-K61-20260820-001`/`-002`.* **① motif obligatoire** : `.toast err` « Beide Baustellen angeben » puis « Der Grund des Transfers ist Pflicht », zéro écriture. **② destinataire planifié ou non** : `optgroup` « Auf der Ziel-Baustelle eingeplant » (1) vs « Andere (Grund Pflicht) » (68) ; le champ « Warum NICHT ein Eingeplanter? (Pflicht) » s'affiche **avant** le geste, et sans lui le refus est nommé — **avec** lui le transfert passe. **③ stock des deux chantiers** : T12-C **6 → 4**, T12-A **0 → 2**, Lager **immobile à 4**, `MENGE DRAUSSEN` **immobile à 6** — le matériel ne rentre pas, il continue (Wortlaut 124). **④ compte du Mitarbeiter** : `NOCH BEI MIR` 2 · T12-A, Verlauf en tête avec le motif. **⑤ confirmation du receveur** aux deux bouts : bloc « ÜBERGABE AM EINSATZORT BESTÄTIGEN (1) » → « Empfang bestätigt — alles angenommen ✓ », et côté Lager `⚠ Nicht angekommen` disparaît + statut **`UNTERWEGS → ZUGEWIESEN`**. **⑥ sa notification** : cloche du MA, « Material übernommen · P-TEST40-Kegel · 2 Stück · T12-A », âge « 5 Min. ». **⑦ le journal** : **56 → 58**, deux écritures `⇄ TRANSFER` au même horodatage. **SOL RENDU** à l'identique (4 im Lager · 6 draußen, KPI 1/1/6/0), console `error` **0**, **4 136** appels `/rest/v1/` **tous `[200]`** | **n290 ✔** *(corrigé `44ed09e2`, déployé le 20.08 à 08:40, **et RE-MESURÉ À L'ÉCRAN le 20.08 sur `index-DNwK51yk.js`** — RETEST `P2` l.139 `CLOSED`, différentiel complet A « seit 07:45 » → B « 08:24 » + « 12:26 » → A′ « 08:24 », corps du verdict en fin de ledger)*| **RÉSERVE (r) LEVÉE** : l'écran du Mitarbeiter EST atteignable par le groupe de nav « Mitarbeiter-Ansicht › » du Master — sans compte et sans déconnexion. Constat adjacent ouvert (`P3`) : le bouton de sortie de cette vue porte `title="Abmelden"` et ne déconnecte pas. ⟵ **RÉGLÉ LE 20.08** : le constat a été **JOUÉ** (RETEST `P3` l.140, corps l. 23684) et il était vrai — clic mesuré, session **intacte** (jeton `1921` caractères, `chefin`), retour à `Zahlen-Cockpit`. Défaut **`n°297`** nommé (famille (ii) : `viewAs` non relu là où il décide du SENS), corrigé par une règle exportée unique (`lib/roles.js#maAnsichtAustritt`), déployé (`index-CmRK5kEf.js`) et **re-mesuré à l'écran dans le même tick** : `title="Zurück zur Disposition"` + flèche de retour, `Abmelden` = **0** dans cette vue, l'acte inchangé, et l'i18n prouvée à l'écran en `fr` et `tr`. Constat neuf, **non tranché** : la même vue **écrit** la langue du salarié (`P3` l.152) |
-| 62 | **ENTAMÉ le 20.08, NON CLOS — ET SANS CORPS** ⟵ *ligne écrite le 20.08 au titre du §6b : un TEST dont le terrain a produit un défaut ne peut pas rester rangé sous « non entamés ».* Sa clause ① (« motif obligatoire ») a été **jouée à l'écran** sur `index-B2n9kXbV.js` (vue `Mitarbeiter-Ansicht ›` de `T4-MA-STORNO`) et a produit le **`n°291`** — corrigé, poussé (`7ffb8a53`) et **déployé** (08:40). Le worker a été **tué** avant d'écrire le corps et avant la re-mesure. **MISE À JOUR 20.08 (RETEST `P1` l.141, corps l. 22833) : la dette de re-mesure est PAYÉE** — le `n°291` est rejoué à l'écran sur `index-CsxoSj3H.js`, motif nommé AVANT le geste, zéro fenêtre sans motif, refus avec motif abouti, avis lu chez le Lager. **Cela ne clôt PAS le TEST** : « retour au stock » et « ce que le Lager lit » ont été joués au titre du `n°291`, pas au titre des clauses du TEST 62, qui reste **sans corps**. | n291 ✔ *(déployé **et re-mesuré à l'écran le 20.08**)* | **NON CLOS ET NON SAUTABLE** — reste l'arrêt suivant du curseur en mode TESTS ; son corps s'écrit quand il est joué. Dette de re-mesure : **éteinte** (`RETEST-QUEUE` `P1` l.141 `CLOSED`). |
+| 62 | **CLOS le 21.08** (PASS-JOUÉ, **3 clauses / 3**) ⟵ *corps l. 25451. Une remise réelle refusée de bout en bout, sur `index-DOh7t1Rx.js`, profil Administrator + vue `Mitarbeiter-Ansicht › Alex Nguefack`, corrélation `P-K62-20260821-001`. **Aucun objet fabriqué** : la remise `depot` du 20.08 12:44 (T12-C, 2 pièces) attendait réellement ; sa jumelle T12-B a été **gardée intacte comme témoin**.* **① motif obligatoire, en DIFFÉRENTIEL A → B** : motif vide → `toast err` « Grund oben in „Zustand / Besonderheiten“ — Pflicht. » **et `dialogs: []`** — la fenêtre ne s'ouvre PAS (c'est le `n°291`), section toujours (2), et **1 197 appels `/rest/v1/` TOUS `[GET]` : zéro écriture** ; motif renseigné → le `title` de garde **disparaît**, la fenêtre s'ouvre (« Material wirklich KOMPLETT ablehnen? » / **« Ja, komplett ablehnen »**, le `n°145` revérifié), refus abouti. **② retour au stock** : **4 im Lager · 6 draußen → 6 im Lager · 4 draußen**, **gesamt 10 immobile** ; KPI MENGE DRAUSSEN 6→4 ; côté homme ÜBERGABE (2)→(1), **NOCH BEI MIR 6→4**, MEIN VERLAUF 24→25. **③ ce que le Lager lit, sur TROIS surfaces** — *Journal* **85→86** (`↩ Rückgabe · **2** · T12-C · **Lager** · « Annahme abgelehnt — P-K62-20260821-001 … » · erfasst von **Alex Nguefack** `), et l'Ausgabe d'origine porte le chip **`red :: Annahme abgelehnt`** tandis que son `⚠ Nicht angekommen` **disparaît** — le **témoin T12-B, non refusé, garde son chip bleu seul et son bouton** ; *cloche* **83→84**, item `p-wichtig` « Material-Übergabe **abgelehnt** · **2 zurück ins Lager** · Grund: … » (**le `n°144` repayé** : jamais « · 0 · ») ; *Protokoll* « annahme abgelehnt · Ausgabe in Prüfung → **abgelehnt** · 💬 motif · **menge: 2 · erhalten: 0 · abgelehnt: 2** ». **SANTÉ** : console **0/0**, **2 337 `rest/v1` toutes `[200]`**, **exactement 4 `PATCH`** (material, notifv2, eventlog, eventlog_archiv), **zéro POST/PUT/DELETE**, **zéro objet `P-*` créé** | **n291 ✔** *(déjà déployé et re-mesuré le 20.08 ; ce corps prouve qu'il l'était **pour les bonnes raisons**, sur le chunk du jour)* | **AUCUNE RÉSERVE** — toutes les portes du TEST sont jouables sous l'accès qui fonctionne, et toutes sont jouées. **Constat adjacent, non tranché, enfilé `P2`** : le `STANDORT` d'une ligne « Plan (Mosaik) » nomme `T14-MA-B`, qui a **tout rendu**, au lieu d'Alex Nguefack qui détient les 4 — `materialPlanStatus` l. 1049-1051 fait **la lecture trop courte que le `n°258` a réparée une ligne plus haut** (famille (ii)). Non nommé `n<NNN>` : pas encore joué, et pas une clause de ce TEST |
 | 63..100 | *non entamés* | — | |
 
 **CE QUE CETTE TABLE A TROUVÉ.** La campagne se croyait au TEST 43. Elle est en
@@ -25445,3 +25445,273 @@ désormais son verdict d'écran **dans ce corps** — la dette du §6b est étei
 **CURSEUR.** Le TEST 60 quitte la table des ouverts. Prochain arrêt du mode
 TESTS : le **TEST 62** — `ENTAMÉ, NON CLOS, SANS CORPS` (son `n°291` est payé,
 ses clauses ne le sont pas). Le TEST 61 est clos depuis le 20.08.
+
+---
+
+# TEST 62 — REFUS DU MATÉRIEL · 21.08.2026 · **`PASS-JOUÉ` — 3 clauses / 3**
+
+**Énoncé, VERBATIM** (`docs/TEST-ULTIME-COMPLET.md` l. 909-914) :
+
+> **TEST 62 — REFUS DU MATÉRIEL**
+> Le Mitarbeiter refuse une remise.
+> Vérifie : motif obligatoire · retour au stock · **ce que le Lager lit** — le
+> titre dit un refus, la quantité est celle qui revient, le motif voyage.
+
+**Ce que cette unité était.** Le TEST 62 traînait `ENTAMÉ, NON CLOS, SANS
+CORPS` depuis le 20.08. Son terrain avait produit le `n°291` — corrigé,
+déployé, re-mesuré — mais le ledger disait lui-même ce que cela ne valait
+pas : « *retour au stock* et *ce que le Lager lit* ont été joués au titre du
+`n°291`, pas au titre des clauses du TEST ». Ce tick les joue au titre du
+TEST, sur le build du jour, **en une seule remise réelle refusée de bout en
+bout**.
+
+**Terrain, build, profil.** Production `https://josan-cockpit.de`, chunk
+**`index-DOh7t1Rx.js`** (relu au `script[src]`, inchangé du début à la fin —
+aucune ligne de code touchée ce tick). Profil **Administrator**, vue
+`Mitarbeiter-Ansicht › Alex Nguefack` pour le geste du salarié, puis retour
+Disposition par `Zurück zur Disposition` (le bouton du `n°297`, session
+intacte). Corrélation **`P-K62-20260821-001`**.
+
+**AUCUN OBJET FABRIQUÉ.** La leçon du TEST 27 appliquée : avant de monter un
+cas, faire le tour de ce qui existe. Deux remises `depot` **réellement
+ouvertes** attendaient depuis le 20.08 sur le compte d'Alex Nguefack (les deux
+jambes du différentiel `n°290`, jamais répondues). Le TEST a refusé **celle du
+12:44, T12-C, 2 pièces** — la jambe dont le matériel est physiquement à
+T12-C — et a **gardé l'autre intacte comme témoin**. Zéro objet `P-*` créé.
+
+## SOL, AVANT LE PREMIER GESTE
+
+| mesure | écran | valeur AVANT |
+|---|---|---|
+| `P-TEST40-Kegel` | Material › QR-Verfolgung › 📦 Artikel | **4 im Lager · 6 draußen** (gesamt 10) |
+| KPI | QR-Verfolgung | ARTIKEL DRAUSSEN **1** · BAUSTELLEN MIT MATERIAL **1** · MENGE DRAUSSEN **6** · ÜBERFÄLLIG **0** |
+| Journal | 🕓 Journal | **JOURNAL — MATERIALBEWEGUNGEN (85)** |
+| Compte du MA | Mitarbeiter-Ansicht › Material | **ÜBERGABE AM EINSATZORT BESTÄTIGEN (2)** · **NOCH BEI MIR (1)** = **6** · T12-C · *seit 20.08.2026, 08:24* · **MEIN VERLAUF (24)** |
+| Cloche | en-tête | **83** |
+
+## CLAUSE ① — « MOTIF OBLIGATOIRE », JOUÉE EN DIFFÉRENTIEL A → B
+
+La garde du `n°291` est **visible avant tout geste**, à **deux** endroits, sur
+**les deux** cartes (mesurés au DOM, pas à l'`innerText` — `input.value` lu) :
+
+* un `<span class="fns">` qui gouverne la carte entière :
+  « **Grund oben in „Zustand / Besonderheiten“ — Pflicht.** » ;
+* le `title` du bouton **✗ Ablehnen**, portant la **même phrase**.
+
+**A — motif VIDE** (`input.value === ""`), clic sur **✗ Ablehnen** :
+
+* `toast err` : « **Grund oben in „Zustand / Besonderheiten“ — Pflicht.** » —
+  au caractère près ;
+* **`dialogs: []`** — la fenêtre « Material wirklich KOMPLETT ablehnen? » **ne
+  s'ouvre pas**. C'est exactement ce que le `n°291` a réparé : le refus tombe
+  **AVANT** la fenêtre, pas après. Un observateur posé avant le clic et relu
+  **dans un appel séparé** (loi de la sonde : un geste par appel) n'a vu
+  **aucun** nœud de dialogue apparaître ;
+* section toujours **(2)**, 3 cartes toujours là, `input.value` toujours `""` ;
+* **ZÉRO ÉCRITURE, PROUVÉE SUR LE FIL** : **1 197 appels `/rest/v1/` à cet
+  instant, TOUS `[GET]`** — pas un `PATCH`, pas un `POST`, pas un `PUT`, pas
+  un `DELETE`.
+
+**B — motif RENSEIGNÉ** `P-K62-20260821-001 Falsche Ware — Kegel nicht
+bestellt`, **même bouton, même carte** :
+
+* le `title` du bouton **disparaît** (`title === null`) — la garde se retire
+  quand elle n'a plus lieu d'être : le différentiel de la garde elle-même ;
+* la fenêtre **s'ouvre** : « **Material wirklich KOMPLETT ablehnen?** »,
+  détail « **Es geht zurück ins Lager.** », boutons **`Abbrechen`** /
+  **`Ja, komplett ablehnen`** — et non « OK, löschen » sous une corbeille
+  rouge : le `n°145` tient toujours, revérifié ici ;
+* confirmation → `toast ok` « **Ablehnung dokumentiert — Material geht
+  zurück** ».
+
+*Capture : `docs/AUTOPILOT/local/T62-c1-modal-refus.png`.*
+
+## CLAUSE ② — « RETOUR AU STOCK »
+
+| mesure | AVANT | APRÈS |
+|---|---|---|
+| `P-TEST40-Kegel`, écran Artikel | **4 im Lager · 6 draußen** | **6 im Lager · 4 draußen** |
+| KPI MENGE DRAUSSEN | **6** | **4** |
+| ligne `ZURÜCK IM LAGER` (Echtzeit) | **4** · Rückgabe · 20.08.2026 | **6** · Rückgabe · **21.08.2026** |
+| **gesamt** | **10** | **10** |
+
+**`MATERIAL` refermé à l'unité près** : `4 + 2 = 6` au Lager, `6 − 2 = 4`
+dehors, **gesamt inchangé**. Aucune pièce inventée ni perdue.
+
+Et du côté de l'homme, dans la même seconde :
+
+* **ÜBERGABE AM EINSATZORT BESTÄTIGEN (2) → (1)** — la carte refusée quitte
+  l'écran, **le témoin T12-B reste** ;
+* **NOCH BEI MIR : 6 → 4** · T12-C, l'ancre passant de *seit 08:24* à
+  *seit 08:40* — les 2 pièces refusées **sortent de son compte** ;
+* bandeau : « **4** Teile bei dir · **1** offene Positionen » ;
+* **MEIN VERLAUF : 24 → 25**, ligne neuve en tête :
+  `↩ P-TEST40-Kegel · zurückgebracht · T12-C · Zustand: einsatzbereit ·`
+  **`Annahme abgelehnt — P-K62-20260821-001 Falsche Ware — Kegel nicht
+  bestellt`** ` · 2 · 21.08.2026, 00:23`.
+
+*Capture : `docs/AUTOPILOT/local/T62-c2-ma-apres-refus.png`.*
+
+## CLAUSE ③ — « CE QUE LE LAGER LIT », SUR LES **TROIS** SURFACES
+
+Le Wortlaut nomme trois choses. Elles sont vérifiées **une par une**, sur
+**chacune** des trois surfaces que le Lager a réellement sous les yeux.
+
+### ③.a — le JOURNAL (Material › QR-Verfolgung › 🕓 Journal) · **85 → 86**
+
+Ligne neuve, en tête :
+
+> `21.08.2026, 00:23` | `↩ Rückgabe` | `P-TEST40-Kegel` | **`2`** | `T12-C` |
+> **`Lager`** | `einsatzbereit · ` **`Annahme abgelehnt — P-K62-20260821-001
+> Falsche Ware — Kegel nicht bestellt`** ` · erfasst von ` **`Alex Nguefack`**
+
+Et **le mouvement d'origine est MARQUÉ** — la preuve à l'autre bout de la
+charnière. La ligne `20.08.2026, 12:44 · ➡ Ausgabe · 2 · T12-C · Alex
+Nguefack` porte maintenant **deux** chips : `blue :: ⇄ Transfer` **et**
+**`red :: Annahme abgelehnt`** ; et son bouton **`⚠ Nicht angekommen` a
+DISPARU** — une remise refusée ne peut plus être déclarée « jamais arrivée ».
+
+**LE TÉMOIN, DANS LE MÊME TABLEAU.** La ligne `20.08.2026, 12:26 · ➡ Ausgabe
+· 2 · T12-B · Alex Nguefack` — même article, même homme, même jour, **non
+refusée** — n'a **que** `blue :: ⇄ Transfer`, **aucun chip rouge**, et son
+`⚠ Nicht angekommen` **est toujours offert**. Le marquage frappe la remise
+visée, **pas sa voisine**.
+
+*Capture : `docs/AUTOPILOT/local/T62-c3-journal-lager.png`.*
+
+### ③.b — la CLOCHE (centre de notifications) · **83 → 84**
+
+Groupe `Material-Übergabe abgelehnt` **déplié** (replié il ne montrait qu'un
+compte — piège des replis, relu). Item **le plus récent, « 2 Min. »**, classe
+**`nc-item p-wichtig`** :
+
+> **Material-Übergabe abgelehnt**
+> `Alex Nguefack: P-TEST40-Kegel · ` **`2 zurück ins Lager`** ` · T12-C ·
+> Zustand: einsatzbereit · ` **`Grund: P-K62-20260821-001 Falsche Ware —
+> Kegel nicht bestellt.`**
+
+**Le `n°144` est repayé à l'écran** : sur un refus `erhalten` vaut **0**, et
+le texte dit « **2** zurück ins Lager » — pas « · 0 · », pas la quantité
+totale. Priorité **`wichtig`**, pas `info` : un refus appelle une décision.
+
+### ③.c — le PROTOKOLL (Verlauf — wer hat was getan)
+
+> `📦 Material` | **`annahme abgelehnt`** | `21.08.2026, 00:23` |
+> `👤 ` **`Alex Nguefack`** ` · Administrator` |
+> **`Ausgabe in Prüfung → abgelehnt`** |
+> `💬 ` **`P-K62-20260821-001 Falsche Ware — Kegel nicht bestellt`** |
+> `artikel: P-TEST40-Kegel · ` **`menge: 2 · erhalten: 0 · abgelehnt: 2`** ` ·
+> zustand: einsatzbereit · #7e26a2c2`
+
+Les **trois** nombres y sont **séparés** — `menge 2`, `erhalten 0`,
+`abgelehnt 2` — de sorte qu'aucun lecteur ne peut les confondre. **L'acteur
+est le salarié**, pas l'opérateur.
+
+*Capture : `docs/AUTOPILOT/local/T62-c3-protokoll.png`.*
+
+**Verdict de la clause ③, terme par terme :**
+
+| le Wortlaut demande | Journal | Cloche | Protokoll |
+|---|---|---|---|
+| **le titre dit un refus** | chip `red :: Annahme abgelehnt` + « Annahme abgelehnt — » | titre « Material-Übergabe **abgelehnt** » | « annahme abgelehnt » + « Ausgabe in Prüfung → **abgelehnt** » |
+| **la quantité est celle qui revient** | **2** | « **2** zurück ins Lager » | `abgelehnt: 2` (et `erhalten: 0` dit à part) |
+| **le motif voyage** | verbatim | verbatim | verbatim |
+
+## CHARNIÈRE, PROUVÉE AUX DEUX BOUTS · EVENT → EFFECT
+
+`✗ Ablehnen` (carte du MA) →
+`uebergabeBestaetigen(id, maName, {annahme:"abgelehnt"})` →
+`sSet(state:material)` + `materialMelden(materialUebergabeAnnahmeNotif)` +
+`logEreignis(annahme_abgelehnt)` → **quatre** écrans consommateurs : la carte
+et le Verlauf du MA, le Journal + l'Echtzeit + l'écran Artikel du Lager, le
+centre de notifications, le Protokoll.
+
+**AMONT** : la remise = `2` pièces, `T12-C`, `uebergabeArt: depot`, non
+répondue. **AVAL** : `2` au Journal, `2` à la cloche, `2` au Protokoll, `+2`
+au Lager, `−2` chez l'homme. **Les valeurs égales sont citées : 2 = 2 = 2 = 2.**
+
+## SANTÉ ET SOL RENDU
+
+* **Console : 0 erreur / 0 avertissement** (1 message au total, niveau info).
+* **Réseau : 2 337 appels `/rest/v1/`, TOUS `[200]`** — **zéro 4xx/5xx**.
+* **EXACTEMENT QUATRE ÉCRITURES**, toutes attribuables à l'unique refus, et
+  aucune autre : `state:material` (v141), `state:notifv2` (v900),
+  `state:eventlog` (v809), `state:eventlog_archiv` (v222).
+  **Zéro `POST` / `PUT` / `DELETE`.** Le geste sans motif, lui, en avait
+  produit **zéro** — c'est le chiffre qui prouve la clause ①.
+* **Instrumentation retirée dans le même tick** : l'observateur a été
+  `disconnect()`é et `window.__T62` supprimé (`typeof === "undefined"`
+  revérifié). **Aucun `addInitScript` posé** — la leçon du tick précédent
+  tenue.
+* **Sol non rendu, ET C'EST VOULU** : un refus **est** un acte métier abouti,
+  pas un montage à défaire. Les 2 pièces restent au Lager, la remise reste
+  marquée `abgelehnt` — l'application n'offre aucun chemin réversible pour
+  « dé-refuser », et en inventer un serait fabriquer une règle. **Zéro objet
+  `P-*` créé** : rien à nettoyer.
+* `docs/ANFORDERUNGEN-WORTLAUT.md` : **ouvert en LECTURE seule**, jamais en
+  écriture.
+
+## CE QUE CE TICK A VU EN PLUS — TROIS CONSTATS, AUCUN DÉGUISÉ
+
+**⚠ CONSTAT ①, RÉEL, NON TRANCHÉ, ENFILÉ EN `P2` — le `STANDORT` d'une ligne
+de plan nomme quelqu'un qui a tout rendu.**
+
+Diff d'état inattendu, relevé sur l'Echtzeit-Übersicht **du fait de mon
+geste** :
+
+| ligne « Plan (Mosaik) » `P-TEST40-Kegel · T12-C · 17.02.2027` | AVANT | APRÈS |
+|---|---|---|
+| STANDORT | `Alex Nguefack` | **`T14-MA-B`** |
+| STATUS | `AUSGABE IN PRÜFUNG` | **`BEI MITARBEITER`** |
+
+**Pourquoi** (`src/modules/material/logic.js#materialPlanStatus`) : tant qu'une
+remise `depot` ouverte existait, la branche `pendingUebergabe` (l. 1038-1044)
+court-circuitait et nommait son destinataire. Mon refus l'éteint
+(`!b.annahme`), et le repli l. 1049-1051 prend **la dernière `ausgabe` de la
+Baustelle, sans regarder si elle a été défaite ni si son porteur détient
+encore quoi que ce soit** — donc celle du 20.08 15:35 vers `T14-MA-B`,
+**rendue quatre minutes plus tard** (Rückgabe du 15:39). L'écran attribue donc
+3 pièces à quelqu'un qui n'a rien, pendant qu'Alex Nguefack en détient 4 —
+**son propre écran dit `NOCH BEI MIR 4 · T12-C`**.
+
+C'est **la lecture trop courte que le `n°258` a réparée UNE LIGNE PLUS HAUT**
+et pas ici : famille **(ii)**, la valeur est sur le mouvement, ce lecteur-ci
+ne la lit pas. **Il n'est PAS nommé `n<NNN>`** : la loi de la campagne veut
+qu'un défaut soit **joué** comme unité avant d'être nommé, et ce n'est **pas**
+une clause du TEST 62. Enfilé **`P2`** (invariant `IDENTITY` : le même objet
+doit garder un porteur cohérent d'un module à l'autre).
+
+**⚠ CONSTAT ②, PRÉSENTATION, PAS UN DÉFAUT — l'ordre du groupe de la cloche.**
+Le groupe `7× Material-Übergabe abgelehnt` range **du plus ancien au plus
+récent** : ma notification de « 2 Min. » est **la dernière des sept**, derrière
+des items de « 6 Tg. ». `docs/ANFORDERUNGEN-WORTLAUT.md` a été **relu** sur ce
+point : **il ne commande aucun ordre de notifications**. Donc **aucun défaut
+nommé, aucune règle inventée** — le constat est écrit ici et s'arrête là.
+
+**CONSTAT ③, NON — la remise en attente comptée « bei mir ».** Les 2 pièces
+non encore confirmées figuraient déjà dans `NOCH BEI MIR` avant le refus.
+Ce n'est pas neuf et ce n'est pas un écart : c'est la convention **déjà
+mesurée et acceptée au TEST 61 clause ④** (`NOCH BEI MIR 2 · T12-A`
+immédiatement après un transfert non confirmé). Cohérent, donc rien à ouvrir.
+
+---
+
+**VERDICT TEST 62 : `PASS-JOUÉ`, CLOS — 3 clauses / 3.** Motif obligatoire
+prouvé **en différentiel A → B**, avec le chiffre qui compte (**zéro
+écriture** sur le fil quand le motif manque) ; retour au stock refermé à
+l'unité près (**4→6 im Lager**, **6→4 draußen**, gesamt **10** immobile) ; et
+« ce que le Lager lit » vérifié **terme par terme sur trois surfaces**, plus
+un **témoin non refusé dans le même tableau**. Le `n°291` de son terrain était
+déjà payé ; ce corps prouve qu'il l'était **pour les bonnes raisons**, sur le
+chunk du jour.
+
+**RÉSERVE : aucune.** Toutes les portes du TEST 62 sont jouables sous l'accès
+qui fonctionne, et toutes ont été jouées.
+
+**CURSEUR.** Prochain arrêt du mode TESTS : le **TEST 63 — RÉCEPTION
+PARTIELLE** (`docs/TEST-ULTIME-COMPLET.md` l. 918-923), premier TEST sans
+aucun corps ni terrain. À lire VERBATIM avant tout geste. Sa clause « teste
+les bornes : zéro et tout » touchera exactement le garde-fou mesuré ici
+(`repository` l. 334 : `erhalten > 0 && erhalten < gesamt`) — et **le témoin
+T12-B, 2 pièces, remise `depot` encore ouverte sur le compte d'Alex Nguefack,
+est le terrain déjà prêt** pour l'y jouer.

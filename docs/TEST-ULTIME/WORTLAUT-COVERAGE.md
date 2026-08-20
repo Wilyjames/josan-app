@@ -299,3 +299,20 @@ suivi en temps réel — il ne « rentre » pas quand il change de chantier) et
 **RESTE `OPEN`, ET CE N'EST PAS UNE CLAUSE DU TEST** : `Q6` — quel profil a le
 droit de voir « Individuelle QR-Codes je Kategorie ». Le Wortlaut ne le dit
 pas ; la fonction, elle, est prouvée sous Administrator. **Sujet gelé.**
+
+## TEST 62 — REFUS DU MATÉRIEL (`TEST-ULTIME-COMPLET.md` l. 909-914) · 21.08.2026
+
+| clause (verbatim) | état | preuve d'écran, chiffres cités |
+|---|---|---|
+| « Le Mitarbeiter refuse une remise. » | `COVERED` | remise `depot` réelle du 20.08 12:44 (T12-C, 2 pièces) refusée par **Alex Nguefack** depuis sa propre carte ; `toast ok` « Ablehnung dokumentiert — Material geht zurück » |
+| « **motif obligatoire** » | `COVERED` | différentiel A → B sur **le même bouton** : vide → `toast err` « Grund oben in „Zustand / Besonderheiten“ — Pflicht. », **`dialogs: []`**, **1 197 `rest/v1` tous `[GET]` = zéro écriture** ; renseigné → `title` de garde **disparu**, fenêtre ouverte, refus abouti |
+| « **retour au stock** » | `COVERED` | **4 im Lager · 6 draußen → 6 im Lager · 4 draußen**, **gesamt 10 immobile** ; KPI MENGE DRAUSSEN **6→4** ; `NOCH BEI MIR` **6→4** |
+| « ce que le Lager lit — **le titre dit un refus** » | `COVERED` | Journal : chip **`red :: Annahme abgelehnt`** sur l'Ausgabe d'origine + ligne « Annahme abgelehnt — … » ; cloche : « Material-Übergabe **abgelehnt** » ; Protokoll : « Ausgabe in Prüfung → **abgelehnt** ». **Témoin T12-B non refusé : aucun chip rouge** |
+| « ce que le Lager lit — **la quantité est celle qui revient** » | `COVERED` | **2** partout : Journal `menge 2`, cloche « **2** zurück ins Lager », Protokoll `abgelehnt: 2` avec `erhalten: 0` dit **à part**. Le piège du `n°144` (`erhalten || gesamt`) est repayé à l'écran |
+| « ce que le Lager lit — **le motif voyage** » | `COVERED` | `P-K62-20260821-001 Falsche Ware — Kegel nicht bestellt` **verbatim** sur les trois surfaces + le Verlauf du salarié, avec `erfasst von Alex Nguefack` |
+
+**AUCUNE CLAUSE `OPEN`, AUCUNE `RESERVE`** pour ce TEST. **Point relu et
+laissé intact** : le Wortlaut **ne commande aucun ordre d'affichage des
+notifications** — le groupe de la cloche range du plus ancien au plus récent,
+c'est écrit au corps du TEST comme **constat**, et **aucune règle n'a été
+inventée**.

@@ -2068,3 +2068,35 @@ fermés.
 
 **Non re-prouvés ce tick, et c'est dit** : `MONEY`, `TIME`, `IDENTITY`,
 `SINGLE_SOURCE` — aucun euro, aucune heure, aucune identité n'a été touchée.
+
+## TEST 62 — REFUS DU MATÉRIEL · 21.08.2026
+
+**`MATERIAL` — REFERMÉ À L'UNITÉ PRÈS.**
+`stock0 + entrées − sorties + retours = stock1` :
+**4** im Lager **+ 2** (retour du refus) **= 6** ; dehors **6 − 2 = 4** ;
+**gesamt 10 → 10**. Mesuré sur l'écran 📦 Artikel **avant** et **après**, et
+recoupé par le KPI `MENGE DRAUSSEN` (6→4) et par le compte du salarié
+(`NOCH BEI MIR` 6→4). Aucune pièce inventée, aucune perdue, aucune comptée
+deux fois.
+
+**`STATUS` — PROUVÉ, ET PROUVÉ EXCLUSIF.**
+Le même objet ne peut pas être « en attente » ici et « refusé » là. Après le
+refus : l'Ausgabe d'origine porte `annahme: "abgelehnt"` et **perd** son
+bouton `⚠ Nicht angekommen` (on ne peut plus déclarer « jamais arrivée » une
+remise refusée) ; le Protokoll écrit la transition **`Ausgabe in Prüfung →
+abgelehnt`** ; l'Echtzeit ne la compte plus « unterwegs ». **Le témoin T12-B,
+non refusé, garde son statut `UNTERWEGS` et son bouton** — la transition
+frappe l'objet visé, pas son voisin.
+
+**`IDENTITY` — TENU DU CÔTÉ DE L'ACTE, ENTAMÉ DU CÔTÉ D'UNE LIGNE DE PLAN.**
+Tenu : l'acteur du refus est **Alex Nguefack** sur les quatre surfaces
+(Journal `erfasst von`, Protokoll `👤`, cloche, son propre Verlauf) — jamais
+l'e-mail de l'opérateur. **Entamé** : la ligne « Plan (Mosaik) »
+`P-TEST40-Kegel · T12-C` nomme désormais `T14-MA-B`, qui a **tout rendu**,
+là où Alex Nguefack détient les 4. **`IDENTITY` est donc RE-OUVERT sur ce
+lecteur précis** (`materialPlanStatus` l. 1049-1051) et sa revalidation est
+enfilée en `P2` (`RETEST-QUEUE` l.160).
+
+**Non re-prouvés ce tick, et c'est dit** : `MONEY`, `TIME`,
+`SINGLE_SOURCE` — aucun euro, aucune heure, aucune autorité de calcul n'a
+été touchée par un refus de matériel.

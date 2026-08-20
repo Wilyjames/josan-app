@@ -912,3 +912,29 @@ n'a jamais été fausse — elle était **lue trop tard**, par le magasin, aprè
 l'homme ait rempli tout le formulaire. Famille **(iii)**. Le déclencheur est
 désormais **l'ouverture du sheet**, pas le clic final : deux lignes de ce
 tableau sont des refus **sans aucune écriture**.
+
+## TEST 62 — LE REFUS D'UNE REMISE · 21.08.2026
+
+| geste d'écran | commande / handler | écriture | déclencheur | consommateur | écran aval | mesuré |
+|---|---|---|---|---|---|---|
+| `✗ Ablehnen`, **motif vide** | garde `MaterialMaBereich.jsx` l. 209 | **AUCUNE** | — | — | `toast err` + **aucune fenêtre** | **1 197 `rest/v1` tous `[GET]`** |
+| `✗ Ablehnen`, motif renseigné | `frage()` → `uebergabeBestaetigen` | `state:material` | `sSet` | `artikelStand` | 📦 Artikel : **6 im Lager · 4 draußen** | ✔ |
+| ″ | ″ | ″ | ″ | `meinMaterial` | NOCH BEI MIR : **4** | ✔ |
+| ″ | ″ | ″ | ″ | `MaterialVerfolgung` l. 865 | Journal : chip **`Annahme abgelehnt`** | ✔ |
+| ″ | ″ | ″ | ″ | `MaterialVerfolgung` l. 900-902 | Journal : `⚠ Nicht angekommen` **retiré** | ✔ |
+| ″ | `materialMelden(...AnnahmeNotif)` | `state:notifv2` | `materialMelden` | centre de notifications | « Material-Übergabe abgelehnt · **2 zurück ins Lager** · Grund: … », `p-wichtig` | ✔ |
+| ″ | `logEreignis` | `state:eventlog` | `logEreignis` | Protokoll | « Ausgabe in Prüfung → abgelehnt » + `menge 2 / erhalten 0 / abgelehnt 2` | ✔ |
+| ″ | ″ | ″ | ″ | `materialPlanStatus` | Echtzeit « Plan (Mosaik) » : `STANDORT` **bascule** | ✔ — **et c'est le constat `P2` l.160** |
+
+**CE QUE CE TABLEAU PROUVE.** Un seul geste, **sept** consommateurs atteints,
+**quatre** écritures et pas une de plus. La première ligne est la plus
+importante : **un refus refusé n'écrit rien** — c'est la forme même du
+`n°291`, où le déclencheur était lu **après** la fenêtre de confirmation, et
+où l'homme croyait avoir refusé.
+
+**NO-REENTRY — la porte est fermée en amont ET en aval.** À l'écran, la carte
+**disparaît** dès le refus : le geste n'est pas re-jouable. Au code,
+`uebergabeBestaetigen` l. 328 (`if (alt.empfangBestaetigt || alt.annahme)
+return alt;`) rend l'appel **idempotent** — une deuxième commande ne produit
+pas un second retour au stock. **Non re-joué à l'écran faute de porte**, et
+c'est écrit plutôt que supposé.

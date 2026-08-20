@@ -4122,3 +4122,45 @@ près ; aucun autre article touché ; console 0/0 ; **986 `rest/v1` toutes
 **(13)**, portée `atws` → **(0) `disabled`**.
 **AFTER (A′)** identique au BEFORE, **revérifié après rechargement complet**.
 **UNEXPECTED_CHANGES** : aucun — aucun autre réglage, aucun stock touché.
+
+## TEST 62 — REFUS D'UNE REMISE · 21.08.2026 · `P-K62-20260821-001`
+
+**BEFORE** (Lager) `P-TEST40-Kegel` **4 im Lager · 6 draußen**, gesamt 10 ·
+KPI MENGE DRAUSSEN **6** · Journal **(85)** · cloche **83**.
+(Mitarbeiter) ÜBERGABE AM EINSATZORT BESTÄTIGEN **(2)** · NOCH BEI MIR **6** ·
+T12-C · *seit 08:24* · MEIN VERLAUF **(24)**.
+(Journal) l'Ausgabe du 12:44 porte `⇄ Transfer` **seul** et son bouton
+`⚠ Nicht angekommen`. La jumelle du 12:26 (T12-B) est **identique**.
+
+**ACTION** ① `✗ Ablehnen` **motif vide** (attendu : refusé sans écriture) ;
+② même bouton, **motif renseigné**, puis `Ja, komplett ablehnen`.
+
+**AFTER (A — motif vide)** `toast err` nommé · **`dialogs: []`** · section
+toujours **(2)** · **1 197 `rest/v1`, TOUS `[GET]`**. **Rien n'a bougé.**
+
+**AFTER (B — refus abouti)** (Lager) **6 im Lager · 4 draußen**, gesamt **10** ·
+KPI **4** · Journal **(86)** · cloche **84**.
+(Mitarbeiter) ÜBERGABE **(1)** · NOCH BEI MIR **4** · *seit 08:40* ·
+MEIN VERLAUF **(25)**.
+(Journal) l'Ausgabe du 12:44 porte **`⇄ Transfer` + `red :: Annahme
+abgelehnt`** et **perd** `⚠ Nicht angekommen` ; ligne neuve
+`↩ Rückgabe · 2 · T12-C · Lager · « Annahme abgelehnt — P-K62-20260821-001 … »`.
+
+**EXPECTED_CHANGES** stock +2 au Lager / −2 dehors · une écriture `rueckgabe`
+de 2 · l'Ausgabe marquée `abgelehnt` · une notification `wichtig` · une
+entrée de Protokoll · le compte du salarié allégé de 2. **Toutes constatées.**
+
+**UNEXPECTED_CHANGES — UN, NOMMÉ, NON DÉGUISÉ.** La ligne « Plan (Mosaik) »
+`P-TEST40-Kegel · T12-C · 17.02.2027` est passée de
+`AUSGABE IN PRÜFUNG / STANDORT = Alex Nguefack` à
+**`BEI MITARBEITER / STANDORT = T14-MA-B`** — un homme qui a **tout rendu**
+le 20.08 à 15:39. Cause lue au code : `materialPlanStatus` l. 1049-1051 prend
+la dernière `ausgabe` de la Baustelle **sans vérifier qu'elle n'a pas été
+défaite ni que son porteur détient encore quelque chose** ; la branche voisine
+l. 1038-1044, elle, le vérifie depuis le `n°258`. Famille **(ii)**. Enfilé
+`P2` (`RETEST-QUEUE` l.160), **non nommé `n<NNN>`** tant qu'il n'est pas
+joué comme unité.
+
+**Le témoin est la moitié de la preuve** : la remise jumelle T12-B, non
+refusée, est **inchangée sur toutes les surfaces** — même stock, même chip,
+même bouton, même statut `UNTERWEGS`.

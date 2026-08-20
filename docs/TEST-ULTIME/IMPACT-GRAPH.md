@@ -2242,3 +2242,38 @@ fraîcheur est celle de sa clause **la plus ancienne**, comparée aux fichiers
 touchés depuis. Ici : ⑤ prouvée sur `index-CC1A6IK4.js`, puis
 `MaterialVerfolgung.jsx` modifié **deux fois**. Le nœud à interroger n'est pas
 « le TEST », c'est **chaque clause × chaque fichier de son chemin**.
+
+## TEST 62 — REFUS DU MATÉRIEL · arêtes établies à l'écran le 21.08.2026
+
+Toutes les arêtes ci-dessous sont **observées en production ce tick**, pas
+déduites. Le chemin de code est cité pour chacune.
+
+* `MaterialMaBereich.jsx` (bouton `✗ Ablehnen`, l. 200-218) **→**
+  `material/repository.js#uebergabeBestaetigen({annahme:"abgelehnt"})` (l. 323).
+  *Garde intermédiaire* : `if(!clean(d.notiz))` l. 209 — **elle coupe l'arête
+  avant tout appel** (mesuré : zéro `PATCH`).
+* `uebergabeBestaetigen` **→** `sSet(state:material)` **→** trois lecteurs
+  d'écran, tous vérifiés :
+  * `logic.js#artikelStand` **→** écran **📦 Artikel** (`4/6 → 6/4`) et KPI
+    `MENGE DRAUSSEN` ;
+  * `logic.js#meinMaterial` **→** carte **NOCH BEI MIR** du salarié (`6 → 4`) ;
+  * `MaterialVerfolgung.jsx` l. 865 (`b.annahme === "abgelehnt"`) **→** chip
+    **`red :: Annahme abgelehnt`** au **Journal** ; et l. 900-902
+    (`&& !b.annahme`) **→** **retrait** du bouton `⚠ Nicht angekommen`.
+* `uebergabeBestaetigen` **→** `materialMelden(materialUebergabeAnnahmeNotif)`
+  (`ereignisse.js` l. 672-694) **→** `state:notifv2` **→** **centre de
+  notifications** (`an: "dispo:material"`, `prioritaet: "wichtig"`).
+* `uebergabeBestaetigen` **→** `logEreignis({aktion:"annahme_abgelehnt"})`
+  **→** `state:eventlog` **→** **Protokoll (Verlauf — wer hat was getan)**.
+* **ARÊTE NEUVE, ÉTABLIE PAR CE TICK** :
+  `uebergabeBestaetigen({annahme:"abgelehnt"})` **→**
+  `logic.js#materialPlanStatus` **→** ligne « Plan (Mosaik) » de
+  l'**Echtzeit-Übersicht** *et* de l'**Einsatztabelle**. Le refus éteint la
+  branche `pendingUebergabe` (l. 1038-1044, condition `!b.annahme`) et fait
+  **basculer le `STANDORT` affiché**. Cette arête n'était dans aucun registre :
+  elle est la raison pour laquelle le constat `P2` (l.160) a pu être vu.
+
+**RÈGLE DE FRAÎCHEUR APPLIQUÉE** (posée à la clôture du TEST 60) : chaque
+clause a été comparée aux commits survenus depuis sa dernière preuve. Le
+`n°291` datait de `index-CsxoSj3H.js` ; quatre commits de chunk plus tard,
+**les trois clauses ont été rejouées**, aucune recopiée.
