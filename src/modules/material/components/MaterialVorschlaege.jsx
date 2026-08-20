@@ -70,7 +70,7 @@ export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [],
         <div className="kf-liste" style={{ marginTop: 10 }}>
           {vorschlaege.map((v) => {
             const meta = TYP_META[v.typ] || { ic: "•", farbe: "grau", label: v.typ };
-            const ma = v.empfaenger ? maByName(v.empfaenger) : null;
+            const traegerMitMa = (v.traeger || []).map((t) => ({ ...t, ma: maByName(t.name) }));
             return (
               <div key={v.key} className={"kf-item mat-vorschlag-card " + meta.farbe}>
                 <div className="kf-item-h">
@@ -79,9 +79,13 @@ export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [],
                   <span className={"kf-chip " + (v.prioritaet === "hoch" ? "rot" : "grau")}>{tt(meta.label)}</span>
                 </div>
                 <div className="kf-item-g">{v.detail}</div>
-                {v.empfaenger && (
-                  <div className="kf-item-z">
-                    <span>👤 {tt("Zuletzt bei")}: <b>{v.empfaenger}</b></span>
+                {/* n°294 : les porteurs, chacun avec SA part — pas le dernier
+                    servi avec la quantité de toute la position. */}
+                {(v.traeger || []).length > 0 && (
+                  <div className="kf-item-z" style={{ flexWrap: "wrap" }}>
+                    {v.traeger.map((t) => (
+                      <span key={t.name}>👤 {tt("Noch bei")}: <b>{t.name}</b> · {t.menge}</span>
+                    ))}
                   </div>
                 )}
                 <div className="kf-lt-akt mat-vorschlag-actions no-print">
@@ -90,14 +94,13 @@ export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [],
                       : v.aktion.typ === "ausgabe" ? tt("Ausgabe-Prozess öffnen")
                       : tt("Übernehmen")}{v.menge ? " · " + v.menge : ""}
                   </button>
-                  {/* Conversation avec le dernier détenteur en cas de non-retour */}
-                  {v.typ === "rueckgabe_faellig" && v.empfaenger && ma && (ma.tel || ma.email) && (
-                    <ContactActions name={ma.name} tel={ma.tel} mail={ma.email} size="sm" showLabel={false}
-                      waMsg={tt("Hallo") + " " + (ma.name || "").split(" ")[0] + ", bitte bring das Material „" + v.artikelName + "“ von der Baustelle „" + v.baustelle + "“ zurück ins Lager. Danke!"} />
-                  )}
-                  {v.typ === "rueckgabe_faellig" && v.empfaenger && !ma && (
-                    <span className="fns">💬 {tt("Kontakt zu")} {v.empfaenger} {tt("nicht hinterlegt")}</span>
-                  )}
+                  {/* Conversation avec CHAQUE porteur en cas de non-retour
+                      (n°294) : un porteur sans coordonnées ne masque plus
+                      celui qu'on peut atteindre. */}
+                  {v.typ === "rueckgabe_faellig" && traegerMitMa.map((t) => (t.ma && (t.ma.tel || t.ma.email)
+                    ? <ContactActions key={t.name} name={t.ma.name} tel={t.ma.tel} mail={t.ma.email} size="sm" showLabel={false}
+                      waMsg={tt("Hallo") + " " + (t.ma.name || "").split(" ")[0] + ", bitte bring das Material „" + v.artikelName + "“ von der Baustelle „" + v.baustelle + "“ zurück ins Lager. Danke!"} />
+                    : <span key={t.name} className="fns">💬 {tt("Kontakt zu")} {t.name} {tt("nicht hinterlegt")}</span>))}
                   {ablehnenId === v.key
                     ? <span className="mat-vorschlag-reject">
                         <input className="inp" placeholder={tt("Warum? Was korrigierst du? (Pflicht)")} value={motiv} onChange={(e) => setMotiv(e.target.value)} />

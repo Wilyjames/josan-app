@@ -1714,3 +1714,36 @@ personne (`NOCH BEI MIR`) — le même homme, une seule identité, deux modules.
 **STATUS — non touché par ce tick** : aucun objet ne change d'état ; un transfert
 déplace une position, il ne l'annule ni ne la termine.
 
+
+
+## `n°294` — 20.08, `index-BMq-Zt_M.js` (RETEST `P2` l.145)
+
+**MATERIAL — fermé, aux deux échelles.** La position `P-TEST40-Kegel × T12-C`
+affiche `6 draußen` ; les parts nommées valent `1 + 5 = **6**` et le reste
+anonyme `0` — la somme est le nombre que la ligne affiche elle-même. L'article
+entier : `4 im Lager · 6 draußen · **gesamt 10**`. Aucune pièce inventée,
+aucune oubliée. Le banc le tient comme règle (② et ⑫ : `parts + reste = menge`).
+
+**SINGLE_SOURCE — refermé, et c'était l'objet du défaut.** « Quelle part de
+cette position cet homme porte » avait **deux** producteurs :
+`traegerAnteile` (l'autorité, n°265) et `letzterEmpfaenger` (un raccourci qui
+ignorait les retours par construction). Le second est **supprimé**. Vérifié à
+l'écran sur **deux écrans distincts** : `RÜCKGABEN OFFEN` dit `T4-MA-STORNO ·
+1` + `Alex Nguefack · 5`, `ECHTZEIT-ÜBERSICHT (32)` dit `1 · T4-MA-STORNO`
+et `2 + 3 · Alex Nguefack` — même répartition, deux lecteurs.
+
+**IDENTITY — réparé sur le parcours qui compte.** L'écran armait le contact du
+dernier **servi** ; il arme désormais celui de chaque **porteur**
+(`wa.me/491635136353` pour Alex Nguefack), et nomme dans le chip 📵 celui dont
+les coordonnées manquent au lieu de le taire. Un injoignable ne masque plus un
+joignable.
+
+**IDENTITY — ⚠ UNE BRÈCHE MESURÉE, NON REFERMÉE, ET C'EST DIT.** Sur le **même
+homme**, au **même instant** : `RÜCKGABEN OFFEN` attribue **5** pièces à Alex
+Nguefack, sa propre carte `NOCH BEI MIR` lui en attribue **6** (KPI « 6 Teile
+bei dir »). L'écart vaut exactement la pièce que **deux** lecteurs attribuent à
+T4-MA-STORNO. `DATA-LINEAGE` avait écrit d'avance que « les faire se
+contredire à l'écran serait un défaut IDENTITY, pas une préférence ». La
+contradiction est mesurée → ligne `P1` de la `RETEST-QUEUE`. **Cet invariant
+n'est donc PAS clos pour le module `material`** tant que cette ligne est
+ouverte.

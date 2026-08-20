@@ -1027,3 +1027,35 @@ c'est le `n°294`, ouvert.
 | **vérifié le** | 20.08.2026, build `index-DNwK51yk.js`, différentiel complet A → B → A′ ; quatre consommateurs lus avec leurs valeurs, le cinquième vide par son propre filtre |
 | **duplication d'autorité** | **aucune** — les deux lecteurs appellent la même fonction ; aucun écran ne recalcule une date de position pour son compte |
 
+
+
+## `n°294` — 20.08 : l'autorité concurrente est retirée, une autre est nommée
+
+**RÉSOLU.** Ce registre nommait (l. 1008) une « **AUTORITÉ CONCURRENTE NON
+RÉSOLUE** » : `#letzterEmpfaenger` répondait à une question voisine de celle de
+`#traegerAnteile`, et le `n°265` l'avait laissé vivre « pour ce qu'il dit
+vraiment (« 👤 zuletzt bei ») ». **Mesuré le 20.08 : ce qu'il disait vraiment
+armait le contact.** Un fait qui déclenche un geste métier n'est pas une
+étiquette. La fonction est **supprimée** ; `#positionsTraeger` la remplace en
+**déléguant** à `#traegerAnteile`. Le fait « part portée par une personne sur
+une position » a désormais **une** source et **quatre** consommateurs :
+`echtzeitUebersicht` (n°264), `rueckgabeFaelligNotifikationen` (n°265),
+`MaterialVerfolgung ▸ RÜCKGABEN OFFEN` + contacts (n°294), et
+`materialVorschlaege ▸ rueckgabe_faellig` (n°294).
+
+**⚠ AUTORITÉ CONCURRENTE NEUVE, MESURÉE, NON RÉSOLUE.** Ce registre (l. 458-467)
+tranche `#meinMaterial` vs `#traegerAnteile` comme **non-doublon** — deux
+questions différentes — et écrit : « les faire se contredire à l'écran serait un
+défaut IDENTITY, pas une préférence ». **Le 20.08 à 13:50, ils se contredisent :**
+
+| fait | lecteur | écran | valeur |
+| --- | --- | --- | --- |
+| ce qu'Alex Nguefack porte sur `T12-C` | `#traegerAnteile` → `#positionsTraeger` | `Material-QR ▸ RÜCKGABEN OFFEN` | **5** |
+| ce qu'Alex Nguefack porte sur `T12-C` | `#meinMaterial` | `Mitarbeiter-Ansicht ▸ NOCH BEI MIR` + KPI | **6** |
+
+L'écart vaut la pièce que `#traegerAnteile` **et** `#echtzeitUebersicht`
+attribuent à T4-MA-STORNO. **Piste non tranchée** : le plafond de réconciliation
+de `#meinMaterial` est **article-level** (`min(sien, jeBaustelle[bs])`) et ne
+retranche pas ce que les **autres** porteurs détiennent ; le `n°293` ne l'a
+ouvert que pour les unités **numérotées**. **Rien n'est décidé ici** : la ligne
+`P1` de la `RETEST-QUEUE` porte la mesure à faire.

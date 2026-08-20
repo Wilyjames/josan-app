@@ -465,3 +465,28 @@ objet neuf, aucun compte touché.
 | réserve | **`RÜCKGABE-RADAR`** : écran atteint et rendu, mais **liste vide** (`(0)`) par son propre filtre `ueberfaellig` — aucun `seit` à y lire. **Sortie de réserve** : une position dehors sur une Baustelle dont l'Einsatz au plan est passé. Constat annexe (texte « 7 Tage » ≠ filtre `ueberfaellig`) → `FRAGEN-WILFRID` Q5, gel, aucun code touché |
 | ce qui reste | rien pour cette ligne. `n°294` (`letzterEmpfaenger`) reste ouvert sur le même terrain — sa puce « 👤 zuletzt bei » a d'ailleurs suivi les transferts de ce tick (`T4-MA-STORNO` → `Alex Nguefack` après la Rückumbuchung), ce qui ne la corrige pas : elle nomme le dernier **destinataire**, pas le porteur |
 | preuves | `docs/AUTOPILOT/local/n290-01-ma-alex-seit-0745.png` · `n290-02-lager-deux-positions.png` · `n290-03-ma-deux-positions-0824-1226.png` · `n290-04-restaure-6-seit-0824.png` · `n290-reseau.txt` · `n290-console-118.log` |
+
+
+### RETEST `P2` l.145 — `n°294` (« zuletzt bei » nommait celui qui avait rendu)
+
+| champ | valeur |
+| --- | --- |
+| unité | RETEST `P2` l.145 — défaut `n°294`, module `material` |
+| verdict | **`PASS-JOUÉ`** |
+| fraîcheur | **FRESH** — jouée sur le build déployé pendant ce tick |
+| commit | `n294` (ce tick) |
+| build chargé | **`index-BMq-Zt_M.js`** — vérifié aux deux bouts : `script[src]` de la page **ET** `/index.html` relu en `no-store` |
+| profils | **Geschäftsführung** (Disposition) ; vue Mitarbeiter d'Alex Nguefack atteinte par le **sélecteur de profil**, jamais par un compte désactivé, jamais de `Abmelden` |
+| écrans pivots | `Material-QR ▸ 📊 Übersicht` (`RÜCKGABEN OFFEN`, `ECHTZEIT-ÜBERSICHT — MATERIAL (32)`, fiche article `M-DAFD86`) · `Material-QR ▸ 🤖 Vorschläge` (rendu **vide**, cf. réserve) · `Mitarbeiter-Ansicht ▸ Material` d'Alex Nguefack |
+| fonctions traversées | `material/logic.js#positionsTraeger` (**neuve**) · `#traegerAnteile` · `#offeneRueckgaben` · `#materialVorschlaege` · `#echtzeitUebersicht` · `#meinMaterial` · `#einheitTraeger` · `MaterialVerfolgung.jsx` (ligne + contacts) · `MaterialVorschlaege.jsx` (non rendue) |
+| fonction retirée | `material/logic.js#letzterEmpfaenger` — **supprimée**, plus aucun appelant (export retiré de `material/index.js`) |
+| faits d'autorité | « quelle part de cette position CET homme porte » → **une seule** autorité, `traegerAnteile` (n°265), désormais lue par **quatre** consommateurs |
+| valeurs citées | `6 draußen · seit 20.08.2026` · `noch bei T4-MA-STORNO · 1` · `noch bei Alex Nguefack · 5` · `4 im Lager · 6 draußen · gesamt 10` · `wa.me/491635136353` |
+| différentiel | **entre deux builds sur la même donnée** : `DNwK51yk` → « zuletzt bei T4-MA-STORNO », zéro contact ; `BMq-Zt_M` → deux porteurs chiffrés + contact par porteur. Le différentiel **métier** (rendre → le nom part) est joué **au banc par la vraie porte** (⑮, ㉑), pas à l'écran — motif écrit dans la file |
+| banc | `src/modules/material/__tests__/n294-zuletzt-bei-nannte-den-der-zurueckgab.test.js` — **21/21**, deux étages (UNIT ①→⑭ dont le TÉMOIN ⑬ ; KETTE ⑮→㉑ via `materialRepository` et le module `notifications`) |
+| suite complète | **8448/8448**, 550 fichiers · lint **0** |
+| invariants | **MATERIAL** fermé (`1 + 5 = 6`, `4 + 6 = 10`) · **SINGLE_SOURCE** (l'`ECHTZEIT-ÜBERSICHT` rend la même répartition sur un écran distinct) · **IDENTITY** (le contact armé est celui du porteur) |
+| santé | console `error` **0** · **1350 `/rest/v1/` toutes `[200]`**, zéro 4xx/5xx |
+| réserve | `MaterialVorschlaege.jsx` **déployé sans verdict écran** — `VORSCHLÄGE DES RADARS (0)`, KPI Überfällig **0** : aucune position échue n'existe. Ligne `P3` neuve avec sa sortie de réserve |
+| ce qui reste | ligne **`P1` neuve** : `meinMaterial` (**6**) et `traegerAnteile` (**5**) se contredisent à l'écran sur Alex Nguefack — divergence **révélée**, non créée, par ce tick |
+| preuves | `n294-01-etatB-zuletzt-bei-t4-ma-storno.png` · `n294-02-etatA-corrige-deux-porteurs.png` · `n294-03-ma-alex-6-teile-bei-dir.png` · `n294-reseau.txt` |

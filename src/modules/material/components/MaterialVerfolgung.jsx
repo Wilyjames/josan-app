@@ -24,7 +24,7 @@ import { rueckgabeAusnahme, AUSNAHME_ARTEN, AUSNAHME_WORT } from "../bestandslag
 import { matDeepLink } from "../../../lib/qr.js";
 import {
   offeneRueckgaben, verfolgungKennzahlen, artikelStand, matArtikelCode, matKategorieLabel,
-  matKategorieIcon, materialVorschlaege, letzterEmpfaenger, materialWochenBericht,
+  matKategorieIcon, materialVorschlaege, positionsTraeger, materialWochenBericht,
   qrEinheiten, etikettenAnzahl, geplanteAusgabe, MAT_LAGER, artikelLager, matLagerIcon,
   echtzeitUebersicht, MAT_STATUS, normName, fehlgeschlageneKandidaten,
   stornoReichweite, matCodeMehrdeutig,
@@ -539,7 +539,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
           <div className="sec-h"><span className="sec-n">↩</span>
             <span className="sec-t">{tt("RÜCKGABEN OFFEN")} ({offen.length})</span></div>
           <div className="sec-b">
-            <div className="hint">{tt("Aus dem Lager auf eine Baustelle ausgegeben und noch nicht zurück. „Überfällig“ = Einsatz laut Plan vorbei. Bei Nichtrückgabe direkt den letzten Träger anschreiben.")}</div>
+            <div className="hint">{tt("Aus dem Lager auf eine Baustelle ausgegeben und noch nicht zurück. „Überfällig“ = Einsatz laut Plan vorbei. Bei Nichtrückgabe direkt die Träger anschreiben, die es noch haben.")}</div>
             {/* §6.4 — le retour groupé : tout est rentré, sauf … */}
             {offen.length > 1 && (
               <div className="kf-lt-akt no-print" style={{ marginTop: 8, flexWrap: "wrap" }}>
@@ -638,8 +638,14 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
               : <div className="kf-liste" style={{ marginTop: 10 }}>
                   {offen.map((o) => {
                     const a = artById.get(o.artikelId);
-                    const empf = letzterEmpfaenger(bewegungen, o.artikelId, o.baustelle);
-                    const ma = empf ? maByName(empf) : null;
+                    // n°294 — les porteurs de CE qui est dehors, pas le dernier
+                    // servi : l'autorité du module (`traegerAnteile`), la même
+                    // que l'aperçu et que la relance « Rückgabe fällig ».
+                    // `o.menge` est le plafond parce que c'est le nombre que
+                    // cette ligne affiche elle-même — parts + reste = o.menge.
+                    const { traeger, ohneTraeger } = positionsTraeger(bewegungen,
+                      { artikelId: o.artikelId, baustelle: o.baustelle, menge: o.menge });
+                    const traegerMitMa = traeger.map((t) => ({ ...t, ma: maByName(t.name) }));
                     return (
                       <div key={o.artikelId + "|" + o.baustelle} className={"kf-item " + (o.ueberfaellig ? "rot" : "orange")}>
                         <div className="kf-item-h">
@@ -651,7 +657,9 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                         </div>
                         <div className="kf-item-z" style={{ flexWrap: "wrap" }}>
                           <span><b>{o.menge}</b> {tt("draußen")} · {tt("seit")} {zeit(o.seit)}</span>
-                          {empf && <span>👤 {tt("zuletzt bei")} <b>{empf}</b></span>}
+                          {traegerMitMa.map((t) => (
+                            <span key={t.name}>👤 {tt("noch bei")} <b>{t.name}</b> · {t.menge}</span>
+                          ))}
                         </div>
                         <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6 }}>
                           {a && <button className="btn-ghost sm" onClick={() => { setAktiv(a); }}>↩ {tt("Zurücknehmen / Details")}</button>}
@@ -675,23 +683,26 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                               von: o.baustelle, max: o.menge, menge: o.menge, nach: "", grund: "",
                               empfaenger: "", zustand: "einsatzbereit", abwGrund: "", foto: null })}>
                             ⇄ {tt("Transferieren")}</button>
-                          {ma && (ma.tel || ma.email)
-                            ? <ContactActions name={ma.name} tel={ma.tel} mail={ma.email} size="sm" showLabel={false}
-                              waMsg={tt("Hallo") + " " + (ma.name || "").split(" ")[0] + ", bitte bring „" + o.name + "“ von der Baustelle „" + o.baustelle + "“ zurück ins Lager. Danke!"} />
-                            /* 09.08 : quand on ne PEUT pas écrire, on le dit.
-                               La consigne juste au-dessus ordonne « bei
-                               Nichtrückgabe direkt den letzten Träger
-                               anschreiben » — et les boutons de contact
-                               disparaissaient en silence dès que le porteur
-                               n'avait ni téléphone ni e-mail. Le gestionnaire
-                               lisait un ordre sans le moyen de l'exécuter, et
-                               sans savoir pourquoi. Les deux causes possibles
-                               ne se soignent pas au même endroit : elles se
-                               nomment donc séparément. */
-                            : empf
-                              ? <span className="kf-chip orange" title={tt("Ohne Telefon oder E-Mail kann niemand angeschrieben werden — im Mitarbeiter-Stammblatt nachtragen.")}>
-                                  📵 {tt("Keine Kontaktdaten hinterlegt")}</span>
-                              : <span className="kf-chip grau">{tt("Kein Träger erfasst — Ausgabe ohne Empfänger gebucht")}</span>}
+                          {/* 09.08 : quand on ne PEUT pas écrire, on le dit.
+                              La consigne juste au-dessus ordonne d'écrire aux
+                              porteurs — et les boutons de contact
+                              disparaissaient en silence dès que le porteur
+                              n'avait ni téléphone ni e-mail. Le gestionnaire
+                              lisait un ordre sans le moyen de l'exécuter, et
+                              sans savoir pourquoi. Les deux causes possibles
+                              ne se soignent pas au même endroit : elles se
+                              nomment donc séparément.
+                              n°294 : UN contact PAR PORTEUR, et le nom est
+                              écrit sur le chip muet — un porteur injoignable
+                              ne masque plus celui qu'on peut atteindre. */}
+                          {traegerMitMa.map((t) => (t.ma && (t.ma.tel || t.ma.email)
+                            ? <ContactActions key={t.name} name={t.ma.name} tel={t.ma.tel} mail={t.ma.email} size="sm" showLabel={false}
+                              waMsg={tt("Hallo") + " " + (t.ma.name || "").split(" ")[0] + ", bitte bring „" + o.name + "“ von der Baustelle „" + o.baustelle + "“ zurück ins Lager. Danke!"} />
+                            : <span key={t.name} className="kf-chip orange" title={tt("Ohne Telefon oder E-Mail kann niemand angeschrieben werden — im Mitarbeiter-Stammblatt nachtragen.")}>
+                                📵 {t.name} — {tt("Keine Kontaktdaten hinterlegt")}</span>))}
+                          {ohneTraeger > 0 && (
+                            <span className="kf-chip grau">{ohneTraeger} · {tt("Kein Träger erfasst — Ausgabe ohne Empfänger gebucht")}</span>
+                          )}
                         </div>
                         {/* n°143 : le formulaire s'ouvre SOUS la ligne concernée —
                             l'article et la Baustelle sont déjà connus, on ne les

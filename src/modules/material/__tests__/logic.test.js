@@ -10,7 +10,7 @@ import {
   normName, mengeDraussen, lagerInventar, inventarRadar, inventarKennzahlen,
   inventarArtikelFehler,
   matArtikelCode, scanArtikelId, scanArtikel, qrEinheiten, geplanteAusgabe, artikelStand, baustelleEnde, offeneRueckgaben, verfolgungKennzahlen,
-  materialVorschlaege, letzterEmpfaenger,
+  materialVorschlaege, positionsTraeger,
   meinMaterial, materialEngpass, materialWochenBericht, materialPlanStatus, offeneRueckgabeMenge,
   echtzeitUebersicht, MAT_STATUS,
 } from "../logic.js";
@@ -291,7 +291,7 @@ describe("Suivi QR du matériel", () => {
 // ============================================================
 //  Radar → Vorschläge (accept/refuse) + empfänger
 // ============================================================
-describe("materialVorschlaege + letzterEmpfaenger", () => {
+describe("materialVorschlaege + positionsTraeger", () => {
   const inv = [
     { id: "atws1", name: "ATWS-Set", bestand: 10, mindest: 3, kategorie: "atws" },
     { id: "keg1", name: "Leitkegel", bestand: 5, mindest: 8, kategorie: "absperrung" },
@@ -323,9 +323,11 @@ describe("materialVorschlaege + letzterEmpfaenger", () => {
     expect(v.some((x) => x.key === rueckKey)).toBe(false);
   });
 
-  it("letzterEmpfaenger retourne le dernier porteur", () => {
-    expect(letzterEmpfaenger(bew, "atws1", "Bf Süd")).toBe("Ben Klar");
-    expect(letzterEmpfaenger(bew, "atws1", "Andere")).toBe("");
+  it("positionsTraeger retourne les porteurs de la position (n°294)", () => {
+    expect(positionsTraeger(bew, { artikelId: "atws1", baustelle: "Bf Süd", menge: 4 }))
+      .toEqual({ traeger: [{ name: "Ben Klar", menge: 4, empfaengerId: null }], ohneTraeger: 0 });
+    expect(positionsTraeger(bew, { artikelId: "atws1", baustelle: "Andere", menge: 4 }))
+      .toEqual({ traeger: [], ohneTraeger: 4 });
   });
 });
 

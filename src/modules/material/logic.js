@@ -1121,8 +1121,10 @@ export function verfolgungKennzahlen(inventar = [], bewegungen = [], weeks = [],
  *
  *  Une ligne de « RÜCKGABEN OFFEN » AGRÈGE (clé artikel|baustelle) : un seul
  *  « Stornieren » ferme TOUTES les Ausgaben encore dehors de cette position —
- *  y compris celles d'un AUTRE porteur que celui affiché, puisque la ligne ne
- *  nomme que le DERNIER (`letzterEmpfaenger`, juste en dessous).
+ *  y compris celles d'un porteur que la ligne n'aurait pas montré (elle ne
+ *  nommait alors que le dernier servi ; depuis le n°294 elle nomme TOUS les
+ *  porteurs, `positionsTraeger` — la boîte reste néanmoins la seule à annoncer
+ *  la portée du geste, parce qu'elle compte les REMISES, pas les gens).
  *
  *  Mesuré en production le 18.08 sur un article jetable : la boîte disait
  *  « FINALTEST Funkgerät · 3 · T12-B », et le geste a storné DEUX remises —
@@ -1223,14 +1225,46 @@ export function traegerAnteile(bewegungen, { artikelId, baustelle, menge } = {},
   return { anteile, rest };
 }
 
-// ---------- Qui a eu le matériel en dernier (pour ouvrir une conversation) ----------
-export function letzterEmpfaenger(bewegungen, artikelId, baustelle) {
-  const ziel = clean(baustelle) || "—";
-  const b = (bewegungen || [])
-    .filter((x) => x && x.artikelId === artikelId && x.typ !== "rueckgabe"
-      && (clean(x.baustelle) || "—") === ziel && x.ts)
-    .sort((a, z) => String(z.ts).localeCompare(String(a.ts)))[0];
-  return b ? (clean(b.empfaenger) || clean(b.wer) || "") : "";
+// ------------------------------------------------------------------
+//  n°294 — « ZULETZT BEI » NOMMAIT UN HOMME QUI AVAIT TOUT RENDU.
+//
+//  `letzterEmpfaenger` vivait ici : le destinataire de la dernière sortie
+//  du couple article × Baustelle, filtre `typ !== "rueckgabe"`. Aucun retour
+//  ne pouvait donc lui faire changer d'avis — et il ne regardait ni
+//  `storniert` ni `fehlgeschlagen`, les deux exclusions que ce fichier écrit
+//  partout ailleurs (`fehlgeschlageneKandidaten`, boucle « unterwegs »,
+//  `stornoReichweite`, `traegerAnteile`, `seitFuerMenge`). Un nom sur cinq
+//  lecteurs, le seul à ignorer ce qui est rentré.
+//
+//  Mesuré en production le 20.08 (11:53 puis rejoué à 13:13) : « 📦
+//  P-TEST40-Kegel · 🚧 T12-C · 6 draußen · 👤 zuletzt bei T4-MA-STORNO »,
+//  alors que sa pièce était rentrée au Lager et que les six étaient chez
+//  Alex Nguefack. Ce n'est pas une étiquette : la consigne du bloc dit
+//  « Bei Nichtrückgabe direkt den Träger anschreiben » et c'est CE nom que
+//  l'écran résout en contact. On écrivait à qui a rendu, pendant que celui
+//  qui détient n'était pas nommé — et, T4-MA-STORNO n'ayant ni téléphone ni
+//  e-mail, l'écran répondait « 📵 Keine Kontaktdaten hinterlegt » en cachant
+//  un porteur joignable d'un clic. Invariant IDENTITY.
+//
+//  LA RÈGLE : qui porte quoi sur une position est un fait du module, et il a
+//  UNE autorité — `traegerAnteile` (n°265), déjà lue par l'aperçu
+//  (`echtzeitUebersicht`) et par la relance « Rückgabe fällig »
+//  (`MaterialWaechter`). Les deux derniers lecteurs qui armaient un contact
+//  la lisent à leur tour : quatre lecteurs, une seule vérité (SINGLE_SOURCE).
+//  La fonction disparaît plutôt que de rester sous la main d'un cinquième.
+// ------------------------------------------------------------------
+
+/** Les porteurs d'une position (article × Baustelle) prêts à être affichés et
+ *  contactés : nom, part, et l'id du mouvement de sortie pour retrouver la
+ *  fiche du Mitarbeiter sans passer par le nom. `menge` est le plafond à
+ *  répartir — ce que l'écran appelant affiche lui-même. */
+export function positionsTraeger(bewegungen, { artikelId, baustelle, menge } = {}) {
+  const { anteile, rest } = traegerAnteile(bewegungen, { artikelId, baustelle, menge });
+  return {
+    traeger: anteile.map((t) => ({ name: t.name, menge: t.menge,
+      empfaengerId: clean(t.bewegung && t.bewegung.empfaengerId) || null })),
+    ohneTraeger: rest,
+  };
 }
 
 // ============================================================
@@ -1257,11 +1291,17 @@ export function materialVorschlaege(inventar = [], bewegungen = [], weeks = [], 
     if (!o.ueberfaellig) continue;
     const faellig = Math.round((o.menge - (o.inPruefung || 0)) * 100) / 100;
     if (faellig <= 0) continue; // tout est déjà en Prüfung → décision, pas relance
+    // n°294 — le Vorschlag nomme CEUX QUI PORTENT le dû, plus le dernier
+    // servi. `empfaenger` reste le porteur de tête (celui qui a été servi le
+    // plus récemment, donc celui qui a déposé ce qui est encore dehors) : la
+    // décision écrite au journal garde ainsi un nom, et c'est un vrai.
+    const { traeger, ohneTraeger } = positionsTraeger(bewegungen,
+      { artikelId: o.artikelId, baustelle: o.baustelle, menge: faellig });
     push({
       key: `rueckgabe_faellig|${o.artikelId}|${normName(o.baustelle)}`,
       typ: "rueckgabe_faellig", prioritaet: "hoch",
       artikelId: o.artikelId, artikelName: o.name, baustelle: o.baustelle, menge: faellig,
-      empfaenger: letzterEmpfaenger(bewegungen, o.artikelId, o.baustelle),
+      traeger, ohneTraeger, empfaenger: traeger.length ? traeger[0].name : "",
       titel: `${o.name} von „${o.baustelle}“ zurückholen`,
       detail: `${faellig} noch draußen — Einsatz laut Plan beendet${o.ende ? " (" + String(o.ende).slice(0, 10) + ")" : ""}.`
         + (o.inPruefung ? ` ${o.inPruefung} bereits zur Prüfung eingereicht.` : ""),

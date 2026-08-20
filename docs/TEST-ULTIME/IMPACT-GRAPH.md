@@ -1856,3 +1856,41 @@ Baustellen **non stornierte** de chaque semaine dans son sélecteur ; `T12-C` et
 `T12-A` sont `STORNIERT` en KW 07, donc leur Postfach n'existe pas. L'arête a
 été traversée sur `T12-B`, qui porte la même position pendant l'état B.
 
+
+
+## `n°294` — 20.08 : le cinquième lecteur est retiré du graphe
+
+**ARÊTES SUPPRIMÉES** (la fonction n'existe plus, et rien ne l'appelle) :
+
+    #letzterEmpfaenger → MaterialVerfolgung ▸ RÜCKGABEN OFFEN ▸ 👤 zuletzt bei
+    #letzterEmpfaenger → MaterialVerfolgung ▸ maByName → ContactActions
+    #letzterEmpfaenger → materialVorschlaege ▸ rueckgabe_faellig.empfaenger
+    #letzterEmpfaenger → MaterialVorschlaege ▸ carte 🤖 ▸ 👤 Zuletzt bei / contact
+
+**ARÊTES NEUVES** — le fait « qui porte quoi sur cette position » n'a plus
+qu'une source, et elle en compte désormais **quatre** consommateurs :
+
+    #traegerAnteile → #positionsTraeger → MaterialVerfolgung ▸ RÜCKGABEN OFFEN ▸ 👤 noch bei <nom> · <part>
+                                        → MaterialVerfolgung ▸ ContactActions PAR PORTEUR (+ chip 📵 nommé)
+                                        → #materialVorschlaege ▸ {traeger, ohneTraeger, empfaenger}
+                                        → MaterialVorschlaege ▸ carte 🤖 ▸ 👤 Noch bei + contact par porteur   [RESERVE écran]
+    #traegerAnteile → #echtzeitUebersicht ▸ une ligne par porteur                                              (n°264)
+    #traegerAnteile → rueckgabeFaelligNotifikationen ▸ une relance par porteur                                 (n°265)
+
+**CITATION DES CHEMINS** (aucune arête supposée) : `positionsTraeger` appelle
+`traegerAnteile` (`logic.js`, une ligne) ; `MaterialVerfolgung.jsx` l. 641-648
+et 686-702 lisent `positionsTraeger` puis `maByName` par porteur ;
+`materialVorschlaege` l. 1296-1302 pose `traeger`/`ohneTraeger` sur le
+Vorschlag ; `MaterialVorschlaege.jsx` l. 73 et 97-102 les lisent. Vérifié à
+l'écran le 20.08 : la répartition de la puce (`1` / `5`) est **identique** à
+celle de `ECHTZEIT-ÜBERSICHT`, deux consommateurs, une source.
+
+**ARÊTE CONNUE ET NON RÉSOLUE, NOMMÉE ICI** :
+
+    #meinMaterial → Mitarbeiter-Ansicht ▸ NOCH BEI MIR ▸ « 6 Teile bei dir »
+    #traegerAnteile → Material-QR ▸ RÜCKGABEN OFFEN ▸ « Alex Nguefack · 5 »
+
+Les deux nœuds répondent, sur le **même homme, la même position, le même
+instant**, **6** et **5**. Mesuré le 20.08 à 13:50. Ce n'est pas une arête
+neuve — c'est une arête que le `n°294` a rendue **lisible** en chiffrant la
+puce. Ligne `P1` de la `RETEST-QUEUE`, invariants IDENTITY / SINGLE_SOURCE.

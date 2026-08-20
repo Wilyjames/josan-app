@@ -23230,3 +23230,110 @@ autorité, ses deux lecteurs alimentent les cinq écrans, aucun n'a divergé).
 `n290-02-lager-deux-positions.png` · `n290-03-ma-deux-positions-0824-1226.png` ·
 `n290-04-restaure-6-seit-0824.png` · `n290-reseau.txt` (97 `/rest/v1/`, toutes
 `[200]`) · `n290-console-118.log` (la coupure réseau, conservée telle quelle).
+
+
+---
+
+## RETEST `P2` l.145 — `n°294` : « zuletzt bei » nommait un homme qui avait tout rendu
+
+**VERDICT : `PASS-JOUÉ`** — 20.08.2026, chunk `index-BMq-Zt_M.js` (déployé
+pendant ce tick), profil **Geschäftsführung**, écran `Material-QR`.
+
+**⓪ CE TICK A COMMENCÉ PAR UNE ADOPTION.** L'arbre était sale : le correctif du
+`n°294` y était déjà écrit, par un tick tué au délai du superviseur. Diff lu,
+cohérent, attribuable à la campagne (§ADOPTION RULE) — adopté. Et il portait un
+défaut : son ajout `i18n` était indenté à **3 et 5 espaces** au lieu de 4, si
+bien que **10 lignes de clés** (2 par langue, dans les cinq) étaient invisibles
+au garde structurel des doublons — `i18n.doublons` mesurait `fr : 4449
+chargées ≠ 4447 écrites`. Le garde ne juge pas une traduction : il compte. Une
+indentation l'aveugle exactement comme un doublon. Ré-indenté, **suite complète
+8448/8448** (550 fichiers), lint **0**.
+
+**① LE DÉFAUT, TEL QU'IL ÉTAIT À L'ÉCRAN.** Capture `n294-01`, chunk
+`index-DNwK51yk.js` : « 📦 P-TEST40-Kegel · 🚧 T12-C · **6 draußen · seit
+20.08.2026** · 👤 **zuletzt bei T4-MA-STORNO** », suivi de « 📵 KEINE
+KONTAKTDATEN HINTERLEGT » **et d'aucun bouton de contact**. Or au même instant
+l'`ECHTZEIT-ÜBERSICHT`, deux blocs plus haut, attribuait à **Alex Nguefack**
+l'essentiel de ces six pièces — et Alex a un téléphone. La consigne du bloc
+ordonne d'écrire au porteur ; l'écran nommait le dernier **servi**, et comme
+celui-là n'a ni téléphone ni e-mail, il **masquait** l'homme joignable d'un clic.
+
+**② LA CAUSE, FAMILLE (ii).** `letzterEmpfaenger` filtrait `typ !==
+"rueckgabe"` : **aucun retour ne pouvait, par construction, lui faire changer
+d'avis**. Il ne lisait ni `storniert` ni `fehlgeschlagen` — les deux
+exclusions que ce fichier écrit partout ailleurs (`fehlgeschlageneKandidaten`,
+boucle « unterwegs », `stornoReichweite`, `traegerAnteile`,
+`seitFuerMenge`). Cinquième lecteur du même fait métier, seul à ignorer ce qui
+est rentré.
+
+**③ LA RÈGLE POSÉE — ET LA FONCTION SUPPRIMÉE.** Qui porte quoi sur une position
+a **une** autorité depuis le `n°265` : `traegerAnteile`. `letzterEmpfaenger`
+**disparaît** plutôt que de rester sous la main d'un cinquième lecteur ; à sa
+place `positionsTraeger`, qui délègue et rend le nom, la part et
+l'`empfaengerId`. Les deux derniers lecteurs qui armaient un contact la lisent
+à leur tour : **quatre lecteurs, une seule vérité** (SINGLE_SOURCE). Le contact
+devient **un par porteur**, et le chip 📵 **porte le nom** de celui dont les
+coordonnées manquent — un injoignable ne cache plus un joignable.
+
+**④ RE-MESURE À L'ÉCRAN — MÊME DONNÉE, DEUX BUILDS.** Chunk vérifié **aux deux
+bouts** (`script[src]` = `/assets/index-BMq-Zt_M.js` ET `/index.html` relu en
+`no-store` = le même). Capture `n294-02` :
+
+> 📦 P-TEST40-Kegel · 🚧 T12-C
+> **6 draußen · seit 20.08.2026** · 👤 **noch bei T4-MA-STORNO · 1** · 👤 **noch bei Alex Nguefack · 5**
+> ↩ Zurücknehmen / Details · ✕ Ganze Position stornieren · ⇄ Transferieren
+> 📵 **T4-MA-STORNO** — Keine Kontaktdaten hinterlegt · 💬 **WhatsApp Alex Nguefack**
+
+Le `href` du bouton porte le **vrai numéro** (`wa.me/491635136353`) et le bon
+texte (« bitte bring „P-TEST40-Kegel“ von der Baustelle „T12-C“ zurück ins
+Lager »). La consigne du bloc, elle aussi, a changé de mot : « … direkt **die
+Träger** anschreiben, **die es noch haben** » — six langues.
+
+**⑤ INVARIANTS, CHIFFRÉS.** **MATERIAL** : `1 + 5 = 6`, le nombre que la ligne
+affiche elle-même ; fiche article `M-DAFD86` : **4 im Lager · 6 draußen ·
+gesamt 10**. **SINGLE_SOURCE** : l'`ECHTZEIT-ÜBERSICHT — MATERIAL (32)`, écran
+distinct, rend `1 · T4-MA-STORNO · T12-C · zugewiesen` et `2 + 3 · Alex
+Nguefack · T12-C` — **exactement la répartition de la puce**. **IDENTITY** : le
+contact armé est celui du porteur, plus celui du dernier servi.
+
+**⑥ LE BANC, DEUX ÉTAGES, 21/21.**
+`n294-zuletzt-bei-nannte-den-der-zurueckgab.test.js`. UNIT ①→⑭ sur les
+mouvements réels du 20.08 — dont ⑬, le **TÉMOIN** : la fonction supprimée ne
+pouvant plus redevenir rouge, sa règle est réécrite à l'identique dans le banc
+et prouve qu'elle répondait bien `T4-MA-STORNO`. **La faute reste mesurable
+après la disparition de son porteur.** KETTE ⑮→㉑ par la **vraie porte du
+magasin** (`materialRepository.bewegungBuchen`, Ausgabe puis reprise au
+comptoir) et par le **vrai module notifications** : la cloche relance celui que
+la ligne nomme, **et personne d'autre**.
+
+**⑦ SANTÉ.** console `error` **0** · **1350 `/rest/v1/` toutes `[200]`**,
+zéro 4xx/5xx.
+
+**⑧ CE QUI N'EST PAS PAYÉ, ET C'EST ÉCRIT.**
+(a) `MaterialVorschlaege.jsx` est **déployé sans verdict écran** :
+`VORSCHLÄGE DES RADARS (0)`, KPI **Überfällig 0** — aucune position n'est
+échue aujourd'hui, la carte ne peut pas être rendue. **RESERVE**, ligne `P3`
+neuve, sortie de réserve écrite. La branche vide, elle, est rendue sans erreur.
+(b) Le différentiel « rendre → le nom part » n'a **pas** été joué à l'écran : le
+formulaire de reprise au comptoir n'offre **ni porteur ni unité**, son `wer`
+est l'opérateur ; le geste aurait redistribué le plafond au lieu d'isoler le
+porteur — une mutation de production pour une preuve trouble. Le différentiel
+est joué **au banc par la vraie porte** (⑮, ㉑) et, à l'écran, **entre deux
+builds sur la même donnée** (①/④).
+
+**⑨ CE QUE LE VOISIN A RÉVÉLÉ — ET QUI N'EST PAS CE DÉFAUT.** Cas voisin rejoué
+(vue Mitarbeiter d'Alex Nguefack, par le **sélecteur de profil**) : sa carte dit
+« **NOCH BEI MIR (1)** · P-TEST40-Kegel · **6** · 🚧 T12-C · 🕒 seit
+20.08.2026, 08:24 », KPI « 1 · **6** · 1 · 0 » (capture `n294-03`) — **6**,
+quand l'écran du magasin ne lui en attribue que **5**. L'écart vaut exactement
+la pièce de T4-MA-STORNO, que **deux** lecteurs lui attribuent. Le `n°294` n'a
+pas créé cette divergence : il l'a **rendue visible**, puisque la ligne
+n'affichait auparavant **aucun nombre par personne**. Ni `meinMaterial` ni
+`traegerAnteile` n'ont été touchés ce tick. → ligne **`P1` neuve**, non
+corrigée ici : un défaut, un commit.
+
+**PREUVES** : `docs/AUTOPILOT/local/n294-01-etatB-zuletzt-bei-t4-ma-storno.png`
+(l'état d'avant, chunk `DNwK51yk`) · `n294-02-etatA-corrige-deux-porteurs.png`
+(l'état d'après, chunk `BMq-Zt_M`) · `n294-03-ma-alex-6-teile-bei-dir.png` ·
+`n294-reseau.txt` (1350 `/rest/v1/`, toutes `[200]`) ·
+`BANC-n294.log` · `BANC-COMPLET-n294.log` · `DEPLOY-n294.log`.

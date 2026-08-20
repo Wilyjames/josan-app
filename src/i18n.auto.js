@@ -1,6 +1,9 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Aus dem Lager auf eine Baustelle ausgegeben und noch nicht zurück. „Überfällig“ = Einsatz laut Plan vorbei. Bei Nichtrückgabe direkt die Träger anschreiben, die es noch haben.": "Sorti du magasin vers un chantier et pas encore rentré. « En retard » = mission terminée selon le plan. En cas de non-retour, écrire directement aux porteurs qui l'ont encore.",
+    "noch bei": "encore chez",
+    "Noch bei": "Encore chez",
     "Lohnart": "Code de paie",
     "Nummer doppelt vergeben": "Numéro attribué deux fois",
     "Lohnart = die DATEV-Nummer dieses Zuschlags. Voreinstellung bei der Anlage: 8100 + Rang der Regel. Einmal gesetzt, ändert sie sich nie mehr von selbst — weder wenn eine andere Regel deaktiviert oder gelöscht wird, noch wenn sich die Reihenfolge ändert. Der Steuerberater kann seine eigenen Nummern eintragen.": "Code de paie = le numéro DATEV de cette majoration. Valeur par défaut à la création : 8100 + rang de la règle. Une fois posé, il ne bouge plus jamais tout seul — ni quand une autre règle est désactivée ou supprimée, ni quand l'ordre change. Le comptable peut saisir ses propres numéros.",
@@ -4449,6 +4452,9 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Aus dem Lager auf eine Baustelle ausgegeben und noch nicht zurück. „Überfällig“ = Einsatz laut Plan vorbei. Bei Nichtrückgabe direkt die Träger anschreiben, die es noch haben.": "Issued from the warehouse to a site and not yet returned. “Overdue” = job finished according to plan. If it is not returned, write directly to the carriers who still have it.",
+    "noch bei": "still with",
+    "Noch bei": "Still with",
     "Lohnart": "Wage type",
     "Nummer doppelt vergeben": "Number assigned twice",
     "Lohnart = die DATEV-Nummer dieses Zuschlags. Voreinstellung bei der Anlage: 8100 + Rang der Regel. Einmal gesetzt, ändert sie sich nie mehr von selbst — weder wenn eine andere Regel deaktiviert oder gelöscht wird, noch wenn sich die Reihenfolge ändert. Der Steuerberater kann seine eigenen Nummern eintragen.": "Wage type = the DATEV number of this bonus. Default when created: 8100 + rank of the rule. Once set, it never changes on its own — not when another rule is deactivated or deleted, not when the order changes. The tax adviser can enter their own numbers.",
@@ -8897,6 +8903,9 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Aus dem Lager auf eine Baustelle ausgegeben und noch nicht zurück. „Überfällig“ = Einsatz laut Plan vorbei. Bei Nichtrückgabe direkt die Träger anschreiben, die es noch haben.": "Depodan şantiyeye verildi ve henüz iade edilmedi. “Gecikmiş” = plana göre iş bitti. İade edilmezse, hâlâ elinde tutan taşıyıcılara doğrudan yazın.",
+    "noch bei": "hâlâ şunda:",
+    "Noch bei": "Hâlâ şunda",
     "Lohnart": "Ücret türü",
     "Nummer doppelt vergeben": "Numara iki kez verilmiş",
     "Lohnart = die DATEV-Nummer dieses Zuschlags. Voreinstellung bei der Anlage: 8100 + Rang der Regel. Einmal gesetzt, ändert sie sich nie mehr von selbst — weder wenn eine andere Regel deaktiviert oder gelöscht wird, noch wenn sich die Reihenfolge ändert. Der Steuerberater kann seine eigenen Nummern eintragen.": "Ücret türü = bu zammın DATEV numarası. Oluşturulurken varsayılan: 8100 + kuralın sırası. Bir kez verildikten sonra kendiliğinden asla değişmez — başka bir kural devre dışı bırakılsa ya da silinse de, sıralama değişse de. Mali müşavir kendi numaralarını girebilir.",
@@ -13345,6 +13354,9 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Aus dem Lager auf eine Baustelle ausgegeben und noch nicht zurück. „Überfällig“ = Einsatz laut Plan vorbei. Bei Nichtrückgabe direkt die Träger anschreiben, die es noch haben.": "Wydane z magazynu na plac budowy i jeszcze nie zwrócone. „Zaległe” = zadanie zakończone zgodnie z planem. W razie braku zwrotu napisz bezpośrednio do osób, które nadal je mają.",
+    "noch bei": "nadal u",
+    "Noch bei": "Nadal u",
     "Lohnart": "Składnik płacy",
     "Nummer doppelt vergeben": "Numer przypisany dwukrotnie",
     "Lohnart = die DATEV-Nummer dieses Zuschlags. Voreinstellung bei der Anlage: 8100 + Rang der Regel. Einmal gesetzt, ändert sie sich nie mehr von selbst — weder wenn eine andere Regel deaktiviert oder gelöscht wird, noch wenn sich die Reihenfolge ändert. Der Steuerberater kann seine eigenen Nummern eintragen.": "Składnik płacy = numer DATEV tego dodatku. Wartość domyślna przy tworzeniu: 8100 + pozycja reguły. Raz ustawiony, nigdy nie zmienia się sam — ani gdy inna reguła zostanie wyłączona lub usunięta, ani gdy zmieni się kolejność. Doradca podatkowy może wpisać własne numery.",
@@ -17793,6 +17805,9 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Aus dem Lager auf eine Baustelle ausgegeben und noch nicht zurück. „Überfällig“ = Einsatz laut Plan vorbei. Bei Nichtrückgabe direkt die Träger anschreiben, die es noch haben.": "Predat din depozit pe un șantier și încă nereturnat. „Întârziat” = misiune încheiată conform planului. Dacă nu este returnat, scrieți direct purtătorilor care îl mai au.",
+    "noch bei": "încă la",
+    "Noch bei": "Încă la",
     "Lohnart": "Tip de salariu",
     "Nummer doppelt vergeben": "Număr atribuit de două ori",
     "Lohnart = die DATEV-Nummer dieses Zuschlags. Voreinstellung bei der Anlage: 8100 + Rang der Regel. Einmal gesetzt, ändert sie sich nie mehr von selbst — weder wenn eine andere Regel deaktiviert oder gelöscht wird, noch wenn sich die Reihenfolge ändert. Der Steuerberater kann seine eigenen Nummern eintragen.": "Tip de salariu = numărul DATEV al acestui spor. Valoare implicită la creare: 8100 + rangul regulii. Odată stabilit, nu se mai schimbă niciodată de la sine — nici când o altă regulă este dezactivată sau ștearsă, nici când se schimbă ordinea. Contabilul își poate introduce propriile numere.",
