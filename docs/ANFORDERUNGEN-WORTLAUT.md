@@ -691,7 +691,9 @@ valeurs propres à CHAQUE Mitarbeiter, chaque mois.
       8102=Feiertag) est exactement ce que cette entrée interdit.
 
    Les numéros constants existants (1000 Grundlohn, 1001-1004 absences,
-   2000 Abzug) ne changent pas.] tirer le einahmen d un baustelle..on zuordnen donc un rechnungsnummer au baustelle..cet endroit doit etre synchrone avec le zuordnung qui sefait au baustellepostfach et dans le module leistungsnachweis » (19.08.2026)
+   2000 Abzug) ne changent pas.]
+
+« il ya un endroit dans le module statistique ou on importe le rechnungsausgangstabelle excel pour tirer le einahmen d un baustelle..on zuordnen donc un rechnungsnummer au baustelle..cet endroit doit etre synchrone avec le zuordnung qui sefait au baustellepostfach et dans le module leistungsnachweis » (19.08.2026)
 
 [→ (155) UNE FACTURE, UN CHANTIER, UNE SEULE AUTORITÉ.
 
