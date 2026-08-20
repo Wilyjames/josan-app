@@ -1,0 +1,291 @@
+// ============================================================
+//  n°304 — LA GESCHÄFTSFÜHRUNG N'AVAIT PAS LE « VOLLER ZUGRIFF » QUE
+//  L'ÉCRAN LUI PROMETTAIT.
+//
+//  LA RÈGLE VIENT DE WILFRID, PAS DE MOI. Wortlaut 161 (21.08.2026,
+//  réponse à Q6 : « corrige le 2 ») : « la phrase de l'écran devient
+//  VRAIE. Sur l'écran Material-QR / MaterialVerfolgung, la
+//  Geschäftsführung reçoit les mêmes pouvoirs que le Master :
+//  Administrator-Werkzeuge, Storno d'une Ausgabe, suppression d'une
+//  ligne de journal, Audit, interrupteurs Einzel-QR. […] LIMITE
+//  INCHANGÉE : `diagnose` reste réservé à l'Administrator. »
+//  Aucun SOLL de ce banc n'est lu dans le code corrigé : ils viennent
+//  du Wortlaut, de `DROLE_DESC.chefin` (la phrase promise) et de
+//  `DISPO_ALLOW` (la matrice d'écrans, qui n'est pas la porte jugée).
+//
+//  LA MESURE D'AVANT, EN PRODUCTION, chunk `index-DIK-kUDf.js`, profil
+//  GESCHÄFTSFÜHRUNG → `Material-QR` :
+//   · `📦 Artikel`  — `.mat-qr-settings` 0, case à cocher 0, titre
+//     « Individuelle QR-Codes je Kategorie » 0 fois ;
+//   · `🕓 Journal`  — 86 mouvements, et pourtant `.mat-admin-danger` 0,
+//     « Administrator-Werkzeuge » 0, « Audit der administrativen
+//     Aktionen » 0, `↩ Storno` 0, `🗑` 0.
+//  Sous `master`, au même instant, sur le même chunk : 1 panneau,
+//  6 cases, 1 boîte Administrator-Werkzeuge, 28 `↩ Storno`, 86 `🗑`,
+//  Audit (98).
+//
+//  LA CAUSE — famille (i), une porte de trop : deux montages de
+//  `MaterialVerfolgung` répondaient `drole==="master"` à une question
+//  que SIX autres sites du même fichier — ceux que le Wortlaut nomme —
+//  résolvaient déjà par `master || chefin`.
+//
+//  TROIS ÉTAGES :
+//   UNIT   — la règle par la surface exportée de `lib/roles.js`.
+//   SOURCE — le dépôt n'a NI jsdom NI testing-library : les cinq
+//            pouvoirs ne se rendent pas au banc. Le branchement est
+//            donc prouvé sur la source, comme n°297, n°301, n°302 et
+//            n°303 — et le banc EXIGE qu'aucun site ne recopie le
+//            littéral, sinon la divergence renaît.
+//   KETTE  — les VRAIS modules voisins, dans les DEUX sens :
+//            · AMONT `lib/roles.js` (DISPO_ALLOW + dispoName) → la
+//              décision d'écran, puis le nom que l'écran tend au
+//              magasin ;
+//            · AVAL  `modules/material/repository.js` (le VRAI magasin,
+//              seul le KV est simulé) → `modules/material/logic.js`
+//              (les VRAIS lecteurs : `echtzeitUebersicht`,
+//              `artikelStand`, `etikettenAnzahl`) : l'acte de la GF
+//              porte SON nom au journal ET change ce que les écrans
+//              lisent ensuite.
+// ============================================================
+import { readFileSync } from "node:fs";
+import { beforeEach, describe, expect, it } from "vitest";
+import { MEM, setDemo } from "../storage.js";
+import { materialRepository, MATERIAL_KEY } from "../../modules/material/repository.js";
+import {
+  artikelStand, echtzeitUebersicht, etikettenAnzahl,
+} from "../../modules/material/logic.js";
+import { notificationsRepository, _resetDemo as resetNotifications } from "../../modules/notifications/repository.js";
+import { DISPO_ALLOW, DROLE_DESC, dispoName, istAdmin } from "../roles.js";
+
+const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+const VERFOLGUNG = readFileSync(
+  new URL("../../modules/material/components/MaterialVerfolgung.jsx", import.meta.url), "utf8");
+
+/** Compte les occurrences d'un littéral, sans le laisser passer pour une
+ *  expression régulière (les gardes portent des `"` et des `|`). */
+const zaehl = (quelle, stueck) => quelle.split(stueck).length - 1;
+
+/** LES CINQ POUVOIRS QUE LE WORTLAUT 161 NOMME, dans son ordre, avec la
+ *  marque par laquelle on les reconnaît dans le composant. */
+const POUVOIRS = [
+  ["Administrator-Werkzeuge", "Administrator-Werkzeuge"],
+  ["Storno d'une Ausgabe", "ausgabeStornieren"],
+  ["suppression d'une ligne de journal", "journalLoeschen"],
+  ["Audit", "Audit der administrativen Aktionen"],
+  ["interrupteurs Einzel-QR", "mat-qr-settings"],
+];
+
+// ==================================================
+//  UNIT — la règle, par la surface exportée
+// ==================================================
+describe("n304 · UNIT — istAdmin dit le niveau Administrator, et rien d'autre", () => {
+  it("① le Master l'a", () => {
+    expect(istAdmin("master")).toBe(true);
+  });
+
+  it("② la Geschäftsführung l'a — c'est la phrase de son écran qui devient vraie", () => {
+    // Le SOLL ne vient pas de la porte jugée : il vient de la phrase que
+    // l'application promet elle-même à ce profil.
+    expect(DROLE_DESC.chefin).toBe("voller Zugriff (wie Master)");
+    expect(istAdmin("chefin")).toBe(true);
+  });
+
+  it("③ « wie Master » veut dire IDENTIQUE — les deux réponses ne divergent jamais", () => {
+    expect(istAdmin("chefin")).toBe(istAdmin("master"));
+  });
+
+  it("④ AUCUN autre profil Dispo ne l'a — la liste vient de la matrice, pas de la porte", () => {
+    const autres = Object.keys(DISPO_ALLOW).filter((d) => d !== "master" && d !== "chefin");
+    expect(autres.length).toBeGreaterThanOrEqual(10);
+    for (const d of autres) expect([d, istAdmin(d)]).toEqual([d, false]);
+  });
+
+  it("⑤ le vide, l'inconnu et la casse ne l'ouvrent pas", () => {
+    for (const v of [undefined, null, "", " ", "MASTER", "Chefin", "admin", "ma", 0, 1, true, {}])
+      expect(istAdmin(v)).toBe(false);
+  });
+});
+
+// ==================================================
+//  SOURCE — là où le défaut vivait, et là où la divergence renaîtrait
+// ==================================================
+describe("n304 · SOURCE — une seule autorité, huit sites, une exception nommée", () => {
+  it("⑥ les DEUX montages de MaterialVerfolgung passent la décision de l'autorité", () => {
+    expect(zaehl(APP, "admin={istAdmin(drole)}")).toBe(2);
+    expect(zaehl(APP, "<MaterialVerfolgung ")).toBe(2);
+  });
+
+  it("⑦ la porte d'avant n'existe plus nulle part", () => {
+    expect(zaehl(APP, 'admin={drole==="master"}')).toBe(0);
+  });
+
+  it("⑧ plus AUCUN site ne recopie le littéral — c'était la cause de la dérive", () => {
+    expect(zaehl(APP, 'drole==="master"||drole==="chefin"')).toBe(0);
+    // Les huit sites que le Wortlaut 161 nomme lisent tous la même autorité.
+    expect(zaehl(APP, "istAdmin(drole)")).toBeGreaterThanOrEqual(8);
+  });
+
+  it("⑨ l'autorité est importée de lib/roles.js, pas redéfinie sur place", () => {
+    const ligne = APP.split(/\r?\n/).find((l) => /from "\.\.\/lib\/roles\.js"/.test(l));
+    expect(ligne).toBeTruthy();
+    expect(ligne).toContain("istAdmin");
+    expect(APP).not.toContain("function istAdmin");
+  });
+
+  it("⑩ LIMITE INCHANGÉE — diagnose garde sa propre porte et n'appelle jamais istAdmin", () => {
+    expect(zaehl(APP, 'view==="diagnose"&&drole==="master"')).toBe(1);
+    expect(zaehl(APP, 'view==="diagnose"&&istAdmin')).toBe(0);
+    // Et la matrice le dit aussi : la GF n'atteint même pas l'écran.
+    expect(DISPO_ALLOW.chefin).not.toContain("diagnose");
+    expect(DISPO_ALLOW.master).toContain("diagnose");
+  });
+
+  it("⑪ les CINQ pouvoirs du Wortlaut pendent tous au MÊME drapeau `admin`", () => {
+    for (const [nom, marke] of POUVOIRS) {
+      expect([nom, VERFOLGUNG.includes(marke)]).toEqual([nom, true]);
+    }
+    // Chacun est gardé par `admin &&` — un seul drapeau, cinq pouvoirs.
+    expect(zaehl(VERFOLGUNG, "{admin &&")).toBeGreaterThanOrEqual(4);
+    expect(VERFOLGUNG).toContain('admin = false');
+  });
+});
+
+// ==================================================
+//  KETTE — les vrais voisins, dans les deux sens
+// ==================================================
+describe("n304 · KETTE — de la matrice des rôles au journal du magasin", () => {
+  const A = "a-kegel";
+  const ART = { id: A, name: "P-TEST40-Kegel", bestand: 10, mindest: 2,
+    standort: "Lager", kategorie: "absperrung" };
+  const BAU = "T12-C";
+  /** L'accès Dispo de la Geschäftsführung, avec le nom que l'annuaire porte. */
+  const GF_MAIL = "gf@josan.local";
+  const GF_NAME = "P-N304 Geschäftsführung";
+  const DISPO_PROFILE = { [GF_MAIL]: { name: GF_NAME } };
+
+  beforeEach(() => {
+    for (const k of Object.keys(MEM)) delete MEM[k];
+    setDemo(true);
+    resetNotifications();
+    MEM[MATERIAL_KEY] = { inventar: [{ ...ART }], bewegungen: [], rueckgaben: [],
+      vorschlagEntscheidungen: {}, qrEinzelKategorien: {}, audit: [] };
+  });
+
+  // ---------- AMONT : roles.js → l'écran ----------
+  it("⑫ AMONT — la GF atteint l'écran ET reçoit les outils ; sinon la phrase mentait", () => {
+    expect(DISPO_ALLOW.chefin).toContain("matverfolgung");
+    expect(istAdmin("chefin")).toBe(true);
+  });
+
+  it("⑬ AMONT — voir l'écran ne donne PAS les outils : trois profils le prouvent", () => {
+    for (const d of ["teamleiter", "einsatzleiter", "material"]) {
+      expect([d, DISPO_ALLOW[d].includes("matverfolgung")]).toEqual([d, true]);
+      expect([d, istAdmin(d)]).toEqual([d, false]);
+    }
+  });
+
+  it("⑭ AMONT — le nom que l'écran tend au magasin est celui de la GF, pas son rôle", () => {
+    expect(dispoName(GF_MAIL, DISPO_PROFILE, null)).toBe(GF_NAME);
+  });
+
+  // ---------- AVAL : material/repository → material/logic ----------
+  it("⑮ AVAL — le Storno de la GF ramène la menge au Lager, et les VRAIS lecteurs le voient", async () => {
+    const aus = await materialRepository.bewegungBuchen({ artikelId: A, typ: "ausgabe",
+      baustelle: BAU, menge: 4, wer: "Lager", empfaenger: "P-N304-MA" });
+    const wer = dispoName(GF_MAIL, DISPO_PROFILE, null);
+
+    const avant = echtzeitUebersicht({ inventar: [ART],
+      bewegungen: MEM[MATERIAL_KEY].bewegungen, weeks: [], rueckgaben: [] });
+    expect(avant.filter((z) => z.baustelle === BAU)
+      .reduce((s, z) => s + (+z.menge || 0), 0)).toBe(4);
+    expect(artikelStand(ART, MEM[MATERIAL_KEY].bewegungen).imLager).toBe(6);
+
+    await materialRepository.ausgabeStornieren(aus.id, wer, "P-N304 Fehlbuchung");
+
+    // Le VRAI consommateur de l'écran — celui dont j'ai lu le tableau en
+    // production — ne montre plus rien dehors, et le stock est rendu.
+    const apres = echtzeitUebersicht({ inventar: [ART],
+      bewegungen: MEM[MATERIAL_KEY].bewegungen, weeks: [], rueckgaben: [] });
+    expect(apres.filter((z) => z.baustelle === BAU && /Baustelle|Mitarbeiter/i.test(z.status || ""))
+      .reduce((s, z) => s + (+z.menge || 0), 0)).toBe(0);
+    expect(artikelStand(ART, MEM[MATERIAL_KEY].bewegungen).imLager).toBe(10);
+  });
+
+  it("⑯ AVAL — l'acte est SIGNÉ du nom de la GF au journal et à l'audit", async () => {
+    const aus = await materialRepository.bewegungBuchen({ artikelId: A, typ: "ausgabe",
+      baustelle: BAU, menge: 4, wer: "Lager", empfaenger: "P-N304-MA" });
+    const wer = dispoName(GF_MAIL, DISPO_PROFILE, null);
+    await materialRepository.ausgabeStornieren(aus.id, wer, "P-N304 Fehlbuchung");
+
+    const S = MEM[MATERIAL_KEY];
+    const spur = S.audit.find((a) => a.aktion === "ausgabe_storniert");
+    expect(spur).toBeTruthy();
+    expect(spur.wer).toBe(GF_NAME);
+    expect(spur.grund).toBe("P-N304 Fehlbuchung");
+    // La Buchung d'origine reste — un statut ne disparaît pas — et elle
+    // nomme celle qui l'a stornée.
+    const alt = S.bewegungen.find((b) => b.id === aus.id);
+    expect(alt.storniert).toBe(true);
+    expect(alt.storniertVon).toBe(GF_NAME);
+  });
+
+  it("⑰ AVAL — la suppression d'une ligne de journal porte aussi SON nom", async () => {
+    const aus = await materialRepository.bewegungBuchen({ artikelId: A, typ: "ausgabe",
+      baustelle: BAU, menge: 1, wer: "Lager", empfaenger: "P-N304-MA" });
+    const wer = dispoName(GF_MAIL, DISPO_PROFILE, null);
+    await materialRepository.bewegungLoeschen(aus.id, wer, "P-N304 Doppelerfassung");
+
+    const S = MEM[MATERIAL_KEY];
+    expect(S.bewegungen.find((b) => b.id === aus.id)).toBeUndefined();
+    const spur = S.audit.find((a) => a.aktion === "bewegung_geloescht");
+    expect(spur.wer).toBe(GF_NAME);
+    expect(spur.grund).toBe("P-N304 Doppelerfassung");
+  });
+
+  it("⑱ AVAL — l'interrupteur Einzel-QR de la GF change ce que le VRAI compteur d'étiquettes rend", async () => {
+    const wer = dispoName(GF_MAIL, DISPO_PROFILE, null);
+    const artikel = { ...ART, bestand: 6 };
+
+    // Avant : une étiquette pour l'article entier.
+    expect(etikettenAnzahl([artikel], {})).toBe(1);
+
+    const reglages = await materialRepository.qrEinzelKategorieSetzen("absperrung", true, wer);
+    expect(reglages.absperrung).toBe(true);
+
+    // Après : le VRAI consommateur lit le réglage que la GF vient d'écrire —
+    // un QR par pièce physique, exactement ce que le panneau promet.
+    expect(etikettenAnzahl([artikel], MEM[MATERIAL_KEY].qrEinzelKategorien)).toBe(6);
+
+    const spur = MEM[MATERIAL_KEY].audit.find((a) => a.aktion === "qr_einzel_kategorie");
+    expect(spur.wer).toBe(GF_NAME);
+    expect(spur.kategorie).toBe("absperrung");
+  });
+
+  it("⑲ AVAL — le Storno reste idempotent : le rejouer ne rend pas la menge deux fois", async () => {
+    const aus = await materialRepository.bewegungBuchen({ artikelId: A, typ: "ausgabe",
+      baustelle: BAU, menge: 4, wer: "Lager", empfaenger: "P-N304-MA" });
+    const wer = dispoName(GF_MAIL, DISPO_PROFILE, null);
+    await materialRepository.ausgabeStornieren(aus.id, wer, "P-N304 Fehlbuchung");
+    await materialRepository.ausgabeStornieren(aus.id, wer, "P-N304 Fehlbuchung");
+
+    expect(artikelStand(ART, MEM[MATERIAL_KEY].bewegungen).imLager).toBe(10);
+    expect(MEM[MATERIAL_KEY].audit.filter((a) => a.aktion === "ausgabe_storniert").length).toBe(1);
+  });
+
+  it("⑳ AVAL — le motif reste obligatoire, même pour la GF (n°248 : un refus dit pourquoi)", async () => {
+    const aus = await materialRepository.bewegungBuchen({ artikelId: A, typ: "ausgabe",
+      baustelle: BAU, menge: 4, wer: "Lager", empfaenger: "P-N304-MA" });
+    const wer = dispoName(GF_MAIL, DISPO_PROFILE, null);
+    await expect(materialRepository.ausgabeStornieren(aus.id, wer, "  "))
+      .rejects.toThrow(/Grund/i);
+    expect(artikelStand(ART, MEM[MATERIAL_KEY].bewegungen).imLager).toBe(6);
+  });
+});
+
+// Le compteur de notifications n'est pas l'objet du banc, mais le laisser
+// vivant entre deux fichiers fausserait le voisin : on s'assure qu'il existe.
+describe("n304 · garde-fou de banc", () => {
+  it("㉑ le magasin de notifications répond — sinon le KETTE mesurerait un mort", () => {
+    expect(typeof notificationsRepository.sende).toBe("function");
+  });
+});

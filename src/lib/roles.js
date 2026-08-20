@@ -361,6 +361,53 @@ export function maAnsichtSchreibrecht(viewAs){
 /** Le mot à l'écran — un seul, pour que le motif ne vieillisse pas en
  *  six endroits différents. */
 export const MA_ANSICHT_SPERRWORT="Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.";
+// ------------------------------------------------------------
+//  n°304 (21.08.2026) — « VOLLER ZUGRIFF (WIE MASTER) » DEVIENT VRAI.
+//  (Wortlaut 161, réponse de Wilfrid à Q6 : « corrige le 2 ».)
+//
+//  LA MESURE D'AVANT, à l'écran, chunk `index-DIK-kUDf.js`, profil
+//  GESCHÄFTSFÜHRUNG → `Material-QR` : onglet `📦 Artikel`,
+//  `.mat-qr-settings` ABSENT du DOM (0 case à cocher, 0 fois le titre
+//  « Individuelle QR-Codes je Kategorie ») ; onglet `🕓 Journal`,
+//  86 mouvements et pourtant `.mat-admin-danger` 0, « Administrator-
+//  Werkzeuge » 0, « Audit der administrativen Aktionen » 0, `↩ Storno`
+//  0, `🗑` 0. Sous `master`, au même instant : 1 panneau, 6 cases
+//  (Absperrung, ATWS, IT & Technik, Büromöbel, Signalmittel,
+//  Sonstiges), 1 boîte Administrator-Werkzeuge, 28 `↩ Storno`, 86 `🗑`,
+//  Audit (98). L'écran de choix de profil, lui, promet à la GF
+//  « voller Zugriff (wie Master) » (`DROLE_DESC.chefin`).
+//
+//  LA RÈGLE, verbatim (Wortlaut 161) : « la phrase de l'écran devient
+//  VRAIE. Sur l'écran Material-QR / MaterialVerfolgung, la
+//  Geschäftsführung reçoit les mêmes pouvoirs que le Master :
+//  Administrator-Werkzeuge, Storno d'une Ausgabe, suppression d'une
+//  ligne de journal, Audit, interrupteurs Einzel-QR. »
+//
+//  LA CAUSE — famille (i), une porte de trop : deux montages de
+//  `MaterialVerfolgung` répondaient `drole==="master"` à une question
+//  que SIX autres sites du même fichier — ceux que le Wortlaut nomme —
+//  résolvaient déjà par `master || chefin`. Huit sites, une seule
+//  question : c'est la divergence elle-même qu'on ferme ici, en la
+//  posant UNE fois. Recopier le littéral une neuvième fois aurait
+//  rendu la même prochaine dérive possible.
+//
+//  LIMITE INCHANGÉE, et le banc l'exige : `diagnose` reste réservé à
+//  l'Administrator (Wortlaut l.2433, rappelé par le 161). Il n'est
+//  pas dans `DISPO_ALLOW.chefin`, et son montage garde son propre
+//  `drole==="master"` — il ne pose pas la même question.
+//
+//  CE QUI N'EST PAS TRANCHÉ ICI, et n'a donc pas bougé : les autres
+//  portes réservées au Master (`modules/demo/global.js`,
+//  `einsatzsteuerung/saat.js#werksReset`, le Verlust du Kraftstoff,
+//  `notifications#SIEHT_ALLE_DISPO`) répondent à d'AUTRES questions,
+//  qu'aucun Wortlaut n'a tranchées. Le 161 parle d'un écran.
+// ------------------------------------------------------------
+/** Le profil Dispo a-t-il le niveau ADMINISTRATEUR — celui que
+ *  `DROLE_DESC.chefin` promet en toutes lettres (« voller Zugriff (wie
+ *  Master) ») ? Une seule autorité pour les huit sites que le Wortlaut
+ *  161 nomme ; `diagnose` n'en fait pas partie. */
+export function istAdmin(drole){
+  return drole==="master"||drole==="chefin";}
 // ---------- Multi-profils par compte (un e-mail → plusieurs rôles) ----------
 // Wortlaut 18.07 : « le multiple profil pour un email ». Un compte peut porter
 // plusieurs droles (profiles.droles = tableau). On renvoie la liste dédupliquée

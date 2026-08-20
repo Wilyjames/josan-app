@@ -41,7 +41,7 @@ import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataU
 // et la PORTE y est un argument obligatoire — deux ecrans ne peuvent plus
 // ecrire le meme fichier pour le meme mois.
 import { lohnDateiname } from "../lib/export/brand.js";
-import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, DISPO_ALLOW, startAnsicht, darfSchreiben, DARF_RECHTE_AENDERN, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT } from "../lib/roles.js";
+import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, DISPO_ALLOW, startAnsicht, darfSchreiben, DARF_RECHTE_AENDERN, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin } from "../lib/roles.js";
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, netMinutes, maByName, rateFor, zusatzFuer, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS } from "../lib/lohn.js";
 // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
 // dans son module, lisible par un test sans DOM.
@@ -1530,7 +1530,7 @@ function Dispo(props){
         <div className="side-grp-items">{items.map(([id,lbl,ic])=>(<button key={id} className={view===id?"on":""} onClick={()=>{setView(id);setMenuOpen(false);}}>
           {ic}<span>{tt(lbl)}</span>{badge(id)>0&&<i className="badge">{badge(id)}</i>}</button>))}</div>
       </div>);})}
-      {onViewAsMa&&(drole==="master"||drole==="chefin")&&(data?.stammdaten?.mitarbeiter?.length>0)&&
+      {onViewAsMa&&istAdmin(drole)&&(data?.stammdaten?.mitarbeiter?.length>0)&&
         <MaViewSwitch list={data.stammdaten.mitarbeiter} onPick={(name)=>{onViewAsMa(name);setMenuOpen(false);}}/>}
       </nav>
       <div className="side-foot">
@@ -1597,7 +1597,7 @@ function Dispo(props){
       <div className="content">
         {/* n°105 : la Disposition se fait DIRECTEMENT dans l'app — créer une
             semaine est le chemin premier, l'Excel une simple option. */}
-        {!data.weeks.length&&(drole==="master"||drole==="chefin")&&<div className="import-banner no-print">
+        {!data.weeks.length&&istAdmin(drole)&&<div className="import-banner no-print">
           <span>🗓 {tt("Noch keine Woche angelegt — die Disposition beginnt direkt in der App.")}</span>
           <button className="btn-prim" style={{width:"auto"}} onClick={()=>go("plan")}>➕ {tt("Woche anlegen")}</button>
           <button className="btn-ghost" onClick={props.onImport}>{tt("Excel importieren (optional)")}</button></div>}
@@ -1671,7 +1671,11 @@ function Dispo(props){
           updateWeek={props.updateWeek} setLnState={props.setLnState}/>}
         {/* CORRECTION 3 : Cockpit « System-Health / Diagnose » — nur Administrator
             (garde double : la vue n'est routée que si le rôle a « diagnose »,
-            exclusif au master via DISPO_ALLOW). */}
+            exclusif au master via DISPO_ALLOW).
+            n°304 : ce `drole==="master"` est le SEUL du fichier qui reste, et
+            il reste par décision de Wilfrid — Wortlaut 161, « LIMITE
+            INCHANGÉE : diagnose reste réservé à l'Administrator ». Il ne pose
+            donc PAS la question d'`istAdmin`, et ne doit jamais l'appeler. */}
         {view==="diagnose"&&drole==="master"&&<DiagnoseView {...props} week={week} drole={drole}/>}
         {/* n°99 : le journal global — lecture seule, filtres, archives, CSV.
             La garde `allow` (roles.js) le réserve à Admin/GF/Teamleiter. */}
@@ -6223,11 +6227,16 @@ function MatTeamMsg({week,bi,title,data,msgs,setMsgs,toast}){
 }
 // Vue dédiée « Material-Verfolgung (QR) » — accès Admin/Teamleiter/Chef/
 // Einsatzplaner/Material-Manager (roles.js). Autonome (hook useMaterial).
+// n°304 (Wortlaut 161) : la prop `admin` — Administrator-Werkzeuge, Storno
+// d'une Ausgabe, suppression d'une ligne de journal, Audit, interrupteurs
+// Einzel-QR — vient de `roles.js#istAdmin`, l'autorité unique. Elle disait
+// `drole==="master"` et démentait la phrase que l'écran de choix de profil
+// promet à la GF : « voller Zugriff (wie Master) ».
 function MatVerfolgungStandalone({data,toast,account,dispoProfiles,drole,matDeepId,matDeepUnit,onMatDeepConsumed,updateWeek}){
   const mat=useMaterial();
   const werName=(account&&dispoProfiles)?dispoName(account.email,dispoProfiles,null):(DROLE_LABEL[drole]||"Lager");
   return <MaterialVerfolgung mat={mat} weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter}
-    wer={werName} toast={toast} openId={matDeepId} openEinheit={matDeepUnit} onOpenConsumed={onMatDeepConsumed} admin={drole==="master"}
+    wer={werName} toast={toast} openId={matDeepId} openEinheit={matDeepUnit} onOpenConsumed={onMatDeepConsumed} admin={istAdmin(drole)}
     onPlanMengeAendern={(v,menge)=>{if(!updateWeek||v?.wi==null)return;updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;});}}/>;
 }
 function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoProfiles,drole,matDeepId,matDeepUnit,onMatDeepConsumed}){
@@ -6421,7 +6430,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
       {gefiltert.length>400&&<div className="hint">{tt("Nur die ersten 400 Treffer angezeigt — Suche verfeinern.")}</div>}
     </Sec></>}
     {seg==="verfolgung"&&<MaterialVerfolgung mat={mat} weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter} wer={werName} toast={toast}
-      openId={matDeepId} openEinheit={matDeepUnit} onOpenConsumed={onMatDeepConsumed} admin={drole==="master"}
+      openId={matDeepId} openEinheit={matDeepUnit} onOpenConsumed={onMatDeepConsumed} admin={istAdmin(drole)}
       onPlanMengeAendern={(v,menge)=>{if(v?.wi==null)return;updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;});}}/>}
     {/* §6 — les positions qui sont DEHORS (Verlauf) + le stock du Lager.
         Le prix et l'ancienneté viennent de l'inventaire : sans eux,
@@ -7841,7 +7850,7 @@ async function demoAdmin(body,sd){
 // Master/Chefin vergeben & ändern hier die Rollen des Dispositions-Teams.
 // ================================================================
 function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfiles,droleList,onProfilwahl}){
-  const isAdmin=drole==="master"||drole==="chefin";
+  const isAdmin=istAdmin(drole);
   const mehrProfile=(droleList||[]).length>1&&typeof onProfilwahl==="function";
   const sd=data?.stammdaten;
   const[pwOpen,setPwOpen]=useState(false);
@@ -8057,7 +8066,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
 // Darunter: öffentlicher Team-Feed (angepinnt + Antworten) und privater Posteingang.
 // ================================================================
 function ShowroomView({account,drole,toast,dispoProfiles,dispoMsgs,setDispoMsgs,showroom,setShowroom}){
-  const isAdmin=drole==="master"||drole==="chefin";
+  const isAdmin=istAdmin(drole);
   const me=emLow(account?.email);
   const meName=dispoName(account?.email,dispoProfiles,null);
   const roster=Object.values(dispoProfiles||{}).filter(p=>p&&p.email&&emLow(p.email)!==me);
@@ -8233,7 +8242,7 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
       setStammdaten(mitarbeiterEntfernen(sd,i));};
 
   // ---- Gestion des comptes (Master/Chefin) via l'Edge Function "admin-accounts" ----
-  const isAdmin=drole==="master"||drole==="chefin";
+  const isAdmin=istAdmin(drole);
   const[konten,setKonten]=useState(null);   // liste des comptes ; null = pas encore chargé
   const[busyK,setBusyK]=useState("");        // action en cours
   const callAdmin=async(body)=>{
@@ -8295,7 +8304,7 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
         <button className="btn-ghost" onClick={onImport}>{tt("Excel importieren")}</button>
         {importSharePoint&&<button className="btn-ghost" onClick={importSharePoint}>{tt("☁ SharePoint importieren")}</button>}
         {data.weeks.length>0&&<button className="btn-ghost" style={{color:C.red}} onClick={clearWeeks}>{tt("🗑 Einsatzplanung entfernen")}</button>}
-        {(drole==="master"||drole==="chefin")&&<button className="btn-ghost" onClick={()=>exportSeedApp(data,hinweise,toast)}>{tt("📲 App-Datei mit Daten (für Mitarbeiter)")}</button>}</div>
+        {istAdmin(drole)&&<button className="btn-ghost" onClick={()=>exportSeedApp(data,hinweise,toast)}>{tt("📲 App-Datei mit Daten (für Mitarbeiter)")}</button>}</div>
       {(sd.imports||[]).length>0&&<div className="import-log">
         <div className="lbl" style={{marginBottom:6}}>📥 {tt("Importierte Dateien")} ({(sd.imports||[]).length}) — {data.weeks.length} {tt("Wochen")} {tt("insgesamt")}:</div>
         {sd.imports.slice().sort((a,b)=>String(a.ts).localeCompare(String(b.ts))).map((im,i)=>(
