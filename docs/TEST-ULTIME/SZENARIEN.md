@@ -24969,3 +24969,135 @@ numéro se prend avec le banc à deux étages, le correctif et la re-mesure.
 **racine du dépôt** malgré un nom relatif ; déplacés à la main dans
 `docs/AUTOPILOT/local/`, racine revérifiée **vide** de `.png` et de
 `l148-*`.
+# RETEST `P2` l.156 — `n°301` : UNE ANIMATION FIGEAIT UN TRANSFORM, ET TOUTES LES MODALES SORTAIENT DE L'ÉCRAN · **`PASS-JOUE`** · 20.08.2026
+
+**Unité** : `RETEST-QUEUE.md` l.156, `P2`, ouverte la veille en jouant la `P3` l.148 — « le `×` d'une modale est INCLIQUABLE : l'en-tête le recouvre, et `Escape` ne ferme pas ». **Défaut nommé `n°301`.** Famille **(iii)**, le déclencheur manquant, dans sa forme la plus pure : le `onClick` de fermeture est juste, il est lu, il est monté — et plus rien ne peut l'atteindre.
+
+**Aucune écriture en production de tout le tick** : `browser_network_requests` filtré sur `rest/v1|storage/v1|auth/v1` → **996 appels, 996 × `[200]`, zéro `POST`/`PATCH`/`PUT`/`DELETE`** (journal `local/n301-network.txt`). Ce tick n'a touché à aucune donnée de Wilfrid ; il a changé une ligne de CSS.
+
+## ① CE QUE LA LIGNE DEMANDAIT, ET CE QUE J'AI TROUVÉ À LA PLACE
+
+La ligne promettait un `×` **sous l'en-tête**, à `y = 52`, l'en-tête faisant 69 px. En rouvrant la même modale (`Material-Verfolgung ▸ Material-QR ▸ 📷 Scannen`) sur le chunk `index-CFQtxrWI.js`, le `×` mesurait **`994.4, 508.8`** et `document.elementFromPoint(1007.7, 521.8)` rendait **`BUTTON.m-x`** : **atteignable**. La ligne n'était pas fausse — la **géométrie avait changé**. Le 20.08 au matin le voile mesurait `262,91 · 1152×197` ; ce soir il mesurait `262,91 · 1142×1137`. La vue s'était remplie, la modale s'était recentrée plus bas, et le symptôme s'était déplacé.
+
+**C'est précisément le piège que la ligne elle-même annonçait** (« la conséquence visible dépend de la géométrie de chaque modale »). Un tick pressé aurait écrit « ne se reproduit pas » et refermé. **Le mécanisme, lui, ne dépend d'aucune donnée**, et il était là, intact, sous les doigts :
+
+```
+.content > .ln-mgmt.mat-verf →  animation-name      : fadeUp
+                                animation-fill-mode : both
+                                transform           : matrix(1, 0, 0, 1, 0, 0)
+.modal-bg (position:fixed; inset:0) → 262, 91 · 1142×1137   ← la boîte de la VUE
+viewport                            →   0,  0 · 1440× 900   ← ce qu'il aurait dû mesurer
+```
+
+Un voile `inset:0` qui ne mesure pas le viewport **est** le défaut, quelle que soit l'endroit où tombe le bouton ce soir-là.
+
+## ② LA PREUVE DIFFÉRENTIELLE — RENDRE LE MAL DÉTERMINISTE
+
+Pour sortir de la loterie de la géométrie, j'ai **fait varier la seule condition qui compte** : la hauteur de la fenêtre. Une perturbation réversible, isolée, rendue dans le même tick.
+
+| | AVANT · `index-CFQtxrWI.js` | APRÈS · `index-CCWaamHi.js` |
+|---|---|---|
+| fenêtre | **1440 × 420** | **1440 × 420** |
+| `.content>*` `transform` | **`matrix(1, 0, 0, 1, 0, 0)`** | **`none`** |
+| `.content>*` `animation` | `fadeUp` / **`both`** | `fadeIn` / **`backwards`** |
+| `.modal-bg` | **`262, −309 · 1142×840`** | **`0, 0 · 1430×420`** |
+| couvre le viewport utile | **non** | **oui** |
+| `×` | **`y = −40`** | **`y = 59.1`** |
+| `document.elementFromPoint` | **`null`** | **`BUTTON.m-x`** |
+| atteignable | **non** | **oui** |
+
+**Le bouton n'était pas « difficile à cliquer » : il était HORS DE L'ÉCRAN**, 40 px au-dessus du bord supérieur, sur un voile qui commençait lui-même à `y = −309`. Sur une fenêtre courte — un portable, une fenêtre à moitié haute — la modale sortait par le haut et **on ne pouvait plus en sortir que par la barre latérale**.
+Captures : `local/n301-02-avant-x-hors-ecran-420.png` (avant) · `local/n301-03-apres-x-atteignable-420.png` (après).
+
+*(Sur `1430` et non `1440` : `innerWidth` compte la barre de défilement, un `position:fixed; inset:0` non. `document.documentElement.clientWidth` rend `1430` — le voile couvre donc bien le viewport UTILE, à la ligne près. Ce n'est pas un reste de défaut, c'est la définition du viewport en CSS.)*
+
+## ③ LA RACINE — UNE LIGNE, ET UN MOT DANS CETTE LIGNE
+
+`src/styles.js` l.1001 :
+
+```css
+.content>*{animation:fadeUp .30s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+```
+
+`animation-fill-mode: both` fige l'état **final** de l'animation **pour toujours**. Cet état porte un `transform`. Chromium le calcule en **`matrix(1,0,0,1,0,0)`** — l'identité, mais qui **n'est pas `none`**. Or un `transform` non nul fait de l'élément :
+- un **bloc conteneur** pour ses descendants `position:fixed` → le voile n'est plus ancré au viewport mais à la boîte de la vue ;
+- un **contexte d'empilement** → le `z-index: 50` du voile est **enfermé** et ne peut plus passer devant l'en-tête (`z-index: 15`).
+
+`.content > *`, c'est **toute vue de premier niveau**. Chaque vue de l'application devenait la fenêtre — et le plafond — de ses propres modales.
+
+**Ce n'est pas la première fois que la famille mord** : `styles.js` l.1340-1342 porte déjà un correctif de symptôme, en media-query, avec ce commentaire — « *z-index 40 : SOUS `.modal-bg` (50) — un header au-dessus des modales rendait…* ». On avait déjà rencontré l'effet, et déplacé un `z-index` au lieu de retirer le bloc conteneur.
+
+## ④ LA CORRECTION — ET POURQUOI CELLE-LÀ
+
+```css
+.content>*{animation:fadeIn .30s ease backwards}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+```
+
+**DÉCISION** : l'animation ne porte plus **aucun** `transform` ; seule l'opacité varie. **MOTIF** : c'est la seule des routes possibles qui soit vraie **à tout instant**.
+- Garder le `transform` en remplaçant seulement `both` par `backwards` aurait laissé un **trou de 300 ms** après chaque changement de vue : une animation `transform` **en cours d'exécution** crée le bloc conteneur, même sans figer. Un `.toast` ou un `.wtoast` qui s'affiche à l'arrivée sur une vue serait tombé dedans.
+- Porter les modales par un **portail** vers `document.body` corrigerait aussi, mais toucherait 13 composants au lieu d'une ligne, sans supprimer la cause : la vue resterait un bloc conteneur pour tout ce qui y naîtrait ensuite.
+- `backwards` remplace `both` parce que l'état final **EST** l'état naturel (`opacity: 1`) : il n'y a rien à figer après coup. `backwards` sert encore, lui, à éviter l'éclair d'opacité 1 avant la première image.
+
+**Ce qui est perdu, et dit** : les 7 px de glissement vers le haut à l'arrivée sur une vue. Le fondu reste. Aucune clause du Wortlaut ne parle de ce glissement ; c'est le prix de la correction, et il est ici écrit plutôt que tu.
+
+## ⑤ LE BALAYAGE DE FAMILLE — COMPTER LES PORTES AVANT D'ÉCRIRE LA RÈGLE
+
+La leçon du refus motivé, appliquée : **recenser d'abord**. Fait au dépôt, avant la moindre modification.
+
+**Fait déterminant** : `grep createPortal src/` → **zéro**. Aucun voile de l'application n'est porté hors de son arbre. **Donc tout `position:fixed` monté dans une vue était touché** — pas « pouvait l'être » : l'était.
+
+**Étaient sous la règle** (28 points de montage) : `DateiVorschau` / `.datei-vorschau-bg` — **12 points** (`MaAnschlaege`, `SchwarzesBrett`, `SonstigeAntraegeBereich`, `MaChatSchichten`, `BaustellenPostfach`, `FuhrparkBereich` ×3, `DateiLink`, `MaterialMaBereich`, `MaterialVerfolgung`, `App.jsx` l.6552) · `MaterialScan` ×2 · `MaterialAktionSheet` · `MaterialMaBereich` l.359 · `FahrzeugProtokollSheet` ×3 · `FuhrparkBereich` l.603 · `DokumentWaehler` ×3 · `BaustellenPostfach` l.922 · `DatencenterView` l.271 et l.301 · `App.jsx` l.9173, l.9189, l.9641, l.9712 · `MaSearch` (l.8618) · la barre `.cbar` (l.9126).
+
+**Hors de portée, vérifié et non supposé** : `GlobalSearch` (l.1587), `FrageHost` (l.1015) et `.toasts` (l.1055) sont montés **hors** de `.content` — ils n'ont jamais été touchés.
+
+**Le même motif ailleurs dans la feuille** — recensé par le banc lui-même, pas à l'œil : `.pw-panel`, `.pw-tile` (`animation: pwRise … both`, keyframes avec `transform`) et **`.wtoast`** (`wtOut … forwards`, `to{…transform:translate(-50%,-14px)}`). Ce dernier, **la lecture rapide l'avait manqué** — c'est le banc qui l'a sorti. Les trois ont été ouverts dans `App.jsx` : `.pw-panel`/`.pw-tile` (l.1221-1237) ne contiennent **que des boutons** ; `.wtoast` (l.349-352) est un `<div>` et deux `<span>`. **Aucun n'a de descendant `position:fixed`** : leur bloc conteneur n'a rien à contenir. De plus `.pw-panel` en crée un de toute façon par son `backdrop-filter`, qui **est** son dessin (verre dépoli). Ils restent — **listés explicitement dans le banc**, avec leur motif.
+
+## ⑥ LE BANC — DEUX ÉTAGES, ROUGE PUIS VERT
+
+`src/__tests__/n301-das-kreuz-lag-unter-der-kopfzeile.test.js`
+
+- **UNIT** — la feuille **réelle** (`export const css`, celle que l'app sert, interpolations résolues) est relue par un **petit lecteur de règles** écrit pour l'occasion, **pas par une regexp** : une regexp sur le texte brut se ferait berner par un commentaire, une media-query ou un espace. Assertions : `.content>*` ne déclare **aucune** propriété créant un bloc conteneur (liste tirée de la **spécification** — CSS Transforms 1 §3, CSS Containment, Filter Effects — jamais du code mesuré), et son animation n'en **fige** aucune.
+- **KETTE** — les vrais modules voisins, **dans les deux sens** : ① la feuille atteint le conteneur que `MaterialVerfolgung` rend (`ln-mgmt mat-verf`) et que `App.jsx` monte en enfant **direct** de `.content` — le `>` du sélecteur porte donc jusqu'à lui ; ② `MaterialScan` et `DateiVorschau` posent leur voile en `position:fixed; inset:0` **dans** cette vue, avec un vrai `<button class="m-x">` câblé à `onClose` — le n°301 n'est pas un handler absent, c'est un handler **devenu inatteignable**. Plus la garde structurelle : **zéro `createPortal` dans `src/`**, sans quoi l'assertion ① perdrait son sens.
+- **GARDE** — le motif « animation qui fige un transform » est **recensé sur toute la feuille** et comparé à la liste explicite `[.pw-panel, .pw-tile, .wtoast]`. Une occurrence **neuve** fait échouer le banc et **force le recensement** avant d'être tolérée — jamais l'inverse.
+
+**Rouge avant correction** : `3 échecs / 11` (`local/BANC-n301-ROUGE-AVANT.log`) — `UNIT ③`, `GARDE ①`, `GARDE ②`. **Vert après** : `11/11` (`local/BANC-n301.log`). *(`UNIT ②` passait déjà avant : `.content>*` ne **déclarait** pas de transform, elle en **héritait** par l'animation figée. Les deux assertions ne disent pas la même chose, et c'est voulu.)*
+
+**Suite complète** : `557 fichiers · 8548 tests · verts` (`local/VITEST-n301.log`). **Lint** : propre. **Build** : `✓ built in 5.28s`, SW étampé `CCWaamHi`. **Déploiement** : `Uploaded 31 files`, version `1ccef756-d18e-4c43-93b6-fbe49f20851f`.
+
+## ⑦ LE VERDICT — À L'ÉCRAN, SUR LE CHUNK NEUF, DANS DEUX MODULES
+
+Chunk chargé vérifié : **`index-CCWaamHi.js`** (était `index-CFQtxrWI.js`).
+
+**a. Le cas en échec, rejoué exactement** — `Material-QR ▸ 📷 Scannen` :
+`.content > .ln-mgmt.mat-verf` → `animation: fadeIn` / `backwards` / **`transform: none`** · `.modal-bg` → **`0, 0 · 1430×900`** · `×` à `876.4, 299.1` → **`BUTTON.m-x`, atteignable** · **clic réel sur le `×` → `modaleEncoreLa: false`**. **La modale se ferme par son propre bouton.**
+
+**b. Les deux moitiés du mécanisme, séparément** — en `1440×420`, là où le `×` était hors écran :
+· **géométrie** : `.modal-bg` = `0,0 · 1430×420`, `couvreViewportUtile: true` ;
+· **empilement** : la modale (`505, 39.1 · 420×341.8`) chevauche l'en-tête (`236, 0 · 1194×69`) sur **29.9 px**, et à ce point de recouvrement `elementFromPoint(715, 43)` rend **`DIV.modal-h`** — **la modale est DEVANT l'en-tête**, comme le `z-index: 50` contre `15` l'a toujours écrit. Avant, l'en-tête gagnait.
+
+**c. Le voisin qui passait déjà — aucune régression** : dans la même modale, `INPUT M-XXXXXX` (`523, 484.9`) et `BUTTON Öffnen` (`523, 551.9`) restent **atteignables**, comme avant la correction.
+
+**d. Un AUTRE module, une AUTRE vue, une AUTRE modale** — `Datencenter ▸ 👁 Ansehen` : vue `kf-lt`, `transform: none` · voile `.modal-bg` **`0, 0 · 1430×900`**, `couvreViewport: true` · modale « **👁 Tankbeleg 7,00 € · ⛽ Tankbelege · 18.08.26** » · `×` à `1116.4, 107.5` → **atteignable** · **clic réel → `voileEncoreLa: false`**. La correction n'est pas locale : elle est là où la règle est.
+
+**e. Troisième vue mesurée** (`Fahrzeugliste`, `kf-lt`) : `animation: fadeIn` / `backwards` / **`transform: none`**.
+
+**f. Le clic sur le FOND** — la ligne demandait de le vérifier : `elementFromPoint(40, 40)` rend **`DIV.modal-bg`**, c'est-à-dire le voile lui-même, dont le `onClick` est `stopKamera(); onClose()`. **Avant, le point (40,40) était hors du voile** — le fond n'existait pas là où l'on clique. Il est de nouveau atteignable.
+
+**SANTÉ** : `browser_console_messages` — **0 `error`, 0 `warning`**. Réseau — **996 appels, 996 × `[200]`, zéro 4xx/5xx, zéro écriture**.
+
+## ⑧ CE QUE JE N'AI PAS DÉCIDÉ, ET QUI EST CONSIGNÉ TEL QUEL
+
+**`Escape` ne ferme pas `MaterialScan`.** Vérifié à la vraie touche, après correction : `browser_press_key Escape` → `modaleEncoreLa: true`. La cause est lue dans le code et elle est simple : `MaterialScan` **n'a pas de gestionnaire de touche**, là où `DateiVorschau` (l.40), `Bestaetigen` (l.58), `GlobalSearch` (l.24), `MaSearch` (l.26) et `NotificationBell` (l.39) en ont un.
+
+**Ce n'est pas le `n°301`** — le n°301 est l'accès, et il est rendu — **et je n'en fais pas un défaut**. Aucune clause du Wortlaut n'exige `Escape`. Ajouter un raccourci à dix composants serait **une décision de produit**, et les décisions de produit appartiennent à Wilfrid. C'est donc une **observation**, écrite ici et dans l'en-tête du banc, mesurée, datée — et laissée telle quelle.
+
+## ⑨ CE QUI N'A PAS ÉTÉ JOUÉ, ET POURQUOI
+
+Les 28 points de montage n'ont **pas** été ouverts un par un à l'écran : la campagne aurait pu y passer le tick entier sans rien apprendre de plus, parce que la cause est **une seule règle CSS** et qu'elle est prouvée retirée par mesure directe (`transform: none`) sur **trois vues distinctes** et **deux modales de deux modules**. Le recensement complet des 28, lui, **est** fait — au dépôt, cité ci-dessus, et gardé par le banc. C'est une **borne assumée**, pas un oubli : si un voile particulier se révélait encore mal placé, ce serait un défaut **autre** que le n°301, avec sa propre cause locale.
+
+## ⑩ FICHIERS DE L'OUTIL
+
+**Sixième tick consécutif** : capture et journaux déposés à la **racine** du dépôt par l'outil (`n301-03-…png`, `n301-console.txt`, `n301-network.txt`). Déplacés à la main dans `docs/AUTOPILOT/local/`, racine revérifiée : ne restent que les fichiers de Wilfrid (`capacitor.config.json`, `package*.json`, `.claude/launch.json`, le `.docx`), **intacts**.
+

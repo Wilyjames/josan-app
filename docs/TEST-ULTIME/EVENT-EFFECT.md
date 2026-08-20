@@ -870,3 +870,18 @@ lectures. Confirmé au réseau — **307** requêtes `/rest/v1/`, **toutes des
 `GET`**.
 | Vorschlag `rueckgabe_faellig` accepté | `Material-QR ▸ 🤖 Vorschläge ▸ ✓ Rückgabe-Prozess öffnen · 3` | `MaterialVorschlaege#entscheiden` → `onAktion(v)` (`MaterialVerfolgung` l.729-734) — **court-circuite `vorschlagEntscheiden`** : accepter n'écrit RIEN, cela **ouvre la procédure** | aucune à ce stade (l'écran le dit : « Die Buchung erfolgt erst am Ende der geöffneten QR-Prozedur. ») | `frage()` puis `setVorschlagAktion(v)` + `setAktiv(a)` | `MaterialAktionSheet` (`vorgabe`) → `mat.bewegungBuchen` | fiche de Rückgabe **pré-remplie** puis `Bestand & Radar` / `RÜCKGABEN OFFEN` / KPI | **20.08, l.148** : la fiche s'ouvre sur `T6-BAU-AUSFALL` et `3` — **et non sur `T12-C`, pourtant PREMIÈRE de la liste** : la pré-sélection vient bien du Vorschlag, pas de l'ordre. Puis `✓ Zurücknehmen` → `4 im Lager · 6 draußen`, les DEUX Vorschläge disparaissent ensemble (le `rueckgabe_faellig` faute de matériel dehors, le `nachbestellen` parce que le Lager repasse à 4 ≥ Mindest 3) | **PROUVÉ** — déclencheur présent aux deux bouts |
 | Materialausgabe bookée (porte du magasin) | `Material-QR ▸ 📦 Artikel ▸ Ausgeben / Zurücknehmen ▸ ➡ Materialausgabe starten ▸ ✓ Ausgabe verbindlich buchen` | `MaterialAktionSheet#buchen` → `mat.bewegungBuchen` | `state:material` (`v133→134`, `134→135`) **+ `state:notifv2` ×3 par Ausgabe** | recalcul `artikelStand` / `offeneRueckgaben` / `materialVorschlaege` | KPI `verfolgungKennzahlen`, `RÜCKGABEN OFFEN`, `🤖 Vorschläge`, `NACHBESTELL-RADAR`, `RÜCKGABE-RADAR`, `INVENTAR` | **six écrans** ont bougé du même geste | **20.08, l.148** : `ÜBERFÄLLIG 0→1`, `VORSCHLÄGE (0)→(2)`, `RÜCKGABE-RADAR (0)→(1)`, `NACHBESTELL-RADAR` allumé — **sans rechargement**. Réseau : **aucune autre clé du KV écrite** que `state:material` et `state:notifv2`, verrou optimiste `version=eq.N` **chaîné sans trou** | **PROUVÉ** |
+## `n°301` — « FERMER UNE MODALE » : LE CHEMIN EXISTAIT, LE GESTE N'Y ARRIVAIT PLUS
+
+| étape | avant `n°301` (`index-CFQtxrWI.js`) | après (`index-CCWaamHi.js`) |
+|---|---|---|
+| geste d'écran | clic sur `<button class="m-x">×` | idem |
+| **le geste atteint-il la cible ?** | **NON** — `elementFromPoint` rend `null` (bouton hors écran) ou `<header class="mainbar">` | **OUI** — rend `BUTTON.m-x` |
+| commande / handler | `onClick={() => { stopKamera(); onClose(); }}` — **présent, correct, jamais appelé** | **appelé** |
+| écriture | aucune (fermeture d'écran) | aucune |
+| conséquence écran | la modale reste ouverte ; sortie possible **seulement** par la barre latérale | `modaleEncoreLa: false` |
+
+**Second chemin du même geste — le clic sur le FOND** : `onClick` du `.modal-bg` (`e.target === e.currentTarget` pour `DateiVorschau`/`DatencenterView`, direct pour `MaterialScan`). Avant : le point `(40, 40)` était **hors du voile** (le voile commençait à `x=262, y=91`) — le fond n'existait pas là où la main clique. Après : `elementFromPoint(40, 40)` rend **`DIV.modal-bg`**. Chemin rendu.
+
+**Troisième chemin, ABSENT et non inventé** : `Escape`. `MaterialScan` n'a pas de gestionnaire de touche ; `DateiVorschau` (l.40), `Bestaetigen` (l.58), `GlobalSearch` (l.24), `MaSearch` (l.26) et `NotificationBell` (l.39) en ont un. Mesuré à la vraie touche après correction : `modaleEncoreLa: true`. **Aucune clause du Wortlaut n'exige `Escape`** — donc aucun défaut nommé, aucune règle écrite. Observation datée, rien de plus.
+
+**Ce que ce cas apprend à la chasse (iii)** : un déclencheur peut être coupé **en aval du code**, par la mise en page. Chercher les handlers manquants ne l'aurait jamais trouvé — il fallait mesurer **qui reçoit le clic**.

@@ -2185,3 +2185,27 @@ pose, et découvre qu'il en manquait **quatre**, pas une.
   instruction de `sucheAlles` est `norm(q).trim()` — **idempotente** —, donc
   `query` est identique au caractère près et **aucune** branche non-matériel
   ne voit une valeur différente.
+## `n°301` — LA FEUILLE DE STYLE EST UN NŒUD D'IMPACT, ET ELLE N'EN ÉTAIT PAS UN
+
+Jusqu'ici le graphe ne portait que du code métier. Le `n°301` établit qu'une **règle CSS peut couper un chemin événementiel complet** sans toucher une seule ligne de logique.
+
+```
+src/styles.js  ·  regle « .content>* »
+      │  (animation dont les keyframes portent un transform + fill-mode qui le fige)
+      ▼
+CHAQUE vue de premier niveau  (.content > *)   ← ln-mgmt.mat-verf, kf-lt, …
+      │  devient BLOC CONTENEUR des position:fixed + CONTEXTE D'EMPILEMENT
+      ▼
+tout voile « position:fixed » monté DANS une vue   (28 points de montage, aucun portail)
+      │  .modal-bg · .datei-vorschau-bg · .k2-modal · .cbar
+      ▼
+le bouton de fermeture sort du viewport, ou passe sous header.mainbar (z 15 > z enfermé)
+      ▼
+onClose / setAnsicht(null) / stopKamera()  —  JAMAIS APPELÉ   ← famille (iii)
+```
+
+**Arêtes établies, citées :** `styles.js#.content>*` → `MaterialScan#.modal-bg` → `MaterialScan#onClose` · `styles.js#.content>*` → `DatencenterView#.modal-bg` (l.271) → `setAnsicht(null)` · `styles.js#.content>*` → `DateiVorschau#.datei-vorschau-bg` (12 points de montage) → `onClose` · `styles.js#.content>*` → `header.mainbar` (z-index 15) **en conflit d'empilement**.
+
+**Arête de garde (négative), mesurée :** `GlobalSearch`, `FrageHost` et `.toasts` sont montés **hors** de `.content` — **aucune arête**, ils n'ont jamais été atteints.
+
+**Conséquence pour les preuves antérieures :** aucune preuve PASS de la campagne n'a été marquée `STALE` par cette correction. Motif — le changement **rend atteignable** un déclencheur qui ne l'était pas ; il ne modifie **aucune valeur, aucun droit, aucun calcul**. Les écrans dont les valeurs ont été photographiées les rendent à l'identique (re-mesuré ce tick : `Material-QR` et `Datencenter` inchangés, console 0/0, réseau 996 × `[200]`, **zéro écriture**). Ce qui change est **la géométrie d'un voile** — jamais un fait autoritaire.

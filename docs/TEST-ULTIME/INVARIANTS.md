@@ -2022,3 +2022,12 @@ manque**, ce qui est un défaut de famille (iii), pas de `SINGLE_SOURCE`.
   `POST`/`PATCH`/`PUT`/`DELETE`. Une unité de lecture qui n'écrit rien, c'est
   une propriété qu'on **prouve au réseau**, pas qu'on affirme.
 | MATERIAL | Conservation du matériel (re-preuve) | stock0 + entrées − sorties + retours = stock1 | **RETEST `P3` l.148 — semis P-RETEST-l148, 20.08** : quatre états successifs sur `P-TEST40-Kegel` (bestand **10**) — sol `4 im Lager · 6 draußen` → Ausgabe 2 → `2 · 8` → Ausgabe 1 → `1 · 9` → Rückgabe 3 → `4 · 6`. **La somme fait 10 aux quatre états**, et `4 − 3 + 3 = 4`. Lu à **trois écrans indépendants** : carte `📦 Artikel`, KPI `📊 Übersicht` (`MENGE DRAUSSEN` 6→9→6), tableau `INVENTAR — LAGERBESTAND (25)` (`10 Stück · 9 draußen · 1 verfügbar · Mindest 3`). **Rien n'a fui vers la position voisine** : `T12-C` est restée `6 draußen · noch bei Alex Nguefack · 6` mot pour mot du début à la fin | 2026-08-20, `index-CFQtxrWI.js` | **PROUVÉ** |
+## `n°301` — INVARIANTS TOUCHÉS : AUCUN EN VALEUR, UN EN ACCÈS
+
+`MONEY` / `MATERIAL` / `TIME` / `IDENTITY` / `SINGLE_SOURCE` : **intacts et non re-prouvés par ce tick** — motif : **zéro écriture** (996 appels réseau, tous `GET`, tous `[200]`). Aucun euro, aucune pièce, aucune heure, aucune identité n'a été lue autrement ni écrite. Un tick qui n'écrit pas ne peut pas casser un invariant de conservation, et prétendre le « re-prouver » ici serait de la décoration.
+
+`STATUS` : **touché en ACCÈS, pas en valeur.** Une modale dont le bouton de fermeture est hors d'atteinte est une **transition d'état bloquée à l'écran** — l'objet garde son statut, mais l'homme ne peut plus rendre la main sans quitter la vue par la barre latérale. La correction rend la sortie ; aucun statut d'aucun objet n'a changé.
+
+**Invariant neuf, posé par ce défaut et gardé par le banc `n301`** :
+> **ACCÈS** — *tout déclencheur monté à l'écran doit être ATTEIGNABLE par le geste qu'il annonce.* Un `onClick` correct qui ne reçoit jamais son clic est un défaut de famille (iii), au même titre qu'un handler absent. Mesure : `document.elementFromPoint` au centre du bouton doit rendre le bouton lui-même.
+Ce que le banc garde : la condition **structurelle** qui rendait l'invariant infaisable (`.content>*` bloc conteneur des `position:fixed`), plus le recensement de la famille sur toute la feuille.

@@ -4072,3 +4072,10 @@ pictogramme inchangé.
 - Console `error` **et** `warning` : **0 / 0**. `/rest/v1/` : **1 840 appels, 1840 × [200]**.
 
 **INVARIANT** `MATERIAL` : `stock0 + entrées − sorties + retours = stock1` → `4 − 3 + 3 = 4` ✓, somme = **10** aux quatre états.
+## `n°301` (RETEST `P2` l.156) — DIFF D'ÉTAT : **AUCUNE MUTATION**, ET LA PREUVE
+
+**BEFORE** — `index-CFQtxrWI.js`. `Material-QR` : `P-TEST40-Kegel`, position `T12-C` ; `Datencenter` : `Alle (6)`, `📄 Leistungsnachweise (3)`, `⛽ Tankbelege (1)`, `📎 Kraftstoff-Anfragen (1)`, `● Nur unerledigte (5)`.
+**ACTION** — ouverture/fermeture de modales, deux redimensionnements de fenêtre (`1440×900` → `1440×420` → `1440×900`, restauré), un déploiement CSS. **Aucun formulaire soumis, aucun `Speichern`.** L'édition en ligne ouverte par erreur dans `Fahrzeugliste` a été **abandonnée sans enregistrer** (navigation, pas de `Speichern`).
+**AFTER** — `index-CCWaamHi.js`. Mêmes écrans, mêmes libellés, mêmes compteurs : `Datencenter` rend toujours `Alle (6)`, `Leistungsnachweise (3)`, `Tankbelege (1)`, `Kraftstoff-Anfragen (1)`, `● Nur unerledigte (5)` ; la modale ouverte y rend « **Tankbeleg 7,00 €** · ⛽ Tankbelege · 18.08.26 ».
+**EXPECTED_CHANGES** — la **géométrie** des voiles `position:fixed` et l'ordre d'empilement vis-à-vis de l'en-tête. Rien d'autre.
+**UNEXPECTED_CHANGES** — **aucun.** Réseau du tick : **996 appels `rest/v1|storage/v1|auth/v1`, 996 × `[200]`**, et **0 `POST` / `PATCH` / `PUT` / `DELETE`** (`local/n301-network.txt`). Console : **0 `error`, 0 `warning`**. Aucune clé KV n'a changé de version parce qu'aucune écriture n'a eu lieu.
