@@ -23337,3 +23337,142 @@ corrigée ici : un défaut, un commit.
 (l'état d'après, chunk `BMq-Zt_M`) · `n294-03-ma-alex-6-teile-bei-dir.png` ·
 `n294-reseau.txt` (1350 `/rest/v1/`, toutes `[200]`) ·
 `BANC-n294.log` · `BANC-COMPLET-n294.log` · `DEPLOY-n294.log`.
+
+---
+
+## RETEST `P3` l.132 — LE LN ARRONDISSAIT L'EURO · **CLOS À L'ÉCRAN** · 20.08.2026
+
+**VERDICT : `PASS-JOUE`** — fraîcheur `FRESH`, chunk **`index-CC1A6IK4.js`** relu
+au `script[src]` **de la page**, profil **Geschäftsführung** (session reprise du
+profil disque, aucun re-login, aucun `Abmelden`).
+
+**CE TICK NE CORRIGE RIEN — IL MESURE.** Le défaut `n°286` avait été nommé,
+corrigé et prouvé au banc lors d'un tick précédent, puis déployé le 20.08 à
+08:40 une fois le gel `Q4` levé. Il restait la seule chose qui donne un verdict
+dans cette campagne : **le voir à l'écran**. Aucun fichier source n'a été touché
+aujourd'hui, donc ni lint, ni banc, ni build, ni déploiement — la chaîne de
+validation ne s'arme que sur un changement de code.
+
+### ① LE CAS REJOUÉ EST CELUI QUE LE DÉFAUT AVAIT ENREGISTRÉ COMME FAUTIF
+
+Recette manuelle `NR. P-N286-D` / **250,49 €** sur `P-TEST17-STORNO`, par la
+porte « 2 · Manuell » de la carte `Kosten & Erlöse`. Champs relus à
+`input.value` avant d'enregistrer — `250.49`, période pré-remplie
+`2026-08-20 → 2026-08-20`, `bezahlt` coché. **Même montant, même chantier, même
+porte qu'hier.** Une entrée identique qui produit une sortie différente est une
+preuve ; un cas neuf n'aurait été qu'une illustration.
+
+### ② LES TROIS SURFACES, ET LE COMPTE QUI A EXACTEMENT ÉCHANGÉ
+
+| surface | hier (`index-B2n9kXbV.js`) | **aujourd'hui** (`index-CC1A6IK4.js`) |
+|---|---|---|
+| carte `Kosten & Erlöse` | `250,49 €` | **`250,49 €`** — inchangée, elle était déjà juste |
+| `Baustellen-Postfach` | `250,49 €` | **`250,49 €`** — inchangé, il était déjà juste |
+| **`LN ▸ Rechnungen`** | **`250 €`** | **`250,49 €`** |
+
+Carte : `0 → **1 MIT ERLÖS**`, `0,00 € → **250,49 €** ERLÖS DER PERIODE`,
+`VERLUST -88,00 € → **GEWINN 162,49 €**`, puce
+`NR. P-N286-D · **250,49 €** · BEZAHLT`.
+Postfach : `Do 20.08.26` porte `LN ✓ · **RE ✓**`, bloc `RECHNUNG` =
+« 🧾 P-N286-D · MANUELL ERFASST · 2026-08-20 · **250,49 €** · BEZAHLT ·
+wilfried_r@yahoo.fr ».
+LN : `ZUGEORDNET (1)` → « P-TEST17-STORNO · NR. P-N286-D · **250,49 €** ·
+manuell erfasst · nicht im Register · RE ✓ ».
+
+**Compté au texte de la page du LN : « 250 € » = `0` occurrence, « 250,49 » =
+`1`.** Hier, exactement l'inverse. Les deux comptes ont échangé leurs valeurs —
+c'est la forme la plus serrée que cette preuve pouvait prendre.
+
+### ③ LE BALAYAGE DE FAMILLE MESURÉ EN ENTIER, PAS SEULEMENT SA LIGNE-TITRE
+
+Le `n°286` avait nommé **4 occurrences dans 3 fichiers**. Fermer sur la seule
+ligne qui a donné son nom au défaut aurait laissé trois écrans non vus. Les
+quatre, une par une, à l'écran :
+
+| # | code | écran | valeur lue |
+|---|---|---|---|
+| ① | `RechnungAbgleich.jsx` l.35 | LN ▸ Rechnungen | **`250,49 €`** |
+| ② | `LnManagementView.jsx` l.977 | **LN ▸ Tankbelege** | « ⛽ T14-MA-B · **7,00 €** · Bahnhofstr. 5, 67346 Speyer » |
+| ③ | `LnManagementView.jsx` l.851 | **LN ▸ Dateien** | « T14-MA-B · **Beleg 7,00 €** · eingereicht » |
+| ④ | `datencenter/logic.js` l.151 | **Datencenter** (nom du document) | « ⛽ TANKBELEGE · **Tankbeleg 7,00 €** · 18.08.26 » |
+
+L'occurrence ② est **LE** Tankbeleg que le constat citait : il s'écrivait `7 €`
+au LN contre `7,00 €` au Postfach. **Zéro euro au point** sur les quatre écrans
+(motif `\d+\.\d+ €`, compté à chaque fois) : le nombre brut de JavaScript a
+quitté l'interface.
+
+### ④ LES DEUX BOUTS DE LA CHARNIÈRE, CITÉS ÉGAUX
+
+Le Postfach de `P-TEST17-STORNO` affiche dans `KRAFTSTOFF & TANKBELEGE` le
+montant **`7,00 €`** (54 km · 4.3 L) — la référence — et le LN affiche
+**`7,00 €`** pour le même objet. Amont et aval mesurés, valeurs égales citées
+des deux côtés, comme la charnière l'exige.
+
+### ⑤ DIFFÉRENTIEL A → B → A′, ET CE QUE LA DISPARITION PROUVE
+
+Retrait par le `×` de la carte : `1 → **0 MIT ERLÖS**`,
+`250,49 € → **0,00 €**`, `GEWINN 162,49 € → **VERLUST -88,00 €**`,
+`fin.rechnungen = []`. **Et le LN perd l'euro dans le même mouvement** : sa
+ligne devient « NR. P-N286-D · nicht im Register · **RE FEHLT** », **sans aucun
+montant**. C'est la preuve de l'invariant **SINGLE_SOURCE** par la DISPARITION
+et non par la coïncidence : le LN **lit** l'autorité financière, il ne la
+**mémorise** pas. Deux nombres égaux peuvent l'être par hasard ; un nombre qui
+s'efface quand sa source s'efface ne le peut pas.
+
+Puis `✕ aufheben` au LN : `ZUGEORDNET (1) → **(0)**` « Noch keine bestätigten
+Rechnungen », `OHNE RECHNUNG (4) → (5)`, et le résidu
+`NR. P-N286-D NICHT IM REGISTER` du Kasten s'efface — **deux champs Kasten relus
+vides à `input.value`**, jamais au texte. Datencenter `Alle (7) → **(6)**`, la
+catégorie `🧾 Rechnungen` disparaît.
+**Zéro objet `P-N286-D` restant en production.**
+
+### ⑥ PIÈGE NEUF — « 0 ÉCRITURE AU RÉSEAU » NE VEUT PAS DIRE « RIEN N'A ÉTÉ ÉCRIT »
+
+`browser_network_requests` sur toute la session ne montre **que des GET** :
+530/530, dont **213 `/rest/v1/` toutes `[200]`**, **aucun PATCH** — alors que
+deux retraits ont bel et bien eu lieu. Deux lectures fausses étaient ouvertes
+ici, en sens inverse : croire « rien n'a été écrit » (faux soulagement), ou
+prendre l'écran vivant pour une preuve de serveur (faux verdict).
+
+**Tranché par un rechargement complet de `/`** — le seul geste qui refait venir
+la vérité du serveur. Après reload : carte à
+`0 MIT ERLÖS · 0,00 € · VERLUST -88,00 €`, Kasten **vides à `input.value`**,
+`0` occurrence de `P-N286-D`. **Le retrait est au serveur.** La création avait
+déjà passé la même épreuve : elle a survécu au rechargement de 15:04.
+
+⚠ **À RETENIR** : dans cette campagne, la persistance se prouve par
+**rechargement**, jamais par l'absence d'une ligne dans le journal réseau.
+
+### ⑦ UNE PANNE RÉSEAU DE LA MACHINE A TRAVERSÉ LE TICK — ET N'EST PAS UN DÉFAUT
+
+À 14:53, **190 erreurs console d'un coup** : `ERR_NETWORK_CHANGED`,
+`ERR_NAME_NOT_RESOLVED`, `ERR_CONNECTION_RESET`, `ERR_ADDRESS_UNREACHABLE`,
+`ERR_TIMED_OUT`, puis des `401` lorsque le rafraîchissement de jeton lui-même
+est devenu injoignable (`/auth/v1/token?grant_type=refresh_token`).
+**Toutes portent une cause TRANSPORT, aucune une cause applicative** : pas un
+seul `column ... does not exist`, pas un `42501`, pas un `4xx` métier. Le
+contrat est explicite — un artefact d'outil ne devient jamais un défaut
+d'application.
+
+Réseau revenu (`HTTP 200`, `navigator.onLine`), **la session a survécu** : ni
+re-login, ni `Abmelden`. Les cinq mesures de ② et ③ étaient **déjà prises avant
+la panne** ; le Postfach a été rejoué après. **Balayage final, après
+rechargement : console niveau `warning` = 0 erreur, 0 avertissement.**
+
+### ⑧ LA BASCULE CONDITIONNELLE DU PASS-REGISTRY EST EXÉCUTÉE
+
+Le tick du `n°286` avait écrit d'avance ce que le déploiement changerait, pour
+que personne ne l'oublie. Exécution : la preuve du `n°279` **ne devient pas
+`STALE`** — sa re-lecture EST ce tick. Le fait qu'elle établissait (l'euro
+EXISTE sur le 3ᵉ écran) reste vrai ; seule la chaîne citée passe de `250 €` à
+`250,49 €`. Les preuves `n°274`, `n°278`, `n°280`, `n°281` restent `VALID`, hors
+du chemin modifié. **Aucune ligne de RETEST-QUEUE n'est ouverte par ce tick.**
+
+**PREUVES** : `docs/AUTOPILOT/local/n286-01-carte-kosten-erloese-25049.png` ·
+`n286-02-ln-rechnungen-zugeordnet-25049.png` ·
+`n286-03-datencenter-tankbeleg-700.png` ·
+`n286-04-postfach-25049-et-tankbeleg-700.png` ·
+`n286-reseau-restv1.txt` (213 `/rest/v1/`, toutes `[200]`) ·
+`n286-reseau-tout.txt` (530 requêtes, 530 GET) · et, pour la comparaison
+directe, la capture du tick précédent `n286-avant-LN-250-euros.png` — le même
+écran, le même cas, **`250 €`**.

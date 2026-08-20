@@ -3939,3 +3939,68 @@ freigegeben und der Bestand aktualisiert (… P-RT149-20260820-001 …)* ».
 **DONNÉES LAISSÉES EN PRODUCTION** : les deux mouvements `P-RT149-20260820-001`
 (Ausgabe + Rückgabe), **de somme nulle**. Rien n'est détruit, rien ne doit
 l'être : le journal du matériel est un registre, pas un brouillon.
+
+## 20.08 · RETEST `P3` l.132 — LA MÊME RECETTE, L'AUTRE BUILD · A → B → A′
+
+Le tick du `n°286` avait joué ce différentiel sur `index-B2n9kXbV.js` et l'avait
+laissé avec un écran menteur. Rejoué ici sur **`index-CC1A6IK4.js`**, cas
+identique, pour que les deux diffs se lisent l'un contre l'autre.
+
+```
+A (sol)      carte  : 2 BAUSTELLEN · 0 MIT ERLÖS · 2 NOCH OHNE ERLÖS · 0,00 €
+                      P-TEST17-STORNO : NOCH OHNE ERLÖS · ⬆ 88,00 € · VERLUST -88,00 €
+             LN     : ZUGEORDNET (0) · OHNE RECHNUNG (5)
+             fin    : state:finanzen.rechnungen = []
+             Datenc.: Alle (6) — pas de categorie Rechnungen
+
+ACTION       carte ▸ P-TEST17-STORNO ▸ porte « 2 · Manuell »
+             Nr. = P-N286-D · Betrag = 250.49 · periode pre-remplie gardee
+             bezahlt coche · speichern ✓
+             (valeurs relues a input.value AVANT enregistrement)
+
+B            carte  : 1 MIT ERLÖS · 1 NOCH OHNE ERLÖS · 250,49 € ERLÖS DER PERIODE
+                      P-TEST17-STORNO : ⬇ 250,49 € · GEWINN 162,49 €
+                      Do., 20.08. : 250,49 € | 88,00 € | – | – | 162,49 €
+                      puce   : NR. P-N286-D · 250,49 € · BEZAHLT
+                      Kasten : « NR. P-N286-D NICHT IM REGISTER »
+             Postf. : OHNE LN: 1 · OHNE RE: 1
+                      Do 20.08.26 : LN ✓ · RE ✓
+                      🧾 P-N286-D · MANUELL ERFASST · 2026-08-20
+                                  · 250,49 € · BEZAHLT · wilfried_r@yahoo.fr
+                      KRAFTSTOFF & TANKBELEGE : 7,00 € (54 km · 4.3 L)
+             LN     : ZUGEORDNET (1) — P-TEST17-STORNO · NR. P-N286-D
+                                     · 250,49 € · manuell erfasst
+                                     · nicht im Register · RE ✓
+                      « 250 € » : 0 occurrence   ← LE FAIT DU TICK
+                      « 250,49 » : 1 occurrence
+             Datenc.: Alle (7) · 🧾 Rechnungen (1) · « Rechnung P-N286-D »
+
+EXPECTED_CHANGES     l'erlos apparait sur les 3 surfaces, AU CENT sur les 3
+UNEXPECTED_CHANGES   AUCUN
+
+A' (retour)  geste 1 : × de la puce manuelle sur la carte
+             carte  : 0 MIT ERLÖS · 2 NOCH OHNE · 0,00 € · VERLUST -88,00 €
+                      fin.rechnungen = []
+             LN     : NR. P-N286-D · nicht im Register · RE FEHLT
+                      → AUCUN MONTANT : le LN lit, il ne memorise pas
+             residu : Kasten porte encore « NR. P-N286-D NICHT IM REGISTER »
+
+             geste 2 : ✕ aufheben au LN
+             LN     : ZUGEORDNET (0) « Noch keine bestätigten Rechnungen »
+                      OHNE RECHNUNG (4) → (5)
+             carte  : Kasten input.value = ""  et  ""   (relus, pas au texte)
+             Datenc.: Alle (7) → (6), categorie 🧾 Rechnungen disparue
+
+PERSISTANCE  reseau : 530 requetes, 530 GET, AUCUN PATCH — trompeur.
+             Tranche par RECHARGEMENT COMPLET de « / » :
+             carte 0 MIT ERLÖS · 0,00 € · VERLUST -88,00 €
+             Kasten vides a input.value · 0 occurrence de P-N286-D
+             → le retrait EST au serveur, pas seulement a l'ecran.
+
+SOL RENDU    identique a A sur les 4 surfaces. Zero objet P-* restant.
+```
+
+⚠ **LEÇON DE CE DIFF** : la persistance se prouve par **rechargement**. Le
+journal réseau peut ne montrer aucune écriture alors que deux écritures ont eu
+lieu — la lire comme « rien n'a été écrit » est un faux soulagement, et lire
+l'écran vivant comme preuve de serveur est un faux verdict.

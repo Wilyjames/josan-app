@@ -612,3 +612,26 @@ mesuré sur son propre fixture (`meinMaterial` rend déjà `[]`). La règle du
 `n157` est **appliquée**, sa phrase corrigée, et la garde qu'elle visait
 réellement est écrite en clair (`⑤ bis` : pas de fuite d'une autre Baustelle
 ni d'un autre article).
+
+
+### 20.08.2026 — RETEST `P3` l.132 · **LA MESURE ÉCRAN QUI FERME LE `n°286`**
+
+La ligne précédente (`P3` l.131) portait la mention **MESURÉ — NON FERMÉ** parce
+que le correctif dormait au dépôt. Il a été déployé le 20.08 à 08:40. Voici la
+ligne `PASS-JOUE` que ce déploiement rendait possible, et qu'aucun tick n'avait
+encore prise.
+
+| unité | type | verdict | fraîcheur | commit | build | profils | fonctions/nœuds | fingerprint | preuve écran | mesuré le |
+|---|---|---|---|---|---|---|---|---|---|---|
+| RETEST `P3` l.132 · « le LN arrondit l'euro que les deux autres écrans donnent au cent » → défaut `n°286` **CLOS** | RETEST/DEFAUT | **PASS-JOUE** | **`FRESH`** | correctif série `n°286`–`n°291`, déployé 08:40 ; commit de ce tick porte la preuve | **`index-CC1A6IK4.js`** (relu au `script[src]` **de la page**) | Geschäftsführung (session reprise du profil disque, **aucun re-login**) — `Steuerung ▸ Kosten & Erlöse ▸ Baustellen`, `Planung ▸ Baustellen-Postfach`, `Planung ▸ Leistungsnachweise ▸ Rechnungen` + `▸ Tankbelege` + `▸ Dateien`, `Planung ▸ Datencenter` | `lib/format.js#euro` → `#euroOderStrich` · `modules/ln/components/RechnungAbgleich.jsx#eur` (l.35) · `modules/ln/components/LnManagementView.jsx#eur` (l.977) + ligne Tankbeleg l.851 · `modules/datencenter/logic.js` l.151 · amont : `lib/geld.js#manuelleRechnungenFuer`/`#buildGeld`, `modules/ln/rechnung.js#rechnungAbgleich` | fait : **le format d'un montant** (MONEY + SINGLE_SOURCE). Objets : recette manuelle `P-N286-D` / **250,49 €** sur `P-TEST17-STORNO` (créée puis **retirée**, retrait prouvé au serveur par rechargement) ; Tankbeleg `T14-MA-B` / `7,00 €` (**non modifié**). `state:finanzen.rechnungen` : `[]` → 1 → `[]` | **carte `250,49 €` · Postfach `250,49 €` · LN `250,49 €`** — et « 250 € » = **0 occurrence** sur l'écran du LN, quand hier « 250,49 » y valait 0. Balayage complet : LN ▸ Tankbelege **`7,00 €`**, LN ▸ Dateien **`Beleg 7,00 €`**, Datencenter **`Tankbeleg 7,00 €`**, **zéro euro au point**. Charnière citée aux deux bouts : Postfach `7,00 €` = LN `7,00 €`. Différentiel A→B→A′ fermé, **sol rendu**, Kasten **vides à `input.value`**, `Alle (7) → (6)`. `console warning` **0 erreur 0 avertissement** · **213 `/rest/v1/` toutes `[200]`** (530 requêtes, 530 GET) | 2026-08-20 14:36–15:13 Z |
+
+**LA BASCULE CONDITIONNELLE EST EXÉCUTÉE — ET ELLE NE CRÉE AUCUN `STALE`.**
+
+| preuve | décision | motif |
+|---|---|---|
+| `n°279` (ligne `ZUGEORDNET` du LN, chaîne « `250 € · manuell erfasst …` ») | **RE-MESURÉE, RESTE VALIDE** — chaîne mise à jour en `250,49 €` | Le tick du `n°286` avait prévu `STALE` **au déploiement**, avec sa re-lecture confiée à cette `P3`. Cette re-lecture a eu lieu **dans ce tick** : marquer `STALE` puis enfiler un retest reviendrait à réclamer la mesure qu'on vient de faire. Le **fait** prouvé par le `n°279` (l'euro EXISTE sur le 3ᵉ écran) est intact ; seule sa chaîne change |
+| `n°274`, `n°278`, `n°280` (CSV DATEV), `n°281` (loupe) | **VALID** | hors du chemin modifié — `BaustellenPostfach#eur`, `geld.js`, et l'export qui ne passe pas par `#eur` |
+| bancs `n286` (14/14) et `n279` ⑪ | **VALID** | le banc `n279` avait été corrigé dans le tick du `n°286` pour lire l'autorité et non l'implémentation ; l'écran confirme aujourd'hui l'attendu `250,00 €`/`250,49 €` |
+
+**AUCUNE ligne de RETEST-QUEUE ouverte par ce tick.** Aucun code modifié, donc
+aucun nœud d'IMPACT-GRAPH déplacé, donc aucune preuve tierce invalidée.

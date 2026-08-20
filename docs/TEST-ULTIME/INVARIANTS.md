@@ -1862,3 +1862,27 @@ deux à réconcilier.
 n'apparaît dans **aucun** registre — la seule Ausgabe antérieure était
 `STORNIERT`, il ne déchargeait donc personne. Le rejeu ne descend jamais sous
 zéro, et il ne comble pas les trous par politesse.
+
+## 20.08 · RETEST `P3` l.132 — MONEY et SINGLE_SOURCE, **CLOS À L'ÉCRAN**
+
+Le bloc du tick `n°286` (l.1362) portait *« DÉFAUT NOMMÉ, CORRIGÉ AU DÉPÔT, NON
+DÉPLOYÉ »*. **Cet état est terminé.** Mesure du 20.08 sur `index-CC1A6IK4.js` :
+
+**MONEY — PROUVÉ.** Aucun euro perdu ni inventé à l'affichage. Le montant
+`250,49 €` s'écrit `250,49 €` sur les **trois** surfaces ; la chaîne `250 €` a
+**0** occurrence là où elle en avait 1. L'ancienne formule perdait jusqu'à
+0,49 €/ligne **et en inventait autant** dans l'autre sens (elle rendait `251 €`
+pour 250,50 €) : sur le registre réel de 413 factures — 310 à centimes, somme
+`2 117 112,93 €` — l'écart cumulé mesuré valait **21,07 €**. Il vaut désormais
+**0,00 €**, puisque aucun arrondi n'est plus appliqué à l'affichage.
+
+**SINGLE_SOURCE — PROUVÉ PAR LA DISPARITION, PAS PAR LA COÏNCIDENCE.** Retirer
+la recette à la carte fait perdre au LN son montant **dans le même mouvement** :
+sa ligne devient « nicht im Register · RE FEHLT », **sans aucun euro**. Trois
+nombres égaux peuvent l'être par accident ; un nombre qui s'efface quand sa
+source s'efface prouve qu'il la LIT. `lib/format.js#euroOderStrich` est
+l'autorité unique de forme, `lib/geld.js` l'autorité unique de valeur, et les
+deux variantes privées qui doublaient la première n'existent plus.
+
+**MATERIAL / TIME / IDENTITY / STATUS** — non touchés : ce tick n'a modifié
+aucun code et n'a laissé aucun objet en production.
