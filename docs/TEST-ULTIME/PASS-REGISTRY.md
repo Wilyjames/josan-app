@@ -695,3 +695,37 @@ dans un clone NEUF. `core.hooksPath` est un réglage **local au clone** ; là o�
 il n'a pas été posé, le crochet est **inerte**. C'est le banc ⑪ qui tient
 cette frontière — il **rougit** dans cet état, et son message porte la
 commande qui arme (`git config core.hooksPath scripts/githooks`).
+
+## RETEST `P3` l.143 — `n°299` · L'AUTORITÉ UNIQUE DU TEXTE D'ÉTIQUETTE · 20.08.2026
+
+| champ | valeur |
+|---|---|
+| unité / type | `RETEST P3 l.143` — dette **SINGLE_SOURCE** (trois producteurs d'un même texte) |
+| verdict | **`PASS-JOUÉ`** — les trois surfaces citées à l'écran, la même chaîne, caractère pour caractère |
+| fraîcheur | **`FRESH`** |
+| commit | *(commit de ce tick — `n299 : le texte de l etiquette n a plus qu un auteur`)* |
+| build production chargé | **`index-D2VB697X.js`** (Version `aa8de925-0305-4886-9153-b2a7981fe089`), relu au `script[src]` **et** dans `performance.getEntriesByType("resource")` — pas au service worker |
+| profils / écrans pivots | session Master/Disposition (`Team-Modus`) · `Material-QR` → onglets `📦 Artikel` et `📷 Scannen` · `Material` → `Bestand & Radar` (formulaire d'article) · **vue empruntée** `Mitarbeiter-Ansicht › Alex Nguefack` → `Material` (`MEIN MATERIAL`) · fenêtre `Material-Etiketten · P-TEST40-Kegel` |
+| modules / nœuds traversés | `material/logic.js#matEinheitCode` (**neuf, autorité**) · `#matArtikelCode` · `#qrEinheiten` · `#scanArtikel` · `material/index.js` (porte publique) · `MaterialVerfolgung.jsx#etikettenListe` l.266 · `MaterialAktionSheet.jsx#code` l.77 · `MaterialMaBereich.jsx` l.366 · `lib/qr.js#matDeepLink` |
+| faits d'autorité utilisés | le texte porté par l'étiquette : `M-DAFD86` sans unité · **`M-DAFD86-002`** avec unité — chaîne **photographiée à l'écran le 20.08** en fermant le `n°287`, jamais recopiée de l'implémentation · état de l'article `P-TEST40-Kegel` : `10 Stück · 6 draußen · 4 verfügbar · 3 Mindest` (identique avant/après) |
+| empreintes | trois surfaces, lues à `HEAD` puis après correctif : **3 copies de la règle → 0** ; `matEinheitCode(` présent dans les trois fichiers ; garde ⑪ étendu à **tout `src/`** (le `N-007` des Nachträge, autre autorité, explicitement hors cause) |
+| preuve | `SZENARIEN.md` § RETEST `P3` l.143 · **toutes les pièces sous `docs/AUTOPILOT/local/`** (ignoré par git) : captures `P3-143-planche-M-DAFD86-001-003.png` (19:43) · `P3-143-fiche-M-DAFD86-002.png` (19:44) · `P3-143-vue-salarie-M-DAFD86-002.png` (19:59) — **les trois postérieures au déploiement de 19:38:59, donc prises sur le chunk déployé** · `P3-143-rouge-avant.txt` · `P3-143-banc-n299.txt` · `P3-143-suite.txt` · `P3-143-eslint.txt` · `P3-143-build.txt` · `P3-143-deploy.txt` · `P3-143-banc-adoption.txt` (re-jeu du banc au tick d'adoption) |
+| banc | `src/modules/material/__tests__/n299-drei-schirme-schrieben-dieselbe-regel.test.js` — **12/12**, deux étages (UNIT 4 + KETTE 5 + GARDE 3) ; **rouge-avant mesuré sur le texte de `HEAD`** (3 copies, aucune surface n'appelant l'autorité) ; suite complète **8 525/8 525** (555 fichiers) ; `eslint` **0** |
+
+**CE QUI DEVIENT `STALE`, ET CE QUI NE LE DEVIENT PAS — la frontière est
+établie, pas devinée.** Le seul changement de comportement possible est la
+FABRICATION du texte d'étiquette ; rien d'autre n'a bougé dans ces fichiers.
+
+* **`n°287`** (l'étiquette et le lecteur parlaient différemment) traverse
+  exactement ce fait : il serait `STALE`. **Il ne l'est pas — il a été REJOUÉ
+  à l'écran ce tick** : `M-DAFD86-002` tapé à la main au champ « Code manuell
+  eingeben » ouvre `P-TEST40-Kegel · Einheit 2`. Fraîcheur **re-portée à
+  `FRESH`** sur le build `index-D2VB697X.js`.
+* **`n°289`** (`etikettenFehler`, la porte qui dit pourquoi rien ne s'imprime)
+  vit dans `QrCode.jsx`, **non touché** ; son fait est un COMPTE
+  (`etikettenAnzahl`), pas un texte. Le compteur groupé a d'ailleurs été relu
+  ce tick — **17 → 19 → 17** — et la carte à `Bestand 0` garde son verdict.
+  **Reste `VALID`**, sans rejeu.
+* Aucune autre preuve de la campagne ne traverse `matEinheitCode` : la
+  fonction est **neuve**, et ses trois appelants sont les trois surfaces
+  ci-dessus.

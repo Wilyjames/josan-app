@@ -15,7 +15,7 @@ import { QrCode } from "../../../components/QrCode.jsx";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { matDeepLink } from "../../../lib/qr.js";
 import { useMaterial } from "../hooks.js";
-import { meinMaterial, meinVerlauf, artikelStand, matArtikelCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitFehler } from "../logic.js";
+import { meinMaterial, meinVerlauf, artikelStand, matArtikelCode, matEinheitCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitFehler } from "../logic.js";
 import MaterialScan from "./MaterialScan.jsx";
 
 // Bloc 2 (mission 48) : dans le scan du matériel, JAMAIS un nom de Baustelle
@@ -363,7 +363,7 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
           {/* mat-sheet-kopf : masqué sur téléphone — on vient de SCANNER ce QR,
               l'action (Mitnehmen/Zurück) doit être immédiatement sous le titre. */}
           <div className="mat-sheet-kopf" style={{ display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap" }}>
-            <QrCode value={matDeepLink(artikel.id,undefined,einheitNr)} size={110} label={matArtikelCode(artikel)+(einheitNr?`-${String(einheitNr).padStart(3,"0")}`:"")} badge={matKategorieIcon(artikel.kategorie)} />
+            <QrCode value={matDeepLink(artikel.id,undefined,einheitNr)} size={110} label={matEinheitCode(artikel,einheitNr)} badge={matKategorieIcon(artikel.kategorie)} />
             <div style={{ flex: 1, minWidth: 140 }}>
               <div className="fns">{matKategorieLabel(artikel.kategorie)}</div>
               <div className="fns" style={{ marginTop: 4 }}>{tt("Im Lager")}: <b>{stand.imLager}</b></div>

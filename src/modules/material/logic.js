@@ -448,6 +448,36 @@ export function matArtikelCode(artikel) {
 }
 
 // ------------------------------------------------------------------
+//  DETTE n°299 — LE TEXTE DE L'ÉTIQUETTE AVAIT TROIS PRODUCTEURS.
+//
+//  « M-XXXXXX-007 » est le seul texte que l'homme lit sur l'objet et
+//  retape quand le scan échoue. Il s'écrivait à la main dans TROIS
+//  écrans — l'imprimeuse (`MaterialVerfolgung`), la fiche rouverte
+//  après lecture (`MaterialAktionSheet`) et la vue du salarié
+//  (`MaterialMaBereich`, que la ligne de file n'avait pas vue.)
+//
+//  Les trois disaient la même chose le 20.08 : la planche rendait
+//  `M-DAFD86-002`, la fiche rouvrait `📦M-DAFD86-002`. Ce n'était donc
+//  pas un défaut — c'était la FORME dont le n°287 est né : « l'étiquette
+//  et le lecteur parlaient différemment ». Trois copies d'une règle
+//  peuvent re-diverger sans qu'un banc l'aperçoive, parce qu'aucun banc
+//  ne les compare l'une à l'autre.
+//
+//  Une seule autorité, donc, et les trois surfaces la lisent. Le lecteur
+//  (`scanArtikel`, suffixe `\d{1,4}`) reste plus tolérant que
+//  l'imprimeuse : il doit accepter ce qui est imprimé, jamais l'inverse.
+// ------------------------------------------------------------------
+
+/** Le texte porté par une étiquette : code d'article, plus le numéro
+ *  d'unité sur 3 chiffres quand l'article a des QR par unité.
+ *  Autorité UNIQUE — aucune surface ne réécrit cette règle. */
+export function matEinheitCode(artikel, nr) {
+  const code = matArtikelCode(artikel);
+  const n = Math.floor(mengeZahl(nr) || 0);
+  return n > 0 ? `${code}-${String(n).padStart(3, "0")}` : code;
+}
+
+// ------------------------------------------------------------------
 //  DÉFAUT n°287 — L'ÉTIQUETTE ET LE LECTEUR NE PARLAIENT PAS LA MÊME LANGUE.
 //
 //  `matArtikelCode` réduit l'id à ses 6 derniers caractères. Personne ne

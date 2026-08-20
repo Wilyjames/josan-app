@@ -17,7 +17,7 @@ export {
   inventarKennzahlen, inventarArtikelFehler,
   periodenKey, periodenLabel,
   // Suivi QR (Lager ↔ Baustelle)
-  MAT_BEWEGUNG_TYP, matArtikelCode, scanArtikelId, artikelStand,
+  MAT_BEWEGUNG_TYP, matArtikelCode, matEinheitCode, scanArtikelId, artikelStand,
   baustelleEnde, offeneRueckgaben, verfolgungKennzahlen,
   positionsTraeger, MAT_VORSCHLAG_TYP, materialVorschlaege, baustellenMitMaterialbedarf,
   meinMaterial, materialEngpass, materialWochenBericht, offeneRueckgabeMenge, materialPlanStatus,

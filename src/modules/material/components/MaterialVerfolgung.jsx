@@ -23,7 +23,7 @@ import { QrCode, druckeQrEtiketten } from "../../../components/QrCode.jsx";
 import { rueckgabeAusnahme, AUSNAHME_ARTEN, AUSNAHME_WORT } from "../bestandslage.js";
 import { matDeepLink } from "../../../lib/qr.js";
 import {
-  offeneRueckgaben, verfolgungKennzahlen, artikelStand, matArtikelCode, matKategorieLabel,
+  offeneRueckgaben, verfolgungKennzahlen, artikelStand, matArtikelCode, matEinheitCode, matKategorieLabel,
   matKategorieIcon, materialVorschlaege, positionsTraeger, materialWochenBericht,
   qrEinheiten, etikettenAnzahl, geplanteAusgabe, MAT_LAGER, artikelLager, matLagerIcon,
   echtzeitUebersicht, MAT_STATUS, normName, fehlgeschlageneKandidaten,
@@ -263,7 +263,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   const druckGesperrt = !inventar.length || (druckArt !== "alle" && !druckWert);
   const etikettenListe = (auswahl) => auswahl.flatMap((a) => qrEinheiten(a, mat.qrEinzelKategorien).map((nr) => ({
     value: matDeepLink(a.id, undefined, nr), name: a.name + (nr ? ` ${nr}` : ""),
-    code: matArtikelCode(a) + (nr ? `-${String(nr).padStart(3, "0")}` : ""),
+    code: matEinheitCode(a, nr),
     sub: `${a.gruppe || matKategorieLabel(a.kategorie)} · ${matKategorieLabel(a.kategorie)}`, badge: matKategorieIcon(a.kategorie),
   })));
   const etikettenDrucken = (einzeln = null) => {

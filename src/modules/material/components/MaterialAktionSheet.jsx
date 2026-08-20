@@ -12,7 +12,7 @@ import { clean } from "../../../lib/format.js";
 import { prepFile, saveFile } from "../../../lib/files.js";
 import { QrCode, druckeQrEtiketten } from "../../../components/QrCode.jsx";
 import { matDeepLink } from "../../../lib/qr.js";
-import { artikelStand, matArtikelCode, matKategorieLabel, matKategorieIcon, einheitFehler } from "../logic.js";
+import { artikelStand, matEinheitCode, matKategorieLabel, matKategorieIcon, einheitFehler } from "../logic.js";
 
 export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = [], mitarbeiter = [], wer, mat, onClose, toast,
   vorgabe = null, einheitNr = null, startModus = null, onPlanMengeAendern, onGebucht, geplanteAuf = null }) {
@@ -74,7 +74,9 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
   const istGeplant = !geplanteAuf || !clean(baustelle) ? null
     : geplant.some((g) => clean(g).toLowerCase() === clean(empfaenger).toLowerCase());
   const grundFehlt = istGeplant === false && !!clean(empfaenger) && !clean(abwGrund);
-  const code = matArtikelCode(artikel) + (einheitNr ? `-${String(einheitNr).padStart(3, "0")}` : "");
+  // n°299 : le texte de l'étiquette a UNE autorité (`matEinheitCode`) — la
+  // fiche rouverte après lecture ne réécrit plus la règle de son côté.
+  const code = matEinheitCode(artikel, einheitNr);
   const link = matDeepLink(artikel.id, undefined, einheitNr);
   const draussenListe = Object.entries(stand.jeBaustelle);
 

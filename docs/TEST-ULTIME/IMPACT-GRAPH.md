@@ -2070,3 +2070,45 @@ version que ce processus exécute réellement depuis 32 ticks.
 
 Ce qui reste, et qui est PROUVÉ : `core.hooksPath` armé dans ce dépôt (⑪) et
 le **prix** de son absence, mesuré par différentiel dans un clone neuf (⑫).
+
+---
+
+## `n°299` — L'AUTORITÉ DU TEXTE D'ÉTIQUETTE (20.08.2026)
+
+**NŒUD NEUF** : `material/logic.js#matEinheitCode` — exporté par
+`material/index.js`.
+
+```
+#matArtikelCode ─┐
+                 ├─→ #matEinheitCode ─┬─→ MaterialVerfolgung#etikettenListe → planche imprimée
+#qrEinheiten ────┘   (AUTORITÉ)       ├─→ MaterialAktionSheet#code         → fiche de lecture
+                                      └─→ MaterialMaBereich l.366          → fiche du salarié
+                                              │
+                                              └─(retour)→ #scanArtikel → l'article + l'unité
+lib/qr.js#matDeepLink ────────────────────────────────────→ #scanArtikel   (l'AUTRE face)
+```
+
+**TROIS ARÊTES SUPPRIMÉES** : les trois écrans avaient chacun une arête
+**directe** vers `#matArtikelCode`, chacun rembourrant le n° d'unité de son
+côté. Elles passent désormais toutes par l'autorité. **Une arête ajoutée** :
+le garde ⑪ du banc `n299`, qui balaie **tout `src/`** et échoue si une
+quatrième main réécrit la règle.
+
+**CE QUE LE PARCOURS REND `STALE`, ET CE QU'IL NE REND PAS.** Le seul
+comportement joignable par ces arêtes est la **fabrication** du texte
+d'étiquette :
+
+* **`n°287`** (« l'étiquette et le lecteur parlaient différemment ») traverse
+  ce fait exactement → il aurait été `STALE`. **Il ne l'est pas : il a été
+  REJOUÉ à l'écran** (code tapé à la main → bon article, bonne unité), donc
+  re-porté à `FRESH` sur `index-D2VB697X.js`.
+* **`n°289`** (`etikettenFehler`) vit dans `QrCode.jsx`, **non touché**, et son
+  fait est un **compte** (`etikettenAnzahl`), pas un texte → reste `VALID`,
+  sans rejeu. Le compteur groupé a tout de même été relu ce tick (**17 → 19 →
+  17**).
+* Aucune autre preuve de la campagne n'atteint `#matEinheitCode` : le nœud est
+  **neuf**, et ses consommateurs sont les trois ci-dessus.
+
+**ARÊTE MANQUANTE, NOMMÉE** : `lib/globalSuche.js` **n'a pas** d'arête vers
+cette autorité — il n'indexe que `#matArtikelCode`. C'est le défaut ouvert en
+ligne `P2` l.154, pas un oubli de ce graphe.

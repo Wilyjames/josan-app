@@ -1939,3 +1939,36 @@ index temporaire — `EXIT=0` propre, `EXIT=1` sur `(155)` avec ses lignes réel
 **696 et 3499** — et **empreinte du Wortlaut identique avant/après**
 (`0b02c0470ead2ef4bfe33f958b5168cddb7f8722`) : l'invariant a été prouvé **sans
 que le document soit touché**.
+
+---
+
+## `SINGLE_SOURCE` — LE TEXTE DE L'ÉTIQUETTE (`n°299`, 20.08.2026)
+
+**ÉTAT : PROUVÉ.** Le fait « *le texte que l'homme lit sur l'objet et retape
+quand le scan échoue* » avait **trois** producteurs indépendants ; il en a
+**un**.
+
+| garde | ce qu'il tient | ce qu'il ne tient pas |
+|---|---|---|
+| `material/logic.js#matEinheitCode` | l'**unique** fabrication du texte `M-XXXXXX-00N`, sortie par la porte publique du module | il ne décide pas *combien* d'unités existent — c'est `#qrEinheiten` |
+| banc `n299` ⑩ | les **trois** écrans nommés appellent l'autorité | ne verrait pas un **quatrième** écran : c'est le rôle de ⑪ |
+| banc `n299` ⑪ | balaie **tout `src/`** : plus une seule main ne fabrique un code d'unité (`padStart(3` voisin de `matArtikelCode`) | exclut à dessein le `N-007` des Nachträge (`projekte/logic.js`), **autre** autorité |
+| banc `n299` ⑫ | l'autorité sort par `material/index.js` — un 4ᵉ écran ne peut l'atteindre **que** par là | — |
+| banc `n299` ⑦ | les **deux faces** d'une étiquette (texte lisible ↔ `matDeepLink`) rendent le **même** couple article + unité | ce ne sont **pas** un doublon d'autorité : deux encodages, un seul objet |
+
+**CE QUI N'ÉTAIT PAS UN DÉFAUT, ET COMPTE QUAND MÊME.** Les trois copies
+disaient la **même** chose le 20.08 — l'écran l'a confirmé de bout en bout.
+L'invariant n'a pas été **violé** : il était **indéfendable**, faute d'un banc
+qui compare les surfaces *l'une à l'autre*. C'est la forme dont le `n°287`
+était né. Un invariant que rien ne peut éprouver n'est pas tenu — c'est la
+même leçon que la ligne `P2` l.153, appliquée cette fois à du code métier.
+
+**PREUVE** : `SZENARIEN.md` § RETEST `P3` l.143 · rouge-avant `COPIES_AVANT=3`
+→ **0** · les trois surfaces citées à l'écran sur `index-D2VB697X.js` :
+planche `M-DAFD86-001 · M-DAFD86-002 · M-DAFD86-003`, fiche de lecture
+`📦M-DAFD86-002`, fiche salarié `📦M-DAFD86-002`.
+
+**RESTE OUVERT, ET NOMMÉ** : `lib/globalSuche.js` n'indexe pas le code
+d'unité — la recherche globale **refuse le code que l'application vient
+d'imprimer** (ligne `P2` l.154). L'autorité est unique ; **un consommateur
+manque**, ce qui est un défaut de famille (iii), pas de `SINGLE_SOURCE`.

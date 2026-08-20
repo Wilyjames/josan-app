@@ -1161,3 +1161,34 @@ registre existe pour traquer. Il n'en reste qu'un : le rejeu. `meinMaterial` y
 **CE QUI N'EST PAS UNE RÈGLE NOUVELLE** : l'attribution LIFO, l'exclusion des
 contre-écritures, le plancher à zéro — tout cela est le `n°265` et le `n°295`,
 inchangés et re-mesurés (banc `n296` ⑧, et l'écran d'Alex intact).
+
+---
+
+## `n°299` — LE TEXTE PORTÉ PAR L'ÉTIQUETTE (20.08.2026)
+
+| fait | autorité | écrivains | déclencheur | consommateurs |
+|---|---|---|---|---|
+| **« le texte que l'homme LIT sur l'objet, et RETAPE quand le scan échoue »** (`M-XXXXXX-00N`) | **`material/logic.js#matEinheitCode`**, sortie par la porte publique `material/index.js` | aucun — **fait dérivé** de l'`id` de l'article (`#matArtikelCode`) et du n° d'unité (`#qrEinheiten`) | rendu de l'étiquette : impression, réouverture après lecture, fiche du salarié | `MaterialVerfolgung#etikettenListe` (planche imprimée) · `MaterialAktionSheet#code` (fiche de lecture) · `MaterialMaBereich` l.366 (fiche salarié) — **et `#scanArtikel` en retour**, qui doit relire ce que l'imprimeuse écrit |
+
+**TROIS AUTORITÉS SONT SUPPRIMÉES, PAS UNE AJOUTÉE.** Les trois surfaces
+écrivaient la règle **à la main**, à l'identique. Elles disaient la même chose
+le 20.08 — ce n'était donc pas un défaut, c'était la **forme** dont le `n°287`
+est né (« l'étiquette et le lecteur ne parlaient pas la même langue »). Trois
+copies peuvent re-diverger **sans qu'un seul banc l'aperçoive**, parce qu'aucun
+banc ne les comparait *l'une à l'autre* : c'est exactement le motif que ce
+registre existe pour traquer. Il n'en reste **qu'une**, et le garde ⑪ du banc
+`n299` interdit qu'une quatrième main réapparaisse dans tout `src/`.
+
+**DEUX ENCODAGES, UN SEUL COUPLE — ET CE N'EST PAS UN DOUBLON.** `matEinheitCode`
+(texte lisible) et `lib/qr.js#matDeepLink` (charge du QR, `?mat=…&unit=N`) sont
+les **deux faces d'une même étiquette** : concepts distincts, documentés comme
+tels, et le banc ⑦ prouve qu'ils désignent le **même** article et la **même**
+unité. L'asymétrie avec le lecteur est **voulue** : `#scanArtikel` accepte
+`\d{1,4}` et la casse basse — *il doit accepter ce qui est imprimé, jamais
+l'inverse*.
+
+**HORS AUTORITÉ, ET CONSIGNÉ** : `lib/globalSuche.js` ne met que
+`matArtikelCode(a)` dans sa botte de foin — la recherche globale **refuse le
+code d'unité que l'application vient d'imprimer** (RETEST-QUEUE ligne `P2`
+l.154). Le `N-007` des Nachträge (`projekte/logic.js`) est une **autre**
+autorité, explicitement hors de cette lignée.

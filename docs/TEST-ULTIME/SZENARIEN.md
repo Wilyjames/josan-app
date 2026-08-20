@@ -24200,3 +24200,115 @@ d'exploitation touchée, **aucun déploiement**. Session navigateur inchangée :
 **Invariant IDENTITY** : un numéro de registre désigne **une** exigence et
 une seule — la règle existait, elle a maintenant un déclencheur au moment où
 le fait arrive.
+
+---
+
+## RETEST `P3` l.143 — `n°299` : LE TEXTE DE L'ÉTIQUETTE AVAIT **TROIS** AUTEURS — 20.08.2026
+
+**VERDICT : `PASS-JOUÉ`** — chunk `index-D2VB697X.js` (Version
+`aa8de925-0305-4886-9153-b2a7981fe089`), déployé pendant le tick précédent,
+profil **Geschäftsführung / Team-Modus**, écrans `Material-QR` et `Material`.
+Invariant **SINGLE_SOURCE**.
+
+**⓪ CE TICK EST UNE ADOPTION, ET LA CHRONOLOGIE EN EST PROUVÉE.** L'arbre
+était sale : le tick précédent avait joué la ligne entière — jusqu'au
+**déploiement** — puis avait été **tué au délai du superviseur** avant de
+commiter. C'est l'état que la loi de campagne nomme le plus dangereux : *un
+correctif déployé en production et absent de l'histoire*. Le §ADOPTION RULE
+demande de lire le diff et de vérifier que bancs et lint passent ; j'y ai
+ajouté la vérification qui manquait pour **signer** ce commit — que la
+source de l'arbre soit bien **celle qui a été construite et mesurée** :
+sources écrites **19:30:15 → 19:30:51**, banc **19:33:35**, suite **19:35**,
+build **19:37:45**, déploiement **19:38:59**, et le chunk `index-D2VB697X.js`
+est **encore celui que la page charge** (relu au `script[src]` *et* dans
+`performance.getEntriesByType("resource")`). Aucune retouche entre la mesure
+et le commit : ce qui est signé est ce qui a été prouvé. Banc **re-joué ce
+tick : 12/12** ; `eslint` sur les six fichiers touchés : **0**.
+
+**① LE BALAYAGE DE FAMILLE A TROUVÉ UN TROISIÈME PRODUCTEUR QUE LA LIGNE NE
+CONNAISSAIT PAS.** La ligne de file en nommait **deux** —
+`MaterialVerfolgung.jsx` l. 266 (ce qu'on **imprime**) et
+`MaterialAktionSheet.jsx` l. 77 (ce qu'on **réaffiche** après lecture). Le
+motif structurel (`padStart(3` dans la même expression que `matArtikelCode`)
+en a rendu **trois** : `MaterialMaBereich.jsx` l. 366 — **la fiche que voit
+le salarié**. C'est la leçon de la ligne : on cherche un *motif*, pas les
+fichiers qu'on avait notés.
+
+**② ROUGE-AVANT MESURÉ, PAS SUPPOSÉ.** Le garde ⑪ appliqué au texte de
+`HEAD` rend `COPIES_AVANT=3` (l. 266 · 77 · 366) et « appelle l'autorité :
+**false** » pour les trois (`docs/AUTOPILOT/local/P3-143-rouge-avant.txt`).
+L'assertion porte : sans le correctif, elle rougit.
+
+**③ L'AUTORITÉ.** `material/logic.js#matEinheitCode(artikel, nr)`, sortie par
+la **porte publique** du module (`index.js`) — les trois surfaces la
+**lisent**, aucune ne la recopie. `scanArtikel` reste **délibérément plus
+tolérant** que l'imprimeuse (`\d{1,4}`, saisie non rembourrée, casse basse) :
+*le lecteur doit accepter ce qui est imprimé, jamais l'inverse*. C'est la
+dette dont le `n°287` était né — « l'étiquette et le lecteur ne parlaient pas
+la même langue » — payée à sa racine.
+
+**④ LES TROIS SURFACES, CITÉES CARACTÈRE POUR CARACTÈRE** sur
+`P-TEST40-Kegel` (`M-DAFD86`), l'article même de la mesure du 20.08 :
+
+* **la planche imprimée** — fenêtre `Material-Etiketten · P-TEST40-Kegel`,
+  3 `.etikett`, 3 `svg` : `M-DAFD86-001` · **`M-DAFD86-002`** · `M-DAFD86-003` ;
+* **la fiche rouverte après lecture** — `modal mat-aktion-sheet`, titre
+  `📦 P-TEST40-Kegel · Einheit 2` : **`📦M-DAFD86-002`** ;
+* **la fiche du salarié** — `modal ma-mat-sheet`, vue empruntée d'`Alex
+  Nguefack`, même titre : **`📦M-DAFD86-002`**.
+
+Branche **sans unité** prouvée aussi : planche `M-DAFD86` (1 étiquette),
+fiche salarié `📦M-DAFD86`. Captures :
+`docs/AUTOPILOT/local/P3-143-planche-M-DAFD86-001-003.png`,
+`P3-143-fiche-M-DAFD86-002.png`, `P3-143-vue-salarie-M-DAFD86-002.png`.
+
+**⑤ DIFFÉRENTIEL COMPLET, SOL RENDU.** État A : `ANZAHL EINZEL-QR` **vide**
+(lu à `input.value`, jamais au texte) → bascule à **3** → la carte devient
+« 🖨 **3 Etiketten auf einmal drucken (Nr. 1–3)** », compteur groupé
+**17 → 19** → mesures → restauration à **vide** → carte de nouveau
+« 🖨 Einzeletikett », compteur **19 → 17**, ligne d'inventaire identique au
+chiffre près (`10 Stück · 6 · – · 4 · 3 · – · –`). Un état statique n'aurait
+prouvé que la moitié.
+
+**⑥ LE VOISIN QUI PASSAIT DÉJÀ, REJOUÉ — le `n°287`.** `M-DAFD86-002`
+**tapé à la main** au champ « Code manuell eingeben » ouvre le **bon**
+article à la **bonne** unité (`Einheit 2`). Sa fraîcheur est donc
+**re-portée à `FRESH`** sur ce chunk plutôt que marquée `STALE` : il
+traversait exactement le fait modifié, et il a été **rejoué**, pas supposé.
+
+**⑦ LE BANC — DEUX ÉTAGES ET UN GARDE, 12/12.** UNIT ①→④ par la **porte
+publique** (là même où les écrans prennent la fonction) ; KETTE ⑤→⑨ sur les
+**vrais** voisins et **dans les deux sens** — `lib/qr.js#matDeepLink` ↔
+`scanArtikel`, les **deux faces d'une même étiquette** rendant le **même
+couple** (article + unité), et ⑧ qui verrouille que le lecteur reste plus
+tolérant que l'imprimeuse ; GARDE ⑩→⑫ sur l'**égalité des surfaces**, qui est
+l'objet même de la ligne — plus une seule main ne réécrit la règle dans
+`src/`. La valeur attendue ne vient **pas** du code mesuré : `M-DAFD86-002`
+est la chaîne **photographiée à l'écran** le 20.08. Le `N-007` des Nachträge
+(`projekte/logic.js`), autre autorité, est explicitement hors cause dans ⑪.
+`eslint` **0** · suite complète **8 525/8 525** (555 fichiers, `+12` = ce
+banc exactement).
+
+**⑧ SANTÉ.** Console niveau `error` : **0** · **716** requêtes, **toutes
+`[200]`**, zéro 4xx/5xx.
+
+**⑨ CE QUE LA MESURE A TROUVÉ EN CHEMIN, ET QUE JE NE CORRIGE PAS ICI.** La
+**recherche globale refuse le code que l'application vient d'imprimer** :
+`lib/globalSuche.js` ne met que `matArtikelCode(a)` dans sa botte de foin,
+le code d'**unité** n'y entre pas. Un tick est atomique → ligne **`P2`
+l.154** ouverte. Le banc `n299` le **consigne en tête** et refuse de
+l'affirmer : *un banc qui l'assurerait bénirait le défaut au lieu de le
+nommer*.
+
+**⚠ ARTEFACT D'OUTIL, PAS DÉFAUT D'APPLICATION.**
+`browser_take_screenshot` a expiré **deux** fois sur la fenêtre de recherche ;
+le verdict a été pris au **DOM** (`input.value` + texte du modal), et le fait
+est consigné. Deux expirations sur un seul outil ne lèvent pas
+`BROWSER-WEDGED` (le seuil est ≥ 3, sur deux outils différents) — et la
+suite des appels a répondu.
+
+**SOL RENDU** : `docs/ANFORDERUNGEN-WORTLAUT.md` **jamais ouvert en
+écriture** ; aucun objet `P-*` créé ; aucune donnée d'exploitation touchée ;
+aucun compte réactivé ; `ANZAHL EINZEL-QR` remis à **vide**. Les fichiers de
+Wilfrid (`.claude/launch.json` — l'app *finanzportal* —, `package*.json`,
+`capacitor.config.json`, le `.docx`) sont **intacts et non commités**.
