@@ -176,8 +176,13 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
               <span>{tt("Angenommen")}: <input className="inp" style={{width:70,display:"inline-block"}} type="number" min="1" max={Number(b.menge)-1}
                 value={uebergabeDetails[b.id]?.mengeErhalten||""} onChange={(e)=>setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),mengeErhalten:e.target.value}}))}/></span>
               <span>{tt("Abgelehnt (geht zurück)")}: <strong>{Math.max(0,Number(b.menge)-(Number(uebergabeDetails[b.id]?.mengeErhalten)||0))}</strong></span>
-              <span className="fns">{tt("Grund oben in „Zustand / Besonderheiten“ — Pflicht.")}</span>
             </div>}
+            {/* n°291 : la phrase qui NOMME l'obligation vivait DANS le bloc
+                `teil` — la branche REFUS ne la lisait jamais. Le motif est
+                pourtant Pflicht pour les DEUX (repository l. 338). Elle sort
+                donc du bloc et gouverne la carte entière, comme
+                « Mängel beschreiben (Pflicht) » trois lignes plus haut. */}
+            <span className="fns">{tt("Grund oben in „Zustand / Besonderheiten“ — Pflicht.")}</span>
             <div className="kf-lt-akt no-print" style={{gap:6,flexWrap:"wrap"}}>
               <button className="ma-mat-return" disabled={!!b.fotoId&&!uebergabeDetails[b.id]?.fotoGeprueft} onClick={async()=>{
                 const d=uebergabeDetails[b.id]||{};
@@ -192,8 +197,16 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                   try{let fotoId=null;if(d.foto){fotoId="matan-"+Date.now();await saveFile(fotoId,d.foto);}
                     await mat.uebergabeBestaetigen(b.id,maName,{zustand:d.zustand||"einsatzbereit",notiz:d.notiz,maengel:d.maengel,fotoId,fotoName:d.foto?d.foto.name:null,annahme:"teilweise",mengeErhalten:d.mengeErhalten});
                     toast&&toast(tt("Teilannahme dokumentiert — der Rest geht zurück ✓"));}catch(err){toast&&toast(err.message,"err");}}}>◐ {tt("Teilannahme bestätigen")}</button>}
-              <button className="btn-ghost sm" onClick={async()=>{
+              <button className="btn-ghost sm"
+                title={clean(uebergabeDetails[b.id]?.notiz)?undefined:tt("Grund oben in „Zustand / Besonderheiten“ — Pflicht.")}
+                onClick={async()=>{
                 const d=uebergabeDetails[b.id]||{};
+                // n°291 : le motif est Pflicht (repository l. 338) — on le dit
+                // AVANT la fenêtre, pas après. Sans ce garde, l'homme traversait
+                // « Material wirklich KOMPLETT ablehnen? », confirmait, et
+                // n'apprenait qu'ensuite — par un toast de 2,6 s — que rien
+                // n'était parti. Sur un chantier, il croit avoir refusé.
+                if(!clean(d.notiz)){toast&&toast(tt("Grund oben in „Zustand / Besonderheiten“ — Pflicht."),"err");return;}
                 // n°145 : refuser n'est pas supprimer. Sans `okLabel`, la boîte
                 // proposait « OK, löschen » sous une corbeille rouge — le geste
                 // affiché n'était pas le geste demandé. Voir « ✓ Alles annehmen »
