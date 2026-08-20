@@ -885,3 +885,14 @@ lectures. Confirmé au réseau — **307** requêtes `/rest/v1/`, **toutes des
 **Troisième chemin, ABSENT et non inventé** : `Escape`. `MaterialScan` n'a pas de gestionnaire de touche ; `DateiVorschau` (l.40), `Bestaetigen` (l.58), `GlobalSearch` (l.24), `MaSearch` (l.26) et `NotificationBell` (l.39) en ont un. Mesuré à la vraie touche après correction : `modaleEncoreLa: true`. **Aucune clause du Wortlaut n'exige `Escape`** — donc aucun défaut nommé, aucune règle écrite. Observation datée, rien de plus.
 
 **Ce que ce cas apprend à la chasse (iii)** : un déclencheur peut être coupé **en aval du code**, par la mise en page. Chercher les handlers manquants ne l'aurait jamais trouvé — il fallait mesurer **qui reçoit le clic**.
+
+
+## 20.08 · `n°302` — UN EFFET SANS ÉVÉNEMENT
+
+**Le chemin, tel qu'il était** : `clic sur le segment « Disposition »` (une **navigation**) → `useEffect` de `MaChat` → `setMsgs(rm:true × tous)` → `state:msgs` → `dispoUnread` du salarié = 0.
+
+**Ce que ce cas ajoute à la chasse** : les familles connues cherchent un **déclencheur manquant** (iii) ou une **valeur que personne ne lit** (ii). Ici l'inverse existe aussi — **un effet dont l'événement n'est pas celui qu'on croit** : le geste enregistré est « je te MONTRE la conversation », l'effet écrit est « il l'A LUE ». Entre les deux, une personne a changé. À chercher partout où un `useEffect` écrit un fait **sur quelqu'un** à partir d'un changement d'onglet, de segment ou de route.
+
+**Le chemin, après `n°302`** : même clic → `maAnsichtLesequittung(viewAs)` → `quittiert === false` → **aucune écriture** ; la conversation s'affiche entièrement (18 bulles mesurées), le badge reste à 15. Dans la vue propre du salarié, le chemin est **identique à avant** (`quittiert === true`).
+
+**Les deux autres portes du même balayage** : `NotificationBell.oeffne` → `markGelesen` (geste = « ouvrir la notification ») et `MaAnschlaege` → `alsGelesen` (geste = signer). Toutes deux passent désormais par le même drapeau. **Laissée intacte, et motivée** : l'écriture d'anniversaire de `MA` (l. 8491) — elle n'affirme aucun acte du salarié.

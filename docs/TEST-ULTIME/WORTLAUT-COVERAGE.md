@@ -269,3 +269,11 @@ lui-même au `n°157`, pas une lecture du Wortlaut. » Ce tick n'a donc **invent
 aucune règle métier** : il applique une norme déjà écrite dans le dépôt, deux
 fois, par la maison elle-même.
 
+
+
+## 20.08 · l. 12 (« savoir qui a fait quoi ») et l. 167 (procuration) — `n°302` + `Q7`
+
+| clause | état | ce qui est prouvé | ce qui reste |
+|---|---|---|---|
+| **l. 12** — « on doit avoir un verlauf dans l application pour savoir **qui a fait quoi** et ce verlauf est accessible pr l administrateur , le geschaffuhrung et le chef d equipe » | `COVERED` **pour la quittance de lecture** — `n°302` : la vue empruntée n'écrit plus « il a lu » à la place de quelqu'un (mesuré à l'écran, badge `15` inchangé, cloche `30`) | `OPEN` **pour les actes métier** : un Antrag déposé depuis la vue empruntée s'écrit encore `akteur:<le salarié>, rolle:"mitarbeiter"` (App l. 8459-8462), une Bestätigung `akteur:<le salarié>, quelle:"app"` (repository l. 129). Gelé par `Q7` — c'est la branche **(b)** qui commanderait la correction |
+| **l. 167** — « le einsatzplanner peut neamoins confirmer a sa place..lui ayant confirmer via whassap pas via l app » | `COVERED` pour ce qu'elle dit : le relais existe, tracé (`quelle:"whatsapp"`, `entschiedenVon`, repository l. 363) | La clause **ne couvre pas** la vue empruntée : autre profil, autre acte, autre origine. Le silence du Wortlaut sur cette vue est **le motif** de `Q7` |

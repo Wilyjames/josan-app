@@ -2031,3 +2031,16 @@ manque**, ce qui est un défaut de famille (iii), pas de `SINGLE_SOURCE`.
 **Invariant neuf, posé par ce défaut et gardé par le banc `n301`** :
 > **ACCÈS** — *tout déclencheur monté à l'écran doit être ATTEIGNABLE par le geste qu'il annonce.* Un `onClick` correct qui ne reçoit jamais son clic est un défaut de famille (iii), au même titre qu'un handler absent. Mesure : `document.elementFromPoint` au centre du bouton doit rendre le bouton lui-même.
 Ce que le banc garde : la condition **structurelle** qui rendait l'invariant infaisable (`.content>*` bloc conteneur des `position:fixed`), plus le recensement de la famille sur toute la feuille.
+
+
+## 20.08 · `n°302` — INVARIANT `IDENTITY` : UN FAIT SUR QUELQU'UN NE NAÎT QUE DE LUI
+
+**Énoncé** : quand l'application écrit qu'une personne a **lu**, **vu**, **compris** ou **signé**, cette écriture ne peut naître que de la présence de cette personne. Une vue ouverte **au nom** de quelqu'un d'autre n'en produit aucune.
+
+**Pourquoi c'est un invariant et pas un droit** : un droit se discute (`Q7` en discute), un fait faux ne se discute pas. « Il l'a lu » quand il n'était pas là est faux sous toutes les branches de `Q7`.
+
+**Portée mesurée** : trois portes dans la vue empruntée (chat, cloche, Schwarzes Brett) ; une quatrième écriture automatique inspectée et **exclue** avec motif (le message d'anniversaire — un message *vers* lui, pas un acte *de* lui).
+
+**Ce que le banc garde** (`n302`, 16 assertions) : la règle et son repli (`undefined`/`null`/`""` = sa propre vue, jamais un silence par accident), le branchement des trois portes, l'**intégrité des actes métier** (Bestätigen/Ablehnen inchangés — la garde ne doit pas déborder sur un droit), et le compteur réel : `30` restent `30` sous des yeux étrangers, `30` deviennent `29` dans sa propre vue.
+
+**Non re-prouvés ce tick, et c'est dit** : `MONEY`, `MATERIAL`, `TIME`, `SINGLE_SOURCE` — motif : **zéro écriture** de tout le tick, aucun euro, aucune heure, aucune pièce n'a bougé. Le prétendre serait de la décoration.

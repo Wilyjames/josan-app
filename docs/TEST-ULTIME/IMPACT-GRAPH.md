@@ -2209,3 +2209,12 @@ onClose / setAnsicht(null) / stopKamera()  —  JAMAIS APPELÉ   ← famille (ii
 **Arête de garde (négative), mesurée :** `GlobalSearch`, `FrageHost` et `.toasts` sont montés **hors** de `.content` — **aucune arête**, ils n'ont jamais été atteints.
 
 **Conséquence pour les preuves antérieures :** aucune preuve PASS de la campagne n'a été marquée `STALE` par cette correction. Motif — le changement **rend atteignable** un déclencheur qui ne l'était pas ; il ne modifie **aucune valeur, aucun droit, aucun calcul**. Les écrans dont les valeurs ont été photographiées les rendent à l'identique (re-mesuré ce tick : `Material-QR` et `Datencenter` inchangés, console 0/0, réseau 996 × `[200]`, **zéro écriture**). Ce qui change est **la géométrie d'un voile** — jamais un fait autoritaire.
+
+
+## 20.08 · `n°302` — LE DRAPEAU `viewAs` DEVIENT UN NŒUD, ET IL S'ARRÊTAIT AU PREMIER ÉTAGE
+
+**Arête neuve** : `legacy/App.jsx#MA(viewAs)` → `lib/roles.js#maAnsichtLesequittung` → { `MaChat` (quittance auto), `NotificationBell` (`markGelesen`, `markAlleGelesen`), `MaAnschlaege` (`alsGelesen`) } → { `dispoUnread` (App l. 8440), `notifications/logic.js#zaehleUngelesen`, l'état `gelesen ✓` du Brett }.
+
+**Ce que le tick établit sur la topologie** : `viewAs` était tendu au sommet (l. 1039) et **relu à trois endroits seulement** — deux sections de `MaProfil` (l. 9614/9617) et la sortie du `n°297` (l. 8578). Le sous-arbre `MA` (six onglets, ~60 contrôles armés) ne le recevait nulle part ailleurs : **un drapeau d'identité qui ne descend pas est un drapeau qui ne garde qu'un étage**. C'est la forme structurelle à chercher ailleurs — un contexte d'identité passé par props qui s'arrête au premier composant qui s'en sert.
+
+**Conséquence pour les preuves antérieures :** **aucune** preuve PASS n'est marquée `STALE`. Motif — le changement **retire une écriture** qui n'aurait jamais dû avoir lieu et **n'ajoute, ne modifie ni ne retire aucune valeur, aucun droit, aucun calcul** ; les deux composants de module gardent `quittiert = true` par défaut, donc **tout montage autre que la vue empruntée est bit-à-bit inchangé** (mesuré à l'écran : la cloche de la Disposition rend les trois boutons comme avant). La re-mesure du tick n'a produit **aucune écriture** (`578 GET`, `0` `POST/PATCH/PUT/DELETE`).

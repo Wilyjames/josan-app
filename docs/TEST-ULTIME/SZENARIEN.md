@@ -25101,3 +25101,72 @@ Les 28 points de montage n'ont **pas** été ouverts un par un à l'écran : la 
 
 **Sixième tick consécutif** : capture et journaux déposés à la **racine** du dépôt par l'outil (`n301-03-…png`, `n301-console.txt`, `n301-network.txt`). Déplacés à la main dans `docs/AUTOPILOT/local/`, racine revérifiée : ne restent que les fichiers de Wilfrid (`capacitor.config.json`, `package*.json`, `.claude/launch.json`, le `.docx`), **intacts**.
 
+
+
+---
+
+# RETEST `P3` l.152 — LE RECENSEMENT DE LA VUE EMPRUNTÉE, ET `n°302` : ELLE SIGNAIT DES LECTURES QUE PERSONNE N'AVAIT FAITES · **`RESERVE` (Q7) + `PASS-JOUE` (n°302)** · 20.08.2026
+
+**Verdict** : le RECENSEMENT que la ligne demandait est **livré** ; la question qu'il fallait poser est posée (**`Q7`**) ; et **un** défaut trouvé en chemin — celui qu'aucune réponse de Wilfrid ne peut rendre juste — est nommé, corrigé à la racine, déployé et re-mesuré à l'écran : **`n°302`**.
+**Chunk mesuré** : `index-CCWaamHi.js` (recensement) → **`index-DOh7t1Rx.js`** (re-mesure). **Zéro écriture de tout le tick** : `578 GET` sur `app_state`, **`0` `POST`/`PATCH`/`PUT`/`DELETE`**.
+
+## ① CE QUE LA LIGNE DEMANDAIT, ET POURQUOI ELLE NE POUVAIT PAS SE FERMER SEULE
+
+La l.152 disait : « mesurer ce que la vue empruntée peut écrire d'AUTRE …, **puis poser la question avec la liste en main** ». Elle portait déjà sa propre limite : « **JE NE TRANCHE PAS** : *le Master peut-il changer les réglages d'un salarié depuis la vue empruntée ?* est une règle de DROITS, donc à Wilfrid. » Le tick a donc **deux** livrables séparés — un **inventaire** (mesure, qui m'appartient) et une **question** (règle, qui ne m'appartient pas) — et un troisième qui n'était pas prévu : le défaut trouvé en comptant les portes.
+
+## ② LE RECENSEMENT — SIX ONGLETS, OUVERTS UN PAR UN, SANS RIEN ÉCRIRE
+
+Profil **GESCHÄFTSFÜHRUNG** → tiroir `MITARBEITER-ANSICHT ›`. Premier chiffre : **69 salariés** y sont offerts (`MaViewSwitch`, réservé `master`/`chefin`, App l. 1533). Sujet : `T4-MA-STORNO`, en-tête `T4-MA-STORNO · Josan-Bahnbetrieb`, sortie « **Zurück zur Disposition** » (le `n°297` tient), `select.ma-lang` = **`tr`**, onglet `Chat 15`, cloche `30`.
+
+**LES GARDES `viewAs` EXISTANTES — TROIS, ET ELLES NE PROTÈGENT PAS LE SALARIÉ.** Mesuré : `Profil` rend **9 sections**, et ni `🔔 BENACHRICHTIGUNGEN` ni `✱ Passwort ändern` n'y sont (App l. 9614/9617) ; la troisième est la sortie du `n°297`. En les relisant, leur motif saute aux yeux : le push est celui du **navigateur du visiteur**, et `supabase.auth.updateUser` changerait **son** mot de passe à **lui**. **La convention existante protège le VISITEUR de lui-même** — jamais l'homme regardé. C'est exactement pourquoi il ne fallait pas se contenter de « la convention existe » : elle ne dit rien du sujet.
+
+**CE QUI EST ARMÉ** (aucun `disabled` nulle part) :
+
+| onglet | ce que la vue empruntée peut écrire |
+|---|---|
+| **Plan** (17 boutons) | `✕ Ablehnen` (tri-état de **Bestätigung**) · `🚗 unterwegs` / `🟢 vor Ort` / `🏁 feierabend` (**Anwesenheit**) · `Zeiten erfassen` + `entfernen` (**Ist-Zeiten**) · `⚠ Problem auf dieser Baustelle melden` · `✋ Kann nicht — Einsatzleitung informieren` · **`📍 Meinen Standort senden`** · `🔔 Erinnerung` · PSA + `input[type=file]` |
+| **Stunden** | **rien — le seul onglet réellement en lecture** (`MaStunden({data,name})` ne reçoit aucun setter) |
+| **Chat** | 12 fils de Schicht + `Disposition` : écrire **en son nom**, modifier/**supprimer** ses messages de moins de 30 min, signer `gelesen & verstanden ✓` du Schwarzes Brett |
+| **Material** | `📷 QR-Code scannen` — sortir et rendre du matériel en son nom |
+| **Anträge** (8 entrées) | `⛽ Kraftstoff` **(argent)** · `⭐ Leistungsnachweise` · `🏖 Urlaub` · `🤒 Krankmeldung` · `💬 Gespräch` · `🔄 Schicht-Tausch` · `💶 Vorschuss` **(argent)** · `📍 Check-in` |
+| **Profil** (9 sections) | photo **et `🗑 Foto entfernen`** · Nachweis : ajout **et `×` qui en supprime un** · `Startpunkt / Adresse` (**base du calcul carburant**) · `Telefon` · la langue **par DEUX contrôles** (en-tête + section) · `Geburtstag` · `Notfallkontakt` nom + tél. · **21 boutons `verf-day`** (la disponibilité sur laquelle la Disposition planifie) · `🚗 MEIN FAHRZEUG` (Rückgabe/Protokoll, Panne, Fahrzeug anfragen) · `🏠 MEINE UNTERKUNFT` (Problem melden) |
+| **la cloche** | `30` notifications, `Bestätigen`/`Ablehnen` en ligne — qui écrivent la **vraie** Bestätigung, pas un accusé |
+| **en lecture** | `MEINE LOHNABRECHNUNGEN` — ses bulletins, téléchargeables |
+
+**DEUX FAITS QUE LE RECENSEMENT A SORTIS, ET QUI ÉCLAIRENT LA QUESTION.** ⓐ `📍 Meinen Standort senden` enverrait la position du **navigateur du visiteur** comme celle du salarié. ⓑ **L'application sait déjà nommer un acte fait pour quelqu'un** : dans le même onglet `Anträge` s'affichent « 🏖 Urlaub / Abwesenheit — *telefonisch gemeldet — **erfasst von Administrator*** » et « 🤒 Krankmeldung (AU) — *telefonisch gemeldet — erfasst von Administrator* ». La convention existe, écrite, à l'écran. La vue empruntée, elle, écrit `akteur:<le salarié>, rolle:"mitarbeiter"` (App l. 8459-8462) et `quelle:"app"` (bestaetigung/repository l. 129), là où le relais WhatsApp porte `quelle:"whatsapp"` + `entschiedenVon` (l. 363).
+
+## ③ LA QUESTION — `Q7`, ET RIEN DE PLUS
+
+Le Wortlaut **ne parle nulle part** de cette vue. Sa seule clause voisine, **l. 167**, autorise l'acte par procuration **nommément et ailleurs** : « *le einsatzplanner peut neamoins confirmer a sa place..lui ayant confirmer via whassap pas via l app* » — un profil, un acte, une origine, depuis **son** écran. Deux clauses **encadrent** sans trancher : **l. 12** « *on doit avoir un verlauf dans l application pour savoir **qui a fait quoi*** », et le texte de l'app au-dessus des champs concernés : « Startpunkt/Adresse und Telefon kannst du **selbst** pflegen ». La ligne `Q7` porte les trois branches — **(a)** la vue REGARDE et rien d'autre · **(b)** elle peut agir, mais chaque acte porte son acteur réel · **(c)** partage acte par acte. **Aucune n'est recommandée**, et le sujet est **gelé**.
+
+## ④ LE DÉFAUT QUE LA QUESTION NE COUVRE PAS — `n°302`
+
+En comptant les portes, une s'ouvrait toute seule. `MaChat` (App l. 9343-9346) : **le seul passage au segment `Disposition`** écrivait `rm:true` sur **tous** les messages du salarié. Pas un geste de lui, pas une confirmation — une **navigation**. Et `dispoUnread` (l. 8440), **son unique signal de courrier neuf**, tombait de **15** à **0**, sans retour possible : l'app n'offre nulle part un « remettre en non-lu ».
+
+**POURQUOI CELUI-LÀ SE TRANCHE ET LES AUTRES NON.** « Le Master a-t-il le droit de déposer un Vorschuss pour lui ? » a trois réponses défendables. « Il l'a lu » n'en a **qu'une** quand il n'était pas là : c'est **faux**, et aucune des branches de `Q7` ne peut le rendre vrai. Le défaut est donc nommé et corrigé **sans préjuger de rien** — aucun droit retiré, aucun acte ajouté.
+
+**LA CAUSE, FAMILLE (ii)** : `viewAs` est bien tendu à `MA` (l. 1039) et relu à **trois** endroits — les deux sections cachées de `MaProfil` et la sortie du `n°297`. **Il s'arrêtait là.** Ni `MaChat`, ni la cloche, ni le Schwarzes Brett ne le recevaient : aucun des trois ne *pouvait* savoir qui regarde.
+
+**BALAYAGE DE FAMILLE — trois portes, toutes mesurées armées** : ① `MaChat`, quittance **automatique** (la seule sans le moindre geste) ; ② `NotificationBell`, `markGelesen` à l'ouverture d'une notification **et** « Alle als gelesen markieren » (30 d'un clic) ; ③ `MaAnschlaege`, `gelesen & verstanden ✓` — une **signature**. **Une quatrième écriture automatique a été inspectée et LAISSÉE** : le message d'anniversaire (l. 8491-8497). Elle n'affirme **aucun acte du salarié** — c'est un message *de l'entreprise vers lui*, à identifiant déterministe (`bday-<id>-<année>`) : ni doublon, ni falsification. La laisser est une **décision motivée**, pas un oubli ; le banc la garde telle quelle.
+
+**LA CORRECTION** — une règle, `lib/roles.js#maAnsichtLesequittung(viewAs)`, posée juste à côté de celle du `n°297`, et lue aux trois portes. **DÉCISION + MOTIF** : la règle vit dans `roles.js` et non dans les trois composants, parce que c'est **une** phrase (« une lecture n'est vraie que de celui qui lit ») et qu'elle doit rester la même aux trois endroits ; les deux composants de module reçoivent un `quittiert` **par défaut `true`**, pour que le montage Dispo et la vraie session du salarié ne changent **d'aucune façon**.
+
+## ⑤ LE VERDICT À L'ÉCRAN — CHUNK `index-DOh7t1Rx.js`
+
+**AVANT (nouveau chunk, vue rouverte)** : `T4-MA-STORNO`, onglet **`Chat 15`**, cloche **`30`**, `ma-lang` = `tr`.
+**LE GESTE — exactement celui qui était le défaut** : onglet `Chat` → segment **`Disposition`**.
+**APRÈS** : le segment est bien `on`, **18 bulles affichées** (la GF lit tout ce qu'elle est venue lire — premier message : « 📄 LN fehlt: P-TEST17-STORNO · 20.08.26 — bitte den Leistungsnachweis in der App hochladen. Danke! »), champ de saisie présent — et le badge **reste `15`**. La cloche reste **`30`**.
+**LE DIFFÉRENTIEL A/B, MÊME BUILD, MÊME COMPOSANT** : dans la vue empruntée, le panneau de la cloche rend `🧹 Erledigte aufräumen` et `✕`, et **« Alle als gelesen markieren » est ABSENT** (6 lignes lisibles, **4 pastilles non-lu** toujours visibles) ; de retour à la Disposition (`Zurück zur Disposition`, session intacte — jeton **1922** caractères), la cloche du profil rend les **trois** boutons, « **Alle als gelesen markieren** » en tête. Le même composant, le même chunk, deux comportements — c'est le drapeau, et lui seul.
+**SANTÉ** : console `error`/`warning` **0 / 0** · **191** appels `rest/v1|storage/v1|auth/v1`, **191 × `200`**, zéro 4xx/5xx · `app_state` : **578 `GET`, `0` écriture**.
+
+## ⑥ CE QUI N'A PAS PU ÊTRE JOUÉ — UNE RÉSERVE BORNÉE
+
+La porte ③ (`gelesen & verstanden ✓`) **ne se rend pas** pour `T4-MA-STORNO` : `MaAnschlaege` retourne `null` quand aucune annonce ne le vise (`an.liste.length === 0`), et c'est le cas — `.ma-anschlaege` **absent du DOM**, mesuré après correctif. Elle est prouvée **sur la source et au banc**, pas à l'écran. Le Schwarzes Brett **de la Disposition** n'a **pas** été ouvert pour en fabriquer une : l'ouvrir aurait écrit un **vrai accusé de lecture au nom de la Geschäftsführung** — c'est-à-dire le défaut voisin, commis pour prouver son cousin.
+
+## ⑦ CE QUI N'A PAS ÉTÉ JOUÉ AVANT CORRECTIF, ET POURQUOI C'EST VOULU
+
+Le geste du défaut **n'a pas** été joué sur l'ancien chunk : le jouer **aurait été** le défaut — 15 messages détruits chez un homme réel, sans retour. Le mécanisme est prouvé au banc (**13 rouges sur 16 avant**, `local/BANC-n302-ROUGE-AVANT.log`), la porte est prouvée **armée** à l'écran (badge `15`, segment cliquable), et la preuve d'écran est la **re-mesure d'après** : même geste, même homme, badge inchangé. Une preuve asymétrique **dite**, plutôt qu'une preuve symétrique payée par la victime.
+
+## ⑧ VALIDATION
+
+lint **propre** · `vitest` complet **558 fichiers / 8564 tests verts** (était 557 / 8548) · build **`✓ 3.83s`**, chunk `DOh7t1Rx` · banc `n302` **13 rouges / 16 AVANT** puis **16 / 16 APRÈS** · déploiement `7682485f-e3c2-49f3-996f-9c1572d11c69`.

@@ -4079,3 +4079,14 @@ pictogramme inchangé.
 **AFTER** — `index-CCWaamHi.js`. Mêmes écrans, mêmes libellés, mêmes compteurs : `Datencenter` rend toujours `Alle (6)`, `Leistungsnachweise (3)`, `Tankbelege (1)`, `Kraftstoff-Anfragen (1)`, `● Nur unerledigte (5)` ; la modale ouverte y rend « **Tankbeleg 7,00 €** · ⛽ Tankbelege · 18.08.26 ».
 **EXPECTED_CHANGES** — la **géométrie** des voiles `position:fixed` et l'ordre d'empilement vis-à-vis de l'en-tête. Rien d'autre.
 **UNEXPECTED_CHANGES** — **aucun.** Réseau du tick : **996 appels `rest/v1|storage/v1|auth/v1`, 996 × `[200]`**, et **0 `POST` / `PATCH` / `PUT` / `DELETE`** (`local/n301-network.txt`). Console : **0 `error`, 0 `warning`**. Aucune clé KV n'a changé de version parce qu'aucune écriture n'a eu lieu.
+
+
+## 20.08 · `n°302` — LE GESTE QUI DÉTRUISAIT, REJOUÉ SANS RIEN DÉTRUIRE
+
+**BEFORE** (chunk **`index-DOh7t1Rx.js`**, vue empruntée `T4-MA-STORNO` sous `GESCHÄFTSFÜHRUNG`) : onglet **`Chat 15`**, cloche **`30`**, `select.ma-lang` = `tr`.
+**ACTION** : onglet `Chat` → segment **`Disposition`** — *exactement* le geste qui, sur le chunk précédent, écrivait `rm:true` sur les 15 messages.
+**AFTER** : segment `on`, **18 bulles rendues**, champ de saisie présent, **badge `Chat 15`**, cloche **`30`**.
+**EXPECTED_CHANGES** : aucun. La vue empruntée doit tout MONTRER et ne rien SIGNER.
+**UNEXPECTED_CHANGES** — **aucun.** `app_state` : **578 `GET`, 0 `POST`/`PATCH`/`PUT`/`DELETE`**. Réseau : **191 appels `rest/v1|storage/v1|auth/v1`, 191 × `200`**. Console : **0 `error`, 0 `warning`**. Aucune clé KV n'a changé de version — aucune écriture n'a eu lieu, ni pendant le recensement (six onglets, chunk `CCWaamHi`) ni pendant la re-mesure.
+
+**CONTRE-ÉPREUVE, MÊME BUILD** : retour à la Disposition (`Zurück zur Disposition` — session intacte, jeton **1922** caractères), cloche du profil ouverte : « **Alle als gelesen markieren** » **présent**, comme avant le tick. Le voisin qui passait passe encore.
