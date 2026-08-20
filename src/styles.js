@@ -998,8 +998,31 @@ html{scroll-behavior:smooth}
 .toast{background:rgba(19,26,38,.92);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.08);border-radius:14px;box-shadow:0 12px 34px rgba(10,16,26,.35);animation:toastIn .3s cubic-bezier(.2,.9,.3,1.2)}
 @keyframes toastIn{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
 /* — Inhalt: sanftes Einblenden je Ansicht — */
-.content>*{animation:fadeUp .30s ease both}
-@keyframes fadeUp{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+/* n°301 — FAMILLE (iii), LE DÉCLENCHEUR QUE PLUS RIEN NE PEUT ATTEINDRE.
+   Cette règle portait « animation:fadeUp .30s ease both ». Le mot « both »
+   fige l'état FINAL de l'animation POUR TOUJOURS ; cet état contenait un
+   transform, que Chromium calcule en matrix(1,0,0,1,0,0) — l'identité,
+   mais qui n'est PAS « none ». Un transform non nul fait de CHAQUE vue de
+   premier niveau un BLOC CONTENEUR pour ses descendants position:fixed
+   ET un contexte d'empilement. Conséquence : toute modale de l'app
+   (.modal-bg, .datei-vorschau-bg, .k2-modal, .cbar…) n'était plus ancrée
+   au viewport mais à la boîte de sa vue, et son z-index était enfermé
+   sous celui de l'en-tête. Le bouton de fermeture devenait inatteignable :
+   le onClick était juste, il était lu, il n'était plus jamais appelé.
+   MESURE DU 20.08 (chunk index-CFQtxrWI.js, Material-Verfolgung, Scannen) :
+   .modal-bg (inset:0) rendait 262,-309 · 1142x840 au lieu de
+   0,0 · 1440x420, et son croix tombait à y = -40 — hors écran,
+   document.elementFromPoint rendait null.
+   L'animation ne porte donc plus AUCUN transform : seule l'opacité varie.
+   « backwards » suffit et remplace « both » — l'état final EST l'état
+   naturel, il n'y a rien à figer après coup. L'opacité ne crée pas de bloc
+   conteneur, et le contexte d'empilement qu'elle ouvre disparaît avec
+   l'animation.
+   NE JAMAIS remettre ici transform / translate / scale / rotate /
+   perspective / filter / backdrop-filter / will-change / contain : le banc
+   n°301 échoue si l'un d'eux revient. */
+.content>*{animation:fadeIn .30s ease backwards}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
 /* — Dark-Mode-Anpassungen V15 — */
 [data-theme=dark] .app-bg{background:linear-gradient(180deg,#10141B,#141922)}
 [data-theme=dark] .sec{border-color:#28323F}

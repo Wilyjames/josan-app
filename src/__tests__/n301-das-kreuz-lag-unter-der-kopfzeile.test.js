@@ -1,0 +1,332 @@
+// ============================================================
+//  n°301 — LE « × » ÉTAIT SOUS L'EN-TÊTE, ET LA MODALE HORS DE L'ÉCRAN.
+//
+//  FAMILLE (iii) — LE DÉCLENCHEUR MANQUANT, DANS SA FORME LA PLUS PURE :
+//  le `onClick` de fermeture est juste, il est lu, il est monté — et plus
+//  rien ne peut l'atteindre.
+//
+//  LA RÈGLE FAUTIVE (`src/styles.js`) :
+//      .content>*{animation:fadeUp .30s ease both}
+//      @keyframes fadeUp{from{opacity:0;transform:translateY(7px)}
+//                        to{opacity:1;transform:none}}
+//  `animation-fill-mode: both` fige l'état FINAL pour toujours. Cet état
+//  porte un `transform` — que Chromium calcule en `matrix(1,0,0,1,0,0)` :
+//  l'identité, mais qui n'est PAS `none`. Or un transform non nul fait de
+//  l'élément un BLOC CONTENEUR pour ses descendants `position:fixed` ET un
+//  contexte d'empilement. Chaque vue de premier niveau devenait donc la
+//  « fenêtre » de ses propres modales.
+//
+//  MESURE EN PRODUCTION LE 20.08 (chunk `index-CFQtxrWI.js`,
+//  Material-Verfolgung ▸ Material-QR ▸ 📷 Scannen) :
+//    · `.content > .ln-mgmt.mat-verf` → `transform: matrix(1, 0, 0, 1, 0, 0)`,
+//      `animation-name: fadeUp`, `animation-fill-mode: both` ;
+//    · `.modal-bg` (`position:fixed; inset:0`) → `262, 91 · 1142×1137`
+//      au lieu de `0, 0 · 1440×900` — la boîte de la VUE, pas l'écran ;
+//    · en 1440×420 : `.modal-bg` → `262, −309 · 1142×840`, le `×` à
+//      `y = −40`, et `document.elementFromPoint(1007.7, −27)` → **null**.
+//      Le bouton n'est pas « difficile à cliquer » : il est HORS DE L'ÉCRAN.
+//  La conséquence VISIBLE dépend de la géométrie (le 20.08 au matin, avec
+//  une vue haute de 197 px, le `×` tombait à `y = 52`, sous un en-tête de
+//  69 px) — le MÉCANISME, lui, ne dépend de rien : il est vrai pour toute
+//  vue et toute modale.
+//
+//  DEUX ÉTAGES.
+//
+//  UNIT  — la feuille de style RÉELLE (`export const css`, celle que l'app
+//          sert, interpolations résolues) : la règle `.content>*` ne doit
+//          plus créer de bloc conteneur, ni maintenant, ni figé après coup.
+//  KETTE — les vrais modules voisins, dans les DEUX sens :
+//          ① feuille → écran : le sélecteur `.content>*` atteint bien les
+//            conteneurs que les vues RÉELLES rendent (`MaterialVerfolgung`
+//            rend `ln-mgmt mat-verf`, monté en enfant DIRECT de `.content`
+//            par `App.jsx`) ;
+//          ② écran → feuille : les vraies modales (`MaterialScan`,
+//            `DateiVorschau`) posent leur voile en `position:fixed` DANS
+//            cette vue — aucun `createPortal` nulle part dans `src/` — donc
+//            leur ancrage dépend entièrement de la règle de ①.
+//  GARDE — LE BALAYAGE DE FAMILLE, qui est l'objet même de la ligne de
+//          file : le motif « animation qui FIGE un transform » est recensé
+//          dans TOUTE la feuille, et comparé à une liste explicite dont
+//          chaque membre a été vérifié SANS descendant `position:fixed`.
+//          Une occurrence neuve fait échouer le banc et force le recensement
+//          — « compter les portes avant d'écrire la règle ».
+//
+//  D'OÙ VIENNENT LES VALEURS ATTENDUES — pas du code mesuré : la liste des
+//  propriétés qui créent un bloc conteneur pour `position:fixed` est celle
+//  de la spécification CSS (CSS Transforms 1 §3, CSS Containment, Filter
+//  Effects), et la géométrie citée est celle RELEVÉE à l'écran le 20.08.
+//
+//  CE QUE CE BANC NE DIT PAS, ET QUI EST CONSIGNÉ AILLEURS : `MaterialScan`
+//  n'a pas de fermeture par `Escape` (contrairement à `DateiVorschau`,
+//  `Bestaetigen`, `GlobalSearch`, `MaSearch`). Ce n'est pas le défaut n°301
+//  et aucune clause du Wortlaut ne l'exige — c'est une observation, portée
+//  au registre, pas une règle que ce banc s'autoriserait à inventer.
+// ============================================================
+import { describe, it, expect } from "vitest";
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
+// La feuille RÉELLE, telle que l'app la sert — pas le texte du fichier.
+import { css } from "../styles.js";
+
+// Vitest tourne depuis la racine du dépôt — même convention que le n°299.
+const RACINE = "src";
+
+// ---------------------------------------------------------------
+//  Un mini-lecteur de CSS : on ne cherche pas une chaîne, on lit des
+//  RÈGLES. Une regexp sur le texte brut se ferait berner par un
+//  commentaire, une media-query ou un simple espace.
+// ---------------------------------------------------------------
+function lireRegles(texte) {
+  const src = texte.replace(/\/\*[\s\S]*?\*\//g, "");
+  const regles = [];
+  const keyframes = {};
+  const pile = [];
+  let i = 0, debut = 0;
+  while (i < src.length) {
+    const c = src[i];
+    if (c === "{") {
+      const tete = src.slice(debut, i).trim();
+      let prof = 1, j = i + 1;
+      while (j < src.length && prof > 0) {
+        if (src[j] === "{") prof++;
+        else if (src[j] === "}") prof--;
+        j++;
+      }
+      if (/^@keyframes/i.test(tete)) {
+        keyframes[tete.replace(/^@keyframes\s+/i, "").trim()] = src.slice(i + 1, j - 1);
+        i = j; debut = i; continue;
+      }
+      if (tete.startsWith("@")) {
+        // @media / @supports : on descend dedans en gardant le contexte
+        pile.push(tete);
+        i++; debut = i; continue;
+      }
+      regles.push({ selecteur: tete, contexte: pile.join(" "), decls: src.slice(i + 1, j - 1) });
+      i = j; debut = i; continue;
+    }
+    if (c === "}") { pile.pop(); i++; debut = i; continue; }
+    i++;
+  }
+  return { regles, keyframes };
+}
+
+const { regles, keyframes } = lireRegles(css);
+
+// Sélecteurs normalisés (« .content > * » et « .content>* » sont le même).
+const norme = (s) => s.replace(/\s*([>+~,])\s*/g, "$1").trim();
+
+const reglesDe = (sel) =>
+  regles.filter((r) => norme(r.selecteur).split(",").includes(norme(sel)));
+
+const decl = (decls, prop) => {
+  const m = decls.match(new RegExp("(?:^|;)\\s*" + prop + "\\s*:([^;]*)", "i"));
+  return m ? m[1].trim() : null;
+};
+
+// La liste vient de la SPÉCIFICATION, pas du code mesuré : ces propriétés
+// font de l'élément le bloc conteneur de ses descendants `position:fixed`.
+const PROPS_BLOC_CONTENEUR = [
+  "transform", "translate", "rotate", "scale", "perspective",
+  "filter", "backdrop-filter", "-webkit-backdrop-filter",
+];
+const cree_bloc = (decls) => {
+  const trouve = [];
+  for (const p of PROPS_BLOC_CONTENEUR) {
+    const v = decl(decls, p);
+    if (v && v !== "none") trouve.push(p + ":" + v);
+  }
+  const wc = decl(decls, "will-change");
+  if (wc && /transform|perspective|filter/i.test(wc)) trouve.push("will-change:" + wc);
+  const ct = decl(decls, "contain");
+  if (ct && /layout|paint|strict|content/i.test(ct)) trouve.push("contain:" + ct);
+  return trouve;
+};
+
+// « fige » = l'état final de l'animation persiste (forwards ou both).
+const figeApresCoup = (valeurAnimation) =>
+  /(^|\s)(forwards|both)(\s|$)/i.test(valeurAnimation || "");
+
+const nomsAnimation = (valeurAnimation) =>
+  (valeurAnimation || "")
+    .split(",")
+    .map((part) => part.trim().split(/\s+/).find((mot) => Object.hasOwn(keyframes, mot)))
+    .filter(Boolean);
+
+const keyframesPortentUnTransform = (nom) => {
+  const corps = keyframes[nom];
+  if (!corps) return [];
+  return PROPS_BLOC_CONTENEUR.filter((p) => {
+    const re = new RegExp("(?:^|[;{\\s])" + p + "\\s*:\\s*([^;}]*)", "gi");
+    let m, dur = false;
+    while ((m = re.exec(corps))) if (m[1].trim() !== "none") dur = true;
+    return dur;
+  });
+};
+
+// ---------------------------------------------------------------
+//  UNIT — la vue ne doit plus être la fenêtre de ses propres modales
+// ---------------------------------------------------------------
+describe("n°301 · UNIT — `.content>*` n'est plus un bloc conteneur", () => {
+  const cibles = reglesDe(".content>*");
+
+  it("① la règle existe toujours : on corrige le mécanisme, on ne le supprime pas", () => {
+    expect(cibles.length).toBeGreaterThan(0);
+    // et elle anime toujours quelque chose : l'apparition douce est conservée
+    expect(cibles.some((r) => decl(r.decls, "animation"))).toBe(true);
+  });
+
+  it("② aucune de ses déclarations ne crée de bloc conteneur", () => {
+    for (const r of cibles) {
+      expect({ ou: r.contexte + " " + r.selecteur, fautes: cree_bloc(r.decls) })
+        .toEqual({ ou: r.contexte + " " + r.selecteur, fautes: [] });
+    }
+  });
+
+  it("③ son animation ne FIGE aucun transform — c'était le cœur du défaut", () => {
+    for (const r of cibles) {
+      const a = decl(r.decls, "animation");
+      if (!a) continue;
+      for (const nom of nomsAnimation(a)) {
+        const dur = keyframesPortentUnTransform(nom);
+        // Une seule des deux conditions suffit à casser la chaîne :
+        // soit les keyframes ne portent aucun transform, soit l'animation
+        // ne fige pas son état final. Ici on exige la PREMIÈRE, la seule
+        // qui tienne aussi PENDANT les 300 ms d'exécution.
+        expect({ animation: nom, transformsFiges: dur }).toEqual({ animation: nom, transformsFiges: [] });
+        if (dur.length) expect(figeApresCoup(a)).toBe(false);
+      }
+    }
+  });
+
+  it("④ les keyframes qu'elle nomme existent vraiment dans la feuille servie", () => {
+    for (const r of cibles) {
+      const a = decl(r.decls, "animation");
+      if (!a) continue;
+      expect(nomsAnimation(a).length).toBeGreaterThan(0);
+    }
+  });
+});
+
+// ---------------------------------------------------------------
+//  KETTE — les vrais modules voisins, dans les deux sens
+// ---------------------------------------------------------------
+const lire = (rel) => readFileSync(join(RACINE, rel), "utf8");
+
+describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => {
+  it("① feuille → écran : `.content>*` atteint le conteneur que la vue RÉELLE rend", () => {
+    const app = lire("legacy/App.jsx");
+    const verf = lire("modules/material/components/MaterialVerfolgung.jsx");
+    // la vue rend bien ce conteneur — c'est celui mesuré à l'écran le 20.08
+    expect(verf).toContain('className="ln-mgmt mat-verf"');
+    // et App.jsx la monte en enfant DIRECT de `.content` : le `>` du
+    // sélecteur porte donc jusqu'à elle.
+    const i = app.indexOf('<div className="content">');
+    expect(i).toBeGreaterThan(0);
+    const bloc = app.slice(i, i + 6000);
+    expect(bloc).toContain("<MatVerfolgungStandalone");
+    // aucun élément intermédiaire : le montage est `{view===... && <Vue/>}`
+    expect(bloc).toMatch(/\{\s*view\s*===\s*"matverfolgung"\s*&&\s*<MatVerfolgungStandalone/);
+  });
+
+  it("② écran → feuille : les vraies modales sont `position:fixed` DANS la vue", () => {
+    const scan = lire("modules/material/components/MaterialScan.jsx");
+    const vorschau = lire("components/DateiVorschau.jsx");
+    expect(scan).toContain('className="modal-bg"');
+    expect(vorschau).toContain('className="datei-vorschau-bg"');
+    // …et la feuille servie les pose bien en `fixed; inset:0`
+    for (const sel of [".modal-bg", ".datei-vorschau-bg"]) {
+      const rs = reglesDe(sel);
+      expect(rs.length).toBeGreaterThan(0);
+      expect(rs.some((r) => decl(r.decls, "position") === "fixed")).toBe(true);
+      expect(rs.some((r) => (decl(r.decls, "inset") || "").startsWith("0"))).toBe(true);
+    }
+  });
+
+  it("③ le déclencheur de fermeture existe — c'est bien l'ACCÈS qui manquait", () => {
+    const scan = lire("modules/material/components/MaterialScan.jsx");
+    const vorschau = lire("components/DateiVorschau.jsx");
+    // un vrai <button>, une vraie main sur onClose : le n°301 n'est pas un
+    // handler absent, c'est un handler devenu inatteignable.
+    expect(scan).toMatch(/<button className="m-x"[\s\S]{0,120}onClick=\{\(\) => \{ stopKamera\(\); onClose\(\); \}\}/);
+    expect(vorschau).toMatch(/<button className="m-x"[\s\S]{0,120}onClick=\{onClose\}/);
+  });
+
+  it("④ aucun portail nulle part : le voile RESTE descendant de la vue", () => {
+    const fautifs = [];
+    (function marche(dir) {
+      for (const nom of readdirSync(dir)) {
+        const p = join(dir, nom);
+        if (statSync(p).isDirectory()) { if (nom !== "__tests__") marche(p); continue; }
+        if (!/\.(js|jsx)$/.test(nom)) continue;
+        if (readFileSync(p, "utf8").includes("createPortal")) fautifs.push(p.slice(RACINE.length + 1));
+      }
+    })(RACINE);
+    // Si un jour un portail apparaît, ce banc doit être relu : l'ancrage
+    // ne dépendrait plus de la vue, et l'assertion ① perdrait son sens.
+    expect(fautifs).toEqual([]);
+  });
+});
+
+// ---------------------------------------------------------------
+//  GARDE — le balayage de famille : compter les portes
+// ---------------------------------------------------------------
+describe("n°301 · GARDE — le motif « animation qui fige un transform »", () => {
+  // Recensé sur TOUTE la feuille par ce banc même, puis chaque occurrence
+  // ouverte dans `App.jsx` — c'est le « compter les portes » de la ligne
+  // de file, et il a corrigé au passage une supposition : `.wtoast` FIGE
+  // bien un transform (`wtOut{to{…transform:translate(-50%,-14px)}}`,
+  // l. 143), ce que la lecture rapide avait manqué.
+  //   · `.pw-panel` / `.pw-tile` (App.jsx l. 1221-1237) — ne contiennent
+  //     QUE des boutons ; et `.pw-panel` crée de toute façon un bloc
+  //     conteneur par son `backdrop-filter`, qui est son dessin même
+  //     (verre dépoli) et ne peut pas être retiré ;
+  //   · `.wtoast` (App.jsx l. 349-352) — un `<div>` et deux `<span>` ; il
+  //     est lui-même `position:fixed`, et son `transform:translateX(-50%)`
+  //     est son CENTRAGE : le retirer déplacerait le toast.
+  // Aucun des trois n'a de descendant `position:fixed` : leur bloc
+  // conteneur n'a rien à contenir. L'assertion ③ le re-mesure.
+  const TOLERES = [".pw-panel", ".pw-tile", ".wtoast"];
+
+  it("① la feuille ne contient pas d'occurrence NEUVE du motif", () => {
+    const trouves = [];
+    for (const r of regles) {
+      const a = decl(r.decls, "animation");
+      if (!a || !figeApresCoup(a)) continue;
+      const dur = nomsAnimation(a).flatMap((n) => keyframesPortentUnTransform(n));
+      if (dur.length) trouves.push(norme(r.selecteur));
+    }
+    // Toute entrée NEUVE fait échouer ici : elle devra être ouverte et
+    // instruite (a-t-elle un descendant `position:fixed` ?) avant d'être
+    // ajoutée à `TOLERES` — jamais l'inverse.
+    expect([...new Set(trouves)].sort()).toEqual([...TOLERES].sort());
+  });
+
+  it("② `.content>*` n'est plus dans la liste — c'est le défaut n°301 lui-même", () => {
+    const cibles = reglesDe(".content>*");
+    for (const r of cibles) {
+      const a = decl(r.decls, "animation") || "";
+      const dur = nomsAnimation(a).flatMap((n) => keyframesPortentUnTransform(n));
+      expect(dur).toEqual([]);
+    }
+  });
+
+  it("③ les conteneurs tolérés n'ont toujours aucun descendant `position:fixed`", () => {
+    const app = lire("legacy/App.jsx");
+    // Les classes de voile de l'app, telles qu'elles existent dans la feuille.
+    const VOILES = ["modal-bg", "datei-vorschau-bg", "k2-modal", "side-ov", "drp-ov", "nbell-ov", "toasts", "cbar"];
+    const sousArbres = {
+      // `.pw-panel` / `.pw-tile` vivent tous deux dans `pw-root`
+      "pw-root": [app.indexOf('className="pw-root"'), app.indexOf("function DemoRolePicker")],
+      // `.wtoast` : le corps du composant qui le rend
+      wtoast: [app.indexOf('className="wtoast"'), app.indexOf('className="wtoast"') + 400],
+    };
+    for (const [nom, [d, f]] of Object.entries(sousArbres)) {
+      expect({ nom, trouve: d > 0 }).toEqual({ nom, trouve: true });
+      const sous = app.slice(d, f);
+      for (const voile of VOILES) {
+        expect({ nom, voile, dedans: sous.includes('className="' + voile) })
+          .toEqual({ nom, voile, dedans: false });
+      }
+    }
+  });
+});
