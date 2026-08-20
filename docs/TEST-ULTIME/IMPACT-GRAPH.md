@@ -2112,3 +2112,76 @@ d'étiquette :
 **ARÊTE MANQUANTE, NOMMÉE** : `lib/globalSuche.js` **n'a pas** d'arête vers
 cette autorité — il n'indexe que `#matArtikelCode`. C'est le défaut ouvert en
 ligne `P2` l.154, pas un oubli de ce graphe.
+
+
+---
+
+## `n°300` — L'ARÊTE MANQUANTE DE LA LIGNE PRÉCÉDENTE EST POSÉE
+
+Le tick du `n°299` avait **nommé** son trou : *« `lib/globalSuche.js` n'a pas
+d'arête vers cette autorité — il n'indexe que `#matArtikelCode`. »* Ce tick la
+pose, et découvre qu'il en manquait **quatre**, pas une.
+
+### NŒUD NEUF
+
+* **`material/logic.js#scanTreffer`** — autorité de **LECTURE** d'un code
+  (deep-link `?mat=…&unit=…`, id complet, code court, code d'unité
+  `M-XXXXXX-007`). Rend **tous** les candidats et le numéro d'unité, **sans
+  trancher**.
+
+### ARÊTES NEUVES
+
+```
+#matEinheitCode (ÉCRITURE, n°299)  ──imprime──▶  étiquette physique
+                                                      │ l'homme LIT et RETAPE
+                                                      ▼
+                                            #scanTreffer (LECTURE, n°300)
+                                                      │
+                        ┌─────────────────────────────┼──────────────────────────────┐
+                        ▼                             ▼                              ▼
+              #scanArtikel (LE JUGE)        globalSuche#sucheAlles         MaterialVerfolgung
+              → MaterialScan.jsx            → GlobalSearch.jsx             (filtre « Artikel /
+                (tranche : 1 seul,          MaSearch.jsx                    Code suchen … »)
+                 sinon refus nommé)         (listent : montrer les
+                                             deux, c'est les nommer)
+                                                      │ ziel.einheitNr
+                                                      ▼
+                                        App.jsx l.1591 (Dispo) · l.8619 (MA)
+                                              setMatDeepUnit(einheitNr)
+                                                      ▼
+                                        MaterialVerfolgung#openEinheit l.227
+                                              setAktivEinheit → « Einheit 2 »
+```
+
+### CE QUE LE GRAPHE A RÉVÉLÉ, ET QUE LA LIGNE DE FILE N'AVAIT PAS VU
+
+* **Une troisième surface sourde** : la ligne citait `globalSuche` et
+  `MaSearch` ; le motif (*« une recherche qui compare une saisie à
+  `matArtikelCode` »*) rend aussi **`MaterialVerfolgung`** — **l'écran qui
+  imprime l'étiquette** ne trouvait pas son propre code.
+* **Une arête COUPÉE en aval, famille (iii)** : `ziel → setMatDeepUnit` était
+  câblée en dur à `null` aux **deux** portes de navigation, alors que le
+  consommateur (`openEinheit`) existe et lit ce drapeau depuis le `n°287`.
+  Le chemin était **complet des deux côtés du trou** et vide au milieu.
+
+### ARÊTES SUPPRIMÉES
+
+* `globalSuche#sucheAlles → #matArtikelCode` **en tant que source du texte
+  affiché** : la ligne de résultat lit désormais `#matEinheitCode`, l'autorité
+  d'écriture. (`#matArtikelCode` reste dans la botte de foin des
+  sous-chaînes — c'est une autre fonction, celle de *chercher*, pas de
+  *nommer*.) Idem `MaSearch.jsx`.
+* `#scanArtikel → #matTrefferListe` **en direct** : le juge passe maintenant
+  par `#scanTreffer`. Une seule main porte les instructions de lecture.
+
+### CE QUI DEVIENT `STALE` PAR CE GRAPHE
+
+* **`n°287`** → **`STALE`** : son nœud (`#scanArtikel`) a changé de corps et sa
+  preuve est une preuve d'**écran**. Retest `P2` l.155 ouvert.
+* **`n°299`** → **`VALID`** : son nœud (`#matEinheitCode`) n'est pas touché ; il
+  a même **gagné** un lecteur, et son texte a été **relu à l'écran** ce tick.
+* **`n°281` / `szenario.17`** → **`VALID`**, et la raison est dans le code, pas
+  dans le confort : `GlobalSearch` passe le texte **brut**, mais la première
+  instruction de `sucheAlles` est `norm(q).trim()` — **idempotente** —, donc
+  `query` est identique au caractère près et **aucune** branche non-matériel
+  ne voit une valeur différente.

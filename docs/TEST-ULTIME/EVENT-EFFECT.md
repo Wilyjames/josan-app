@@ -835,3 +835,36 @@ instant** (les migrations, par la porte `migration-supabase.ps1`, à chaque
 tick, avant la production). **Le Wortlaut était le seul fichier écrit par un
 auteur que la suite ne suit pas — et c'est le seul que le worker n'a pas le
 droit d'écrire.** C'est ce croisement qui faisait le trou.
+
+
+---
+
+## `n°300` — LE GESTE « JE TAPE LE CODE QUE JE LIS SUR L'OBJET »
+
+```
+geste écran            → commande/handler        → écrit ? → déclencheur       → consommateur        → écran aval
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+taper « M-DAFD86-002 » → GlobalSearch onChange   → NON     → useMemo(q)        → sucheAlles          → ligne « M-DAFD86-002 »
+dans la loupe            (lecture pure)                      + scanTreffer
+
+cliquer la ligne       → GlobalSearch#waehle     → NON     → onNavigate(v,z)   → App.jsx l.1591      → setMatDeepId
+                                                                                 z.einheitNr         + setMatDeepUnit(2)
+                                                           → prop openEinheit  → MaterialVerfolgung  → fiche
+                                                                                 l.227               « Einheit 2 »
+```
+
+**LE DÉCLENCHEUR QUI MANQUAIT — FAMILLE (iii), ET IL ÉTAIT DÉJÀ CONSTRUIT DES
+DEUX CÔTÉS.** `openEinheit` existe depuis le `n°287` ; `setMatDeepUnit` existe
+et est lu ; le deep-link `?mat=…&unit=…` l'alimente correctement. Mais les
+**deux** portes de navigation issues d'une recherche écrivaient
+`setMatDeepUnit(null)` **en dur** — le pont était bâti, la travée du milieu
+manquait. C'est la forme la plus coûteuse à trouver : rien n'est faux, rien
+n'échoue, et la valeur juste n'arrive jamais.
+
+**CE QUI L'A RÉVÉLÉ** : non pas la lecture des fichiers de la ligne de file,
+mais la question « *qui lit `matId` à l'arrivée ?* » — et la réponse portait
+`setMatDeepUnit(null)` sur la même ligne.
+
+**AUCUNE ÉCRITURE** dans toute cette chaîne : les deux gestes sont des
+lectures. Confirmé au réseau — **307** requêtes `/rest/v1/`, **toutes des
+`GET`**.

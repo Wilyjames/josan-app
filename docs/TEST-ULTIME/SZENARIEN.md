@@ -24312,3 +24312,164 @@ suite des appels a répondu.
 aucun compte réactivé ; `ANZAHL EINZEL-QR` remis à **vide**. Les fichiers de
 Wilfrid (`.claude/launch.json` — l'app *finanzportal* —, `package*.json`,
 `capacitor.config.json`, le `.docx`) sont **intacts et non commités**.
+
+---
+
+## RETEST `P2` l.154 — « la recherche globale REFUSE le code que l'application vient d'imprimer » — **CLOSED · PASS-JOUÉ** (20.08)
+
+**DÉFAUT `n°300`** · famille **(ii)**, *une valeur que personne ne lit* ·
+invariants **SINGLE_SOURCE** (l'autorité de lecture d'un code) et **IDENTITY**
+(l'objet que l'homme tient dans la main garde le même nom d'un écran à
+l'autre) · commit **`8bdb8cb8`** · build **`index-CFQtxrWI.js`**, Version
+`aa9b3cda-9509-4899-9ad9-85052e5623d8`.
+
+### ① LE ROUGE, RE-MESURÉ À L'ÉCRAN AVANT DE TOUCHER UNE LIGNE
+
+Différentiel à deux états dans « 🔎 Suche in der ganzen App », relu à
+`input.value` **et** au texte du modal, sur le chunk **`index-D2VB697X.js`**
+alors en production :
+
+| état | tapé | rendu |
+|---|---|---|
+| **A** | `M-DAFD86` | **1** ligne — `📦 · P-TEST40-Kegel · Material · M-DAFD86 · 4 im Lager · T12-C · →` |
+| **B** | `M-DAFD86-002` | **0** ligne — « **Nichts gefunden.** » |
+
+Or `M-DAFD86-002` est le texte que l'application a **imprimé elle-même**
+sous le QR (`matEinheitCode`, `n°299`), que le champ de scan **accepte**
+(`n°287`), et que le salarié lit sur sa propre fiche. Capture :
+`local/n300-01-rouge-avant-nichts-gefunden.png`.
+
+### ② CE N'ÉTAIT PAS UN CHAMP OUBLIÉ DANS LA BOTTE DE FOIN — ET ÇA CHANGE LA CORRECTION
+
+Le moteur est en **sous-chaîne stricte** (`hay.includes(query)`) : `m-dafd86`
+ne contiendra **jamais** `m-dafd86-002`, quoi qu'on ajoute au `hay`. Ajouter
+le code d'unité à la meule aurait d'ailleurs demandé de l'**écrire** — donc
+une **quatrième main** sur la règle d'étiquette, exactement la dette que le
+`n°299` venait de payer, et que son garde ⑪ refuse.
+
+La question n'est pas un champ, c'est une **RÉSOLUTION** ; et la résolution
+a déjà une autorité : le **lecteur**. `scanArtikel` est donc **scindé** —
+`scanTreffer` rend la matière brute (**tous** les candidats + le numéro
+d'unité lu), `scanArtikel` n'est plus que le **juge** qui la lit.
+
+Les deux métiers ont besoin de la même lecture **différemment** :
+le lecteur **TRANCHE** (un seul article, sinon il refuse en les nommant,
+`n°287`) ; la loupe **LISTE** — montrer les deux candidats, *c'est déjà les
+nommer*, et c'est l'homme qui choisit. **Prouvé à l'écran** : `M-MAGNET-003`
+rend **DEUX** lignes, `FA Magnet` et `Gleismagnet bis 1000 Hz`, toutes deux
+portant `M-MAGNET-003` (`local/n300-04-ambigu-les-deux-nommes.png`). Un
+`scanArtikelId` aurait rendu `null` et recréé le refus muet **dans le coin
+ambigu** du défaut qu'on répare.
+
+### ③ BALAYAGE DE FAMILLE — SUR LE MOTIF, PAS SUR LA LISTE DE LA LIGNE
+
+La ligne de file nommait **deux** fichiers. Le motif — *« une recherche qui
+compare une saisie à `matArtikelCode` »* — en rend **TROIS**, et la troisième
+est l'écran qui **IMPRIME** l'étiquette :
+
+| surface | qui la tape | l. |
+|---|---|---|
+| `lib/globalSuche.js` | Dispo / GF, loupe globale | 81 · 85 |
+| `components/MaSearch.jsx` | **le salarié**, qui lit le code sur sa propre fiche (`n°299`) | 62 · 64 |
+| `MaterialVerfolgung.jsx` | **l'écran qui vient d'imprimer**, champ « Artikel / Code suchen … » | 240-241 |
+
+C'est la leçon n°2 du `n°299`, rejouée à l'identique : *une ligne de file
+nomme les fichiers qu'elle a **vus***.
+
+### ④ LE MAILLON QUI MANQUAIT JUSQU'À L'ÉCRAN — FAMILLE (iii) ÉVITÉE DE JUSTESSE
+
+Rendre l'article sans un mot sur l'unité serait un **demi-refus muet** ; le
+dire dans la ligne mais le **jeter en chemin** serait pire — un mot décoratif.
+Or les **deux** portes de navigation faisaient exactement cela :
+`setMatDeepId(z.matId); setMatDeepUnit(null)` (`App.jsx` l. 1591 Dispo et
+l. 8619 Mitarbeiter), alors que le consommateur existe et lit ce drapeau :
+`openEinheit` → `setAktivEinheit(openEinheit)` (`MaterialVerfolgung` l. 227).
+Le `ziel` transporte désormais `einheitNr`, et **seulement quand une unité a
+été tapée** — sans unité, l'objet est **identique** à celui d'avant.
+
+### ⑤ LE VERT, SUR LE CHUNK NEUF — `index-CFQtxrWI.js` RELU AU `script[src]` ET DANS `performance.getEntriesByType`
+
+| ce qui est joué | ce que l'écran rend |
+|---|---|
+| `M-DAFD86-002` (le cas exact) | **1** ligne — `📦 · P-TEST40-Kegel · Material · `**`M-DAFD86-002`**` · 4 im Lager · T12-C · →`, cliquable |
+| clic dessus (**l'aval**) | la fiche s'ouvre sur « 📦 **P-TEST40-Kegel · Einheit 2** » et affiche « **📦M-DAFD86-002** » |
+| `M-DAFD86` (**le voisin qui passait avant**) | `📦 · P-TEST40-Kegel · Material · M-DAFD86 · 4 im Lager · T12-C · →` — **identique au caractère près** à l'état A |
+| `M-MAGNET-003` (**ambigu**) | **2** lignes, les deux articles **nommés** |
+| `M-ZZZZZZ-002` (**la loupe n'est pas élargie**) | **0** ligne, « Nichts gefunden. » |
+| `M-DAFD86-002` au **filtre de Material-QR** (3ᵉ surface) | **1** carte, `P-TEST40-Kegel` |
+| `M-ZZZZZZ-002` au même filtre | **0** carte |
+
+**Les deux bouts de la charnière citent la MÊME valeur** : la loupe dit
+`-002`, l'en-tête de la fiche dit `Einheit 2`. Captures :
+`local/n300-02-vert-apres-code-unite-trouve.png` ·
+`local/n300-03-aval-fiche-ouverte-sur-einheit-2.png`.
+
+### ⑥ DEUX DÉCISIONS ASSUMÉES, ET LEURS MOTIFS
+
+**DÉCISION** — au filtre de `MaterialVerfolgung`, seul le **refus** est
+corrigé : la carte continue d'afficher le code d'**ARTICLE** (`M-DAFD86`),
+pas le code d'unité tapé. **MOTIF** : cette carte-là **produit les étiquettes
+Nr. 1–N** (`n°289`) ; la nommer d'après **une seule** unité la ferait mentir
+sur ce qu'elle imprime. Le résultat de recherche, lui, est un pointeur vers
+*ce que l'homme a tapé* — il dit l'unité.
+
+**DÉCISION** — la loupe trouve **tout ce que le lecteur résout**, pas
+seulement les codes portant un suffixe. **MOTIF** : un garde « seuls les
+codes à unité comptent » serait une **deuxième règle** décidant quelles
+résolutions valent — précisément le genre de règle parallèle que ce défaut
+punit. Vérifié à l'écran que la porte ne s'élargit pas pour autant : un code
+inconnu rend toujours zéro (⑤).
+
+### ⑦ LA PORTE — UNE RECHERCHE RESTE UN VERROU
+
+Une recherche traverse tous les domaines à la fois : un résultat trouvé **par
+le scan** ne doit pas ouvrir **une vue de plus** qu'un résultat trouvé par
+sous-chaîne. Banc ⑩ : `allow: []` → la ligne s'affiche et `view` est **`null`**
+(convention établie par `szenario.17` ② — *mieux vaut un résultat mort qu'un
+clic mort*) ; `allow: ["matverfolgung"]` → repli sur la seule vue permise,
+**identique** par les deux voies.
+
+### ⑧ LE BANC — DEUX ÉTAGES, 12/12, ET IL A VRAIMENT ROUGI
+
+`n300-die-lupe-verweigerte-den-eigenen-druck.test.js`.
+**UNIT** ①→⑤ : `scanTreffer` (ce qu'il résout, ce qu'il ne résout pas, le cas
+ambigu) **plus la non-régression complète de `scanArtikel`**, dont le corps a
+été remplacé — les six portes, y compris l'ordre qui donne la priorité à un id
+finissant *vraiment* par `-002`.
+**KETTE** ⑥→⑪ : amont `matEinheitCode` → `sucheAlles` ; aval `sucheAlles` →
+`ziel` → `openEinheit`, et ⑨ **lit `App.jsx`** pour prouver que le maillon
+existe (une valeur juste que personne ne transporte reste inerte) ; plus le
+verrou `allow` et la non-extension.
+**GARDE** ⑫ : les **trois** surfaces interrogent l'autorité — le motif, pas
+la liste de fichiers.
+**ROUGE-AVANT MESURÉ : 5/12** — ⑥ ⑦ ⑧ ⑩ ⑪ (journal
+`local/BANC-n300-ROUGE-AVANT.log`). Les 7 verts des deux côtés sont l'étage
+UNIT (l'autorité existe dans les deux états) et les gardes structurels.
+**VALEURS ATTENDUES** : `M-DAFD86-002` est la chaîne **photographiée** le
+20.08, pas une lecture du code mesuré.
+`eslint` **0** · suite complète **8 537/8 537** (556 fichiers, `+12` = ce banc
+exactement, `+1` fichier).
+
+### ⑨ SANTÉ
+
+`browser_console_messages` niveau **`warning`** : **0 erreur, 0
+avertissement**. `browser_network_requests` : **307** requêtes `/rest/v1/`,
+**toutes `[200]`**, aucune 4xx/5xx — et **toutes des `GET`** : **aucune
+écriture en production de tout le tick** (journal
+`local/n300-network-restv1.txt`).
+
+### ⑩ LEÇON
+
+**Quand la meule ne peut pas contenir l'aiguille, ce n'est pas un champ qui
+manque — c'est la mauvaise question.** Une recherche en sous-chaîne ne peut
+structurellement pas trouver un texte **plus long** que ce qu'elle indexe ;
+tout ajout de champ n'aurait fait que **recopier** la règle d'écriture
+ailleurs. La bonne question était : *qui, dans cette app, sait déjà lire ce
+texte ?* — et la réponse était à deux fichiers de là.
+
+**SOL RENDU** : `docs/ANFORDERUNGEN-WORTLAUT.md` **jamais ouvert en
+écriture** ; aucun objet `P-*` créé ; aucune donnée d'exploitation touchée ;
+aucun compte réactivé ; champs de recherche remis à vide, fiche refermée par
+son `×` sans qu'aucun bouton d'action métier soit touché. Les fichiers de
+Wilfrid (`.claude/launch.json`, `package*.json`, `capacitor.config.json`, le
+`.docx`) sont **intacts et non commités**.

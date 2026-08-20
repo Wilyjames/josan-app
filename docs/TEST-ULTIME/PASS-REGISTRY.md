@@ -729,3 +729,54 @@ FABRICATION du texte d'étiquette ; rien d'autre n'a bougé dans ces fichiers.
 * Aucune autre preuve de la campagne ne traverse `matEinheitCode` : la
   fonction est **neuve**, et ses trois appelants sont les trois surfaces
   ci-dessus.
+
+---
+
+## `n°300` — la loupe refusait le code que l'imprimeuse venait d'écrire (RETEST `P2` l.154)
+
+| champ | valeur |
+|---|---|
+| unité | RETEST `P2` l.154 — type **défaut de campagne**, issu de la mesure du tick `P3` l.143 |
+| verdict | **`PASS-JOUE`** |
+| fraîcheur | **`FRESH`** |
+| commit | **`8bdb8cb8`** — *n300 : la loupe trouve le code que l imprimeuse vient d ecrire* (poussé sur `origin/v2-socle`) |
+| build chargé | **`index-CFQtxrWI.js`** — Version ID `aa9b3cda-9509-4899-9ad9-85052e5623d8`. **Relu deux fois** sur la page : `script[src]` **et** `performance.getEntriesByType("resource")` — les deux ne rendent que ce chunk. |
+| profil / écrans | session **Administrator/Disposition**, sidebar `GESCHÄFTSFÜHRUNG` · « 🔎 Suche in der ganzen App » (modal global) · fiche article `MaterialAktionSheet` ouverte par le clic du résultat · `Material-QR ▸ Artikel`, champ « Artikel / Code suchen … » |
+| modules / nœuds traversés | `material/logic.js#scanTreffer` (**neuf**) · `#scanArtikel` (corps remplacé) · `#matEinheitCode` · `#matArtikelCode` · `#matTrefferListe` (privé) · `lib/globalSuche.js#sucheAlles` · `components/GlobalSearch.jsx` · `components/MaSearch.jsx` · `MaterialVerfolgung.jsx` (filtre + `openEinheit`) · `legacy/App.jsx` l. 1591 / l. 8619 (les deux portes de navigation) |
+| faits d'autorité utilisés | **« le texte porté par une étiquette »** → autorité d'ÉCRITURE `matEinheitCode` (`n°299`) ; **« quel article un texte désigne »** → autorité de LECTURE `scanTreffer` (**posée ce tick**, `scanArtikel` en devient le lecteur) |
+| empreinte source | `src/modules/material/logic.js` · `src/lib/globalSuche.js` · `src/components/MaSearch.jsx` · `src/components/GlobalSearch.jsx` · `src/modules/material/components/MaterialVerfolgung.jsx` · `src/modules/material/index.js` · `src/legacy/App.jsx` — **tous au commit `8bdb8cb8`** |
+| preuves | `local/n300-01-rouge-avant-nichts-gefunden.png` (**avant**, chunk `index-D2VB697X.js`) · `local/n300-02-vert-apres-code-unite-trouve.png` · `local/n300-03-aval-fiche-ouverte-sur-einheit-2.png` · `local/n300-04-ambigu-les-deux-nommes.png` (**les trois postérieures au déploiement, donc prises sur le chunk neuf**) · `local/BANC-n300-ROUGE-AVANT.log` · `local/SUITE-n300.log` · `local/BUILD-n300.log` · `local/DEPLOY-n300.log` · `local/n300-network-restv1.txt` |
+| banc | `src/modules/material/__tests__/n300-die-lupe-verweigerte-den-eigenen-druck.test.js` — **12/12**, deux étages (UNIT ①→⑤, KETTE ⑥→⑪, GARDE ⑫) ; **rouge-avant MESURÉ : 5/12** (⑥ ⑦ ⑧ ⑩ ⑪) ; suite complète **8 537/8 537** (556 fichiers) ; `eslint` **0** |
+
+**CE QUI DEVIENT `STALE`, ET CE QUI NE LE DEVIENT PAS — la frontière est
+établie par le code, pas devinée.**
+
+* **`n°287`** (« l'étiquette et le lecteur ne parlaient pas la même langue »)
+  → **`STALE`**. Son fait n'a pas changé, mais **le corps de `scanArtikel` a
+  été remplacé**, et sa preuve à lui est une preuve d'**ÉCRAN** passant par le
+  champ « Code manuell eingeben » de `MaterialScan.jsx`. Le banc `n300` ⑤
+  rejoue les **six** portes de `scanArtikel` — y compris l'ordre qui donne la
+  priorité à un id finissant *vraiment* par `-002` — et la suite complète est
+  verte ; **mais un banc vert est le ticket d'entrée, jamais le verdict**.
+  Retest minimal ouvert en file (`P2`) : rejouer ce champ à l'écran sur le
+  chunk `index-CFQtxrWI.js`.
+* **`n°299`** (le texte de l'étiquette n'a plus qu'un auteur) → **reste
+  `VALID`**. Son fait est l'**ÉCRITURE** du texte (`matEinheitCode`), et cette
+  fonction n'a **pas** été touchée ; les trois surfaces qui la lisent affichent
+  toujours leur étiquette par le même appel. Mieux : son texte a été **relu à
+  l'écran ce tick** — la fiche ouverte par la loupe rend « 📦M-DAFD86-002 ».
+  Son garde ⑪ (aucune 4ᵉ main dans `src/`) est vert dans la suite.
+* **`n°289`** (un bouton promettait une étiquette) → **reste `VALID`**. Son
+  fait est un **COMPTE** (`etikettenAnzahl`, `qrEinheiten`) ; aucune de ces
+  deux fonctions n'a été touchée.
+* **`n°281`** (la loupe ne relisait qu'une des deux portes des factures) et
+  **`szenario.17`** (l'assistant de recherche) traversent `sucheAlles` — et
+  **ne deviennent PAS `STALE`, pour une raison lisible dans le code, pas par
+  confort** : `GlobalSearch` passe désormais le texte **brut** au moteur, mais
+  la **première** instruction de `sucheAlles` est `norm(q).trim()`, et cette
+  normalisation est **idempotente** — `query` est donc **identique au
+  caractère près** dans les deux états, et toutes les branches non-matériel
+  (Mitarbeiter, Baustellen, Kunden, Anträge, les **deux** portes des factures)
+  lisent exactement la même valeur qu'avant. Le seul delta de comportement est
+  l'**ajout** de lignes matériel résolues par le scan, plus leur `sub` et leur
+  `ziel`. Les bancs des deux unités sont verts dans la suite complète.

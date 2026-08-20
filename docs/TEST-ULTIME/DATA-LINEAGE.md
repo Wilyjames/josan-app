@@ -1192,3 +1192,28 @@ l'inverse*.
 code d'unité que l'application vient d'imprimer** (RETEST-QUEUE ligne `P2`
 l.154). Le `N-007` des Nachträge (`projekte/logic.js`) est une **autre**
 autorité, explicitement hors de cette lignée.
+
+
+---
+
+## `n°300` — LE FAIT « QUEL ARTICLE CE TEXTE DÉSIGNE »
+
+Un code d'étiquette a **deux** faits, et la campagne ne nommait que le premier :
+
+| fait | autorité | écrivains | déclencheur | consommateurs |
+|---|---|---|---|---|
+| **le texte porté par l'étiquette** (ÉCRITURE) | `material/logic.js#matEinheitCode` (`n°299`) | l'imprimeuse `MaterialVerfolgung#etikettenListe` | impression d'une planche | les 3 surfaces qui l'affichent (planche, fiche de lecture, fiche du salarié) — **plus, depuis le `n°300`, la ligne de résultat de la loupe et celle de `MaSearch`** |
+| **quel article ce texte désigne** (LECTURE) — *posé ce tick* | `material/logic.js#scanTreffer` (`n°300`) | — (fonction pure) | l'homme **tape** ou **scanne** un code | `#scanArtikel` (le juge → `MaterialScan.jsx`) · `globalSuche#sucheAlles` · `MaSearch.jsx` · `MaterialVerfolgung` (filtre) |
+
+**POURQUOI DEUX FAITS ET NON UN SEUL** — et ce n'est pas une commodité : le
+lecteur est **délibérément plus tolérant** que l'imprimeuse (`n°287` : *« il
+doit accepter ce qui est imprimé, jamais l'inverse »*). Ce sont donc bien deux
+concepts, documentés comme tels, et non une même règle recopiée. Le lien entre
+eux est **prouvé** : banc `n300` ⑥ fabrique le texte par `matEinheitCode` et le
+donne à lire à `sucheAlles`, sans jamais recopier la chaîne.
+
+**AUCUNE AUTORITÉ DUPLIQUÉE N'A ÉTÉ CRÉÉE** : les trois surfaces de recherche
+n'ont **pas** reçu de règle de chaîne à elles ; elles **interrogent** le nœud.
+C'est vérifié mécaniquement par le banc ⑫ (les trois fichiers doivent citer
+`scanTreffer`) et par le garde ⑪ du `n°299` (aucun `padStart(3` près d'un
+`matArtikelCode` ailleurs que dans l'autorité).

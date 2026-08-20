@@ -1972,3 +1972,27 @@ planche `M-DAFD86-001 · M-DAFD86-002 · M-DAFD86-003`, fiche de lecture
 d'unité — la recherche globale **refuse le code que l'application vient
 d'imprimer** (ligne `P2` l.154). L'autorité est unique ; **un consommateur
 manque**, ce qui est un défaut de famille (iii), pas de `SINGLE_SOURCE`.
+
+
+---
+
+## `n°300` — INVARIANTS TOUCHÉS
+
+* **SINGLE_SOURCE** — ✅ **PROUVÉ, ET IL A GAGNÉ UN NŒUD.** La lecture d'un code
+  avait autant d'auteurs qu'il y a de surfaces qui la font : le scan la
+  possédait, les trois recherches ne la faisaient **pas du tout** (elles
+  comparaient des chaînes). Il y a désormais **une** autorité de lecture
+  (`scanTreffer`) et **une** autorité d'écriture (`matEinheitCode`, `n°299`),
+  et le banc ⑫ interdit à une surface de s'en passer. **Corollaire mesuré** :
+  le jour où la règle du suffixe changera, les **quatre** consommateurs
+  suivront ensemble — c'est structurel, plus une coïncidence.
+* **IDENTITY** — ✅ **PROUVÉ À L'ÉCRAN.** L'objet que l'homme tient dans la main
+  garde **le même nom d'un écran à l'autre** : l'étiquette dit
+  `M-DAFD86-002`, la loupe répond `M-DAFD86-002`, la fiche s'ouvre sur
+  `P-TEST40-Kegel · Einheit 2` et affiche `📦M-DAFD86-002`. Avant ce tick, le
+  même homme, avec le même objet et le même texte, obtenait « Nichts
+  gefunden. » — l'objet perdait son identité en franchissant une porte.
+* **MONEY / MATERIAL / TIME / STATUS** — **non touchés, et c'est vérifié, pas
+  supposé** : aucune écriture de tout le tick (307 `GET`, zéro `POST`/`PATCH`),
+  aucun mouvement de stock booké, `4 im Lager · 6 draußen · Bestand gesamt 10`
+  identique avant et après sur `P-TEST40-Kegel`.
