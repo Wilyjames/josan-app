@@ -10,7 +10,7 @@
 import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { C } from "../../../styles.js";
-import { clean } from "../../../lib/format.js";
+import { clean, euroOderStrich } from "../../../lib/format.js";
 import { DAYS_S, dateLabel } from "../../../lib/dates.js";
 import { manuellGrundLabel, vorschlagListe, manuellListe, zugeordnetListe, abgelehntListe, offenListe,
   ausgangNummern, baustellenImZeitraum, rechnungZeitraum, zeitraumAlsTage,
@@ -30,7 +30,9 @@ function Kpi({ l, v, c }) {
     <div className="kpi-row"><div className="kv" style={{ color: c || C.ink }}>{v}</div></div>
     <div className="kl">{tt(l)}</div></div>);
 }
-const eur = (v) => (v == null || v === "") ? "—" : (Math.round(+v) + " €");
+// n°286 — l'euro de cet écran est l'euro des deux autres : une seule
+// autorité de format (`lib/format.js`), plus de variante privée qui arrondit.
+const eur = euroOderStrich;
 
 export default function RechnungAbgleich({ mgmt, rechnreg, week, toast }) {
   const { rechnung, rechnungBestaetigen, rechnungManuellZuordnen, rechnungAufheben, rechnungZeitraumZuordnen,

@@ -788,3 +788,37 @@ et 5,00 h d'Ist **brut** — donc la Pausenregel s'applique à l'heure RÉELLEME
 travaillée, pas à l'horaire PLANIFIÉ (`07:00-15:00` = 8 h aurait donné 30 min
 dès l'état A, ce qui n'est pas le cas : A rend `4:00`, pas `3:30`). Constat
 mesuré par différentiel, pas déduit du code.
+
+---
+
+## 20.08 · `n°286` — LE FORMAT D'UN MONTANT EST UN FAIT, ET IL A UNE AUTORITÉ
+
+Cette lignée ne suit pas un nombre : elle suit **la façon de l'écrire**. La
+campagne l'a apprise à ses dépens — deux écrans peuvent lire le même euro et en
+publier deux vérités différentes.
+
+| étage | ce qui est établi | mesuré le 20.08 |
+|---|---|---|
+| **fait** | « combien vaut cette recette », en euros, **au cent** | `250,49 €` saisis à `input.value`, `1686,63 €` lus au registre |
+| **source autoritaire du nombre** | recette manuelle → `lib/geld.js#manuelleRechnungenFuer` (posée au `n°278`) · facture importée → `state:rechnreg` `rows[].eingNetto` | les deux relues au pont, en lecture seule |
+| **écrivains** | porte « 2 · Manuell » de la carte (`App.jsx#BstManuell.add` → `setFin`) · import Excel du Rechnungsausgang | `state:finanzen` v61→v62 sur l'aller-retour |
+| **source autoritaire du FORMAT** | **`lib/format.js#euro`** — posée au `n°90` (« aucun euro ne se compose à la main »), et depuis ce tick **`#euroOderStrich`** pour les écrans qui distinguent « aucun montant connu » (`—`) de « zéro euro » (`0,00 €`) | `euroOderStrich(250.49) = "250,49 €"` |
+| **consommateurs du format** | `modules/dateien/…/BaustellenPostfach.jsx` · `modules/lohn/…/LohnBereich.jsx` · `modules/statistik/…/StatistikBereich.jsx` · `lib/export/brand.js` · **et, depuis ce tick, `modules/ln/…/RechnungAbgleich.jsx`, `…/LnManagementView.jsx`, `modules/datencenter/logic.js`** | avant le correctif, ces trois-là écrivaient chacun leur propre variante |
+
+**AUTORITÉ DOUBLE, TRANCHÉE.** Il y avait bel et bien **deux** calculs
+concurrents du même fait « montant affiché » : `euro` (deux décimales, virgule
+allemande) et la variante privée du module LN (`Math.round`, entier). Les
+nombres ne coïncidaient **pas** — 250,49 contre 250 — donc le cas est celui que
+`DATA-LINEAGE` exige de résoudre : *le même fait, une seule autorité qui
+alimente les consommateurs*. La variante privée a été supprimée, pas
+« documentée comme un concept différent ».
+
+**LE PIÈGE, NOMMÉ** : les variantes locales survivantes (`App.jsx#eF`,
+`brand.js`, `BaustellenPostfach#eur`, `statistik/logic.js#eurStr`) ne sont PAS
+des autorités concurrentes — elles imposent toutes **les deux décimales** et ne
+diffèrent de `euro` que par la locale du séparateur de milliers. C'est cette
+propriété, et non leur nom, qui les exempte du garde `n286 ⑬`. Si l'une d'elles
+cessait d'imposer les deux décimales, le garde la reprendrait aussitôt.
+
+**PORTÉE NON DÉPLOYÉE** : la production écrit toujours l'ancienne variante
+(`250 €`). La lignée est rétablie **au dépôt**, pas encore à l'écran — gel `Q4`.

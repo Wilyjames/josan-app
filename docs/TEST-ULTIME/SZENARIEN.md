@@ -21253,3 +21253,170 @@ rouvrir avec les durées lues **avant tout autre geste**.
 **VERDICT : ligne `P3` l.106 `CLOSED`, défaut `n°285` nommé, corrigé et
 re-mesuré. La divergence du `n°271` a enfin une cause mesurée — la pression
 mémoire — et un levier qui la supprime à la source.**
+
+---
+
+## RETEST `P3` l.131 — LE TROISIÈME ÉCRAN ARRONDISSAIT LE CENT (défaut `n°286`)
+
+**20.08.2026 · production `https://josan-cockpit.de` · chunk `index-B2n9kXbV.js`
+relu au `script[src]` · profil Geschäftsführung · KW 34 · 17.08-23.08.26.**
+
+### ⓪ CE QUE LA LIGNE DEMANDAIT
+
+Déposée par le tick du `n°279` : « saisir une recette manuelle **avec des
+centimes**, lire les trois surfaces, et décider si le module LN doit adopter le
+format au cent — **pour cette ligne seule ou pour tout le composant** ».
+
+### ① LE GESTE
+
+Carte `Kosten & Erlöse ▸ Baustellen ▸ August 2026`, chantier `P-TEST17-STORNO`,
+porte « **2 · Manuell — Betrag für Einsatzzeitraum eintragen** ».
+Valeurs relues à `input.value` **avant** `speichern ✓`, jamais au texte :
+`Rechnungs-Nr. = P-N286-C` · `Betrag € netto = 250.49` · période **pré-remplie
+gardée** `2026-08-20 → 2026-08-20` · `bezahlt` **coché**.
+
+Sol (A) relevé juste avant : `2 BAUSTELLEN IN DER PERIODE · **0 MIT ERLÖS** ·
+2 NOCH OHNE ERLÖS · **0,00 € ERLÖS DER PERIODE**`, carte à `⬆ 88,00 € ·
+**VERLUST -88,00 €**`, `323 bezahlte Rechnung(en)`.
+
+### ② LES TROIS SURFACES, DANS L'ORDRE, À LA SUITE
+
+**Carte `Kosten & Erlöse`** — `1 MIT ERLÖS` · **`250,49 € ERLÖS DER PERIODE`** ·
+`⬇ 250,49 €` / `⬆ 88,00 €` · **`GEWINN 162,49 €`** · ligne
+`Do., 20.08. = 250,49 € · 88,00 € · – · – · 162,49 €` · puce
+`Manuell erfasst: NR. P-N286-C · **250,49 €** · BEZAHLT` · et le Kasten reçoit
+son numéro (`NR. P-N286-C NICHT IM REGISTER`).
+
+**`Baustellen-Postfach`** — `OHNE RE: 2 → **1**` · `Do 20.08.26` passe
+`LN ✓ / RE —` à `LN ✓ / **RE ✓**` · bloc `RECHNUNG` =
+« 🧾 P-N286-C · MANUELL ERFASST · 2026-08-20 · **250,49 €** · BEZAHLT ·
+wilfried_r@yahoo.fr · 20.08.26 ».
+
+**`LN ▸ Rechnungen`** — `ZUGEORDNET (1)` →
+« P-TEST17-STORNO · NR. P-N286-C · **250 €** · manuell erfasst ·
+nicht im Register · wilfried_r@yahoo.fr · RE ✓ ».
+
+**Et le compte des occurrences, fait sur le texte de la page** : la chaîne
+`250,49` a **0** occurrence sur l'écran du LN. Les 49 centimes n'y sont pas
+« arrondis dans un total » : ils **n'existent nulle part**.
+
+### ③ CE N'EST PAS L'OBJET DE TEST QUI SOUFFRE — 310 FACTURES RÉELLES
+
+`state:rechnreg` relu par le pont de l'application (`window.storage.get`,
+lecture seule), stand `2026-08-11T18:39:57.184Z` :
+
+- **413 lignes**, dont **310 portent des centimes** (75 %) ;
+- `Nr. 2167` · DB Fahrwegdienste · Pirmasens → `eingNetto` **1686,63 €**, écran LN « **1687 €** » ;
+- `Nr. 2174` · DB Fahrwegdienste SÜD · Rottendorf → **7898,92 €**, écran LN « **7899 €** » ;
+- `Nr. 2172` · DB Infra Go · FFM HBF Dächer → **1095,75 €**, écran LN « **1096 €** » ;
+- écart **maximal 0,50 € par ligne** ; somme réelle du registre **2 117 112,93 €**,
+  somme des affichages **2 117 134,00 €** → **21,07 € d'écart cumulé**.
+
+L'écart va **dans les deux sens** : `250,50 €` s'affichait `251 €` — l'arrondi
+n'ôtait pas seulement de l'argent, il en **inventait**.
+
+### ④ LA DÉCISION, ET SON MOTIF
+
+**Tout le composant, pas la seule ligne du `n°279`.**
+
+*Motif* — corriger la seule ligne `ZUGEORDNET` laisserait **310 factures
+réelles** mentir sur le même écran. Et ce n'est pas une règle métier inventée :
+la maison a **déjà** son autorité de format, `lib/format.js#euro`, posée au
+`n°90` et employée par la carte et le Postfach ; le module LN en avait **recopié
+une variante privée**. C'est l'ordre de décision **#2** — convention correcte
+déjà existante — et non un arbitrage d'argent, qui appartiendrait à Wilfrid.
+
+*Ce que la clause commande* — Wortlaut 155 du 19.08 : « une seule autorité, lue
+par les **TROIS** écrans » · « tout écart doit être **VISIBLE**, jamais résolu
+en silence ».
+
+### ⑤ LE CORRECTIF — UNE AUTORITÉ, PAS UNE TROISIÈME COPIE
+
+`lib/format.js#euroOderStrich` : bâtie **sur** `euro`, elle garde le tiret que
+ces écrans emploient pour « aucun montant connu » — qui n'est **pas** « 0,00 € ».
+Les deux variantes privées disparaissent.
+
+**Balayage de famille — (ii), une valeur que personne ne relit — 4 occurrences,
+3 fichiers :**
+
+1. `modules/ln/components/RechnungAbgleich.jsx` l.33 — `Math.round(+v) + " €"` ;
+2. `modules/ln/components/LnManagementView.jsx` l.971 — la même, sur les
+   **Tankbelege**. **Mesuré à l'écran** : le MÊME Beleg s'écrit « **7 €** » au LN
+   et « **7,00 €** » au Baustellen-Postfach, à la même seconde ;
+3. `modules/ln/components/LnManagementView.jsx` l.848 — le nombre **BRUT** de
+   JavaScript, donc « 7.35 € » **au point** ;
+4. `modules/datencenter/logic.js` l.151 — le même nombre brut, le même objet,
+   dans le **nom du document** remis au Datencenter.
+
+### ⑥ POURQUOI LE GARDE-FOU N'A RIEN VU — FAMILLE (iii) AU NIVEAU DU GARDE
+
+Le banc `n91-euro-in-den-texten ①` porte **déjà** la règle « aucun euro ne se
+compose à la main ». Elle est juste. Elle est lue à chaque course. Mais elle ne
+regarde que la forme **gabarit**, et que les fichiers **`.js`**. Les quatre
+occurrences sont des **concaténations** `+ " €"`, et deux vivent dans des
+**`.jsx`** : elles passaient par les **deux** trous à la fois.
+
+Le garde `n286 ⑬` prend l'exact complément — la concaténation, `.jsx` compris —
+et exempte les définitions de formateur **par une règle** (« elle impose
+elle-même les deux décimales »), jamais par une liste de noms. `n286 ⑭` prouve
+que ⑬ n'est pas vert par cécité.
+
+### ⑦ LE BANC, DEUX ÉTAGES — 14/14
+
+`src/lib/__tests__/n286-der-dritte-schirm-rundete-den-cent-weg.test.js` —
+UNIT 6 (surface exportée de `lib/format.js`) · KETTE 6 avec les **vrais**
+voisins — `lib/geld.js#manuelleRechnungenFuer` et `#buildGeld` en amont,
+`modules/ln/rechnung.js#rechnungAbgleich` / `zugeordnetListe` en aval, **les deux
+directions** · GARDE 2.
+
+**ROUGE-AVANT mesuré contre `HEAD`, sans toucher un fichier**
+(`docs/AUTOPILOT/local/n286-rouge-avant.mjs`) : le prédicat du garde trouve
+**exactement 4 coupables**, aux 4 lignes nommées, et `euroOderStrich`
+**n'existe pas** à `HEAD`. Rouge-avant **écrit aussi dans le banc** (②③⑥⑧⑪) :
+la formule d'avant rend `250 €`, `1687 €`, `7899 €` — et `251 €` pour 250,50 €.
+
+**Un banc qui bénissait le défaut** : `n279 ⑪` recopiait le `Math.round` du
+composant dans son attendu (« 250 € »). Sur les 250,**00** € du `n°279`
+l'arrondi ne se voyait pas — le miroir a donc **béni** le format faux. Il lit
+désormais la même autorité que l'écran (`250,00 €`). C'est la règle « ne jamais
+tirer l'attendu de l'implémentation sous test », prise en flagrant délit.
+
+### ⑧ DIFFÉRENTIEL A → B → A′, ET SOL RENDU
+
+- **intermédiaire** : `×` sur la puce de la carte → `0 MIT ERLÖS · 0,00 € ·
+  VERLUST -88,00 €`, **et le LN perd l'euro dans le même mouvement**
+  (`NR. P-N286-C · nicht im Register · RE FEHLT`) — il **lit**, il ne mémorise
+  pas. Le numéro reste sur le Kasten (`input.value = "P-N286-C"`).
+- **A′** : `✕ aufheben` au LN → **sol rendu à l'identique sur les trois
+  surfaces** — carte `0 MIT ERLÖS · 2 NOCH OHNE ERLÖS · 0,00 € · VERLUST
+  -88,00 €`, **deux champs Kasten relus vides à `input.value`**,
+  `fin.rechnungen = []` (`state:finanzen` v62), Postfach `OHNE RE: 2` +
+  « Noch keine Rechnung zugeordnet. », LN `0/5 ZUGEORDNET · 5 OHNE RECHNUNG`,
+  **zéro occurrence de `P-N286-C`**.
+- **Aucun objet `P-*` laissé en production.**
+
+### ⑨ CONSOLE, RÉSEAU, BANCS, BUILD
+
+`console error` **0** · **2 018 requêtes `/rest/v1/`, TOUTES `[200]`**
+(2 004 GET + 14 PATCH), **zéro 4xx/5xx**.
+`eslint` **0** sur les 6 fichiers touchés · suite complète
+**1 failed | 8 322 passed (8 323)**, 542 fichiers, `Duration` 68,03 s,
+`import` **131,85 s** (course **1/3** de la surveillance `P3` l.134).
+`npm run build` **vert** → `index-BBSg6gja.js`.
+
+### ⑩ CE QUI MANQUE — ET POURQUOI LA LIGNE RESTE `OPEN`
+
+**Le correctif n'est pas déployé, donc il n'a pas été re-mesuré à l'écran.**
+L'unique rouge de la suite est `szenario.28 › 1.4` — le `n°284`, dont la
+correction exige de renuméroter une entrée de `docs/ANFORDERUNGEN-WORTLAUT.md`,
+**en lecture seule pour un worker, sans exception**. Tant que `Q4` n'est pas
+tranchée par Wilfrid, aucun déploiement n'est possible : **la production affiche
+toujours « 250 € »**.
+
+Au dégel de `Q4` : déployer, relire le chunk au `script[src]`, rejouer une
+recette manuelle **à centimes** sur les trois surfaces, rejouer un Tankbeleg au
+LN — **alors** seulement `CLOSED`.
+
+**VERDICT : défaut `n°286` nommé, mesuré à l'écran sur données RÉELLES, corrigé
+au dépôt et tenu par un banc deux étages — ligne `P3` l.131 laissée `OPEN`,
+faute de pouvoir déployer. Ce n'est PAS un `PASS-JOUÉ`.**

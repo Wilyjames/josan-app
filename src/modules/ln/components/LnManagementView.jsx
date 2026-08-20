@@ -19,6 +19,7 @@ import DokumentWaehler from "../../datencenter/components/DokumentWaehler.jsx";
 import { C } from "../../../styles.js";
 import { DAYS_S, dateLabel } from "../../../lib/dates.js";
 import { getFile, downloadDataUrl } from "../../../lib/files.js";
+import { euroOderStrich } from "../../../lib/format.js";
 import { LN_STATUS_META, quelleMeta, lnFehltGesamt } from "../logic.js";
 import {
   ABLEHNUNG_GRUENDE, reZuordnungZiele, telHref, mailHref, verlaufMeta, grundLabel,
@@ -844,7 +845,10 @@ export default function LnManagementView(props) {
             ? tankbelege.map((b) => (
               <div key={b.belegId} className="drow">
                 <span className="b w150">{b.maName}</span>
-                <span className="grow fns">{tt("Beleg")} {b.belegBetrag != null ? b.belegBetrag + " €" : "—"} · {tt(b.status)}</span>
+                {/* n°286 — 3ᵉ occurrence, la plus nue : le nombre BRUT de
+                    JavaScript, donc « 7.35 € » au point là où toute la maison
+                    écrit « 7,35 € » (c'est le n°90, sur un montant cette fois). */}
+                <span className="grow fns">{tt("Beleg")} {euroOderStrich(b.belegBetrag)} · {tt(b.status)}</span>
                 <button className="linkbtn" onClick={async () => {
                   const f = await getFile(b.dateiId);
                   if (!f) return toast && toast(tt("Datei nicht gefunden"), "err");
@@ -968,7 +972,9 @@ function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, 
     if (!f) return toast && toast(tt("Datei nicht gefunden"), "err");
     downloadDataUrl("Tankbeleg", f.data);
   };
-  const eur = (v) => (v == null || v === "") ? "—" : (Math.round(+v) + " €");
+  // n°286, balayage de famille — le MÊME Tankbeleg s'écrivait « 7 € » ici et
+  // « 7,00 € » au Baustellen-Postfach. Une autorité de format, pas deux.
+  const eur = euroOderStrich;
 
   const zeitraumCovered = (tbVon != null && tbBis != null && week) ? kaestenImZeitraum(week, tbVon, tbBis) : [];
   const anrCovered = (tbAnr && week) ? kaestenNachAnr(week, tbAnr, tbAnrImZeitraum ? tbVon : null, tbAnrImZeitraum ? tbBis : null) : [];

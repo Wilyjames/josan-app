@@ -255,3 +255,24 @@ n'a modifié **ni** un taux, **ni** une case `AKTIV`, **ni** la liste des féri�
 **FILET** : `docs/AUTOPILOT/local/RESTAURATION-RETEST-n283.md` a porté les trois
 valeurs d'origine **avant** la première mutation, pour qu'un worker frais puisse
 rendre le sol si le superviseur avait tué celui-ci en cours de mesure.
+
+---
+
+## 20.08 · tick `n°286` — objets `P-*` créés puis retirés
+
+| objet | où | valeurs | état final |
+|---|---|---|---|
+| recette manuelle **`P-N286-C`** | carte `Kosten & Erlöse ▸ Baustellen ▸ août 2026`, chantier `P-TEST17-STORNO`, porte « 2 · Manuell » | `Betrag 250.49` · période **pré-remplie gardée** `2026-08-20 → 2026-08-20` · `bezahlt` coché · auteur `wilfried_r@yahoo.fr` | **RETIRÉE** — `×` sur la puce de la carte, puis `✕ aufheben` au module LN |
+| numéro `P-N286-C` posé sur le **Kasten** `17.08-23.08.26 \| 2` | effet de bord de la porte manuelle (`propagateNr`) | — | **RETIRÉ** — champ relu **vide à `input.value`** |
+
+**SOL RENDU, VÉRIFIÉ SUR LES TROIS SURFACES** : carte `0 MIT ERLÖS · 2 NOCH
+OHNE ERLÖS · 0,00 € · VERLUST -88,00 €` ; Postfach `OHNE RE: 2` +
+« Noch keine Rechnung zugeordnet. » ; LN `0/5 ZUGEORDNET · 5 OHNE RECHNUNG`.
+`state:finanzen` → `rechnungen: []` (version **62**).
+**Zéro objet `P-N286*` restant en production.**
+
+**RÉGLAGES : AUCUN N'A ÉTÉ TOUCHÉ.** `state:rechnreg` (413 lignes) et
+`state:fuelwk` ont été **lus** au pont, jamais écrits. Le panneau
+« Tankbeleg zuordnen » du LN a été ouvert puis fermé par son propre
+`Abbrechen` — aucune Zuordnung modifiée (le Tankbeleg `T14-MA-B · 7,00 €` est
+resté sur son Kasten, revérifié à l'écran après coup).

@@ -13,7 +13,7 @@
 //
 //  Logique pure (aucun React, aucune écriture) — testable directement.
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean, euro } from "../../lib/format.js";
 import { dayDate } from "../../lib/dates.js";
 import { herkunftText } from "../../lib/herkunft.js";
 
@@ -148,7 +148,9 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
     if (!b || !b.dateiId) continue;
     out.push(dok({
       id: "tb:" + b.id, dateiId: b.dateiId,
-      name: b.fname || `Tankbeleg ${b.belegBetrag != null ? b.belegBetrag + " €" : ""}`,
+      // n°286, balayage de famille — le nom du document portait le nombre BRUT
+      // (« Tankbeleg 7.35 € »). Même montant, même objet que le LN : même autorité.
+      name: b.fname || `Tankbeleg ${b.belegBetrag != null ? euro(b.belegBetrag) : ""}`,
       kategorie: "tankbeleg", bezug: b.note || "",
       datum: b.createdAt, wer: b.erfasstVon, herkunft: { view: "fuel", id: b.id },
       startStatus: (b.status === "geprueft" || b.status === "abgeschlossen") ? "bearbeitet" : "neu",

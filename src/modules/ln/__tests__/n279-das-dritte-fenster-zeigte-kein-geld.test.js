@@ -38,6 +38,7 @@ import { buildGeld, manuelleRechnungenFuer } from "../../../lib/geld.js";
 import { emptyBlock } from "../../../lib/woche.js";
 import { mitStandardStammdaten } from "../../../lib/stammdaten.js";
 import { rechnungAbgleich, zugeordnetListe, offenListe } from "../rechnung.js";
+import { euroOderStrich } from "../../../lib/format.js";
 
 const TAG = "17.08-23.08.26";
 const BAUSTELLE = "P-TEST17-STORNO";
@@ -204,13 +205,18 @@ describe("n°279 · KETTE — l'euro de la carte est l'euro du LN", () => {
   it("⑪ AVAL — ce que l'écran écrira : le montant, PUIS l'écart, PUIS l'auteur", () => {
     // Reproduit la composition de RechnungAbgleich.jsx sans React : le rendu
     // doit porter les TROIS faits — sinon l'écart redevient muet.
+    //
+    // ⚠ 20.08 · n°286 — CETTE LIGNE PORTAIT LE DÉFAUT COMME ATTENDU. Ce miroir
+    // recopiait le `Math.round` du composant et attendait « 250 € » ; sur les
+    // 250,00 € mesurés au n°279 l'arrondi ne se voyait pas, et le banc a donc
+    // BÉNI le format faux. Il lit désormais la MÊME autorité que l'écran.
     const d = daten({ rechnr: NR });
     const e = eintragVon(rechnungAbgleich(d.weeks[0], LEER_REG, zuordnungSidecar, d, { rechnungen: [manuelleZeile()] }), BAUSTELLE);
     const zeile = [
-      e.betrag != null ? `${Math.round(e.betrag)} €` : null,
+      euroOderStrich(e.betrag) !== "—" ? euroOderStrich(e.betrag) : null,
       e.imRegister ? "im Register" : (e.manuellErfasst ? "manuell erfasst · nicht im Register" : "nicht im Register"),
       e.bestaetigt && e.zrec ? e.zrec.von : null,
     ].filter(Boolean).join(" · ");
-    expect(zeile).toBe("250 € · manuell erfasst · nicht im Register · " + AKTEUR);
+    expect(zeile).toBe("250,00 € · manuell erfasst · nicht im Register · " + AKTEUR);
   });
 });

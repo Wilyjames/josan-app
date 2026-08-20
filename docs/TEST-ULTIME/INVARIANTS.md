@@ -1356,3 +1356,42 @@ pour changer un chiffre. `Q4` ouverte, sujet gelé.
 **MONEY · TIME · MATERIAL · STATUS · SINGLE_SOURCE — non touchés** : ce tick
 n'a modifié aucune ligne de code applicatif et n'a écrit aucun objet en
 production.
+
+---
+
+## 20.08 · tick `n°286` — MONEY et SINGLE_SOURCE, mesurés sur trois écrans
+
+**MONEY — un euro ne se perd ni ne s'invente, pas même à l'affichage.**
+Mesuré en production : la MÊME recette de **250,49 €** s'écrit `250,49 €` à la
+carte `Kosten & Erlöse`, `250,49 €` au `Baustellen-Postfach` et **`250 €`** au
+module `LN ▸ Rechnungen`. Ce n'est pas un total mal arrondi : la chaîne
+`250,49` a **zéro** occurrence sur l'écran du LN.
+
+Et la portée n'est pas l'objet de test. `state:rechnreg` (stand 11.08, relu au
+pont) porte **310 lignes à centimes sur 413** — `Nr. 2167` = 1686,63 € affiché
+« 1687 € », `Nr. 2174` = 7898,92 € affiché « 7899 € ». Écart max **0,50 €** par
+ligne ; sur **2 117 112,93 €** de registre, **21,07 €** d'écart cumulé. Le sens
+va **dans les deux directions** : 250,50 € s'affichait 251 € — de l'argent
+**inventé**, pas seulement perdu.
+
+*État* — **DÉFAUT NOMMÉ `n°286`, CORRIGÉ AU DÉPÔT, NON DÉPLOYÉ.** La production
+affiche toujours « 250 € » : la suite reste rouge sur le seul `n°284`, gelé par
+`Q4`. L'invariant MONEY est donc **rétabli au dépôt et tenu par le banc**, mais
+**pas encore à l'écran** — et c'est écrit ici plutôt que tu.
+
+**SINGLE_SOURCE — une autorité de format, trois lecteurs.**
+`lib/format.js#euro` (posée au `n°90`) est l'autorité de la maison ; le module
+LN en avait **recopié une variante privée** dans deux composants, plus deux
+nombres bruts. `#euroOderStrich` est bâtie **sur** `euro` — pas une troisième
+copie — et garde le tiret « aucun montant connu », qui n'est pas « 0,00 € ».
+Après correctif : **zéro** concaténation d'euro dans `src/`, `.jsx` compris
+(garde `n286 ⑬`, prouvé non aveugle par ⑭).
+
+*Différentiel qui l'établit* : le retrait de la recette à la carte fait
+**disparaître l'euro du LN dans le même mouvement** — le LN **lit**, il ne
+mémorise pas.
+
+**TIME · MATERIAL · IDENTITY · STATUS — non touchés.** Aucune heure, aucun
+stock, aucune identité ni aucun statut n'a été modifié ; le sol de production a
+été rendu à l'identique (`fin.rechnungen = []`, deux champs Kasten vides relus à
+`input.value`, aucun objet `P-*` restant).

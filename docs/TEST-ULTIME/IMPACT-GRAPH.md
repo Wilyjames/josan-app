@@ -1455,3 +1455,46 @@ change pas ce que les bancs affirment, seulement s'ils ont le temps de
 l'affirmer. Une correction d'instrument ne réécrit pas un verdict — mais un
 instrument qui ment invalide tout ce qu'il a mesuré, ce que la ligne `P3` neuve
 surveille désormais.
+
+---
+
+## 20.08 · `n°286` — `lib/format.js` devient un nœud du module LN
+
+**NŒUD NEUF** : `lib/format.js#euroOderStrich` — l'autorité de format « euro au
+cent, ou tiret si aucun montant n'est connu ». Bâtie **sur** `#euro` (`n°90`).
+
+**ARÊTES CRÉÉES** (établies par le code, chacune citée) :
+
+- `lib/format.js#euroOderStrich` → `modules/ln/components/RechnungAbgleich.jsx#eur`
+  → lignes `Vorschlag` (l.306), `ZUGEORDNET` (l.376), listes du Rechnungsausgang
+  (l.153, l.176) → écran **`LN ▸ Rechnungen`** ;
+- `lib/format.js#euroOderStrich` → `modules/ln/components/LnManagementView.jsx#eur`
+  (l.1048, l.1099) **et** la ligne Tankbeleg l.848 → écran **`LN ▸ Tankbelege`**
+  et l'entête des cartes Beleg ;
+- `lib/format.js#euro` → `modules/datencenter/logic.js` (nom du document
+  `Tankbeleg …`) → écran **Datencenter** et la loupe qui cherche par nom.
+
+**ARÊTES AMONT DÉJÀ ÉTABLIES, DÉSORMAIS TRAVERSÉES DE BOUT EN BOUT** :
+`lib/geld.js#manuelleRechnungenFuer` → `modules/ln/rechnung.js#rechnungAbgleich`
+→ `e.betrag` → `#eur` → écran. Et `state:rechnreg.rows[].eingNetto` →
+`rechnungAbgleich` → `e.betrag` → `#eur` → écran : c'est **cette** branche qui
+porte les 310 factures réelles à centimes.
+
+**PREUVES ATTEINTES PAR CE CHANGEMENT — et leur état.** Le correctif touche
+**l'affichage** de montants déjà prouvés justes ; il ne change aucun calcul.
+
+- `n°279` (ligne `ZUGEORDNET` du LN) : son banc ⑪ **recopiait** l'ancien arrondi
+  dans son attendu → corrigé dans **ce** commit pour lire la même autorité que
+  l'écran. Sa preuve écran (250,00 €, sans centimes) reste **valide** : elle ne
+  dépendait pas des centimes.
+- `n°281` (la loupe) et `n°278` / `n°274` (carte, Postfach) : **non touchés** —
+  ils lisent `BaustellenPostfach#eur` / `geld.js`, hors du chemin modifié.
+- **AUCUNE preuve ne devient `STALE`** tant que le correctif n'est **pas
+  déployé** : la production exécute toujours l'ancien code. L'arête vers les
+  preuves ne s'ouvrira qu'au déploiement — et c'est **alors** que la re-mesure
+  écran de la ligne `P3` l.131 devra être jouée.
+
+**ARÊTE VERS LE GARDE** : `src/lib/__tests__/n286…#⑬` observe **tout** `src/`
+(`.js` **et** `.jsx`, hors `__tests__`). Tout fichier de production est donc
+désormais un consommateur de cette règle — c'est le complément exact de
+`n91-euro-in-den-texten#①`, qui ne voyait ni la concaténation ni les `.jsx`.

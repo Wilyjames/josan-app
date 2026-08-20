@@ -3242,3 +3242,82 @@ restitution, le worker suivant avait de quoi rendre le sol sans deviner.
 
 `console error` **0** · **2 802 requêtes `/rest/v1/` toutes `[200]`**, zéro
 4xx/5xx sur tout le tick.
+
+---
+
+## 20.08 · tick `n°286` — UNE RECETTE À CENTIMES, TROIS ÉCRANS, A → B → A′
+
+```
+BEFORE (A) — production, chunk index-B2n9kXbV.js, KW 34
+  carte Kosten & Erlöse : 2 BAUSTELLEN · 0 MIT ERLÖS · 2 NOCH OHNE ERLÖS
+                          0,00 € ERLÖS DER PERIODE
+                          P-TEST17-STORNO : ⬆ 88,00 € · VERLUST -88,00 €
+                          champs Kasten (2) : "" et ""   (lus à input.value)
+  Baustellen-Postfach   : OHNE LN: 1 · OHNE RE: 2
+                          Do 20.08.26 → LN ✓ / RE —
+                          RECHNUNG : « Noch keine Rechnung zugeordnet. »
+  LN ▸ Rechnungen       : 0/5 ZUGEORDNET · 5 OHNE RECHNUNG IM REGISTER
+  state:finanzen        : rechnungen = []   (v61)
+
+ACTION
+  porte « 2 · Manuell » de la carte P-TEST17-STORNO
+  Nr. = P-N286-C · Betrag = 250.49 · période pré-remplie gardée
+  (2026-08-20 → 2026-08-20) · bezahlt coché · speichern ✓
+  — les quatre valeurs relues à input.value / .checked AVANT le clic
+
+AFTER (B)
+  carte                 : 1 MIT ERLÖS · 1 NOCH OHNE ERLÖS
+                          250,49 € ERLÖS DER PERIODE
+                          ⬇ 250,49 € · ⬆ 88,00 € · GEWINN 162,49 €
+                          Do., 20.08. = 250,49 € · 88,00 € · – · – · 162,49 €
+                          puce : NR. P-N286-C · 250,49 € · BEZAHLT
+                          Kasten : « NR. P-N286-C NICHT IM REGISTER »
+  Baustellen-Postfach   : OHNE RE: 1
+                          Do 20.08.26 → LN ✓ / RE ✓
+                          🧾 P-N286-C · MANUELL ERFASST · 2026-08-20
+                             · 250,49 € · BEZAHLT · wilfried_r@yahoo.fr · 20.08.26
+  LN ▸ Rechnungen       : 1/5 ZUGEORDNET · 4 OHNE RECHNUNG
+                          P-TEST17-STORNO · NR. P-N286-C
+                          · 250 €  ←←← L'ÉCART, MESURÉ
+                          · manuell erfasst · nicht im Register
+                          · wilfried_r@yahoo.fr · RE ✓
+                          occurrences de « 250,49 » sur cette page : 0
+
+EXPECTED_CHANGES
+  ✔ +1 MIT ERLÖS, Erlös de la période = le montant saisi, au cent
+  ✔ GEWINN = 250,49 − 88,00 = 162,49 €   (arithmétique de la carte, juste)
+  ✔ OHNE RE 2 → 1, RE ✓ posé sur le seul jour d'Einsatz
+  ✔ ZUGEORDNET 0 → 1, OHNE RECHNUNG 5 → 4
+  ✔ le numéro descend sur le Kasten (propagateNr, réparé au n°278)
+
+UNEXPECTED_CHANGES
+  ✘ AUCUN état inattendu. L'ÉCART N'EST PAS UN CHANGEMENT D'ÉTAT :
+    c'est le MÊME nombre publié différemment par le troisième écran.
+    88,00 € de Lohn inchangés · P-TEST48-ZUSCHLAG intact (0,00 €)
+    · 323 bezahlte Rechnung(en) inchangé · Tankbeleg 7,00 € intact
+
+INTERMÉDIAIRE — retrait par le « × » de la carte
+  carte                 : 0 MIT ERLÖS · 0,00 € · VERLUST -88,00 €
+  LN ▸ Rechnungen       : NR. P-N286-C · nicht im Register · RE FEHLT
+                          → l'euro disparaît du LN DANS LE MÊME MOUVEMENT :
+                            il LIT, il ne mémorise pas (SINGLE_SOURCE)
+  Kasten                : input.value = "P-N286-C"  (le numéro survit)
+
+AFTER (A′) — « ✕ aufheben » au module LN
+  carte                 : 0 MIT ERLÖS · 2 NOCH OHNE ERLÖS · 0,00 €
+                          VERLUST -88,00 € · champs Kasten "" et ""
+  Baustellen-Postfach   : OHNE LN: 1 · OHNE RE: 2 · Do 20.08.26 → LN ✓ / RE —
+                          « Noch keine Rechnung zugeordnet. »
+  LN ▸ Rechnungen       : 0/5 ZUGEORDNET · 5 OHNE RECHNUNG · 0 × « P-N286-C »
+  state:finanzen        : rechnungen = []   (v62)
+  → SOL RENDU À L'IDENTIQUE, aucun objet P-* laissé en production
+```
+
+**LECTURE HORS ÉCRAN, EN LECTURE SEULE** (`window.storage.get`, le pont réel) :
+`state:rechnreg`, stand `2026-08-11T18:39:57.184Z`, **413 lignes**, dont **310 à
+centimes**. Somme `eingNetto` **2 117 112,93 €** ; somme des mêmes valeurs
+arrondies comme le LN les affiche **2 117 134,00 €** → **21,07 €** d'écart
+cumulé, écart maximal **0,50 €** sur une ligne.
+
+`console error` **0** · **2 018 requêtes `/rest/v1/` TOUTES `[200]`**
+(2 004 GET + 14 PATCH), zéro 4xx/5xx sur tout le tick.

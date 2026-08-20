@@ -10,6 +10,34 @@ export const clean=(x)=>String(x??"").replace(/\s+/g," ").trim();
 export const isX=(x)=>["x","X","1","ja","JA","Ja","✓"].includes(clean(x));
 export const euro=(n)=>`${Number(n||0).toFixed(2).replace(".",",")} €`;
 // ============================================================
+//  20.08 · DÉFAUT n°286 — LE MODULE LN ARRONDISSAIT L'EURO À L'ENTIER.
+//
+//  Mesuré en production (chunk index-B2n9kXbV.js) : UNE recette de
+//  250,49 € saisie par la porte « 2 · Manuell », trois écrans à la suite :
+//
+//      Kosten & Erlöse ▸ carte      250,49 €
+//      Baustellen-Postfach          250,49 €
+//      LN ▸ Rechnungen              250 €     ← 0,49 € résolus en silence
+//
+//  Et ce n'est pas l'objet de test qui souffre. Le Rechnungsausgang
+//  importé (stand 11.08.2026, lu au pont) porte 310 lignes à centimes sur
+//  413 : `Nr. 2167` vaut 1686,63 € et s'affiche « 1687 € », `Nr. 2174`
+//  vaut 7898,92 € et s'affiche « 7899 € ». Écart maximal 0,50 € par
+//  ligne ; sur les 2 117 112,93 € du registre, 21,07 € d'écart cumulé
+//  entre ce que la maison a encaissé et ce que cet écran annonce.
+//
+//  FAMILLE (ii) — une valeur que personne ne relit : les centimes sont
+//  dans la donnée, deux écrans les lisent, le troisième les jette.
+//
+//  La maison a DÉJÀ son autorité de format — `euro`, ci-dessus. Le module
+//  LN en avait recopié une variante privée dans DEUX composants
+//  (`RechnungAbgleich.jsx`, `LnManagementView.jsx`). `euroOderStrich`
+//  garde le tiret que ces écrans emploient pour « aucun montant connu » —
+//  qui n'est pas « 0,00 € » — et délègue le reste à `euro`. Une autorité,
+//  pas une troisième copie.
+// ============================================================
+export const euroOderStrich=(v)=>(v==null||v==="")?"—":euro(v);
+// ============================================================
 //  12.08 · DÉFAUT n°90 — LES POURCENTAGES ÉCHAPPAIENT AU FORMAT ALLEMAND
 //  QUE TOUS LES MONTANTS RESPECTENT.
 //
