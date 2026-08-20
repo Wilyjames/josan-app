@@ -248,3 +248,23 @@ aussi pour le RÉCIT que la personne lit d'elle-même. `MEIN VERLAUF` de
 `OPEN` sur ce nœud → `RETEST-QUEUE` `P2` l.150. **Aucune question n'est ouverte
 à Wilfrid** : la norme violée est celle que le module s'est écrite à lui-même au
 `n°157`, pas une lecture du Wortlaut.
+
+
+---
+
+## 20.08 — clause l.137, nœud `#meinVerlauf` : `OPEN` → `COVERED`
+
+| clause | TEST / RETEST | Kette | Axe | fonction / nœud | preuve écran | dernier commit | état |
+|---|---|---|---|---|---|---|---|
+| **§ Material — suivi en temps réel** (l.137, verbatim : « **il doit pouvoir suivre tt ces materiel en temps reel** ») — portée retenue **sur ce nœud** : le suivi vaut aussi pour le récit que la personne lit d'elle-même, et **dans les deux sens** | RETEST `P2` l.150 (défaut `n°296`) | — (P1) | — | `material/logic.js#meinVerlauf` ← `#entlastendeRueckgaben` ← `#verteilungRejeu` | carte MA `T4-MA-STORNO` sur `index-CC1A6IK4.js` : `MEIN VERLAUF` **(21) → (29)**, ligne de tête « ↩ zurückgebracht · T12-C · **1** · **13:13** » sous un bandeau **(0)** inchangé ; dettes réelles **34** = décharges réelles **34** | (ce tick) | **COVERED** |
+
+**LA RÉSERVE DE LA SECTION PRÉCÉDENTE EST LEVÉE.** Elle disait : « `MEIN VERLAUF`
+de `T4-MA-STORNO` montre encore "mitgenommen · 1" sans sa décharge (racine :
+`#meinVerlauf`, garde `einheitNr == null`, l. 1588) ». La garde n'est plus le
+seul chemin : le rejeu de `traegerAnteile` est devenu la troisième porte.
+
+**ET LA PHRASE QUI SUIVAIT RESTE VRAIE, MOT POUR MOT** : « Aucune question n'est
+ouverte à Wilfrid — la norme violée est celle que le module s'est écrite à
+lui-même au `n°157`, pas une lecture du Wortlaut. » Ce tick n'a donc **inventé
+aucune règle métier** : il applique une norme déjà écrite dans le dépôt, deux
+fois, par la maison elle-même.

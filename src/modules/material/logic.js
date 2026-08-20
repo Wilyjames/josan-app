@@ -1225,21 +1225,30 @@ export function stornoReichweite(bewegungen, position) {
 //  storno/fehlschlag y vaut +n −n = 0 des deux côtés). Les parts ne peuvent
 //  plus totaliser plus que le tout, ni contredire la vue personnelle.
 // ------------------------------------------------------------------
-export function traegerAnteile(bewegungen, { artikelId, baustelle, menge } = {},
-  istAusgeschlossen = () => false) {
-  // n°295 : la lecture est désormais CHRONOLOGIQUE (du plus ancien au plus
-  // récent) — un retour ne peut décharger que des porteurs déjà servis.
-  const aufBs = [...(bewegungen || [])]
-    .filter((x) => x && x.artikelId === artikelId && normName(x.baustelle) === normName(baustelle))
-    .sort((x, y) => String(x.ts || "").localeCompare(String(y.ts || "")));
+// ------------------------------------------------------------------
+//  n°296 — LE REJEU RENDAIT UNE MOITIÉ ET JETAIT L'AUTRE.
+//
+//  Ce rejeu chronologique connaît DEUX faits : qui porte encore (le solde),
+//  et QUI CHAQUE RETOUR A DÉCHARGÉ. Il ne rendait que le premier. Faute de
+//  pouvoir demander le second, l'historique personnel (`meinVerlauf`) s'est
+//  écrit sa propre règle, plus courte — et il a manqué la reprise ORDINAIRE
+//  au comptoir (l.150 de la file, mesurée le 20.08 : 13 retours sur 40 sont
+//  muets chez celui qu'ils déchargent). Un fait, une autorité : le rejeu est
+//  extrait ici et rend les deux moitiés à ses deux lecteurs.
+//
+//  `aufBs` arrive DÉJÀ filtré sur le couple article × Baustelle et trié du
+//  plus ancien au plus récent ; `jeId` est construit une seule fois par
+//  l'appelant, pour qu'un lecteur qui parcourt tous les couples reste en
+//  O(n log n) et non en O(couples × n).
+// ------------------------------------------------------------------
+function verteilungRejeu(aufBs, { bewegungen = [], jeId = new Map(), istAusgeschlossen = () => false } = {}) {
   const raus = (b) => !!b && !!(b.storniert || b.fehlgeschlagen || istAusgeschlossen(b));
-  const jeId = new Map((bewegungen || []).map((b) => [b && b.id, b]));
   const r2 = (n) => Math.round(n * 100) / 100;
-  const saldo = new Map(); const letzteJe = new Map();
+  const saldo = new Map(); const letzteJe = new Map(); const entlastetJe = new Map();
   // Décharger `m` pièces : d'abord celui qui a booké s'il porte vraiment, puis
   // les porteurs du dernier servi au premier. On ne descend jamais sous zéro :
   // un solde négatif serait un fantôme de plus, et c'est ce fantôme le défaut.
-  const entlasten = (k0, m) => {
+  const entlasten = (b, k0, m) => {
     let rest = m;
     const reihe = [...letzteJe.keys()]
       .sort((x, y) => String(letzteJe.get(y).ts || "").localeCompare(String(letzteJe.get(x).ts || "")));
@@ -1249,6 +1258,9 @@ export function traegerAnteile(bewegungen, { artikelId, baustelle, menge } = {},
       if (s <= 0) continue;
       const ab = Math.min(s, rest);
       saldo.set(k, r2(s - ab)); rest = r2(rest - ab);
+      // La moitié qu'on jetait : ce retour-ci vient de décharger `k` de `ab`.
+      const je = entlastetJe.get(b) || new Map();
+      je.set(k, r2((je.get(k) || 0) + ab)); entlastetJe.set(b, je);
     }
   };
   for (const b of aufBs) {
@@ -1277,8 +1289,20 @@ export function traegerAnteile(bewegungen, { artikelId, baustelle, menge } = {},
     const wer = clean(halterBei ? halterBei.empfaenger : b.wer);
     // ② personne n'est nommé, ou le nommé ne porte rien ici : ce sont les
     //    porteurs qui rendent, pas l'opérateur qui tient le stylo.
-    entlasten(wer ? wer.toLowerCase() : "", m);
+    entlasten(b, wer ? wer.toLowerCase() : "", m);
   }
+  return { saldo, letzteJe, entlastetJe };
+}
+
+export function traegerAnteile(bewegungen, { artikelId, baustelle, menge } = {},
+  istAusgeschlossen = () => false) {
+  // n°295 : la lecture est désormais CHRONOLOGIQUE (du plus ancien au plus
+  // récent) — un retour ne peut décharger que des porteurs déjà servis.
+  const aufBs = [...(bewegungen || [])]
+    .filter((x) => x && x.artikelId === artikelId && normName(x.baustelle) === normName(baustelle))
+    .sort((x, y) => String(x.ts || "").localeCompare(String(y.ts || "")));
+  const jeId = new Map((bewegungen || []).map((b) => [b && b.id, b]));
+  const { saldo, letzteJe } = verteilungRejeu(aufBs, { bewegungen, jeId, istAusgeschlossen });
   const traeger = [...letzteJe.keys()].filter((k) => (saldo.get(k) || 0) > 0)
     .sort((x, y) => String(letzteJe.get(y).ts || "").localeCompare(String(letzteJe.get(x).ts || "")));
   const anteile = [];
@@ -1292,6 +1316,39 @@ export function traegerAnteile(bewegungen, { artikelId, baustelle, menge } = {},
     anteile.push({ name: clean(b.empfaenger), menge: teil, bewegung: b });
   }
   return { anteile, rest };
+}
+
+// ------------------------------------------------------------------
+//  n°296 — LES RETOURS QUI ME DÉCHARGENT, QUEL QUE SOIT L'AUTEUR.
+//
+//  L'autre moitié du rejeu, offerte à l'historique personnel. On parcourt
+//  chaque couple article × Baustelle une seule fois et on retient les
+//  Rückgaben dont la part déchargée à mon nom est > 0. Retour : les
+//  MOUVEMENTS eux-mêmes, avec la quantité qui m'a été retirée (`meinAnteil`),
+//  parce qu'un registre doit dire combien, pas seulement que.
+// ------------------------------------------------------------------
+export function entlastendeRueckgaben(bewegungen, { maName = "" } = {},
+  istAusgeschlossen = () => false) {
+  const name = clean(maName).toLowerCase();
+  if (!name) return [];
+  const jeId = new Map((bewegungen || []).map((b) => [b && b.id, b]));
+  const koppel = new Map();
+  for (const b of bewegungen || []) {
+    if (!b || !b.artikelId) continue;
+    const k = `${b.artikelId}|${normName(b.baustelle)}`;
+    if (!koppel.has(k)) koppel.set(k, []);
+    koppel.get(k).push(b);
+  }
+  const out = [];
+  for (const gruppe of koppel.values()) {
+    const aufBs = [...gruppe].sort((x, y) => String(x.ts || "").localeCompare(String(y.ts || "")));
+    const { entlastetJe } = verteilungRejeu(aufBs, { bewegungen, jeId, istAusgeschlossen });
+    for (const [b, je] of entlastetJe) {
+      const teil = je.get(name) || 0;
+      if (teil > 0) out.push({ bewegung: b, meinAnteil: teil });
+    }
+  }
+  return out;
 }
 
 // ------------------------------------------------------------------
@@ -1590,9 +1647,34 @@ export function meinVerlauf(bewegungen, rueckgaben, { maId = null, maName = "", 
     // Sans `id` on ne prouve rien : on compare l'objet, jamais un `undefined`.
     return !!ausg && (ausg.id ? meineAusgaben.has(ausg.id) : clean(ausg.empfaenger).toLowerCase() === name);
   };
+  // n°296 — LA TROISIÈME PORTE, ET C'EST CELLE DU SOLDE.
+  //
+  // Les deux premières demandent à l'ÉCRITURE de porter la preuve : un lien
+  // explicite, ou un numéro d'unité. Une reprise ORDINAIRE au comptoir n'a ni
+  // l'un ni l'autre — elle n'annule rien, elle rend, et la pièce n'est pas
+  // numérotée. Le déclencheur ne s'armait donc jamais (famille iii), et le
+  // registre affichait « mitgenommen » sans jamais dire « rendu » : mesuré en
+  // production le 20.08 sur la carte de T4-MA-STORNO — « MEIN VERLAUF (21) »,
+  // dernière ligne « ➡ mitgenommen · T12-C · 1 · 13:09 », aucune décharge en
+  // face, sous un bandeau « ✓ Alles zurückgegeben ». C'est exactement l'image
+  // que le n°157 existait pour faire disparaître.
+  //
+  // La réponse n'est pas une quatrième règle : c'est de demander à celui qui
+  // SAIT. `traegerAnteile` (n°265, n°295) rejoue déjà la position dans l'ordre
+  // et sait qui chaque retour a déchargé ; `meinMaterial` lui délègue le solde
+  // depuis le n°295. L'historique lui délègue à son tour — SINGLE_SOURCE : le
+  // bandeau et les lignes ne peuvent plus se contredire, par construction.
+  const rejeu = new Map(entlastendeRueckgaben(bewegungen, { maName }).map((e) => [e.bewegung, e.meinAnteil]));
+  const meinLink = (b) => [b.stornoVon, b.fehlschlagVon, b.annahmeVon]
+    .some((ref) => ref && meineAusgaben.has(ref));
   const entlastung = (bewegungen || []).filter((b) => b.typ === "rueckgabe" && !meins(b)
-    && ([b.stornoVon, b.fehlschlagVon, b.annahmeVon].some((ref) => ref && meineAusgaben.has(ref))
-      || meineEinheit(b)));
+    && (meinLink(b) || meineEinheit(b) || rejeu.has(b)))
+    // Un écran personnel dit MA part, pas le total de la position — la norme
+    // que le n°295 a déjà écrite pour la cloche (« 1 Stück », pas les 7 de
+    // T12-C). Les deux portes historiques gardent leur quantité d'origine :
+    // elles décrivent une écriture qui n'a jamais eu qu'un seul destinataire.
+    .map((b) => (rejeu.has(b) && !meinLink(b) && !meineEinheit(b)
+      ? { ...b, menge: rejeu.get(b) } : b));
   const pruefungen = (rueckgaben || [])
     .filter((r) => (maId && r.maId === maId) || (name && clean(r.maName).toLowerCase() === name))
     .map((r) => ({ ...r, id: `pruefung:${r.id}`, typ: "pruefung", ts: r.pruefTs || r.createdAt }));

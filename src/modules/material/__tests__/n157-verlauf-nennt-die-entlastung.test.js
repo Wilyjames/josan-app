@@ -91,12 +91,53 @@ describe("n°157 · UNIT — mon registre porte les deux sens", () => {
     expect(ids, "l'Ausgabe d'Alex apparaît chez Teddy").not.toContain("a9");
   });
 
-  it("⑤ une Rückgabe libre (sans lien) reste hors de mon registre", () => {
+  // ============================================================
+  //  ⑤ RÉVISÉ LE 20.08 PAR LE DÉFAUT n°296 — LA RÈGLE TENUE, LA PHRASE
+  //  CORRIGÉE.
+  //
+  //  Cette clause disait : « une Rückgabe libre (sans lien) reste hors de mon
+  //  registre ». C'était vrai le 15.08 — le module n'avait alors AUCUN moyen
+  //  de savoir qui une reprise anonyme déchargeait, et l'exclure était le seul
+  //  choix honnête. Le n°265 puis le n°295 ont bâti ce moyen : `traegerAnteile`
+  //  rejoue la position dans l'ordre et sait qui chaque retour décharge.
+  //
+  //  DEPUIS, LA PHRASE CONTREDISAIT L'EN-TÊTE DE CE BANC. Mesuré sur CE
+  //  FIXTURE MÊME : après `rx`, `meinMaterial("Teddy")` rend `[]` — le bandeau
+  //  dit déjà « ✓ Alles zurückgegeben ». Garder `rx` hors du registre, c'est
+  //  reconstituer exactement l'écran de TEST 4 que ce défaut existe pour faire
+  //  disparaître : « les deux moitiés vraies séparément et qui se
+  //  contredisent ». Mesuré en production le 20.08 à 15:07 sur la carte de
+  //  T4-MA-STORNO (file de retest, l.150) : « ✓ Alles zurückgegeben » au-dessus
+  //  de « ➡ mitgenommen · 1 · 13:09 » sans décharge en face.
+  //
+  //  La règle de ce banc — « ce qui me CHARGE et ce qui me DÉCHARGE s'inscrivent
+  //  tous deux dans mon registre » — est donc APPLIQUÉE, pas abandonnée. Ce qui
+  //  reste interdit, et qui était le vrai souci de la clause, c'est la FUITE :
+  //  une reprise qui ne me décharge pas ne doit pas entrer chez moi.
+  // ============================================================
+  it("⑤ une Rückgabe libre me décharge SI je porte — et alors elle est dans mon registre", () => {
     const bw = [
       A({ id: "a1", empfaenger: "Teddy", ts: "2026-08-14T08:00:00Z" }),
       R({ id: "rx", ts: "2026-08-14T09:00:00Z" }), // aucun lien : ni storno, ni fehlschlag
     ];
-    expect(meinVerlauf(bw, [], { maName: "Teddy" }).map((b) => b.id)).not.toContain("rx");
+    const inv = [{ id: "art-1", name: "Kegel", standort: "Lager", kategorie: "absperrung" }];
+    expect(meinMaterial(inv, bw, "Teddy"), "le solde le dit déjà déchargé (n°295)").toEqual([]);
+    expect(meinVerlauf(bw, [], { maName: "Teddy" }).map((b) => b.id),
+      "alors le registre le dit aussi — les deux moitiés d'un même écran (n°296)")
+      .toEqual(["rx", "a1"]);
+  });
+
+  it("⑤ bis LA FUITE RESTE INTERDITE — une reprise qui ne me décharge pas n'entre pas", () => {
+    // Ailleurs : autre Baustelle, autre article. Aucun rejeu ne peut m'y voir.
+    const bw = [
+      A({ id: "a1", empfaenger: "Teddy", ts: "2026-08-14T08:00:00Z" }),
+      { ...R({ id: "rw", ts: "2026-08-14T09:00:00Z" }), baustelle: "T12-Z" },
+      { ...R({ id: "rv", ts: "2026-08-14T09:30:00Z" }), artikelId: "art-9" },
+    ];
+    const ids = meinVerlauf(bw, [], { maName: "Teddy" }).map((b) => b.id);
+    expect(ids, "une reprise sur une AUTRE Baustelle ne me regarde pas").not.toContain("rw");
+    expect(ids, "ni une reprise d'un AUTRE article").not.toContain("rv");
+    expect(ids, "et ma dette, elle, reste inscrite").toEqual(["a1"]);
   });
 
   it("⑥ sans nom ni id, aucun registre — et la limite est respectée", () => {

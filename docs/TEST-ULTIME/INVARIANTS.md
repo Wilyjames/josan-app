@@ -1832,3 +1832,33 @@ l'ancien gardait 08:24 sur la même position (article × Baustelle).
 ouvert (`P2` l.150) — et ce tick **confirme sa frontière** : la décharge s'est
 bien inscrite dans le registre de T14-MA-B **parce que la pièce portait un
 numéro d'unité**. Sans numéro, elle resterait muette.
+
+
+---
+
+## 20.08 — `n°296`, mesuré sur les registres de DEUX hommes
+
+**IDENTITY — L'INVARIANT OUVERT DEPUIS LE `n°157` EST FERMÉ.** La frontière que
+le tick précédent avait notée (« la décharge s'inscrit **parce que** la pièce
+porte un numéro d'unité ») n'existe plus : les trois portes du registre sont
+prouvées à l'écran. `T4-MA-STORNO` ne porte plus une dette sans sa décharge.
+
+**MATERIAL — FERMÉ SUR LES DEUX CARTES, PAR LE CALCUL, PAS PAR L'IMPRESSION** :
+· `T4-MA-STORNO` : 29 lignes → dettes réelles **34** = décharges réelles **34** ;
+· `Alex Nguefack` : 24 lignes → **26 − 20 = 6**, exactement son bandeau.
+
+⚠ **LA MÉTHODE DE COMPTAGE FAIT PARTIE DE L'INVARIANT** : une dette annulée
+s'affiche **⊘** ET sa contre-écriture s'affiche comme décharge (`n°157`). Les
+compter d'un seul côté fabrique un faux résidu — ce piège a été rencontré ici,
+puis tranché en rejouant les grand-livres `T12-B` (18 mouvements) et `T12-C`
+(28 mouvements), mouvement par mouvement.
+
+**SINGLE_SOURCE — RENFORCÉ, ET STRUCTURELLEMENT** : le bandeau et les lignes du
+même panneau descendent maintenant du même rejeu. Ils ne peuvent plus diverger
+sans que le rejeu lui-même soit faux — un seul endroit à surveiller au lieu de
+deux à réconcilier.
+
+**AUCUN FANTÔME** : le retour `transfer` de 4 pièces du 14.08 07:23 sur `T12-B`
+n'apparaît dans **aucun** registre — la seule Ausgabe antérieure était
+`STORNIERT`, il ne déchargeait donc personne. Le rejeu ne descend jamais sous
+zéro, et il ne comble pas les trous par politesse.

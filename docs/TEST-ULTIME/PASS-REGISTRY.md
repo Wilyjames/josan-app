@@ -581,3 +581,34 @@ la ligne `P2` l.149 et devient le prochain curseur.
 **LES QUATRE `STALE` DU `n°295` SONT LEVÉS.** `n°264`, `n°290` et `n°293`
 reprennent `FRESH` sans réserve ; `n°265` reprend `FRESH` **avec la portée
 écrite ci-dessus**, jamais élargie en silence.
+
+
+---
+
+## RETEST `P2` l.150 — 20.08, chunk `index-CC1A6IK4.js`
+
+| champ | valeur |
+|---|---|
+| unité | **RETEST `P2` l.150** — le registre personnel muet sur la décharge (pièces **sans** numéro d'unité) |
+| type | RETEST (P2) → **défaut `n°296`** |
+| verdict | **PASS-JOUE** |
+| fraîcheur | `FRESH` |
+| commit | (ce tick — voir `RESUME.LAST_COMMIT`) |
+| build | **`index-CC1A6IK4.js`** · Version ID `6f7191d8-845b-43e4-8c59-75e924feb47e` — chunk vérifié sur le `<script src>` **de la page**, pas sur des métadonnées de service worker |
+| profils | **Geschäftsführung**, vues MA par l'accordéon `MITARBEITER-ANSICHT` (jamais un compte désactivé, jamais de `Abmelden`) |
+| écrans pivots | carte MA `T4-MA-STORNO` ▸ Material (`NOCH BEI MIR` + `MEIN VERLAUF`) · carte MA `Alex Nguefack` ▸ Material |
+| fonctions/nœuds | `material/logic.js#meinVerlauf` · `#entlastendeRueckgaben` (neuve) · `#verteilungRejeu` (interne, extraite) · `#traegerAnteile` · `#meinMaterial` · `MaterialMaBereich.jsx` l.107 · aval `notifications/ereignisse.js#rueckgabeFaelligNotifikationen` |
+| faits autoritaires | `P-TEST40-Kegel` (`M-DAFD86`) · Ausgabe **13:09** / Rückgabe **13:13** `P-n294-20260820-001` sur `T12-C` · grand-livres `T12-B` (18 mouvements) et `T12-C` (28 mouvements) rejoués pas à pas |
+| fingerprint | `meinVerlauf` lit désormais `entlastendeRueckgaben` ; `traegerAnteile` délègue à `verteilungRejeu` — **toute retouche de l'un de ces trois nœuds rend cette preuve `STALE`** |
+| preuve écran | `MEIN VERLAUF` **(21) → (29)**, ligne de tête « ↩ zurückgebracht · T12-C · **1** · **20.08.2026, 13:13** » ; bandeau **(0) ✓ Alles zurückgegeben** inchangé ; Alex **6 · T12-C · seit 08:24** inchangé |
+| banc | `n296` **12/12** (rouge avant : **9/12**) · suite complète **8484/8484** · lint **0** · build `✓ built in 9.87s` |
+| balayage | console `warning` : **0/0** · réseau : **501 `/rest/v1/`, toutes `[200]`** |
+| preuves | `local/n296-01-t4-storno-verlauf-decharge.png` · `local/n296-02-alex-solde-6-inchange-verlauf-decharges.png` · `local/n296-network-restv1.txt` · `local/BANC-n296.log` · `local/BANC-n296-ROUGE-AVANT.log` |
+| mesuré le | 2026-08-20 |
+
+**UNE PREUVE ANCIENNE A ÉTÉ RÉVISÉE, PAS EFFACÉE** : le banc `n157` ⑤ affirmait
+l'inverse de ce verdict. Il disait vrai le 15.08 et faux depuis le `n°295` —
+mesuré sur son propre fixture (`meinMaterial` rend déjà `[]`). La règle du
+`n157` est **appliquée**, sa phrase corrigée, et la garde qu'elle visait
+réellement est écrite en clair (`⑤ bis` : pas de fuite d'une autre Baustelle
+ni d'un autre article).

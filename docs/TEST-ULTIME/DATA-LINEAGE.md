@@ -1142,3 +1142,22 @@ l'établit par un second porteur — deux chemins, même conclusion.
 
 **AUCUNE AUTORITÉ NOUVELLE, AUCUNE RÈGLE NOUVELLE.** Ce tick n'a pas touché une
 ligne de code : il mesure ce que le `n°295` avait écrit.
+
+
+---
+
+## 20.08 — `n°296` : « qui ce retour a-t-il déchargé » devient un fait nommé
+
+| fait | autorité | écrivains | déclencheur | consommateurs |
+|---|---|---|---|---|
+| **« quels retours m'ont déchargé, et de combien »** (`meinAnteil`) | **`#verteilungRejeu`** (rejeu chronologique du couple article × Baustelle) via `#entlastendeRueckgaben` | `materialRepository.bewegungBuchen` (Ausgabe, Rückgabe, transfert, storno, fehlschlag) | lecture de la carte MA (`MaterialMaBereich` l.107) | `#meinVerlauf` → `MEIN VERLAUF` |
+
+**UNE DUPLICATION D'AUTORITÉ EST SUPPRIMÉE, PAS AJOUTÉE.** `meinVerlauf`
+calculait sa propre réponse à la question « qui ce retour décharge-t-il ? » —
+deux calculs indépendants pour un seul fait métier, exactement le motif que ce
+registre existe pour traquer. Il n'en reste qu'un : le rejeu. `meinMaterial` y
+était déjà relié depuis le `n°295` ; `meinVerlauf` l'est depuis ce tick.
+
+**CE QUI N'EST PAS UNE RÈGLE NOUVELLE** : l'attribution LIFO, l'exclusion des
+contre-écritures, le plancher à zéro — tout cela est le `n°265` et le `n°295`,
+inchangés et re-mesurés (banc `n296` ⑧, et l'écran d'Alex intact).

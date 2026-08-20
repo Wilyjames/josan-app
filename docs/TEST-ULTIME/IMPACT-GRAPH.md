@@ -1947,3 +1947,27 @@ c'est plus large que ce que la section ci-dessus laissait supposer.
 (`ereignisse.js` l.561) n'a jamais été franchi à l'écran, faute de position
 échue. Il n'est pas sur le chemin du `n°295`, mais il est sur celui de la
 cloche `material_rueckgabe_faellig` → `RETEST-QUEUE` `P3` l.148 et réserve (t).
+
+
+---
+
+## 20.08 — `n°296` : le rejeu devient un nœud partagé
+
+**ARÊTE NOUVELLE, ÉTABLIE PAR LE CODE ET PAR L'ÉCRAN** :
+
+    magasin (materialRepository.bewegungBuchen)
+      -> bewegungen (state:material)
+        -> #verteilungRejeu            <- NOEUD NEUF, autorite unique du rejeu
+          |-> #traegerAnteile -> #positionsTraeger -> RUECKGABEN OFFEN / ECHTZEIT
+          |                   -> #meinMaterial     -> carte MA « NOCH BEI MIR »
+          |                   -> notifications#rueckgabeFaelligNotifikationen -> cloche
+          \-> #entlastendeRueckgaben -> #meinVerlauf -> carte MA « MEIN VERLAUF »
+
+**CE QUE CETTE ARÊTE FERME** : avant le `n°296`, `meinVerlauf` n'était relié à
+aucune autorité — il portait sa propre règle, plus courte. Les deux moitiés du
+MÊME panneau (bandeau et lignes) descendaient de deux lectures différentes ;
+elles descendent maintenant d'une seule.
+
+**CONSÉQUENCE POUR LES PREUVES** : toute retouche de `verteilungRejeu` atteint
+désormais **six** consommateurs d'écran, pas quatre. Les rendre `STALE` ensemble
+est la règle ; c'est le prix de l'autorité unique, et il est voulu.
