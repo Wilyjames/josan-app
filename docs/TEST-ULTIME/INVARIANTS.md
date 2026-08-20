@@ -1176,3 +1176,37 @@ MONEY n'est pas violé au sens du calcul** (aucun euro n'a été créé ni compt
 deux fois ; la ligne perdue ne portait de toute façon aucun euro, avalée par
 `registerNummern`) — **mais la DURABILITÉ de l'écriture n'est pas prouvée**, et
 c'est écrit comme tel : file RETEST `P0` NEUVE, différentiel exact à jouer.
+
+---
+
+## 20.08 · `n°282` — MONEY · TIME · SINGLE_SOURCE
+
+**TIME — chaque heure réelle a UNE destination, et une seule.** C'était
+l'invariant cassé : sous le régime `zuschlag`, les heures au-delà du contrat
+étaient **payées** (`UEZ – 25 %`) **et** retirées du compte (`ist =
+Math.min(ist, soll)`, panneau `« Noch keine AZK-Bewegung »`). Mesuré à l'écran
+le 20.08 sur `T4-MA-STORNO` : 4 h faites, Soll 2 h → **Ist affiché 2**. Deux
+heures réelles n'étaient plus comptées nulle part en tant qu'heures. Après le
+`n°282` : `Ist 4 · Überschreitung 2 · Aufbau +2 · NEU 2` — **prouvé**.
+
+**MONEY — aucun euro inventé, aucun perdu.** Aucune paie réelle ne change : les
+69 Mitarbeiter étaient sur `azk`, mesuré **avant** le code. Témoins immobiles au
+centime après déploiement : Lohn-Monat août 2026 `88,00 € · – · 88,00 € ·
+−6,98 € · 81,02 €`, Summe `19:00 · 88,00 €` ; Nachweis `Gesamt 88,00 €`. Le
+seul euro que le régime aurait versé — **7,50 €** en état `B` — ne peut plus
+naître : `ueberzeitZuschlagFuer` n'existe plus, et `datevZeilen` n'a plus de
+Lohnart `Überzeit (ÜZ)` à écrire (prouvé au banc KETTE, aval).
+
+**SINGLE_SOURCE — obtenu par SOUSTRACTION.** L'excédent avait deux autorités
+concurrentes (`azkMonat` **et** `ueberzeitZuschlagFuer`), arbitrées par un
+réglage par Mitarbeiter que personne ne surveillait. Il n'en reste qu'une :
+`vertrag.js#azkMonat`, qui **ne reçoit aucun Mitarbeiter** — la règle ne peut
+donc plus être déviée par une donnée de fiche. C'est la forme la plus solide de
+cet invariant : non pas « une autorité que tous lisent », mais « une autorité
+que rien ne peut contourner ».
+
+**STATUS · IDENTITY · MATERIAL** : hors sujet, non touchés.
+
+**Re-validation enfilée** : la clause des **cumuls** du TEST 48 lit
+`lohnkosten.zuschlaege` et `A.zuschlaege`, dont la clé `uez` vient de
+disparaître → sa preuve écran du 17.08 est **STALE**, ligne `P1` à la file.

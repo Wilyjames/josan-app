@@ -1262,3 +1262,35 @@ différentiel ont rejoué la carte sans un centime d'écart (`A′` identique à
 présente à l'écran plus d'une minute a disparu seule et n'a pas survécu au
 rechargement. File RETEST `P0` NEUVE — le différentiel décidera si l'arête
 existe.
+
+---
+
+## 20.08 · `n°282` — DES NŒUDS SONT **RETIRÉS** DU GRAPHE, pas déplacés
+
+La rétractation du `n°229` supprime des arêtes au lieu d'en ajouter. Écrit ici
+pour que personne ne les recherche plus tard comme si elles s'étaient perdues.
+
+**Arêtes MORTES** (la fonction source n'existe plus) :
+
+- `ma.ueberzeit` → `vertrag.js#ueberzeitRegel` → `lohn.js#ueberzeitZuschlagFuer` → `nachweis.js#nachweisMonat` → `lohnkosten.zuschlaege.uez` → **Stundenzettel** ;
+- ⋯ → `logic.js#berechneLohnMonat` → `A.zuschlaege["Überzeit (ÜZ)"]` → **Lohn-Monat**, **CSV**, **DATEV** (`#datevZeilen`, Lohnart 81xx), **PDF**, **Excel** ;
+- ⋯ → `logic.js#maVerlauf` → `g.zuschlaege["Überzeit (ÜZ)"]` → **Mitarbeiter-Verlauf** ;
+- `ma.ueberzeit` → `nachweis.js` `ist: Math.min(azkIstStunden, vertrag.stunden)` → **panneau AZK** (l'excédent n'atteignait pas le compte) ;
+- `legacy/App.jsx#LohnSaetze` colonne `ÜZ` → `setMa(id,{ueberzeit})` → `journal("ueberzeit-regel geaendert")` → **Verlauf** (la **huitième** porte du `n°134` : elle passe à **sept**).
+
+**Arête qui reste, et qui est désormais la SEULE** :
+
+`heures payées du mois` → `vertrag.js#azkMonat` (**aucun Mitarbeiter en
+entrée** — donc aucun réglage ne peut la dévier) → `azk.aufbau` →
+`azk.neu` → `nachweis.js#azkVormonatAuto` → **Vormonat du mois suivant** →
+`azkMonat` du mois suivant → **Stundenzettel** + `#azkJournalFuer` → **journal AZK**.
+
+Mesuré aux deux bouts le 20.08 : `NEU(2026-08) = −76` et
+`Vormonat(2026-12) = −76`, lu à `input.value` d'un champ `AUTOMATISCH`.
+
+**Nœud résiduel SANS producteur** (à ne pas confondre avec une arête vivante) :
+`sd.nachweisSaetze.uez` → `nachweis.js#nachweisSaetze` → `lohnkosten.zuschlaege.uez.prozent`
+→ colonne `ÜZ` du Stundenzettel/CSV/PDF. Le **taux** voyage encore ; les
+**heures** valent `0` partout et pour toujours (aucune ligne n'écrit `z.uez`,
+et `zuschlagBasis.uez` n'est jamais alimenté). Retirer la colonne toucherait le
+document remis au Steuerberater : **`Q2` de `FRAGEN-WILFRID.md`, GELÉ.**

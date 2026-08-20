@@ -582,3 +582,26 @@ bancs** : ni `warnung.test.js` ni `notation/repository.test.js` ne touchent
 `globalSuche.js`, `GlobalSearch.jsx` ou `geld.js`, et le banc `n281` est vert
 en isolation (`13/13`) **comme** dans la suite complète des deux passages. La
 ligne `P3` de la file garde son motif, enrichie de cette cinquième mesure.
+
+---
+
+## 20.08 · contention `n°271` — **SIXIÈME** mesure (tick `n°282`)
+
+Même signature, encore : **1ᵉʳ passage** de la suite complète après la
+rétractation → `3 failed | 8290 passed`, dont **UN SEUL** rouge sans assertion
+métier — `interaktion.cloche-tous-profils.test.js > ⑦ … destinataire d'un
+événement de son métier`, **`Test timed out in 20000ms`** (le fichier annonce
+`22229ms` pour 27 tests). Les deux autres rouges du même passage étaient de
+VRAIS retours de banc à faire (`n134` huitième porte, `szenario200.01` régime
+ÜZ) — traités, pas ignorés.
+
+**2ᵉ passage, même code, quelques minutes plus tard** : **8 293/8 293**,
+539/539 fichiers, `EXIT=0`, **149 s** — le fichier de la cloche vert, sans
+qu'une ligne de lui ait changé.
+
+**ÉTAT** : inchangé — `FLAKY` documenté, **pas**
+`FLAKY_INVESTIGATION_REQUIRED`. **Aucune preuve du `n°282` ne repose sur ce
+banc** : `interaktion.cloche-tous-profils.test.js` ne touche ni `vertrag.js`,
+ni `lohn.js`, ni `modules/lohn/**` ; le banc `n282` est vert en isolation
+(`9/9`, 3,05 s) **et** dans les deux passages complets. La ligne `P3` de la
+file garde son motif, enrichie de cette sixième mesure.

@@ -3012,3 +3012,72 @@ du boot**. `console error 0` · **303 `/rest/v1/` toutes `200`**.
 
 **Instrumentation** : **aucune**. Toutes les mesures par les gestes réels de
 l'application et par lecture passive du DOM / de l'arbre React.
+
+---
+
+## 20.08 · `n°282` — LE RÉGIME ÜZ, QUATRE ÉTATS SUR `T4-MA-STORNO`
+
+Sujet choisi parce qu'il est le **seul** porteur du contrat `teilzeit_80`
+(vérifié AVANT de toucher au volume : 67 Mitarbeiter sans contrat, 1 sur
+`teilzeit_80_oz`, 1 sur `teilzeit_80`). Rayon d'impact sur les autres : **nul**.
+
+**BEFORE (A)** — `index-BiQaXqKH.js`, volume par défaut, régime `azk`
+```
+Stand – Arbeitsvertrag : Teilzeit 80 h
+UEZ – 25 %            : —  —  —
+Lohnkosten-Gesamt     : 88,00 €
+AZK  Soll 80 · Ist 4 · Überschreitung 0 · Vormonat 0 · Aufbau — · Abbau 76 · NEU −76
+Journal 2026-08 · AZK Abbau · −76 · « Ist 4 h unter Soll 80 h (Vertrag) » · 0 → −76
+Lohn-Monat : T4-MA-STORNO  88,00 € | – | 88,00 € | −6,98 € | 81,02 €
+```
+
+**ACTION 1** — volume `teilzeit_80` : *(vide)* → **2** (champ Stundenlöhne).
+**AFTER (B0)** — régime toujours `azk`
+```
+Stand – Arbeitsvertrag : Teilzeit 80 h → 2 h
+UEZ – 25 %            : —  —  —          ← l'excédent n'est PAS payé
+Lohnkosten-Gesamt     : 88,00 €          ← inchangé
+AZK  Soll 2 · Ist 4 · Überschreitung 2 · Aufbau 2 · Abbau — · NEU 2
+Journal 2026-08 · AZK Aufbau · +2 · « Ist 4 h über Soll 2 h (Vertrag) » · 0 → 2
+Lohn-Monat : inchangé
+```
+EXPECTED_CHANGES : Soll, Ist/Soll écart, Aufbau, NEU, ligne de journal. **Tenu.**
+UNEXPECTED_CHANGES : **aucun.**
+
+**ACTION 2** — régime de `T4-MA-STORNO` : `azk` → **`zuschlag`**.
+**AFTER (B)**
+```
+UEZ – 25 %            : 2 h  —  7,50 €    ← 2 × 15,00 € × 25 %, SOLL écrit d'avance
+Lohnkosten-Gesamt     : 95,50 €           ← +7,50 €
+AZK  Soll 2 · Ist 2 · Überschreitung 0 · Aufbau — · Abbau — · NEU 0
+Journal : « Noch keine AZK-Bewegung »     ← les 2 heures ont DISPARU du compte
+Lohn-Monat : T4-MA-STORNO 88,00 € | 7,50 € | 95,50 € | −6,98 € | 88,52 €
+Summe      :              88,00 € | 7,50 € | 95,50 € | −6,98 € | 88,52 €
+```
+EXPECTED_CHANGES : ligne ÜZ, Gesamt, Brutto, Auszahlung, plafond de l'Ist.
+**Tenu.** UNEXPECTED_CHANGES : **aucun** — mais l'effet attendu EST le défaut :
+les heures sont payées **et** effacées du compte. C'est ce que le Wortlaut 154
+interdit.
+
+**ACTION 3** — restauration : régime → `azk`, volume → *(vide)*.
+**AFTER (A′)** = **A**, au caractère près, sur les deux écrans.
+
+**ACTION 4** — déploiement `index--qAZ-wJW.js`, puis rejeu de `B0`.
+```
+select de régime sur toute la page : 69 → 0
+en-tête Stundenlöhne : Mitarbeiter · Vertrag · StKl. · Std. · 100SI · …   (plus de « ÜZ »)
+volume 2 h → AZK Soll 2 · Ist 4 · Überschreitung 2 · Aufbau 2 · NEU 2 · UEZ — · Gesamt 88,00 €
+```
+Le même état `B0`, **sans qu'aucun geste de l'application ne puisse encore
+produire `B`**. Sol rendu ensuite : volume vide, `vollzeit_168` toujours `168`.
+
+**CHAÎNE ③, aux deux bouts, après le correctif**
+| bout | écran | valeur lue |
+|---|---|---|
+| amont | Nachweis **2026-08** | `AZK NEU = −76` |
+| aval | Nachweis **2026-12** | `AZK Vormonat = −76` (à `input.value`, champ `AUTOMATISCH`) |
+
+Journal continu : `2026-08 · −76 · 0 → −76` puis `2026-12 · −72,5 · −76 → −148,5`.
+
+`console error` **0** · **617 `/rest/v1/` toutes `200`** · **aucun objet `P-*`
+laissé en production.**

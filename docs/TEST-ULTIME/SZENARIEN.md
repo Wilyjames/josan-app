@@ -69,7 +69,7 @@ nommés sont corrigés/re-mesurés, les réserves sont écrites avec leur motif.
 | 45 | **CLOS le 19.08** ⟵ *ligne réparée depuis le corps l. 19566 — la clause qui restait est JOUÉE À L'ÉCRAN.* Wortlaut 152 : le férié ne se paie qu'au travail réellement fait. Cas ① et ② : `n272` corrigé, déployé, re-mesuré (`index-DpKQAzZi.js`) — décembre 2026 passe de **405,00 € à 165,00 €**, les **240,00 € indus** ne sont plus payés, damier FEIERTAG « — », AZK Ist 15,5 → 7,5, témoin août **immobile à 81,02 €**. **Cas ③ (Büro) = PASS-JOUÉ le 19.08** sur `index-BpHsg73n.js`, sujet `T4-MA-STORNO` : jour Büro `P-N272-BUERO-DEZ` saisi puis validé → **Nachweis Büro** porte `Fr 25.12. Feiertag 8` et **`120,00 €` au Grundlohn NU** (UEZ/NZ/SZ/FZ tous `—`), pendant que **Nachweis Baustelle** et **Lohn-Monat** restent à **`165,00 €`** ; différentiel A→B0→B→A **fermé**, aucun `P-*` ne subsiste | n223 ⟲ *rétracté*, n224 ✔, n225 ✔, **n272 ✔ (①②③)** | écart URLAUB des 7 contrats non-Vollzeit : **levé** par le Wortlaut 153 (voulu, production conforme) |
 | 46 | **CLOS** (PASS-JOUÉ) | n226 ✔ | les 7 surcharges `urlaub:false` (données réelles, antérieures à la trace) : constatées, laissées telles quelles — décision métier à Wilfrid |
 | 47 | **CLOS** (PASS-JOUÉ) | n227 ✔, n228 ✔ | rétroactivité du volume sur les mois NON clos = design assumé (l'écran l'annonce) — le verrou des mois clos se juge au TEST 53 |
-| 48 | **CLOS** (PASS-JOUÉ) — les deux clauses (majorations nuit/dimanche/férié/cumuls · une règle modifiée ne réécrit pas les mois clos) jouées et prouvées ; les **quatre** défauts qu'elles ont nommés sont corrigés, déployés et re-mesurés en production | n229 ✔, n230 ✔, n231 ✔, **n232 ✔** | clause F : la photo tient à l'écran ET à la porte d'export (n231) ; le mot qui la nomme dit enfin « clôture » et non « diplôme » dans les 5 langues (n232) — sans qu'un euro bouge |
+| 48 | **ROUVERT le 20.08** ⟵ *ordre de la ligne `P0` de la file, exécuté avec le `n°282`.* Les deux clauses (majorations nuit/dimanche/férié/**cumuls** · une règle modifiée ne réécrit pas les mois clos) restent jouées et prouvées, **mais l'un des quatre défauts de leur clôture est RÉTRACTÉ** : le `n°229` portait la majoration ÜZ jusqu'aux portes d'export, et Wilfrid a supprimé le régime qui la promettait (Wortlaut 154). La clause des **cumuls** lit `lohnkosten.zuschlaege` et `A.zuschlaege` — les objets mêmes dont le `n°282` a retiré la clé `uez` : la preuve écran de 17.08 est **STALE**, pas fausse. **Ce qu'il reste à rejouer** : le cumul NZ+SZ(+FZ) à l'écran sur `index--qAZ-wJW.js` ou plus récent, et l'accord Nachweis ↔ Lohn-Monat ↔ DATEV au centime (`n°230`). Ligne `P1` ouverte à la file | n229 ⟲ *rétracté (`n282`)*, n230 ✔, n231 ✔, **n232 ✔** | clause F : la photo tient à l'écran ET à la porte d'export (n231) ; le mot qui la nomme dit enfin « clôture » et non « diplôme » dans les 5 langues (n232) — sans qu'un euro bouge |
 | 49 | **CLOS** (PASS-JOUÉ) — Ausfallschicht **payée** et **non payée** dans la paie du mois, jouées sur la même Schicht par différentiel A→B→C→A' | n233 ✔ | la décision « Zuschläge einrechnen » n'atteignait qu'une porte sur trois : le Stundenzettel remis au Mitarbeiter disait 558,00 € quand le DATEV en versait 621,29 € |
 | 50 | **JOUÉ** (PASS-JOUÉ sur 5 clauses : deux Nachweise · deux exports · deux comptes d'heures · le congé ne compte qu'une fois DANS le Nachweis · rien ne se mélange) — **fermeture suspendue au n°235** | n235 ⏳ | le congé compte bien une fois dans le Nachweis, mais l'Urlaub-Verwaltung consomme 5 jours quand le Nachweis n'en reconnaît que 2 — 3 jours déclassés en `Krank` restent débités du solde |
 | 51 | **CLOS** (PASS-JOUÉ) | n236 ✔ | la libération du point contesté ne libérait rien : la clôture ne l'entendait pas |
@@ -20605,3 +20605,109 @@ en silence**, et c'est écrit comme tel.
 
 **Verdict** : **PASS-JOUÉ**. Commits `84ef9aad` (code + banc) et `732f0753`
 (registres).
+
+---
+
+## RETEST `P0` l.7 — LE RÉGIME « ÜZ AUSBEZAHLT » EST RÉTRACTÉ — 20.08.2026
+
+**Unité** : ligne `P0` de la file, ouverte le 19.08 par la décision Q1 de
+Wilfrid (Wortlaut 154). **Verdict : PASS-JOUÉ.** Défaut **`n°282`**, commit
+`1a05bbac`, build **`index--qAZ-wJW.js`** (Version `989dff5f-64ab-4336-ac2c-82476e6404d0`).
+
+### ⓪ La mesure exigée AVANT toute ligne de code
+
+La ligne l'ordonnait mot pour mot : « MESURER en production si un Mitarbeiter
+est réglé sur le régime supprimé — sa paie change, et ce changement doit être
+VU avant d'être subi ». Fait au premier geste du tick, sur `index-BiQaXqKH.js` :
+les **69** Mitarbeiter de l'écran Stundenlöhne lus **par `input.value`** du
+`select` (jamais par l'`innerText` — leçon des pièges), **ZÉRO** sur
+« zuschlag », 69 sur « Überstunden → AZK ». **Aucune paie réelle ne change**,
+il n'y avait donc rien à annoncer à Wilfrid avant de déployer.
+
+### ① Le régime était pourtant VIVANT — différentiel à quatre états
+
+Sujet : **`T4-MA-STORNO`**, choisi parce qu'il est le **seul** porteur du
+contrat `teilzeit_80` (comptage fait avant de toucher au volume : 67 sans
+contrat, 1 sur `teilzeit_80_oz`, 1 sur `teilzeit_80`). Baisser le volume de ce
+contrat n'atteint donc personne d'autre — et c'est réversible d'un champ.
+
+| état | réglage | AZK | ÜZ au Stundenzettel | Gesamt | Lohn-Monat |
+|---|---|---|---|---|---|
+| **A** | volume par défaut (80 h), régime `azk` | Soll 80 · Ist 4 · Abbau **76** · NEU **−76** | `UEZ – 25 % — — —` | **88,00 €** | `88,00 € · – · 88,00 € · −6,98 € · 81,02 €` |
+| **B0** | volume **2 h**, régime `azk` | Soll 2 · Ist 4 · Überschreitung 2 · **Aufbau +2** · NEU **2** | `— — —` | **88,00 €** | inchangé |
+| **B** | volume 2 h, régime **`zuschlag`** | Soll 2 · **Ist plafonné 4 → 2** · Aufbau `—` · NEU **0** · **« Noch keine AZK-Bewegung »** | **`2 h · 7,50 €`** | **95,50 €** | `88,00 € · **7,50 €** · **95,50 €** · −6,98 € · **88,52 €**` |
+| **A′** | sol rendu | identique à **A** | `— — —` | **88,00 €** | identique à **A** |
+
+`B0` est la règle de Wilfrid déjà tenue : l'excédent au compte, **rien** au
+Brutto. `B` est ce qu'il a supprimé : les deux heures **payées** (2 × 15,00 € ×
+25 % = 7,50 €, le SOLL écrit avant le geste, retrouvé au centime) **ET effacées
+du compte**. Un homme y perdait son compte et gagnait une majoration ; ou
+l'inverse, selon le réglage — et le réglage n'appartenait à personne.
+
+### ② Le geste : rétracter, pas compléter
+
+Comme le `n°272` avait retourné les bancs `n°223`/`n°225`/`n°227`, le `n°229`
+est **défait** :
+
+- `lib/vertrag.js` — `UEBERZEIT_REGELN`, `ueberzeitRegel`, `ueberzeitRegelLabel` **retirés** ;
+- `lib/lohn.js` — `ueberzeitZuschlagFuer` **retirée** ;
+- `modules/lohn/nachweis.js` — le plafond `Math.min(azkIstStunden, vertrag.stunden)` **retiré** : `azkIstStunden` entre sans condition ;
+- `modules/lohn/logic.js` — les **deux** blocs ÜZ (porte de paie `berechneLohnMonat` **et** `maVerlauf`) **retirés** ;
+- `LohnBereich.jsx` + écran legacy — la ligne dépliée « Überzeit (Monat) » **retirée** ;
+- Stundenlöhne — **la colonne `ÜZ` elle-même** retirée.
+
+La règle de l'excédent ne vit plus que dans **`vertrag.js#azkMonat`**, qui ne
+reçoit **aucun Mitarbeiter** : plus aucun réglage ne peut la déformer. C'est
+l'invariant **SINGLE_SOURCE** obtenu par soustraction.
+
+### ③ Re-mesure à l'écran — chunk relu au `script[src]` avant tout geste
+
+`index--qAZ-wJW.js`, session tenue au rechargement, profil Geschäftsführung.
+
+- **`select` de régime sur toute la page : 69 → 0** ; options « ÜZ ausbezahlt (+%) » : **0** ;
+- en-tête des Stundenlöhne : `Mitarbeiter · Vertrag · StKl. · Std. · 100SI · 150SA…` — **la colonne `ÜZ` a disparu** (elle était entre `StKl.` et `Std.`) ; la ligne de `T4-MA-STORNO` passe de **3** `select` à **2** ;
+- **Lohn-Monat août 2026 identique au centime à l'état A** : `T4-MA-STORNO 88,00 € · – · 88,00 € · −6,98 € · 81,02 €`, `Summe 3 · 19:00 · 88,00 €` ;
+- **Nachweis août identique caractère pour caractère** : `Grundlohn 4 × 15,00 € = 60,00 €`, `100 – SI 4 × 7,00 € = 28,00 €`, `UEZ – 25 % — — —`, `Gesamt 88,00 €`, AZK `80 / 4 / 0 / 0 / — / 76 / −76`, journal `2026-08 · Abbau −76 · 0 → −76` ;
+- **différentiel `B0` REJOUÉ après le correctif** : volume 2 h → `Überschreitung 2 · Aufbau +2 · NEU 2 · UEZ — · Gesamt 88,00 €`, journal `Ist 4 h über Soll 2 h (Vertrag)` — **et cette fois aucun geste de l'application ne peut envoyer ces 2 h au bulletin** ; sol rendu ensuite (volume vide, `vollzeit_168` toujours `168`).
+
+### ④ La clause ③ du Wortlaut, prouvée aux DEUX bouts
+
+Wilfrid l'a précisée **pendant ce tick** (commit `502e2445`, 20.08) : « l
+überzeit est transferer au mois prochain..les heures supplementaire du mois » —
+les heures ne produisent **aucun effet** dans leur mois, elles **passent** au
+suivant par le report du compteur. Mesuré, sans une saisie humaine :
+
+| bout | écran | valeur |
+|---|---|---|
+| **amont** | Nachweis **août 2026** | **AZK NEU = −76** |
+| **aval** | Nachweis **décembre 2026** | **AZK Vormonat = −76**, lu **à `input.value`** d'un champ marqué `AUTOMATISCH` |
+
+Et le journal raconte la chaîne sans rupture : `2026-08 · Abbau −76 · 0 → −76`
+puis `2026-12 · Abbau −72,5 · −76 → −148,5`. Septembre, octobre et novembre —
+mois non tenus — laissent traverser le solde immobile (`n°227`).
+
+### ⑤ Preuves techniques
+
+`console error` **0** · **617 requêtes `/rest/v1/`, toutes `200`**, zéro 4xx/5xx ·
+banc **`n282` 9/9**, deux étages (UNIT 4 · KETTE 5 dans les deux directions :
+`berechneLohnMonat → datevZeilen` et `nachweisMonat → azkVormonatAuto`),
+**rouge-avant 7/9** mesuré par `git stash` des six fichiers — les échecs nomment
+le défaut mot pour mot (`expected [ 'azk', 'zuschlag' ] to be undefined`,
+`expected 10 to be 15`, `expected [ 'Grundlohn', 'Überzeit (ÜZ)' ] to not
+include`, `expected +0 to be 5`) · **six bancs retournés** (`n229` supprimé,
+`nachweis.test.js`, `vertrag.test.js`, `n134` huit portes → **sept**,
+`szenario200.01`, `szenario.27b`) · `eslint` **0** · suite **8 293/8 293**
+(539 fichiers, `EXIT=0`, 149 s).
+
+### ⑥ Ce qui ne m'appartient pas
+
+Le taux **`ÜZ (Überzeit) %`** des Konditionen et la **colonne `ÜZ`** du
+Stundenzettel n'ont plus de sujet : plus aucun code n'y écrit une heure, ils
+resteront à `—` pour toujours. Les retirer changerait la forme d'un document
+remis au **Steuerberater** — ce n'est pas une décision d'implémentation.
+**`Q2` ouverte dans `FRAGEN-WILFRID.md`, sujet GELÉ** : ni la colonne ni le
+réglage ne sont touchés.
+
+**Aucun objet `P-*` laissé en production.** Le TEST 48 est **rouvert** à
+l'index (le `n°229` était l'un de ses quatre défauts) et une ligne `P1` porte
+le minimum à rejouer.
