@@ -23894,3 +23894,246 @@ cinq entrées de `i18n.auto.js` (**ajouts** seuls). L'`IMPACT-GRAPH` gagne un
 nœud ; **aucun nœud existant n'est déplacé**, donc **aucune preuve tierce ne
 devient `STALE`**. Les trois `STALE` connues (TEST 45 · n223, TEST 45 CLÔTURE,
 TEST 47 · n227) restent inchangées.
+
+---
+
+# RETEST `P3` l.142 — `n°298` · LA RÈGLE ÉTAIT JUSTE, ET PERSONNE NE L'APPELAIT · 20.08.2026
+
+**VERDICT : `PASS-JOUÉ` — joué là où le défaut vit : la porte de git, dans CE
+dépôt, sur le VRAI Wortlaut, sans en changer un octet.** Fraîcheur `FRESH`.
+Défaut `n°298` nommé, corrigé, éprouvé et re-mesuré dans le même tick.
+Famille **(iii) — le déclencheur manquant**. Invariant **IDENTITY**.
+
+> ⚠ **CE DÉFAUT N'A PAS D'ÉCRAN, ET JE NE FAIS PAS SEMBLANT QU'IL EN AIT UN.**
+> Il ne vit pas dans l'application : aucune ligne de `src/` livrable n'a été
+> touchée, aucun chunk n'a été reconstruit, **rien n'a été déployé**. Son
+> terrain est le dépôt et la porte de git ; c'est donc là qu'il a été joué,
+> et c'est git lui-même qui rend le verdict (`EXIT=1`, commit refusé). Le
+> chunk de production reste `index-CmRK5kEf.js` — inchangé, non touché.
+
+## ⓪ LE FAIT, DATÉ PAR GIT — CE QUE LA LIGNE l.142 DEMANDAIT DE TRANCHER
+
+La règle d'unicité des numéros de registre du Wortlaut existait
+(`src/__tests__/szenario.28-rezeptur.test.js` § 1.4), elle était juste, elle
+était lue. **Mais rien ne l'appelait au moment où le fait arrive** — quand une
+entrée `[→ (n)` est ÉCRITE dans `docs/ANFORDERUNGEN-WORTLAUT.md`.
+
+Mesuré, daté par git : entre l'écriture fautive (`11611c0d`, 20.08 03:23:04)
+et sa détection, **deux ticks se sont fermés** (TEST 48 à 04:01, RETEST `P1`
+l.132 à 04:25) sans jamais lancer la suite — aucun des deux ne touchait au
+code. **Cinq correctifs prouvés sont restés immobilisés ~5 h**, parce qu'un
+registre en doublon rougit la recette et bloque tous les déploiements.
+
+L'occurrence était close (renumérotage `155 → 158`, Wilfrid, `44ed09e2`).
+**La cause, elle, était intacte** : la prochaine transcription pouvait rouvrir
+exactement le même trou.
+
+## ① L'ÉTAT MESURÉ AVANT DE DÉCIDER QUOI QUE CE SOIT
+
+| ce que j'ai mesuré | résultat |
+|---|---|
+| registre du Wortlaut aujourd'hui | **140 numéros ≥ 10, aucun doublon, le plus haut = 159** (trous voulus : 13, 15, 145-151) |
+| crochets git actifs dans ce dépôt | `.git/hooks/` ne contient **que des `.sample`** — **aucun crochet actif** |
+| `core.hooksPath` | **non défini** |
+| `.claude/settings.json` (versionné) | **inexistant** ; seul `settings.local.json` existe, **non suivi par git** |
+| `package.json` (piste `prepare` de npm) | **modifié par Wilfrid** (dépendances Capacitor), **intouchable par la campagne** |
+
+La ligne l.142 énumérait trois emplacements possibles. Les trois ont été
+mesurés, et **aucun des trois n'était le bon** :
+
+- **au BOOT du worker** — le worker headless n'écrit JAMAIS le Wortlaut
+  (il est en lecture seule pour lui). Le déclencheur serait posé là où le
+  fait ne se produit pas ;
+- **`.git/hooks`** — le bon INSTANT, mais **non versionné** : le garde
+  disparaîtrait au premier clone ;
+- **`scripts/marathon/*.ps1`** — durable, mais c'est l'outillage qui LANCE
+  les workers : une erreur y arrête le marathon, et surtout **le superviseur
+  n'est pas présent au moment de l'écriture** — il arriverait aussi tard que
+  le BOOT.
+
+## ② DÉCISION (implémentation) + MOTIF
+
+> **DÉCISION** — le déclencheur est posé **à la porte du commit**, dans un
+> dossier de crochets **VERSIONNÉ** (`scripts/githooks/`) que `core.hooksPath`
+> désigne. **MOTIF** : c'est le seul point que TOUS les auteurs traversent —
+> agent comme éditeur de texte — et c'est l'instant où l'écriture devient
+> DURABLE ; il est versionné là où `.git/hooks` ne l'est pas ; et il ne peut
+> pas arrêter le marathon, puisqu'il ne s'exécute que si le Wortlaut est
+> indexé, ce que la campagne ne fait jamais.
+
+> **DÉCISION** — la règle n'est plus écrite dans la recette : elle vit dans
+> **`scripts/wortlaut-registre.mjs`**, unique implémentation, et la recette
+> § 1.4 l'IMPORTE. **MOTIF** : deux appelants, deux copies de la même regex,
+> c'est une divergence qui attend son jour (invariant `SINGLE_SOURCE`
+> appliqué à l'outillage de la campagne).
+
+> **DÉCISION** — le garde **ne propose aucun numéro de remplacement**.
+> **MOTIF** : le Wortlaut est le document de Wilfrid ; numéroter est un acte
+> qui lui appartient, et le registre porte des trous voulus (13, 15,
+> 145-151). Le garde MESURE — le numéro, ses lignes, le plus haut du
+> registre — et s'arrête là.
+
+> **DÉCISION** — sortie **1 uniquement sur un doublon avéré** ; outillage
+> absent (node hors PATH, vérificateur introuvable) = **avertissement
+> VISIBLE et sortie 0**. **MOTIF** : un garde qui bloque pour une raison
+> d'outillage apprend à être contourné — mais un garde muet cacherait son
+> propre manque (leçon « le garde-fou qui cache le manque »).
+
+> **DÉCISION** — **rien n'est déployé ce tick**. **MOTIF** : aucun fichier
+> livrable n'a changé (uniquement `scripts/` et `src/__tests__/`) ; un
+> déploiement ferait tourner la version du service worker et périmerait pour
+> rien les empreintes `LAST_BUILD` inscrites au `PASS-REGISTRY`.
+
+## ③ CE QUI A ÉTÉ ÉCRIT
+
+| fichier | rôle |
+|---|---|
+| `scripts/wortlaut-registre.mjs` **(neuf)** | l'unique implémentation : `pruefeRegister(text)` → `{gesamt, registre, max, hoechste, doublons:[{nummer, zeilen[]}], ok}` · `formatiereBefund(befund)` · `REGISTRE_AB = 10` · CLI `WORTLAUT_REGISTRE=OK\|DOUBLON\|ILLISIBLE` |
+| `scripts/githooks/pre-commit` **(neuf)** | le déclencheur : ne s'exécute que si le Wortlaut est INDEXÉ, juge la version **indexée** (`git show :…`), refuse le commit sur un doublon |
+| `scripts/marathon/run-marathon.ps1` | ré-arme `core.hooksPath` à **chaque tick** (réglage local au clone, donc perdable sans bruit) et journalise `Registre Wortlaut : OK` — bloc **sans aucun `continue`**, il ne peut pas arrêter le marathon |
+| `src/__tests__/szenario.28-rezeptur.test.js` § 1.4 | ne recopie plus la regex : **importe** la même implémentation |
+| `src/__tests__/n298-registre-ausloeser.test.js` **(neuf)** | le banc, deux étages |
+
+## ④ LE VERDICT SUR LE TERRAIN RÉEL — CE DÉPÔT, LE VRAI WORTLAUT, INTACT
+
+Différentiel joué **dans ce dépôt-ci**, avec un **index temporaire**
+(`GIT_INDEX_FILE`) : le vrai fichier n'est jamais modifié, le vrai index
+n'est jamais touché. Seul le CONTENU indexé change entre A et B.
+
+```
+EMPREINTE DU WORTLAUT AVANT : 0b02c0470ead2ef4bfe33f958b5168cddb7f8722
+RESOLUTION PAR GIT LUI-MEME : scripts/githooks/pre-commit
+--- A · le vrai Wortlaut + une ligne neutre : EXIT=0
+    registre du Wortlaut : 140 numeros, aucun doublon (le plus haut : 159).
+--- B · le vrai Wortlaut + « [→ (155) » : EXIT=1
+    registre du Wortlaut : 1 numero(s) en double.
+      (155) apparait 2 fois — lignes 696, 3499
+      le plus haut numero du registre est 159.
+     COMMIT REFUSE — le registre du Wortlaut porte un doublon
+EMPREINTE DU WORTLAUT APRES : 0b02c0470ead2ef4bfe33f958b5168cddb7f8722
+INDEX REEL INTACT : oui (rien d indexe)
+```
+
+Trois faits que cette sortie établit, et qu'aucun banc ne pouvait établir :
+
+1. **`git rev-parse --git-path hooks/pre-commit` répond `scripts/githooks/pre-commit`** — c'est **git lui-même** qui dit qu'il ira chercher CE fichier. Le crochet n'est pas « présent », il est **atteint** ;
+2. le doublon injecté est **le doublon réel du 20.08** (`155`), et le garde cite **les vraies lignes du vrai document — 696 et 3499**. C'est exactement la faute qui a coûté 5 h, prise à la porte ;
+3. **l'empreinte du Wortlaut est identique avant et après** (`0b02c047…`) et rien n'est resté indexé : **la loi de lecture seule a tenu pendant la preuve elle-même**.
+
+Preuve : `docs/AUTOPILOT/local/n298-preuve-depot-reel.txt`.
+
+## ⑤ LE BANC — DEUX ÉTAGES, ET LE ROUGE-AVANT QUI DIT OÙ VIT LE DÉFAUT
+
+`src/__tests__/n298-registre-ausloeser.test.js` — **14/14 vert**.
+
+**UNIT** (la règle par sa surface exportée) : ① registre propre compté ·
+② le doublon est **nommé avec ses lignes**, pas seulement compté · ③ les
+sous-points `(1)(2)(3)` des vieux blocs ne sont pas des numéros de registre
+(`REGISTRE_AB = 10`, et les 4 sous-points sont **vus** — `gesamt` 5 — mais non
+jugés) · ④ le message ne prescrit **rien** (il cite `(155)`, « lignes 1, 3 »,
+le plus haut = 156, et **ne contient pas** « 157 ») · ⑤ le Wortlaut de
+production est propre **aujourd'hui**.
+
+**KETTE** (les vrais voisins : git, le crochet livré, le vérificateur livré,
+copiés tels quels dans un dépôt jetable) :
+⑥ **amont → module** : un `git commit` réel est **REFUSÉ** (`status ≠ 0`,
+« COMMIT REFUSE », « (155) »), et **rien n'entre dans l'histoire** ·
+⑦ un commit propre **passe** · ⑧ **différentiel index/arbre** : index propre +
+arbre sale → **passe** ; index sale + arbre propre → **refusé** (c'est la
+version indexée qui entre dans l'histoire, donc c'est elle qu'on juge) ·
+⑨ le garde **se tait** quand le Wortlaut n'est pas dans le commit — et
+`--no-verify` reste ouvert : **un garde, pas une serrure** ; Wilfrid reste
+maître de son document · ⑩ outillage absent → **passe** avec « garde
+INACTIF » visible.
+**Sens module → aval** : ⑪ ce dépôt pointe bien sur le dossier versionné ·
+⑫ le superviseur le ré-arme et journalise · ⑬ la recette § 1.4 lit la MÊME
+implémentation · ⑭ le motif n'est écrit **qu'à un endroit** (scan de
+`scripts/` + `src/__tests__/` : `["wortlaut-registre.mjs"]`).
+
+**ROUGE-AVANT, MESURÉ EN TROIS ÉTATS** — c'est lui qui dit que le banc teste
+quelque chose :
+
+| état d'avant reconstitué | résultat |
+|---|---|
+| **A** — crochet retiré | **6 rouges / 14** (⑥⑦⑧⑨⑩⑪) |
+| **B** — `core.hooksPath` désarmé + ligne superviseur et recette § 1.4 remises à leur état d'avant (`git stash`) | **4 rouges / 14** (⑪⑫⑬⑭) |
+| **C** — vérificateur retiré en plus | **la suite ne se collecte même pas : « no tests »** |
+
+Union = **9 des 14** tombent quand le déclencheur n'existe pas. Les 5 qui
+restent vertes sont l'étage UNIT — et c'est précisément le piège que ce
+défaut illustre : **une règle juste, verte, et jamais appelée.**
+
+`eslint` **0** sur les trois fichiers JS touchés. Suite complète
+**8 513/8 513** (554 fichiers, 87 s).
+
+⚠ **UN FAUX DÉFAUT ÉVITÉ EN CHEMIN** : la première suite complète a rougi
+**1/8513** — ⑭ en `Test timed out in 20000ms`, **23,4 s sous contention** là
+où il prend **1,6 s** seul (il lit ~600 fichiers, la suite tourne à 4
+workers). Ce n'est pas un défaut d'application, c'est le motif déjà connu de
+la ligne l.105. Corrigé pour ce qu'il est : `readdirSync(withFileTypes)` (un
+`statSync` en moins par entrée) et **timeout explicite à 60 s** sur ce seul
+test, motif écrit dans le banc. Suite re-jouée : **8 513/8 513**.
+
+## ⑥ BALAYAGE DE FAMILLE — LE MOTIF, PAS LE FICHIER
+
+Motif cherché : **« une règle de campagne qui n'existe qu'au bout de la suite
+complète, alors que le fait qu'elle juge arrive ailleurs »**.
+
+- `szenario.28` § 1.1/1.2/1.3 (état des blocs, bloc 27 sauté) — **jugent des
+  documents que la campagne écrit elle-même**, donc le tick qui les modifie
+  lance la suite : pas de trou.
+- § 4.1/4.2/4.3 (migrations) — **déjà déclenchées au bon instant** : la porte
+  `migration-supabase.ps1` rejoue les migrations au banc AVANT la production,
+  à chaque tick, sur ordre du superviseur.
+- **Seul le Wortlaut** est écrit par un auteur que la suite ne suit pas — et
+  c'est le seul document de la campagne qui soit **en lecture seule** pour le
+  worker. C'est ce croisement qui faisait le trou : le seul fichier que la
+  campagne ne peut pas écrire est le seul dont personne ne vérifiait
+  l'écriture.
+- Le motif n'a **aucune autre occurrence** aujourd'hui, et le banc ⑭ verrouille
+  la seule qui pourrait naître : une deuxième copie de la règle.
+
+## ⑦ CE QUI RESTE — ET QUI NE PEUT PAS ÊTRE PROUVÉ DEPUIS CE TICK
+
+**Le bloc ajouté à `run-marathon.ps1` n'a pas pu être exécuté ni parsé
+depuis le worker** : le mur des permissions n'autorise `powershell.exe` que
+pour `migration-supabase.ps1`. Ce qui A été fait à la place, et qui est
+honnêtement moins qu'une exécution :
+
+- **équilibre relu mécaniquement** — `{` 208/`}` 208, `(` 313/`)` 313,
+  guillemets pairs, exactement `+5 accolades / +8 parenthèses / +21 lignes`
+  par rapport à `HEAD` ;
+- **aucune ligne non-ASCII introduite** (les 7 lignes non-ASCII du fichier
+  sont aux lignes 304-307, 310, 414, 455 — toutes antérieures) ;
+- **chaque construction employée existe déjà dans l'outillage** : le couple
+  `& node (Join-Path …) … 2>&1` est copié de `migration-supabase.ps1` l.152,
+  `$Matches[1]` de `run-marathon.ps1` l.532, `try/catch` et
+  `if (Test-Path …) {…} else {…}` du même fichier ;
+- **le bloc ne contient aucun `continue`** et son seul énoncé hors `try` est
+  un `Log` : il ne peut pas détourner la boucle du superviseur.
+
+**La preuve manquante est un fait observable au prochain boot** :
+`docs/AUTOPILOT/local/SUPERVISOR.log` doit porter la ligne
+**`Registre Wortlaut : OK (crochet arme sur scripts/githooks)`**. Ligne
+**`P2` NEUVE ouverte** au `RETEST-QUEUE` pour aller la lire — et si elle
+manque, c'est le bloc qu'il faut retirer, pas le garde : **le banc ⑪ tient
+le désarmement tout seul** (`core.hooksPath` absent → suite rouge).
+
+**Limite assumée et écrite** : `core.hooksPath` est un réglage **local au
+clone**. Dans un clone neuf, le garde est **inerte** tant que personne n'a
+lancé `git config core.hooksPath scripts/githooks`. Le banc ⑪ **échoue** dans
+cet état — c'est voulu : un garde inerte doit se voir, et le message du test
+porte la commande qui l'arme.
+
+## ⑧ SOL RENDU
+
+`docs/ANFORDERUNGEN-WORTLAUT.md` : **empreinte identique avant/après**
+(`0b02c047…`), **jamais ouvert en écriture**. Index réel vide. Les fichiers
+de Wilfrid (`package*.json`, `capacitor.config.json`, le `.docx`) sont
+intacts et **non commités**. Aucun objet `P-*` créé, aucune donnée
+d'exploitation touchée, **aucun déploiement**. Session navigateur inchangée :
+`chefin`, jeton **1921**, `Zahlen-Cockpit`, aucune bascule de profil.
+
+**Invariant IDENTITY** : un numéro de registre désigne **une** exigence et
+une seule — la règle existait, elle a maintenant un déclencheur au moment où
+le fait arrive.

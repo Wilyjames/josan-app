@@ -26,6 +26,7 @@ import { urlaubRest } from "../modules/verwaltung/logic.js";
 import { wendeStatusAn } from "../modules/notifications/logic.js";
 import { lnRepository } from "../modules/ln/repository.js";
 import { verwaltungRepository } from "../modules/verwaltung/repository.js";
+import { pruefeRegister, formatiereBefund } from "../../scripts/wortlaut-registre.mjs";
 
 const lies = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
 const SUIVI = lies("../../docs/josan-implementation-progress.md");
@@ -60,14 +61,17 @@ describe("1 · l'état de la mission, bloc par bloc", () => {
     expect(WORTLAUT).toContain("(78)");
   });
 
+  // n°298 : la règle ne vit plus ici. Elle vit dans scripts/wortlaut-registre.mjs,
+  // que le crochet de commit appelle À L'INSTANT de l'écriture. Cette recette
+  // reste le second filet — mais elle lit la MÊME implémentation, sans quoi les
+  // deux appelants divergeraient au premier ajustement.
   it("1.4 · le registre du Wortlaut est complet et sans double", () => {
-    const nummern = [...WORTLAUT.matchAll(/\[→ \((\d+)\)/g)].map((m) => +m[1]);
-    expect(nummern.length).toBeGreaterThan(60);
-    expect(Math.max(...nummern)).toBeGreaterThanOrEqual(101);
+    const befund = pruefeRegister(WORTLAUT);
+    expect(befund.gesamt).toBeGreaterThan(60);
+    expect(befund.max).toBeGreaterThanOrEqual(101);
     // Les blocs d'interprétation anciens numérotent leurs SOUS-points (1)(2)(3)
     // — seuls les numéros de registre (≥ 10) doivent être uniques.
-    const registre = nummern.filter((n) => n >= 10);
-    expect(new Set(registre).size, "aucun numéro de registre en double").toBe(registre.length);
+    expect(befund.doublons, formatiereBefund(befund)).toEqual([]);
   });
 });
 

@@ -762,3 +762,76 @@ Le geste jumeau — clic sur `Abmelden` **de la Disposition** — mène, lui, à
 `onSignOut` (App l. 1046). **Non joué volontairement** : il détruirait la
 session de campagne, et l'invariant qui compte ici (l'acte du bouton de la vue
 empruntée) est prouvé sans lui.
+
+---
+
+## `n°298` — ÉCRITURE D'UNE ENTRÉE `[→ (n)` DANS LE WORTLAUT · 20.08.2026
+
+**LA TROISIÈME FAMILLE À L'ÉTAT PUR** : la règle existait, elle était juste,
+elle était lue — et **aucun événement ne l'appelait**. Le chemin complet, tel
+qu'il était et tel qu'il est.
+
+### AVANT — le chemin s'arrêtait avant son consommateur
+
+```
+geste           : une entrée « [→ (n) » est ecrite dans docs/ANFORDERUNGEN-WORTLAUT.md
+                  (par une session en conversation DIRECTE avec Wilfrid — jamais par un worker)
+commande        : Write / Edit, puis git add, puis git commit
+ecriture        : le fichier, puis l'objet git, puis l'histoire
+declencheur     : ***AUCUN***
+consommateur    : szenario.28-rezeptur § 1.4  — atteint SEULEMENT quand un tick
+                  ulterieur lance la suite complete, c'est-a-dire quand il touche du CODE
+ecran aval      : aucun ; le symptome sort a la porte du DEPLOIEMENT (suite rouge)
+```
+
+**Le coût mesuré de ce trou** : `11611c0d` (20.08 03:23:04) écrit le doublon ;
+deux ticks se ferment (TEST 48 à 04:01, RETEST `P1` l.132 à 04:25) sans lancer
+la suite ; **cinq correctifs prouvés restent immobilisés ~5 h**.
+
+### APRÈS — le déclencheur est à l'instant où l'écriture devient durable
+
+```
+geste           : une entree « [→ (n) » est ecrite dans le Wortlaut
+commande        : git commit
+declencheur     : *** scripts/githooks/pre-commit ***  (core.hooksPath -> dossier VERSIONNE)
+                  ne s'arme QUE si le Wortlaut est INDEXE ; juge la version INDEXEE
+                  (git show :docs/...), jamais l'arbre de travail
+regle           : scripts/wortlaut-registre.mjs#pruefeRegister   <- UNIQUE implementation
+consommateur 1  : git lui-meme — EXIT=1, le commit N'ENTRE PAS dans l'histoire
+consommateur 2  : szenario.28-rezeptur § 1.4 — meme implementation, second filet
+ecran aval      : le terminal de l'auteur, qui recoit le numero ET ses lignes
+```
+
+**Preuve aux deux bouts, dans ce dépôt, sur le vrai document** :
+
+- **amont → règle** : `git rev-parse --git-path hooks/pre-commit` répond
+  **`scripts/githooks/pre-commit`** — git déclare lui-même qu'il ira chercher
+  ce fichier ; et un `git commit` réel (dépôt jetable, fichiers livrés) est
+  **refusé** avec « COMMIT REFUSE » ;
+- **règle → consommateur** : le verdict remonte jusqu'à git — `EXIT=1`,
+  rien n'entre dans l'histoire — et le message cite **`(155)`, lignes 696 et
+  3499** du **vrai** Wortlaut, dont l'empreinte est **identique avant/après**
+  (`0b02c047…`).
+
+### CE QUE LE DÉCLENCHEUR NE FAIT PAS, ET POURQUOI
+
+- il **ne s'exécute pas** quand le Wortlaut n'est pas dans le commit — donc il
+  **ne peut pas arrêter le marathon**, qui n'indexe jamais ce fichier ;
+- il **ne bloque pas** pour une raison d'outillage (node hors PATH,
+  vérificateur absent) : il **avertit à voix haute** et laisse passer ;
+- il **ne propose aucun numéro** : numéroter le Wortlaut est un acte de
+  Wilfrid ;
+- `git commit --no-verify` reste ouvert : **un garde, pas une serrure**. Un
+  garde qui pourrait enfermer Wilfrid hors de son propre document serait un
+  défaut de plus.
+
+### BALAYAGE — LE MÊME MOTIF AILLEURS
+
+Motif : « une règle de campagne qui n'existe qu'au bout de la suite, alors que
+le fait qu'elle juge arrive ailleurs ». Les autres règles mécaniques de
+`szenario.28` jugent des documents **que la campagne écrit elle-même** (donc
+le tick qui les modifie lance la suite), ou sont **déjà déclenchées au bon
+instant** (les migrations, par la porte `migration-supabase.ps1`, à chaque
+tick, avant la production). **Le Wortlaut était le seul fichier écrit par un
+auteur que la suite ne suit pas — et c'est le seul que le worker n'a pas le
+droit d'écrire.** C'est ce croisement qui faisait le trou.

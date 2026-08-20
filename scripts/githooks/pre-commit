@@ -1,0 +1,64 @@
+#!/bin/sh
+# ============================================================
+#  DEFAUT n298 — LE DECLENCHEUR MANQUANT DU REGISTRE DU WORTLAUT
+#
+#  La regle d'unicite des numeros `[-> (n)` existait et etait juste ;
+#  elle n'etait appelee qu'au bout de la suite complete, donc des HEURES
+#  apres l'ecriture, et elle bloquait alors tous les deploiements.
+#  Ce crochet l'appelle a l'instant ou le fait devient durable : le commit.
+#
+#  POURQUOI ICI ET PAS AILLEURS (decision tracee, cf. SZENARIEN n298) :
+#   - `.git/hooks` n'est pas versionne  -> ce dossier l'est, et
+#     `core.hooksPath` le designe (arme par run-marathon.ps1 a chaque tick) ;
+#   - un crochet d'outil d'agent ne verrait que les ecritures d'agent ;
+#     git voit TOUS les auteurs, y compris un editeur de texte ;
+#   - la porte du deploiement est trop tard : c'est elle que le doublon bloque.
+#
+#  IL NE PEUT PAS ARRETER LE MARATHON : il ne s'execute que si le Wortlaut
+#  est INDEXE (la campagne ne l'indexe jamais, le document est en lecture
+#  seule pour elle) et il sort 0 des que quelque chose d'autre qu'un doublon
+#  cloche. Un garde qui bloque pour une raison d'outillage apprend a etre
+#  contourne.
+# ============================================================
+
+WORTLAUT="docs/ANFORDERUNGEN-WORTLAUT.md"
+
+# 1. Rien a faire si le Wortlaut n'est pas dans ce commit.
+if ! git diff --cached --name-only --diff-filter=ACMR -- "$WORTLAUT" | grep -q .; then
+  exit 0
+fi
+
+TOP=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+PRUEFER="$TOP/scripts/wortlaut-registre.mjs"
+
+# 2. Portes ouvertes : outillage absent = avertissement VISIBLE, jamais un blocage.
+if [ ! -f "$PRUEFER" ]; then
+  echo "wortlaut-registre : $PRUEFER introuvable — garde INACTIF sur ce commit." >&2
+  exit 0
+fi
+if ! command -v node >/dev/null 2>&1; then
+  echo "wortlaut-registre : node absent du PATH — garde INACTIF sur ce commit." >&2
+  exit 0
+fi
+
+# 3. On juge la version INDEXEE, pas celle de l'arbre de travail : c'est
+#    elle qui va entrer dans l'histoire.
+git show ":$WORTLAUT" | node "$PRUEFER" - >/dev/null
+CODE=$?
+
+if [ "$CODE" -ne 1 ]; then
+  exit 0
+fi
+
+echo "" >&2
+echo "------------------------------------------------------------" >&2
+echo " COMMIT REFUSE — le registre du Wortlaut porte un doublon" >&2
+echo "------------------------------------------------------------" >&2
+echo " Le detail est au-dessus : le numero, et les lignes ou il apparait." >&2
+echo " Ce garde ne propose aucun numero de remplacement : le Wortlaut est" >&2
+echo " le document de Wilfrid, lui seul le numerote." >&2
+echo " La meme regle est appliquee par la suite de tests (recette 28, 1.4)," >&2
+echo " donc passer outre (git commit --no-verify) ne supprime pas le" >&2
+echo " probleme : il ressort au prochain deploiement." >&2
+echo "------------------------------------------------------------" >&2
+exit 1

@@ -2001,3 +2001,62 @@ App.jsx l.1047  <MA        onHome={déconnexion réelle}>       ─┤  (le sala
 `STALE`**. Les trois autres consommateurs de `I.logout` (`ProfilWahl`, tiroir
 Dispo, en-tête Dispo) sont **hors** de cette arête — vérifié à l'écran et
 verrouillé au banc (⑫).
+
+---
+
+## `n°298` — LE REGISTRE DU WORTLAUT · nœuds et arêtes · 20.08.2026
+
+Arêtes établies par le **code lu et le geste joué**, jamais supposées.
+
+### Nœuds neufs
+
+| nœud | nature |
+|---|---|
+| `scripts/wortlaut-registre.mjs#pruefeRegister` | la règle — unique implémentation |
+| `scripts/wortlaut-registre.mjs#formatiereBefund` | le message rendu à l'auteur |
+| `scripts/wortlaut-registre.mjs#main` | la porte CLI (`WORTLAUT_REGISTRE=OK\|DOUBLON\|ILLISIBLE`) |
+| `scripts/githooks/pre-commit` | le **déclencheur** — la porte du commit |
+| `core.hooksPath` | le fil qui relie git au dossier versionné (réglage **local au clone**) |
+
+### Arêtes
+
+```
+docs/ANFORDERUNGEN-WORTLAUT.md  --ecrit par-->  session en conversation directe (jamais un worker)
+        |
+        +--indexe (git add)-->  index git
+                                     |
+       core.hooksPath ---designe---> scripts/githooks/pre-commit   [DECLENCHEUR]
+                                     |
+                                     +--git show :<Wortlaut>-->  pruefeRegister   [REGLE]
+                                                                      |
+                                        +---------------------------- +
+                                        |                             |
+                                   formatiereBefund            EXIT 0 / 1
+                                        |                             |
+                                  terminal de l'auteur        git accepte / REFUSE le commit
+                                                                      |
+                                                              l'histoire du depot
+
+szenario.28-rezeptur#1.4  --importe-->  pruefeRegister      [SECOND FILET, meme regle]
+run-marathon.ps1 (bloc registre) --git config--> core.hooksPath   [RE-ARMAGE, chaque tick]
+run-marathon.ps1 (bloc registre) --& node--> main --> SUPERVISOR.log « Registre Wortlaut : … »
+n298 ⑪ (banc) --lit--> core.hooksPath        [le desarmage rougit la suite]
+n298 ⑭ (banc) --scanne--> scripts/ + src/__tests__/   [interdit une 2e copie de la regle]
+```
+
+### Portée sur les preuves existantes
+
+**AUCUNE.** Le tick n'a touché **aucun fichier livrable** : deux fichiers
+neufs sous `scripts/`, un banc neuf, un import et trois assertions dans une
+recette, un bloc ajouté au superviseur. Aucun nœud applicatif existant n'a
+bougé, aucun chunk n'a été reconstruit, **rien n'a été déployé** — donc
+**aucune ligne du `PASS-REGISTRY` ne devient `STALE`**.
+
+### Arête connue mais NON encore observée
+
+`run-marathon.ps1 → core.hooksPath` et `run-marathon.ps1 → SUPERVISOR.log`
+sont **écrites, pas encore vues tourner** : le worker n'a pas le droit
+d'exécuter `powershell.exe` hors `migration-supabase.ps1`. La lecture est
+posée en `RETEST-QUEUE` `P2` l.153, au prochain boot. Le crochet et le banc
+tiennent **sans** cette arête ; c'est elle qui rendrait le ré-armage
+automatique, pas le garde.

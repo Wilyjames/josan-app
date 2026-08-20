@@ -541,6 +541,27 @@ try {
             Write-DesktopFlag "La porte des migrations signale une PERTE DE LIGNES en production (voir MIGRATIONS.log et db-photos). Le marathon continue ses tests mais N'APPLIQUERA plus rien tant que ce n'est pas eclairci."
         }
 
+        # --- Porte du registre du Wortlaut : elle ARME et elle AVERTIT ---
+        # Defaut n298, famille (iii) : la regle d'unicite des numeros
+        # `[-> (n)` n'avait aucun declencheur au moment de l'ecriture. Le
+        # declencheur vit maintenant dans scripts/githooks/pre-commit, que
+        # `core.hooksPath` designe - un reglage LOCAL au clone, donc qui
+        # peut disparaitre sans bruit. On le repose ici a chaque tick :
+        # idempotent, et l'etat du registre est LOGUE, jamais bloquant.
+        # Aucun `continue` dans ce bloc : cette porte ne peut pas arreter
+        # le marathon, seul le crochet de commit refuse quelque chose.
+        $regStatus = "SONDE_MUETTE"
+        try {
+            & git -C $Repo config core.hooksPath "scripts/githooks" 2>&1 | Out-Null
+            $prueferPfad = Join-Path $Repo "scripts\wortlaut-registre.mjs"
+            if (Test-Path $prueferPfad) {
+                $sortie = (& node $prueferPfad (Join-Path $Repo "docs\ANFORDERUNGEN-WORTLAUT.md") 2>&1 | Out-String)
+                if ($sortie -match "WORTLAUT_REGISTRE=([A-Z_]+)") { $regStatus = $Matches[1] }
+            }
+            else { $regStatus = "PRUEFER_ABSENT" }
+        } catch { $regStatus = "SONDE_MUETTE" }
+        Log "Registre Wortlaut : $regStatus (crochet arme sur scripts/githooks)"
+
         # --- Lancement du worker, PROCESSUS SEPARE + MINUTERIE --------
         # -ErrorAction Stop obligatoire : l'echec de Copy-Item est NON
         # terminant en PS 5.1, sans lui le catch ne se declenche jamais.

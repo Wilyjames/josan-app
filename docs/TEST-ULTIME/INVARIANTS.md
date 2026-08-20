@@ -1900,3 +1900,41 @@ annonçait la rupture de cette identité alors que rien ne la touchait.
 **MONEY · MATERIAL · TIME · STATUS** : non touchés — le tick n'écrit aucune
 donnée métier (aucun objet `P-*` créé, aucun stock, aucune heure, aucun euro).
 Réseau du tick : **1005 appels `/rest/v1/`, tous `[200]`**.
+
+---
+
+## IDENTITY — `n°298` · un numéro de registre désigne UNE exigence · 20.08.2026
+
+**L'INVARIANT** : dans `docs/ANFORDERUNGEN-WORTLAUT.md`, un numéro de registre
+`[→ (n)` (n ≥ 10) désigne **une** exigence de Wilfrid et une seule. Deux
+exigences sous le même numéro, et toute la traçabilité clause par clause de la
+campagne — `WORTLAUT-COVERAGE`, les renvois des ledgers, les bancs qui citent
+« Wortlaut 155 » — se met à parler de deux choses à la fois sans le dire.
+
+**ÉTAT MESURÉ CE TICK** : **140 numéros ≥ 10, aucun doublon, le plus haut =
+159**. Trous **voulus** : 13, 15, 145-151 (la numérotation suit les dictées de
+Wilfrid, elle ne remplit pas les vides — c'est pourquoi le garde ne propose
+**aucun** numéro de remplacement).
+
+**CE QUI A CHANGÉ** : l'invariant était **vérifié**, il n'était pas **gardé**.
+La règle ne s'exécutait qu'au bout de la suite complète, donc seulement quand
+un tick touchait du code — mesuré : **~5 h et deux ticks** entre l'écriture du
+doublon (`11611c0d`) et sa découverte, cinq correctifs prouvés immobilisés.
+Depuis ce tick, la violation est prise **à la porte du commit**, avant d'entrer
+dans l'histoire.
+
+**COMMENT IL EST GARDÉ, ET CE QUE LE GARDE NE PEUT PAS** :
+
+| ce qui garde | portée | limite écrite |
+|---|---|---|
+| `scripts/githooks/pre-commit` | tout auteur qui commit dans un clone **armé** — agent comme éditeur de texte | `--no-verify` reste ouvert : **un garde, pas une serrure**. Wilfrid reste maître de son document |
+| `core.hooksPath` | ce clone-ci (**armé et vérifié** : `git rev-parse --git-path hooks/pre-commit` → `scripts/githooks/pre-commit`) | réglage **local au clone** : dans un clone neuf le garde est **inerte** tant qu'on ne l'arme pas |
+| `run-marathon.ps1` (bloc registre) | ré-arme à chaque tick + journalise | **écrit, pas encore observé** → `RETEST-QUEUE` `P2` l.153 |
+| banc `n298` ⑪ | fait **rougir la suite** si `core.hooksPath` est désarmé | c'est le filet du filet : il voit le désarmage, pas le doublon |
+| `szenario.28` § 1.4 | second filet, **même implémentation** (plus de regex recopiée) | ne sort qu'au bout de la suite — c'est le retard que ce défaut corrige |
+
+**PREUVE** : `SZENARIEN.md` l. 23900 · différentiel sur le VRAI document via un
+index temporaire — `EXIT=0` propre, `EXIT=1` sur `(155)` avec ses lignes réelles
+**696 et 3499** — et **empreinte du Wortlaut identique avant/après**
+(`0b02c0470ead2ef4bfe33f958b5168cddb7f8722`) : l'invariant a été prouvé **sans
+que le document soit touché**.

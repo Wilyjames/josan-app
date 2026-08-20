@@ -1,0 +1,115 @@
+#!/usr/bin/env node
+// ============================================================
+//  DÉFAUT n°298 — LE GARDE D'UNICITÉ DU REGISTRE N'AVAIT PAS DE DÉCLENCHEUR
+//
+//  La règle existait, elle était juste, elle était lue :
+//  `src/__tests__/szenario.28-rezeptur.test.js` § 1.4. Mais rien ne
+//  l'appelait AU MOMENT OÙ LE FAIT ARRIVE — quand une entrée `[→ (n)`
+//  est écrite dans docs/ANFORDERUNGEN-WORTLAUT.md. Mesuré, daté par git :
+//  entre l'écriture fautive (11611c0d, 20.08 03:23:04) et sa détection,
+//  DEUX ticks se sont fermés sans jamais lancer la suite — et cinq
+//  correctifs prouvés sont restés immobilisés ~5 h. Famille (iii).
+//
+//  Ce fichier est L'UNIQUE implémentation de la règle. Deux appelants la
+//  partagent — le crochet `scripts/githooks/pre-commit` (au moment du
+//  fait) et la recette § 1.4 (au bout de la suite) — pour qu'ils ne
+//  puissent jamais diverger.
+//
+//  IL MESURE, IL NE DÉCIDE RIEN. Le Wortlaut est le document de Wilfrid :
+//  ce script ne l'écrit pas, ne le corrige pas, ne propose aucun numéro à
+//  sa place. Il constate un doublon et cite les lignes.
+// ============================================================
+
+import { readFileSync } from "node:fs";
+
+/** En dessous de 10, ce sont les SOUS-points (1)(2)(3) des vieux blocs
+ *  d'interprétation — jamais des numéros de registre. Seuil repris tel
+ *  quel de la règle § 1.4, jamais réinventé ici. */
+export const REGISTRE_AB = 10;
+
+const MOTIF = /\[→ \((\d+)\)/g;
+
+/**
+ * Lit le registre d'un Wortlaut et dit s'il porte un doublon.
+ * @param {string} text contenu de docs/ANFORDERUNGEN-WORTLAUT.md
+ * @returns {{gesamt:number, registre:number[], max:number, doublons:Array<{nummer:number, zeilen:number[]}>, hoechste:number, ok:boolean}}
+ */
+export function pruefeRegister(text) {
+  const zeilen = String(text ?? "").split("\n");
+  const treffer = [];
+  zeilen.forEach((zeile, i) => {
+    for (const m of zeile.matchAll(MOTIF)) treffer.push({ nummer: +m[1], zeile: i + 1 });
+  });
+
+  const registre = treffer.filter((t) => t.nummer >= REGISTRE_AB);
+  const proNummer = new Map();
+  for (const t of registre) {
+    if (!proNummer.has(t.nummer)) proNummer.set(t.nummer, []);
+    proNummer.get(t.nummer).push(t.zeile);
+  }
+  const doublons = [...proNummer.entries()]
+    .filter(([, z]) => z.length > 1)
+    .map(([nummer, zeilen2]) => ({ nummer, zeilen: zeilen2 }))
+    .sort((a, b) => a.nummer - b.nummer);
+
+  const nummern = registre.map((t) => t.nummer);
+  return {
+    gesamt: treffer.length,
+    registre: nummern,
+    max: treffer.length ? Math.max(...treffer.map((t) => t.nummer)) : 0,
+    hoechste: nummern.length ? Math.max(...nummern) : 0,
+    doublons,
+    ok: doublons.length === 0,
+  };
+}
+
+/** Le message rendu à l'humain. Il cite ce qui est mesuré — le numéro,
+ *  ses lignes, le plus haut numéro du registre — et RIEN de plus : quel
+ *  numéro poser à la place est une décision de Wilfrid. */
+export function formatiereBefund(befund) {
+  if (befund.ok) return `registre du Wortlaut : ${befund.registre.length} numeros, aucun doublon (le plus haut : ${befund.hoechste}).`;
+  const lignes = befund.doublons.map(
+    (d) => `  (${d.nummer}) apparait ${d.zeilen.length} fois — lignes ${d.zeilen.join(", ")}`,
+  );
+  return [
+    `registre du Wortlaut : ${befund.doublons.length} numero(s) en double.`,
+    ...lignes,
+    `  le plus haut numero du registre est ${befund.hoechste}.`,
+  ].join("\n");
+}
+
+// ------------------------------------------------------------
+//  CLI — `node scripts/wortlaut-registre.mjs [chemin|-]`
+//  Sortie : une ligne WORTLAUT_REGISTRE=OK|DOUBLON|ILLISIBLE
+//  Code de sortie : 1 SEULEMENT sur un doublon avéré. Illisible = 0 :
+//  un garde qui bloque pour une raison d'outillage vaut moins que pas
+//  de garde du tout, parce qu'il apprend à passer outre.
+// ------------------------------------------------------------
+function lisEntree(chemin) {
+  if (chemin === "-") return readFileSync(0, "utf8");
+  return readFileSync(chemin, "utf8");
+}
+
+export function main(argv) {
+  const chemin = argv[2] || "docs/ANFORDERUNGEN-WORTLAUT.md";
+  let text;
+  try {
+    text = lisEntree(chemin);
+  } catch (e) {
+    process.stdout.write("WORTLAUT_REGISTRE=ILLISIBLE\n");
+    process.stderr.write(`wortlaut-registre : ${chemin} illisible (${e.code || e.message}).\n`);
+    return 0;
+  }
+  const befund = pruefeRegister(text);
+  process.stdout.write(`WORTLAUT_REGISTRE=${befund.ok ? "OK" : "DOUBLON"}\n`);
+  process.stderr.write(formatiereBefund(befund) + "\n");
+  return befund.ok ? 0 : 1;
+}
+
+// Exécuté directement, et non importé par la recette ou par le banc.
+// Le test porte sur argv[1] (le fichier que node a lancé) et non sur
+// import.meta.url : sous Windows les deux formes d'URL divergent d'un
+// slash, et un garde qui ne se déclenche pas est le défaut qu'on corrige.
+if (process.argv[1] && /wortlaut-registre\.mjs$/.test(process.argv[1].replace(/\\/g, "/"))) {
+  process.exit(main(process.argv));
+}

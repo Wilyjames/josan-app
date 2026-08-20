@@ -645,3 +645,39 @@ aucun nœud d'IMPACT-GRAPH déplacé, donc aucune preuve tierce invalidée.
 Le code touché n'a **déplacé aucun nœud existant** de l'IMPACT-GRAPH (fonction
 neuve, un `title`, une icône, cinq traductions) : **aucune preuve tierce ne
 devient `STALE`**.
+
+---
+
+## RETEST `P3` l.142 — `n°298` · LE DÉCLENCHEUR DU REGISTRE DU WORTLAUT · 20.08.2026
+
+| champ | valeur |
+|---|---|
+| unité / type | `RETEST P3 l.142` — constat de campagne (famille **iii**, déclencheur manquant) |
+| verdict | **`PASS-JOUÉ`** — joué sur le terrain du défaut : **la porte de git de ce dépôt**, sur le VRAI Wortlaut |
+| fraîcheur | **`FRESH`** |
+| commit | *(commit de ce tick — `n298 : le registre du Wortlaut se verifie a l instant ou il s ecrit`)* |
+| build production chargé | **AUCUN — rien n'a été déployé.** Chunk inchangé : `index-CmRK5kEf.js` (Version `62117c06-d944-4729-80de-5f7a761e0d84`). Aucun fichier livrable touché |
+| profils / écrans pivots | **sans objet — ce défaut n'a pas d'écran.** Session de campagne inchangée pendant tout le tick (`chefin`, jeton **1921**, `Zahlen-Cockpit`) |
+| modules / nœuds traversés | `scripts/wortlaut-registre.mjs#pruefeRegister` · `#formatiereBefund` · `#REGISTRE_AB` · `#main` (CLI) · `scripts/githooks/pre-commit` · `core.hooksPath` (résolu par git) · `src/__tests__/szenario.28-rezeptur.test.js#1.4` · `scripts/marathon/run-marathon.ps1` (bloc « Porte du registre du Wortlaut ») |
+| faits d'autorité utilisés | registre du Wortlaut : **140 numéros ≥ 10, aucun doublon, le plus haut = 159**, trous voulus 13/15/145-151 · le doublon historique **`(155)`** aux lignes **696 et 3499** · `git rev-parse --git-path hooks/pre-commit` → **`scripts/githooks/pre-commit`** |
+| empreintes | Wortlaut **`0b02c0470ead2ef4bfe33f958b5168cddb7f8722`** — **identique avant et après la preuve** (jamais ouvert en écriture) · `run-marathon.ps1` : accolades **208/208**, parenthèses **313/313** (HEAD : 203/203, 305/305) |
+| preuve | `SZENARIEN.md` l. 23900 · `docs/AUTOPILOT/local/n298-preuve-depot-reel.txt` · `n298-banc.txt` · `n298-rouge-A/B/C.txt` · `n298-suite.txt` · `n298-cli-reel.txt` |
+| banc | `src/__tests__/n298-registre-ausloeser.test.js` — **14/14**, deux étages (UNIT 5 + KETTE 9) ; **rouge-avant 9/14** en union de trois états ; suite complète **8 513/8 513** ; `eslint` **0** |
+
+**AUCUNE PREUVE TIERCE NE DEVIENT `STALE`.** Le tick n'a touché aucun fichier
+livrable : deux fichiers neufs sous `scripts/`, un banc neuf, une ligne
+d'import et trois lignes d'assertion dans une recette, et un bloc ajouté au
+superviseur. **Aucun nœud existant de l'`IMPACT-GRAPH` n'a bougé**, aucun
+chunk n'a été reconstruit, rien n'a été déployé.
+
+**UNE ligne de `RETEST-QUEUE` ouverte par ce tick** (`P2` l.153 — le ré-armage
+du crochet par le superviseur n'est pas encore **observé** : le mur des
+permissions interdit au worker d'exécuter `powershell.exe` hors
+`migration-supabase.ps1`, donc la ligne `Registre Wortlaut : OK` du
+`SUPERVISOR.log` se lit au **prochain boot**).
+
+⚠ **CE QUE CETTE LIGNE DE REGISTRE NE PROUVE PAS** : que le garde soit armé
+dans un clone NEUF. `core.hooksPath` est un réglage **local au clone** ; là où
+il n'a pas été posé, le crochet est **inerte**. C'est le banc ⑪ qui tient
+cette frontière — il **rougit** dans cet état, et son message porte la
+commande qui arme (`git config core.hooksPath scripts/githooks`).
