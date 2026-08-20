@@ -606,8 +606,11 @@ valeurs propres à CHAQUE Mitarbeiter, chaque mois.
    La règle est donc entière et sans variante :
    ① toute heure au-delà du contrat va au COMPTE (Aufbau). Toujours.
    ② elle ne se paie JAMAIS en plus le mois où elle est faite.
-   ③ elle est prise en compte le MOIS SUIVANT — c'est là qu'elle produit
-      son effet, par le report du compteur.
+   ③ les heures supplémentaires DU MOIS sont TRANSFÉRÉES au mois suivant.
+      Wilfrid, 20.08 : « l überzeit est transferer au mois prochain..les
+      heures supplementaire du mois ». Elles ne produisent donc AUCUN
+      effet dans le mois où elles sont faites : elles passent au mois
+      d'après, par le report du compteur, et c'est là qu'elles comptent.
 
    Le n°46 ci-dessus est MODIFIÉ en conséquence : le régime « Zuschlag »
    (heures au-delà du contrat payées avec majoration sans aller au
