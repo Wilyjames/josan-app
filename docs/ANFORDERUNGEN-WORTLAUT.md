@@ -668,7 +668,30 @@ valeurs propres à CHAQUE Mitarbeiter, chaque mois.
    se décide pas dans la campagne. Quiconque veut les retirer doit
    d'abord obtenir de Wilfrid une phrase qui remplace celle-ci.]
 
-« il ya un endroit dans le module statistique ou on importe le rechnungsausgangstabelle excel pour tirer le einahmen d un baustelle..on zuordnen donc un rechnungsnummer au baustelle..cet endroit doit etre synchrone avec le zuordnung qui sefait au baustellepostfach et dans le module leistungsnachweis » (19.08.2026)
+« il faut des numero fixe et saisissable » · « le numero suit le rang de regle » · « pour l instant mais le steueruberater doit avoir la possiblite de mettre ses numero lui meme apres » (20.08.2026)
+
+[→ (159) LOHNART DATEV DES ZUSCHLÄGE — FIXES, SAISISSABLES, RANG PAR
+   DÉFAUT. Réponse de Wilfrid à la question Q3, en trois phrases qui
+   forment UNE règle :
+
+   ① CHAQUE règle de Zuschlag porte un numéro de Lohnart PROPRE, écrit
+      dans le réglage de la règle — plus jamais attribué à la volée dans
+      l'ordre d'apparition de l'export.
+   ② PAR DÉFAUT, le numéro suit le RANG de la règle dans les réglages :
+      Nacht=8100, Sonntag=8101, Feiertag=8102, Samstag=8103 — « pour
+      l'instant ». Ce défaut se pose UNE fois, à la création de la règle.
+   ③ Le numéro est SAISISSABLE : le Steuerberater doit pouvoir mettre
+      SES numéros lui-même, plus tard, au réglet Konditionen — champ
+      modifiable, tracé comme tout réglage de paie (cf. n°226).
+   ④ FIXE veut dire : une fois posé (par défaut ou à la main), le numéro
+      ne bouge PLUS JAMAIS — ni quand une autre règle est désactivée, ni
+      quand une règle est supprimée, ni quand l'ordre change. Le défaut
+      mesuré le 20.08 (désactiver Nacht faisait glisser Sonntag de 8101
+      à 8100, et le ledger du 17.08 portait 8102=ÜZ là où aujourd'hui
+      8102=Feiertag) est exactement ce que cette entrée interdit.
+
+   Les numéros constants existants (1000 Grundlohn, 1001-1004 absences,
+   2000 Abzug) ne changent pas.] tirer le einahmen d un baustelle..on zuordnen donc un rechnungsnummer au baustelle..cet endroit doit etre synchrone avec le zuordnung qui sefait au baustellepostfach et dans le module leistungsnachweis » (19.08.2026)
 
 [→ (155) UNE FACTURE, UN CHANTIER, UNE SEULE AUTORITÉ.
 
