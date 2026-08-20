@@ -24473,3 +24473,118 @@ aucun compte réactivé ; champs de recherche remis à vide, fiche refermée par
 son `×` sans qu'aucun bouton d'action métier soit touché. Les fichiers de
 Wilfrid (`.claude/launch.json`, `package*.json`, `capacitor.config.json`, le
 `.docx`) sont **intacts et non commités**.
+
+---
+
+## RETEST `P2` l.155 — `n°287` rejoué sur le chunk neuf · 20.08.2026 · **CLOSED, `PASS-JOUÉ`**
+
+**POURQUOI CETTE LIGNE EXISTAIT.** Elle n'a jamais été un doute sur le
+correctif. Le `n°300` a **scindé** l'autorité de lecture — `scanTreffer` porte
+désormais les instructions, `scanArtikel` n'est plus que le **juge** qui les
+lit — et la preuve du `n°287` était une preuve d'**ÉCRAN**, prise au champ
+« Code manuell eingeben », sur `index-D2VB697X.js`. Le corps de la fonction a
+changé sous une preuve qui, elle, n'a pas été rejouée. *Un banc vert est le
+ticket d'entrée, jamais le verdict* — y compris, et surtout, quand c'est le
+correctif du worker lui-même qui est en cause.
+
+**LE TERRAIN.** Build **`index-CFQtxrWI.js`**, vérifié aux **deux** bouts :
+`script[src]` de la page **et** `/index.html` relu au serveur avec
+`cache: 'no-store'` — les deux rendent la même empreinte, donc la page n'est
+pas un reste de tick précédent. Profil **Geschäftsführung**, session du profil
+disque **reprise**, aucune ré-authentification. Écran :
+`Material-QR ▸ 📷 Scannen`, l'unique appelant de `scanArtikel` dans toute
+l'application (vérifié au dépôt : `MaterialScan.jsx` l. 36, et rien d'autre —
+les trois autres surfaces appellent `scanTreffer`, la matière brute).
+
+**LE JUGE A TROIS VERDICTS, ET LES TROIS ONT ÉTÉ JOUÉS.** La ligne n'en
+demandait que deux ; le troisième a été ajouté parce que sans lui le refus
+nommé ne se distingue pas d'une panne générale — un refus qui refuse *tout*
+n'est pas un refus, c'est un mur.
+
+① **RÉSOLUTION** — `M-DAFD86-002` (le texte que l'app imprime elle-même sous
+le QR), lu à `input.value` : **12 caractères, exacts**, `Öffnen` passe de
+`disabled: true` à `false`. Résultat : le modal de scan est **remplacé** par
+la fiche **`📦 P-TEST40-Kegel · Einheit 2`** — le titre porte **l'article ET
+l'unité**. Corps de la fiche : **`📦M-DAFD86-002`** (la valeur tapée, rendue
+au caractère près), `Sonstiges · Einheit: Stück`, **`4 im Lager`**,
+**`6 draußen (auf Baustellen)`**, **`Bestand gesamt: 10`**, `🚧 T12-C` **6**,
+et la garde d'unité `🚫 Diese QR-Einheit ist bereits im Lager`. **Les deux
+bouts de la charnière citent la même valeur.** Tous ces chiffres sont
+**identiques à la preuve d'origine du `n°287`** (fiche `PASS-REGISTRY` du
+20.08 : `4 im Lager · 6 draußen · Bestand gesamt: 10`, `🚧 T12-C 6`).
+
+② **REFUS NOMMÉ** — `M-MAGNET`, le code que **deux** articles se disputent.
+Toast capturé **au caractère près** :
+« **Dieser Code gehört zu mehreren Artikeln — bitte in der Artikelliste
+öffnen: FA Magnet / Gleismagnet bis 1000 Hz** » (classe `toast err`).
+**Identique à la preuve d'origine.** Et le geste est prouvé par ce qu'il
+**ne fait pas** : le modal de scan **reste ouvert**, le champ **conserve**
+`M-MAGNET`, aucune fiche ne s'ouvre — l'application ne tranche pas à la place
+de l'homme, elle **nomme** ceux qui se disputent le code.
+
+③ **REFUS ORDINAIRE (différentiel)** — `M-ZZZZZZ`, code qui n'existe pas :
+« **Kein Artikel zu diesem Code gefunden** », `toast err`. **Un texte
+DIFFÉRENT du ②** — donc le juge *discrimine* : il sait dire « je n'en trouve
+aucun » et « j'en trouve plusieurs » et ce ne sont pas le même mot.
+
+**LE PIÈGE DU TOAST, ET COMMENT IL A ÉTÉ PAYÉ.** Au premier passage du ②, la
+lecture du DOM est arrivée **un appel trop tard** : le toast avait déjà
+disparu, `document.body.innerText` n'en portait plus rien. Conclure « pas de
+toast » aurait été un **faux défaut** ; conclure « toast présent » aurait été
+une invention. Le geste a donc été **rejoué avec un `MutationObserver` armé
+AVANT** — deux appels distincts, jamais armer et mesurer dans le même bloc
+synchrone (leçon « un geste par appel »). La reprise était **sûre par le
+code** : sur la branche `mehrdeutig`, `MaterialScan.jsx` l. 40-44 rend `false`
+**sans** mettre à jour `letzterScan` (l. 45, atteinte seulement au succès) —
+l'anti-double-scan des 5 secondes ne pouvait donc pas se déclencher. Vérifié
+au dépôt avant le geste, pas espéré.
+
+**INSTRUMENTATION RENDUE DANS LE MÊME TICK** : observateur `disconnect()`,
+`window.__rt155` et `window.__rt155obs` **supprimés**, champ remis à vide par
+le setter natif + `input` bubblé (React relit la valeur), modal refermé par
+son `×`. Aucun bouton métier — `➡ Materialausgabe starten` et
+`↩ Zurücknehmen` — n'a été approché.
+
+**SANTÉ ET SOL RENDU.** Console niveau `warning` : **0 erreur, 0
+avertissement**. Réseau : **937** appels `/rest/v1/`, **937 `GET`**,
+**937 `[200]`** — **zéro `POST`/`PATCH`/`PUT`/`DELETE`, zéro 4xx/5xx** :
+**aucune écriture en production de tout le tick**, ce que la nature de
+l'unité exigeait (une lecture). `MATERIAL` : `Bestand gesamt 10 = 4 im Lager
++ 6 draußen`, avant comme après. `IDENTITY` : `M-MAGNET` désigne deux objets
+distincts, l'écran le **DIT** au lieu d'en élire un.
+
+**CE QUI RESTE, ET QUI N'EST PAS À MOI.** La collision `M-MAGNET`
+**elle-même n'est toujours pas réparée** — l'écran la nomme, il ne la corrige
+pas. Corriger une Stammdaten est une décision de **Wilfrid**, pas du worker.
+La `RESERVE (q)` est **maintenue** : `matCodeKollisionen` n'a toujours aucun
+consommateur d'écran.
+
+**ARTEFACT D'OUTIL, NOMMÉ POUR N'ÊTRE PAS PRIS POUR UN DÉFAUT.** La capture
+*ciblée sur l'élément* a expiré (`waiting for element to be stable`) ; la
+capture *plein cadre* a réussi dans la foulée, et tous les appels navigateur
+suivants ont répondu. Ce n'est donc ni un navigateur coincé (la loi exige
+**3** expirations sur **2** outils différents) ni un défaut de
+l'application : c'est une instabilité de rendu du modal. Preuve conservée :
+`local/rt155-n287-moitie1-M-DAFD86-002.png` (plein cadre) et
+`local/rt155-reseau.txt` (937 lignes). Le texte des deux toasts est prouvé
+**par le DOM au moment de l'insertion**, pas par l'image — et c'est la
+meilleure preuve des deux, l'image n'aurait montré qu'un toast déjà éteint.
+
+**RÉPARATION DE PERSISTANCE FAITE AU PASSAGE (§6b).** La réconciliation de
+l'index au boot a trouvé une **contradiction dans `RESUME.md`**, pas dans le
+ledger : `RESUME` désignait le **TEST 62** comme arrêt du curseur en mode
+TESTS, alors que le **TEST 60** le précède et porte `OUVERT le 20.08` dans
+l'index. Le §8 dit « *first TEST without CLOSED verdict* » : c'est **60**.
+La ligne d'index du TEST 60 dit elle-même ce qui lui manque — relire clause
+par clause que ① (`n°287`), ② (`n°288`) et ⑤ (`n°289`) ont chacune leur
+verdict d'écran **dans son corps**. Le `RESUME` est corrigé. Et ce tick
+**alimente** cette dette sans la solder : la clause ① du TEST 60 dispose
+désormais d'un verdict d'écran **sur le build courant**. Le TEST 60 n'est
+**pas** déclaré clos ici — c'est une unité du mode TESTS, pas ce tick.
+
+**SOL RENDU** : `docs/ANFORDERUNGEN-WORTLAUT.md` **jamais ouvert en
+écriture** ; aucun objet `P-*` créé ; aucune donnée d'exploitation touchée ;
+aucun compte réactivé ni désactivé ; navigateur laissé authentifié sur
+`Material-QR`, session persistée. Les fichiers de Wilfrid
+(`.claude/launch.json`, `package*.json`, `capacitor.config.json`, le `.docx`)
+sont **intacts et non commités**.

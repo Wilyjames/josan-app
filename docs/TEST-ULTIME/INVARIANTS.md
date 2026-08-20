@@ -1996,3 +1996,28 @@ manque**, ce qui est un défaut de famille (iii), pas de `SINGLE_SOURCE`.
   supposé** : aucune écriture de tout le tick (307 `GET`, zéro `POST`/`PATCH`),
   aucun mouvement de stock booké, `4 im Lager · 6 draußen · Bestand gesamt 10`
   identique avant et après sur `P-TEST40-Kegel`.
+
+---
+
+## RETEST `P2` l.155 — le `n°287` rejoué sur le chunk neuf · 20.08.2026
+
+* **IDENTITY** — ✅ **RE-PROUVÉ SUR LE BUILD COURANT**, et par les deux
+  moitiés opposées de la même règle. **Un objet, un nom** : le texte
+  `M-DAFD86-002` que l'application imprime sous le QR rouvre exactement
+  `📦 P-TEST40-Kegel · Einheit 2`, dont le corps réaffiche `📦M-DAFD86-002` —
+  l'objet traverse la porte sans rien perdre. **Deux objets, deux noms** :
+  `M-MAGNET` désigne `FA Magnet` **et** `Gleismagnet bis 1000 Hz`, et l'écran
+  **les nomme tous les deux au lieu d'en élire un**. C'est l'invariant dans
+  son sens fort : l'application n'a pas le droit de **fabriquer** une identité
+  unique là où la donnée en porte deux. La collision elle-même reste **non
+  réparée** — la nommer est le devoir de l'app, la corriger est une décision
+  de Wilfrid sur ses Stammdaten.
+* **MATERIAL** — ✅ **INTACT, MESURÉ AUX DEUX BOUTS** :
+  `Bestand gesamt 10 = 4 im Lager + 6 draußen`, sur `P-TEST40-Kegel`, avant
+  comme après les trois gestes, avec `🚧 T12-C 6` inchangé. Aucun mouvement
+  n'a été booké : la garde `🚫 Diese QR-Einheit ist bereits im Lager` a été
+  **lue**, jamais franchie.
+* **MONEY / TIME / STATUS** — **non touchés, et vérifié plutôt que supposé** :
+  **937** appels `/rest/v1/` sur tout le tick, **937 `GET`**, **zéro**
+  `POST`/`PATCH`/`PUT`/`DELETE`. Une unité de lecture qui n'écrit rien, c'est
+  une propriété qu'on **prouve au réseau**, pas qu'on affirme.

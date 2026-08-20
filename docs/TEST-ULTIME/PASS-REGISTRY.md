@@ -780,3 +780,43 @@ FABRICATION du texte d'étiquette ; rien d'autre n'a bougé dans ces fichiers.
   lisent exactement la même valeur qu'avant. Le seul delta de comportement est
   l'**ajout** de lignes matériel résolues par le scan, plus leur `sub` et leur
   `ziel`. Les bancs des deux unités sont verts dans la suite complète.
+
+---
+
+## RETEST `P2` l.155 — le `STALE` du `n°287` **LEVÉ À L'ÉCRAN** · 20.08.2026
+
+| unité | RETEST `P2` l.155 — la preuve d'ÉCRAN du `n°287`, rejouée après que le `n°300` a remplacé le corps de `scanArtikel` |
+|---|---|
+| type | re-validation d'une preuve rendue `STALE` par un correctif du worker lui-même |
+| verdict | **PASS-JOUÉ** |
+| freshness | **`n°287` : ~~`STALE`~~ → `FRESH`** — rejoué le 20.08 (21:25→21:29) sur le build en production |
+| commit | preuve portée par ce tick ; le correctif en cause est `8bdb8cb8` (`n°300`), registres `2cdbb657` |
+| build chargé en production | **`index-CFQtxrWI.js`** — prouvé **aux deux bouts** : `script[src]` de la page **et** `/index.html` relu au serveur en `cache: 'no-store'`, empreintes identiques (la page n'est donc pas un reste du tick précédent) |
+| profils / écrans | **Geschäftsführung**, session du profil disque **reprise** (aucune ré-authentification) · `Material-QR ▸ 📷 Scannen`, champ « Oder Code manuell eingeben » |
+| nœuds traversés | `material/logic.js#scanArtikel` (**le juge, corps neuf**) · `#scanTreffer` (**la matière brute, neuve**) · `#matTrefferListe` (privée) · `components/MaterialScan.jsx#treffer` (l. 29-47) · `components/MaterialVerfolgung.jsx#onErkannt` (l. 1013) → fiche d'unité |
+| faits autoritaires | **① résolution** : `M-DAFD86-002` → `📦 P-TEST40-Kegel · Einheit 2`, corps `📦M-DAFD86-002`, `4 im Lager`, `6 draußen (auf Baustellen)`, `Bestand gesamt: 10`, `🚧 T12-C 6`, garde `🚫 Diese QR-Einheit ist bereits im Lager` — **identiques à la preuve d'origine du `n°287`** · **② refus nommé** : `M-MAGNET` → `toast err` « **Dieser Code gehört zu mehreren Artikeln — bitte in der Artikelliste öffnen: FA Magnet / Gleismagnet bis 1000 Hz** », **au caractère près comme à l'origine**, modal **resté ouvert**, champ **conservant** `M-MAGNET`, **aucune** fiche ouverte · **③ différentiel** : `M-ZZZZZZ` → « **Kein Artikel zu diesem Code gefunden** », **texte différent du ②** |
+| empreinte | `src/modules/material/logic.js` l. 565-586 (`scanTreffer`) et l. 594-600 (`scanArtikel`, réduit au rôle de juge) · `MaterialScan.jsx` l. 29-47 (inchangé par le `n°300`) · `MaterialVerfolgung.jsx` l. 1013. **Toute retouche de `scanTreffer` ou de `scanArtikel` rend cette preuve `STALE`** — c'est exactement ce qui vient de se produire une fois. |
+| corrélation | objet de campagne `P-TEST40-Kegel` = `8437e1c3-1789-4b3f-974c-2f37c4dafd86` (`M-DAFD86`) — **lu seulement**, ni emprunté ni modifié |
+| invariants | **MATERIAL** : `Bestand gesamt 10 = 4 im Lager + 6 draußen`, avant comme après — aucun mouvement · **IDENTITY** : `M-MAGNET` désigne deux objets distincts et l'écran le **DIT** au lieu d'en élire un |
+| console / réseau | console niveau `warning` : **0 erreur, 0 avertissement** · réseau : **937** appels `/rest/v1/`, **937 `GET`**, **937 `[200]`** — **zéro écriture**, zéro 4xx/5xx |
+| ce qui reste | **`RESERVE (q)` maintenue** (`matCodeKollisionen` sans consommateur d'écran) · la collision `M-MAGNET` **elle-même n'est toujours pas réparée** : l'écran la nomme, il ne la corrige pas — corriger une Stammdaten est une décision de **Wilfrid** |
+| preuves | `local/rt155-n287-moitie1-M-DAFD86-002.png` (plein cadre) · `local/rt155-reseau.txt` (937 lignes). **Le texte des deux toasts est prouvé par le DOM à l'instant de l'insertion** (`MutationObserver` armé avant le geste), pas par l'image — l'image n'aurait montré qu'un toast déjà éteint |
+
+**LE SEUL POINT DE MÉTHODE QUI MÉRITE D'ÊTRE RETENU.** Au premier passage du
+②, la lecture est arrivée **un appel trop tard** : le toast avait disparu du
+DOM. Deux conclusions étaient possibles et **les deux auraient été fausses** —
+« pas de toast » (un faux défaut porté au dossier d'un correctif sain) et
+« toast présent » (une invention). Le geste a donc été **rejoué avec un
+`MutationObserver` armé AVANT**, en appels séparés (« un geste par appel » :
+armer et mesurer dans le même bloc synchrone mesure l'état d'avant). La
+reprise n'était pas un pari : `MaterialScan.jsx` l. 40-44 rend `false` **sans**
+toucher `letzterScan`, mis à jour seulement au succès (l. 45) — l'anti-double
+-scan des 5 s ne pouvait donc pas mordre. **Vérifié au dépôt avant le geste.**
+Instrumentation démontée dans le même tick (`disconnect()`, globales
+supprimées, champ vidé, modal refermé par son `×`).
+
+**ARTEFACT D'OUTIL, NOMMÉ POUR NE PAS ÊTRE COMPTÉ COMME DÉFAUT.** La capture
+ciblée sur l'élément a expiré (`waiting for element to be stable`) ; la
+capture plein cadre a réussi immédiatement après et tous les appels suivants
+ont répondu — donc ni navigateur coincé (la loi exige **3** expirations sur
+**2** outils) ni défaut applicatif : une instabilité de rendu du modal.
