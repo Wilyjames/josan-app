@@ -447,29 +447,100 @@ export function matArtikelCode(artikel) {
   return "M-" + (id.slice(-6).toUpperCase() || "000000");
 }
 
-/** Résout un texte scanné/saisi (deep-link ?mat=…, id complet ou code court)
- *  vers l'id d'un article de l'inventaire. null si introuvable. */
+// ------------------------------------------------------------------
+//  DÉFAUT n°287 — L'ÉTIQUETTE ET LE LECTEUR NE PARLAIENT PAS LA MÊME LANGUE.
+//
+//  `matArtikelCode` réduit l'id à ses 6 derniers caractères. Personne ne
+//  vérifiait que le résultat désignait UN SEUL article — et les Stammdaten
+//  livrées en portent déjà deux : `std-fa-magnet` et `std-gleismagnet`
+//  donnent tous deux « M-MAGNET ». Mesuré en production le 20.08 : la saisie
+//  manuelle de « M-MAGNET » — le code imprimé sur les DEUX étiquettes —
+//  ouvrait « FA Magnet », en silence. L'homme qui tient le Gleismagnet
+//  bookait sur l'autre article, et son étiquette à lui n'ouvrait rien.
+//
+//  Deuxième bouche du même défaut : quand un article a des QR par unité,
+//  l'app imprime « M-XXXXXX-007 » sous le QR, et le champ dit lui-même
+//  « steht unter dem QR ». Or `scanArtikel` ne connaissait pas ce suffixe :
+//  il répondait « Kein Artikel zu diesem Code gefunden » au code qu'il
+//  venait d'imprimer.
+//
+//  Deux corrections, une seule racine : ① le suffixe imprimé est LU ;
+//  ② un code qui désigne plusieurs articles est REFUSÉ EN LE NOMMANT,
+//  jamais tranché en silence (un refus exige son motif, 09.08).
+// ------------------------------------------------------------------
+
+/** Les articles qui partagent le code court d'`artikel` — vide si unique. */
+export function matCodeMehrdeutig(artikel, inventar = []) {
+  if (!artikel) return [];
+  const code = matArtikelCode(artikel);
+  return (inventar || [])
+    .filter((a) => a && a.id !== artikel.id && matArtikelCode(a) === code)
+    .map((a) => clean(a.name) || a.id);
+}
+
+/** Toutes les collisions de l'inventaire : code court → articles. */
+export function matCodeKollisionen(inventar = []) {
+  const je = new Map();
+  for (const a of inventar || []) {
+    if (!a) continue;
+    const c = matArtikelCode(a);
+    if (!je.has(c)) je.set(c, []);
+    je.get(c).push(a);
+  }
+  const doppelt = new Map();
+  for (const [c, arr] of je) if (arr.length > 1) doppelt.set(c, arr);
+  return doppelt;
+}
+
+/** Trois portes, dans l'ordre — et chacune rend TOUS ses candidats, pas le
+ *  premier. C'est le second candidat que `find` jetait. */
+function matTrefferListe(t, list) {
+  const exakt = (list || []).filter((a) => a && a.id === t);
+  if (exakt.length) return exakt;
+  const up = String(t).toUpperCase();
+  const kurz = (list || []).filter((a) => a && matArtikelCode(a) === up);
+  if (kurz.length) return kurz;
+  const suf = String(t).replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
+  if (suf.length >= 4) {
+    const endet = (list || []).filter((a) => a && String(a.id).toLowerCase().endsWith(suf));
+    if (endet.length) return endet;
+  }
+  return [];
+}
+
+/** Résout un texte scanné/saisi (deep-link ?mat=…, id complet, code court ou
+ *  code d'unité « M-XXXXXX-007 ») vers l'id d'un article de l'inventaire.
+ *  · null                                → aucun article ;
+ *  · { artikelId, einheitNr, mehrdeutig:[] } → un seul, résolu ;
+ *  · { artikelId: null, mehrdeutig:[noms] }  → PLUSIEURS : à refuser en les
+ *    nommant. L'appelant ne doit JAMAIS en choisir un. */
 export function scanArtikel(text, inventar = []) {
   let t = String(text == null ? "" : text).trim();
   const unitMatch = t.match(/[?&]unit=(\d+)/i);
-  const einheitNr = unitMatch ? Math.max(1, parseInt(unitMatch[1], 10)) : null;
+  let einheitNr = unitMatch ? Math.max(1, parseInt(unitMatch[1], 10)) : null;
   const m = t.match(/[?&]mat=([^&\s]+)/i);
   if (m) t = decodeURIComponent(m[1]);
   if (!t) return null;
   const list = inventar || [];
-  let hit = list.find((a) => a && a.id === t);
-  if (hit) return { artikelId: hit.id, einheitNr };
-  const up = t.toUpperCase();
-  hit = list.find((a) => a && matArtikelCode(a) === up);
-  if (hit) return { artikelId: hit.id, einheitNr };
-  const suf = t.replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
-  if (suf.length >= 4) { hit = list.find((a) => a && String(a.id).toLowerCase().endsWith(suf)); if (hit) return { artikelId: hit.id, einheitNr }; }
-  return null;
+  let treffer = matTrefferListe(t, list);
+  if (!treffer.length) {
+    // Le suffixe d'unité n'est essayé qu'EN DERNIER : un id qui finirait
+    // vraiment par « -007 » garde la priorité sur cette lecture.
+    const mitNr = t.match(/^(.*[^-_])[-_](\d{1,4})$/);
+    if (mitNr) {
+      treffer = matTrefferListe(mitNr[1], list);
+      if (treffer.length && einheitNr == null) einheitNr = Math.max(1, parseInt(mitNr[2], 10));
+    }
+  }
+  if (!treffer.length) return null;
+  if (treffer.length > 1)
+    return { artikelId: null, einheitNr, mehrdeutig: treffer.map((a) => clean(a.name) || a.id) };
+  return { artikelId: treffer[0].id, einheitNr, mehrdeutig: [] };
 }
 
 export function scanArtikelId(text, inventar = []) {
   const hit = scanArtikel(text, inventar);
-  return hit ? hit.artikelId : null;
+  return hit && hit.artikelId ? hit.artikelId : null;
 }
 
 /** Étiquettes physiques : une seule par article, ou une par unité pour les

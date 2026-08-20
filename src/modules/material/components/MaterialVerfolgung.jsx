@@ -27,7 +27,7 @@ import {
   matKategorieIcon, materialVorschlaege, letzterEmpfaenger, materialWochenBericht,
   qrEinheiten, geplanteAusgabe, MAT_LAGER, artikelLager, matLagerIcon,
   echtzeitUebersicht, MAT_STATUS, normName, fehlgeschlageneKandidaten,
-  stornoReichweite,
+  stornoReichweite, matCodeMehrdeutig,
 } from "../logic.js";
 import MaterialAktionSheet from "./MaterialAktionSheet.jsx";
 import MaterialScan from "./MaterialScan.jsx";
@@ -932,6 +932,11 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                       <div style={{ minWidth: 0, flex: 1 }}>
                         <b style={{ display: "block", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{a.name}</b>
                         <div className="fns">{code} · {matKategorieLabel(a.kategorie)}</div>
+                        {/* n°287 : le code court n'est pas garanti unique. Là où
+                            l'étiquette se fabrique, on DIT qu'elle est ambiguë —
+                            sinon personne ne peut le corriger à la source. */}
+                        {(() => { const zw = matCodeMehrdeutig(a, inventar);
+                          return zw.length ? <div className="kf-chip rot">⚠ {tt("Code nicht eindeutig")} · {tt("auch")}: {zw.join(" / ")}</div> : null; })()}
                         <div className="fns">{tt("Gruppe")}: <b>{a.gruppe || tt("Sonstiges")}</b></div>
                         <div className="fns"><b>{st.imLager}</b> {tt("im Lager")}{st.draussen ? ` · ${st.draussen} ${tt("draußen")}` : ""}</div>
                         {!!mat.qrEinzelKategorien?.[a.kategorie]&&<div className="kf-chip orange">{tt("Einzel-QR aktiv")} · {qrEinheiten(a,mat.qrEinzelKategorien).length} {tt("Etiketten")}</div>}

@@ -428,7 +428,10 @@ describe("QR individuel et préremplissage Einsatzplan", () => {
     expect(qrEinheiten(a, { signalmittel: true })).toEqual([1, 2, 3, 4, 5, 6]);
   });
   it("résout l'article et l'unité depuis le deep-link QR", () => {
-    expect(scanArtikel("https://josan-cockpit.de/?mat=std-gmsr&unit=4", [a])).toEqual({ artikelId: "std-gmsr", einheitNr: 4 });
+    // n°287 : la réponse porte désormais `mehrdeutig` — la liste des articles
+    // qui se disputent le code. Vide ici : « std-gmsr » n'appartient qu'à un.
+    expect(scanArtikel("https://josan-cockpit.de/?mat=std-gmsr&unit=4", [a]))
+      .toEqual({ artikelId: "std-gmsr", einheitNr: 4, mehrdeutig: [] });
     expect(scanArtikelId("https://josan-cockpit.de/?mat=std-gmsr&unit=4", [a])).toBe("std-gmsr");
   });
   it("préremplit Baustelle et Menge depuis la première planification", () => {

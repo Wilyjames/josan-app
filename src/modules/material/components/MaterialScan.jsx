@@ -35,6 +35,13 @@ export default function MaterialScan({ inventar = [], onErkannt, onClose, toast 
     }
     const hit = scanArtikel(text, inventar);
     if (!hit) { toast && toast(tt("Kein Artikel zu diesem Code gefunden"), "err"); return false; }
+    // n°287 : deux articles peuvent porter le même code court. On ne tranche
+    // pas à la place de l'homme — on NOMME ceux qui se disputent le code.
+    if (hit.mehrdeutig && hit.mehrdeutig.length) {
+      toast && toast(tt("Dieser Code gehört zu mehreren Artikeln — bitte in der Artikelliste öffnen")
+        + ": " + hit.mehrdeutig.join(" / "), "err");
+      return false;
+    }
     letzterScan.current = { code: clean(text), ts: jetzt };
     stopKamera(); setKamera(false); onErkannt(hit.artikelId, hit.einheitNr); return true;
   };
