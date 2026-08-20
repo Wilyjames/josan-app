@@ -3497,3 +3497,77 @@ peremption du report de conges, l app disait 30.03, la spec de campagne 31.03)
 [→ (144) LE REPORT (UEBERTRAG) VERFAELLT AM 30.03 — TRANCHE PAR WILFRID.
    L app etait juste (uebertragVerfaelltAm -> ${jahr}-03-30, coherent en 3
    endroits). C est la spec de campagne qui portait 31.03 ; corrigee.]
+
+« corrige le 1.2.3 » (21.08.2026 — réponse de Wilfrid aux trois questions
+ouvertes Q5, Q6, Q7, présentées dans cet ordre : 1 = le Rückgabe-Radar,
+2 = les droits de la Geschäftsführung, 3 = la Mitarbeiter-Ansicht.
+« Corrige » répond à la formulation exacte de chaque question ; les trois
+entrées qui suivent transcrivent ce que corriger veut dire pour chacune.)
+
+[→ (160) LE RÜCKGABE-RADAR TIENT LES DEUX PROMESSES DE SES ÉCRANS.
+   Réponse de Wilfrid à Q5 (« le texte de l'écran promet “matériel dehors
+   depuis plus de 7 jours”, le code affiche seulement “Einsatz terminé
+   selon le plan”. Quel seuil veux-tu ? » → « corrige le 1 »).
+
+   LA RÈGLE : le radar montre TOUT matériel jamais rendu qui remplit
+   L'UNE OU L'AUTRE condition —
+   ① dernier mouvement plus vieux que 7 jours, encore « auf Baustelle »
+      ou « bei Mitarbeiter » (ce que le texte du radar promet depuis
+      toujours) ;
+   ② Einsatz terminé selon le plan (ce que le code faisait déjà, et que
+      les textes « Überfällig = Einsatz laut Plan vorbei » décrivent).
+
+   POURQUOI L'UNION ET PAS UN REMPLACEMENT : corriger ne peut pas faire
+   taire une alerte existante. Un cône dehors sur un chantier fini DOIT
+   rester visible ; un cône oublié 30 jours sur un chantier qui tourne
+   encore DEVIENT visible — c'est lui que le n°290 a mesuré absent
+   (6 × P-TEST40-Kegel chez Alex Nguefack, radar à zéro).
+   Chaque texte d'écran doit dire exactement ce que SA liste montre —
+   les trois textes mesurés divergents (Q5) sont à harmoniser.
+   Wortlaut l.137 reste l'autorité : « il doit pouvoir suivre tt ces
+   materiel en temps reel ».]
+
+[→ (161) LA GESCHÄFTSFÜHRUNG A VRAIMENT « VOLLER ZUGRIFF (WIE MASTER) ».
+   Réponse de Wilfrid à Q6 (« l'écran lui promet voller Zugriff (wie
+   Master), mais sur Material-QR elle n'a ni les réglages QR, ni le
+   Storno, ni la suppression, ni l'audit » → « corrige le 2 »).
+
+   LA RÈGLE : la phrase de l'écran devient VRAIE. Sur l'écran
+   Material-QR / MaterialVerfolgung, la Geschäftsführung reçoit les
+   mêmes pouvoirs que le Master : Administrator-Werkzeuge, Storno d'une
+   Ausgabe, suppression d'une ligne de journal, Audit, interrupteurs
+   Einzel-QR. Concrètement : les deux montages qui passent
+   admin={drole==="master"} (App.jsx l.6223 et l.6417) rejoignent les
+   SIX autres sites du même fichier qui savent déjà
+   isAdmin = master || chefin.
+
+   LIMITE INCHANGÉE : `diagnose` reste réservé à l'Administrator —
+   l.2433 le dit nommément, et cette entrée ne le touche pas.]
+
+[→ (162) LA MITARBEITER-ANSICHT REGARDE — ELLE N'AGIT JAMAIS AU NOM DU
+   SALARIÉ. Réponse de Wilfrid à Q7 (« le Master pourrait envoyer une
+   position GPS, déposer un Vorschuss, supprimer une photo, écrire au
+   chat au nom du salarié… Cette vue doit-elle seulement regarder, ou
+   aussi agir ? » → « corrige le 3 »).
+
+   LA RÈGLE : la vue empruntée est une vue de LECTURE. Aucun contrôle
+   n'y écrit un fait au nom du salarié — pas de Bestätigung/Ablehnen,
+   pas d'Anwesenheit, pas d'Ist-Zeiten, pas de position GPS, pas
+   d'Antrag (Vorschuss, Kraftstoff…), pas de message de chat en son
+   nom, pas de « gelesen & verstanden », pas de scan matériel, pas de
+   photo ni suppression de photo, pas de modification d'adresse, de
+   téléphone, de langue, de disponibilités, de contact d'urgence.
+   Les ~60 contrôles armés recensés le 20.08 sont à désarmer dans cette
+   vue (masqués ou inertes, avec un mot qui dit pourquoi).
+
+   CE QUI NE CHANGE PAS :
+   ① la procuration NOMMÉE de la l.167 : l'Einsatzplanner peut toujours
+      confirmer une Bestätigung reçue via WhatsApp — depuis SON écran,
+      sous SON nom, comme la clause le dit ;
+   ② Master/GF/Verwaltung gardent leurs actes depuis LEURS écrans
+      (Datencenter, Disposition…), signés de LEUR nom — c'est agir EN
+      SON PROPRE nom qui reste permis, agir COMME LE SALARIÉ qui est
+      interdit ;
+   ③ le n°302 (la navigation ne marque plus « lu ») est le premier
+      étage de cette même règle : un fait sur quelqu'un ne naît que de
+      lui (invariant IDENTITY).]
