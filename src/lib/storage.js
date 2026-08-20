@@ -136,6 +136,31 @@ export function kuerzlichGeschrieben(rohKey,fensterMs=1600){
   const t=LETZTE_LOKALE_SCHREIBUNG[echteKey(rohKey)];
   return !!t&&(Date.now()-t)<fensterMs;
 }
+// ============================================================
+//  20.08 · DÉFAUT n°283 — LA GARDE ÉTAIT JUGÉE AVANT L'ALLER-RETOUR.
+//
+//  `kuerzlichGeschrieben` répond à « vient-on d'écrire ? » MAINTENANT. Le
+//  cycle de rafraîchissement la consultait AVANT son `await`, puis appliquait
+//  la réponse sans plus rien demander. Une lecture partie AVANT la saisie
+//  revenait donc APRÈS elle, portait l'état d'AVANT, et l'écrasait.
+//
+//  Une fenêtre en millisecondes ne peut pas trancher cela : la question n'est
+//  pas « l'écriture est-elle récente ? » mais « l'écriture est-elle partie
+//  PENDANT cette lecture-ci ? ». Il faut donc l'instant où la lecture a
+//  commencé, pas une durée forfaitaire.
+// ============================================================
+/** Une écriture LOCALE de cette clé est-elle partie depuis l'instant `seit`
+ *  (horodatage `Date.now()` pris AVANT la lecture) ? */
+export function seitherGeschrieben(rohKey,seit){
+  const t=LETZTE_LOKALE_SCHREIBUNG[echteKey(rohKey)];
+  return !!t&&t>=seit;
+}
+/** Faut-il APPLIQUER la réponse d'une lecture commencée à `gestartetAm` ?
+ *  Non si notre propre saisie est partie pendant l'aller-retour — la réponse
+ *  est alors périmée par construction, quel que soit son âge. */
+export function antwortAnwenden(rohKey,gestartetAm){
+  return !seitherGeschrieben(rohKey,gestartetAm);
+}
 
 export async function sSet(rohKey,val){const key=echteKey(rohKey);MEM[key]=val;
   LETZTE_LOKALE_SCHREIBUNG[key]=Date.now();

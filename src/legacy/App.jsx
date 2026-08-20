@@ -124,7 +124,7 @@ import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, build
 import { baustellenLoeschplan, baustelleSidecarsLoeschen } from "../lib/baustelleCascade.js";
 import { VERTRAGSARTEN, STEUERKLASSEN, steuerklasseLabel } from "../lib/vertrag.js";
 // Bloc 6 (Wortlaut 41/42) : les deux interrupteurs du master.
-import { setGlobalDemo, kuerzlichGeschrieben } from "../lib/storage.js";
+import { setGlobalDemo, kuerzlichGeschrieben, antwortAnwenden } from "../lib/storage.js";
 import { globalDemoStatus } from "../modules/demo/global.js";
 
 
@@ -619,13 +619,22 @@ export default function App({account,onSignOut}={}){
       if(key.startsWith("plan:week:")&&!tout){
         const tag=key.slice("plan:week:".length);
         if(!inTipparbeit(tag)){
+          // n°283, balayage de famille — MÊME FORME, MÊME FICHIER : la garde
+          // de frappe était elle aussi jugée AVANT l'aller-retour. C'est le
+          // bug du 06.08 (« la saisie s'efface seule ») gardé à l'entrée
+          // seulement : une semaine lue avant la frappe revenait après elle.
+          const losAm=Date.now();
           const w=await planungRepository.readWeek(tag);
-          setData(d=>{if(!d)return d;
-            const i=d.weeks.findIndex(x=>x.tag===tag);
-            if(!w)return i<0?d:{...d,weeks:d.weeks.filter(x=>x.tag!==tag)};
-            if(i>=0){const weeks=d.weeks.slice();weeks[i]=w;return{...d,weeks};}
-            const weeks=[...d.weeks,w].sort((a,b)=>String(a.monday).localeCompare(String(b.monday)));
-            return{...d,weeks};});
+          // Périmée : on ne l'applique pas — mais le reste du cycle continue,
+          // les autres clés n'ont rien à voir avec cette semaine-là.
+          if(!inTipparbeit(tag)&&antwortAnwenden("plan:week:"+tag,losAm)){
+            setData(d=>{if(!d)return d;
+              const i=d.weeks.findIndex(x=>x.tag===tag);
+              if(!w)return i<0?d:{...d,weeks:d.weeks.filter(x=>x.tag!==tag)};
+              if(i>=0){const weeks=d.weeks.slice();weeks[i]=w;return{...d,weeks};}
+              const weeks=[...d.weeks,w].sort((a,b)=>String(a.monday).localeCompare(String(b.monday)));
+              return{...d,weeks};});
+          }
         }
       }else if(tout||key==="plan:index"){
         const idx=await planungRepository.listWeeks();const weeks=[];
@@ -637,7 +646,19 @@ export default function App({account,onSignOut}={}){
           return{...d,weeks:misch};});
         setWi(i=>Math.max(0,Math.min(i,Math.max(0,weeks.length-1))));
       }
-      const lade=async(k,setter,fb,transform=x=>x)=>{if((tout||key===k)&&!kuerzlichGeschrieben(k))setter(transform(await sGet(k,fb)));};
+      // n°283 : la garde se juge DEUX fois — avant de partir, et sur la
+      // réponse. Sans le second contrôle, une lecture partie avant la saisie
+      // revenait après elle et remettait l'état d'AVANT à l'écran : la recette
+      // qu'on venait d'enregistrer disparaissait, sans un mot, alors que le
+      // serveur l'avait acceptée. `antwortAnwenden` compare à l'instant où
+      // CETTE lecture a commencé — une fenêtre en millisecondes ne peut pas
+      // répondre à cette question-là.
+      const lade=async(k,setter,fb,transform=x=>x)=>{
+        if(!(tout||key===k)||kuerzlichGeschrieben(k))return;
+        const losAm=Date.now();
+        const wert=await sGet(k,fb);
+        if(!antwortAnwenden(k,losAm))return;
+        setter(transform(wert));};
       await Promise.all([
         lade("app:stammdaten",sd=>setData(d=>d?{...d,stammdaten:normSd(sd)}:d),null,normSd),
         lade("state:antraege",setAntraegeS,[]),lade("state:hinweise",setHinweiseS,{}),
