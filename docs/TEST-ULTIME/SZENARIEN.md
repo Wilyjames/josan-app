@@ -83,7 +83,8 @@ nommés sont corrigés/re-mesurés, les réserves sont écrites avec leur motif.
 | 59 | **CLOS** (PASS-JOUÉ, verdict au corps l. 17269) ⟵ *ligne écrite le 19.08* | n257 ✔ | **4 réserves écrites** : `défectueux` prouvé par le vide *(levée depuis, RETEST P3 n°263)* ; « par Mitarbeiter » à un seul porteur *(levée depuis, n°264)* ; volet Material du Postfach non vu rempli *(levée depuis, n°259)* ; `materialPlanStatus` compte une Übergabe FEHLGESCHLAGEN comme en attente |
 | 60 | **OUVERT le 20.08** ⟵ *corps ÉCRIT à son premier passage réel (l. 21692). Six clauses jouées à l'écran sur `index-B2n9kXbV.js`, profil Administrator.* **`PASS-JOUÉ`** : ③ scan au retour (37 → 36 + 1 dehors → 37, invariant MATERIAL fermé) · ④ QR périmé (« Artikel nicht gefunden (QR veraltet? ) », aucun article voisin ouvert) · ⑥ remise déposée (différentiel `depot`/`direkt` : « FOTO DES ABLAGEORTS \* » exigé, bouton bloqué, puis champ disparu et bouton actif) · et la **porte QR** de ② (`?mat=std-sh2-scheibe&unit=1` → « SH2 Scheibe · Einheit 1 », Ausgabe bookée, toast et stock cités). **RESTE OUVERT** sur ① (deux étiquettes livrées portent le même code `M-MAGNET`), la **porte manuelle** de ② et ⑤ (un bouton d'étiquette ouvre une page vide) : **les trois défauts sont mesurés, `n°287` est corrigé et prouvé au banc deux étages (14/14, rouge-avant 7/14) mais NON DÉPLOYÉ — la suite est rouge sur `Q4`**. **MISE À JOUR 20.08 (tick suivant)** : le sens `rueckgabe` du `n°288`, écrit comme non joué, **A ÉTÉ JOUÉ** — `?mat=8437e1c3-…-2f37c4dafd86&unit=3` sur `P-TEST40-Kegel` (4 im Lager · 6 draußen sur `T12-C`) : bouton **ACTIF**, formulaire entier ouvert (`bereits` : 0 occurrence / 360 car., `.warnrow` : 0), refus `.toast err` « **Diese QR-Einheit ist bereits im Lager** » **au seul clic final**, stock **4 · 6** intact, console `error` 0, réseau 563 `/rest/v1/` **zéro 4xx/5xx**. **`n°288` CORRIGÉ AU DÉPÔT** dans les deux sens + porte Mitarbeiter balayée ; banc **16/16**, **rouge-avant 6/16** (les six sont l'étage ÉCRAN — signature de la famille (iii)) ; suite **8352/8353**. **NON DÉPLOYÉ (`Q4`)**. **MISE À JOUR 20.08 (tick suivant)** : la clause ⑤ — « un bouton promet une étiquette et ouvre une page vide » — reçoit son **chemin GROUPÉ**, qui n'était qu'écrit : `Einzel-QR` sur `ATWS / Warnsysteme`, **quatre** articles à « **0 ETIKETTEN** », bouton relu `disabled: false`, fenêtre `Material-Etiketten · atws` à **0 `.etikett` · 0 `svg` · 0 toast**. Les deux appels du **Fuhrpark** (l. 721, 844) sont **VÉRIFIÉS à l'écran** — 1 étiquette chacun, non touchés. **`n°289` CORRIGÉ AU DÉPÔT** (porte qui juge et nomme, quatre appelants qui relisent son motif) ; banc **trois étages 21/21**, **rouge-avant 21/21** ; suite **8 373/8 374**. **NON DÉPLOYÉ (`Q4`)** | n287 ✎ *(corrigé, non déployé)*, n288 ✎ *(corrigé, non déployé)*, n289 ✎ *(corrigé, non déployé)* | **levées** : le sens `rueckgabe` du `n°288` **et** le chemin groupé du `n°289` sont joués. Reste : **quatre** correctifs (`n°286`, `n°287`, `n°288`, `n°289`) à déployer + re-mesurer au dégel de `Q4` — c'est la SEULE dette du TEST 60 |
 | 61 | **CLOS le 20.08** (PASS-JOUÉ, **7 clauses / 7**) ⟵ *corps l. 22258. Umbuchung `T12-C → T12-A` puis retour, joué à l'écran sur `index-B2n9kXbV.js`, profil Geschäftsführung, corrélation `P-K61-20260820-001`/`-002`.* **① motif obligatoire** : `.toast err` « Beide Baustellen angeben » puis « Der Grund des Transfers ist Pflicht », zéro écriture. **② destinataire planifié ou non** : `optgroup` « Auf der Ziel-Baustelle eingeplant » (1) vs « Andere (Grund Pflicht) » (68) ; le champ « Warum NICHT ein Eingeplanter? (Pflicht) » s'affiche **avant** le geste, et sans lui le refus est nommé — **avec** lui le transfert passe. **③ stock des deux chantiers** : T12-C **6 → 4**, T12-A **0 → 2**, Lager **immobile à 4**, `MENGE DRAUSSEN` **immobile à 6** — le matériel ne rentre pas, il continue (Wortlaut 124). **④ compte du Mitarbeiter** : `NOCH BEI MIR` 2 · T12-A, Verlauf en tête avec le motif. **⑤ confirmation du receveur** aux deux bouts : bloc « ÜBERGABE AM EINSATZORT BESTÄTIGEN (1) » → « Empfang bestätigt — alles angenommen ✓ », et côté Lager `⚠ Nicht angekommen` disparaît + statut **`UNTERWEGS → ZUGEWIESEN`**. **⑥ sa notification** : cloche du MA, « Material übernommen · P-TEST40-Kegel · 2 Stück · T12-A », âge « 5 Min. ». **⑦ le journal** : **56 → 58**, deux écritures `⇄ TRANSFER` au même horodatage. **SOL RENDU** à l'identique (4 im Lager · 6 draußen, KPI 1/1/6/0), console `error` **0**, **4 136** appels `/rest/v1/` **tous `[200]`** | n290 ✎ *(corrigé au dépôt, banc 12/12, rouge-avant 8/12, **non déployé — `Q4`**)* | **RÉSERVE (r) LEVÉE** : l'écran du Mitarbeiter EST atteignable par le groupe de nav « Mitarbeiter-Ansicht › » du Master — sans compte et sans déconnexion. Constat adjacent ouvert (`P3`) : le bouton de sortie de cette vue porte `title="Abmelden"` et ne déconnecte pas |
-| 62..100 | *non entamés* | — | |
+| 62 | **ENTAMÉ le 20.08, NON CLOS — ET SANS CORPS** ⟵ *ligne écrite le 20.08 au titre du §6b : un TEST dont le terrain a produit un défaut ne peut pas rester rangé sous « non entamés ».* Sa clause ① (« motif obligatoire ») a été **jouée à l'écran** sur `index-B2n9kXbV.js` (vue `Mitarbeiter-Ansicht ›` de `T4-MA-STORNO`) et a produit le **`n°291`** — corrigé, poussé (`7ffb8a53`) et **déployé** (08:40). Le worker a été **tué** avant d'écrire le corps et avant la re-mesure. **Rien d'autre n'est joué** : ni « retour au stock », ni « ce que le Lager lit ». | n291 ✔ *(déployé, **non re-mesuré à l'écran**)* | **NON CLOS ET NON SAUTABLE** — reste l'arrêt suivant du curseur en mode TESTS ; son corps s'écrit quand il est joué. Dette de re-mesure : `RETEST-QUEUE` `P1` (ligne neuve du 20.08). |
+| 63..100 | *non entamés* | — | |
 
 **CE QUE CETTE TABLE A TROUVÉ.** La campagne se croyait au TEST 43. Elle est en
 réalité au **TEST 15** : deux TESTs ont été dépassés sans que leur dernière
@@ -22482,3 +22483,94 @@ confirmation, jamais implicite.
 **VERDICT TEST 61 — PASS-JOUÉ, 7 clauses sur 7.** Un défaut nommé (`n°290`,
 corrigé au dépôt, non déployé), une réserve **levée** (l'écran du Mitarbeiter
 est atteignable), un constat adjacent ouvert à la file.
+
+---
+
+# RETEST `P1` l.133 — `n°284` · LE NUMÉRO QUI DÉSIGNAIT DEUX RÈGLES · 20.08.2026
+
+**`CLOSED`.** Unité de file, pas un TEST. Terrain : le **dépôt** — le registre du
+Wortlaut et le banc qui le garde. **Aucun geste métier n'a été joué, aucune
+écriture en production, et ce tick ne produit donc AUCUNE preuve écran.**
+
+## ① Ce que la ligne demandait, mot pour mot
+
+> « **À JOUER quand `Q4` sera tranchée** : rejouer `szenario.28-rezeptur` (vert
+> attendu) et vérifier que toute citation de `155` dans `WORTLAUT-COVERAGE` et à
+> la ligne `P3` l.131 désigne bien l'entrée voulue »
+
+## ② `Q4` a été tranchée — par Wilfrid, et contre lui-même
+
+Commit `44ed09e2` (20.08 08:11), verbatim : « **la collision de numero venait de
+MOI — l entree UZ passe de 155 a 158** ». C'est **sa** décision et **son**
+fichier : le Wortlaut est en lecture seule pour la campagne, et le worker qui a
+trouvé la collision n'y a rien touché — il a gelé, ouvert `Q4`, et continué
+ailleurs. La règle du 19.08 a fonctionné comme voulue.
+
+## ③ Le différentiel, mesuré sur les deux états du fichier
+
+Même règle que le banc (`[→ (n)`, registre = `n ≥ 10`), appliquée à
+`44ed09e2~1` (extrait par `git show`) puis à `HEAD` :
+
+| | occurrences | distincts | doublons | l. 644 | entrée FACTURE |
+|---|---|---|---|---|---|
+| **AVANT** | 139 | **138** | **`[[155, 2]]`** | `(155)` **ÜZ** | l. 669 = `(155)` |
+| **APRÈS** | 139 | **139** | **`[]`** | `(158)` **ÜZ** | l. 673 = `(155)` |
+
+**Le compte d'occurrences ne bouge pas.** C'est le point : aucune règle n'a
+disparu du Wortlaut, une seule a changé de numéro. Max du registre = **158** ;
+numéros libres restants : `13`, `15`, `145`–`151`.
+
+*(Au passage : la note du tick précédent dans `WORTLAUT-COVERAGE` donnait l. 644
+= facture et l. 669 = ÜZ. C'était **inversé**. La mesure ci-dessus le corrige —
+un registre qui se trompe sur ce qu'il décrit est un registre qui ment.)*
+
+## ④ Le banc, rejoué à `HEAD`
+
+`npx vitest run src/__tests__/szenario.28-rezeptur.test.js` → **33/33 VERT**
+(08:53:38, 2,36 s). L'assertion `1.4 · le registre du Wortlaut est complet et
+sans double` disait `expected 138 to be 139` ; elle passe.
+
+*(Piège d'outil, pas un défaut : `--reporter=basic` n'existe plus dans
+`vitest 4.1.10` — « Failed to load custom Reporter from basic ». Relancé sans le
+drapeau.)*
+
+## ⑤ Les citations, une par une
+
+**12 citations vivantes** de `155`, toutes vérifiées :
+
+* `WORTLAUT-COVERAGE` l. **111, 121, 122, 126, 140, 143, 151** ;
+* `RETEST-QUEUE` l. **8, 116, 120, 122, 131**.
+
+**Toutes** visent l'entrée **FACTURE** du 19.08 — « une seule autorité, lue par
+les TROIS écrans », « cet endroit doit etre synchrone avec le zuordnung… ».
+**Aucune** ne visait l'entrée `ÜZ` : au moment du renumérotage, elle n'était
+citée par **aucun** registre. **Aucune citation n'est donc à reporter sur
+`158`.** *(`RETEST-QUEUE` l. 127 contient « 155,55 € » : un montant, pas une
+citation — écarté à la lecture, pas par un filtre.)*
+
+Et Wilfrid lui-même a nommé l'entrée **« Wortlaut 158 »** en refermant `Q2` :
+le numéro neuf a déjà son porteur. Une ligne de couverture lui a été ouverte.
+
+## ⑥ La conséquence annoncée est levée — et c'est la seule chose vue à l'écran
+
+La ligne disait : « **AUCUN déploiement n'est possible tant que `Q4` n'est pas
+tranchée** ». Le déploiement a eu lieu à **08:40** et le chunk relu au
+`script[src]` en production dit **`index-2U8b9eXL.js`** (il disait
+`index-B2n9kXbV.js`). Les **six** correctifs prouvés (`n°286`, `287`, `288`,
+`289`, `290`, `291`) sont donc **en production** — et **aucun n'est encore
+re-mesuré à l'écran**. Leurs lignes de file restent `OPEN`, avec la vraie raison
+écrite à la place de l'ancienne.
+
+## ⑦ Ce que ce tick NE ferme pas, et qui est écrit plutôt que tu
+
+Le renumérotage ferme **l'occurrence**, pas **la cause**. La règle d'unicité
+existe, elle est juste, elle est lue — mais **rien ne l'appelle au moment où le
+fait arrive** : famille **(iii)**, le déclencheur manquant. Mesuré, daté par
+git : entre l'écriture fautive (`11611c0d`, 03:23:04) et sa détection, **deux
+ticks se sont fermés** sans lancer la suite, et **cinq correctifs prouvés sont
+restés immobilisés environ cinq heures**. Ligne `P3` neuve à la file, avec les
+trois emplacements possibles du déclencheur et pourquoi aucun n'a été posé à la
+va-vite dans un tick atomique.
+
+**VERDICT — `CLOSED`, invariant `IDENTITY` rétabli et re-mesuré.** Un numéro,
+une règle ; toute citation désigne de nouveau quelque chose.

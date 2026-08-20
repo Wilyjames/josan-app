@@ -152,25 +152,44 @@ les 323 factures sans semaine chargée sont l'état NORMAL.
 
 ---
 
-## ⚠ 20.08 — LE NUMÉRO `155` DÉSIGNE DEUX RÈGLES (défaut `n°284`)
+## ✅ 20.08 — LE NUMÉRO `155` NE DÉSIGNE PLUS QU'UNE RÈGLE (`n°284` RÉSOLU)
 
-Depuis le commit `11611c0d` (20.08 03:23), `docs/ANFORDERUNGEN-WORTLAUT.md`
-porte **deux** entrées `[→ (155)` :
+**RÉSOLU PAR WILFRID**, commit `44ed09e2` (20.08 08:11) : « la collision de
+numero venait de MOI — l entree UZ passe de 155 a 158 ». Le worker n'a rien
+touché : le Wortlaut lui est interdit en écriture, il a gelé et demandé (`Q4`).
 
-* **l. 644** — « UNE FACTURE, UN CHANTIER, UNE SEULE AUTORITÉ » (19.08) ;
-* **l. 669** — « LE RÉGLAGE `ÜZ %` ET LA COLONNE `ÜZ` RESTENT » (20.08).
+**État MESURÉ du registre** (même règle que le banc `szenario.28-rezeptur#1.4` :
+marqueurs `[→ (n)`, registre = `n ≥ 10`) :
 
-**Les citations de `155` de ce registre** (lignes 140, 143 et **la ligne du
-`n°286` ci-dessus**) **et** celle de la ligne `P3` l.131 de la `RETEST-QUEUE`
-visent toutes la **PREMIÈRE** — celle du 19.08, sur l'autorité unique d'une
-facture. Aucune ne vise l'entrée `ÜZ`. Vérifié ce jour, citation par citation ;
-la ligne du `n°286` **nomme son volet en clair**, comme la règle ci-dessous
-l'exige désormais.
+| | occurrences | distincts | doublons | l. 644 | l. 669 / 673 |
+|---|---|---|---|---|---|
+| **AVANT** (`44ed09e2~1`) | 139 | **138** | **`[[155, 2]]`** | `(155)` **ÜZ** | l. 669 = `(155)` **FACTURE** |
+| **APRÈS** (`HEAD`) | 139 | **139** | **`[]`** | `(158)` **ÜZ** | l. 673 = `(155)` **FACTURE** |
 
-Tant que `Q4` n'est pas tranchée, **le numéro seul ne suffit plus à désigner une
-règle** : toute citation nouvelle de `155` doit nommer son volet en clair. Le
-Wortlaut n'a **pas** été modifié — il est en lecture seule pour un worker, et ce
-défaut ne fait pas exception.
+Le nombre d'occurrences **ne bouge pas** : l'entrée a été **renumérotée**, aucune
+règle n'a disparu. Max du registre = **158**. Banc rejoué le 20.08 à 08:53 :
+`szenario.28-rezeptur` **33/33 VERT**.
+
+*(La note précédente donnait l. 644 = facture et l. 669 = ÜZ : c'était inversé.
+La mesure ci-dessus, faite sur les deux états du fichier, corrige le sens.)*
+
+**LES CITATIONS, VÉRIFIÉES UNE PAR UNE** — les 7 citations de `155` de ce
+registre (l. **111, 121, 122, 126, 140, 143, 151**) et les 5 de la
+`RETEST-QUEUE` (l. **8, 116, 120, 122, 131**) visent **toutes** l'entrée
+**FACTURE** du 19.08, celle qui **garde** `155`. Aucune citation pendante ne
+visait l'entrée `ÜZ` : elle n'était citée nulle part par numéro au moment du
+renumérotage. *(`RETEST-QUEUE` l. 127 contient « 155,55 € » — un montant, pas
+une citation.)* **Aucune citation n'est donc à reporter sur `158`.**
+
+La règle de prudence reste, même sans collision : **une citation nomme son volet
+en clair**, pas seulement son numéro. Le Wortlaut n'a **jamais** été modifié par
+la campagne.
+
+⚠ **CE QUE CE RENUMÉROTAGE NE FERME PAS** : le garde d'unicité n'a toujours
+**aucun déclencheur** au moment où le Wortlaut est écrit — famille (iii). Ligne
+`P3` neuve à la `RETEST-QUEUE`.
+
+| Wortlaut **158** (20.08, réponse « laisse » à `Q2`) — « LE RÉGLAGE `ÜZ %` ET LA COLONNE `ÜZ` RESTENT — CE N'EST PAS DU [code mort] » : le taux reste réglable, la colonne reste au Stundenzettel, au CSV et au PDF, **vides pour toujours, et c'est voulu** | `FRAGEN-WILFRID.md` `Q2` `TRANCHÉ → (c)` (20.08) | TEST 48 (terrain) | — | — | `lib/vertrag.js` réglet Konditionen (taux `ÜZ`) · `modules/lohn/nachweis.js` colonne `ÜZ` (CSV + PDF) | **mesuré le 20.08 par le tick du `n°282`, build `index-B2n9kXbV.js`** : taux `ÜZ (Überzeit)` toujours réglable au réglet Konditionen · colonne `ÜZ` toujours imprimée au Stundenzettel | (ce commit) | **COVERED** — ⚠ freshness : la preuve date du build **précédent**, à relire sur `index-2U8b9eXL.js` à la prochaine visite du terrain Lohn |
 | TEST 60.① — « impression des étiquettes » | TEST-ULTIME-COMPLET.md:893 — « Teste : impression des étiquettes · scan à la prise · scan au retour · un QR périmé · les catégories à QR individuel · la remise déposée avec photo obligatoire. » | TEST 60 | — | — | `MaterialVerfolgung#etikettenDrucken` · `QrCode#druckeQrEtiketten` · `logic#matArtikelCode` · `logic#qrEinheiten` | 20.08 · `index-B2n9kXbV.js` · 17 étiquettes, 17 matrices QR — **mais `FA Magnet` et `Gleismagnet bis 1000 Hz` portent tous deux `M-MAGNET`** | (ce commit) | **OPEN** — `n°287` corrigé au dépôt, **non déployé** (`Q4`) |
 | TEST 60.② — « scan à la prise » | idem 893 | TEST 60 | — | — | `App.jsx` deep-link `?mat=` · `MaterialScan#treffer` · `logic#scanArtikel` · `MaterialAktionSheet#buchen` · `repository#bewegungBuchen` | 20.08 · porte QR **COVERED** (`?mat=std-sh2-scheibe&unit=1` → « SH2 Scheibe · Einheit 1 », Ausgabe 1 → `36 im Lager · 1 draußen`) ; porte **manuelle** défaillante (`M-MAGNET` → FA Magnet en silence ; `M-DAFD86-001` → « Kein Artikel zu diesem Code gefunden ») | (ce commit) | **OPEN** — `n°287` |
 | TEST 60.③ — « scan au retour » | idem 893 | TEST 60 | — | — | `MaterialAktionSheet` modus `rueckgabe` · `repository#bewegungBuchen` · `logic#artikelStand` | 20.08 · « ✓ Zurück ins Lager · 1 », carte **`37 im Lager`** — différentiel A→B→A fermé (37 → 36 → 37) | (ce commit) | **COVERED** |

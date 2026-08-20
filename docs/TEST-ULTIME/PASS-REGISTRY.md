@@ -309,3 +309,22 @@ destinataire **non planifié** `Alex Nguefack` + motif d'écart). Objets réels 
 article `P-TEST40-Kegel` = `8437e1c3-1789-4b3f-974c-2f37c4dafd86` (`M-DAFD86`).
 Les 4 mouvements restent au journal (un mouvement ne s'efface pas) ; aucun
 objet neuf, aucun compte touché.
+
+---
+
+## RETEST `P1` l.133 — `n°284` · 20.08.2026
+
+| champ | valeur |
+|---|---|
+| unité | RETEST `P1` l.133 — `n°284`, unicité du registre du Wortlaut |
+| type | revalidation de file (terrain = **le dépôt**, pas un écran) |
+| verdict | **REVALIDÉ — `CLOSED`** ⚠ **PAS un `PASS-JOUÉ`** : cette unité n'a **aucun écran**. Son terrain est le registre `docs/ANFORDERUNGEN-WORTLAUT.md` et le banc qui le garde. La loi « PASS-JOUÉ = production » n'est pas contournée ici, elle **ne s'applique pas** : il n'y a pas de geste métier à jouer. Rien de ce tick n'est compté comme preuve écran. |
+| freshness | **FRESH** — mesuré à `HEAD` `7ffb8a53` ce tick |
+| commit | `44ed09e2` (décision de Wilfrid) + le commit de ce tick |
+| build chargé en production | `index-2U8b9eXL.js` (relu au `script[src]`, session **Geschäftsführung**) — utilisé **seulement** pour prouver que le blocage de déploiement est levé |
+| profils / écrans | aucun geste métier joué ; aucune écriture en production |
+| nœuds traversés | `src/__tests__/szenario.28-rezeptur.test.js#1.4` · `docs/ANFORDERUNGEN-WORTLAUT.md` (registre `[→ (n)`) · `docs/TEST-ULTIME/WORTLAUT-COVERAGE.md` · `docs/TEST-ULTIME/RETEST-QUEUE.md` |
+| faits autoritaires | registre : **139 occ. / 139 distincts / 0 doublon** (avant : 139 / 138 / `[[155,2]]`) · max `158` · l. 644 = `(158)` ÜZ · l. 673 = `(155)` FACTURE |
+| empreinte | banc `szenario.28-rezeptur` **33/33** (08:53:38, 2,36 s) · scripts de mesure `docs/AUTOPILOT/local/mesure-registre.mjs` et `mesure-registre-avant.mjs` (état `44ed09e2~1` extrait par `git show`) |
+| invariants | **IDENTITY** rétabli et re-mesuré |
+| ce qui reste | famille (iii) : le garde d'unicité n'a pas de déclencheur à l'écriture → ligne `P3` neuve |

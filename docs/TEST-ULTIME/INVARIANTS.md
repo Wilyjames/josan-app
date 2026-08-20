@@ -1475,3 +1475,38 @@ l'invariant TIME reste **à re-mesurer à l'écran** au dégel.
 **MONEY — non touché.** Aucun euro lu ni écrit par ce TEST.
 **SINGLE_SOURCE — renforcé** : `seit` avait deux calculs (un par écran
 producteur) ; il n'en a plus qu'un, lu par les deux et rendu à cinq écrans.
+
+---
+
+## 20.08.2026 — `n°284` fermé · IDENTITY sur le registre du Wortlaut
+
+**IDENTITY — RÉTABLI, et mesuré des deux côtés.** L'invariant blessé n'était pas
+celui d'un homme ni d'un objet, mais celui d'une **citation** : deux règles
+portaient le numéro `155`, donc « Wortlaut 155 » ne désignait plus rien de
+déterminé — ni pour un worker, ni pour Wilfrid, ni pour les bancs qui s'y
+adossent.
+
+| | occurrences du registre (`n ≥ 10`) | distincts | doublons |
+|---|---|---|---|
+| **AVANT** (`44ed09e2~1`) | 139 | **138** | **`[[155, 2]]`** |
+| **APRÈS** (`HEAD` `7ffb8a53`) | 139 | **139** | **`[]`** |
+
+Le compte d'occurrences est **identique** : rien n'a été retiré du Wortlaut,
+l'entrée `ÜZ` a seulement changé de numéro (`155 → 158`, l. 644) et l'entrée
+`FACTURE` garde `155` (l. 673). **Décision de Wilfrid seul** (`44ed09e2`) — le
+Wortlaut est en lecture seule pour la campagne, y compris pour un numéro.
+
+**Preuve de non-régression des citations** : les 12 citations vivantes de `155`
+(7 dans `WORTLAUT-COVERAGE`, 5 dans `RETEST-QUEUE`) visent **toutes** l'entrée
+FACTURE ; aucune ne pointait sur l'entrée `ÜZ`. Aucune citation n'a donc eu à
+être reportée. Banc `szenario.28-rezeptur` **33/33**.
+
+**CE QUE L'INVARIANT NE COUVRE PAS ENCORE** : la règle d'unicité n'a **aucun
+déclencheur** à l'instant de l'écriture (famille (iii)) — elle ne parle qu'au
+bout de la suite complète. Deux ticks se sont fermés entre l'écriture fautive
+(03:23) et sa détection, et cinq correctifs prouvés sont restés immobilisés
+~5 h. Ligne `P3` neuve à la `RETEST-QUEUE`.
+
+**MONEY / MATERIAL / TIME / STATUS — non touchés** par ce tick : aucune
+écriture en production, aucun geste métier joué.
+**SINGLE_SOURCE — non touché.**
