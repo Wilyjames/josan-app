@@ -41,7 +41,7 @@ import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataU
 // et la PORTE y est un argument obligatoire — deux ecrans ne peuvent plus
 // ecrire le meme fichier pour le meme mois.
 import { lohnDateiname } from "../lib/export/brand.js";
-import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, DISPO_ALLOW, startAnsicht, darfSchreiben, DARF_RECHTE_AENDERN, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung } from "../lib/roles.js";
+import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, DISPO_ALLOW, startAnsicht, darfSchreiben, DARF_RECHTE_AENDERN, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT } from "../lib/roles.js";
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, netMinutes, maByName, rateFor, zusatzFuer, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS } from "../lib/lohn.js";
 // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
 // dans son module, lisible par un test sans DOM.
@@ -8419,6 +8419,14 @@ function MaGrosseWarnung({data,name,me}){
 
 function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,setConf,msgs,setMsgs,lohn,setStammdaten,toast,onHome,qualis,setQualis,lnState,setLnState,ist,setIst,psaq,setPsaq,anwesen,setAnwesen,verf,setVerf,ui,setUi,viewAs}){
   const[tab,setTab]=useState("plan");
+  // n°303 · Wortlaut 162 — LA VUE EMPRUNTÉE REGARDE, ELLE N'AGIT PAS.
+  // Une seule autorité : `roles.js#maAnsichtSchreibrecht`. Ce drapeau
+  // descend dans TOUS les enfants qui écrivent ; l'affichage, lui, ne
+  // change nulle part.
+  const nurLesen=!maAnsichtSchreibrecht(viewAs).darfSchreiben;
+  // Le mot qui dit pourquoi, quand un contrôle inerte est quand même
+  // sollicité (clavier, lecteur d'écran, chemin détourné).
+  const sperrHinweis=()=>toast(tt(MA_ANSICHT_SPERRWORT),"warn");
   const week=data.weeks[wi];
   const me=data.stammdaten.mitarbeiter.find(m=>m.name===name);
   const abs=useMemo(()=>buildAbsences(antraege),[antraege]);
@@ -8447,6 +8455,12 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
   useEffect(()=>{const onKey=(e)=>{if((e.ctrlKey||e.metaKey)&&String(e.key).toLowerCase()==="k"){e.preventDefault();setMaSuche(true);}};
     window.addEventListener("keydown",onKey);return()=>window.removeEventListener("keydown",onKey);},[]);
   const submit=async(typ,payload)=>{
+    // n°303 : un Antrag déposé ici s'écrivait `akteur:<le salarié>,
+    // rolle:"mitarbeiter"` (l. 8459-8462 avant correctif) — deux des huit
+    // portes touchent de l'argent (Vorschuss, Kraftstoff). La garde est ICI,
+    // avant le fichier, le journal ET la notification : un dépôt à moitié
+    // fait laisserait une trace sans demande.
+    if(nurLesen)return sperrHinweis();
     try{
       if(payload.fileAtt){const fid=uid();await saveFile(fid,payload.fileAtt);
         payload.fileId=fid;payload.fname=payload.fileAtt.name;delete payload.fileAtt;}
@@ -8488,7 +8502,11 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
   const bd=(()=>{const g=me?.geburtstag;if(!g)return null;
     const b=new Date(g);if(isNaN(b))return null;const t=new Date();
     return(t.getDate()===b.getDate()&&t.getMonth()===b.getMonth())?{age:t.getFullYear()-b.getFullYear()}:null;})();
-  useEffect(()=>{if(!bd||!me)return;
+  // n°303 : le seul fait d'OUVRIR la vue empruntée un jour d'anniversaire
+  // déposait un message dans sa boîte. Même famille que le n°302 : une visite
+  // n'est pas un geste. Le vœu n'est pas perdu — il naîtra quand LUI ouvrira
+  // son app (la garde `msgs.some(idb)` le rend idempotent).
+  useEffect(()=>{if(!bd||!me||nurLesen)return;
     const idb="bday-"+me.id+"-"+new Date().getFullYear();
     if(msgs.some(m=>m.id===idb))return;
     setMsgs([...msgs,{id:idb,maId:me.id,name:me.name,from:"dispo",von:"Josan-Bahnbetrieb",topic:"allgemein",
@@ -8501,8 +8519,9 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
       <div className="mahead-l"><LogoChip h={24}/>
         <div><div className="ma-name">{name}</div><div className="ma-sub">Josan-Bahnbetrieb</div></div></div>
       <div className="mahead-r">
-        <select className="lang-sel ma-lang" title={tt("Sprache / Language")} value={me?.sprache||"de"}
-          onChange={e=>{const v=e.target.value;
+        <select className="lang-sel ma-lang" disabled={nurLesen}
+          title={nurLesen?tt(MA_ANSICHT_SPERRWORT):tt("Sprache / Language")} value={me?.sprache||"de"}
+          onChange={e=>{if(nurLesen)return sperrHinweis();const v=e.target.value;
             setStammdaten({...data.stammdaten,mitarbeiter:data.stammdaten.mitarbeiter.map(x=>x.id===me?.id?{...x,sprache:v}:x)});}}>
           {LANGS.map(([k])=><option key={k} value={k}>{{de:"🇩🇪",fr:"🇫🇷",en:"🇬🇧",tr:"🇹🇷",pl:"🇵🇱",ro:"🇷🇴"}[k]} {k.toUpperCase()}</option>)}</select>
         <button className="iconbtn" title={tt("Suchen")} onClick={()=>setMaSuche(true)}>🔎</button>
@@ -8518,6 +8537,11 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
           // Bestätigung (même chemin que le tri-état du Plan) — fini la notif
           // « répondue » pendant que l'Einsatzplanung voit encore offen.
           onEntscheidung={async(n,kind)=>{
+            // n°303 : Bestätigen/Ablehnen de la cloche écrit la VRAIE
+            // Bestätigung (`akteur:<le salarié>, quelle:"app"`). Wortlaut 162 :
+            // « pas de Bestätigung/Ablehnen ». La procuration reste celle de la
+            // l.167 — l'Einsatzplanner, depuis SON écran.
+            if(nurLesen){sperrHinweis();return false;}
             try{
               const z=(n&&n.ziel)||{};
               // Notif générique (pas de Schicht précise, ex. seeds/anciennes) →
@@ -8590,15 +8614,23 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
           {id==="material"&&maMatOffen>0&&<i className="tab-badge">{maMatOffen}</i>}</button>))}
     </nav>
     <div className="macontent">
+      {/* n°303 · Wortlaut 162 — « masqués ou inertes, AVEC UN MOT QUI DIT
+          POURQUOI ». Le mot est ici, une fois, en haut de l'écran : il nomme
+          ce qui reste (tout l'affichage) et où l'on agit (son propre écran,
+          sous son propre nom — l.167 et clause ②). */}
+      {nurLesen&&<div className="ma-nurlesen no-print" role="status">
+        <b>{tt("👁 Nur-Ansicht")}</b>
+        <span>{tt("Du siehst diese App mit den Augen des Mitarbeiters. Alles bleibt sichtbar — gespeichert wird in seinem Namen nichts. Handeln kannst du von deinem eigenen Bildschirm aus, unter deinem Namen.")}</span>
+      </div>}
       {/* n°110 : LE GROS WARNUNG du Mitarbeiters — LN et Tankbeleg. */}
       {tab==="plan"&&<MaGrosseWarnung data={data} name={name} me={me}/>}
       {tab==="plan"&&<MaPlan data={data} name={name} wi={wi} setWi={setWi} week={week} me={me}
         hinweise={hinweise} conf={conf} setConf={setConf} abs={abs} toast={toast} msgs={msgs} setMsgs={setMsgs}
         lnState={lnState} setLnState={setLnState} ist={ist} setIst={setIst} psaq={psaq} setPsaq={setPsaq}
-        anwesen={anwesen} setAnwesen={setAnwesen} schichtZiel={schichtZiel}/>}
+        anwesen={anwesen} setAnwesen={setAnwesen} schichtZiel={schichtZiel} nurLesen={nurLesen}/>}
       {tab==="stunden"&&<MaStunden data={data} name={name}/>}
-      {tab==="chat"&&<MaChat data={data} name={name} me={me} msgs={msgs} setMsgs={setMsgs} toast={toast} viewAs={viewAs}/>}
-      {tab==="antr"&&<MaAntraege antraege={antraege} name={name} setModal={setModal} me={me} data={data} toast={toast} setLnState={setLnState} oeffne={antrOeffne}
+      {tab==="chat"&&<MaChat data={data} name={name} me={me} msgs={msgs} setMsgs={setMsgs} toast={toast} viewAs={viewAs} nurLesen={nurLesen}/>}
+      {tab==="antr"&&<MaAntraege antraege={antraege} name={name} setModal={setModal} me={me} data={data} toast={toast} setLnState={setLnState} oeffne={antrOeffne} nurLesen={nurLesen}
         /* n°243 : « ramene a l'etape manquante » — le Plan, sur la bonne
            semaine, la Schicht depliee. Meme trajet que la notification. */
         zurSchicht={(z)=>{const idx=z&&z.weekTag?data.weeks.findIndex(w=>w.tag===z.weekTag):-1;
@@ -8606,19 +8638,19 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
           if(z&&z.block!=null&&z.tag!=null)setSchichtZiel({block:z.block,tag:z.tag,t:Date.now()});
           setTab("plan");}}/>}
       {tab==="material"&&<MaterialMaBereich maName={name} maId={me?.id} weeks={data.weeks} toast={toast}
-        openId={matDeepId} openEinheit={matDeepUnit} onOpenConsumed={()=>{setMatDeepId(null);setMatDeepUnit(null);}} updateWeek={updateWeek}/>}
-      {tab==="profil"&&<MaProfil me={me} data={data} lohn={lohn} setStammdaten={setStammdaten} toast={toast} qualis={qualis} setQualis={setQualis} verf={verf} setVerf={setVerf} antraege={antraege} viewAs={viewAs}/>}
+        openId={matDeepId} openEinheit={matDeepUnit} onOpenConsumed={()=>{setMatDeepId(null);setMatDeepUnit(null);}} updateWeek={updateWeek} nurLesen={nurLesen}/>}
+      {tab==="profil"&&<MaProfil me={me} data={data} lohn={lohn} setStammdaten={setStammdaten} toast={toast} qualis={qualis} setQualis={setQualis} verf={verf} setVerf={setVerf} antraege={antraege} viewAs={viewAs} nurLesen={nurLesen}/>}
       {/* Wortlaut 23.07 : Mein Fahrzeug (Übernahme/Rückgabe par QR + Panne melden).
           Rendu hors condition de tab pour que le SCAN ouvre le protocole partout. */}
       <MaFahrzeugPanel me={me} toast={toast} sichtbar={tab==="profil"}
-        fzDeepId={fzDeepId} onFzConsumed={()=>setFzDeepId(null)}/>
+        fzDeepId={fzDeepId} onFzConsumed={()=>setFzDeepId(null)} nurLesen={nurLesen}/>
       {/* Konzept 07.08 §10 : le Mitarbeiter voit SA Unterkunft — adresse,
           période, contact. JAMAIS les finances (loyers, contrats, Zahlungen). */}
-      {tab==="profil"&&<MaUnterkunftPanel me={me} name={name} toast={toast}/>}
+      {tab==="profil"&&<MaUnterkunftPanel me={me} name={name} toast={toast} nurLesen={nurLesen}/>}
       {/* Konzept FG 07.08 §12 : le Mitarbeiter voit SA Fahrgemeinschaft —
           Treffpunkt, heure, conducteur/passagers. Jamais les coûts internes
           ni les adresses privées des autres. */}
-      {tab==="profil"&&<MaFahrgemeinschaftPanel me={me} name={name} toast={toast}/>}
+      {tab==="profil"&&<MaFahrgemeinschaftPanel me={me} name={name} toast={toast} nurLesen={nurLesen}/>}
     </div>
     {maSuche&&<MaSearch data={data} name={name} antraege={antraege} onClose={()=>setMaSuche(false)}
       onNavigate={(zielTab,z)=>{if(zielTab)setTab(zielTab);
@@ -8629,7 +8661,10 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
         if(zielTab==="material"&&z&&z.matId){setMatDeepId(z.matId);setMatDeepUnit(z.einheitNr||null);}}}/>}
     {modal&&<AntragModal typ={modal} maName={name} onClose={()=>setModal(null)} onSubmit={submit}
       shifts={nextShifts(data,name).slice(0,15)}/>}
-    {me&&!me.setupOk&&<FirstLogin me={me} sd={data.stammdaten} setStammdaten={setStammdaten} toast={toast}/>}
+    {/* n°303 : l'assistant de premier démarrage ÉCRIT ses Stammdaten (langue,
+        contact d'urgence, `setupOk`). Sous des yeux étrangers il ne s'ouvre
+        pas — sinon la visite consommerait son premier démarrage à sa place. */}
+    {me&&!me.setupOk&&!nurLesen&&<FirstLogin me={me} sd={data.stammdaten} setStammdaten={setStammdaten} toast={toast}/>}
   </div>);
 }
 
@@ -8640,12 +8675,16 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
 // Konzept 07.08 §10 — MEINE UNTERKUNFT : où je dors, depuis quand, qui
 // appeler, et un bouton « Problem melden » (chauffage, clés, place…) qui
 // prévient Verwaltung + Einsatzleitung. AUCUN chiffre d'argent ici.
-function MaUnterkunftPanel({me,name,toast}){
+function MaUnterkunftPanel({me,name,toast,nurLesen=false}){
   const ukQ=useQuery({queryKey:UNTERKUNFT_QK,queryFn:()=>unterkunftRepository.liste()});
   const heute=isoDay(new Date());
   const uh=maUnterkunftAm(ukQ.data||[],me?.id||name,heute)
     ||maUnterkunftAm(ukQ.data||[],name,heute);
+  // n°303 : le signalement part sous SON nom (`${name}: …`) chez la Verwaltung
+  // et l'Einsatzleitung. L'adresse et le contact, eux, restent affichés.
+  const gesperrt=nurLesen?{disabled:true,title:tt(MA_ANSICHT_SPERRWORT)}:{};
   const problemMelden=async()=>{
+    if(nurLesen)return toast&&toast(tt(MA_ANSICHT_SPERRWORT),"warn");
     const a=await frage({titel:tt("Problem in der Unterkunft melden"),gefahr:false,
       text:uh?uh.unterkunft.name:undefined,
       eingabe:{label:"Was ist das Problem? (Heizung, Schlüssel, Platz, Sauberkeit …)",pflicht:true,mehrzeilig:true},
@@ -8675,13 +8714,13 @@ function MaUnterkunftPanel({me,name,toast}){
           {u.kontakt&&<span>☎ {u.kontakt}</span>}
         </div>
         <div className="kf-lt-akt" style={{marginTop:8}}>
-          <button className="btn-ghost sm" onClick={problemMelden}>⚠ {tt("Problem melden")}</button>
+          <button className="btn-ghost sm" {...gesperrt} onClick={problemMelden}>⚠ {tt("Problem melden")}</button>
         </div>
       </div>);})()
       :<div>
         <div className="hint">{tt("Aktuell ist dir keine Unterkunft zugeordnet.")}</div>
         <div className="kf-lt-akt" style={{marginTop:8}}>
-          <button className="btn-ghost sm" onClick={problemMelden}>⚠ {tt("Problem melden")}</button>
+          <button className="btn-ghost sm" {...gesperrt} onClick={problemMelden}>⚠ {tt("Problem melden")}</button>
         </div>
       </div>}
   </Sec>);
@@ -8691,7 +8730,10 @@ function MaUnterkunftPanel({me,name,toast}){
 // véhicule, à quelle heure, où (Treffpunkt — jamais les adresses privées
 // des autres). Signaler ou refuser AVEC MOTIF (§13) ; le refus n'annule
 // jamais la Schicht, seulement la Fahrgemeinschaft.
-function MaFahrgemeinschaftPanel({me,name,toast}){
+function MaFahrgemeinschaftPanel({me,name,toast,nurLesen=false}){
+  // n°303 : « Ich komme », le signalement et le refus écrivent tous trois sous
+  // SON nom. Le trajet, l'heure et le Treffpunkt restent affichés.
+  const gesperrt=nurLesen?{disabled:true,title:tt(MA_ANSICHT_SPERRWORT)}:{};
   const fgQ=useQuery({queryKey:["fahrgemeinschaft","bestaetigt"],queryFn:()=>fahrgemeinschaftenRepository.liste()});
   const heuteIso=isoDay(new Date());
   const ich=(x)=>x&&((me?.id&&x.maId===me.id)||clean(x.name)===clean(name));
@@ -8704,6 +8746,7 @@ function MaFahrgemeinschaftPanel({me,name,toast}){
   // toute cette portée. Renommé — deux choses différentes ne portent pas le
   // même nom, surtout quand l'une est une question et l'autre son mécanisme.
   const melden=async(f,typ,fragetext)=>{
+    if(nurLesen)return toast&&toast(tt(MA_ANSICHT_SPERRWORT),"warn");
     const a=await frage({titel:tt("Problem melden"),gefahr:false,
       text:`${f.baustelle||"—"} · ${f.datum||""}`,
       eingabe:{label:fragetext,pflicht:true,mehrzeilig:true},okLabel:tt("Melden")});
@@ -8742,13 +8785,15 @@ function MaFahrgemeinschaftPanel({me,name,toast}){
         <div className="kf-lt-akt" style={{marginTop:8,flexWrap:"wrap",gap:6}}>
           {/* §22 : confirmer la réception — « je sais, je viens ». */}
           {!(f.empfangen||{})[me?.id||clean(name)]&&f.status==="Bestätigt"&&
-            <button className="btn-ghost sm" onClick={async()=>{
+            <button className="btn-ghost sm" {...gesperrt} onClick={async()=>{
+              if(nurLesen)return toast&&toast(tt(MA_ANSICHT_SPERRWORT),"warn");
               try{await fahrgemeinschaftenRepository.empfangBestaetigen(f.id,{maId:me?.id,name},name);
                 toast&&toast("✓ "+tt("Bestätigt — gute Fahrt!"));}
               catch(e){toast&&toast(tt(e.message),"err");}}}>✓ {tt("Ich komme")}</button>}
-          <button className="btn-ghost sm" onClick={()=>melden(f,"sonstiges",
+          <button className="btn-ghost sm" {...gesperrt} onClick={()=>melden(f,"sonstiges",
             tt("Was ist das Problem? (Verspätung, Treffpunkt, Fahrzeug …)"))}>⚠ {tt("Problem melden")}</button>
-          {!binFahrer&&<button className="btn-ghost sm" onClick={async()=>{
+          {!binFahrer&&<button className="btn-ghost sm" {...gesperrt} onClick={async()=>{
+            if(nurLesen)return toast&&toast(tt(MA_ANSICHT_SPERRWORT),"warn");
             const a=await frage({titel:tt("Nicht mitfahren?"),
               text:`${f.baustelle||"—"} · ${f.datum||""}`,
               details:tt("Die Fahrgemeinschaft geht danach auf „Problem“ — die Schicht selbst bleibt bestehen."),
@@ -8770,11 +8815,15 @@ function MaFahrgemeinschaftPanel({me,name,toast}){
   </Sec>);
 }
 
-function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed}){
+function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed,nurLesen=false}){
   const fp=useFuhrpark();
   const[sheetFz,setSheetFz]=useState(null);
+  // n°303 : le protocole Übernahme/Rückgabe se SIGNE au nom du salarié, et la
+  // panne comme la demande de véhicule partent de lui. Le véhicule qui lui est
+  // attribué reste affiché.
+  const gesperrt=nurLesen?{disabled:true,title:tt(MA_ANSICHT_SPERRWORT)}:{};
   useEffect(()=>{
-    if(!fzDeepId||fp.laedt)return;
+    if(!fzDeepId||fp.laedt||nurLesen)return;
     const f=(fp.fahrzeuge||[]).find(x=>x.id===fzDeepId);
     if(f)setSheetFz(f);
     else if(fp.fahrzeuge&&fp.fahrzeuge.length)toast&&toast(tt("Fahrzeug nicht gefunden"),"err");
@@ -8782,6 +8831,7 @@ function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed}){
   },[fzDeepId,fp.laedt,fp.fahrzeuge]);
   const meins=(fp.fahrzeuge||[]).find(f=>f.mitarbeiterId===me?.id)||null;
   const panneMelden=async(fz)=>{
+    if(nurLesen)return toast&&toast(tt(MA_ANSICHT_SPERRWORT),"warn");
     const a=await frage({titel:tt("Panne melden"),gefahr:false,
       text:`${fz.kennzeichen||""}${fz.modell?" · "+fz.modell:""}`.trim()||undefined,
       eingabe:{label:"Was ist kaputt / was ist passiert? (Pflicht — der Fuhrpark schätzt danach die Reparaturkosten)",pflicht:true,mehrzeilig:true},
@@ -8793,6 +8843,7 @@ function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed}){
     catch(e){toast&&toast(tt(e.message),"err");}};
   // Wortlaut 23.07 (10) : le MA peut DEMANDER un véhicule au Fuhrpark.
   const fahrzeugAnfragen=async()=>{
+    if(nurLesen)return toast&&toast(tt(MA_ANSICHT_SPERRWORT),"warn");
     const a=await frage({titel:tt("Fahrzeug anfragen"),gefahr:false,
       eingabe:{label:"Wofür brauchst du ein Fahrzeug? (Zeitraum, Baustelle, Grund — Pflicht)",pflicht:true,mehrzeilig:true},
       okLabel:tt("Anfrage senden")});
@@ -8808,14 +8859,14 @@ function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed}){
         <div className="kf-item-h"><b className="kf-item-t">🚗 {meins.kennzeichen}{meins.name?` · ${meins.name}`:""}</b>
           <span className="grow"/><span className="kf-chip blau">{tt("bei mir")}</span></div>
         <div className="kf-lt-akt" style={{flexWrap:"wrap",gap:6,marginTop:6}}>
-          <button className="btn-ghost sm" onClick={()=>setSheetFz(meins)}>📝 {tt("Rückgabe / Protokoll")}</button>
-          <button className="btn-ghost sm" onClick={()=>panneMelden(meins)}>⚠ {tt("Panne melden")}</button>
-          <button className="btn-ghost sm" onClick={fahrzeugAnfragen}>🙋 {tt("Fahrzeug anfragen")}</button>
+          <button className="btn-ghost sm" {...gesperrt} onClick={()=>{if(nurLesen)return toast&&toast(tt(MA_ANSICHT_SPERRWORT),"warn");setSheetFz(meins);}}>📝 {tt("Rückgabe / Protokoll")}</button>
+          <button className="btn-ghost sm" {...gesperrt} onClick={()=>panneMelden(meins)}>⚠ {tt("Panne melden")}</button>
+          <button className="btn-ghost sm" {...gesperrt} onClick={fahrzeugAnfragen}>🙋 {tt("Fahrzeug anfragen")}</button>
         </div>
       </div>:<div>
         <div className="hint">{tt("Aktuell ist dir kein Fahrzeug zugeordnet — zum Übernehmen den QR-Code am Fahrzeug scannen.")}</div>
         <div className="kf-lt-akt" style={{marginTop:8}}>
-          <button className="btn-prim" style={{width:"auto"}} onClick={fahrzeugAnfragen}>🙋 {tt("Fahrzeug anfragen")}</button>
+          <button className="btn-prim" style={{width:"auto"}} {...gesperrt} onClick={fahrzeugAnfragen}>🙋 {tt("Fahrzeug anfragen")}</button>
         </div>
       </div>}
     </Sec>}
@@ -8825,7 +8876,12 @@ function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed}){
 }
 
 // ---------- MA · PLAN ----------
-function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs,setMsgs,lnState,setLnState,ist,setIst,psaq,setPsaq,anwesen,setAnwesen,schichtZiel}){
+function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs,setMsgs,lnState,setLnState,ist,setIst,psaq,setPsaq,anwesen,setAnwesen,schichtZiel,nurLesen=false}){
+  // n°303 · Wortlaut 162 — l'onglet Plan portait 17 boutons ARMÉS et aucun
+  // `disabled` (recensement du 20.08). Ils deviennent inertes ; la semaine,
+  // les Schichten, l'équipe, le Treffpunkt, la PSA, les statuts restent lus.
+  const gesperrt=nurLesen?{disabled:true,title:tt(MA_ANSICHT_SPERRWORT)}:{};
+  const sperrHinweis=()=>toast(tt(MA_ANSICHT_SPERRWORT),"warn");
   const lnFileRef=useRef();const[lnForm,setLnForm]=useState(null);
   // Deep-link cloche (Wortlaut 18.07) : ouvrir/agrandir le Schicht concerné et
   // montrer avec qui je suis eingeplant (l'équipe est déjà rendue en temps réel).
@@ -8838,6 +8894,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
   const[istOpen,setIstOpen]=useState({});
   const tol=+data.stammdaten.istToleranz||15;
   const upLn=async(ev)=>{const f=ev.target.files&&ev.target.files[0];ev.target.value="";
+    if(nurLesen)return sperrHinweis();
     if(!f||!lnForm)return;
     const vo=lnForm.von<=lnForm.bis?lnForm.von:lnForm.bis,bi2=lnForm.von<=lnForm.bis?lnForm.bis:lnForm.von;
     // Tous les jours OÙ CE MA travaille sur cette Baustelle dans le Leistungszeitraum.
@@ -8851,7 +8908,8 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
       const nn={...lnState};tage.forEach(dd2=>{nn[lnKey(week.tag,lnForm.block,dd2)]=meta;});setLnState(nn);
       toast(tt("LN hochgeladen — Danke!"));}catch(err){toast(err.message,"err");}
     setLnForm(null);};
-  const saveIst=(e,dd,von,bis)=>{if(!parseHM(von)||!parseHM(bis))return toast(tt("Zeiten im Format HH:MM"),"warn");
+  const saveIst=(e,dd,von,bis)=>{if(nurLesen)return sperrHinweis();
+    if(!parseHM(von)||!parseHM(bis))return toast(tt("Zeiten im Format HH:MM"),"warn");
     const istN=netMinutes(von,bis);
     const st=Math.abs(istN-e.net)<=tol?"ok":"offen";
     setIst({...ist,[e.id]:{von,bis,st,ts:new Date().toISOString(),plan:e.net}});
@@ -8862,6 +8920,9 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
   // « Wochenplan bestätigen » (state:conf reste la projection semaine :
   // l'entrée n'existe que si TOUTES les Schichten sont vertes).
   const best=useBestaetigung(week,name,{onLegacy:(alleGruen)=>{
+    // n°303 : cette projection `state:conf` s'écrit au SEUL affichage de la
+    // semaine — une visite ne doit rien déposer (même famille que le n°302).
+    if(nurLesen)return;
     const k=`${week.tag}_${name}`;
     if(alleGruen&&!conf[k])setConf({...conf,[k]:new Date().toISOString()});
     else if(!alleGruen&&conf[k]){const n={...conf};delete n[k];setConf(n);}
@@ -8897,6 +8958,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
   //  gestionnaire, avant le moindre `await`.
   // ============================================================
   const antworte=async(e2,status,grund)=>{
+    if(nurLesen)return sperrHinweis();
     const schluessel=`${e2&&e2.tag}|${e2&&e2.block}|${e2&&e2.baustelle}|${status}`;
     if(bstLaufend.current.has(schluessel))return;   // même geste, déjà parti
     bstLaufend.current.add(schluessel);
@@ -8918,6 +8980,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
   // toutes les Schichten ouvertes d'un coup, donc trois clics feraient trois
   // fois le tour de la semaine.
   const wocheOk=async()=>{
+    if(nurLesen)return sperrHinweis();
     if(bstLaufend.current.has("woche"))return;
     bstLaufend.current.add("woche");
     setBstBusy(true);
@@ -8927,7 +8990,8 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
     finally{bstLaufend.current.delete("woche");setBstBusy(false);}};
   const[open,setOpen]=useState({});
   const[prob,setProb]=useState(null);const[ptxt,setPtxt]=useState("");
-  const sendProblem=()=>{const t=clean(ptxt);if(!t||!me||!prob)return;
+  const sendProblem=()=>{if(nurLesen)return sperrHinweis();
+    const t=clean(ptxt);if(!t||!me||!prob)return;
     const dd=prob.date?` ${dateLabel(prob.date)}`:"";
     setMsgs([...msgs,{id:uid(),maId:me.id,name,from:"ma",topic:"problem",
       text:`⚠ PROBLEM · ${prob.baustelle} · ${tt(DAYS[prob.tag])}${dd}: ${t}`,ts:new Date().toISOString(),rd:false,rm:true}]);
@@ -8937,7 +9001,11 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
   const total=eins.filter(e=>e.wirk.zaehlt).reduce((s,e)=>s+e.net,0);
   const upcoming=useMemo(()=>nextShifts(data,name),[data,name]);
   const next=upcoming[0];const now=new Date();
-  const askNotif=async()=>{if(typeof Notification==="undefined")return;
+  // n°303 : même famille que les DEUX gardes existantes (`🔔 BENACHRICHTIGUNGEN`
+  // et `✱ Passwort ändern`, absentes sous `viewAs`) — la permission demandée
+  // serait celle du navigateur du VISITEUR, pas celle du salarié.
+  const askNotif=async()=>{if(nurLesen)return sperrHinweis();
+    if(typeof Notification==="undefined")return;
     const p=await Notification.requestPermission();setNotif(p);
     if(p==="granted")toast(tt("Browser-Erinnerung aktiv"));};
   return(<>
@@ -8989,7 +9057,8 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
     <div className="wecker-row">
       <button className="btn-ics" onClick={()=>{downloadText(`Josan_Schichten_${slug(name)}.ics`,buildICS(name,data,hinweise),"text/calendar");toast(tt("Kalender geladen"));}}>
         {tt("⏰ Wecker laden (.ics)")}<small>{tt("3 Tage · 1 Tag · 2 Std vorher")}</small></button>
-      <button className={"btn-notif "+(notif==="granted"?"on":"")} onClick={askNotif} disabled={notif==="unsupported"}>
+      <button className={"btn-notif "+(notif==="granted"?"on":"")} onClick={askNotif}
+        title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} disabled={notif==="unsupported"||nurLesen}>
         {notif==="granted"?tt("🔔 Erinnerung aktiv"):tt("🔕 Browser-Erinnerung")}<small>{notif==="granted"?tt("solange App offen"):tt("antippen")}</small></button></div>
     {me?.start&&eins.some(e=>e.auto)&&<div className="autochip">{tt("🚗 Fahrzeug · Start:")} {me.start}</div>}
     {week&&(()=>{const freie=DAYS.map((day,d)=>({day,d,dd:dayDate(week.monday,d)}))
@@ -9006,7 +9075,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
       // que la commande refusait en silence. Il compte maintenant ce qui est
       // RÉELLEMENT dû ; les jours écartés sont nommés par la barre du bas.
       return <GanzeWocheLeiste anzahl={best.faellige.length} neue={ns.neue} gedecktAm={ns.am}
-        busy={bstBusy} onAlle={wocheOk}/>;})()}
+        busy={bstBusy||nurLesen} onAlle={wocheOk}/>;})()}
     <div className="mdays">
       {week?DAYS.map((day,d)=>{const list=eins.filter(e=>e.tag===d);
         const dd=dayDate(week.monday,d);const isToday=dd&&dd.toDateString()===now.toDateString();
@@ -9035,15 +9104,18 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
               {kollegen.length>0&&<div className="mc-kollegen">{tt("👥 Mit:")} {kollegen.join(", ")}</div>}
               {hw&&<div className="mc-hinweis">⚑ {hw}</div>}
               {e.kritisch&&<div className="ma-warn">{tt("Einsatz als KRITISCH markiert — besondere Vorsicht.")}</div>}
-              <SchichtBestaetigung e={e} status={bst} busy={bstBusy} onAntwort={antworte}/>
+              {/* n°303 : le tri-état (✓ Bestätigen · ? unsicher · ✕ Ablehnen)
+                  écrit `akteur:<le salarié>, quelle:"app"`. Inerte sous des
+                  yeux étrangers — le STATUT, lui, reste affiché. */}
+              <SchichtBestaetigung e={e} status={bst} busy={bstBusy||nurLesen} onAntwort={antworte}/>
               <div className="mc-actions no-print">
                 {treffpunktRoute(e.tp)&&<a className="linkbtn" href={treffpunktRoute(e.tp)} target="_blank" rel="noreferrer">{tt("🗺 Route")}</a>}
                 {(()=>{const t=(e.ap||"").replace(/[^0-9+]/g,"");return t.length>=8?<a className="linkbtn" href={"tel:"+t}>{tt("📞 Ansprechpartner")}</a>:null;})()}
                 {isToday&&(()=>{const a=anwesen[e.id];
                   return(<span className="anw-btns">
                     {[["unterwegs","🚗"],["vorort","🟢"],["feierabend","🏁"]].map(([s,ic])=>(
-                      <button key={s} className={"anw"+(a&&a.st===s?" on":"")}
-                        onClick={()=>setAnwesen({...anwesen,[e.id]:{st:s,ts:new Date().toISOString(),name}})}>{ic} {s==="vorort"?tt("vor Ort"):tt(s)}</button>))}
+                      <button key={s} className={"anw"+(a&&a.st===s?" on":"")} {...gesperrt}
+                        onClick={()=>{if(nurLesen)return sperrHinweis();setAnwesen({...anwesen,[e.id]:{st:s,ts:new Date().toISOString(),name}});}}>{ic} {s==="vorort"?tt("vor Ort"):tt(s)}</button>))}
                   </span>);})()}
               </div>
               {/* Bloc 7 (mission 48) : « Le SAKRA doit pouvoir signaler les
@@ -9060,8 +9132,8 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
                       <span>{k2.name} <em className="tagfn">{k2.funktion}</em></span>
                       <span className="anw-btns">
                         {[["anwesend","🟢"],["abwesend","🔴"]].map(([s,ic])=>(
-                          <button key={s} className={"anw"+(st2===s?" on":"")}
-                            onClick={()=>setAnwesen({...anwesen,[k2.id]:{st:s,ts:new Date().toISOString(),name,von:"sakra"}})}>{ic} {tt(s)}</button>))}
+                          <button key={s} className={"anw"+(st2===s?" on":"")} {...gesperrt}
+                            onClick={()=>{if(nurLesen)return sperrHinweis();setAnwesen({...anwesen,[k2.id]:{st:s,ts:new Date().toISOString(),name,von:"sakra"}});}}>{ic} {tt(s)}</button>))}
                       </span></div>);})}
                 </div>);})()}
               {(()=>{const sak=sakraOf(week,e.block,d,data.stammdaten,all);
@@ -9087,26 +9159,30 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
                     :rec.st==="abgelehnt"?<span className="wchip red">{tt("abgelehnt")}{rec.motiv?": "+rec.motiv:""}</span>
                     :rec.st==="digital"?<span className="wchip" style={{background:"#E7EEF6",color:C.blue}}>{tt("digital erfasst")}</span>
                     :<span className="wchip amber">{tt("hochgeladen ✓")}</span>):<span className="fns">{tt("fehlt")}</span>}
-                  {rec&&(rec.st==="hochgeladen"||rec.st==="digital")&&<button className="linkbtn" style={{color:C.red}} onClick={()=>{const nn={...lnState};if(rec.fileId)sSet("file:"+rec.fileId,null);delete nn[key];setLnState(nn);toast(tt("LN entfernt"));}}>{tt("entfernen")}</button>}
+                  {rec&&(rec.st==="hochgeladen"||rec.st==="digital")&&<button className="linkbtn" style={{color:C.red}} {...gesperrt} onClick={()=>{if(nurLesen)return sperrHinweis();const nn={...lnState};if(rec.fileId)sSet("file:"+rec.fileId,null);delete nn[key];setLnState(nn);toast(tt("LN entfernt"));}}>{tt("entfernen")}</button>}
                   {(!rec||rec.st==="abgelehnt")&&<>
-                    <button className="linkbtn" onClick={()=>{const anr=(week.blocks[e.block]&&week.blocks[e.block].days[d]&&week.blocks[e.block].days[d].anr)||"";const iso=dd?isoDay(dd):isoDay(new Date());setLnForm({block:e.block,baustelle:e.baustelle,anr,von:iso,bis:iso});}}>{tt("hochladen")}</button>
-                    <button className="linkbtn" onClick={()=>setLnState({...lnState,[key]:{st:"digital",wer:name,ts:new Date().toISOString()}})}>{tt("digital erfasst ✓")}</button></>}
+                    <button className="linkbtn" {...gesperrt} onClick={()=>{if(nurLesen)return sperrHinweis();const anr=(week.blocks[e.block]&&week.blocks[e.block].days[d]&&week.blocks[e.block].days[d].anr)||"";const iso=dd?isoDay(dd):isoDay(new Date());setLnForm({block:e.block,baustelle:e.baustelle,anr,von:iso,bis:iso});}}>{tt("hochladen")}</button>
+                    <button className="linkbtn" {...gesperrt} onClick={()=>{if(nurLesen)return sperrHinweis();setLnState({...lnState,[key]:{st:"digital",wer:name,ts:new Date().toISOString()}});}}>{tt("digital erfasst ✓")}</button></>}
                 </div>);})()}
               {dd&&dd<=new Date()&&e.wirk.zaehlt&&(()=>{const rec=ist[e.id];
                 return(<div className="mc-ln no-print">
                   <span className="fns" style={{fontWeight:800}}>{tt("🕒 Ist:")}</span>
                   {rec?<span className="fns">{rec.von}–{rec.bis} · {rec.st==="ok"?<span style={{color:C.green,fontWeight:800}}>{tt("bestätigt")}</span>:rec.st==="abgelehnt"?<span style={{color:C.red}}>{tt("abgelehnt")}</span>:tt("wird geprüft")}</span>
                     :<span className="fns">{tt("wie geplant")}</span>}
-                  <button className="linkbtn" onClick={()=>setIstOpen({...istOpen,[e.id]:!istOpen[e.id]})}>{istOpen[e.id]?tt("schließen"):tt("Zeiten erfassen")}</button>
+                  {/* n°303 : la saisie des Ist-Zeiten est une DÉCLARATION de
+                      ses heures (elle part au Lohn). L'entrée est inerte ;
+                      l'heure déjà déclarée reste lue juste à gauche. */}
+                  <button className="linkbtn" {...gesperrt} onClick={()=>{if(nurLesen)return sperrHinweis();setIstOpen({...istOpen,[e.id]:!istOpen[e.id]});}}>{istOpen[e.id]?tt("schließen"):tt("Zeiten erfassen")}</button>
                   {istOpen[e.id]&&(()=>{let v=(rec&&rec.von)||e.von||"";let b2=(rec&&rec.bis)||e.bis||"";
                     return(<span className="ist-form">
                       <input className="inp cell" style={{width:70}} defaultValue={v} placeholder={tt("von")} onChange={ev=>{v=ev.target.value;}}/>
                       <input className="inp cell" style={{width:70}} defaultValue={b2} placeholder={tt("bis")} onChange={ev=>{b2=ev.target.value;}}/>
                       <button className="linkbtn" onClick={()=>{saveIst(e,dd,v,b2);setIstOpen({...istOpen,[e.id]:false});}}>{tt("speichern")}</button></span>);})()}
                 </div>);})()}
-              {geplanteSchicht(e)&&<button className="btn-problem" onClick={()=>{setProb({baustelle:e.baustelle,tag:d,date:dd});setPtxt("");}}>{tt("⚠ Problem auf dieser Baustelle melden")}</button>}
-              {geplanteSchicht(e)&&<button className="btn-problem" style={{background:"#FCF2E7",borderColor:"#EFD8BD",color:C.amber}}
-                onClick={async()=>{const a=await frage({titel:tt("Kann nicht — Einsatzleitung informieren"),
+              {geplanteSchicht(e)&&<button className="btn-problem" {...gesperrt} onClick={()=>{if(nurLesen)return sperrHinweis();setProb({baustelle:e.baustelle,tag:d,date:dd});setPtxt("");}}>{tt("⚠ Problem auf dieser Baustelle melden")}</button>}
+              {geplanteSchicht(e)&&<button className="btn-problem" style={{background:"#FCF2E7",borderColor:"#EFD8BD",color:C.amber}} {...gesperrt}
+                onClick={async()=>{if(nurLesen)return sperrHinweis();
+                  const a=await frage({titel:tt("Kann nicht — Einsatzleitung informieren"),
                     text:`${e.baustelle} · ${tt(DAYS[d])}${dd?" "+dateLabel(dd):""}`,
                     eingabe:{label:"Warum kannst du nicht? (geht an die Einsatzleitung)",pflicht:true,mehrzeilig:true},
                     okLabel:tt("Absagen")});
@@ -9118,8 +9194,8 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
                 <button className={"acc "+(open[ok+"p"]?"open":"")} onClick={()=>setOpen({...open,[ok+"p"]:!open[ok+"p"]})}>
                   {tt("🦺 PSA & Kleidung")} <i>{psaFor(data.stammdaten,e.funktion).length}</i><span className="chev">▾</span></button>
                 {open[ok+"p"]&&<><ul className="acc-list">{psaFor(data.stammdaten,e.funktion).map((x,i)=><li key={i}>{tt(x)}</li>)}</ul>
-                  <label className="chk" style={{padding:"4px 0 2px 6px"}}><input type="checkbox" checked={!!psaq[e.id]}
-                    onChange={ev=>setPsaq({...psaq,[e.id]:ev.target.checked?{ts:new Date().toISOString(),name}:undefined})}/>
+                  <label className="chk" style={{padding:"4px 0 2px 6px"}} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined}><input type="checkbox" checked={!!psaq[e.id]} disabled={nurLesen}
+                    onChange={ev=>{if(nurLesen)return sperrHinweis();setPsaq({...psaq,[e.id]:ev.target.checked?{ts:new Date().toISOString(),name}:undefined});}}/>
                     {tt("PSA vollständig — hiermit bestätigt")}  {psaq[e.id]&&"✓"}</label></>}
                 <button className={"acc "+(open[ok+"s"]?"open":"")} onClick={()=>setOpen({...open,[ok+"s"]:!open[ok+"s"]})}>
                   {tt("🛡 Sicherheit")}<span className="chev">▾</span></button>
@@ -9166,7 +9242,11 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
       <b>🚨 {tt("Notfall")}</b>
       <a href="tel:112" className="btn-wa" style={{background:C.red}}>112</a>
       {data.stammdaten.chefTel&&<a href={"tel:+"+normTel(data.stammdaten.chefTel)} className="btn-ghost sm">{tt("Geschäftsführung anrufen")}</a>}
-      <button className="btn-ghost sm" onClick={()=>{
+      {/* n°303 : c'est la position du navigateur du VISITEUR qui partait à
+          l'Einsatzleitung sous le nom du salarié — « 🚨 NOTFALL-STANDORT von
+          <lui> ». Les numéros d'urgence, eux, restent composables. */}
+      <button className="btn-ghost sm" {...gesperrt} onClick={()=>{
+        if(nurLesen)return sperrHinweis();
         if(!navigator.geolocation)return toast(tt("Kein GPS verfügbar"),"warn");
         navigator.geolocation.getCurrentPosition(pos=>{
           const url=`https://maps.google.com/?q=${pos.coords.latitude},${pos.coords.longitude}`;
@@ -9338,7 +9418,12 @@ function MaStunden({data,name}){
 // CORRECTION 18.07 (Wortlaut §4/l.141) : le segment « Team » regroupe désormais
 // par SCHICHT (module chat) — plus par Kalenderwoche. Le segment « Disposition »
 // (fil MA↔Dispo, state:msgs) reste inchangé.
-function MaChat({data,name,me,msgs,setMsgs,toast,viewAs}){
+function MaChat({data,name,me,msgs,setMsgs,toast,viewAs,nurLesen=false}){
+  // n°303 · Wortlaut 162 — « pas de message de chat en son nom, pas de
+  // “gelesen & verstanden” ». Les fils, eux, restent LUS de bout en bout :
+  // le n°302 avait déjà retiré la quittance, il restait la plume.
+  const gesperrt=nurLesen?{disabled:true,title:tt(MA_ANSICHT_SPERRWORT)}:{};
+  const sperrHinweis=()=>toast(tt(MA_ANSICHT_SPERRWORT),"warn");
   // n°302 : la quittance de lecture appartient à celui qui lit. Voir
   // `lib/roles.js#maAnsichtLesequittung` — mesuré : 15 messages passaient
   // en « lu » au seul changement de segment, sous des yeux étrangers.
@@ -9353,7 +9438,8 @@ function MaChat({data,name,me,msgs,setMsgs,toast,viewAs}){
     if(msgs.some(m=>m.maId===me.id&&m.from==="dispo"&&!m.rm))
       setMsgs(msgs.map(m=>m.maId===me.id&&m.from==="dispo"?{...m,rm:true}:m));
   },[seg,msgs.length,quittiert]);
-  const sendDispo=()=>{const t=clean(txt);if(!t||!me)return;
+  const sendDispo=()=>{if(nurLesen)return sperrHinweis();
+    const t=clean(txt);if(!t||!me)return;
     setMsgs([...msgs,{id:uid(),maId:me.id,name,from:"ma",topic:dtopic,text:t,ts:new Date().toISOString(),rd:false,rm:true}]);
     setTxt("");toast(`Gesendet (${TOPICS[dtopic]}) — die zuständige Stelle sieht es sofort`);};
   const thread=msgs.filter(m=>m.maId===me?.id).sort((a,b)=>a.ts.localeCompare(b.ts));
@@ -9362,9 +9448,13 @@ function MaChat({data,name,me,msgs,setMsgs,toast,viewAs}){
       <button className={seg==="team"?"on":""} onClick={()=>setSeg("team")}>👥 {tt("Schichten")}</button>
       <button className={seg==="dispo"?"on":""} onClick={()=>setSeg("dispo")}>{tt("Disposition")}</button></div>
     {/* P6 : Schwarzes Brett refondé — annonces ciblées + accusés de lecture. */}
+    {/* n°303 : le « gelesen & verstanden ✓ » est DÉJÀ désarmé ici — le n°302
+        ne monte pas le bouton quand `quittiert` est faux, et `quittiert` est
+        faux exactement sous `viewAs`. Rien à ajouter : la garde existante EST
+        la bonne, et la redoubler ferait deux règles pour un seul fait. */}
     <MaAnschlaege me={me} istSakra={istSakra(data,name)} toast={toast} quittiert={quittiert}/>
     {seg==="team"?(
-      <MaChatSchichten data={data} name={name} me={me} toast={toast} tt={tt}/>
+      <MaChatSchichten data={data} name={name} me={me} toast={toast} tt={tt} nurLesen={nurLesen}/>
     ):(<>
       <div className="bubbles">
         {thread.length?thread.map(m=>{const mine=m.from==="ma";
@@ -9376,18 +9466,19 @@ function MaChat({data,name,me,msgs,setMsgs,toast,viewAs}){
               <button className="linkbtn" onClick={()=>setEdD(null)}>✕</button></span>
             :<div className="bub-t">{m.text}{m.edit&&<i className="fns" style={{fontSize:"var(--fs-3xs)"}}> ({tt("bearbeitet")})</i>}</div>}
           <div className="bub-m">{m.from==="dispo"?tt("Disposition ·"):""}<i className="topic-chip" style={{background:TOPIC_C[msgTopic(m)]}}>{TOPICS[msgTopic(m)]}</i>{new Date(m.ts).toLocaleString(activeLocale(),{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}
-            {frisch&&edD!==m.id&&<span className="msg-editbar"><button className="linkbtn" style={{marginLeft:8,fontSize:"var(--fs-xxs)"}} onClick={()=>{setEdD(m.id);setEdT(m.text);}}>✎</button>
+            {frisch&&edD!==m.id&&!nurLesen&&<span className="msg-editbar"><button className="linkbtn" style={{marginLeft:8,fontSize:"var(--fs-xxs)"}} onClick={()=>{setEdD(m.id);setEdT(m.text);}}>✎</button>
               <button className="linkbtn del" style={{fontSize:"var(--fs-xxs)"}} onClick={async()=>{if(await frage({titel:tt("Diese Nachricht löschen?"),text:String(m.text||"").slice(0,140)}))setMsgs(msgs.filter(x=>x.id!==m.id));}}>🗑</button></span>}</div>
         </div>);}):<Empty>{tt("Noch keine Mitteilungen mit der Disposition.")}</Empty>}
         <div ref={endRef}/></div>
       <div className="chat-input big">
-        <textarea className="inp chat-ta" rows={3} placeholder={`Mitteilung (${TOPICS[dtopic]}) an die Disposition …`} value={txt}
+        <textarea className="inp chat-ta" rows={3} readOnly={nurLesen} disabled={nurLesen}
+          placeholder={nurLesen?tt(MA_ANSICHT_SPERRWORT):`Mitteilung (${TOPICS[dtopic]}) an die Disposition …`} value={txt}
           onChange={e=>setTxt(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendDispo();}}}/>
         <div className="chat-send-row">
-          <select className="inp tsel" value={dtopic} onChange={e=>setDtopic(e.target.value)}>
+          <select className="inp tsel" value={dtopic} disabled={nurLesen} onChange={e=>setDtopic(e.target.value)}>
             {Object.keys(TOPICS).map(t=><option key={t} value={t}>{TOPICS[t]}</option>)}</select>
           <span className="grow"/>
-          <button className="btn-prim sendbtn" onClick={sendDispo}>{I.send}</button></div></div>
+          <button className="btn-prim sendbtn" {...gesperrt} onClick={sendDispo}>{I.send}</button></div></div>
       <div className="chat-note">✎ {tt("Eigene Nachrichten kannst du 30 Minuten lang bearbeiten oder löschen.")}</div>
       <div className="hint">{tt("Das Thema steuert, wer antwortet: Lohn → Lohnbüro · Kraftstoff → Kraftstoff-Verantwortlicher · Material → Materialverwaltung · Allgemein/Problem → Einsatzleitung.")}</div>
     </>)}
@@ -9395,7 +9486,13 @@ function MaChat({data,name,me,msgs,setMsgs,toast,viewAs}){
 }
 
 // ---------- MA · ANTRÄGE (+ entrée Kraftstoff v2 — module P3) ----------
-function MaAntraege({antraege,name,setModal,me,data,toast,setLnState,oeffne,zurSchicht}){
+function MaAntraege({antraege,name,setModal,me,data,toast,setLnState,oeffne,zurSchicht,nurLesen=false}){
+  // n°303 · Wortlaut 162 — « pas d'Antrag (Vorschuss, Kraftstoff…) ». Les huit
+  // entrées étaient ARMÉES, deux touchent de l'argent. La LISTE de ses demandes
+  // et les réclamations de LN restent lues ; seules les portes de dépôt
+  // deviennent inertes. Kraftstoff et LN gardent leur entrée : elles montrent
+  // aussi son solde, ses Belege et ses réclamations — ② l'affichage reste.
+  const gesperrt=nurLesen?{disabled:true,title:tt(MA_ANSICHT_SPERRWORT)}:{};
   const[bereich,setBereich]=useState(null); // null | "kraftstoff" | "ln" — monte le module v2
   const meine=antraege.filter(a=>a.name===name).sort((a,b)=>b.erstellt.localeCompare(a.erstellt));
   // Wortlaut 24.07 : le Bereich LN s'ouvre à QUICONQUE répond d'un LN — le
@@ -9414,27 +9511,27 @@ function MaAntraege({antraege,name,setModal,me,data,toast,setLnState,oeffne,zurS
   // Resync de l'état React legacy après une écriture du module (clé state:ln partagée avec la vue v1).
   const lnSync=async()=>{if(setLnState)setLnState(await sGet("state:ln",{}));};
   if(bereich==="kraftstoff")
-    return<KraftstoffBereich me={me} name={name} sd={data.stammdaten} toast={toast}
+    return<KraftstoffBereich me={me} name={name} sd={data.stammdaten} toast={toast} nurLesen={nurLesen}
       onZurueck={()=>setBereich(null)}
       /* n°243 : le chemin vers l'etape manquante — meme mecanique que la
          cloche (setWi + setSchichtZiel), le Plan s'ouvre sur la semaine ET
          deplie la Schicht a confirmer. */
       onZuSchichten={zurSchicht?(ziel)=>{setBereich(null);zurSchicht(ziel);}:null}/>;
   if(bereich==="ln")
-    return<SakraLnBereich data={data} name={name} me={me} toast={toast} onSync={lnSync}
+    return<SakraLnBereich data={data} name={name} me={me} toast={toast} onSync={lnSync} nurLesen={nurLesen}
       onZurueck={()=>setBereich(null)}/>;
   // P5 : trois dossiers distincts. Tausch et Vorschuss ne partagent plus le
   // même écran ; le Check-in reste une action autonome.
   if(["tausch","vorschuss","checkin"].includes(bereich)){const twi=weekIndexForDate(data,today0());
-    return<MaSonstigeAntraege me={me} mitarbeiter={data.stammdaten.mitarbeiter}
+    return<MaSonstigeAntraege me={me} mitarbeiter={data.stammdaten.mitarbeiter} nurLesen={nurLesen}
       week={twi>=0?data.weeks[twi]:null} toast={toast} ansicht={bereich} onZurueck={()=>setBereich(null)}/>;}
   return(<div>
     <div className="antr-btns four antr-separated">
       <button className="kf-entry" onClick={()=>setBereich("kraftstoff")}>⛽<span>{tt("Kraftstoff")}</span></button>
       {sakra&&<button className="kf-entry" onClick={()=>setBereich("ln")}>⭐<span>{tt("Leistungsnachweise")}</span></button>}
-      <button onClick={()=>setModal("urlaub")}>🏖<span>{tt("Urlaub")}</span></button>
-      <button onClick={()=>setModal("krank")}>🤒<span>{tt("Krankmeldung")}</span></button>
-      <button onClick={()=>setModal("gespraech")}>💬<span>{tt("Gespräch")}</span></button>
+      <button {...gesperrt} onClick={()=>setModal("urlaub")}>🏖<span>{tt("Urlaub")}</span></button>
+      <button {...gesperrt} onClick={()=>setModal("krank")}>🤒<span>{tt("Krankmeldung")}</span></button>
+      <button {...gesperrt} onClick={()=>setModal("gespraech")}>💬<span>{tt("Gespräch")}</span></button>
       <button className="kf-entry antr-tausch" onClick={()=>setBereich("tausch")}>🔄<span>{tt("Schicht-Tausch")}</span><small>{tt("Eigener Bereich")}</small></button>
       <button className="kf-entry antr-vorschuss" onClick={()=>setBereich("vorschuss")}>💶<span>{tt("Vorschuss")}</span><small>{tt("Eigener Bereich")}</small></button>
       <button className="kf-entry antr-checkin" onClick={()=>setBereich("checkin")}>📍<span>{tt("Check-in")}</span><small>{tt("Ich bin vor Ort")}</small></button></div>
@@ -9458,9 +9555,20 @@ function MaAntraege({antraege,name,setModal,me,data,toast,setLnState,oeffne,zurS
 }
 
 // ---------- MA · PROFIL (Foto · Lohnabrechnungen · PIN) ----------
-function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVerf,antraege,viewAs}){
-  const updMe=(extra)=>setStammdaten({...data.stammdaten,mitarbeiter:data.stammdaten.mitarbeiter.map(m=>m.id===me.id?{...m,...extra}:m)});
-  const cycVerf=(iso)=>{const my={...((verf||{})[me.id]||{})};
+function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVerf,antraege,viewAs,nurLesen=false}){
+  // n°303 · Wortlaut 162 — « pas de photo ni suppression de photo, pas de
+  // modification d'adresse, de téléphone, de langue, de disponibilités, de
+  // contact d'urgence ». L'écran dit lui-même « Startpunkt/Adresse und Telefon
+  // kannst du SELBST pflegen » — c'est ce « selbst » qui est en cause.
+  // RESTENT : ses bulletins de paie (téléchargeables), ses Nachweise (ansehen),
+  // « Meine Angaben », ses absences — tout l'affichage.
+  const gesperrt=nurLesen?{disabled:true,title:tt(MA_ANSICHT_SPERRWORT)}:{};
+  const nurLesenFeld=nurLesen?{readOnly:true,disabled:true,title:tt(MA_ANSICHT_SPERRWORT)}:{};
+  const sperrHinweis=()=>toast(tt(MA_ANSICHT_SPERRWORT),"warn");
+  const updMe=(extra)=>{if(nurLesen)return sperrHinweis();
+    setStammdaten({...data.stammdaten,mitarbeiter:data.stammdaten.mitarbeiter.map(m=>m.id===me.id?{...m,...extra}:m)});};
+  const cycVerf=(iso)=>{if(nurLesen)return sperrHinweis();
+    const my={...((verf||{})[me.id]||{})};
     const cur=my[iso];const nx=cur==="plus"?"nein":cur==="nein"?undefined:"plus";
     if(nx)my[iso]=nx;else delete my[iso];
     setVerf({...(verf||{}),[me.id]:my});};
@@ -9470,7 +9578,8 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
   const[busyPw,setBusyPw]=useState(false);const[showP,setShowP]=useState(false);
   if(!me)return<Empty>{tt("Profil nicht gefunden.")}</Empty>;
   const meineQ=(qualis||[]).filter(q=>q.maId===me.id).sort((a,b)=>String(a.ablauf||"9999").localeCompare(String(b.ablauf||"9999")));
-  const addQuali=async()=>{const n=clean(qn);if(!n)return toast(tt("Bezeichnung angeben"),"warn");
+  const addQuali=async()=>{if(nurLesen)return sperrHinweis();
+    const n=clean(qn);if(!n)return toast(tt("Bezeichnung angeben"),"warn");
     try{let fileId,fname;
       if(qf){const pf=await prepFile(qf,1400);fileId=uid();await saveFile(fileId,pf);fname=pf.name;}
       setQualis([...(qualis||[]),{id:uid(),maId:me.id,name:n,ablauf:qd||"",fileId,fname}]);
@@ -9478,6 +9587,7 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
     catch(err){toast(err.message,"err");}};
   const meine=lohn.filter(l=>l.maId===me.id).sort((a,b)=>(b.monat||"").localeCompare(a.monat||""));
   const upFoto=async(e)=>{const f=e.target.files?.[0];if(!f)return;
+    if(nurLesen){e.target.value="";return sperrHinweis();}
     try{const d=await compressImage(f,256,0.85);
       await sSet("foto:"+me.id,d);FOTO[me.id]=d;setBump(b=>b+1);toast(tt("Profilfoto gespeichert"));}
     catch{toast(tt("Foto konnte nicht verarbeitet werden"),"err");}
@@ -9494,9 +9604,9 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
     <Sec n="☺" t="PROFILFOTO">
       <div className="prof-photo" key={bump}>
         <Avatar id={me.id} name={me.name} size={84}/>
-        <label className="btn-ghost filebtn">{I.camera}<span>{tt("Foto ändern")}</span>
-          <input type="file" accept="image/*" style={{display:"none"}} onChange={upFoto}/></label>
-        {FOTO[me.id]&&<button className="btn-ghost" style={{color:C.red}} onClick={async()=>{await sSet("foto:"+me.id,null);delete FOTO[me.id];setBump(b=>b+1);toast("Profilfoto entfernt");}}>{tt("🗑 Foto entfernen")}</button>}
+        <label className={"btn-ghost filebtn"+(nurLesen?" is-gesperrt":"")} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined}>{I.camera}<span>{tt("Foto ändern")}</span>
+          <input type="file" accept="image/*" style={{display:"none"}} disabled={nurLesen} onChange={upFoto}/></label>
+        {FOTO[me.id]&&<button className="btn-ghost" style={{color:C.red}} {...gesperrt} onClick={async()=>{if(nurLesen)return sperrHinweis();await sSet("foto:"+me.id,null);delete FOTO[me.id];setBump(b=>b+1);toast("Profilfoto entfernt");}}>{tt("🗑 Foto entfernen")}</button>}
       </div>
       <div className="hint">{tt("Dein Foto sehen deine Kolleginnen und Kollegen im Team-Chat sowie die Disposition.")}</div></Sec>
     {(()=>{const soc=data.stammdaten.social||{};
@@ -9576,11 +9686,11 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
         </div>);
       })()}
       <label className="lbl">{tt("Startpunkt / Adresse")}
-        <input className="inp" defaultValue={me.start||""} placeholder={tt("Straße Nr., PLZ Ort")}
-          onBlur={e=>{const v=clean(e.target.value);if(v!==(me.start||"")){updMe({start:v});toast(tt("Startpunkt aktualisiert — Stammdaten angepasst ✓"));}}}/></label>
+        <input className="inp" defaultValue={me.start||""} placeholder={tt("Straße Nr., PLZ Ort")} {...nurLesenFeld}
+          onBlur={e=>{if(nurLesen)return;const v=clean(e.target.value);if(v!==(me.start||"")){updMe({start:v});toast(tt("Startpunkt aktualisiert — Stammdaten angepasst ✓"));}}}/></label>
       <label className="lbl">{tt("Telefon")}
-        <input className="inp" inputMode="tel" defaultValue={me.tel?"+"+me.tel:""} placeholder={tt("+49 …")}
-          onBlur={e=>{const v=normTel(e.target.value);if(v!==(me.tel||"")){updMe({tel:v});toast(tt("Telefon aktualisiert — Stammdaten angepasst ✓"));}}}/></label></Sec>
+        <input className="inp" inputMode="tel" defaultValue={me.tel?"+"+me.tel:""} placeholder={tt("+49 …")} {...nurLesenFeld}
+          onBlur={e=>{if(nurLesen)return;const v=normTel(e.target.value);if(v!==(me.tel||"")){updMe({tel:v});toast(tt("Telefon aktualisiert — Stammdaten angepasst ✓"));}}}/></label></Sec>
     <Sec n="🎓" t="MEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)"
       sub="Mit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.">
       {meineQ.length?meineQ.map(q=>{const dl=q.ablauf?Math.floor((revDate(q.ablauf)-today0())/86400000):null;
@@ -9589,32 +9699,32 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
           {dl!=null&&dl<30&&<span className={"wchip "+(dl<0?"red":"amber")}>{dl<0?tt("abgelaufen"):`noch ${dl} Tage`}</span>}
           {q.fileId&&<button className="linkbtn" onClick={async()=>{const f=await getFile(q.fileId);
             if(!f)return toast(tt("Datei nicht gefunden"),"err");downloadDataUrl(f.name||q.name,f.data);}}>{tt("ansehen")}</button>}
-          <button className="edp-del" onClick={()=>setQualis((qualis||[]).filter(x=>x.id!==q.id))}>{tt("×")}</button></div>);})
+          <button className="edp-del" {...gesperrt} onClick={()=>{if(nurLesen)return sperrHinweis();setQualis((qualis||[]).filter(x=>x.id!==q.id));}}>{tt("×")}</button></div>);})
         :<Empty>{tt("Noch keine Nachweise hinterlegt.")}</Empty>}
       <div className="fin-form" style={{marginTop:10}}>
-        <input className="inp" placeholder={tt("Bezeichnung (z. B. Sehtest G25)")} value={qn} onChange={e=>setQn(e.target.value)}/>
-        <input className="inp" type="date" title={tt("Ablaufdatum")} value={qd} onChange={e=>setQd(e.target.value)}/>
-        <label className="btn-ghost filebtn">{I.doc}<span>{qf?.name||tt("Datei (optional)")}</span>
-          <input type="file" accept="image/*,application/pdf" style={{display:"none"}} onChange={e=>setQf(e.target.files?.[0]||null)}/></label>{qf&&<button type="button" className="linkbtn" style={{color:C.red}} onClick={()=>setQf(null)}>✕</button>}
-        <button className="btn-prim" style={{width:"auto"}} onClick={addQuali}>{tt("Speichern")}</button></div></Sec>
+        <input className="inp" placeholder={tt("Bezeichnung (z. B. Sehtest G25)")} value={qn} {...nurLesenFeld} onChange={e=>setQn(e.target.value)}/>
+        <input className="inp" type="date" title={nurLesen?tt(MA_ANSICHT_SPERRWORT):tt("Ablaufdatum")} value={qd} readOnly={nurLesen} disabled={nurLesen} onChange={e=>setQd(e.target.value)}/>
+        <label className={"btn-ghost filebtn"+(nurLesen?" is-gesperrt":"")} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined}>{I.doc}<span>{qf?.name||tt("Datei (optional)")}</span>
+          <input type="file" accept="image/*,application/pdf" style={{display:"none"}} disabled={nurLesen} onChange={e=>setQf(e.target.files?.[0]||null)}/></label>{qf&&<button type="button" className="linkbtn" style={{color:C.red}} onClick={()=>setQf(null)}>✕</button>}
+        <button className="btn-prim" style={{width:"auto"}} {...gesperrt} onClick={addQuali}>{tt("Speichern")}</button></div></Sec>
     <Sec n="🌐" t="SPRACHE, GEBURTSTAG & NOTFALLKONTAKT">
       <label className="lbl">{tt("Sprache der App (Mitarbeiter-Ansicht)")}
-        <select className="inp" value={me.sprache||"de"} onChange={e=>{updMe({sprache:e.target.value});toast(tt("Sprache gespeichert"));}}>
+        <select className="inp" value={me.sprache||"de"} disabled={nurLesen} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} onChange={e=>{if(nurLesen)return sperrHinweis();updMe({sprache:e.target.value});toast(tt("Sprache gespeichert"));}}>
           {LANGS.map(([k,l])=><option key={k} value={k}>{l}</option>)}</select></label>
       <label className="lbl">{tt("Geburtstag")} 🎂
-        <input className="inp" type="date" defaultValue={me.geburtstag||""}
-          onBlur={e=>{const v=e.target.value;if(v!==(me.geburtstag||"")){updMe({geburtstag:v});toast(tt("Geburtstag gespeichert — wir denken an dich!"));}}}/></label>
+        <input className="inp" type="date" defaultValue={me.geburtstag||""} {...nurLesenFeld}
+          onBlur={e=>{if(nurLesen)return;const v=e.target.value;if(v!==(me.geburtstag||"")){updMe({geburtstag:v});toast(tt("Geburtstag gespeichert — wir denken an dich!"));}}}/></label>
       <label className="lbl">{tt("Notfallkontakt — Name")}
-        <input className="inp" defaultValue={me.notfallName||""} onBlur={e=>{const v=clean(e.target.value);if(v!==(me.notfallName||"")){updMe({notfallName:v});toast(tt("Notfallkontakt gespeichert"));}}} placeholder={tt("z. B. Ehepartner, Eltern …")}/></label>
+        <input className="inp" defaultValue={me.notfallName||""} {...nurLesenFeld} onBlur={e=>{if(nurLesen)return;const v=clean(e.target.value);if(v!==(me.notfallName||"")){updMe({notfallName:v});toast(tt("Notfallkontakt gespeichert"));}}} placeholder={tt("z. B. Ehepartner, Eltern …")}/></label>
       <label className="lbl">{tt("Notfallkontakt — Telefon")}
-        <input className="inp" inputMode="tel" defaultValue={me.notfallTel||""} onBlur={e=>{const v=normTel(e.target.value);if(v!==(me.notfallTel||"")){updMe({notfallTel:v});toast(tt("Notfallkontakt gespeichert"));}}} placeholder={tt("+49 …")}/></label>
+        <input className="inp" inputMode="tel" defaultValue={me.notfallTel||""} {...nurLesenFeld} onBlur={e=>{if(nurLesen)return;const v=normTel(e.target.value);if(v!==(me.notfallTel||"")){updMe({notfallTel:v});toast(tt("Notfallkontakt gespeichert"));}}} placeholder={tt("+49 …")}/></label>
       <div className="hint">{tt("Den Notfallkontakt sehen nur Geschäftsführung, Einsatzleitung und Administrator — für den Ernstfall.")}</div></Sec>
     <Sec n="📅" t="MEINE VERFÜGBARKEIT — NÄCHSTE 3 WOCHEN"
       sub="Antippen zum Wechseln: frei → ✚ möchte gern arbeiten → ✕ nicht verfügbar. Die Disposition sieht das live bei der Planung.">
       <div className="verf-grid">
         {Array.from({length:21},(_,i)=>{const d=new Date(today0().getTime()+i*86400000);
           const iso=isoDay(d);const v=((verf||{})[me.id]||{})[iso];
-          return(<button key={iso} className={"verf-day"+(v==="nein"?" vx":v==="plus"?" vp":"")} onClick={()=>cycVerf(iso)}>
+          return(<button key={iso} className={"verf-day"+(v==="nein"?" vx":v==="plus"?" vp":"")} {...gesperrt} onClick={()=>cycVerf(iso)}>
             <span className="vd-w">{["Mo","Di","Mi","Do","Fr","Sa","So"][(d.getDay()+6)%7]}</span>
             <span className="vd-d">{d.getDate()}.{d.getMonth()+1}.</span>
             <span className="vd-s">{v==="nein"?"✕":v==="plus"?"✚":"✓"}</span></button>);})}

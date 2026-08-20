@@ -938,3 +938,24 @@ où l'homme croyait avoir refusé.
 return alt;`) rend l'appel **idempotent** — une deuxième commande ne produit
 pas un second retour au stock. **Non re-joué à l'écran faute de porte**, et
 c'est écrit plutôt que supposé.
+
+
+## `n°303` — TROIS GESTES QUI N'ÉTAIENT PAS DES GESTES (21.08)
+
+Cette entrée relève l'inverse de la famille (iii) : non pas un déclencheur
+MANQUANT, mais un déclencheur **DE TROP** — un effet métier qui naissait d'une
+simple NAVIGATION, sans que personne n'ait rien demandé. Le `n°302` en avait
+nommé trois ; en voici trois de plus, mesurées au code et fermées ce jour.
+
+| geste d'écran | commande / handler | écriture | déclencheur | conséquence AVANT | après `n°303` |
+|---|---|---|---|---|---|
+| **ouvrir un fil de chat de Schicht** (aucun clic sur un message) | `MaChatSchichten/ChatFil` `useEffect` l.124 | `chatRepository.alsGelesen(konvId, michId)` | le MONTAGE du fil | une quittance de lecture au nom du salarié **par fil ouvert** — le visiteur pouvait en effacer douze en douze clics | garde `if (nurLesen) return;` — à l'écran, le fil `T12-C` s'ouvre, se lit, et le badge du chat reste **15** |
+| **cliquer la pastille d'un coéquipier** | `MaChatSchichten#oeffneDirekt` | `chatRepository.direktOeffnen(...)` — **CRÉE** la conversation | le clic du visiteur | une conversation privée **existant au nom du salarié**, qu'il n'a jamais ouverte | garde en tête du `useCallback` + pastille `disabled` (RESERVE écran : aucun Schicht à deux chez les deux sujets) |
+| **ouvrir la vue un jour d'anniversaire** | `MA` `useEffect` l.8491 | `setMsgs([... message 🎂])` | le MONTAGE de la vue | un message déposé dans sa boîte par une visite ; le vœu naissait du visiteur, pas de l'entreprise pour lui | garde `\|\|nurLesen` — le vœu n'est pas perdu : l'id `bday-<id>-<année>` le rend idempotent, il naîtra quand LUI ouvrira |
+| **afficher une semaine entièrement verte** | `MaPlan` `useBestaetigung({onLegacy})` | `setConf({...conf,[k]:ts})` → `state:conf` | le RENDU de la semaine | la projection v1 de sa confirmation s'écrivait au seul affichage sous des yeux étrangers | garde `if(nurLesen)return;` en tête de `onLegacy` |
+| **ouvrir la vue d'un salarié qui n'a jamais démarré** | `FirstLogin` | `setStammdaten` (langue, contact d'urgence, `setupOk`) | le MONTAGE, si `!me.setupOk` | la visite **consommait son premier démarrage** : il ne le verrait jamais | l'assistant ne se monte plus sous `nurLesen` |
+
+**LA LEÇON, ÉCRITE POUR LA SUITE** : dans une vue empruntée, tout `useEffect`
+qui écrit est suspect par construction — il se déclenche au REGARD. Les cinq
+ci-dessus n'avaient aucun clic derrière eux. Quand une vue peut être ouverte
+par quelqu'un d'autre que son sujet, « monter » n'est pas « agir ».

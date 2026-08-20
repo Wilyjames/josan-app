@@ -274,7 +274,10 @@ function BelegNachreichen({ anfrage, onErgaenzen, toast }) {
   );
 }
 
-export default function MeineAnfragen({ me, toast }) {
+//  `nurLesen` (n°303 · Wortlaut 162) — la LISTE, le solde, les Belege et le
+//  Verlauf restent lus ; déposer ou compléter un justificatif au nom du
+//  salarié — de l'argent — ne se monte pas dans la vue empruntée.
+export default function MeineAnfragen({ me, toast, nurLesen = false }) {
   const { laedt, anfragen, bewegungen, saldo, chats, lohnabzuege, belegEinreichen, belegErgaenzen, chatSenden } = useKraftstoff(me);
   const [verlaufOffen, setVerlaufOffen] = useState(false);
 
@@ -354,11 +357,12 @@ export default function MeineAnfragen({ me, toast }) {
             </div>
             {a.status === "abgelehnt" && a.ablehnungsgrund &&
               <div className="kf-abl">✕ {tt("Ablehnungsgrund")}: {a.ablehnungsgrund}</div>}
-            {fehlt && <BelegUpload anfrage={a} onEinreichen={belegEinreichen} toast={toast} />}
+            {fehlt && !nurLesen && <BelegUpload anfrage={a} onEinreichen={belegEinreichen} toast={toast} />}
+            {fehlt && nurLesen && <div className="hint">🧾 {tt("Beleg fehlt")} — {tt("Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.")}</div>}
             {/* Le fil du Tankbeleg — il n'existait que chez le gestionnaire.
                 Il s'ouvre tout seul quand il y a un message non lu de sa part. */}
             {a.transaktion && (
-              <TransaktionsChat transaktionId={a.transaktion.id} chats={chats}
+              <TransaktionsChat transaktionId={a.transaktion.id} chats={chats} nurLesen={nurLesen}
                 chatSenden={chatSenden} von="ma" name={(me && me.name) || ""} toast={toast}
                 titel={tt("Nachrichten zum Tankbeleg")}
                 offenStandard={(chats || []).some((c) => c.transaktionId === a.transaktion.id && c.von !== "ma")} />
@@ -380,7 +384,7 @@ export default function MeineAnfragen({ me, toast }) {
                   <span className="kf-bew-b neg"> · {tt("Differenz")} {euro(belegDifferenz(a.beleg.belegBetrag, a.beleg.betragGesendet))}</span>}
                 {/* n°249 : la porte du ticket retrouvé plus tard — ouverte tant
                      que le gestionnaire n'a pas tranché, fermée ensuite. */}
-                {a.beleg.status === "eingereicht" &&
+                {a.beleg.status === "eingereicht" && !nurLesen &&
                   <BelegNachreichen anfrage={a} onErgaenzen={belegErgaenzen} toast={toast} />}
               </div>
             )}

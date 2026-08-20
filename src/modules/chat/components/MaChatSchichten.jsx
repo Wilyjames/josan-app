@@ -27,7 +27,14 @@ function Initialen({ name, size = 24 }) {
   );
 }
 
-export default function MaChatSchichten({ data, name, me, tt = (s) => s }) {
+//  `nurLesen` (n°303 · Wortlaut 162) — dans la vue empruntée, personne n'écrit
+//  au nom du salarié : ni message de groupe, ni message privé, ni pièce jointe.
+//  ⚠ ET UNE QUITTANCE DE PLUS, DE LA FAMILLE DU n°302 : ouvrir un fil appelait
+//  `chatRepository.alsGelesen` — le n°302 n'avait désarmé que le segment
+//  « Disposition », la cloche et le Schwarzes Brett. Ici la lecture était
+//  signée par des yeux étrangers, un fil par clic. Même règle, même remède.
+//  Ouvrir un fil PRIVÉ écrivait pire : `direktOeffnen` CRÉE la conversation.
+export default function MaChatSchichten({ data, name, me, tt = (s) => s, nurLesen = false }) {
   const schichten = useMaBaustellen(data, name);
   const michId = (me && me.id) || null;
   const konvIds = useMemo(() => schichten.map((s) => s.id), [schichten]);
@@ -40,13 +47,14 @@ export default function MaChatSchichten({ data, name, me, tt = (s) => s }) {
     setAktiv({ art: "gruppe", konvId: s.id, schicht: s, archiviert: s.archiviert });
   }, []);
   const oeffneDirekt = useCallback(async (s, partnerName) => {
+    if (nurLesen) return;
     const partner = partnerAus(data, partnerName);
     const konvId = await chatRepository.direktOeffnen({
       schichtId: s.id, michName: name, partnerName,
       partnerProfilId: partner.id,
     });
     setAktiv({ art: "direkt", konvId, schicht: s, partner, archiviert: s.archiviert });
-  }, [data, name]);
+  }, [data, name, nurLesen]);
 
   if (aktiv) {
     return (
@@ -57,6 +65,7 @@ export default function MaChatSchichten({ data, name, me, tt = (s) => s }) {
         name={name}
         michId={michId}
         tt={tt}
+        nurLesen={nurLesen}
         onZurueck={() => setAktiv(null)}
         onDirekt={oeffneDirekt}
       />
@@ -109,7 +118,7 @@ export default function MaChatSchichten({ data, name, me, tt = (s) => s }) {
 // ------------------------------------------------------------
 //  Un fil ouvert (groupe de Schicht ou privé)
 // ------------------------------------------------------------
-function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt }) {
+function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nurLesen = false }) {
   const { schicht, art, partner, archiviert } = aktiv;
   const konv = useKonversation(aktiv.konvId, michId, { michName: name });
   const [txt, setTxt] = useState("");
@@ -121,12 +130,12 @@ function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt }) {
   const anzahl = konv.list.length;
 
   // Marquer lu à l'ouverture / à l'arrivée de nouveaux messages.
-  useEffect(() => { chatRepository.alsGelesen(aktiv.konvId, michId); }, [aktiv.konvId, michId, anzahl]);
+  useEffect(() => { if (nurLesen) return; chatRepository.alsGelesen(aktiv.konvId, michId); }, [aktiv.konvId, michId, anzahl, nurLesen]);
   useEffect(() => { endRef.current?.scrollIntoView?.({ block: "end" }); }, [anzahl]);
 
   const senden = async () => {
     const t = txt.trim();
-    if ((!t && !anhang) || archiviert || busy) return;
+    if (nurLesen || (!t && !anhang) || archiviert || busy) return;
     setBusy(true);
     try {
       let dateiId = null, dateiName = null;
@@ -175,7 +184,8 @@ function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt }) {
                 const p = partnerAus(data, mmb.name);
                 return (
                   <div key={mmb.name} className="chat-team-zeile">
-                    <button className="team-pill chat-team-pill" title={tt("Privat schreiben")}
+                    <button className="team-pill chat-team-pill" disabled={nurLesen}
+                      title={nurLesen ? tt("Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.") : tt("Privat schreiben")}
                       onClick={() => onDirekt(schicht, mmb.name)}>
                       <Initialen name={mmb.name} size={22} /><em>{mmb.name.split(" ")[0]}</em>
                       <span className="ctp-msg">✉</span>
@@ -218,6 +228,8 @@ function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt }) {
 
       {archiviert ? (
         <div className="chat-note">{tt("Diese Baustelle ist abgeschlossen — der Chat ist archiviert (nur lesen).")}</div>
+      ) : nurLesen ? (
+        <div className="chat-note">{tt("Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.")}</div>
       ) : (
         <div className="chat-input big">
           <textarea className="inp chat-ta" rows={3}

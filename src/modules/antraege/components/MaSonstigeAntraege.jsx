@@ -19,7 +19,7 @@ import {
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 
 // ---------- Check-in : les Schichten du MA cette semaine ----------
-function CheckinBlock({ me, week, sa, toast }) {
+function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
   const schichten = useMemo(() => {
     if (!week || !me) return [];
     return weekEinsaetze(week)
@@ -53,7 +53,9 @@ function CheckinBlock({ me, week, sa, toast }) {
               <span className="grow" /><span className="kf-chip grau">{s.uhrzeit || "—"}</span></div>
             {done
               ? <div className="checkin-ok">{puenktlichkeitInfo(ci.stufe).ic} {tt("Vor Ort gemeldet")} · {tagLbl(ci.am)}{ci.minuten > 0 ? ` (+${ci.minuten}′)` : ""}</div>
-              : <button className="checkin-btn no-print" onClick={() => check(s)}>📍 {tt("Ich bin vor Ort")}</button>}
+              : <button className="checkin-btn no-print" disabled={nurLesen}
+                  title={nurLesen ? tt("Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.") : undefined}
+                  onClick={() => { if (nurLesen) return; check(s); }}>📍 {tt("Ich bin vor Ort")}</button>}
           </div>
         );
       })}
@@ -66,7 +68,7 @@ const LEER = { typ: "tausch", betrag: "", grund: "", zielMitarbeiterId: "", schi
 // fixTyp : rend le formulaire pour UN seul type (Tausch OU Vorschuss) — les deux
 // sont désormais découplés en sections distinctes (Wortlaut 19.07 : « chez les MA
 // Tausch et Vorschuss doivent être décollés »).
-function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week }) {
+function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, nurLesen = false }) {
   const [f, setF] = useState({ ...LEER, typ: fixTyp || "tausch" });
   const [datei, setDatei] = useState(null);
   const fRef = useRef();
@@ -160,14 +162,20 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week }) {
           {datei && <span className="fns">📎 {datei.name}</span>}</label>
       </div>
       <div className="kf-lt-akt" style={{ marginTop: 8 }}>
-        <button className="btn-prim fp-einst-btn" disabled={!!fehler} onClick={stellen}>{tt("Antrag senden")}</button>
+        <button className="btn-prim fp-einst-btn" disabled={!!fehler || nurLesen}
+          title={nurLesen ? tt("Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.") : undefined}
+          onClick={() => { if (nurLesen) return; stellen(); }}>{tt("Antrag senden")}</button>
         {fehler && <span className="fns" style={{ color: "var(--rot,#b3261e)" }}>{tt(fehler)}</span>}
       </div>
     </div>
   );
 }
 
-export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, onZurueck, ansicht = "checkin" }) {
+//  `nurLesen` (n°303 · Wortlaut 162) — « pas d'Antrag (Vorschuss…) », et pas
+//  de Check-in : le Check-in dit « je suis SUR PLACE », un fait de présence
+//  que seule sa présence peut créer. Ses demandes déjà déposées, elles,
+//  restent listées et lues.
+export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, onZurueck, ansicht = "checkin", nurLesen = false }) {
   const sa = useSonstigeAntraege();
   const meine = useMemo(() => antraegeVon(sa.antraege, me && me.id)
     .filter((a) => ansicht === "tausch" || ansicht === "vorschuss" ? a.typ === ansicht : false), [sa.antraege, me, ansicht]);
@@ -211,7 +219,7 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
           <span className="sec-t">{tt("CHECK-IN — ICH BIN VOR ORT")}</span>
           {onZurueck && <><span className="grow" /><button className="btn-ghost sm no-print" style={{ margin: "0 12px" }} onClick={onZurueck}>← {tt("Zurück")}</button></>}
         </div>
-        <div className="sec-b"><CheckinBlock me={me} week={week} sa={sa} toast={toast} /></div>
+        <div className="sec-b"><CheckinBlock me={me} week={week} sa={sa} toast={toast} nurLesen={nurLesen} /></div>
       </section>}
 
       {ansicht === "tausch" && <section className="sec antrag-einzeln tausch">
@@ -220,7 +228,7 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
           {onZurueck && <><span className="grow" /><button className="btn-ghost sm no-print" style={{ margin: "0 12px" }} onClick={onZurueck}>← {tt("Zurück")}</button></>}
         </div>
         <div className="sec-b"><div className="hint antrag-einzeln-hint">{tt("Nur Schicht-Tausch: Zuerst sagt dein Kollege zu, dann entscheidet die Einsatzleitung.")}</div>
-          <AntragBlock me={me} mitarbeiter={mitarbeiter} sa={sa} toast={toast} fixTyp="tausch" week={week} /></div>
+          <AntragBlock me={me} mitarbeiter={mitarbeiter} sa={sa} toast={toast} fixTyp="tausch" week={week} nurLesen={nurLesen} /></div>
       </section>}
 
       {/* 11.08 — CE QU'ON DEMANDE À *MOI*. `antraegeVon` ne liste que mes
@@ -244,9 +252,9 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
                   </div>
                   {a.grund && <div className="kf-item-z"><span>{a.grund}</span></div>}
                   <div className="kf-item-z" style={{ gap: 8, marginTop: 6 }}>
-                    <button className="bst-ok" onClick={() => kollegeAntwort(a, "ja")}>
+                    <button className="bst-ok" disabled={nurLesen} onClick={() => kollegeAntwort(a, "ja")}>
                       ✓ {tt("Ich tausche mit dir")}</button>
-                    <button className="bst-nein solid" onClick={() => kollegeAntwort(a, "nein")}>
+                    <button className="bst-nein solid" disabled={nurLesen} onClick={() => kollegeAntwort(a, "nein")}>
                       ✕ {tt("Geht bei mir nicht")}</button>
                   </div>
                 </div>))}
@@ -259,7 +267,7 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
           {onZurueck && <><span className="grow" /><button className="btn-ghost sm no-print" style={{ margin: "0 12px" }} onClick={onZurueck}>← {tt("Zurück")}</button></>}
         </div>
         <div className="sec-b"><div className="hint antrag-einzeln-hint">{tt("Nur Vorschuss: Diese Anfrage geht an Lohnbuchhaltung und Geschäftsführung.")}</div>
-          <AntragBlock me={me} mitarbeiter={mitarbeiter} sa={sa} toast={toast} fixTyp="vorschuss" /></div>
+          <AntragBlock me={me} mitarbeiter={mitarbeiter} sa={sa} toast={toast} fixTyp="vorschuss" nurLesen={nurLesen} /></div>
       </section>}
 
       {meine.length > 0 &&

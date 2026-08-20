@@ -73,8 +73,13 @@ describe("n°184 · KETTE — les trois actions de la carte lisent le statut", (
       "le LN atteste d'une prestation : pas de prestation, pas de LN").toBe(true);
   });
 
+  // n°303 (21.08) — LES DEUX LITTÉRAUX ONT BOUGÉ, PAS LA RÈGLE. Wortlaut 162
+  // rend la vue empruntée muette : les deux boutons portent désormais
+  // `{...gesperrt}` entre leur classe et leur `onClick`. La garde de CE banc —
+  // `geplanteSchicht(e)&&`, « une Schicht annulée ne garde pas ses actions » —
+  // est intacte et reste vérifiée telle quelle.
   it("⑤ ⭐ les deux boutons d'action sont gardés par la MÊME règle", () => {
-    const problem = CODE.indexOf('{geplanteSchicht(e)&&<button className="btn-problem" onClick=');
+    const problem = CODE.indexOf('{geplanteSchicht(e)&&<button className="btn-problem" {...gesperrt} onClick=');
     const kann = CODE.indexOf('{geplanteSchicht(e)&&<button className="btn-problem" style=');
     expect(problem, "« Problem melden » doit être gardé").toBeGreaterThan(0);
     expect(kann, "« Kann nicht » doit être gardé").toBeGreaterThan(0);
@@ -108,7 +113,7 @@ describe("n°184 · KETTE — les trois actions de la carte lisent le statut", (
     // formes précises qui gardent la carte du Mitarbeiter.
     const gardes = [
       "if(!darfLn||!geplanteSchicht(e))return null;",
-      '{geplanteSchicht(e)&&<button className="btn-problem" onClick=',
+      '{geplanteSchicht(e)&&<button className="btn-problem" {...gesperrt} onClick=',
       '{geplanteSchicht(e)&&<button className="btn-problem" style=',
     ];
     for (const g of gardes)

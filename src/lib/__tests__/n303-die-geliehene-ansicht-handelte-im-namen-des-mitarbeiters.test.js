@@ -1,0 +1,353 @@
+// ============================================================
+//  n°303 — LA VUE EMPRUNTÉE AGISSAIT AU NOM DU SALARIÉ.
+//
+//  LA RÈGLE VIENT DE WILFRID, PAS DE MOI. Wortlaut 162 (21.08.2026,
+//  réponse à Q7 : « corrige le 3 ») : « la vue empruntée est une vue de
+//  LECTURE. Aucun contrôle n'y écrit un fait au nom du salarié — pas de
+//  Bestätigung/Ablehnen, pas d'Anwesenheit, pas d'Ist-Zeiten, pas de
+//  position GPS, pas d'Antrag (Vorschuss, Kraftstoff…), pas de message
+//  de chat en son nom, pas de « gelesen & verstanden », pas de scan
+//  matériel, pas de photo ni suppression de photo, pas de modification
+//  d'adresse, de téléphone, de langue, de disponibilités, de contact
+//  d'urgence. » Aucun SOLL de ce banc n'est lu dans le code corrigé.
+//
+//  LA MESURE D'AVANT — recensement du 20.08 en production (chunk
+//  `index-CCWaamHi.js`), profil GESCHÄFTSFÜHRUNG → « Mitarbeiter-Ansicht ›
+//  » → `T4-MA-STORNO`, onglet par onglet : ~60 contrôles ARMÉS, aucun
+//  `disabled`. TROIS gardes `viewAs` existaient — `🔔 BENACHRICHTIGUNGEN`
+//  et `✱ Passwort ändern` absents du DOM, et la sortie « Zurück zur
+//  Disposition » (n°297) — et toutes les trois protègent le VISITEUR de
+//  lui-même : aucune ne protégeait le salarié. Le n°302 avait ôté la
+//  QUITTANCE DE LECTURE ; restait la plume.
+//
+//  LA CAUSE — famille (ii), une valeur que personne ne relit : `viewAs`
+//  arrivait bien à `MA` (App l. 1039) mais ne descendait que dans trois
+//  branches. Ni le Plan, ni les Anträge, ni le Profil, ni le Material, ni
+//  les panneaux Unterkunft/Fahrgemeinschaft/Fahrzeug ne pouvaient savoir
+//  QUI regarde.
+//
+//  CE QUI NE CHANGE PAS, et le banc le vérifie explicitement :
+//   ① la procuration NOMMÉE de la l.167 — l'Einsatzplanner confirme
+//      depuis SON écran, sous SON nom ;
+//   ② les actes de Master/GF/Verwaltung depuis LEURS écrans ;
+//   ③ les trois gardes existantes et le n°302.
+//
+//  DEUX ÉTAGES + l'étage SOURCE, là où le défaut vit :
+//   UNIT   — la règle par la surface exportée de `lib/roles.js`.
+//   SOURCE — le dépôt n'a NI jsdom NI testing-library (vérifié) : les
+//            ~60 contrôles ne se rendent pas au banc. Le branchement est
+//            donc prouvé sur la source, comme n°297, n°301 et n°302.
+//   KETTE  — les VRAIS modules voisins, dans les DEUX sens :
+//            · AMONT `legacy/App.jsx` → `lib/roles.js` : l'écran appelle
+//              vraiment la règle et en tire `nurLesen`, qui descend dans
+//              chaque enfant qui écrit ;
+//            · AVAL  `lib/roles.js` → `modules/bestaetigung/logic.js` et
+//              `modules/material/logic.js` : la décision de la règle
+//              traverse les VRAIS lecteurs des faits du salarié — son
+//              statut de Schicht et ce qu'il détient — et ces faits
+//              restent IDENTIQUES sous des yeux étrangers.
+// ============================================================
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { statusFuer } from "../../modules/bestaetigung/logic.js";
+import { meinMaterial } from "../../modules/material/logic.js";
+import {
+  MA_ANSICHT_SPERRWORT, maAnsichtLesequittung, maAnsichtSchreibrecht,
+} from "../roles.js";
+
+const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+const CHATS = readFileSync(
+  new URL("../../modules/chat/components/MaChatSchichten.jsx", import.meta.url), "utf8");
+const MATERIAL = readFileSync(
+  new URL("../../modules/material/components/MaterialMaBereich.jsx", import.meta.url), "utf8");
+const KRAFTSTOFF = readFileSync(
+  new URL("../../modules/kraftstoff/components/KraftstoffBereich.jsx", import.meta.url), "utf8");
+const SONSTIGE = readFileSync(
+  new URL("../../modules/antraege/components/MaSonstigeAntraege.jsx", import.meta.url), "utf8");
+const LN = readFileSync(
+  new URL("../../modules/ln/components/SakraLnBereich.jsx", import.meta.url), "utf8");
+
+/** Le montage JSX d'un composant, lu tel qu'il est écrit — `[^>]*` ne suffit
+ *  pas ici : les props portent des flèches (`()=>`), donc des `>`. */
+function montage(quelle, nom) {
+  const i = quelle.indexOf(`<${nom} `);
+  return i < 0 ? "" : quelle.slice(i, i + 900);
+}
+
+// ============================================================
+//  UNIT — la règle, par la surface exportée
+// ============================================================
+describe("n303 UNIT — un fait sur quelqu'un ne naît que de lui", () => {
+  it("① sous des yeux étrangers (`viewAs`), la vue n'ÉCRIT rien", () => {
+    const s = maAnsichtSchreibrecht(true);
+    expect(s.darfSchreiben).toBe(false);
+    expect(s.grund).toBe("fremde_ansicht");
+  });
+
+  it("② dans sa propre vue, il agit pour lui-même — rien ne lui est retiré", () => {
+    const s = maAnsichtSchreibrecht(false);
+    expect(s.darfSchreiben).toBe(true);
+    expect(s.grund).toBe("eigene_ansicht");
+  });
+
+  it("③ DIFFÉRENTIEL — c'est le drapeau, et lui seul, qui renverse la décision", () => {
+    expect(maAnsichtSchreibrecht(true).darfSchreiben)
+      .not.toBe(maAnsichtSchreibrecht(false).darfSchreiben);
+  });
+
+  it("④ un drapeau absent vaut « c'est sa propre vue » — le repli ne désarme personne", () => {
+    for (const rien of [undefined, null, false, 0, ""]) {
+      expect(maAnsichtSchreibrecht(rien).darfSchreiben, String(rien)).toBe(true);
+    }
+  });
+
+  it("⑤ toute vue empruntée, quelle qu'en soit la marque, se tait", () => {
+    for (const vrai of [true, 1, "chefin", {}]) {
+      expect(maAnsichtSchreibrecht(vrai).darfSchreiben, String(vrai)).toBe(false);
+    }
+  });
+
+  it("⑥ LE MOT QUI DIT POURQUOI existe, il est unique et il nomme le motif", () => {
+    expect(typeof MA_ANSICHT_SPERRWORT).toBe("string");
+    expect(MA_ANSICHT_SPERRWORT.length).toBeGreaterThan(20);
+    expect(MA_ANSICHT_SPERRWORT).toMatch(/Mitarbeiter/);
+  });
+
+  it("⑦ LES DEUX ÉTAGES DE LA MÊME RÈGLE S'ACCORDENT (n°302 + n°303)", () => {
+    // Une vue qui ne peut pas signer une LECTURE ne peut pas signer un ACTE :
+    // les deux décisions naissent du même drapeau et ne divergent jamais.
+    for (const v of [true, false, undefined, null, 1, "chefin"]) {
+      expect(maAnsichtSchreibrecht(v).darfSchreiben, String(v))
+        .toBe(maAnsichtLesequittung(v).quittiert);
+    }
+  });
+});
+
+// ============================================================
+//  SOURCE — les portes recensées le 20.08, une par une
+// ============================================================
+describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => {
+  it("⑧ `MA` tire `nurLesen` de la règle, et de rien d'autre", () => {
+    expect(APP).toMatch(/const nurLesen=!maAnsichtSchreibrecht\(viewAs\)\.darfSchreiben;/);
+    expect(APP).toMatch(/const sperrHinweis=\(\)=>toast\(tt\(MA_ANSICHT_SPERRWORT\),"warn"\);/);
+    // AVANT : `viewAs` ne descendait nulle part ailleurs que dans les 3 gardes.
+    expect(APP).toMatch(/import \{[^}]*maAnsichtSchreibrecht[^}]*\} from "\.\.\/lib\/roles\.js"/);
+  });
+
+  it("⑨ LE MOT EST À L'ÉCRAN — un bandeau, pas seulement un `title`", () => {
+    expect(APP).toMatch(/\{nurLesen&&<div className="ma-nurlesen no-print" role="status">/);
+    expect(APP).toMatch(/tt\("👁 Nur-Ansicht"\)/);
+  });
+
+  it("⑩ PLAN — Bestätigung, Anwesenheit, Ist-Zeiten, LN, PSA, GPS", () => {
+    expect(APP).toMatch(/function MaPlan\(\{[^}]*nurLesen=false\}\)/);
+    expect(APP).toMatch(/<SchichtBestaetigung e=\{e\} status=\{bst\} busy=\{bstBusy\|\|nurLesen\} onAntwort=\{antworte\}\/>/);
+    expect(APP).toMatch(/const antworte=async\(e2,status,grund\)=>\{\s*if\(nurLesen\)return sperrHinweis\(\);/);
+    expect(APP).toMatch(/const wocheOk=async\(\)=>\{\s*if\(nurLesen\)return sperrHinweis\(\);/);
+    expect(APP).toMatch(/const saveIst=\(e,dd,von,bis\)=>\{if\(nurLesen\)return sperrHinweis\(\);/);
+    expect(APP).toMatch(/const sendProblem=\(\)=>\{if\(nurLesen\)return sperrHinweis\(\);/);
+    expect(APP).toMatch(/const askNotif=async\(\)=>\{if\(nurLesen\)return sperrHinweis\(\);/);
+    expect(APP).toMatch(/if\(nurLesen\)return sperrHinweis\(\);\s*\n?\s*if\(!navigator\.geolocation\)/);
+    // AVANT : le tri-état n'avait que `busy={bstBusy}` et le GPS partait nu.
+    expect(APP).not.toMatch(/<SchichtBestaetigung e=\{e\} status=\{bst\} busy=\{bstBusy\} onAntwort/);
+  });
+
+  it("⑪ ANTRÄGE — les huit entrées, dont les DEUX qui touchent de l'argent", () => {
+    expect(APP).toMatch(/function MaAntraege\(\{[^}]*nurLesen=false\}\)/);
+    // le dépôt lui-même : garde AVANT le fichier, le journal et la notification
+    expect(APP).toMatch(/const submit=async\(typ,payload\)=>\{[\s\S]{0,600}?if\(nurLesen\)return sperrHinweis\(\);\s*\n\s*try\{/);
+    for (const t of ["urlaub", "krank", "gespraech"]) {
+      expect(APP, t).toMatch(new RegExp(`<button \\{\\.\\.\\.gesperrt\\} onClick=\\{\\(\\)=>setModal\\("${t}"\\)\\}`));
+    }
+    // Vorschuss / Kraftstoff : l'argent passe par les modules, qui reçoivent le drapeau
+    expect(montage(APP, "KraftstoffBereich")).toMatch(/nurLesen=\{nurLesen\}/);
+    expect(montage(APP, "MaSonstigeAntraege")).toMatch(/nurLesen=\{nurLesen\}/);
+    expect(SONSTIGE).toMatch(/disabled=\{!!fehler \|\| nurLesen\}/);
+    expect(SONSTIGE).toMatch(/function CheckinBlock\(\{ me, week, sa, toast, nurLesen = false \}\)/);
+    expect(KRAFTSTOFF).toMatch(/nurLesen = false/);
+  });
+
+  it("⑫ PROFIL — photo, adresse, téléphone, langue, Geburtstag, Notfall, 21 jours", () => {
+    expect(APP).toMatch(/function MaProfil\(\{[^}]*nurLesen=false\}\)/);
+    expect(APP).toMatch(/const updMe=\(extra\)=>\{if\(nurLesen\)return sperrHinweis\(\);/);
+    expect(APP).toMatch(/const cycVerf=\(iso\)=>\{if\(nurLesen\)return sperrHinweis\(\);/);
+    expect(APP).toMatch(/const addQuali=async\(\)=>\{if\(nurLesen\)return sperrHinweis\(\);/);
+    expect(APP).toMatch(/const upFoto=async\(e\)=>\{const f=e\.target\.files\?\.\[0\];if\(!f\)return;\s*\n\s*if\(nurLesen\)\{e\.target\.value="";return sperrHinweis\(\);\}/);
+    expect(APP).toMatch(/className=\{"verf-day"[^\n]*\} \{\.\.\.gesperrt\} onClick=\{\(\)=>cycVerf\(iso\)\}/);
+    // les DEUX contrôles de langue (en-tête + section) — le recensement en comptait deux
+    expect(APP).toMatch(/<select className="lang-sel ma-lang" disabled=\{nurLesen\}/);
+    // ce qui RESTE : ses bulletins se téléchargent toujours
+    expect(APP).toMatch(/<button className="linkbtn" onClick=\{\(\)=>down\(l\)\}>\{tt\("Herunterladen"\)\}<\/button>/);
+  });
+
+  it("⑬ CHAT — la plume, l'édition, la suppression… et UNE QUITTANCE QUE LE n°302 N'AVAIT PAS VUE", () => {
+    expect(APP).toMatch(/function MaChat\(\{[^}]*nurLesen=false\}\)/);
+    expect(APP).toMatch(/const sendDispo=\(\)=>\{if\(nurLesen\)return sperrHinweis\(\);/);
+    expect(APP).toMatch(/\{frisch&&edD!==m\.id&&!nurLesen&&<span className="msg-editbar">/);
+    // BALAYAGE DE FAMILLE du n°302 : ouvrir un fil de Schicht signait « lu ».
+    expect(CHATS).toMatch(/useEffect\(\(\) => \{ if \(nurLesen\) return; chatRepository\.alsGelesen\(/);
+    expect(CHATS).not.toMatch(/useEffect\(\(\) => \{ chatRepository\.alsGelesen\(/);
+    // pire : ouvrir un fil PRIVÉ le CRÉAIT.
+    expect(CHATS).toMatch(/const oeffneDirekt = useCallback\(async \(s, partnerName\) => \{\s*\n\s*if \(nurLesen\) return;/);
+    expect(CHATS).toMatch(/if \(nurLesen \|\| \(!t && !anhang\) \|\| archiviert \|\| busy\) return;/);
+  });
+
+  it("⑭ MATERIAL — le scan, les trois issues d'une remise, le retour au Lager", () => {
+    expect(montage(APP, "MaterialMaBereich")).toMatch(/nurLesen=\{nurLesen\}/);
+    expect(MATERIAL).toMatch(/nurLesen = false \}\) \{/);
+    expect(MATERIAL).toMatch(/<button className="ma-mat-scan no-print" disabled=\{nurLesen\}/);
+    expect(MATERIAL).toMatch(/const buchen = async \(typ\) => \{\s*\n\s*if \(nurLesen\) return toast/);
+    expect(MATERIAL).toMatch(/disabled=\{nurLesen\|\|\(!!b\.fotoId&&!uebergabeDetails\[b\.id\]\?\.fotoGeprueft\)\}/);
+    // AVANT : le refus d'une remise (n°291/n°145, TEST 62) partait sans garde.
+    expect(MATERIAL).not.toMatch(/<button className="ma-mat-scan no-print" onClick=\{\(\) => setScan\(true\)\}/);
+  });
+
+  it("⑮ LES TROIS PANNEAUX du profil — Unterkunft, Fahrgemeinschaft, Fahrzeug", () => {
+    expect(APP).toMatch(/function MaUnterkunftPanel\(\{me,name,toast,nurLesen=false\}\)/);
+    expect(APP).toMatch(/function MaFahrgemeinschaftPanel\(\{me,name,toast,nurLesen=false\}\)/);
+    expect(APP).toMatch(/function MaFahrzeugPanel\(\{me,toast,sichtbar,fzDeepId,onFzConsumed,nurLesen=false\}\)/);
+    // le protocole de véhicule se SIGNE : il ne s'ouvre plus par le lien QR non plus
+    expect(APP).toMatch(/if\(!fzDeepId\|\|fp\.laedt\|\|nurLesen\)return;/);
+  });
+
+  it("⑯ LES ÉCRITURES SANS GESTE — l'anniversaire et la projection de semaine", () => {
+    // Ouvrir la vue un jour d'anniversaire déposait un message dans sa boîte…
+    expect(APP).toMatch(/useEffect\(\(\)=>\{if\(!bd\|\|!me\|\|nurLesen\)return;/);
+    expect(APP).not.toMatch(/useEffect\(\(\)=>\{if\(!bd\|\|!me\)return;/);
+    // …et le seul affichage d'une semaine verte écrivait `state:conf`.
+    expect(APP).toMatch(/onLegacy:\(alleGruen\)=>\{[\s\S]{0,400}?if\(nurLesen\)return;/);
+    // l'assistant de premier démarrage n'est plus consommé à sa place
+    expect(APP).toMatch(/\{me&&!me\.setupOk&&!nurLesen&&<FirstLogin/);
+  });
+
+  it("⑰ CE QUI N'EST PAS TOUCHÉ — la procuration nommée et les gardes existantes", () => {
+    // ① l.167 : la Bestätigung par procuration vit dans le montage Dispo, PAS ici.
+    const i = APP.indexOf("function MA({data,name,wi,setWi,updateWeek");
+    const j = APP.indexOf("// ---------- V13: Erst-Login");
+    expect(i).toBeGreaterThan(0);
+    expect(j).toBeGreaterThan(i);
+    const vueMa = APP.slice(i, j);
+    expect(vueMa).not.toMatch(/quelle:"whatsapp"/);
+    expect(APP).toMatch(/await bestaetigungRepository\.antwort\(\{/);
+    // ② les trois gardes du n°297 / n°302 sont intactes
+    expect(APP).toMatch(/\{!viewAs&&<Sec n="🔔" t=\{tt\("BENACHRICHTIGUNGEN"\)\}/);
+    expect(APP).toMatch(/\{!viewAs&&<Sec n="✱" t=\{tt\("Passwort ändern"\)\}/);
+    expect(APP).toMatch(/const a=maAnsichtAustritt\(viewAs\);/);
+    expect(APP).toMatch(/quittiert=\{maAnsichtLesequittung\(viewAs\)\.quittiert\}/);
+    // ③ le Schwarzes Brett garde SA garde — une seule règle pour un seul fait
+    expect(APP).toMatch(/<MaAnschlaege me=\{me\} istSakra=\{istSakra\(data,name\)\} toast=\{toast\} quittiert=\{quittiert\}\/>/);
+    // ④ le LN du Sakra reste OUVRABLE en lecture : l'affichage ne se ferme pas
+    expect(LN).toMatch(/nurLesen = false \}\) \{/);
+    expect(LN).toMatch(/const oeffnen = async \(eintrag\) => \{/);
+  });
+
+  it("⑱ LE MONTAGE — seul le montage `viewAs` porte le drapeau", () => {
+    expect(APP).toMatch(/screen==="dispo"&&viewAsMa&&data&&<MA \{\.\.\.shared\} name=\{viewAsMa\} viewAs/);
+    const k = APP.indexOf('{screen==="ma"&&data&&<MA {...shared} name={session.name}');
+    expect(k).toBeGreaterThan(0);
+    expect(APP.slice(k, k + 220)).not.toMatch(/\bviewAs\b/);
+  });
+});
+
+// ============================================================
+//  KETTE — AMONT : l'écran appelle vraiment la règle, et la propage
+// ============================================================
+describe("n303 KETTE amont — `legacy/App.jsx` → `lib/roles.js`", () => {
+  /** Les enfants de `MA` qui portent au moins un contrôle recensé le 20.08. */
+  const ENFANTS = ["MaPlan", "MaChat", "MaAntraege", "MaterialMaBereich", "MaProfil",
+    "MaFahrzeugPanel", "MaUnterkunftPanel", "MaFahrgemeinschaftPanel"];
+
+  it("⑲ CHAQUE enfant qui écrit reçoit le drapeau — aucun n'est oublié", () => {
+    for (const c of ENFANTS) {
+      const m = montage(APP, c);
+      expect(m, c).not.toBe("");
+      expect(m, c).toMatch(/nurLesen=\{nurLesen\}/);
+    }
+  });
+
+  it("⑳ `MaStunden` — le SEUL onglet déjà en lecture — n'a rien reçu, et c'est juste", () => {
+    const m = APP.match(/<MaStunden[^>]*?\/>/s);
+    expect(m).toBeTruthy();
+    expect(m[0]).not.toMatch(/nurLesen/);
+    expect(APP).toMatch(/function MaStunden\(\{data,name\}\)\{/);
+  });
+});
+
+// ============================================================
+//  KETTE — AVAL : la décision traverse les VRAIS lecteurs de ses faits
+// ============================================================
+describe("n303 KETTE aval — `lib/roles.js` → `bestaetigung/logic.js` + `material/logic.js`", () => {
+  // --- le fait n° 1 : le statut d'une Schicht (invariant STATUS) ---
+  const MONDAY = "2026-08-17";
+  const schicht = { id: "b0:t0:p0", block: 0, tag: 0, pi: 0, name: "T4-MA-STORNO",
+    baustelle: "P-TEST48-ZUSCHLAG", von: "07:00", bis: "15:00", funktion: "Sakra" };
+
+  /** Le geste réel du tri-état, sans React : la garde d'abord, l'écriture
+   *  ensuite. Seule l'écriture (le repository) est simulée — la RÈGLE et le
+   *  LECTEUR de statut sont les vrais. */
+  const bestaetigen = (viewAs) => {
+    let eintrag = null;
+    const antworte = () => {
+      if (!maAnsichtSchreibrecht(viewAs).darfSchreiben) return "gesperrt";
+      eintrag = { st: "bestaetigt", ts: "2026-08-21T09:00:00.000Z", v: null, snap: null };
+      return "geschrieben";
+    };
+    const ergebnis = antworte();
+    return { ergebnis, status: statusFuer(schicht, MONDAY, null, eintrag, false) };
+  };
+
+  it("㉑ sous des yeux étrangers : rien n'est écrit, et SON statut reste `offen`", () => {
+    const r = bestaetigen(true);
+    expect(r.ergebnis).toBe("gesperrt");
+    expect(r.status.st).toBe("offen");
+    expect(r.status.ts).toBe(null);
+  });
+
+  it("㉒ dans sa propre vue : il confirme, et le VRAI lecteur voit `bestaetigt`", () => {
+    const r = bestaetigen(false);
+    expect(r.ergebnis).toBe("geschrieben");
+    expect(r.status.st).toBe("bestaetigt");
+    expect(r.status.ts).toBe("2026-08-21T09:00:00.000Z");
+  });
+
+  it("㉓ la visite ne lui coupe pas la parole : après elle, SA confirmation passe", () => {
+    expect(bestaetigen(true).status.st).toBe("offen");
+    expect(bestaetigen(false).status.st).toBe("bestaetigt");
+  });
+
+  // --- le fait n° 2 : ce qu'il détient (invariant MATERIAL) ---
+  const inventar = [{ id: "kegel", name: "P-TEST40-Kegel", kategorie: "sicherung" }];
+  /** État mesuré le 21.08 au TEST 62 : 4 pièces chez Alex Nguefack sur T12-C. */
+  const sol = () => ([{ id: "m1", typ: "ausgabe", artikelId: "kegel", baustelle: "T12-C",
+    empfaenger: "Alex Nguefack", menge: 4, ts: "2026-08-20T08:24:00.000Z" }]);
+
+  /** Le geste réel du scan QR : la garde d'abord, le mouvement ensuite. */
+  const mitnehmen = (viewAs) => {
+    const bew = sol();
+    if (maAnsichtSchreibrecht(viewAs).darfSchreiben) {
+      bew.push({ id: "m2", typ: "ausgabe", artikelId: "kegel", baustelle: "T12-C",
+        empfaenger: "Alex Nguefack", menge: 3, ts: "2026-08-21T10:00:00.000Z" });
+    }
+    return meinMaterial(inventar, bew, "Alex Nguefack");
+  };
+
+  it("㉔ MATERIAL — un scan sous des yeux étrangers ne charge PERSONNE : 4 restent 4", () => {
+    const mein = mitnehmen(true);
+    expect(mein.length).toBe(1);
+    expect(mein[0].menge).toBe(4);
+    expect(mein[0].baustelle).toBe("T12-C");
+  });
+
+  it("㉕ MATERIAL — dans sa propre vue le mouvement compte : 4 → 7", () => {
+    const mein = mitnehmen(false);
+    expect(mein.length).toBe(1);
+    expect(mein[0].menge).toBe(7);
+  });
+
+  it("㉖ DIFFÉRENTIEL CROISÉ — le même drapeau gouverne les DEUX faits, dans le même sens", () => {
+    expect(bestaetigen(true).status.st).toBe("offen");
+    expect(mitnehmen(true)[0].menge).toBe(4);
+    expect(bestaetigen(false).status.st).toBe("bestaetigt");
+    expect(mitnehmen(false)[0].menge).toBe(7);
+  });
+});

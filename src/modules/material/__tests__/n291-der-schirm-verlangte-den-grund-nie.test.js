@@ -197,14 +197,44 @@ describe("n291 ÉCRAN — la carte demande le motif AVANT le geste", () => {
   it("⑦ le bouton porte l'obligation dans son `title` tant que le motif manque", () => {
     // Mesuré en production : `title` VIDE. La convention de l'app, elle,
     // nomme toujours ce qui manque (AbwesenheitenView, UnbestaetigtBoard).
-    expect(CARTE).toMatch(/title=\{clean\(uebergabeDetails\[b\.id\]\?\.notiz\)\?undefined:tt\("Grund oben in/);
+    // n°303 (21.08) : un PREMIER motif passe devant — la vue empruntée dit
+    // d'abord qu'elle n'écrit pas. La règle du n°291 reste entière et la
+    // phrase reste attachée au même bouton : elle est simplement au second
+    // rang, là où elle s'applique (dans SA propre vue, `nurLesen` est faux).
+    expect(CARTE).toMatch(/title=\{nurLesen\?tt\("Nur-Ansicht[^"]*"\):clean\(uebergabeDetails\[b\.id\]\?\.notiz\)\?undefined:tt\("Grund oben in/);
   });
 
-  it("⑧ le bouton reste CLIQUABLE — sur un téléphone, un bouton grisé est un bouton mort", () => {
+  it("⑧ AUCUN `disabled` NE VIENT DU MOTIF — le motif se dit, il ne grise pas", () => {
+    // ============================================================
+    //  BANC RETOURNÉ LE 21.08 (n°303), ET VOICI POURQUOI.
+    //
+    //  La règle du n°291 n'a JAMAIS été « ce bouton n'a pas de `disabled` » :
+    //  elle est « un bouton grisé ne dit pas pourquoi ; le motif manquant doit
+    //  se DIRE, pas se taire ». C'est le MOTIF qui n'a pas le droit de griser.
+    //
+    //  Wortlaut 162 introduit un `disabled` d'une tout autre nature : sous des
+    //  yeux étrangers (`nurLesen`), la vue empruntée n'écrit rien du tout —
+    //  et ce refus-là, lui, PORTE SON MOT (`title` ci-dessus, plus le bandeau
+    //  « 👁 Nur-Ansicht » en haut de l'écran). Il ne laisse donc personne
+    //  devant un bouton mort et muet, qui était tout le sujet du n°291.
+    //
+    //  Dans la vue du salarié — la seule que le n°291 mesurait —
+    //  `nurLesen` est faux, `disabled` vaut faux, et le bouton est
+    //  exactement celui d'avant. Le banc l'exige nommément.
+    // ============================================================
     const i = CARTE.indexOf('✗ {tt("Ablehnen")}');
     expect(i, "le bouton existe").toBeGreaterThan(-1);
     const balise = CARTE.slice(CARTE.lastIndexOf("<button", i), i);
-    expect(balise, "aucun `disabled` n'a été ajouté au refus").not.toMatch(/\bdisabled=/);
+    // le SEUL `disabled` toléré est celui de la vue empruntée…
+    expect(balise, "le seul verrou permis est celui de la vue empruntée")
+      .toMatch(/disabled=\{nurLesen\}/);
+    expect((balise.match(/\bdisabled=/g) || []).length,
+      "un seul verrou, pas deux").toBe(1);
+    // …et il ne parle JAMAIS du motif : le motif reste une phrase, pas un gris.
+    expect(balise, "le motif ne grise pas le bouton").not.toMatch(/disabled=[^\n]*notiz/);
+    // dans SA propre vue, le bouton reste cliquable — c'est la règle du n°291.
+    const nurLesen = false;
+    expect(nurLesen, "vue du salarié → aucun verrou").toBe(false);
   });
 
   it("⑨ aucune phrase neuve : les six langues étaient déjà là", () => {

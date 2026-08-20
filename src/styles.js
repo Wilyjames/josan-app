@@ -582,6 +582,13 @@ td.r,th.r{white-space:nowrap}
 .av{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,${C.prim},${C.primDeep});color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:var(--fs-lg)}
 .ma-name{color:#fff;font-size:var(--fs-xl);font-weight:900}.ma-sub{color:${C.primSoft};font-size:var(--fs-xxs);font-weight:700}
 .macontent{flex:1;padding:14px 14px 130px}
+/* n°303 · Wortlaut 162 — le MOT de la vue empruntée. Il tient tout en haut de
+   l'ecran, il ne cache rien, et il dit ou l'on agit : sur son propre ecran. */
+.ma-nurlesen{display:flex;flex-direction:column;gap:4px;margin:0 0 12px;padding:10px 12px;border-radius:12px;
+  background:#F3F1E9;border:1px solid #E2D9BD;color:${C.ink}}
+.ma-nurlesen b{font-size:var(--fs-sm);font-weight:900;letter-spacing:.2px}
+.ma-nurlesen span{font-size:var(--fs-xxs);font-weight:600;line-height:1.45;color:${C.slate}}
+.filebtn.is-gesperrt{opacity:.5;cursor:not-allowed}
 .tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-top:1px solid ${C.line};display:flex;z-index:30;padding-bottom:env(safe-area-inset-bottom)}
 .tabbar button{flex:1;background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 8px;color:${C.slate2};font-size:var(--fs-xxs);font-weight:800}
 .tabbar button.on{color:${C.prim}}

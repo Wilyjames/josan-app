@@ -4164,3 +4164,56 @@ joué comme unité.
 **Le témoin est la moitié de la preuve** : la remise jumelle T12-B, non
 refusée, est **inchangée sur toutes les surfaces** — même stock, même chip,
 même bouton, même statut `UNTERWEGS`.
+
+
+## `n°303` — LA VISITE QUI NE CHANGE RIEN (21.08 · Wortlaut 162)
+
+Ce diff est particulier : **l'ACTION est une VISITE ENTIÈRE**, et le SOLL est
+qu'il ne se passe rien. C'est le seul cas de la campagne où `AFTER === BEFORE`
+est le verdict attendu, et non un signe de test raté — d'où la mesure du
+RÉSEAU en plus des écrans, sans quoi « rien n'a bougé » ne se distinguerait pas
+de « je n'ai rien fait ».
+
+**BEFORE** (chunk `index-DIK-kUDf.js`, GESCHÄFTSFÜHRUNG → Mitarbeiter-Ansicht)
+ · `T4-MA-STORNO` : cloche **30**, onglet `Chat 15`, **18 bulles** avec la
+   Disposition, PLAN « ✓ Plan bestätigt · danke » + « 🚫 Nicht bestätigbar:
+   Mittwoch », STUNDEN `August 2026 · 7:30 h · 1 Einsätze · Gesamt 30:00 h`,
+   ANTRÄGE « 🏖 Urlaub … erfasst von Administrator · ABGELEHNT », Kraftstoff
+   `Verlauf ansehen (2)`, Check-in `🟢 Vor Ort gemeldet · 18.08.26` ;
+ · `Alex Nguefack` : `1 offene Positionen · 4 Teile bei dir · 1 Baustellen ·
+   0 in Prüfung`, `📦 P-TEST40-Kegel · 4 · T12-C · seit 20.08.2026, 08:40`,
+   remise témoin `T12-B` encore ouverte (carte ÜBERGABE présente).
+
+**ACTION** — la visite complète : deux sujets, six onglets chacun, plus les
+sous-écrans Kraftstoff (+ chat Tankbeleg déplié), Vorschuss, Check-in, un fil
+de chat de Schicht ouvert, le segment Disposition ouvert, deux accordéons PSA
+dépliés. Aucun clic sur un contrôle d'écriture (ils étaient tous inertes).
+
+**AFTER** — **identique, terme pour terme** : cloche **30**, `Chat 15`,
+**18 bulles**, `4 Teile bei dir`, mêmes textes, mêmes chiffres.
+
+**EXPECTED_CHANGES** : **AUCUN.** C'est la règle même (Wortlaut 162).
+
+**UNEXPECTED_CHANGES** : **AUCUN sur un salarié.** Le réseau le prouve et
+c'est là qu'il faut le lire, pas sur l'écran :
+ · **1 521 appels `/rest/v1/`**, **ZÉRO 4xx/5xx** ;
+ · **7 écritures en tout** — **1 `POST auth/v1/token`** (refresh du jeton) et
+   **6 `PATCH` sur `state:dispoprofiles`** (versions 3340→3350) ;
+ · corps du dernier `PATCH` **lu et cité** : sept e-mails de profils **Dispo**
+   (`wilfried_r@yahoo.fr` `chefin`, `praddimitri@gmail.com` `verwaltung`,
+   `leotachum@gmail.com` `lnb`, `ulrich.dumez@yahoo.com` `teamleiter`,
+   `medsonskeitchs@yahoo.fr` `lohn`, `asaphnana@yahoo.fr` `lnb`,
+   `yannickfoko91@gmail.com` `material`) — **pas une ligne sur un salarié** ;
+ · horodatage `2026-08-20T23:08:34.535Z` : ces écritures ont lieu au MONTAGE de
+   la Disposition, **avant** l'entrée dans la vue (23:08:36) et à la sortie ;
+ · **ZÉRO `POST`/`PUT`/`DELETE` sur `/rest/v1/`** ;
+ · console **0 erreur / 0 avertissement**.
+
+**CE QUE LE DIFF A QUAND MÊME ATTRAPÉ** : la répétition de ces 6 `PATCH`
+d'annuaire, identiques, là où le code promet « N'écrit que si absent / rôle
+changé ». Ce n'est pas un fait sur un salarié — c'est le visiteur sous son nom
+— donc pas une clause de cette unité : enfilé `P3` à la `RETEST-QUEUE`, sans
+être déguisé en rien.
+
+**SOL** : aucun à rendre. Aucun objet `P-*` créé, aucune donnée modifiée, aucun
+semis posé. Journal réseau : `docs/AUTOPILOT/local/n303-reseau-visite.txt`.

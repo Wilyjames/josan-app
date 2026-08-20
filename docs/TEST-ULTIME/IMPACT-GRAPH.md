@@ -2277,3 +2277,64 @@ déduites. Le chemin de code est cité pour chacune.
 clause a été comparée aux commits survenus depuis sa dernière preuve. Le
 `n°291` datait de `index-CsxoSj3H.js` ; quatre commits de chunk plus tard,
 **les trois clauses ont été rejouées**, aucune recopiée.
+
+
+## `n°303` — LE DRAPEAU DE LA VUE EMPRUNTÉE (21.08 · Wortlaut 162)
+
+**NŒUD NEUF** : `lib/roles.js#maAnsichtSchreibrecht(viewAs)` — l'autorité
+unique du droit d'écrire dans la vue empruntée. Nœud jumeau :
+`#maAnsichtLesequittung` (n°302), avec une **arête d'accord** entre les deux
+(banc `n303` ⑦ : elles ne divergent jamais).
+
+**ARÊTES SORTANTES, établies par le code et vérifiées à l'écran :**
+
+```
+App.jsx l.1039  (montage viewAs)
+   └─> MA#nurLesen = !maAnsichtSchreibrecht(viewAs).darfSchreiben
+        ├─> MA#submit ................... 8 entrées d'Anträge (dont 2 d'argent)
+        ├─> NotificationBell#onEntscheidung .. bestaetigungRepository.antwort
+        ├─> effet anniversaire .......... setMsgs (écriture sans geste)
+        ├─> FirstLogin .................. setStammdaten (premier démarrage)
+        ├─> select.ma-lang .............. setStammdaten(sprache)
+        ├─> MaPlan ...................... antworte · wocheOk · onLegacy(state:conf)
+        │                                 saveIst · upLn · sendProblem · askNotif
+        │                                 anwesen · psaq · lnState · GPS
+        ├─> MaChat ...................... sendDispo · edit/delete (msg-editbar)
+        │     └─> MaChatSchichten ....... chatRepository.alsGelesen  (n°302, famille)
+        │           ├─ oeffneDirekt ..... chatRepository.direktOeffnen (CRÉE)
+        │           └─ ChatFil#senden ... konv.senden + saveFile
+        ├─> MaAntraege .................. setModal(urlaub|krank|gespraech)
+        │     ├─> KraftstoffBereich ..... « + Neue Anfrage »
+        │     │     └─> MeineAnfragen ... BelegUpload · BelegNachreichen
+        │     │           └─> TransaktionsChat#senden
+        │     ├─> SakraLnBereich ........ hochladen · zuruecknehmen
+        │     └─> MaSonstigeAntraege .... CheckinBlock#check · AntragBlock#stellen
+        ├─> MaterialMaBereich ........... scan · uebergabeBestaetigen (3 issues)
+        │     └─> MaMaterialSheet#buchen  nehmen / zurueck
+        ├─> MaProfil .................... updMe · cycVerf · addQuali · upFoto
+        │                                 setQualis(×) · 🗑 Foto entfernen
+        ├─> MaUnterkunftPanel ........... unterkunftProblemMelden
+        ├─> MaFahrgemeinschaftPanel ..... empfangBestaetigen · fgProblemRepository
+        └─> MaFahrzeugPanel ............. panneMelden · fahrzeugAnfrageStellen
+                                          + FahrzeugProtokollSheet (ne s'ouvre plus)
+```
+
+**ARÊTE QUI N'EXISTE PAS, et c'est vérifié** : `MA#nurLesen ─X→ MaStunden`.
+L'onglet Stunden était déjà en lecture (aucun setter passé) ; le banc `n303` ⑳
+exige qu'il ne reçoive pas le drapeau — une garde de plus y serait une règle
+sans sujet.
+
+**ARÊTE DÉJÀ EXISTANTE, LAISSÉE SEULE** : `maAnsichtLesequittung ─→
+MaAnschlaege#quittiert`. Le « gelesen & verstanden ✓ » est déjà désarmé par le
+`n°302` ; le `n°303` ne la double pas.
+
+**CONSÉQUENCE POUR LES PREUVES** : toute preuve `PASS-JOUE` dont le chemin
+passait par un contrôle de cette liste devient **`STALE`**. Une seule est
+concernée : **TEST 62, clause ①** (le refus d'une remise, joué faute d'autre
+porte par la `Mitarbeiter-Ansicht`) — basculée et enfilée `P1` dans le même
+tick. Les clauses ② et ③ du TEST 62 ne traversent aucun de ces nœuds et
+restent `VALID`.
+
+**NŒUD VOISIN NOMMÉ, PAS TOUCHÉ** : `Dispo` → `state:dispoprofiles`. Il écrit
+au montage de la Disposition, sous le nom du visiteur. Sa répétition (6 `PATCH`
+identiques mesurés) est un constat enfilé `P3`, hors de cette arête.

@@ -129,8 +129,12 @@ describe("n302 UNIT — une quittance de lecture n'appartient qu'à celui qui li
 // ============================================================
 describe("n302 SOURCE — les trois écritures de lecture lisent enfin le drapeau", () => {
   it("⑥ ① `MaChat` reçoit `viewAs` et la quittance automatique en dépend", () => {
-    expect(APP).toMatch(/<MaChat [^/]*viewAs=\{viewAs\}\/>/);
-    expect(APP).toMatch(/function MaChat\(\{[^}]*viewAs\}\)/);
+    // n°303 (21.08) : le montage porte MAINTENANT un second drapeau
+    // (`nurLesen`, Wortlaut 162) juste après `viewAs`. La règle de CE banc —
+    // « MaChat reçoit `viewAs` et la quittance en dépend » — est intacte ;
+    // seule la fin de la balise a bougé.
+    expect(APP).toMatch(/<MaChat [^/]*viewAs=\{viewAs\} nurLesen=\{nurLesen\}\/>/);
+    expect(APP).toMatch(/function MaChat\(\{[^}]*viewAs,nurLesen=false\}\)/);
     expect(APP).toMatch(/const quittiert=maAnsichtLesequittung\(viewAs\)\.quittiert;/);
     // l'effet mesuré : garde POSÉE, et le drapeau dans les dépendances
     expect(APP).toMatch(/useEffect\(\(\)=>\{if\(seg!=="dispo"\|\|!me\|\|!quittiert\)return;/);

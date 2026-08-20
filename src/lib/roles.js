@@ -320,6 +320,47 @@ export function maAnsichtLesequittung(viewAs){
   return viewAs
     ? {quittiert:false, grund:"fremde_augen"}
     : {quittiert:true,  grund:"eigene_ansicht"};}
+// ------------------------------------------------------------
+//  n°303 (21.08.2026) — LA VUE EMPRUNTÉE REGARDE. ELLE N'AGIT JAMAIS
+//  AU NOM DU SALARIÉ.  (Wortlaut 162, réponse de Wilfrid à Q7 :
+//  « corrige le 3 ».)
+//
+//  RECENSEMENT DU 20.08 (chunk `index-CCWaamHi.js`, profil
+//  GESCHÄFTSFÜHRUNG → « Mitarbeiter-Ansicht › » → T4-MA-STORNO) :
+//  ~60 contrôles ARMÉS écrivaient un fait au nom du salarié — la
+//  Bestätigung tri-état et son refus, l'Anwesenheit, les Ist-Zeiten,
+//  la position GPS du navigateur du VISITEUR envoyée comme la sienne,
+//  les 8 entrées d'Anträge (dont Vorschuss et Kraftstoff — de
+//  l'argent), le chat en son nom, le « gelesen & verstanden ✓ », le
+//  scan matériel, la photo et sa suppression, l'adresse (base du
+//  calcul carburant), le téléphone, la langue, les 21 jours de
+//  disponibilité, le contact d'urgence.
+//
+//  LA RÈGLE, verbatim (Wortlaut 162) : « la vue empruntée est une vue
+//  de LECTURE. Aucun contrôle n'y écrit un fait au nom du salarié. »
+//  Les contrôles sont MASQUÉS OU INERTES, « avec un mot qui dit
+//  pourquoi ».
+//
+//  CE QUI NE CHANGE PAS : ① la procuration NOMMÉE de la l.167 —
+//  l'Einsatzplanner confirme depuis SON écran, sous SON nom ;
+//  ② Master/GF/Verwaltung gardent leurs actes depuis LEURS écrans,
+//  signés de LEUR nom ; ③ le n°302 (`maAnsichtLesequittung`) est le
+//  premier étage de la même règle, et les trois gardes existantes
+//  (push, mot de passe, sortie n°297) restent telles quelles.
+//
+//  TOUT L'AFFICHAGE RESTE : Stunden, Plan, Chat en lecture, bulletins,
+//  navigation, téléchargements. Désarmer n'est pas aveugler.
+// ------------------------------------------------------------
+/** Ce qu'une vue empruntée a le droit d'ÉCRIRE au nom de la personne
+ *  regardée. `viewAs` vrai = des yeux étrangers → aucune écriture ;
+ *  faux = c'est sa propre vue → il agit pour lui-même. */
+export function maAnsichtSchreibrecht(viewAs){
+  return viewAs
+    ? {darfSchreiben:false, grund:"fremde_ansicht"}
+    : {darfSchreiben:true,  grund:"eigene_ansicht"};}
+/** Le mot à l'écran — un seul, pour que le motif ne vieillisse pas en
+ *  six endroits différents. */
+export const MA_ANSICHT_SPERRWORT="Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.";
 // ---------- Multi-profils par compte (un e-mail → plusieurs rôles) ----------
 // Wortlaut 18.07 : « le multiple profil pour un email ». Un compte peut porter
 // plusieurs droles (profiles.droles = tableau). On renvoie la liste dédupliquée

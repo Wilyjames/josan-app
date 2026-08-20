@@ -2100,3 +2100,36 @@ enfilée en `P2` (`RETEST-QUEUE` l.160).
 **Non re-prouvés ce tick, et c'est dit** : `MONEY`, `TIME`,
 `SINGLE_SOURCE` — aucun euro, aucune heure, aucune autorité de calcul n'a
 été touchée par un refus de matériel.
+
+
+## `n°303` — LA VUE EMPRUNTÉE REGARDE (21.08 · Wortlaut 162)
+
+**`IDENTITY` — RE-PROUVÉ, ET C'EST L'INVARIANT DE CE TICK.** « Un fait sur
+quelqu'un ne naît que de lui. » Le `n°302` l'avait tenu pour la LECTURE ; le
+`n°303` le tient pour l'ACTE. Mesuré à l'écran sur DEUX salariés, six onglets,
+quatre sous-écrans : **1 521 appels `/rest/v1/`**, **7 écritures en tout**, et
+**pas une seule sur un objet de `T4-MA-STORNO` ou d'`Alex Nguefack`** — les six
+`PATCH` portent `state:dispoprofiles`, l'annuaire des accès **Dispo**, corps lu
+et cité (sept e-mails de profils, aucun salarié). C'est le visiteur sous SON
+nom, ce que le Wortlaut 162 ② préserve nommément.
+
+**`MATERIAL` — TENU À L'UNITÉ PRÈS, SANS RIEN TOUCHER.** `Alex Nguefack` :
+`4 Teile bei dir · P-TEST40-Kegel · T12-C · seit 20.08.2026, 08:40` à l'entrée
+et à la sortie de la visite. Les trois issues de la remise témoin `T12-B` sont
+inertes : le stock ne peut plus bouger sous des yeux étrangers.
+
+**`STATUS` — TENU, ET PROUVÉ AUX DEUX BOUTS AU BANC.** `bestaetigung/logic.js#
+statusFuer` rend **`offen`** quand la garde refuse et **`bestaetigt`** quand
+c'est lui ; à l'écran, `✕ Ablehnen` est `disabled` et « ✓ Plan bestätigt ·
+danke » reste affiché — le statut se LIT, il ne se change plus.
+
+**NON RE-PROUVÉS, ET C'EST DIT** : `MONEY`, `TIME`, `SINGLE_SOURCE`. Aucun
+euro et aucune heure n'ont été touchés — mais ils n'ont pas non plus été
+re-mesurés dans ce tick, et l'absence de mouvement n'est pas une preuve de
+justesse.
+
+**INVARIANT DE CE TICK, ÉCRIT POUR L'AVENIR** : *deux décisions nées du même
+drapeau ne divergent jamais.* Le banc `n303` ⑦ vérifie que
+`maAnsichtSchreibrecht(v).darfSchreiben === maAnsichtLesequittung(v).quittiert`
+pour toute valeur de `v`. Le jour où quelqu'un assouplira l'une des deux, le
+banc le dira — c'est le garde-fou qui empêche la règle de se dédoubler.

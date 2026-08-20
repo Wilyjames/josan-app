@@ -316,3 +316,33 @@ laissé intact** : le Wortlaut **ne commande aucun ordre d'affichage des
 notifications** — le groupe de la cloche range du plus ancien au plus récent,
 c'est écrit au corps du TEST comme **constat**, et **aucune règle n'a été
 inventée**.
+
+
+## Wortlaut **162** — « LA MITARBEITER-ANSICHT REGARDE, ELLE N'AGIT JAMAIS AU NOM DU SALARIÉ » (21.08 · Q7 tranchée · `n°303`)
+
+| clause du Wortlaut 162 | TEST / RETEST | Kette | Axe | fonction / nœud | preuve écran | dernier commit | état |
+|---|---|---|---|---|---|---|---|
+| « la vue empruntée est une vue de LECTURE » | RETEST `P1` l.7 | — | — | `roles.js#maAnsichtSchreibrecht` | bandeau `👁 Nur-Ansicht` rendu à l'entrée ; **PROFIL 36/36 et 34/34 contrôles inertes, 0 armé** ; **1 521 `/rest/v1/`, ZÉRO écriture sur un objet des deux salariés** | `n303` | **COVERED** |
+| « pas de Bestätigung/Ablehnen » | RETEST `P1` l.7 | — | — | `SchichtBestaetigung` (busy) · cloche `onEntscheidung` | `✕ Ablehnen` **`disabled`** sur la carte ; « ✓ Plan bestätigt · danke » toujours affiché | `n303` | **COVERED** |
+| « pas d'Anwesenheit » | RETEST `P1` l.7 | — | — | `MaPlan` `anw-btns` (+ « Team melden (Sakra) ») | **RESERVE** — rendus seulement `isToday` ; aucun des deux sujets n'a d'Einsatz le 21.08. Garde prouvée au banc (`n303` ⑩) et à la source | `n303` | **RESERVE(aucun Einsatz aujourd'hui)** |
+| « pas d'Ist-Zeiten » | RETEST `P1` l.7 | — | — | `MaPlan#saveIst` · `Zeiten erfassen` | `Zeiten erfassen` **`disabled`** ; l'heure déjà déclarée reste lue | `n303` | **COVERED** |
+| « pas de position GPS » | RETEST `P1` l.7 | — | — | `MaPlan` `📍 Meinen Standort senden` | bouton **`disabled`** ; les numéros d'urgence (112, GF) restent composables | `n303` | **COVERED** |
+| « pas d'Antrag (Vorschuss, Kraftstoff…) » | RETEST `P1` l.7 | — | — | `MA#submit` · `MaAntraege` · `KraftstoffBereich` · `MaSonstigeAntraege` | `🏖`/`🤒`/`💬` **inertes** ; `+ Neue Anfrage` **inerte** ; `Antrag senden` **inerte** ; la LISTE de ses demandes reste lue (« erfasst von Administrator ») | `n303` | **COVERED** |
+| « pas de message de chat en son nom » | RETEST `P1` l.7 | — | — | `MaChat#sendDispo` · `MaChatSchichten#senden` · `TransaktionsChat#senden` | `textarea` **`disabled+readOnly`** portant le mot, `➤` inerte, **0 `msg-editbar`**, **18 bulles lues**, badge **15** ; fil de Schicht : saisie **remplacée par le mot** ; chat Tankbeleg : **0 ligne de saisie** | `n303` | **COVERED** |
+| « pas de “gelesen & verstanden” » | RETEST `P1` l.7 | — | — | `MaAnschlaege` (`quittiert`, n°302) | garde **existante et intacte** — le bouton ne se monte pas sous `viewAs` ; redoubler ferait deux règles pour un fait | `n302` + `n303` | **COVERED** |
+| « pas de scan matériel » | RETEST `P1` l.7 | — | — | `MaterialMaBereich` · `MaMaterialSheet#buchen` | `📷 QR-Code scannen` **inerte** ; les **3 issues** de la remise témoin (`✓ Alles annehmen`, `◐ Nur teilweise`, `✗ Ablehnen`) **inertes** ; `↩ Ins Lager zurückbringen` **inerte** ; `4 Teile bei dir` **immobile** | `n303` | **COVERED** |
+| « pas de photo ni suppression de photo » | RETEST `P1` l.7 | — | — | `MaProfil#upFoto` · `🗑 Foto entfernen` | l'`input[type=file]` de « Foto ändern » **`disabled`** ; le bouton de suppression n'est rendu que s'il a une photo — aucun des deux n'en a | `n303` | **COVERED** |
+| « pas de modification d'adresse, de téléphone » | RETEST `P1` l.7 | — | — | `MaProfil#updMe` | `Straße Nr., PLZ Ort` et `+49 …` en **`readOnly` + `disabled`**, `title` = le mot | `n303` | **COVERED** |
+| « pas de modification de langue » | RETEST `P1` l.7 | — | — | en-tête `select.ma-lang` + section `SPRACHE…` | **LES DEUX** contrôles `disabled` (le recensement en comptait deux) | `n303` | **COVERED** |
+| « pas de modification de disponibilités » | RETEST `P1` l.7 | — | — | `MaProfil#cycVerf` | les **21 boutons `verf-day` inertes** (`FR 21.8. ✓` …), la grille reste lue | `n303` | **COVERED** |
+| « pas de modification de contact d'urgence » | RETEST `P1` l.7 | — | — | `MaProfil#updMe` | Geburtstag, Notfallkontakt nom et tél. en **`readOnly` + `disabled`** | `n303` | **COVERED** |
+| « masqués ou inertes, AVEC UN MOT QUI DIT POURQUOI » | RETEST `P1` l.7 | — | — | `MA_ANSICHT_SPERRWORT` + bandeau `.ma-nurlesen` | bandeau lu à l'écran, `title` sur chaque contrôle inerte, notes de remplacement dans les trois chats ; **6 langues livrées** | `n303` | **COVERED** |
+| ① « la procuration NOMMÉE de la l.167 ne change pas » | RETEST `P1` l.7 | — | — | `bestaetigungRepository.antwort` (`quelle:"whatsapp"`, `entschiedenVon`) | banc `n303` ⑰ : **aucun `quelle:"whatsapp"` dans toute la vue MA** ; l'acte reste à l'Einsatzplanner, depuis SON écran | `n303` | **COVERED** |
+| ② « Master/GF/Verwaltung gardent leurs actes depuis LEURS écrans » | RETEST `P1` l.7 | — | — | `Dispo` · `state:dispoprofiles` | les **6 seules écritures** de la visite sont l'annuaire Dispo du VISITEUR, sous SON nom — corps lu et cité | `n303` | **COVERED** |
+| ③ « le n°302 est le premier étage de la même règle » | RETEST `P1` l.7 | — | — | `roles.js#maAnsichtLesequittung` | banc `n303` ⑦ : les DEUX décisions **s'accordent pour toute valeur du drapeau** ; à l'écran, badge chat **15** et cloche **30** inchangés | `n302` + `n303` | **COVERED** |
+| « tout l'AFFICHAGE reste » (② de la ligne de file) | RETEST `P1` l.7 | — | — | `MaStunden` · sections de `MaProfil` · fils de chat | STUNDEN intact (`August 2026 · 7:30 h · 1 Einsätze · Gesamt 30:00 h`) ; **9 sections** de Profil rendues ; 18 bulles ; Verlauf Kraftstoff (2) ; QR et photos ouvrables ; ⚠ **`Herunterladen` d'un bulletin en RESERVE** — aucun bulletin déposé en production | `n303` | **COVERED (1 RESERVE nommée)** |
+
+**CE QUE CETTE ENTRÉE NE TRANCHE PAS, et le dit** : le Wortlaut 162 ne parle ni
+de l'ordre des écrans, ni du thème, ni de la recherche, ni du téléchargement du
+calendrier `.ics` — ces contrôles sont restés ARMÉS et c'est un **constat**,
+pas une règle inventée : ils n'écrivent aucun fait au nom du salarié.

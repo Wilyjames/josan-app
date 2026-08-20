@@ -15,7 +15,10 @@ import { LN_STATUS_META } from "../logic.js";
 import { useSakraLn } from "../hooks.js";
 import SakraKanal from "./SakraKanal.jsx";
 
-export default function SakraLnBereich({ data, name, me, toast, onSync, onZurueck }) {
+//  `nurLesen` (n°303 · Wortlaut 162) — le bilan, les réclamations et les
+//  Nachweise déjà déposés restent LUS et ouvrables ; déposer, remplacer ou
+//  retirer un Leistungsnachweis au nom du salarié ne se fait pas ici.
+export default function SakraLnBereich({ data, name, me, toast, onSync, onZurueck, nurLesen = false }) {
   const { laedt, eintraege, bilanz, einreichen, entfernen } = useSakraLn(data, name, { onSync });
   const fileRef = useRef();
   const [ziel, setZiel] = useState(null);   // eintrag ciblé par le sélecteur de fichier
@@ -61,6 +64,7 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
   };
 
   const hochladen = (eintrag) => {
+    if (nurLesen) return toast && toast(tt("Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert."), "warn");
     setZiel(eintrag);
     setTimeout(() => fileRef.current && fileRef.current.click(), 0);
   };
@@ -73,6 +77,7 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
   };
 
   const zuruecknehmen = async (eintrag) => {
+    if (nurLesen) return toast && toast(tt("Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert."), "warn");
     const r = await entfernen(eintrag);
     if (r && r.verweigert) toast && toast(tt("Bereits geprüft — kann nicht entfernt werden"), "warn");
     else toast && toast(tt("Upload entfernt"));
@@ -135,11 +140,11 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
               {["angefordert", "abgelehnt", "eingereicht"].includes(e.status) &&
                 <div className="kf-item-z no-print">
                   <span className="fns">{tt("Zeitraum des Nachweises")}:</span>
-                  <input className="inp mini" type="date"
+                  <input className="inp mini" type="date" readOnly={nurLesen} disabled={nurLesen}
                     value={(zr[e.key] && zr[e.key].von) || (e.dd ? isoDay(e.dd) : "")}
                     onChange={(ev) => setZr((s2) => ({ ...s2, [e.key]: { ...(s2[e.key] || {}), von: ev.target.value } }))}/>
                   <span className="fns">→</span>
-                  <input className="inp mini" type="date"
+                  <input className="inp mini" type="date" readOnly={nurLesen} disabled={nurLesen}
                     value={(zr[e.key] && zr[e.key].bis) || (e.dd ? isoDay(e.dd) : "")}
                     onChange={(ev) => setZr((s2) => ({ ...s2, [e.key]: { ...(s2[e.key] || {}), bis: ev.target.value } }))}/>
                   {e.rec && e.rec.zeitraum && <span className="fns">({tt("eingereicht")}: {e.rec.zeitraum.von} → {e.rec.zeitraum.bis})</span>}
@@ -153,19 +158,19 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
               {/* Actions selon statut */}
               <div className="kf-item-z no-print">
                 {e.status === "angefordert" &&
-                  <button className="btn-prim" disabled={laueft} onClick={() => hochladen(e)}>
+                  <button className="btn-prim" disabled={laueft || nurLesen} onClick={() => hochladen(e)}>
                     {laueft ? tt("Wird hochgeladen …") : `📤 ${tt("Leistungsnachweis hochladen")}`}
                   </button>}
 
                 {e.status === "abgelehnt" &&
-                  <button className="btn-prim" disabled={laueft} onClick={() => hochladen(e)}>
+                  <button className="btn-prim" disabled={laueft || nurLesen} onClick={() => hochladen(e)}>
                     {laueft ? tt("Wird hochgeladen …") : `🔄 ${tt("Korrigieren & neu hochladen")}`}
                   </button>}
 
                 {e.status === "eingereicht" && <>
                   <span className="kf-vh">⏳ {tt("Wird vom LN-Management geprüft")}</span>
-                  <button className="linkbtn" onClick={() => hochladen(e)}>{tt("neu hochladen")}</button>
-                  <button className="linkbtn warn" onClick={() => zuruecknehmen(e)}>{tt("entfernen")}</button>
+                  <button className="linkbtn" disabled={nurLesen} onClick={() => hochladen(e)}>{tt("neu hochladen")}</button>
+                  <button className="linkbtn warn" disabled={nurLesen} onClick={() => zuruecknehmen(e)}>{tt("entfernen")}</button>
                 </>}
 
                 {e.status === "akzeptiert" &&

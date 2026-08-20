@@ -2,6 +2,9 @@
 export default {
   "fr": {
     "Zurück zur Disposition": "Retour à l'Exploitation",
+    "Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.": "Vue en lecture seule — rien n'est enregistré ici au nom du salarié.",
+    "👁 Nur-Ansicht": "👁 Vue en lecture seule",
+    "Du siehst diese App mit den Augen des Mitarbeiters. Alles bleibt sichtbar — gespeichert wird in seinem Namen nichts. Handeln kannst du von deinem eigenen Bildschirm aus, unter deinem Namen.": "Tu vois cette application par les yeux du salarié. Tout reste visible — rien n'est enregistré en son nom. Pour agir, utilise ton propre écran, sous ton nom.",
     "Aus dem Lager auf eine Baustelle ausgegeben und noch nicht zurück. „Überfällig“ = Einsatz laut Plan vorbei. Bei Nichtrückgabe direkt die Träger anschreiben, die es noch haben.": "Sorti du magasin vers un chantier et pas encore rentré. « En retard » = mission terminée selon le plan. En cas de non-retour, écrire directement aux porteurs qui l'ont encore.",
     "noch bei": "encore chez",
     "Noch bei": "Encore chez",
@@ -4454,6 +4457,9 @@ export default {
   },
   "en": {
     "Zurück zur Disposition": "Back to Dispatch",
+    "Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.": "View only — nothing is saved here in the employee's name.",
+    "👁 Nur-Ansicht": "👁 View only",
+    "Du siehst diese App mit den Augen des Mitarbeiters. Alles bleibt sichtbar — gespeichert wird in seinem Namen nichts. Handeln kannst du von deinem eigenen Bildschirm aus, unter deinem Namen.": "You are seeing this app through the employee's eyes. Everything stays visible — nothing is saved in their name. To act, use your own screen, under your own name.",
     "Aus dem Lager auf eine Baustelle ausgegeben und noch nicht zurück. „Überfällig“ = Einsatz laut Plan vorbei. Bei Nichtrückgabe direkt die Träger anschreiben, die es noch haben.": "Issued from the warehouse to a site and not yet returned. “Overdue” = job finished according to plan. If it is not returned, write directly to the carriers who still have it.",
     "noch bei": "still with",
     "Noch bei": "Still with",
@@ -8906,6 +8912,9 @@ export default {
   },
   "tr": {
     "Zurück zur Disposition": "Sevkiyata dön",
+    "Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.": "Yalnızca görüntüleme — burada çalışan adına hiçbir şey kaydedilmez.",
+    "👁 Nur-Ansicht": "👁 Yalnızca görüntüleme",
+    "Du siehst diese App mit den Augen des Mitarbeiters. Alles bleibt sichtbar — gespeichert wird in seinem Namen nichts. Handeln kannst du von deinem eigenen Bildschirm aus, unter deinem Namen.": "Bu uygulamayı çalışanın gözünden görüyorsun. Her şey görünür kalır — onun adına hiçbir şey kaydedilmez. İşlem yapmak için kendi ekranını, kendi adınla kullan.",
     "Aus dem Lager auf eine Baustelle ausgegeben und noch nicht zurück. „Überfällig“ = Einsatz laut Plan vorbei. Bei Nichtrückgabe direkt die Träger anschreiben, die es noch haben.": "Depodan şantiyeye verildi ve henüz iade edilmedi. “Gecikmiş” = plana göre iş bitti. İade edilmezse, hâlâ elinde tutan taşıyıcılara doğrudan yazın.",
     "noch bei": "hâlâ şunda:",
     "Noch bei": "Hâlâ şunda",
@@ -13358,6 +13367,9 @@ export default {
   },
   "pl": {
     "Zurück zur Disposition": "Powrót do Dyspozycji",
+    "Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.": "Tylko podgląd — nic nie jest tu zapisywane w imieniu pracownika.",
+    "👁 Nur-Ansicht": "👁 Tylko podgląd",
+    "Du siehst diese App mit den Augen des Mitarbeiters. Alles bleibt sichtbar — gespeichert wird in seinem Namen nichts. Handeln kannst du von deinem eigenen Bildschirm aus, unter deinem Namen.": "Widzisz tę aplikację oczami pracownika. Wszystko pozostaje widoczne — nic nie zostaje zapisane w jego imieniu. Aby działać, użyj własnego ekranu, pod własnym nazwiskiem.",
     "Aus dem Lager auf eine Baustelle ausgegeben und noch nicht zurück. „Überfällig“ = Einsatz laut Plan vorbei. Bei Nichtrückgabe direkt die Träger anschreiben, die es noch haben.": "Wydane z magazynu na plac budowy i jeszcze nie zwrócone. „Zaległe” = zadanie zakończone zgodnie z planem. W razie braku zwrotu napisz bezpośrednio do osób, które nadal je mają.",
     "noch bei": "nadal u",
     "Noch bei": "Nadal u",
@@ -17810,6 +17822,9 @@ export default {
   },
   "ro": {
     "Zurück zur Disposition": "Înapoi la Dispecerat",
+    "Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.": "Doar vizualizare — aici nu se salvează nimic în numele angajatului.",
+    "👁 Nur-Ansicht": "👁 Doar vizualizare",
+    "Du siehst diese App mit den Augen des Mitarbeiters. Alles bleibt sichtbar — gespeichert wird in seinem Namen nichts. Handeln kannst du von deinem eigenen Bildschirm aus, unter deinem Namen.": "Vezi această aplicație prin ochii angajatului. Totul rămâne vizibil — nimic nu se salvează în numele lui. Pentru a acționa, folosește propriul ecran, sub numele tău.",
     "Aus dem Lager auf eine Baustelle ausgegeben und noch nicht zurück. „Überfällig“ = Einsatz laut Plan vorbei. Bei Nichtrückgabe direkt die Träger anschreiben, die es noch haben.": "Predat din depozit pe un șantier și încă nereturnat. „Întârziat” = misiune încheiată conform planului. Dacă nu este returnat, scrieți direct purtătorilor care îl mai au.",
     "noch bei": "încă la",
     "Noch bei": "Încă la",

@@ -17,9 +17,13 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { clean, tsLabel } from "../../../lib/format.js";
 
+//  `nurLesen` (n°303 · Wortlaut 162) — le fil se LIT entièrement ; seule la
+//  plume s'abstient quand ce sont des yeux étrangers qui regardent la vue du
+//  salarié. Le côté gestionnaire (`von="kraftstoff"`) n'est pas concerné : il
+//  agit depuis SON écran, sous SON nom.
 export default function TransaktionsChat({
   transaktionId, chats, chatSenden, von = "kraftstoff", name, toast,
-  offenStandard = false, titel = null,
+  offenStandard = false, titel = null, nurLesen = false,
 }) {
   const [offen, setOffen] = useState(offenStandard);
   const [text, setText] = useState("");
@@ -32,7 +36,7 @@ export default function TransaktionsChat({
   const vomAnderen = faden.filter((c) => c.von !== von).length;
 
   const senden = async () => {
-    if (!clean(text) || busy) return;
+    if (nurLesen || !clean(text) || busy) return;
     setBusy(true);
     try {
       await chatSenden({ transaktionId, von, name, text });
@@ -59,13 +63,15 @@ export default function TransaktionsChat({
           </div>
         ))}
         {!faden.length && <div className="hint">{tt("Noch keine Nachrichten zu dieser Transaktion.")}</div>}
-        <div className="kf-beleg-row">
-          <input className="inp" value={text} placeholder={tt("Nachricht schreiben …")}
-            onChange={(e) => setText(e.target.value)}
-            onKeyDown={(e) => { if (e.key === "Enter") senden(); }} />
-          <button className="btn-ghost sm" disabled={busy || !clean(text)} onClick={senden}>
-            {tt("Senden")}</button>
-        </div>
+        {nurLesen
+          ? <div className="hint">{tt("Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.")}</div>
+          : <div className="kf-beleg-row">
+              <input className="inp" value={text} placeholder={tt("Nachricht schreiben …")}
+                onChange={(e) => setText(e.target.value)}
+                onKeyDown={(e) => { if (e.key === "Enter") senden(); }} />
+              <button className="btn-ghost sm" disabled={busy || !clean(text)} onClick={senden}>
+                {tt("Senden")}</button>
+            </div>}
       </div>}
     </div>
   );

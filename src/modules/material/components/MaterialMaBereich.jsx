@@ -73,7 +73,11 @@ function meineBaustellen(weeks, maName) {
   return [...set].sort();
 }
 
-export default function MaterialMaBereich({ maName, maId, weeks = [], toast, openId, openEinheit=null, onOpenConsumed, updateWeek }) {
+//  `nurLesen` (n°303 · Wortlaut 162) — « pas de scan matériel ». Sortir du
+//  matériel, le rendre, accepter ou REFUSER une remise sont des actes qui
+//  chargent ou déchargent une personne : ils ne naissent que d'elle. Restent
+//  lus : ce qu'elle détient, ses QR, son Verlauf, ses remises en attente.
+export default function MaterialMaBereich({ maName, maId, weeks = [], toast, openId, openEinheit=null, onOpenConsumed, updateWeek, nurLesen = false }) {
   const mat = useMaterial();
   const inventar = useMemo(() => mat.inventar || [], [mat.inventar]);
   const bewegungen = useMemo(() => mat.bewegungen || [], [mat.bewegungen]);
@@ -139,8 +143,10 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
           <h2>{tt("Alles im Blick. Alles sauber zurück.")}</h2>
           <p>{tt("Scanne den QR-Code beim Mitnehmen und beim Zurückbringen. So weißt du jederzeit, was noch bei dir ist.")}</p>
         </div>
-        <button className="ma-mat-scan no-print" onClick={() => setScan(true)}>
-          <span>📷</span><b>{tt("QR-Code scannen")}</b><small>{tt("Mitnehmen oder zurückbringen")}</small>
+        <button className="ma-mat-scan no-print" disabled={nurLesen}
+          title={nurLesen ? tt("Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.") : undefined}
+          onClick={() => { if (nurLesen) return; setScan(true); }}>
+          <span>📷</span><b>{tt("QR-Code scannen")}</b><small>{nurLesen ? tt("Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.") : tt("Mitnehmen oder zurückbringen")}</small>
         </button>
         <div className="ma-mat-stats">
           <div><strong>{mein.length}</strong><span>{tt("offene Positionen")}</span></div>
@@ -184,22 +190,25 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                 « Mängel beschreiben (Pflicht) » trois lignes plus haut. */}
             <span className="fns">{tt("Grund oben in „Zustand / Besonderheiten“ — Pflicht.")}</span>
             <div className="kf-lt-akt no-print" style={{gap:6,flexWrap:"wrap"}}>
-              <button className="ma-mat-return" disabled={!!b.fotoId&&!uebergabeDetails[b.id]?.fotoGeprueft} onClick={async()=>{
+              <button className="ma-mat-return" disabled={nurLesen||(!!b.fotoId&&!uebergabeDetails[b.id]?.fotoGeprueft)} onClick={async()=>{
+                if(nurLesen)return;
                 const d=uebergabeDetails[b.id]||{};
                 if(!await frage({titel:tt("Material geprüft und ALLES erhalten?"),gefahr:false,okLabel:tt("Ja, alles erhalten")}))return;
                 try{let fotoId=null;if(d.foto){fotoId="matan-"+Date.now();await saveFile(fotoId,d.foto);}
                   await mat.uebergabeBestaetigen(b.id,maName,{zustand:d.zustand||"einsatzbereit",notiz:d.notiz,maengel:d.maengel,fotoId,fotoName:d.foto?d.foto.name:null,annahme:"voll"});
                   toast&&toast(tt("Empfang bestätigt — alles angenommen ✓"));}catch(err){toast&&toast(err.message,"err");}}}>✓ {tt("Alles annehmen")}</button>
               {!uebergabeDetails[b.id]?.teil
-                ?<button className="btn-ghost sm" onClick={()=>setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),teil:true}}))}>◐ {tt("Nur teilweise …")}</button>
-                :<button className="btn-ghost sm" onClick={async()=>{
+                ?<button className="btn-ghost sm" disabled={nurLesen} onClick={()=>setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),teil:true}}))}>◐ {tt("Nur teilweise …")}</button>
+                :<button className="btn-ghost sm" disabled={nurLesen} onClick={async()=>{
+                  if(nurLesen)return;
                   const d=uebergabeDetails[b.id]||{};
                   try{let fotoId=null;if(d.foto){fotoId="matan-"+Date.now();await saveFile(fotoId,d.foto);}
                     await mat.uebergabeBestaetigen(b.id,maName,{zustand:d.zustand||"einsatzbereit",notiz:d.notiz,maengel:d.maengel,fotoId,fotoName:d.foto?d.foto.name:null,annahme:"teilweise",mengeErhalten:d.mengeErhalten});
                     toast&&toast(tt("Teilannahme dokumentiert — der Rest geht zurück ✓"));}catch(err){toast&&toast(err.message,"err");}}}>◐ {tt("Teilannahme bestätigen")}</button>}
-              <button className="btn-ghost sm"
-                title={clean(uebergabeDetails[b.id]?.notiz)?undefined:tt("Grund oben in „Zustand / Besonderheiten“ — Pflicht.")}
+              <button className="btn-ghost sm" disabled={nurLesen}
+                title={nurLesen?tt("Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert."):clean(uebergabeDetails[b.id]?.notiz)?undefined:tt("Grund oben in „Zustand / Besonderheiten“ — Pflicht.")}
                 onClick={async()=>{
+                if(nurLesen)return;
                 const d=uebergabeDetails[b.id]||{};
                 // n°291 : le motif est Pflicht (repository l. 338) — on le dit
                 // AVANT la fenêtre, pas après. Sans ce garde, l'homme traversait
@@ -242,7 +251,9 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                         <QrCode value={matDeepLink(a.id)} size={92} label={matArtikelCode(a)} badge={matKategorieIcon(a.kategorie)} />
                         <span><b>{tt("Material-QR-Code")}</b><small>{tt("Antippen zum Öffnen oder Zurückbringen")}</small></span>
                       </button>}
-                      {a && <button className="ma-mat-return no-print" disabled={pending >= m.menge} onClick={() => setAktiv(a)}>↩ {pending >= m.menge ? tt("Rückgabe wird geprüft") : tt("Ins Lager zurückbringen")}</button>}
+                      {a && <button className="ma-mat-return no-print" disabled={nurLesen || pending >= m.menge}
+                        title={nurLesen ? tt("Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.") : undefined}
+                        onClick={() => { if (nurLesen) return; setAktiv(a); }}>↩ {pending >= m.menge ? tt("Rückgabe wird geprüft") : tt("Ins Lager zurückbringen")}</button>}
                     </article>
                   );
                 })}
@@ -282,7 +293,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
 
       {aktiv && (
         <MaMaterialSheet artikel={aktiv} bewegungen={bewegungen} rueckgaben={rueckgaben} maName={maName} maId={maId} baustellen={baustellen}
-          mein={mein} mat={mat} toast={toast} einheitNr={aktivEinheit} vorgabe={geplanteAusgabe(aktiv,weeks,bewegungen)}
+          mein={mein} mat={mat} toast={toast} einheitNr={aktivEinheit} vorgabe={geplanteAusgabe(aktiv,weeks,bewegungen)} nurLesen={nurLesen}
           onPlanMengeAendern={(v,menge)=>updateWeek&&updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;})}
           onClose={() => {setAktiv(null);setAktivEinheit(null);}} />
       )}
@@ -298,7 +309,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
 
 // ---------- Feuille MA : mitnehmen / zurückbringen (empfänger = le MA) ----------
 function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, baustellen = [], mein = [], mat, toast, onClose,
-  einheitNr=null, vorgabe=null, onPlanMengeAendern }) {
+  einheitNr=null, vorgabe=null, onPlanMengeAendern, nurLesen = false }) {
   const [modus, setModus] = useState(null); // 'nehmen' | 'zurueck'
   const [baustelle, setBaustelle] = useState(vorgabe?.baustelle || baustellen[0] || "");
   const [menge, setMenge] = useState(einheitNr?"1":String(vorgabe?.menge||1));
@@ -331,6 +342,7 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
   const rueckUngueltig = !(mengeNum > 0) || mengeNum > rueckMax;
 
   const buchen = async (typ) => {
+    if (nurLesen) return toast && toast(tt("Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert."), "warn");
     setBusy(true);
     try {
       if (typ === "nehmen") {
@@ -378,7 +390,15 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
               {einheitRaus && !meineDavon.length && ` — ${tt("sie ist bei jemand anderem")}`}
             </div>
           )}
-          {!modus && (
+          {/* n°303 : la feuille reste OUVRABLE — c'est là que se lit le stand,
+              le QR et ce qu'il détient. Seules ses deux portes d'écriture
+              s'abstiennent sous des yeux étrangers. */}
+          {!modus && nurLesen && (
+            <div className="hint" style={{ marginTop: 12 }}>
+              {tt("Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.")}
+            </div>
+          )}
+          {!modus && !nurLesen && (
             <div className="kf-lt-akt" style={{ marginTop: 12 }}>
               {kannNehmen&&<button className="btn-prim" onClick={() => { setModus("nehmen"); setBaustelle(vorgabe?.baustelle||baustellen[0] || ""); setMenge(einheitNr?"1":String(vorgabe?.menge||1)); }}>➡ {tt("Mitnehmen (auf die Baustelle)")}</button>}
               <button className="btn-ghost" disabled={!kannZurueck}
