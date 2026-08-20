@@ -1324,3 +1324,48 @@ est refusée. Une réponse périmée peut donc encore rétrograder la version lu
 mais l'écriture suivante part alors en **collision**, et la collision, elle,
 **parle** (`KOLLISION_MELDUNG` + `invalidateQueries`). Aucun silence de ce
 côté : c'est écrit ici pour que personne ne le redécouvre comme un défaut.
+
+---
+
+## ARÊTES RE-PARCOURUES ET NOUVELLES — RETEST `P1` l.129 (TEST 48 · cumuls) · 2026-08-20
+
+**Re-parcourues à l'écran** (elles portaient la preuve rendue STALE par le
+`n°282`, elles sont de nouveau `FRESH`) :
+
+    app:stammdaten.zuschlaege.regeln  (réglet « Zuschläge & Feiertage »)
+      → nachweis.js#saetzeAus        → nachweis.js#nachweisMonat
+      → nachweis.js#zuschlagStunden  → lib/lohn.js#zuschlaegeFuer
+      → lib/lohn.js#geldLinie        → lohnkosten.zuschlaege[nz|sz|fz]
+                                     → lohnkosten.stdUndZulagen → #gesamt
+                                     → ÉCRAN « Stundenzettel »
+
+    Stundenlöhne (Grundlohn €/h)     → nachweis.js#rateFor / logic.js#lohnEinsatz
+      → logic.js#berechneLohnMonat   → A.zuschlaege
+          ├→ ÉCRAN Lohn-Monat (module) et écran legacy (Brutto/Auszahlung)
+          ├→ logic.js#maVerlauf      → ÉCRAN Mitarbeiter-Verlauf + détail
+          ├→ logic.js#csvMonat       → FICHIER Josan_Lohn_<mois>.csv
+          └→ logic.js#datevZeilen    → FICHIER Josan_DATEV_Lohn_<mois>.csv
+      → lib/lohn.js#einsatzAnzeigeTotal → ÉCRAN, total d'une ligne d'Einsatz
+
+**Arête NEUVE, établie par la mesure — et c'est une arête MANQUANTE :**
+
+    app:stammdaten.zuschlaege.regeln[i]  ──✗──>  numéro de Lohnart DATEV
+
+Il n'y a **pas** d'arête. `logic.js#datevZeilen` n'a aucun lien avec l'identité
+de la règle : il compte (`laNext = 8100`) dans l'ordre où les Zuschläge
+apparaissent dans CET export. Conséquence mesurée : désactiver la règle
+`Nachtzuschlag` déplace `Sonntagszuschlag` de `8101` à `8100`. À comparer avec
+l'arête **saine** juste à côté :
+
+    KATEGORIE_LOHNART {up:1001, krank:1002, urlaub:1003, feiertag:1004}
+      → logic.js#datevZeilen  → FICHIER   (table de constantes, aucune dérive)
+
+**Nœuds atteints par une réponse à `Q3`** (à rejouer quand elle sera tranchée) :
+`logic.js#datevZeilen`, `logic.js#csvDatev`, l'export DATEV legacy qui « écrit
+les MÊMES numéros », et le réglet `Zuschläge & Feiertage` si un numéro y devient
+saisissable. **Aucun euro n'est sur ce chemin** — c'est pourquoi la ligne est
+`P1` (identité au fichier comptable) et non `P0`.
+
+**Ce que le tick N'A PAS invalidé** : aucune preuve n'est rendue STALE, aucune
+ligne de code n'a été touchée. Les deux perturbations de réglage (férié
+temporaire, case `AKTIV`) ont été rendues et relues après rechargement complet.

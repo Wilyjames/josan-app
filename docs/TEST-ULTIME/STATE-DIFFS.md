@@ -3109,3 +3109,41 @@ v55→v56, v56→v57, v58→v59) — le journal du `n°278` tient.
 **FENÊTRE NATURELLE, SANS PERTURBATION** : au même écran, une lecture du cycle
 est partie **131 ms** avant une saisie (GET `t=350660`, SET `t=350791`). La
 latence injectée n'a pas créé la course — elle l'a rendue observable.
+
+---
+
+## RETEST `P1` l.129 · TEST 48 — LA CLAUSE DES CUMULS · 2026-08-20 · `index-B2n9kXbV.js`
+
+**BEFORE / ACTION / AFTER sur une SEULE condition à la fois.** Sujet
+`T14-MA-B`, août 2026, deux Einsätze conservés (`P-TEST17-STORNO` Do 20.08
+07:00–15:00 · `P-TEST48-ZUSCHLAG` So 23.08 18:00–02:00, net 7:30 chacun).
+
+| état | ACTION (une seule) | Lohn-Monat — T14-MA-B | Summe du mois | Nachweis `Lohnkosten-Gesamt` | DATEV — Lohnarten |
+|---|---|---|---|---|---|
+| **A** (sol) | — | `2× OHNE SATZ · 15:00 · 0,00 € · – · 0,00 €` | **88,00 €** | *(non lu — sans taux)* | `1000;0.00` pour ce MA |
+| **B** | `Grundlohn` de T14-MA-B : *(vide)* → **18** | `ABW. BEZ. 288,00 € · 270,00 € · **63,29 €** · **621,29 €**` ; ligne `So 23.08 · **198,29 €**` (`NZ 12,66 · SZ 50,63`) | **709,29 €** | **621,29 €** | `1000;270.00` · `1003;288.00` · `8100;Nacht;2.81;12.66` · `8101;Sonntag;5.63;50.63` → **621.29** |
+| **C** | liste 🎌 : `2026-08-23` **ajouté** (`FEIERTAGE 9 → 10`) | `270,00 € · **189,85 €** · **747,85 €**` ; ligne `So 23.08 · **324,85 €**` (`NZ 12,66 · SZ 50,63 · **FZ 126,56**`) | **835,85 €** | **747,85 €** | + `8102;Feiertag;5.63;126.56` → **747.85** |
+| **D** | règle `Nachtzuschlag` : case `AKTIV` **décochée** | *(non relu à l'écran — la mesure porte sur le fichier)* | — | — | `8100;**Sonntag**;5.63;50.63` · `8101;**Feiertag**;5.63;126.56` — **les numéros ont glissé** |
+| **C′** | case `AKTIV` **recochée** | — | — | — | numéros revenus à `8100 Nacht · 8101 Sonntag · 8102 Feiertag` |
+| **B′** | `2026-08-23` **retiré** (`FEIERTAGE 10 → 9`) | — | — | — | — |
+| **A′** (sol rendu) | `Grundlohn` remis à **vide**, puis **rechargement complet** | `2× OHNE SATZ · 15:00 · 0,00 € · – · 0,00 €` | **88,00 €** | — | — |
+
+**EXPECTED_CHANGES.** ① le taux fait apparaître Grundlohn et majorations ;
+② le férié ajoute UNE ligne de majoration et rien d'autre ; ③ tout revient.
+
+**UNEXPECTED_CHANGES — UN SEUL, ET IL EST NOMMÉ.** État **D** : désactiver une
+règle de majoration a **renuméroté** les Lohnarten des autres (`Sonntag`
+`8101 → 8100`, `Feiertag` `8102 → 8101`) alors qu'aucun euro, aucune heure et
+aucun `Bezeichnung` ne changeait. Le numéro est attribué par ordre d'apparition
+dans l'export (`logic.js#datevZeilen`, `laNext = 8100`), pas par la nature du
+Zuschlag. Invariant **IDENTITY**. Corroboré par le ledger du 17.08, qui porte
+`8102 = « Überzeit (ÜZ) »` pour ce **même** Mitarbeiter et ce **même** mois.
+**Non corrigé — plan comptable = décision de Wilfrid** : `Q3` ouverte,
+sujet GELÉ, ligne `P1` à la file.
+
+**TÉMOINS IMMOBILES à travers les sept états** : `T4-MA-STORNO` reste
+`1 · 4:00 · 88,00 € · – · 88,00 €` (et `−6,98 €` d'Abzug, `81,02 €`) ;
+`T14-MA-C` reste `0 · 0:00 · 0,00 €` ; les 9 fériés d'origine reviennent dans
+le **même ordre** ; les 4 règles reviennent à `input.value`/`.checked`
+identiques (`Nacht ✔ 25 % 23:00→06:00` · `Sonntag ✔ 50 % So` · `Feiertag ✔
+125 %` · `Samstag ✗ 20 % Sa`).

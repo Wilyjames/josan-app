@@ -1244,3 +1244,44 @@ identique à l'octet au sol du boot.
 n'a pas été jouée à l'écran (il aurait fallu deux gestes dans une fenêtre de
 ~200 ms). Elle reste une conséquence prouvée par le chemin, et le banc `n283`
 la tient aux deux bouts. Ligne `P1` à la file pour la propagation distante.
+
+---
+
+## MONEY + SINGLE_SOURCE + TIME + IDENTITY — RETEST `P1` l.129 (TEST 48 · cumuls) · 2026-08-20
+
+**MONEY — le même euro à six portes, deux fois de suite.** Cumul NZ+SZ :
+`621,29 €` au Stundenzettel remis au Mitarbeiter, au Lohn-Monat module, à
+l'écran legacy (`Brutto` ET `Auszahlung`), au `Mitarbeiter-Verlauf`, au CSV
+mensuel (`621.29`) et à la somme des Lohnarten DATEV
+(`270.00 + 288.00 + 12.66 + 50.63`). Cumul NZ+SZ+FZ : `747,85 €` aux mêmes
+portes (`+ 126.56`). Aucun euro perdu, inventé ni compté deux fois ; sol rendu
+à `88,00 €`. Le témoin `T4-MA-STORNO` n'a pas bougé d'un centime
+(`88,00 € · −6,98 € · 81,02 €`) à travers les sept états.
+
+**SINGLE_SOURCE — la doctrine d'arrondi du `n°230` tient à TROIS lignes.** Un
+seul fait « majorations du mois », une seule autorité (`lib/lohn.js#geldLinie`
+sur la LIGNE de Lohnart), et le total n'est **que** la somme de ses lignes déjà
+arrondies : `12,66 + 50,63 = 63,29` (et non 63,28), `12,66 + 50,63 + 126,56 =
+189,85` (et non 189,84, qu'affichait le build d'avant `n°230`). Le retrait de
+la clé `uez` par le `n°282` **n'a pas rouvert le centime** — c'était le risque
+exact que la ligne de file nommait.
+
+**TIME — un jour férié travaillé ne compte pas deux fois.** Le 23.08 déclaré
+férié, l'homme a travaillé : il reçoit la **majoration** `FZ 125 %` et le
+damier ne porte **aucune** ligne de catégorie `Feiertag`, `Grundlohn` restant à
+31 h. Wortlaut 152 (« le férié ne se paie qu'au travail réellement fait »)
+tenu dans les deux sens. Les 7,5 h nettes se répartissent `2,8125 h` de nuit et
+`5,625 h` de dimanche — les deux majorations portent sur la MÊME heure et
+s'**ajoutent** (c'est la règle, l'écran l'annonce) ; l'heure, elle, n'est
+comptée qu'une fois au Grundlohn.
+
+**IDENTITY — TOUCHÉ, ET LE DÉFAUT EST NOMMÉ SANS ÊTRE CORRIGÉ.** Le même fait
+métier (« majoration de dimanche ») ne garde pas la même identité d'un export à
+l'autre : `Sonntagszuschlag` porte la Lohnart `8101` quand la règle de nuit est
+active et `8100` quand elle ne l'est pas — même mois, même Mitarbeiter, mêmes
+euros. `8102` désignait « Überzeit (ÜZ) » au ledger du 17.08 et désigne
+`Feiertagszuschlag` aujourd'hui. Les constantes `1000`, `1001..1004` et `2000`
+ne sont pas concernées. **Quel numéro porte quel Zuschlag est un plan
+comptable — décision de Wilfrid** : `Q3` ouverte dans `FRAGEN-WILFRID.md`,
+sujet **GELÉ**, ligne `P1` à la file. L'invariant est donc **NOMMÉ NON RÉSOLU**,
+jamais déguisé en vert.

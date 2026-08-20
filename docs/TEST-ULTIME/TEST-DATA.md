@@ -198,3 +198,29 @@ Ce que ces objets laissent DERRIÈRE eux, et qui n'est pas effaçable : les
 entrées de `state:rechnungzuordnung` et du Verlauf écrites par `auditZuordnung`
 / `auditManuell` (le journal du `n°278` — un acte se raconte). C'est **voulu**,
 c'est de l'audit, et le werksreset en a la charge : jamais le worker.
+
+---
+
+## RETEST `P1` l.129 (TEST 48 · cumuls) · 2026-08-20 — **AUCUN OBJET `P-*` CRÉÉ**
+
+Ce tick n'a **rien créé** en production. Il a joué sur deux objets **conservés**
+de la campagne, déjà inscrits ici, et sur des **réglages** rendus dans le même
+tick.
+
+| objet | nature | état |
+|---|---|---|
+| `P-TEST48-ZUSCHLAG` | Baustelle + Schicht `T14-MA-B`, So 23.08.2026, 18:00–02:00, pause 0,5, net 7:30, `100 SI`, confirmée | **CONSERVÉ** — c'est LE gabarit du cumul (une nuit un dimanche) ; conservé depuis le TEST 48, réutilisé par le TEST 49 |
+| `P-TEST17-STORNO` | Baustelle + Schicht `T14-MA-B`, Do 20.08.2026, 07:00–15:00, net 7:30, `100 SI` | **CONSERVÉ** — témoin sans majoration, il prouve que seule la Schicht du dimanche en porte |
+
+**Réglages touchés puis RENDUS — relus après rechargement complet :**
+
+| réglage | valeur au boot | pendant la mesure | après restitution |
+|---|---|---|---|
+| `Stundenlöhne` ▸ `T14-MA-B` ▸ Grundlohn €/h | *(vide → « OHNE SATZ »)* | `18` | *(vide)* — lu à `input.value` |
+| liste 🎌 `Feiertage` | **9** dates | **10** (`2026-08-23` ajouté) | **9**, mêmes dates, même ordre |
+| règle `Nachtzuschlag` ▸ case `AKTIV` | cochée | décochée | **cochée** — lu à `.checked` |
+
+Rien d'autre n'a été touché : les Zusätze par fonction restent vides, le contrat
+de `T14-MA-B` reste `— kein Vertrag —`, les taux `25 / 50 / 125 / 20 %` et la
+règle `Samstagszuschlag` (inactive) sont inchangés. Sol du mois rendu à
+**88,00 €**, témoins `T4-MA-STORNO` et `T14-MA-C` immobiles.

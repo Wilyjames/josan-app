@@ -715,3 +715,47 @@ se croisent en un seul point, la garde du double comptage
 `lib/geld.js#registerNummern` — maison unique depuis le `n°280`, ré-employée
 telle quelle par le `n°281`. Vérifié encore ici : `2167` (numéro vivant) est
 **affiché** et ne donne **aucun euro** (`ERLÖS` reste 155,55 € puis 222,20 €).
+
+---
+
+## FAIT — « LES MAJORATIONS DU MOIS D'UN MITARBEITER » · re-tracé le 2026-08-20 (RETEST `P1` l.129)
+
+**Autorité — deux étages, et un seul arrondi.**
+
+    heures  →  modules/lohn/nachweis.js#zuschlagStunden(sd, eff, d)
+               (fenêtres réglées : nacht 23:00–06:00 · tag/So · feiertag)
+    taux    →  modules/lohn/nachweis.js#saetzeAus(sd)   ← réglet « Zuschläge & Feiertage »
+    euros   →  lib/lohn.js#zuschlaegeFuer(...)          ← NON ARRONDI, par Einsatz
+    ligne   →  lib/lohn.js#geldLinie(...)               ← L'ARRONDI, UNE SEULE FOIS
+    total   →  somme des lignes DÉJÀ arrondies          (doctrine n°230)
+
+**Écrivain** : aucun — le fait est **calculé**, jamais stocké. Ses entrées sont
+le plan (`plan:week:*`), les réglages (`app:stammdaten.zuschlaege`) et le taux
+horaire (`Stundenlöhne`). C'est ce qui rend le `SINGLE_SOURCE` tenable : il n'y
+a rien à désynchroniser, seulement une fonction à ne pas recopier.
+
+**Consommateurs mesurés à l'écran ce tick — six, et ils disent le même euro :**
+
+| consommateur | chemin | mesuré |
+|---|---|---|
+| Stundenzettel (le document du Mitarbeiter) | `nachweis.js#nachweisMonat` → `lohnkosten.zuschlaege` → `stdUndZulagen` → `gesamt` | `621,29 €` puis `747,85 €` |
+| Lohn-Monat module | `logic.js#berechneLohnMonat` → `A.zuschlaege` | idem |
+| écran legacy `Lohn (automatisch)` | même agrégat, colonnes `Brutto`/`Auszahlung` | idem |
+| Mitarbeiter-Verlauf (période **monat**) | `logic.js#maVerlauf` | idem |
+| CSV mensuel | `logic.js#csvMonat` | `621.29` |
+| DATEV | `logic.js#datevZeilen` → une ligne par Lohnart | somme `621.29` puis `747.85` |
+
+**PAS DE DOUBLE AUTORITÉ SUR L'EURO.** Les deux camps du `n°230` —
+`nachweisMonat` (arrondi par ligne) et `berechneLohnMonat` (arrondi du total) —
+lisent aujourd'hui la MÊME fonction et appliquent la MÊME règle. Re-vérifié à
+**trois** lignes de majoration : `189,85 €` des deux côtés, et non `189,84 €`.
+
+**MAIS UNE DOUBLE AUTORITÉ SUR L'IDENTITÉ, ET ELLE EST NOMMÉE.** Le **numéro**
+de Lohnart qui accompagne cet euro chez le Steuerberater n'a pas de source :
+`logic.js#datevZeilen` le **fabrique** à chaque export (`laNext = 8100`, puis
+premier arrivé premier servi), alors que la règle qui produit la majoration
+porte déjà une identité dans `app:stammdaten.zuschlaege.regeln` (son nom, son
+rang). Le fait « quelle Lohnart est-ce » a donc **un consommateur et aucun
+écrivain** — l'inverse exact d'une lignée saine. Les catégories, elles, ont
+leur table de constantes (`KATEGORIE_LOHNART`). **Non tranché ici** : le plan
+comptable appartient au Steuerberater — `Q3` dans `FRAGEN-WILFRID.md`, GELÉE.
