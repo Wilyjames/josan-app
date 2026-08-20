@@ -1796,3 +1796,39 @@ bandeau « ✓ Alles zurückgegeben » — l'image exacte que le `n°157` (l'en-
 registre qui n'inscrit que les dettes n'est pas un historique, c'est une
 accusation* ». Le solde est juste ; le récit ne l'est pas. **IDENTITY reste donc
 OUVERT sur `meinVerlauf`** → `RETEST-QUEUE` `P2` l.150.
+
+---
+
+## 20.08 · RETEST `P2` l.149 — MATERIAL, IDENTITY et SINGLE_SOURCE re-prouvés **par une bascule**, pas par une photo
+
+Différentiel `P-RT149-20260820-001` (un second porteur entre, puis sa reprise au
+comptoir le décharge), joué sur `index-BOzQvyj0.js`, trois temps mesurés.
+
+**MATERIAL — fermé aux trois temps.**
+`10 = 4 im Lager + 6 draußen` → `10 = 3 + 7` → `10 = 4 + 6`. Le total ne bouge
+jamais ; ce qui bouge, c'est la répartition. Et la somme des lignes de l'aperçu
+par porteur **égale la MENGE DRAUSSEN à chaque temps** : `2+4 = 6`, puis
+`1+2+4 = 7`, puis `2+4 = 6`.
+
+**IDENTITY — fermé, et éprouvé par le voisin.**
+L'arrivée d'un second porteur sur la MÊME position **n'a rien retiré au
+premier** : Alex Nguefack porte **6** avant, **6** pendant, **6** après, et il
+porte 6 **des deux côtés** (puce du magasin ET sa propre carte). C'est la
+contre-épreuve du défaut d'origine — le `n°295` était né d'un écart 5 / 6 / 1
+entre trois écrans sur le même homme.
+
+**SINGLE_SOURCE — quatre lecteurs, une autorité, aucun écart.**
+`traegerAnteile` est lue par l'aperçu (`echtzeitUebersicht`), par la puce du
+magasin (`positionsTraeger`), par la carte MA (`meinMaterial`, qui **délègue**
+depuis le `n°295`) **et par la sentinelle des cloches** (`MaterialWaechter.jsx`
+l.49). Aux trois temps les quatre disent le même nombre — y compris la cloche,
+qui a réclamé **1 Stück** à T14-MA-B (sa part) et non les 7 de la position.
+
+**TIME — hors sujet ici, sauf pour l'horloge `seit`**, qui s'est révélée
+**par porteur** et non par position : 15:35 pour le nouvel arrivant pendant que
+l'ancien gardait 08:24 sur la même position (article × Baustelle).
+
+**CE QUI RESTE OUVERT** : rien de neuf. `IDENTITY` sur `meinVerlauf` reste
+ouvert (`P2` l.150) — et ce tick **confirme sa frontière** : la décharge s'est
+bien inscrite dans le registre de T14-MA-B **parce que la pièce portait un
+numéro d'unité**. Sans numéro, elle resterait muette.

@@ -704,3 +704,44 @@ geste écran : `Material-QR ▸ ↩ Zurücknehmen` (le LAGER saisit, pas le port
 reprises = deux pièces rendues), et ce n'est pas le sujet ici ; ce qui est prouvé,
 c'est qu'une reprise unique produit **un** effet unique sur **un** porteur
 (banc `n295` ⑯) et jamais un solde négatif (banc ⑧).
+
+---
+
+## 20.08 · RETEST `P2` l.149 — le chemin de la CLOCHE, mesuré dans les deux sens
+
+Ce que le `n°295` a changé n'atteint pas seulement des écrans : il atteint un
+**émetteur**. `MaterialWaechter` est une sentinelle invisible montée dans le
+shell Dispo — elle décide qui reçoit quoi. Jusqu'ici son chemin n'avait été
+prouvé qu'à l'entrée. Ce tick le prouve **à l'entrée ET à la sortie**.
+
+**ENTRÉE** — geste : `Material-QR ▸ Artikel ▸ unité 3 ▸ ➡ Ausgabe verbindlich
+buchen` (Geschäftsführung, 15:35)
+→ commande `MaterialAktionSheet.jsx#buchen` → `material/repository.js#bewegungBuchen`
+  (écrit `empfaengerId`) → **`MaterialWaechter` re-calcule** :
+  `offeneRueckgaben` → `traegerVon` = **`traegerAnteile`** (l.49) →
+  `porteurs` → `uebernommenSoll` / `traegerMitBestand` →
+  `notificationsRepository.sendeAlle`
+→ **écran du porteur** : cloche `ZU ERLEDIGEN` **9 → 10**, avis « **Material
+  übernommen** — *P-TEST40-Kegel · **1 Stück** · T12-C — bitte Rückgabe im Blick
+  behalten.* » — **sa part, pas le total (7)**.
+
+**SORTIE** — geste : `↩ Zurücknehmen (zurück ins Lager)` **au comptoir**, bookée
+par la Geschäftsführung et **non par le porteur** (15:39)
+→ `bewegungBuchen` (Rückgabe) → **`MaterialWaechter` re-calcule** :
+  `traegerAnteile` ne nomme plus T14-MA-B → il quitte `traegerMitBestand` →
+  `hinfaelligeUebernommenIds` → `notificationsRepository.zurueckziehenAlle`
+→ **écran du porteur** : cloche **10 → 9**, l'avis **a disparu**, et un `INFOS`
+  neuf le remplace : « **Material-Rückgabe akzeptiert** … *P-RT149-20260820-001* ».
+
+**CE QUE ÇA FERME** : la famille (iii) — *le déclencheur manquant* — sur cette
+branche précise. La sortie ne dépend pas d'un geste du porteur : **c'est le fait
+qui cesse**, et la sentinelle, qui repasse devant son propre fait, le constate.
+C'est la règle du `n°266`, ici vérifiée sur l'autorité **neuve** du `n°295`.
+
+**CE QUI N'EST PAS MESURÉ, ET POURQUOI** : le message
+`material_rueckgabe_faellig` lui-même ne peut pas naître aujourd'hui —
+`rueckgabeFaelligNotifikationen` s'ouvre sur `if (!o.ueberfaellig) continue`
+(`ereignisse.js` l.561) et **`ÜBERFÄLLIG = 0`** (l'Einsatz de T12-C est daté
+17.02.2027). Le `n°295` n'a pas touché ce garde. Sortie de réserve : une
+position dehors sur une Baustelle dont l'Einsatz au plan est **passé**
+(même condition que `RETEST-QUEUE` `P3` l.148).

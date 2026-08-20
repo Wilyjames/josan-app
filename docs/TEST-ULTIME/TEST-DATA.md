@@ -439,3 +439,24 @@ même donnée**. Les objets `P-*` cités sont ceux du terrain existant.
 
 Objets `P-*` créés par le banc : aucun en production (tout se joue en mémoire,
 `setDemo(true)`, préfixe `P-n295`).
+
+---
+
+## RETEST `P2` l.149 — corrélation `P-RT149-20260820-001` · 20.08.2026
+
+Deux mouvements **écrits en production**, de **somme nulle** : le terrain se
+termine exactement comme il a commencé.
+
+| objet | id / clé | ce que c'est | état à la fin du tick |
+|---|---|---|---|
+| `P-TEST40-Kegel` | `8437e1c3-1789-4b3f-974c-2f37c4dafd86` · code `M-DAFD86` | l'article du semis | **4 im Lager · 6 draußen · gesamt 10** — identique à l'entrée |
+| unité **3** de cet article | `M-DAFD86-003` · lien profond `/?mat=8437e1c3-1789-4b3f-974c-2f37c4dafd86&unit=3` | l'objet numéroté du `n°293` | **im Lager** (rentrée à 15:39) |
+| mouvement 1 — Ausgabe | note `P-RT149-20260820-001 Retest l149 Einheit 3 an zweiten Traeger` | unité 3 → **T14-MA-B**, T12-C, `direkt`, `einsatzbereit`, motif `n°291` rempli | 20.08.2026 **15:35** |
+| mouvement 2 — Rückgabe **au comptoir** | note `P-RT149-20260820-001 Rueckgabe am Tresen der Einheit 3 - Retest l149` | rentrée par la **Geschäftsführung**, pas par le porteur | 20.08.2026 **15:39** |
+| `T14-MA-B` | le second porteur du semis | KPI `0 · 0 · 0 · 0`, `NOCH BEI MIR (0)`, cloche `ZU ERLEDIGEN 9` | **ne porte plus rien** |
+| `Alex Nguefack` | `alex-nguefack` — témoin latéral, **jamais touché** | `NOCH BEI MIR (1) · 6 · T12-C · seit 08:24` | inchangé aux trois temps |
+| deux Übergaben Depot | `P-n290-20260820-001` | 2 sur T12-C + 2 sur T12-B, non confirmées | inchangées — ce sont les lignes `UNTERWEGS` de l'aperçu |
+
+**RIEN À NETTOYER** : aucun objet n'a été créé, seulement deux écritures au
+journal des mouvements, qui s'annulent. Supprimer une écriture de journal serait
+une destruction, pas un nettoyage.

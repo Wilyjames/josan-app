@@ -3859,3 +3859,83 @@ part d'Alex passe de 5 à 6 ; les deux écrans citent le même nombre.
 l'horloge `seit` (08:24) sont inchangés.
 **NON MESURÉ** : la carte MA de T4-MA-STORNO et le balayage console/réseau — le
 serveur navigateur s'est figé juste après (drapeau `BROWSER-WEDGED`).
+
+---
+
+## RETEST `P2` l.149 — `P-RT149-20260820-001` · un second porteur, puis sa reprise au comptoir · 20.08.2026 15:35-15:44
+
+Différentiel **A → B → A′**, `index-BOzQvyj0.js`, profil Geschäftsführung.
+Objet : lever les quatre `STALE` du `n°295` (`n°264`, `n°265`, `n°290`, `n°293`)
+par une VRAIE bascule, pas par une lecture statique.
+
+**BEFORE (A)** — `P-TEST40-Kegel` (`M-DAFD86`, gesamt **10**)
+  · article : **4 im Lager · 6 draußen**
+  · `ECHTZEIT-ÜBERSICHT — MATERIAL` **(31)** ; T12-C = `2 Alex UNTERWEGS` +
+    `4 Alex ZUGEWIESEN` = **6** ; plus `2 Alex T12-B UNTERWEGS` (Übergaben Depot
+    `P-n290-20260820-001`, non confirmées) ; `4 Lager — Rückgabe ZURÜCK IM LAGER`
+  · `RÜCKGABEN OFFEN (1)` = « 6 draußen · seit 20.08.2026 · noch bei
+    **Alex Nguefack · 6** » — **un seul porteur nommé**
+  · KPI : `1 ARTIKEL DRAUSSEN · 1 BAUSTELLEN MIT MATERIAL · 6 MENGE DRAUSSEN ·
+    0 ÜBERFÄLLIG`
+  · carte MA **T14-MA-B** : KPI `0 · 0 · 0 · 0`, `NOCH BEI MIR (0)`
+    « ✓ Alles zurückgegeben », `MEIN VERLAUF (4)`, **pas de badge d'onglet**
+  · cloche **T14-MA-B** : `ZU ERLEDIGEN` **9**, **aucun avis matériel**
+  · carte MA **Alex Nguefack** : KPI `1 · 6 · 1 · 0`, « **6** · 🚧 T12-C ·
+    🕒 seit 20.08.2026, **08:24** »
+  · feuille de l'unité 3 : « 🚫 *Diese QR-Einheit ist bereits im Lager* »
+
+**ACTION 1** — Ausgabe de l'**unité 3** (`M-DAFD86-003`) à **T14-MA-B** sur
+**T12-C**, Übergabeart `direkt`, Zustand `einsatzbereit`, `MENGE` **1 readOnly**,
+motif obligatoire du `n°291` rempli (il n'est pas l'eingeplanter de T12-C — le
+formulaire a **refusé de se laisser booker** tant que le champ était vide :
+bouton `disabled` mesuré), note `P-RT149-20260820-001 …`. **15:35**
+
+**AFTER (B)**
+  · article : **3 im Lager · 7 draußen** — gesamt **10** inchangé
+  · `ECHTZEIT-ÜBERSICHT` **(32)** ; T12-C = `1 · **T14-MA-B** · ZUGEWIESEN` +
+    `2 Alex UNTERWEGS` + `4 Alex ZUGEWIESEN` = **7 = MENGE DRAUSSEN**
+  · `RÜCKGABEN OFFEN (1)` = « **7 draußen** · noch bei **T14-MA-B · 1** ·
+    noch bei **Alex Nguefack · 6** » + « 📵 T14-MA-B — KEINE KONTAKTDATEN
+    HINTERLEGT » (le contact par porteur du `n°294`, branche « sans contact »)
+  · carte MA **T14-MA-B** : KPI `1 · 1 · 1 · 0`, `NOCH BEI MIR (1)` =
+    « **1** · 🚧 T12-C · **🕒 seit 20.08.2026, 15:35** », `MEIN VERLAUF (5)`,
+    badge d'onglet **`Material 1`**
+  · cloche **T14-MA-B** : `ZU ERLEDIGEN` **10**, en tête « **Material
+    übernommen** — *P-TEST40-Kegel · **1 Stück** · T12-C* »
+  · carte MA **Alex** : KPI `1 · **6** · 1 · 0`, « **6** · 🕒 seit **08:24** »
+  · feuille de l'unité 3 : « 🚫 *Diese QR-Einheit ist bereits ausgegeben* »
+
+**ACTION 2** — **reprise AU COMPTOIR** : `↩ Zurücknehmen (zurück ins Lager)`
+depuis la feuille du magasin, T12-C, `MENGE` **1**, `einsatzbereit`, note
+`P-RT149-20260820-001 Rueckgabe am Tresen …`. **Bookée par la Geschäftsführung,
+pas par T14-MA-B** — c'est exactement le cas du `n°295`. **15:39**
+
+**AFTER (A′)** — **identique à A, valeur par valeur**
+  · article : **4 im Lager · 6 draußen** · `ECHTZEIT` **(31)** · KPI
+    `1 · 1 · 6 · 0` · `RÜCKGABEN OFFEN (1)` = « 6 draußen · noch bei
+    **Alex Nguefack · 6** », **la ligne T14-MA-B a disparu**
+  · carte MA **T14-MA-B** : KPI `0 · 0 · 0 · 0`, `NOCH BEI MIR (0)`
+    « ✓ Alles zurückgegeben », badge d'onglet **effacé**
+  · cloche **T14-MA-B** : `ZU ERLEDIGEN` **9** — l'avis « Material übernommen »
+    **retiré par la sentinelle**
+
+**EXPECTED_CHANGES** : un second porteur entre puis sort ; l'aperçu gagne puis
+perd exactement UNE ligne ; la puce du magasin nomme deux hommes puis un ;
+la cloche du nouveau porteur s'allume avec **sa** quantité puis s'éteint ;
+son horloge `seit` naît à 15:35 ; le stock bascule 4/6 → 3/7 → 4/6.
+
+**UNEXPECTED_CHANGES** : **aucun.** En particulier **Alex n'a rien perdu**
+(6 avant, 6 pendant, 6 après, sur les DEUX écrans) et **son horloge est restée
+08:24** alors que la position collective passait de 6 à 7 — l'horloge est bien
+par porteur, pas par position.
+
+**EFFET SECONDAIRE LÉGITIME, MESURÉ** : la reprise au comptoir a **notifié le
+porteur** — `INFOS` « **Material-Rückgabe akzeptiert** — *die Rückgabe wurde
+freigegeben und der Bestand aktualisiert (… P-RT149-20260820-001 …)* ».
+
+**SANTÉ** : console `warning` **0 erreur / 0 avertissement** · **273 requêtes
+`/rest/v1/`, toutes `[200]`**, aucune sans statut.
+
+**DONNÉES LAISSÉES EN PRODUCTION** : les deux mouvements `P-RT149-20260820-001`
+(Ausgabe + Rückgabe), **de somme nulle**. Rien n'est détruit, rien ne doit
+l'être : le journal du matériel est un registre, pas un brouillon.

@@ -1113,3 +1113,32 @@ lien ni numéro : elle n'entre jamais dans le registre de celui qu'elle décharg
 « mitgenommen · 1 · 13:09 » et rien à 13:13. **FAIT en jeu** : « ce qu'une
 personne a pris et rendu » — même matière que la part, autre producteur.
 → `RETEST-QUEUE` `P2` l.150.
+
+---
+
+## 20.08 · RETEST `P2` l.149 — deux faits confirmés à l'écran, dont un qui n'avait jamais été éprouvé
+
+**FAIT ① — « quelle part de cette position CET homme porte ».**
+Autorité : `material/logic.js#traegerAnteile`. Écrivains : les mouvements
+(`repository.js#bewegungBuchen`, qui pose `empfaengerId`). Déclencheur : chaque
+lecture, plus la sentinelle au montage du shell Dispo. Consommateurs mesurés
+**aux trois temps d'un différentiel réel** (un porteur → deux → un) :
+`#echtzeitUebersicht` (aperçu), `#positionsTraeger` (puce du magasin),
+`#meinMaterial` (carte MA, qui **délègue** depuis le `n°295`) et
+`MaterialWaechter.jsx` l.49 (**la cloche**). **Quatre consommateurs, aucun
+écart** : `1 + 2 + 4 = 7` puis `2 + 4 = 6`, et la cloche a réclamé **1**, pas 7.
+Le doublon d'autorité que le `n°294` avait révélé (`meinMaterial` replafonnait
+pour son compte) **n'existe plus** : il n'y a qu'un producteur.
+
+**FAIT ② — « depuis quand cette position est-elle chez cet homme ».**
+Autorité : `#seitFuerMenge`. **Ce tick l'a éprouvé pour la première fois avec
+DEUX porteurs sur la même position** (article × Baustelle) : T14-MA-B a reçu
+`🕒 seit 20.08.2026, **15:35**` pendant qu'Alex Nguefack gardait
+`🕒 seit 20.08.2026, **08:24**` — sur `P-TEST40-Kegel × T12-C`, la même position,
+dont le total venait de passer de 6 à 7. **La granularité du fait est donc bien
+article × Baustelle × MA**, et l'Ausgabe d'un tiers **ne re-date pas** la
+position d'un autre. Ce que le `n°290` avait établi par un transfert, celui-ci
+l'établit par un second porteur — deux chemins, même conclusion.
+
+**AUCUNE AUTORITÉ NOUVELLE, AUCUNE RÈGLE NOUVELLE.** Ce tick n'a pas touché une
+ligne de code : il mesure ce que le `n°295` avait écrit.

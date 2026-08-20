@@ -1923,3 +1923,27 @@ donc plus qu'un producteur.
 n°264 (aperçu par porteur), n°265 (cloche « Rückgabe fällig »), n°290 (l'horloge
 `seit`, qui lit `meinMaterial`), n°293 (unités numérotées), n°294 (« noch bei »
 + contact), et la ligne `P1` l.147 elle-même.
+
+**➜ CHEMIN PARCOURU ET REFERMÉ LE 20.08 (RETEST `P2` l.149).** Les cinq preuves
+sont revalidées à l'écran : `n°294` et la l.147 lors du tick du `n°295`, puis
+`n°264`, `n°265`, `n°290` et `n°293` par le différentiel `P-RT149-20260820-001`
+(un second porteur entre puis sort). **Aucune arête nouvelle n'a été créée** —
+ce tick n'a pas touché de code. **Une arête a en revanche été CONFIRMÉE par la
+mesure, et elle n'était établie que par lecture du code** :
+
+  `traegerAnteile` → `MaterialWaechter.jsx` l.49 (`traegerVon`) →
+  `rueckgabeFaelligNotifikationen` / `uebernommenSoll` + `traegerMitBestand` →
+  `notificationsRepository.sendeAlle` / `zurueckziehenAlle` →
+  **cloche du Mitarbeiter**
+
+L'autorité de la répartition commande donc **un émetteur**, pas seulement des
+écrans : elle décide **à qui** un message part et **quelle quantité** il
+réclame, et elle décide aussi **quand il se retire**. Mesuré dans les deux sens
+(9 → 10 → 9 sur T14-MA-B). Toute modification future de `traegerAnteile` rend
+donc `STALE` **aussi** les preuves de notifications de la famille matériel —
+c'est plus large que ce que la section ci-dessus laissait supposer.
+
+**RESTE OUVERT SUR CETTE ARÊTE** : le garde `if (!o.ueberfaellig)`
+(`ereignisse.js` l.561) n'a jamais été franchi à l'écran, faute de position
+échue. Il n'est pas sur le chemin du `n°295`, mais il est sur celui de la
+cloche `material_rueckgabe_faellig` → `RETEST-QUEUE` `P3` l.148 et réserve (t).

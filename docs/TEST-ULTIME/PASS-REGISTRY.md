@@ -501,10 +501,10 @@ mis en file.
 
 | unité | verdict conservé | fraîcheur | pourquoi ce chemin |
 |---|---|---|---|
-| n°264 — l'aperçu nomme chaque porteur avec sa part | `PASS-JOUE` | `STALE` | l'aperçu lit `traegerAnteile` (logic.js l. 878) ; deux de ses cas ont dû être réécrits (⑦) ou complétés (⑨ ⑩) |
-| n°265 — la cloche « Rückgabe fällig » relance le porteur | `PASS-JOUE` | `STALE` | `MaterialWaechter.jsx` l. 49 lit la même autorité |
-| n°290 — l'horloge `seit` date ce qui est encore là | `PASS-JOUE` | `STALE` | `seitFuerMenge` reçoit désormais une `menge` produite par l'autorité |
-| n°293 — une unité numérotée est un objet | `PASS-JOUE` | `STALE` | la branche `einheitNr` a été déplacée dans la boucle chronologique |
+| n°264 — l'aperçu nomme chaque porteur avec sa part | `PASS-JOUE` | ~~`STALE`~~ → **`FRESH`** (RETEST `P2` l.149, 20.08 15:35-15:44) | l'aperçu lit `traegerAnteile` (logic.js l. 878) ; deux de ses cas ont dû être réécrits (⑦) ou complétés (⑨ ⑩) |
+| n°265 — la cloche « Rückgabe fällig » relance le porteur | `PASS-JOUE` | ~~`STALE`~~ → **`FRESH` (portée restreinte, écrite)** | `MaterialWaechter.jsx` l. 49 lit la même autorité |
+| n°290 — l'horloge `seit` date ce qui est encore là | `PASS-JOUE` | ~~`STALE`~~ → **`FRESH`** (RETEST `P2` l.149) | `seitFuerMenge` reçoit désormais une `menge` produite par l'autorité |
+| n°293 — une unité numérotée est un objet | `PASS-JOUE` | ~~`STALE`~~ → **`FRESH`** (RETEST `P2` l.149) | la branche `einheitNr` a été déplacée dans la boucle chronologique |
 | n°294 — « noch bei » nomme qui porte | `PASS-JOUE` | **re-mesuré FRESH ce tick** | la puce et le contact ont été relus à l'écran sur `index-BOzQvyj0.js` : « 👤 noch bei Alex Nguefack · 6 » + « 💬 WhatsApp Alex Nguefack » (`wa.me/491635136353`) |
 
 **AUCUNE LIGNE `PASS-JOUE` NEUVE CE TICK.** La ligne `P1` l.147 reste `OPEN` :
@@ -548,3 +548,36 @@ tick** — un défaut, un commit.
 **LES QUATRE `STALE` DU `n°295` RESTENT `STALE`** (`n°264`, `n°265`, `n°290`,
 `n°293`) : cette fermeture prouve la ligne l.147, pas le jeu d'impact, qui est
 la ligne `P2` l.149 et devient le prochain curseur.
+
+---
+
+## RETEST `P2` l.149 — le jeu `STALE` du `n°295` levé à l'écran · **PASS-JOUÉ** · 20.08.2026
+
+| champ | valeur |
+|---|---|
+| unité | RETEST `P2` l.149 — les **quatre** preuves rendues `STALE` par le correctif `n°295` (`n°264`, `n°265`, `n°290`, `n°293`) |
+| type | **re-validation de preuve écran** — **aucun code touché, aucun déploiement, aucun banc re-lancé** |
+| verdict | **`PASS-JOUÉ`** (`n°265` : **portée restreinte, écrite ci-dessous**) |
+| fraîcheur | **FRESH** — jouée le 20.08 entre **15:35** (état B) et **15:44** (état A′) sur le build servi ce jour |
+| commit de preuve | le présent commit ; correctif d'origine `n°295` (`8359fcea` et son parent) |
+| build chargé | **`index-BOzQvyj0.js`** — relu au `script[src]` de la page avant le premier geste ; **inchangé de bout en bout** |
+| profils | **Geschäftsführung** ; cartes MA de **T14-MA-B** et **Alex Nguefack** atteintes par l'**accordéon `Mitarbeiter-Ansicht`** — jamais par un compte désactivé, jamais de `Abmelden` |
+| écrans pivots | `Material-QR ▸ 📦 Artikel` (fiche `M-DAFD86`, feuille d'unité `M-DAFD86-003`) · `Material-QR ▸ 📊 Übersicht` (KPI, `ECHTZEIT-ÜBERSICHT`, `RÜCKGABEN OFFEN`) · `Mitarbeiter-Ansicht ▸ T14-MA-B ▸ Material` + **sa cloche** · `Mitarbeiter-Ansicht ▸ Alex Nguefack ▸ Material` (témoin latéral) |
+| fonctions traversées | `material/logic.js#traegerAnteile` (autorité) · `#meinMaterial` (délègue) · `#positionsTraeger` · `#echtzeitUebersicht` · `#offeneRueckgaben` · `#seitFuerMenge` · `#meinVerlauf` (branche `meineEinheit`) · `#einheitFehler` · `#einheitDraussen` · `#artikelStand` · `material/repository.js#bewegungBuchen` · `MaterialWaechter.jsx` l.49 (`traegerVon`) · `notifications/ereignisse.js#uebernommenId` · `#hinfaelligeUebernommenIds` · `notifications/repository.js#zurueckziehenAlle` · `MaterialAktionSheet.jsx` · `MaterialMaBereich.jsx` · `MaterialVerfolgung.jsx` · `legacy/App.jsx#maMatOffen` (badge d'onglet) |
+| faits d'autorité | « quelle part de cette position CET homme porte » (`traegerAnteile`) → lue par l'aperçu, la puce du magasin, la carte MA, **et la sentinelle des cloches** ; « depuis quand » (`seitFuerMenge`) → lue **par porteur** |
+| corrélation | **`P-RT149-20260820-001`** — Ausgabe de l'unité **3** de `P-TEST40-Kegel` (`M-DAFD86-003`) à **T14-MA-B** sur **T12-C** le 20.08 à **15:35**, puis **reprise AU COMPTOIR** (feuille du magasin, bookée par la Geschäftsführung) à **15:39**. Motif obligatoire du `n°291` rempli à l'Ausgabe (T14-MA-B n'est pas l'eingeplanter de T12-C) |
+| différentiel | **complet et restauré** : A (4/6, aperçu 31, un porteur) → B (3/7, aperçu 32, **deux** porteurs) → A′ (4/6, aperçu 31, un porteur). Le SOLL des trois états a été calculé **avant** lecture, depuis les mouvements réels |
+| valeurs citées — `n°264` | `ECHTZEIT-ÜBERSICHT — MATERIAL` **(31) → (32) → (31)** ; en B sur T12-C : `1 · T14-MA-B · ZUGEWIESEN` + `2 · Alex Nguefack · UNTERWEGS` + `4 · Alex Nguefack · ZUGEWIESEN` = **7 = MENGE DRAUSSEN** ; en A′ : 2 + 4 = **6 = MENGE DRAUSSEN** ; `RÜCKGABEN OFFEN (1)` = « 7 draußen · noch bei **T14-MA-B · 1** · noch bei **Alex Nguefack · 6** » puis « 6 draußen · noch bei **Alex Nguefack · 6** » |
+| valeurs citées — `n°265` | cloche de T14-MA-B : `ZU ERLEDIGEN` **9 → 10 → 9** ; en B, « **Material übernommen** — *P-TEST40-Kegel · **1 Stück** · T12-C — bitte Rückgabe im Blick behalten.* » = **sa part, pas le total (7)** ; en A′ l'avis est **retiré par la sentinelle** et remplacé par l'`INFOS` « **Material-Rückgabe akzeptiert** … *P-RT149-20260820-001* » |
+| valeurs citées — `n°290` | carte T14-MA-B : « NOCH BEI MIR (1) · **1** · 🚧 T12-C · **🕒 seit 20.08.2026, 15:35** », KPI `1 · 1 · 1 · 0` — **pendant que** la carte d'Alex, MÊME article, MÊME Baustelle, garde « **6** · **🕒 seit 20.08.2026, 08:24** », KPI `1 · 6 · 1 · 0`. **Deux horloges, deux porteurs, une position** |
+| valeurs citées — `n°293` | garde de l'unité dans les deux sens : « 🚫 *Diese QR-Einheit ist bereits im Lager* » (avant) → « 🚫 *Diese QR-Einheit ist bereits ausgegeben* » (entre les deux gestes) ; `MENGE` **`1` et `readOnly`** ; carte MA revenue à **`NOCH BEI MIR (0)` · KPI `0 · 0 · 0 · 0`**, badge d'onglet `Material 1` **effacé** ; `MEIN VERLAUF` **(4) → (5) → (6)** avec « ↩ *zurückgebracht · T12-C · 1 · 20.08.2026, 15:39* » |
+| **portée restreinte, `n°265`** | le message **`material_rueckgabe_faellig` lui-même n'est pas rendu aujourd'hui** : `rueckgabeFaelligNotifikationen` s'ouvre sur `if (!o.ueberfaellig) continue` (`ereignisse.js` l.561) et le KPI dit **`ÜBERFÄLLIG 0`** — l'Einsatz de T12-C est daté **17.02.2027**. Ce qui est re-prouvé est **l'autorité d'adressage et de quantité** (`MaterialWaechter.jsx` l.49 → `traegerVon` → `traegerAnteile`), **le seul nœud que le `n°295` a changé**, mesuré **dans les deux sens** sur la famille qui lit ce même `traegerVon`. Sortie de réserve identique à `RETEST-QUEUE` `P3` l.148 et à la réserve (t) : une position dehors sur une Baustelle dont l'Einsatz au plan est **passé** |
+| invariants | **MATERIAL** fermé aux trois temps : `10 = 4 + 6` → `10 = 3 + 7` → `10 = 4 + 6` · **IDENTITY** : l'arrivée d'un second porteur **n'a rien retiré** à Alex (6 / 6 / 6, des deux côtés) · **SINGLE_SOURCE** : magasin, aperçu, carte MA et cloche citent la même répartition à chaque temps |
+| santé | console niveau `warning` : **0 erreur, 0 avertissement** · **273 requêtes `/rest/v1/`, toutes `[200]`**, aucune 4xx/5xx, **aucune sans statut** |
+| banc | **non re-lancé, et c'est dit** : aucun code n'a été touché ce tick. Dernier état durable : suite complète **8471/8471**, lint **0** |
+| ce qui reste | la ligne **`P2` l.150** (`meinVerlauf` muet pour les pièces **sans** numéro) — **confirmée par la contre-épreuve** de ce tick : la décharge s'inscrit ici **parce que** la pièce porte un `einheitNr` |
+| preuves | `docs/AUTOPILOT/local/rt149-01-echtzeit-avant.png` · `rt149-02-etatB-deux-porteurs.png` · `rt149-03-etatB-ma-t14b-seit-1535-cloche.png` · `rt149-04-etatAprime-un-porteur.png` · `rt149-05-etatAprime-ma-t14b-zero-verlauf6.png` · `rt149-network-restv1.txt` (273 lignes, toutes `200`) |
+
+**LES QUATRE `STALE` DU `n°295` SONT LEVÉS.** `n°264`, `n°290` et `n°293`
+reprennent `FRESH` sans réserve ; `n°265` reprend `FRESH` **avec la portée
+écrite ci-dessus**, jamais élargie en silence.
