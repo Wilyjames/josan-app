@@ -1547,3 +1547,30 @@ installation hérite de la collision. Le repository ensemence ces Stammdaten
 MATERIAL. Elle est **atteinte**, mais **seulement au moment de l'écriture** :
 `MaterialAktionSheet.jsx` ne l'importe pas. Arête MANQUANTE, nommée `n°288`,
 et écrite ici comme manquante — pas comblée par optimisme.
+
+**ARÊTE POSÉE le 20.08 — correctif `n°288`.** L'arête manquante ci-dessus
+**existe désormais dans le code**, et elle est **double** :
+
+```
+material/logic.js#einheitFehler
+   ├─► MaterialAktionSheet.jsx  (écran Lager)
+   │      ├─ einheitAusgabeFehler   → bouton « ➡ Materialausgabe starten »
+   │      │                          + ausgabeWarnung (devant la porte d'article)
+   │      │                          + bouton « ✓ Ausgabe verbindlich buchen »
+   │      ├─ einheitRueckgabeFehler → bouton « ↩ Zurücknehmen »
+   │      │                          + rueckgabeWarnung → « ✓ Zurücknehmen »
+   │      └─ einheitSperre          → ligne « 🚫 <motif> » AVANT le formulaire
+   ├─► MaterialMaBereich.jsx    (écran Mitarbeiter)
+   │      ├─ einheitNehmenFehler  → kannNehmen  (ex-`einheitDraussen`)
+   │      └─ einheitZurueckFehler → motif du cas MIROIR, qui n'était pas nommé
+   └─► repository.js#bewegungBuchen (l. 213) — inchangé
+```
+
+**Nœud RETIRÉ d'un consommateur** : `MaterialMaBereich.jsx` n'importe plus
+`einheitDraussen` (il passe par `einheitFehler`). `#einheitDraussen` et
+`#einheitSaldo` restent exportés et consommés par `#einheitFehler` et les
+bancs — **aucune ligne d'ABDECKUNG ne se vide**.
+
+**DETTE DE PREUVE OUVERTE PAR CETTE ARÊTE** : au déploiement, les clauses ②
+et ④ du TEST 60 deviennent `STALE` (la porte QR de ② a été jouée sur l'ancien
+écran) et doivent être rejouées — inscrit à la `RETEST-QUEUE`.

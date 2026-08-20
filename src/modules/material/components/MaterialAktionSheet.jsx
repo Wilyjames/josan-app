@@ -12,7 +12,7 @@ import { clean } from "../../../lib/format.js";
 import { prepFile, saveFile } from "../../../lib/files.js";
 import { QrCode, druckeQrEtiketten } from "../../../components/QrCode.jsx";
 import { matDeepLink } from "../../../lib/qr.js";
-import { artikelStand, matArtikelCode, matKategorieLabel, matKategorieIcon } from "../logic.js";
+import { artikelStand, matArtikelCode, matKategorieLabel, matKategorieIcon, einheitFehler } from "../logic.js";
 
 export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = [], mitarbeiter = [], wer, mat, onClose, toast,
   vorgabe = null, einheitNr = null, startModus = null, onPlanMengeAendern, onGebucht, geplanteAuf = null }) {
@@ -30,11 +30,40 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
   const stand = useMemo(() => artikelStand(artikel, bewegungen), [artikel, bewegungen]);
   const mengeNum = +String(menge).replace(",", ".");
   const baustelleGueltig = baustellen.some((b) => clean(b).toLowerCase() === clean(baustelle).toLowerCase());
-  const ausgabeWarnung = !stand.imLager
-    ? tt("Keine Ausgabe möglich: Dieser Artikel ist nicht im Lager.")
-    : (mengeNum > stand.imLager
-      ? `${tt("Nicht genügend Bestand")}: ${tt("benötigt")} ${mengeNum}, ${tt("im Lager")} ${stand.imLager}, ${tt("fehlt")} ${mengeNum-stand.imLager}.`
-      : (clean(baustelle) && !baustelleGueltig ? tt("Diese Baustelle existiert nicht mehr in der Einsatzplanung.") : null));
+  // ------------------------------------------------------------------
+  //  DÉFAUT n°288 — LA RÈGLE D'UNITÉ NE VIVAIT QU'À L'ÉCRITURE.
+  //
+  //  La décision du 08.08 est écrite au-dessus de `einheitFehler`
+  //  (logic.js) : « l'écran la fait valoir AVANT le formulaire ». CET
+  //  écran-ci ne la faisait valoir nulle part — il n'importait même pas
+  //  la règle. Mesuré en production le 20.08, dans les DEUX sens : le
+  //  formulaire entier s'ouvrait, le bouton s'activait, et le refus ne
+  //  tombait qu'au clic final, remonté du repository.
+  //
+  //  Le juge est le MÊME que celui de l'écriture — une seule règle, un
+  //  seul texte. Quand l'unité est numérotée, exactement UN des deux
+  //  refus est non nul : dehors → la sortie est impossible ; au Lager →
+  //  le retour l'est. Sans numéro d'unité les deux valent `null`, et
+  //  rien ne change pour les articles non numérotés.
+  // ------------------------------------------------------------------
+  const einheitAusgabeFehler = useMemo(
+    () => einheitFehler({ artikelId: artikel.id, einheitNr, typ: "ausgabe" }, bewegungen),
+    [artikel.id, einheitNr, bewegungen]);
+  const einheitRueckgabeFehler = useMemo(
+    () => einheitFehler({ artikelId: artikel.id, einheitNr, typ: "rueckgabe" }, bewegungen),
+    [artikel.id, einheitNr, bewegungen]);
+  const einheitSperre = einheitAusgabeFehler || einheitRueckgabeFehler;
+  // Le refus d'UNITÉ passe devant celui d'ARTICLE : il est plus précis.
+  // Tenir le cône n° 7 n'a jamais empêché de prendre le n° 8, et un
+  // article à 0 im Lager ne dit rien du sort de l'unité n° 3.
+  const ausgabeWarnung = einheitAusgabeFehler
+    ? tt(einheitAusgabeFehler)
+    : (!stand.imLager
+      ? tt("Keine Ausgabe möglich: Dieser Artikel ist nicht im Lager.")
+      : (mengeNum > stand.imLager
+        ? `${tt("Nicht genügend Bestand")}: ${tt("benötigt")} ${mengeNum}, ${tt("im Lager")} ${stand.imLager}, ${tt("fehlt")} ${mengeNum-stand.imLager}.`
+        : (clean(baustelle) && !baustelleGueltig ? tt("Diese Baustelle existiert nicht mehr in der Einsatzplanung.") : null)));
+  const rueckgabeWarnung = einheitRueckgabeFehler ? tt(einheitRueckgabeFehler) : null;
   // Cahier §8 : le destinataire normal est quelqu'un d'EMPLOYÉ sur cette
   // Baustelle. Le parent sait qui y est planifié ; sans lui, on ne prétend pas
   // savoir (`null`) et la règle du Grund ne se déclenche pas à tort.
@@ -124,9 +153,13 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
           {/* Actions */}
           {!modus && (<>
             <div className="hint" style={{ marginTop: 10 }}>{tt("Ausgeben = aus dem Lager RAUS auf eine Baustelle. Zurücknehmen = zurück INS Lager.")}</div>
+            {/* n°288 : un refus exige son motif (décision du 09.08) — le
+                bouton grisé ne suffit pas, l'écran NOMME l'état de l'unité. */}
+            {einheitSperre && <div className="warnrow" style={{ marginTop: 8 }}>🚫 <b>{tt(einheitSperre)}</b></div>}
             <div className="kf-lt-akt" style={{ marginTop: 8 }}>
-              <button className="btn-prim" onClick={() => { setModus("ausgabe"); setBaustelle(vorgabe?.baustelle || baustellen[0] || ""); setMenge(einheitNr ? "1" : (vorgabe?.menge ? String(vorgabe.menge) : "")); }}>➡ {tt("Materialausgabe starten")}</button>
-              <button className="btn-ghost" disabled={!draussenListe.length}
+              <button className="btn-prim" disabled={!!einheitAusgabeFehler}
+                onClick={() => { setModus("ausgabe"); setBaustelle(vorgabe?.baustelle || baustellen[0] || ""); setMenge(einheitNr ? "1" : (vorgabe?.menge ? String(vorgabe.menge) : "")); }}>➡ {tt("Materialausgabe starten")}</button>
+              <button className="btn-ghost" disabled={!draussenListe.length || !!einheitRueckgabeFehler}
                 onClick={() => { setModus("rueckgabe"); setBaustelle(draussenListe[0] ? draussenListe[0][0] : ""); setMenge(einheitNr ? "1" : ""); }}>↩ {tt("Zurücknehmen (zurück ins Lager)")}</button>
             </div>
           </>)}
@@ -204,8 +237,12 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
                 </select></label>
               <label className="lbl">{tt("Dokumentation / Notiz")}
                 <input className="inp" value={notiz} onChange={(e)=>setNotiz(e.target.value)} placeholder={tt("Zustand, Zubehör, Besonderheiten")}/></label>
+              {/* n°288 : `startModus` peut ouvrir CE formulaire sans passer par
+                  les boutons d'entrée (Vorschlag). Le refus doit donc vivre ici
+                  aussi — sinon la porte contournée rouvre le défaut. */}
+              {rueckgabeWarnung && <div className="warnrow" style={{gridColumn:"1 / -1"}}>⚠️ <b>{rueckgabeWarnung}</b></div>}
               <div className="kf-lt-akt" style={{ gridColumn: "1 / -1" }}>
-                <button className="btn-prim" disabled={busy || !(+String(menge).replace(",", ".") > 0)} onClick={() => buchen("rueckgabe")}>✓ {tt("Zurücknehmen")}</button>
+                <button className="btn-prim" disabled={busy || !!rueckgabeWarnung || !(+String(menge).replace(",", ".") > 0)} onClick={() => buchen("rueckgabe")}>✓ {tt("Zurücknehmen")}</button>
                 <button className="btn-ghost sm" disabled={busy} onClick={() => setModus(null)}>{tt("Abbrechen")}</button>
               </div>
             </div>

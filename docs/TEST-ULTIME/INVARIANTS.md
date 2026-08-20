@@ -1419,6 +1419,16 @@ stock, aucune identité ni aucun statut n'a été modifié ; le sol de productio
 **36 · 1**. L'invariant tient ; c'est le **chemin** vers le refus qui est
 défectueux (`n°288`), pas le compte.
 
+**MATERIAL — LE RETOUR IMPOSSIBLE NE L'ENTAME PAS NON PLUS** (mesuré le
+20.08, sens `rueckgabe`, le second bout du `n°288`). Retour de l'unité **3**
+de `P-TEST40-Kegel` — unité **au Lager**, article à **6 dehors** : refus
+`.toast err` « **Diese QR-Einheit ist bereits im Lager** » au clic final, et
+le stock relu **avant** puis **après** vaut **4 im Lager · 6 draußen** dans
+les deux cas. **Un refus n'écrit rien** — le banc `n288 ⑯` le rejoue sur le
+magasin réel : `bewegungen.length` identique, `imLager`/`draussen`
+identiques. L'invariant est **prouvé aux deux bouts** ; seul le **chemin**
+restait faux, et il est corrigé au dépôt.
+
 **IDENTITY — ROMPU, ET C'EST LE DÉFAUT `n°287`.**
 « le même objet garde une identité cohérente à travers les modules » : deux
 articles distincts — `std-fa-magnet` (Absperrung) et `std-gleismagnet`

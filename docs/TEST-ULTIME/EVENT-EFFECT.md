@@ -479,6 +479,36 @@ La règle est juste, elle est lue — **rien ne l'appelle quand le fait arrive
 sous les yeux de l'homme**. C'est la troisième forme de défaut, et elle
 contredit une décision écrite de Wilfrid (08.08).
 
+**LE SENS MIROIR, MESURÉ LE 20.08 — même déclencheur manquant.**
+```
+fait  : l'unité 3 est AU LAGER (jamais sortie), mais l'ARTICLE a 6 pièces dehors
+règle : logic.js#einheitFehler({typ:"rueckgabe", …}) -> « bereits im Lager »
+lue par : repository.js#bewegungBuchen          <- AU MOMENT DE L'ÉCRITURE
+lue par : MaterialAktionSheet                   <- JAMAIS
+porte lue à la place : draussenListe.length > 0 <- une porte d'ARTICLE
+```
+Mesuré sur `P-TEST40-Kegel · Einheit 3` : bouton **actif**, formulaire entier
+(`T12-C (6)`, Menge `1`), `.warnrow` **absent de la branche entière**, refus
+au seul clic final, stock **4 · 6** intact. **La porte d'article dit oui là
+où la porte d'unité dit non** — et c'est la première qui parlait.
+
+**LE DÉCLENCHEUR POSÉ — correctif du 20.08.**
+```
+fait sous les yeux de l'homme
+  -> MaterialAktionSheet : einheitAusgabeFehler / einheitRueckgabeFehler
+       -> bouton d'entrée FERMÉ (disabled)
+       -> ligne « 🚫 <motif> » AFFICHÉE au-dessus, AVANT le formulaire
+       -> et, si `startModus` ouvre le formulaire sans passer par là,
+          warnrow + bouton final fermés par le MÊME verdict
+  -> MaterialMaBereich : même juge, et le cas MIROIR nommé lui aussi
+  -> repository.js#bewegungBuchen : inchangé — dernier rempart, pas premier
+```
+Le banc `n288` prouve l'accord **aux deux bouts** : sur les quatre
+combinaisons unité × sens, `einheitFehler(...) === null` ⟺ l'écriture passe,
+et non nul ⟺ l'écriture refuse **avec ce mot exact**.
+⚠ **Le chemin n'est POSÉ QUE DANS LE DÉPÔT** : `Q4` gèle le déploiement, donc
+l'écran de production porte **encore** le déclencheur manquant.
+
 **GESTE SANS EFFET — `n°289`, famille (ii).**
 ```
 geste : clic « 🖨 Einzeletikett » sur un article à Bestand 0, catégorie Einzel-QR

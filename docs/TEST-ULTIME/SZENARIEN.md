@@ -81,7 +81,7 @@ nommés sont corrigés/re-mesurés, les réserves sont écrites avec leur motif.
 | 57 | **CLOS** (PASS-JOUÉ) ⟵ *ligne écrite le 19.08 depuis le corps l. 15308* | n246 ✔ | la question de lignage du TEST 54 y est TRANCHÉE |
 | 58 | **CLOS** (PASS-JOUÉ) ⟵ *ligne écrite le 19.08 depuis le corps l. 15762* | n248 ✔ | la limite mensuelle et son avertissement : prouvés au banc KETTE, **injouables à l'écran** (le compte a consommé son droit du mois) — condition de sortie écrite |
 | 59 | **CLOS** (PASS-JOUÉ, verdict au corps l. 17269) ⟵ *ligne écrite le 19.08* | n257 ✔ | **4 réserves écrites** : `défectueux` prouvé par le vide *(levée depuis, RETEST P3 n°263)* ; « par Mitarbeiter » à un seul porteur *(levée depuis, n°264)* ; volet Material du Postfach non vu rempli *(levée depuis, n°259)* ; `materialPlanStatus` compte une Übergabe FEHLGESCHLAGEN comme en attente |
-| 60 | **OUVERT le 20.08** ⟵ *corps ÉCRIT à son premier passage réel (l. 21692). Six clauses jouées à l'écran sur `index-B2n9kXbV.js`, profil Administrator.* **`PASS-JOUÉ`** : ③ scan au retour (37 → 36 + 1 dehors → 37, invariant MATERIAL fermé) · ④ QR périmé (« Artikel nicht gefunden (QR veraltet? ) », aucun article voisin ouvert) · ⑥ remise déposée (différentiel `depot`/`direkt` : « FOTO DES ABLAGEORTS \* » exigé, bouton bloqué, puis champ disparu et bouton actif) · et la **porte QR** de ② (`?mat=std-sh2-scheibe&unit=1` → « SH2 Scheibe · Einheit 1 », Ausgabe bookée, toast et stock cités). **RESTE OUVERT** sur ① (deux étiquettes livrées portent le même code `M-MAGNET`), la **porte manuelle** de ② et ⑤ (un bouton d'étiquette ouvre une page vide) : **les trois défauts sont mesurés, `n°287` est corrigé et prouvé au banc deux étages (14/14, rouge-avant 7/14) mais NON DÉPLOYÉ — la suite est rouge sur `Q4`** | n287 ✎ *(corrigé, non déployé)*, n288 ⏳, n289 ⏳ | sens `rueckgabe` du `n°288` **non joué à l'écran** (l'article était revenu à 0 dehors : la porte d'article grisait le bouton avant que la porte d'unité soit atteignable) — écrit comme non joué, pas comme prouvé |
+| 60 | **OUVERT le 20.08** ⟵ *corps ÉCRIT à son premier passage réel (l. 21692). Six clauses jouées à l'écran sur `index-B2n9kXbV.js`, profil Administrator.* **`PASS-JOUÉ`** : ③ scan au retour (37 → 36 + 1 dehors → 37, invariant MATERIAL fermé) · ④ QR périmé (« Artikel nicht gefunden (QR veraltet? ) », aucun article voisin ouvert) · ⑥ remise déposée (différentiel `depot`/`direkt` : « FOTO DES ABLAGEORTS \* » exigé, bouton bloqué, puis champ disparu et bouton actif) · et la **porte QR** de ② (`?mat=std-sh2-scheibe&unit=1` → « SH2 Scheibe · Einheit 1 », Ausgabe bookée, toast et stock cités). **RESTE OUVERT** sur ① (deux étiquettes livrées portent le même code `M-MAGNET`), la **porte manuelle** de ② et ⑤ (un bouton d'étiquette ouvre une page vide) : **les trois défauts sont mesurés, `n°287` est corrigé et prouvé au banc deux étages (14/14, rouge-avant 7/14) mais NON DÉPLOYÉ — la suite est rouge sur `Q4`**. **MISE À JOUR 20.08 (tick suivant)** : le sens `rueckgabe` du `n°288`, écrit comme non joué, **A ÉTÉ JOUÉ** — `?mat=8437e1c3-…-2f37c4dafd86&unit=3` sur `P-TEST40-Kegel` (4 im Lager · 6 draußen sur `T12-C`) : bouton **ACTIF**, formulaire entier ouvert (`bereits` : 0 occurrence / 360 car., `.warnrow` : 0), refus `.toast err` « **Diese QR-Einheit ist bereits im Lager** » **au seul clic final**, stock **4 · 6** intact, console `error` 0, réseau 563 `/rest/v1/` **zéro 4xx/5xx**. **`n°288` CORRIGÉ AU DÉPÔT** dans les deux sens + porte Mitarbeiter balayée ; banc **16/16**, **rouge-avant 6/16** (les six sont l'étage ÉCRAN — signature de la famille (iii)) ; suite **8352/8353**. **NON DÉPLOYÉ (`Q4`)** | n287 ✎ *(corrigé, non déployé)*, n288 ✎ *(corrigé, non déployé)*, n289 ⏳ | **levée** : le sens `rueckgabe` du `n°288` est joué. Reste : `n°289` à corriger, et **trois** correctifs (`n°286`, `n°287`, `n°288`) à déployer + re-mesurer au dégel de `Q4` |
 | 61..100 | *non entamés* | — | |
 
 **CE QUE CETTE TABLE A TROUVÉ.** La campagne se croyait au TEST 43. Elle est en
@@ -21963,6 +21963,90 @@ Capture : `t60-E-zweiter-scan-formular-ohne-warnung.png`.
 
 ---
 
+#### `n°288` — SUITE DU 20.08 : LE SENS QUI MANQUAIT EST JOUÉ, ET LE DÉFAUT EST CORRIGÉ
+
+**LE SENS `rueckgabe`, MESURÉ À L'ÉCRAN** (chunk **`index-B2n9kXbV.js`**,
+inchangé, relu au `script[src]` avant chaque geste ; profil
+**Geschäftsführung**). Il fallait un article ayant du dehors **non
+numéroté** pour que la porte d'**article** n'écrase pas celle d'**unité** —
+`P-TEST40-Kegel` (`M-DAFD86`, id `8437e1c3-1789-4b3f-974c-2f37c4dafd86`),
+mesuré à **4 im Lager · 6 draußen** sur `T12-C`, `Bestand gesamt: 10`.
+
+Deep-link `?mat=8437e1c3-1789-4b3f-974c-2f37c4dafd86&unit=3` — l'unité 3
+n'est **jamais** sortie, elle est **au Lager**, donc son retour est
+impossible :
+
+- le sheet s'ouvre : « **📦 P-TEST40-Kegel · Einheit 3** », code
+  **`M-DAFD86-003`** ;
+- « **↩ Zurücknehmen (zurück ins Lager)** » est **ACTIF** (`disabled=false`)
+  — parce que l'**article**, lui, a 6 pièces dehors ;
+- le **formulaire entier** s'ouvre : `Von welcher Baustelle zurück?` =
+  **`T12-C (6)`**, `Menge` = **`1`** (readOnly), `Zustand` =
+  **`einsatzbereit`**. **`bereits` : 0 occurrence** dans ses **360**
+  caractères ; **`.warnrow` : 0 élément** — la branche `rueckgabe` n'en
+  portait aucun, même pas au niveau article ;
+- « **✓ Zurücknehmen** » est **ACTIF** ;
+- au clic, toast **`.toast err`** capté par observateur armé **avant** le
+  geste : « **Diese QR-Einheit ist bereits im Lager** ».
+
+**INVARIANT MATERIAL : intact.** **4 im Lager · 6 draußen** avant, **4 im
+Lager · 6 draußen** après — le refus n'écrit **rien**. Console `error` :
+**0**. Réseau : **563 requêtes `/rest/v1/`, ZÉRO 4xx/5xx**.
+Capture : `n288-rueckgabe-formulaire-ouvert-sans-refus.png`.
+
+**LES DEUX SENS ONT DONC LA MÊME CAUSE, ET ELLE EST MESURÉE, PAS DÉDUITE.**
+
+**CE QUE LE CORRECTIF POSE** — la règle est appelée **là où elle manquait**,
+et le juge reste **le même que celui de l'écriture** :
+
+- `MaterialAktionSheet.jsx` importe `einheitFehler` et calcule
+  `einheitAusgabeFehler` / `einheitRueckgabeFehler` ; **exactement l'un des
+  deux est non nul** quand l'unité est numérotée, **les deux sont `null`**
+  sans numéro d'unité — les articles non numérotés ne changent pas d'un
+  cheveu ;
+- les **deux** boutons d'entrée sont fermés par leur porte d'unité, et le
+  refus est **NOMMÉ** au-dessus d'eux (`🚫 …`) : un bouton gris ne dit rien
+  — **loi du 09.08, un refus exige son motif** ;
+- le refus d'**unité** passe **devant** celui d'**article** dans
+  `ausgabeWarnung` : il est plus précis (un article à 0 im Lager ne dit rien
+  du sort de l'unité 3) ;
+- le formulaire `rueckgabe` porte le refus **lui aussi** — `MaterialVerfolgung`
+  passe `startModus`, donc ce formulaire **peut s'ouvrir sans passer par les
+  boutons d'entrée** : la porte contournée aurait rouvert le défaut intact ;
+- **BALAYAGE DE FAMILLE** — la porte du **Mitarbeiter** (`MaterialMaBereich.jsx`)
+  portait bien la règle, mais avec **sa propre copie du texte allemand** et
+  **un seul des deux cas nommé** : l'unité au Lager grisait « Zurückbringen »
+  **sans dire pourquoi**. Elle juge désormais avec le **même** `einheitFehler`,
+  et nomme **le cas miroir** aussi. Plus **aucune** copie du texte de refus
+  dans un écran.
+
+**AUCUNE CHAÎNE i18n NEUVE** : les deux messages
+(`Diese QR-Einheit ist bereits ausgegeben` / `… ist bereits im Lager`)
+étaient déjà au catalogue en **de/fr/en/tr/pl/ro** — le second n'avait
+simplement jamais été affiché nulle part.
+
+**BANC DEUX ÉTAGES + UN TROISIÈME**
+`src/modules/material/__tests__/n288-der-schirm-schwieg-bis-zum-letzten-klick.test.js` :
+**UNIT** (la règle par sa surface exportée, sur l'état de production
+rejoué) · **ÉCRAN** (le dépôt n'a **ni jsdom ni testing-library** : aucune
+porte ne rend un composant au banc, donc **le déclencheur manquant est
+prouvé sur la source de l'écran** — un banc qui n'aurait testé que la
+fonction pure aurait laissé le défaut revenir intact) · **KETTE** amont
+`materialRepository` réel → `einheitFehler`, aval `einheitFehler` →
+`materialRepository` : **le verdict que l'écran affiche est, mot pour mot,
+celui que l'écriture oppose**, sur les quatre combinaisons unité × sens.
+**ROUGE-AVANT `6 rouges / 16`** — et les six sont **exactement** l'étage
+`ÉCRAN` : `UNIT` et `KETTE` étaient déjà verts **avant** le correctif, ce
+qui est la signature même de la famille **(iii)**, la règle juste que
+personne n'appelle. **VERT-APRÈS `16/16`**. **SUITE `8352/8353`**, l'unique
+rouge restant étant `szenario.28 › 1.4`, gelé par `Q4`.
+
+⚠ **NON DÉPLOYÉ, ET DONC NON REFERMÉ** : la suite est rouge sur `Q4`, la loi
+de campagne interdit de déployer sur une suite rouge. **Trois** correctifs
+prouvés attendent désormais au dépôt : `n°286`, `n°287`, `n°288`.
+
+---
+
 ### DÉFAUT `n°289` — UN BOUTON QUI PROMET UNE ÉTIQUETTE ET OUVRE UNE PAGE VIDE
 
 **MESURÉ.** Catégorie `Sonstiges` en Einzel-QR, article **`Box`**
@@ -21989,6 +22073,15 @@ porte manuelle de ② : **trois défauts nommés**, `n°287` corrigé + banc deu
 étages vert (14/14, rouge-avant 7/14) mais **NON DÉPLOYÉ** (`Q4`), `n°288`
 et `n°289` mesurés et mis en file. Le TEST se refermera quand les trois
 correctifs seront déployés et re-mesurés à l'écran — **pas avant**.
+
+**MISE À JOUR DU 20.08 (tick suivant)** : le sens `rueckgabe` du `n°288`,
+écrit alors comme **non joué**, **a été joué à l'écran** sur
+`P-TEST40-Kegel · Einheit 3` (4 im Lager · 6 draußen, refus au seul clic
+final, stock intact) ; le `n°288` est **corrigé au dépôt** dans les **deux**
+sens, la porte du **Mitarbeiter** balayée, banc **`16/16`** avec
+**rouge-avant `6/16`**, suite **`8352/8353`**. Il reste **`n°289`** à
+corriger, et **trois** correctifs (`n°286`, `n°287`, `n°288`) à déployer au
+dégel de `Q4`. **Le TEST 60 reste OUVERT.**
 
 **OBJETS `P-*` CRÉÉS PUIS RENDUS** : la sortie/rentrée de `SH2 Scheibe`
 unité 1 sur `P-TEST13-BAU` (stock rendu à 37, deux lignes au Journal, rien

@@ -15,7 +15,7 @@ import { QrCode } from "../../../components/QrCode.jsx";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { matDeepLink } from "../../../lib/qr.js";
 import { useMaterial } from "../hooks.js";
-import { meinMaterial, meinVerlauf, artikelStand, matArtikelCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitDraussen } from "../logic.js";
+import { meinMaterial, meinVerlauf, artikelStand, matArtikelCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitFehler } from "../logic.js";
 import MaterialScan from "./MaterialScan.jsx";
 
 // Bloc 2 (mission 48) : dans le scan du matériel, JAMAIS un nom de Baustelle
@@ -300,7 +300,14 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
   // l'apprenait qu'après avoir tout rempli, debout sur le chantier.
   // Le raisonnement est par UNITÉ : tenir le cône n° 7 n'a jamais empêché de
   // prendre le n° 8 — cet écran, lui, le croyait (il jugeait par article).
-  const einheitRaus = einheitNr != null && einheitDraussen(artikel.id, einheitNr, bewegungen);
+  // n°288, balayage de famille : cet écran-ci portait bien la règle, mais avec
+  // SA copie du texte et un seul des deux cas nommé. Il juge désormais avec le
+  // MÊME `einheitFehler` que l'écriture et que le sheet Lager — une règle, un
+  // texte. Le cas miroir (unité au Lager → retour impossible) grisait son
+  // bouton SANS dire pourquoi : un refus exige son motif (décision du 09.08).
+  const einheitNehmenFehler = einheitFehler({ artikelId: artikel.id, einheitNr, typ: "ausgabe" }, bewegungen);
+  const einheitZurueckFehler = einheitFehler({ artikelId: artikel.id, einheitNr, typ: "rueckgabe" }, bewegungen);
+  const einheitRaus = !!einheitNehmenFehler;
   const kannNehmen = einheitNr != null ? !einheitRaus : !meineDavon.length;
   const kannZurueck = einheitNr != null ? (einheitRaus && !!meineDavon.length) : !!meineDavon.length;
   const mengeNum = +String(menge).replace(",", ".");
@@ -352,10 +359,10 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
           </div>
           <div className="fns mat-sheet-kompakt">{matKategorieLabel(artikel.kategorie)} · {tt("Im Lager")}: <b>{stand.imLager}</b>{meineDavon.length>0&&<> · {tt("Du hast draußen")}: <b>{meineDavon.reduce((s,m)=>s+m.menge,0)}</b></>}</div>
 
-          {!modus && einheitRaus && (
+          {!modus && (einheitNehmenFehler || einheitZurueckFehler) && (
             <div className="fns" style={{ marginTop: 10 }}>
-              🚫 {tt("Diese QR-Einheit ist bereits ausgegeben")}
-              {!meineDavon.length && ` — ${tt("sie ist bei jemand anderem")}`}
+              🚫 {tt(einheitNehmenFehler || einheitZurueckFehler)}
+              {einheitRaus && !meineDavon.length && ` — ${tt("sie ist bei jemand anderem")}`}
             </div>
           )}
           {!modus && (

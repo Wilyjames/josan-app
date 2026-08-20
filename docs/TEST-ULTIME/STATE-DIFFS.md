@@ -3376,3 +3376,64 @@ détail d'affichage.
 **CONSOLE / RÉSEAU sur l'ensemble du tick** : `browser_console_messages`
 niveau `error` → **0**. `browser_network_requests` filtré `/rest/v1/` →
 **806 requêtes, ZÉRO 4xx/5xx** (journal `t60-reseau-rest`).
+
+---
+
+## `n°288` · 20.08 — LE RETOUR IMPOSSIBLE, JOUÉ ET REFUSÉ (sens `rueckgabe`)
+
+Le sens qui manquait au TEST 60, joué sur le chunk **`index-B2n9kXbV.js`**
+(inchangé, relu au `script[src]`), profil **Geschäftsführung**.
+
+Il fallait un article ayant du dehors **NON NUMÉROTÉ** : sinon la porte
+d'**article** (`draussenListe.length`) grise le bouton avant que la porte
+d'**unité** soit atteignable — c'est ce qui avait empêché la mesure au tick
+précédent, et c'est écrit là-bas comme non joué.
+
+**BEFORE** — `?mat=8437e1c3-1789-4b3f-974c-2f37c4dafd86&unit=3`
+(`P-TEST40-Kegel`, code `M-DAFD86`) :
+
+| lu à l'écran | valeur |
+|---|---|
+| titre du sheet | `📦 P-TEST40-Kegel · Einheit 3` |
+| code sous le QR | `M-DAFD86-003` |
+| im Lager | **4** |
+| draußen (auf Baustellen) | **6** — `🚧 T12-C · 6` |
+| Bestand gesamt | **10** |
+| unité 3 | **jamais sortie** → au Lager → retour **impossible** |
+| `↩ Zurücknehmen (zurück ins Lager)` | **ACTIF** (`disabled = false`) |
+| occurrences de « bereits » | **0** sur 327 caractères |
+
+**ACTION ①** — clic sur « ↩ Zurücknehmen ». Le **formulaire entier** s'ouvre :
+`Von welcher Baustelle zurück?` = **`T12-C (6)`** · `Menge` = **`1`**
+(readOnly) · `Zustand bei Rückgabe` = **`einsatzbereit`** · Notiz vide.
+**`bereits` : 0 occurrence sur 360 caractères. `.warnrow` : 0 élément** — la
+branche `rueckgabe` n'en portait aucun, pas même au niveau article.
+« ✓ Zurücknehmen » : **ACTIF**.
+
+**ACTION ②** — clic sur « ✓ Zurücknehmen », observateur `MutationObserver`
+armé **dans un appel séparé, avant** le geste (leçon : armer et mesurer dans
+le même bloc synchrone mesure l'état d'avant). Capté :
+`.toast err` → « **Diese QR-Einheit ist bereits im Lager** ».
+
+**AFTER** : `4 im Lager · 6 draußen` — **identique**.
+
+**EXPECTED_CHANGES** : **aucun**. Le geste est illégal, il ne doit rien
+écrire. ✔ Observé.
+
+**UNEXPECTED_CHANGES** : **aucun sur les données**. L'écart est **dans le
+chemin**, pas dans le compte : le refus existe, il est juste, et il n'arrive
+qu'**après** le formulaire entier — `n°288`, famille (iii).
+
+**CONSOLE / RÉSEAU** : `browser_console_messages` niveau `error` → **0**
+(seul message : le log d'amorçage Supabase). `browser_network_requests`
+filtré `/rest/v1/` → **563 requêtes, ZÉRO 4xx/5xx**.
+
+**AUCUN OBJET `P-*` CRÉÉ, AUCUN RÉGLAGE TOUCHÉ.** Le sol est rendu tel quel :
+la mesure a consisté à faire refuser un geste, pas à en réussir un.
+
+**CAPTURE** : `n288-rueckgabe-formulaire-ouvert-sans-refus.png` (le
+formulaire ouvert, bouton actif, aucun avertissement). La capture *par
+élément* a expiré (`element screenshot … waiting for element to be stable`) —
+consigné comme **artefact d'outil**, pas comme défaut de l'application ; la
+capture pleine page l'a remplacée et les valeurs ci-dessus viennent du DOM,
+pas de l'image.
