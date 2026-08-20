@@ -24588,3 +24588,132 @@ aucun compte réactivé ni désactivé ; navigateur laissé authentifié sur
 `Material-QR`, session persistée. Les fichiers de Wilfrid
 (`.claude/launch.json`, `package*.json`, `capacitor.config.json`, le `.docx`)
 sont **intacts et non commités**.
+
+---
+
+## RETEST `P3` l.146 — LE RADAR PROMET UNE ANCIENNETÉ ET FILTRE UNE FIN D'EINSATZ · **RESERVE** · 20.08.2026
+
+**Build `index-CFQtxrWI.js`**, vérifié **aux deux bouts** (le `script[src]` de la
+page ET `/index.html` relu au serveur en `cache: 'no-store'` → même empreinte).
+Profil **Geschäftsführung**, session reprise du profil disque, **aucune
+ré-authentification**. **Tick en LECTURE SEULE : aucune écriture, aucun objet
+`P-*` créé, aucun code touché, aucun déploiement.**
+
+### ① LA DIVERGENCE EST CONFIRMÉE SUR LE BUILD COURANT
+
+La ligne avait été mesurée le 20.08 sur `index-DNwK51yk.js` ; **trois builds ont
+été livrés depuis**. Re-mesurée ici, elle tient mot pour mot.
+
+`Material ▸ Bestand & Radar`, section `⚠ RÜCKGABE-RADAR (0)` — son `sub` promet
+une **ANCIENNETÉ** :
+
+> « Material, dessen letzter Stand **älter als 7 Tage** ist und noch „auf
+> Baustelle“ oder „bei Mitarbeiter“ steht — nie zurückgebucht. »
+
+et le code filtre une **FIN D'EINSATZ** :
+`radar = offeneRueckgaben(…).filter(r => r.ueberfaellig)`, où
+`ueberfaellig: !!(ende && ende < now)` avec `ende = baustelleEnde(weeks, baustelle)`
+(`modules/material/logic.js` l.1157-1163).
+
+⚠ **RÉFÉRENCE RECALÉE** : la ligne de la file cite `legacy/App.jsx` **l.6248** ;
+le fichier a glissé, le filtre est aujourd'hui **l.6255**, et la section
+**l.6512-6516**. Corrigé dans la file et dans `FRAGEN-WILFRID` — une référence
+qui pourrit fait rouvrir le débat au lieu de la mesure.
+
+### ② CE QUE CE TICK AJOUTE : L'APPLICATION DÉFINIT DÉJÀ `ÜBERFÄLLIG`, AILLEURS, ET CORRECTEMENT
+
+Mesure neuve, non portée par la ligne d'origine. Le **même drapeau** est nommé
+en clair sur l'écran voisin, `Material-QR ▸ RÜCKGABEN OFFEN (1)`, dans son `sub` :
+
+> « **„Überfällig“ = Einsatz laut Plan vorbei.** »
+
+Et le **`RÜCKGABE-RADAR` se contredit dans sa propre section** : son état vide dit
+
+> « **Alles zurück oder aktuell im Einsatz.** »
+
+— c'est-à-dire la règle de la **fin d'Einsatz**, deux lignes sous un `sub` qui
+promet l'**ancienneté**. **Trois textes, un seul drapeau, deux définitions.**
+C'est un fait mesuré, **pas un arbitrage** : lequel des trois textes doit céder
+reste la question `Q5`, et elle est à Wilfrid.
+
+### ③ LA DIVERGENCE N'EST **PAS OBSERVABLE** EN PRODUCTION AUJOURD'HUI — ET C'EST LE CŒUR DU VERDICT
+
+La ligne d'origine avançait un exemple **hypothétique** (« un matériel dehors
+depuis trente jours sur un chantier qui tourne encore n'apparaît PAS »).
+Ce tick est allé mesurer si cette population **existe**. Elle n'existe pas.
+
+**Toute la population de matériel dehors, en production, est UNE position** :
+
+- `INVENTAR — LAGERBESTAND (25)` : sur **25** articles, **un seul** porte une
+  valeur en colonne `DRAUSSEN` — `P-TEST40-Kegel`, **10 Stück gesamt · 6
+  draußen · 4 verfügbar** (`MATERIAL` fermé : `10 = 4 + 6`) ;
+- `Material-QR ▸ RÜCKGABEN OFFEN (1)` : « 📦 `P-TEST40-Kegel` · 🚧 `T12-C` ·
+  **6 draußen · seit 20.08.2026** · 👤 noch bei **Alex Nguefack · 6** ».
+
+Les deux règles sont donc départagées sur **cette seule position** :
+
+| règle | seuil appliqué | la position y entre-t-elle ? |
+|---|---|---|
+| celle du **texte** (`sub`) | dernier Stand **> 7 jours** | **NON** — `seit 20.08.2026`, soit **0 jour** |
+| celle du **code** (`ueberfaellig`) | `T12-C` fini ? | **NON** — `T12-C` finit le **17.02.2027** (lu à l'écran : `ECHTZEIT-ÜBERSICHT` → `Plan (Mosaik) · 17.02.2027`) |
+
+**Les deux règles rendent `0`. `RÜCKGABE-RADAR (0)` est donc EXACT sous l'une
+comme sous l'autre lecture.** Aucun défaut n'est mesurable aujourd'hui : la
+population qui distinguerait les deux règles est **vide**.
+
+C'est la mesure qui commande la disposition. Cette unité **ne peut pas se
+fermer par la mesure** (les deux règles s'accordent sur la seule donnée
+existante) et **ne peut pas se fermer par la décision** (le seuil est une règle
+métier, gelée par `Q5`). Elle est donc **injouable**, au sens exact du contrat :
+`RESERVE`, motif écrit, condition de sortie écrite.
+
+### ④ DISTINCTION D'AVEC LA `RESERVE (t)` — MÊME ÉCRAN, AUTRE CHOSE
+
+Le `NEXT_ACTION` du tick précédent l'exigeait, et le piège était réel : deux
+réserves regardent le **même écran vide**, et les confondre aurait fait nommer
+un défaut là où une réserve était déjà écrite.
+
+- **`RESERVE (t)`** (file l.139 ⑤, `n°290` `CLOSED`) est un trou de **PREUVE** :
+  l'étiquette `seit` *à l'intérieur* du radar n'a pas pu être relue, le radar
+  étant vide. Sortie = **une donnée** (une position sur une Baustelle dont
+  l'Einsatz est passé).
+- **l.146 / `Q5`** est un trou de **RÈGLE** : la promesse et le filtre sont deux
+  règles différentes. Sortie = **une réponse** (Wilfrid).
+
+Un semis `P-*` lèverait `(t)`. Il ne lèverait **pas** l.146 : il montrerait
+laquelle des deux populations le code retient — ce que le code dit déjà — et
+**jamais laquelle est juste**. C'est pourquoi ce tick n'a **rien semé** : muter
+la production ne rapproche d'aucune réponse.
+
+### ⑤ POURQUOI LA LIGNE PASSE `OPEN` → `RESERVE`, ET POURQUOI CE N'EST PAS UN ARBITRAGE
+
+`Q5` est `OUVERT` depuis le 20.08 et **gèle** son sujet. Une ligne `OPEN` est,
+par le §8, **le curseur** tant qu'elle est la plus prioritaire : l.146 aurait
+donc désigné à chaque tick une unité que **rien ne permet de fermer**, et la
+file — qui prime sur le mode TESTS (§7) — serait restée bloquée sur elle
+indéfiniment.
+
+Le précédent existe déjà dans ce même registre : **`Q6`**, de nature identique
+(gelée en attente de Wilfrid), porte sa ligne de file **l.151 en `RESERVE`**.
+`Q5` portait la sienne en `OPEN`. **Deux situations identiques tenues dans deux
+états différents : c'est l'incohérence qui est corrigée ici**, pas la règle
+métier. Aucun code n'est touché, aucun seuil n'est choisi, `Q5` reste `OUVERT`,
+et le défaut n'est toujours **pas** nommé `n<NNN>` — il ne le sera qu'une fois
+la règle tranchée.
+
+### ⑥ SOL RENDU
+
+`browser_console_messages` niveau `warning` : **0 erreur, 0 avertissement**.
+`browser_network_requests` sur `/rest/v1/` : **517 requêtes, 517 `GET`, 517
+`[200]`** — **zéro `POST`/`PATCH`/`PUT`/`DELETE`, zéro 4xx/5xx, aucune requête
+sans statut** : lecture seule prouvée par le réseau, pas seulement affirmée.
+Journal : `local/n-l146-network.txt`. Captures :
+`local/l146-01-rueckgaben-offen.png`, `local/l146-02-rueckgabe-radar.png`.
+
+`docs/ANFORDERUNGEN-WORTLAUT.md` **jamais ouvert en écriture**. Aucun compte
+réactivé ni désactivé, aucun `Abmelden`. Navigateur laissé authentifié sur
+`Bestand & Radar`, session persistée.
+
+⚠ **QUATRIÈME TICK CONSÉCUTIF** : l'outil a déposé ses fichiers (capture,
+journal réseau) à la **racine du dépôt** malgré un nom relatif ; déplacés à la
+main dans `docs/AUTOPILOT/local/`, racine revérifiée **vide** de `.png`.
