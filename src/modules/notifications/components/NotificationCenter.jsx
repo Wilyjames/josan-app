@@ -137,7 +137,10 @@ export default function NotificationCenter({ list, laedt, onOeffnen, onAktion, o
     <div className="ncenter">
       <div className="nc-head">
         <b>{tt("Benachrichtigungen")}</b>
-        {ungelesen && (
+        {/* n°302 : sans handler (vue empruntée), le bouton ne se monte pas —
+            un visiteur ne déclare pas 30 lectures d'un clic à la place
+            de quelqu'un. Partout ailleurs le handler existe : rien ne change. */}
+        {ungelesen && onAlleGelesen && (
           <button className="nc-alle" onClick={onAlleGelesen}>{tt("Alle als gelesen markieren")}</button>
         )}
         {/* §11.1 — « la notification disparaît quand le problème est RÉSOLU,

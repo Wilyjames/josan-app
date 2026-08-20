@@ -9,7 +9,11 @@ import { getFile } from "../../../lib/files.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { useAnschlaege } from "../hooks.js";
 
-export default function MaAnschlaege({ me, istSakra = false, toast }) {
+//  `quittiert` (n°302) — « gelesen & verstanden ✓ » est une SIGNATURE :
+//  elle dit que cette personne a lu et compris. Dans la vue empruntée elle
+//  serait signée par quelqu'un d'autre ; le bouton ne se monte donc pas, et
+//  l'état affiché reste celui du salarié, inchangé. Défaut = `true`.
+export default function MaAnschlaege({ me, istSakra = false, toast, quittiert = true }) {
   const leser = useMemo(
     () => ({ istDispo: false, istSakra, id: (me && me.id) || null, name: (me && me.name) || "" }),
     [me, istSakra]
@@ -42,7 +46,9 @@ export default function MaAnschlaege({ me, istSakra = false, toast }) {
               <span className="grow" />
               {gelesen
                 ? <span className="wchip" style={{ background: "var(--c-greenSoft,#EAF2EB)", color: "var(--c-green,#3E7A4C)" }}>{tt("gelesen ✓")}</span>
-                : <button className="linkbtn" onClick={() => an.alsGelesen(a.id)}>{tt("gelesen & verstanden ✓")}</button>}
+                : quittiert
+                  ? <button className="linkbtn" onClick={() => an.alsGelesen(a.id)}>{tt("gelesen & verstanden ✓")}</button>
+                  : null}
             </div>
           </div>
         );

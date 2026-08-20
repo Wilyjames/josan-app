@@ -21,7 +21,12 @@ const GLOCKE = (
   </svg>
 );
 
-export default function NotificationBell({ who, userId, onOpen, onEntscheidung, toast }) {
+//  `quittiert` (n°302) — une notification « lue » est un FAIT sur la
+//  personne. La vue empruntée (Master/GF qui regarde par les yeux d'un
+//  Mitarbeiter) le passe à `false` : on navigue, on n'accuse rien.
+//  Défaut = `true` : le montage Dispo et la vraie session du salarié ne
+//  changent pas d'un iota.
+export default function NotificationBell({ who, userId, onOpen, onEntscheidung, toast, quittiert = true }) {
   const [open, setOpen] = useState(false);
   const wrapRef = useRef(null);
   const { list, laedt, markGelesen, markAlleGelesen, bestaetigen, ablehnen, erinnern, refresh } =
@@ -46,7 +51,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
   }, [open]);
 
   const oeffne = (n) => {
-    if (!n.gelesen_am) markGelesen(n.id);
+    if (quittiert && !n.gelesen_am) markGelesen(n.id);
     setOpen(false);
     if (onOpen) onOpen(n);
   };
@@ -59,7 +64,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
   const handleAktion = async (n, aktion) => {
     if (!aktion) return;
     if (aktion.kind === "nav") {
-      if (!n.gelesen_am) markGelesen(n.id);
+      if (quittiert && !n.gelesen_am) markGelesen(n.id);
       setOpen(false);
       if (onOpen) onOpen(aktion.ziel ? { ...n, ziel: aktion.ziel } : n);
       return;
@@ -97,7 +102,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
               list={list} laedt={laedt}
               onOeffnen={oeffne}
               onAktion={handleAktion}
-              onAlleGelesen={markAlleGelesen}
+              onAlleGelesen={quittiert ? markAlleGelesen : null}
               onAufgeraeumt={refresh} toast={toast}
               onClose={() => setOpen(false)} />
           </div>

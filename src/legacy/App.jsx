@@ -41,7 +41,7 @@ import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataU
 // et la PORTE y est un argument obligatoire — deux ecrans ne peuvent plus
 // ecrire le meme fichier pour le meme mois.
 import { lohnDateiname } from "../lib/export/brand.js";
-import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, DISPO_ALLOW, startAnsicht, darfSchreiben, DARF_RECHTE_AENDERN, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe, maAnsichtAustritt } from "../lib/roles.js";
+import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, DISPO_ALLOW, startAnsicht, darfSchreiben, DARF_RECHTE_AENDERN, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung } from "../lib/roles.js";
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, netMinutes, maByName, rateFor, zusatzFuer, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS } from "../lib/lohn.js";
 // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
 // dans son module, lisible par un test sans DOM.
@@ -8508,7 +8508,12 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
         <button className="iconbtn" title={tt("Suchen")} onClick={()=>setMaSuche(true)}>🔎</button>
         <button className="iconbtn" title={tt("Hell / Dunkel")} onClick={()=>setUi({...ui,theme:ui.theme==="dunkel"?"hell":"dunkel"})}>{ui.theme==="dunkel"?"☀️":"🌙"}</button>
         {/* P2 : cloche unifiée du Mitarbeiter — le ziel ouvre l'onglet ET la partie concernée (Wortlaut 17.07) */}
+        {/* n°302 : la cloche n'accuse une lecture que si c'est LUI qui lit
+            (`roles.js#maAnsichtLesequittung`). Les actes de la cloche —
+            Bestätigen/Ablehnen — ne sont PAS touchés : leur droit est une
+            question ouverte, la quittance de lecture n'en est pas une. */}
         {me&&<NotificationBell who={{art:"ma",id:me.id}} toast={toast}
+          quittiert={maAnsichtLesequittung(viewAs).quittiert}
           // Audit 23.07 : Bestätigen/Ablehnen dans la cloche écrit la VRAIE
           // Bestätigung (même chemin que le tri-état du Plan) — fini la notif
           // « répondue » pendant que l'Einsatzplanung voit encore offen.
@@ -8592,7 +8597,7 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
         lnState={lnState} setLnState={setLnState} ist={ist} setIst={setIst} psaq={psaq} setPsaq={setPsaq}
         anwesen={anwesen} setAnwesen={setAnwesen} schichtZiel={schichtZiel}/>}
       {tab==="stunden"&&<MaStunden data={data} name={name}/>}
-      {tab==="chat"&&<MaChat data={data} name={name} me={me} msgs={msgs} setMsgs={setMsgs} toast={toast}/>}
+      {tab==="chat"&&<MaChat data={data} name={name} me={me} msgs={msgs} setMsgs={setMsgs} toast={toast} viewAs={viewAs}/>}
       {tab==="antr"&&<MaAntraege antraege={antraege} name={name} setModal={setModal} me={me} data={data} toast={toast} setLnState={setLnState} oeffne={antrOeffne}
         /* n°243 : « ramene a l'etape manquante » — le Plan, sur la bonne
            semaine, la Schicht depliee. Meme trajet que la notification. */
@@ -9333,17 +9338,21 @@ function MaStunden({data,name}){
 // CORRECTION 18.07 (Wortlaut §4/l.141) : le segment « Team » regroupe désormais
 // par SCHICHT (module chat) — plus par Kalenderwoche. Le segment « Disposition »
 // (fil MA↔Dispo, state:msgs) reste inchangé.
-function MaChat({data,name,me,msgs,setMsgs,toast}){
+function MaChat({data,name,me,msgs,setMsgs,toast,viewAs}){
+  // n°302 : la quittance de lecture appartient à celui qui lit. Voir
+  // `lib/roles.js#maAnsichtLesequittung` — mesuré : 15 messages passaient
+  // en « lu » au seul changement de segment, sous des yeux étrangers.
+  const quittiert=maAnsichtLesequittung(viewAs).quittiert;
   const[edD,setEdD]=useState(null);const[edT,setEdT]=useState("");
   const[seg,setSeg]=useState("team");
   const[dtopic,setDtopic]=useState("allgemein");
   const[txt,setTxt]=useState("");
   const endRef=useRef();
   useEffect(()=>{if(seg==="dispo")endRef.current?.scrollIntoView?.({block:"end"});},[seg,msgs.length]);
-  useEffect(()=>{if(seg!=="dispo"||!me)return;
+  useEffect(()=>{if(seg!=="dispo"||!me||!quittiert)return;
     if(msgs.some(m=>m.maId===me.id&&m.from==="dispo"&&!m.rm))
       setMsgs(msgs.map(m=>m.maId===me.id&&m.from==="dispo"?{...m,rm:true}:m));
-  },[seg,msgs.length]);
+  },[seg,msgs.length,quittiert]);
   const sendDispo=()=>{const t=clean(txt);if(!t||!me)return;
     setMsgs([...msgs,{id:uid(),maId:me.id,name,from:"ma",topic:dtopic,text:t,ts:new Date().toISOString(),rd:false,rm:true}]);
     setTxt("");toast(`Gesendet (${TOPICS[dtopic]}) — die zuständige Stelle sieht es sofort`);};
@@ -9353,7 +9362,7 @@ function MaChat({data,name,me,msgs,setMsgs,toast}){
       <button className={seg==="team"?"on":""} onClick={()=>setSeg("team")}>👥 {tt("Schichten")}</button>
       <button className={seg==="dispo"?"on":""} onClick={()=>setSeg("dispo")}>{tt("Disposition")}</button></div>
     {/* P6 : Schwarzes Brett refondé — annonces ciblées + accusés de lecture. */}
-    <MaAnschlaege me={me} istSakra={istSakra(data,name)} toast={toast}/>
+    <MaAnschlaege me={me} istSakra={istSakra(data,name)} toast={toast} quittiert={quittiert}/>
     {seg==="team"?(
       <MaChatSchichten data={data} name={name} me={me} toast={toast} tt={tt}/>
     ):(<>

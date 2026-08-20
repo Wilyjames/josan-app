@@ -287,6 +287,39 @@ export function maAnsichtAustritt(viewAs){
   return viewAs
     ? {art:"zurueck",  titel:"Zurück zur Disposition", ikone:"zurueck"}
     : {art:"abmelden", titel:"Abmelden",               ikone:"logout"};}
+// ------------------------------------------------------------
+//  n°302 (20.08.2026) — LA VUE EMPRUNTÉE SIGNAIT UNE LECTURE QUE
+//  PERSONNE N'AVAIT FAITE.
+//
+//  Un accusé de lecture n'est pas un réglage : c'est un FAIT sur une
+//  personne — « il l'a vu ». Il ne peut naître que de SA présence.
+//  Dans la vue empruntée (`viewAs`), celui qui regarde n'est pas celui
+//  dont on écrit le nom : la quittance devient fausse, et elle n'a
+//  aucun retour — l'application n'offre nulle part un « remettre en
+//  non-lu ». Ce qui est effacé l'est pour de bon.
+//
+//  MESURÉ EN PRODUCTION le 20.08 (chunk `index-CCWaamHi.js`), profil
+//  GESCHÄFTSFÜHRUNG → « Mitarbeiter-Ansicht › » → `T4-MA-STORNO` :
+//  onglet `Chat 15`, cloche `30`. Le seul fait d'ouvrir le segment
+//  « Disposition » écrivait `rm:true` sur les 15 messages (App
+//  l. 9343-9346) — sans un geste du salarié, sans confirmation, et son
+//  unique signal de courrier neuf (`dispoUnread`, l. 8440) tombait à 0.
+//
+//  CE QUE CETTE RÈGLE NE TRANCHE PAS : si la vue empruntée a le droit
+//  d'AGIR (déposer un Antrag, confirmer un Schicht, changer l'adresse),
+//  c'est une règle de DROITS — elle appartient à Wilfrid, question
+//  ouverte au recensement du 20.08. Aucune réponse ne peut en revanche
+//  rendre VRAIE la phrase « il l'a lu » quand il n'était pas là : les
+//  actes métier restent donc intacts, seule la quittance de lecture
+//  s'abstient.
+// ------------------------------------------------------------
+/** Ce qu'une vue OUVERTE a le droit d'écrire d'elle-même, sans geste de
+ *  la personne. `viewAs` vrai = des yeux étrangers regardent → aucune
+ *  quittance ; faux = c'est sa propre vue → la lecture est la sienne. */
+export function maAnsichtLesequittung(viewAs){
+  return viewAs
+    ? {quittiert:false, grund:"fremde_augen"}
+    : {quittiert:true,  grund:"eigene_ansicht"};}
 // ---------- Multi-profils par compte (un e-mail → plusieurs rôles) ----------
 // Wortlaut 18.07 : « le multiple profil pour un email ». Un compte peut porter
 // plusieurs droles (profiles.droles = tableau). On renvoie la liste dédupliquée
