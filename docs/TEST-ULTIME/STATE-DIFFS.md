@@ -3824,3 +3824,38 @@ et écrit **avant** la lecture — `12:44 (reste 4) → 08:40 (reste 2) → 08:2
 un mouvement de matériel, elle le neutralise par le geste inverse de
 l'application. Le stock est revenu à l'identique (`6` sur `T12-C`, `0` sur
 `T12-B`, `4` au Lager). **Rien à nettoyer.**
+
+
+## 20.08 · n°295 — DEUX ÉCRANS, MÊME DONNÉE, DEUX BUILDS
+
+Aucune écriture en production : le différentiel est pris entre deux builds sur
+la MÊME donnée (`P-TEST40-Kegel × T12-C`, `M-DAFD86`, 6 dehors), ce qui isole
+le code comme seule variable.
+
+**BEFORE** — chunk `index-BMq-Zt_M.js` (mesuré 13:50, capture `n295-01`) :
+  · Lager `RÜCKGABEN OFFEN` : « 6 draußen · 👤 noch bei **T4-MA-STORNO · 1**
+    · 👤 noch bei **Alex Nguefack · 5** »
+  · ECHTZEIT-ÜBERSICHT : « 1 · T4-MA-STORNO · zugewiesen » + Alex 2 + 3
+  · carte MA d'Alex : « NOCH BEI MIR (1) · P-TEST40-Kegel · **6** », KPI
+    « 1 offene Positionen · **6 Teile bei dir** · 1 Baustellen »
+  · carte MA de T4-MA-STORNO : **1** (calculé ; non capturé à l'écran)
+
+**ACTION** — déploiement du correctif `n°295` (aucun geste métier joué).
+
+**AFTER** — chunk `index-BOzQvyj0.js` (captures `n295-02`, `n295-03`) :
+  · Lager : « 6 draußen · seit 20.08.2026 · 👤 noch bei **Alex Nguefack · 6** »,
+    KPI « 1 Artikel draußen · 1 Baustellen · **6 Menge draußen** · 0 Überfällig »
+  · ECHTZEIT-ÜBERSICHT : « **2** · Alex · T12-C · UNTERWEGS » + « **2** · Alex ·
+    T12-B · UNTERWEGS » + « **4** · Alex · T12-C · ZUGEWIESEN » → 2 + 4 = 6 sur
+    T12-C, T4-MA-STORNO n'y figure plus
+  · carte MA d'Alex : « NOCH BEI MIR (1) · P-TEST40-Kegel · **6** · 🚧 T12-C ·
+    🕒 seit 20.08.2026, 08:24 », KPI « **6 Teile bei dir** »
+  · contact : « 💬 WhatsApp **Alex Nguefack** » → `wa.me/491635136353`, texte
+    juste (surface du n°294, re-mesurée : voisin non regressé)
+
+**EXPECTED_CHANGES** : le nom de T4-MA-STORNO quitte la ligne et l'aperçu ; la
+part d'Alex passe de 5 à 6 ; les deux écrans citent le même nombre.
+**UNEXPECTED_CHANGES** : aucun. Les totaux (6 dehors, 4 im Lager, 10 gesamt) et
+l'horloge `seit` (08:24) sont inchangés.
+**NON MESURÉ** : la carte MA de T4-MA-STORNO et le balayage console/réseau — le
+serveur navigateur s'est figé juste après (drapeau `BROWSER-WEDGED`).

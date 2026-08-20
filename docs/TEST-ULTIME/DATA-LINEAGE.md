@@ -1059,3 +1059,33 @@ de `#meinMaterial` est **article-level** (`min(sien, jeBaustelle[bs])`) et ne
 retranche pas ce que les **autres** porteurs détiennent ; le `n°293` ne l'a
 ouvert que pour les unités **numérotées**. **Rien n'est décidé ici** : la ligne
 `P1` de la `RETEST-QUEUE` porte la mesure à faire.
+
+
+## 20.08 · n°295 — LA PRÉDICTION DU 19.08 A ÉTÉ RETOURNÉE PAR LA MESURE
+
+Le lignage écrivait, à propos de `meinMaterial` vs `traegerAnteile` : « si un
+jour elles divergent, c'est la position (`traegerAnteile`) qui a raison sur la
+répartition et la personne (`meinMaterial`) qui a raison sur le plafond ».
+
+**Elles ont divergé le 20.08, et c'est l'inverse qui était vrai** : la ligne du
+magasin donnait « T4-MA-STORNO · 1 » + « Alex · 5 », la carte d'Alex disait
+« 6 Teile bei dir ». Ce sont les MOUVEMENTS qui ont tranché, pas la préférence
+écrite ici : l'Ausgabe de 11:09:05 et la Rückgabe de 11:13:00 portent la même
+note de corrélation `P-n294-20260820-001` — même pièce, rendue au comptoir
+quatre minutes plus tard. **La RÉPARTITION avait tort.** Leçon consignée : une
+prédiction d'autorité inscrite dans un registre n'est pas une preuve ; seule la
+donnée l'est.
+
+**FAIT** : « part d'une personne sur une position (article × Baustelle) ».
+**AUTORITÉ, DÉSORMAIS UNIQUE** : `material/logic.js#traegerAnteile`.
+**ÉCRIVAINS** : `materialRepository.bewegungBuchen` / `#transferBuchen` /
+`#ausgabeStornieren` / `#ausgabeFehlgeschlagen` / `#uebergabeBestaetigen`.
+**DÉCLENCHEUR** : chaque rendu d'écran du module (aucun cache).
+**CONSOMMATEURS** : `#positionsTraeger` (ligne du magasin), `#echtzeitUebersicht`
+(aperçu), `#materialVorschlaege` (radar), `MaterialWaechter` (cloche), et
+**depuis ce tick `#meinMaterial`** (carte du MA) — qui était le second
+producteur et devient un lecteur.
+
+**LA DOUBLE AUTORITÉ EST DONC CLOSE, PAS « SURVEILLÉE ».** `meinMaterial` garde
+sa propre matière (quels couples article × Baustelle me concernent, l'horloge
+`seit`, l'historique) ; la QUANTITÉ, elle, vient de l'autorité.

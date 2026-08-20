@@ -1186,29 +1186,98 @@ export function stornoReichweite(bewegungen, position) {
 //
 //  On sert les porteurs les PLUS RÉCEMMENT servis d'abord : ce sont eux qui ont
 //  déposé ce qui est dehors maintenant. `rest` = ce qu'aucun porteur ne réclame.
+//
+//  n°295 — LE RETOUR AU COMPTOIR NE DÉCHARGEAIT PERSONNE.
+//
+//  Le n°293 avait déjà nommé la maladie pour les unités NUMÉROTÉES : « une
+//  reprise par le Lager porte le `wer` de l'opérateur, qui n'a jamais rien
+//  porté ». Pour les pièces SANS numéro, rien n'avait été fait : le débit
+//  tombait sur l'opérateur, dont le solde négatif était ensuite jeté par le
+//  filtre `> 0`. Un retour rentré au comptoir ne retirait donc RIEN à personne,
+//  et le porteur gardait sa part pour toujours — la répartition n'était plus
+//  qu'un plafonnement de soldes fantômes, où l'ORDRE décidait qui existait.
+//
+//  Mesuré en production le 20.08 sur `P-TEST40-Kegel × T12-C` (6 dehors) :
+//  l'écran du magasin donnait « T4-MA-STORNO · 1 » + « Alex Nguefack · 5 »,
+//  la carte d'Alex disait « 6 Teile bei dir ». Les mouvements tranchent, et
+//  c'est la RÉPARTITION qui avait tort : l'Ausgabe de 11:09:05 à T4-MA-STORNO
+//  porte la note `P-n294-20260820-001 Kampagne Beleg`, et la Rückgabe de
+//  11:13:00 — bookée par le Lager — porte `P-n294-20260820-001 Rueckgabe des
+//  Kampagne-Belegs`. Même pièce, rendue quatre minutes plus tard. T4-MA-STORNO
+//  ne porte RIEN ; les six sont chez Alex. (La somme brute des soldes valait 15
+//  pour une position qui en tient 6 : la dérive était de neuf pièces.)
+//
+//  DEUX RÈGLES, AUCUNE INVENTÉE :
+//  ① Un retour qui DÉFAIT une remise écartée est écarté lui aussi. Le lien est
+//     dans la donnée (`stornoVon` / `fehlschlagVon` / `annahmeVon`, écrits par
+//     `ausgabeStornieren` / `#ausgabeFehlgeschlagen` / `#uebergabeBestaetigen`,
+//     et déjà lus par `meinVerlauf`). C'est la SYMÉTRIE de l'exclusion que ce
+//     bloc revendiquait déjà : on écartait la remise et on gardait sa
+//     contre-écriture, ce qui creusait le trou au lieu de le fermer.
+//  ② Un retour booké par quelqu'un qui n'a jamais porté ICI décharge les
+//     PORTEURS, du plus récemment servi au plus ancien — la règle de service de
+//     ce bloc, appliquée dans l'autre sens. FIFO est réfuté par la production
+//     (il aurait déchargé Alex et laissé T4-MA-STORNO à 1) ; LIFO reproduit
+//     exactement la vérité des mouvements, à chacun des vingt-quatre pas.
+//
+//  CONSÉQUENCE, ET C'EST L'INVARIANT MATERIAL : la somme des soldes vaut
+//  désormais ce que `artikelStand` compte dehors sur la position (une paire
+//  storno/fehlschlag y vaut +n −n = 0 des deux côtés). Les parts ne peuvent
+//  plus totaliser plus que le tout, ni contredire la vue personnelle.
 // ------------------------------------------------------------------
 export function traegerAnteile(bewegungen, { artikelId, baustelle, menge } = {},
   istAusgeschlossen = () => false) {
+  // n°295 : la lecture est désormais CHRONOLOGIQUE (du plus ancien au plus
+  // récent) — un retour ne peut décharger que des porteurs déjà servis.
   const aufBs = [...(bewegungen || [])]
     .filter((x) => x && x.artikelId === artikelId && normName(x.baustelle) === normName(baustelle))
-    .sort((x, y) => String(y.ts || "").localeCompare(String(x.ts || "")));
+    .sort((x, y) => String(x.ts || "").localeCompare(String(y.ts || "")));
+  const raus = (b) => !!b && !!(b.storniert || b.fehlgeschlagen || istAusgeschlossen(b));
+  const jeId = new Map((bewegungen || []).map((b) => [b && b.id, b]));
+  const r2 = (n) => Math.round(n * 100) / 100;
   const saldo = new Map(); const letzteJe = new Map();
+  // Décharger `m` pièces : d'abord celui qui a booké s'il porte vraiment, puis
+  // les porteurs du dernier servi au premier. On ne descend jamais sous zéro :
+  // un solde négatif serait un fantôme de plus, et c'est ce fantôme le défaut.
+  const entlasten = (k0, m) => {
+    let rest = m;
+    const reihe = [...letzteJe.keys()]
+      .sort((x, y) => String(letzteJe.get(y).ts || "").localeCompare(String(letzteJe.get(x).ts || "")));
+    for (const k of (k0 ? [k0, ...reihe.filter((x) => x !== k0)] : reihe)) {
+      if (rest <= 0) break;
+      const s = saldo.get(k) || 0;
+      if (s <= 0) continue;
+      const ab = Math.min(s, rest);
+      saldo.set(k, r2(s - ab)); rest = r2(rest - ab);
+    }
+  };
   for (const b of aufBs) {
-    if (b.storniert || b.fehlgeschlagen || istAusgeschlossen(b)) continue;
+    if (raus(b)) continue;
+    const m = mengeZahl(b.menge) || 0;
+    if (b.typ !== "rueckgabe") {
+      const wer = clean(b.empfaenger);
+      if (!wer) continue;
+      const k = wer.toLowerCase();
+      saldo.set(k, r2((saldo.get(k) || 0) + m));
+      // Chronologique : la dernière écriture vue est la plus récente.
+      if (b.typ === "ausgabe") letzteJe.set(k, b);
+      continue;
+    }
+    // ① la contre-écriture d'une remise écartée s'écarte avec elle. Le lien
+    //   explicite d'abord ; à défaut la `quelle`, que le magasin écrit dans le
+    //   MÊME geste (`ausgabeStornieren`, `#ausgabeFehlgeschlagen`) — mesuré en
+    //   production le 20.08 : 15 storno et 1 fehlschlag, 16 liens sur 16, aucun
+    //   orphelin ; la `quelle` couvre l'écriture d'un jour où il manquerait.
+    const ref = b.stornoVon || b.fehlschlagVon || b.annahmeVon;
+    if (ref ? raus(jeId.get(ref)) : (b.quelle === "storno" || b.quelle === "fehlschlag")) continue;
     // n°293 — UNE UNITÉ NUMÉROTÉE DÉCHARGE CELUI QUI LA TENAIT, pas l'auteur
-    // de l'écriture : une reprise par le Lager porte le `wer` de l'opérateur,
-    // qui n'a jamais rien porté. Sans ça le solde du porteur restait positif et
-    // sa part était prise sur celle de son voisin — mesuré en production le
-    // 20.08 : `1` à T4-MA-STORNO, qui avait rendu son cône, et `5` à Alex
-    // Nguefack, qui en portait SIX. Le registre de l'unité est l'autorité.
-    const halterBei = b.typ === "rueckgabe" && b.einheitNr != null
+    // de l'écriture : le registre de l'unité est l'autorité.
+    const halterBei = b.einheitNr != null
       ? einheitTraeger(b.artikelId, b.einheitNr, bewegungen, b.ts) : null;
-    const wer = clean(halterBei ? halterBei.empfaenger : (b.typ === "rueckgabe" ? b.wer : b.empfaenger));
-    if (!wer) continue;
-    const k = wer.toLowerCase();
-    saldo.set(k, (saldo.get(k) || 0) + (b.typ === "rueckgabe" ? -1 : 1) * (mengeZahl(b.menge) || 0));
-    // `aufBs` est trié du plus récent au plus ancien : le premier vu est le dernier servi.
-    if (b.typ === "ausgabe" && !letzteJe.has(k)) letzteJe.set(k, b);
+    const wer = clean(halterBei ? halterBei.empfaenger : b.wer);
+    // ② personne n'est nommé, ou le nommé ne porte rien ici : ce sont les
+    //    porteurs qui rendent, pas l'opérateur qui tient le stylo.
+    entlasten(wer ? wer.toLowerCase() : "", m);
   }
   const traeger = [...letzteJe.keys()].filter((k) => (saldo.get(k) || 0) > 0)
     .sort((x, y) => String(letzteJe.get(y).ts || "").localeCompare(String(letzteJe.get(x).ts || "")));
@@ -1454,18 +1523,29 @@ export function meinMaterial(inventar, bewegungen, maName) {
     const artikelId = k.slice(0, idx), baustelle = k.slice(idx + 1);
     const a = invById.get(artikelId);
     // Réconciliation : si le LAGER a repris le matériel directement (rueckgabe
-    // bookée par l'opérateur, wer ≠ MA), la part personnelle est plafonnée par
-    // ce qui est RÉELLEMENT encore dehors sur cette Baustelle — sinon la carte
-    // « Noch bei mir » (et le badge) resteraient affichés pour toujours.
-    // n°293 : ce plafond RESTE, mais il n'est plus le seul garde-fou — il est
-    // article-level, donc aveugle dès qu'une pièce non numérotée masque le
-    // retour d'une unité. Les unités, elles, sont désormais jugées une par une
-    // au-dessus ; ce plafond ne rattrape plus que les pièces sans numéro.
+    // bookée par l'opérateur, wer ≠ MA), la part personnelle doit retomber —
+    // sinon la carte « Noch bei mir » (et le badge) resteraient affichés pour
+    // toujours.
+    //
+    // n°295 — CE N'EST PLUS UN PLAFOND, C'EST LA MÊME AUTORITÉ. Le plafond
+    // valait `min(le mien, tout ce qui est dehors sur ce chantier)` : il ne
+    // retranchait pas ce que les AUTRES porteurs détiennent, donc deux hommes
+    // pouvaient revendiquer chacun la totalité de la position. Mesuré en
+    // production le 20.08 sur `P-TEST40-Kegel × T12-C` : Alex Nguefack y lisait
+    // « 6 Teile bei dir » quand la ligne du magasin lui en donnait 5, et
+    // T4-MA-STORNO gardait « 1 » alors qu'il l'avait rendue au comptoir à
+    // 11:13 — sept pièces revendiquées sur une position qui en tient six.
+    // La répartition d'une position est un fait qui a UNE autorité
+    // (`traegerAnteile`, n°265) : cette vue-ci la LIT désormais, exactement
+    // comme la ligne du magasin (`positionsTraeger`, n°294). Les deux écrans
+    // ne peuvent plus se contredire — c'est structurel, plus une coïncidence.
     if (a) {
       const st = artikelStand(a, bewegungen);
       const key = Object.keys(st.jeBaustelle).find((bb) => normName(bb) === normName(baustelle));
-      menge = Math.min(menge, key ? st.jeBaustelle[key] : 0);
-      menge = Math.round(menge * 100) / 100;
+      const { anteile } = traegerAnteile(bewegungen,
+        { artikelId, baustelle, menge: key ? st.jeBaustelle[key] : 0 });
+      const meins = anteile.find((t) => normName(t.name) === normName(maName));
+      menge = meins ? Math.round(meins.menge * 100) / 100 : 0;
       if (menge <= 0) continue;
     }
     out.push({ artikelId, name: a ? a.name : artikelId, code: a ? matArtikelCode(a) : "",

@@ -490,3 +490,35 @@ objet neuf, aucun compte touché.
 | réserve | `MaterialVorschlaege.jsx` **déployé sans verdict écran** — `VORSCHLÄGE DES RADARS (0)`, KPI Überfällig **0** : aucune position échue n'existe. Ligne `P3` neuve avec sa sortie de réserve |
 | ce qui reste | ligne **`P1` neuve** : `meinMaterial` (**6**) et `traegerAnteile` (**5**) se contredisent à l'écran sur Alex Nguefack — divergence **révélée**, non créée, par ce tick |
 | preuves | `n294-01-etatB-zuletzt-bei-t4-ma-storno.png` · `n294-02-etatA-corrige-deux-porteurs.png` · `n294-03-ma-alex-6-teile-bei-dir.png` · `n294-reseau.txt` |
+
+
+## 20.08 · n°295 — PREUVES DEVENUES `STALE` PAR CE CORRECTIF
+
+`material/logic.js#traegerAnteile` et `#meinMaterial` ont changé. Le chemin
+d'impact (IMPACT-GRAPH, section n°295) atteint les preuves suivantes : elles
+restent `PASS-JOUE`, leur fraîcheur passe à `STALE`, et le retest minimal est
+mis en file.
+
+| unité | verdict conservé | fraîcheur | pourquoi ce chemin |
+|---|---|---|---|
+| n°264 — l'aperçu nomme chaque porteur avec sa part | `PASS-JOUE` | `STALE` | l'aperçu lit `traegerAnteile` (logic.js l. 878) ; deux de ses cas ont dû être réécrits (⑦) ou complétés (⑨ ⑩) |
+| n°265 — la cloche « Rückgabe fällig » relance le porteur | `PASS-JOUE` | `STALE` | `MaterialWaechter.jsx` l. 49 lit la même autorité |
+| n°290 — l'horloge `seit` date ce qui est encore là | `PASS-JOUE` | `STALE` | `seitFuerMenge` reçoit désormais une `menge` produite par l'autorité |
+| n°293 — une unité numérotée est un objet | `PASS-JOUE` | `STALE` | la branche `einheitNr` a été déplacée dans la boucle chronologique |
+| n°294 — « noch bei » nomme qui porte | `PASS-JOUE` | **re-mesuré FRESH ce tick** | la puce et le contact ont été relus à l'écran sur `index-BOzQvyj0.js` : « 👤 noch bei Alex Nguefack · 6 » + « 💬 WhatsApp Alex Nguefack » (`wa.me/491635136353`) |
+
+**AUCUNE LIGNE `PASS-JOUE` NEUVE CE TICK.** La ligne `P1` l.147 reste `OPEN` :
+son correctif est écrit, déployé et re-mesuré aux deux écrans, mais le serveur
+navigateur s'est figé avant la carte MA de T4-MA-STORNO et avant le balayage
+console/réseau. Un échec d'outil ne fabrique pas une preuve.
+
+| ce qui EST prouvé à l'écran | chunk `index-BOzQvyj0.js` (vérifié aux deux bouts : `script[src]` ET `/index.html` en `no-store`) |
+|---|---|
+| profil | **Geschäftsführung** ; vue MA atteinte par le **sélecteur de profil**, jamais par un compte désactivé ; jamais de `Abmelden` |
+| écran 1 — Lager | `Material-QR ▸ RÜCKGABEN OFFEN (1)` : « 📦 P-TEST40-Kegel · 🚧 T12-C · **6 draußen · seit 20.08.2026** · 👤 noch bei **Alex Nguefack · 6** » ; KPI « 1 Artikel draußen · 1 Baustellen mit Material · **6 Menge draußen** · 0 Überfällig » |
+| écran 2 — aperçu | `ECHTZEIT-ÜBERSICHT (31)` : **2** · Alex · T12-C · UNTERWEGS · + **2** · Alex · T12-B · UNTERWEGS · + **4** · Alex · T12-C · ZUGEWIESEN → **2 + 4 = 6** sur T12-C ; T4-MA-STORNO absent |
+| écran 3 — carte du MA | vue Mitarbeiter d'Alex Nguefack ▸ Material : « **NOCH BEI MIR (1)** · P-TEST40-Kegel · **6** · 🚧 T12-C · 🕒 seit 20.08.2026, 08:24 » ; KPI « 1 offene Positionen · **6 Teile bei dir** · 1 Baustellen · 0 in Prüfung » |
+| voisin re-mesuré | la surface du **n°294** : « 💬 WhatsApp Alex Nguefack » → `wa.me/491635136353`, texte juste ; plus de chip 📵 |
+| banc | `src/modules/material/__tests__/n295-der-tresen-entlastete-niemanden.test.js` — **23/23**, deux étages (UNIT ①→⑭ dont le TÉMOIN ⑤ qui rejoue l'ancienne règle et rend **exactement** l'écran mesuré ; KETTE ⑮→㉓ par `materialRepository` — remise, reprise au comptoir, storno, transfert — et le vrai module `notifications`) |
+| suite complète | **8471/8471**, 551 fichiers · lint **0** · build et deploy sans erreur |
+| ce qui n'est PAS prouvé | la carte MA de **T4-MA-STORNO** (doit être vide ; **1** avant le correctif) · `browser_console_messages` niveau error · `browser_network_requests` |

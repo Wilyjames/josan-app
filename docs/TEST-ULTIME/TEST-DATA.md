@@ -422,3 +422,20 @@ porte désormais **quatre** sorties valides du 20.08 (`07:45 · 2`, `08:24 · 2`
 couvrantes est celle de `08:24`. Toute preuve écran qui cite un `seit` sur cette
 position doit donc lire **`20.08.2026, 08:24`**, plus `07:45`.
 
+
+
+## 20.08 · n°295 — objets de production touchés
+
+**AUCUNE DONNÉE CRÉÉE, MODIFIÉE NI DÉTRUITE EN PRODUCTION CE TICK.** Aucun geste
+d'écriture n'a été joué : le différentiel est pris **entre deux builds sur la
+même donnée**. Les objets `P-*` cités sont ceux du terrain existant.
+
+| objet | id / clé | état à la fin du tick |
+|---|---|---|
+| `P-TEST40-Kegel` | `8437e1c3-1789-4b3f-974c-2f37c4dafd86` · code `M-DAFD86` | 4 im Lager · 6 draußen · gesamt 10 |
+| position `P-TEST40-Kegel × T12-C` | — | **6 dehors, toutes chez Alex Nguefack** (`alex-nguefack`) ; T4-MA-STORNO (`74mhuf0`) n'y porte plus rien |
+| deux Übergaben Depot non confirmées | `P-n290-20260820-001` | inchangées (2 pièces sur T12-C, 2 sur T12-B) — ce sont les deux lignes `unterwegs` de l'aperçu, pas une panne |
+| corrélation qui a tranché le litige | `P-n294-20260820-001` | l'Ausgabe de 11:09:05 et la Rückgabe de 11:13:00 portent la même note : c'est elle qui prouve que la pièce de T4-MA-STORNO est rentrée |
+
+Objets `P-*` créés par le banc : aucun en production (tout se joue en mémoire,
+`setDemo(true)`, préfixe `P-n295`).

@@ -682,3 +682,25 @@ lisible, gratuite, et six mois de rendus peuvent passer sans que personne la
 lise. Le repère pour la prochaine fois : **quand une écriture porte un
 identifiant d'objet (`einheitNr`, un id de pièce, un numéro de série), tout
 lecteur qui raisonne en quantité est suspect.**
+
+
+## 20.08 · n°295 — LE GESTE « RENDRE AU COMPTOIR » N'ATTEIGNAIT PAS SON EFFET
+
+geste écran : `Material-QR ▸ ↩ Zurücknehmen` (le LAGER saisit, pas le porteur)
+→ commande : `materialRepository.bewegungBuchen({ typ: "rueckgabe", wer: <opérateur> })`
+→ écriture : `state:material.bewegungen` += une Rückgabe, `wer` = l'opérateur
+→ **DÉCLENCHEUR QUI MANQUAIT** : la règle « une reprise décharge celui qui TENAIT »
+  (n°293) n'était armée que si `einheitNr != null`. Pour une pièce sans numéro,
+  l'effet n'atteignait aucun porteur : le débit tombait sur un non-porteur et son
+  solde négatif était jeté. **La commande partait, l'effet n'arrivait pas.**
+→ consommateurs restés faux : `#positionsTraeger` → puce « noch bei » ;
+  `#echtzeitUebersicht` → aperçu ; `#meinMaterial` → carte du MA ;
+  `MaterialWaechter` → cloche « Rückgabe fällig ».
+→ **DEPUIS CE TICK** : toute Rückgabe décharge un porteur — nommé s'il l'est
+  (`wer` porteur, ou registre de l'unité), sinon le dernier servi. L'effet
+  atteint les quatre écrans dans le même rendu.
+
+**NO-REENTRY** : rejouer la même reprise n'est pas idempotent *par nature* (deux
+reprises = deux pièces rendues), et ce n'est pas le sujet ici ; ce qui est prouvé,
+c'est qu'une reprise unique produit **un** effet unique sur **un** porteur
+(banc `n295` ⑯) et jamais un solde négatif (banc ⑧).

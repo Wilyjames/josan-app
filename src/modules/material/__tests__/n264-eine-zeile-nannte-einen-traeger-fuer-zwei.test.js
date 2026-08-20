@@ -107,17 +107,27 @@ describe("n264 UNIT — l'aperçu nomme CHAQUE porteur, avec SA part", () => {
     expect(dr[0].menge, "et Chris garde SA pièce — il n'hérite pas de celles de Bertan").toBe(1);
   });
 
-  it("⑦ un retour booké par le LAGER (wer ≠ porteur) ne fabrique aucune ligne fantôme", () => {
-    // Le magasin reprend 1 pièce lui-même : le solde personnel de Bertan reste
-    // à 2, mais il n'y a plus que 2 pièces dehors en tout. Le total est
-    // l'autorité — la répartition sert les plus récemment servis d'abord.
+  it("⑦ un retour booké par le LAGER (wer ≠ porteur) DÉCHARGE un porteur — n°295", () => {
+    // Le magasin reprend 1 pièce lui-même. Il n'y a plus que 2 pièces dehors.
+    //
+    // ⚠ ATTENDU RÉÉCRIT LE 20.08 PAR LE n°295, ET IL FAUT LE DIRE. Ce cas
+    // n'est pas venu d'un écran : il attendait « le plus récemment servi garde
+    // la sienne » (Chris 1 + Bertan 1), ce qui n'était pas une règle métier
+    // mais la TRACE de la panne — personne n'étant déchargé, le plafond
+    // redistribuait des soldes fantômes et l'ORDRE décidait qui existait.
+    // La production a tranché le 20.08 sur `P-TEST40-Kegel × T12-C` : l'Ausgabe
+    // de 11:09:05 à T4-MA-STORNO et la Rückgabe de 11:13:00 au comptoir portent
+    // la MÊME note `P-n294-20260820-001` — la pièce rendue est celle du dernier
+    // servi. C'est aussi la règle que le module écrit déjà deux fois (« les
+    // PLUS RÉCENTES d'abord », `stornoReichweite` / n°147).
     const rueckLager = { id: "b-4", artikelId: A, typ: "rueckgabe", menge: 1, baustelle: BAU,
       wer: "Lager-Operator", zustand: "einsatzbereit", ts: "2026-08-18T21:46:00Z" };
     const rows = zeilen([AUS_BERTAN, AUS_CHRIS, rueckLager]);
     const dr = draussen(rows);
     expect(dr.reduce((s, r) => s + r.menge, 0), "2 dehors, pas 3").toBe(2);
     expect(rows.reduce((s, r) => s + r.menge, 0), "et le bestand est toujours là").toBe(ART.bestand);
-    expect(beiName(dr, CHRIS).menge, "le plus récemment servi garde la sienne").toBe(1);
+    expect(beiName(dr, CHRIS), "sa pièce est celle qui vient de rentrer").toBeUndefined();
+    expect(beiName(dr, BERTAN).menge, "les deux siennes sont toujours dehors").toBe(2);
   });
 
   it("⑧ sans nom, la ligne reste « auf Baustelle angekommen » — telle qu'elle était", () => {
@@ -145,16 +155,24 @@ describe("n264 UNIT — l'aperçu nomme CHAQUE porteur, avec SA part", () => {
   it("⑨ un mouvement STORNIERT n'est chez personne — pas de solde fantôme", () => {
     // Les quatre lignes annulées du 18.08, telles que le Journal les porte,
     // + les deux remises vivantes du 19.08.
+    // ⚠ FIXTURE COMPLÉTÉE LE 20.08 (n°295) : la Rückbuchung d'un Storno porte
+    // en production `quelle: "storno"` et `stornoVon: <id de la remise>` —
+    // `materialRepository.ausgabeStornieren` les écrit dans le MÊME geste
+    // (repository.js l. 552-557), et la production le confirme (mesuré le
+    // 20.08 : 15 storno, 15 liens, aucun orphelin). Le fixture n'en portait
+    // que la `notiz` : il n'était pas fidèle au Journal qu'il prétend rejouer,
+    // et c'est ce lien qui permet d'écarter la contre-écriture d'une remise
+    // déjà écartée. Les nombres attendus, eux, ne bougent pas d'un pouce.
     const annule = (id, menge, empf, ts) => ({ id, artikelId: A, typ: "ausgabe", menge,
       baustelle: BAU, empfaenger: empf, storniert: true, ts });
-    const rueckLager = (id, menge, ts) => ({ id, artikelId: A, typ: "rueckgabe", menge,
+    const rueckLager = (id, menge, ts, stornoVon) => ({ id, artikelId: A, typ: "rueckgabe", menge,
       baustelle: BAU, wer: "wilfried_r@yahoo.fr", zustand: "einsatzbereit",
-      notiz: "Storno der Ausgabe", ts });
+      notiz: "Storno der Ausgabe", quelle: "storno", stornoVon, ts });
     const dr = draussen(zeilen([
-      annule("s1", 2, BERTAN, "2026-08-18T21:41:00Z"), rueckLager("r1", 2, "2026-08-18T21:44:00Z"),
-      annule("s2", 1, CHRIS, "2026-08-18T21:42:00Z"), rueckLager("r2", 1, "2026-08-18T21:44:30Z"),
-      annule("s3", 1, CHRIS, "2026-08-18T21:58:00Z"), rueckLager("r3", 1, "2026-08-18T21:58:30Z"),
-      annule("s4", 1, BERTAN, "2026-08-18T21:59:00Z"), rueckLager("r4", 1, "2026-08-19T00:00:00Z"),
+      annule("s1", 2, BERTAN, "2026-08-18T21:41:00Z"), rueckLager("r1", 2, "2026-08-18T21:44:00Z", "s1"),
+      annule("s2", 1, CHRIS, "2026-08-18T21:42:00Z"), rueckLager("r2", 1, "2026-08-18T21:44:30Z", "s2"),
+      annule("s3", 1, CHRIS, "2026-08-18T21:58:00Z"), rueckLager("r3", 1, "2026-08-18T21:58:30Z", "s3"),
+      annule("s4", 1, BERTAN, "2026-08-18T21:59:00Z"), rueckLager("r4", 1, "2026-08-19T00:00:00Z", "s4"),
       AUS_BERTAN, AUS_CHRIS,
     ]));
     expect(dr.length, "l'histoire annulée ne recolle pas les deux lignes en une").toBe(2);
@@ -163,10 +181,13 @@ describe("n264 UNIT — l'aperçu nomme CHAQUE porteur, avec SA part", () => {
   });
 
   it("⑩ une Übergabe FEHLGESCHLAGEN ne laisse pas non plus de solde", () => {
+    // Même complément qu'en ⑨ : `#ausgabeFehlgeschlagen` écrit `quelle:
+    // "fehlschlag"` + `fehlschlagVon` (repository.js l. 413-415).
     const rate = { id: "f1", artikelId: A, typ: "ausgabe", menge: 2, baustelle: BAU,
       empfaenger: CHRIS, uebergabeArt: "depot", fehlgeschlagen: true, ts: "2026-08-18T21:30:00Z" };
     const rueckLager = { id: "f2", artikelId: A, typ: "rueckgabe", menge: 2, baustelle: BAU,
-      wer: "wilfried_r@yahoo.fr", zustand: "einsatzbereit", ts: "2026-08-18T21:31:00Z" };
+      wer: "wilfried_r@yahoo.fr", zustand: "einsatzbereit",
+      quelle: "fehlschlag", fehlschlagVon: "f1", ts: "2026-08-18T21:31:00Z" };
     const dr = draussen(zeilen([rate, rueckLager, AUS_BERTAN]));
     expect(dr.length).toBe(1);
     expect(dr[0].empfaenger, "la livraison ratée n'a jamais été chez Chris").toBe(BERTAN);

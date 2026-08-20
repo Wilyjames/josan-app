@@ -220,3 +220,17 @@ la campagne.
 | **§ Material — « Bei Nichtrückgabe direkt den Träger anschreiben »** (Wortlaut l. 137 : « il doit pouvoir suivre tt ces materiel en **temps reel** ») | `material/logic.js#positionsTraeger` → `traegerAnteile` → `MaterialVerfolgung.jsx` (ligne + contacts) et `MaterialVorschlaege.jsx` (carte `rueckgabe_faellig`) | **`n°294`, 20.08, `index-BMq-Zt_M.js`** : la ligne nomme désormais **tous** les porteurs avec leur part — « 👤 noch bei **T4-MA-STORNO · 1** · 👤 noch bei **Alex Nguefack · 5** » — et arme **un contact par porteur** (`wa.me/491635136353`). Le mot du Wortlaut est **Träger**, celui qui porte : c'est lui qu'on écrit. La consigne à l'écran a suivi (« … die Träger anschreiben, **die es noch haben** », six langues) | `COVERED` · défaut `n°294` `PASS-JOUÉ` · ⚠ la surface **Vorschlag** de la même clause reste `RESERVE` (aucune position échue à l'écran, ligne `P3`) |
 | **§ Material — suivi en temps réel** (l.137, verbatim : « le bestant radar ds materiel doit etre rempli ds l application..il doit pouvoir rassembler le nombre de materiel qu il ya ds le laga..ca doit etre l inventaire de tout les materiel du laga..et **il doit pouvoir suivre tt ces materiel en temps reel** ») — portée **retenue ici** : le suivi doit dire *où* est le matériel **et depuis quand**, en temps réel | RETEST `P2` l.139 (`n°290`, 20.08) | — | — | `material/logic.js#seitFuerMenge` → `#offeneRueckgaben` / `#meinMaterial` | **COVERED** — quatre écrans lus avec leurs valeurs sur un différentiel complet (A `07:45` → B `08:24` + `12:26` → A′ `08:24`) ; la date suit le mouvement **à la minute**, aux deux bouts, et commande aussi l'ordre de la liste de réclamation | `40b06417` |
 | **§ Material — le Radar « selon les seuils »** (même clause l.137, glose : « Le Radar = alerte de réappro/**retour selon les seuils** ») | RETEST `P2` l.139 (constat) | — | — | `legacy/App.jsx` l.6248 (`radar`) et l.6505-6509 | **RESERVE** — le seuil n'est pas nommé par le Wortlaut, et l'écran (« älter als 7 Tage ») ne dit pas ce que le code fait (`ueberfaellig`). Mesuré le 20.08 : `RÜCKGABE-RADAR (0)` alors que 6 pièces sont dehors depuis le matin. **Gelé** : `FRAGEN-WILFRID` **Q5**, ligne `P3` l.146, aucun code touché | `40b06417` |
+
+
+## 20.08 · n°295
+
+| clause | l. | TEST / K / AXE | fonction / nœud | preuve écran | état | commit |
+|---|---|---|---|---|---|---|
+| « il doit pouvoir suivre tt ces materiel en **temps reel** » | 137 | RETEST `P1` l.147 | `material/logic.js#traegerAnteile` (autorité) · `#meinMaterial` (lecteur) · `#echtzeitUebersicht` · `#positionsTraeger` | trois écrans, même position, même nombre : Lager « noch bei Alex Nguefack · **6** » · aperçu **2 + 4** · carte MA « **6 Teile bei dir** » | `COVERED` pour la QUANTITÉ par porteur ; la clause reste ouverte ailleurs | ce tick |
+| « Bei Nichtrückgabe direkt den **Träger** anschreiben » | 137 | RETEST `P1` l.147 (voisin du n°294) | `MaterialVerfolgung.jsx` → `positionsTraeger` | « 💬 WhatsApp Alex Nguefack » → `wa.me/491635136353` | `COVERED` (re-mesuré sur le nouveau chunk) | ce tick |
+
+**RIEN N'A ÉTÉ ÉCRIT DANS `ANFORDERUNGEN-WORTLAUT.md`** — lecture seule, sans
+exception. Aucune règle métier n'a été inventée ce tick : l'ordre de décharge
+(dernier servi d'abord) est la convention DÉJÀ écrite deux fois dans le module
+(`traegerAnteile`, `stornoReichweite`) et le sens inverse est réfuté par la
+production (notes de corrélation `P-n294-20260820-001`, banc ⑤ et ⑭).

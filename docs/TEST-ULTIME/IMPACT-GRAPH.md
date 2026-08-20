@@ -1894,3 +1894,32 @@ Les deux nœuds répondent, sur le **même homme, la même position, le même
 instant**, **6** et **5**. Mesuré le 20.08 à 13:50. Ce n'est pas une arête
 neuve — c'est une arête que le `n°294` a rendue **lisible** en chiffrant la
 puce. Ligne `P1` de la `RETEST-QUEUE`, invariants IDENTITY / SINGLE_SOURCE.
+
+
+## n°295 — 20.08 · le comptoir ne déchargeait personne (arêtes redressées)
+
+`materialRepository.bewegungBuchen` / `#transferBuchen` / `#ausgabeStornieren`
+(écrivains de `state:material.bewegungen`)
+→ **`material/logic.js#traegerAnteile`** — L'AUTORITÉ de « qui porte quoi sur une
+position » (n°265). Lecture désormais CHRONOLOGIQUE ; une Rückgabe bookée par un
+non-porteur décharge les porteurs (dernier servi d'abord) ; la contre-écriture
+d'une remise écartée (`stornoVon` / `fehlschlagVon`, sinon `quelle`) s'écarte
+avec elle.
+→ consommateurs (tous établis par le code, aucun supposé) :
+   · `#positionsTraeger` → `MaterialVerfolgung.jsx` (puce « noch bei », contact)
+   · `#materialVorschlaege` → `MaterialVorschlaege.jsx` (carte du radar)
+   · `#echtzeitUebersicht` (l. 878) → table ECHTZEIT-ÜBERSICHT
+   · `MaterialWaechter.jsx` l. 49 → `notifications/ereignisse#rueckgabeFaelligNotifikationen`
+   · **ARÊTE NEUVE** `#meinMaterial` (l. 1464+) → il ne recalcule plus : il LIT
+     `traegerAnteile` et y prend sa part → `MaterialMaBereich.jsx`
+     (« NOCH BEI MIR », KPI « Teile bei dir », badge de l'onglet Material)
+
+**ARÊTE RETIRÉE** : `#meinMaterial` → `#artikelStand.jeBaustelle` comme *plafond*
+de la part personnelle (l'appel demeure, mais seulement pour donner à l'autorité
+la menge de la position). Le fait « part d'une personne sur une position » n'a
+donc plus qu'un producteur.
+
+**PREUVES À REVALIDER PAR CETTE ARÊTE** (marquées STALE dans PASS-REGISTRY) :
+n°264 (aperçu par porteur), n°265 (cloche « Rückgabe fällig »), n°290 (l'horloge
+`seit`, qui lit `meinMaterial`), n°293 (unités numérotées), n°294 (« noch bei »
++ contact), et la ligne `P1` l.147 elle-même.

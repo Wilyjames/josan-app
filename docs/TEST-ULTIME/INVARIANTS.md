@@ -1747,3 +1747,28 @@ contredire à l'écran serait un défaut IDENTITY, pas une préférence ». La
 contradiction est mesurée → ligne `P1` de la `RETEST-QUEUE`. **Cet invariant
 n'est donc PAS clos pour le module `material`** tant que cette ligne est
 ouverte.
+
+
+## 20.08 · n°295 — MATERIAL passe de « au plus » à « exactement »
+
+**AVANT** : la somme des parts nommées valait *au plus* ce que la position tient,
+parce qu'un plafond la rabotait. Les soldes bruts, eux, dérivaient sans limite —
+mesuré sur `P-TEST40-Kegel × T12-C` : **15 revendiquées pour 6 réellement
+dehors**. Le plafond sauvait l'apparence de la ligne du magasin ; il ne sauvait
+pas la vue personnelle, qui plafonnait *chacun* par le TOTAL de la position —
+d'où **7 pièces revendiquées par deux hommes** (Alex 6 + T4-MA-STORNO 1) sur une
+position qui en tient 6.
+
+**MAINTENANT** : chaque Rückgabe décharge un porteur (ou personne, si aucun n'est
+servi), et la contre-écriture d'une remise écartée s'écarte avec elle. La somme
+des soldes vaut donc ce que `artikelStand` compte dehors sur la position — une
+paire storno/fehlschlag y valant `+n −n = 0` des deux côtés. Prouvé au banc
+`n295` ③ (« les soldes réels totalisent six ») et ⑧ (aucun solde négatif).
+
+· **MATERIAL** — refermé sur cette position : `6 = 6` à l'écran du magasin, à
+  l'aperçu (2 unterwegs + 4 zugewiesen) et sur la carte du MA.
+· **IDENTITY** — refermé sur le même homme aux deux écrans : Alex Nguefack **6**
+  et **6**. ⚠ **reste à mesurer** : la carte de T4-MA-STORNO doit être VIDE
+  (elle affichait **1**) — prouvé au banc, pas encore à l'écran (BROWSER-WEDGED).
+· **SINGLE_SOURCE** — refermé : la part d'une personne sur une position n'a plus
+  qu'un producteur, `traegerAnteile`. Cinq lecteurs, une vérité.
