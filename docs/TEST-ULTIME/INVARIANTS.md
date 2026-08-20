@@ -1328,3 +1328,31 @@ fois : le témoin `T14-MA-B` (`2 · 15:00`) et `T14-MA-C` (`0 · 0:00`) sont
 **SINGLE_SOURCE — non sollicité par cette unité** : aucune autorité concurrente
 n'a été mise en jeu ; `state:ist` est le seul porteur du fait « Ist-Zeit d'une
 Schicht », et `berechneLohnMonat` en est le consommateur unique mesuré ici.
+
+---
+
+## IDENTITY — RETEST `P3` l.106 (`n°271`) · défaut `n°284` · 2026-08-20
+
+**IDENTITY — CASSÉ, DANS LE REGISTRE DES EXIGENCES LUI-MÊME.** Ce n'est pas un
+objet métier qui perd son identité ici : c'est **la règle**. Depuis le commit
+`11611c0d` (20.08 03:23), deux exigences distinctes du Wortlaut portent le
+**même** numéro de registre `155` — « UNE FACTURE, UN CHANTIER, UNE SEULE
+AUTORITÉ » (19.08, l. 644) et « LE RÉGLAGE `ÜZ %` ET LA COLONNE `ÜZ` RESTENT »
+(20.08, l. 669). Mesuré par `szenario.28-rezeptur › 1.4` : **139 occurrences
+pour 138 numéros distincts**. Établi par git, pas supposé : à `11611c0d~1` le
+registre était **sans doublon**.
+
+La conséquence est exactement celle que l'invariant décrit : **une citation ne
+désigne plus un objet unique.** « Wortlaut 155 » — écrit trois fois dans
+`WORTLAUT-COVERAGE` et une fois à la ligne `P3` l.131 de la file — cesse d'être
+une adresse. *(Vérifié citation par citation ce jour : les quatre visent
+l'entrée du 19.08 ; aucune ne vise l'entrée `ÜZ`. L'ambiguïté est donc réelle
+mais aucune preuve existante ne s'est trompée de règle.)*
+
+**NON RÉPARÉ, ET C'EST DÉLIBÉRÉ** : `docs/ANFORDERUNGEN-WORTLAUT.md` est en
+lecture seule pour un worker — l'interdit ne souffre aucune exception, pas même
+pour changer un chiffre. `Q4` ouverte, sujet gelé.
+
+**MONEY · TIME · MATERIAL · STATUS · SINGLE_SOURCE — non touchés** : ce tick
+n'a modifié aucune ligne de code applicatif et n'a écrit aucun objet en
+production.

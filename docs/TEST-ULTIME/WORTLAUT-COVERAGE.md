@@ -148,3 +148,23 @@ les 323 factures sans semaine chargée sont l'état NORMAL.
 | **Wortlaut l. 23 (§ Exports)** — « Export Lohn idéalement **compatible DATEV** et PDF pour le Steuerberater » — volet **identité de la ligne** | RETEST `P1` l.129 (constat) · nouvelle ligne `P1` à la file | — | — | `modules/lohn/logic.js#datevZeilen` (`let laNext = 8100` · `laFor(z.name)`) · `#csvDatev` · `KATEGORIE_LOHNART` (contre-exemple : vraies constantes) | **MESURÉ SUR LE FICHIER REMIS.** Le numéro de Lohnart d'un Zuschlag est attribué **dans l'ordre de première apparition de l'export**, pas par la nature du Zuschlag : régle `Nachtzuschlag` active → `8100 Nacht · 8101 Sonntag · 8102 Feiertag` ; désactivée → `8100 **Sonntag** · 8101 **Feiertag**` — même mois, même Mitarbeiter, mêmes euros. Le ledger du 17.08 porte `8102 = « Überzeit (ÜZ) »` pour ce même couple | — | **`OPEN`** — la clause ne nomme aucun numéro et le plan comptable appartient au Steuerberater : **`Q3` ouverte dans `FRAGEN-WILFRID.md`, sujet GELÉ**. Aucun code touché |
 | **(20)** — le DATENCENTER doit être **DYNAMIQUE et SYNCHRONE** avec toute l'app | ANFORDERUNGEN-WORTLAUT.md:274-280 — « le datencenter devrait etre dynamiqu et synchrone avec toute l application..,, » → *« … apparaît ou disparaît IMMÉDIATEMENT dans le centre — y compris quand la modification vient d'un **AUTRE utilisateur** — sans rechargement. »* | `n°283` + **RETEST `P1` l.132** (20.08) | — | — | `legacy/App.jsx#refresh` (`lade` des 20 clés `state:*` **et** branche `plan:week:<tag>`) · `lib/storage.js#antwortAnwenden`/`#seitherGeschrieben`/`#kuerzlichGeschrieben`/`#sGet` · `supabase.js#storage.subscribe` (`postgres_changes`) · `data/repositories/planung.js#kv.readWeek` · `lib/woche.js#unpackWeek` | **JOUÉ À L'ÉCRAN, TROIS BEREICHE, SANS AUCUN RECHARGEMENT** — écriture par le pont brut `window.storage.set` (aucune estampille locale ⇒ indiscernable d'un autre appareil) : ① Wochenplan `.wm-grid` **0 → 1 carte** (`P-N283-FERN · 08:00-16:00`, colonne « 10 MO ») **→ 0**, sélecteur resté sur `KW 33 · 10.08-16.08.76` ; ② Mitteilungen `Alain Pierre Nguemnang` `— noch keine Nachrichten —` → **tête de liste**, `P-N283-FERN-CHAT`, `20.08.` → rendu ; ③ Lohn-Monat `4:00 / 88,00 € / 81,02 €` → `4:30 / 99,00 € / 92,02 €` → **retour au centime**. `console error` 0 · **2 802 `/rest/v1/` toutes `[200]`** | (commit registres du 20.08) | **`COVERED`** — pour les trois Bereiche joués (Planung, Kommunikation, Lohn). Portée dite : les 18 autres clés `state:*` traversent le **même corps de `lade`**, sans branche propre ; deux clés de deux Bereiche prouvent le CHEMIN, pas 18 écrans |
 | **(39)** — SYNCHRONICITÉ, ECHTZEIT, notifications optimisées | ANFORDERUNGEN-WORTLAUT.md:484-490 — « ajoute dans le cachier de charge , synchronicite , echtzeit dans l app..systeme de notification doit etre optimiser.. » → *« une modification dans un module se reflète immédiatement dans tous les modules concernés, sans double saisie et sans rechargement »* | **RETEST `P1` l.132** (20.08) | — | — | même chaîne que (20) · **plus** `App.jsx` l.694 `planifie` (débounce 180 ms) · l.695 filet 15 s · l.692 `queryClient.invalidateQueries()` · l.5255-5257 (auto-lecture d'un fil ouvert) | **volet « modification d'un module → autres modules » JOUÉ** : un changement de `state:ist` (module Planung/Durchführung) se reflète immédiatement dans **Lohn-Monat** (module Verwaltung) — `4:00 → 4:30`, `88,00 € → 99,00 €` — sans double saisie et sans rechargement. La boucle notification est prouvée entière : arrivée distante → rendu → **réaction locale** (`rd:true` réécrit) | (commit registres du 20.08) | **`COVERED`** pour le volet *echtzeit inter-modules*. **Reste `OPEN`** : le volet « système de notification **optimisé** » (le mot vise une qualité de notification, pas une propagation) — non jugé par cette unité, non déguisé en vert |
+
+---
+
+## ⚠ 20.08 — LE NUMÉRO `155` DÉSIGNE DEUX RÈGLES (défaut `n°284`)
+
+Depuis le commit `11611c0d` (20.08 03:23), `docs/ANFORDERUNGEN-WORTLAUT.md`
+porte **deux** entrées `[→ (155)` :
+
+* **l. 644** — « UNE FACTURE, UN CHANTIER, UNE SEULE AUTORITÉ » (19.08) ;
+* **l. 669** — « LE RÉGLAGE `ÜZ %` ET LA COLONNE `ÜZ` RESTENT » (20.08).
+
+**Les citations de `155` de ce registre** (lignes 140 et 143 ci-dessus) **et**
+celle de la ligne `P3` l.131 de la `RETEST-QUEUE` visent toutes la **PREMIÈRE** —
+celle du 19.08, sur l'autorité unique d'une facture. Aucune ne vise l'entrée
+`ÜZ`. Vérifié ce jour, citation par citation.
+
+Tant que `Q4` n'est pas tranchée, **le numéro seul ne suffit plus à désigner une
+règle** : toute citation nouvelle de `155` doit nommer son volet en clair. Le
+Wortlaut n'a **pas** été modifié — il est en lecture seule pour un worker, et ce
+défaut ne fait pas exception.

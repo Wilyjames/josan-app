@@ -632,3 +632,113 @@ déterministe des deux côtés du correctif.
 **Aucune ligne FLAKY ouverte pour le `n°283`.** La contention du `n°271` reste
 la seule divergence documentée de la campagne, et elle n'a **pas** reparu ici :
 suite complète **8 302/8 302** en un seul passage.
+
+---
+
+## 20.08 · contention `n°271` — **SEPTIÈME** mesure : **ON A ENFIN CHRONOMÉTRÉ CE QU'ON ACCUSAIT**
+
+Les six mesures précédentes décrivaient toutes le **symptôme** (des expirations
+qui se déplacent de fichier en fichier) et convergeaient vers une **cause
+nommée mais jamais chiffrée** : « les six bancs d'analyse statique relisent
+l'arbre des sources ». Ce tick a fait la seule chose qui manquait — **mesurer
+cette dépense** au lieu de la supposer.
+
+### ① l'arbre, et ce qu'il coûte vraiment
+
+| grandeur | valeur mesurée |
+|---|---|
+| fichiers `.js/.jsx` sous `src`, hors `__tests__` | **289** — 7 536 680 octets |
+| fichiers `.js/.jsx` sous `src`, bancs compris | **830** — 12 994 509 octets |
+| lecture INTÉGRALE à vide, 1ᵉʳ passage | **213,6 ms** |
+| … 2ᵉ et 3ᵉ passages (cache disque chaud) | **41,3 ms** · **36,8 ms** |
+
+### ② les six scanners joués SEULS, avec `stammdaten`
+
+`76/76` verts — **`Duration 3,22 s`** (`transform 5,79 s`, `import 6,16 s`,
+`tests 4,07 s`).
+
+| test | coût mesuré |
+|---|---|
+| `cloche-tous-profils ⑦` — **la victime du 19.08 (32 929 ms) et du 20.08 (22 229 ms)** | **60 ms** |
+| `stammdaten`, son test le plus cher | **148 ms** |
+| `n173 ⑩` · `n171 ⑨` · `n124 ①` | 1 081 ms · 887 ms · 845 ms |
+
+### ③ la même lecture d'arbre, 14 fois, PENDANT la suite complète
+
+médiane **183 ms** · min **46,5 ms** · max **3 938,7 ms**.
+
+### ④ ce que ça réfute
+
+Mettre l'arbre en cache économiserait **au mieux ~4 s** sur un test mort à
+**32 929 ms**. Il manque un facteur **8**. **La lecture d'arbre n'est pas la
+dépense qui tue** — et le correctif que la file prescrivait depuis le 19.08
+(« leur donner une lecture d'arbre mise en cache ») **n'a donc PAS été écrit** :
+il aurait produit un vert qui ne prouve rien.
+
+**ET IL Y A PLUS FORT, INDÉPENDANT DE TOUT CHRONOMÈTRE : LES DEUX VICTIMES DU
+19.08 PORTAIENT DÉJÀ CETTE CORRECTION.**
+
+* `interaktion.cloche-tous-profils.test.js` **l. 49** : `let _cache = null;`, et
+  le commentaire au-dessus dit mot pour mot « **On le calcule UNE fois.** » — la
+  mémoïsation est là depuis le `n°53`. Ce banc est mort à **32 929 ms** le 19.08
+  et à **22 229 ms** le 20.08 (6ᵉ mesure), **avec son cache**.
+* `stammdaten.test.js` **l. 38** : `const FICHIERS = produktionsDateien();` — le
+  parcours de l'arbre est **hissé au niveau module**, exactement la seconde
+  branche prescrite (« hissée en `beforeAll` partagé »). Ce banc est mort à
+  **28 359 ms** le 19.08, **avec son parcours hissé**.
+
+La file prescrivait donc, depuis le 19.08, d'appliquer aux deux victimes une
+correction **qu'elles portaient déjà**. Personne ne l'avait vérifié : il aurait
+suffi d'ouvrir les deux fichiers. C'est la même faute que la mesure ⑦ ci-dessous
+nomme — **déduire au lieu de regarder**.
+
+### ⑤ ce que ça révèle, et qui est neuf
+
+La machine porte **16 CPU logiques mais 7,7 Go de RAM**, et vitest 4 lance
+jusqu'à `CPU−1` processus. Relevé pendant les courses : mémoire libre
+**0,18–0,24 Go** au plus bas, `WorkingSet` cumulé des processus node au pic
+**1,85 Go**.
+
+Et la corrélation est directe, relevé par relevé :
+
+| lecture d'arbre | mémoire libre au même instant |
+|---|---|
+| **3 938,7 ms** | **0,22 Go** |
+| **2 474,6 ms** | **0,24 Go** |
+| 164–295 ms | 0,33–0,68 Go |
+| **46,5–52,6 ms** | **1,18–1,26 Go** |
+
+« Worker affamé » cesse d'être une image : la variable qui covarie est la
+**pression mémoire**, pas le coût de scan. Le CPU n'a jamais été la ressource
+rare ici — la RAM l'est.
+
+### ⑥ la condition rouge ne s'est pas représentée — et la charge n'était pas équivalente
+
+| passage | fichiers | tests | durée | `import` cumulé | expirations |
+|---|---|---|---|---|---|
+| A | 540 | 8 302 | **76,80 s** | **706,00 s** | **0** |
+| B | 540 | 8 302 | **71,84 s** | **635,65 s** | **0** |
+
+Le 19.08 annonçait `import` **2 465,92 s** — **3,5× plus lourd**. Ces deux
+courses **ne confirment rien et n'infirment rien** sur le seuil : c'est écrit
+tel quel, comme la ligne `P3` l'exigeait.
+
+**ÉTAT** : inchangé — `FLAKY` documenté, **pas**
+`FLAKY_INVESTIGATION_REQUIRED`. **Aucune preuve de ce tick ne repose sur ces
+bancs** : ce tick n'a touché aucune ligne de code applicatif.
+
+**LA CONTRE-MESURE QUI RESTE À FAIRE**, et qui n'a **jamais** été essayée :
+borner le pool (`--maxWorkers` / `poolOptions`) et rejouer sous charge, mémoire
+libre relevée à chaque passe. `vite.config.js` l'écarte explicitement — « brider
+les workers rendrait chaque verdict plus lent alors que le probleme n etait pas
+la charge mais l echeance » — mais c'est une **hypothèse**, et c'est celle que
+la 2ᵉ mesure (19.08) a déjà démentie : relever l'échéance de 5 s à 20 s n'a pas
+empêché les rouges.
+
+### ⑦ leçon de méthode
+
+Six mesures ont décrit le symptôme avec de plus en plus de précision sans
+jamais chronométrer l'accusé. **Une cause nommée n'est pas une cause mesurée**
+— et une correction déduite d'une cause non mesurée est un vert qui ne prouve
+rien. Le seul geste qui a fait avancer cette ligne, c'est un chronomètre posé
+sur la dépense elle-même, à vide **et** sous charge.
