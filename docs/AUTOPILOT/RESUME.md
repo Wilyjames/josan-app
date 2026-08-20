@@ -11,7 +11,7 @@ STATUS=✅ **TICK FERMÉ — RETEST `P2` l.126 CLOS, PASS-JOUÉ, défaut `n°281
   ⚠ **CONTENTION `n°271`, 5ᵉ MESURE — la plus nette à ce jour** : 1ʳᵉ suite du tick **8 286/8 293**, **7 rouges TOUS `Test timed out in 20000ms`** (aucune assertion métier), 802 s ; 2ᵉ suite, **même code, même minute** : **8 293/8 293, 539/539 fichiers, 212 s**. Toute la suite verte, quatre fois plus vite. `FLAKY` documenté, **pas** bloquant.
 LAST_CLOSED=**RETEST `P2` l.126** (`CLOSED`, PASS-JOUÉ, défaut `n°281`) — index de `SZENARIEN.md` inchangé (un RETEST ne ferme pas de TEST)
 NEXT_DEFECT=**n282**
-LAST_COMMIT=`84ef9aad` (code + banc, poussé) · LAST_BUILD=**`index-BiQaXqKH.js`** (Version ID `63625e7c-7fa6-48d7-8bd0-3025309ea02b`)
+LAST_COMMIT=`864a2dd1` (dernier des 4 du tick, poussé) — code + banc : `84ef9aad` · LAST_BUILD=**`index-BiQaXqKH.js`** (Version ID `63625e7c-7fa6-48d7-8bd0-3025309ea02b`)
 AUTH_STATE=**authentifié** — session retrouvée sur disque au boot, aucun re-login ; profil **Geschäftsführung** rendu à l'écran, tenu après le rechargement post-déploiement
 OPEN_RESERVES=inchangées : (a) Büro sans jour Büro validé dans le mois ; (b) durée du férié Büro ; (c) chip `⚠` du `n°273` non joué à l'écran ; (d) case `rechnr` du Wochenplan ; (e) les deux dispenses du `n°274` (banc seulement) ; (h) 3ᵉ occurrence du `n°275` injouable ; (j) mois de BUREAU SEUL dans la série ; (k) le rapprochement recettes ↔ chantiers sur factures RÉELLES ; (l) `Konto`/`Gegenkonto` vides au fichier DATEV (décision de Wilfrid, non prise ici)
 REOPENED_CHAINS=aucun · REOPENED_AXES=aucun
