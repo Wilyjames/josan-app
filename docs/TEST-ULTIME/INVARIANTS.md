@@ -1210,3 +1210,37 @@ que rien ne peut contourner ».
 **Re-validation enfilée** : la clause des **cumuls** du TEST 48 lit
 `lohnkosten.zuschlaege` et `A.zuschlaege`, dont la clé `uez` vient de
 disparaître → sa preuve écran du 17.08 est **STALE**, ligne `P1` à la file.
+
+## `n°283` — MONEY et STATUS, 20.08
+
+**MONEY — VIOLÉ, puis rétabli.** Un euro encaissé par la porte « 2 · Manuell »
+était **accepté par le serveur** et **absent de l'écran** au même instant :
+`P-N283-C` / 22,22 € — SET `state:finanzen` **v54 → v55** (4 lignes relues au
+serveur) pendant que la carte affichait `3 puces · 155,55 € ERLÖS DER PERIODE ·
+GEWINN 67,55 €`. Rejoué sur `P-N283-F` / 66,66 € : SET **v57 → v58** (7 lignes)
+contre `6 puces · 255,54 €`. **L'application n'a rien dit** — ni toast, ni
+bandeau, ni `console.error`.
+
+La perte d'argent n'est pas l'affichage : c'est que **l'écran et l'écrivain
+lisent le même objet** (`FinanzenView#F` → prop `F` de `BstManuell` →
+`neu=[...F.rechnungen,x]`). Une saisie faite pendant la retombée repart donc
+avec la liste d'AVANT, et l'écriture précédente est écrasée **au serveur**,
+sans message. C'est le mécanisme qui explique la mesure du 20.08 (`n°281`,
+différentiel `B′`) : la puce vue deux fois, puis absente après rechargement
+complet.
+
+**STATUS — même racine, sens inverse.** Une suppression jouée pendant la
+retombée réécrit une ligne déjà retirée : un objet peut redevenir vivant sans
+transition tracée. Non joué à l'écran (fenêtre trop courte pour un clic —
+mesurée ~200 ms en conditions naturelles) : **écrit comme conséquence établie
+par le chemin de code, pas comme mesure**.
+
+**Rétabli et re-mesuré** (chunk `index-B2n9kXbV.js`) : lecture retenue 9 000 ms
+livrée **2,9 s après** un SET accepté (v59 → v60), écran échantillonné toutes
+les 40 ms pendant 26 s → **un seul état**, `7 puces · 299,97 €`. Sol rendu
+identique à l'octet au sol du boot.
+
+**Ce que l'invariant NE dit pas encore** : la destruction serveur elle-même
+n'a pas été jouée à l'écran (il aurait fallu deux gestes dans une fenêtre de
+~200 ms). Elle reste une conséquence prouvée par le chemin, et le banc `n283`
+la tient aux deux bouts. Ligne `P1` à la file pour la propagation distante.

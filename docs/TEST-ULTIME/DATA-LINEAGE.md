@@ -683,3 +683,35 @@ rend le **chantier** portant ce numéro.
 de ce canal, visible à l'écran plus d'une minute, **n'a pas survécu** au
 rechargement (mesure du 20.08, file RETEST `P0`). Le lignage du fait est écrit
 et prouvé ; **sa persistance ne l'est pas encore**.
+
+## `n°283` — `fin.rechnungen` : UNE autorité, DEUX consommateurs, et un seul objet
+
+fait critique : **les recettes SAISIES À LA MAIN** (l'argent qui entre par la
+porte « 2 · Manuell »).
+
+* **source autoritaire** : `state:finanzen.rechnungen` (KV partagé).
+* **écrivains** : `App.jsx#BstManuell.add` (création), la puce `×` et le
+  bascule `→ offen`/`→ bezahlt` (retrait / état), tous via `#setFin` →
+  `#spiegelSchreiben` → `lib/storage.js#sSet`.
+* **déclencheur de relecture** : `App.jsx#refresh` (écho temps réel + filet
+  15 s) → `lade("state:finanzen", setFinS, null, normFin)`.
+* **consommateurs** : `lib/geld.js#buildGeld` (carte, ERLÖS, GEWINN/VERLUST),
+  `#manuelleRechnungenFuer` (puces de la carte + Baustellen-Postfach),
+  `lib/globalSuche.js` (loupe, depuis le `n°281`),
+  `lib/export/datev.js` (fichier du Steuerberater, depuis le `n°280`),
+  `modules/ln` (rapprochement, depuis le `n°279`).
+
+**CE QUE LE `n°283` A ÉTABLI ET QUI N'ÉTAIT ÉCRIT NULLE PART** : entre la
+source et l'écran il y a **un seul objet React**, `fin` → `FinanzenView#F`, et
+**l'écrivain le relit** (`neu=[...F.rechnungen,x]`). L'affichage n'est donc pas
+un miroir passif de l'autorité : **c'est l'état d'entrée de la prochaine
+écriture**. Toute retombée de cet objet est, mécaniquement, une perte
+potentielle à la source — pas un défaut de rendu. C'est la raison pour laquelle
+ce défaut est classé MONEY et non présentation.
+
+**Pas de double autorité** : `fin.rechnungen` (saisie manuelle) et
+`rechnreg.rows` (Rechnungsausgang importé) sont deux **concepts distincts** qui
+se croisent en un seul point, la garde du double comptage
+`lib/geld.js#registerNummern` — maison unique depuis le `n°280`, ré-employée
+telle quelle par le `n°281`. Vérifié encore ici : `2167` (numéro vivant) est
+**affiché** et ne donne **aucun euro** (`ERLÖS` reste 155,55 € puis 222,20 €).

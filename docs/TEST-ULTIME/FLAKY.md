@@ -605,3 +605,30 @@ banc** : `interaktion.cloche-tous-profils.test.js` ne touche ni `vertrag.js`,
 ni `lohn.js`, ni `modules/lohn/**` ; le banc `n282` est vert en isolation
 (`9/9`, 3,05 s) **et** dans les deux passages complets. La ligne `P3` de la
 file garde son motif, enrichie de cette sixième mesure.
+
+## `n°283` — UNE COURSE N'EST PAS UNE INSTABILITÉ (20.08)
+
+Ce défaut se présentait comme un cas d'école de FLAKY : le **même** geste, sur
+le **même** écran, avec le **même** état, donnait deux résultats. La 2ᵉ saisie
+manuelle disparaissait le 20.08 (`n°281`, différentiel `B′`) et **ne
+disparaissait pas** quand on la rejouait au début de ce tick (`P-N283-B`,
+tenue 130 s).
+
+**Ce n'était pas de l'instabilité : c'était une fenêtre.** La sonde posée sur
+le pont réel a montré la variable cachée — l'instant du geste **par rapport à
+une lecture déjà en vol**. Mesurée sans perturbation : **131 ms** d'écart entre
+un GET du cycle et un SET de saisie. Sur un cycle de 15 s et un aller-retour de
+~150 ms, cela fait environ **1 %** des saisies ; sur un téléphone de chantier,
+davantage.
+
+**LEÇON, à relire avant de classer quoi que ce soit FLAKY** : avant d'écrire
+« divergence inexpliquée », chercher l'**horloge**. Deux résultats pour un même
+geste ne veulent pas dire « non reproductible » — ils veulent souvent dire
+qu'une variable n'est pas encore nommée. Ici il a fallu **instrumenter le
+pont** pour la voir, puis **la commander** (latence maîtrisée, unique,
+réversible) pour la mesurer. Une fois nommée, la reproduction est devenue
+déterministe des deux côtés du correctif.
+
+**Aucune ligne FLAKY ouverte pour le `n°283`.** La contention du `n°271` reste
+la seule divergence documentée de la campagne, et elle n'a **pas** reparu ici :
+suite complète **8 302/8 302** en un seul passage.

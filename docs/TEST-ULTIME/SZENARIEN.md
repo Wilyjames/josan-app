@@ -20711,3 +20711,113 @@ réglage ne sont touchés.
 **Aucun objet `P-*` laissé en production.** Le TEST 48 est **rouvert** à
 l'index (le `n°229` était l'un de ses quatre défauts) et une ligne `P1` porte
 le minimum à rejouer.
+
+---
+
+## RETEST `P0` l.127 — « UNE RECETTE SAISIE À LA MAIN DISPARAÎT SEULE » → DÉFAUT `n°283`
+
+**20.08 · PASS-JOUÉ.** Build de mesure `index--qAZ-wJW.js`, build de re-mesure
+`index-B2n9kXbV.js` (Version ID `782d8948-6b58-4e51-ad1a-1397bf512739`), relu
+au `script[src]` de la page rechargée **avant le premier geste**. Profil
+**Geschäftsführung**, écran Steuerung ▸ « Kosten & Erlöse » ▸ onglet
+Baustellen, carte `P-TEST17-STORNO`.
+
+**⓪ CE QUE LA FILE DEMANDAIT, ET CE QUE LA MESURE A RÉPONDU.** La ligne posait
+quatre pistes. Trois sont **innocentes**, et il fallait les jouer pour le
+savoir : (a) une 2ᵉ saisie sur un Kasten **déjà rempli** — le chemin `n===0` →
+`auditManuell` que la ligne soupçonnait — a tenu **130 s** sans bouger
+(`P-N283-B` / 55,55 €, serveur v52 → v53) ; (b) sur un Kasten **libre**, le
+numéro part au Kasten (n=1) et tout est en ordre ; (c) `ausstand:schreiben`
+valait **`{}` avant ET après** — la file hors ligne n'a jamais été sollicitée,
+donc l'hypothèse « écriture mise en attente en silence » tombe. Reste (d) :
+« qui réécrit `state:finanzen` après coup ? » **Personne.** Ce n'est pas un
+ré-écriveur tardif : c'est **le cycle de rafraîchissement lui-même**.
+
+**① LE DÉFAUT, MESURÉ DEUX FOIS, SUR LE PONT RÉEL.** Sonde posée sur
+`window.storage.get`/`set` — les versions du magasin sont donc **lues**, pas
+supposées. Saisie `P-N283-C` / **22,22 €** par la porte « 2 · Manuell » : le
+**SET `state:finanzen` v54 → v55 est ACCEPTÉ** (le serveur relu porte bien
+**4 lignes**) — et au même instant la carte affiche **`3 puces ·
+155,55 € ERLÖS DER PERIODE · GEWINN 67,55 €`**. L'euro qu'on vient
+d'enregistrer n'est **nulle part à l'écran**, et **l'application ne dit rien** :
+pas de toast, pas de bandeau, `console.error` **0**. Il **revient seul** au
+cycle suivant : `4 puces · 177,77 € · GEWINN 89,77 €`. **Rejoué** sur
+`P-N283-F` / **66,66 €** : SET **v57 → v58 accepté** (7 lignes au serveur),
+écran mesuré à **`6 puces · 255,54 €`**, puis retour à `7 puces · 322,20 €`.
+
+**② LA FENÊTRE EST NATURELLE — LA LATENCE N'A FAIT QUE LA RENDRE VISIBLE.** Au
+même écran, sans aucune perturbation, une lecture du cycle de 15 s est partie
+**131 ms** avant une saisie (GET `t=350660`, SET `t=350791`). Ce jour-là le
+hasard a bien tourné. La perturbation employée ensuite — **une** latence sur
+**une** lecture, restaurée dans le même tick — n'a pas créé la course : elle
+lui a donné une durée mesurable. Ce n'est pas un artefact d'outil ; c'est
+l'aller-retour réseau ordinaire d'un chantier.
+
+**③ LA CAUSE — FAMILLE (iii), LE DÉCLENCHEUR MANQUANT.** `App.jsx#refresh`
+demandait « vient-on d'écrire ? » (`kuerzlichGeschrieben`, fenêtre 1 600 ms)
+**AVANT** son `await`, puis appliquait la réponse **sans plus rien demander**.
+La règle **existait**, elle était **juste**, elle était **lue** — une seule
+fois, trop tôt. Rien ne la rappelait au moment où le fait arrive : la réponse
+qui revient. Et la question elle-même était mal posée : une **durée** ne peut
+pas répondre à « l'écriture est-elle partie **pendant cette lecture-ci** ? ».
+D'où `lib/storage.js#antwortAnwenden(clé, instantDuDépart)`, qui compare à
+l'instant du **départ de la lecture**, jamais à un forfait en millisecondes.
+
+**④ POURQUOI C'EST DE L'ARGENT ET NON UN CLIGNOTEMENT.** L'écran et
+l'écrivain lisent le **MÊME objet** : `FinanzenView#F = normFin(fin)` descend
+en prop `F` jusqu'à `BstManuell`, dont `add()` construit
+`neu=[...F.rechnungen, x]`. Un `F` retombé n'est donc pas un défaut
+d'affichage — **c'est la liste que la prochaine écriture renverra au
+serveur**. Une saisie faite pendant la retombée écrase la précédente, au
+serveur, sans un mot. C'est exactement ce que le `n°281` avait vu sans pouvoir
+le nommer : la puce relue deux fois, puis absente après rechargement complet.
+**CE QUE JE N'AI PAS PROUVÉ À L'ÉCRAN, ET QUE JE N'ÉCRIS DONC PAS COMME TEL** :
+cette destruction serveur elle-même — il aurait fallu deux gestes humains dans
+une fenêtre de ~200 ms. Elle est établie par le chemin de code et tenue aux
+deux bouts par le banc, pas par une capture.
+
+**⑤ LE BALAYAGE DE FAMILLE, MÊME FICHIER, MÊME FORME.** La garde de frappe du
+plan (`inTipparbeit`, branche `plan:week:` de `refresh`) était **elle aussi**
+jugée avant l'aller-retour puis appliquée sans re-contrôle. C'est le bug
+signalé par Wilfrid le 06.08 — « la saisie est compromise et s'efface seule » —
+gardé **à l'entrée seulement**. Corrigé dans le même commit. La branche
+`plan:index`, elle, applique déjà sa garde **à l'intérieur** de `setData`,
+donc après l'aller-retour : vérifiée, saine, laissée telle quelle.
+
+**⑥ LA RE-MESURE, SUR LE CHUNK NEUF.** `P-N283-G` / **77,77 €** enregistrée
+pendant une lecture **retenue 9 000 ms**, livrée **2,9 s APRÈS** le SET
+(v59 → v60) — la course a donc bien eu lieu, le journal de sonde le montre.
+Écran échantillonné **toutes les 40 ms pendant 26 s** : **UN SEUL état**,
+`7 puces · NR. P-N283-G · 77,77 € · 299,97 €`. Zéro transition. Avant le
+correctif, la même construction faisait tomber l'écran à 3 puces / 155,55 €.
+
+**⑦ LA NON-RÉGRESSION QUI COMPTE VRAIMENT.** Le risque d'un tel correctif est
+de refuser une réponse qu'il **fallait** appliquer — et de figer la
+synchronisation d'équipe. Joué : le sol a été réécrit **par le pont brut**,
+donc **sans estampille locale**, exactement comme le ferait un autre appareil.
+L'écran a suivi : `0 MIT ERLÖS · 0,00 € · VERLUST -88,00 €`. La garde refuse
+la réponse **dépassée par notre propre saisie**, jamais un changement distant.
+
+**⑧ BANC `n283` — 9/9, DEUX ÉTAGES.** UNIT (5) sur la surface exportée de
+`lib/storage.js`, contre le **VRAI** `sSet` — c'est lui, et lui seul, qui
+horodate l'écriture locale. KETTE (4) avec les **vrais voisins métier**
+`lib/geld.js#buildGeld` et `#manuelleRechnungenFuer`, dans les **deux
+directions** : écriture → décision d'appliquer, et décision → euro affiché.
+Le **rouge-avant est écrit DANS le banc** (③) : l'ancienne garde, toujours
+exportée, répond `false` à +3 s — c'est elle qui laissait passer la réponse
+périmée. Valeurs attendues tirées des montants **saisis** (100,00 / 55,55 /
+22,22) et des deux totaux **lus à l'écran** (155,55 € sans la recette,
+177,77 € avec) — jamais recopiées de l'implémentation sous test.
+`eslint` **0** · suite **8 302/8 302** (540 fichiers, `EXIT=0`, 66 s).
+
+**⑨ SOL RENDU, ET RIEN LAISSÉ DERRIÈRE.** `state:finanzen` **identique à
+l'octet** au sol du boot (v51, `rechnungen: []`, `regZeit` inchangé), les
+**deux** champs « Rechnungs-Nr. (Kasten) » relus **vides à `input.value`**,
+carte revenue à `NOCH OHNE ERLÖS · ⬆ 88,00 € · VERLUST -88,00 €`, la 2ᵉ carte
+`P-TEST48-ZUSCHLAG` inchangée (`7.5 h · GEWINN 0,00 €`). **Aucun objet `P-*`
+en production.** Ce qui reste — et qui doit rester — ce sont les entrées de
+`state:rechnungzuordnung` et du Verlauf : c'est l'audit du `n°278`, un acte se
+raconte, et son effacement appartient au werksreset, jamais au worker.
+Instrumentation navigateur **retirée dans le même tick** (vérifié : les deux
+méthodes du pont sont redevenues les originales).
+**console `error` 0 · 1 074 `/rest/v1/` toutes `[200]`**, zéro 4xx/5xx.

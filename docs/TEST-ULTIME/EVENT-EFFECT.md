@@ -350,3 +350,37 @@ cas ⑬ : « les QUATRE canaux sont dans le stapel »).
 est une **lecture** : il n'écrit rien, ne journalise rien, et rejoué deux fois
 il rend le même octet (mesuré : `A` et `A′`, 2 004 o tous les deux). Aucun
 NO-REENTRY à prouver ici — il n'y a pas d'effet de bord à répéter.
+
+## `n°283` — FAMILLE (iii) : LA RÈGLE EXISTAIT, RIEN NE LA RAPPELAIT (20.08)
+
+geste écran → commande → écriture → **événement** → conséquence :
+
+`speichern ✓` (« 2 · Manuell »)
+  → `App.jsx#BstManuell.add`
+  → `setFin` → `spiegelSchreiben` → `sSet("state:finanzen")` → **serveur OK**
+  → …et, EN PARALLÈLE, l'événement que personne n'attendait :
+     **la réponse d'une lecture partie AVANT ce geste** revient
+  → `lade(...)` → `setFinS(état d'AVANT)` → l'écran perd la recette.
+
+La garde `kuerzlichGeschrieben` **existait**, elle était **juste**, elle était
+**lue** — mais une seule fois, **avant** l'aller-retour. Rien ne la rappelait
+au moment où le fait arrive (la réponse qui revient). C'est la 3ᵉ forme de
+défaut, exactement : *le déclencheur manquant*.
+
+Et la question posée n'était pas la bonne : « l'écriture est-elle récente ? »
+(fenêtre 1 600 ms) ne peut pas répondre à « l'écriture est-elle partie
+**pendant cette lecture-ci** ? ». D'où `antwortAnwenden(clé, instantDuDépart)`,
+qui compare à l'instant du départ et non à une durée forfaitaire.
+
+**BALAYAGE DE FAMILLE, même fichier, même forme** : la garde de frappe du plan
+(`inTipparbeit`, branche `plan:week:` de `refresh`) était elle aussi jugée
+avant son `await` puis appliquée sans re-contrôle. C'est le bug signalé par
+Wilfrid le 06.08 — « la saisie est compromise et s'efface seule » — gardé à
+l'entrée seulement. Corrigé dans le même commit.
+
+**Portée** : `lade` sert **20 clés `state:*`** + `plan:week:<tag>`. Le
+déclencheur manquant ne concernait donc pas la seule recette manuelle — c'est
+tout ce que ce navigateur écrit qui pouvait être écrasé par sa propre lecture
+en vol. Aucune autre occurrence de cette forme n'a été trouvée dans `refresh` :
+la branche `plan:index` applique déjà `inTipparbeit` **à l'intérieur** de
+`setData`, donc après l'aller-retour — elle est saine, et c'est vérifié.

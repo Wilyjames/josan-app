@@ -3081,3 +3081,31 @@ Journal continu : `2026-08 · −76 · 0 → −76` puis `2026-12 · −72,5 · 
 
 `console error` **0** · **617 `/rest/v1/` toutes `200`** · **aucun objet `P-*`
 laissé en production.**
+
+## `n°283` — DIFFÉRENTIEL À CINQ ÉTATS, 20.08 (carte `P-TEST17-STORNO`)
+
+Sonde posée sur le pont réel (`window.storage.get`/`set`) : les versions du
+magasin sont **lues**, pas supposées. Perturbation unique et réversible —
+une **latence** sur la lecture du cycle de 15 s, restaurée dans le même tick.
+
+| état | ACTION | ÉCRAN (lu à `innerText` / `input.value`) | SERVEUR `state:finanzen` |
+|---|---|---|---|
+| **A** (sol) | — | `2 BAUSTELLEN · 0 MIT ERLÖS · 2 NOCH OHNE ERLÖS · 0,00 € ERLÖS DER PERIODE` · carte `⬆ 88,00 € · VERLUST -88,00 €` · deux champs Kasten **vides** | **v51**, `rechnungen: []` |
+| **B1** | saisie manuelle `P-N283-A` / 100,00 € | `1 MIT ERLÖS · 100,00 €` · `GEWINN 12,00 €` · Kasten reçoit **`P-N283-A`** (n=1) | **v51 → v52**, 1 ligne |
+| **B2** | 2ᵉ saisie `P-N283-B` / 55,55 € sur le **Kasten déjà rempli** (n=0, chemin `auditManuell`) | `155,55 €` · `GEWINN 67,55 €` · **2 puces**, tenues **130 s** sans bouger | **v52 → v53**, 2 lignes |
+| **B3** | 3ᵉ saisie `2167` / 111,11 € (**numéro VIVANT** du registre) | **3 puces**, `ERLÖS` reste **155,55 €** — avalé par `registerNummern`, correct | **v53 → v54**, 3 lignes |
+| **C — LE DÉFAUT** | 4ᵉ saisie `P-N283-C` / 22,22 € **pendant** une lecture retenue | **3 puces · 155,55 € · GEWINN 67,55 €** — l'euro enregistré est **ABSENT**, **aucun message** ; revient **seul** au cycle suivant : `4 puces · 177,77 € · GEWINN 89,77 €` | **v54 → v55 ACCEPTÉ**, **4 lignes** |
+| **C′** (2ᵉ occurrence) | 7ᵉ saisie `P-N283-F` / 66,66 € même construction | **6 puces · 255,54 €**, puis retour à `7 puces · 322,20 €` | **v57 → v58 ACCEPTÉ**, **7 lignes** |
+| **D — APRÈS CORRECTIF** | saisie `P-N283-G` / 77,77 €, lecture **retenue 9 000 ms** livrée **2,9 s APRÈS** le SET | échantillonné **toutes les 40 ms pendant 26 s** → **UN SEUL état** : `7 puces · NR. P-N283-G · 77,77 € · 299,97 €` | **v59 → v60**, 7 lignes |
+| **E — non-régression distante** | sol réécrit par le **pont brut** (pas d'estampille locale = un AUTRE appareil) | l'écran suit : `0 MIT ERLÖS · 0,00 € · VERLUST -88,00 €` | **sol**, identique à l'octet |
+| **A′** (sol rendu) | champ Kasten remis à vide par l'app (onBlur) | `2 BAUSTELLEN · 0 MIT ERLÖS · 0,00 € · VERLUST -88,00 €` · **deux champs Kasten vides à `input.value`** | **identique à l'octet au sol A** |
+
+**CHANGEMENTS INATTENDUS : aucun.** Les 88,00 € de lohn de la carte, les
+`323 bezahlte Rechnung(en)` hors période et la 2ᵉ carte `P-TEST48-ZUSCHLAG`
+(`7.5 h · GEWINN 0,00 €`) n'ont pas bougé d'un centime à travers les neuf
+états. `state:rechnungzuordnung` a suivi chaque acte (v53→v54, v54→v55,
+v55→v56, v56→v57, v58→v59) — le journal du `n°278` tient.
+
+**FENÊTRE NATURELLE, SANS PERTURBATION** : au même écran, une lecture du cycle
+est partie **131 ms** avant une saisie (GET `t=350660`, SET `t=350791`). La
+latence injectée n'a pas créé la course — elle l'a rendue observable.

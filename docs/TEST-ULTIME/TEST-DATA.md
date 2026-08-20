@@ -172,3 +172,29 @@ serait pas un journal. Rien à nettoyer de ce côté.
 **Aucun objet `P-N281-*` ne subsiste en production** — vérifié à
 `fin.rechnungen = []`, aux deux champs Kasten vides, et à la carte revenue à
 `0 MIT ERLÖS · 2 NOCH OHNE ERLÖS · 0,00 € · VERLUST -88,00 €`.
+
+## `n°283` — objets `P-*` du 20.08 (carte `P-TEST17-STORNO`)
+
+Corrélation : `P-N283-<lettre>`. Tous créés par la porte « 2 · Manuell » de
+« Kosten & Erlöse », période pré-remplie `2026-08-20 → 2026-08-20`, `bezahlt`.
+
+| objet | montant | rôle dans la mesure | état final |
+|---|---|---|---|
+| `P-N283-A` | 100,00 € | 1ʳᵉ saisie — `propagateNr` trouve le Kasten (n=1), le numéro s'y inscrit | **RETIRÉ** (puce ×, puis champ Kasten remis à vide) |
+| `P-N283-B` | 55,55 € | 2ᵉ saisie sur Kasten **déjà rempli** (n=0, chemin `auditManuell`) — le cas suspecté par la file : **survit 130 s, aucun défaut** | **RETIRÉ** |
+| `2167` | 111,11 € | numéro **VIVANT** du Rechnungsausgang — reproduit le geste du `n°281` ; avalé par `registerNummern`, `ERLÖS` inchangé (correct) | **RETIRÉ** |
+| `P-N283-C` | 22,22 € | **LE DÉFAUT** : SET v54 → v55 accepté, écran à 3 puces / 155,55 € | **RETIRÉ** |
+| `P-N283-D` | 33,33 € | témoin sous latence permanente | **RETIRÉ** |
+| `P-N283-E` | 44,44 € | témoin | **RETIRÉ** |
+| `P-N283-F` | 66,66 € | **2ᵉ occurrence du défaut** : SET v57 → v58 accepté, écran à 6 puces / 255,54 € | **RETIRÉ** |
+| `P-N283-G` | 77,77 € | **re-mesure après correctif** sur `index-B2n9kXbV.js` — reste à l'écran | **RETIRÉ** |
+
+**AUCUN objet `P-*` laissé en production.** Vérifié : `state:finanzen`
+identique **à l'octet** au sol du boot (v51), les **deux** champs
+« Rechnungs-Nr. (Kasten) » relus **vides à `input.value`**, carte revenue à
+`NOCH OHNE ERLÖS · ⬆ 88,00 € · VERLUST -88,00 €`.
+
+Ce que ces objets laissent DERRIÈRE eux, et qui n'est pas effaçable : les
+entrées de `state:rechnungzuordnung` et du Verlauf écrites par `auditZuordnung`
+/ `auditManuell` (le journal du `n°278` — un acte se raconte). C'est **voulu**,
+c'est de l'audit, et le werksreset en a la charge : jamais le worker.

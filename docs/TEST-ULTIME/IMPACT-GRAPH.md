@@ -1294,3 +1294,33 @@ Mesuré aux deux bouts le 20.08 : `NEU(2026-08) = −76` et
 **heures** valent `0` partout et pour toujours (aucune ligne n'écrit `z.uez`,
 et `zuschlagBasis.uez` n'est jamais alimenté). Retirer la colonne toucherait le
 document remis au Steuerberater : **`Q2` de `FRAGEN-WILFRID.md`, GELÉ.**
+
+## `n°283` — LA RÉPONSE QUI REVIENT APRÈS LA SAISIE (20.08)
+
+Arête établie par le code ET par la mesure (sonde posée sur le pont réel
+`window.storage.get`/`set`, versions du magasin LUES) :
+
+`App.jsx#refresh` (cycle 15 s + écho temps réel)
+  → `lib/storage.js#sGet("state:finanzen")` — **aller-retour réseau**
+  → `lade(...)` → `setFinS` → **`fin` de React** (l'état que l'écran affiche)
+  → `FinanzenView#F = normFin(fin)`
+  → **deux consommateurs simultanés** :
+      ① `lib/geld.js#buildGeld` → `erloes` → carte « ERLÖS DER PERIODE », GEWINN/VERLUST ;
+      ② `App.jsx#BstManuell` prop `F` → `add()` → `neu=[...F.rechnungen,x]` → `setFin` → `sSet`.
+
+Ce que l'arête ② rend visible et qui n'était écrit nulle part : **l'écran et
+l'écrivain lisent le MÊME objet**. Un `F` périmé n'est donc pas un défaut
+d'affichage — c'est la liste que la prochaine écriture renverra au serveur.
+
+Nœuds rendus STALE par le correctif : aucun proof antérieur ne dépendait de
+`lade` (aucune preuve écran n'avait jamais mesuré le cycle lui-même) ; en
+revanche **toute clé passant par `lade` change de garde** — les 20 `state:*`
+listées dans `refresh` + `plan:week:<tag>`. Le RETEST minimal est écrit à la
+file (`P1` NEUVE, propagation distante).
+
+Arête voisine NON entamée, vérifiée : `versionen` (le compare-and-swap de
+`lib/storage.js`) est toujours rafraîchi par `sGet`, y compris quand la réponse
+est refusée. Une réponse périmée peut donc encore rétrograder la version lue —
+mais l'écriture suivante part alors en **collision**, et la collision, elle,
+**parle** (`KOLLISION_MELDUNG` + `invalidateQueries`). Aucun silence de ce
+côté : c'est écrit ici pour que personne ne le redécouvre comme un défaut.
