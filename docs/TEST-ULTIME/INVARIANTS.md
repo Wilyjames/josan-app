@@ -1678,3 +1678,39 @@ refaire chacun une (`meinMaterial`, `traegerAnteile`, `meinVerlauf`).
 **`n°294`** — la puce « 👤 zuletzt bei » de `RÜCKGABEN OFFEN` nomme encore
 `T4-MA-STORNO`, qui ne porte plus rien, et c'est ce nom qui arme « den letzten
 Träger anschreiben ». Mesuré, écrit, non corrigé (ligne `P2`).
+
+
+---
+
+## MATERIAL — fermé sur le différentiel de transfert du `n°290` — 20.08.2026
+
+`stock0 + entrées − sorties + retours = stock1`, mesuré à **trois** états
+successifs et **aux deux bouts** (Lager et personne), sur `P-TEST40-Kegel` :
+
+| état | Lager `MENGE DRAUSSEN` | par Baustelle | chez Alex (`Teile bei dir`) |
+|---|---|---|---|
+| A (avant) | **6** | `T12-C : 6` | **6** |
+| B (après transfert de 2) | **6** | `T12-C : 4` + `T12-B : 2` | **6** |
+| A′ (après Rückumbuchung) | **6** | `T12-C : 6` | **6** |
+
+**Aucune pièce créée, aucune perdue** : le transfert **redistribue**, il
+n'invente pas. Le total dehors ne bouge d'aucune unité aux trois états, et le
+compteur personnel du porteur suit exactement le compteur du Lager — les deux
+lectures sont **indépendantes** (`artikelStand.jeBaustelle` d'un côté,
+`meinMaterial` de l'autre) et elles concordent.
+
+**SINGLE_SOURCE — confirmé, pas seulement affirmé.** Le fait « depuis quand
+cette position est dehors » a **une** autorité, `logic.js#seitFuerMenge`
+(n°290). Ses deux lecteurs (`offeneRueckgaben`, `meinMaterial`) alimentent
+**cinq** écrans. Les quatre écrans qui rendent une valeur ont affiché **la même
+date** aux trois états ; le cinquième (`RÜCKGABE-RADAR`) est vide par son propre
+filtre. Aucune divergence : il n'existe pas de second calcul concurrent de ce
+fait.
+
+**IDENTITY — intact.** `Alex Nguefack` porte les deux positions de l'état B et
+est nommé identiquement côté Lager (`👤 zuletzt bei Alex Nguefack`) et côté
+personne (`NOCH BEI MIR`) — le même homme, une seule identité, deux modules.
+
+**STATUS — non touché par ce tick** : aucun objet ne change d'état ; un transfert
+déplace une position, il ne l'annule ni ne la termine.
+

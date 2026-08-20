@@ -392,3 +392,33 @@ Baustelle, aucun compte n'a été créé.
 pas une donnée** — c'est l'affichage du `n°293`, une dérivation pure des
 `bewegungen`. **Ne pas la « rendre » à la main** : cela donnerait
 `5 im Lager · 5 draußen`, une vraie corruption de l'invariant MATERIAL.
+
+
+---
+
+## `P-n290-20260820-001` — le différentiel de re-mesure du `n°290` — 20.08.2026
+
+**Ce que la corrélation couvre.** Deux mouvements de matériel créés à l'écran
+pour retourner la condition du `seit`, puis neutralisés dans le même tick :
+
+| # | geste | quand | objet réel | quantité | de → vers | Empfänger |
+|---|---|---|---|---|---|---|
+| 1 | `⇄ Transferieren` | 20.08.2026 **12:26** | `P-TEST40-Kegel` (code `M-DAFD86`) | 2 | `T12-C` → `T12-B` | Alex Nguefack |
+| 2 | `⇄ Transferieren` (Rückumbuchung) | 20.08.2026 **12:44** | `P-TEST40-Kegel` (code `M-DAFD86`) | 2 | `T12-B` → `T12-C` | Alex Nguefack |
+
+Le motif de chacun porte la corrélation en clair, donc elle est **retrouvable à
+l'écran** dans `MEIN VERLAUF` du MA et au `Journal` de Material-QR — l'app
+n'expose pas de champ de corrélation dédié, c'est le `Grund` qui la porte.
+
+**État final du terrain** — identique à l'état d'entrée : `P-TEST40-Kegel`
+`6 draußen` sur `T12-C` chez `Alex Nguefack`, `0` sur `T12-B`, `4 im Lager`.
+**Aucun objet `P-*` neuf ne reste à nettoyer.** Les deux mouvements demeurent au
+journal : un mouvement de matériel ne se supprime pas, il se neutralise par le
+geste inverse de l'application — et sa trace est la preuve.
+
+⚠ **Ce que ce terrain apprend au prochain worker.** La position de `T12-C`
+porte désormais **quatre** sorties valides du 20.08 (`07:45 · 2`, `08:24 · 2`,
+`08:40 · 2`, `12:44 · 2`) pour **6** pièces dehors : la plus ancienne des trois
+couvrantes est celle de `08:24`. Toute preuve écran qui cite un `seit` sur cette
+position doit donc lire **`20.08.2026, 08:24`**, plus `07:45`.
+

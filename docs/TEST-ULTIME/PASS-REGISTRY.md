@@ -439,3 +439,29 @@ objet neuf, aucun compte touché.
 | banc | **ROUGE AVANT 9/15** sur le code de `HEAD` (`traegerAnteile` rendait `[['T4-MA-STORNO',1], …]`, la relance visait celui qui avait rendu, `rueckgabeEinreichen` acceptait un retour de plus) → **VERT APRÈS 15/15** · suite complète **8427/8427** verte, `eslint` propre, build `✓ built in 3.50s` |
 | ce qui reste | **`n°294` nommé ce tick, non corrigé** : `letzterEmpfaenger` ignore les retours, donc la puce « 👤 zuletzt bei … » de `RÜCKGABEN OFFEN` nomme encore `T4-MA-STORNO` — et c'est ce nom qui arme « den letzten Träger anschreiben ». Ligne `P2` neuve dans la file |
 | preuves | `docs/AUTOPILOT/local/n293-01-noch-bei-mir-0.png` · `n293-02-contre-epreuve-alex-6.png` · `n293-reseau.txt` (234 lignes, 233 `/rest/v1/` toutes `[200]`) · `BANC-n293-ROUGE-AVANT.log` · `BANC-n293.log` · `BANC-COMPLET-n293.log` · `BUILD-n293.log` · `DEPLOY-n293.log` |
+
+---
+
+## RETEST `P2` l.139 — `n°290` · re-mesure écran · **PASS-JOUÉ** · 20.08.2026
+
+| champ | valeur |
+|---|---|
+| unité | RETEST `P2` l.139 — dette de re-mesure du `n°290` (né en jouant le TEST 61) |
+| type | RETEST (re-validation de preuve écran d'un correctif déjà déployé) |
+| verdict | **`PASS-JOUÉ`** |
+| fraîcheur | **FRESH** — joué sur le build chargé et servi ce jour |
+| commit de preuve | `40b06417` (HEAD au moment du jeu) ; correctif d'origine `44ed09e2` |
+| build chargé | **`index-DNwK51yk.js`** — vérifié aux deux bouts : `script[src]` de la page ET `/index.html` relu en `no-store` |
+| profils | **Geschäftsführung** (barre latérale complète) + **Mitarbeiter-Ansicht › Alex Nguefack** (vue employé, atteinte par le sélecteur de profil, jamais par un compte désactivé) |
+| écrans pivots | `Material-QR ▸ Übersicht ▸ RÜCKGABEN OFFEN` · `Mitarbeiter-Ansicht ▸ Material ▸ NOCH BEI MIR` · `Wochenplan ▸ KW 07 ▸ carte T12-C / T12-B` (attribut `title`) · `Baustellen-Postfach ▸ 🛠 T12-B ▸ MATERIAL AKTUELL VOR ORT (QR)` · `Material ▸ Bestand & Radar ▸ RÜCKGABE-RADAR` |
+| fonctions traversées | `material/logic.js#seitFuerMenge` (autorité) · `#offeneRueckgaben` · `#meinMaterial` · `#artikelStand` · `#verfolgungKennzahlen` · `material/repository.js#transferBuchen` |
+| faits d'autorité utilisés | le `seit` d'une position (article × Baustelle) et le `seit` d'une position personnelle (article × Baustelle × MA) ; la quantité dehors (`artikelStand.jeBaustelle`) |
+| empreintes source | `src/modules/material/logic.js` l.1055-1106 (`seitFuerMenge` + `offeneRueckgaben`) et l.1375-1438 (`meinMaterial`) ; `src/modules/material/repository.js` l.470-524 (`transferBuchen`) ; `src/legacy/App.jsx` l.3155-3161 et l.6248 / l.6505-6509 ; `src/modules/dateien/components/BaustellenPostfach.jsx` l.805-816 |
+| corrélation | **`P-n290-20260820-001`** — portée par le motif des deux mouvements créés puis neutralisés |
+| valeurs mesurées | A : `T12-C · 6 · seit 20.08.2026, 07:45` → B : `T12-C · 4 · 08:24` + `T12-B · 2 · 12:26` → A′ : `T12-C · 6 · 08:24`. KPI `6 MENGE DRAUSSEN` inchangé aux trois états ; `BAUSTELLEN MIT MATERIAL` `1 → 2 → 1` |
+| différentiel | **complet** : établi, condition retournée (transfert), re-mesuré, restauré, re-mesuré. Le SOLL des trois états a été **calculé avant lecture** depuis les mouvements réels lus à l'écran, jamais depuis l'implémentation |
+| invariants | **MATERIAL** fermé (`6 → 4+2 → 6`) · **SINGLE_SOURCE** confirmé (une autorité, deux lecteurs, cinq écrans, aucune divergence) · **IDENTITY** intact (Alex Nguefack porte les deux positions, nommé identiquement des deux côtés) |
+| santé | console `error` **0** · **97 `/rest/v1/` toutes `[200]`**, zéro 4xx/5xx |
+| réserve | **`RÜCKGABE-RADAR`** : écran atteint et rendu, mais **liste vide** (`(0)`) par son propre filtre `ueberfaellig` — aucun `seit` à y lire. **Sortie de réserve** : une position dehors sur une Baustelle dont l'Einsatz au plan est passé. Constat annexe (texte « 7 Tage » ≠ filtre `ueberfaellig`) → `FRAGEN-WILFRID` Q5, gel, aucun code touché |
+| ce qui reste | rien pour cette ligne. `n°294` (`letzterEmpfaenger`) reste ouvert sur le même terrain — sa puce « 👤 zuletzt bei » a d'ailleurs suivi les transferts de ce tick (`T4-MA-STORNO` → `Alex Nguefack` après la Rückumbuchung), ce qui ne la corrige pas : elle nomme le dernier **destinataire**, pas le porteur |
+| preuves | `docs/AUTOPILOT/local/n290-01-ma-alex-seit-0745.png` · `n290-02-lager-deux-positions.png` · `n290-03-ma-deux-positions-0824-1226.png` · `n290-04-restaure-6-seit-0824.png` · `n290-reseau.txt` · `n290-console-118.log` |

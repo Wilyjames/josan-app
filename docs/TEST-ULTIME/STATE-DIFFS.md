@@ -3756,3 +3756,71 @@ identique caractère pour caractère.
 après. Une « correction à la main » de la carte fantôme aurait donné
 `5 im Lager · 5 draußen` — la corruption que la file avait explicitement
 interdite. Aucun `P-*` créé ce tick, **rien à nettoyer**.
+
+---
+
+## STATE-DIFF — `n°290` re-mesure · le transfert qui re-date les deux bouts — 20.08.2026
+
+Corrélation **`P-n290-20260820-001`** · build `index-DNwK51yk.js` · profils
+Geschäftsführung (Lager) et Mitarbeiter-Ansicht › Alex Nguefack.
+
+**BEFORE (état A)**
+· `Material-QR ▸ RÜCKGABEN OFFEN (1)` : `P-TEST40-Kegel · T12-C · 6 draußen ·
+seit 20.08.2026` · `👤 zuletzt bei T4-MA-STORNO`
+· KPI : `1 ARTIKEL DRAUSSEN · 1 BAUSTELLEN MIT MATERIAL · 6 MENGE DRAUSSEN ·
+0 ÜBERFÄLLIG`
+· MA Alex : `NOCH BEI MIR (1)` · `P-TEST40-Kegel · 6 · T12-C ·
+🕒 seit 20.08.2026, **07:45**` · `MEIN VERLAUF (17)` · badge onglet `Material` = **1**
+· Wochenplan carte T12-C : chip `P-TEST40-KEGEL: 6`, `title` = « seit 20.08.26 »
+· `RÜCKGABE-RADAR (0)`
+
+**ACTION**
+`⇄ Transferieren` (Material-QR ▸ RÜCKGABEN OFFEN) : `T12-C → T12-B`, **2**
+pièces, Empfänger `Alex Nguefack`, Zustand `einsatzbereit`, Grund
+`P-n290-20260820-001 …`, motif d'écart obligatoire renseigné (Alex n'est pas
+planifié sur T12-B — refus mesuré puis levé par le motif).
+
+**AFTER (état B)**
+· `RÜCKGABEN OFFEN (**2**)` : `T12-C · **4** draußen · seit 20.08.2026` **puis**
+`T12-B · **2** draußen · seit 20.08.2026 · 👤 zuletzt bei **Alex Nguefack**`
+· KPI : `1 ARTIKEL · **2** BAUSTELLEN · **6** MENGE DRAUSSEN · 0 ÜBERFÄLLIG`
+· MA Alex : `NOCH BEI MIR (**2**)` · `4 · T12-C · 🕒 **08:24**` +
+`2 · T12-B · 🕒 **12:26**` · `MEIN VERLAUF (**18**)` · badge = **2**
+· Wochenplan : T12-C `…: 4` / T12-B `…: 2`, les deux `title` = « seit 20.08.26 »
+· `Baustellen-Postfach ▸ 🛠 T12-B ▸ MATERIAL AKTUELL VOR ORT (QR) (1)` :
+`P-TEST40-Kegel | M-DAFD86 | 2 | **20.08.26**`
+
+**EXPECTED_CHANGES** — tous survenus, tous cités :
+① la quantité se scinde `6 → 4 + 2` ; ② la position d'arrivée porte **la date du
+jour** ; ③ **la position de départ SE RE-DATE** `07:45 → 08:24` (les deux pièces
+qui portaient 07:45 ont quitté la position) ; ④ l'ordre de la liste suit le
+`seit` croissant, T12-C avant T12-B ; ⑤ l'historique du MA gagne **une** ligne ;
+⑥ le badge d'onglet compte **2** positions ; ⑦ un Postfach de Baustelle affiche
+la nouvelle position.
+
+**UNEXPECTED_CHANGES** — **aucun**. Vérifié explicitement : `MENGE DRAUSSEN`
+reste `6` (pas de création), `ÜBERFÄLLIG` reste `0`, `ARTIKEL DRAUSSEN` reste
+`1`, aucun autre article ni aucune autre Baustelle n'apparaît dans
+`RÜCKGABEN OFFEN`, le `RÜCKGABE-RADAR` reste `(0)`.
+**Un changement attendu ailleurs, et qui a bien eu lieu** : la puce
+« 👤 zuletzt bei » de la position T12-C passe de `T4-MA-STORNO` à
+`Alex Nguefack` après la Rückumbuchung — c'est `letzterEmpfaenger` (le `n°294`,
+ouvert), qui nomme le dernier **destinataire** et non le porteur. Consigné ici
+pour que la ligne `P2` l.145 sache que ce champ **bouge** avec les transferts.
+
+**RESTORE (état A′)** — Rückumbuchung `T12-B → T12-C`, 2 pièces, même
+corrélation. `RÜCKGABEN OFFEN (1)` · `T12-C · 6 draußen · seit 20.08.2026` ·
+KPI `1 · 1 · 6 · 0` ; MA `NOCH BEI MIR (1)` · `6 · T12-C ·
+🕒 seit 20.08.2026, **08:24**` · `MEIN VERLAUF (19)`.
+⚠ **A′ ≠ A sur la date, et c'est LA RÈGLE, pas une dérive** : les deux pièces
+sont revenues sous une **écriture neuve** (12:44). Le SOLL `08:24` a été calculé
+et écrit **avant** la lecture — `12:44 (reste 4) → 08:40 (reste 2) → 08:24
+(reste 0)`. Une valeur sur quatre candidates (`07:45`, `08:24`, `12:44`,
+`14.08 09:23`), annoncée puis lue.
+
+**OBJETS `P-*` CRÉÉS ET LEUR SORT** : deux mouvements de matériel portant
+`P-n290-20260820-001` (aller `T12-C → T12-B` à 12:26, retour `T12-B → T12-C` à
+12:44). Ils restent au journal — c'est **voulu** : la campagne ne supprime pas
+un mouvement de matériel, elle le neutralise par le geste inverse de
+l'application. Le stock est revenu à l'identique (`6` sur `T12-C`, `0` sur
+`T12-B`, `4` au Lager). **Rien à nettoyer.**

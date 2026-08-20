@@ -1010,3 +1010,20 @@ QUATRIÈME question (« qui a été servi en dernier sur cette position »), et
 l'écran s'en sert pour désigner **qui écrire** en cas de non-retour. Tant qu'il
 ignore les retours, il donne un nom que les trois autres lecteurs contredisent :
 c'est le `n°294`, ouvert.
+
+
+---
+
+## Le fait « **depuis quand cette position est dehors** » — autorité confirmée à l'écran — 20.08.2026
+
+| élément | valeur établie |
+|---|---|
+| **fait** | le `seit` d'une position de matériel — (article × Baustelle) côté Lager, (article × Baustelle × MA) côté personne |
+| **source d'autorité** | `src/modules/material/logic.js#seitFuerMenge` — **une seule fonction**, posée par le `n°290`. Règle : consommer les sorties **du plus récent au plus ancien** jusqu'à couvrir ce qui est dehors *aujourd'hui* ; la date rendue est celle de la plus ancienne sortie **encore couverte**. Les sorties `storniert` / `fehlgeschlagen` sont écartées ; s'il y a moins de sorties tracées que de matériel dehors, la plus ancienne reste la réponse — **jamais `null` quand une sortie existe** |
+| **écrivains du fait amont** | `material/repository.js#bewegungBuchen` (ausgabe, rueckgabe) et `#transferBuchen` (qui écrit **une sortie neuve** sur la Baustelle d'arrivée — c'est pourquoi une position transférée porte la date du transfert) |
+| **déclencheur** | tout mouvement de matériel : le `seit` est **dérivé**, jamais stocké — il se recalcule à chaque rendu |
+| **consommateurs** | ① `#offeneRueckgaben` → `MaterialVerfolgung.jsx` l.653 (`RÜCKGABEN OFFEN`) · ② `#offeneRueckgaben` → `legacy/App.jsx` l.3159 (chip `Material draußen (QR)` du Wochenplan, attribut `title`) · ③ `#offeneRueckgaben` → `legacy/App.jsx` l.6248/6508 (`RÜCKGABE-RADAR`, filtré `ueberfaellig`) · ④ `#offeneRueckgaben` → `dateien/components/BaustellenPostfach.jsx` l.813 (colonne `SEIT`) · ⑤ `#meinMaterial` → `MaterialMaBereich.jsx` l.225 (`NOCH BEI MIR`, seule vue à afficher **l'heure**) |
+| **second usage du fait** | il est aussi la **clé de tri** de `RÜCKGABEN OFFEN` (`logic.js` l.1105, après `ueberfaillig`) — donc une date fausse ne se voyait pas seulement, elle **déplaçait** la ligne dans la liste de réclamation |
+| **vérifié le** | 20.08.2026, build `index-DNwK51yk.js`, différentiel complet A → B → A′ ; quatre consommateurs lus avec leurs valeurs, le cinquième vide par son propre filtre |
+| **duplication d'autorité** | **aucune** — les deux lecteurs appellent la même fonction ; aucun écran ne recalcule une date de position pour son compte |
+

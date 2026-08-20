@@ -82,7 +82,7 @@ nommés sont corrigés/re-mesurés, les réserves sont écrites avec leur motif.
 | 58 | **CLOS** (PASS-JOUÉ) ⟵ *ligne écrite le 19.08 depuis le corps l. 15762* | n248 ✔ | la limite mensuelle et son avertissement : prouvés au banc KETTE, **injouables à l'écran** (le compte a consommé son droit du mois) — condition de sortie écrite |
 | 59 | **CLOS** (PASS-JOUÉ, verdict au corps l. 17269) ⟵ *ligne écrite le 19.08* | n257 ✔ | **4 réserves écrites** : `défectueux` prouvé par le vide *(levée depuis, RETEST P3 n°263)* ; « par Mitarbeiter » à un seul porteur *(levée depuis, n°264)* ; volet Material du Postfach non vu rempli *(levée depuis, n°259)* ; `materialPlanStatus` compte une Übergabe FEHLGESCHLAGEN comme en attente |
 | 60 | **OUVERT le 20.08** ⟵ *corps ÉCRIT à son premier passage réel (l. 21692). Six clauses jouées à l'écran sur `index-B2n9kXbV.js`, profil Administrator.* **`PASS-JOUÉ`** : ③ scan au retour (37 → 36 + 1 dehors → 37, invariant MATERIAL fermé) · ④ QR périmé (« Artikel nicht gefunden (QR veraltet? ) », aucun article voisin ouvert) · ⑥ remise déposée (différentiel `depot`/`direkt` : « FOTO DES ABLAGEORTS \* » exigé, bouton bloqué, puis champ disparu et bouton actif) · et la **porte QR** de ② (`?mat=std-sh2-scheibe&unit=1` → « SH2 Scheibe · Einheit 1 », Ausgabe bookée, toast et stock cités). **RESTE OUVERT** sur ① (deux étiquettes livrées portent le même code `M-MAGNET`), la **porte manuelle** de ② et ⑤ (un bouton d'étiquette ouvre une page vide) : **les trois défauts sont mesurés, `n°287` est corrigé et prouvé au banc deux étages (14/14, rouge-avant 7/14) mais NON DÉPLOYÉ — la suite est rouge sur `Q4`**. **MISE À JOUR 20.08 (tick suivant)** : le sens `rueckgabe` du `n°288`, écrit comme non joué, **A ÉTÉ JOUÉ** — `?mat=8437e1c3-…-2f37c4dafd86&unit=3` sur `P-TEST40-Kegel` (4 im Lager · 6 draußen sur `T12-C`) : bouton **ACTIF**, formulaire entier ouvert (`bereits` : 0 occurrence / 360 car., `.warnrow` : 0), refus `.toast err` « **Diese QR-Einheit ist bereits im Lager** » **au seul clic final**, stock **4 · 6** intact, console `error` 0, réseau 563 `/rest/v1/` **zéro 4xx/5xx**. **`n°288` CORRIGÉ AU DÉPÔT** dans les deux sens + porte Mitarbeiter balayée ; banc **16/16**, **rouge-avant 6/16** (les six sont l'étage ÉCRAN — signature de la famille (iii)) ; suite **8352/8353**. **NON DÉPLOYÉ (`Q4`)**. **MISE À JOUR 20.08 (tick suivant)** : la clause ⑤ — « un bouton promet une étiquette et ouvre une page vide » — reçoit son **chemin GROUPÉ**, qui n'était qu'écrit : `Einzel-QR` sur `ATWS / Warnsysteme`, **quatre** articles à « **0 ETIKETTEN** », bouton relu `disabled: false`, fenêtre `Material-Etiketten · atws` à **0 `.etikett` · 0 `svg` · 0 toast**. Les deux appels du **Fuhrpark** (l. 721, 844) sont **VÉRIFIÉS à l'écran** — 1 étiquette chacun, non touchés. **`n°289` CORRIGÉ AU DÉPÔT** (porte qui juge et nomme, quatre appelants qui relisent son motif) ; banc **trois étages 21/21**, **rouge-avant 21/21** ; suite **8 373/8 374**. **NON DÉPLOYÉ (`Q4`)** | n287 ✔ *(déployé, clos)*, **n288 ✔ DÉPLOYÉ ET RE-MESURÉ À L'ÉCRAN le 20.08 (10:37→10:49, `index-CsxoSj3H.js`)**, n289 ✎ *(déployé 08:40, re-mesure écran encore due)* | **levées** : le sens `rueckgabe` du `n°288` **et** le chemin groupé du `n°289` sont joués. **MISE À JOUR 20.08 (RETEST `P1` l.137 CLOS)** : le `n°288` est **fermé pour de bon** — cinq mesures sur `index-CsxoSj3H.js`, différentiel `im Lager ↔ ausgegeben` joué dans les deux sens, contre-épreuve sans numéro d'unité, **porte du Mitarbeiter balayée à l'écran** (les deux cas nommés, du même texte), **sol rendu** (`4 im Lager · 6 draußen · gesamt 10`), console `error` 0, **350 `/rest/v1/` toutes `[200]`**. Reste au TEST 60 : **`n°289` et `n°286`** à re-mesurer à l'écran. ⚠ **DÉFAUT ADJACENT NÉ DE CETTE RE-MESURE** : `n°293` — une unité rendue **côté Lager** laisse la carte « NOCH BEI MIR » du Mitarbeiter debout (famille (ii), `meinMaterial` ne lit pas l'`einheitNr`) ; ligne `P1` neuve à la `RETEST-QUEUE`. **MISE À JOUR 20.08 (RETEST `P1` l.144 CLOS, corps l. 22981)** : le **`n°293` est corrigé, déployé (`index-DNwK51yk.js`) et re-mesuré à l'écran dans le même tick** — `NOCH BEI MIR (0)`, KPI `0 · 0 · 0 · 0`, badge d'onglet éteint, `MEIN VERLAUF` 19 → 20 avec le retour de 10:45, et l'aperçu du suivi rend ses **six** pièces à Alex Nguefack (avant : `1` + `5`). Aucune écriture, `10 = 4+6` avant comme après. **STATUS et IDENTITY refermés.** Nouveau défaut adjacent : **`n°294`** — `letzterEmpfaenger` ignore les retours, la puce « zuletzt bei » nomme encore l'homme qui a rendu ; ligne `P2` neuve |
-| 61 | **CLOS le 20.08** (PASS-JOUÉ, **7 clauses / 7**) ⟵ *corps l. 22258. Umbuchung `T12-C → T12-A` puis retour, joué à l'écran sur `index-B2n9kXbV.js`, profil Geschäftsführung, corrélation `P-K61-20260820-001`/`-002`.* **① motif obligatoire** : `.toast err` « Beide Baustellen angeben » puis « Der Grund des Transfers ist Pflicht », zéro écriture. **② destinataire planifié ou non** : `optgroup` « Auf der Ziel-Baustelle eingeplant » (1) vs « Andere (Grund Pflicht) » (68) ; le champ « Warum NICHT ein Eingeplanter? (Pflicht) » s'affiche **avant** le geste, et sans lui le refus est nommé — **avec** lui le transfert passe. **③ stock des deux chantiers** : T12-C **6 → 4**, T12-A **0 → 2**, Lager **immobile à 4**, `MENGE DRAUSSEN` **immobile à 6** — le matériel ne rentre pas, il continue (Wortlaut 124). **④ compte du Mitarbeiter** : `NOCH BEI MIR` 2 · T12-A, Verlauf en tête avec le motif. **⑤ confirmation du receveur** aux deux bouts : bloc « ÜBERGABE AM EINSATZORT BESTÄTIGEN (1) » → « Empfang bestätigt — alles angenommen ✓ », et côté Lager `⚠ Nicht angekommen` disparaît + statut **`UNTERWEGS → ZUGEWIESEN`**. **⑥ sa notification** : cloche du MA, « Material übernommen · P-TEST40-Kegel · 2 Stück · T12-A », âge « 5 Min. ». **⑦ le journal** : **56 → 58**, deux écritures `⇄ TRANSFER` au même horodatage. **SOL RENDU** à l'identique (4 im Lager · 6 draußen, KPI 1/1/6/0), console `error` **0**, **4 136** appels `/rest/v1/` **tous `[200]`** | n290 ✎ *(corrigé au dépôt, banc 12/12, rouge-avant 8/12, **non déployé — `Q4`**)* | **RÉSERVE (r) LEVÉE** : l'écran du Mitarbeiter EST atteignable par le groupe de nav « Mitarbeiter-Ansicht › » du Master — sans compte et sans déconnexion. Constat adjacent ouvert (`P3`) : le bouton de sortie de cette vue porte `title="Abmelden"` et ne déconnecte pas |
+| 61 | **CLOS le 20.08** (PASS-JOUÉ, **7 clauses / 7**) ⟵ *corps l. 22258. Umbuchung `T12-C → T12-A` puis retour, joué à l'écran sur `index-B2n9kXbV.js`, profil Geschäftsführung, corrélation `P-K61-20260820-001`/`-002`.* **① motif obligatoire** : `.toast err` « Beide Baustellen angeben » puis « Der Grund des Transfers ist Pflicht », zéro écriture. **② destinataire planifié ou non** : `optgroup` « Auf der Ziel-Baustelle eingeplant » (1) vs « Andere (Grund Pflicht) » (68) ; le champ « Warum NICHT ein Eingeplanter? (Pflicht) » s'affiche **avant** le geste, et sans lui le refus est nommé — **avec** lui le transfert passe. **③ stock des deux chantiers** : T12-C **6 → 4**, T12-A **0 → 2**, Lager **immobile à 4**, `MENGE DRAUSSEN` **immobile à 6** — le matériel ne rentre pas, il continue (Wortlaut 124). **④ compte du Mitarbeiter** : `NOCH BEI MIR` 2 · T12-A, Verlauf en tête avec le motif. **⑤ confirmation du receveur** aux deux bouts : bloc « ÜBERGABE AM EINSATZORT BESTÄTIGEN (1) » → « Empfang bestätigt — alles angenommen ✓ », et côté Lager `⚠ Nicht angekommen` disparaît + statut **`UNTERWEGS → ZUGEWIESEN`**. **⑥ sa notification** : cloche du MA, « Material übernommen · P-TEST40-Kegel · 2 Stück · T12-A », âge « 5 Min. ». **⑦ le journal** : **56 → 58**, deux écritures `⇄ TRANSFER` au même horodatage. **SOL RENDU** à l'identique (4 im Lager · 6 draußen, KPI 1/1/6/0), console `error` **0**, **4 136** appels `/rest/v1/` **tous `[200]`** | **n290 ✔** *(corrigé `44ed09e2`, déployé le 20.08 à 08:40, **et RE-MESURÉ À L'ÉCRAN le 20.08 sur `index-DNwK51yk.js`** — RETEST `P2` l.139 `CLOSED`, différentiel complet A « seit 07:45 » → B « 08:24 » + « 12:26 » → A′ « 08:24 », corps du verdict en fin de ledger)*| **RÉSERVE (r) LEVÉE** : l'écran du Mitarbeiter EST atteignable par le groupe de nav « Mitarbeiter-Ansicht › » du Master — sans compte et sans déconnexion. Constat adjacent ouvert (`P3`) : le bouton de sortie de cette vue porte `title="Abmelden"` et ne déconnecte pas |
 | 62 | **ENTAMÉ le 20.08, NON CLOS — ET SANS CORPS** ⟵ *ligne écrite le 20.08 au titre du §6b : un TEST dont le terrain a produit un défaut ne peut pas rester rangé sous « non entamés ».* Sa clause ① (« motif obligatoire ») a été **jouée à l'écran** sur `index-B2n9kXbV.js` (vue `Mitarbeiter-Ansicht ›` de `T4-MA-STORNO`) et a produit le **`n°291`** — corrigé, poussé (`7ffb8a53`) et **déployé** (08:40). Le worker a été **tué** avant d'écrire le corps et avant la re-mesure. **MISE À JOUR 20.08 (RETEST `P1` l.141, corps l. 22833) : la dette de re-mesure est PAYÉE** — le `n°291` est rejoué à l'écran sur `index-CsxoSj3H.js`, motif nommé AVANT le geste, zéro fenêtre sans motif, refus avec motif abouti, avis lu chez le Lager. **Cela ne clôt PAS le TEST** : « retour au stock » et « ce que le Lager lit » ont été joués au titre du `n°291`, pas au titre des clauses du TEST 62, qui reste **sans corps**. | n291 ✔ *(déployé **et re-mesuré à l'écran le 20.08**)* | **NON CLOS ET NON SAUTABLE** — reste l'arrêt suivant du curseur en mode TESTS ; son corps s'écrit quand il est joué. Dette de re-mesure : **éteinte** (`RETEST-QUEUE` `P1` l.141 `CLOSED`). |
 | 63..100 | *non entamés* | — | |
 
@@ -23083,3 +23083,150 @@ nomme encore un homme qui ne porte plus rien — et c'est ce nom que
 anschreiben ». C'est le `n°294`, mesuré ce tick, **non corrigé** : la décision
 écrite du `n°264` avait délibérément conservé cette puce, la rouvrir demande de
 mesurer le parcours de contact — un tick, un défaut.
+
+---
+
+## RETEST `P2` l.139 — `n°290` RE-MESURÉ À L'ÉCRAN : L'HORLOGE DATE CE QUI EST ENCORE LÀ — 20.08.2026
+
+**CE QUE CETTE LIGNE DEVAIT PAYER — UNE DETTE DE MESURE, PAS UN CORRECTIF.** Le
+`n°290` a été nommé le 20.08 en jouant le TEST 61 : sur une position transférée,
+« seit » affichait la date d'une sortie **éteinte depuis six jours**. Le
+correctif (`logic.js#seitFuerMenge`, autorité unique, deux lecteurs, cinq
+écrans) est au dépôt depuis `44ed09e2` et **en production depuis 08:40**. Restait
+dû, et c'est tout ce que ce tick devait : la **RE-MESURE À L'ÉCRAN** du `seit`
+sur les cinq écrans, l'**ORDRE** de la liste des retours ouverts quand deux
+positions coexistent, et la **contre-épreuve** d'une position qui ne bouge pas.
+
+**⓪ LE CHUNK, LU AVANT DE MESURER.** `script[src]` = `/assets/index-DNwK51yk.js`
+et `/index.html` relu en `no-store` = `assets/index-DNwK51yk.js` : la page porte
+**le build de production courant**, celui du `n°293`. Session retrouvée
+authentifiée (profil Geschäftsführung), aucune ré-authentification.
+
+**① LE TERRAIN, ÉTABLI DEPUIS LES MOUVEMENTS RÉELS — PAS DEPUIS LE CODE.**
+`MEIN VERLAUF` d'Alex Nguefack, lu à l'écran, donne les sorties de
+`P-TEST40-Kegel` sur `T12-C`, de la plus récente à la plus ancienne :
+`20.08 08:40 · 2` — `20.08 08:24 · 2` — `20.08 07:45 · 2` (Transfer T12-A → T12-C)
+— puis `18.08 22:20 · 1` **⊘ storniert** — `18.08 21:54 · 1` **⊘ storniert** —
+`14.08 11:17 · 2` **⊘ fehlgeschlagen** — et **quatre sorties valides du 14.08** :
+`10:12 · 10`, `10:06 · 2`, `09:56 · 2`, `09:23 · 4`. Six pièces sont dehors.
+Le SOLL se calcule donc **avant** de regarder : on consomme du plus récent au
+plus ancien, `08:40 (reste 4) → 08:24 (reste 2) → 07:45 (reste 0)` ⇒ **07:45**.
+Trois valeurs concurrentes existaient : `08:40` si la règle prenait la plus
+récente, **`14.08 09:23`** si elle prenait la plus ancienne jamais faite — la
+faute exacte du `n°290` — et `07:45`.
+
+**② LES CINQ ÉCRANS, UN PAR UN, VALEURS CITÉES.**
+① `Material-QR ▸ Übersicht ▸ RÜCKGABEN OFFEN (1)` (`MaterialVerfolgung.jsx`
+l.653) : `📦 P-TEST40-Kegel · 🚧 T12-C · **6 draußen · seit 20.08.2026**`.
+KPI : `1 ARTIKEL DRAUSSEN · 1 BAUSTELLEN MIT MATERIAL · 6 MENGE DRAUSSEN ·
+0 ÜBERFÄLLIG`.
+② `Mitarbeiter-Ansicht ▸ Alex Nguefack ▸ Material ▸ NOCH BEI MIR (1)`
+(`MaterialMaBereich.jsx` l.225) : `P-TEST40-Kegel · **6** · 🚧 T12-C ·
+🕒 **seit 20.08.2026, 07:45**`. **La minute est là, et c'est la bonne.**
+③ `Wochenplan ▸ KW 07 · 15.02–21.02.27 ▸ carte T12-C` (`legacy/App.jsx` l.3159) :
+bandeau `📦 Material draußen (QR): P-TEST40-KEGEL: 6`, **attribut `title` =
+« seit 20.08.26 »**. Piège d'écran respecté : `innerText` ne montre pas un
+`title` — la valeur a été lue sur l'attribut.
+④ `Baustellen-Postfach ▸ MATERIAL AKTUELL VOR ORT (QR)`
+(`dateien/components/BaustellenPostfach.jsx` l.813) : **injouable sur `T12-C`** —
+le sélecteur de Postfach ne propose que les Baustellen non stornierte de chaque
+semaine (`15.02-21.02.27|1 :: T12-B`, `|3 :: T12-D-APRES` ; ni `|0` T12-A ni
+`|2` T12-C, toutes deux `STORNIERT`). Cet écran a donc été mesuré **sur la
+position d'arrivée**, en ③ ci-dessous.
+⑤ `Material ▸ Bestand & Radar ▸ RÜCKGABE-RADAR` (`legacy/App.jsx` l.6508) :
+**`(0)` — « Alles zurück oder aktuell im Einsatz. »**, donc **aucun `seit` à
+lire**. Motif mesuré, pas supposé : `radar = offeneRueckgaben(…).filter(r =>
+r.ueberfaellig)` (l. 6248) et `T12-C` finit le **17.02.2027** — l'Einsatz n'est
+pas passé. RÉSERVE écrite, avec sa condition de sortie. **Constat annexe consigné
+et NON corrigé** : le `sub` de cette section promet « Material, dessen letzter
+Stand **älter als 7 Tage** ist », alors que le filtre est `ueberfaellig`. Deux
+populations différentes ; le Wortlaut n°137 dit « le Radar = alerte de réappro/
+retour **selon les seuils** » sans trancher lequel. Ligne `P3` ouverte + question
+posée à Wilfrid ; **aucun code touché**.
+
+**③ LE DIFFÉRENTIEL — ÉTABLI, RETOURNÉ, RESTAURÉ.** Corrélation
+**`P-n290-20260820-001`**, portée par le motif de chaque mouvement.
+**ACTION** : `⇄ Transferieren` sur la position T12-C → `T12-B`, **2** pièces,
+Empfänger `Alex Nguefack`, Zustand `einsatzbereit`. Le formulaire a d'abord
+**refusé** : Alex n'est pas planifié sur T12-B, un champ
+« Warum NICHT ein Eingeplanter? (Pflicht) » apparaît et
+`repository.js#transferBuchen` l.482 jette « Empfänger ist nicht auf der
+Ziel-Baustelle eingeplant — ein Grund ist Pflicht ». Motif écrit, geste abouti.
+**ÉTAT B, mesuré aux deux bouts :**
+· Lager — `RÜCKGABEN OFFEN (**2**)` : `T12-C · **4 draußen · seit 20.08.2026**`
+puis `T12-B · **2 draußen · seit 20.08.2026** · 👤 zuletzt bei Alex Nguefack`.
+KPI `1 ARTIKEL · **2** BAUSTELLEN · **6** MENGE DRAUSSEN · 0 ÜBERFÄLLIG`.
+· MA — `NOCH BEI MIR (**2**)` : `P-TEST40-Kegel · **4** · T12-C ·
+🕒 **seit 20.08.2026, 08:24**` et `P-TEST40-Kegel · **2** · T12-B ·
+🕒 **seit 20.08.2026, 12:26**`. `MEIN VERLAUF` **17 → 18**. Onglet `Material`
+du MA : badge **1 → 2**.
+· Postfach — `🛠 T12-B ▸ MATERIAL AKTUELL VOR ORT (QR) (1)` :
+`P-TEST40-Kegel | M-DAFD86 | **2** | **20.08.26**`. **Le cinquième écran est
+rendu** : la position d'arrivée porte **la date du jour**.
+· Wochenplan — carte T12-C : `P-TEST40-KEGEL: **4**` (`title` « seit 20.08.26 ») ;
+carte T12-B : `P-TEST40-KEGEL: **2**` (`title` « seit 20.08.26 »).
+
+**④ CE QUE CE DIFFÉRENTIEL PROUVE, ET QUE L'ÉTAT STATIQUE NE PROUVAIT PAS.**
+La position de départ **s'est re-datée** : `07:45 → 08:24`. Les deux pièces qui
+portaient `07:45` sont parties, donc la plus ancienne sortie **encore couverte**
+est celle de `08:24`. Le code d'avant (`seit: ausg[0]`) aurait affiché
+`14.08.2026` **et n'aurait pas bougé d'une minute**. Et l'ORDRE (clause ⑤ de la
+file) est rendu : `T12-C` (08:24) est listé **avant** `T12-B` (12:26), les deux
+non-überfällig, tri `seit` croissant — c'est le tri juste au-dessus de « Bei
+Nichtrückgabe direkt den letzten Träger anschreiben ».
+
+**⑤ RESTAURATION ET CONTRE-ÉPREUVE — LE SOLL ANNONCÉ AVANT D'ÊTRE LU.**
+Rückumbuchung `T12-B → T12-C`, 2 pièces, même corrélation, motif écrit.
+SOLL calculé **avant** la lecture : la nouvelle sortie de `12:44` couvre 2, puis
+`08:40` couvre 2, puis `08:24` couvre les 2 dernières ⇒ le `seit` doit valoir
+**`08:24`**, et surtout **PAS** `07:45` (les pièces qui le portaient sont
+revenues sous une écriture neuve), **PAS** `12:44` (la plus récente), **PAS**
+`14.08` (le fantôme). MESURÉ : `NOCH BEI MIR (1)` · `P-TEST40-Kegel · **6** ·
+T12-C · 🕒 **seit 20.08.2026, 08:24**` ; `MEIN VERLAUF` **18 → 19** ;
+Lager `RÜCKGABEN OFFEN (1)` · `**6 draußen · seit 20.08.2026**` ; KPI revenu à
+`1 ARTIKEL · **1** BAUSTELLE · **6** MENGE · 0 ÜBERFÄLLIG`. **Une valeur sur
+quatre possibles, annoncée puis lue.**
+
+**⑥ INVARIANT MATERIAL — FERMÉ SUR TOUT LE PARCOURS.** `6` → `4 + 2` → `6`.
+Redistribution, jamais création : aucune pièce inventée, aucune perdue, aux deux
+bouts et à chaque étape.
+
+**⑦ SANTÉ.** console `error` **0** · **97 appels `/rest/v1/`, tous `[200]`**,
+zéro 4xx/5xx (`n290-reseau.txt`). ⚠ **118 erreurs console consignées et NON
+imputées à l'application** : toutes `net::ERR_NETWORK_CHANGED` /
+`ERR_CONNECTION_CLOSED` / `ERR_TIMED_OUT` + un WebSocket `realtime` — signature
+d'une **coupure réseau de la machine**, déjà rencontrée. Aucune erreur PostgREST,
+aucun `column/relation does not exist`, aucun 4xx/5xx. Le tick a été repris après
+retour du réseau (`fetch /index.html` → `200` en 1210 ms) et l'écriture faite
+avant la coupure a **survécu à un rechargement complet** — donc durable.
+
+**⑧ ARTEFACTS D'OUTIL, CONSIGNÉS, NON IMPUTÉS.** ① `browser_fill_form` et
+`browser_type` expirent à 5 s sur certains champs alors que l'élément est
+`visible/enabled/editable` et **topmost** à son propre centre (vérifié par
+`elementFromPoint`) — contournement : `ArrowDown` sur un `input[type=number]`,
+que React voit (6 → 5 → … → 2). ② Deux `transport dropped` / `session expired`
+sur `browser_evaluate`, suivis d'appels qui répondent : **pas** `BROWSER-WEDGED`
+(les 3 expirations consécutives sur 2 outils différents ne sont pas réunies).
+③ La barre latérale intercepte le pointeur pendant l'animation — recette connue
+appliquée (recharger `/`, ouvrir l'accordéon, cliquer aussitôt). ④ Un clic sur
+« Alex Nguefack » a expiré **après avoir abouti** : l'écran était bien celui du
+MA — l'expiration a été vérifiée avant d'être crue.
+
+**⑨ CE QUI N'EST PAS UN DÉFAUT, ET POURQUOI ON L'A VÉRIFIÉ.** Au premier clic
+sur « Transferieren » sans motif d'écart, l'écran n'a **rien** semblé dire. La
+règle de campagne « un refus exige son motif » imposait de trancher : la lecture
+de `repository.js` l.481-486 montre trois refus **tous porteurs d'un message**,
+et le gestionnaire (`MaterialVerfolgung.jsx` l.187) les rend par
+`toast(err.message, "err")`. Le message existe ; c'est **la capture du toast
+transitoire** qui a manqué, pas le motif. Aucun défaut nommé.
+
+**VERDICT — `PASS-JOUÉ`. Ligne `P2` l.139 `CLOSED`.** Cinq écrans : **quatre
+rendus avec leurs valeurs**, un (`RÜCKGABE-RADAR`) en **RÉSERVE** vide par son
+propre filtre. Ordre de la liste prouvé. Contre-épreuve rendue. Invariant
+**MATERIAL** fermé ; **SINGLE_SOURCE** confirmé (`seitFuerMenge` est la seule
+autorité, ses deux lecteurs alimentent les cinq écrans, aucun n'a divergé).
+
+**PREUVES** : `docs/AUTOPILOT/local/n290-01-ma-alex-seit-0745.png` ·
+`n290-02-lager-deux-positions.png` · `n290-03-ma-deux-positions-0824-1226.png` ·
+`n290-04-restaure-6-seit-0824.png` · `n290-reseau.txt` (97 `/rest/v1/`, toutes
+`[200]`) · `n290-console-118.log` (la coupure réseau, conservée telle quelle).

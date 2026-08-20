@@ -1816,3 +1816,43 @@ d'origine) **et deux d'entre elles re-jouées à l'écran** (la carte du MA, le
 ouverte** : l'ancien comportement n'est modifié QUE là où un `einheitNr` est
 porté par le mouvement — un dépôt sans numéro suit exactement le chemin d'avant
 (banc ⑨, non-régression `n°157`).
+
+
+---
+
+## Arêtes CONFIRMÉES À L'ÉCRAN par la re-mesure du `n°290` — 20.08.2026
+
+Ces arêtes n'étaient jusqu'ici établies que par la lecture du code et le banc.
+Le différentiel A → B → A′ les a **traversées en production**, valeurs citées :
+
+```
+material/repository.js#transferBuchen
+  └─ écrit UNE SORTIE NEUVE sur la Baustelle d'arrivée + décharge la Baustelle de départ
+     └─> material/logic.js#artikelStand ........ (quantité dehors par Baustelle)
+     └─> material/logic.js#seitFuerMenge ....... AUTORITÉ du fait « seit »
+          ├─> #offeneRueckgaben
+          │     ├─> MaterialVerfolgung.jsx l.653 ......... RÜCKGABEN OFFEN ....... ✔ écran
+          │     ├─> legacy/App.jsx l.3159 ............... chip Wochenplan (title) ✔ écran
+          │     ├─> legacy/App.jsx l.6248 → l.6508 ...... RÜCKGABE-RADAR ......... ✔ écran (vide, filtre ueberfaellig)
+          │     └─> BaustellenPostfach.jsx l.813 ........ MATERIAL VOR ORT ....... ✔ écran (sur T12-B)
+          └─> #meinMaterial
+                └─> MaterialMaBereich.jsx l.225 ......... NOCH BEI MIR ........... ✔ écran (avec l'heure)
+     └─> material/logic.js#verfolgungKennzahlen ......... KPI Material-QR ........ ✔ écran
+```
+
+**Arête de tri, mesurée séparément** : `#offeneRueckgaben` l.1105 utilise le
+`seit` comme **clé de tri** de sa propre liste — donc `seitFuerMenge` commande
+l'**ordre** de la réclamation, pas seulement son libellé. Prouvé à l'état B :
+`T12-C` (08:24) rendu **avant** `T12-B` (12:26).
+
+**Arête NÉGATIVE, également mesurée** (pour ne pas élargir l'impact à tort) :
+`#offeneRueckgabeMenge` n'hérite pas de ce fait (il lit `rueckgaben`, jamais les
+sorties) ; le champ `👤 zuletzt bei` vient de `#letzterEmpfaenger` et **non** de
+`seitFuerMenge` — il a d'ailleurs bougé pendant ce tick (`T4-MA-STORNO` →
+`Alex Nguefack`) sans que la date en dépende. C'est le `n°294`, ouvert.
+
+**Écran non atteignable, et pourquoi** : `BaustellenPostfach` n'expose que les
+Baustellen **non stornierte** de chaque semaine dans son sélecteur ; `T12-C` et
+`T12-A` sont `STORNIERT` en KW 07, donc leur Postfach n'existe pas. L'arête a
+été traversée sur `T12-B`, qui porte la même position pendant l'état B.
+
