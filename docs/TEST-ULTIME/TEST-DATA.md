@@ -224,3 +224,34 @@ Rien d'autre n'a été touché : les Zusätze par fonction restent vides, le con
 de `T14-MA-B` reste `— kein Vertrag —`, les taux `25 / 50 / 125 / 20 %` et la
 règle `Samstagszuschlag` (inactive) sont inchangés. Sol du mois rendu à
 **88,00 €**, témoins `T4-MA-STORNO` et `T14-MA-C` immobiles.
+
+---
+
+## 20.08.2026 — RETEST `P1` l.132 · objets `P-*` du tick — **TOUS RETIRÉS**
+
+Corrélation : `P-RETEST-283-20260820-001`. Trois écritures faites par le **pont
+brut** `window.storage.set` (pas de `sSet` ⇒ « autre appareil »), **toutes
+rendues dans le même tick**.
+
+| # | clé touchée | objet `P-*` créé | contenu | état à la fin du tick |
+|---|---|---|---|---|
+| ① | `plan:week:10.08-16.08.76` | bloc `P-N283-FERN` | un bloc, titre lundi `P-N283-FERN`, `08:00-16:00`, **aucune ligne pers**, aucun matériel | **RETIRÉ** — `blocks: []`, valeur serveur relue **octet pour octet** l'originale (`{"tag":"10.08-16.08.76","monday":"2076-08-09T22:00:00.000Z","blocks":[]}`) |
+| ② | `state:msgs` | message `P-N283-FERN-MSG` | `maId alain-pierre-nguemnang`, `from ma`, `topic allgemein`, texte `P-N283-FERN-CHAT — Nachricht von einem ANDEREN Geraet` | **RETIRÉ** — liste rendue à **69** entrées, recherche par `id` au serveur : **aucune trace** |
+| ③ | `state:ist` | *(aucun objet créé)* | modification réversible d'une entrée existante : `17.08-23.08.26_2_3_0` `bis` `13:00` → `14:00` | **RENDU** — valeur d'origine complète réécrite, relue **caractère pour caractère** |
+
+**SUJETS CONSERVÉS, NON CRÉÉS PAR CE TICK** (ils appartiennent à la campagne et
+restent en place, comme au TEST 48) :
+
+| sujet | rôle dans ce tick |
+|---|---|
+| `plan:week:10.08-16.08.76` (semaine **2076**) | artefact de campagne **vide** avant et après — choisi précisément parce qu'aucune donnée de Wilfrid n'y vit |
+| `P-TEST17-STORNO` (Baustelle) | porte la Schicht du jeudi 20.08 dont l'Ist-Zeit a servi de témoin monétaire |
+| `T4-MA-STORNO` (`74mhuf0`) | Mitarbeiter de cette Schicht — `std 15,00 € + Funktionszusatz « 100 » 7,00 €` = 22,00 €/h |
+
+**RÉGLAGES : AUCUN N'A ÉTÉ TOUCHÉ.** Contrairement au tick du TEST 48, ce tick
+n'a modifié **ni** un taux, **ni** une case `AKTIV`, **ni** la liste des fériés.
+`pausenregel` et `loehne` ont été **lus** pour établir le SOLL, jamais écrits.
+
+**FILET** : `docs/AUTOPILOT/local/RESTAURATION-RETEST-n283.md` a porté les trois
+valeurs d'origine **avant** la première mutation, pour qu'un worker frais puisse
+rendre le sol si le superviseur avait tué celui-ci en cours de mesure.

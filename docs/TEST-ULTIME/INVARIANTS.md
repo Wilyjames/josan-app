@@ -1285,3 +1285,46 @@ ne sont pas concernées. **Quel numéro porte quel Zuschlag est un plan
 comptable — décision de Wilfrid** : `Q3` ouverte dans `FRAGEN-WILFRID.md`,
 sujet **GELÉ**, ligne `P1` à la file. L'invariant est donc **NOMMÉ NON RÉSOLU**,
 jamais déguisé en vert.
+
+---
+
+## 20.08.2026 — RETEST `P1` l.132 · propagation DISTANTE (les quatre invariants, tous VERTS)
+
+Re-mesure pure : **aucune ligne de code touchée**. Instrument : le pont brut
+`window.storage.set`, qui n'estampille rien localement — pour l'app, un autre
+appareil.
+
+**STATUS — VERT.** Le risque nommé était qu'un objet reste dans un état d'un
+côté et dans un autre à l'écran, parce que la garde du `n°283` aurait refusé la
+réponse qu'il fallait appliquer. Les trois clés jouées ont fait l'aller **et**
+le retour : `plan:week:10.08-16.08.76` revient à `blocks: []` (valeur serveur
+relue **octet pour octet**), `state:msgs` revient à **69** entrées sans trace
+`P-*`, `state:ist` revient à sa valeur d'origine **caractère pour caractère**.
+Aucun objet ne reste actif ici et modifié là.
+
+**IDENTITY — VERT.** La carte du plan, la ligne du chat et la ligne de paie
+désignent le **même** objet aux deux bouts : semaine `10.08-16.08.76` (et non
+une semaine voisine du même `KW 33` — il y en a **quatre** dans le sélecteur :
+`10.08-16.08.26`, `14.08-20.08.28`, `11.08-17.08.36`, `10.08-16.08.76`) ;
+`alain-pierre-nguemnang` (et non un homonyme — le `maId` a été lu dans
+`app:stammdaten` avant l'écriture) ; `17.08-23.08.26_2_3_0`, dont les quatre
+segments ont été décodés au plan (bloc 2 · jeudi 20.08 · pers 0) et vérifiés
+contre `P-TEST17-STORNO` / `T4-MA-STORNO`.
+
+**MONEY — VERT, ET LE SOLL VENAIT DES RÉGLAGES.** `88,00 € → 99,00 € →
+88,00 €`, `Summe` et entête suivant au centime, `Auszahlung 81,02 → 92,02 →
+81,02 €`. Le SOLL a été **lu au magasin avant la mesure** — `pausenregel
+5h→30min` et taux `15,00 + 7,00 = 22,00 €/h` — et non calculé de tête : la
+première estimation de ce worker (`5:00 h / 110,00 €`) oubliait la pause, les
+réglages donnent `4:30 / 99,00 €`, et c'est ce que l'écran a rendu. La règle
+tient : **le SOLL se lit, il ne s'estime pas.**
+
+**TIME — VERT.** `4:00 → 4:30 → 4:00`. La demi-heure ajoutée est exactement
+celle du palier `5 h → 30 min` de la Pausenregel, franchi parce que l'Ist brut
+passait de 4,00 h à 5,00 h — et d'aucune autre règle. Aucune heure comptée deux
+fois : le témoin `T14-MA-B` (`2 · 15:00`) et `T14-MA-C` (`0 · 0:00`) sont
+**immobiles aux trois relevés**.
+
+**SINGLE_SOURCE — non sollicité par cette unité** : aucune autorité concurrente
+n'a été mise en jeu ; `state:ist` est le seul porteur du fait « Ist-Zeit d'une
+Schicht », et `berechneLohnMonat` en est le consommateur unique mesuré ici.

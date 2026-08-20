@@ -384,3 +384,56 @@ tout ce que ce navigateur écrit qui pouvait être écrasé par sa propre lectur
 en vol. Aucune autre occurrence de cette forme n'a été trouvée dans `refresh` :
 la branche `plan:index` applique déjà `inTipparbeit` **à l'intérieur** de
 `setData`, donc après l'aller-retour — elle est saine, et c'est vérifié.
+
+---
+
+## 20.08.2026 — LE CHEMIN INVERSE, MESURÉ : *écriture d'un AUTRE appareil → écran d'ici*
+
+Le `n°283` a documenté le déclencheur **manquant**. Cette entrée documente le
+même chemin pris **dans l'autre sens** : non plus « notre saisie doit survivre à
+notre lecture », mais « la saisie d'un autre doit **arriver** ». C'est le
+risque que crée toute garde, et il se mesure.
+
+**LE CHEMIN, DE BOUT EN BOUT** (mesuré à l'écran le 20.08, build
+`index-B2n9kXbV.js`, sans aucun rechargement) :
+
+```
+autre appareil : UPDATE app_state SET value=… WHERE key=<K>
+  → Supabase realtime  postgres_changes            (supabase.js#storage.subscribe)
+  → planifie(change)   debounce 180 ms             (App.jsx l.694)
+  → refresh({key: K})
+      ├─ K commence par "plan:week:"  → branche propre :
+      │     inTipparbeit(tag)  = saveT.current[tag] ?? kuerzlichGeschrieben(K)
+      │     losAm = Date.now() ; w = planungRepository.readWeek(tag)
+      │     re-contrôle inTipparbeit + antwortAnwenden(K, losAm)   ← garde n°283
+      │     setData → la semaine est REMPLACÉE EN PLACE
+      └─ sinon → lade(K, setter, fb) :
+            kuerzlichGeschrieben(K) ? on sort : losAm = Date.now()
+            wert = sGet(K)                       (toujours le réseau en mode équipe)
+            antwortAnwenden(K, losAm) ? setter(wert) : on jette
+  → queryClient.invalidateQueries()  → les repositories recalculent
+  → écran
+```
+
+**POURQUOI LES DEUX GARDES LAISSENT PASSER** : `kuerzlichGeschrieben` et
+`seitherGeschrieben` lisent **toutes deux** `LETZTE_LOKALE_SCHREIBUNG`, qui
+n'est écrit **que** par `sSet`. Une écriture venue d'ailleurs n'y laisse rien.
+Les deux gardes sont donc structurellement aveugles au distant — et c'est
+exactement ce qu'on veut. La sonde le prouve en fabriquant le distant par le
+pont brut, sans second navigateur.
+
+**TROIS EFFETS MESURÉS À L'ÉCRAN, UN PAR BEREICH** :
+
+| événement (autre appareil) | effet mesuré, sans rechargement |
+|---|---|
+| `plan:week:10.08-16.08.76` reçoit un bloc | Wochenplan : colonne « 10 MO » passe de **0 à 1 carte** `P-N283-FERN · 08:00-16:00 · 0/0` ; les six autres colonnes restent à 0 |
+| `state:msgs` reçoit une ligne `from:"ma"` | Mitteilungen : `Alain Pierre Nguemnang` passe de `— noch keine Nachrichten —` à la **tête de liste** avec le texte et la date `20.08.` |
+| `state:ist` change un `bis` de `13:00` à `14:00` | Lohn-Monat : `4:00 → 4:30`, `88,00 € → 99,00 €`, `Auszahlung 81,02 € → 92,02 €`, `Summe 19:00 → 19:30` |
+
+**UN EFFET DE PLUS, TROUVÉ SANS ÊTRE CHERCHÉ — ET QUI N'EST PAS UN DÉFAUT.**
+L'arrivée distante déclenche une **réaction locale** : `App.jsx` l.5255-5257,
+`useEffect` sur `[sel, msgs.length]`, marque lus les messages du fil ouvert et
+**réécrit la clé**. Mesuré : la ligne posée `rd:false` revient au serveur
+`rd:true`, et le badge `Mitteilungen` reste à `1`. La boucle *arrivée distante →
+rendu → réaction → réécriture* est donc prouvée entière. Le compteur n'a pas
+raté un message : il a compté un message **lu**, parce que son fil était ouvert.

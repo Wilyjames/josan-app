@@ -1369,3 +1369,47 @@ saisissable. **Aucun euro n'est sur ce chemin** — c'est pourquoi la ligne est
 **Ce que le tick N'A PAS invalidé** : aucune preuve n'est rendue STALE, aucune
 ligne de code n'a été touchée. Les deux perturbations de réglage (férié
 temporaire, case `AKTIV`) ont été rendues et relues après rechargement complet.
+
+---
+
+## 20.08.2026 — RETEST `P1` l.132 · ARÊTES ÉTABLIES PAR LA MESURE (pas par prudence)
+
+Chaque arête ci-dessous a été **traversée à l'écran** ce tick. Aucune n'est
+ajoutée « pour être sûr ».
+
+```
+[autre appareil] UPDATE app_state(key)
+   → supabase.js#storage.subscribe        (postgres_changes)
+   → App.jsx#planifie                     (debounce 180 ms)  ── ET ── App.jsx l.695 (filet 15 s)
+   → App.jsx#refresh(change)
+        ├── branche  plan:week:<tag>
+        │      → App.jsx#inTipparbeit  ← lib/storage.js#kuerzlichGeschrieben
+        │      → data/repositories/planung.js#kv.readWeek  ← planungBackend() ≠ "tables"
+        │      → lib/storage.js#sGet  →  lib/woche.js#unpackWeek
+        │      → lib/storage.js#antwortAnwenden ← #seitherGeschrieben ← LETZTE_LOKALE_SCHREIBUNG (écrit par #sSet SEUL)
+        │      → setData(weeks[i] = w)   → WochenboardGrid  → ÉCRAN Wochenplan (.wm-card)
+        └── lade(k, setter, fb)          [les 20 clés state:*]
+               → même couple de gardes
+               → setter(...)
+                   ├── setMsgsS      → ÉCRAN Mitteilungen  → App.jsx l.5255-5257 (auto-lecture) → #setMsgs → sSet(state:msgs)   ⟲ RÉACTION
+                   └── setIstS       → LohnBereich → lib/lohn.js#lohnVoll ← sd.pausenregel, sd.loehne
+                                                   → modules/lohn/logic.js#berechneLohnMonat → ÉCRAN Lohn-Monat (€)
+   → App.jsx l.692 queryClient.invalidateQueries()   → tous les repositories recalculent
+```
+
+**ARÊTE NÉGATIVE, ÉTABLIE ELLE AUSSI** (elle vaut autant qu'une positive) :
+`window.storage.set` **n'a pas d'arête** vers `LETZTE_LOKALE_SCHREIBUNG` — seul
+`sSet` l'écrit (`lib/storage.js` l.166). C'est ce qui rend les deux gardes du
+`n°283` structurellement aveugles au distant, et c'est ce que la sonde exploite
+pour fabriquer « un autre appareil » sans second navigateur.
+
+**NŒUD DE CONFIGURATION MESURÉ** : `planungBackend()` retourne `kv` ou `dual`
+(jamais `tables`) — `localStorage["v2:read_from"]` est **absent** en production
+au 20.08. La branche `plan:week:` lit donc bien le KV, et la preuve porte sur
+l'architecture COURANTE. Quand la **phase M** basculera `planung` sur `tables`,
+`readWeekTables` prendra la tête de ce chemin : **cette preuve devra être
+rejouée** — arête inscrite ici pour que le worker de la phase M la trouve.
+
+**CE QUE LE TICK N'INVALIDE PAS** : aucune ligne de code touchée, aucune preuve
+rendue `STALE`. Les trois clés écrites sont rendues dans le tick, deux d'entre
+elles vérifiées octet pour octet au serveur.

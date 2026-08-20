@@ -3147,3 +3147,98 @@ sujet GELÉ, ligne `P1` à la file.
 le **même ordre** ; les 4 règles reviennent à `input.value`/`.checked`
 identiques (`Nacht ✔ 25 % 23:00→06:00` · `Sonntag ✔ 50 % So` · `Feiertag ✔
 125 %` · `Samstag ✗ 20 % Sa`).
+
+---
+
+## 20.08.2026 — RETEST `P1` l.132 · TROIS DIFFS `A → B → A′`, TROIS BEREICHE
+
+Toutes les mutations sont faites par le **pont brut** `window.storage.set`
+(aucune estampille locale ⇒ « un autre appareil »), et **rendues dans le même
+tick**. Aucune ligne de code touchée. Build `index-B2n9kXbV.js`, profil
+Geschäftsführung, **zéro rechargement** de tout le tick.
+
+### DIFF 1 — `plan:week:10.08-16.08.76` (PLANUNG)
+
+```
+BEFORE   serveur : {"tag":"10.08-16.08.76","monday":"2076-08-09T22:00:00.000Z","blocks":[]}   (v5, 72 o)
+         écran   : .wm-grid = 0 carte · marque absente
+                   "✓ 0/0 bestätigt · 0:00 h" · "🕒 0:00 h geplant · Lohn ≈ 0,00 €"
+ACTION   02:09:23.624Z  set(plan:week:10.08-16.08.76, {blocks:[{t:["P-N283-FERN",…],
+                        d:[["08:00-16:00", …]], p:[], m:[]}]})      — 139 ms
+AFTER    écran   : colonne « 10 MO » = 1 carte .wm-card st-b → "P-N283-FERN · 08:00-16:00 · 0/0"
+                   six autres colonnes = 0 carte · total grille = 1
+                   sélecteur TOUJOURS sur "KW 33 · 10.08-16.08.76"
+EXPECTED_CHANGES    la carte apparaît dans la colonne du lundi ; rien d'autre
+UNEXPECTED_CHANGES  aucun — "✓ 0/0 bestätigt · 0:00 h" et "🕒 0:00 h geplant · Lohn ≈ 0,00 €"
+                    NE bougent pas, et c'est juste : le bloc n'a AUCUNE ligne pers
+                    (p: []), or ces deux compteurs comptent des personnes, pas des blocs
+RESTORE  02:10:29.434Z  set(…, blocks: []) → serveur relu OCTET POUR OCTET l'original
+                        écran : 0 carte, marque absente, sélecteur inchangé
+```
+
+### DIFF 2 — `state:msgs` (KOMMUNIKATION)
+
+```
+BEFORE   serveur : 69 entrées (v95, 15 748 o)
+         écran   : "Alain Pierre Nguemnang" → "— noch keine Nachrichten —"
+                   badge "Mitteilungen 1" · onglet "Allgemein 1"
+ACTION   02:11:23.636Z  set(state:msgs, [...69, {id:"P-N283-FERN-MSG",
+                        maId:"alain-pierre-nguemnang", from:"ma", topic:"allgemein",
+                        text:"P-N283-FERN-CHAT — …", ts:…, rd:false, rm:true}])   → 70
+AFTER    écran   : "Alain Pierre Nguemnang" EN TÊTE DE LISTE,
+                   "P-N283-FERN-CHAT — Nachricht von e…", daté "20.08."
+         serveur : la ligne revient avec rd: TRUE
+EXPECTED_CHANGES    le fil remonte en tête et porte le texte
+UNEXPECTED_CHANGES  DEUX, tous deux EXPLIQUÉS ET CONFORMES :
+                    (a) badge "Mitteilungen" reste 1 au lieu de 2 ;
+                    (b) le serveur porte rd:true alors que j'ai écrit rd:false.
+                    Même cause, lue au code : App.jsx l.5255-5257, useEffect
+                    [sel, msgs.length] — un fil OUVERT marque ses messages lus puis
+                    réécrit la clé. Le fil "alain-pierre-nguemnang" était le premier
+                    de la liste, donc sélectionné. Le compteur compte les NON LUS :
+                    il a raison. Ce n'est pas un défaut, c'est la boucle complète
+                    arrivée distante → rendu → réaction locale → réécriture.
+RESTORE  02:12:39.464Z  set(state:msgs, liste.filter(id ≠ P-N283-FERN-MSG)) → 69
+                        écran : "— noch keine Nachrichten —" · badge 1
+                        serveur : aucune trace P-* (vérifié par recherche d'id)
+```
+
+### DIFF 3 — `state:ist` (LOHN — l'argent)
+
+Sujet : `17.08-23.08.26_2_3_0` = semaine `17.08-23.08.26` · bloc **2** · **jeudi
+20.08** · pers **0** → `P-TEST17-STORNO` / `T4-MA-STORNO` (`74mhuf0`), planifié
+`07:00-15:00`. **SOLL lu aux réglages avant la mesure** : `pausenregel
+5h→30min · 9h→45 · 10h→60` ; `std 15,00 € + Funktionszusatz « 100 » 7,00 €` =
+**22,00 €/h**.
+
+```
+BEFORE   serveur : {"10.08-16.08.26_3_6_0":{st:"ok",von:"09:30",bis:"14:00"},
+                    "17.08-23.08.26_2_3_0":{st:"ok",von:"09:00",bis:"13:00"}}   (v42)
+         écran Lohn-Monat août 2026 :
+           T4-MA-STORNO   1 · 4:00 · 88,00 € · – · 88,00 € · −6,98 € · 81,02 €
+           T14-MA-B       2 · 15:00 · 0,00 €      T14-MA-C  0 · 0:00 · 0,00 €
+           Summe          3 · 19:00 · 88,00 € · −6,98 € · 81,02 €
+           entête         88,00 € Brutto gesamt · 19 h
+ACTION   02:14:09.246Z  set(state:ist, {… "17.08-23.08.26_2_3_0": bis "13:00" → "14:00"})
+SOLL     4,00 h brut < 5 h → 0 pause → net 4:00 → 88,00 €   (état A)
+         5,00 h brut ≥ 5 h → 30 min  → net 4:30 → 99,00 €   (état B attendu)
+AFTER    T4-MA-STORNO   1 · 4:30 · 99,00 € · – · 99,00 € · −6,98 € · 92,02 €
+         Summe          3 · 19:30 · 99,00 € · −6,98 € · 92,02 €
+         entête         99,00 € · 19.5 h          → CONFORME AU SOLL
+EXPECTED_CHANGES    +0:30 h et +11,00 € sur la SEULE ligne T4-MA-STORNO,
+                    répercutés sur Summe et entête
+UNEXPECTED_CHANGES  aucun. ABZÜGE reste −6,98 € (déduction fixe, non proportionnelle) ;
+                    T14-MA-B et T14-MA-C IMMOBILES aux trois relevés ;
+                    la colonne ZUSCHLÄGE reste "–" (aucune majoration en jeu un jeudi)
+RESTORE  02:15:03.655Z  set(state:ist, valeur d'origine complète)
+                        serveur relu CARACTÈRE POUR CARACTÈRE
+         écran   : 4:00 · 88,00 € · −6,98 € · 81,02 € · Summe 19:00 · entête 88,00 € / 19 h
+```
+
+**FILET DE SÉCURITÉ DU TICK** : les trois valeurs d'origine ont été écrites dans
+`docs/AUTOPILOT/local/RESTAURATION-RETEST-n283.md` **avant** la première
+mutation — si le superviseur avait tué le worker entre l'écriture et la
+restitution, le worker suivant avait de quoi rendre le sol sans deviner.
+
+`console error` **0** · **2 802 requêtes `/rest/v1/` toutes `[200]`**, zéro
+4xx/5xx sur tout le tick.

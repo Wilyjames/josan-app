@@ -759,3 +759,32 @@ rang). Le fait « quelle Lohnart est-ce » a donc **un consommateur et aucun
 écrivain** — l'inverse exact d'une lignée saine. Les catégories, elles, ont
 leur table de constantes (`KATEGORIE_LOHNART`). **Non tranché ici** : le plan
 comptable appartient au Steuerberater — `Q3` dans `FRAGEN-WILFRID.md`, GELÉE.
+
+---
+
+## 20.08.2026 — RETEST `P1` l.132 · LA LIGNÉE DE L'IST-ZEIT, PROUVÉE DE BOUT EN BOUT
+
+L'unité de ce tick était une preuve de propagation, mais elle a établi une
+lignée complète, mesurée à l'écran — on l'inscrit.
+
+**FAIT : « l'heure réellement travaillée d'une Schicht » (Ist-Zeit).**
+
+| maillon | qui | preuve |
+|---|---|---|
+| **autorité** | `state:ist`, une entrée par Einsatz, clé `<semaine>_<bloc>_<jour>_<pers>` (`lib/woche.js` l.254 : ``id: `${week.tag}_${bi}_${d}_${pi}` ``) | clé `17.08-23.08.26_2_3_0` décodée puis **vérifiée contre le plan** : bloc 2 = `P-TEST17-STORNO`, jour 3 = jeudi 20.08, pers 0 = `T4-MA-STORNO` (`74mhuf0`) |
+| **écrivains** | `legacy/App.jsx#setIst` → `spiegelSchreiben("state:ist", …)` — geste humain uniquement · **et** tout autre appareil, par le même magasin | ce tick a écrit par le pont brut, donc **en écrivain distant**, sans passer par `setIst` |
+| **déclencheur** | `postgres_changes` → `planifie` (180 ms) → `refresh({key:"state:ist"})` → `lade("state:ist", setIstS, {})` | le changement est arrivé à l'écran **sans rechargement** |
+| **consommateurs** | `modules/lohn/logic.js#berechneLohnMonat` (via `lohnVoll(sd, e, e.date, ist[e.id])`) ; `LohnBereich` (Lohn-Monat, Nachweis, Mitarbeiter-Verlauf) ; `WochenboardGrid` (prop `ist`) ; `App.jsx` l.3864 (bandeau `Lohn ≈` de la semaine) | mesuré sur la porte `Lohn (automatisch) ▸ Lohn-Monat` |
+| **règles traversées** | `sd.pausenregel` (`5 h → 30 min · 9 h → 45 · 10 h → 60`) puis `sd.loehne[maId]` (`std 15,00 €` + `zusaetze["100"] 7,00 €`, la ligne portant la fonction `100 SI`) | **les deux lues au magasin AVANT la mesure** : `09:00–13:00` = 4,00 h brut → 0 pause → 4:00 → **88,00 €** ; `09:00–14:00` = 5,00 h brut → 30 min → 4:30 → **99,00 €** ; l'écran a rendu 4:30 / 99,00 € |
+
+**AUTORITÉ UNIQUE, VÉRIFIÉE.** Aucun second calcul concurrent n'est apparu : le
+net (`4:30`) et l'euro (`99,00 €`) descendent d'une seule chaîne
+`state:ist → pausenregel → loehne → berechneLohnMonat`, et les trois surfaces de
+l'écran (ligne du Mitarbeiter, `Summe`, entête `Brutto gesamt`) disent le **même
+nombre** aux trois relevés A, B et A′. Rien à trancher ici.
+
+**CE QUE LA LIGNÉE APPREND EN PLUS.** Le palier de pause est franchi entre 4,00 h
+et 5,00 h d'Ist **brut** — donc la Pausenregel s'applique à l'heure RÉELLEMENT
+travaillée, pas à l'horaire PLANIFIÉ (`07:00-15:00` = 8 h aurait donné 30 min
+dès l'état A, ce qui n'est pas le cas : A rend `4:00`, pas `3:30`). Constat
+mesuré par différentiel, pas déduit du code.

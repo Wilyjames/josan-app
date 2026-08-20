@@ -21004,3 +21004,136 @@ courant — nuit, dimanche, férié, et leurs cumuls à deux ET à trois. Le TES
 repasse `CLOS` à l'index.** Une question de plan comptable (`Q3`) est ouverte
 sur le numéro de Lohnart : elle ne touche aucun euro et ne rouvre pas la clause,
 elle touche l'**identité** de la ligne dans le fichier remis au Steuerberater.
+
+---
+
+## RETEST `P1` (l.132) — LA MODIFICATION D'UN AUTRE APPAREIL ARRIVE-T-ELLE TOUJOURS ? — 20.08.2026
+
+**PASS-JOUÉ · ZÉRO DÉFAUT · aucune ligne de code touchée** — ce tick est une
+re-mesure, pas un correctif. Build `index-B2n9kXbV.js`, profil
+**Geschäftsführung**, session retrouvée au boot (aucun re-login).
+
+### ⓪ CE QU'ON CHERCHE, ET POURQUOI CETTE LIGNE EXISTE
+
+Le `n°283` a posé une garde : *la réponse d'une lecture n'est appliquée que si
+notre propre saisie n'est pas partie pendant l'aller-retour*
+(`antwortAnwenden(k, losAm)`). Cette garde protège la frappe. Le risque qu'elle
+crée est exactement l'inverse : **refuser une réponse qu'il fallait appliquer**.
+Or elle est posée dans `lade`, qui sert **20 clés `state:*`** et, sous une forme
+jumelle, la branche `plan:week:<tag>`. La non-régression distante n'avait été
+jouée que sur `state:finanzen`. Un banc n'est pas un navigateur : on rejoue à
+l'écran.
+
+**L'INSTRUMENT — comment on fabrique « un autre appareil » sans second
+navigateur.** L'estampille qui fait dire « c'est nous » est posée par `sSet`
+(`LETZTE_LOKALE_SCHREIBUNG[key] = Date.now()`), et **seulement** par lui. Le
+pont brut `window.storage.set(key, json)` écrit dans `app_state` **sans passer
+par `sSet`** : aucune estampille locale. Pour l'application, la modification est
+donc indiscernable de celle d'un autre poste — elle revient par
+`postgres_changes`, `planifie` la débounce à 180 ms, et `refresh({key})` doit
+l'appliquer. C'est la sonde honnête : on ne truque pas la garde, on la met
+devant le cas qu'elle doit laisser passer.
+
+### ① LA BRANCHE DU PLAN — `plan:week:10.08-16.08.76`
+
+C'est la plus sensible : sa garde de frappe (`inTipparbeit` + `antwortAnwenden`)
+a été touchée par le `n°283`. Sujet choisi : la semaine **2076**, artefact de
+campagne **vide** (`blocks: []`, 72 octets) — aucune donnée de Wilfrid en jeu.
+
+| | état | mesuré à l'écran |
+|---|---|---|
+| **A** | avant | `.wm-grid` **0 carte** · marque absente · `✓ 0/0 bestätigt · 0:00 h` · `🕒 0:00 h geplant · Lohn ≈ 0,00 €` |
+| **B** | après écriture DISTANTE (02:09:23 Z, 139 ms) | colonne **« 10 MO » = 1 carte** `.wm-card st-b` → `P-N283-FERN · 08:00-16:00 · 0/0` ; les **six autres colonnes à 0** ; total grille **1** |
+| **A′** | après restitution | **0 carte** · marque absente · valeur serveur relue **octet pour octet** l'originale |
+
+**LA PREUVE QU'IL N'Y A PAS EU DE RECHARGEMENT** : le sélecteur de semaine est
+resté sur `KW 33 · 10.08-16.08.76` d'un bout à l'autre. Un rechargement ramène
+la semaine courante (index 2, `KW 34`). L'écran a donc reçu la modification
+**dans son cycle**, sans repartir de zéro — c'est le mot du Wortlaut.
+
+### ② LE CHAT — `state:msgs`
+
+Témoin choisi pour que le changement soit indiscutable : `Alain Pierre
+Nguemnang`, qui affichait `— noch keine Nachrichten —`.
+
+| | état | mesuré à l'écran |
+|---|---|---|
+| **A** | 69 entrées | `Alain Pierre Nguemnang` → `— noch keine Nachrichten —` · badge `Mitteilungen 1` · `Allgemein 1` |
+| **B** | 70 entrées, écriture DISTANTE 02:11:23 Z | `Alain Pierre Nguemnang` **remonté en tête de liste**, `P-N283-FERN-CHAT — Nachricht von e…`, daté `20.08.` |
+| **A′** | 69 entrées | `— noch keine Nachrichten —` · badge `1` · **aucune trace `P-*` au serveur** |
+
+**CE QUE LA MESURE A DONNÉ EN PLUS, ET QUI N'EST PAS UN DÉFAUT.** Le badge est
+resté à `1` alors que le message arrivait `rd: false`. Vérification faite au
+serveur : la ligne y est revenue avec **`rd: true`**. L'application n'a pas
+seulement AFFICHÉ le message distant — elle a **réagi** : `App.jsx` l.5255-5257,
+un fil ouvert marque ses messages lus, puis réécrit la clé. Le fil
+`alain-pierre-nguemnang` était le premier de la liste, donc ouvert. Le compteur
+a raison, l'écran a raison, et la boucle complète *arrivée distante → rendu →
+réaction locale → réécriture* est prouvée par accident. On ne fabrique pas un
+défaut avec ça.
+
+### ③ LA PAIE — `state:ist`, l'Ist-Zeit qui fait l'argent
+
+Sujet : `17.08-23.08.26_2_3_0` = semaine `17.08-23.08.26`, bloc **2**, **jeudi
+20.08**, ligne pers **0** → Baustelle `P-TEST17-STORNO`, Mitarbeiter
+`T4-MA-STORNO` (`74mhuf0`), planifié `07:00-15:00`, Ist-Zeit `09:00-13:00`.
+Donnée **de campagne**, pas de Wilfrid.
+
+**LE SOLL AVANT LA MESURE, DÉDUIT DES RÉGLAGES — jamais du code.** Lus au
+magasin : `pausenregel = 5 h → 30 min · 9 h → 45 · 10 h → 60` ; taux
+`T4-MA-STORNO` = `std 15,00 €` + `Funktionszusatz « 100 » +7,00 €` (la ligne
+porte la fonction `100 SI`) = **22,00 €/h**.
+
+- `09:00–13:00` = **4,00 h brut**, `< 5 h` → **aucune pause** → net **4:00** → 4,0 × 22,00 = **88,00 €**
+- `09:00–14:00` = **5,00 h brut**, `≥ 5 h` → **30 min** → net **4:30** → 4,5 × 22,00 = **99,00 €**
+
+| | `LOHN-MONAT — AUTOMATISCH · August 2026` |
+|---|---|
+| **A** | `T4-MA-STORNO · 1 · **4:00** · **88,00 €** · – · **88,00 €** · −6,98 € · **81,02 €**` — `Summe 3 · 19:00 · 88,00 €` — entête `88,00 € Brutto gesamt` / `19 h` |
+| **B** *(écriture DISTANTE 02:14:09 Z, `bis` 13:00 → 14:00)* | `T4-MA-STORNO · 1 · **4:30** · **99,00 €** · – · **99,00 €** · −6,98 € · **92,02 €**` — `Summe 3 · 19:30 · 99,00 €` — entête `99,00 €` / `19.5 h` |
+| **A′** | `T4-MA-STORNO · 1 · **4:00** · **88,00 €** · −6,98 € · **81,02 €**` — `Summe 19:00 · 88,00 €` — entête `88,00 €` / `19 h` — **au centime** |
+
+**B est exactement le SOLL.** Et une leçon de méthode, écrite plutôt que tue :
+la première estimation portée par ce worker était `5:00 h / 110,00 €` — elle
+oubliait la Pausenregel. Le SOLL ne se calcule pas de tête : il se **lit dans
+les réglages**. Réglages lus → 4:30 / 99,00 € ; écran → 4:30 / 99,00 €. L'écart
+initial était dans la tête du testeur, pas dans l'application.
+
+### ④ CE QUI EST PROUVÉ, ET CE QUI NE L'EST PAS
+
+**Prouvé** : le chemin `lade` — la fonction UNIQUE appliquée aux 20 clés
+`state:*` — laisse passer une modification distante, mesuré sur **deux** de ses
+clés issues de **deux Bereiche différents** (`state:msgs`, `state:ist`) ; et la
+branche `plan:week:<tag>`, qui porte sa **propre** garde jumelée, la laisse
+passer aussi. Les trois Bereiche demandés par la ligne de file sont joués.
+
+**Non prouvé, et dit** : les 18 autres clés `state:*` n'ont pas été jouées une à
+une. Elles traversent le **même corps de fonction**, avec le même couple
+`kuerzlichGeschrieben` / `antwortAnwenden` et aucune branche propre — deux clés
+sont donc représentatives du chemin, pas des 18 écrans. Ce n'est pas une
+réserve : c'est la portée exacte de la preuve.
+
+### ⑤ INVARIANTS ET PROPRETÉ
+
+**STATUS** : aucun objet ne reste actif d'un côté et modifié de l'autre — les
+trois clés reviennent à leur état d'origine, deux d'entre elles vérifiées
+**octet pour octet au serveur**. **IDENTITY** : la carte, le message et la ligne
+de paie désignent le même objet aux deux bouts (semaine `10.08-16.08.76` /
+`alain-pierre-nguemnang` / `17.08-23.08.26_2_3_0`), jamais un homonyme.
+**MONEY** : 88,00 € → 99,00 € → **88,00 €** ; `Summe` et entête suivent au
+centime ; aucun euro perdu, inventé ni compté deux fois. **TIME** : 4:00 →
+4:30 → 4:00, la demi-heure ajoutée est bien celle de la Pausenregel et d'aucune
+autre règle.
+
+`console error` **0** · **2 802 requêtes `/rest/v1/` toutes `[200]`**, zéro
+4xx/5xx sur tout le tick. **Aucun objet `P-*` ne subsiste** : les trois
+écritures sont rendues dans le tick ; `P-TEST17-STORNO` et `T4-MA-STORNO` sont
+des sujets **conservés** de la campagne (inscrits à `TEST-DATA`), pas des
+résidus. Le fichier de secours `docs/AUTOPILOT/local/RESTAURATION-RETEST-n283.md`
+a porté les trois valeurs d'origine pendant toute la mesure, au cas où le
+superviseur aurait tué le worker entre l'écriture et la restitution.
+
+**VERDICT : le correctif du `n°283` ne bloque AUCUNE modification distante. La
+clause (20) du Wortlaut — « y compris quand la modification vient d'un AUTRE
+utilisateur — sans rechargement » — est prouvée à l'écran sur le plan, le chat
+et la paie. Ligne `P1` l.132 CLOSED.**
