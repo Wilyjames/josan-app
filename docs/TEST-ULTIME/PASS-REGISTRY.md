@@ -370,3 +370,25 @@ objet neuf, aucun compte touché.
 | banc | `n292` **12/12** deux étages · **rouge-avant mesuré 12/12** · suite `8412/8412` · `eslint` 0 |
 | ce qui reste | **`RESERVE (r)`** : la suppression d'une règle **à l'écran** (elle efface une règle de paie réelle) — prouvée au banc, à rejouer sur une règle `P-*` |
 | preuves | `docs/AUTOPILOT/local/n292-konditionen-lohnart.png` · `n292-reseau.txt` · `BANC-n292.log` · `BANC-n292-ROUGE-AVANT.log` · `SUITE-n292.log` · `BUILD-n292.log` · `DEPLOY-n292.log` |
+
+---
+
+## RETEST `P1` l.137 — `n°288` · re-mesure à l'écran · 20.08.2026
+
+| champ | valeur |
+|---|---|
+| unité | RETEST `P1` l.137 — `n°288`, « le refus de la double sortie n'existe qu'à l'écriture, jamais à l'écran » |
+| type | re-mesure **À L'ÉCRAN** d'un correctif déployé et jamais rejoué |
+| verdict | **PASS-JOUÉ** |
+| freshness | **FRESH** — joué le 20.08 entre 10:37 et 10:49 sur le build en production |
+| commit | correctif de la série `n°286`–`n°291`, déployé 08:40 ; le présent commit porte la preuve |
+| build chargé en production | **`index-CsxoSj3H.js`** — relu au `script[src]` au boot ET à chaque mesure |
+| profils / écrans | **Geschäftsführung** · deep-link QR `?mat=8437e1c3-…&unit=3` (sheet `MaterialAktionSheet`) · le même sans `&unit=` · vue `Mitarbeiter-Ansicht ▸ T4-MA-STORNO ▸ Material` (`MaterialMaBereich`) + porte manuelle `MaterialScan` |
+| nœuds traversés | `material/logic.js#einheitFehler` · `#einheitDraussen` · `#artikelStand` · `#meinMaterial` · `#matArtikelCode` · `MaterialAktionSheet.jsx` (`einheitAusgabeFehler`, `einheitRueckgabeFehler`, `einheitSperre`, `ausgabeWarnung`, `rueckgabeWarnung`, `buchen`) · `MaterialMaBereich.jsx` (`einheitNehmenFehler`, `einheitZurueckFehler`, `kannNehmen`, `kannZurueck`) · `MaterialScan.jsx#treffer` · `material/repository.js#bewegungBuchen` · `lib/qr.js#matDeepLink` |
+| faits autoritaires | **A** `M-DAFD86-003` au Lager → `↩ Zurücknehmen` **`disabled: true`** + `.warnrow` « 🚫 Diese QR-Einheit ist bereits im Lager » (**1 élément**, avant le formulaire) · **B** la même unité dehors → `➡ Materialausgabe starten` **`disabled: true`** + « 🚫 Diese QR-Einheit ist bereits ausgegeben » · **sans numéro d'unité** → **2 boutons actifs, `.warnrow` 0, `🚫` 0** · **porte MA** : dehors → 🚫 « bereits ausgegeben », `Mitnehmen` non rendu ; au Lager → 🚫 « bereits im Lager », `Zurückbringen` **`disabled: true`** · stocks cités **4 · 6 → 3 · 7 → 4 · 6**, `Bestand gesamt: 10` constant · toasts `✓ Ausgegeben an T12-C · 1` puis `✓ Zurück ins Lager · 1` |
+| empreinte | `MaterialAktionSheet.jsx` l. 15 (import de `einheitFehler`), l. 49-66 (les deux juges + priorité unité sur article), l. 162 (le motif nommé), l. 164-167 (les deux boutons fermés par leur porte) · `MaterialMaBereich.jsx` l. 18, l. 321-325, l. 375-388 · `material/logic.js#einheitFehler` |
+| corrélation | `P-RT288-20260820-001` — `P-TEST40-Kegel` = `8437e1c3-1789-4b3f-974c-2f37c4dafd86`, unité **3** (`M-DAFD86-003`), Empfänger `T4-MA-STORNO`, Baustelle `T12-C`. **Deux mouvements créés et neutralisés dans le même tick** (Ausgabe 10:41, Rückgabe 10:45) |
+| invariants | **MATERIAL fermé** : `10 = 4+6` → `10 = 3+7` → `10 = 4+6`, aux trois temps · **STATUS / IDENTITY : ROUVERTS** par le `n°293` — la même unité est `im Lager` pour l'entrepôt et `bei mir` pour le Mitarbeiter |
+| console / réseau | console `error` **0** sur la navigation · **350 appels `/rest/v1/`, tous `[200]`**, zéro 4xx/5xx |
+| ce qui reste | **`n°293`** (ligne `P1` neuve) : le retour côté Lager ne décrémente pas la position personnelle du MA · artefact d'outil consigné : `browser_take_screenshot` sur **élément** expire, la capture **viewport** passe |
+| preuves | `docs/AUTOPILOT/local/n288-remesure-rueckgabe-grise.png` · `n288-remesure-ausgabe-grisee.png` · `n288-remesure-reseau.txt` (350 lignes `/rest/v1/`, toutes `[200]`) |

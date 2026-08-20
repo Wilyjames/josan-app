@@ -3565,3 +3565,63 @@ règles de Zuschlag), toutes journalisées au `Verlauf` sous
 `zuschlag-regel geaendert`. **Aucun Einsatz, aucun Mitarbeiter, aucun objet
 `P-*` neuf.** Différence voulue et conservée après restauration : les règles
 portent désormais `lohnart 8100/8101/8102/8103` — c'est l'objet même du Wortlaut 159.
+
+---
+
+## RETEST `P1` l.137 — `n°288` · différentiel d'unité et sol rendu · 20.08.2026
+
+Corrélation **`P-RT288-20260820-001`**. Objet : `P-TEST40-Kegel`
+(`8437e1c3-1789-4b3f-974c-2f37c4dafd86`), **unité 3** (`M-DAFD86-003`).
+Build `index-CsxoSj3H.js`, profil Geschäftsführung.
+
+**BEFORE (état A, 10:37)** — sheet lu au DOM : `4 im Lager · 6 draußen
+(auf Baustellen) · Bestand gesamt: 10`, `🚧 T12-C 6`. Boutons :
+`➡ Materialausgabe starten` **actif**, `↩ Zurücknehmen (zurück ins Lager)`
+**`disabled: true`**. `.warnrow` = **1** : « 🚫 Diese QR-Einheit ist bereits
+im Lager ». Côté Mitarbeiter `T4-MA-STORNO` : `NOCH BEI MIR (0)` pour cet
+article (son `MEIN VERLAUF` nette à zéro depuis 08:39).
+
+**ACTION 1 (10:41)** — Ausgabe de l'unité 3 bookée par le geste réel de
+l'application : Baustelle `T12-C`, Menge `1` (readOnly), Übergabeart
+`direkt`, Empfänger `T4-MA-STORNO` (lu dans l'`optgroup` « Auf dieser
+Baustelle eingeplant », 1 entrée ; « Andere (Grund Pflicht) », 68), Zustand
+`einsatzbereit`. Toast `.toast ok` « ✓ Ausgegeben an T12-C · 1 ».
+
+**AFTER 1 (état B)** — `3 im Lager · 7 draußen · Bestand gesamt: 10`,
+`🚧 T12-C 7`. `➡ Materialausgabe starten` **`disabled: true`**,
+`↩ Zurücknehmen` **actif**, `.warnrow` = 1 : « 🚫 Diese QR-Einheit ist
+bereits ausgegeben ». Côté Mitarbeiter : `NOCH BEI MIR (1)` ·
+`P-TEST40-Kegel · 1 · 🚧 T12-C · 🕒 seit 20.08.2026, 10:41` ; KPI
+`1 offene Positionen · 1 Teile bei dir · 1 Baustellen · 0 in Prüfung`.
+
+**ACTION 2 (10:45)** — Rückgabe de la MÊME unité, bookée **côté Lager**
+(sheet `MaterialAktionSheet`, opérateur = la session Geschäftsführung) :
+Baustelle `T12-C` (seule option), Menge `1` readOnly, Zustand
+`einsatzbereit`. Toast `.toast ok` « ✓ Zurück ins Lager · 1 ».
+
+**AFTER 2 (état A rendu)** — `4 im Lager · 6 draußen · Bestand gesamt: 10`,
+`🚧 T12-C 6`, `↩ Zurücknehmen` **`disabled: true`**, « 🚫 … bereits im
+Lager ». **Identique à BEFORE, champ par champ.**
+
+**EXPECTED_CHANGES** : le stock de l'article et la porte d'unité, dans les
+deux sens, puis leur retour exact. **Obtenus.**
+
+**UNEXPECTED_CHANGES — UN, ET C'EST LE `n°293`** : côté Mitarbeiter
+`T4-MA-STORNO`, l'état B **n'est pas revenu**. Après la reprise par le
+Lager, son écran affiche toujours `NOCH BEI MIR (1) · P-TEST40-Kegel · 1 ·
+🚧 T12-C · 🕒 seit 20.08.2026, 10:41`, KPI toujours `1 / 1 / 1 / 0`, et
+`MEIN VERLAUF (17)` ne porte **que** l'aller (`➡ mitgenommen · T12-C · 1 ·
+10:41`) — **le retour n'y figure pas**. Cause mesurée : `meinMaterial`
+(l. 1311-1352) nette par **article + Baustelle**, ne compte « mien » qu'une
+`rueckgabe` dont le `wer` est le MA, et son plafond de réconciliation
+(l. 1334-1344) est **article-level** — `min(1, jeBaustelle['T12-C'] = 6) = 1` :
+les **six pièces non numérotées** encore dehors masquent le retour de
+l'unité 3. **Aucune donnée corrompue** : les deux mouvements sont réels,
+tracés, et se neutralisent ; la carte fantôme est une **dérivation** qui
+s'éteindra d'elle-même quand la règle lira l'`einheitNr`. **NE PAS « rendre »
+une seconde fois** — ce serait `5 im Lager · 5 draußen`, une vraie
+corruption de l'invariant MATERIAL.
+
+**ÉCRITURES DE CE TICK, TRACÉES** : `state:material.bewegungen` seulement,
+deux mouvements de sens opposés sur un objet `P-*` existant. **Aucun objet
+`P-*` neuf, aucun euro, aucune Stammdaten.**

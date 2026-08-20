@@ -923,3 +923,39 @@ banc, `RESERVE (r)` pour la suppression à l'écran).
 Lohn-Monat août 2026 rendu à `88,00 € · – · 88,00 € · −6,98 € · 81,02 €`, au
 centime, après retrait du semis. Les Lohnarten constantes (`1000` Grundlohn,
 `1001..1004` absences, `1010/1011` Büro, `2000` Abzug) sont inchangées.
+
+---
+
+## 20.08.2026 — « ce que le Mitarbeiter tient encore » : l'autorité est l'unité, pas la quantité
+
+**FAIT CRITIQUE** : *quelles unités une personne a-t-elle encore dehors ?*
+
+**SOURCE AUTORITAIRE** : `state:material.bewegungen` — chaque mouvement porte
+`artikelId`, `baustelle`, `menge`, `wer`, `empfaenger` **et, quand l'objet est
+numéroté, `einheitNr`**.
+
+**ÉCRIVAINS** : `MaterialAktionSheet.jsx#buchen` (côté Lager, `wer` =
+l'opérateur) · `MaterialMaBereich.jsx#buchen` (côté MA, `wer` = le MA) ·
+`repository.js#bewegungBuchen` (la porte unique, qui applique `einheitFehler`).
+
+**CONSOMMATEURS** : `#artikelStand` (stock de l'article, **lit** la vérité) ·
+`#meinMaterial` (`NOCH BEI MIR`, KPI, badge) · `#offeneRueckgabeMenge` ·
+`#traegerAnteile` · la relance `material_rueckgabe_faellig`.
+
+**DIVERGENCE MESURÉE LE 20.08 — ET ELLE ÉTAIT ANNONCÉE.** La ligne 458-467
+ci-dessus tranchait `meinMaterial` vs `traegerAnteile` comme non-doublon et
+écrivait : « si un jour elles divergent, […] les faire se contredire à
+l'écran serait un défaut IDENTITY, pas une préférence. » **C'est arrivé, et
+d'un côté que la ligne n'avait pas prévu** : ce n'est pas `traegerAnteile` qui
+contredit `meinMaterial`, c'est `artikelStand` — l'entrepôt dit que l'unité 3
+est rentrée, la personne dit qu'elle l'a encore. Le plafond de réconciliation
+de `meinMaterial` (l. 1334-1344) est **article-level** : il ne rattrape la
+reprise par le Lager que si la Baustelle tombe **en dessous** de la part
+personnelle. Six pièces non numérotées sur `T12-C` suffisent à le neutraliser.
+
+**AUTORITÉ À RÉTABLIR (défaut `n°293`)** : quand un mouvement porte un
+`einheitNr`, c'est **l'unité** qui fait foi — une unité rentrée au Lager
+n'est dans les mains de personne, quel que soit le `wer` qui l'a rendue et
+quel que soit le reste du stock de l'article sur la Baustelle. Le nettage par
+`artikelId|baustelle` reste correct **pour les articles sans numéro**, et ne
+doit pas être détruit en corrigeant (contre-épreuve exigée).

@@ -1580,3 +1580,34 @@ banc, `RESERVE (r)` pour la suppression à l'écran).
 Lohn-Monat août 2026 rendu à `88,00 € · – · 88,00 € · −6,98 € · 81,02 €`, au
 centime, après retrait du semis. Les Lohnarten constantes (`1000` Grundlohn,
 `1001..1004` absences, `1010/1011` Büro, `2000` Abzug) sont inchangées.
+
+---
+
+## 20.08.2026 — RETEST `P1` l.137 (`n°288`) · trois invariants touchés
+
+**`MATERIAL` — FERMÉ, ET SUR UN DIFFÉRENTIEL, PAS SUR UNE PHOTO.**
+`stock0 + sorties − entrées = stock1` vérifié aux **trois** temps de
+l'aller-retour de l'unité 3 de `P-TEST40-Kegel` :
+`4 im Lager + 6 draußen = 10` → `3 + 7 = 10` → `4 + 6 = 10`.
+`Bestand gesamt` lu à l'écran à chaque temps, jamais déduit.
+
+**`STATUS` — ROUVERT PAR LE `n°293`.** La règle dit : « le même objet ne peut
+pas être actif ici et annulé là sans transition tracée ». Mesuré :
+l'unité `M-DAFD86-003` est **`im Lager`** pour l'entrepôt (le juge d'unité le
+dit, le bouton de retour est grisé) et **`bei mir`** pour `T4-MA-STORNO`
+(`NOCH BEI MIR (1)`, `seit 10:41`) — et **la transition manque côté personne** :
+son `MEIN VERLAUF (17)` ne porte que l'aller. Ce n'est pas un retard
+d'affichage : c'est une dérivation qui ne lit pas le fait.
+
+**`IDENTITY` — ROUVERT PAR LE MÊME.** Une unité numérotée est un objet, pas
+une quantité. `meinMaterial` la traite en quantité d'article sur une
+Baustelle, donc six pièces anonymes suffisent à masquer le retour de la
+septième nommée. `DATA-LINEAGE` l. 458-467 avait écrit d'avance que la
+divergence `meinMaterial` ↔ réalité de la position « serait un défaut
+IDENTITY, pas une préférence » : elle est mesurée.
+
+**Condition de fermeture des deux** : re-mesurer à l'écran, après le
+correctif du `n°293` et **sans aucune écriture nouvelle**, que la vue
+`Mitarbeiter-Ansicht ▸ T4-MA-STORNO ▸ Material` rende `NOCH BEI MIR (0)`
+pour `P-TEST40-Kegel` et `0 Teile bei dir`, les six pièces non numérotées de
+`T12-C` restant, elles, immobiles.

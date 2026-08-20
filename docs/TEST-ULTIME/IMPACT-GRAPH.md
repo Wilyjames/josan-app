@@ -1681,3 +1681,41 @@ seule valeur qui change est le numéro d'une ligne de Zuschlag, et il ne changea
 que par accident. Vérifié à l'écran ce tick : Lohn-Monat août 2026 rendu
 identique au centime (`88,00 € · – · 88,00 € · −6,98 € · 81,02 €`), suite
 complète `8412/8412`. **Aucune ligne `STALE` n'est donc ouverte par ce tick.**
+
+---
+
+## 20.08.2026 — arêtes établies par la re-mesure du `n°288`
+
+Toutes citées par le chemin de code parcouru et par l'écran, aucune supposée.
+
+`material/logic.js#einheitFehler`
+  → **écriture** `repository.js#bewegungBuchen` (le refus d'origine, décision 08.08)
+  → **écran Lager** `MaterialAktionSheet.jsx` l. 49-55 (`einheitAusgabeFehler`,
+    `einheitRueckgabeFehler`, `einheitSperre`) → l. 162 (motif nommé) et
+    l. 164-167 (`disabled` des DEUX boutons d'entrée) → **prouvé à l'écran**
+  → **écran Mitarbeiter** `MaterialMaBereich.jsx` l. 321-325 (`kannNehmen`,
+    `kannZurueck`) → l. 375-388 (motif + `disabled`) → **prouvé à l'écran**
+  → **consommateur du même texte** : trois surfaces, **une seule chaîne**
+    (aucune copie du refus dans un écran — vérifié au dépôt et à l'écran).
+
+`MaterialScan.jsx#treffer` → `onErkannt(artikelId, einheitNr)` →
+`MaterialMaBereich` ouvre le sheet **avec** le numéro d'unité : c'est **cette
+arête** qui rend la porte du Mitarbeiter atteignable sans caméra (code tapé à
+la main), et donc mesurable par un worker.
+
+**ARÊTE MANQUANTE, ET C'EST LE `n°293`** :
+`repository.js#bewegungBuchen({typ:"rueckgabe", einheitNr})` (booké **côté
+Lager**, `wer` = opérateur)
+  → `state:material.bewegungen`
+  → **`logic.js#meinMaterial`** — l'`einheitNr` **n'est pas lu** ; le nettage
+    est `artikelId|baustelle` et le plafond de réconciliation (l. 1334-1344)
+    est article-level
+  → `MaterialMaBereich` (`NOCH BEI MIR`, KPI, badge de l'onglet)
+  → **l'effet n'arrive pas**. Consommateurs à instruire au tick du `n°293`
+    (héritent peut-être de la même cécité, **à vérifier, pas à supposer**) :
+    `#offeneRueckgabeMenge`, `#traegerAnteile`, la relance
+    `material_rueckgabe_faellig`, la survie de l'avis `material_ausgegeben`.
+
+**Lignes `STALE` ouvertes par ce tick : aucune.** Le `n°288` ne change aucun
+calcul — il ferme des portes et nomme des refus ; les stocks, les euros et les
+heures sont inchangés (mesuré aux trois temps du différentiel).

@@ -347,3 +347,23 @@ deux seules écritures du tick sont l'aller-retour de `qrAnzahl`
 en production. L'application le NOMME désormais partout (chip + refus de
 scan) ; la **donnée** reste ambiguë. Changer le nom d'un article de
 Stammdaten est une décision métier.
+
+---
+
+## `P-RT288-20260820-001` — re-mesure du `n°288` (20.08.2026)
+
+| objet | identité réelle |
+|---|---|
+| article | `P-TEST40-Kegel` = `8437e1c3-1789-4b3f-974c-2f37c4dafd86`, code `M-DAFD86` |
+| unité | **3** — code d'unité `M-DAFD86-003`, deep-link `?mat=8437e1c3-…&unit=3` |
+| Baustelle | `T12-C` |
+| Empfänger | `T4-MA-STORNO` (lu dans l'`optgroup` « Auf dieser Baustelle eingeplant ») |
+| mouvements créés | `ausgabe` 20.08 10:41 · `rueckgabe` 20.08 10:45 — **de sens opposés, neutralisés dans le même tick** |
+| article de contre-épreuve | le MÊME, ouvert **sans** `&unit=` (einheitNr `null`) — aucune écriture |
+| second article touché | `SH2 Scheibe` (`std-sh2-scheibe`, `M-CHEIBE-001`) — **lecture seule**, mesuré `37 im Lager · 0 draußen` : son unité 1 était déjà rentrée, il a servi de seconde lecture du refus « bereits im Lager » |
+
+**Aucun objet `P-*` neuf.** L'application n'a reçu que deux mouvements qui
+s'annulent. **Reste à nettoyer : rien** — sauf la carte « NOCH BEI MIR (1) »
+de `T4-MA-STORNO`, qui n'est **pas** une donnée mais l'affichage du `n°293`
+et s'éteindra avec lui. **Ne pas la « rendre » à la main** (voir
+`STATE-DIFFS`, ce serait `5 im Lager · 5 draußen`).

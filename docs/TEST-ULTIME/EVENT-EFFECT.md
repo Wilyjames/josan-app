@@ -614,3 +614,25 @@ lecteur de re-diverger sans qu'un banc le voie.
 `treffer` **retourne `false` sans appeler `onErkannt`** → le panneau de scan
 reste ouvert. Mesuré : aucun article ouvert. **Un non-effet est ici l'effet
 correct**, et il se prouve par ce que l'écran n'a PAS fait.
+
+---
+
+## 20.08.2026 — `n°288` re-mesuré, et un déclencheur qui manque encore (`n°293`)
+
+**LE CHEMIN QUI EXISTE MAINTENANT (famille (iii) refermée).**
+Geste : ouvrir une unité déjà sortie (QR ou code manuel) →
+`MaterialAktionSheet` calcule `einheitAusgabeFehler` **au rendu** →
+`disabled` sur `➡ Materialausgabe starten` **et** `.warnrow` « 🚫 … bereits
+ausgegeben » **au-dessus** des boutons → le formulaire **ne s'ouvre plus**.
+Avant : le formulaire entier s'ouvrait, le bouton final s'activait, et le
+refus remontait du repository **au seul clic**. Mesuré dans les deux sens et
+sur les deux écrans (Lager et Mitarbeiter).
+
+**LE CHEMIN QUI MANQUE ENCORE (famille (ii), `n°293`).**
+Geste : le Lager reprend l'unité (`✓ Zurücknehmen`) → `bewegungBuchen` écrit
+un `rueckgabe` **portant l'`einheitNr`** → `state:material.bewegungen` →
+`artikelStand` **le lit** (stock rendu, `4 · 6`) → **`meinMaterial` ne le lit
+pas** → l'écran du Mitarbeiter **ne change pas** : `NOCH BEI MIR (1)`,
+`seit 10:41`, et `MEIN VERLAUF` sans le retour. L'événement a bien eu lieu,
+un consommateur l'a vu, l'autre est resté aveugle **parce qu'il regarde une
+quantité d'article là où le fait est une unité**.
