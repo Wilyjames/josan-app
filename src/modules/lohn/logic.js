@@ -22,7 +22,7 @@
 //  fonctions. Miroir des règles serveur (lohn_saetze / arbeitszeiten /
 //  lohn_abrechnungen, PLAN-V2 §2.7).
 // ============================================================
-import { lohnVoll, zuschlaegeFuer, statusWirkung, maByName, kategorienLohn, geldLinie, istEinsatz, ZUSCHLAG_DEF } from "../../lib/lohn.js";
+import { lohnVoll, zuschlaegeFuer, statusWirkung, maByName, kategorienLohn, geldLinie, istEinsatz, ZUSCHLAG_DEF, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS } from "../../lib/lohn.js";
 import { zuschlaegeErlaubt } from "../../lib/vertrag.js";
 import { isoDay, dateLabel, monthKey, monthLabel, isoWeek } from "../../lib/dates.js";
 import { wochenStatus } from "../bestaetigung/logic.js";
@@ -250,7 +250,10 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
     if (L.ausfallBezahlt) A.ausfallMin += L.netMin;
     if (L.ist) A.istCount += 1;
     for (const z of L.zuschlaege.list || []) {
-      const zz = A.zuschlaege[z.name] || (A.zuschlaege[z.name] = { name: z.name, h: 0, eur: 0 });
+      // n°292 : le numéro de Lohnart voyage AVEC l'euro qu'il désigne — il est
+      // écrit dans la règle, agrégé ici, et les portes d'export le LISENT.
+      const zz = A.zuschlaege[z.name] || (A.zuschlaege[z.name] = { name: z.name, lohnart: z.lohnart, h: 0, eur: 0 });
+      if (zz.lohnart == null && z.lohnart != null) zz.lohnart = z.lohnart;
       zz.h += z.h; zz.eur += z.eur;
     }
     A.rows.push({ ...e, L });
@@ -344,7 +347,8 @@ export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode 
     // le Verlauf d'un mois ne pouvait plus égaler le Lohn-Monat au centime,
     // c'est-à-dire la promesse même du n°225.
     for (const z of L.zuschlaege.list || []) {
-      const zz = g.zuschlaege[z.name] || (g.zuschlaege[z.name] = { name: z.name, h: 0, eur: 0 });
+      const zz = g.zuschlaege[z.name] || (g.zuschlaege[z.name] = { name: z.name, lohnart: z.lohnart, h: 0, eur: 0 });
+      if (zz.lohnart == null && z.lohnart != null) zz.lohnart = z.lohnart;
       zz.h += z.h; zz.eur += z.eur;
     }
   }
@@ -578,9 +582,13 @@ export function csvMonat(res, sd, abschluss) {
 // Exportée : le DATEV legacy écrit les MÊMES numéros (deux portes, une table).
 export const KATEGORIE_LOHNART = { up: 1001, krank: 1002, urlaub: 1003, feiertag: 1004 };
 
+// n°292 (Wortlaut 159) : `let laNext = 8100` A DISPARU. Il donnait le numéro
+// à l'ORDRE D'APPARITION DANS CET EXPORT — mesuré le 20.08 : désactiver le
+// Nachtzuschlag faisait glisser le Sonntagszuschlag de 8101 à 8100. Le numéro
+// vit maintenant dans la règle (`lohnart`) ; cette porte le LIT.
 export function datevZeilen(res, sd) {
-  const laMap = {}; let laNext = 8100;
-  const laFor = (nm) => (laMap[nm] || (laMap[nm] = laNext++));
+  const laFor = (z) => (z && z.lohnart != null ? z.lohnart
+    : (lohnartFuerZuschlagName(sd, z && z.name) ?? ZUSCHLAG_LOHNART_BASIS));
   const zeilen = [];
   for (const A of res.rows) {
     const ma = maByName(sd || {}, A.name) || {};
@@ -598,7 +606,7 @@ export function datevZeilen(res, sd) {
         stunden: rund2(k.stunden), betrag: rund2(k.summe) });
     }
     for (const z of Object.values(A.zuschlaege)) {
-      zeilen.push({ personalnr: pnr, name: A.name, steuerklasse: stkl, monat: res.monat, lohnart: laFor(z.name),
+      zeilen.push({ personalnr: pnr, name: A.name, steuerklasse: stkl, monat: res.monat, lohnart: laFor(z),
         bezeichnung: z.name, stunden: rund2(z.h), betrag: rund2(z.eur) });
     }
     // n°113 — la retenue part chez le Steuerberater avec le reste, sous une

@@ -58,12 +58,72 @@ export const zuschlagPflicht=(w)=>!!(w&&(w.zuschl||(w.lohn&&AUSFALL_BEZAHLT_ZUSC
 
 // ---------- Zuschläge (V11): frei programmierbare Regeln — Beginn/Ende/Prozent/Tage in den Einstellungen ----------
 export const ZUSCHLAG_DEF={regeln:[
- {id:"z-nacht",name:"Nachtzuschlag",proz:25,typ:"nacht",von:"22:00",bis:"06:00",tage:[],aktiv:true},
- {id:"z-so",name:"Sonntagszuschlag",proz:50,typ:"tag",von:"",bis:"",tage:[6],aktiv:true},
- {id:"z-fei",name:"Feiertagszuschlag",proz:125,typ:"feiertag",von:"",bis:"",tage:[],aktiv:true},
- {id:"z-sa",name:"Samstagszuschlag",proz:20,typ:"tag",von:"",bis:"",tage:[5],aktiv:false}],
+ {id:"z-nacht",name:"Nachtzuschlag",proz:25,typ:"nacht",von:"22:00",bis:"06:00",tage:[],aktiv:true,lohnart:8100},
+ {id:"z-so",name:"Sonntagszuschlag",proz:50,typ:"tag",von:"",bis:"",tage:[6],aktiv:true,lohnart:8101},
+ {id:"z-fei",name:"Feiertagszuschlag",proz:125,typ:"feiertag",von:"",bis:"",tage:[],aktiv:true,lohnart:8102},
+ {id:"z-sa",name:"Samstagszuschlag",proz:20,typ:"tag",von:"",bis:"",tage:[5],aktiv:false,lohnart:8103}],
  feiertage:["2026-01-01","2026-04-03","2026-04-06","2026-05-01","2026-05-14","2026-05-25","2026-10-03","2026-12-25","2026-12-26"]};
 export const ZUSCHLAG_TYP={nacht:"Zeitfenster (Nacht)",tag:"Wochentag(e)",feiertag:"Feiertage",immer:"Immer"};
+// ============================================================
+//  n°292 · WORTLAUT 159 — LE NUMÉRO DE LOHNART VIT DANS LA RÈGLE.
+//
+//  Wilfrid, 20.08 : « il faut des numero fixe et saisissable » · « le numero
+//  suit le rang de regle » · « pour l instant mais le steueruberater doit
+//  avoir la possiblite de mettre ses numero lui meme apres ».
+//
+//  Mesuré en production le 20.08 sur `index-2U8b9eXL.js`, même mois, même
+//  Mitarbeiter, mêmes euros, UNE seule case changée (l'`AKTIV` du
+//  Nachtzuschlag) : règles actives → `8100 Nachtzuschlag 22,00 €` ·
+//  `8101 Sonntagszuschlag 44,00 €` ; Nacht désactivé → `8100
+//  Sonntagszuschlag 44,00 €`. Le Sonntagszuschlag avait changé de numéro de
+//  Lohnart sans qu'aucune décision comptable n'ait été prise — parce que le
+//  numéro était attribué à la volée, dans l'ordre d'apparition DE CET
+//  EXPORT (`let laNext = 8100`), par les DEUX portes DATEV.
+//
+//  Le numéro est désormais un RÉGLAGE de la règle, comme son pourcentage :
+//  une seule autorité (SINGLE_SOURCE), les exports la LISENT. Le défaut se
+//  pose une fois, au rang de la règle ; ensuite plus rien ne le déplace —
+//  ni une désactivation, ni une suppression, ni un changement d'ordre.
+// ============================================================
+export const ZUSCHLAG_LOHNART_BASIS=8100;
+//  Les quatre règles de la maison portent leur numéro par leur IDENTITÉ, pas
+//  par leur place : une config d'avant le n°292 n'a pas de champ `lohnart`,
+//  et retomber sur « 8100 + rang » ferait glisser les numéros à la première
+//  suppression — exactement le défaut qu'on ferme.
+const ZUSCHLAG_LOHNART_HERKUNFT={"z-nacht":8100,"z-so":8101,"z-fei":8102,"z-sa":8103};
+/** Le numéro d'une règle : le sien s'il est posé, sinon celui de son identité,
+ *  sinon le rang (8100 + position) — le défaut du Wortlaut, posé UNE fois. */
+export function lohnartFuerRegel(r,i){
+  const n=+((r&&r.lohnart)??NaN);
+  if(Number.isFinite(n)&&n>0)return Math.trunc(n);
+  const alt=ZUSCHLAG_LOHNART_HERKUNFT[r&&r.id];
+  return alt!=null?alt:ZUSCHLAG_LOHNART_BASIS+(+i||0);}
+/** Le numéro d'une règle NEUVE : son rang, et le premier libre si ce rang est
+ *  déjà pris (une règle supprimée puis recréée ne vole le numéro de personne). */
+export function naechsteFreieLohnart(regeln){
+  const liste=regeln||[];
+  const belegt=new Set(liste.map((r,i)=>lohnartFuerRegel(r,i)));
+  let n=ZUSCHLAG_LOHNART_BASIS+liste.length;
+  while(belegt.has(n))n++;
+  return n;}
+/** GELER les numéros avant toute écriture de la liste : après ce passage,
+ *  chaque règle PORTE son numéro, donc réordonner ou supprimer ne déplace
+ *  plus personne. C'est la clause ④ rendue structurelle, pas promise. */
+export const mitFestenLohnarten=(regeln)=>(regeln||[]).map((r,i)=>({...r,lohnart:lohnartFuerRegel(r,i)}));
+/** Les numéros portés par plus d'une règle. Le champ est SAISISSABLE — le
+ *  Steuerberater met ses numéros ; l'écran ne l'en empêche pas, il NOMME
+ *  l'ambiguïté (leçon n°287 : un écart se voit, il ne se corrige pas seul). */
+export function lohnartKollisionen(regeln){
+  const par={};
+  (regeln||[]).forEach((r,i)=>{const n=lohnartFuerRegel(r,i);(par[n]||(par[n]=[])).push((r&&r.name)||"—");});
+  return Object.entries(par).filter(([,ns])=>ns.length>1).map(([n,ns])=>({lohnart:+n,namen:ns}));}
+/** La porte des exports : le numéro d'un Zuschlag DÉJÀ agrégé, retrouvé par
+ *  le nom que sa règle lui a donné. Rend `null` si aucune règle ne le porte —
+ *  on ne fabrique pas un numéro qui appartient peut-être à un autre. */
+export function lohnartFuerZuschlagName(sd,name){
+  const rs=(((sd&&sd.zuschlaege)||ZUSCHLAG_DEF).regeln)||[];
+  const i=rs.findIndex((r)=>r&&r.name===name);
+  return i<0?null:lohnartFuerRegel(rs[i],i);}
 // ============================================================
 //  TEST 48 · DÉFAUT n°230 — LE STUNDENZETTEL ET LA PORTE DE PAIE
 //  NE DISAIENT PAS LE MÊME EURO.
@@ -127,7 +187,11 @@ export function zuschlaegeFuer(sd,e,date,rate){
   const fey=new Set(Z.feiertage||[]);
   const base=revDate(date);
   const res=[];
-  for(const r of (Z.regeln||[])){
+  const REGELN=Z.regeln||[];
+  // n°292 : le rang sert au DÉFAUT du numéro, jamais à le recalculer — on
+  // parcourt donc la liste avec sa position, et `lohnartFuerRegel` tranche.
+  for(let ri=0;ri<REGELN.length;ri++){
+    const r=REGELN[ri];
     if(!r.aktiv||!(+r.proz))continue;
     const v=r.von?parseHM(r.von):null,b=r.bis?parseHM(r.bis):null;
     const inWin=(t)=>{if(v==null||b==null)return true;return v<=b?(t>=v&&t<b):(t>=v||t<b);};
@@ -142,7 +206,7 @@ export function zuschlaegeFuer(sd,e,date,rate){
         else if(r.typ==="feiertag")hit=!!d&&fey.has(isoDay(d))&&inWin(t);
         else if(r.typ==="immer")hit=inWin(t);}
       if(hit)m++;}
-    if(m>0){const h=m*ratio/60;res.push({name:r.name,proz:+r.proz,h,eur:h*rate*(+r.proz)/100});}}
+    if(m>0){const h=m*ratio/60;res.push({name:r.name,lohnart:lohnartFuerRegel(r,ri),proz:+r.proz,h,eur:h*rate*(+r.proz)/100});}}
   return{list:res,sum:res.reduce((s,x)=>s+x.eur,0)};}
 // ============================================================
 //  RETEST P0 · DÉFAUT n°275 — LE STUNDENZETTEL LISAIT LE PLAN, LA PAIE
@@ -226,7 +290,10 @@ export const normSd=(sd)=>{sd=mitStandardStammdaten(sd||{});const pr=normPausen(
   funktionsZusaetze:(sd&&sd.funktionsZusaetze)||{},
   baustellenAdr:(sd&&sd.baustellenAdr)||{},
   verbrauch:(sd&&sd.verbrauch)||8,preis:(sd&&sd.preis)||2,
-  zuschlaege:{regeln:(sd&&sd.zuschlaege&&sd.zuschlaege.regeln)||ZUSCHLAG_DEF.regeln.map(r=>({...r})),
+  // n°292 : la liste normalisée porte TOUJOURS son numéro de Lohnart — une
+  // config écrite avant le Wortlaut 159 le reçoit ici, par identité ou par
+  // rang, et tous ses lecteurs voient le même numéro.
+  zuschlaege:{regeln:mitFestenLohnarten((sd&&sd.zuschlaege&&sd.zuschlaege.regeln)||ZUSCHLAG_DEF.regeln),
     feiertage:(sd&&sd.zuschlaege&&sd.zuschlaege.feiertage)||[...ZUSCHLAG_DEF.feiertage]},
   chefTel:(sd&&sd.chefTel)||"",fuelBudget:(sd&&sd.fuelBudget)||0,zielStunden:(sd&&sd.zielStunden)||40,
   istToleranz:(sd&&sd.istToleranz)||15,urlaubTage:(sd&&sd.urlaubTage)||25,pausenregel:pr};};

@@ -42,7 +42,7 @@ import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataU
 // ecrire le meme fichier pour le meme mois.
 import { lohnDateiname } from "../lib/export/brand.js";
 import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, DISPO_ALLOW, startAnsicht, darfSchreiben, DARF_RECHTE_AENDERN, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe } from "../lib/roles.js";
-import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, netMinutes, maByName, rateFor, zusatzFuer, kategorienLohn, geldLinie, einsatzAnzeigeTotal } from "../lib/lohn.js";
+import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, netMinutes, maByName, rateFor, zusatzFuer, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS } from "../lib/lohn.js";
 // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
 // dans son module, lisible par un test sans DOM.
 import { mitarbeiterEntfernen } from "../lib/stammdaten.js";
@@ -6563,18 +6563,26 @@ function ZuschlagConfig({sd,setStammdaten}){
     onBlur:e=>{const v0=vorherRef.current[k];
       if(v0!==undefined)journal(aktion,ref,v0,e.target.value);
       delete vorherRef.current[k];}});
-  const upd=(i,f,v)=>{const regeln=Z.regeln.map((r,x)=>x===i?{...r,[f]:v}:r);
+  // n°292 (Wortlaut 159 ④) : toute ecriture GELE d abord les numeros de
+  // Lohnart. Ensuite, plus rien ne les deplace — ni une desactivation, ni une
+  // suppression, ni un changement d ordre.
+  const upd=(i,f,v)=>{const regeln=mitFestenLohnarten(Z.regeln).map((r,x)=>x===i?{...r,[f]:v}:r);
     setStammdaten({...sd,zuschlaege:{...Z,regeln}});};
+  const kollisionen=lohnartKollisionen(Z.regeln);
+  const kollidiert=(r,i)=>kollisionen.some(k=>k.lohnart===lohnartFuerRegel(r,i));
   const updTage=(i,wd)=>{const r=Z.regeln[i];const t=new Set(r.tage||[]);
     const hatte=t.has(wd);
     journal("zuschlag-regel geaendert",{regel:r.name||"—",feld:"tag "+DAYS_S[wd]},hatte?"an":"aus",hatte?"aus":"an");
     t.has(wd)?t.delete(wd):t.add(wd);upd(i,"tage",[...t].sort());};
-  const add=()=>{journal("zuschlag-regel hinzugefuegt",{regel:"Neuer Zuschlag"},"—","10% nacht (inaktiv)");
-    setStammdaten({...sd,zuschlaege:{...Z,regeln:[...Z.regeln,{id:uid(),name:"Neuer Zuschlag",proz:10,typ:"nacht",von:"22:00",bis:"06:00",tage:[],aktiv:false}]}});};
+  const add=()=>{const la=naechsteFreieLohnart(Z.regeln);
+    // Wortlaut 159 ② : le defaut se pose UNE fois, ici, au rang de la regle.
+    journal("zuschlag-regel hinzugefuegt",{regel:"Neuer Zuschlag"},"—",`10% nacht (inaktiv) · Lohnart ${la}`);
+    setStammdaten({...sd,zuschlaege:{...Z,regeln:[...mitFestenLohnarten(Z.regeln),{id:uid(),name:"Neuer Zuschlag",proz:10,typ:"nacht",von:"22:00",bis:"06:00",tage:[],aktiv:false,lohnart:la}]}});};
   const del=async(i)=>{if(await frage({titel:tt("Zuschlag-Regel löschen?"),text:(Z.regeln[i]||{}).name||undefined})){
     const r=Z.regeln[i]||{};
-    journal("zuschlag-regel geloescht",{regel:r.name||"—"},`${r.proz??"?"}% ${r.typ||"?"}`,"—");
-    setStammdaten({...sd,zuschlaege:{...Z,regeln:Z.regeln.filter((_,x)=>x!==i)}});}};
+    journal("zuschlag-regel geloescht",{regel:r.name||"—"},`${r.proz??"?"}% ${r.typ||"?"} · Lohnart ${lohnartFuerRegel(r,i)}`,"—");
+    // Geler AVANT de retirer : les survivantes gardent leur numero.
+    setStammdaten({...sd,zuschlaege:{...Z,regeln:mitFestenLohnarten(Z.regeln).filter((_,x)=>x!==i)}});}};
   const[fTxt,setFTxt]=useState("");
   const addF=()=>{const d=clean(fTxt);if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return;
     if(!(Z.feiertage||[]).includes(d)){
@@ -6587,7 +6595,7 @@ function ZuschlagConfig({sd,setStammdaten}){
     <Sec n="%" t="ZUSCHLAG-REGELN — BEGINN, ENDE, PROZENT: ALLES EINSTELLBAR"
       sub="Jede Regel: Prozentsatz aufs Grundgehalt der Funktion, minutengenau. Nacht = Zeitfenster (auch über Mitternacht, Beginn/Ende frei) · Wochentag(e) = z. B. Sonntag, optional mit Zeitfenster · Feiertage = Datumsliste unten · Regeln addieren sich (Nacht + Sonntag möglich). Ausfall (bezahlt) = Grundlohn ohne Zuschläge.">
       <div className="table-scroll"><table className="tbl">
-        <thead><tr><th>{tt("Aktiv")}</th><th>{tt("Name")}</th><th className="r">%</th><th>{tt("Art")}</th><th>{tt("von")}</th><th>{tt("bis")}</th><th>{tt("Tage")}</th><th/></tr></thead>
+        <thead><tr><th>{tt("Aktiv")}</th><th>{tt("Name")}</th><th className="r">%</th><th>{tt("Art")}</th><th>{tt("von")}</th><th>{tt("bis")}</th><th>{tt("Tage")}</th><th className="r">{tt("Lohnart")}</th><th/></tr></thead>
         <tbody>{Z.regeln.map((r,i)=>(<tr key={r.id||i}>
           <td><input type="checkbox" checked={!!r.aktiv} onChange={e=>{
             journal("zuschlag-regel geaendert",{regel:r.name||"—",feld:"aktiv"},r.aktiv?"an":"aus",e.target.checked?"an":"aus");
@@ -6604,6 +6612,8 @@ function ZuschlagConfig({sd,setStammdaten}){
             <label key={wd} className="chk" style={{display:"inline-flex",marginRight:4}}>
               <input type="checkbox" checked={(r.tage||[]).includes(wd)} onChange={()=>updTage(i,wd)}/>{d}</label>))
             :<span className="fns">—</span>}</td>
+          <td className="r"><input className="inp cell lohn" type="number" step="1" value={lohnartFuerRegel(r,i)} {...spur(`zr|${r.id||i}|lohnart`,"zuschlag-regel geaendert",{regel:r.name||"—",feld:"DATEV-Lohnart"})} onChange={e=>upd(i,"lohnart",e.target.value===""?"":+e.target.value)}/>
+            {kollidiert(r,i)&&<span className="wchip amber" style={{marginLeft:6}}>{tt("Nummer doppelt vergeben")}</span>}</td>
           <td><button className="edp-del" onClick={()=>del(i)}>{tt("×")}</button></td></tr>))}
         </tbody></table></div>
       <button className="btn-addp" style={{marginTop:8}} onClick={add}>{tt("+ Zuschlag-Regel")}</button>
@@ -6791,7 +6801,9 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
       // n°230 : les euros de Zuschlag du MOIS s agregent ici, par Lohnart —
       // `datev()` les recomposait pour lui seul, et personne n arrondissait la
       // ligne. Ils restent EXACTS jusqu a la passe de cloture ci-dessous.
-      (L.zu.list||[]).forEach(z=>{const zz=A.zuschlaege[z.name]||(A.zuschlaege[z.name]={name:z.name,h:0,eur:0});
+      // n°292 : le numero de Lohnart de la regle voyage avec l euro agrege.
+      (L.zu.list||[]).forEach(z=>{const zz=A.zuschlaege[z.name]||(A.zuschlaege[z.name]={name:z.name,lohnart:z.lohnart,h:0,eur:0});
+        if(zz.lohnart==null&&z.lohnart!=null)zz.lohnart=z.lohnart;
         zz.h+=z.h;zz.eur+=z.eur;});
       if(!L.rate)A.noRate++;
       A.rows.push({...e,L});});
@@ -6872,7 +6884,10 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
     downloadText(lohnDateiname("Lohn","grundlage",mk),out,"text/csv");toast(tt("Lohn-CSV exportiert"));};
   const datev=async()=>{const vm=await vermerkFuerExport();
     const esc=(x)=>String(x??"").replace(/[;\n"]/g," ").trim();
-    const laMap={};let laNext=8100;const laFor=(nm)=>{if(!laMap[nm])laMap[nm]=laNext++;return laMap[nm];};
+    // n°292 (Wortlaut 159) : cette porte inventait ses numeros comme celle du
+    // module — `laNext=8100` dans l ordre d apparition. Les DEUX lisent
+    // desormais le numero ECRIT DANS LA REGLE : deux portes, une autorite.
+    const laFor=(zv,zn)=>(zv&&zv.lohnart!=null?zv.lohnart:(lohnartFuerZuschlagName(sd,zn)??ZUSCHLAG_LOHNART_BASIS));
     // JOSAN-P1-018 : même colonne, même place que `csvDatev` du module.
     let out="Personalnummer;Name;Steuerklasse;Monat;Lohnart;Bezeichnung;Stunden;Betrag;"+VERMERK_SPALTEN+"\n";
     Object.entries(rows).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([n,v])=>{
@@ -6896,7 +6911,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
       // n229 : l'UZ mensuel (regime « ausbezahlt ») sort par la meme porte, sous
       // sa Lohnart — comme chaque autre Zuschlag-Art. n°230 : il EST desormais
       // une entree de `v.zuschlaege`, donc cette boucle l ecrit, une fois.
-      Object.entries(zAgg).forEach(([zn,zv])=>{out+=[esc(pnr),esc(n),stkl,mk,laFor(zn),esc(zn),zv.h.toFixed(2),zv.eur.toFixed(2),vm].join(";")+"\n";});});
+      Object.entries(zAgg).forEach(([zn,zv])=>{out+=[esc(pnr),esc(n),stkl,mk,laFor(zv,zn),esc(zn),zv.h.toFixed(2),zv.eur.toFixed(2),vm].join(";")+"\n";});});
     // n°241 : le DATEV du BRUT porte desormais son propre nom. Il n a pas de
     // ligne `Lohnart 2000` (les retenues) : sous le nom du fichier de
     // reference, le Steuerberater ne pouvait pas savoir lequel des deux il

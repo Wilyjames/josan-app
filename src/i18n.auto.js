@@ -1,6 +1,9 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Lohnart": "Code de paie",
+    "Nummer doppelt vergeben": "Numéro attribué deux fois",
+    "Lohnart = die DATEV-Nummer dieses Zuschlags. Voreinstellung bei der Anlage: 8100 + Rang der Regel. Einmal gesetzt, ändert sie sich nie mehr von selbst — weder wenn eine andere Regel deaktiviert oder gelöscht wird, noch wenn sich die Reihenfolge ändert. Der Steuerberater kann seine eigenen Nummern eintragen.": "Code de paie = le numéro DATEV de cette majoration. Valeur par défaut à la création : 8100 + rang de la règle. Une fois posé, il ne bouge plus jamais tout seul — ni quand une autre règle est désactivée ou supprimée, ni quand l'ordre change. Le comptable peut saisir ses propres numéros.",
     "Dieselbe Rechnung liegt auch auf:": "La même facture figure aussi sur :",
     "Betrag wird pro-rata geteilt": "le montant est réparti au prorata",
     "Zuordnung gespeichert — der Verlauf konnte nicht geschrieben werden": "Affectation enregistrée — le journal n'a pas pu être écrit",
@@ -4446,6 +4449,9 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Lohnart": "Wage type",
+    "Nummer doppelt vergeben": "Number assigned twice",
+    "Lohnart = die DATEV-Nummer dieses Zuschlags. Voreinstellung bei der Anlage: 8100 + Rang der Regel. Einmal gesetzt, ändert sie sich nie mehr von selbst — weder wenn eine andere Regel deaktiviert oder gelöscht wird, noch wenn sich die Reihenfolge ändert. Der Steuerberater kann seine eigenen Nummern eintragen.": "Wage type = the DATEV number of this bonus. Default when created: 8100 + rank of the rule. Once set, it never changes on its own — not when another rule is deactivated or deleted, not when the order changes. The tax adviser can enter their own numbers.",
     "Dieselbe Rechnung liegt auch auf:": "The same invoice is also on:",
     "Betrag wird pro-rata geteilt": "amount is split pro-rata",
     "Zuordnung gespeichert — der Verlauf konnte nicht geschrieben werden": "Assignment saved — the audit trail could not be written",
@@ -8891,6 +8897,9 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Lohnart": "Ücret türü",
+    "Nummer doppelt vergeben": "Numara iki kez verilmiş",
+    "Lohnart = die DATEV-Nummer dieses Zuschlags. Voreinstellung bei der Anlage: 8100 + Rang der Regel. Einmal gesetzt, ändert sie sich nie mehr von selbst — weder wenn eine andere Regel deaktiviert oder gelöscht wird, noch wenn sich die Reihenfolge ändert. Der Steuerberater kann seine eigenen Nummern eintragen.": "Ücret türü = bu zammın DATEV numarası. Oluşturulurken varsayılan: 8100 + kuralın sırası. Bir kez verildikten sonra kendiliğinden asla değişmez — başka bir kural devre dışı bırakılsa ya da silinse de, sıralama değişse de. Mali müşavir kendi numaralarını girebilir.",
     "Dieselbe Rechnung liegt auch auf:": "Aynı fatura şurada da var:",
     "Betrag wird pro-rata geteilt": "tutar oranlı olarak bölünür",
     "Zuordnung gespeichert — der Verlauf konnte nicht geschrieben werden": "Atama kaydedildi — geçmiş kaydı yazılamadı",
@@ -13336,6 +13345,9 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Lohnart": "Składnik płacy",
+    "Nummer doppelt vergeben": "Numer przypisany dwukrotnie",
+    "Lohnart = die DATEV-Nummer dieses Zuschlags. Voreinstellung bei der Anlage: 8100 + Rang der Regel. Einmal gesetzt, ändert sie sich nie mehr von selbst — weder wenn eine andere Regel deaktiviert oder gelöscht wird, noch wenn sich die Reihenfolge ändert. Der Steuerberater kann seine eigenen Nummern eintragen.": "Składnik płacy = numer DATEV tego dodatku. Wartość domyślna przy tworzeniu: 8100 + pozycja reguły. Raz ustawiony, nigdy nie zmienia się sam — ani gdy inna reguła zostanie wyłączona lub usunięta, ani gdy zmieni się kolejność. Doradca podatkowy może wpisać własne numery.",
     "Dieselbe Rechnung liegt auch auf:": "Ta sama faktura jest też na:",
     "Betrag wird pro-rata geteilt": "kwota jest dzielona proporcjonalnie",
     "Zuordnung gespeichert — der Verlauf konnte nicht geschrieben werden": "Przypisanie zapisane — nie udało się zapisać historii",
@@ -17781,6 +17793,9 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Lohnart": "Tip de salariu",
+    "Nummer doppelt vergeben": "Număr atribuit de două ori",
+    "Lohnart = die DATEV-Nummer dieses Zuschlags. Voreinstellung bei der Anlage: 8100 + Rang der Regel. Einmal gesetzt, ändert sie sich nie mehr von selbst — weder wenn eine andere Regel deaktiviert oder gelöscht wird, noch wenn sich die Reihenfolge ändert. Der Steuerberater kann seine eigenen Nummern eintragen.": "Tip de salariu = numărul DATEV al acestui spor. Valoare implicită la creare: 8100 + rangul regulii. Odată stabilit, nu se mai schimbă niciodată de la sine — nici când o altă regulă este dezactivată sau ștearsă, nici când se schimbă ordinea. Contabilul își poate introduce propriile numere.",
     "Dieselbe Rechnung liegt auch auf:": "Aceeași factură se află și pe:",
     "Betrag wird pro-rata geteilt": "suma este împărțită proporțional",
     "Zuordnung gespeichert — der Verlauf konnte nicht geschrieben werden": "Alocare salvată — jurnalul nu a putut fi scris",

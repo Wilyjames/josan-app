@@ -21,7 +21,7 @@ import { tt } from "../../../i18n.js";
 import { euro, fmtH } from "../../../lib/format.js";
 import { dateLabel, monthKey, monthLabel, dayDate, DAYS_S, heuteIso } from "../../../lib/dates.js";
 import { allEinsaetze, FUNKTIONEN } from "../../../lib/woche.js";
-import { setPausenregel, maByName, einsatzAnzeigeTotal, ZUSCHLAG_DEF } from "../../../lib/lohn.js";
+import { setPausenregel, maByName, einsatzAnzeigeTotal, ZUSCHLAG_DEF, lohnartFuerRegel, mitFestenLohnarten, lohnartKollisionen } from "../../../lib/lohn.js";
 import { sGet } from "../../../lib/storage.js";
 import { logEreignis } from "../../../lib/verlauf.js";
 import { kategorienAusDaten, kategorienVerlauf, nachweisReihe } from "../nachweis.js";
@@ -787,10 +787,15 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
     setStammdaten({ ...sd, loehne: L });
   };
   const regeln = (sd.zuschlaege && sd.zuschlaege.regeln) || [];
+  // n°292 (Wortlaut 159 ④) : toute écriture de la liste GÈLE d'abord les
+  // numéros de Lohnart. Après ce passage, chaque règle porte le sien —
+  // désactiver, supprimer ou réordonner ne déplace plus personne.
   const setRegel = (i, patch) => {
-    const arr = regeln.map((r, j) => (j === i ? { ...r, ...patch } : r));
+    const arr = mitFestenLohnarten(regeln).map((r, j) => (j === i ? { ...r, ...patch } : r));
     setStammdaten({ ...sd, zuschlaege: { ...(sd.zuschlaege || {}), regeln: arr } });
   };
+  const kollisionen = lohnartKollisionen(regeln);
+  const kollidiert = (r, i) => kollisionen.some((k) => k.lohnart === lohnartFuerRegel(r, i));
   const pausen = Array.isArray(sd.pausenregel) && sd.pausenregel.length ? sd.pausenregel : [{ h: 5, min: 30 }, { h: 9, min: 45 }, { h: 10, min: 60 }];
   // setPausenregel : la globale PAUSENREGEL (netMinutes) doit suivre IMMÉDIATEMENT,
   // comme le fait l'éditeur Stammdaten legacy — sinon Lohn-Monat/exports calculent
@@ -985,6 +990,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
             <thead><tr>
               <th>{tt("Aktiv")}</th><th>{tt("Bezeichnung")}</th><th className="r">{tt("Prozent")}</th>
               <th>{tt("Typ")}</th><th className="r">{tt("von")}</th><th className="r">{tt("bis")}</th>
+              <th className="r">{tt("Lohnart")}</th>
             </tr></thead>
             <tbody>{regeln.map((r, i) => (
               <tr key={r.id || i}>
@@ -1006,9 +1012,18 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
                 <td className="r">{r.typ === "nacht" ? <input className="inp cell" style={{ width: 64 }} value={r.bis || ""}
                   {...spur(`zr|${r.id || i}|bis`, "zuschlag-regel geaendert", { regel: r.name || "—", feld: "bis" })}
                   onChange={(e) => setRegel(i, { bis: e.target.value })} /> : "—"}</td>
+                {/* Wortlaut 159 ③ : SAISISSABLE — le Steuerberater posera ses
+                    propres numéros. La saisie n'est jamais refusée ; si deux
+                    règles portent le même numéro, l'écran le NOMME (n°287). */}
+                <td className="r"><input className="inp cell" style={{ width: 78 }} type="number" step="1"
+                  value={lohnartFuerRegel(r, i)}
+                  {...spur(`zr|${r.id || i}|lohnart`, "zuschlag-regel geaendert", { regel: r.name || "—", feld: "DATEV-Lohnart" })}
+                  onChange={(e) => setRegel(i, { lohnart: e.target.value === "" ? "" : +e.target.value })} />
+                  {kollidiert(r, i) && <span className="wchip amber" style={{ marginLeft: 6 }}>{tt("Nummer doppelt vergeben")}</span>}</td>
               </tr>
             ))}</tbody></table></div>
           <div className="hint">{tt("Nacht = Zeitfenster (z. B. 22:00–06:00) · Sonntag/Samstag/Feiertag nach Wochentag bzw. Feiertagsliste.")}</div>
+          <div className="hint">{tt("Lohnart = die DATEV-Nummer dieses Zuschlags. Voreinstellung bei der Anlage: 8100 + Rang der Regel. Einmal gesetzt, ändert sie sich nie mehr von selbst — weder wenn eine andere Regel deaktiviert oder gelöscht wird, noch wenn sich die Reihenfolge ändert. Der Steuerberater kann seine eigenen Nummern eintragen.")}</div>
         </div>
       </section>
 
