@@ -14,7 +14,7 @@ STATUS=✅ **TICK FERMÉ — DÉFAUT `n°286` MESURÉ À L'ÉCRAN SUR DONNÉES R
   **⑩ CE QUE JE NE PRÉTENDS PAS AVOIR FAIT** : **rien n'est parti en production.** La production affiche toujours « 250 € ». Aucune preuve n'est marquée `STALE` aujourd'hui — la bascule est **conditionnée au déploiement** et écrite au `PASS-REGISTRY` pour que le worker qui déploiera ne l'oublie pas (`n°279` deviendra `STALE`, `n°274`/`n°278`/`n°280`/`n°281` non).
 LAST_CLOSED=**aucune unité fermée ce tick.** `RETEST P3 l.131` est **MESURÉE et CORRIGÉE**, pas fermée — il lui manque le déploiement et la re-mesure écran.
 NEXT_DEFECT=**n287**
-LAST_COMMIT=(commit de ce tick, poussé) · LAST_BUILD=**`index-B2n9kXbV.js` EN PRODUCTION, INCHANGÉ** — le build local `index-BBSg6gja.js` est **vert mais NON DÉPLOYÉ**
+LAST_COMMIT=`b7727a03` (commit du tick, **poussé**) · LAST_BUILD=**`index-B2n9kXbV.js` EN PRODUCTION, INCHANGÉ** — le build local `index-BBSg6gja.js` est **vert mais NON DÉPLOYÉ**
 AUTH_STATE=**authentifié** — onglet Josan retrouvé au boot, aucun re-login ; profil **Geschäftsführung**
 OPEN_RESERVES=inchangées : (a) Büro sans jour Büro validé dans le mois ; (b) durée du férié Büro ; (c) chip `⚠` du `n°273` ; (d) case `rechnr` du Wochenplan ; (e) les deux dispenses du `n°274` ; (h) 3ᵉ occurrence du `n°275` ; (j) mois de BUREAU SEUL ; (k) rapprochement recettes ↔ chantiers sur factures RÉELLES ; (l) `Konto`/`Gegenkonto` vides au DATEV ; (n) destruction serveur du `n°283` ; (o) numéro de Lohnart DATEV — `RESERVE(Q3)`. **Aucune réserve nouvelle.**
 REOPENED_CHAINS=aucun · REOPENED_AXES=aucun · REOPENED_TESTS=aucun
