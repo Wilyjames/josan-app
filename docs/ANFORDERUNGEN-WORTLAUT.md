@@ -639,6 +639,31 @@ valeurs propres à CHAQUE Mitarbeiter, chaque mois.
    l'Überzeit : ni par un worker, ni à la main. Le n°46 reste en vigueur
    tel qu'il est écrit.]
 
+« laisse » (20.08.2026)
+
+[→ (155) LE RÉGLAGE `ÜZ %` ET LA COLONNE `ÜZ` RESTENT — CE N'EST PAS DU
+   CODE MORT. Réponse de Wilfrid à la question Q2, posée par un worker
+   après la rétractation du n°229 (défaut n°282, 20.08).
+
+   CONSTAT QUI A MOTIVÉ LA QUESTION : depuis que l'Überzeit va toujours
+   au compteur (154), plus aucune ligne de code n'écrit une heure en
+   majoration ÜZ. Le taux « ÜZ (Überzeit) » reste pourtant réglable au
+   panneau Konditionen, et le Stundenzettel, le CSV et le PDF impriment
+   toujours une colonne `ÜZ` et une ligne `UEZ – <taux> %` — vides, et
+   vides pour toujours.
+
+   DÉCISION : on ne touche à RIEN. Le réglage reste, la colonne reste,
+   sur les trois surfaces, à leur place et dans leur forme actuelle.
+
+   ⚠ PROTECTION, ET C'EST LA RAISON D'ÊTRE DE CETTE ENTRÉE : un réglage
+   qui ne commande plus rien et une colonne toujours vide ressemblent
+   exactement à du code mort. Un balayage futur les trouvera et voudra
+   les retirer — au titre du ménage, de la simplification, ou d'une règle
+   « une valeur que personne ne lit ». C'EST INTERDIT : ils sont VOULUS.
+   Le Stundenzettel est un document remis au Steuerberater ; sa forme ne
+   se décide pas dans la campagne. Quiconque veut les retirer doit
+   d'abord obtenir de Wilfrid une phrase qui remplace celle-ci.]
+
 « il ya un endroit dans le module statistique ou on importe le rechnungsausgangstabelle excel pour tirer le einahmen d un baustelle..on zuordnen donc un rechnungsnummer au baustelle..cet endroit doit etre synchrone avec le zuordnung qui sefait au baustellepostfach et dans le module leistungsnachweis » (19.08.2026)
 
 [→ (155) UNE FACTURE, UN CHANTIER, UNE SEULE AUTORITÉ.
