@@ -159,3 +159,16 @@ manuelle est un ACTE qui se raconte, et un journal qu'un ménage effacerait ne
 serait pas un journal. Rien à nettoyer de ce côté.
 
 **Aucun objet `P-N280-*` ne subsiste en production.**
+
+---
+
+## `n°281` (20.08.2026) — objets `P-*` de la loupe
+
+| objet | type | vrais IDs liés | état de départ | utilisé par | nettoyage | état |
+|---|---|---|---|---|---|---|
+| `P-N281-M` / **777,77 €** | recette manuelle (`fin.rechnungen[]`, id `pipfipr`) | Baustelle `P-TEST17-STORNO`, Kasten `17.08-23.08.26\|2`, jeudi 20.08.26, `von = bis = 2026-08-20`, `bezahlt` | `fin.rechnungen = []` au boot, `0 MIT ERLÖS · 0,00 €` | RETEST `P2` l.126, états `A` → `B` → `A′` | **fait dans le même tick** : puce retirée par son `×`, **puis** le champ Kasten `Rechnungs-Nr.` vidé (le `n°280` ⑬ avait nommé qu'il ne se vide pas seul) — les **deux** champs relus **vides à `input.value`** | **RETIRÉ** |
+| chip `2167` / **111,11 €** | recette manuelle portant un numéro **VIVANT** du registre | même Kasten ; numéro `2167` = `DB Fahrwegdienste · Pirmasens · A628884`, statut `bez.` au Rechnungsausgang importé | — | RETEST `P2` l.126, état `B′` (garde du double comptage) | **aucun nettoyage n'a été nécessaire : l'objet a DISPARU SEUL** — relu deux fois à l'écran sur plus d'une minute, puis absent de `fin.rechnungen` **et** absent du serveur après rechargement. C'est le fait qui ouvre la file `P0` NEUVE ; ce n'est **pas** un nettoyage réussi et ce n'est pas écrit comme tel | **DISPARU (non nettoyé par la campagne)** |
+
+**Aucun objet `P-N281-*` ne subsiste en production** — vérifié à
+`fin.rechnungen = []`, aux deux champs Kasten vides, et à la carte revenue à
+`0 MIT ERLÖS · 2 NOCH OHNE ERLÖS · 0,00 € · VERLUST -88,00 €`.

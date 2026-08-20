@@ -2963,3 +2963,52 @@ toutes `[200]`** (874 `GET` + 17 `PATCH`), zéro 4xx/5xx.
 **Instrumentation** : un seul crochet passif sur `URL.createObjectURL` pour
 relire les blobs CSV ; **retiré dans le même tick** par rechargement de la
 page. Aucune perturbation injectée dans l'application.
+
+---
+
+## `n°281` (20.08.2026) — LA LOUPE ET LA CARTE, QUATRE ÉTATS
+
+**BEFORE (`A`, chunk `index-XkzTkqXL.js`)** — `fin.rechnungen = []` ; carte
+`0 MIT ERLÖS · 2 NOCH OHNE ERLÖS · 0,00 € ERLÖS DER PERIODE` ; `P-TEST17-STORNO`
+`⬆ 88,00 € · VERLUST -88,00 €` ; deux champs Kasten **vides** (`input.value`) ;
+loupe : `P-N281-M` → **0**, `2167` → **1** (`DB Fahrwegdienste · Pirmasens ·
+A628884`), `2169` (storniert) → **1**.
+
+**ACTION 1** — recette manuelle `P-N281-M` / **777,77 €** par la porte
+« 2 · Manuell », `von = bis = 2026-08-20`, `bezahlt`.
+
+**AFTER (`B`)** — carte `1 MIT ERLÖS · 777,77 €` ; Kasten `⬇ 777,77 € ·
+⬆ 88,00 € · GEWINN 689,77 €`, ligne `Do., 20.08. · 777,77 € · 88,00 € ·
+689,77 €` ; puce `NR. P-N281-M · 777,77 € · BEZAHLT` ; champ Kasten rempli
+`NR. P-N281-M NICHT IM REGISTER`. **Loupe AVANT correctif : `P-N281-M` → 0,
+« Nichts gefunden. »** — c'est le défaut. **Loupe APRÈS déploiement
+(`index-BiQaXqKH.js`) : `P-N281-M` → 2 lignes** (`🛠 P-TEST17-STORNO` et
+`🧾 Nr. P-N281-M · P-TEST17-STORNO · 777,77 € · bezahlt`).
+
+**ACTION 2 (`B′`)** — seconde recette manuelle sur le **même** Kasten portant
+le numéro **VIVANT** `2167` / **111,11 €**.
+
+**AFTER (`B′`)** — **deux puces** à l'écran ; `ERLÖS DER PERIODE` **reste
+777,77 €**, `GEWINN 689,77 €` **inchangé** ; loupe `2167` → **1 seule** ligne,
+celle du registre.
+
+**EXPECTED_CHANGES** — la carte gagne exactement l'euro tapé, puis ne bouge
+plus (le second numéro est avalé par `registerNummern`) ; la loupe gagne la
+facture manuelle **et** le chantier qui porte son numéro ; le témoin du
+registre ne change pas d'un caractère. **Tous observés.**
+
+**UNEXPECTED_CHANGES** — **UN, et il est écrit** : la puce `2167 · 111,11 €`
+a **disparu seule**, sans geste, sans message, et **n'a pas survécu au
+rechargement complet** (le serveur ne connaît que `P-N281-M`). La première
+saisie, elle, a survécu. Différence visible dans le code : `propagateNr` a
+trouvé un Kasten libre pour la première (`n>0`) et **aucun** pour la seconde
+(`n===0` → `auditManuell`, une promesse). **Aucun défaut nommé sur une seule
+occurrence sans différentiel** → file RETEST `P0` NEUVE.
+
+**RESTORE (`A′`)** — puce retirée, champ Kasten vidé : `fin.rechnungen = []`,
+deux champs Kasten **vides à `input.value`**, carte
+`0 MIT ERLÖS · 2 NOCH OHNE ERLÖS · 0,00 € · VERLUST -88,00 €` — **le sol exact
+du boot**. `console error 0` · **303 `/rest/v1/` toutes `200`**.
+
+**Instrumentation** : **aucune**. Toutes les mesures par les gestes réels de
+l'application et par lecture passive du DOM / de l'arbre React.

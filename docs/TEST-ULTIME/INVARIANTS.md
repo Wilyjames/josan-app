@@ -1147,3 +1147,32 @@ des factures **réelles** (réserve (k)) : ce tick n'a joué que des objets
 convention de tout le stapel depuis l'origine, le mapping appartient au
 Steuerberater à l'import ; si Wilfrid veut des comptes nommés, c'est une
 décision qui lui revient et qui n'a **pas** été prise ici.
+
+---
+
+## `n°281` (20.08.2026) — MONEY et SINGLE_SOURCE à la LOUPE, et une ombre sur la DURABILITÉ
+
+**SINGLE_SOURCE — `PROVED` pour le fait « ce numéro est-il déjà porté par le
+registre ? ».** Ce fait a maintenant **trois** consommateurs, et aucun ne
+recopie la règle : `geld.js#buildGeld` (la carte), `export/datev.js` (le
+fichier), `lib/globalSuche.js#sucheAlles` (la loupe) — tous appellent
+`geld.js#registerNummern`. **Prouvé à l'écran** par le différentiel `B′` :
+deux saisies manuelles visibles dont une portant le numéro **vivant** `2167`,
+`ERLÖS DER PERIODE` immobile à `777,77 €` **et** une seule ligne `2167` dans la
+loupe. Les deux surfaces répondent pareil parce que c'est la même fonction.
+
+**MONEY — aucun euro déplacé par ce correctif.** La loupe est une **lecture** :
+les quatre états du différentiel ont rejoué la carte sans un centime d'écart
+(`A` `0,00 € / VERLUST -88,00 €` → `B` `777,77 € / GEWINN 689,77 €` → `B′`
+**inchangé** malgré une seconde puce de 111,11 € → `A′` retour exact au sol).
+Le seul euro qui bouge est celui que l'utilisateur tape.
+
+**⚠ OMBRE MESURÉE SUR MONEY + STATUS, NON RÉSOLUE.** La seconde saisie du `B′`
+(`2167 · 111,11 €`) **a disparu seule** : relue deux fois à l'écran sur plus
+d'une minute, absente ensuite de `fin.rechnungen`, **et absente du serveur
+après rechargement complet** — sans geste et **sans un mot de l'application**.
+Une porte d'argent peut donc perdre une écriture en silence. **L'invariant
+MONEY n'est pas violé au sens du calcul** (aucun euro n'a été créé ni compté
+deux fois ; la ligne perdue ne portait de toute façon aucun euro, avalée par
+`registerNummern`) — **mais la DURABILITÉ de l'écriture n'est pas prouvée**, et
+c'est écrit comme tel : file RETEST `P0` NEUVE, différentiel exact à jouer.
