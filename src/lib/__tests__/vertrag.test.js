@@ -121,13 +121,22 @@ describe("le contrat parle dans la PAIE", () => {
   });
 });
 
-describe("l'Überzeit — réglable PAR MITARBEITER (Wortlaut 46)", () => {
-   
-  it("« azk » est le défaut ; « zuschlag » se règle ; l'inconnu retombe sur le défaut", async () => {
-    const { ueberzeitRegel, UEBERZEIT_REGELN } = await import("../vertrag.js");
-    expect(UEBERZEIT_REGELN).toEqual(["azk", "zuschlag"]);
-    expect(ueberzeitRegel({ id: "m1" }), "sans réglage : la règle du cahier").toBe("azk");
-    expect(ueberzeitRegel({ ueberzeit: "zuschlag" })).toBe("zuschlag");
-    expect(ueberzeitRegel({ ueberzeit: "n'importe quoi" }), "l'inconnu ne s'invente pas").toBe("azk");
+// n°282 — BANC RETOURNÉ : le réglage par Mitarbeiter n'existe plus
+// (Wortlaut 154). Ce qui se prouve désormais, c'est qu'il a bien DISPARU du
+// module — sinon un écran pourrait le rouvrir sans que personne le voie.
+describe("l'Überzeit — plus aucun réglage par Mitarbeiter (Wortlaut 154)", () => {
+  it("le module n'exporte plus ni régimes, ni lecture, ni libellé", async () => {
+    const mod = await import("../vertrag.js");
+    expect(mod.UEBERZEIT_REGELN, "① le catalogue des régimes").toBeUndefined();
+    expect(mod.ueberzeitRegel, "② la lecture du réglage").toBeUndefined();
+    expect(mod.ueberzeitRegelLabel, "③ son libellé d'écran").toBeUndefined();
+  });
+
+  it("l'excédent va au compte quoi qu'une vieille fiche porte encore", async () => {
+    const { azkMonat } = await import("../vertrag.js");
+    // Le compte ne reçoit AUCUN Mitarbeiter : il ne peut donc plus consulter
+    // un réglage. Soll 80, Ist 90 → 10 h d'Aufbau, sans condition.
+    expect(azkMonat({ soll: 80, ist: 90, vormonat: 5 }))
+      .toEqual({ soll: 80, ist: 90, vormonat: 5, aufbau: 10, abbau: 0, neu: 15, unterdeckung: false });
   });
 });

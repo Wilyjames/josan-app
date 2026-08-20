@@ -22,9 +22,8 @@
 //  fonctions. Miroir des règles serveur (lohn_saetze / arbeitszeiten /
 //  lohn_abrechnungen, PLAN-V2 §2.7).
 // ============================================================
-import { lohnVoll, zuschlaegeFuer, statusWirkung, maByName, kategorienLohn, ueberzeitZuschlagFuer, geldLinie, istEinsatz, ZUSCHLAG_DEF } from "../../lib/lohn.js";
-import { vertragMitVolumen, ueberzeitRegel, zuschlaegeErlaubt } from "../../lib/vertrag.js";
-import { nachweisSaetze } from "./nachweis.js";
+import { lohnVoll, zuschlaegeFuer, statusWirkung, maByName, kategorienLohn, geldLinie, istEinsatz, ZUSCHLAG_DEF } from "../../lib/lohn.js";
+import { zuschlaegeErlaubt } from "../../lib/vertrag.js";
 import { isoDay, dateLabel, monthKey, monthLabel, isoWeek } from "../../lib/dates.js";
 import { wochenStatus } from "../bestaetigung/logic.js";
 // n°231 : les portes d'export ne recalculent pas la clôture, elles la LISENT
@@ -268,30 +267,14 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
       A.brutto += kl.betrag;
     }
   }
-  // n°229 : régime « ÜZ ausbezahlt (+%) » (Wortlaut 46) — l'excédent des
-  // heures PAYÉES au-delà du volume du contrat sort ENFIN par cette porte.
-  // Mesuré le 17.08 : le Nachweis payait ÜZ 22,50 € que CSV/DATEV/PDF ne
-  // voyaient jamais. Même fonction que le Nachweis
-  // (lib/lohn.js#ueberzeitZuschlagFuer), mêmes entrées ; rangé dans
-  // `A.zuschlaege`, la ligne voyage d'elle-même vers DATEV (Lohnart), CSV
-  // (colonne Zuschlaege), Brutto et le Monatsabschluss. Une ligne d'argent à
-  // 0 € (contrat « ohne Zuschläge », pas de Satz) n'entre pas — la doctrine
-  // du fichier DATEV relu : pas de bruit.
-  const uezProzent = nachweisSaetze(sd || {}).uez;
-  for (const A of Object.values(map)) {
-    const ma = maByName(sd || {}, A.name);
-    if (!ma || !ma.id) continue;
-    const uez = ueberzeitZuschlagFuer({
-      vertrag: vertragMitVolumen(ma, sd), regel: ueberzeitRegel(ma),
-      erlaubt: zuschlaegeErlaubt(ma),
-      grundStunden: rund2(rund2(A.einsatzStd) + (A.katStunden || 0)),
-      satz: Number((((sd || {}).loehne || {})[ma.id] || {}).std || 0),
-      prozent: uezProzent,
-    });
-    if (!uez || !(uez.summe > 0)) continue;
-    A.uez = uez;
-    A.zuschlaege["Überzeit (ÜZ)"] = { name: "Überzeit (ÜZ)", h: uez.stunden, eur: uez.summe };
-  }
+  // n°282 : LA LIGNE « Überzeit (ÜZ) » DE CETTE PORTE EST RETIRÉE.
+  // Le n°229 l'avait ouverte parce que le régime « ÜZ ausbezahlt (+%) »
+  // (Wortlaut 46) promettait cet argent au Mitarbeiter sans que CSV/DATEV/
+  // PDF ne le versent. Wilfrid a supprimé le régime lui-même le 19.08
+  // (Wortlaut 154) : « les heures supplementaire vont au compteur » · « et
+  // sont considerer le moi d apres ». Il n'y a donc plus d'excédent à payer
+  // par cette porte — l'heure au-delà du contrat part en Aufbau (AZK) et
+  // compte le mois suivant. Le n°229 est RÉTRACTÉ, pas complété.
   // n°230 : L'ARRONDI, UNE SEULE FOIS, SUR LA LIGNE DE LOHNART DU MOIS.
   // Jusqu'ici cet agrégat additionnait les euros EXACTS des Einsätze et
   // n'arrondissait que le Brutto, pendant que `datevZeilen` arrondissait
@@ -393,28 +376,11 @@ export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode 
       g.katStunden = kl.stunden; g.katBetrag = kl.betrag; g.katJe = kl.je;
     }
   }
-  // n°229 : l'ÜZ est un fait MENSUEL — le Soll du contrat est un volume par
-  // mois. Il n'existe donc que pour la période « monat » (n°225 : le Verlauf
-  // d'un mois doit dire le MÊME Brutto que le Lohn-Monat) ; une journée ou
-  // une semaine ne peut pas juger un seuil qu'elle ne contient pas.
-  if (periode === "monat") {
-    const ma = maByName(sd || {}, name);
-    if (ma && ma.id) {
-      const uezProzent = nachweisSaetze(sd || {}).uez;
-      for (const g of Object.values(groups)) {
-        const uez = ueberzeitZuschlagFuer({
-          vertrag: vertragMitVolumen(ma, sd), regel: ueberzeitRegel(ma),
-          erlaubt: zuschlaegeErlaubt(ma),
-          grundStunden: rund2(rund2(g.einsatzStd || 0) + (g.katStunden || 0)),
-          satz: Number((((sd || {}).loehne || {})[ma.id] || {}).std || 0),
-          prozent: uezProzent,
-        });
-        if (!uez || !(uez.summe > 0)) continue;
-        g.uez = uez;
-        g.zuschlaege["Überzeit (ÜZ)"] = { name: "Überzeit (ÜZ)", h: uez.stunden, eur: uez.summe };
-      }
-    }
-  }
+  // n°282 : le Verlauf non plus n'ajoute plus de ligne ÜZ. Le n°229 en avait
+  // posé une ici pour que le mois du Verlauf dise le MÊME Brutto que le
+  // Lohn-Monat (n°225) ; les deux écrans restent d'accord — ils n'ont
+  // simplement plus rien à s'accorder sur ce point, puisque le régime payé
+  // n'existe plus (Wortlaut 154). L'excédent est au compte, pas au Brutto.
   // n°230 : mêmes lignes, même arrondi que le Lohn-Monat — sinon le Verlauf du
   // mois et l'écran de paie se séparaient d'un centime dès qu'un mois cumulait
   // deux Zuschläge. Une période plus courte (Tag/Woche) arrondit SES propres

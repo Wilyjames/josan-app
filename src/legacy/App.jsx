@@ -42,7 +42,7 @@ import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataU
 // ecrire le meme fichier pour le meme mois.
 import { lohnDateiname } from "../lib/export/brand.js";
 import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, DISPO_ALLOW, startAnsicht, darfSchreiben, DARF_RECHTE_AENDERN, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe } from "../lib/roles.js";
-import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, netMinutes, maByName, rateFor, zusatzFuer, kategorienLohn, ueberzeitZuschlagFuer, geldLinie, einsatzAnzeigeTotal } from "../lib/lohn.js";
+import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, netMinutes, maByName, rateFor, zusatzFuer, kategorienLohn, geldLinie, einsatzAnzeigeTotal } from "../lib/lohn.js";
 // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
 // dans son module, lisible par un test sans DOM.
 import { mitarbeiterEntfernen } from "../lib/stammdaten.js";
@@ -101,7 +101,7 @@ import AdressenErfassen from "../modules/einsatzsteuerung/components/AdressenErf
 import { saatSichtbar } from "../modules/einsatzsteuerung/saat.js";
 import { seedeDemoFahrgemeinschaft } from "../modules/fahrgemeinschaft/repository.js";
 import { seedeDemoBuero } from "../modules/lohn/buero.js";
-import { vmaRegel, kategorienAusDaten, kategorienVerlauf, nachweisSaetze } from "../modules/lohn/nachweis.js";
+import { vmaRegel, kategorienAusDaten, kategorienVerlauf } from "../modules/lohn/nachweis.js";
 import { KATEGORIE_LOHNART } from "../modules/lohn/logic.js";
 import { LOHN_KONFIG_KEY } from "../modules/lohn/repository.js";
 // n°231 : ce menu-ci a ses propres portes d'export. Elles lisent la clôture
@@ -122,7 +122,7 @@ import { seedeDemoAnschlaege, anschlaegeRepository } from "../modules/anschlaege
 import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, keinMaterialAusgang, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, useMaterial, seedeDemoMaterial, lagerInventar, inventarRadar, inventarKennzahlen, MAT_KATEGORIEN, MAT_LAGER, artikelLager, matLagerIcon, matKategorieLabel, MaterialWaechter, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben, DRAUSSEN_STATUS, normName, mengeZahl } from "../modules/material/index.js";
 import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen, doppeltMitFuer, kaestenFuerZeitraum } from "../lib/geld.js";
 import { baustellenLoeschplan, baustelleSidecarsLoeschen } from "../lib/baustelleCascade.js";
-import { VERTRAGSARTEN, STEUERKLASSEN, steuerklasseLabel, UEBERZEIT_REGELN, ueberzeitRegelLabel, vertragMitVolumen, ueberzeitRegel, zuschlaegeErlaubt } from "../lib/vertrag.js";
+import { VERTRAGSARTEN, STEUERKLASSEN, steuerklasseLabel } from "../lib/vertrag.js";
 // Bloc 6 (Wortlaut 41/42) : les deux interrupteurs du master.
 import { setGlobalDemo, kuerzlichGeschrieben } from "../lib/storage.js";
 import { globalDemoStatus } from "../modules/demo/global.js";
@@ -5535,7 +5535,6 @@ function LohnSaetze({data,setStammdaten}){
         <thead><tr><th>{tt("Mitarbeiter")}</th>
           <th title={tt("Vertragsart — Monatsstunden; Überschuss/Fehl geht in das AZK")}>{tt("Vertrag")}</th>
           <th className="r" title={tt("Lohnsteuerklasse 1–6")}>{tt("StKl.")}</th>
-          <th title={tt("Überzeit je Mitarbeiter (Wortlaut 46): Überstunden ins AZK-Konto ODER mit ÜZ-Zuschlag ausbezahlt — nie beides")}>{tt("ÜZ")}</th>
           <th className="r">{tt("Std.")}</th>
           {FUNKTIONEN.map(f=><th key={f} className="r" title={f}>{f.split(" ")[0]}<small>{f.split(" ").slice(1).join(" ")}</small></th>)}
         </tr></thead>
@@ -5560,11 +5559,8 @@ function LohnSaetze({data,setStammdaten}){
                 setMa(m.id,{steuerklasse:e.target.value?+e.target.value:undefined});}}>
               <option value="">{tt("—")}</option>
               {STEUERKLASSEN.map(k=><option key={k} value={k}>{steuerklasseLabel(k)}</option>)}</select></td>
-            <td><select className="inp cell" style={{minWidth:120}} value={m.ueberzeit||"azk"}
-              onChange={e=>{journal("ueberzeit-regel geaendert",{mitarbeiter:m.name},
-                m.ueberzeit||"azk",e.target.value);
-                setMa(m.id,{ueberzeit:e.target.value==="azk"?undefined:e.target.value});}}>
-              {UEBERZEIT_REGELN.map(r=><option key={r} value={r}>{tt(ueberzeitRegelLabel(r))}</option>)}</select></td>
+            {/* n282 : la colonne UZ est retiree — il n y a plus qu un regime,
+                et il ne se regle plus (Wortlaut 154). */}
             <td className="r"><input className="inp cell lohn" type="number" step="0.5" value={L.std??""}
               placeholder="—" {...spur(`std|${m.id}`,"grundlohn geaendert",{mitarbeiter:m.name,einheit:"EUR/h"})}
               onChange={e=>setLohnSatz(m.id,"std",e.target.value)}/></td>
@@ -6791,17 +6787,11 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
       if(!kl.stunden&&!Object.keys(kl.je).length)continue;
       const A=m[ma.name]=m[ma.name]||{count:0,net:0,grund:0,zu:0,brutto:0,noRate:0,rows:[],zuschlaege:{}};
       A.katStunden=kl.stunden;A.katBetrag=kl.betrag;A.katJe=kl.je;}
-    // n229 : regime « UZ ausbezahlt (+%) » — meme regle, meme fonction que le
-    // module (lib/lohn.js#ueberzeitZuschlagFuer). Sans ce bloc, cet ecran et
-    // SES exports CSV/DATEV taisaient la majoration que le Nachweis promettait.
-    {const uezProz=nachweisSaetze(sd).uez;const R2c=(x)=>Math.round(x*100)/100;
-    for(const[n,A]of Object.entries(m)){const ma=maByName(sd,n);if(!ma||!ma.id)continue;
-      const eStd=(A.rows||[]).reduce((s,r)=>s+R2c(r.L.net/60),0);
-      const uez=ueberzeitZuschlagFuer({vertrag:vertragMitVolumen(ma,sd),regel:ueberzeitRegel(ma),
-        erlaubt:zuschlaegeErlaubt(ma),grundStunden:R2c(R2c(eStd)+(A.katStunden||0)),
-        satz:Number((sd.loehne?.[ma.id]||{}).std||0),prozent:uezProz});
-      if(!uez||!(uez.summe>0))continue;
-      A.uez=uez;A.zuschlaege["Überzeit (ÜZ)"]={name:"Überzeit (ÜZ)",h:uez.stunden,eur:uez.summe};}}
+    // n282 : le bloc UZ du n229 est RETIRE de cet ecran aussi. Wilfrid,
+    // 19.08 (Wortlaut 154) : « les heures supplementaire vont au compteur » ·
+    // « et sont considerer le moi d apres ». Le regime « UZ ausbezahlt (+%) »
+    // n existe plus ; l excedent part au compte AZK et compte le mois suivant.
+    // Cet ecran et SES exports CSV/DATEV n ont donc plus de majoration a taire.
     // n°230 : L ARRONDI, UNE SEULE FOIS, SUR LA LIGNE DE LOHNART DU MOIS.
     // Cet ecran additionnait les euros EXACTS des Einsaetze et n arrondissait
     // qu a l affichage, pendant que son propre DATEV arrondissait CHAQUE ligne
@@ -6973,14 +6963,9 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
                 MONTRE (135,00 + 12,66 + 50,63 = 198,29), et non l exact
                 non arrondi qui affichait 198,28 sous ses propres puces. */}
             <td className="r fns">{euro(einsatzAnzeigeTotal(r.L))}</td><td/><td/></tr>))}
-          {/* n229 : l'UZ est un fait du MOIS (excedent au-dela du volume du
-              contrat) — sans cette ligne, la colonne Zuschlaege du parent dit
-              plus que la somme des lignes deroulees. */}
-          {open[n]&&v.uez&&(<tr className="lm-det">
-            <td className="fns" style={{paddingLeft:22}}>{tt("Überzeit (Monat)")} · {tt("über Vertragsvolumen")}</td>
-            <td/><td className="r fns">{fmtH(Math.round(v.uez.stunden*60))}</td><td/>
-            <td className="r fns">{`ÜZ ${v.uez.prozent}% ${euro(v.uez.summe)}`}</td>
-            <td className="r fns">{euro(v.uez.summe)}</td><td/><td/></tr>)}
+          {/* n282 : la ligne UZ du n229 tombe avec le regime supprime
+              (Wortlaut 154) — plus aucun excedent n entre dans la colonne
+              Zuschlaege du parent ; il part au compte AZK. */}
         </React.Fragment>);})}
         <tr className="totrow2"><td className="b">{tt("Summe")}</td><td className="r b">{tot.count}</td>
           <td className="r b">{fmtH(tot.net)}</td><td className="r b">{euro(tot.grund)}</td>

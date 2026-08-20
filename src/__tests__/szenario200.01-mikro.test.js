@@ -16,7 +16,7 @@ import { describe, it, expect } from "vitest";
 import { clean, parseHM, splitUhrzeit, fmtH, euro, normTel, initials, slug, isX } from "../lib/format.js";
 import { isoDay, dayDate, monthKey, isoWeek, revDate } from "../lib/dates.js";
 import { funktionsCode, funktionsLabel, normFunktion, istSakra, zeitKategorie, nurGrundlohn, funktionsZusatz } from "../lib/funktionen.js";
-import { istVollzeit, istTeilzeit, urlaubsAnspruchStandard, steuerklasseVon, ueberzeitRegel, azkMonat, azkKette } from "../lib/vertrag.js";
+import { istVollzeit, istTeilzeit, urlaubsAnspruchStandard, steuerklasseVon, azkMonat, azkKette } from "../lib/vertrag.js";
 import { plzVon, ortVon, naehe } from "../lib/geo.js";
 import { statusLabel, STATUS, emptyBlock, blockHatEinsatz, weekEinsaetze } from "../lib/woche.js";
 import { zusatzFuer } from "../lib/lohn.js";
@@ -176,9 +176,10 @@ describe("① l'infiniment petit — un geste, un champ, une valeur limite", () 
     expect(steuerklasseVon({})).toBeFalsy();
   });
 
-  it("030 · le régime d'heures supplémentaires vaut AZK par défaut", () => {
-    expect(ueberzeitRegel({})).toBe("azk");
-    expect(ueberzeitRegel({ ueberzeit: "zuschlag" })).toBe("zuschlag");
+  // n°282 : le régime ne se règle plus (Wortlaut 154) — il n'en reste qu'un.
+  it("030 · l'heure supplémentaire va au compte, sans exception réglable", () => {
+    expect(azkMonat({ soll: 80, ist: 92, vormonat: 0 }).aufbau).toBe(12);
+    expect(azkMonat({ soll: 80, ist: 92, vormonat: 3 }).neu).toBe(15);
   });
 
   // ---------- L'AZK : le compteur d'heures, au sou près ----------

@@ -62,15 +62,33 @@ export function zuschlaegeErlaubt(ma) {
   return v ? v.zuschlaege !== false : true;
 }
 
-// ---------- Überzeit — réglable PAR MITARBEITER (Wortlaut 46) ----------
-// « AZK » (défaut, la règle du cahier) : l'excédent au-delà du contrat est
-// VERSÉ au compte. « Zuschlag » : il est PAYÉ majoré (ÜZ %) et ne va PAS au
-// compte — jamais les deux à la fois.
-export const UEBERZEIT_REGELN = ["azk", "zuschlag"];
-export const ueberzeitRegel = (ma) =>
-  UEBERZEIT_REGELN.includes(ma && ma.ueberzeit) ? ma.ueberzeit : "azk";
-export const ueberzeitRegelLabel = (r) =>
-  r === "zuschlag" ? "ÜZ ausbezahlt (+%)" : "Überstunden → AZK";
+// ---------- Überzeit — UNE seule règle, plus aucun réglage ----------
+//  DÉCISION DE WILFRID, 19.08.2026 (Wortlaut 154), verbatim :
+//      « les heures supplementaire vont au compteur »
+//      « et sont considerer le moi d apres »
+//
+//  La règle entière, en trois temps :
+//    ① toute heure au-delà du contrat va au COMPTE (Aufbau) — TOUJOURS ;
+//    ② elle ne se paie JAMAIS en plus le mois où elle est faite ;
+//    ③ elle est prise en compte le MOIS SUIVANT, par le report du compteur
+//       (le NEU d'un mois EST le Vormonat du suivant — `azkKette` ci-dessous).
+//
+//  Le régime « Zuschlag » du Wortlaut 46 — heures PAYÉES majorées et gardées
+//  hors du compte — N'EXISTE PLUS. Il n'y a plus rien à régler par
+//  Mitarbeiter sur ce point : `UEBERZEIT_REGELN`, `ueberzeitRegel`,
+//  `ueberzeitRegelLabel` et `lohn.js#ueberzeitZuschlagFuer` sont RETIRÉS, et
+//  avec eux la colonne ÜZ des Stundenlöhne. Le défaut n°229 (17.08), qui
+//  portait cette majoration jusqu'aux portes d'export, est RÉTRACTÉ — pas
+//  corrigé : son banc encodait un régime que le Wortlaut a supprimé.
+//
+//  Mesuré en production le 20.08 AVANT de toucher au code : 69 Mitarbeiter
+//  lus au `select` (par `input.value`), ZÉRO réglé sur « zuschlag ». Aucune
+//  paie réelle ne change. Le régime était pourtant VIVANT : sur
+//  T4-MA-STORNO (Soll ramené à 2 h, 4 h faites), il payait
+//  « UEZ – 25 % · 2 h · 7,50 € », portait le Brutto de 88,00 € à 95,50 €,
+//  et faisait DISPARAÎTRE les 2 heures du compte (Ist plafonné 4 → 2,
+//  « Noch keine AZK-Bewegung »). C'est exactement ce que la décision
+//  interdit. — défaut n°282.
 
 // ---------- Règles de paie des absences (n°104) ----------
 //  « on doit pouvoir einstellen flexiblement quand le urlaub est payer,

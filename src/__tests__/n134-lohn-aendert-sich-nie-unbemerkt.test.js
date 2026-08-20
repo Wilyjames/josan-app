@@ -85,7 +85,12 @@ describe("n°134 · une entrée par changement réel, pas une par caractère", (
   });
 });
 
-describe("n°134 · les huit portes de la paie sont couvertes", () => {
+// n°282 : la huitième porte a été FERMÉE, pas oubliée. Wilfrid a supprimé le
+// réglage ÜZ par Mitarbeiter le 19.08 (Wortlaut 154) — « les heures
+// supplementaire vont au compteur » · « et sont considerer le moi d apres ».
+// Une porte qui n'existe plus ne peut plus laisser de trace ; ce banc vérifie
+// donc aussi qu'elle a bien disparu, sinon elle rouvrirait sans journal.
+describe("n°134 · les sept portes de la paie sont couvertes", () => {
   const attendus = [
     ["steuerklasse geaendert", "la donnée légale §38b, celle du TEST 26"],
     ["grundlohn geaendert", "le salaire lui-même"],
@@ -93,13 +98,17 @@ describe("n°134 · les huit portes de la paie sont couvertes", () => {
     ["funktions-zusatz geaendert", "le barème propre du Mitarbeiter"],
     ["funktions-zusatz (ausgangswert) geaendert", "la valeur de départ, pour tous les autres"],
     ["vertragsart geaendert", "elle fixe le Soll mensuel"],
-    ["ueberzeit-regel geaendert", "AZK ou paiement — jamais les deux"],
     ["vertragsvolumen geaendert", "36/40/80/100/168 h"],
   ];
   for (const [aktion, pourquoi] of attendus)
     it(`⑧ « ${aktion} » — ${pourquoi}`, () => {
       expect(BLOC).toContain(`"${aktion}"`);
     });
+
+  it("⑧bis la porte ÜZ n'existe plus du tout — ni réglage, ni trace à écrire", () => {
+    expect(BLOC).not.toContain('"ueberzeit-regel geaendert"');
+    expect(BLOC).not.toContain("UEBERZEIT_REGELN");
+  });
 });
 
 describe("n°134 · le journal nomme QUI est concerné", () => {

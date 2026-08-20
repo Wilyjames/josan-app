@@ -14,15 +14,18 @@
 //  FZ 100 % — sont les taux OFFICIELS de la maison ; ils restent réglables
 //  (sd.nachweisSaetze) parce qu'aucun montant ne vit en dur (Wortlaut 37).
 //
-//  ÜZ (Überzeit) — TRANCHÉ le 04.08 (Wortlaut 46) : RÉGLABLE PAR
-//  MITARBEITER. « azk » (défaut) : l'excédent au-delà du contrat est versé
-//  au compte (Aufbau), pas payé en plus. « zuschlag » : il est PAYÉ avec la
-//  majoration ÜZ et ne va PAS au compte — jamais les deux à la fois.
+//  ÜZ (Überzeit) — RE-TRANCHÉ le 19.08 (Wortlaut 154), n°282 : il n'y a plus
+//  qu'UN régime, et il ne se règle plus. « les heures supplementaire vont au
+//  compteur » · « et sont considerer le moi d apres » — l'excédent au-delà du
+//  contrat part TOUJOURS en Aufbau, ne se paie jamais en plus le mois même,
+//  et compte le mois suivant par le report du compteur. Le régime
+//  « zuschlag » du Wortlaut 46 est supprimé ; la colonne ÜZ du template reste
+//  imprimée, à zéro, comme les autres majorations qu'un mois n'a pas gagnées.
 // ============================================================
 import { dayDate, isoDay } from "../../lib/dates.js";
-import { rateFor, zuschlaegeFuer, maByName, zusatzFuer, kategorienLohn, ueberzeitZuschlagFuer, geldLinie, zuschlagPflicht, istEinsatz, ZUSCHLAG_DEF } from "../../lib/lohn.js";
+import { rateFor, zuschlaegeFuer, maByName, zusatzFuer, kategorienLohn, geldLinie, zuschlagPflicht, istEinsatz, ZUSCHLAG_DEF } from "../../lib/lohn.js";
 import { funktionsCode, funktionsLabel, FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, zeitKategorie } from "../../lib/funktionen.js";
-import { vertragMitVolumen, vertragsart, zuschlaegeErlaubt, azkMonat, ueberzeitRegel } from "../../lib/vertrag.js";
+import { vertragMitVolumen, vertragsart, zuschlaegeErlaubt, azkMonat } from "../../lib/vertrag.js";
 
 export const NACHWEIS_SAETZE_STANDARD = { uez: 25, nz: 25, sz: 50, fz: 100 };
 
@@ -326,26 +329,15 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   lohnkosten.stdUndZulagen = geldLinie(lohnkosten.grundlohn.summe + zulagenSumme);
   lohnkosten.gesamt = geldLinie(lohnkosten.stdUndZulagen + lohnkosten.vma);
 
-  // ---------- 4. Überzeit & la chaîne AZK (Wortlaut 46) ----------
-  // Régime « zuschlag » : l'excédent au-delà du contrat est PAYÉ majoré et ne
-  // va PAS au compte — l'AZK ne voit que les heures jusqu'au Soll. Régime
-  // « azk » (défaut) : l'excédent part en Aufbau, la ligne ÜZ reste à zéro.
-  const regel = ueberzeitRegel(ma);
-  // n°229 : LE calcul « l'excédent est payé à l'ÜZ » vit dans
-  // lib/lohn.js#ueberzeitZuschlagFuer — la porte de la paie (berechneLohnMonat
-  // et l'écran legacy) lit la MÊME fonction avec les MÊMES entrées. Avant, ce
-  // document annonçait 22,50 € que le Lohn-Monat/DATEV ne connaissait pas.
-  const uezRec = ueberzeitZuschlagFuer({ vertrag, regel, erlaubt: mitZuschlag,
-    grundStunden, satz: grundsatz, prozent: saetze.uez });
-  if (uezRec) {
-    lohnkosten.zuschlaege.uez = { stunden: uezRec.stunden, prozent: saetze.uez,
-      summe: uezRec.summe };
-    // …et les totaux suivent la ligne qui vient de naître.
-    const zulagenNeu = geldLinie(Object.values(lohnkosten.funktionen).reduce((s, x) => s + x.summe, 0)
-      + Object.values(lohnkosten.zuschlaege).reduce((s, x) => s + x.summe, 0));
-    lohnkosten.stdUndZulagen = geldLinie(lohnkosten.grundlohn.summe + zulagenNeu);
-    lohnkosten.gesamt = geldLinie(lohnkosten.stdUndZulagen + lohnkosten.vma);
-  }
+  // ---------- 4. La chaîne AZK (Wortlaut 154) ----------
+  // n°282 — LE RÉGIME « ÜZ AUSBEZAHLT » N'EXISTE PLUS. Wilfrid, 19.08 :
+  // « les heures supplementaire vont au compteur » · « et sont considerer le
+  // moi d apres ». L'excédent au-delà du contrat part TOUJOURS en Aufbau ;
+  // aucune majoration ÜZ n'est plus versée le mois où l'heure est faite, et
+  // le report du compteur (NEU → Vormonat du mois suivant) est le seul
+  // chemin par lequel elle compte. Le `Math.min(ist, soll)` qui plafonnait
+  // ici le compte — la moitié « le compte ne voit rien » du régime supprimé —
+  // est retiré avec lui : `azkIstStunden` entre sans condition.
   // n°227 : un mois sans la moindre saisie sur CE Mitarbeiter (sa seule
   // « ligne » est un férié auto-généré du calendrier) ne meut PAS le compte —
   // le solde traverse, et il le dit. La règle vit ICI, une fois : le panneau,
@@ -353,9 +345,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   const gefuehrt = zeilen.some((z) =>
     z.art === "einsatz" || (z.art === "kategorie" && z.kategorie !== "feiertag"));
   const azk = vertrag && gefuehrt
-    ? azkMonat({ soll: vertrag.stunden,
-        ist: regel === "zuschlag" ? Math.min(azkIstStunden, vertrag.stunden) : azkIstStunden,
-        vormonat: azkVormonat })
+    ? azkMonat({ soll: vertrag.stunden, ist: azkIstStunden, vormonat: azkVormonat })
     : vertrag
     ? { soll: vertrag.stunden, ist: azkIstStunden, vormonat: +azkVormonat || 0,
       aufbau: 0, abbau: 0, neu: +azkVormonat || 0,

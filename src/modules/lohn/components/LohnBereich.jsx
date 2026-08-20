@@ -475,18 +475,10 @@ function FragmentRow({ A, offen, onToggle, kats }) {
           <td className="r fns">{eur(einsatzAnzeigeTotal(r.L))}</td><td /><td /><td />
         </tr>
       ))}
-      {/* n°229 : l'ÜZ du régime « ausbezahlt » est un fait MENSUEL (excédent
-          au-delà du volume du contrat) — il n'appartient à aucun Einsatz.
-          Sans cette ligne, la colonne Zuschläge du parent dirait 22,50 € de
-          plus que la somme des lignes qu'on vient de dérouler. */}
-      {offen && A.uez && (
-        <tr className="lm-det">
-          <td className="fns" style={{ paddingLeft: 22 }}>{tt("Überzeit (Monat)")} · {tt("über Vertragsvolumen")}</td>
-          <td /><td className="r fns">{fmtH(Math.round(A.uez.stunden * 60))}</td><td />
-          <td className="r fns">{`ÜZ ${A.uez.prozent}% ${eur(A.uez.summe)}`}</td>
-          <td className="r fns">{eur(A.uez.summe)}</td><td /><td /><td />
-        </tr>
-      )}
+      {/* n°282 : la ligne « Überzeit (Monat) » du n°229 est retirée avec le
+          régime qui la produisait (Wortlaut 154). Plus aucun excédent n'entre
+          dans la colonne Zuschläge du parent : il part au compte AZK, où le
+          Stundenzettel le montre en Aufbau et le mois suivant le reprend. */}
     </>
   );
 }

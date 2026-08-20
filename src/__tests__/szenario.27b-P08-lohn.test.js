@@ -18,7 +18,7 @@ import {
 import { nachweisMonat, NACHWEIS_SAETZE_STANDARD, kategorienAusDaten } from "../modules/lohn/nachweis.js";
 import {
   VERTRAGSARTEN, vertragsart, istVollzeit, krankBezahlt, urlaubsAnspruchStandard,
-  zuschlaegeErlaubt, ueberzeitRegel, STEUERKLASSEN, steuerklasseVon, azkMonat, azkKette,
+  zuschlaegeErlaubt, STEUERKLASSEN, steuerklasseVon, azkMonat, azkKette,
 } from "../lib/vertrag.js";
 import { lohnRepository } from "../modules/lohn/repository.js";
 import { durchfuehrungRepository } from "../modules/durchfuehrung/repository.js";
@@ -376,9 +376,11 @@ describe("E · Vertragsart & Lohnsteuerklasse (Bloc 12, n°64)", () => {
     expect(zuschlaegeErlaubt({ vertrag: "vollzeit_168" })).toBe(true);
     expect(zuschlaegeErlaubt(null)).toBe(true);
   });
-  it("E5 · l'Überzeit se règle : AZK par défaut, Zuschlag au choix", () => {
-    expect(ueberzeitRegel({})).toBe("azk");
-    expect(ueberzeitRegel({ ueberzeit: "zuschlag" })).toBe("zuschlag");
+  // n°282 : le réglage a été supprimé par Wilfrid (Wortlaut 154). Ce scénario
+  // vérifie désormais l'unique règle : l'excédent va au compte, toujours.
+  it("E5 · l'Überzeit ne se règle plus : l'excédent va au compte, toujours", () => {
+    expect(azkMonat({ soll: 80, ist: 95, vormonat: 0 }).aufbau).toBe(15);
+    expect(azkMonat({ soll: 80, ist: 95, vormonat: 0 }).neu).toBe(15);
   });
   it("E6 · Lohnsteuerklasse : 1 à 6, rien d'autre", () => {
     expect(STEUERKLASSEN).toEqual([1, 2, 3, 4, 5, 6]);

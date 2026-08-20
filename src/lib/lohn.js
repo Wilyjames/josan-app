@@ -85,8 +85,9 @@ export const ZUSCHLAG_TYP={nacht:"Zeitfenster (Nacht)",tag:"Wochentag(e)",feiert
 //  s'arrondit UNE fois, au centime. MOTIF : c'est le niveau auquel l'argent
 //  est déclaré (une ligne DATEV par Lohnart), imprimé (le Stundenzettel remis
 //  au Mitarbeiter) et versé ; et c'est déjà la convention des deux autorités
-//  écrites avant (`kategorienLohn` par catégorie, `ueberzeitZuschlagFuer` par
-//  mois). Un total n'est JAMAIS que la somme de ses lignes déjà arrondies —
+//  écrite avant (`kategorienLohn` par catégorie ; l'autorité mensuelle citée
+//  ici, `ueberzeitZuschlagFuer`, a depuis été retirée par le n°282, sans que
+//  la doctrine change). Un total n'est JAMAIS que la somme de ses lignes déjà arrondies —
 //  sinon le brut versé ne peut pas s'expliquer par les lignes déclarées.
 //
 //  Corollaire, écrit ici pour que personne ne « corrige » l'inverse un jour :
@@ -334,36 +335,27 @@ export function kategorienLohn(sd,ma,kategorien=[]){
   return{stunden,betrag,satz,je};}
 
 // ============================================================
-//  TEST 48 · DEFAUT n°229 — LE RÉGIME « ÜZ AUSBEZAHLT » PRIVAIT LE COMPTE
-//  SANS JAMAIS PAYER LA MAJORATION.
+//  DÉFAUT n°282 — LE n°229 EST RÉTRACTÉ : `ueberzeitZuschlagFuer` A ÉTÉ
+//  RETIRÉE, PAS CORRIGÉE.
 //
-//  Mesuré en production le 17.08 (T14-MA-B, 2026-08, Std 18, Teilzeit 80 h
-//  → volume 10, régime « ÜZ ausbezahlt (+%) ») : le Nachweis affiche la
-//  ligne « ÜZ – 25 % · 5 h · 22,50 € » et Gesamt 482,35 € ; l'AZK est bien
-//  plafonné au Soll (l'excédent ne va PAS au compte — Wortlaut 46 tenu de ce
-//  côté) ; mais le Lohn-Monat — l'écran d'où partent CSV, DATEV, PDF et
-//  Excel — affiche 459,84 €. Les 22,50 € promis par le régime n'atteignaient
-//  jamais le Steuerberater : le Mitarbeiter perdait le compte ET la
-//  majoration. Même famille que le n°224 (« payé par cet écran, jamais sorti
-//  par la porte ») : une valeur que personne ne lit.
+//  DÉCISION DE WILFRID, 19.08.2026 (Wortlaut 154), verbatim :
+//  « les heures supplementaire vont au compteur » · « et sont considerer le
+//  moi d apres ». Il n'y a plus qu'UN régime, l'AZK. Une heure au-delà du
+//  contrat part TOUJOURS au compte, ne se paie JAMAIS en plus le mois où
+//  elle est faite, et compte le mois suivant par le report du compteur.
 //
-//  Wortlaut 46 : « Zuschlag » — les heures au-delà du contrat sont PAYÉES
-//  avec la majoration ÜZ (25 %, taux réglable) et ne vont PAS au compte —
-//  jamais les deux à la fois.
+//  Le n°229 (17.08) avait porté la majoration ÜZ jusqu'aux portes d'export
+//  parce que le régime « Zuschlag » du Wortlaut 46 promettait cet argent.
+//  Ce régime a été supprimé par son auteur : le correctif n'est donc pas à
+//  compléter, il est à DÉFAIRE — comme les bancs n°223/n°225/n°227 l'ont
+//  été quand le n°272 a retourné la règle du férié. La règle de l'excédent
+//  vit désormais dans UN seul endroit, `vertrag.js#azkMonat`, qui verse
+//  l'Aufbau sans condition ni exception.
 //
-//  LA règle vit ICI, une fois : le Nachweis ET les deux portes de paie
-//  (module berechneLohnMonat, écran legacy) la lisent. `grundStunden` =
-//  toutes les heures PAYÉES du mois (Einsätze + catégories payées), le même
-//  total que le panneau Lohnkosten. `erlaubt` = zuschlaegeErlaubt (un
-//  contrat « ohne Zuschläge » documente les heures mais ne majore jamais,
-//  Cahier §6) — la ligne existe alors à 0 €, comme au Nachweis.
+//  Mesuré en production le 20.08, sur T4-MA-STORNO (Soll ramené à 2 h,
+//  4 h faites), AVANT la rétractation :
+//    régime azk      → AZK Aufbau +2 · NEU 2 · Gesamt 88,00 € · ÜZ « — »
+//    régime zuschlag → ÜZ 2 h · 7,50 € · Gesamt 95,50 € · Ist plafonné à 2
+//                      · « Noch keine AZK-Bewegung » (les 2 h ont disparu)
+//  La seconde ligne est exactement ce que la décision interdit.
 // ============================================================
-/** L'ÜZ payé d'un mois : `{ stunden, prozent, summe }` ou `null` quand le
- *  régime n'est pas « zuschlag », sans contrat, ou sans dépassement. */
-export function ueberzeitZuschlagFuer({vertrag,regel,erlaubt=true,grundStunden,satz,prozent}){
-  const R2=(x)=>Math.round(x*100)/100;
-  if(!vertrag||regel!=="zuschlag")return null;
-  const stunden=Math.max(0,R2((+grundStunden||0)-(+vertrag.stunden||0)));
-  if(!(stunden>0))return null;
-  const summe=erlaubt?R2(stunden*(+satz||0)*(+prozent||0)/100):0;
-  return{stunden,prozent:+prozent||0,summe};}
