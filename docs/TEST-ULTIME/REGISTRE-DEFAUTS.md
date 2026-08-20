@@ -177,6 +177,16 @@ defaut. Detail, cause, balayage et re-mesure : `docs/TEST-ULTIME/SZENARIEN.md`
 | n251 | der vorausgefuellte zeitraum begann einen tag zu frueh (clos — `isoDay` manquait a 12 sites du jour d Einsatz) |
 | n252 | welcher tag ist heute wurde UTC gefragt (RETEST P3, clos — famille (ii) ; ~30 sites, une seule autorite `heuteIso`/`heuteMonat`) |
 
+> ⚠ **TROU MESURE LE 20.08 : cette liste s arrete a n252.** Aucune ligne
+> n253..n284 n y figure, alors que ces defauts existent et sont racontes
+> ailleurs. L autorite pour n253 et au-dela est donc `SZENARIEN.md`,
+> `RETEST-QUEUE.md` et les bancs `src/**/n<NNN>-*.test.js` — pas ce fichier.
+> Constat ecrit plutot que taise ; le rattrapage n a PAS ete tente dans ce
+> tick (ce n etait pas son unite, et un backfill de trente lignes sans
+> relire chaque recit fabriquerait des resumes, ce que la campagne interdit).
+
+| n285 | der pool den niemand begrenzte (RETEST P3 l.106, clos — famille (ii) : 16 CPU pour 7,21 Go, le plafond memoire n etait lu par personne ; `test.maxWorkers: 4`, banc deux etages 7/7, aucun code de production touche) |
+
 ## Retractes (I14 — erreurs de MESURE, pas de l app)
 
 | affirmation retiree | verite |

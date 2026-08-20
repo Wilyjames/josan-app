@@ -742,3 +742,56 @@ jamais chronométrer l'accusé. **Une cause nommée n'est pas une cause mesurée
 — et une correction déduite d'une cause non mesurée est un vert qui ne prouve
 rien. Le seul geste qui a fait avancer cette ligne, c'est un chronomètre posé
 sur la dépense elle-même, à vide **et** sous charge.
+
+---
+
+## 8ᵉ MESURE — 20.08 · LA DIVERGENCE A UNE CAUSE, ET ELLE EST CORRIGÉE (`n°285`)
+
+La contre-mesure annoncée ci-dessus comme « jamais essayée » **a été essayée**.
+Trois courses de la suite complète, même machine, même session, sonde mémoire
+toutes les 8 s.
+
+| pool | `Duration` | `import` cumulé | mémoire libre (plancher) | lecture d'arbre (max / médiane) |
+|---|---|---|---|---|
+| **défaut** (`CPU−1` = 15) | 106,20 s | **1 069,43 s** | **0,033 Go** | **20 956,3 ms** / 869,6 ms |
+| `--maxWorkers=4` | **72,06 s** | 146,92 s | 0,224 Go | 331,3 ms / 168,7 ms |
+| `--maxWorkers=2` | 99,94 s | **94,24 s** | **0,325 Go** | 245,7 ms / 60,9 ms |
+
+**CE QUI EST DÉMONTRÉ, PAS DÉDUIT.** La lecture d'arbre est une **E/S pure** :
+289 fichiers, 7 391 594 octets, exactement le même travail à chaque passe, quel
+que soit le pool. Elle coûte **46 ms machine au repos**. Sous pool libre elle
+atteint **20 956 ms** — **455×**, sans qu'un octet de travail change. Ce n'est
+pas une dépense qui augmente, c'est un accès qui est refusé. Et l'`import`
+cumulé s'effondre de **1 069 s à 147 s** sans qu'un seul `import` disparaisse :
+**l'`import` cumulé mesurait la famine, pas le graphe**.
+
+**LA VALEUR QUE PERSONNE NE LISAIT — famille (ii).** 16 CPU logiques pour
+**7,21 Go** de RAM. vitest dimensionne son pool sur les CPU **seuls** ; le
+plafond mémoire est un fait disponible (`os.totalmem()`) qu'aucun réglage ne
+consultait. Plus de CPU que de gigaoctets : le défaut était structurel.
+
+**LA PHRASE QUI A COÛTÉ DEUX JOURS.** `vite.config.js` portait, au présent de
+l'indicatif : « brider les workers rendrait chaque verdict plus lent alors que
+le probleme n etait pas la charge mais l echeance ». Mesuré : brider à 4 rend le
+verdict **34,14 s PLUS VITE**. C'est cette phrase — une hypothèse habillée en
+fait, dans un commentaire — que les 6ᵉ et 7ᵉ mesures citaient pour écarter la
+seule contre-mesure qui marchait. Elle est conservée dans le fichier, mais
+**citée et marquée réfutée**, et un banc (`n285` ③) interdit qu'elle y
+reparaisse comme règle.
+
+**ÉTAT** : la divergence garde son statut `FLAKY` **documenté** — jamais
+`FLAKY_INVESTIGATION_REQUIRED` — et elle a désormais **une cause mesurée et un
+correctif posé**. Ce qui reste ouvert n'est plus la cause mais la **preuve par
+reproduction** : la course rouge du 19.08 (`import` 2 465,92 s) ne s'est pas
+représentée et, l'`import` étant maintenant borné à ~145 s, elle est
+probablement devenue inatteignable. **C'est une inférence** — une ligne `P3`
+neuve la surveille : trois courses sous `import` 200 s sans expiration pour
+clore, une seule expiration pour rouvrir.
+
+### ⑧ leçon de méthode, suite
+
+La 7ᵉ mesure disait « une cause nommée n'est pas une cause mesurée ». La 8ᵉ en
+ajoute une : **un commentaire de code qui écarte une piste est un verdict sans
+preuve**. Celui-ci a survécu à quatre mesures parce qu'il était écrit au
+présent, dans le fichier même que la campagne relisait à chaque tour. Une
+hypothèse doit se lire comme une hypothèse, ou elle finit par gouverner.

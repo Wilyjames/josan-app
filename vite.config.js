@@ -38,12 +38,53 @@ export default defineConfig({
   //  au lieu de 5 s — on paie 15 s pour ne plus jamais confondre « lent »
   //  et « faux ». Le pire cas mesure a ce jour est 12.8 s (n163).
   //
-  //  Commande de reference du verdict de deploiement : `npx vitest run`
-  //  (sans throttling : brider les workers rendrait chaque verdict plus
-  //  lent alors que le probleme n etait pas la charge mais l echeance).
+  //  Commande de reference du verdict de deploiement : `npx vitest run`.
+  //
+  // ----------------------------------------------------------------
+  //  DEFAUT n°285 — le n°271 avait raison sur le mecanisme, tort sur le
+  //  levier. Et la phrase qui tenait ici a empeche la contre-mesure
+  //  pendant deux jours.
+  //
+  //  Ce bloc portait, jusqu au 20.08 : « sans throttling : brider les
+  //  workers rendrait chaque verdict plus lent alors que le probleme n
+  //  etait pas la charge mais l echeance ». C etait une HYPOTHESE ecrite
+  //  au present de l indicatif. Elle est REFUTEE par la mesure.
+  //
+  //  Ce qui a suivi le n°271 : relever l echeance de 5 s a 20 s n a PAS
+  //  empeche les rouges (19.08 — deux morts a 32 929 ms et 28 359 ms,
+  //  sous une echeance de 20 000 ms). Mettre l arbre des sources en cache
+  //  n aurait rien rapporte : mesure du 20.08, ~4 s recuperables sur un
+  //  test mort a 32,9 s — et les deux victimes portaient DEJA ce cache.
+  //
+  //  Le vrai levier, mesure le 20.08, trois courses de la suite complete
+  //  sur la meme machine, sonde memoire a chaque passe :
+  //
+  //    pool          Duration   import cumule   memoire libre   lecture
+  //                                              (plancher)     d arbre
+  //    ------------  ---------  --------------  -------------  ---------
+  //    defaut (15)   106,20 s      1069,43 s       0,033 Go     20 956 ms
+  //    maxWorkers 4   72,06 s       146,92 s       0,224 Go        331 ms
+  //    maxWorkers 2   99,94 s        94,24 s       0,325 Go        246 ms
+  //
+  //  Brider ne coute pas : a 4 workers le verdict est rendu 34 s PLUS
+  //  VITE qu en pool libre. Et la lecture d arbre — une operation d E/S
+  //  pure, 46 ms machine au repos — passait a 20 956 ms sous le pool
+  //  libre, soit 455x, sans qu un octet de travail change. Ce n etait pas
+  //  une depense, c etait une famine.
+  //
+  //  LA VALEUR QUE PERSONNE NE LISAIT (famille ii) : cette machine porte
+  //  16 CPU logiques pour 7,2 Go de RAM. vitest dimensionne son pool sur
+  //  les CPU seuls et lance jusqu a CPU-1 processus ; le plafond memoire
+  //  est un fait disponible, et aucun reglage ne le consultait.
+  //
+  //  4 est retenu parce que c est le plus grand pool MESURE sain ici.
+  //  Le relever sans nouvelle mesure rejouerait exactement la faute que
+  //  ce defaut sanctionne : ecrire une hypothese de charge comme un fait.
+  //  Garde : src/__tests__/n285-der-pool-den-niemand-begrenzte.test.js
   // ----------------------------------------------------------------
   test: {
     testTimeout: 20000,
     hookTimeout: 20000,
+    maxWorkers: 4,
   },
 })

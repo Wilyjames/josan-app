@@ -1413,3 +1413,45 @@ rejouée** — arête inscrite ici pour que le worker de la phase M la trouve.
 **CE QUE LE TICK N'INVALIDE PAS** : aucune ligne de code touchée, aucune preuve
 rendue `STALE`. Les trois clés écrites sont rendues dans le tick, deux d'entre
 elles vérifiées octet pour octet au serveur.
+
+---
+
+## NŒUD D'INSTRUMENT — `vite.config.js#test` (20.08, `n°285`)
+
+Ce nœud n'est **pas** dans le graphe du produit : rien de ce qu'il touche
+n'atteint un écran. Il est inscrit ici parce qu'il commande **la fiabilité de
+toute preuve de banc**, donc la valeur de tout ce que le graphe raconte.
+
+```
+MACHINE  os.cpus() = 16 · os.totalmem() = 7,21 Go
+   │  (plus de CPU que de Go — fait disponible, lu par PERSONNE avant le n°285)
+   ▼
+vite.config.js#test.maxWorkers = 4          ← n°285 (avant : absent)
+   │
+   ├── coureur vitest — taille du pool de processus
+   │        │  mesuré : pool libre = 15 procs → mémoire libre plancher 0,033 Go
+   │        │           pool borné = 4  procs → plancher 0,224 Go
+   │        ▼
+   │   PRESSION MÉMOIRE  ──→  latence de TOUTE E/S des workers
+   │        │                 (lecture d'arbre : 46 ms au repos → 20 956 ms affamé)
+   │        ▼
+   │   EXPIRATIONS DE DÉLAI  ──→  rouges dont la victime est tirée au sort
+   │        │                     (n163, n170, planung, cloche ⑦, stammdaten…)
+   │        ▼
+   │   VERDICT DE DÉPLOIEMENT  ──→  toute preuve de banc de la campagne
+   │
+   └── vite.config.js#test.testTimeout/hookTimeout = 20000   ← n°271
+            (nécessaire, INSUFFISANT : deux morts à 32,9 s et 28,4 s SOUS 20 s)
+```
+
+**ARÊTE NÉGATIVE, ÉTABLIE PAR LA MESURE** : `vite.config.js#test` **n'a aucune
+arête vers le build**. `npm run build` après le `n°285` produit
+`index-B2n9kXbV.js`, **identique** au chunk déployé. C'est cette arête absente
+qui autorise à corriger sans déployer pendant le gel `Q4` — et elle est
+**mesurée**, pas supposée.
+
+**ARÊTE VERS LES PREUVES** : ce nœud ne rend **aucune** preuve `STALE`. Il ne
+change pas ce que les bancs affirment, seulement s'ils ont le temps de
+l'affirmer. Une correction d'instrument ne réécrit pas un verdict — mais un
+instrument qui ment invalide tout ce qu'il a mesuré, ce que la ligne `P3` neuve
+surveille désormais.

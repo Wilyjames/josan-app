@@ -71,7 +71,7 @@ nommés sont corrigés/re-mesurés, les réserves sont écrites avec leur motif.
 | 47 | **CLOS** (PASS-JOUÉ) | n227 ✔, n228 ✔ | rétroactivité du volume sur les mois NON clos = design assumé (l'écran l'annonce) — le verrou des mois clos se juge au TEST 53 |
 | 48 | **CLOS le 20.08** ⟵ *ligne refermée après le RETEST `P1` l.129 : la clause des CUMULS est REJOUÉE À L'ÉCRAN sur `index-B2n9kXbV.js`, zéro défaut.* Sujet `P-TEST48-ZUSCHLAG` (So 23.08.26, 18:00–02:00, net 7:30, `100 SI`, Std 18,00 €/h posé puis effacé) — SOLL déduit des réglages lus à `input.value` (NZ 25 % 23:00–06:00 · SZ 50 % dimanche seul) : **NZ 2,81 h / 12,66 € · SZ 5,63 h / 50,63 €**, ligne dépliée **198,29 €**, Zuschläge du mois **63,29 €**. **Accord au centime sur SIX surfaces** : Stundenzettel `Lohnkosten-Gesamt` **621,29 €** = Lohn-Monat module = écran legacy `Brutto`/`Auszahlung` = `Mitarbeiter-Verlauf` = CSV `621.29` = **somme des Lohnarten DATEV** `270.00 + 288.00 + 12.66 + 50.63` — et **aucune Lohnart `8102 Überzeit (ÜZ)`**, conséquence vérifiée de la rétractation. Différentiel A→B→A′ fermé, sol rendu à **88,00 €** après rechargement. Historique de la réouverture : *ordre de la ligne `P0` de la file, exécuté avec le `n°282`.* Les deux clauses (majorations nuit/dimanche/férié/**cumuls** · une règle modifiée ne réécrit pas les mois clos) restent jouées et prouvées, **mais l'un des quatre défauts de leur clôture est RÉTRACTÉ** : le `n°229` portait la majoration ÜZ jusqu'aux portes d'export, et Wilfrid a supprimé le régime qui la promettait (Wortlaut 154). La clause des **cumuls** lit `lohnkosten.zuschlaege` et `A.zuschlaege` — les objets mêmes dont le `n°282` a retiré la clé `uez` : la preuve écran de 17.08 était **STALE**, pas fausse — **elle est remplacée par celle du 20.08 ci-dessus**. Le **cumul TRIPLE** (nuit + dimanche + **férié**) est joué lui aussi, par ajout puis retrait réversible de `2026-08-23` à la liste 🎌 : `FZ – 125 % · 5,63 h · **126,56 €**`, Zuschläge **189,85 €**, ligne **324,85 €**, Brutto **747,85 €**, DATEV `8102;Feiertagszuschlag;5.63;126.56` — somme **747.85**. Réglages rendus et relus après rechargement. **Trouvé en chemin, hors clause** : le **numéro** de Lohnart DATEV est positionnel (`Sonntagszuschlag` passe de `8101` à `8100` quand la règle Nacht est désactivée) → **`Q3` ouverte, sujet GELÉ**, ligne `P1` à la file — l'euro est juste, c'est l'identité de la ligne qui ne l'est pas | n229 ⟲ *rétracté (`n282`)*, n230 ✔, n231 ✔, **n232 ✔** | clause F : la photo tient à l'écran ET à la porte d'export (n231) ; le mot qui la nomme dit enfin « clôture » et non « diplôme » dans les 5 langues (n232) — sans qu'un euro bouge |
 | 49 | **CLOS** (PASS-JOUÉ) — Ausfallschicht **payée** et **non payée** dans la paie du mois, jouées sur la même Schicht par différentiel A→B→C→A' | n233 ✔ | la décision « Zuschläge einrechnen » n'atteignait qu'une porte sur trois : le Stundenzettel remis au Mitarbeiter disait 558,00 € quand le DATEV en versait 621,29 € |
-| 50 | **JOUÉ** (PASS-JOUÉ sur 5 clauses : deux Nachweise · deux exports · deux comptes d'heures · le congé ne compte qu'une fois DANS le Nachweis · rien ne se mélange) — **fermeture suspendue au n°235** | n235 ⏳ | le congé compte bien une fois dans le Nachweis, mais l'Urlaub-Verwaltung consomme 5 jours quand le Nachweis n'en reconnaît que 2 — 3 jours déclassés en `Krank` restent débités du solde |
+| 50 | **CLOS** (PASS-JOUÉ) ⟵ *ligne réparée le 20.08 depuis le corps l. 13388 — « VERDICT TEST 50 — PASS-JOUÉ, FERMÉ. Les clauses A–E l'étaient depuis `607d5eb` ; la clause “un jour de congé ne compte jamais deux fois” l'est depuis cette re-mesure. Le curseur passe au TEST 51. » La ligne d'index disait encore « fermeture suspendue au n°235 » et `n235 ⏳` : elle **retardait le curseur de dix TESTs**. `REGISTRE-DEFAUTS.md` l.161 porte d'ailleurs « n235 — der nicht genommene urlaub (TEST 50, **clos**) ».* | n235 ✔ | le congé comptait bien une fois dans le Nachweis, mais l'Urlaub-Verwaltung consommait 5 jours quand le Nachweis n'en reconnaissait que 2 — 3 jours déclassés en `Krank` restaient débités du solde ; **corrigé et re-mesuré** |
 | 51 | **CLOS** (PASS-JOUÉ) | n236 ✔ | la libération du point contesté ne libérait rien : la clôture ne l'entendait pas |
 | 52 | **CLOS** (PASS-JOUÉ) | n237 ✔ | un Abzug refusé n'arrivait jamais jusqu'à l'homme dont on parlait de couper le salaire |
 | 53 | **CLOS** (PASS-JOUÉ sur les 5 clauses) — les trois défauts nommés par la clause du verrou et par ses RETESTs sont corrigés, déployés et re-mesurés | n238 ✔, n239 ✔, n240 ✔, n241 ✔ | le verrou tient aux cinq portes ; la photo du mois retient enfin le versé ; et deux portes d'export ne partagent plus un nom |
@@ -21137,3 +21137,119 @@ superviseur aurait tué le worker entre l'écriture et la restitution.
 clause (20) du Wortlaut — « y compris quand la modification vient d'un AUTRE
 utilisateur — sans rechargement » — est prouvée à l'écran sur le plan, le chat
 et la paie. Ligne `P1` l.132 CLOSED.**
+
+---
+
+## RETEST `P3` l.106 — LE POOL QUE PERSONNE NE BORNAIT · DÉFAUT `n°285` — `CLOSED` — 20.08.2026
+
+⚠ **CE VERDICT N'EST PAS UN `PASS-JOUÉ`.** Terrain de banc, aucun écran, comme
+le `n°271` qu'il corrige. Rien de ce qui suit ne vaut preuve métier.
+
+### ① CE QUE LA LIGNE DEMANDAIT, ET DEPUIS QUAND
+
+Ouverte le 19.08 par le `n°271` lui-même. Trois mesures successives ont décrit
+le symptôme sans le guérir : ① le mécanisme (des bancs tués **par l'échéance**,
+pas par une assertion) ; ② l'échéance relevée de 5 s à 20 s **n'a pas empêché**
+les rouges du 19.08 (`32 929 ms` et `28 359 ms`, sous 20 000 ms) ; ③ la mise en
+cache de l'arbre des sources — la correction que la ligne prescrivait — a été
+**réfutée par la mesure** le 20.08 : ~4 s récupérables sur un test mort à 32,9 s,
+et **les deux victimes portaient déjà ce cache**.
+
+La 3ᵉ mesure laissait une seule contre-mesure jamais essayée : **borner le
+pool**. C'est l'unité de ce tick.
+
+### ② LE PROTOCOLE — TROIS COURSES, UN SEUL CHRONOMÈTRE
+
+Trois courses de la suite complète, **même machine, même session, à la suite**.
+Une sonde indépendante relève toutes les 8 s : la **mémoire libre du système**
+(`os.freemem()`) et la durée d'une **lecture INTÉGRALE de l'arbre des sources** —
+289 fichiers `.js/.jsx` hors bancs, 7 391 594 octets, le geste exact des six
+scanners victimes, isolé et chronométré **pendant** que la suite tourne.
+
+### ③ LE TABLEAU
+
+| pool | `Duration` | `import` cumulé | mémoire libre (plancher) | lecture d'arbre max / médiane |
+|---|---|---|---|---|
+| **défaut** (`CPU−1` = 15) | 106,20 s | **1 069,43 s** | **0,033 Go** | **20 956,3 ms** / 869,6 ms |
+| `--maxWorkers=4` | **72,06 s** | 146,92 s | 0,224 Go | 331,3 ms / 168,7 ms |
+| `--maxWorkers=2` | 99,94 s | **94,24 s** | **0,325 Go** | 245,7 ms / 60,9 ms |
+
+### ④ CE QUI EST DÉMONTRÉ — ET POURQUOI CE N'EST PAS UNE CORRÉLATION
+
+La lecture d'arbre est une **E/S pure**. Le travail est rigoureusement identique
+à chaque passe : mêmes 289 fichiers, mêmes 7 391 594 octets, quel que soit le
+pool. Elle coûte **46 ms machine au repos**. Sous pool libre elle atteint
+**20 956 ms** — **455×** — **sans qu'un octet de travail change**. Ce n'est donc
+pas une dépense qui augmente : c'est un **accès refusé**. Et l'`import` cumulé
+tombe de **1 069 s à 147 s** sans qu'un seul `import` disparaisse du graphe :
+**l'`import` cumulé mesurait la famine, pas le travail d'import.**
+
+### ⑤ LA VALEUR QUE PERSONNE NE LISAIT — FAMILLE (ii)
+
+La machine porte **16 CPU logiques pour 7,21 Go de RAM**. vitest dimensionne son
+pool sur **les CPU seuls** et lance jusqu'à `CPU−1` processus ; le plafond
+mémoire est un fait **disponible** (`os.totalmem()`) qu'aucun réglage ne
+consultait. Plus de CPU que de gigaoctets : le défaut était **structurel**, pas
+conjoncturel — ce qui explique enfin pourquoi la victime changeait à chaque
+course sans qu'aucun fichier soit en cause.
+
+### ⑥ LA PHRASE QUI A COÛTÉ DEUX JOURS
+
+`vite.config.js` portait, au présent de l'indicatif : « **brider les workers
+rendrait chaque verdict plus lent alors que le probleme n etait pas la charge
+mais l echeance** ». Mesuré : brider à 4 rend le verdict **34,14 s PLUS VITE**.
+
+Cette phrase n'a pas seulement été fausse — elle a été **agissante**. Les 6ᵉ et
+7ᵉ mesures la citent nommément comme motif d'écartement de la seule
+contre-mesure qui marchait. Une hypothèse habillée en fait, dans un commentaire,
+au cœur du fichier que la campagne relisait à chaque tour.
+
+**DÉCISION** : elle n'est **pas effacée** — l'effacer effacerait la leçon — mais
+elle ne subsiste que **citée et marquée réfutée**. **MOTIF** : un futur lecteur
+doit pouvoir rencontrer le raisonnement ET sa réfutation dans le même geste ; le
+banc `n285` ③ interdit qu'elle reparaisse comme règle.
+
+### ⑦ LE CORRECTIF, ET SA PREUVE DIFFÉRENTIELLE
+
+`vite.config.js` → `test.maxWorkers: 4` — le plus grand pool **mesuré sain**, et
+le plus rapide des trois. **Preuve que la config est réellement lue** :
+`npx vitest run` **sans aucun drapeau**, après correctif → `Duration` **71,16 s**,
+`import` **144,43 s** — les chiffres du `--maxWorkers=4`, pas ceux du pool libre.
+
+Banc **`src/__tests__/n285-der-pool-den-niemand-begrenzte.test.js`**, deux
+étages, **7/7 vert**. **UNIT** : la borne existe ① ; elle ne dépasse pas le pool
+mesuré sain ② ; la phrase réfutée ne peut subsister que marquée réfutée ③ ; les
+échéances du `n°271` tiennent toujours ④. **KETTE** : `os.cpus()`/`os.totalmem()`
+→ la borne est **obligatoire tant que la machine a plus de CPU que de Go** ⑤ —
+règle **dérivée**, pas décrétée, elle se relâche d'elle-même sur une machine plus
+grasse ; `VITEST_POOL_ID` → **le coureur applique la borne**, lu depuis
+l'intérieur d'un worker en cours d'exécution ⑥ ; et les deux victimes engagent
+toujours la dépense, sinon le garde n'aurait plus d'objet ⑦.
+
+**ROUGE-AVANT prouvé sans toucher au fichier** : `git show HEAD:vite.config.js`
+→ `maxWorkers` = **`null`**, réfutation **absente** → ①②③⑤⑥ rouges.
+
+### ⑧ AUCUN DÉPLOIEMENT, ET POURQUOI C'EST SANS RISQUE
+
+La clé `test` est lue par vitest, **pas par le build**. `npm run build` **vert**,
+chunk produit **`index-B2n9kXbV.js`** — **identique** à celui qui est déployé.
+Donc aucun déploiement, ce qui respecte le gel : la suite reste rouge sur le
+`n°284` (`szenario.28 › 1.4`), gelé par `Q4`. Aucune preuve `PASS-REGISTRY` ne
+devient **STALE** : aucun module de production n'a été touché.
+
+Suite complète après correctif : **1 failed | 8 308 passed (8 309)**, 541
+fichiers — le seul rouge est le `n°284`, attendu et documenté. **Zéro expiration
+de délai** sur les quatre courses complètes du tick.
+
+### ⑨ CE QUE JE NE PRÉTENDS PAS AVOIR PROUVÉ
+
+La charge de la course rouge du 19.08 (`import` **2 465,92 s**) **ne s'est pas
+représentée**, et ne peut probablement plus l'être : l'`import` cumulé mesurait
+en grande partie la famine, et il est désormais borné à ~145 s. **C'est une
+inférence, pas une contre-mesure.** Une ligne `P3` neuve la surveille — trois
+courses sous `import` 200 s sans expiration pour clore, une seule expiration pour
+rouvrir avec les durées lues **avant tout autre geste**.
+
+**VERDICT : ligne `P3` l.106 `CLOSED`, défaut `n°285` nommé, corrigé et
+re-mesuré. La divergence du `n°271` a enfin une cause mesurée — la pression
+mémoire — et un levier qui la supprime à la source.**
