@@ -804,7 +804,38 @@ hypothèse doit se lire comme une hypothèse, ou elle finit par gouverner.
   (`timed out` = 0 occurrence au journal), plancher mémoire **0,254 Go** sur
   7,21 Go, palier **0,718 Go** après libération du pool.
 
+- **course 3/3** — 20.08, tick suivant : `import` **191,36 s**, zéro expiration
+  (`timed out` = 0 occurrence), plancher mémoire **0,075 Go**, palier **0,454 Go**
+  après libération du pool. **Ligne `P3` l.134 `CLOSED`.**
+
 ⚠ **`+21,2 % d'`import` à volume identique** (542 fichiers / 8 323 tests aux
 deux courses) : la marge au budget de 200 s est de **20 %**, pas plus. Si la
 3ᵉ course approche le seuil **sans expiration**, c'est le seuil qui se rouvre —
 pas la borne qui s'accuse.
+
+**CE QUI S'EST PASSÉ À LA 3ᵉ COURSE — exactement le cas prévu ci-dessus.**
+`import` **191,36 s**, soit **95,7 %** du seuil, **sans une seule expiration**.
+Le seuil s'est donc **rouvert, puis retiré** — pas franchi en silence :
+
+- à volume **rigoureusement identique** aux trois courses, l'`import` monte
+  **131,85 → 159,74 → 191,36 s** (**+45,1 %**), et `transform` (+82,8 %) comme
+  `tests` (+35,8 %) montent avec lui : **c'est la machine qui dérive** ;
+- une 4ᵉ course au même rythme tomberait vers **229 s**, donc « rouge »,
+  **sans une seule expiration** — le critère aurait accusé la borne pour du
+  bruit ;
+- **verdict conservé = le compte de `timed out`** (0 · 0 · 0 sur trois courses) ;
+  **contexte obligatoire = le plancher de mémoire libre** (`< 0,05 Go` ⇒ course
+  en famine, non interprétable) ; l'`import` se relève sans porter de verdict.
+  Détail au ledger `PERFORMANCE-BUDGETS`, récit au `SZENARIEN`.
+
+⚠ **La 3ᵉ course est la preuve la plus forte des trois**, pas la plus faible :
+plancher **0,075 Go** — **3,4×** plus bas que la course 2, à **2,3×** seulement
+de la famine du `n°285` — et **zéro expiration**. La borne a tenu dans l'état
+machine le plus étroit du lot.
+
+⚠ **NON EXPLIQUÉ, ET NON DÉGUISÉ EN DÉFAUT** : le palier de mémoire libre
+d'après-course tombe de **0,718 à 0,454 Go** d'un tick à l'autre (≈ 35 min,
+dépôt inchangé). Le recensement des processus a été **refusé par la couche de
+permissions** de la session. Aucun `n<NNN>` n'est ouvert là-dessus — une cause
+supposée sans chronomètre est ce que le `n°271` a puni. C'est la règle de
+lecture ci-dessus qui l'attrapera si elle devient nuisible.

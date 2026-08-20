@@ -21517,3 +21517,172 @@ charge comme un fait.
 **VERDICT : course `2/3` verte — `import` 159,74 s (< 200 s), zéro expiration,
 plancher mémoire 0,254 Go. Ligne `P3` l.134 laissée `OPEN`, et le seuil de
 200 s signalé comme plus étroit qu'il n'en avait l'air.**
+
+---
+
+## RETEST `P3` l.134 — SURVEILLANCE DE LA BORNE `maxWorkers: 4` · COURSE **3/3** — LIGNE FERMÉE SUR LES EXPIRATIONS, SEUIL DE 200 s RETIRÉ — 20.08.2026
+
+Ligne ouverte par le `n°285`. Condition de clôture écrite d'avance : **trois
+courses consécutives sous `import` 200 s et sans aucune expiration**. Courses
+1/3 et 2/3 relevées aux deux ticks précédents. Voici la troisième — et elle
+n'est pas la formalité que les deux premières laissaient attendre.
+
+### ① LA MESURE — `npx vitest run` SANS DRAPEAU
+
+Journal : `docs/AUTOPILOT/local/vitest-p3l134-course3.log`. Code de sortie **1**
+(rapporté par le lanceur ; l'ajout `EXIT=` au journal a été **refusé par la
+couche de permissions** de cette session — le fait est écrit, pas contourné).
+
+- `Start at` **05:51:50** · `Duration` **86,52 s**
+- `transform` **29,69 s** · **`import` 191,36 s** · `tests` **33,11 s** ·
+  `environment` 72 ms · `setup` 0 ms
+- **542 fichiers / 8 323 tests** — `Test Files 1 failed | 541 passed (542)`,
+  `Tests 1 failed | 8 322 passed (8 323)`
+
+**`import` 191,36 s : sous le budget de 200 s — mais à 95,7 % de lui.**
+
+### ② ZÉRO EXPIRATION, COMPTÉ ET NON SUPPOSÉ
+
+La chaîne `timed out` a **0 occurrence** dans le journal. L'unique `×` est
+`szenario.28 › 1.4 · le registre du Wortlaut est complet et sans double`, qui
+échoue en **7 ms** sur une assertion (`expected 138 to be 139`) : c'est le
+`n°284`, **gelé par `Q4`**, un rouge de **contenu** et non de délai. Le journal
+ne porte ni `Unhandled`, ni `heap`, ni `out of memory`, ni aucun `stderr`.
+La distinction est celle apprise au `n°271` : lire la durée de chaque rouge
+avant de le qualifier.
+
+### ③ LA MÉMOIRE — ET C'EST ELLE QUI PARLE
+
+Sonde `docs/AUTOPILOT/local/sonde-memoire-course3.mjs` (même intervalle de
+**2 200 ms** que la course 2, **60 relevés** au lieu de 34 pour couvrir une
+course qui dérive ; journal `sonde-memoire-course3.log`). Machine **7,21 Go**.
+La marche franche du relevé **44** — `0,291 → 0,638` — date la fin de course
+sans l'horloge du banc, exactement comme au tick précédent.
+
+- **pendant** la course (relevés 1..43) : plancher **0,075 Go**, moyenne
+  **0,282 Go** ;
+- **après** libération du pool (relevés 44..60) : moyenne **0,505 Go**, palier
+  stable **0,454 Go** sur les six derniers relevés.
+
+**Comparé à la course 2, tout a baissé :**
+
+| | course 2 | course 3 | écart |
+|---|---|---|---|
+| plancher **pendant** | 0,254 Go | **0,075 Go** | **÷ 3,4** |
+| moyenne pendant | 0,359 Go | 0,282 Go | − 21 % |
+| palier **après** | 0,718 Go | **0,454 Go** | ÷ 1,6 |
+| `import` cumulé | 159,74 s | 191,36 s | **+ 19,8 %** |
+
+Et la phrase de la course 2 — « la borne tient le plancher **7,7×** au-dessus
+des 0,033 Go de la famine » — **ne tient plus à la course 3** : à 0,075 Go, le
+rapport n'est que de **2,3×**. Il fallait le mesurer pour le savoir ; c'est
+précisément pourquoi la course 2 exigeait que la 3ᵉ soit lue **avec** sa
+mémoire.
+
+### ④ LE SEUIL DE 200 s EST DISQUALIFIÉ — PAR LA MESURE, PAS PAR UN AVIS
+
+Les trois courses, à volume **rigoureusement identique** (542 fichiers /
+8 323 tests aux trois, pas une ligne de test ajoutée entre elles) :
+
+| course | `Duration` | `transform` | **`import`** | `tests` | plancher libre |
+|---|---|---|---|---|---|
+| 1/3 | 68,03 s | 16,24 s | **131,85 s** | 24,39 s | *non relevé* |
+| 2/3 | 75,77 s | 18,36 s | **159,74 s** | 25,41 s | 0,254 Go |
+| 3/3 | **86,52 s** | **29,69 s** | **191,36 s** | **33,11 s** | **0,075 Go** |
+
+Deux choses se lisent dans cette table, et aucune n'accuse la borne :
+
+1. **ce n'est pas l'`import` qui dérive, c'est la machine** — `transform`
+   (+82,8 % sur les trois courses) et `tests` (+35,8 %) montent aussi, alors
+   qu'ils ne partagent avec l'`import` que le processeur et la mémoire ;
+2. **l'`import` cumulé monte de +45,1 %** (131,85 → 191,36 s) **sans qu'un
+   octet de travail change**. À ce rythme, une 4ᵉ course tomberait vers
+   **229 s** — donc « rouge » au seuil — **sans une seule expiration**.
+
+Un critère qui vire au rouge quand rien de ce qu'il surveille n'a bougé ne
+surveille pas ce qu'il prétend. Le ledger `PERFORMANCE-BUDGETS` porte déjà la
+phrase qui condamne ce seuil : « toute mesure de durée de banc citée sans la
+mémoire libre du moment est **ininterprétable** ».
+
+### ⑤ POURQUOI LA LIGNE SE FERME QUAND MÊME — ET SUR QUEL CRITÈRE
+
+La question que cette ligne surveille n'est pas « combien de secondes »,
+c'est : **la course rouge du 19.08 peut-elle se reproduire malgré la borne ?**
+Réponse mesurée : **trois courses complètes consécutives, zéro expiration**
+(0 · 0 · 0), là où le 19.08 comptait deux morts à **32 929 ms** et
+**28 359 ms** pour un `import` de **2 465,92 s**.
+
+Et la course 3 est la **plus forte des trois preuves**, pas la plus faible :
+elle a tourné dans l'état machine le plus étroit du lot — plancher **3,4× plus
+bas** que la course 2, à **2,3×** seulement de la famine du `n°285` — et n'a
+**pas produit une seule expiration**. Trois courses confortables auraient moins
+prouvé que deux confortables et une serrée.
+
+La lettre de la condition de clôture est par ailleurs remplie : les trois
+`import` sont sous 200 s (131,85 · 159,74 · 191,36) et aucune expiration n'est
+survenue. **La ligne se ferme.**
+
+### ⑥ DÉCISION + MOTIF
+
+**DÉCISION** — la ligne `P3` l.134 est `CLOSED` sur le **critère des
+expirations** ; et le seuil `import < 200 s` est **RETIRÉ** de
+`PERFORMANCE-BUDGETS` comme indicateur de santé de la borne, remplacé par une
+règle de lecture (⑦).
+
+**MOTIF** — à volume rigoureusement identique ce nombre a bougé de **+45,1 %**
+en trois courses sous le seul effet de l'état machine : il mesure la machine,
+pas la borne. Le conserver aurait fait franchir un « rouge » à la 4ᵉ course
+sans qu'une seule expiration se produise — et cette campagne a déjà payé pour
+avoir écrit une hypothèse de charge comme un fait (`n°285`, la phrase de
+`vite.config.js`). Ordre de décision **#2** (convention correcte existante) :
+le retrait applique la phrase déjà écrite au ledger, il n'invente pas de règle.
+**Aucune règle métier n'est touchée** — c'est un critère interne de campagne.
+
+### ⑦ CE QUI REMPLACE LE SEUIL
+
+À chaque course complète des ticks suivants, deux nombres se citent ensemble :
+
+- **compte de `timed out`** — c'est le seul verdict. `> 0` → **rouvrir la
+  borne**, en lisant **d'abord** la durée de chaque rouge (leçon `n°271`) ;
+- **plancher de mémoire libre** — c'est le contexte. `< 0,05 Go` → la course
+  tourne en famine et **n'est plus interprétable** comme mesure de la borne :
+  elle se rejoue plus tard, elle ne conclut pas ;
+- **`import` cumulé** reste **relevé** — il documente l'état machine — mais il
+  **ne porte plus de verdict**.
+
+### ⑧ CE QUI RESTE NON ÉTABLI, ET QUI N'EST PAS DÉGUISÉ
+
+**Pourquoi la machine a moins de mémoire libre d'un tick à l'autre n'est PAS
+établi.** Le palier d'après-course tombe de **0,718 à 0,454 Go** entre deux
+ticks séparés d'environ trente-cinq minutes, sans qu'un fichier du dépôt
+change. Le recensement des processus qui l'aurait tranché — qui détient la
+mémoire, combien de `node` survivent à une course — **n'a pas pu être fait :
+`tasklist` et `powershell.exe -File` ont tous deux été refusés par la couche
+de permissions de cette session.** Le fait est écrit tel quel.
+
+**Aucun défaut n'est nommé là-dessus**, et c'est délibéré : une cause supposée
+sans chronomètre est exactement ce que le `n°271` a puni. La règle de lecture
+⑦ est ce qui attrapera la dérive si elle devient nuisible — un plancher sous
+0,05 Go, ou une expiration.
+
+### ⑨ PORTÉE — CE QUE CE TICK NE PRÉTEND PAS AVOIR FAIT
+
+- **Aucune ligne de code touchée**, aucun `eslint`, aucun build, **aucun
+  déploiement** — `Q4` l'interdit toujours ; la production tient encore
+  `index-B2n9kXbV.js`, relu au `script[src]` au boot.
+- **Aucun geste en production** : la session `Geschäftsführung` a été retrouvée
+  authentifiée (onglet réutilisé, aucun re-login) et rien de plus. Aucun objet
+  `P-*` créé.
+- **Ce n'est pas un `PASS-JOUÉ`** et ne s'en réclame pas : une mesure de banc
+  n'est pas un navigateur. Aucune ligne n'est écrite au `PASS-REGISTRY` — les
+  lignes de banc de cette file (l.106, `n°284`, `n°285`) n'en portent pas non
+  plus.
+- **La borne n'est prouvée que dans sa portée** : une machine, un jour, trois
+  courses, volume 542 fichiers / 8 323 tests. Si le volume grandit ou si la
+  mémoire se resserre encore, c'est la règle ⑦ qui parle, pas cette clôture.
+
+**VERDICT : course `3/3` verte — `import` 191,36 s (< 200 s, à 95,7 % du
+budget), `timed out` **0 occurrence**, plancher mémoire **0,075 Go**. LIGNE
+`P3` l.134 **`CLOSED`** sur trois courses consécutives sans expiration ; seuil
+de 200 s **retiré** et remplacé par la règle de lecture ⑦ ; dérive de mémoire
+inter-ticks **nommée, non expliquée, sans défaut inventé**.**
