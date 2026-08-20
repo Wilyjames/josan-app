@@ -556,6 +556,20 @@ export function qrEinheiten(artikel, qrEinzelKategorien = {}) {
   return Array.from({ length: n }, (_, i) => i + 1);
 }
 
+/** n°289 — COMBIEN D'ÉTIQUETTES CETTE SÉLECTION PRODUIT-ELLE VRAIMENT ?
+ *
+ *  La question que les boutons d'impression ne posaient pas : ils comptaient
+ *  les ARTICLES choisis, jamais les ÉTIQUETTES produites. Un article en
+ *  Einzel-QR à Bestand 0 en produit ZÉRO — mesuré en production le 20.08 sur
+ *  `Box` (unitaire) et sur les quatre articles ATWS (groupé) : quatre articles
+ *  sélectionnés, zéro étiquette, une page blanche et pas un mot.
+ *  L'écran interroge cette règle AVANT de promettre quoi que ce soit. */
+export function etikettenAnzahl(artikelListe, qrEinzelKategorien = {}) {
+  return (Array.isArray(artikelListe) ? artikelListe : [artikelListe])
+    .filter(Boolean)
+    .reduce((n, a) => n + qrEinheiten(a, qrEinzelKategorien).length, 0);
+}
+
 /** Première affectation planifiée d'un article, utilisée pour préremplir
  * Baustelle et Menge dans la procédure QR. */
 export function geplanteAusgabe(artikel, weeks = [], bewegungen = [], now = new Date()) {

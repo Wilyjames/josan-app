@@ -1574,3 +1574,40 @@ bancs — **aucune ligne d'ABDECKUNG ne se vide**.
 **DETTE DE PREUVE OUVERTE PAR CETTE ARÊTE** : au déploiement, les clauses ②
 et ④ du TEST 60 deviennent `STALE` (la porte QR de ② a été jouée sur l'ancien
 écran) et doivent être rejouées — inscrit à la `RETEST-QUEUE`.
+
+---
+
+## n°289 — LA PORTE D'IMPRESSION DES ÉTIQUETTES (20.08)
+
+**Nœuds NEUFS**
+
+* `material/logic.js#etikettenAnzahl` — la règle : combien d'étiquettes une
+  sélection produit vraiment. Bâtie sur `#qrEinheiten`, autorité inchangée.
+* `components/QrCode.jsx#etikettenFehler` — le juge de la planche, **unique**
+  pour tous les appelants.
+
+**Arêtes établies par le code lu et par l'écran joué**
+
+```
+mat.qrEinzelKategorien (réglage) + artikel.bestand/qrAnzahl
+  -> material/logic.js#qrEinheiten
+  -> material/logic.js#etikettenAnzahl
+  -> MaterialVerfolgung#druckEtiketten      (bouton groupé : disabled + compte + motif)
+  -> MaterialVerfolgung (carte article)     (bouton unitaire : disabled + motif)
+  -> MaterialVerfolgung#etikettenListe
+  -> components/QrCode.jsx#etikettenFehler
+  -> components/QrCode.jsx#druckeQrEtiketten
+  -> fenêtre d'impression (.etikett × N)  |  MOTIF rendu -> toast de l'écran
+```
+
+**Quatre consommateurs de la porte, tous relisant désormais son motif** :
+`MaterialVerfolgung.jsx` · `MaterialAktionSheet.jsx` ·
+`FuhrparkBereich.jsx` l. 721 · l. 844.
+
+**Arête NON créée, et pourquoi** : `fzDeepLink` → `druckeQrEtiketten` reste
+inchangée côté Fuhrpark (item écrit en dur, **vérifié à l'écran** : 1 étiquette
+sur les deux écrans). Aucun nœud Fuhrpark ne devient `STALE`.
+
+**DETTE DE PREUVE OUVERTE PAR CES ARÊTES** : au déploiement, la clause ⑤ du
+TEST 60 devient `STALE` (elle a été jouée sur l'écran d'avant) et doit être
+rejouée — inscrit à la `RETEST-QUEUE`, ligne `P3` l.137.

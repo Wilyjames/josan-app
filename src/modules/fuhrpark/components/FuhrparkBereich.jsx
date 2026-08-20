@@ -718,7 +718,10 @@ function ProtokollTab({ fp, mitarbeiter, toast }) {
                 <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6, marginTop: 6 }}>
                   <button className="btn-prim fp-einst-btn" onClick={() => setProtFz(f)}>📝 {tt("Protokoll unterschreiben")}</button>
                   <button className="btn-ghost sm" onClick={() => setPostfach({ f, artStart: "uebergabeprotokoll" })}>📥 {tt("Papier-Protokoll hochladen")}</button>
-                  <button className="btn-ghost sm" onClick={() => druckeQrEtiketten([{ value: fzDeepLink(f.id), name: f.kennzeichen, code: f.name || "Fahrzeug", sub: tt("Scannen: Übernahme / Rückgabe in der App"), badge: "🚗" }], { titel: `Fahrzeug-QR · ${f.kennzeichen}` })}>🖨 {tt("Fahrzeug-QR")}</button>
+                  {/* n°289 : la liste est écrite en dur (une étiquette, vérifié
+                      à l'écran le 20.08) — mais le motif de la porte se montre. */}
+                  <button className="btn-ghost sm" onClick={() => { const fe = druckeQrEtiketten([{ value: fzDeepLink(f.id), name: f.kennzeichen, code: f.name || "Fahrzeug", sub: tt("Scannen: Übernahme / Rückgabe in der App"), badge: "🚗" }], { titel: `Fahrzeug-QR · ${f.kennzeichen}` });
+                    if (fe) toast && toast(tt(fe), "warn"); }}>🖨 {tt("Fahrzeug-QR")}</button>
                 </div>
               </div>
             );
@@ -841,7 +844,9 @@ function ZuordnungTab({ fp, mitarbeiter, toast, akteur }) {
                     ICI, à la Zuordnung — directement dans le Fahrzeugpostfach. */}
                 <button className="btn-ghost sm" onClick={() => setPostfach({ f, artStart: "uebergabeprotokoll" })}>📥 {tt("Übergabeprotokoll hochladen")}</button>
                 <button className="btn-ghost sm" onClick={() => setPostfach({ f, artStart: null })}>📮 {tt("Fahrzeugpostfach")} ({(fp.dokumente || []).filter((d) => d.fahrzeugId === f.id).length})</button>
-                <button className="btn-ghost sm" onClick={() => druckeQrEtiketten([{ value: fzDeepLink(f.id), name: f.kennzeichen, code: f.name || "Fahrzeug", sub: tt("Scannen: Übernahme / Rückgabe in der App"), badge: "🚗" }], { titel: `Fahrzeug-QR · ${f.kennzeichen}` })}>🖨 {tt("Fahrzeug-QR drucken")}</button>
+                {/* n°289 : même porte, même motif montré (vérifié à l'écran). */}
+                <button className="btn-ghost sm" onClick={() => { const fe = druckeQrEtiketten([{ value: fzDeepLink(f.id), name: f.kennzeichen, code: f.name || "Fahrzeug", sub: tt("Scannen: Übernahme / Rückgabe in der App"), badge: "🚗" }], { titel: `Fahrzeug-QR · ${f.kennzeichen}` });
+                  if (fe) toast && toast(tt(fe), "warn"); }}>🖨 {tt("Fahrzeug-QR drucken")}</button>
               </div>
             </div>
           ))}

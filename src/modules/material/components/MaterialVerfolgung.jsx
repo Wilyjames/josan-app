@@ -25,7 +25,7 @@ import { matDeepLink } from "../../../lib/qr.js";
 import {
   offeneRueckgaben, verfolgungKennzahlen, artikelStand, matArtikelCode, matKategorieLabel,
   matKategorieIcon, materialVorschlaege, letzterEmpfaenger, materialWochenBericht,
-  qrEinheiten, geplanteAusgabe, MAT_LAGER, artikelLager, matLagerIcon,
+  qrEinheiten, etikettenAnzahl, geplanteAusgabe, MAT_LAGER, artikelLager, matLagerIcon,
   echtzeitUebersicht, MAT_STATUS, normName, fehlgeschlageneKandidaten,
   stornoReichweite, matCodeMehrdeutig,
 } from "../logic.js";
@@ -247,19 +247,36 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
 
   const kategorien = useMemo(() => [...new Set(inventar.map((a) => a.kategorie).filter(Boolean))].sort(), [inventar]);
   const gruppen = useMemo(() => [...new Set(inventar.map((a) => clean(a.gruppe)).filter(Boolean))].sort(), [inventar]);
-  const etikettenDrucken = (einzeln = null) => {
+  // n°289 — LA SÉLECTION ET CE QU'ELLE PRODUIT SE CALCULENT UNE SEULE FOIS.
+  // Le bouton et l'impression lisaient deux choses différentes : le bouton
+  // comptait les ARTICLES, l'impression fabriquait des ÉTIQUETTES. Les deux
+  // interrogent désormais la même règle du module (`etikettenAnzahl`), donc
+  // un bouton ne peut plus promettre une planche que la porte n'ouvrira pas.
+  const druckAuswahl = useMemo(() => {
     // Impression groupée scopée au Lager actif (Baustellen / Büro-Inventar).
-    let auswahl = einzeln ? [einzeln] : inventar.filter((a) => artikelLager(a) === lager);
-    if (!einzeln && druckArt === "kategorie") auswahl = auswahl.filter((a) => a.kategorie === druckWert);
-    if (!einzeln && druckArt === "gruppe") auswahl = auswahl.filter((a) => clean(a.gruppe) === clean(druckWert));
+    let sel = inventar.filter((a) => artikelLager(a) === lager);
+    if (druckArt === "kategorie") sel = sel.filter((a) => a.kategorie === druckWert);
+    if (druckArt === "gruppe") sel = sel.filter((a) => clean(a.gruppe) === clean(druckWert));
+    return sel;
+  }, [inventar, lager, druckArt, druckWert]);
+  const druckEtiketten = useMemo(() => etikettenAnzahl(druckAuswahl, mat.qrEinzelKategorien), [druckAuswahl, mat.qrEinzelKategorien]);
+  const druckGesperrt = !inventar.length || (druckArt !== "alle" && !druckWert);
+  const etikettenListe = (auswahl) => auswahl.flatMap((a) => qrEinheiten(a, mat.qrEinzelKategorien).map((nr) => ({
+    value: matDeepLink(a.id, undefined, nr), name: a.name + (nr ? ` ${nr}` : ""),
+    code: matArtikelCode(a) + (nr ? `-${String(nr).padStart(3, "0")}` : ""),
+    sub: `${a.gruppe || matKategorieLabel(a.kategorie)} · ${matKategorieLabel(a.kategorie)}`, badge: matKategorieIcon(a.kategorie),
+  })));
+  const etikettenDrucken = (einzeln = null) => {
+    const auswahl = einzeln ? [einzeln] : druckAuswahl;
     if (!auswahl.length) return toast && toast(tt("Keine Artikel für diese Auswahl"), "warn");
-    const labels = auswahl.flatMap((a) => qrEinheiten(a, mat.qrEinzelKategorien).map((nr) => ({
-      value: matDeepLink(a.id, undefined, nr), name: a.name + (nr ? ` ${nr}` : ""),
-      code: matArtikelCode(a) + (nr ? `-${String(nr).padStart(3, "0")}` : ""),
-      sub: `${a.gruppe || matKategorieLabel(a.kategorie)} · ${matKategorieLabel(a.kategorie)}`, badge: matKategorieIcon(a.kategorie),
-    })));
-    druckeQrEtiketten(labels,
-      { titel: `Material-Etiketten · ${einzeln ? einzeln.name : (druckWert || tt("Alle"))}` });
+    const labels = etikettenListe(auswahl);
+    // Le titre de la planche imprimée portait la CLÉ de catégorie (« atws »),
+    // pas son libellé — mesuré à l'écran le 20.08 sur la même fenêtre vide.
+    const wertLabel = druckArt === "kategorie" ? tt(matKategorieLabel(druckWert)) : druckWert;
+    // La porte rend son motif ; l'écran le montre au lieu de se taire.
+    const fehler = druckeQrEtiketten(labels,
+      { titel: `Material-Etiketten · ${einzeln ? einzeln.name : (wertLabel || tt("Alle"))}` });
+    if (fehler) toast && toast(tt(fehler), "warn");
   };
 
   // Storno d'une Ausgabe déjà faite (Wortlaut 23.07 : chantier storniert ou
@@ -913,7 +930,12 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
             <option value="">{tt("Auswahl …")}</option>
             {(druckArt === "kategorie" ? kategorien : gruppen).map((x) => <option key={x} value={x}>{druckArt === "kategorie" ? tt(matKategorieLabel(x)) : x}</option>)}
           </select>}
-          <button className="btn-ghost sm" onClick={() => etikettenDrucken()} disabled={!inventar.length || (druckArt !== "alle" && !druckWert)}>🖨 {tt("Etiketten drucken")}</button>
+          <button className="btn-ghost sm" onClick={() => etikettenDrucken()} disabled={druckGesperrt || !druckEtiketten}>
+            🖨 {tt("Etiketten drucken")}{druckGesperrt ? "" : ` (${druckEtiketten})`}</button>
+          {/* n°289 : la porte se ferme ET dit pourquoi — quatre articles ATWS
+              sélectionnés ouvraient une planche à zéro étiquette, sans un mot. */}
+          {!druckGesperrt && !druckEtiketten
+            && <span className="kf-chip rot">🚫 {tt("Keine Etiketten für diese Auswahl — nichts zu drucken")}</span>}
         </div>
         {admin && <div className="mat-qr-settings no-print"><b>◈ {tt("Individuelle QR-Codes je Kategorie")}</b>
           <div className="fns">{tt("Nur aktivierte Kategorien erhalten einen eigenen QR-Code pro physischem Stück, zum Beispiel GMSR 1 bis GMSR 6.")}</div>
@@ -939,13 +961,19 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                           return zw.length ? <div className="kf-chip rot">⚠ {tt("Code nicht eindeutig")} · {tt("auch")}: {zw.join(" / ")}</div> : null; })()}
                         <div className="fns">{tt("Gruppe")}: <b>{a.gruppe || tt("Sonstiges")}</b></div>
                         <div className="fns"><b>{st.imLager}</b> {tt("im Lager")}{st.draussen ? ` · ${st.draussen} ${tt("draußen")}` : ""}</div>
-                        {!!mat.qrEinzelKategorien?.[a.kategorie]&&<div className="kf-chip orange">{tt("Einzel-QR aktiv")} · {qrEinheiten(a,mat.qrEinzelKategorien).length} {tt("Etiketten")}</div>}
+                        {!!mat.qrEinzelKategorien?.[a.kategorie]&&<div className="kf-chip orange">{tt("Einzel-QR aktiv")} · {etikettenAnzahl(a,mat.qrEinzelKategorien)} {tt("Etiketten")}</div>}
                         <button className="btn-ghost sm" style={{ marginTop: 4 }} onClick={() => {setAktivEinheit(null);setVorschlagAktion(null);setAktiv(a);}}>{tt("Ausgeben / Zurücknehmen")}</button>
                         {/* Einzel-QR aktiv → imprime d'un coup TOUTES les étiquettes
-                            individualisées de l'article (Nr. 1…N), sinon 1 étiquette. */}
-                        {(()=>{const n=qrEinheiten(a,mat.qrEinzelKategorien).length;
-                          return <button className="linkbtn" style={{ marginTop: 4 }} onClick={() => etikettenDrucken(a)}>
-                            🖨 {n>1?`${n} ${tt("Etiketten auf einmal drucken")} (Nr. 1–${n})`:tt("Einzeletikett")}</button>;})()}
+                            individualisées de l'article (Nr. 1…N), sinon 1 étiquette.
+                            n°289 : à Bestand 0 il n'y en a AUCUNE — le bouton ne
+                            promet plus « Einzeletikett » pour ouvrir une page vide,
+                            il se ferme et nomme son motif (loi du 09.08). */}
+                        {(()=>{const n=etikettenAnzahl(a,mat.qrEinzelKategorien);
+                          return <>
+                            {!n && <div className="kf-chip rot">🚫 {tt("Kein Bestand — keine Einzel-Etiketten")}</div>}
+                            <button className="linkbtn" style={{ marginTop: 4 }} disabled={!n} onClick={() => etikettenDrucken(a)}>
+                              🖨 {n>1?`${n} ${tt("Etiketten auf einmal drucken")} (Nr. 1–${n})`:tt("Einzeletikett")}</button>
+                          </>;})()}
                       </div>
                     </div>
                   ))}

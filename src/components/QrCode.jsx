@@ -31,10 +31,28 @@ export function QrCode({ value, size = 160, className, label, badge }) {
   );
 }
 
-/** Ouvre une fenêtre d'impression avec un ou plusieurs QR (étiquettes Lager). */
+// n°289 — UNE PLANCHE VIDE EST UN REFUS, ET UN REFUS EXIGE SON MOTIF.
+//
+// Mesuré en production le 20.08 : la porte ouvrait une fenêtre SANS une seule
+// étiquette (article en Einzel-QR à Bestand 0, en unitaire comme en groupé) et
+// l'application ne disait rien — 0 toast, 0 `.etikett`, 0 QR. La porte juge
+// donc elle-même, pour TOUS ses appelants (Material comme Fuhrpark), et rend
+// le MOTIF au lieu du booléen que personne ne relisait (loi du 09.08 : un
+// refus exige son motif).
+/** Ce qui empêche une planche d'étiquettes de partir — `null` si rien. */
+export function etikettenFehler(items) {
+  if (!Array.isArray(items) || !items.length) return "Keine Etiketten für diese Auswahl — nichts zu drucken";
+  return null;
+}
+
+/** Ouvre une fenêtre d'impression avec un ou plusieurs QR (étiquettes Lager).
+ *  Rend `null` quand la planche est ouverte, sinon le MOTIF du refus — que
+ *  l'appelant doit montrer à l'écran. */
 export function druckeQrEtiketten(items, { titel = "Material-Etiketten" } = {}) {
+  const fehler = etikettenFehler(items);
+  if (fehler) return fehler;
   const w = typeof window !== "undefined" ? window.open("", "_blank", "width=800,height=900") : null;
-  if (!w) return false;
+  if (!w) return "Druckfenster blockiert — bitte Pop-ups für diese Seite erlauben";
   const karten = (items || []).map((it) => `
     <div class="etikett">
       <div class="qr">${qrSvg(it.value, { size: 150 })}</div>
@@ -57,7 +75,7 @@ export function druckeQrEtiketten(items, { titel = "Material-Etiketten" } = {}) 
     <div class="grid">${karten}</div>
     </body></html>`);
   w.document.close();
-  return true;
+  return null;
 }
 
 function escapeHtml(s) {

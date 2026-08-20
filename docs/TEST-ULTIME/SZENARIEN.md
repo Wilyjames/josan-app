@@ -81,7 +81,7 @@ nommés sont corrigés/re-mesurés, les réserves sont écrites avec leur motif.
 | 57 | **CLOS** (PASS-JOUÉ) ⟵ *ligne écrite le 19.08 depuis le corps l. 15308* | n246 ✔ | la question de lignage du TEST 54 y est TRANCHÉE |
 | 58 | **CLOS** (PASS-JOUÉ) ⟵ *ligne écrite le 19.08 depuis le corps l. 15762* | n248 ✔ | la limite mensuelle et son avertissement : prouvés au banc KETTE, **injouables à l'écran** (le compte a consommé son droit du mois) — condition de sortie écrite |
 | 59 | **CLOS** (PASS-JOUÉ, verdict au corps l. 17269) ⟵ *ligne écrite le 19.08* | n257 ✔ | **4 réserves écrites** : `défectueux` prouvé par le vide *(levée depuis, RETEST P3 n°263)* ; « par Mitarbeiter » à un seul porteur *(levée depuis, n°264)* ; volet Material du Postfach non vu rempli *(levée depuis, n°259)* ; `materialPlanStatus` compte une Übergabe FEHLGESCHLAGEN comme en attente |
-| 60 | **OUVERT le 20.08** ⟵ *corps ÉCRIT à son premier passage réel (l. 21692). Six clauses jouées à l'écran sur `index-B2n9kXbV.js`, profil Administrator.* **`PASS-JOUÉ`** : ③ scan au retour (37 → 36 + 1 dehors → 37, invariant MATERIAL fermé) · ④ QR périmé (« Artikel nicht gefunden (QR veraltet? ) », aucun article voisin ouvert) · ⑥ remise déposée (différentiel `depot`/`direkt` : « FOTO DES ABLAGEORTS \* » exigé, bouton bloqué, puis champ disparu et bouton actif) · et la **porte QR** de ② (`?mat=std-sh2-scheibe&unit=1` → « SH2 Scheibe · Einheit 1 », Ausgabe bookée, toast et stock cités). **RESTE OUVERT** sur ① (deux étiquettes livrées portent le même code `M-MAGNET`), la **porte manuelle** de ② et ⑤ (un bouton d'étiquette ouvre une page vide) : **les trois défauts sont mesurés, `n°287` est corrigé et prouvé au banc deux étages (14/14, rouge-avant 7/14) mais NON DÉPLOYÉ — la suite est rouge sur `Q4`**. **MISE À JOUR 20.08 (tick suivant)** : le sens `rueckgabe` du `n°288`, écrit comme non joué, **A ÉTÉ JOUÉ** — `?mat=8437e1c3-…-2f37c4dafd86&unit=3` sur `P-TEST40-Kegel` (4 im Lager · 6 draußen sur `T12-C`) : bouton **ACTIF**, formulaire entier ouvert (`bereits` : 0 occurrence / 360 car., `.warnrow` : 0), refus `.toast err` « **Diese QR-Einheit ist bereits im Lager** » **au seul clic final**, stock **4 · 6** intact, console `error` 0, réseau 563 `/rest/v1/` **zéro 4xx/5xx**. **`n°288` CORRIGÉ AU DÉPÔT** dans les deux sens + porte Mitarbeiter balayée ; banc **16/16**, **rouge-avant 6/16** (les six sont l'étage ÉCRAN — signature de la famille (iii)) ; suite **8352/8353**. **NON DÉPLOYÉ (`Q4`)** | n287 ✎ *(corrigé, non déployé)*, n288 ✎ *(corrigé, non déployé)*, n289 ⏳ | **levée** : le sens `rueckgabe` du `n°288` est joué. Reste : `n°289` à corriger, et **trois** correctifs (`n°286`, `n°287`, `n°288`) à déployer + re-mesurer au dégel de `Q4` |
+| 60 | **OUVERT le 20.08** ⟵ *corps ÉCRIT à son premier passage réel (l. 21692). Six clauses jouées à l'écran sur `index-B2n9kXbV.js`, profil Administrator.* **`PASS-JOUÉ`** : ③ scan au retour (37 → 36 + 1 dehors → 37, invariant MATERIAL fermé) · ④ QR périmé (« Artikel nicht gefunden (QR veraltet? ) », aucun article voisin ouvert) · ⑥ remise déposée (différentiel `depot`/`direkt` : « FOTO DES ABLAGEORTS \* » exigé, bouton bloqué, puis champ disparu et bouton actif) · et la **porte QR** de ② (`?mat=std-sh2-scheibe&unit=1` → « SH2 Scheibe · Einheit 1 », Ausgabe bookée, toast et stock cités). **RESTE OUVERT** sur ① (deux étiquettes livrées portent le même code `M-MAGNET`), la **porte manuelle** de ② et ⑤ (un bouton d'étiquette ouvre une page vide) : **les trois défauts sont mesurés, `n°287` est corrigé et prouvé au banc deux étages (14/14, rouge-avant 7/14) mais NON DÉPLOYÉ — la suite est rouge sur `Q4`**. **MISE À JOUR 20.08 (tick suivant)** : le sens `rueckgabe` du `n°288`, écrit comme non joué, **A ÉTÉ JOUÉ** — `?mat=8437e1c3-…-2f37c4dafd86&unit=3` sur `P-TEST40-Kegel` (4 im Lager · 6 draußen sur `T12-C`) : bouton **ACTIF**, formulaire entier ouvert (`bereits` : 0 occurrence / 360 car., `.warnrow` : 0), refus `.toast err` « **Diese QR-Einheit ist bereits im Lager** » **au seul clic final**, stock **4 · 6** intact, console `error` 0, réseau 563 `/rest/v1/` **zéro 4xx/5xx**. **`n°288` CORRIGÉ AU DÉPÔT** dans les deux sens + porte Mitarbeiter balayée ; banc **16/16**, **rouge-avant 6/16** (les six sont l'étage ÉCRAN — signature de la famille (iii)) ; suite **8352/8353**. **NON DÉPLOYÉ (`Q4`)**. **MISE À JOUR 20.08 (tick suivant)** : la clause ⑤ — « un bouton promet une étiquette et ouvre une page vide » — reçoit son **chemin GROUPÉ**, qui n'était qu'écrit : `Einzel-QR` sur `ATWS / Warnsysteme`, **quatre** articles à « **0 ETIKETTEN** », bouton relu `disabled: false`, fenêtre `Material-Etiketten · atws` à **0 `.etikett` · 0 `svg` · 0 toast**. Les deux appels du **Fuhrpark** (l. 721, 844) sont **VÉRIFIÉS à l'écran** — 1 étiquette chacun, non touchés. **`n°289` CORRIGÉ AU DÉPÔT** (porte qui juge et nomme, quatre appelants qui relisent son motif) ; banc **trois étages 21/21**, **rouge-avant 21/21** ; suite **8 373/8 374**. **NON DÉPLOYÉ (`Q4`)** | n287 ✎ *(corrigé, non déployé)*, n288 ✎ *(corrigé, non déployé)*, n289 ✎ *(corrigé, non déployé)* | **levées** : le sens `rueckgabe` du `n°288` **et** le chemin groupé du `n°289` sont joués. Reste : **quatre** correctifs (`n°286`, `n°287`, `n°288`, `n°289`) à déployer + re-mesurer au dégel de `Q4` — c'est la SEULE dette du TEST 60 |
 | 61..100 | *non entamés* | — | |
 
 **CE QUE CETTE TABLE A TROUVÉ.** La campagne se croyait au TEST 43. Elle est en
@@ -22087,3 +22087,169 @@ dégel de `Q4`. **Le TEST 60 reste OUVERT.**
 unité 1 sur `P-TEST13-BAU` (stock rendu à 37, deux lignes au Journal, rien
 à nettoyer). **RÉGLAGE TOUCHÉ PUIS RESTAURÉ** : `qrEinzelKategorien.sonstiges`
 `false → true → false`.
+
+---
+
+# RETEST · `P3` l.137 — `n°289` : UN BOUTON PROMETTAIT UNE ÉTIQUETTE ET OUVRAIT UNE PAGE VIDE
+
+**Tick du 20.08 · mode RETEST · dernière ligne jouable de la file** (les quatre
+autres `OPEN` sont gelées par `Q3`/`Q4`). Chunk de production
+**`index-B2n9kXbV.js`**, relu au `script[src]` avant tout geste — **inchangé**,
+puisque rien n'est parti depuis trois ticks. Profil **Geschäftsführung**.
+
+## ① CE QUE LA FILE DEMANDAIT, ET CE QUI MANQUAIT ENCORE
+
+La ligne portait **une** mesure (le chemin **unitaire**, TEST 60 clause ⑤ :
+« Box », `M-STDBOX`, Bestand 0, chip « EINZEL-QR AKTIV · **0 ETIKETTEN** », et
+pourtant « 🖨 Einzeletikett » actif → fenêtre à **0 `.etikett`**) et **deux
+suppositions** :
+
+* le chemin **groupé** « ouvrirait la même page blanche » — *écrit, jamais joué* ;
+* les deux appels du **Fuhrpark** (l. 721, 844) « ne peuvent pas être vides » —
+  avec la consigne explicite : *« le vérifier, ne pas le supposer »*.
+
+Les deux ont été **jouées à l'écran ce tick, AVANT toute ligne de code**.
+
+## ② ROUGE-AVANT DU CHEMIN GROUPÉ, MESURÉ EN PRODUCTION
+
+Réglage `Einzel-QR` activé sur **`ATWS / Warnsysteme`** (différentiel
+réversible, sol rendu au ⑧). Les **quatre** articles ATWS du Baustellen-Lager
+affichent alors, à `innerText` :
+
+| article | code | chip | bouton |
+|---|---|---|---|
+| ATWS SE | `M-ATWSSE` | `EINZEL-QR AKTIV · 0 ETIKETTEN` | 🖨 Einzeletikett **ACTIF** |
+| ATWS SE TD | `M-WSSETD` | `EINZEL-QR AKTIV · 0 ETIKETTEN` | 🖨 Einzeletikett **ACTIF** |
+| ATWS Zollner | `M-OLLNER` | `EINZEL-QR AKTIV · 0 ETIKETTEN` | 🖨 Einzeletikett **ACTIF** |
+| ATWS Zollner TD | `M-LNERTD` | `EINZEL-QR AKTIV · 0 ETIKETTEN` | 🖨 Einzeletikett **ACTIF** |
+
+Sélecteurs relus à `select.value` : `kategorie` / `atws`. Bouton
+« 🖨 Etiketten drucken » relu **`disabled: false`**. Observateur de toasts
+**armé dans un appel séparé, AVANT le geste**. Au clic :
+
+* une fenêtre s'ouvre, titrée **`Material-Etiketten · atws`** ;
+* **`.etikett` : 0 élément** · **`.grid` innerHTML : 0 caractère** ·
+  **`svg` : 0** ;
+* texte entier de la page : **« Drucken »**, rien d'autre ;
+* **toasts captés : 0** · toasts visibles : 0.
+
+**Quatre articles sélectionnés, zéro étiquette, et pas un mot.** Capture pleine
+page : `docs/AUTOPILOT/local/n289-rouge-avant-groupee-atws.png`.
+
+## ③ VÉRIFIÉ, PAS SUPPOSÉ — LES DEUX APPELS DU FUHRPARK
+
+* **l. 721**, écran *Übergabe-Protokolle* (44 boutons « 🖨 Fahrzeug-QR ») —
+  joué sur **DA-AB 1070** : fenêtre `Fahrzeug-QR · DA-AB 1070`,
+  **1 `.etikett`**, **1 `svg`**, texte
+  « Drucken | 🚗 DA-AB 1070 | Scannen: Übernahme / Rückgabe in der App | DA-AB 1070 ».
+* **l. 844**, écran *Auto ↔ Mitarbeiter* (44 boutons « 🖨 Fahrzeug-QR drucken »)
+  — joué sur le **même** véhicule : résultat **identique au caractère près**.
+
+La liste y est écrite en dur, à un item : elle **ne peut pas** être vide.
+**Le Fuhrpark n'est pas touché par ce défaut** — et c'est mesuré, pas déduit.
+
+## ④ LA CAUSE — FAMILLE (ii), UNE VALEUR QUE PERSONNE NE LIT
+
+`MaterialVerfolgung.jsx` l. 255 : `if (!auswahl.length) return toast(…)`. Le
+garde-fou comptait les **ARTICLES** choisis. `labels` — les **ÉTIQUETTES** — se
+calculait à la ligne **suivante** et n'était consulté **nulle part**. Quatre
+articles franchissent la porte ; zéro étiquette en sort.
+
+**Et le même geste se répétait une porte plus loin** : `druckeQrEtiketten`
+rendait déjà `true`/`false`, et **aucun** de ses **quatre** appelants ne
+relisait ce retour — mesuré au banc contre `HEAD` :
+`Verfolgung : 0 retour(s) lu(s) sur 1 appel(s)`, idem `Sheet` et `Fuhrpark`.
+Une fenêtre bloquée par le navigateur se serait tue **exactement** de la même
+façon. C'est la même phrase, deux fois : *une valeur que personne ne relit*.
+
+## ⑤ CE QUE LE CORRECTIF POSE
+
+**DÉCISION** — la porte juge, l'écran montre.
+**MOTIF** — ordre de décision **#2** (convention correcte existante) : la loi du
+09.08 « un refus exige son motif » vient d'être appliquée au `n°288` sur la
+porte voisine ; un bouton grisé sans raison est le défaut que cette loi nomme.
+Aucune règle métier n'est inventée : **combien** d'étiquettes porte un article
+reste `qrEinheiten`, intact.
+
+* `components/QrCode.jsx` — **`etikettenFehler(items)`**, juge unique de la
+  planche, et `druckeQrEtiketten` rend désormais **`null` ou le MOTIF** au lieu
+  d'un booléen jeté. Une liste vide **n'ouvre plus de fenêtre du tout**.
+* `material/logic.js` — **`etikettenAnzahl(liste, qrEinzelKategorien)`**, la
+  règle du module : *combien d'étiquettes cette sélection produit-elle
+  vraiment ?* — la question que les boutons ne posaient pas.
+* `MaterialVerfolgung.jsx` — la sélection (`druckAuswahl`) et son compte
+  (`druckEtiketten`) sont calculés **une seule fois**, pour le bouton **comme**
+  pour l'impression : le bouton groupé porte son compte
+  (`🖨 Etiketten drucken (N)`), se **ferme** à 0 et **nomme** le motif ; le
+  bouton unitaire ne promet plus « Einzeletikett » à Bestand 0 — il se ferme et
+  affiche « 🚫 Kein Bestand — keine Einzel-Etiketten ».
+* **Constat adjacent de la MÊME fenêtre, corrigé dans le même geste** : le titre
+  de la planche imprimée portait la **clé** de catégorie (`atws`), pas son
+  libellé — mesuré à l'écran au ②. Il passe par `matKategorieLabel`.
+
+## ⑥ BALAYAGE DE FAMILLE — LES QUATRE PORTES
+
+`MaterialVerfolgung` · `MaterialAktionSheet` · `FuhrparkBereich` ×2 relisent
+toutes le motif et l'affichent (`toast(tt(f), "warn")`). **Aucun écran ne
+recopie le texte du refus** — il vient de la porte, seule à le dire (leçon du
+`n°288` : « plus aucune copie du texte de refus dans un écran »).
+
+## ⑦ BANC `n289-ein-knopf-versprach-eine-etikette` — TROIS ÉTAGES, **21/21**
+
+* **UNIT (6)** — `etikettenAnzahl` par la surface exportée : Box à 0, les
+  **quatre** ATWS à 0 *à eux quatre* (le piège exact), hors Einzel-QR 1 par
+  article, `P-TEST40-Kegel` → **10** (`Nr. 1…10`), `qrAnzahl` prioritaire,
+  et le mixte `[Box, Kegel]` = **10** et non « 2 ».
+* **KETTE amont (6)** — la règle du module → la **vraie** porte
+  `druckeQrEtiketten`, `window.open` stubbé (**I/O seulement**) : 0 étiquette →
+  refus nommé **et fenêtre jamais ouverte** ; 1 → un `.etikett` ; 10 → **dix**,
+  avec `M-DAFD86-001` … `M-DAFD86-010` (les codes d'unité du `n°287`) ; fenêtre
+  bloquée → motif ; item Fuhrpark en dur → 1.
+* **KETTE aval (2)** — le motif rendu par la porte est une **clé i18n livrée en
+  de/fr/en/tr/pl/ro**, et le compte que l'écran affiche **prédit** le nombre
+  imprimé, un pour un.
+* **ÉCRAN (7)** — le dépôt n'a **ni jsdom ni testing-library** : le garde-fou
+  manquant est prouvé sur la **source** des écrans. Un banc purement fonctionnel
+  aurait laissé le défaut revenir intact — la fonction pure, elle, était déjà
+  juste.
+
+**ROUGE-AVANT : `21/21` contre `HEAD`** (copies `git show` montées à côté des
+originaux, **aucun fichier de travail touché**, tout supprimé dans le tick ;
+journal `docs/AUTOPILOT/local/BANC-n289-ROUGE-AVANT.log`). Les six `UNIT`
+échouent parce que **la règle n'existait pas** (`etikettenAnzahl is not a
+function`) — écrit tel quel, ce n'est pas une preuve de défaut. Les **quinze
+autres** le sont, et deux les résument :
+
+* `expected true to be 'Keine Etiketten für diese Auswahl — …'` — à `HEAD`, une
+  liste **vide** ouvrait la fenêtre **et rendait `true`** : le symptôme de
+  production, reproduit au banc ;
+* `Verfolgung : 0 retour(s) lu(s) sur 1 appel(s)`.
+
+**SOLL jamais tiré du code corrigé** : les comptes viennent de l'écran (« 0
+ETIKETTEN » sur cinq cartes, 0 `.etikett` dans deux fenêtres, 1 côté Fuhrpark),
+la conduite à tenir de la loi du 09.08.
+
+## ⑧ CHAÎNE DE VALIDATION ET SOL RENDU
+
+`eslint` **0 problème** (7 fichiers) · suite complète
+**8 373 / 8 374**, **544 / 545 fichiers**, `timed out` **0 occurrence**,
+`Duration` 70,88 s (`transform` 21,45 s · `import` 138,70 s · `tests` 24,89 s).
+L'unique rouge reste **`szenario.28 › 1.4`** — le `n°284` **gelé par `Q4`**.
+
+**SOL RENDU** : les **six** interrupteurs `Einzel-QR` relus **décochés** à
+`input.checked`, **0** chip sur la grille — l'état exact du boot. Console
+`error` **0**. Réseau **1 077 requêtes `/rest/v1/`, TOUTES `[200]`**, zéro
+4xx/5xx. **Aucun objet `P-*` créé**, aucune donnée écrite.
+
+## ⑨ ÉCRIT COMME NON PROUVÉ
+
+**Le correctif n'est PAS déployé, donc PAS re-mesuré à l'écran.** La loi de
+campagne interdit de déployer sur une suite rouge, et `Q4` la tient rouge.
+La ligne `P3` l.137 reste **`OPEN`** avec sa procédure de dégel, comme
+`n°286`, `n°287` et `n°288`. **QUATRE** correctifs prouvés attendent
+maintenant au dépôt.
+
+**INVARIANTS** — aucun euro, aucune heure, aucun stock touchés : le défaut et
+son correctif vivent **entre le calcul et l'écran**. `MATERIAL` vérifié intact
+par la mesure (aucune écriture) ; `IDENTITY` concerné au sens du `n°287` (les
+codes d'unité imprimés), inchangé.

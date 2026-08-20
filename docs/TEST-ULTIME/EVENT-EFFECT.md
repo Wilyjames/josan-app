@@ -518,3 +518,29 @@ geste : clic « 🖨 Einzeletikett » sur un article à Bestand 0, catégorie Ei
 Un geste qui produit une page blanche est un geste sans effet : il doit dire
 qu'il n'a rien à imprimer, comme le fait déjà le retour groupé vide (08.08,
 Wortlaut 123).
+
+---
+
+## n°289 — LE MÊME GESTE, APRÈS CORRECTION (20.08, non déployé)
+
+Le chemin **groupé** manquait à ce ledger. Il a été joué à l'écran :
+
+```
+geste : « Nach Kategorie » -> « ATWS / Warnsysteme » -> clic « 🖨 Etiketten drucken »
+  -> etikettenDrucken() : auswahl = 4 articles (garde passée), labels = [] (jamais lu)
+  -> druckeQrEtiketten([]) -> fenêtre OUVERTE, 0 .etikett, 0 svg, 0 toast
+```
+
+Après correction, les deux chemins s'arrêtent **avant** la fenêtre :
+
+```
+mat.qrEinzelKategorien + bestand
+  -> qrEinheiten -> etikettenAnzahl = 0
+  -> le bouton est FERMÉ et l'écran NOMME le motif (chip 🚫)
+  -> si le geste survient malgré tout (formulaire contourné) :
+       etikettenFehler([]) -> MOTIF -> toast « warn », AUCUNE fenêtre
+```
+
+Et le motif remonte jusqu'à l'homme dans **les quatre** portes : Verfolgung,
+AktionSheet, Fuhrpark ×2. Une fenêtre bloquée par le navigateur se taisait de
+la même façon ; elle parle désormais par le même canal.

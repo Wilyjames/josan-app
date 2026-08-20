@@ -131,8 +131,12 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
                 <div><b className={stand.draussen ? "neg" : ""}>{stand.draussen}</b> <span className="fns">{tt("draußen (auf Baustellen)")}</span></div>
                 <div className="fns">{tt("Bestand gesamt")}: {stand.bestand}</div>
               </div>
+              {/* n°289 : la porte d'impression rend son motif — l'écran le
+                  montre. Ici la liste ne peut pas être vide (une étiquette,
+                  écrite en dur), mais une fenêtre bloquée se taisait aussi. */}
               <button className="btn-ghost sm" style={{ marginTop: 6 }}
-                onClick={() => druckeQrEtiketten([{ value: link, name: artikel.name, code, sub: matKategorieLabel(artikel.kategorie) }])}>
+                onClick={() => { const f = druckeQrEtiketten([{ value: link, name: artikel.name, code, sub: matKategorieLabel(artikel.kategorie) }]);
+                  if (f) toast && toast(tt(f), "warn"); }}>
                 🖨 {tt("Etikett drucken")}
               </button>
             </div>
