@@ -1443,3 +1443,35 @@ production** tant que `Q4` gèle le déploiement. Écrit tel quel.
 statut de Schicht n'a été lu ni écrit par ce TEST. Le seul réglage modifié
 (`qrEinzelKategorien.sonstiges`) a été **restauré** à `false`, les six
 interrupteurs relus à `input.checked`.
+
+---
+
+## TEST 61 — UMBUCHUNG A → B · 20.08.2026
+
+**MATERIAL — FERMÉ, mesuré aux deux bouts.** `stock0(Lager 4 · draußen 6)` →
+quatre mouvements (2 `rueckgabe` + 2 `ausgabe`, deux `transferId`) →
+`stock1(Lager 4 · draußen 6)`. Le transfert **ne rend rien au Lager** : il pose
+un retour sur la source ET une sortie sur la cible, et `MENGE DRAUSSEN` reste
+**immobile à 6** pendant que `BAUSTELLEN MIT MATERIAL` passe 1 → 2 → 1. Aucune
+pièce créée, aucune perdue.
+
+**IDENTITY — tenu.** La position transférée change de porteur (`Alex Nguefack`
+→ `T4-MA-STORNO` → `Alex Nguefack`) et les trois écrans qui la nomment (liste
+des retours ouverts, ECHTZEIT-ÜBERSICHT, carte du porteur) disent **le même
+nom** au même instant.
+
+**STATUS — tenu, et la transition est TRACÉE.** Une remise `depot` non
+confirmée est `UNTERWEGS` ; confirmée, elle devient `ZUGEWIESEN`, et le journal
+retire l'action `⚠ Nicht angekommen`. Aucun passage implicite : la
+confirmation est un geste, à deux temps (bouton puis fenêtre « Material
+geprüft und ALLES erhalten? »).
+
+**TIME — BLESSÉ, et c'est le `n°290`.** La durée affichée d'une position
+(`seit`) était calculée sur des sorties **déjà éteintes** : six jours de
+détention attribués à un porteur qui détenait depuis six minutes. Corrigé au
+dépôt (`seitFuerMenge`, autorité unique), **non déployé** (`Q4`) — donc
+l'invariant TIME reste **à re-mesurer à l'écran** au dégel.
+
+**MONEY — non touché.** Aucun euro lu ni écrit par ce TEST.
+**SINGLE_SOURCE — renforcé** : `seit` avait deux calculs (un par écran
+producteur) ; il n'en a plus qu'un, lu par les deux et rendu à cinq écrans.

@@ -302,3 +302,25 @@ Baustellen-Lager — `M-DAFD86` (P-TEST40-Kegel), `M-ATWSSE`, `M-WSSETD`,
 `M-4C3708`, `M-TDGMSR`, `M-ALHORN`, `M-DLFSET`, `M-CHEIBE`.
 Büro & Firmen-Inventar — `M-CHRANK`, `M-OTISCH`, `M-OSTUHL`, `M-MPUTER`,
 `M-OHANDY`, `M-RUCKER`, `M-ONITOR`, `M-BTISCH` (tous distincts).
+
+---
+
+## TEST 61 — `P-K61-20260820-001` et `-002` · 20.08.2026
+
+L'application n'expose **aucun** champ de corrélation : la corrélation est
+portée par le **Grund** du transfert, qui voyage jusqu'au porteur (« Nachricht:
+Transfer … — P-K61-… ») et jusqu'au journal. Objets **réels** employés :
+
+| rôle | objet | identifiant mesuré |
+|---|---|---|
+| article | `P-TEST40-Kegel` | `8437e1c3-1789-4b3f-974c-2f37c4dafd86` · code `M-DAFD86` |
+| chantier source ① | `T12-C` | 6 → 4 draußen |
+| chantier cible ① | `T12-A` | 0 → 2 draußen |
+| destinataire ① | `T4-MA-STORNO` | **EINGEPLANT** sur T12-A (unique option du groupe) |
+| destinataire ② | `Alex Nguefack` | **NON planifié** sur T12-C → motif d'écart exigé et fourni |
+
+**Aucun objet `P-*` neuf n'a été créé** : le test s'est joué sur un article de
+test existant. **Restent en production** : 4 mouvements de journal
+(`P-K61-20260820-001` ×2, `-002` ×2) — un mouvement ne s'efface pas, c'est la
+loi du module (`ausgabeStornieren` marque, ne supprime pas). Le **solde** est
+rendu à l'identique. Rien à nettoyer d'autre.

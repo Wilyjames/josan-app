@@ -980,6 +980,53 @@ export function baustelleEnde(weeks, baustelleName) {
   return fin;
 }
 
+// ------------------------------------------------------------------
+//  n°290 — « SEIT » DATAIT UNE MARCHANDISE QUI N'ÉTAIT PLUS LÀ.
+//
+//  `seit` répondait « la plus ancienne sortie JAMAIS faite sur ce couple
+//  article × Baustelle », pendant que `menge` disait « ce qui est dehors
+//  MAINTENANT ». Deux populations, une seule phrase : mesuré le 20.08 au
+//  TEST 61, la position « P-TEST40-Kegel · T12-A · 2 draußen » — arrivée par
+//  Umbuchung à 07:35 ce jour-là — s'affichait « seit 14.08.2026 », date d'une
+//  sortie de 4 pièces qui avaient QUITTÉ T12-A le 14.08 à 09:04. Même forme
+//  côté Mitarbeiter (`meinMaterial`) : « NOCH BEI MIR … seit 14.08.2026,
+//  08:48 » pour du matériel remis six jours plus tard.
+//
+//  Ce n'est pas cosmétique : cette date TRIE la liste des retours ouverts
+//  (l. 1003) — une position neuve passe devant les vraiment vieilles — et
+//  c'est elle que cinq écrans montrent au Lager comme au porteur avant
+//  d'écrire « Bei Nichtrückgabe direkt den letzten Träger anschreiben ».
+//
+//  LA RÈGLE : la date d'une position est celle de la plus ancienne sortie
+//  ENCORE COUVERTE par ce qui est dehors aujourd'hui. Les sorties déjà
+//  rentrées — ou transférées ailleurs — ne datent plus rien : elles ont
+//  quitté la position. On consomme donc les sorties du plus RÉCENT au plus
+//  ancien jusqu'à couvrir la quantité, exactement la doctrine déjà écrite
+//  pour les porteurs (`traegerAnteile`, n°265) : ceux qui ont déposé ce qui
+//  est dehors maintenant sont les derniers servis.
+//
+//  Une seule autorité, deux lecteurs (`offeneRueckgaben` et `meinMaterial`),
+//  cinq écrans — SINGLE_SOURCE.
+// ------------------------------------------------------------------
+export function seitFuerMenge(ausgaben = [], menge = 0) {
+  const liste = [...(ausgaben || [])]
+    .filter((b) => b && b.ts && !b.storniert && !b.fehlgeschlagen)
+    .sort((x, y) => String(y.ts).localeCompare(String(x.ts)));
+  if (!liste.length) return null;
+  let rest = Math.round((Number(menge) || 0) * 100) / 100;
+  if (!(rest > 0)) return null;
+  let seit = null;
+  for (const b of liste) {
+    seit = b.ts;
+    rest = Math.round((rest - (mengeZahl(b.menge) || 0)) * 100) / 100;
+    if (rest <= 0) break;
+  }
+  // Moins de sorties tracées que de matériel dehors (retour booké par le Lager
+  // sur une autre écriture, reprise d'inventaire) : la plus ancienne reste la
+  // réponse la plus honnête — jamais `null` quand une sortie existe.
+  return seit;
+}
+
 /** Rückgaben offen : chaque (article × Baustelle) encore dehors, depuis quand,
  *  et si le chantier est déjà terminé (→ à récupérer d'urgence). Tri : urgents
  *  d'abord, puis les plus anciens. */
@@ -989,14 +1036,13 @@ export function offeneRueckgaben(inventar = [], bewegungen = [], weeks = [], now
     const st = artikelStand(a, bewegungen);
     for (const [baustelle, menge] of Object.entries(st.jeBaustelle)) {
       const ausg = (bewegungen || [])
-        .filter((b) => b.artikelId === a.id && b.typ !== "rueckgabe" && (clean(b.baustelle) || "—") === baustelle && b.ts)
-        .map((b) => b.ts).sort();
+        .filter((b) => b.artikelId === a.id && b.typ !== "rueckgabe" && (clean(b.baustelle) || "—") === baustelle && b.ts);
       const ende = baustelleEnde(weeks, baustelle);
       // Rückgaben déjà soumises à la Prüfung (photo envoyée, en attente de
       // Freigabe) : elles ne comptent plus comme « à réclamer » à 100 %.
       const inPruefung = Math.min(menge, offeneRueckgabeMenge(rueckgaben, { artikelId: a.id, baustelle }));
       out.push({ artikelId: a.id, name: a.name, code: matArtikelCode(a),
-        baustelle, menge, inPruefung, seit: ausg[0] || null, ende: ende ? ende.toISOString() : null,
+        baustelle, menge, inPruefung, seit: seitFuerMenge(ausg, menge), ende: ende ? ende.toISOString() : null,
         ueberfaellig: !!(ende && ende < now) });
     }
   }
@@ -1267,14 +1313,16 @@ export function meinMaterial(inventar, bewegungen, maName) {
   if (!name) return [];
   const invById = new Map((inventar || []).map((a) => [a.id, a]));
   const je = {};
-  const seit = {};
+  // n°290 : on garde les SORTIES, pas seulement la plus ancienne date — la
+  // date se déduit ensuite de ce qui est ENCORE chez lui (`seitFuerMenge`).
+  const ausgJe = {};
   for (const b of bewegungen || []) {
     const mine = (b.typ === "ausgabe" && clean(b.empfaenger).toLowerCase() === name)
       || (b.typ === "rueckgabe" && clean(b.wer).toLowerCase() === name);
     if (!mine) continue;
     const k = `${b.artikelId}|${clean(b.baustelle) || "—"}`;
     je[k] = (je[k] || 0) + (b.typ === "rueckgabe" ? -1 : 1) * (mengeZahl(b.menge) || 0);
-    if (b.typ === "ausgabe" && b.ts && (!seit[k] || b.ts < seit[k])) seit[k] = b.ts;
+    if (b.typ === "ausgabe" && b.ts) (ausgJe[k] || (ausgJe[k] = [])).push(b);
   }
   const out = [];
   for (const [k, v] of Object.entries(je)) {
@@ -1295,7 +1343,10 @@ export function meinMaterial(inventar, bewegungen, maName) {
       if (menge <= 0) continue;
     }
     out.push({ artikelId, name: a ? a.name : artikelId, code: a ? matArtikelCode(a) : "",
-      kategorie: a ? a.kategorie : "sonstiges", baustelle, menge, seit: seit[k] || null });
+      kategorie: a ? a.kategorie : "sonstiges", baustelle, menge,
+      // n°290 : la date de CE qui est encore chez lui — pas celle d'une remise
+      // qu'il a déjà rendue ou transférée ailleurs.
+      seit: seitFuerMenge(ausgJe[k] || [], menge) });
   }
   return out.sort((x, y) => String(x.name).localeCompare(String(y.name)));
 }

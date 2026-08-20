@@ -288,3 +288,24 @@ l'unité n'a pas eu lieu. Écrire un `PASS` ici serait un mensonge de registre.
 qui décrit fidèlement la production d'aujourd'hui serait faux dans l'autre sens.
 La bascule est **conditionnée au déploiement**, et elle est écrite ici pour que
 le worker qui déploiera ne l'oublie pas.
+
+---
+
+## TEST 61 — UMBUCHUNG A → B · 20.08.2026
+
+| unité | verdict | fraîcheur | commit | build | profils / écrans | faits d'autorité | preuve |
+|---|---|---|---|---|---|---|---|
+| **TEST 61** (7 clauses) | **PASS-JOUÉ** | **FRESH** | `29e87d2d` (état joué) | **`index-B2n9kXbV.js`** | Geschäftsführung ▸ Material-QR (`Übersicht`, `Journal`, `Artikel`) · **Mitarbeiter-Ansicht** ▸ `T4-MA-STORNO` et `Alex Nguefack` ▸ `Material` + cloche | `artikelStand.jeBaustelle` (T12-C 6→4, T12-A 0→2) · `Lager` immobile à 4 · `bewegungen` 56→58 · `uebergabeArt: depot` → `empfangBestaetigt` · `materialAusgegebenNotif` | corps ledgerA « TEST 61 », valeurs citées ; console `error` 0 ; 4 136 `/rest/v1/` tous `[200]` |
+| `n°290` | **corrigé au dépôt, NON DÉPLOYÉ** | *(pas de fraîcheur — rien n'est en production)* | ce tick | — | — | `seitFuerMenge` (autorité unique) | banc 12/12, rouge-avant 8/12 |
+
+**Empreinte** — `modules/material/logic.js` : `seitFuerMenge` (neuf),
+`offeneRueckgaben`, `meinMaterial` modifiés. Toute preuve écran citant un
+`seit` de position devient **STALE au déploiement** : `MaterialVerfolgung`,
+`MaterialMaBereich`, `BaustellenPostfach`, `legacy/App.jsx` (2 lectures).
+
+**Corrélation** — `P-K61-20260820-001` (T12-C → T12-A, 2 pcs, destinataire
+**planifié** `T4-MA-STORNO`) · `P-K61-20260820-002` (T12-A → T12-C, 2 pcs,
+destinataire **non planifié** `Alex Nguefack` + motif d'écart). Objets réels :
+article `P-TEST40-Kegel` = `8437e1c3-1789-4b3f-974c-2f37c4dafd86` (`M-DAFD86`).
+Les 4 mouvements restent au journal (un mouvement ne s'efface pas) ; aucun
+objet neuf, aucun compte touché.

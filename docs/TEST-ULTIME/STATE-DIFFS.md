@@ -3437,3 +3437,31 @@ formulaire ouvert, bouton actif, aucun avertissement). La capture *par
 consigné comme **artefact d'outil**, pas comme défaut de l'application ; la
 capture pleine page l'a remplacée et les valeurs ci-dessus viennent du DOM,
 pas de l'image.
+
+---
+
+## TEST 61 — UMBUCHUNG A → B · 20.08.2026 · `P-K61-20260820-001` / `-002`
+
+**BEFORE** — `P-TEST40-Kegel` : **4 im Lager · 6 draußen**, les 6 sur `T12-C`
+(porteur `Alex Nguefack`). KPI `ARTIKEL DRAUSSEN 1 · BAUSTELLEN MIT MATERIAL 1
+· MENGE DRAUSSEN 6 · ÜBERFÄLLIG 0`. `RÜCKGABEN OFFEN (1)`. Journal **56**.
+
+**ACTION** — ① `transferBuchen` 2 pcs `T12-C → T12-A`, destinataire planifié
+`T4-MA-STORNO` ; ② confirmation de réception par le porteur ; ③
+`transferBuchen` 2 pcs `T12-A → T12-C`, destinataire NON planifié
+`Alex Nguefack` + motif d'écart ; ④ confirmation par `Alex Nguefack`.
+
+**AFTER (après ①)** — T12-C **4**, T12-A **2**, Lager **4**, MENGE DRAUSSEN
+**6**, BAUSTELLEN **2**, `RÜCKGABEN OFFEN (2)`, Journal **58**.
+**AFTER (sol rendu)** — T12-C **6**, T12-A absent, Lager **4**, KPI **1/1/6/0**,
+`RÜCKGABEN OFFEN (1)` — identique au BEFORE.
+
+**EXPECTED_CHANGES** — deux mouvements par transfert (une `rueckgabe` sur la
+source, une `ausgabe` sur la cible, même `transferId`) ; le chantier change,
+la quantité dehors **ne change pas** ; une notification au destinataire ; une
+confirmation à obtenir avant que la ligne quitte `UNTERWEGS`.
+
+**UNEXPECTED_CHANGES** — **UN** : la date `seit` de la position d'arrivée, née
+à 07:35, s'affiche « 14.08.2026 » (Lager) et « 14.08.2026, 08:48 » (porteur).
+→ défaut **`n°290`**, famille (ii), corrigé au dépôt, non déployé.
+Rien d'autre n'a bougé : ni euro, ni heure, ni statut de Schicht, ni compte.

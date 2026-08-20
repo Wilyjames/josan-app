@@ -1611,3 +1611,34 @@ sur les deux écrans). Aucun nœud Fuhrpark ne devient `STALE`.
 **DETTE DE PREUVE OUVERTE PAR CES ARÊTES** : au déploiement, la clause ⑤ du
 TEST 60 devient `STALE` (elle a été jouée sur l'écran d'avant) et doit être
 rejouée — inscrit à la `RETEST-QUEUE`, ligne `P3` l.137.
+
+---
+
+## Arêtes établies par le TEST 61 (mesurées, pas supposées) · 20.08.2026
+
+```
+MaterialVerfolgung.jsx#transferFormular
+  -> hooks.js#transferBuchen -> repository.js#transferBuchen
+      -> bewegungen[rueckgabe(source)] + bewegungen[ausgabe(cible, depot)]  (meme transferId)
+      -> logEreignis(material/transfer)            -> ecran « Journal » (Material-QR)
+      -> materialAusgegebenNotif(empfaengerId)     -> cloche du Mitarbeiter
+  -> logic.js#artikelStand.jeBaustelle             -> KPI + « RUECKGABEN OFFEN » + ECHTZEIT
+MaterialMaBereich.jsx -> hooks.js#uebergabeBestaetigen -> repository.js#uebergabeBestaetigen
+      -> bewegung.empfangBestaetigt = true
+      -> ECHTZEIT-UEBERSICHT : UNTERWEGS -> ZUGEWIESEN
+      -> Journal : l'action « Nicht angekommen » disparait
+
+logic.js#seitFuerMenge            (NOEUF, n290 - autorite unique du fait « depuis quand »)
+  -> logic.js#offeneRueckgaben.seit -> MaterialVerfolgung.jsx l.653
+                                    -> BaustellenPostfach.jsx l.813
+                                    -> legacy/App.jsx l.3159, l.6508
+  -> logic.js#meinMaterial.seit     -> MaterialMaBereich.jsx l.225
+  -> ET la CLE DE TRI de offeneRueckgaben (l'ordre que le Lager voit)
+
+legacy/App.jsx#MaViewSwitch (l.1277-1285) -> setViewAsMa -> MA(viewAs)
+  -> MaterialMaBereich ATTEIGNABLE sans compte Mitarbeiter   (leve la reserve (r))
+```
+
+**Conséquence de dette** : au déploiement du `n°290`, toute preuve écran citant
+un `seit` de position devient **STALE** (cinq écrans ci-dessus) ; la ligne `P2`
+de la RETEST-QUEUE porte la re-mesure minimale.

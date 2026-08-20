@@ -863,3 +863,36 @@ coupée entre l'imprimeuse et le lecteur manuel. Rétablie au dépôt.
 **PORTÉE NON DÉPLOYÉE** : en production, `M-MAGNET` ouvre toujours
 « FA Magnet » en silence et `M-DAFD86-001` ne trouve toujours rien. La
 lignée est rétablie **au dépôt**, pas à l'écran — gel `Q4`.
+
+---
+
+## TEST 61 — UMBUCHUNG A → B · 20.08.2026
+
+**ÉVÉNEMENT → EFFET, prouvé aux deux bouts (aucun maillon supposé) :**
+
+`⇄ Transferieren` (écran `MaterialVerfolgung`, liste des retours ouverts)
+→ `mat.transferBuchen` (`hooks.js` l. 52) → `materialRepository.transferBuchen`
+(`repository.js` l. 469) → **deux** écritures `bewegungen` de même `transferId`
+(`rueckgabe` sur la source, `ausgabe` `uebergabeArt: "depot"` sur la cible)
+→ `logEreignis({domaene:"material", aktion:"transfer"})` → **journal 56 → 58**
+→ `materialAusgegebenNotif(empfaengerId)` → **cloche du destinataire**
+(« Material übernommen · P-TEST40-Kegel · 2 Stück · T12-A », âge « 5 Min. »)
+→ écran du porteur : **`ÜBERGABE AM EINSATZORT BESTÄTIGEN (1)`**
+→ `uebergabeBestaetigen(id, maName, {annahme:"voll"})`
+→ `empfangBestaetigt: true` → **côté Lager**, `⚠ Nicht angekommen` disparaît
+du journal et la ligne passe **`UNTERWEGS` → `ZUGEWIESEN`**.
+
+**Le déclencheur EXISTE et il est appelé** — c'est la contre-épreuve de la
+famille (iii) sur ce chemin : le `n°142` avait trouvé `uebergabeArt: "direkt"`
+écrit **en dur** dans `transferBuchen`, ce qui **fermait** la confirmation ; la
+mesure du 20.08 montre `depot` par défaut et la confirmation réellement offerte,
+notifiée, jouée et visible aux deux bouts.
+
+**LIGNAGE — le fait « depuis quand cette position est-elle dehors ».**
+Autorité **unique** depuis le `n°290` : `material/logic.js#seitFuerMenge`.
+Écrivains du fait sous-jacent : `bewegungBuchen` et `transferBuchen` (les `ts`
+des `ausgabe`). Lecteurs : `offeneRueckgaben` (Lager) et `meinMaterial`
+(porteur). Consommateurs d'écran : `MaterialVerfolgung` l.653 ·
+`MaterialMaBereich` l.225 · `BaustellenPostfach` l.813 · `legacy/App.jsx`
+l.3159 et l.6508. **Avant le `n°290` il y avait DEUX calculs pour le même
+fait** — et tous deux comptaient des sorties éteintes.
