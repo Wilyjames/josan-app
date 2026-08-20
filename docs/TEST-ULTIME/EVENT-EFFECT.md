@@ -657,3 +657,28 @@ quantité d'article là où le fait est une unité**.
 « zurück ins Lager ». Le déclencheur distingue donc bien les deux issues, et la
 quantité citée est celle qui revient — jamais `erhalten || gesamt` (règle
 `n°144`).
+
+---
+
+## 20.08.2026 · `n°293` — LE GESTE DU COMPTOIR QUI N'ARRIVAIT PAS CHEZ LA PERSONNE
+
+Chaîne mesurée à l'écran, de bout en bout, sur `index-DNwK51yk.js` :
+
+| maillon | ce qui se passe | mesuré |
+|---|---|---|
+| geste | `MaterialAktionSheet` ▸ `↩ Zurücknehmen`, opérateur **Geschäftsführung**, unité 3 | mouvement du 20.08 10:45 (posé au tick précédent) |
+| écriture | `repository.js#bewegungBuchen({typ:"rueckgabe", einheitNr:3, wer:"Geschäftsführung"})` — `menge` forcée à **1** dès qu'une unité est portée | déjà en base |
+| déclencheur | **aucun** — le fait est une **dérivation pure** des `bewegungen`, recalculée à chaque rendu | c'est pourquoi la correction n'a rien écrit |
+| consommateur 1 | `#einheitHalter` → `#meinMaterial` → `MaterialMaBereich` | `NOCH BEI MIR (0)`, KPI `0 · 0 · 0 · 0`, badge éteint |
+| consommateur 2 | `#einheitTraeger` → `#traegerAnteile` → `echtzeitUebersicht` | `6 · Alex Nguefack`, la ligne du rendeur a disparu |
+| consommateur 3 | `#meinVerlauf` | `MEIN VERLAUF` 19 → **20** : `↩ zurückgebracht · T12-C · 1 · 10:45` |
+
+**CE QUE CE CAS AJOUTE À LA CHASSE (iii).** Le défaut n'était **pas** un
+déclencheur manquant : l'écriture existait, elle était juste, elle était
+horodatée, et trois écrans la lisaient — mais aucun ne la **reconnaissait**
+comme la sienne, parce qu'ils comparaient un `wer` au lieu de suivre l'objet.
+C'est la famille **(ii)** dans sa forme la plus coûteuse : la donnée est là,
+lisible, gratuite, et six mois de rendus peuvent passer sans que personne la
+lise. Le repère pour la prochaine fois : **quand une écriture porte un
+identifiant d'objet (`einheitNr`, un id de pièce, un numéro de série), tout
+lecteur qui raisonne en quantité est suspect.**

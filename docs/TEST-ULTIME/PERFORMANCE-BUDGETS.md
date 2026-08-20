@@ -27,3 +27,27 @@ Mesures candidates :
 - export lourd.
 
 A14 établit d'abord le contexte de mesure avant de juger une régression.
+
+---
+
+## Suite complète — relevé du 20.08 (tick `n°293`), au titre de la ligne `P3` l.106
+
+| mesure | valeur |
+|---|---|
+| `Test Files` / `Tests` | **549 / 549** · **8427 / 8427** verts |
+| `Duration` | **120,20 s** |
+| `transform` | 30,49 s |
+| `import` cumulé | **300,50 s** |
+| `timed out` | **0** |
+
+**LECTURE HONNÊTE.** La ligne `P3` l.106 (`n°285`) s'est fermée sur trois
+courses consécutives dont l'`import` cumulé restait sous 200 s (131,85 · 159,74 ·
+191,36). **Celle-ci monte à 300,50 s** — la borne `test.maxWorkers: 4` tient
+toujours (aucune expiration, et c'était ça la contre-mesure), mais le budget
+d'`import` que la clôture citait n'est **plus** respecté. Ce n'est pas une
+régression prouvée : la suite a grossi (549 fichiers ce tick, +1 banc), et
+l'`import` cumulé additionne les workers, donc il croît mécaniquement avec le
+nombre de fichiers. **Ce qui est mesuré et vaut promesse : `timed out = 0`.**
+Ce qui reste à surveiller, et qui est écrit ici pour ne pas se raconter
+d'histoire : si une expiration revient, on lit la **durée de chaque rouge**
+avant tout autre geste (leçon du `n°271`).

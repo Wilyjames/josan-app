@@ -661,6 +661,62 @@ export function einheitSaldo(artikelId, einheitNr, bewegungen = []) {
 export const einheitDraussen = (artikelId, einheitNr, bewegungen = []) =>
   einheitSaldo(artikelId, einheitNr, bewegungen) > 0;
 
+// ------------------------------------------------------------------
+//  n°293 (20.08) — L'UNITÉ RENTRE AU LAGER, ET LE MITARBEITER LA TIENT
+//  TOUJOURS.
+//
+//  Mesuré en production : l'unité n° 3 de `P-TEST40-Kegel` (`M-DAFD86-003`)
+//  remise à T4-MA-STORNO sur `T12-C` à 10:41, reprise par le LAGER à 10:45.
+//  Côté entrepôt tout est juste — `4 im Lager · 6 draußen`, et le juge
+//  d'unité dit « bereits im Lager ». Côté personne, rien n'a bougé :
+//  « NOCH BEI MIR (1) … seit 10:41 », badge d'onglet à 1, et l'aperçu du
+//  suivi donnait `1` à T4-MA-STORNO et `5` à Alex Nguefack — qui en portait
+//  SIX. La même unité est `im Lager` pour l'entrepôt et `bei mir` pour
+//  l'homme : invariants STATUS et IDENTITY.
+//
+//  CAUSE, famille (ii) — une valeur que personne ne lit. Les soldes
+//  personnels (`meinMaterial`, `traegerAnteile`) nettent par ARTICLE ×
+//  Baustelle et ne décomptent une Rückgabe qu'au nom de son `wer` — or une
+//  reprise par le Lager porte le `wer` de l'OPÉRATEUR. Le garde-fou de
+//  réconciliation existait déjà mais il est article-level :
+//  `min(1 chez lui, 6 réellement dehors) = 1`, donc six pièces NON
+//  numérotées masquent le retour de l'unité 3. L'`einheitNr` est écrit sur
+//  le mouvement depuis le n°287 et AUCUN de ces lecteurs ne le lisait.
+//
+//  LA RÈGLE : une unité numérotée est un OBJET, pas une quantité. Elle est
+//  chez le destinataire de sa DERNIÈRE Ausgabe, et chez PERSONNE dès qu'une
+//  Rückgabe la ramène — quel que soit l'auteur de l'écriture. C'est la même
+//  doctrine que le n°288 (« tenir le cône n° 7 n'a jamais empêché de prendre
+//  le n° 8 »), appliquée cette fois au solde des personnes.
+//
+//  UNE SEULE AUTORITÉ ICI, TROIS LECTEURS : `meinMaterial` (l'écran du MA,
+//  son KPI, le badge d'onglet, et le garde de `rueckgabeEinreichen`),
+//  `traegerAnteile` (l'aperçu du suivi, la relance « Rückgabe fällig », la
+//  survie de « Material übernommen ») et `meinVerlauf` (le registre
+//  personnel). Trois calculs séparés du même fait finissent par diverger —
+//  DATA-LINEAGE.
+// ------------------------------------------------------------------
+/** La dernière Ausgabe de CETTE unité (≤ `bis` quand on remonte au moment
+ *  d'un mouvement) — le mouvement lui-même, pour que l'appelant y lise
+ *  `empfaenger`, `empfaengerId`, `baustelle`, `ts`. `null` si jamais sortie. */
+export function einheitTraeger(artikelId, einheitNr, bewegungen = [], bis = null) {
+  if (artikelId == null || einheitNr == null) return null;
+  const unit = Number(einheitNr);
+  if (!(unit > 0)) return null;
+  const grenze = bis == null ? null : String(bis);
+  return (bewegungen || [])
+    .filter((b) => b && b.artikelId === artikelId && Number(b.einheitNr) === unit
+      && b.typ === "ausgabe" && b.ts && (!grenze || String(b.ts) <= grenze))
+    .sort((x, y) => String(y.ts).localeCompare(String(x.ts)))[0] || null;
+}
+
+/** Qui la TIENT maintenant : le mouvement de sa dernière Ausgabe, ou `null`
+ *  si elle est rentrée (`einheitSaldo ≤ 0`) — chez personne, donc. */
+export function einheitHalter(artikelId, einheitNr, bewegungen = []) {
+  return einheitDraussen(artikelId, einheitNr, bewegungen)
+    ? einheitTraeger(artikelId, einheitNr, bewegungen) : null;
+}
+
 /** Le refus nommé, ou null si le geste est possible. Le repository refuse
  *  l'écriture avec, l'écran grise le bouton avec : UNE SEULE FOIS LA RÈGLE. */
 export function einheitFehler({ artikelId, einheitNr, typ }, bewegungen = []) {
@@ -1137,7 +1193,15 @@ export function traegerAnteile(bewegungen, { artikelId, baustelle, menge } = {},
   const saldo = new Map(); const letzteJe = new Map();
   for (const b of aufBs) {
     if (b.storniert || b.fehlgeschlagen || istAusgeschlossen(b)) continue;
-    const wer = clean(b.typ === "rueckgabe" ? b.wer : b.empfaenger);
+    // n°293 — UNE UNITÉ NUMÉROTÉE DÉCHARGE CELUI QUI LA TENAIT, pas l'auteur
+    // de l'écriture : une reprise par le Lager porte le `wer` de l'opérateur,
+    // qui n'a jamais rien porté. Sans ça le solde du porteur restait positif et
+    // sa part était prise sur celle de son voisin — mesuré en production le
+    // 20.08 : `1` à T4-MA-STORNO, qui avait rendu son cône, et `5` à Alex
+    // Nguefack, qui en portait SIX. Le registre de l'unité est l'autorité.
+    const halterBei = b.typ === "rueckgabe" && b.einheitNr != null
+      ? einheitTraeger(b.artikelId, b.einheitNr, bewegungen, b.ts) : null;
+    const wer = clean(halterBei ? halterBei.empfaenger : (b.typ === "rueckgabe" ? b.wer : b.empfaenger));
     if (!wer) continue;
     const k = wer.toLowerCase();
     saldo.set(k, (saldo.get(k) || 0) + (b.typ === "rueckgabe" ? -1 : 1) * (mengeZahl(b.menge) || 0));
@@ -1316,16 +1380,34 @@ export function meinMaterial(inventar, bewegungen, maName) {
   // n°290 : on garde les SORTIES, pas seulement la plus ancienne date — la
   // date se déduit ensuite de ce qui est ENCORE chez lui (`seitFuerMenge`).
   const ausgJe = {};
+  // n°293 : les unités NUMÉROTÉES ne se nettent pas — chacune est un objet, et
+  // c'est le registre de l'unité (`einheitHalter`) qui dit chez qui elle est.
+  const einheitenJe = {};
   for (const b of bewegungen || []) {
     const mine = (b.typ === "ausgabe" && clean(b.empfaenger).toLowerCase() === name)
       || (b.typ === "rueckgabe" && clean(b.wer).toLowerCase() === name);
     if (!mine) continue;
     const k = `${b.artikelId}|${clean(b.baustelle) || "—"}`;
+    if (b.einheitNr != null) {
+      // Le RETOUR d'une unité ne se compte pas ici : qu'il soit booké par moi
+      // ou par le Lager, c'est le registre de l'unité qui tranche — sinon le
+      // même retour serait décompté deux fois, ou pas du tout.
+      if (b.typ !== "ausgabe") continue;
+      const halter = einheitHalter(b.artikelId, b.einheitNr, bewegungen);
+      if (halter !== b) continue;   // rentrée au Lager, ou ressortie chez un autre
+      (einheitenJe[k] || (einheitenJe[k] = new Set())).add(Number(b.einheitNr));
+      if (b.ts) (ausgJe[k] || (ausgJe[k] = [])).push(b);
+      continue;
+    }
     je[k] = (je[k] || 0) + (b.typ === "rueckgabe" ? -1 : 1) * (mengeZahl(b.menge) || 0);
     if (b.typ === "ausgabe" && b.ts) (ausgJe[k] || (ausgJe[k] = [])).push(b);
   }
   const out = [];
-  for (const [k, v] of Object.entries(je)) {
+  for (const k of new Set([...Object.keys(je), ...Object.keys(einheitenJe)])) {
+    // Les pièces sans numéro (solde par article × Baustelle) PLUS les unités
+    // qui sont encore nommément chez lui — un mouvement d'unité vaut 1 pièce
+    // (le repository force `menge = 1` dès qu'une `einheitNr` est portée).
+    const v = Math.max(0, je[k] || 0) + (einheitenJe[k] ? einheitenJe[k].size : 0);
     let menge = Math.round(Math.max(0, v) * 100) / 100;
     if (menge <= 0) continue;
     const idx = k.lastIndexOf("|");
@@ -1335,6 +1417,10 @@ export function meinMaterial(inventar, bewegungen, maName) {
     // bookée par l'opérateur, wer ≠ MA), la part personnelle est plafonnée par
     // ce qui est RÉELLEMENT encore dehors sur cette Baustelle — sinon la carte
     // « Noch bei mir » (et le badge) resteraient affichés pour toujours.
+    // n°293 : ce plafond RESTE, mais il n'est plus le seul garde-fou — il est
+    // article-level, donc aveugle dès qu'une pièce non numérotée masque le
+    // retour d'une unité. Les unités, elles, sont désormais jugées une par une
+    // au-dessus ; ce plafond ne rattrape plus que les pièces sans numéro.
     if (a) {
       const st = artikelStand(a, bewegungen);
       const key = Object.keys(st.jeBaustelle).find((bb) => normName(bb) === normName(baustelle));
@@ -1373,8 +1459,20 @@ export function meinVerlauf(bewegungen, rueckgaben, { maId = null, maName = "", 
   const scans = (bewegungen || []).filter(meins);
   const meineAusgaben = new Set(scans.filter((b) => b.typ === "ausgabe").map((b) => b.id));
   // Ce qui me DÉCHARGE m'appartient aussi, quel que soit l'auteur de l'écriture.
+  // n°293 : le lien explicite (`stornoVon`/`fehlschlagVon`/`annahmeVon`) ne
+  // couvre pas la reprise ORDINAIRE d'une unité au comptoir du Lager — elle
+  // n'annule rien, elle rend. Mesuré en production le 20.08 : « mitgenommen ·
+  // T12-C · 1 · 10:41 » sans le retour de 10:45, alors que l'unité était au
+  // Lager. Le registre de l'unité rétablit le lien que l'écriture ne porte pas.
+  const meineEinheit = (b) => {
+    if (b.einheitNr == null) return false;
+    const ausg = einheitTraeger(b.artikelId, b.einheitNr, bewegungen, b.ts);
+    // Sans `id` on ne prouve rien : on compare l'objet, jamais un `undefined`.
+    return !!ausg && (ausg.id ? meineAusgaben.has(ausg.id) : clean(ausg.empfaenger).toLowerCase() === name);
+  };
   const entlastung = (bewegungen || []).filter((b) => b.typ === "rueckgabe" && !meins(b)
-    && [b.stornoVon, b.fehlschlagVon, b.annahmeVon].some((ref) => ref && meineAusgaben.has(ref)));
+    && ([b.stornoVon, b.fehlschlagVon, b.annahmeVon].some((ref) => ref && meineAusgaben.has(ref))
+      || meineEinheit(b)));
   const pruefungen = (rueckgaben || [])
     .filter((r) => (maId && r.maId === maId) || (name && clean(r.maName).toLowerCase() === name))
     .map((r) => ({ ...r, id: `pruefung:${r.id}`, typ: "pruefung", ts: r.pruefTs || r.createdAt }));

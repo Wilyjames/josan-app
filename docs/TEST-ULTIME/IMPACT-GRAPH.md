@@ -1764,3 +1764,55 @@ MaterialAktionSheet.jsx ▸ ÜBERGABEART = "depot"
 **Lignes `STALE` ouvertes par ce tick : aucune.** Aucun code n'a été modifié —
 une re-mesure ne déplace aucun nœud. Les stocks, les euros et les heures sont
 inchangés (différentiel fermé aux trois temps).
+
+---
+
+## 20.08.2026 · `n°293` — LE REGISTRE DE L'UNITÉ DEVIENT UN NŒUD, ET TROIS LECTEURS S'Y BRANCHENT
+
+**Nœud neuf (autorité)** :
+```
+material/logic.js#einheitSaldo      (existait, lu par le seul einheitFehler)
+  → #einheitTraeger   [NEUF]   la derniere Ausgabe de l'unite (bornable a un ts)
+  → #einheitHalter    [NEUF]   le porteur actuel, null si l'unite est rentree
+```
+
+**Arêtes câblées ce tick** (chacune mesurée à l'écran, pas déduite) :
+```
+repository.js#bewegungBuchen({typ:"rueckgabe", einheitNr})   [ECRIVAIN]
+  → #einheitHalter
+      → #meinMaterial
+          → MaterialMaBereich.jsx   NOCH BEI MIR + KPI        [MESURE 11:49]
+          → legacy/App.jsx#maMatOffen  badge d'onglet          [MESURE 11:49]
+          → repository.js#rueckgabeEinreichen  (garde)         [BANC ⑫]
+      → #meinVerlauf
+          → MaterialMaBereich.jsx   MEIN VERLAUF 19 → 20       [MESURE 11:49]
+  → #einheitTraeger
+      → #traegerAnteile
+          → #echtzeitUebersicht → MaterialVerfolgung.jsx       [MESURE 11:50]
+          → MaterialWaechter.jsx#traegerVon
+              → ereignisse.js#rueckgabeFaelligNotifikationen   [BANC ⑬ ⑭]
+              → ereignisse.js#hinfaelligeUebernommenIds        [BANC ⑮]
+```
+
+**Arête EXAMINÉE ET ÉCARTÉE** (elle n'existe pas, on l'a vérifiée) :
+`#offeneRueckgabeMenge` ne lit pas `bewegungen` — il part de `rueckgaben`.
+Aucune dépendance au registre de l'unité, aucune ligne `STALE` de ce côté.
+
+**Arête MESURÉE ET LAISSÉE OUVERTE** (`n°294`) :
+```
+#letzterEmpfaenger   (ignore les rueckgaben par construction)
+  → MaterialVerfolgung.jsx l. 641-642, 654
+      → puce « 👤 zuletzt bei … »
+      → maByName(empf) → le contact que le bloc propose d'ecrire
+```
+
+**LIGNES `STALE` OUVERTES PAR CE TICK.** `material/logic.js` a changé, donc tout
+`PASS` dont la preuve traverse `meinMaterial`, `traegerAnteile` ou `meinVerlauf`
+est à re-examiner. Traversée faite : les preuves concernées sont celles des
+`n°157`, `n°264`, `n°265`, `n°268`, `n°288`, `n°290`, `n°291` — **toutes
+re-jouées au banc ce tick** (suite complète 8427/8427, dont leurs bancs
+d'origine) **et deux d'entre elles re-jouées à l'écran** (la carte du MA, le
+`seit` d'Alex à 07:45 = territoire du `n°290`). **Aucune ligne `STALE` ne reste
+ouverte** : l'ancien comportement n'est modifié QUE là où un `einheitNr` est
+porté par le mouvement — un dépôt sans numéro suit exactement le chemin d'avant
+(banc ⑨, non-régression `n°157`).

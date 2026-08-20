@@ -3710,3 +3710,49 @@ aucun autre article n'a bougé. **Invariant MATERIAL fermé :
 `P-K62-ablageort.png` (147 octets). Ils **sont la preuve** et s'annulent
 mutuellement au stock — même statut que `P-K62-20260820-002` du tick de 08:39.
 **Rien à nettoyer.**
+
+---
+
+## 20.08.2026 · `n°293` — LE DIFF D'UNE CORRECTION QUI N'ÉCRIT RIEN
+
+Cas rare et instructif : la mutation n'est pas une écriture, c'est un
+**déploiement**. Le `BEFORE` et le `AFTER` portent sur les mêmes octets en base.
+
+**BEFORE** — `index-CsxoSj3H.js`, 11:38 :
+
+| lecteur | valeur |
+|---|---|
+| `MaterialMaBereich` (T4-MA-STORNO) | badge `Material 1` · KPI `1 · 1 · 1 · 0` · `NOCH BEI MIR (1)` · `P-TEST40-Kegel · 1 · T12-C · seit 10:41` |
+| `MEIN VERLAUF` | **19** lignes, `mitgenommen · T12-C · 10:41` sans retour |
+| `echtzeitUebersicht` | `1 · T4-MA-STORNO · T12-C` **+** `5 · Alex Nguefack · T12-C` |
+| `RÜCKGABEN OFFEN` | `6 draußen · seit 20.08.2026` |
+| `artikelStand` | `4 im Lager · 6 draußen · gesamt 10` |
+
+**ACTION** — aucun geste métier. `npm run build` (`✓ 3.50s`) puis `npm run
+deploy` (31 fichiers, version `20c2e7ab-…`), rechargement, `script[src]` et
+`/index.html` en `no-store` concordant sur `index-DNwK51yk.js`.
+
+**AFTER** — 11:49 → 11:56 :
+
+| lecteur | valeur |
+|---|---|
+| `MaterialMaBereich` (T4-MA-STORNO) | badge **absent** · KPI **`0 · 0 · 0 · 0`** · **`NOCH BEI MIR (0)`** « ✓ Alles zurückgegeben » |
+| `MEIN VERLAUF` | **20** lignes — la neuve : `↩ zurückgebracht · T12-C · 1 · 20.08.2026, **10:45**` |
+| `echtzeitUebersicht` | **`6 · Alex Nguefack · T12-C`**, ligne `T4-MA-STORNO` disparue |
+| `MaterialMaBereich` (Alex Nguefack) | `NOCH BEI MIR (1)` · **`6`** · `T12-C` · `seit 07:45` · KPI `1 · **6** · 1 · 0` |
+| `RÜCKGABEN OFFEN` | `6 draußen · seit 20.08.2026` — **inchangé** |
+| `artikelStand` | `4 im Lager · 6 draußen · gesamt 10` — **inchangé** |
+
+**EXPECTED_CHANGES** : les soldes PERSONNELS se redistribuent (`1 + 5 = 6` →
+`0 + 6 = 6`) ; le registre personnel gagne la ligne de décharge qui existait
+déjà en base ; le badge s'éteint.
+
+**UNEXPECTED_CHANGES : AUCUN.** Ni le stock, ni la position, ni un autre
+chantier, ni un autre article, ni un autre porteur. La ligne « Plan (Mosaik) »
+(`3 · T4-MA-STORNO · 17.02.2027`), qui vient du PLAN et non des mouvements, est
+identique caractère pour caractère.
+
+**LA PREUVE QUE RIEN N'A ÉTÉ ÉCRIT** : `6 draußen` et `10 = 4 + 6` avant comme
+après. Une « correction à la main » de la carte fantôme aurait donné
+`5 im Lager · 5 draußen` — la corruption que la file avait explicitement
+interdite. Aucun `P-*` créé ce tick, **rien à nettoyer**.

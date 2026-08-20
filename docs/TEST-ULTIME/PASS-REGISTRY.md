@@ -416,3 +416,26 @@ objet neuf, aucun compte touché.
 | banc | aucun banc écrit ni rejoué — **aucun code modifié ce tick** ; le banc `n291` existant reste l'autorité de la règle |
 | ce qui reste | la clause ③ de la ligne : **le TEST 62 n'a toujours aucun corps**, il reste l'arrêt suivant du curseur en mode TESTS · artefact d'outil consigné : `transport dropped mid-call` sur le clic de confirmation, geste effectué, **aucune ré-entrée** (mesuré avant tout re-clic) |
 | preuves | `docs/AUTOPILOT/local/n291-remesure-01-pflicht-avant-le-geste.png` · `n291-remesure-02-fenetre-seulement-avec-motif.png` · `n291-remesure-03-refus-avec-motif-abouti.png` · `n291-remesure-04-avis-lager-zu-erledigen.png` · `n291-remesure-reseau.txt` (726 lignes, 725 `/rest/v1/` toutes `[200]`) |
+
+---
+
+## RETEST `P1` l.144 — `n°293` · l'unité rendue au Lager restait dans ses mains · 20.08.2026
+
+| champ | valeur |
+|---|---|
+| unité | RETEST `P1` l.144 — `n°293`, « l'unité rentre au Lager, et le Mitarbeiter la tient toujours » |
+| type | **correctif + re-mesure à l'écran**, dans le même tick |
+| verdict | **PASS-JOUÉ** |
+| freshness | **FRESH** — joué le 20.08 entre 11:38 (état AVANT) et 11:56 (état APRÈS) sur le build déployé pendant le tick |
+| commit | le présent commit (correctif `logic.js` + banc `n293` + preuve écran) |
+| build chargé en production | **AVANT `index-CsxoSj3H.js`** → **APRÈS `index-DNwK51yk.js`** — relu au `script[src]` de la page **et** dans `/index.html` récupéré en `cache: no-store` : les deux concordent |
+| profils / écrans | **Geschäftsführung** · `Mitarbeiter-Ansicht ▸ T4-MA-STORNO ▸ Material` (`MaterialMaBereich` : KPI, `NOCH BEI MIR`, `MEIN VERLAUF`, badge d'onglet) · `Mitarbeiter-Ansicht ▸ Alex Nguefack ▸ Material` (contre-épreuve) · `Material-QR` (`MaterialVerfolgung` : aperçu temps réel + `RÜCKGABEN OFFEN`) |
+| nœuds traversés | `material/logic.js#einheitTraeger` **(neuf)** · `#einheitHalter` **(neuf)** · `#meinMaterial` · `#traegerAnteile` · `#meinVerlauf` · `#einheitSaldo` · `#einheitDraussen` · `#einheitFehler` · `#artikelStand` · `#offeneRueckgaben` · `#seitFuerMenge` · `material/repository.js#bewegungBuchen` · `#rueckgabeEinreichen` · `notifications/ereignisse.js#rueckgabeFaelligNotifikationen` · `#hinfaelligeUebernommenIds` · `MaterialMaBereich.jsx` · `MaterialVerfolgung.jsx` · `MaterialWaechter.jsx` · `legacy/App.jsx#maMatOffen` (badge) |
+| faits autoritaires | **AVANT** — T4-MA-STORNO : badge `Material 1`, KPI `1 · 1 · 1 · 0`, `NOCH BEI MIR (1)` · `P-TEST40-Kegel · 1 · 🚧 T12-C · 🕒 seit 20.08.2026, 10:41`, `MEIN VERLAUF (19)` sans le retour ; aperçu du suivi `1 · T4-MA-STORNO · T12-C` + `5 · Alex Nguefack · T12-C`. **APRÈS** — badge **absent**, KPI **`0 · 0 · 0 · 0`**, **`NOCH BEI MIR (0)`** « ✓ Alles zurückgegeben — Du hast aktuell kein Lager-Material bei dir. », `MEIN VERLAUF (20)` avec **`↩ zurückgebracht · T12-C · 1 · 20.08.2026, 10:45`** ; aperçu **`6 · Alex Nguefack · T12-C · ZUGEWIESEN`**, ligne T4-MA-STORNO **disparue** ; contre-épreuve chez Alex : `NOCH BEI MIR (1)` · `6` · `🕒 seit 20.08.2026, 07:45`, KPI `1 · **6** · 1 · 0` ; `RÜCKGABEN OFFEN (1)` : **`6 draußen`**, inchangé |
+| empreinte | `material/logic.js` : `einheitTraeger`/`einheitHalter` (après `einheitDraussen`), `meinMaterial` (branche `einheitNr` + union des clés + plafond conservé), `traegerAnteile` (attribution du retour au porteur de l'unité), `meinVerlauf` (`meineEinheit`) · banc `src/modules/material/__tests__/n293-die-einheit-kam-zurueck-und-blieb-bei-ihm.test.js` (15 cas, UNIT + KETTE AMONT + KETTE AVAL) |
+| corrélation | aucune donnée créée — la preuve rejoue **`P-RT288-20260820-001`** (Ausgabe unité 3 à 10:41, Rückgabe Lager à 10:45), déjà en base. **AUCUNE écriture de ce tick** : la carte fantôme s'est éteinte par la seule règle |
+| invariants | **MATERIAL fermé et inchangé** : `10 = 4 im Lager + 6 draußen`, avant comme après — la correction **redistribue**, elle ne crée ni ne perd une pièce (`1+5 = 6` → `0+6 = 6`) · **STATUS refermé** : l'unité 3 est `im Lager` pour les deux côtés · **IDENTITY refermé** : un seul homme nommé porteur, celui qui porte · **SINGLE_SOURCE** : `einheitTraeger` est l'autorité, trois lecteurs la lisent |
+| console / réseau | console `error` **0** (0 erreur, 0 avertissement) · **233 appels `/rest/v1/`, tous `[200]`**, zéro 4xx/5xx |
+| banc | **ROUGE AVANT 9/15** sur le code de `HEAD` (`traegerAnteile` rendait `[['T4-MA-STORNO',1], …]`, la relance visait celui qui avait rendu, `rueckgabeEinreichen` acceptait un retour de plus) → **VERT APRÈS 15/15** · suite complète **8427/8427** verte, `eslint` propre, build `✓ built in 3.50s` |
+| ce qui reste | **`n°294` nommé ce tick, non corrigé** : `letzterEmpfaenger` ignore les retours, donc la puce « 👤 zuletzt bei … » de `RÜCKGABEN OFFEN` nomme encore `T4-MA-STORNO` — et c'est ce nom qui arme « den letzten Träger anschreiben ». Ligne `P2` neuve dans la file |
+| preuves | `docs/AUTOPILOT/local/n293-01-noch-bei-mir-0.png` · `n293-02-contre-epreuve-alex-6.png` · `n293-reseau.txt` (234 lignes, 233 `/rest/v1/` toutes `[200]`) · `BANC-n293-ROUGE-AVANT.log` · `BANC-n293.log` · `BANC-COMPLET-n293.log` · `BUILD-n293.log` · `DEPLOY-n293.log` |

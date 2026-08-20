@@ -1641,3 +1641,40 @@ Symétriquement, le refus **sans** motif ne tranche RIEN : la section reste
 sur le **`n°293`** — la même unité peut être `im Lager` pour l'entrepôt et
 `bei mir` pour le Mitarbeiter. Ce tick ne l'a ni corrigé ni aggravé : la carte
 fantôme a été relue **inchangée** après le sol rendu.
+
+---
+
+## STATUS + IDENTITY — RETEST `P1` l.144 (`n°293`) · **REFERMÉS le 20.08**
+
+Les deux invariants rouverts par le `n°288` sont refermés, mesurés à l'écran sur
+`index-DNwK51yk.js`.
+
+**STATUS.** La même unité n'a plus deux états. `M-DAFD86-003` est rentrée au
+comptoir du Lager à 10:45 ; l'entrepôt le disait déjà (`4 im Lager · 6
+draußen`, juge d'unité « bereits im Lager »), la personne le dit maintenant :
+`NOCH BEI MIR (0)`, KPI `0 offene Positionen · 0 Teile bei dir`, badge éteint.
+La **transition est tracée du côté de la personne** — c'est ce qui manquait :
+`MEIN VERLAUF` passe de 19 à 20 lignes et porte
+`↩ zurückgebracht · T12-C · 1 · 20.08.2026, 10:45`.
+
+**IDENTITY.** Un seul homme est nommé porteur, et c'est celui qui porte.
+L'aperçu du suivi rendait `1 · T4-MA-STORNO` **et** `5 · Alex Nguefack` pour six
+pièces qui étaient toutes chez Alex ; il rend désormais `6 · Alex Nguefack`, et
+la ligne de l'autre a disparu. La relance de retour suit la même autorité
+(banc ⑬ : aucune demande pour celui qui a rendu, six pièces réclamées à celui
+qui les a).
+
+**MATERIAL — fermé, et fermé DES DEUX CÔTÉS DE LA CORRECTION.** `10 = 4 im
+Lager + 6 draußen` avant, `10 = 4 + 6` après : la règle **redistribue** les
+soldes personnels (`1 + 5 = 6` → `0 + 6 = 6`), elle ne crée ni ne perd une
+pièce. Le total de la position (`RÜCKGABEN OFFEN` : `6 draußen`) n'a pas bougé
+d'une unité, ce qui est exactement la preuve qu'aucune écriture n'a eu lieu.
+
+**SINGLE_SOURCE.** Le fait « qui tient l'unité n » a désormais **une** autorité,
+`einheitTraeger`/`einheitHalter`, et trois lecteurs qui la lisent au lieu d'en
+refaire chacun une (`meinMaterial`, `traegerAnteile`, `meinVerlauf`).
+
+**⚠ CE QUI RESTE ROUVERT, ET QUI N'EST PAS CE TICK** : `IDENTITY` sur le
+**`n°294`** — la puce « 👤 zuletzt bei » de `RÜCKGABEN OFFEN` nomme encore
+`T4-MA-STORNO`, qui ne porte plus rien, et c'est ce nom qui arme « den letzten
+Träger anschreiben ». Mesuré, écrit, non corrigé (ligne `P2`).

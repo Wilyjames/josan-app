@@ -959,3 +959,54 @@ n'est dans les mains de personne, quel que soit le `wer` qui l'a rendue et
 quel que soit le reste du stock de l'article sur la Baustelle. Le nettage par
 `artikelId|baustelle` reste correct **pour les articles sans numéro**, et ne
 doit pas être détruit en corrigeant (contre-épreuve exigée).
+
+---
+
+## 20.08.2026 · `n°293` — « QUI TIENT L'UNITÉ n » : UN FAIT NEUF, UNE SEULE AUTORITÉ
+
+**LE FAIT.** *Cette unité numérotée est-elle dehors, et chez qui ?*
+Ce n'est **pas** le fait « combien de pièces de cet article sont dehors sur
+cette Baustelle » : l'un porte sur un objet, l'autre sur une quantité. Les
+confondre est exactement ce qui a produit le `n°293`.
+
+**AUTORITÉ** — `material/logic.js#einheitTraeger` (le mouvement de la dernière
+Ausgabe de l'unité, éventuellement borné à un instant) et `#einheitHalter`
+(le porteur **actuel**, `null` si l'unité est rentrée). Elles s'appuient sur
+`#einheitSaldo`, qui portait déjà la moitié du fait depuis le `n°288` et n'était
+lue que par le juge du geste (`einheitFehler`) — jamais par les soldes.
+
+**ÉCRIVAINS** — `material/repository.js#bewegungBuchen` (`einheitNr` posée sur
+le mouvement, `menge` forcée à 1) · `#rueckgabeEntscheiden` et `#transferBuchen`
+(qui reportent l'`einheitNr` de l'écriture d'origine).
+
+**DÉCLENCHEUR** — aucun : le fait est une **dérivation pure** des `bewegungen`,
+recalculée à chaque rendu. C'est pour cela que la carte fantôme du `n°293` s'est
+éteinte **sans une seule écriture**, et c'est aussi pour cela qu'elle avait pu
+survivre des heures sans que rien ne soit corrompu.
+
+**CONSOMMATEURS** — trois lecteurs, tous câblés sur l'autorité ce tick :
+`#meinMaterial` (l'écran du MA, son KPI, le badge d'onglet
+`legacy/App.jsx#maMatOffen`, et le garde de `repository#rueckgabeEinreichen`) ·
+`#traegerAnteile` (l'aperçu `echtzeitUebersicht`, la relance
+`material_rueckgabe_faellig`, la survie de `material_ausgegeben`) ·
+`#meinVerlauf` (le registre personnel).
+
+**LA DOUBLE AUTORITÉ, RE-EXAMINÉE.** Le partage écrit plus haut
+(`meinMaterial` a raison sur le plafond, `traegerAnteile` sur la répartition)
+**tient toujours** — mais il ne suffisait pas : les deux se trompaient
+**ensemble** parce qu'elles lisaient la quantité là où le fait était un objet.
+La divergence annoncée « À SURVEILLER » s'est produite le 20.08, et à l'écran :
+`meinMaterial` disait `1` chez un homme, `traegerAnteile` disait `1` chez lui et
+`5` chez l'autre — deux lectures **cohérentes entre elles** et fausses toutes
+les deux. Leçon : deux calculs qui s'accordent ne prouvent pas le fait ; c'est
+la **troisième** source (le registre de l'unité) qui les départage.
+
+**PAS UN DOUBLON** — `#offeneRueckgabeMenge` calcule un fait voisin et distinct
+(« quelle quantité est déjà déposée en Prüfung »), depuis `rueckgaben` et jamais
+depuis `bewegungen`. Vérifié ce tick, **non modifié**.
+
+**AUTORITÉ CONCURRENTE NON RÉSOLUE, NOMMÉE** — `#letzterEmpfaenger` répond à une
+QUATRIÈME question (« qui a été servi en dernier sur cette position »), et
+l'écran s'en sert pour désigner **qui écrire** en cas de non-retour. Tant qu'il
+ignore les retours, il donne un nom que les trois autres lecteurs contredisent :
+c'est le `n°294`, ouvert.

@@ -81,7 +81,7 @@ nommés sont corrigés/re-mesurés, les réserves sont écrites avec leur motif.
 | 57 | **CLOS** (PASS-JOUÉ) ⟵ *ligne écrite le 19.08 depuis le corps l. 15308* | n246 ✔ | la question de lignage du TEST 54 y est TRANCHÉE |
 | 58 | **CLOS** (PASS-JOUÉ) ⟵ *ligne écrite le 19.08 depuis le corps l. 15762* | n248 ✔ | la limite mensuelle et son avertissement : prouvés au banc KETTE, **injouables à l'écran** (le compte a consommé son droit du mois) — condition de sortie écrite |
 | 59 | **CLOS** (PASS-JOUÉ, verdict au corps l. 17269) ⟵ *ligne écrite le 19.08* | n257 ✔ | **4 réserves écrites** : `défectueux` prouvé par le vide *(levée depuis, RETEST P3 n°263)* ; « par Mitarbeiter » à un seul porteur *(levée depuis, n°264)* ; volet Material du Postfach non vu rempli *(levée depuis, n°259)* ; `materialPlanStatus` compte une Übergabe FEHLGESCHLAGEN comme en attente |
-| 60 | **OUVERT le 20.08** ⟵ *corps ÉCRIT à son premier passage réel (l. 21692). Six clauses jouées à l'écran sur `index-B2n9kXbV.js`, profil Administrator.* **`PASS-JOUÉ`** : ③ scan au retour (37 → 36 + 1 dehors → 37, invariant MATERIAL fermé) · ④ QR périmé (« Artikel nicht gefunden (QR veraltet? ) », aucun article voisin ouvert) · ⑥ remise déposée (différentiel `depot`/`direkt` : « FOTO DES ABLAGEORTS \* » exigé, bouton bloqué, puis champ disparu et bouton actif) · et la **porte QR** de ② (`?mat=std-sh2-scheibe&unit=1` → « SH2 Scheibe · Einheit 1 », Ausgabe bookée, toast et stock cités). **RESTE OUVERT** sur ① (deux étiquettes livrées portent le même code `M-MAGNET`), la **porte manuelle** de ② et ⑤ (un bouton d'étiquette ouvre une page vide) : **les trois défauts sont mesurés, `n°287` est corrigé et prouvé au banc deux étages (14/14, rouge-avant 7/14) mais NON DÉPLOYÉ — la suite est rouge sur `Q4`**. **MISE À JOUR 20.08 (tick suivant)** : le sens `rueckgabe` du `n°288`, écrit comme non joué, **A ÉTÉ JOUÉ** — `?mat=8437e1c3-…-2f37c4dafd86&unit=3` sur `P-TEST40-Kegel` (4 im Lager · 6 draußen sur `T12-C`) : bouton **ACTIF**, formulaire entier ouvert (`bereits` : 0 occurrence / 360 car., `.warnrow` : 0), refus `.toast err` « **Diese QR-Einheit ist bereits im Lager** » **au seul clic final**, stock **4 · 6** intact, console `error` 0, réseau 563 `/rest/v1/` **zéro 4xx/5xx**. **`n°288` CORRIGÉ AU DÉPÔT** dans les deux sens + porte Mitarbeiter balayée ; banc **16/16**, **rouge-avant 6/16** (les six sont l'étage ÉCRAN — signature de la famille (iii)) ; suite **8352/8353**. **NON DÉPLOYÉ (`Q4`)**. **MISE À JOUR 20.08 (tick suivant)** : la clause ⑤ — « un bouton promet une étiquette et ouvre une page vide » — reçoit son **chemin GROUPÉ**, qui n'était qu'écrit : `Einzel-QR` sur `ATWS / Warnsysteme`, **quatre** articles à « **0 ETIKETTEN** », bouton relu `disabled: false`, fenêtre `Material-Etiketten · atws` à **0 `.etikett` · 0 `svg` · 0 toast**. Les deux appels du **Fuhrpark** (l. 721, 844) sont **VÉRIFIÉS à l'écran** — 1 étiquette chacun, non touchés. **`n°289` CORRIGÉ AU DÉPÔT** (porte qui juge et nomme, quatre appelants qui relisent son motif) ; banc **trois étages 21/21**, **rouge-avant 21/21** ; suite **8 373/8 374**. **NON DÉPLOYÉ (`Q4`)** | n287 ✔ *(déployé, clos)*, **n288 ✔ DÉPLOYÉ ET RE-MESURÉ À L'ÉCRAN le 20.08 (10:37→10:49, `index-CsxoSj3H.js`)**, n289 ✎ *(déployé 08:40, re-mesure écran encore due)* | **levées** : le sens `rueckgabe` du `n°288` **et** le chemin groupé du `n°289` sont joués. **MISE À JOUR 20.08 (RETEST `P1` l.137 CLOS)** : le `n°288` est **fermé pour de bon** — cinq mesures sur `index-CsxoSj3H.js`, différentiel `im Lager ↔ ausgegeben` joué dans les deux sens, contre-épreuve sans numéro d'unité, **porte du Mitarbeiter balayée à l'écran** (les deux cas nommés, du même texte), **sol rendu** (`4 im Lager · 6 draußen · gesamt 10`), console `error` 0, **350 `/rest/v1/` toutes `[200]`**. Reste au TEST 60 : **`n°289` et `n°286`** à re-mesurer à l'écran. ⚠ **DÉFAUT ADJACENT NÉ DE CETTE RE-MESURE** : `n°293` — une unité rendue **côté Lager** laisse la carte « NOCH BEI MIR » du Mitarbeiter debout (famille (ii), `meinMaterial` ne lit pas l'`einheitNr`) ; ligne `P1` neuve à la `RETEST-QUEUE` |
+| 60 | **OUVERT le 20.08** ⟵ *corps ÉCRIT à son premier passage réel (l. 21692). Six clauses jouées à l'écran sur `index-B2n9kXbV.js`, profil Administrator.* **`PASS-JOUÉ`** : ③ scan au retour (37 → 36 + 1 dehors → 37, invariant MATERIAL fermé) · ④ QR périmé (« Artikel nicht gefunden (QR veraltet? ) », aucun article voisin ouvert) · ⑥ remise déposée (différentiel `depot`/`direkt` : « FOTO DES ABLAGEORTS \* » exigé, bouton bloqué, puis champ disparu et bouton actif) · et la **porte QR** de ② (`?mat=std-sh2-scheibe&unit=1` → « SH2 Scheibe · Einheit 1 », Ausgabe bookée, toast et stock cités). **RESTE OUVERT** sur ① (deux étiquettes livrées portent le même code `M-MAGNET`), la **porte manuelle** de ② et ⑤ (un bouton d'étiquette ouvre une page vide) : **les trois défauts sont mesurés, `n°287` est corrigé et prouvé au banc deux étages (14/14, rouge-avant 7/14) mais NON DÉPLOYÉ — la suite est rouge sur `Q4`**. **MISE À JOUR 20.08 (tick suivant)** : le sens `rueckgabe` du `n°288`, écrit comme non joué, **A ÉTÉ JOUÉ** — `?mat=8437e1c3-…-2f37c4dafd86&unit=3` sur `P-TEST40-Kegel` (4 im Lager · 6 draußen sur `T12-C`) : bouton **ACTIF**, formulaire entier ouvert (`bereits` : 0 occurrence / 360 car., `.warnrow` : 0), refus `.toast err` « **Diese QR-Einheit ist bereits im Lager** » **au seul clic final**, stock **4 · 6** intact, console `error` 0, réseau 563 `/rest/v1/` **zéro 4xx/5xx**. **`n°288` CORRIGÉ AU DÉPÔT** dans les deux sens + porte Mitarbeiter balayée ; banc **16/16**, **rouge-avant 6/16** (les six sont l'étage ÉCRAN — signature de la famille (iii)) ; suite **8352/8353**. **NON DÉPLOYÉ (`Q4`)**. **MISE À JOUR 20.08 (tick suivant)** : la clause ⑤ — « un bouton promet une étiquette et ouvre une page vide » — reçoit son **chemin GROUPÉ**, qui n'était qu'écrit : `Einzel-QR` sur `ATWS / Warnsysteme`, **quatre** articles à « **0 ETIKETTEN** », bouton relu `disabled: false`, fenêtre `Material-Etiketten · atws` à **0 `.etikett` · 0 `svg` · 0 toast**. Les deux appels du **Fuhrpark** (l. 721, 844) sont **VÉRIFIÉS à l'écran** — 1 étiquette chacun, non touchés. **`n°289` CORRIGÉ AU DÉPÔT** (porte qui juge et nomme, quatre appelants qui relisent son motif) ; banc **trois étages 21/21**, **rouge-avant 21/21** ; suite **8 373/8 374**. **NON DÉPLOYÉ (`Q4`)** | n287 ✔ *(déployé, clos)*, **n288 ✔ DÉPLOYÉ ET RE-MESURÉ À L'ÉCRAN le 20.08 (10:37→10:49, `index-CsxoSj3H.js`)**, n289 ✎ *(déployé 08:40, re-mesure écran encore due)* | **levées** : le sens `rueckgabe` du `n°288` **et** le chemin groupé du `n°289` sont joués. **MISE À JOUR 20.08 (RETEST `P1` l.137 CLOS)** : le `n°288` est **fermé pour de bon** — cinq mesures sur `index-CsxoSj3H.js`, différentiel `im Lager ↔ ausgegeben` joué dans les deux sens, contre-épreuve sans numéro d'unité, **porte du Mitarbeiter balayée à l'écran** (les deux cas nommés, du même texte), **sol rendu** (`4 im Lager · 6 draußen · gesamt 10`), console `error` 0, **350 `/rest/v1/` toutes `[200]`**. Reste au TEST 60 : **`n°289` et `n°286`** à re-mesurer à l'écran. ⚠ **DÉFAUT ADJACENT NÉ DE CETTE RE-MESURE** : `n°293` — une unité rendue **côté Lager** laisse la carte « NOCH BEI MIR » du Mitarbeiter debout (famille (ii), `meinMaterial` ne lit pas l'`einheitNr`) ; ligne `P1` neuve à la `RETEST-QUEUE`. **MISE À JOUR 20.08 (RETEST `P1` l.144 CLOS, corps l. 22981)** : le **`n°293` est corrigé, déployé (`index-DNwK51yk.js`) et re-mesuré à l'écran dans le même tick** — `NOCH BEI MIR (0)`, KPI `0 · 0 · 0 · 0`, badge d'onglet éteint, `MEIN VERLAUF` 19 → 20 avec le retour de 10:45, et l'aperçu du suivi rend ses **six** pièces à Alex Nguefack (avant : `1` + `5`). Aucune écriture, `10 = 4+6` avant comme après. **STATUS et IDENTITY refermés.** Nouveau défaut adjacent : **`n°294`** — `letzterEmpfaenger` ignore les retours, la puce « zuletzt bei » nomme encore l'homme qui a rendu ; ligne `P2` neuve |
 | 61 | **CLOS le 20.08** (PASS-JOUÉ, **7 clauses / 7**) ⟵ *corps l. 22258. Umbuchung `T12-C → T12-A` puis retour, joué à l'écran sur `index-B2n9kXbV.js`, profil Geschäftsführung, corrélation `P-K61-20260820-001`/`-002`.* **① motif obligatoire** : `.toast err` « Beide Baustellen angeben » puis « Der Grund des Transfers ist Pflicht », zéro écriture. **② destinataire planifié ou non** : `optgroup` « Auf der Ziel-Baustelle eingeplant » (1) vs « Andere (Grund Pflicht) » (68) ; le champ « Warum NICHT ein Eingeplanter? (Pflicht) » s'affiche **avant** le geste, et sans lui le refus est nommé — **avec** lui le transfert passe. **③ stock des deux chantiers** : T12-C **6 → 4**, T12-A **0 → 2**, Lager **immobile à 4**, `MENGE DRAUSSEN` **immobile à 6** — le matériel ne rentre pas, il continue (Wortlaut 124). **④ compte du Mitarbeiter** : `NOCH BEI MIR` 2 · T12-A, Verlauf en tête avec le motif. **⑤ confirmation du receveur** aux deux bouts : bloc « ÜBERGABE AM EINSATZORT BESTÄTIGEN (1) » → « Empfang bestätigt — alles angenommen ✓ », et côté Lager `⚠ Nicht angekommen` disparaît + statut **`UNTERWEGS → ZUGEWIESEN`**. **⑥ sa notification** : cloche du MA, « Material übernommen · P-TEST40-Kegel · 2 Stück · T12-A », âge « 5 Min. ». **⑦ le journal** : **56 → 58**, deux écritures `⇄ TRANSFER` au même horodatage. **SOL RENDU** à l'identique (4 im Lager · 6 draußen, KPI 1/1/6/0), console `error` **0**, **4 136** appels `/rest/v1/` **tous `[200]`** | n290 ✎ *(corrigé au dépôt, banc 12/12, rouge-avant 8/12, **non déployé — `Q4`**)* | **RÉSERVE (r) LEVÉE** : l'écran du Mitarbeiter EST atteignable par le groupe de nav « Mitarbeiter-Ansicht › » du Master — sans compte et sans déconnexion. Constat adjacent ouvert (`P3`) : le bouton de sortie de cette vue porte `title="Abmelden"` et ne déconnecte pas |
 | 62 | **ENTAMÉ le 20.08, NON CLOS — ET SANS CORPS** ⟵ *ligne écrite le 20.08 au titre du §6b : un TEST dont le terrain a produit un défaut ne peut pas rester rangé sous « non entamés ».* Sa clause ① (« motif obligatoire ») a été **jouée à l'écran** sur `index-B2n9kXbV.js` (vue `Mitarbeiter-Ansicht ›` de `T4-MA-STORNO`) et a produit le **`n°291`** — corrigé, poussé (`7ffb8a53`) et **déployé** (08:40). Le worker a été **tué** avant d'écrire le corps et avant la re-mesure. **MISE À JOUR 20.08 (RETEST `P1` l.141, corps l. 22833) : la dette de re-mesure est PAYÉE** — le `n°291` est rejoué à l'écran sur `index-CsxoSj3H.js`, motif nommé AVANT le geste, zéro fenêtre sans motif, refus avec motif abouti, avis lu chez le Lager. **Cela ne clôt PAS le TEST** : « retour au stock » et « ce que le Lager lit » ont été joués au titre du `n°291`, pas au titre des clauses du TEST 62, qui reste **sans corps**. | n291 ✔ *(déployé **et re-mesuré à l'écran le 20.08**)* | **NON CLOS ET NON SAUTABLE** — reste l'arrêt suivant du curseur en mode TESTS ; son corps s'écrit quand il est joué. Dette de re-mesure : **éteinte** (`RETEST-QUEUE` `P1` l.141 `CLOSED`). |
 | 63..100 | *non entamés* | — | |
@@ -22979,3 +22979,107 @@ même tick.
 `n291-remesure-03-refus-avec-motif-abouti.png` ·
 `n291-remesure-04-avis-lager-zu-erledigen.png` ·
 `n291-remesure-reseau.txt` (726 lignes, 725 `/rest/v1/` toutes `[200]`).
+
+---
+
+## RETEST `P1` l.144 — `n°293` CORRIGÉ ET RE-MESURÉ : UNE UNITÉ EST UN OBJET, PAS UNE QUANTITÉ — 20.08.2026
+
+**CE QUE CETTE LIGNE DEVAIT PAYER.** Le `n°288` avait rendu son sol la veille au
+soir : l'unité n° 3 de `P-TEST40-Kegel` sortie à 10:41, reprise au comptoir du
+Lager à 10:45. Côté entrepôt tout était juste — `4 im Lager · 6 draußen`, et le
+juge d'unité disait « bereits im Lager ». Côté personne, **rien n'avait bougé**.
+La même unité était donc `im Lager` pour l'entrepôt et `bei mir` pour l'homme,
+sans transition tracée de son côté : invariants **STATUS** et **IDENTITY**.
+
+**⓪ L'ÉTAT AVANT, RELU À L'ÉCRAN À 11:38** — sur `index-CsxoSj3H.js`, le chunk
+alors en production, profil **Geschäftsführung** :
+
+| écran | ce qu'il disait |
+|---|---|
+| `Mitarbeiter-Ansicht ▸ T4-MA-STORNO` | onglet **`Material 1`** — le badge |
+| son onglet Material | KPI `1 offene Positionen · 1 Teile bei dir · 1 Baustellen · 0 in Prüfung` · **`NOCH BEI MIR (1)`** · `P-TEST40-Kegel · 1 · 🚧 T12-C · 🕒 seit 20.08.2026, 10:41` |
+| `MEIN VERLAUF (19)` | `➡ mitgenommen · T12-C · 1 · 10:41` — et **aucune** ligne de retour |
+| `Material-QR`, aperçu temps réel | `📦 P-TEST40-Kegel · **1** · T4-MA-STORNO · T12-C · ZUGEWIESEN`<br>`📦 P-TEST40-Kegel · **5** · Alex Nguefack · T12-C · ZUGEWIESEN` |
+
+Cette dernière paire est le **deuxième visage du défaut, et le plus coûteux** :
+Alex Nguefack porte **six** pièces, on ne lui en réclamait que cinq, et la
+sixième était mise au compte d'un homme qui avait rendu. C'est le `n°265`
+rejoué à l'unité près — celui qui porte le plus n'est pas nommé, celui qui est
+nommé ne porte rien.
+
+**① LA CAUSE, LUE DANS LE CODE PUIS MESURÉE.** Famille **(ii)**, une valeur que
+personne ne lit. Les soldes personnels nettent par **article × Baustelle** et ne
+décomptent une `rueckgabe` qu'au nom de son `wer` — or une reprise par le Lager
+porte le `wer` de l'**opérateur**. Le garde-fou de réconciliation existait
+(`meinMaterial` plafonne par ce qui est réellement dehors) mais il est
+**article-level** : `min(1 chez lui, 6 réellement dehors) = 1`. Six pièces NON
+numérotées suffisaient donc à masquer le retour de l'unité 3. L'`einheitNr` est
+écrit sur le mouvement depuis le `n°287` et **aucun** de ces lecteurs ne le
+lisait. Le banc ⑤ mesure cette cécité au lieu de la raconter.
+
+**② LA RÈGLE POSÉE — UNE SEULE AUTORITÉ, TROIS LECTEURS.** `einheitTraeger` et
+`einheitHalter` (`logic.js`, juste après `einheitDraussen`) : une unité
+numérotée est chez le destinataire de sa **dernière Ausgabe**, et chez
+**personne** dès qu'une Rückgabe la ramène — quel que soit l'auteur de
+l'écriture. C'est la doctrine du `n°288` (« tenir le cône n° 7 n'a jamais
+empêché de prendre le n° 8 ») déplacée d'un cran : du droit de prendre au solde
+des personnes. Les trois lecteurs la lisent au lieu d'en refaire chacun une :
+`meinMaterial`, `traegerAnteile`, `meinVerlauf`.
+
+**③ LE BALAYAGE DE FAMILLE — VÉRIFIÉ, PAS SUPPOSÉ.**
+
+| consommateur du fait | verdict |
+|---|---|
+| `offeneRueckgabeMenge` | **n'hérite pas** — il lit `rueckgaben` (la Prüfung), jamais `bewegungen` ; fait différent, autorité différente |
+| badge d'onglet `legacy/App.jsx#maMatOffen` | hérite par `meinMaterial` → **réparé par lui**, mesuré à l'écran (badge disparu) |
+| garde de `repository#rueckgabeEinreichen` | hérite par `meinMaterial` → réparé ; banc ⑫ : il refusait un retour de trop, il le refuse |
+| relance `material_rueckgabe_faellig` | hérite par `traegerAnteile` → réparé ; bancs ⑬ ⑭ |
+| survie de `material_ausgegeben` (`hinfaelligeUebernommenIds`) | hérite par `traegerAnteile` → réparé ; banc ⑮ |
+| `letzterEmpfaenger` (puce « zuletzt bei ») | **HÉRITE ET N'EST PAS CORRIGÉ CE TICK** → `n°294`, ligne `P2` neuve |
+
+**④ LE VERDICT À L'ÉCRAN — `index-DNwK51yk.js`**, chunk déployé pendant le tick,
+lu au `script[src]` **et** dans `/index.html` en `cache: no-store` : les deux
+concordent.
+
+| SOLL de la file | ce que l'écran a rendu |
+|---|---|
+| `NOCH BEI MIR (0)` sans aucune écriture | **`NOCH BEI MIR (0)`** — « ✓ Alles zurückgegeben · Du hast aktuell kein Lager-Material bei dir. » |
+| `0 Teile bei dir` | KPI **`0 offene Positionen · 0 Teile bei dir · 0 Baustellen · 0 in Prüfung`** |
+| (badge) | l'onglet ne dit plus que **`Material`** — le `1` a disparu |
+| (registre) | `MEIN VERLAUF` **19 → 20**, la ligne neuve étant **`↩ zurückgebracht · T12-C · 1 · 20.08.2026, 10:45`** — le mouvement existait depuis le matin, personne ne le lisait |
+| les six pièces non numérotées immobiles | Alex Nguefack : `NOCH BEI MIR (1)` · **`6`** · `🚧 T12-C` · `🕒 seit 20.08.2026, 07:45`, KPI `1 · **6** · 1 · 0` |
+| (aperçu du suivi) | **`📦 P-TEST40-Kegel · 6 · Alex Nguefack · T12-C · ZUGEWIESEN`**, ligne `T4-MA-STORNO` **disparue** |
+| (position du Lager) | `RÜCKGABEN OFFEN (1)` : **`6 draußen · seit 20.08.2026`**, inchangé |
+
+**AUCUNE ÉCRITURE.** La carte fantôme s'est éteinte par la seule règle, comme la
+file l'avait exigé — `meinMaterial` est une dérivation pure des `bewegungen`.
+
+**⑤ L'INVARIANT MATERIAL, FERMÉ AUX DEUX TEMPS.** `10 = 4 im Lager + 6 draußen`
+avant, `10 = 4 + 6` après. Le correctif **redistribue** (`1 + 5 = 6` → `0 + 6 =
+6`), il ne crée ni ne perd une pièce. **STATUS** et **IDENTITY**, rouverts par le
+`n°288`, sont **refermés** : l'unité 3 est au Lager pour les deux côtés, et un
+seul homme est nommé porteur — celui qui porte.
+
+**⑥ LE BANC — DEUX ÉTAGES, ROUGE-AVANT MESURÉ.**
+`src/modules/material/__tests__/n293-die-einheit-kam-zurueck-und-blieb-bei-ihm.test.js`,
+15 cas. **ROUGE 9/15 sur le code de `HEAD`** — et le rouge reproduit l'écran :
+`traegerAnteile` rendait `[['T4-MA-STORNO', 1], …]`, la relance visait celui qui
+avait rendu, la quittance survivait, et `rueckgabeEinreichen` **acceptait un
+retour de plus** (`promise resolved instead of rejecting`, un visage du défaut
+que l'écran n'avait pas encore montré). **VERT 15/15** après. UNIT : la règle par
+sa surface exportée, avec son différentiel (avant le retour, la carte existe) et
+la cécité article-level mesurée. KETTE AMONT : le **vrai** `materialRepository`
+écrit les deux mouvements → `meinMaterial` dit (0) chez le porteur, et le bilan
+`10 = 4 + 6` est vérifié sur l'état écrit. KETTE AVAL : la règle → le **module
+notifications**, relance et quittance. Suite complète **8427/8427**.
+
+**⑦ SANTÉ.** console `error` **0** (0 erreur, 0 avertissement) · **233 appels
+`/rest/v1/`, tous `[200]`**, zéro 4xx/5xx.
+
+**⑧ CE QUI RESTE, ET QUI EST DIT.** `letzterEmpfaenger` ignore les retours par
+construction : la puce « 👤 **zuletzt bei T4-MA-STORNO** » de `RÜCKGABEN OFFEN`
+nomme encore un homme qui ne porte plus rien — et c'est ce nom que
+`MaterialVerfolgung.jsx` l. 641-642 résout en contact pour « den letzten Träger
+anschreiben ». C'est le `n°294`, mesuré ce tick, **non corrigé** : la décision
+écrite du `n°264` avait délibérément conservé cette puce, la rouvrir demande de
+mesurer le parcours de contact — un tick, un défaut.
