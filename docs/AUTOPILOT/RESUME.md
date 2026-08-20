@@ -13,7 +13,7 @@ STATUS=⚠ **TICK FERMÉ — MESURE FAITE, HYPOTHÈSE RÉFUTÉE, ET UN DÉFAUT T
   **⑨ VÉRIFIÉ AVANT D'ALARMER** : les **quatre** citations de `155` des registres (`WORTLAUT-COVERAGE` l.140 et l.143, file `P3` l.131) visent **toutes** l'entrée du 19.08 ; aucune ne vise l'entrée `ÜZ`. L'ambiguïté est réelle, mais **aucune preuve existante ne s'est trompée de règle**.
 LAST_CLOSED=**RETEST `P1` l.132** (tick précédent). **Ce tick ne ferme aucune unité** : `P3` l.106 avance de sa 3ᵉ mesure et reste `OPEN`.
 NEXT_DEFECT=**n285**
-LAST_COMMIT=(commit de ce tick) · LAST_BUILD=**`index-B2n9kXbV.js`** — **inchangé, aucun déploiement, aucun rechargement de page** (et de toute façon **interdit** tant que la suite est rouge)
+LAST_COMMIT=`30573e81` (registres du tick, poussé) · LAST_BUILD=**`index-B2n9kXbV.js`** — **inchangé, aucun déploiement, aucun rechargement de page** (et de toute façon **interdit** tant que la suite est rouge)
 AUTH_STATE=**authentifié** — onglet Josan retrouvé au boot, aucun re-login ; profil **Geschäftsführung**
 OPEN_RESERVES=inchangées : (a) Büro sans jour Büro validé dans le mois ; (b) durée du férié Büro ; (c) chip `⚠` du `n°273` ; (d) case `rechnr` du Wochenplan ; (e) les deux dispenses du `n°274` ; (h) 3ᵉ occurrence du `n°275` ; (j) mois de BUREAU SEUL ; (k) rapprochement recettes ↔ chantiers sur factures RÉELLES ; (l) `Konto`/`Gegenkonto` vides au DATEV ; (n) destruction serveur du `n°283` ; (o) numéro de Lohnart DATEV — `RESERVE(Q3)`. **Aucune réserve nouvelle.**
 REOPENED_CHAINS=aucun · REOPENED_AXES=aucun · REOPENED_TESTS=aucun
