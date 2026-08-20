@@ -1089,3 +1089,27 @@ producteur et devient un lecteur.
 **LA DOUBLE AUTORITÉ EST DONC CLOSE, PAS « SURVEILLÉE ».** `meinMaterial` garde
 sa propre matière (quels couples article × Baustelle me concernent, l'horloge
 `seit`, l'historique) ; la QUANTITÉ, elle, vient de l'autorité.
+
+### 20.08 à 15:07 — le lignage est vérifié chez le TROISIÈME homme, celui qui ne porte plus rien
+
+Une autorité unique se prouve aussi par ceux qu'elle met à **zéro**. Carte MA de
+`T4-MA-STORNO` (chunk `index-BOzQvyj0.js`) : « **NOCH BEI MIR (0)** · **0** Teile
+bei dir ». Ligne du magasin : « 👤 noch bei **Alex Nguefack · 6** », plus de
+puce à son nom. Aperçu `ECHTZEIT-ÜBERSICHT` : **zéro ligne** à son nom (il en
+portait une, « 1 · zugewiesen »). **Les trois consommateurs de `traegerAnteile`
+donnent la même part au même homme, y compris quand cette part est nulle** — et
+c'est le cas qui manquait, parce qu'un solde faux se cache mieux dans un zéro
+que dans un six.
+
+**UN QUATRIÈME LECTEUR N'EST PAS ENCORE ALIGNÉ, ET IL EST NOMMÉ** :
+`material/logic.js#meinVerlauf` (l. 1575-1601) ne lit PAS `traegerAnteile` — il
+refait sa propre lecture des mouvements pour dire ce que la personne a pris et
+rendu. Sa branche `entlastung` ne rattrape la Rückgabe écrite par un AUTRE que
+si elle porte un lien explicite (`stornoVon`/`fehlschlagVon`/`annahmeVon`) ou si
+`meineEinheit` répond — et celle-ci s'ouvre sur `if (b.einheitNr == null) return
+false;`. Une reprise ordinaire au comptoir, sur une pièce sans numéro, n'a ni
+lien ni numéro : elle n'entre jamais dans le registre de celui qu'elle décharge.
+**Mesuré à l'écran ce tick** : `MEIN VERLAUF (21)` de T4-MA-STORNO montre
+« mitgenommen · 1 · 13:09 » et rien à 13:13. **FAIT en jeu** : « ce qu'une
+personne a pris et rendu » — même matière que la part, autre producteur.
+→ `RETEST-QUEUE` `P2` l.150.

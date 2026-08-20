@@ -234,3 +234,17 @@ exception. Aucune règle métier n'a été inventée ce tick : l'ordre de décha
 (dernier servi d'abord) est la convention DÉJÀ écrite deux fois dans le module
 (`traegerAnteile`, `stornoReichweite`) et le sens inverse est réfuté par la
 production (notes de corrélation `P-n294-20260820-001`, banc ⑤ et ⑭).
+
+### 20.08 à 15:07 — la clause « temps réel » est vérifiée sur le porteur à ZÉRO
+
+| clause | l. | TEST / K / AXE | fonction / nœud | preuve écran | état | commit |
+|---|---|---|---|---|---|---|
+| « il doit pouvoir suivre tt ces materiel en **temps reel** » | 137 | RETEST `P1` l.147 — **CLOSED** | `#traegerAnteile` · `#meinMaterial` · `#echtzeitUebersicht` · `#positionsTraeger` | le porteur qui a tout rendu le voit : carte MA `T4-MA-STORNO` « **NOCH BEI MIR (0)** · 0 Teile bei dir » (elle disait **1**), aucune ligne à son nom dans l'aperçu, « noch bei Alex Nguefack · **6** » au magasin ; console `error` **0**, **852** requêtes `/rest/v1/` toutes `200` | `COVERED` pour la QUANTITÉ par porteur, **dans les deux sens** (celui qui porte ET celui qui ne porte plus) | ce tick |
+
+⚠ **CE QUE CETTE CLAUSE NE COUVRE PAS ENCORE** : « suivre en temps réel » vaut
+aussi pour le RÉCIT que la personne lit d'elle-même. `MEIN VERLAUF` de
+`T4-MA-STORNO` montre encore « mitgenommen · 1 » sans sa décharge (racine :
+`#meinVerlauf`, garde `einheitNr == null`, l. 1588). La clause reste donc
+`OPEN` sur ce nœud → `RETEST-QUEUE` `P2` l.150. **Aucune question n'est ouverte
+à Wilfrid** : la norme violée est celle que le module s'est écrite à lui-même au
+`n°157`, pas une lecture du Wortlaut.

@@ -522,3 +522,29 @@ console/réseau. Un échec d'outil ne fabrique pas une preuve.
 | banc | `src/modules/material/__tests__/n295-der-tresen-entlastete-niemanden.test.js` — **23/23**, deux étages (UNIT ①→⑭ dont le TÉMOIN ⑤ qui rejoue l'ancienne règle et rend **exactement** l'écran mesuré ; KETTE ⑮→㉓ par `materialRepository` — remise, reprise au comptoir, storno, transfert — et le vrai module `notifications`) |
 | suite complète | **8471/8471**, 551 fichiers · lint **0** · build et deploy sans erreur |
 | ce qui n'est PAS prouvé | la carte MA de **T4-MA-STORNO** (doit être vide ; **1** avant le correctif) · `browser_console_messages` niveau error · `browser_network_requests` |
+
+---
+
+## Tick du 20.08 à 15:05-15:15 — LA PREUVE MANQUANTE EST FAITE, LA LIGNE `P1` l.147 EST CLOSE
+
+Le serveur navigateur a été relancé par le superviseur (drapeau `BROWSER-WEDGED`
+effacé, un seul onglet `about:blank` au boot). **La session Josan a survécu au
+redémarrage** — récupérée du profil disque, aucune ré-authentification, aucun
+`Abmelden`. Ce tick n'a **rien déployé et rien écrit dans l'application** :
+lecture seule, sur le chunk du correctif déjà en production.
+
+| unité | type | verdict | fraîcheur | commit | build | profils | fonctions/nœuds | fingerprint | preuve écran | mesuré le |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **n°295 — une reprise au comptoir décharge celui qui portait** (RETEST `P1` l.147) | DEFAUT | **PASS-JOUE** | `FRESH` | `2debe6f2` | `index-BOzQvyj0.js` (relu sur `script[src]` pendant la mesure) | **Geschäftsführung** ; vue MA par l'accordéon `Mitarbeiter-Ansicht` — jamais un compte désactivé | `material/logic.js#traegerAnteile` (autorité) · `#meinMaterial` (délègue) · `#positionsTraeger` · `#echtzeitUebersicht` · `MaterialMaBereich.jsx` l. 107 · `MaterialVerfolgung.jsx` | `P-TEST40-Kegel` (`M-DAFD86`), T12-C : Ausgabe 13:09 à `T4-MA-STORNO` (`P-n294-20260820-001 Kampagne Beleg`, 1 pièce) puis Rückgabe au comptoir 13:13 · terrain 4 im Lager / 6 draußen / gesamt 10 · banc `n295-der-tresen-entlastete-niemanden.test.js` 23/23 | **3 lecteurs, 1 seul nombre** — carte MA `T4-MA-STORNO` : « NOCH BEI MIR (**0**) · ✓ Alles zurückgegeben · **0** Teile bei dir » (elle disait **1**) ; Lager `RÜCKGABEN OFFEN (1)` : « 6 draußen · 👤 noch bei **Alex Nguefack · 6** » ; `ECHTZEIT-ÜBERSICHT (31)` : **2** UNTERWEGS + **4** ZUGEWIESEN sur T12-C = **6**, Alex, **zéro ligne T4-MA-STORNO** (elle en portait 1 · zugewiesen). Console `error` : **0** sur les deux écrans. Réseau : **603** requêtes `/rest/v1/` (écran MA) + **249** (écran Lager) = **852**, **toutes `200`**, aucune sans statut. Captures `local/n295-04-ma-t4-storno-vide.png`, `local/n295-05-lager-alex-6-sans-storno.png`, journal `local/n295-lager-network.txt` | 2026-08-20 |
+
+**CE QUE CETTE FERMETURE NE PROUVE PAS, ET QUI PART EN FILE** : sur la carte même
+qui vient de prouver le solde, `MEIN VERLAUF (21)` de `T4-MA-STORNO` affiche
+« ➡ mitgenommen · **1** · 13:09 » **sans ligne de décharge en face** — la reprise
+de 13:13 n'y figure pas. Le SOLDE est juste, l'HISTORIQUE est muet : le balayage
+de famille du `n°295` a manqué `meinVerlauf` (garde `einheitNr == null`,
+`logic.js` l. 1588). Consigné en `RETEST-QUEUE` `P2` l.150, **non corrigé ce
+tick** — un défaut, un commit.
+
+**LES QUATRE `STALE` DU `n°295` RESTENT `STALE`** (`n°264`, `n°265`, `n°290`,
+`n°293`) : cette fermeture prouve la ligne l.147, pas le jeu d'impact, qui est
+la ligne `P2` l.149 et devient le prochain curseur.

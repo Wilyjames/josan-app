@@ -1772,3 +1772,27 @@ paire storno/fehlschlag y valant `+n −n = 0` des deux côtés. Prouvé au banc
   (elle affichait **1**) — prouvé au banc, pas encore à l'écran (BROWSER-WEDGED).
 · **SINGLE_SOURCE** — refermé : la part d'une personne sur une position n'a plus
   qu'un producteur, `traegerAnteile`. Cinq lecteurs, une vérité.
+
+### 20.08 à 15:07 — la mesure qui manquait est faite : IDENTITY est refermé À L'ÉCRAN
+
+La carte MA de **`T4-MA-STORNO`** (profil Geschäftsführung → accordéon
+`Mitarbeiter-Ansicht` → onglet Material, chunk `index-BOzQvyj0.js`) affiche
+« **NOCH BEI MIR (0)** · ✓ *Alles zurückgegeben* » et un KPI « **0** offene
+Positionen · **0** Teile bei dir · **0** Baustellen · **0** in Prüfung ».
+**Elle en revendiquait 1.** Le troisième lecteur le dit aussi : dans
+l'`ECHTZEIT-ÜBERSICHT`, **zéro ligne** ne porte plus son nom sur cet article (il
+en portait une, « 1 · zugewiesen »). Les trois écrans qui se contredisaient le
+20.08 à 13:50 — magasin **5**, carte **6**, aperçu **1** — disent aujourd'hui le
+même nombre : **6 chez Alex Nguefack, 0 chez T4-MA-STORNO**, pour **6 draußen**.
+Console `error` **0** et **852** requêtes `/rest/v1/` toutes en `200` sur les
+deux écrans. → **IDENTITY et SINGLE_SOURCE : refermés pour `material` sur cette
+position**, la ligne `P1` l.147 qui les tenait ouverts est `CLOSED`.
+
+⚠ **CE QUI N'EST PAS REFERMÉ, ET QUI EST NOMMÉ PLUTÔT QUE TU** : IDENTITY a une
+seconde face, la **traçabilité de l'homme**. Sur cette carte, `MEIN VERLAUF (21)`
+montre « ➡ mitgenommen · **1** · 13:09 » et **aucune décharge en face**, sous le
+bandeau « ✓ Alles zurückgegeben » — l'image exacte que le `n°157` (l'en-tête de
+`meinVerlauf`, `logic.js` l. 1560-1574) existait pour faire disparaître : « *un
+registre qui n'inscrit que les dettes n'est pas un historique, c'est une
+accusation* ». Le solde est juste ; le récit ne l'est pas. **IDENTITY reste donc
+OUVERT sur `meinVerlauf`** → `RETEST-QUEUE` `P2` l.150.
