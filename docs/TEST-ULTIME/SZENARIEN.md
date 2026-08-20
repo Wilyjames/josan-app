@@ -83,7 +83,7 @@ nommés sont corrigés/re-mesurés, les réserves sont écrites avec leur motif.
 | 59 | **CLOS** (PASS-JOUÉ, verdict au corps l. 17269) ⟵ *ligne écrite le 19.08* | n257 ✔ | **4 réserves écrites** : `défectueux` prouvé par le vide *(levée depuis, RETEST P3 n°263)* ; « par Mitarbeiter » à un seul porteur *(levée depuis, n°264)* ; volet Material du Postfach non vu rempli *(levée depuis, n°259)* ; `materialPlanStatus` compte une Übergabe FEHLGESCHLAGEN comme en attente |
 | 60 | **OUVERT le 20.08** ⟵ *corps ÉCRIT à son premier passage réel (l. 21692). Six clauses jouées à l'écran sur `index-B2n9kXbV.js`, profil Administrator.* **`PASS-JOUÉ`** : ③ scan au retour (37 → 36 + 1 dehors → 37, invariant MATERIAL fermé) · ④ QR périmé (« Artikel nicht gefunden (QR veraltet? ) », aucun article voisin ouvert) · ⑥ remise déposée (différentiel `depot`/`direkt` : « FOTO DES ABLAGEORTS \* » exigé, bouton bloqué, puis champ disparu et bouton actif) · et la **porte QR** de ② (`?mat=std-sh2-scheibe&unit=1` → « SH2 Scheibe · Einheit 1 », Ausgabe bookée, toast et stock cités). **RESTE OUVERT** sur ① (deux étiquettes livrées portent le même code `M-MAGNET`), la **porte manuelle** de ② et ⑤ (un bouton d'étiquette ouvre une page vide) : **les trois défauts sont mesurés, `n°287` est corrigé et prouvé au banc deux étages (14/14, rouge-avant 7/14) mais NON DÉPLOYÉ — la suite est rouge sur `Q4`**. **MISE À JOUR 20.08 (tick suivant)** : le sens `rueckgabe` du `n°288`, écrit comme non joué, **A ÉTÉ JOUÉ** — `?mat=8437e1c3-…-2f37c4dafd86&unit=3` sur `P-TEST40-Kegel` (4 im Lager · 6 draußen sur `T12-C`) : bouton **ACTIF**, formulaire entier ouvert (`bereits` : 0 occurrence / 360 car., `.warnrow` : 0), refus `.toast err` « **Diese QR-Einheit ist bereits im Lager** » **au seul clic final**, stock **4 · 6** intact, console `error` 0, réseau 563 `/rest/v1/` **zéro 4xx/5xx**. **`n°288` CORRIGÉ AU DÉPÔT** dans les deux sens + porte Mitarbeiter balayée ; banc **16/16**, **rouge-avant 6/16** (les six sont l'étage ÉCRAN — signature de la famille (iii)) ; suite **8352/8353**. **NON DÉPLOYÉ (`Q4`)**. **MISE À JOUR 20.08 (tick suivant)** : la clause ⑤ — « un bouton promet une étiquette et ouvre une page vide » — reçoit son **chemin GROUPÉ**, qui n'était qu'écrit : `Einzel-QR` sur `ATWS / Warnsysteme`, **quatre** articles à « **0 ETIKETTEN** », bouton relu `disabled: false`, fenêtre `Material-Etiketten · atws` à **0 `.etikett` · 0 `svg` · 0 toast**. Les deux appels du **Fuhrpark** (l. 721, 844) sont **VÉRIFIÉS à l'écran** — 1 étiquette chacun, non touchés. **`n°289` CORRIGÉ AU DÉPÔT** (porte qui juge et nomme, quatre appelants qui relisent son motif) ; banc **trois étages 21/21**, **rouge-avant 21/21** ; suite **8 373/8 374**. **NON DÉPLOYÉ (`Q4`)** | n287 ✔ *(déployé, clos)*, **n288 ✔ DÉPLOYÉ ET RE-MESURÉ À L'ÉCRAN le 20.08 (10:37→10:49, `index-CsxoSj3H.js`)**, n289 ✎ *(déployé 08:40, re-mesure écran encore due)* | **levées** : le sens `rueckgabe` du `n°288` **et** le chemin groupé du `n°289` sont joués. **MISE À JOUR 20.08 (RETEST `P1` l.137 CLOS)** : le `n°288` est **fermé pour de bon** — cinq mesures sur `index-CsxoSj3H.js`, différentiel `im Lager ↔ ausgegeben` joué dans les deux sens, contre-épreuve sans numéro d'unité, **porte du Mitarbeiter balayée à l'écran** (les deux cas nommés, du même texte), **sol rendu** (`4 im Lager · 6 draußen · gesamt 10`), console `error` 0, **350 `/rest/v1/` toutes `[200]`**. Reste au TEST 60 : **`n°289` et `n°286`** à re-mesurer à l'écran. ⚠ **DÉFAUT ADJACENT NÉ DE CETTE RE-MESURE** : `n°293` — une unité rendue **côté Lager** laisse la carte « NOCH BEI MIR » du Mitarbeiter debout (famille (ii), `meinMaterial` ne lit pas l'`einheitNr`) ; ligne `P1` neuve à la `RETEST-QUEUE` |
 | 61 | **CLOS le 20.08** (PASS-JOUÉ, **7 clauses / 7**) ⟵ *corps l. 22258. Umbuchung `T12-C → T12-A` puis retour, joué à l'écran sur `index-B2n9kXbV.js`, profil Geschäftsführung, corrélation `P-K61-20260820-001`/`-002`.* **① motif obligatoire** : `.toast err` « Beide Baustellen angeben » puis « Der Grund des Transfers ist Pflicht », zéro écriture. **② destinataire planifié ou non** : `optgroup` « Auf der Ziel-Baustelle eingeplant » (1) vs « Andere (Grund Pflicht) » (68) ; le champ « Warum NICHT ein Eingeplanter? (Pflicht) » s'affiche **avant** le geste, et sans lui le refus est nommé — **avec** lui le transfert passe. **③ stock des deux chantiers** : T12-C **6 → 4**, T12-A **0 → 2**, Lager **immobile à 4**, `MENGE DRAUSSEN` **immobile à 6** — le matériel ne rentre pas, il continue (Wortlaut 124). **④ compte du Mitarbeiter** : `NOCH BEI MIR` 2 · T12-A, Verlauf en tête avec le motif. **⑤ confirmation du receveur** aux deux bouts : bloc « ÜBERGABE AM EINSATZORT BESTÄTIGEN (1) » → « Empfang bestätigt — alles angenommen ✓ », et côté Lager `⚠ Nicht angekommen` disparaît + statut **`UNTERWEGS → ZUGEWIESEN`**. **⑥ sa notification** : cloche du MA, « Material übernommen · P-TEST40-Kegel · 2 Stück · T12-A », âge « 5 Min. ». **⑦ le journal** : **56 → 58**, deux écritures `⇄ TRANSFER` au même horodatage. **SOL RENDU** à l'identique (4 im Lager · 6 draußen, KPI 1/1/6/0), console `error` **0**, **4 136** appels `/rest/v1/` **tous `[200]`** | n290 ✎ *(corrigé au dépôt, banc 12/12, rouge-avant 8/12, **non déployé — `Q4`**)* | **RÉSERVE (r) LEVÉE** : l'écran du Mitarbeiter EST atteignable par le groupe de nav « Mitarbeiter-Ansicht › » du Master — sans compte et sans déconnexion. Constat adjacent ouvert (`P3`) : le bouton de sortie de cette vue porte `title="Abmelden"` et ne déconnecte pas |
-| 62 | **ENTAMÉ le 20.08, NON CLOS — ET SANS CORPS** ⟵ *ligne écrite le 20.08 au titre du §6b : un TEST dont le terrain a produit un défaut ne peut pas rester rangé sous « non entamés ».* Sa clause ① (« motif obligatoire ») a été **jouée à l'écran** sur `index-B2n9kXbV.js` (vue `Mitarbeiter-Ansicht ›` de `T4-MA-STORNO`) et a produit le **`n°291`** — corrigé, poussé (`7ffb8a53`) et **déployé** (08:40). Le worker a été **tué** avant d'écrire le corps et avant la re-mesure. **Rien d'autre n'est joué** : ni « retour au stock », ni « ce que le Lager lit ». | n291 ✔ *(déployé, **non re-mesuré à l'écran**)* | **NON CLOS ET NON SAUTABLE** — reste l'arrêt suivant du curseur en mode TESTS ; son corps s'écrit quand il est joué. Dette de re-mesure : `RETEST-QUEUE` `P1` (ligne neuve du 20.08). |
+| 62 | **ENTAMÉ le 20.08, NON CLOS — ET SANS CORPS** ⟵ *ligne écrite le 20.08 au titre du §6b : un TEST dont le terrain a produit un défaut ne peut pas rester rangé sous « non entamés ».* Sa clause ① (« motif obligatoire ») a été **jouée à l'écran** sur `index-B2n9kXbV.js` (vue `Mitarbeiter-Ansicht ›` de `T4-MA-STORNO`) et a produit le **`n°291`** — corrigé, poussé (`7ffb8a53`) et **déployé** (08:40). Le worker a été **tué** avant d'écrire le corps et avant la re-mesure. **MISE À JOUR 20.08 (RETEST `P1` l.141, corps l. 22833) : la dette de re-mesure est PAYÉE** — le `n°291` est rejoué à l'écran sur `index-CsxoSj3H.js`, motif nommé AVANT le geste, zéro fenêtre sans motif, refus avec motif abouti, avis lu chez le Lager. **Cela ne clôt PAS le TEST** : « retour au stock » et « ce que le Lager lit » ont été joués au titre du `n°291`, pas au titre des clauses du TEST 62, qui reste **sans corps**. | n291 ✔ *(déployé **et re-mesuré à l'écran le 20.08**)* | **NON CLOS ET NON SAUTABLE** — reste l'arrêt suivant du curseur en mode TESTS ; son corps s'écrit quand il est joué. Dette de re-mesure : **éteinte** (`RETEST-QUEUE` `P1` l.141 `CLOSED`). |
 | 63..100 | *non entamés* | — | |
 
 **CE QUE CETTE TABLE A TROUVÉ.** La campagne se croyait au TEST 43. Elle est en
@@ -22828,3 +22828,154 @@ le correctif, **12/12 vert** avec (`BANC-n292-ROUGE-AVANT.log` / `BANC-n292.log`
 **VERDICT — `CLOSED`. Invariants `SINGLE_SOURCE` (le numéro vit dans la règle,
 les deux portes le LISENT) et `IDENTITY` (un Zuschlag, un numéro, toujours le
 même) rétablis et re-mesurés à l'écran.**
+
+---
+
+## RETEST `P1` l.141 — `n°291` RE-MESURÉ À L'ÉCRAN : LE MOTIF SE DEMANDE AVANT LE GESTE — 20.08.2026
+
+**CE QUE CETTE LIGNE DEVAIT PAYER.** Le worker du 20.08 08:35 avait nommé et
+corrigé le `n°291`, poussé (`7ffb8a53`), déployé (08:40, `index-2U8b9eXL.js`) —
+puis il a été **tué** avant de rejouer quoi que ce soit. La loi de campagne est
+sans ambiguïté : après tout déploiement on rejoue **le cas exact qui échouait**
+et **une case voisine qui passait**. C'est cette dette-là, et rien d'autre, que
+ce tick paie — sur le chunk **`index-CsxoSj3H.js`**, celui qui est en
+production aujourd'hui, deux déploiements plus tard.
+
+**⓪ LE BUILD, LU AVANT DE MESURER.** `index.html` re-téléchargé
+`cache: no-store` → `/assets/index-CsxoSj3H.js` ; `script[src]` de la page →
+`/assets/index-CsxoSj3H.js`. **Le déployé et le chargé sont le même.** Le
+chunk contient **3** occurrences de « Grund oben in » — le champ, le `title` du
+bouton, le garde — exactement les trois du banc `n291` ⑨.
+
+**① LE TERRAIN.** Aucune `Übergabe` ouverte n'existait plus en production : le
+filtre « Ausgabe in Prüfung » de l'ÉCHTZEIT-ÜBERSICHT rendait **0 ligne** sur
+30, et la vue Mitarbeiter de `T4-MA-STORNO` n'affichait aucune section
+« ÜBERGABE AM EINSATZORT BESTÄTIGEN ». Il a donc fallu **poser le cas**, par le
+geste de l'application : sheet `P-TEST40-Kegel` → `➡ Materialausgabe starten`
+→ Baustelle **T12-A** (0 pièce, ardoise vierge — `T12-C` n'a **pas** été
+touchée, pour ne pas déranger la preuve du `n°293`), **Menge 2**,
+`ÜBERGABEART = Am Ausgabeort ablegen — spätere Bestätigung`, Empfänger
+`T4-MA-STORNO`, Zustand `einsatzbereit`, photo de l'Ablageort (obligatoire pour
+le dépôt : le bouton reste `disabled: true` sans elle — vérifié), notiz
+`P-K62-20260820-003`. **ÉTAT AVANT** : `4 im Lager · 6 draußen · Bestand
+gesamt: 10`, `T12-A = 0`. **APRÈS l'Ausgabe** : `2 im Lager · 8 draußen`,
+gesamt **10**.
+
+**② LE CAS EXACT QUI ÉCHOUAIT — ET QUI N'ÉCHOUE PLUS.** Vue
+`Mitarbeiter-Ansicht ▸ T4-MA-STORNO ▸ Material`, section
+« 📍 ÜBERGABE AM EINSATZORT BESTÄTIGEN (1) ». Mesuré au DOM, motif **vide**,
+bloc `teil` **fermé** :
+
+* la phrase **« Grund oben in „Zustand / Besonderheiten“ — Pflicht. »** est
+  rendue sur la carte, dans un `span.fns`, **avant** la rangée de boutons
+  (`compareDocumentPosition` → `PHRASE AVANT LES BOUTONS`) — alors que
+  `◐ Nur teilweise …` n'a **pas** été cliqué. C'est le défaut retourné : la
+  phrase était prisonnière du bloc partiel, la branche REFUS ne la lisait
+  jamais ;
+* `✗ Ablehnen` porte `title = "Grund oben in „Zustand / Besonderheiten“ —
+  Pflicht."` — **avant, ce `title` était VIDE** ;
+* `✗ Ablehnen` reste **`disabled: false`** — sur un téléphone de chantier, un
+  bouton grisé est un bouton mort (banc ⑧).
+
+**③ LE GESTE, SANS MOTIF.** Un `MutationObserver` armé **avant** le clic (un
+geste par appel — jamais armer et mesurer dans le même bloc synchrone) a
+enregistré, sur toute la durée de l'action, **UNE SEULE apparition** :
+
+```
+toast err :: « Grund oben in „Zustand / Besonderheiten“ — Pflicht. »
+```
+
+**ZÉRO `.modal`.** La fenêtre « Material wirklich KOMPLETT ablehnen? » **ne
+s'est pas ouverte**. C'est l'exact renversement du défaut du matin, où l'homme
+traversait la fenêtre, confirmait un geste qu'il croyait irréversible, et
+n'apprenait qu'après — par un éclair rouge de 2,6 s — que rien n'était parti.
+L'ordre du `n°261` ⑮ est rendu : **le refus vient AVANT la question.** La
+section reste « (1) », la carte est intacte : **rien n'a été écrit.**
+
+**④ PREUVE DIFFÉRENTIELLE — la condition retournée par le geste de l'app.**
+Motif saisi (`P-K62-20260820-003 Falsche Ware geliefert — nicht bestellt`), la
+carte relue : `title` de `✗ Ablehnen` → **`null`**, la phrase reste affichée,
+le bouton reste actif. Le même clic, cette fois, ouvre **la fenêtre** :
+« Material wirklich KOMPLETT ablehnen? · Es geht zurück ins Lager. » avec
+`Abbrechen` / **`Ja, komplett ablehnen`** — le libellé du `n°145`, toujours
+juste.
+
+**⑤ LA CASE VOISINE QUI PASSAIT AVANT — ELLE PASSE TOUJOURS.** Confirmation
+donnée : `toast ok` « **Ablehnung dokumentiert — Material geht zurück** ». La
+section « ÜBERGABE AM EINSATZORT BESTÄTIGEN » **disparaît**, les compteurs de
+la vue Mitarbeiter reviennent à `1 offene Positionen · 1 Teile bei dir ·
+1 Baustellen · 0 in Prüfung` — **les valeurs d'avant l'Ausgabe**. Au
+`MEIN VERLAUF (19)` : « ↩ P-TEST40-Kegel **zurückgebracht · T12-A** ·
+Zustand: einsatzbereit · **Annahme abgelehnt — P-K62-20260820-003 Falsche Ware
+geliefert — nicht bestellt (Re-mesure n291)** · **2** · 20.08.2026, 11:12 ».
+Le motif voyage avec la marchandise, exactement comme le banc ④ l'exige.
+
+**⑥ AVAL — CE QUE LE LAGER LIT, LU CHEZ LUI.** Profil basculé au sélecteur
+(`🔀 Profil wechseln` → **📦 Materialwirtschaft**, jamais de déconnexion),
+cloche **dégroupée** (« einzeln zeigen » — un avis groupé ne se compte pas) :
+section **ZU ERLEDIGEN**, en tête, **« 4 Min. »** —
+
+> **Material-Übergabe abgelehnt** — T4-MA-STORNO: P-TEST40-Kegel ·
+> **2 zurück ins Lager** · T12-A · Zustand: einsatzbereit ·
+> **Grund: P-K62-20260820-003 Falsche Ware geliefert — nicht bestellt
+> (Re-mesure n291).**
+
+Les quatre assertions du banc ⑬ vérifiées **à l'écran du destinataire** : le
+titre dit un REFUS, la quantité est celle qui **REVIENT** (2, jamais `0` —
+règle du `n°144`), le motif voyage, et la priorité place l'avis dans
+**ZU ERLEDIGEN**, pas dans INFOS. Le contre-exemple est visible dans la même
+cloche, sous **INFOS** : « Material-Übergabe **bestätigt** — T4-MA-STORNO:
+P-TEST40-Kegel · 2 · T12-A · Zustand: einsatzbereit », **sans** « zurück ins
+Lager » (banc ⑭).
+
+**⑦ SOL RENDU — INVARIANT `MATERIAL` FERMÉ AUX TROIS TEMPS.** Retour au module
+Material, profil Geschäftsführung : `P-TEST40-Kegel` → **`4 im Lager ·
+6 draußen`**, `Bestand gesamt: 10`, `ARTIKEL IM LAGER (17)` inchangé (aucun
+article neuf créé). Aux KPI de la QR-Verfolgung : `1 ARTIKEL DRAUSSEN ·
+1 BAUSTELLEN MIT MATERIAL · **6 MENGE DRAUSSEN** · 0 ÜBERFÄLLIG`, et la ligne
+`T12-A` est revenue à **`0 · Lager · IM LAGER`** — le chantier destinataire n'en
+a aucune, exactement comme le banc ⑪ (`jeBaustelle["P-N291-A"] = 0`). Les cinq
+lignes de `T12-C` sont **caractère pour caractère** celles du boot, et la carte
+« NOCH BEI MIR (1) · P-TEST40-Kegel · 1 · T12-C · **seit 20.08.2026, 10:41** »
+— l'affichage du `n°293` — est **intacte** : le tick n'a pas contaminé la
+preuve qu'un autre tick devra corriger. `10 = 4+6 → 10 = 2+8 → 10 = 4+6`.
+
+**⑧ SANTÉ.** `browser_console_messages` niveau `error` sur la navigation qui a
+suivi le refus (Material ▸ QR-Verfolgung ▸ Artikel ▸ cloche ▸ bascule de profil
+▸ cloche Materialwirtschaft) : **0 erreur, 0 avertissement**. Réseau :
+**726 lignes captées, 725 appels `/rest/v1/` TOUS `[200]`**, **zéro 4xx/5xx**
+(la 726ᵉ est la note de l'outil sur 63 ressources statiques). Les 162 lignes du
+tampon `all` sont **antérieures** — elles citent le chunk `index-2U8b9eXL.js`
+et les coupures réseau de la machine, déjà consignées au commit `4f68c0c9`.
+
+**⑨ AUCUN CODE MODIFIÉ CE TICK** : ni banc, ni `eslint`, ni build, ni
+déploiement. Une re-mesure ne touche pas le dépôt — elle le prouve.
+
+**⑩ ARTEFACT D'OUTIL, CONSIGNÉ ET NON IMPUTÉ À L'APPLICATION.** Le clic sur
+`Ja, komplett ablehnen` a rendu `MCP server "josan-playwright" transport
+dropped mid-call`. **Le geste avait bien eu lieu** : la sonde relue juste après
+portait déjà le `toast ok` et la section disparue. La règle appliquée — **on
+mesure avant de refaire un geste, jamais l'inverse** : un second clic aurait
+été une ré-entrée sur un refus, c'est-à-dire une écriture indue. Ce n'est pas
+un défaut de l'application, et ce n'est pas non plus un serveur coincé : les
+appels suivants ont répondu immédiatement (aucune des 3 expirations que le
+contrat exige pour lever `BROWSER-WEDGED`).
+
+**⑪ CE QUI N'EST PAS PAYÉ PAR CE TICK, ET QUI EST DIT PLUTÔT QUE TU.** La
+clause ③ de la ligne `P1` l.141 — **le TEST 62 n'a toujours AUCUN corps** — ne
+se paie pas par une re-mesure. « Retour au stock » et « ce que le Lager lit »
+viennent d'être joués **au titre du `n°291`**, pas au titre du TEST 62 : le
+TEST reste **NON CLOS et NON SAUTABLE**, arrêt suivant du curseur dès que la
+file RETEST sera vide, et son corps s'écrira à ce moment-là.
+
+**VERDICT — `PASS-JOUÉ`. Ligne `P1` l.141 `CLOSED` sur ses clauses ① et ②.**
+Invariant **MATERIAL** fermé sur différentiel complet ; **STATUS** rendu (aucune
+`Übergabe` ne reste `UNTERWEGS` sur un refus) ; **IDENTITY** intact.
+Corrélation `P-K62-20260820-003`, deux mouvements créés et neutralisés dans le
+même tick.
+
+**PREUVES** : `docs/AUTOPILOT/local/n291-remesure-01-pflicht-avant-le-geste.png`
+· `n291-remesure-02-fenetre-seulement-avec-motif.png` ·
+`n291-remesure-03-refus-avec-motif-abouti.png` ·
+`n291-remesure-04-avis-lager-zu-erledigen.png` ·
+`n291-remesure-reseau.txt` (726 lignes, 725 `/rest/v1/` toutes `[200]`).

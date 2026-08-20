@@ -392,3 +392,27 @@ objet neuf, aucun compte touché.
 | console / réseau | console `error` **0** sur la navigation · **350 appels `/rest/v1/`, tous `[200]`**, zéro 4xx/5xx |
 | ce qui reste | **`n°293`** (ligne `P1` neuve) : le retour côté Lager ne décrémente pas la position personnelle du MA · artefact d'outil consigné : `browser_take_screenshot` sur **élément** expire, la capture **viewport** passe |
 | preuves | `docs/AUTOPILOT/local/n288-remesure-rueckgabe-grise.png` · `n288-remesure-ausgabe-grisee.png` · `n288-remesure-reseau.txt` (350 lignes `/rest/v1/`, toutes `[200]`) |
+
+---
+
+## RETEST `P1` l.141 — `n°291` · re-mesure à l'écran · 20.08.2026
+
+| champ | valeur |
+|---|---|
+| unité | RETEST `P1` l.141 — `n°291`, « l'écran ne demandait jamais le motif du refus » (dette d'un tick tué) |
+| type | re-mesure **À L'ÉCRAN** d'un correctif déployé et jamais rejoué |
+| verdict | **PASS-JOUÉ** (clauses ① et ② ; la clause ③ — corps du TEST 62 — n'est **pas** payée par une re-mesure) |
+| fraîcheur | **FRESH** — joué le 20.08 entre 11:07 et 11:18 sur le build en production |
+| commit | correctif `7ffb8a53` (n°291), déployé 08:40 ; le présent commit porte la preuve |
+| build chargé en production | **`index-CsxoSj3H.js`** — `index.html` re-téléchargé `cache: no-store` **et** `script[src]` de la page : les deux rendent le même. Le chunk contient **3×** « Grund oben in » (champ, `title`, garde) |
+| profils / écrans | **Geschäftsführung** · `Material ▸ 📷 QR-Verfolgung ▸ 📊 Übersicht` (filtre « Ausgabe in Prüfung ») · `▸ 📦 Artikel` (sheet `MaterialAktionSheet`, formulaire d'Ausgabe `depot`) · `Mitarbeiter-Ansicht ▸ T4-MA-STORNO ▸ Material` (`MaterialMaBereich`) · puis **Materialwirtschaft** (sélecteur `🔀 Profil wechseln`) ▸ cloche `nbell` **dégroupée** |
+| nœuds traversés | `MaterialAktionSheet.jsx` (`uebergabeArt`, garde photo du dépôt, `buchen`) · `material/repository.js#bewegungBuchen` (`uebergabeArt: "depot"`) · `#uebergabeBestaetigen` (verrou l. 338-339) · `MaterialMaBereich.jsx` l. 117 (`uebergaben`), l. 185 (phrase hors du bloc `teil`), l. 200-218 (garde AVANT `frage`, `title` conditionnel) · `material/logic.js#artikelStand` · `#meinMaterial` · `notifications/ereignisse.js#materialUebergabeAnnahmeNotif` · `notificationsRepository` |
+| faits d'autorité | **le motif d'un refus** — Pflicht au magasin (repository l. 338-339), désormais **nommé à l'écran AVANT le geste** ; **la quantité qui revient** (2, jamais `0` — règle `n°144`) ; **le destinataire de l'avis** (`dispo:material`, priorité `wichtig` → ZU ERLEDIGEN) |
+| valeurs citées | AVANT `4 im Lager · 6 draußen · gesamt 10`, `T12-A = 0` → Ausgabe depot 2 → `2 · 8 · 10` → refus → **`4 · 6 · 10`**, `T12-A = 0`, KPI `1 ARTIKEL DRAUSSEN · 1 BAUSTELLE · 6 MENGE DRAUSSEN · 0 ÜBERFÄLLIG` · carte : `title` = la phrase Pflicht (motif vide) → **`null`** (motif rempli) · journal du geste sans motif : **1 `toast err`, 0 `.modal`** · avec motif : `.modal-bg` + `.modal` puis `toast ok` · `MEIN VERLAUF (19)` « ↩ zurückgebracht · T12-A · Annahme abgelehnt — P-K62-20260820-003 … · 2 · 11:12 » · cloche Lager **ZU ERLEDIGEN** « Material-Übergabe abgelehnt … **2 zurück ins Lager** … **Grund: P-K62-20260820-003 …** » |
+| empreinte | `MaterialMaBereich.jsx` l. 185 (`span.fns` avec la phrase, hors du bloc `?.teil&&`), l. 201 (`title={clean(...notiz)?undefined:tt("Grund oben in…")}`), l. 209 (garde `if(!clean(d.notiz)){toast(...,"err");return;}` **avant** l. 214 `await frage(`) · `repository.js` l. 338-339 (`"Ablehnung: der Grund ist Pflicht"`) · banc `src/modules/material/__tests__/n291-der-schirm-verlangte-den-grund-nie.test.js` (14 cas, UNIT + ÉCRAN + KETTE) |
+| corrélation | **`P-K62-20260820-003`** — `P-TEST40-Kegel` (`M-DAFD86`), Baustelle **T12-A**, Empfänger `T4-MA-STORNO`. Deux mouvements créés et neutralisés dans le même tick : Ausgabe `depot` 11:09, Rückgabe `annahme_abgelehnt` 11:12. Pièce jointe `P-K62-ablageort.png` (147 octets) |
+| invariants | **MATERIAL fermé** aux trois temps : `10 = 4+6` → `10 = 2+8` → `10 = 4+6` · **STATUS** rendu : aucune `Übergabe` ne reste ouverte sur un refus · **IDENTITY** intact · **STATUS/IDENTITY du `n°293` restent ROUVERTS** — non touchés par ce tick |
+| console / réseau | console `error` = **0** (0 erreur, 0 avertissement sur la navigation qui a suivi le refus) · **725 appels `/rest/v1/`, tous `[200]`**, zéro 4xx/5xx |
+| banc | aucun banc écrit ni rejoué — **aucun code modifié ce tick** ; le banc `n291` existant reste l'autorité de la règle |
+| ce qui reste | la clause ③ de la ligne : **le TEST 62 n'a toujours aucun corps**, il reste l'arrêt suivant du curseur en mode TESTS · artefact d'outil consigné : `transport dropped mid-call` sur le clic de confirmation, geste effectué, **aucune ré-entrée** (mesuré avant tout re-clic) |
+| preuves | `docs/AUTOPILOT/local/n291-remesure-01-pflicht-avant-le-geste.png` · `n291-remesure-02-fenetre-seulement-avec-motif.png` · `n291-remesure-03-refus-avec-motif-abouti.png` · `n291-remesure-04-avis-lager-zu-erledigen.png` · `n291-remesure-reseau.txt` (726 lignes, 725 `/rest/v1/` toutes `[200]`) |

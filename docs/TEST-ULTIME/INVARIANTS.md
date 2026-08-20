@@ -1611,3 +1611,33 @@ correctif du `n°293` et **sans aucune écriture nouvelle**, que la vue
 `Mitarbeiter-Ansicht ▸ T4-MA-STORNO ▸ Material` rende `NOCH BEI MIR (0)`
 pour `P-TEST40-Kegel` et `0 Teile bei dir`, les six pièces non numérotées de
 `T12-C` restant, elles, immobiles.
+
+---
+
+## MATERIAL — RETEST `P1` l.141 (`n°291`) · 20.08.2026 · **FERMÉ**
+
+`stock0 + entrées − sorties + retours = stock1`, mesuré **à l'écran** aux trois
+temps sur `P-TEST40-Kegel`, build `index-CsxoSj3H.js` :
+
+* **T0** `10 = 4 im Lager + 6 draußen` (`T12-A = 0`)
+* **T1** après Ausgabe `depot` de 2 vers `T12-A` : `10 = 2 + 8`
+* **T2** après refus motivé : `10 = 4 + 6`, `T12-A` de retour à **0**
+
+Le différentiel est **complet** : la condition a été posée puis retournée par
+le geste de l'application, jamais par une écriture directe. Aucun autre
+chantier, porteur ou article n'a bougé (`T12-C` : cinq lignes identiques,
+caractère pour caractère). Corrélation `P-K62-20260820-003`.
+
+## STATUS — RETEST `P1` l.141 · **RENDU pour la remise refusée**
+
+Une `Übergabe` refusée ne reste pas ouverte : la section « ÜBERGABE AM
+EINSATZORT BESTÄTIGEN » **disparaît** après le refus motivé, l'écriture
+d'origine est **marquée** `abgelehnt` (elle ne s'efface pas), et le compteur
+`0 in Prüfung` de la vue Mitarbeiter revient à sa valeur d'avant.
+Symétriquement, le refus **sans** motif ne tranche RIEN : la section reste
+« (1) » et aucune écriture n'a lieu.
+
+**⚠ CE QUI RESTE ROUVERT, ET QUI N'EST PAS CE TICK** : `STATUS` et `IDENTITY`
+sur le **`n°293`** — la même unité peut être `im Lager` pour l'entrepôt et
+`bei mir` pour le Mitarbeiter. Ce tick ne l'a ni corrigé ni aggravé : la carte
+fantôme a été relue **inchangée** après le sol rendu.

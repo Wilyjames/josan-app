@@ -636,3 +636,24 @@ pas** → l'écran du Mitarbeiter **ne change pas** : `NOCH BEI MIR (1)`,
 `seit 10:41`, et `MEIN VERLAUF` sans le retour. L'événement a bien eu lieu,
 un consommateur l'a vu, l'autre est resté aveugle **parce qu'il regarde une
 quantité d'article là où le fait est une unité**.
+
+---
+
+## Refus d'une remise au chantier — geste → effet, prouvé aux deux bouts (20.08)
+
+| étape | ce qui se passe | preuve à l'écran |
+|---|---|---|
+| geste | `MaterialMaBereich` ▸ `✗ Ablehnen` (carte « ÜBERGABE AM EINSATZORT BESTÄTIGEN ») | clic joué en production, `index-CsxoSj3H.js` |
+| **garde** | `if(!clean(d.notiz))` → `toast(…, "err")` **et `return`** — **avant** `await frage(…)` | journal `MutationObserver` : **1 `toast err`, 0 `.modal`** |
+| commande | `materialRepository.uebergabeBestaetigen(id, maName, {annahme:"abgelehnt", notiz})` | fenêtre confirmée, `toast ok` « Ablehnung dokumentiert — Material geht zurück » |
+| verrou serveur | `repository.js` l. 338-339 — `"Ablehnung: der Grund ist Pflicht"` | l'écran n'en est que le porte-voix : le refus sans motif ne l'atteint plus |
+| écriture 1 | l'`ausgabe` d'origine est **marquée** `annahme: "abgelehnt"` (elle n'est pas effacée) | section « (1) » disparue, `MEIN VERLAUF` conserve la ligne d'Ausgabe |
+| écriture 2 | mouvement compensatoire `quelle: "annahme_abgelehnt"`, `menge` = ce qui **revient** | `MEIN VERLAUF (19)` : « ↩ zurückgebracht · T12-A · **2** · Annahme abgelehnt — … » |
+| **déclencheur** | `materialMelden` → `materialUebergabeAnnahmeNotif` → `notificationsRepository` (`an: "dispo:material"`, `prioritaet: "wichtig"`) | cloche du profil **Materialwirtschaft**, section **ZU ERLEDIGEN**, « 4 Min. » |
+| consommateur | Lager : stock rendu, avis à traiter | `4 im Lager · 6 draußen`, `T12-A = 0`, KPI `6 MENGE DRAUSSEN` |
+
+**Contre-épreuve dans la même cloche** : une acceptation produit
+« Material-Übergabe **bestätigt** … · 2 · T12-A », **sous INFOS**, **sans**
+« zurück ins Lager ». Le déclencheur distingue donc bien les deux issues, et la
+quantité citée est celle qui revient — jamais `erhalten || gesamt` (règle
+`n°144`).

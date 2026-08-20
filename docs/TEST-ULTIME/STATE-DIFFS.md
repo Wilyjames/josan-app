@@ -3625,3 +3625,88 @@ corruption de l'invariant MATERIAL.
 **ÉCRITURES DE CE TICK, TRACÉES** : `state:material.bewegungen` seulement,
 deux mouvements de sens opposés sur un objet `P-*` existant. **Aucun objet
 `P-*` neuf, aucun euro, aucune Stammdaten.**
+
+---
+
+## STATE DIFF — RETEST `P1` l.141 · `n°291` re-mesuré · 20.08.2026
+
+Corrélation **`P-K62-20260820-003`** · article `P-TEST40-Kegel` (`M-DAFD86`,
+id `8437e1c3-1789-4b3f-974c-2f37c4dafd86`) · Baustelle **T12-A** · Empfänger
+`T4-MA-STORNO` · build `index-CsxoSj3H.js`.
+
+**Pourquoi T12-A et pas T12-C** : la carte fantôme du `n°293`
+(`NOCH BEI MIR (1) · P-TEST40-Kegel · 1 · T12-C · seit 10:41`) est une preuve
+en attente de correctif. `T12-A` était à **0** — ardoise vierge, blast radius
+nul sur la preuve voisine. Vérifié après coup : la carte du `n°293` est
+**inchangée**, même quantité, même chantier, **même `seit`**.
+
+### BEFORE (11:07)
+
+| grandeur | valeur |
+|---|---|
+| `P-TEST40-Kegel` | **4 im Lager · 6 draußen** · `Bestand gesamt: 10` |
+| `T12-A` | **0** (`Lager` · `IM LAGER`) |
+| `T12-C` | 3 `BEI MITARBEITER` (T4-MA-STORNO) + 1 `ZUGEWIESEN` (T4-MA-STORNO) + 5 `ZUGEWIESEN` (Alex Nguefack) |
+| KPI QR-Verfolgung | `1 ARTIKEL DRAUSSEN · 1 BAUSTELLEN MIT MATERIAL · 6 MENGE DRAUSSEN · 0 ÜBERFÄLLIG` |
+| `Übergabe` ouvertes | **0** (filtre « Ausgabe in Prüfung » : 0 ligne sur 30) |
+| vue MA `T4-MA-STORNO` | `1 offene Positionen · 1 Teile bei dir · 1 Baustellen · 0 in Prüfung` · `MEIN VERLAUF (17)` |
+| `ARTIKEL IM LAGER` | **17** |
+
+### ACTION 1 — poser le cas (11:09)
+
+`Material ▸ 📦 Artikel ▸ P-TEST40-Kegel ▸ Ausgeben / Zurücknehmen ▸
+➡ Materialausgabe starten` — Baustelle `T12-A`, Menge **2**, ÜBERGABEART
+`Am Ausgabeort ablegen — spätere Bestätigung`, Empfänger `T4-MA-STORNO`,
+Zustand `einsatzbereit`, Foto `P-K62-ablageort.png`, Notiz
+`P-K62-20260820-003 Re-mesure n291 — Uebergabe zum Ablehnen`.
+*(Garde vérifiée en chemin : sans la photo, `✓ Ausgabe verbindlich buchen`
+reste `disabled: true`.)*
+
+### INTERMÉDIAIRE (11:09)
+
+`2 im Lager · 8 draußen` · gesamt **10** · une `Übergabe` ouverte pour
+`T4-MA-STORNO` sur `T12-A` · vue MA : `2 offene Positionen · 3 Teile bei dir ·
+2 Baustellen`.
+
+### ACTION 2 — le geste SANS motif (11:11)
+
+`Mitarbeiter-Ansicht ▸ T4-MA-STORNO ▸ Material ▸ ✗ Ablehnen`, champ
+« Zustand / Besonderheiten » **vide**.
+
+**EXPECTED_CHANGES : AUCUN.** Le magasin refuse (repository l. 338-339) et
+l'écran doit le dire **avant** la fenêtre.
+**MESURÉ : AUCUN.** `toast err` « Grund oben in „Zustand / Besonderheiten“ —
+Pflicht. », **`.modal` = 0**, section toujours « (1) », `2 · 8 · 10` inchangé.
+**UNEXPECTED_CHANGES : aucun.**
+
+### ACTION 3 — le geste AVEC motif (11:12)
+
+Motif `P-K62-20260820-003 Falsche Ware geliefert — nicht bestellt
+(Re-mesure n291)` → `✗ Ablehnen` → fenêtre « Material wirklich KOMPLETT
+ablehnen? · Es geht zurück ins Lager. » → `Ja, komplett ablehnen`.
+
+### AFTER (11:12-11:18)
+
+| grandeur | valeur | verdict |
+|---|---|---|
+| `P-TEST40-Kegel` | **4 im Lager · 6 draußen** · gesamt **10** | **= BEFORE** |
+| `T12-A` | **0** (`Lager` · `IM LAGER`) | **= BEFORE** |
+| `T12-C` | les **cinq** mêmes lignes, mêmes quantités, mêmes porteurs | **= BEFORE** |
+| KPI QR-Verfolgung | `1 · 1 · **6** · 0` | **= BEFORE** |
+| vue MA | `1 offene Positionen · 1 Teile bei dir · 1 Baustellen · 0 in Prüfung` | **= BEFORE** |
+| `MEIN VERLAUF` | **17 → 19** (l'Ausgabe et le retour, tous deux tracés) | attendu |
+| carte `NOCH BEI MIR` du `n°293` | `1 · T12-C · **seit 20.08.2026, 10:41**` | **intacte** |
+| `ARTIKEL IM LAGER` | **17** | **= BEFORE** |
+| cloche `dispo:material` | **+1** sous ZU ERLEDIGEN : « Material-Übergabe abgelehnt … 2 zurück ins Lager … Grund: P-K62-20260820-003 … » | attendu |
+
+**EXPECTED_CHANGES** : le stock revient à l'identique ; deux écritures de
+journal ; un avis au Lager.
+**UNEXPECTED_CHANGES : AUCUN.** Aucun autre chantier, aucun autre porteur,
+aucun autre article n'a bougé. **Invariant MATERIAL fermé :
+`10 = 4+6 → 10 = 2+8 → 10 = 4+6`.**
+
+**⚠ CE QUI RESTE EN PRODUCTION** : les deux mouvements `P-K62-20260820-003`
+(Ausgabe `depot` + `annahme_abgelehnt`) et la pièce jointe
+`P-K62-ablageort.png` (147 octets). Ils **sont la preuve** et s'annulent
+mutuellement au stock — même statut que `P-K62-20260820-002` du tick de 08:39.
+**Rien à nettoyer.**

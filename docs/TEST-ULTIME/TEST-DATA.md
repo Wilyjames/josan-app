@@ -367,3 +367,28 @@ s'annulent. **Reste à nettoyer : rien** — sauf la carte « NOCH BEI MIR (1) �
 de `T4-MA-STORNO`, qui n'est **pas** une donnée mais l'affichage du `n°293`
 et s'éteindra avec lui. **Ne pas la « rendre » à la main** (voir
 `STATE-DIFFS`, ce serait `5 im Lager · 5 draußen`).
+
+---
+
+## `P-K62-20260820-003` — RETEST `P1` l.141, re-mesure du `n°291` · 20.08.2026
+
+| objet | identité réelle | état de sortie |
+|---|---|---|
+| article | `P-TEST40-Kegel` · `M-DAFD86` · `8437e1c3-1789-4b3f-974c-2f37c4dafd86` | **inchangé** — `4 im Lager · 6 draußen · gesamt 10`, comme au boot |
+| Baustelle | **T12-A** (choisie parce qu'elle était à **0** : ardoise vierge, aucun contact avec la preuve du `n°293` qui vit sur `T12-C`) | de retour à **0** |
+| Empfänger | `T4-MA-STORNO` | `NOCH BEI MIR (1)` — la seule carte restante est celle du `n°293`, **inchangée** |
+| mouvement 1 | Ausgabe `uebergabeArt: "depot"`, 2 pièces, 11:09, notiz `P-K62-20260820-003 Re-mesure n291 — Uebergabe zum Ablehnen` | **conservé** — c'est la preuve |
+| mouvement 2 | Rückgabe `quelle: annahme_abgelehnt`, 2 pièces, 11:12, notiz `Annahme abgelehnt — P-K62-20260820-003 Falsche Ware geliefert — nicht bestellt (Re-mesure n291)` | **conservé** — c'est la preuve |
+| pièce jointe | `P-K62-ablageort.png`, 147 octets, PNG 64×64 noir, photo d'Ablageort (obligatoire pour une Ausgabe `depot`) | **conservée**, attachée au mouvement 1 |
+| avis | `material_uebergabe_abgelehnt` → `dispo:material`, priorité `wichtig` | **conservé** — lu à l'écran sous ZU ERLEDIGEN |
+
+**À NETTOYER : RIEN.** Les deux mouvements s'annulent au stock
+(`10 = 4+6 → 10 = 2+8 → 10 = 4+6`) et constituent la trace du RETEST — même
+statut que `P-K62-20260820-002` (tick de 08:39). Aucun article, aucune
+Baustelle, aucun compte n'a été créé.
+
+**⚠ RAPPEL, TOUJOURS VRAI** : la carte « NOCH BEI MIR (1) » de
+`T4-MA-STORNO` (`P-TEST40-Kegel · 1 · T12-C · seit 20.08.2026, 10:41`) **n'est
+pas une donnée** — c'est l'affichage du `n°293`, une dérivation pure des
+`bewegungen`. **Ne pas la « rendre » à la main** : cela donnerait
+`5 im Lager · 5 draußen`, une vraie corruption de l'invariant MATERIAL.

@@ -1719,3 +1719,48 @@ Lager**, `wer` = opérateur)
 **Lignes `STALE` ouvertes par ce tick : aucune.** Le `n°288` ne change aucun
 calcul — il ferme des portes et nomme des refus ; les stocks, les euros et les
 heures sont inchangés (mesuré aux trois temps du différentiel).
+
+---
+
+## RETEST `P1` l.141 — arêtes CONFIRMÉES À L'ÉCRAN par la re-mesure du `n°291` (20.08)
+
+Aucune arête neuve : celles-ci existaient dans le graphe depuis le tick du
+`n°291`, **posées sur lecture de code**. Elles sont désormais **mesurées en
+production** sur `index-CsxoSj3H.js` — c'est ce que ce bloc ajoute.
+
+```
+MaterialMaBereich.jsx ▸ "✗ Ablehnen"  (motif VIDE)
+  → garde l. 209  if(!clean(d.notiz)) → toast("…— Pflicht.","err") ; return
+  → ⊥ AUCUNE écriture, AUCUNE fenêtre           [MESURÉ : 1 toast err, 0 .modal]
+
+MaterialMaBereich.jsx ▸ "✗ Ablehnen"  (motif RENSEIGNÉ)
+  → frage("Material wirklich KOMPLETT ablehnen?")            [MESURÉ : .modal]
+  → mat.uebergabeBestaetigen(b.id, maName, {annahme:"abgelehnt", notiz})
+  → repository.js l. 338-339  (verrou serveur — l'autorité)
+  → state:material.bewegungen
+      ├→ écriture d'origine MARQUÉE annahme:"abgelehnt"      [section (1) → 0]
+      └→ mouvement quelle:"annahme_abgelehnt", menge = ce qui REVIENT
+  → logic.js#artikelStand      → Material ▸ 📦 Artikel        [4 im Lager · 6 draußen]
+  → logic.js#artikelStand      → QR-Verfolgung ▸ Übersicht    [T12-A = 0 · 6 MENGE DRAUSSEN]
+  → logic.js#meinMaterial      → MaterialMaBereich            [1 offene Position]
+  → materialMelden → ereignisse.js#materialUebergabeAnnahmeNotif
+  → notificationsRepository (an:"dispo:material", prioritaet:"wichtig")
+  → cloche du profil Materialwirtschaft ▸ ZU ERLEDIGEN        [2 zurück ins Lager + Grund]
+```
+
+**Arête de contraste, mesurée dans la même cloche** :
+`annahme:"voll"` → `materialUebergabeAnnahmeNotif` → **INFOS**, texte
+**sans** « zurück ins Lager ». Le déclencheur discrimine les deux issues.
+
+**Arête d'entrée, mesurée aussi** (elle a servi à poser le terrain) :
+```
+MaterialAktionSheet.jsx ▸ ÜBERGABEART = "depot"
+  → garde  disabled: !foto   (photo de l'Ablageort obligatoire)   [MESURÉ]
+  → repository.js#bewegungBuchen({typ:"ausgabe", uebergabeArt:"depot"})
+  → MaterialMaBereich l. 117 (uebergaben)
+  → section "ÜBERGABE AM EINSATZORT BESTÄTIGEN (1)"
+```
+
+**Lignes `STALE` ouvertes par ce tick : aucune.** Aucun code n'a été modifié —
+une re-mesure ne déplace aucun nœud. Les stocks, les euros et les heures sont
+inchangés (différentiel fermé aux trois temps).
