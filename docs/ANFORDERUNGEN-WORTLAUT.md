@@ -641,9 +641,13 @@ valeurs propres à CHAQUE Mitarbeiter, chaque mois.
 
 « laisse » (20.08.2026)
 
-[→ (155) LE RÉGLAGE `ÜZ %` ET LA COLONNE `ÜZ` RESTENT — CE N'EST PAS DU
+[→ (158) LE RÉGLAGE `ÜZ %` ET LA COLONNE `ÜZ` RESTENT — CE N'EST PAS DU
    CODE MORT. Réponse de Wilfrid à la question Q2, posée par un worker
    après la rétractation du n°229 (défaut n°282, 20.08).
+   ⚠ Cette entrée portait d'abord le n°155 — déjà pris depuis le 19.08
+   par « une facture, un chantier, une seule autorité ». Collision de ma
+   part, corrigée ici : c'est la plus récente qui bouge, l'autre étant
+   déjà citée par les registres de la campagne.
 
    CONSTAT QUI A MOTIVÉ LA QUESTION : depuis que l'Überzeit va toujours
    au compteur (154), plus aucune ligne de code n'écrit une heure en
