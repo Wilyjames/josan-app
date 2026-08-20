@@ -1642,3 +1642,42 @@ legacy/App.jsx#MaViewSwitch (l.1277-1285) -> setViewAsMa -> MA(viewAs)
 **Conséquence de dette** : au déploiement du `n°290`, toute preuve écran citant
 un `seit` de position devient **STALE** (cinq écrans ci-dessus) ; la ligne `P2`
 de la RETEST-QUEUE porte la re-mesure minimale.
+
+---
+
+## `n°292` — LE NUMÉRO DE LOHNART D'UN ZUSCHLAG (nœud neuf, 20.08.2026)
+
+Arête établie par le code lu ET par l'écran joué, pas par prudence :
+
+```
+règle de Zuschlag (state:stammdaten → zuschlaege.regeln[].lohnart)
+   └─ écrivains : LohnBereich.jsx#KonditionenTab (setRegel, champ saisissable)
+                  legacy/App.jsx#ZuschlagConfig (upd / add / del)
+                  lib/lohn.js#mitFestenLohnarten  ← GÈLE avant toute écriture
+   └─ normalisation : lib/lohn.js#normSd → lohnartFuerRegel
+   └─ moteur   : lib/lohn.js#zuschlaegeFuer      (pose lohnart sur CHAQUE ligne)
+   └─ agrégat  : modules/lohn/logic.js#berechneLohnMonat  (A.zuschlaege[].lohnart)
+                 modules/lohn/logic.js#maVerlauf          (g.zuschlaege[].lohnart)
+                 legacy/App.jsx (rows useMemo)            (A.zuschlaege[].lohnart)
+   └─ consommateurs (les DEUX portes DATEV) :
+        modules/lohn/logic.js#datevZeilen → #csvDatev → Josan_DATEV_Lohn_<mois>.csv
+        legacy/App.jsx#datev              → Josan_DATEV_Lohn-Grundlage_<mois>.csv
+   └─ écrans   : réglet Konditionen (colonne Lohnart, saisissable + chip de collision)
+                 écran legacy « Zuschläge & Feiertage » (colonne Lohnart)
+                 Verlauf (« zuschlag-regel geaendert · feld: DATEV-Lohnart »)
+   └─ unités   : RETEST P1 l.7 · RETEST P1 l.131 · TEST 48 (cumuls) · banc n292
+```
+
+**ARÊTE SUPPRIMÉE** : `datevZeilen` → `laNext/laFor` et `legacy#datev` →
+`laNext/laFor`. Le numéro ne dépend plus de l'ordre d'apparition dans un export,
+donc **le contenu d'un mois n'est plus une entrée du numéro de Lohnart**.
+
+**CONSÉQUENCE DE DETTE — bornée, et dite.** Le nœud touche `lib/lohn.js`
+(`zuschlaegeFuer`, `normSd`) et `modules/lohn/logic.js` (`berechneLohnMonat`,
+`maVerlauf`, `datevZeilen`), que beaucoup de preuves traversent. **Aucune de
+ces preuves n'est invalidée** : les euros, les heures et les Lohnarten
+constantes (`1000`, `1001..1004`, `1010/1011`, `2000`) sont **inchangés** — la
+seule valeur qui change est le numéro d'une ligne de Zuschlag, et il ne changeait
+que par accident. Vérifié à l'écran ce tick : Lohn-Monat août 2026 rendu
+identique au centime (`88,00 € · – · 88,00 € · −6,98 € · 81,02 €`), suite
+complète `8412/8412`. **Aucune ligne `STALE` n'est donc ouverte par ce tick.**

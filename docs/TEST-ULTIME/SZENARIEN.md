@@ -69,7 +69,7 @@ nommés sont corrigés/re-mesurés, les réserves sont écrites avec leur motif.
 | 45 | **CLOS le 19.08** ⟵ *ligne réparée depuis le corps l. 19566 — la clause qui restait est JOUÉE À L'ÉCRAN.* Wortlaut 152 : le férié ne se paie qu'au travail réellement fait. Cas ① et ② : `n272` corrigé, déployé, re-mesuré (`index-DpKQAzZi.js`) — décembre 2026 passe de **405,00 € à 165,00 €**, les **240,00 € indus** ne sont plus payés, damier FEIERTAG « — », AZK Ist 15,5 → 7,5, témoin août **immobile à 81,02 €**. **Cas ③ (Büro) = PASS-JOUÉ le 19.08** sur `index-BpHsg73n.js`, sujet `T4-MA-STORNO` : jour Büro `P-N272-BUERO-DEZ` saisi puis validé → **Nachweis Büro** porte `Fr 25.12. Feiertag 8` et **`120,00 €` au Grundlohn NU** (UEZ/NZ/SZ/FZ tous `—`), pendant que **Nachweis Baustelle** et **Lohn-Monat** restent à **`165,00 €`** ; différentiel A→B0→B→A **fermé**, aucun `P-*` ne subsiste | n223 ⟲ *rétracté*, n224 ✔, n225 ✔, **n272 ✔ (①②③)** | écart URLAUB des 7 contrats non-Vollzeit : **levé** par le Wortlaut 153 (voulu, production conforme) |
 | 46 | **CLOS** (PASS-JOUÉ) | n226 ✔ | les 7 surcharges `urlaub:false` (données réelles, antérieures à la trace) : constatées, laissées telles quelles — décision métier à Wilfrid |
 | 47 | **CLOS** (PASS-JOUÉ) | n227 ✔, n228 ✔ | rétroactivité du volume sur les mois NON clos = design assumé (l'écran l'annonce) — le verrou des mois clos se juge au TEST 53 |
-| 48 | **CLOS le 20.08** ⟵ *ligne refermée après le RETEST `P1` l.129 : la clause des CUMULS est REJOUÉE À L'ÉCRAN sur `index-B2n9kXbV.js`, zéro défaut.* Sujet `P-TEST48-ZUSCHLAG` (So 23.08.26, 18:00–02:00, net 7:30, `100 SI`, Std 18,00 €/h posé puis effacé) — SOLL déduit des réglages lus à `input.value` (NZ 25 % 23:00–06:00 · SZ 50 % dimanche seul) : **NZ 2,81 h / 12,66 € · SZ 5,63 h / 50,63 €**, ligne dépliée **198,29 €**, Zuschläge du mois **63,29 €**. **Accord au centime sur SIX surfaces** : Stundenzettel `Lohnkosten-Gesamt` **621,29 €** = Lohn-Monat module = écran legacy `Brutto`/`Auszahlung` = `Mitarbeiter-Verlauf` = CSV `621.29` = **somme des Lohnarten DATEV** `270.00 + 288.00 + 12.66 + 50.63` — et **aucune Lohnart `8102 Überzeit (ÜZ)`**, conséquence vérifiée de la rétractation. Différentiel A→B→A′ fermé, sol rendu à **88,00 €** après rechargement. Historique de la réouverture : *ordre de la ligne `P0` de la file, exécuté avec le `n°282`.* Les deux clauses (majorations nuit/dimanche/férié/**cumuls** · une règle modifiée ne réécrit pas les mois clos) restent jouées et prouvées, **mais l'un des quatre défauts de leur clôture est RÉTRACTÉ** : le `n°229` portait la majoration ÜZ jusqu'aux portes d'export, et Wilfrid a supprimé le régime qui la promettait (Wortlaut 154). La clause des **cumuls** lit `lohnkosten.zuschlaege` et `A.zuschlaege` — les objets mêmes dont le `n°282` a retiré la clé `uez` : la preuve écran de 17.08 était **STALE**, pas fausse — **elle est remplacée par celle du 20.08 ci-dessus**. Le **cumul TRIPLE** (nuit + dimanche + **férié**) est joué lui aussi, par ajout puis retrait réversible de `2026-08-23` à la liste 🎌 : `FZ – 125 % · 5,63 h · **126,56 €**`, Zuschläge **189,85 €**, ligne **324,85 €**, Brutto **747,85 €**, DATEV `8102;Feiertagszuschlag;5.63;126.56` — somme **747.85**. Réglages rendus et relus après rechargement. **Trouvé en chemin, hors clause** : le **numéro** de Lohnart DATEV est positionnel (`Sonntagszuschlag` passe de `8101` à `8100` quand la règle Nacht est désactivée) → **`Q3` ouverte, sujet GELÉ**, ligne `P1` à la file — l'euro est juste, c'est l'identité de la ligne qui ne l'est pas | n229 ⟲ *rétracté (`n282`)*, n230 ✔, n231 ✔, **n232 ✔** | clause F : la photo tient à l'écran ET à la porte d'export (n231) ; le mot qui la nomme dit enfin « clôture » et non « diplôme » dans les 5 langues (n232) — sans qu'un euro bouge |
+| 48 | **CLOS le 20.08** ⟵ *ligne refermée après le RETEST `P1` l.129 : la clause des CUMULS est REJOUÉE À L'ÉCRAN sur `index-B2n9kXbV.js`, zéro défaut.* Sujet `P-TEST48-ZUSCHLAG` (So 23.08.26, 18:00–02:00, net 7:30, `100 SI`, Std 18,00 €/h posé puis effacé) — SOLL déduit des réglages lus à `input.value` (NZ 25 % 23:00–06:00 · SZ 50 % dimanche seul) : **NZ 2,81 h / 12,66 € · SZ 5,63 h / 50,63 €**, ligne dépliée **198,29 €**, Zuschläge du mois **63,29 €**. **Accord au centime sur SIX surfaces** : Stundenzettel `Lohnkosten-Gesamt` **621,29 €** = Lohn-Monat module = écran legacy `Brutto`/`Auszahlung` = `Mitarbeiter-Verlauf` = CSV `621.29` = **somme des Lohnarten DATEV** `270.00 + 288.00 + 12.66 + 50.63` — et **aucune Lohnart `8102 Überzeit (ÜZ)`**, conséquence vérifiée de la rétractation. Différentiel A→B→A′ fermé, sol rendu à **88,00 €** après rechargement. Historique de la réouverture : *ordre de la ligne `P0` de la file, exécuté avec le `n°282`.* Les deux clauses (majorations nuit/dimanche/férié/**cumuls** · une règle modifiée ne réécrit pas les mois clos) restent jouées et prouvées, **mais l'un des quatre défauts de leur clôture est RÉTRACTÉ** : le `n°229` portait la majoration ÜZ jusqu'aux portes d'export, et Wilfrid a supprimé le régime qui la promettait (Wortlaut 154). La clause des **cumuls** lit `lohnkosten.zuschlaege` et `A.zuschlaege` — les objets mêmes dont le `n°282` a retiré la clé `uez` : la preuve écran de 17.08 était **STALE**, pas fausse — **elle est remplacée par celle du 20.08 ci-dessus**. Le **cumul TRIPLE** (nuit + dimanche + **férié**) est joué lui aussi, par ajout puis retrait réversible de `2026-08-23` à la liste 🎌 : `FZ – 125 % · 5,63 h · **126,56 €**`, Zuschläge **189,85 €**, ligne **324,85 €**, Brutto **747,85 €**, DATEV `8102;Feiertagszuschlag;5.63;126.56` — somme **747.85**. Réglages rendus et relus après rechargement. **Trouvé en chemin, hors clause** : le **numéro** de Lohnart DATEV est positionnel (`Sonntagszuschlag` passe de `8101` à `8100` quand la règle Nacht est désactivée) → **`Q3` ouverte, sujet GELÉ**, ligne `P1` à la file — l'euro est juste, c'est l'identité de la ligne qui ne l'est pas. ⟵ **RÉGLÉ LE 20.08** : `Q3` tranchée par Wilfrid (**Wortlaut 159**), défaut **`n°292`** construit, déployé (`index-CsxoSj3H.js`) et re-mesuré à l'écran — le numéro vit dans la règle, les DEUX portes DATEV le lisent, et le différentiel rend `8101` là où il rendait `8100`. Corps : § RETEST `P1` l.7 | n229 ⟲ *rétracté (`n282`)*, n230 ✔, n231 ✔, **n232 ✔** | clause F : la photo tient à l'écran ET à la porte d'export (n231) ; le mot qui la nomme dit enfin « clôture » et non « diplôme » dans les 5 langues (n232) — sans qu'un euro bouge |
 | 49 | **CLOS** (PASS-JOUÉ) — Ausfallschicht **payée** et **non payée** dans la paie du mois, jouées sur la même Schicht par différentiel A→B→C→A' | n233 ✔ | la décision « Zuschläge einrechnen » n'atteignait qu'une porte sur trois : le Stundenzettel remis au Mitarbeiter disait 558,00 € quand le DATEV en versait 621,29 € |
 | 50 | **CLOS** (PASS-JOUÉ) ⟵ *ligne réparée le 20.08 depuis le corps l. 13388 — « VERDICT TEST 50 — PASS-JOUÉ, FERMÉ. Les clauses A–E l'étaient depuis `607d5eb` ; la clause “un jour de congé ne compte jamais deux fois” l'est depuis cette re-mesure. Le curseur passe au TEST 51. » La ligne d'index disait encore « fermeture suspendue au n°235 » et `n235 ⏳` : elle **retardait le curseur de dix TESTs**. `REGISTRE-DEFAUTS.md` l.161 porte d'ailleurs « n235 — der nicht genommene urlaub (TEST 50, **clos**) ».* | n235 ✔ | le congé comptait bien une fois dans le Nachweis, mais l'Urlaub-Verwaltung consommait 5 jours quand le Nachweis n'en reconnaissait que 2 — 3 jours déclassés en `Krank` restaient débités du solde ; **corrigé et re-mesuré** |
 | 51 | **CLOS** (PASS-JOUÉ) | n236 ✔ | la libération du point contesté ne libérait rien : la clôture ne l'entendait pas |
@@ -22643,3 +22643,188 @@ va-vite dans un tick atomique.
 
 **VERDICT — `CLOSED`, invariant `IDENTITY` rétabli et re-mesuré.** Un numéro,
 une règle ; toute citation désigne de nouveau quelque chose.
+
+# RETEST `P1` l.7 — `n°292` · LA LOHNART TENAIT À L'ORDRE D'APPARITION · 20.08.2026
+
+*(Unité de `RETEST-QUEUE`, ouverte par WILFRID lui-même le 20.08 à 09:18
+(`8a3c3f59`) en tranchant `Q3` et en écrivant le **Wortlaut 159**. Ce n'est pas
+une re-mesure : c'est une CONSTRUCTION, et elle touche la paie. Jouée sur
+`index-2U8b9eXL.js` pour la mesure AVANT, sur `index-CsxoSj3H.js` pour le
+verdict.)*
+
+## ⓪ CE QUE WILFRID A TRANCHÉ, VERBATIM
+
+« il faut des numero fixe et saisissable » · « le numero suit le rang de
+regle » · « pour l instant mais le steueruberater doit avoir la possiblite de
+mettre ses numero lui meme apres ».
+
+Quatre clauses en découlent (Wortlaut 159 ①–④) : le numéro vit DANS la règle ·
+son défaut suit le RANG, posé UNE fois · il est SAISISSABLE · **une fois posé
+il ne bouge PLUS JAMAIS**.
+
+## ① LA MESURE AVANT — LE DÉFAUT RE-JOUÉ, PAS CITÉ DE MÉMOIRE
+
+La ligne `P1` l.131 décrivait le défaut depuis le 20.08 au matin. Je ne l'ai
+pas repris sur parole : je l'ai **re-joué en production avant d'écrire une
+ligne de code**.
+
+Sol lu au réglet Konditionen, à `input.value` (jamais à l'`innerText`) :
+`Nachtzuschlag 25 % nacht 23:00–06:00 AN` · `Sonntagszuschlag 50 % tag [So]
+AN` · `Feiertagszuschlag 125 % feiertag AN` · `Samstagszuschlag 20 % tag [Sa]
+AUS`. **Aucune colonne Lohnart n'existait** — l'écran qui affiche les
+Lohnarten, que la ligne exigeait de vérifier, n'existait pas encore.
+
+**Le mois d'août 2026 ne portait AUCUN Zuschlag** (`Summe 19:00 · 88,00 € · –
+· 88,00 € · −6,98 € · 81,02 €`), et les quatre mois du sélecteur non plus. Le
+différentiel demandé était donc **injouable en l'état**. Plutôt que de le
+déclarer prouvé par lecture de code, j'ai posé un **semis réversible sur la
+CONFIGURATION seule** — jamais sur un Einsatz, jamais sur une Stammdaten de
+Mitarbeiter : fenêtre du Nachtzuschlag élargie à `00:00–23:59`, `Do` coché aux
+jours du Sonntagszuschlag. L'unique Einsatz payable d'août (`T4-MA-STORNO`,
+**Do 20.08. · 100 SI · 09:00–13:00 · 4 h · P-TEST17-STORNO**, 22,00 €/h) tombe
+alors sous les deux règles. Blast radius **mesuré avant le geste** : les deux
+autres Mitarbeiter du mois sont `ohne Satz`, donc **une seule ligne bouge**.
+
+**A — les deux règles actives** (module Lohn-Monat, `Zuschläge 66,00 €`,
+`Brutto 154,00 €`) :
+
+```
+74mhuf0;T4-MA-STORNO;;2026-08;8100;Nachtzuschlag;4.00;22.00
+74mhuf0;T4-MA-STORNO;;2026-08;8101;Sonntagszuschlag;4.00;44.00
+```
+
+**B — UNE seule case changée**, l'`AKTIV` du Nachtzuschlag :
+
+```
+74mhuf0;T4-MA-STORNO;;2026-08;8100;Sonntagszuschlag;4.00;44.00
+```
+
+**Le Sonntagszuschlag a changé de numéro de Lohnart sans qu'aucune décision
+comptable n'ait été prise.** Même mois, même Mitarbeiter, mêmes 44,00 €.
+
+**ET LA SECONDE PORTE FAISAIT PAREIL** — mesurée séparément dans le même état
+`B`, l'export `DATEV-Export` de l'écran legacy écrit lui aussi
+`8100;Sonntagszuschlag;4.00;44.00`. **Deux portes, deux inventions du même
+numéro.**
+
+*(Les fichiers ne sont pas lus « à côté » de l'application : le clic est le vrai
+bouton, et le contenu du blob produit par `downloadText` est capté au vol par
+un crochet posé sur `URL.createObjectURL` — c'est le fichier que le
+Steuerberater recevrait, pas une reconstitution.)*
+
+## ② LA CAUSE — FAMILLE (ii), UNE VALEUR QUE PERSONNE N'ÉCRIVAIT
+
+`modules/lohn/logic.js` promettait en commentaire des « numéros de Lohnart
+**stables** … 8100+ pour les Zuschläge » et faisait `let laNext = 8100` puis
+`laFor(z.name)` : **l'ordre de première apparition DANS CET EXPORT**.
+`legacy/App.jsx#datev` avait sa propre copie de la même invention. La règle,
+elle, n'a jamais porté de numéro — il n'y avait donc rien à lire, et deux
+lecteurs devinaient chacun de leur côté.
+
+## ③ LE GESTE
+
+- **`lib/lohn.js`** — chaque règle porte `lohnart` ; `ZUSCHLAG_LOHNART_BASIS`,
+  `lohnartFuerRegel(r,i)` (le sien s'il est posé, **sinon celui de son
+  IDENTITÉ** `z-nacht`→8100 … , sinon `8100+rang`), `naechsteFreieLohnart`,
+  `mitFestenLohnarten` (**gèle avant toute écriture**), `lohnartKollisionen`,
+  `lohnartFuerZuschlagName` ; `zuschlaegeFuer` nomme le numéro de CHAQUE ligne
+  qu'il produit ; `normSd` gèle la liste pour tous ses lecteurs.
+- **`modules/lohn/logic.js`** — le numéro voyage avec l'euro agrégé ;
+  `datevZeilen` **LIT** la règle. `laNext` a disparu.
+- **`legacy/App.jsx`** — même chose à la seconde porte ; l'éditeur de règles
+  gèle les numéros à chaque écriture, en pose un à la création
+  (`naechsteFreieLohnart`), gèle **avant** de filtrer à la suppression, et
+  affiche la colonne.
+- **`modules/lohn/components/LohnBereich.jsx`** — au **réglet Konditionen**,
+  celui que le Wortlaut nomme, la colonne `Lohnart` est **saisissable** et
+  tracée comme tout réglage de paie (mécanique `n°226`).
+- **`i18n.auto.js`** — trois chaînes, six langues.
+
+**LE POINT DÉLICAT, ET POURQUOI L'IDENTITÉ PLUTÔT QUE LE RANG.** La clause ②
+dit « le numéro suit le rang ». Un repli naïf `8100 + position` **rouvrait le
+défaut** : une config écrite avant cette entrée n'a pas de champ `lohnart`, et
+supprimer la première règle aurait fait remonter toutes les suivantes. Le repli
+est donc l'**identité** de la règle (`z-nacht`/`z-so`/`z-fei`/`z-sa`), qui
+donne exactement les numéros du rang d'origine **sans dépendre de la place**.
+Le rang ne sert plus qu'à UNE chose : le défaut d'une règle NEUVE.
+
+**DÉCISION AUTONOME, ET SON MOTIF.** Le champ étant saisissable, deux règles
+peuvent porter le même numéro — précisément le mal que cette ligne ferme.
+L'écran **NOMME** la collision (« Nummer doppelt vergeben ») et **ne la corrige
+pas** ; la saisie n'est jamais refusée. **MOTIF** : « saisissable » veut dire
+saisissable (refuser serait une porte de plus, famille (i)) ; et la loi de la
+campagne veut qu'un écart soit **visible, jamais résolu en silence** (`n°273`,
+`n°287`). Quel numéro porte quel Zuschlag reste le plan comptable de Wilfrid.
+
+## ④ LE VERDICT À L'ÉCRAN — `index-CsxoSj3H.js` relu au `script[src]`
+
+**Version `371b81f0-33fd-4ab0-ad79-d147218086bb`.**
+
+**⑴ L'ÉCRAN QUI AFFICHE LES LOHNARTEN EXISTE**, réglet Konditionen, lu à
+`input.value` : `Nachtzuschlag **8100**` · `Sonntagszuschlag **8101**` ·
+`Feiertagszuschlag **8102**` · `Samstagszuschlag **8103**`. C'est **exactement**
+le Wortlaut 159 ②, et **personne n'a été renuméroté** : la config de production
+n'avait aucun numéro, elle reçoit ceux que l'export lui donnait déjà.
+*(capture `n292-konditionen-lohnart.png`)*
+
+**⑵ LE DIFFÉRENTIEL, REJOUÉ GESTE POUR GESTE.** Même semis, mêmes euros
+(`66,00 €` en A, `44,00 €` en B) :
+
+```
+A  8100;Nachtzuschlag;4.00;22.00   ·   8101;Sonntagszuschlag;4.00;44.00
+B  8101;Sonntagszuschlag;4.00;44.00        ← 8100 avant le correctif
+```
+
+**Le Sonntagszuschlag RESTE à 8101.** Et la porte legacy, dans le même état
+`B`, écrit elle aussi `8101;Sonntagszuschlag;4.00;44.00` : **deux portes, une
+autorité**.
+
+**⑶ CLAUSE ③ — SAISISSABLE, PROUVÉ EN TAPANT.** `4711` entré au réglet
+Konditionen sur le Sonntagszuschlag → le fichier du Steuerberater rend
+`4711;Sonntagszuschlag;4.00;44.00`, pendant que `8100` et `8102` ne bougent
+pas. Et le **Verlauf** porte l'acte : « `zuschlag-regel geaendert` ·
+20.08.2026, 10:24 · `wilfried_r@yahoo.fr · Geschäftsführung` · **`8101 →
+4711`** · `regel: Sonntagszuschlag · feld: DATEV-Lohnart` ».
+
+**⑷ SANTÉ** : `browser_console_messages` niveau `error` = **0** ·
+`browser_network_requests` = **1 596 appels `/rest/v1/`, TOUS `[200]`**, zéro
+4xx/5xx (`n292-reseau.txt`).
+
+**⑸ SOL RENDU, ET REVÉRIFIÉ.** Le semis est retiré : `Nachtzuschlag 25 % nacht
+**23:00–06:00** AN` · `Sonntagszuschlag 50 % tag **[So]** AN` ·
+`Feiertagszuschlag 125 % AN` · `Samstagszuschlag 20 % [Sa] AUS` — caractère
+pour caractère l'état du boot. Lohn-Monat août 2026 revenu à `Summe 19:00 ·
+88,00 € · **–** · 88,00 € · −6,98 € · **81,02 €**`, identique au centime.
+**Aucun objet `P-*` neuf, aucun Einsatz touché, aucune Stammdaten de
+Mitarbeiter modifiée.**
+
+## ⑤ LE BANC — DEUX ÉTAGES, ROUGE-AVANT MESURÉ
+
+`src/modules/lohn/__tests__/n292-die-lohnart-hing-an-der-reihenfolge.test.js`,
+**12 cas**. **UNIT (7)** : le rang, la saisie manuelle qui prime sans contaminer
+les voisines, la clause ④ sous ses trois formes (désactivation · suppression ·
+réordonnancement), la config d'avant l'entrée rattrapée par identité, la règle
+neuve et le premier numéro libre, la collision **nommée sans être corrigée**.
+**KETTE (5)** : `zuschlaegeFuer → berechneLohnMonat → datevZeilen` avec les
+vrais voisins, **dans les deux sens** (le numéro de la règle arrive à la ligne
+DATEV ; chaque ligne DATEV se retrouve dans SA règle), le différentiel de
+production, et le numéro du Steuerberater de bout en bout.
+
+**Rouge-avant mesuré** par `git stash` des cinq fichiers : **12/12 rouge** sans
+le correctif, **12/12 vert** avec (`BANC-n292-ROUGE-AVANT.log` / `BANC-n292.log`).
+`eslint` **0** · suite complète **8 412/8 412** (548 fichiers).
+
+## ⑥ CE QUI RESTE, ET QUI NE M'APPARTIENT PAS
+
+- **`RESERVE (r)`** : la **suppression d'une règle À L'ÉCRAN** n'est pas jouée
+  en production — la porte demande confirmation puis **efface une règle de paie
+  réelle**. Elle est prouvée au banc sous ses trois formes. Condition de sortie :
+  créer une règle `P-*` inactive, la supprimer, et vérifier que les quatre
+  autres gardent leur numéro.
+- Les numéros constants `1000` Grundlohn, `1001..1004` absences, `1010/1011`
+  Büro et `2000` Abzug ne sont pas concernés — vérifié à l'export (`1000` et
+  `2000` inchangés dans les quatre fichiers captés).
+
+**VERDICT — `CLOSED`. Invariants `SINGLE_SOURCE` (le numéro vit dans la règle,
+les deux portes le LISENT) et `IDENTITY` (un Zuschlag, un numéro, toujours le
+même) rétablis et re-mesurés à l'écran.**

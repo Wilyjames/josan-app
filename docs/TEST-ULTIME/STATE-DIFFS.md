@@ -3512,3 +3512,56 @@ session. Ni euro, ni heure, ni statut, ni mouvement de matériel.
 ⚠ **Note d'architecture** : `state:material` est encore une clé du blob KV
 `app_state` — le Bereich `material` n'est pas migré ; c'est la **phase M**,
 postérieure au TEST 100. Rien à corriger ici, c'est l'état attendu.
+
+---
+
+## `n°292` — DIFFÉRENTIEL DU NUMÉRO DE LOHNART · 20.08.2026
+
+Sujet : `T4-MA-STORNO` · août 2026 · Einsatz `Do 20.08. · 100 SI · 09:00–13:00 ·
+4 h · P-TEST17-STORNO` · 22,00 €/h. **Une seule variable change entre A et B :
+la case `AKTIV` du Nachtzuschlag.**
+
+**BEFORE (semis posé, `index-2U8b9eXL.js`)**
+
+```
+A  Zuschläge 66,00 € · Brutto 154,00 €
+   8100;Nachtzuschlag;4.00;22.00
+   8101;Sonntagszuschlag;4.00;44.00
+B  Zuschläge 44,00 € · Brutto 132,00 €
+   8100;Sonntagszuschlag;4.00;44.00     ← LE DÉFAUT
+   (porte legacy, même état : 8100;Sonntagszuschlag;4.00;44.00)
+```
+
+**ACTION** : `n°292` — le numéro devient un réglage de la règle ; `laNext` retiré
+des deux portes. Déployé `index-CsxoSj3H.js` / `371b81f0-33fd-4ab0-ad79-d147218086bb`.
+
+**AFTER (même semis, mêmes gestes, `index-CsxoSj3H.js`)**
+
+```
+A  Zuschläge 66,00 € · Brutto 154,00 €
+   8100;Nachtzuschlag;4.00;22.00
+   8101;Sonntagszuschlag;4.00;44.00
+B  Zuschläge 44,00 € · Brutto 132,00 €
+   8101;Sonntagszuschlag;4.00;44.00     ← RÉPARÉ
+   (porte legacy, même état : 8101;Sonntagszuschlag;4.00;44.00)
+C  saisie manuelle 4711 au réglet Konditionen
+   4711;Sonntagszuschlag;4.00;44.00     ← clause ③
+```
+
+**EXPECTED_CHANGES** : le numéro de la ligne `Sonntagszuschlag` en état `B`
+(`8100 → 8101`) et rien d'autre.
+
+**UNEXPECTED_CHANGES** : **aucun.** `1000;Grundlohn;4.00;88.00` et
+`2000;Abzuege (Vorschuss/Kraftstoff);0.00;-6.98` identiques dans les quatre
+fichiers. Heures `4.00` identiques. Euros `22.00` / `44.00` identiques.
+
+**ÉTAT RENDU, RELU À L'ÉCRAN** : `Nachtzuschlag 25 % 23:00–06:00 AN` ·
+`Sonntagszuschlag 50 % [So] AN` · `Feiertagszuschlag 125 % AN` ·
+`Samstagszuschlag 20 % [Sa] AUS` · Lohn-Monat août `Summe 19:00 · 88,00 € · – ·
+88,00 € · −6,98 € · 81,02 €`.
+
+**ÉCRITURES DE CE TICK, TRACÉES** : `state:stammdaten` uniquement (les quatre
+règles de Zuschlag), toutes journalisées au `Verlauf` sous
+`zuschlag-regel geaendert`. **Aucun Einsatz, aucun Mitarbeiter, aucun objet
+`P-*` neuf.** Différence voulue et conservée après restauration : les règles
+portent désormais `lohnart 8100/8101/8102/8103` — c'est l'objet même du Wortlaut 159.

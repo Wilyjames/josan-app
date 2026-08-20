@@ -1553,3 +1553,30 @@ Ce n'est pas encore **une** autorité au sens strict : deux copies d'une
 expression peuvent diverger en silence. **Consigné, non traité** — extraire
 un `matEinheitCode(artikel, nr)` unique serait un refactor, hors de la SOLL
 de ce retest.
+
+---
+
+## `n°292` · 20.08.2026 — LE NUMÉRO DE LOHNART D'UN ZUSCHLAG
+
+**Fait critique** : quel numéro de Lohnart DATEV porte un Zuschlag donné.
+
+| | |
+|---|---|
+| **source d'autorité** | `state:stammdaten → zuschlaege.regeln[i].lohnart` — **la règle elle-même** |
+| **écrivains** | réglet `Konditionen` (champ saisissable) · écran legacy `Zuschläge & Feiertage` (saisie, création, suppression) — les deux passent par `mitFestenLohnarten`, qui gèle la liste entière avant d'écrire |
+| **déclencheur** | aucun : la valeur est un réglage, lu à la demande. Le **défaut** se pose une fois, à la création (`naechsteFreieLohnart`) ou au premier gel (`lohnartFuerRegel`) |
+| **consommateurs** | `zuschlaegeFuer` → `berechneLohnMonat` / `maVerlauf` / agrégat legacy → **les deux portes DATEV** (`datevZeilen`+`csvDatev`, `legacy#datev`) |
+| **avant le 20.08** | **deux autorités concurrentes, aucune écrite** : chaque porte d'export attribuait `8100, 8101, …` dans l'ordre d'apparition **de son propre fichier**. Deux exports du même mois pouvaient diverger, et le contenu d'un mois décidait de l'identité comptable d'une ligne |
+| **preuve** | RETEST `P1` l.7 — différentiel A/B mesuré à l'écran avant ET après |
+
+**`SINGLE_SOURCE` — RÉTABLI ET RE-MESURÉ.** Un fait, une autorité écrite, deux
+lecteurs qui la LISENT. Vérifié aux deux portes dans le même état : `8101`.
+
+**`IDENTITY` — RÉTABLI ET RE-MESURÉ.** Un Zuschlag garde son numéro quand une
+autre règle est désactivée (mesuré à l'écran), supprimée ou déplacée (mesuré au
+banc, `RESERVE (r)` pour la suppression à l'écran).
+
+**`MONEY` — INTACT, ET VÉRIFIÉ PLUTÔT QUE SUPPOSÉ.** Aucun euro ne change :
+Lohn-Monat août 2026 rendu à `88,00 € · – · 88,00 € · −6,98 € · 81,02 €`, au
+centime, après retrait du semis. Les Lohnarten constantes (`1000` Grundlohn,
+`1001..1004` absences, `1010/1011` Büro, `2000` Abzug) sont inchangées.

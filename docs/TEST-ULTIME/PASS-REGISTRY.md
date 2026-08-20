@@ -350,3 +350,23 @@ objet neuf, aucun compte touché.
 | console / réseau | console `error` = **1**, l'unique `ERR_CONNECTION_CLOSED` vers `*.supabase.co` **antérieur au premier geste** et jamais reparu → artefact machine (leçon `n°271`) · réseau : **2754 appels Supabase, tous `[200]`**, zéro 4xx/5xx |
 | ce qui reste | RESERVE (q) **maintenue** : `matCodeKollisionen` n'a toujours aucun consommateur d'écran (revérifié au dépôt : seuls `logic.js` et les bancs l'appellent) · la collision `M-MAGNET` **elle-même n'est pas réparée** — l'écran la NOMME, il ne la corrige pas ; corriger une Stammdaten est une décision de Wilfrid, pas du worker |
 | preuves | `docs/AUTOPILOT/local/n287-chips-magnet.png` · `n287-refus-M-MAGNET.png` · `n287-reseau.txt` (2754 lignes) |
+
+---
+
+## `n°292` — RETEST `P1` l.7 (+ l.131) · Lohnart DATEV des Zuschläge · 20.08.2026
+
+| champ | valeur |
+|---|---|
+| unité | `RETEST P1 l.7` (Wortlaut 159) + sa jumelle `RETEST P1 l.131` |
+| verdict | **`PASS-JOUÉ`** |
+| fraîcheur | `FRESH` |
+| commit | `1a3e8d68` |
+| build chargé | `index-CsxoSj3H.js` · Version `371b81f0-33fd-4ab0-ad79-d147218086bb` |
+| profil / écrans | **Geschäftsführung** · réglet **Konditionen** (`ZUSCHLAG-SÄTZE`) · `Lohn-Monat` module (bouton `DATEV`) · `Lohn-Monat` legacy (`DATEV-Export`) · `Zuschläge & Feiertage` · `Verlauf` |
+| nœuds traversés | `lib/lohn.js#lohnartFuerRegel` · `#mitFestenLohnarten` · `#naechsteFreieLohnart` · `#lohnartKollisionen` · `#lohnartFuerZuschlagName` · `#zuschlaegeFuer` · `#normSd` · `modules/lohn/logic.js#berechneLohnMonat` · `#maVerlauf` · `#datevZeilen` · `#csvDatev` · `legacy/App.jsx#datev` · `#ZuschlagConfig` · `LohnBereich.jsx#KonditionenTab` |
+| faits d'autorité | le **numéro de Lohnart d'un Zuschlag** — désormais un réglage de la règle, plus une position d'export |
+| valeurs citées | Konditionen `8100 / 8101 / 8102 / 8103` (lus à `input.value`) · différentiel A `8100 Nachtzuschlag 22,00 €` + `8101 Sonntagszuschlag 44,00 €` → B `8101 Sonntagszuschlag 44,00 €` (module **et** legacy) · saisie `4711` traversant jusqu'au fichier · Verlauf `8101 → 4711` · sol rendu `88,00 € · – · 88,00 € · −6,98 € · 81,02 €` |
+| console / réseau | console `error` = **0** · **1 596 appels `/rest/v1/`, tous `[200]`**, zéro 4xx/5xx |
+| banc | `n292` **12/12** deux étages · **rouge-avant mesuré 12/12** · suite `8412/8412` · `eslint` 0 |
+| ce qui reste | **`RESERVE (r)`** : la suppression d'une règle **à l'écran** (elle efface une règle de paie réelle) — prouvée au banc, à rejouer sur une règle `P-*` |
+| preuves | `docs/AUTOPILOT/local/n292-konditionen-lohnart.png` · `n292-reseau.txt` · `BANC-n292.log` · `BANC-n292-ROUGE-AVANT.log` · `SUITE-n292.log` · `BUILD-n292.log` · `DEPLOY-n292.log` |
