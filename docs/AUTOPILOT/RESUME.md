@@ -13,7 +13,7 @@ STATUS=✅ **TICK FERMÉ — LIGNE `P3` l.106 CLOSED APRÈS QUATRE MESURES. DÉF
   **⑨ CE QUE JE NE PRÉTENDS PAS AVOIR PROUVÉ** : la charge rouge du 19.08 (`import` **2 465,92 s**) ne s'est pas représentée et ne peut probablement plus l'être — l'`import` étant borné à ~145 s. **Inférence, pas contre-mesure** : ligne `P3` l.134 ouverte pour la surveiller.
 LAST_CLOSED=**RETEST `P3` l.106** (défaut `n°285`) — ⚠ **ce n'est PAS un `PASS-JOUÉ`** : terrain de banc, aucun écran, exactement comme le `n°271` qu'il corrige.
 NEXT_DEFECT=**n286**
-LAST_COMMIT=voir `git log -1` (commit du tick, poussé) · LAST_BUILD=**`index-B2n9kXbV.js`** — **inchangé, aucun déploiement, aucun rechargement de page**
+LAST_COMMIT=`4483e4e7` (commit du tick, poussé) · LAST_BUILD=**`index-B2n9kXbV.js`** — **inchangé, aucun déploiement, aucun rechargement de page**
 AUTH_STATE=**authentifié** — onglet Josan retrouvé au boot, aucun re-login ; profil **Geschäftsführung**
 OPEN_RESERVES=inchangées : (a) Büro sans jour Büro validé dans le mois ; (b) durée du férié Büro ; (c) chip `⚠` du `n°273` ; (d) case `rechnr` du Wochenplan ; (e) les deux dispenses du `n°274` ; (h) 3ᵉ occurrence du `n°275` ; (j) mois de BUREAU SEUL ; (k) rapprochement recettes ↔ chantiers sur factures RÉELLES ; (l) `Konto`/`Gegenkonto` vides au DATEV ; (n) destruction serveur du `n°283` ; (o) numéro de Lohnart DATEV — `RESERVE(Q3)`. **Aucune réserve nouvelle.**
 REOPENED_CHAINS=aucun · REOPENED_AXES=aucun · REOPENED_TESTS=aucun
