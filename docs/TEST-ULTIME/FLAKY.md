@@ -795,3 +795,16 @@ ajoute une : **un commentaire de code qui écarte une piste est un verdict sans
 preuve**. Celui-ci a survécu à quatre mesures parce qu'il était écrit au
 présent, dans le fichier même que la campagne relisait à chaque tour. Une
 hypothèse doit se lire comme une hypothèse, ou elle finit par gouverner.
+
+### ⑨ compteur de la surveillance (ligne `P3` l.134)
+
+- **course 1/3** — 20.08, tick `n°286` : `import` **131,85 s**, zéro expiration
+  (mémoire libre **non relevée** — manque nommé).
+- **course 2/3** — 20.08, tick suivant : `import` **159,74 s**, zéro expiration
+  (`timed out` = 0 occurrence au journal), plancher mémoire **0,254 Go** sur
+  7,21 Go, palier **0,718 Go** après libération du pool.
+
+⚠ **`+21,2 % d'`import` à volume identique** (542 fichiers / 8 323 tests aux
+deux courses) : la marge au budget de 200 s est de **20 %**, pas plus. Si la
+3ᵉ course approche le seuil **sans expiration**, c'est le seuil qui se rouvre —
+pas la borne qui s'accuse.

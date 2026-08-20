@@ -21420,3 +21420,100 @@ LN — **alors** seulement `CLOSED`.
 **VERDICT : défaut `n°286` nommé, mesuré à l'écran sur données RÉELLES, corrigé
 au dépôt et tenu par un banc deux étages — ligne `P3` l.131 laissée `OPEN`,
 faute de pouvoir déployer. Ce n'est PAS un `PASS-JOUÉ`.**
+
+---
+
+## RETEST `P3` l.134 — SURVEILLANCE DE LA BORNE `maxWorkers: 4` · COURSE **2/3** — 20.08.2026
+
+**Unité du tick, et rien d'autre.** Les deux autres lignes `OPEN` de la file
+sont **gelées** — `P1` l.130 par `Q3`, `P1` l.133 par `Q4` — et la `P3` l.131,
+mesurée et corrigée au tick précédent, n'attend plus qu'un déploiement que `Q4`
+interdit. Cette ligne-ci est donc la seule jouable.
+
+### ① CE QUE LA LIGNE DEMANDE, MOT POUR MOT
+
+Ouverte par le `n°285` : *« à chaque course complète des prochains ticks,
+relever `Duration` et `import` cumulé au ledger `PERFORMANCE-BUDGETS`. Trois
+courses consécutives sous `import` 200 s sans aucune expiration → clore
+définitivement. Une seule expiration → rouvrir avec les durées mesurées. »*
+
+Elle ne surveille pas un écran : elle surveille une **contre-mesure**. Le
+`n°285` a établi la cause du rouge du 19.08 (famine mémoire sous pool non
+borné) et posé `test.maxWorkers: 4` dans `vite.config.js` — vérifié présent à
+ce tick (l. 85-89). Ce qui reste à prouver n'est plus la cause, c'est que la
+condition rouge **ne se reproduit plus**.
+
+### ② LA COURSE, TELLE QU'ELLE S'EST RENDUE
+
+`npx vitest run` **sans drapeau** (la commande de référence du verdict de
+déploiement), journal `docs/AUTOPILOT/local/vitest-p3l134-course2.log`,
+`EXIT=1` :
+
+| grandeur | course 1/3 (tick `n°286`) | **course 2/3 (ce tick)** |
+|---|---|---|
+| `Duration` | 68,03 s | **75,77 s** |
+| `transform` | 16,24 s | **18,36 s** |
+| **`import` cumulé** | **131,85 s** | **159,74 s** |
+| `tests` | 24,39 s | **25,41 s** |
+| fichiers / tests | 542 / 8 323 | **542 / 8 323** |
+
+### ③ ZÉRO EXPIRATION — COMPTÉ, PAS SUPPOSÉ
+
+La chaîne `timed out` a **0 occurrence** dans le journal. Le journal ne porte
+qu'**un seul `×`** : `szenario.28-rezeptur › 1.4 · le registre du Wortlaut est
+complet et sans double`, qui échoue en **7 ms** sur une assertion
+(`expected 138 to be 139`). C'est le `n°284`, **gelé par `Q4`** — un rouge de
+contenu, pas de délai. La distinction est exactement celle que le `n°271` avait
+appris à faire : **lire la durée de chaque rouge avant de le qualifier**.
+
+### ④ LA MÉMOIRE, QUE LA COURSE 1 N'AVAIT PAS CITÉE
+
+Le ledger `PERFORMANCE-BUDGETS` pose lui-même la règle : *« toute mesure de
+durée de banc citée sans la mémoire libre du moment est ininterprétable »*. La
+course 1/3 a été consignée **sans** — le manque est ici **nommé**, pas rattrapé :
+cette course-là est passée.
+
+Sonde posée cette fois (`docs/AUTOPILOT/local/sonde-memoire-course2.mjs`,
+34 relevés à 2,2 s, machine **7,21 Go**) :
+
+- **pendant** la course : plancher **0,254 Go**, moyenne **0,359 Go** (18 relevés) ;
+- **après** libération du pool : palier **0,718 Go** (16 relevés) ;
+- la marche est franche au relevé 19 — `0,343 → 0,752` — et **date la fin de
+  course** sans avoir besoin de l'horloge du banc.
+
+Le plancher tient donc **7,7× au-dessus** des **0,033 Go** mesurés au `n°285`
+sous pool libre. La borne fait ce pour quoi elle a été posée.
+
+### ⑤ CE QUE LA COURSE 2 APPREND, ET QUE LA COURSE 1 CACHAIT
+
+À volume **rigoureusement identique** — 542 fichiers, 8 323 tests aux deux
+courses, pas une ligne de test ajoutée entre les deux — l'`import` cumulé monte
+de **131,85 s à 159,74 s**, soit **+21,2 %**. Aucun octet de travail n'a changé :
+c'est de la **dérive d'état machine**, la covariance déjà documentée au
+`n°285`.
+
+Conséquence à écrire plutôt qu'à taire : le budget de clôture est `< 200 s`, et
+la course 2 en consomme **80 %**. Si la 3ᵉ course frôle ou dépasse 200 s **sans
+aucune expiration**, ce ne sera **pas** un rouge de la borne — ce sera le signe
+que le seuil de 200 s a été posé trop près du bruit de la machine. Il faudrait
+alors le **rouvrir avec ses relevés mémoire**, jamais le franchir en silence.
+C'est précisément la faute que le `n°285` sanctionne : écrire une hypothèse de
+charge comme un fait.
+
+### ⑥ PORTÉE — CE QUE CE TICK NE PRÉTEND PAS AVOIR FAIT
+
+- **Aucune ligne de code touchée**, aucun `eslint`, aucun build, **aucun
+  déploiement** — `Q4` l'interdit toujours et la production tient encore le
+  chunk `index-B2n9kXbV.js` (relu au `script[src]` au boot).
+- **Aucun geste en production** : la session `Geschäftsführung` a été retrouvée
+  et vérifiée authentifiée, rien de plus. Aucun objet `P-*` créé.
+- **La ligne reste `OPEN`** : 2 courses sur 3. Une mesure de banc **n'est pas**
+  un `PASS-JOUÉ` et ne s'en réclame pas.
+- La 3ᵉ course doit venir d'un **autre tick** — c'est la lettre de la ligne
+  (« à chaque course complète des **prochains ticks** ») et son fond : trois
+  courses enchaînées dans la même session échantillonneraient un seul état
+  machine, ce qui ne prouverait rien d'une condition qui dépend de cet état.
+
+**VERDICT : course `2/3` verte — `import` 159,74 s (< 200 s), zéro expiration,
+plancher mémoire 0,254 Go. Ligne `P3` l.134 laissée `OPEN`, et le seuil de
+200 s signalé comme plus étroit qu'il n'en avait l'air.**
