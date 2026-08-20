@@ -3321,3 +3321,58 @@ cumulé, écart maximal **0,50 €** sur une ligne.
 
 `console error` **0** · **2 018 requêtes `/rest/v1/` TOUTES `[200]`**
 (2 004 GET + 14 PATCH), zéro 4xx/5xx sur tout le tick.
+
+---
+
+## TEST 60 · 20.08 — DEUX MUTATIONS, DEUX RESTITUTIONS
+
+### DIFF 1 — sortie puis rentrée d'UNE unité QR
+
+**BEFORE** — `SH2 Scheibe` (`std-sh2-scheibe`, `M-CHEIBE`) :
+`37 im Lager` · `0 draußen` · aucune Baustelle · unité 1 au Lager.
+
+**ACTION** — deep-link `?mat=std-sh2-scheibe&unit=1`, puis Ausgabe :
+Baustelle `P-TEST13-BAU`, Menge `1` (readOnly), Übergabeart `direkt`,
+Empfänger `P-TEST13-ABR`, Zustand `einsatzbereit`.
+
+**AFTER** — `36 im Lager` · `1 draußen` · `🚧 P-TEST13-BAU 1` ·
+toast `✓ Ausgegeben an P-TEST13-BAU · 1`.
+
+**EXPECTED_CHANGES** : im Lager −1, draußen +1, une ligne au Journal, une
+ligne à l'Echtzeit-Übersicht, l'unité 1 passe « dehors ». **Tous observés.**
+
+**UNEXPECTED_CHANGES** : **aucun**. Les autres articles sont immobiles —
+`P-TEST40-Kegel` reste « 4 im Lager · 6 draußen » avant, pendant et après.
+
+**RESTITUTION** — Rückgabe de la même unité depuis `P-TEST13-BAU`, Zustand
+`einsatzbereit` → toast `✓ Zurück ins Lager · 1`, carte `37 im Lager`, plus
+aucune ligne « draußen ». **Sol rendu.**
+
+### DIFF 2 — l'interrupteur Einzel-QR d'une catégorie
+
+**BEFORE** : les six catégories à `false`
+(Absperrung, ATWS, IT & Technik, Büromöbel, Signalmittel, Sonstiges),
+relues à `input.checked`. `P-TEST40-Kegel` : aucun chip, bouton
+« 🖨 Einzeletikett ».
+
+**ACTION** : `📦 Sonstiges` → `true` (un seul clic sur la vraie case).
+
+**AFTER** : `Sonstiges` seul à `true`. P-TEST40-Kegel « EINZEL-QR AKTIV ·
+10 ETIKETTEN » + « 🖨 10 Etiketten auf einmal drucken (Nr. 1–10) » ;
+FINALTEST Funkgerät « 5 ETIKETTEN » ; Box « 0 ETIKETTEN ».
+
+**EXPECTED_CHANGES** : seuls les articles de la catégorie `sonstiges`
+changent, et leur nombre d'étiquettes suit leur **Bestand**. **Observé.**
+
+**UNEXPECTED_CHANGES** : **un seul, et c'est le `n°289`** — `Box`
+(Bestand 0) annonce « 0 ETIKETTEN » mais garde un bouton d'impression, qui
+ouvre une page à zéro étiquette. Écart consigné comme défaut, pas comme
+détail d'affichage.
+
+**RESTITUTION** : `📦 Sonstiges` → `false`. Les six interrupteurs relus à
+`false`, `P-TEST40-Kegel` de retour à « 4 im Lager · 6 draußen » sans chip.
+**Sol rendu.**
+
+**CONSOLE / RÉSEAU sur l'ensemble du tick** : `browser_console_messages`
+niveau `error` → **0**. `browser_network_requests` filtré `/rest/v1/` →
+**806 requêtes, ZÉRO 4xx/5xx** (journal `t60-reseau-rest`).

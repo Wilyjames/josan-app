@@ -1395,3 +1395,41 @@ mémorise pas.
 stock, aucune identité ni aucun statut n'a été modifié ; le sol de production a
 été rendu à l'identique (`fin.rechnungen = []`, deux champs Kasten vides relus à
 `input.value`, aucun objet `P-*` restant).
+
+---
+
+## TEST 60 · 20.08 — MATERIAL fermé au différentiel, IDENTITY nommé rompu
+
+**MATERIAL — PROUVÉ, À L'ÉCRAN, PAR DIFFÉRENTIEL A→B→A.**
+`stock0 + entrées − sorties + retours = stock1`, joué sur `SH2 Scheibe`
+(`std-sh2-scheibe`) avec l'unité QR n° 1 :
+
+| moment | im Lager | draußen | jeBaustelle |
+|---|---|---|---|
+| A · avant | **37** | 0 | — |
+| B · après Ausgabe 1 pièce (unité 1 → `P-TEST13-BAU`) | **36** | **1** | `P-TEST13-BAU: 1` |
+| A' · après Rückgabe 1 pièce | **37** | 0 | — |
+
+37 − 1 + 1 = 37. **Rien de perdu, rien d'inventé.** Toasts cités :
+`✓ Ausgegeben an P-TEST13-BAU · 1` puis `✓ Zurück ins Lager · 1`.
+
+**MATERIAL — LA DOUBLE SORTIE NE L'ENTAME PAS.** Le second Ausgabe de la
+**même** unité 1 est refusé au moment de l'écriture
+(`err :: Diese QR-Einheit ist bereits ausgegeben`) et le stock reste à
+**36 · 1**. L'invariant tient ; c'est le **chemin** vers le refus qui est
+défectueux (`n°288`), pas le compte.
+
+**IDENTITY — ROMPU, ET C'EST LE DÉFAUT `n°287`.**
+« le même objet garde une identité cohérente à travers les modules » : deux
+articles distincts — `std-fa-magnet` (Absperrung) et `std-gleismagnet`
+(Signalmittel) — partagent l'identifiant que l'app **imprime sur leurs
+étiquettes physiques** (`M-MAGNET`), et la porte de saisie manuelle en
+choisissait un en silence. Un objet physique pouvait donc être booké sous
+l'identité d'un autre. **Corrigé au dépôt** (le code ambigu ne résout plus,
+il nomme les deux) — **non déployé** : l'invariant reste **rompu en
+production** tant que `Q4` gèle le déploiement. Écrit tel quel.
+
+**MONEY · TIME · STATUS — non touchés.** Aucun euro, aucune heure, aucun
+statut de Schicht n'a été lu ni écrit par ce TEST. Le seul réglage modifié
+(`qrEinzelKategorien.sonstiges`) a été **restauré** à `false`, les six
+interrupteurs relus à `input.checked`.

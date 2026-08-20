@@ -81,7 +81,8 @@ nommés sont corrigés/re-mesurés, les réserves sont écrites avec leur motif.
 | 57 | **CLOS** (PASS-JOUÉ) ⟵ *ligne écrite le 19.08 depuis le corps l. 15308* | n246 ✔ | la question de lignage du TEST 54 y est TRANCHÉE |
 | 58 | **CLOS** (PASS-JOUÉ) ⟵ *ligne écrite le 19.08 depuis le corps l. 15762* | n248 ✔ | la limite mensuelle et son avertissement : prouvés au banc KETTE, **injouables à l'écran** (le compte a consommé son droit du mois) — condition de sortie écrite |
 | 59 | **CLOS** (PASS-JOUÉ, verdict au corps l. 17269) ⟵ *ligne écrite le 19.08* | n257 ✔ | **4 réserves écrites** : `défectueux` prouvé par le vide *(levée depuis, RETEST P3 n°263)* ; « par Mitarbeiter » à un seul porteur *(levée depuis, n°264)* ; volet Material du Postfach non vu rempli *(levée depuis, n°259)* ; `materialPlanStatus` compte une Übergabe FEHLGESCHLAGEN comme en attente |
-| 60..100 | *non entamés* | **⚠ TEST 60 n'a AUCUN corps** alors que quatre défauts (n258..n261) ont été nommés sur son terrain par des RETESTs — il n'est **ni clos ni sautable** : c'est le prochain arrêt du curseur en mode TESTS, et son corps devra être écrit quand il sera joué | |
+| 60 | **OUVERT le 20.08** ⟵ *corps ÉCRIT à son premier passage réel (l. 21692). Six clauses jouées à l'écran sur `index-B2n9kXbV.js`, profil Administrator.* **`PASS-JOUÉ`** : ③ scan au retour (37 → 36 + 1 dehors → 37, invariant MATERIAL fermé) · ④ QR périmé (« Artikel nicht gefunden (QR veraltet? ) », aucun article voisin ouvert) · ⑥ remise déposée (différentiel `depot`/`direkt` : « FOTO DES ABLAGEORTS \* » exigé, bouton bloqué, puis champ disparu et bouton actif) · et la **porte QR** de ② (`?mat=std-sh2-scheibe&unit=1` → « SH2 Scheibe · Einheit 1 », Ausgabe bookée, toast et stock cités). **RESTE OUVERT** sur ① (deux étiquettes livrées portent le même code `M-MAGNET`), la **porte manuelle** de ② et ⑤ (un bouton d'étiquette ouvre une page vide) : **les trois défauts sont mesurés, `n°287` est corrigé et prouvé au banc deux étages (14/14, rouge-avant 7/14) mais NON DÉPLOYÉ — la suite est rouge sur `Q4`** | n287 ✎ *(corrigé, non déployé)*, n288 ⏳, n289 ⏳ | sens `rueckgabe` du `n°288` **non joué à l'écran** (l'article était revenu à 0 dehors : la porte d'article grisait le bouton avant que la porte d'unité soit atteignable) — écrit comme non joué, pas comme prouvé |
+| 61..100 | *non entamés* | — | |
 
 **CE QUE CETTE TABLE A TROUVÉ.** La campagne se croyait au TEST 43. Elle est en
 réalité au **TEST 15** : deux TESTs ont été dépassés sans que leur dernière
@@ -21686,3 +21687,310 @@ budget), `timed out` **0 occurrence**, plancher mémoire **0,075 Go**. LIGNE
 `P3` l.134 **`CLOSED`** sur trois courses consécutives sans expiration ; seuil
 de 200 s **retiré** et remplacé par la règle de lecture ⑦ ; dérive de mémoire
 inter-ticks **nommée, non expliquée, sans défaut inventé**.**
+
+---
+
+## TEST 60 — QR ET ÉTIQUETTES · 20.08.2026 · **OUVERT** (4 clauses `PASS-JOUÉ`, 2 clauses portent 3 défauts)
+
+Énoncé lu **VERBATIM** dans `docs/TEST-ULTIME-COMPLET.md` l. 891-895 :
+
+> **TEST 60 — QR ET ÉTIQUETTES**
+> Teste : impression des étiquettes · scan à la prise · scan au retour · un QR
+> périmé · les catégories à QR individuel · la remise déposée avec photo
+> obligatoire.
+
+Le TEST 60 **n'avait aucun corps** — quatre défauts (`n258`..`n261`) avaient été
+nommés sur son terrain par des RETESTs sans que le TEST lui-même soit joué.
+Ce corps est écrit ici, à son premier passage réel.
+
+**CONDITIONS.** Production `https://josan-cockpit.de`, chunk
+**`index-B2n9kXbV.js`** (relu au `script[src]`), session Disposition, profil
+**Administrator** (`drole==="master"`) — le bloc « Individuelle QR-Codes je
+Kategorie » n'existe que pour lui (`MaterialVerfolgung.jsx` l. 918). Écran
+« Material-QR », les sept onglets. Console `error` : **0**. Réseau : **806
+requêtes `/rest/v1/`, ZÉRO 4xx/5xx**.
+
+---
+
+### CLAUSE ① — IMPRESSION DES ÉTIQUETTES · **DÉFAUT `n°287`**
+
+`📦 Artikel ▸ Alle Artikel ▸ 🖨 Etiketten drucken`, Lager
+« 🏗 Baustellen-Lager (17) ». La fenêtre d'impression sort **17 étiquettes,
+17 matrices QR** — une par article, chacune avec nom, groupe, catégorie et
+code lisible. La mécanique d'impression est bonne.
+
+**MAIS DEUX ÉTIQUETTES PORTENT LE MÊME CODE**, lu dans la fenêtre :
+
+| étiquette | catégorie | code imprimé |
+|---|---|---|
+| 🚧 **FA Magnet** | FA · Absperrung | **`M-MAGNET`** |
+| 🚩 **Gleismagnet bis 1000 Hz** | Signalisierung · Signalmittel | **`M-MAGNET`** |
+
+Les matrices QR, elles, diffèrent (`viewBox 0 0 41 41` contre `0 0 45 45`) :
+elles encodent l'id complet et n'ont jamais été ambiguës. **C'est le code
+LISIBLE qui l'est** — celui que le champ de saisie appelle lui-même « steht
+unter dem QR ».
+
+Ce n'est pas un accident de données : `std-fa-magnet` et `std-gleismagnet`
+sont **livrés** dans `MATERIAL_STAMMDATEN` et leurs six derniers caractères
+alphanumériques sont les mêmes. **Toute installation de JOSAN porte la
+collision dès le premier jour.**
+
+Les 8 codes du 🏢 Büro-Inventar (`M-CHRANK`, `M-OTISCH`, `M-OSTUHL`,
+`M-MPUTER`, `M-OHANDY`, `M-RUCKER`, `M-ONITOR`, `M-BTISCH`) sont distincts —
+la collision mesurée est la seule des 25 articles, et elle suffit.
+
+Capture : `t60-A-17-etiketten-zwei-mal-M-MAGNET.png`.
+
+---
+
+### CLAUSE ② — SCAN À LA PRISE · **`PASS-JOUÉ`**, et **DÉFAUT `n°287` sur la porte manuelle**
+
+**A. La porte du QR (l'appareil photo) — `PASS-JOUÉ`.**
+Deep-link `?mat=std-sh2-scheibe&unit=1` (exactement ce que la matrice
+encode) : l'app se pose sur Material-QR, nettoie l'URL, et ouvre
+
+> **📦 SH2 Scheibe · Einheit 1** · `M-CHEIBE-001` · Signalmittel ·
+> **37 im Lager** · 0 draußen · Bestand gesamt: 37
+
+Ausgabe jouée : Baustelle `P-TEST13-BAU`, Menge **1** (champ *readOnly*
+parce que l'unité est nommée), Übergabeart `Direkt`, Empfänger
+`P-TEST13-ABR`, Zustand `Einsatzbereit`.
+→ toast **`ok :: ✓ Ausgegeben an P-TEST13-BAU · 1`**
+→ carte article : **`36 im Lager · 1 draußen`**.
+**INVARIANT MATERIAL : 37 → 36 + 1 = 37.** ✔
+
+**B. La porte manuelle — DÉFAUT.**
+`📷 Scannen`, champ « Oder Code manuell eingeben (steht unter dem QR,
+z. B. M-AB12CD) » :
+
+- saisie **`M-MAGNET`** → ouvre **`📦 FA Magnet · 🚧M-MAGNET · Absperrung ·
+  0 im Lager · Bestand gesamt: 0`**, **sans un mot**. L'homme qui tient le
+  *Gleismagnet* et tape le code imprimé sur SON étiquette arrive sur l'autre
+  article — et son étiquette à lui n'ouvre jamais son article.
+- saisie **`M-DAFD86-001`** (le code imprimé sous une étiquette d'unité,
+  cf. clause ⑤) → toast **`err :: Kein Artikel zu diesem Code gefunden`**
+  (capturé par observateur DOM : le toast vit moins qu'un aller-retour
+  d'outil — leçon des toasts transitoires).
+- **contre-épreuve** : `M-DAFD86` — le même code **sans** le suffixe que
+  l'app vient d'imprimer — ouvre bien **`📦 P-TEST40-Kegel · 4 im Lager ·
+  6 draußen · Bestand gesamt: 10 · 🚧 T12-C 6`**.
+
+Captures : `t60-B-M-MAGNET-oeffnet-FA-Magnet.png`.
+
+---
+
+### CLAUSE ③ — SCAN AU RETOUR · **`PASS-JOUÉ`**
+
+Même unité, re-scan `?mat=std-sh2-scheibe&unit=1` → le sheet propose
+« ↩ Zurücknehmen », le formulaire arrive prérempli **`P-TEST13-BAU`**,
+Menge **1** *readOnly*, Zustand `Einsatzbereit`.
+→ toast **`ok :: ✓ Zurück ins Lager · 1`**
+→ carte article : **`37 im Lager`**, plus aucune ligne « draußen ».
+
+**DIFFÉRENTIEL A→B→A FERMÉ** : 37 → 36 (+1 dehors) → 37. Aucun objet `P-*`
+ne subsiste : les deux mouvements sont au Journal, le stock est rendu.
+
+---
+
+### CLAUSE ④ — UN QR PÉRIMÉ · **`PASS-JOUÉ`**
+
+Deep-link `?mat=std-artikel-existiert-nicht-mehr` (un id qui n'est dans
+aucun inventaire) : l'app se pose sur Material-QR, nettoie l'URL vers
+`https://josan-cockpit.de/`, **n'ouvre AUCUN article**, et dit exactement
+
+> **« Artikel nicht gefunden (QR veraltet? ) »**
+
+Le refus est nommé, il ne se déguise pas en article voisin, et il ne laisse
+pas l'écran muet. C'est la loi du 09.08 (« un refus exige son motif »)
+appliquée.
+
+**LE DEUXIÈME SENS DU « QR PÉRIMÉ » — le QR d'une unité DÉJÀ SORTIE — porte
+le défaut `n°288`, ci-dessous.**
+
+---
+
+### CLAUSE ⑤ — LES CATÉGORIES À QR INDIVIDUEL · **`PASS-JOUÉ`**, et **DÉFAUT `n°289`**
+
+Bloc « ◈ Individuelle QR-Codes je Kategorie » (profil Administrator), six
+interrupteurs : 🚧 Absperrung · 🚨 ATWS / Warnsysteme · 💻 IT & Technik ·
+🪑 Büromöbel & Ausstattung · 🚩 Signalmittel · 📦 Sonstiges.
+
+**ÉTAT A** — les six **éteints**. `P-TEST40-Kegel` : « 4 im Lager ·
+6 draußen », bouton « 🖨 Einzeletikett », **aucun chip**.
+
+**ÉTAT B** — `📦 Sonstiges` **allumé** (un seul geste) :
+
+| article | Bestand | chip | bouton |
+|---|---|---|---|
+| P-TEST40-Kegel | 10 (4+6) | **EINZEL-QR AKTIV · 10 ETIKETTEN** | « 🖨 10 Etiketten auf einmal drucken (Nr. 1–10) » |
+| FINALTEST Funkgerät | 5 | **EINZEL-QR AKTIV · 5 ETIKETTEN** | « 🖨 5 Etiketten auf einmal drucken (Nr. 1–5) » |
+| Box | 0 | **EINZEL-QR AKTIV · 0 ETIKETTEN** | « 🖨 Einzeletikett » ⟵ **`n°289`** |
+
+Impression jouée sur `P-TEST40-Kegel` : **10 étiquettes**, une matrice QR
+chacune, noms `P-TEST40-Kegel 1` … `P-TEST40-Kegel 10`, codes
+**`M-DAFD86-001` … `M-DAFD86-010`**. Le compte suit le **Bestand** (10), pas
+le « im Lager » (4) — c'est juste : une étiquette colle sur un objet
+physique, même quand l'objet est sur un chantier.
+
+**ÉTAT A RESTAURÉ** : `📦 Sonstiges` éteint, les six interrupteurs à `false`,
+`P-TEST40-Kegel` de retour à « 4 im Lager · 6 draußen » sans chip.
+
+Captures : `t60-D-zehn-einzeletiketten-M-DAFD86-001-bis-010.png`,
+`t60-C-Box-Einzeletikett-leere-druckseite.png`.
+
+---
+
+### CLAUSE ⑥ — LA REMISE DÉPOSÉE AVEC PHOTO OBLIGATOIRE · **`PASS-JOUÉ`**
+
+Formulaire d'Ausgabe, champ « ÜBERGABEART », deux valeurs :
+`Direkt an Mitarbeiter / Baustelle` et
+`Am Ausgabeort ablegen — spätere Bestätigung`.
+
+**DIFFÉRENTIEL, tout le reste rempli** (Baustelle `P-TEST13-BAU`, Menge 1,
+Empfänger `P-TEST13-ABR`, Zustand `Einsatzbereit`) :
+
+| Übergabeart | champ photo | « ✓ Ausgabe verbindlich buchen » |
+|---|---|---|
+| `depot` | **présent** — « **FOTO DES ABLAGEORTS \*** », `input[type=file][accept=image/*]` | **DÉSACTIVÉ** |
+| `direkt` | **absent** | **ACTIF** |
+
+L'écran ajoute sous le champ : « Das Material verlässt das Lager sofort. Der
+ausgewählte Mitarbeiter bestätigt den Empfang am Einsatzort. »
+La photo est donc **exigée**, et **seulement** pour la remise déposée. La
+porte est double (écran + repository l. 61 « Foto des Ablageorts ist Pflicht »).
+
+---
+
+### DÉFAUT `n°287` — L'ÉTIQUETTE ET LE LECTEUR NE PARLAIENT PAS LA MÊME LANGUE
+
+**FAMILLE (ii) — une valeur que personne ne lit.** `scanArtikel` résolvait
+par `list.find(...)` : le **second** candidat était jeté sans être vu, donc
+l'ambiguïté n'existait pour personne. Et le suffixe d'unité, **écrit** par
+`etikettenDrucken`, n'était **lu** par aucune des trois portes de résolution.
+
+**BALAYAGE DE FAMILLE** — les deux bouches du même désaccord entre
+l'imprimeuse et le lecteur sont corrigées dans le même commit :
+① le code court ambigu ; ② le code d'unité imprimé et refusé.
+La troisième porte du même écran — le deep-link `?mat=` d'`App.jsx` l. 1311,
+qui fait `inventar.find(x => x.id === openId)` en **id exact** — reste
+délibérément stricte : la matrice QR encode l'id complet, elle n'a jamais
+été ambiguë, et l'élargir ferait entrer l'ambiguïté par la seule porte qui
+n'en avait pas.
+
+**CORRECTION.** `material/logic.js` :
+- `matTrefferListe` (privée) rend **TOUS** les candidats de chaque porte ;
+- `scanArtikel` rend `{ artikelId: null, mehrdeutig: [noms] }` quand ils sont
+  plusieurs — **on ne choisit jamais à la place de l'homme** ;
+- un suffixe `-NNN` est lu **en dernier recours** (un id qui finirait
+  vraiment par `-001` garde la priorité) et devient l'`einheitNr` ;
+- `matCodeMehrdeutig(artikel, inventar)` et `matCodeKollisionen(inventar)`
+  exportées.
+
+`MaterialScan.jsx` : le refus est **nommé** — « Dieser Code gehört zu
+mehreren Artikeln — bitte in der Artikelliste öffnen : FA Magnet /
+Gleismagnet bis 1000 Hz ».
+`MaterialVerfolgung.jsx` : chip rouge « ⚠ Code nicht eindeutig · auch : … »
+**là où l'étiquette se fabrique**, sinon personne ne peut corriger à la
+source. Les 3 chaînes neuves sont posées en **de/fr/en/tr/pl/ro**.
+
+**BANC DEUX ÉTAGES** —
+`src/modules/material/__tests__/n287-die-etikette-und-der-leser-sprachen-verschieden.test.js`
+· **UNIT** : la règle sur les **Stammdaten LIVRÉES** (pas un inventaire
+  inventé) — la collision existe, chaque article nomme son rival, le code
+  ambigu ne résout plus, le deep-link reste exact, un code unique marche
+  toujours, les **dix** codes réellement imprimés rendent leur unité, et un
+  id finissant vraiment par des chiffres n'est pas volé.
+· **KETTE** : **AMONT** `materialRepository` (magasin réel, ensemencement
+  réel des Stammdaten) → `scanArtikel` ; **AVAL** la chaîne d'impression
+  réelle (`lib/qr.js` + `qrEinheiten` + `matArtikelCode`) → `scanArtikel` :
+  ce que l'imprimeuse écrit, le lecteur le rend, QR **et** code lisible ;
+  et le magasin refuse toujours la double sortie d'une unité.
+· **ROUGE AVANT** (`banc-n287-rouge-avant.log`, ancienne résolution remise
+  en place) : **7 rouges sur 14**, dont `expected 'eigen-gleismagnet' to be
+  null` et `Cannot read properties of null` sur le code d'unité — les deux
+  bouches mesurées à l'écran.
+· **VERT APRÈS** : **14/14**.
+
+**SUITE COMPLÈTE** (`suite-n287b.log`) : **8336 / 8337**, 542 fichiers sur
+543. L'unique rouge est `szenario.28 › 1.4` — le **`n°284` gelé par `Q4`**,
+étranger à ce défaut. Une assertion existante a dû suivre la forme élargie
+de la réponse (`logic.test.js` l. 431, `mehrdeutig: []` ajouté, motif écrit
+en commentaire) ; aucune règle métier touchée.
+
+⚠ **NON DÉPLOYÉ, ET DONC NON REFERMÉ** : la suite est rouge sur `Q4`, et la
+loi de campagne interdit de déployer sur une suite rouge. Le correctif
+attend au dépôt comme celui du `n°286`.
+
+---
+
+### DÉFAUT `n°288` — LE REFUS DE LA DOUBLE SORTIE N'EXISTE QU'À L'ÉCRITURE, JAMAIS À L'ÉCRAN
+
+**MESURÉ.** Unité 1 de `SH2 Scheibe` **dehors** (`P-TEST13-BAU · 1`).
+Re-scan du **même QR individuel** `?mat=std-sh2-scheibe&unit=1` :
+
+- le sheet s'ouvre, « **➡ Materialausgabe starten** » est **ACTIF**, aucun
+  avertissement ;
+- le **formulaire entier** s'ouvre — Baustelle, Menge, Übergabeart,
+  Empfänger, Zustand, Notiz — **sans un mot** (`bereits ausgegeben` :
+  0 occurrence dans les 1 867 caractères du sheet) ;
+- « ✓ Ausgabe verbindlich buchen » **s'active** dès l'Empfänger choisi ;
+- **et c'est seulement au clic** que tombe **`err :: Diese QR-Einheit ist
+  bereits ausgegeben`**. Stock inchangé : **36 im Lager · 1 draußen** —
+  l'invariant MATERIAL tient, **aucune donnée n'est corrompue**.
+
+**FAMILLE (iii) — un déclencheur manquant.** La règle est juste et elle est
+lue **par le repository** ; **l'écran ne l'appelle jamais** :
+`MaterialAktionSheet.jsx` l. 15 n'importe pas `einheitFehler`, et son
+`ausgabeWarnung` (l. 33-37) raisonne par **article** (`imLager`, `menge`,
+Baustelle) — **jamais par unité**.
+
+C'est **exactement** ce que la décision du **08.08** avait ordonné de
+supprimer, dans les termes écrits en tête de `logic.js` l. 561-566 : « le
+porteur du téléphone remplissait tout le formulaire avant d'apprendre que
+l'unité n° 7 était déjà sortie. […] l'écran la fait valoir **AVANT** le
+formulaire. » **Mesuré le 20.08 : l'écran ne la fait pas valoir du tout.**
+
+Le sens symétrique (`rueckgabe` d'une unité déjà au Lager, refus
+« bereits im Lager ») a la **même** cause — `einheitFehler` absent du
+composant — mais n'a **pas** été joué à l'écran : au moment de la mesure
+l'article était revenu à 0 dehors, donc le bouton « ↩ Zurücknehmen » était
+grisé par la porte d'**article** et le cas d'**unité** n'était pas
+atteignable. **Écrit comme non joué, pas comme prouvé.**
+
+**NON CORRIGÉ DANS CE TICK** — mis en file `RETEST-QUEUE` avec cette mesure.
+Capture : `t60-E-zweiter-scan-formular-ohne-warnung.png`.
+
+---
+
+### DÉFAUT `n°289` — UN BOUTON QUI PROMET UNE ÉTIQUETTE ET OUVRE UNE PAGE VIDE
+
+**MESURÉ.** Catégorie `Sonstiges` en Einzel-QR, article **`Box`**
+(`M-STDBOX`, **Bestand 0**). La carte dit « EINZEL-QR AKTIV · **0
+ETIKETTEN** » et propose pourtant « **🖨 Einzeletikett** ». Au clic :
+une fenêtre d'impression s'ouvre, titrée **`Material-Etiketten · Box`**,
+contenant **`0` élément `.etikett`** — rien qu'un bouton « Drucken ».
+
+**FAMILLE (ii) — une valeur que personne ne lit.** Le garde-fou existe
+(`MaterialVerfolgung.jsx` l. 255 : `if (!auswahl.length) return toast(…)`)
+mais il compte les **articles sélectionnés**, jamais les **étiquettes
+produites** : `labels.length` est calculé à la ligne suivante et n'est
+consulté nulle part avant d'ouvrir la fenêtre. Le même chemin traverse
+l'impression **groupée** (une catégorie dont tous les articles sont à
+Bestand 0 ouvrirait la même page blanche).
+
+**NON CORRIGÉ DANS CE TICK** — mis en file `RETEST-QUEUE`.
+
+---
+
+**VERDICT TEST 60 : OUVERT.** Clauses ③ ④ ⑥ et la porte QR de ② :
+**`PASS-JOUÉ`**, différentiels fermés, chiffres cités. Clauses ① et ⑤ et la
+porte manuelle de ② : **trois défauts nommés**, `n°287` corrigé + banc deux
+étages vert (14/14, rouge-avant 7/14) mais **NON DÉPLOYÉ** (`Q4`), `n°288`
+et `n°289` mesurés et mis en file. Le TEST se refermera quand les trois
+correctifs seront déployés et re-mesurés à l'écran — **pas avant**.
+
+**OBJETS `P-*` CRÉÉS PUIS RENDUS** : la sortie/rentrée de `SH2 Scheibe`
+unité 1 sur `P-TEST13-BAU` (stock rendu à 37, deux lignes au Journal, rien
+à nettoyer). **RÉGLAGE TOUCHÉ PUIS RESTAURÉ** : `qrEinzelKategorien.sonstiges`
+`false → true → false`.

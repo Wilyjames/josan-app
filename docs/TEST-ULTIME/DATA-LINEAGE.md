@@ -822,3 +822,44 @@ cessait d'imposer les deux décimales, le garde la reprendrait aussitôt.
 
 **PORTÉE NON DÉPLOYÉE** : la production écrit toujours l'ancienne variante
 (`250 €`). La lignée est rétablie **au dépôt**, pas encore à l'écran — gel `Q4`.
+
+---
+
+## TEST 60 · 20.08 — LE CODE D'UNE ÉTIQUETTE : UNE AUTORITÉ, TROIS LECTEURS
+
+**FAIT CRITIQUE** : « quel objet physique désigne cette étiquette ».
+
+- **AUTORITÉ** : `artikel.id` — l'identifiant complet, unique par
+  construction (`repository.js` l. 110 : `artikel.id || uid()`).
+- **ÉCRIVAINS** : `matArtikelCode(artikel)` (le code lisible, **dérivé** et
+  **non garanti unique**) et `matDeepLink(id, base, nr)` (la valeur de la
+  matrice QR, **fidèle à l'autorité**).
+- **DÉCLENCHEUR** : l'impression d'étiquette
+  (`MaterialVerfolgung#etikettenDrucken`, `MaterialAktionSheet` l. 106).
+- **CONSOMMATEURS** : les trois portes de lecture (appareil photo natif via
+  `?mat=`, caméra intégrée, saisie manuelle) → le sheet d'action → le
+  `bewegungBuchen` du magasin.
+
+**DEUX CALCULS POUR UN MÊME FAIT — ET ILS NE DISAIENT PAS LA MÊME CHOSE.**
+La matrice QR et le code lisible prétendent tous deux désigner l'article.
+Mesuré le 20.08 : sur `std-fa-magnet` / `std-gleismagnet`, **la matrice
+désigne juste, le code lisible désigne deux objets**. Ce ne sont donc pas
+deux concepts différents à documenter côte à côte : c'est **un seul fait avec
+une autorité (l'id) et une projection défaillante (le code court)**.
+
+**TRANCHÉ** (implémentation, pas règle métier) : le code court **reste** la
+projection lisible — il est imprimé sur des étiquettes déjà collées, le
+changer de format les invaliderait toutes. Ce qui change est le **lecteur** :
+une projection qui ne désigne pas un objet unique **ne résout plus**, elle
+nomme les prétendants. La lignée redevient : *un code lisible → un article,
+ou un refus motivé* — jamais *un code → l'un des deux, au hasard de l'ordre
+du tableau*.
+
+**FAIT SECOND** : « quelle unité physique ». Autorité `einheitNr`, écrite par
+`qrEinheiten` sur l'étiquette (`-NNN`) et par `matDeepLink` (`&unit=N`).
+Mesuré : **le suffixe imprimé n'était lu par personne** — la lignée était
+coupée entre l'imprimeuse et le lecteur manuel. Rétablie au dépôt.
+
+**PORTÉE NON DÉPLOYÉE** : en production, `M-MAGNET` ouvre toujours
+« FA Magnet » en silence et `M-DAFD86-001` ne trouve toujours rien. La
+lignée est rétablie **au dépôt**, pas à l'écran — gel `Q4`.

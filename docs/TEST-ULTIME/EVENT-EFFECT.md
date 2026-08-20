@@ -437,3 +437,54 @@ L'arrivée distante déclenche une **réaction locale** : `App.jsx` l.5255-5257,
 `rd:true`, et le badge `Mitteilungen` reste à `1`. La boucle *arrivée distante →
 rendu → réaction → réécriture* est donc prouvée entière. Le compteur n'a pas
 raté un message : il a compté un message **lu**, parce que son fil était ouvert.
+
+---
+
+## TEST 60 · 20.08 — DU SCAN À L'EFFET, ET LE DÉCLENCHEUR QUI MANQUE
+
+**CHEMIN COMPLET, MESURÉ** (Ausgabe par QR d'unité) :
+
+```
+geste : appareil photo lit le QR  ->  ?mat=std-sh2-scheibe&unit=1
+  -> App.jsx l.1311 (matDeepId/matDeepUnit) + nettoyage de l'URL
+  -> MaterialVerfolgung l.221-232 (openId/openEinheit -> setAktiv/setAktivEinheit)
+  -> MaterialAktionSheet (titre « SH2 Scheibe · Einheit 1 », code M-CHEIBE-001)
+  -> buchen("ausgabe") -> mat.bewegungBuchen
+  -> repository.bewegungBuchen (garde einheitFehler, garde Baustelle, garde Empfänger)
+  -> ecran : toast « ✓ Ausgegeben an P-TEST13-BAU · 1 »
+  -> ecran : carte article « 36 im Lager · 1 draußen »
+  -> ecran : Echtzeit-Übersicht (ligne du mouvement)
+```
+
+Chemin **symétrique** pour le retour, mesuré : toast
+« ✓ Zurück ins Lager · 1 » puis carte « 37 im Lager ».
+
+**CHEMIN DU REFUS — LE QR PÉRIMÉ, MESURÉ** :
+```
+?mat=<id inconnu> -> App.jsx -> MaterialVerfolgung l.228
+  -> toast « Artikel nicht gefunden (QR veraltet? ) »  (aucun article ouvert)
+```
+Le déclencheur existe et il part au bon moment. ✔
+
+**LE DÉCLENCHEUR QUI MANQUE — `n°288`, famille (iii).**
+```
+fait  : l'unité 1 est DÉJÀ dehors
+règle : logic.js#einheitFehler({typ:"ausgabe", …}) -> « bereits ausgegeben »
+lue par : repository.js#bewegungBuchen          <- AU MOMENT DE L'ÉCRITURE
+lue par : MaterialAktionSheet                   <- JAMAIS (pas même importée)
+```
+Conséquence mesurée : le sheet propose l'action, le formulaire s'ouvre en
+entier, le bouton s'active, **et le refus n'arrive qu'après le clic final**.
+La règle est juste, elle est lue — **rien ne l'appelle quand le fait arrive
+sous les yeux de l'homme**. C'est la troisième forme de défaut, et elle
+contredit une décision écrite de Wilfrid (08.08).
+
+**GESTE SANS EFFET — `n°289`, famille (ii).**
+```
+geste : clic « 🖨 Einzeletikett » sur un article à Bestand 0, catégorie Einzel-QR
+  -> etikettenDrucken(a) : auswahl=[a] (garde passée), labels=[] (jamais lu)
+  -> druckeQrEtiketten([]) -> fenêtre ouverte, ZÉRO étiquette
+```
+Un geste qui produit une page blanche est un geste sans effet : il doit dire
+qu'il n'a rien à imprimer, comme le fait déjà le retour groupé vide (08.08,
+Wortlaut 123).

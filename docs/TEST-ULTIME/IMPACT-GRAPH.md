@@ -1498,3 +1498,52 @@ porte les 310 factures réelles à centimes.
 (`.js` **et** `.jsx`, hors `__tests__`). Tout fichier de production est donc
 désormais un consommateur de cette règle — c'est le complément exact de
 `n91-euro-in-den-texten#①`, qui ne voyait ni la concaténation ni les `.jsx`.
+
+---
+
+## TEST 60 · 20.08 — L'ÉTIQUETTE PHYSIQUE, ET LES TROIS PORTES QUI LA LISENT
+
+Arêtes établies **en jouant** (chaque arête est citée par son chemin de code
+ET par le geste d'écran qui l'a traversée), pas ajoutées par précaution.
+
+**LA FABRIQUE DE L'ÉTIQUETTE**
+`material/logic.js#matArtikelCode` (6 derniers alphanumériques de l'id)
+→ `#qrEinheiten` (numéros d'unité : `qrAnzahl` par article, sinon le switch
+   de catégorie × `bestand`)
+→ `MaterialVerfolgung.jsx#etikettenDrucken` (assemble `code` = code court
+   + `-NNN`, `value` = `lib/qr.js#matDeepLink`)
+→ `components/QrCode.jsx#druckeQrEtiketten` (fenêtre d'impression)
+→ **ÉCRAN** : « 📦 Artikel ▸ 🖨 Etiketten drucken » — 17 étiquettes mesurées
+  le 20.08, et « 🖨 N Etiketten auf einmal drucken (Nr. 1–N) » par article.
+
+**LES TROIS PORTES QUI RELISENT CE QUE LA FABRIQUE A ÉCRIT** — et elles ne
+parlaient pas la même langue (`n°287`) :
+
+| porte | code lu | grammaire | écran |
+|---|---|---|---|
+| ① appareil photo natif | `?mat=<id>[&unit=N]` | `App.jsx` l. 1311 → `matDeepId` → `MaterialVerfolgung` l. 223 `inventar.find(x => x.id === openId)` — **id EXACT** | ouvre le sheet, ou « Artikel nicht gefunden (QR veraltet? ) » |
+| ② caméra intégrée (BarcodeDetector) | la même valeur QR | `MaterialScan.jsx#treffer` → `logic.js#scanArtikel` | idem, + anti-rebond 5 s |
+| ③ **saisie manuelle** (repli iPhone) | le **code lisible** sous le QR | `MaterialScan.jsx#treffer` → `scanArtikel` | c'est ICI que `M-MAGNET` ouvrait le mauvais article et que `M-XXXXXX-001` n'ouvrait rien |
+
+**NŒUDS NEUFS** (correctif `n°287`) :
+- `material/logic.js#matCodeMehrdeutig` — consommateurs : `MaterialVerfolgung`
+  (chip « ⚠ Code nicht eindeutig » sur la carte article) ;
+- `material/logic.js#matCodeKollisionen` — consommateur : le banc `n287`
+  (aucun écran ne l'appelle encore : à surveiller, une règle sans porte est
+  ce que le `n°263` a puni) ;
+- `#scanArtikel` gagne le champ `mehrdeutig` — consommateurs :
+  `MaterialScan.jsx#treffer` (refus nommé) et `#scanArtikelId`
+  (`src/modules/material/index.js` l. 20 le ré-exporte : toute porte future
+  passe par lui et hérite du refus).
+
+**ARÊTE VERS LE SOL DE PRODUCTION** : `MATERIAL_STAMMDATEN` (`logic.js` l. 66-93)
+est un **nœud amont** de chaque code d'étiquette. Deux de ses lignes,
+`std-fa-magnet` et `std-gleismagnet`, produisent le même code — donc **toute**
+installation hérite de la collision. Le repository ensemence ces Stammdaten
+(`repository.js` l. 69-80) : le magasin réel est traversé par le banc KETTE.
+
+**ARÊTE ÉCRAN → INVARIANT** : la porte d'unité
+(`logic.js#einheitFehler` ← `repository.js#bewegungBuchen`) garde l'invariant
+MATERIAL. Elle est **atteinte**, mais **seulement au moment de l'écriture** :
+`MaterialAktionSheet.jsx` ne l'importe pas. Arête MANQUANTE, nommée `n°288`,
+et écrite ici comme manquante — pas comblée par optimisme.

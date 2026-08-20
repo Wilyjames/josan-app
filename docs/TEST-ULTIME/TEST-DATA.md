@@ -276,3 +276,29 @@ OHNE ERLÖS · 0,00 € · VERLUST -88,00 €` ; Postfach `OHNE RE: 2` +
 « Tankbeleg zuordnen » du LN a été ouvert puis fermé par son propre
 `Abbrechen` — aucune Zuordnung modifiée (le Tankbeleg `T14-MA-B · 7,00 €` est
 resté sur son Kasten, revérifié à l'écran après coup).
+
+---
+
+## TEST 60 · 20.08 — OBJETS TOUCHÉS, ET CE QU'IL RESTE À NETTOYER
+
+**RIEN À NETTOYER.** Aucun objet `P-*` n'a été créé par ce TEST : les deux
+mouvements se compensent et le réglage touché est restauré.
+
+| objet | nature | état à la fin |
+|---|---|---|
+| `SH2 Scheibe` (`std-sh2-scheibe`, `M-CHEIBE`) | article de production, **réel** | **37 im Lager**, comme avant. Deux lignes au Journal (Ausgabe 1 le 20.08, Rückgabe 1 le 20.08) — traçables, non effaçables, et c'est voulu |
+| unité QR n° 1 de cet article | unité physique | **au Lager** (`einheitSaldo` = 0) |
+| `P-TEST13-BAU` | Baustelle de campagne existante | **0 pièce** de SH2 Scheibe, comme avant |
+| `P-TEST13-ABR` | destinataire de campagne existant | plus rien en cours de ce TEST |
+| `qrEinzelKategorien.sonstiges` | **réglage**, pas une donnée | `false` → `true` → **`false`** |
+| `P-TEST40-Kegel` (`M-DAFD86`) | article de campagne, **lu seulement** | « 4 im Lager · 6 draußen », **inchangé** |
+| `std-fa-magnet` / `std-gleismagnet` | Stammdaten livrées | **lues seulement** — la collision `M-MAGNET` est un constat, aucune donnée n'a été modifiée pour la produire |
+| `mat-charge-001`, `P-N287-Kegel`, `P-N287-Scheibe`, `P-N287-BAU`, `P-N287-MA`, `eigen-gleismagnet` | objets **de banc**, magasin en mémoire | n'existent **que** dans le banc `n287` — jamais écrits en production |
+
+**CODES D'ÉTIQUETTE MESURÉS À L'ÉCRAN** (utiles à toute re-mesure) :
+Baustellen-Lager — `M-DAFD86` (P-TEST40-Kegel), `M-ATWSSE`, `M-WSSETD`,
+`M-OLLNER`, `M-LNERTD`, `M-STDBOX`, `M-SIGNAL`, `M-RNITUR`, **`M-MAGNET`
+(FA Magnet ET Gleismagnet bis 1000 Hz)**, `M-NORMAL`, `M-WEICHE`,
+`M-4C3708`, `M-TDGMSR`, `M-ALHORN`, `M-DLFSET`, `M-CHEIBE`.
+Büro & Firmen-Inventar — `M-CHRANK`, `M-OTISCH`, `M-OSTUHL`, `M-MPUTER`,
+`M-OHANDY`, `M-RUCKER`, `M-ONITOR`, `M-BTISCH` (tous distincts).
