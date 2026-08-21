@@ -30362,3 +30362,18 @@ La contre-épreuve au centime appartient au flip `T4-MA-STORNO`, qui **n'a pas
   file.
 * **Le `401` du tick précédent** (`…key=eq.plan:week:11.08-17.08.36`) **n'est
   pas réapparu** de tout ce tick. Toujours non expliqué, toujours non promu.
+
+### ⑧ SANTÉ APRÈS RESTAURATION — MESURÉE, PAS SUPPOSÉE
+
+* **Console niveau `error` : 0.** Un seul message dans tout le journal, ni
+  erreur ni avertissement.
+* **Réseau `/rest/v1/` : 1 947 appels, `1 947 × [200]`, ZÉRO 4xx/5xx.**
+  Zéro appel `/storage/`.
+* **ZÉRO écriture après la restauration** : aucun `PATCH`, `POST`, `PUT` ni
+  `DELETE` dans le journal relevé après le rechargement — 1 947 lectures pures.
+  Les **deux seules** écritures du tick sont celles du différentiel, chacune
+  citée à sa ligne : `version=eq.269` (le flip) et `version=eq.270` (la
+  restauration).
+* **Le `401` du tick précédent** (`…key=eq.plan:week:11.08-17.08.36`) **n'est
+  pas réapparu**, malgré de nombreux passages sur les mêmes écrans. Toujours
+  non expliqué, toujours non promu en défaut.
