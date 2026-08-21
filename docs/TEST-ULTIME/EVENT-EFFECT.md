@@ -1274,3 +1274,36 @@ distinction que la file `P3` l.184 doit trancher pour `uk-kap`, et elle est dés
 Mitarbeiter-Konto ». Son fait de clôture n'est **calculé nulle part** : l'application ne
 sait pas quand cette Belegung reçoit enfin un `maId`, ni quand la personne est prévenue
 autrement. **On n'invente pas la condition.** File `P3`, inchangée.
+
+---
+
+### 21.08 — `uk-belegt-namenlos` : LA SORTIE MANQUANTE EST DEVENUE UNE **ABSENCE MESURÉE**
+
+Le paragraphe ci-dessus disait « son fait de clôture n'est calculé nulle part ».
+La mesure de la file `P3` l.182 (`SZENARIEN.md`, même jour) le **prouve** et va
+plus loin : **il n'y a pas non plus de porte**.
+
+| maillon | ce qui existe | mesuré |
+|---|---|---|
+| **geste d'écran** | `+ einquartieren`, champ **« NAME (FREI ODER AUS DER LISTE) »** — `input[type=text]`, `list="uk-manames"` (69 noms), **non requis** | la branche sans compte est **atteignable par conception** (formulaire ouvert, lu, **annulé**) |
+| **commande** | `unterkunftZuordnen` → `unterkunftRepository.belegen` | `maId` résolu **au seul moment de la création** (`m.name === beleg.wer`) |
+| **écriture** | `state:unterkunft` | l'occupation naît avec `maId: null` |
+| **émission** | `melde({ id: "uk-belegt-namenlos:<drole>:<b.id>" })`, `an: "dispo:unterkunft"` | id **déterministe**, donc retrouvable sans registre |
+| **consommateur** | cloche → `INFOS` | **0 en production** ce jour (171 lignes, période `Alle`, `einzeln`) |
+| **RETRAIT** | **AUCUN** | ni dépôt (`zurueckziehen` jamais appelé sur ce préfixe), ni balai (`aufraeumen.js#PRUEFBARE` = 3 familles), ni `✕` par ligne (`NotificationCenter.jsx` n'a que `nc-close`), ni geste : **la colonne `WER` d'une occupation est du texte nu — 0 `input`, 0 `select`, 0 `button`** |
+
+**FAMILLE (iii) SOUS SA FORME LA PLUS PURE** : le déclencheur ne manque pas à un
+endroit, **il manque partout** — aucun des quatre mutateurs d'une Belegung
+(`belegen`, `belegungAendern` qui n'écrit que `{von}`/`{bis}`, `freigeben` qui ne
+pose que `bis`, `tagSetzen` qui ne travaille que sur des hommes du plan) ne peut
+même **constater** le fait de clôture, puisque ce fait n'est pas défini.
+
+⚠ **LE SEUL RETRAIT EXISTANT N'EN EST PAS UN** : `notifications/repository.js`
+l.553-573 (`kuerzen`) supprime, au-delà de **2 000** notifications, celles que leur
+destinataire a **LUES** — c'est-à-dire exactement le critère que le §11 interdit
+(« la notification disparaît quand le problème est RÉSOLU, pas quand elle est
+lue »). Une disparition par **pression mémoire** n'est pas une résolution.
+
+**RIEN N'EST TRANCHÉ ICI** : « quand ce problème est-il réglé ? » est porté à
+`FRAGEN-WILFRID` **`Q14`** avec ses quatre branches opposées ; la file l.182 passe
+`OPEN` → `RESERVE`, condition de sortie = cette réponse.

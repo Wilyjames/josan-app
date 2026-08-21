@@ -29323,3 +29323,163 @@ que `ensure-browser-server.ps1` force le redémarrage avant le worker suivant.
 **AUCUNE mesure n'est perdue** : tout ce qui précède a été lu à l'écran **avant**
 le blocage, et un redémarrage efface l'instrumentation aussi bien qu'un
 rechargement. Le tick est clos sur sa preuve, pas sur un espoir.
+
+## RETEST `P3` l.182 — « `uk-belegt-namenlos` est une cloche de problème dont personne ne calcule la clôture » — ⏸ **GELÉ** le 21.08.2026 · `RESERVE` · **règle métier → `FRAGEN-WILFRID` Q14**
+
+**CE TICK NE TRANCHE RIEN, ET C'EST LA CONSIGNE DE LA LIGNE ELLE-MÊME.** Elle
+écrivait : « **À MESURER D'ABORD** : combien de `uk-belegt-namenlos` vivent en
+production, et sur quelles Belegungen ; **ensuite seulement** dire si la condition
+est dérivable (`b.maId` renseigné a posteriori) ou si elle appartient à Wilfrid. »
+Ce qui suit est cette mesure, puis le classement qu'elle commande — et rien
+d'autre. **Aucune ligne de code écrite. Aucun semis. ZÉRO écriture en production.**
+
+Chunk relu au `script[src]` : **`index-CQiqk9cm.js`** — celui du `n°317`, inchangé.
+Profil **`Administrator`**, qui est le destinataire **superset** : `passtZuWho`
+(`notifications/logic.js` l.61-68) rend `istDispoZiel(n.an)` pour
+`SIEHT_ALLE_DISPO`, donc il voit **toutes** les adresses `dispo:*`, y compris
+`dispo:unterkunft` — vérifié à l'écran par les **2** `Kapazität überschritten` (les
+orphelines de la l.184, adressées à `unterkunft` **et** `einsatzleiter`) et les
+**8** `Unterkunft zugeordnet` (4 faits × 2 destinataires) présents dans SA cloche.
+
+### ① LE RECENSEMENT DEMANDÉ — ZÉRO, ET LE PIÈGE DE LA PÉRIODE ÉVITÉ
+
+Cloche ouverte : badge **88**. ⚠ La période au boot était **`Woche`** — exactement
+le piège du `n°313`, corrigé par la l.175. Basculée sur **`Alle`**, puis
+**`einzeln zeigen`** (le piège du `n°316` : groupée, la moitié des avis est
+invisible) : **171 items**, `ZU ERLEDIGEN` **43**.
+
+Sur ces 171 lignes, comptées au texte du panneau :
+
+| famille cherchée | occurrences |
+|---|---|
+| **`Belegung ohne Mitarbeiter-Konto`** | **0** |
+| `Kapazität überschritten` | 2 (les orphelines de la l.184, inchangées) |
+| `Unterkunft zugeordnet` | 8 |
+| `Vertrag endet in` / `Kündigungsfrist` | 0 (le `n°316` les a balayées) |
+| `Miete Überfällig` | 0 (idem) |
+
+**Aucune troncature** : le panneau ne porte aucun bouton « mehr anzeigen », sa
+dernière ligne date du **08.08**, et le seul plafond du code (`.limit(100)`,
+`repository.js` l.596) appartient à la voie **tables**, pas à la voie KV que
+l'application lit aujourd'hui.
+
+### ② SUR QUELLES BELEGUNGEN — AUCUNE, ET C'EST LU À L'ÉCRAN
+
+`Unterkunft ▸ 🏠 Unterkünfte` : **4 maisons**, **2 occupations** en tout.
+
+| maison | occupant affiché | von → bis |
+|---|---|---|
+| `P-TEST49-Unterkunft` | **`T4-MA-STORNO`** | 2027-02-01 → 2027-03-31 |
+| `P-TEST51-TEILBELEGT` | **`T14-MA-B`** | 2026-08-01 → 2026-12-31 |
+
+Les **deux** noms figurent **à l'identique** dans la `datalist` `uk-manames`
+(**69** Mitarbeiter lus dans le DOM) : ils ont donc trouvé leur `maId` au moment
+du geste (`UnterkunftHaeuser.jsx` l.174,
+`mitarbeiter.find(m => m.name === beleg.wer)`), et c'est la branche
+`uk-belegt:<maId>` qui a été empruntée, jamais la branche sans compte. **La cloche
+est à zéro parce que la donnée est à zéro**, pas parce que quelqu'un l'aurait
+nettoyée : rien, dans l'application, ne peut la nettoyer (④).
+
+### ③ LA CONDITION QUE LA LIGNE PROPOSAIT N'EXISTE PAS — RECENSEMENT EXHAUSTIF
+
+La ligne demandait si « `b.maId` renseigné a posteriori » était dérivable. **Tous
+les appelants** des mutateurs d'une Belegung, hors bancs, ont été relevés :
+
+| mutateur | appelants réels | ce qu'il peut écrire |
+|---|---|---|
+| `belegen` | `unterkunftZuordnen` (`UnterkunftHaeuser.jsx` l.175) · `SaatPanel.jsx` l.143 | la **création** ; `saatBelegung` porte **toujours** un `maId` (`saat.js` l.369), donc le semis de campagne n'émet jamais cette cloche |
+| `belegungAendern` | `UnterkunftHaeuser.jsx` l.185, **uniquement** `{von}` ou `{bis}` | jamais `maId`, jamais `name` |
+| `freigeben` | `UnterkunftHaeuser.jsx` l.295 | pose `bis`, rien d'autre |
+| `tagSetzen` | `legacy/App.jsx` l.3672 (colonne 🏠 de l'Einsatztabelle) | crée/retire une journée pour un homme **du plan**, donc toujours avec `maId` — et **n'émet aucune cloche** |
+
+**Mesuré à l'écran sur la ligne d'occupation de `P-TEST49-Unterkunft`** : colonne
+`WER` = **texte nu** `T4-MA-STORNO` — **0 `input`, 0 `select`, 0 `button`** ;
+colonnes `VON`/`BIS` = deux `input[type=date]` ; quatrième cellule **vide** (le
+`↩ auszieht heute` ne se rend que si `bis` est absent). **Il n'existe donc, nulle
+part dans l'application, un geste qui attache un compte à une occupation déjà
+créée.** La condition proposée par la ligne est **hors d'atteinte**, et ce n'est
+pas un défaut : c'est un fait à porter à la question.
+
+### ④ CE QUE LA MESURE AJOUTE, ET QUE LA LIGNE NE SAVAIT PAS ENCORE
+
+**La cloche, une fois posée, ne peut être retirée par AUCUN chemin de
+l'application.** Recensé, un par un :
+
+- **aucun dépôt** ne l'appelle : `zurueckziehen` n'est invoqué pour ce préfixe
+  nulle part (le `n°315` a branché `uk-kap`, pas celle-ci) ;
+- **le balai groupé l'ignore** : `aufraeumen.js#PRUEFBARE` ne connaît que trois
+  familles (`antrag`, `antrag-lohn`, `beleg-fehlt`) et sa règle écrite l'assume —
+  « *une famille de cloches dont on ne connaît pas la condition de clôture n'est
+  pas balayée* » ;
+- **le panneau n'offre aucun `✕` par ligne** : `NotificationCenter.jsx` ne porte de
+  `nc-close` que pour le panneau entier ;
+- **le seul retrait existant n'est pas une résolution** : `kuerzen`
+  (`repository.js` l.553-573) rogne, **au-delà de 2 000 notifications**, celles que
+  leur destinataire a **déjà lues** — c'est-à-dire exactement le critère que le
+  §11 interdit : « *la notification disparaît quand le problème est RÉSOLU, pas
+  quand elle est lue* ».
+
+**Conséquence pratique, et c'est elle qui donne son poids à la question** : le
+jour où quelqu'un écrit un nom que la liste ne connaît pas — ce que l'écran
+l'invite explicitement à faire, son champ est étiqueté **« NAME (FREI ODER AUS DER
+LISTE) »**, `input[type=text]` + `list="uk-manames"`, **non requis**, aucun
+`select` — la cloche qui naît **reste**. La branche n'est pas du code mort : elle
+est **armée** et attend sa première frappe.
+
+⚠ **AUCUN SEMIS N'A ÉTÉ FAIT, DÉLIBÉRÉMENT.** Jouer l'émission aurait prouvé un
+fait déjà établi par ④ (la branche est atteignable) au prix d'**une cloche
+définitive** dans la production de Wilfrid, que ce tick n'aurait ensuite eu aucun
+moyen de retirer. Le formulaire a été **ouvert, lu et annulé** (`Abbrechen`) :
+c'est la preuve d'écran de l'atteignabilité, sans l'écriture.
+
+### ⑤ LE CLASSEMENT — ET POURQUOI IL EST MÉTIER
+
+Le Wortlaut **(45)**, verbatim, est ce que Wilfrid a dicté sur ce module :
+
+> « NON TON module unterkunft est trop simple tu dois pouvoir einstellen les
+> periode et tu dois avoir la possibiliter d ecrire les nom miarbeiter qui sont
+> dans le unterkunft..et ca doit remonter dans le einsatztabelle lorsqu ils sont
+> eingesetzt,,ou ont peut le setzen manuellement..on doit pouvoir suivre egalement
+> le payemet des unterkunft..et les kosten du aux unterkunft doit remonter
+> egalement dans les kosten aux niveau des statistiques..bref ameliore le module »
+
+Il **autorise** le nom libre. Il **ne dit rien** de prévenir l'occupant, donc rien
+de ce que « ce problème est réglé » voudrait dire. La cloche elle-même n'est pas
+de lui : elle a été posée par le `n°102` (12.08) pour qu'une déclaration `OHNE(...)`
+du §14 cesse d'être fausse. **Quand est-elle réglée ?** Quatre réponses opposées
+sont défendables — la fin du séjour, la disparition de l'occupation, une personne
+prévenue autrement (par téléphone, ce que l'app ne sait pas enregistrer), ou jamais
+(la trace reste). Elles commandent **quatre codes différents**. Le worker mesure
+et rapporte ; il ne choisit pas. → **`FRAGEN-WILFRID` Q14**, ligne l.182 en
+`RESERVE`, condition de sortie = cette réponse.
+
+### ⑥ UNE OBSERVATION NEUVE, DÉPOSÉE SANS ÊTRE TRANCHÉE
+
+`UnterkunftHaeuser.jsx` l.174 compare les noms par **égalité stricte**
+(`m.name === beleg.wer`), alors que le **même module**, à `repository.js` l.247
+(`tagSetzen`), compare les mêmes noms par `clean(b.name) === clean(name)` —
+c'est-à-dire **espaces normalisés**. Deux autorités pour le même fait « ce nom
+est-il un Mitarbeiter connu ? ». Un espace en trop suffirait donc à faire naître
+une cloche définitive pour un salarié parfaitement connu. **NON JOUÉ**, et le
+motif est écrit : le jouer **émettrait** précisément la cloche indestructible du
+④. Porté à la file en `P3`, à jouer **après** la réponse à `Q14`.
+
+### ⑦ SANTÉ, INVARIANTS, INSTRUMENTATION
+
+- **ZÉRO ÉCRITURE** : **2 580 appels** `/rest/v1/`, **2 580 × `[200]`**, **100 %
+  `GET`**, aucun `POST`/`PATCH`/`PUT`/`DELETE`, aucun `/storage/`. Console `all`
+  niveau `error` : **0 erreur, 0 avertissement**.
+- **INVARIANTS** : aucun engagé — ni euro, ni stock, ni heure, ni identité, ni
+  transition d'état. Sol des KPI relu et **immobile** : `KAPAZITÄT GESAMT 1/14 ·
+  13 frei · 7.14 %`, `MIETE GESAMT / MONAT 2300,00 €`, `LEERSTAND 2300,00 €`,
+  `VERTRÄGE: FRIST IM BLICK 1` — identiques au sol du `n°316`.
+- **AUCUN objet `P-*` créé**, rien à nettoyer.
+- **INSTRUMENTATION** : aucun `import('/src/…')`, aucune variable sur `window`,
+  aucun `addInitScript`. Les `browser_evaluate` sont des **lectures de DOM** ; les
+  seuls écrits sont des attributs `data-mk*` de **ciblage**, effacés au
+  rechargement. Les gestes sont de vrais clics.
+- **`docs/ANFORDERUNGEN-WORTLAUT.md` : LU (clause 45, citée verbatim ci-dessus),
+  NI ÉCRIT NI COMMITÉ.** `Q10`–`Q13` restent **ouvertes et gelées** ; `Q14` les
+  rejoint.
+- Captures : `docs/AUTOPILOT/local/l182-a-panneau-alle-einzeln.png`,
+  `l182-b-einquartieren-name-frei.png` · réseau `reseau-l182.txt`.

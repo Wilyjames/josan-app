@@ -387,3 +387,26 @@ d'une règle métier.
 aucune entitlement. Le geste refusé l'était **déjà** par la porte, avec le **même** motif ;
 seul le **moment** du refus change, et avec lui le nombre de frappes que l'utilisateur paie
 pour rien (mesuré : **21 boutons sur 39**). `Q10`–`Q13` restent **ouvertes et gelées**.
+
+### 21.08.2026 — RETEST `P3` l.182 · clause **(45)** LUE, ET C'EST ELLE QUI OUVRE `Q14`
+
+| clause | état | ce qui est prouvé, ce qui manque |
+|---|---|---|
+| **Wortlaut (45)** — « *tu dois avoir la possibiliter d ecrire les nom miarbeiter qui sont dans le unterkunft* » | **`COVERED` sur ce qu'elle dit** | Le nom **libre** est bien offert et il est lu à l'écran, mot pour mot dans l'étiquette du champ : **« NAME (FREI ODER AUS DER LISTE) »**, `input[type=text]` + `list="uk-manames"` (69 Mitarbeiter), **non requis**, aucun `select`. La clause est donc **honorée**. |
+| **Wortlaut (45)** — sur « quand une occupation sans compte cesse d'être un problème » | **`OPEN` — c'est un TROU, pas un manque de mesure** | La clause **autorise** le nom libre et **ne dit rien** de prévenir l'occupant. La cloche `uk-belegt-namenlos` n'est pas de Wilfrid : elle a été posée par le `n°102` (12.08) pour qu'une déclaration `OHNE(...)` du §14 cesse d'être fausse. **Quatre lectures s'opposent** (fin du séjour · disparition de l'occupation · personne prévenue autrement · jamais), et elles commandent **quatre codes différents**. → **`FRAGEN-WILFRID` `Q14`**, sujet **gelé**. |
+
+**CE QUI EST MESURÉ, ET QUI APPARTIENT AU CONSTAT, PAS À LA RÈGLE** : la famille
+est à **zéro** en production (171 notifications, période `Alle`, `einzeln`) parce
+que la **donnée** est à zéro (les 2 occupations portent des noms que la liste
+connaît) ; **aucun** chemin de l'application ne peut retirer cette cloche une fois
+posée ; et la branche qui la pose est **armée**, pas morte.
+
+La règle voisine appliquée pour juger — « *la notification disparaît quand le
+problème est RÉSOLU, pas quand elle est lue* » — appartient à l'**application**
+(`notifications/repository.js` l.400-404), rang **2** de la politique de décision.
+Elle suffit à dire qu'il y a un trou ; elle ne suffit pas à le combler, parce que
+**« résolu » n'est défini nulle part pour ce fait-là**.
+
+**RIEN N'A ÉTÉ DÉCIDÉ, RIEN N'A ÉTÉ ÉCRIT DANS LE WORTLAUT** : il a été **lu**
+(clause 45, citée verbatim au récit), jamais modifié, jamais commité.
+`Q10`–`Q13` restent **ouvertes et gelées** ; **`Q14`** les rejoint.
