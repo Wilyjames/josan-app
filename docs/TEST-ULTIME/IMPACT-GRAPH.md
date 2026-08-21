@@ -3448,3 +3448,56 @@ namensSchluessel / gleicherName ──> modules/ln/* ──> ecran Leistungsnach
 **AUCUN CODE MODIFIÉ CE TICK** : aucune arête invalidée, aucun `PASS` rendu
 `STALE`. Les arêtes ci-dessus **existaient** ; elles sont désormais
 **prouvées à l'exécution**, ce qu'elles n'étaient pas.
+
+---
+
+## 21.08 (suite 4) — ARÊTES DE LA VUE DU SALARIÉ, PROUVÉES À L'EXÉCUTION
+
+**Type d'arête neuf : LA VUE DE L'HOMME LUI-MÊME.** Jusqu'ici le graphe
+descendait toujours vers un écran de **Disposition** ou vers un **fichier
+sortant**. Ces arêtes-ci finissent sur ce que le salarié voit.
+
+```
+app:stammdaten.mitarbeiter[].name
+  → legacy/App.jsx#MaViewSwitch l.1293 (onPick(m.name))
+  → legacy/App.jsx l.1045 (viewAsMa)
+  → MA l.8518 : me = lib/lohn.js#maByName ∘ format.js#gleicherName
+      → l.8609 select.ma-lang  (value = me.sprache)          [ECRAN]
+      → l.8621 NotificationBell who={art:"ma", id: me.id}    [ECRAN]
+            → deep-link ziel → setTab("plan") + schichtZiel  [ECRAN]
+      → l.8603 bandeau anniversaire / en-tête                [ECRAN]
+```
+
+```
+plan:week:*  (nom de CELLULE)          app:stammdaten (nom de FICHE)
+        \                                  /
+         → modules/chat/logic.js#maSchichten l.68  (gleicherName)
+         → modules/chat/logic.js#maBaustellen l.162 (gleicherName)
+              → #schichtTeam → teamOhneMich
+              → MaChat (onglets Schichten / Disposition)      [ECRAN]
+```
+
+```
+modules/chat/logic.js#direktKonvId l.32
+  → format.js#slug l.137  (commence par clean)
+  → chat:konv:d_<schichtId>_<slugA>__<slugB>
+  → state:chatindex → sauvegarde/restauration
+```
+
+**PREUVE D'EXÉCUTION** : différentiel `A`/`B`/`A″` du 21.08 sur
+`T4-MA-STORNO` — 12 fils identiques au caractère près, cloche **présente**
+(badge 33), deep-link ouvrant le bon onglet et le bon Schicht, `select` à
+`tr`, `Stunden` immobile.
+
+⚠ **ARÊTE MESURÉE PAR IDENTITÉ, PAS PAR ÉLARGISSEMENT** : la branche
+`MaViewSwitch → maByName` a été traversée avec un nom **issu des Stammdaten
+eux-mêmes**. Elle est donc **prouvée vivante**, non prouvée **tolérante**. La
+tolérance est prouvée sur la branche `plan:week → gleicherName`.
+
+**ARÊTE QUI N'EN EST PAS UNE, ET C'EST DIT** :
+`modules/chat/repository.js#maByNameSafe` (l.341) n'a **que trois appelants**
+(l.287, 297, 322), **tous dans `seedeDemoChat`**. Elle ne relie donc aucun
+écran de production à aucun fait métier. Nœud marqué **`DEMO-ONLY`**.
+
+**AUCUN CODE MODIFIÉ CE TICK** : aucune arête invalidée, aucun `PASS` rendu
+`STALE`.

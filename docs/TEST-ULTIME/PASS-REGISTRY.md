@@ -1405,3 +1405,34 @@ motifs inchangés.
 
 **Aucun code n'a été modifié ce tick** : ni banc, ni déploiement, ni arête
 d'impact nouvelle. `n°319` à `n°323` restent **`VALID`** / **`FRESH`**.
+
+---
+
+## RETEST `P1` l.195 (suite 4) — 21.08 · CHAT, CLOCHE ET LANGUE SOUS NOM DIVERGENT
+
+**Unité** : `RETEST-QUEUE` ligne `P1` l.195, points ③ (`chat`, deep-link
+cloche) et ④ (langue). **Verdict `PASS-JOUÉ`** · **fraîcheur `FRESH`**.
+
+| champ | valeur |
+|---|---|
+| build chargé | **`index-Cbfoui1p.js`**, relu au `script[src]` à chaque rechargement |
+| commit de preuve | `e0c60790` + le commit de registres de ce tick |
+| profils | **Administrator** (Disposition), puis sa **Mitarbeiter-Ansicht** (`viewAs`) |
+| écrans pivots | `Mitarbeiter-Ansicht ▸ Chat` (sous-onglets `Schichten` et `Disposition`) · cloche `NotificationBell` et son deep-link · `Mitarbeiter-Ansicht ▸ Plan` · `Mitarbeiter-Ansicht ▸ Stunden` · `Stammdaten` (le flip) |
+| nœuds traversés | `chat/logic.js#maSchichten` · `#maBaustellen` · `#schichtTeam` · `#direktKonvId` · `lib/lohn.js#maByName` ∘ `format.js#gleicherName` ∘ `#namensSchluessel` · `format.js#slug` · `legacy/App.jsx` l.1045 / l.1293 / l.8518 / l.8609 / l.8621 · `roles.js#maAnsichtLesequittung` · `#maAnsichtSchreibrecht` |
+| faits d'autorité | nom du salarié (`app:stammdaten`) contre nom de la **cellule du plan** (`plan:week:*`) · `sprache` · `me.id` (clef de la cloche) · heures nettes du mois et par KW |
+| empreinte des données | `app:stammdaten` v292 → v293 → v294 · `T4-MA-STORNO` id `74mhuf0` · 69 Mitarbeiter · `plan:index` 11 semaines, 5 portant `T4-MA-STORNO` |
+| preuve | `.maapp` innerText **1 345 / 1 143** car. (chat) aux trois temps · **2 837 / 2 445** (Disposition) · **1 458 / 1 214** (Stunden) · cloche **1 602** car., badge **33** · `select.ma-lang` = `tr` · captures `n325-A-*.jpeg`, `n325-B-*.jpeg`, `n325-Aprime-*.jpeg`, réseau `n325-reseau.txt` |
+| date | 21.08.2026 |
+
+⚠ **PORTÉE BORNÉE, ÉCRITE DANS L'EMPREINTE.** `MaViewSwitch` passe
+`onPick(m.name)` : `me = maByName(sd, name)` s'est donc résolu **par
+identité**. Cette empreinte ne peut PAS être réutilisée pour attester
+l'élargissement `gleicherName` sur `maByName` — elle atteste l'absence
+d'autre casse. L'élargissement est attesté par les surfaces dont l'autre bout
+vient du **plan** (chat, Stunden, Plan, deep-link).
+
+### AUCUN `PASS` ANTÉRIEUR NE DEVIENT `STALE` (3)
+
+**Aucun code n'a été modifié ce tick** : ni banc, ni déploiement, ni arête
+d'impact nouvelle. `n°319` à `n°323` restent **`VALID`** / **`FRESH`**.

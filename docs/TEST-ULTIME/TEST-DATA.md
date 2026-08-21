@@ -1009,3 +1009,31 @@ au `SZENARIEN` § l.195 suite 3 ④.
 
 **AUCUN OBJET `P-*` CRÉÉ CE TICK.** `P-RETEST192-SAKRA` reste conservé : il
 porte le terrain de ces mesures.
+
+---
+
+## 21.08 (suite 4) — OBJETS DE LA MESURE « CHAT, CLOCHE ET LANGUE »
+
+**Sujet** : `T4-MA-STORNO`, id **`74mhuf0`**, `sprache = tr`, `tel = ""`.
+**Le seul des 69 Mitarbeiter à ne pas être `de`** — c'est ce qui en fait le
+terrain de la langue.
+
+**Semaines qui le portent** (relevées à `plan:index`, 11 semaines chargées) :
+`03.08-09.08.26` (2 occ.) · `10.08-16.08.26` (4) · `17.08-23.08.26` (2) ·
+`28.12-03.01.27` (2) · `15.02-21.02.27` (5).
+
+**Baustellen rendues dans ses fils de chat** : `P-TEST22-JAHRESWECHSEL`,
+`T12-A`, `T12-B`, `T12-C`, `T12-D-APRES`, `P-TEST17-STORNO`,
+`T10-BAU-CONFIRM`, `T8-BAU-KASKADE`, `T4-BAU-STORNO`, `T6-BAU-AUSFALL`,
+`T14-BAU-PRAESENZ`, `T11-BAU-NACHTRAG`. Coéquipiers nommés : `T14-MA-B`,
+`T14-MA-C`, `Daniel Hebinger`.
+
+**AUCUN OBJET `P-*` CRÉÉ CE TICK.** Aucune écriture métier : la seule donnée
+touchée est le **nom** de `T4-MA-STORNO`, flippé et **restauré dans le même
+tick** (`app:stammdaten` 292 → 293 → 294).
+
+**MANQUE CONNU, POUR LE TICK QUI JOUERA LE TÉLÉPHONE** : aucun objet de
+campagne ne porte de numéro. 28 des 69 Mitarbeiter en ont un
+(`Daniel Hebinger` = `00491603341804`, etc.), mais ce sont de **vraies
+personnes**. Le tick du téléphone devra **semer** un numéro d'essai sur
+`T4-MA-STORNO` et l'effacer dans le même tick.

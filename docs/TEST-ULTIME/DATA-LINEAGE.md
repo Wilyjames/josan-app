@@ -1576,3 +1576,38 @@ ce ne sont pas des concepts distincts (mesuré, § SZENARIEN l.188 ①).
 **L'unification n'est PAS faite** : elle décide « qui a droit à quoi » →
 **`Q15`**, chez Wilfrid. Mesure du 21.08 : la divergence de casse n'a
 **aucun porteur** en production (0 sur 6 noms de cellule, 69 Mitarbeiter).
+
+---
+
+## 21.08 (suite 4) — L'IDENTIFIANT D'UN FIL PRIVÉ DE CHAT
+
+**Fait** : « quel fil privé relie ces deux personnes sur ce Schicht ? »
+
+* **autorité** : `modules/chat/logic.js#direktKonvId` (l.32) —
+  `d_${schichtId}_${[slug(nameA), slug(nameB)].sort().join("__")}` ;
+* **écrivains** : `chat/repository.js` backend `kv` (`direktOeffnen`) et le
+  semis `seedeDemoChat` (l.323) ;
+* **déclencheur** : ouverture d'une conversation privée depuis un chat de
+  Schicht ;
+* **consommateurs** : la clef KV `chat:konv:<konvId>`, l'index
+  `state:chatindex`, et — en backend `tables` — la résolution
+  `konvUuid` par le marqueur `titel = 'kv:<konvId>'`.
+
+**Ce qui est établi, et c'est une lecture de code, pas un verdict d'écran** :
+`slug` (`lib/format.js` l.137) **commence par `clean(s)`**. Donc
+`slug("X ") === slug("X")`, et **l'identifiant d'un fil privé ne peut pas se
+scinder sur une espace surnuméraire** — les deux participants calculent le
+même id des deux bouts. C'est la même garantie que celle du `n°321`, mais
+obtenue par une autre voie : ici la normalisation est **dans la fabrique de la
+clef**, pas dans la comparaison.
+
+**Ce que cela ne dit PAS** : la clef reste bâtie sur le **nom**, pas sur l'`id`
+du salarié. Renommer réellement quelqu'un (autre chose qu'une espace :
+`Müller` → `Mueller`) **déplacerait** son fil privé, qui deviendrait
+inatteignable sans migration. Ce n'est pas un défaut mesuré — c'est une arête
+de lignage à connaître, et elle est du même genre que `Q15`.
+
+**Second point du même tick** : `chat/repository.js#maByNameSafe` (l.341) n'est
+appelé que depuis `seedeDemoChat`. Il **ne participe à aucun lignage de
+production** — l'autorité « ce nom désigne-t-il le même homme ? » reste
+`format.js#gleicherName`, et `lib/lohn.js#maByName` pour « quelle fiche ».

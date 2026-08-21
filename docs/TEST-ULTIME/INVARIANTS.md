@@ -3064,3 +3064,42 @@ case est indexée par `id`, pas par nom — `abM[id]`, l.6949).
 
 **`SINGLE_SOURCE`** — inchangé, toujours **OUVERT** (`Q15`).
 **`MATERIAL`** — non touché.
+
+---
+
+## RETEST `P1` l.195 (suite 4) — 21.08 · CE QUE LES INVARIANTS GAGNENT DANS LA VUE DU SALARIÉ
+
+Différentiel `A` (v292, 12 car.) → `B` (v293, **13 car.**) → `A″` (v294,
+12 car., **démarrage à froid**) sur `T4-MA-STORNO` (id `74mhuf0`).
+
+**`IDENTITY` — LEVÉ SOUS UN CINQUIÈME VISAGE : L'HOMME SE RECONNAÎT LUI-MÊME.**
+Les quatre premiers visages étaient vus **depuis la Disposition** (la fiche, la
+clef composite de `bestaetigung`, la ligne de paie, la `Personalnummer` du
+fichier qui quitte l'entreprise). Le cinquième est **le sien** : sous un nom
+divergent, sa **liste de chats** nomme ses 12 Baustellen et ses coéquipiers
+(`T14-MA-B`, `Daniel`, `T14-MA-C`), sa **cloche existe** (badge 33 — elle
+n'existe que si `me` est résolu) et son **en-tête** porte son nom.
+
+**`TIME` — TENU DANS SA PROPRE VUE.** `Stunden` : `August 2026` **7:30 h**,
+`1 Einsätze · Gesamt 30:00 h`, `KW 34` **1 / 7:30 h**, `KW 53` **2 / 15:00 h**,
+`KW 07` **1 / 7:30 h**, `Stundenkonto` **−410:00 h**, `Urlaub` **12 Tage** —
+**immobiles aux trois temps**. Ce sont les deux surfaces (`VERLAUF`, `URLAUB`)
+qui étaient les symptômes du `n°321`, rejouées ici sur **un autre homme**.
+
+**`STATUS` — TENU.** Les Schichten gardent leur état sous le nom divergent :
+`AKTIV` ×5 / `ARCHIVIERT` ×7 dans le chat, `STORNIERT` et
+`NICHT DURCHGEFÜHRT` dans le `Plan`, et la garde `⌛ Schicht liegt in der
+Vergangenheit — nur der Einsatzleiter kann noch nachtragen` reste posée sur
+les deux notifications passées.
+
+**`MONEY`** — non touché ce tick (mesuré au tick précédent, au centime, dans
+les fichiers qui partent au Lohnbüro).
+
+**`SINGLE_SOURCE`** — toujours **OUVERT** (`Q15`), mais **un candidat est
+écarté avec son motif** : `chat/repository.js#maByNameSafe`, l'homonyme local
+de `maByName`, n'est appelé que par `seedeDemoChat` (l.287, 297, 322) — il ne
+sert **aucun chemin métier de production**. Ce n'est donc pas une seconde
+autorité sur un fait métier : c'est un utilitaire de semis. Il reste tenu au
+banc par le `n°321`.
+
+**`MATERIAL`** — non touché.

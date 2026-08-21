@@ -584,3 +584,28 @@ clauses ci-dessus sont référencées **telles que le code source lui-même les
 cite** dans ses commentaires d'audit ; ce registre note ce que **j'ai mesuré**,
 il n'énonce aucune règle métier. Aucune ligne n'a été ouverte dans
 `FRAGEN-WILFRID.md` : rien n'a manqué de réponse ce tick.
+
+---
+
+## 21.08 (suite 4) — CLAUSES PROUVÉES À L'ÉCRAN DANS LA VUE DU SALARIÉ
+
+| clause (telle que le code la cite) | TEST / Kette / Axe | fonction / nœud | preuve écran | dernier commit | état |
+|---|---|---|---|---|---|
+| **19.07 — « un fil par Baustelle »** (citée en tête de `modules/chat/logic.js` et de `chat/repository.js`) | RETEST `P1` l.195 | `chat/logic.js#maBaustellen` ∘ `#schichtTeam` | `Mitarbeiter-Ansicht ▸ Chat ▸ Schichten` : **12 fils, un par Baustelle**, sous-titre `Ein Chat pro Baustelle — mit allen Kolleg:innen, die mit dir auf dieser Baustelle geplant sind (alle Tage zusammen).` ; identiques sous nom canonique et divergent | `e0c60790` | **COVERED** |
+| **18.07 — « la notif ouvre la partie concernée »** (citée à `App.jsx` l.8520, commentaire `schichtZiel`) | RETEST `P1` l.195 | `NotificationBell` → `ziel` → `setTab` + `schichtZiel` | clic `Öffnen` sur `Neue Schicht zugewiesen · T10-BAU-CONFIRM` → onglet **`Plan`** actif, Schicht rendu `So 16 · 08:00-16:00 · NICHT DURCHGEFÜHRT · 100 SI · 👥 Mit: Daniel Hebinger` | `e0c60790` | **COVERED** |
+| **162 — « la vue empruntée regarde, elle n'agit pas »** (citée à `App.jsx` l.8506, correctifs `n°302`/`n°303`) | RETEST `P1` l.195 | `roles.js#maAnsichtSchreibrecht` · `#maAnsichtLesequittung` | bandeau `👁 Nur-Ansicht — Du siehst diese App mit den Augen des Mitarbeiters. Alles bleibt sichtbar — gespeichert wird in seinem Namen nichts.` présent sur chaque onglet ; l'ouverture de la cloche et le deep-link **n'ont produit aucune écriture** | `e0c60790` | **COVERED** |
+
+**LANGUE — CLAUSE PARTIELLEMENT COUVERTE, ET LE MANQUE EST NOMMÉ.** Le
+sélecteur `me.sprache` rend **`tr` / 🇹🇷 TR** et les messages de la
+Disposition sont bien composés en turc (**17 fragments** relevés :
+`reddedildi`, `lütfen yeniden yükle`, `teşekkürler`, `Çarşamba`, `Cuma`). La
+**langue de la session** (`App.jsx` l.990, branche `screen==="ma"`) reste
+`RESERVE` : elle exige une **vraie session salarié**, et les comptes salariés
+sont **désactivés** (contrainte d'accès de la campagne, Wilfrid 18.08).
+
+⚠ **CE QUI N'EST PAS À MOI, ET QUI NE L'A PAS ÉTÉ.**
+`docs/ANFORDERUNGEN-WORTLAUT.md` n'a été **ni lu ni écrit** ce tick. Les
+clauses ci-dessus sont référencées **telles que le code source lui-même les
+cite** dans ses commentaires d'audit ; ce registre note ce que **j'ai
+mesuré**, il n'énonce aucune règle métier. Aucune ligne n'a été ouverte dans
+`FRAGEN-WILFRID.md` : rien n'a manqué de réponse ce tick.

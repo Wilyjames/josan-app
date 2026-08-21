@@ -31569,3 +31569,192 @@ déconnecté, attribut `data-marathon` disparu.
 `app:stammdaten` **v292**, `T14-MA-B` id `3r9br6e` = **8 caractères**, vérifié
 **au serveur après rechargement complet**. Aucun flip ouvert. **Aucun objet
 `P-*` créé ce tick.** `P-RETEST192-SAKRA` conservé volontairement.
+
+---
+
+## RETEST `P1` l.195 (suite 4) — 21.08 · SON CHAT, SA CLOCHE ET SA LANGUE, SOUS UN NOM DIVERGENT
+
+**UNITÉ** : file `RETEST-QUEUE` ligne `P1` l.195, **point ③** (`chat`, deep-link
+cloche) et **point ④** (langue). **Aucun code modifié. Aucun défaut neuf.
+`n324` reste libre.** Terrain : `T4-MA-STORNO` (id `74mhuf0`), le seul des
+69 Mitarbeiter dont la langue n'est pas `de` — il porte `sprache = tr`.
+
+### ① POURQUOI CE TERRAIN, ET POURQUOI CETTE PORTE
+
+Les trois ticks précédents ont joué le nom divergent sur `T14-MA-B`, du côté
+**Disposition**. Ce qui n'avait jamais été ouvert, c'est **ce que l'homme voit
+lui-même** : ses fils de discussion, sa cloche, sa langue. La porte est la
+**Mitarbeiter-Ansicht** (`legacy/App.jsx` l.1045, `MaViewSwitch` l.1288-1295),
+la seule accessible — les comptes salariés sont **désactivés** (Wilfrid, 18.08).
+
+Dans cet écran, **une seule résolution commande trois surfaces** :
+`me = maByName(data.stammdaten, name)` (l.8518). Si elle échoue :
+
+* la **cloche disparaît entièrement** — elle est écrite `{me && <NotificationBell
+  who={{art:"ma", id: me.id}} …/>}` (l.8621). Pas « vide » : **absente** ;
+* le sélecteur de langue retombe sur `de` (`value={me?.sprache||"de"}`, l.8609) ;
+* le bandeau d'anniversaire et l'en-tête perdent leur homme.
+
+Et **une seconde résolution**, indépendante, commande le chat :
+`maSchichten` / `maBaustellen` (`modules/chat/logic.js` l.68 et l.162)
+comparent le nom **de la cellule du plan** au nom **des Stammdaten** par
+`gleicherName`.
+
+### ② LE DIFFÉRENTIEL, À TROIS TEMPS, DONT UN À FROID
+
+| temps | `app:stammdaten` | `T4-MA-STORNO` (id `74mhuf0`) | comment l'app lit |
+|---|---|---|---|
+| `A` | **v292** | `"T4-MA-STORNO"` · **12 car.** | état chaud |
+| `B` | **v293** | `"T4-MA-STORNO "` · **13 car.** | **rechargement complet**, relu au serveur |
+| `A″` | **v294** | `"T4-MA-STORNO"` · **12 car.** | **onglet neuf, démarrage à froid**, relu au serveur |
+
+Geste documenté (`SZENARIEN` § l.190) : `End` puis `Espace` dans le champ
+`Stammdaten`, relu à `input.value` = **13**, `Tab` pour le `blur`, persistance
+vérifiée **au miroir `spiegel:app:stammdaten` ET au serveur**
+(`window.storage.get` → v293, 13 car.). Restauration par `Backspace` dans le
+**même tick** → v294, 12 car., relu **au serveur depuis un onglet neuf**.
+
+### ③ LE CONTRÔLE ANTI-DIFFÉRENTIEL-MUET, ET LE PIÈGE QU'IL ÉVITE
+
+`.ma-name` **rend le nom brut**. Sous `B`, `nm.textContent.length` = **13** —
+la preuve que `viewAsMa` porte bien la chaîne divergente et que le flip a
+atteint l'écran mesuré. ⚠ Le piège du tick précédent se reproduit ici :
+`innerText` de ce même nœud rend **12** caractères (l'espace finale est
+écrasée), et le bouton du menu `MaViewSwitch` affiche lui aussi 12. **Seul
+`textContent` la garde.** Une sonde lisant `innerText` aurait conclu que la
+frappe n'avait pas pris.
+
+⚠ **DIRECTION DE LA RÉSOLUTION, DITE SANS MAQUILLAGE.** `MaViewSwitch` passe
+`onPick(m.name)` (l.1293) : le nom vient **des Stammdaten eux-mêmes**. Donc
+`me = maByName(sd, name)` s'est résolu **par identité**, pas par `gleicherName`.
+Ce que la cloche, la langue et l'en-tête prouvent, c'est **l'absence d'autre
+casse** — pas l'élargissement lui-même. **L'élargissement, lui, est prouvé par
+les surfaces dont l'AUTRE bout vient du PLAN** : le chat, l'onglet `Stunden`,
+l'onglet `Plan` et le deep-link — celles-là comparent 12 caractères (cellules)
+à 13 (Stammdaten), et ce sont elles qui portent la preuve.
+
+### ④ CHAT — 12 FILS, IDENTIQUES AU CARACTÈRE PRÈS
+
+`.maapp` innerText : **1 345 caractères** (1 143 sans blancs) — **le même
+nombre aux trois temps `A`, `B`, `A″`**. **12 chats de Baustelle**, 5 `AKTIV`
+et 7 `ARCHIVIERT`, badge de l'onglet **`Chat 15`** :
+
+| Baustelle | état | quand | équipe rendue |
+|---|---|---|---|
+| `P-TEST22-JAHRESWECHSEL` | AKTIV | 30.12. – 01.01. · 2 Tage · 07:00-15:00 | Nur du auf dieser Baustelle. |
+| `T12-A` / `T12-B` / `T12-C` | AKTIV | 15.–17.02. · 08:00-16:00 | Nur du auf dieser Baustelle. |
+| `T12-D-APRES` | AKTIV | 18.02. · 05:00-13:00 | Nur du auf dieser Baustelle. |
+| `P-TEST17-STORNO` | ARCHIVIERT | 19.08. – 20.08. · 2 Tage · 07:00-15:00 | **`T14-MA-B`** |
+| `T10-BAU-CONFIRM` | ARCHIVIERT | 16.08. · 08:00-16:00 | **`Daniel`** |
+| `T8-BAU-KASKADE` | ARCHIVIERT | 15.08. · 22:00-06:00 | Nur du auf dieser Baustelle. |
+| `T4-BAU-STORNO` | ARCHIVIERT | 11.08. · 08:00-16:00 | Nur du auf dieser Baustelle. |
+| `T6-BAU-AUSFALL` | ARCHIVIERT | 10.08. · 22:00-06:00 | Nur du auf dieser Baustelle. |
+| `T14-BAU-PRAESENZ` | ARCHIVIERT | 06.08. · 07:00-15:00 | **`T14-MA-B`** + **`T14-MA-C`** |
+| `T11-BAU-NACHTRAG` | ARCHIVIERT | 05.08. · 08:00-16:00 | Nur du auf dieser Baustelle. |
+
+**Il sait avec qui il travaille, quel que soit le nom que porte sa fiche.**
+Le sous-onglet **`Disposition`** du même écran : **2 837 caractères**
+(2 445 sans blancs), **identiques sous `B` et sous `A″`**, dont **17 fragments
+turcs** (`Hizmet belgen (LN) reddedildi`, `lütfen yeniden yükle`,
+`teşekkürler`, `Çarşamba`, `Cuma`) — la langue de l'homme, écrite dans ses
+messages par `ttFor(m.sprache||"de", …)`.
+
+### ⑤ FAIT DE STRUCTURE, LU AU CODE ET NON À L'ÉCRAN
+
+`direktKonvId` (`modules/chat/logic.js` l.32) bâtit l'identifiant d'un fil
+**privé** par `slug(nameA)` / `slug(nameB)`, et `slug` (`lib/format.js` l.137)
+**commence par `clean`**. Un fil privé **ne peut donc pas se scinder** sur une
+espace : les deux participants calculent le même id des deux côtés. C'est une
+lecture de code — **diagnostic, pas verdict** — versée à `DATA-LINEAGE`.
+
+### ⑥ LA CLOCHE, ET SON DEEP-LINK
+
+Sous `B` : la cloche **est là**, badge **33** — donc `me` a été résolu, sinon
+elle n'existerait pas. Panneau ouvert : **1 602 caractères**, `➜ ALS NÄCHSTES`,
+`ZU ERLEDIGEN 15`, `INFOS`, avec `2× Baustelle aus dem Plan entfernt ·
+blockiert einen Vorgang`, `4× Neue Schicht zugewiesen`, `2× Vom Lohn
+abgezogen`, `Kraftstoff-Anfrage abgelehnt`.
+
+**LE DEEP-LINK EST JOUÉ** : groupe `4× Neue Schicht zugewiesen` déplié →
+4 entrées nommées (`T10-BAU-CONFIRM`, `T18-BAU-KRANK`,
+`P-TEST22-JAHRESWECHSEL` ×2), avec la garde `⌛ Schicht liegt in der
+Vergangenheit — nur der Einsatzleiter kann noch nachtragen` sur les deux
+passées et `✓ Bestätigen` / `✕ Ablehnen` sur les deux ouvertes. Clic sur
+**`Öffnen`** de `T10-BAU-CONFIRM` → l'onglet **`Plan`** passe à `on` et la
+semaine du Schicht s'affiche : **`So 16 · T10-BAU-CONFIRM · 08:00-16:00 ·
+NICHT DURCHGEFÜHRT · 100 SI · 👥 Mit: Daniel Hebinger`**, plus
+`🚫 Nicht bestätigbar: Montag · Dienstag · Samstag · Sonntag`.
+**La cloche ouvre la bonne partie, sous un nom qui diverge.**
+Sous `viewAs` la lecture **n'accuse rien** (`roles.js#maAnsichtLesequittung`,
+correctif `n°302`) : aucune écriture n'a été produite par cette mesure.
+
+### ⑦ `TIME` DANS LA VUE DE L'HOMME LUI-MÊME
+
+Onglet `Stunden` : **1 458 caractères** (1 214 sans blancs), **identiques sous
+`B` et `A″`**. `NETTO-ARBEITSSTUNDEN · August 2026` = **7:30 h** ·
+`1 Einsätze · Gesamt 30:00 h`. `VERLAUF` : `KW 34 · 17.08-23.08.26` →
+**1 Einsätze / 7:30 h**, `KW 53 · 28.12-03.01.27` → **2 Einsätze / 15:00 h**,
+`KW 07 · 15.02-21.02.27` → **1 Einsätze / 7:30 h**. `URLAUB & STUNDENKONTO` :
+`Urlaubsanspruch 2026` **12 Tage**, `Genommen` **0**, `Rest` **12**,
+`Stundenkonto — 11 Wochen × 40 h Ziel` = **−410:00 h**.
+Ce sont **les deux surfaces mêmes** (`VERLAUF`, `URLAUB`) qui étaient les
+symptômes du `n°321` — rejouées ici **sur un autre homme**, et vertes.
+
+### ⑧ CE QUI N'EST PAS PROUVÉ, AVEC SON MOTIF ET SA CONDITION DE SORTIE
+
+* **LE TÉLÉPHONE — DIFFÉRENTIEL STRUCTURELLEMENT MUET.** `telOf`
+  (`App.jsx` l.4909) ne peut rien dire ici : **`T4-MA-STORNO` ET `T14-MA-B`
+  portent tous deux `tel = ""`**, mesuré au serveur. Sur 69 Mitarbeiter, 28
+  ont un téléphone — **aucun n'est un objet de campagne**. *Condition de
+  sortie* : semer un numéro d'essai sur `T4-MA-STORNO`, lire le `href` du lien
+  `wa.me` de l'écran `WhatsApp-Versand` sous `A` puis `B` (**sans jamais
+  cliquer**), puis effacer le numéro dans le même tick.
+* **LA LANGUE DE LA SESSION** (`App.jsx` l.990, branche `screen==="ma"`) est
+  **injouable** : elle exige une vraie session salarié, et les comptes
+  salariés sont **désactivés**. La moitié atteignable — le sélecteur
+  `me.sprache` — est mesurée : **`tr` / 🇹🇷 TR aux trois temps**.
+* **`chat#maByNameSafe`** (`modules/chat/repository.js` l.341), l'homonyme
+  local nommé par la file : ses **trois seuls appelants** sont l.287, l.297 et
+  l.322, **tous dans `seedeDemoChat`** — le semis de la DÉMO. Il n'est sur
+  **aucun chemin métier de production** ; le jouer à l'écran exigerait de
+  lancer le semis démo sur la production, ce que la campagne ne fait pas.
+  `RESERVE` avec ce motif ; sa règle est tenue au banc par le `n°321`.
+* **`fahrgemeinschaft`** (monter/descendre d'une voiture) : non touché — c'est
+  une **ACTION**, elle demande son propre tick.
+* **La condition de sortie de la réserve `woche#weekAuslastung`** : non touchée.
+
+### ⑨ INCIDENTS D'OUTIL, DITS ET NON MAQUILLÉS
+
+1. `browser_click` sur la tuile `Administrator` : **délai 5 000 ms** — mais le
+   clic **avait abouti** (l'application avait navigué, 5 784 caractères lus
+   juste après). Artefact d'outil, **aucun défaut applicatif**.
+2. `browser_take_screenshot` en `fullPage` + PNG : **délai, aucun fichier
+   écrit**. En `viewport` + JPEG : **fonctionne**. Les trois captures du tick
+   sont donc des JPEG de fenêtre, et la preuve principale reste le **DOM lu**
+   (piège connu : « si le canvas de capture n'est pas fiable, lire le DOM et
+   le dire »).
+3. ⚠ **LE TRANSPORT MCP A LÂCHÉ EN PLEIN `browser_press_key` — LE `Tab` DE LA
+   RESTAURATION — POUR LA DEUXIÈME FOIS EN DEUX TICKS**, et l'onglet Josan a
+   **disparu de la liste**. Remède documenté appliqué : **onglet neuf**
+   (`browser_tabs new`), session retrouvée **sur disque**, **aucun identifiant
+   manipulé**. La lecture serveur depuis cet onglet neuf a montré **v294,
+   12 caractères** : l'écriture de restauration **avait abouti avant la
+   coupure**. Ce n'est **pas** un `BROWSER-WEDGED` (les appels répondaient).
+   **Leçon** : la restauration doit tenir en **un minimum de frappes**, et sa
+   persistance se relit **depuis un onglet neuf**, jamais depuis celui qui a
+   servi au flip.
+
+### ⑩ BALAYAGE FINAL
+
+Console `error`, `all:true` : **0 erreur, 0 avertissement**.
+Réseau : **561 requêtes, 561 en `[200]`, 0 4xx/5xx** (`n325-reseau.txt`).
+Build relu au `script[src]` à chaque rechargement : **`index-Cbfoui1p.js`**
+(aucun déploiement ce tick).
+
+### ⑪ PRODUCTION À LA FERMETURE
+
+`app:stammdaten` **v294** · `T4-MA-STORNO` id `74mhuf0` = **12 caractères**,
+`sprache = tr`, `tel = ""` · `T14-MA-B` id `3r9br6e` = **8 caractères** ·
+**69 Mitarbeiter**, vérifiés **au serveur depuis un onglet neuf**.
+**Aucun flip ouvert. Aucun objet `P-*` créé. Aucune instrumentation laissée**
+(`data-marathon` : 0 nœud ; `URL.createObjectURL` et `window.open` : natifs).

@@ -5390,3 +5390,44 @@ mesure** après l'incident de transport (voir `SZENARIEN` § l.195 suite 3 ⑧).
 
 **DÉRIVE HORS CAMPAGNE** — le tick précédent a fermé sur **v287**, celui-ci a
 ouvert sur **v290** : trois écritures hors campagne, **nom non touché**.
+
+---
+
+## 21.08 (suite 4) — FLIP DU NOM DE `T4-MA-STORNO`, VUE DU SALARIÉ
+
+**BEFORE** (`A`) — `app:stammdaten` **v292** · `T4-MA-STORNO` (id `74mhuf0`)
+= `"T4-MA-STORNO"`, **12 car.**, `sprache = tr`, `tel = ""` · 69 Mitarbeiter.
+Écran `Mitarbeiter-Ansicht ▸ Chat ▸ Schichten` : **1 345 / 1 143** car.,
+**12 fils**, badge `Chat 15`, cloche **33**, `select.ma-lang` = `tr`.
+
+**ACTION** — `Stammdaten`, champ du nom : `End` + `Espace`, relu à
+`input.value` = **13**, `Tab`. Puis rechargement complet, puis
+`Mitarbeiter-Ansicht` rouverte sur le même homme.
+
+**AFTER** (`B`) — `app:stammdaten` **v293** · nom `"T4-MA-STORNO "`,
+**13 car.**, vérifié **au miroir `spiegel:app:stammdaten` ET au serveur**.
+`.ma-name` `textContent.length` = **13** (le flip atteint bien l'écran mesuré).
+
+**EXPECTED_CHANGES** — le nom affiché dans l'en-tête gagne une espace
+invisible. **Rien d'autre.**
+
+**UNEXPECTED_CHANGES** — **AUCUN.** Aux trois temps `A`, `B`, `A″` :
+
+| surface | `A` | `B` | `A″` |
+|---|---|---|---|
+| `Chat ▸ Schichten` (car. / sans blancs) | **1 345 / 1 143** | **1 345 / 1 143** | **1 345 / 1 143** |
+| `Chat ▸ Disposition` | — *(non relevé)* | **2 837 / 2 445** | **2 837 / 2 445** |
+| `Stunden` | — *(non relevé)* | **1 458 / 1 214** | **1 458 / 1 214** |
+| badge `Chat` | **15** | **15** | **15** |
+| cloche | **33** | **33** | **33** |
+| `select.ma-lang` | **`tr`** | **`tr`** | **`tr`** |
+
+**RESTAURATION** — `Backspace` + `Tab` dans le **même tick** → `app:stammdaten`
+**v294**, nom **12 car.**, relu **au serveur depuis un onglet neuf après
+démarrage à froid**. ⚠ Le transport MCP a lâché **pendant le `Tab`** ; la
+lecture serveur depuis l'onglet neuf prouve que **l'écriture avait abouti
+avant la coupure**. Restauration passée **AVANT toute autre mesure**.
+
+**AUCUNE DÉRIVE HORS CAMPAGNE** — le tick précédent a fermé sur **v292**,
+celui-ci a ouvert sur **v292**. Les trois écritures du tick
+(292→293→294) sont **toutes les miennes**.
