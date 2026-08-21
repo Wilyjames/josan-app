@@ -2567,3 +2567,8 @@ manquait est prouvée dans les deux sens :
 
 **Aucune arête neuve, aucune topologie modifiée** : ce tick n'a écrit aucune ligne de code. Aucune
 ligne `PASS-REGISTRY` ne passe `STALE` ; la seule qui attendait — la l.10 — est close.
+
+- **`n°308` — nouvelle arête, et une qui se DÉDOUBLE.** `offeneRueckgaben.grund` (fait calculé, `alter`/`einsatz`/`beides`) avait **UN** consommateur (`ueberfaelligGrundLabel` → radar) ; il en a désormais **DEUX** : `vorschlagGrundText` → `materialVorschlaege.detail` → `MaterialVorschlaege.jsx` (écran Disposition) et `MaterialVerfolgung.jsx`. Autorité unique du FAIT (`offeneRueckgaben`), deux formulations imposées par le Wortlaut 163 — arête citée par le code, pas supposée.
+- **`materialVorschlaege` lit maintenant `ueberfaellig`** (et non plus `einsatzVorbei`) : tout ce qui alimente `ueberfaellig` — `weeks`/`baustelleEnde` (le plan), `bewegungen`/`artikelStand`/`seitFuerMenge` (le magasin), `RADAR_TAGE` — atteint désormais l'écran `🤖 Vorschläge`, `MaterialVerfolgung` et le Vorschlag `rueckgabe_faellig` du Baustellen-Postfach.
+- **ARÊTE VOLONTAIREMENT ABSENTE** : `ueberfaellig` **n'atteint PAS** `notifications/ereignisse.js#rueckgabeFaelligNotifikationen` — Wortlaut 163 ①. Cette absence est une **assertion de banc** (`n305 ⑬`, `n308 ⑰`), pas un oubli.
+- **NON touché** : `baustellenMitMaterialbedarf` ne lit que `ausgeben_geplant` (`n308 ⑮`) — le nouveau Vorschlag ne s'y glisse pas.

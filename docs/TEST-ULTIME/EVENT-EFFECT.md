@@ -1016,3 +1016,7 @@ Le retour du balayage rejuge désormais le fait **de cette session** (`zuletzt`)
 la session `chefin` voit `master` dans la case partagée et **ne le corrige pas**
 (`grund:"fremde_sitzung"`, **11 `GET` / 0 `PATCH`**). L'écran aval — `Showroom`, adressage **par
 fonction** — rend **6 personnes / 5 fonctions**, identique sous `chefin` et sous `master`.
+
+- **`n°308` — LE DÉCLENCHEUR EXISTAIT, IL LISAIT LA MAUVAISE VALEUR.** Chemin : *le temps passe (ou le plan se termine)* → `offeneRueckgaben` (calcul, `MaterialVerfolgung.useMemo` + `MaterialWaechter.useMemo`) → `ueberfaellig` + `grund` → **① `materialVorschlaege`** → `MaterialVorschlaege.jsx` → écran `🤖 Vorschläge` de la Disposition ; **② `rueckgabeFaelligNotifikationen`** (autre module) → `MaterialWaechter` → `notificationsRepository.sendeAlle` → cloche du Mitarbeiter **et** cloche `dispo:material`.
+  Avant le `n°308`, ① et ② lisaient la MÊME condition (`einsatzVorbei`). Depuis, ① lit l'union et ② reste sur la fin d'Einsatz : **deux effets, deux déclencheurs, par décision de Wilfrid** (Wortlaut 163).
+- ⚠ **UNE TROISIÈME CLOCHE QUE LE WORTLAUT 163 NE NOMME PAS** : `rueckgabeFaelligNotifikationen` émet AUSSI `…:dispo` (`an: "dispo:material"`, texte « Einsatz beendet, Material noch draußen »). Ce n'est ni la notification au Mitarbeiter de ① ni le Vorschlag de ②. Elle reste **exactement où elle était** (`einsatzVorbei`) — ne rien changer est le seul choix qui n'invente pas de règle. Question ouverte consignée dans `FRAGEN-WILFRID.md`.

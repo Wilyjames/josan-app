@@ -2313,3 +2313,8 @@ sans y toucher.
 **`MONEY` · `MATERIAL` · `TIME` · `STATUS` — non touchés, non re-prouvés**, et cette fois la preuve
 en est chiffrée : **1 583 appels `/rest/v1/`, une SEULE écriture de tout le journal** (`0 POST`,
 `0 PUT`, `0 DELETE`, `1 PATCH` sur `state:dispoprofiles`).
+
+- **`n°308` · §39 PAS DE BRUIT — tenu, et c'est le cœur de la décision de Wilfrid.** La relance automatique **à un homme** n'a PAS été étendue au critère d'ancienneté (Wortlaut 163 ① : « un automate n'accuse pas un homme sur une heuristique »). 65 salariés n'ont reçu aucune sommation nouvelle. Prouvé au banc dans les DEUX modules (`n308 ⑬⑰`, `n305 ⑬`) ; à l'écran, la contre-épreuve montre `VORSCHLÄGE DES RADARS (0)` sur une position qui ne remplit aucun des deux motifs — la porte ne s'est pas ouverte plus large qu'annoncé.
+- **`n°308` · IDENTITY — non atteint** : le Vorschlag continue de nommer les porteurs par `positionsTraeger` (`n°294`) ; aucune règle d'identité n'a bougé.
+- **`n°308` · MATERIAL — non atteint et VÉRIFIÉ** : aucun mouvement écrit ce tick, `MENGE DRAUSSEN 4` avant et après, `stock0 = stock1`.
+- **NON touchés ce tick** : `MONEY`, `TIME`, `STATUS`. `SINGLE_SOURCE` : **renforcé** (voir DATA-LINEAGE — `grund` a désormais deux lecteurs et toujours un seul calcul).

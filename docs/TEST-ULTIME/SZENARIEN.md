@@ -26833,3 +26833,48 @@ octet près** que `3482`. Deuxième onglet **fermé**, un seul onglet Josan rest
 **intacts, jamais commités par la campagne**.
 
 **VERDICT : `PASS-JOUÉ` — la `RETEST-QUEUE` l.10 est `CLOSED`. Défaut `n°307` clos.**
+
+---
+
+## RETEST `P2` l.7 — Q8 / Wortlaut 163 — `n°308` — **PARTIEL, LA LIGNE RESTE `OPEN`**
+
+**Date** : 21.08.2026, ~04:40–05:05. **Accès** : Disposition, profil `Administrator` (`master`).
+**Chunk AVANT** : `index-BWey5M1p.js`. **Chunk APRÈS** : `index-KQZOijNm.js` — Version Cloudflare `ed04b877-ddf3-4baa-b62b-bdea33c7cf10`. **Commit** : `5f6aff45`.
+
+### LA RÈGLE — elle vient de Wilfrid, pas de moi
+Délégation du 21.08, verbatim : « q9 et q8 choisi ce qui est optimal ». Transcrite au **Wortlaut 163** par la session en conversation directe (commit `4aa8e6f0`, auteur Wilfrid) :
+① la notification au Mitarbeiter « bitte zurückbringen » reste **EXACTEMENT** sur la fin d'Einsatz — « un automate n'accuse pas un homme sur une heuristique » ;
+② le Vorschlag `rueckgabe_faellig` (côté Disposition) lit l'**UNION** du Wortlaut 160 et son détail **NOMME** le motif exact — « Einsatz laut Plan beendet » **OU** « seit über 7 Tagen draußen (Einsatz läuft noch) » ;
+③ pour le cas des 7 jours, c'est le magasin / la Disposition qui décide s'il faut écrire à l'homme.
+
+### ÉTAT A — MESURÉ À L'ÉCRAN AVANT TOUT GESTE (`index-BWey5M1p.js`, 04:48)
+`Material-QR ▸ 📊 Übersicht` : **ARTIKEL DRAUSSEN 1 · BAUSTELLEN MIT MATERIAL 1 · MENGE DRAUSSEN 4 · ÜBERFÄLLIG 0**.
+`RÜCKGABEN OFFEN (1)` : `📦 P-TEST40-Kegel · 🚧 T12-C · 4 draußen · seit 20.08.2026 · 👤 noch bei Alex Nguefack · 4`.
+`🤖 VORSCHLÄGE DES RADARS (0)` — « Keine offenen Vorschläge — alles im grünen Bereich. »
+`T12-C` court jusqu'au **17.02.2027** (ligne `Plan (Mosaik)` de l'ECHTZEIT-ÜBERSICHT) : l'Einsatz est **OUVERT**.
+
+### LA CAUSE — famille (ii), une valeur que personne ne lit
+Depuis le `n°305`, `offeneRueckgaben` calcule `ueberfaellig` **ET** `grund` (trois motifs : `alter`, `einsatz`, `beides`). Le **seul** lecteur de `grund` était l'étiquette du radar. La relance de la Disposition, elle, relisait `einsatzVorbei` et **réécrivait en dur** « Einsatz laut Plan beendet ». Le motif exact existait, calculé, à côté — et le producteur de la phrase l'ignorait.
+
+### LE CORRECTIF (commit `5f6aff45`)
+- `material/logic.js#materialVorschlaege` : `if (!o.ueberfaellig) continue;` remplace `if (!o.einsatzVorbei) continue;` ;
+- `material/logic.js#vorschlagGrundText` (**export neuf**) : trois motifs, seuil pris dans `RADAR_TAGE` (jamais un 7 recopié), et « (Einsatz läuft noch) » écrit **seulement** sur la branche `alter` — sur `beides` ce serait le même mensonge à l'envers ;
+- le Vorschlag porte désormais son `grund` : une seule autorité, deux écrans ;
+- **le canal HOMME n'a pas bougé d'une ligne** : `notifications/ereignisse.js#rueckgabeFaelligNotifikationen` garde `if (!o || !o.einsatzVorbei) continue;`, et le banc `n305 ⑬` le **pinne** explicitement.
+
+### VALIDATION
+`eslint` propre (0 octet de sortie) · banc `n308` **17/17** avec **rouge-avant 13/17** (mesuré en remisant `logic.js`) · banc `n305` adapté **18/18** · suite complète **8 675/8 675** en 66,9 s · build **vert** `index-KQZOijNm.js` · déployé.
+
+### CE QUI EST PROUVÉ À L'ÉCRAN (`index-KQZOijNm.js`, 04:56)
+**CONTRE-ÉPREUVE — la relance n'est pas devenue bavarde.** Sur la donnée native inchangée (`T12-C`, 4 dehors depuis le 20.08, Einsatz ouvert jusqu'au 17.02.2027 → **aucun** des deux motifs) : `ÜBERFÄLLIG` **0** et `🤖 VORSCHLÄGE DES RADARS (0)`. L'union n'a **pas** ouvert la porte à une position qui ne remplit ni ① ni ②. `browser_console_messages` niveau `error` : **0**.
+
+### CE QUI N'EST **PAS** PROUVÉ À L'ÉCRAN — ET POURQUOI (mesuré, pas supposé)
+**(a) La branche `alter` (> 7 jours, Einsatz OUVERT) est INJOUABLE AUJOURD'HUI.** `zuLangeDraussen` se mesure sur `seit`, et `seit` = `seitFuerMenge` = la **plus ancienne sortie encore couverte** par ce qui est dehors. Or, relevé dans `🕓 Journal` (86 mouvements) : la sortie **valide** (ni `storniert` ni `fehlgeschlagen`) la plus ancienne de toute la production est `14.08.2026 08:48 · P-TEST40-Kegel · 4 · T12-A`, soit **6 j 20 h** au moment de la mesure — elle ne franchira les 7 jours qu'à **08:48 aujourd'hui** —, et `T12-A` a **0 dehors**. Toutes les autres sorties datent du 18, 20 ou 21.08.
+**Et l'application ne sait pas antidater** : `material/repository.js#bewegungBuchen` écrit `ts: new Date().toISOString()`, il n'y a aucun champ date dans le formulaire. Une Ausgabe semée aujourd'hui est donc **toujours la plus récente** et se couvre elle-même : elle ramène `seit` à aujourd'hui au lieu de le reculer. **Aucun geste de l'application ne peut produire ce cas ce jour.**
+**(b) La branche `einsatz` (non-régression) n'a pas pu être re-jouée** : le semis prévu (`⇄ Transferieren` de 1 `P-TEST40-Kegel` de `T12-C` vers `T6-BAU-AUSFALL`, dont le plan s'arrête au 10.08.26) **n'a pas abouti** — les quatre champs ont été relus remplis (`Ziel-Baustelle=T6-BAU-AUSFALL`, `Menge=1`, `Empfänger=Alex Nguefack`, `Grund=P-N308-20260821-001 …`) puis, après le clic sur `Transferieren`, le formulaire s'est **vidé sans toast, sans dialogue et sans écriture**. C'est la LEÇON connue « les écritures React synchrones peuvent s'effondrer » / « `fill()` ne garantit pas l'état React » — **artefact d'automatisation, pas défaut applicatif** : rien ne permet de l'affirmer sans l'avoir mesuré, et il ne sera pas déguisé en défaut.
+
+### SOL RENDU
+**Aucun objet `P-*` n'a été créé** (le transfert n'a rien écrit). Vérifié à l'écran après le geste : `MENGE DRAUSSEN 4`, `ÜBERFÄLLIG 0`, `RÜCKGABEN OFFEN (1) · T12-C · 4 · seit 20.08.2026`, aucune occurrence de `T6-BAU-AUSFALL` dans la page. État identique à l'état A.
+
+### VERDICT
+**La ligne `RETEST P2` l.7 reste `OPEN`.** Le correctif est écrit, prouvé au banc deux étages, déployé, et sa **contre-épreuve est jouée à l'écran** ; les deux branches **positives** ne le sont pas. Un banc vert est le ticket d'entrée, jamais le verdict — cette ligne ne se déguise pas en `PASS`.

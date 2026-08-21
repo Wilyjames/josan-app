@@ -4502,3 +4502,12 @@ l'annuaire porte déjà `master`, puis 35 s.
 deux gestes réels** (26 versions pour une seule session au tick `n°304`). Contenu final **identique
 octet pour octet** au BEFORE : 7 fiches, `wilfried_r@yahoo.fr` `master` — *le dernier profil ÉTABLI* —,
 `Asaph Nana` intact. **Aucun changement métier, et cette fois aucune version brûlée pour rien.**
+
+## `n°308` — 21.08.2026 · aucun changement d'état, et c'est la mesure
+
+**BEFORE** (`index-BWey5M1p.js`, 04:48) : `ARTIKEL DRAUSSEN 1 · BAUSTELLEN MIT MATERIAL 1 · MENGE DRAUSSEN 4 · ÜBERFÄLLIG 0` ; `RÜCKGABEN OFFEN (1)` = `P-TEST40-Kegel · T12-C · 4 · seit 20.08.2026 · bei Alex Nguefack · 4` ; `VORSCHLÄGE DES RADARS (0)` ; `JOURNAL — MATERIALBEWEGUNGEN (86)`.
+**ACTION** : déploiement du `n°308` (`5f6aff45`) puis rechargement ; ensuite UNE tentative de semis (`⇄ Transferieren`, 1 Kegel `T12-C` → `T6-BAU-AUSFALL`) **qui n'a rien écrit**.
+**AFTER** (`index-KQZOijNm.js`, 04:57) : `MENGE DRAUSSEN 4 · ÜBERFÄLLIG 0` ; `RÜCKGABEN OFFEN (1)` identique ; `VORSCHLÄGE DES RADARS (0)` ; aucune occurrence de `T6-BAU-AUSFALL` dans la page.
+**EXPECTED_CHANGES** : aucun — la donnée native ne remplit ni ① ni ②, donc l'union ne doit RIEN ajouter. ✔
+**UNEXPECTED_CHANGES** : aucun. `browser_console_messages` niveau `error` : **0**.
+**RÉSEAU** : `browser_network_requests` — **3 828 appels `/rest/v1/`, TOUS `[200]`**, **zéro** 4xx/5xx sur l'ensemble du relevé. Et **zéro `PATCH`, zéro `POST`, zéro `DELETE`** sur `/rest/v1/` : la preuve indépendante que le semis raté n'a **rien** écrit en base et que le sol est réellement rendu.
