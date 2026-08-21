@@ -2280,3 +2280,36 @@ corriger le fait d'une autre. Ce qui reste — « une personne à plusieurs prof
 plusieurs fonctions pour le Showroom ? » — est **une règle de métier qui appartient à Wilfrid** ; la
 sémantique d'aujourd'hui (la dernière fonction établie) est conservée **telle quelle**, donc rien
 n'est décidé et rien ne bloque.
+
+---
+
+## `IDENTITY` — **RE-PROUVÉ À L'ÉCRAN** (21.08.2026, re-mesure du `n°307`, chunk `index-BWey5M1p.js`)
+
+L'invariant était **mesuré puis fermé dans le code, sans preuve d'écran** — c'est ce que la ligne
+`RETEST-QUEUE` l.10 gardait `OPEN`. Il est maintenant **prouvé en production, sur le terrain même du
+défaut** : deux sessions du même accès, l'une `Geschäftsführung`, l'autre `Administrator`, **sans un
+seul geste pendant ~110 s**.
+
+- La **FONCTION** de la personne dans l'annuaire partagé **ne bouge plus toute seule** : une écriture
+  — celle qui **établit** le profil de la session neuve (`3483 → 3484`) — puis **onze balayages `GET`
+  et ZÉRO `PATCH`** du côté de l'autre session, qui voit un rôle qui n'est pas le sien et **ne le
+  corrige pas**. Avant : `3474·3476·3478` contre `3475·3477·3479·3481`, un pas chacun par tour, sans fin.
+- Le **consommateur** de cette identité, le `Showroom`, a été relu **deux fois — sous `chefin` puis
+  sous `master` — et rend caractère pour caractère la même chose** : `AN — PERSONEN` **6**
+  (`praddimitri` · `leotachum` · `ulrich.dumez` · `medsonskeitchs` · **`Asaph Nana`** ·
+  `yannickfoko91`), `AN — FUNKTIONEN` **5** (`🪪 Verwaltung` · `✅ LN-Management` · `🎯 Teamleiter` ·
+  `💶 Lohnbuchhaltung` · `📦 Materialwirtschaft`). **La fonction ne clignote plus.**
+- L'identité **nominale** tient aussi : `Asaph Nana` s'affiche par son **NOM** quand les six autres
+  n'ont que leur e-mail — `dispoName` lit `p.name`, et le correctif l'a bien préservé à travers les
+  deux écritures du tick.
+
+**`SINGLE_SOURCE` — la dette reste NOMMÉE, telle quelle** : `drole` vit toujours à trois niveaux
+(`konten.droles` autorité, `session.drole` fait de session, `state:dispoprofiles[email].drole` copie
+partagée). Rien n'a été fusionné ce tick, et rien ne devait l'être : « une personne à plusieurs
+profils occupe-t-elle une ou plusieurs fonctions pour le Showroom ? » est **une règle de métier qui
+appartient à Wilfrid**. La sémantique d'aujourd'hui — *la dernière fonction établie* — est conservée
+sans y toucher.
+
+**`MONEY` · `MATERIAL` · `TIME` · `STATUS` — non touchés, non re-prouvés**, et cette fois la preuve
+en est chiffrée : **1 583 appels `/rest/v1/`, une SEULE écriture de tout le journal** (`0 POST`,
+`0 PUT`, `0 DELETE`, `1 PATCH` sur `state:dispoprofiles`).

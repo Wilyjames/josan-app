@@ -1259,3 +1259,12 @@ quelle.
 
 **`SINGLE_SOURCE`** : tenu pour le routage (une seule copie lue, un seul lecteur), **avec la dette
 écrite ci-dessus** — la copie partagée reste une projection d'un fait de session, non l'autorité.
+
+**✅ VÉRIFIÉ À L'ÉCRAN LE 21.08** (`index-BWey5M1p.js`, `RETEST-QUEUE` l.10 `CLOSED`) : la projection
+**ne se ré-écrit plus** quand deux sessions du même accès divergent — **11 balayages `GET`, ZÉRO
+`PATCH`** du côté qui voit un rôle qui n'est pas le sien — et **l'unique lecteur** rend une valeur
+stable : `Showroom` **6 personnes / 5 fonctions**, identique sous `chefin` et sous `master`. Le fait
+« qui occupe quelle fonction » a donc **une** valeur lisible à un instant donné — *la dernière
+établie* — au lieu d'osciller une fois par cycle. **La dette, elle, n'a pas bougé d'un pouce** : les
+trois niveaux existent toujours, rien n'a été fusionné, et la question plurielle reste celle de
+Wilfrid. Aucune autorité dupliquée n'a été créée ni bénie ce tick.

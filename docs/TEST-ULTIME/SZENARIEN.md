@@ -26723,3 +26723,113 @@ l'état de départ**, `3472 → 3482`, mêmes 7 fiches, `Asaph Nana` intact. **A
 aucun autre `PATCH` de tout le tick (journal réseau filtré : les seuls `PATCH` observés portent tous
 sur `state:dispoprofiles`). Les fichiers de Wilfrid (`.claude/launch.json`, `package*.json`,
 `capacitor.config.json`, `Stellungnahme-….docx`) : **intacts, jamais commités par la campagne**.
+
+---
+
+## RETEST · `P3` l.10 — **RE-MESURE À L'ÉCRAN DU `n°307` · LA LIGNE EST CLOSE** (21.08.2026)
+
+Chunk **`index-BWey5M1p.js`** — relu au `script[src]` **sur les DEUX onglets**, avant toute mesure.
+Aucune ligne de code n'a été écrite ce tick : le correctif était déjà en production depuis le tick
+précédent. Ce tick ne fait qu'**une** chose — **prouver à l'écran** ce que le banc affirmait.
+
+**⚠ AUCUNE INSTRUMENTATION.** Aucun `addInitScript`, aucun observateur, aucune variable sur `window`,
+aucun `import('/src/…')` (le piège de la 2ᵉ instance). Toutes les mesures viennent du **journal
+réseau** et du **DOM rendu**.
+
+### ⓪ L'ÉTAT DE DÉPART, LU AVANT DE TOUCHER À QUOI QUE CE SOIT
+
+`GET state:dispoprofiles` → **version `3482`**, exactement là où le tick précédent l'avait laissée.
+Sept fiches : `wilfried_r@yahoo.fr` **`master`**, `praddimitri@gmail.com` `verwaltung`,
+`leotachum@gmail.com` `lnb`, `ulrich.dumez@yahoo.com` `teamleiter`, `medsonskeitchs@yahoo.fr` `lohn`,
+`asaphnana@yahoo.fr` `lnb` **`name:"Asaph Nana"`**, `yannickfoko91@gmail.com` `material`.
+
+### ⓑ LE VOISIN QUI PASSAIT DÉJÀ — IL PASSE ENCORE
+
+**À rôle inchangé : `0 PATCH`.** Profil `Administrator` → `🔀 Profil wechseln` → **`Administrator`**
+(le même) → entrée dans la **`Mitarbeiter-Ansicht` d'`Alex Nguefack`** (bandeau `👁 Nur-Ansicht`
+rendu — le `n°303` tient toujours) → `Zurück zur Disposition` → **45 s d'immobilité**. Journal filtré
+sur `dispoprofiles` : **10 `GET`, ZÉRO `PATCH`**, et le corps du dernier `GET` rend **`3482`**,
+inchangé. C'est le cas que le `dpEintragRef` porté par `App` devait sauver : tenue dans `Dispo`, la
+mémoire mourait à chaque démontage et la boucle repartait.
+
+**Au vrai changement de profil : EXACTEMENT `1 PATCH`.** `🔀 Profil wechseln` → **`Geschäftsführung`**
+→ un seul `PATCH ?key=eq.state%3Adispoprofiles&version=eq.3482&select=version` `[200]`. Corps lu :
+`wilfried_r@yahoo.fr` `master` → **`chefin`**, **`version 3483`**, `updated_at
+2026-08-21T02:12:51.689Z` — et `name`/`tel`/`geburtstag` **préservés**, `Asaph Nana` **intact** (la
+clause que le banc exigeait : le correctif ne devait pas effacer les noms du Showroom). Puis **40 s
+d'immobilité, 2 balayages, ZÉRO écriture**.
+
+### ⓐ LE CAS EXACT — DEUX ONGLETS, DEUX PROFILS, PLUS AUCUN GESTE
+
+Onglet 2 ouvert sur `https://josan-cockpit.de` (chunk vérifié `index-BWey5M1p.js`), sélecteur de
+profil rendu — **session neuve**, `sessionStorage` propre, donc `zuletzt = null`. Profil
+**`Administrator`** choisi, **différent** du `Geschäftsführung` de l'onglet 1. **Ensuite : plus un
+seul geste, des deux côtés, pendant ~110 s** (le défaut d'avant brûlait dix versions en deux minutes).
+
+- **Onglet 2** (`master`, session neuve) : **`1 PATCH`** `version=eq.3483` → **`3484`**, l'écriture
+  qui **établit** son profil — puis **6 balayages `GET`, ZÉRO `PATCH`**.
+- **Onglet 1** (`chefin`) : indices **1002 … 1403 = ONZE balayages `GET`, ZÉRO `PATCH`**. Il voit
+  `master` dans la case partagée — **ce n'est pas son `chefin`** — et **il ne le corrige pas** :
+  `zuletzt === "chefin"` → `grund: "fremde_sitzung"`. C'est la clause qui manquait, prise sur le fait.
+
+**Total de l'épisode : UNE écriture.** Le 21.08 avant le correctif, le même dispositif rendait
+`3474·3476·3478` d'un côté et `3475·3477·3479·3481` de l'autre — **sept écritures en deux minutes,
+sans fin**. Ici : une, puis le silence.
+
+**Contre-épreuve de retour, gratuite et parlante** : onglet 2 fermé, puis `🔀 Profil wechseln` →
+**`Administrator`** sur l'onglet 1. L'annuaire porte déjà `master` → `cur.drole===drole` → **ZÉRO
+écriture**, confirmée sur **35 s** de plus.
+
+**Le compte du tick entier, sur l'onglet 1 : 39 balayages `GET`, UN SEUL `PATCH`** (celui de ⓑ).
+**`3482 → 3484` = deux versions pour deux gestes réels.** Au tick du `n°304`, la même session en
+brûlait **26**.
+
+### ⓒ LE CONSOMMATEUR LATÉRAL DU MÊME FAIT — LE SHOWROOM
+
+`Showroom` → `✍️ NEUE NACHRICHT` → `🔒 Privat auswählen`, **lu deux fois : sous `Geschäftsführung`,
+puis sous `Administrator` après le retour — caractère pour caractère IDENTIQUE.**
+
+- `AN — PERSONEN` (**6**) : `praddimitri@gmail.com` · `leotachum@gmail.com` · `ulrich.dumez@yahoo.com`
+  · `medsonskeitchs@yahoo.fr` · **`Asaph Nana`** · `yannickfoko91@gmail.com` — le visiteur lui-même
+  exclu. **`Asaph Nana` s'affiche par son NOM** là où les autres n'ont que leur e-mail : `dispoName`
+  lit `p.name`, et le correctif l'a bien préservé.
+- `AN — FUNKTIONEN` (**5**) : `🪪 Verwaltung` · `✅ LN-Management` · `🎯 Teamleiter` ·
+  `💶 Lohnbuchhaltung` · `📦 Materialwirtschaft`.
+- Correspondance exacte avec l'annuaire à `3484` : `verwaltung`, `lnb`, `teamleiter`, `lohn`, `lnb`,
+  `material` — **six personnes, cinq fonctions distinctes** parce que `leotachum` et `Asaph Nana`
+  partagent `lnb`. `💬 TEAM-FEED` : « Noch keine Beiträge — schreib den ersten! ».
+
+**La fonction ne clignote plus.** C'est là que le défaut se voyait : un message adressé à une
+FONCTION (`roster.filter(p => p.drole === r)`) atteignait ou non son destinataire selon l'écriture
+qui avait gagné la seconde d'avant.
+
+### ⓓ SANTÉ
+
+Console **`error` 0 · `warning` 0** (un seul message de toute la session, niveau `info`).
+Réseau de l'onglet 1 : **1 583 appels, tous `/rest/v1/`, TOUS `[200]` — ZÉRO 4xx/5xx**, et **une
+seule écriture de tout le journal** : `0 POST`, `0 PUT`, `0 DELETE`, `1 PATCH`.
+Journal complet conservé : `docs/AUTOPILOT/local/RESEAU-l10-REMESURE-n307.txt` · capture
+`docs/AUTOPILOT/local/l10-n307-showroom-funktionen.png`.
+
+⚠ **CE QUE JE N'AI PAS MESURÉ, ET JE NE LE DÉGUISE PAS** : sur l'onglet 2, seul le journal **filtré
+sur `dispoprofiles`** a été relevé (1 `PATCH`) — son balayage complet « aucune autre écriture » n'a
+pas été capturé avant sa fermeture. Cette session n'a fait qu'une chose, choisir un profil, mais la
+mesure n'a pas été prise et n'est donc pas affirmée.
+
+### ⓔ LA BRANCHE QUI N'A PAS DE PORTE — `RESERVE`, AVEC SON MOTIF
+
+La branche **`neu`** de `dispoEintragFaellig` (*fiche absente → on inscrit, et cela passe avant tout*)
+n'est **pas rejouable à l'écran depuis cet accès** : les sept fiches existent déjà, et la campagne n'a
+le droit **ni de créer ni d'activer** un accès Dispo. Elle est prouvée au banc (UNIT : priorité de
+l'absence ; KETTE : rattrapage d'une inscription refusée). **Sortie de réserve : un accès Dispo neuf.**
+
+### ⓕ LE SOL EST RENDU
+
+**Aucun objet `P-*` créé.** Annuaire final **`3484`** : sept fiches, `wilfried_r@yahoo.fr` **`master`**
+— *le dernier profil ÉTABLI*, exactement la valeur du boot — `Asaph Nana` intact, contenu **au même
+octet près** que `3482`. Deuxième onglet **fermé**, un seul onglet Josan reste, profil
+**`ADMINISTRATOR`** comme au boot. Aucun compte activé, désactivé ni déconnecté. Fichiers de Wilfrid
+(`.claude/launch.json`, `package*.json`, `capacitor.config.json`, `Stellungnahme-….docx`) :
+**intacts, jamais commités par la campagne**.
+
+**VERDICT : `PASS-JOUÉ` — la `RETEST-QUEUE` l.10 est `CLOSED`. Défaut `n°307` clos.**

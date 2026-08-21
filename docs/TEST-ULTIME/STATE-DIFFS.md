@@ -4463,3 +4463,42 @@ premier restant **Administrator**. **Aucun geste ensuite.**
 rechargement, profil restauré, **0 `PATCH` au montage**. ⚠ **Le différentiel à deux onglets n'a PAS
 été rejoué** : le serveur navigateur a cessé de répondre (drapeau `BROWSER-WEDGED`). C'est ce qui
 maintient la ligne `RETEST-QUEUE` l.10 `OPEN`.
+
+---
+
+## `state:dispoprofiles` — **LE MÊME DIFFÉRENTIEL, REJOUÉ APRÈS LE CORRECTIF** (21.08.2026, `n°307`)
+
+Chunk **`index-BWey5M1p.js`**, relu au `script[src]` sur les DEUX onglets. Même dispositif, mêmes
+gestes, même horloge — seul le code a changé. Aucune instrumentation : journal réseau + DOM rendu.
+
+**BEFORE** — `GET state:dispoprofiles` → **version `3482`**, 7 fiches, `wilfried_r@yahoo.fr` `master`,
+`asaphnana@yahoo.fr` `lnb` `name:"Asaph Nana"`.
+
+**ACTION 1** — `Profil wechseln` vers **le même profil** (`Administrator`), puis entrée/sortie de la
+`Mitarbeiter-Ansicht` d'`Alex Nguefack`, puis **45 s d'immobilité**.
+**AFTER 1** — **10 `GET`, ZÉRO `PATCH`**, version toujours **`3482`**.
+**ATTENDU** : 0. **INATTENDU** : aucun. *(Avant le correctif ce cas passait déjà — il fallait
+prouver que le `dpEintragRef` remonté dans `App` ne l'avait pas cassé.)*
+
+**ACTION 2** — `Profil wechseln` vers **`Geschäftsführung`** (vrai changement), puis 40 s d'immobilité.
+**AFTER 2** — **EXACTEMENT 1 `PATCH`** `version=eq.3482` → **`3483`** ; corps : `master` → `chefin`,
+`name`/`tel`/`geburtstag` **préservés**, `Asaph Nana` intact ; `updated_at 2026-08-21T02:12:51.689Z`.
+Puis **2 balayages, 0 écriture**.
+**ATTENDU** : 1 puis silence. **INATTENDU** : aucun.
+
+**ACTION 3** (le différentiel qui manquait) — **deuxième onglet**, même accès, profil
+**`Administrator`**, le premier restant **`Geschäftsführung`**. **Aucun geste ensuite, ~110 s.**
+**AFTER 3** — onglet 2 : **`3483→3484`, UNE écriture**, puis **6 `GET`, 0 `PATCH`**.
+Onglet 1 : **11 `GET`, ZÉRO `PATCH`** (`grund:"fremde_sitzung"`).
+**ATTENDU** : 1 écriture (l'établissement du 2ᵉ profil) puis silence des deux côtés.
+**MESURÉ** : exactement cela. **INATTENDU** : aucun.
+*(Même dispositif avant le correctif : `3474·3476·3478` / `3475·3477·3479·3481`, sans fin.)*
+
+**ACTION 4** — fermeture de l'onglet 2, puis `Profil wechseln` → **`Administrator`** alors que
+l'annuaire porte déjà `master`, puis 35 s.
+**AFTER 4** — **0 écriture** (`cur.drole===drole`).
+
+**BILAN DU TICK** — onglet 1 : **39 `GET`, UN SEUL `PATCH`**. **`3482 → 3484` = deux versions pour
+deux gestes réels** (26 versions pour une seule session au tick `n°304`). Contenu final **identique
+octet pour octet** au BEFORE : 7 fiches, `wilfried_r@yahoo.fr` `master` — *le dernier profil ÉTABLI* —,
+`Asaph Nana` intact. **Aucun changement métier, et cette fois aucune version brûlée pour rien.**

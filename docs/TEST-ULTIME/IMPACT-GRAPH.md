@@ -2549,3 +2549,21 @@ pas une arête de code : c'était **la mémoire de ce que cette session-ci avait
   « seule écriture du tick, zéro écriture métier » — un constat de bruit, pas un fait prouvé : elle
   reste `VALID`, et la disparition du bruit ne peut que la renforcer. La seule unité à rejouer est
   **la ligne `RETEST-QUEUE` l.10 elle-même**, qui reste `OPEN` pour cette raison.
+
+### Portée VÉRIFIÉE À L'ÉCRAN — 21.08.2026, `RETEST-QUEUE` l.10 `CLOSED`
+
+Le parcours prédit ci-dessus a été **traversé en production** sur `index-BWey5M1p.js`, et l'arête qui
+manquait est prouvée dans les deux sens :
+
+- **amont** — `Dispo` (montage) → `dispoEintragFaellig({email, drole, dispoProfiles, zuletzt})` →
+  `setDispoProfiles` → `PATCH state:dispoprofiles` : **une écriture par geste réel, zéro sinon**
+  (39 balayages, 1 `PATCH`, `3482 → 3484`) ;
+- **aval** — `state:dispoprofiles` → `roster` → **`ShowroomView`, adressage par FONCTION** :
+  **6 personnes / 5 fonctions** (`🪪 Verwaltung` · `✅ LN-Management` · `🎯 Teamleiter` ·
+  `💶 Lohnbuchhaltung` · `📦 Materialwirtschaft`), lues **deux fois, sous deux profils, identiques
+  caractère pour caractère** ;
+- **arête niée, et c'est aussi une mesure** : `dispoName` rend toujours **`Asaph Nana`** par son NOM
+  après les deux écritures du tick — le champ `name` n'a pas été touché, comme le banc l'exigeait.
+
+**Aucune arête neuve, aucune topologie modifiée** : ce tick n'a écrit aucune ligne de code. Aucune
+ligne `PASS-REGISTRY` ne passe `STALE` ; la seule qui attendait — la l.10 — est close.

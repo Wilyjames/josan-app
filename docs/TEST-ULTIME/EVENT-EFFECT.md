@@ -1000,3 +1000,19 @@ seulement celle d'en face.
 
 **Idempotence (NO-REENTRY)** : rejouer le montage n'a plus d'effet (mesuré avant correctif à rôle
 inchangé : 0 écriture ; à prouver après correctif dans le cas à deux sessions — `RETEST-QUEUE` l.10).
+
+**✅ NO-REENTRY PROUVÉ À L'ÉCRAN LE 21.08** (chunk `index-BWey5M1p.js`, `RETEST-QUEUE` l.10 `CLOSED`).
+Le déclencheur revient toujours — **39 balayages `GET` mesurés sur le tick** — et il ne produit plus
+qu'**UN SEUL effet**, celui du geste réel :
+
+| commande métier | 1ᵉʳ passage | passages suivants |
+|---|---|---|
+| entrer dans la Disposition **à rôle inchangé** (`Profil wechseln` même profil, aller-retour `Mitarbeiter-Ansicht`, 45 s) | **0 écriture** | **0** |
+| **changer vraiment de profil** (`Administrator` → `Geschäftsführung`) | **1 `PATCH`** `3482→3483` | **0** sur 40 s |
+| **une 2ᵉ session** du même accès établit un **autre** profil | **1 `PATCH`** `3483→3484` | **0** des DEUX côtés sur ~110 s |
+| revenir à un profil que l'annuaire porte déjà | **0** | **0** sur 35 s |
+
+Le retour du balayage rejuge désormais le fait **de cette session** (`zuletzt`), plus celui d'en face :
+la session `chefin` voit `master` dans la case partagée et **ne le corrige pas**
+(`grund:"fremde_sitzung"`, **11 `GET` / 0 `PATCH`**). L'écran aval — `Showroom`, adressage **par
+fonction** — rend **6 personnes / 5 fonctions**, identique sous `chefin` et sous `master`.
