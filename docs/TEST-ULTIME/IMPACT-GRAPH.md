@@ -3226,3 +3226,65 @@ le rattraper. Les deux sites du tick sont de cette forme.
 locale a été ramenée sous l'autorité. **Troisième** occurrence de ce motif
 (après `n°276` et `n°319`) — chercher les `find(m => m.name === …)` locaux est
 donc une **sonde permanente**, pas un balayage ponctuel.
+
+---
+
+## 21.08 · défaut `n°322` — arêtes établies par la mesure, pas par prudence
+
+### Le nœud partagé, et la bifurcation qui l'a trahi
+
+`selMa` (le nom choisi dans le sélecteur `Mitarbeiter` du `Lohn-Monat` legacy,
+**valeur issue des Stammdaten**) alimente **DEUX chemins depuis la même page** :
+
+```
+selMa ──┬─→ printLohnabrechnung (App.jsx l.6738)  ── gleicherName ──→ bulletin PDF        ✅
+        │        └─→ maByName ∘ rateFor (lib/lohn l.246) ─→ SATZ 22,00 € ─→ 88,00 €
+        │
+        └─→ maAll (App.jsx l.6977)  ── e.name === selMa (À L'OCTET) ──┬─→ maWochen ─→ WOCHEN-VERLAUF        ❌
+                                                                      └─→ maMonat  ─→ AUGUST … IM DETAIL   ❌
+```
+
+**L'arête est citée, pas supposée** : les deux branches partent du même
+`selMa`, mesurées au même instant, avec le même nom divergent, sur le même
+écran — l'une rend `88,00 €`, l'autre « Keine Einsätze. ».
+
+### L'arête que le module possédait déjà, et que l'écran n'empruntait pas
+
+```
+modules/lohn/logic.js#maVerlauf     l.347  ── gleicherName ──→ (même question, même paire)  ✅
+modules/lohn/logic.js#maMonatDetail l.439  ── gleicherName ──→ (idem)                        ✅
+legacy/App.jsx#LohnMonatView        l.6977 ── à l octet ─────→ (ne les appelait pas)         ❌
+```
+
+**Nouveau type d'arête à porter au graphe : `RÈGLE-EXISTANTE-NON-APPELÉE`.**
+Ce n'est ni la famille (i) ni la (ii) au sens strict d'une valeur absente :
+c'est un consommateur qui **réimplémente** une règle correcte disponible à
+côté de lui. Le `n°322` en est le premier cas nommé ; c'est aussi ce qui rend
+la **sonde permanente** nécessaire, car aucune recherche d'opérateur ne trouve
+un appel **qui n'existe pas**.
+
+### Les dix arêtes du balayage — consommateurs d'un nom entre DEUX sources
+
+| site | consommateur | ce qui tombait sous nom divergent |
+|---|---|---|
+| `App.jsx` l.469 | accueil (`setWelcome`) | prénom et `id` de celui qui se connecte |
+| `App.jsx` l.988 | `setActiveLang` | **la langue de l'app** — allemand au lieu du dossier |
+| `App.jsx` l.3682 | `unterkunftRepository.tagSetzen` | écrivait **`maId: null`** — logé, rattaché à personne |
+| `App.jsx` l.4640 | `startOf` → Fahrgemeinschaft | la tournée partait de nulle part |
+| `App.jsx` l.4896 | `telOf` → `waLink` | **le lien WhatsApp partait vide** |
+| `App.jsx` l.8512 | vue `MA` (`me`) | son propre dossier introuvable |
+| `App.jsx` l.9195 | annonce Sakra | annoncé comme le Sakra d'un autre, son tél. affiché |
+| `App.jsx` l.9219 | check-in « ich bin vor Ort » | le panneau ne s'ouvrait plus |
+| `App.jsx` l.9234 | **`darfLn`** | **le Sakra PERDAIT son droit de déposer le LN** |
+| `App.jsx` l.9754 | dossier MA (`stdNet`) | le cumul d'heures |
+
+Les deux dernières lignes du Sakra sont des arêtes de **DROIT**, pas
+d'affichage : elles rejoignent la file `P1` l.192 à ce titre.
+
+### Arêtes NON tracées, et pourquoi (une arête inventée vaut un défaut)
+
+`App.jsx` l.1040 (`onMA`, la porte de connexion) : le nom y vient de la liste
+l.1099, **construite depuis `sd.mitarbeiter` elle-même** — même source, donc
+**aucune arête inter-sources**. Idem l.4930/4945 (`names` ← `eins` l.4895) et
+l.5703 (`sakName` ← `team` l.5858). Ces trois-là ne sont pas dans le graphe
+parce que la mesure ne les y met pas.

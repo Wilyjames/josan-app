@@ -460,3 +460,25 @@ COMMITÉ**. Les faits métier employés étaient **déjà cités dans le code et
 | **n°63** — « tout doit remonter egalement dans les lohns » (jours d'absence par statut) | RETEST `P0` l.190 → `n°321` | — | — | `LohnBereich.jsx` l.148/396 ∘ `nachweis.js#kategorienAusDaten` ∘ `lib/format.js#namensSchluessel` | `COVERED` — les puces **`🤒 3 KRANK`** et **`🏖 2 URLAUB`** de la ligne `T14-MA-B` sont mesurées **présentes des DEUX côtés** du différentiel (nom intact et nom divergent), build `index-BjHbKn0X.js`. Elles s'éteignaient avant le correctif : la clause était **écrite, calculée, et perdue à la clé** | 21.08 |
 | **n°235** — un jour repris par un fait postérieur ne se débite pas deux fois du solde d'Urlaub | RETEST `P0` l.190 → `n°321` | — | — | `verwaltung/logic.js#belegteTageAusFakten` l.549 ∘ `#verdraengteUrlaubstage` | `COVERED` — `Genommen 2026` = **`2 Tage`** avec la puce **`GEBUCHT 5 · −3 VERDRÄNGT`**, des DEUX côtés du différentiel. Le `n°235` était **ressuscité par une espace** (la carte des faits rendait `{}`) : il est de nouveau éteint, et cette fois sous l'autorité unique | 21.08 |
 | **l.10** — « l orsqu on entre le nom dune personne dans le einsatzplanung … **lapersonne correspondant** … » | RETEST `P0` l.190 → `n°321` | — | — | `lib/format.js#namensSchluessel` + `#gleicherName` | `OPEN` — **la moitié « espace surnuméraire » est désormais COVERED des deux façons dont la question se pose** : *comparer* (`n°320`) **et** *indexer* (`n°321`, l'angle mort du précédent). La moitié **« casse » reste `OPEN`** et gelée sur **`Q15`** — l'élargir serait une règle métier, elle appartient à Wilfrid | 21.08 |
+
+⚠ **21.08 · TICK RETEST `P1` l.191 / défaut `n°322`** — `docs/ANFORDERUNGEN-WORTLAUT.md`
+**n'a été NI LU NI ÉCRIT NI COMMITÉ**. Les faits métier employés (le taux
+`22,00 €/h`, les `4:00 h` du 20.08, les retenues) sont **déjà cités dans le
+code et lus à l'écran**. `Q10`–`Q15` restent **ouvertes et gelées** ;
+**aucune question neuve** — et une décision a été REFUSÉE plutôt qu'inventée
+(voir la ligne `n°37` ci-dessous).
+
+| **n°37** — le taux se compose (Grundlohn individuel + Funktionszusatz), et la fiche remise au salarié le porte | RETEST `P1` l.191 → `n°322` | — | — | `lib/lohn.js#rateFor` ∘ `#maByName` ∘ `App.jsx#printLohnabrechnung` | `COVERED` — **preuve d'écran prise le 21.08, des DEUX côtés du différentiel** : le bulletin PDF rend `SATZ 22,00 €`, `GRUNDLOHN 88,00 €`, `Brutto gesamt 88,00 €` pour `4,00 h`, **identiques sous nom canonique et sous nom divergent**. C'était la preuve que le `n°321` déclarait **encore due** | 21.08 |
+| **§10** — le salaire ne se libère pas sans que la situation soit vérifiable | RETEST `P1` l.191 → `n°322` | — | — | `App.jsx#LohnMonatView` (`maAll` l.6977) ∘ `modules/lohn/logic.js#maVerlauf` | `COVERED` — **et la clause a été VIOLÉE avant le correctif** : la fiche payait `88,00 €` pendant que l'écran fait pour la **vérifier** affirmait « Keine Einsätze. ». Un salaire vérifiable suppose que l'écran de vérification voie le même homme que celui de la paie. Rejoué sous nom divergent après correctif : les trois semaines (`88,00 €`, `330,00 €`, `165,00 €`) et le détail (`SATZ 22,00 €`) reviennent | 21.08 |
+| **l.10** — « l orsqu on entre le nom dune personne dans le einsatzplanung … **lapersonne correspondant** … » | RETEST `P1` l.191 → `n°322` | — | — | `lib/format.js#gleicherName` ∘ `legacy/App.jsx` (10 sites) | `OPEN` — la moitié « espace surnuméraire » gagne **dix consommateurs de plus** (dont **deux DROITS** : `darfLn`, le check-in du Sakra) mais **aucun n'est vu à l'écran** : ils sont à la file `P1` l.192, pas comptés ici. La moitié **« casse » reste `OPEN`** et gelée sur **`Q15`** | 21.08 |
+
+⚠ **UNE DÉCISION REFUSÉE, ET C'EST LA BONNE DISCIPLINE** : le balayage du
+`n°322` a trouvé la **porte de connexion** (`App.jsx` l.1040, `onMA`) sous la
+même forme brute. Elle n'a **pas** été corrigée. Élargir la reconnaissance d'un
+nom **sur la porte d'identité** est une décision de **règle métier** — elle
+appartient à Wilfrid. Et rien n'y est cassé : la liste du formulaire est
+construite depuis `sd.mitarbeiter` elle-même, donc identique à l'octet. Le banc
+`n322` **gèle** cet écart par une assertion positive, pour qu'un balayage futur
+ne le franchisse pas par distraction. **Aucune ligne n'a été ouverte dans
+`FRAGEN-WILFRID.md`** : il n'y a ni défaut mesuré, ni unité bloquée — il y a un
+site qu'on refuse de toucher, et le motif est écrit ici.

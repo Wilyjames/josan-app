@@ -30524,3 +30524,225 @@ que le **classement de l'assistant** (`scoreBeitraege`) ;
 de famille — vertes au banc, non rejouées.
 **Ces quatre passent en ligne neuve dans la file** : le tick est atomique, et
 la mesure des trois symptômes l'a rempli.
+
+---
+
+## RETEST · file `P1` l.191 — « LE BULLETIN DE PAIE PDF ET L'ARGENT AU CENTIME SOUS UN NOM DIVERGENT »
+
+**CLOS le 21.08 — PASS-JOUÉ, et un défaut de plus : `n°322`.**
+Build mesuré `index-BjHbKn0X.js`, puis correctif déployé et re-mesuré sur
+`index-Lp_bWvLv.js` (Version ID `7e1c7d8e-34dd-4f3e-9a27-d1ecba4ba67a`).
+Profil `Administrator`, sujet `T4-MA-STORNO`, le seul sujet de la campagne qui
+porte un taux : `SATZ 22,00 €`.
+
+### ① LE GESTE, ET POURQUOI CELUI-LÀ
+
+Différentiel `A → B → A″`, **trois cycles, chacun restauré dans son propre
+tick**. Une seule chose changée, par l'écran `Stammdaten` : **une espace
+finale** au nom canonique. Clic sur le champ, `End`, `Space`, `Tab` ;
+`input.value` relu à **13 caractères** ; restauration par `End`, `Backspace`,
+`Tab`, relu à **12 caractères**.
+
+Les six écritures du tick, toutes `[200]`, **appariées deux à deux** :
+`app:stammdaten version=eq.273` (flip 1) / `274` (restauration 1) ·
+`275` (flip 2) / `276` (restauration 2) · `277` (flip 3) / `278` (restauration 3).
+**Aucune autre écriture.** Le nom a été relu **à 13 caractères après un
+rechargement complet du navigateur**, et l'option du sélecteur `Mitarbeiter`
+du `Lohn-Monat` mesurait elle aussi **13 caractères** : la divergence était
+bien EN PRODUCTION, et non une illusion d'état React.
+
+### ② ÉTAT A — LES CINQ SURFACES, NOM CANONIQUE
+
+| surface | mesure relevée |
+|---|---|
+| `Lohn (automatisch)` · août 2026 | `T4-MA-STORNO · 1 · 4:00 · 88,00 € · – · 88,00 € · −6,98 € · 81,02 €` |
+| …et sa `Summe` | `3 · 19:00 · 88,00 € · – · 88,00 € · −6,98 € · 81,02 €` |
+| …et son `PRÜFASSISTENT · 2026-08` | `⚠ 3 SCHWERE PUNKTE OFFEN` · `Brutto gesamt 88,00 €` · `19 h` · `T14-MA-B 2 PUNKT(E)` · `T4-MA-STORNO 1 PUNKT(E)` |
+| `Lohn-Monat` legacy · `Alle Mitarbeiter` | `T4-MA-STORNO · 1 · 4:00 · 88,00 € · – · 88,00 €` · `Summe 3 · 19:00 · 88,00 €` |
+| `Lohn-Monat` legacy · `WOCHEN-VERLAUF` | `17.08-23.08.26 · 1 · 4:00 · – · 88,00 €` · `28.12-03.01.27 · 2 · 15:00 · – · 330,00 €` · `15.02-21.02.27 · 1 · 7:30 · – · 165,00 €` |
+| …et `AUGUST 2026 IM DETAIL` | `Do 20.08.26 · P-TEST17-STORNO · 100 SI · 09:00-13:00 · 4:00 · SATZ 22,00 € · GRUND 88,00 € · GESAMT 88,00 €` |
+| **bulletin PDF** (`printLohnabrechnung`) | `EINSÄTZE 1` · `NETTO-STUNDEN 4,00 h` · ligne `20.08.26 · P-TEST17-STORNO · 100 SI · 09:00-13:00 · 4,00 · 22,00 € · 88,00 € · – · 88,00 €` · `Summe 88,00 € / 0,00 € / 88,00 €` · **`Brutto gesamt 88,00 €`** |
+| `Wochen-Übersicht` (vue trimestrielle) | `Übersicht · 5 MA · 11 Wochen` ; `T4-MA-STORNO` : `KW32 2·15:00` `KW34 1·7:30` `KW53 2·15:00` `KW7 2·15:00` · **`Σ h 52:30`** |
+
+### ③ COMMENT LE BULLETIN PDF A PU ÊTRE JOUÉ SANS TUER LE NAVIGATEUR
+
+La file portait cet avertissement : ce clic est **exactement** celui qui a figé
+le navigateur partagé le 21.08 (quatre délais sur quatre outils). La cause est
+lisible dans le code : `App.jsx` l.6795 fait `w.focus(); w.print();` dans la
+fenêtre ouverte par `window.open` — **`print()` ouvre le dialogue natif
+d'impression, qui bloque le processus**. Ce n'est pas l'application qui gèle,
+c'est le chrome du navigateur.
+
+**DÉCISION** — neutraliser `print`/`focus` de la fenêtre fille en enveloppant
+`window.open` avant le clic, et **restaurer `window.open` dans le même tick**
+(vérifié : `window.open` est redevenu natif).
+**MOTIVE** — le dialogue d'impression est un artefact d'outil, jamais un défaut
+applicatif (loi de la campagne) ; le HTML écrit dans la fenêtre **EST** le
+document remis au salarié et il est lu dans son DOM, donc **aucune logique
+métier n'est contournée**. Contrôle : `printCalls = 1` — l'application est bien
+allée **jusqu'au bout** de son chemin, elle a bien demandé l'impression.
+
+### ④ ÉTAT B — CE QUI A TENU, ET CE QUI A CÉDÉ
+
+**QUATRE SURFACES SUR CINQ TIENNENT AU CENTIME**, valeurs identiques à l'état A :
+`Lohn (automatisch)` `88,00 € · −6,98 € · 81,02 €` et sa `Summe 3 · 19:00` ·
+`Lohn-Monat` legacy `88,00 €` · `Wochen-Übersicht` `Σ 52:30` ·
+et **le bulletin PDF** `EINSÄTZE 1 · 4,00 h · SATZ 22,00 € · Brutto gesamt 88,00 €`.
+
+**LA CINQUIÈME CÈDE**, et elle est sur **LA MÊME PAGE** que le bouton PDF :
+
+| | ÉTAT A | ÉTAT B (l'espace) |
+|---|---|---|
+| `WOCHEN-VERLAUF` | 3 semaines · `88,00 €` `330,00 €` `165,00 €` | **« Keine Einsätze. »** |
+| `AUGUST 2026 IM DETAIL` | `Do 20.08.26 · 88,00 €` | **« In diesem Monat keine Einsätze für T4-MA-STORNO . »** |
+
+**C'EST LA PREUVE D'ÉCRAN QUE LA FILE ATTENDAIT POUR `MONEY` — ET ELLE EST
+DOUBLE.** D'un côté l'argent ne bouge pas d'un centime sous un nom divergent :
+`22,00 €/h → 88,00 €`, `−6,98 €`, `81,02 €`, sur quatre surfaces. De l'autre,
+**l'écran que le salarié ouvre pour VÉRIFIER sa fiche lui dit qu'il n'a jamais
+travaillé** pendant que la fiche, deux centimètres plus haut, lui paie
+`88,00 €`. Un écran qui se contredit lui-même ne se corrige pas tout seul : on
+croit l'un des deux, et rien ne dit lequel.
+
+**CONTRÔLE INTERNE, DÉCISIF** : au même instant, sous le même nom divergent,
+`Lohn (automatisch)`, le `Lohn-Monat` « Alle Mitarbeiter » et la vue
+trimestrielle rendent l'argent juste. Ce n'est donc ni la paie ni le plan qui
+cède — **c'est une ligne de filtre, et une seule.**
+
+### ⑤ LA RACINE — `legacy/App.jsx` l.6977 (avant correctif)
+
+```js
+const maAll = all.filter(e => e.name === selMa);
+```
+
+**Famille (ii), une valeur que personne ne lit.** La règle d'identité EXISTE
+(`gleicherName`, n°319 / n°320 / n°321) ; elle est écrite **à cinq lignes de
+là** — `printLohnabrechnung` (l.6738) la demande, et c'est **exactement**
+pourquoi le PDF est resté vert. Cette ligne-ci ne la lisait pas. Or `maAll`
+nourrit `maWochen` (le `WOCHEN-VERLAUF`) **ET** `maMonat` (le détail du mois) :
+une seule comparaison brute vidait les deux tableaux.
+
+**ET LE MODULE, LUI, SAVAIT DÉJÀ** : `modules/lohn/logic.js` l.347 (`maVerlauf`)
+et l.439 (`maMonatDetail`) posent **la même question sur la même paire**, et la
+posent par `gleicherName` depuis le `n°321` — le commentaire y dit textuellement
+« `name` vient des Stammdaten, `e.name` de la cellule du plan ». L'écran legacy
+refaisait le filtre à la main, à côté du module qui le fait juste.
+
+### ⑥ LE BALAYAGE DE FAMILLE — DIX SITES CORRIGÉS, SEPT ÉCARTÉS AVEC LEUR MOTIF
+
+Motif cherché : un nom de Mitarbeiter comparé **à l'octet entre DEUX SOURCES
+DIFFÉRENTES** (cellule du plan ↔ Stammdaten ↔ session).
+
+**CORRIGÉS** — `l.469` l'accueil (prénom et id de celui qui se connecte) ·
+`l.988` **la langue** (il lisait l'app en allemand, dossier « ro ») ·
+`l.3682` **l'Unterkunft**, qui écrivait `maId: null` — logé, rattaché à
+personne · `l.4640` `startOf`, la tournée partait de nulle part (alors que
+`startVon` l.2535, **même concept**, passait déjà par `maByName`) ·
+`l.4896` `telOf`, **le lien WhatsApp partait vide** · `l.8512` la vue MA, son
+propre dossier introuvable · `l.9195`/`9219`/`9234` le **Sakra** : annoncé
+comme le Sakra d'un autre avec son propre téléphone, son panneau « ich bin vor
+Ort » fermé, et **son droit de déposer le LN PERDU** · `l.9754` le cumul
+d'heures du dossier.
+
+⚠ `l.9219` et `l.9220` sont **deux lignes consécutives sur la même paire** : la
+seconde demandait déjà `gleicherName`, la première comparait à l'octet. C'est
+la démonstration la plus courte que la famille est réelle.
+
+**ÉCARTÉS — un balayage qui corrige trop est un défaut, pas un correctif :**
+`l.1040` **la porte de connexion** (`onMA`). Élargir la reconnaissance d'un nom
+sur la porte d'identité est une décision de **RÈGLE**, pas d'implémentation :
+elle appartient à Wilfrid. Et il n'y a **rien à corriger** — la liste du
+formulaire (l.1099) est faite des noms des Stammdaten eux-mêmes, donc
+identiques à l'octet. **Le banc GÈLE cet écart** pour qu'un balayage futur ne
+le franchisse pas par distraction.
+`l.4930`/`4945`/`5703` : la liste des noms vient de **sa propre source**
+(`eins` l.4895, `team` l.5858). Élargir y **fusionnerait deux lignes distinctes
+et compterait deux fois les mêmes Einsätze**.
+`l.7130` et `lib/lohn.js` l.125 : noms de **règles de Zuschlag**, pas d'hommes.
+`l.3455`/`4065` : noms de **postes de coûts**.
+`UnbestaetigtBoard.jsx` l.203 : `erfassenFuer` est posé depuis la ligne cliquée.
+
+### ⑦ LA SONDE PERMANENTE — LA DETTE DU TICK PRÉCÉDENT, PAYÉE
+
+Le tick du `n°321` s'est terminé sur cette phrase : « chercher les
+`find(m => m.name === …)` locaux devient une **sonde permanente** ». Elle est
+écrite. Le banc balaie **toutes** les occurrences de `.name===` dans `App.jsx`
+et exige que chacune figure dans une liste **motivée**. Une nouvelle fait
+échouer le banc — c'est voulu : elle demande une décision, pas une distraction.
+Trois défauts de suite (`n°319`, `n°321`, `n°322`) sont nés d'un nom comparé à
+l'octet ; le quatrième ne naîtra pas en silence.
+
+### ⑧ LE BANC — DEUX ÉTAGES, 15 CAS, ET SON ROUGE-AVANT
+
+`src/lib/__tests__/n322-die-lohnabrechnung-und-ihr-eigener-verlauf.test.js`.
+
+**UNIT** : le rouge-avant reproduit (le filtre à l'octet rend **0 Einsatz** là
+où `gleicherName` en rend 1), le contrôle interne (`T14-MA-C` n'est pas ramassé
+au passage), les deux surfaces du module qui savaient déjà, les épingles de
+source, et la sonde permanente.
+
+**KETTE** : `lib/woche#weekEinsaetze → modules/lohn#maVerlauf` dans un sens ;
+`modules/lohn → lib/lohn#lohnVoll` dans l'autre ; et les **trois** surfaces
+(bulletin, tableau, Verlauf) assertées **égales au centime à 88,00 €** —
+`new Set([…]).size === 1`.
+
+**ROUGE-AVANT MESURÉ, ET SA LIMITE ASSUMÉE** : joué contre le code de `HEAD`
+(correctif remisé par `git stash`), le banc rend **2 échecs sur 15**, et ce
+sont exactement les deux épingles qui décrivent le correctif. Les 13 autres
+passent parce qu'elles mesurent la règle **du module**, qui était déjà juste.
+C'est la limite honnête d'un banc face à un écran `legacy` qui n'exporte rien :
+le comportement fautif ne peut être épinglé que par son texte source. C'est
+pourquoi la sonde permanente compte autant que le correctif.
+
+### ⑨ LE VERDICT, RE-MESURÉ À L'ÉCRAN APRÈS DÉPLOIEMENT
+
+`eslint` propre · `vitest` **8 912 / 8 912 sur 578 fichiers** (contre 8 897 /
+577 : +1 fichier, +15 cas, exactement le banc `n322`) · build `Lp_bWvLv` ·
+commit `e4e62414` **poussé** · déploiement Version ID
+`7e1c7d8e-34dd-4f3e-9a27-d1ecba4ba67a` · chunk `index-Lp_bWvLv.js` **relu au
+`script[src]`**.
+
+⚠ **UN PIÈGE MESURÉ, ET IL VAUT POUR TOUS LES TICKS À VENIR** : le premier
+rechargement après déploiement rendait **encore l'ancien chunk**
+(`index-BjHbKn0X.js`) — le Service Worker sert son shell en cache. Il a fallu
+une **seconde** navigation (ici avec une query) pour que le nouveau build soit
+celui qui s'exécute. Vérifier le `script[src]`, jamais la seule métadonnée du
+Service Worker : c'est déjà la loi du contrat, et voici sa mesure.
+
+**LE CAS TOMBÉ, REJOUÉ SOUS NOM DIVERGENT** (`select.value` relu à 13
+caractères, sur le build déployé) : `WOCHEN-VERLAUF` rend ses **trois**
+semaines — `17.08-23.08.26 · 1 · 4:00 · 88,00 €` ·
+`28.12-03.01.27 · 2 · 15:00 · 330,00 €` · `15.02-21.02.27 · 1 · 7:30 · 165,00 €` —
+et `AUGUST 2026 IM DETAIL` rend `Do 20.08.26 · SATZ 22,00 € · GESAMT 88,00 €`,
+`Summe August 2026 88,00 €`.
+
+**NON-RÉGRESSION, MÊME ÉTAT** : le bulletin PDF **inchangé** (`EINSÄTZE 1` ·
+`4,00 h` · `22,00 €` · `Brutto gesamt 88,00 €`) et `Lohn (automatisch)`
+**immobile au centime** (`88,00 € · −6,98 € · 81,02 €`, `Summe 3 · 19:00`,
+`PRÜFASSISTENT 3 SCHWERE PUNKTE OFFEN`).
+
+### ⑩ SANTÉ, MESURÉE APRÈS RESTAURATION
+
+Console `error` : **0**. Réseau : **98 appels, 98 × `[200]`, ZÉRO 4xx/5xx**,
+zéro `/storage/`. **ZÉRO écriture** après le rechargement — la restauration
+tient et plus rien ne bouge. Nom relu après rechargement complet :
+**12 caractères**, et le `WOCHEN-VERLAUF` rend ses trois semaines. Sur la page
+du différentiel, les **842** appels étaient également **tous `[200]`**, dont
+les deux seules écritures `277` / `278`.
+
+### ⑪ CE QUI N'A PAS ÉTÉ FAIT, ET LE MOTIF
+
+Le **deep-link cloche** de la file (`③`) n'a pas été joué : le tick est
+atomique et il a été rempli par la découverte, le correctif, le déploiement et
+la re-mesure du `n°322`. Il **rejoint la ligne `P1` l.192**, qui porte déjà les
+surfaces non rejouées du `n°321`. La vue trimestrielle, elle, **a été jouée**
+(`Σ 52:30`, identique des deux côtés).
+
+⚠ **DEUX PLANTAGES DE PAGE** pendant le tick : l'onglet partagé est retombé sur
+`about:blank` deux fois, **serveur MCP vivant** (`browser_tabs` répondait
+immédiatement). **Ce n'est pas le `BROWSER-WEDGED` du contrat** (qui exige ≥ 3
+délais sur ≥ 2 outils) et **aucun verdict métier n'en dépend** : chaque mesure
+a été reprise après rechargement, et **la production a été restaurée avant
+toute autre action** à chaque fois. Le fait est consigné parce qu'il se
+répétera — et parce qu'il impose une règle de conduite : ne jamais laisser un
+flip ouvert le temps d'une navigation longue.

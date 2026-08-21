@@ -1220,3 +1220,53 @@ portent sur des surfaces **rejouées ou bornées** ci-dessus ; ils restent
 existant ne s'appuyait sur cet appariement (aucune preuve d'écran ne le cite),
 mais il est consigné ici pour que la prochaine mesure du `Prüfassistent` le
 sache.
+
+---
+
+## RETEST `P1` l.191 — empreinte de preuve (21.08, défaut `n°322`)
+
+| champ | valeur |
+|---|---|
+| unité | `RETEST P1 l.191` — bulletin de paie PDF + argent au centime sous nom divergent |
+| type | revalidation d'impact (`RETEST`), conséquence des `n°319` / `n°320` / `n°321` |
+| verdict | **PASS-JOUÉ** — et il a fait naître le défaut `n°322`, corrigé, déployé, re-mesuré |
+| fraîcheur | **FRESH** |
+| commit de preuve | `e4e62414` (code + banc) puis le commit de registres du tick |
+| build chargé | `index-Lp_bWvLv.js`, relu au `script[src]` · Version ID `7e1c7d8e-34dd-4f3e-9a27-d1ecba4ba67a` |
+| build de la mesure AVANT correctif | `index-BjHbKn0X.js` |
+| profil | `Administrator` (sélecteur de profils) — **aucun compte Mitarbeiter réactivé** |
+| sujet | `T4-MA-STORNO`, le seul sujet de campagne portant un taux (`SATZ 22,00 €`) |
+| écrans pivots | `Lohn (automatisch)` (module) · `Lohn-Monat` legacy `Alle Mitarbeiter` · `Lohn-Monat` legacy `Mitarbeiter-Verlauf` · **bulletin PDF** (`printLohnabrechnung`) · `Wochen-Übersicht` |
+| nœuds traversés | `legacy/App.jsx#LohnMonatView` (`maAll`, `maWochen`, `maMonat`) · `legacy/App.jsx#printLohnabrechnung` · `lib/lohn.js#lohnVoll`, `#rateFor`, `#maByName`, `#geldLinie` · `lib/format.js#gleicherName`, `#namensSchluessel` · `modules/lohn/logic.js#maVerlauf`, `#maMonatDetail`, `#berechneLohnMonat` · `modules/lohn/pruefassistent.js` |
+| faits d'autorité utilisés | `SATZ 22,00 €/h` (Stundenlöhne) · `4:00 h` nettes du 20.08 (plan, `09:00-13:00`) · `88,00 €` Grundlohn · `−6,98 €` Abzüge · `81,02 €` Auszahlung · `330,00 €` KW 53 · `165,00 €` KW 07 · `Σ 52:30` sur 11 semaines |
+| empreinte source | `src/legacy/App.jsx` (10 sites modifiés) · `src/lib/__tests__/n322-…test.js` (neuf) — les deux dans `e4e62414` |
+| banc | `n322-die-lohnabrechnung-und-ihr-eigener-verlauf.test.js`, **15 cas**, deux étages · rouge-avant **2 échecs / 15** contre le code de `HEAD` |
+| suite complète | `vitest` **8 912 / 8 912 sur 578 fichiers** · `eslint` propre |
+| santé | console `error` **0** · réseau **98 × `[200]`, ZÉRO 4xx/5xx**, zéro `/storage/` · **zéro écriture** après restauration |
+| écritures de production | six, toutes `[200]`, **appariées** : `app:stammdaten` `273`/`274`, `275`/`276`, `277`/`278` |
+| référence de preuve | `SZENARIEN` § RETEST `P1` l.191, ①→⑪ (21.08.2026) |
+
+### Portée de ce `PASS`, bornée explicitement
+
+Ce `PASS` couvre **les cinq surfaces nommées ci-dessus**, mesurées à l'écran
+sous nom canonique **et** sous nom divergent, puis re-mesurées après
+déploiement. Il **ne couvre pas** les dix sites du balayage de famille
+(`l.469`, `l.988`, `l.3682`, `l.4640`, `l.4896`, `l.8512`, `l.9195`, `l.9219`,
+`l.9234`, `l.9754`) : ils sont **verts au banc et à la suite**, **aucun n'a été
+vu à l'écran**. Ils sont inscrits à la ligne `P1` l.192 avec leur motif, dont
+**deux `P1` de droit** (`darfLn`, le check-in du Sakra). Ne pas les compter
+comme prouvés.
+
+### Passes rendus `STALE` par ce commit
+
+**Aucun.** Le correctif est un **élargissement pur** (`gleicherName` est
+`clean` des deux côtés) : aucun cas auparavant reconnu ne cesse de l'être, et
+aucun `PASS` existant ne s'appuyait sur le fait qu'un nom divergent NE soit PAS
+reconnu. Les `PASS` du `n°320` (l.188, l.189) et du `n°321` (l.190) restent
+`VALID`. La seule surface dont le comportement change était **fautive**, et sa
+preuve d'écran est prise ci-dessus.
+
+⚠ **Un `PASS` antérieur est CONFIRMÉ, pas invalidé** : la preuve du bulletin
+PDF n'existait pas — la l.191 la réclamait. Elle existe désormais, **des deux
+côtés du flip**, et le bulletin n'a jamais été fautif : c'est l'écran d'à côté
+qui l'était.

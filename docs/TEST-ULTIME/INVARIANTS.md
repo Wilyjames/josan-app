@@ -2861,3 +2861,64 @@ espace finale au nom canonique, restaurée dans le même tick.
   l'autorité y est sensible. Condition de levée inchangée : **`Q15`**, chez
   Wilfrid.
 * `MATERIAL`, `STATUS` : hors champ de ce défaut.
+
+---
+
+## 21.08 · RETEST `P1` l.191 / défaut `n°322` — ce que les invariants gagnent
+
+* **`MONEY` — ✅ LEVÉ À L'ÉCRAN. La preuve due depuis le `n°321` est prise.**
+  Le `n°321` avait écrit : « mécanisme prouvé, montant prouvé AU BANC, la
+  preuve d'écran reste due et appartient au flip `T4-MA-STORNO` ». Elle est
+  prise, et **au centime, sur quatre surfaces à la fois**, sous un nom
+  divergent (espace finale, `input.value` relu à 13 caractères après un
+  rechargement complet) :
+  `Lohn (automatisch)` `88,00 € · −6,98 € · 81,02 €` (`Summe 3 · 19:00`) ·
+  `Lohn-Monat` legacy `88,00 €` · `Wochen-Übersicht` `Σ 52:30` ·
+  **bulletin PDF** `SATZ 22,00 € · Grundlohn 88,00 € · Brutto gesamt 88,00 €`.
+  Aucun centime n'a bougé, ni dans un sens ni dans l'autre : **l'euro ne dépend
+  pas d'une espace.** Chemin prouvé de bout en bout :
+  `rateFor ∘ maByName` (`lib/lohn.js` l.246-247) → `lohnVoll` → les quatre
+  écrans. **Ce n'est plus une mesure de banc.**
+
+* **`TIME` — ✅ TENU, et étendu.** `4:00 h` nettes du 20.08, `15:00 h` de la
+  KW 53, `7:30 h` de la KW 07, `Σ 52:30` sur onze semaines : identiques des
+  deux côtés du flip. **MAIS** — et c'est le défaut `n°322` — ces mêmes heures
+  **disparaissaient de l'écran qui les récapitule** (`WOCHEN-VERLAUF` :
+  « Keine Einsätze. ») pendant qu'elles restaient payées ailleurs. L'heure
+  n'était pas perdue **au calcul** ; elle était perdue **à la lecture**, sur le
+  seul écran fait pour la vérifier. Corrigé, re-mesuré, `TIME` **tenu**.
+
+* **`IDENTITY` — ⚠ LEVÉ SUR LES CINQ SURFACES MESURÉES, LEVÉE PARTIELLE.**
+  Dix sites de la famille ont été corrigés, **cinq écrans rejoués**. Les dix
+  autres surfaces (accueil, langue, Unterkunft, `startOf`, `telOf`, vue MA,
+  Sakra ×3, cumul d'heures) sont **vertes au banc et jamais vues à l'écran** :
+  elles restent à la ligne `P1` l.192. **Ne pas compter `IDENTITY` comme levé
+  globalement.**
+  ⚠ Ce défaut apprend quelque chose de neuf sur cet invariant : **l'identité
+  peut être juste d'un côté d'une page et fausse de l'autre**. Le bouton PDF et
+  le tableau sous lui, nourris par le MÊME `selMa`, ont donné deux réponses
+  opposées sur le MÊME homme. Un invariant d'identité ne se mesure donc pas par
+  écran : il se mesure **par surface**.
+
+* **`SINGLE_SOURCE` — RENFORCÉ, TOUJOURS OUVERT.** Renforcé : dix surfaces de
+  plus posent désormais la question d'identité par l'autorité unique
+  (`gleicherName` / `maByName`) au lieu de la refaire à la main — et le
+  `n°322` montre que **le module `modules/lohn` avait déjà la bonne règle**
+  (`maVerlauf` l.347, `maMonatDetail` l.439) pendant que l'écran `legacy`
+  refaisait le filtre à côté. C'est **la forme la plus dangereuse** d'une
+  autorité dédoublée : non pas deux règles différentes, mais **une règle juste
+  qu'un consommateur n'appelle pas**.
+  La **sonde permanente** du banc `n322` (toute occurrence de `.name===` dans
+  `App.jsx` doit figurer dans une liste motivée) est le premier garde-fou
+  automatique de cet invariant.
+  Toujours ouvert : `kraftstoff/hooks.js` l.195 et `einsatzsteuerung/logic.js`
+  l.46 restent **insensibles à la casse** quand l'autorité y est sensible.
+  Condition de levée inchangée : **`Q15`**, chez Wilfrid.
+
+* **`STATUS` — touché, et tenu.** Le `PRÜFASSISTENT · 2026-08` rend
+  `⚠ 3 SCHWERE PUNKTE OFFEN`, `T14-MA-B 2 PUNKT(E)`, `T4-MA-STORNO 1 PUNKT(E)`
+  — **identiques des deux côtés du flip** et après déploiement. Le statut
+  « Schicht mit Stunden, aber ohne Durchführungs-Nachweis » suit bien l'homme
+  sous son nom divergent.
+
+* `MATERIAL` : hors champ de ce défaut.

@@ -5166,3 +5166,70 @@ A′, caractère pour caractère**. Console `error` **0** ; **225 `/rest/v1/` to
 
 ⚠ **LES DEUX SEULES ÉCRITURES DU TICK** : `version=eq.271` (le flip) et
 `version=eq.272` (la restauration). Rien d'autre n'a été écrit en production.
+
+---
+
+## 21.08 · `T4-MA-STORNO` — `A → B → A″`, trois cycles, six écritures appariées
+
+**CORRÉLATION** : sujet `T4-MA-STORNO`, journée `P-TEST17-STORNO` du
+`Do 20.08.26`, `09:00-13:00`, `100 SI`, `SATZ 22,00 €`.
+
+### BEFORE (état A, nom canonique, 12 caractères)
+
+| surface | valeur |
+|---|---|
+| `Lohn (automatisch)` | `1 · 4:00 · 88,00 € · – · 88,00 € · −6,98 € · 81,02 €` — `Summe 3 · 19:00 · 88,00 € · −6,98 € · 81,02 €` |
+| `PRÜFASSISTENT 2026-08` | `⚠ 3 SCHWERE PUNKTE OFFEN` · `Brutto gesamt 88,00 €` · `19 h` |
+| `Lohn-Monat` legacy | `1 · 4:00 · 88,00 € · – · 88,00 €` — `Summe 3 · 19:00 · 88,00 €` |
+| `WOCHEN-VERLAUF` | `17.08-23.08.26 1·4:00·88,00 €` · `28.12-03.01.27 2·15:00·330,00 €` · `15.02-21.02.27 1·7:30·165,00 €` |
+| `AUGUST … IM DETAIL` | `Do 20.08.26 · SATZ 22,00 € · GRUND 88,00 € · GESAMT 88,00 €` |
+| bulletin PDF | `EINSÄTZE 1` · `4,00 h` · `22,00 €` · `88,00 €` · `Brutto gesamt 88,00 €` |
+| `Wochen-Übersicht` | `5 MA · 11 Wochen` ; `KW32 2·15:00` `KW34 1·7:30` `KW53 2·15:00` `KW7 2·15:00` · `Σ 52:30` |
+
+### ACTION
+
+`Stammdaten` → champ nom de `T4-MA-STORNO` → clic, `End`, `Space`, `Tab`.
+`input.value` relu : `"T4-MA-STORNO "`, **13 caractères**, dernier code `32`.
+Écriture : `PATCH app:stammdaten version=eq.273 → [200]`.
+**Contrôle de réalité** : après un **rechargement complet du navigateur**, le
+champ relit **13 caractères**, et l'option du sélecteur `Mitarbeiter` du
+`Lohn-Monat` en mesure **13** elle aussi.
+
+### AFTER (état B)
+
+**EXPECTED_CHANGES** — aucun. Le correctif `n°321` promettait que rien ne
+bouge : c'est ce qui est vérifié.
+
+**MESURÉ IMMOBILE, AU CENTIME** : `Lohn (automatisch)` `88,00 € · −6,98 € ·
+81,02 €` et `Summe 3 · 19:00` · `PRÜFASSISTENT` `3 SCHWERE PUNKTE OFFEN` ·
+`Lohn-Monat` legacy `88,00 €` · bulletin PDF `EINSÄTZE 1 · 4,00 h · 22,00 € ·
+Brutto gesamt 88,00 €` · `Wochen-Übersicht` `Σ 52:30` et `5 MA · 11 Wochen`.
+
+**UNEXPECTED_CHANGES — DEUX, ET ELLES FONT LE DÉFAUT `n°322` :**
+
+| surface | A | B |
+|---|---|---|
+| `WOCHEN-VERLAUF` | 3 semaines, `88,00 €` `330,00 €` `165,00 €` | **« Keine Einsätze. »** |
+| `AUGUST 2026 IM DETAIL` | `Do 20.08.26 · 88,00 €` | **« In diesem Monat keine Einsätze für T4-MA-STORNO . »** |
+
+Un changement d'état inattendu **est** un défaut même quand l'écran principal
+est juste : ici l'écran principal (la fiche de paie) était juste, et c'est
+précisément ce qui rendait la contradiction dangereuse.
+
+### RESTORE (état A″) — trois fois, dans le tick
+
+`End`, `Backspace`, `Tab` ; `input.value` relu à **12 caractères**.
+Écritures : `version=eq.274 → [200]`, puis `276`, puis `278` — **six écritures
+au total, appariées deux à deux avec leurs trois flips (`273`, `275`, `277`),
+et aucune autre écriture du tick.**
+
+**RE-MESURE A″** : toutes les valeurs de l'état A reviennent **identiques**,
+`WOCHEN-VERLAUF` compris (3 semaines, `88,00 €` / `330,00 €` / `165,00 €`).
+
+### APRÈS DÉPLOIEMENT DU CORRECTIF — le quatrième relevé
+
+Build `index-Lp_bWvLv.js`, flip n° 3 (`version=eq.277`), `select.value` relu à
+**13 caractères** : `WOCHEN-VERLAUF` rend ses **trois semaines** et
+`AUGUST … IM DETAIL` sa ligne `SATZ 22,00 € · GESAMT 88,00 €`. Le bulletin PDF
+et `Lohn (automatisch)` **inchangés au centime**. Restauration (`278`), console
+`error` **0**, réseau **98 × `[200]`**, **zéro écriture** ensuite.
