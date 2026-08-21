@@ -91,6 +91,46 @@ export function meldungenGruppieren(meldungen = [], { t = (s) => s } = {}) {
 export const PRIO_STUFEN = ["niedrig", "normal", "hoch", "kritisch"];
 export const PRIO_WORT = { niedrig: "kann warten", normal: "normal",
   hoch: "wichtig", kritisch: "kritisch" };
+
+// ============================================================
+//  n°313 — L'HABIT D'UNE PRIORITÉ. La feuille de style ne connaît que
+//  TROIS mots (`.nc-item.p-kritisch/.p-wichtig/.p-info`) ; l'application
+//  en écrit SEPT dans le champ `prioritaet` d'une notification. Mesuré à
+//  l'écran le 21.08 sur `index-DXwvFUKv.js` : un `Dokument ABGELAUFEN`
+//  (écrit `hoch`) rendait un bord `rgba(0,0,0,0)` — ENTIÈREMENT
+//  TRANSPARENT — pendant que son cadet « Dokument läuft ab », écrit
+//  `wichtig` par LA MÊME LIGNE DE CODE, recevait son ambre
+//  `rgb(176,106,34)`. Le plus grave était le moins visible.
+//
+//  LA TABLE N'EST PAS INVENTÉE ICI — l'application se l'est déjà donnée
+//  trois fois : `PRIO_WORT` dit `hoch → "wichtig"` ; l'en-tête de groupe
+//  (`NotificationCenter` l.87-88) traduit DÉJÀ `stufe "hoch" → p-wichtig`
+//  et tout le reste en `p-info` ; et `TODO_PRIO` (koordination) nomme
+//  `info · wichtig · kritisch` comme le vocabulaire d'affichage, au point
+//  de refuser tout autre mot (« Unbekannte Priorität »). On applique donc
+//  à l'ITEM la table que le GROUPE applique déjà.
+//
+//  CE QUI N'EST PAS DÉCIDÉ ICI, ET QUI EST DIT : le rang d'un mot
+//  qu'aucune des deux tables ne connaît (`warnung`, 4 sites d'écriture).
+//  Il retombe sur `info` — exactement le défaut que la ligne 47 se donnait
+//  DÉJÀ pour une priorité ABSENTE (`n.prioritaet || "info"`). Un habit par
+//  défaut n'est pas un rang : c'est l'aveu qu'on ne sait pas classer le
+//  mot, et il reste plus visible que le néant d'aujourd'hui.
+//
+//  NORMALISER À L'AFFICHAGE, PAS À LA SOURCE — et le motif est mesurable :
+//  `notifications/logic.js#istOffen` lit le champ STOCKÉ et traite
+//  `kritisch` (exige un accusé) autrement que `wichtig` (exige une
+//  lecture). Réécrire les sites d'écriture `hoch → wichtig` changerait
+//  donc EN SILENCE quelles notifications comptent comme ouvertes : ce
+//  serait un changement de comportement, pas une correction d'habit.
+export const PRIO_KLASSEN = ["kritisch", "wichtig", "info"];
+/** Le mot écrit par un module → la classe que la feuille de style habille. */
+export function prioKlasse(wort) {
+  const w = norm(wort);
+  if (w === "kritisch") return "kritisch";
+  if (w === "wichtig" || w === "hoch") return "wichtig";
+  return "info";
+}
 export const PRIO_REGELN_STANDARD = {
   proHundertEuro: 2, betragMax: 30,   // le montant pèse, mais ne domine pas
   schichtNahStunden: 24, schichtNahPunkte: 30,

@@ -12,7 +12,7 @@ import { tt } from "../../../i18n.js";
 import { gruppiere, filterePeriode, relZeit, relFrist, istOffen, aktionenFuer,
   schichtVergangen } from "../logic.js";
 // Konzept Optimierung 08.08 §11.1 : regrouper, prioriser, dire quoi faire.
-import { meldungenGruppieren, naechsteAktion } from "../../../lib/aktionen.js";
+import { meldungenGruppieren, naechsteAktion, prioKlasse } from "../../../lib/aktionen.js";
 // §11.1 — le balayage groupé : ce qui est RÉGLÉ s'en va, ce qu'on ne sait
 // pas juger reste (et le nombre de cloches laissées est dit).
 import { aufraeumenAusfuehren, PRUEFBARE } from "../aufraeumen.js";
@@ -42,9 +42,16 @@ function Eintrag({ n, now, onOeffnen, onAktion }) {
   // inventée ici — c'est mot pour mot celle que `relanceStufe` donne au
   // planificateur dès que `stundenBisStart < 0`, donc déjà traduite.
   const vergangen = schichtVergangen(n, now);
+  // n°313 : la classe passe par `prioKlasse` — la feuille de style ne connaît
+  // que trois mots (`p-kritisch`/`p-wichtig`/`p-info`) et l'application en
+  // écrit sept dans `prioritaet`. Sans elle, `p-hoch` et `p-normal` rendaient
+  // un bord ENTIÈREMENT TRANSPARENT (`rgba(0,0,0,0)`, mesuré le 21.08) : un
+  // `Dokument ABGELAUFEN` était moins visible qu'une info de confort. La
+  // table n'est pas neuve — c'est celle que l'en-tête de groupe applique
+  // déjà (l.87-88) et celle que `PRIO_WORT` déclare (`hoch → wichtig`).
   return (
     <div
-      className={"nc-item p-" + (n.prioritaet || "info") + (offen ? "" : " erledigt")}
+      className={"nc-item p-" + prioKlasse(n.prioritaet) + (offen ? "" : " erledigt")}
       role="button" tabIndex={0}
       onClick={() => onOeffnen(n)}
       onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onOeffnen(n); } }}>
