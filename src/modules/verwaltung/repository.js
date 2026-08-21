@@ -33,9 +33,17 @@ async function spure(e) {
   catch (err) { console.warn("[verwaltung] Verlauf", err); }
 }
 import {
+  DOKUMENT_KATEGORIEN,
   dokumentFehler, dokumentTypFehler, schulungFehler, urlaubFehler, kostenFehler,
   psaArtikelFehler, psaBestellungFehler, urlaubstage,
   neueUrlaubstage, wirksameUrlaubstage, urlaubStornoPlan } from "./logic.js";
+
+/** Une catégorie que le catalogue ne connaît pas ne condamne pas sa fiche :
+ *  elle vaut « sonstiges ». Le catalogue est le miroir exact de l'enum
+ *  `public.dokument_kategorie` — inventer une valeur ici ferait échouer
+ *  l'écriture jumelle en base, pas seulement l'affichage. */
+const kategorieOderSonstiges = (k) =>
+  (DOKUMENT_KATEGORIEN.includes(k) ? k : "sonstiges");
 
 export const VERWALTUNG_KEY = "state:verwaltung";
 
@@ -74,11 +82,19 @@ const kv = {
   // ---------- Dokumenttypen (catalogue) ----------
   async dokumentTypSpeichern(typ) {
     const S = norm(await sGet(VERWALTUNG_KEY, null));
-    const fehler = dokumentTypFehler(typ, S.dokumentTypen);
+    // DÉFAUT 21.08, deuxième moitié. Une catégorie déjà ENREGISTRÉE et
+    // inconnue du catalogue condamnait sa fiche : toute réécriture repassait
+    // par la validation, qui la refusait, et l'écran n'offre aucun moyen de
+    // corriger un champ qu'il n'affiche même pas. On ramène donc une valeur
+    // illisible sur « sonstiges » AVANT de valider — la saisie de l'écran,
+    // elle, reste contrôlée, puisqu'un formulaire ne propose que des
+    // catégories valables. On répare au passage, on ne bloque plus.
+    const gereinigt = { ...typ, kategorie: kategorieOderSonstiges(typ && typ.kategorie) };
+    const fehler = dokumentTypFehler(gereinigt, S.dokumentTypen);
     if (fehler) throw new Error(fehler);
     const felder = {
-      name: clean(typ.name),
-      kategorie: typ.kategorie || "sonstiges",
+      name: clean(gereinigt.name),
+      kategorie: gereinigt.kategorie,
       voraussetzungFuerFunktionen: Array.isArray(typ.voraussetzungFuerFunktionen) ? typ.voraussetzungFuerFunktionen : [],
       // n°75 : PFLICHT ou pas — un Pflicht-Dokument manquant/abgelaufen
       // bloque le Mitarbeiter pour TOUTES les fonctions. Rétrocompatible :
@@ -214,8 +230,17 @@ const kv = {
     const STANDARD = [
       { name: "Psychologische Untersuchung", kategorie: "medizinisch" },
       { name: "Bahnarzt-Untersuchung", kategorie: "medizinisch" },
-      { name: "Aufenthaltstitel", kategorie: "aufenthalt" },
-      { name: "Arbeitserlaubnis", kategorie: "aufenthalt" },
+      // DÉFAUT 21.08 : ces deux-là naissaient `kategorie: "aufenthalt"`, une
+      // valeur qui n'existe NI dans DOKUMENT_KATEGORIEN, NI dans l'enum
+      // `public.dokument_kategorie`. Conséquence invisible puis bloquante :
+      // l'écran repliait l'affichage sur « Sonstiges », mais surtout
+      // `dokumentTypSpeichern` valide AVANT d'écrire et rendait « Unbekannte
+      // Kategorie » — donc le bouton « Pflicht », qui réenregistre le type
+      // tel quel, échouait en silence. Ces deux types ne pouvaient plus
+      // JAMAIS être modifiés. `schein` est la catégorie juste : un titre de
+      // séjour et une autorisation de travail sont des pièces officielles.
+      { name: "Aufenthaltstitel", kategorie: "schein" },
+      { name: "Arbeitserlaubnis", kategorie: "schein" },
       // n°75 : « le document typ c est prüfungsschein » — le certificat
       // d'examen porte SON nom au catalogue.
       { name: "Prüfungsschein", kategorie: "schein" },

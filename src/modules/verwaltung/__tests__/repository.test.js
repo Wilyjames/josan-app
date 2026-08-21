@@ -3,9 +3,9 @@
 // blocage planbar via la logic, ouverture médicale LOGGÉE (DSGVO), et le seed
 // démo (Bertan non planbar par BÜP expiré, Daniel SiPO à J-15, coûts & Urlaub).
 import { describe, it, expect, beforeEach } from "vitest";
-import { MEM, setDemo } from "../../../lib/storage.js";
+import { MEM, setDemo, sSet } from "../../../lib/storage.js";
 import { verwaltungRepository, verwaltungBackend, seedeDemoVerwaltung, VERWALTUNG_KEY } from "../repository.js";
-import { nichtPlanbar, maPlanbar, dokumentStatus, kostenSumme, kostenNachKategorie, psaUnterMindest } from "../logic.js";
+import { nichtPlanbar, maPlanbar, dokumentStatus, kostenSumme, kostenNachKategorie, psaUnterMindest, DOKUMENT_KATEGORIEN } from "../logic.js";
 
 const iso = (t) => {
   const d = new Date(Date.now() + t * 86400000);
@@ -332,6 +332,44 @@ describe("Bloc 9 — Prüfung des documents", () => {
       expect(namen).toContain(n);
     expect(u.dokumentTypen.find((t) => t.name === "Aufenthaltstitel").pflicht,
       "rien n'est bloqué d'office — la Verwaltung décide (Pflicht à la main)").toBe(false);
+  });
+
+  // ============================================================
+  //  DÉFAUT 21.08 — la catégorie que le catalogue ne connaît pas.
+  //
+  //  Aufenthaltstitel et Arbeitserlaubnis naissaient `kategorie:"aufenthalt"`,
+  //  absente de DOKUMENT_KATEGORIEN comme de l'enum SQL. L'écran repliait
+  //  l'affichage sur « Sonstiges » — donc personne ne voyait rien — mais
+  //  `dokumentTypSpeichern` VALIDE avant d'écrire : toute réécriture rendait
+  //  « Unbekannte Kategorie ». Le bouton « Pflicht » réenregistre le type tel
+  //  quel : ces deux fiches étaient définitivement figées, sans message
+  //  compréhensible et sans champ pour se corriger.
+  //
+  //  Deux verrous, parce que le défaut a deux moitiés : ne plus EN CRÉER,
+  //  et savoir RÉPARER celles qui existent déjà en base.
+  // ============================================================
+  it("défaut 21.08 · le seed ne crée que des catégories du catalogue", async () => {
+    await verwaltungRepository.standardTypenSicherstellen();
+    const u = await verwaltungRepository.uebersicht();
+    for (const t of u.dokumentTypen)
+      expect(DOKUMENT_KATEGORIEN, `catégorie de « ${t.name} »`).toContain(t.kategorie);
+  });
+
+  it("défaut 21.08 · un type déjà enregistré avec une catégorie inconnue reste modifiable", async () => {
+    // On plante l'état d'AVANT le correctif, tel qu'il dort encore en production.
+    await sSet(VERWALTUNG_KEY, {
+      dokumentTypen: [{ id: "t-alt", name: "Aufenthaltstitel", kategorie: "aufenthalt",
+        voraussetzungFuerFunktionen: [], pflicht: false, warnungTage: [30, 7] }],
+      maDokumente: [], schulungen: [], kostenPositionen: [],
+      urlaubKonto: {}, urlaubFreigaben: {}, maFunktionen: {}, medizinischZugriffe: [],
+      psaArtikel: [], psaBestellungen: [],
+    });
+    const vorher = (await verwaltungRepository.uebersicht()).dokumentTypen[0];
+    // Le geste exact du bouton « Pflicht » : on réenregistre la fiche telle quelle.
+    const neu = await verwaltungRepository.dokumentTypSpeichern({ ...vorher, pflicht: true });
+    expect(neu.pflicht, "la bascule Pflicht aboutit").toBe(true);
+    expect(neu.kategorie, "la catégorie illisible est ramenée au catalogue").toBe("sonstiges");
+    expect(neu.name, "le reste de la fiche est intact").toBe("Aufenthaltstitel");
   });
 });
 
