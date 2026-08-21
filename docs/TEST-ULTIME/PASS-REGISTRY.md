@@ -943,3 +943,48 @@ le prouver.
 | **Wortlaut** | **AUCUNE clause lue ce tick, et c'est volontaire** : la règle appliquée est celle que le module s'était donnée au `n°261` (« la portée se dit AVANT le geste ») et la doctrine du `n°312` (« l'écart est nommé, jamais plafonné en silence »). `WORTLAUT-COVERAGE` **inchangé** — rien n'a été prouvé d'une clause, donc rien n'y est écrit |
 | **PASS invalidés** | **aucun.** `logic.js` et `repository.js` intacts ; les preuves de gating (`n°311`) et de plafond (`n°312`) portent sur du code non touché et leurs bancs sont verts. La seule preuve voisine **exposée** — `n°148` ⑤bis, « la boîte NOMME l'objet » — a **échoué une fois** sur la première écriture du correctif : **c'est le correctif qui a été réécrit**, pas la preuve assouplie |
 | **réserve ouverte par cette preuve** | file `l.178` (`P3`) — à plafond zéro le Storno de ligne fait encore taper un motif pour un geste que la porte refusera ; la convention contraire existe au même fichier (`n°261`, l.303-306) |
+
+---
+
+## RETEST `P3` l.176 — LE MOT `warnung` À L'ÉCRAN · **`n°315`** · 21.08.2026
+
+| champ | valeur |
+|---|---|
+| **unité** | RETEST `P3` l.176 (mot `warnung`, quatre sites d'écriture) + **DÉFAUT `n°315`** (l'avis de capacité survivait au problème) |
+| **type** | RETEST / DÉFAUT |
+| **verdict** | **PASS-JOUE** |
+| **fraîcheur** | `FRESH` |
+| **commit** | `c7df654e` (code + banc) |
+| **build chargé** | mesure : **`index-CNyIFIOG.js`** · re-mesure : **`index-BDiVxN6t.js`**, Version Cloudflare `ae694486-a821-482c-8ee9-da832de59225` ; chunk prouvé au `script[src]` après rechargement, `deploy EXIT=0` |
+| **profils / écrans pivots** | **ADMINISTRATOR** — `Unterkunft ▸ 📊 Übersicht / 🏠 Unterkünfte / 🏗 Baustellen` (Anlegen, ✏️ Ändern, ⏹ beenden, 🗑 Löschen) · cloche `button.nbell` + `NotificationCenter`, périodes `Woche` et `Alle` |
+| **modules / fonctions traversés** | **corrigés** : `unterkunft/repository.js#pruefeKapazitaet` (branche de retrait + cas `!u`), `#zieheKapazitaetZurueck` (**neuve**), `_zuordnungen.beenden`, `_roh.loeschen`, `_roh.aendern` · **lus, non touchés** : `unterkunft/logic.js#kapazitaetsBilanz`, `#zuordnungFehler`, `#unterkunftFehler`, `notifications/repository.js#zurueckziehen` / `#sende`, `notifications/logic.js#istOffen` / `#gruppiere` / `#zaehleUngelesen` / `#wirdGeliefert`, `lib/aktionen.js#prioKlasse` · **délibérément NON touchés** : les 4 sites d'écriture de `warnung`, `istOffen` (le **devoir** → `Q13` gelée), `UnterkunftUebersicht.jsx` (autre mécanisme → file `P2`) |
+| **faits d'autorité utilisés** | `kapazitaetsBilanz.ueberplant` / `.ueberbelegt` = **le fait de clôture**, calculé sur la ligne même de l'émission · `UNTERKUNFT_KAPAZITAET_EMPFAENGER = ["unterkunft","einsatzleiter"]` (l'id porte le destinataire) · la règle §11.1 citée verbatim par `notifications/repository.js` l.400-404 |
+| **empreinte source** | 2 fichiers : `src/modules/unterkunft/repository.js`, `src/modules/unterkunft/__tests__/n315-die-warnung-blieb-nach-dem-problem.test.js` (**neuf**) |
+| **bancs** | `n315` **15/15**, deux étages : **UNIT ①-⑧** (l'annonce ne régresse pas · les 4 chemins de retrait · l'asymétrie voulue · le retrait **conditionnel** · le retrait qui ne vise que sa cloche) · **KETTE ⑨-⑮** (le **vrai** module `notifications` tourne, seul le magasin est en mémoire : entrée et sortie de la liste réelle, les 2 destinataires, `gruppiere`/`prioKlasse`/`istOffen` en aval, le compteur, les voisines intactes, `NO-REENTRY`, l'orphelin). Frontières croisées **dans les deux sens**. `eslint` sortie **vide** · suite **8 777 / 8 777** (**571** fichiers), `EXIT 0` lu dans un fichier |
+| **preuve écran** | **SEPT ÉTATS, badge cité à chaque pas** : `88` (rechargement, rien ne bouge tout seul) → `aendern` sans débordement **`86`** → Zuordnung 3 geplant / 1 Platz **`90`** → `plaetze 1→2`, **3>2 déborde encore**, **`90` — CONTRE-ÉPREUVE** → `⏹ beenden` **`88` — LE CAS DU DÉFAUT** → Zuordnung 5 geplant / 2 Plätze **`92`** → `🗑 Löschen` **`90` — LE CAS DE L'ORPHELIN**. Panneau rouvert et relu à trois de ces pas : plus **aucun** `Kapazität überschritten: P-L176-…`. **Habit du `warnung` non lu** : `nc-item p-info erledigt`, bord **`rgb(234, 229, 219)` `2.4px` `solid`**, opacité `0.6`, pastille `rgb(154,160,168)`, section INFOS. Captures `docs/AUTOPILOT/local/l176-a-warnung-non-lue-bord-beige.png` et `l176-b-n315-apres-correctif-badge-90.png` |
+| **corrélation** | `P-L176-20260821-001` (Unterkunft, **supprimée**) · Zuordnungen `P-L176-BAU`, `-BAU-2`, `-BAU-3` (**emportées par la cascade**) |
+| **invariants touchés** | **aucun des six** — ni euro (la maison est à `0 €`/mois : `MIETE GESAMT 2300,00 €` **inchangé**), ni stock, ni heure, ni identité, ni statut, ni autorité de calcul. Ce qui est prouvé est un **devoir de retrait**, pas une valeur |
+| **santé** | console `error` (session entière) : **0 erreur / 0 avertissement** · réseau depuis le rechargement (`PerformanceResourceTiming` de la page) : **186 appels `/rest/v1/`, 186 × `[200]`, ZÉRO 4xx/5xx** — `app_state` 182, `profiles` 2, `app_config` 2, aucun `/storage/` · écritures de toute la session : **33 `PATCH`, toutes `[200]`**, uniquement `state:unterkunft` ×3, `state:unterkunft_zuordnungen` ×4, `state:notifv2` ×14, `state:eventlog` ×6, `state:eventlog_archiv` ×6 — **zéro `POST`/`PUT`/`DELETE`** |
+| **Wortlaut** | **§11.1 du Konzept Optimierung 08.08** — « la notification disparaît quand le problème est RÉSOLU, pas quand elle a été lue » : **quatrième famille couverte** (`unterkunft` / capacité), ligne ajoutée à `WORTLAUT-COVERAGE`. Aucune autre clause lue. `ANFORDERUNGEN-WORTLAUT.md` **ni lu ni écrit ni commité** |
+| **PASS invalidés** | **aucun.** `notifications/**` et `lib/aktionen.js` **non touchés** — les preuves du `n°313` (habit) et du `n°266` (sortie des sentinelles) portent sur du code intact, suite verte. Le seul module modifié est `unterkunft`, dont les bancs (`n97`, `n99`, `n100`-`n106`, `n125`, `n149`, `n150`, `n253`-`n256`, `konzept-repository`) sont **tous verts** dans la suite complète |
+| **réserves ouvertes par cette preuve** | file `P2` — `uk-zahlung`/`uk-vertrag` posés par un rendu, jamais retirés (même maladie, autre mécanisme) · file `P3` — `uk-belegt-namenlos`, cloche de problème sans fait de clôture calculé · file `P3` — les 2 `uk-kap:FINALTEST-UK-02` hors d'atteinte du correctif |
+| **date** | 2026-08-21 |
+
+⚠ **PORTÉE EXACTE DE CETTE PREUVE, ÉCRITE POUR NE PAS SE PERDRE.** Elle couvre **de bout
+en bout** (geste d'écran → repository → dépôt de notifications → cloche → badge) les
+**quatre** chemins par lesquels le débordement d'une Unterkunft cesse, et le **maintien**
+de l'avis quand il ne cesse pas. Elle couvre aussi, **à l'écran et sur un item vivant non
+lu**, l'habit du mot `warnung` — ce que le `n°313` n'avait prouvé qu'au banc.
+
+Elle ne couvre **PAS** : ① le **rang** de `warnung` (`Q13`, gelée — mesuré, jamais
+tranché) ; ② les deux autres sites d'écriture de `warnung`, dans `fahrgemeinschaft`, qui
+n'ont **rien produit en production** et n'ont donc pas d'item à mesurer ; ③ le retrait des
+familles `uk-zahlung` / `uk-vertrag` / `uk-belegt-namenlos` (recensées au balayage,
+enfilées, **non corrigées**) ; ④ les **deux orphelins** `FINALTEST-UK-02`, que le correctif
+ne peut plus atteindre — mesurés présents **avant et après**, et dits comme tels.
+
+Le décor a été **fabriqué puis défait dans le même tick** : c'est une preuve d'écran sur un
+objet de campagne, pas sur une donnée métier préexistante. Ce qui **reste** en production
+et qui est registré : **6** avis `Unterkunft zugeordnet: P-L176-BAU*` (badge `84 → 90`),
+annonces d'actes réellement survenus, sans id déterministe donc irretirables par ce
+mécanisme.

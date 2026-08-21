@@ -4863,3 +4863,69 @@ disparu, le nombre est resté.
 langue de l'interface **remise à `de`**.
 
 ---
+
+---
+
+## STATE DIFF — RETEST `P3` l.176 / `n°315` · 21.08.2026
+
+Chaque palier est un `BEFORE / ACTION / AFTER / EXPECTED / UNEXPECTED`. Le badge de la
+cloche est la mesure qui décide ; l'écran Unterkunft est relu à chaque fois.
+
+### Palier 0 — LE SOL (chunk `index-CNyIFIOG.js`)
+
+* **BEFORE** — badge **84** · `UNTERKÜNFTE (4)` · `KAPAZITÄT GESAMT 1/14 · 13 frei` ·
+  `MIETE GESAMT 2300,00 €` · `LEERSTAND 2300,00 €` · `VERTRÄGE: FRIST IM BLICK 1` ·
+  `OPTIMIERUNG (7)` · avis `Kapazität überschritten` en production : **2**, tous deux
+  `FINALTEST-UK-02`, **lus**.
+
+### Palier 1 — le décor (AVANT correctif)
+
+* **ACTION** — `Anlegen` maison `P-L176-20260821-001` **1 Platz, 0 €** ; puis
+  `Neue Zuordnung` `P-L176-BAU`, `von 2026-08-21`, `offen`, **3 geplant**.
+* **AFTER** — badge **88** · `UNTERKÜNFTE (5)` · `ZUORDNUNGEN (1)` ·
+  `3 GEPLANT · 0 UNTERGEBRACHT · 0/1 FREI · 3 RESERVIERT, UNGENUTZT`.
+* **EXPECTED** — `+4` avis (2 `warnung` + 2 `info`, deux destinataires chacun) : **exact**.
+* **UNEXPECTED** — **aucun.** `MIETE GESAMT` et `LEERSTAND` **immobiles à 2300,00 €**.
+
+### Palier 2 — LE DÉFAUT (AVANT correctif)
+
+* **ACTION** — `⏹ beenden` de la Zuordnung, motif saisi, boîte confirmée.
+* **AFTER** — `ZUORDNUNGEN (0)`, maison `0/1 · 1 Platz frei` — **et badge 88, immobile** ;
+  l'avis répète encore `3 geplant, 0 untergebracht — 1 Plätze`, **non lu**, `3 Min.`.
+* **EXPECTED** — que l'avis parte (règle §11.1, écrite par le dépôt lui-même).
+* **UNEXPECTED** — **c'est le défaut `n°315`** : le fait est réglé sur l'écran, faux dans
+  la cloche.
+
+### Paliers 3 à 9 — APRÈS correctif (chunk `index-BDiVxN6t.js`)
+
+| palier | ACTION (vraie porte) | AFTER écran | badge | attendu ? |
+|---|---|---|---|---|
+| 3 | rechargement | maison `0/1 · 1 Platz frei` | **88** | oui — un correctif au geste ne balaie pas le passé |
+| 4 | `✏️ Ändern` (Bemerkungen) | `📝 P-L176 semis n315 …` | **88 → 86** | oui — retrait |
+| 5 | `Neue Zuordnung` **3 / 1** | `0/1 · 3 GEPLANT · VOLL` | **86 → 90** | oui — l'annonce est intacte |
+| 6 | `✏️ Ändern` `plaetze 1→2` | `0/2 · 3 GEPLANT · 0 Plätze frei · VOLL` | **90 → 90** | oui — **CONTRE-ÉPREUVE**, `3 > 2` déborde encore |
+| 7 | `⏹ beenden` | `ZUORDNUNGEN (0)` | **90 → 88** | oui — **LE CAS DU DÉFAUT** |
+| 8 | `Neue Zuordnung` **5 / 2** | `0/2 · 5 GEPLANT · VOLL` | **88 → 92** | oui — ré-armement |
+| 9 | `🗑 Löschen` (`Grund` + `LÖSCHEN`) | `UNTERKÜNFTE (4)`, plus de `P-L176` | **92 → 90** | oui — **LE CAS DE L'ORPHELIN** |
+
+### Diff final, sol ⇄ fin
+
+| grandeur | sol | fin | écart | verdict |
+|---|---|---|---|---|
+| `KAPAZITÄT GESAMT` | `1/14 · 13 frei` | `1/14 · 13 frei` | **0** | rendu |
+| `MIETE GESAMT / MONAT` | `2300,00 €` | `2300,00 €` | **0,00 €** | rendu |
+| `LEERSTAND` | `2300,00 €` | `2300,00 €` | **0,00 €** | rendu |
+| `VERTRÄGE: FRIST IM BLICK` | `1` | `1` | **0** | rendu |
+| `OPTIMIERUNG` | `(7)` | `(7)` | **0** | rendu |
+| `UNTERKÜNFTE` | `(4)` | `(4)` | **0** | rendu |
+| langue de l'interface | `de` | `de` | — | jamais changée |
+| **badge de la cloche** | **84** | **90** | **+6** | **CHANGEMENT ATTENDU ET REGISTRÉ** |
+
+**LE SEUL ÉCART EST NOMMÉ, ET IL EST INTENTIONNEL** : les **6** avis
+`Unterkunft zugeordnet: P-L176-BAU / -BAU-2 / -BAU-3` (3 Zuordnungen × 2 destinataires).
+Ce sont des **annonces d'actes réellement survenus**, sans id déterministe, donc
+irretirables par le mécanisme du `n°315` — et ce ne sont pas des cloches de problème :
+un acte ne se « résout » pas. Gardées comme historique, au même titre qu'une ligne de
+journal (convention de la campagne ; `werksreset` en est propriétaire).
+
+**AUCUN CHANGEMENT INATTENDU** sur aucun des dix paliers.

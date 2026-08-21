@@ -1506,3 +1506,18 @@ attente de réponse) et **B = 1** (une pièce est bien encore dehors). Le Storno
 Les deux autorités sont **documentées comme distinctes** — pas comme un doublon toléré.
 
 ---
+
+---
+
+## FAIT — « CE LOGEMENT DÉBORDE-T-IL ? » · établi par la RETEST `P3` l.176 / `n°315` · 21.08.2026
+
+| | |
+|---|---|
+| **fait** | le débordement d'une Unterkunft à une date : `ueberplant` (le **plan** dépasse les places) et `ueberbelegt` (les **occupants** dépassent les places) |
+| **source d'autorité** | `unterkunft/logic.js#kapazitaetsBilanz(u, zuordnungen, datum)` — **une seule**, et elle est déjà l'autorité consolidée du `n°99` (« une règle pour tous les écrans ») |
+| **écrivains du fait brut** | `u.plaetze` (`_roh.anlegen` / `_roh.aendern`) · `z.geplant` / `z.tatsaechlich` / `z.beendet` (`_zuordnungen.anlegen` / `aendern` / `beenden`) · `u.belegungen` (`_roh.belegen`, seulement quand **aucune** Zuordnung n'est active) |
+| **déclencheurs** | `pruefeKapazitaet` — appelé par `_zuordnungen.anlegen`, `_zuordnungen.aendern`, et **désormais** `_zuordnungen.beenden` · `zieheKapazitaetZurueck` — appelé par `_roh.loeschen` et `_roh.aendern` (**retrait seul**) |
+| **consommateurs** | ① l'avis `uk-kap:<drole>:<unterkunftId>` (annonce **et** retrait) · ② la carte `Unterkünfte` (`0/1 BELEGT`, `1 Platz frei`, statut `AKTIV`/`VOLL`) · ③ le KPI `KAPAZITÄT GESAMT` (`1/14 · 13 frei · 7.14 % genutzt`) · ④ le bloc `ZUORDNUNGEN` (`3 GEPLANT · 0 UNTERGEBRACHT · 0/1 FREI · 3 RESERVIERT, UNGENUTZT`) · ⑤ `OPTIMIERUNG` (`UNTERBELEGT`, `KRITISCH LEER`) |
+| **ce que ce tick change au lignage** | le fait avait **un** lecteur du côté cloche (l'annonce). Il en a **deux** : annonce **et** retrait — et ils lisent **la même expression, dans la même fonction**. Aucune seconde autorité n'a été créée : c'était le risque principal du correctif, et le banc ⑦ le ferme (deux Zuordnungen sous un toit d'une place ; un juge indépendant retirerait à tort) |
+| **preuve d'écran** | les cinq consommateurs relus au sol et à la fin, **identiques** ; le consommateur ① mesuré aux sept paliers par le badge (`88 → 86 → 90 → 90 → 88 → 92 → 90`) |
+| **pas d'autorité dupliquée** | `kapazitaetsBilanz` est la seule à décider ; `pruefeKapazitaet` et `zieheKapazitaetZurueck` ne recalculent rien — le second ne calcule même pas, il applique |

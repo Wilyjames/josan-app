@@ -28639,3 +28639,219 @@ propriétaire.
 
 **AUCUNE RÈGLE DE MÉTIER N'A ÉTÉ INVENTÉE.**
 `docs/ANFORDERUNGEN-WORTLAUT.md` : **lu, jamais écrit, jamais commité.**
+
+---
+
+## RETEST `P3` l.176 — LE MOT `warnung` À L'ÉCRAN, ET LE DÉFAUT `n°315` QU'IL A FAIT SORTIR · 21.08.2026
+
+**Curseur** : mode `RETEST` (§7 — la file portait **2 `OPEN`**), première par priorité puis
+ordre de fichier (§8) = **l.176 (`P3`)**. **Verdict : `PASS-JOUÉ`.** Chunk de mesure
+initiale `index-CNyIFIOG.js`, chunk de re-mesure **`index-BDiVxN6t.js`**
+(Version Cloudflare `ae694486-a821-482c-8ee9-da832de59225`), profil **Administrator**.
+Aucun `AUTH_BOOTSTRAP`, aucun compte activé, désactivé ou déconnecté.
+
+### ⓪ CE QUE LA LIGNE DEMANDAIT, MOT POUR MOT
+
+« *fabriquer une des quatre (le plus simple est `unterkunft_kapazitaet_unzureichend` —
+dépasser la capacité d'une Unterkunft `P-*`), vérifier à l'écran que l'item rend bien un
+bord non transparent, puis défaire le décor* » — et, expressément, **NE PAS trancher le
+rang** : « *Si la réponse est un rang, elle appartient à Wilfrid → `FRAGEN-WILFRID.md`* ».
+Les deux moitiés ont été respectées : la mesure est faite, le rang n'est pas touché.
+
+### ① LE SOL, AVANT TOUT GESTE
+
+Cloche **84**, période `Alle`, **128** `nc-item` rendus. Recensement par habit, bord
+gauche **calculé** (`getComputedStyle`), pas déduit :
+
+| habit | n | bord gauche | opacité |
+|---|---|---|---|
+| `p-info erledigt` | **83** | `rgb(234, 229, 219)` | `0.6` |
+| `p-wichtig erledigt` | **37** | `rgb(176, 106, 34)` | `0.6` |
+| `p-kritisch erledigt` | **8** | `rgb(162, 51, 47)` | `0.6` |
+
+Les **2** `warnung` de production (`Kapazität überschritten: FINALTEST-UK-02`) : `p-info
+erledigt`, bord `rgb(234, 229, 219)`, `2.4px`, opacité `0.6`, **lues** (`nc-neu` absent).
+Unterkunft : `KAPAZITÄT GESAMT 1/14 · 13 frei`, `MIETE GESAMT 2300,00 €`,
+`LEERSTAND 2300,00 €`, `VERTRÄGE: FRIST IM BLICK 1`, `OPTIMIERUNG (7)`, `UNTERKÜNFTE (4)`.
+
+### ② LE SOLL, DÉRIVÉ DU CODE **AVANT** LE GESTE — jamais recopié de l'écran
+
+`prioKlasse("warnung")` → `"info"` (repli du `n°313`) · `istOffen(warnung)` → `false`
+(l.121-126 : seuls `kritisch` et `wichtig` ouvrent un devoir) → classe
+`nc-item p-info erledigt`, section **INFOS**, opacité `0.6`, `<i class="nc-neu">`
+**présent** puisque non lue. `kapazitaetsBilanz` : `1` place, `3` planifiés →
+`ueberplant = true`. `UNTERKUNFT_KAPAZITAET_EMPFAENGER = ["unterkunft","einsatzleiter"]`
+et `UNTERKUNFT_ZUORDNUNG_EMPFAENGER` idem → **4 avis neufs**, donc badge **84 → 88**.
+
+### ③ LE DÉCOR, PAR LES VRAIES PORTES
+
+`Unterkünfte ▸ Anlegen` : `P-L176-20260821-001`, **1 Platz** (aucun loyer — l'invariant
+`MONEY` reste hors du champ). Puis `Baustellen ▸ Neue Zuordnung` : `P-L176-BAU`,
+`von 2026-08-21`, `offen`, **3 geplant**. Valeurs relues **dans les champs de formulaire**
+(`input.value`, `select.selectedIndex`), jamais dans l'`innerText` — leçon du ledger.
+Écran après le geste : `3 GEPLANT · 0 UNTERGEBRACHT · 0/1 FREI · 3 RESERVIERT, UNGENUTZT`.
+Badge : **84 → 88**, exactement le SOLL.
+
+### ④ LA MESURE QUE LA LIGNE DEMANDAIT — ET ELLE EST **VERTE**
+
+Sur l'item **vivant, NON LU** (`nc-neu` présent, `Jetzt`) :
+
+> `nc-item p-info erledigt` · **bord gauche `rgb(234, 229, 219)`, `2.4px`, `solid`** ·
+> opacité `0.6` · pastille `rgb(154, 160, 168)` · section **INFOS** ·
+> titre `Kapazität überschritten: P-L176-20260821-001` ·
+> texte `P-L176-20260821-001: 3 geplant, 0 untergebracht — 1 Plätze.`
+
+**Le bord n'est plus transparent.** Le `n°313`, qui n'était prouvé pour `warnung` qu'au
+banc (⑦ ⑭), l'est désormais **à l'écran, sur un item vivant** — le `rgba(0, 0, 0, 0)`
+d'avant-hier ne se produit plus. Capture
+`docs/AUTOPILOT/local/l176-a-warnung-non-lue-bord-beige.png`.
+
+### ⑤ CE QUE LE MÊME GESTE A DONNÉ EN PRIME — UN DIFFÉRENTIEL QU'AUCUN ARGUMENT NE VAUT
+
+Le même clic a écrit **deux** avis, au **même instant**, sur le **même objet** :
+
+| | classe | section | bord gauche | pastille | opacité | non-lu |
+|---|---|---|---|---|---|---|
+| `Kapazität überschritten` (**`warnung`**) | `p-info erledigt` | INFOS | `rgb(234,229,219)` | `rgb(154,160,168)` | `0.6` | `rgb(176,137,60)` |
+| `Unterkunft zugeordnet` (**`info`**) | `p-info erledigt` | INFOS | `rgb(234,229,219)` | `rgb(154,160,168)` | `0.6` | `rgb(176,137,60)` |
+| témoin `p-wichtig` | `p-wichtig erledigt` | INFOS | `rgb(176,106,34)` | `rgb(176,106,34)` | `0.6` | idem |
+| témoin `p-kritisch` | `p-kritisch erledigt` | INFOS | `rgb(162,51,47)` | `rgb(162,51,47)` | `0.6` | absent (lue) |
+
+L'un annonce un **problème**, l'autre une **confirmation**, et l'écran les rend
+**identiques sur cinq attributs sur cinq**. C'est cela, « un habit par défaut » : non plus
+une phrase du ledger, mais une mesure. **Et être NON LUE ne change rien** à un `warnung` :
+il reste `erledigt`, à `0.6`, rangé dans « Infos » — seul le liseré `nc-neu` le distingue
+de ses aînées lues. **CE CONSTAT N'EST PAS TRANCHÉ ICI** : le devoir d'un `warnung`
+suit le même arbitrage que celui d'un `hoch` → **`Q13`**, ouverte et gelée. Aucune ligne de
+code de `notifications` n'a été touchée.
+
+### ⑥ EN DÉFAISANT LE DÉCOR, LE DÉFAUT — `n°315`
+
+Pour rendre le sol il fallait clore la Zuordnung. Fait par son **vrai bouton** `⏹ beenden`
+(motif saisi, boîte confirmée). Résultat :
+
+* écran : `ZUORDNUNGEN BAUSTELLE ↔ UNTERKUNFT (0)`, la maison repasse `0/1 · 1 Platz frei` ;
+* cloche : **badge 88, immobile** — et l'avis répète toujours
+  `Kapazität überschritten … 3 geplant, 0 untergebracht — 1 Plätze`, **non lu**, `3 Min.`.
+
+**L'avis survit au fait.** Et il n'existait, dans toute l'application, **aucun geste**
+capable de le retirer : `zurueckziehen` n'apparaissait **pas une seule fois** dans
+`src/modules/unterkunft/`, `aufraeumen.js#PRUEFBARE` ne connaît que trois familles
+(`antrag`, `antrag-lohn`, `beleg-fehlt`), et la cloche n'offre aucun retrait unitaire.
+
+**LA RÈGLE N'EST PAS INVENTÉE ICI** — `notifications/repository.js` l.400-404 :
+« *la notification disparaît quand le problème est RÉSOLU. Pas quand elle a été LUE […]
+L'émetteur du fait est celui qui la retire, avec l'id déterministe qu'il avait utilisé
+pour l'envoyer.* » **Cinq modules la tiennent déjà** : `antraege` (l.307, 413),
+`kraftstoff` (l.365), `notation` (l.82, 342, 364), `material` via `MaterialWaechter`
+(l.112, 126), le plan via `App.jsx` (l.2813, 2854). `unterkunft` ne la tenait nulle part.
+
+**ET CE N'EST PAS THÉORIQUE.** Les **deux** `uk-kap` de production nomment
+`FINALTEST-UK-02` — une maison **supprimée par cet écran le 13.08**, et c'est le
+commentaire du `n°125`, dans ce même fichier, qui le raconte (« *après avoir supprimé les
+quatre `FINALTEST-UK-*` par l'écran* »). Elles sonnent depuis **huit jours** pour un
+logement qui n'existe plus. La l.176 les avait comptées comme « les `warnung` de
+production » sans voir qu'**elles étaient déjà le défaut**.
+
+### ⑦ FAMILLE, ET BALAYAGE — LE MOTIF, PAS LE FICHIER
+
+**FAMILLE (iii) — UN DÉCLENCHEUR MANQUANT** : le fait « le débordement est résolu » se
+produit à `beenden` et à `loeschen`, et là **aucun code n'était appelé**. Doublée de la
+forme **(ii)** : sur `anlegen`/`aendern`, `b.ueberplant === false` était **calculé dans
+`pruefeKapazitaet`** et personne ne le lisait.
+
+Motif cherché : « *une cloche à id déterministe qui annonce un PROBLÈME et que son
+émetteur ne retire jamais, alors que le fait de clôture est calculé au même endroit* ».
+
+| site | verdict |
+|---|---|
+| `uk-kap:<drole>:<id>` — `pruefeKapazitaet` l.380 | **DÉFAUT `n°315`, corrigé** — le fait de clôture est sur la ligne même |
+| `uk-zahlung:<drole>:<id>` — `UnterkunftUebersicht.jsx` l.196 | **MÊME MALADIE, AUTRE MÉCANISME** — posée par un `useEffect` de rendu, pas par un geste métier ; le retrait demande un différentiel « posées ⇄ liste courante », exactement ce que `MaterialWaechter` fait déjà (`zurueckziehenAlle`, l.112/126) et ce que `notificationsRepository#raeumeAuf` outille (`n°266`). **Enfilée à la file, non corrigée ici** : c'est une unité à part, avec sa propre preuve d'écran (enregistrer un loyer → l'avis part) |
+| `uk-vertrag:<drole>:<art>:<id>` — même `useEffect` l.205 | **idem**, même ligne de file |
+| `uk-belegt-namenlos:<drole>:<id>` l.199 | **cloche de problème, mais SANS fait de clôture calculé** nulle part (« cette personne n'a été prévenue par personne ») — on n'invente pas la condition. Enfilée avec ce motif exact |
+| `unterkunft_problem` l.700 | **PAS la famille** — aucun id déterministe (chaque signalement est un avis neuf) et aucun fait de clôture n'existe : un problème signalé se clôt par un humain. Dit ici parce que la l.176 l'avait nommé comme site `warnung` |
+| `uk-belegt:<maId>:<b.id>` l.192 | **PAS la famille** — annonce d'un ACTE (« voici ton logement »), pas d'un problème. Un acte ne se « résout » pas |
+
+### ⑧ LE CORRECTIF — QUATRE CHEMINS, ET **AUCUNE CLOCHE NEUVE**
+
+* `pruefeKapazitaet` : branche de retrait quand `!(ueberplant || ueberbelegt)` ; et
+  `if (!u)` **retire** au lieu de se taire — c'est le cas de l'orphelin ;
+* `_zuordnungen.beenden` : appelle le contrôle. Clore ne peut que **sortir** une Zuordnung
+  du bilan, donc `geplant` ne peut que baisser : **ce chemin ne peut pas annoncer** ;
+* `_roh.loeschen` : la cascade emporte enfin l'avis ;
+* `_roh.aendern` : **RETRAIT SEULEMENT**, et c'est délibéré — relever `plaetze` règle le
+  fait ; l'abaisser en créerait un, et **poser une cloche là où ce chemin n'en posait
+  aucune serait un changement de comportement, pas une réparation**.
+
+`zieheKapazitaetZurueck` est *best-effort* comme `melde` : une cloche qui échoue ne fait
+jamais échouer l'acte métier, et `zurueckziehen` sur un id absent n'écrit rien.
+
+### ⑨ RE-MESURE À L'ÉCRAN — SEPT ÉTATS, LE BADGE CITÉ À CHAQUE PAS
+
+Chunk **`index-BDiVxN6t.js`** vérifié au `script[src]` après rechargement.
+
+| # | geste, par sa vraie porte | attendu | badge mesuré |
+|---|---|---|---|
+| A | rechargement sur le chunk neuf | rien ne bouge tout seul | **88** — les 2 orphelins sont **toujours là** |
+| B | `✏️ Ändern` (Bemerkungen), maison **sans** débordement | retrait | **88 → 86** ✅ |
+| C | `Neue Zuordnung`, **3 geplant / 1 Platz** | l'annonce est intacte | **86 → 90** ✅ |
+| D | `✏️ Ändern`, `plaetze 1 → 2` — **3 > 2, ça déborde encore** | **rien ne bouge** | **90 → 90** ✅ **CONTRE-ÉPREUVE** |
+| E | `⏹ beenden` de la Zuordnung | **LE CAS DU DÉFAUT** | **90 → 88** ✅ |
+| F | `Neue Zuordnung`, **5 geplant / 2 Plätze** | ré-armement | **88 → 92** ✅ |
+| G | `🗑 Löschen` de la maison (`Grund` + mot `LÖSCHEN`) | **LE CAS DE L'ORPHELIN** | **92 → 90** ✅ |
+
+À `B`, à `E` et à `G`, le panneau a été **rouvert et relu** : plus **aucun**
+`Kapazität überschritten: P-L176-…`. **Le retrait est chirurgical** — les 4
+`Unterkunft zugeordnet: P-L176-BAU*` restent, et les **2 `FINALTEST-UK-02` restent aussi**.
+Capture `docs/AUTOPILOT/local/l176-b-n315-apres-correctif-badge-90.png`.
+
+⚠ **CE QUE LE CORRECTIF NE FAIT PAS, ET C'EST DIT** : il **ne balaie pas** les deux
+orphelins existants. Leur maison est partie le 13.08 ; il n'existe plus **aucun geste**
+capable d'appeler leur retrait. Condition de sortie écrite à la file.
+
+### ⑩ VALIDATION, SANTÉ, ET SOL RENDU
+
+`npx eslint` sur les deux fichiers touchés → **fichier de sortie VIDE (0 octet)**.
+`npx vitest run` → **571 fichiers / 571, 8 777 cas / 8 777**, code de sortie **0**, lu
+dans un fichier et jamais dans un tube (leçon du 12.08) — soit **+1 fichier et +15 cas**
+exactement, le banc neuf, **et pas une régression**. `npm run deploy` → `EXIT 0`,
+`Version ID ae694486-a821-482c-8ee9-da832de59225`.
+
+**SANTÉ** : console niveau `error`, session entière → **0 erreur, 0 avertissement**.
+Réseau depuis le rechargement, relevé par le `PerformanceResourceTiming` de la page :
+**186 appels `/rest/v1/`, 186 × `[200]`, ZÉRO 4xx/5xx** ; cibles **`app_state` 182,
+`profiles` 2, `app_config` 2** — rien d'autre, aucun `/storage/`. Les **écritures** de
+toute la session sont énumérées une par une (`docs/AUTOPILOT/local/l176-reseau.txt`) :
+**33 `PATCH`, toutes `[200]`**, et **uniquement** sur `state:unterkunft` (×3),
+`state:unterkunft_zuordnungen` (×4), `state:notifv2` (×14), `state:eventlog` (×6),
+`state:eventlog_archiv` (×6) — le module touché, la cloche, et la trace universelle.
+**Zéro `POST`, zéro `PUT`, zéro `DELETE`.**
+⚠ **UNE HONNÊTETÉ SUR L'ATTRIBUTION** : les `PATCH` de `notifv2` ne sont **pas**
+attribuables un par un par leur position, parce que `zurueckziehen` passe par la chaîne
+sérialisée `kvSendeKette` et peut atterrir après les autres écritures du même geste. Ce
+qui est attribué un par un, et qui décide, c'est **le badge à l'écran aux sept étapes**.
+
+**SOL RENDU, à l'identique** : `KAPAZITÄT GESAMT 1/14 · 13 frei · 7.14 % genutzt`,
+`MIETE GESAMT 2300,00 €`, `LEERSTAND 2300,00 €`, `VERTRÄGE: FRIST IM BLICK 1`,
+`OPTIMIERUNG (7)`, `UNTERKÜNFTE (4)` — **tous égaux au sol du ⓪**. Langue de l'interface
+**`de`**, jamais changée. Aucune boîte laissée ouverte. Objets `P-*` : la maison
+`P-L176-20260821-001` et ses trois Zuordnungen **sont supprimées**.
+**RESTE EN PRODUCTION, ET C'EST REGISTRÉ** : **6** avis
+`Unterkunft zugeordnet: P-L176-BAU / -BAU-2 / -BAU-3` (badge **84 → 90**) — annonces
+d'actes qui ont réellement eu lieu, sans id déterministe donc irretirables par ce
+mécanisme, gardées comme historique au même titre qu'une ligne de journal (convention de
+la campagne ; `werksreset` en est propriétaire).
+
+**INSTRUMENTATION** : aucun `import('/src/…')`, aucune variable sur `window`, aucun
+`addInitScript`. Les `browser_evaluate` sont des **lectures de DOM** ; les seuls écrits
+sont des attributs `data-*` posés sur des éléments pour les **cibler** — ils ne touchent ni
+l'état React ni la donnée, et disparaissent au rechargement. **Tous les gestes métier sont
+de vrais clics** sur les contrôles de l'application. Une exception nommée : **deux** clics
+sur le filtre de période `Alle` de la cloche ont été déclenchés par `evaluate` — un
+**contrôle d'affichage**, aucune écriture.
+
+**WORTLAUT** : la règle appliquée est **§11.1 du Konzept Optimierung 08.08** (« la
+notification disparaît quand le problème est RÉSOLU, pas quand elle a été lue »), citée
+verbatim par le dépôt lui-même. Clause **COVERED** pour ce volet.
+**AUCUNE règle métier** n'a été décidée : ni euro, ni droit, ni rang. Le mot `warnung`
+reste `warnung`. `docs/ANFORDERUNGEN-WORTLAUT.md` : **ni lu ni écrit ni commité**.

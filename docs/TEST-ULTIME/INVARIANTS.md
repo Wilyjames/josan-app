@@ -2551,3 +2551,30 @@ de personne n'entre dans ce tick.
 seule la phrase affichée avant le geste a changé.
 
 ---
+
+---
+
+## RETEST `P3` l.176 / `n°315` — CE QUI A ÉTÉ TOUCHÉ, ET CE QUI NE L'A PAS ÉTÉ · 21.08.2026
+
+**AUCUN des six invariants n'est engagé par ce défaut ni par son correctif.** Écrit
+explicitement, parce que « aucun » doit se prouver comme le reste.
+
+| invariant | verdict | ce qui le prouve |
+|---|---|---|
+| **MONEY** | **NON TOUCHÉ, MESURÉ** | le semis `P-L176-20260821-001` a été créé avec **`0 €/Monat`** et **aucun contrat**. `MIETE GESAMT / MONAT` = **`2300,00 €`** au sol, **`2300,00 €`** après la suppression ; `LEERSTAND (BEZAHLT, UNBEWOHNT)` = **`2300,00 €`** avant et après. Aucun euro n'est entré dans le champ de ce tick |
+| **MATERIAL** | **NON TOUCHÉ** | aucun article, aucune sortie, aucun retour. Le module `material` n'a pas été ouvert |
+| **TIME** | **NON TOUCHÉ** | aucune Schicht, aucune Ist-Zeit, aucun Nachweis |
+| **IDENTITY** | **NON TOUCHÉ** | aucun Mitarbeiter n'a été créé, modifié, logé ou délogé ; aucun compte activé, désactivé ou déconnecté |
+| **STATUS** | **NON TOUCHÉ** | le statut de la maison (`AKTIV` → `VOLL` → `AKTIV`) suit `kapazitaetsBilanz`, il n'est écrit nulle part par le correctif. Aucun objet n'est actif ici et annulé là |
+| **SINGLE_SOURCE** | **RENFORCÉ** | le fait « ce logement déborde-t-il ? » avait **un seul** lecteur (l'annonce). Il en a maintenant **deux** — l'annonce **et** le retrait — et ils lisent **la même expression**, `kapazitaetsBilanz(u, zuordnungen, new Date())`, dans la **même fonction**. Aucun second calcul n'a été introduit : le banc ⑦ le vérifie par le cas à deux Zuordnungen, où un juge indépendant se tromperait |
+
+**CE QUI EST PROUVÉ N'EST PAS UNE VALEUR, C'EST UN DEVOIR.** Le `n°315` ne change aucun
+nombre : il fait disparaître une phrase qui n'était plus vraie. C'est pourquoi la colonne
+« invariants » est vide, et pourquoi le verdict se lit **au badge** (`88 → 86 → 90 → 90 →
+88 → 92 → 90`), pas à un montant.
+
+⚠ **UN INVARIANT NON ÉCRIT QUE CE TICK EFFLEURE, ET QU'IL NE PROPOSE PAS D'ÉCRIRE** :
+« une cloche affirme un fait vrai à l'instant où on la lit ». Trois familles du même module
+la violent encore (`uk-zahlung`, `uk-vertrag`, `uk-belegt-namenlos`), plus les deux
+orphelins `FINALTEST-UK-02`. Les quatre lignes sont à la file. **Ériger cela en invariant
+global de la campagne serait une décision de portée** — elle n'est pas prise ici.

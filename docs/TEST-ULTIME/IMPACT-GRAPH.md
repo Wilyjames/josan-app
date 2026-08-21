@@ -2850,3 +2850,58 @@ autres** : c'est elle qui a démenti la prémisse de la l.175.
   dit, le correctif a été réécrit. **Cette arête est fragile et doit rester nommée.**
 
 ---
+
+---
+
+## Nœuds et arêtes établis par la RETEST `P3` l.176 / `n°315` · 21.08.2026
+
+**Chaque arête est citée par son chemin de code ou par la mesure d'écran qui l'établit.
+Aucune n'est ajoutée « par prudence ».**
+
+**Nœuds neufs**
+
+* `unterkunft/repository.js#zieheKapazitaetZurueck` — *fonction neuve* : le pendant du
+  `melde`, sur le même id déterministe.
+* fait : **« ce logement déborde-t-il ? »** — autorité unique `kapazitaetsBilanz`
+  (`ueberplant || ueberbelegt`), désormais lue dans **les deux sens**.
+
+**Arêtes (écrivain → déclencheur → consommateur → écran)**
+
+```
+kapazitaetsBilanz.ueberplant/.ueberbelegt   (autorité du fait)
+        │
+        ├─ VRAI  → pruefeKapazitaet → melde(uk-kap:<drole>:<uid>) → notificationsRepository.sende
+        │                                   → state:notifv2 → list(who) → gruppiere → INFOS
+        │                                   → prioKlasse("warnung")="info" → nc-item p-info erledigt
+        │                                   → zaehleUngelesen → badge  [mesuré 84→88, 86→90, 88→92]
+        │
+        └─ FAUX  → pruefeKapazitaet → zieheKapazitaetZurueck → notificationsRepository.zurueckziehen
+                                            → state:notifv2 → badge         [mesuré 90→88, 88→86]
+
+appelants de pruefeKapazitaet :  _zuordnungen.anlegen (existait)
+                                 _zuordnungen.aendern (existait)
+                                 _zuordnungen.beenden (AJOUTÉ n°315)
+appelants directs du retrait  :  _roh.loeschen        (AJOUTÉ n°315)  [mesuré 92→90]
+                                 _roh.aendern         (AJOUTÉ n°315, retrait SEUL)
+```
+
+**Ce que ces arêtes invalident ou n'invalident pas**
+
+* `notifications/**` et `lib/aktionen.js` : **non touchés** → les preuves `n°313` (habit),
+  `n°266` (sortie des sentinelles), `n°265`, `n°234` restent `VALID`.
+* `unterkunft/**` : modifié → tous ses bancs (`n97`, `n99`, `n100`-`n106`, `n125`, `n149`,
+  `n150`, `n253`-`n256`, `konzept-repository`, `konzept-logik`, `optimierung`) ont été
+  **rejoués verts** dans la suite complète (571/571, 8 777/8 777). Aucun `STALE`.
+* Le KPI `KAPAZITÄT GESAMT` et la carte `Unterkünfte` lisent **le même**
+  `kapazitaetsBilanz` : ils ont été **re-mesurés identiques au sol** (`1/14 · 13 frei`,
+  `7.14 % genutzt`) après la suppression du semis.
+
+**Arête connue et NON parcourue, écrite pour ne pas se croire complet**
+
+`UnterkunftUebersicht.jsx` (`useEffect` l.187-214) → `uk-zahlung:*` / `uk-vertrag:*` →
+`sende` → cloche : cette arête **n'a pas de retour**. Le fait de clôture (« le loyer est
+payé », « le contrat est terminé ») quitte la liste `faelligkeiten`/`vertragsAlarm` et
+**personne ne retire l'avis**. Recensée, enfilée `P2`, **non corrigée** — mécanisme de
+rendu, pas de geste métier, et l'outil existant (`raeumeAuf`, `n°266`) porte une garde
+explicite (« un soll vide sur une donnée absente ne se distingue pas d'un problème
+résolu ») qui demande sa propre preuve d'écran.

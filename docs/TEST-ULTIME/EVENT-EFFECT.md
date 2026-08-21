@@ -1210,3 +1210,41 @@ boîtes de ce module promettaient un retour ; **une seule** lisait la bonne sour
 (`n°261`). Le motif est cherchable ailleurs : *toute `frage()` dont le `details` promet un
 mouvement et dont le `text` affiche une quantité issue de l'objet plutôt que du calcul de
 la porte.*
+
+---
+
+## `n°315` — LE DÉCLENCHEUR DE **SORTIE** D'UN AVIS DE CAPACITÉ · 21.08.2026
+
+**Famille (iii) fermée.** Le chemin d'**entrée** existait et fonctionnait ; le chemin de
+**sortie** n'existait pas — la définition même de la troisième famille : la règle est
+juste, elle est lue, et **rien ne l'appelle quand le fait arrive**.
+
+**ENTRÉE (existait déjà, non régressée — re-mesurée)**
+
+`Baustellen ▸ Neue Zuordnung ▸ Anlegen` → `_zuordnungen.anlegen` → `pruefeKapazitaet`
+→ `kapazitaetsBilanz.ueberplant = true` → `melde({id:"uk-kap:<drole>:<uid>", prioritaet:"warnung"})`
+→ `notificationsRepository.sende` → `state:notifv2` → `list(who)` → `gruppiere` → section
+**INFOS** → `prioKlasse("warnung") = "info"` → `nc-item p-info erledigt` → **badge +2**.
+*Mesuré : 84 → 88, puis 86 → 90, puis 88 → 92.*
+
+**SORTIE (n'existait NULLE PART — c'est le défaut)**
+
+| le fait qui règle le problème | le geste d'écran | ce qui était appelé AVANT | ce qui est appelé MAINTENANT | mesure |
+|---|---|---|---|---|
+| l'occupation planifiée cesse | `⏹ beenden` | **rien** | `pruefeKapazitaet` → `zieheKapazitaetZurueck` | badge **90 → 88** |
+| la maison sort du parc | `🗑 Löschen` | **rien** (la cascade emportait Zuordnungen et contrats, pas la cloche) | `zieheKapazitaetZurueck` | badge **92 → 90** |
+| le plan redescend sous la capacité | Zuordnung `aendern` | `pruefeKapazitaet` — **qui calculait `ueberplant === false` et ne faisait rien** (forme (ii)) | branche de retrait | banc ④ |
+| la capacité monte au-dessus du plan | `✏️ Ändern` (`plaetze`) | **rien** | retrait **seulement** | badge **88 → 86** |
+
+**LE CONTRE-CHEMIN, PROUVÉ AUSSI** : `✏️ Ändern` `plaetze 1 → 2` alors que `3 geplant`
+→ `ueberplant` **reste vrai** → **aucun retrait**, badge **90 → 90**. Un déclencheur qui
+tire toujours ne vaut pas mieux qu'un déclencheur absent.
+
+**LE CHEMIN QUI RESTE MUET, ET C'EST DIT** : un avis dont l'**objet référencé n'existe
+plus** n'a plus aucun geste pour l'atteindre — les deux `uk-kap:FINALTEST-UK-02` du 13.08
+en sont la preuve vivante, mesurées présentes avant **et** après le correctif. Enfilé `P3`.
+
+**TROIS AUTRES SORTIES MANQUANTES, RECENSÉES AU BALAYAGE, NON POSÉES** :
+`uk-zahlung:*` et `uk-vertrag:*` (le fait « le loyer est payé » / « le contrat est
+terminé » se produit, et le `useEffect` qui les a posées ne les retire pas → file `P2`) ·
+`uk-belegt-namenlos:*` (le fait de clôture n'est **calculé nulle part** → file `P3`).

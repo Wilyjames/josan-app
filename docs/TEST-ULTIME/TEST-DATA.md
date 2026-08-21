@@ -664,3 +664,33 @@ campagne ; leur suppression appartient à `werksreset`, pas au worker.
 **Aucune Baustelle, aucun Mitarbeiter, aucun compte n'a été créé, modifié ou désactivé.**
 
 ---
+
+---
+
+## Objets `P-*` — RETEST `P3` l.176 / `n°315` · 21.08.2026
+
+| objet | nature | créé par | état final |
+|---|---|---|---|
+| `P-L176-20260821-001` | Unterkunft, **1 puis 2 Plätze**, **0 €/Monat**, aucun contrat, aucune Belegung | `Unterkünfte ▸ Anlegen` | **SUPPRIMÉE** par `🗑 Löschen` (`Grund` renseigné + mot `LÖSCHEN`) — `UNTERKÜNFTE (5) → (4)` |
+| `P-L176-BAU` | Zuordnung, `von 2026-08-21`, `offen`, **3 geplant / 0 untergebracht** | `Baustellen ▸ Neue Zuordnung` | **CLOSE** puis **emportée** par la cascade de suppression |
+| `P-L176-BAU-2` | Zuordnung, **3 geplant** | idem | **CLOSE** puis **emportée** par la cascade |
+| `P-L176-BAU-3` | Zuordnung, **5 geplant** | idem | **emportée vivante** par la cascade (c'est ce qui prouve le chemin `loeschen`) |
+
+**AUCUNE Baustelle réelle, aucun Mitarbeiter, aucun compte, aucun contrat, aucun loyer
+n'a été créé, modifié ou désactivé.** La maison a été créée sans loyer **exprès**, pour
+que l'invariant `MONEY` reste hors du champ — vérifié : `MIETE GESAMT / MONAT` et
+`LEERSTAND` immobiles à `2300,00 €` du début à la fin.
+
+**CE QUI RESTE EN PRODUCTION, ET QUI EST REGISTRÉ POUR LE NETTOYAGE**
+
+**6** notifications `Unterkunft zugeordnet: P-L176-BAU` / `-BAU-2` / `-BAU-3`
+(3 Zuordnungen × 2 destinataires `dispo:unterkunft` et `dispo:einsatzleiter`), non lues —
+**badge de la cloche `84 → 90`**. Elles n'ont **pas** d'id déterministe (le site d'écriture
+n'en pose pas) et ne sont donc pas atteignables par le retrait du `n°315` ; ce ne sont pas
+des cloches de **problème** mais des annonces d'**actes réellement survenus**, gardées comme
+historique au même titre qu'une ligne de journal — convention de la campagne, `werksreset`
+en est propriétaire.
+
+Les lignes du `Verlauf` (`angelegt`, `zuordnung_angelegt` ×3, `zuordnung_beendet` ×2,
+`geaendert` ×2, `geloescht`) restent également : ce qui a eu lieu ne cesse pas d'avoir eu
+lieu.
