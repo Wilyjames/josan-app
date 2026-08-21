@@ -1432,3 +1432,56 @@ alerte : **`FRAGEN-WILFRID` Q12**, sujet **gelé**. Cette entrée enregistre le 
 **INVARIANT `SINGLE_SOURCE` — ÉTAT : `OUVERT`, NON RÉSOLU.** C'est le seul lignage
 critique du registre qui porte aujourd'hui **deux autorités** sans verdict. Il ne se
 ferme que par la réponse à Q12.
+
+---
+
+## `n°313` — FAIT : « LA PRIORITÉ D'UNE NOTIFICATION » (21.08.2026)
+
+Ce fait a **deux consommateurs indépendants**, et c'est la mesure de ce tick.
+Ils ne posent **pas** la même question, donc ce n'est **pas** une autorité
+dupliquée — mais ils lisaient tous les deux **trop court**, et le `n°313` n'en
+répare qu'un.
+
+**FAIT** : `notification.prioritaet` — un mot, écrit une fois par le module
+producteur, stocké tel quel dans `state:notifv2`.
+
+**AUTORITÉ (écriture)** : le module producteur, au moment de l'événement.
+~20 sites recensés (voir `IMPACT-GRAPH` § n°313). Vocabulaire **mesuré au
+dépôt** le 21.08, hors bancs : `wichtig` ×74 · `info` ×33 · `kritisch` ×14 ·
+`normal` ×12 · `warnung` ×4 · `hoch` ×4 · `mittel` ×1 (ce dernier hors cloche).
+**Sept mots, deux vocabulaires mêlés** — celui des producteurs
+(`info`/`wichtig`/`kritisch`, = `TODO_PRIO`) et celui de `PRIO_STUFEN`
+(`niedrig`/`normal`/`hoch`/`kritisch`) — plus `warnung`, qui n'appartient à
+aucun des deux.
+
+**DÉCLENCHEUR** : `notificationsRepository.sende` / `sendeAlle` / `melde`.
+
+**CONSOMMATEUR ① — L'HABIT** (réparé ce tick) :
+`prioKlasse` (**autorité unique d'affichage, neuve**) → `NotificationCenter`
+l.47 → `styles.js` l.1937-1939 → bord gauche + pastille.
+Question posée : *« quelle couleur porte cette ligne ? »*
+Avant : les quatre mots hors des trois classes rendaient `rgba(0,0,0,0)`.
+Après : tout mot rend l'une des trois classes ; un mot hors table retombe sur
+`info` — **le défaut, pas un rang**.
+
+**CONSOMMATEUR ② — LE DEVOIR** (NON touché, porté à la file `P2`) :
+`notifications/logic.js#istOffen` l.121-126 → `#gruppiere` → `zuErledigen` /
+`infos`, classe `erledigt` (`opacity:.6`) et **compteur de la cloche**.
+Question posée : *« cette ligne oblige-t-elle quelqu'un à agir ? »*
+`kritisch` → exige `bestaetigt_am` ; `wichtig` → exige `gelesen_am` ;
+**tout le reste → `false`.** Mesuré à l'écran le 21.08 avant le correctif :
+les 4 `p-hoch` et les 4 `p-normal` portaient **tous** `erledigt`, opacité 0.6.
+
+**POURQUOI LES DEUX NE SE FUSIONNENT PAS AUJOURD'HUI, ET C'EST ÉCRIT** :
+`PRIO_WORT` déclare `hoch ≡ wichtig`, ce qui **suffit** pour l'habit (une
+couleur ne crée aucune obligation) et **ne suffit pas** pour le devoir
+(faire entendre `hoch` à `istOffen` ferait basculer 8 notifications de
+production vers « Zu erledigen » et ferait monter le badge — un changement de
+règle, pas de rendu). Le worker répare ce qui relève de la table déjà écrite
+et **dépose** l'autre. Ligne `P2` à la `RETEST-QUEUE`.
+
+**CE QUI N'EST PAS UNE AUTORITÉ CONCURRENTE** : `lib/aktionen.js#meldungPrioritaet`
+calcule un **score dynamique** (`stufe` : niedrig/normal/hoch/kritisch) à partir
+de six critères ; il ne lit `prioritaet` **que** via `blockiert:
+prioritaet==="kritisch"` (`NotificationCenter` l.31). C'est le sujet de **Q12**,
+**gelé**, et ce tick n'y a pas touché.

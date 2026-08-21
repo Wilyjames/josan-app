@@ -2491,3 +2491,32 @@ légitimement être **deux faits différents**. Décider serait inventer une rè
 → `FRAGEN-WILFRID` **Q12**, sujet **gelé** ; lignage complet dans `DATA-LINEAGE.md`.
 **Aucun autre invariant n'est touché par ce tick** (`MONEY`, `MATERIAL`, `TIME`,
 `IDENTITY`, `STATUS` : intacts, aucune écriture en production).
+
+---
+
+## `n°313` (21.08.2026) — INVARIANTS TOUCHÉS
+
+**AUCUN des six invariants globaux n'a été touché**, et ce n'est pas une
+formule de politesse : le tick n'a **écrit nulle part**. Réseau du tick
+complet — **598 appels `/rest/v1/`, 598 `GET`, 598 `[200]`, ZÉRO `POST`,
+`PATCH`, `PUT`, `DELETE`**. Cloche **84 → 84**.
+
+- `MONEY` — intact, aucun euro lu ni écrit.
+- `MATERIAL` — intact, aucun mouvement de stock.
+- `TIME` — intact, aucune heure.
+- `IDENTITY` — intact, aucun compte activé, désactivé ni déconnecté.
+- `STATUS` — intact, aucune transition d'objet métier.
+- `SINGLE_SOURCE` — **RENFORCÉ, mais pas fermé.** Le fait
+  « priorité d'une notification » avait **deux lecteurs qui lisaient trop
+  court** (l'habit et le devoir) ; le `n°313` donne à l'habit **une** autorité
+  (`prioKlasse`), dérivée des tables que l'application déclare déjà
+  (`PRIO_WORT`, l'en-tête de groupe, `TODO_PRIO`) et épinglée contre
+  `styles.js` par le banc ①. Le **devoir** (`istOffen`) reste inchangé et
+  ignore les mêmes mots : ligne `P2` ouverte, **non tranchée** — voir
+  `DATA-LINEAGE` § n°313 pour le motif complet.
+
+⚠ **NE PAS CONFONDRE AVEC L'ENTRÉE `SINGLE_SOURCE` DU 21.08 (l.171 / Q12)** :
+celle-là porte sur les **deux autorités de priorité** (déclarée vs score
+dynamique) de l'**en-tête de groupe**, et elle reste **`OUVERTE` et GELÉE**.
+Le `n°313` n'y a pas touché — les 12 en-têtes ont été re-mesurés `p-info`
+après le correctif, identiques à avant.

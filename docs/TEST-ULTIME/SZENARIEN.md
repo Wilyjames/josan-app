@@ -28013,3 +28013,253 @@ Wilfrid**.
 
 **AUCUNE DÉCISION DE MÉTIER PRISE. AUCUNE LIGNE DE CODE ÉCRITE CE TICK.**
 `docs/ANFORDERUNGEN-WORTLAUT.md` : lu, **jamais écrit**.
+
+---
+
+## RETEST `P3` l.172 — `n°313` · L'AUSWEIS EXPIRÉ NE PORTAIT AUCUN BORD
+
+**VERDICT : `PASS-JOUÉ`.** Défaut **`n°313`** nommé, corrigé, déployé
+(`index-DntLrQpZ.js`, Version Cloudflare `ac05f206-9ebd-4861-af68-26f056669cf4`)
+et **re-mesuré à l'écran dans le même tick**, en différentiel complet.
+Profil **Administrator**, cloche **84 → 84**, **zéro écriture en production**.
+
+### ① LE SOL, MESURÉ AVANT DE TOUCHER QUOI QUE CE SOIT
+
+Chunk `index-DXwvFUKv.js` relu au `script[src]`, cloche ouverte, période
+« Woche », groupes repliés. Bords gauches **CALCULÉS** —
+`getComputedStyle().borderLeftColor`, pas des noms de classe :
+
+| classe | bord gauche | pastille | items |
+|---|---|---|---|
+| `.nc-item.p-kritisch` | `rgb(162, 51, 47)` | `rgb(162, 51, 47)` | **2** |
+| `.nc-item.p-wichtig` | `rgb(176, 106, 34)` | `rgb(176, 106, 34)` | 1 *(déplié)* |
+| `.nc-item.p-info` | `rgb(234, 229, 219)` | `rgb(154, 160, 168)` | **29** |
+| `.nc-item.p-hoch` | **`rgba(0, 0, 0, 0)`** | `rgb(154, 160, 168)` | **4** |
+| `.nc-item.p-normal` | **`rgba(0, 0, 0, 0)`** | `rgb(154, 160, 168)` | **4** |
+
+**39 items au total.** Largeur du bord partout `2.4px` : la règle s'applique,
+c'est la **couleur** qui manque — donc pas une classe absente du DOM, un
+habit absent de la feuille.
+
+### ② CE QUE LES QUATRE `p-hoch` DISAIENT — ET C'EST LÀ QUE ÇA FAIT MAL
+
+- `Dokument ABGELAUFEN` — **T14-MA-C · BÜP-Ausweis**, expiré depuis le
+  **2026-08-01**, « nicht mehr planbar »
+- `Dokument ABGELAUFEN` — **T14-MA-C · P-TEST38-SCHEIN**, expiré depuis le
+  **2026-08-10**
+- `TÜV-Termin planen` ×2 — **FINALTEST-FZ-02**, TÜV expiré depuis le **2026-08-09**
+
+**LA CONTRADICTION TIENT DANS UNE SEULE LIGNE DE CODE.**
+`VerwaltungBereich.jsx` l.76 écrit `prioritaet: weg ? "hoch" : "wichtig"` :
+le document **EXPIRÉ** reçoit délibérément la priorité **la plus haute des
+deux** — et rendait un bord **transparent**, pendant que son cadet
+« Dokument läuft ab » (`wichtig`) recevait son ambre `rgb(176,106,34)`.
+**Le plus grave était le moins visible.** Rien à demander à Wilfrid : le
+module s'était déjà donné le rang, un lecteur ne le tenait pas.
+
+Le même véhicule `FINALTEST-FZ-02` lève **trois** étages par
+`tuevMeldungStufen` (60 / 30 / 7 jours) et le `FuhrparkWaechter` les écrit
+`normal` / `hoch` / `kritisch`. À l'écran : **rouge, rien, rien.** Une
+escalade à trois marches dont deux étaient invisibles.
+
+### ③ MÉCANISME — FAMILLE (ii), UNE VALEUR QUE PERSONNE NE LIT
+
+`NotificationCenter.jsx` l.47 construisait `"nc-item p-" + (n.prioritaet || "info")`.
+`styles.js` l.1937-1939 n'habille que **trois** mots. La production en écrit
+**sept** dans ce champ, **deux vocabulaires mêlés** :
+
+- celui des producteurs — `info` · `wichtig` · `kritisch` (c'est aussi
+  `TODO_PRIO`, qui refuse tout autre mot : « Unbekannte Priorität ») ;
+- celui de `PRIO_STUFEN` — `niedrig` · `normal` · `hoch` · `kritisch` ;
+- et **hors des deux** : `warnung` (4 sites), `mittel` (1 site, hors cloche).
+
+Et la mécanique du silence est explicite dans la feuille :
+`.nc-item{ … border-left:3px solid transparent … }`. **Une classe inconnue
+ne rate pas sa couleur : elle hérite du NÉANT.** Aucune erreur, aucun log,
+rien dans la console — le défaut parfait pour survivre des mois.
+
+**INVENTAIRE CORRIGÉ, ET C'EST UNE CORRECTION DE L'ÉNONCÉ** : la ligne de
+file citait `material/logic.js` l.1767 (`rueckgabe_faellig`, `hoch`) parmi
+les sites d'écriture. **Elle avait tort** — l.1767, l.1786 et l.1821
+produisent des **Vorschläge**, rendus par `MaterialVorschlaege.jsx` en
+`kf-chip` et triés par `VOR_RANG`. Ils n'atteignent **jamais** `nc-item`.
+Les sites qui l'atteignent, vérifiés un par un : `fuhrpark/repository.js`
+(×8, via `fpMelden` → `notificationsRepository.sende`),
+`FuhrparkWaechter.jsx` l.42 (→ `sendeAlle`), `VerwaltungBereich.jsx` l.76,
+`kraftstoff/repository.js` (×3) + `kraftstoff/logic.js#MAHN_STUFEN` (via
+`KraftstoffWaechter`), `abwesenheit/logic.js#AU_MAHN_STUFEN` (via
+`AbwesenheitWaechter`), `ln/klaerung.js`, `lohn/klaerung.js`,
+`fahrgemeinschaft` (×2), `unterkunft/repository.js` (×2).
+
+### ④ LA TABLE N'EST PAS INVENTÉE — L'APPLICATION SE L'EST DONNÉE TROIS FOIS
+
+1. `lib/aktionen.js#PRIO_WORT` : **`hoch → "wichtig"`** ;
+2. l'**en-tête de groupe** (`NotificationCenter` l.87-88) traduit **déjà**
+   `stufe "kritisch" → p-kritisch`, `"hoch" → p-wichtig`, **tout le reste →
+   `p-info`** ;
+3. `koordination/logic.js#TODO_PRIO` nomme `info · wichtig · kritisch`
+   comme vocabulaire d'affichage, et **refuse** tout autre mot.
+
+Le correctif applique à l'**item** la table que le **groupe** applique déjà.
+`prioKlasse()` est exportée depuis `lib/aktionen.js`, à côté des tables dont
+elle dérive.
+
+### ⑤ DÉCISION D'IMPLÉMENTATION + MOTIF — NORMALISER À L'AFFICHAGE, PAS À LA SOURCE
+
+**DÉCISION** : la normalisation vit au point de rendu (`prioKlasse` appelée
+l.47) ; **aucun des ~20 sites d'écriture n'est réécrit**.
+
+**MOTIF, ET IL EST MESURÉ** : `notifications/logic.js#istOffen` (l.121-126)
+lit le champ **STOCKÉ** et traite `kritisch` (exige `bestaetigt_am`)
+autrement que `wichtig` (exige `gelesen_am`). Réécrire les sources
+`hoch → wichtig` ferait basculer **en silence** les huit notifications
+concernées de « Infos » vers « Zu erledigen » **et** changerait le compteur
+de la cloche : ce serait un changement de **devoir**, pas d'**habit**. Le
+cas ⑱ du banc épingle que ce lecteur-là ne bouge pas.
+
+**CE QUI N'EST PAS DÉCIDÉ ICI, ET C'EST DIT** : le rang de `warnung`, mot
+qu'aucune des deux tables ne connaît. Il retombe sur `info` — exactement le
+défaut que la l.47 se donnait **déjà** pour une priorité ABSENTE. Un habit
+par défaut n'est pas un rang : c'est l'aveu qu'on ne sait pas classer, et il
+reste plus visible que le néant. Porté à la file, non tranché.
+
+**L'EN-TÊTE DE GROUPE N'EST PAS TOUCHÉ** — `Q12` est gelée sur ce sujet.
+La l.87-88 garde sa table mot pour mot ; le banc ⑯ épingle qu'elle est
+intacte **et** que `prioKlasse` la reproduit à l'identique sur les quatre
+`PRIO_STUFEN`, pour que l'unification soit une ligne le jour où Q12 répond.
+
+### ⑥ BALAYAGE DE FAMILLE — ET IL RÉPOND « UN SEUL »
+
+La famille n'est pas « une classe construite depuis un champ » (il y en a
+des dizaines : `kf-chip`, `st-chip`, `abw-pille`, `toast`, `ub-hist-i`…) —
+la plupart passent par un **traducteur** (`statusInfo(...).farbe`,
+`prioInfo(...).farbe`) et **toutes** ont une règle de base **visible** :
+un modificateur manquant y coûte un accent de couleur, pas la visibilité.
+
+La famille est : **une règle de base qui rend l'absence INVISIBLE.**
+Mesuré sur toute la feuille de style — `solid transparent` n'apparaît que
+**trois** fois : `-webkit-scrollbar-thumb` (l.886) et `.side-brand`
+(l.2667), **statiques, sans modificateur piloté par une donnée**, et
+`.nc-item` (l.1935). **La famille a exactement une occurrence, et c'est
+celle-ci.**
+
+### ⑦ LE BANC — DEUX ÉTAGES, ROUGE-AVANT MESURÉ DEUX FOIS
+
+`src/lib/__tests__/n313-der-abgelaufene-ausweis-trug-keinen-rand.test.js` — **18/18 verts.**
+
+- **UNIT** ①-⑧ : la surface exportée de `prioKlasse` ; les trois mots connus
+  rendus à l'identique ; `hoch → wichtig` **prouvé égal à `PRIO_WORT.hoch`** ;
+  `normal`/`niedrig → info` ; absence → `info` (le défaut d'hier conservé) ;
+  mot inconnu → `info` ; **la sortie appartient TOUJOURS aux classes lues
+  dans `styles.js`** ; casse et espaces.
+- **KETTE amont** ⑨-⑭ : les **vraies** tables des voisins, jamais recopiées —
+  `MAHN_STUFEN` (Kraftstoff), `AU_MAHN_STUFEN` (Abwesenheit),
+  `tuevMeldungStufen` (Fuhrpark, sur `FINALTEST-FZ-02` au 2026-08-09 : les
+  trois étages `[60,30,7]` → `normal`/`hoch`/`kritisch` → `info`/`wichtig`/
+  `kritisch`), `materialUebergabeAnnahmeNotif` (Notifications), et les
+  lignes sources de `VerwaltungBereich` / `FgNichtOptimiert` / `unterkunft`.
+- **KETTE aval** ⑮-⑱ : l'item construit bien sa classe par `prioKlasse` et
+  **plus** par le champ brut ; l'en-tête de groupe **intact** ; le rouge-avant
+  structurel (`hoch`, `normal`, `warnung` orphelins de la feuille) ; et
+  **`istOffen` + `gruppiere` inchangés** sur trois notifications réelles.
+- Les classes habillées sont **lues dans `styles.js`**, jamais écrites à la
+  main : c'est le consommateur qui décide, pas le banc.
+
+**ROUGE-AVANT, MESURÉ EN RESTAURANT LE COMPORTEMENT D'HIER :**
+`prioKlasse` ramenée à `wort || "info"` → **11/18 rouges** (④⑤⑦⑧⑨⑩⑪⑫⑭⑯⑰) ;
+la seule l.47 ramenée à `(n.prioritaet || "info")` → **1/18 rouge** (⑮).
+Les deux étages mordent, chacun sur le sien.
+
+**VALEURS ATTENDUES** : la mesure d'écran du ① et les tables que
+l'application déclare — **jamais** le code corrigé.
+
+### ⑧ CHAÎNE
+
+`eslint` sur les 3 fichiers touchés : **0** · suite **8 747 / 8 747**
+(**569** fichiers ; 8 729 → 8 747, les 18 du banc) · `npm run build`
+**EXIT=0** (log `docs/AUTOPILOT/local/n313-build.log`, chunk `index-DntLrQpZ.js`,
+SW étampé `DntLrQpZ`) · `npm run deploy` **EXIT=0** (log
+`docs/AUTOPILOT/local/n313-deploy.log`, 30 fichiers, Version
+`ac05f206-9ebd-4861-af68-26f056669cf4`).
+
+### ⑨ LE VERDICT D'ÉCRAN — DIFFÉRENTIEL COMPLET, CONSERVATION À L'ITEM PRÈS
+
+Rechargement, chunk relu au `script[src]` : **`/assets/index-DntLrQpZ.js`**.
+Cloche **84**, même profil, même période, groupes repliés.
+
+| | AVANT `index-DXwvFUKv.js` | APRÈS `index-DntLrQpZ.js` |
+|---|---|---|
+| items rendus | **39** | **39** |
+| `p-hoch` | **4** · `rgba(0,0,0,0)` | **0 — la classe n'existe plus** |
+| `p-normal` | **4** · `rgba(0,0,0,0)` | **0 — la classe n'existe plus** |
+| `p-wichtig` | 0 (replié) | **4** · `rgb(176, 106, 34)` |
+| `p-info` | **29** | **33** · `rgb(234, 229, 219)` |
+| `p-kritisch` | **2** · `rgb(162, 51, 47)` | **2** · `rgb(162, 51, 47)` |
+
+**LA CONSERVATION SE LIT** : `4 hoch → 4 wichtig` · `4 normal → +4 info`
+(29 → 33) · `kritisch` immobile · **39 = 39**. Rien d'autre n'a bougé.
+
+**LES TÉMOINS, UN PAR UN, RELUS PAR LEUR TITRE :**
+
+| titre | avant | après |
+|---|---|---|
+| `Dokument ABGELAUFEN` ×2 | `p-hoch` · **transparent** | `p-wichtig` · **`rgb(176,106,34)`** |
+| `TÜV-Termin planen` (étage 30 j) ×2 | `p-hoch` · **transparent** | `p-wichtig` · **`rgb(176,106,34)`** |
+| `TÜV-Termin planen` (étage 60 j) ×2 | `p-normal` · **transparent** | `p-info` · `rgb(234,229,219)` |
+| `Lohnabzug bestätigt` | `p-normal` · **transparent** | `p-info` · `rgb(234,229,219)` |
+| `Antwort der Einsatzleitung — T4-MA-STORNO` | `p-normal` · **transparent** | `p-info` · `rgb(234,229,219)` |
+| `TÜV läuft JETZT ab` ×2 | `p-kritisch` · `rgb(162,51,47)` | **`p-kritisch` · `rgb(162,51,47)` — inchangé** |
+
+Les **trois** marches de `FINALTEST-FZ-02` se distinguent enfin à l'œil :
+**rouge · ambre · beige**, là où c'était **rouge · rien · rien**.
+
+**NON-RÉGRESSION, LE VOISIN QUI PASSAIT DÉJÀ** — groupe `2× Dokument läuft ab`
+déplié par un vrai clic sur son en-tête : les deux items rendent
+`p-wichtig` · **`rgb(176,106,34)`** · pastille ambre — **identiques au sol**.
+`Material-Übergabe nur teilweise angenommen` : `p-wichtig` ·
+**`rgb(176,106,34)`** — **identique au sol**. Les trois classes déjà
+habillées gardent **exactement** leurs valeurs d'avant.
+
+**L'EN-TÊTE DE GROUPE N'A PAS BOUGÉ** : les **12** `nc-gruppe` portent
+toujours **`p-info`** — le constat de `Q12` est **intact**, ni réparé en
+douce ni aggravé. Le sujet gelé est resté gelé.
+
+### ⑩ SANTÉ ET SOL RENDU
+
+- console `all` niveau `error` : **0 erreur, 0 avertissement** (1 message au total) ;
+- réseau `/rest/v1/` + `/auth/v1/` (`docs/AUTOPILOT/local/n313-reseau.txt`) :
+  **598 appels, 598 `[GET]`, 598 `[200]` — ZÉRO 4xx/5xx** et
+  **ZÉRO `POST` / `PATCH` / `PUT` / `DELETE`** : le tick n'a **rien écrit**
+  en production ;
+- cloche **84 → 84**, aucune notification consommée ni marquée lue ;
+  panneau refermé par son voile (`.nbell-ov`), `0` item rendu ;
+- **aucun objet `P-*` créé**, rien à nettoyer ; **aucune instrumentation** —
+  aucun `import('/src/…')`, aucune variable sur `window`, aucun attribut posé ;
+  les dépliages sont de **vrais clics** sur les boutons d'en-tête.
+- Captures : `docs/AUTOPILOT/local/n313-avant-p-hoch-p-normal-transparents-20260821.png`
+  et `n313-apres-tous-les-items-portent-un-bord-20260821.png`.
+
+### ⑪ CE QUI EST PORTÉ À LA FILE, ET NON TRANCHÉ
+
+**UNE OBSERVATION NEUVE, MESURÉE DANS LE MÊME GESTE ET PLUS PROFONDE QUE LA
+COULEUR** : `istOffen` ignore **exactement les mêmes mots** que la feuille de
+style. Mesuré à l'écran avant le correctif : les **4** `p-hoch` et les **4**
+`p-normal` portaient **tous** la classe `erledigt` (opacité **0.6**), soit
+**4/4 et 4/4** — parce que `gruppiere` les range dans « Infos », jamais dans
+« Zu erledigen ». Un `Dokument ABGELAUFEN` était donc invisible **trois
+fois** : bord transparent, opacité 0.6, et classé en information. Le bord est
+réparé ; **les deux autres ne le sont pas**, et ils ne le seront pas par un
+worker : changer `istOffen` change **qui doit accuser réception de quoi** et
+**le compteur de la cloche** — c'est un devoir, pas un habit. Ligne `P2`
+ouverte à la `RETEST-QUEUE`.
+
+**ET UNE SECONDE, PLUS ÉTROITE** : `warnung`, 4 sites d'écriture
+(`FgNichtOptimiert`, `fahrgemeinschaft/repository`, `unterkunft/repository`
+×2), mot hors de `PRIO_STUFEN` **et** hors de `TODO_PRIO`. Il rend
+aujourd'hui `p-info` par défaut au lieu du néant — **une amélioration, pas
+un rang**. Aucune notification `warnung` n'était visible en production ce
+jour (`p-warnung` ABSENT avant comme après) : le correctif est donc **prouvé
+au banc** sur ce mot, **pas à l'écran**. Dit, non déguisé. Ligne `P3` ouverte.
+
+**AUCUNE RÈGLE DE MÉTIER N'A ÉTÉ INVENTÉE.**
+`docs/ANFORDERUNGEN-WORTLAUT.md` : **lu, jamais écrit, jamais commité.**

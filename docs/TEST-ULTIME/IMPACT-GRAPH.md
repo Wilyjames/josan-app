@@ -2690,3 +2690,72 @@ réellement dehors — re-mesuré à l'écran dans le même tick : `T12-C · 3 �
 au boot**. Les preuves du `n°306` (`materialPlanStatus`, repli) et du `n°264`
 (`traegerAnteile`) traversent ces fichiers et restent `VALID` : elles sont re-mesurées
 ci-dessus, à l'écran, sur le chunk neuf.
+
+---
+
+## `n°313` — L'HABIT D'UNE PRIORITÉ DE NOTIFICATION (21.08.2026)
+
+**NŒUD NEUF — `lib/aktionen.js#prioKlasse`**, autorité unique de l'habit
+d'affichage d'une priorité. Toutes les arêtes ci-dessous sont **citées au
+code**, aucune n'est ajoutée « par prudence ».
+
+### ARÊTES AMONT — QUI ÉCRIT LE MOT (vérifiées une par une, 21.08)
+
+    fuhrpark/repository.js l.416/427/475/478/496/532/536/545/552
+        --fpMelden--> notificationsRepository.sende  (hoch | normal)
+    fuhrpark/components/FuhrparkWaechter.jsx l.42
+        --sendeAlle--> (kritisch | hoch | normal), source tuevMeldungStufen [60,30,7]
+    verwaltung/components/VerwaltungBereich.jsx l.76
+        --sende--> (hoch si ABGELAUFEN | wichtig si laeuft_ab)     <-- LE CAS PHARE
+    kraftstoff/logic.js#MAHN_STUFEN --KraftstoffWaechter l.58--> (normal|wichtig|kritisch)
+    kraftstoff/repository.js l.849/973/1228 --melde--> (normal)
+    abwesenheit/logic.js#AU_MAHN_STUFEN --AbwesenheitWaechter l.55--> (normal|wichtig|kritisch)
+    ln/klaerung.js l.108 · lohn/klaerung.js l.153 --melde--> (normal)
+    fahrgemeinschaft/components/FgNichtOptimiert.jsx l.23 --sendeAlle--> (warnung)
+    fahrgemeinschaft/repository.js l.623 --melde--> (warnung)
+    unterkunft/repository.js l.391 / l.700 --melde--> (warnung)
+    notifications/ereignisse.js (tous les builders) --> (info | wichtig | kritisch)
+
+### ARÊTE COUPÉE — CE QUI N'ATTEINT PAS CE NŒUD (correction d'inventaire)
+
+    material/logic.js l.1767 (rueckgabe_faellig, "hoch")
+    material/logic.js l.1786 (nachbestellen, "hoch"|"mittel")
+    material/logic.js l.1821 (ausgeben_geplant, "mittel")
+        --> materialVorschlaege --> MaterialVorschlaege.jsx (kf-chip) + VOR_RANG
+        ==> VORSCHLÄGE, PAS DES NOTIFICATIONS. N'atteignent JAMAIS `nc-item`.
+        La ligne de file l.172 les comptait à tort ; l'arête n'existe pas.
+
+### ARÊTES AVAL — QUI LIT LE MOT
+
+    n.prioritaet --> NotificationCenter.jsx l.47 --prioKlasse--> "nc-item p-X"
+                 --> styles.js l.1937-1939 (.p-kritisch/.p-wichtig/.p-info)
+                 --> border-left-color + .nc-dot background
+                 --> ECRAN : cloche du profil (39 items mesures le 21.08)
+
+    n.prioritaet --> notifications/logic.js#istOffen l.121-126     <-- AUTRE LECTEUR
+                 --> #gruppiere l.141-147 (zuErledigen | infos)
+                 --> NotificationCenter.jsx l.47 classe `erledigt`
+                 --> styles.js l.1940 (opacity:.6) + compteur de la cloche
+        ==> CE LECTEUR N'A PAS ETE TOUCHE. Il ignore exactement les memes mots
+            (`hoch`, `normal`, `warnung` --> false). Mesure : les 8 items
+            concernes portaient TOUS `erledigt`. Ligne `P2` ouverte.
+
+    g.stufe --> NotificationCenter.jsx l.87-88 (ternaire) --> "nc-gruppe p-X"
+        ==> NON TOUCHE (Q12 gelee). Re-mesure apres correctif : 12 en-tetes
+            sur 12 toujours `p-info`, comme avant.
+
+### ARÊTE DE DÉRIVATION — POURQUOI LA TABLE N'EST PAS NEUVE
+
+    lib/aktionen.js#PRIO_WORT { hoch: "wichtig" }   --> prioKlasse("hoch") = "wichtig"
+    NotificationCenter.jsx l.87-88 (stufe hoch -> p-wichtig, reste -> p-info)
+    koordination/logic.js#TODO_PRIO ["info","wichtig","kritisch"] + l.96 "Unbekannte Priorität"
+        ==> trois declarations concordantes de l'application elle-meme.
+
+### CE QUE CETTE TOPOLOGIE REND `STALE`
+
+**Rien.** Aucun `PASS` antérieur ne dépend de la couleur d'un bord de
+notification : les preuves de la cloche portent sur des **compteurs**, des
+**titres** et des **textes** (`n°144`, `n°163`, `n°234`, TEST 62 ③, TEST 63 ①),
+et toutes ont été relues intactes ce tick — cloche **84 → 84**, 39 items, mêmes
+titres. La seule preuve qui citait une classe est celle de la l.171 (Q12), et
+elle porte sur `nc-gruppe`, **non touché et re-mesuré identique**.
