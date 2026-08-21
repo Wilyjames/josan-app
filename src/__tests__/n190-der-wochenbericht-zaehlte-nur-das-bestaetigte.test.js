@@ -220,6 +220,15 @@ describe("n°190 · KETTE — les compteurs et les listes voient enfin la même 
   it("⑬ ⭐ les appelants qui CALCULENT n'ont pas été touchés", () => {
     // Zahlen-Cockpit (1692/1697) et Verlauf (8642) appellent sans options.
     expect(CODE.includes("computeWeek(w).net/60"), "le Zahlen-Cockpit").toBe(true);
-    expect(CODE.includes("computeWeek(w).perMA[name]"), "le Verlauf par MA").toBe(true);
+    // n°321 (21.08) — CE PIN A ÉTÉ AJUSTÉ, ET SON INTENTION EST INTACTE. Il
+    // épinglait la chaîne `computeWeek(w).perMA[name]`. Le Verlauf lit
+    // désormais `perMA[namensSchluessel(name)]` : un homme dont le nom des
+    // Stammdaten diverge d'une espace voyait ONZE semaines à zéro. Ce qui
+    // était et reste vérifié ICI, c'est que ce lecteur appelle `computeWeek`
+    // SANS options — donc sur la base « zählend », celle de la paie.
+    expect(CODE.match(/computeWeek\(w\)\.perMA\[[^\]]*name[^\]]*\]/),
+      "le Verlauf par MA appelle toujours sans options").not.toBeNull();
+    expect(CODE.includes("computeWeek(w,(e)=>e.ab||e.gm,{basis:\"geplant\"}).perMA"),
+      "et il n'est pas passé en base « geplant » au passage").toBe(false);
   });
 });

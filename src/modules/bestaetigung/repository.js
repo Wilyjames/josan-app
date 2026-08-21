@@ -347,7 +347,8 @@ const _rueckRepositoryRoh = {
     const k = wKey(rueck.tag, rueck.name);
     const alt = conf2[k] || { schichten: {} };
     const alle = weekEinsaetze(week)
-      .filter((e) => (e.wirk.zaehlt || e.unbestaetigt) && e.name === rueck.name)
+      // n°321 : même appariement que `rueck.js` — retour SAISI contre cellule.
+      .filter((e) => (e.wirk.zaehlt || e.unbestaetigt) && gleicherName(e.name, rueck.name))
       .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday) }));
     const anwendungen = gedeckteEinsaetze(week, rueck)
       .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday) }));

@@ -29,7 +29,30 @@ export const clean=(x)=>String(x??"").replace(/\s+/g," ").trim();
 //  au-delà de la convention existante inventerait une règle métier ; celui-ci
 //  se contente de la faire lire par tout le monde.
 // ============================================================
-export const gleicherName=(a,b)=>clean(a)===clean(b);
+// ============================================================
+//  21.08 · DÉFAUT n°321 — `gleicherName` EST SANS POUVOIR SUR UNE CLÉ D'INDEX.
+//
+//  Le n°320 a fait lire la question « est-ce le même homme ? » par tous ceux
+//  qui la POSAIENT. Mais une moitié de l'application ne la pose pas : elle se
+//  sert du nom comme CLÉ — `perMA[name]`, `map.set(ma.name,…)`,
+//  `arbzg[name+"|"+tag]`. Là, rien n'est comparé, donc rien ne peut être
+//  élargi : un `Map` ne pardonne pas une espace.
+//
+//  Mesuré en production le 21.08 sur `T14-MA-B` : le nom des Stammdaten porte
+//  une espace finale, `weekEinsaetze` (l. 247) rend un nom déjà `clean`é —
+//  la clé est POSÉE propre et DEMANDÉE brute. Onze semaines d'heures à zéro
+//  au `Verlauf`, les puces `🤒 KRANK` / `🏖 URLAUB` éteintes au `Lohn-Monat`,
+//  et `Genommen 2026` qui remonte de 2 à 5 jours.
+//
+//  La règle sort donc sous DEUX visages d'une seule autorité : `gleicherName`
+//  quand on compare, `namensSchluessel` quand on indexe. Le second DÉFINIT le
+//  premier — ainsi les deux ne peuvent plus diverger, ce qui était très
+//  exactement le piège du n°319. Sémantique inchangée (`clean`, rien de
+//  plus : ni casse, ni accents, ni surnom) : on n'invente aucune règle
+//  métier, on la rend lisible par les deux moitiés de l'application.
+// ============================================================
+export const namensSchluessel=(x)=>clean(x);
+export const gleicherName=(a,b)=>namensSchluessel(a)===namensSchluessel(b);
 export const isX=(x)=>["x","X","1","ja","JA","Ja","✓"].includes(clean(x));
 export const euro=(n)=>`${Number(n||0).toFixed(2).replace(".",",")} €`;
 // ============================================================

@@ -110,7 +110,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
       // « Adresse prüfen » — nominatif, persistant, notifié à la Verwaltung.
       const ungeo = [];
       for (const p of [...r.vorschlaege.flatMap((v) => [v.fahrer, ...v.mitfahrer]), ...r.alleine])
-        if (p && p.start && koords[p.start] === null && !ungeo.some((x) => x.name === p.name))
+        if (p && p.start && koords[p.start] === null && !ungeo.some((x) => gleicherName(x.name, p.name)))
           ungeo.push({ ...p, grund: "Adresse nicht auffindbar — Adresse prüfen" });
       r.adressePruefen = [...r.adressePruefen, ...ungeo];
       for (const p of r.adressePruefen) {

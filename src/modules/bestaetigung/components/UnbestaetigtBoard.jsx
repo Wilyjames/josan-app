@@ -324,7 +324,7 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
       <div className="sec-b">
       {ub.offeneRueck.length ? ub.offeneRueck.map((r) => {
         const einsatz = r.umfang === "schicht"
-          ? weekEinsaetze(week).find((e) => e.name === r.name && sKey(e) === r.schichtKey)
+          ? weekEinsaetze(week).find((e) => gleicherName(e.name, r.name) && sKey(e) === r.schichtKey)
           : null;
         return (<div key={r.id} className="ub-rk">
           <div className="ub-rk-main">

@@ -13,7 +13,7 @@
 //  notes, charge, disponibilités) sont passées en argument au lieu d'être
 //  capturées par la fermeture du composant.
 // ============================================================
-import { slug, clean } from "./format.js";
+import { slug, clean, namensSchluessel } from "./format.js";
 import { isoDay, dayDate } from "./dates.js";
 import { maByName, rateFor } from "./lohn.js";
 import { weekEinsaetze, geplanteSchicht } from "./woche.js";
@@ -41,9 +41,14 @@ export function arbzgMap(week) {
   // tout Einsatz nommé et horodaté. Mesuré : une nuit STORNIERT du samedi
   // faisait afficher « ⚠ <11H RUHE » sur le dimanche suivant.
   const E = weekEinsaetze(week).filter((e) => e.name && e.von && e.bis && geplanteSchicht(e));
-  const byName = {}; E.forEach((e) => { (byName[e.name] = byName[e.name] || []).push(e); });
+  // n°321 — LA CLÉ `nom|jour` SE NORMALISE DES DEUX CÔTÉS. Elle est posée ici
+  // avec le nom de la CELLULE (déjà `clean`é) et demandée par les deux
+  // assistants (`kandidatScore`, `kandidatBegruendung`) avec le nom des
+  // STAMMDATEN, qui ne l'est pas. Un avertissement ArbZG qui manque est un
+  // avertissement de SÉCURITÉ qui manque.
+  const byName = {}; E.forEach((e) => { const k = namensSchluessel(e.name); (byName[k] = byName[k] || []).push(e); });
   Object.values(byName).forEach((list) => {
-    const nm = list[0].name; const perDay = {};
+    const nm = namensSchluessel(list[0].name); const perDay = {};
     list.forEach((e) => { perDay[e.tag] = (perDay[e.tag] || 0) + (e.net || 0); });
     Object.entries(perDay).forEach(([d, mins]) => {
       if (mins > 600) { const k = nm + "|" + d; out[k] = out[k] || []; if (!out[k].includes(">10h")) out[k].push(">10h"); }
@@ -216,11 +221,17 @@ export function kandidatScore(name, ctx = {}, { datum = null, tag = null, funkti
     ? notenBeitrag(zuv.werte && zuv.werte[m.id] != null ? zuv.werte[m.id] : zuv.median)
     : 0;
   const satz = m ? rateFor(sd, m.id, funktion) : 0;
-  const wl = monatsMinuten[name] || 0;
+  // n°321 : les trois cartes ci-dessous sont indexées PAR NOM et remplies
+  // depuis le plan ; `name` arrive ici depuis les Stammdaten. Même autorité
+  // des deux côtés, sinon la charge du mois, celle de la semaine et
+  // l'avertissement ArbZG valent zéro pour l'homme dont le nom diverge — et
+  // il remonte en tête du classement précisément parce qu'il paraît libre.
+  const nk = namensSchluessel(name);
+  const wl = monatsMinuten[nk] || 0;
   const nh = adresse ? (NAEHE_BONUS[naehe(startVon(sd, name), adresse).stufe] || 0) : 0;
   const exp = datum ? expiredCerts(qualis, name, datum, m && m.id).length : 0;
-  const az = tag != null ? ((arbzg[name + "|" + tag] || []).length) : 0;
-  const wh = wochenMinuten[name] || 0;
+  const az = tag != null ? ((arbzg[nk + "|" + tag] || []).length) : 0;
+  const wh = wochenMinuten[nk] || 0;
   // Wortlaut (30) : le TITRE d'abord. Son poids écrase tout le reste — aucune
   // addition de bonne note, de bas tarif et de proximité ne doit faire passer
   // devant quelqu'un qui n'a pas le Schein de la fonction.

@@ -6,7 +6,7 @@
 //  ne montre QUE ceux-là. Chaque trouvaille porte le nom du Mitarbeiter
 //  et de quoi la vérifier — jamais un chiffre corrigé en douce.
 // ============================================================
-import { clean, euro } from "../../lib/format.js";
+import { clean, euro, gleicherName } from "../../lib/format.js";
 import { isoDay } from "../../lib/dates.js";
 
 const norm = (s) => clean(s).toLowerCase();
@@ -41,8 +41,12 @@ export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
   statusMap = null, sd = null } = {}) {
   const h2 = (min) => Math.round(((+min || 0) / 60) * 100) / 100;
   return (res.rows || []).map((r) => {
-    const vor = vorschuesse.filter((v) => v.name === r.name || v.mitarbeiterId === r.maId);
-    const kr = kraftstoff.filter((k) => k.name === r.name || k.mitarbeiterId === r.maId);
+    // n°321 : le nom d'une avance ou d'un ticket carburant est SAISI ; celui
+    // de la ligne de paie vient de la cellule du plan. La branche par `maId`
+    // ne rattrape rien quand l'objet n'en porte pas — et le Prüfassistent est
+    // précisément la porte qui doit VOIR avant qu'on clôture le mois.
+    const vor = vorschuesse.filter((v) => gleicherName(v.name, r.name) || (r.maId && v.mitarbeiterId === r.maId));
+    const kr = kraftstoff.filter((k) => gleicherName(k.name, r.name) || (r.maId && k.mitarbeiterId === r.maId));
     const ma = ((sd && sd.mitarbeiter) || []).find((m) => m.id === r.maId) || {};
     return {
       maId: r.maId, name: r.name,

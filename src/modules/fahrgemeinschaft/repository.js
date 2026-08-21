@@ -5,7 +5,7 @@
 //  sérialisée empêche qu'ils s'écrasent. Chaque acte est tracé (§1).
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
-import { clean } from "../../lib/format.js";
+import { clean, gleicherName } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { isoDay } from "../../lib/dates.js";
@@ -112,7 +112,9 @@ const _roh = {
     if (!f) throw new Error("Fahrt nicht gefunden.");
     // « déjà assis » se juge AVANT « complet » : remonter dans sa propre
     // voiture n'est pas un problème de place, c'est un doublon.
-    const schon = (f.mitfahrer || []).some((m) => (maId && m.maId === maId) || (name && m.name === name));
+    // n°321 : « est-il déjà assis ? » est une question d'identité. Répondre
+    // « non » à l'octet près, c'est l'asseoir deux fois et manger une place.
+    const schon = (f.mitfahrer || []).some((m) => (maId && m.maId === maId) || (name && gleicherName(m.name, name)));
     if (schon) throw new Error("Sitzt schon in diesem Auto.");
     if (freiePlaetze(f) < 1) throw new Error("Kein freier Platz — Auto ist voll.");
     const neu = { ...f, mitfahrer: [...(f.mitfahrer || []), { maId: maId || null, name: name || "" }] };
@@ -127,8 +129,10 @@ const _roh = {
     const alt = await _roh.liste();
     const f = alt.find((x) => x.id === id);
     if (!f) throw new Error("Fahrt nicht gefunden.");
+    // n°321 : et « descendre » est la même question. Un nom qui diverge d'une
+    // espace laissait le passager dans la voiture après son propre geste.
     const neu = { ...f, mitfahrer: (f.mitfahrer || []).filter((m) =>
-      m.maId !== maIdOderName && m.name !== maIdOderName) };
+      m.maId !== maIdOderName && !gleicherName(m.name, maIdOderName)) };
     await sSet(FAHRG_KEY, { fahrten: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "ausgestiegen", akteur,
       ref: id, details: { wer: maIdOderName, ziel: f.baustelle, datum: f.datum } });

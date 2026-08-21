@@ -23,6 +23,7 @@
 //  lohn_abrechnungen, PLAN-V2 §2.7).
 // ============================================================
 import { lohnVoll, zuschlaegeFuer, statusWirkung, maByName, kategorienLohn, geldLinie, istEinsatz, ZUSCHLAG_DEF, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS } from "../../lib/lohn.js";
+import { gleicherName, namensSchluessel } from "../../lib/format.js";
 import { zuschlaegeErlaubt } from "../../lib/vertrag.js";
 import { isoDay, dateLabel, monthKey, monthLabel, isoWeek } from "../../lib/dates.js";
 import { wochenStatus } from "../bestaetigung/logic.js";
@@ -236,7 +237,15 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
     if (monat && monthKey(e.date) !== monat) continue;
     if (!zaehltMit(e, K, statusMap)) continue;
     const L = lohnEinsatz(sd, K, e, ist[e.id]);
-    const A = map[e.name] || (map[e.name] = neuA(e.name));
+    // n°321 — DEUX PORTES REMPLISSENT CETTE CARTE, ET ELLES NE POSAIENT PAS LA
+    // MÊME CLÉ. Ici le nom de la CELLULE du plan (déjà `clean`é par
+    // weekEinsaetze) ; vingt lignes plus bas, celui des STAMMDATEN, qui ne
+    // l'est pas. Une espace finale, et le même homme obtenait DEUX lignes :
+    // ses heures sur l'une, ses absences PAYÉES (Urlaub/Krank/UP/Feiertag)
+    // sur l'autre — donc les puces `🤒`/`🏖` éteintes sur la ligne qu'on
+    // regarde. La clé est un nom : elle passe par l'autorité unique.
+    const k = namensSchluessel(e.name);
+    const A = map[k] || (map[k] = neuA(e.name));
     A.count += 1;
     A.netMin += L.netMin;
     // n°229 : les heures en DÉCIMAL, arrondies par ligne PUIS sommées —
@@ -263,7 +272,9 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
       const ma = maByName(sd || {}, name);
       const kl = kategorienLohn(sd, ma || { name }, kats || []);
       if (!kl.stunden && !Object.keys(kl.je).length) continue; // rien à documenter
-      const A = map[name] || (map[name] = neuA(name));
+      // n°321 : la SECONDE porte de la même carte — même autorité sur la clé.
+      const k = namensSchluessel(name);
+      const A = map[k] || (map[k] = neuA(name));
       A.katStunden = kl.stunden;             // heures PAYÉES (h)
       A.katBetrag = kl.betrag;               // € au Grundlohn nu
       A.katJe = kl.je;                       // détail par catégorie (aussi non payées)
@@ -331,7 +342,9 @@ export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode 
   const K = normLohnKonfig(konfig);
   const groups = {};
   for (const e of einsaetze) {
-    if (!e || e.name !== name || !e.date) continue;
+    // n°321 : `name` vient des Stammdaten, `e.name` de la cellule du plan —
+    // deux saisies, une seule question. Même autorité que `maByName`.
+    if (!e || !gleicherName(e.name, name) || !e.date) continue;
     if (!zaehltMit(e, K, statusMap)) continue;
     const key = periodenKey(e.date, periode);
     if (key == null) continue;
@@ -422,7 +435,8 @@ export function maMonatDetail({ einsaetze = [], sd, konfig, ist = {}, name, mona
   const K = normLohnKonfig(konfig);
   const rows = [];
   for (const e of einsaetze) {
-    if (!e || e.name !== name || !e.date) continue;
+    // n°321 : idem — le détail du PDF ne peut pas voir moins que le Verlauf.
+    if (!e || !gleicherName(e.name, name) || !e.date) continue;
     if (monat && monthKey(e.date) !== monat) continue;
     if (!zaehltMit(e, K, statusMap)) continue;
     rows.push({ ...e, L: lohnEinsatz(sd, K, e, ist[e.id]) });

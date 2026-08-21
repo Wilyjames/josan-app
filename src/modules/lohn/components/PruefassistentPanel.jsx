@@ -11,7 +11,7 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { euro, clean } from "../../../lib/format.js";
+import { euro, clean, gleicherName } from "../../../lib/format.js";
 import { heuteIso } from "../../../lib/dates.js";
 import { lohnAnomalien, lohnSimulation, lohnErklaerung, gemischteStunden, lohnZeilenAus } from "../pruefassistent.js";
 
@@ -130,7 +130,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
                   );
                 })}
                 {erklaertFuer === name && (() => {
-                  const z = zeilen.find((x) => x.name === name) || {};
+                  const z = zeilen.find((x) => gleicherName(x.name, name)) || {};
                   const stundensatz = z.stunden > 0 ? Math.round((z.brutto / z.stunden) * 100) / 100 : 0;
                   const e = lohnErklaerung({ grundlohn: stundensatz, stunden: z.stunden });
                   return (

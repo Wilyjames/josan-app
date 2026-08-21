@@ -18,7 +18,7 @@
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
-import { euro, fmtH } from "../../../lib/format.js";
+import { euro, fmtH, gleicherName, namensSchluessel } from "../../../lib/format.js";
 import { dateLabel, monthKey, monthLabel, dayDate, DAYS_S, heuteIso } from "../../../lib/dates.js";
 import { allEinsaetze, FUNKTIONEN } from "../../../lib/woche.js";
 import { setPausenregel, maByName, einsatzAnzeigeTotal, ZUSCHLAG_DEF, lohnartFuerRegel, mitFestenLohnarten, lohnartKollisionen } from "../../../lib/lohn.js";
@@ -145,7 +145,11 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     const feiertage = (sd.zuschlaege && sd.zuschlaege.feiertage) || [];
     for (const ma of (sd.mitarbeiter || [])) {
       const kats = kategorienAusDaten({ monat: mk, ma, antraege, schulungen, feiertage, einsaetze });
-      if (kats.length) map.set(ma.name, kats);
+      // n°321 : cette carte est posée sous le nom des STAMMDATEN et demandée
+      // (l. 396) sous le nom de la ligne de paie, qui vient de la cellule du
+      // plan. Une espace de différence éteignait les puces `🤒 KRANK` et
+      // `🏖 URLAUB` — c'est-à-dire le signal visible d'absences PAYÉES.
+      if (kats.length) map.set(namensSchluessel(ma.name), kats);
     }
     return map;
   }, [antraegeQ.data, vwQ.data, sd, mk, einsaetze]);
@@ -393,7 +397,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
                 </tr></thead>
                 <tbody>
                   {resA.rows.filter((A) => sucheTrifft(suche, A.name)).map((A) => (
-                    <FragmentRow key={A.name} A={A} offen={!!open[A.name]} kats={katsJeMa.get(A.name)}
+                    <FragmentRow key={A.name} A={A} offen={!!open[A.name]} kats={katsJeMa.get(namensSchluessel(A.name))}
                       onToggle={() => setOpen({ ...open, [A.name]: !open[A.name] })} />
                   ))}
                   <tr className="st-sum">
@@ -521,7 +525,10 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
       proMonat.set(m, (proMonat.get(m) || 0) + (+betrag || 0));
     };
     for (const a of ((vq.data || {}).antraege) || []) {
-      if (!a || a.typ !== "vorschuss" || a.name !== name) continue;
+      // n°321 : le nom de l'Antrag est SAISI, celui du Verlauf vient des
+      // Stammdaten. Une avance qu'on ne retrouve pas est une avance qu'on ne
+      // retient pas — l'invariant MONEY, dans le sens qui profite au salarié.
+      if (!a || a.typ !== "vorschuss" || !gleicherName(a.name, name)) continue;
       const liste = Array.isArray(a.abzuege) && a.abzuege.length
         ? a.abzuege
         : (a.status === "abgezogen"

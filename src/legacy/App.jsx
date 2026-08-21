@@ -13,7 +13,7 @@ import { setVerlaufAkteur, logEreignis, verlaufAkteur } from "../lib/verlauf.js"
 import { schichtStatusSpur } from "../lib/planspur.js";
 import { wochenFenster, inBloecken, ordneNachIndex } from "../lib/ladeplan.js";
 import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";
-import { emLow, tsLabel, clean, gleicherName, isX, euro, parseHM, fmtH, initials, normTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
+import { emLow, tsLabel, clean, gleicherName, namensSchluessel, isX, euro, parseHM, fmtH, initials, normTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
 import { planNachricht, planNachrichtenAlle, findetStatt } from "../lib/planNachricht.js";
 import { urlaubsAnspruchStandard } from "../lib/vertrag.js";
 import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, urlaubAnspruchAnzeige, urlaubRestAnzeige, uebertragGueltig, belegteTageAusFakten, urlaubGenommenEffektiv } from "../modules/verwaltung/logic.js";
@@ -2464,14 +2464,18 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const withE=[...new Set(E.map(e=>e.name))];
   const dayCount={};const dayWo={};E.forEach(e=>{if(!e.gm)return;const k=e.gm+"|"+e.tag;dayCount[k]=(dayCount[k]||0)+1;(dayWo[k]||(dayWo[k]=new Set())).add(e.baustelle||"?");});
   const monthH={};allEinsaetze(data).forEach(x=>{if(!x.wirk.zaehlt)return;const dd=dayDate(x.monday,x.tag);
-    if(dd&&week.monday&&monthKey(dd)===monthKey(revDate(week.monday)||dd))monthH[x.name]=(monthH[x.name]||0)+x.net;});
+    // n°321 : carte indexée par nom, remplie depuis le plan et lue (l. 3347)
+    // avec un nom de Stammdaten — même autorité des deux côtés.
+    if(dd&&week.monday&&monthKey(dd)===monthKey(revDate(week.monday)||dd)){const k=namensSchluessel(x.name);monthH[k]=(monthH[k]||0)+x.net;}});
   // Auslastung der ANGEZEIGTEN Woche je Mitarbeiter (Wortlaut §10: nicht überlasten).
   const weekH=weekAuslastung(week);
   const noten=data.stammdaten.noten||{};
   const AUSL_C={ok:C.green,warn:C.amber,over:C.red};
   const NOTE_C={gut:C.green,mittel:C.amber,schwach:C.red};
   // Wochen-Auslastung als Chip (Σ h/W, Ampel). Nur bei geplanten Stunden.
-  const auslChip=(name)=>{const wh=name&&weekH[name];if(!wh)return null;
+  // n°321 : `weekAuslastung` pose désormais ses clés sous l'autorité unique —
+  // cette porte-ci les demande de la même façon, quel que soit l'appelant.
+  const auslChip=(name)=>{const wh=name&&weekH[namensSchluessel(name)];if(!wh)return null;
     return<span className="wchip" title={`${tt("Auslastung diese Woche")} — ${tt("Referenz ArbZG")} ${AUSLASTUNG_SEUIL_H} h/W`}
       style={{background:C.lineSoft,color:AUSL_C[auslastungStufe(wh)]}}>Σ {fmtH(wh)} {tt("h/W")}</span>;};
   // RUHEZEIT — ArbZG §5 : onze heures entre la fin d'une Schicht et le début
@@ -2509,10 +2513,12 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   for(const v of ruheVerstoesse(data)){
     for(const e of [v.vonE,v.zuE]){
       if(!e)continue;
-      const k=`${v.name}|${e.weekTag}|${e.tag}`;
+      const k=`${namensSchluessel(v.name)}|${e.weekTag}|${e.tag}`;
       const p=ruheJeTag[k]||(ruheJeTag[k]={n:0,min:99});
       p.n++;if(v.gap<p.min)p.min=v.gap;}}
-  const ruheChip=(name,weekTag,tag)=>{const r=name&&ruheJeTag[`${name}|${weekTag}|${tag}`];if(!r)return null;
+  // n°321 : clé de personne des deux côtés — l'avertissement de repos ne peut
+  // pas dépendre d'une espace.
+  const ruheChip=(name,weekTag,tag)=>{const r=name&&ruheJeTag[`${namensSchluessel(name)}|${weekTag}|${tag}`];if(!r)return null;
     return<span className="wchip" title={`${tt("Ruhezeit unter 11 h zwischen zwei Schichten")} — ${tt("Referenz ArbZG")} §5`}
       style={{background:C.lineSoft,color:C.red}}>⏱ {r.min.toFixed(1)} h</span>;};
   // Leistungsnote als Chip (★, Ampel). Nur Dispo/Leitung — nie beim Mitarbeiter.
@@ -3344,7 +3350,12 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               .map(n=>({n,grund:isAbsent(abs,n,dd)||(busy.has(n)?tt("schon eingeplant"):tt("nicht verfügbar"))})).slice(0,6);
             const row=(n)=>{const m=maByName(data.stammdaten,n);const nh=naeheVon(n,bAddr);
               const satz=kandidatSatz(n);const st=m&&noteStufe(noten[m.id]);
-              const exp=m?expiredCerts(qualis,n,dd,m.id):[];const az=(arbzg[n+"|"+d])||[];const wl=monthH[n]||0;
+              // n°321 : `n` vient de `maNames` (Stammdaten) ; `arbzg` et
+              // `monthH` sont posées depuis le plan. Sans clé normalisée, le
+              // candidat dont le nom diverge paraît libre de toute charge et
+              // sans avertissement ArbZG — donc recommandé en premier.
+              const nK=namensSchluessel(n);
+              const exp=m?expiredCerts(qualis,n,dd,m.id):[];const az=(arbzg[nK+"|"+d])||[];const wl=monthH[nK]||0;
               const warumK=`${bi}_${d}_${n}`;
               return(<div key={n} className="team-pill" style={{alignItems:"center",flexWrap:"wrap"}}>
                 {vOf(n)==="plus"&&<b style={{color:C.green,marginRight:3}} title={tt("möchte arbeiten")}>✋</b>}
@@ -4735,7 +4746,10 @@ function MonatView({data,ist}){
     const dk={};
     list.forEach(e=>{net+=e.net;if(e.kritisch)kritisch++;if(e.auto)autoN++;
       const v=lohnVoll(sd,e,e.date,ist&&ist[e.id]).total;eur+=v;
-      const A=perMA[e.name]=perMA[e.name]||{count:0,net:0,eur:0};A.count++;A.net+=e.net;A.eur+=v;
+      // n°321 : « Aktive Mitarbeiter » se compte par PERSONNE. Un homme écrit
+      // de deux façons faisait deux lignes et deux têtes dans le KPI.
+      const nK=namensSchluessel(e.name);
+      const A=perMA[nK]=perMA[nK]||{count:0,net:0,eur:0};A.count++;A.net+=e.net;A.eur+=v;
       if(e.funktion){const F=perFn[e.funktion]=perFn[e.funktion]||{count:0,net:0,eur:0};F.count++;F.net+=e.net;F.eur+=v;}
       const B=perB[e.baustelle]=perB[e.baustelle]||{count:0,net:0};B.count++;B.net+=e.net;
       if(e.status)status[e.status]=(status[e.status]||0)+1;
@@ -6825,7 +6839,12 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
   const list=all.filter(e=>monthKey(e.date)===mk&&(!nurOk||e.status==="Erfolgreich"||e.status==="Ausfallschicht bezahlt"));
   const rows=useMemo(()=>{const m={};
     list.forEach(e=>{const L=lohnVoll(sd,e,e.date,ist&&ist[e.id]);
-      const A=m[e.name]=m[e.name]||{count:0,net:0,grund:0,zu:0,brutto:0,noRate:0,rows:[],zuschlaege:{}};
+      // n°321 : le jumeau legacy du défaut mesuré au module. Cette carte est
+      // remplie ICI avec le nom de la CELLULE et, vingt lignes plus bas, avec
+      // celui des STAMMDATEN (`m[ma.name]`) : une espace de différence, et les
+      // absences PAYÉES du mois atterrissaient sur une seconde ligne.
+      const nK=namensSchluessel(e.name);
+      const A=m[nK]=m[nK]||{count:0,net:0,grund:0,zu:0,brutto:0,noRate:0,rows:[],zuschlaege:{}};
       // n°195 : les heures affichees doivent etre CELLES QUI SONT PAYEES.
       // `L.net` = les minutes que `lohnVoll` a effectivement retenues (le REEL
       // quand une Ist-Zeit existe, le plan sinon) ; `e.net` est toujours le
@@ -6853,7 +6872,9 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
       if(!kats.length)continue;
       const kl=kategorienLohn(sd,ma,kats);
       if(!kl.stunden&&!Object.keys(kl.je).length)continue;
-      const A=m[ma.name]=m[ma.name]||{count:0,net:0,grund:0,zu:0,brutto:0,noRate:0,rows:[],zuschlaege:{}};
+      // n°321 : la SECONDE porte de la même carte — même autorité sur la clé.
+      const nK=namensSchluessel(ma.name);
+      const A=m[nK]=m[nK]||{count:0,net:0,grund:0,zu:0,brutto:0,noRate:0,rows:[],zuschlaege:{}};
       A.katStunden=kl.stunden;A.katBetrag=kl.betrag;A.katJe=kl.je;}
     // n282 : le bloc UZ du n229 est RETIRE de cet ecran aussi. Wilfrid,
     // 19.08 (Wortlaut 154) : « les heures supplementaire vont au compteur » ·
@@ -9348,7 +9369,12 @@ function MaStunden({data,name}){
   const monat=all.filter(e=>monthKey(e.date)===mkNow);
   const mNet=monat.reduce((s,e)=>s+e.net,0);
   // Verlauf — réutilise l'agrégat computeWeek existant (perMA) + regroupements Tag/Monat
-  const proWoche=useMemo(()=>data.weeks.map(w=>{const p=computeWeek(w).perMA[name];
+  // n°321 — MESURÉ À L'ÉCRAN LE 21.08 : `perMA` est indexé par un NOM. La clé
+  // est posée avec celui de la cellule du plan, demandée ici avec celui des
+  // Stammdaten. Une espace finale, et les ONZE semaines du Verlauf tombaient à
+  // `0 Einsätze · 0:00 h` — pendant que l'en-tête du même écran, corrigé par
+  // le n°320, continuait d'afficher `15:00 h · 2 Einsätze`.
+  const proWoche=useMemo(()=>data.weeks.map(w=>{const p=computeWeek(w).perMA[namensSchluessel(name)];
     return{tag:w.tag,label:weekLabel(w),n:p?p.count:0,net:p?p.net:0};}),[data,name]);
   const proTag=useMemo(()=>{const m={};all.forEach(e=>{const k=isoDay(e.date);
     const o=m[k]=m[k]||{date:e.date,net:0,n:0,bst:new Set()};o.net+=e.net;o.n++;o.bst.add(e.baustelle);});

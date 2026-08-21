@@ -17,7 +17,7 @@ import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { backendFuer } from "../../data/backendFlag.js";
 import { baueChatNachricht, sortNachrichten, chatBilanz, maBaustellen, direktKonvId } from "./logic.js";
-import { slug } from "../../lib/format.js";
+import { slug, gleicherName } from "../../lib/format.js";
 
 export const CHAT_KONV_KEY = (konvId) => "chat:konv:" + konvId;
 export const chatQK = (konvId) => ["chat", konvId];
@@ -339,6 +339,10 @@ export async function seedeDemoChat(data, michName = "Daniel Hebinger") {
 }
 
 function maByNameSafe(data, name) {
+  // n°321 : cette fonction est un `maByName` local, et elle répondait à
+  // l'octet près pendant que l'autorité de `lib/lohn.js` répond `gleicherName`
+  // (n°320). Deux réponses à la même question — le piège du n°319, une
+  // troisième fois. Même règle ici, sans rien élargir d'autre.
   const list = (data && data.stammdaten && data.stammdaten.mitarbeiter) || [];
-  return list.find((m) => m && m.name === name) || null;
+  return list.find((m) => m && gleicherName(m.name, name)) || null;
 }

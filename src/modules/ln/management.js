@@ -24,7 +24,7 @@
 // ============================================================
 import { weekEinsaetze } from "../../lib/woche.js";
 import { statusWirkung, isSakraFn, maByName } from "../../lib/lohn.js";
-import { isX, clean } from "../../lib/format.js";
+import { isX, clean, gleicherName } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { lnKey, mapStatus, traegtLn, deckenderLn } from "./logic.js";
 
@@ -388,7 +388,7 @@ export function lnBaustellenboxen(week, lnState = {}, sd = null) {
     const boxTeam = [];
     for (const d of aktiveTage)
       for (const p of eins.filter((x) => x.block === bi && x.tag === d))
-        if (p.name && !boxTeam.some((m) => m.name === p.name))
+        if (p.name && !boxTeam.some((m) => gleicherName(m.name, p.name)))
           boxTeam.push({ name: p.name, funktion: p.funktion });
     // Ansprechpartner de la box : 1er jour renseigné (nom · tél · mail).
     let ap = null;

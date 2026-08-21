@@ -198,8 +198,18 @@ describe("n°319 · ÉCRAN — la famille est refermée, site par site", () => {
 
   it("⑩ L'AUTORITÉ EST UNIQUE ET NOMMÉE — une seule définition, dans lib/format.js", () => {
     const FORMAT = readFileSync(new URL("../../../lib/format.js", import.meta.url), "utf8");
-    expect(FORMAT).toContain("export const gleicherName=(a,b)=>clean(a)===clean(b);");
+    // n°321 (21.08) — CE PIN A ÉTÉ AJUSTÉ, ET L'AUTORITÉ EN SORT RENFORCÉE.
+    // Il épinglait `clean(a)===clean(b)` en toutes lettres. Le n°321 a montré
+    // que `gleicherName` ne peut rien pour les sites qui INDEXENT par un nom
+    // (`perMA[name]`, `map.set(ma.name,…)`) : la règle sort donc sous un
+    // second visage, `namensSchluessel`, et `gleicherName` en DÉRIVE — c'est
+    // ce lien qui interdit désormais aux deux de diverger. Sémantique
+    // strictement inchangée : `namensSchluessel` EST `clean`, et la ligne
+    // ci-dessous le vérifie.
+    expect(FORMAT).toContain("export const namensSchluessel=(x)=>clean(x);");
+    expect(FORMAT).toContain("export const gleicherName=(a,b)=>namensSchluessel(a)===namensSchluessel(b);");
     expect(FORMAT.match(/export const gleicherName/g)).toHaveLength(1);
+    expect(FORMAT.match(/export const namensSchluessel/g)).toHaveLength(1);
   });
 });
 

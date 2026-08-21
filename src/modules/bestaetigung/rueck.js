@@ -19,6 +19,7 @@
 //      planungs_fall décisionnel.
 // ============================================================
 import { weekEinsaetze } from "../../lib/woche.js";
+import { gleicherName } from "../../lib/format.js";
 import { sKey, wKey, fingerprint, schichtEnde } from "./logic.js";
 import { BESTAETIGUNG_QUELLEN } from "./versionierung.js";
 
@@ -128,7 +129,10 @@ export function istRueckwirkend(week, rueck, jetzt = new Date()) {
 
 /** Einsätze zählenden couverts par le retour (semaine entière ou UNE Schicht). */
 export const gedeckteEinsaetze = (week, rueck) =>
-  weekEinsaetze(week).filter((e) => (e.wirk.zaehlt || e.unbestaetigt) && e.name === rueck.name &&
+  // n°321 : le nom du retour WhatsApp est SAISI par l'Einsatzplaner ; celui de
+  // la Schicht vient de la cellule. Ne pas les rapprocher, c'est perdre une
+  // confirmation que le Mitarbeiter a bel et bien donnée.
+  weekEinsaetze(week).filter((e) => (e.wirk.zaehlt || e.unbestaetigt) && gleicherName(e.name, rueck.name) &&
     (rueck.umfang === "woche" || sKey(e) === rueck.schichtKey));
 
 /** Applique le retour validé sur les entrées tri-état — LAST-WRITE-WINS.

@@ -9,7 +9,7 @@
 //    · kosten_positionen / schulungen / urlaub_konto
 //  Aucune I/O ici — le repository (kv/tables) branche ces fonctions.
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean, gleicherName } from "../../lib/format.js";
 import { isoDay } from "../../lib/dates.js";
 // n°235 : UNE seule autorité sur « qu'est devenu ce jour » — celle du Nachweis.
 import { einTagEineKategorie } from "../lohn/nachweis.js";
@@ -546,7 +546,13 @@ export function belegteTageAusFakten({ ma, antraege = [], buero = [], schulungen
     liste.push({ datum: String(b.datum).slice(0, 10), kuerzel: "Büro" });
   }
   for (const a of antraege || []) {
-    if (!a || a.status !== "genehmigt" || a.name !== ma.name) continue;
+    // n°321 — MESURÉ À L'ÉCRAN LE 21.08 : le nom de l'Antrag est SAISI, celui
+    // des Stammdaten est libre lui aussi. Une espace de différence, et cette
+    // carte rendait `{}` : `verdraengteUrlaubstage` ne trouvait plus rien,
+    // `Genommen 2026` remontait de 2 à 5 jours et la puce
+    // « GEBUCHT 5 · −3 VERDRÄNGT » s'éteignait. C'est le n°235 ressuscité par
+    // une espace — un solde de congés faux, donc de l'argent.
+    if (!a || a.status !== "genehmigt" || !gleicherName(a.name, ma.name)) continue;
     const kuerzel = a.typ === "krank" ? "Krank" : a.typ === "urlaub" ? "Urlaub" : null;
     if (!kuerzel) continue;
     for (const t of urlaubstageListe(a.von, a.bis)) liste.push({ datum: t, kuerzel });

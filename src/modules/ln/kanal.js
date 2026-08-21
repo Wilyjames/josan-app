@@ -15,6 +15,7 @@
 // ============================================================
 import { weekEinsaetze } from "../../lib/woche.js";
 import { maByName } from "../../lib/lohn.js";
+import { gleicherName } from "../../lib/format.js";
 // n°94 : « Sakra » signifie ici « responsable du Nachweis » — donc BÜP compris.
 import { traegtLn } from "./logic.js";
 
@@ -140,8 +141,11 @@ export function nachrichtenFuerLeser(store, { michId = null, michName = "" } = {
     const ziele = nachrichtZiele(m);
     if (!ziele.length) return true;
     if (michId && m.vonId === michId) return true;
-    if (michName && m.vonName === michName) return true;
-    return ziele.some((z) => (michId && z.id === michId) || (michName && z.name === michName));
+    // n°321 : « ce message m'est-il adressé ? » est une question d'identité.
+    // À l'octet près, un nom qui diverge d'une espace ne reçoit plus rien —
+    // et ne voit même plus ses PROPRES messages.
+    if (michName && gleicherName(m.vonName, michName)) return true;
+    return ziele.some((z) => (michId && z.id === michId) || (michName && gleicherName(z.name, michName)));
   });
 }
 

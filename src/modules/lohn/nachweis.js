@@ -23,6 +23,12 @@
 //  imprimée, à zéro, comme les autres majorations qu'un mois n'a pas gagnées.
 // ============================================================
 import { dayDate, isoDay } from "../../lib/dates.js";
+// n°321 : le Nachweis croise TROIS sources de noms — la cellule du plan
+// (`e.name`, déjà normalisée), les Stammdaten (`ma.name`, brutes) et les
+// Anträge (saisis). La question « est-ce le même homme ? » passe désormais ici
+// aussi par l'autorité unique : un Stundennachweis vide n'est pas un mois sans
+// travail, c'est un nom qu'on n'a pas su reconnaître.
+import { gleicherName } from "../../lib/format.js";
 import { rateFor, zuschlaegeFuer, maByName, zusatzFuer, kategorienLohn, geldLinie, zuschlagPflicht, istEinsatz, ZUSCHLAG_DEF } from "../../lib/lohn.js";
 import { funktionsCode, funktionsLabel, FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, zeitKategorie } from "../../lib/funktionen.js";
 import { vertragMitVolumen, vertragsart, zuschlaegeErlaubt, azkMonat } from "../../lib/vertrag.js";
@@ -199,7 +205,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   // ---------- 1. Les lignes journalières : les Einsätze du mois ----------
   const zeilen = [];
   for (const e of einsaetze) {
-    if (e.name !== name || !e.monday) continue;
+    if (!gleicherName(e.name, name) || !e.monday) continue;
     const d = dayDate(e.monday, e.tag);
     if (!d || isoDay(d).slice(0, 7) !== monat) continue;
     if (!e.wirk || !e.wirk.zaehlt) continue; // storniert / gelöscht / non confirmé : dehors
@@ -482,7 +488,7 @@ const einsatzMonat = (e) => {
  *  absences reviennent alors au document Büro (`nurBuero`). */
 export function nachweisAufteilung({ monat, name, kategorien = [], einsaetze = [] } = {}) {
   const bueroTage = (kategorien || []).filter(istBueroKategorie);
-  const eigene = (einsaetze || []).filter((e) => e && e.name === name && einsatzMonat(e) === monat);
+  const eigene = (einsaetze || []).filter((e) => e && gleicherName(e.name, name) && einsatzMonat(e) === monat);
   const nurBuero = bueroTage.length > 0 && eigene.length === 0;
   return {
     nurBuero, hatBuero: bueroTage.length > 0, hatBeides: bueroTage.length > 0 && eigene.length > 0,
@@ -579,7 +585,7 @@ export function azkJournalFuer({ name, sd, einsaetze = [], kategorienVon = () =>
   // une correction manuelle a été mémorisée pour lui.
   const set = new Set();
   for (const e of eig) {
-    if (e.name !== name) continue;
+    if (!gleicherName(e.name, name)) continue;
     // `date` est un objet Date côté app (LohnBereich), absent côté fixtures —
     // monday+tag reste la source de vérité du générateur.
     const d = e.date || dayDate(e.monday, e.tag);
@@ -709,7 +715,7 @@ export function nachweisReihe({ name, sd, einsaetze = [], kategorienVon = () => 
 export function einsatzTageVon(einsaetze = [], name, monat) {
   const tage = new Set();
   for (const e of einsaetze || []) {
-    if (!e || e.name !== name) continue;
+    if (!e || !gleicherName(e.name, name)) continue;
     if (e.wirk && !e.wirk.zaehlt) continue; // storniert/gelöscht : pas travaillé
     const d = e.date instanceof Date ? e.date : dayDate(e.monday, e.tag);
     if (!d || isNaN(d)) continue;
@@ -743,7 +749,7 @@ export function kategorienAusDaten({ monat, ma, antraege = [], schulungen = [], 
     }
   };
   for (const a of antraege) {
-    if (a.status !== "genehmigt" || a.name !== (ma && ma.name)) continue;
+    if (a.status !== "genehmigt" || !gleicherName(a.name, ma && ma.name)) continue;
     const kuerzel = a.typ === "krank" ? "Krank" : a.typ === "urlaub" ? "Urlaub" : null;
     if (!kuerzel) continue;
     jeTag(a.von, a.bis, (iso) => out.push({ datum: iso, kuerzel, stunden: stundenProTag }));
@@ -837,7 +843,7 @@ export function kategorienVerlauf({ ma, antraege = [], schulungen = [], buero = 
     if (b && b.maId === (ma && ma.id) && b.geprueft) span(b.datum, b.datum);
   }
   for (const a of antraege || []) {
-    if (!a || a.status !== "genehmigt" || a.name !== (ma && ma.name)) continue;
+    if (!a || a.status !== "genehmigt" || !gleicherName(a.name, ma && ma.name)) continue;
     if (a.typ !== "krank" && a.typ !== "urlaub") continue;
     span(a.von, a.bis);
   }

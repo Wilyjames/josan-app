@@ -1,4 +1,4 @@
-import { clean, gleicherName, isX, splitUhrzeit, parseHM, slug } from "./format.js";
+import { clean, gleicherName, namensSchluessel, isX, splitUhrzeit, parseHM, slug } from "./format.js";
 import { revDate, dayDate, isoDay } from "./dates.js";
 import { netMinutes, statusWirkung, maByName, isSakraFn } from "./lohn.js";
 import { psaFor, safeFor } from "./psa.js";
@@ -348,7 +348,12 @@ export function computeWeek(week,nameOf,opts){const E0=weekEinsaetze(week),BD=bl
   // (`zusagePflicht` exige `basis.zaehlt`, donc une annulée ne reçoit jamais
   // `unbestaetigt`) et garde ce qui est encore à venir.
   const E=E0.filter(opts&&opts.basis==="geplant"?geplanteSchicht:(e)=>e.wirk.zaehlt);
-  E.forEach(e=>{const n=nm(e);perMA[n]=perMA[n]||{count:0,net:0,fns:new Set()};perMA[n].count++;perMA[n].net+=e.net;
+  // n°321 — LA CLÉ DE `perMA` EST UN NOM, DONC ELLE SE NORMALISE. Elle est
+  // posée ici avec le nom de la CELLULE (déjà `clean`é par weekEinsaetze) et
+  // demandée ailleurs avec le nom des STAMMDATEN, qui, lui, ne l'est pas
+  // (`App.jsx` l. 9351). Une espace finale aux Stammdaten, et les onze semaines
+  // du Verlauf tombaient à zéro. On pose la clé sous l'autorité unique.
+  E.forEach(e=>{const n=namensSchluessel(nm(e));perMA[n]=perMA[n]||{count:0,net:0,fns:new Set()};perMA[n].count++;perMA[n].net+=e.net;
     if(e.funktion){perMA[n].fns.add(e.funktion);perFn[e.funktion]=perFn[e.funktion]||{count:0,net:0};perFn[e.funktion].count++;perFn[e.funktion].net+=e.net;}});
   BD.forEach(b=>{if(b.status)status[b.status]=(status[b.status]||0)+1;});
   // Doppelschicht : se juge sur le PLAN (une double réservation doit se voir
@@ -356,7 +361,9 @@ export function computeWeek(week,nameOf,opts){const E0=weekEinsaetze(week),BD=bl
   const dk={};E0.filter(geplanteSchicht).forEach(e=>{if(!e.gm)return;const k=`${e.gm}|${e.tag}`;(dk[k]=dk[k]||[]).push(e);});
   const doppel=Object.entries(dk).filter(([,l])=>l.length>1).map(([k,list])=>({name:k.split("|")[0],tag:+k.split("|")[1],list}));
   const pend=BD.filter(b=>statusWirkung(b.status).pending);
-  return{schichten:E.length,net:E.reduce((s,e)=>s+e.net,0),bstTage:BD.length,maCount:new Set(E.map(e=>nm(e))).size,
+  // n°321 : « combien de personnes ? » se compte sous la même autorité que la
+  // clé de `perMA` — sinon un homme écrit de deux façons compte pour deux.
+  return{schichten:E.length,net:E.reduce((s,e)=>s+e.net,0),bstTage:BD.length,maCount:new Set(E.map(e=>namensSchluessel(nm(e)))).size,
     // 508/509 : un jour STORNIERT n'exige aucun Nachweis (ni LN ni RE) ; un Ausfall
     // (bezahlt/unbezahlt) reste dû → seul « Storniert » sort de l'obligation.
     perMA,perFn,status,kritisch:BD.filter(b=>b.kritisch).length,
@@ -430,7 +437,10 @@ export function sakraOf(week,bi,d,sd,eins){
 export function weekAuslastung(week){const m={};
   // Charge PLANIFIÉE : une Schicht pas encore confirmée pèse déjà sur la
   // semaine du MA — l'assistant ne doit pas surplanifier en attendant le vert.
-  weekEinsaetze(week).forEach(e=>{if(geplanteSchicht(e))m[e.name]=(m[e.name]||0)+e.net;});return m;}
+  // n°321 : clé de personne → autorité unique. Elle est lue par `auslChip`
+  // (`App.jsx` l. 2474) et par les deux assistants de planification avec un nom
+  // de Stammdaten, qui n'est pas normalisé à la source.
+  weekEinsaetze(week).forEach(e=>{if(geplanteSchicht(e)){const k=namensSchluessel(e.name);m[k]=(m[k]||0)+e.net;}});return m;}
 // Ampel zur Wochen-Auslastung. Referenz ArbZG §3: max. Ø 48 h/Woche.
 // grün < warnH · orange warnH..seuil · rot >= seuil.  Eingabe: Minuten.
 export const AUSLASTUNG_SEUIL_H=48;
@@ -502,7 +512,9 @@ export function ruheVerstoesse(data,fromD,toD){
     const a=parseHM(e.von||""),b=parseHM(e.bis||"");if(a==null||b==null)return;
     const s=new Date(d.getTime()+a*60000);let en=new Date(d.getTime()+b*60000);
     if(en<=s)en=new Date(en.getTime()+86400000);
-    (byName[e.name]=byName[e.name]||[]).push({s,en,e});});
+    // n°321 : le repos se juge PAR PERSONNE — un homme écrit de deux façons
+    // formerait deux groupes, et la nuit qui les sépare cesserait d'être vue.
+    const k=namensSchluessel(e.name);(byName[k]=byName[k]||[]).push({s,en,e});});
   Object.entries(byName).forEach(([n,list])=>{list.sort((x,y)=>x.s-y.s);
     for(let i=1;i<list.length;i++){const gap=(list[i].s-list[i-1].en)/36e5;
       if(gap>=0&&gap<11&&(!fromD||list[i].s>=fromD)&&(!toD||list[i].s<=toD))

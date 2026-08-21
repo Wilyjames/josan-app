@@ -17,7 +17,7 @@
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
-import { clean, uid } from "../../lib/format.js";
+import { clean, uid, gleicherName } from "../../lib/format.js";
 import { notificationsRepository } from "../notifications/repository.js";
 
 export const LNANFRAGE_KEY = "state:lnanfragen";
@@ -94,7 +94,9 @@ const _lnAnfrageRepositoryRoh = {
   async fuerMitarbeiter(maId, name) {
     const liste = await this.list();
     return liste.filter((a) => a.status === "offen"
-      && (a.empfaenger || []).some((e) => (e.id && e.id === maId) || (e.name && e.name === name)));
+      // n°321 : une réclamation qu'on ne rattache pas est une réclamation que
+      // son destinataire ne voit jamais.
+      && (a.empfaenger || []).some((e) => (e.id && e.id === maId) || (e.name && gleicherName(e.name, name))));
   },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin

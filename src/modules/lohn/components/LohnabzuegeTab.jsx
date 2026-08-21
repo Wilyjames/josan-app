@@ -16,7 +16,7 @@
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
-import { euro, tsLabel, clean } from "../../../lib/format.js";
+import { euro, tsLabel, clean, gleicherName } from "../../../lib/format.js";
 import { useLohnabzuege } from "../../kraftstoff/hooks.js";
 // n°114 : les VORSCHÜSSE retombent chez le Lohn — l'Übersicht à considérer.
 // n°115 : et la COUPE au salaire du 15.
@@ -155,17 +155,20 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
     const m = String(lohnMonat || "").slice(0, 7);
     if (!m) return null;
     const monat = berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: m, statusMap });
-    const r = ((monat || {}).rows || []).find((x) => x.name === name);
+    // n°321 : le « disponible » d'une retenue se calcule sur le Brutto du mois.
+    // La ligne de paie porte le nom de la CELLULE, `name` vient des Stammdaten.
+    // Ne pas retrouver la ligne rendait `null` — donc AUCUN plafond de retenue.
+    const r = ((monat || {}).rows || []).find((x) => gleicherName(x.name, name));
     if (!r) return null;
     const brutto = r.bruttoGerundet != null ? r.bruttoGerundet : r.brutto;
     let schon = 0;
     for (const v of (((vq.data || {}).antraege) || [])) {
-      if (!v || v.typ !== "vorschuss" || v.name !== name) continue;
+      if (!v || v.typ !== "vorschuss" || !gleicherName(v.name, name)) continue;
       for (const z of (Array.isArray(v.abzuege) ? v.abzuege : []))
         if (String(z.monat || "").slice(0, 7) === m) schon += (+z.betrag || 0);
     }
     for (const l of (az.liste || []))
-      if (l && l.status === "bestaetigt" && (l.maName || "") === name
+      if (l && l.status === "bestaetigt" && gleicherName(l.maName, name)
         && String(l.monat || "").slice(0, 7) === m) schon += (+l.betrag || 0);
     return Math.max(0, Math.round((brutto - schon) * 100) / 100);
   };

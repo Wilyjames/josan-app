@@ -35,7 +35,7 @@ import { zuverlaessigkeitWert } from "../notation/logic.js";
 import { GEWICHT, SCHEIN_GEWICHT, qualifikationFuer } from "../../lib/planungsAssistent.js";
 import { maByName, rateFor } from "../../lib/lohn.js";
 import { naehe, NAEHE_BONUS } from "../../lib/geo.js";
-import { slug } from "../../lib/format.js";
+import { slug, namensSchluessel } from "../../lib/format.js";
 
 // Deux champs portent un nom, donc deux portent un identifiant. La
 // convention de `weekEinsaetze` est reprise telle quelle : `abgerechnet`
@@ -1085,11 +1085,16 @@ export function scoreBeitraege(name, ctx = {}, opt = {}) {
     ? (zuv.werte && zuv.werte[m.id] != null ? zuv.werte[m.id] : zuv.median)
     : null;
   const satz = m ? rateFor(sd, m.id, funktion) : 0;
-  const wl = monatsMinuten[name] || 0;
-  const wh = wochenMinuten[name] || 0;
+  // n°321 : la BEGRÜNDUNG doit lire exactement ce que lit le SCORE. Ces trois
+  // cartes sont posées sous le nom normalisé (`arbzgMap`, `weekAuslastung`) —
+  // les demander sous le nom brut des Stammdaten ferait dire à l'écran
+  // « charge 0 h » pour un homme qui travaille.
+  const nk = namensSchluessel(name);
+  const wl = monatsMinuten[nk] || 0;
+  const wh = wochenMinuten[nk] || 0;
   const nh = adresse ? (NAEHE_BONUS[naehe((m && m.start) || "", adresse).stufe] || 0) : 0;
   const exp = datum ? expiredCerts(qualis, name, datum, m && m.id).length : 0;
-  const az = tag != null ? ((arbzg[`${name}|${tag}`] || []).length) : 0;
+  const az = tag != null ? ((arbzg[`${nk}|${tag}`] || []).length) : 0;
   const scheinStand = qualifikationFuer(qualis, name, funktion, datum, m && m.id);
 
   // L'ORDRE EST FIXE : on compare deux candidats ligne a ligne.

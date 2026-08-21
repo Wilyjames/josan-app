@@ -6,7 +6,7 @@
 import { useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { prepFile, saveFile } from "../../../lib/files.js";
-import { uid } from "../../../lib/format.js";
+import { uid, gleicherName } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
 import { DAYS, dayDate, dateLabel, isoDay } from "../../../lib/dates.js";
 import { weekEinsaetze } from "../../../lib/woche.js";
@@ -27,7 +27,8 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
     if (!week || !me) return [];
     return weekEinsaetze(week)
       // n°244 : une Schicht qui n'a pas lieu n'a pas de « vor Ort ».
-      .filter((e) => e.name === me.name && schichtFindetStatt(e))
+      // n°321 : `me.name` vient des Stammdaten, `e.name` de la cellule du plan.
+      .filter((e) => gleicherName(e.name, me.name) && schichtFindetStatt(e))
       .map((e) => {
         const dd = dayDate(week.monday, e.tag);
         return {
@@ -91,8 +92,8 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, nurLesen = fals
     if (!week || !me) return [];
     return weekEinsaetze(week)
       // n°244 : on n'échange pas un jour qui n'a lieu pour personne — même
-      // règle et même autorité que le Check-in ci-dessus.
-      .filter((e) => e.name === me.name && schichtFindetStatt(e))
+      // règle et même autorité que le Check-in ci-dessus — n°321 compris.
+      .filter((e) => gleicherName(e.name, me.name) && schichtFindetStatt(e))
       .map((e) => {
         const dd = dayDate(week.monday, e.tag);
         return {
