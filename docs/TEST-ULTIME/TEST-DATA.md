@@ -892,3 +892,52 @@ surfaces de la ligne `P1` n'en sont pas :
 * la **langue** et le **téléphone** : `T14-MA-B` porte `de` et `null`, le
   différentiel est muet — il faut un autre sujet, ou poser une langue et un
   téléphone `P-*` temporaires.
+
+
+---
+
+## 21.08 — TICK DE SUITE l.195 : OBJETS, ET DEUX PIÈGES DE PLUS
+
+**AUCUN OBJET `P-*` CRÉÉ CE TICK.**
+
+**CONSERVÉ VOLONTAIREMENT** : `P-RETEST192-SAKRA` (Baustelle du vendredi
+21.08, `07:00-15:00`, `T14-MA-B` en `150 SA`, `Danel` en `200 ARB`,
+couverture `state:conf2` `gedeckt.am = 2026-08-16T12:40:21.874Z`). Le point
+① restant de la ligne l.195 en a besoin. **À retirer quand la ligne se
+fermera.**
+
+**SUJETS ET IDENTIFIANTS RELUS CE TICK** (utile : le nom ne suffit jamais) :
+
+| nom | id | longueur | `sprache` | `tel` |
+|---|---|---|---|---|
+| `T14-MA-B` | `3r9br6e` | 8 | `de` | `""` |
+| `T4-MA-STORNO` | `74mhuf0` | 12 | `tr` | `""` |
+| `Danel` | `edjj4rr` | 5 | — | — |
+
+### ⚠ PIÈGE NEUF n° 1 — L'EN-TÊTE COLLANT MANGE LE CLIC
+
+Le clic Playwright sur une entrée de `MITARBEITER-ANSICHT` **échoue en
+boucle** : `div.side-grp.mvs-grp`, `button.side-grp-h`, `nav.side-nav` et
+`div.side-foot` interceptent tour à tour le pointeur — huit tentatives,
+`TimeoutError` à 5 s. **Le geste qui passe** : `scrollIntoView({block:
+'center'})` puis `click()` **sur le vrai bouton de l'application** (même
+gestionnaire React ; seule la superposition est contournée). Artefact
+d'outil : **aucun défaut applicatif n'est nommé là-dessus**.
+
+### ⚠ PIÈGE NEUF n° 2 — L'ONGLET PEUT SE VIDER, FLIP OUVERT
+
+`browser_console_messages` et `browser_tabs` ont annoncé
+`Page URL: about:blank` ; `browser_evaluate` l'a **confirmé**
+(`location.href = "about:blank"`, corps vide). L'onglet s'était réellement
+vidé — **pendant qu'un flip était ouvert en production**. Ce n'est **pas** un
+`BROWSER-WEDGED` : les appels revenaient. **La conduite : restaurer AVANT de
+mesurer quoi que ce soit d'autre.** Corollaire de méthode : ne jamais laisser
+un flip ouvert plus longtemps que la mesure qui le justifie.
+
+### ⚠ RAPPEL CONFIRMÉ — LE `blur` SUFFIT, ET LE RÉSEAU NE VOIT RIEN
+
+Le champ `Stammdaten` persiste **au `blur`**, sans `Speichern` : le miroir
+`spiegel:app:stammdaten` portait déjà 9 caractères et le serveur était déjà à
+v286. Et sur **413 requêtes** capturées pendant un tick à **trois écritures**
+(v285→286→287), **aucun `PATCH` n'apparaît** — `window.storage.set` ne passe
+pas par ce panneau.

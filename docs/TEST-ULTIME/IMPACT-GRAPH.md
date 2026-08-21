@@ -3323,3 +3323,42 @@ reçoit le nom des Stammdaten, et c'est celui qui rend la phrase du §3.4.
 
 Écrans atteints : `MITARBEITER-ANSICHT ▸ Plan` (le bandeau) ; et, par la
 branche `durchfuehrung`, tout écran qui lit `wirk.zaehlt`.
+
+
+---
+
+## 21.08 — L'ARÊTE `CLÉ-COMPOSITE-À-DEUX-FABRICANTS` EST PARCOURUE À L'ÉCRAN
+
+Le tick précédent avait **déclaré** ce type d'arête ; celui-ci l'a
+**parcourue en production**, aux deux bouts, valeurs citées :
+
+```
+app:stammdaten.mitarbeiter[3r9br6e].name   (fabricant AMONT, écran Stammdaten)
+        │  "T14-MA-B "  (9 car., v286)
+        ▼
+bestaetigung/logic.js#neueSeitBestaetigung
+        │  namensSchluessel(name)  ← LE CORRECTIF n°323
+        ▼
+clef composite  ${woche}_${nom}
+        │  comparée à
+        ▼
+state:conf2 (v43)  clef "17.08-23.08.26_T14-MA-B"   (fabricant AVAL, écrit au nom canonique)
+        │
+        ▼
+carte MA — bandeau "⚠ Diese Schicht kam NACH deiner Bestätigung dazu"   ✅ RENDU
+```
+
+**CE QUE LE PARCOURS AJOUTE AU GRAPHE** : les deux fabricants d'une même clef
+composite sont **des écrans différents à des moments différents** — la fiche
+se modifie aujourd'hui, la couverture a été écrite le **16.08**. Une clef
+composite n'est donc pas seulement à deux fabricants : elle est à **deux
+dates**. Toute arête de ce type porte désormais cette question : *qui a écrit
+l'autre bout, et quand ?*
+
+**CONSOMMATEURS OUVERTS ET RENDUS NON VIDES** ce tick (non-régression, pas
+preuve différentielle) : `Bestätigungen`, `Durchführung`, `Wochenplan`,
+`Wochen-Übersicht`, `Lohn-Monat`, `Lohn (automatisch)`,
+`Monat & Statistik`.
+
+**AUCUNE ARÊTE NOUVELLE, AUCUNE ARÊTE INVALIDÉE** : aucun code modifié ce
+tick.

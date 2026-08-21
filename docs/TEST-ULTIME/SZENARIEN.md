@@ -30972,3 +30972,265 @@ l'espace **dans la cellule du plan**, pas dans la fiche. Le même raisonnement
 vaut pour `ruheChip` et pour le classement de l'assistant : avant de rejouer
 une surface, vérifier **d'où viennent les DEUX bouts** de sa comparaison ou de
 sa clé — sinon on mesure un différentiel muet et on le prend pour une preuve.
+
+---
+
+## RETEST `P1` l.195 (suite) — L'ÉTAT B′ DU `n°323` ET LE BALAYAGE MANQUANT → **LES DEUX SEULS TROUS NOMMÉS SONT COMBLÉS, DIFFÉRENTIEL À TROIS TEMPS COMPLET**
+
+**Curseur** : file `RETEST-QUEUE` l.195, `P1`, `OPEN`, inchangé.
+**Unité jouée** : les deux points que le tick précédent avait nommés comme
+« *ce qui manque, et c'est tout ce qui manque* » : **(a)** l'état `B′`, le
+bandeau du `n°323` sous **nom divergent** sur le build déployé ; **(b)** le
+balayage **console `error` + réseau 4xx/5xx** d'après déploiement.
+**Build mesuré** : `index-Cbfoui1p.js`, relu au `script[src]` à chaque
+rechargement complet, **jamais changé de ce tick** — c'est bien le build qui
+porte le correctif `n°323` (commit `dd3f621a`).
+
+### ① LE NAVIGATEUR EST REVENU, ET LE DRAPEAU AVAIT SERVI
+
+Le tick précédent s'était fermé sur `BROWSER-WEDGED`. Au démarrage de
+celui-ci, `docs/AUTOPILOT/local/BROWSER-WEDGED` **n'existe plus** et l'onglet
+partagé répond : le superviseur a bien forcé le redémarrage de l'arbre dédié
+et effacé le drapeau. L'onglet était retombé sur `about:blank` — le processus
+navigateur a donc réellement redémarré, l'état de page éphémère est perdu —
+mais **la session Josan a survécu sur disque** : une seule navigation vers
+`https://josan-cockpit.de` a rendu le sélecteur de profils, **sans
+`AUTH_BOOTSTRAP`, sans qu'aucun identifiant ne soit manipulé**.
+
+### ② L'ÉTAT DE DÉPART, RELEVÉ AVANT TOUTE ÉCRITURE — ET UN ÉCART DE VERSION QUI EST DIT
+
+`app:stammdaten` **version 285**, `T14-MA-B` id `3r9br6e` = **8 caractères**,
+`sprache = de`, `tel = ""`. Le nom est **canonique** : aucun flip n'était
+resté ouvert, la production était bien propre comme le tick précédent
+l'affirmait.
+
+⚠ **MAIS LA VERSION N'EST PLUS CELLE QUI AVAIT ÉTÉ CONSIGNÉE** : le tick
+précédent avait fermé sur **283**, ce tick ouvre sur **285**. **Deux écritures
+ont eu lieu entre les deux, hors campagne.** Elles n'ont **pas** touché le nom
+(8 caractères, vérifié) et ne sont donc pas un défaut ; elles sont **nommées
+ici plutôt que tues**, parce qu'une version de blob partagé qui avance seule
+est exactement le genre de fait qu'on regrette de n'avoir pas écrit. Aucune
+conclusion n'en est tirée : la campagne ne possède pas ce dépôt seule.
+
+Deux voisins relevés au passage pour la traçabilité : `T4-MA-STORNO` id
+`74mhuf0`, **12 caractères**, `sprache = tr` ; `Danel` id `edjj4rr`,
+**5 caractères**.
+
+### ③ ÉTAT `A` — LA CARTE COMPLÈTE, LUE ET GARDÉE COMME RÉFÉRENCE
+
+Chemin réel : `👑 Administrator` → `MITARBEITER-ANSICHT` → `T14-MA-B`.
+⚠ **PIÈGE DE CLIC, NEUF ET MESURÉ** : le clic Playwright sur l'entrée de la
+liste **échoue en boucle** — l'en-tête collant `side-grp-h` /
+`div.side-grp.mvs-grp` intercepte le pointeur, huit tentatives, `TimeoutError`
+à 5 s. Le geste qui passe est `scrollIntoView({block:'center'})` puis `click()`
+**sur le vrai bouton de l'application** : c'est le même gestionnaire React,
+seule la superposition est contournée. Artefact d'outil, aucun défaut nommé.
+
+La carte rend **2 188 caractères**, dont, cités :
+
+- en-tête `T14-MA-B` / `Josan-Bahnbetrieb`, bandeau `👁 Nur-Ansicht` ;
+- `4 Einsätze · 15:00 h` ;
+- `Sonntag 23.08.26 · NÄCHSTE SCHICHT` · `in 1 Tag 20 Std` ·
+  `P-TEST48-ZUSCHLAG` `18:00-02:00 · 100 SI` ;
+- `🌿 Freie Tage: Mo 17.08.26 · Di 18.08.26 · Sa 22.08.26` ;
+- **`⚠ Diese Schicht kam NACH deiner Bestätigung dazu: Fr 07:00-15:00 ·
+  P-RETEST192-SAKRA (bestätigt am 16.08.)`** ← **LE BANDEAU DU `n°323`** ;
+- `21 Fr FREITAG HEUTE` · `P-RETEST192-SAKRA` `07:00-15:00`
+  `NICHT BESTÄTIGT` `150 SA` · `⭐ Du bist Sakra dieser Schicht (150 SA)` ·
+  `👥 Mit: Danel` · `⭐ Team melden (Sakra): wer war wirklich da?` ·
+  `Danel 200 ARB` · `🟢 anwesend` / `🔴 abwesend` ·
+  `📄 LN: fehlt · hochladen · digital erfasst ✓` ;
+- `19 Mi` `P-TEST17-STORNO` `STORNIERT` `100 SI` `👥 Mit: T4-MA-STORNO` ;
+- `20 Do` `P-TEST17-STORNO` `100 SI` `✓ bestätigt` `📄 LN: HOCHGELADEN ✓` ·
+  `🕒 Ist: wie geplant` ;
+- `23 So` `P-TEST48-ZUSCHLAG` `18:00-02:00` `100 SI` `✓ bestätigt` ;
+- pied : `🚫 Vorbei — die Einsatzleitung bestätigt: Freitag` ·
+  `🚫 Nicht bestätigbar: Mittwoch`.
+
+Capture : `n323-A-bandeau-nom-canonique.png` (pleine page).
+
+### ④ LE FLIP — ET LA PREUVE DE PERSISTANCE PRISE OÙ IL FAUT
+
+`Stammdaten` → champ `input.inp.cell` du salarié, `input.value` relu à
+**8 caractères** avant la frappe. Une **espace finale** posée par
+`browser_press_key(' ')` sur le champ focalisé, caret en fin de valeur, puis
+`Tab` pour le `blur`.
+
+⚠ **CE QUE LE TICK PRÉCÉDENT AVAIT DÉCOUVERT SE CONFIRME, ET SE PRÉCISE** :
+la preuve **ne se prend pas au panneau réseau** (`sSet` passe par
+`window.storage.set`, dont la requête n'y apparaît pas). Elle se prend en
+deux temps, et les deux ont été faits :
+
+1. **miroir** `localStorage['spiegel:app:stammdaten']` → nom du `3r9br6e` à
+   **9 caractères** — et ce miroir n'est écrit qu'**après** un `set` réussi ;
+2. **serveur** `window.storage.get('app:stammdaten')` → **version 286**,
+   nom `"T14-MA-B "`, **9 caractères** ;
+3. puis **rechargement complet** de la page, relecture serveur : **toujours
+   286 / 9 caractères**, build toujours `index-Cbfoui1p.js`.
+
+**PRÉCISION UTILE POUR LE PROCHAIN QUI LIRA** : le `blur` a suffi — le miroir
+portait déjà 9 caractères avant tout clic sur `Speichern`, et le serveur était
+déjà à 286. Le bouton `Speichern` n'a **pas** été pressé, précisément pour ne
+pas ajouter une écriture de plus à un blob partagé sans nécessité.
+
+### ⑤ LA DIVERGENCE EST PROUVÉE À LA DONNÉE, PAS SUPPOSÉE
+
+C'est le contrôle qui empêche de prendre un différentiel muet pour une preuve
+(la leçon écrite au tick précédent). Les deux bouts ont été lus **pendant**
+l'état `B′` :
+
+| bout | clef | valeur lue |
+|---|---|---|
+| **amont** — la fiche | `app:stammdaten` **v286** | `"T14-MA-B "` — **9 car.** |
+| **aval** — la couverture | `state:conf2` **v43** | clef `"17.08-23.08.26_T14-MA-B"` — bâtie sur le nom **canonique** |
+
+La clef composite de `conf2` porte donc `..._T14-MA-B` pendant que la fiche
+dit `T14-MA-B `. **C'est exactement l'écart que le `n°323` décrit** : sous
+l'ancien build, `wKey = tag_name` fabriquait `"17.08-23.08.26_T14-MA-B "`,
+ne trouvait rien, et le bandeau s'éteignait. Le flip **atteint bien** ce
+chemin de code : le différentiel n'est pas muet.
+
+### ⑥ ÉTAT `B′` — **LE BANDEAU TIENT**
+
+Même chemin, même carte, sous nom divergent, sur le build déployé :
+
+> **`⚠ Diese Schicht kam NACH deiner Bestätigung dazu: Fr 07:00-15:00 ·
+> P-RETEST192-SAKRA (bestätigt am 16.08.)`** — **PRÉSENT**
+
+Et pas seulement lui : la carte rend **2 188 caractères**, **le même compte
+qu'en état `A`**, avec le même texte de bout en bout — en-tête, `4 Einsätze ·
+15:00 h`, `NÄCHSTE SCHICHT in 1 Tag 20 Std`, `Freie Tage`, la carte du Sakra
+entière, les quatre journées. **`B′ ≡ A`.**
+
+Capture : `n323-Bprime-bandeau-nom-divergent-tient.png` (pleine page).
+
+**LE `n°323` EST PROUVÉ À L'ÉCRAN, AUX DEUX BOUTS** : la clef divergente en
+amont (⑤), le bandeau rendu en aval (⑥). **`PASS-JOUÉ`.**
+
+### ⑦ L'ONGLET S'EST VIDÉ, FLIP OUVERT — ET CE QUI A ÉTÉ FAIT
+
+Juste après la capture `B′`, `browser_console_messages` a répondu
+`Page URL: about:blank`, `browser_tabs` aussi, et `browser_evaluate` l'a
+**confirmé** : `location.href = "about:blank"`, `document.body.innerText`
+vide. L'onglet s'était réellement vidé, **avec le flip encore ouvert en
+production**.
+
+Ce n'est **pas** un `BROWSER-WEDGED` (le serveur répondait, les appels
+revenaient) et **aucun défaut applicatif n'est nommé**. La conduite tenue,
+qui est la seule bonne : **la restauration passe avant la mesure**. Navigation
+immédiate, session toujours vivante, `Administrator` → `Stammdaten`, champ
+retrouvé à `"T14-MA-B "` **9 caractères**, `Backspace`, `Tab`.
+
+**RESTAURÉ ET VÉRIFIÉ AU SERVEUR APRÈS RECHARGEMENT COMPLET** :
+`app:stammdaten` **version 287**, nom `"T14-MA-B"` = **8 caractères**,
+`sprache = de`, build inchangé. **Aucun flip ouvert à la fermeture du tick.**
+
+### ⑧ ÉTAT `A″` — LE TROISIÈME TEMPS, ET IL FERME LE DIFFÉRENTIEL
+
+Carte rejouée après restauration : **2 188 caractères**, bandeau du `n°323`
+**présent**, `⭐ Du bist Sakra dieser Schicht (150 SA)` présent,
+`⭐ Team melden (Sakra)` présent, `Danel 200 ARB` présent,
+`📄 LN: fehlt · hochladen` présent, `4 Einsätze · 15:00 h`,
+`Freie Tage Mo 17 · Di 18 · Sa 22`.
+
+| temps | `app:stammdaten` | nom | longueur écran | bandeau `n°323` |
+|---|---|---|---|---|
+| **A** | v285 | `"T14-MA-B"` · 8 car. | **2 188** | **PRÉSENT** |
+| **B′** | v286 | `"T14-MA-B "` · 9 car. | **2 188** | **PRÉSENT** |
+| **A″** | v287 | `"T14-MA-B"` · 8 car. | **2 188** | **PRÉSENT** |
+
+Sous l'ancien build, la ligne `B′` portait « **DISPARU** ». Elle porte
+« **PRÉSENT** ». **Le différentiel est complet et il est vert.**
+
+### ⑨ LE BALAYAGE — SEPT ÉCRANS CONSOMMATEURS, PUIS CONSOLE ET RÉSEAU
+
+C'est le point **(b)** manquant. Les écrans choisis sont les **consommateurs
+réels des quatre fichiers touchés par le balayage `n°323`**
+(`bestaetigung/logic.js`, `durchfuehrung/logic.js`, `lib/woche.js`,
+`legacy/App.jsx`), ouverts un par un dans la même session :
+
+| écran | ouvert | taille rendue | `T14-MA-B` rendu |
+|---|---|---|---|
+| `Bestätigungen` | ✅ | 3 868 car. | ✅ |
+| `Durchführung` | ✅ | 4 918 car. | ✅ |
+| `Wochenplan` | ✅ | 4 755 car. | ✅ |
+| `Wochen-Übersicht` | ✅ | 3 446 car. | ✅ |
+| `Lohn-Monat` | ✅ | 4 317 car. | ✅ |
+| `Lohn (automatisch)` | ✅ | 4 775 car. | ✅ |
+| `Monat & Statistik` | ✅ | 3 095 car. | ✅ |
+
+**Aucun écran vide** — et un écran vide après un correctif serait un défaut,
+pas une accalmie.
+
+**VERDICTS DU BALAYAGE :**
+
+- **`browser_console_messages` niveau `error`, `all: true` (toute la session,
+  flip compris) : ZÉRO erreur, ZÉRO avertissement.** Un seul message au total,
+  d'un niveau inférieur.
+- **`browser_network_requests` : 413 requêtes, `413` en `[200]`, ZÉRO 4xx,
+  ZÉRO 5xx.** Aucune sur `/rest/v1/` en échec, ni sur `app_state`, ni sur
+  `app_config`, ni sur `profiles`. Capture : `n323-reseau-Bprime.txt`.
+
+⚠ À noter, et c'est cohérent avec ce que la campagne sait déjà : **aucun
+`PATCH` n'apparaît dans ces 413 requêtes** alors que **trois écritures** ont
+eu lieu (v285→286→287). Le panneau réseau ne voit pas les écritures de
+`window.storage`. **La règle tient : « zéro écriture ce tick » adossé au seul
+panneau réseau ne prouverait rien.**
+
+### ⑩ LES INVARIANTS, MESURÉS APRÈS L'ALLER-RETOUR
+
+`Monat & Statistik`, **août 2026**, relu après restauration :
+
+`3 EINSÄTZE` · `22:30 NETTO-STUNDEN` · **`88,00 € LOHNSUMME (BRUTTO,
+GESCHÄTZT)`** · `2 AKTIVE MITARBEITER` · `0 ERFOLGREICH` · `0 KRITISCH` ·
+`0 AUTO-EINSÄTZE` · **`0 DOPPEL (GEMELDET)`**
+
+`MITARBEITER (2) — STUNDEN & VERDIENST` :
+`T14-MA-B` `2` · `15:00` · `0,00 €` — `T4-MA-STORNO` `1` · `7:30` · `88,00 €`
+`FUNKTIONEN` : `100 SI` · `22:30 · 88,00 €`
+`TOP BAUSTELLEN` : `P-TEST17-STORNO` 2 Einsätze `15:00` ·
+`P-TEST48-ZUSCHLAG` 1 Einsatz `7:30`
+
+- **`MONEY` TENU** — `88,00 €` au centime, identique aux valeurs consignées
+  au tick précédent, avant comme après le flip.
+- **`TIME` TENU** — `22:30` et `15:00` immobiles.
+- **`IDENTITY` LEVÉ sur la surface `bestaetigung#neueSeitBestaetigung`** :
+  le même homme reste le même homme sous nom divergent, **à travers une clef
+  composite fabriquée par concaténation** — le troisième visage de l'identité,
+  celui que le `n°323` avait ouvert, est **prouvé refermé à l'écran** sur son
+  fabricant principal. Les six autres sites du balayage restent verts au banc
+  seulement : c'est dit, pas maquillé.
+- **`STATUS` TENU** — `NICHT BESTÄTIGT` n'a jamais menti ; c'est la phrase qui
+  l'explique qui s'éteignait, et elle est revenue.
+- **`SINGLE_SOURCE`** — inchangé, toujours **OUVERT** (`Q15`).
+
+### ⑪ CE QUI RESTE À LA LIGNE `P1` l.195
+
+Elle **reste `OPEN`**. Les deux trous nommés au tick précédent sont **comblés**
+(état `B′` ✅, balayage console + réseau ✅). Restent, avec leur motif :
+
+1. **`Σ h/W` (`auslChip`), l'avertissement ArbZG (`ruheChip`) et le classement
+   de l'assistant** (`kandidatScore`) — **`P1` de sécurité**. ⚠ **Le geste
+   n'est pas celui de ce tick** : les deux bouts viennent du **plan**
+   (`nmC = clean(pd.abgerechnet) || clean(pd.gemeldet)`), donc le flip de la
+   **fiche** est muet. Il faut poser l'espace **dans une cellule du plan** et
+   vérifier que la charge de la semaine ne se **scinde pas en deux personnes**
+   — un candidat qui paraît sans charge remonte en tête du classement.
+   ⚠ Les blocs du `Wochenplan` sont **repliés** par défaut : sans clic sur la
+   carte du jour, `input.k2-in.cell` n'existe pas.
+2. Les exports **CSV/DATEV** du `Lohn-Monat`.
+3. `chat`, `fahrgemeinschaft`, `ln`, et le **deep-link cloche**.
+4. **Langue** et **téléphone** — muets sur ce sujet (`sprache = de`,
+   `tel = ""`), à jouer sur un autre sujet ou avec une valeur `P-*` posée puis
+   retirée.
+
+⚠ **L'objet `P-RETEST192-SAKRA` est conservé volontairement** : le point 1 en
+a besoin. À retirer quand la ligne se fermera.
+
+### ⑫ ÉTAT DE LA PRODUCTION À LA FERMETURE
+
+**PROPRE, ET VÉRIFIÉ APRÈS RECHARGEMENT COMPLET.** `app:stammdaten`
+**version 287**, `T14-MA-B` id `3r9br6e` = **8 caractères**, `sprache = de`.
+`state:conf2` v43 et `plan:week:17.08-23.08.26` v228 **non écrits** de ce
+tick. **Aucun flip ouvert. Aucun objet `P-*` créé ce tick.** Aucun code
+modifié, donc **aucun déploiement, aucun banc, aucun `PASS` rendu `STALE`**.

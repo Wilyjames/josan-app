@@ -5267,3 +5267,40 @@ clés) : la couverture n'a jamais bougé, seule la question posée a changé.
 **RE-MESURE APRÈS CORRECTIF** (`index-Cbfoui1p.js`, Version `0c18611f-…`) —
 nom canonique : bandeau **revenu**, carte du Sakra intacte. L'état B′ (nom
 divergent sur le build corrigé) **n'a pas pu être pris** : navigateur figé.
+
+
+---
+
+## 21.08 — `n°323` ÉTAT B′ : LE MÊME FLIP, SUR LE BUILD CORRIGÉ
+
+**BEFORE** — `app:stammdaten` **v285**, `T14-MA-B` id `3r9br6e` =
+**8 caractères**, `sprache = de`. `state:conf2` **v43**, clef
+`"17.08-23.08.26_T14-MA-B"`. `plan:week:17.08-23.08.26` **v228**.
+Carte MA : **2 188 caractères**, bandeau `⚠ Diese Schicht kam NACH deiner
+Bestätigung dazu` **PRÉSENT**.
+
+**ACTION** — espace finale posée au nom dans `Stammdaten` (`press_key(' ')`
+sur le champ focalisé, puis `Tab`). Persistance prouvée **au miroir**
+`spiegel:app:stammdaten` (9 car.) **puis au serveur** (`v286`, 9 car.)
+**puis après rechargement complet** (toujours v286 / 9 car.).
+
+**AFTER** — carte MA : **2 188 caractères**, bandeau **TOUJOURS PRÉSENT**,
+texte identique de bout en bout.
+
+**EXPECTED_CHANGES** — **aucun**. Le correctif `n°323` est censé rendre ce
+flip **invisible**.
+
+**UNEXPECTED_CHANGES** — **aucun**, à l'écran comme à la donnée :
+`state:conf2` n'a pas bougé (v43), `plan:week` non plus (v228), et les
+montants du `Monat & Statistik` sont identiques au centime.
+
+**RESTAURATION** — `Backspace` + `Tab` ; `app:stammdaten` **v287**,
+**8 caractères**, **relu au serveur après rechargement complet**.
+
+**A″** — carte rejouée : **2 188 caractères**, bandeau **PRÉSENT**.
+**Le différentiel à trois temps est complet et vert.**
+
+⚠ **ÉCART DE VERSION ENTRE DEUX TICKS, CONSIGNÉ** : le tick précédent avait
+fermé sur `app:stammdaten` **283**, celui-ci a ouvert sur **285**. **Deux
+écritures hors campagne**, n'ayant **pas** touché le nom (8 car. vérifiés).
+Aucune conclusion tirée — la campagne ne possède pas ce dépôt seule.

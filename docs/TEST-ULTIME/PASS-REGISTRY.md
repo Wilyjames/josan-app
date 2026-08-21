@@ -1317,3 +1317,47 @@ Le correctif `n°323` normalise une **clé** par `namensSchluessel`, qui est
 produite est **octet pour octet la même**. Aucun comportement existant ne
 change ; seul s'élargit ce que la clé sait retrouver. Les `PASS` des `n°319`,
 `n°320`, `n°321`, `n°322` restent **`VALID`**.
+
+
+---
+
+## `n°323` — ÉTAT B′ PRIS, EMPREINTE COMPLÈTE (21.08, tick de suite l.195)
+
+| champ | valeur |
+|---|---|
+| **unité** | défaut `n°323` — « la semaine ne connaissait plus son homme » · surface `bestaetigung#neueSeitBestaetigung` |
+| **type** | RETEST — état `B′` manquant + balayage console/réseau |
+| **verdict** | **`PASS-JOUÉ`** |
+| **fraîcheur** | **`FRESH`** |
+| **commit de preuve** | `dd3f621a` (code + banc) · registres du tick courant |
+| **build chargé** | `index-Cbfoui1p.js`, relu au `script[src]` **à chaque rechargement complet** (3 fois) |
+| **profil / écran pivot** | `👑 Administrator` → `MITARBEITER-ANSICHT` → `T14-MA-B` (`👁 Nur-Ansicht`) |
+| **faits d'autorité** | `app:stammdaten` v285→286→287 · `state:conf2` **v43** (non écrit) · `plan:week:17.08-23.08.26` **v228** (non écrit) |
+| **nœuds traversés** | `bestaetigung/logic.js#neueSeitBestaetigung` → `namensSchluessel` → clef composite `${woche}_${name}` → carte MA |
+| **différentiel** | **trois temps** : `A` 8 car. / `B′` 9 car. / `A″` 8 car. — bandeau **PRÉSENT aux trois**, écran **2 188 car. aux trois** |
+| **preuve visuelle** | `n323-A-bandeau-nom-canonique.png` · `n323-Bprime-bandeau-nom-divergent-tient.png` · réseau `n323-reseau-Bprime.txt` |
+| **console / réseau** | **0 erreur / 0 avertissement** · **413 requêtes, 413 en `[200]`, 0 4xx/5xx** |
+
+### PORTÉE BORNÉE — CE QUE CETTE EMPREINTE COUVRE, ET CE QU'ELLE NE COUVRE PAS
+
+**COUVERT À L'ÉCRAN** : le site **principal** du balayage `n°323`,
+`bestaetigung/logic.js` l.30 (`wKey`), prouvé **aux deux bouts** — clef
+divergente lue en amont dans `state:conf2`, bandeau rendu en aval.
+
+**NON COUVERT À L'ÉCRAN, ET C'EST DIT** : les **six autres sites** du même
+balayage (`durchfuehrung/logic.js` l.29 `dwKey` · `lib/woche.js` l.17, 91,
+94 · `App.jsx` l.4897, 9016, 9098) restent **verts au banc seulement**. Les
+sept écrans consommateurs ont été **ouverts et rendus non vides** sous nom
+canonique, ce qui est une non-régression, **pas** une preuve différentielle.
+
+**RESTE NON PRIS, INCHANGÉ DEPUIS LE TICK PRÉCÉDENT** : `Σ h/W` (`auslChip`)
+et `ruheChip` — les deux bouts viennent du **plan**, le flip de la fiche est
+**muet** ; **langue** et **téléphone** — `sprache = "de"`, `tel = ""`, le
+différentiel ne peut rien dire sur ce sujet.
+
+### AUCUN `PASS` ANTÉRIEUR NE DEVIENT `STALE`
+
+**Aucun code n'a été modifié ce tick** : pas de déploiement, pas de banc, pas
+d'arête d'impact nouvelle. Les `PASS` des `n°319`, `n°320`, `n°321`,
+`n°322` restent **`VALID`**, et celui du `n°323` passe de « non pris » à
+**`FRESH`**.

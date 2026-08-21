@@ -512,3 +512,37 @@ site qu'on refuse de toucher, et le motif est écrit ici.
   (`durchfuehrung#dwKey` ∘ `woche#durchfuehrungStatus`). Reste `COVERED`,
   preuve au banc étage `KETTE` : le constat retire bien ses 450 minutes.
   ⚠ **Aucune preuve d'écran neuve** sur cette clause dans ce tick.
+
+
+---
+
+## 21.08 — TICK DE SUITE l.195 : LA PREUVE D'ÉCRAN QUI MANQUAIT AU §3.4
+
+* **§3.4 — la Schicht ajoutée après la confirmation doit se voir « des deux
+  côtés ».** Statut : **`COVERED`** — et cette fois **par une preuve
+  d'écran différentielle complète**, plus par un « B′ dû ».
+  Le bandeau `⚠ Diese Schicht kam NACH deiner Bestätigung dazu: Fr
+  07:00-15:00 · P-RETEST192-SAKRA (bestätigt am 16.08.)` est **rendu aux
+  trois temps** du différentiel (`A` v285 / `B′` v286 nom divergent /
+  `A″` v287), écran identique à **2 188 caractères** aux trois.
+  Écran : `MITARBEITER-ANSICHT ▸ Plan`. Nœud :
+  `bestaetigung/logic.js#neueSeitBestaetigung` ∘ `#namensSchluessel`.
+  Dernier commit vérifié : `dd3f621a`.
+  ⚠ **Portée bornée, et elle est dite** : la preuve d'écran porte sur le
+  **côté salarié**. Le côté disposition (`Bestätigungen`) a été **ouvert et
+  rendu non vide** ce tick, ce qui est une non-régression et **non** une
+  preuve différentielle.
+
+* **§2 — « Un Mitarbeiter ne doit être pris en compte que s'il a confirmé sa
+  Schicht. »** Reste **`COVERED`**. Aucun code modifié ce tick ; le banc
+  reste l'autorité, et l'écran `Wochen-Übersicht` a été ouvert et rendu non
+  vide sous nom canonique.
+
+* **Wortlaut 24.07 — « le einsatzplaner doit pouvoir dire signifier a la fin
+  si le mitarbeiter a fait le schicht ou pas ».** Reste **`COVERED`** par le
+  banc. ⚠ **Toujours aucune preuve d'écran différentielle** :
+  `durchfuehrung#dwKey` n'a pas été rejoué sous nom divergent ; l'écran
+  `Durchführung` a seulement été **ouvert et rendu non vide** (4 918 car.).
+
+**AUCUNE CLAUSE NOUVELLE OUVERTE, AUCUNE CLAUSE FERMÉE INDÛMENT.**
+`docs/ANFORDERUNGEN-WORTLAUT.md` n'a été **ni lu ni écrit** ce tick.

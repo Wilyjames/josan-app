@@ -2968,3 +2968,33 @@ espace finale au nom canonique, restaurée dans le même tick.
   gelée chez Wilfrid.
 
 * `MATERIAL` : hors champ de ce défaut.
+
+
+---
+
+## 21.08 — TICK DE SUITE l.195 : LE TROISIÈME VISAGE DE L'IDENTITÉ EST REFERMÉ À L'ÉCRAN
+
+**`IDENTITY`** — levé sur `bestaetigung#neueSeitBestaetigung`, **le
+fabricant principal de la clef composite**. Le même homme reste le même homme
+alors que la fiche dit `"T14-MA-B "` (9 car.) et que `state:conf2` v43 porte
+`"17.08-23.08.26_T14-MA-B"` (nom canonique). Différentiel à trois temps,
+bandeau présent aux trois, écran identique au caractère près (2 188).
+**Levée PARTIELLE et bornée** : les six autres sites du balayage `n°323`
+restent verts au banc seulement.
+
+**`MONEY` TENU AU CENTIME** — `Monat & Statistik` août 2026,
+`LOHNSUMME 88,00 €`, `T4-MA-STORNO 88,00 €`, `T14-MA-B 0,00 €` : identiques
+avant flip, sous flip et après restauration, et identiques aux valeurs
+consignées au tick précédent.
+
+**`TIME` TENU** — `22:30 NETTO-STUNDEN` au mois, `15:00 h` sur la carte,
+`7:30` pour `T4-MA-STORNO` : immobiles.
+
+**`STATUS` TENU** — `NICHT BESTÄTIGT` n'a jamais menti ; c'est la **phrase
+qui l'explique** qui s'éteignait, et elle tient désormais sous nom divergent.
+
+**`SINGLE_SOURCE`** — **inchangé, toujours OUVERT** (`Q15` : la casse,
+`kraftstoff/hooks.js` l.195 et `einsatzsteuerung/logic.js` l.46). Rien de ce
+tick ne le touche.
+
+**`MATERIAL`** — non touché ce tick.
