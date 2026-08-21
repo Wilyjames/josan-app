@@ -1271,3 +1271,30 @@ Wilfrid. Aucune autorité dupliquée n'a été créée ni bénie ce tick.
 
 - **FAIT : « pourquoi cette position est-elle en retard » (`grund`).** Autorité **unique** : `material/logic.js#offeneRueckgaben` (depuis le `n°305`). Écrivains : aucun (fait dérivé). Déclencheur : le temps + le plan + les mouvements. Consommateurs, depuis le `n°308` : `ueberfaelligGrundLabel` (radar, `MaterialVerfolgung`/`BaustellenPostfach`) **et** `vorschlagGrundText` (relance Disposition, `MaterialVorschlaege`). **SINGLE_SOURCE tenu** : deux formulations, un seul calcul — les deux fonctions d'étiquette vivent côte à côte dans `logic.js`, à dix lignes l'une de l'autre, précisément pour qu'on ne puisse pas en corriger une sans voir l'autre.
 - **FAIT : « depuis quand » (`seit`).** Autorité unique `#seitFuerMenge` (n°294) : la plus ancienne sortie **encore couverte** par ce qui est dehors. **Conséquence mesurée le 21.08, à écrire parce qu'elle borne les preuves d'écran** : une Ausgabe semée aujourd'hui est toujours la plus RÉCENTE et se couvre elle-même — elle ramène `seit` à aujourd'hui. La campagne **ne peut donc pas fabriquer** une position « > 7 jours » : il faut la semer et attendre. (`bewegungBuchen` écrit `ts: new Date().toISOString()`, sans champ date.)
+
+## n°309 (21.08) — « MATÉRIEL ENCORE DEHORS » : DEUX FAITS, ET MAINTENANT DEUX NOMS
+
+La ligne l.167 posait la bonne question : **est-ce le même fait métier calculé deux fois, ou
+deux faits différents ?** Le Wortlaut 164 tranche : **deux faits différents**, et la faute
+était de les afficher sous un nom unique.
+
+| | fait A — « retour en retard » | fait B — « planifié dehors depuis une semaine passée » |
+|---|---|---|
+| autorité | **`material/logic.js#offeneRueckgaben`** | **`material/logic.js#planDraussenVorwochen`** |
+| source | `state:material` : inventaire du Lager × mouvements QR | `plan:week:*` : les lignes de matériel de la mosaïque |
+| écrivains | `bewegungBuchen`, `transferBuchen`, `rueckgabe*` (repository QR) | l'Einsatzleiter, dans `Material ▸ Woche (bearbeiten)` |
+| déclencheur | un scan / un geste de magasin | l'enregistrement d'une ligne de plan |
+| consommateurs | Sec `RÜCKGABE-RADAR`, `verfolgungKennzahlen`, `MaterialWaechter`, `materialVorschlaege`, `BaustellenPostfach`, digest Leitung | `materialKachel.radar` → `GfCockpit` → tuile « Plan: draußen aus Vorwochen » |
+| nom à l'écran | **« Rückgabe-Radar » — exclusif** | « Plan: draußen aus Vorwochen » |
+
+**PREUVE QUE CE SONT BIEN DEUX FAITS, pas deux calculs du même** — mesurée, pas déduite :
+le semis `P-N309-PLANRADAR` est entré dans B (`0 → 1`) **sans toucher un seul compteur de A**
+(`RÜCKGABE-RADAR (0)`, `ÜBERFÄLLIG 0`, `RÜCKGABEN OFFEN (2)`, cloche `84`). Et réciproquement,
+les 4 pièces `P-TEST40-Kegel` que A suit (`T12-C`, `T12-A`) n'apparaissent **jamais** dans B.
+Aucune valeur ne se recouvre : il n'y a **pas** d'autorité en double à arbitrer.
+
+**AUTORITÉ RETIRÉE** : `radarWert` prétendait valoriser B en euros à partir de `fin.matpreise` —
+table qu'aucun écran ne remplit plus, et fonction qu'aucun écran ne lisait. La seule valeur €
+d'un radar affichée en production est `App.jsx` `radarW`, dérivée du **prix de l'article de
+l'inventaire** (source unique du stock, Wortlaut 18.07) et rattachée à **A**. Une autorité
+candidate de moins, sur un fait d'argent : c'est le sens de SINGLE_SOURCE.

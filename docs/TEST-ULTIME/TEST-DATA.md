@@ -566,3 +566,20 @@ reparaîtra plus** : `P-TEST40-Kegel × T6-BAU-AUSFALL` (accepté le 20.08
 22:10 par le tick `l148`). **CIBLE RESTÉE VIERGE** :
 `P-TEST40-Kegel × T8-BAU-KASKADE` — nettoyée par la position, vérifié après
 coup (aucun « Vorschlag übernommen » à la cloche). Réutilisable.
+
+## `P-N309-PLANRADAR` — semis de PLAN, posé et retiré le 21.08 (n°309)
+
+- **Objet** : une ligne de matériel de la mosaïque — **pas** un article d'inventaire, **pas**
+  un mouvement QR. `KW 33 · 10.08-16.08.26` · `T8-BAU-KASKADE` · TAG `Mo` (10.08.26) ·
+  MENGE `2` · STATUS `auf Baustelle` · STANDORT vide.
+- **Pourquoi ce montage** : lundi de plan antérieur à la limite des `RADAR_TAGE` jours ;
+  statut ∈ `DRAUSSEN_STATUS` ; **nom NEUF** (`materialBestand` ne garde qu'une ligne par NOM,
+  un nom déjà employé aurait été écrasé) ; **absent des 25 articles du Lager**, donc
+  structurellement invisible de `offeneRueckgaben`.
+- **ÉTAT : RETIRÉ.** Supprimé par le `×` de la position (`button.edp-del`), re-mesuré :
+  `📦 0 Positionen · KW 33`, `T8-BAU-KASKADE` = « Kein Material erfasst. ». **Rien à nettoyer.**
+- ⚠ **NE PAS CONFONDRE avec `P-TEST40-Kegel · 1 · T12-A`**, qui reste **volontairement dehors**
+  jusqu'à la mesure du **28.08.2026** (RETEST l.7, branche `alter`). Intact et re-vérifié ce
+  tick : `RÜCKGABEN OFFEN (2)`, `T12-A · 1 draußen · seit 21.08.2026 · T4-MA-STORNO`.
+- **Trace de l'écriture** : `plan:week:10.08-16.08.26` v`246 → 251` (5 `PATCH`), contenu final
+  identique au contenu initial.

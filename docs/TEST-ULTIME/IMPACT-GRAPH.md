@@ -2572,3 +2572,38 @@ ligne `PASS-REGISTRY` ne passe `STALE` ; la seule qui attendait — la l.10 — 
 - **`materialVorschlaege` lit maintenant `ueberfaellig`** (et non plus `einsatzVorbei`) : tout ce qui alimente `ueberfaellig` — `weeks`/`baustelleEnde` (le plan), `bewegungen`/`artikelStand`/`seitFuerMenge` (le magasin), `RADAR_TAGE` — atteint désormais l'écran `🤖 Vorschläge`, `MaterialVerfolgung` et le Vorschlag `rueckgabe_faellig` du Baustellen-Postfach.
 - **ARÊTE VOLONTAIREMENT ABSENTE** : `ueberfaellig` **n'atteint PAS** `notifications/ereignisse.js#rueckgabeFaelligNotifikationen` — Wortlaut 163 ①. Cette absence est une **assertion de banc** (`n305 ⑬`, `n308 ⑰`), pas un oubli.
 - **NON touché** : `baustellenMitMaterialbedarf` ne lit que `ausgeben_geplant` (`n308 ⑮`) — le nouveau Vorschlag ne s'y glisse pas.
+
+## n°309 (21.08) — LE NOM QUITTE UNE ARÊTE ET RESTE SUR L'AUTRE (Wortlaut 164)
+
+Aucune arête n'est créée ni supprimée : le graphe des données est **inchangé**. Ce qui change,
+c'est l'ÉTIQUETTE que porte l'une des deux branches à l'écran — et c'était tout le défaut.
+
+```
+weeks (plan)  → materialVerlauf → materialBestand → planDraussenVorwochen  ← RENOMMÉE (ex-rueckgabeRadar)
+                                                        ↓
+                                                  materialKachel.radar
+                                                        ↓
+                                       GfCockpit.jsx l.97/l.110 (seul consommateur)
+                                                        ↓
+                                   koordination/logic.js#abteilungsKacheln l.435
+                                                        ↓
+                        tuile « Plan: draußen aus Vorwochen »  ← LIBELLÉ NEUF, ⚠ et valeur inchangés
+
+inventar + bewegungen (QR) → artikelStand / baustelleEnde → offeneRueckgaben   ← SEULE PROPRIÉTAIRE DU NOM
+                                                        ├→ App.jsx l.6273 → Sec « RÜCKGABE-RADAR (n) »
+                                                        ├→ verfolgungKennzahlen → KPI ÜBERFÄLLIG
+                                                        ├→ MaterialWaechter / materialVorschlaege → relances
+                                                        └→ BaustellenPostfach
+
+ARÊTE SUPPRIMÉE : radarWert → (personne). Elle n'avait aucun consommateur ; le sommet est retiré.
+```
+
+**Ce que le graphe rend visible et que le nom cachait** : les deux branches ne se rejoignent
+JAMAIS. Elles partent de sources différentes (le plan vs le magasin), mesurent des âges
+différents (le lundi d'une semaine vs un mouvement), et n'ont aucun sommet commun en aval.
+Deux faits, deux noms — c'est la clause 164 ① et l'invariant SINGLE_SOURCE.
+
+**RETEST minimal déclenché** : aucun. Les seules preuves antérieures qui traversaient ces
+sommets (ABDECKUNG l.293-297) ont été **rejouées dans ce même tick**, sur le chunk déployé.
+`offeneRueckgaben` et tous ses consommateurs n'ont pas une ligne de code modifiée, donc les
+preuves du `n°305` / `n°308` restent `VALID`.

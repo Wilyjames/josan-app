@@ -4569,3 +4569,41 @@ se sont **retirées seules** (règle de sortie `n°266`) : cloche `84 → 85 →
 (`ueberfaelligGrundLabel` pour le radar, `vorschlagGrundText` pour le
 Vorschlag) ; les deux textes mesurés le même jour sur le même objet ne se
 contredisent pas.
+
+## n°309 — SEMIS DE PLAN `P-N309-PLANRADAR` (21.08, `index-DfxJyufe.js`)
+
+**BEFORE** — tuile GF `4 Positionen · • Plan: draußen aus Vorwochen: 0 · • Nachbestellen: 0`
+(`kf-item gruen`) · `RÜCKGABE-RADAR (0)` · `NACHBESTELL-RADAR (0)` ·
+`ARTIKEL IM LAGER 25 · AKTUELL DRAUSSEN 4 · UNTER MINDEST 0 · LAGERWERT 600,00 €` ·
+`RÜCKGABEN OFFEN (2)` · KPI QR `1 · 2 · 4 · ÜBERFÄLLIG 0` · cloche `84` ·
+digest « Material überfällig » absent · `plan:week:10.08-16.08.26` **v246** ·
+badges nav `PLANUNG 6` / `KOMMUNIKATION 4` (en KW 34).
+
+**ACTION** — `+ Material` sur `T8-BAU-KASKADE` en `KW 33 · 10.08-16.08.26` :
+TAG `Mo` (= 10.08.26) · MATERIAL `P-N309-PLANRADAR` · MENGE `2` · STATUS `auf Baustelle` ·
+STANDORT vide. Puis suppression par le `×` de la position (`button.edp-del`).
+
+**AFTER (état B)** — tuile `5 Positionen · ⚠ Plan: draußen aus Vorwochen: 1` (`kf-item rot`,
+`style="color: var(--rot,#b3261e)"`).
+
+**EXPECTED_CHANGES** — exactement un compteur : `materialKachel.radar` `0 → 1` (et
+`positionen` `4 → 5`, qui compte toutes les lignes de plan). SOLL écrit **avant** la mesure,
+dérivé du Wortlaut 164 ②, pas du code.
+
+**UNEXPECTED_CHANGES** — **aucun sur le métier.** Deux écarts non métier, tous deux nommés :
+
+1. **`plan:week:10.08-16.08.26` : v246 → v251** (5 `PATCH`, verrou optimiste **sans trou** :
+   246·247·248·249·250 comme versions attendues). Créer la ligne, ses trois champs, la
+   supprimer. **Contenu identique au boot, numéro supérieur** — écart comptable, assumé.
+   **Aucune autre clé du KV touchée** : zéro débordement sur un autre Bereich.
+2. **badges nav `PLANUNG 6→4`, `KOMMUNIKATION 4→3`** (`Leistungsnachweise 5→3`,
+   `Bestätigungen 2→1`) — **PAS une mutation** : ces badges suivent la **semaine
+   sélectionnée**, et j'étais passé de KW 34 à KW 33. Retour en KW 34 → `6` / `4`,
+   `Bestätigungen 2`, `Leistungsnachweise 5`. **Différentiel joué, hypothèse réfutée.**
+
+**RESTAURATION VÉRIFIÉE VALEUR PAR VALEUR** : `📦 0 Positionen · KW 33`, « Kein Material
+erfasst. », aucun `input` portant `P-N309` ; tuile / `RÜCKGABE-RADAR` / `NACHBESTELL-RADAR` /
+KPI magasin / `P-TEST40-Kegel` / cloche **tous identiques au boot**.
+
+**SANTÉ** : console `error` (`all`) **0** ; **1 433 `/rest/v1/`, tous `[200]`** ; **1 428 `GET`
++ 5 `PATCH`, zéro `POST`, zéro `DELETE`**.

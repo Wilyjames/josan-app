@@ -1065,3 +1065,30 @@ Le fait cesse, le message cesse.
 **ni Vorschlag ni cloche**. `einsatzVorbei = false` et `zuLangeDraussen`
 pas encore vrai : les deux canaux se taisent, et c'est le comportement
 exigé.
+
+## n°309 (21.08) — LE GESTE DU PLAN, ET LES QUATRE PORTES QU'IL NE FRANCHIT PAS
+
+```
+geste écran : Material ▸ Woche (bearbeiten) ▸ T8-BAU-KASKADE ▸ + Material
+              (TAG Mo 10.08.26 · P-N309-PLANRADAR · 2 · auf Baustelle)
+   ↓ commande  updateWeek(wi, fn) → setPlanMaterial
+   ↓ écriture  PATCH app_state key=plan:week:10.08-16.08.26  (v246→v251, verrou optimiste)
+   ↓ lecture   materialVerlauf → materialBestand → planDraussenVorwochen
+   ↓ écran     tuile GF « ⚠ Plan: draußen aus Vorwochen: 1 »              ← MESURÉ
+
+PORTES NON FRANCHIES — chacune vérifiée à l'écran, pas déduite :
+   ✗ offeneRueckgaben      → RÜCKGABE-RADAR (0), RÜCKGABEN OFFEN (2)     ← MESURÉ
+   ✗ verfolgungKennzahlen  → ÜBERFÄLLIG 0                                ← MESURÉ
+   ✗ MaterialWaechter/notif→ cloche 84 inchangée                         ← MESURÉ
+   ✗ BaustellenPostfach    → T8-BAU-KASKADE : rien                       ← MESURÉ
+   ~ materialVorschlaege   → VORSCHLÄGE DES RADARS (0)                   ← lu au SOL RENDU,
+                             pas pendant le semis : fonction PURE de offeneRueckgaben,
+                             dont l'état B est mesuré inchangé. Déduit, et dit comme tel.
+   ✓ echtzeitUebersicht    → ligne « Plan (Mosaik) », qui NOMME sa source ← MESURÉ
+```
+
+**Ce n'est pas un déclencheur manquant** (famille iii) : ces portes **doivent** rester fermées.
+Wortlaut 164 ③ l'exige mot pour mot — « pas de matériel sans `artikelId`, sans porteur et sans
+`Rückgabe erfassen` possible dans le radar QR, le BaustellenPostfach, la sentinelle ou les
+relances ». Le fait mesuré est qu'elles le sont, **et qu'elles l'étaient déjà** : le tick n'a
+pas eu à les fermer, il a eu à prouver qu'il ne les avait pas ouvertes.

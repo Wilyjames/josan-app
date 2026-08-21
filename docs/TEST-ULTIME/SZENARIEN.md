@@ -27065,3 +27065,156 @@ plutôt que caché** : `T12-C` est passé de **4 à 3** dehors (l'unité
 transférée est repartie au Lager puis sur `T12-A`) — la `RETEST` l.11
 clauses ②③ citaient « `4 Teile bei dir · T12-C` » ; la valeur juste est
 désormais **3**, ce n'est **pas** une régression.
+
+
+## RETEST `P2` l.8 — « la tuile GF rend le nom “Rückgabe-Radar” au calcul QR » (Q9 / Wortlaut 164) — **CLOSE, `n°309`**
+
+**Tick du 21.08.2026** · chunk **`index-DfxJyufe.js`** (lu au `script[src]`) · Version Cloudflare
+**`36e20b26-b312-4e85-a82e-2f4035570bda`** · profil **ADMINISTRATOR** · défaut **`n°309`**.
+
+La ligne l.167 avait MESURÉ la divergence le 21.08 et **refusé de trancher** : choisir laquelle des
+deux populations « le radar » désigne est une règle de métier. Wilfrid a délégué le choix —
+verbatim, **« q9 et q8 choisi ce qui est optimal »** —, la réponse est transcrite au
+**Wortlaut 164** (branche (c)), et ce tick l'exécute.
+
+### ① LA CAUSE — famille (ii), une valeur que personne ne lit *pour ce qu'elle est*
+
+Deux calculs indépendants, un seul nom à l'écran :
+
+| | `offeneRueckgaben` (écran du magasin) | `rueckgabeRadar` (tuile de la direction) |
+|---|---|---|
+| population | (article × Baustelle) de l'**inventaire du Lager**, d'après les **mouvements QR** | **une ligne de plan par NOM**, la dernière |
+| « depuis quand » | `seit` = la sortie la plus ancienne encore couverte | `v.monday` = **le lundi de la semaine planifiée** |
+| voit le matériel hors inventaire | **non** | **oui** |
+| voit une semaine de plan future | **oui** | **jamais** |
+
+Elles ne peuvent pas rester d'accord. Ce qui était le défaut, ce n'est pas qu'elles divergent —
+c'est qu'elles **partageaient un nom**, et que la direction croyait lire le radar des retours en
+lisant l'âge d'une semaine de plan. `radarWert` (l.312), qui valorise cette seconde liste, n'avait
+**aucun lecteur** du tout.
+
+### ② CE QUI A ÉTÉ ÉCRIT (Wortlaut 164 ①②③④)
+
+- **①** `material/logic.js#rueckgabeRadar` → **`planDraussenVorwochen`** ; l'en-tête dit ce que la
+  liste compte ET renvoie à `offeneRueckgaben` pour le nom (le banc l'EXIGE, ⑦ : sans ce renvoi,
+  un lecteur pressé recréera la collision dans six mois).
+- **②** `koordination/logic.js` l.435 : le libellé de la tuile devient **« Plan: draußen aus
+  Vorwochen »** — le mot que le Wortlaut propose lui-même. `wert`, `alarm` et `farbe` : **pas une
+  ligne touchée**. Traduit **fr · en · tr · pl · ro** (l'allemand est la source).
+- **③** rien n'entre dans `offeneRueckgaben` : **aucune ligne de cette fonction n'a bougé**.
+- **④** `radarWert` **RETIRÉ**, motif écrit dans le fichier même : aucun lecteur en production ; la
+  seule valeur € affichée (`App.jsx` `radarW`) vient du **prix de l'article** de l'inventaire —
+  source unique du stock, Wortlaut 18.07 —, pas de `fin.matpreise`, que plus aucun écran ne
+  remplit. Le tooltip orphelin qui invitait encore à saisir ce prix (5 langues, `i18n.js`) part
+  avec lui.
+- **Balayage de famille** : les **8** tuiles de `abteilungsKacheln` relues une à une — « offene
+  Anfragen », « Belege fehlen », « TÜV fällig », « nicht planbar », « Doku läuft ab »,
+  « Nachbestellen »… décrivent ce qu'elles comptent ; **une seule** empruntait le nom d'un écran
+  calculé autrement. `Nachbestellen` ↔ `NACHBESTELL-RADAR` : **même autorité** (`inventarRadar` dès
+  qu'un inventaire existe) — vérifié, pas supposé.
+
+Banc `n309` **13/13**, deux étages (UNIT ①–⑦ · KETTE ⑧–⑬, qui traverse pour de vrai
+`koordination/logic.js#abteilungsKacheln` et `notifications/ereignisse.js`).
+**Rouge-avant mesuré : 11 des 13 en échec.** Suite **8 687/8 687**, eslint propre.
+
+### ③ ÉTAT A — LE SOL, AVANT TOUT GESTE (nouveau chunk déjà déployé)
+
+| surface | valeur mesurée |
+|---|---|
+| `Zahlen-Cockpit ▸ 📦 Materialwirtschaft` | **`4 Positionen` · `• Plan: draußen aus Vorwochen: 0` · `• Nachbestellen: 0`** — classe `kf-item gruen` |
+| `Material ▸ Bestand & Radar` | **`RÜCKGABE-RADAR (0)`** · `NACHBESTELL-RADAR (0)` |
+| KPI du magasin | `ARTIKEL IM LAGER 25` · `AKTUELL DRAUSSEN 4` · `UNTER MINDEST 0` · `LAGERWERT 600,00 €` |
+| `P-TEST40-Kegel` | `10 Stück · 4 draußen · 6 verfügbar` — **l'arme du 28.08 intacte** |
+| digest Leitung | « Material überfällig » **absent** |
+| cloche | **84** |
+
+**Le nom est DÉJÀ parti** du Zahlen-Cockpit : **0 occurrence** de « Rückgabe-Radar » sur la page.
+
+### ④ LE SEMIS — `P-N309-PLANRADAR`, un geste d'Einsatzleiter, rien d'autre
+
+`Material ▸ Woche (bearbeiten)` → **`KW 33 · 10.08-16.08.26`** (`📦 0 Positionen`) →
+**`T8-BAU-KASKADE`** (`Baustellen-Tage: Mo 10.08.26 · Sa 15.08.26`) → `+ Material`.
+⚠ Le sélecteur de semaine est **`header.mainbar div.wp select`**, jamais `.content select` premier
+(piège consigné le 21.08). Ligne relue à **`input.value` / `select.value`** :
+
+| champ | valeur |
+|---|---|
+| TAG | `Mo` (`value="0"`) = **10.08.26** |
+| MATERIAL | **`P-N309-PLANRADAR`** |
+| MENGE | `2` |
+| STATUS | **`auf Baustelle`** |
+| STANDORT | *(vide)* |
+
+Trois conditions, chacune nécessaire : **lundi 10.08** (limite du jour = 14.08) ; **`auf Baustelle`**
+∈ `DRAUSSEN_STATUS` ; **nom NEUF** (`materialBestand` ne garde qu'une ligne par NOM) — et
+`P-N309-PLANRADAR` **n'est pas** dans les 25 articles du Lager, donc `offeneRueckgaben`, qui boucle
+sur l'inventaire, **ne peut structurellement pas le voir**.
+
+### ⑤ ÉTAT B — LA PREUVE, ET LA CONTRE-ÉPREUVE, LE MÊME JOUR SUR LE MÊME CHUNK
+
+| surface | avant | après | verdict |
+|---|---|---|---|
+| `Zahlen-Cockpit ▸ Materialwirtschaft` | `4 Positionen` · `• Plan: draußen aus Vorwochen: 0` (`gruen`) | **`5 Positionen` · `⚠ Plan: draußen aus Vorwochen: 1`**, tuile `kf-item rot`, `style="color: var(--rot,#b3261e)"` | **la tuile compte 1 SOUS SON NOUVEAU NOM, `⚠` inchangé** |
+| `Material ▸ Bestand & Radar` | `RÜCKGABE-RADAR (0)` | **`RÜCKGABE-RADAR (0)`**, `P-N309-PLANRADAR` **absent** de la page | **muet — clause ③** |
+| `Material-QR ▸ 📊 Übersicht` | — | `RÜCKGABEN OFFEN (2)` **inchangé** (`T12-C · 3 draußen · seit 20.08.2026 · Alex Nguefack` + `T12-A · 1 draußen · seit 21.08.2026 · T4-MA-STORNO`) · KPI `ARTIKEL DRAUSSEN 1 · BAUSTELLEN MIT MATERIAL 2 · MENGE DRAUSSEN 4 · **ÜBERFÄLLIG 0**` | **pas un compteur QR n'a bougé** |
+| `Baustellen-Postfach ▸ T8-BAU-KASKADE` | — | `P-N309-PLANRADAR` **absent** | **muet** |
+| cloche (sentinelle / relances) | `84` | **`84`** | **personne n'a été réveillé** |
+| digest Leitung | absent | **absent** | inchangé |
+
+**Le semis n'apparaît QU'À UN SEUL endroit** de tout le QR : `ECHTZEIT-ÜBERSICHT — MATERIAL`, ligne
+`📦 P-N309-PLANRADAR · 2 · — · T8-BAU-KASKADE · — · Plan (Mosaik) · 10.08.2026 · AUF BAUSTELLE`.
+C'est l'aperçu du PLAN, il **dit lui-même sa source**, et il a toujours listé le matériel planifié —
+ce n'est **pas** `offeneRueckgaben`. Compté, nommé, pas déguisé.
+
+**CONTRE-ÉPREUVE DU NOM, cinq écrans balayés** : `Zahlen-Cockpit` **0**, `Berichte` **0**,
+`Material-QR` (`📊 Übersicht` et `🤖 Vorschläge`) **0**, `Baustellen-Postfach` **0**,
+`Material ▸ 📉 Lage & Analyse` **0** — et `Material ▸ Bestand & Radar` : **1**, le titre de sa
+propre Sec. **Une seule surface porte encore le nom, et c'est celle du Wortlaut 160.**
+Réciproquement, « Plan: draußen aus Vorwochen » **ne fuit sur aucun** écran du magasin.
+
+Capture : `docs/AUTOPILOT/local/n309-B1-kachel-nouveau-nom-1.png`.
+
+### ⑥ CE QUI N'A PAS ÉTÉ PHOTOGRAPHIÉ À L'ÉTAT B, ET C'EST DIT
+
+`Material-QR ▸ 🤖 Vorschläge` est un **segment** de l'écran, pas la vue par défaut : il a été lu
+**au sol rendu** — `VORSCHLÄGE DES RADARS (0)` · « Keine offenen Vorschläge — alles im grünen
+Bereich. » —, pas pendant le semis. Ce n'est pas une lacune de fond : `materialVorschlaege` est une
+fonction **pure de `offeneRueckgaben`**, dont l'état B a été mesuré inchangé (`RÜCKGABEN OFFEN (2)`,
+`ÜBERFÄLLIG 0`), et l'autre producteur de relance — la cloche — est resté à **84** pendant tout le
+semis. Deux mesures indépendantes de la même entrée ; la troisième surface est **déduite**, et c'est
+écrit ainsi plutôt que grossi.
+
+### ⑦ LE SOL EST RENDU, ET L'ÉCART EST AVOUÉ
+
+Ligne supprimée par son `×` (`button.edp-del` **de la position** — jamais le bouton d'un Vorschlag,
+piège `Q11`). Re-mesuré : `📦 0 Positionen · KW 33`, `T8-BAU-KASKADE` de nouveau « **Kein Material
+erfasst.** », **aucun `input`** ne porte `P-N309`.
+
+| surface | boot | clôture |
+|---|---|---|
+| tuile GF | `4 Positionen · • Plan: draußen aus Vorwochen: 0 · • Nachbestellen: 0` (`gruen`) | **identique**, `⚠` éteint |
+| `Bestand & Radar` | `RÜCKGABE-RADAR (0)` · `NACHBESTELL-RADAR (0)` | **identiques** |
+| KPI magasin | `25 · 4 · 0 · 600,00 €` | **identiques** |
+| `P-TEST40-Kegel` | `10 Stück · 4 draußen · 6 verfügbar` | **identique** |
+| cloche | `84` | **`84`** |
+
+**L'ÉCART ASSUMÉ, ET IL EST COMPTABLE, PAS MÉTIER** : la clé `plan:week:10.08-16.08.26` a pris
+**5 versions** (`246 → 251`, verrou optimiste **sans trou**) — créer la ligne, ses trois champs, la
+supprimer. **Contenu identique au boot, numéro de version supérieur.** Aucune autre clé du KV n'a
+été touchée : le geste n'a débordé sur **aucun** autre Bereich.
+
+**UN FAUX ÉCART, DÉBUSQUÉ PAR DIFFÉRENTIEL** : pendant le semis, les badges de navigation sont
+passés de `PLANUNG 6` / `KOMMUNIKATION 4` à `4` / `3` (`Leistungsnachweise 5→3`,
+`Bestätigungen 2→1`). **Ce n'était pas une mutation** : ces badges sont portés par la **semaine
+sélectionnée**, et j'étais passé de KW 34 à KW 33. Retour en KW 34 → `PLANUNG 6` /
+`KOMMUNIKATION 4`, `Bestätigungen 2`, `Leistungsnachweise 5`. Vérifié, pas supposé. **Leçon à
+garder : sur cet écran, un badge qui bouge n'est pas forcément une écriture — c'est peut-être le
+sélecteur de semaine.**
+
+**SANTÉ** : `browser_console_messages` niveau `error`, `all` → **0** (1 message en tout, 0 erreur,
+0 avertissement). **1 433 appels `/rest/v1/`, TOUS `[200]`** — zéro 4xx/5xx. **1 428 `GET` +
+5 `PATCH`, zéro `POST`, zéro `DELETE`** ; les 5 `PATCH` **tous** sur la clé de la semaine semée.
+
+**AUCUN COMPTE** activé, désactivé ni déconnecté. Aucune instrumentation : ni `addInitScript`, ni
+observateur, ni variable sur `window`, ni `import('/src/…')`.
+**`docs/ANFORDERUNGEN-WORTLAUT.md` LU, NI ÉCRIT NI COMMITÉ.**

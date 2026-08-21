@@ -2344,3 +2344,24 @@ en est chiffrée : **1 583 appels `/rest/v1/`, une SEULE écriture de tout le jo
   annulée là : la position `T6` a **cessé d'exister** au transfert (et sa
   cloche avec elle), elle n'a pas survécu en double.
 - **Non touchés** : `MONEY`, `TIME`.
+
+## n°309 (21.08) — SINGLE_SOURCE, ET RIEN QUE LUI
+
+- **`SINGLE_SOURCE` — c'est l'invariant du tick, et il passe d'ENFREINT à TENU.** Le défaut
+  n'était pas deux calculs d'un même fait : c'était **un même nom pour deux faits**, ce que la
+  formule « un nom, une autorité » interdit tout autant. Mesuré à l'écran le 21.08 sur
+  `index-DfxJyufe.js` : le semis `P-N309-PLANRADAR` fait passer la tuile de la direction de
+  `0` à `⚠ 1` **sans déplacer d'un seul cran** `RÜCKGABE-RADAR (0)`, `ÜBERFÄLLIG 0`,
+  `RÜCKGABEN OFFEN (2)` ni la cloche `84` — deux populations disjointes, désormais deux noms
+  disjoints. Une autorité candidate a même été **supprimée** (`radarWert`, valeur € sans
+  lecteur, qui doublonnait `App.jsx` `radarW`).
+- **`MATERIAL` — tenu, et par construction.** Le semis est une ligne de **PLAN**, pas un
+  mouvement : `stock0 = stock1`. Vérifié aux trois états — `ARTIKEL IM LAGER 25`,
+  `AKTUELL DRAUSSEN 4`, `LAGERWERT 600,00 €`, `P-TEST40-Kegel 10 Stück · 4 draußen ·
+  6 verfügbar` — **identiques au boot, au semis et à la clôture**. Total `10` inchangé.
+- **`§39 PAS DE BRUIT` — tenu.** Cloche `84` du début à la fin : **aucun** des 65 salariés
+  réels, ni aucun salarié de campagne, n'a reçu quoi que ce soit pour ce semis.
+- **`STATUS` — tenu.** La ligne semée a porté `auf Baustelle` d'un bout à l'autre, puis a cessé
+  d'exister ; elle n'a jamais été à la fois vivante ici et supprimée là.
+- **`IDENTITY` — non touché** (aucune personne dans la chaîne du plan).
+- **Non touchés** : `MONEY`, `TIME`.
