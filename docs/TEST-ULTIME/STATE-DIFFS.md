@@ -5029,3 +5029,57 @@ badge le montre). **CONFORME** — et cela prouve que le balayage **n'a pas remp
 **ÉCRITURES** : **6 `PATCH`, zéro `POST`/`PUT`/`DELETE`** sur 1 180 appels `/rest/v1/`, tous
 `[200]`. Le balayage **n'écrit que s'il retire vraiment** — l'ouverture répétée de l'Übersicht
 n'a produit **aucune** écriture supplémentaire.
+
+---
+
+## `n°319` (21.08) — deux bras, deux aller-retours
+
+### BRAS A — nom saisi EXACTEMENT (ancien chunk `index-dLCNor2h.js`)
+
+**BEFORE** · `KAPAZITÄT 1/14 · 13 frei · 7.14 %` · `MIETE GESAMT 2300,00 €` ·
+`LEERSTAND 2300,00 €` · `VERTRÄGE 1` · `OPTIMIERUNG (7)` · `KOSTET (8)` · aucune puce
+`DOPPELT` · badge `90` · `P-TEST49-Unterkunft` **0/4**.
+
+**ACTION** · `+ einquartieren` sur `P-TEST49-Unterkunft`, `input.value = "T14-MA-B"`,
+`2026-08-21 → 2026-08-21`.
+
+**AFTER** · `2/14 · 12 frei · 14.29 %` · **`3200,00 €`** · **`3200,00 €`** · `(10)` · `(11)` ·
+puce **`DOPPELT | 3r9br6e : P-TEST49-Unterkunft + P-TEST51-TEILBELEGT`** · badge `90` ·
+`1/4`.
+
+**EXPECTED_CHANGES** · une tête de plus, la puce `DOPPELT`, les constats `KRITISCH LEER` de
+cette maison qui s'en vont.
+
+**UNEXPECTED_CHANGES** · **`MIETE GESAMT` et `LEERSTAND` +900,00 €**. Non anticipé, **tracé
+jusqu'à sa cause** : `aktivAb` (`logic.js` l.368) prend la **première occupation** comme date
+de naissance de la maison quand elle précède le contrat ; `monatsKostenAm` l.207 cesse alors
+de rendre `0`. **Ce n'est pas un défaut** — c'est la règle du `n°150` qui fonctionne.
+
+**RESTAURATION** · période repoussée au `2027-02-01 → 2027-02-01` (début du contrat de la
+maison) → **les six chiffres reviennent au centime** et la puce disparaît. Vérifié après
+**rechargement complet**, pas sur le rendu courant.
+
+### BRAS B — nom saisi AVEC UN ESPACE (chunk neuf `index-DagRsHRv.js`)
+
+**BEFORE** · sol identique au bras A, relu sur le chunk neuf : `1/14` · `2300,00 €` ·
+`2300,00 €` · `1` · `(7)` · `(8)` · aucune puce · badge `90` · cloche `Alle` + `einzeln` :
+**171 items**, `ZU ERLEDIGEN 43`, `Belegung ohne Mitarbeiter-Konto` **0**.
+
+**ACTION** · `+ einquartieren` sur `P-TEST51-LEER-OHNE-BAUSTELLE` (maison **déjà vivante en
+août**, choisie pour cela), `input.value = " T14-MA-B"` (espace de tête, cité en
+`JSON.stringify`), `2026-08-21 → 2026-08-21`.
+
+**AFTER** · `2/14 · 12 frei · 14.29 %` · **`2300,00 €`** · **`2300,00 €`** · `(10)` · `(8)` ·
+puce **`DOPPELT | 3r9br6e : P-TEST51-LEER-OHNE-BAUSTELLE + P-TEST51-TEILBELEGT`** ·
+badge `90` · items `171` · `ZU ERLEDIGEN 43` · `Belegung ohne Mitarbeiter-Konto` **0**.
+
+**EXPECTED_CHANGES** · une tête de plus ; la puce `DOPPELT` **portant le `maId`** ; aucune
+cloche neuve.
+
+**UNEXPECTED_CHANGES** · **aucun**. L'argent est resté immobile (maison déjà vivante) ;
+`KOSTET (8) → (8)` parce que `LEER` + `NUTZLOS` partent pendant que `DOPPELT` arrive — un
+échange exact, vérifié ligne à ligne et non par le seul total.
+
+**RESTAURATION** · période ramenée à `2026-08-19 → 2026-08-19` par de vrais gestes.
+⚠ **NON RELUE** — le navigateur MCP s'est bloqué avant la vérification. **À reprendre au
+prochain tick** (`RETEST-QUEUE` l.186 ⑨). Aucun euro en jeu dans les trois états possibles.

@@ -2693,3 +2693,37 @@ objets* ». C'est vrai des `n°266`, `n°268` et `n°318`. Mais l'ériger oblige
 sort des **sept** familles recensées à `EVENT-EFFECT` qui n'ont pas ce lieu — et pour la
 plupart, « quand ce fait est-il réglé ? » n'a **pas de réponse dans le Wortlaut**. Un invariant
 qu'on ne peut honorer nulle part n'en est pas un. **Il est nommé, il n'est pas décrété.**
+
+---
+
+## `n°319` (21.08) — `IDENTITY` rétabli, `MONEY` reversé
+
+**`IDENTITY` — le défaut, et sa réparation.** « Le même employé garde une identité cohérente
+d'un module à l'autre » était **faux dès la saisie** : un espace surnuméraire dans un champ
+que l'écran annonce libre (« NAME (FREI ODER AUS DER LISTE) ») suffisait à faire de
+`T14-MA-B` un inconnu — sans compte, sans avis, et rangé sous une **autre clé** par
+`doppelBelegungen`. **Preuve d'écran de la réparation** : la puce `DOPPELT` imprime la clé, et
+elle imprime **`3r9br6e`**, le `maId` — pas le nom. Le même homme dans deux maisons est de
+nouveau **un seul homme**, donc la double Miete redevient visible.
+
+**`MONEY` — non pas affirmé, mais reversé.** Ce tick a **déplacé** un chiffre d'argent puis
+l'a **ramené**, et c'est la mesure la plus solide du tick :
+`MIETE GESAMT / MONAT` et `LEERSTAND` **2300,00 € → 3200,00 € → 2300,00 €**, l'aller causé
+par une occupation posée **avant le début de vie** de `P-TEST49-Unterkunft` (`aktivAb`,
+`n°150`), le retour obtenu en repoussant la période au `2027-02-01`. Sur le bras B, la maison
+a été choisie **déjà vivante dans le mois** : l'argent n'a alors **pas bougé d'un cent**,
+occupation présente — `2300,00 €` / `2300,00 €` avant et pendant.
+
+**`SINGLE_SOURCE` — engagé et tenu.** Cinq lecteurs, deux réponses, plus aucune : une seule
+définition de `gleicherName` dans tout l'arbre (banc ⑩), et les deux sites qui avaient déjà
+raison la lisent maintenant au lieu de la recopier.
+
+**`STATUS`, `TIME`, `MATERIAL`** : hors champ, non touchés.
+
+⚠ **CE QUI N'EST PAS PROUVÉ ET NE DOIT PAS ÊTRE LU COMME TEL** : la seconde moitié de
+`IDENTITY` — que l'homme **reçoit** bien son avis `uk-belegt:<maId>` — n'a pas pu être lue à
+l'écran, `passtZuWho` ne livrant les cibles `ma:` qu'au profil `ma`, et **les comptes
+Mitarbeiter étant désactivés pendant la campagne** (décision de Wilfrid, 18.08). Elle est
+portée par l'étage KETTE du banc `n°319` ⑪, sur le VRAI dépôt des notifications. C'est une
+**réserve de moyen**, pas un trou de raisonnement, et elle est nommée ici pour ne pas être
+prise pour une preuve d'écran.

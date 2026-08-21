@@ -755,3 +755,38 @@ ce qui a eu lieu ne cesse pas d'avoir eu lieu.
 
 **INVENTAIRE `P-*` DE CE TICK** : 1 Zuordnung close (non supprimable par l'application) + 2
 avis d'acte. **Aucun autre objet, aucune maison créée ou détruite, aucun compte touché.**
+
+---
+
+## RETEST `P3` l.186 — defaut `n°319` (21.08.2026)
+
+**Correlation** : `P-N319-*` n'a pas ete employe comme prefixe : le geste sous test EXIGE
+le nom d'un Mitarbeiter reellement connu. Les objets sont donc reperes par maison + dates.
+
+| objet | ou | etat laisse | pourquoi il reste |
+|---|---|---|---|
+| Belegung `T14-MA-B` (bras de controle A, nom saisi EXACTEMENT) | `P-TEST49-Unterkunft` | ramenee a **`2027-02-01` -> `2027-02-01`**, verifiee apres rechargement | l'application ne sait pas supprimer une Belegung (4e colonne vide, `freigeben` ne pose qu'un `bis`). Le seul repli est de la sortir du present. **2027-02-01 est le debut du contrat de la maison** : la periode y est coherente, et surtout `aktivAb` n'est plus tire dans le mois courant. |
+| Belegung `T14-MA-B` (bras B, nom saisi `" T14-MA-B"` avec espace de tete) | `P-TEST51-LEER-OHNE-BAUSTELLE` | **ETAT NON VERIFIE** — ramenee a `2026-08-19 -> 2026-08-19` par de vrais gestes, mais le navigateur MCP s'est bloque avant la relecture | meme raison. ⚠ **A VERIFIER AU PROCHAIN TICK** (RETEST-QUEUE l.186 ⑨). Si elle couvre encore le 2026-08-21, `KAPAZITÄT` lira `2/14` et une puce `DOPPELT` restera affichee. **AUCUN euro en jeu** : `MIETE GESAMT` et `LEERSTAND` ont ete mesures a **2300,00 €** occupation PRESENTE — cette maison etait deja vivante en aout. |
+
+**AUCUNE cloche `uk-belegt-namenlos` deposee** — c'est tout l'objet du tick : le correctif
+part AVANT le geste, donc la cloche que rien ne sait retirer n'a jamais eu lieu de naitre.
+Les avis `uk-belegt:<maId>` emis vont a `ma:3r9br6e`, boite de l'homme, invisibles au profil
+Administrator (`passtZuWho` : un profil `dispo` ne recoit pas les cibles `ma:`).
+
+**LECON DE MANIPULATION, valable pour toute la campagne** : les champs `VON`/`BIS` d'une
+periode d'occupation ecrivent sur **`onBlur`**, jamais sur `onChange` (`UnterkunftHaeuser.jsx`
+l.289 et l.292). Un `fill()` seul ne change RIEN dans le magasin, meme si l'input affiche la
+nouvelle valeur — et l'input est **non controle** (`defaultValue`), donc il garde ce qu'on y
+a tape meme apres un refetch qui l'a ignore. Trois ecritures ont ete perdues avant que le
+reseau ne le dise (`PATCH app_state?key=eq.state%3Aunterkunft` absent). **Geste sur : cliquer
+dans le champ, `pressSequentially`, puis cliquer le champ voisin, puis RECHARGER et relire.**
+
+**LECON MONETAIRE, mesuree et reversee** : creer une occupation dans une maison AVANT le
+debut de son contrat tire son `aktivAb` (`logic.js` l.368 : le plus petit de vertragsBeginn,
+premiere occupation, premier paiement) dans le mois courant — et `monatsKostenAm` cesse alors
+de rendre 0. Mesure : `MIETE GESAMT` et `LEERSTAND` **2300,00 € -> 3200,00 €** (+900,00 €,
+exactement le loyer de `P-TEST49-Unterkunft`), **puis 3200,00 € -> 2300,00 €** des que la
+periode est repoussee au 2027-02-01. Ce n'est **pas un defaut** — c'est la regle du `n°150`
+(« hors de sa vie, une maison ne coute rien ») qui fonctionne. Mais tout semis d'occupation
+doit desormais choisir une maison **deja vivante dans le mois**, sous peine de deplacer un
+chiffre d'argent chez Wilfrid.

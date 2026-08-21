@@ -29631,3 +29631,226 @@ sa seule assertion sur le tableau de dépendances **élargie** (la liste a grand
 **Commit du code : `402eac51`. Build : `index-dLCNor2h.js`, Version ID
 `40265539-810f-45d5-8466-bbffd48b6aa2`.**
 Captures : `docs/AUTOPILOT/local/n318-{a,b,c,d}-*.png` · réseau : `n318-reseau.txt`.
+
+---
+
+# RETEST `P3` l.186 — « deux autorités décident si un nom est un Mitarbeiter connu »
+
+**Défaut `n°319` — UN ESPACE EN TROP EFFAÇAIT L'HOMME.**
+Verdict : **PAS ENCORE CLOS** (la ligne reste `OPEN`). Le défaut est nommé, corrigé,
+déployé et **joué à l'écran en production** ; il manque deux mesures que le blocage du
+navigateur MCP a emportées — elles sont nommées au ⑨.
+
+Commit du code : `5a1be3b8`. Build : **`index-DagRsHRv.js`**, Version ID
+`ccc8b04b-ce11-4cf7-9d03-1793d0a14186`. Chunk **relu au `script[src]`** avant tout geste.
+Profil `Administrator`, session vivante, **aucun `AUTH_BOOTSTRAP`**, aucun compte
+activé, désactivé ou déconnecté.
+
+## ① LE CHOIX QUE LA LIGNE RÉCLAMAIT : NI ① NI ② DU TICK PRÉCÉDENT, MAIS L'ORDRE DES GESTES
+
+Le `RESUME` du `n°318` posait deux issues : reclasser la ligne en `RESERVE` derrière `Q14`,
+ou lui construire d'abord une porte de sortie — ce qui exige `Q14`. **Les deux partaient de
+la même hypothèse : qu'il faut d'abord établir l'état A en production.** C'est cette
+hypothèse qui était fausse.
+
+`Q14` (« quand une Belegung sans compte est-elle réglée ? ») ne commande que **la porte de
+sortie d'une cloche déjà née**. Elle ne commande pas la question posée par la l.186, qui est
+« ce nom désigne-t-il la même personne ? » — et à celle-là, **le module avait déjà répondu**
+(`clean` des deux côtés, l.87 et l.247) : rang 2 de la politique de décision, aucune règle
+métier à inventer, rien à demander à Wilfrid.
+
+**Corriger d'abord, jouer ensuite** : le nom espacé se résout, `uk-belegt:<maId>` part chez
+l'homme, et **la cloche que rien ne sait retirer n'a jamais lieu de naître**. L'état A n'est
+donc **délibérément pas** établi en production ; le rouge-avant vit au banc (⑫ et ⑮), où il
+ne coûte rien à personne. **`Q14` reste gelée, la l.182 reste `RESERVE`** : ce tick ne les a
+pas touchées.
+
+## ② LA LIGNE AVAIT RAISON SUR LE FAIT, ET COMPTAIT DEUX SITES SUR CINQ
+
+La signature du défaut n'est pas un fichier, c'est un motif : **une liste canonique de
+Mitarbeiter interrogée par un nom venu d'une SAISIE humaine**. Balayage :
+
+| site | ce qu'il comparait | ce qu'il perdait |
+|---|---|---|
+| `UnterkunftHaeuser.jsx` l.174 | `m.name === beleg.wer` | le `maId` — l'homme n'est pas prévenu, et une cloche `uk-belegt-namenlos` naît |
+| `UnterkunftBereich.jsx` l.46 | `x.name === n` | `m.start` — `maBedarfStufe` répond alors « pruefen », faute d'adresse |
+| `FgVorschlaege.jsx` l.71 | `x.name === e.name` | `m.start` — le covoiturage propose l'homme **sans point de ramassage** |
+| `unterkunft/logic.js` l.87 | `clean(a) === clean(b)` | rien — mais chacun pour soi |
+| `unterkunft/repository.js` l.247 | `clean(a) === clean(b)` | rien — mais chacun pour soi |
+
+Les deux derniers avaient raison **et faisaient bande à part** : c'est ainsi qu'une divergence
+se réinstalle. **Famille (ii)** : la valeur (`m.id`, `m.start`) existait ; le lecteur refusait
+de la trouver. Invariant **`IDENTITY`**, et par ricochet **`SINGLE_SOURCE`**.
+
+## ③ LE CORRECTIF, EN UNE PHRASE
+
+`lib/format.js#gleicherName(a, b) = clean(a) === clean(b)` — **la question sort et prend un
+nom** (précédent `n°276`), UNE autorité lue par les cinq sites. **DÉCISION + MOTIF** :
+sémantique **strictement** celle que le module s'était déjà donnée. Ni casse, ni accents, ni
+surnom — **élargir la reconnaissance au-delà de la convention existante inventerait une règle
+métier**, et le métier appartient à Wilfrid. Le banc ② épingle ce refus, pour qu'un lecteur
+pressé ne « complète » pas la fonction un jour.
+
+## ④ LE BRAS DE CONTRÔLE, JOUÉ SUR L'ANCIEN CHUNK — L'INSTRUMENT EST VIVANT
+
+Avant de toucher une ligne de code, sur `index-dLCNor2h.js` : `+ einquartieren` sur
+`P-TEST49-Unterkunft` avec le nom **exact** `"T14-MA-B"` (relu à `input.value`), `2026-08-21`
+→ `2026-08-21`. L'écran a rendu :
+
+> `DOPPELT | 3r9br6e : P-TEST49-Unterkunft + P-TEST51-TEILBELEGT — zweimal Miete für denselben Kopf`
+
+**La puce imprime la CLÉ d'identité.** `doppelBelegungen` (`logic.js` l.323) groupe par
+`b.maId || clean(b.name)` : la clé affichée est **`3r9br6e`**, le `maId`. L'ancien code
+résolvait donc parfaitement un nom **exact** — la différence mesurée ensuite ne peut venir
+que de l'espace. **C'est ce bras qui rend le bras B honnête.**
+
+## ⑤ LA MESURE MONÉTAIRE QUE PERSONNE N'AVAIT ANTICIPÉE, ET SON ALLER-RETOUR
+
+Ce bras a fait bouger de l'argent : `MIETE GESAMT / MONAT` et `LEERSTAND`
+**2300,00 € → 3200,00 €**, soit **+900,00 €**, exactement le loyer de `P-TEST49-Unterkunft`.
+
+**Cause, lue dans le code et non devinée** : `aktivAb` (`logic.js` l.368) rend **le plus
+petit** de (vertragsBeginn, première occupation, premier paiement). Le contrat de cette
+maison court du `2027-02-01` au `2027-03-31` ; en y logeant quelqu'un le `2026-08-21`, j'ai
+avancé sa **date de naissance** de cinq mois. `monatsKostenAm` (l.207) cesse alors de rendre
+`0` — c'est la règle du **`n°150`** (« hors de sa vie, une maison ne coûte rien »), qui a
+fonctionné exactement comme elle doit.
+
+**PREUVE PAR L'ALLER-RETOUR** : la période repoussée au `2027-02-01`, les six chiffres sont
+revenus **au centime** : `1/14 · 13 frei · 7.14 %` · `2300,00 €` · `2300,00 €` ·
+`VERTRÄGE 1` · `OPTIMIERUNG (7)` · `KOSTET FÜR NICHTS (8)` · **aucune puce `DOPPELT`** ·
+badge **90**. L'invariant `MONEY` n'est pas affirmé, il est **reversé**.
+
+⚠ **RÈGLE DE SEMIS QUI EN SORT** : tout semis d'occupation doit choisir une maison **déjà
+vivante dans le mois courant**, sinon il déplace un chiffre d'argent chez Wilfrid. C'est
+pourquoi le bras B a changé de maison.
+
+## ⑥ LE BRAS B — LE DÉFAUT LUI-MÊME, JOUÉ SUR LE CHUNK NEUF
+
+`P-TEST51-LEER-OHNE-BAUSTELLE` (contrat `2026-08-01 → 2026-12-31`, échéance `2026-08`
+existante : **déjà vivante en août**, donc l'argent ne bougera pas), `0/4`, aucune capacité
+à faire déborder.
+
+`+ einquartieren`, champ `NAME (FREI ODER AUS DER LISTE)` relu à **`input.value`** :
+
+> `" T14-MA-B"`  ← cité en `JSON.stringify`
+
+⚠ **PIÈGE ÉPINGLÉ** : l'`innerText` de la cellule rend `"T14-MA-B"` — **le HTML mange
+l'espace de tête**. Un comptage au texte aurait conclu « le nom est propre » et n'aurait rien
+mesuré du tout. Seule la valeur du champ dit la vérité (LEÇON déjà écrite, appliquée ici).
+
+**VERDICT, À L'ÉCRAN :**
+
+> `DOPPELT | 3r9br6e : P-TEST51-LEER-OHNE-BAUSTELLE + P-TEST51-TEILBELEGT`
+
+**La clé est le `maId`, pas le nom.** Avec l'ancien code, la nouvelle occupation aurait porté
+`maId = null`, donc la clé `clean(" T14-MA-B") = "T14-MA-B"` — **différente** de la clé
+`3r9br6e` de l'autre occupation : les deux ne se seraient pas groupées et **aucune puce ne
+serait apparue**. La puce n'est donc pas un décor : c'est la preuve positive que l'homme est
+redevenu **un seul homme**.
+
+## ⑦ ET LA CLOCHE SANS PORTE N'EST PAS NÉE
+
+Cloche ouverte en période **`Alle`** (piège du `n°313`) puis **`einzeln zeigen`** (piège du
+`n°316`), sans troncature (« mehr anzeigen » absent) :
+
+| | sol | après le geste |
+|---|---|---|
+| badge | **90** | **90** |
+| items rendus | **171** | **171** |
+| `ZU ERLEDIGEN` | **43** | **43** |
+| `Belegung ohne Mitarbeiter-Konto` | **0** | **0** |
+
+**Rien n'a bougé.** L'occupation est réelle (`0/4 → 1/4 BELEGT`, `KAPAZITÄT 1/14 → 2/14`)
+et le cockpit n'a hérité d'aucun devoir. `Unterkunft zugewiesen` est à **0** ici, et c'est
+attendu : `passtZuWho` (`notifications/logic.js` l.61-68) ne livre les cibles `ma:` qu'au
+profil `ma` — l'avis est parti chez `ma:3r9br6e`, dans la boîte de l'homme. **Les comptes
+Mitarbeiter sont désactivés pendant la campagne** (décision de Wilfrid, 18.08) : cette moitié
+de la preuve est donc portée par l'étage KETTE du banc (⑪), sur le VRAI dépôt des
+notifications, et c'est dit ici plutôt que maquillé.
+
+`MIETE GESAMT` et `LEERSTAND` : **2300,00 €** avant ET pendant l'occupation — l'argent n'a
+pas bougé d'un cent, comme la maison avait été choisie pour. `KOSTET FÜR NICHTS` **(8) →
+(8)** : `LEER` et `NUTZLOS` s'en vont, `DOPPELT` arrive.
+
+## ⑧ NON-RÉGRESSION DU REFACTOR, MESURÉE AVANT DE JOUER
+
+Le correctif touche `maUnterkunftAm` et `tagSetzen`, deux fonctions déjà couvertes. Le sol des
+six chiffres a été relu **sur le chunk neuf, avant tout geste** : `1/14 · 13 frei · 7.14 %` ·
+`2300,00 €` · `2300,00 €` · `VERTRÄGE 1` · `(7)` · `(8)` · aucune puce · badge `90` —
+**identique au sol de l'ancien chunk**. Le refactor n'a rien déplacé.
+
+## ⑨ CE QUI MANQUE, ET C'EST TOUT CE QUI MANQUE
+
+Le serveur MCP du navigateur s'est bloqué — **port ouvert, backend mort**, le cas exact prévu
+au contrat : `browser_navigate` timeout 60 s, puis `browser_evaluate` muet 300 s, puis
+`browser_tabs` timeout 30 s. Drapeau `docs/AUTOPILOT/local/BROWSER-WEDGED` levé, le worker ne
+tue rien lui-même.
+
+Deux mesures n'ont pas pu être prises, **et sans elles cette ligne ne se ferme pas** :
+
+1. **la relecture de la remise en état.** La Belegung de semis a été ramenée à
+   `2026-08-19 → 2026-08-19` par de vrais gestes, mais le dernier `blur` n'a pas pu être
+   vérifié. ⚠ **DÉCOUVERTE DE MANIPULATION** : ces champs écrivent sur **`onBlur`**, jamais
+   sur `onChange` (`UnterkunftHaeuser.jsx` l.289 / l.292) — un `fill()` seul n'écrit **RIEN**,
+   et comme l'input est **non contrôlé** (`defaultValue`), il affiche quand même la valeur
+   tapée. **Trois écritures ont été perdues en silence** avant que le réseau ne tranche
+   (`PATCH app_state?key=eq.state%3Aunterkunft` présent = écrit, absent = perdu). Geste sûr :
+   cliquer dans le champ, `pressSequentially`, **cliquer le champ voisin**, recharger, relire.
+2. **le balayage console `error` + réseau 4xx/5xx APRÈS le déploiement.** (Le balayage
+   d'avant-déploiement, lui, est mesuré : **482 appels `/rest/v1/`, 482 × `[200]`, zéro
+   4xx/5xx**, et l'unique écriture métier attendue `PATCH state:unterkunft` + ses deux
+   `eventlog`.)
+
+**Le curseur n'avance pas** : la l.186 reste `OPEN`, avec la marche à suivre écrite dans sa
+propre ligne (⑨ de `RETEST-QUEUE`).
+
+## ⑩ LE BANC — TROIS ÉTAGES, 18 CAS, ROUGE-AVANT MESURÉ
+
+`src/modules/unterkunft/__tests__/n319-ein-zusaetzliches-leerzeichen-loeschte-den-mann.test.js`
+
+* **UNIT** ①-⑤ : la règle par sa surface exportée. ① rejoue **l'ancien prédicat** sur la même
+  donnée et exige qu'il **perde** l'homme là où le neuf le trouve — le rouge-avant est dans le
+  banc, pas dans un souvenir. ② épingle ce que la fonction **refuse** de reconnaître. ③ prouve
+  qu'elle est exactement `clean(a) === clean(b)`, sur huit paires. ④ pin le piège du vide
+  **inchangé** (corriger ça au passage aurait été un second changement non mesuré).
+* **ÉCRAN** ⑥-⑩ : les cinq sites épinglés dans leur source, la famille refermée
+  (`mitarbeiter.find` + `.name ===` n'existe plus nulle part), et **une seule** définition de
+  `gleicherName` dans tout l'arbre.
+* **KETTE** ⑪-⑱ : le **VRAI** dépôt `unterkunft` joue le geste et le **VRAI** module
+  `notifications` reçoit. ⑪ amont→module→consommateur ; ⑫ **le rouge-avant joué sur le vrai
+  dépôt** : l'ancien prédicat fabrique bien la cloche `uk-belegt-namenlos` ; ⑬ contre-épreuve
+  Wortlaut 45 — un nom **réellement** inconnu reste `namenlos` (le champ est libre par
+  décision métier, le correctif ne l'a pas confisqué) ; ⑭/⑮ la conséquence aval
+  `doppelBelegungen`, mesurée dans les deux mondes ; ⑯ `gruppiere`/`zaehleUngelesen` en delta
+  sur un sol mesuré ; ⑰ **NO-REENTRY** ; ⑱ `tagSetzen` retrouve la période saisie avec un
+  espace en trop.
+
+⚠ **TROIS ATTENTES DE MON BANC ONT ÉTÉ CORRIGÉES APRÈS MESURE, ET C'EST DIT** : elles
+comptaient des totaux absolus dans la cloche d'un homme. Le magasin de démo est **seedé**
+(`n°94`, redit par le `n°316`) : aucun compte absolu n'y est mesurable. Réécrites en **delta
+sur un sol mesuré** et en **filtre de famille** — de toute façon l'assertion la plus forte.
+
+## ⑪ VALIDATION
+
+`eslint` **0 octet** sur les sept fichiers touchés · `vitest` **575 fichiers / 8 850 cas
+verts** (+1 fichier, +18 cas, aucune régression) · `build` **propre** (log relu, `0`
+occurrence d'erreur, chunk `index-DagRsHRv.js`) · `npm run deploy` **Success** · rechargement
++ `registration.update()` + **chunk vérifié au `script[src]`** · cas corrigé rejoué en
+production · cas voisin (le sol des six chiffres) rejoué.
+
+## ⑫ CE QUI N'EST PAS À MOI
+
+`docs/ANFORDERUNGEN-WORTLAUT.md` **ni lu ni écrit ni commité** ce tick. Le fait métier employé
+(« le nom s'écrit librement ») était déjà cité **dans le code**, `UnterkunftHaeuser.jsx`
+l.172. **`Q10`–`Q14` restent ouvertes et gelées ; aucune question neuve** — la l.186 demandait
+un choix d'implémentation, et ce choix m'appartenait (rang 2 : la convention correcte
+existait déjà dans le module).
+
+**Instrumentation** : aucun `import('/src/…')`, aucune variable sur `window`. Les
+`browser_evaluate` sont des **lectures de DOM** ; les seuls écrits sont des attributs
+`data-mk*` de ciblage, effacés au rechargement. Tous les gestes métier sont de **vrais clics**
+et de **vraies frappes**. Seul appel non-DOM : `registration.update()` sur le Service Worker,
+geste de déploiement.
+
+Capture : `docs/AUTOPILOT/local/n319-b-doppelt-cle-maid.png`.

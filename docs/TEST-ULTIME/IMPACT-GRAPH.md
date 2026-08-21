@@ -3043,3 +3043,38 @@ dont l'id porte le destinataire en 2ᵉ segment (`uk-kap`, `uk-belegt-namenlos`,
 `fg-storno`, `stat-alarm`, `nt-ein`). `zerlege` rendrait `refId = <drole>` pour toutes.
 L'arête **n'existe pas aujourd'hui** parce qu'aucune de ces familles n'est dans `PRUEFBARE` —
 elle naîtrait au premier enrôlement. Le banc `n°318` ⑭ garde cette porte fermée.
+
+---
+
+## `n°319` (21.08) — un nœud d'autorité neuf : `gleicherName`
+
+**NŒUD** : `lib/format.js#gleicherName(a, b)` — « ces deux noms désignent-ils la même
+personne ? ». Créé ce tick ; il n'existait pas, la question était répondue en cinq endroits.
+
+**ARÊTES ÉTABLIES** (chacune lue dans le code, aucune supposée) :
+
+| lecteur | ce qu'il en tire | consommateur en aval | écran |
+|---|---|---|---|
+| `UnterkunftHaeuser.jsx` l.174 (`belegen`) | le `maId` de l'occupant | `unterkunftZuordnen` → `unterkunftRepository#belegen` → `melde(uk-belegt:<maId>)` **ou** `melde(uk-belegt-namenlos:<drole>:<b.id>)` | cloche du Mitarbeiter · cloche Dispo `unterkunft` |
+| `unterkunft/logic.js` l.87 (`maUnterkunftAm`) | la maison d'un homme à une date | colonne 🏠 de l'Einsatztabelle · `maHausStatus` | Wochenplan |
+| `unterkunft/repository.js` l.247 (`tagSetzen`) | quelles périodes bougent au déménagement | `state:unterkunft` | 🏠 Unterkünfte |
+| `UnterkunftBereich.jsx` l.46 (`startVon`) | `m.start`, l'adresse de départ | `planEintraege` → `maBedarfStufe` → `naehe` | Übersicht · Baustellen |
+| `FgVorschlaege.jsx` l.71 | `m.start`, à géocoder | `geocode` → `koords` → propositions de covoiturage | Fahrgemeinschaft |
+
+**ARÊTE AVAL DÉCOUVERTE ET MESURÉE CE TICK** :
+`belegen` → `b.maId` → `unterkunft/logic.js#doppelBelegungen` l.323 (`k = b.maId ||
+clean(b.name)`) → `UnterkunftUebersicht.jsx` l.127 → puce **`DOPPELT`** du panneau
+« KOSTET FÜR NICHTS · OFFENE MIETEN · FRISTEN » (l.451 : elle **compte** dans le total).
+La puce **imprime la clé** — c'est par elle que la preuve d'écran a pu être positive.
+
+**ARÊTE MONÉTAIRE, ÉTABLIE PAR LA MESURE (aucune supposition)** :
+`belegen` → `u.belegungen[].von` → `logic.js#aktivAb` l.368 (min de vertragsBeginn, première
+occupation, premier paiement) → `#monatsKostenAm` l.207 → `#sollKostenMonat` →
+`#aufteilungJeBaustelle` l.820 → `UnterkunftUebersicht.jsx` l.76-86 → KPI **`MIETE GESAMT /
+MONAT`** et **`LEERSTAND`**. Mesurée à l'aller **+900,00 €** et au retour **−900,00 €**.
+⚠ **Une simple occupation touche donc un chiffre d'argent** — arête à connaître avant tout
+semis dans ce module.
+
+**RETEST ENQUEUÉ** : aucun nouveau. Les proofs traversant `maUnterkunftAm` et `tagSetzen` ont
+été revalidées dans le même tick — le sol des six KPI est **identique** sur l'ancien et le
+nouveau chunk, et la suite complète (575 fichiers / 8 850 cas) est verte.
