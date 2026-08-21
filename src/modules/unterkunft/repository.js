@@ -73,6 +73,15 @@ const _roh = {
     await logEreignis({ domaene: "unterkunft", aktion: "geaendert", akteur, ref: id,
       details: { felder: Object.keys(patch || {}) } });
     invalidiere();
+    // n°315 — RETRAIT SEULEMENT, et c'est délibéré. Relever `plaetze` règle le
+    // débordement : l'avis doit partir. L'ABAISSER en créerait un — mais poser
+    // une cloche là où ce chemin n'en posait aucune serait un changement de
+    // comportement, pas une réparation. On ne retire donc que ce qui n'a plus
+    // d'objet ; ANNONCER reste le métier des Zuordnungen.
+    try {
+      const b = kapazitaetsBilanz(neu, await _zuordnungen.liste(), new Date());
+      if (!(b.ueberplant || b.ueberbelegt)) await zieheKapazitaetZurueck(id);
+    } catch (e) { console.warn("[unterkunft] Kapazität nach Änderung", e); }
     return neu;
   },
 
@@ -148,6 +157,10 @@ const _roh = {
         vertraege: meineVertraege.length, zuordnungen: meineZuord.length,
         zahlungen: meineZahl.length } });
     invalidiere();
+    // n°315 : la cascade emportait les affectations et laissait la cloche.
+    // Les deux `uk-kap` de production le prouvent : elles nomment encore
+    // `FINALTEST-UK-02`, supprimée par cet écran-ci le 13.08.
+    await zieheKapazitaetZurueck(id);
     return true;
   },
 
@@ -374,24 +387,73 @@ async function melde(n) {
   catch (e) { console.warn("[unterkunft] notification", e); }
 }
 
+/** ============================================================
+ *  21.08 · DÉFAUT n°315 — L'ALERTE RESTAIT APRÈS LE PROBLÈME.
+ *
+ *  Le dépôt des notifications écrit la règle, mot pour mot (§11.1,
+ *  `notifications/repository.js` l.400-404) :
+ *
+ *      « la notification disparaît quand le problème est RÉSOLU […]
+ *        L'émetteur du fait est celui qui la retire, avec l'id
+ *        déterministe qu'il avait utilisé pour l'envoyer. »
+ *
+ *  `pruefeKapazitaet` est l'émetteur. Il n'a jamais rien retiré. Mesuré à
+ *  l'écran le 21.08 (semis `P-L176-20260821-001`, 1 place, 3 planifiés) :
+ *  la Zuordnung est CLOSE par son vrai bouton `⏹ beenden`, l'écran repasse
+ *  à `ZUORDNUNGEN (0)` et `0/1 · 1 Platz frei` — et la cloche répète encore
+ *  « Kapazität überschritten […] 3 geplant, 0 untergebracht — 1 Plätze »,
+ *  badge immobile à **88**. L'avis survit au fait.
+ *
+ *  Et ce n'est pas théorique : les DEUX `uk-kap` de production nomment
+ *  `FINALTEST-UK-02`, une maison **supprimée par l'écran le 13.08** (le
+ *  commentaire du n°125 le raconte, dix lignes plus bas). Elles sonnent
+ *  depuis huit jours pour un logement qui n'existe plus.
+ *
+ *  FAMILLE (iii) — UN DÉCLENCHEUR MANQUANT : le fait « le débordement est
+ *  résolu » se produit à `beenden` et à `loeschen`, et là AUCUN code
+ *  n'était appelé. Doublée de la forme (ii) sur `anlegen`/`aendern` :
+ *  `b.ueberplant === false` était calculé ici même, et personne ne le
+ *  lisait.
+ *
+ *  CE QUI N'EST PAS FAIT, ET POURQUOI : on ne pose AUCUNE cloche neuve.
+ *  Les chemins ajoutés ne peuvent que RETIRER — `beenden` ne fait que
+ *  sortir une Zuordnung du bilan (geplant ne peut que baisser), `loeschen`
+ *  emporte la maison. Annoncer là où on n'annonçait pas serait un
+ *  changement de comportement, pas une réparation.
+ *  ============================================================ */
+
+/** Le pendant de l'annonce : la même cloche, retirée. L'id est déterministe
+ *  par maison ET par destinataire, donc ce qui a été posé se retrouve sans
+ *  registre. Best-effort comme `melde` : un échec de cloche ne fait jamais
+ *  échouer l'acte métier, et `zurueckziehen` sur un id absent ne fait rien. */
+async function zieheKapazitaetZurueck(unterkunftId) {
+  if (!unterkunftId) return;
+  for (const drole of UNTERKUNFT_KAPAZITAET_EMPFAENGER)
+    try { await notificationsRepository.zurueckziehen(`uk-kap:${drole}:${unterkunftId}`); }
+    catch (e) { console.warn("[unterkunft] Kapazität-Meldung zurückziehen", e); }
+}
+
 /** ③ La capacité au moment d'écrire : dépassée → l'Einsatzleitung est
  *  alertée, l'écriture PASSE (règle 15 : « une alerte, pas un blocage »).
- *  Id déterministe par maison : l'alerte se remplace, ne s'empile pas. */
+ *  Id déterministe par maison : l'alerte se remplace, ne s'empile pas.
+ *  n°315 : et quand elle n'est plus dépassée, l'alerte S'EN VA. */
 async function pruefeKapazitaet(unterkunftId, zuordnungen) {
   const u = (await _roh.liste()).find((x) => x.id === unterkunftId);
-  if (!u) return;
+  // n°315 : la maison est partie — son avis n'a plus d'objet. Le `return`
+  // muet d'avant laissait l'orphelin sonner pour toujours.
+  if (!u) return zieheKapazitaetZurueck(unterkunftId);
   const b = kapazitaetsBilanz(u, zuordnungen, new Date());
-  if (b.ueberplant || b.ueberbelegt)
-    // n°60 : « Belegung & Kapazität » est la fiche de poste du profil
-    // Unterkunft — et il n'apprenait pas qu'une de ses maisons déborde.
-    // L'id porte le destinataire : sans lui, le second avis écraserait le
-    // premier et un seul profil recevrait quoi que ce soit.
-    for (const drole of UNTERKUNFT_KAPAZITAET_EMPFAENGER)
-      await melde({ id: `uk-kap:${drole}:${unterkunftId}`, an: "dispo:" + drole,
-        typ: "unterkunft_kapazitaet_unzureichend", prioritaet: "warnung",
-        titel: `Kapazität überschritten: ${u.name}`,
-        text: `${u.name}: ${b.geplant} geplant, ${b.tatsaechlich} untergebracht — ${b.kapazitaet} Plätze.`,
-        ziel: { view: "unterkunft" } });
+  if (!(b.ueberplant || b.ueberbelegt)) return zieheKapazitaetZurueck(unterkunftId);
+  // n°60 : « Belegung & Kapazität » est la fiche de poste du profil
+  // Unterkunft — et il n'apprenait pas qu'une de ses maisons déborde.
+  // L'id porte le destinataire : sans lui, le second avis écraserait le
+  // premier et un seul profil recevrait quoi que ce soit.
+  for (const drole of UNTERKUNFT_KAPAZITAET_EMPFAENGER)
+    await melde({ id: `uk-kap:${drole}:${unterkunftId}`, an: "dispo:" + drole,
+      typ: "unterkunft_kapazitaet_unzureichend", prioritaet: "warnung",
+      titel: `Kapazität überschritten: ${u.name}`,
+      text: `${u.name}: ${b.geplant} geplant, ${b.tatsaechlich} untergebracht — ${b.kapazitaet} Plätze.`,
+      ziel: { view: "unterkunft" } });
 }
 
 // ------------------------------------------------------------
@@ -456,11 +518,17 @@ const _zuordnungen = {
     if (!z) throw new Error("Zuordnung nicht gefunden.");
     const ende = bis || heuteIso();
     const nz = { ...z, beendet: true, bis: ende };
-    await sSet(UNTERKUNFT_ZUORDNUNG_KEY, { zuordnungen: alt.map((x) => (x.id === id ? nz : x)) });
+    const neu = alt.map((x) => (x.id === id ? nz : x));
+    await sSet(UNTERKUNFT_ZUORDNUNG_KEY, { zuordnungen: neu });
     await logEreignis({ domaene: "unterkunft", aktion: "zuordnung_beendet", akteur,
       grund: grund || null, ref: id, vorher: z.bis || "offen", nachher: ende,
       details: { baustelle: z.baustelle } });
     invalidiere();
+    // n°315 : clore une Zuordnung ne peut que RETIRER du bilan (`beendet`
+    // la sort des actives, `geplant` ne peut que baisser) — donc ce chemin
+    // ne pose jamais d'avis neuf, il n'en retire que. C'est ici que le fait
+    // se règle le plus souvent, et c'est ici qu'on n'appelait rien.
+    await pruefeKapazitaet(z.unterkunftId, neu);
     return nz;
   },
 };
