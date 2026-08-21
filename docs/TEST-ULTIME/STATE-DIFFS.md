@@ -4429,3 +4429,37 @@ Le vrai sélecteur de semaine est **hors `.content`** : `header.mainbar div.wp s
 
 **Aucune écriture sur `state:material`.** Console (`all`, niveau `warning`) : **0 / 0**. Tampon
 `performance` : **188** requêtes `/rest/v1/`, **toutes `[200]`**, aucune sans code.
+
+---
+
+## `n°307` — 21.08.2026 · L'ANNUAIRE DISPO ÉCRIVAIT EN BOUCLE ENTRE DEUX SESSIONS
+
+**BEFORE** (production, chunk `index-BnxFKHir.js`, `GET state:dispoprofiles` **version 3472**) :
+7 fiches — `wilfried_r@yahoo.fr {drole:"master", name:""}`, `praddimitri@gmail.com {verwaltung}`,
+`leotachum@gmail.com {lnb}`, `ulrich.dumez@yahoo.com {teamleiter}`, `medsonskeitchs@yahoo.fr {lohn}`,
+`asaphnana@yahoo.fr {lnb, name:"Asaph Nana"}`, `yannickfoko91@gmail.com {material}`.
+
+**ACTION 1** (un seul onglet) — `Profil wechseln` → Geschäftsführung, puis **le même profil une
+seconde fois**, puis retour Administrator, puis entrée/sortie de la `Mitarbeiter-Ansicht`
+d'`Alex Nguefack`, puis 28 s d'immobilité.
+
+**AFTER 1** — **2 `PATCH`**, et deux seulement : `3472→3473` (drole `master`→`chefin`),
+`3473→3474` (`chefin`→`master`). Les remontages à rôle inchangé n'écrivent **rien**.
+**ATTENDU** : conforme à la promesse du code. **INATTENDU** : aucun.
+
+**ACTION 2** (différentiel) — **un deuxième onglet**, même accès, profil **Geschäftsführung**, le
+premier restant **Administrator**. **Aucun geste ensuite.**
+
+**AFTER 2** — onglet 2 : `3474 · 3476 · 3478`. Onglet 1 : `3475 · 3477 · 3479 · 3481`.
+**ATTENDU** : 1 écriture (l'établissement du 2ᵉ profil), puis silence.
+**INATTENDU, ET C'EST LE DÉFAUT** : écriture sans fin, une par session et par cycle de balayage.
+
+**ACTION 3** — fermeture de l'onglet 2.
+**AFTER 3** — **plus aucune écriture** dans les 20 s qui suivent. `GET` **version 3482** :
+**contenu identique octet pour octet au BEFORE** (7 fiches, `drole master`, `Asaph Nana` intact).
+**Dix versions consommées, zéro changement métier.**
+
+**AFTER CORRECTIF** (chunk `index-BWey5M1p.js`, Version `db0fc133-49cf-481a-bf52-f71a5640b3a1`) —
+rechargement, profil restauré, **0 `PATCH` au montage**. ⚠ **Le différentiel à deux onglets n'a PAS
+été rejoué** : le serveur navigateur a cessé de répondre (drapeau `BROWSER-WEDGED`). C'est ce qui
+maintient la ligne `RETEST-QUEUE` l.10 `OPEN`.

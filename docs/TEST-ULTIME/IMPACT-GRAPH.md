@@ -2505,3 +2505,47 @@ cette asymétrie qui interdit de « simplement fusionner » sans réponse de Wil
 
 **Aucune preuve existante n'est périmée par ce tick** : aucun fichier source n'a été modifié, aucun
 build produit, aucun déploiement. Les `PASS` du `n°305` et du `n°306` restent `VALID`.
+
+---
+
+## `n°307` (21.08.2026) — L'ANNUAIRE DISPO : QUI ÉCRIT, QUI LIT, ET L'ARÊTE QUI BOUCLAIT
+
+```
+GESTE HUMAIN (choix de profil, entrée dans la Disposition)
+  └→ App.jsx  session.drole            [FAIT DE SESSION : le profil que CE navigateur affiche]
+       └→ App.jsx#Dispo  effet d'auto-inscription
+            ├→ lib/roles.js#dispoEintragFaellig      ← LA DÉCISION (n°307 ; avant : `cur.drole!==drole` en dur)
+            │     entrées : email · drole · dispoProfiles · zuletzt (mémoire de SESSION, App#dpEintragRef)
+            └→ App.jsx#setDispoProfiles → spiegelSchreiben → sSet("state:dispoprofiles")
+                 └→ KV app_state / state:dispoprofiles      [FAIT PARTAGÉ : une case par E-MAIL]
+                      ├→ balayage 15 s (App l.699 `setInterval(refresh,15000)`) + temps réel
+                      │    └→ lade("state:dispoprofiles", setDispoProfilesS)
+                      │         └→ ↺ RETOUR dans l'effet d'auto-inscription      ← LA BOUCLE
+                      ├→ App.jsx#ShowroomView l.8078-8080  roles=[...new Set(roster.map(p=>p.drole))]
+                      │    └→ emailsOfRole(r) = roster.filter(p=>p.drole===r)   → ADRESSAGE PAR FONCTION
+                      ├→ App.jsx#ShowroomView / messagerie Dispo  roster (p.email)
+                      ├→ lib/roles.js#dispoName · #dispoVorname   → p.name (JAMAIS p.drole)
+                      └→ lib/backup.js  `behalten` (l.185)        → l'annuaire SURVIT au Werksreset
+```
+
+### L'arête qui bouclait
+
+`KV → balayage → effet → KV` **n'est pas un cycle en soi** : la garde d'arrêt était censée le rompre.
+Elle le rompait bien **pour une session** (mesuré : montage/démontage à rôle inchangé = 0 écriture).
+Elle ne le rompait **pas pour deux** : chaque session lisait le fait de SESSION de l'autre dans la
+case PARTAGÉE, y voyait « le rôle a changé », et corrigeait — pour toujours. Le nœud manquant n'était
+pas une arête de code : c'était **la mémoire de ce que cette session-ci avait déjà inscrit**
+(`App#dpEintragRef`), sans laquelle la garde compare deux faits qui n'ont pas le même sujet.
+
+### Portée mesurée du correctif
+
+- **Écrans atteints** : aucun affichage ne change. Ce qui change, c'est **le nombre d'écritures** et
+  la **stabilité** du champ `drole` de l'annuaire — donc la stabilité du **routage par fonction** du
+  Showroom, seul lecteur de ce champ en production.
+- **`dispoName` / `dispoVorname`** lisent `p.name`, jamais `p.drole` : **non impactés** (prouvé au
+  banc `n307` KETTE, après la boucle **et** après un Werksreset réel).
+- **Preuves périmées par ce tick** : aucune preuve `PASS` existante ne repose sur le champ `drole` de
+  l'annuaire. La ligne `PASS-REGISTRY` du `n°268` (19.08) **cite** l'écriture de cet effet comme
+  « seule écriture du tick, zéro écriture métier » — un constat de bruit, pas un fait prouvé : elle
+  reste `VALID`, et la disparition du bruit ne peut que la renforcer. La seule unité à rejouer est
+  **la ligne `RETEST-QUEUE` l.10 elle-même**, qui reste `OPEN` pour cette raison.

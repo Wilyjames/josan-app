@@ -977,3 +977,26 @@ appelable, mais l'écran refusait de la rendre à celle qui y avait droit.
 | **matériel jamais rendu devient « überfällig »** (Wortlaut 160) | aucun geste : c'est le TEMPS ou le PLAN qui déclenche | `offeneRueckgaben` recalculé à chaque montage (`useMemo` sur `heute = today0()`) | aucune écriture — c'est une LECTURE dérivée | ② `baustelleEnde(weeks) < now` **ou** ① `seit < now − RADAR_TAGE` | `legacy/App.jsx#radar`, `verfolgungKennzahlen`, `MaterialVerfolgung`, `BaustellenPostfach`, Wochenplan, `GfCockpit` | `Material ▸ Bestand & Radar` · `Material-QR ▸ 📊 Übersicht` · `Baustellen-Postfach` | **joué le 21.08**, `index-BysazaKA.js` : le transfert vers une Baustelle **finie** fait apparaître la ligne **dans la seconde**, avec son motif ; sa suppression la fait disparaître. `n305` | **PROUVÉ pour ②** |
 | **… et la relance qui NE part PAS** | idem | `materialVorschlaege` / `rueckgabeFaelligNotifikationen` lisent `einsatzVorbei` | `notificationsRepository.sende` (id déterministe) | uniquement ② | `🤖 Vorschläge` · cloche `ma:<id>` | — | **déclencheur volontairement NON armé pour ①** (Q8 gelée) — banc `n305` ⑬⑯⑰ ; à l'écran, non observable tant qu'aucune position ① n'existe en production | **RESERVE — voir `P2` du 27.08** |
 | **une remise est DÉFAITE par un mouvement compensatoire** (retour au comptoir, transfert, teilannahme) | le magasinier booke la Rückgabe au `🕓 Journal` ou au QR — jamais un geste sur la ligne de plan | `material/repository.js#bewegungBuchen` (`typ: "rueckgabe"`, `wer` = l'opérateur, `empfaenger` vide par construction) | 1 mouvement `rueckgabe` sur `state:material` | aucun : le déclencheur est le **rejeu** de la position par `#traegerAnteile` au montage suivant | `#traegerAnteile` → `#echtzeitUebersicht`, `#positionsTraeger`, `#meinMaterial`, `MaterialWaechter` → **et, depuis le `n°306`, `#materialPlanStatus`** | ligne « Plan (Mosaik) » · Einsatztabelle · mosaïque du Wochenplan · volet Material du Baustellen-Postfach | **joué le 21.08**, `index-BnxFKHir.js` : `T14-MA-B` sert 1 pièce à 15:35, la rend à 15:39 — son nom **quitte** le `STANDORT` des trois écrans et celui du porteur réel le remplace. **AVANT le `n°306`, le retour de 15:39 n'avait AUCUN effet sur ces écrans** : le lecteur ne regardait que la dernière `ausgabe`. C'était un **effet manquant**, pas un événement manquant — le mouvement existait, il était écrit, personne ne le rejouait ici | **PROUVÉ** |
+
+---
+
+## `n°307` — 21.08.2026 · L'AUTO-INSCRIPTION À L'ANNUAIRE DISPO
+
+| étape | ce qui se passe |
+|---|---|
+| **geste écran** | la personne choisit un profil (`ProfilWahl`) ou entre dans la Disposition |
+| **commande / handler** | `App.jsx#Dispo`, effet d'auto-inscription (montage + chaque nouvelle identité de `dispoProfiles`) |
+| **décision** | `lib/roles.js#dispoEintragFaellig` — absent → inscrire ; même rôle → rien ; autre rôle **déjà établi par cette session** → rien ; autre rôle, session neuve → écrire |
+| **écriture** | `setDispoProfiles` → `spiegelSchreiben` → `sSet("state:dispoprofiles")` (compare-and-swap) |
+| **déclencheur en retour** | balayage 15 s + temps réel → `lade("state:dispoprofiles")` → nouvelle identité d'objet → l'effet **re-tourne** |
+| **consommateur** | `ShowroomView` : liste des fonctions présentes, adressage d'un message **par fonction** |
+| **écran aval** | Showroom (destinataires proposés) · messagerie Dispo (roster) |
+
+**⚠ CE N'EST PAS UN DÉCLENCHEUR MANQUANT — C'EST UN DÉCLENCHEUR QUI REVENAIT.** Le retour par le
+balayage est légitime (il fait vivre le temps réel) ; ce qui manquait, c'est **la mémoire de ce que
+cette session avait déjà inscrit**, sans laquelle chaque retour rejugeait le fait d'une AUTRE session
+et le corrigeait. Famille (ii) : la valeur écrite ne changeait rien pour personne — elle défaisait
+seulement celle d'en face.
+
+**Idempotence (NO-REENTRY)** : rejouer le montage n'a plus d'effet (mesuré avant correctif à rôle
+inchangé : 0 écriture ; à prouver après correctif dans le cas à deux sessions — `RETEST-QUEUE` l.10).

@@ -2254,3 +2254,29 @@ pour quel matériel** — une règle de métier. **`Q9` OUVERTE, sujet gelé, au
   `plan:week:*` — 5 pour le semis et sa suppression, **2 avouées** pour une erreur de cible réparée à
   l'identique (sélecteur de **jour** de `P-TEST17-MATERIAL` pris pour celui de la semaine :
   `Mi → Di → Mi`). Un aller-retour se paie deux écritures ; le compteur le prouve, il ne le cache pas.
+
+---
+
+## Tick `n°307` — 21.08.2026
+
+**`IDENTITY` — LA FAILLE MESURÉE, PUIS FERMÉE (re-mesure écran en attente).** « Le même
+collaborateur garde une identité cohérente d'un module à l'autre. » Mesuré en production : tant que
+deux sessions du même accès portaient deux profils, la **FONCTION** de cette personne dans l'annuaire
+partagé changeait toute seule, une fois par cycle de balayage, indéfiniment (`3474…3481`). Le
+Showroom, qui adresse un message à une fonction, la voyait donc **clignoter**. Le correctif `n°307`
+retire la cause ; **l'invariant n'est pas re-prouvé à l'écran** — c'est exactement ce que la ligne
+`RETEST-QUEUE` l.10 garde `OPEN`.
+
+**`STATUS` — non touché** : aucun objet métier ne change d'état ici.
+
+**`MONEY` · `MATERIAL` · `TIME` — non touchés, et non re-prouvés.** Aucune écriture de tout le tick
+en dehors de `state:dispoprofiles` (journal réseau filtré : tous les `PATCH` observés portent sur
+cette seule clé).
+
+**`SINGLE_SOURCE` — une dette NOMMÉE, portée au `DATA-LINEAGE`** : `drole` existe à trois niveaux
+(autorité `konten.droles`, fait de session `session.drole`, copie partagée
+`state:dispoprofiles[email].drole`). Le correctif ne fusionne rien : il empêche une session de
+corriger le fait d'une autre. Ce qui reste — « une personne à plusieurs profils occupe-t-elle une ou
+plusieurs fonctions pour le Showroom ? » — est **une règle de métier qui appartient à Wilfrid** ; la
+sémantique d'aujourd'hui (la dernière fonction établie) est conservée **telle quelle**, donc rien
+n'est décidé et rien ne bloque.

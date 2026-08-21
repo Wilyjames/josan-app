@@ -1231,3 +1231,31 @@ C'est vérifié mécaniquement par le banc ⑫ (les trois fichiers doivent citer
 
 | ⚠ **« combien de matériel est en retard de retour » — DEUX AUTORITÉS, UN SEUL NOM (dette OUVERTE, gelée par `Q9`)** | **AUCUNE autorité unique.** Deux calculs indépendants portent à l'écran le nom « **Rückgabe-Radar** » : ① `material/logic.js#offeneRueckgaben(...).filter(ueberfaellig)` — population **QR** (inventaire du Lager × mouvements), c'est l'autorité que le Wortlaut 160 décrit ; ② `material/logic.js#rueckgabeRadar(materialBestand(materialVerlauf(weeks)), now)` (l.306) — population du **PLAN**, filtrée `DRAUSSEN_STATUS` **et** `v.monday < now − RADAR_TAGE`, c'est-à-dire l'âge de la **semaine planifiée**, ni le mouvement de ① ni la fin d'Einsatz de ② au sens de 160 | ① `bewegungBuchen` (`ts`, quantité) + le plan (`baustelleEnde`) · ② la saisie du plan seule (`weeks[].blocks[].mat[]`, champ `status`) — `materialKachel` appelle `materialVerlauf(weeks)` **sans** `inventar`/`bewegungen`, donc ② ne connaît **aucun** mouvement QR | recalcul à chaque lecture (`useMemo`) des deux côtés | ① `legacy/App.jsx` l.6264 → `Material ▸ Bestand & Radar`, `MaterialVerfolgung` (KPI `ÜBERFÄLLIG` + puce `⏰`), `MaterialWaechter`, `BaustellenPostfach`, `GfCockpit` **digest** l.99 · ② `materialKachel` l.1949 → `GfCockpit` l.97 → tuile **`📦 Materialwirtschaft`**, métrique nommée « Rückgabe-Radar » (seul consommateur en production) | **OUI — DETTE `SINGLE_SOURCE` OUVERTE, MESURÉE, NON RÉSOLUE.** Ce ne sont **pas** deux concepts documentés comme distincts : ils portent le **même nom** sur des écrans que le même utilisateur enchaîne. **PROUVÉ À L'ÉCRAN LE 21.08** (semis `P-N307-PLANRADAR`, chunk `index-BnxFKHir.js`) : ② passe à **`⚠ Rückgabe-Radar: 1`** pendant que ① reste à **`RÜCKGABE-RADAR (0)` · « alles zurück »** et que le digest de ①, **dans le même composant**, reste muet. Sens inverse déduit du code : `materialBestand` ne gardant qu'**une** ligne par NOM (`P-TEST40-Kegel` → `T12-C`, `monday = 2027-02-15`), ② restera à `0` jusqu'au **22.02.2027** quand ① alarmera dès le **27.08.2026**. **Trancher exige une règle de métier** (qui est relancé, pour quel matériel) → `Q9` OUVERTE, sujet **gelé**, aucun `n<NNN>` nommé. Détail : `SZENARIEN.md` § RETEST `P2` l.165 |
 | **valeur en euros du « Rückgabe-Radar » (`radarWert`)** | `material/logic.js#radarWert(radar, matpreise)` (l.312) | — | — | **AUCUN** — mesuré au dépôt le 21.08 : exporté par `material/index.js`, appelé **nulle part** hors `__tests__/logic.test.js` | **sans objet aujourd'hui** : une autorité sans consommateur ne peut pas diverger. Notée pour que la question « laquelle des deux populations valorise-t-on » ne se pose pas en silence le jour où un écran l'affichera — elle valorise ② (la population du PLAN) |
+
+---
+
+## `drole` d'un accès Disposition — 21.08.2026 (`n°307`)
+
+**FAIT** : « quelle FONCTION cette personne occupe, pour le routage des messages du Showroom ».
+
+| | |
+|---|---|
+| **autorité** | le compte lui-même : `konten.droles` (liste des profils autorisés, lue par `AuthGate.jsx` l.150) — c'est Wilfrid qui l'accorde |
+| **fait de session** | `session.drole` — *le profil que CE navigateur affiche en ce moment* (choisi dans `ProfilWahl`, persisté en `sessionStorage`) |
+| **copie partagée** | `state:dispoprofiles[email].drole` — écrite par l'auto-inscription de l'écran Disposition |
+| **écrivains** | `App.jsx#Dispo` (auto-inscription, via `roles.js#dispoEintragFaellig`) · `App.jsx#KontoView` (l.7872, quand la personne enregistre son nom/tél/anniversaire) |
+| **déclencheur** | montage de l'écran Disposition, et chaque nouvelle identité d'objet rendue par le balayage des 15 s |
+| **consommateurs** | `App.jsx#ShowroomView` l.8078-8080 (**seul lecteur de `drole`** : liste des fonctions présentes + adressage par fonction) · `lib/backup.js` (le Werksreset **garde** la clé) |
+
+**⚠ TROIS NIVEAUX POUR UN SEUL NOM, ET C'EST LA CAUSE DU `n°307`.** La copie partagée n'a qu'**une
+case par e-mail** alors qu'elle reçoit un fait de **session** : deux navigateurs du même accès sous
+deux profils s'y écrasaient l'un l'autre **sans fin**. Le correctif ne fusionne pas les trois
+niveaux — il empêche seulement une session de corriger le fait d'une autre. **Ce qui reste ouvert et
+n'appartient PAS au worker** : une personne qui détient plusieurs profils n'occupe, pour le Showroom,
+qu'**une** fonction à la fois — la dernière établie. Le rendre pluriel changerait **qui reçoit un
+message adressé à une fonction** : c'est une règle de métier, elle appartient à Wilfrid. **Aucune
+question n'est ouverte à ce titre** : rien ne bloque, la sémantique d'aujourd'hui est conservée telle
+quelle.
+
+**`SINGLE_SOURCE`** : tenu pour le routage (une seule copie lue, un seul lecteur), **avec la dette
+écrite ci-dessus** — la copie partagée reste une projection d'un fait de session, non l'autorité.

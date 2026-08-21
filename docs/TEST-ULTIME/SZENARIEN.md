@@ -26585,3 +26585,141 @@ Aucune. Aucun `addInitScript`, aucun observateur, aucune variable sur `window`, 
   (aucun commit de lui, rien au journal du superviseur), et l'Administrator n'expose **aucun** écran
   de gestion des accès salariés (recherche `Zugang|Konten|Benutzer|Zugriff` dans la barre latérale :
   seul `Mein Konto`). La ligne **reste `OPEN` et ne se déguise pas en `PASS`.**
+
+---
+
+## RETEST `P3` (file, ligne 10) — « L'ANNUAIRE DISPO SE RÉ-ÉCRIT À CHAQUE MONTAGE ALORS QU'IL PROMET LE CONTRAIRE »
+
+**Tick du 21.08.2026 · défaut `n°307` — MESURÉ, CORRIGÉ, DÉPLOYÉ ; la RE-MESURE À L'ÉCRAN MANQUE.
+La ligne reste `OPEN`, le curseur ne bouge pas.**
+
+### ① CE QUE LA LIGNE AFFIRMAIT, ET CE QUE LA MESURE EN A FAIT
+
+La file disait : « **chaque entrée/sortie d'écran de la Disposition ré-écrit l'annuaire entier** », et
+citait 6 `PATCH` le 20.08, puis 26 le 21.08, « une écriture qui ne change RIEN, répétée ».
+
+**Mesuré ce jour en production, chunk `index-BnxFKHir.js`, accès `wilfried_r@yahoo.fr`, profil
+Administrator — et cette moitié-là de l'affirmation est FAUSSE :**
+
+- `🔀 Profil wechseln` → **le même profil** (Geschäftsführung, deux fois de suite) : **0 `PATCH`** ;
+- entrée dans la `Mitarbeiter-Ansicht` d'`Alex Nguefack` (démontage complet de l'écran Disposition),
+  puis `Zurück zur Disposition` (remontage complet) : **0 `PATCH`** ;
+- 28 s d'immobilité sur un profil, deux cycles du balayage des 15 s : **0 `PATCH`**.
+
+À rôle inchangé, **la promesse du code était tenue**. Et un **vrai** changement de profil écrivait
+**exactement une fois** : `3472 → 3473` (Administrator → Geschäftsführung), `3473 → 3474` (retour).
+Corps lu aux deux bouts : les deux écritures diffèrent **du seul champ `drole`**.
+
+**D'où venait alors « contenu identique d'une écriture à l'autre » ?** De la comparaison de deux
+écritures **distantes de deux** dans une suite alternée. Prouvé ici : le corps du `PATCH` `3473→3474`
+est **identique octet pour octet** au corps lu avant le premier geste (`GET` version `3472`) — mêmes
+7 fiches, mêmes noms. Deux écritures consécutives, elles, ne le sont jamais.
+
+### ② CE QUE LA MESURE A TROUVÉ À LA PLACE — ET QUI EST PIRE
+
+L'indice était dans les chiffres du 20.08 eux-mêmes : `3340 → 3342 → 3344 → 3346 → 3348 → 3350`.
+**Une session qui écrit seule fait +1 par écriture.** Un pas de **deux**, c'est **quelqu'un d'autre
+qui écrit entre chaque**.
+
+**Épreuve différentielle, jouée à l'écran :** un **deuxième onglet** du même navigateur, **même
+accès, même session d'authentification**, profil **Geschäftsführung**, pendant que le premier reste
+**Administrator**. **Personne ne touche plus à rien.**
+
+| onglet | profil | ses `PATCH` `state:dispoprofiles` |
+|---|---|---|
+| 1 | Administrator (`master`) | versions `3475` · `3477` · `3479` · `3481` |
+| 2 | Geschäftsführung (`chefin`) | versions `3474` · `3476` · `3478` |
+
+**Un pas chacun par tour, indéfiniment**, au rythme du balayage. La boucle ne s'est arrêtée qu'à la
+**fermeture du deuxième onglet** : plus aucune écriture dans les 20 s suivantes. Bilan : **dix
+versions brûlées en deux minutes** pour un contenu qui, à la fin, est revenu **au même octet près**
+(`GET` version `3482` relu et comparé fiche par fiche à l'état de départ : les 7 fiches, `drole`
+`master`, `Asaph Nana` intact).
+
+### ③ LA CAUSE — FAMILLE (ii), UN FAIT RANGÉ LÀ OÙ IL N'EST PAS VRAI
+
+`drole` est un fait de **SESSION** : *le profil que CE navigateur affiche en ce moment*. L'annuaire,
+lui, n'a qu'**UNE case par E-MAIL**. Chaque session lisait donc la case de l'autre comme « le rôle a
+changé » — sa garde `cur.drole!==drole` disait vrai — et la corrigeait. Le balayage des 15 s rendait
+la correction **perpétuelle**. Ce n'est pas une garde absente : c'est une garde qui compare le fait
+d'une session au fait d'une autre.
+
+**Et ce n'est pas sans conséquence lisible :** le Showroom adresse un message à une **FONCTION**
+(`roster.filter(p => p.drole === r)`, `App.jsx` l.8078-8080). Pendant la boucle, la fonction de cette
+personne **clignote** — un message adressé à « Geschäftsführung » l'atteint ou non selon l'écriture
+qui a gagné la seconde d'avant.
+
+### ④ LE CORRECTIF — UNE CLAUSE, PAS UNE RÈGLE DE MÉTIER
+
+La clause qui manquait n'est pas « ne plus jamais réécrire » — c'est **« ce que CETTE session a déjà
+inscrit, elle ne le ré-inscrit pas »**. Une divergence qu'on n'a pas causée vient de quelqu'un
+d'autre : ce n'est pas à nous de la corriger dans son dos, en boucle.
+
+- **`lib/roles.js#dispoEintragFaellig`** — la règle, pure, isolée, documentée : *absent* → on inscrit
+  (et cela passe **avant tout**, c'est la raison d'être de l'auto-inscription **et** le rattrapage
+  d'une inscription refusée) ; *même rôle* → rien ; *autre rôle mais **cette session** l'a déjà
+  établi* → **rien** (`grund: "fremde_sitzung"`) ; *autre rôle, session neuve* → on écrit.
+- **`legacy/App.jsx`** — l'effet appelle la règle, et la mémoire (`dpEintragRef`) est tenue par
+  **App**, donc **au-dessus** des montages/démontages de l'écran Disposition. Tenue dans `Dispo`,
+  elle mourrait à chaque `Profil wechseln` et à chaque aller-retour de `Mitarbeiter-Ansicht` — la
+  boucle repartirait. Le banc l'exige explicitement.
+
+**AUCUNE RÈGLE DE MÉTIER INVENTÉE.** La valeur finale reste celle que le code visait déjà — *le
+dernier profil ÉTABLI* — sans le bruit. **DÉCISION** : garder la sémantique existante plutôt que
+d'inventer « une personne = plusieurs fonctions à la fois dans l'annuaire » ; **MOTIF** : qui reçoit
+un message adressé à une fonction est une question de métier, elle appartient à Wilfrid — et la
+réparation de la boucle n'exigeait pas d'y répondre.
+
+### ⑤ LE BANC — TROIS ÉTAGES, ROUGE-AVANT MESURÉ
+
+`src/lib/__tests__/n307-das-dispo-verzeichnis-schrieb-sich-endlos-selbst-um.test.js`
+
+- **UNIT** (8 cas) : les cinq branches de la règle, la clé en minuscules contre l'e-mail **tel
+  qu'écrit**, la priorité de l'absence, et la **préservation de `name`/`tel`/`geburtstag`** — sans
+  quoi le correctif effacerait les noms du Showroom.
+- **SOURCE** : l'effet appelle la règle, le littéral d'avant (`cur.drole!==drole`) **n'existe plus
+  nulle part**, et la mémoire est déclarée **dans App** puis passée à `Dispo`.
+- **KETTE**, les vrais voisins dans les **deux sens** : la boucle des deux sessions rejouée sur le
+  **VRAI magasin** (`lib/storage.js`, seul le KV est simulé) → **11 écritures en 6 tours** avec la
+  règle d'avant (**le rouge-avant est MESURÉ dans le banc, pas raconté**) contre **1 seule** avec la
+  règle du `n°307`, puis silence ; puis le **VRAI Werksreset** (`lib/backup.js`) et les **VRAIS
+  lecteurs** (`dispoName` → `Asaph Nana`, `dispoVorname` → `Asaph`, routage par fonction) sur ce que
+  le magasin rend.
+
+**Sans le correctif : 14 échecs sur 15** (banc rejoué après `git stash` des deux fichiers source —
+`BANC-n307-ROUGE-AVANT.log`). **Avec : 15/15.** Suite complète **563 fichiers / 8658 tests verts**.
+`eslint` propre.
+
+### ⑥ DÉPLOIEMENT — PARTI, ET VÉRIFIÉ CHARGÉ
+
+`npm run deploy` → Version Cloudflare **`db0fc133-49cf-481a-bf52-f71a5640b3a1`**, chunk
+**`index-BWey5M1p.js`**. Rechargement de la production : **`script[src]` relu = `index-BWey5M1p.js`**
+(le NOUVEAU chunk, pas une métadonnée de service worker), profil restauré, **0 `PATCH` au montage**.
+
+### ⑦ CE QUI MANQUE, ET POURQUOI LA LIGNE RESTE `OPEN`
+
+**La re-mesure du cas exact n'a pas pu être jouée** : au moment d'ouvrir le deuxième onglet sur le
+nouveau chunk, le serveur navigateur a cessé de répondre — **trois appels sans réponse, sur deux
+outils différents, avec attente entre eux** (60 s, 30 s, puis 300 s). Drapeau
+`docs/AUTOPILOT/local/BROWSER-WEDGED` levé pour le superviseur, qui seul redémarre l'arbre dédié.
+
+**Ce n'est pas un défaut de l'application et cela ne fait avancer aucun curseur.** Reste à jouer, au
+prochain tick, sur `index-BWey5M1p.js` :
+
+1. **le cas exact** — deux onglets, même accès, profils différents : attendu **une seule** écriture
+   (celle qui établit le second profil), puis **silence des deux côtés** sur ≥ 60 s ;
+2. **le voisin qui passait déjà** — montage/démontage à rôle inchangé (`Profil wechseln` même profil,
+   aller-retour `Mitarbeiter-Ansicht`) : attendu **0 `PATCH`** ; et un vrai changement de profil :
+   attendu **exactement 1** ;
+3. **le consommateur latéral du même fait** — écran `Showroom` : la liste des **fonctions** présentes
+   et l'adressage par fonction, valeurs citées ;
+4. console `error` **0**, réseau **0 × 4xx/5xx** sur `/rest/v1/`.
+
+### ⑧ LE SOL EST RENDU
+
+Aucun objet `P-*` créé. Les seules écritures du tick sont celles de l'application elle-même sur
+`state:dispoprofiles` (changements de profil + la boucle mesurée) : **contenu final identique à
+l'état de départ**, `3472 → 3482`, mêmes 7 fiches, `Asaph Nana` intact. **Aucune écriture métier**,
+aucun autre `PATCH` de tout le tick (journal réseau filtré : les seuls `PATCH` observés portent tous
+sur `state:dispoprofiles`). Les fichiers de Wilfrid (`.claude/launch.json`, `package*.json`,
+`capacitor.config.json`, `Stellungnahme-….docx`) : **intacts, jamais commités par la campagne**.
