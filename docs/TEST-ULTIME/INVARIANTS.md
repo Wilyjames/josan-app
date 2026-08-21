@@ -2145,3 +2145,27 @@ banc le dira — c'est le garde-fou qui empêche la règle de se dédoubler.
 
 NON RE-PROUVÉS CE TICK, et c'est dit : **MONEY**, **TIME**, **SINGLE_SOURCE** au sens des
 montants — ce tick n'a touché ni euro ni heure.
+
+### `MATERIAL` — re-prouvé au `n°305` (21.08), et c'est l'invariant du tick
+
+Aller-retour complet par des gestes d'application : **transfert** de 1 `P-TEST40-Kegel` de `T12-C` vers
+`T6-BAU-AUSFALL`, puis **suppression** des deux mouvements engendrés. Le sol revient **exactement** :
+`10 Stück · 4 draußen · 6 verfügbar` avant **et** après, `AKTUELL DRAUSSEN 4`, `LAGERWERT 600,00 €`,
+Journal **86 → 88 → 87 → 86**, `RÜCKGABE-RADAR` **0 → 1 → 0**, KPI `ÜBERFÄLLIG` **0 → 1 → 0**.
+Pendant le transfert, la conservation tient à chaque instant : `T12-C` **4 → 3** et `T6-BAU-AUSFALL` **0 → 1**,
+somme **4** inchangée (`RÜCKGABEN OFFEN` passe de 1 à 2 positions, jamais de 4 à 5 pièces).
+
+### `IDENTITY` — tenu
+
+Trois actes administratifs, trois lignes d'Audit (**104 → 107**), **toutes** `wilfried_r@yahoo.fr` — jamais un
+rôle, jamais « Administrator ». Chaque suppression a exigé son motif (bouton désarmé sans lui).
+
+### `SINGLE_SOURCE` — un progrès et une dette, les deux nommés
+
+**Progrès** : « überfällig » a désormais **une** définition, dans `offeneRueckgaben`, et les quatre écrans qui la
+nomment disent la même chose. **Dette** : le `Zahlen-Cockpit` affiche une métrique **« Rückgabe-Radar »** calculée
+par une **autre** fonction (`rueckgabeRadar`, sur le Verlauf du plan). Les deux rendent `0` aujourd'hui — mesuré,
+pas supposé — mais ne peuvent pas rester d'accord. Enfilé `P2`, porté à `DATA-LINEAGE`.
+
+**Non re-prouvés ce tick, et c'est dit** : `MONEY`, `TIME`, `STATUS` — aucun euro, aucune heure, aucune transition
+de statut métier n'a été touchée.

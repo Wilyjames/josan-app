@@ -4250,3 +4250,33 @@ Il ne touche aucun fait de salarié : c'est le visiteur sous son propre nom.
 nombres d'avant ; **aucun objet `P-*` laissé en production**. L'Audit garde les
 six traces, et c'est correct : la boîte le promet en toutes lettres.
 Journal réseau : `docs/AUTOPILOT/local/n304-reseau.txt`.
+
+## `n°305` — RÜCKGABE-RADAR : L'UNION (Wortlaut 160), 21.08.2026
+
+**BEFORE** (chunk `index-BMvYRbO1.js`) — `ARTIKEL IM LAGER 25` · `AKTUELL DRAUSSEN 4` · `UNTER MINDEST 0` ·
+`LAGERWERT 600,00 €` · `P-TEST40-Kegel 10 Stück · 4 draußen · 6 verfügbar · Mindest 3` ·
+`RÜCKGABE-RADAR (0)` · Material-QR KPI `1 · 1 · 4 · 0` · `RÜCKGABEN OFFEN (1)` · Journal **86** · Audit **(104)**.
+
+**ACTION 1 — semis** `P-N305-20260821-001` : transfert de **1** pièce `T12-C → T6-BAU-AUSFALL`
+(Empfänger `Alex Nguefack`, motif obligatoire + justification « non planifié »).
+**AFTER 1** (toujours l'ancien chunk) : `RÜCKGABE-RADAR (1)` — ligne « … `T6-BAU-AUSFALL · seit 21.08.26` », **sans
+motif**, sous un texte qui exige 7 jours · KPI `1 · 2 · 4 · **1**` · `RÜCKGABEN OFFEN (2)` · Journal **88**.
+**EXPECTED_CHANGES** : +1 position dehors sur une Baustelle finie, +1 überfällig, +2 mouvements. **Tous observés.**
+**UNEXPECTED_CHANGES** : aucun — `MENGE DRAUSSEN` reste **4** (conservation), `AKTUELL DRAUSSEN` reste **4**.
+
+**ACTION 2 — déploiement** `index-BysazaKA.js` (Version `db20fa03-6c21-4a67-aa91-050a20045154`).
+**AFTER 2** : `RÜCKGABE-RADAR (1)` — **la même ligne**, désormais suivie de « **— Einsatz laut Plan vorbei** », sous
+le sub qui nomme les DEUX conditions · KPI `ÜBERFÄLLIG` **1** · puce `⏰` avec `title="Einsatz laut Plan vorbei"` ·
+Postfach : « `⏰ P-TEST40-Kegel · M-DAFD86 · 1 · 21.08.26` » · **`T12-C` toujours sans puce**.
+**EXPECTED_CHANGES** : les textes, le motif, rien d'autre. **UNEXPECTED_CHANGES** : aucun — **aucune ligne neuve
+n'est apparue**, ce qui était le risque du changement (l'union aurait pu réveiller des positions anciennes ; il n'y
+en a pas en production, et le tick le dit au lieu de le taire).
+
+**ACTION 3 — sol rendu** : suppression des **2** mouvements du semis au `🕓 Journal`, motif obligatoire à chaque fois.
+**AFTER 3** : Journal **88 → 87 → 86**, **0** ligne `P-N305` ; `ARTIKEL IM LAGER 25 · AKTUELL DRAUSSEN 4 · UNTER
+MINDEST 0 · LAGERWERT 600,00 €` ; `P-TEST40-Kegel 10 Stück · 4 draußen · 6 verfügbar` ; `RÜCKGABE-RADAR (0)` sous
+le texte vide NEUF. **Sol identique au BEFORE**, au chiffre près. Audit **(104) → (107)**, trois actes signés
+`wilfried_r@yahoo.fr`.
+
+**SANTÉ** : console **0 erreur / 0 avertissement** ; **312** `/rest/v1/` à la vérification finale, **tous `[200]`,
+tous `GET`, zéro écriture**.

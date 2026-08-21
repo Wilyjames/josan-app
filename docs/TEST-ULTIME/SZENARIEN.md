@@ -26102,3 +26102,136 @@ aucun `import('/src/…')` (piège de la 2ᵉ instance). Les seuls attributs pos
 Les artefacts de l'outil ont été déplacés dans `docs/AUTOPILOT/local/` ; racine
 revérifiée propre. Fichiers de Wilfrid (`.claude/launch.json`, `package*.json`,
 `capacitor.config.json`, `Stellungnahme-…docx`) : **intacts, jamais commités**.
+
+---
+
+## RETEST `P2` l.11 — LE RÜCKGABE-RADAR NE TENAIT QU'UNE DE SES DEUX PROMESSES — DÉFAUT `n°305` — `PASS-JOUE` (21.08.2026)
+
+**LA RÈGLE EST DE WILFRID, LUE VERBATIM, JAMAIS ÉCRITE.** Wortlaut **160** (21.08, réponse à Q5 : « corrige le 1 ») :
+« LA RÈGLE : le radar montre TOUT matériel jamais rendu qui remplit L'UNE OU L'AUTRE condition — ① dernier mouvement
+plus vieux que 7 jours, encore « auf Baustelle » ou « bei Mitarbeiter » (ce que le texte du radar promet depuis
+toujours) ; ② Einsatz terminé selon le plan (ce que le code faisait déjà). […] POURQUOI L'UNION ET PAS UN
+REMPLACEMENT : corriger ne peut pas faire taire une alerte existante. […] Chaque texte d'écran doit dire exactement
+ce que SA liste montre — les trois textes mesurés divergents (Q5) sont à harmoniser. »
+
+### ⓪ LE ROUGE, MESURÉ À L'ÉCRAN AVANT UNE LIGNE DE CODE — chunk `index-BMvYRbO1.js`
+
+`Material ▸ Bestand & Radar`, profil **ADMINISTRATOR** :
+`ARTIKEL IM LAGER 25 · AKTUELL DRAUSSEN 4 · UNTER MINDEST 0 · LAGERWERT 600,00 €` ·
+`P-TEST40-Kegel · 10 Stück · 4 draußen · 6 verfügbar · Mindest 3` ·
+**`RÜCKGABE-RADAR (0)`** sous « Material, dessen letzter Stand **älter als 7 Tage** ist und noch „auf Baustelle“
+oder „bei Mitarbeiter“ steht — nie zurückgebucht. » → « Alles zurück oder aktuell im Einsatz. »
+`Material-QR ▸ 📊 Übersicht` : KPI **`ÜBERFÄLLIG 0`**, `RÜCKGABEN OFFEN (1)` sous « … „Überfällig“ = **Einsatz laut
+Plan vorbei**. … », ligne `P-TEST40-Kegel · T12-C · 4 draußen · seit 20.08.2026 · noch bei Alex Nguefack · 4`,
+**sans** puce `⏰`. Deux textes, deux règles, un seul drapeau.
+
+### ① LE SEMIS QUI REND LA CONTRADICTION VISIBLE SUR UNE SEULE LIGNE — `P-N305-20260821-001`
+
+Geste réel (Material-QR ▸ Übersicht ▸ `⇄ Transferieren`, motif obligatoire rempli, non-planifié justifié) : **1** pièce
+de `P-TEST40-Kegel` transférée de `T12-C` vers **`T6-BAU-AUSFALL`** — chantier dont le Baustellen-Postfach affiche
+**`T6-BAU-AUSFALL · 10.08.26`**, donc un Einsatz **fini**. Immédiatement, sur le chunk **d'avant** :
+`RÜCKGABE-RADAR (1)` — et la ligne dit « `P-TEST40-Kegel · 1 draußen (T6-BAU-AUSFALL · **seit 21.08.26**)` ».
+**Dehors depuis ZÉRO jour, listée par une section qui en exige SEPT** ; KPI `ÜBERFÄLLIG 0 → 1`.
+C'est le point ⓓ de Q5, rejoué et daté.
+
+### ② LE GESTE — UNE AUTORITÉ, TROIS FAITS NOMMÉS, ZÉRO SEUIL NEUF
+
+`material/logic.js#offeneRueckgaben` rend désormais, par position : `einsatzVorbei` (②, l'ancien `ueberfaellig`),
+`zuLangeDraussen` (①, `seit` plus vieux que **`RADAR_TAGE`** — la constante que l'application portait **déjà**,
+jamais un 7 recopié), `ueberfaellig = l'UNION`, et `grund` ∈ {`alter`, `einsatz`, `beides`}.
+**DÉCISION + MOTIF** : ① se mesure sur `seit` — la sortie la plus ANCIENNE qui couvre encore ce qui est dehors, et
+qui est **aussi la date que la ligne affiche**. La règle et la ligne parlent donc du même jour, et le cône oublié
+trente jours reste visible même si trois autres sont sortis hier — c'est l'exemple que le Wortlaut donne lui-même
+pour justifier l'union ; lire « le dernier mouvement » le ferait disparaître.
+
+**DÉCISION + MOTIF (2)** : les DEUX producteurs de relance — le Vorschlag `rueckgabe_faellig`
+(`material/logic.js`) et la notification « bitte zurückbringen » (`notifications/ereignisse.js#rueckgabeFaellig-
+Notifikationen`, tirée par la sentinelle `MaterialWaechter`) — **restent sur `einsatzVorbei`**. Écrire à un homme
+est un ACTE, pas un affichage ; le Wortlaut 160 statue sur ce que le RADAR MONTRE. Étendre la relance est une règle
+de métier : **`Q8` ouverte, sujet gelé**, et le banc ⑬ interdit à un prochain passage de l'étendre en silence.
+
+### ③ LES QUATRE TEXTES HARMONISÉS (le Wortlaut en nommait trois ; le quatrième lit le même drapeau, le taire aurait été mentir de ma main)
+
+| écran | avant | après |
+|---|---|---|
+| `Bestand & Radar` — sub | « … dessen letzter Stand **älter als 7 Tage** … » | « Nie zurückgebuchtes Material, noch „auf Baustelle“ oder „bei Mitarbeiter“ — **entweder** ist der letzte Stand älter als 7 Tage, **oder** der Einsatz ist laut Plan vorbei. **Jede Zeile nennt ihren Grund.** » |
+| `Bestand & Radar` — état vide | « Alles zurück oder aktuell im Einsatz. » | « Nichts überfällig: alles zurück — oder keine 7 Tage draußen und der Einsatz läuft noch. » |
+| `Material-QR ▸ RÜCKGABEN OFFEN` — hint | « „Überfällig“ = Einsatz laut Plan vorbei. » | « „Überfällig“ = Einsatz laut Plan vorbei **ODER letzter Stand älter als 7 Tage**. » |
+| `Baustellen-Postfach ▸ MATERIAL AKTUELL VOR ORT (QR)` — sub | « „⏰“ = Einsatz laut Plan vorbei, dringend zurückholen. » | « „⏰“ = Einsatz laut Plan vorbei **ODER letzter Stand älter als 7 Tage** — dringend zurückholen. » |
+
+Et la ligne du radar **porte son motif** ; la puce `⏰ ÜBERFÄLLIG` de Material-QR porte le sien en `title`.
+i18n : **6 langues** (de source + fr/en/tr/pl/ro), 35 entrées neuves, aucune clé existante écrasée.
+
+### ④ LE VERDICT À L'ÉCRAN — chunk `index-BysazaKA.js`, relu au `script[src]` **ET** à `/index.html` en `no-store`
+
+· `Bestand & Radar` : **`RÜCKGABE-RADAR (1)`** — **rien ne s'est tu** (clause ②) — sous le sub neuf, et la ligne dit
+  « `P-TEST40-Kegel · 1 draußen (T6-BAU-AUSFALL · seit 21.08.26)` **— Einsatz laut Plan vorbei** ».
+· `Material-QR` : KPI **`ÜBERFÄLLIG 1`** (= le radar, au chiffre près), hint neuf, puce `⏰ ÜBERFÄLLIG` portant
+  `title="Einsatz laut Plan vorbei"`, et **T12-C reste sans puce** — 3 pièces dehors depuis la veille sur un Einsatz
+  qui court jusqu'au 17.02.2027 : **la contre-épreuve « dehors depuis 2 jours sur un Einsatz ouvert » de la ligne de
+  file, jouée à l'écran**.
+· `Baustellen-Postfach ▸ T6-BAU-AUSFALL` : sub neuf, ligne `⏰ P-TEST40-Kegel · M-DAFD86 · 1 · 21.08.26`.
+
+### ⑤ SOL RENDU, ET VÉRIFIÉ À L'ÉCRAN
+
+Les **2** mouvements du semis supprimés un par un au `🕓 Journal` (chaque suppression exige son motif ; le bouton
+naît désarmé) : Journal **88 → 87 → 86** — **exactement le sol**, **0** ligne `P-N305` restante. Miroir de l'app :
+`bewegungen 86`, `restes P-N305 = 0`. Écran final : `ARTIKEL IM LAGER 25 · AKTUELL DRAUSSEN 4 · UNTER MINDEST 0 ·
+LAGERWERT 600,00 €`, `P-TEST40-Kegel · 10 Stück · 4 draußen · 6 verfügbar` — **identique au boot**, et
+**`RÜCKGABE-RADAR (0)`** avec le texte vide NEUF, qui dit *vrai* : « alles zurück — oder keine 7 Tage draußen und
+der Einsatz läuft noch ».
+**IDENTITY** : Audit **(104) → (107)**, **trois** actes, **tous** `wilfried_r@yahoo.fr` (le transfert, puis les deux
+suppressions) — jamais un rôle, jamais « Administrator ».
+
+### ⑥ CE QUI N'A PAS PU ÊTRE JOUÉ À L'ÉCRAN, DIT SANS DÉGUISEMENT — `RESERVE`
+
+**La moitié ① de la clause ④ de la ligne de file** (« les P-TEST40-Kegel apparaissent au radar quand leur dernier
+Stand dépasse 7 jours ») **n'a pas de porte aujourd'hui**, et ce n'est pas une négligence : **aucune position de
+production n'a plus de 7 jours**, et **l'application n'offre aucun geste pour antidater un mouvement**
+(`repository.js#bewegungBuchen` : `ts: new Date().toISOString()`, sans champ de date).
+Mesuré, pas supposé : le mouvement le plus ancien de tout le magasin est `2026-08-14T06:48Z` (**6 j 17 h**) ; et pour
+la position `P-TEST40-Kegel · T12-C`, `seitFuerMenge` rend **`2026-08-20T10:44:37Z`** — les 11 sorties du 20.08
+couvrent à elles seules les 4 pièces dehors, si bien qu'aucun geste ne peut faire remonter `seit` au 14.08 (il y
+faudrait plus de 11 pièces dehors, l'inventaire n'en compte que 10). Antidater par écriture directe au KV n'est pas
+un chemin d'application : ce serait fabriquer la preuve, pas la jouer.
+**SORTIE DE RÉSERVE, datée et vérifiable sans rien fabriquer** : le **27.08.2026 vers 12:44 (heure locale)**, cette
+même position franchit 7 jours d'elle-même si elle reste dehors et qu'aucune sortie neuve ne la recouvre ; le radar
+devra alors la porter avec le motif « letzter Stand älter als 7 Tage ». Une ligne `P2` est enfilée pour ce jour-là.
+Ce que ce tick prouve donc à l'écran : ② intacte, les quatre textes, le motif par ligne, le KPI aligné, et la
+contre-épreuve négative. Ce qu'il ne prouve qu'au banc : la bascule positive de ①.
+
+### ⑦ VALIDATION
+
+Banc `src/modules/material/__tests__/n305-der-radar-hielt-nur-eines-seiner-zwei-versprechen.test.js` — **18/18**,
+trois étages (UNIT ①→⑧ · SOURCE ⑨→⑬ · KETTE ⑭→⑱, les vrais voisins dans les deux sens : `weeks`+`bewegungen` →
+`artikelStand`/`baustelleEnde` → `offeneRueckgaben` → `verfolgungKennzahlen` / `materialVorschlaege` /
+`notifications/ereignisse.js`). **ROUGE-AVANT MESURÉ 14/18** (`git stash` des 7 fichiers, mesure, `stash pop`) —
+les 4 verts des deux côtés sont les gardes de non-régression (② la fin d'Einsatz, ④ le cas nul, ⑥ le rendu, ⑦
+l'implication). `eslint` **0** sur les 8 fichiers. Suite complète **8 629 / 8 629** (561 fichiers) — **aucun banc
+existant retourné**. `build EXIT=0`, `deploy EXIT=0`, Version `db20fa03-6c21-4a67-aa91-050a20045154`.
+
+### ⑧ SANTÉ
+
+`browser_console_messages` niveau `warning` : **0 erreur / 0 avertissement**. `browser_network_requests` sur la
+visite de vérification finale : **312** appels `/rest/v1/` — **tous `[200]`**, **tous `GET`**, **zéro écriture**,
+zéro 4xx/5xx. Les trois écritures du tick (transfert + 2 suppressions) sont comptées ailleurs, et par l'app
+elle-même : Audit **104 → 107**.
+
+### ⑨ UN CONSTAT RÉEL, NON CORRIGÉ ET NON DÉGUISÉ — DEUX AUTORITÉS POUR « RÜCKGABE-RADAR »
+
+Le `📦 Materialwirtschaft` du `Zahlen-Cockpit` affiche une métrique nommée **« Rückgabe-Radar »** qui ne vient
+**pas** de `offeneRueckgaben` mais de `materialKachel → rueckgabeRadar(bestand, now)` — une **autre** fonction, sur
+une **autre** population (le Verlauf du PLAN, filtre `DRAUSSEN_STATUS` + `monday < now − 7 j`). Deux fonctions, un
+même nom d'écran. **Mesuré ce tick, avant le correctif** : les deux rendent **0**, donc aucune contradiction n'est
+visible aujourd'hui — mais l'âge y est celui de la **semaine de plan**, pas d'un mouvement. `SINGLE_SOURCE` :
+porté à `DATA-LINEAGE` et enfilé `P2` ; **aucun code touché** sur ce sujet (§ATOMIC TICK).
+
+### ⑩ INSTRUMENTATION ET ARTEFACT D'OUTIL
+
+Aucune instrumentation : aucun `addInitScript`, aucun observateur, aucune variable sur `window`, aucun
+`import('/src/…')`. Les lectures du miroir `spiegel:state:material` sont celles que l'app dépose elle-même.
+**Artefact d'outil, nommé pour ne pas être pris pour un défaut** : l'onglet partagé est retombé **trois fois** sur
+`about:blank` (après un clic sur un rendu lourd), sans qu'aucun appel n'expire — le serveur navigateur répondait à
+chaque fois. Session retrouvée intacte sur le disque (jeton **1922 car.**), seul le choix de profil refait. Aucun
+verdict métier n'en dépend, et le seuil de `BROWSER-WEDGED` (3 expirations sur 2 outils) n'a jamais été atteint.
+

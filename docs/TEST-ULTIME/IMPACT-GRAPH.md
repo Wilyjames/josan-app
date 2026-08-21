@@ -2360,3 +2360,34 @@ identiques mesurés) est un constat enfilé `P3`, hors de cette arête.
 Kraftstoff, `notifications#SIEHT_ALLE_DISPO`). Elles répondent à d'AUTRES
 questions, qu'aucun Wortlaut n'a tranchées : aucune arête vers `istAdmin`, et ce
 n'est pas un oubli — c'est la portée du 161, qui parle d'UN écran.
+
+### Nœud `radar-union` — « überfällig » a deux causes depuis le `n°305` (Wortlaut 160, 21.08)
+
+Fait : *une position (article × Baustelle) encore dehors est-elle überfällig, et pourquoi ?*
+
+Arêtes établies **par le code lu et par l'écran joué** (aucune inventée) :
+
+1. `material/repository.js#bewegungBuchen` → `state:material.bewegungen` → `logic.js#artikelStand` →
+   `#offeneRueckgaben` (la quantité encore dehors).
+2. `state:*plan` (`weeks`) → `logic.js#baustelleEnde` → `#offeneRueckgaben.einsatzVorbei` (condition ②).
+3. `logic.js#seitFuerMenge` → `#offeneRueckgaben.seit` → **`zuLangeDraussen`** (condition ①, seuil `RADAR_TAGE`)
+   — et **la même valeur** est affichée par la ligne (« seit … »), ce qui rend la règle vérifiable à l'œil.
+4. `#offeneRueckgaben.ueberfaellig` (l'union) → `legacy/App.jsx` `radar` → écran `Material ▸ Bestand & Radar`.
+5. `#offeneRueckgaben.ueberfaellig` → `#verfolgungKennzahlen.ueberfaellig` → KPI `ÜBERFÄLLIG` (Material-QR).
+6. `#offeneRueckgaben.ueberfaellig` → `MaterialVerfolgung.jsx` : classe `kf-item rot` + puce `⏰ ÜBERFÄLLIG`.
+7. `#offeneRueckgaben.ueberfaellig` → `BaustellenPostfach.jsx` : puce `⏰` de `MATERIAL AKTUELL VOR ORT (QR)`.
+8. `#offeneRueckgaben.ueberfaellig` → `legacy/App.jsx` l.3165-3171 : puce `Material draußen (QR)` du Wochenplan
+   (consommateur **latéral atteint par le changement**, non rejoué à l'écran ce tick — dit ici, pas caché).
+9. `#offeneRueckgaben.ueberfaellig` → `GfCockpit.jsx` l.99 `matUeberfaellig` (digest Leitung) — idem, latéral.
+10. `#offeneRueckgaben.grund` → `#ueberfaelligGrundLabel` → ligne du radar **et** `title` de la puce.
+
+Arêtes **volontairement ABSENTES**, et c'est la moitié du correctif :
+11. `#offeneRueckgaben.einsatzVorbei` (**pas** l'union) → `#materialVorschlaege` → `🤖 Vorschläge`.
+12. `#offeneRueckgaben.einsatzVorbei` (**pas** l'union) → `notifications/ereignisse.js#rueckgabeFaellig-
+    Notifikationen` → `MaterialWaechter` → cloche du Mitarbeiter « bitte zurückbringen ».
+    Motif : le Wortlaut 160 dit ce que le radar MONTRE, pas qui est RELANCÉ. `Q8` ouverte, sujet gelé, banc ⑬.
+
+Arête d'un **autre** fait, portant le même nom à l'écran (dette `SINGLE_SOURCE`, enfilée `P2`) :
+13. `weeks` → `#materialVerlauf` → `#materialBestand` → `#rueckgabeRadar` → `#materialKachel.radar` →
+    `koordination/logic.js` l.435 → Kachel « Rückgabe-Radar » du `Zahlen-Cockpit`. **Ne passe pas** par
+    `offeneRueckgaben`, et son âge est celui de la **semaine de plan**.
