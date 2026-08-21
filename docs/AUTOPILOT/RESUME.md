@@ -8,7 +8,7 @@ STATUS=✅ **TICK CLOS AVEC `PASS-JOUÉ` — LE DIFFÉRENTIEL A ÉTÉ JOUÉ SUR 
   **④ LE SOL EST RENDU AU CHIFFRE PRÈS** : `SH2 Scheibe` **37 im Lager · 0 draußen** (et non **39**), KPI **`1 · 2 · 4 · 0`**, `ECHTZEIT (30)`, `RÜCKGABEN OFFEN (2)`, `ARTIKEL IM LAGER (17)`, `P-TEST40-Kegel` **6 · 4** (`T12-C · 3`, `T12-A · 1`) — **identiques au relevé d'avant décor**. Chemin : **37 → 33 → 35 → 37**.
 LAST_CLOSED=**RETEST `P2` l.170** (`n°312`) — `PASS-JOUÉ`. Récit : `SZENARIEN.md` § RETEST `P2` l.170 (fin de fichier).
 NEXT_DEFECT=**n313**
-LAST_COMMIT=**voir `git log`** (registres de ce tick) · code inchangé depuis `1051445b` · LAST_BUILD=**`index-DXwvFUKv.js`** — chunk prouvé **aux deux bouts** au boot (`script[src]` **et** `performance`).
+LAST_COMMIT=**`a52b0c9d`** (registres de ce tick, **poussé**) · code inchangé depuis `1051445b` · LAST_BUILD=**`index-DXwvFUKv.js`** — chunk prouvé **aux deux bouts** au boot (`script[src]` **et** `performance`).
 AUTH_STATE=**authentifié** — onglet retrouvé sur `about:blank`, navigation → sélecteur de profil → **`Administrator`**. Aucun `AUTH_BOOTSTRAP`. **Aucun compte activé, désactivé ni déconnecté** ; la sortie de la vue empruntée s'est faite par rechargement.
 OPEN_RESERVES=**8, dont AUCUNE neuve.** La l.172 (les trois issues de `uebergabeBestaetigen`) est **renforcée** : la carte rend, elle rend **`2`**, et les trois boutons sont `disabled` — mesuré, plus déduit. Inchangées : la `P1` du témoin `T12-B`, l.166 (27.08 ~12:44), l.7 (28.08 05:23), l.11, l.20, l.21, l.74, l.153, `dispoEintragFaellig` branche `neu`, les 5 du `n°303`, les 2 zones du `n°306`, (q), branche caméra, (y), (x), (a)–(n), (r), (s), (v), (w).
 REOPENED_CHAINS=aucun · REOPENED_AXES=aucun · REOPENED_TESTS=aucun
