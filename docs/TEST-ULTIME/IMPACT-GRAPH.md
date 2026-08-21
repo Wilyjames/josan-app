@@ -2803,3 +2803,50 @@ faible, **sans erreur ni log** ; le quatrième (`prioKlasse`) a été réparé a
 autres** : c'est elle qui a démenti la prémisse de la l.175.
 
 **GEL** : aucune de ces arêtes ne sera modifiée avant la réponse à `Q13`.
+
+---
+
+## `n°314` — L'ANNONCE D'UN RETOUR EST CE QUI RENTRE (RETEST `P3` l.174) · 21.08.2026
+
+**ARÊTES ÉTABLIES CE TICK — toutes lues dans le code ou mesurées à l'écran, aucune ajoutée « par prudence ».**
+
+```
+                       ┌──────────────────────────────────────────────┐
+  geste écran          │  MaterialVerfolgung.jsx ▸ 🕓 Journal          │
+                       └──────────────────────────────────────────────┘
+                            │                          │
+              ⚠ Nicht angekommen              ↩ Storno (LIGNE)
+                            │                          │
+      logic#uebergabeUnterwegsMenge     logic#artikelStand().jeBaustelle
+        (part de CETTE remise)            ∩ mengeZahl(b.menge)  → Math.min
+                            │                          │
+                    ANNONCE « d/g »            ANNONCE « r/g »
+                            │                          │
+                 repo#fehlschlagVerbuchen     repo#ausgabeStornieren
+                  (MÊME plafond, l.437)        (MÊME plafond, l.583)
+                            │                          │
+                            └───────► mouvement `rueckgabe` ◄────────┘
+                                             │
+                             logic#artikelStand → carte 📦 Artikel
+                                             │
+                                     invariant MATERIAL
+```
+
+* **NOUVELLE ARÊTE** `logic#uebergabeUnterwegsMenge` → **boîte du Fehlschlag** (3ᵉ consommateur,
+  après la porte et `MaterialMaBereich.jsx` l.175). Établie par le code **et** par l'écran :
+  `2/4` annoncé, `2` booké.
+* **NOUVELLE ARÊTE** `logic#artikelStand().jeBaustelle` → **boîte du Storno de ligne**.
+  Le calcul est **le même que `repository.js` l.580-583**, ligne pour ligne — pas un
+  second calcul, un **miroir volontaire**, et le banc ⑬ l'épingle.
+* **ARÊTE NON CRÉÉE, ET C'EST UN RÉSULTAT** : `uebergabeUnterwegsMenge` **ne va pas** vers la
+  boîte du Storno. Les deux plafonds sont **des faits différents** — sur une sortie `direkt`
+  le premier vaut `0` là où le Storno rendra `1` (banc ⑤). Les brancher aurait fabriqué un
+  troisième nombre faux.
+* **ARÊTE PRÉEXISTANTE CONFIRMÉE INTACTE** : `logic#stornoReichweite` → boîte du Storno de
+  **position** (`n°261`). Non touchée, relue au banc ⑬.
+* **ARÊTE VERS `n°148`** : les deux boîtes → l'expression littérale
+  `(artById.get(b.artikelId)||{}).name||b.artikelId` que le banc `n148` ⑤bis **compte**.
+  Mesurée en négatif : la première écriture du correctif l'a cassée (2 → 1), la suite l'a
+  dit, le correctif a été réécrit. **Cette arête est fragile et doit rester nommée.**
+
+---

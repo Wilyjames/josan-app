@@ -918,3 +918,28 @@ mesurés sont `wichtig` ×74, `info` ×33, `kritisch` ×14, `normal` ×12, `warn
 question de `Q12` (l'habit de l'**en-tête de groupe**) : la l.87-88 n'a **pas été
 touchée**, et les 12 en-têtes ont été **re-mesurés** `p-info` après le correctif pour
 le prouver.
+
+---
+
+## RETEST `P3` l.174 — `n°314` · L'ANNONCE D'UN RETOUR EST CE QUI RENTRE · 21.08.2026
+
+| champ | valeur |
+|---|---|
+| **unité** | RETEST `P3` l.174 (file) — défaut **`n°314`**, deux sites |
+| **verdict** | ✅ **`PASS-JOUÉ`** |
+| **fraîcheur** | **FRESH** — rejoué **après** le déploiement final, sur le chunk chargé |
+| **commit de preuve** | `<commit de ce tick>` (code) — registres au commit suivant |
+| **build chargé** | **`index-CNyIFIOG.js`** (`Current Version ID 1f1059b2-db9a-473e-8c1a-051df3d38029`). Chunk intermédiaire `index-D8rRQgF0.js` : **aucun verdict ne repose dessus**, tout a été rejoué sur le final |
+| **profil / écran** | **Administrator** (session Disposition, sélecteur de profils) · `Material-QR` ▸ `🕓 Journal`, `📦 Artikel`, `📊 Übersicht` |
+| **fonctions traversées** | `material/logic.js#uebergabeUnterwegsMenge` · `#artikelStand` · `#mengeZahl` · `#normName` · `#uebergabeNochUnterwegs` · `material/repository.js#fehlschlagVerbuchen` · `#ausgabeStornieren` · `#bewegungBuchen` · `#materialTransfer` · `lib/frage.js#frage` · `components/Bestaetigen.jsx` (`details`, `white-space: pre-line`) · `i18n.js#tt` |
+| **faits autoritaires** | « **combien cette remise a-t-elle encore dehors** » (part de la remise) · « **combien la position a-t-elle encore dehors** » (stand par Baustelle) — **deux faits distincts, deux gestes distincts, jamais confondus** (prouvé au banc ⑤ : sur une sortie `direkt` le premier vaut `0` quand le second vaut `1`) |
+| **valeurs citées** | boîte Fehlschlag **`2/4`** → ligne **`2`** · boîte Storno **`2/3`** → ligne **`2`** · cas zéro **`0/4`** sans phrase · contre-épreuve « tout dehors » **`· 4 ·`** · stock `SH2 Scheibe` **37 → 33 → 35 → 37** puis **37 → 34 → 35 → 37** puis **37 → 33 → 35 → 37** |
+| **empreinte de preuve** | `src/modules/material/components/MaterialVerfolgung.jsx` (deux boîtes) · `src/i18n.auto.js` (+1 clé × 5 langues) · `src/modules/material/logic.js` **NON touché** · `src/modules/material/repository.js` **NON touché** — *le geste booke exactement ce qu'il bookait avant* |
+| **bancs** | `n314-die-ankuendigung-nannte-die-menge-der-buchung.test.js` — **UNIT 6 + KETTE 9 = 15 cas**, deux étages, frontières croisées dans les deux sens |
+| **suite complète** | `570/570` fichiers · `8 762/8 762` cas · `eslint` muet · code de sortie **0** lu dans un fichier |
+| **corrélation** | `P-N314-20260821-001` (décor dépôt) · `-002` (Storno) · `-003` (re-mesure Storno) · `-004` (re-mesure Fehlschlag) |
+| **invariants touchés** | **`MATERIAL`** — prouvé à **37 → 37** trois fois · **`SINGLE_SOURCE`** — **renforcé** : la « quantité qui rentre » passe de **2 lecteurs sur 3** à **3 sur 3**, et le banc ⑬ interdit un 4ᵉ calcul |
+| **santé** | console `error` : **0** · réseau : **1 246 × `[200]`**, `1 229 GET + 17 PATCH`, **0 4xx/5xx**, les 17 `PATCH` identifiés un par un (`state:material` ×7 = les 7 gestes, `eventlog` ×3, `eventlog_archiv` ×3, `notifv` ×4) |
+| **Wortlaut** | **AUCUNE clause lue ce tick, et c'est volontaire** : la règle appliquée est celle que le module s'était donnée au `n°261` (« la portée se dit AVANT le geste ») et la doctrine du `n°312` (« l'écart est nommé, jamais plafonné en silence »). `WORTLAUT-COVERAGE` **inchangé** — rien n'a été prouvé d'une clause, donc rien n'y est écrit |
+| **PASS invalidés** | **aucun.** `logic.js` et `repository.js` intacts ; les preuves de gating (`n°311`) et de plafond (`n°312`) portent sur du code non touché et leurs bancs sont verts. La seule preuve voisine **exposée** — `n°148` ⑤bis, « la boîte NOMME l'objet » — a **échoué une fois** sur la première écriture du correctif : **c'est le correctif qui a été réécrit**, pas la preuve assouplie |
+| **réserve ouverte par cette preuve** | file `l.178` (`P3`) — à plafond zéro le Storno de ligne fait encore taper un motif pour un geste que la porte refusera ; la convention contraire existe au même fichier (`n°261`, l.303-306) |

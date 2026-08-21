@@ -1188,3 +1188,25 @@ appelée **au moment où le fait arrive**, et son effet atteint tous ses consomm
 cas, mais son **seul** déclencheur d'écran est la carte du salarié — `disabled` en vue
 empruntée (Wortlaut 162). `RESERVE` l.172, condition de sortie : un compte `mitarbeiter`
 réel. **La carte, elle, a été mesurée** : elle annonce `2`, la part exacte.
+
+## `n°314` · ÉVÉNEMENT → EFFET — 21.08.2026
+
+| geste écran | commande | écriture | déclencheur | consommateur | écran aval |
+|---|---|---|---|---|---|
+| clic `⚠ Nicht angekommen` | `frage({...})` — **lecture seule**, aucune écriture | — | — | `Bestaetigen.jsx` | **la boîte : `2/4` + le motif de l'écart** |
+| `Fehlschlag melden` | `mat.fehlschlagVerbuchen(b.id, wer, grund)` | `bewegungen += rueckgabe{menge: draussen}` + `ausgabe.fehlgeschlagen` + `audit` | `logEreignis(material/ausgabe_fehlgeschlagen)` | `artikelStand` · Journal · cloche | ligne `↩ Rückgabe · 2 · … (nur 2 von 4 noch draußen)` · carte **37 im Lager** · bouton **disparu** |
+| clic `↩ Storno` (ligne) | `frage({...})` — **lecture seule** | — | — | `Bestaetigen.jsx` | **la boîte : `2/3` + le motif** |
+| `Stornieren` | `mat.ausgabeStornieren(b.id, wer, grund)` | `rueckgabe{menge: min(menge, jeBaustelle)}` + `ausgabe.storniert` + `audit` | `logEreignis(material/ausgabe_storniert)` | idem | ligne `↩ Rückgabe · 2 · « Storno der Ausgabe — … »` · carte **37 im Lager** |
+
+**AUCUN DÉCLENCHEUR MANQUANT (famille iii) ICI** : le chemin geste → commande → écriture →
+événement → écran était **complet avant ce tick** et l'est resté. Ce défaut-ci était de la
+**famille (ii)** — une valeur calculée, déjà lue par deux consommateurs, qu'un troisième
+ignorait.
+
+⚠ **CE QUE CE TICK AJOUTE À CE REGISTRE, ET QUI VAUT AU-DELÀ DU MATÉRIEL** : une boîte de
+confirmation est **un consommateur du fait**, au même titre qu'un écran ou qu'une porte.
+Quand elle promet un effet, **elle doit lire l'autorité qui produira cet effet**. Trois
+boîtes de ce module promettaient un retour ; **une seule** lisait la bonne source
+(`n°261`). Le motif est cherchable ailleurs : *toute `frage()` dont le `details` promet un
+mouvement et dont le `text` affiche une quantité issue de l'objet plutôt que du calcul de
+la porte.*

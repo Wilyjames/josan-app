@@ -1485,3 +1485,24 @@ calcule un **score dynamique** (`stufe` : niedrig/normal/hoch/kritisch) à parti
 de six critères ; il ne lit `prioritaet` **que** via `blockiert:
 prioritaet==="kritisch"` (`NotificationCenter` l.31). C'est le sujet de **Q12**,
 **gelé**, et ce tick n'y a pas touché.
+
+## `n°314` · LIGNÉE DU FAIT — 21.08.2026
+
+**FAIT A — « ce que CETTE remise a encore dehors »**
+`unterwegsAnteile` (règle, `n°311`) → `uebergabeUnterwegsMenge` (**autorité**, `n°312`) →
+**trois** consommateurs : `repository#fehlschlagVerbuchen` (plafond) ·
+`repository#uebergabeBestaetigen` (plafond) · `MaterialMaBereich.jsx` l.175 (carte du
+salarié) — **et depuis ce tick** la boîte `⚠ Nicht angekommen`. Écrit par : le comptoir
+(`bewegungBuchen` type `rueckgabe`), la réponse du salarié, le transfert.
+
+**FAIT B — « ce que la POSITION a encore dehors »**
+`artikelStand(artikel, bewegungen).jeBaustelle[bs]` → `repository#ausgabeStornieren`
+(plafond, l.580-583) · la carte `📦 Artikel` (`n im Lager · m draußen`) · la ligne
+`📊 Übersicht` — **et depuis ce tick** la boîte `↩ Storno` de ligne.
+
+⚠ **A ET B NE SONT PAS LE MÊME FAIT, ET NE DOIVENT PAS ÊTRE FUSIONNÉS.** Preuve chiffrée
+(banc ⑤) : sortie `direkt` de 4 dont 3 rentrées → **A = 0** (ce n'est pas une remise en
+attente de réponse) et **B = 1** (une pièce est bien encore dehors). Le Storno rendra 1.
+Les deux autorités sont **documentées comme distinctes** — pas comme un doublon toléré.
+
+---

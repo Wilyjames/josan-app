@@ -28406,3 +28406,236 @@ l'inspection, pas de l'injection ; le verdict, lui, reste celui de l'écran
 
 **AUCUNE RÈGLE DE MÉTIER N'A ÉTÉ INVENTÉE.**
 `docs/ANFORDERUNGEN-WORTLAUT.md` : **lu, jamais écrit, jamais commité.**
+
+---
+
+## RETEST `P3` l.174 — `n°314` · LA BOÎTE ANNONÇAIT L'IDENTITÉ DE L'ÉCRITURE, PAS CE QUI RENTRE
+
+**Statut : ✅ `CLOSED` le 21.08.2026 · défaut `n°314` · `PASS-JOUÉ` · deux sites corrigés, quatre états mesurés à l'écran, chunk final `index-CNyIFIOG.js`.**
+
+### ⓪ LA LIGNE, ET CE QU'ELLE PROMETTAIT
+
+La `l.174` était née pendant le différentiel du `n°312`, **mesurée mais non tranchée** :
+sur un décor où **2** pièces seulement restent dehors pour une remise de **4**, la boîte
+du `⚠ Nicht angekommen` affichait `SH2 Scheibe · **4** · P-TEST13-BAU` au-dessus de
+« *Das Material wird ins Lager zurückgebucht.* ». Elle disait aussi ce qui **n'était pas**
+en cause : le geste, lui, est juste depuis le `n°312` — il booke 2 et **nomme l'écart**
+dans la ligne de journal (« *nur 2 von 4 noch draußen* »). Et elle disait pourquoi
+**rien n'était à demander à Wilfrid** : le nombre exact est **connu avant le clic**, et
+annoncer ce que l'on va faire est **déjà la doctrine du module**.
+
+**Cette fois la prémisse était juste** — et la mesure l'a confirmée mot pour mot.
+
+### ① LE SOL, AVANT TOUT GESTE (21.08, chunk `index-DntLrQpZ.js`)
+
+`Bestand & Radar` ▸ `SH2 Scheibe` : **GESAMT 37 Stück · DRAUSSEN – · DEFEKT – ·
+VERFÜGBAR 37 · MINDEST 6 · STANDORT Lager**. Aucun bouton `⚠ Nicht angekommen` dans le
+Journal (0 occurrence) : aucune remise n'avait de marchandise dehors.
+
+### ② LE DÉCOR, PAR LES VRAIES PORTES — `P-N314-20260821-001`
+
+Trois gestes d'application, aucun script, aucune injection :
+
+| # | geste | porte | résultat mesuré sur la carte article |
+|---|---|---|---|
+| ① | `Ausgabe` **direkt** de **4** sur `T10-BAU-CONFIRM`, empfänger **Daniel Hebinger** (l'homme **planifié** — le champ « *Warum NICHT ein Eingeplanter?* » ne s'ouvre pas) | `📦 Artikel` ▸ *Ausgeben / Zurücknehmen* ▸ *Materialausgabe starten* | **33 im Lager · 4 draußen** |
+| ② | `Transfer` `T10-BAU-CONFIRM → P-TEST13-BAU` de **4**, empfänger **P-TEST13-ABR** | `📊 Übersicht` ▸ *⇄ Transferieren* | position **`P-TEST13-BAU · 4 draußen · noch bei P-TEST13-ABR · 4`** |
+| ③ | `Rückgabe` de **2** au comptoir sur `P-TEST13-BAU` | `📦 Artikel` ▸ *Zurücknehmen (zurück ins Lager)* | **35 im Lager · 2 draußen** |
+
+Le transfert est la porte qui fabrique une remise `uebergabeArt: "depot"` **sans photo**
+(`repository.js` l. ~539) — c'est le chemin qu'avait déjà emprunté le `n°312`.
+
+### ③ ÉTAT A — CONTRE-ÉPREUVE « TOUT EST ENCORE DEHORS » (4 sur 4)
+
+Boîte relevée **mot pour mot** avant la reprise du comptoir :
+
+```
+Warum ist die Ausgabe nicht angekommen?
+SH2 Scheibe · 4 · P-TEST13-BAU
+Das Material wird ins Lager zurückgebucht. Die Ausgabe bleibt stehen, als fehlgeschlagen markiert.
+Grund (Pflicht)                          [Abbrechen] [Fehlschlag melden]
+```
+
+**Vérité : 4 dehors. Annonce : 4. L'annonce est JUSTE quand le plafond ne mord pas.**
+Capture `docs/AUTOPILOT/local/n314-a-etat-tout-dehors-annonce-4.png`. Boîte **annulée**,
+aucun geste.
+
+### ④ ÉTAT B — LE DÉFAUT, MESURÉ (2 sur 4)
+
+Après la reprise de 2 au comptoir — carte article : **35 im Lager · 2 draußen** — la
+**même** boîte, **mot pour mot inchangée** :
+
+```
+SH2 Scheibe · 4 · P-TEST13-BAU
+Das Material wird ins Lager zurückgebucht. …
+```
+
+**Vérité : 2 rentreront. Annonce : 4.** Le texte est **identique** à l'état A : la boîte
+dit **la même chose** que 4 pièces reviennent ou que 2 reviennent — elle n'a **aucune
+sensibilité** au fait qu'elle annonce. Capture
+`docs/AUTOPILOT/local/n314-b-etat-partiel-annonce-4-mais-2-rentrent.png`. Boîte
+**annulée**, aucun geste.
+
+**FAMILLE (ii) — UNE VALEUR QUE PERSONNE NE LIT.** Le nombre `2` existe, il est calculé,
+et **deux consommateurs le lisent déjà** : la porte (`fehlschlagVerbuchen`, qui plafonne
+depuis le `n°312`) et **la carte du salarié** (`MaterialMaBereich.jsx` l.175, qui affiche
+`draussen`). Seule la boîte de confirmation l'ignorait.
+
+### ⑤ BALAYAGE DE FAMILLE — LE MOTIF, PAS LE FICHIER
+
+Motif cherché : **une boîte qui PROMET un retour et annonce `b.menge` alors que la porte
+plafonne.** Trois sites, tous dans `MaterialVerfolgung.jsx` :
+
+| # | boîte | plafond réel de la porte | verdict |
+|---|---|---|---|
+| ① | `⚠ Nicht angekommen` (l. ~918) | `uebergabeUnterwegsMenge` — la part de **cette remise** | **DÉFAUT** → corrigé |
+| ② | `↩ Storno` de **ligne** (l. ~929) | `Math.min(zahl(menge), artikelStand().jeBaustelle[bs])` — le stand de la **position** (`repository.js` l. 583) | **DÉFAUT, même famille** → corrigé |
+| ③ | `✕ Ganze Position stornieren` (l. ~313) | `stornoReichweite(...).menge`, **annoncé sous le nom `offenJetzt`** | **DÉJÀ CORRECT** — c'est le `n°261` qui l'a écrit : « **LA PORTÉE SE DIT AVANT LE GESTE, PAS APRÈS** » |
+
+**Écartés après vérification, et c'est dit** : `MaterialMaBereich.jsx` affiche `draussen`
+depuis le `n°312` ; `notifications/ereignisse.js` l.685-687 ne fait que **relater** une
+quantité déjà écrite, il ne promet rien.
+
+⚠ **LES DEUX PLAFONDS SONT DISTINCTS, ET C'EST PROUVÉ AU BANC (⑤)** : sur une sortie
+`direkt`, `uebergabeUnterwegsMenge` vaut **0** alors que le Storno rendra bien **1**.
+Annoncer un seul nombre pour les deux gestes aurait été un **troisième** calcul faux.
+
+### ⑥ CE QUI A ÉTÉ ÉCRIT — ET POURQUOI CE N'EST PAS UNE RÈGLE DE MÉTIER
+
+Aucune quantité, aucun droit, aucun euro ne change : **le geste booke exactement ce qu'il
+bookait avant.** Seule la **phrase** change, pour dire vrai. La règle appliquée est celle
+que **ce fichier s'était déjà donnée** (`n°261`, site ③) et celle du `n°312`
+(« l'écart est **NOMMÉ**, jamais plafonné en silence ») — appliquée **avant** le geste et
+non seulement après. Ordre de décision §2 : *convention correcte existante de
+l'application*. **Rien n'est parti chez Wilfrid parce que rien ne lui appartenait ici.**
+
+* le nombre annoncé devient celui que la porte bookera ;
+* quand il diffère de l'écriture, il s'écrit **`2/4`** — le `/` est **muet en langue**,
+  il ne coûte aucune traduction ;
+* et une phrase le motive : **`Nur ein Teil ist noch draußen — nur diese Menge kehrt ins
+  Lager zurück.`** — livrée en **six langues** (de source + fr, en, tr, pl, ro).
+
+### ⑦ LE BANC — `n314-die-ankuendigung-nannte-die-menge-der-buchung.test.js`, 15 cas
+
+* **UNIT (6)** : la part exacte (2 sur 4) · la contre-épreuve « tout dehors » (3 = 3, rien
+  à nommer) · la contre-épreuve « rien dehors » (0, et le bouton disparaît — `n°311`) · le
+  plafond du Storno (1 sur 4 sur `T-DIREKT`) · **le cas ZÉRO** (`0/4` sans phrase) · **les
+  deux plafonds sont distincts**.
+* **KETTE (9)**, par les **vrais** modules : le sol (6 dehors, 4 au Lager) · **`fehlschlagVerbuchen`
+  booke le nombre ANNONCÉ** (2, et la notiz d'après dit le même écart que l'annonce
+  d'avant) · sa contre-épreuve (3 = 3, notiz **sans** écart) · **`ausgabeStornieren` booke
+  le nombre ANNONCÉ** (1, pas 4) · sa contre-épreuve (3 = 3) · **AMONT** : le vrai geste du
+  comptoir (`bewegungBuchen`) fait passer l'annonce de 3 à 2 **sans qu'aucun code d'écran
+  ne soit retouché**, et la porte booke ce nombre-là · **NO-REENTRY** : rejouer le
+  Fehlschlag ne rend rien de plus · **ÉCRAN** : les deux boîtes lisent les autorités, plus
+  aucune occurrence de `· ${b.menge||""} ·`, le site ③ est intact, **et le `n°148` garde sa
+  preuve** (les deux boîtes nomment toujours leur article par l'expression littérale qu'il
+  surveille) · **I18N** : la phrase existe dans les cinq langues cibles, avec une longueur
+  plausible.
+
+⚠ **UNE PREUVE VOISINE A FAILLI ÊTRE CASSÉE, ET ELLE NE L'A PAS ÉTÉ.** La première
+écriture du Storno introduisait un alias local `art` ; le `n°148` ⑤bis compte les **deux**
+boîtes qui nomment leur article par une expression **littérale** et est passé de `2` à `1`.
+La suite complète l'a dit tout de suite. **Le correctif a été réécrit pour rentrer dans la
+preuve existante, pas la preuve assouplie pour accepter le correctif.**
+
+### ⑧ VALIDATION ET DÉPLOIEMENT
+
+`npx eslint` sur les fichiers touchés : **muet**. `npx vitest run` : **570/570 fichiers,
+8 762/8 762 cas**, code de sortie **0** (lu dans un fichier, jamais dans un tube — leçon du
+12.08). `npm run deploy` → chunk **`index-D8rRQgF0.js`**, puis, après la correction du cas
+zéro, chunk **final `index-CNyIFIOG.js`** (`Current Version ID 1f1059b2-…`).
+
+### ⑨ RE-MESURE — LE CAS EXACT, REJOUÉ SUR LE NOUVEAU CHUNK
+
+**Même décor, même ligne, même clic**, chunk `index-D8rRQgF0.js` :
+
+```
+SH2 Scheibe · 2/4 · P-TEST13-BAU
+Das Material wird ins Lager zurückgebucht. Die Ausgabe bleibt stehen, als fehlgeschlagen markiert.
+⚠ Nur ein Teil ist noch draußen — nur diese Menge kehrt ins Lager zurück.
+```
+
+Capture `docs/AUTOPILOT/local/n314-c-apres-correctif-annonce-2-sur-4.png`.
+
+**PUIS LE GESTE, POUR PROUVER QUE L'ANNONCE EST LA BUCHUNG** — ligne créée :
+`↩ Rückgabe · SH2 Scheibe · **2** · P-TEST13-BAU · Lager · « Ausgabe fehlgeschlagen —
+P-N314-… (nur 2 von 4 noch draußen) »`. **2 annoncés = 2 bookés.**
+Et la **contre-épreuve « rien dehors »** tombe d'elle-même : le bouton
+`⚠ Nicht angekommen` **disparaît** (0 occurrence) — la règle du `n°311` tient.
+Carte article : **37 im Lager**, 0 dehors. **Le sol est rendu au chiffre près.**
+
+### ⑩ LE 2ᵉ SITE, PROUVÉ SUR ÉCRAN — `P-N314-20260821-002`
+
+Décor : `Ausgabe` **direkt** de **3** sur `P-TEST13-BAU` → `34 im Lager · 3 draußen`, puis
+`Rückgabe` de **1** → `35 im Lager · 2 draußen`. Boîte du `↩ Storno` de cette ligne :
+
+```
+Grund des Stornos?
+SH2 Scheibe · 2/3 · P-TEST13-BAU
+⚠ Nur ein Teil ist noch draußen — nur diese Menge kehrt ins Lager zurück.
+```
+
+Capture `docs/AUTOPILOT/local/n314-d-famille-storno-annonce-2-sur-3.png`. Geste confirmé →
+ligne `↩ Rückgabe · SH2 Scheibe · **2** · P-TEST13-BAU · « Storno der Ausgabe — … »`.
+**2 annoncés = 2 bookés.** Carte : **37 im Lager**.
+
+### ⑪ UN DÉFAUT DANS MON PROPRE CORRECTIF — TROUVÉ, NOMMÉ, CORRIGÉ, RE-MESURÉ
+
+En vérifiant l'i18n **à l'écran** (langue `Français`, contrôle réel de l'application) sur
+une `Ausgabe` dont **tout** était rentré :
+
+```
+Raison de l'annulation ?
+SH2 Scheibe · 0/4 · T10-BAU-CONFIRM
+⚠ Une partie seulement est encore dehors — seule cette quantité revient au dépôt.
+```
+
+**Le nombre disait vrai. La phrase sur-promettait** : à zéro il n'y a **aucune** partie
+encore dehors. C'était un défaut **de mon propre texte**, écrit une heure plus tôt.
+Correction : la phrase ne sort que si `0 < rueck < gesamt` — à zéro, le `0/n` dit déjà
+tout, et **la porte refusera avec son propre motif** (`Nichts mehr draußen — bereits
+zurückgebucht`), ce qui évite d'inventer un chemin de refus. Cas ajouté au banc (④bis) et
+**deux gardes de source** (`draussen>0&&draussen<gesamt`, `rueck>0&&rueck<gesamt`).
+Re-build, re-déploiement, **et les DEUX branches re-mesurées sur le chunk final** :
+
+| état | boîte | chunk `index-CNyIFIOG.js` |
+|---|---|---|
+| **zéro** | `↩ Storno` sur `T10-BAU-CONFIRM` (tout rentré) | `SH2 Scheibe · **0/4** · T10-BAU-CONFIRM` — **la phrase a disparu** |
+| **partiel** | `↩ Storno` sur `P-TEST13-BAU` (`P-N314-…-003`, 3 sortis / 1 rentré) | `SH2 Scheibe · **2/3** · …` **+** la phrase — geste confirmé, ligne **`2`** |
+| **partiel** | `⚠ Nicht angekommen` (`P-N314-…-004`, décor dépôt refait : 4 sortis, 2 rentrés) | `SH2 Scheibe · **2/4** · P-TEST13-BAU` **+** la phrase — geste confirmé, ligne **`2`**, bouton **disparu** ensuite |
+
+Capture du dernier : `docs/AUTOPILOT/local/n314-e-chunk-final-fehlschlag-2-sur-4.png`.
+**Aucun verdict de ce tick ne repose sur un chunk qui n'est plus en production.**
+
+### ⑫ SANTÉ, INVARIANTS, SOL
+
+* **Console** (`all`, niveau `error`) : **0 erreur, 0 avertissement** (1 message au total).
+* **Réseau** `supabase.co/(rest|auth)/v1/` : **1 246 appels, 1 229 `GET` + 17 `PATCH`,
+  1 246 × `[200]` — ZÉRO 4xx/5xx, ZÉRO `PUT`, ZÉRO `DELETE`.** Les 17 `PATCH` se lisent un
+  par un : `state:material` **×7** = exactement les **7 gestes métier** joués après ce
+  rechargement, `state:eventlog` **×3** + `state:eventlog_archiv` **×3** = leurs miroirs de
+  journal, `state:notifv` **×4** = les versions de notification. **Aucune écriture
+  parasite.**
+* **Invariant `MATERIAL`** : `SH2 Scheibe` **37 → 37**, à trois reprises (fin de ①, fin de
+  ⑩, fin de ⑪). Chaque cycle : `−4 sortie · +2 comptoir · +2 Fehlschlag = 0` et
+  `−3 sortie · +1 comptoir · +2 Storno = 0`. **Aucune pièce créée, aucune perdue.**
+* **`MONEY`, `TIME`, `IDENTITY`, `STATUS`, `SINGLE_SOURCE`** : `SINGLE_SOURCE` **renforcé** —
+  la « quantité qui rentre au Lager » avait **deux lecteurs sur trois** ; elle en a
+  désormais **trois sur trois**, et le banc ⑬ interdit qu'un quatrième calcul naisse à côté.
+* **Sol rendu** : stock à **37**, langue de l'interface **remise à `de`**, aucune boîte
+  laissée ouverte, aucun compte activé/désactivé/déconnecté.
+* **Instrumentation : AUCUNE.** Aucun `import('/src/…')`, aucune variable sur `window`,
+  aucun `addInitScript`. Les `browser_evaluate` de ce tick sont des **lectures de DOM**
+  (`innerText`, `value`, classes) ; **tous les gestes sont de vrais clics** sur les
+  contrôles de l'application.
+
+### ⑬ OBJETS `P-*` DE LA CAMPAGNE
+
+`P-N314-20260821-001` (4 mouvements) · `-002` (3) · `-003` (3) · `-004` (5). **Tous soldés :
+le stock est revenu à son sol après chacun.** Les lignes de journal restent comme
+historique documenté — c'est la convention de la campagne, et `werksreset` en est le
+propriétaire.
+
+**AUCUNE RÈGLE DE MÉTIER N'A ÉTÉ INVENTÉE.**
+`docs/ANFORDERUNGEN-WORTLAUT.md` : **lu, jamais écrit, jamais commité.**

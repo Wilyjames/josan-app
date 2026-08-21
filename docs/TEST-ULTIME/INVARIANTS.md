@@ -2520,3 +2520,34 @@ celle-là porte sur les **deux autorités de priorité** (déclarée vs score
 dynamique) de l'**en-tête de groupe**, et elle reste **`OUVERTE` et GELÉE**.
 Le `n°313` n'y a pas touché — les 12 en-têtes ont été re-mesurés `p-info`
 après le correctif, identiques à avant.
+
+## `n°314` · INVARIANTS — 21.08.2026
+
+**`MATERIAL` — PROUVÉ, TROIS CYCLES FERMÉS À L'ÉCRAN, article `SH2 Scheibe` :**
+
+| cycle | gestes | stock lu sur la carte 📦 Artikel |
+|---|---|---|
+| `P-N314-…-001` | `−4` sortie · `+2` comptoir · `+2` Fehlschlag | **37 → 33 → 35 → 37** |
+| `P-N314-…-002/003` | `−3` sortie · `+1` comptoir · `+2` Storno | **37 → 34 → 35 → 37** |
+| `P-N314-…-004` | `−4` sortie · `+2` comptoir · `+2` Fehlschlag | **37 → 33 → 35 → 37** |
+
+`stock0 + entrées − sorties + retours = stock1` tient au chiffre près à chaque étape.
+**Aucune pièce créée, aucune perdue.** Le contrôle croisé du banc (`imLager + draussen =
+bestand`) tourne après **chaque** geste de la face KETTE.
+
+**`SINGLE_SOURCE` — RENFORCÉ, ET C'EST L'APPORT DE FOND DE CE TICK.** Le fait « **la
+quantité qui rentre au Lager** » avait **trois** lecteurs possibles et **deux** le lisaient :
+la porte (plafond, `n°312`) et la carte du salarié (`n°312`). Le troisième — **la phrase qui
+promet le retour** — lisait autre chose : l'**identité de l'écriture**. Il lit maintenant la
+même autorité, et le banc ⑬ **interdit** qu'un quatrième calcul naisse à côté
+(`not.toContain("· ${b.menge||\"\"} ·")`).
+⚠ **Ce n'est PAS un fait unique mais DEUX**, et le tick le dit : la part d'**une remise**
+(`uebergabeUnterwegsMenge`) et le stand d'**une position** (`artikelStand().jeBaustelle`).
+Chacun a **son** geste. Les fondre serait une régression, pas une simplification.
+
+**`MONEY` · `TIME` · `IDENTITY` — non touchés** : aucun euro, aucune heure, aucun rattachement
+de personne n'entre dans ce tick.
+**`STATUS` — non touché** : `fehlgeschlagen` et `storniert` sont posés exactement comme avant ;
+seule la phrase affichée avant le geste a changé.
+
+---

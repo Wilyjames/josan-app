@@ -648,3 +648,19 @@ et elles sont la preuve — les effacer effacerait le verdict.
 ⚠ **BAUSTELLES UTILISÉES, ET POURQUOI CELLES-LÀ** : `T10-BAU-CONFIRM` puis
 `P-TEST13-BAU` — jamais `T12-A`, `T12-B`, `T12-C` (semis protégés, files l.7 / l.11 /
 l.166), jamais `T11-BAU-NACHTRAG` sur cet article (**témoin permanent du `n°311`**).
+
+## `n°314` · OBJETS `P-*` — 21.08.2026
+
+| corrélation | objets créés en production | état final |
+|---|---|---|
+| `P-N314-20260821-001` | `Ausgabe` 4 `T10-BAU-CONFIRM` (Daniel Hebinger) · `Transfer` → `P-TEST13-BAU` (P-TEST13-ABR, crée la remise `depot`) · `Rückgabe` 2 comptoir · `Rückgabe` 2 **Fehlschlag** | **soldé** — 0 dehors |
+| `P-N314-20260821-002` | `Ausgabe` 3 `P-TEST13-BAU` (P-TEST13-ABR) · `Rückgabe` 1 comptoir · `Rückgabe` 2 **Storno** | **soldé** |
+| `P-N314-20260821-003` | idem `-002`, **re-mesure sur le chunk final** | **soldé** |
+| `P-N314-20260821-004` | idem `-001`, **re-mesure sur le chunk final** | **soldé** |
+
+**Aucun objet à nettoyer** : le stock de `SH2 Scheibe` est revenu à **37** après chaque
+cycle. Les lignes de journal restent comme **historique documenté** — convention de la
+campagne ; leur suppression appartient à `werksreset`, pas au worker.
+**Aucune Baustelle, aucun Mitarbeiter, aucun compte n'a été créé, modifié ou désactivé.**
+
+---

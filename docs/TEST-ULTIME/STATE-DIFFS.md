@@ -4824,3 +4824,42 @@ domaine (Lohn, Plan, LN, Kraftstoff, Verwaltung) n'a reçu la moindre écriture.
 ⚠ **UN ÉCART D'ANNONCE, PAS D'ÉTAT** : la boîte de confirmation cite `SH2 Scheibe · 4 ·
 P-TEST13-BAU` alors que **2** seront rebookés. L'état final est juste ; c'est le texte
 qui devance mal le geste. Consigné `P3` à la file, non corrigé ce tick.
+
+## `n°314` · DIFFÉRENTIEL D'ÉTAT — 21.08.2026
+
+**BEFORE** (chunk `index-DntLrQpZ.js`, décor `P-N314-…-001`, **2** pièces dehors sur **4**)
+```
+Warum ist die Ausgabe nicht angekommen?
+SH2 Scheibe · 4 · P-TEST13-BAU
+Das Material wird ins Lager zurückgebucht. Die Ausgabe bleibt stehen, als fehlgeschlagen markiert.
+```
+**ACTION** — aucune : la boîte est **annulée**. Le défaut est dans la phrase, il se mesure
+sans rien écrire.
+
+**DIFFÉRENTIEL DÉCISIF** : la **même** boîte, sur un décor où **4** sur 4 étaient dehors,
+affichait **exactement le même texte**. L'annonce est donc **insensible** à ce qu'elle
+annonce — ce n'est pas une valeur juste par hasard, c'est une valeur qui ne regarde rien.
+
+**AFTER** (chunk `index-CNyIFIOG.js`, décor `P-N314-…-004`, **2** sur **4**)
+```
+SH2 Scheibe · 2/4 · P-TEST13-BAU
+Das Material wird ins Lager zurückgebucht. Die Ausgabe bleibt stehen, als fehlgeschlagen markiert.
+⚠ Nur ein Teil ist noch draußen — nur diese Menge kehrt ins Lager zurück.
+```
+
+**EXPECTED_CHANGES** — ① la boîte du Fehlschlag annonce `2/4` au lieu de `4` ; ② la boîte du
+Storno de ligne annonce `r/g` au lieu de `g` ; ③ une phrase neuve apparaît **quand et
+seulement quand** `0 < r < g` ; ④ **rien d'autre** — les lignes de journal, les quantités
+bookées, les statuts, les stocks sont identiques à ce qu'ils étaient.
+
+**UNEXPECTED_CHANGES** — **UN**, trouvé et corrigé dans le même tick : au plafond **zéro**
+la phrase sortait quand même (`0/4` + « une partie seulement est encore dehors »), ce qui
+est **faux** — il n'y a alors aucune partie dehors. Mesuré en **`Français`**, sur une
+`Ausgabe` dont tout était rentré. Gardé par `>0`, re-déployé, re-mesuré : la phrase a
+disparu, le nombre est resté.
+
+**CONTRÔLES DE NON-MOUVEMENT** : stock final **37 = 37** ; `Ganze Position stornieren`
+(`n°261`) **non touché**, relu au banc ⑬ ; `logic.js` et `repository.js` **non modifiés** ;
+langue de l'interface **remise à `de`**.
+
+---
