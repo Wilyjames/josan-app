@@ -2607,3 +2607,48 @@ Deux faits, deux noms — c'est la clause 164 ① et l'invariant SINGLE_SOURCE.
 sommets (ABDECKUNG l.293-297) ont été **rejouées dans ce même tick**, sur le chunk déployé.
 `offeneRueckgaben` et tous ses consommateurs n'ont pas une ligne de code modifiée, donc les
 preuves du `n°305` / `n°308` restent `VALID`.
+
+
+## 21.08.2026 — arêtes établies par le TEST 63 et le `n°310`
+
+**Nœud neuf, et il est transversal** :
+`lib/roles.js#MA_ANSICHT_SPERRWORT` — le **mot** du verrou de la vue
+empruntée. Ce n'est pas un détail d'affichage : c'est la seule chose qui
+explique un refus à l'utilisateur, et le Wortlaut 162 l'exige (« avec un mot
+qui dit pourquoi »).
+
+```
+lib/roles.js#maAnsichtSchreibrecht(viewAs)
+        └─→ legacy/App.jsx l.8451  nurLesen
+                ├─→ MaterialMaBereich.jsx   (scan, 3 issues Übergabe, retour Lager)
+                ├─→ SakraLnBereich.jsx      (2 dates, 4 actions LN)
+                ├─→ MaSonstigeAntraege.jsx  (check-in, 2 réponses au collègue)
+                ├─→ MaChatSchichten.jsx     (privé, note)
+                ├─→ KraftstoffBereich.jsx / MeineAnfragen / TransaktionsChat
+                └─→ legacy/App.jsx          (Profil, Plan MA, chat Dispo, PSA, langue)
+lib/roles.js#MA_ANSICHT_SPERRWORT
+        └─→ LES MÊMES — désormais TOUS, par import (n°310).
+            Avant : 7 fichiers recopiaient le littéral, 12 contrôles ne le
+            lisaient nulle part.
+
+material/repository.js#uebergabeBestaetigen
+        ├─→ MaterialVerfolgung.jsx l.866-867   chips teilweise / abgelehnt
+        ├─→ ereignisse.js#materialUebergabeAnnahmeNotif → cloche dispo:material
+        ├─→ logEreignis → Protokoll
+        └─→ meinMaterial / meinVerlauf → écran du Mitarbeiter
+```
+
+**ARÊTE À NE PAS TRACER — et c'est le piège du tick** :
+`legacy/App.jsx` l.2336 définit un **AUTRE** `nurLesen`
+(`!darfSchreiben("plan", …)`, le droit d'écrire sur le PLAN). Même nom de
+variable, **concept différent, autre verrou, autre mot**. Ses trois contrôles
+(l.3667 / 3685 / 3771) sont **hors famille**. Le banc `n310` ⑭ épingle la
+distinction pour qu'un worker futur ne les « répare » pas avec le mauvais
+motif.
+
+**RETESTS DÉCLENCHÉS PAR LE `n°310`** : le correctif ne touche que des
+`title`/imports, **aucune règle métier**. Les preuves d'écran des unités qui
+traversent ces fichiers restent `VALID` — sauf `n°291` ⑦ dont l'assertion
+épinglait la **forme** du `title` : banc adapté dans le même commit, et la
+règle du `n°291` re-prouvée intacte (⑧ du banc `n310`).
+

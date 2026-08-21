@@ -1092,3 +1092,35 @@ Wortlaut 164 ③ l'exige mot pour mot — « pas de matériel sans `artikelId`, 
 `Rückgabe erfassen` possible dans le radar QR, le BaustellenPostfach, la sentinelle ou les
 relances ». Le fait mesuré est qu'elles le sont, **et qu'elles l'étaient déjà** : le tick n'a
 pas eu à les fermer, il a eu à prouver qu'il ne les avait pas ouvertes.
+
+
+## 21.08.2026 — TEST 63 : du geste du salarié jusqu'aux cinq surfaces
+
+```
+geste     : ◐ Teilannahme bestätigen   (MaterialMaBereich.jsx l.207)
+commande  : mat.uebergabeBestaetigen(id, maName, {annahme:"teilweise", mengeErhalten})
+écriture  : bewegungen[origine] ← {annahme, mengeErhalten, empfangBestaetigt:true, …}
+            + bewegungen[+1]    ← {typ:"rueckgabe", menge: gesamt-erhalten,
+                                   quelle:"teilannahme", annahmeVon: id}
+            + audit[+1]         ← {aktion:"uebergabe_teilweise", vorher/nachher}
+déclencheurs :
+   ├─ materialMelden(materialUebergabeAnnahmeNotif(…))  → cloche dispo:material
+   └─ logEreignis({domaene:"material", aktion:"annahme_teilweise"}) → Protokoll
+consommateurs d'écran :
+   ├─ Journal du Lager   : chip `teilweise erhalten (6)` + ligne `↩ 4`
+   ├─ ECHTZEIT-ÜBERSICHT : la remise quitte UNTERWEGS
+   ├─ MEIN VERLAUF (MA)  : la paire 10 / 4
+   ├─ NOCH BEI MIR (MA)  : le résidu 6
+   └─ cloche (Dispo)     : « 6 angenommen, 4 zurück ins Lager », p-wichtig
+```
+
+**CHAQUE MAILLON EST VÉRIFIÉ À L'ÉCRAN** sur `P-TEST45-partiell` — aucun
+déclencheur manquant (famille (iii)) sur ce chemin : les cinq surfaces
+portent le fait.
+
+**MAIS LE PREMIER MAILLON EST VERROUILLÉ** : le geste lui-même n'est
+atteignable par aucun profil de la campagne (`n°303` + comptes `mitarbeiter`
+désactivés). Un chemin complet dont l'entrée est fermée reste un chemin
+prouvé **en aval**, non rejoué **en amont** — c'est exactement ce que dit la
+`RESERVE ③` du TEST 63, et pourquoi elle n'est pas déguisée en `PASS`.
+

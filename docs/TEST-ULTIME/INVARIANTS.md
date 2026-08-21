@@ -2365,3 +2365,29 @@ en est chiffrée : **1 583 appels `/rest/v1/`, une SEULE écriture de tout le jo
   d'exister ; elle n'a jamais été à la fois vivante ici et supprimée là.
 - **`IDENTITY` — non touché** (aucune personne dans la chaîne du plan).
 - **Non touchés** : `MONEY`, `TIME`.
+
+## 21.08.2026 — TEST 63 (réception partielle) + défaut `n°310`
+
+- **`MATERIAL` — TENU, et pour la bonne raison.** Une réception partielle est
+  une **répartition**, jamais une création : `10 = 6 + 4`. Mesuré sur
+  `P-TEST45-partiell` : l'Ausgabe d'origine garde `10` en colonne MENGE, la
+  chip dit `teilweise erhalten (6)`, la compensation rend `4` **au Lager**. Le
+  `gesamt` de l'article n'a pas bougé. Le code le pose en une ligne
+  (`material/repository.js` l.345, `const zurueck = gesamt - erhalten;`) —
+  l'écran le confirme sur trois surfaces indépendantes.
+- **`IDENTITY` — TENU.** Le mouvement compensatoire est signé
+  **`erfasst von Alex Nguefack`** — celui qui a refusé les 4 — et non le Lager
+  qui les reçoit. Le refus reste l'acte de son auteur : même règle que le
+  `n°157` (ce qui décharge quelqu'un s'inscrit chez lui).
+- **`STATUS` — TENU, et la transition est TRACÉE.** L'écriture d'origine ne
+  disparaît pas et ne ment pas : `Ausgabe in Prüfung` → `teilweise erhalten`,
+  chip ambre chiffrée, et son `⚠ Nicht angekommen` tombe. Différentiel mesuré
+  au même écran : le drapeau est porté par **exactement 3 lignes** du journal
+  — les 3 remises encore sans réponse, aucune autre.
+- **`§39 PAS DE BRUIT` — TENU.** Cloche **84** à l'entrée, **84** à la sortie.
+- **PREUVE NEUVE, ET C'EST UN INVARIANT DE DROIT** : le balayage complet des
+  **six** onglets de la `Mitarbeiter-Ansicht` a produit **399 `GET` et ZÉRO
+  écriture** (`POST`/`PATCH`/`DELETE` = 0). Le verrou du `n°303` ne grise pas
+  seulement : **il tient**. Le `n°310` lui a ajouté ce qui manquait — non pas
+  la fermeture, mais **le mot qui la nomme**.
+- **Non touchés** : `MONEY`, `TIME`, `SINGLE_SOURCE`.

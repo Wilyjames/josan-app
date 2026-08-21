@@ -583,3 +583,23 @@ coup (aucun « Vorschlag übernommen » à la cloche). Réutilisable.
   tick : `RÜCKGABEN OFFEN (2)`, `T12-A · 1 draußen · seit 21.08.2026 · T4-MA-STORNO`.
 - **Trace de l'écriture** : `plan:week:10.08-16.08.26` v`246 → 251` (5 `PATCH`), contenu final
   identique au contenu initial.
+
+
+## 21.08.2026 — TEST 63 · corrélation LUE, aucun objet créé
+
+- **`P-TEST45-partiell`** — corrélation **préexistante**, née le 14.08.2026.
+  `P-TEST40-Kegel`, `10` pièces, `T12-B → T12-C`, destinataire
+  **Alex Nguefack**. Réponse à 10:14 : `teilweise`, `mengeErhalten = 6`,
+  motif « 4 Kegel beschädigt ». **Non créée par ce tick, non modifiée,
+  non supprimée** — lue.
+- **`P-K62-20260821-001`** — le refus total du 21.08 (borne « zéro »), lu de
+  la même façon.
+- **OBJETS `P-*` CRÉÉS PAR CE TICK : AUCUN.** Preuve : **399 appels
+  `/rest/v1/`, 399 `GET`, zéro `POST`/`PATCH`/`DELETE`**.
+- **OBJETS `P-*` PRÉSERVÉS, À NE PAS NETTOYER** :
+  `P-RETEST-L7-20260821-002` (`P-TEST40-Kegel · 1 · T12-A`) — **l'arme du
+  28.08**, ne pas rendre avant ; et la remise témoin **`T12-B`** (2 pièces
+  chez Alex Nguefack) — **l'arme de la `RESERVE ③` du TEST 63 et de la
+  `RETEST-QUEUE` l.11**, à ne consommer que le jour où un compte
+  `mitarbeiter` existe.
+

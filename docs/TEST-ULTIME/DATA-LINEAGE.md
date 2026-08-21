@@ -1298,3 +1298,39 @@ table qu'aucun écran ne remplit plus, et fonction qu'aucun écran ne lisait. La
 d'un radar affichée en production est `App.jsx` `radarW`, dérivée du **prix de l'article de
 l'inventaire** (source unique du stock, Wortlaut 18.07) et rattachée à **A**. Une autorité
 candidate de moins, sur un fait d'argent : c'est le sens de SINGLE_SOURCE.
+
+
+## 21.08.2026 — TEST 63 : les deux quantités d'une réception partielle
+
+**FAIT CRITIQUE** : « combien ont été acceptées » et « combien sont revenues »
+sur une remise `depot`.
+
+**AUTORITÉ UNIQUE** : `material/repository.js#uebergabeBestaetigen`. Elle et
+elle seule calcule le couple, en trois lignes que rien d'autre ne recalcule :
+
+```
+erhalten = voll ? gesamt : abgelehnt ? 0 : min(gesamt, mengeErhalten)   (l.331-333)
+zurueck  = gesamt - erhalten                                            (l.345)
+```
+
+**ÉCRIVAINS** : un seul — cette fonction, appelée par les **trois** issues du
+bloc Übergabe de `MaterialMaBereich.jsx` (`voll` l.198, `teilweise` l.206,
+`abgelehnt` l.226). Aucun autre point d'entrée dans `src/`.
+
+**DÉCLENCHEUR** : le geste du salarié sur sa propre carte. Un seul, et il est
+**verrouillé** dans la vue empruntée (`n°303`) — d'où la `RESERVE ③`.
+
+**CONSOMMATEURS, et ce que chacun lit** :
+
+| consommateur | lit | rendu mesuré (`P-TEST45-partiell`) |
+|---|---|---|
+| `MaterialVerfolgung.jsx` l.866 | `annahme` + `mengeErhalten` | chip `wchip amber` **`teilweise erhalten (6)`** |
+| le mouvement compensatoire | `zurueck` | ligne journal `↩ Rückgabe · **4** · → Lager` |
+| `ereignisse.js#materialUebergabeAnnahmeNotif` | `menge` **et** `mengeAbgelehnt` | « **6 angenommen, 4 zurück ins Lager** » |
+| `audit` / `logEreignis` | `mengeErhalten`, `mengeAbgelehnt` | `nachher: { mengeErhalten: 6, mengeAbgelehnt: 4 }` |
+| `MaterialMaBereich` (MEIN VERLAUF / NOCH BEI MIR) | les mouvements | `➡ 10` puis `↩ 4`, résidu **6** détenu |
+
+**PAS DE DOUBLE AUTORITÉ** : aucun écran ne recalcule « 6 » de son côté — tous
+descendent de `mengeErhalten` posé une fois. `SINGLE_SOURCE` non enfreint,
+rien à trancher ici.
+

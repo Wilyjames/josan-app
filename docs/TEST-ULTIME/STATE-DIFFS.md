@@ -4607,3 +4607,70 @@ KPI magasin / `P-TEST40-Kegel` / cloche **tous identiques au boot**.
 
 **SANTÉ** : console `error` (`all`) **0** ; **1 433 `/rest/v1/`, tous `[200]`** ; **1 428 `GET`
 + 5 `PATCH`, zéro `POST`, zéro `DELETE`**.
+
+## 21.08.2026 — `n°310` · la serrure muette (différentiel A → B au même écran)
+
+**Écran** : `Mitarbeiter-Ansicht › Alex Nguefack ▸ Material`, profil
+Administrator. **Unique variable changée** : le chunk déployé.
+
+### BEFORE — `index-DfxJyufe.js`
+
+```
+5 boutons disabled, title renseigné sur 3 :
+  📷 QR-Code scannen          → « Nur-Ansicht — im Namen des Mitarbeiters … »
+  ✗ Ablehnen                  → « Nur-Ansicht — … »
+  ↩ Ins Lager zurückbringen   → « Nur-Ansicht — … »
+  ✓ Alles annehmen            → (AUCUN)
+  ◐ Nur teilweise …           → (AUCUN)
+muets = 2 / 5
+```
+
+### ACTION
+
+Aucune action **dans l'application** : le différentiel porte sur le code, pas
+sur une donnée. `n°310` construit, `eslint 0`, suite `8704/8704`,
+`build EXIT=0`, `deploy EXIT=0` → `index-DeWboDsX.js`
+(Version `5cef9c8d-474e-49a1-9a86-fed589bfc2a3`).
+
+### AFTER — `index-DeWboDsX.js`, même écran, même profil
+
+```
+5 boutons disabled, title renseigné sur 5 :
+  📷 QR-Code scannen          → « Nur-Ansicht — … »
+  ✓ Alles annehmen            → « Nur-Ansicht — … »     ⟵ RÉPARÉ
+  ◐ Nur teilweise …           → « Nur-Ansicht — … »     ⟵ RÉPARÉ
+  ✗ Ablehnen                  → « Nur-Ansicht — … »
+  ↩ Ins Lager zurückbringen   → « Nur-Ansicht — … »
+muets = 0 / 5
+```
+
+### EXPECTED_CHANGES
+
+Le `title` des deux contrôles muets, et **rien d'autre**. Le geste reste
+interdit — le `n°310` ne rouvre pas la porte, il écrit ce qu'il y a dessus.
+
+### UNEXPECTED_CHANGES — **AUCUN**, et c'est mesuré, pas supposé
+
+- **399 appels `/rest/v1/`, 399 `GET`, ZÉRO `POST`/`PATCH`/`DELETE`** sur tout
+  le tick, balayage des 6 onglets compris.
+- Cloche **84 → 84**. `ECHTZEIT-ÜBERSICHT — MATERIAL (33)` inchangée.
+  `RÜCKGABEN OFFEN (2)` : `T12-C · 3 draußen · seit 20.08.2026` et
+  `T12-A · 1 draußen · seit 21.08.2026`, **identiques à l'entrée**.
+- Semis `P-RETEST-L7-20260821-002` (l'arme du 28.08) : **intact**.
+  Témoin `T12-B` (2 pièces chez Alex Nguefack, jamais répondu) : **intact**,
+  la section `ÜBERGABE AM EINSATZORT BESTÄTIGEN (1)` est toujours là.
+- Console `error` niveau `all` : **0** (1 message en tout, 0 erreur,
+  0 avertissement).
+
+### BALAYAGE DE FAMILLE APRÈS COUP — les 6 onglets de la vue empruntée
+
+| onglet | `disabled` | muets | lecture |
+|---|---|---|---|
+| Plan | 4 | 1 | bouton d'**état vide** (« Diese Woche keine Einsätze ») — autre motif, hors famille |
+| Stunden | 1 | 0 | |
+| Chat | 1 | 0 | |
+| Material | 6 | **0** | |
+| Anträge | 4 | **0** | |
+| Profil | 35 | 2 | deux `<input type="file">` **cachés** dont le `<label …is-gesperrt>` **visible** porte le mot |
+
+**Aucun contrôle VISIBLE désarmé par le verrou ne reste sans son mot.**
