@@ -558,7 +558,14 @@ export function rueckgabeFaelligBasis(o = {}) {
 export function rueckgabeFaelligNotifikationen(offen = [], traegerVon = () => []) {
   const out = [];
   for (const o of offen) {
-    if (!o || !o.ueberfaellig) continue;
+    // DÉCISION (Wortlaut 160, 21.08) : la relance lit `einsatzVorbei`, PAS
+    // l'union `ueberfaellig` que le radar affiche depuis le n°305. MOTIF :
+    // écrire à un homme « bitte zurückbringen » est un acte, pas un affichage
+    // — le Wortlaut 160 dit ce que le RADAR MONTRE et ne touche pas à qui est
+    // relancé. Étendre la relance au seul critère d'ancienneté est une règle
+    // de métier : elle appartient à Wilfrid (Q8, FRAGEN-WILFRID), et tant
+    // qu'elle n'est pas tranchée cette porte ne bouge pas d'un pouce.
+    if (!o || !o.einsatzVorbei) continue;
     const faellig = Math.round(((o.menge || 0) - (o.inPruefung || 0)) * 100) / 100;
     if (faellig <= 0) continue; // tout est déjà en Prüfung
     const basis = rueckgabeFaelligBasis(o);

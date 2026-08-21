@@ -1144,11 +1144,42 @@ export function seitFuerMenge(ausgaben = [], menge = 0) {
   return seit;
 }
 
+/** Motif d'un « überfällig » — UNE seule formulation pour tous les écrans.
+ *  Un écran qui dit « überfällig » doit pouvoir dire POURQUOI : depuis le
+ *  Wortlaut 160 la réponse n'est plus unique, donc elle se lit ici. */
+export const RUECKGABE_GRUND = { alter: "alter", einsatz: "einsatz", beides: "beides" };
+export function ueberfaelligGrundLabel(grund) {
+  if (grund === RUECKGABE_GRUND.beides) return "letzter Stand älter als 7 Tage · Einsatz laut Plan vorbei";
+  if (grund === RUECKGABE_GRUND.alter) return "letzter Stand älter als 7 Tage";
+  if (grund === RUECKGABE_GRUND.einsatz) return "Einsatz laut Plan vorbei";
+  return "";
+}
+
 /** Rückgaben offen : chaque (article × Baustelle) encore dehors, depuis quand,
- *  et si le chantier est déjà terminé (→ à récupérer d'urgence). Tri : urgents
- *  d'abord, puis les plus anciens. */
+ *  et POURQUOI il est überfällig. Tri : urgents d'abord, puis les plus anciens.
+ *
+ *  WORTLAUT 160 (21.08.2026 — réponse de Wilfrid à Q5, « corrige le 1 ») :
+ *  le radar montre TOUT matériel jamais rendu qui remplit L'UNE OU L'AUTRE
+ *  condition — ① dernier Stand plus vieux que `RADAR_TAGE` jours, encore
+ *  « auf Baustelle » ou « bei Mitarbeiter » (ce que le texte du radar promet
+ *  depuis toujours) ; ② Einsatz terminé selon le plan (ce que le code faisait
+ *  déjà). L'UNION, jamais un remplacement : « corriger ne peut pas faire taire
+ *  une alerte existante ».
+ *
+ *  ① SE MESURE SUR `seit`, ET C'EST UNE DÉCISION. `seit` est la sortie la plus
+ *  ANCIENNE qui couvre encore ce qui est dehors — c'est aussi la date que la
+ *  ligne AFFICHE. La règle et la ligne parlent donc du même jour, et le cône
+ *  oublié trente jours reste visible même si trois autres sont sortis hier
+ *  (c'est l'exemple que le Wortlaut donne lui-même pour justifier l'union ;
+ *  lire « le dernier mouvement » le ferait disparaître).
+ *
+ *  `ueberfaellig` = l'union. `einsatzVorbei` reste nommé à part : les DEUX
+ *  producteurs de relance (Vorschlag `rueckgabe_faellig`, notification
+ *  « bitte zurückbringen ») continuent de le lire seul — voir leur commentaire. */
 export function offeneRueckgaben(inventar = [], bewegungen = [], weeks = [], now = new Date(), rueckgaben = []) {
   const out = [];
+  const jetzt = now instanceof Date ? now.getTime() : new Date(now).getTime();
+  const grenze = jetzt - RADAR_TAGE * 86400000;
   for (const a of inventar || []) {
     const st = artikelStand(a, bewegungen);
     for (const [baustelle, menge] of Object.entries(st.jeBaustelle)) {
@@ -1158,9 +1189,17 @@ export function offeneRueckgaben(inventar = [], bewegungen = [], weeks = [], now
       // Rückgaben déjà soumises à la Prüfung (photo envoyée, en attente de
       // Freigabe) : elles ne comptent plus comme « à réclamer » à 100 %.
       const inPruefung = Math.min(menge, offeneRueckgabeMenge(rueckgaben, { artikelId: a.id, baustelle }));
+      const seit = seitFuerMenge(ausg, menge);
+      const einsatzVorbei = !!(ende && ende < now);
+      const seitMs = seit ? new Date(seit).getTime() : NaN;
+      const zuLangeDraussen = Number.isFinite(seitMs) && seitMs < grenze;
       out.push({ artikelId: a.id, name: a.name, code: matArtikelCode(a),
-        baustelle, menge, inPruefung, seit: seitFuerMenge(ausg, menge), ende: ende ? ende.toISOString() : null,
-        ueberfaellig: !!(ende && ende < now) });
+        baustelle, menge, inPruefung, seit, ende: ende ? ende.toISOString() : null,
+        einsatzVorbei, zuLangeDraussen,
+        ueberfaellig: einsatzVorbei || zuLangeDraussen,
+        grund: einsatzVorbei
+          ? (zuLangeDraussen ? RUECKGABE_GRUND.beides : RUECKGABE_GRUND.einsatz)
+          : (zuLangeDraussen ? RUECKGABE_GRUND.alter : null) });
     }
   }
   return out.sort((x, y) => (y.ueberfaellig - x.ueberfaellig) || String(x.seit || "").localeCompare(String(y.seit || "")));
@@ -1474,8 +1513,14 @@ export function materialVorschlaege(inventar = [], bewegungen = [], weeks = [], 
   // 1) Rückgabe fällig — matériel dehors alors que l'Einsatz est terminé.
   //    La part déjà soumise à la Prüfung (photo du MA en attente de Freigabe)
   //    est déduite — sinon le radar pousse le Lager à booker un retour EN DOUBLE.
+  //    DÉCISION (Wortlaut 160) : ce Vorschlag lit `einsatzVorbei`, PAS l'union
+  //    `ueberfaellig`. MOTIF : son `detail` affirme « Einsatz laut Plan
+  //    beendet » — sur une position seulement trop vieille, la phrase serait
+  //    fausse ; et le Wortlaut 160 statue sur ce que le RADAR MONTRE, pas sur
+  //    ce que la Disposition doit se voir PROPOSER. Étendre la relance est une
+  //    règle de métier, donc à Wilfrid (Q8, FRAGEN-WILFRID).
   for (const o of offeneRueckgaben(inventar, bewegungen, weeks, now, rueckgaben)) {
-    if (!o.ueberfaellig) continue;
+    if (!o.einsatzVorbei) continue;
     const faellig = Math.round((o.menge - (o.inPruefung || 0)) * 100) / 100;
     if (faellig <= 0) continue; // tout est déjà en Prüfung → décision, pas relance
     // n°294 — le Vorschlag nomme CEUX QUI PORTENT le dû, plus le dernier

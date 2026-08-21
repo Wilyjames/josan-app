@@ -1,6 +1,13 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Nie zurückgebuchtes Material, noch „auf Baustelle“ oder „bei Mitarbeiter“ — entweder ist der letzte Stand älter als 7 Tage, oder der Einsatz ist laut Plan vorbei. Jede Zeile nennt ihren Grund.": "Matériel jamais retourné en stock, encore « sur chantier » ou « chez le collaborateur » — soit le dernier état date de plus de 7 jours, soit la mission est terminée selon le planning. Chaque ligne indique son motif.",
+    "Nichts überfällig: alles zurück — oder keine 7 Tage draußen und der Einsatz läuft noch.": "Rien en retard : tout est rentré — ou dehors depuis moins de 7 jours et la mission est encore en cours.",
+    "letzter Stand älter als 7 Tage": "dernier état de plus de 7 jours",
+    "Einsatz laut Plan vorbei": "mission terminée selon le planning",
+    "letzter Stand älter als 7 Tage · Einsatz laut Plan vorbei": "dernier état de plus de 7 jours · mission terminée selon le planning",
+    "Aus dem Lager auf eine Baustelle ausgegeben und noch nicht zurück. „Überfällig“ = Einsatz laut Plan vorbei ODER letzter Stand älter als 7 Tage. Bei Nichtrückgabe direkt die Träger anschreiben, die es noch haben.": "Sorti du dépôt vers un chantier et pas encore rendu. « En retard » = mission terminée selon le planning OU dernier état de plus de 7 jours. En cas de non-restitution, écrire directement aux porteurs qui l'ont encore.",
+    "Aus dem Lager auf DIESE Baustelle ausgegeben und noch nicht zurück — per QR verfolgt. „⏰“ = Einsatz laut Plan vorbei ODER letzter Stand älter als 7 Tage — dringend zurückholen.": "Sorti du dépôt vers CE chantier et pas encore rendu — suivi par QR. « ⏰ » = mission terminée selon le planning OU dernier état de plus de 7 jours — à récupérer d'urgence.",
     "Zurück zur Disposition": "Retour à l'Exploitation",
     "Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.": "Vue en lecture seule — rien n'est enregistré ici au nom du salarié.",
     "👁 Nur-Ansicht": "👁 Vue en lecture seule",
@@ -4456,6 +4463,13 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Nie zurückgebuchtes Material, noch „auf Baustelle“ oder „bei Mitarbeiter“ — entweder ist der letzte Stand älter als 7 Tage, oder der Einsatz ist laut Plan vorbei. Jede Zeile nennt ihren Grund.": "Items never booked back, still “on site” or “with employee” — either the last status is older than 7 days, or the assignment is over according to the plan. Each row states its reason.",
+    "Nichts überfällig: alles zurück — oder keine 7 Tage draußen und der Einsatz läuft noch.": "Nothing overdue: everything is back — or out for less than 7 days and the assignment is still running.",
+    "letzter Stand älter als 7 Tage": "last status older than 7 days",
+    "Einsatz laut Plan vorbei": "assignment over according to the plan",
+    "letzter Stand älter als 7 Tage · Einsatz laut Plan vorbei": "last status older than 7 days · assignment over according to the plan",
+    "Aus dem Lager auf eine Baustelle ausgegeben und noch nicht zurück. „Überfällig“ = Einsatz laut Plan vorbei ODER letzter Stand älter als 7 Tage. Bei Nichtrückgabe direkt die Träger anschreiben, die es noch haben.": "Issued from the warehouse to a site and not yet returned. “Overdue” = assignment over according to the plan OR last status older than 7 days. If it is not returned, write directly to the carriers who still have it.",
+    "Aus dem Lager auf DIESE Baustelle ausgegeben und noch nicht zurück — per QR verfolgt. „⏰“ = Einsatz laut Plan vorbei ODER letzter Stand älter als 7 Tage — dringend zurückholen.": "Issued from the warehouse to THIS site and not yet returned — tracked by QR. “⏰” = assignment over according to the plan OR last status older than 7 days — collect urgently.",
     "Zurück zur Disposition": "Back to Dispatch",
     "Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.": "View only — nothing is saved here in the employee's name.",
     "👁 Nur-Ansicht": "👁 View only",
@@ -8911,6 +8925,13 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Nie zurückgebuchtes Material, noch „auf Baustelle“ oder „bei Mitarbeiter“ — entweder ist der letzte Stand älter als 7 Tage, oder der Einsatz ist laut Plan vorbei. Jede Zeile nennt ihren Grund.": "Hiç geri kaydedilmemiş, hâlâ „şantiyede“ veya „çalışanda“ görünen malzeme — ya son durum 7 günden eski, ya da görev plana göre bitmiş. Her satır kendi gerekçesini yazar.",
+    "Nichts überfällig: alles zurück — oder keine 7 Tage draußen und der Einsatz läuft noch.": "Geciken yok: her şey geri geldi — ya da 7 günden az süredir dışarıda ve görev sürüyor.",
+    "letzter Stand älter als 7 Tage": "son durum 7 günden eski",
+    "Einsatz laut Plan vorbei": "görev plana göre bitmiş",
+    "letzter Stand älter als 7 Tage · Einsatz laut Plan vorbei": "son durum 7 günden eski · görev plana göre bitmiş",
+    "Aus dem Lager auf eine Baustelle ausgegeben und noch nicht zurück. „Überfällig“ = Einsatz laut Plan vorbei ODER letzter Stand älter als 7 Tage. Bei Nichtrückgabe direkt die Träger anschreiben, die es noch haben.": "Depodan bir şantiyeye verilmiş ve henüz geri gelmemiş. „Gecikmiş“ = görev plana göre bitmiş VEYA son durum 7 günden eski. İade edilmezse hâlâ elinde tutan taşıyıcılara doğrudan yaz.",
+    "Aus dem Lager auf DIESE Baustelle ausgegeben und noch nicht zurück — per QR verfolgt. „⏰“ = Einsatz laut Plan vorbei ODER letzter Stand älter als 7 Tage — dringend zurückholen.": "Depodan BU şantiyeye verilmiş ve henüz geri gelmemiş — QR ile izlenir. „⏰“ = görev plana göre bitmiş VEYA son durum 7 günden eski — acilen geri alın.",
     "Zurück zur Disposition": "Sevkiyata dön",
     "Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.": "Yalnızca görüntüleme — burada çalışan adına hiçbir şey kaydedilmez.",
     "👁 Nur-Ansicht": "👁 Yalnızca görüntüleme",
@@ -13366,6 +13387,13 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Nie zurückgebuchtes Material, noch „auf Baustelle“ oder „bei Mitarbeiter“ — entweder ist der letzte Stand älter als 7 Tage, oder der Einsatz ist laut Plan vorbei. Jede Zeile nennt ihren Grund.": "Materiał nigdy nie zwrócony, wciąż „na budowie” lub „u pracownika” — albo ostatni stan jest starszy niż 7 dni, albo zlecenie wg planu już się zakończyło. Każdy wiersz podaje swój powód.",
+    "Nichts überfällig: alles zurück — oder keine 7 Tage draußen und der Einsatz läuft noch.": "Nic po terminie: wszystko wróciło — albo jest na zewnątrz krócej niż 7 dni, a zlecenie wciąż trwa.",
+    "letzter Stand älter als 7 Tage": "ostatni stan starszy niż 7 dni",
+    "Einsatz laut Plan vorbei": "zlecenie zakończone wg planu",
+    "letzter Stand älter als 7 Tage · Einsatz laut Plan vorbei": "ostatni stan starszy niż 7 dni · zlecenie zakończone wg planu",
+    "Aus dem Lager auf eine Baustelle ausgegeben und noch nicht zurück. „Überfällig“ = Einsatz laut Plan vorbei ODER letzter Stand älter als 7 Tage. Bei Nichtrückgabe direkt die Träger anschreiben, die es noch haben.": "Wydane z magazynu na budowę i jeszcze nie zwrócone. „Po terminie” = zlecenie zakończone wg planu LUB ostatni stan starszy niż 7 dni. W razie braku zwrotu napisz bezpośrednio do osób, które je jeszcze mają.",
+    "Aus dem Lager auf DIESE Baustelle ausgegeben und noch nicht zurück — per QR verfolgt. „⏰“ = Einsatz laut Plan vorbei ODER letzter Stand älter als 7 Tage — dringend zurückholen.": "Wydane z magazynu na TĘ budowę i jeszcze nie zwrócone — śledzone przez QR. „⏰” = zlecenie zakończone wg planu LUB ostatni stan starszy niż 7 dni — pilnie odebrać.",
     "Zurück zur Disposition": "Powrót do Dyspozycji",
     "Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.": "Tylko podgląd — nic nie jest tu zapisywane w imieniu pracownika.",
     "👁 Nur-Ansicht": "👁 Tylko podgląd",
@@ -17821,6 +17849,13 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Nie zurückgebuchtes Material, noch „auf Baustelle“ oder „bei Mitarbeiter“ — entweder ist der letzte Stand älter als 7 Tage, oder der Einsatz ist laut Plan vorbei. Jede Zeile nennt ihren Grund.": "Material niciodată returnat, încă „pe șantier” sau „la angajat” — fie ultimul stadiu este mai vechi de 7 zile, fie misiunea s-a încheiat conform planului. Fiecare rând își spune motivul.",
+    "Nichts überfällig: alles zurück — oder keine 7 Tage draußen und der Einsatz läuft noch.": "Nimic întârziat: totul s-a întors — sau este afară de mai puțin de 7 zile, iar misiunea încă rulează.",
+    "letzter Stand älter als 7 Tage": "ultimul stadiu mai vechi de 7 zile",
+    "Einsatz laut Plan vorbei": "misiune încheiată conform planului",
+    "letzter Stand älter als 7 Tage · Einsatz laut Plan vorbei": "ultimul stadiu mai vechi de 7 zile · misiune încheiată conform planului",
+    "Aus dem Lager auf eine Baustelle ausgegeben und noch nicht zurück. „Überfällig“ = Einsatz laut Plan vorbei ODER letzter Stand älter als 7 Tage. Bei Nichtrückgabe direkt die Träger anschreiben, die es noch haben.": "Eliberat din depozit către un șantier și încă nereturnat. „Întârziat” = misiune încheiată conform planului SAU ultimul stadiu mai vechi de 7 zile. Dacă nu se returnează, scrie direct purtătorilor care îl mai au.",
+    "Aus dem Lager auf DIESE Baustelle ausgegeben und noch nicht zurück — per QR verfolgt. „⏰“ = Einsatz laut Plan vorbei ODER letzter Stand älter als 7 Tage — dringend zurückholen.": "Eliberat din depozit către ACEST șantier și încă nereturnat — urmărit prin QR. „⏰” = misiune încheiată conform planului SAU ultimul stadiu mai vechi de 7 zile — de recuperat urgent.",
     "Zurück zur Disposition": "Înapoi la Dispecerat",
     "Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.": "Doar vizualizare — aici nu se salvează nimic în numele angajatului.",
     "👁 Nur-Ansicht": "👁 Doar vizualizare",

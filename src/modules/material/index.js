@@ -18,7 +18,7 @@ export {
   periodenKey, periodenLabel,
   // Suivi QR (Lager ↔ Baustelle)
   MAT_BEWEGUNG_TYP, matArtikelCode, matEinheitCode, scanArtikelId, scanTreffer, artikelStand,
-  baustelleEnde, offeneRueckgaben, verfolgungKennzahlen,
+  baustelleEnde, offeneRueckgaben, verfolgungKennzahlen, RUECKGABE_GRUND, ueberfaelligGrundLabel,
   positionsTraeger, MAT_VORSCHLAG_TYP, materialVorschlaege, baustellenMitMaterialbedarf,
   meinMaterial, materialEngpass, materialWochenBericht, offeneRueckgabeMenge, materialPlanStatus,
 } from "./logic.js";

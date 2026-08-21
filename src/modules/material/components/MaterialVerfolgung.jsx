@@ -27,7 +27,7 @@ import {
   matKategorieIcon, materialVorschlaege, positionsTraeger, materialWochenBericht,
   qrEinheiten, etikettenAnzahl, geplanteAusgabe, MAT_LAGER, artikelLager, matLagerIcon,
   echtzeitUebersicht, MAT_STATUS, normName, fehlgeschlageneKandidaten,
-  stornoReichweite, matCodeMehrdeutig, scanTreffer,
+  stornoReichweite, matCodeMehrdeutig, scanTreffer, ueberfaelligGrundLabel,
 } from "../logic.js";
 import MaterialAktionSheet from "./MaterialAktionSheet.jsx";
 import MaterialScan from "./MaterialScan.jsx";
@@ -547,7 +547,9 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
           <div className="sec-h"><span className="sec-n">↩</span>
             <span className="sec-t">{tt("RÜCKGABEN OFFEN")} ({offen.length})</span></div>
           <div className="sec-b">
-            <div className="hint">{tt("Aus dem Lager auf eine Baustelle ausgegeben und noch nicht zurück. „Überfällig“ = Einsatz laut Plan vorbei. Bei Nichtrückgabe direkt die Träger anschreiben, die es noch haben.")}</div>
+            {/* Wortlaut 160 — depuis le n°305 le drapeau a DEUX causes ; le
+                texte ne peut plus n'en nommer qu'une. */}
+            <div className="hint">{tt("Aus dem Lager auf eine Baustelle ausgegeben und noch nicht zurück. „Überfällig“ = Einsatz laut Plan vorbei ODER letzter Stand älter als 7 Tage. Bei Nichtrückgabe direkt die Träger anschreiben, die es noch haben.")}</div>
             {/* §6.4 — le retour groupé : tout est rentré, sauf … */}
             {offen.length > 1 && (
               <div className="kf-lt-akt no-print" style={{ marginTop: 8, flexWrap: "wrap" }}>
@@ -660,7 +662,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                           <b className="kf-item-t">📦 {o.name}</b>
                           <span className="grow" />
                           <span className="kf-chip blau">🚧 {o.baustelle}</span>
-                          {o.ueberfaellig && <span className="kf-chip rot">⏰ {tt("überfällig")}</span>}
+                          {o.ueberfaellig && <span className="kf-chip rot" title={tt(ueberfaelligGrundLabel(o.grund))}>⏰ {tt("überfällig")}</span>}
                           {(o.inPruefung || 0) > 0 && <span className="kf-chip orange">⏳ {o.inPruefung} {tt("in Prüfung")}</span>}
                         </div>
                         <div className="kf-item-z" style={{ flexWrap: "wrap" }}>

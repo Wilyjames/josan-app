@@ -804,7 +804,7 @@ export default function BaustellenPostfach(props) {
         {matVorOrt.length > 0 && (
           <Sec ic="📷" t="MATERIAL AKTUELL VOR ORT (QR)"
             chip={<span className={"wchip " + (matVorOrt.some((o) => o.ueberfaellig) ? "red" : "amber")}>{matVorOrt.length}</span>}
-            sub="Aus dem Lager auf DIESE Baustelle ausgegeben und noch nicht zurück — per QR verfolgt. „⏰“ = Einsatz laut Plan vorbei, dringend zurückholen.">
+            sub="Aus dem Lager auf DIESE Baustelle ausgegeben und noch nicht zurück — per QR verfolgt. „⏰“ = Einsatz laut Plan vorbei ODER letzter Stand älter als 7 Tage — dringend zurückholen.">
             <div className="table-scroll"><table className="tbl">
               <thead><tr><th>{tt("Material")}</th><th>{tt("Code")}</th><th className="r">{tt("Menge")}</th><th>{tt("seit")}</th></tr></thead>
               <tbody>{matVorOrt.map((o, i) => (
