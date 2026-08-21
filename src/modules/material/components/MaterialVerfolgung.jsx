@@ -935,6 +935,15 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                               // l'affichage de la liste et le geste, une remise
                               // au comptoir peut être passée.
                               const draussen=uebergabeUnterwegsMenge(b, bewegungen);const gesamt=mengeZahl(b.menge);
+                              // n°317, BALAYAGE DE FAMILLE — même forme que le
+                              // Storno deux lignes plus bas. Le bouton est bien
+                              // masqué au rendu (n°311), mais ce prédicat-là est
+                              // VIEUX d'un rendu ; la valeur ci-dessus est relue
+                              // à la seconde du clic, et c'est elle qui décide.
+                              // Si elle est tombée à zéro entre-temps, la porte
+                              // (repository l. ~438) refusera après le motif :
+                              // on refuse donc AVANT, avec le mot de la porte.
+                              if(!(draussen>0))return toast&&toast(tt("Das Material dieser Übergabe ist bereits zurück im Lager — nichts zurückzubuchen"),"warn");
                               const a=await frage({titel:tt("Warum ist die Ausgabe nicht angekommen?"),
                               // `b.artikel` n'existe pas sur un mouvement — c'est
                               // `artikelId`. La boîte affichait « · 2 · T12-C »,
@@ -964,6 +973,27 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                               const stand=artikelStand(artById.get(b.artikelId), bewegungen);
                               const k=Object.keys(stand.jeBaustelle).find((x)=>normName(x)===normName(b.baustelle));
                               const gesamt=mengeZahl(b.menge);const rueck=Math.min(gesamt, k?stand.jeBaustelle[k]:0);
+                              // n°317 — LE REFUS VIENT AVANT LA QUESTION.
+                              // Le plafond est déjà calculé ici, à la seconde du
+                              // clic, et la porte (`repository.js` l. ~584) refuse
+                              // quand il vaut 0 : « Nichts mehr draußen ». La
+                              // boîte s'ouvrait quand même, le motif restait
+                              // `Pflicht`, et le refus tombait APRÈS la phrase
+                              // tapée. Mesuré le 21.08 sur ce Journal : 21 des
+                              // 39 boutons ↩ Storno étaient morts (les paires
+                              // hors « RÜCKGABEN OFFEN »). Rien n'était perdu —
+                              // c'est du temps volé, et un refus qui arrive trop
+                              // tard pour servir à quelque chose.
+                              // MÊME MOT QUE LA PORTE : une seule règle, deux
+                              // lecteurs — comme le n°314 l'a fait pour l'annonce.
+                              // LE BOUTON N'EST PAS MASQUÉ, et c'est délibéré :
+                              // `rueck` lit le stand de la POSITION, qui remonte
+                              // dès qu'une Ausgabe repart ; un prédicat de rendu
+                              // ne se relit pas au moment du geste (la leçon du
+                              // n°311, et la phrase du Fehlschlag juste au-dessus).
+                              // Le site de POSITION (l. ~305, n°261) tranche déjà
+                              // ainsi, mot pour mot.
+                              if(!(rueck>0))return toast&&toast(tt("Nichts mehr draußen — bereits zurückgebucht"),"warn");
                               const a=await frage({titel:tt("Grund des Stornos?"),
                               // Même défaut, trouvé au balayage : ce bouton
                               // n'a JAMAIS nommé son article non plus.
