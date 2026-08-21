@@ -839,3 +839,30 @@ dépôt inchangé). Le recensement des processus a été **refusé par la couche
 permissions** de la session. Aucun `n<NNN>` n'est ouvert là-dessus — une cause
 supposée sans chronomètre est ce que le `n°271` a puni. C'est la règle de
 lecture ci-dessus qui l'attrapera si elle devient nuisible.
+
+---
+
+## 22.08 · tick d'ADOPTION du `n°324` — `n298` ⑨, et la règle de la maison prise en défaut par moi
+
+| passage | mesure | verdict |
+|---|---|---|
+| `npx vitest run` (suite complète), **pendant que le serveur navigateur partagé du marathon tournait** | **1 FAIL / 8 935** — `src/__tests__/n298-registre-ausloeser.test.js` ⑨ « le garde se tait quand le Wortlaut n'est pas dans le commit », **`Test timed out in 20000ms`** mesuré à **28 274 ms** ; le fichier entier a pris **106 931 ms** ; `Duration 243,15 s`, `transform 153,41 s`, `import 526,75 s` cumulés sur 579 fichiers | rouge |
+| le même fichier **rejoué SEUL**, **même arbre**, aucune ligne touchée entre les deux | **exit 0** | vert |
+
+**MÊME FAMILLE DE CONTENTION, déjà consignée une dizaine de fois sur cette page**, et
+la signature est celle du registre : **expiration de délai, jamais une assertion**.
+Le cas ⑨ construit de **vrais dépôts git** (`baueDepot`) — il paie des processus,
+pas du calcul ; c'est exactement le profil qui glisse sous famine.
+
+⚠ **ET LA CAUSE EST DE MON FAIT, DITE PLUTÔT QUE TUE.** Cette page porte depuis le
+`n°258` une règle explicite : « ne JAMAIS lancer la suite complète dans le même tick
+qu'une mesure d'écran de production ». Je l'ai enfreinte : la suite tournait pendant
+que le serveur navigateur partagé vivait sur le même processeur. La contre-épreuve
+au calme a été faite **dans le même tick**, et c'est elle qui autorise la lecture.
+
+⚠ **CE QUE CE ROUGE NE DIT PAS** : il ne concerne **ni** `verwaltung`, **ni** le
+`n°324` adopté ce tick. Les **deux cas neufs** du banc adopté **PASSENT** (8 933
+cas avant adoption, **8 935** après, **8 934 verts**). Le rouge est ailleurs, et il
+est nommé ici plutôt que dilué dans un total.
+
+`EXPLIQUÉ` — aucune enquête ouverte, aucun `FLAKY_INVESTIGATION_REQUIRED`.

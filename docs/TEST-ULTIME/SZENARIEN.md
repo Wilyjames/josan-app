@@ -31920,3 +31920,120 @@ Aucune instrumentation laissée. Aucun banc joué.** Le curseur ne bouge pas.
   branche** qui porte chaque garde.
 - Restaurer le nom **dans le même tick**, et **faire descendre `T14-MA-B`**
   pour rendre la voiture à son état d'origine.
+
+---
+
+## 22.08 — TICK D'ADOPTION · `n°324`, la catégorie que le catalogue ne connaît pas
+
+**Ce tick ne ferme aucun point de la file `l.195`.** Le curseur `RETEST P1 l.195`
+(point ④ `fahrgemeinschaft`) est **inchangé** et reste pour le worker suivant.
+Ce tick est une **réparation de durabilité**, et le contrat la range **au-dessus**
+du travail de campagne.
+
+### ① POURQUOI ADOPTER LÀ OÙ LE TICK PRÉCÉDENT AVAIT BLOQUÉ
+
+Le worker 45 a émis `BLOCKED_DIRTY_WORKTREE`, et **il avait raison à cet instant** :
+l'écriture était **postérieure à son boot** et **toujours en cours**. Sa prémisse
+explicite était « l'écrivain est toujours là ». Cette prémisse est **mesurée fausse
+ce tick** :
+
+- `src/modules/verwaltung/__tests__/repository.test.js` — figé à **23:30:12** ;
+- `src/modules/verwaltung/repository.js` — figé à **23:30:49** ;
+- le worker 45 a tourné **jusqu'à 23:45:32** sans voir une écriture neuve ;
+- le superviseur a ensuite attendu **900 s** ; boot du worker 46 à **00:00:52**.
+
+**Trente et une minutes d'immobilité.** La règle d'ADOPTION v6 existe précisément
+pour ne pas rejouer la boucle `v5.4`, où `BLOCKED_DIRTY_WORKTREE` revenait toutes
+les 900 s **sans issue**. Le dirt est **attribuable** : voix de la campagne,
+commentaires français, en-tête `DÉFAUT 21.08`, références au `n°75`.
+
+**Seuls les DEUX fichiers `verwaltung` sont commités.** Les fichiers de Wilfrid
+(`.claude/launch.json`, `package.json`, `package-lock.json`, `capacitor.config.json`,
+`friday-card.json`, le `.docx`, les captures `n3xx-*` de la racine) ne sont **ni
+commités ni touchés** — `package.json` ajoute les huit paquets `@capacitor/*`,
+c'est son chantier iOS, pas le mien.
+
+### ② L'URGENCE RÉELLE, ET ELLE EST PROUVÉE, PAS SUPPOSÉE
+
+La production **exécutait du code qui n'était dans AUCUN commit**. Relevé au
+`script[src]` ce tick : `index-D86QtGqF.js`, construit à **23:36** par cet écrivain,
+alors que `origin/v2-socle == HEAD == cd63f1cf`.
+
+**LA PREUVE D'IDENTITÉ A ÉTÉ PRISE, pas déduite** : la source commitée, reconstruite
+(`npm run build`, exit 0), rend **`dist/assets/index-D86QtGqF.js`, 2 029,86 ko**.
+Le nom du chunk est un **hachage de contenu** : le commit `4d2000d4` est donc
+**exactement** ce que `josan-cockpit.de` exécute. La production est de nouveau
+traçable.
+
+### ③ LE DÉFAUT, VÉRIFIÉ AU CODE AVANT D'ÊTRE CRU SUR PAROLE
+
+- `verwaltung/logic.js` l.31 — `DOKUMENT_KATEGORIEN = ["schein","pruefung","medizinisch","vertrag","psa_quittung","sonstiges"]`. **`aufenthalt` n'y est pas.**
+- l.291 — `dokumentTypFehler` rend **`Unbekannte Kategorie`** dès que la catégorie sort du catalogue.
+- `dokumentTypSpeichern` **valide AVANT d'écrire**.
+- `VerwaltungBereich.jsx` l.269 — `pflichtUmschalten` **réenregistre la fiche telle quelle**.
+
+Donc `Aufenthaltstitel` et `Arbeitserlaubnis`, nés `kategorie:"aufenthalt"`, avaient
+un bouton `Pflicht` qui **échouait sur un message que l'écran ne peut pas corriger** :
+il n'affiche même pas le champ catégorie de ces fiches. Ces deux types ne pouvaient
+**plus jamais** être modifiés. Famille **(i), une porte de trop**.
+
+Les **deux moitiés** sont présentes : ne plus **EN CRÉER** (le semis donne `schein`,
+juste pour des pièces officielles) et savoir **RÉPARER** celles qui dorment en base
+(`kategorieOderSonstiges` ramène une valeur illisible sur `sonstiges` **avant** la
+validation).
+
+### ④ VALIDATION
+
+`eslint` sur les deux fichiers : **propre**. Suite complète : **8 934 / 8 935** sur
+579 fichiers ; les **deux cas neufs du banc PASSENT** (8 933 avant, 8 935 après).
+L'unique rouge est `n298` ⑨, **par délai de 20 s** dans un cas qui construit de vrais
+dépôts git, sur machine chargée ; **rejoué seul il passe (exit 0)**. Famille de
+contention déjà consignée une dizaine de fois — versé à `FLAKY.md`, **et j'y nomme
+ma propre faute** : j'ai lancé la suite pendant que le serveur navigateur tournait,
+ce que cette page interdit depuis le `n°258`.
+
+### ⑤ CE QUE CE TICK NE PROUVE PAS — DIT ICI PLUTÔT QUE TU
+
+**Le verdict d'ÉCRAN n'est PAS pris, et il est INATTEIGNABLE en l'état.** La donnée
+corrompue est **absente de la production**. Relevé au pont `window.storage` (module
+de la page, jamais un `import('/src/...')`) :
+
+- `state:verwaltung` **v142**, **6 types**, **ZÉRO hors catalogue** ;
+- `Aufenthaltstitel` et `Arbeitserlaubnis` portent déjà **`schein`** ;
+- l'écran les rend **`SCHEIN`** — pas `Sonstiges` : sous l'ancien code une valeur
+  illisible se repliait sur `Sonstiges`, donc la valeur corrigée est bien **visible**.
+
+`standardTypenSicherstellen` (l.224) « ne touche **jamais** un type existant » : le
+semis n'a donc **pas pu** réparer quoi que ce soit — le registre de cette production
+n'a simplement jamais gardé la valeur cassée. Reproduire le différentiel exigerait
+d'**écrire une catégorie hors catalogue dans le registre de production**, donc d'y
+injecter une donnée corrompue : **refusé**. → **RÉSERVE**, condition de sortie à la
+`RETEST-QUEUE`.
+
+Le banc n'a par ailleurs que son étage **`UNIT`** ; **l'étage `KETTE` manque**, et le
+contrat dit qu'un banc sans ses deux étages **ne ferme rien**. `n°324` est donc
+**adopté, déployé, tracé — et NON CLOS**.
+
+### ⑥ CE QUE J'AI VU SANS L'IMPUTER À CE TICK
+
+Tous les Mitarbeiter de l'`ÜBERSICHT` rendent **`GESPERRT`**. Ce n'est **pas** une
+conséquence de l'adoption, et c'est mesuré : le régime effectif est **`auch_fehlend`**
+(`app:stammdaten` **v296**, `dokumentRegel = "auch_fehlend"`), avec **69 Mitarbeiter**
+pour **17 documents** seulement ; et `pflicht = true` porte aussi sur
+`Bahnarzt-Untersuchung`, `Ausbildungs- & FIT-Zertifikate` et
+`Psychologische Untersuchung`, **que l'adoption ne touche pas**. C'est l'état
+configuré de cet environnement, pas un incident. ⚠ **Corollaire opératoire** : sous
+`auch_fehlend`, **basculer un `Pflicht` de plus bloque tout le monde d'un coup** — le
+verdict du `n°324` ne se prendra jamais par ce geste-là.
+
+⚠ **DÉRIVE HORS CAMPAGNE, NOMMÉE** : `app:stammdaten` était à **v295** à la fermeture
+précédente, il est à **v296** — une écriture hors campagne, **le nom n'est pas touché**.
+
+### ⑦ BALAYAGE
+
+Console `error`, `all:true` : **0 erreur, 0 avertissement**. Réseau : **1 394
+réponses, ZÉRO 4xx/5xx**, dont **zéro** sur `/rest/v1/` (`n324-reseau-adoption.txt`).
+Capture : `n324-register-kategorien-im-katalog.jpeg`.
+
+**Aucun objet `P-*` créé. Aucun flip ouvert. Aucune instrumentation laissée.
+Aucune écriture de ma part dans la production.**

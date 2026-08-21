@@ -3501,3 +3501,40 @@ tolérance est prouvée sur la branche `plan:week → gleicherName`.
 
 **AUCUN CODE MODIFIÉ CE TICK** : aucune arête invalidée, aucun `PASS` rendu
 `STALE`.
+
+---
+
+## 22.08 · arêtes établies par le tick d'ADOPTION du `n°324`
+
+Chaque arête est **lue au code**, jamais posée « pour être sûr ».
+
+**CHAÎNE DU `Pflicht`, ÉTABLIE ET CITÉE** :
+
+`VerwaltungBereich.jsx#pflichtUmschalten` (l.269)
+→ `verwaltung/repository.js#dokumentTypSpeichern`
+→ *(garde)* `verwaltung/logic.js#dokumentTypFehler` (l.291, `Unbekannte Kategorie`)
+→ écriture `state:verwaltung.dokumentTypen[].pflicht`
+→ `verwaltung/logic.js#istVoraussetzung` → `#maPlanbar` (l.129) / `#nichtPlanbar` (l.174)
+→ écran `ÜBERSICHT — ALLE MITARBEITER × DOKUMENTTYPEN` (badge `GESPERRT`)
+et **planbarkeit du Mitarbeiter pour TOUTES ses fonctions**.
+
+**NŒUD NEUF** : `verwaltung/repository.js#kategorieOderSonstiges` — normalise la
+catégorie **avant** la garde. Sa seule porte d'entrée est `dokumentTypSpeichern`.
+
+**ARÊTE CONDITIONNELLE, ET SA CONDITION EST NOMMÉE** :
+`app:stammdaten.dokumentRegel` → `verwaltung/logic.js#dokumentRegel` (l.124)
+→ `#maPlanbar` l.159. Sous **`auch_fehlend`** (régime effectif mesuré en
+production), un type `pflicht` **jamais déposé** bloque aussi — donc
+`dokumentTypSpeichern` devient une **arête de blocage de masse** : un `Pflicht`
+de plus sur 69 Mitarbeiter pour 17 documents bloque **tout le monde d'un coup**.
+C'est ce qui interdit de prendre le verdict d'écran du `n°324` par ce geste.
+
+**CE QUE LE COMMIT `4d2000d4` N'INVALIDE PAS, ET POURQUOI** : le changement est
+confiné à ① la création de types **futurs** (`standardTypenSicherstellen` ne
+touche **jamais** un type existant, l.224) et ② l'enregistrement d'un type dont
+la catégorie stockée **sort du catalogue**. `verwaltung/logic.js` n'a **pas** été
+modifié. **Aucune ligne de `PASS-REGISTRY` ne traverse ces deux fonctions**
+(vérifié par recherche : `dokumentTypSpeichern` et `standardTypenSicherstellen`
+sont absents du registre, et `ABDECKUNG` n'est pas encore peuplée — elle se bâtit
+au `HANDOFF-1`, qui est devant nous). **Donc AUCUN `PASS` n'est rendu `STALE`**,
+et aucun n'est inventé pour faire sérieux.
