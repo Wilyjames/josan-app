@@ -2652,3 +2652,41 @@ traversent ces fichiers restent `VALID` — sauf `n°291` ⑦ dont l'assertion
 épinglait la **forme** du `title` : banc adapté dans le même commit, et la
 règle du `n°291` re-prouvée intacte (⑧ du banc `n310`).
 
+
+
+---
+
+## `n°311` — ARÊTES NEUVES DU GRAPHE D'IMPACT
+
+```
+Rückgabe (toute) ─┐
+Ausgabe depot ────┼─▶ material/logic.js#artikelStand().jeBaustelle   [autorité « combien dehors »]
+transferBuchen ───┘            │
+                               ▼
+                    #unterwegsAnteile  ◀── #uebergabeUnbeantwortet   [le registre]
+                               │
+        ┌──────────────┬───────┼─────────────┬────────────────┐
+        ▼              ▼       ▼             ▼                ▼
+ #echtzeitUebersicht  #fehl-  #material   MaterialVer-   MaterialMa-
+ (lignes UNTERWEGS +  geschla- PlanStatus  folgung.jsx    Bereich.jsx
+  soustraction)       geneKan- (court-     (bouton ⚠ +    (bloc Übergabe
+        │             didaten   circuit)    veille auto)   du salarié)
+        │                │                      │
+        ▼                ▼                      ▼
+  ÉCRAN Material-QR  ÉCRITURE AUTOMATIQUE   repository#fehlschlagVerbuchen
+  ▸ Übersicht        (System, 14 jours)     [LA PORTE — refuse avec motif]
+```
+
+**Arêtes établies par une mesure, pas par prudence** :
+`transferBuchen` **→** `uebergabeArt: "depot"` par défaut (lu au code, `repository.js`
+l. 512) **→** remise muette : c'est ainsi que les trois fantômes de production sont nés.
+`fehlgeschlageneKandidaten` **→** `fehlschlagVerbuchen` **sans main humaine**
+(`MaterialVerfolgung.jsx` l. 87-95, lu au code, échéances calculées 03/04.09.2026).
+
+**PREUVES RENDUES `STALE` PAR CE CORRECTIF : aucune.** Les lecteurs corrigés rendaient
+**moins** de lignes fantômes et **aucune** valeur métier ne change pour les positions
+réellement dehors — re-mesuré à l'écran dans le même tick : `T12-C · 3 · Alex Nguefack`,
+`T12-A · 1 · T4-MA-STORNO`, KPI `1 · 2 · 4 · 0`, `RÜCKGABEN OFFEN (2)`, tous **identiques
+au boot**. Les preuves du `n°306` (`materialPlanStatus`, repli) et du `n°264`
+(`traegerAnteile`) traversent ces fichiers et restent `VALID` : elles sont re-mesurées
+ci-dessus, à l'écran, sur le chunk neuf.

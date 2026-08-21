@@ -27558,3 +27558,188 @@ identiquement, donc c'est la règle propre de l'en-tête de groupe, pas une
 régression sur l'un d'eux. **Non tranché** : savoir si un groupe doit hériter
 de la priorité de ses items est une **règle métier**, elle appartient à
 Wilfrid.
+
+---
+
+## RETEST `P2` l.168 — « une remise UNTERWEGS dont la marchandise est DÉJÀ rentrée au Lager » — ✅ `CLOSED` le 21.08.2026 · défaut **`n°311`** · `PASS-JOUÉ`
+
+**Mode `RETEST` (§7 : la file prime sur les TESTs). Curseur = première ligne `OPEN` par
+priorité — l.168 (`P2`).** Build d'entrée `index-DeWboDsX.js`, profil `Administrator`,
+aucun `AUTH_BOOTSTRAP` (onglet retrouvé, navigation vers la cible, sélecteur de profil).
+
+### ① CE QUE LA LIGNE DEMANDAIT, ET CE QUE LA MESURE A TROUVÉ DE PLUS
+
+La ligne posait une question **de métier** — « une remise dont le stock est rentré
+cesse-t-elle d'être en route ? » — et ordonnait de geler si la réponse en était une.
+**Elle n'en est pas une, et c'est la mesure qui le dit.** La fiche article de
+`P-TEST40-Kegel` annonce **`6 im Lager · 4 draußen`**, donc **10** ; les lignes QR du
+MÊME article dans `ECHTZEIT-ÜBERSICHT — MATERIAL (33)` en totalisaient **14** :
+
+| menge | standort | baustelle | dernière bewegung | statut |
+|---|---|---|---|---|
+| 6 | Lager | — | Ausgabe · 21.08 | `IM LAGER` |
+| 1 | T4-MA-STORNO | T12-A | Ausgabe · 21.08 | `ZUGEWIESEN` |
+| **1** | T4-MA-STORNO | **T8-BAU-KASKADE** | Ausgabe (Depot) · 21.08 | **`UNTERWEGS`** |
+| **1** | T4-MA-STORNO | **T6-BAU-AUSFALL** | Ausgabe (Depot) · 21.08 | **`UNTERWEGS`** |
+| 3 | Alex Nguefack | T12-C | Ausgabe (Depot) · 20.08 | `ZUGEWIESEN` |
+| **2** | Alex Nguefack | **T12-B** | Ausgabe (Depot) · 20.08 | **`UNTERWEGS`** |
+
+**14 pour un article qui en compte 10.** Ce n'est pas une opinion sur un mot : c'est
+l'invariant **MATERIAL** rompu dans un seul tableau. Et la règle était **déjà écrite
+dans ce fichier** — AUDIT G07, `material/logic.js` : « *UNE PIÈCE NE PEUT PAS ÊTRE EN
+ROUTE **ET** ARRIVÉE* », « *la somme des lignes vaut toujours `angekommen`* ». Il n'y
+avait donc rien à demander à Wilfrid : le module s'était donné la règle, et un lecteur
+ne la tenait pas.
+
+**Le journal nomme les trois retours, à la minute** (`JOURNAL — MATERIALBEWEGUNGEN (92)`) :
+`↩ Rückgabe · T6-BAU-AUSFALL → Lager · 1` à **05:15** (sortie 05:11), `↩ Rückgabe ·
+T8-BAU-KASKADE → Lager · 1` à **05:19** (sortie 05:15), `↩ Rückgabe · T12-B → Lager ·
+2` le **20.08 à 12:44** (sortie 12:26). Les trois sorties sont des **Umbuchungen** :
+le transfert rend sur le chantier source et ressort sur le chantier cible, et
+`transferBuchen` écrit `uebergabeArt: "depot"` **par défaut** (`n°142`). La remise
+reste donc muette pendant que sa marchandise voyage — puis rentre.
+
+**LA LIGNE l.168 EN AVAIT MANQUÉ UNE.** Elle nommait deux fantômes (T6, T8) ; il y en
+avait **trois** : `T12-B · 2 · Alex Nguefack`, que le TEST 63 avait lu comme « jamais
+répondue » et **gardé comme témoin**. Sa marchandise était rentrée au Lager le 20.08 à
+12:44. Le témoin était un fantôme (voir ⑦).
+
+### ② LE COÛT RÉEL, QUI N'EST PAS DE L'AFFICHAGE — MESURÉ, PAS SUPPOSÉ
+
+Boutons `⚠ Nicht angekommen` dans le journal : **exactement 3**, relevés au `closest('tr')` —
+`21.08 05:15 · 1 · T8-BAU-KASKADE`, `21.08 05:11 · 1 · T6-BAU-AUSFALL`,
+`20.08 12:26 · 2 · T12-B`. **Les trois fantômes, et aucune remise légitime.**
+
+`repository.js#fehlschlagVerbuchen` rembourse `zahl(alt.menge)` **sans plafond
+`draussen`** — le gabarit le dit lui-même l. 896-901 : « *Offrir le geste sur une sortie
+déjà soldée rembourserait une seconde fois et GONFLERAIT le stock. Une remise déposée
+que personne n'a répondue est, elle, réellement encore dehors.* » **C'est cette dernière
+phrase que la production a réfutée.**
+
+Et il n'y a pas besoin d'une main : `MaterialVerfolgung.jsx` l. 87-95 monte un
+`useEffect` qui appelle `fehlschlagVerbuchen` **tout seul**, signé
+`« System (automatisch) »`, pour tout candidat de plus de 14 jours. Échéances
+calculables : **03.09.2026** (T12-B) et **04.09.2026** (T6, T8) → **+4 pièces créées de
+rien**, stock **10 → 14**, sans qu'un homme ait cliqué quoi que ce soit.
+
+### ③ LA CAUSE — famille **(ii)**, une valeur que personne ne lit
+
+Les quatre conditions `!empfangBestaetigt && !annahme && !storniert && !fehlgeschlagen`
+sont recopiées dans **cinq** lecteurs. Elles répondent à « **quelqu'un a-t-il
+répondu ?** » — jamais à « **la marchandise est-elle encore dehors ?** ». Et la leçon
+était déjà écrite dans le même fichier, quinze lignes plus bas, par le **`n°306`** :
+« *cette Ausgabe-là n'a été ni stornée, ni refusée, ni fehlgeschlagen — elle a été
+RENDUE par un mouvement compensatoire. La question n'est pas quelle est la dernière
+ligne mais QUI DÉTIENT ENCORE.* » Le `n°306` l'avait appliquée au **repli** de
+`materialPlanStatus` ; **le court-circuit juste au-dessus, et les quatre autres
+lecteurs, ne l'avaient pas reçue.**
+
+### ④ LA CORRECTION — deux questions, chacune exportée UNE fois
+
+`uebergabeUnbeantwortet(b)` porte la question du **registre** (les quatre conditions du
+`n°258`, intactes). `unterwegsAnteile(bewegungen, {artikelId, baustelle, draussen})`
+porte celle du **stock** : la quantité en route sur une Baustelle **ne peut pas
+dépasser ce qui y est réellement dehors** (`artikelStand().jeBaustelle`, l'autorité déjà
+lue par tout le module), et elle se répartit sur les remises muettes **de la plus
+récente à la plus ancienne** — la règle de service déjà écrite trois fois
+(`stornoReichweite`, `traegerAnteile` `n°265`, `n°264`). `uebergabeNochUnterwegs(b, …)`
+est la réponse par remise.
+
+**DÉCISION + MOTIF** : c'est un **plafond**, pas un interrupteur — une remise dont la
+moitié est rentrée reste en route pour l'autre moitié (banc ④). **MOTIF** : le total est
+l'invariant ; le nom porté par la ligne est une convention, et celle du module est le
+service au plus récent.
+
+**BALAYAGE DE FAMILLE — les cinq lecteurs, dans le même commit** :
+`logic.js#echtzeitUebersicht` (le symptôme mesuré) · `logic.js#fehlgeschlageneKandidaten`
+(la veille automatique) · `logic.js#materialPlanStatus` (le court-circuit que le `n°306`
+n'avait pas atteint) · `MaterialVerfolgung.jsx` (le bouton) · `MaterialMaBereich.jsx`
+(le bloc Übergabe du salarié — lui demander de confirmer une réception sans objet, c'est
+l'inviter à refuser, et un refus rembourse une seconde fois).
+**ET LA PORTE** : `repository.js#fehlschlagVerbuchen` refuse désormais avec son motif
+nommé — convention `einheitFehler` : *le repository refuse l'écriture avec, l'écran
+grise le bouton avec : UNE SEULE FOIS LA RÈGLE*.
+
+**NON TOUCHÉ, ET DIT** : `logic.js` l.210 — le statut de la **ligne de journal**
+(« Ausgabe in Prüfung ») garde les quatre conditions. **MOTIF** : cette ligne parle du
+**registre** d'un événement, pas du stock ; la remise n'a effectivement jamais reçu de
+réponse. La renommer serait une décision de vocabulaire, donc de Wilfrid.
+
+### ⑤ LE ROUGE-AVANT, MESURÉ CONTRE `HEAD` (banc `n311`, 11/11 rouges)
+
+Sources remises à `HEAD` (copie, `git checkout --`, restauration) — journal
+`docs/AUTOPILOT/local/BANC-n311-ROUGE-AVANT.log` :
+`⑦ AssertionError: **expected 14 to be 10**` — le banc reproduit l'arithmétique de
+production **à la pièce près** ; `⑧` la veille rendait **4** candidats
+(`b-t6-aus`, `b-t8-aus`, …) au lieu d'**un** ; `⑨` *« promise resolved … instead of
+rejecting »* — la porte laissait passer le remboursement fantôme ; `⑪` la position de
+plan restait collée à `Ausgabe in Prüfung`.
+
+### ⑥ LE VERDICT À L'ÉCRAN — les DEUX moitiés, en différentiel
+
+Build `index-DPnU6gqa.js`, prouvé **aux trois bouts** (`script[src]`, `/index.html`
+relu au serveur en `no-store`, `performance`), Version Cloudflare
+`1340f936-afba-40be-b582-3af5e0054aad`.
+
+**MOITIÉ NÉGATIVE — le fantôme disparaît** : `ECHTZEIT-ÜBERSICHT` **(33) → (30)**,
+exactement trois lignes de moins ; les lignes QR de `P-TEST40-Kegel` sont désormais
+`6 Lager` + `1 T12-A ZUGEWIESEN` + `3 T12-C ZUGEWIESEN` = **10 = `bestand`** ; les
+boutons `⚠ Nicht angekommen` passent de **3 à 0** ; KPI **`1 · 2 · 4 · 0` identiques au
+boot** ; `RÜCKGABEN OFFEN (2)` ; journal **immobile à 92** — aucune écriture.
+
+**MOITIÉ POSITIVE — la règle n'éteint pas ce qui EST dehors.** Aucune remise
+légitimement en route n'existait en production : elle a été **fabriquée puis défaite par
+le chemin applicatif**, sur `SH2 Scheibe` (`37 im Lager · 0 draußen`), corrélation
+**`P-N311-20260821-001`** :
+
+| état | geste (application) | ce que l'écran dit |
+|---|---|---|
+| **A** | — | `37 im Lager`, `↩ Zurücknehmen` **`disabled`** (rien dehors) |
+| **B0** | Ausgabe **direkt** 1 → `T10-BAU-CONFIRM` (`T4-MA-STORNO`) | `36 Lager` + `1 ZUGEWIESEN` = **37** ; **aucun** `UNTERWEGS` — une sortie directe n'est pas en route |
+| **B** | ⇄ Transfert `T10-BAU-CONFIRM → T11-BAU-NACHTRAG` (`depot` par défaut) | **`📦 SH2 Scheibe · 1 · T4-MA-STORNO · T11-BAU-NACHTRAG · Ausgabe (Depot) · UNTERWEGS`** ; `36 + 1 = 37` ; bouton `⚠ Nicht angekommen` = **1**, et il porte **cette ligne-là** (`21.08 07:03`) ; journal **92 → 95** |
+| **A′** | ↩ Zurücknehmen 1 → Lager (la remise reste **sans réponse**) | ligne `UNTERWEGS` **disparue**, bouton **1 → 0**, `SH2 Scheibe 37 · ZURÜCK IM LAGER`, table **(31) → (30)**, KPI **`1 · 2 · 4 · 0`**, `RÜCKGABEN OFFEN (2)` — **sol rendu à la pièce près** |
+
+**C'est le défaut lui-même, joué en entier en production** : la remise de l'état A′ est
+exactement un fantôme — muette, marchandise rentrée — et ni sa ligne ni son bouton
+n'existent. Avant le `n°311`, elle aurait affiché `1 UNTERWEGS` et offert le
+remboursement.
+
+### ⑦ CE QUE CE TICK CORRIGE DANS LES REGISTRES DE LA CAMPAGNE, ET QUI N'EST PAS UN DÉTAIL
+
+Le TEST 63 et la `RETEST-QUEUE` l.11 s'appuyaient sur **« la remise témoin `T12-B` · 2
+pièces chez Alex Nguefack »**, gardée intacte pour le jour où un compte `mitarbeiter`
+existerait. **Cette remise est un fantôme depuis le 20.08 12:44.** Deux conséquences,
+écrites et non tues : (1) le témoin ne pouvait pas servir — si Alex l'avait refusée,
+`uebergabeBestaetigen` aurait booké une Rückgabe de 2 et **gonflé le stock de 10 à 12** ;
+(2) depuis le `n°311` elle ne s'affiche plus dans son bloc Übergabe, ce qui est correct.
+**L'arme de la `RESERVE ③` et de la l.11 doit donc être REFAITE le jour venu** (une
+remise `depot` neuve, réellement dehors) — ligne neuve à la file.
+
+### ⑧ SANTÉ, VALIDATION, ET CE QUI RESTE À WILFRID
+
+Console niveau `warning`, `all: true` : **1 message en tout, 0 erreur, 0 avertissement**.
+Réseau, **journal complet du tick** (`docs/AUTOPILOT/local/n311-reseau.txt`, 1 668 lignes) :
+**1 668 appels, `1 668 × [200]` — ZÉRO 4xx/5xx**. Méthodes : **1 654 `GET`, 14 `PATCH`,
+ZÉRO `POST`, ZÉRO `DELETE`**. Et les 14 écritures sont **exactement** celles que le
+différentiel exigeait, pas une de plus : `state:material` **× 3** — **un `PATCH` par
+geste** (Ausgabe, Transfert, Rückgabe) — `state:notifv2` × 9 (les avis dus au
+destinataire, `n°142`), `state:eventlog` × 1, `state:eventlog_archiv` × 1.
+*(Sur la seule instance de page finale, la relecture des `PerformanceResourceTiming.responseStatus`
+donne 187 appels, 187 × `200` : c'est un sous-ensemble du journal ci-dessus, cité pour ce
+qu'il est.)*
+`eslint` **0** sur les 8 fichiers touchés · suite **8 715 / 8 715** (**567** fichiers) ·
+banc `n311` **11/11** deux étages, **rouge-avant 11/11** · `build EXIT=0` ·
+`deploy EXIT=0` · commit `38defdca`, poussé.
+
+**Trois bancs antérieurs adaptés, chacun avec son motif ÉCRIT DANS LE FICHIER, aucun
+affaibli** : `n148` ④/④bis (le littéral au point d'appel remplacé par la **règle là où
+elle vit** — plus la borne qui manquait à la porte, que ce banc décrivait sans pouvoir
+l'exiger) ; `n157` ⑧ (décor rendu **fidèle** : un Fehlschlag n'existe que sur une remise
+`depot` — le décor bookait une sortie `direkt` que l'application ne peut pas produire) ;
+`repository.test.js` (le décor **apprend à compter** : ses mouvements n'avaient ni
+`artikelId`, ni `baustelle`, ni `menge`, et un sixième cas prouve la borne neuve).
+
+**AUCUNE DÉCISION DE MÉTIER PRISE.** Rien n'a été écrit dans
+`docs/ANFORDERUNGEN-WORTLAUT.md` (lu, jamais écrit). Deux constats sont **consignés, pas
+tranchés**, et partent à la file : le plafond manquant de `uebergabeBestaetigen`
+(§ file), et le témoin à refaire (⑦).

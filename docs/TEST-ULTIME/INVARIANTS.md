@@ -2391,3 +2391,39 @@ en est chiffrée : **1 583 appels `/rest/v1/`, une SEULE écriture de tout le jo
   seulement : **il tient**. Le `n°310` lui a ajouté ce qui manquait — non pas
   la fermeture, mais **le mot qui la nomme**.
 - **Non touchés** : `MONEY`, `TIME`, `SINGLE_SOURCE`.
+
+
+---
+
+## `n°311` (21.08.2026) — « en route » ne demandait pas si la marchandise était rentrée
+
+**INVARIANT `MATERIAL` — ROMPU PUIS RÉTABLI, MESURÉ À L'ÉCRAN.**
+`stock0 + entrées − sorties + retours = stock1`, et sa forme lisible dans ce module :
+*la somme des lignes QR d'un article vaut son `bestand`*.
+
+| moment | article | somme des lignes QR | `bestand` | verdict |
+|---|---|---|---|---|
+| **AVANT** (`index-DeWboDsX.js`) | `P-TEST40-Kegel` | **14** (6+1+1+1+3+2) | **10** | ❌ **rompu** — 4 pièces comptées deux fois |
+| **APRÈS** (`index-DPnU6gqa.js`) | `P-TEST40-Kegel` | **10** (6+1+3) | **10** | ✅ tenu |
+| **A / A′** | `SH2 Scheibe` | **37** puis **37** | **37** | ✅ tenu aux deux bouts du différentiel |
+| **B** (remise réellement en route) | `SH2 Scheibe` | **37** (36 + 1 `UNTERWEGS`) | **37** | ✅ tenu — la règle n'éteint pas ce qui EST dehors |
+
+**LE DANGER ÉCARTÉ, CHIFFRÉ** : la veille automatique des 14 jours
+(`MaterialVerfolgung.jsx` l. 87-95 → `fehlschlagVerbuchen`, qui rembourse `menge` **sans
+plafond `draussen`**) aurait booké **seule**, signée « System (automatisch) », le retour
+des 3 remises fantômes les **03.09** et **04.09.2026** : `P-TEST40-Kegel` serait passé
+de **10 à 14** sans qu'un homme ait cliqué. Invariant `MATERIAL` détruit par une
+horloge.
+
+**`IDENTITY` — re-prouvé, non touché** : les porteurs affichés ne changent pas
+(`T12-C · 3 · Alex Nguefack`, `T12-A · 1 · T4-MA-STORNO`) ; le `n°306` tient.
+**`STATUS` — tracé** : aucune écriture d'origine n'est effacée ; une remise dont la
+marchandise est rentrée **reste dans le journal, avec son statut de registre** — c'est
+sa **ligne de stock** qui cesse d'exister, pas son enregistrement.
+**Non touchés** : `MONEY`, `TIME`, `SINGLE_SOURCE` (au contraire renforcé : deux
+questions, deux fonctions, une seule fois chacune).
+
+**RESTE OUVERT, CONSIGNÉ, NON CORRIGÉ** : `repository.js#uebergabeBestaetigen` construit
+sa Rückgabe compensatoire avec `zurueck = gesamt − erhalten`, **sans plafond `draussen`**
+— même mécanisme, autre porte. Plus atteignable depuis l'application (l'écran du salarié
+ne montre plus les remises fantômes), mais la ceinture manque. Ligne `P2` à la file.

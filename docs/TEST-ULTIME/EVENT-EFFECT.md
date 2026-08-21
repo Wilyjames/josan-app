@@ -1124,3 +1124,25 @@ désactivés). Un chemin complet dont l'entrée est fermée reste un chemin
 prouvé **en aval**, non rejoué **en amont** — c'est exactement ce que dit la
 `RESERVE ③` du TEST 63, et pourquoi elle n'est pas déguisée en `PASS`.
 
+
+
+---
+
+## `n°311` — ÉVÉNEMENT → EFFET : la veille qui écrit sans qu'on la regarde
+
+| geste / événement | commande | écriture | déclencheur | consommateur | écran |
+|---|---|---|---|---|---|
+| ⇄ Transfert `A → B` | `MaterialVerfolgung` formulaire | `transferBuchen` → **paire** `rueckgabe(A)` + `ausgabe(B, uebergabeArt: "depot")` | — | `echtzeitUebersicht` | ligne `UNTERWEGS` sur `B` **✔ mesuré** |
+| ↩ Zurücknehmen `B → Lager` | `MaterialAktionSheet` | `bewegungBuchen(rueckgabe)` | — | `unterwegsAnteile` | la ligne `UNTERWEGS` **disparaît ✔ mesuré** ; **avant le `n°311` elle restait** |
+| **rien — le temps passe** | `useEffect` de `MaterialVerfolgung` l. 87-95 | `fehlschlagVerbuchen(id, « System (automatisch) », …)` | **âge > 14 jours** (`fehlgeschlageneKandidaten`) | stock de l'article | **AUCUN écran ne le demande ni ne l'annonce** — c'est une écriture **sans geste** |
+
+**CE QUE CE TICK A TROUVÉ, ET QUI EST LA LEÇON** : un déclencheur **automatique** qui
+écrit du stock est un consommateur comme un autre — et il lisait la mauvaise question.
+Une famille **(iii)** n'est pas seulement « le déclencheur manque » : elle a une jumelle,
+**« le déclencheur existe et se déclenche sur un fait faux »**. Personne ne l'aurait vu
+avant le 03.09.2026, et il aurait signé de son propre nom.
+
+**Chemin fermé aux deux bouts** : à la lecture (`fehlgeschlageneKandidaten` ne voit plus
+que ce qui est dehors) **et** à la porte (`fehlschlagVerbuchen` refuse avec son motif
+nommé). L'écran, lui, ne propose plus le bouton — les trois moitiés de la même règle,
+une seule fonction.

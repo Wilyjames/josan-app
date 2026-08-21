@@ -603,3 +603,29 @@ coup (aucun « Vorschlag übernommen » à la cloche). Réutilisable.
   `RETEST-QUEUE` l.11**, à ne consommer que le jour où un compte
   `mitarbeiter` existe.
 
+
+
+---
+
+## `n°311` — OBJETS `P-*` DE CE TICK
+
+**Corrélation `P-N311-20260821-001`** — créée ET défaite dans le même tick, sol rendu.
+
+| # | objet réel | geste | état final |
+|---|---|---|---|
+| 1 | `SH2 Scheibe` · Ausgabe **direkt** 1 → `T10-BAU-CONFIRM` · `T4-MA-STORNO` · 21.08 ~07:02 · notiz `P-N311-20260821-001 Zeuge fuer n311 - wird im selben Tick zurueckgegeben` | fabrication du témoin | **déchargé** par le transfert (2) |
+| 2 | `SH2 Scheibe` · ⇄ Transfert `T10-BAU-CONFIRM → T11-BAU-NACHTRAG` 1 · `T4-MA-STORNO` · 21.08 07:03 · grund `P-N311-20260821-001 Zeuge unterwegs fuer n311` — **paire** `rueckgabe(T10)` + `ausgabe(T11, depot)` | **le témoin EN ROUTE** (moitié positive) | **muet, marchandise rentrée** — donc invisible, ce qui EST le verdict du `n°311` |
+| 3 | `SH2 Scheibe` · ↩ Rückgabe 1 `T11-BAU-NACHTRAG → Lager` · 21.08 ~07:04 · notiz `P-N311-20260821-001 Zeuge zurueck ins Lager - Sol wiederhergestellt` | dénouement | **stock rendu : `37 im Lager · 0 draußen`** |
+
+**À NETTOYER : rien.** Le stock est revenu à l'identique (`37`), aucun article n'a été
+créé, aucun `P-*` ne subsiste comme objet. **Quatre lignes de journal demeurent**
+(92 → 96 après le tick) : elles sont la **trace** du différentiel et portent toutes le
+préfixe `P-N311-20260821-001`. La remise (2) reste un **témoin de non-régression
+permanent** : muette, marchandise rentrée, elle doit rester **invisible** à
+l'Echtzeit-Übersicht et **sans** bouton `⚠ Nicht angekommen`.
+
+⚠ **NE PAS TOUCHER, RAPPEL** : `P-TEST40-Kegel · 1 · T12-A` (semis du 28.08, file l.7)
+et `P-TEST40-Kegel · 3 · T12-C` (le `seit 20.08` dont dépend la sortie de RESERVE du
+**27.08 ~12:44**, file l.166 — **toute Ausgabe neuve sur `T12-C` recouvrirait ce `seit`
+et repousserait la date**). Le témoin `T12-B`, lui, **n'en est plus un** : voir la ligne
+`P1` neuve de la file.

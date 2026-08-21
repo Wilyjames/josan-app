@@ -4674,3 +4674,81 @@ interdit — le `n°310` ne rouvre pas la porte, il écrit ce qu'il y a dessus.
 | Profil | 35 | 2 | deux `<input type="file">` **cachés** dont le `<label …is-gesperrt>` **visible** porte le mot |
 
 **Aucun contrôle VISIBLE désarmé par le verrou ne reste sans son mot.**
+
+
+---
+
+## `n°311` (21.08.2026) — STATE DIFF : le fantôme qui comptait, et le témoin qui compte
+
+Deux différentiels. Le premier est **passif** (le correctif, aucune écriture) ; le
+second est **actif** (un objet `P-*` créé puis défait par le chemin applicatif).
+
+### DIFF 1 — LE CORRECTIF, SANS UNE SEULE ÉCRITURE
+
+**BEFORE** — `index-DeWboDsX.js`, profil `Administrator`
+* fiche `P-TEST40-Kegel` : `6 im Lager · 4 draußen` → **`bestand` 10**
+* `ECHTZEIT-ÜBERSICHT — MATERIAL` : **(33)** · lignes QR de l'article = **14**
+  (`6 Lager` + `1 T12-A` + **`1 T8-BAU-KASKADE UNTERWEGS`** + **`1 T6-BAU-AUSFALL UNTERWEGS`**
+  + `3 T12-C` + **`2 T12-B UNTERWEGS`**)
+* boutons `⚠ Nicht angekommen` : **3** — `21.08 05:15 · 1 · T8-BAU-KASKADE`,
+  `21.08 05:11 · 1 · T6-BAU-AUSFALL`, `20.08 12:26 · 2 · T12-B`
+* KPI : `1 ARTIKEL DRAUSSEN · 2 BAUSTELLEN · 4 MENGE DRAUSSEN · 0 ÜBERFÄLLIG`
+* `JOURNAL — MATERIALBEWEGUNGEN` : **(92)** · `RÜCKGABEN OFFEN (2)`
+
+**ACTION** — déploiement du `n°311` (`index-DPnU6gqa.js`), rechargement. **Aucun geste
+métier, aucune donnée touchée.**
+
+**AFTER**
+* fiche `P-TEST40-Kegel` : `6 im Lager · 4 draußen` → **inchangée**
+* `ECHTZEIT-ÜBERSICHT` : **(30)** · lignes QR = **10** (`6 Lager` + `1 T12-A ZUGEWIESEN`
+  + `3 T12-C ZUGEWIESEN`)
+* boutons `⚠ Nicht angekommen` : **0**
+* KPI : `1 · 2 · 4 · 0` — **identiques**
+* `JOURNAL` : **(92)** — **immobile** · `RÜCKGABEN OFFEN (2)` — identique
+
+**EXPECTED_CHANGES** : les 3 lignes `UNTERWEGS` fantômes disparaissent (−3 lignes de
+table), la somme des lignes QR revient à `bestand`, les 3 boutons de remboursement
+disparaissent.
+**UNEXPECTED_CHANGES** : **AUCUN.** Les lignes du plan (`Plan (Mosaik)`) sont
+identiques (`T12-C · 3 · Alex Nguefack`, `T12-A · 0 · T4-MA-STORNO`) — le `n°306` tient ;
+les voisins `SH2 Scheibe 37`, `FINALTEST Funkgerät 5`, `P-TEST17-MATERIAL 3` sont
+inchangés ; aucun compteur, aucun euro, aucune heure ne bouge.
+
+### DIFF 2 — LE TÉMOIN, CRÉÉ ET DÉFAIT PAR L'APPLICATION (`P-N311-20260821-001`)
+
+Aucune remise **légitimement** en route n'existait en production : les trois muettes du
+jour étaient des fantômes. La moitié positive a donc dû être **jouée**.
+
+| état | `SH2 Scheibe` — stock | lignes de la table | bouton `⚠ Nicht angekommen` | journal |
+|---|---|---|---|---|
+| **A** (départ) | `37 im Lager · 0 draußen` — `↩ Zurücknehmen` **`disabled`** | `37 Lager` = **37** | **0** | **92** |
+| **B0** Ausgabe `direkt` 1 → `T10-BAU-CONFIRM` | `36 · 1` | `36 Lager` + `1 ZUGEWIESEN` = **37** · **aucun `UNTERWEGS`** | **0** | 93 |
+| **B** ⇄ Transfert → `T11-BAU-NACHTRAG` (`depot` par défaut) | `36 · 1` | `36 Lager` + **`1 · T4-MA-STORNO · T11-BAU-NACHTRAG · Ausgabe (Depot) · UNTERWEGS`** = **37** | **1** — sur cette ligne exactement (`21.08 07:03`) | **95** |
+| **A′** ↩ Zurücknehmen 1 → Lager (remise **toujours sans réponse**) | `37 · 0` | `37 Lager · ZURÜCK IM LAGER` = **37** · ligne `UNTERWEGS` **disparue** | **0** | 96 |
+
+**EXPECTED_CHANGES** : en `B` la remise est réellement dehors → **ligne + bouton** ; en
+`A′` sa marchandise est rentrée sans qu'elle ait reçu de réponse → **ni ligne ni
+bouton**, et le stock revient à `37`.
+**UNEXPECTED_CHANGES** : **AUCUN.** Table `(30) → (31) → (30)`,
+KPI `1 · 2 · 4 · 0` **identiques à l'entrée et à la sortie**, `RÜCKGABEN OFFEN (2)`
+restauré, `P-TEST40-Kegel` **immobile aux quatre états** (`6 Lager` + `1` + `3` = 10),
+et **les deux armes protégées intactes** (`T12-A · 1` seed du 28.08 ; `T12-C · 3 ·
+seit 20.08` dont dépend la sortie de RESERVE du 27.08 — **aucune Ausgabe neuve sur
+`T12-C`**, le `seit` n'est pas recouvert).
+
+**CE QUE CE DIFF PROUVE ET QU'AUCUN BANC NE POUVAIT PROUVER** : l'état `A′` **est** le
+défaut, joué en entier en production sur un objet neuf — une remise muette dont la
+marchandise est rentrée. Avant le `n°311` elle aurait affiché `1 UNTERWEGS` et offert
+son remboursement ; elle n'affiche rien, et le stock est juste.
+
+**SANTÉ SUR LES DEUX DIFFS** : console `all`, niveau `warning` → **1 message, 0 erreur,
+0 avertissement**. Réseau du tick complet (`docs/AUTOPILOT/local/n311-reseau.txt`) :
+**1 668 appels, `1 668 × [200]`, ZÉRO 4xx/5xx** — **1 654 `GET`, 14 `PATCH`, 0 `POST`,
+0 `DELETE`**.
+
+**LA PREUVE QUE LE DIFF 1 N'A RIEN ÉCRIT, ET QUE LE DIFF 2 N'A ÉCRIT QUE CE QU'IL
+FALLAIT** : les 14 `PATCH` se répartissent en `state:material` **× 3** — **exactement un
+par geste** (Ausgabe, Transfert, Rückgabe), donc **aucun** pour le DIFF 1 —,
+`state:notifv2` × 9 (les avis dus au destinataire, `n°142`), `state:eventlog` × 1 et
+`state:eventlog_archiv` × 1. **Zéro `POST`, zéro `DELETE` de tout le tick** : rien n'a
+été créé ni supprimé en base.

@@ -1334,3 +1334,44 @@ bloc Übergabe de `MaterialMaBereich.jsx` (`voll` l.198, `teilweise` l.206,
 descendent de `mengeErhalten` posé une fois. `SINGLE_SOURCE` non enfreint,
 rien à trancher ici.
 
+
+
+---
+
+## `n°311` — LIGNAGE DU FAIT « QUANTITÉ EN ROUTE »
+
+**AVANT — deux faits confondus sous une seule expression.** Les quatre conditions
+`!empfangBestaetigt && !annahme && !storniert && !fehlgeschlagen` étaient recopiées dans
+**cinq** lecteurs et servaient à répondre à **deux questions différentes** :
+
+| question | ce qu'elle interroge | qui doit y répondre |
+|---|---|---|
+| « quelqu'un a-t-il **répondu** à cette remise ? » | le **registre** de l'événement | `uebergabeUnbeantwortet` (neuve) |
+| « reste-t-il de la **marchandise dehors** ? » | le **stock** | `unterwegsAnteile` (neuve) |
+
+**APRÈS — fait → autorité → écrivains → déclencheur → consommateurs**
+
+* **fait** : *quantité d'un article encore EN ROUTE vers une Baustelle*.
+* **autorité** : `material/logic.js#unterwegsAnteile`, plafonnée par
+  `#artikelStand().jeBaustelle` (l'autorité du « combien est dehors », déjà lue par tout
+  le module), répartie **du plus récemment servi au plus ancien** — la convention déjà
+  écrite dans `#stornoReichweite`, `#traegerAnteile` (`n°265`) et le `n°264`.
+* **écrivains du fait source** : `repository.js#bewegungBuchen` (Ausgabe `depot`),
+  `#transferBuchen` (qui écrit `uebergabeArt: "depot"` **par défaut**, `n°142`),
+  `#uebergabeBestaetigen` / `#fehlschlagVerbuchen` / `#ausgabeStornieren` (les réponses),
+  et **toute Rückgabe** — c'est elle que personne ne lisait.
+* **consommateurs** : `#echtzeitUebersicht` (lignes `UNTERWEGS` + soustraction du
+  `angekommen`), `#fehlgeschlageneKandidaten` (veille 14 jours),
+  `#materialPlanStatus` (court-circuit `Ausgabe in Prüfung`),
+  `MaterialVerfolgung.jsx` (bouton `⚠ Nicht angekommen`),
+  `MaterialMaBereich.jsx` (bloc Übergabe du salarié),
+  `repository.js#fehlschlagVerbuchen` (la porte).
+* **CONSOMMATEUR VOLONTAIREMENT NON RATTACHÉ** : `logic.js` l.210 — le statut de la
+  **ligne de journal** (« Ausgabe in Prüfung ») répond à la question du **registre** et
+  garde donc `uebergabeUnbeantwortet`. Motif écrit au corps du verdict : renommer une
+  issue de registre est une décision de vocabulaire, donc de Wilfrid.
+
+**PAS DE DOUBLE AUTORITÉ** : `unterwegsAnteile` ne recalcule pas « combien est dehors »
+— elle **lit** `artikelStand`. Le paramètre optionnel `draussen` est un raccourci de
+calcul pour l'appelant qui tient déjà `artikelStand` (`echtzeitUebersicht`), pas une
+seconde vérité ; son absence fait lire l'autorité sur place.
