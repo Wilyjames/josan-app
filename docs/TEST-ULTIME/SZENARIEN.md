@@ -30100,3 +30100,124 @@ dont les deux étages KETTE et les deux gardes de source · build propre ·
 * **`maByName` touche l'ARGENT** (matricule DATEV, droit aux Zuschläge) et
   n'a **pas** été rejouée à l'écran. C'est le motif `P1` de cette ligne.
 * La casse (`Q15`) reste **ouverte et gelée**.
+
+---
+
+## RETEST `P1` l.189 — « les 8 autres surfaces du balayage `n°320` » → **TICK INTERROMPU, ÉTAT A RELEVÉ, AUCUNE ÉCRITURE**
+
+**21.08.2026 · build `index-Chynl7-H.js` · profil `Administrator` · verdict du
+tick : `TRANSIENT_FAILURE`, pas de verdict métier.** Le navigateur partagé
+s'est bloqué au milieu du relevé. La ligne `P1` **reste `OPEN`** et le curseur
+ne bouge pas.
+
+### ① CE QUE LE TICK A FAIT, ET CE QU'IL N'A PAS FAIT
+
+La ligne demande un différentiel A → B → A : reposer une espace surnuméraire
+sur un nom des Stammdaten, puis mesurer huit surfaces une par une, puis
+restaurer. **Le tick s'est arrêté AVANT le flip.** Aucune écriture n'a été
+jouée en production : le nom de `T14-MA-B` (id `3r9br6e`) est resté à ses
+**8 caractères**, aucun objet `P-*` n'a été créé, aucun compte touché.
+**Il n'y a rien à restaurer, et rien n'a été déguisé en PASS.**
+
+Ce qui a été fait est le **socle A** — les valeurs que l'état B devra rendre
+identiques. Elles sont citées ci-dessous pour que le prochain worker n'ait pas
+à les reprendre.
+
+### ② ÉTAT A — LE CHEMIN DE L'ARGENT, CINQ RELEVÉS
+
+**(a) `Lohn (automatisch)` ▸ `Lohn-Monat` (module neuf), août 2026 :**
+
+| MITARBEITER | EINSÄTZE | NETTO H | GRUNDLOHN | ZUSCHLÄGE | BRUTTO € | ABZÜGE | AUSZAHLUNG € |
+|---|---|---|---|---|---|---|---|
+| `T14-MA-B` `2× OHNE SATZ` `🤒 3 KRANK` `🏖 2 URLAUB` | 2 | 15:00 | 0,00 € | – | 0,00 € | – | 0,00 € |
+| `T14-MA-C` `🤒 5 KRANK` | 0 | 0:00 | 0,00 € | – | 0,00 € | – | 0,00 € |
+| `T4-MA-STORNO` | 1 | 4:00 | 88,00 € | – | 88,00 € | −6,98 € | 81,02 € |
+| **Summe** | **3** | **19:00** | **88,00 €** | – | **88,00 €** | **−6,98 €** | **81,02 €** |
+
+Et son `PRÜFASSISTENT · 2026-08` : `⚠ 3 SCHWERE PUNKTE OFFEN` ·
+`88,00 € Brutto gesamt` · `19 h Stunden` · `👤 T14-MA-B — 2 PUNKT(E)` ·
+`👤 T4-MA-STORNO — 1 PUNKT(E)`.
+
+**(b) `Lohn (automatisch)` ▸ `Mitarbeiter-Verlauf`, `T14-MA-B` :**
+`August 2026 · 2 · 15:00 · 0,00 € · – · – · 0,00 € · – · 0,00 €`, lignes
+`Do 20.08.26 · P-TEST17-STORNO · 100 SI · 07:00-15:00 · 7:30` et
+`So 23.08.26 · P-TEST48-ZUSCHLAG · 100 SI · 18:00-02:00 · 7:30`.
+
+**(c) `Lohn-Monat` (écran legacy) ▸ `Alle Mitarbeiter`, août 2026 :**
+`T14-MA-B` `2× OHNE SATZ` · 2 · 15:00 · 0,00 € · – · 0,00 € ;
+`T4-MA-STORNO` · 1 · 4:00 · **88,00 €** · – · **88,00 €** ;
+`Summe` · 3 · 19:00 · 88,00 € · – · 88,00 €.
+
+**(d) `Lohn-Monat` legacy ▸ `Mitarbeiter-Verlauf` :**
+
+* `WOCHEN-VERLAUF — T14-MA-B` : `17.08-23.08.26 · 2 · 15:00 · – · 0,00 €` ·
+  `24.08-30.08.26 · 0 · 0:00 · – · 0,00 €` · `Summe August 2026 · 0,00 €`.
+* `WOCHEN-VERLAUF — T4-MA-STORNO` : `17.08-23.08.26 · 1 · 4:00 · – ·
+  **88,00 €**` · `28.12-03.01.27 · 2 · 15:00 · – · **330,00 €**` ·
+  `15.02-21.02.27 · 1 · 7:30 · – · **165,00 €**` · ligne
+  `Do 20.08.26 · P-TEST17-STORNO · 100 SI · 09:00-13:00 · 4:00 · SATZ
+  **22,00 €** · GRUND **88,00 €** · GESAMT **88,00 €**`.
+
+**(e) LE BULLETIN DE PAIE PDF de `T14-MA-B`, ouvert et lu** (onglet
+« Lohnabrechnung T14-MA-B 2026-08 ») : `MITARBEITER T14-MA-B` ·
+`ZEITRAUM August 2026` · `EINSÄTZE 2` · `NETTO-STUNDEN 15,00 h` ·
+deux lignes (`20.08.26 · P-TEST17-STORNO · 100 SI · 07:00-15:00 · 7,50 · —
+· 0,00 € · – · 0,00 €` et `23.08.26 · P-TEST48-ZUSCHLAG · 100 SI ·
+18:00-02:00 · 7,50 · — · 0,00 € · – · 0,00 €`) ·
+`Grundlohn 0,00 €` · `Zuschläge gesamt 0,00 €` · `Brutto gesamt 0,00 €`.
+
+### ③ CE QUE CE SOCLE APPREND, ET QUI CHANGE LE GESTE DU PROCHAIN TICK
+
+**`T14-MA-B` n'a AUCUN taux horaire** — l'écran l'écrit lui-même :
+`2× OHNE SATZ`, `SATZ —`, `Brutto 0,00 €`. Sur lui, le différentiel d'argent
+est donc **muet au montant** : 0,00 € avant, 0,00 € après. Ce qu'il prouvera
+reste réel mais plus étroit — l'**existence** des lignes (`printLohnabrechnung`
+filtre par `gleicherName` : sous l'ancien code, `all.length === 0` et le PDF
+ne s'ouvrait pas du tout, un simple `Keine Einsätze für …`), les **heures**
+(15:00) et les **puces** `🤒 3 KRANK` / `🏖 2 URLAUB`, qui pendent au `maId`
+rendu par `maByName`.
+
+**`T4-MA-STORNO`, lui, porte les euros** : `SATZ 22,00 €` → `88,00 €` en août,
+`330,00 €` en KW 53, `165,00 €` en KW 07, et `−6,98 €` d'Abzüge.
+Or `lohnVoll` (`lib/lohn.js` l.246-247) tire son `id` de `maByName(sd, e.name)`
+puis son taux de `rateFor(sd, id, …)` : **id introuvable → taux 0 → 88,00 €
+deviennent 0,00 €**. C'est là, et seulement là, que l'invariant `MONEY` se
+prouve **au centime**.
+
+**DÉCISION (motif écrit)** : le prochain tick joue **DEUX flips**, tous deux
+réversibles par le même geste documenté — d'abord `T14-MA-B` pour les huit
+surfaces que la ligne nomme, ensuite `T4-MA-STORNO` pour l'argent au centime.
+Le second n'est pas un élargissement de la ligne : il est le **motif `P1`**
+de la ligne (« et le motif est l'argent »), que le premier ne peut pas honorer
+faute de taux. Aucune règle métier n'est inventée ici — seul l'objet de mesure
+change.
+
+### ④ UNE OBSERVATION EN PASSANT, NON EXPLIQUÉE, NON PROMUE EN DÉFAUT
+
+Pendant le relevé, **une** erreur console, une seule :
+`401` sur `…/rest/v1/app_state?select=value,version&key=eq.plan:week:11.08-17.08.36`.
+Elle est apparue au changement de Mitarbeiter dans le `Mitarbeiter-Verlauf`,
+sur une semaine lointaine (KW 33 de **2036**). Un `401` n'est pas un `404` :
+ce n'est pas une clé absente, c'est un jeton refusé — course de rafraîchissement
+de session, ou lecture réellement non autorisée. **Non reproduite, non
+expliquée : elle n'est pas nommée défaut ce tick.** À réobserver au prochain
+passage, et à instruire si elle revient.
+
+### ⑤ POURQUOI LE TICK S'ARRÊTE — LE NAVIGATEUR, PAS L'APPLICATION
+
+Au clic sur `📄 Lohnabrechnung als PDF` pour `T4-MA-STORNO` — **le même clic
+qui venait de réussir pour `T14-MA-B`** — le backend navigateur a cessé de
+répondre. **Quatre délais consécutifs, sur quatre outils différents**, avec
+attente entre chacun : `browser_click` (300 s sans réponse), `browser_tabs`
+(302 s), `browser_console_messages` (`browserBackend.callTool: Timeout
+30000ms`), `browser_navigate` (`Timeout 60000ms`, log arrêté sur
+`waiting until "domcontentloaded"`).
+
+Les deux derniers sont la signature exacte que le contrat décrit : **l'hôte MCP
+est vivant** — il rend lui-même l'erreur de délai — **c'est son navigateur qui
+est mort**. Une sonde TCP sur le port lirait `READY` et le superviseur ne
+relancerait rien. Le drapeau `docs/AUTOPILOT/local/BROWSER-WEDGED` est donc
+levé, avec les quatre outils et leurs délais.
+
+**Ce n'est pas un défaut de l'application, et il n'est pas compté comme tel.**
+Le curseur ne bouge pas, la ligne `P1` reste `OPEN`, aucun `PASS` n'est écrit.
