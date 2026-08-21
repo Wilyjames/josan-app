@@ -35,9 +35,15 @@
 //  prouve pas : l'union entre dans `ueberfaellig` (ce que les écrans
 //  MONTRENT), et les DEUX producteurs de relance — le Vorschlag
 //  `rueckgabe_faellig` et la notification « bitte zurückbringen » —
-//  restent sur `einsatzVorbei`. Écrire à un homme est un acte, pas un
-//  affichage ; le Wortlaut 160 statue sur le radar. La question est
-//  posée à Wilfrid (Q8) et le sujet est gelé jusqu'à sa réponse.
+//  restaient sur `einsatzVorbei`, question gelée (Q8).
+//
+//  MISE À JOUR 21.08 — Q8 EST TRANCHÉE (Wortlaut 163, par délégation :
+//  « q9 et q8 choisi ce qui est optimal ») et le gel est levé. La règle
+//  a SCINDÉ les deux producteurs : ② le Vorschlag de la Disposition lit
+//  l'UNION et NOMME son motif (c'est le n°308, banc à part) ; ① la
+//  cloche de l'homme reste EXACTEMENT sur `einsatzVorbei` — « un
+//  automate n'accuse pas un homme sur une heuristique ». Ce banc garde
+//  donc le pin ① (⑬) et mesure la nouvelle frontière (⑯).
 //
 //  TROIS ÉTAGES :
 //   UNIT   — la règle par la surface exportée de `material/logic.js`,
@@ -207,11 +213,13 @@ describe("n305 SOURCE · les textes d'écran nomment les DEUX conditions", () =>
     expect(/\b7\s*\*\s*86400000/.test(LOGIC)).toBe(false);
   });
 
-  it("⑬ les DEUX producteurs de relance lisent `einsatzVorbei`, jamais l'union", () => {
-    // La décision est gelée jusqu'à Q8 : le banc la tient, sinon un
-    // prochain passage étendra les relances sans que personne ne l'ait dit.
-    expect(LOGIC).toContain("if (!o.einsatzVorbei) continue;");
-    expect(LOGIC).not.toContain("if (!o.ueberfaellig) continue;");
+  it("⑬ le CANAL HOMME reste pinné sur `einsatzVorbei` (Wortlaut 163 ①)", () => {
+    // Q8 EST TRANCHÉE (Wortlaut 163, 21.08) : le pin du VORSCHLAG saute — il
+    // lit maintenant l'union, et c'est le n°308 qui le prouve. Le pin du
+    // CANAL HOMME, lui, RESTE une assertion : « JAMAIS de relance automatique
+    // à un homme pour du matériel dehors depuis plus de 7 jours sur un
+    // Einsatz encore ouvert ». Sans ce garde, un prochain passage étendrait
+    // la sommation à 65 salariés sans que personne ne l'ait dit.
     expect(EREIGNISSE).toContain("if (!o || !o.einsatzVorbei) continue;");
     expect(EREIGNISSE).not.toContain("if (!o || !o.ueberfaellig) continue;");
   });
@@ -243,9 +251,13 @@ describe("n305 KETTE · du plan et du magasin jusqu'aux écrans et à la cloche"
     expect(kz.ueberfaellig).toBe(1);   // 0 avant le n°305 : l'Einsatz court jusqu'en 2027
   });
 
-  it("⑯ AVAL : la relance ne part PAS pour une position seulement trop vieille", () => {
-    const vor = materialVorschlaege([artikel], vieux, planBis("T12-C", "2027-02-15"), { now: NOW });
-    expect(vor.filter((v) => v.typ === "rueckgabe_faellig")).toHaveLength(0);
+  it("⑯ AVAL : sur l'ANCIENNETÉ SEULE, la Disposition voit et l'homme n'est pas sommé", () => {
+    // Wortlaut 163 : ② la Disposition reçoit le Vorschlag (n°308), ① la
+    // cloche de l'homme se tait. Le premier a changé, le second est le pin.
+    const vor = materialVorschlaege([artikel], vieux, planBis("T12-C", "2027-02-15"), { now: NOW })
+      .filter((v) => v.typ === "rueckgabe_faellig");
+    expect(vor).toHaveLength(1);
+    expect(vor[0].detail).not.toContain("beendet");   // plus jamais un motif faux
     const offen = offeneRueckgaben([artikel], vieux, planBis("T12-C", "2027-02-15"), NOW);
     expect(offen[0].ueberfaellig).toBe(true);          // l'écran la montre…
     expect(rueckgabeFaelligNotifikationen(offen,

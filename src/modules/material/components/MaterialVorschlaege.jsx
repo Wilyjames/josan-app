@@ -1,8 +1,12 @@
 // ============================================================
 //  MaterialVorschlaege — le RADAR propose, l'humain décide (accepter/refuser).
 //  Destinataires : Einsatzplaner & Material-Manager (+ Admin/Teamleiter/Chef).
-//  · rueckgabe_faellig : matériel dehors, Einsatz fini → accepter = marquer
-//    rendu ; en plus, on peut OUVRIR UNE CONVERSATION avec le dernier détenteur.
+//  · rueckgabe_faellig : matériel dehors et ÜBERFÄLLIG au sens du Wortlaut 160
+//    — Einsatz fini selon le plan OU dernier Stand plus vieux que 7 jours
+//    (n°308 / Wortlaut 163 ②) ; le `detail` du Vorschlag DIT lequel des deux.
+//    Accepter = marquer rendu ; en plus, on peut OUVRIR UNE CONVERSATION avec
+//    le dernier détenteur — c'est là que la Disposition décide, ou non,
+//    d'écrire à l'homme pour le cas des 7 jours (Wortlaut 163 ③).
 //  · nachbestellen : sous le seuil → accepter = acté (tracé).
 //  · ausgeben_geplant : le plan prévoit du matériel non sorti → accepter = Ausgabe.
 //  Refuser mémorise le Vorschlag (ne réapparaît plus). Mobile-responsive.

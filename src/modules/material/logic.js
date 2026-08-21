@@ -1188,6 +1188,33 @@ export function seitFuerMenge(ausgaben = [], menge = 0) {
  *  Un écran qui dit « überfällig » doit pouvoir dire POURQUOI : depuis le
  *  Wortlaut 160 la réponse n'est plus unique, donc elle se lit ici. */
 export const RUECKGABE_GRUND = { alter: "alter", einsatz: "einsatz", beides: "beides" };
+
+/** n°308 — LE MOTIF QUE LA RELANCE DE LA DISPOSITION AFFICHE.
+ *
+ *  WORTLAUT 163 ② (21.08.2026, réponse à Q8 choisie par délégation) :
+ *  « le Vorschlag `rueckgabe_faellig` (côté Disposition) lit l'UNION du
+ *    Wortlaut 160, et son détail NOMME le motif exact du cas : “Einsatz laut
+ *    Plan beendet” OU “seit über 7 Tagen draußen (Einsatz läuft noch)” —
+ *    plus jamais un motif faux à l'écran. »
+ *
+ *  MÊME AUTORITÉ que `ueberfaelligGrundLabel` — le `grund` calculé une seule
+ *  fois par `offeneRueckgaben` —, AUTRES MOTS : le Wortlaut dicte ceux-ci
+ *  pour la relance, ceux-là pour le radar. Les deux vivent volontairement
+ *  côte à côte : on ne peut pas en corriger un sans voir l'autre.
+ *
+ *  « (Einsatz läuft noch) » n'est écrit QUE sur la branche `alter`, jamais
+ *  sur `beides` — sinon la parenthèse redeviendrait le mensonge que ce
+ *  défaut corrige, à l'envers. Le seuil vient de `RADAR_TAGE`, jamais d'un 7
+ *  recopié (leçon du n°304 : huit copies d'une même réponse). */
+export function vorschlagGrundText(grund, ende = null) {
+  const beendet = "Einsatz laut Plan beendet"
+    + (ende ? " (" + String(ende).slice(0, 10) + ")" : "");
+  const alt = `seit über ${RADAR_TAGE} Tagen draußen`;
+  if (grund === RUECKGABE_GRUND.beides) return `${beendet} · ${alt}`;
+  if (grund === RUECKGABE_GRUND.alter) return `${alt} (Einsatz läuft noch)`;
+  return beendet;
+}
+
 export function ueberfaelligGrundLabel(grund) {
   if (grund === RUECKGABE_GRUND.beides) return "letzter Stand älter als 7 Tage · Einsatz laut Plan vorbei";
   if (grund === RUECKGABE_GRUND.alter) return "letzter Stand älter als 7 Tage";
@@ -1536,7 +1563,9 @@ export function positionsTraeger(bewegungen, { artikelId, baustelle, menge } = {
 // ============================================================
 //  Radar → VORSCHLÄGE (accepter / refuser) — Wortlaut 19.07.
 //  Le suivi propose des actions au Einsatzplaner et au Material-Manager :
-//    · rueckgabe_faellig — dehors + Einsatz terminé (à rapatrier),
+//    · rueckgabe_faellig — dehors + ÜBERFÄLLIG au sens du Wortlaut 160
+//      (Einsatz terminé selon le plan OU dernier Stand plus vieux que
+//      `RADAR_TAGE` jours) — à rapatrier ; Wortlaut 163 ②,
 //    · nachbestellen     — sous le Mindestbestand (temps réel via bewegungen),
 //    · ausgeben_geplant  — le PLAN (Einsatztabelle) prévoit du matériel pour
 //      une Baustelle, mais il n'est pas (assez) sorti en QR → proposer l'Ausgabe.
@@ -1550,17 +1579,26 @@ export function materialVorschlaege(inventar = [], bewegungen = [], weeks = [], 
   const vor = [];
   const push = (v) => { if (!entscheidungen[v.key]) vor.push(v); };
 
-  // 1) Rückgabe fällig — matériel dehors alors que l'Einsatz est terminé.
+  // 1) Rückgabe fällig — matériel dehors que le radar dit ÜBERFÄLLIG.
   //    La part déjà soumise à la Prüfung (photo du MA en attente de Freigabe)
   //    est déduite — sinon le radar pousse le Lager à booker un retour EN DOUBLE.
-  //    DÉCISION (Wortlaut 160) : ce Vorschlag lit `einsatzVorbei`, PAS l'union
-  //    `ueberfaellig`. MOTIF : son `detail` affirme « Einsatz laut Plan
-  //    beendet » — sur une position seulement trop vieille, la phrase serait
-  //    fausse ; et le Wortlaut 160 statue sur ce que le RADAR MONTRE, pas sur
-  //    ce que la Disposition doit se voir PROPOSER. Étendre la relance est une
-  //    règle de métier, donc à Wilfrid (Q8, FRAGEN-WILFRID).
+  //
+  //    n°308 / WORTLAUT 163 ② (21.08.2026, Q8 tranchée par délégation) : ce
+  //    Vorschlag lit désormais l'UNION `ueberfaellig` du Wortlaut 160, et son
+  //    `detail` NOMME le motif exact du cas (`vorschlagGrundText`). Avant, il
+  //    lisait `einsatzVorbei` seul : un cône oublié trente jours sur un
+  //    chantier qui tourne encore était ÜBERFÄLLIG à l'écran et ne se
+  //    proposait à personne. La phrase « Einsatz laut Plan beendet » n'est
+  //    plus écrite que quand elle est vraie.
+  //
+  //    LE CANAL HOMME NE BOUGE PAS (Wortlaut 163 ①) : la notification
+  //    « bitte zurückbringen » vit dans `notifications/ereignisse.js`
+  //    (`rueckgabeFaelligNotifikationen`) et continue de lire `einsatzVorbei`
+  //    SEUL — « un automate n'accuse pas un homme sur une heuristique ».
+  //    Décider d'écrire à l'homme pour le cas des 7 jours reste un geste
+  //    humain, par les canaux existants (Wortlaut 163 ③).
   for (const o of offeneRueckgaben(inventar, bewegungen, weeks, now, rueckgaben)) {
-    if (!o.einsatzVorbei) continue;
+    if (!o.ueberfaellig) continue;
     const faellig = Math.round((o.menge - (o.inPruefung || 0)) * 100) / 100;
     if (faellig <= 0) continue; // tout est déjà en Prüfung → décision, pas relance
     // n°294 — le Vorschlag nomme CEUX QUI PORTENT le dû, plus le dernier
@@ -1575,7 +1613,8 @@ export function materialVorschlaege(inventar = [], bewegungen = [], weeks = [], 
       artikelId: o.artikelId, artikelName: o.name, baustelle: o.baustelle, menge: faellig,
       traeger, ohneTraeger, empfaenger: traeger.length ? traeger[0].name : "",
       titel: `${o.name} von „${o.baustelle}“ zurückholen`,
-      detail: `${faellig} noch draußen — Einsatz laut Plan beendet${o.ende ? " (" + String(o.ende).slice(0, 10) + ")" : ""}.`
+      grund: o.grund,
+      detail: `${faellig} noch draußen — ${vorschlagGrundText(o.grund, o.ende)}.`
         + (o.inPruefung ? ` ${o.inPruefung} bereits zur Prüfung eingereicht.` : ""),
       aktion: { typ: "rueckgabe", artikelId: o.artikelId, baustelle: o.baustelle, menge: faellig },
     });
