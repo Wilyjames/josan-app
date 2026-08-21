@@ -26235,3 +26235,168 @@ Aucune instrumentation : aucun `addInitScript`, aucun observateur, aucune variab
 chaque fois. Session retrouvée intacte sur le disque (jeton **1922 car.**), seul le choix de profil refait. Aucun
 verdict métier n'en dépend, et le seuil de `BROWSER-WEDGED` (3 expirations sur 2 outils) n'a jamais été atteint.
 
+
+---
+
+## RETEST `P2` l.162 — LE `STANDORT` D'UNE LIGNE DE PLAN NOMMAIT UN HOMME QUI AVAIT TOUT RENDU (DÉFAUT `n°306`)
+
+**Unité** : `RETEST-QUEUE.md` l.162, priorité `P2`, ouverte le 21.08 comme `UNEXPECTED_CHANGE` du TEST 62.
+**Verdict** : `PASS-JOUÉ`, `CLOS` le 21.08. Défaut `n°306`, chunk `index-BnxFKHir.js`, Version Cloudflare
+`5095cdca-c5e7-4c80-b8ff-246db0287f81`.
+
+### ① ROUGE-AVANT, MESURÉ À L'ÉCRAN AVANT UNE SEULE LIGNE DE CODE
+
+Chunk du jour **`index-BysazaKA.js`**, profil **ADMINISTRATOR**, deux surfaces :
+
+* `Material-QR ▸ 📊 Übersicht` — **ECHTZEIT-ÜBERSICHT — MATERIAL (30)**, ligne « Plan (Mosaik) » :
+  `📦 P-TEST40-Kegel | 3 | STANDORT **T14-MA-B** | T12-C | — | Plan (Mosaik) | 17.02.2027 | BEI MITARBEITER`
+  et, **DANS LE MÊME TABLEAU, deux lignes plus bas** :
+  `📦 P-TEST40-Kegel | 4 | **Alex Nguefack** | T12-C | Alex Nguefack | Ausgabe (Depot) | 20.08.2026 | ZUGEWIESEN`.
+  Un tableau qui se contredit lui-même sur la même position, le même jour.
+* `Material ▸ Woche (bearbeiten)`, **KW 07 · 15.02-21.02.27**, bloc **03 T12-C**, lu à
+  `input.placeholder` et `select.options[0].text` (jamais à l'innerText) :
+  `P-TEST40-Kegel · Menge 3 · **Automatisch: bei Mitarbeiter** · STANDORT **T14-MA-B**` — avec
+  `select.value === ""` et `input.value === ""` : **aucune surcharge manuelle**, c'est bien la
+  dérivation qui parle.
+  Contre-témoin dans le même relevé, bloc **01 T12-A** : `Automatisch: im Lager` · `Lager`.
+
+Captures : `n306-A1-echtzeit-standort-t14-ma-b.jpeg`, `n306-A2-material-woche-t12c-standort-t14-ma-b.jpeg`.
+
+### ② LE FAIT, LU DANS LE MAGASIN (diagnostic, jamais verdict)
+
+`spiegel:state:material`, parmi les 60 mouvements de l'article `8437e1c3-…-2f37c4dafd86` :
+
+    2026-08-20T13:35:23Z | ausgabe   | 1 | T12-C | emp=T14-MA-B | direkt | einheitNr 3
+    2026-08-20T13:39:16Z | rueckgabe | 1 | T12-C | emp=—        | direkt | einheitNr 3
+
+`T14-MA-B` a été servi d'**une** pièce à 15:35 (heure locale) et **déchargé à 15:39** par la Rückgabe
+de la **même unité numérotée**. Les **4** pièces réellement dehors sur `T12-C` sont chez
+**Alex Nguefack**.
+
+### ③ LA CAUSE — FAMILLE (ii), ET CE QUE LE `n°258` N'AURAIT PAS ATTRAPÉ
+
+Le repli de `materialPlanStatus` (`material/logic.js`, ancienne l. 1049-1053) prenait la **dernière
+`ausgabe`** du couple article × Baustelle et affichait son `empfaenger`, **sans regarder si ce porteur
+détenait encore quoi que ce soit**.
+
+⚠ **La ligne de la file prévenait, et elle avait raison** : recopier les trois conditions du `n°258`
+(`storniert` / `fehlgeschlagen` / `annahme`) **n'aurait rien changé** — l'Ausgabe de 15:35 n'a été ni
+annulée, ni refusée, ni fehlgeschlagen. Elle a été **rendue par un mouvement compensatoire**. La
+question n'est pas « quelle est la dernière ligne », c'est **« qui détient encore »**.
+
+### ④ LE GESTE — LE DERNIER LECTEUR REJOINT L'AUTORITÉ
+
+Ce fait a **une** autorité dans le module : `traegerAnteile` (n°265), qui rejoue la position dans
+l'ordre chronologique et ne garde que les soldes > 0. **Balayage de famille fait au dépôt**, et il
+donne un résultat net : sur les six lecteurs de « qui détient », **cinq lisaient déjà l'autorité** —
+`echtzeitUebersicht` (n°264), `positionsTraeger` (n°294), `meinMaterial` (n°295),
+`MaterialWaechter` (n°265) et, par lui, `rueckgabeFaelligNotifikationen`. `materialPlanStatus` était
+**le dernier à répondre à côté**. Une seule occurrence dans tout le dépôt, et c'est celle-ci.
+
+**DÉCISION + MOTIF** : le champ `standort` ne porte qu'**un** nom ; il porte désormais le **porteur de
+tête** — le plus récemment servi parmi ceux qui détiennent encore. **MOTIF** : ce n'est pas une règle
+neuve, c'est mot pour mot la convention que le module s'est déjà donnée pour l'`empfaenger` du
+Vorschlag `rueckgabe_faellig` (`logic.js` l. 1526-1529, n°294) — « le porteur de tête […] : la décision
+écrite au journal garde ainsi un nom, et c'est un vrai ». Et si plus personne ne détient nommément, la
+position retombe sur la branche **« auf Baustelle »** qui existait déjà et qui, elle, disait vrai.
+
+Aucune exclusion à passer : la branche `pendingUebergabe` renvoie déjà s'il existe une remise `depot`
+ouverte sur ce couple — exactement ce que l'aperçu écarte avec son `unterwegs`. Les deux lecteurs
+partent donc du **même** `menge`, et leur accord est **structurel**, plus une coïncidence.
+
+### ⑤ VERDICT À L'ÉCRAN — chunk `index-BnxFKHir.js`, relu aux DEUX bouts
+
+Build prouvé des deux côtés : `script[src]` = `/assets/index-BnxFKHir.js` **et** `/index.html` relu au
+serveur en `no-store` = la même empreinte (`egaux: true`).
+
+* **`Material-QR ▸ Übersicht`** — la ligne de plan dit désormais
+  `📦 P-TEST40-Kegel | 3 | **Alex Nguefack** | T12-C | — | Plan (Mosaik) | 17.02.2027 | BEI MITARBEITER`,
+  et la ligne `ZUGEWIESEN` du **même tableau** dit `4 | Alex Nguefack | T12-C`. **Le tableau ne se
+  contredit plus.**
+* **`Material ▸ Woche (bearbeiten)` KW 07**, bloc `03 T12-C` :
+  `Automatisch: bei Mitarbeiter` · STANDORT **`Alex Nguefack`** (placeholder), surcharge toujours vide.
+* **`Wochenplan` KW 07**, Kasten `T12-C` déplié (mosaïque `k2-mat`) :
+  `P-TEST40-Kegel · 3 · Automatisch: bei Mitarbeiter · QR · bei Mitarbeiter · STANDORT
+  **Alex Nguefack**`. Troisième écran, même nom.
+
+**CONTRE-ÉPREUVES, dans les mêmes relevés** : bloc `01 T12-A` inchangé (`Automatisch: im Lager` ·
+`Lager`), ligne vide inchangée (`nicht im Bestand` · `—`), lignes `ZURÜCK IM LAGER 6` et
+`UNTERWEGS 2 · T12-B` inchangées, et les **quatre KPI identiques au boot** :
+`1 ARTIKEL DRAUSSEN · 1 BAUSTELLEN MIT MATERIAL · 4 MENGE DRAUSSEN · 0 ÜBERFÄLLIG`.
+
+Captures : `n306-B1-echtzeit-standort-alex-nguefack.jpeg`,
+`n306-B2-material-woche-t12c-standort-alex.jpeg`, `n306-B3-wochenplan-t12c-standort-alex.jpeg`.
+
+### ⑥ BALAYAGE DE FAMILLE À L'ÉCRAN — LES LECTEURS S'ACCORDENT, ET LE CONTACT AUSSI
+
+Sur la **même** position, le **même** jour, le **même** chunk :
+
+| lecteur | écran | ce qu'il dit |
+|---|---|---|
+| `materialPlanStatus` (corrigé) | ligne « Plan (Mosaik) » | **Alex Nguefack** |
+| `traegerAnteile` (n°264) | ligne `ZUGEWIESEN` | **Alex Nguefack · 4** |
+| `positionsTraeger` (n°294) | `RÜCKGABEN OFFEN (1)` | « `4 draußen · seit 20.08.2026` · **👤 noch bei Alex Nguefack · 4** » |
+
+Et la conséquence métier que le `n°294` avait nommée est **tenue** : le lien 💬 de la ligne
+`RÜCKGABEN OFFEN` résout vers **le numéro d'Alex Nguefack** (`wa.me/491635136353`, texte
+« bitte bring „P-TEST40-Kegel“ von der Baustelle „T12-C“ zurück ins Lager ») — on écrit à celui qui
+détient, pas à celui qui a rendu.
+
+⚠ **CE QUI N'A PAS ÉTÉ REJOUÉ CE TICK, ET C'EST DIT** : `meinMaterial` sur l'écran propre d'Alex
+(`NOCH BEI MIR 4 · T12-C`). Le clic sur son entrée `MITARBEITER-ANSICHT` a été **intercepté par
+l'en-tête de groupe de la barre latérale** (`<div class="side-grp mvs-grp"> intercepts pointer
+events`) — **un artefact d'outil / de cible de clic, pas un défaut d'application** (leçon : « vérifier
+la vraie cible du clic »), et il n'a pas été retenté pour ne pas dépenser le tick. Son accord est
+prouvé **au banc** (⑭) et la fonction n'est **pas touchée** par ce correctif. Aucune contradiction n'a
+été observée ; aucune n'est affirmée.
+
+### ⑦ BANC — TROIS ÉTAGES, ROUGE-AVANT MESURÉ
+
+`src/modules/material/__tests__/n306-der-standort-nannte-einen-der-alles-zurueckgegeben-hatte.test.js`
+— **14/14**.
+
+**UNIT ①→⑧** : la règle par la surface exportée, y compris la **frontière** (④ : le dernier servi qui
+détient **encore** reste nommé — le correctif ne renverse pas les cas justes ; ⑦ : les branches amont
+`Rückgabe in Prüfung` / `Ausgabe in Prüfung` gardent la priorité ; ⑧ : `im Lager`, `Ausgabe geplant`,
+`nicht im Bestand` intacts), le cas **anonyme** (③ : personne n'est nommé → `auf Baustelle`), le cas
+**deux porteurs** (⑤ : le porteur de tête, la convention du module) et l'invariant **MATERIAL**
+(⑥ : `anteile + rest = draußen`).
+
+**SOURCE ⑨→⑩** : le repli ne trie plus les Ausgaben pour en lire l'`empfaenger` ; les **cinq**
+lecteurs du fait passent par l'autorité, et `letzterEmpfaenger` ne renaît ni comme fonction ni comme
+appel — sans quoi un septième lecteur naîtra demain à côté.
+
+**KETTE ⑪→⑭**, vrais voisins **dans les deux sens** :
+⑪ **amont** `modules/dateien/logic.js#postfachMaterial` (un **autre** module) construit l'appel depuis
+un `week` réel et lit `standort = "Alex Nguefack"` ;
+⑫ **aval** `materialPlanStatus → materialVerlauf → echtzeitUebersicht` : ligne de plan et ligne de
+porteur du **même** tableau portent le même `standort` ;
+⑬ **aval, autre module** `notifications/ereignisse.js#rueckgabeFaelligNotifikationen` : **une seule**
+relance porteur, `an = "ma:ma-alex"`, **zéro** vers `ma-t14b` — l'homme que la ligne NOMME est l'homme
+à qui la relance ÉCRIT ;
+⑭ **aval** `meinMaterial` (4 pour Alex, **0 ligne** pour T14-MA-B) et `positionsTraeger` s'accordent
+avec le `standort`.
+
+**ROUGE-AVANT MESURÉ : 8/14 échouent** contre `HEAD` (`git stash push -- src/modules/material/logic.js`,
+mesure, `stash pop`). Les 6 verts des deux côtés sont les gardes de non-régression (③, ④, ⑥, ⑦, ⑧).
+
+`eslint` **0** sur les 2 fichiers. Suite complète **8 643 / 8 643** (**562 fichiers**) — **aucun banc
+existant retourné** (8 629 → 8 643 = exactement les 14 cas neufs). `build EXIT=0`, `deploy EXIT=0`.
+
+### ⑧ SANTÉ, ET LE SOL
+
+`browser_console_messages` niveau `warning` : **0 erreur / 0 avertissement**.
+`browser_network_requests` sur toute la vérification : **779** appels `/rest/v1/` + `/auth/v1/`,
+**tous `[200]`**, **tous `GET`**, **zéro 4xx/5xx**, **ZÉRO écriture en production** (0 `POST` /
+`PATCH` / `PUT` / `DELETE`).
+
+**Le sol n'a rien à rendre** : ce tick n'a créé **aucun** objet `P-*`, n'a bougé **aucun** mouvement,
+n'a écrit **aucune** ligne. Le verdict est une **lecture** — le défaut était un mensonge d'affichage
+sur des données déjà en place, et il se prouve sans y toucher. `MATERIAL` : `4 draußen` avant comme
+après. `IDENTITY` : le même homme, le même nombre, sur quatre surfaces.
+
+### ⑨ INSTRUMENTATION
+
+Aucune. Aucun `addInitScript`, aucun observateur, aucune variable posée sur `window`, aucun
+`import('/src/…')` (piège de la seconde instance). Les lectures du miroir `spiegel:state:material`
+sont celles que l'application dépose elle-même.

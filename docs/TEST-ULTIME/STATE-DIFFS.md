@@ -4280,3 +4280,68 @@ le texte vide NEUF. **Sol identique au BEFORE**, au chiffre près. Audit **(104)
 
 **SANTÉ** : console **0 erreur / 0 avertissement** ; **312** `/rest/v1/` à la vérification finale, **tous `[200]`,
 tous `GET`, zéro écriture**.
+
+---
+
+## `n°306` — LE `STANDORT` D'UNE LIGNE DE PLAN (21.08.2026)
+
+⚠ **CE DIFF N'A PAS D'`ACTION` MÉTIER, ET C'EST LE POINT.** Le défaut était un **mensonge
+d'affichage** sur des données déjà en place : rien n'a été créé, rien n'a été bougé, aucune écriture
+n'est partie en production (**779** appels réseau, **tous `GET`**). Le seul changement d'état est
+**le déploiement du correctif**. Le sol n'a donc rien à rendre.
+
+### BEFORE — chunk `index-BysazaKA.js`, profil ADMINISTRATOR, 21.08 ~02:41
+
+    Material-QR ▸ Übersicht (Echtzeit, 30 lignes) :
+      P-TEST40-Kegel | 3 | T14-MA-B      | T12-C | —             | Plan (Mosaik)   | 17.02.2027 | BEI MITARBEITER
+      P-TEST40-Kegel | 0 | Lager         | T12-A | —             | Plan (Mosaik)   | 15.02.2027 | IM LAGER
+      P-TEST40-Kegel | 6 | Lager         | —     | —             | Rückgabe        | 21.08.2026 | ZURÜCK IM LAGER
+      P-TEST40-Kegel | 4 | Alex Nguefack | T12-C | Alex Nguefack | Ausgabe (Depot) | 20.08.2026 | ZUGEWIESEN
+      P-TEST40-Kegel | 2 | Alex Nguefack | T12-B | Alex Nguefack | Ausgabe (Depot) | 20.08.2026 | UNTERWEGS
+      KPI : 1 ARTIKEL DRAUSSEN · 1 BAUSTELLEN MIT MATERIAL · 4 MENGE DRAUSSEN · 0 ÜBERFÄLLIG
+
+    Material ▸ Woche (bearbeiten), KW 07 · 15.02-21.02.27 (lu à input.placeholder / select) :
+      bloc 01 T12-A : P-TEST40-Kegel | menge ""  | Automatisch: im Lager          | ph "Lager"
+      bloc 01 T12-A : (ligne vide)   | menge ""  | Automatisch: nicht im Bestand  | ph "—"
+      bloc 03 T12-C : P-TEST40-Kegel | menge "3" | Automatisch: bei Mitarbeiter   | ph "T14-MA-B"
+      surcharge manuelle : select.value = "" et input.value = "" sur les trois
+
+### ACTION
+
+Aucune action métier. **Déploiement** du correctif `n°306` (`material/logic.js`, un seul fichier) :
+chunk `index-BnxFKHir.js`, Version Cloudflare `5095cdca-c5e7-4c80-b8ff-246db0287f81`, `build EXIT=0`,
+`deploy EXIT=0`, chunk relu au `script[src]` **et** à `/index.html` en `no-store` (`egaux: true`).
+
+### AFTER — chunk `index-BnxFKHir.js`, même profil, 21.08 ~02:55
+
+    Material-QR ▸ Übersicht :
+      P-TEST40-Kegel | 3 | Alex Nguefack | T12-C | —             | Plan (Mosaik)   | 17.02.2027 | BEI MITARBEITER
+      P-TEST40-Kegel | 0 | Lager         | T12-A | —             | Plan (Mosaik)   | 15.02.2027 | IM LAGER
+      P-TEST40-Kegel | 6 | Lager         | —     | —             | Rückgabe        | 21.08.2026 | ZURÜCK IM LAGER
+      P-TEST40-Kegel | 4 | Alex Nguefack | T12-C | Alex Nguefack | Ausgabe (Depot) | 20.08.2026 | ZUGEWIESEN
+      P-TEST40-Kegel | 2 | Alex Nguefack | T12-B | Alex Nguefack | Ausgabe (Depot) | 20.08.2026 | UNTERWEGS
+      KPI : 1 · 1 · 4 · 0
+      RÜCKGABEN OFFEN (1) : P-TEST40-Kegel · T12-C · 4 draußen · seit 20.08.2026
+                            👤 noch bei Alex Nguefack · 4   (lien 💬 → wa.me/491635136353)
+
+    Material ▸ Woche (bearbeiten), KW 07 :
+      bloc 01 T12-A : Automatisch: im Lager          | ph "Lager"          (INCHANGÉ)
+      bloc 01 T12-A : Automatisch: nicht im Bestand  | ph "—"              (INCHANGÉ)
+      bloc 03 T12-C : Automatisch: bei Mitarbeiter   | ph "Alex Nguefack"  (CHANGÉ)
+
+    Wochenplan, KW 07, Kasten T12-C déplié (mosaïque k2-mat) :
+      P-TEST40-Kegel | 3 | Automatisch: bei Mitarbeiter | QR · bei Mitarbeiter | ph "Alex Nguefack"
+
+### EXPECTED_CHANGES
+
+1. `STANDORT` de la ligne « Plan (Mosaik) » `T12-C` : `T14-MA-B` → **`Alex Nguefack`** ✔
+2. placeholder `STANDORT` de l'Einsatztabelle, bloc `T12-C` : idem ✔
+3. placeholder `STANDORT` de la mosaïque du Wochenplan, Kasten `T12-C` : idem ✔
+
+### UNEXPECTED_CHANGES
+
+**AUCUN.** Vérifiés un par un et cités : les quatre KPI, les lignes `IM LAGER` / `ZURÜCK IM LAGER` /
+`ZUGEWIESEN` / `UNTERWEGS`, le bloc témoin `T12-A` (deux lignes), la quantité `3` de la position, le
+statut `BEI MITARBEITER`, la ligne `RÜCKGABEN OFFEN` et son contact. Console **0 erreur /
+0 avertissement**. Réseau : **779** appels `/rest/v1/` + `/auth/v1/`, **tous `[200]`, tous `GET`**,
+**zéro écriture**, zéro 4xx/5xx.

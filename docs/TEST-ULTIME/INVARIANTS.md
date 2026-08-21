@@ -2169,3 +2169,43 @@ pas supposé — mais ne peuvent pas rester d'accord. Enfilé `P2`, porté à `D
 
 **Non re-prouvés ce tick, et c'est dit** : `MONEY`, `TIME`, `STATUS` — aucun euro, aucune heure, aucune transition
 de statut métier n'a été touchée.
+
+---
+
+## `n°306` (21.08.2026) — `IDENTITY` ET `SINGLE_SOURCE`, RE-PROUVÉS SUR « QUI DÉTIENT »
+
+**`IDENTITY` — RE-PROUVÉ, et c'est la clôture de la ré-ouverture du TEST 62.** L'invariant dit :
+*« le même employé/objet garde une identité cohérente à travers les modules »*. Il était **violé en
+production** : la même position `P-TEST40-Kegel × T12-C`, le même jour, sur le **même tableau**, portait
+DEUX noms — `T14-MA-B` sur la ligne de plan, `Alex Nguefack` sur la ligne de porteur. Et le nom faux
+était le nom d'un homme qui avait rendu sa pièce **quatre minutes** après l'avoir prise.
+
+Après le `n°306`, mesuré à l'écran sur `index-BnxFKHir.js` :
+
+| surface | ce qu'elle disait | ce qu'elle dit |
+|---|---|---|
+| ligne « Plan (Mosaik) » (Echtzeit-Übersicht) | `T14-MA-B` | **`Alex Nguefack`** |
+| `Material ▸ Woche` KW 07, bloc `T12-C` | `T14-MA-B` | **`Alex Nguefack`** |
+| `Wochenplan` KW 07, Kasten `T12-C` | `T14-MA-B` | **`Alex Nguefack`** |
+| ligne `ZUGEWIESEN` (même tableau) | `Alex Nguefack · 4` | **inchangée** |
+| `RÜCKGABEN OFFEN` + contact 💬 | `noch bei Alex Nguefack · 4` | **inchangée**, lien vers **son** numéro |
+
+Un homme, un nom, une quantité — et le contact que l'écran arme est celui de la personne qui détient.
+
+**`SINGLE_SOURCE` — UN PROGRÈS NET, SANS DETTE NEUVE.** Le fait « qui détient encore une position »
+avait **six** lecteurs dans le dépôt ; **cinq** lisaient déjà l'autorité `#traegerAnteile` (n°264,
+n°265, n°294, n°295), le sixième — `#materialPlanStatus` — la re-dérivait à sa façon. Il la lit
+désormais. **Balayage de famille fait au dépôt : une seule occurrence, corrigée**, et le banc SOURCE ⑩
+EXIGE que les cinq lecteurs y passent et que `letzterEmpfaenger` ne renaisse ni comme fonction ni comme
+appel — sans quoi un septième naîtra demain à côté.
+
+**`MATERIAL` — TENU, ET SANS RIEN TOUCHER.** Le tick n'a créé aucun objet, bougé aucun mouvement,
+écrit aucune ligne (**779** appels réseau, **tous `GET`**). Les quatre KPI sont identiques au boot :
+`1 ARTIKEL DRAUSSEN · 1 BAUSTELLEN MIT MATERIAL · 4 MENGE DRAUSSEN · 0 ÜBERFÄLLIG`. Au banc, ⑥ exige
+`anteile + rest = draußen` : le nom affiché est une **répartition**, jamais un total.
+
+**`STATUS` — effleuré, et dit** : la position reste `bei Mitarbeiter` avant comme après ; la seule
+transition possible ouverte par le correctif est `bei Mitarbeiter → auf Baustelle` quand plus personne
+ne détient nommément (banc ③). Cette branche **existait déjà** et n'a pas été inventée.
+
+**Non re-prouvés ce tick, et c'est dit** : `MONEY`, `TIME` — aucun euro, aucune heure n'a été touchée.

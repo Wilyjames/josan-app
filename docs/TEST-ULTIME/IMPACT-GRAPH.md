@@ -2391,3 +2391,53 @@ Arête d'un **autre** fait, portant le même nom à l'écran (dette `SINGLE_SOUR
 13. `weeks` → `#materialVerlauf` → `#materialBestand` → `#rueckgabeRadar` → `#materialKachel.radar` →
     `koordination/logic.js` l.435 → Kachel « Rückgabe-Radar » du `Zahlen-Cockpit`. **Ne passe pas** par
     `offeneRueckgaben`, et son âge est celui de la **semaine de plan**.
+
+---
+
+## NŒUD `standort-detenteur` — « qui détient encore cette position » (`n°306`, 21.08.2026)
+
+**Fait métier** : pour un couple *article × Baustelle*, le NOM de la personne qui détient encore du
+matériel dehors. Ce fait a **une seule** autorité : `material/logic.js#traegerAnteile` (n°265), qui
+rejoue la position dans l'ordre chronologique et ne conserve que les soldes > 0.
+
+**Écrivains** : `material/repository.js#bewegungBuchen` (`empfaenger`, `empfaengerId`, `einheitNr`),
+`#ausgabeStornieren`, `#ausgabeFehlgeschlagen`, `#uebergabeBestaetigen` (les mouvements compensatoires
+qui DÉCHARGENT — c'est précisément ce que le lecteur fautif ne lisait pas).
+
+**Arêtes établies par CODE et vérifiées à l'écran le 21.08 (chunk `index-BnxFKHir.js`)** :
+
+1. `bewegungen` → `#artikelStand.jeBaustelle` → `#materialPlanStatus` (repli `draussen > 0`) →
+   **`#traegerAnteile`** → `standort` / `status`. **Arête NEUVE — c'est le correctif `n°306`.**
+2. `#materialPlanStatus` → `#materialVerlauf` (l.144, `m.standort || ableitung.standort`) →
+   `#echtzeitUebersicht` (l.985-990) → ligne « Plan (Mosaik) » de `Material-QR ▸ Übersicht`.
+   **Écran mesuré** : `T14-MA-B` → `Alex Nguefack`.
+3. `#materialPlanStatus` → `legacy/App.jsx` l.6356 (`MaterialView`) → colonne `STANDORT` de
+   l'Einsatztabelle + option « Automatisch: … ». **Écran mesuré**, KW 07 bloc `T12-C`.
+4. `#materialPlanStatus` → `legacy/App.jsx` l.3738 (`PlanEdit`) → placeholder `STANDORT` de la
+   mosaïque `k2-mat` + puce « QR · … ». **Écran mesuré**, Kasten `T12-C` du Wochenplan.
+5. `#materialPlanStatus` → `legacy/App.jsx` l.3227 et l.3278 (compteur de positions du Kasten).
+   **Non mesuré à l'écran ce tick** — arête de code, dite comme telle.
+6. `#materialPlanStatus` → `dateien/logic.js#postfachMaterial` (l.286) → volet Material du
+   `Baustellen-Postfach`. **Prouvée au banc ⑪ (cross-module)** ; **non mesurée à l'écran** : le dossier
+   `T12-C` n'apparaît pas dans la liste du Postfach (aucun jour actif indexé pour ce chantier).
+7. `#traegerAnteile` → `#echtzeitUebersicht` (l.939) → lignes `ZUGEWIESEN` / `auf Baustelle
+   angekommen`. **Écran mesuré** : `4 · Alex Nguefack · T12-C`.
+8. `#traegerAnteile` → `#positionsTraeger` → `MaterialVerfolgung.jsx` l.656 → `RÜCKGABEN OFFEN`
+   (« 👤 noch bei … · n ») **et le lien de contact `wa.me`**. **Écran mesuré** : « noch bei Alex
+   Nguefack · 4 », lien vers **son** numéro.
+9. `#traegerAnteile` → `#positionsTraeger` → `#materialVorschlaege` (l.1530) → `empfaenger` du
+   Vorschlag `rueckgabe_faellig`. **C'est la convention SOURCE du choix « porteur de tête ».**
+10. `#traegerAnteile` → `MaterialWaechter.jsx` (l.49, `traegerVon`) →
+    `notifications/ereignisse.js#rueckgabeFaelligNotifikationen` → cloche `ma:<id>`
+    « bitte zurückbringen ». **Prouvée au banc ⑬** : une seule relance, `an = "ma:ma-alex"`, zéro vers
+    `ma-t14b`.
+11. `#traegerAnteile` → `#meinMaterial` (l.1708) → `MITARBEITER-ANSICHT ▸ Material` (« Noch bei mir »).
+    **Prouvée au banc ⑭** ; **non rejouée à l'écran ce tick** (clic intercepté — artefact d'outil).
+
+**Arête VOLONTAIREMENT ABSENTE, et il faut qu'elle le reste** : `#materialPlanStatus` **n'appelle pas**
+`#einheitHalter`. Le registre par unité numérotée répond à une autre question (« où est CETTE unité »)
+et il vérifie déjà `einheitDraussen` de son côté ; les mêler ferait deux autorités là où il en faut une.
+
+**Ce que ce nœud invalide quand il change** : toute preuve d'écran citant un `STANDORT` de ligne de
+plan, un « Automatisch: bei Mitarbeiter / auf Baustelle », un porteur de l'Echtzeit-Übersicht, la
+ligne `RÜCKGABEN OFFEN` ou le destinataire d'une relance « bitte zurückbringen ».
