@@ -9,7 +9,7 @@ STATUS=✅ **TICK CLOS — LA MESURE EST COMPLÈTE ET ELLE DIT PLUS QUE L'ÉNONC
   **⑤ À DÉCHARGE, ET C'EST DIT DANS LA QUESTION** : l'en-tête **imprime sa raison en clair** (« blockiert einen Vorgang »). Ce n'est pas l'information qui manque, c'est la **couleur** qui ne la porte pas.
 LAST_CLOSED=**RETEST `P3` l.171** — `RESERVE` (gel Q12), **pas** `PASS-JOUÉ` : rien n'était à prouver, tout était à mesurer. Récit : `SZENARIEN.md` § RETEST `P3` l.171 (fin de fichier).
 NEXT_DEFECT=**n313**
-LAST_COMMIT=**voir `git log`** (registres de ce tick) · **code inchangé depuis `1051445b`** · LAST_BUILD=**`index-DXwvFUKv.js`** — chunk relu au `script[src]` au boot.
+LAST_COMMIT=**`6479964f`** (registres de ce tick, **poussé**) · **code inchangé depuis `1051445b`** · LAST_BUILD=**`index-DXwvFUKv.js`** — chunk relu au `script[src]` au boot.
 AUTH_STATE=**authentifié** — onglet retrouvé sur `about:blank`, navigation → sélecteur de profil → **`Administrator`**. Aucun `AUTH_BOOTSTRAP`. **Aucun compte activé, désactivé ni déconnecté.**
 OPEN_RESERVES=**9, dont UNE neuve : la l.171 elle-même** (gel Q12, condition de sortie = la réponse de Wilfrid). Inchangées : l.172 (les trois issues de `uebergabeBestaetigen`), la `P1` du témoin `T12-B`, l.166, l.7, l.11, l.20, l.21, l.74, l.153, `dispoEintragFaellig` branche `neu`, les 5 du `n°303`, les 2 zones du `n°306`, (q), branche caméra, (y), (x), (a)–(n), (r), (s), (v), (w).
 REOPENED_CHAINS=aucun · REOPENED_AXES=aucun · REOPENED_TESTS=aucun
