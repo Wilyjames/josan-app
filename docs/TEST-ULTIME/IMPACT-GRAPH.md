@@ -3538,3 +3538,43 @@ modifié. **Aucune ligne de `PASS-REGISTRY` ne traverse ces deux fonctions**
 sont absents du registre, et `ABDECKUNG` n'est pas encore peuplée — elle se bâtit
 au `HANDOFF-1`, qui est devant nous). **Donc AUCUN `PASS` n'est rendu `STALE`**,
 et aucun n'est inventé pour faire sérieux.
+
+## 22.08 — ARÊTES MESURÉES DU COVOITURAGE (`l.195` ⓒ)
+
+Chaque arête ci-dessous a été **traversée à l'écran** ce tick, pas déduite.
+
+```
+[geste] + Mitfahrer / select(m.id) / Einsteigen        (FahrgemeinschaftBereich.jsx l.249-258)
+   -> fahrgemeinschaftRepository.einsteigen(id,{maId,name})   (repository.js l.109)
+      -> garde 1 : deja assis ?  (maId && m.maId===maId) || gleicherName(m.name,name)   l.117
+      -> garde 2 : freiePlaetze(f) < 1                                                  l.119
+      -> ecriture sSet(FAHRG_KEY)  ->  state:fahrgemeinschaft   (v28->v29->v31)         l.121
+      -> logEreignis(domaene:"fahrgemeinschaft", aktion:"eingestiegen")                 l.122
+   -> [ecran] carte de la Fahrt : "N PLATZ/PLAETZE FREI", liste des Mitfahrer, bouton retour
+
+[geste] bouton retour (m.maId || m.name)               (FahrgemeinschaftBereich.jsx l.264)
+   -> fahrgemeinschaftRepository.aussteigen(id, maIdOderName)  (repository.js l.128)
+      -> filtre : m.maId !== x && !gleicherName(m.name, x)                              l.135
+      -> ecriture sSet(FAHRG_KEY)  ->  state:fahrgemeinschaft   (v29->v30, v31->v32)
+      -> logEreignis(aktion:"ausgestiegen")
+
+state:fahrgemeinschaft  ->  fgAktualitaet (logic.js l.954) ->  bandeau "Schicht findet nicht statt"
+                        ->  nochGeplantNamen (l.947)       ->  compare norm(m.name) au PLAN
+                        ->  fgAnalyse (l.723)              ->  onglet "Nicht optimiert"
+                        ->  planVorschlaege (l.178)        ->  onglet "Vorschlaege"
+                        ->  fgStatistik                    ->  onglet "Statistik"
+
+app:stammdaten.mitarbeiter[].name  ->  maName(id) (FahrgemeinschaftBereich.jsx l.141)
+                                   ->  option.textContent du select "+ Mitfahrer"
+                                   ->  name GELE dans l enregistrement mitfahrer a l instant du geste
+```
+
+**ARÊTE NOMMÉE, ET C'EST LA PLUS UTILE DU TICK** : le `name` d'un
+`mitfahrer` est une **copie gelée** du nom des Stammdaten au moment du geste.
+Renommer la fiche **ne réécrit pas** les enregistrements existants. Toute
+surface qui compare ces deux noms doit donc normaliser aux **deux** bouts —
+ce que `norm` fait, et ce qui a été **mesuré** en état `B″`.
+
+**AUCUN `PASS` ANTÉRIEUR NE DEVIENT `STALE`** : aucun fichier n'a été modifié
+ce tick, aucune arête n'a changé de topologie ; les arêtes ci-dessus sont
+**ajoutées**, pas déplacées.

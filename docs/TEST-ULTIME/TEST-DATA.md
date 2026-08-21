@@ -1037,3 +1037,22 @@ campagne ne porte de numéro. 28 des 69 Mitarbeiter en ont un
 (`Daniel Hebinger` = `00491603341804`, etc.), mais ce sont de **vraies
 personnes**. Le tick du téléphone devra **semer** un numéro d'essai sur
 `T4-MA-STORNO` et l'effacer dans le même tick.
+
+## 22.08 — `P-K195-20260822-001` (aucun objet créé)
+
+| objet | id | rôle dans le tick | état à la fermeture |
+|---|---|---|---|
+| Mitarbeiter `T14-MA-B` | `3r9br6e` | sujet du flip de nom | **restauré**, 8 car. |
+| Fahrt `T10-BAU-CONFIRM 08:00` | `4443f0cc-ef4d-4866-b29e-3a5732fad762` | voiture d'essai (`DA-AB 1130`, 4 places) | **vide**, comme à l'ouverture |
+| Fahrt `T10-BAU-CONFIRM 07:00` | `c36b4f93-0791-46c9-8080-d7f139cfe0f5` | témoin non touché | `Daniel Hebinger`, 3 libres |
+| Fahrt `2026-08-14 06:00` | `c85ae509-6c70-4262-ae09-0b63ac2f4cb8` | témoin non touché | `Alex Nguefack` |
+
+**RIEN À NETTOYER** : aucun objet `P-*` créé ce tick. Les deux écritures de
+`app:stammdaten` (v297 flip, v298 restauration) et les quatre de
+`state:fahrgemeinschaft` (v29, v30, v31, v32) sont **toutes les miennes** et
+se referment sur l'état d'ouverture.
+
+⚠ **UNE ÉCRITURE ÉTRANGÈRE, NOMMÉE** : `state:fahrgemeinschaft` a fermé à
+**v27** au tick précédent et ouvert à **v28** ici (ajout de
+`mehrfahrzeugGrund: "Zweites Fahrzeug — TEST 52 Nachmessung"` sur la Fahrt
+08:00). Elle n'a touché ni les Mitfahrer ni les places.

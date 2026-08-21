@@ -1357,3 +1357,23 @@ Aucun déclencheur ne manquait — c'est la **porte** qui était trop étroite
 (famille (i)). Le revers compte aussi : `x.name !== name` (exclusion de
 soi-même) est **le même appariement**, et il produisait à l'écran
 `👥 Mit: T4-MA-STORNO, T14-MA-B` — l'homme parmi ses propres collègues.
+
+## 22.08 — `fahrgemeinschaft` : GESTE → COMMANDE → ÉCRITURE → CONSOMMATEUR → ÉCRAN
+
+| geste écran | commande | écriture | déclencheur | consommateur | écran aval | mesuré |
+|---|---|---|---|---|---|---|
+| `+ Mitfahrer` → `Einsteigen` | `einsteigen(id,{maId,name})` | `state:fahrgemeinschaft` v28→v29 | `invalidiere()` | `freiePlaetze`, `fgAnalyse`, `fgAktualitaet` | `3 PLATZ/PLÄTZE FREI`, `🧑‍🤝‍🧑 T14-MA-B`, bandeau `🚫`, `Nicht optimiert (2)` | ✅ |
+| `Einsteigen` **répété** | idem | **aucune** | — | — | toast `Sitzt schon in diesem Auto.` | ✅ |
+| `↩ <nom>` | `aussteigen(id, maId)` | v29→v30 | `invalidiere()` | idem | `4 PLATZ/PLÄTZE FREI`, `noch niemand`, bandeau disparu, `Nicht optimiert (3)` | ✅ |
+| `Einsteigen` sous nom divergent | `einsteigen` avec `maName()` à 9 car. | v30→v31 | `invalidiere()` | idem | mêmes surfaces, **identiques au caractère près** | ✅ |
+
+**AUCUN DÉCLENCHEUR NE MANQUE** sur ce chemin : `invalidiere()` est appelé par
+les deux commandes (`repository.js` l.124 et l.139) et l'écran s'est
+**effectivement** rafraîchi aux quatre gestes, sans rechargement.
+
+**DEUX EFFETS SECONDAIRES ÉCRITS PAR LA COMMANDE, ET NON VÉRIFIÉS À L'ÉCRAN** :
+`logEreignis({domaene:"fahrgemeinschaft", aktion:"eingestiegen"|"ausgestiegen"})`
+(l.122 et l.137) devrait produire quatre entrées au `Verlauf (wer hat was
+getan)`. **Non ouvert ce tick** — dit plutôt que supposé.
+*Condition de sortie* : ouvrir le `Verlauf` filtré sur le domaine
+`fahrgemeinschaft` et compter les quatre lignes du `2026-08-22`.

@@ -1611,3 +1611,28 @@ de lignage à connaître, et elle est du même genre que `Q15`.
 appelé que depuis `seedeDemoChat`. Il **ne participe à aucun lignage de
 production** — l'autorité « ce nom désigne-t-il le même homme ? » reste
 `format.js#gleicherName`, et `lib/lohn.js#maByName` pour « quelle fiche ».
+
+## 22.08 — « QUI EST DANS CETTE VOITURE ? » — AUTORITÉ ET COPIE
+
+**FAIT** : l'identité d'un passager d'un covoiturage.
+**SOURCE AUTORITAIRE** : `mitfahrer[].maId` (`state:fahrgemeinschaft`).
+**COPIE D'AFFICHAGE, GELÉE** : `mitfahrer[].name`, recopié de
+`app:stammdaten.mitarbeiter[].name` par `maName(id)` **au moment du geste**
+(`FahrgemeinschaftBereich.jsx` l.141, l.255).
+**ÉCRIVAINS** : `einsteigen` (l.120), `aussteigen` (l.134).
+**CONSOMMATEURS** : `fgAktualitaet`, `nochGeplantNamen`, `fgAnalyse`,
+`planVorschlaege`, `fahrtenOhneSchicht`, `maFgStatusAm`, `fgStatistik` —
+**tous indexés par `norm(m.name)`**, donc par la COPIE, jamais par le `maId`.
+
+**CONSÉQUENCE MESURÉE, ET ELLE EST LA LEÇON DU TICK** : renommer une fiche
+**ne réécrit pas** les enregistrements déjà posés. Une voiture peut donc porter
+`"T14-MA-B "` pendant que le plan porte `"T14-MA-B"` — c'est exactement l'état
+`B″`, produit **par l'application elle-même**, sans injection. Les surfaces
+tiennent parce que `norm` (`logic.js` l.15, `clean` + `toLowerCase`) rogne
+**aux deux bouts**. Sans cela l'analyse aurait compté **cinq** personnes là où
+il y en a **quatre**, et le conseil de fusionner deux voitures aurait été faux.
+
+**PAS DE DOUBLE AUTORITÉ ICI** : `maId` décide de l'identité pour les
+**commandes** (monter, descendre), `norm(name)` pour les **lectures**. Ce sont
+deux usages distincts du même fait, non deux calculs concurrents du même
+chiffre. Rien à arbitrer.

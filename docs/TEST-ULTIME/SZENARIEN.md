@@ -32037,3 +32037,222 @@ Capture : `n324-register-kategorien-im-katalog.jpeg`.
 
 **Aucun objet `P-*` créé. Aucun flip ouvert. Aucune instrumentation laissée.
 Aucune écriture de ma part dans la production.**
+
+---
+
+## § l.195 — SUITE 6 (22.08) — LE COVOITURAGE JOUÉ : MONTER, SE VOIR REFUSER, DESCENDRE — SOUS UN NOM DIVERGENT
+
+**Le point ⓒ de la file `l.195` est CLOS.** C'était le dernier point qui
+demandait une **ACTION** et non une lecture. Différentiel complet
+`A → A′ → B → B″ → A″` sur **un seul et même chunk**, quatre gestes métier
+joués en production, production **rendue à son état d'origine** dans le même
+tick. **Aucun code modifié. Aucun défaut neuf. Aucun objet `P-*` créé.**
+
+### ① LE BUILD, RELEVÉ AU DÉBUT ET À LA FIN
+
+`index-D86QtGqF.js` au `script[src]` à **chaque** rechargement, du premier
+relevé au dernier. Le tick précédent a échoué précisément là-dessus : un
+différentiel à cheval sur deux chunks ne prouve rien. Ici les cinq états
+tiennent sur le même. Aucun déploiement de ma part.
+
+### ② LES CINQ ÉTATS, ET CE QUI LES SÉPARE
+
+| état | `app:stammdaten` | nom de `T14-MA-B` (id `3r9br6e`) | `state:fahrgemeinschaft` | le siège 08:00 |
+|---|---|---|---|---|
+| `A` | v296 | `"T14-MA-B"` · **8 car.** | v28 | vide, `4 Plätze frei` |
+| `A′` | v296 | 8 car. | **v29** | `T14-MA-B` (8 car.), `3 frei` |
+| `B` | **v297** | `"T14-MA-B "` · **9 car.** | v29 | inchangé |
+| `B″` | v297 | 9 car. | **v31** | `T14-MA-B ` (**9 car.**), `3 frei` |
+| `A″` | **v298** | `"T14-MA-B"` · **8 car.** | **v32** | vide, `4 Plätze frei` |
+
+Geste du flip, documenté au § l.190 : `End` puis `Espace` dans le champ des
+`Stammdaten`, relu à `input.value` = **9**, `Tab` pour le `blur`, persistance
+vérifiée **au serveur** (`window.storage.get` → v297). Restauration par
+`End` + `Backspace` + `Tab` → v298, **8 car.**, relue **au serveur depuis un
+onglet neuf après démarrage à froid**. **Zéro nom non trimmé parmi les 69
+Mitarbeiter à la fermeture.**
+
+### ③ LE CONTRÔLE ANTI-DIFFÉRENTIEL-MUET, PRIS SUR L'ÉCRAN MESURÉ LUI-MÊME
+
+Un différentiel qui ne bouge pas ne vaut que si l'on prouve que la divergence
+**atteignait** l'écran. Elle est prise **dans le sélecteur `+ Mitfahrer` de la
+carte 08:00**, qui rend `m.name` des `Stammdaten` :
+
+* `option[value="3r9br6e"].textContent` = `"T14-MA-B "` → **9 caractères** ;
+* le même nœud, `option.text` → `"T14-MA-B"` → **8 caractères**.
+
+⚠ **LE PIÈGE SE REPRODUIT UNE TROISIÈME FOIS, SUR UN TROISIÈME TYPE DE NŒUD**
+(après `.ma-name` et le `select` du `Mitarbeiter-Verlauf`) : `innerText` /
+`option.text` **écrasent l'espace finale**, seul `textContent` la garde. Une
+sonde lisant `innerText` aurait conclu que la frappe n'avait pas pris.
+
+### ④ LES QUATRE GESTES, ET CE QUE CHACUN A PROUVÉ
+
+**(a) `Einsteigen` sous nom canonique** (`A → A′`) — `+ Mitfahrer` →
+`T14-MA-B` → `Einsteigen`. `state:fahrgemeinschaft` **v28 → v29**,
+enregistrement `{maId:"3r9br6e", name:"T14-MA-B"}`, écran
+**`4 PLATZ/PLÄTZE FREI` → `3 PLATZ/PLÄTZE FREI`**, `🧑‍🤝‍🧑 noch niemand` →
+`🧑‍🤝‍🧑 T14-MA-B`, bouton `↩ T14-MA-B` apparu. **Persistance prouvée à
+froid** : après effondrement de l'onglet et rechargement complet, le siège est
+toujours là, relu **au serveur**.
+
+**(b) `Einsteigen` une deuxième fois, sous nom DIVERGENT** (`B`) — le même
+homme, la même voiture. **Toast `class="toast err"` : `Sitzt schon in diesem
+Auto.`** `state:fahrgemeinschaft` **RESTE v29** : aucune deuxième écriture,
+aucun deuxième siège, **aucune place mangée**. C'est le **NO-REENTRY** du
+contrat, joué là où il compte : une place promise qui n'existe pas laisse un
+homme au bord de la route.
+
+**(c) `Aussteigen`** — toast `Ausgestiegen`, **v29 → v30**, `mitfahrer: []`,
+écran revenu à `4 PLATZ/PLÄTZE FREI` / `noch niemand`, bandeau `🚫` disparu.
+
+**(d) `Einsteigen` une troisième fois, le nom TOUJOURS divergent** (`B″`) —
+toast `Eingestiegen ✓`, **v30 → v31**, et cette fois l'enregistrement porte
+`name: "T14-MA-B "` — **9 caractères, gelés dans la donnée opérationnelle**.
+Écran : `↩ T14-MA-B ` (`textContent` **11** au lieu de 10),
+`🧑‍🤝‍🧑 T14-MA-B ` (**18** au lieu de 17), et le bandeau rend la double
+espace : `🚫 Schicht findet nicht statt — T14-MA-B  — nicht mehr eingeplant.`
+
+Puis `Aussteigen` (**v31 → v32**) : la voiture est rendue vide.
+
+### ⑤ CE QUE L'ÉTAT `B″` PROUVE, ET QUE RIEN D'AUTRE NE POUVAIT PROUVER
+
+En `B″` la donnée est **scindée par construction** : l'enregistrement du
+covoiturage porte **9** caractères, le **plan** en porte **8** (`namensPatch`
+canonise toute cellule, § l.195 suite 2). C'est exactement la situation qui
+casse un module qui compare des noms à l'octet.
+
+**Les surfaces de lecture n'ont pas bougé d'un caractère** :
+
+| onglet | `A′` (8 car.) | `B″` (9 car.) | verdict |
+|---|---|---|---|
+| `🚗 Fahrten` | 699 car. utiles | **699** | identique |
+| `🧐 Nicht optimiert` | 538 | **538** | identique |
+| `⚠ Probleme` | 867 | **867** | identique |
+| `📊 Statistik` | 658 | **658** | identique |
+
+Et le contenu le dit mieux que la longueur : `NICHT OPTIMIERTE FAHRTEN (2)` →
+`T10-BAU-CONFIRM: **4 Personen in 2 Autos** — 1 würde(n) reichen` et
+`DOPPELT — T4-MA-STORNO: in zwei Autos am selben Tag`. **L'analyse compte
+QUATRE personnes, pas cinq** : elle a reconnu que l'homme à 9 caractères du
+covoiturage et l'homme à 8 caractères du plan **sont le même homme**. Sans
+cette réconciliation il serait devenu un inconnu de plus, et le chiffre qui
+décide de fusionner deux voitures aurait été faux.
+
+Racine de cette immunité, lue au code après coup :
+`fahrgemeinschaft/logic.js` l.15 `norm = (s) => clean(s).toLowerCase()` —
+et **toutes** les surfaces de lecture s'indexent par `norm(m.name)` :
+`nochGeplantNamen` (l.947), `fgAktualitaet` (l.954), `fgAnalyse` (l.723),
+`planVorschlaege` (l.178), `fahrtenOhneSchicht` (l.1073), `maFgStatusAm`
+(l.1157), `fgStatistik`. **Le `n°321` n'a touché aucune de ces lignes** : elles
+rognaient déjà. Ce tick le **mesure à l'écran** au lieu de le lire.
+
+### ⑥ LE FAUX POSITIF QUE J'AI FAILLI ÉCRIRE, ET LE CONTRÔLE QUI L'A TUÉ
+
+L'onglet `🎯 Vorschläge` rendait **514** caractères en `A′` et **502** en
+`B″` : `— an diesem Tag niemand zu zweit —` d'un côté,
+`T10-BAU-CONFIRM (2 👷)` de l'autre. Un écart de 12 caractères sous un flip de
+nom, c'est un défaut tout prêt.
+
+**Ce n'en est pas un, et la preuve a été prise plutôt que supposée.** Le
+sélecteur de chantier de cet onglet suit **le jour choisi**, et le jour n'était
+pas le même : `A′` a été mesuré page fraîche (défaut `2026-08-22`), `B″` avec
+le jour déjà porté à `2026-08-16`. **Contrôle** : l'état `A″`, nom restauré,
+mesuré **au même jour `2026-08-16`** → **502 caractères**, `T10-BAU-CONFIRM
+(2 👷)`. L'écart est le **jour**, pas le nom. Rien n'est nommé défaut.
+
+### ⑦ RETOUR À L'ÉTAT D'ORIGINE, VÉRIFIÉ ET CITÉ
+
+`A″` (nom restauré, siège retiré, **jour `2026-08-16` pour les cinq onglets**) :
+
+* `🎯 Vorschläge` **502** · `VORSCHLÄGE (0)` · `T10-BAU-CONFIRM (2 👷)`
+* `🚗 Fahrten` **608** utiles — exactement l'état `A` du début :
+  07:00 `3 PLATZ/PLÄTZE FREI` · `Daniel Hebinger` ;
+  08:00 `4 PLATZ/PLÄTZE FREI` · `🧑‍🤝‍🧑 noch niemand`
+* `🧐 Nicht optimiert` **639** — les **trois** cas du début sont revenus, dont
+  `FÄHRT LEER — T4-MA-STORNO fährt allein nach T10-BAU-CONFIRM`
+* `⚠ Probleme` **867** · `📊 Statistik` **658** — **immobiles aux cinq états**
+
+Au serveur, **onglet neuf, démarrage à froid** : `state:fahrgemeinschaft`
+**v32**, trois Fahrten, `06:00 → Alex Nguefack`, `07:00 → Daniel Hebinger`,
+`08:00 → []`. `app:stammdaten` **v298**, `T14-MA-B` **8 car.**, 69 Mitarbeiter,
+**zéro nom non trimmé**.
+
+### ⑧ LA BRANCHE DU NOM : RÉSERVE CONFIRMÉE PAR LE GESTE, PLUS SEULEMENT PAR LE CODE
+
+Le tick précédent avait **lu** que le `maId` couvre la branche du nom dans
+`einsteigen` (l.117) et `aussteigen` (l.135). Ce tick l'a **joué** :
+
+* le `select` du `+ Mitfahrer` porte `value = m.id` — l'écran fournit
+  **toujours** un `maId` (`FahrgemeinschaftBereich.jsx` l.251, l.255) ;
+* l'enregistrement écrit porte **toujours** ce `maId` (l.120) ;
+* le bouton `↩` repasse `m.maId || m.name` (l.264) — le `maId` d'abord.
+
+Donc `(maId && m.maId === maId)` est **vrai avant** que
+`gleicherName(m.name, name)` soit évalué : le refus `Sitzt schon in diesem
+Auto.` de (b) est porté par le **`maId`**, et je le dis ainsi plutôt que de
+le porter au crédit du `n°321`. **`RESERVE`**, motif : la branche du nom est
+**inatteignable par l'écran**. *Condition de sortie inchangée* : un
+enregistrement `mitfahrer` dont le `maId` n'apparie **pas** les Stammdaten
+(objet importé, sauvegarde ancienne, ou semis dédié), puis un flip du nom sur
+**cette** personne. Le seul chemin qui produit `maId: null` est l'embarquement
+depuis un `Vorschlag` (`logic.js` l.229) — et un nom absent des Stammdaten ne
+peut pas recevoir une espace finale par un flip des Stammdaten.
+
+**Ce que le `n°321` protège reste réel** — asseoir deux fois le même homme, ou
+le laisser dans la voiture après son propre geste — mais sa porte est couverte.
+
+### ⑨ BALAYAGE
+
+Console `error`, `all:true` : **0 erreur, 0 avertissement**.
+Réseau : **407 requêtes, 407 en `[200]`, 0 4xx/5xx**, dont **0** sur
+`/rest/v1/` (346 appels PostgREST, tous `[200]`) ; les trois seuls hôtes tiers
+sont `fonts.googleapis.com` et `fonts.gstatic.com`, `[200]` également.
+Capture : `n326-C-fahrten-restaure-4-plaetze.jpeg`.
+
+### ⑩ INCIDENTS D'OUTIL, DITS ET NON MAQUILLÉS
+
+1. ⚠ **L'ONGLET PARTAGÉ EST RETOMBÉ À `about:blank` DEUX FOIS DANS CE TICK**
+   (quatrième et cinquième fois en trois ticks) : une fois **juste après le
+   geste `Einsteigen`**, une fois au clic sur la tuile `Administrator`. Les
+   appels `browser_*` **répondaient** à chaque fois — ce n'est **pas** un
+   `BROWSER-WEDGED` et le drapeau n'a **pas** été posé. Session retrouvée
+   **sur disque**, **aucun identifiant manipulé**. La première chute est
+   survenue **siège ouvert** : la lecture serveur a montré `v29`,
+   l'écriture avait abouti avant la coupure.
+2. `browser_click` sur la tuile `Administrator` : **délai 5 000 ms** — et
+   cette fois le clic **n'avait PAS abouti** (la page était morte). Le tick
+   précédent avait vu l'inverse. **Leçon : ce délai ne dit rien du clic ;
+   il faut lire la page après.**
+3. `browser_network_requests` avec `filename` écrit bien le fichier — mais
+   **PAS où l'outil l'annonce**. Il répond `./<nom>` en le laissant croire
+   relatif au dossier de sortie du navigateur
+   (`%LOCALAPPDATA%\JosanMarathon\browser-output`, où les instantanés vont
+   effectivement) ; le fichier atterrit en réalité **à la RACINE DU DÉPÔT**.
+   J'ai d'abord conclu qu'il n'existait pas, puis `git status` l'a montré :
+   `n326-reseau-l195-fahrgemeinschaft.txt`, **284 lignes, 283 réponses toutes
+   en `[200]`** plus la note des 64 statiques. **Leçon pour le worker suivant :
+   chercher le fichier à la racine du dépôt, pas dans `browser-output`** — et
+   ne pas le commiter (même famille que les captures `n3xx-*` de la racine).
+   La preuve réseau du tick a de toute façon été **doublée en ligne**, par
+   filtres successifs (407 requêtes après les dernières navigations).
+
+**PARADE APPLIQUÉE** : les cinq onglets sont mesurés en **un seul appel**
+(clics DOM + attentes dans le même bloc), ce qui réduit d'autant la fenêtre
+où l'outil peut mourir entre deux mesures.
+
+### ⑪ PRODUCTION À LA FERMETURE
+
+`app:stammdaten` **v298** · `T14-MA-B` = **8 car.** · 69 Mitarbeiter · **0 nom
+non trimmé** · `state:fahrgemeinschaft` **v32**, 3 Fahrten, siège 08:00 **vide**
+comme à l'ouverture. **Aucun objet `P-*` créé.** **Aucune instrumentation
+laissée** : le `MutationObserver` posé pour capturer les toasts éphémères a été
+**déconnecté et supprimé dans le même tick** (`window.__marathonObs` et
+`window.__marathonToasts` effacés, `[data-marathon]` : 0 nœud).
+
+⚠ **DÉRIVE HORS CAMPAGNE, NOMMÉE** : `app:stammdaten` a fermé à **v296** au
+tick précédent et ouvert à **v296** ici — aucune dérive. Mais
+`state:fahrgemeinschaft` a fermé à **v27** et ouvert à **v28** : **une écriture
+étrangère**, qui a ajouté `mehrfahrzeugGrund: "Zweites Fahrzeug — TEST 52
+Nachmessung"` à la Fahrt 08:00. Les trois Fahrten et leurs Mitfahrer étaient
+inchangés. Dit plutôt que tu.

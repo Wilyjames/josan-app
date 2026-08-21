@@ -5431,3 +5431,49 @@ avant la coupure**. Restauration passée **AVANT toute autre mesure**.
 **AUCUNE DÉRIVE HORS CAMPAGNE** — le tick précédent a fermé sur **v292**,
 celui-ci a ouvert sur **v292**. Les trois écritures du tick
 (292→293→294) sont **toutes les miennes**.
+
+## 22.08 — `l.195` ⓒ : ASSEOIR ET FAIRE DESCENDRE UN HOMME, SOUS DEUX NOMS
+
+**Corrélation** : `P-K195-20260822-001` (aucun objet créé ; objets touchés :
+Fahrt `4443f0cc-ef4d-4866-b29e-3a5732fad762`, Mitarbeiter `3r9br6e`).
+
+### DIFF 1 — `Einsteigen` sous nom canonique
+
+**BEFORE** `state:fahrgemeinschaft` **v28** · Fahrt 08:00 `mitfahrer: []` ·
+écran `4 PLATZ/PLÄTZE FREI` · `🧑‍🤝‍🧑 noch niemand` ·
+`🧐 Nicht optimiert` = **3 cas / 639 car.** (`3 Personen in 2 Autos`,
+`FÄHRT LEER`, `DOPPELT`).
+**ACTION** `+ Mitfahrer` → `T14-MA-B` (`3r9br6e`) → `Einsteigen`.
+**AFTER** **v29** · `mitfahrer: [{maId:"3r9br6e", name:"T14-MA-B"}]` ·
+`3 PLATZ/PLÄTZE FREI` · `🧑‍🤝‍🧑 T14-MA-B` · bouton `↩ T14-MA-B` ·
+bandeau **neuf** `🚫 Schicht findet nicht statt — T14-MA-B — nicht mehr
+eingeplant. Fahrt neu ordnen.` · `🧐 Nicht optimiert` = **2 cas / 538 car.**
+(`4 Personen in 2 Autos`, `DOPPELT`).
+**EXPECTED_CHANGES** la place, le nom du passager, le bouton de descente, et
+la disparition de `FÄHRT LEER` (la voiture n'est plus vide). Le bandeau `🚫`
+est **juste** : `T14-MA-B` n'est pas planifié sur `T10-BAU-CONFIRM` ce jour-là.
+**UNEXPECTED_CHANGES** **aucun**. `⚠ Probleme` (867) et `📊 Statistik` (658)
+n'ont pas bougé d'un caractère ; `app:stammdaten` n'a pas été écrit.
+
+### DIFF 2 — `Einsteigen` répété (NO-REENTRY), nom divergent
+
+**BEFORE** **v29**, un passager. **ACTION** même homme, même voiture,
+`Einsteigen`. **AFTER** **v29** — *aucune écriture*. Toast
+`class="toast err"` : `Sitzt schon in diesem Auto.`
+**EXPECTED_CHANGES** aucun. **UNEXPECTED_CHANGES** aucun. **La commande
+répétée ne produit pas un second effet.**
+
+### DIFF 3 — `Aussteigen`, puis `Einsteigen` sous nom divergent
+
+**v29 → v30** (`mitfahrer: []`, `4 frei`, bandeau `🚫` disparu) →
+**v30 → v31** (`mitfahrer: [{maId:"3r9br6e", name:"T14-MA-B "}]` — **9
+caractères**). L'écran gagne exactement un caractère invisible :
+`↩ T14-MA-B ` = **11** (contre 10), `🧑‍🤝‍🧑 T14-MA-B ` = **18** (contre 17),
+bandeau à double espace. **Les quatre onglets de lecture : identiques au
+caractère près.** **UNEXPECTED_CHANGES** aucun.
+
+### DIFF 4 — Retour
+
+**v31 → v32** (`mitfahrer: []`) et `app:stammdaten` **v297 → v298**
+(nom à 8 car.). État final relu **au serveur, onglet neuf, à froid** :
+identique à l'ouverture.

@@ -3103,3 +3103,28 @@ autorité sur un fait métier : c'est un utilitaire de semis. Il reste tenu au
 banc par le `n°321`.
 
 **`MATERIAL`** — non touché.
+
+## 22.08 — `l.195` ⓒ, COVOITURAGE
+
+**`IDENTITY`** — **LEVÉ À L'ÉCRAN, ET PAR LE CHEMIN LE PLUS DUR.** Le même
+homme est resté le même homme alors que sa fiche portait **9** caractères et
+que la donnée opérationnelle en portait **8** (état `B`), puis l'inverse
+(état `B″` : **9** dans la voiture, **8** dans le plan). Les quatre onglets de
+lecture ont rendu **exactement** les mêmes caractères aux deux états, et
+l'analyse a compté `4 Personen in 2 Autos` — **quatre, pas cinq**.
+
+**`STATUS`** — **LEVÉ.** Le siège ne peut pas être « occupé ici et libre
+là » : `4 frei → 3 frei → 3 frei → 4 frei`, en accord avec
+`state:fahrgemeinschaft` v28→v29→v31→v32 à chaque temps. La commande répétée
+n'a produit **aucune** transition (v29 immobile) : pas de siège fantôme.
+
+**`MONEY`** — non touché : aucune des surfaces jouées ne porte de montant
+(`ERSPARNIS GESCHÄTZT 0 km · 0 L · 0,00 €` aux cinq états, immobile).
+
+**`TIME`** — non touché ce tick.
+
+**`MATERIAL`** — non touché.
+
+**`SINGLE_SOURCE`** — **toujours OUVERT** (`Q15`), et ce tick **ne l'ouvre pas
+davantage** : `maId` (commandes) et `norm(name)` (lectures) sont deux usages
+d'un même fait, pas deux calculs concurrents. Versé à `DATA-LINEAGE`.

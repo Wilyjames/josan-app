@@ -1436,3 +1436,25 @@ vient du **plan** (chat, Stunden, Plan, deep-link).
 
 **Aucun code n'a été modifié ce tick** : ni banc, ni déploiement, ni arête
 d'impact nouvelle. `n°319` à `n°323` restent **`VALID`** / **`FRESH`**.
+
+## 22.08 — `l.195` ⓒ · COVOITERAGE JOUÉ (4 gestes, 5 onglets)
+
+| unité | verdict | fraîcheur | commit | build | profil / écran | fonctions traversées | faits | preuve |
+|---|---|---|---|---|---|---|---|---|
+| `fahrgemeinschaft#einsteigen` | **PASS-JOUÉ** | FRESH | `d07ee5a2` | `index-D86QtGqF.js` | Administrator ▸ `Fahrgemeinschaft ▸ 🚗 Fahrten` | `repository.js#einsteigen` (l.109), `freiePlaetze` | `state:fahrgemeinschaft` v28→v29→v31 | `4→3 PLATZ/PLÄTZE FREI`, toast `Eingestiegen ✓`, `SZENARIEN` § l.195 suite 6 ④ |
+| `fahrgemeinschaft#einsteigen` (NO-REENTRY) | **PASS-JOUÉ** | FRESH | `d07ee5a2` | idem | idem | garde l.117 | v29 **immobile** | toast `toast err` : `Sitzt schon in diesem Auto.` |
+| `fahrgemeinschaft#aussteigen` | **PASS-JOUÉ** | FRESH | `d07ee5a2` | idem | idem | `repository.js#aussteigen` (l.128) | v29→v30, v31→v32 | `3→4 PLATZ/PLÄTZE FREI`, `noch niemand`, toast `Ausgestiegen` |
+| `fahrgemeinschaft#fgAnalyse` | **PASS-JOUÉ** | FRESH | `d07ee5a2` | idem | onglet `🧐 Nicht optimiert` | `logic.js#fgAnalyse` (l.723) ∘ `norm` (l.15) | identité sous noms divergents | **538 car. identiques** en `A′` et `B″`, `4 Personen in 2 Autos` |
+| `fahrgemeinschaft#fgAktualitaet` + `#nochGeplantNamen` | **PASS-JOUÉ** | FRESH | `d07ee5a2` | idem | bandeau `🚫` de la carte | l.954, l.947 ∘ `norm` | plan (8 car.) vs voiture (9 car.) | bandeau rendu aux deux états, § l.195 suite 6 ④(d) |
+| `fahrgemeinschaft#fgStatistik` | **PASS-JOUÉ** | FRESH | `d07ee5a2` | idem | onglet `📊 Statistik` | `fgStatistik` | — | **658 car. immobiles aux cinq états** |
+| `fahrgemeinschaft#planVorschlaege` | **PASS-JOUÉ** | FRESH | `d07ee5a2` | idem | onglet `🎯 Vorschläge` | l.178 ∘ `norm` | `T10-BAU-CONFIRM (2 👷)` | **502 car.** en `B″` **et** en `A″` au même jour |
+
+**RÉSERVE (branche du nom)** : `einsteigen`/`aussteigen` ont **aussi** une
+branche `gleicherName` (correctif `n°321`). Elle est **inatteignable par
+l'écran** — le `select` fournit toujours un `maId` et l'enregistrement le
+porte toujours. Le refus mesuré est porté par le `maId`. Détail et condition
+de sortie : § l.195 suite 6 ⑧.
+
+**AUCUN `PASS` ANTÉRIEUR NE DEVIENT `STALE` (4)** : aucun fichier source n'a
+été modifié ce tick, aucun banc joué, aucun déploiement. `n°319` à `n°324`
+restent `VALID` / `FRESH`.
