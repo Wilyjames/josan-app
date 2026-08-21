@@ -928,7 +928,7 @@ le prouver.
 | **unité** | RETEST `P3` l.174 (file) — défaut **`n°314`**, deux sites |
 | **verdict** | ✅ **`PASS-JOUÉ`** |
 | **fraîcheur** | **FRESH** — rejoué **après** le déploiement final, sur le chunk chargé |
-| **commit de preuve** | `<commit de ce tick>` (code) — registres au commit suivant |
+| **commit de preuve** | **`1f0807ec`** (code : correctif + banc + i18n) · **`61c81094`** (registres) |
 | **build chargé** | **`index-CNyIFIOG.js`** (`Current Version ID 1f1059b2-db9a-473e-8c1a-051df3d38029`). Chunk intermédiaire `index-D8rRQgF0.js` : **aucun verdict ne repose dessus**, tout a été rejoué sur le final |
 | **profil / écran** | **Administrator** (session Disposition, sélecteur de profils) · `Material-QR` ▸ `🕓 Journal`, `📦 Artikel`, `📊 Übersicht` |
 | **fonctions traversées** | `material/logic.js#uebergabeUnterwegsMenge` · `#artikelStand` · `#mengeZahl` · `#normName` · `#uebergabeNochUnterwegs` · `material/repository.js#fehlschlagVerbuchen` · `#ausgabeStornieren` · `#bewegungBuchen` · `#materialTransfer` · `lib/frage.js#frage` · `components/Bestaetigen.jsx` (`details`, `white-space: pre-line`) · `i18n.js#tt` |
