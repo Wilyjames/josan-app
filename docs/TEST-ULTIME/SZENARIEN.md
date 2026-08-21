@@ -30377,3 +30377,150 @@ La contre-épreuve au centime appartient au flip `T4-MA-STORNO`, qui **n'a pas
 * **Le `401` du tick précédent** (`…key=eq.plan:week:11.08-17.08.36`) **n'est
   pas réapparu**, malgré de nombreux passages sur les mêmes écrans. Toujours
   non expliqué, toujours non promu en défaut.
+
+## RETEST `P0` l.190 — le défaut `n°321` corrigé → **TROIS SYMPTÔMES ÉTEINTS À L'ÉCRAN, DIFFÉRENTIEL COMPLET, PRODUCTION RESTAURÉE**
+
+**21.08.2026 · commit `11431731` · build `index-BjHbKn0X.js` (Version ID
+`e204218f-383d-4c37-9648-f97105d89bef`) · profil `Administrator` · différentiel
+A′ → B → A″ joué en production sur `T14-MA-B` (id `3r9br6e`).** Une seule chose
+changée par l'écran `Stammdaten` : une espace finale au nom canonique
+(`PATCH app_state?key=eq.app%3Astammdaten&version=eq.271 → [200]`), **restaurée
+dans le même tick** (`version=eq.272 → [200]`). **Ce sont les DEUX SEULES
+écritures du tick.** Aucun objet `P-*` créé, aucun compte touché.
+
+### ① LA CAUSE, TELLE QUE LE CODE L'A MONTRÉE — ET ELLE CORRIGE LE LEDGER
+
+Le § l.189 ④ écrivait : « clés posées **BRUTES** par `woche.js` l.351, lues
+canoniques ». **La lecture du code dit l'inverse, et le mécanisme reste le
+même** : `weekEinsaetze` l.247 fait DÉJÀ `clean(pd.gemeldet)` /
+`clean(pd.abgerechnet)`, donc `e.name` est **toujours propre** ; c'est le nom
+des **Stammdaten** qui arrive **BRUT**. La clé était donc **posée propre et
+demandée sale**. Le sens de la divergence change, le défaut non : les deux
+côtés ne s'accordaient pas. Le noter a une conséquence pratique — le correctif
+est un **no-op** du côté du plan, et un **vrai correctif** du côté Stammdaten.
+
+### ② LE CORRECTIF — UNE RÈGLE, DEUX VISAGES
+
+`lib/format.js` : `namensSchluessel` quand on **INDEXE**, `gleicherName` quand
+on **COMPARE** — et le second est **DÉFINI par le premier** :
+`gleicherName=(a,b)=>namensSchluessel(a)===namensSchluessel(b)`. Les deux ne
+peuvent donc plus diverger : c'était **très exactement le piège du `n°319`**,
+refermé cette fois à la racine. Sémantique **inchangée** (`clean`) : aucune
+règle métier inventée, la **casse reste distincte** (`Q15` gelée, et le banc
+l'asserte).
+
+### ③ LE TRI DES SITES — CE QUI A MANQUÉ AU `n°320`, FAIT ICI
+
+**22 fichiers touchés, chaque site LU AVANT D'ÊTRE CHANGÉ**, parce que la
+moitié des occurrences comparent deux noms d'une même liste canonique
+(inoffensif) et l'autre un canonique contre un saisi (le défaut).
+
+| forme | sites corrigés | ce qui était en jeu |
+|---|---|---|
+| **(b) clé d'index**, normalisée des DEUX côtés | `woche.js` (`perMA`, `maCount`, `weekAuslastung`, `ruheVerstoesse`) · `planungsAssistent.js` (`arbzgMap` + `kandidatScore`) · `einsatzsteuerung/logic.js` (`scoreBeitraege`) · `lohn/logic.js` (`berechneLohnMonat`, ses **deux** portes) · `LohnBereich.jsx` (l.148/396) · legacy `App.jsx` (`monthH`, `perMA` du Zahlen-Cockpit, la carte du `Lohn-Monat`, le `Verlauf` par MA, `auslChip`, `ruheChip`) | heures, charge, avertissements **ArbZG**, absences **payées**, comptage des personnes |
+| **(a) égalité**, passée à `gleicherName` | `nachweis.js` (6) · `lohn/logic.js` (`maVerlauf`, `maMonatDetail`) · `pruefassistent.js` · `LohnabzuegeTab.jsx` (3) · `LohnBereich.jsx` l.528 · `PruefassistentPanel.jsx` · `verwaltung/logic.js` l.549 · `bestaetigung` (`rueck.js`, `repository.js`, `UnbestaetigtBoard.jsx`) · `chat/repository.js` · `fahrgemeinschaft/repository.js` (2) · `FgVorschlaege.jsx` · `ln` (`kanal.js`, `anfrageRepository.js`, `management.js`) · `MaSonstigeAntraege.jsx` | Stundennachweis, **avances** et carburant retenus, solde de congés, confirmations, fils de chat, places de voiture, réclamations LN |
+
+⚠ **ÉCARTÉ, ET LE MOTIF EST ÉCRIT** : `bestaetigung/repository.js` l.502/523/528
+compare `e.name` à des **littéraux** de la semaine de démo (`"Franck Nami"`…).
+Aucune source divergente, donc aucun risque de famille : **non touché**.
+
+⭐ **UN TROISIÈME `maByName` DÉCOUVERT AU TRI** : `chat/repository.js` l.343
+portait sa propre copie locale, à l'octet près, pendant que l'autorité de
+`lib/lohn.js` répondait `gleicherName` depuis le `n°320`. C'est le `n°319` une
+**troisième** fois — et c'est le tri, pas le balayage, qui l'a trouvé.
+
+⚠ **DURCI AU PASSAGE, MÊME RACINE, ET C'EST DIT** : `pruefassistent.js`
+appariait une avance à une ligne de paie quand les **deux** portaient
+`mitarbeiterId = null`. `null === null` n'est pas une identité : chaque avance
+sans identifiant se collait à chaque homme inconnu des Stammdaten. Le banc
+l'asserte (⑥).
+
+### ④ LE VERDICT À L'ÉCRAN — LES TROIS SYMPTÔMES, B ≡ A′
+
+| mesure | ÉTAT A′ (nom intact) | ÉTAT B (nom divergent) | avant correctif (§ l.189 ③) |
+|---|---|---|---|
+| `Stunden ▸ VERLAUF` · `KW 34 · 17.08-23.08.26` | `2 Einsätze` · `15:00 h` | **`2 Einsätze` · `15:00 h`** | `0 Einsätze · 0:00 h`, onze semaines à zéro |
+| `Stunden ▸ URLAUB` · `Genommen 2026` | `2 Tage` + `GEBUCHT 5 · −3 VERDRÄNGT` | **`2 Tage` + `GEBUCHT 5 · −3 VERDRÄNGT`** | `5 Tage`, puce éteinte |
+| `Lohn (automatisch)` · ligne `T14-MA-B` | `2× OHNE SATZ` `🤒 3 KRANK` `🏖 2 URLAUB` · `2` · `15:00` | **identique, caractère pour caractère** | les deux puces disparues |
+
+**ET CE QUI NE BOUGE PAS, CITÉ AUSSI** : `NETTO-ARBEITSSTUNDEN · August 2026`
+= `15:00 h · 2 Einsätze`, `Stundenkonto −425:00 h`, `T14-MA-C 🤒 5 KRANK`
+(le contrôle interne), et la ligne de somme **au centime** :
+`Summe · 3 · 19:00 · 88,00 € · – · 88,00 € · −6,98 € · 81,02 €`.
+**UNE SEULE ligne pour `T14-MA-B`** — l'ancienne indexation en aurait fait deux.
+
+**LE VOISIN QUI PASSAIT DÉJÀ, REJOUÉ** (non-régression du `n°320`) : le `Plan`
+du salarié sous nom divergent — `3 Einsätze · 15:00 h`, `NÄCHSTE SCHICHT
+P-TEST48-ZUSCHLAG · So 23.08 · 18:00-02:00`, `Freie Tage` 4 (Mo 17, Di 18,
+Fr 21, Sa 22), `👥 Mit: T4-MA-STORNO` — **identique à l'état A′**.
+
+### ⑤ LE BANC `n321`, DEUX ÉTAGES, 24 CAS — ET SON ROUGE-AVANT MESURÉ
+
+`src/lib/__tests__/n321-der-name-als-schluessel.test.js`.
+
+* **UNIT** : l'autorité unique et son idempotence (dont le pin qui vérifie que
+  `gleicherName` passe bien **par** `namensSchluessel`) · `perMA` · `maCount` ·
+  `weekAuslastung` · `arbzgMap` · `belegteTageAusFakten` → `Genommen` ·
+  `berechneLohnMonat` · **MONEY au centime** · la **limite de casse** assertée.
+* **KETTE**, vrais modules voisins, frontière traversée **dans les deux sens** :
+  plan (`lib/woche`) → `kategorienAusDaten` (module lohn) →
+  `berechneLohnMonat` ; `berechneLohnMonat` → `pruefassistent` ;
+  `lib/planungsAssistent` → `modules/einsatzsteuerung` ; `Nachweis` ↔
+  `Lohn-Monat` ; `modules/verwaltung` → `modules/lohn`.
+* ⭐ **ROUGE-AVANT** : le banc joué contre le code de `HEAD` (correctif remisé
+  par `git stash`) rend **20 échecs sur 24**. Les **4 qui passent** sont
+  précisément les cas qui **REPRODUISENT** le défaut (`altIndex`, `altGleich`)
+  et doivent tenir des deux côtés.
+
+⚠ **DEUX PINS DE BANCS ANTÉRIEURS AJUSTÉS, INTENTION PRÉSERVÉE** — et il faut
+le lire, parce qu'ajuster un banc pour faire passer son propre correctif est
+exactement la faute qu'on ne veut pas :
+* `n190` ⑬ épinglait la chaîne `computeWeek(w).perMA[name]`. Son **intention**
+  est « ce lecteur appelle `computeWeek` SANS options, donc sur la base
+  *zählend* ». Le pin devient une regex sur la forme indexée + une assertion
+  NÉGATIVE (« il n'est pas passé en base *geplant* »). Rien n'est affaibli.
+* `n319` ⑩ épinglait `gleicherName=(a,b)=>clean(a)===clean(b)`. Son
+  **intention** est « une seule autorité ». Le pin vérifie désormais les
+  **deux** visages et l'**unicité de chacun** — il est plus fort qu'avant.
+
+### ⑥ MONEY — CE QUE LA PRODUCTION NE POUVAIT PAS CHIFFRER, LE BANC LE CHIFFRE
+
+`T14-MA-B` n'a **aucun taux** (`2× OHNE SATZ`, `0,00 €`) : à l'écran, le
+différentiel est **muet au montant**, et il l'est resté ce tick. Le banc
+(⑦) lui donne le taux réel de `T4-MA-STORNO`, **22,00 €/h** : 15 h travaillées
+→ `330,00 €` de Grundlohn, 40 h d'absences payées → `880,00 €` de catégories,
+**identiques au centime des deux côtés de la divergence**, alors que l'ancienne
+indexation produisait **DEUX lignes de paie**. `MONEY` est donc **prouvé au
+banc et au mécanisme** ; la démonstration **à l'écran** appartient toujours au
+flip `T4-MA-STORNO`, resté en file (`P1` l.191). **Ce n'est pas déguisé en
+`PASS` d'écran.**
+
+### ⑦ SANTÉ APRÈS RESTAURATION — MESURÉE, PAS SUPPOSÉE
+
+* **Nom relu après rechargement complet** : le bouton de la
+  `MITARBEITER-ANSICHT` rend `"TT14-MA-B"` — **8 caractères, aucune espace**.
+* **Console niveau `error` : 0.** Un seul message dans tout le journal, ni
+  erreur ni avertissement.
+* **Réseau `/rest/v1/` : 225 appels après rechargement, `225 × [200]`, ZÉRO
+  4xx/5xx**, zéro appel `/storage/`.
+* **ZÉRO écriture après la restauration** — le journal post-rechargement ne
+  contient que des `GET`.
+* **Le `401` du tick précédent** (`…key=eq.plan:week:11.08-17.08.36`) **n'est
+  pas réapparu** : cette clé est lue `[200]` (requêtes 106 et 234). Deux ticks
+  de suite sans lui. Toujours non expliqué, toujours **non promu en défaut**.
+
+### ⑧ CE QUI N'A PAS ÉTÉ REJOUÉ À L'ÉCRAN, ET CHAQUE MANQUE PORTE SON MOTIF
+
+Le correctif touche **22 fichiers**. **Trois** surfaces ont été mesurées à
+l'écran sous nom divergent (les trois symptômes), **une** en non-régression
+(le `Plan`). Les autres sont **vertes au banc et à la suite (8 897 cas)** mais
+**n'ont pas été vues à l'écran** :
+① le **bulletin de paie PDF** — le clic qui a tué le navigateur partagé le
+21.08, délibérément écarté, et de toute façon dû à la `P1` l.191 ;
+② la **pastille `Σ h/W`** et l'**avertissement ArbZG** du `Wochenplan`, ainsi
+que le **classement de l'assistant** (`scoreBeitraege`) ;
+③ le KPI **`Aktive Mitarbeiter`** du `Monat & Statistik` legacy ;
+④ les surfaces `bestaetigung` / `chat` / `fahrgemeinschaft` / `ln` du balayage
+de famille — vertes au banc, non rejouées.
+**Ces quatre passent en ligne neuve dans la file** : le tick est atomique, et
+la mesure des trois symptômes l'a rempli.

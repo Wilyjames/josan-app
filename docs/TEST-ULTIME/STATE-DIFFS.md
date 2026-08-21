@@ -5115,3 +5115,54 @@ correction : `Mit: T4-MA-STORNO` ×2 (l'homme n'est plus son propre collègue).
 Puis le nom est **restauré** à `"T14-MA-B"` (8 caractères,
 `PATCH …version=eq.268 → [200]`) et l'état A est **re-mesuré identique au
 caractère près**. Console niveau `error` : **0**.
+
+---
+
+## 21.08.2026 · `n°321` — différentiel A′ → B → A″ sur `T14-MA-B` (id `3r9br6e`)
+
+**BEFORE (A′)** — build `index-BjHbKn0X.js`, nom des Stammdaten
+`"T14-MA-B"` (**8** caractères) :
+
+| surface | valeur |
+|---|---|
+| `Stunden ▸ VERLAUF` (bascule `Woche`) | `KW 34 · 17.08-23.08.26` → `2 Einsätze` · `15:00 h` ; les dix autres semaines `0 · 0:00` (il n'y a d'Einsätze qu'en KW 34) |
+| `NETTO-ARBEITSSTUNDEN · August 2026` | `15:00 h` · `2 Einsätze · Gesamt 15:00 h` |
+| `Stunden ▸ URLAUB` | `Genommen 2026` = `2 Tage` + `GEBUCHT 5 · −3 VERDRÄNGT` ; `Stundenkonto −425:00 h` |
+| `Lohn (automatisch)` | `T14-MA-B` `2× OHNE SATZ` `🤒 3 KRANK` `🏖 2 URLAUB` · `2` · `15:00` · `0,00 €` · `–` · `0,00 €` · `–` · `0,00 €` |
+| — contrôle interne | `T14-MA-C` `🤒 5 KRANK` · `0` · `0:00` |
+| — somme | `Summe` · `3` · `19:00` · `88,00 €` · `–` · `88,00 €` · `−6,98 €` · `81,02 €` |
+| `Plan` du salarié | `3 Einsätze · 15:00 h` · `NÄCHSTE SCHICHT P-TEST48-ZUSCHLAG So 23.08 18:00-02:00` · `Freie Tage` 4 |
+
+**ACTION** — une seule chose changée, par l'écran `VERWALTUNG ▸ Stammdaten` :
+une **espace finale** ajoutée au nom canonique (gestes : clic dans le champ,
+`End`, `Space`, `Tab`). `input.value` relu = `"T14-MA-B "` (**9** caractères).
+Écriture : `PATCH /rest/v1/app_state?key=eq.app%3Astammdaten&version=eq.271
+&select=version → [200]`. **Le plan n'a pas été touché.**
+
+**AFTER (B)** — nom divergent, MÊME build :
+
+| surface | valeur | ≡ A′ ? |
+|---|---|---|
+| `Stunden ▸ VERLAUF` · `KW 34` | `2 Einsätze` · `15:00 h` | ✅ |
+| `NETTO-ARBEITSSTUNDEN · August 2026` | `15:00 h` · `2 Einsätze` | ✅ |
+| `Genommen 2026` | `2 Tage` + `GEBUCHT 5 · −3 VERDRÄNGT` | ✅ |
+| `Stundenkonto` | `−425:00 h` | ✅ |
+| `Lohn (automatisch)` · `T14-MA-B` | `2× OHNE SATZ` `🤒 3 KRANK` `🏖 2 URLAUB` · `2` · `15:00` — **UNE seule ligne** | ✅ |
+| `Summe` | `3 · 19:00 · 88,00 € · – · 88,00 € · −6,98 € · 81,02 €` | ✅ **au centime** |
+| `Plan` du salarié | `3 Einsätze · 15:00 h` · `NÄCHSTE SCHICHT P-TEST48-ZUSCHLAG` · `Freie Tage` 4 | ✅ |
+| bouton de la `MITARBEITER-ANSICHT` | `"TT14-MA-B "` — **la divergence était bien active** | (témoin) |
+
+**EXPECTED_CHANGES** : **aucun**. C'est l'énoncé même du correctif — une espace
+au nom des Stammdaten ne doit plus rien changer nulle part.
+
+**UNEXPECTED_CHANGES** : **aucun** sur les surfaces mesurées.
+
+**RESTAURATION (A″)** — `End`, `Backspace`, `Tab` ; `input.value` relu =
+`"T14-MA-B"` (**8** caractères) ; écriture `…&version=eq.272 → [200]`. Puis
+**rechargement complet** (`?verif=n321`) et re-lecture depuis le serveur :
+bouton = `"TT14-MA-B"`, ligne `Lohn (automatisch)` et `Summe` **identiques à
+A′, caractère pour caractère**. Console `error` **0** ; **225 `/rest/v1/` tous
+`[200]`** ; **zéro écriture** après le rechargement.
+
+⚠ **LES DEUX SEULES ÉCRITURES DU TICK** : `version=eq.271` (le flip) et
+`version=eq.272` (la restauration). Rien d'autre n'a été écrit en production.

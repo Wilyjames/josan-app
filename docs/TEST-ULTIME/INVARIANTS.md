@@ -2828,3 +2828,36 @@ espace finale au nom canonique, restaurée dans le même tick.
   il faut normaliser la clé des deux côtés. Condition de levée inchangée :
   **`Q15`** pour la casse, plus le tri des sites du § l.189 ⑤.
 * `MATERIAL`, `STATUS` : hors champ de ce défaut.
+
+---
+
+## 21.08.2026 · `n°321` corrigé — ce que les invariants deviennent
+
+* **`TIME` — VIOLATION LEVÉE, MESURÉE À L'ÉCRAN.** Les onze semaines du
+  `Verlauf` rendues invisibles par une espace sont revenues :
+  `KW 34 · 2 Einsätze · 15:00 h` **des deux côtés** du différentiel
+  (build `index-BjHbKn0X.js`, commit `11431731`). L'heure travaillée a de
+  nouveau **une seule destination**, quel que soit le nom sous lequel on la
+  demande.
+* **`IDENTITY` — VIOLATION LEVÉE SUR LES TROIS SURFACES MESURÉES.** Le même
+  homme rend la **même** réponse au `Verlauf`, au solde de congés et à la
+  ligne de paie. ⚠ **Levée PARTIELLE** : le balayage touche 22 fichiers, quatre
+  écrans seulement ont été rejoués — le reste attend la `P1` l.192.
+* **`MONEY` — MÉCANISME PROUVÉ, MONTANT PROUVÉ AU BANC, PAS ENCORE À L'ÉCRAN.**
+  À l'écran l'argent est **immobile au centime** (`88,00 €`, `−6,98 €`,
+  `81,02 €`) — mais `T14-MA-B` n'a **aucun taux**, donc cet écran ne peut rien
+  démontrer sur les euros. Le banc `n321` ⑦ le démontre : à `22,00 €/h`,
+  `330,00 €` de Grundlohn et `880,00 €` d'absences payées, **identiques au
+  centime** des deux côtés de la divergence, là où l'ancienne indexation
+  produisait **deux lignes de paie**. **La preuve d'écran au centime reste
+  due** — flip `T4-MA-STORNO`, file `P1` l.191. **Ce n'est pas un `PASS`
+  d'écran de `MONEY` et ce n'est pas déguisé.**
+* **`SINGLE_SOURCE` — RENFORCÉ, MAIS TOUJOURS OUVERT.** Renforcé : la question
+  « est-ce le même homme ? » ne peut plus se dédoubler *entre comparer et
+  indexer*, puisque `gleicherName` **dérive** de `namensSchluessel` — et un
+  **troisième** `maByName` local (`chat/repository.js` l.343) a été ramené sous
+  l'autorité. Toujours ouvert : `kraftstoff/hooks.js` l.195 et
+  `einsatzsteuerung/logic.js` l.46 restent **insensibles à la casse** quand
+  l'autorité y est sensible. Condition de levée inchangée : **`Q15`**, chez
+  Wilfrid.
+* `MATERIAL`, `STATUS` : hors champ de ce défaut.

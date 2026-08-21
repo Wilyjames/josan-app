@@ -3189,3 +3189,40 @@ seulement au banc.
 « un lecteur compare un nom ». Ce tick en ajoute une classe distincte —
 « un lecteur INDEXE par un nom ». Elles se corrigent autrement, et un
 balayage qui ne cherche que des opérateurs ne les voit pas.
+
+---
+
+## 21.08.2026 · `n°321` — la classe d'arête « indexe par un nom » a maintenant son nœud
+
+**NŒUD NEUF, ET IL EST L'AUTORITÉ** :
+`lib/format.js#namensSchluessel` — « la clé sous laquelle une personne est
+rangée ». `lib/format.js#gleicherName` **en dérive** : l'arête entre les deux
+est de type *définition*, pas de type *convention* — c'est ce qui interdit
+désormais leur divergence (le piège du `n°319`).
+
+**ARÊTES « INDEXE PAR UN NOM » — écrivain de clé → lecteur de clé** (toutes
+placées sous le nœud d'autorité par le commit `11431731`) :
+
+| clé | posée par | demandée par | écran |
+|---|---|---|---|
+| `perMA[nom]` | `woche.js#computeWeek` l.351 | `App.jsx` l.9351 (`Verlauf` du MA) · `App.jsx` l.4583 (Wochenbilanz) | `Mitarbeiter ▸ Stunden ▸ VERLAUF` ⭐ mesuré |
+| `weekAuslastung[nom]` | `woche.js` l.433 | `App.jsx#auslChip` · `kandidatScore` · `scoreBeitraege` | pastille `Σ h/W` du `Wochenplan` |
+| `arbzg["nom\|jour"]` | `planungsAssistent.js#arbzgMap` | `App.jsx` l.3347 · `kandidatScore` · `scoreBeitraege` | avertissement **ArbZG** du `Wochenplan` |
+| `ruheJeTag["nom\|kw\|jour"]` | `App.jsx` l.2512 ∘ `woche.js#ruheVerstoesse` | `App.jsx#ruheChip` | pastille **repos < 11 h** |
+| `monthH[nom]` | `App.jsx` l.2467 | `App.jsx` l.3347 | charge du mois du candidat |
+| `map[nom]` de `berechneLohnMonat` | `lohn/logic.js` l.239 (**cellule**) **et** l.266 (**Stammdaten**) | `LohnBereich.jsx` · `pruefassistent.js` · `LohnabzuegeTab.jsx` · exports CSV/DATEV | `Lohn (automatisch)` ⭐ mesuré |
+| `katsJeMa[nom]` | `LohnBereich.jsx` l.148 | `LohnBereich.jsx` l.396 | puces `🤒 KRANK` / `🏖 URLAUB` ⭐ mesuré |
+| `m[nom]` du `Lohn-Monat` legacy | `App.jsx` l.6828 (**cellule**) **et** l.6856 (**Stammdaten**) | `App.jsx` `Object.entries(rows)` + CSV/DATEV | `Lohn-Monat` legacy |
+| `perMA[nom]` du Zahlen-Cockpit | `App.jsx` l.4738 | `App.jsx` l.4773 + KPI `maN` | `Monat & Statistik` |
+
+⭐ **CE QUE CE TICK APPREND SUR LE GRAPHE, ET QUI VAUT POUR LA SUITE** : quand
+une carte est remplie par **DEUX portes** (`berechneLohnMonat`, le `Lohn-Monat`
+legacy), l'arête à surveiller n'est pas *écrivain → lecteur* mais
+**écrivain ↔ écrivain** : deux portes qui posent la même carte sous deux
+conventions produisent un objet métier **dédoublé**, et aucun lecteur ne peut
+le rattraper. Les deux sites du tick sont de cette forme.
+
+**ARÊTE `chat/repository.js#maByNameSafe` → `lib/lohn.js#maByName`** : la copie
+locale a été ramenée sous l'autorité. **Troisième** occurrence de ce motif
+(après `n°276` et `n°319`) — chercher les `find(m => m.name === …)` locaux est
+donc une **sonde permanente**, pas un balayage ponctuel.

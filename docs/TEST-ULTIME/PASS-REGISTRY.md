@@ -1167,3 +1167,56 @@ posée par le `n°319` **n'est pas levée** — elle est **précisée** : trois
 définitions coexistent (`format.js#gleicherName` sensible à la casse,
 `kraftstoff/hooks.js` l.195 et `einsatzsteuerung/logic.js` l.46 insensibles).
 Condition de levée = **`Q15`**, chez Wilfrid.
+
+---
+
+## RETEST `P0` l.190 — `n°321` · **PASS-JOUÉ** · freshness **FRESH** · 21.08.2026
+
+* **unité** : RETEST `P0` l.190 (correction du défaut `n°321`) — type RETEST.
+* **verdict** : `PASS-JOUE` — trois symptômes éteints à l'écran, différentiel
+  A′ → B → A″ complet, production restaurée et re-vérifiée après rechargement.
+* **commit de preuve** : `11431731` · **build chargé** : `index-BjHbKn0X.js`
+  (relu au `script[src]`) · **Version ID** :
+  `e204218f-383d-4c37-9648-f97105d89bef`.
+* **profils / écrans pivots** : `Administrator` — `VERWALTUNG ▸ Stammdaten`
+  (le flip), `VERWALTUNG ▸ Lohn (automatisch)` (la ligne et ses puces),
+  `MITARBEITER-ANSICHT ▸ T14-MA-B ▸ Stunden` (VERLAUF + URLAUB),
+  `MITARBEITER-ANSICHT ▸ T14-MA-B ▸ Plan` (non-régression).
+* **modules / nœuds traversés** : `lib/format.js#namensSchluessel` (NEUF) ·
+  `lib/format.js#gleicherName` · `lib/woche.js#computeWeek` ·
+  `lib/woche.js#weekAuslastung` · `lib/woche.js#ruheVerstoesse` ·
+  `lib/planungsAssistent.js#arbzgMap` / `#kandidatScore` ·
+  `modules/einsatzsteuerung/logic.js#scoreBeitraege` ·
+  `modules/lohn/logic.js#berechneLohnMonat` / `#maVerlauf` / `#maMonatDetail` ·
+  `modules/lohn/nachweis.js` · `modules/lohn/pruefassistent.js#lohnZeilenAus` ·
+  `modules/verwaltung/logic.js#belegteTageAusFakten` ·
+  `modules/lohn/components/LohnBereich.jsx` · `legacy/App.jsx`.
+* **faits d'autorité utilisés** : « ce nom désigne-t-il le même homme ? » —
+  autorité unique `lib/format.js`, désormais sous DEUX visages liés par
+  construction. `weekEinsaetze` l.247 (`e.name` est déjà `clean`) ; le nom des
+  Stammdaten est libre et **non normalisé**.
+* **valeurs citées (B ≡ A′)** : `KW 34 · 2 Einsätze · 15:00 h` ·
+  `Genommen 2026 · 2 Tage · GEBUCHT 5 · −3 VERDRÄNGT` ·
+  `T14-MA-B 2× OHNE SATZ 🤒 3 KRANK 🏖 2 URLAUB · 2 · 15:00` ·
+  `Summe 3 · 19:00 · 88,00 € · −6,98 € · 81,02 €` ·
+  `Plan : 3 Einsätze · 15:00 h · Freie Tage 4`.
+* **empreinte des sources** : 22 fichiers `src/**` modifiés au commit
+  `11431731` ; banc `src/lib/__tests__/n321-der-name-als-schluessel.test.js`
+  (24 cas, **rouge-avant 20/24** contre `HEAD` d'avant correctif).
+* **santé** : console `error` **0** · **225 `/rest/v1/` tous `[200]`** · zéro
+  `/storage/` · **zéro écriture** après restauration.
+* ⚠ **PORTÉE DE CE `PASS`, ET ELLE EST BORNÉE** : il couvre les **trois
+  symptômes mesurés** et **un** voisin. Les autres surfaces du balayage sont
+  **vertes au banc seulement** et sont enfilées en `P1` l.192 — **elles ne sont
+  pas couvertes par ce `PASS`**.
+
+### Passes rendus `STALE` par ce commit — et pourquoi aucun ne l'est
+
+Le correctif est un **élargissement pur** (`clean` des deux côtés) : aucun cas
+auparavant reconnu ne cesse de l'être. Les `PASS` du `n°320` (l.188, l.189)
+portent sur des surfaces **rejouées ou bornées** ci-dessus ; ils restent
+`VALID`. **Une exception nommée** : le durcissement de `pruefassistent.js`
+(`null === null` n'est plus une identité) est **restrictif** — aucun `PASS`
+existant ne s'appuyait sur cet appariement (aucune preuve d'écran ne le cite),
+mais il est consigné ici pour que la prochaine mesure du `Prüfassistent` le
+sache.
