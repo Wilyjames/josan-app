@@ -3362,3 +3362,46 @@ preuve différentielle) : `Bestätigungen`, `Durchführung`, `Wochenplan`,
 
 **AUCUNE ARÊTE NOUVELLE, AUCUNE ARÊTE INVALIDÉE** : aucun code modifié ce
 tick.
+
+
+---
+
+## 21.08 (suite 2) — UNE ARÊTE DE TYPE NEUF : **PORTE D'ENTRÉE QUI CANONISE**
+
+Le graphe ne contenait jusqu'ici que des arêtes de **lecture** (qui compare,
+qui indexe, qui fabrique une clef). Celle-ci est une arête d'**écriture**, et
+elle change ce qu'il faut aller chercher :
+
+```
+frappe écran (cellule GEMELDET ALS)      "T14-MA-B "   9 car.
+        ▼
+App.jsx#setP (l.3072)
+        ▼
+einsatzsteuerung/logic.js#zellenEntscheidung (l.3058)
+        │   ID_FELD["gemeldet"] -> vrai
+        ▼
+einsatzsteuerung/logic.js#namensPatch (l.149-158)
+        │   v = clean(wert)              -> "T14-MA-B"
+        │   e = eintragFuerWert(sd, v)   -> la fiche
+        │   RETOURNE  { gemeldet: e.name, maId: e.maId }   <-- CANONISE + IDENTIFIE
+        ▼
+plan:week:17.08-23.08.26   ["150 SA","T14-MA-B","","","3r9br6e",""]   8 car.
+        ▼
+lib/woche.js#weekEinsaetze -> #weekAuslastung (l.451, clé namensSchluessel)
+        ▼
+App.jsx#auslChip (l.2481, demande namensSchluessel)  ->  "Σ 22:30 h/W"   ✅
+```
+
+**CE QUE CETTE ARÊTE APPREND AU GRAPHE** : chercher les défauts d'identité
+uniquement du côté **lecture** est insuffisant dans les deux sens. Ici, la
+porte d'écriture rend une classe entière de différentiels **non producible** —
+donc **impossible à prouver par l'écran**, et il faut le dire au lieu de
+promettre une preuve qu'on ne pourra pas rendre.
+
+**RETOMBÉE NOMMÉE** (l.158) : un nom qui **ne résout vers personne** est
+stocké **brut**. C'est le seul chemin par lequel un nom divergent peut encore
+entrer dans une cellule ; il reste couvert **à l'autre étage** par
+`namensSchluessel`, aux deux bouts.
+
+**AUCUN CODE MODIFIÉ** : aucune arête invalidée, aucun `PASS` rendu
+`STALE`.

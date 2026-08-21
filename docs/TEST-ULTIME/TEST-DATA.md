@@ -941,3 +941,42 @@ Le champ `Stammdaten` persiste **au `blur`**, sans `Speichern` : le miroir
 v286. Et sur **413 requêtes** capturées pendant un tick à **trois écritures**
 (v285→286→287), **aucun `PATCH` n'apparaît** — `window.storage.set` ne passe
 pas par ce panneau.
+
+
+---
+
+## 21.08 (suite 2) — LE PLAN EST STOCKÉ EN TUPLES, ET DEUX FRAPPES ONT ÉCRIT
+
+### ⚠ FORME DE STOCKAGE — À SAVOIR AVANT DE SONDER `plan:week:*`
+
+Le blob **ne contient pas** de clés `gemeldet` / `abgerechnet` / `maId`.
+Une sonde qui les cherche par nom de propriété **ne trouve rien** et conclut à
+tort que la semaine est vide (piège rencontré ce tick). La forme réelle est un
+**tuple compact** :
+
+```
+["150 SA","T14-MA-B","","","3r9br6e",""]     <- funktion, gemeldet, abgerechnet, ?, maId, ?
+["100 SI","T14-MA-B","","","3r9br6e",""]
+["200 ARB","Danel","","","edjj4rr",""]
+```
+
+La sonde qui marche cherche des **valeurs** dans des tableaux, pas des clés
+dans des objets. Taille du blob de la semaine : **3 895 caractères**.
+
+### ⚠ DEUX FRAPPES = DEUX ÉCRITURES, MÊME QUAND RIEN NE CHANGE
+
+`plan:week:17.08-23.08.26` : **228** (ouverture) → **229** (dépliage de la
+carte) → **231** (deux tentatives de frappe). **Le dépliage d'une carte écrit**,
+et une frappe canonisée **écrit aussi**. Conséquence de méthode : un écart de
+version entre deux relevés **ne prouve pas** qu'une valeur a changé, et une
+valeur inchangée **ne prouve pas** qu'aucune écriture n'a eu lieu.
+
+### ⚠ CE QUI N'EST PAS UN PIÈGE, ET QU'IL NE FAUT PAS ÉCRIRE COMME TEL
+
+Les deux gestes (`browser_press_key` sur champ focalisé, puis
+`browser_type`/`fill` sur sélecteur stable) ont **tous deux atteint** le
+gestionnaire React — la double incrémentation de version le prouve. Le champ
+est revenu à 8 caractères **parce que l'application canonise**, pas parce que
+la frappe s'est perdue.
+
+**AUCUN OBJET `P-*` CRÉÉ.** `P-RETEST192-SAKRA` reste conservé.

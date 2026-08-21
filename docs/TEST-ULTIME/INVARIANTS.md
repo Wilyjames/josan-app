@@ -2998,3 +2998,35 @@ qui l'explique** qui s'éteignait, et elle tient désormais sous nom divergent.
 tick ne le touche.
 
 **`MATERIAL`** — non touché ce tick.
+
+
+---
+
+## 21.08 (suite 2) — `TIME` : LA CHARGE DE LA SEMAINE NE PEUT PAS SE SCINDER
+
+**`TIME`** — la pastille `Σ h/W` reste **`Σ 22:30 H/W`** (`T14-MA-B`) et
+**`Σ 7:30 H/W`** (`Danel`), vertes, avant et après deux tentatives d'écrire
+un nom divergent dans la cellule du plan. En-tête de semaine inchangé :
+`✓ 1/4 bestätigt · 22:30 h` · `🕒 45:00 h geplant · Lohn ≈ 256,75 €`.
+
+**Ce n'est pas une preuve différentielle** — le différentiel est **non
+producible** — mais la conservation est **structurellement établie à deux
+étages**, et les deux sont lus au code :
+
+1. `namensPatch` (`einsatzsteuerung/logic.js` l.149-158) canonise à
+   l'entrée : ce qui est stocké est `e.name` + `e.maId`, pas ce qui est
+   frappé. **Mesuré** : blob `plan:week` v231, aucune espace, 4 occurrences
+   toutes à 8 caractères.
+2. Si un nom brut passait quand même (retombée l.158, semaine ancienne, fiche
+   renommée après), `weekAuslastung` **pose** ses clés avec
+   `namensSchluessel` (`woche.js` l.451) et `auslChip` les **demande** avec
+   `namensSchluessel` (`App.jsx` l.2481). **Les deux bouts normalisent.**
+
+**`IDENTITY`** — renforcé, et d'une manière neuve : la cellule de plan ne
+porte pas seulement le nom canonique, elle porte le **`maId`**. L'identité
+n'est donc pas seulement réparée à la lecture ; elle est **fixée à
+l'écriture**.
+
+**`MONEY`** — `Lohn ≈ 256,75 €` sur la semaine, immobile. **`STATUS`** —
+`✓ 1/4 bestätigt` immobile. **`SINGLE_SOURCE`** — inchangé, toujours
+**OUVERT** (`Q15`). **`MATERIAL`** — non touché.

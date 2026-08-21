@@ -31234,3 +31234,170 @@ a besoin. À retirer quand la ligne se fermera.
 `state:conf2` v43 et `plan:week:17.08-23.08.26` v228 **non écrits** de ce
 tick. **Aucun flip ouvert. Aucun objet `P-*` créé ce tick.** Aucun code
 modifié, donc **aucun déploiement, aucun banc, aucun `PASS` rendu `STALE`**.
+
+---
+
+## RETEST `P1` l.195 (suite 2) — `Σ h/W`, ArbZG, CLASSEMENT DE L'ASSISTANT → **LE DIFFÉRENTIEL EST IMPOSSIBLE À PRODUIRE PAR L'APPLICATION, ET C'EST LA RÉPONSE**
+
+**Curseur** : file `RETEST-QUEUE` l.195, `P1`, `OPEN`, inchangé.
+**Unité jouée** : le point ① restant, marqué **`P1` de SÉCURITÉ** — un candidat
+dont le nom diverge paraîtrait **sans charge et sans avertissement**, donc
+remonterait **en tête** du classement de l'assistant.
+**Geste prescrit par la file** : poser l'espace **DANS UNE CELLULE du plan**,
+et non dans la fiche (le tick précédent avait établi que le flip des
+`Stammdaten` est **muet** sur cette surface : les deux bouts viennent du plan).
+
+### ① ÉTAT `A`, RELEVÉ CELLULE PAR CELLULE
+
+⚠ **Le piège documenté est réel** : les blocs du `Wochenplan` sont **repliés**
+par défaut ; tant que la carte du jour n'est pas cliquée,
+`input.k2-in.cell` n'existe pas (**0** avant le clic, **4** après).
+
+`Wochenplan` → `KW 34 · 17.08-23.08.26` → carte du vendredi
+`P-RETEST192-SAKRA` dépliée :
+
+| cellule | valeur | pastille `wchip` | couleur |
+|---|---|---|---|
+| 0 — `GEMELDET ALS` | `"T14-MA-B"` · 8 car. | **`Σ 22:30 H/W`** | vert `rgb(62,122,76)` |
+| 1 — `ABGERECHNET ALS` | `""` | — | — |
+| 2 — `GEMELDET ALS` | `"Danel"` · 5 car. | **`Σ 7:30 H/W`** | vert `rgb(62,122,76)` |
+| 3 — `ABGERECHNET ALS` | `""` | — | — |
+
+Titre de la pastille : `Auslastung diese Woche — Referenz ArbZG 48 h/W`.
+En-tête de semaine : `✓ 1/4 bestätigt · 22:30 h` ·
+`🕒 45:00 h geplant · Lohn ≈ 256,75 €`.
+Autres pastilles de la carte, citées : `⚙ 77% · BEOBACHTEN`
+(« 2 nicht bestätigt: T14-MA-B, Danel »), `✔ NICHT ABSCHLIESSBAR`,
+`3× NICHT BEURTEILBAR`.
+`plan:week:17.08-23.08.26` : **v229** au moment du relevé.
+
+### ② LE FLIP A ÉTÉ TENTÉ DEUX FOIS, PAR DEUX GESTES DIFFÉRENTS — ET L'APPLICATION L'A REFUSÉ
+
+**Tentative 1** — `browser_press_key(' ')` sur la cellule 0 focalisée, caret en
+fin de valeur. Relecture : **`"T14-MA-B"`, 8 caractères**.
+**Tentative 2** — `browser_type` (`fill`) avec la chaîne complète
+`"T14-MA-B "` sur un sélecteur stable. Relecture : **`"T14-MA-B"`,
+8 caractères**.
+
+⚠ **LES DEUX GESTES ONT BIEN ATTEINT LE GESTIONNAIRE** — ce n'est pas un clic
+perdu : `plan:week:17.08-23.08.26` est passé de **v229 à v231**, soit
+**exactement deux écritures pour deux tentatives**. L'application a **écrit**,
+et ce qu'elle a écrit n'est pas ce qui a été frappé.
+
+### ③ LA RAISON, LUE AU CODE — ET C'EST UNE PORTE D'ENTRÉE, PAS UN BUG
+
+`setP` (`App.jsx` l.3072) → `zellenEntscheidung`
+(`einsatzsteuerung/logic.js` l.3048) → **l.3058** :
+
+```
+const patch = ID_FELD[f] ? namensPatch(stammdaten, f, wert) : { [f]: wert };
+```
+
+`gemeldet` **est** un `ID_FELD`. Donc `namensPatch`
+(`einsatzsteuerung/logic.js` l.149-158) :
+
+```
+const v = clean(wert);                     // "T14-MA-B " -> "T14-MA-B"
+const e = eintragFuerWert(sd, v);
+if (e) return { [feld]: e.name, [idf]: e.maId };   // <-- LE NOM DES STAMMDATEN
+return { [feld]: wert, [idf]: idFuerName(sd, v) }; // <-- brut, si rien ne résout
+```
+
+**Ce qui est stocké n'est pas ce qui est frappé : c'est `e.name`, le nom
+canonique des `Stammdaten`, accompagné de son `maId`.** Une cellule de plan ne
+peut donc pas porter, pour une personne connue, un nom qui diverge de sa fiche.
+
+### ④ VÉRIFIÉ À LA DONNÉE, PAS SEULEMENT À L'ÉCRAN
+
+`plan:week:17.08-23.08.26` **v231**, blob sérialisé (3 895 caractères) :
+
+* **`avecEspace = false`** — la chaîne `"T14-MA-B "` **n'apparaît nulle part**
+  dans la semaine ;
+* 4 occurrences de `T14-MA-B`, **toutes à 8 caractères** ;
+* le plan est stocké en **tuples compacts**, pas en objets nommés — utile à
+  savoir, un explorateur qui cherche une clé `gemeldet` ne trouve rien :
+  `["150 SA","T14-MA-B","","","3r9br6e",""]` ·
+  `["100 SI","T14-MA-B","","","3r9br6e",""]` ·
+  `["200 ARB","Danel","","","edjj4rr",""]`.
+
+**Le `maId` est là, à côté du nom.** C'est la seconde moitié de la porte : la
+cellule ne garde pas seulement le bon nom, elle garde l'identifiant.
+
+### ⑤ VERDICT — `RESERVE`, AVEC SON MOTIF ET SA CONDITION DE SORTIE
+
+**Ce n'est pas un `PASS-JOUÉ`** : aucun nom divergent n'a jamais été rendu sur
+cette surface, donc rien n'a été prouvé *par différentiel*.
+**Ce n'est pas un saut silencieux** : la raison est mesurée, à l'écran et à la
+donnée, et elle est structurelle.
+
+**MOTIF** : le différentiel demandé est **non producible par l'application**.
+La porte d'entrée `namensPatch` ∘ `eintragFuerWert` canonise toute valeur
+frappée qui résout vers une fiche.
+
+**ET LA SÉCURITÉ EST TENUE À DEUX ÉTAGES, PAS À UN.** C'est ce qui permet de
+réserver sans inquiétude :
+
+1. **La porte d'entrée** — une cellule ne peut pas recevoir un nom divergent
+   pour une personne connue (mesuré ci-dessus).
+2. **La lecture, si jamais un nom brut passait** — et il le peut, par trois
+   chemins que le code nomme : la **retombée l.158** (un nom qui ne résout
+   vers personne est stocké **brut**), une **semaine ancienne** écrite avant
+   cette porte, ou une **fiche renommée APRÈS** l'écriture de la cellule.
+   Dans ces cas, `weekAuslastung` (`lib/woche.js` l.451) pose ses clés avec
+   **`namensSchluessel`**, et `auslChip` (`App.jsx` l.2481) les demande avec
+   **`namensSchluessel`** : **les deux bouts normalisent**. La charge de la
+   semaine **ne peut pas se scinder en deux personnes** — c'est exactement ce
+   que le correctif `n°321` avait posé, et le code le montre aux deux bouts.
+
+**CONDITION DE SORTIE** : cette réserve se lèverait en jouant un différentiel
+sur une **cellule dont le nom ne résout vers aucune fiche** (retombée l.158) —
+ce qui exige de fabriquer un salarié `P-*` jetable, de l'inscrire au plan,
+puis de le retirer des `Stammdaten`. **Non fait ce tick, et dit.**
+
+### ⑥ CE QUE MON GESTE A LAISSÉ EN PRODUCTION — NOMMÉ, PAS TU
+
+`plan:week:17.08-23.08.26` : **228** (ouverture du tick) → **229** (dépliage de
+la carte) → **231** (mes deux frappes). **Trois écritures dont deux sont
+miennes.**
+
+**LES VALEURS, ELLES, SONT IDENTIQUES À L'ÉTAT `A`** — relues après :
+
+* cellules : `"T14-MA-B"` 8 car. · `""` · `"Danel"` 5 car. · `""` ;
+* pastilles : **`Σ 22:30 H/W`** vert et **`Σ 7:30 H/W`** vert, mêmes titres ;
+* en-tête : `✓ 1/4 bestätigt · 22:30 h` ·
+  `🕒 45:00 h geplant · Lohn ≈ 256,75 €` ;
+* tuple stocké : `["150 SA","T14-MA-B","","","3r9br6e",""]`.
+
+**Aucune restauration n'était nécessaire : rien n'avait divergé.**
+
+⚠ **UNE INCERTITUDE EST NOMMÉE PLUTÔT QUE MAQUILLÉE EN DIFF NUL** : `namensPatch`
+écrit **aussi** le `maId`. Si la cellule n'en portait pas avant, ma frappe l'y
+a **ajouté**. Je ne peux pas le prouver *a posteriori*. Ce qui plaide fort pour
+« il y était déjà » : les cellules **voisines, jamais touchées** portent le
+leur (`3r9br6e` pour l'autre Schicht de `T14-MA-B`, `edjj4rr` pour `Danel`).
+Ce n'est pas une preuve, et c'est écrit comme tel.
+
+Capture : `n323-C-cellule-plan-canonisee-par-namensPatch.png`.
+
+### ⑦ BALAYAGE FINAL DU TICK
+
+**`browser_console_messages` niveau `error`, `all: true` : ZÉRO erreur, ZÉRO
+avertissement** sur la session entière (deux flips `Stammdaten` + deux frappes
+de plan compris).
+**`browser_network_requests` : 3 770 requêtes, 3 770 en `[200]`, ZÉRO 4xx,
+ZÉRO 5xx.** Capture : `n323-reseau-final-l195b.txt`.
+
+### ⑧ CE QUI RESTE À LA LIGNE `P1` l.195
+
+Elle **reste `OPEN`**. Le point ① est **réservé avec son motif** (⑤), les
+points suivants sont intacts :
+
+1. Les exports **CSV/DATEV** du `Lohn-Monat`.
+2. `chat`, `fahrgemeinschaft`, `ln`, et le **deep-link cloche**.
+3. **Langue** et **téléphone** — muets sur ce sujet (`sprache = de`,
+   `tel = ""`), à jouer sur un autre sujet.
+4. Éventuellement la **condition de sortie** de la réserve ⑤, si un salarié
+   `P-*` jetable est jugé acceptable.
+
+⚠ **L'objet `P-RETEST192-SAKRA` reste conservé** : il porte le terrain de ces
+mesures.

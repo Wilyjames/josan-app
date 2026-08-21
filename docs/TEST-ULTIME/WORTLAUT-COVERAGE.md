@@ -546,3 +546,25 @@ site qu'on refuse de toucher, et le motif est écrit ici.
 
 **AUCUNE CLAUSE NOUVELLE OUVERTE, AUCUNE CLAUSE FERMÉE INDÛMENT.**
 `docs/ANFORDERUNGEN-WORTLAUT.md` n'a été **ni lu ni écrit** ce tick.
+
+
+---
+
+## 21.08 (suite 2) — §10 « nicht überlasten »
+
+* **§10 — « ne pas surcharger le Mitarbeiter » (charge de la semaine, référence
+  ArbZG 48 h/W).** Statut : **`COVERED`** pour la lecture nominale,
+  **`RESERVE`** pour le cas du nom divergent.
+  **Preuve d'écran nominale** : `Wochenplan` KW 34, pastilles
+  `Σ 22:30 H/W` (`T14-MA-B`) et `Σ 7:30 H/W` (`Danel`), vertes, titre
+  `Auslastung diese Woche — Referenz ArbZG 48 h/W`, seuil `48`.
+  **Motif de la réserve** : le différentiel « nom divergent » est **non
+  producible par l'application** — `namensPatch`
+  (`einsatzsteuerung/logic.js` l.149-158) canonise à l'entrée, mesuré à
+  l'écran et au blob `plan:week` v231.
+  Nœuds : `lib/woche.js#weekAuslastung` l.451 ∘ `App.jsx#auslChip` l.2481 ∘
+  `einsatzsteuerung/logic.js#namensPatch`.
+  Dernier commit vérifié : `88e80824`.
+
+**AUCUNE CLAUSE NOUVELLE OUVERTE.** `docs/ANFORDERUNGEN-WORTLAUT.md` n'a été
+**ni lu ni écrit** ce tick.

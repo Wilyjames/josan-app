@@ -5304,3 +5304,40 @@ montants du `Monat & Statistik` sont identiques au centime.
 fermé sur `app:stammdaten` **283**, celui-ci a ouvert sur **285**. **Deux
 écritures hors campagne**, n'ayant **pas** touché le nom (8 car. vérifiés).
 Aucune conclusion tirée — la campagne ne possède pas ce dépôt seule.
+
+
+---
+
+## 21.08 (suite 2) — UN FLIP QUI N'A PAS EU LIEU, ET QUI A QUAND MÊME ÉCRIT
+
+**BEFORE** — `plan:week:17.08-23.08.26` **v229**. Carte du vendredi
+`P-RETEST192-SAKRA` dépliée : cellules `"T14-MA-B"` (8 car.), `""`,
+`"Danel"` (5 car.), `""` ; pastilles **`Σ 22:30 H/W`** et
+**`Σ 7:30 H/W`**, vertes ; en-tête `✓ 1/4 bestätigt · 22:30 h` ·
+`🕒 45:00 h geplant · Lohn ≈ 256,75 €`.
+
+**ACTION** — deux tentatives de poser une espace finale dans la cellule
+`GEMELDET ALS` : `browser_press_key(' ')` sur le champ focalisé, puis
+`browser_type` (`fill`) de la chaîne complète `"T14-MA-B "`.
+
+**AFTER** — `plan:week:17.08-23.08.26` **v231**. **Cellules, pastilles et
+en-tête IDENTIQUES au caractère près.** Blob sérialisé : **aucune espace**,
+4 occurrences de `T14-MA-B` toutes à **8 caractères**, tuple
+`["150 SA","T14-MA-B","","","3r9br6e",""]`.
+
+**EXPECTED_CHANGES** — le nom de la cellule devait passer à 9 caractères.
+**Il n'y est pas passé.**
+
+**UNEXPECTED_CHANGES** — **deux écritures pour deux tentatives** (v229→v231) :
+l'application a bien écrit, et ce qu'elle a écrit **n'est pas ce qui a été
+frappé**. Ce n'est pas un défaut : c'est `namensPatch` qui canonise à
+l'entrée (`einsatzsteuerung/logic.js` l.157 : `return { [feld]: e.name,
+[idf]: e.maId }`).
+
+**RESTAURATION** — **aucune n'était nécessaire** : rien n'avait divergé.
+
+⚠ **INCERTITUDE NOMMÉE** : `namensPatch` écrit **aussi** le `maId`. Si la
+cellule n'en portait pas avant, ma frappe l'y a ajouté — **je ne peux pas le
+prouver après coup**. Les cellules voisines, jamais touchées, portent le leur
+(`3r9br6e`, `edjj4rr`), ce qui plaide fort pour « il y était déjà ». Ce
+n'est pas une preuve, et ce n'est pas présenté comme telle.
