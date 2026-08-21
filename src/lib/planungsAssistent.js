@@ -268,8 +268,42 @@ const startVon = (sd, n) => { const m = maByName(sd, n); return (m && m.start) |
  *  Team vom Vortag et `gueltigeBaustellen` côté Material : la règle vit à un
  *  seul endroit, les écrans la passent. Sans lui, rien n'est exclu — on
  *  n'invente pas un blocage qu'on ne sait pas juger. */
-export function freieKandidaten(week, tag, ctx = {}, { funktion = null, adresse = null, alleZeigen = false, gewichte = null } = {}) {
-  const { sd = {}, namen = null, gesperrt = null, qualis = [], tuerKontext = null } = ctx;
+// ------------------------------------------------------------
+//  n°325 — LA PORTE RÉPOND, ET SA RÉPONSE NE SE JETTE PLUS SUR LE PAS.
+//
+//  Mesuré en production le 22.08 sur la semaine 17.08-23.08.26 : l'assistant
+//  annonçait `🧠 Assistent: 0` sur trois jours, le panneau disait « niemand
+//  frei », et rien d'autre. Personne n'était planifié ce jour-là — `busy`
+//  était donc VIDE : le zéro venait entièrement de la porte, qui écartait
+//  les 69 Mitarbeiter pour cinq documents `Pflicht` sous le régime
+//  `auch_fehlend`. L'Einsatzleiter lisait « il n'y a personne » là où la
+//  machine voulait dire « je les ai tous bloqués, et voici pourquoi ».
+//
+//  L'information EXISTAIT : `darfEingeplantWerden` rend `{erlaubt, gruende}`
+//  depuis la décision du 09.08 (« un refus exige son motif »). C'est le
+//  prédicat `zu(n)` qui n'en gardait que le booléen. Famille (ii) — une
+//  valeur que personne ne lit — et le code se contredisait lui-même : le
+//  commentaire de `kandidatenBefund` écrit « un filtre silencieux est un
+//  filtre dangereux », règle posée pour le titre et jamais appliquée à la
+//  porte, qui écarte pourtant le plus de monde.
+//
+//  Le tri de la porte se fait maintenant UNE fois, ici, et rend les deux
+//  moitiés : ceux qui passent et ceux qu'on écarte AVEC leur motif. C'est
+//  aussi une passe de moins qu'avant — `kandidatenBefund` interrogeait la
+//  porte deux fois pour les mêmes 69 personnes.
+// ------------------------------------------------------------
+
+/** Le tri de la porte pour ce jour-là : `{frei, abgewiesen, datum}`.
+ *  `abgewiesen` porte `{name, gruende}` — les `gruende` sont ceux de
+ *  `darfEingeplantWerden`, tels quels, pour que l'écran puisse les rendre
+ *  par `sperrText` sans qu'aucun libellé neuf n'entre ici.
+ *
+ *  Les « déjà planifiés ce jour » ne sont PAS des refus de la porte : ce
+ *  filtre-là est une convenance de proposition (la Doppelschicht reste un
+ *  cas métier réel), et l'écran les nomme déjà ailleurs. Les compter comme
+ *  bloqués ferait dire à l'écran une chose que la porte n'a pas dite. */
+export function tuerLage(week, tag, ctx = {}, { funktion = null } = {}) {
+  const { sd = {}, namen = null, gesperrt = null, tuerKontext = null } = ctx;
   const E = weekEinsaetze(week);
   // « Deja planifie ce jour » n'est PAS un interdit : la Doppelschicht est un
   // cas metier reel (la Wochenbilanz lui consacre une table, le plan affiche
@@ -293,15 +327,29 @@ export function freieKandidaten(week, tag, ctx = {}, { funktion = null, adresse 
   // qu'un appelant peut oublier remplacerait un refus par un silence : on
   // proposerait des gens en conge sans que rien ne le signale. L'assistant
   // appelle donc la porte DIRECTEMENT quand il en a le contexte.
-  const zu = (n) => {
+  const frei = [], abgewiesen = [];
+  for (const n of alle) {
+    if (busy.has(n)) continue;
     if (tuerKontext) {
       const ma = (sd.mitarbeiter || []).find((m) => m && clean(m.name) === clean(n));
-      return !darfEingeplantWerden(ma, { datum, funktion }, tuerKontext).erlaubt;
+      const r = darfEingeplantWerden(ma, { datum, funktion }, tuerKontext) || {};
+      if (r.erlaubt) frei.push(n);
+      else abgewiesen.push({ name: n, gruende: r.gruende || [] });
+      continue;
     }
-    return !!(gesperrt && gesperrt(n, funktion));
-  };
-  const frei = alle.filter((n) => !busy.has(n) && !zu(n));
+    // Le prédicat de l'appelant refuse sans dire pourquoi : on le dit AINSI
+    // (`gruende` vide), au lieu de fabriquer un motif que personne n'a donné.
+    if (gesperrt && gesperrt(n, funktion)) abgewiesen.push({ name: n, gruende: [] });
+    else frei.push(n);
+  }
+  return { frei, abgewiesen, datum };
+}
 
+/** Le filtre par titre, puis le classement — la part qui ne touche PAS à la
+ *  porte. Sortie sur une COPIE : `frei` est désormais partagé entre les deux
+ *  classements de `kandidatenBefund`, et `sort` trie en place. */
+function rangliste(frei, ctx, { datum, tag, funktion, adresse, alleZeigen, gewichte }) {
+  const { sd = {}, qualis = [] } = ctx;
   // Wortlaut (30) : « les noms proposés doivent être CEUX QUI MATCHENT avec la
   // fonction voulue ». On filtre — mais seulement si le fichier sait de quoi il
   // parle : si PERSONNE n'a le titre enregistré, la liste vide serait un
@@ -318,20 +366,62 @@ export function freieKandidaten(week, tag, ctx = {}, { funktion = null, adresse 
   // personne ne choisit de strategie. C'est la meme precaution qu'a
   // l'introduction du parametre : une option qui change le tri par defaut
   // change des decisions deja prises, sans que personne l'ait demande.
-  return basis.sort((a, b) => kandidatScore(b, ctx, { datum, tag, funktion, adresse, gewichte })
+  return basis.slice().sort((a, b) => kandidatScore(b, ctx, { datum, tag, funktion, adresse, gewichte })
     - kandidatScore(a, ctx, { datum, tag, funktion, adresse, gewichte }));
+}
+
+export function freieKandidaten(week, tag, ctx = {}, { funktion = null, adresse = null, alleZeigen = false, gewichte = null } = {}) {
+  const lage = tuerLage(week, tag, ctx, { funktion });
+  return rangliste(lage.frei, ctx, { datum: lage.datum, tag, funktion, adresse, alleZeigen, gewichte });
 }
 
 /** Ce que l'assistant doit DIRE au planificateur, en plus de la liste : combien
  *  de personnes il a écartées faute de titre, et combien restent en réserve.
  *  Un filtre silencieux est un filtre dangereux. */
 export function kandidatenBefund(week, tag, ctx = {}, { funktion = null, adresse = null, gewichte = null } = {}) {
-  const mitFilter = freieKandidaten(week, tag, ctx, { funktion, adresse, gewichte });
-  const ohneFilter = freieKandidaten(week, tag, ctx, { funktion, adresse, alleZeigen: true, gewichte });
-  const datum = week && week.monday ? dayDate(week.monday, tag) : null;
+  // UNE seule interrogation de la porte pour les deux classements. Avant, les
+  // deux appels à `freieKandidaten` la refaisaient chacun pour les mêmes 69
+  // personnes — et surtout, aucun des deux ne rapportait ce qu'elle avait dit.
+  const lage = tuerLage(week, tag, ctx, { funktion });
+  const datum = lage.datum;
+  const mitFilter = rangliste(lage.frei, ctx, { datum, tag, funktion, adresse, alleZeigen: false, gewichte });
+  const ohneFilter = rangliste(lage.frei, ctx, { datum, tag, funktion, adresse, alleZeigen: true, gewichte });
   const { qualis = [], sd = {} } = ctx;
   const stand = (n) => qualifikationFuer(qualis, n, funktion, datum,
     (maByName(sd, n) || {}).id);
+  // n°325 — LE COMPTE PAR MOTIF, ET LA RÈGLE D'ADDITION DITE.
+  // Une personne peut porter DEUX motifs (documents ET congé) : elle compte
+  // dans les deux colonnes, une seule fois dans chacune. La somme des motifs
+  // peut donc dépasser `anzahl`, et l'écran doit le dire plutôt que de
+  // laisser croire à une arithmétique fausse.
+  const nachCode = {};
+  let ohneGrund = 0;
+  const signatur = new Map();
+  for (const p of lage.abgewiesen) {
+    const codes = new Set((p.gruende || []).map((g) => g && g.code).filter(Boolean));
+    if (!codes.size) ohneGrund++;
+    for (const c of codes) nachCode[c] = (nachCode[c] || 0) + 1;
+    const sig = [...codes].sort().join("+") || "?";
+    signatur.set(p, sig);
+  }
+  // L'ORDRE DE LA LISTE EST UNE DÉCISION, ET LA VOICI. L'écran n'en montre
+  // qu'une dizaine : mesuré en production, 68 hommes bloqués par les mêmes
+  // cinq documents et UN par un arrêt maladie en plus. Dans l'ordre des
+  // Stammdaten, le cas exceptionnel — le seul que le planificateur puisse
+  // traiter autrement — tombe hors de la fenêtre et son nom disparaît, alors
+  // que l'écran d'avant le montrait. Les groupes de motif identique passent
+  // donc du plus RARE au plus fréquent : le petit groupe est celui qui
+  // apprend quelque chose, le grand est déjà résumé par son compte.
+  // Tri stable et déterministe : à taille égale, la signature départage, et
+  // à l'intérieur d'un groupe l'ordre des Stammdaten est conservé.
+  const gruppe = {};
+  for (const sig of signatur.values()) gruppe[sig] = (gruppe[sig] || 0) + 1;
+  const personen = lage.abgewiesen.map((p, i) => ({ p, i }))
+    .sort((a, b) => {
+      const sa = signatur.get(a.p), sb = signatur.get(b.p);
+      return (gruppe[sa] - gruppe[sb]) || (sa < sb ? -1 : sa > sb ? 1 : 0) || (a.i - b.i);
+    })
+    .map((x) => x.p);
   return {
     kandidaten: mitFilter,
     gefiltert: ohneFilter.length - mitFilter.length,
@@ -341,5 +431,10 @@ export function kandidatenBefund(week, tag, ctx = {}, { funktion = null, adresse
     keinScheinHinterlegt: !!funktion && ohneFilter.length > 0
       && ohneFilter.every((n) => stand(n) === "fehlt" || stand(n) === "unbekannt"),
     abgelaufen: ohneFilter.filter((n) => stand(n) === "abgelaufen"),
+    // Ce que la porte a écarté — le nombre, les personnes, leurs motifs. Sans
+    // ce champ, « niemand frei » est indiscernable de « il n'y a personne dans
+    // l'entreprise ». `ohneGrund` compte les refus d'un prédicat d'appelant,
+    // qui n'a rien à dire : on ne lui invente pas de motif.
+    gesperrt: { anzahl: lage.abgewiesen.length, personen, nachCode, ohneGrund },
   };
 }

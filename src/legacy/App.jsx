@@ -3310,8 +3310,19 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             <StabilesFeld className="k2-in s" value={D.anr} placeholder={tt("A-Nr.")} onChange={e=>setDay(bi,d,"anr",e.target.value)}/>
             {!nurLesen&&<button className="linkbtn" title={tt("Funktionen + Namen des letzten aktiven Tages übernehmen (nichts wird überschrieben)")}
               onClick={()=>teamVomVortag(bi,d)}>👥 {tt("Team vom Vortag")}</button>}
-            <button className="linkbtn" style={{marginLeft:nurLesen?"auto":undefined}} title={tt("Planungs-Assistent: beste Vorschläge — Nähe zur Baustelle · verfügbar · frisch · Note · günstigster Satz + Warnungen (Sakra, ArbZG, Zertifikate)")}
-              onClick={()=>setFreiOpen({...freiOpen,[d]:!freiOpen[d]})}>🧠 {tt("Assistent")}: {befundFor(bi,d,b.addr).kandidaten.length}</button></div>
+            {/* n°325 — LE BOUTON NE DIT PLUS « 0 » TOUT SEUL.
+                Mesuré le 22.08 : `🧠 Assistent: 0` sur trois jours d'affilée,
+                alors que PERSONNE n'était planifié — le zéro venait entièrement
+                de la porte, qui écartait les 69 pour documents manquants. Le
+                planificateur lisait « il n'y a personne » et n'ouvrait même pas
+                le panneau. Le compte des bloqués s'affiche donc À CÔTÉ du zéro,
+                sans l'ouvrir : c'est le seul endroit où il change une décision. */}
+            {(()=>{const bf=befundFor(bi,d,b.addr);const gs=bf.gesperrt||{anzahl:0};
+              return<button className="linkbtn" style={{marginLeft:nurLesen?"auto":undefined}}
+                title={tt("Planungs-Assistent: beste Vorschläge — Nähe zur Baustelle · verfügbar · frisch · Note · günstigster Satz + Warnungen (Sakra, ArbZG, Zertifikate)")
+                  +(gs.anzahl>0?" · "+gs.anzahl+" "+tt("von der Planungs-Tür gesperrt — Gründe im Assistenten"):"")}
+                onClick={()=>setFreiOpen({...freiOpen,[d]:!freiOpen[d]})}>🧠 {tt("Assistent")}: {bf.kandidaten.length}
+                {gs.anzahl>0?` · ⛔ ${gs.anzahl}`:""}</button>;})()}</div>
           {/* n°107 : les NUMÉROS DE FACTURATION — Projekt-Nr. pour TOUS les
               clients (InfraGO, Leonhard Weiss, les autres) aux côtés de
               l'A-Nr. ; Share-ID + SAP-Nr. pour les Projekte Fahrwegdienst
@@ -3349,7 +3360,14 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             // alors que ce calcul-ci lisait l'inverse : il facturait le taux du
             // déclaré là où la paie retenait le facturé.
             const teamKost=team.reduce((s,p)=>{const m=personDerZelle(data.stammdaten,p.perDay[d]).ma;return s+(m?rateFor(data.stammdaten,m.id,p.perDay[d].funktion):0);},0);
-            const nichtFrei=maNames.filter(n=>!frei.includes(n)&&(busy.has(n)||isAbsent(abs,n,dd)||vOf(n)==="nein"))
+            // n°325 : ceux que LA PORTE écarte ont désormais leur propre bloc,
+            // avec un motif plus riche (`sperrText` : le type de document, la
+            // période du congé, le thème de la formation). Les en laisser une
+            // copie ici les ferait paraître deux fois sur le même panneau —
+            // `🔒 Nicht verfügbar` garde donc ce que la porte NE dit pas :
+            // « schon eingeplant », et ce que seul l'écran sait voir.
+            const gesperrtNamen=new Set(((befund.gesperrt&&befund.gesperrt.personen)||[]).map(p=>p.name));
+            const nichtFrei=maNames.filter(n=>!frei.includes(n)&&!gesperrtNamen.has(n)&&(busy.has(n)||isAbsent(abs,n,dd)||vOf(n)==="nein"))
               .map(n=>({n,grund:isAbsent(abs,n,dd)||(busy.has(n)?tt("schon eingeplant"):tt("nicht verfügbar"))})).slice(0,6);
             const row=(n)=>{const m=maByName(data.stammdaten,n);const nh=naeheVon(n,bAddr);
               const satz=kandidatSatz(n);const st=m&&noteStufe(noten[m.id]);
@@ -3591,6 +3609,31 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               </div>}
               {frei.slice(0,VU_KANDIDATEN).map((n)=>row(n))}
               {!frei.length&&<span className="fns">{tt("niemand frei")}</span>}
+              {/* n°325 — LE MOTIF DU REFUS VA JUSQU'À L'ÉCRAN.
+                  « niemand frei » et rien d'autre : c'est le défaut mesuré le
+                  22.08. La porte AVAIT ses motifs — `darfEingeplantWerden` rend
+                  `{erlaubt, gruende}` depuis le 09.08 — mais l'assistant n'en
+                  gardait qu'un booléen. Ici le compte, les motifs et les noms.
+                  Aucun libellé neuf pour les motifs : `sperrText` est celui
+                  qu'emploient déjà `setP` et « Team vom Vortag ». Un seul texte
+                  de refus dans la maison, donc un refus qui ne peut pas se
+                  contredire d'un écran à l'autre. */}
+              {(()=>{const gs=befund.gesperrt;
+                if(!gs||!gs.anzahl)return null;
+                const CODE_WORT={dokument:"Dokument",abwesend:"abwesend",schulung:"Schulung",nicht_verfuegbar:"nicht verfügbar"};
+                const teile=Object.entries(gs.nachCode||{}).map(([c,k])=>`${tt(CODE_WORT[c]||c)} ${k}`);
+                if(gs.ohneGrund)teile.push(`${tt("ohne Grund")} ${gs.ohneGrund}`);
+                const zeigen=(gs.personen||[]).slice(0,VU_KANDIDATEN);
+                return<>
+                  <div className="fns" style={{color:C.slate,marginTop:2}}
+                    title={tt("Diese Mitarbeiter sind nicht frei — die Planungs-Tür hat sie ausgeschlossen. Ein Mitarbeiter kann mehrere Gründe tragen, deshalb kann die Summe der Gründe größer sein als die Zahl der Personen.")}>
+                    ⛔ {tt("Gesperrt")}: {gs.anzahl}{teile.length?" · "+teile.join(" · "):""}</div>
+                  {zeigen.map((p)=>(<div key={p.name} className="team-pill" style={{opacity:.55,alignItems:"center"}}>
+                    <b style={{marginRight:2}}>{p.name}</b>
+                    <span className="wchip slate">{sperrText(p.gruende,tt,dateLabel)||tt("gesperrt")}</span></div>))}
+                  {gs.anzahl>zeigen.length&&<div className="fns" style={{color:C.slate}}>
+                    … {gs.anzahl-zeigen.length} {tt("weitere")}</div>}
+                </>;})()}
               {nichtFrei.length>0&&<>
                 <div className="fns" style={{color:C.slate,marginTop:2}}>🔒 {tt("Nicht verfügbar")}</div>
                 {nichtFrei.map((x)=>(<div key={x.n} className="team-pill" style={{opacity:.55,alignItems:"center"}}>

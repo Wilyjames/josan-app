@@ -1397,3 +1397,20 @@ sans rechargement. Rien de dormant sur ce chemin.
 `maId` **vide** ; je n'ai **pas** ouvert le `Verlauf (wer hat was getan)` pour
 voir si ces six écritures y sont journalisées. *Condition de sortie* : ouvrir
 le `Verlauf` après une écriture de cellule.
+---
+
+## `n°325` — L'ÉVÉNEMENT QUI N'ARRIVAIT NULLE PART
+
+    fait        « la porte a écarté cette personne, pour ces motifs »
+    producteur  einsatzsteuerung/logic.js#darfEingeplantWerden  (depuis le 09.08)
+    AVANT       consommé par setP, l.3217, Team vom Vortag — et JETÉ par
+                l'assistant (`zu(n)` ne gardait que le booléen)
+    APRÈS       tuerLage le conserve -> kandidatenBefund.gesperrt -> le bouton
+                et le panneau du Wochenplan
+
+**C'EST UNE FAMILLE (ii), PAS UNE (iii).** Le déclencheur existait et se
+déclenchait ; c'est le **consommateur** qui jetait la valeur. La distinction
+compte pour le prochain balayage : chercher « la fonction n'est jamais
+appelée » n'aurait rien trouvé ici. Le motif à chercher est **`.erlaubt` lu
+sans ses `gruende`** — 18 occurrences dans `src/`, dont une seule produisait
+un écran menteur.

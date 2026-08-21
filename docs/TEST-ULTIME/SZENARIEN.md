@@ -32452,3 +32452,257 @@ la porte masque de toute façon le résultat. **Rien n'est nommé défaut sur ce
 base** : ce serait un verdict de banc, pas d'écran. *Condition de sortie* :
 la même que celle de `kandidatScore` ci-dessus, qui la révélerait du même
 geste.
+
+---
+
+## RETEST `P1` l.199 — `n°325` : L'ASSISTANT NE PROPOSAIT PERSONNE ET NE DISAIT PAS POURQUOI — **CORRIGÉ, DÉPLOYÉ, RE-MESURÉ**
+
+*22.08.2026, 3ᵉ tick du jour. Verdict : **PASS-JOUÉ**.*
+
+### ① CE QUI ÉTAIT MESURÉ, ET CE QUE L'ÉCRAN DIT MAINTENANT
+
+Le tick précédent avait relevé, sur la semaine `17.08-23.08.26`, le bouton
+`🧠 Assistent: 0` sur Dienstag, Mittwoch et Donnerstag ; panneau ouvert :
+`🎓 Schein für 100 SI → niemand frei`, et rien d'autre. Les mots `gesperrt`
+et `⛔` apparaissaient **zéro fois** sur toute la page.
+
+Le même bouton, sur le même bloc, sur le build déployé ce tick, rend :
+
+    🧠 Assistent: 0 · ⛔ 69
+
+et son infobulle : « … · **69 von der Planungs-Tür gesperrt — Gründe im
+Assistenten** ». Panneau ouvert, ligne par ligne :
+
+    🎓 Schein für 100 SI
+    niemand frei
+    ⛔ Gesperrt: 69 · Dokument 69 · abwesend 1
+    T14-MA-C   KRANK · 17.08.26 – 21.08.26, BAHNARZT-UNTERSUCHUNG (FEHLT),
+               AUSBILDUNGS- & FIT-ZERTIFIKATE (FEHLT), AUFENTHALTSTITEL (FEHLT),
+               ARBEITSERLAUBNIS (FEHLT), PSYCHOLOGISCHE UNTERSUCHUNG (FEHLT)
+    Alain Pierre Nguemnang   BAHNARZT-UNTERSUCHUNG (FEHLT), …
+    … (dix noms au total)
+    … 59 weitere
+
+**Le nombre, le motif et les noms.** C'était exactement ce qui manquait.
+
+### ② LE NOMBRE EST CELUI QUE LE DIAGNOSTIC AVAIT PRÉDIT, AU NOM PRÈS
+
+Le tick de découverte raisonnait ainsi : personne n'est planifié ce jour-là,
+donc `busy` est vide, donc un résultat vide sur **69** noms prouve que la porte
+bloque les 69. L'écran écrit maintenant **69**. Et les cinq documents nommés
+sur chaque ligne sont **exactement** les cinq types `pflicht: true` relevés à
+la donnée — relus au pont `window.storage` à la fermeture de ce tick :
+`app:stammdaten` `dokumentRegel = "auch_fehlend"`, **69 Mitarbeiter** ;
+`state:verwaltung` **v142**, **6 types** dont **5** `pflicht` :
+`Bahnarzt-Untersuchung`, `Ausbildungs- & FIT-Zertifikate`, `Aufenthaltstitel`,
+`Arbeitserlaubnis`, `Psychologische Untersuchung`. La donnée, la porte,
+l'assistant et l'écran disent le même mot.
+
+⚠ **CE QUI N'EST PAS CORRIGÉ, ET NE DEVAIT PAS L'ÊTRE.** Le régime
+`auch_fehlend` et les cinq `Pflicht` sont une décision de Wilfrid. Aucun
+`Pflicht` n'a été basculé, aucun régime touché — la mesure ne s'arrange pas.
+Ce qui est corrigé, c'est le **silence**.
+
+### ③ LE DIFFÉRENTIEL QUI PROUVE LA RÈGLE — 69 D'UN CÔTÉ, 67 DE L'AUTRE
+
+Un seul nombre ne prouve rien : il faut qu'il **bouge pour la bonne raison**.
+Sur le **même écran, la même semaine, le même build**, le bloc
+`P-RETEST192-SAKRA` — où **deux** personnes sont planifiées ce jour-là
+(`T14-MA-B` et `Danel`) — rend :
+
+    🧠 Assistent: 0 · ⛔ 67
+    ⛔ Gesperrt: 67 · Dokument 67 · abwesend 1
+    … 57 weitere
+    🔒 Nicht verfügbar
+    Danel        SCHON EINGEPLANT
+    T14-MA-B     SCHON EINGEPLANT
+
+**69 − 2 = 67**, et les deux manquants sont précisément les deux planifiés.
+« Déjà planifié » n'est donc **pas** compté comme un refus de la porte — c'est
+la règle écrite (`tuerLage` saute `busy` avant d'interroger la porte), et
+l'écran la rend visible. **Les deux blocs coexistent** et **personne
+n'apparaît deux fois** : compté sur le texte du panneau, `T14-MA-B` **1**
+occurrence, `Danel` **1** occurrence, **zéro doublon** sur les 12 pastilles.
+
+### ④ L'ARITHMÉTIQUE QUI A L'AIR FAUSSE, ET QUI SE DIT
+
+`⛔ Gesperrt: 69 · Dokument 69 · abwesend 1` — 70 motifs pour 69 personnes.
+C'est juste : **un homme peut porter deux motifs**. `T14-MA-C` est à la fois
+en arrêt maladie et sans ses cinq documents. Plutôt que de laisser lire une
+erreur de comptage, l'infobulle du bloc le dit : « *Ein Mitarbeiter kann
+mehrere Gründe tragen, deshalb kann die Summe der Gründe größer sein als die
+Zahl der Personen.* » (relevée à l'attribut `title`, six langues).
+
+### ⑤ UN SILENCE FERMÉ NE DOIT PAS EN OUVRIR UN AUTRE — LE 2ᵉ DÉPLOIEMENT
+
+**Première version déployée** (`index-QwJkh8Em.js`, Version ID
+`11fd0d05-…`) : le compte, les motifs et dix noms **dans l'ordre des
+Stammdaten**. Mesurée à l'écran, elle révélait un défaut **de ma propre
+correction** : `T14-MA-C`, seul homme en arrêt maladie, tombait dans les
+« *… 59 weitere* » — alors que l'écran d'AVANT le montrait sous
+`🔒 Nicht verfügbar`. Fermer un silence en en ouvrant un plus petit ne ferme
+rien.
+
+**Deuxième version déployée** (`index-tdP2rsjq.js`, Version ID
+`b5cbaeff-…`) : les groupes de motif identique passent **du plus rare au plus
+fréquent**. Le seul malade passe **en tête**, avec **la période de son arrêt**
+(`KRANK · 17.08.26 – 21.08.26`) — une information que l'ancien
+`🔒 Nicht verfügbar` ne donnait même pas. Le grand groupe garde l'ordre des
+Stammdaten à l'intérieur de lui-même ; le tri est stable et déterministe
+(taille du groupe, puis signature, puis rang d'origine). **C'est une décision
+d'affichage, pas une règle métier** — elle est écrite en clair dans le code et
+tenue par un cas de banc.
+
+### ⑥ LA RACINE, ET POURQUOI ELLE EST DE FAMILLE (ii)
+
+L'information **existait**. `darfEingeplantWerden` rend `{erlaubt, gruende}`
+depuis la décision du 09.08 — « un refus exige son motif ». C'est le prédicat
+`zu(n)` de `freieKandidaten` (l.296-302 d'avant) qui n'en gardait que le
+booléen, et `kandidatenBefund` qui rendait `gefiltert` / `inReserve` /
+`keinScheinHinterlegt` / `abgelaufen` — **tout sauf** le compte des bloqués par
+la porte. Une valeur juste, calculée, et que personne ne lisait :
+**famille (ii)**.
+
+Et le code se contredisait lui-même : le commentaire de `kandidatenBefund`
+écrivait « *un filtre silencieux est un filtre dangereux* » — règle posée pour
+le filtre du Schein, **jamais appliquée à la porte**, qui écarte pourtant le
+plus de monde.
+
+### ⑦ CE QUI A ÉTÉ ÉCRIT
+
+`lib/planungsAssistent.js` :
+ · **`tuerLage`** (neuve, exportée) — le tri de la porte fait **une** fois,
+   rendant `{frei, abgewiesen, datum}`, où `abgewiesen` porte `{name, gruende}` ;
+ · **`rangliste`** (interne) — le filtre par titre et le classement, extraits
+   tels quels, **sans changer une valeur** ; le tri se fait désormais sur une
+   **copie**, parce que la liste des libres est maintenant partagée par les
+   deux classements (sans la copie, le premier tri réordonnerait le second) ;
+ · `freieKandidaten` — même signature, **même liste, même ordre** ;
+ · `kandidatenBefund` — champ **`gesperrt`** `{anzahl, personen, nachCode,
+   ohneGrund}`, et **une seule** interrogation de la porte au lieu de deux.
+
+⚠ **C'EST AUSSI UNE PASSE DE MOINS.** `kandidatenBefund` appelait
+`freieKandidaten` **deux fois**, chacune refaisant le tour complet de la porte
+pour les mêmes 69 personnes — sur un écran qui rend ce bouton pour chaque jour
+de chaque bloc. Le correctif **retire** cette seconde passe : il ajoute de
+l'information et **enlève** du travail.
+
+`legacy/App.jsx` : le compteur du bouton (`· ⛔ 69`) et son infobulle ; le bloc
+`⛔ Gesperrt` du panneau (compte, ventilation, dix noms, `… N weitere`) ; et
+l'exclusion `!gesperrtNamen.has(n)` qui empêche un homme de figurer dans les
+deux blocs.
+
+`i18n.auto.js` : **quatre** clés neuves × **cinq** langues (`Gesperrt`,
+`ohne Grund`, l'infobulle du bouton, l'infobulle du bloc). Les libellés de
+motif ne sont **pas** neufs : `Dokument`, `abwesend`, `Schulung`,
+`nicht verfügbar`, `weitere` existaient déjà, et le texte du refus passe par
+**`sperrText`** — celui qu'emploient déjà `setP` et « Team vom Vortag ». Un
+seul texte de refus dans la maison, donc un refus qui ne peut pas se
+contredire d'un écran à l'autre.
+
+### ⑧ LE BALAYAGE DE FAMILLE — 4 CONSOMMATEURS DE LA PORTE, 3 PARLAIENT DÉJÀ
+
+Recherche du motif structurel (`.erlaubt` lu sans ses `gruende`) sur tout
+`src/`, hors bancs. **Dix-huit** occurrences, dont quatre sur la porte de
+planification :
+
+ · `App.jsx` l.3103 (`setP`) → rend `zellenRefusText` — **parlait déjà** ;
+ · `App.jsx` l.3217 → rend `sperrText` — **parlait déjà** ;
+ · `App.jsx` l.2620 (`Team vom Vortag`) → rend `sperrText` — **parlait déjà** ;
+ · `planungsAssistent.js` (l'assistant) → **était le seul muet**. Corrigé.
+
+Et `einsatzsteuerung/logic.js` l.2793 (`aktionVerdikt`) conserve déjà
+`gruende: porte.gruende || []`.
+
+**DEUX SITES ÉCARTÉS, AVEC LEUR MOTIF — ET C'EST LA PARTIE UTILE.** Ils
+portent la MÊME forme (le booléen seul) mais **pas** le même effet d'écran :
+ · `App.jsx` l.3254 (`ersatz`, les remplaçants possibles) → consommé par
+   `bereitschaft.js#schichtBereitschaft`, qui n'AJOUTE une `loesung` que si la
+   liste est non vide et rend `null` sinon. L'écran **n'affirme rien** de faux ;
+ · `App.jsx` l.4185 (l'optimiseur, `if(!frei.length)continue;`) → le bandeau
+   `Optimierbar` propose moins, sans prétendre qu'il n'y a personne.
+Les corriger changerait le contrat de deux API partagées, soit **une seconde
+racine dans le même commit**. Mis en file `P2` plutôt que bâclés.
+
+### ⑨ LE BANC — DEUX ÉTAGES, ET LE ROUGE-AVANT MESURÉ
+
+`src/lib/__tests__/n325-der-stille-filter-nannte-seinen-grund-nicht.test.js`,
+**14 cas**.
+
+**UNIT** (7 cas) — `tuerLage` rend les deux moitiés avec les motifs ; le Befund
+compte, ventile et nomme ; un homme à deux motifs compte **une fois par motif**
+et la somme dépasse le total ; un prédicat qui ne dit rien est compté
+`ohneGrund` **sans motif fabriqué** ; « déjà planifié » n'est **pas** un refus ;
+le cas rare passe en tête ; **aucun champ existant n'a bougé** (`kandidaten`,
+`gefiltert`, `inReserve`, `keinScheinHinterlegt`, `abgelaufen`, et l'ordre de
+`freieKandidaten`).
+
+**KETTE** (7 cas) — **les vrais modules voisins, dans les deux sens.**
+*Amont* : `verwaltung/logic.js#maPlanbar` (régime `auch_fehlend` réel) →
+`einsatzsteuerung/logic.js#darfEingeplantWerden` → l'assistant. Rien n'est
+simulé : le banc ne fournit que des **données** (types de documents, dossiers,
+Anträge) et la chaîne complète s'exécute. Différentiel : dossiers vides → 3
+bloqués ; dossiers complets et contrôlés → **0 bloqué et les trois
+redeviennent proposables**.
+*Aval* : l'assistant → `einsatzsteuerung/logic.js#sperrText`, le rendu que
+l'écran appelle réellement (un arrêt maladie et un document manquant dans le
+même texte), plus le **câblage** d'`App.jsx` lui-même (le panneau lit
+`befund.gesperrt`, le bouton porte `gs.anzahl`, le motif passe par
+`sperrText(p.gruende,tt,dateLabel)`, et `!gesperrtNamen.has(n)` empêche le
+doublon).
+
+⚠ **ROUGE-AVANT MESURÉ, PAS SUPPOSÉ** : les deux fichiers source remisés
+(`git stash push` sur eux seuls, restaurés dans le même geste), le banc rend
+**12 échecs sur 13** contre le code d'avant.
+
+### ⑩ LE PIPELINE, ET LE CODE DE SORTIE LU SANS TUBE
+
+`npx eslint` sur les quatre fichiers touchés : **propre**.
+`npx vitest run` : **8 949 / 8 949 sur 580 fichiers** (8 948 après la première
+version, +1 avec le cas de tri).
+`npm run build` : sortie redirigée dans un **fichier**, code de sortie lu
+**directement au processus** — la leçon du 12.08 est tenue, aucun tube n'a
+masqué de rouge. Deux cycles complets, deux fois vert.
+`npm run deploy` : ① `index-QwJkh8Em.js`, Version ID `11fd0d05-f90d-4cb1-a612-f8d9ec660b8c` ;
+② `index-tdP2rsjq.js`, Version ID `b5cbaeff-b6b3-4674-8a8f-c61d761ed158`.
+Chunk relevé **au `script[src]` en production** aux deux fois : la production
+exécute bien ce qui vient d'être construit.
+
+### ⑪ BALAYAGE, ÉTAT DE LA PRODUCTION, ET CE QUI N'A PAS ÉTÉ TOUCHÉ
+
+Console `error` `all: true` : **0 erreur, 0 avertissement**.
+Réseau : **669 requêtes, 669 en `[200]`, 0 4xx/5xx**, dont **605** sur
+`/rest/v1/` — toutes `[200]` (`n325-reseau-apres-correctif.txt`, hors dépôt).
+
+**PRODUCTION À LA FERMETURE, RELUE AU PONT** : `plan:week:17.08-23.08.26`
+**v237**, `app:stammdaten` **v298**, `state:verwaltung` **v142** — soit
+**exactement** les trois valeurs sur lesquelles le tick précédent avait fermé.
+**Aucune écriture de ce tick, aucune dérive hors campagne, aucun objet `P-*`
+créé, aucune instrumentation laissée.** Le tick n'a fait que lire, et déployer.
+
+⚠ **INVARIANTS.** **`STATUS` est LEVÉ à l'écran** : la règle s'appliquait déjà
+correctement (les 69 étaient bien bloqués), c'est sa **lisibilité** qui
+manquait — elle est désormais mesurée sur deux surfaces (bouton, panneau) et à
+deux valeurs différentes (69 / 67). **`IDENTITY`** : chaque bloqué est nommé
+individuellement, et le différentiel 69/67 prouve que l'écran distingue les
+personnes. **`MONEY`** et **`TIME`** : **hors périmètre et immobiles** — aucun
+calcul d'euro ni d'heure n'est touché, aucune écriture n'a eu lieu.
+**`SINGLE_SOURCE`** : **renforcé** — le texte du refus a désormais **une** seule
+implémentation servie aux quatre consommateurs de la porte.
+
+⚠ **CE QUI RESTE, ET SON MOTIF.** `kandidatScore` n'est **toujours pas exercé
+en production** : la porte bloque les 69, donc le classement corrigé par le
+`n°321` reste juste et invisible. La réserve ⓓ-`kandidatScore` de la l.195
+**tient**, et sa condition de sortie est inchangée. La piste `busy.has(n)` sur
+noms bruts (famille `n°321`, l.281 d'avant / `tuerLage` désormais) est
+**conservée telle quelle** : elle relève d'une autre racine, elle est tracée,
+et la mélanger à ce commit aurait mis deux racines dans un seul.
+
+⚠ **CE QUI N'EST PAS À MOI** : `docs/ANFORDERUNGEN-WORTLAUT.md` **ni lu ni
+écrit** ; aucune ligne ouverte dans `FRAGEN-WILFRID.md` — ce tick n'a rencontré
+aucune ambiguïté de règle, seulement une règle qui ne se disait pas.
+
+⚠ **INCIDENT D'OUTIL, DIT** : l'onglet partagé était à `about:blank` au boot
+(**7ᵉ fois**) — remède connu, onglet neuf ; les appels répondaient, donc
+**pas** de `BROWSER-WEDGED`. Capture :
+`n325-C-gruen-assistent-nennt-69-gesperrte-und-ihre-gruende.jpeg` (hors dépôt).

@@ -3157,3 +3157,29 @@ manque.
 **SINGLE_SOURCE — TOUJOURS OUVERT (`Q15`), NON AGGRAVÉ.** Aucun calcul
 concurrent introduit ; les trois portes de normalisation nommées ci-dessus
 sont trois **usages** d'une même autorité (`clean`), pas trois autorités.
+---
+
+## INVARIANT `STATUS` — LEVÉ À L'ÉCRAN LE 22.08 PAR LE `n°325`
+
+**CE QUI ÉTAIT EN CAUSE.** La règle s'appliquait correctement — les 69
+Mitarbeiter étaient réellement bloqués par leurs documents `Pflicht` — mais
+l'écran ne le disait pas. Un statut qui s'applique sans se lire n'est pas
+vérifiable : l'Einsatzleiter lisait « il n'y a personne » là où la machine
+voulait dire « je les ai tous bloqués ».
+
+**COMMENT IL EST LEVÉ.** Sur **deux surfaces** (le bouton et le panneau) et à
+**deux valeurs différentes sur le même écran** : `⛔ 69` sur un bloc sans
+personne planifiée, `⛔ 67` sur un bloc où deux hommes le sont. Le nombre bouge
+**pour la bonne raison** — un différentiel, pas une capture. Chaque bloqué est
+nommé avec le motif exact que la porte a produit, et le seul cas à double motif
+(`T14-MA-C` : arrêt maladie **et** documents) est compté une fois par motif,
+avec l'explication de l'écart à l'infobulle.
+
+**`IDENTITY`** : chaque homme écarté est nommé individuellement, et
+`69 − 2 = 67` prouve que l'écran distingue bien les personnes.
+**`MONEY`, `TIME`, `MATERIAL`** : hors périmètre et **immobiles** — aucun
+calcul touché, **aucune écriture** de tout le tick (plan **v237**,
+`app:stammdaten` **v298**, `state:verwaltung` **v142** à l'ouverture comme à la
+fermeture).
+**`SINGLE_SOURCE`** : renforcé (voir `IMPACT-GRAPH`, arête `sperrText`).
+

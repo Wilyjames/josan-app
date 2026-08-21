@@ -1484,3 +1484,43 @@ nom.
 **AUCUN `PASS` ANTÉRIEUR NE DEVIENT `STALE` (5)** : aucun fichier source
 modifié ce tick, aucun banc joué, aucun déploiement, aucune arête d'impact
 déplacée. `n°319` à `n°324` restent `VALID` / `FRESH`.
+
+---
+
+## `n°325` — L'ASSISTANT NOMME ENFIN CEUX QU'IL ÉCARTE (22.08, 3ᵉ tick)
+
+| champ | valeur |
+|---|---|
+| unité | `RETEST-QUEUE` ligne `P1` l.199 — `n°325` |
+| type | défaut corrigé, déployé, re-mesuré |
+| verdict | **`PASS-JOUÉ`** |
+| fraîcheur | **`FRESH`** |
+| commit | commit `n325` de ce tick |
+| build chargé | **`index-tdP2rsjq.js`** (Version ID `b5cbaeff-b6b3-4674-8a8f-c61d761ed158`) — relevé au `script[src]` en production. Étape intermédiaire : `index-QwJkh8Em.js` (`11fd0d05-…`), remplacée après mesure. |
+| profil · écrans | **Administrator** (les comptes salariés restent désactivés) · `Wochenplan` KW 34 `17.08-23.08.26`, bloc `T18-BAU-KRANK` (trois postes `(offen)`) **et** bloc `P-RETEST192-SAKRA` (deux hommes planifiés) |
+| modules / nœuds traversés | `lib/planungsAssistent.js#tuerLage` (neuve) · `#rangliste` (interne) · `#freieKandidaten` · `#kandidatenBefund` · `modules/einsatzsteuerung/logic.js#darfEingeplantWerden` · `#sperrText` · `#SPERRE` · `modules/verwaltung/logic.js#maPlanbar` · `#istVoraussetzung` · `#dokumentRegel` · `legacy/App.jsx#befundFor` (l.2579), bouton (l.3313), panneau (l.3332) |
+| faits autoritaires utilisés | « **qui la porte de planification écarte, combien, et pourquoi** » — nouveau fait rendu lisible, dont l'autorité est `darfEingeplantWerden` et **elle seule** · « le texte d'un refus » = `sperrText`, **une** implémentation pour les quatre consommateurs |
+| valeurs citées | bloc vide : **`⛔ 69`** · `Gesperrt: 69 · Dokument 69 · abwesend 1` · 10 noms · `… 59 weitere` — bloc à 2 planifiés : **`⛔ 67`** · `Gesperrt: 67 · Dokument 67 · abwesend 1` · `… 57 weitere` · `🔒 Nicht verfügbar` → `Danel SCHON EINGEPLANT`, `T14-MA-B SCHON EINGEPLANT` — 1ʳᵉ ligne du bloc : `T14-MA-C · KRANK · 17.08.26 – 21.08.26, BAHNARZT-UNTERSUCHUNG (FEHLT), AUSBILDUNGS- & FIT-ZERTIFIKATE (FEHLT), AUFENTHALTSTITEL (FEHLT), ARBEITSERLAUBNIS (FEHLT), PSYCHOLOGISCHE UNTERSUCHUNG (FEHLT)` |
+| données de référence (pont `window.storage`) | `app:stammdaten` **v298** — **69 Mitarbeiter**, `dokumentRegel = "auch_fehlend"` · `state:verwaltung` **v142** — 6 types, **5 `pflicht`** exactement ceux nommés à l'écran · `plan:week:17.08-23.08.26` **v237** |
+| empreinte source | `src/lib/planungsAssistent.js` (refonte `tuerLage`/`rangliste`, champ `gesperrt`) · `src/legacy/App.jsx` (bouton + bloc + dédoublonnage) · `src/i18n.auto.js` (4 clés × 5 langues) · banc `src/lib/__tests__/n325-der-stille-filter-nannte-seinen-grund-nicht.test.js` |
+| banc | **14 cas, deux étages** — `UNIT` 7, `KETTE` 7. Rouge-avant **12/13** mesuré sur le code remisé. Suite complète **8 949 / 8 949 sur 580 fichiers**. |
+| balayage | console `error` `all:true` **0 erreur / 0 avertissement** · réseau **669 requêtes, 669 `[200]`, 0 4xx/5xx**, dont **605** sur `/rest/v1/` |
+| preuve | `SZENARIEN` § RETEST `P1` l.199 ①→⑪ · capture `n325-C-gruen-assistent-nennt-69-gesperrte-und-ihre-gruende.jpeg` (hors dépôt) · vidage `n325-reseau-apres-correctif.txt` (hors dépôt) |
+
+**`PASS` DEVENUS `STALE` PAR CE CHANGEMENT — TRAVERSÉE FAITE, ET VOICI LE RÉSULTAT.**
+Trois fichiers source touchés. L'`IMPACT-GRAPH` mène de `planungsAssistent.js`
+vers **deux** consommateurs d'`App.jsx` (`befundFor` l.3314/3335 et l.4138) et
+vers les quatre bancs qui importent le module.
+
+ · **`freieKandidaten` rend la MÊME liste dans le MÊME ordre** — prouvé au banc
+   (cas dédié) et à l'écran (`Assistent: 0` avant comme après, sur les deux
+   blocs). Les proofs qui en dépendent **restent `VALID`** : `n°177`
+   (une Schicht annulée ne rend personne occupé), `JOSAN-P1-022`
+   (`interaktion.assistent-dokumente`), `szenario.17-assistent-suche-offline`,
+   `qualifikation`, `u0-2-eine-tuer` — **tous rejoués verts** dans la suite
+   complète, sans une ligne modifiée.
+ · **`n°321`** (le nom comme clé) : `kandidatScore` n'est **pas touché**, et sa
+   réserve d'écran reste ce qu'elle était.
+ · **AUCUN `PASS` n'est marqué `STALE`** : le seul champ dont la valeur change
+   est `gesperrt`, qui **n'existait pas** — rien ne pouvait en dépendre.
+ · **`n°319` à `n°324` restent `VALID` / `FRESH`.**

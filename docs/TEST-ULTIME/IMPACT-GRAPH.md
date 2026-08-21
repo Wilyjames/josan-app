@@ -3622,3 +3622,38 @@ balayage.
 
 **AUCUN `PASS` ANTÉRIEUR NE DEVIENT `STALE`** : aucun fichier source modifié ce
 tick, aucune topologie déplacée ; les arêtes ci-dessus sont **ajoutées**.
+
+---
+
+## `n°325` (22.08) — LE MOTIF DE LA PORTE MONTE JUSQU'À L'ÉCRAN DE L'ASSISTANT
+
+**ARÊTES CONFIRMÉES PAR LA MESURE** (chacune vue à l'écran, pas devinée) :
+
+    verwaltung/logic.js#maPlanbar  (régime auch_fehlend, 5 types Pflicht)
+      -> einsatzsteuerung/logic.js#darfEingeplantWerden   {erlaubt, gruende}
+        -> lib/planungsAssistent.js#tuerLage              {frei, abgewiesen}
+          -> #kandidatenBefund                            .gesperrt
+            -> App.jsx#befundFor (l.2579)
+              -> bouton  l.3313   « 🧠 Assistent: 0 · ⛔ 69 »
+              -> panneau l.3332   « ⛔ Gesperrt: 69 · Dokument 69 · abwesend 1 »
+                -> einsatzsteuerung/logic.js#sperrText    le texte du refus
+              -> optimiseur l.4138  (.kandidaten seulement — valeur inchangée)
+
+**ARÊTE NEUVE, ET C'EST LA PLUS UTILE** : `planungsAssistent#tuerLage` →
+`einsatzsteuerung#sperrText`. Le texte du refus a désormais **quatre**
+consommateurs (`setP` l.3103 par `zellenRefusText`, l.3217, « Team vom Vortag »
+l.2620, et l'assistant l.3592) pour **une seule** implémentation. C'est un
+renfort de `SINGLE_SOURCE` : un refus ne peut plus se dire autrement d'un
+écran à l'autre.
+
+**ARÊTE RETIRÉE** : `kandidatenBefund` → `freieKandidaten` **×2**. La porte
+n'est plus interrogée deux fois pour les mêmes personnes ; les deux classements
+partent de la **même** liste de libres. Conséquence de structure à retenir :
+cette liste est maintenant **partagée**, donc `rangliste` trie sur une copie —
+sans quoi le premier classement réordonnerait le second.
+
+**ARÊTE TRACÉE, NON PARCOURUE** : `App.jsx` l.3254 (`ersatz`) →
+`bereitschaft.js#schichtBereitschaft` et `App.jsx` l.4185 (optimiseur) lisent
+`.erlaubt` **sans** ses `gruende`. Même forme que le `n°325`, effet d'écran
+différent (elles n'affirment rien de faux). Mises en file `P2`.
+

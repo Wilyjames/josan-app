@@ -614,3 +614,12 @@ mesuré**, il n'énonce aucune règle métier. Aucune ligne n'a été ouverte da
 |---|---|---|---|---|---|---|---|
 | §10 · « ne pas surcharger » (charge hebdomadaire visible au planificateur) | RETEST l.195 ⓓ | — | — | `weekAuslastung` → `auslChip` | `Σ 15:00 h/W` sur les deux lignes, `Σ 7:30` + `Σ 7:30` au contrôle (22.08) | (ce tick) | **COVERED** |
 | (30) · « les noms proposés doivent être CEUX QUI MATCHENT avec la fonction voulue » | RETEST l.195 ⓓ | — | — | `freieKandidaten` / `kandidatenBefund` | **aucune** — l'assistant rend `0` sur tous les jours mesurés (`n°325`) | (ce tick) | **RESERVE** — motif : la porte documentaire écarte les 69 Mitarbeiter ; le classement n'est jamais exercé. Sortie : un Mitarbeiter qui passe la porte. |
+| décision maison du **09.08** · « **un refus exige son motif** » — appliquée à la porte de planification | RETEST l.199 (`n°325`) | — | — | `einsatzsteuerung#darfEingeplantWerden` → `planungsAssistent#tuerLage` → `#kandidatenBefund.gesperrt` → `App.jsx` bouton l.3313 + panneau l.3592 → `einsatzsteuerung#sperrText` | `⛔ Gesperrt: 69 · Dokument 69 · abwesend 1` + dix noms motivés + `… 59 weitere` ; différentiel `⛔ 67` sur un bloc à deux planifiés (22.08, `index-tdP2rsjq.js`) | (ce tick) | **COVERED** |
+| (30) · « les noms proposés doivent être CEUX QUI MATCHENT avec la fonction voulue » — **la part « et dire qui a été écarté »** | RETEST l.199 (`n°325`) | — | — | `kandidatenBefund` (`gefiltert` / `inReserve` **et désormais** `gesperrt`) | `🎓 Schein für 100 SI` **et** `⛔ Gesperrt: 69 …` côte à côte sur le même panneau — les deux filtres se nomment maintenant tous les deux | (ce tick) | **COVERED** — ⚠ la part « **classement** » de la même clause reste `RESERVE` (ligne ci-dessus) : la porte écarte les 69, `kandidatScore` n'est toujours pas exercé. |
+
+⚠ **CE QUE CE TICK N'A PAS FAIT, ET C'EST VOULU.** Le régime `auch_fehlend` et
+les cinq documents `Pflicht` sont une **décision de Wilfrid**. Aucune n'a été
+touchée : la correction porte sur ce que l'écran **dit** de la règle, jamais
+sur la règle. `docs/ANFORDERUNGEN-WORTLAUT.md` n'a été **ni lu ni écrit**, et
+aucune ligne n'a été ouverte dans `FRAGEN-WILFRID.md` — ce tick n'a rencontré
+aucune ambiguïté de règle, seulement une règle qui ne se disait pas.
