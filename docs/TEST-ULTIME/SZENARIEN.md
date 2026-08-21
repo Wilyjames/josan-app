@@ -31758,3 +31758,165 @@ Build relu au `script[src]` à chaque rechargement : **`index-Cbfoui1p.js`**
 **69 Mitarbeiter**, vérifiés **au serveur depuis un onglet neuf**.
 **Aucun flip ouvert. Aucun objet `P-*` créé. Aucune instrumentation laissée**
 (`data-marathon` : 0 nœud ; `URL.createObjectURL` et `window.open` : natifs).
+
+---
+
+## § l.195 — SUITE 5 (21.08) — TICK INTERROMPU : LE COVOITURAGE ÉTAIT PRÊT, UN AUTRE ÉCRIVAIN TENAIT LA PRODUCTION
+
+**Ce tick ne ferme rien, et il ne le déguise pas.** Le terrain du point ④
+restant (`fahrgemeinschaft`) a été ouvert, l'état `A` relevé à l'écran, et le
+fait de structure qui commande la suite a été mesuré. Le **flip n'a pas été
+ouvert** : un **écrivain concurrent** modifiait le dépôt et **déployait en
+production** pendant la mesure. Motif détaillé au ③ et au ④.
+
+### ① ÉTAT `A` RELEVÉ À L'ÉCRAN (build `index-Cbfoui1p.js`, avant l'interruption)
+
+Porte : **Administrator** → `UNTERKUNFT & FAHRTEN ▸ Fahrgemeinschaft`.
+Badge du menu : **`Fahrgemeinschaft 93`**. Cinq onglets :
+`🎯 Vorschläge` · `🚗 Fahrten` · `🧐 Nicht optimiert` · `⚠ Probleme (6)` ·
+`📊 Statistik`.
+
+**`🎯 Vorschläge`** — `VORSCHLÄGE (0)`, sélecteur de chantier sur
+`P-RETEST192-SAKRA (2 👷)`, message
+`Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden.`
+
+**`🚗 Fahrten`** — le jour par défaut (`2026-08-21`) rend
+`FAHRGEMEINSCHAFTEN (0)` / `Keine Fahrt an diesem Tag`. Champ date porté à
+**`2026-08-16`** (le jour où vivent les objets de campagne) :
+**`FAHRGEMEINSCHAFTEN (2)`**
+
+- `🚗 T10-BAU-CONFIRM` · `07:00` · **`3 PLATZ/PLÄTZE FREI`** ·
+  `👤 Fahrer: T4-MA-STORNO` · `🚙 DA-AB 1100` ·
+  `🧑‍🤝‍🧑 Daniel Hebinger` · actions `+ Mitfahrer`, `↩ Daniel Hebinger`, `🗑`
+- `🚗 T10-BAU-CONFIRM` · `08:00` · **`4 PLATZ/PLÄTZE FREI`** ·
+  `🚗+ ZWEITES FAHRZEUG — TEST 52 NACHMESSUNG` · `👤 Fahrer: T4-MA-STORNO` ·
+  `🚙 DA-AB 1130` · **`🧑‍🤝‍🧑 noch niemand`** · actions `+ Mitfahrer`, `🗑`
+
+**`⚠ Probleme`** — **`PROBLEME (6 offen)`**, **867 caractères**, six cas nommés
+sur `FINALTEST-MA-01` à `FINALTEST-MA-04` (quatre `ADRESSE PRÜFEN`, deux
+`SONSTIGES` dont `Schicht storniert — FINALTEST-MA-04 fährt nicht mehr mit`).
+
+**`🧐 Nicht optimiert` et `📊 Statistik` n'ont PAS été lus** : le transport MCP
+est tombé au clic de `📊 Statistik`. Dit sans maquillage : ces deux surfaces
+restent à mesurer.
+
+**Au serveur, par le pont propre de la page** (`window.storage.get`, jamais
+`import` d'un chemin `/src/`, piège de la deuxième instance) :
+`state:fahrgemeinschaft` **v27**, **1 136 caractères**, **3 Fahrten** — celle
+du `2026-08-14` (`Daniel Hebinger` conducteur, `Alex Nguefack` passager) et les
+deux du `2026-08-16` ci-dessus. `app:stammdaten` **v295**, **69 Mitarbeiter**,
+**aucun nom non trimmé** ; `T4-MA-STORNO` = `74mhuf0` (**12 car.**),
+`T14-MA-B` = `3r9br6e` (**8**), `T14-MA-C` = `qj97n7h` (**8**).
+
+### ② LE FAIT DE STRUCTURE : LE `maId` COUVRE LE NOM, ET LES DEUX SITES DU n°321 SONT DANS SON OMBRE
+
+Le point ④ de la file demande si `fahrgemeinschaft` tient **sous un nom
+divergent**. La mesure du code et de la donnée répond avant l'écran, et la
+réponse borne ce qui est jouable.
+
+**(a) La logique était DÉJÀ immunisée, avant le n°321.**
+`logic.js` l.15 définit `norm = (s) => clean(s).toLowerCase()` : elle **rogne**.
+Toutes les surfaces de LECTURE s'indexent par `norm(m.name)` —
+`planVorschlaege` (l.178), `fahrgemeinschaftEmpfehlung` (l.357), `fgAnalyse`
+(l.723), `nochGeplantNamen` (l.947), `fgAktualitaet` (l.954),
+`fahrtenOhneSchicht` (l.1073), `maFgStatusAm` (l.1157), `fgStatistik`.
+Une espace finale aux Stammdaten ne peut pas les casser. Le n°321 **n'a touché
+aucune de ces lignes**, et c'est cohérent.
+
+**(b) Les deux seuls sites du n°321 sont dans `repository.js`**, et tous deux
+interrogent le `maId` **d'abord** :
+`einsteigen` l.117 — `(maId && m.maId === maId) || (name && gleicherName(m.name, name))` ;
+`aussteigen` l.135 — `m.maId !== maIdOderName && !gleicherName(m.name, maIdOderName)`.
+
+**(c) L'écran fournit TOUJOURS un `maId`.**
+`FahrgemeinschaftBereich.jsx` l.255 passe `{ maId: zustieg.maId, name: maName(zustieg.maId) }`,
+le `maId` venant du `select` des Mitarbeiter ; l.264 passe `m.maId || m.name`.
+Donc la branche du NOM ne décide **jamais** quand le passager a été assis par
+le geste de l'écran.
+
+**(d) Le seul chemin qui produit un `maId` absent ne peut pas diverger.**
+C'est l.134, l'embarquement depuis un **Vorschlag** : `logic.js` l.229 pose
+`maId: (m && m.id) || null`, `null` quand le nom planifié **n'est pas** aux
+Stammdaten. Or un nom absent des Stammdaten **ne peut pas** recevoir une
+espace finale par un flip des Stammdaten.
+
+**(e) Contrôle sur la donnée réelle** : les Mitfahrer enregistrés portent
+`alex-nguefack` et `daniel-hebinger`. Ce ne sont **pas** des slugs orphelins —
+ce **sont** les ids des Stammdaten : **62 des 69** Mitarbeiter ont pour id le
+slug de leur nom. Le `maId` apparie donc bien.
+
+**CONCLUSION, ET ELLE EST UNE RÉSERVE, PAS UN `PASS`** : une divergence du nom
+aux **Stammdaten** ne peut **pas atteindre** les deux sites du n°321 dans
+`fahrgemeinschaft`. Ce qu'ils protègent est réel — asseoir deux fois le même
+homme, ou le laisser dans la voiture après son propre geste — mais leur porte
+est **couverte** par le `maId`. *Condition de sortie* : un enregistrement
+`mitfahrer` portant un `maId` qui **n'apparie pas** les Stammdaten (objet
+importé, sauvegarde ancienne, ou semis dédié), et un flip du nom sur **cette**
+personne. Tant que la donnée n'offre pas ce cas, la branche du nom est
+**inatteignable à l'écran** et se consigne comme telle.
+
+Reste jouable et non joué : que **les cinq onglets** rendent la même chose
+sous un nom divergent, et que les **gestes** `Einsteigen` / `Aussteigen` (et
+le refus `Sitzt schon in diesem Auto.`) aboutissent — en disant **quelle
+branche** les porte.
+
+### ③ L'INCIDENT : UN ÉCRIVAIN CONCURRENT, DANS LE DÉPÔT ET DANS LA PRODUCTION
+
+Faits, tous datés et mesurés :
+
+1. **Au boot (23:26)**, `git status` rendait `src/` **propre** ; production
+   servait **`index-Cbfoui1p.js`** ; `app:stammdaten` était en **v295** alors
+   que le tick précédent a fermé sur **v294** (première écriture étrangère).
+2. **23:30:12** et **23:30:49** : `src/modules/verwaltung/__tests__/repository.test.js`
+   et `src/modules/verwaltung/repository.js` sont modifiés — **pendant** mon
+   tick. Le diff (70 insertions) porte la voix de la campagne
+   (« DÉFAUT 21.08, deuxième moitié », `kategorieOderSonstiges`,
+   `Aufenthaltstitel` passé de `aufenthalt` à `schein`).
+3. **23:36** : `dist/assets/index-D86QtGqF.js` est **construit**.
+4. Production sert désormais **`index-D86QtGqF.js`** — relu au `script[src]`
+   **et** par `fetch` (`200`, **2 017 467 caractères**).
+5. **`origin/v2-socle` == `HEAD` == `7b0d7ea0`** : **aucun commit neuf**. Le
+   nom du chunk étant un **hachage de contenu**, la production exécute donc du
+   code **qui n'est dans aucun commit**.
+6. **`SUPERVISOR.log` ne montre aucun « Worker 46 : lancement »** — seul le
+   worker 45 (celui-ci) tourne. L'écrivain **n'appartient pas** à la chaîne du
+   superviseur.
+7. Le serveur navigateur dédié a **redémarré** vers 23:36 (onglet ramené à
+   `about:blank`, session retrouvée **sur disque**, **aucun identifiant
+   manipulé**).
+
+Ce n'est **pas** la « saleté » que la règle d'ADOPTION vise : celle-ci
+concerne le travail **interrompu du tick précédent**, écrit **avant** le boot.
+Ici l'écriture est **postérieure au boot** et **toujours en cours**. Adopter
+reviendrait à commiter le demi-travail d'un autre, et à courir contre lui.
+
+### ④ POURQUOI LE FLIP N'A PAS ÉTÉ OUVERT — ET C'EST UNE DÉCISION, PAS UN ABANDON
+
+**DÉCISION** : ne pas ouvrir la divergence de nom ce tick.
+**MOTIF**, en deux points, chacun suffisant :
+
+1. **Le flip est une mutation VISIBLE d'une donnée de production partagée.**
+   Un second acteur lit et déploie la même production au même instant. Poser
+   une espace finale au nom d'un homme empoisonnerait **sa** mesure, et il
+   pourrait la nommer défaut. Le contrat interdit de casser un service
+   partagé pour satisfaire un test.
+2. **Un différentiel à cheval sur deux builds ne prouve rien.** L'état `A` a
+   été lu sur `index-Cbfoui1p.js` ; le build a changé **sous la mesure**
+   avant que `B` soit posé. Le rejouer exige que `A`, `B` et `A″` tiennent sur
+   **un seul et même chunk**, stable du début à la fin.
+
+**Aucun code n'a été touché. Aucun objet `P-*` créé. Aucun flip ouvert.
+Aucune instrumentation laissée. Aucun banc joué.** Le curseur ne bouge pas.
+
+### ⑤ CE QUI RESTE À JOUER SUR CE TERRAIN
+
+- Rejouer `A` **entier** sur un build stable, **les cinq onglets** cette fois
+  (`Nicht optimiert` et `Statistik` manquent).
+- Le geste : `+ Mitfahrer` → `T14-MA-B` → `Einsteigen` dans la Fahrt **`08:00`**
+  (`DA-AB 1130`, **vide**, `4 Plätze`) — la place doit tomber à `3`.
+- Flip du nom, rechargement, re-mesure des cinq onglets, puis **`Einsteigen`
+  une deuxième fois** (attendu : `Sitzt schon in diesem Auto.`) et
+  **`Aussteigen`** (attendu : retour à `4 PLATZ/PLÄTZE FREI`), en **nommant la
+  branche** qui porte chaque garde.
+- Restaurer le nom **dans le même tick**, et **faire descendre `T14-MA-B`**
+  pour rendre la voiture à son état d'origine.
