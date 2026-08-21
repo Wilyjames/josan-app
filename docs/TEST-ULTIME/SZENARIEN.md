@@ -28263,3 +28263,146 @@ au banc** sur ce mot, **pas à l'écran**. Dit, non déguisé. Ligne `P3` ouvert
 
 **AUCUNE RÈGLE DE MÉTIER N'A ÉTÉ INVENTÉE.**
 `docs/ANFORDERUNGEN-WORTLAUT.md` : **lu, jamais écrit, jamais commité.**
+
+---
+
+## RETEST `P2` l.175 — `istOffen` IGNORE LES MÊMES MOTS QUE LA FEUILLE DE STYLE
+
+**21.08.2026 · `index-DntLrQpZ.js` · profil Administrator · cloche 84 ·
+verdict `RESERVE`, condition de sortie = la réponse à `Q13`.**
+**AUCUNE ligne de code écrite. AUCUN déploiement. ZÉRO écriture métier.**
+
+### ⓪ LA LIGNE AVAIT TORT SUR SON PROPRE ENJEU, ET C'EST LE PREMIER RÉSULTAT
+
+La l.175 affirmait qu'`istOffen` « commande **le compteur de la cloche** » et
+que l'entendre « ferait monter le badge ». **C'est faux.** `zaehleUngelesen`
+(`notifications/logic.js` l.292) ne lit **jamais** `istOffen` : il compte
+`!gelesen_am || (kritisch && !bestaetigt_am)`. Prouvé **trois fois** :
+
+1. **au code** — `NotificationBell.jsx` l.34 appelle `zaehleUngelesen(list)`,
+   et aucun de ses deux termes ne passe par `istOffen` ;
+2. **à l'arithmétique** — la règle rejouée sur les **171** notifications
+   rendues à l'écran donne **84**, exactement le badge affiché ;
+3. **à l'écran, par différentiel** — période `Woche → Heute` fait passer
+   `ZU ERLEDIGEN` de **40 à 1** (facteur 40) pendant que le badge reste
+   **84 → 84**. `istOffen` peut varier d'un facteur quarante sans déplacer le
+   badge d'une unité.
+
+Le seul argument « contre » que portait la ligne — « un badge qui monte est
+exactement le bruit du Wortlaut §39 » — **n'a donc aucune base mesurée**.
+
+### ① RECENSEMENT COMPLET, PAR MOT (période `Alle`, 171 notifications)
+
+| mot | total | non lues | section | habit |
+|---|---|---|---|---|
+| `wichtig` | 68 | 42 | 42 en `ZU ERLEDIGEN`, 26 en `INFOS` | `p-wichtig` |
+| `info` | 66 | 35 | `INFOS` | `p-info` |
+| `normal` | **12** | **3** | `INFOS` | `p-info` |
+| `hoch` | **11** | **3** | `INFOS` | `p-wichtig` (depuis le `n°313`) |
+| `kritisch` | 9 | 1 | 1 en `ZU ERLEDIGEN`, 8 accusées en `INFOS` | `p-kritisch` |
+| `warnung` | **5** | **0** | `INFOS` | `p-info` (repli) |
+
+**28 notifications sur 171 — 16 %** portent un mot hors des **trois** que le
+contrat du module déclare légaux (`logic.js` l.8 :
+`prioritaet: 'info'|'wichtig'|'kritisch'`).
+
+**CE QUI BOUGERAIT** si `istOffen` entendait `hoch` et `normal` : exactement
+les **6** non lues (43 → 49 en `Alle`). **Le badge : 0.**
+
+### ② `normal` EST COHÉRENT — LA LIGNE L'ACCUSAIT À TORT
+
+Habit `p-info`, aucun devoir, push `low` : **les trois consommateurs disent
+la même chose**. Aucun défaut mesuré sur `normal`. Ses trois non-lues sont
+`Lohnabzug bestätigt` (une confirmation — rien à faire) et
+`Antwort der Einsatzleitung — T4-MA-STORNO` ×2.
+
+### ③ `hoch` : L'INVERSION TIENT SUR UNE SEULE LIGNE DE CODE
+
+`VerwaltungBereich.jsx` l.76 — `prioritaet: weg ? "hoch" : "wichtig"`.
+**Même producteur, même fait, deux mots** : le document **EXPIRÉ** reçoit
+`hoch`, celui qui **va expirer** reçoit `wichtig`. Mesuré à l'écran dans
+l'état **par défaut** de la cloche (période `Woche`, mode groupé) :
+
+* groupe **`2× Dokument läuft ab`** → dans **`ZU ERLEDIGEN`** (groupe n°3) ;
+* **`Dokument ABGELAUFEN · T14-MA-C · BÜP-Ausweis — seit 2026-08-01
+  abgelaufen — nicht mehr planbar`** → dans **`INFOS`**, classe `erledigt`,
+  **opacité 0.6**, bord `rgb(176,106,34)` ;
+* idem **`Dokument ABGELAUFEN · T14-MA-C · P-TEST38-SCHEIN — seit
+  2026-08-10 abgelaufen — nicht mehr planbar`**.
+
+**L'escalade est aujourd'hui moins contraignante que son propre cas de base.**
+
+**MÊME FORME SUR L'ÉCHELLE TÜV** — `FuhrparkWaechter.jsx` l.42 :
+`stufe <= 7 ? "kritisch" : stufe <= 30 ? "hoch" : "normal"`, soit les trois
+Meldungen que le Wortlaut §193 (3) exige (2 mois / 1 mois / 1 semaine). Les
+six notifications des trois échelons de `FINALTEST-FZ-02` sont **toutes**
+dans `INFOS`. **Le barreau du milieu produit exactement le devoir du plus
+bas : aucun.**
+
+### ④ BALAYAGE DE FAMILLE — QUATRE SITES, TROIS ENCORE OUVERTS
+
+Le motif n'est pas une fonction, c'est une forme : *un consommateur ne
+reconnaît que les trois mots déclarés et fait retomber tout le reste sur le
+traitement le plus faible, sans erreur ni log.*
+
+| # | site | effet sur `hoch` | état |
+|---|---|---|---|
+| ① | `notifications/logic.js#istOffen` l.121-126 | aucun devoir → `INFOS` + `erledigt` | **OUVERT** |
+| ② | `#PRIO_RANG` l.18 + `#vergleicheZuErledigen` l.135 (`?? 9`) | trierait **après `info`** (rang 9 contre 2) | **OUVERT — latent** |
+| ③ | `push.js#pushUrgency` l.52-55 **+ miroir serveur** `supabase/functions/push-dispatch/index.ts` l.61-65 (appelé l.125) | urgency Web Push **`low`** | **OUVERT** |
+| ④ | `lib/aktionen.js#prioKlasse` | bord ambre | **RÉPARÉ au `n°313`** |
+
+Le site ③ **n'avait été nommé ni par la l.175 ni par le `n°313`** : il vit
+hors de la cloche, et il décide de l'urgence avec laquelle le **téléphone**
+se réveille. Le `n°313` a donc réparé **un** des quatre.
+
+Vérifié aussi, et écarté : `mittel` (2 sites, `material/logic.js` l.1786 /
+l.1821) est un rang de **Vorschlag**, jamais une `prioritaet` de
+notification — le vocabulaire de la cloche compte bien **six** mots, pas sept.
+
+### ⑤ POURQUOI AUCUN `n<NNN>` N'EST NOMMÉ
+
+Les trois réparations possibles — **(a)** `hoch` porte le devoir d'un
+`wichtig` · **(b)** les producteurs écrivent un des trois mots déclarés, et
+il faut dire **lequel** pour un document expiré et pour un TÜV à 30 jours ·
+**(c)** `hoch` devient un quatrième rang avec son devoir propre — **fixent
+toutes un RANG**. Un rang décide **qui doit accuser réception de quoi**.
+
+Le Wortlaut ne le dit nulle part : **l.22** « avec priorités et accusés de
+lecture » sans dire lesquelles ni lequel oblige ; **§193 (3)** exige trois
+Meldungen sans dire ce que chacune oblige ; **l.10** « le systeme notifiera
+au einsatzplanner demandera d update dabord le document qu il faut changer »
+sans dire si cette demande est une tâche de la cloche ou le blocage de la
+planification ; **§39** « pas de doublons ni de bruit ». **Nommer un défaut
+serait déjà arbitrer.** → `Q13`, sujet **gelé**.
+
+**⚠ CE QUI A ÉTÉ ÉCARTÉ, ET POURQUOI C'EST DIT** : `PRIO_WORT`
+(`lib/aktionen.js` l.92-93) dit bien `hoch: "wichtig"` — mais c'est le
+**libellé humain d'un score calculé** (`meldungPrioritaet` → `stufe`, seuils
+`hochAb 40` / `kritischAb 70`), **pas** une table de rang du champ
+**stocké**. Le `n°313` s'en est servi pour l'**habit**, ce qui se défend
+(mieux qu'un bord transparent) ; s'en servir pour un **devoir** bâtirait une
+règle de métier sur une table qui n'a jamais parlé de ce champ. C'est
+précisément la marche à ne pas franchir seul.
+
+### ⑥ SANTÉ ET SOL RENDU
+
+Console `all` niveau `error` : **0 erreur, 0 avertissement** (1 message au
+total). Réseau `supabase.co/(rest|auth)/v1/` — `docs/AUTOPILOT/local/
+n314-reseau.txt` : **2 037 appels, 2 036 `[GET]` + 1 `[POST]`
+(`auth/v1/token?grant_type=refresh_token`, rafraîchissement de session),
+2 037 × `[200]` — ZÉRO 4xx/5xx, ZÉRO `PATCH`/`PUT`/`DELETE`, ZÉRO écriture
+métier.** Cloche **84 → 84**, aucune notification consommée ni marquée lue ;
+panneau refermé par son voile (`.nbell-ov`), `0` item rendu ; chunk relu
+identique (`index-DntLrQpZ.js`). **Aucun objet `P-*` créé.** Captures
+`docs/AUTOPILOT/local/n314-a-laeuft-ab-dans-zu-erledigen.png` et
+`n314-b-abgelaufen-dans-infos-opacite-06.png`.
+
+**INSTRUMENTATION** : aucune. Aucun `import('/src/…')`, aucune variable sur
+`window`, aucun `addInitScript`. Le recensement par mot est une **lecture**
+du fiber React déjà monté par la page (`memoizedProps.n.prioritaet`) — de
+l'inspection, pas de l'injection ; le verdict, lui, reste celui de l'écran
+(section, classe, opacité, bord calculé).
+
+**AUCUNE RÈGLE DE MÉTIER N'A ÉTÉ INVENTÉE.**
+`docs/ANFORDERUNGEN-WORTLAUT.md` : **lu, jamais écrit, jamais commité.**

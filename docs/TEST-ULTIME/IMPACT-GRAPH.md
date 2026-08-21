@@ -2759,3 +2759,47 @@ notification : les preuves de la cloche portent sur des **compteurs**, des
 et toutes ont été relues intactes ce tick — cloche **84 → 84**, 39 items, mêmes
 titres. La seule preuve qui citait une classe est celle de la l.171 (Q12), et
 elle porte sur `nc-gruppe`, **non touché et re-mesuré identique**.
+
+---
+
+## `notification.prioritaet` — UN FAIT, SIX MOTS ÉCRITS, QUATRE CONSOMMATEURS
+
+Relevé le **21.08** (RETEST `P2` l.175). **Arêtes lues au code et vérifiées à
+l'écran** ; aucune n'est supposée.
+
+### Nœuds
+
+| node_id | type | module/fait | source | état |
+|---|---|---|---|---|
+| `notif.prioritaet` | fait | champ d'une notification — contrat déclaré : **trois** valeurs `info`/`wichtig`/`kritisch` | `notifications/logic.js:8` | ACTIF |
+| `notif.istOffen` | fonction | devoir : `kritisch` → accusé, `wichtig` → lecture, **tout le reste → aucun** | `notifications/logic.js:121-126` | ACTIF |
+| `notif.PRIO_RANG` | fait | rang de tri de « Zu erledigen » — `?? 9` pour un mot inconnu | `notifications/logic.js:18`, lu l.135 | ACTIF |
+| `notif.zaehleUngelesen` | fonction | **badge de la cloche** — `!gelesen_am`, n'appelle **jamais** `istOffen` | `notifications/logic.js:292-296` | ACTIF |
+| `notif.pushUrgency` | fonction | urgency Web Push — `kritisch`→`high`, `wichtig`→`normal`, **reste→`low`** | `notifications/push.js:52-55` | ACTIF |
+| `srv.pushUrgency` | fonction | **miroir serveur** de la précédente, même table | `supabase/functions/push-dispatch/index.ts:61-65`, appelé l.125 | ACTIF |
+| `aktionen.prioKlasse` | fonction | habit (`p-kritisch`/`p-wichtig`/`p-info`) — `hoch`→`wichtig`, reste→`info` | `lib/aktionen.js:128-133` (`n°313`) | ACTIF |
+| `ecran.cloche` | écran | `NotificationCenter` — sections `Zu erledigen` / `Infos`, classe `erledigt` | `NotificationCenter.jsx:38,54,122,200,216` | ACTIF |
+| `prod.dokumentAblauf` | fonction | producteur — **une ligne, deux mots** : expiré→`hoch`, va expirer→`wichtig` | `VerwaltungBereich.jsx:76` | ACTIF |
+| `prod.fzTuev` | fonction | producteur — échelle 60 j→`normal`, 30 j→`hoch`, 7 j→`kritisch` (Wortlaut §193 (3)) | `FuhrparkWaechter.jsx:42` | ACTIF |
+
+### Arêtes
+
+| from | relation | to | preuve | dernier commit |
+|---|---|---|---|---|
+| `prod.dokumentAblauf` | `WRITES` | `notif.prioritaet` | mesuré à l'écran 21.08 : `Dokument ABGELAUFEN` (=`hoch`) et `Dokument läuft ab` (=`wichtig`), même ligne de code | c6845c57 |
+| `prod.fzTuev` | `WRITES` | `notif.prioritaet` | mesuré 21.08 sur `FINALTEST-FZ-02` : les 3 échelons présents, 6 notifications | c6845c57 |
+| `notif.prioritaet` | `READS` | `notif.istOffen` | `logic.js:123-124` ; joué : `hoch`/`normal`/`warnung` → `INFOS` + `erledigt` (opacité 0.6) | c6845c57 |
+| `notif.istOffen` | `DECIDES` | `ecran.cloche` (section) | `gruppiere` l.143 → `zuErledigen`/`infos` ; différentiel joué `Woche→Heute` : 40 → 1 | c6845c57 |
+| `notif.prioritaet` | `READS` | `notif.PRIO_RANG` | `logic.js:135` ; `hoch` → rang **9**, sous `info` (2) — **latent**, `hoch` n'atteint pas `zuErledigen` aujourd'hui | c6845c57 |
+| `notif.prioritaet` | `READS` | `notif.pushUrgency` → `srv.pushUrgency` | `push.js:52-55` et `push-dispatch/index.ts:61-65` (l.125) ; `hoch` → **`low`** | c6845c57 |
+| `notif.prioritaet` | `READS` | `aktionen.prioKlasse` | `NotificationCenter.jsx:54` ; joué : `hoch` → bord `rgb(176,106,34)` (`n°313`) | b21c4edf |
+| `notif.gelesen_am` | `DECIDES` | `notif.zaehleUngelesen` → badge | **arête NÉGATIVE prouvée** : le badge **ne dépend pas** d'`istOffen` — recalcul sur 171 lignes = **84** = badge affiché ; différentiel `Woche→Heute` : `zuErledigen` 40→1, badge **84→84** | c6845c57 |
+
+**CE QUE CE SOUS-GRAPHE ÉTABLIT** : `notif.prioritaet` a **quatre**
+consommateurs, dont **un hors de l'application** (le miroir serveur du push).
+Trois d'entre eux font retomber un mot inconnu sur le traitement le plus
+faible, **sans erreur ni log** ; le quatrième (`prioKlasse`) a été réparé au
+`n°313`. **L'arête négative badge↮istOffen est aussi importante que les
+autres** : c'est elle qui a démenti la prémisse de la l.175.
+
+**GEL** : aucune de ces arêtes ne sera modifiée avant la réponse à `Q13`.
