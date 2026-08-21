@@ -12,6 +12,9 @@ import { useMaBaustellen, useKonversation, useSchichtUnread } from "../hooks.js"
 import { chatRepository } from "../repository.js";
 import { partnerAus } from "../logic.js";
 import ContactActions from "../../../components/ContactActions.jsx";
+// n°310 (famille (ii), Wortlaut 162) : une seule autorite pour le mot
+// du verrou — roles.js l. 400-402.
+import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { prepFile, saveFile, getFile } from "../../../lib/files.js";
 
@@ -185,7 +188,7 @@ function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nurLesen 
                 return (
                   <div key={mmb.name} className="chat-team-zeile">
                     <button className="team-pill chat-team-pill" disabled={nurLesen}
-                      title={nurLesen ? tt("Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.") : tt("Privat schreiben")}
+                      title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : tt("Privat schreiben")}
                       onClick={() => onDirekt(schicht, mmb.name)}>
                       <Initialen name={mmb.name} size={22} /><em>{mmb.name.split(" ")[0]}</em>
                       <span className="ctp-msg">✉</span>
@@ -229,7 +232,7 @@ function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nurLesen 
       {archiviert ? (
         <div className="chat-note">{tt("Diese Baustelle ist abgeschlossen — der Chat ist archiviert (nur lesen).")}</div>
       ) : nurLesen ? (
-        <div className="chat-note">{tt("Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.")}</div>
+        <div className="chat-note">{tt(MA_ANSICHT_SPERRWORT)}</div>
       ) : (
         <div className="chat-input big">
           <textarea className="inp chat-ta" rows={3}

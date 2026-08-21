@@ -15,6 +15,9 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
+// n°310 (famille (ii), Wortlaut 162) : une seule autorite pour le mot
+// du verrou — roles.js l. 400-402.
+import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { clean, tsLabel } from "../../../lib/format.js";
 
 //  `nurLesen` (n°303 · Wortlaut 162) — le fil se LIT entièrement ; seule la
@@ -64,7 +67,7 @@ export default function TransaktionsChat({
         ))}
         {!faden.length && <div className="hint">{tt("Noch keine Nachrichten zu dieser Transaktion.")}</div>}
         {nurLesen
-          ? <div className="hint">{tt("Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.")}</div>
+          ? <div className="hint">{tt(MA_ANSICHT_SPERRWORT)}</div>
           : <div className="kf-beleg-row">
               <input className="inp" value={text} placeholder={tt("Nachricht schreiben …")}
                 onChange={(e) => setText(e.target.value)}

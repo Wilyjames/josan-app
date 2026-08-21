@@ -11,6 +11,9 @@ import { tt } from "../../../i18n.js";
 import { isoDay } from "../../../lib/dates.js";
 import { dateLabel, DAYS_S } from "../../../lib/dates.js";
 import { getFile, downloadDataUrl } from "../../../lib/files.js";
+// n°310 (famille (ii), Wortlaut 162) : le mot du verrou vient de son
+// autorite unique — roles.js l. 400-402.
+import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { LN_STATUS_META } from "../logic.js";
 import { useSakraLn } from "../hooks.js";
 import SakraKanal from "./SakraKanal.jsx";
@@ -64,7 +67,7 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
   };
 
   const hochladen = (eintrag) => {
-    if (nurLesen) return toast && toast(tt("Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert."), "warn");
+    if (nurLesen) return toast && toast(tt(MA_ANSICHT_SPERRWORT), "warn");
     setZiel(eintrag);
     setTimeout(() => fileRef.current && fileRef.current.click(), 0);
   };
@@ -77,7 +80,7 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
   };
 
   const zuruecknehmen = async (eintrag) => {
-    if (nurLesen) return toast && toast(tt("Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert."), "warn");
+    if (nurLesen) return toast && toast(tt(MA_ANSICHT_SPERRWORT), "warn");
     const r = await entfernen(eintrag);
     if (r && r.verweigert) toast && toast(tt("Bereits geprüft — kann nicht entfernt werden"), "warn");
     else toast && toast(tt("Upload entfernt"));
@@ -140,11 +143,11 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
               {["angefordert", "abgelehnt", "eingereicht"].includes(e.status) &&
                 <div className="kf-item-z no-print">
                   <span className="fns">{tt("Zeitraum des Nachweises")}:</span>
-                  <input className="inp mini" type="date" readOnly={nurLesen} disabled={nurLesen}
+                  <input className="inp mini" type="date" readOnly={nurLesen} disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
                     value={(zr[e.key] && zr[e.key].von) || (e.dd ? isoDay(e.dd) : "")}
                     onChange={(ev) => setZr((s2) => ({ ...s2, [e.key]: { ...(s2[e.key] || {}), von: ev.target.value } }))}/>
                   <span className="fns">→</span>
-                  <input className="inp mini" type="date" readOnly={nurLesen} disabled={nurLesen}
+                  <input className="inp mini" type="date" readOnly={nurLesen} disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
                     value={(zr[e.key] && zr[e.key].bis) || (e.dd ? isoDay(e.dd) : "")}
                     onChange={(ev) => setZr((s2) => ({ ...s2, [e.key]: { ...(s2[e.key] || {}), bis: ev.target.value } }))}/>
                   {e.rec && e.rec.zeitraum && <span className="fns">({tt("eingereicht")}: {e.rec.zeitraum.von} → {e.rec.zeitraum.bis})</span>}
@@ -158,19 +161,19 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
               {/* Actions selon statut */}
               <div className="kf-item-z no-print">
                 {e.status === "angefordert" &&
-                  <button className="btn-prim" disabled={laueft || nurLesen} onClick={() => hochladen(e)}>
+                  <button className="btn-prim" disabled={laueft || nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => hochladen(e)}>
                     {laueft ? tt("Wird hochgeladen …") : `📤 ${tt("Leistungsnachweis hochladen")}`}
                   </button>}
 
                 {e.status === "abgelehnt" &&
-                  <button className="btn-prim" disabled={laueft || nurLesen} onClick={() => hochladen(e)}>
+                  <button className="btn-prim" disabled={laueft || nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => hochladen(e)}>
                     {laueft ? tt("Wird hochgeladen …") : `🔄 ${tt("Korrigieren & neu hochladen")}`}
                   </button>}
 
                 {e.status === "eingereicht" && <>
                   <span className="kf-vh">⏳ {tt("Wird vom LN-Management geprüft")}</span>
-                  <button className="linkbtn" disabled={nurLesen} onClick={() => hochladen(e)}>{tt("neu hochladen")}</button>
-                  <button className="linkbtn warn" disabled={nurLesen} onClick={() => zuruecknehmen(e)}>{tt("entfernen")}</button>
+                  <button className="linkbtn" disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => hochladen(e)}>{tt("neu hochladen")}</button>
+                  <button className="linkbtn warn" disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => zuruecknehmen(e)}>{tt("entfernen")}</button>
                 </>}
 
                 {e.status === "akzeptiert" &&

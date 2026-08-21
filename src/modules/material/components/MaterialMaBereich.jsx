@@ -14,6 +14,11 @@ import { getFile, prepFile, saveFile } from "../../../lib/files.js";
 import { QrCode } from "../../../components/QrCode.jsx";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { matDeepLink } from "../../../lib/qr.js";
+// n°310 : le motif du verrou vient de SON autorité, pas d'un littéral
+// recopié. `MA_ANSICHT_SPERRWORT` existe « pour que le motif ne
+// vieillisse pas en six endroits différents » (roles.js l. 400-402) —
+// il était exporté, traduit, et ce fichier ne le lisait pas.
+import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { useMaterial } from "../hooks.js";
 import { meinMaterial, meinVerlauf, artikelStand, matArtikelCode, matEinheitCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitFehler } from "../logic.js";
 import MaterialScan from "./MaterialScan.jsx";
@@ -144,9 +149,9 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
           <p>{tt("Scanne den QR-Code beim Mitnehmen und beim Zurückbringen. So weißt du jederzeit, was noch bei dir ist.")}</p>
         </div>
         <button className="ma-mat-scan no-print" disabled={nurLesen}
-          title={nurLesen ? tt("Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.") : undefined}
+          title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
           onClick={() => { if (nurLesen) return; setScan(true); }}>
-          <span>📷</span><b>{tt("QR-Code scannen")}</b><small>{nurLesen ? tt("Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.") : tt("Mitnehmen oder zurückbringen")}</small>
+          <span>📷</span><b>{tt("QR-Code scannen")}</b><small>{nurLesen ? tt(MA_ANSICHT_SPERRWORT) : tt("Mitnehmen oder zurückbringen")}</small>
         </button>
         <div className="ma-mat-stats">
           <div><strong>{mein.length}</strong><span>{tt("offene Positionen")}</span></div>
@@ -190,7 +195,18 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                 « Mängel beschreiben (Pflicht) » trois lignes plus haut. */}
             <span className="fns">{tt("Grund oben in „Zustand / Besonderheiten“ — Pflicht.")}</span>
             <div className="kf-lt-akt no-print" style={{gap:6,flexWrap:"wrap"}}>
-              <button className="ma-mat-return" disabled={nurLesen||(!!b.fotoId&&!uebergabeDetails[b.id]?.fotoGeprueft)} onClick={async()=>{
+              {/* n°310 (famille (ii), Wortlaut 162) — « les contrôles sont
+                  masqués ou inertes, AVEC UN MOT QUI DIT POURQUOI ». Ces
+                  trois issues de la remise étaient inertes SANS le mot :
+                  seul « ✗ Ablehnen » le portait. Mesuré à l'écran le
+                  21.08 : 5 boutons `disabled` dans la vue empruntée, le
+                  `title` sur 3, ABSENT sur « ✓ Alles annehmen » et
+                  « ◐ Nur teilweise … » — le contrôle même de la réception
+                  partielle (TEST 63). Le second motif de ce bouton-ci (la
+                  photo pas encore ouverte) garde son mot d'origine, la
+                  phrase visible de la carte trois lignes plus haut. */}
+              <button className="ma-mat-return" disabled={nurLesen||(!!b.fotoId&&!uebergabeDetails[b.id]?.fotoGeprueft)}
+                title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} onClick={async()=>{
                 if(nurLesen)return;
                 const d=uebergabeDetails[b.id]||{};
                 if(!await frage({titel:tt("Material geprüft und ALLES erhalten?"),gefahr:false,okLabel:tt("Ja, alles erhalten")}))return;
@@ -198,15 +214,15 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                   await mat.uebergabeBestaetigen(b.id,maName,{zustand:d.zustand||"einsatzbereit",notiz:d.notiz,maengel:d.maengel,fotoId,fotoName:d.foto?d.foto.name:null,annahme:"voll"});
                   toast&&toast(tt("Empfang bestätigt — alles angenommen ✓"));}catch(err){toast&&toast(err.message,"err");}}}>✓ {tt("Alles annehmen")}</button>
               {!uebergabeDetails[b.id]?.teil
-                ?<button className="btn-ghost sm" disabled={nurLesen} onClick={()=>setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),teil:true}}))}>◐ {tt("Nur teilweise …")}</button>
-                :<button className="btn-ghost sm" disabled={nurLesen} onClick={async()=>{
+                ?<button className="btn-ghost sm" disabled={nurLesen} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} onClick={()=>setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),teil:true}}))}>◐ {tt("Nur teilweise …")}</button>
+                :<button className="btn-ghost sm" disabled={nurLesen} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} onClick={async()=>{
                   if(nurLesen)return;
                   const d=uebergabeDetails[b.id]||{};
                   try{let fotoId=null;if(d.foto){fotoId="matan-"+Date.now();await saveFile(fotoId,d.foto);}
                     await mat.uebergabeBestaetigen(b.id,maName,{zustand:d.zustand||"einsatzbereit",notiz:d.notiz,maengel:d.maengel,fotoId,fotoName:d.foto?d.foto.name:null,annahme:"teilweise",mengeErhalten:d.mengeErhalten});
                     toast&&toast(tt("Teilannahme dokumentiert — der Rest geht zurück ✓"));}catch(err){toast&&toast(err.message,"err");}}}>◐ {tt("Teilannahme bestätigen")}</button>}
               <button className="btn-ghost sm" disabled={nurLesen}
-                title={nurLesen?tt("Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert."):clean(uebergabeDetails[b.id]?.notiz)?undefined:tt("Grund oben in „Zustand / Besonderheiten“ — Pflicht.")}
+                title={nurLesen?tt(MA_ANSICHT_SPERRWORT):clean(uebergabeDetails[b.id]?.notiz)?undefined:tt("Grund oben in „Zustand / Besonderheiten“ — Pflicht.")}
                 onClick={async()=>{
                 if(nurLesen)return;
                 const d=uebergabeDetails[b.id]||{};
@@ -252,7 +268,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                         <span><b>{tt("Material-QR-Code")}</b><small>{tt("Antippen zum Öffnen oder Zurückbringen")}</small></span>
                       </button>}
                       {a && <button className="ma-mat-return no-print" disabled={nurLesen || pending >= m.menge}
-                        title={nurLesen ? tt("Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.") : undefined}
+                        title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
                         onClick={() => { if (nurLesen) return; setAktiv(a); }}>↩ {pending >= m.menge ? tt("Rückgabe wird geprüft") : tt("Ins Lager zurückbringen")}</button>}
                     </article>
                   );
@@ -342,7 +358,7 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
   const rueckUngueltig = !(mengeNum > 0) || mengeNum > rueckMax;
 
   const buchen = async (typ) => {
-    if (nurLesen) return toast && toast(tt("Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert."), "warn");
+    if (nurLesen) return toast && toast(tt(MA_ANSICHT_SPERRWORT), "warn");
     setBusy(true);
     try {
       if (typ === "nehmen") {
@@ -395,7 +411,7 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
               s'abstiennent sous des yeux étrangers. */}
           {!modus && nurLesen && (
             <div className="hint" style={{ marginTop: 12 }}>
-              {tt("Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.")}
+              {tt(MA_ANSICHT_SPERRWORT)}
             </div>
           )}
           {!modus && !nurLesen && (

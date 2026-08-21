@@ -6,6 +6,9 @@
 // ============================================================
 import { useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
+// n°310 (famille (ii), Wortlaut 162) : une seule autorite pour le mot
+// du verrou — roles.js l. 400-402.
+import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { euro, tsLabel, uid } from "../../../lib/format.js";
 import { prepFile, saveFile, getFile, downloadDataUrl } from "../../../lib/files.js";
 import { statusInfo, belegFehlt, belegDifferenz, routenPunkte } from "../logic.js";
@@ -358,7 +361,7 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
             {a.status === "abgelehnt" && a.ablehnungsgrund &&
               <div className="kf-abl">✕ {tt("Ablehnungsgrund")}: {a.ablehnungsgrund}</div>}
             {fehlt && !nurLesen && <BelegUpload anfrage={a} onEinreichen={belegEinreichen} toast={toast} />}
-            {fehlt && nurLesen && <div className="hint">🧾 {tt("Beleg fehlt")} — {tt("Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.")}</div>}
+            {fehlt && nurLesen && <div className="hint">🧾 {tt("Beleg fehlt")} — {tt(MA_ANSICHT_SPERRWORT)}</div>}
             {/* Le fil du Tankbeleg — il n'existait que chez le gestionnaire.
                 Il s'ouvre tout seul quand il y a un message non lu de sa part. */}
             {a.transaktion && (

@@ -201,7 +201,11 @@ describe("n291 ÉCRAN — la carte demande le motif AVANT le geste", () => {
     // d'abord qu'elle n'écrit pas. La règle du n°291 reste entière et la
     // phrase reste attachée au même bouton : elle est simplement au second
     // rang, là où elle s'applique (dans SA propre vue, `nurLesen` est faux).
-    expect(CARTE).toMatch(/title=\{nurLesen\?tt\("Nur-Ansicht[^"]*"\):clean\(uebergabeDetails\[b\.id\]\?\.notiz\)\?undefined:tt\("Grund oben in/);
+    // n°310 (21.08) : ce premier motif ne se recopie plus en littéral — il
+    // vient de son autorité unique, `roles.js#MA_ANSICHT_SPERRWORT`. La
+    // FORME change, l'ORDRE et la règle du n°291 ne changent pas : le mot
+    // du verrou d'abord, l'obligation du motif ensuite, sur le même bouton.
+    expect(CARTE).toMatch(/title=\{nurLesen\?tt\(MA_ANSICHT_SPERRWORT\):clean\(uebergabeDetails\[b\.id\]\?\.notiz\)\?undefined:tt\("Grund oben in/);
   });
 
   it("⑧ AUCUN `disabled` NE VIENT DU MOTIF — le motif se dit, il ne grise pas", () => {

@@ -9500,7 +9500,10 @@ function MaChat({data,name,me,msgs,setMsgs,toast,viewAs,nurLesen=false}){
           placeholder={nurLesen?tt(MA_ANSICHT_SPERRWORT):`Mitteilung (${TOPICS[dtopic]}) an die Disposition …`} value={txt}
           onChange={e=>setTxt(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendDispo();}}}/>
         <div className="chat-send-row">
-          <select className="inp tsel" value={dtopic} disabled={nurLesen} onChange={e=>setDtopic(e.target.value)}>
+          {/* n°310 : le seul contrôle inerte de ce bloc sans son mot — le
+              textarea le porte en placeholder, le bouton d'envoi par
+              `gesperrt`, ce sélecteur par rien. */}
+          <select className="inp tsel" value={dtopic} disabled={nurLesen} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} onChange={e=>setDtopic(e.target.value)}>
             {Object.keys(TOPICS).map(t=><option key={t} value={t}>{TOPICS[t]}</option>)}</select>
           <span className="grow"/>
           <button className="btn-prim sendbtn" {...gesperrt} onClick={sendDispo}>{I.send}</button></div></div>

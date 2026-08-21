@@ -10,6 +10,9 @@ import { uid } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
 import { DAYS, dayDate, dateLabel, isoDay } from "../../../lib/dates.js";
 import { weekEinsaetze } from "../../../lib/woche.js";
+// n°310 (famille (ii), Wortlaut 162) : le mot du verrou vient de son
+// autorite unique — roles.js l. 400-402.
+import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { useSonstigeAntraege } from "../hooks.js";
 import {
   ANTRAG_TYP, typInfo, statusInfo, antragFehler, antraegeVon,
@@ -54,7 +57,7 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
             {done
               ? <div className="checkin-ok">{puenktlichkeitInfo(ci.stufe).ic} {tt("Vor Ort gemeldet")} · {tagLbl(ci.am)}{ci.minuten > 0 ? ` (+${ci.minuten}′)` : ""}</div>
               : <button className="checkin-btn no-print" disabled={nurLesen}
-                  title={nurLesen ? tt("Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.") : undefined}
+                  title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
                   onClick={() => { if (nurLesen) return; check(s); }}>📍 {tt("Ich bin vor Ort")}</button>}
           </div>
         );
@@ -163,7 +166,7 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, nurLesen = fals
       </div>
       <div className="kf-lt-akt" style={{ marginTop: 8 }}>
         <button className="btn-prim fp-einst-btn" disabled={!!fehler || nurLesen}
-          title={nurLesen ? tt("Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.") : undefined}
+          title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
           onClick={() => { if (nurLesen) return; stellen(); }}>{tt("Antrag senden")}</button>
         {fehler && <span className="fns" style={{ color: "var(--rot,#b3261e)" }}>{tt(fehler)}</span>}
       </div>
@@ -252,9 +255,9 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
                   </div>
                   {a.grund && <div className="kf-item-z"><span>{a.grund}</span></div>}
                   <div className="kf-item-z" style={{ gap: 8, marginTop: 6 }}>
-                    <button className="bst-ok" disabled={nurLesen} onClick={() => kollegeAntwort(a, "ja")}>
+                    <button className="bst-ok" disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => kollegeAntwort(a, "ja")}>
                       ✓ {tt("Ich tausche mit dir")}</button>
-                    <button className="bst-nein solid" disabled={nurLesen} onClick={() => kollegeAntwort(a, "nein")}>
+                    <button className="bst-nein solid" disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => kollegeAntwort(a, "nein")}>
                       ✕ {tt("Geht bei mir nicht")}</button>
                   </div>
                 </div>))}

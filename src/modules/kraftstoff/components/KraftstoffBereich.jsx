@@ -5,6 +5,9 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
+// n°310 (famille (ii), Wortlaut 162) : une seule autorite pour le mot
+// du verrou — roles.js l. 400-402.
+import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import KraftstoffAnfrage from "./KraftstoffAnfrage.jsx";
 import MeineAnfragen from "./MeineAnfragen.jsx";
 
@@ -22,7 +25,7 @@ export default function KraftstoffBereich({ me, name, sd, toast, onZurueck, onZu
       <div className="seg2 wide no-print">
         <button className={seg === "liste" ? "on" : ""} onClick={() => setSeg("liste")}>⛽ {tt("Meine Anfragen")}</button>
         <button className={seg === "neu" ? "on" : ""} disabled={nurLesen}
-          title={nurLesen ? tt("Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.") : undefined}
+          title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
           onClick={() => { if (nurLesen) return; setSeg("neu"); }}>+ {tt("Neue Anfrage")}</button>
       </div>
       {seg === "liste" || nurLesen
