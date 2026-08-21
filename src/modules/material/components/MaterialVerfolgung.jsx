@@ -27,6 +27,9 @@ import {
   matKategorieIcon, materialVorschlaege, positionsTraeger, materialWochenBericht,
   qrEinheiten, etikettenAnzahl, geplanteAusgabe, MAT_LAGER, artikelLager, matLagerIcon,
   echtzeitUebersicht, MAT_STATUS, normName, fehlgeschlageneKandidaten, uebergabeNochUnterwegs,
+  // n°314 : les boîtes qui PROMETTENT un retour lisent la même autorité que
+  // la porte qui le plafonne — jamais la quantité de l'écriture d'origine.
+  uebergabeUnterwegsMenge, mengeZahl,
   stornoReichweite, matCodeMehrdeutig, scanTreffer, ueberfaelligGrundLabel,
 } from "../logic.js";
 import MaterialAktionSheet from "./MaterialAktionSheet.jsx";
@@ -908,25 +911,69 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                             KASKADE, T12-B — et aucune légitime : chacune aurait
                             remboursé une pièce déjà au Lager. On pose donc la
                             question du STOCK, pas celle du registre. */}
+                        {/* n°314 (21.08) — LA BOÎTE ANNONÇAIT L'IDENTITÉ, PAS
+                            CE QUI RENTRE. `b.menge` est la quantité de
+                            l'ÉCRITURE d'origine (4) ; depuis le n°312 le geste
+                            plafonne à ce qui est ENCORE dehors (2). Accolé à
+                            « das Material wird ins Lager zurückgebucht », ce 4
+                            se lit comme la quantité qui revient : un magasinier
+                            qui attend 4 pièces au Lager en compte 2. Rien
+                            n'était perdu — le stock final était juste — mais la
+                            phrase, elle, était fausse.
+                            LA RÈGLE EXISTAIT DÉJÀ DANS CE FICHIER : le Storno
+                            de position (l. ~294, n°261) calcule sa portée AVANT
+                            le geste et l'écrit dans la boîte. Ici la même
+                            autorité, celle que la porte plafonne et que la carte
+                            du salarié affiche (n°312) : `uebergabeUnterwegsMenge`.
+                            L'écart n'est pas plafonné en silence, il est NOMMÉ
+                            (« 2/4 » + la phrase), comme la ligne de journal le
+                            fait déjà après coup. */}
                         {uebergabeNochUnterwegs(b, bewegungen) &&
                           <button className="linkbtn no-print" title={tt("Ausgabe als fehlgeschlagen melden — das Material kehrt ins Lager zurück, die Buchung bleibt sichtbar und markiert")}
-                            onClick={async()=>{const a=await frage({titel:tt("Warum ist die Ausgabe nicht angekommen?"),
+                            onClick={async()=>{
+                              // Relu À LA SECONDE DU CLIC, pas au rendu : entre
+                              // l'affichage de la liste et le geste, une remise
+                              // au comptoir peut être passée.
+                              const draussen=uebergabeUnterwegsMenge(b, bewegungen);const gesamt=mengeZahl(b.menge);
+                              const a=await frage({titel:tt("Warum ist die Ausgabe nicht angekommen?"),
                               // `b.artikel` n'existe pas sur un mouvement — c'est
                               // `artikelId`. La boîte affichait « · 2 · T12-C »,
                               // sans dire DE QUOI on parle. Même motif que
                               // `journalLoeschen` (l. ~317), qui le fait bien.
-                              text:`${(artById.get(b.artikelId)||{}).name||b.artikelId} · ${b.menge||""} · ${b.baustelle||"—"}`,
-                              details:tt("Das Material wird ins Lager zurückgebucht. Die Ausgabe bleibt stehen, als fehlgeschlagen markiert."),
+                              text:`${(artById.get(b.artikelId)||{}).name||b.artikelId} · ${draussen}${draussen<gesamt?`/${gesamt}`:""} · ${b.baustelle||"—"}`,
+                              // La phrase ne parle QUE du cas dont elle parle :
+                              // « une PARTIE seulement » suppose qu'il en reste
+                              // une. À zéro, le nombre `0/n` dit déjà tout, et
+                              // la porte refusera avec son propre motif.
+                              details:tt("Das Material wird ins Lager zurückgebucht. Die Ausgabe bleibt stehen, als fehlgeschlagen markiert.")
+                                +(draussen>0&&draussen<gesamt?`\n⚠ ${tt("Nur ein Teil ist noch draußen — nur diese Menge kehrt ins Lager zurück.")}`:""),
                               eingabe:{label:tt("Grund (Pflicht)"),pflicht:true},gefahr:false,okLabel:tt("Fehlschlag melden")});
                               if(!a||!a.ok||!String(a.text).trim())return;
                               try{await mat.fehlschlagVerbuchen(b.id, wer, a.text);toast&&toast(tt("Fehlschlag gebucht — Material zurück im Lager ✓"));}
                               catch(err){toast&&toast(err.message,"err");}}}>⚠ {tt("Nicht angekommen")}</button>}
+                        {/* n°314, BALAYAGE DE FAMILLE — même défaut, deux
+                            lignes plus bas. `ausgabeStornieren` plafonne LUI
+                            AUSSI (repository l. ~583 : `Math.min(zahl(menge),
+                            draussen)`, où `draussen` est le stand de la
+                            POSITION, pas la part de cette remise). L'annonce lit
+                            donc exactement la même autorité que la porte, calcul
+                            pour calcul — une seule règle, deux lecteurs. */}
                         {admin && b.typ === "ausgabe" && !b.storniert &&
                           <button className="linkbtn no-print" title={tt("Ausgabe stornieren — Menge kehrt ins Lager zurück, die Buchung bleibt dokumentiert")}
-                            onClick={async()=>{const a=await frage({titel:tt("Grund des Stornos?"),
+                            onClick={async()=>{
+                              const stand=artikelStand(artById.get(b.artikelId), bewegungen);
+                              const k=Object.keys(stand.jeBaustelle).find((x)=>normName(x)===normName(b.baustelle));
+                              const gesamt=mengeZahl(b.menge);const rueck=Math.min(gesamt, k?stand.jeBaustelle[k]:0);
+                              const a=await frage({titel:tt("Grund des Stornos?"),
                               // Même défaut, trouvé au balayage : ce bouton
                               // n'a JAMAIS nommé son article non plus.
-                              text:`${(artById.get(b.artikelId)||{}).name||b.artikelId} · ${b.menge||""} · ${b.baustelle||"—"}`,
+                              text:`${(artById.get(b.artikelId)||{}).name||b.artikelId} · ${rueck}${rueck<gesamt?`/${gesamt}`:""} · ${b.baustelle||"—"}`,
+                              // Mesuré à l'écran le 21.08 sur une Ausgabe dont
+                              // tout était rentré : `0/4` + « une PARTIE
+                              // seulement est encore dehors » — le nombre disait
+                              // vrai, la phrase sur-promettait. Elle ne sort
+                              // donc que lorsqu'il RESTE quelque chose.
+                              details:rueck>0&&rueck<gesamt?`⚠ ${tt("Nur ein Teil ist noch draußen — nur diese Menge kehrt ins Lager zurück.")}`:null,
                               eingabe:{label:tt("Grund"),pflicht:true},okLabel:tt("Stornieren")});
                               if(!a||!a.ok||!String(a.text).trim())return;const grund=a.text;
                               try{await mat.ausgabeStornieren(b.id, wer, grund);toast&&toast(tt("Storniert — Menge zurück im Lager ✓"));}
