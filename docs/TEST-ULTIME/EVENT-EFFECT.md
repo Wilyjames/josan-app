@@ -1020,3 +1020,48 @@ fonction** — rend **6 personnes / 5 fonctions**, identique sous `chefin` et so
 - **`n°308` — LE DÉCLENCHEUR EXISTAIT, IL LISAIT LA MAUVAISE VALEUR.** Chemin : *le temps passe (ou le plan se termine)* → `offeneRueckgaben` (calcul, `MaterialVerfolgung.useMemo` + `MaterialWaechter.useMemo`) → `ueberfaellig` + `grund` → **① `materialVorschlaege`** → `MaterialVorschlaege.jsx` → écran `🤖 Vorschläge` de la Disposition ; **② `rueckgabeFaelligNotifikationen`** (autre module) → `MaterialWaechter` → `notificationsRepository.sendeAlle` → cloche du Mitarbeiter **et** cloche `dispo:material`.
   Avant le `n°308`, ① et ② lisaient la MÊME condition (`einsatzVorbei`). Depuis, ① lit l'union et ② reste sur la fin d'Einsatz : **deux effets, deux déclencheurs, par décision de Wilfrid** (Wortlaut 163).
 - ⚠ **UNE TROISIÈME CLOCHE QUE LE WORTLAUT 163 NE NOMME PAS** : `rueckgabeFaelligNotifikationen` émet AUSSI `…:dispo` (`an: "dispo:material"`, texte « Einsatz beendet, Material noch draußen »). Ce n'est ni la notification au Mitarbeiter de ① ni le Vorschlag de ②. Elle reste **exactement où elle était** (`einsatzVorbei`) — ne rien changer est le seul choix qui n'invente pas de règle. Question ouverte consignée dans `FRAGEN-WILFRID.md`.
+
+## `rueckgabe_faellig` — chemin geste → effet, PROUVÉ AUX DEUX BOUTS (21.08.2026)
+
+Wortlaut 163 ①② · `n°308` · build `index-KQZOijNm.js`. Deux producteurs,
+**un seul fait d'entrée**, et ils ne disent pas la même chose — c'est voulu.
+
+```
+geste écran : ⇄ Transferieren (MaterialVerfolgung.jsx l.174)
+  → mat.transferBuchen (material/repository.js)
+  → écriture state:material (Ausgabe sur la Baustelle cible)
+  → offeneRueckgaben : ende = baustelleEnde(weeks, baustelle) = 15.08.2026
+                       einsatzVorbei = true · zuLangeDraussen = false
+                       grund = RUECKGABE_GRUND.einsatz
+  ├─ CANAL DISPOSITION (Wortlaut 163 ②) ────────────────────────────────
+  │   materialVorschlaege  (lit l'UNION `ueberfaellig`)
+  │     → filtre entscheidungen[key]   ⚠ clé SANS temps — voir Q11
+  │     → vorschlagGrundText(grund, ende)
+  │     → MaterialVorschlaege.jsx `.kf-item-g`
+  │   MESURÉ : « 1 noch draußen — Einsatz laut Plan beendet (2026-08-15). »
+  └─ CANAL HOMME (Wortlaut 163 ①) ──────────────────────────────────────
+      MaterialWaechter (sentinelle, au montage)
+        → rueckgabeFaelligNotifikationen  (lit `einsatzVorbei` SEUL)
+        → materialRueckgabeFaelligNotif(t.id, …)   → cloche du salarié
+        → notification `an: "dispo:material"`      → cloche Disposition
+      MESURÉ, cloche MA  : « … T8-BAU-KASKADE — bitte ins Lager
+                             zurückbringen. » (1 Min.)
+      MESURÉ, cloche Dispo: « … — Einsatz beendet, Material noch
+                             draußen. » (Jetzt)
+```
+
+**LE DÉCLENCHEUR EXISTE ET IL EST TIRÉ** (famille (iii) écartée pour ce
+chemin) : aucun geste supplémentaire n'a été nécessaire — le transfert
+seul a produit le Vorschlag **et** les deux cloches.
+
+**LA SORTIE EXISTE AUSSI** (règle `n°266`, re-prouvée sans la chercher) :
+au transfert `T6 → T8`, la cloche `T6` **a disparu** ; au retour du
+matériel au Lager, la cloche `T8` **a disparu** — cloche `84 → 85 → 84`.
+Le fait cesse, le message cesse.
+
+**LE CHEMIN QUI NE PART PAS** — mesuré le même jour, même écran :
+`T12-A` (Einsatz **ouvert** au 15.02.2027, 1 dehors depuis le 21.08) et
+`T12-C` (ouvert au 17.02.2027, 3 dehors depuis le 20.08) ne produisent
+**ni Vorschlag ni cloche**. `einsatzVorbei = false` et `zuLangeDraussen`
+pas encore vrai : les deux canaux se taisent, et c'est le comportement
+exigé.

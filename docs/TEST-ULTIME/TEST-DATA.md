@@ -527,3 +527,42 @@ sa suppression, **2 pour une erreur de cible avouée et réparée à l'identique
 **jour** de la ligne `P-TEST17-MATERIAL` pris pour celui de la semaine : `Mi → Di → Mi`). Aucune
 corrélation à surveiller.
 
+
+## `P-RETEST-L7-20260821-001` / `-002` — RETEST `P2` l.7 (Q8 / Wortlaut 163), 21.08.2026
+
+**Corrélation `P-RETEST-L7-20260821-001` — semis JOUÉ ET DÉFAIT dans le tick.**
+Objets : 3 mouvements de `P-TEST40-Kegel` (Ausgabe `T6-BAU-AUSFALL` 1 par
+transfert · Ausgabe `T8-BAU-KASKADE` 1 par transfert · Rückgabe
+`T8-BAU-KASKADE → Lager` 1). **Rien ne reste dehors de ce semis.** Les
+mouvements demeurent au Journal : c'est de l'**historique**, et
+l'historique ne se supprime pas.
+
+**Corrélation `P-RETEST-L7-20260821-002` — ⚠ SEMIS VIVANT, À NE PAS RENDRE
+AVANT LE 28.08.2026.**
+Objet : Ausgabe `P-TEST40-Kegel · 1 · T12-A · empfänger T4-MA-STORNO ·
+einsatzbereit`, Notiz `P-RETEST-L7-20260821-002 Saat fuer Zweig alter -
+NICHT zurueckgeben vor 28.08.2026`, posée le **21.08.2026 ~05:23**.
+`T12-A` a son Einsatz **OUVERT jusqu'au 15.02.2027**, donc
+`einsatzVorbei = false` en permanence.
+
+- **RAISON D'ÊTRE** : c'est la seule façon d'atteindre la branche `alter`
+  du `n°308`. `bewegungBuchen` écrit `ts: new Date().toISOString()` **sans
+  champ date** — l'app ne sait pas antidater, et rien en production n'était
+  dehors depuis avant le 14.08.
+- **CE QU'ELLE PROUVE DÉJÀ** : `ÜBERFÄLLIG 0`, `VORSCHLÄGE (0)`, cloche
+  **84 inchangée** — du matériel dehors sur un Einsatz qui tourne ne
+  réveille **personne**.
+- **SOLL LE 28.08.2026 APRÈS 05:23** : `⏰ ÜBERFÄLLIG`, `VORSCHLÄGE DES
+  RADARS (1)`, `detail` = « `1 noch draußen — seit über 7 Tagen draußen
+  (Einsatz läuft noch).` », **et AUCUNE notification au salarié**.
+- **NETTOYAGE, APRÈS LA MESURE DU 28.08** : Rückgabe par
+  `↩ Zurücknehmen / Details` **de la position `T12-A`** — **JAMAIS** par le
+  bouton `✓ Rückgabe-Prozess öffnen` de la carte du Vorschlag, qui
+  consommerait la clé `rueckgabe_faellig|<Kegel>|t12-a` **définitivement**
+  (voir `Q11`).
+
+**CIBLES BRÛLÉES — clé `rueckgabe_faellig` déjà consommée, un Vorschlag n'y
+reparaîtra plus** : `P-TEST40-Kegel × T6-BAU-AUSFALL` (accepté le 20.08
+22:10 par le tick `l148`). **CIBLE RESTÉE VIERGE** :
+`P-TEST40-Kegel × T8-BAU-KASKADE` — nettoyée par la position, vérifié après
+coup (aucun « Vorschlag übernommen » à la cloche). Réutilisable.

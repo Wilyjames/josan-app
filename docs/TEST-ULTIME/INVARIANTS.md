@@ -2318,3 +2318,29 @@ en est chiffrée : **1 583 appels `/rest/v1/`, une SEULE écriture de tout le jo
 - **`n°308` · IDENTITY — non atteint** : le Vorschlag continue de nommer les porteurs par `positionsTraeger` (`n°294`) ; aucune règle d'identité n'a bougé.
 - **`n°308` · MATERIAL — non atteint et VÉRIFIÉ** : aucun mouvement écrit ce tick, `MENGE DRAUSSEN 4` avant et après, `stock0 = stock1`.
 - **NON touchés ce tick** : `MONEY`, `TIME`, `STATUS`. `SINGLE_SOURCE` : **renforcé** (voir DATA-LINEAGE — `grund` a désormais deux lecteurs et toujours un seul calcul).
+
+## 21.08.2026 — RETEST `P2` l.7, branche `einsatz` (`n°308`)
+
+- **`MATERIAL` — PROUVÉ, pas supposé.** Total `P-TEST40-Kegel` = **10** aux
+  cinq mesures du tick : `6 Lager + 4 dehors` → `6+4` → `6+4` → `7+3` →
+  `6+4`. `stock0 + entrées − sorties + retours = stock1` : `6 + 1 − 1 = 6`.
+  Quatre mouvements écrits (2 transferts, 1 Rückgabe, 1 Ausgabe), aucune
+  pièce inventée ni perdue.
+- **`§39 PAS DE BRUIT` — TENU, et c'est le cœur de la preuve.** Les deux
+  seules cloches émises l'ont été pour un Einsatz **réellement terminé**
+  (`T8-BAU-KASKADE`, plan fini le 15.08), vers un salarié de **campagne**
+  (`T4-MA-STORNO`), et **se sont retirées seules** dès que le fait a cessé
+  (cloche `84 → 85 → 84`). Le semis laissé dehors sur un Einsatz **ouvert**
+  (`T12-A`) n'a déclenché **rien du tout**. **Aucun des 65 salariés réels
+  n'a reçu quoi que ce soit.**
+- **`IDENTITY` — tenu.** Chaque position a nommé SON porteur sans
+  contamination : `T8-BAU-KASKADE → T4-MA-STORNO · 1` et
+  `T12-C → Alex Nguefack · 3`, simultanément à l'écran.
+- **`SINGLE_SOURCE` — tenu et re-vérifié à l'écran.** `grund` est calculé
+  une seule fois (`offeneRueckgaben`) et lu par deux étiquettes
+  (`ueberfaelligGrundLabel`, `vorschlagGrundText`) ; sur le même objet, le
+  même jour, elles ne se sont pas contredites.
+- **`STATUS` — tenu.** Aucune position n'a été à la fois active ici et
+  annulée là : la position `T6` a **cessé d'exister** au transfert (et sa
+  cloche avec elle), elle n'a pas survécu en double.
+- **Non touchés** : `MONEY`, `TIME`.

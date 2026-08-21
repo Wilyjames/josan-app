@@ -4511,3 +4511,61 @@ octet pour octet** au BEFORE : 7 fiches, `wilfried_r@yahoo.fr` `master` — *le 
 **EXPECTED_CHANGES** : aucun — la donnée native ne remplit ni ① ni ②, donc l'union ne doit RIEN ajouter. ✔
 **UNEXPECTED_CHANGES** : aucun. `browser_console_messages` niveau `error` : **0**.
 **RÉSEAU** : `browser_network_requests` — **3 828 appels `/rest/v1/`, TOUS `[200]`**, **zéro** 4xx/5xx sur l'ensemble du relevé. Et **zéro `PATCH`, zéro `POST`, zéro `DELETE`** sur `/rest/v1/` : la preuve indépendante que le semis raté n'a **rien** écrit en base et que le sol est réellement rendu.
+
+## RETEST `P2` l.7 — branche `einsatz` (21.08.2026, `n°308`, build `index-KQZOijNm.js`)
+
+`BEFORE` — `ARTIKEL DRAUSSEN 1` · `BAUSTELLEN MIT MATERIAL 1` · `MENGE
+DRAUSSEN 4` · `ÜBERFÄLLIG 0` · `VORSCHLÄGE DES RADARS (0)` · `RÜCKGABEN
+OFFEN (1)` = `P-TEST40-Kegel · T12-C · 4 draußen · seit 20.08.2026 · noch
+bei Alex Nguefack · 4` · cloche `Administrator` **84** · `P-TEST40-Kegel`
+**6 im Lager · 4 draußen** (total 10).
+
+`ACTION` — ① transfert `T12-C → T6-BAU-AUSFALL`, 1, `T4-MA-STORNO`
+(`P-RETEST-L7 Nachweis Vorschlag-Motiv`) ; ② transfert
+`T6-BAU-AUSFALL → T8-BAU-KASKADE`, 1, `T4-MA-STORNO` ; ③ Rückgabe
+`T8-BAU-KASKADE → Lager`, 1, `einsatzbereit`
+(`P-RETEST-L7-20260821-001 Saat zurueckgenommen (Aufraeumen)`) ; ④ Ausgabe
+`Lager → T12-A`, 1, `T4-MA-STORNO`
+(`P-RETEST-L7-20260821-002 Saat fuer Zweig alter - NICHT zurueckgeben vor
+28.08.2026`).
+
+`AFTER` — `ARTIKEL DRAUSSEN 1` · `BAUSTELLEN MIT MATERIAL 2` · `MENGE
+DRAUSSEN 4` · `ÜBERFÄLLIG 0` · `VORSCHLÄGE DES RADARS (0)` · `RÜCKGABEN
+OFFEN (2)` = `T12-C · 3 · seit 20.08` **+** `T12-A · 1 · seit 21.08 · noch
+bei T4-MA-STORNO` · cloche **84** · `P-TEST40-Kegel` **6 im Lager · 4
+draußen** (total 10).
+
+`EXPECTED_CHANGES` — la position `T12-A` neuve (semis armé), `T12-C` de 4 à
+3, `BAUSTELLEN MIT MATERIAL` de 1 à 2. Agrégats Lager/dehors et cloche
+**revenus à l'identique**.
+
+`UNEXPECTED_CHANGES` — **aucun**. Aucun autre Bereich écrit (16 `PATCH`,
+uniquement `state:material`, `state:eventlog`, `state:eventlog_archiv`,
+`state:notifv2`).
+
+`PICS INTERMÉDIAIRES, CITÉS PARCE QU'ILS SONT LA PREUVE` — au semis `T6` :
+`ÜBERFÄLLIG 1`, `VORSCHLÄGE (0)` (**clé consommée le 20.08**, pas un
+défaut) ; au transfert `T8` : `ÜBERFÄLLIG 1`, **`VORSCHLÄGE (1)`**, cloche
+**85** ; après nettoyage : `ÜBERFÄLLIG 0`, `VORSCHLÄGE (0)`, cloche **84**,
+`MENGE DRAUSSEN 3`.
+
+`MATERIAL` (invariant) — total **10** à chacune des cinq mesures :
+`6+4 → 6+4 → 6+4 → 7+3 → 6+4`. `stock0 + entrées − sorties + retours` :
+`6 + 1 − 1 = 6`. **Aucun euro, aucune pièce inventée ni perdue.**
+
+`§39 PAS DE BRUIT` — les deux cloches émises l'ont été pour un Einsatz
+**réellement fini**, vers un salarié de **campagne** (`T4-MA-STORNO`), et
+se sont **retirées seules** (règle de sortie `n°266`) : cloche `84 → 85 →
+84`. **Aucun des 65 salariés réels n'a été sollicité.** Le semis final
+(`T12-A`, Einsatz OUVERT) n'a déclenché **aucune** cloche — vérifié :
+`84` inchangée.
+
+`IDENTITY` — le porteur nommé par le Vorschlag (`Noch bei: T4-MA-STORNO ·
+1`) est bien celui de l'Ausgabe ; `T12-C` a continué de nommer
+`Alex Nguefack · 3` sans confusion entre les deux positions.
+
+`SINGLE_SOURCE` — `grund` reste calculé **une seule fois**
+(`offeneRueckgaben`) et lu par **deux** étiquettes distinctes
+(`ueberfaelligGrundLabel` pour le radar, `vorschlagGrundText` pour le
+Vorschlag) ; les deux textes mesurés le même jour sur le même objet ne se
+contredisent pas.

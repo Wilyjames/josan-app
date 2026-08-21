@@ -26878,3 +26878,190 @@ Depuis le `n°305`, `offeneRueckgaben` calcule `ueberfaellig` **ET** `grund` (tr
 
 ### VERDICT
 **La ligne `RETEST P2` l.7 reste `OPEN`.** Le correctif est écrit, prouvé au banc deux étages, déployé, et sa **contre-épreuve est jouée à l'écran** ; les deux branches **positives** ne le sont pas. Un banc vert est le ticket d'entrée, jamais le verdict — cette ligne ne se déguise pas en `PASS`.
+
+---
+
+# RETEST `P2` l.7 — `Q8` / Wortlaut 163 — **BRANCHE `einsatz` PROUVÉE À L'ÉCRAN** (21.08.2026)
+
+`n°308` · build `index-KQZOijNm.js` · profil `Administrator` · corrélation
+`P-RETEST-L7-20260821-001` (semis/nettoyage) et `P-RETEST-L7-20260821-002`
+(semis armé pour la branche `alter`).
+
+## ① CE QUE LA LIGNE DEMANDAIT ENCORE
+
+Le `n°308` était écrit, testé, déployé au tick précédent ; seule la
+**contre-épreuve** avait rencontré l'écran. Restaient les **deux branches
+positives** : `(a)` `alter` — matériel > 7 jours, Einsatz OUVERT — et `(b)`
+`einsatz` — Einsatz fini au plan, non-régression.
+
+**`(b)` est jouée et prouvée ce tick. `(a)` reste injouable ce jour, mais
+elle est désormais ARMÉE** (voir ⑦).
+
+## ② LE SOLL, DÉRIVÉ DU PLAN — PAS DU CODE MESURÉ
+
+`baustelleEnde` prend le **dernier jour planifié, tous les Wochen
+confondus**. J'ai donc balayé **les 11 semaines** de l'app avant de choisir
+une cible, au lieu de croire une note :
+
+| semaine | Baustellen au plan |
+|---|---|
+| KW 32 · 03-09.08.26 | `T11-BAU-NACHTRAG`, `T14-BAU-PRAESENZ` |
+| KW 33 · 10-16.08.26 | **`T6-BAU-AUSFALL` (Mo 10.08 seul)**, **`T8-BAU-KASKADE` (Mo 10.08 · Sa 15.08)**, `T10-BAU-CONFIRM`, `T4-BAU-STORNO` |
+| KW 34 · 17-23.08.26 | `T18-BAU-KRANK`, `P-TEST17-STORNO`, `P-TEST48-ZUSCHLAG`, `BAUSTELLE 4`, `T18-BAU-NACH-KRANK` |
+| KW 35 · 24-30.08.26 | `T19-BAU-URLAUB` |
+| KW 53 · 28.12-03.01.27 | `P-TEST22-JAHRESWECHSEL` |
+| KW 07 · 15-21.02.27 | `T12-A` (15.02), `T12-B` (16.02), **`T12-C` (17.02)**, `T12-D-APRES` (18.02) |
+| KW 09 / KW 10 · 03.27 | `P-TEST13-BAU`, `BAUSTELLE 2` |
+| KW 33 · 2028 / 2036 / 2076 | **vides** |
+
+`T8-BAU-KASKADE` n'est planifiée **nulle part ailleurs** → `ende` =
+**15.08.2026**, donc `einsatzVorbei`. Une Ausgabe posée aujourd'hui donne
+`seit` = 21.08 → `zuLangeDraussen` **faux** → `grund` = `einsatz` **pur**.
+
+**SOLL écrit AVANT la mesure** : `detail` = « `1 noch draußen — Einsatz laut
+Plan beendet (2026-08-15).` », **sans** la parenthèse « (Einsatz läuft
+noch) ».
+
+## ③ LA MESURE — MOT POUR MOT
+
+`🤖 VORSCHLÄGE DES RADARS (1)` :
+
+- titre  : `↩ P-TEST40-Kegel von „T8-BAU-KASKADE“ zurückholen`
+- puce   : `RÜCKGABE FÄLLIG`
+- **`detail` : `1 noch draußen — Einsatz laut Plan beendet (2026-08-15).`**
+- porteur: `👤 Noch bei: T4-MA-STORNO · 1`
+
+**IDENTIQUE au SOLL, à la parenthèse et au tiret près.** Capture :
+`docs/AUTOPILOT/local/l7-vorschlag-einsatz-beendet-20260821.png`.
+
+**LE CANAL HOMME, aux DEUX bouts** (Wortlaut 163 ①) :
+
+- côté Disposition — `Material-Rückgabe fällig · P-TEST40-Kegel · 1 ·
+  T8-BAU-KASKADE — Einsatz beendet, Material noch draußen. Zurückholen oder
+  Träger anschreiben.` · **`Jetzt`**
+- côté salarié — dans la `Mitarbeiter-Ansicht` de `T4-MA-STORNO`
+  (`👁 Nur-Ansicht`, Wortlaut 162 respecté, **rien écrit en son nom**) :
+  `Material-Rückgabe fällig · P-TEST40-Kegel · 1 · T8-BAU-KASKADE —
+  **bitte ins Lager zurückbringen.**` · **`1 Min.`**
+
+**CONTRE-ÉPREUVE, restée sous les yeux pendant tout le tick** : `T12-C`,
+`3 draußen · seit 20.08.2026`, Einsatz ouvert jusqu'au **17.02.2027** —
+**aucun** Vorschlag, **aucune** cloche. L'union n'a pas rendu la relance
+bavarde.
+
+## ④ LE ZÉRO QUI N'ÉTAIT PAS UN DÉFAUT — ET COMMENT IL A ÉTÉ TRANCHÉ
+
+Le **premier** semis a visé `T6-BAU-AUSFALL` (plan fini le 10.08). Le radar
+a bien basculé — `ÜBERFÄLLIG 0 → 1`, la position est apparue `⏰ ÜBERFÄLLIG`
+— **mais `VORSCHLÄGE DES RADARS` est resté `(0)`**.
+
+Un défaut `n°309` était la conclusion facile. Elle aurait été **fausse**.
+`materialVorschlaege` ne diffère de `offeneRueckgaben` que par trois
+filtres : `ueberfaellig` (vrai, l'écran l'affiche), `faellig > 0` (vrai,
+`1`), et **`entscheidungen[key]`**. La clé est
+`rueckgabe_faellig|<artikelId>|<baustelle>` — **sans composante de temps**.
+
+L'app elle-même a donné la preuve, dans sa propre cloche :
+
+> `Material-Vorschlag übernommen — P-TEST40-Kegel von „T6-BAU-AUSFALL“
+> zurückholen — übernommen von wilfried_r@yahoo.fr · QR-Prozedur
+> vollständig durchgeführt.` · **`7 Std.`**
+
+C'est le tick `l148` du **20.08 à 22:10** : il avait nettoyé SON semis par
+`✓ Rückgabe-Prozess öffnen` **de la carte du Vorschlag**, chemin qui finit
+en `vorschlagEntscheiden({status:"akzeptiert", bereitsGebucht:true})`
+(`MaterialVerfolgung.jsx` l.1011). **La clé était consommée depuis 7 h.**
+
+**VERDICT : comportement correct** — « abgelehnte Vorschläge kommen nicht
+wieder », et l'écran le dit lui-même. La cible était **empoisonnée**, pas
+l'application. Le semis a donc été **transféré** vers `T8-BAU-KASKADE`,
+clé vierge — et le Vorschlag est apparu (③).
+
+⚠ **LEÇON POUR LES TICKS SUIVANTS, ET C'EST UN PIÈGE DURABLE** : nettoyer
+un semis par le **bouton du Vorschlag** BRÛLE la paire
+`artikel × Baustelle` **pour toujours**. Nettoyer par
+`↩ Zurücknehmen / Details` **de la position** ne la brûle pas. Ce tick a
+nettoyé par la position : **vérifié après coup, aucun « Vorschlag
+übernommen » pour `T8-BAU-KASKADE`** — la cible reste réutilisable.
+
+⚠ **CONSTAT NÉ EN CHEMIN, NON TRANCHÉ, NON ÉCRIT COMME RÈGLE** : cette clé
+sans temps signifie qu'un article accepté une fois sur une Baustelle ne
+pourra **plus jamais** y déclencher de `rueckgabe_faellig`, même des mois
+plus tard, même pour une sortie neuve. Est-ce voulu ? Le Wortlaut ne parle
+que des **refusés** qui « ne reviennent pas ». Je **n'invente pas** la règle
+pour les **acceptés** : question ouverte en `FRAGEN-WILFRID` (`Q11`), sujet
+gelé, **aucun code touché**.
+
+## ⑤ ÉTAT — AVANT / PENDANT / APRÈS
+
+| | ÉTAT A | semis `T6` | transfert `T8` | après nettoyage | **ÉTAT B (fin)** |
+|---|---|---|---|---|---|
+| `ARTIKEL DRAUSSEN` | 1 | 1 | 1 | 1 | **1** |
+| `BAUSTELLEN MIT MATERIAL` | 1 | 2 | 2 | 1 | **2** |
+| `MENGE DRAUSSEN` | **4** | 4 | 4 | 3 | **4** |
+| `ÜBERFÄLLIG` | **0** | **1** | **1** | 0 | **0** |
+| `VORSCHLÄGE DES RADARS` | (0) | **(0)** ← clé brûlée | **(1)** | (0) | **(0)** |
+| `RÜCKGABEN OFFEN` | (1) | (2) | (2) | (1) | **(2)** |
+| cloche `Administrator` | **84** | **85** | 85 | **84** | **84** |
+| `P-TEST40-Kegel` | 6 Lager · 4 dehors | 6 · 4 | 6 · 4 | 7 · 3 | **6 · 4** |
+
+`EXPECTED_CHANGES` : les bascules ci-dessus.
+`UNEXPECTED_CHANGES` : **aucun**.
+
+**`MATERIAL` (invariant) tenu à CHAQUE étape** : total **10** de bout en
+bout — `6+4` → `6+4` → `6+4` → `7+3` → `6+4`.
+`stock0 + entrées − sorties + retours = stock1` : `6 + 1 − 1 = 6`.
+
+**`§39 PAS DE BRUIT` — tenu, et c'est le cœur** : les DEUX cloches émises
+l'ont été pour un **Einsatz réellement fini**, à un salarié de **campagne**
+(`T4-MA-STORNO`), et **elles se sont retirées seules** au retour du
+matériel (règle de sortie `n°266` : la cloche `T6` avait déjà disparu au
+transfert, celle de `T8` au nettoyage — cloche revenue à **84**). **Aucun
+des 65 salariés réels n'a reçu quoi que ce soit.**
+
+## ⑥ SANTÉ — CONSOLE, RÉSEAU, ÉCRITURES
+
+- `browser_console_messages` niveau `error`, `all` : **0**, deux fois
+  (après le nettoyage, puis après le semis final).
+- `/rest/v1/` : **3 462 appels, `3 462 × [200]`** — **zéro 4xx, zéro 5xx**.
+- **3 446 `GET` + 16 `PATCH`. Zéro `POST`, zéro `DELETE`.**
+- Les 16 écritures, chaîne de verrou optimiste **sans trou** :
+  `state:material` **×3** (`v151→152` transfert 1, `152→153` transfert 2,
+  `153→154` Rückgabe) — puis `v154→155` pour l'Ausgabe finale —,
+  `state:eventlog` ×2 (`812→814`), `state:eventlog_archiv` ×2
+  (`225→227`), `state:notifv2` ×9 (`913→922`).
+  **Aucune autre clé du KV touchée** : le geste Material n'a débordé sur
+  aucun autre Bereich.
+
+## ⑦ CE QUI RESTE — ET CE QUI EST DÉSORMAIS ARMÉ
+
+La branche `alter` est **injouable le 21.08**, et la raison est **mesurée,
+pas supposée** : rien en production n'est dehors depuis avant le 14.08
+05:22 (seules positions dehors : `T12-C` depuis le 20.08, `T12-B` depuis le
+20.08), et `bewegungBuchen` écrit `ts: new Date().toISOString()` **sans
+champ date** — l'app ne sait pas antidater.
+
+**Elle est donc ARMÉE pour le 28.08** : Ausgabe `P-RETEST-L7-20260821-002`,
+`P-TEST40-Kegel · 1 · T12-A · T4-MA-STORNO`, Einsatz **ouvert jusqu'au
+15.02.2027**, **à laisser dehors**. Mesuré immédiatement après le semis, et
+c'est déjà une preuve en soi : `ÜBERFÄLLIG **0**`, `VORSCHLÄGE **(0)**`,
+cloche **84 inchangée** — **du matériel dehors sur un Einsatz qui tourne ne
+réveille personne**, exactement ce que le Wortlaut 163 ① exige.
+
+**SOLL au 28.08.2026 (après 05:23)** : `detail` = « `1 noch draußen — seit
+über 7 Tagen draußen (Einsatz läuft noch).` » **et AUCUNE notification au
+salarié**. C'est un différentiel parfait : même objet, même écran, seul le
+temps change.
+
+## ⑧ VERDICT
+
+**La ligne l.7 reste `OPEN`** — mais elle ne porte plus qu'**une** branche.
+`(b) einsatz` : **PASS-JOUE**, les deux bouts de la charnière cités.
+`(a) alter` : **injouable ce jour, armée, datée au 28.08.2026**.
+
+Le sol est rendu : agrégats identiques à l'état A (`6 Lager · 4 dehors`,
+`ÜBERFÄLLIG 0`, `Vorschläge (0)`, cloche `84`). **Reste, et c'est écrit
+plutôt que caché** : `T12-C` est passé de **4 à 3** dehors (l'unité
+transférée est repartie au Lager puis sur `T12-A`) — la `RETEST` l.11
+clauses ②③ citaient « `4 Teile bei dir · T12-C` » ; la valeur juste est
+désormais **3**, ce n'est **pas** une régression.
