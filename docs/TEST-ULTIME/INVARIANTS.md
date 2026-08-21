@@ -2209,3 +2209,48 @@ transition possible ouverte par le correctif est `bei Mitarbeiter → auf Bauste
 ne détient nommément (banc ③). Cette branche **existait déjà** et n'a pas été inventée.
 
 **Non re-prouvés ce tick, et c'est dit** : `MONEY`, `TIME` — aucun euro, aucune heure n'a été touchée.
+
+---
+
+## `SINGLE_SOURCE` — 21.08.2026, RETEST `P2` l.165 : **une dette NOMMÉE, PROUVÉE À L'ÉCRAN, NON RÉSOLUE**
+
+**Fait métier concerné** : « combien de matériel est en retard de retour ».
+
+**Constat** : **deux** calculs indépendants portent à l'écran le **même nom**, « Rückgabe-Radar ».
+
+| | autorité | population | « depuis quand » | consommateurs |
+|---|---|---|---|---|
+| ① | `material/logic.js#offeneRueckgaben(...).filter(ueberfaellig)` | (article × Baustelle) de l'**inventaire du Lager**, d'après les **mouvements QR** | `seit` = la sortie la plus ancienne qui couvre encore ce qui est dehors | `Material ▸ Bestand & Radar` · KPI `ÜBERFÄLLIG` · puce `⏰` · `MaterialWaechter` · `BaustellenPostfach` · **digest** `GfCockpit` l.99 |
+| ② | `material/logic.js#rueckgabeRadar` (l.306) via `materialKachel` (l.1949) | **une ligne de plan par NOM de matériel**, la dernière | `v.monday` = **le lundi de la semaine planifiée** | **tuile** `GfCockpit` l.97 → `📦 Materialwirtschaft` |
+
+**PREUVE À L'ÉCRAN, 21.08, chunk `index-BnxFKHir.js`, profil ADMINISTRATOR** — semis
+`P-N307-PLANRADAR` (ligne de plan `KW 33`, `T8-BAU-KASKADE`, `Mo 10.08.26`, `auf Baustelle`, hors
+inventaire) :
+
+- ② → **`5 Positionen · ⚠ Rückgabe-Radar: 1`**
+- ① → **`RÜCKGABE-RADAR (0)` · « Nichts überfällig: alles zurück… »**
+- digest de ①, **dans le même composant `GfCockpit.jsx`** → **muet**
+
+Les deux valeurs sortent du même écran, à la même seconde, sous les yeux de la même personne.
+Sens inverse déduit du code (non photographié, et c'est dit) : `materialBestand` ne retenant qu'**une**
+ligne par NOM, ② restera à `0` jusqu'au **22.02.2027** pour `P-TEST40-Kegel` là où ① alarmera dès le
+**27.08.2026 ~12:44**.
+
+**ÉTAT DE L'INVARIANT : `SINGLE_SOURCE` NON TENU sur ce fait, et la dette est ÉCRITE plutôt que
+compensée.** Elle n'est pas réparée ce tick parce que la réparer exige de décider **qui est relancé
+pour quel matériel** — une règle de métier. **`Q9` OUVERTE, sujet gelé, aucun `n<NNN>` nommé.**
+
+**AUTRES INVARIANTS DU TICK** :
+
+- **`MATERIAL` TENU, et re-mesuré** : `ARTIKEL IM LAGER 25` · `AKTUELL DRAUSSEN 4` · `UNTER MINDEST 0`
+  · `LAGERWERT 600,00 €` · `P-TEST40-Kegel 10 Stück · 4 draußen · 6 verfügbar` — **identiques au boot
+  et à la clôture**. Aucune écriture sur `state:material` : `stock0 = stock1`, aucune entrée, aucune
+  sortie, aucun retour.
+- **`MONEY` : non touché** — aucun euro n'a bougé, `LAGERWERT` immobile ; l'invariant n'est ni prouvé
+  ni entamé par ce tick.
+- **`TIME`, `IDENTITY`, `STATUS` : non re-prouvés**, et c'est dit. Aucune heure, aucun homme, aucune
+  transition de statut n'a été traversé.
+- **Traçabilité des écritures** : **7** `PATCH`, toutes `[200]`, toutes sur `app_state` clé
+  `plan:week:*` — 5 pour le semis et sa suppression, **2 avouées** pour une erreur de cible réparée à
+  l'identique (sélecteur de **jour** de `P-TEST17-MATERIAL` pris pour celui de la semaine :
+  `Mi → Di → Mi`). Un aller-retour se paie deux écritures ; le compteur le prouve, il ne le cache pas.

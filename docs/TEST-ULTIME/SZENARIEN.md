@@ -26400,3 +26400,188 @@ après. `IDENTITY` : le même homme, le même nombre, sur quatre surfaces.
 Aucune. Aucun `addInitScript`, aucun observateur, aucune variable posée sur `window`, aucun
 `import('/src/…')` (piège de la seconde instance). Les lectures du miroir `spiegel:state:material`
 sont celles que l'application dépose elle-même.
+
+---
+
+## RETEST `P2` l.165 — « DEUX autorités portent le nom “Rückgabe-Radar” » — **MESURÉ, PUIS GELÉ (Q9)**
+
+**Tick du 21.08.2026** · chunk **`index-BnxFKHir.js`** (= `LAST_BUILD` du `n°306`, lu au
+`script[src]`) · profil **ADMINISTRATOR** · **aucune ligne de code touchée, aucun déploiement.**
+
+La ligne exigeait, dans cet ordre : **mesurer** un cas où les deux autorités divergent, **puis**
+constater, **puis** nommer `n<NNN>` — et elle prévenait que « choisir laquelle des deux populations
+“le radar” désigne pour la Geschäftsführung est une **question de fond** ». La mesure est faite. Elle
+répond à la première moitié et **interdit** la seconde : le défaut n'est pas nommé, il est **gelé**
+derrière la question **Q9**.
+
+### ① CE QUE LES DEUX ÉCRANS DISAIENT AU BOOT (état A, avant tout geste)
+
+| surface | autorité | valeur mesurée |
+|---|---|---|
+| `Material ▸ Bestand & Radar` | `offeneRueckgaben(inventar, bewegungen, weeks, now, rueckgaben).filter(ueberfaellig)` — `legacy/App.jsx` l.6264 | **`RÜCKGABE-RADAR (0)`** · « Nichts überfällig: alles zurück — oder keine 7 Tage draußen und der Einsatz läuft noch. » |
+| `Zahlen-Cockpit ▸ 📦 Materialwirtschaft` | `materialKachel → rueckgabeRadar(materialBestand(materialVerlauf(weeks)), now)` — `material/logic.js` l.306 / l.1939 | **`4 Positionen` · `• Rückgabe-Radar: 0` · `• Nachbestellen: 0`** |
+| `Zahlen-Cockpit ▸ digest Leitung` | `offeneRueckgaben(...).filter(ueberfaellig).length` — `GfCockpit.jsx` l.99-100 | « Material überfällig (Rückgabe einfordern) » **absent** (le digest ne rend que `n > 0`) |
+
+Contexte lu au même instant : `ARTIKEL IM LAGER 25` · `AKTUELL DRAUSSEN 4` · `UNTER MINDEST 0` ·
+`LAGERWERT 600,00 €` · `NACHBESTELL-RADAR (0)` · `P-TEST40-Kegel 10 Stück · 4 draußen · 6 verfügbar`.
+
+**Les trois disent 0.** C'est exactement ce que la ligne annonçait, et c'est pourquoi elle exigeait
+un semis : *aucune contradiction n'était visible sur la donnée du jour.*
+
+### ② LE SEMIS — `P-N307-PLANRADAR`, un geste d'Einsatzleiter, rien d'autre
+
+`Material ▸ Woche (bearbeiten)` → semaine **`KW 33 · 10.08-16.08.26`** (`📦 0 Positionen`) →
+Baustelle **`T8-BAU-KASKADE`** (Baustellen-Tage : `Mo 10.08.26 · Sa 15.08.26`) → `+ Material`.
+
+Ligne posée, relue **à `input.value` / `select.value`** (jamais à l'`innerText` — piège documenté) :
+
+| champ | valeur |
+|---|---|
+| TAG | `Mo` (`value="0"`) = **10.08.26** |
+| MATERIAL | **`P-N307-PLANRADAR`** |
+| MENGE | `2` |
+| STATUS | **`auf Baustelle`** |
+| STANDORT | *(vide)* |
+
+**Pourquoi ce montage-là, et pas un autre** — trois conditions, chacune nécessaire :
+
+- **Lundi 10.08.2026** : la limite du jour est `21.08 − 7 j = 14.08`. `10.08 < 14.08` → la borne
+  `v.monday < grenze` de `rueckgabeRadar` est franchie.
+- **`auf Baustelle`** ∈ `DRAUSSEN_STATUS` (`logic.js` l.33).
+- **un nom NEUF** : `materialBestand` ne garde que **la dernière** ligne de plan **par NOM de
+  matériel**, toutes semaines et toutes Baustellen confondues. Un nom déjà employé
+  (`P-TEST40-Kegel`) aurait été **écrasé** par sa ligne `T12-C` de KW 07/2027 et le semis n'aurait
+  rien mesuré. Et `P-N307-PLANRADAR` **n'est pas** dans l'inventaire du Lager (les **25** articles
+  ont été lus) : `offeneRueckgaben`, qui boucle sur `inventar`, **ne peut structurellement pas le
+  voir**.
+
+### ③ LA DIVERGENCE, MESURÉE À L'ÉCRAN, LE MÊME JOUR, SUR LE MÊME CHUNK (état B)
+
+| surface | avant | après | verdict |
+|---|---|---|---|
+| `Material ▸ Bestand & Radar` | `RÜCKGABE-RADAR (0)` | **`RÜCKGABE-RADAR (0)`** — texte d'état vide inchangé, `P-N307-PLANRADAR` **absent** de la page | **muet** |
+| `Zahlen-Cockpit ▸ Materialwirtschaft` | `4 Positionen · • Rückgabe-Radar: 0` | **`5 Positionen · ⚠ Rückgabe-Radar: 1`** — le `⚠` s'allume (`alarm: num(mt.radar) > 0`, `koordination/logic.js` l.435) | **alarme** |
+| digest Leitung, **même composant** | absent | **absent** — toujours 0 | **muet** |
+
+**C'est un seul écran qui se contredit.** `GfCockpit.jsx` calcule **les deux** : `matK.radar`
+(l.97, autorité PLAN) qu'il affiche sous le nom **« Rückgabe-Radar »**, et `matUeberfaellig` (l.99,
+autorité QR) qu'il envoie au digest sous « **Material überfällig (Rückgabe einfordern)** », lequel
+renvoie vers `matverfolgung`. La Geschäftsführung lit donc, dans la même colonne : une tuile qui
+**alarme à 1**, un digest **muet**, et — un clic plus loin, sur l'écran vers lequel ce digest pointe —
+**`RÜCKGABE-RADAR (0)` · « alles zurück »**.
+
+Capture : `n307-A1-kachel-radar-1.png`.
+
+### ④ LA DIVERGENCE INVERSE — établie au dépôt, **PAS mesurée aujourd'hui, et c'est dit**
+
+Le sens contraire (le QR voit, le PLAN est aveugle) **n'a pas de porte à l'écran ce jour** et n'a
+donc **pas** été joué :
+
+- `materialBestand` ne retient qu'**une** ligne par NOM ; pour `P-TEST40-Kegel` c'est celle de
+  `T12-C`, `monday = 2027-02-15` — **une semaine future**. `v.monday < grenze` sera faux jusqu'au
+  **22.02.2027**, quel que soit l'âge réel des 4 pièces dehors.
+- Or ces mêmes 4 pièces entrent au radar QR le **27.08.2026 ~12:44** par l'ancienneté — c'est
+  précisément la `RESERVE` **l.164** de la file.
+- Donc, ce jour-là, la tuile de la GF dira **0** pendant que l'écran du magasin dira **1**. Le fait
+  est **déduit du code et daté**, il n'est **pas** photographié ; le prouver aujourd'hui aurait exigé
+  un semis de **mouvements QR** puis leur suppression au Journal avec audit — des écritures réelles
+  en production que la mesure ③ rend inutiles.
+
+### ⑤ CE QUE LES DEUX AUTORITÉS COMPTENT, EN CLAIR
+
+| | `offeneRueckgaben` (écran Material) | `rueckgabeRadar` (tuile GF) |
+|---|---|---|
+| population | (article × Baustelle) de l'**inventaire du Lager**, d'après les **mouvements QR** | **une ligne de plan par NOM de matériel**, la dernière |
+| « depuis quand » | `seit` = la sortie la plus ancienne qui couvre encore ce qui est dehors (`seitFuerMenge`) | `v.monday` = **le lundi de la semaine planifiée** |
+| conditions | `einsatzVorbei` **OU** `zuLangeDraussen` (union, Wortlaut 160), motif nommé par ligne | `DRAUSSEN_STATUS` **ET** `monday < now − 7 j` |
+| voit le matériel hors inventaire | **non** | **oui** |
+| voit une 2ᵉ Baustelle du même article | **oui** | **non** (écrasée) |
+| voit une semaine de plan future | **oui** (l'âge se lit sur le mouvement) | **jamais** |
+
+`radarWert` (l.312), qui valorise ce radar-là : **aucun consommateur en production** — exporté par
+`material/index.js`, appelé nulle part hors `logic.test.js`. Constat, pas défaut de ce tick.
+
+### ⑥ POURQUOI JE N'AI RIEN CORRIGÉ — ET CE N'EST PAS UNE DÉROBADE
+
+Le Wortlaut **160** (réponse de Wilfrid à Q5, le jour même) définit **LE** radar, au singulier, sur
+deux faits : « ① dernier **mouvement** plus vieux que 7 jours … ② Einsatz terminé selon le plan ».
+La tuile n'applique **ni l'un ni l'autre** : elle mesure l'âge d'une **semaine de plan**. Et la même
+entrée ajoute : « **corriger ne peut pas faire taire une alerte existante** ».
+
+Les trois issues possibles s'excluent, et **chacune change le produit** :
+
+- brancher la tuile sur `offeneRueckgaben` **fait taire** la population du plan — ce que 160
+  interdit nommément sur ce sujet précis ;
+- verser la population du plan dans `offeneRueckgaben` la fait entrer **aussi** dans le Postfach, la
+  sentinelle `MaterialWaechter` et — selon **Q8**, encore ouverte — dans les **relances envoyées à
+  de vrais salariés**, pour un matériel **sans `artikelId`, sans porteur et sans mouvement**, donc
+  sans `Rückgabe erfassen` possible ;
+- renommer la métrique de la tuile garde tout, mais décide que la direction est alertée **deux fois,
+  sous deux noms**.
+
+Décider « qui est relancé pour quel matériel » est une **règle de métier**. Elle appartient à
+Wilfrid. **Q9 est ouverte, le sujet est gelé, aucun `n<NNN>` n'est nommé** — un défaut nommé serait
+déjà un arbitrage.
+
+### ⑦ LE SOL EST RENDU, ET UNE ÉCRITURE DE PLUS EST AVOUÉE
+
+**(a) le semis** — ligne supprimée par son `×` (`button.edp-del`). Re-mesuré :
+`KW 33 · 📦 0 Positionen`, `T8-BAU-KASKADE` de nouveau « **Kein Material erfasst.** », plus aucun
+`input` portant `P-N307-PLANRADAR`.
+
+**(b) UNE ÉCRITURE ACCIDENTELLE, RÉPARÉE À L'IDENTIQUE — écrite ici plutôt que tue.** En cherchant
+le sélecteur de semaine, `.content select` **premier** a été pris pour lui : c'était le sélecteur de
+**jour** de la ligne `P-TEST17-MATERIAL` du Kasten `P-TEST17-STORNO`, passé de `Mi` (`2`) à `Di`
+(`1`). Vu en deux appels (`Baustellen-Tage` gagnait `Di 18.08.26`, la ligne datait `18.08.26`,
+`MATERIAL-AUSGANG ANNULLIERT` tombait de **(3)** à **(2)**), **remis à `2` immédiatement**. Le vrai
+sélecteur de semaine est **hors `.content`** : `header.mainbar div.wp select`. Leçon consignée : sur
+cet écran, `.content select` **premier** n'est pas la semaine — c'est le jour d'une ligne de matériel.
+
+**État A restauré, vérifié valeur par valeur :**
+
+| surface | boot | clôture |
+|---|---|---|
+| tuile GF | `4 Positionen · • Rückgabe-Radar: 0 · • Nachbestellen: 0` | **identique**, `⚠` éteint |
+| `Bestand & Radar` | `RÜCKGABE-RADAR (0)` · `NACHBESTELL-RADAR (0)` · `INVENTAR (25)` | **identique** |
+| KPI Lager | `25 · 4 · 0 · 600,00 €` | **identique** |
+| `P-TEST40-Kegel` | `10 Stück · 4 draußen · 6 verfügbar · MINDEST 3` | **identique** |
+| `KW 34` | `📦 1 Positionen` · `ANNULLIERT (3)` · `P-TEST17-STORNO` : `Mo 17.08 · Mi 19.08 · Do 20.08`, ligne `19.08.26` | **identique** (jour relu à `select.value = "2"`) |
+
+### ⑧ SANTÉ, ET LE COMPTE EXACT DES ÉCRITURES
+
+Console (`all`, niveau `warning`) : **0 erreur / 0 avertissement**.
+
+Réseau `/rest/v1/` : **188** requêtes dans le tampon `performance` de la page, **toutes `[200]`**,
+**aucune sans code** (`app_state` 185 · `profiles` 2 · `app_config` 1). Sur le journal complet du
+navigateur partagé filtré `rest/v1/app_state` : **ZÉRO 4xx/5xx**, et **SEPT** écritures — toutes
+`PATCH`, toutes `[200]`, toutes miennes, aucune ailleurs :
+
+- `plan:week:17.08-23.08.26` **v.190 → 191 → 192** = **2** : l'erreur de jour **et sa réparation**
+  (un aller-retour se paie deux écritures, et le compteur le prouve) ;
+- `plan:week:10.08-16.08.26` **v.241 → 246** = **5** : le semis (ligne, nom, menge, statut) puis sa
+  suppression.
+
+**Aucune écriture sur `state:material`** : aucun mouvement, aucun stock, aucun euro touché.
+`MATERIAL` tenu (`4 draußen` au boot comme à la clôture). Aucun `state:dispoprofiles` cette fois —
+la Disposition n'a pas été ouverte.
+
+### ⑨ INSTRUMENTATION
+
+Aucune. Aucun `addInitScript`, aucun observateur, aucune variable sur `window`, aucun
+`import('/src/…')`. Toutes les lectures passent par le DOM rendu et par `input.value` /
+`select.value`.
+
+### ⑩ CE QUE CE TICK LAISSE
+
+- **Q9 ouverte** dans `FRAGEN-WILFRID.md`, sujet **gelé**.
+- La `RETEST-QUEUE` l.165 requalifiée `OPEN → RESERVE` — **comptable, pas métier**, exactement comme
+  les l.146/l.151 du 20.08 et la l.164 : une ligne qu'aucune mesure ne peut plus faire avancer
+  resterait le curseur (§8) et bloquerait une file qui prime sur le mode TESTS (§7). Elle ne choisit
+  aucune branche et ne lève aucun gel. **Sortie de réserve = la réponse de Wilfrid à Q9.**
+- **`SINGLE_SOURCE` : une dette NOMMÉE, non résolue** — deux autorités, un nom, et la preuve à
+  l'écran qu'elles se contredisent. Portée au `DATA-LINEAGE` et aux `INVARIANTS`.
+- La `P1` l.9 (TEST 62 ①) a été **relue verbatim au boot** : sa porte reste fermée. Sa condition de
+  sortie est un acte de Wilfrid (réactiver un compte `mitarbeiter`) ; **aucune trace d'un tel acte**
+  (aucun commit de lui, rien au journal du superviseur), et l'Administrator n'expose **aucun** écran
+  de gestion des accès salariés (recherche `Zugang|Konten|Benutzer|Zugriff` dans la barre latérale :
+  seul `Mein Konto`). La ligne **reste `OPEN` et ne se déguise pas en `PASS`.**

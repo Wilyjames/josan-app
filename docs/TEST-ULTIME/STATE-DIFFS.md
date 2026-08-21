@@ -4345,3 +4345,87 @@ chunk `index-BnxFKHir.js`, Version Cloudflare `5095cdca-c5e7-4c80-b8ff-246db0287
 statut `BEI MITARBEITER`, la ligne `RÜCKGABEN OFFEN` et son contact. Console **0 erreur /
 0 avertissement**. Réseau : **779** appels `/rest/v1/` + `/auth/v1/`, **tous `[200]`, tous `GET`**,
 **zéro écriture**, zéro 4xx/5xx.
+
+---
+
+## STATE-DIFF — 21.08.2026 · RETEST `P2` l.165 · semis `P-N307-PLANRADAR` (mesure de divergence)
+
+Chunk **`index-BnxFKHir.js`** · profil **ADMINISTRATOR** · **aucune ligne de code touchée.**
+
+### BEFORE (état A, avant tout geste)
+
+| clé mesurée | valeur |
+|---|---|
+| `Zahlen-Cockpit ▸ 📦 Materialwirtschaft` | `4 Positionen` · `• Rückgabe-Radar: 0` · `• Nachbestellen: 0` (pas de `⚠`) |
+| digest Leitung « Material überfällig » | **absent** (le digest ne rend que `n > 0`) |
+| `Material ▸ Bestand & Radar` | `RÜCKGABE-RADAR (0)` · `NACHBESTELL-RADAR (0)` · `INVENTAR — LAGERBESTAND (25)` |
+| KPI Lager | `ARTIKEL IM LAGER 25` · `AKTUELL DRAUSSEN 4` · `UNTER MINDEST 0` · `LAGERWERT 600,00 €` |
+| `P-TEST40-Kegel` | `10 Stück · 4 draußen · – defekt · 6 verfügbar · MINDEST 3` |
+| `Material ▸ Woche` KW 34 | `📦 1 Positionen` · `MATERIAL-AUSGANG ANNULLIERT (3)` · `P-TEST17-STORNO` : `Baustellen-Tage: Mo 17.08.26 · Mi 19.08.26 · Do 20.08.26`, ligne datée `19.08.26` (`select.value = "2"`) |
+| `Material ▸ Woche` KW 33 | `📦 0 Positionen` · `T8-BAU-KASKADE` : « Kein Material erfasst. » |
+| `plan:week:17.08-23.08.26` | version **190** |
+| `plan:week:10.08-16.08.26` | version **241** |
+
+### ACTION
+
+1. `KW 33 · 10.08-16.08.26` → `T8-BAU-KASKADE` → `+ Material` ; ligne renseignée
+   `TAG = Mo (10.08.26)` · `MATERIAL = P-N307-PLANRADAR` · `MENGE = 2` · `STATUS = auf Baustelle`
+   (relu à `input.value` / `select.value`).
+2. Lecture des deux surfaces.
+3. Suppression de la ligne par son `×` (`button.edp-del`), puis relecture des deux surfaces.
+
+### AFTER (état B, semis en place)
+
+| clé mesurée | valeur | écart |
+|---|---|---|
+| tuile GF | **`5 Positionen` · `⚠ Rückgabe-Radar: 1`** | **`0 → 1`**, et le `⚠` s'allume |
+| `Material ▸ Bestand & Radar` | `RÜCKGABE-RADAR (0)`, `P-N307-PLANRADAR` **absent de la page** | **inchangé** |
+| digest Leitung | **absent** | **inchangé** |
+| KPI Lager | `25 · 4 · 0 · 600,00 €` | **inchangé** |
+
+### EXPECTED_CHANGES
+
+- tuile GF `Rückgabe-Radar` **0 → 1** (`v.monday = 10.08 < 14.08`, `status ∈ DRAUSSEN_STATUS`) ✔
+- tuile GF `Positionen` **4 → 5** (une ligne de plan de plus) ✔
+- `Material ▸ Bestand & Radar` **inchangé** (`P-N307-PLANRADAR` hors inventaire → `offeneRueckgaben`
+  ne peut pas le voir) ✔
+- digest Leitung **inchangé** (même autorité que le radar QR) ✔
+- KPI Lager **inchangés** (aucun mouvement QR) ✔
+
+### UNEXPECTED_CHANGES
+
+**AUCUN sur les surfaces mesurées.** Mais **UNE ÉCRITURE HORS SUJET, PROVOQUÉE PAR MOI, EST AVOUÉE
+ICI** : en cherchant le sélecteur de semaine, `.content select` **premier** a été pris pour lui —
+c'était le sélecteur de **jour** de la ligne `P-TEST17-MATERIAL` (Kasten `P-TEST17-STORNO`, KW 34),
+passé de `Mi` (`2`) à `Di` (`1`).
+
+Effets observés avant réparation : `Baustellen-Tage` gagnait `Di 18.08.26`, la ligne datait
+`18.08.26`, `MATERIAL-AUSGANG ANNULLIERT` tombait de **(3)** à **(2)**.
+
+Réparé immédiatement (`select.value` remis à `"2"`), puis **re-vérifié à la clôture** :
+`Baustellen-Tage: Mo 17.08.26 · Mi 19.08.26 · Do 20.08.26`, ligne `19.08.26`, `ANNULLIERT (3)` —
+identique au boot, caractère pour caractère.
+
+Le vrai sélecteur de semaine est **hors `.content`** : `header.mainbar div.wp select`.
+
+### RESTAURATION (état A′, vérifié valeur par valeur)
+
+| clé | boot | clôture |
+|---|---|---|
+| tuile GF | `4 Positionen · Rückgabe-Radar: 0 · Nachbestellen: 0` | **identique**, `⚠` éteint |
+| `Bestand & Radar` | `RÜCKGABE-RADAR (0)` · `NACHBESTELL-RADAR (0)` · `INVENTAR (25)` | **identique** |
+| KPI Lager | `25 · 4 · 0 · 600,00 €` | **identique** |
+| `P-TEST40-Kegel` | `10 · 4 · 6 · MINDEST 3` | **identique** |
+| KW 33 | `📦 0 Positionen`, `T8-BAU-KASKADE` « Kein Material erfasst. » | **identique** |
+| KW 34 | `📦 1 Positionen` · `ANNULLIERT (3)` · ligne `19.08.26` | **identique** |
+
+### COMPTE DES ÉCRITURES (journal réseau du navigateur, filtre `rest/v1/app_state`)
+
+**7 `PATCH`, toutes `[200]`, aucune ailleurs, ZÉRO 4xx/5xx :**
+
+- `plan:week:17.08-23.08.26` **v.190 → 191 → 192** — **2** : l'erreur de jour **et** sa réparation ;
+- `plan:week:10.08-16.08.26` **v.241 → 242 → 243 → 244 → 245 → 246** — **5** : le semis (ligne, nom,
+  menge, statut) puis sa suppression.
+
+**Aucune écriture sur `state:material`.** Console (`all`, niveau `warning`) : **0 / 0**. Tampon
+`performance` : **188** requêtes `/rest/v1/`, **toutes `[200]`**, aucune sans code.

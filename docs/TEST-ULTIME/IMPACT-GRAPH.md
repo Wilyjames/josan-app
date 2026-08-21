@@ -2441,3 +2441,67 @@ et il vérifie déjà `einheitDraussen` de son côté ; les mêler ferait deux a
 **Ce que ce nœud invalide quand il change** : toute preuve d'écran citant un `STANDORT` de ligne de
 plan, un « Automatisch: bei Mitarbeiter / auf Baustelle », un porteur de l'Echtzeit-Übersicht, la
 ligne `RÜCKGABEN OFFEN` ou le destinataire d'une relance « bitte zurückbringen ».
+
+---
+
+## 21.08.2026 — RETEST `P2` l.165 : le nœud **`radar-rueckgabe`** a DEUX écritures, pas une
+
+**Aucune arête n'est inventée ici** : chacune est citée par le chemin de code lu ce tick, et les
+deux branches terminales ont été **mesurées à l'écran** le même jour (semis `P-N307-PLANRADAR`).
+
+### Branche ① — autorité **QR** (celle que le Wortlaut 160 décrit)
+
+```
+material/repository.js#bewegungBuchen  (ts, menge, artikelId, baustelle)
+  └→ material/logic.js#artikelStand
+       └→ material/logic.js#seitFuerMenge        (« depuis quand »)
+            └→ material/logic.js#offeneRueckgaben  ← material/logic.js#baustelleEnde (weeks)
+                 ├→ legacy/App.jsx l.6264  .filter(ueberfaellig)  → écran « Material ▸ Bestand & Radar » : RÜCKGABE-RADAR (n)
+                 ├→ material/logic.js#verfolgungKennzahlen → MaterialVerfolgung.jsx l.193 → KPI ÜBERFÄLLIG + puce ⏰ (title = grund)
+                 ├→ material/components/MaterialWaechter.jsx l.28  (sentinelle au montage)
+                 ├→ dateien/components/BaustellenPostfach.jsx l.497
+                 ├→ material/logic.js l.1562 #materialVorschlaege  (lit einsatzVorbei SEUL — Q8, gelé)
+                 └→ koordination/components/GfCockpit.jsx l.99-100  → digest Leitung
+                        « Material überfällig (Rückgabe einfordern) » → ziel: matverfolgung
+```
+
+### Branche ② — autorité **PLAN** (celle que le Wortlaut 160 ne décrit pas)
+
+```
+weeks[].blocks[].mat[]   (saisie du plan : name, menge, status)
+  └→ material/logic.js#materialVerlauf(weeks)      ← appelé SANS inventar/bewegungen
+       └→ material/logic.js#materialBestand        ← ne garde QU'UNE ligne PAR NOM (toutes semaines,
+                                                     toutes Baustellen) — arête d'EFFACEMENT
+            └→ material/logic.js#rueckgabeRadar (l.306)   DRAUSSEN_STATUS && v.monday < now − RADAR_TAGE
+                 ├→ material/logic.js#materialKachel (l.1949, champ `radar`)
+                 │    └→ koordination/components/GfCockpit.jsx l.97 → l.110
+                 │         └→ koordination/logic.js#abteilungsKacheln l.435
+                 │              └→ tuile « 📦 Materialwirtschaft » · métrique nommée « Rückgabe-Radar »
+                 │                 + drapeau `alarm` (⚠) quand > 0
+                 └→ material/logic.js#radarWert (l.312)  →  ✖ AUCUN CONSOMMATEUR EN PRODUCTION
+                        (exporté par material/index.js ; appelé nulle part hors __tests__/logic.test.js)
+```
+
+### L'arête qui EXPLIQUE la contradiction
+
+`GfCockpit.jsx` est **un seul composant** et il consomme **les deux branches** :
+
+- l.97 `matK.radar` → **branche ②** → affichée sous le nom **« Rückgabe-Radar »**
+- l.99 `matUeberfaellig` → **branche ①** → envoyée au **digest**, qui pointe vers `matverfolgung`,
+  l'écran de la branche ①
+
+**Arête VOLONTAIREMENT ABSENTE** : `rueckgabeRadar` **n'appelle pas** `offeneRueckgaben`, et
+`materialKachel` **ne reçoit pas** `bewegungen` pour ce champ (il les reçoit pour `nachbestellen`
+seulement, via `lagerInventar`). Ce n'est pas un oubli de graphe : c'est **le défaut lui-même**.
+
+### Portée mesurée
+
+Un changement sur `rueckgabeRadar` / `materialKachel.radar` atteint **un seul écran de production**
+(la tuile GF). Un changement sur `offeneRueckgaben` en atteint **six** (radar, KPI+puce, sentinelle,
+Postfach, Vorschläge, digest) — et, selon `Q8`, les **relances envoyées à de vrais salariés**. C'est
+cette asymétrie qui interdit de « simplement fusionner » sans réponse de Wilfrid (`Q9`).
+
+### Preuves de proof-fingerprint touchées
+
+**Aucune preuve existante n'est périmée par ce tick** : aucun fichier source n'a été modifié, aucun
+build produit, aucun déploiement. Les `PASS` du `n°305` et du `n°306` restent `VALID`.
