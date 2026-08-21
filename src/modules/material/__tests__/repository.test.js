@@ -336,13 +336,27 @@ describe("Bloc 22 — fehlschlagVerbuchen et candidats automatiques", () => {
   });
 
   it("les candidats automatiques : Depot jamais répondu depuis 14 jours — les répondus non", () => {
+    // n°311 (21.08) — LE DÉCOR A DÛ APPRENDRE À COMPTER. Ces mouvements
+    // n'avaient ni `artikelId`, ni `baustelle`, ni `menge` : ils testaient le
+    // filtre du REGISTRE sur un stock inexistant. La veille automatique
+    // rembourse du matériel — depuis le n°311 elle ne voit que celui qui est
+    // encore dehors, et il faut donc qu'il y en ait. Exigence AJOUTÉE, pas
+    // retirée : les cinq cas d'origine gardent leur verdict, et un sixième
+    // (`b6`) prouve la borne neuve.
     const alt = new Date(Date.now() - 20 * 86400000).toISOString();
+    const spaeter = new Date(Date.now() - 19 * 86400000).toISOString();
+    const bs = (id, extra = {}) => ({ id, artikelId: "a-kand", typ: "ausgabe",
+      uebergabeArt: "depot", baustelle: "T-KAND-" + id, menge: 1, empfaenger: "Teddy",
+      ts: alt, ...extra });
     const kand = fehlgeschlageneKandidaten([
-      { id: "b1", typ: "ausgabe", uebergabeArt: "depot", ts: alt },
-      { id: "b2", typ: "ausgabe", uebergabeArt: "depot", ts: new Date().toISOString() }, // trop récent
-      { id: "b3", typ: "ausgabe", uebergabeArt: "depot", ts: alt, annahme: "abgelehnt" }, // répondu
-      { id: "b4", typ: "ausgabe", uebergabeArt: "direkt", ts: alt },                      // pas un dépôt
-      { id: "b5", typ: "ausgabe", uebergabeArt: "depot", ts: alt, fehlgeschlagen: true }, // déjà traité
+      bs("b1"),
+      bs("b2", { ts: new Date().toISOString() }),          // trop récent
+      bs("b3", { annahme: "abgelehnt" }),                  // répondu
+      bs("b4", { uebergabeArt: "direkt" }),                // pas un dépôt
+      bs("b5", { fehlgeschlagen: true }),                  // déjà traité
+      bs("b6"),                                            // n°311 : déjà rentré
+      { id: "b6-ret", artikelId: "a-kand", typ: "rueckgabe", baustelle: "T-KAND-b6",
+        menge: 1, wer: "Lager", ts: spaeter },
     ], new Date(), 14);
     expect(kand.map((k) => k.id)).toEqual(["b1"]);
   });

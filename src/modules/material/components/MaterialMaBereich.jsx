@@ -20,7 +20,7 @@ import { matDeepLink } from "../../../lib/qr.js";
 // il était exporté, traduit, et ce fichier ne le lisait pas.
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { useMaterial } from "../hooks.js";
-import { meinMaterial, meinVerlauf, artikelStand, matArtikelCode, matEinheitCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitFehler } from "../logic.js";
+import { meinMaterial, meinVerlauf, artikelStand, matArtikelCode, matEinheitCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitFehler, uebergabeNochUnterwegs } from "../logic.js";
 import MaterialScan from "./MaterialScan.jsx";
 
 // Bloc 2 (mission 48) : dans le scan du matériel, JAMAIS un nom de Baustelle
@@ -123,8 +123,10 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
   const [uebergabeDetails, setUebergabeDetails] = useState({});
   // Bloc 22 : une Übergabe déjà répondue (abgelehnt), storniert ou
   // fehlgeschlagen ne se représente plus au Mitarbeiter.
-  const uebergaben = useMemo(()=>bewegungen.filter((b)=>b.typ==="ausgabe"&&b.uebergabeArt==="depot"&&!b.empfangBestaetigt
-    && !b.annahme && !b.storniert && !b.fehlgeschlagen
+  // n°311 : ni une remise dont la marchandise est DÉJÀ RENTRÉE au Lager —
+  // lui demander de confirmer une réception qui n'a plus d'objet, c'est
+  // l'inviter à refuser, et un refus rembourse la quantité une seconde fois.
+  const uebergaben = useMemo(()=>bewegungen.filter((b)=>uebergabeNochUnterwegs(b, bewegungen)
     && (b.empfaengerId===maId||clean(b.empfaenger).toLowerCase()===clean(maName).toLowerCase())),[bewegungen,maId,maName]);
 
   useEffect(() => {

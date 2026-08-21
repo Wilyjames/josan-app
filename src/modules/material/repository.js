@@ -22,7 +22,7 @@ import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js";
-import { inventarArtikelFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler } from "./logic.js";
+import { inventarArtikelFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler, uebergabeNochUnterwegs } from "./logic.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import {
   materialAusgegebenNotif, materialBestandNiedrigNotif,
@@ -405,6 +405,13 @@ const kv = {
     if (alt.fehlgeschlagen || alt.storniert) return alt; // idempotent
     if (alt.empfangBestaetigt || alt.annahme)
       throw new Error("Diese Übergabe wurde bereits beantwortet — Storno statt Fehlschlag nutzen");
+    // n°311 : ce geste rembourse `menge` SANS plafond `draussen`. La veille
+    // automatique des 14 jours l'appelle SEULE, signée « System » : sans cette
+    // porte, trois remises dont la marchandise était déjà rentrée auraient
+    // créé 4 pièces de rien le 03/04.09.2026. L'écran cache le bouton avec la
+    // même règle — UNE SEULE FOIS LA RÈGLE (convention `einheitFehler`).
+    if (!uebergabeNochUnterwegs(alt, S.bewegungen))
+      throw new Error("Das Material dieser Übergabe ist bereits zurück im Lager — nichts zurückzubuchen");
     if (!clean(grund)) throw new Error("Der Grund des Fehlschlags ist Pflicht");
     const ts = new Date().toISOString();
     const markiert = { ...alt, fehlgeschlagen: true, fehlgeschlagenGrund: clean(grund),

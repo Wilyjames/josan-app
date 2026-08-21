@@ -188,8 +188,15 @@ describe("n°157 · KETTE — du geste de la Disposition jusqu'à l'écran du MA
 
   it("⑧ repository → logic : un FEHLSCHLAG réel apparaît aussi", async () => {
     const art = await materialRepository.inventarSpeichern({ name: "Signalhorn n157", kategorie: "signalmittel", bestand: 10 });
+    // n°311 (21.08) : `uebergabeArt: "depot"` AJOUTÉ au décor. Un Fehlschlag
+    // ne se déclare que sur une remise DÉPOSÉE — le bouton et la veille ne
+    // l'offrent nulle part ailleurs (n°148 ④bis), et la porte l'exige
+    // désormais elle aussi. Le décor d'origine bookait une sortie `direkt`,
+    // que l'application ne peut pas produire : il est rendu FIDÈLE, pas
+    // permissif. Ce que ce test prouve — un vrai Fehlschlag apparaît dans le
+    // Verlauf personnel — est inchangé.
     const aus = await materialRepository.bewegungBuchen({ artikelId: art.id, typ: "ausgabe",
-      baustelle: "T12-C", menge: 2, wer: "lager@josan", empfaenger: "Alex" });
+      baustelle: "T12-C", menge: 2, wer: "lager@josan", empfaenger: "Alex", uebergabeArt: "depot" });
     await materialRepository.fehlschlagVerbuchen(aus.id, "disponent@josan", "Nie angekommen");
     const S = JSON.parse(JSON.stringify(await materialRepository.uebersicht()));
     const rueck = S.bewegungen.find((b) => b.typ === "rueckgabe" && b.fehlschlagVon === aus.id);

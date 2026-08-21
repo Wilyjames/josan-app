@@ -101,7 +101,17 @@ describe("n°148 · face ① — un échec peut enfin se déclarer", () => {
   it("④ il ne s'offre que là où il est légal", () => {
     // Le repository refuse une remise déjà répondue ; le bouton ne doit pas
     // apparaître pour la proposer quand même.
-    expect(VERF).toMatch(/b\.typ === "ausgabe" && b\.uebergabeArt === "depot"\s*\n?\s*&& !b\.storniert && !b\.fehlgeschlagen\s*\n?\s*&& !b\.empfangBestaetigt && !b\.annahme &&/);
+    //
+    // n°311 (21.08) — ADAPTÉ, PAS AFFAIBLI. Les cinq conditions vivaient en
+    // toutes lettres DANS le gabarit ; elles ont une autorité depuis le
+    // n°311 (`uebergabeUnbeantwortet`), et le bouton la lit. On n'épingle
+    // donc plus le littéral au point d'appel — on épingle la RÈGLE là où
+    // elle vit, et le fait que le bouton s'y adresse. Chacune des cinq
+    // conditions du n°148 est ci-dessous, à la ligne près.
+    expect(VERF).toMatch(/\{uebergabeNochUnterwegs\(b, bewegungen\) &&/);
+    expect(LOGIC).toMatch(/export function uebergabeUnbeantwortet\(b\) \{\s*\n\s*return !!b && b\.typ === "ausgabe" && b\.uebergabeArt === "depot"\s*\n\s*&& !b\.empfangBestaetigt && !b\.annahme && !b\.storniert && !b\.fehlgeschlagen;/);
+    // et la règle du bouton ne peut plus être PLUS LARGE que celle-ci.
+    expect(LOGIC).toMatch(/export function uebergabeNochUnterwegs\([^)]*\) \{\s*\n\s*if \(!uebergabeUnbeantwortet\(bewegung\)\) return false;/);
     expect(REPO).toMatch(/if \(alt\.empfangBestaetigt \|\| alt\.annahme\)\s*\n\s*throw new Error\("Diese Übergabe wurde bereits beantwortet — Storno statt Fehlschlag nutzen"\)/);
   });
 
@@ -115,8 +125,17 @@ describe("n°148 · face ① — un échec peut enfin se déclarer", () => {
     expect(REPO, "le Storno plafonne").toMatch(/const m = Math\.min\(zahl\(alt\.menge\), draussen\)/);
     expect(REPO, "le Fehlschlag ne plafonne PAS").toMatch(/typ: "rueckgabe", menge: zahl\(alt\.menge\),\s*\n\s*baustelle: alt\.baustelle, wer: clean\(wer\) \|\| "System"/);
     // Donc la cible du geste manuel = celle de la veille automatique.
+    // n°311 : les deux lisent désormais la MÊME fonction, ce qui est une
+    // preuve plus forte que deux littéraux jumeaux — et le « depot » y est.
     expect(LOGIC).toMatch(/b\.uebergabeArt === "depot" && !b\.empfangBestaetigt && !b\.annahme/);
-    expect(VERF, "le bouton exige le même depot").toMatch(/b\.uebergabeArt === "depot"/);
+    expect(LOGIC, "la veille lit l'autorité").toMatch(/fehlgeschlageneKandidaten[\s\S]{0,400}uebergabeUnbeantwortet\(b\)/);
+    expect(VERF, "le bouton lit la même autorité").toMatch(/uebergabeNochUnterwegs\(b, bewegungen\)/);
+    // n°311 — ET LA BORNE MANQUANTE : le plafond que ce test décrivait
+    // (« rembourserait une SECONDE fois ») n'existait que dans le gabarit.
+    // Il est désormais À LA PORTE : le repository refuse de rembourser une
+    // remise dont la marchandise est déjà rentrée.
+    expect(REPO, "la porte porte enfin le plafond")
+      .toMatch(/if \(!uebergabeNochUnterwegs\(alt, S\.bewegungen\)\)/);
   });
 
   it("⑤ le motif reste obligatoire, des deux côtés", () => {

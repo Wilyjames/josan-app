@@ -820,16 +820,109 @@ export function einheitFehler({ artikelId, einheitNr, typ }, bewegungen = []) {
   return null;
 }
 
+// ------------------------------------------------------------------
+//  n°311 (21.08) — « EN ROUTE » NE DEMANDAIT PAS SI LA MARCHANDISE
+//  ÉTAIT DÉJÀ RENTRÉE.
+//
+//  Mesuré en production sur `P-TEST40-Kegel` (6 im Lager · 4 draußen,
+//  gesamt 10) : l'Echtzeit-Übersicht rendait SIX lignes QR totalisant
+//  **14** pièces — 6 im Lager + 1 + 3 zugewiesen + **1 + 1 + 2 unterwegs**.
+//  Les quatre pièces de trop sont trois remises `depot` sans réponse dont
+//  le journal montre le retour au Lager : T6-BAU-AUSFALL (sortie 05:11,
+//  rentrée 05:15), T8-BAU-KASKADE (05:15 → 05:19) et T12-B (20.08 12:26
+//  → 12:44). La même pièce était comptée deux fois : une fois dans
+//  `im Lager`, une fois « en route ».
+//
+//  LA QUESTION POSÉE N'ÉTAIT PAS LA BONNE. Les quatre conditions écrites
+//  partout — `!empfangBestaetigt && !annahme && !storniert &&
+//  !fehlgeschlagen` — répondent à « QUELQU'UN A-T-IL RÉPONDU ? ». Elles
+//  ne disent rien de l'endroit où est la marchandise. Une remise peut
+//  rester sans réponse ET voir son matériel revenir : par un Umbuchung
+//  (le transfert rend sur le chantier source), par une reprise ordinaire
+//  au comptoir. C'est mot pour mot la leçon du n°306, écrite quinze
+//  lignes plus bas pour le repli de `materialPlanStatus` — « la question
+//  n'est pas quelle est la dernière ligne mais QUI DÉTIENT ENCORE » — et
+//  jamais appliquée aux quatre autres lecteurs.
+//
+//  CE QUE CELA COÛTAIT, ET CE N'ÉTAIT PAS DE L'AFFICHAGE. Le bouton
+//  « ⚠ Nicht angekommen » et la veille automatique des 14 jours appellent
+//  tous deux `fehlschlagVerbuchen`, qui rembourse `menge` SANS plafond
+//  `draussen`. Les TROIS boutons offerts ce jour-là portaient les TROIS
+//  remises fantômes — aucune légitime — et la veille les aurait bookées
+//  seule, signées « System (automatisch) », le 03.09 et le 04.09.2026 :
+//  +4 pièces créées de rien, stock 10 → 14. Invariant MATERIAL.
+//
+//  DÉCISION : la règle est SCINDÉE en deux questions distinctes, chacune
+//  exportée une fois — « a-t-on répondu ? » (`uebergabeUnbeantwortet`) et
+//  « reste-t-il de la marchandise dehors ? » (`unterwegsAnteile`). Le
+//  MOTIF : la première est un fait du registre, la seconde un fait du
+//  stock ; les confondre est le défaut lui-même.
+//
+//  La quantité réellement en route sur une Baustelle ne peut pas dépasser
+//  ce qui y est réellement dehors (`artikelStand().jeBaustelle`, l'autorité
+//  déjà lue par tout le module). On la répartit sur les remises sans
+//  réponse **de la plus récente à la plus ancienne** — la règle de service
+//  déjà écrite dans `stornoReichweite` et `traegerAnteile` (« ce sont les
+//  derniers servis qui ont déposé ce qui est dehors maintenant »). Une
+//  remise qui n'obtient rien n'est plus en route : sa marchandise est
+//  rentrée. Le total, lui, est exact dans tous les cas — c'est l'invariant.
+// ------------------------------------------------------------------
+/** « Quelqu'un a-t-il répondu à cette remise ? » — la question du REGISTRE.
+ *  Elle ne dit RIEN de l'endroit où est la marchandise (n°311). */
+export function uebergabeUnbeantwortet(b) {
+  return !!b && b.typ === "ausgabe" && b.uebergabeArt === "depot"
+    && !b.empfangBestaetigt && !b.annahme && !b.storniert && !b.fehlgeschlagen;
+}
+
+/** « Que reste-t-il réellement en route sur cette Baustelle ? » — la question
+ *  du STOCK. Les remises sans réponse, de la plus récente à la plus ancienne,
+ *  servies dans la limite de ce qui est vraiment dehors. Une remise ABSENTE du
+ *  résultat a vu sa marchandise rentrer : elle n'est plus en route (n°311). */
+export function unterwegsAnteile(bewegungen = [], { artikelId, baustelle, draussen } = {}) {
+  // `draussen` est un RACCOURCI de calcul, jamais une deuxième vérité :
+  // l'appelant qui tient déjà `artikelStand` évite de le refaire par
+  // Baustelle. Absent, on lit l'autorité ici même.
+  let rest = draussen;
+  if (rest == null) {
+    const st = artikelStand({ id: artikelId }, bewegungen);
+    const key = Object.keys(st.jeBaustelle).find((k) => normName(k) === normName(baustelle));
+    rest = key ? st.jeBaustelle[key] : 0;
+  }
+  const anteile = [];
+  const offene = (bewegungen || [])
+    .filter((b) => uebergabeUnbeantwortet(b) && b.artikelId === artikelId
+      && normName(clean(b.baustelle) || "—") === normName(baustelle))
+    .sort((x, y) => String(y.ts || "").localeCompare(String(x.ts || "")));
+  for (const b of offene) {
+    if (rest <= 0) break;
+    const teil = Math.round(Math.min(mengeZahl(b.menge) || 0, rest) * 100) / 100;
+    if (teil <= 0) continue;
+    rest = Math.round((rest - teil) * 100) / 100;
+    anteile.push({ bewegung: b, menge: teil });
+  }
+  return anteile;
+}
+
+/** Cette remise-ci a-t-elle ENCORE de la marchandise dehors ? La seule
+ *  question qui autorise à la rembourser au Lager (n°311). */
+export function uebergabeNochUnterwegs(bewegung, bewegungen = []) {
+  if (!uebergabeUnbeantwortet(bewegung)) return false;
+  return unterwegsAnteile(bewegungen, { artikelId: bewegung.artikelId,
+    baustelle: clean(bewegung.baustelle) || "—" })
+    .some((t) => t.bewegung && t.bewegung.id === bewegung.id);
+}
+
 // ============================================================
 //  Bloc 22 : les Übergaben JAMAIS répondues — candidates au retour
 //  AUTOMATIQUE au Lager (« nicht geliefert / fehlgeschlagen »). Pure.
+//  n°311 : « jamais répondue » ne suffit pas — la veille rembourse le
+//  matériel, elle ne doit voir que celui qui est encore dehors.
 // ============================================================
 export function fehlgeschlageneKandidaten(bewegungen = [], now = new Date(), tage = 14) {
   const limite = now.getTime() - tage * 86400000;
-  return (bewegungen || []).filter((b) => b && b.typ === "ausgabe"
-    && b.uebergabeArt === "depot" && !b.empfangBestaetigt && !b.annahme
-    && !b.storniert && !b.fehlgeschlagen
-    && b.ts && new Date(b.ts).getTime() < limite);
+  return (bewegungen || []).filter((b) => uebergabeUnbeantwortet(b)
+    && b.ts && new Date(b.ts).getTime() < limite
+    && uebergabeNochUnterwegs(b, bewegungen));
 }
 
 // ============================================================
@@ -905,18 +998,31 @@ export function echtzeitUebersicht({ inventar = [], bewegungen = [], weeks = [],
     // « Echtzeit-Übersicht » et affichait 4 + 2 + 2 = 8 lampes pour un
     // article qui en compte 6. On retient ce qui est en route, et on le
     // retranche de ce qui est déjà là-bas.
+    //
+    // n°311 — ... ET ELLE NE PEUT PAS NON PLUS ÊTRE EN ROUTE **ET** RENTRÉE.
+    // Le G07 retranchait ce qui est en route de ce qui est déjà là-bas, mais
+    // ne demandait jamais si la marchandise de la remise était revenue au
+    // Lager. Trois remises sans réponse dont le journal montre le retour
+    // ajoutaient 4 pièces à un article qui en compte 10 : la table en
+    // affichait 14. On prend donc la quantité RÉELLEMENT en route
+    // (`unterwegsAnteile`, plafonnée par ce qui est dehors sur la Baustelle),
+    // et le reste de la boucle est inchangé.
     const unterwegsJeBaustelle = {};
     const unterwegs = new Set();
-    for (const b of meine.filter((x) => x.typ === "ausgabe" && x.uebergabeArt === "depot"
-      && !x.empfangBestaetigt && !x.annahme && !x.storniert && !x.fehlgeschlagen)) {
-      const menge = mengeZahl(b.menge) || 0;
-      const bs = clean(b.baustelle) || "—";
-      unterwegs.add(b);
-      unterwegsJeBaustelle[bs] = (unterwegsJeBaustelle[bs] || 0) + menge;
-      rows.push({ material: a.name, menge,
-        standort: clean(b.empfaenger) || bs,
-        baustelle: bs, empfaenger: clean(b.empfaenger) || "—",
-        letzteBewegung: bewegungLabel(b), datum: b.ts || null, status: "unterwegs" });
+    const offeneBaustellen = [...new Set(meine.filter(uebergabeUnbeantwortet)
+      .map((x) => clean(x.baustelle) || "—"))];
+    for (const bs of offeneBaustellen) {
+      const key = Object.keys(st.jeBaustelle).find((k) => normName(k) === normName(bs));
+      for (const t of unterwegsAnteile(bewegungen, { artikelId: a.id, baustelle: bs,
+        draussen: key ? st.jeBaustelle[key] : 0 })) {
+        const b = t.bewegung;
+        unterwegs.add(b);
+        unterwegsJeBaustelle[bs] = (unterwegsJeBaustelle[bs] || 0) + t.menge;
+        rows.push({ material: a.name, menge: t.menge,
+          standort: clean(b.empfaenger) || bs,
+          baustelle: bs, empfaenger: clean(b.empfaenger) || "—",
+          letzteBewegung: bewegungLabel(b), datum: b.ts || null, status: "unterwegs" });
+      }
     }
     // ------------------------------------------------------------------
     //  ---- draußen : une ligne par PORTEUR (n°264) ----
@@ -1067,13 +1173,17 @@ export function materialPlanStatus(m, baustelle, inventar = [], bewegungen = [],
   //  pour sa ligne « unterwegs ». Famille (ii) : la valeur existe sur le
   //  mouvement, le repository l'écrit, et ce lecteur-ci ne la lisait pas.
   // ------------------------------------------------------------------
-  const pendingUebergabe = [...(bewegungen || [])].filter((b) => b && b.artikelId === artikel.id
-    && b.typ === "ausgabe" && b.uebergabeArt === "depot" && !b.empfangBestaetigt
-    && !b.annahme && !b.storniert && !b.fehlgeschlagen
-    && normName(b.baustelle) === normName(bs))
-    .sort((a, b) => String(b.ts || "").localeCompare(String(a.ts || "")))[0];
+  //  n°311 (21.08) — et ce court-circuit posait la MÊME question trop courte
+  //  que le repli qu'il précède : « personne n'a répondu » n'est pas « la
+  //  marchandise est encore là-bas ». Une remise dont le matériel est rentré
+  //  au Lager retenait la position en « Ausgabe in Prüfung » pour toujours.
+  //  On lit l'autorité, qui rend les remises ENCORE en route, de la plus
+  //  récente à la plus ancienne, avec la quantité réellement dehors.
+  const pendingUebergabe = unterwegsAnteile(bewegungen,
+    { artikelId: artikel.id, baustelle: bs })[0];
   if (pendingUebergabe) return { artikelId: artikel.id, status: "Ausgabe in Prüfung",
-    standort: clean(pendingUebergabe.empfaenger) || bs, mengeDraussen: mengeZahl(pendingUebergabe.menge) || 0 };
+    standort: clean(pendingUebergabe.bewegung.empfaenger) || bs,
+    mengeDraussen: pendingUebergabe.menge };
   const st = artikelStand(artikel, bewegungen);
   const key = Object.keys(st.jeBaustelle).find((k) => normName(k) === normName(bs));
   const draussen = key ? st.jeBaustelle[key] : 0;

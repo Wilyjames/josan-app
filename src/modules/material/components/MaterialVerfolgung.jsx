@@ -26,7 +26,7 @@ import {
   offeneRueckgaben, verfolgungKennzahlen, artikelStand, matArtikelCode, matEinheitCode, matKategorieLabel,
   matKategorieIcon, materialVorschlaege, positionsTraeger, materialWochenBericht,
   qrEinheiten, etikettenAnzahl, geplanteAusgabe, MAT_LAGER, artikelLager, matLagerIcon,
-  echtzeitUebersicht, MAT_STATUS, normName, fehlgeschlageneKandidaten,
+  echtzeitUebersicht, MAT_STATUS, normName, fehlgeschlageneKandidaten, uebergabeNochUnterwegs,
   stornoReichweite, matCodeMehrdeutig, scanTreffer, ueberfaelligGrundLabel,
 } from "../logic.js";
 import MaterialAktionSheet from "./MaterialAktionSheet.jsx";
@@ -899,9 +899,16 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                             soldée rembourserait une seconde fois et GONFLERAIT
                             le stock. Une remise déposée que personne n'a
                             répondue est, elle, réellement encore dehors. */}
-                        {b.typ === "ausgabe" && b.uebergabeArt === "depot"
-                          && !b.storniert && !b.fehlgeschlagen
-                          && !b.empfangBestaetigt && !b.annahme &&
+                        {/* n°311 (21.08) — LA DERNIÈRE PHRASE CI-DESSUS ÉTAIT
+                            FAUSSE, ET LA PRODUCTION L'A DIT. Une remise sans
+                            réponse peut avoir vu sa marchandise revenir (retour
+                            au comptoir, Umbuchung qui rend sur le chantier
+                            source). Les TROIS boutons offerts le 21.08 portaient
+                            les TROIS remises fantômes — T6-BAU-AUSFALL, T8-BAU-
+                            KASKADE, T12-B — et aucune légitime : chacune aurait
+                            remboursé une pièce déjà au Lager. On pose donc la
+                            question du STOCK, pas celle du registre. */}
+                        {uebergabeNochUnterwegs(b, bewegungen) &&
                           <button className="linkbtn no-print" title={tt("Ausgabe als fehlgeschlagen melden — das Material kehrt ins Lager zurück, die Buchung bleibt sichtbar und markiert")}
                             onClick={async()=>{const a=await frage({titel:tt("Warum ist die Ausgabe nicht angekommen?"),
                               // `b.artikel` n'existe pas sur un mouvement — c'est
