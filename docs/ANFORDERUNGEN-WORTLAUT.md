@@ -3571,3 +3571,62 @@ entrées qui suivent transcrivent ce que corriger veut dire pour chacune.)
    ③ le n°302 (la navigation ne marque plus « lu ») est le premier
       étage de cette même règle : un fait sur quelqu'un ne naît que de
       lui (invariant IDENTITY).]
+
+« q9 et q8 choisi ce qui est optimal » (21.08.2026 — Wilfrid DÉLÈGUE le choix
+des questions Q8 et Q9. Les deux entrées qui suivent sont donc choisies par la
+session en conversation directe, par délégation explicite ; chacune est
+réversible par une seule phrase de Wilfrid, qui remplacerait celle-ci.)
+
+[→ (163) LA RELANCE NE SUIT PAS L'HOMME — ELLE SUIT LA DISPOSITION.
+   Réponse à Q8 (« le radar montre l'union — la RELANCE doit-elle
+   suivre ? »), choisie par délégation.
+
+   LA RÈGLE :
+   ① la notification au Mitarbeiter « bitte zurückbringen » reste
+      EXACTEMENT ce qu'elle est : fin d'Einsatz selon le plan, rien
+      d'autre (l'état pinné au n°305). JAMAIS de relance automatique à
+      un homme pour du matériel dehors depuis plus de 7 jours sur un
+      Einsatz encore ouvert — le plan dit qu'il PEUT l'avoir, et un
+      automate n'accuse pas un homme sur une heuristique.
+   ② le Vorschlag `rueckgabe_faellig` (côté Disposition) lit l'UNION du
+      Wortlaut 160, et son détail NOMME le motif exact du cas :
+      « Einsatz laut Plan beendet » OU « seit über 7 Tagen draußen
+      (Einsatz läuft noch) » — plus jamais un motif faux à l'écran.
+   ③ pour le cas des 7 jours, c'est le magasin / la Disposition qui
+      décide s'il faut écrire à l'homme, par les canaux existants.
+
+   POURQUOI C'EST L'OPTIMUM : 160 interdit de faire taire une alerte
+   (la relance homme existante RESTE) ; §39 interdit le bruit (pas de
+   fausses sommations à 65 salariés) ; et la leçon Schuldfrage vaut
+   ici : nommer n'est pas condamner — écrire à un homme reste une
+   décision humaine. En termes de branches : (b) pour le canal HOMME,
+   (a) restreint au canal DISPOSITION — le cœur de (c) sans son effet
+   de bord (couper la relance homme existante).]
+
+[→ (164) DEUX NOMS POUR DEUX FAITS — LA TUILE REND LE NOM « RÜCKGABE-
+   RADAR » AU SEUL CALCUL DU WORTLAUT 160. Réponse à Q9, branche (c),
+   choisie par délégation.
+
+   LA RÈGLE :
+   ① le nom « Rückgabe-Radar » appartient au SEUL calcul défini par
+      l'entrée 160 : `offeneRueckgaben` sur l'inventaire QR.
+   ② la tuile de la Geschäftsführung (`material/logic.js#rueckgabeRadar`)
+      est RENOMMÉE pour dire ce qu'elle compte : du matériel PLANIFIÉ
+      encore « auf Baustelle »/« bei Mitarbeiter » sur une semaine
+      passée, inconnu de l'inventaire QR. Libellé au style de l'app
+      (proposition par défaut : « Plan: draußen aus Vorwochen ») ; le
+      `⚠` garde son comportement ; la POPULATION ne change pas —
+      `P-TEST17-MATERIAL` reste visible pour la direction.
+   ③ RIEN n'entre dans `offeneRueckgaben` : pas de matériel sans
+      `artikelId`, sans porteur et sans `Rückgabe erfassen` possible
+      dans le radar QR, le BaustellenPostfach, la sentinelle ou les
+      relances. RIEN ne disparaît de la vue de la direction.
+   ④ `radarWert` (l.312), valeur sans aucun lecteur en production :
+      le chantier lui donne son lecteur ou le retire avec son motif
+      écrit — une valeur que personne ne lit ne reste pas sans verdict.
+
+   POURQUOI C'EST L'OPTIMUM : (a) fait taire une alerte existante —
+   interdit par 160 ; (b) fabrique des actes impossibles (relancer un
+   matériel qu'aucun geste ne peut rendre) — c'est du bruit au sens du
+   §39. Seule (c) ne tait rien ET n'invente rien : chaque texte d'écran
+   dit exactement ce que SA liste montre — la clause même de 160.]
