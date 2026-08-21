@@ -4987,3 +4987,45 @@ Soll = Ist = 1,00 €, aucune ligne `offen`) — l'application interdit de suppr
 `P-N253-VERMIETER` et `P-N254-VERMIETER` avant eux. Plus **2** avis
 `Unterkunft-Vertrag beendet: P-L180-VERMIETER: beendet zum 2026-08-21.` : annonce d'un
 **acte**, sans id déterministe, hors de ce mécanisme — un acte ne se « résout » pas.
+
+
+## `n°318` — LE BALAYAGE DE CAPACITÉ, PALIER PAR PALIER · 21.08.2026
+
+**BEFORE (A)** — chunk `index-CQiqk9cm.js`, profil `Administrator`, `Alle` + `einzeln zeigen` :
+171 avis · `uk-kap` **2** (les deux `FINALTEST-UK-02`, « 6 geplant, 0 untergebracht — 4
+Plätze. », datés **12.08.**) · badge **88** · `ZU ERLEDIGEN` **43** · KPI `1/14 · 13 frei ·
+7.14 %` / `2300,00 €` / `2300,00 €` / `1`.
+
+**ACTION 1 — semis** : `+ Neue Zuordnung` sur `P-TEST51-FRIST-NAH` (2 places), `P-N318-BAU`,
+`2026-08-21 → 2026-12-31`, 5 geplant, 0 untergebracht. Valeurs relues à `input.value`/`select.value`
+avant l'envoi.
+**AFTER 1** : 175 avis · `uk-kap` **4** (2 orphelins + 2 vivants « P-TEST51-FRIST-NAH: 5
+geplant, 0 untergebracht — 2 Plätze. », « Jetzt ») · badge **92** · `ZUORDNUNGEN (1)` ·
+« 0/2 frei · 5 reserviert, ungenutzt ».
+**EXPECTED** : +2 `uk-kap` + 2 « Unterkunft zugeordnet » = +4 avis, badge +4. **CONFORME.**
+**UNEXPECTED** : aucun.
+
+**ACTION 2 — déploiement seul** (`index-dLCNor2h.js`, Version ID
+`40265539-810f-45d5-8466-bbffd48b6aa2`), **sans ouvrir l'Übersicht**.
+**AFTER 2** : 175 avis · `uk-kap` **4** · badge **92**. **EXPECTED** : rien ne bouge — le
+correctif vit dans un rendu qui n'a pas eu lieu. **CONFORME**, et c'est le palier qui rend le
+différentiel honnête : ce n'est pas « le build a changé », c'est « l'écran a repassé ».
+
+**ACTION 3 — ouverture de `Unterkunft ▸ 📊 Übersicht`**.
+**AFTER 3** : **173** avis · `uk-kap` **2** (les deux **vivants**) · `FINALTEST-UK-02` **0
+occurrence** · badge **92** (les orphelins étaient **lus** — le badge ne compte que les non lus,
+exactement comme au `n°316`) · `ZU ERLEDIGEN` **43** · `Miete` 0 · `Vertrag endet in` 0 ·
+`Kündigungsfrist` 0 · `Unterkunft zugeordnet` 10 · `Belegung ohne Konto` 0.
+**EXPECTED** : −2, exactement les deux orphelins. **CONFORME.** **UNEXPECTED** : aucun.
+
+**ACTION 4 — restauration** : `⏹ beenden` de la Zuordnung du semis (dialogue
+« Zuordnung beenden? », id `3dcd8b95-a990-403c-b52c-f72ecc08fbe0`, Grund « Semis de
+verification n318 - nettoyage »).
+**AFTER 4** : `ZUORDNUNGEN (0)` · badge **92 → 90** · **171** avis · `uk-kap` **0** · KPI
+rendus **au centime** au sol du `n°317`.
+**EXPECTED** : la porte du `n°315` retire les deux vivants (ils étaient **non lus**, donc le
+badge le montre). **CONFORME** — et cela prouve que le balayage **n'a pas remplacé** le geste.
+
+**ÉCRITURES** : **6 `PATCH`, zéro `POST`/`PUT`/`DELETE`** sur 1 180 appels `/rest/v1/`, tous
+`[200]`. Le balayage **n'écrit que s'il retire vraiment** — l'ouverture répétée de l'Übersicht
+n'a produit **aucune** écriture supplémentaire.

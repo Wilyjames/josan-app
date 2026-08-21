@@ -2659,3 +2659,37 @@ n'ont **pas de plafond** derrière elles : la question ne se pose donc pas pour 
 aujourd'hui. **Ériger cette phrase en invariant global de la campagne reste une décision de
 portée — elle n'est pas prise ici**, parce qu'un invariant qui ne serait vérifiable que
 site par site, à la main, n'en est pas un.
+
+
+## `n°318` — CE QUE LE BALAYAGE DE CAPACITÉ ENGAGE, ET CE QU'IL N'ENGAGE PAS · 21.08.2026
+
+**`STATUS` — L'INVARIANT VISÉ, ET IL EST RÉTABLI.** « *Le même objet ne peut pas être actif ici
+et annulé là sans transition tracée.* » Une maison **supprimée le 13.08** était, depuis neuf
+jours, **déclarée en dépassement de capacité** dans la cloche de deux profils. Deux états
+contradictoires du même objet, sans transition — et **aucune** transition possible, puisque
+aucun geste ne pouvait plus l'atteindre. Après le `n°318` : `FINALTEST-UK-02` a **0**
+occurrence dans le panneau (compté à l'écran), et l'objet n'existe que dans le `Verlauf`, qui
+garde ce qui a eu lieu.
+
+**`MONEY` — engagé, et intact au centime.** `MIETE GESAMT / MONAT` **2300,00 €** et
+`LEERSTAND` **2300,00 €** avant le semis, pendant (`1856,45 €` de Leerstand, l'occupation
+planifiée réduisant la vacance), et **2300,00 €** après nettoyage. Aucun euro créé, perdu ou
+compté deux fois.
+
+**`MATERIAL` / `TIME` — hors champ** : aucun stock, aucune heure.
+
+**`IDENTITY` — hors champ ici**, mais la ligne voisine l.186 le vise (deux autorités pour
+« ce nom est-il un Mitarbeiter connu ? »), et elle reste **gelée sur `Q14`**.
+
+**`SINGLE_SOURCE` — engagé, et c'est le cœur de la décision.** Le fait « cette maison
+déborde-t-elle ? » a **une** autorité, `kapazitaetsBilanz`. Le `n°318` lui donne un **second
+lecteur** (le rendu de l'Übersicht) mais **pas** un second juge : les deux appellent la même
+fonction, avec la même liste de destinataires et le même gabarit d'id. La piste (a+b) aurait
+créé le second juge — c'est **la** raison de l'avoir écartée.
+
+⚠ **CE QUE CE TICK N'ÉRIGE PAS EN INVARIANT**, bien qu'il en croise la forme pour la troisième
+fois : « *tout avis à id déterministe doit avoir un lieu qui repasse devant l'ensemble de ses
+objets* ». C'est vrai des `n°266`, `n°268` et `n°318`. Mais l'ériger obligerait à trancher le
+sort des **sept** familles recensées à `EVENT-EFFECT` qui n'ont pas ce lieu — et pour la
+plupart, « quand ce fait est-il réglé ? » n'a **pas de réponse dans le Wortlaut**. Un invariant
+qu'on ne peut honorer nulle part n'en est pas un. **Il est nommé, il n'est pas décrété.**

@@ -3005,3 +3005,41 @@ CETTE remise plutôt que le stand de la POSITION ? ». Mesurée et nommée (banc
 chantier portant deux remises dont une soldée, la soldée reste offerte — **parce que la
 porte fera pareil**). Le garde **suit** la porte ; changer ce fait-là déplacerait
 l'autorité et serait une autre unité, avec son propre différentiel d'écran.
+
+
+## `n°318` — L'AVIS DE CAPACITÉ REÇOIT UN SECOND CHEMIN DE SORTIE · 21.08.2026
+
+**ARÊTE NEUVE, ÉTABLIE PAR LE CODE ET JOUÉE À L'ÉCRAN** :
+
+```
+unterkunft/logic.js#kapazitaetsBilanz   (le FAIT : cette maison déborde-t-elle ?)
+        │
+        ├─▶ unterkunft/repository.js#pruefeKapazitaet   ── ÉMET ──▶ uk-kap:<drole>:<id>
+        │        └─▶ #zieheKapazitaetZurueck   ── RETIRE ──▶ (4 gestes, objet EXISTANT)
+        │
+        └─▶ UnterkunftUebersicht.jsx (effet, garde `geladen`)   ── SOLL ──▶
+                 notifications/repository.js#raeumeAuf
+                   └─▶ #meldungenVomTyp ─▶ ereignisse.js#hinfaelligeMeldungIds
+                        └─▶ #zurueckziehenAlle ─▶ notifications/logic.js#gruppiere
+                             └─▶ NotificationCenter (l'écran du destinataire)
+```
+
+**CE QUE CETTE ARÊTE AJOUTE** : `kapazitaetsBilanz` avait **un** consommateur décisionnel pour
+la cloche (`pruefeKapazitaet`, au geste) ; il en a **deux**, et ils lisent **la même** fonction.
+Ce n'est donc **pas** une seconde autorité — c'est la **même** règle appliquée à un moment que
+le geste ne peut pas atteindre. C'est exactement la forme posée par le `n°268` pour
+`material_ausgegeben` et `material_bestand_niedrig`.
+
+**NŒUDS IMPACTÉS, ET CE QU'ILS DEVIENNENT** — `UnterkunftUebersicht.jsx` est le **seul** fichier
+de code touché. **Aucune fonction exportée de `logic.js`, `repository.js`, `aufraeumen.js` ou
+`ereignisse.js` n'est modifiée** → **aucun `PASS` n'est marqué `STALE`**, et la traversée
+d'impact s'arrête au composant. Les bancs qui épinglent ce fichier (`n°256`, `n°316`, et
+désormais `n°318`) sont **verts** dans la suite complète (574 fichiers, 8 832 cas). Le seul
+ajustement est l'assertion du `n°316` sur le tableau de dépendances, **élargie** parce que la
+liste a réellement grandi.
+
+⚠ **ARÊTE MESURÉE ET VOLONTAIREMENT NON POSÉE** : `aufraeumen.js#zerlege` → les **six** familles
+dont l'id porte le destinataire en 2ᵉ segment (`uk-kap`, `uk-belegt-namenlos`, `fg-vorschlag`,
+`fg-storno`, `stat-alarm`, `nt-ein`). `zerlege` rendrait `refId = <drole>` pour toutes.
+L'arête **n'existe pas aujourd'hui** parce qu'aucune de ces familles n'est dans `PRUEFBARE` —
+elle naîtrait au premier enrôlement. Le banc `n°318` ⑭ garde cette porte fermée.

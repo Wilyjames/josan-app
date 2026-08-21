@@ -29483,3 +29483,151 @@ motif est écrit : le jouer **émettrait** précisément la cloche indestructibl
   rejoint.
 - Captures : `docs/AUTOPILOT/local/l182-a-panneau-alle-einzeln.png`,
   `l182-b-einquartieren-name-frei.png` · réseau `reseau-l182.txt`.
+
+
+## RETEST `P3` l.184 — **`n°318`** · LA MAISON ÉTAIT PARTIE, SA CLOCHE N'AVAIT PLUS AUCUNE PORTE · 21.08.2026
+
+**VERDICT : ✅ `PASS-JOUE` — la ligne demandait de trancher entre deux pistes, avec preuve
+d'écran « des deux orphelins qui partent et d'un avis vivant qui reste ». Les deux orphelins
+sont partis. L'avis vivant est resté. Chunk `index-dLCNor2h.js`, profil `Administrator`,
+période `Alle` + `einzeln zeigen`.**
+
+### ① CE QUE LA LIGNE RÉCLAMAIT, ET CE QUI A ÉTÉ MESURÉ D'ABORD
+
+État **A**, sur le chunk **`index-CQiqk9cm.js`** (celui du `n°317`, inchangé) : **171** avis,
+dont **2** occurrences de
+
+> « Kapazität überschritten: FINALTEST-UK-02 »
+> « FINALTEST-UK-02: 6 geplant, 0 untergebracht — 4 Plätze. » — **12.08.**
+
+pour une maison **supprimée par l'écran le 13.08** (le `n°125` raconte cette suppression).
+**Neuf jours de sonnerie pour un logement qui n'existe plus.**
+
+### ② POURQUOI LE `n°315` NE POUVAIT PAS LES ATTEINDRE — ET CE N'EST PAS UN DÉFAUT DU `n°315`
+
+Le `n°315` a donné sa sortie à `pruefeKapazitaet` : les **quatre** gestes qui règlent le
+débordement — `zuordnung.beenden`, `zuordnung.aendern`, `unterkunft.loeschen`,
+`unterkunft.aendern` — appellent `zieheKapazitaetZurueck`. Recensé au code ce tick et épinglé
+au banc (⑭) : **1 déclaration + 4 sites d'appel, pas un de plus**, et la fonction n'est **pas
+exportée**. Or **chacun de ces quatre chemins exige un objet qui EXISTE**. La maison partie,
+aucun ne peut plus être emprunté pour elle. Le correctif était juste ; il ne pouvait pas, **par
+construction**, atteindre ces deux avis-là. Famille **(iii)**, le déclencheur manquant côté
+sortie, pour les avis **nés avant que la porte existe** — ce que l'en-tête de `aufraeumen.js`
+appelle « *le reliquat* ».
+
+### ③ ET IL N'Y AVAIT AUCUNE AUTRE PORTE — le recensement de la l.182, revérifié
+
+· aucun `zurueckziehen` sur le préfixe `uk-kap:` hors du `n°315` ;
+· `notifications/aufraeumen.js#PRUEFBARE` ne connaît que **TROIS** familles (`antrag`,
+  `antrag-lohn`, `beleg-fehlt`) — le balayage groupé du `NotificationCenter` ne juge donc
+  **jamais** celle-ci ;
+· `NotificationCenter.jsx` n'offre **aucun `✕` par ligne** ;
+· le seul retrait restant, `kuerzen` (l.553-573), rogne au-delà de **2 000** avis ceux qui ont
+  été **LUS** — exactement le critère que le §11.1 interdit (« *résolu, pas lu* »). Une
+  disparition par **pression mémoire** n'est pas une résolution.
+
+### ④ LA DÉCISION — (c) CONTRE (a+b), AVEC SON MOTIF
+
+**RETENUE : (c)**, « un balayage des avis dont l'objet n'existe plus » — **parce que le porteur
+existait déjà**. `UnterkunftUebersicht.jsx` repasse devant **toutes** les maisons à chaque
+rendu, garantit déjà sa source (`geladen` = les **quatre** requêtes ABOUTIES, `n°266`) et
+balaie déjà **deux** familles par soll depuis le `n°316`. Le précédent est écrit **mot pour
+mot** dans la maison, au `n°268` : « *la sentinelle, qui repasse déjà, porte leur sortie* » —
+posé précisément pour des avis écrits **au geste**, que personne ne repasse.
+
+**ÉCARTÉE : (a+b)**, et voici pourquoi, sans ménagement. Enrôler `uk-kap` dans `PRUEFBARE`
+aurait installé un **second juge** de « cette maison déborde-t-elle ? » dans un module qui ne
+lit **ni** les maisons **ni** les Zuordnungen — la divergence exacte que le `n°266` interdit
+(« *deux règles séparées finissent par diverger, et c'est cette divergence-là qui laisse une
+cloche mentir* »). Et il aurait fallu réécrire `zerlege()` pour **SIX** familles dont les ids
+portent le destinataire en 2ᵉ segment — recensées ce tick : `uk-kap:${drole}:${id}`,
+`uk-belegt-namenlos:${drole}:${id}`, `fg-vorschlag:${drole}:…`, `fg-storno:${drole}:…`,
+`stat-alarm:${drole}:…`, `nt-ein:${drole}:…` — **dont on ne sait pas dire la condition de
+clôture**, ce que la doctrine du fichier refuse en toutes lettres (« *ajouter une famille =
+savoir dire quand son fait est réglé, pas seulement deviner* »).
+
+⚠ **CE QUI N'EST DONC PAS CORRIGÉ, ET C'EST ÉCRIT** : le défaut de `zerlege()` sur un id à
+**trois** segments **reste latent**. Il ne mord que si quelqu'un enrôle une de ces six familles.
+Le banc `n°318` ⑭ épingle `PRUEFBARE` (« `uk-kap` n'y est pas ») pour que l'enrôlement ne
+puisse pas se faire en silence.
+
+### ⑤ LE CORRECTIF — UNE SEULE AUTORITÉ, ET AUCUNE CLOCHE NEUVE
+
+Le soll **n'invente rien** : il appelle `kapazitaetsBilanz` — LA règle du module, celle-là
+même que `pruefeKapazitaet` lit pour décider d'émettre — avec `UNTERKUNFT_KAPAZITAET_EMPFAENGER`
+et le **même gabarit d'id**. Une maison **absente n'a pas de bilan**, donc **pas d'id au soll** :
+l'orphelin sort **par la règle générale**, sans clause spéciale pour lui.
+
+Et **aucune cloche neuve** n'est posée — le `n°315` l'avait écrit, cela reste vrai : « *annoncer
+là où on n'annonçait pas serait un changement de comportement, pas une réparation* ». Le soll ne
+sert que de **liste de survie** ; l'émission reste le métier des Zuordnungen. Épinglé au banc ⑪
+(`kapSoll` ne peut pas alimenter `lot`).
+
+### ⑥ LE DIFFÉRENTIEL, PALIER PAR PALIER — semis `P-N318-BAU`
+
+Semis posé par la **vraie** porte (onglet `🏗 Baustellen` ▸ `+ Neue Zuordnung`) :
+`P-TEST51-FRIST-NAH` (**2 places**, id `ad10c484-fb14-4983-9276-b07420bedf2d`), Baustelle
+`P-N318-BAU`, `2026-08-21 → 2026-12-31`, **5 geplant**, 0 untergebracht. L'écran a répondu
+`ZUORDNUNGEN BAUSTELLE ↔ UNTERKUNFT (1)` · « 5 geplant · 0 untergebracht · 0/2 frei · 5
+reserviert, ungenutzt », badge **88 → 92**.
+
+| palier | chunk | total avis | `uk-kap` | ce que cela prouve |
+|---|---|---|---|---|
+| **A** | `index-CQiqk9cm.js` | 171 → **175** | **4** (2 orphelins « 12.08. » + 2 vivants « Jetzt ») | l'émission du `n°315` marche toujours |
+| **A′** | `index-dLCNor2h.js` **déployé** | **175** | **4** | ⚠ **le déploiement seul ne change RIEN** — l'Übersicht n'a pas été ouverte |
+| **B** | `index-dLCNor2h.js` | **173** | **2** | Übersicht ouverte : les **2 orphelins PARTIS**, les **2 vivants RESTÉS** |
+| **C** | `index-dLCNor2h.js` | **171** | **0** | `⏹ beenden` du semis : badge **92 → 90**, la porte du `n°315` retire les vivants |
+
+**Non-contagion, comptée à l'écran au palier B** : `ZU ERLEDIGEN` **43** (immobile depuis le
+palier A), `Miete Fällig/Überfällig` **0**, `Vertrag endet in` **0**, `Kündigungsfrist` **0**,
+`Unterkunft zugeordnet` **10** (8 du sol + 2 du semis), `Belegung ohne Mitarbeiter-Konto` **0**.
+**Le total ne bouge que de −2, et ce sont exactement les deux orphelins.**
+
+**Sol des KPI rendu au centime** après nettoyage : `KAPAZITÄT GESAMT 1/14 · 13 frei · 7.14 %
+genutzt · 92.86 % leer`, `MIETE GESAMT / MONAT 2300,00 €`, `LEERSTAND 2300,00 €`,
+`VERTRÄGE: FRIST IM BLICK 1` — identiques au sol des `n°316`/`n°317`. Au palier B le KPI
+portait la trace du semis (`5 geplant · 11 frei · 3 über Kapazität`), elle a disparu avec lui.
+
+### ⑦ SANTÉ
+
+Console `all`, niveau `warning` : **0 erreur, 0 avertissement**. Réseau : **1 180** appels
+`/rest/v1/`, **1 180 × `[200]`**, **1 174 `GET` + 6 `PATCH`**, **zéro 4xx/5xx**, **zéro
+`/storage/`**. Les 6 `PATCH` sont les écritures attendues : la Zuordnung posée, les deux lots
+de retrait, la Zuordnung close, et leurs traces au `Verlauf`.
+
+### ⑧ CE QUI RESTE EN PRODUCTION, ET C'EST REGISTRÉ
+
+**2** avis « **Unterkunft zugeordnet: P-N318-BAU** · 5 Mitarbeiter geplant, 2026-08-21 →
+2026-12-31. », un par destinataire. Ils **ne sont pas un défaut** et **ne partiront pas** : leur
+id est **non déterministe** (`melde` l.489 n'en pose aucun → `nx-…`), et surtout ils annoncent
+un **ACTE**, pas un fait ouvert — le §11.1 demande à une notification de disparaître quand le
+**problème** est résolu ; un acte n'a pas de problème à résoudre. Même statut que les avis
+« Unterkunft-Vertrag beendet » laissés par le `n°316`. Registrés à `TEST-DATA`.
+
+### ⑨ LE BANC
+
+`src/modules/unterkunft/__tests__/n318-die-glocke-ohne-haus-hatte-keine-tuer.test.js` —
+**UNIT 8 + ÉCRAN 6 + KETTE 4 = 18 cas verts**. L'étage **KETTE** joue les **VRAIS** dépôts
+`unterkunftZuordnungRepository` (`anlegen`, `beenden`, `liste`) et `unterkunftRepository`,
+et le **VRAI** dépôt `notifications` jusqu'à `gruppiere`/`zaehleUngelesen` — deux directions,
+seul le magasin est en mémoire. Couverts : **NO-REENTRY** (⑧ : rebalayer ne retire pas deux
+fois), le **garde de source vide** (⑥ et ⑱ : sans `geladen`, le soll vide emporterait TOUT — le
+banc le montre plutôt que de le croire), la **non-contagion** aux familles voisines (⑤), la
+**coexistence** avec la porte du `n°315` (⑰), et la couverture de **tous** les destinataires
+(④ : un ajout demain ne crée pas d'orphelin).
+
+⚠ **DEUX ATTENTES DU BANC ONT ÉTÉ CORRIGÉES APRÈS MESURE, ET C'EST DIT** : (a) je comptais
+**4** occurrences de `zieheKapazitaetZurueck`, il y en a **5** — j'avais oublié le site de
+`loeschen` ; le fait (« 4 gestes ») était juste, mon compte ne l'était pas. (b) j'attendais
+l'avis de capacité dans `zuErledigen` ; `istOffen` ne le retient pas — c'est une
+**information**, pas un devoir, et c'est aussi ce que montre la production (les 4 `uk-kap` ne
+figuraient pas dans les 43 `ZU ERLEDIGEN`). Les deux corrections sont **écrites dans le banc**,
+pas effacées.
+
+Suite complète : **574 fichiers, 8 832 cas verts**. `eslint` : **0**. Le banc du `n°316` voit
+sa seule assertion sur le tableau de dépendances **élargie** (la liste a grandi : `zuordnungen`,
+`tag`) — son intention est intacte, `geladen` ferme toujours la marche.
+
+**Commit du code : `402eac51`. Build : `index-dLCNor2h.js`, Version ID
+`40265539-810f-45d5-8466-bbffd48b6aa2`.**
+Captures : `docs/AUTOPILOT/local/n318-{a,b,c,d}-*.png` · réseau : `n318-reseau.txt`.

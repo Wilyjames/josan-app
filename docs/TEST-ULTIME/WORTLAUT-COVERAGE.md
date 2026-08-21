@@ -410,3 +410,25 @@ Elle suffit à dire qu'il y a un trou ; elle ne suffit pas à le combler, parce 
 **RIEN N'A ÉTÉ DÉCIDÉ, RIEN N'A ÉTÉ ÉCRIT DANS LE WORTLAUT** : il a été **lu**
 (clause 45, citée verbatim au récit), jamais modifié, jamais commité.
 `Q10`–`Q13` restent **ouvertes et gelées** ; **`Q14`** les rejoint.
+
+
+## `n°318` — CE QUE CE TICK PROUVE, ET CE QU'IL LAISSE OUVERT · 21.08.2026
+
+| clause | état | preuve |
+|---|---|---|
+| **Wortlaut §39** — « *BONNES PERSONNES, bon moment, pas de doublons ni de bruit […] remplacement des anciennes par les nouvelles quand elles portent sur le même objet* » | **`COVERED`** pour la famille `uk-kap` | Un avis qui nomme une maison supprimée depuis neuf jours **est** du bruit, au sens littéral de la clause. Mesuré à l'écran, retiré à l'écran, et **l'avis vivant a survécu au même balayage** — la clause exige les deux. Preuve : récit ⑥, paliers A→B. |
+| **Konzept Optimierung §11.1** (cité dans `notifications/repository.js` l.400-404) — « *la notification disparaît quand le problème est RÉSOLU […] l'émetteur du fait est celui qui la retire, avec l'id déterministe qu'il avait utilisé* » | **`COVERED`** pour `uk-kap` | L'émetteur reste `unterkunft` ; le retrait emploie **le même** gabarit d'id et **la même** règle (`kapazitaetsBilanz`). Le lieu du retrait change, l'autorité non. |
+| **Wortlaut §40** (cascade de suppression) | **inchangé, non retouché** | Le `n°125` avait fait partir contrats et Zuordnungen avec la maison ; les **avis** n'en faisaient pas partie et n'y sont **pas** ajoutés — ce serait une règle métier. Le balayage les emporte **par leur propre règle**, pas par la cascade. |
+| **Wortlaut §45** (nom libre d'occupant : sous-traitant, intérimaire) | **reste `OPEN`, gelée** | Concerne la l.186 et `Q14`, **pas** ce tick. Rien n'a été décidé la concernant. |
+
+⚠ **AUCUNE RÈGLE MÉTIER N'A ÉTÉ INVENTÉE ICI.** Ce qui a été tranché est un choix
+d'**implémentation** — *où* vit le balayage — et il tombe au rang **2** de la politique de
+décision : la convention correcte existait déjà dans la maison (`n°266`, `n°268`, `n°316`).
+Le fait métier lui-même (« une maison qui n'existe plus ne déborde plus ») était **déjà écrit
+dans le code par le `n°315`**, à `repository.js` l.444 : `if (!u) return
+zieheKapazitaetZurueck(unterkunftId);`. Le `n°318` ne fait que **l'appliquer là où le geste ne
+va pas**.
+
+**`docs/ANFORDERUNGEN-WORTLAUT.md` n'a été NI ÉCRIT NI COMMITÉ ce tick.** `Q10`–`Q14` restent
+**ouvertes et gelées** ; **aucune question neuve** n'a été ouverte — la l.184 n'en avait pas
+besoin, elle demandait un choix technique, et ce choix m'appartenait.

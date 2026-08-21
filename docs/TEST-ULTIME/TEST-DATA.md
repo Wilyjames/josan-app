@@ -727,3 +727,31 @@ file `P3` l.184.
 
 Les lignes du `Verlauf` (`vertrag_angelegt`, `zahlung_erfasst`, `vertrag_beendet`) restent :
 ce qui a eu lieu ne cesse pas d'avoir eu lieu.
+
+
+## `P-N318-20260821-001` — semis du `n°318` (RETEST `P3` l.184) · 21.08.2026
+
+**OBJET CRÉÉ PAR LA VRAIE PORTE, PUIS CLOS PAR LA VRAIE PORTE** :
+· `Zuordnung` id `3dcd8b95-a990-403c-b52c-f72ecc08fbe0` — Baustelle `P-N318-BAU`, Unterkunft
+  `P-TEST51-FRIST-NAH` (id `ad10c484-fb14-4983-9276-b07420bedf2d`, **2 places**),
+  `2026-08-21 → 2026-12-31`, 5 geplant / 0 untergebracht.
+  **ÉTAT FINAL : `beendet`** (`⏹ beenden`, Grund « Semis de verification n318 - nettoyage »).
+  La Zuordnung **reste, bornée** — l'application ne les supprime pas (« *l'histoire des coûts en
+  a besoin* »), exactement comme les Verträge du `n°316`. `ZUORDNUNGEN (0)` à l'écran.
+
+**AVIS ENGENDRÉS, ET LEUR SORT** :
+· 2 × `uk-kap:{unterkunft,einsatzleiter}:ad10c484-…` — **retirés par le geste** (`n°315`),
+  badge 92 → 90 ;
+· 2 × « **Unterkunft zugeordnet: P-N318-BAU** · 5 Mitarbeiter geplant, 2026-08-21 →
+  2026-12-31. » — **RESTENT EN PRODUCTION**, et ce n'est **pas** un défaut : id **non
+  déterministe** (`repository.js` l.489 n'en pose aucun → `nx-…`), et surtout **annonce d'un
+  ACTE**, pas d'un fait ouvert. Le §11.1 fait disparaître une notification quand le **problème**
+  est résolu ; un acte n'a pas de problème à résoudre. Même statut que les
+  « Unterkunft-Vertrag beendet » laissés par le `n°316`.
+
+**MISE À JOUR DE LA LIGNE DU `n°316`** — les 2 `uk-kap:*:FINALTEST-UK-02`, qui y étaient notés
+« **NON TOUCHÉS, ET RE-MESURÉS PRÉSENTS** … file `P3` l.184 », sont **RETIRÉS** depuis le
+21.08 par le balayage du `n°318`. `FINALTEST-UK-02` a **0 occurrence** dans le panneau.
+
+**INVENTAIRE `P-*` DE CE TICK** : 1 Zuordnung close (non supprimable par l'application) + 2
+avis d'acte. **Aucun autre objet, aucune maison créée ou détruite, aucun compte touché.**

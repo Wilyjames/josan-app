@@ -1307,3 +1307,32 @@ lue »). Une disparition par **pression mémoire** n'est pas une résolution.
 **RIEN N'EST TRANCHÉ ICI** : « quand ce problème est-il réglé ? » est porté à
 `FRAGEN-WILFRID` **`Q14`** avec ses quatre branches opposées ; la file l.182 passe
 `OPEN` → `RESERVE`, condition de sortie = cette réponse.
+
+
+## `n°318` — LE MAILLON « RETRAIT » DE `uk-kap` EXISTE, ET IL EN A DEUX · 21.08.2026
+
+**LE CHEMIN, DES DEUX CÔTÉS**
+
+| étape | avant le `n°318` | après |
+|---|---|---|
+| geste d'écran | Zuordnung `anlegen`/`aendern`/`beenden`, Unterkunft `aendern`/`loeschen` | inchangé |
+| commande | `_zuordnungen.*` / `_roh.*` | inchangé |
+| écriture | `state:unterkunft_zuordnungen` / `state:unterkunft` | inchangé |
+| déclencheur ENTRÉE | `pruefeKapazitaet` → `melde` | inchangé |
+| déclencheur SORTIE | `zieheKapazitaetZurueck` — **seulement si l'objet existe** | **+ le rendu de `UnterkunftUebersicht`, qui repasse devant toutes les maisons** |
+| consommateur | `notificationsRepository.list` → `gruppiere` | inchangé |
+| écran aval | `NotificationCenter` | inchangé |
+
+**L'ABSENCE QUE LE TICK DU 21.08 (l.182) AVAIT MESURÉE EST COMBLÉE** : le maillon RETRAIT
+existait pour `uk-zahlung`, `uk-vertrag` (`n°316`) et pour `uk-kap` **au geste** (`n°315`) ;
+il manquait pour `uk-kap` **hors geste**. C'est la troisième fois que la campagne rencontre la
+même forme : `n°266` (sentinelle qui savait entrer, pas sortir), `n°268` (avis écrit **au
+geste**, personne ne repasse), et ici. **Le motif structurel se lit maintenant en une phrase :
+un avis à id déterministe a besoin d'un lieu qui repasse devant l'ENSEMBLE de ses objets ; le
+geste ne suffit jamais, parce qu'un objet supprimé ne produit plus de geste.**
+
+⚠ **LES FAMILLES QUI N'ONT TOUJOURS PAS CE MAILLON, RECENSÉES SANS ÊTRE TRANCHÉES** :
+`uk-belegt-namenlos` (mesuré à la l.182 : **aucune** porte de sortie, gelé sur `Q14`) ·
+`fg-vorschlag`, `fg-storno`, `fg-fz`, `fg-ausfall` (module Fahrgemeinschaft, jamais visité par
+cette campagne) · `stat-alarm` · `nt-ein`. **Aucune n'est corrigée ici** : chacune demande de
+savoir dire quand SON fait est réglé, et la doctrine de `aufraeumen.js` refuse de deviner.

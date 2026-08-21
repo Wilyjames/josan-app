@@ -1075,3 +1075,31 @@ suit la porte, et modifier ce fait-là serait une autre unité, avec son propre 
 
 **AUCUN objet `P-*` créé, aucun semis, aucune écriture en production.**
 Captures : `docs/AUTOPILOT/local/l178-{a,b,c,d}-*.png` · réseau : `reseau-n317.txt`.
+
+
+## RETEST `P3` l.184 — **`n°318`** · LA CLOCHE D'UNE MAISON DISPARUE · 21.08.2026
+
+| champ | valeur |
+|---|---|
+| unité | `RETEST-QUEUE` l.184 (`P3`) — « les deux `uk-kap:FINALTEST-UK-02` sont hors d'atteinte du `n°315` » |
+| verdict | **`PASS-JOUE`** |
+| fraîcheur | **`FRESH`** |
+| commit | `402eac51` (code + banc) |
+| build chargé | `index-dLCNor2h.js` — **relu au `script[src]`** avant tout geste ; Version ID `40265539-810f-45d5-8466-bbffd48b6aa2` |
+| profils / écrans | `Administrator` (destinataire **superset** : il voit les deux `drole` de `UNTERKUNFT_KAPAZITAET_EMPFAENGER`) · `NotificationCenter` (période `Alle` + `einzeln zeigen`) · `Unterkunft ▸ 📊 Übersicht` · `Unterkunft ▸ 🏗 Baustellen` |
+| modules / nœuds traversés | `unterkunft/components/UnterkunftUebersicht.jsx` (l'effet du `n°316`, élargi) · `unterkunft/logic.js#kapazitaetsBilanz` · `unterkunft/repository.js#pruefeKapazitaet` / `#zieheKapazitaetZurueck` / `UNTERKUNFT_KAPAZITAET_EMPFAENGER` / `_zuordnungen.anlegen` / `_zuordnungen.beenden` · `notifications/repository.js#raeumeAuf` / `#meldungenVomTyp` / `#zurueckziehenAlle` · `notifications/ereignisse.js#hinfaelligeMeldungIds` · `notifications/logic.js#gruppiere` / `#zaehleUngelesen` |
+| faits d'autorité employés | §11.1 (`notifications/repository.js` l.400-404) « *l'émetteur du fait est celui qui la retire, avec l'id déterministe qu'il avait utilisé* » · Wortlaut §39 « *bonnes personnes, bon moment, pas de doublons ni de bruit* » · `kapazitaetsBilanz` comme **autorité unique** du fait « cette maison déborde » |
+| empreinte des sources | `UnterkunftUebersicht.jsx` **modifié** (import, 2 constantes, `kapSoll`, 1 `raeumeAuf`, dépendances) · `logic.js`, `repository.js`, `aufraeumen.js`, `ereignisse.js` **NON modifiés** |
+| valeurs citées | A 175 avis / **4** `uk-kap` → A′ (déployé, Übersicht fermée) 175 / **4** → B 173 / **2** → C 171 / **0** · `ZU ERLEDIGEN` **43** immobile · KPI `1/14 · 13 frei · 7.14 %`, `2300,00 €`, `2300,00 €`, `1` rendus au centime |
+| corrélation | `P-N318-20260821-001` (voir `TEST-DATA`) |
+| santé | console **0/0** · réseau **1 180 × `[200]`**, 6 `PATCH`, zéro 4xx/5xx, zéro `/storage/` |
+| preuve | `docs/AUTOPILOT/local/n318-{a,b,c,d}-*.png` · `n318-reseau.txt` · 21.08.2026 12:27→12:47 |
+
+⚠ **CE QUE CETTE PREUVE NE COUVRE PAS**, et qui n'est pas déguisé : ① les avis `uk-kap`
+adressés à un `drole` que le profil `Administrator` n'exposerait pas — il n'y en a pas
+aujourd'hui (`UNTERKUNFT_KAPAZITAET_EMPFAENGER` = `unterkunft`, `einsatzleiter`, tous deux
+dans son sélecteur), mais un ajout futur devrait être rejoué ; ② le comportement du balayage
+quand la requête des Zuordnungen **échoue** plutôt que d'être vide — le garde `geladen` le
+couvre par construction et le banc l'épingle, **il n'a pas été provoqué à l'écran** ; ③ le défaut
+**latent** de `zerlege()` sur un id à trois segments, mesuré, nommé et **délibérément non
+corrigé** (voir le récit ④).
