@@ -23,11 +23,37 @@
 //  changement de Schicht, un changement de fonction en est un.
 // ============================================================
 import { dayDate } from "../../lib/dates.js";
-import { parseHM, gleicherName } from "../../lib/format.js";
+import { parseHM, gleicherName, namensSchluessel } from "../../lib/format.js";
 import { weekEinsaetze, schnappschuss, fingerprint, gleicherFingerprint } from "../../lib/woche.js";
 import { bestaetigungErneutNoetig, bestaetigungDeckt } from "./versionierung.js";
 
-export const wKey = (tag, name) => `${tag}_${name}`;
+// ============================================================
+//  21.08 · DÉFAUT n°323 — LA CLÉ DE SEMAINE PORTAIT LE NOM BRUT.
+//
+//  Mesuré en production sur `T14-MA-B` (id 3r9br6e), vue MITARBEITER,
+//  vendredi 21.08, Baustelle `P-RETEST192-SAKRA` : avec une espace finale au
+//  nom des Stammdaten, le bandeau « ⚠ Diese Schicht kam NACH deiner
+//  Bestätigung dazu : Fr 07:00-15:00 · P-RETEST192-SAKRA (bestätigt am
+//  16.08.) » DISPARAISSAIT — l'homme voyait une Schicht rouge sans la
+//  moindre explication, et le §3.4 exige précisément qu'elle se voie « des
+//  deux côtés ».
+//
+//  `state:conf2` (version 43) porte pourtant la couverture, proprement rangée
+//  sous `17.08-23.08.26_T14-MA-B` avec `gedeckt.am = 2026-08-16T12:40:21.874Z`.
+//  Famille (ii) — une valeur que personne ne relit : elle est là, écrite
+//  juste, et la clé demandée ne l'atteint plus.
+//
+//  Le n°320 avait déjà élargi `zaehlende` par `gleicherName` — CINQ LIGNES
+//  PLUS HAUT dans la même fonction. Ce que `gleicherName` ne peut pas faire,
+//  le n°321 l'avait nommé : « une moitié de l'application ne COMPARE pas les
+//  noms, elle s'en sert comme CLÉ ». `wKey` était de cette moitié-là.
+//
+//  Sémantique inchangée : `namensSchluessel` est `clean`. Pour tout nom sans
+//  espace surnuméraire — c'est-à-dire les cinq clés de la production — la
+//  clé produite est OCTET POUR OCTET la même. Aucune donnée à migrer ; seul
+//  s'élargit ce que la clé sait retrouver.
+// ============================================================
+export const wKey = (tag, name) => `${tag}_${namensSchluessel(name)}`;
 /** Clé stable d'un Einsatz dans conf2 (block/tag/pers — même identité que e.id). */
 export const sKey = (e) => `b${e.block}:t${e.tag}:p${e.pi}`;
 

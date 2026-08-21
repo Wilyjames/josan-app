@@ -4894,7 +4894,10 @@ function heat(net){const h=net/60;const a=0.10+Math.min(0.45,h/70*0.45);return`r
 function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,toast,msgs,setMsgs,drole}){
   const darfConf=["master","chefin","einsatzleiter"].includes(drole||"");
   const[selName,setSelName]=useState("");
-  const toggleConf=async(name)=>{const key=`${week.tag}_${name}`;
+  // n°323 : le pendant DISPO de la clé `state:conf`. `names` vient du plan,
+  // donc déjà `clean` — rien ne change aujourd'hui ; mais la clé cesse d'avoir
+  // deux fabricants, et c'est l'entrée que le salarié relit l. 9016.
+  const toggleConf=async(name)=>{const key=`${week.tag}_${namensSchluessel(name)}`;
     if(conf[key]){const n={...conf};delete n[key];
       await bestaetigungRepository.zuruecknehmen(week.tag,name); // P2 : le tri-état repart à « offen »
       setConf(n);toast(`Bestätigung von ${name} zurückgenommen`);}
@@ -9013,7 +9016,12 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
     // n°303 : cette projection `state:conf` s'écrit au SEUL affichage de la
     // semaine — une visite ne doit rien déposer (même famille que le n°302).
     if(nurLesen)return;
-    const k=`${week.tag}_${name}`;
+    // n°323 : la MÊME clé de `state:conf` s'écrit ici avec le nom des
+    // STAMMDATEN (session du salarié) et l. 4901 avec le nom de la CELLULE
+    // (écran WhatsApp de la Disposition). Une espace de différence et ce
+    // n'étaient plus la même entrée : la Disposition cochait « bestätigt » et
+    // le salarié en déposait une SECONDE, fantôme, à côté.
+    const k=`${week.tag}_${namensSchluessel(name)}`;
     if(alleGruen&&!conf[k])setConf({...conf,[k]:new Date().toISOString()});
     else if(!alleGruen&&conf[k]){const n={...conf};delete n[k];setConf(n);}
   }});
@@ -9087,7 +9095,10 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
       text:`⚠ PROBLEM · ${prob.baustelle} · ${tt(DAYS[prob.tag])}${dd}: ${t}`,ts:new Date().toISOString(),rd:false,rm:true}]);
     setProb(null);setPtxt("");toast(tt("Problem gemeldet — Einsatzleitung & Cockpit sind informiert"));};
   const[notif,setNotif]=useState(typeof Notification!=="undefined"?Notification.permission:"unsupported");
-  const key=week?`${week.tag}_${name}`:"";
+  // n°323 : la sonde du banc a trouvé ce troisième fabricant de la même clé.
+  // Il ne sert aujourd'hui qu'à préfixer un identifiant local (l. 9186), mais
+  // une clé de personne ne se fabrique plus qu'à un seul endroit.
+  const key=week?`${week.tag}_${namensSchluessel(name)}`:"";
   const total=eins.filter(e=>e.wirk.zaehlt).reduce((s,e)=>s+e.net,0);
   const upcoming=useMemo(()=>nextShifts(data,name),[data,name]);
   const next=upcoming[0];const now=new Date();

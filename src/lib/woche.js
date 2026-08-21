@@ -14,7 +14,10 @@ import { psaFor, safeFor } from "./psa.js";
 let DURCHFUEHRUNG={};
 export function setDurchfuehrung(state){DURCHFUEHRUNG=state&&typeof state==="object"?state:{};}
 export function durchfuehrungStatus(weekTag,name,block,tag,pi){
-  const w=DURCHFUEHRUNG[`${weekTag}_${name}`];
+  // n°323 : la clé est POSÉE par `dwKey` (durchfuehrung/logic.js) et DEMANDÉE
+  // ici. Deux fabricants d'une même clé finissent toujours par diverger — le
+  // piège exact du n°319. Une seule autorité des deux côtés.
+  const w=DURCHFUEHRUNG[`${weekTag}_${namensSchluessel(name)}`];
   const e=w&&w.schichten&&w.schichten[`b${block}:t${tag}:p${pi}`];
   return (e&&e.st)||"offen";}
 const NICHT_DURCHGEFUEHRT={zaehlt:false,lohn:false,zuschl:false,fuel:false,pending:false,label:"Nicht durchgeführt"};
@@ -88,10 +91,15 @@ function torBestaetigt(weekTag,e,monday){
   if(!TOR)return true;
   const dd=monday?dayDate(monday,e.tag):null;
   if(!dd||isoDay(dd)<(TOR.ab||BESTAETIGUNG_PFLICHT_AB))return true; // Bestand geschützt
-  const wk=(TOR.conf2||{})[`${weekTag}_${e.name}`];
+  // n°323 : la porte de la paie lit `conf`/`conf2` sous la MÊME clé que
+  // `wKey` (bestaetigung/logic.js) les écrit. Ici `e.name` arrive déjà `clean`
+  // de `weekEinsaetze`, donc rien ne change aujourd'hui — mais la clé cesse
+  // d'avoir deux fabricants, et c'est la porte qui décide si une Schicht
+  // produit de l'argent.
+  const wk=(TOR.conf2||{})[`${weekTag}_${namensSchluessel(e.name)}`];
   const proSchicht=(wk&&wk.schichten)||{};
   const per=proSchicht[`b${e.block}:t${e.tag}:p${e.pi}`]||proSchicht[`b${e.block}:t${e.tag}`]||null;
-  const legacyVal=(TOR.conf||{})[`${weekTag}_${e.name}`];
+  const legacyVal=(TOR.conf||{})[`${weekTag}_${namensSchluessel(e.name)}`];
   const legacyTs=typeof legacyVal==="string"&&legacyVal?legacyVal.split("|")[0]:"";
   let E=per;
   // Cahier §2 : « Une ancienne confirmation ne doit jamais confirmer

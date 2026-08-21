@@ -18,15 +18,21 @@
 //  les deux volets parlent ainsi du même objet.
 //  Logique pure (aucun React, aucune écriture).
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean, namensSchluessel } from "../../lib/format.js";
 import { dayDate } from "../../lib/dates.js";
 import { statusWirkung } from "../../lib/lohn.js";
 
 export const DURCH_KEY = "state:durchfuehrung";
 export const DURCH_QK = ["durchfuehrung"];
 
-/** Clé semaine+MA — identique à la Bestätigung (wKey). */
-export const dwKey = (tag, name) => `${tag}_${name}`;
+/** Clé semaine+MA — identique à la Bestätigung (wKey).
+ *  n°323, balayage de famille : la même forme brute que `wKey`, et une portée
+ *  plus lourde — `durchfuehrungStatus` (`lib/woche.js` l. 17) est lue à la
+ *  SOURCE de toutes les listes d'Einsätze, et un constat introuvable rend
+ *  `{zaehlt:false, lohn:false}`. Le constat est écrit ici par le tableau de
+ *  la Durchführung et relu là-bas : deux appelants, une seule clé. Elle passe
+ *  donc par la même autorité, sans changer sa sémantique (`clean`). */
+export const dwKey = (tag, name) => `${tag}_${namensSchluessel(name)}`;
 /** Clé de Schicht — identique à la Bestätigung (sKey). */
 export const dsKey = (e) => `b${e.block}:t${e.tag}:p${e.pi}`;
 
