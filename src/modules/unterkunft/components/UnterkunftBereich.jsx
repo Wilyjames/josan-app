@@ -17,6 +17,7 @@ import { unterkunftRepository, unterkunftZuordnungRepository,
   unterkunftRegelnRepository, UNTERKUNFT_QK } from "../repository.js";
 import { REGELN_STANDARD } from "../logic.js";
 import { niemandVorOrt } from "../../../lib/woche.js";
+import { gleicherName } from "../../../lib/format.js";
 import UnterkunftUebersicht from "./UnterkunftUebersicht.jsx";
 import UnterkunftHaeuser from "./UnterkunftHaeuser.jsx";
 import UnterkunftZuordnungen from "./UnterkunftZuordnungen.jsx";
@@ -42,8 +43,13 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
   // {baustelle: [{name, start}]} à partir des semaines du plan, sans doublon.
   const planEintraege = useMemo(() => {
     const je = {};
+    // n°319 — balayage de famille. Le nom vient du PLAN (`pd.abgerechnet ||
+    // pd.gemeldet`), donc d'une saisie humaine ; l'égalité stricte rendait
+    // `start = ""` pour un homme parfaitement connu dont le nom porte un
+    // espace en trop, et `maBedarfStufe` répond alors « pruefen » faute
+    // d'adresse. Même question, même autorité que partout ailleurs.
     const startVon = (n) => {
-      const m = mitarbeiter.find((x) => x.name === n);
+      const m = mitarbeiter.find((x) => gleicherName(x.name, n));
       return (m && m.start) || "";
     };
     for (const w of weeks || [])

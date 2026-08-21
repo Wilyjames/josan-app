@@ -9,7 +9,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { fahrgemeinschaftBestaetigen, fahrgemeinschaftAblehnen } from "../../../lib/befehle.metier.js";
-import { euro } from "../../../lib/format.js";
+import { euro, gleicherName } from "../../../lib/format.js";
 import { geocode, hav } from "../../../lib/geo.js";
 import { fgVorschlagRepository, fahrgemeinschaftenRepository, fgProblemRepository } from "../repository.js";
 import { fgAnalyse, baustellenMitBedarf } from "../logic.js";
@@ -68,7 +68,11 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
       const zielAdr = baustellenAdresse(baustellenAdr, gewaehlt);
       const adressen = new Set(zielAdr ? [zielAdr] : []);
       for (const e of eintraegeBs) {
-        const m = mitarbeiter.find((x) => x.name === e.name);
+        // n°319 — balayage de famille. `e.name` sort du plan, donc d'une
+        // saisie ; à l'octet près, un espace en trop faisait perdre l'adresse
+        // de départ de l'homme, et le covoiturage le proposait sans point de
+        // ramassage. Même question, même autorité.
+        const m = mitarbeiter.find((x) => gleicherName(x.name, e.name));
         if (m && m.start) adressen.add(m.start);
       }
       for (const u of unterkuenfte) if (u.adresse) adressen.add(u.adresse);

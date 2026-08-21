@@ -7,7 +7,7 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
-import { euro } from "../../../lib/format.js";
+import { euro, gleicherName } from "../../../lib/format.js";
 import { monthKey, heuteIso as heute } from "../../../lib/dates.js";
 import { unterkunftRepository } from "../repository.js";
 import { unterkunftZuordnen } from "../../../lib/befehle.metier.js";
@@ -171,7 +171,15 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
     try {
       // Wortlaut 45 : le nom s'écrit LIBREMENT — s'il correspond à un
       // Mitarbeiter connu, on garde aussi son id (la 🏠 du plan matche par id OU nom).
-      const ma = mitarbeiter.find((m) => m.name === beleg.wer);
+      //
+      // n°319 — et « correspond » se dit ICI comme partout ailleurs dans le
+      // module. Ce `find` comparait à l'octet près pendant que `tagSetzen`
+      // (repository.js) et `maUnterkunftAm` (logic.js) normalisaient les
+      // espaces : un salarié connu, saisi avec un espace en trop dans un
+      // champ que l'écran annonce LIBRE, tombait dans la branche « sans
+      // compte » — jamais prévenu de son logement, et une cloche
+      // `uk-belegt-namenlos` irrétractable posée à sa place.
+      const ma = mitarbeiter.find((m) => gleicherName(m.name, beleg.wer));
       const { auswirkungen } = await unterkunftZuordnen({
         unterkunftId: beleg.unterkunftId, akteur, drole,
         belegung: { maId: (ma && ma.id) || null, name: beleg.wer, von: beleg.von, bis: beleg.bis || "" } });

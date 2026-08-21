@@ -5,7 +5,7 @@
 //  quand, qui, ancien → nouveau, motif. Écritures sérialisées.
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
-import { clean, euro } from "../../lib/format.js";
+import { clean, euro, gleicherName } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { isoDay, heuteIso, monthKey } from "../../lib/dates.js";
@@ -244,7 +244,7 @@ const _roh = {
    *  vide = auszug ce jour-là. Tout est tracé. */
   async tagSetzen({ maId = null, name = "", datum, unterkunftId = null }, akteur) {
     if (!datum) throw new Error("Datum ist Pflicht.");
-    const wer = (b) => (maId && b.maId === maId) || (name && clean(b.name) === clean(name));
+    const wer = (b) => (maId && b.maId === maId) || (name && gleicherName(b.name, name));
     const alt = await _roh.liste();
     const aktionen = [];
     const neu = alt.map((u) => {

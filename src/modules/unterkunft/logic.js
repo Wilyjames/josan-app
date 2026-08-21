@@ -12,7 +12,7 @@
 //      vertragsEnde,                    — "YYYY-MM-DD" ou "" (sans terme)
 //      belegungen: [{ maId, name, von, bis }] }   — périodes d'occupation
 // ============================================================
-import { clean, euro } from "../../lib/format.js";
+import { clean, euro, gleicherName } from "../../lib/format.js";
 import { isoDay, heuteIso } from "../../lib/dates.js";
 import { naehe } from "../../lib/geo.js";
 
@@ -84,7 +84,7 @@ export function auslastungAm(u, datum, zuordnungen = null) {
 export function maUnterkunftAm(unterkuenfte, maIdOderName, datum) {
   for (const u of unterkuenfte || []) {
     const b = ((u.belegungen) || []).find((x) =>
-      (x.maId === maIdOderName || clean(x.name) === clean(maIdOderName)) && deckt(x, datum));
+      (x.maId === maIdOderName || gleicherName(x.name, maIdOderName)) && deckt(x, datum));
     if (b) return { unterkunft: u, belegung: b };
   }
   return null;

@@ -7,6 +7,29 @@ export function tsLabel(ts){try{const d=new Date(ts);const t=new Date();
   return sameDay?time:d.toLocaleDateString(activeLocale(),{day:"2-digit",month:"2-digit"})+" "+time;}catch{return "";}}
 // ---------- Helpers ----------
 export const clean=(x)=>String(x??"").replace(/\s+/g," ").trim();
+// ============================================================
+//  21.08 · DÉFAUT n°319 — DEUX AUTORITÉS DISAIENT SI UN NOM EST LE MÊME HOMME.
+//
+//  « Ce nom désigne-t-il la même personne ? » se posait à quatre endroits et
+//  recevait DEUX réponses. `unterkunft/logic.js` l.87 et
+//  `unterkunft/repository.js` l.247 comparaient `clean(a) === clean(b)` —
+//  espaces normalises ; `UnterkunftHaeuser.jsx` l.174, `UnterkunftBereich.jsx`
+//  l.46 et `FgVorschlaege.jsx` l.71 comparaient `a === b`, à l'octet près.
+//
+//  Le champ qui alimente la premiere est étiqueté « NAME (FREI ODER AUS DER
+//  LISTE) » : le nom s'y écrit LIBREMENT (Wortlaut 45). Un espace surnuméraire
+//  — invisible à l'écran — suffisait donc à ranger un salarié parfaitement
+//  connu dans la branche « sans compte » : il n'était plus prévenu de son
+//  logement, et une cloche `uk-belegt-namenlos` que RIEN ne sait retirer
+//  naissait à sa place.
+//
+//  La question sort et prend un nom (n°276). Semantique STRICTEMENT celle que
+//  le module s'était déjà donnée — `clean` des deux côtés, rien de plus : ni
+//  casse, ni accents, ni surnom. Un correctif qui élargit la reconnaissance
+//  au-delà de la convention existante inventerait une règle métier ; celui-ci
+//  se contente de la faire lire par tout le monde.
+// ============================================================
+export const gleicherName=(a,b)=>clean(a)===clean(b);
 export const isX=(x)=>["x","X","1","ja","JA","Ja","✓"].includes(clean(x));
 export const euro=(n)=>`${Number(n||0).toFixed(2).replace(".",",")} €`;
 // ============================================================
