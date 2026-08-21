@@ -466,7 +466,8 @@ export default function App({account,onSignOut}={}){
   useEffect(()=>{
     if(welcomedRef.current||!session)return;
     if(session.role==="ma"){if(!data)return;
-      const m=data.stammdaten?.mitarbeiter?.find(x=>x.name===session.name);
+      // n°322 : même homme, même question — `maByName` la pose pour tous.
+      const m=maByName(data.stammdaten,session.name);
       setWelcome({name:vornameVon(session.name),id:m?.id||null});}
     // Wortlaut 19.07 : saluer par PRÉNOM, jamais par le rôle. Le prénom vient du
     // profil Dispo (Mein Konto) ; s'il est vide, la salutation s'affiche sans nom.
@@ -984,7 +985,9 @@ export default function App({account,onSignOut}={}){
     brett,setBrett,brettAck,setBrettAck,psaq,setPsaq,anwesen,setAnwesen,ui,setUi,toast,setStammdaten,clearWeeks,importSharePoint,demoOn,setDemoMode,updateWeek};
 
   setActiveLang((screen==="ma"&&session?.name)
-    ?((data?.stammdaten?.mitarbeiter.find(m=>m.name===session.name)?.sprache)||ui.lang||"de")
+    // n°322 : la LANGUE de l'homme se perdait sur une espace — il lisait son
+    // app en allemand alors que son dossier disait « ro ».
+    ?((maByName(data?.stammdaten,session.name)?.sprache)||ui.lang||"de")
     :(ui.lang||"de"));
 
   // Connecté via un compte, mais AUCUNE donnée en base → import (Disposition) ou patienter (Mitarbeiter)
@@ -3679,7 +3682,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                     value={(uh&&uh.unterkunft.id)||""}
                     title={uhTitel}
                     onChange={async e=>{try{
-                      const maId=(data.stammdaten.mitarbeiter.find(x=>x.name===nmw)||{}).id||null;
+                      // n°322 : sur un nom divergent l'Unterkunft partait avec
+                      // `maId:null` — l'homme logé n'était rattaché à personne.
+                      const maId=(maByName(data.stammdaten,nmw)||{}).id||null;
                       await unterkunftRepository.tagSetzen({maId,name:nmw,datum:isoDay(dd),unterkunftId:e.target.value||null},DROLE_LABEL[drole]||"Einsatzplanung");
                       toast(e.target.value?tt("Unterkunft gesetzt ✓"):tt("Unterkunft entfernt"));
                     }catch(err){toast(err.message,"err");}}}>
@@ -4637,7 +4642,10 @@ function FuelSec({week,sd,drole,setStammdaten,anfragen}){
   const[run,setRun]=useState(false);
   const[fail,setFail]=useState(0);
   const busy=useRef(false);
-  const startOf=(n)=>sd.mitarbeiter.find(m=>m.name===n)?.start||"";
+  // n°322 : `startVon` (l. 2535) posait déjà la question par `maByName` ;
+  // celui-ci, même concept, comparait à l'octet — la tournée partait de nulle
+  // part pour un nom divergent.
+  const startOf=(n)=>maByName(sd,n)?.start||"";
   const endOf=(e)=>clean(week.blocks[e.block]?.addr)||clean(sd.baustellenAdr?.[e.baustelle])||e.baustelle;
   // Start effectif = surcharge libre de la ligne, sinon adresse du Stammdaten
   const effStart=(k,n)=>{const m=manStart[k];return (m!=null&&m!=="")?m:startOf(n);};
@@ -4893,7 +4901,9 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
     else{setConf({...conf,[key]:new Date().toISOString()+"|whatsapp"});toast(`${name}: als bestätigt markiert (WhatsApp) ✓`);}};
   const eins=useMemo(()=>weekEinsaetze(week).filter(e=>e.wirk.zaehlt),[week]);
   const names=[...new Set(eins.map(e=>e.name))].sort();
-  const telOf=(n)=>data.stammdaten.mitarbeiter.find(m=>m.name===n)?.tel||"";
+  // n°322 : le TÉLÉPHONE se perdait sur une espace — le lien WhatsApp partait
+  // vide et le plan de la semaine n'atteignait jamais l'homme.
+  const telOf=(n)=>maByName(data.stammdaten,n)?.tel||"";
   const copy=async(msg)=>{try{await navigator.clipboard.writeText(msg);}catch{
     const ta=document.createElement("textarea");ta.value=msg;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();}
     toast(tt("Kopiert"));};
@@ -6974,7 +6984,29 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
     // avait ouvert — et le second effacait le premier dans son dossier.
     downloadText(lohnDateiname("DATEV_Lohn","grundlage",mk),out,"text/csv");toast(tt("DATEV-Export erstellt"));};
   // MA-Verlauf: Wochen + Monat des gewählten MA
-  const maAll=all.filter(e=>e.name===selMa);
+  // ============================================================
+  //  21.08 · DÉFAUT n°322 — LE MÊME ÉCRAN PAYAIT L'HOMME ET NIAIT SON TRAVAIL.
+  //
+  //  Mesuré en production sur `T4-MA-STORNO`, différentiel A → B → A″ (une
+  //  espace finale posée au nom des Stammdaten, restaurée dans le même tick) :
+  //
+  //      bouton « 📄 Lohnabrechnung als PDF »   1 Einsatz · 4,00 h · 88,00 €
+  //      tableau WOCHEN-VERLAUF juste dessous   « Keine Einsätze. »
+  //      tableau AUGUST 2026 IM DETAIL          « In diesem Monat keine … »
+  //
+  //  Le bouton et les deux tableaux sont sur LA MÊME PAGE, nourris par le
+  //  MÊME `selMa`. `printLohnabrechnung` (l. 6738) demande `gleicherName` ;
+  //  cette ligne-ci comparait à l'octet près. L'homme recevait sa fiche de
+  //  paie à 88,00 € pendant que son propre Verlauf disait qu'il n'avait
+  //  jamais travaillé — et le Verlauf est ce qu'on ouvre pour VÉRIFIER la
+  //  fiche.
+  //
+  //  CAUSE, famille (ii) — une valeur que personne ne lit : la règle
+  //  d'identité existe (`gleicherName`, n°319/n°320/n°321) et cette ligne ne
+  //  la lisait pas. `maAll` nourrit `maWochen` (le Verlauf) ET `maMonat` (le
+  //  détail du mois) : une seule comparaison brute vidait les deux tableaux.
+  // ============================================================
+  const maAll=all.filter(e=>gleicherName(e.name,selMa));
   const maWochen=useMemo(()=>{const m={};maAll.forEach(e=>{const t=data.weeks[e.wi]?.tag||"?";
     const L=lohnVoll(sd,e,e.date,ist&&ist[e.id]);const o=m[t]=m[t]||{net:0,brutto:0,zu:0,n:0};
     // n°195 : meme regle pour le Verlauf par mois — les heures suivent ce qui
@@ -8477,7 +8509,9 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
   // sollicité (clavier, lecteur d'écran, chemin détourné).
   const sperrHinweis=()=>toast(tt(MA_ANSICHT_SPERRWORT),"warn");
   const week=data.weeks[wi];
-  const me=data.stammdaten.mitarbeiter.find(m=>m.name===name);
+  // n°322 : la vue MITARBEITER compare déjà ses Einsätze par `gleicherName`
+  // (l. 9004) ; son propre dossier, lui, se cherchait à l'octet près.
+  const me=maByName(data.stammdaten,name);
   const abs=useMemo(()=>buildAbsences(antraege),[antraege]);
   const[modal,setModal]=useState(null);
   const[antrOeffne,setAntrOeffne]=useState(null); // signal ziel.bereich → ouvre le Fall dans Anträge (Wortlaut : la notif ouvre la partie concernée)
@@ -9158,7 +9192,9 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
                   {t.url&&<a className="tp-link" href={t.url} target="_blank" rel="noreferrer">🗺 {tt(treffpunktLinkLabel(t.host))}</a>}
                 </div>);})()}
               {e.ap&&<div className="mc-line">{tt("👤 Ansprechpartner:")} <b>{e.ap}</b></div>}
-              {sak&&(sak.name===name
+              {/* n°322 : sur un nom divergent, le Sakra se voyait annoncé comme
+                  le Sakra de quelqu'un d'autre — avec son propre téléphone. */}
+              {sak&&(gleicherName(sak.name,name)
                 ?<div className="mc-sakra self">{tt("⭐ Du bist Sakra dieser Schicht (")}{sak.funktion})</div>
                 :<div className="mc-sakra">{tt("⭐ Sakra:")} <b>{sak.name}</b>{sak.tel?` · +${sak.tel}`:""}</div>)}
               {kollegen.length>0&&<div className="mc-kollegen">{tt("👥 Mit:")} {kollegen.join(", ")}</div>}
@@ -9182,7 +9218,9 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
                   présences et les absences réelles » — de TOUTE son équipe,
                   à la fin de la Schicht. Écrit les mêmes clés anwesen que le
                   panneau de contrôle de l'Einsatzleitung. */}
-              {isToday&&sak&&sak.name===name&&(()=>{
+              {/* n°322 : la ligne SUIVANTE posait déjà la question par
+                  `gleicherName`. Celle-ci, sur la même paire, à l'octet. */}
+              {isToday&&sak&&gleicherName(sak.name,name)&&(()=>{
                 const team=all.filter(x=>x.block===e.block&&x.tag===d&&!gleicherName(x.name,name));
                 if(!team.length)return null;
                 return(<div className="mc-team-meldung no-print">
@@ -9197,7 +9235,9 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
                       </span></div>);})}
                 </div>);})()}
               {(()=>{const sak=sakraOf(week,e.block,d,data.stammdaten,all);
-                const darfLn=!sak||sak.name===name;
+                // n°322 : le Sakra PERDAIT son droit de déposer le LN sur une
+                // espace. Le droit est RENDU à celui qui l'a, pas élargi.
+                const darfLn=!sak||gleicherName(sak.name,name);
                 const key=lnKey(week.tag,e.block,d);const rec=lnState[key];
                 // ============================================================
                 //  TEST 17 · DEFAUT n°184 — UNE SCHICHT ANNULEE GARDAIT SES
@@ -9717,7 +9757,9 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
         // Les heures sont LUES de leur source unique (`allEinsaetze` + net,
         // ce que `MaStunden` utilise) et non recalculees autrement : deux
         // calculs d une meme regle finissent toujours par diverger.
-        const stdNet=allEinsaetze(data).filter(e=>e.name===me.name&&e.wirk&&e.wirk.zaehlt)
+        // n°322 : le cumul d'heures du dossier — Einsatz contre Stammdaten,
+        // les deux sources exactes que la campagne a vues diverger.
+        const stdNet=allEinsaetze(data).filter(e=>gleicherName(e.name,me.name)&&e.wirk&&e.wirk.zaehlt)
           .reduce((acc,e)=>acc+(e.net||0),0);
         const a=meineAngaben(planungsKontext({stammdaten:data.stammdaten,
           qualis,antraege,verfuegbarkeit:verf,
