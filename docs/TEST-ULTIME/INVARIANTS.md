@@ -3128,3 +3128,32 @@ n'a produit **aucune** transition (v29 immobile) : pas de siège fantôme.
 **`SINGLE_SOURCE`** — **toujours OUVERT** (`Q15`), et ce tick **ne l'ouvre pas
 davantage** : `maId` (commandes) et `norm(name)` (lectures) sont deux usages
 d'un même fait, pas deux calculs concurrents. Versé à `DATA-LINEAGE`.
+
+### 22.08 (2ᵉ tick) — point ⓓ de la l.195
+
+**IDENTITY — LEVÉ À L'ÉCRAN.** Deux écritures divergentes du même nom
+(**12** et **13** caractères, produites par l'application via la retombée
+`namensPatch` l.158, `maId` vide des deux côtés) désignent **UN SEUL** homme
+sur **deux surfaces indépendantes** : pastille `Σ 15:00 h/W` **identique** sur
+les deux lignes du `Wochenplan`, et **UNE SEULE** ligne à la
+`Wochen-Übersicht` (`2` Schichten, `15:00`, `Σ 15:00`). Contrôle : un nom
+réellement différent (`P-L195-WOCHE-X`) **scinde** bien en `7:30` + `7:30` —
+la fusion était une décision, pas une addition aveugle.
+
+**TIME — LEVÉ À L'ÉCRAN.** `7:30 + 7:30 = 15:00` ; en-tête de semaine
+`🕒 45:00 h geplant` → **`60:00`** → **`45:00`** après effacement. Aucune heure
+perdue, aucune comptée deux fois.
+
+**MONEY — NON TOUCHÉ, ET C'EST MESURÉ.** `Lohn ≈ 256,75 €` **immobile** aux
+trois états ; `Monat & Statistik` d'août reste `22:30 NETTO-STUNDEN` /
+`88,00 € LOHNSUMME`. Le semis est sans taux : il **ne peut pas** inventer
+d'euro.
+
+**STATUS — TOUCHÉ PAR `n°325`, NON LEVÉ.** Un Mitarbeiter `nicht planbar` est
+correctement écarté de l'assistant, mais **le statut n'est pas dit à l'écran**
+(voir `n°325`). L'invariant n'est pas violé ; c'est sa **lisibilité** qui
+manque.
+
+**SINGLE_SOURCE — TOUJOURS OUVERT (`Q15`), NON AGGRAVÉ.** Aucun calcul
+concurrent introduit ; les trois portes de normalisation nommées ci-dessus
+sont trois **usages** d'une même autorité (`clean`), pas trois autorités.

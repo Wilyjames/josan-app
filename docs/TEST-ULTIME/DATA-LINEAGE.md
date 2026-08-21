@@ -1636,3 +1636,36 @@ il y en a **quatre**, et le conseil de fusionner deux voitures aurait été faux
 **commandes** (monter, descendre), `norm(name)` pour les **lectures**. Ce sont
 deux usages distincts du même fait, non deux calculs concurrents du même
 chiffre. Rien à arbitrer.
+
+### Fait critique — CHARGE HEBDOMADAIRE D'UNE PERSONNE (`Σ h/W`) · établi 22.08
+
+`fait` : minutes nettes planifiées d'une personne sur une semaine.
+`source autoritaire` : les cellules `gemeldet`/`abgerechnet` du
+`plan:week:<tag>`.
+`écrivain` : `setP` → `zellenEntscheidung` (`einsatzsteuerung/logic.js`
+l.3058) → `namensPatch` (l.149-158).
+`consommateurs` : `weekAuslastung` (`woche.js` l.451) → `auslChip`
+(`App.jsx` l.2481) ; `perMA` (`woche.js` l.364) → `Wochen-Übersicht` ;
+`wochenMinuten` → `kandidatScore` (`planungsAssistent.js` l.234).
+
+**TROIS PORTES NORMALISENT, ET IL FAUT LES CONNAÎTRE TOUTES LES TROIS** —
+mesuré le 22.08 :
+1. **à l'écriture** : `namensPatch` l.156-157 canonise vers `e.name` **quand le
+   nom résout** vers quelqu'un des Stammdaten ; l.158 stocke **BRUT** sinon ;
+2. **à la lecture du plan** : `weekEinsaetze` (`woche.js` l.255) rend un
+   `e.name` **déjà `clean`é** — donc toute clé posée en aval l'est aussi ;
+3. **au site d'appel** : `nmC` (`App.jsx` l.3625) `clean`e **encore**, et le
+   correctif `n°321` pose **et** demande sous `namensSchluessel`.
+
+**CONSÉQUENCE, ET ELLE EST FORTE** : sur cette surface la scission d'identité
+par une espace est **structurellement inatteignable**, pas seulement corrigée.
+`ruheVerstoesse` (`woche.js` l.525) / `ruheChip` (`App.jsx` l.2524) sont bâtis
+sur **exactement** les mêmes trois portes.
+
+⚠ **LA QUATRIÈME PORTE MANQUE, ET ELLE EST NOMMÉE** : `freieKandidaten`
+(`planungsAssistent.js` l.281/303) compare un `Set` de noms **`clean`és**
+(`busy`) à des noms **BRUTS** (`alle` ← `maNames`, `App.jsx` l.2068) par un
+`has()` **exact**. Aucun effet visible aujourd'hui (**0 nom non trimmé sur
+69**, et la porte vide la liste de toute façon), donc **rien n'est nommé
+défaut** — mais l'arête est tracée ici pour que le prochain balayage la
+trouve.

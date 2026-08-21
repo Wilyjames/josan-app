@@ -3578,3 +3578,47 @@ ce que `norm` fait, et ce qui a été **mesuré** en état `B″`.
 **AUCUN `PASS` ANTÉRIEUR NE DEVIENT `STALE`** : aucun fichier n'a été modifié
 ce tick, aucune arête n'a changé de topologie ; les arêtes ci-dessus sont
 **ajoutées**, pas déplacées.
+
+### Arêtes établies le 22.08 (2ᵉ tick) — point ⓓ de la l.195 et `n°325`
+
+**CHAÎNE DE LA CHARGE HEBDOMADAIRE** (chaque arête citée au code, toutes
+traversées à l'écran ce tick) :
+
+`input.k2-in.cell` (`App.jsx` l.3632)
+→ `setP` (l.3072)
+→ `zellenEntscheidung` (`einsatzsteuerung/logic.js` l.3058)
+→ `namensPatch` (l.149-158) ∘ `eintragFuerWert` (l.140) ∘ `idFuerName` (l.64)
+→ écriture `plan:week:<tag>`
+→ `weekEinsaetze` (`woche.js` l.250, **`clean` au l.255**)
+→ `weekAuslastung` (l.451, clé `namensSchluessel`)
+→ `auslChip` (`App.jsx` l.2481, clé `namensSchluessel`) ∘ `nmC` (l.3625,
+  **`clean`**)
+→ **écran** : pastille `Σ h/W` du `Wochenplan`.
+
+**BRANCHE LATÉRALE, MÊME FAIT** :
+`weekEinsaetze` → `perMA` (`woche.js` l.364, clé `namensSchluessel`)
+→ **écran** : ligne du `Wochen-Übersicht`.
+
+**BRANCHE SŒUR, MÊMES TROIS PORTES, NON JOUÉE** :
+`allEinsaetze` → `ruheVerstoesse` (`woche.js` l.514, clé `namensSchluessel`
+l.525) → `ruheJeTag` (`App.jsx` l.2515) → `ruheChip` (l.2524) → pastille
+`⏱ x.x h`. **RESERVE** : aucune paire `<11 h` atteignable sur des lignes
+libres.
+
+**BRANCHE COUPÉE EN AMONT** (`n°325`) :
+`assistCtx` (`App.jsx` l.2556) → `kandidatenBefund`
+(`planungsAssistent.js` l.328) → `freieKandidaten` (l.271)
+→ `zu(n)` (l.296-302) ∘ `darfEingeplantWerden` → **`frei` vide**
+→ `kandidatScore` (l.192) **jamais appelé**
+→ **écran** : `🧠 Assistent: 0` / `niemand frei`, **sans motif**.
+Consommateurs du même `befundFor` : `App.jsx` l.3314, l.3335, l.4138.
+
+⚠ **ARÊTE TRACÉE, EFFET NON OBSERVÉ** : `busy` (`planungsAssistent.js` l.281,
+noms **`clean`és** par `weekEinsaetze`) ↔ `alle` (← `maNames`, `App.jsx`
+l.2068, noms **BRUTS**), comparés par un `has()` **exact** l.303. Aucune
+conséquence visible aujourd'hui (0 nom non trimmé sur 69, et la porte vide la
+liste), donc **aucun défaut nommé** — l'arête est posée pour le prochain
+balayage.
+
+**AUCUN `PASS` ANTÉRIEUR NE DEVIENT `STALE`** : aucun fichier source modifié ce
+tick, aucune topologie déplacée ; les arêtes ci-dessus sont **ajoutées**.

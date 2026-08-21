@@ -1458,3 +1458,29 @@ de sortie : § l.195 suite 6 ⑧.
 **AUCUN `PASS` ANTÉRIEUR NE DEVIENT `STALE` (4)** : aucun fichier source n'a
 été modifié ce tick, aucun banc joué, aucun déploiement. `n°319` à `n°324`
 restent `VALID` / `FRESH`.
+
+### RETEST `P1` l.195 — point ⓓ · `woche#weekAuslastung` (22.08, 2ᵉ tick)
+
+| unité | verdict | fraîcheur | commit | build | profil · écran | fonctions traversées | faits autoritaires | preuve citée |
+|---|---|---|---|---|---|---|---|---|
+| `l195-d-auslChip-di` | **PASS-JOUÉ** | FRESH | (ce tick) | `index-D86QtGqF.js` | Administrator · `Wochenplan` ▸ bloc 0 ▸ Di 18.08 | `namensPatch` l.158 ∘ `idFuerName` → `weekEinsaetze` l.255 → `weekAuslastung` l.451 → `auslChip` l.2481 ∘ `nmC` l.3625 | charge hebdo d'une personne | **`Σ 15:00 h/W`** sur la cellule à **12 car.** |
+| `l195-d-auslChip-sa` | **PASS-JOUÉ** | FRESH | (ce tick) | idem | Administrator · `Wochenplan` ▸ bloc 0 ▸ Sa 22.08 | idem | idem | **`Σ 15:00 h/W`** sur la cellule à **13 car.** |
+| `l195-d-controle-B` | **PASS-JOUÉ** | FRESH | (ce tick) | idem | idem | idem | séparation de deux personnes | `"P-L195-WOCHE-X"` → **`Σ 7:30`** + **`Σ 7:30`** (v234) |
+| `l195-d-wochenuebersicht` | **PASS-JOUÉ** | FRESH | (ce tick) | idem | Administrator · `Wochen-Übersicht` | `perMA` ∘ `namensSchluessel` (`woche.js` l.364) | identité d'un homme entre deux écritures | **1** ligne, `2` Schichten, **`15:00`**, `Σ 15:00`, **1** occurrence du nom |
+| `l195-d-monat-nonregression` | **PASS-JOUÉ** | FRESH | (ce tick) | idem | Administrator · `Monat & Statistik` | `monatsStatistik` ∘ `wirk.zaehlt` | MONEY, TIME | `3 EINSÄTZE · 22:30 · 88,00 € · 2 AKTIVE · 0 DOPPEL` — **inchangé** |
+
+**RÉSERVE ⓓ-`ruheChip`** : la semaine n'offre qu'**une** paire `<11 h` (So
+`09:00-17:00` → So `18:00-02:00`) et ses **deux lignes sont occupées**.
+Atteindre la branche exigeait d'écraser la Schicht d'un homme réel ou
+d'ajouter des lignes à des blocs de production : **refusé**. Mêmes trois
+portes que `weekAuslastung` (`woche.js` l.525, `App.jsx` l.2524).
+
+**RÉSERVE ⓓ-`kandidatScore`** : **inatteignable** — l'assistant rend
+`🧠 Assistent: 0` sur tous les jours mesurés, la porte bloquant les 69
+Mitarbeiter. C'est le défaut `n°325`. *Condition de sortie* : un Mitarbeiter
+qui **passe** la porte, un jour où il est **déjà planifié**, puis le flip du
+nom.
+
+**AUCUN `PASS` ANTÉRIEUR NE DEVIENT `STALE` (5)** : aucun fichier source
+modifié ce tick, aucun banc joué, aucun déploiement, aucune arête d'impact
+déplacée. `n°319` à `n°324` restent `VALID` / `FRESH`.

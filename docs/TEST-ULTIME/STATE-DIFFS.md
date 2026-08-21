@@ -5477,3 +5477,28 @@ caractère près.** **UNEXPECTED_CHANGES** aucun.
 **v31 → v32** (`mitfahrer: []`) et `app:stammdaten` **v297 → v298**
 (nom à 8 car.). État final relu **au serveur, onglet neuf, à froid** :
 identique à l'ouverture.
+
+### § l.195 point ⓓ — charge hebdomadaire sous deux orthographes (22.08)
+
+**BEFORE** — `plan:week:17.08-23.08.26` **v231** ; bloc 0 : cinq lignes de
+personne **vides** ; en-tête de semaine `✓ 1/4 bestätigt · 22:30 h` ·
+`🕒 45:00 h geplant · Lohn ≈ 256,75 €` ; `Monat & Statistik` août
+`3 EINSÄTZE · 22:30 · 88,00 € · 2 AKTIVE · 0 DOPPEL`.
+
+**ACTION** — deux frappes dans deux cellules `Gemeldet als` déjà vides :
+Di ← `P-L195-WOCHE` (v233), Sa ← `P-L195-WOCHE ` (v233) ; puis contrôle
+Sa ← `P-L195-WOCHE-X` (v234) ; puis retour Sa ← `P-L195-WOCHE ` (v235) ;
+puis effacement des deux (v237).
+
+**AFTER** — `v237`, bloc 0 de nouveau vide, en-tête **identique au caractère**
+à l'état `BEFORE`.
+
+**EXPECTED_CHANGES** — pendant le semis : en-tête `✓ 1/4` → **`✓ 1/5`** et
+`🕒 45:00 h` → **`🕒 60:00 h`** (deux Schichten de 7:30 ajoutées) ; pastille
+`Σ 15:00 h/W` sur les deux lignes ; une ligne neuve à la `Wochen-Übersicht`.
+**Tous observés.**
+
+**UNEXPECTED_CHANGES** — **AUCUN**. En particulier : `Lohn ≈ 256,75 €`
+**immobile** aux trois états (le semis n'a pas de taux) ; `Monat & Statistik`
+**inchangé** (le semis n'entre pas dans `wirk.zaehlt`) ; `app:stammdaten`
+**v298 du début à la fin**.

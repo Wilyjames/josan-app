@@ -1056,3 +1056,25 @@ se referment sur l'état d'ouverture.
 **v27** au tick précédent et ouvert à **v28** ici (ajout de
 `mehrfahrzeugGrund: "Zweites Fahrzeug — TEST 52 Nachmessung"` sur la Fahrt
 08:00). Elle n'a touché ni les Mitfahrer ni les places.
+
+### Semis `P-L195-WOCHE` (22.08, 2ᵉ tick) — CRÉÉ ET EFFACÉ DANS LE MÊME TICK
+
+| objet | emplacement | orthographe posée | effacé |
+|---|---|---|---|
+| `P-L195-WOCHE` | `plan:week:17.08-23.08.26` · bloc 0 (`T18-BAU-KRANK`) · ligne 0 · Di 18.08 `08:00-16:00` | **12 car.**, `maId` **vide** | ✅ v237 |
+| `P-L195-WOCHE ` | idem · ligne 2 · Sa 22.08 `07:00-15:00` | **13 car.** (espace finale), `maId` **vide** | ✅ v237 |
+| `P-L195-WOCHE-X` | idem · ligne 2 · Sa (état de contrôle `B` seulement) | 14 car. | ✅ remplacé en v235, puis effacé en v237 |
+
+**POURQUOI CES EMPLACEMENTS ET PAS D'AUTRES** : ce sont des lignes de personne
+**déjà vides**. Aucun homme réel n'a été déplacé, aucune Schicht écrasée,
+aucune notification de retrait déclenchée. Le semis n'a **aucun taux** (absent
+des Stammdaten), donc il ne peut pas toucher `MONEY`.
+
+**RIEN À NETTOYER** : `plan:week:17.08-23.08.26` **v237**, **0** occurrence de
+`P-L195` au blob, les cinq lignes du bloc 0 vides, en-tête revenu au caractère
+(`✓ 1/4 bestätigt · 22:30 h` · `🕒 45:00 h geplant · Lohn ≈ 256,75 €`).
+`app:stammdaten` **v298** — **non touché de tout le tick**.
+
+**AUCUNE DÉRIVE HORS CAMPAGNE** : le tick précédent a fermé sur plan **v231** /
+`app:stammdaten` **v298** ; ce tick a ouvert sur **exactement** ces deux
+valeurs. Les six écritures du plan (v232→v237) sont **toutes les miennes**.

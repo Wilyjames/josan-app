@@ -32256,3 +32256,199 @@ tick précédent et ouvert à **v296** ici — aucune dérive. Mais
 étrangère**, qui a ajouté `mehrfahrzeugGrund: "Zweites Fahrzeug — TEST 52
 Nachmessung"` à la Fahrt 08:00. Les trois Fahrten et leurs Mitfahrer étaient
 inchangés. Dit plutôt que tu.
+
+---
+
+## RETEST `P1` l.195 — suite 7 · POINT ⓓ, LE DERNIER : LA CHARGE DE LA SEMAINE NE SE SCINDE PAS (22.08)
+
+**LA LIGNE l.195 SE FERME.** Son dernier point exigeant une **mesure** est
+joué. Ce qui reste sur la ligne n'est plus que des **RÉSERVES**, chacune avec
+son motif mesuré et sa condition de sortie.
+
+**① CE QUE LA RÉSERVE ATTENDAIT, ET QUI EST ENFIN PRODUIT.** Le tick du 21.08
+avait réservé `woche#weekAuslastung` sur un constat honnête : le geste
+prescrit — poser une espace **dans une cellule du plan** — était **non
+producible**, parce que `namensPatch` (`einsatzsteuerung/logic.js` l.149-158)
+canonise toute cellule dont le nom résout vers quelqu'un des Stammdaten. La
+condition de sortie écrite alors était précise : **jouer la retombée l.158**,
+avec un salarié `P-*` **absent des Stammdaten**. C'est exactement ce qui a été
+fait, et la retombée a été **atteinte** : les deux cellules portent un `maId`
+**VIDE** (`idFuerName` ne rend rien pour un inconnu, l.64-67), donc le chemin
+`l.158 : { [feld]: wert, [idf]: idFuerName(sd, v) }` — celui qui stocke le nom
+**BRUT** — est bien celui qui a écrit.
+
+**② LA DIVERGENCE EST DANS LA DONNÉE, ÉCRITE PAR L'APPLICATION ELLE-MÊME.**
+Aucune injection : deux frappes dans deux cellules du **bloc 0**
+(`T18-BAU-KRANK`) de la semaine `17.08-23.08.26`, relues **au serveur** par le
+pont `window.storage` :
+
+| état | version | cellule Di 18.08 · 08:00-16:00 | cellule Sa 22.08 · 07:00-15:00 |
+|---|---|---|---|
+| ouverture | **v231** | vide | vide |
+| `A` | **v233** | `"P-L195-WOCHE"` · **12 car.** · `maId` vide | `"P-L195-WOCHE "` · **13 car.** · `maId` vide |
+| `B` (contrôle) | **v234** | `"P-L195-WOCHE"` · 12 car. | `"P-L195-WOCHE-X"` · 14 car. |
+| `A″` | **v235** | `"P-L195-WOCHE"` · **12 car.** | `"P-L195-WOCHE "` · **13 car.** |
+| nettoyage | **v237** | vide | vide |
+
+**③ LE VERDICT D'ÉCRAN, CITÉ.** Dans l'état `A` **et** dans l'état `A″`, les
+**DEUX** lignes du tableau `k2-team` portent la **MÊME** pastille :
+**`Σ 15:00 h/W`**. Or chaque Schicht vaut **7:30** nettes (8 h moins la pause).
+La charge de la semaine est donc **la somme des deux**, portée par **UN SEUL**
+homme, alors que les deux cellules ne s'écrivent pas de la même façon.
+**La charge ne se scinde pas.** Capture
+`n325-A-charge-non-scindee-15h-deux-orthographes.jpeg`.
+
+**④ LE CONTRÔLE ANTI-DIFFÉRENTIEL-MUET, ET IL EST DÉCISIF.** Une pastille à
+`15:00` ne prouve rien si l'écran additionne tout le monde. L'état `B` répond :
+en remplaçant la seule cellule du Sa par **`P-L195-WOCHE-X`** — un nom qui
+diffère par **autre chose** qu'une espace — les deux pastilles retombent
+**chacune à `Σ 7:30 h/W`**. L'écran sait donc **séparer deux personnes** ; s'il
+n'a pas séparé celles de l'état `A`, c'est qu'il a **décidé** que c'était le
+même homme. Retour à `A″` : **`15:00` des deux côtés**. Trois états, un seul
+build.
+
+**⑤ UNE DEUXIÈME SURFACE, INDÉPENDANTE, DIT LA MÊME CHOSE.** La
+`Wochen-Übersicht` rend **UNE SEULE** ligne `P-L195-WOCHE`, **`2`** Schichten,
+**`15:00`**, **`Σ 15:00`** — et le nom n'apparaît qu'**UNE FOIS** dans tout
+l'écran (compté : 1 occurrence). Deux orthographes, une ligne. Capture
+`n325-A-wochenuebersicht-un-seul-homme-15h.jpeg`.
+
+**⑥ CE QUE LA LECTURE DU CODE AJOUTE, APRÈS LA MESURE ET NON AVANT.** La charge
+ne peut pas se scinder parce que **TROIS** portes normalisent, pas une :
+`weekEinsaetze` (`woche.js` l.255) rend un `name` déjà `clean`é ; le site
+d'appel `nmC` (`App.jsx` l.3625) `clean`e lui aussi ; et le correctif `n°321`
+pose (`woche.js` l.451) **et** demande (`App.jsx` l.2481) la clé sous
+`namensSchluessel`. La réserve portait sur la troisième ; les deux premières la
+couvrent déjà. **C'est plus fort que ce que la réserve espérait** : la scission
+n'est pas seulement corrigée, elle est **structurellement inatteignable** sur
+cette surface. `ruheChip` (`App.jsx` l.2524) et `ruheVerstoesse` (`woche.js`
+l.525) sont bâtis sur **exactement** les mêmes trois portes.
+
+⚠ **⑦ LA BRANCHE `ruheChip` N'A PAS ÉTÉ VUE ALLUMÉE, ET JE LE DIS.** Un
+avertissement de repos exige deux Schichten séparées de **moins de 11 h**. La
+semaine n'en offre qu'**une seule paire** : So `09:00-17:00` (bloc 1) → So
+`18:00-02:00` (bloc 3), **1 h d'écart** — et ses **deux lignes sont occupées**
+par `T14-MA-C` et `T14-MA-B`. Les atteindre exigeait soit d'**écraser la
+Schicht d'un homme réel** (ce qui déclenche les notifications de retrait), soit
+d'**ajouter deux lignes de personne** à des blocs de production. Les deux ont
+été **refusés** : le semis devait rester dans des emplacements **déjà vides**.
+Les couples de jours consécutifs de la semaine sont tous à **15 h ou 16 h**
+d'écart (Di 16:00→Mi 07:00, Mi 15:00→Do 07:00, Do 15:00→Fr 07:00,
+Fr 15:00→Sa 07:00, Sa 15:00→So 09:00). *Condition de sortie* : une semaine
+portant une paire `<11 h` sur des lignes **libres**, ou un bloc `P-*` créé pour
+cela.
+
+⚠ **⑧ LA BRANCHE `kandidatScore` EST BLOQUÉE PAR UNE PORTE EN AMONT — ET CE
+BLOCAGE EST LUI-MÊME UN DÉFAUT : `n°325`.** Voir le § dédié ci-dessous.
+
+**⑨ INVARIANTS LEVÉS À L'ÉCRAN.** **IDENTITY** : deux écritures divergentes,
+un seul homme, sur deux surfaces. **TIME** : `7:30 + 7:30 = 15:00`, et
+l'en-tête de semaine passe de `🕒 45:00 h geplant` à `🕒 60:00 h geplant` puis
+**revient à `45:00`** après effacement. **MONEY non touché, et c'est mesuré** :
+`Lohn ≈ 256,75 €` est **immobile** aux trois états — le semis n'a aucun taux
+(absent des Stammdaten), donc il ne peut pas inventer d'euro. `Monat &
+Statistik` d'août reste `3 EINSÄTZE · 22:30 NETTO-STUNDEN · 88,00 € LOHNSUMME ·
+2 AKTIVE · 0 DOPPEL` — **inchangé**, le semis n'y entrant pas (`wirk.zaehlt`).
+
+**⑩ PRODUCTION À LA FERMETURE.** `plan:week:17.08-23.08.26` **v237**, **ZÉRO**
+occurrence de `P-L195` dans le blob, les **cinq** lignes du bloc 0 vides, et
+l'en-tête revenu **au caractère** à son état d'ouverture (`✓ 1/4 bestätigt ·
+22:30 h` · `🕒 45:00 h geplant · Lohn ≈ 256,75 €`). `app:stammdaten` **v298**,
+`T14-MA-B` **8 car.**, **69 Mitarbeiter**, **0 nom non trimmé** — **la fiche
+n'a pas été touchée de tout le tick**. `[data-marathon]` : **0 nœud**.
+
+**⑪ BALAYAGE.** Console `error` `all:true` : **0 erreur / 0 avertissement**.
+Réseau : **4 550 requêtes, 4 550 en `[200]`, 0 4xx/5xx**, dont **0** sur
+`/rest/v1/` (`n325-reseau-l195-point-d.txt`, hors dépôt). Build
+**`index-D86QtGqF.js`** relevé au `script[src]` **au boot et à la fermeture** —
+un seul et même chunk pour les cinq états.
+
+---
+
+## DÉFAUT `n°325` — L'ASSISTANT DE PLANIFICATION NE PROPOSE PERSONNE, ET NE DIT PAS POURQUOI
+
+**COMMENT IL A ÉTÉ TROUVÉ.** En cherchant à jouer la troisième surface du point
+ⓓ — le **classement** de l'assistant (`kandidatScore`). Le classement est
+inatteignable : il n'y a **rien à classer**.
+
+**CE QUI EST MESURÉ À L'ÉCRAN, ET C'EST TOUT CE QUI FONDE LE DÉFAUT.** Sur la
+semaine `17.08-23.08.26`, le bouton de l'assistant affiche **`🧠 Assistent: 0`**
+sur **Dienstag**, **Mittwoch** et **Donnerstag**. Panneau ouvert sur Dienstag,
+il rend, en entier : `🧠 Beste Vorschläge — Nähe · verfügbar · frisch · Note ·
+günstig`, puis **`🎓 Schein für 100 SI` → `niemand frei`**, puis `🔒 Nicht
+verfügbar` → **`T14-MA-C · KRANK`**. Les mots **`gesperrt`** et **`⛔`**
+apparaissent **ZÉRO fois** sur toute la page (compté). Capture
+`n325-assistent-niemand-frei-sans-motif.jpeg`.
+
+**POURQUOI CE « 0 » DÉSIGNE LA PORTE, ET PAS AUTRE CHOSE.** Sur **Dienstag**,
+**personne n'est planifié** : les trois postes du bloc 0 sont `(offen)` et le
+bloc 5 n'a aucune ligne de personne. Donc `busy` est **VIDE**, et
+`frei = alle.filter(n => !busy.has(n) && !zu(n))` (`planungsAssistent.js`
+l.303) se réduit à `alle.filter(n => !zu(n))`. Un résultat **vide** sur une
+liste `alle` de **69 noms** signifie donc, sans autre hypothèse possible :
+**`zu(n)` est vrai pour les 69**. La porte `darfEingeplantWerden` bloque
+**tout le monde**.
+
+**LA CAUSE, RELEVÉE À LA DONNÉE.** `state:verwaltung` **v142** porte **CINQ**
+types de documents `pflicht: true` — `Bahnarzt-Untersuchung`,
+`Ausbildungs- & FIT-Zertifikate`, `Aufenthaltstitel`, `Arbeitserlaubnis`,
+`Psychologische Untersuchung` — sous le régime `dokumentRegel =
+"auch_fehlend"` (`app:stammdaten` v298), pour **69 Mitarbeiter**. La tuile
+`Planungsqualität` de la même page le confirme du dehors : `5 × Ausbildungs- &
+FIT-Zertifikate`, `5 × Aufenthaltstitel`, `5 × Arbeitserlaubnis`,
+`5 × Psychologische Untersuchung`, `4 × Bahnarzt-Untersuchung`.
+
+⚠ **CE QUI N'EST PAS LE DÉFAUT, ET QUI NE M'APPARTIENT PAS.** Le **régime**
+`auch_fehlend` et les cinq `Pflicht` sont une **décision de Wilfrid**, pas une
+panne. Qu'un homme sans document soit `nicht planbar` est la règle, et elle
+s'applique. **Je ne la juge pas, je ne la change pas.**
+
+**LE DÉFAUT EST AILLEURS, ET IL EST ENTIER : LE FILTRE EST SILENCIEUX.**
+L'écran dit **`niemand frei`** et **s'arrête là**. Il ne dit pas que
+**soixante-huit** hommes ont été écartés, ni qu'ils l'ont été pour
+**documents manquants**, ni **lesquels**, ni **quel document**. Le
+planificateur lit « personne n'est libre » et n'a **aucun chemin** depuis cette
+phrase vers la cause. Or l'information **EXISTE** : `darfEingeplantWerden` rend
+`{erlaubt, gruende}` — les motifs, nommés. `zu(n)` (`planungsAssistent.js`
+l.296-302) **jette `gruende`** pour n'en garder qu'un booléen, et
+`kandidatenBefund` (l.328-345) rend `gefiltert`, `inReserve`,
+`keinScheinHinterlegt`, `abgelaufen` — **tout sauf le nombre de bloqués par la
+porte**.
+
+**FAMILLE (ii) — UNE VALEUR QUE PERSONNE NE LIT.** Et le code le dit
+lui-même : le commentaire de `kandidatenBefund` (l.325-327) pose la règle que
+la fonction viole — *« Ce que l'assistant doit DIRE au planificateur, en plus
+de la liste : combien de personnes il a écartées faute de titre, et combien
+restent en réserve. **Un filtre silencieux est un filtre dangereux.** »* La
+règle a été écrite pour le filtre du **Schein** et n'a jamais été appliquée au
+filtre de la **porte**, qui est pourtant celui qui écarte le plus de monde.
+
+**PORTÉE.** `App.jsx` l.3314 (le compteur du bouton) et l.3335 (le panneau),
+plus l.4138 (deuxième consommateur de `befundFor`). Invariants **IDENTITY**,
+**STATUS**.
+
+⚠ **NON CORRIGÉ CE TICK, ET DIT PLUTÔT QUE MAQUILLÉ.** Le défaut est **nommé,
+mesuré et localisé**, pas réparé : la correction touche la signature de
+`kandidatenBefund`, ajoute une chaîne d'interface (donc **six langues**), et
+exige les deux étages de banc plus un déploiement et une re-mesure. L'ouvrir en
+fin de tick, sous le couperet du superviseur, c'est exactement la faute du
+12.08 (un build rouge parti en production). Il est **mis en file `P1`** comme
+unité suivante.
+
+⚠ **UNE CONSÉQUENCE À NE PAS PERDRE DE VUE** : tant que la porte bloque les 69,
+**`kandidatScore` n'est jamais exercé en production**. Le classement corrigé
+par le `n°321` est juste — et **personne ne le voit**. C'est la condition de
+sortie de la branche ⓓ/`kandidatScore` : un Mitarbeiter qui **passe** la porte,
+un jour où il est **déjà planifié**, puis le flip du nom.
+
+⚠ **UNE PISTE OUVERTE PAR LA LECTURE, ET QUI N'EST PAS UN DÉFAUT TANT QU'ELLE
+N'EST PAS VUE** : `busy` (`planungsAssistent.js` l.281) est un `Set` de noms
+**déjà `clean`és** (par `weekEinsaetze`), tandis que `alle` vient de
+`maNames` (`App.jsx` l.2068) — les noms **BRUTS** des Stammdaten. La
+comparaison l.303 est un `busy.has(n)` **exact**, sans `namensSchluessel` :
+c'est la forme même de la famille `n°321`, à un endroit que le balayage n'a pas
+visité. Aujourd'hui **0 nom sur 69 n'est non trimmé**, donc rien ne se voit, et
+la porte masque de toute façon le résultat. **Rien n'est nommé défaut sur cette
+base** : ce serait un verdict de banc, pas d'écran. *Condition de sortie* :
+la même que celle de `kandidatScore` ci-dessus, qui la révélerait du même
+geste.

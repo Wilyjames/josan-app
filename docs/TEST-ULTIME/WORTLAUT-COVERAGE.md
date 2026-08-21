@@ -609,3 +609,8 @@ clauses ci-dessus sont référencées **telles que le code source lui-même les
 cite** dans ses commentaires d'audit ; ce registre note ce que **j'ai
 mesuré**, il n'énonce aucune règle métier. Aucune ligne n'a été ouverte dans
 `FRAGEN-WILFRID.md` : rien n'a manqué de réponse ce tick.
+
+| clause | TEST(s) | Kette(s) | Axe(s) | fonction / nœud | preuve d'écran | dernier commit vérifié | état |
+|---|---|---|---|---|---|---|---|
+| §10 · « ne pas surcharger » (charge hebdomadaire visible au planificateur) | RETEST l.195 ⓓ | — | — | `weekAuslastung` → `auslChip` | `Σ 15:00 h/W` sur les deux lignes, `Σ 7:30` + `Σ 7:30` au contrôle (22.08) | (ce tick) | **COVERED** |
+| (30) · « les noms proposés doivent être CEUX QUI MATCHENT avec la fonction voulue » | RETEST l.195 ⓓ | — | — | `freieKandidaten` / `kandidatenBefund` | **aucune** — l'assistant rend `0` sur tous les jours mesurés (`n°325`) | (ce tick) | **RESERVE** — motif : la porte documentaire écarte les 69 Mitarbeiter ; le classement n'est jamais exercé. Sortie : un Mitarbeiter qui passe la porte. |

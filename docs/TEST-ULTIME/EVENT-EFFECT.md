@@ -1377,3 +1377,23 @@ les deux commandes (`repository.js` l.124 et l.139) et l'écran s'est
 getan)`. **Non ouvert ce tick** — dit plutôt que supposé.
 *Condition de sortie* : ouvrir le `Verlauf` filtré sur le domaine
 `fahrgemeinschaft` et compter les quatre lignes du `2026-08-22`.
+
+### 22.08 — écriture d'une cellule de plan → charge hebdomadaire
+
+`geste d'écran` : frappe dans `input.k2-in.cell` (`Gemeldet als`).
+`commande` : `setP(bi, pi, d, "gemeldet", valeur)` (`App.jsx` l.3072).
+`décision` : `zellenEntscheidung` (`einsatzsteuerung/logic.js` l.3058) →
+`namensPatch` → porte `darfEingeplantWerden`.
+`écriture` : `plan:week:<tag>` (mesuré : **v231 → v237**, six écritures, une
+par frappe — **aucune écriture muette, aucune écriture double**).
+`conséquence` : `weekEinsaetze` → `weekAuslastung` → pastille `Σ h/W` ;
+`perMA` → `Wochen-Übersicht`.
+`écran aval` : les **deux** vérifiés, valeurs citées.
+
+**DÉCLENCHEUR PRÉSENT ET IMMÉDIAT** : la pastille a suivi **chaque** frappe
+sans rechargement. Rien de dormant sur ce chemin.
+
+⚠ **NON VÉRIFIÉ, ET DIT** : un nom inconnu écrit dans une cellule laisse un
+`maId` **vide** ; je n'ai **pas** ouvert le `Verlauf (wer hat was getan)` pour
+voir si ces six écritures y sont journalisées. *Condition de sortie* : ouvrir
+le `Verlauf` après une écriture de cellule.
