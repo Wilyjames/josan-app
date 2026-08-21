@@ -81,6 +81,45 @@ export function dispoVorname(email,dispoProfiles){
   return n?n.split(/\s+/)[0]:"";}
 // Prénom générique depuis un nom complet (MA ou Dispo) — 1er token, jamais vide-rôle.
 export function vornameVon(name){return String(name||"").trim().split(/\s+/)[0]||"";}
+// ============================================================
+//  n°307 · L'ANNUAIRE DISPO SE RÉ-ÉCRIVAIT SANS FIN DÈS QUE DEUX SESSIONS
+//  DU MÊME ACCÈS PORTAIENT DEUX PROFILS (21.08.2026).
+//
+//  L'auto-inscription (App.jsx, écran Disposition) promettait « n'écrit que
+//  si absent / rôle changé », et elle tenait parole POUR UNE SEULE session :
+//  mesuré en production, entrer et sortir de la Disposition, entrer et
+//  sortir d'une Mitarbeiter-Ansicht, n'écrivait RIEN.
+//
+//  Mais l'annuaire garde UN drole par E-MAIL, alors que le drole est un fait
+//  de SESSION : le profil que CE navigateur affiche en ce moment. Deux
+//  onglets du même accès — Administrator ici, Geschäftsführung là — voyaient
+//  donc chacun, au balayage des 15 s, « le rôle a changé », et le
+//  corrigeaient. Chacun défaisait l'autre, POUR TOUJOURS, sans un seul geste
+//  humain : versions 3472 → 3482 en deux minutes, une écriture par session et
+//  par cycle, un pas de deux par tour (la signature des relevés du 20 et du
+//  21.08). Et le Showroom, qui adresse un message à une FONCTION
+//  (`roster.filter(p => p.drole === r)`), voyait cette fonction clignoter.
+//
+//  La clause qui manquait n'est pas « ne plus jamais réécrire » — c'est
+//  « ce que CETTE session a déjà inscrit, elle ne le ré-inscrit pas ». Une
+//  divergence qu'on n'a pas causée vient de quelqu'un d'autre : ce n'est pas
+//  à nous de la corriger dans son dos, à son insu, en boucle.
+//
+//  `zuletzt` = le drole que cette session a déjà établi (null quand la
+//  session est neuve). L'ABSENCE de fiche, elle, s'écrit dans tous les cas et
+//  passe avant tout le reste : c'est la raison d'être de l'auto-inscription —
+//  chaque accès apparaît pour la messagerie & le Showroom, même sans être
+//  Master — et c'est aussi ce qui rattrape une inscription refusée.
+// ============================================================
+export function dispoEintragFaellig({email,drole,dispoProfiles,zuletzt}={}){
+  const em=emLow(email);
+  if(!em)return{schreiben:false,grund:null,schluessel:"",eintrag:null};
+  const cur=(dispoProfiles||{})[em];
+  const eintrag={...(cur||{}),email,drole};
+  if(!cur)return{schreiben:true,grund:"neu",schluessel:em,eintrag};
+  if(cur.drole===drole)return{schreiben:false,grund:null,schluessel:em,eintrag};
+  if(zuletzt===drole)return{schreiben:false,grund:"fremde_sitzung",schluessel:em,eintrag};
+  return{schreiben:true,grund:"rollenwechsel",schluessel:em,eintrag};}
 // A4 (Wortlaut §8/§21 : « tout les profils doivent avoir la vue du plannung
 // general et les statistiques ») : socle LECTURE commun à TOUS les profils
 // Dispo = le Wochenplan + le pack statistiques de base. L'ÉCRITURE du plan

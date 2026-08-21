@@ -41,7 +41,7 @@ import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataU
 // et la PORTE y est un argument obligatoire — deux ecrans ne peuvent plus
 // ecrire le meme fichier pour le meme mois.
 import { lohnDateiname } from "../lib/export/brand.js";
-import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, DISPO_ALLOW, startAnsicht, darfSchreiben, DARF_RECHTE_AENDERN, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin } from "../lib/roles.js";
+import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, dispoEintragFaellig, DISPO_ALLOW, startAnsicht, darfSchreiben, DARF_RECHTE_AENDERN, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin } from "../lib/roles.js";
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, netMinutes, maByName, rateFor, zusatzFuer, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS } from "../lib/lohn.js";
 // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
 // dans son module, lisible par un test sans DOM.
@@ -364,6 +364,9 @@ export default function App({account,onSignOut}={}){
   const[welcome,setWelcome]=useState(null);     // accueil premium à la connexion
   const welcomedRef=useRef(false);
   const routedRef=useRef(false);
+  // n°307 : ce que CETTE session a déjà inscrit dans l'annuaire Dispo. Tenu ici,
+  // au-dessus de l'écran Disposition, pour survivre à ses montages/démontages.
+  const dpEintragRef=useRef(null);
   // Mode démo : interrupteur (Master/Chefin) persisté en session ; rechargement propre au bascule.
   const demoOn=typeof sessionStorage!=="undefined"&&sessionStorage.getItem("josan_demo")==="1";
   const setDemoMode=(on)=>{try{if(on)sessionStorage.setItem("josan_demo","1");else sessionStorage.removeItem("josan_demo");}catch{}location.reload();};
@@ -1042,7 +1045,7 @@ export default function App({account,onSignOut}={}){
       onHome={()=>{if(onSignOut)onSignOut();else{setScreen("landing");setSession(null);}}}/>}
     {screen==="dispo"&&!viewAsMa&&data&&<Dispo {...shared} drole={session?.drole||"master"} account={account}
       droleList={droleList} onProfilwahl={droleList.length>1?zurProfilwahl:null}
-      dispoProfiles={dispoProfiles} setDispoProfiles={setDispoProfiles}
+      dispoProfiles={dispoProfiles} setDispoProfiles={setDispoProfiles} dpEintragRef={dpEintragRef}
       dispoMsgs={dispoMsgs} setDispoMsgs={setDispoMsgs} showroom={showroom} setShowroom={setShowroom}
       updateWeek={updateWeek} addWeek={addWeek} copyWeek={copyWeek}
       onExport={async()=>{const {exportWorkbook}=await import("../lib/excel.js");exportWorkbook(data);toast(tt("Excel exportiert"));}} onImport={()=>fileRef.current.click()}
@@ -1296,11 +1299,17 @@ function Dispo(props){
     window.addEventListener("keydown",onKey);return()=>window.removeEventListener("keydown",onKey);},[]);
   // Auto-inscription dans l'annuaire Dispo (partagé) : chaque accès apparaît pour la
   // messagerie & le Showroom, même sans être Master. N'écrit que si absent / rôle changé.
-  useEffect(()=>{const em=emLow(props.account?.email);
-    if(!em||!props.setDispoProfiles)return;
-    const cur=(props.dispoProfiles||{})[em];
-    if(!cur||cur.drole!==drole){
-      props.setDispoProfiles({...(props.dispoProfiles||{}),[em]:{...(cur||{}),email:props.account.email,drole}});}
+  // n°307 : « rôle changé » veut dire changé PAR CETTE SESSION. La règle vit dans
+  // `roles.js#dispoEintragFaellig` (elle y est expliquée et prouvée au banc) ; la
+  // mémoire de ce que cette session a déjà inscrit vit dans `dpEintragRef`, tenu
+  // par App — donc au-dessus des montages/démontages de cet écran (Profil wechseln,
+  // aller-retour Mitarbeiter-Ansicht), qui ne doivent rien ré-écrire.
+  useEffect(()=>{if(!props.account?.email||!props.setDispoProfiles)return;
+    const ref=props.dpEintragRef;
+    const e=dispoEintragFaellig({email:props.account.email,drole,
+      dispoProfiles:props.dispoProfiles,zuletzt:ref?ref.current:null});
+    if(ref)ref.current=drole;
+    if(e.schreiben)props.setDispoProfiles({...(props.dispoProfiles||{}),[e.schluessel]:e.eintrag});
   },[props.account?.email,drole,props.dispoProfiles]);
   const allow=DISPO_ALLOW[drole]||DISPO_ALLOW.master;
   const NAV=NAVG.map(([grp,items])=>[grp,items.filter(it=>allow.includes(it[0]))]).filter(g=>g[1].length);
