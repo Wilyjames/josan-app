@@ -432,7 +432,14 @@ export function abteilungsKacheln(d = {}) {
     rolle: "material", ic: abteilungIc("material"), titel: "Materialwirtschaft",
     haupt: `${num(mt.positionen)} Positionen`,
     metriken: [
-      { label: "Rückgabe-Radar", wert: num(mt.radar), alarm: num(mt.radar) > 0 },
+      // n°309 / Wortlaut 164 ② — CETTE TUILE NE COMPTE PAS LE RADAR DES
+      // RETOURS. Elle compte le matériel PLANIFIÉ encore « auf Baustelle » /
+      // « bei Mitarbeiter » sur une semaine passée, que l'inventaire QR ne
+      // connaît pas (`material/logic.js#planDraussenVorwochen`). Le nom
+      // « Rückgabe-Radar » appartient au seul `offeneRueckgaben` — l'écran
+      // « Material ▸ Bestand & Radar », vers lequel le digest ci-dessous
+      // renvoie. Population et `⚠` inchangés : seul le nom change.
+      { label: "Plan: draußen aus Vorwochen", wert: num(mt.radar), alarm: num(mt.radar) > 0 },
       { label: "Nachbestellen", wert: num(mt.nachbestellen), alarm: num(mt.nachbestellen) > 0 },
     ],
     farbe: chip(num(mt.radar) + num(mt.nachbestellen)),

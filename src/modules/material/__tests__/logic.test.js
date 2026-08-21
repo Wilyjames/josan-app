@@ -1,12 +1,12 @@
 // Tests de la logique pure Materialwirtschaft (P5) : Verlauf (aplati +
-// filtre Tag/Woche/Monat), Bestand (dernier état), Rückgabe-Radar (sorti
-// trop longtemps), Nachbestell-Radar (seuil min), Kachel de synthèse, et
+// filtre Tag/Woche/Monat), Bestand (dernier état), la liste du PLAN encore
+// dehors (planDraussenVorwochen), Nachbestell-Radar (seuil min), Kachel, et
 // l'INVENTAIRE réel du Lager suivi en temps réel (mengeDraußen, lagerInventar,
 // inventarRadar) — correction 18.07.
 import { describe, it, expect } from "vitest";
 import {
   mengeZahl, materialVerlauf, materialDokumentVerlauf, verlaufFiltern, materialBestand,
-  rueckgabeRadar, radarWert, nachbestellRadar, stornoMaterial, materialKachel,
+  planDraussenVorwochen, nachbestellRadar, stornoMaterial, materialKachel,
   normName, mengeDraussen, lagerInventar, inventarRadar, inventarKennzahlen,
   inventarArtikelFehler,
   matArtikelCode, scanArtikelId, scanArtikel, qrEinheiten, geplanteAusgabe, artikelStand, baustelleEnde, offeneRueckgaben, verfolgungKennzahlen,
@@ -98,16 +98,16 @@ describe("materialBestand", () => {
   });
 });
 
-describe("rueckgabeRadar", () => {
-  it("remonte le matériel sorti depuis plus de 7 jours", () => {
-    const r = rueckgabeRadar(materialBestand(materialVerlauf(weeks)), NOW);
+// n°309 / Wortlaut 164 : cette liste s'appelait « rueckgabeRadar » et portait
+// à l'écran le nom du radar QR (`offeneRueckgaben`). Nom rendu, population
+// inchangée. `radarWert` a été retiré — verdict écrit de la clause ④ : aucun
+// lecteur en production (voir le motif dans logic.js).
+describe("planDraussenVorwochen", () => {
+  it("remonte le matériel planifié encore dehors sur une semaine passée", () => {
+    const r = planDraussenVorwochen(materialBestand(materialVerlauf(weeks)), NOW);
     // Absperrgitter (auf Baustelle, semaine du 01.06 → > 7 j) ; Warnwesten
-    // et Kabeltrommel datent du 13.07 (< 7 j) → hors radar.
+    // et Kabeltrommel datent du 13.07 (< 7 j) → hors liste.
     expect(r.map((x) => x.name)).toEqual(["Absperrgitter"]);
-  });
-  it("radarWert additionne les prix connus", () => {
-    const r = rueckgabeRadar(materialBestand(materialVerlauf(weeks)), NOW);
-    expect(radarWert(r, { Absperrgitter: 25 })).toBe(25);
   });
 });
 

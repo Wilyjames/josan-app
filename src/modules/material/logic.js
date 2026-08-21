@@ -13,7 +13,9 @@
 //  et il tient un VRAI INVENTAIRE du Lager (articles + quantités, saisi/édité
 //  dans l'app), suivi en TEMPS RÉEL : chaque sortie vers un chantier / retour
 //  (Verlauf) recalcule le stock disponible → Nachbestell-Radar (verfügbar
-//  sous le seuil min) et Rückgabe-Radar (sorti trop longtemps).
+//  sous le seuil min) et RÜCKGABEN OFFEN (`offeneRueckgaben`, le seul
+//  « Rückgabe-Radar » de l'app depuis le n°309 / Wortlaut 164). À côté, et
+//  volontairement à part : `planDraussenVorwochen`, la liste du PLAN.
 //
 //  NB — Les Kraftstoffkosten N'ONT PLUS RIEN À FAIRE ici (correction N1,
 //  Wortlaut 18.07 : « le krafstoßkosten n a rien a faire ds material ca doit
@@ -29,7 +31,7 @@ import { periodenKey, periodenLabel } from "../kraftstoff/logic.js";
 export { periodenKey, periodenLabel };
 export { MAT_STATUS };
 
-// Statuts où le matériel est « draußen » (pas rentré) → radar de retour.
+// Statuts où le matériel est « draußen » (pas rentré) → listes de retour.
 export const DRAUSSEN_STATUS = ["auf Baustelle", "bei Mitarbeiter"];
 export const RADAR_TAGE = 7;
 
@@ -302,16 +304,46 @@ export function materialBestand(verlauf) {
   return Object.values(m).sort((a, b) => a.name.localeCompare(b.name));
 }
 
-// ---------- Rückgabe-Radar : sorti depuis plus de N jours, jamais rentré ----------
-export function rueckgabeRadar(bestand, now = new Date(), tage = RADAR_TAGE) {
+// ---------- Plan : encore dehors, sur une semaine passée ----------
+/** n°309 — DEUX LISTES PORTAIENT LE MÊME NOM.
+ *
+ *  WORTLAUT 164 (21.08.2026 — Q9, déléguée par Wilfrid : « q9 et q8 choisi
+ *  ce qui est optimal ») : « ① le nom “Rückgabe-Radar” appartient au SEUL
+ *  calcul défini par l'entrée 160 : `offeneRueckgaben` sur l'inventaire QR.
+ *  ② la tuile de la Geschäftsführung est RENOMMÉE pour dire ce qu'elle
+ *  compte […] la POPULATION ne change pas. »
+ *
+ *  CE QUE CETTE LISTE COMPTE, ET RIEN D'AUTRE : du matériel PLANIFIÉ (une
+ *  ligne du Einsatzplan), encore « auf Baustelle » / « bei Mitarbeiter »,
+ *  dont le LUNDI DE LA SEMAINE PLANIFIÉE est plus vieux que `RADAR_TAGE`.
+ *  Ce n'est pas l'âge d'un mouvement, c'est l'âge d'une semaine de plan —
+ *  et cette liste voit du matériel que l'inventaire du Lager ne connaît
+ *  pas (donc invisible du QR), tandis qu'elle est aveugle à toute Baustelle
+ *  écrasée par `materialBestand` (une seule ligne par NOM) et à toute
+ *  semaine de plan future. Les deux populations divergent par nature : ce
+ *  qui était un défaut, c'est qu'elles partageaient un nom.
+ *
+ *  MESURÉ LE 21.08 EN PRODUCTION (RETEST P2 l.165) : semis `P-N307-PLANRADAR`
+ *  → la tuile GF alarmait à 1 pendant que `Material ▸ Bestand & Radar` — le
+ *  seul écran vers lequel le digest renvoie — affichait « (0) · alles
+ *  zurück ». Un seul écran se contredisait.
+ *
+ *  Le libellé rendu à l'écran vit chez son afficheur
+ *  (`koordination/logic.js`), pas ici : ce module calcule, il ne nomme pas. */
+export function planDraussenVorwochen(bestand, now = new Date(), tage = RADAR_TAGE) {
   const grenze = new Date(now.getTime() - tage * 86400000);
   return (bestand || []).filter((v) =>
     DRAUSSEN_STATUS.includes(v.status) && v.monday && v.monday < grenze);
 }
 
-export function radarWert(radar, matpreise = {}) {
-  return (radar || []).reduce((s, v) => s + (+((matpreise || {})[v.name]) || 0), 0);
-}
+// `radarWert` (valeur € de cette liste-là) est RETIRÉ — Wortlaut 164 ④,
+// « une valeur que personne ne lit ne reste pas sans verdict ». MOTIF :
+// aucun lecteur en production (mesuré le 21.08 : exporté, appelé nulle part
+// hors de son propre test) ; la seule valeur € affichée à l'écran est celle
+// du radar QR, calculée sur le PRIX DE L'ARTICLE de l'inventaire — source
+// unique du stock, Wortlaut 18.07 — et non sur la table `fin.matpreise`,
+// que plus aucun écran ne remplit. Garder un second calcul d'euros sous un
+// nom qui s'en va aurait recréé la collision que ce défaut supprime.
 
 // ---------- Nachbestell-Radar : quantité connue sous le seuil minimum ----------
 /** Compare la dernière quantité connue au Mindestbestand (matmin[name]).
@@ -1985,7 +2017,7 @@ export function materialKachel(weeks, { matmin = {}, inventar = null, bewegungen
   return {
     positionen: (weeks || []).reduce((s, w) => s + (w.blocks || []).reduce((x, b) => x + (b.mat || []).length, 0), 0),
     materialien: hatInventar ? inv.length : bestand.length,
-    radar: rueckgabeRadar(bestand, now).length,
+    radar: planDraussenVorwochen(bestand, now).length,
     nachbestellen: hatInventar ? inventarRadar(inv).length : nachbestellRadar(bestand, matmin).length,
   };
 }

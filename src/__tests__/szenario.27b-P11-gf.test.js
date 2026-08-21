@@ -268,11 +268,13 @@ describe("E · les Kacheln en détail — toutes les données remontent", () => 
     expect(k.farbe).toBe("rot");
     expect(k.metriken.find((m) => m.label === "abgelehnt").alarm).toBe(true);
   });
-  it("E7 · Material : positions + radar + à recommander", () => {
+  it("E7 · Material : positions + plan encore dehors + à recommander", () => {
     const k = abteilungsKacheln({ material: { positionen: 48, radar: 2, nachbestellen: 1 } })
       .find((x) => x.rolle === "material");
     expect(k.farbe).toBe("rot");
-    expect(k.metriken.find((m) => m.label === "Rückgabe-Radar").wert).toBe(2);
+    // n°309 / Wortlaut 164 : le nom « Rückgabe-Radar » appartient au seul
+    // `offeneRueckgaben` (radar QR) ; cette tuile dit désormais ce qu'elle compte.
+    expect(k.metriken.find((m) => m.label === "Plan: draußen aus Vorwochen").wert).toBe(2);
   });
   it("E8 · Statistiker : Gewinn + chantiers dans le plus / le minus", () => {
     const k = abteilungsKacheln({ statistiker: { gewinn: 8000, plus: 4, minus: 1 } })
