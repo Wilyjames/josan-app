@@ -2727,3 +2727,49 @@ Mitarbeiter étant désactivés pendant la campagne** (décision de Wilfrid, 18.
 portée par l'étage KETTE du banc `n°319` ⑪, sur le VRAI dépôt des notifications. C'est une
 **réserve de moyen**, pas un trou de raisonnement, et elle est nommée ici pour ne pas être
 prise pour une preuve d'écran.
+
+## `IDENTITY` / `SINGLE_SOURCE` — `n°319`, RETEST `P3` l.186 · 21.08.2026
+
+**`IDENTITY` — RÉTABLI, ET PROUVÉ POSITIVEMENT.** L'invariant dit : *le même employé garde
+une identité cohérente d'un module à l'autre*. Il était **rompu par un espace**. « Ce nom
+désigne-t-il un Mitarbeiter connu ? » se posait à **cinq** endroits et recevait **deux**
+réponses : `clean(a) === clean(b)` dans `unterkunft/logic.js` l.87 et
+`unterkunft/repository.js` l.247, mais `a === b` **à l'octet près** dans
+`UnterkunftHaeuser.jsx`, `UnterkunftBereich.jsx` et `FgVorschlaege.jsx` — alors que le champ
+qui alimente les trois est **libre par décision métier** (Wortlaut §45).
+
+Conséquences mesurées, toutes trois du **même** motif : l'homme n'était pas prévenu de son
+logement (`uk-belegt:<maId>` jamais émise, et une cloche `uk-belegt-namenlos` **indestructible**
+à sa place) · le plan perdait son adresse de départ (`maBedarfStufe` répondait « pruefen ») ·
+le covoiturage le proposait **sans point de ramassage**.
+
+**Preuve de rétablissement, à l'écran** : la puce `DOPPELT | **3r9br6e** : …` — le témoin
+**imprime la clé retenue**, et c'est le `maId`. `doppelBelegungen` groupe par
+`b.maId || clean(b.name)` : avec l'ancien code la clé eût été le nom saisi, distincte de celle
+de l'autre occupation, et **aucune puce ne serait apparue**. L'invariant se lit donc dans un
+**ajout** visible, pas dans l'absence d'un symptôme.
+
+**`SINGLE_SOURCE` — TENU DANS UNTERKUNFT, ET OUVERT AILLEURS. C'EST DIT.** L'autorité existe
+désormais, nommée : `lib/format.js#gleicherName`, lue par les cinq sites. Mais
+`kraftstoff/hooks.js` l.167 déclare un homonyme **local** — donc non exporté, donc invisible à
+l'assertion d'unicité du banc ⑩, qui n'épingle que les `export const` — et **plus permissif**
+(`toLowerCase()` en plus). Le même fait reçoit encore deux réponses à l'échelle de
+l'application : `Hans Müller` et `hans müller` sont **le même homme** pour Kraftstoff, **deux
+hommes** pour Unterkunft. Ligne `P2` ouverte en file, non jouée, avec sa mise en garde : la
+direction de l'alignement doit être **mesurée**, car aligner vers `clean` seul **retirerait** à
+Kraftstoff une tolérance dont dépend l'accès d'un salarié à ses Schichten.
+
+**`MONEY` — REVERSÉ, PAS AFFIRMÉ.** Bras A : `MIETE GESAMT` et `LEERSTAND`
+**2300,00 € → 3200,00 € → 2300,00 €**. L'aller n'est **pas un défaut** : l'occupation avait été
+posée **avant le début de vie** de la maison (`aktivAb` → `monatsKostenAm`, règle du `n°150`).
+Le retour a été obtenu en repoussant la période au `2027-02-01`. Bras B, maison **déjà vivante
+en août** : l'argent **n'a pas bougé d'un cent** pendant que l'occupation était bien réelle
+(`KAPAZITÄT 1/14 → 2/14`). ⚠ **RÈGLE DE SEMIS QUI EN SORT, VALABLE POUR TOUTE LA CAMPAGNE** :
+toute occupation de semis doit viser une maison **déjà vivante dans le mois courant**, sinon
+elle déplace un chiffre d'argent sans qu'aucun défaut n'existe.
+
+**Sol rendu au centime le 21.08**, après remise en état : `2300,00 €` / `2300,00 €` /
+`1/14 · 13 frei · 7.14 %` / `VERTRÄGE 1` / `OPTIMIERUNG (7)` / `KOSTET (8)` / `DOPPELT` 0 /
+badge **90** / items **171** / `ZU ERLEDIGEN` **43** / `namenlos` **0**.
+
+`STATUS`, `TIME`, `MATERIAL` : hors champ, aucune transition, aucune heure, aucun stock.

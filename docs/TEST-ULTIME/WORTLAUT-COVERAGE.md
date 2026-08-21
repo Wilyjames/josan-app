@@ -432,3 +432,20 @@ va pas**.
 **`docs/ANFORDERUNGEN-WORTLAUT.md` n'a été NI ÉCRIT NI COMMITÉ ce tick.** `Q10`–`Q14` restent
 **ouvertes et gelées** ; **aucune question neuve** n'a été ouverte — la l.184 n'en avait pas
 besoin, elle demandait un choix technique, et ce choix m'appartenait.
+
+## `n°319` — WORTLAUT **§45**, LE NOM LIBRE D'OCCUPANT · 21.08.2026
+
+| clause | état | preuve |
+|---|---|---|
+| **Wortlaut §45** — le nom d'un occupant s'écrit **librement** (sous-traitant, intérimaire), il n'est pas contraint à la liste des Mitarbeiter. Clause citée **dans le code** (`UnterkunftHaeuser.jsx` l.172) et **par l'écran** : le champ est étiqueté « **NAME (FREI ODER AUS DER LISTE)** », `input[type=text]`, non requis, **aucun `select`** — vérifié en ouvrant le formulaire | **`COVERED`** dans sa moitié **positive** · **`RESERVE`** dans sa contre-épreuve | **CE QUI EST PROUVÉ À L'ÉCRAN** : un nom **de la liste**, saisi avec un espace surnuméraire dans ce champ libre, est **reconnu** comme le salarié qu'il désigne — puce `DOPPELT \| **3r9br6e** : …`, la clé imprimée étant le **`maId`** ; l'homme reçoit donc son `uk-belegt:<maId>` et **aucune** cloche `Belegung ohne Mitarbeiter-Konto` ne naît (panneau relu en période `Alle` + `einzeln zeigen` : **0** occurrence, badge `90 → 90`, items `171 → 171`). ⚠ **CE QUI NE L'EST PAS, ET LE MOTIF EST ÉCRIT** : la contre-épreuve — un nom **réellement inconnu** (le sous-traitant que la clause protège) doit **rester** `namenlos` — est prouvée **au banc seulement** (`n319` ⑬). La jouer à l'écran déposerait en production une cloche `uk-belegt-namenlos` que **rien dans l'application ne sait retirer** (recensement exhaustif de la l.182 : aucun `zurueckziehen`, `aufraeumen.js#PRUEFBARE` n'en connaît que trois familles, pas de `✕` par ligne, et `kuerzen` ne rogne que ce qui a été **lu**). **Condition de levée** : la réponse à `Q14`, qui donnera la porte de sortie de cette cloche | `5a1be3b8` — chunk `index-DagRsHRv.js` |
+
+⚠ **LA CLAUSE N'A PAS ÉTÉ RESTREINTE PAR LE CORRECTIF, ET C'ÉTAIT LA CONTRAINTE.** Le `n°319`
+élargit la **reconnaissance** (un espace en trop ne sépare plus l'homme de son compte) sans
+toucher à la **liberté de saisie** : le champ reste libre, et un nom hors liste suit toujours
+la branche `namenlos`. La sémantique retenue est **strictement** celle que le module s'était
+déjà donnée — `clean` des deux côtés, ni casse ni accents ni surnom. Élargir au-delà aurait
+inventé une règle métier ; c'est dit dans le cartouche de `lib/format.js` l.26-30.
+
+**`docs/ANFORDERUNGEN-WORTLAUT.md` n'a été NI LU NI ÉCRIT NI COMMITÉ** pendant ce tick ni le
+précédent : le fait métier employé était **déjà cité dans le code**. `Q10`–`Q14` restent
+**ouvertes et gelées** ; **aucune question neuve**.

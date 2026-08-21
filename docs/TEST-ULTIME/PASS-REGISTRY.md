@@ -1103,3 +1103,49 @@ quand la requête des Zuordnungen **échoue** plutôt que d'être vide — le ga
 couvre par construction et le banc l'épingle, **il n'a pas été provoqué à l'écran** ; ③ le défaut
 **latent** de `zerlege()` sur un id à trois segments, mesuré, nommé et **délibérément non
 corrigé** (voir le récit ④).
+
+
+## RETEST `P3` l.186 — **`n°319`** · UN ESPACE EN TROP EFFAÇAIT L'HOMME · 21.08.2026
+
+| champ | valeur |
+|---|---|
+| unité | `RETEST-QUEUE` l.186 (`P3`) — « deux autorités décident si un nom est un Mitarbeiter connu, et l'une d'elles fabrique une cloche indestructible » |
+| verdict | **`PASS-JOUE`** |
+| fraîcheur | **`FRESH`** |
+| commit | `5a1be3b8` (code + banc) · registres du tick précédent `5244371f` · clôture : commit de ce tick |
+| build chargé | `index-DagRsHRv.js` — **relu au `script[src]`** au boot du worker 28, avant tout geste ; Version ID `ccc8b04b-ce11-4cf7-9d03-1793d0a14186` |
+| profils / écrans | `Administrator` (session survivante du profil dédié, **aucun `AUTH_BOOTSTRAP`**) · `Unterkunft ▸ 📊 Übersicht` · `Unterkunft ▸ 🏠 Unterkünfte` · `NotificationCenter` (période **`Alle`** + **`einzeln zeigen`**) |
+| modules / nœuds traversés | `lib/format.js#gleicherName` (**l'autorité neuve**) · `unterkunft/logic.js#maUnterkunftAm` l.87 · `unterkunft/repository.js#tagSetzen` l.247 · `unterkunft/logic.js#doppelBelegungen` · `UnterkunftHaeuser.jsx` l.182 · `UnterkunftBereich.jsx` l.52 · `FgVorschlaege.jsx` l.75 · `unterkunft/repository.js` l.199/l.212 (les deux branches `uk-belegt:` / `uk-belegt-namenlos:`) · `notifications/logic.js#gruppiere` / `#zaehleUngelesen` |
+| faits d'autorité employés | Wortlaut **§45** — le nom d'occupant s'écrit **librement** (sous-traitant, intérimaire), cité **dans le code** à `UnterkunftHaeuser.jsx` l.172 et par l'étiquette d'écran « NAME (FREI ODER AUS DER LISTE) » · la convention **déjà donnée par le module** : `clean(a) === clean(b)` (`format.js` l.9), rang **2** de la politique de décision |
+| empreinte des sources | `src/lib/format.js` (+`gleicherName`, 1 ligne + son cartouche) · `unterkunft/logic.js`, `unterkunft/repository.js` (les deux `clean(...)` remplacés par l'appel nommé — **sémantique inchangée**) · `UnterkunftHaeuser.jsx`, `UnterkunftBereich.jsx`, `FgVorschlaege.jsx` (les **trois** `===` stricts remplacés — **sémantique élargie, c'est le correctif**) · `src/modules/kraftstoff/hooks.js` **NON touché** (voir la réserve) |
+| valeurs citées | **Preuve positive, bras B** : champ NAME relu à `input.value` = **`" T14-MA-B"`** (espace de tête, cité en `JSON.stringify`) → puce **`DOPPELT \| 3r9br6e : P-TEST51-LEER-OHNE-BAUSTELLE + P-TEST51-TEILBELEGT`** — la clé imprimée est le **`maId`**, pas le nom ; avec l'ancien code la clé eût été `T14-MA-B`, distincte, et **aucune puce ne serait apparue**. **Cloche jamais née** : `Belegung ohne Mitarbeiter-Konto` **0**. **Sol de non-régression, retrouvé le 21.08 après remise en état** : `1/14 · 13 frei · 7.14 %` · `MIETE 2300,00 €` · `LEERSTAND 2300,00 €` · `VERTRÄGE 1` · `OPTIMIERUNG (7)` · `KOSTET (8)` · `DOPPELT` **0** · badge **90** · items **171** · `ZU ERLEDIGEN` **43** · `namenlos` **0** |
+| bancs | `src/modules/unterkunft/__tests__/n319-ein-zusaetzliches-leerzeichen-loeschte-den-mann.test.js` — **18 cas, trois étages** (UNIT ①-⑤ · ÉCRAN ⑥-⑩ · KETTE ⑪-⑱). ⑫ et ⑮ rejouent **l'ancien prédicat sur le VRAI dépôt** et exigent qu'il fabrique la cloche et masque la double Miete : le **rouge-avant vit au banc**, pas dans un souvenir. ⑬ est la contre-épreuve Wortlaut 45 (un nom **réellement** inconnu reste `namenlos`) ; ⑰ `NO-REENTRY` |
+| suite complète | `575/575` fichiers · `8 850/8 850` cas (+1 fichier, +18 cas) · `eslint` **0 octet** sur les 7 fichiers touchés · build **propre** (log relu) · `npm run deploy` **Success** |
+| corrélation | **aucune** — aucun objet `P-*` **créé**. Deux Belegungen de semis **déplacées puis rendues**, nommées dans `TEST-DATA` |
+| invariants touchés | **`IDENTITY` RÉTABLI** — la clé imprimée est le `maId` : le même homme garde une seule identité entre les cinq lecteurs · **`MONEY` REVERSÉ, pas affirmé** : `MIETE`/`LEERSTAND` `2300,00 € → 3200,00 € → 2300,00 €` sur le bras A (l'aller causé par une occupation posée **avant** `aktivAb`, règle du `n°150` : **pas** un défaut), **immobile au centime** sur le bras B (maison déjà vivante en août) · **`SINGLE_SOURCE` tenu dans Unterkunft**, et **honnêtement signalé ouvert** entre Unterkunft et Kraftstoff (réserve ci-dessous) · `STATUS`/`TIME`/`MATERIAL` hors champ |
+| santé | console `warning`+ (toute la session) : **0 erreur, 0 avertissement** · réseau : **955 appels `/rest/v1/`, 955 × `[200]`, ZÉRO 4xx/5xx**, zéro `/storage/`, et **ZÉRO écriture** (955 `GET`, aucun `POST`/`PATCH`/`PUT`/`DELETE`) — *le tick de clôture est une mesure pure*. Avant déploiement, au tick précédent : **482 × `[200]`**, mêmes verdicts |
+| Wortlaut | **§45 COVERED dans sa moitié positive, RESERVE dans sa contre-épreuve** — voir `WORTLAUT-COVERAGE`. `docs/ANFORDERUNGEN-WORTLAUT.md` **ni lu ni écrit ni commité** ; `Q10`–`Q14` restent ouvertes et gelées, **aucune question neuve** |
+| PASS invalidés | **aucun.** Les deux sites de `unterkunft/logic.js`/`repository.js` gardent une **sémantique identique** (`clean` des deux côtés, seul le nom change) ; les trois sites d'écran sont **élargis**, donc aucun cas auparavant reconnu ne cesse de l'être. La suite complète est verte, `n315`/`n316`/`n318` compris |
+| preuve | `docs/AUTOPILOT/local/n319-b-doppelt-cle-maid.png` (le défaut joué) · `docs/AUTOPILOT/local/l186-cloture-worker28.png` (le sol retrouvé) · 21.08.2026 |
+| date | 2026-08-21 |
+
+⚠ **PORTÉE EXACTE DE CETTE PREUVE.** Elle couvre, **à l'écran**, le passage d'un nom saisi
+avec un espace surnuméraire à la **bonne identité** — et elle le prouve **positivement**, par
+une puce qui **imprime la clé**, non par l'absence d'un symptôme.
+
+Elle ne couvre **PAS**, et ce n'est pas déguisé : ① **l'état A n'a pas été établi en
+production** — le rouge-avant vit au banc (⑫, ⑮), et le motif est écrit : jouer l'ancien
+prédicat aurait déposé une cloche `uk-belegt-namenlos` que **rien dans l'application ne sait
+retirer** (mesuré à la l.182), c'est-à-dire exactement le geste que la campagne reproche à la
+l.184 ; ② la contre-épreuve Wortlaut §45 — un nom **réellement** inconnu qui reste `namenlos`
+— est prouvée **au banc seulement**, pour le même motif ; ③ les deux autres sites corrigés
+(`UnterkunftBereich.jsx#startVon`, `FgVorschlaege.jsx`) sont épinglés **dans leur source**
+(banc ⑥-⑩) mais **non rejoués à l'écran**.
+
+⚠ **RÉSERVE OUVERTE PAR CETTE PREUVE, ET ELLE EST NEUVE** : `SINGLE_SOURCE` n'est **pas**
+tenu à l'échelle de l'application. `kraftstoff/hooks.js` l.167 garde un `gleicherName`
+**local** et **plus permissif** (`toLowerCase()` en plus), lu l.220 par `useMeineSchichten`
+pour décider **quelles Schichten un salarié voit**. Le banc ⑩ ne l'a pas vu parce qu'il
+n'épingle que les `export const`. **Condition de levée** : la ligne `P2` neuve de
+`RETEST-QUEUE`, qui doit d'abord **mesurer** si les deux comparent le même fait — aligner à
+l'aveugle **retirerait** à Kraftstoff une tolérance qu'il a aujourd'hui.

@@ -3078,3 +3078,47 @@ semis dans ce module.
 **RETEST ENQUEUÉ** : aucun nouveau. Les proofs traversant `maUnterkunftAm` et `tagSetzen` ont
 été revalidées dans le même tick — le sol des six KPI est **identique** sur l'ancien et le
 nouveau chunk, et la suite complète (575 fichiers / 8 850 cas) est verte.
+
+## `n°319` — LE NŒUD `gleicherName` ET SES CINQ CONSOMMATEURS · 21.08.2026
+
+Nœud neuf, **autorité** : `lib/format.js#gleicherName(a,b) = clean(a) === clean(b)`.
+Fait porté : « **ce nom désigne-t-il le même homme ?** ». Arêtes **établies par le code lu**,
+pas supposées :
+
+```
+saisie libre du champ « NAME (FREI ODER AUS DER LISTE) »  (UnterkunftHaeuser.jsx l.172)
+        |
+        v
+lib/format.js#gleicherName            <-- AUTORITE UNIQUE (Unterkunft + Fahrgemeinschaft)
+        |
+        +--> unterkunft/logic.js l.87  #maUnterkunftAm
+        |         +--> UnterkunftBereich.jsx l.52  #startVon --> maBedarfStufe --> plan du jour
+        |         +--> FgVorschlaege.jsx l.75      --> point de ramassage du covoiturage
+        |
+        +--> unterkunft/repository.js l.247  #tagSetzen     --> state:unterkunft
+        |
+        +--> UnterkunftHaeuser.jsx l.182  (resolution de l'occupant au geste)
+                  |
+                  +-- maId trouve --> repository.js l.199  melde uk-belegt:<maId>      (l homme est prevenu)
+                  +-- maId absent --> repository.js l.212  melde uk-belegt-namenlos:*  (cloche SANS PORTE DE SORTIE, l.182 / Q14)
+                  |
+                  v
+        unterkunft/logic.js #doppelBelegungen   (groupe par b.maId || clean(b.name))
+                  |
+                  v
+        UnterkunftUebersicht  panneau KOSTET FUER NICHTS  --> puce DOPPELT (imprime la cle retenue)
+```
+
+⚠ **ARÊTE MANQUANTE, MESURÉE ET NOMMÉE** : `kraftstoff/hooks.js` l.167 déclare un
+`gleicherName` **local** — donc **hors** de ce graphe, et hors de l'assertion d'unicité du banc
+`n319` ⑩ qui n'épingle que les `export const`. Sa sémantique est **plus permissive**
+(`toLowerCase()` en plus). Consommateur : `useMeineSchichten` l.220, qui décide **quelles
+Schichten un salarié voit** dans le Stepper de la Kraftstoff-Anfrage. Le même fait a donc
+**deux autorités** à l'échelle de l'application. Ligne `P2` ouverte en `RETEST-QUEUE`,
+**non tranchée** : la direction de l'alignement doit être mesurée avant d'être choisie.
+
+**Traversée d'impact effectuée pour le `n°319`** : les deux sites de `logic.js`/`repository.js`
+conservent une sémantique **identique** (seul le nom de l'appel change) ; les trois sites
+d'écran sont **élargis**, donc aucun cas auparavant reconnu ne cesse de l'être. **Aucun PASS
+n'est marqué `STALE`** ; la suite complète est verte (`575/575` fichiers, `8 850` cas),
+`n315`/`n316`/`n318` compris.

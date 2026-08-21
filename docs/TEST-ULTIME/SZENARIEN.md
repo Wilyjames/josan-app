@@ -29854,3 +29854,102 @@ et de **vraies frappes**. Seul appel non-DOM : `registration.update()` sur le Se
 geste de déploiement.
 
 Capture : `docs/AUTOPILOT/local/n319-b-doppelt-cle-maid.png`.
+
+---
+
+## ⑬ LES DEUX MESURES MANQUANTES, PRISES — 21.08.2026, worker 28
+
+Le superviseur a relancé le serveur navigateur (le drapeau `BROWSER-WEDGED` a disparu du
+`localdir`). Le contexte est reparti **vide** — page `about:blank`, une seule tab — mais les
+cookies du profil dédié ont survécu sur disque : `josan-cockpit.de` rend le sélecteur de
+profils **sans `AUTH_BOOTSTRAP`**, `Administrator` choisi. Chunk relu au `script[src]` :
+`index-DagRsHRv.js`, celui du `n°319`.
+
+### (a) LA REMISE EN ÉTAT AVAIT PRIS — LE `blur` ÉTAIT PASSÉ
+
+⚠ **Lu à `input.value`, pas à l'`innerText`.** Les colonnes `VON`/`BIS` sont des
+`input[type=date]` **non contrôlés** : dans le texte de la page elles apparaissent **VIDES**
+(`T14-MA-B | | |`). Un worker qui aurait compté sur `innerText` aurait conclu « pas de dates »
+et refait un semis par-dessus. Les trois maisons qui portent une occupation, valeurs réelles :
+
+| maison | occupant | VON | BIS | couvre le 21.08 ? |
+|---|---|---|---|---|
+| `P-TEST49-Unterkunft` | `T4-MA-STORNO` | `2027-02-01` | `2027-03-31` | non |
+| `P-TEST49-Unterkunft` | `T14-MA-B` | `2027-02-01` | `2027-02-01` | non |
+| `P-TEST51-LEER-OHNE-BAUSTELLE` | `T14-MA-B` | **`2026-08-19`** | **`2026-08-19`** | **non** |
+| `P-TEST51-TEILBELEGT` | `T14-MA-B` | `2026-08-01` | `2026-12-31` | oui |
+
+La ligne du bras B est **exactement** à la valeur visée. Le dernier `blur` du tick précédent
+avait donc bien écrit ; c'est la relecture qui manquait, pas l'écriture.
+
+La seconde ligne de `P-TEST49-Unterkunft` (`2027-02-01 → 2027-02-01`) est le résidu **assumé**
+du bras A, repoussé hors du mois courant pour rendre l'argent au centime — c'est écrit dans le
+`RESUME` du tick précédent, et `TEST-DATA` le porte désormais nommément.
+
+### (b) LE SOL EST RETROUVÉ, LES ONZE GRANDEURS CITÉES
+
+| grandeur | sol attendu | mesuré le 21.08 |
+|---|---|---|
+| `KAPAZITÄT GESAMT` | `1/14 · 13 frei · 7.14 %` | `1/14 · 13 frei · 7.14 % genutzt · 92.86 % leer` ✅ |
+| `MIETE GESAMT / MONAT` | `2300,00 €` | `2300,00 €` ✅ |
+| `LEERSTAND (BEZAHLT, UNBEWOHNT)` | `2300,00 €` | `2300,00 €` ✅ |
+| `VERTRÄGE: FRIST IM BLICK` | `1` | `1` ✅ |
+| `OPTIMIERUNG` | `(7)` | `(7)` ✅ |
+| `KOSTET FÜR NICHTS · OFFENE MIETEN · FRISTEN` | `(8)` | `(8)` ✅ |
+| puce `DOPPELT` | aucune | **0 occurrence** ✅ |
+| badge de la cloche | `90` | `90` ✅ |
+| items (période `Alle` **+** `einzeln zeigen`) | `171` | `171` ✅ |
+| `ZU ERLEDIGEN` | `43` | `43` ✅ |
+| `Belegung ohne Mitarbeiter-Konto` | `0` | **`0`** ✅ |
+
+⚠ **Les deux pièges ont été franchis** avant de compter : période basculée sur **`Alle`** (piège
+du `n°313`) **et** `einzeln zeigen` cliqué (piège du `n°316`). Aucune troncature — pas de
+« mehr anzeigen ». `Kapazität überschritten` : **0**, conforme au `n°318`.
+
+Deux contre-preuves **positives** que la maison du bras B est bien redevenue vide **aujourd'hui**,
+et pas seulement d'après ses dates : `P-TEST51-LEER-OHNE-BAUSTELLE` réaffiche `0/4 BELEGT` ·
+`🛏 4 Plätze frei`, et les deux alertes `LEER` et `NUTZLOS` qui la nomment — celles-là mêmes qui
+avaient **disparu** pendant l'occupation — sont **revenues** dans les huit de `KOSTET FÜR NICHTS`.
+
+### (c) SANTÉ APRÈS DÉPLOIEMENT — LE BALAYAGE QUI MANQUAIT
+
+* **Console, niveau `warning` et au-dessus, toute la session** : **0 erreur, 0 avertissement**.
+* **Réseau** : **955 appels `/rest/v1/`, 955 × `[200]`, ZÉRO 4xx/5xx**, zéro `/storage/`.
+* **Zéro écriture** : pas un `POST`, pas un `PATCH`, pas un `PUT`, pas un `DELETE` — 955 `GET`.
+  Ce tick est une **mesure pure** ; il n'a rien posé en production et n'avait rien à y poser.
+
+Le balayage d'**avant** déploiement, mesuré au tick précédent, disait `482 × [200]`. Les deux
+côtés du déploiement sont donc lus, et propres.
+
+### (d) CE QUE LA MESURE A TROUVÉ EN PASSANT, ET QUI N'EST PAS TRANCHÉ ICI
+
+Le banc `n°319` ⑩ affirme « une seule autorité » et vérifie
+`FORMAT.match(/export const gleicherName/g)` → longueur `1`. C'est **exact et trop étroit** :
+`src/modules/kraftstoff/hooks.js` l.167 déclare un `gleicherName` **local** (donc non exporté,
+donc invisible à cette assertion) dont la sémantique est **plus permissive** — il ajoute
+`toLowerCase()`. Le même fait — « ce nom désigne-t-il le même homme ? » — reçoit donc encore
+**deux** réponses dans l'application : `Hans Müller` / `hans müller` sont le même homme pour
+Kraftstoff, deux hommes pour Unterkunft.
+
+**Ce n'est pas corrigé ce tick, et le motif est le tick atomique** : l'unité en cours est la
+clôture de la l.186, pas une seconde famille. La ligne est ouverte en file (`P2`) avec ce qu'il
+faut pour la jouer. ⚠ Et le choix n'est **pas** évident d'avance : uniformiser vers `clean` seul
+**retirerait** à Kraftstoff une tolérance qu'il a aujourd'hui — donc la question « quelle est la
+bonne réponse ? » devra être **mesurée**, pas devinée.
+
+### (e) VERDICT
+
+**`PASS-JOUÉ` — la l.186 est CLOSE.** Le défaut `n°319` est nommé, corrigé sur ses **cinq**
+sites, déployé, joué à l'écran (puce `DOPPELT | 3r9br6e` = la clé imprimée est le `maId`), et
+son sol de non-régression est retrouvé au centime après remise en état. `IDENTITY` rétabli,
+`MONEY` immobile, `SINGLE_SOURCE` tenu **dans le module Unterkunft** — et honnêtement signalé
+comme encore ouvert entre Unterkunft et Kraftstoff.
+
+`docs/ANFORDERUNGEN-WORTLAUT.md` : **ni lu, ni écrit, ni commité** ce tick. `Q10`–`Q14`
+restent ouvertes et gelées ; **aucune question neuve** — la ligne (d) demande une mesure, pas
+une décision de Wilfrid, tant que la mesure n'a pas montré le contraire.
+
+Instrumentation : aucun `import('/src/…')`, aucune variable posée sur `window`, aucun
+`browser_run_code_unsafe`. Les `browser_evaluate` sont des **lectures de DOM** et les trois
+seuls clics (profil, menu, onglet, cloche) sont de vrais clics. Capture :
+`docs/AUTOPILOT/local/l186-cloture-worker28.png`.

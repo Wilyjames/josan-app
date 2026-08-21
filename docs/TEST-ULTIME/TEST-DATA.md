@@ -790,3 +790,32 @@ periode est repoussee au 2027-02-01. Ce n'est **pas un defaut** — c'est la reg
 (« hors de sa vie, une maison ne coute rien ») qui fonctionne. Mais tout semis d'occupation
 doit desormais choisir une maison **deja vivante dans le mois**, sous peine de deplacer un
 chiffre d'argent chez Wilfrid.
+
+## `n°319` — RETEST `P3` l.186 · OBJETS DE SEMIS, ET CE QU'IL EN RESTE · 21.08.2026
+
+**Corrélation : aucune.** Le `n°319` n'a **créé aucun objet `P-*`** : il a **déplacé** des
+Belegungen dans des maisons `P-*` qui existaient déjà, puis les a rendues. Rien n'a été
+supprimé, l'application ne le permettant pas sans geste dédié.
+
+État **relu à `input.value`** le 21.08 (worker 28), **après** remise en état :
+
+| maison | occupant | VON | BIS | statut | couvre aujourd'hui ? |
+|---|---|---|---|---|---|
+| `P-TEST49-Unterkunft` | `T4-MA-STORNO` | `2027-02-01` | `2027-03-31` | décor **antérieur** au `n°319` (recensé à la l.182) | non |
+| `P-TEST49-Unterkunft` | `T14-MA-B` | `2027-02-01` | `2027-02-01` | **résidu assumé du bras A** — repoussé hors du mois courant pour rendre `MIETE`/`LEERSTAND` au centime | non |
+| `P-TEST51-LEER-OHNE-BAUSTELLE` | `T14-MA-B` | `2026-08-19` | `2026-08-19` | **résidu du bras B** — ramené à sa journée d'origine par de vrais gestes | non |
+| `P-TEST51-TEILBELEGT` | `T14-MA-B` | `2026-08-01` | `2026-12-31` | décor **antérieur**, l'unique occupation vivante du jour | **oui** |
+
+⚠ **DEUX RÉSIDUS `P-*` LAISSÉS, ET C'EST DIT** : les deux lignes `T14-MA-B` marquées
+« résidu ». Elles ne coûtent **aucun euro** (hors du mois courant pour l'une, journée unique
+passée pour l'autre) et ne faussent **aucun KPI** — le sol des onze grandeurs est retrouvé.
+Elles restent listées ici pour le nettoyage final.
+
+⚠ **PIÈGE DE RELECTURE À NE PAS REFAIRE.** Les colonnes `VON`/`BIS` sont des
+`input[type=date]` **non contrôlés** (`defaultValue`) : dans l'`innerText` de la page elles
+apparaissent **VIDES** (`T14-MA-B | | |`). Un worker qui compterait sur le texte conclurait
+« pas de dates » et poserait un semis par-dessus. **Lire `input.value`.** Et pour *écrire* :
+ces champs n'écrivent que sur **`onBlur`** (`UnterkunftHaeuser.jsx` l.289/292) — un `fill()`
+seul **n'écrit RIEN** tout en **affichant** la valeur. Geste sûr : clic dans le champ,
+`pressSequentially`, **clic sur le champ voisin**, rechargement, relecture. Le seul juge est
+le `PATCH app_state?key=eq.state%3Aunterkunft`.
