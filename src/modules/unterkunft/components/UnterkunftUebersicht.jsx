@@ -25,9 +25,21 @@ import { verschwendung, doppelBelegungen, zahlungsStand, unterkunftImpakt,
   // n°256 — le total du KPI des échéances, écrit une seule fois.
   fristenImBlick } from "../logic.js";
 
+// ============================================================
+//  n°316 — LA MARQUE DE CET ÉMETTEUR : le préfixe de ses ids et les types
+//  qu'il écrit. L'émission et le RETRAIT lisent les mêmes constantes ; deux
+//  listes séparées finissent par diverger, et c'est cette divergence-là qui
+//  laisse une cloche affirmer un fait périmé (n°266, `hinfaelligeMeldungIds`).
+//  Le préfixe est la signature : sans lui on retirerait les messages du même
+//  type écrits par quelqu'un d'autre (envoi manuel, seed, trigger serveur).
+// ============================================================
+const UK_ZAHLUNG_PRAEFIX = "uk-zahlung:";
+const UK_ZAHLUNG_TYPEN = ["unterkunft_zahlung_faellig", "unterkunft_zahlung_ueberfaellig"];
+const UK_VERTRAG_PRAEFIX = "uk-vertrag:";
+const UK_VERTRAG_TYPEN = ["unterkunft_vertrag_ablauf", "unterkunft_kuendigungsfrist"];
 
 export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = [],
-  vertraege = [], zahlungen = [], regeln = {}, baustellen = [] }) {
+  vertraege = [], zahlungen = [], regeln = {}, baustellen = [], geladen = false }) {
   const monat = monthKey(new Date());
   const tag = heute();
 
@@ -182,36 +194,91 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
     .sort((a, b) => (b.dringend - a.dringend) || String(a.deadline || "").localeCompare(String(b.deadline || ""))),
   [unterkuenfte, zuordnungen, vertraege, tag, monat]);
 
-  // Les rappels d'écran → notifications à id déterministe (elles se
-  // REMPLACENT). Best-effort : la vue ne casse pas si la cloche échoue.
+  // ============================================================
+  //  Les rappels d'écran → notifications à id déterministe (elles se
+  //  REMPLACENT). Best-effort : la vue ne casse pas si la cloche échoue.
+  //
+  //  21.08 · DÉFAUT n°316 — CET ÉCRAN ENTRAIT SANS JAMAIS SORTIR.
+  //
+  //  Les ids étant déterministes, l'avis se REMPLACE tant que le fait dure.
+  //  Mais quand le fait CESSE — loyer encaissé, contrat beendet, deadline de
+  //  résiliation passée — l'échéance ou l'alarme quitte simplement la liste :
+  //  plus personne ne ré-émet, et PERSONNE NE RETIRE. La cloche garde
+  //  l'annonce pour toujours. Famille (iii), le déclencheur manquant, côté
+  //  sortie — la même que le n°315, un autre mécanisme.
+  //
+  //  Mesuré en production le 21.08 (chunk index-BDiVxN6t.js, Administrator) :
+  //  · les TROIS Verträge de l'écran sont BEENDET (2026-08-18) et la cloche
+  //    portait encore « Vertrag endet in 28 Tagen: P-TEST51-TEILBELEGT »
+  //    et « ...43 Tagen: P-TEST49-Unterkunft » — avec un `bis` que le contrat
+  //    n'a plus ;
+  //  · « Kündigungsfrist: 3 Tage (2026-08-16) » sonnait encore CINQ JOURS
+  //    après la date limite qu'elle réclamait ;
+  //  · un loyer encaissé (BEZAHLT, Differenz —) laissait ses deux « Miete
+  //    Überfällig … 1,00 € offen » dans ZU ERLEDIGEN, badge immobile.
+  //
+  //  LA RÈGLE N'EST PAS INVENTÉE — `notifications/repository.js` l.400-404 :
+  //  « la notification disparaît quand le problème est RÉSOLU […] l'émetteur
+  //  du fait est celui qui la retire, avec l'id déterministe qu'il avait
+  //  utilisé pour l'envoyer. »
+  //
+  //  ENTRER PUIS SORTIR, DANS CET ORDRE ET DANS LE MÊME TOUR (n°266). Ce que
+  //  cet écran émettrait MAINTENANT est la seule liste légitime : les ids sont
+  //  collectés DANS la boucle qui compose les messages, jamais recalculés à
+  //  côté. Un LOT (`sendeAlle`) et non une boucle non attendue : le retrait
+  //  doit pouvoir s'ordonner APRÈS l'émission, ce qu'un `sende` en
+  //  fire-and-forget ne permet pas.
+  // ============================================================
   useEffect(() => {
-    const melde = (n) => notificationsRepository.sende(n).catch(() => {});
+    // n°266 — NE JAMAIS BALAYER SUR UNE SOURCE VIDE : une liste pas encore
+    // chargée ressemble trait pour trait à « plus rien à signaler », et le
+    // balayage effacerait alors des avis parfaitement vivants. `geladen` dit
+    // que les quatre requêtes ont ABOUTI — « ne charge plus » ne suffit pas,
+    // une requête en erreur ne charge plus non plus et n'a aucune donnée.
+    if (!geladen) return;
+    const lot = [], zahlungSoll = [], vertragSoll = [];
     for (const { z, status } of faelligkeiten) {
       if (status !== "Überfällig" && status !== "Fällig") continue;
       const haus = unterkuenfte.find((u) => u.id === z.unterkunftId);
       // n°60 : ces deux avis-ci vivaient DANS L'ÉCRAN, pas dans le dépôt — les
       // listes exportées corrigées au n°56 ne les touchaient donc pas. Ils
       // ouvrent `view: "unterkunft"` et n'allaient qu'à la Verwaltung.
-      for (const drole of UNTERKUNFT_ZAHLUNG_EMPFAENGER)
-        melde({ id: `uk-zahlung:${drole}:${z.id}`, an: "dispo:" + drole,
+      for (const drole of UNTERKUNFT_ZAHLUNG_EMPFAENGER) {
+        const id = `uk-zahlung:${drole}:${z.id}`;
+        zahlungSoll.push(id);
+        lot.push({ id, an: "dispo:" + drole,
           typ: status === "Überfällig" ? "unterkunft_zahlung_ueberfaellig" : "unterkunft_zahlung_faellig",
           prioritaet: status === "Überfällig" ? "wichtig" : "info",
           titel: `${tt("Miete")} ${tt(status)}: ${haus ? haus.name : z.monat}`,
           text: `${z.monat || z.faelligAm} · ${euro(zahlungDifferenz(z))} ${tt("offen")}`,
           ziel: { view: "unterkunft" } });
+      }
     }
     for (const a of vertragsAlarm) {
-      for (const drole of UNTERKUNFT_VERTRAG_EMPFAENGER)
-      melde({ id: `uk-vertrag:${drole}:${a.art}:${a.v.id}`, an: "dispo:" + drole,
-        typ: a.art === "ablauf" ? "unterkunft_vertrag_ablauf" : "unterkunft_kuendigungsfrist",
-        prioritaet: a.tage <= 14 ? "wichtig" : "info",
-        titel: a.art === "ablauf"
-          ? `${tt("Vertrag endet in")} ${a.tage} ${tt("Tagen")}: ${a.haus ? a.haus.name : ""}`
-          : `${tt("Kündigungsfrist")}: ${a.tage} ${tt("Tage")} (${a.deadline})`,
-        text: `${a.haus ? a.haus.name : a.v.unterkunftId} · ${a.v.partner || ""} · ${tt("bis")} ${a.v.bis || "—"}`,
-        ziel: { view: "unterkunft" } });
+      for (const drole of UNTERKUNFT_VERTRAG_EMPFAENGER) {
+        const id = `uk-vertrag:${drole}:${a.art}:${a.v.id}`;
+        vertragSoll.push(id);
+        lot.push({ id, an: "dispo:" + drole,
+          typ: a.art === "ablauf" ? "unterkunft_vertrag_ablauf" : "unterkunft_kuendigungsfrist",
+          prioritaet: a.tage <= 14 ? "wichtig" : "info",
+          titel: a.art === "ablauf"
+            ? `${tt("Vertrag endet in")} ${a.tage} ${tt("Tagen")}: ${a.haus ? a.haus.name : ""}`
+            : `${tt("Kündigungsfrist")}: ${a.tage} ${tt("Tage")} (${a.deadline})`,
+          text: `${a.haus ? a.haus.name : a.v.unterkunftId} · ${a.v.partner || ""} · ${tt("bis")} ${a.v.bis || "—"}`,
+          ziel: { view: "unterkunft" } });
+      }
     }
-  }, [faelligkeiten, vertragsAlarm, unterkuenfte]);
+    (async () => {
+      if (lot.length) await notificationsRepository.sendeAlle(lot);
+      // §11.1 — l'émetteur retire, avec les ids qu'il avait utilisés. Les deux
+      // familles se balaient SÉPARÉMENT : un contrat qui s'achève ne dit rien
+      // d'un loyer impayé, et un préfixe commun emporterait les deux.
+      await notificationsRepository.raeumeAuf({ praefix: UK_ZAHLUNG_PRAEFIX,
+        typen: UK_ZAHLUNG_TYPEN, sollIds: zahlungSoll });
+      await notificationsRepository.raeumeAuf({ praefix: UK_VERTRAG_PRAEFIX,
+        typen: UK_VERTRAG_TYPEN, sollIds: vertragSoll });
+    })().catch((e) => console.warn("[unterkunft] uebersicht", e));
+  }, [faelligkeiten, vertragsAlarm, unterkuenfte, geladen]);
 
   return (
     <>

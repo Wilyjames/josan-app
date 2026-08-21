@@ -78,7 +78,13 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
 
       {seg === "uebersicht" &&
         <UnterkunftUebersicht unterkuenfte={unterkuenfte} zuordnungen={zuordnungen}
-          vertraege={vertraege} zahlungen={zahlungen} regeln={regeln} baustellen={baustellen} />}
+          vertraege={vertraege} zahlungen={zahlungen} regeln={regeln} baustellen={baustellen}
+          // n°316 — le garde du n°266 est chez l'APPELANT : lui seul sait si
+          // ses sources ont abouti. `isSuccess` et non `!isLoading` : une
+          // requête en erreur ne charge plus non plus, et rendrait un balayage
+          // sur du vide. `regeln` en fait partie — `vertragWarnTage` décide la
+          // fenêtre d'alarme, donc la liste même que le retrait compare.
+          geladen={qU.isSuccess && qV.isSuccess && qZa.isSuccess && qR.isSuccess} />}
       {seg === "haeuser" &&
         <UnterkunftHaeuser unterkuenfte={unterkuenfte} zuordnungen={zuordnungen} vertraege={vertraege}
           zahlungen={zahlungen}
