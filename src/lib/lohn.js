@@ -1,4 +1,4 @@
-import { clean, parseHM } from "./format.js";
+import { clean, gleicherName, parseHM } from "./format.js";
 import { revDate, isoDay } from "./dates.js";
 import { ROLLEN_DEF } from "./roles.js";
 import { mitStandardStammdaten } from "./stammdaten.js";
@@ -328,7 +328,20 @@ export function netMinutes(von,bis){const a=parseHM(von),b=parseHM(bis);
 // l'export DATEV mourait sur « cannot read properties of undefined » au
 // lieu de rendre une ligne sans numéro de personnel. Un export qui plante
 // ne dit rien ; un export sans matricule dit ce qui manque.
-export const maByName=(sd,name)=>((sd&&sd.mitarbeiter)||[]).find(m=>m&&m.name===name);
+// ============================================================
+//  21.08 · DÉFAUT n°320 — ET CELUI-CI TOUCHE L'ARGENT.
+//
+//  `maByName` est appelée avec `e.name` — le nom de la CELLULE DU PLAN, que
+//  `weekEinsaetze` a déjà `clean`é — contre `m.name`, celui des Stammdaten,
+//  qui arrive BRUT. Trois appelants, et le premier est une porte d'argent :
+//    · `lohn.js` l.246 (le matricule de la ligne de paie),
+//    · `modules/lohn/logic.js` l.179 — `zuschlaegeErlaubt(maByName(sd,e.name))`,
+//      c'est-à-dire QUI A DROIT à ses majorations,
+//    · `woche.js` l.425 (le téléphone de l'équipe).
+//  Une espace surnuméraire dans les Stammdaten et l'homme n'était plus
+//  trouvé : pas de matricule, et ses Zuschläge tombaient.
+// ============================================================
+export const maByName=(sd,name)=>((sd&&sd.mitarbeiter)||[]).find(m=>m&&gleicherName(m.name,name));
 export function rateFor(sd,maId,fn){const l=sd.loehne?.[maId];if(!l)return 0;
   // Cahier §6 + Wortlaut 37 : le taux se compose — GRUNDLOHN INDIVIDUEL du
   // Mitarbeiter + FUNKTIONSZUSATZ du code (Bahnerder +1 €, ATWS +2 €…), les

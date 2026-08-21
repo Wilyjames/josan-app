@@ -23,7 +23,7 @@
 //  changement de Schicht, un changement de fonction en est un.
 // ============================================================
 import { dayDate } from "../../lib/dates.js";
-import { parseHM } from "../../lib/format.js";
+import { parseHM, gleicherName } from "../../lib/format.js";
 import { weekEinsaetze, schnappschuss, fingerprint, gleicherFingerprint } from "../../lib/woche.js";
 import { bestaetigungErneutNoetig, bestaetigungDeckt } from "./versionierung.js";
 
@@ -167,8 +167,10 @@ export function wochenStatus(week, conf, conf2) {
 export const FARBE = { bestaetigt: "gruen", pendeln: "orange", geaendert: "orange", abgelehnt: "rot", offen: "rot" };
 export const farbeFuer = (st) => FARBE[st] || "rot";
 
+// n°320 : ce que le salarié doit confirmer. Une espace surnuméraire et sa
+// semaine paraissait vide — donc « tout confirmé » sans qu'il ait rien vu.
 const zaehlende = (week, name) =>
-  weekEinsaetze(week).filter((e) => (e.wirk.zaehlt || e.unbestaetigt) && (!name || e.name === name));
+  weekEinsaetze(week).filter((e) => (e.wirk.zaehlt || e.unbestaetigt) && (!name || gleicherName(e.name, name)));
 
 /** Projection v1 : state:conf[TAG_Name] n'existe que si TOUS les Einsätze
  *  zählenden du MA sont verts (bestätigt à la version courante). */
@@ -221,7 +223,7 @@ export function nichtBestaetigbareTage(
   const gesehen = new Set();
   const raus = [];
   for (const e of weekEinsaetze(week)) {
-    if (e.name !== name) continue;
+    if (!gleicherName(e.name, name)) continue;   // n°320
     const grund = !(e.wirk.zaehlt || e.unbestaetigt)
       ? "zaehlt_nicht"
       : (["offen", "pendeln"].includes((map.get(e.id) || { st: "offen" }).st)

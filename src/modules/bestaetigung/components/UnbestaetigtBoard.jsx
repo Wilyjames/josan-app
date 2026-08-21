@@ -15,7 +15,7 @@
 import { useState } from "react";
 import { tt, ttFor, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
-import { waLink, uid } from "../../../lib/format.js";
+import { waLink, uid, gleicherName } from "../../../lib/format.js";
 import { maByName } from "../../../lib/lohn.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { weekEinsaetze } from "../../../lib/woche.js";
@@ -83,7 +83,7 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
 
   if (!week) return null;
   const alleVon = (name) => weekEinsaetze(week)
-    .filter((e) => (e.wirk.zaehlt || e.unbestaetigt) && e.name === name);
+    .filter((e) => (e.wirk.zaehlt || e.unbestaetigt) && gleicherName(e.name, name));   // n°320
   // §3.4 — après la fin de la Schicht, le Mitarbeiter ne peut plus répondre :
   // ce qu'on inscrit alors, on l'inscrit À SA PLACE. Motif obligatoire.
   const vergangen = (e) => { const en = schichtEnde(e, week.monday); return !!en && new Date() > en; };

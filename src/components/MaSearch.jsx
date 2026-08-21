@@ -8,7 +8,7 @@
 import { useMemo, useState, useEffect, useRef } from "react";
 import { tt } from "../i18n.js";
 import { C } from "../styles.js";
-import { clean } from "../lib/format.js";
+import { clean, gleicherName } from "../lib/format.js";
 import { dateLabel } from "../lib/dates.js";
 import { weekEinsaetze } from "../lib/woche.js";
 import { useMaterial } from "../modules/material/hooks.js";
@@ -40,7 +40,7 @@ export default function MaSearch({ data, name, antraege = [], onNavigate, onClos
     for (const [wi, w] of weeks.entries()) {
       for (const e of weekEinsaetze(w)) {
         // n°116 : storniert = invisible, y compris chez le Mitarbeiter.
-        if (e.name !== name || !e.wirk.zaehlt) continue;
+        if (!gleicherName(e.name, name) || !e.wirk.zaehlt) continue;   // n°320
         const hay = norm([e.baustelle, e.kunde, e.anr, e.funktion, e.tp].filter(Boolean).join(" "));
         if (!hay.includes(query)) continue;
         const dd = w.monday ? new Date(new Date(w.monday).getTime() + e.tag * 86400000) : null;

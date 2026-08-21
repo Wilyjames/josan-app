@@ -22,6 +22,7 @@
 // ============================================================
 import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
 import { isoWeek } from "../../lib/dates.js";
+import { gleicherName } from "../../lib/format.js";
 import { weekEinsaetze, setBestaetigungsTor } from "../../lib/woche.js";
 import { queryClient } from "../../data/queryClient.js";
 import { notificationsRepository } from "../notifications/repository.js";
@@ -483,7 +484,7 @@ export function seedeDemoBestaetigung(week, jetzt = new Date()) {
   const E = weekEinsaetze(week).filter((e) => e.wirk.zaehlt || e.unbestaetigt);
   const conf2 = {};
   const setz = (name, st, extra = {}, ts = vor(5)) => {
-    const eigene = E.filter((e) => e.name === name);
+    const eigene = E.filter((e) => gleicherName(e.name, name));   // n°320
     if (!eigene.length) return;
     const schichten = {};
     for (const e of eigene) {

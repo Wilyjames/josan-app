@@ -23,7 +23,7 @@
 import { weekEinsaetze } from "../../lib/woche.js";
 import { isSakraFn } from "../../lib/lohn.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
-import { isX, clean } from "../../lib/format.js";
+import { isX, clean, gleicherName } from "../../lib/format.js";
 
 /** Clé stable d'un LN dans state:ln (identique au legacy lnKey). */
 export const lnKey = (tag, bi, d) => `${tag}|${bi}|${d}`;
@@ -44,7 +44,7 @@ export function lnFehltFuerMa({ weeks = [], name, heute = new Date() } = {}) {
   const heuteIso = isoDay(heute);
   const out = [];
   for (const w of weeks || []) for (const e of weekEinsaetze(w)) {
-    if (e.name !== name || !traegtLn(e.funktion)) continue;
+    if (!gleicherName(e.name, name) || !traegtLn(e.funktion)) continue;   // n°320
     if (clean(e.status) === "Storniert") continue;   // n°55
     if (e.ln) continue;                              // haken = bearbeitet
     const d = dayDate(w.monday, e.tag); const iso = d ? isoDay(d) : null;
@@ -146,7 +146,7 @@ export function mapStatus(rec, planX = false) {
 export function istSakra(data, name) {
   if (!data || !name) return false;
   return (data.weeks || []).some((week) =>
-    weekEinsaetze(week).some((e) => e.name === name && traegtLn(e.funktion)));
+    weekEinsaetze(week).some((e) => gleicherName(e.name, name) && traegtLn(e.funktion)));
 }
 
 /** Wortlaut 24.07 : « c'est le Sakra qui est responsable ; s'il n'y a pas de
@@ -164,9 +164,12 @@ export function istLnZustaendig(team, name) {
   if (!team || !name) return false;
   const sakras = sakrasDesTeams(team);
   // Un ou PLUSIEURS Sakras → eux seuls, tous.
-  if (sakras.length) return sakras.some((e) => e.name === name);
+  // n°320 : `e.name` vient de la cellule du plan (déjà `clean`), `name` des
+  // Stammdaten (brut). Une espace surnuméraire et le Sakra n'était plus
+  // reconnu comme responsable de SON PROPRE Leistungsnachweis.
+  if (sakras.length) return sakras.some((e) => gleicherName(e.name, name));
   // Aucun Sakra → toute l'équipe planifiée répond du LN.
-  return team.some((e) => e.name === name);
+  return team.some((e) => gleicherName(e.name, name));
 }
 
 /** Le Bereich « Leistungsnachweise » du MA doit s'ouvrir dès qu'il répond
@@ -183,7 +186,7 @@ export function istLnPflichtig(data, name) {
     }
     for (const [, team] of byBt) {
       if (!istLnZustaendig(team, name)) continue;
-      const mein = team.find((e) => e.name === name);
+      const mein = team.find((e) => gleicherName(e.name, name));
       if (lnRelevant(mein)) return true;
     }
     return false;
@@ -208,7 +211,7 @@ export function sakraSchichten(data, name) {
       // le PREMIER Sakra était retenu et une équipe sans Sakra était ignorée
       // (le LN n'apparaissait alors chez personne).
       if (!istLnZustaendig(team, name)) continue;
-      const sak = team.find((e) => e.name === name);
+      const sak = team.find((e) => gleicherName(e.name, name));   // n°320
       if (!lnRelevant(sak)) continue;
       const [bi, d] = k.split(":").map(Number);
       const dayCell = (week.blocks && week.blocks[bi] && week.blocks[bi].days[d]) || {};
@@ -246,7 +249,7 @@ export function maSchichten(data, name) {
       byBt.get(k).push(e);
     }
     for (const [k, team] of byBt) {
-      const mine = team.find((e) => e.name === name);
+      const mine = team.find((e) => gleicherName(e.name, name));   // n°320
       if (!mine) continue;
       const sakras = sakrasDesTeams(team);
       // Exclusion alignée sur la responsabilité (Wortlaut 24.07) : sans ça, le

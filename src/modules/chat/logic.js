@@ -17,7 +17,7 @@
 // ============================================================
 import { weekEinsaetze } from "../../lib/woche.js";
 import { dayDate, isoDay, DAYS_S } from "../../lib/dates.js";
-import { slug, clean } from "../../lib/format.js";
+import { slug, clean, gleicherName } from "../../lib/format.js";
 import { maByName } from "../../lib/lohn.js";
 
 // ------------------------------------------------------------
@@ -63,7 +63,9 @@ export function maSchichten(data, name, heute = todayMitternacht()) {
   const out = [];
   data.weeks.forEach((week, wi) => {
     const E = weekEinsaetze(week);
-    const meins = E.filter((e) => e.name === name);
+    // n°320 : quels fils de Schicht ce salarié voit — cellule (déjà `clean`)
+    // contre nom canonique (brut).
+    const meins = E.filter((e) => gleicherName(e.name, name));
     const gesehen = new Set();
     for (const e of meins) {
       const cle = `${e.block}|${e.tag}`;
@@ -87,7 +89,7 @@ export function maSchichten(data, name, heute = todayMitternacht()) {
         funktion: e.funktion || "",
         status: e.status || "",
         team,
-        teamOhneMich: team.filter((m) => m.name !== name),
+        teamOhneMich: team.filter((m) => !gleicherName(m.name, name)),
         archiviert,
       });
     }
@@ -157,7 +159,7 @@ export function maBaustellen(data, name, heute = todayMitternacht()) {
       baustelle: g.baustelle, uhrzeit: g.uhrzeit,
       von, bis, vonISO: von ? isoDay(von) : "", bisISO: bis ? isoDay(bis) : "",
       anzahlTage: g.tage.length, zeitraumLabel: zeitraumLabelVon(von, bis),
-      team, teamOhneMich: team.filter((m) => m.name !== name), archiviert: g.archiviert,
+      team, teamOhneMich: team.filter((m) => !gleicherName(m.name, name)), archiviert: g.archiviert,
     });
   }
   const jetzt = heute.getTime();

@@ -1,4 +1,4 @@
-import { clean, isX, splitUhrzeit, parseHM, slug } from "./format.js";
+import { clean, gleicherName, isX, splitUhrzeit, parseHM, slug } from "./format.js";
 import { revDate, dayDate, isoDay } from "./dates.js";
 import { netMinutes, statusWirkung, maByName, isSakraFn } from "./lohn.js";
 import { psaFor, safeFor } from "./psa.js";
@@ -383,7 +383,10 @@ export function einsaetzeImZeitraum(data,name,von,bis){
   if(!a)return [];
   return allEinsaetze(data)
     .map(x=>({...x,_d:dayDate(x.monday,x.tag)}))
-    .filter(x=>clean(x.name)===n&&x._d&&isoDay(x._d)>=a&&isoDay(x._d)<=b)
+    // n°320 : meme question, meme autorite que `nextShifts` vingt lignes plus
+    // bas. Ce site repondait DEJA `clean` des deux cotes — il ne change pas de
+    // semantique, il prend seulement le nom de la regle qu'il appliquait.
+    .filter(x=>gleicherName(x.name,n)&&x._d&&isoDay(x._d)>=a&&isoDay(x._d)<=b)
     // ============================================================
     //  12.08 · DÉFAUT n°110 — L'ARBITRAGE NE DISAIT PAS CE QU'IL FAISAIT
     //  ARBITRER.
@@ -507,12 +510,35 @@ export function ruheVerstoesse(data,fromD,toD){
   return out;}
 
 // ---------- Abwesenheiten (Urlaub + Krankmeldung, genehmigt) ----------
+// ============================================================
+//  21.08 · DÉFAUT n°320 — LA CLÉ D'ABSENCE ÉTAIT BÂTIE SUR UN NOM BRUT.
+//
+//  La carte se remplit avec le nom porté par l'ANTRAG et s'interroge avec le
+//  nom porté par la CELLULE DU PLAN — deux saisies libres, deux sources. La
+//  clé était `${a.name}|<jour>` d'un côté et `${name}|<jour>` de l'autre :
+//  aucun des deux n'était normalisé. Un espace surnuméraire d'un côté, et la
+//  carte répondait « pas absent » pour un homme en congé approuvé.
+//
+//  Les appelants le montrent : `teamHatSakra` passe un nom `clean`é (l. 557),
+//  `App.jsx` l. 3609 passe `pd.gemeldet||pd.abgerechnet` BRUT. Le même homme
+//  cherché de deux façons dans une carte remplie d'une troisième.
+//
+//  Deux conséquences, toutes deux de sécurité : l'avertissement rouge
+//  « X ist krankgemeldet — aber eingeplant » ne se déclenche pas, et un Sakra
+//  malade continue de compter comme présent (le n°108 avait branché la
+//  question ; c'est la CLÉ qui la faisait mentir).
+//
+//  La clé prend donc la normalisation que le module s'est déjà donnée —
+//  `clean` des deux côtés, comme `gleicherName` (n°319). Rien de plus large :
+//  ni casse, ni accents.
+// ============================================================
+const absKey=(name,d)=>`${clean(name)}|${isoDay(d)}`;
 export function buildAbsences(antraege){const map=new Map();
   antraege.filter(a=>(a.typ==="urlaub"||a.typ==="krank")&&a.status==="genehmigt"&&a.von).forEach(a=>{
     const s=new Date(a.von),e=new Date(a.bis||a.von);
-    for(let d=new Date(s);d<=e;d.setDate(d.getDate()+1))map.set(`${a.name}|${isoDay(d)}`,a.typ==="krank"?"Krank":(a.art||"Abwesend"));});
+    for(let d=new Date(s);d<=e;d.setDate(d.getDate()+1))map.set(absKey(a.name,d),a.typ==="krank"?"Krank":(a.art||"Abwesend"));});
   return map;}
-export const isAbsent=(abs,name,date)=>date?abs.get(`${name}|${isoDay(date)}`):null;
+export const isAbsent=(abs,name,date)=>date?abs.get(absKey(name,date)):null;
 
 // ============================================================
 //  12.08 · DÉFAUT n°108 — LE SAKRA MALADE COMPTAIT ENCORE.
@@ -559,10 +585,49 @@ export function teamHatSakra(team,d,{abs=null,datum=null}={}){
 }
 
 // ---------- ICS (mit Treffpunkt & Ansprechpartner) ----------
+// ============================================================
+//  21.08 · DÉFAUT n°320 — SIXIÈME SITE DE LA FAMILLE DU n°319.
+//
+//  « Ce nom désigne-t-il le même homme ? » Le n°319 a fait sortir la question
+//  et lui a donné UNE autorité : `lib/format.js#gleicherName`. Il a corrigé
+//  cinq sites. Son banc épinglait `export const gleicherName` — exact, et
+//  trop étroit : il ne pouvait pas voir ceux qui ne l'importaient pas encore.
+//
+//  Celui-ci compare `e.name === name`, À L'OCTET PRÈS, et c'est le PIRE
+//  endroit où le faire :
+//
+//      `e.name`  vient de la CELLULE DU PLAN — champ libre à datalist
+//                (`App.jsx` l. 3618/3619, `input list="k2-manames"`).
+//      `name`    vient des Stammdaten — le nom canonique.
+//
+//  Ses trois lecteurs sont l'écran du salarié lui-même :
+//      App.jsx l. 8688  la liste de ses prochaines Schichten,
+//      App.jsx l. 9027  le bloc « NÄCHSTE SCHICHT » de son Plan,
+//      App.jsx l. 9083  `buildICS` — le calendrier qu'il charge sur son
+//                       téléphone.
+//
+//  Et l'asymétrie est exactement celle du n°319 : `weekEinsaetze` (l. 247)
+//  `clean` DÉJÀ le côté cellule ; le côté canonique, lui, arrive BRUT — la
+//  comparaison échoue donc dès que le nom des Stammdaten porte un espace
+//  surnuméraire. L'homme n'a alors plus AUCUNE Schicht à l'écran ni dans son
+//  agenda, sans un mot, alors qu'il est bien au plan.
+//
+//  FAMILLE (i) — une porte de trop : la comparaison est plus stricte que le
+//  fait ne l'exige. `einsaetzeImZeitraum`, 180 lignes plus haut, dans CE
+//  fichier, sur CETTE donnée, répondait déjà `clean` : la convention
+//  existait, ce site ne la lisait pas.
+//
+//  CE QUE CE CORRECTIF NE FAIT PAS, ET IL FAUT LE LIRE : `gleicherName` est
+//  `clean` des deux côtés — donc SENSIBLE À LA CASSE. Une majuscule
+//  différente tapée au plan continue d'effacer l'homme ici. Élargir à la
+//  casse inventerait une règle métier — c'est la question `Q15` ouverte à
+//  Wilfrid (`modules/kraftstoff/hooks.js` l. 167 y répond déjà autrement),
+//  et elle ne se tranche pas ici.
+// ============================================================
 export function nextShifts(data,name,now=new Date()){
   // Le MA doit VOIR ses Schichten planifiées même avant de les confirmer —
   // sinon il ne saurait pas quoi confirmer. Seule la PAIE attend la porte.
-  return allEinsaetze(data).filter(e=>e.name===name&&e.monday&&geplanteSchicht(e)).map(e=>{
+  return allEinsaetze(data).filter(e=>gleicherName(e.name,name)&&e.monday&&geplanteSchicht(e)).map(e=>{
     const d=dayDate(e.monday,e.tag);const[von]=splitUhrzeit(e.uhrzeit);const t=parseHM(von||"07:00");
     const start=new Date(d);start.setHours(Math.floor(t/60),t%60,0,0);return{...e,start};})
     .filter(e=>e.start>=new Date(now.getTime()-6*36e5)).sort((a,b)=>a.start-b.start);}

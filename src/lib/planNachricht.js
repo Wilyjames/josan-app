@@ -13,7 +13,7 @@
 //  caractère) pour pouvoir être testée.
 // ============================================================
 import { DAYS, dayDate, revDate, isoWeek } from "./dates.js";
-import { fmtH } from "./format.js";
+import { fmtH, gleicherName } from "./format.js";
 import { maByName } from "./lohn.js";
 // DÉFAUT n°270 : la question « cette Schicht a-t-elle encore lieu ? » a UN
 // seul juge dans cette application — `niemandVorOrt` — et neuf modules le
@@ -63,7 +63,9 @@ export const findetStatt = (e) => !!e && !niemandVorOrt(e.status);
 export function planNachricht(name, week, eins, wi, hinweise, sd) {
   const m = revDate(week.monday);
   const kw = m ? isoWeek(m) : "?";
-  const mine = eins.filter((e) => e.name === name);
+  // n°320 : le document que le salarié reçoit sur son téléphone. Une espace
+  // surnuméraire dans les Stammdaten et le message partait VIDE.
+  const mine = eins.filter((e) => gleicherName(e.name, name));
   // n°270 : l'aperçu comptait les journées annulées comme des Einsätze et
   // additionnait leurs heures. Les deux nombres annoncent un travail à faire.
   const echte = mine.filter(findetStatt);
@@ -106,11 +108,11 @@ export function planNachricht(name, week, eins, wi, hinweise, sd) {
       if (e.ap) L.push(`👤 Ansprechpartner: ${e.ap}`);
       const sak = sakraOf(week, e.block, e.tag, sd, eins);
       if (sak) {
-        L.push(sak.name === name
+        L.push(gleicherName(sak.name, name)
           ? `⭐ Du bist Sakra dieser Schicht (${sak.funktion})`
           : `⭐ Sakra: ${sak.name}${sak.tel ? ` (+${sak.tel})` : ""}`);
       }
-      const team = [...new Set(eins.filter((x) => x.block === e.block && x.tag === d && x.name !== name).map((x) => x.name))];
+      const team = [...new Set(eins.filter((x) => x.block === e.block && x.tag === d && !gleicherName(x.name, name)).map((x) => x.name))];
       if (team.length) L.push(`👥 Team: ${team.map((n) => telAnhang(sd, n)).join(", ")}`);
       const drivers = [...new Set(eins.filter((x) => x.block === e.block && x.tag === d && x.auto).map((x) => x.name))];
       if (e.auto) L.push("🚗 Fahrzeug: Du fährst (Auto) — bitte Fahrgemeinschaft koordinieren");

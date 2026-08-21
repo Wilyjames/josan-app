@@ -13,7 +13,7 @@ import { setVerlaufAkteur, logEreignis, verlaufAkteur } from "../lib/verlauf.js"
 import { schichtStatusSpur } from "../lib/planspur.js";
 import { wochenFenster, inBloecken, ordneNachIndex } from "../lib/ladeplan.js";
 import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";
-import { emLow, tsLabel, clean, isX, euro, parseHM, fmtH, initials, normTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
+import { emLow, tsLabel, clean, gleicherName, isX, euro, parseHM, fmtH, initials, normTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
 import { planNachricht, planNachrichtenAlle, findetStatt } from "../lib/planNachricht.js";
 import { urlaubsAnspruchStandard } from "../lib/vertrag.js";
 import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, urlaubAnspruchAnzeige, urlaubRestAnzeige, uebertragGueltig, belegteTageAusFakten, urlaubGenommenEffektiv } from "../modules/verwaltung/logic.js";
@@ -4819,7 +4819,8 @@ function QuartalView({data,openWeek,anlegen}){
     const archiv=alle.filter(istArchiv);
     const weeks=mitArchiv?alle:alle.filter(x=>!istArchiv(x));
     const names=[...new Set(weeks.flatMap(x=>x.E.map(e=>e.name)))].sort();
-    const rows=names.map(name=>({name,cells:weeks.map(({E})=>{const m=E.filter(e=>e.name===name);
+    // n°320 — la vue trimestrielle par Mitarbeiter : mêmes deux sources.
+    const rows=names.map(name=>({name,cells:weeks.map(({E})=>{const m=E.filter(e=>gleicherName(e.name,name));
       return{count:m.length,net:m.reduce((s,e)=>s+e.net,0)};})}));
     const totals=weeks.map(({E})=>({schichten:E.length}));
     // Les mondays futurs proposés : après la DERNIÈRE semaine existante (ou
@@ -6718,7 +6719,9 @@ function printEinsatzplan(week,sagen){
 // l'argent complet, catégorie par catégorie (Grundlohn nu, n°224).
 function printLohnabrechnung(data,sd,name,mk,ist,sagen,kategorien){
   const dire=(m)=>{ if(sagen)sagen(m,"warn"); else console.warn("[pdf]",m); };
-  const all=allEinsaetze(data).map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date&&e.wirk.zaehlt&&e.name===name&&monthKey(e.date)===mk).sort((a,b)=>a.date-b.date);
+  // n°320 — LE BULLETIN DE PAIE. Une espace surnuméraire et le PDF sortait
+  // vide : zéro ligne, zéro heure, pour un homme qui a travaillé.
+  const all=allEinsaetze(data).map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date&&e.wirk.zaehlt&&gleicherName(e.name,name)&&monthKey(e.date)===mk).sort((a,b)=>a.date-b.date);
   const maK=maByName(sd,name);
   const kl=(kategorien&&kategorien.length&&maK)?kategorienLohn(sd,maK,kategorien):null;
   const katSum=(kl&&kl.betrag)||0;
@@ -8574,7 +8577,7 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
               if(z.block==null||z.tag==null)return true;
               const idx=z.weekTag?data.weeks.findIndex(w=>w.tag===z.weekTag):(z.wi!=null?z.wi:-1);
               const w=idx>=0?data.weeks[idx]:null;
-              const e=w?weekEinsaetze(w).find(x=>x.block===z.block&&x.tag===z.tag&&x.name===name):null;
+              const e=w?weekEinsaetze(w).find(x=>x.block===z.block&&x.tag===z.tag&&gleicherName(x.name,name)):null;
               if(!e){toast(tt("Diese Schicht steht nicht mehr im Plan."),"err");return false;}
               // AUDIT 06.08 (JOSAN-P1-023) — le Cahier §2 : « apres la fin de la
               // Schicht, le Mitarbeiter ne peut plus la confirmer lui-meme ;
@@ -8940,7 +8943,14 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
     setIst({...ist,[e.id]:{von,bis,st,ts:new Date().toISOString(),plan:e.net}});
     toast(st==="ok"?"Ist-Zeit gespeichert (automatisch bestätigt)":"Ist-Zeit gespeichert — Einsatzleitung prüft");};
   const all=useMemo(()=>week?weekEinsaetze(week):[],[week]);
-  const eins=useMemo(()=>all.filter(e=>e.name===name),[all,name]);
+  // n°320 — LE SITE QUE L'ÉCRAN A DÉNONCÉ. `nextShifts` réparé, le bloc
+  // « NÄCHSTE SCHICHT » revenait, et la SEMAINE restait vide : compteur
+  // `0 Einsätze · 0:00 h`, aucune carte de jour, les sept jours déclarés
+  // « Freie Tage » et « genieß die freie Zeit » écrit à un homme qui a trois
+  // Schichten. Même asymétrie : `e.name` vient de la cellule (déjà `clean`),
+  // `name` des Stammdaten (brut). Le banc n'aurait pas suffi — c'est le
+  // rejeu à l'écran qui a montré que la famille n'était pas refermée.
+  const eins=useMemo(()=>all.filter(e=>gleicherName(e.name,name)),[all,name]);
   // P2 : Bestätigung tri-état versionnée — remplace l'ancien bouton
   // « Wochenplan bestätigen » (state:conf reste la projection semaine :
   // l'entrée n'existe que si TOUTES les Schichten sont vertes).
@@ -9111,7 +9121,11 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
             <span className="mday-name">{tt(day)}{isToday&&<i className="today-dot">{tt("HEUTE")}</i>}</span>
             {a&&<span className="wchip blue">{a}</span>}</div>
           {list.map(e=>{const hw=hinweise[`${wi}_${e.block}`];const ok=key+"_"+e.id;
-            const kollegen=[...new Set(all.filter(x=>x.block===e.block&&x.tag===d&&x.name!==name).map(x=>x.name))];
+            // n°320, LE REVERS DE LA FAMILLE : l'exclusion de soi-même se
+            // comparait aussi à l'octet près — mesuré à l'écran le 21.08,
+            // « 👥 Mit: T4-MA-STORNO, T14-MA-B » : l'homme figurait dans la
+            // liste de ses propres collègues.
+            const kollegen=[...new Set(all.filter(x=>x.block===e.block&&x.tag===d&&!gleicherName(x.name,name)).map(x=>x.name))];
             const sak=sakraOf(week,e.block,d,data.stammdaten,all);
             const bst=best.statusVon(e);
             return(<div key={e.id} id={`mcard-${e.block}-${e.tag}`} className={"mcard"+(!e.wirk.zaehlt?" storno":"")+(e.wirk.zaehlt&&bst.st==="geaendert"?" bst-geaendert":e.wirk.zaehlt&&bst.st==="abgelehnt"?" bst-abgelehnt":"")}>
@@ -9148,7 +9162,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
                   à la fin de la Schicht. Écrit les mêmes clés anwesen que le
                   panneau de contrôle de l'Einsatzleitung. */}
               {isToday&&sak&&sak.name===name&&(()=>{
-                const team=all.filter(x=>x.block===e.block&&x.tag===d&&x.name!==name);
+                const team=all.filter(x=>x.block===e.block&&x.tag===d&&!gleicherName(x.name,name));
                 if(!team.length)return null;
                 return(<div className="mc-team-meldung no-print">
                   <div className="fns"><b>⭐ {tt("Team melden (Sakra):")}</b> {tt("wer war wirklich da?")}</div>
@@ -9326,7 +9340,8 @@ function MaStunden({data,name}){
     sGet("state:buero",[]).then(l=>{if(ok)setBueroU(Array.isArray(l)?l:[]);}).catch(()=>{});
     return()=>{ok=false;};},[vwMa.urlaubKonto]);
   const[seg,setSeg]=useState("woche");
-  const all=useMemo(()=>allEinsaetze(data).filter(e=>e.name===name)
+  // n°320 — ses HEURES. Même famille, même asymétrie.
+  const all=useMemo(()=>allEinsaetze(data).filter(e=>gleicherName(e.name,name))
     .map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date&&e.wirk.zaehlt),[data,name]);
   const qNet=all.reduce((s,e)=>s+e.net,0);
   const mkNow=monthKey(new Date());
@@ -9522,7 +9537,9 @@ function MaAntraege({antraege,name,setModal,me,data,toast,setLnState,oeffne,zurS
   // aussi son solde, ses Belege et ses réclamations — ② l'affichage reste.
   const gesperrt=nurLesen?{disabled:true,title:tt(MA_ANSICHT_SPERRWORT)}:{};
   const[bereich,setBereich]=useState(null); // null | "kraftstoff" | "ln" — monte le module v2
-  const meine=antraege.filter(a=>a.name===name).sort((a,b)=>b.erstellt.localeCompare(a.erstellt));
+  // n°320 — ses ANTRÄGE : le nom porté par l'Antrag contre celui des
+  // Stammdaten, deux saisies libres. Même clé que `buildAbsences`.
+  const meine=antraege.filter(a=>gleicherName(a.name,name)).sort((a,b)=>b.erstellt.localeCompare(a.erstellt));
   // Wortlaut 24.07 : le Bereich LN s'ouvre à QUICONQUE répond d'un LN — le
   // Sakra, ou TOUTE L'ÉQUIPE quand la Schicht n'a pas de Sakra (avant :
   // istSakra seul → une équipe sans Sakra ne pouvait PAS déposer son LN).
