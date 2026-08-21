@@ -13,7 +13,11 @@ import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { monthKey, heuteIso as heute } from "../../../lib/dates.js";
 import { notificationsRepository } from "../../notifications/repository.js";
-import { UNTERKUNFT_ZAHLUNG_EMPFAENGER, UNTERKUNFT_VERTRAG_EMPFAENGER } from "../repository.js";
+import { UNTERKUNFT_ZAHLUNG_EMPFAENGER, UNTERKUNFT_VERTRAG_EMPFAENGER,
+  // n°318 — la liste des destinataires de l'avis de capacité : c'est
+  // `pruefeKapazitaet` qui la possède, et le balayage doit composer les MÊMES
+  // ids que l'émetteur, sinon il ne retrouve pas ce qu'il cherche à retirer.
+  UNTERKUNFT_KAPAZITAET_EMPFAENGER } from "../repository.js";
 import { verschwendung, doppelBelegungen, zahlungsStand, unterkunftImpakt,
   kapazitaetsBilanz, aufteilungJeBaustelle, zahlungStatus, zahlungDifferenz,
   kuendigungsDeadline, unterkunftStatus,
@@ -37,6 +41,11 @@ const UK_ZAHLUNG_PRAEFIX = "uk-zahlung:";
 const UK_ZAHLUNG_TYPEN = ["unterkunft_zahlung_faellig", "unterkunft_zahlung_ueberfaellig"];
 const UK_VERTRAG_PRAEFIX = "uk-vertrag:";
 const UK_VERTRAG_TYPEN = ["unterkunft_vertrag_ablauf", "unterkunft_kuendigungsfrist"];
+// n°318 — la marque de l'avis de capacité. Il n'est pas émis ici : le geste
+// l'écrit (`unterkunft/repository.js#pruefeKapazitaet`). Cet écran ne prend en
+// charge que sa SORTIE — voir le bloc n°318 plus bas.
+const UK_KAP_PRAEFIX = "uk-kap:";
+const UK_KAP_TYPEN = ["unterkunft_kapazitaet_unzureichend"];
 
 export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = [],
   vertraege = [], zahlungen = [], regeln = {}, baustellen = [], geladen = false }) {
@@ -268,6 +277,46 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
           ziel: { view: "unterkunft" } });
       }
     }
+    // ============================================================
+    //  21.08 · DÉFAUT n°318 — L'AVIS DE CAPACITÉ N'AVAIT PAS DE PORTE POUR
+    //  UNE MAISON DÉJÀ PARTIE.
+    //
+    //  Le n°315 a donné sa sortie à `pruefeKapazitaet` : les quatre gestes qui
+    //  règlent le débordement (`beenden`, `loeschen`, `aendern` d'une
+    //  Zuordnung, `aendern` d'une maison) retirent désormais l'avis. Mais un
+    //  geste ne se produit que sur un objet qui EXISTE. Les deux
+    //  `uk-kap:…:FINALTEST-UK-02` nomment une maison supprimée le 13.08 :
+    //  aucun geste ne peut plus les viser, et la mesure du 21.08 a établi
+    //  qu'AUCUN autre chemin ne les retire non plus (pas de `zurückziehen`
+    //  sur ce préfixe, `aufraeumen.js#PRUEFBARE` ne connaît que trois
+    //  familles, pas de `✕` par ligne, et `kuerzen` ne rogne que ce qui a été
+    //  LU — le critère que le §11.1 refuse). Famille (iii), le déclencheur
+    //  manquant, côté sortie — pour les avis nés AVANT la porte du n°315.
+    //
+    //  LE PORTEUR : cet écran, qui repasse déjà devant TOUTES les maisons et
+    //  garantit déjà sa source (`geladen`). C'est le précédent du n°268, écrit
+    //  noir sur blanc : « la sentinelle, qui repasse déjà, porte leur sortie ».
+    //
+    //  UNE SEULE AUTORITÉ (n°266) : le soll n'invente rien, il appelle
+    //  `kapazitaetsBilanz` — LA règle du module, celle-là même que
+    //  `pruefeKapazitaet` lit pour décider d'émettre — avec les mêmes
+    //  destinataires et le même gabarit d'id. Une maison absente n'a pas de
+    //  bilan, donc pas d'id dans le soll : l'orphelin sort par la règle
+    //  générale, sans clause spéciale pour lui.
+    //
+    //  ON NE POSE AUCUNE CLOCHE NEUVE — le n°315 l'a écrit et cela reste vrai :
+    //  annoncer là où cet écran n'annonçait pas serait un changement de
+    //  comportement, pas une réparation. Le soll sert UNIQUEMENT de liste de
+    //  survie ; l'émission reste le métier des Zuordnungen.
+    // ============================================================
+    const kapSoll = [];
+    for (const u of unterkuenfte) {
+      if (!u || !u.id) continue;
+      const b = kapazitaetsBilanz(u, zuordnungen, tag);
+      if (!(b.ueberplant || b.ueberbelegt)) continue;
+      for (const drole of UNTERKUNFT_KAPAZITAET_EMPFAENGER)
+        kapSoll.push(`uk-kap:${drole}:${u.id}`);
+    }
     (async () => {
       if (lot.length) await notificationsRepository.sendeAlle(lot);
       // §11.1 — l'émetteur retire, avec les ids qu'il avait utilisés. Les deux
@@ -277,8 +326,15 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
         typen: UK_ZAHLUNG_TYPEN, sollIds: zahlungSoll });
       await notificationsRepository.raeumeAuf({ praefix: UK_VERTRAG_PRAEFIX,
         typen: UK_VERTRAG_TYPEN, sollIds: vertragSoll });
+      // n°318 — la troisième famille, celle que le GESTE écrit et que personne
+      // ne repassait. Même garde de source (`geladen`), même préfixe-signature.
+      await notificationsRepository.raeumeAuf({ praefix: UK_KAP_PRAEFIX,
+        typen: UK_KAP_TYPEN, sollIds: kapSoll });
     })().catch((e) => console.warn("[unterkunft] uebersicht", e));
-  }, [faelligkeiten, vertragsAlarm, unterkuenfte, geladen]);
+    // n°318 — `zuordnungen` entre dans les dépendances : le soll de capacité
+    // les lit. Sans elles, une Zuordnung close ne réveillait le balayage que
+    // par le rebond d'un autre champ.
+  }, [faelligkeiten, vertragsAlarm, unterkuenfte, zuordnungen, tag, geladen]);
 
   return (
     <>

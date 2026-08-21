@@ -224,7 +224,10 @@ describe("n°316 · ÉCRAN — l'émetteur appelle enfin sa sortie", () => {
   it("⑦ le rendu ne balaie JAMAIS avant d'être chargé", () => {
     expect(ECRAN).toMatch(/if \(!geladen\) return;/);
     expect(ECRAN).toMatch(/geladen = false/); // valeur par défaut : sûre
-    expect(ECRAN).toMatch(/\[faelligkeiten, vertragsAlarm, unterkuenfte, geladen\]/);
+    // n°318 : la liste des dépendances a grandi (`zuordnungen`, `tag` — le soll
+    // de capacité les lit). Ce qui compte pour CE banc n'a pas changé : les
+    // trois sources du n°316 y sont, et `geladen` ferme la marche.
+    expect(ECRAN).toMatch(/\}, \[faelligkeiten, vertragsAlarm, unterkuenfte,[^\]]*geladen\]\);/);
   });
 
   it("⑧ les DEUX familles sont balayées, chacune avec sa marque et ses types", () => {
