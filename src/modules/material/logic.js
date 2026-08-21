@@ -1046,10 +1046,50 @@ export function materialPlanStatus(m, baustelle, inventar = [], bewegungen = [],
   const key = Object.keys(st.jeBaustelle).find((k) => normName(k) === normName(bs));
   const draussen = key ? st.jeBaustelle[key] : 0;
   if (draussen > 0) {
-    const letzte = [...(bewegungen || [])].filter((b) => b && b.artikelId === artikel.id
-      && b.typ === "ausgabe" && normName(b.baustelle) === normName(bs))
-      .sort((a, b) => String(b.ts || "").localeCompare(String(a.ts || "")))[0];
-    const bei = clean(letzte && letzte.empfaenger);
+    // ------------------------------------------------------------------
+    //  n°306 (21.08) — LE STANDORT NOMMAIT UN HOMME QUI AVAIT TOUT RENDU.
+    //
+    //  Mesuré en production sur `P-TEST40-Kegel · T12-C` : le repli prenait
+    //  la DERNIÈRE `ausgabe` du couple article × Baustelle et affichait son
+    //  `empfaenger` — `T14-MA-B`, servi le 20.08 à 15:35 d'UNE pièce et
+    //  déchargé à 15:39 par la Rückgabe de la même unité (`e#3`). Les quatre
+    //  pièces réellement dehors sont chez Alex Nguefack, et son propre écran
+    //  le dit. Quatre surfaces répétaient le faux nom : la ligne « Plan
+    //  (Mosaik) » de l'Echtzeit-Übersicht, la colonne STANDORT de
+    //  l'Einsatztabelle, le placeholder du Wochenplan et le Material-Dossier
+    //  du Baustellen-Postfach.
+    //
+    //  Ce n'est PAS la lecture que le n°258 a réparée une ligne plus haut :
+    //  cette Ausgabe-là n'a été ni stornée, ni refusée, ni fehlgeschlagen —
+    //  elle a été RENDUE par un mouvement compensatoire. Recopier ses trois
+    //  conditions n'aurait rien changé. La question n'est pas « quelle est la
+    //  dernière ligne » mais « QUI DÉTIENT ENCORE ».
+    //
+    //  Et ce fait a UNE autorité, `traegerAnteile` (n°265), qui rejoue la
+    //  position dans l'ordre chronologique et ne garde que les soldes > 0.
+    //  Elle est déjà lue par l'aperçu du magasin (`echtzeitUebersicht`), par
+    //  la relance « Rückgabe fällig » (`MaterialWaechter`), par la ligne
+    //  RÜCKGABEN OFFEN et le Vorschlag (`positionsTraeger`, n°294) et par la
+    //  vue personnelle (`meinMaterial`, n°295). Ce lecteur-ci était le
+    //  DERNIER à répondre à côté : famille (ii), une valeur que personne ne
+    //  lit ici. Cinq lecteurs, une seule vérité — SINGLE_SOURCE, IDENTITY.
+    //
+    //  Un seul nom pour un champ qui n'en porte qu'un : le PORTEUR DE TÊTE,
+    //  celui qui a été servi le plus récemment parmi ceux qui détiennent
+    //  encore. Ce n'est pas une règle neuve — c'est mot pour mot la
+    //  convention que le module s'est déjà donnée pour l'`empfaenger` du
+    //  Vorschlag `rueckgabe_faellig` (l. 1526-1529). Et si personne ne
+    //  détient plus rien nommément, la position reste « auf Baustelle » :
+    //  la branche existait déjà, elle dit vrai.
+    //
+    //  Aucune exclusion à passer : la branche `pendingUebergabe` ci-dessus a
+    //  déjà renvoyé s'il existe une remise `depot` ouverte sur ce couple —
+    //  exactement ce que l'aperçu écarte avec son `unterwegs`. Les deux
+    //  lecteurs partent donc du MÊME `menge`.
+    // ------------------------------------------------------------------
+    const { anteile } = traegerAnteile(bewegungen,
+      { artikelId: artikel.id, baustelle: bs, menge: draussen });
+    const bei = anteile.length ? clean(anteile[0].name) : "";
     return { artikelId: artikel.id, status: bei ? "bei Mitarbeiter" : "auf Baustelle", standort: bei || bs, mengeDraussen: draussen };
   }
   // Sobald die vollständige Rückgabe freigegeben wurde, muss auch die
