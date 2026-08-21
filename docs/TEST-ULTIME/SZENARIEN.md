@@ -27873,3 +27873,143 @@ tick, une unité.
 
 **AUCUNE DÉCISION DE MÉTIER PRISE. AUCUNE LIGNE DE CODE ÉCRITE CE TICK.**
 `docs/ANFORDERUNGEN-WORTLAUT.md` : lu, **jamais écrit**.
+
+---
+
+## RETEST `P3` l.171 — « l'en-tête d'un groupe de notifications `wichtig` se rend en `p-info` » — ⏸ **GELÉ** le 21.08.2026 · `RESERVE` · **règle métier → `FRAGEN-WILFRID` Q12**
+
+**CE TICK NE TRANCHE RIEN, ET C'EST SA CONSIGNE.** La ligne de file le disait
+elle-même : « *un groupe hérite-t-il de la priorité de son item le plus urgent, ou
+garde-t-il un habit neutre ?* » est une **règle métier**. Le worker **mesure et
+rapporte** ; il ne choisit pas. Ce qui suit est donc une mesure complète, et rien
+d'autre. **Aucune ligne de code écrite. Aucune écriture en production.**
+
+Chunk chargé et relu au `script[src]` : **`index-DXwvFUKv.js`** — celui du `n°312`,
+inchangé. Profil **`Administrator`**. Cloche **84** au boot.
+
+### ① LE CONSTAT D'ORIGINE EST CONFIRMÉ — ET IL EST PLUS LARGE QUE CE QU'IL DISAIT
+
+Cloche ouverte, **les 12 groupes dépliés un à un**, classe de chaque en-tête relevée
+contre la priorité de chacun de ses items :
+
+| # | en-tête `nc-gruppe` | titre | `gruende` affichés | items | priorité des items | concorde ? |
+|---|---|---|---|---|---|---|
+| 0 | **`p-info`** | `LN 2× abgelehnt — Eskalation` | **« blockiert einen Vorgang »** | 1 | **`p-kritisch` ×1** | **non** |
+| 1 | `p-info` | `7× Material-Übergabe abgelehnt` | « 7 Tage alt » | 7 | `p-wichtig` ×7 | non |
+| 2 | `p-info` | `Material-Übergabe nur teilweise angenommen` | « 7 Tage alt » | 1 | `p-wichtig` ×1 | non |
+| 3 | `p-info` | `2× Dokument läuft ab` | — | 2 | `p-wichtig` ×2 | non |
+| 4 | `p-info` | `4× Wirtschaftlichkeit: P-TEST17-STORNO` | — | 4 | `p-wichtig` ×4 | non |
+| 5 | `p-info` | `2× Neue Kraftstoff-Anfrage` | — | 2 | `p-wichtig` ×2 | non |
+| 6 | `p-info` | `7× Lohnabzug abgelehnt` | — | 7 | `p-wichtig` ×7 | non |
+| 7 | `p-info` | `Lohn-Klärung: T4-MA-STORNO · P-TEST51-KLAERUNG …` | — | 1 | `p-wichtig` ×1 | non |
+| 8 | `p-info` | `10× Neuer Vorschuss-Antrag` | — | 10 | `p-wichtig` ×10 | non |
+| 9 | `p-info` | `Abwesenheit kollidiert mit Zuweisung` | — | 1 | `p-wichtig` ×1 | non |
+| 10 | `p-info` | `2× Krank im genehmigten Urlaub — Urlaubskonto prüfen` | — | 2 | `p-wichtig` ×2 | non |
+| 11 | `p-info` | `2× Leistungsnachweis eingereicht` | — | 2 | `p-wichtig` ×2 | non |
+
+**12 en-têtes sur 12 portent `p-info`. Concordance : 0 / 12.** Les **40** items
+regroupés se répartissent en **1 `p-kritisch` + 39 `p-wichtig`** — et **zéro `p-info`**.
+Pas un seul en-tête ne porte `p-wichtig` ni `p-kritisch` dans toute la cloche de
+production.
+
+**LE CAS LE PLUS DUR N'EST PAS CELUI QUI AVAIT ÉTÉ VU.** Le groupe 0 est
+`LN 2× abgelehnt — Eskalation` : son unique item est **`nc-item p-kritisch`** — le
+niveau le plus haut — et son en-tête replié est **`nc-gruppe p-info`**. La ligne de
+file parlait de `wichtig → info` ; la mesure dit **`kritisch → info`**.
+
+### ② LA CONSÉQUENCE EST UNE COULEUR, PAS UN NOM DE CLASSE — ELLE EST MESURÉE
+
+Valeurs calculées (`getComputedStyle`), même groupe, même instant :
+
+- pastille de l'**en-tête replié** du groupe 0 : `background rgb(154, 160, 168)` — **gris** ;
+- pastille de **son propre item**, une fois déplié : `background rgb(162, 51, 47)` — **rouge** ;
+- bord gauche du bloc groupe : `rgb(26, 39, 56)` (le trait de séparation ordinaire) ;
+  bord gauche de l'item : `rgb(162, 51, 47)`.
+
+**Le même fait porte deux couleurs selon qu'il est plié ou déplié.**
+
+### ③ LE MÉCANISME, LU DANS LE CODE — DEUX AUTORITÉS POUR LA MÊME QUESTION
+
+- **l'item** rend `"nc-item p-" + (n.prioritaet || "info")` (`NotificationCenter.jsx`
+  l.47) — la priorité **DÉCLARÉE par le producteur** de l'événement
+  (`notifications/ereignisse.js` l.694 : `prioritaet: abgelehnt || teilweise ? "wichtig" : "info"`) ;
+- **l'en-tête** rend `"nc-gruppe p-" + (g.stufe === "kritisch" ? "kritisch" : g.stufe === "hoch" ? "wichtig" : "info")`
+  (l.87-88), où `g.stufe = spitze.stufe` (`lib/aktionen.js` l.78) provient de
+  **`meldungPrioritaet`**, un **score dynamique** (montant, échéance, Schicht proche,
+  blocage, ancienneté) avec les seuils `hochAb: 40` / `kritischAb: 70`.
+
+**ET LES DEUX NE COMMUNIQUENT PRESQUE PAS** : `alsMeldung` (l.26-33) ne transmet la
+priorité déclarée au score que par **une seule voie** — `blockiert: n.prioritaet === "kritisch"`,
+qui vaut **25 points**. Un `wichtig` déclaré vaut donc **0 point**, et un `kritisch`
+déclaré vaut **25 — sous le seuil de 40**. C'est exactement ce que l'écran montre :
+trois scores différents (**25** « blockiert einen Vorgang », **4** « 7 Tage alt », **0**
+sans raison) et **un seul et même habit**.
+
+**Conséquence structurelle, dérivée et non extrapolée** : par la priorité déclarée
+seule, un en-tête de groupe **ne peut jamais** atteindre `p-wichtig`. Il lui faut un
+montant, une échéance dépassée ou une Schicht à moins de 24 h.
+
+### ④ CE QUE LA MESURE NE PEUT PAS FOURNIR, ET C'EST DIT
+
+La ligne de file demandait « au moins un groupe `wichtig`, un `info` et un mixte ».
+**La production n'en offre ni `info` ni mixte** : les 12 groupes sont homogènes, et
+**tout ce qui est regroupé est `wichtig` ou `kritisch`**. Le peuplement `info` existe
+bien, mais **hors groupes** — les **42** items non regroupés (la section `infos`, que
+`gruppiere` ne regroupe pas) se répartissent en **32 `info` · 4 `hoch` · 4 `normal` ·
+2 `kritisch`**. Fabriquer un groupe mixte demanderait de semer des notifications
+réelles : **non fait**, et la lacune est déclarée plutôt que comblée.
+
+### ⑤ CE QUI EST HONNÊTE DE DIRE POUR L'AUTRE BORD
+
+L'en-tête **n'est pas muet** : il imprime lui-même sa raison — le groupe 0 affiche
+« **blockiert einen Vorgang** » en toutes lettres à côté de son titre. Ce n'est donc
+pas « l'information a disparu », c'est « **la couleur ne la porte pas** ». La question
+posée à Wilfrid le dit dans ces termes-là.
+
+### ⑥ UNE OBSERVATION ADJACENTE, MESURÉE DANS LE MÊME GESTE, **NON TRANCHÉE** — ELLE PART À LA FILE (`P3`)
+
+Les items non regroupés portent **cinq** valeurs de priorité en production
+(`info`, `wichtig`, `hoch`, `normal`, `kritisch`) — deux vocabulaires mêlés : celui des
+producteurs (`info`/`wichtig`/`kritisch`) et celui de `PRIO_STUFEN`
+(`niedrig`/`normal`/`hoch`/`kritisch`). **Or la feuille de style n'en connaît que
+trois** (`styles.js` l.1937-1943 : `.nc-item.p-kritisch`, `.p-wichtig`, `.p-info`).
+Mesuré à l'écran, bord gauche calculé :
+
+| classe rendue | exemple réel en production | `border-left-color` |
+|---|---|---|
+| `p-kritisch` | `LN 2× abgelehnt — Eskalation` | `rgb(162, 51, 47)` |
+| `p-wichtig` | `Material-Übergabe abgelehnt` | `rgb(176, 106, 34)` |
+| `p-info` | `Wirtschaftlichkeit` | `rgb(234, 229, 219)` |
+| **`p-hoch`** | **`Dokument ABGELAUFEN`** | **`rgba(0, 0, 0, 0)`** |
+| **`p-normal`** | **`TÜV-Termin planen`** | **`rgba(0, 0, 0, 0)`** |
+
+**Un document EXPIRÉ se rend donc avec un marqueur de priorité entièrement
+transparent — moins visible qu'une information de confort**, qui reçoit au moins son
+trait beige. Ces deux mots viennent de **16 sites répartis sur 5 modules**
+(`fuhrpark/repository.js` ×8 dont `fz_panne` en `hoch`, `kraftstoff` ×4,
+`material/logic.js` l.1767 `rueckgabe_faellig` en `hoch`, `abwesenheit/logic.js` l.189,
+`ln/klaerung.js`, `lohn/klaerung.js`). **Ce n'est pas une règle métier** : l'application
+s'est **déjà** donné la correspondance ailleurs — `PRIO_WORT` dit `hoch: "wichtig"`, et
+`Gruppe` traduit déjà `stufe "hoch" → p-wichtig`. Il n'y a rien à demander à Wilfrid.
+**Non corrigé ce tick — un tick, une unité.** Enfilé `P3`.
+
+### ⑦ SANTÉ, ÉCRITURES, SOL RENDU
+
+- console `all` niveau `error` : **0 erreur, 0 avertissement** (1 message au total) ;
+- réseau `/rest/v1/` + `/auth/v1/` (`docs/AUTOPILOT/local/l171-reseau.txt`) :
+  **868 requêtes, 868 `[GET]`, 867 × `[200]`** et la 868ᵉ encore en vol à la capture
+  (un `GET app_state?key=eq.plan:index`) — **ZÉRO 4xx/5xx** ;
+- **ZÉRO `POST`, ZÉRO `PATCH`, ZÉRO `PUT`, ZÉRO `DELETE`** : ce tick n'a **rien écrit**
+  en production, ce qui est le sol naturel d'une mesure ;
+- cloche **84 avant, 84 après** — aucune notification consommée ; le panneau a été
+  refermé par son voile (`.nbell-ov`), les 12 groupes sont revenus repliés (état local) ;
+- aucun objet `P-*` créé, rien à nettoyer.
+
+Capture : `docs/AUTOPILOT/local/l171-cloche-entetes-p-info-20260821.png`.
+
+**LA QUESTION EST POSÉE, PAS RÉPONDUE** : `FRAGEN-WILFRID.md` **Q12**, sujet **gelé**.
+La ligne de file l.171 passe en **`RESERVE`**, condition de sortie = **la réponse de
+Wilfrid**.
+
+**AUCUNE DÉCISION DE MÉTIER PRISE. AUCUNE LIGNE DE CODE ÉCRITE CE TICK.**
+`docs/ANFORDERUNGEN-WORTLAUT.md` : lu, **jamais écrit**.

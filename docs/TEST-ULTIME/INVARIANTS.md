@@ -2466,3 +2466,28 @@ consommateurs qui affichent tous le même `2` — la carte du salarié (`.ma-mat
 ligne `ECHTZEIT`, la porte `fehlschlagVerbuchen` et la porte `uebergabeBestaetigen`.
 `uebergabeNochUnterwegs` n'est plus qu'une lecture booléenne de ce nombre : plus deux
 calculs qui pourraient diverger.
+
+---
+
+## `SINGLE_SOURCE` — ⚠ **UNE DEUXIÈME AUTORITÉ MESURÉE, ET ELLE RESTE OUVERTE** (21.08.2026, file l.171, Q12)
+
+**Fait concerné** : l'urgence d'une notification. **Deux autorités coexistent en
+production**, et elles **divergent à l'écran** — ce n'est pas une hypothèse :
+
+- ① la priorité **déclarée** par le producteur (`n.prioritaet`) habille **l'item** ;
+- ② un **score dynamique** (`lib/aktionen.js#meldungPrioritaet`, seuils `hochAb 40` /
+  `kritischAb 70`) habille **l'en-tête du groupe** ;
+- le seul pont entre les deux vaut **25 points** pour un `kritisch` déclaré (donc **sous**
+  le seuil) et **0** pour un `wichtig`.
+
+**Mesure du 21.08** : **12 en-têtes / 12** en `p-info` pour **40 items** dont **1
+`kritisch` + 39 `wichtig`** — concordance **0/12**. Une escalade `kritisch` se présente
+**grise** repliée et **rouge** dépliée.
+
+**ÉTAT : `OUVERT`, ET IL NE SE FERME PAS ICI.** Contrairement au cas du `n°312` — où le
+Wortlaut, l'invariant `MATERIAL` et une règle déjà écrite dans le module donnaient la
+réponse — **rien n'établit** que ces deux autorités doivent fusionner : elles peuvent
+légitimement être **deux faits différents**. Décider serait inventer une règle métier.
+→ `FRAGEN-WILFRID` **Q12**, sujet **gelé** ; lignage complet dans `DATA-LINEAGE.md`.
+**Aucun autre invariant n'est touché par ce tick** (`MONEY`, `MATERIAL`, `TIME`,
+`IDENTITY`, `STATUS` : intacts, aucune écriture en production).

@@ -1401,3 +1401,34 @@ lisaient `alt.menge` **comme si** c'était la part dehors. Deux vérités pour u
 métier — et celle qui touchait le stock était la fausse. `uebergabeNochUnterwegs` n'est
 plus qu'une **lecture booléenne** de l'autorité (`… > 0`) : il ne reste **aucun** second
 calcul capable de diverger.
+
+---
+
+## FAIT — « **à quel point cette notification est-elle urgente** » — ⚠ **DEUX AUTORITÉS, MESURÉES DIVERGENTES À L'ÉCRAN** (21.08.2026, file l.171, `FRAGEN-WILFRID` Q12)
+
+| | |
+|---|---|
+| **fait métier** | l'urgence d'une notification — ce que l'œil doit voir en premier dans la cloche |
+| **autorité ① — DÉCLARÉE** | le champ `prioritaet` écrit par le **producteur de l'événement** au moment du fait (`notifications/ereignisse.js` l.694 `abgelehnt \|\| teilweise ? "wichtig" : "info"`, et **16 autres sites** sur 5 modules qui écrivent `"hoch"`/`"normal"`) |
+| **autorité ② — CALCULÉE** | `lib/aktionen.js#meldungPrioritaet` — un **score** sur six critères (montant, échéance, Schicht proche, blocage, ancienneté), seuils `hochAb 40` / `kritischAb 70`, agrégé par `meldungenGruppieren` en `spitze.stufe` (l.62-63, l.78) |
+| **déclencheur** | ① l'écriture de l'événement · ② chaque rendu du panneau de la cloche (recalculé à la volée, jamais stocké) |
+| **consommateurs de ①** | `NotificationCenter.jsx` l.47 — la classe de **l'item** : `"nc-item p-" + n.prioritaet` |
+| **consommateurs de ②** | `NotificationCenter.jsx` l.87-88 — la classe de **l'en-tête de groupe** : `p-kritisch` / `p-wichtig` / `p-info` selon `g.stufe` ; l'en-tête affiche aussi les `gruende` du score en clair |
+| **pont entre les deux** | **un seul, et étroit** : `alsMeldung` l.31 `blockiert: n.prioritaet === "kritisch"` → **+25 points**. Un `wichtig` déclaré transmet **0 point**. |
+
+**CE QUE LA DIVERGENCE COÛTE, MESURÉ ET NON DÉDUIT** (21.08, `index-DXwvFUKv.js`,
+cloche 84) : **12 en-têtes sur 12** en `p-info` pour **40 items** qui sont **1
+`p-kritisch` + 39 `p-wichtig`** — concordance **0/12**. Le groupe `LN 2× abgelehnt —
+Eskalation` porte un item `kritisch` (25 pts, **sous** le seuil de 40) sous un en-tête
+`p-info` : pastille **grise** repliée, **rouge** dépliée. **Le même fait, deux couleurs.**
+
+**CE QUI N'EST PAS TRANCHÉ, ET NE LE SERA PAS PAR UN WORKER** : il n'est **pas** établi
+que ces deux autorités doivent fusionner. Elles peuvent être **deux faits distincts** —
+« ce que le producteur a déclaré » et « ce que le contexte rend urgent aujourd'hui » — ou
+**un seul** dont l'une doit alimenter l'autre. Trancher, c'est choisir la teinte d'une
+alerte : **`FRAGEN-WILFRID` Q12**, sujet **gelé**. Cette entrée enregistre le lignage
+**tel qu'il est mesuré**, pas la règle qu'il devrait suivre.
+
+**INVARIANT `SINGLE_SOURCE` — ÉTAT : `OUVERT`, NON RÉSOLU.** C'est le seul lignage
+critique du registre qui porte aujourd'hui **deux autorités** sans verdict. Il ne se
+ferme que par la réponse à Q12.
