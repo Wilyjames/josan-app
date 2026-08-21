@@ -482,3 +482,33 @@ construite depuis `sd.mitarbeiter` elle-même, donc identique à l'octet. Le ban
 ne le franchisse pas par distraction. **Aucune ligne n'a été ouverte dans
 `FRAGEN-WILFRID.md`** : il n'y a ni défaut mesuré, ni unité bloquée — il y a un
 site qu'on refuse de toucher, et le motif est écrit ici.
+
+---
+
+## `n°323` — couverture des clauses (21.08.2026)
+
+* **§3.4 — « La confirmation groupée ne couvre que les Schichten présentes au
+  moment du clic ; ce qui est ajouté après doit se voir des deux côtés. »**
+  Première moitié : déjà `COVERED` (le statut repart bien à `offen` — mesuré
+  ici encore, la Schicht du vendredi porte `NICHT BESTÄTIGT`). **Seconde
+  moitié : elle passe de `COVERED` à `COVERED` par un chemin neuf** — elle
+  était vraie pour un nom identique des deux côtés et **fausse dès qu'il
+  divergeait**, ce qu'aucune preuve antérieure n'avait éprouvé. Prouvée
+  désormais au banc (21 cas, deux étages) et à l'écran pour la
+  non-régression ; **l'état B′ manque encore**, donc la clause est notée
+  `COVERED (preuve d'écran partielle — B′ dû)`.
+  Écrans : `MITARBEITER-ANSICHT ▸ Plan`. Nœud :
+  `bestaetigung/logic.js#neueSeitBestaetigung` ∘ `#wKey`.
+  Dernier commit vérifié : `dd3f621a`.
+
+* **§2 — « Un Mitarbeiter ne doit être pris en compte que s'il a confirmé sa
+  Schicht. »** Touchée par le balayage (`lib/woche.js#torBestaetigt` lit
+  désormais la clé sous l'autorité unique). Reste `COVERED` : le banc prouve
+  aux deux étages que la porte ouvre pour la Schicht couverte et ferme pour
+  l'autre, sous les deux formes du nom.
+
+* **Wortlaut 24.07 — « le einsatzplaner doit pouvoir dire signifier a la fin
+  si le mitarbeiter a fait le schicht ou pas ».** Touchée par le balayage
+  (`durchfuehrung#dwKey` ∘ `woche#durchfuehrungStatus`). Reste `COVERED`,
+  preuve au banc étage `KETTE` : le constat retire bien ses 450 minutes.
+  ⚠ **Aucune preuve d'écran neuve** sur cette clause dans ce tick.

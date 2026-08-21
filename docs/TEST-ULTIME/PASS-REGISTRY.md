@@ -1270,3 +1270,50 @@ preuve d'écran est prise ci-dessus.
 PDF n'existait pas — la l.191 la réclamait. Elle existe désormais, **des deux
 côtés du flip**, et le bulletin n'a jamais été fautif : c'est l'écran d'à côté
 qui l'était.
+
+---
+
+## RETEST `P1` l.195 — `n°323` · empreinte de preuve (21.08.2026)
+
+| champ | valeur |
+| --- | --- |
+| unité | `RETEST-QUEUE` l.195 (`P1`) — surfaces des balayages `n°321`/`n°322` |
+| verdict | **`PASS-JOUE` PARTIEL** — 7 surfaces prouvées à l'écran, 1 a cédé (`n°323`), la ligne **reste `OPEN`** |
+| fraîcheur | **`FRESH`** pour les 7 surfaces (mesurées sur `index-Lp_bWvLv.js`, correctif `n°323` **sans effet sur elles** : il ne touche que la clé `conf`/`conf2`/`durchfuehrung`) |
+| commit | `dd3f621a` (code + banc), puis le commit de registres de ce tick |
+| build de mesure | `index-Lp_bWvLv.js` · build de re-mesure `index-Cbfoui1p.js` (Version `0c18611f-2024-48a2-a007-519ffb4b27b8`) |
+| profils | `Administrator` (Disposition), puis sélecteur `MITARBEITER-ANSICHT` en `👁 Nur-Ansicht`. **Aucun compte réactivé.** |
+| écrans pivots | `Wochenplan` (bloc déplié) · `Lohn-Monat` · `Monat & Statistik` · `Stammdaten` · `MITARBEITER-ANSICHT ▸ Plan` |
+| modules traversés | `legacy/App.jsx` (l.8512, 9183, 9197, 9223, 9240, 6886) · `lib/woche.js` (`weekEinsaetze`, `weekAuslastung`, `sakraOf`, `durchfuehrungStatus`, `torBestaetigt`) · `lib/lohn.js` (`maByName`, `lohnVoll`) · `modules/bestaetigung/logic.js` (`wKey`, `wochenStatus`, `neueSeitBestaetigung`, `zaehlende`) · `modules/durchfuehrung/logic.js` (`dwKey`, `statusVon`) |
+| faits d'autorité utilisés | `app:stammdaten` **v279 → v283** (`T14-MA-B`, id `3r9br6e`) · `state:conf2` **v43**, clé `"17.08-23.08.26_T14-MA-B"`, `gedeckt.am = 2026-08-16T12:40:21.874Z` · plan `KW 34` `17.08-23.08.26` |
+| corrélation | `P-RETEST192-SAKRA` — Baustelle du vendredi 21.08, **adoptée** d'un tick tué |
+| preuve | `SZENARIEN.md` § RETEST `P1` l.195 ①→⑩ · captures `n192-A-ma-t14b-sakra-heute.png`, `n323-B-rot-bandeau-nach-bestaetigung-disparu.png` |
+
+### CE QUI EST GELÉ `FRESH`, SURFACE PAR SURFACE
+
+`⭐ Du bist Sakra dieser Schicht (150 SA)` · `⭐ Team melden (Sakra)` +
+`Danel 200 ARB` · `📄 LN : fehlt · hochladen` (`darfLn`) · `👥 Mit: Danel` ·
+en-tête du dossier + `4 Einsätze · 15:00 h` + `🌿 Freie Tage` + `NÄCHSTE
+SCHICHT` · `Lohn-Monat` legacy `Summe 3 · 19:00 · 88,00 €` ·
+`Monat & Statistik` `3 / 22:30 / 88,00 € / AKTIVE 2 / DOPPEL 0`.
+
+### PORTÉE BORNÉE — CE QUE CETTE EMPREINTE NE COUVRE PAS
+
+* **`Σ h/W` (`auslChip`) et `ruheChip`** : relevés en état A (`Σ 22:30 h/W`
+  `T14-MA-B`, `Σ 7:30 h/W` `Danel`) mais **PAS prouvés** — `auslChip` reçoit
+  `nmC`, le nom de la **cellule**, et `weekAuslastung` indexe le même : les
+  deux bouts viennent du plan, le flip des Stammdaten est **muet** sur eux.
+* **Langue** (`App.jsx` l.988) et **téléphone** (`telOf`, l.4906) :
+  `T14-MA-B` porte `sprache = "de"` et `tel = null` — le différentiel ne peut
+  rien dire. **Non prouvés, non réservés : à rejouer sur un autre sujet.**
+* **État B′ du `n°323`** — le bandeau sous nom divergent sur le build
+  déployé — **NON PRIS** (navigateur figé). La non-régression, elle, l'est.
+
+### AUCUN `PASS` ANTÉRIEUR NE DEVIENT `STALE`
+
+Le correctif `n°323` normalise une **clé** par `namensSchluessel`, qui est
+`clean`. Pour toute clé sans espace surnuméraire — donc les **cinq clés de
+`state:conf2` en production**, vérifiées une par une au banc — la chaîne
+produite est **octet pour octet la même**. Aucun comportement existant ne
+change ; seul s'élargit ce que la clé sait retrouver. Les `PASS` des `n°319`,
+`n°320`, `n°321`, `n°322` restent **`VALID`**.

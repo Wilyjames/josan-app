@@ -5233,3 +5233,37 @@ Build `index-Lp_bWvLv.js`, flip n° 3 (`version=eq.277`), `select.value` relu à
 `AUGUST … IM DETAIL` sa ligne `SATZ 22,00 € · GESAMT 88,00 €`. Le bulletin PDF
 et `Lohn (automatisch)` **inchangés au centime**. Restauration (`278`), console
 `error` **0**, réseau **98 × `[200]`**, **zéro écriture** ensuite.
+
+---
+
+## `n°323` — diff d'état (21.08.2026)
+
+**BEFORE** — `T14-MA-B` (id `3r9br6e`), nom canonique 8 caractères,
+`app:stammdaten` v279. `state:conf2` v43, clé `"17.08-23.08.26_T14-MA-B"`,
+`gedeckt.am = 2026-08-16T12:40:21.874Z`. Vue MA : bandeau §3.4 **présent**,
+`Lohn-Monat Summe 3 · 19:00 · 88,00 €`, `Monat & Statistik 3 / 22:30 /
+88,00 € / AKTIVE 2`.
+
+**ACTION** — une espace finale au champ `NAME`, écran `Stammdaten`
+(`input.value` relu à 9 caractères, puis relu à 9 caractères après
+rechargement complet — l'écriture avait atteint le serveur).
+
+**AFTER** — bandeau §3.4 **DISPARU**. Tout le reste identique : la carte du
+Sakra entière (`⭐ Du bist Sakra dieser Schicht (150 SA)`, `👥 Mit: Danel`,
+`⭐ Team melden (Sakra)` + `Danel 200 ARB`, `📄 LN : fehlt · hochladen`),
+l'en-tête du dossier, `4 Einsätze · 15:00 h`, `🌿 Freie Tage`, la `NÄCHSTE
+SCHICHT`, `Lohn-Monat` au centime, `Monat & Statistik` au chiffre près.
+
+**EXPECTED_CHANGES** — aucun. Le correctif du `n°322` était censé rendre ce
+flip **invisible** partout.
+
+**UNEXPECTED_CHANGES** — **un seul**, et c'est le défaut : la disparition du
+bandeau. `state:conf2` n'a **pas** été modifié (toujours v43, toujours cinq
+clés) : la couverture n'a jamais bougé, seule la question posée a changé.
+
+**RESTAURATION** — espace retirée, `app:stammdaten` **v283**, 8 caractères,
+**relu au serveur après rechargement complet**.
+
+**RE-MESURE APRÈS CORRECTIF** (`index-Cbfoui1p.js`, Version `0c18611f-…`) —
+nom canonique : bandeau **revenu**, carte du Sakra intacte. L'état B′ (nom
+divergent sur le build corrigé) **n'a pas pu être pris** : navigateur figé.

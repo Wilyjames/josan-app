@@ -2922,3 +2922,49 @@ espace finale au nom canonique, restaurée dans le même tick.
   sous son nom divergent.
 
 * `MATERIAL` : hors champ de ce défaut.
+
+---
+
+## RETEST `P1` l.195 · défaut `n°323` — invariants touchés (21.08.2026)
+
+* **`IDENTITY` — touché, et LEVÉ sur sept surfaces, mais la levée reste
+  PARTIELLE, et ce tick apprend POURQUOI.** Les `n°319`, `n°320`, `n°321` et
+  `n°322` ont refermé l'identité **comparée** (`gleicherName`) puis l'identité
+  **indexée par un objet** (`namensSchluessel` sur des `map[name]`). Le `n°323`
+  ouvre un troisième visage du même fait : **l'identité indexée par une
+  CHAÎNE**, une clé composite `« semaine + personne »` fabriquée par
+  concaténation. Le balayage du `n°321` ne pouvait pas la voir — il cherchait
+  des accès de dictionnaire, pas un gabarit de texte. **La leçon, en une
+  phrase : une clé n'est pas toujours un crochet ; parfois c'est une phrase.**
+  Sept sites refermés, une sonde permanente les gèle.
+
+* **`MONEY` — touché, et TENU.** Deux mesures, des deux côtés du flip :
+  `Lohn-Monat` legacy `Summe 3 · 19:00 · **88,00 €**` et `Monat & Statistik`
+  `LOHNSUMME **88,00 €**` — **immobiles au centime**. Et le correctif touche
+  la **porte de la paie** (`torBestaetigt`, `lib/woche.js` l.91/94) : le banc
+  prouve aux deux étages qu'une Schicht couverte passe et qu'une Schicht non
+  couverte reste fermée, sous nom divergent comme sous nom canonique. Aucun
+  euro créé, aucun perdu, aucun compté deux fois.
+
+* **`TIME` — touché, et TENU.** `4 Einsätze · 15:00 h`, `NETTO-STUNDEN 22:30`,
+  `Σ 22:30 h/W`, `T14-MA-B 2 · 15:00` : identiques des deux côtés. L'étage
+  `KETTE` du banc ajoute la démonstration inverse — un constat
+  `nicht_durchgefuehrt` posé par la clé du module `durchfuehrung` **retire
+  bien** ses 450 minutes à `weekEinsaetze`, et le faisait déjà **sans effet**
+  quand la clé était brute. Une heure ne se perd ni ne se double.
+
+* **`STATUS` — touché, et c'est LUI que le défaut abîmait.** La Schicht du
+  vendredi porte `NICHT BESTÄTIGT` dans les deux états — le statut lui-même
+  n'a jamais menti. Ce qui disparaissait, c'est **la phrase qui l'explique**.
+  Un statut juste que l'application refuse de motiver reste un défaut : le
+  §3.4 exige que ce qui vient après la confirmation groupée **se voie des deux
+  côtés**, et c'est exactement cette moitié-là qui s'éteignait.
+
+* **`SINGLE_SOURCE` — renforcé, toujours OUVERT.** Sept fabricants de la même
+  clé passent sous une autorité unique, et la sonde permanente interdit le
+  huitième. L'invariant reste néanmoins ouvert pour le motif inchangé de
+  `Q15` : la **casse** est traitée différemment par
+  `kraftstoff/hooks.js` l.195 et `einsatzsteuerung/logic.js` l.46, question
+  gelée chez Wilfrid.
+
+* `MATERIAL` : hors champ de ce défaut.

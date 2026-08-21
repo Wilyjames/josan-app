@@ -3288,3 +3288,38 @@ l.1099, **construite depuis `sd.mitarbeiter` elle-même** — même source, donc
 **aucune arête inter-sources**. Idem l.4930/4945 (`names` ← `eins` l.4895) et
 l.5703 (`sakName` ← `team` l.5858). Ces trois-là ne sont pas dans le graphe
 parce que la mesure ne les y met pas.
+
+---
+
+## `n°323` — arêtes neuves (21.08.2026)
+
+Type d'arête déjà connu du `n°321` (`RÈGLE-EXISTANTE-NON-APPELÉE`), et un
+**type neuf** que ce défaut oblige à nommer :
+
+**`CLÉ-COMPOSITE-À-DEUX-FABRICANTS`** — deux endroits construisent *par
+concaténation* la chaîne qui sert de clé au même fait. Rien n'est comparé,
+donc aucune règle d'identité ne peut s'appliquer ; et comme la clé est un
+**texte** et non un accès `map[name]`, aucun balayage de la famille « nom
+indexé » ne la trouve. Elle ne se voit qu'en cherchant le **gabarit**.
+
+```
+state:conf2 « <semaine>_<personne> »
+   ├─ POSÉ par  bestaetigung/repository.js#speichern → wKey(tag, e.name)     [nom de CELLULE]
+   ├─ POSÉ par  legacy/App.jsx l.4897  toggleConf    → clé, nom de CELLULE   [écran Dispo]
+   ├─ POSÉ par  legacy/App.jsx l.9016  onLegacy      → clé, nom STAMMDATEN   [écran salarié]
+   ├─ DEMANDÉ par bestaetigung/logic.js l.154/158 wochenStatus → e.name      [cellule]
+   ├─ DEMANDÉ par bestaetigung/logic.js l.251 neueSeitBestaetigung → name    [STAMMDATEN] ← LE DÉFAUT
+   └─ DEMANDÉ par lib/woche.js l.91/94 torBestaetigt → e.name                [cellule, ET C'EST L'ARGENT]
+
+state:durchfuehrung « <semaine>_<personne> »
+   ├─ POSÉ par  durchfuehrung/repository.js l.101/225 → dwKey(tag, name|e.name)
+   └─ DEMANDÉ par lib/woche.js l.17 durchfuehrungStatus → name
+        └─ consommateur : weekEinsaetze → wirk = {zaehlt:false, lohn:false}
+              └─ consommateurs : Lohn · Statistik · Rentabilität · Kraftstoff
+```
+
+L'arête qui a cassé est celle du milieu : **un seul des six demandeurs**
+reçoit le nom des Stammdaten, et c'est celui qui rend la phrase du §3.4.
+
+Écrans atteints : `MITARBEITER-ANSICHT ▸ Plan` (le bandeau) ; et, par la
+branche `durchfuehrung`, tout écran qui lit `wirk.zaehlt`.

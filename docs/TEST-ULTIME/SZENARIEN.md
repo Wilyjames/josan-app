@@ -30746,3 +30746,229 @@ a été reprise après rechargement, et **la production a été restaurée avant
 toute autre action** à chaque fois. Le fait est consigné parce qu'il se
 répétera — et parce qu'il impose une règle de conduite : ne jamais laisser un
 flip ouvert le temps d'une navigation longue.
+
+---
+
+## RETEST `P1` l.195 — LES SURFACES DES BALAYAGES `n°321` ET `n°322`, REJOUÉES À L'ÉCRAN
+### (21.08.2026 · build de mesure `index-Lp_bWvLv.js` · build de re-mesure `index-Cbfoui1p.js`)
+
+### ① LE TERRAIN ÉTAIT DÉJÀ POSÉ — ET IL N'AVAIT PAS ÉTÉ CONSIGNÉ
+
+Au premier balayage du plan, la semaine `KW 34` portait au **vendredi 21.08
+(« HEUTE »)** une Baustelle `P-RETEST192-SAKRA`, `07:00-15:00`, avec
+`T14-MA-B` en `150 SA` et `Danel` en `200 ARB`. Aucun registre de la campagne
+ne la connaît : ni `TEST-DATA`, ni `SZENARIEN`, ni le journal des ticks.
+
+C'est un objet `P-*` de la campagne, nommé d'après le curseur de CE tick
+(`RETEST192`), créé par un worker que le superviseur a tué avant qu'il ait pu
+rien consigner. **ADOPTÉ** au sens de la règle d'adoption du contrat, et
+recensé au `TEST-DATA` par ce tick.
+
+Il tombe juste : les deux `P1` de **DROIT** que la ligne réclame en premier —
+`darfLn` (`App.jsx` l.9240) et le panneau « Team melden (Sakra) » (l.9223) —
+exigent un Sakra **et** une Schicht **du jour**. Sans lui, ni l'un ni l'autre
+ne se joue.
+
+### ② LE GESTE, ET CE QU'IL A APPRIS SUR L'ÉCRAN `STAMMDATEN`
+
+Une seule chose changée : **une espace finale** au nom canonique de
+`T14-MA-B` (id `3r9br6e`), par le champ `NAME` de l'écran `Stammdaten`.
+Relu à `input.value` : **9 caractères**. Le plan n'a pas bougé d'un caractère.
+
+⚠ **PIÈGE MESURÉ, NEUF, ET QUI VAUT POUR TOUS LES TICKS** : le panneau réseau
+n'a montré **AUCUN `PATCH`** — ni au `blur`, ni après le bouton `Speichern`,
+ni trois secondes plus tard. Sur `app_state`, **sept `GET`, zéro écriture
+visible**. La tentation était de conclure « l'écriture n'a pas eu lieu ».
+Elle avait eu lieu : `localStorage['spiegel:app:stammdaten']` portait déjà les
+**neuf caractères**, et `spiegel()` ne s'exécute **qu'après** un
+`window.storage.set` réussi (`lib/storage.js` l.170-176). Vérification
+décisive prise autrement : **rechargement complet de la page**, puis lecture
+au pont authentique de l'app — le serveur rendait bien neuf caractères.
+La leçon : sur cette app, **le panneau réseau du navigateur ne voit pas les
+écritures du store** ; la preuve de persistance se prend au miroir, puis au
+serveur après rechargement.
+
+### ③ SEPT SURFACES VERTES À L'ÉCRAN, SOUS NOM DIVERGENT
+
+État A relevé nom canonique, état B relevé espace finale, sur le build
+`index-Lp_bWvLv.js`, profil `Administrator` puis sélecteur
+`MITARBEITER-ANSICHT`. **Aucun compte n'a été réactivé.**
+
+| surface | site du code | ÉTAT A | ÉTAT B (l'espace) |
+| --- | --- | --- | --- |
+| `⭐ Du bist Sakra dieser Schicht (150 SA)` | `App.jsx` l.9197 | présent | **présent** |
+| `⭐ Team melden (Sakra)` + `Danel 200 ARB` + `🟢 anwesend / 🔴 abwesend` | l.9223 | présent | **présent** |
+| `📄 LN : fehlt · hochladen · digital erfasst ✓` (`darfLn`) | l.9240 | présent | **présent** |
+| `👥 Mit: Danel` — il n'est pas dans sa propre liste | l.9183 | présent | **présent** |
+| en-tête `T14-MA-B / Josan-Bahnbetrieb`, `4 Einsätze · 15:00 h`, `🌿 Freie Tage Mo 17 · Di 18 · Sa 22`, `NÄCHSTE SCHICHT in 1 Tag 21 Std` (`me = maByName`) | l.8512 | présent | **présent** |
+| `Lohn-Monat` legacy — `T14-MA-B 2 · 15:00 · 0,00 €` · `T4-MA-STORNO 1 · 4:00 · 88,00 €` · **`Summe 3 · 19:00 · 88,00 €`** | `monthH`, l.6886 | ces valeurs | **immobiles au centime** |
+| `Monat & Statistik` — `3 EINSÄTZE · 22:30 · 88,00 €` · **`AKTIVE MITARBEITER 2`** · `DOPPEL 0` · tableau `MITARBEITER (2)` | `perMA` | ces valeurs | **identiques** |
+
+Les deux `P1` de **DROIT** de la ligne sont donc **levés à l'écran** : le
+Sakra garde son droit de déposer le LN, et son panneau de constat de présence
+d'équipe reste ouvert, sous un nom que les Stammdaten écrivent autrement que
+le plan.
+
+⚠ **DEUX SURFACES DE LA LISTE NE SONT PAS PROUVABLES SUR CE SUJET, ET LE MOTIF
+EST DANS SA FICHE** : `T14-MA-B` a `sprache = "de"` et `tel = null`. La
+**langue** (`App.jsx` l.988) rend « de » des deux côtés par le repli
+`|| ui.lang || "de"` — le différentiel est **muet**, il ne prouve rien ; le
+lien **WhatsApp** (`telOf`, l.4906) part vide dans les deux états pour la
+même raison. Les jouer demande soit un autre sujet, soit de poser
+temporairement une langue et un téléphone `P-*` sur celui-ci. **Rien n'est
+déclaré prouvé.**
+
+### ④ LA HUITIÈME SURFACE A CÉDÉ — DÉFAUT `n°323`, ET IL ÉTAIT SUR LA MÊME CARTE
+
+État A, au-dessus des cartes de la semaine :
+
+> `⚠ Diese Schicht kam NACH deiner Bestätigung dazu: Fr 07:00-15:00 · P-RETEST192-SAKRA (bestätigt am 16.08.)`
+
+État B : **le bandeau n'existe plus.** Tout le reste de la carte est
+identique — c'est-à-dire que l'homme voyait, sur le même écran, sa Schicht du
+jour marquée **`NICHT BESTÄTIGT`**, en rouge, **sans la moindre explication**.
+
+Le §3.4 dit exactement l'inverse : « la confirmation groupée ne couvre que les
+Schichten présentes au moment du clic », et ce qui vient après **doit se voir
+des deux côtés — sans ça, le Mitarbeiter ne comprend pas pourquoi sa semaine
+redevient rouge après qu'il a tout confirmé, et la Disposition croit qu'il
+traîne alors qu'elle vient elle-même d'ajouter la Schicht.**
+
+### ⑤ LA RACINE, LUE AU CODE **ET** À LA DONNÉE
+
+`bestaetigung/logic.js` l.30 : la clé de semaine était le tag suivi du nom
+**brut**, à l'octet. Le nom servait de **clé**.
+
+Et la donnée le confirme sans ambiguïté. `state:conf2`, **version 43**, porte
+cinq clés ; l'une d'elles est **`"17.08-23.08.26_T14-MA-B"`** avec
+**`gedeckt.am = "2026-08-16T12:40:21.874Z"`** — très exactement le
+« bestätigt am 16.08. » lu à l'écran en état A. La couverture était là,
+écrite juste ; la clé demandée ne l'atteignait plus.
+
+Famille **(ii)** — une valeur que personne ne relit.
+
+Ce qui rend ce défaut instructif : dans `neueSeitBestaetigung`, **la ligne du
+dessus** interroge déjà le plan par `gleicherName` — le `n°320` l'avait
+élargie. **Cinq lignes plus bas**, la clé reprenait le nom brut. Et le
+balayage du `n°321` ne l'a pas vue parce qu'il cherchait des `map[name]` et
+des `x.name===`, **pas un gabarit de chaîne**.
+
+### ⑥ BALAYAGE DE FAMILLE — LE GABARIT, PAS LE FICHIER
+
+Motif cherché : **une clé « semaine + personne » fabriquée à deux endroits.**
+Sept sites dans quatre fichiers, tous sous la même autorité
+(`namensSchluessel`), tous dans le commit du défaut :
+
+1. `modules/bestaetigung/logic.js` l.30 — `wKey` — **le défaut mesuré** ;
+2. `modules/durchfuehrung/logic.js` l.29 — `dwKey` — même forme, **portée plus
+   lourde** : `durchfuehrungStatus` est lue à la SOURCE de toutes les listes
+   d'Einsätze et rend `zaehlt:false, lohn:false` ;
+3. `lib/woche.js` l.17 — la **demande** de la clé n° 2 ;
+4. et 5. `lib/woche.js` l.91 et l.94 — la **porte de la paie**
+   (`torBestaetigt`), qui demande la clé n° 1 ;
+6. et 7. `legacy/App.jsx` l.4897 et l.9016 — la **même entrée `state:conf`**,
+   écrite d'un côté avec le nom des **Stammdaten** (session du salarié) et de
+   l'autre avec le nom de la **cellule** (écran WhatsApp de la Disposition) ;
+   puis `App.jsx` l.9098, **trouvée par la sonde du banc** en cours d'écriture.
+
+**Sémantique inchangée** : `namensSchluessel` est `clean`. Les **cinq clés de
+production** sont rendues **octet pour octet** — rien à migrer, aucune donnée
+touchée ; seul s'élargit ce que la clé sait retrouver.
+
+**ÉCARTÉS, AVEC LEUR MOTIF** — un balayage qui ne dit pas ce qu'il laisse
+debout ne prouve rien :
+
+* `App.jsx` l.1889 / 1973 / 4923 / 4935 / 4941 / 4942 / 4955 (écran WhatsApp) :
+  la liste `names` est bâtie sur `weekEinsaetze`, donc **les deux bouts de la
+  clé viennent de la même source déjà `clean`**. Élargir n'y change rien et
+  brouillerait la lecture du correctif.
+* `bestaetigung/repository.js` l.417 / 423 (clé tag, nom, schichtKey) : clé de
+  **déduplication** dont les deux côtés sortent de `abwesenheitsKonflikte` —
+  **un seul fabricant**, aucune divergence possible.
+
+Les deux sont **gelés par une assertion positive** du banc.
+
+### ⑦ LE BANC — DEUX ÉTAGES, ROUGE-AVANT MESURÉ, SONDE PERMANENTE
+
+`src/modules/bestaetigung/__tests__/n323-die-woche-kannte-ihren-mann-nicht-mehr.test.js`,
+**21 cas**.
+
+* **UNIT** — `wKey`, `dwKey`, `neueSeitBestaetigung` par leur surface exportée ;
+  les cinq clés de production rendues à l'identique ; la sémantique bornée
+  (la **casse** reste deux hommes différents, un préfixe n'est pas un surnom).
+* **KETTE**, les vrais modules voisins, **une assertion dans chaque sens** :
+  *appelant vers module*, le plan réel (`weekEinsaetze`) alimente
+  `wochenStatus` puis `neueSeitBestaetigung` sous nom divergent et rend **le
+  bon objet** (l'identifiant du vendredi) ; *module vers consommateur*, un
+  constat écrit par la clé du module `durchfuehrung` **éteint `wirk.zaehlt`**
+  dans `weekEinsaetze` (450 minutes qui cessent de compter), et la porte de la
+  paie (`setBestaetigungsTor`) ouvre pour la Schicht couverte, ferme pour
+  l'autre.
+* **ROUGE-AVANT MESURÉ** : joué contre le code de `HEAD` (les quatre fichiers
+  remisés le temps de la course), le banc rend **13 échecs sur 21**.
+* **SONDE PERMANENTE** : le gabarit de la clé est balayé dans les quatre
+  sources ; toute occurrence dont le second segment est un nom de personne
+  **et** qui ne passe pas par `namensSchluessel` fait échouer le banc.
+  Elle a servi immédiatement : c'est **elle** qui a trouvé le septième site
+  (`App.jsx` l.9098), que la lecture humaine avait laissé passer.
+
+`eslint` **0** · `vitest` **8 933 / 8 933 sur 579 fichiers** · build
+`index-Cbfoui1p.js` · déploiement Version `0c18611f-2024-48a2-a007-519ffb4b27b8`
+· commit `dd3f621a`, poussé.
+
+### ⑧ RE-MESURE APRÈS DÉPLOIEMENT — CE QUI EST PRIS, ET CE QUI MANQUE
+
+Chunk relu au `script[src]` : **`index-Cbfoui1p.js`** (le piège du Service
+Worker a bien joué — la première navigation ne suffit pas).
+
+**PRIS — non-régression, nom canonique, sur le build déployé** : le bandeau
+`⚠ Diese Schicht kam NACH deiner Bestätigung dazu: Fr 07:00-15:00 ·
+P-RETEST192-SAKRA (bestätigt am 16.08.)` est **revenu**, et toute la carte du
+Sakra avec lui (`⭐ Du bist Sakra dieser Schicht (150 SA)`, `👥 Mit: Danel`,
+`⭐ Team melden (Sakra)` + `Danel 200 ARB`, `📄 LN : fehlt · hochladen`,
+`4 Einsätze · 15:00 h`).
+
+⚠ **MANQUE — et c'est tout ce qui manque** : (a) l'**état B′**, le bandeau
+sous nom **divergent** sur `index-Cbfoui1p.js` ; (b) le **balayage console
+`error` + réseau 4xx/5xx après déploiement**. Le navigateur MCP s'est figé
+juste après : **quatre délais consécutifs sur trois outils différents**
+(`browser_navigate` 60 s, `browser_evaluate` 306 s, `browser_tabs` 30 s, puis
+après 20 s d'attente `browser_tabs` 30 s) — le motif « port ouvert, backend
+mort » que la sonde TCP du superviseur ne peut pas voir. Drapeau
+`BROWSER-WEDGED` posé.
+
+### ⑨ ÉTAT DE LA PRODUCTION À LA FERMETURE DU TICK
+
+**PROPRE.** La restauration a été faite **avant** que le navigateur ne tombe,
+et **vérifiée au serveur après un rechargement complet** :
+`app:stammdaten` **version 283**, `T14-MA-B` = **8 caractères**, id
+`3r9br6e`, `sprache = de`. **Aucun flip ouvert, rien à restaurer.**
+
+Deux erreurs console relevées au début du tick,
+`net::ERR_QUIC_PROTOCOL_ERROR` sur `app:ui` et `state:anwesen` : ce sont des
+échecs de **transport** du navigateur, pas des réponses de l'application, et
+les deux clés se sont chargées à la navigation suivante. **Aucun défaut n'est
+nommé là-dessus** — la leçon du `n°271` vaut : un artefact d'outil n'est pas
+un défaut applicatif.
+
+### ⑩ CE QUI RESTE À LA LIGNE `P1` l.195
+
+Elle **reste `OPEN`**, curseur inchangé. Restent à jouer : l'**état B′** du
+`n°323`, le balayage **console + réseau** d'après déploiement, la pastille
+**`Σ h/W`** et l'avertissement **ArbZG**, le **classement de l'assistant**,
+les exports **CSV/DATEV** du `Lohn-Monat`, `chat` / `fahrgemeinschaft` / `ln`,
+le **deep-link cloche**, et les deux surfaces muettes sur ce sujet (**langue**
+et **téléphone**).
+
+⚠ **UNE CORRECTION DE MÉTHODE POUR LE PROCHAIN TICK, MESURÉE ICI** : la
+pastille `Σ h/W` a bien été relevée en état A (`Σ 22:30 h/W` pour `T14-MA-B`,
+`Σ 7:30 h/W` pour `Danel`, dans le bloc déplié du vendredi — ⚠ les blocs du
+`Wochenplan` sont **repliés** par défaut, aucun `input.k2-in.cell` n'existe
+avant de cliquer la carte). Mais `auslChip` reçoit **`nmC`**, c'est-à-dire
+`clean(pd.abgerechnet) || clean(pd.gemeldet)` — **le nom de la CELLULE**, et
+`weekAuslastung` indexe le même. **Les deux bouts viennent du plan : le flip
+des Stammdaten est SANS EFFET sur cette pastille.** La jouer exige de poser
+l'espace **dans la cellule du plan**, pas dans la fiche. Le même raisonnement
+vaut pour `ruheChip` et pour le classement de l'assistant : avant de rejouer
+une surface, vérifier **d'où viennent les DEUX bouts** de sa comparaison ou de
+sa clé — sinon on mesure un différentiel muet et on le prend pour une preuve.

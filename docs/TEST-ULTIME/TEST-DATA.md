@@ -834,3 +834,61 @@ le `PATCH app_state?key=eq.state%3Aunterkunft`.
   plan ni aux Anträge, et il est réversible d'une saisie. Le remettre
   **impérativement** dans le même tick — un nom divergent laissé en
   production prive un vrai salarié de son écran.
+
+---
+
+## RETEST `P1` l.195 — objets et semis (21.08.2026)
+
+### `P-RETEST192-SAKRA` — OBJET `P-*` **ADOPTÉ**, NON CRÉÉ PAR CE TICK
+
+| champ | valeur |
+| --- | --- |
+| type | Baustelle du plan, semaine `KW 34` `17.08-23.08.26` |
+| jour | **vendredi 21.08.2026** — « HEUTE » au moment de la mesure |
+| horaire | `07:00-15:00` (net 7:30) |
+| équipe | `T14-MA-B` en **`150 SA`** (Sakra) · `Danel` en `200 ARB` |
+| statut | `NICHT BESTÄTIGT` (`offen`) |
+| origine | **worker tué par le superviseur** avant toute consignation. Nom formé sur le curseur du tick (`RETEST192`). Aucun registre ne le connaissait — trouvé au premier balayage du `Wochenplan`, **adopté** au sens de la règle d'adoption du contrat. |
+| pourquoi il est nécessaire | les deux `P1` de DROIT de la ligne (`darfLn` l.9240 et le panneau « Team melden (Sakra) » l.9223) exigent un **Sakra** ET une Schicht **du jour**. Aucun autre objet de production ne réunit les deux. |
+| ménage | **CONSERVÉ VOLONTAIREMENT** — la ligne `P1` l.195 reste `OPEN` et le prochain tick en a besoin pour l'état B′ du `n°323`. À retirer quand la ligne se ferme. |
+
+### SEMIS DU TICK — LE FLIP D'IDENTITÉ
+
+| champ | valeur |
+| --- | --- |
+| levier | champ `NAME` de `T14-MA-B` (id `3r9br6e`), écran `Stammdaten` |
+| état d'origine | **8** caractères · `sprache = de` · `tel = null` |
+| état de mesure | **9** caractères (une espace finale) |
+| restauré | **OUI, dans le même tick**, AVANT que le navigateur ne tombe. Vérifié **au serveur après rechargement complet** : `app:stammdaten` **version 283**, **8** caractères. |
+| écritures | `app:stammdaten` v279 → v283 : une par frappe (`upd` appelle `setStammdaten` à chaque `onChange`), plus le bouton `Speichern`. **Aucun `PATCH` visible au panneau réseau** — voir le piège ci-dessous. |
+
+⚠ **PIÈGE DE MESURE, NEUF ET DURABLE — LE PANNEAU RÉSEAU NE VOIT PAS LES
+ÉCRITURES DU STORE.** Après la frappe, après le `blur` et après `Speichern`,
+`browser_network_requests` ne montrait **que des `GET`** sur `app_state`. Ne
+jamais en conclure que l'écriture a échoué : `sSet` passe par
+`window.storage.set`, dont la requête n'apparaît pas dans ce panneau. La
+preuve se prend en deux temps — **①** `localStorage['spiegel:app:<clé>']`,
+qui n'est écrit qu'**après** un `set` réussi (`lib/storage.js` l.170-176) ;
+**②** **rechargement complet**, puis relecture. Le corollaire compte autant :
+la phrase « ZÉRO écriture ce tick », qui revient dans plusieurs registres de
+la campagne appuyée sur le seul panneau réseau, **ne prouve rien** ; seule une
+relecture de version le prouve.
+
+⚠ **DEUXIÈME PIÈGE, D'ÉCRAN CETTE FOIS** : les blocs du `Wochenplan` sont
+**repliés** par défaut (vue `wm-card`). Tant qu'on n'a pas cliqué la carte du
+jour, `input.k2-in.cell` **n'existe pas dans le DOM** et les pastilles
+`Σ h/W` / ArbZG / note sont introuvables. Déplier avant de compter.
+
+### CE QUE LE FLIP NE PEUT PAS ATTEINDRE — À SAVOIR AVANT DE LE REJOUER
+
+Le flip pose la divergence **du côté des Stammdaten**. Il ne prouve donc que
+les surfaces dont **un** bout vient de la fiche et **l'autre** du plan. Trois
+surfaces de la ligne `P1` n'en sont pas :
+
+* `auslChip` / `ruheChip` / classement de l'assistant : **les deux bouts
+  viennent du plan** (`nmC = clean(pd.abgerechnet) || clean(pd.gemeldet)`,
+  et `weekAuslastung` indexe le même). Pour les jouer il faut poser l'espace
+  **dans la cellule**, pas dans la fiche.
+* la **langue** et le **téléphone** : `T14-MA-B` porte `de` et `null`, le
+  différentiel est muet — il faut un autre sujet, ou poser une langue et un
+  téléphone `P-*` temporaires.
