@@ -2959,3 +2959,49 @@ modifiée → **aucun PASS n'est marqué `STALE`**, et la traversée d'impact s'
 `uk-belegt-namenlos:*` restent **hors** de ce balayage. La première est posée par un
 **geste** du repository et n'a aucun endroit qui repasse devant l'ensemble des maisons ;
 la seconde n'a **aucun fait de clôture calculé**. Les deux restent en file `P3`.
+
+---
+
+## `n°317` — LE PLAFOND D'UN GESTE, LU AVANT LA QUESTION (RETEST `P3` l.178) · 21.08.2026
+
+**LE FAIT** : « ce geste peut-il aboutir ? ». Deux gestes, donc **deux faits distincts**,
+qu'il ne faut jamais confondre (le banc ⑤ le prouve en montrant qu'ils divergent sur le
+même objet).
+
+| fait | autorité (source unique) | écrivains du fait | déclencheur | consommateurs |
+|---|---|---|---|---|
+| « le Storno de cette ligne peut aboutir » | `logic.js#artikelStand(...).jeBaustelle[chantier]`, borné par `menge` | `repository#bewegungBuchen` (ausgabe / rueckgabe / transfert), `#ausgabeStornieren`, `#fehlschlagVerbuchen` | tout mouvement sur le couple (article, chantier) | ① **porte** `repository#ausgabeStornieren` l.583-584 (refuse) ② **écran** `MaterialVerfolgung.jsx` garde `if(!(rueck>0))` **[NŒUD NEUF]** ③ **annonce** de la boîte `n/gesamt` (`n°314`) ④ section **RÜCKGABEN OFFEN** via `#offeneRueckgaben` ⑤ KPI `#verfolgungKennzahlen` |
+| « cette remise a encore de la marchandise en route » | `logic.js#uebergabeUnterwegsMenge` | idem | idem | ① **porte** `repository#fehlschlagVerbuchen` l.437-439 ② **masque de rendu** `#uebergabeNochUnterwegs` (`n°311`) ③ **écran** garde `if(!(draussen>0))` **[NŒUD NEUF]** ④ veille des 14 jours `#fehlgeschlageneKandidaten` ⑤ carte du salarié (`n°312`) |
+
+**L'ARÊTE QUE CE TICK POSE** — et c'est la seule :
+
+    écran (avant la boîte)  ──lit──▶  MÊME plafond que la porte  ◀──lit──  porte (avant d'écrire)
+
+Le lecteur neuf est **en amont** de la question posée à l'utilisateur ; l'ancien reste en
+place, inchangé. Ce n'est donc pas un déplacement d'autorité mais un **second lecteur** de
+la même — et le banc ⑬ interdit qu'ils dérivent, en comparant le `e.message` de la porte
+**appelée** à la chaîne trouvée dans la source de l'écran.
+
+**L'ARÊTE QUE CE TICK RÉVÈLE, SANS LA CHANGER** — le recensement du ⓪ ne tient que parce
+qu'elle existe :
+
+    #artikelStand().jeBaustelle ──▶ #offeneRueckgaben ──▶ section « RÜCKGABEN OFFEN »
+                                └──▶ plafond du ↩ Storno de chaque ligne du Journal
+
+Les deux sections du **même écran** lisent la même carte. C'est ce qui a permis de compter
+**18 vivants / 21 morts sur 39** sans ouvrir 39 boîtes — et le banc ⑥ rejoue le croisement
+au calcul pour que la méthode soit prouvée, pas seulement utilisée.
+
+**NŒUDS IMPACTÉS PAR CE CHANGEMENT, ET CE QU'ILS DEVIENNENT** — `MaterialVerfolgung.jsx`
+est le **seul** fichier de code touché (`i18n.auto.js` est additif : +2 clés, aucune
+modifiée). Il est monté par `material/index.js` et `legacy/App.jsx`, et n'est consommé par
+aucune autre vue. **Aucune fonction exportée de `logic.js` ou `repository.js` n'est
+modifiée** → **aucun PASS n'est marqué `STALE`**, et la traversée d'impact s'arrête ici.
+Les bancs qui épinglent ce fichier (`n°148`, `n°261`, `n°311`, `n°312`, `n°314` ⑬) sont
+verts dans la suite complète.
+
+⚠ **ARÊTE VOLONTAIREMENT NON POSÉE** : « le plafond du Storno devrait-il être la part de
+CETTE remise plutôt que le stand de la POSITION ? ». Mesurée et nommée (banc ④ : sur un
+chantier portant deux remises dont une soldée, la soldée reste offerte — **parce que la
+porte fera pareil**). Le garde **suit** la porte ; changer ce fait-là déplacerait
+l'autorité et serait une autre unité, avec son propre différentiel d'écran.

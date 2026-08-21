@@ -1034,3 +1034,44 @@ contrat `P-L180-VERMIETER` (**BEENDET**, documenté — l'application interdit d
 Vertrag) avec son échéance `2026-08` **BEZAHLT** (aucun euro ouvert), et **2** avis
 `Unterkunft-Vertrag beendet: P-L180-VERMIETER`, annonces d'un **acte** réellement survenu,
 sans id déterministe donc hors de ce mécanisme.
+
+---
+
+## RETEST `P3` l.178 — **`n°317`** · LE MOTIF ÉTAIT EXIGÉ POUR UN GESTE REFUSÉ D'AVANCE · 21.08.2026
+
+| champ | valeur |
+|---|---|
+| **unité** | RETEST `P3` l.178 (le Storno de ligne fait taper un motif pour un geste qui sera REFUSÉ) + **DÉFAUT `n°317`**, deux sites |
+| **verdict** | ✅ **`PASS-JOUÉ`** |
+| **fraîcheur** | **FRESH** — les deux contre-épreuves rejouées **après** le déploiement, sur le chunk chargé |
+| **commit de preuve** | **`71b34075`** (code : correctif deux sites + banc + i18n) · registres : commit suivant du même tick |
+| **build chargé** | mesure sur **`index-DFwMJiC4.js`** → re-mesure sur **`index-CQiqk9cm.js`** (`Current Version ID 614afa1e-20bc-46c0-b594-959ed5a105e3`, étampe SW `CQiqk9cm`) |
+| **profil / écran** | **Administrator** (session Disposition, sélecteur de profils) · `Material` ▸ `📷 QR-Verfolgung` ▸ `🕓 Journal` et `📊 Übersicht` |
+| **fonctions traversées** | `material/logic.js#artikelStand` · `#offeneRueckgaben` · `#uebergabeUnterwegsMenge` · `#uebergabeNochUnterwegs` · `#mengeZahl` · `#normName` · `#verfolgungKennzahlen` · `#echtzeitUebersicht` · `material/repository.js#ausgabeStornieren` · `#fehlschlagVerbuchen` · `#bewegungBuchen` · `#bewegungLoeschen` (lu, écarté de la famille) · `MaterialVerfolgung.jsx` boîtes `↩ Storno` de ligne et `⚠ Nicht angekommen` |
+| **faits autoritaires** | « **ce Storno peut-il aboutir ?** » = `Math.min(menge, artikelStand().jeBaustelle[chantier]) > 0` · « **cette remise a-t-elle encore de la marchandise en route ?** » = `uebergabeUnterwegsMenge > 0` — **deux faits distincts, deux gestes distincts** ; chacun a désormais **deux lecteurs** (l'écran avant la question, la porte au moment d'écrire) et **un seul calcul** |
+| **valeurs citées** | Journal **118 lignes · 39 boutons `↩ Storno`** · `RÜCKGABEN OFFEN (2)` : `P-TEST40-Kegel/T12-C` **3 draußen**, `P-TEST40-Kegel/T12-A` **1 draußen** → **18 vivants / 21 morts (54 %)** · AVANT : boîte **`SH2 Scheibe · 0/4 · T10-BAU-CONFIRM`**, `Grund *`, `Stornieren` **disabled**, motif tapé, toast **« Nichts mehr draußen — bereits zurückgebucht »** · APRÈS : **aucune boîte**, **`champsMotif: 0`**, **même toast** · contre-épreuve APRÈS : **`P-TEST40-Kegel · 3/10 · T12-C`** + phrase de l'écart, boîte **intacte** · **39 boutons et 118 lignes avant comme après** · KPI `1 / 2 / 4 / 0` **immobiles** |
+| **empreinte de preuve** | `src/modules/material/components/MaterialVerfolgung.jsx` (deux gardes ajoutés) · `src/i18n.auto.js` (+2 clés × 5 langues) · `src/modules/material/logic.js` **NON touché** · `src/modules/material/repository.js` **NON touché** — *les deux portes sont l'autorité citée, pas modifiée* |
+| **bancs** | `n317-der-grund-wurde-fuer-ein-verweigertes-storno-verlangt.test.js` — **UNIT 6 + ÉCRAN 5 + KETTE 7 = 18 cas**, trois étages, frontières croisées dans les deux sens (⑫ appelle la vraie porte sur chaque pièce du décor ; ⑯ fait basculer le verdict par un vrai geste de comptoir, dans les deux sens) |
+| **suite complète** | `573/573` fichiers · `8 814/8 814` cas · `eslint` **0 octet** · build et deploy : codes de sortie lus **dans un fichier** (`BUILD_VERT`, `DEPLOY_VERT`) |
+| **corrélation** | **aucune** — aucun objet `P-*` créé, le défaut vivait dans le décor existant. Rien à nettoyer. |
+| **invariants touchés** | **`MATERIAL`** en **lecture seule** — **zéro écriture réseau**, sol rendu au chiffre près (`MENGE DRAUSSEN 4` avant/après) · **`SINGLE_SOURCE` RENFORCÉ** : « ce geste peut-il aboutir ? » passe de **1 lecteur à 2**, citant le **même mot** (banc ⑬ l'épingle en appelant la porte) · `MONEY`/`TIME`/`IDENTITY` hors champ · `STATUS` : **aucune transition** |
+| **santé** | console `error` (all) : **0 erreur, 0 avertissement** · réseau : **637 appels Supabase, 637 × `[200]`, 0 4xx/5xx**, aucun `/storage/`, et **ZÉRO écriture** (0 `PATCH`/`POST`/`PUT`/`DELETE`) — `app_state` 633, `app_config` 2, `profiles` 2 |
+| **Wortlaut** | **AUCUNE clause lue ce tick, et c'est volontaire** : la règle appliquée est celle que le module s'était donnée au `n°261` (« *on ne fait pas taper un motif pour un geste qui ne se produira pas* ») et la décision de campagne du 09.08 (« un refus exige son motif »). Aucune règle métier — ni euro, ni droit, ni rang. `docs/ANFORDERUNGEN-WORTLAUT.md` **ni lu ni écrit ni commité** |
+| **PASS invalidés** | **aucun.** `logic.js` et `repository.js` **intacts** → `n°261`, `n°311`, `n°312`, `n°314`, `n°148` reposent sur du code non touché. Le seul fichier de code modifié est un **composant** (`MaterialVerfolgung.jsx`), consommé par `material/index.js` et `legacy/App.jsx` seuls ; ses bancs voisins (`n147`, `n148`, `n261`, `n300`, `n305`, `n306`, `n308`–`n312`, `n314`) sont **verts dans la suite complète**, y compris `n314` ⑬ qui **épingle la forme littérale des deux boîtes dans ce fichier même**. `i18n.auto.js` est **additif** (+2 clés, aucune modifiée) |
+| **réserve ouverte par cette preuve** | **une**, écrite : le volet **Fehlschlag** du balayage de famille n'est **pas jouable à l'écran aujourd'hui** — **0 bouton `⚠ Nicht angekommen`** sur ce Journal (le masque du `n°311` les ferme tous), et sa fenêtre de péremption exigerait un second acteur écrivant entre le rendu et le clic. Prouvé **au banc** (⑧ source, ⑭ porte appelée). **Condition de levée** : un décor où une remise `depot` part puis rentre au comptoir **pendant** que l'écran reste ouvert |
+| **date** | 2026-08-21 |
+
+⚠ **PORTÉE EXACTE DE CETTE PREUVE.** Elle couvre de bout en bout, **à l'écran**, le
+**Storno de ligne** : le recensement des 39 boutons et de leur plafond, le défaut joué
+jusqu'au refus de la porte, le correctif, et **les deux contre-épreuves dans le même écran**
+— ce qui doit être refusé l'est **avant** la question, ce qui doit être offert l'est
+**intégralement**, et **aucun bouton n'a disparu**.
+
+Elle ne couvre **PAS** : ① le volet **Fehlschlag** à l'écran (réserve ci-dessus) ; ② le
+comportement dans la **fenêtre de course** elle-même (deux acteurs simultanés) — ni ici ni
+au banc, et c'est écrit ; ③ le fait que le plafond du Storno soit celui de la **POSITION**
+et non de la remise — **mesuré et nommé** (banc ④), **délibérément non changé** : le garde
+suit la porte, et modifier ce fait-là serait une autre unité, avec son propre différentiel.
+
+**AUCUN objet `P-*` créé, aucun semis, aucune écriture en production.**
+Captures : `docs/AUTOPILOT/local/l178-{a,b,c,d}-*.png` · réseau : `reseau-n317.txt`.

@@ -29066,3 +29066,260 @@ sélecteur : aucun effet sur la donnée.
 avis existants ; il n'écrit aucun texte. Rien à traduire.
 **`docs/ANFORDERUNGEN-WORTLAUT.md` : NI LU NI ÉCRIT NI COMMITÉ.** Aucune règle métier
 décidée : ni euro, ni droit, ni rang. `Q10`–`Q13` restent **ouvertes et gelées**.
+
+---
+
+## RETEST `P3` l.178 — « LE STORNO DE LIGNE FAIT TAPER UN MOTIF POUR UN GESTE QUI SERA REFUSÉ »
+
+**Mode RETEST (§7).** La file avait **3 `OPEN`**, toutes `P3` ; par priorité puis
+ordre de fichier (§8), la première est la **l.178**, ouverte par le `n°314` et
+laissée non tranchée. Curseur pris, mesuré, tranché, corrigé, déployé,
+re-mesuré. Défaut **`n°317`** · verdict **`PASS-JOUÉ`**.
+
+Chunk de mesure **`index-DFwMJiC4.js`** · chunk de re-mesure **`index-CQiqk9cm.js`**
+(Version ID `614afa1e-20bc-46c0-b594-959ed5a105e3`) · profil **Administrator** ·
+écran **Material › 📷 QR-Verfolgung › 🕓 Journal** et **📊 Übersicht**.
+
+### ⓪ LE RECENSEMENT QUE LA LIGNE RÉCLAMAIT — ET IL DIT « 21 », PAS « au moins une »
+
+La l.178 demandait, mot pour mot : « *recenser à l'écran combien de lignes du
+Journal portent un `↩ Storno` dont le plafond vaut 0* ». Fait, et le chiffre est
+sans appel.
+
+Le Journal porte **118 lignes** et **39 boutons `↩ Storno`**. Le plafond de
+chacun est `Math.min(menge, artikelStand().jeBaustelle[chantier])` — calculé au
+clic, l. ~964-966. Or la section « **RÜCKGABEN OFFEN** » du **même écran** liste
+EXACTEMENT les couples (article, chantier) dont ce `jeBaustelle` est positif :
+`offeneRueckgaben` (`logic.js` l.1407) itère `Object.entries(st.jeBaustelle)`, et
+`artikelStand` (l.699) n'y range **que** le strictement positif — un chantier
+soldé disparaît de la carte. **Les deux écrans lisent la même autorité.**
+
+Mesuré : « **RÜCKGABEN OFFEN (2)** » —
+`📦 P-TEST40-Kegel · 🚧 T12-C · **3 draußen** · seit 20.08.2026` et
+`📦 P-TEST40-Kegel · 🚧 T12-A · **1 draußen** · seit 21.08.2026`,
+accordés aux KPI `ARTIKEL DRAUSSEN **1**` · `BAUSTELLEN MIT MATERIAL **2**` ·
+`MENGE DRAUSSEN **4**` · `ÜBERFÄLLIG **0**`.
+
+Donc, ligne par ligne du Journal :
+
+| couple (article · chantier) | boutons `↩ Storno` | plafond | verdict |
+|---|---|---|---|
+| `P-TEST40-Kegel` · `T12-C` | 12 | **3** | VIVANT |
+| `P-TEST40-Kegel` · `T12-A` | 6 | **1** | VIVANT |
+| `SH2 Scheibe` · `P-TEST13-BAU` | 5 | **0** | MORT |
+| `SH2 Scheibe` · `T10-BAU-CONFIRM` | 4 | **0** | MORT |
+| `SH2 Scheibe` · `T11-BAU-NACHTRAG` | 1 | **0** | MORT |
+| `P-TEST40-Kegel` · `T12-B` | 7 | **0** | MORT |
+| `P-TEST40-Kegel` · `T6-BAU-AUSFALL` | 3 | **0** | MORT |
+| `P-TEST40-Kegel` · `T8-BAU-KASKADE` | 1 | **0** | MORT |
+| **total** | **39** | | **18 vivants · 21 morts** |
+
+**54 % des boutons `↩ Storno` de cet écran demandaient une phrase pour rien.**
+
+⚠ **CE RECENSEMENT N'A PAS OUVERT 39 BOÎTES, ET C'EST DIT.** Il croise deux
+lectures d'écran qui lisent la **même** autorité. Pour qu'il ne repose pas sur
+ma seule arithmétique, le banc **`n317` ⑥ rejoue le croisement au calcul** :
+pour chaque Ausgabe du décor, « figure dans `offeneRueckgaben` » et « plafond du
+Storno > 0 » sont **la même réponse**. La méthode est prouvée, pas seulement
+utilisée. Capture : `l178-a-rueckgaben-offen-2-paires.png`.
+
+### ① LE DÉFAUT, JOUÉ EN ENTIER PAR LES VRAIES PORTES
+
+Ligne `21.08.2026, 09:46 · ➡ Ausgabe · **SH2 Scheibe** · 4 · **T10-BAU-CONFIRM** ·
+Daniel Hebinger` — celle que la l.178 nommait. Clic sur `↩ Storno` :
+
+- la boîte s'ouvre : « **SH2 Scheibe · 0/4 · T10-BAU-CONFIRM** » — le nombre dit
+  vrai depuis le `n°314`, et la phrase sur la part restante ne sort pas (déjà
+  correct) ;
+- `Grund *`, bouton `Stornieren` **`disabled: true`** tant que rien n'est tapé —
+  le motif est bien `Pflicht` ;
+- motif tapé (`input.value` relu avant validation), `Stornieren` devient actif,
+  clic ;
+- toast capté à l'instant : « **Nichts mehr draußen — bereits zurückgebucht** »
+  (`material/repository.js` l.584).
+
+Après : **118 lignes, 39 boutons, aucune puce `storniert` sur la ligne**. Rien
+n'a été écrit — la prémisse de la l.178 est **exacte**, y compris son `P3` :
+c'est du temps volé, pas une perte. Capture :
+`l178-b-boite-0-sur-4-motif-pflicht.png`.
+
+**CONTRE-ÉPREUVE AVANT LE CORRECTIF**, pour savoir ce qui doit **survivre** :
+ligne `14.08.2026, 10:12 · P-TEST40-Kegel · **10** · T12-C` → la boîte annonce
+« **P-TEST40-Kegel · 3/10 · T12-C** » + « ⚠ Nur ein Teil ist noch draußen — nur
+diese Menge kehrt ins Lager zurück. ». Plafond **3**, geste **légitime**.
+Annulé par le vrai `Abbrechen`.
+
+### ② FAMILLE (i), PRISE PAR L'AUTRE BOUT
+
+Ce n'est pas une règle qui manque : la porte la tient, correctement, et refuse
+avec un motif. Ce qui manque, c'est de la **lire à l'endroit où l'utilisateur
+paie encore quelque chose** — sa phrase. Le fait est connu **avant** la question :
+`rueck` est calculé deux lignes plus haut, à la seconde du clic. Une porte de
+trop, dans ce sens-là : le contrôle est au bon endroit pour la donnée, au mauvais
+endroit pour la personne.
+
+### ③ LA DÉCISION — BRANCHE (a), ET POURQUOI (b) EST ÉCARTÉE
+
+La l.178 laissait le choix entre **(a)** refuser avant la question, comme le site
+de POSITION (`n°261`), et **(b)** masquer le bouton, comme le `n°311`. Tranché
+**(a)**, pour trois raisons **mesurées**, aucune esthétique :
+
+1. **`rueck` lit le stand de la POSITION**, pas la part de cette remise : il
+   **remonte** dès qu'une autre Ausgabe repart sur le même chantier. Un prédicat
+   de rendu est vieux d'un rendu — et **ce fichier l'écrit déjà noir sur blanc**
+   pour le Fehlschlag : « *relu À LA SECONDE DU CLIC, pas au rendu* ». Le banc
+   ⑯(b) le **joue** : sur un chantier soldé, un vrai `bewegungBuchen` rend le
+   Storno de l'**ancienne** ligne à nouveau offert, et la porte l'accepte.
+2. Masquer **21 boutons sur 39** d'un coup est exactement ce que le `n°311` a
+   appris à ne pas faire sans avoir mesuré qui les portait.
+3. Un bouton absent n'apprend rien. Le mot de la porte, lui, dit que le matériel
+   est **déjà rentré** — l'information utile. Décision de campagne du 09.08 :
+   « un refus exige son motif ».
+
+**DECISION** : refus avant la question, avec le mot de la porte, bouton conservé.
+**MOTIVE** : le plafond est une valeur qui remonte, donc seule une lecture au
+clic peut décider, et un refus doit dire pourquoi.
+
+⚠ **RIEN À DEMANDER À WILFRID** : aucune règle métier, aucun euro, aucun droit,
+aucun rang. C'est de l'implémentation, et la campagne a déjà la convention.
+
+### ④ LE CORRECTIF — LE MOT DE LA PORTE, PAS UNE PARAPHRASE
+
+`MaterialVerfolgung.jsx`, entre le calcul du plafond et l'appel à `frage` :
+
+    if(!(rueck>0))return toast&&toast(tt("Nichts mehr draußen — bereits zurückgebucht"),"warn");
+
+La chaîne est **celle de la porte**, mot pour mot — une seule règle, deux
+lecteurs, exactement ce que le `n°314` a fait pour l'annonce. Le banc ⑬ l'épingle
+en **appelant** la porte et en comparant son `e.message` à la chaîne trouvée dans
+la source : si l'un des deux dérive un jour, le banc rougit.
+
+### ⑤ BALAYAGE DE FAMILLE — 28 BOÎTES INSPECTÉES, QUATRE PORTENT UN PLAFOND
+
+Motif structurel : « **une boîte à motif OBLIGATOIRE ouverte sans condition
+devant une porte qui refuse sur un PLAFOND de quantité** ». Recensé sur les
+**28** occurrences de `pflicht:true` de tout `src/` (hors bancs). Quatre portent
+un plafond, toutes dans ce module :
+
+| site | plafond | état |
+|---|---|---|
+| `↩ Storno` de LIGNE | `Math.min(menge, jeBaustelle)` | **DÉFAUT — corrigé** |
+| `⚠ Nicht angekommen` (Fehlschlag) | `uebergabeUnterwegsMenge` | **DÉFAUT — corrigé, même commit** |
+| `✕ Ganze Position stornieren` | `stornoReichweite().menge` | déjà correct (`n°261`) |
+| `🗑` journalLoeschen / journalLeeren | — | **hors famille, vérifié** |
+
+Le **Fehlschlag** a la même forme : le bouton est masqué au rendu depuis le
+`n°311`, mais `draussen` est **relu au clic** et peut être tombé à zéro
+entre-temps ; la porte (repository l.438) refuserait alors **après** le motif.
+Garde ajouté, avec son propre mot. **Hors famille, vérifié** : `bewegungLoeschen`
+(repository l.301-309) n'a **aucun** plafond et ne refuse jamais — une boîte dont
+la porte ne refuse pas n'a rien à anticiper.
+
+### ⑥ RE-MESURE — LE DIFFÉRENTIEL DANS LE MÊME ÉCRAN, DEUX CLICS D'ÉCART
+
+Sur `index-CQiqk9cm.js`, même onglet, même session :
+
+- **MORT** (`SH2 Scheibe · 4 · T10-BAU-CONFIRM`) → **aucune boîte**
+  (`boiteOuverte: false`), **`champsMotif: 0`**, toast
+  « **Nichts mehr draußen — bereits zurückgebucht** ». **Même refus, zéro
+  frappe.** Rejoué **une seconde fois** : deux toasts cumulés, toujours zéro
+  boîte. Capture `l178-c-refus-avant-la-question.png`.
+- **VIVANT** (`P-TEST40-Kegel · 10 · T12-C`) → la boîte s'ouvre **inchangée** :
+  « **P-TEST40-Kegel · 3/10 · T12-C** », « ⚠ Nur ein Teil ist noch draußen… »,
+  `Grund *`, `Stornieren` **`disabled`**. **Aucun toast ajouté.** Capture
+  `l178-d-contre-epreuve-boite-3-sur-10.png`. Annulé par `Abbrechen`.
+- **ET LES 39 BOUTONS SONT TOUJOURS LÀ**, sur **118 lignes** : rien n'a été
+  masqué. C'était tout le point de la décision.
+
+### ⑦ SOL RENDU, SANTÉ MESURÉE
+
+KPI et sections **identiques avant et après** : `ARTIKEL DRAUSSEN **1**` ·
+`BAUSTELLEN MIT MATERIAL **2**` · `MENGE DRAUSSEN **4**` · `ÜBERFÄLLIG **0**` ·
+`RÜCKGABEN OFFEN (2)` (`T12-C · 3 draußen`, `T12-A · 1 draußen`) ·
+`ECHTZEIT-ÜBERSICHT — MATERIAL (30)`.
+
+Console `all` niveau `error` : **0 erreur, 0 avertissement**.
+Réseau : **637 appels Supabase, 637 × `[200]`, ZÉRO 4xx/5xx**, aucun `/storage/` —
+`app_state` **633**, `app_config` **2**, `profiles` **2**. Et **ZÉRO écriture** :
+aucun `PATCH`, aucun `POST`, aucun `PUT`, aucun `DELETE`. Un refus n'écrit rien,
+avant comme après ; ce qui change est uniquement ce que l'utilisateur paie.
+Capture réseau : `docs/AUTOPILOT/local/reseau-n317.txt`.
+
+### ⑧ LE BANC — TROIS ÉTAGES, 18 CAS
+
+`src/modules/material/__tests__/n317-der-grund-wurde-fuer-ein-verweigertes-storno-verlangt.test.js`
+
+- **UNIT (6)** — le plafond de chaque geste par la surface exportée de
+  `logic.js` ; le piège nommé (④ : deux remises sur le même chantier, la
+  soldée reste offerte **parce que la porte fera pareil** — pour que personne ne
+  « corrige » plus tard le garde vers une part par remise sans changer la porte) ;
+  et **⑥ le recensement d'écran refait au calcul**.
+- **ÉCRAN (5)** — la source porte le refus **AVANT** `frage`, dans les **deux**
+  gestes ; **aucun bouton n'a été masqué** (la condition de rendu du Storno reste
+  celle des droits et de l'état de la ligne, sans rien de quantitatif) ; le
+  précédent du `n°261` est intact ; **i18n** dans les six langues.
+- **KETTE (7)** — les **vraies** portes du repository, dans les deux sens.
+  ⑫ **l'assertion centrale** : sur **chaque** Ausgabe du décor, `écran` et
+  `porte` rendent le **même** verdict — la porte est **appelée**, jamais relue.
+  ⑬ l'écran **cite** le mot de la porte. ⑭ le Fehlschlag, même accord, avec son
+  propre mot, contre-épreuve comprise. ⑮ le geste **légitime** passe encore et
+  booke ses 3 pièces. ⑯ un vrai `bewegungBuchen` fait **basculer** le verdict
+  dans les **deux** sens. ⑰ `NO-REENTRY` : trois refus d'affilée laissent le
+  magasin **octet pour octet identique**. ⑱ invariant `MATERIAL` :
+  `imLager + draussen = bestand` à chaque pas.
+
+`eslint` sur les 3 fichiers touchés → **fichier de sortie VIDE (0 octet)**.
+Suite complète : **573 fichiers, 8 814 cas** — soit **+1 fichier, +18 cas**
+(572→573 ; 8 796→8 814), **aucune régression**.
+
+⚠ **CE QUE LES ÉTAGES ⑦ ⑧ ⑨ PROUVENT, ET COMMENT** : ce sont des assertions
+**sur la source** (le fichier est lu par `readFileSync`, comme aux `n°288`,
+`n°291`, `n°314`). Elles ne peuvent pas passer sans le correctif — elles
+cherchent une ligne littérale **entre deux ancres**, donc elles prouvent aussi
+l'**ORDRE** : le refus est avant `frage`, pas après. Elles ne remplacent pas la
+mesure d'écran du ⑥, elles la **verrouillent** contre un retour en arrière.
+
+### ⑨ RÉSERVE ÉCRITE — LE VOLET FEHLSCHLAG N'EST PAS JOUABLE AUJOURD'HUI
+
+Mesuré sur ce même Journal : **0 bouton `⚠ Nicht angekommen`**. Le masque du
+`n°311` les ferme tous — aucune Übergabe n'est encore en route (cohérent avec
+`MENGE DRAUSSEN 4`, deux positions sans remise ouverte). Je ne peux pas ouvrir
+une boîte qui n'existe pas, et la fenêtre de péremption que le garde couvre
+exigerait **un second acteur écrivant entre mon rendu et mon clic**.
+Prouvé **au banc seulement** (⑧ source, ⑭ porte appelée).
+**Condition de levée** : un décor où une remise `depot` part, puis rentre au
+comptoir **pendant** que l'écran reste ouvert. Écrit, pas déguisé en `PASS`.
+
+### ⑩ INVARIANTS, OBJETS, INSTRUMENTATION
+
+- **`MATERIAL`** : engagé en **lecture seule** — zéro écriture réseau, sol rendu
+  au chiffre près. `MONEY`, `TIME`, `IDENTITY` hors champ. `STATUS` : aucune
+  transition, aucune ligne marquée. **`SINGLE_SOURCE` RENFORCÉ** : « ce Storno
+  est-il possible ? » passe de **1 lecteur à 2** (l'écran **et** la porte) lisant
+  la **même** règle et citant le **même** mot ; le banc ⑬ l'épingle à la source.
+- **AUCUN objet `P-*` créé** : le défaut vivait dans le décor existant, aucun
+  semis n'a été nécessaire, rien à nettoyer.
+- **INSTRUMENTATION** : aucun `import('/src/…')`, aucune variable sur `window`,
+  aucun `addInitScript`. Les `browser_evaluate` sont des **lectures de DOM** ;
+  les seuls écrits sont des attributs `data-mk*` de **ciblage** et un
+  `MutationObserver` sur `.toasts` qui recopie le texte d'un toast dans un
+  attribut `data-mktoast` — sans effet sur l'état React ni sur la donnée, et
+  effacés au rechargement. **Tous les gestes métier sont de vrais clics et de
+  vraies frappes**, valeurs relues à `input.value` avant validation.
+- **I18N** : **deux** chaînes allemandes neuves passent désormais par `tt()`
+  (elles n'existaient qu'en `err.message` brut) — livrées en **de, fr, en, tr,
+  pl, ro**, et le banc ⑪ le vérifie langue par langue.
+- **`docs/ANFORDERUNGEN-WORTLAUT.md` : NI LU NI ÉCRIT NI COMMITÉ.**
+  `Q10`–`Q13` restent **ouvertes et gelées**.
+
+### ⑪ FIN DE TICK — LE NAVIGATEUR S'EST FIGÉ APRÈS LA PREUVE
+
+Le seul geste restant était un rechargement de confort pour effacer
+l'instrumentation. **Trois expirations consécutives sur trois outils
+différents** (`browser_navigate` 60 s, `browser_evaluate` 300 s, `browser_tabs`
+30 s), avec attente entre chacune : la signature « port ouvert, backend mort »
+que le contrat décrit. Drapeau `docs/AUTOPILOT/local/BROWSER-WEDGED` levé pour
+que `ensure-browser-server.ps1` force le redémarrage avant le worker suivant.
+**AUCUNE mesure n'est perdue** : tout ce qui précède a été lu à l'écran **avant**
+le blocage, et un redémarrage efface l'instrumentation aussi bien qu'un
+rechargement. Le tick est clos sur sa preuve, pas sur un espoir.

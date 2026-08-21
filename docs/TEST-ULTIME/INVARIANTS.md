@@ -2621,3 +2621,41 @@ Restent `uk-belegt-namenlos` (fait de clôture **non calculé** — on n'invente
 condition) et les deux orphelins `uk-kap:FINALTEST-UK-02` (**re-mesurés présents avant et
 après**, hors d'atteinte d'un retrait au geste). **Ériger cette phrase en invariant global
 de la campagne reste une décision de portée — elle n'est toujours pas prise ici.**
+
+---
+
+## `n°317` — RETEST `P3` l.178 · 21.08.2026
+
+**`MATERIAL` — ENGAGÉ EN LECTURE SEULE, ET PROUVÉ PAR L'ABSENCE.** Le geste corrigé est un
+**refus** : il n'écrit rien, ni avant ni après le correctif. Ce n'est pas une déduction,
+c'est une mesure — **637 appels Supabase, 637 × `[200]`, et ZÉRO écriture** (aucun `PATCH`,
+`POST`, `PUT` ni `DELETE`) sur toute la fenêtre du tick, gestes compris. Le sol est rendu
+au chiffre près : `ARTIKEL DRAUSSEN 1` · `BAUSTELLEN MIT MATERIAL 2` · `MENGE DRAUSSEN 4` ·
+`ÜBERFÄLLIG 0` · `RÜCKGABEN OFFEN (2)` (`T12-C · 3`, `T12-A · 1`), **identiques avant et
+après**. Au banc, `imLager + draussen = bestand` est revérifié à chaque pas (cas ①, ⑮, ⑯,
+⑱), y compris après trois refus consécutifs (⑰, magasin **octet pour octet identique**).
+
+**`SINGLE_SOURCE` — RENFORCÉ.** « Ce geste peut-il aboutir ? » passe de **un lecteur à
+deux** : la porte, qui décide au moment d'écrire, et l'écran, qui décide avant de poser sa
+question. Les deux lisent **le même calcul** et citent **le même mot**. Aucun second juge
+n'a été créé : le garde de l'écran ne recalcule pas la règle autrement, il reproduit
+exactement `Math.min(menge, jeBaustelle)` — et le banc ⑬ l'épingle en **appelant** la porte
+et en comparant son `e.message` à la chaîne trouvée dans la source. Deux formulations qui
+divergeraient un jour, c'est un utilisateur à qui l'on annonce une chose et à qui l'on en
+fait une autre.
+
+**`STATUS` — AUCUNE TRANSITION.** Rien n'est passé de `aktiv` à `storniert` ni à
+`fehlgeschlagen` : le Journal porte **118 lignes et 39 boutons avant comme après**, et la
+ligne visée n'a **aucune** puce `storniert`.
+
+**`MONEY` / `TIME` / `IDENTITY`** — hors champ : aucun euro, aucune heure, aucune personne.
+
+⚠ **L'INVARIANT NON ÉCRIT QUE CE TICK APPROCHE, SANS L'ÉRIGER.** « Une porte offerte est
+une porte qui peut s'ouvrir » — c'est-à-dire : *l'application ne réclame rien à
+l'utilisateur (une phrase, un fichier, une confirmation) pour un geste dont elle sait déjà
+qu'il n'aboutira pas*. Deux sites l'honorent depuis le `n°261`, deux de plus depuis
+aujourd'hui. Le balayage des **28** boîtes `pflicht:true` de `src/` montre que les autres
+n'ont **pas de plafond** derrière elles : la question ne se pose donc pas pour elles
+aujourd'hui. **Ériger cette phrase en invariant global de la campagne reste une décision de
+portée — elle n'est pas prise ici**, parce qu'un invariant qui ne serait vérifiable que
+site par site, à la main, n'en est pas un.
