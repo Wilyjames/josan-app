@@ -2773,3 +2773,26 @@ elle déplace un chiffre d'argent sans qu'aucun défaut n'existe.
 badge **90** / items **171** / `ZU ERLEDIGEN` **43** / `namenlos` **0**.
 
 `STATUS`, `TIME`, `MATERIAL` : hors champ, aucune transition, aucune heure, aucun stock.
+
+## 21.08 · `n°320` — IDENTITY et TIME prouvés à l'écran, MONEY explicitement NON
+
+* **`IDENTITY`** — **RÉTABLI et prouvé POSITIVEMENT.** Le même homme,
+  `T14-MA-B` (id `3r9br6e`), était **deux hommes** selon le module : le plan
+  (`einsatzsteuerung#maSuchen`) le reconnaissait, la Verwaltung
+  (`abwesenheit#abwesenheitsListe`) affichait ses congés, et **son propre
+  écran** ne le trouvait nulle part. Après correctif, les trois désignent le
+  même id — mesuré à l'écran et asserté au banc dans les deux sens (KETTE
+  ⑮ ⑯ ⑰ ⑱).
+* **`TIME`** — **RÉTABLI.** `3 Einsätze · 15:00 h` retrouvés là où l'écran
+  annonçait `0 Einsätze · 0:00 h` **et** proposait « genieß die freie Zeit »
+  pour des journées planifiées. Aucune heure n'a été créée ni détruite : la
+  même donnée, rendue visible par celui qui doit la faire.
+* **`MONEY`** — ⚠ **NON PROUVÉ À L'ÉCRAN, ET C'EST DIT.** `maByName` décide
+  du matricule DATEV et du **droit aux Zuschläge** (`zuschlaegeErlaubt`), et
+  `printLohnabrechnung` produit le bulletin : les deux sont corrigés et verts
+  au banc, **aucun n'a été rejoué**. Ligne `P1` de la `RETEST-QUEUE`.
+* **`SINGLE_SOURCE`** — **OUVERT**, précisé : trois définitions de « est-ce
+  le même homme ? » coexistent (`format.js` sensible à la casse,
+  `kraftstoff/hooks.js` et `einsatzsteuerung/logic.js` insensibles).
+  Condition de levée : **`Q15`**.
+* `MATERIAL`, `STATUS` : hors champ de ce défaut.

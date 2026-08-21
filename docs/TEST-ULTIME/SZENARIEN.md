@@ -29953,3 +29953,150 @@ Instrumentation : aucun `import('/src/…')`, aucune variable posée sur `window
 `browser_run_code_unsafe`. Les `browser_evaluate` sont des **lectures de DOM** et les trois
 seuls clics (profil, menu, onglet, cloche) sont de vrais clics. Capture :
 `docs/AUTOPILOT/local/l186-cloture-worker28.png`.
+
+---
+
+## RETEST `P2` l.188 — « Kraftstoff garde sa PROPRE réponse à *est-ce le même homme ?* » → DÉFAUT `n°320`
+
+**21.08.2026 · CLOS · `PASS-JOUE` · fraîcheur `FRESH`.**
+Adoption : le tick précédent avait été tué par le superviseur en laissant
+`src/lib/woche.js` et `src/modules/kraftstoff/hooks.js` modifiés. Diff lu,
+travaux cohérents et attribuables (bannières `DÉFAUT n°320`) : ADOPTÉS et
+menés à terme ici.
+
+### ① LA LIGNE DEMANDAIT UNE MESURE, PAS UNE CORRECTION — ET LA MESURE A RÉPONDU
+
+Recensement exhaustif, production, chunk `index-DagRsHRv.js`, lecture seule
+sur l'état chargé par la page : **11 semaines**, **69 Mitarbeiter**,
+**6 noms de cellule distincts**. Résultats :
+
+* noms de cellule portant une espace surnuméraire : **0**
+* noms des Stammdaten portant une espace surnuméraire : **0**
+* cellules divergeant d'un nom canonique **par la seule casse** : **0**
+* cellules sans Mitarbeiter correspondant : **2** (`P-TEST13-MA`,
+  `P-TEST13-ABR` — résidus de campagne, pas des divergences)
+
+**La tolérance `toLowerCase()` de Kraftstoff est donc INERTE aujourd'hui :
+personne ne lui doit sa place.** Et la question posée est bien **le même
+fait** des deux côtés (nom de cellule de plan ⇄ nom canonique des
+Stammdaten) — pas deux concepts. Troisième constat, décisif : `modules/
+einsatzsteuerung/logic.js` l.46, l'autorité que l'app s'est donnée pour dire
+QUI occupe une cellule, normalise **elle aussi en minuscules**. Sur ce champ,
+c'est `gleicherName` qui est **la minorité**.
+
+**Décision : AUCUNE.** Aligner dans un sens retirerait à un salarié ses
+Schichten (donc sa demande de carburant), dans l'autre élargirait la
+reconnaissance de toute l'app. Les deux touchent « qui a droit à quoi » →
+**`Q15` ouverte à Wilfrid, sujet GELÉ**, `kraftstoff/hooks.js` NE BOUGE PAS
+et porte le motif du gel au-dessus de sa définition.
+
+### ② CE QUE LA MESURE A TROUVÉ EN CHEMIN — LE DÉFAUT `n°320`
+
+En recensant les sites, deux comparaisons de `src/lib/woche.js` se sont
+révélées **fausses au sens du n°319**, sur le chemin le plus visible de
+l'application : **l'écran du salarié**.
+
+* `nextShifts` l.630 comparait `e.name === name` **à l'octet près**, alors
+  que `weekEinsaetze` l.247 `clean` DÉJÀ le côté cellule et que le nom
+  canonique arrive BRUT. Trois lecteurs, tous son propre écran : sa liste de
+  Schichten, le bloc `NÄCHSTE SCHICHT`, et `buildICS` — le calendrier de son
+  téléphone.
+* `buildAbsences`/`isAbsent` l.536-541 bâtissaient la clé sur des noms BRUTS
+  **des deux côtés**.
+
+**FAMILLE (i)** — une porte de trop. Et la convention EXISTAIT :
+`einsaetzeImZeitraum` l.389, dans CE fichier, sur CETTE donnée, répondait
+déjà `clean`.
+
+### ③ LE ROUGE, MESURÉ EN PRODUCTION — PAS AU BANC
+
+Différentiel A → B → A joué à l'écran sur `T14-MA-B` (id `3r9br6e`), via la
+`👁 Nur-Ansicht` de l'Administrator (les comptes salariés sont désactivés).
+**Une seule chose changée** par l'écran Stammdaten : une espace finale au nom
+canonique (`PATCH app_state?key=eq.app%3Astammdaten&version=eq.267 → [200]`).
+Le plan n'a pas bougé d'un caractère.
+
+| mesure | ÉTAT A | ÉTAT B (le rouge) |
+|---|---|---|
+| KW 34 · compteur | `3 Einsätze · 15:00 h` | **`0 Einsätze · 0:00 h`** |
+| KW 34 · `NÄCHSTE SCHICHT` | `P-TEST48-ZUSCHLAG · So 23.08 · 18:00-02:00` | **bloc absent** |
+| KW 34 · `Freie Tage` | 4 (Mo, Di, Fr, Sa) | **7 (Mo → So)** |
+| KW 34 · cartes du jour | 3 (19, 20, 23) | **0** |
+| KW 35 · `ABWESEND` | 2 (Mo 24, Fr 28) | **0** |
+| KW 35 · `KRANK` | 3 (Di 25 → Do 27) | **0** |
+| KW 35 · `Freie Tage` | 2 (Sa, So) | **7 (Mo → So)** |
+
+Et l'écran **ne dit rien**. Il écrit même, en toutes lettres :
+« *Diese Woche hast du keine Einsätze — genieß die freie Zeit. 🌿* » à un
+homme qui a **trois Schichten au plan**, et il efface un **Urlaub** et une
+**Krankmeldung APPROUVÉS** que la Verwaltung, elle, continue d'afficher.
+
+### ④ LE PREMIER CORRECTIF ÉTAIT INCOMPLET — ET C'EST L'ÉCRAN QUI L'A DIT
+
+Déployé (`index-B1XY9Vvj.js`), rejoué **avec le nom encore divergent** :
+`NÄCHSTE SCHICHT` **revenait** — et la SEMAINE **restait vide**
+(`0 Einsätze`, sept `Freie Tage`, aucune carte). Le banc était vert. Seul le
+rejeu à l'écran a montré que la famille n'était pas refermée.
+
+Cause : `App.jsx` l.8943, `const eins = all.filter(e => e.name === name)` —
+le MÊME défaut, dans `MaPlan`, et c'est lui qui pilote tout l'affichage de la
+semaine. **Balayage structurel** alors mené sur tout `src/` :
+
+| fichier | sites | ce qui était en jeu |
+|---|---|---|
+| `lib/woche.js` | 3 | `nextShifts`, `absKey` (dépôt + question) |
+| `legacy/App.jsx` | 8 | `MaPlan`, `MaStunden`, **le bulletin de paie**, deep-link cloche, ses Anträge, vue trimestrielle, `👥 Mit:` ×2 |
+| `lib/lohn.js` | 1 | **`maByName`** — matricule DATEV **et droit aux Zuschläge** |
+| `lib/planNachricht.js` | 3 | le message WhatsApp remis au salarié |
+| `modules/ln/logic.js` | 7 | qui répond du Leistungsnachweis |
+| `modules/chat/logic.js` | 3 | quels fils de Schicht il voit |
+| `modules/bestaetigung/*` | 4 | ce qu'il doit confirmer |
+| `components/MaSearch.jsx` | 1 | sa recherche globale |
+
+**LE REVERS DE LA FAMILLE, mesuré lui aussi à l'écran** : sous le nom
+divergent, `👥 Mit: T4-MA-STORNO, **T14-MA-B**` — l'homme figurait parmi ses
+propres collègues, parce que l'exclusion `x.name !== name` était elle aussi à
+l'octet près. Huit sites `!==` corrigés dans le même commit.
+
+**Ce que ce correctif ne fait PAS, et c'est asserté au banc** : `gleicherName`
+reste **sensible à la casse**. Élargir inventerait une règle métier — c'est
+`Q15`, et elle appartient à Wilfrid.
+
+### ⑤ LE VERT, MESURÉ EN PRODUCTION, LE NOM TOUJOURS DIVERGENT
+
+Chunk `index-Chynl7-H.js` (Version `ad645544-a3e9-4620-9992-2c294aaddf4f`),
+**relu au `script[src]`** — le premier rechargement rendait encore l'ancien
+chunk, il a fallu le vérifier deux fois avant de mesurer.
+
+* KW 34 : `3 Einsätze · 15:00 h` · `NÄCHSTE SCHICHT P-TEST48-ZUSCHLAG ·
+  So 23.08 · 18:00-02:00 · 100 SI` · `Freie Tage` **4** · les 3 cartes ·
+  `Mit: T4-MA-STORNO` ×2 (**il n'est plus son propre collègue**)
+* KW 35 : `ABWESEND` **2** · `KRANK` **3** · `Freie Tage` **2**
+* console niveau `error` : **0**
+
+### ⑥ RESTAURATION ET CONTRE-ÉPREUVE
+
+Nom remis à `"T14-MA-B"` (**8 caractères**, relu à `input.value`) —
+`PATCH …version=eq.268 → [200]`. **État A retrouvé au caractère près** :
+KW 34 `3 Einsätze · 15:00 h`, `Mit: T4-MA-STORNO` ×2, `Freie Tage` Mo/Di/Fr/Sa ;
+KW 35 `0 Einsätze · 0:00 h`, `ABWESEND`/`KRANK` en place, `Freie Tage` Sa/So.
+**Aucun résidu `P-*` laissé par ce tick.**
+
+### ⑦ VALIDATION
+
+`eslint` **0** sur les 11 fichiers touchés · `vitest` **576 fichiers /
+8 873 cas verts** · banc `n320` **23/23** · **ROUGE-AVANT MESURÉ** : le même
+banc joué contre `woche.js` d'avant le correctif → **9 cas sur 22 tombent**,
+dont les deux étages KETTE et les deux gardes de source · build propre ·
+`npm run deploy` **Success** ×3 · chunk vérifié à chaque fois.
+
+### ⑧ CE QUI N'EST PAS COUVERT, ET N'EST PAS DÉGUISÉ
+
+* **Un seul écran a été rejoué** : celui du salarié (`Plan`). Les autres
+  surfaces du balayage — bulletin de paie PDF, message WhatsApp, LN, chat,
+  Bestätigung, `MaSearch`, vue trimestrielle — sont **corrigées, vertes au
+  banc et à la suite, mais NON rejouées à l'écran sous un nom divergent**.
+  Ligne `P1` ouverte à la file pour cela.
+* **`maByName` touche l'ARGENT** (matricule DATEV, droit aux Zuschläge) et
+  n'a **pas** été rejouée à l'écran. C'est le motif `P1` de cette ligne.
+* La casse (`Q15`) reste **ouverte et gelée**.

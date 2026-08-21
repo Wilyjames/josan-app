@@ -1149,3 +1149,21 @@ pour décider **quelles Schichten un salarié voit**. Le banc ⑩ ne l'a pas vu 
 n'épingle que les `export const`. **Condition de levée** : la ligne `P2` neuve de
 `RETEST-QUEUE`, qui doit d'abord **mesurer** si les deux comparent le même fait — aligner à
 l'aveugle **retirerait** à Kraftstoff une tolérance qu'il a aujourd'hui.
+
+| `RETEST P2 l.188` → **`n°320`** | RETEST | **`PASS-JOUE`** | **`FRESH`** | commit du tick (21.08) | build `index-Chynl7-H.js` · Version `ad645544-a3e9-4620-9992-2c294aaddf4f` | profil **Administrator** → `👁 Nur-Ansicht` de `T14-MA-B` (id `3r9br6e`) ; écran `Plan`, KW 34 et KW 35 | `lib/woche.js#nextShifts` · `#buildAbsences` · `#isAbsent` · `#absKey` · `#einsaetzeImZeitraum` · `#buildICS` · `lib/format.js#gleicherName` · `lib/lohn.js#maByName` · `modules/einsatzsteuerung/logic.js#maSuchen` · `modules/abwesenheit/logic.js#abwesenheitsListe` · `#heuteAbwesend` · `legacy/App.jsx#MaPlan` | KW 34 `3 Einsätze · 15:00 h` · `NÄCHSTE SCHICHT P-TEST48-ZUSCHLAG So 23.08 18:00-02:00 · 100 SI` · `Freie Tage` 4 · `Mit: T4-MA-STORNO` ×2 ; KW 35 `ABWESEND` 2 · `KRANK` 3 · `Freie Tage` 2 | `woche.js` (nextShifts + absKey), `App.jsx` (MaPlan/MaStunden/Lohnabrechnung/Anträge/Quartal/Mit ×2), `lohn.js#maByName`, `planNachricht.js`, `ln/logic.js`, `chat/logic.js`, `bestaetigung/*`, `MaSearch.jsx`, `format.js#gleicherName` | banc `src/lib/__tests__/n320-sein-eigener-plan-verschwand-vor-seinen-augen.test.js` **23/23**, rouge-avant **9/22** · captures `n320-A-vorher-kw35`, `n320-B-rot-kw34`, `n320-B-rot-kw35`, `n320-C-gruen-kw35` (21.08) |
+
+⚠ **PORTÉE EXACTE DE CETTE ENTRÉE, ET SA RÉSERVE.** Le `PASS-JOUE` couvre
+**un seul écran** : le `Plan` du salarié, différentiel A → B → A complet,
+valeurs citées aux trois états. Les **8 autres surfaces** du même balayage
+(bulletin de paie, `maByName` → matricule DATEV et droit aux Zuschläge,
+message WhatsApp, LN, chat, Bestätigung, `MaSearch`, vue trimestrielle) sont
+**vertes au banc et à la suite (8 873 cas)** mais **NON rejouées à l'écran** :
+`RESERVE`, condition de levée = la ligne `P1` neuve de la `RETEST-QUEUE`.
+Invariant **MONEY** donc **NON prouvé à l'écran** pour ce défaut ; `IDENTITY`
+et `TIME` le sont, sur l'écran rejoué.
+
+⚠ **`SINGLE_SOURCE` : toujours OUVERT entre l'app et Kraftstoff.** La réserve
+posée par le `n°319` **n'est pas levée** — elle est **précisée** : trois
+définitions coexistent (`format.js#gleicherName` sensible à la casse,
+`kraftstoff/hooks.js` l.195 et `einsatzsteuerung/logic.js` l.46 insensibles).
+Condition de levée = **`Q15`**, chez Wilfrid.

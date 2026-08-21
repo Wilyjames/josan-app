@@ -449,3 +449,6 @@ inventé une règle métier ; c'est dit dans le cartouche de `lib/format.js` l.2
 **`docs/ANFORDERUNGEN-WORTLAUT.md` n'a été NI LU NI ÉCRIT NI COMMITÉ** pendant ce tick ni le
 précédent : le fait métier employé était **déjà cité dans le code**. `Q10`–`Q14` restent
 **ouvertes et gelées** ; **aucune question neuve**.
+
+| **l.10** — « chez le mitarbeiter il doit avoir un menu dedier au anfrage du carburant. pour cela **il doit choisir le schicht particulier** » | RETEST `P2` l.188 | — | — | `kraftstoff/hooks.js#useMeineSchichten` l.248 | `RESERVE` — le Stepper ① n'a pas été rejoué ; la clause est **gelée sur `Q15`** (deux autorités pour « le même homme ») | 21.08 |
+| **l.10** — « l orsqu on entre le nom dune personne dans le einsatzplanung pour un jour ,**lapersonne correspondant** recoit automatiquement la notification » | RETEST `P2` l.188 → `n°320` | — | — | `lib/format.js#gleicherName`, `einsatzsteuerung#maSuchen` | `OPEN` — la clause **suppose** l'appariement nom ⇄ homme résolu ; le `n°320` prouve qu'il ne l'était pas (30 sites à l'octet près) et **`Q15`** demande la règle. La moitié « espace surnuméraire » est **COVERED** (écran, KW 34/35, différentiel A→B→A) ; la moitié « casse » reste `OPEN` | 21.08 |

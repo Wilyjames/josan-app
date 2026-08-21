@@ -819,3 +819,18 @@ ces champs n'écrivent que sur **`onBlur`** (`UnterkunftHaeuser.jsx` l.289/292) 
 seul **n'écrit RIEN** tout en **affichant** la valeur. Geste sûr : clic dans le champ,
 `pressSequentially`, **clic sur le champ voisin**, rechargement, relecture. Le seul juge est
 le `PATCH app_state?key=eq.state%3Aunterkunft`.
+
+## 21.08 · `n°320` — AUCUN OBJET CRÉÉ, UN CHAMP MODIFIÉ ET RESTAURÉ
+
+* **`T14-MA-B`** (Mitarbeiter, id `3r9br6e`) — champ `name` porté à
+  `"T14-MA-B "` (espace finale) pour établir l'état B du différentiel, puis
+  **RESTAURÉ à `"T14-MA-B"` dans le même tick**, relu à `input.value`
+  (8 caractères) et confirmé par `PATCH …app%3Astammdaten&version=eq.268
+  → [200]`. **Aucun euro, aucun KPI, aucune heure touchés.**
+* **Aucun objet `P-*` créé par ce tick, aucun résidu laissé.**
+* ⚠ **RÈGLE DE SEMIS UTILISABLE PAR LA LIGNE `P1` DE LA FILE** : pour
+  rejouer les 8 surfaces non mesurées, reposer l'espace finale sur ce même
+  champ. C'est **le seul levier** qui produit la divergence sans toucher au
+  plan ni aux Anträge, et il est réversible d'une saisie. Le remettre
+  **impérativement** dans le même tick — un nom divergent laissé en
+  production prive un vrai salarié de son écran.

@@ -3122,3 +3122,38 @@ conservent une sémantique **identique** (seul le nom de l'appel change) ; les t
 d'écran sont **élargis**, donc aucun cas auparavant reconnu ne cesse de l'être. **Aucun PASS
 n'est marqué `STALE`** ; la suite complète est verte (`575/575` fichiers, `8 850` cas),
 `n315`/`n316`/`n318` compris.
+
+## 21.08 · `n°320` — L'APPARIEMENT DE NOMS EST UN NŒUD, PAS UNE ARÊTE
+
+`lib/format.js#gleicherName` devient un **nœud d'autorité** lu par 8 fichiers
+supplémentaires. Arêtes établies **par lecture du code et rejeu à l'écran** :
+
+* `gleicherName` → `woche.js#nextShifts` → `App.jsx` l.8688 / l.9027 /
+  `buildICS` l.9083 → **écran `Plan` du MA** (rejoué)
+* `gleicherName` → `woche.js#absKey` → `buildAbsences` / `isAbsent` →
+  cartes `ABWESEND`/`KRANK`, `Freie Tage`, avertissement « krankgemeldet »,
+  `teamHatSakra` (`n°108`) → **écran `Plan` du MA** (rejoué)
+* `gleicherName` → `App.jsx#MaPlan` l.8943 → compteur, cartes, `Freie Tage`
+  (rejoué — **c'est ce site que l'écran a dénoncé après le 1er correctif**)
+* `gleicherName` → `lohn.js#maByName` → `lohn.js` l.246 (**matricule DATEV**)
+  · `modules/lohn/logic.js` l.179 (**`zuschlaegeErlaubt` — droit aux
+  majorations**) · `woche.js` l.425 (téléphone de l'équipe) → **NON rejoué**
+* `gleicherName` → `App.jsx#printLohnabrechnung` l.6721 → **bulletin PDF** —
+  NON rejoué
+* `gleicherName` → `planNachricht.js` → **message WhatsApp** — NON rejoué
+* `gleicherName` → `ln/logic.js#istSakra`, `#istLnZustaendig`,
+  `#istLnPflichtig` → écran LN du MA — NON rejoué
+* `gleicherName` → `chat/logic.js` → fils de Schicht du MA — NON rejoué
+* `gleicherName` → `bestaetigung/logic.js#zaehlende`, `repository.js`,
+  `UnbestaetigtBoard.jsx` → tableau de confirmation — NON rejoué
+* `gleicherName` → `components/MaSearch.jsx` → recherche globale du MA — NON rejoué
+
+**Arête NON créée, volontairement** : `kraftstoff/hooks.js#useMeineSchichten`
+et `einsatzsteuerung/logic.js#maSuchen` gardent leur propre définition
+(`toLowerCase`). Ce n'est pas un oubli : c'est **`Q15`**.
+
+**STALE enfilés** : toute preuve antérieure passant par `maByName`, le
+bulletin de paie, le message WhatsApp, le LN, le chat ou la Bestätigung est
+**élargie et non rétrécie** (`gleicherName` reconnaît tout ce que `===`
+reconnaissait) — aucun `PASS` existant n'est invalidé, mais la ligne `P1`
+neuve de la file les fait rejouer à l'écran.

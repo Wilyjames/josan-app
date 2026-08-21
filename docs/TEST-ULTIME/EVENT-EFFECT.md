@@ -1336,3 +1336,24 @@ geste ne suffit jamais, parce qu'un objet supprimé ne produit plus de geste.**
 `fg-vorschlag`, `fg-storno`, `fg-fz`, `fg-ausfall` (module Fahrgemeinschaft, jamais visité par
 cette campagne) · `stat-alarm` · `nt-ein`. **Aucune n'est corrigée ici** : chacune demande de
 savoir dire quand SON fait est réglé, et la doctrine de `aufraeumen.js` refuse de deviner.
+
+## 21.08 · `n°320` — DE LA CELLULE DU PLAN À L'ÉCRAN DU SALARIÉ
+
+`Einsatzplanung ▸ cellule (saisie libre)` → `weekEinsaetze` (`clean`) →
+`allEinsaetze` → **`nextShifts(data, name)`** → ① `App.jsx` l.8688 (liste de
+ses Schichten) · ② l.9027 (`NÄCHSTE SCHICHT`) · ③ l.9083 `buildICS` (le
+calendrier de son téléphone).
+`Stammdaten ▸ Name (saisie libre, écrite BRUTE)` → `MaViewSwitch` l.1543
+`onPick(m.name)` → `MA({name})` → **le même `name`**, non normalisé.
+
+`Anträge ▸ Urlaub/Krank genehmigt` → `buildAbsences` (clé `absKey`) →
+`isAbsent` → ① cartes `ABWESEND`/`KRANK` du `Plan` · ② `Freie Tage` (l.9090)
+· ③ l'avertissement « X ist krankgemeldet — aber eingeplant » ·
+④ `teamHatSakra` (n°108).
+
+**Ce que le n°320 établit** : la jonction entre les deux chemins est un
+**appariement de noms**, et il était fait à l'octet près à **30 endroits**.
+Aucun déclencheur ne manquait — c'est la **porte** qui était trop étroite
+(famille (i)). Le revers compte aussi : `x.name !== name` (exclusion de
+soi-même) est **le même appariement**, et il produisait à l'écran
+`👥 Mit: T4-MA-STORNO, T14-MA-B` — l'homme parmi ses propres collègues.

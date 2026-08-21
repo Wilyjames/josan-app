@@ -5083,3 +5083,35 @@ cloche neuve.
 **RESTAURATION** · période ramenée à `2026-08-19 → 2026-08-19` par de vrais gestes.
 ⚠ **NON RELUE** — le navigateur MCP s'est bloqué avant la vérification. **À reprendre au
 prochain tick** (`RETEST-QUEUE` l.186 ⑨). Aucun euro en jeu dans les trois états possibles.
+
+## 21.08 · `n°320` — DIFFÉRENTIEL A → B → A SUR UN SEUL CARACTÈRE
+
+**BEFORE (état A)** — `index-DagRsHRv.js`, `T14-MA-B` (id `3r9br6e`),
+Stammdaten `"T14-MA-B"` (8 caractères).
+KW 34 : `3 Einsätze · 15:00 h` · `NÄCHSTE SCHICHT P-TEST48-ZUSCHLAG · So 23.08 · 18:00-02:00 · 100 SI` ·
+`Freie Tage` Mo 17 / Di 18 / Fr 21 / Sa 22 · 3 cartes (19 Mi STORNIERT, 20 Do, 23 So) · `Mit: T4-MA-STORNO` ×2.
+KW 35 : `0 Einsätze · 0:00 h` · `ABWESEND` Mo 24, Fr 28 · `KRANK` Di 25, Mi 26, Do 27 · `Freie Tage` Sa 29 / So 30.
+
+**ACTION** — `Stammdaten ▸ Mitarbeiter ▸ Name` : `"T14-MA-B"` → `"T14-MA-B "`
+(**une** espace finale, 9 caractères, relu à `input.value`).
+`PATCH app_state?key=eq.app%3Astammdaten&version=eq.267&select=version → [200]`.
+**Rien d'autre n'a été touché** : le plan, les Anträge, les horaires, les
+statuts sont inchangés.
+
+**AFTER (état B)** — KW 34 : `0 Einsätze · 0:00 h` · `NÄCHSTE SCHICHT`
+**absent** · `Freie Tage` **7** (Mo → So) · **0** carte ·
+« *Diese Woche hast du keine Einsätze — genieß die freie Zeit. 🌿* ».
+KW 35 : `ABWESEND` **0** · `KRANK` **0** · `Freie Tage` **7**.
+
+**EXPECTED_CHANGES** — aucun. Une espace dans un nom canonique ne doit rien
+changer à ce qu'un homme voit de son propre plan.
+**UNEXPECTED_CHANGES** — **tout ce qui précède** : 3 Schichten, 1 prochaine
+Schicht, 1 Urlaub approuvé et 1 Krankmeldung approuvée, disparus **sans un
+mot**. C'est le défaut.
+
+**RETOUR À A** — après correctif (`index-Chynl7-H.js`) et **avec le nom
+encore divergent**, les valeurs de A reviennent **toutes**, plus une
+correction : `Mit: T4-MA-STORNO` ×2 (l'homme n'est plus son propre collègue).
+Puis le nom est **restauré** à `"T14-MA-B"` (8 caractères,
+`PATCH …version=eq.268 → [200]`) et l'état A est **re-mesuré identique au
+caractère près**. Console niveau `error` : **0**.

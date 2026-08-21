@@ -1548,3 +1548,31 @@ Les deux autorités sont **documentées comme distinctes** — pas comme un doub
 | **⚠ DEUX SOURCES POUR UN TERME, ET C'EST VOULU** | depuis le `n°253`, le terme d'une maison a **deux** origines : le **Vertrag** quand il répond, la **fiche** sinon — et `verschwendung` n'écrit sa ligne « Vertrag endet » que pour la fiche, précisément pour ne pas doubler. Ce n'est **pas** une autorité dupliquée : ce sont deux moitiés complémentaires, et `fristenImBlick` est le seul endroit qui les additionne. Mesuré ce tick : `VERTRÄGE: FRIST IM BLICK` **1** au sol (la fiche `P-TEST51-FRIST-NAH`) → **3** avec le contrat de décor (fiche + `ablauf` + `kuendigung`) → **1** après `beenden` |
 | **ce que ce tick change** | l'alarme peut cesser **sans aucun geste** (la deadline passe) ou **sans que l'objet existe encore** (maison supprimée). Un retrait au geste n'atteint ni l'un ni l'autre ; le retrait par **comparaison de liste** atteint les deux — **mesuré** : `Kündigungsfrist: 3 Tage (2026-08-16)` ×2 échue depuis 5 jours et 4 avis d'une maison supprimée le 13.08, tous **partis** |
 | **preuve d'écran** | contrat `P-L180-VERMIETER` : `✂ KÜNDBAR BIS 2026-09-10` = `2026-10-10 − 30` · avis `Vertrag endet in 50 Tagen` et `Kündigungsfrist: 20 Tage (2026-09-10)` · `⏹ Vertrag beenden` → puce disparue, badge `90 → 92 → 88`, famille **0 item** |
+
+## 21.08 · `n°320` — « CE NOM DÉSIGNE-T-IL LE MÊME HOMME ? »
+
+**Fait critique** : l'identité d'un salarié à partir d'un nom écrit.
+**Deux sources, jamais la même saisie** :
+
+* **la CELLULE DU PLAN** — champ libre à datalist (`App.jsx` l.3618,
+  `input list="k2-manames"`), normalisée par `weekEinsaetze` l.247
+  (`clean(pd.abgerechnet) || clean(pd.gemeldet)`) ;
+* **les STAMMDATEN** — `App.jsx` l.8382, `onChange={e=>upd(i,"name",e.target.value)}`,
+  **écrit BRUT, sans `clean` ni `trim`** : la divergence est donc atteignable
+  par le geste normal de l'application, et c'est ainsi qu'elle a été jouée ;
+* **l'ANTRAG** — troisième saisie libre, clé de `buildAbsences`.
+
+**Autorités mesurées — TROIS, et elles divergent** :
+
+| autorité | règle | portée |
+|---|---|---|
+| `lib/format.js#gleicherName` | `clean(a) === clean(b)` — **sensible à la casse** | Unterkunft (3), Fahrgemeinschaft (1), et depuis le `n°320` : `woche.js`, `lohn.js#maByName`, `App.jsx`, `planNachricht.js`, `ln`, `chat`, `bestaetigung`, `MaSearch` |
+| `modules/kraftstoff/hooks.js` l.195 | + `.toLowerCase()` | `useMeineSchichten` — quelles Schichten un salarié peut choisir pour sa demande de carburant |
+| `modules/einsatzsteuerung/logic.js` l.46 | + `.toLowerCase()` | `maSuchen` / `idFuerName` — **qui occupe une cellule du plan** |
+
+**Verdict** : sur le champ « nom de cellule de plan », `gleicherName` est
+**la minorité**. Les trois répondent à la MÊME question sur le MÊME fait —
+ce ne sont pas des concepts distincts (mesuré, § SZENARIEN l.188 ①).
+**L'unification n'est PAS faite** : elle décide « qui a droit à quoi » →
+**`Q15`**, chez Wilfrid. Mesure du 21.08 : la divergence de casse n'a
+**aucun porteur** en production (0 sur 6 noms de cellule, 69 Mitarbeiter).
