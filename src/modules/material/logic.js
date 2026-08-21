@@ -903,13 +903,26 @@ export function unterwegsAnteile(bewegungen = [], { artikelId, baustelle, drauss
   return anteile;
 }
 
-/** Cette remise-ci a-t-elle ENCORE de la marchandise dehors ? La seule
- *  question qui autorise à la rembourser au Lager (n°311). */
-export function uebergabeNochUnterwegs(bewegung, bewegungen = []) {
-  if (!uebergabeUnbeantwortet(bewegung)) return false;
-  return unterwegsAnteile(bewegungen, { artikelId: bewegung.artikelId,
+/** COMBIEN cette remise-ci a-t-elle encore dehors ? — n°312.
+ *  Le n°311 n'avait pris de cette part que sa réponse par oui ou par non,
+ *  et les deux gestes qui REMBOURSENT (`uebergabeBestaetigen`,
+ *  `fehlschlagVerbuchen`) bookaient `menge`, la quantité de l'écriture
+ *  d'origine. Une remise de 4 dont 2 sont déjà rentrées au comptoir en
+ *  rendait donc 4 : deux pièces créées de rien. La règle est un PLAFOND,
+ *  et le plafond est ce nombre-ci. */
+export function uebergabeUnterwegsMenge(bewegung, bewegungen = []) {
+  if (!uebergabeUnbeantwortet(bewegung)) return 0;
+  const teil = unterwegsAnteile(bewegungen, { artikelId: bewegung.artikelId,
     baustelle: clean(bewegung.baustelle) || "—" })
-    .some((t) => t.bewegung && t.bewegung.id === bewegung.id);
+    .find((t) => t.bewegung && t.bewegung.id === bewegung.id);
+  return teil ? teil.menge : 0;
+}
+
+/** Cette remise-ci a-t-elle ENCORE de la marchandise dehors ? La seule
+ *  question qui autorise à la rembourser au Lager (n°311). Elle LIT la
+ *  part (n°312) — une seule autorité, jamais deux calculs. */
+export function uebergabeNochUnterwegs(bewegung, bewegungen = []) {
+  return uebergabeUnterwegsMenge(bewegung, bewegungen) > 0;
 }
 
 // ============================================================

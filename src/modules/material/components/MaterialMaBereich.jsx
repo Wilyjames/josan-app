@@ -20,7 +20,7 @@ import { matDeepLink } from "../../../lib/qr.js";
 // il était exporté, traduit, et ce fichier ne le lisait pas.
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { useMaterial } from "../hooks.js";
-import { meinMaterial, meinVerlauf, artikelStand, matArtikelCode, matEinheitCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitFehler, uebergabeNochUnterwegs } from "../logic.js";
+import { meinMaterial, meinVerlauf, artikelStand, matArtikelCode, matEinheitCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitFehler, uebergabeNochUnterwegs, uebergabeUnterwegsMenge } from "../logic.js";
 import MaterialScan from "./MaterialScan.jsx";
 
 // Bloc 2 (mission 48) : dans le scan du matériel, JAMAIS un nom de Baustelle
@@ -165,8 +165,14 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
 
       {uebergaben.length>0&&<section className="sec"><div className="sec-h"><span className="sec-n">📍</span><span className="sec-t">{tt("ÜBERGABE AM EINSATZORT BESTÄTIGEN")} ({uebergaben.length})</span></div>
         <div className="sec-b"><div className="hint">{tt("Das Lager hat das Material am dokumentierten Ausgabeort abgelegt. Prüfe es vor Ort und bestätige erst dann den Empfang.")}</div>
-          <div className="ma-mat-grid">{uebergaben.map((b)=>{const a=inventar.find((x)=>x.id===b.artikelId);return <article className="ma-mat-card" key={b.id}>
-            <div className="ma-mat-card-top"><span className="ma-mat-card-icon">📦</span><div><b>{a?.name||b.artikelId}</b><small>{b.baustelle}</small></div><strong className="ma-mat-qty">{b.menge}</strong></div>
+          {/* n°312 : la carte annonce ce qui est ENCORE DEHORS, pas la
+              quantité de l'écriture d'origine. Une remise de 4 dont 2 sont
+              déjà rentrées au comptoir en affichait 4 — et le refus qui
+              suivait en rendait 4 au Lager. L'homme voit désormais le même
+              nombre que la porte plafonne : rien à plafonner en silence. */}
+          <div className="ma-mat-grid">{uebergaben.map((b)=>{const a=inventar.find((x)=>x.id===b.artikelId);
+            const draussen=uebergabeUnterwegsMenge(b, bewegungen);return <article className="ma-mat-card" key={b.id}>
+            <div className="ma-mat-card-top"><span className="ma-mat-card-icon">📦</span><div><b>{a?.name||b.artikelId}</b><small>{b.baustelle}</small></div><strong className="ma-mat-qty">{draussen}</strong></div>
             <div className="ma-mat-handover-info">
               <b>{tt("Vom Lager übermittelt")}</b>
               <span>{tt("Zustand bei Ausgabe")}: <strong>{tt(b.zustand || "einsatzbereit")}</strong></span>
@@ -186,9 +192,14 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
               try{const pf=await prepFile(f,1600);setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),foto:pf}}));toast&&toast(tt("Foto/Dokument angehängt ✓"));}catch(err){toast&&toast(err.message,"err");}}}/>
             {/* Bloc 21 : les TROIS issues du destinataire — tout, partie, rien. */}
             {uebergabeDetails[b.id]?.teil&&<div className="ma-mat-handover-info">
-              <span>{tt("Angenommen")}: <input className="inp" style={{width:70,display:"inline-block"}} type="number" min="1" max={Number(b.menge)-1}
+              {/* n°312 : on ne peut recevoir que ce qui est là, et il ne
+                  repart au Lager que ce qui en est encore dehors. Le
+                  plafond du repository (l. 345) et celui-ci sont le MÊME
+                  nombre ; `menge−1` reste la borne du registre (une
+                  Teilannahme n'est pas une acceptation totale). */}
+              <span>{tt("Angenommen")}: <input className="inp" style={{width:70,display:"inline-block"}} type="number" min="1" max={Math.min(draussen,Number(b.menge)-1)}
                 value={uebergabeDetails[b.id]?.mengeErhalten||""} onChange={(e)=>setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),mengeErhalten:e.target.value}}))}/></span>
-              <span>{tt("Abgelehnt (geht zurück)")}: <strong>{Math.max(0,Number(b.menge)-(Number(uebergabeDetails[b.id]?.mengeErhalten)||0))}</strong></span>
+              <span>{tt("Abgelehnt (geht zurück)")}: <strong>{Math.max(0,draussen-(Number(uebergabeDetails[b.id]?.mengeErhalten)||0))}</strong></span>
             </div>}
             {/* n°291 : la phrase qui NOMME l'obligation vivait DANS le bloc
                 `teil` — la branche REFUS ne la lisait jamais. Le motif est

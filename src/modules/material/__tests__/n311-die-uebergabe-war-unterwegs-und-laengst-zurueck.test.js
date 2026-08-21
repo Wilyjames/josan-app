@@ -198,7 +198,12 @@ describe("n°311 · UNIT — deux questions, et l'une ne répondait pas pour l'a
     expect(MA_BEREICH).not.toContain("!b.empfangBestaetigt");
     expect((LOGIC.match(/!b\.empfangBestaetigt|!x\.empfangBestaetigt/g) || []).length).toBe(2);
     // et la porte du repository porte la MÊME règle que l'écran.
-    expect(REPO).toContain("uebergabeNochUnterwegs(alt, S.bewegungen)");
+    // n°312 : les portes lisent désormais la PART (un nombre) au lieu de sa
+    // réponse par oui ou par non — parce que la règle est un plafond, et que
+    // toutes deux devaient aussi PLAFONNER ce qu'elles remboursent. La règle
+    // reste la même : on l'épingle par son équivalence, à la ligne près.
+    expect(REPO).toContain("uebergabeUnterwegsMenge(alt, S.bewegungen)");
+    expect(LOGIC).toMatch(/export function uebergabeNochUnterwegs\([^)]*\) \{\s*\n\s*return uebergabeUnterwegsMenge\(bewegung, bewegungen\) > 0;/);
   });
 });
 

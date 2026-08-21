@@ -22,7 +22,7 @@ import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js";
-import { inventarArtikelFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler, uebergabeNochUnterwegs } from "./logic.js";
+import { inventarArtikelFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler, uebergabeUnterwegsMenge } from "./logic.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import {
   materialAusgegebenNotif, materialBestandNiedrigNotif,
@@ -326,6 +326,15 @@ const kv = {
     const alt = S.bewegungen.find((b) => b.id === id);
     if (!alt || alt.typ !== "ausgabe" || alt.uebergabeArt !== "depot") throw new Error("Übergabe nicht gefunden");
     if (alt.empfangBestaetigt || alt.annahme) return alt;
+    // n°312 : LA CEINTURE, et c'est la MÊME règle que l'écran. Depuis le
+    // n°311 la carte du salarié ne montre plus une remise dont la
+    // marchandise est rentrée ; la porte le dit aussi, avec son motif —
+    // sinon un client resté ouvert (ou un service worker périmé) rembourse
+    // encore. `draussen` sert deux fois : ici pour ouvrir, plus bas pour
+    // PLAFONNER. Une seule lecture, une seule autorité.
+    const draussen = uebergabeUnterwegsMenge(alt, S.bewegungen);
+    if (!(draussen > 0))
+      throw new Error("Das Material dieser Übergabe ist bereits zurück im Lager — nichts mehr zu bestätigen");
     const ts = new Date().toISOString();
     const gesamt = zahl(alt.menge);
     const erhalten = annahme === "voll" ? gesamt
@@ -342,7 +351,17 @@ const kv = {
     const zs = clean(zustand) || "einsatzbereit";
     if ((zs === "defekt" || zs === "beschaedigt") && !clean(maengel))
       throw new Error("Mängel beschreiben — was genau ist defekt/beschädigt?");
-    const zurueck = gesamt - erhalten;
+    // n°312 — DEUX QUESTIONS, DEUX RÉPONSES (doctrine du n°311). Le
+    // REGISTRE garde la parole du salarié : `annahme` et `mengeErhalten` ne
+    // sont pas rabotés. Le STOCK, lui, ne peut rendre au Lager que ce qui
+    // est encore dehors : `gesamt − erhalten` était la quantité de
+    // l'écriture d'origine, jamais bornée. Une remise de 4 dont 2 étaient
+    // déjà rentrées au comptoir en rendait 4 — et le net négatif ainsi
+    // laissé sur la Baustelle amputait ses sorties suivantes.
+    const gemeldet = Math.round((gesamt - erhalten) * 100) / 100;
+    const zurueck = Math.round(Math.max(0, draussen - erhalten) * 100) / 100;
+    // L'écart n'est jamais plafonné EN SILENCE : le journal du Lager le lit.
+    const kappung = zurueck < gemeldet ? ` (nur ${zurueck} von ${gesamt} noch draußen)` : "";
     const neu = { ...alt, annahme, mengeErhalten: erhalten,
       empfangBestaetigt: annahme !== "abgelehnt",
       empfangBestaetigtVon: clean(maName) || null,
@@ -357,7 +376,7 @@ const kv = {
       baustelle: alt.baustelle, wer: clean(maName) || null, einheitNr: null,
       // Bloc 21 : le refusé/défectueux repart DANS SON ÉTAT — pas « einsatzbereit ».
       zustand: (zs === "defekt" || zs === "beschaedigt") ? "defekt" : "einsatzbereit",
-      notiz: annahme === "abgelehnt" ? `Annahme abgelehnt — ${clean(notiz)}` : `Teilannahme — ${clean(notiz)}`,
+      notiz: (annahme === "abgelehnt" ? `Annahme abgelehnt — ${clean(notiz)}` : `Teilannahme — ${clean(notiz)}`) + kappung,
       quelle: annahme === "abgelehnt" ? "annahme_abgelehnt" : "teilannahme",
       annahmeVon: id, ts,
     } : null;
@@ -410,15 +429,23 @@ const kv = {
     // porte, trois remises dont la marchandise était déjà rentrée auraient
     // créé 4 pièces de rien le 03/04.09.2026. L'écran cache le bouton avec la
     // même règle — UNE SEULE FOIS LA RÈGLE (convention `einheitFehler`).
-    if (!uebergabeNochUnterwegs(alt, S.bewegungen))
+    // n°312 : le n°311 n'avait pris de cette part que sa réponse par oui ou
+    // par non — or la règle est un PLAFOND. Une remise de 4 dont 2 sont
+    // déjà rentrées passait la porte et rendait 4. La veille des 14 jours
+    // l'appelle SEULE, signée « System (automatisch) » : personne n'aurait
+    // relu ces deux pièces de trop.
+    const draussen = uebergabeUnterwegsMenge(alt, S.bewegungen);
+    if (!(draussen > 0))
       throw new Error("Das Material dieser Übergabe ist bereits zurück im Lager — nichts zurückzubuchen");
     if (!clean(grund)) throw new Error("Der Grund des Fehlschlags ist Pflicht");
     const ts = new Date().toISOString();
     const markiert = { ...alt, fehlgeschlagen: true, fehlgeschlagenGrund: clean(grund),
       fehlgeschlagenVon: clean(wer) || null, fehlgeschlagenTs: ts };
-    const rueck = { id: uid(), artikelId: alt.artikelId, typ: "rueckgabe", menge: zahl(alt.menge),
+    const kappung = draussen < zahl(alt.menge)
+      ? ` (nur ${draussen} von ${zahl(alt.menge)} noch draußen)` : "";
+    const rueck = { id: uid(), artikelId: alt.artikelId, typ: "rueckgabe", menge: draussen,
       baustelle: alt.baustelle, wer: clean(wer) || "System", einheitNr: alt.einheitNr || null,
-      zustand: "einsatzbereit", notiz: `Ausgabe fehlgeschlagen — ${clean(grund)}`,
+      zustand: "einsatzbereit", notiz: `Ausgabe fehlgeschlagen — ${clean(grund)}${kappung}`,
       quelle: "fehlschlag", fehlschlagVon: id, ts };
     const audit = [...S.audit, { id: uid(), aktion: "ausgabe_fehlgeschlagen", zielId: id,
       bewegungId: rueck.id, artikelId: alt.artikelId, baustelle: alt.baustelle,

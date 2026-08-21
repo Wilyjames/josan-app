@@ -278,6 +278,13 @@ describe("n°310 · KETTE — de l'autorité du droit jusqu'au dépôt", () => {
     const s = lire("modules/material/repository.js");
     expect(s).toMatch(/annahme === "teilweise" && !\(erhalten > 0 && erhalten < gesamt\)/);
     expect(s).toMatch(/annahme === "abgelehnt" \? 0/);
-    expect(s).toMatch(/const zurueck = gesamt - erhalten;/);
+    // n°312 : la troisième ligne épinglée ici n'était pas une borne du
+    // REGISTRE — c'était la ligne du STOCK (`zurueck = gesamt − erhalten`),
+    // et elle rendait au Lager la quantité de l'écriture d'origine même
+    // quand une partie était déjà rentrée. Ce que le n°310 voulait garder
+    // intact, c'est la parole du salarié : elle l'est, et on l'épingle
+    // désormais là où elle vit. Le plafond du stock, lui, est nommé.
+    expect(s).toMatch(/mengeErhalten: erhalten,/);
+    expect(s).toMatch(/const zurueck = Math\.round\(Math\.max\(0, draussen - erhalten\) \* 100\) \/ 100;/);
   });
 });

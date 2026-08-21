@@ -111,19 +111,33 @@ describe("n°148 · face ① — un échec peut enfin se déclarer", () => {
     expect(VERF).toMatch(/\{uebergabeNochUnterwegs\(b, bewegungen\) &&/);
     expect(LOGIC).toMatch(/export function uebergabeUnbeantwortet\(b\) \{\s*\n\s*return !!b && b\.typ === "ausgabe" && b\.uebergabeArt === "depot"\s*\n\s*&& !b\.empfangBestaetigt && !b\.annahme && !b\.storniert && !b\.fehlgeschlagen;/);
     // et la règle du bouton ne peut plus être PLUS LARGE que celle-ci.
-    expect(LOGIC).toMatch(/export function uebergabeNochUnterwegs\([^)]*\) \{\s*\n\s*if \(!uebergabeUnbeantwortet\(bewegung\)\) return false;/);
+    // n°312 : la garde a changé de MAISON, pas de force. `uebergabeNochUnterwegs`
+    // est désormais la lecture booléenne d'une PART (un nombre), et c'est cette
+    // part qui refuse d'abord toute remise déjà répondue. Le n°148 exige que le
+    // bouton ne dépasse jamais `uebergabeUnbeantwortet` : on l'épingle au bout
+    // de la chaîne — les deux maillons, pas un seul.
+    expect(LOGIC).toMatch(/export function uebergabeUnterwegsMenge\([^)]*\) \{\s*\n\s*if \(!uebergabeUnbeantwortet\(bewegung\)\) return 0;/);
+    expect(LOGIC).toMatch(/export function uebergabeNochUnterwegs\([^)]*\) \{\s*\n\s*return uebergabeUnterwegsMenge\(bewegung, bewegungen\) > 0;/);
     expect(REPO).toMatch(/if \(alt\.empfangBestaetigt \|\| alt\.annahme\)\s*\n\s*throw new Error\("Diese Übergabe wurde bereits beantwortet — Storno statt Fehlschlag nutzen"\)/);
   });
 
   it("④bis « depot » N'EST PAS DÉCORATIF — sans lui, le stock gonfle", () => {
-    // `fehlschlagVerbuchen` rembourse la menge ENTIÈRE, sans plafond
-    // `draussen` — là où `ausgabeStornieren` plafonne. Offrir le geste sur une
-    // sortie « direkt » déjà soldée rembourserait une SECONDE fois.
-    // Mesuré avant correction : le bouton apparaissait sur 8 lignes du
-    // Journal, dont des Ausgaben dont le matériel était revenu depuis
+    // Offrir le geste sur une sortie « direkt » déjà soldée rembourserait une
+    // SECONDE fois. Mesuré avant correction : le bouton apparaissait sur 8
+    // lignes du Journal, dont des Ausgaben dont le matériel était revenu depuis
     // longtemps. La borne « depot » est ce qui rend le geste sûr.
+    // n°312 — CE QUE CE BANC CONSTATAIT EST DEVENU LE DÉFAUT SUIVANT : il
+    // épinglait « le Fehlschlag ne plafonne PAS » comme une propriété du
+    // module, là où `ausgabeStornieren` plafonnait depuis toujours. Un des
+    // deux gestes rendait plus que ce qui était dehors. Le banc n'est pas
+    // affaibli : il exige maintenant que les DEUX plafonnent, et que le
+    // Fehlschlag lise l'autorité (`uebergabeUnterwegsMenge`) au lieu de la
+    // quantité de l'écriture d'origine.
     expect(REPO, "le Storno plafonne").toMatch(/const m = Math\.min\(zahl\(alt\.menge\), draussen\)/);
-    expect(REPO, "le Fehlschlag ne plafonne PAS").toMatch(/typ: "rueckgabe", menge: zahl\(alt\.menge\),\s*\n\s*baustelle: alt\.baustelle, wer: clean\(wer\) \|\| "System"/);
+    expect(REPO, "le Fehlschlag plafonne aussi (n°312)")
+      .toMatch(/typ: "rueckgabe", menge: draussen,\s*\n\s*baustelle: alt\.baustelle, wer: clean\(wer\) \|\| "System"/);
+    expect(REPO, "et il lit la part réellement dehors")
+      .toMatch(/const draussen = uebergabeUnterwegsMenge\(alt, S\.bewegungen\);/);
     // Donc la cible du geste manuel = celle de la veille automatique.
     // n°311 : les deux lisent désormais la MÊME fonction, ce qui est une
     // preuve plus forte que deux littéraux jumeaux — et le « depot » y est.
@@ -134,8 +148,11 @@ describe("n°148 · face ① — un échec peut enfin se déclarer", () => {
     // (« rembourserait une SECONDE fois ») n'existait que dans le gabarit.
     // Il est désormais À LA PORTE : le repository refuse de rembourser une
     // remise dont la marchandise est déjà rentrée.
+    // n°312 : la porte lit la PART et non plus sa réponse par oui ou par
+    // non — elle refuse toujours quand rien n'est dehors (`> 0`), et elle
+    // plafonne en plus ce qu'elle rembourse. Deux portes, une seule règle.
     expect(REPO, "la porte porte enfin le plafond")
-      .toMatch(/if \(!uebergabeNochUnterwegs\(alt, S\.bewegungen\)\)/);
+      .toMatch(/if \(!\(draussen > 0\)\)\s*\n\s*throw new Error\("Das Material dieser Übergabe ist bereits zurück im Lager/);
   });
 
   it("⑤ le motif reste obligatoire, des deux côtés", () => {
