@@ -988,3 +988,49 @@ objet de campagne, pas sur une donnée métier préexistante. Ce qui **reste** e
 et qui est registré : **6** avis `Unterkunft zugeordnet: P-L176-BAU*` (badge `84 → 90`),
 annonces d'actes réellement survenus, sans id déterministe donc irretirables par ce
 mécanisme.
+
+---
+
+## RETEST `P2` l.180 — **`n°316`** · L'ÉCRAN DES UNTERKÜNFTE ENTRAIT SANS JAMAIS SORTIR · 21.08.2026
+
+| champ | valeur |
+|---|---|
+| **unité** | RETEST `P2` l.180 (les avis de loyer et de contrat posés par un rendu et jamais retirés) + **DÉFAUT `n°316`** |
+| **type** | RETEST / DÉFAUT |
+| **verdict** | **PASS-JOUE** |
+| **fraîcheur** | `FRESH` |
+| **commit** | `4869c7e4` (code + banc) |
+| **build chargé** | mesure : **`index-BDiVxN6t.js`** · re-mesure : **`index-DFwMJiC4.js`**, Version Cloudflare `6bf53381-9b59-4fa5-8d2d-51a6a496744e` ; chunk prouvé au `script[src]` après rechargement, `deploy` sans erreur |
+| **profils / écrans pivots** | **ADMINISTRATOR** — `Unterkunft ▸ 📊 Übersicht` (l'émetteur/balayeur) et `▸ 📄 Verträge & Zahlungen` (`+ Neuer Vertrag`, `📅 Zahlungsplan bis heute`, `💶 erfassen`, `⏹ Vertrag beenden`) · cloche `button.nbell` + `NotificationCenter`, périodes `Woche` et `Alle`, mode **`einzeln zeigen`** |
+| **modules / fonctions traversés** | **corrigés** : `UnterkunftUebersicht.jsx` (l'effet des rappels : soll collecté dans la boucle, `sendeAlle` attendu, deux `raeumeAuf`, garde `geladen`), `UnterkunftBereich.jsx` (prop `geladen` dérivée de `isSuccess` ×4) · **appelés, non touchés** : `notificationsRepository#raeumeAuf` / `#meldungenVomTyp` / `#zurueckziehenAlle` / `#sendeAlle`, `notifications/ereignisse.js#hinfaelligeMeldungIds` · **lus** : `unterkunft/logic.js#zahlungStatus`, `#kuendigungsDeadline`, `#zahlungDifferenz`, `unterkunft/repository.js#_vertraege.anlegen` / `.beenden`, `#_zahlungenNeu.planErzeugen` / `.erfassen`, `notifications/logic.js#gruppiere` / `#istOffen` / `#zaehleUngelesen`, `lib/aktionen.js#prioKlasse` · **délibérément NON touchés** : `uk-kap` (`n°315`, autre mécanisme), `uk-belegt-namenlos` (fait de clôture non calculé → file `P3`), `istOffen` (le **devoir** → `Q13` gelée) |
+| **faits d'autorité utilisés** | `zahlungStatus(z, heute)` = le fait « ce loyer est-il encore dû ? » · `vertragsAlarm` (§11.4 : terme **et** deadline de résiliation dans la fenêtre `regeln.vertragWarnTage` = **60 j**, contrat `Beendet` exclu) = le fait « cette échéance de contrat est-elle encore une alarme ? » · `kuendigungsDeadline(v) = bis − kuendigungsfristTage` · `UNTERKUNFT_ZAHLUNG_EMPFAENGER` et `UNTERKUNFT_VERTRAG_EMPFAENGER` = `["unterkunft","verwaltung"]` (l'id porte le destinataire) · la règle §11.1 citée verbatim par `notifications/repository.js` l.400-404 |
+| **empreinte source** | 3 fichiers : `src/modules/unterkunft/components/UnterkunftUebersicht.jsx`, `src/modules/unterkunft/components/UnterkunftBereich.jsx`, `src/modules/unterkunft/__tests__/n316-die-glocke-blieb-nach-der-miete-und-nach-dem-vertrag.test.js` (**neuf**) |
+| **bancs** | `n316` **19/19**, **trois étages** : **UNIT ①-⑥** (la marque de l'émetteur ; les **deux mots** d'une même famille voyagent ensemble, sinon le balayage retire ce qu'il vient d'écrire ; un contrat porte **deux faits distincts** ; le préfixe protège l'envoi manuel et la famille voisine ; un soll vide emporte tout — **dit tout haut**, pour que personne ne cherche la protection ailleurs que chez l'appelant) · **ÉCRAN ⑦-⑪** (ni jsdom ni testing-library dans ce dépôt, cf. `n°288`/`n°291` : garde présente, deux balayages avec leurs marques et leurs types, soll composé **dans** la boucle du message, `sendeAlle` **avant** `raeumeAuf`, parent qui dit `isSuccess` et **jamais** `isLoading`) · **KETTE ⑫-⑲** (les **vrais** dépôts `unterkunft` jouent `planErzeugen`/`erfassen`/`beenden`, le **vrai** dépôt des notifications encaisse, `gruppiere`/`zaehleUngelesen` rendent le verdict de la cloche ; deadline **dépassée** = plus d'alarme, contre-épreuve « une échéance encore impayée garde son avis », `NO-REENTRY`, non-contagion aux voisines). Frontières croisées **dans les deux sens**. `eslint` sortie **vide (0 octet)** · suite **8 796 / 8 796** (**572** fichiers), soit **+1 fichier et +19 cas** |
+| **preuve écran** | **SEPT MESURES, badge cité à chaque pas.** Avant : cloche **90**, panneau `Alle` **134** items groupés / **183** dépliés, `ZU ERLEDIGEN` **43**, écran `VERTRÄGE (3)` **tous BEENDET** et **8 avis `uk-vertrag`** qui les contredisent, dont `Kündigungsfrist: 3 Tage (2026-08-16)` **échue depuis 5 jours** et 4 avis nommant une maison **supprimée**. Décor : contrat **1,00 €**, `2026-08-01 → 2026-10-10`, préavis 30 j → `✂ KÜNDBAR BIS 2026-09-10` ; `📅 Zahlungsplan bis heute` → `2026-08 · 1,00 € · **ÜBERFÄLLIG**`. Ouverture Übersicht : **90 → 96** = SOLL exact (2 alarmes + 1 échéance) × 2 destinataires ; `ZU ERLEDIGEN` **43 → 45**. `💶 erfassen 1,00 €` → **BEZAHLT**, panneau **(12) → (11)** — **et badge IMMOBILE à 96, les 2 « Miete Überfällig » toujours dans ZU ERLEDIGEN** ⟵ **LE DÉFAUT**. Après correctif (`index-DFwMJiC4.js`) : rechargement **96** (rien ne bouge tout seul) → ouverture Übersicht **96 → 90** avec panneau `183 → 173`, `ZU ERLEDIGEN` `45 → 43`, famille `14 → 4`, orphelins `4 → 0`, **et les 4 avis du contrat ACTIF conservés** ⟵ **LE DIFFÉRENTIEL DANS LE MÊME ÉCRAN** → `⏹ Vertrag beenden` **90 → 92** → retour Übersicht **92 → 88**, famille **0**. Captures `docs/AUTOPILOT/local/l180-{a,b,c,d,e}-*.png` |
+| **corrélation** | `P-L180-VERMIETER` — Vertrag sur `P-TEST49-Unterkunft` (id `9abb3f27-891a-4f0c-bb9d-78ab11a9f932`), **BEENDET** `2026-08-01 → 2026-08-21`, 1,00 €/Monat · échéance `2026-08` **BEZAHLT** (Soll 1,00 € = Ist 1,00 €) |
+| **invariants touchés** | **`MONEY` — engagé, mesuré, RENDU AU CENTIME** : `MIETE GESAMT / MONAT` **2300,00 → 2301,00 → 2300,00 €**, `LEERSTAND` idem, `VERTRÄGE: FRIST IM BLICK` **1 → 3 → 1**, `KOSTET FÜR NICHTS` **(8) → (12) → (8)**, `KAPAZITÄT GESAMT 1/14 · 13 frei · 7.14 %` **immobile**. **`SINGLE_SOURCE` renforcé** : le fait « cet avis est-il encore dû ? » passe de **1 lecteur à 2** (émission **et** retrait) lisant la **même variable dans la même boucle**. `MATERIAL`/`TIME`/`IDENTITY`/`STATUS` hors champ |
+| **santé** | console `error` (session entière) : **0 erreur / 0 avertissement** · réseau : **823 appels `/rest/v1/` + `/auth/v1/`, 823 × `[200]`, ZÉRO 4xx/5xx**, aucun `/storage/` ; sur la fenêtre post-rechargement `app_state` **184**, `profiles` **2**, `app_config` **2** · écritures depuis le rechargement : **8 `PATCH`, zéro `POST`/`PUT`/`DELETE`** — `state:notifv2` ×5 (le balayage **n'écrit que s'il retire vraiment**), `state:unterkunft_vertraege` ×1, `state:eventlog` ×1, `state:eventlog_archiv` ×1 |
+| **Wortlaut** | **§11.1 du Konzept Optimierung 08.08** — « la notification disparaît quand le problème est RÉSOLU » : **cinquième et sixième familles couvertes** (`unterkunft`/`uk-zahlung` et `unterkunft`/`uk-vertrag`), lignes ajoutées à `WORTLAUT-COVERAGE`. **§11.4** (contrats : terme et deadline de résiliation dans la fenêtre réglée) **lu et appliqué en lecture seule** — le correctif ne change **aucune** condition d'alarme. `ANFORDERUNGEN-WORTLAUT.md` **ni lu ni écrit ni commité** |
+| **PASS invalidés** | **aucun.** `notifications/**`, `lib/aktionen.js` et `unterkunft/repository.js` **non touchés** → `n°315`, `n°313`, `n°266`, `n°265`, `n°234` restent `VALID`. Les deux fichiers modifiés sont des **composants** du seul module `unterkunft`, dont tous les bancs (`n97`, `n99`, `n100`–`n106`, `n125`, `n149`, `n150`, `n253`–`n256`, `n315`, `konzept-*`, `optimierung`) sont **verts dans la suite complète**, ainsi que `interaktion.cloche-tous-profils` qui **épingle la forme littérale des deux ids** dans ce fichier même |
+| **réserves ouvertes par cette preuve** | **aucune neuve.** La l.184 (orphelins `uk-kap`) reçoit une **observation mesurée, non tranchée** : un balayage par LISTE emporte bien un avis dont l'objet a disparu — prouvé sur `uk-vertrag` — mais `uk-kap` n'a aucun endroit qui repasse devant l'ensemble des maisons, donc aucun porteur naturel pour un soll, et ses deux orphelins sont **re-mesurés présents avant comme après** |
+| **date** | 2026-08-21 |
+
+⚠ **PORTÉE EXACTE DE CETTE PREUVE.** Elle couvre **de bout en bout** (geste d'écran →
+repository → dépôt de notifications → cloche → badge) l'**entrée** et la **sortie** des deux
+familles `uk-zahlung` et `uk-vertrag`, dans les deux sens : ce qui doit partir part
+(loyer encaissé, contrat beendet, deadline échue, objet supprimé) et ce qui doit rester
+reste (les quatre avis d'un contrat encore actif, mesurés **survivants** à un balayage puis
+**retirés** au balayage suivant, une fois leur fait mort).
+
+Elle ne couvre **PAS** : ① la bascule `Fällig` → `Überfällig` **le jour même** (aucune
+échéance de production ne tombe aujourd'hui ; prouvée au banc, cas ②) ; ② les avis
+`uk-belegt-namenlos`, dont le fait de clôture n'est calculé nulle part (file `P3`,
+**non corrigés**) ; ③ les deux orphelins `uk-kap:FINALTEST-UK-02` (file `P3`) ; ④ le
+**rang** de `warnung` et de `hoch` (`Q13`, gelée).
+
+Le décor a été **fabriqué par les vraies portes puis défait par la vraie porte** (`⏹ Vertrag
+beenden`, motif obligatoire). Ce qui **reste** en production et qui est registré : le
+contrat `P-L180-VERMIETER` (**BEENDET**, documenté — l'application interdit de supprimer un
+Vertrag) avec son échéance `2026-08` **BEZAHLT** (aucun euro ouvert), et **2** avis
+`Unterkunft-Vertrag beendet: P-L180-VERMIETER`, annonces d'un **acte** réellement survenu,
+sans id déterministe donc hors de ce mécanisme.

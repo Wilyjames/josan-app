@@ -4929,3 +4929,61 @@ un acte ne se « résout » pas. Gardées comme historique, au même titre qu'un
 journal (convention de la campagne ; `werksreset` en est propriétaire).
 
 **AUCUN CHANGEMENT INATTENDU** sur aucun des dix paliers.
+
+---
+
+### 21.08 · `n°316` — HUIT PALIERS, ET CE QUI BOUGE À CHACUN (RETEST `P2` l.180)
+
+Correlation : **`P-L180-VERMIETER`** · Vertrag `9abb3f27-891a-4f0c-bb9d-78ab11a9f932` sur
+`P-TEST49-Unterkunft` (`916216b3-c3d9-4e63-8b0c-ee39063792ff`) · échéance `2026-08`.
+
+⚠ **Le panneau se compte de DEUX façons** : « Zu erledigen » est rendue **groupée** par
+défaut, donc `.nc-item` sous-compte. Les deux colonnes sont données, et une case vide veut
+dire **non mesuré**, jamais déduit.
+
+| palier | ACTION | badge | panneau `Alle` **groupé** | panneau `Alle` **déplié** | `ZU ERLEDIGEN` | famille (Miete/Vertrag endet/Kündigungsfrist) | `MIETE GESAMT` | `KOSTET FÜR NICHTS` | `FRIST IM BLICK` |
+|---|---|---|---|---|---|---|---|---|---|
+| **A · SOL** | — | **90** | **134** | — | **43** | **8** (dont 4 non lues) | **2300,00 €** | **(8)** | **1** |
+| **B** | `+ Neuer Vertrag` puis `📅 Zahlungsplan bis heute` (onglet Verträge) | **90** | — | — | — | — | — | — | — |
+| **C** | ouverture `📊 Übersicht` — l'émetteur passe | **96** | **138** | **183** | **45** | **14** (dont 10 non lues) | **2301,00 €** | **(12)** | **3** |
+| **D** | `💶 erfassen 1,00 €` puis retour Übersicht — **AVANT correctif** | **96** ⟵ **DÉFAUT** | — | **183** | **45** ⟵ **DÉFAUT** | **14** | 2301,00 € | **(11)** ⟵ l'écran SAIT | 3 |
+| **E** | rechargement sur `index-DFwMJiC4.js`, **sans ouvrir Unterkunft** | **96** | — | — | — | — | — | — | — |
+| **F** | ouverture `📊 Übersicht` — **le balayage** | **90** | — | **173** | **43** | **4** | 2301,00 € | (11) | 3 |
+| **G** | `⏹ Vertrag beenden` (motif obligatoire tapé) | **92** | — | — | — | — | **2300,00 €** | **(8)** | **1** |
+| **H** | retour `📊 Übersicht` — **le balayage** | **88** | — | **171** | **43** | **0** | 2300,00 € | (8) | 1 |
+
+**EXPECTED_CHANGES, dérivés du code AVANT chaque geste, et tous tenus**
+· **C** : `+6` au badge = (2 alarmes de contrat + 1 échéance) × 2 destinataires ✓ ;
+  famille `8 → 14` ✓
+· **D** : l'échéance quitte `faelligkeiten` (le panneau de l'écran le montre : `(12) → (11)`)
+  **et rien ne quitte la cloche** — c'est le défaut, dérivé puis mesuré ✓
+· **E** : `0` — le balayage appartient à l'émetteur, pas au démarrage ✓
+· **F** : `−6` au badge = les **6 non lues** périmées (2 loyers + 2 `P-TEST51-TEILBELEGT` +
+  2 `P-TEST49/P-N253`) ; **−10 items** au panneau, car **4 orphelines LUES**
+  (`FINALTEST-VERMIETER-02`) partent aussi **sans toucher le badge** ✓ ; famille `14 → 4` ✓
+· **G** : `+2` = les deux `unterkunft_vertrag_beendet` (annonce d'un **ACTE**) ✓
+· **H** : `−4` = les avis d'un contrat désormais `Beendet` ✓ ; famille `4 → 0` ✓
+
+**UNEXPECTED_CHANGES : AUCUN, sur les huit paliers.** Les KPI non concernés
+(`KAPAZITÄT GESAMT 1/14 · 13 frei · 7.14 % genutzt`, `OPTIMIERUNG (7)`, les trois
+`MIETE OFFEN` à `800,00 €` / `1500,00 €` / `1000,00 €`) sont **identiques du sol à la fin**.
+
+⚠ **LE PALIER F EST LE CŒUR DE LA PREUVE, ET IL EST DIFFÉRENTIEL DANS UN SEUL ÉCRAN.** Au
+même instant, sur la même liste, **dix** avis partent et **quatre** restent — ceux du
+contrat `P-L180`, encore `AKTIV`. Au palier H, ces **mêmes quatre** partent. Le retrait est
+donc **conditionnel**, et ce n'est pas un raisonnement : ce sont deux mesures sur les mêmes
+objets à deux instants.
+
+**ÉCRITURES, depuis le rechargement (palier E)** : **8 `PATCH`, zéro `POST`/`PUT`/`DELETE`**
+— `state:notifv2` ×5 (versions `971 → 976`), `state:unterkunft_vertraege` ×1 (v13),
+`state:eventlog` ×1 (v835), `state:eventlog_archiv` ×1 (v248). Le balayage **n'écrit que
+s'il retire vraiment** (`if (entfernt) await sSet(...)`) : cinq écritures pour trois
+balayages et deux émissions — **pas une par rendu**.
+
+**CE QUI RESTE EN PRODUCTION, ET C'EST REGISTRÉ** : le contrat `P-L180-VERMIETER`
+(**BEENDET**, `2026-08-01 → 2026-08-21`, 1,00 €) et son échéance `2026-08` (**BEZAHLT**,
+Soll = Ist = 1,00 €, aucune ligne `offen`) — l'application interdit de supprimer un Vertrag
+(« *wird nie gelöscht — er wird beendet und bleibt lesbar* »), exactement comme
+`P-N253-VERMIETER` et `P-N254-VERMIETER` avant eux. Plus **2** avis
+`Unterkunft-Vertrag beendet: P-L180-VERMIETER: beendet zum 2026-08-21.` : annonce d'un
+**acte**, sans id déterministe, hors de ce mécanisme — un acte ne se « résout » pas.

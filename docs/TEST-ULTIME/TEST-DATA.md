@@ -694,3 +694,36 @@ en est propriétaire.
 Les lignes du `Verlauf` (`angelegt`, `zuordnung_angelegt` ×3, `zuordnung_beendet` ×2,
 `geaendert` ×2, `geloescht`) restent également : ce qui a eu lieu ne cesse pas d'avoir eu
 lieu.
+
+---
+
+### 21.08 · `n°316` — CORRÉLATION `P-L180` (RETEST `P2` l.180)
+
+L'application n'expose **aucun champ de corrélation** sur ces objets : le rapprochement se
+fait par les **vrais ids**, relevés à l'écran et au réseau. Aucun objet « au nom
+ressemblant » n'a été présumé identique.
+
+| objet | id / clé réelle | valeurs | état final | supprimable ? |
+|---|---|---|---|---|
+| Vertrag `P-L180-VERMIETER` | `9abb3f27-891a-4f0c-bb9d-78ab11a9f932` (`state:unterkunft_vertraege`) | `unterkunftId 916216b3-…` (`P-TEST49-Unterkunft`) · **1,00 €/Monat** · `von 2026-08-01` · `bis 2026-10-10` puis **`2026-08-21`** · `kuendigungsfristTage 30` | **BEENDET**, motif « *P-L180 n316 — Kontrolle Ruecknahme, Dekor wird abgebaut* » | **NON** — « *Ein Vertrag wird nie gelöscht — er wird beendet und bleibt lesbar* ». Même convention que `P-N253-VERMIETER`, `P-N254-VERMIETER`, `P-N254-RETEST-VERMIETER` |
+| Zahlung du mois | `uz:9abb3f27-891a-4f0c-bb9d-78ab11a9f932:2026-08` (id **déterministe**, `state:unterkunft_zahlungen`) | `monat 2026-08` · `faelligAm 2026-08-01` · `betragSoll 1,00 €` · `betragIst 1,00 €` · `bezahltAm 2026-08-21` | **BEZAHLT**, `Differenz —` | **NON** — aucune porte de suppression dans l'écran. **Aucun euro ouvert** : Soll = Ist |
+| avis `uk-vertrag:unterkunft\|verwaltung:ablauf\|kuendigung:9abb3f27-…` | 4 ids déterministes | « Vertrag endet in 50 Tagen » · « Kündigungsfrist: 20 Tage (2026-09-10) » | **RETIRÉS** par le balayage du `n°316` au palier H | — |
+| avis `uk-zahlung:unterkunft\|verwaltung:uz:9abb3f27-…:2026-08` | 2 ids déterministes | « Miete Überfällig: P-TEST49-Unterkunft · 2026-08 · 1,00 € offen » | **RETIRÉS** au palier F | — |
+| avis `Unterkunft-Vertrag beendet` ×2 | **id non déterministe** (`nx-…`) | « P-L180-VERMIETER: beendet zum 2026-08-21. » | **RESTENT** | non retirables par ce mécanisme : c'est l'annonce d'un **ACTE**, et un acte ne se « résout » pas. Convention de la campagne, `werksreset` en est propriétaire |
+
+**OBJETS DE PRODUCTION TOUCHÉS PAR LE BALAYAGE, QUI N'APPARTIENNENT PAS À CE TICK** — ils
+sont nommés pour que personne ne les cherche plus tard :
+· 2 × `uk-vertrag:*:ablauf:*` de `P-TEST51-TEILBELEGT · P-N254-VERMIETER` (contrat BEENDET
+  le 18.08) — **retirés**
+· 2 × `uk-vertrag:*:ablauf:*` de `P-TEST49-Unterkunft · P-N253-VERMIETER` (contrat BEENDET
+  le 18.08) — **retirés**
+· 2 × `uk-vertrag:*:ablauf:*` + 2 × `uk-vertrag:*:kuendigung:*` de
+  `FINALTEST-VERMIETER-02`, maison `60bc9282-fd65-4d02-826e-5fe5b098e2a4` **supprimée le
+  13.08** — **retirés** (ils étaient **lus**, donc invisibles au badge)
+
+**NON TOUCHÉS, ET RE-MESURÉS PRÉSENTS** : les 2 `uk-kap:*:FINALTEST-UK-02`
+(« Kapazität überschritten »), hors d'atteinte de ce balayage comme de celui du `n°315` —
+file `P3` l.184.
+
+Les lignes du `Verlauf` (`vertrag_angelegt`, `zahlung_erfasst`, `vertrag_beendet`) restent :
+ce qui a eu lieu ne cesse pas d'avoir eu lieu.

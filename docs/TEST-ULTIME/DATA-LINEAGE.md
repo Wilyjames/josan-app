@@ -1521,3 +1521,30 @@ Les deux autorités sont **documentées comme distinctes** — pas comme un doub
 | **ce que ce tick change au lignage** | le fait avait **un** lecteur du côté cloche (l'annonce). Il en a **deux** : annonce **et** retrait — et ils lisent **la même expression, dans la même fonction**. Aucune seconde autorité n'a été créée : c'était le risque principal du correctif, et le banc ⑦ le ferme (deux Zuordnungen sous un toit d'une place ; un juge indépendant retirerait à tort) |
 | **preuve d'écran** | les cinq consommateurs relus au sol et à la fin, **identiques** ; le consommateur ① mesuré aux sept paliers par le badge (`88 → 86 → 90 → 90 → 88 → 92 → 90`) |
 | **pas d'autorité dupliquée** | `kapazitaetsBilanz` est la seule à décider ; `pruefeKapazitaet` et `zieheKapazitaetZurueck` ne recalculent rien — le second ne calcule même pas, il applique |
+
+---
+
+### 21.08 · `n°316` — DEUX FAITS CRITIQUES, LEUR AUTORITÉ ET LEURS CONSOMMATEURS (RETEST `P2` l.180)
+
+#### FAIT ① — « CE LOYER EST-IL ENCORE DÛ ? »
+
+| champ | valeur |
+|---|---|
+| **autorité** | `unterkunft/logic.js#zahlungStatus(z, datum)` — le champ saisi prime quand c'est une **décision** (`In Klärung`), sinon dérivé : `ist >= soll && soll > 0` → `Bezahlt` · `ist > 0` → `Teilbezahlt` · `faelligAm < heute` → `Überfällig` · `= heute` → `Fällig` · sinon `Geplant` |
+| **écrivains du fait brut** | `_zahlungenNeu.planen` / `#planErzeugen` (pose `betragSoll`, `faelligAm`, `monat` ; id **déterministe** `uz:<vertragId>:<monat>`) · `#erfassen` (les paiements **s'ajoutent** : un acompte fait un `Teilbezahlt`, le solde un `Bezahlt`) · `#klaerung` |
+| **déclencheurs** | le rendu de `UnterkunftUebersicht` : `faelligkeiten` = `zahlungen ⨯ zahlungStatus`, filtrée sur `Fällig`/`Überfällig`/`Teilbezahlt`/`In Klärung` ; l'**émission** ne retient que `Fällig`/`Überfällig` |
+| **consommateurs** | ① l'avis `uk-zahlung:<drole>:<z.id>` (**annonce et, depuis ce tick, RETRAIT**) · ② la ligne `ÜBERFÄLLIG`/`FÄLLIG` du panneau `KOSTET FÜR NICHTS · OFFENE MIETEN · FRISTEN` · ③ la table d'échéancier du contrat (`Monat · Soll · Ist · Differenz · Stand`) et la présence même du bouton `💶 erfassen` (`status !== "Bezahlt"`) |
+| **ce que ce tick change** | le fait avait **un** lecteur du côté cloche. Il en a **deux**, qui lisent la **même variable dans la même boucle**. `zahlungsStand` (les `MIETE OFFEN` du panneau) est un **AUTRE fait** — le solde d'un MOIS pour une MAISON, calculé depuis le contrat — et il n'a **pas** été fusionné : deux concepts distincts, documentés comme tels |
+| **preuve d'écran** | `2026-08 · Soll 1,00 € · Ist — · ÜBERFÄLLIG` → `💶 erfassen 1,00 €` → `Ist 1,00 € · Differenz — · BEZAHLT`, bouton disparu · consommateur ② : panneau `(12) → (11)` · consommateur ① : badge `96 → 90`, `ZU ERLEDIGEN 45 → 43` |
+
+#### FAIT ② — « CETTE ÉCHÉANCE DE CONTRAT EST-ELLE ENCORE UNE ALARME ? »
+
+| champ | valeur |
+|---|---|
+| **autorité** | `UnterkunftUebersicht#vertragsAlarm` (§11.4) : contrat `Beendet` → **jamais** · `ablauf` si `0 <= bis − heute <= vertragWarnTage` · `kuendigung` si `0 <= kuendigungsDeadline(v) − heute <= vertragWarnTage` · la deadline elle-même vient de la fonction **exportée** `unterkunft/logic.js#kuendigungsDeadline(v) = bis − kuendigungsfristTage` |
+| **écrivains du fait brut** | `_vertraege.anlegen` / `#aendern` (`bis`, `kuendigungsfristTage`) · `#beenden` (`status: "Beendet"`, `bis: ende`) · `unterkunftRegelnRepository` (`vertragWarnTage`, mesuré **60**) · **le temps** (aucun écrivain) |
+| **déclencheurs** | le rendu de `UnterkunftUebersicht` |
+| **consommateurs** | ① les avis `uk-vertrag:<drole>:ablauf:<v.id>` et `…:kuendigung:<v.id>` (**annonce et, depuis ce tick, RETRAIT**) · ② les lignes `VERTRAG ENDET` / `KÜNDIGUNGSFRIST` du panneau · ③ la puce `✂ KÜNDBAR BIS <date>` de la carte du contrat (rendue **seulement si non beendet**) · ④ le KPI `VERTRÄGE: FRIST IM BLICK` — **via `fristenImBlick(impakt, vertragsAlarm)`**, qui additionne `impakt.auslaufend` (l'autre moitié du fait, côté **fiche**, `n°256`) |
+| **⚠ DEUX SOURCES POUR UN TERME, ET C'EST VOULU** | depuis le `n°253`, le terme d'une maison a **deux** origines : le **Vertrag** quand il répond, la **fiche** sinon — et `verschwendung` n'écrit sa ligne « Vertrag endet » que pour la fiche, précisément pour ne pas doubler. Ce n'est **pas** une autorité dupliquée : ce sont deux moitiés complémentaires, et `fristenImBlick` est le seul endroit qui les additionne. Mesuré ce tick : `VERTRÄGE: FRIST IM BLICK` **1** au sol (la fiche `P-TEST51-FRIST-NAH`) → **3** avec le contrat de décor (fiche + `ablauf` + `kuendigung`) → **1** après `beenden` |
+| **ce que ce tick change** | l'alarme peut cesser **sans aucun geste** (la deadline passe) ou **sans que l'objet existe encore** (maison supprimée). Un retrait au geste n'atteint ni l'un ni l'autre ; le retrait par **comparaison de liste** atteint les deux — **mesuré** : `Kündigungsfrist: 3 Tage (2026-08-16)` ×2 échue depuis 5 jours et 4 avis d'une maison supprimée le 13.08, tous **partis** |
+| **preuve d'écran** | contrat `P-L180-VERMIETER` : `✂ KÜNDBAR BIS 2026-09-10` = `2026-10-10 − 30` · avis `Vertrag endet in 50 Tagen` et `Kündigungsfrist: 20 Tage (2026-09-10)` · `⏹ Vertrag beenden` → puce disparue, badge `90 → 92 → 88`, famille **0 item** |

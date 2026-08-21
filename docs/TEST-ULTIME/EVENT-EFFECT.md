@@ -1248,3 +1248,29 @@ en sont la preuve vivante, mesurées présentes avant **et** après le correctif
 `uk-zahlung:*` et `uk-vertrag:*` (le fait « le loyer est payé » / « le contrat est
 terminé » se produit, et le `useEffect` qui les a posées ne les retire pas → file `P2`) ·
 `uk-belegt-namenlos:*` (le fait de clôture n'est **calculé nulle part** → file `P3`).
+
+---
+
+### 21.08 · `n°316` — DEUX SORTIES POSÉES SUR TROIS (RETEST `P2` l.180)
+
+Le paragraphe ci-dessus recensait **trois** sorties manquantes. **Deux sont posées.**
+
+| événement métier | geste d'écran | commande / écriture | déclencheur du RETRAIT | consommateur | écran aval | mesuré |
+|---|---|---|---|---|---|---|
+| le loyer est payé | `💶 erfassen` | `unterkunftZahlungRepository#erfassen` → `state:unterkunft_zahlungen` | `zahlungStatus → "Bezahlt"` ⇒ l'échéance quitte `faelligkeiten` ⇒ quitte le **soll** ⇒ `raeumeAuf("uk-zahlung:")` | `state:notifv2` | cloche · `ZU ERLEDIGEN` | **oui** — panneau `(12)→(11)`, badge `96→90`, `ZU ERLEDIGEN 45→43` |
+| le contrat est terminé | `⏹ Vertrag beenden` | `unterkunftVertragRepository#beenden` → `state:unterkunft_vertraege` + `eventlog` | `status "Beendet"` ⇒ **les DEUX** alarmes quittent `vertragsAlarm` ⇒ quittent le soll ⇒ `raeumeAuf("uk-vertrag:")` | `state:notifv2` | cloche | **oui** — badge `90→92` (les 2 annonces de l'acte) puis `92→88` au rendu suivant |
+| la deadline de résiliation passe | **aucun geste** — le temps | aucune écriture | `kr < 0` ⇒ sort de `vertragsAlarm` ⇒ sort du soll ⇒ retrait au **prochain rendu** de l'Übersicht | `state:notifv2` | cloche | **oui** — `Kündigungsfrist: 3 Tage (2026-08-16)` ×2, échue depuis 5 jours, **retirée** |
+| l'objet référencé est supprimé | `🗑` sur la maison (le 13.08) | — | impossible à figurer dans le soll ⇒ retrait | `state:notifv2` | cloche | **oui** — les 4 avis `FINALTEST-VERMIETER-02` (maison `60bc9282…`) **partis** |
+
+⚠ **CE QUE CE TABLEAU DÉMONTRE ET QUI N'ÉTAIT PAS ACQUIS** : les deux dernières lignes
+n'ont **aucun geste d'écran**. Un événement peut donc se produire **sans que personne ne
+l'émette** — le temps qui passe, un objet supprimé ailleurs. Une sortie **au geste** (la
+forme du `n°315`) est structurellement incapable de les servir ; seule une sortie **par
+comparaison de liste**, rejouée à chaque rendu de l'écran émetteur, les atteint. C'est la
+distinction que la file `P3` l.184 doit trancher pour `uk-kap`, et elle est désormais
+**mesurée**, pas supposée.
+
+**LA SORTIE QUI RESTE MANQUANTE** : `uk-belegt-namenlos:*` — « Belegung ohne
+Mitarbeiter-Konto ». Son fait de clôture n'est **calculé nulle part** : l'application ne
+sait pas quand cette Belegung reçoit enfin un `maId`, ni quand la personne est prévenue
+autrement. **On n'invente pas la condition.** File `P3`, inchangée.

@@ -2578,3 +2578,46 @@ nombre : il fait disparaître une phrase qui n'était plus vraie. C'est pourquoi
 la violent encore (`uk-zahlung`, `uk-vertrag`, `uk-belegt-namenlos`), plus les deux
 orphelins `FINALTEST-UK-02`. Les quatre lignes sont à la file. **Ériger cela en invariant
 global de la campagne serait une décision de portée** — elle n'est pas prise ici.
+
+---
+
+### 21.08 · `n°316` — `MONEY` ENGAGÉ ET RENDU AU CENTIME · `SINGLE_SOURCE` RENFORCÉ (RETEST `P2` l.180)
+
+**`MONEY` — engagé pour de vrai ce tick, contrairement au `n°315` où le semis était à 0 €.**
+Le décor comportait un contrat de **1,00 €/Monat** et une échéance de **1,00 €** encaissée.
+La valeur a bougé, elle a été **citée à chaque état**, et elle est **revenue au centime** :
+
+| KPI | sol | décor posé | décor défait |
+|---|---|---|---|
+| `MIETE GESAMT / MONAT` | **2300,00 €** | 2301,00 € | **2300,00 €** |
+| `LEERSTAND (BEZAHLT, UNBEWOHNT)` | **2300,00 €** | 2301,00 € | **2300,00 €** |
+| `VERTRÄGE: FRIST IM BLICK` | **1** | 3 | **1** |
+| `KOSTET FÜR NICHTS · OFFENE MIETEN · FRISTEN` | **(8)** | (12) | **(8)** |
+| `KAPAZITÄT GESAMT` | `1/14 · 13 frei · 7.14 %` | idem | idem |
+| `OPTIMIERUNG` | **(7)** | (7) | **(7)** |
+
+L'euro encaissé n'est ni perdu ni inventé ni compté deux fois : l'échéance `2026-08` porte
+`Soll 1,00 € = Ist 1,00 €`, `Differenz —`, statut **BEZAHLT**. Aucune ligne `offen` ne
+subsiste, et les trois `MIETE OFFEN` de production (`800,00 €`, `1500,00 €`, `1000,00 €`)
+sont **identiques au sol**.
+
+**`SINGLE_SOURCE` — renforcé, et de la même façon qu'au `n°315`.** Le fait « **cet avis
+est-il encore dû ?** » avait **un seul** lecteur : la boucle d'émission. Il en a maintenant
+**deux** — l'émission **et** le retrait — qui lisent **la même variable, dans la même
+boucle, au même tour** (`const id = …; sollPush(id); lot.push({ id, … })`). Aucun second
+juge n'a été créé : c'était le risque principal du correctif, et l'étage ÉCRAN du banc
+(cas ⑨) l'épingle à la source. Deux listes séparées auraient fini par diverger — et cette
+divergence-là est précisément ce qui laisse une cloche affirmer un fait périmé.
+
+**`MATERIAL` / `TIME` / `IDENTITY` / `STATUS`** — hors champ : aucun stock, aucune heure,
+aucune personne, aucune transition d'objet métier n'est touchée. Le `STATUS` du contrat
+change (`Aktiv → Beendet`) mais par sa **transition tracée normale** (`⏹ Vertrag beenden`,
+motif obligatoire, `eventlog` + `eventlog_archiv` écrits) — pas par un effet de bord.
+
+⚠ **L'INVARIANT NON ÉCRIT DU PARAGRAPHE PRÉCÉDENT — DEUX VIOLATIONS SUR QUATRE SONT
+LEVÉES.** « Une cloche affirme un fait vrai à l'instant où on la lit » : `uk-zahlung` et
+`uk-vertrag` ne la violent plus, **prouvé à l'écran sur quatorze avis dont dix périmés**.
+Restent `uk-belegt-namenlos` (fait de clôture **non calculé** — on n'invente pas la
+condition) et les deux orphelins `uk-kap:FINALTEST-UK-02` (**re-mesurés présents avant et
+après**, hors d'atteinte d'un retrait au geste). **Ériger cette phrase en invariant global
+de la campagne reste une décision de portée — elle n'est toujours pas prise ici.**

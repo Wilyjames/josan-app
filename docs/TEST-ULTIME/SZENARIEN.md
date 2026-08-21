@@ -28855,3 +28855,214 @@ notification disparaît quand le problème est RÉSOLU, pas quand elle a été l
 verbatim par le dépôt lui-même. Clause **COVERED** pour ce volet.
 **AUCUNE règle métier** n'a été décidée : ni euro, ni droit, ni rang. Le mot `warnung`
 reste `warnung`. `docs/ANFORDERUNGEN-WORTLAUT.md` : **ni lu ni écrit ni commité**.
+
+---
+
+## RETEST `P2` l.180 — `n°316` · L'ÉCRAN DES UNTERKÜNFTE ENTRAIT SANS JAMAIS SORTIR · 21.08.2026
+
+**Mode** RETEST (§7). **Curseur** (§8) : la file portait **4 `OPEN`** ; par priorité puis
+ordre de fichier, la première est la **`P2` l.180**, ouverte par le balayage de famille du
+`n°315`. **Verdict : `PASS-JOUÉ`, défaut `n°316` nommé, corrigé, déployé et re-mesuré.**
+Chunk de mesure `index-BDiVxN6t.js`, chunk de re-mesure **`index-DFwMJiC4.js`**
+(Version `6bf53381-9b59-4fa5-8d2d-51a6a496744e`), profil **Administrator**, langue `de`.
+
+### ⓪ LE SOL, AVANT UN SEUL GESTE
+
+Cloche **90**, période `Alle`, section « Zu erledigen » **43**. Écran Unterkunft :
+`KAPAZITÄT GESAMT 1/14 · 13 frei · 7.14 % genutzt`, `MIETE GESAMT / MONAT` **2300,00 €**,
+`LEERSTAND` **2300,00 €**, `VERTRÄGE: FRIST IM BLICK` **1**, `OPTIMIERUNG (7)`,
+`KOSTET FÜR NICHTS · OFFENE MIETEN · FRISTEN` **(8)**.
+
+### ① LA PRÉMISSE EST VRAIE — ET LE DÉFAUT VIT DÉJÀ EN PRODUCTION, SANS SEMIS
+
+Onglet « 📄 Verträge & Zahlungen », lu à l'écran : **`VERTRÄGE (3)`, les TROIS `BEENDET`**,
+`bis 2026-08-18` — `P-TEST49-Unterkunft · P-N253-VERMIETER`,
+`P-TEST51-FRIST-NAH · P-N254-RETEST-VERMIETER`, `P-TEST51-TEILBELEGT · P-N254-VERMIETER`.
+Le panneau de l'Übersicht ne montre **aucune** ligne issue de `vertragsAlarm` : la liste est
+**vide**, et c'est conforme (`vertragsAlarm` saute tout contrat `Beendet`).
+
+Et pourtant la cloche portait **8 avis `uk-vertrag`** (4 faits × 2 destinataires) :
+
+| avis | ce que le contrat dit AUJOURD'HUI | non lue |
+|---|---|---|
+| `Vertrag endet in 28 Tagen: P-TEST51-TEILBELEGT · bis 2026-09-15` | **BEENDET**, `bis 2026-08-18` | oui ×2 |
+| `Vertrag endet in 43 Tagen: P-TEST49-Unterkunft · bis 2026-09-30` | **BEENDET**, `bis 2026-08-18` | oui ×2 |
+| `Vertrag endet in 33 Tagen:` (nom de maison **VIDE**, uuid `60bc9282…`) | maison **supprimée** | non ×2 |
+| `Kündigungsfrist: 3 Tage (2026-08-16)` (même uuid) | deadline **échue depuis 5 jours** | non ×2 |
+
+**La cloche contredit l'écran, et depuis huit jours.** Le dernier cas est le plus net : la
+règle dit que la deadline est `bis − Kündigungsfrist` et qu'elle n'alerte que si
+`kr >= 0` ; le 21.08, `kr = −5`. Le fait n'existe plus, l'avis reste.
+
+### ② LE DÉCOR, PAR LES VRAIES PORTES — ET LE SOLL DÉRIVÉ AVANT LE GESTE
+
+Contrat `P-L180-VERMIETER` sur `P-TEST49-Unterkunft` : **1,00 €/Monat**,
+`2026-08-01 → 2026-10-10`, préavis **30 jours**. L'app rend `✂ KÜNDBAR BIS **2026-09-10**`
+— exactement `bis − 30`, la fonction exportée `kuendigungsDeadline`. Puis
+`📅 Zahlungsplan bis heute` → `2026-08 · Soll **1,00 €** · Ist — · Differenz 1,00 € ·
+**ÜBERFÄLLIG**`, exactement ce que `zahlungStatus` rend pour `faelligAm 2026-08-01` un
+21.08.
+
+**SOLL dérivé du code AVANT d'ouvrir l'Übersicht** : 2 alarmes (`ablauf` à 50 jours,
+`kuendigung` à 20 jours) × 2 destinataires + 1 échéance × 2 destinataires = **+6**.
+**MESURÉ : badge 90 → 96.** Panneau `(8) → (12)`, avec les trois lignes neuves nommées :
+`ÜBERFÄLLIG · P-TEST49-Unterkunft · 2026-08: 1,00 € offen`,
+`KÜNDIGUNGSFRIST · kündbar bis 2026-09-10 (20 Tage)`,
+`VERTRAG ENDET · endet in 50 Tagen (2026-10-10)`. `ZU ERLEDIGEN` **43 → 45**.
+
+⚠ **UN PIÈGE QUI A FAILLI COÛTER LA MOITIÉ DU DÉFAUT.** Les 4 avis de contrat sont `info`
+donc rendus un par un dans « Infos » ; les 2 avis de loyer sont `wichtig` donc rangés dans
+« Zu erledigen » — **qui est affichée GROUPÉE**. Un comptage sur `.nc-item` donnait
+`134 → 138`, soit **+4** pour un badge à **+6**, et pas un seul « Miete » visible. Il a
+fallu cliquer **`einzeln zeigen`** (183 items au lieu de 134) pour les voir. La leçon du
+registre — *déplier avant de compter* — a payé exactement ici.
+
+### ③ LE DÉFAUT, JOUÉ
+
+`💶 erfassen` **1,00 €** sur l'échéance : la ligne passe **`BEZAHLT`** (`Ist 1,00 €`,
+`Differenz —`) et le bouton `erfassen` disparaît. Le panneau de l'Übersicht **retombe de
+(12) à (11)** : la ligne `ÜBERFÄLLIG` s'en va. **L'écran SAIT que le fait est fini.**
+
+Retour sur l'Übersicht — l'émetteur repasse, `faelligkeiten` ne contient plus l'échéance.
+**Badge immobile à 96.** Panneau rouvert, `Alle`, déplié : les deux
+`Miete Überfällig: P-TEST49-Unterkunft · 2026-08 · 1,00 € offen` sont **toujours là**,
+classe `nc-item p-wichtig` **SANS** `erledigt` — c'est-à-dire dans **ZU ERLEDIGEN**, un
+devoir d'agir, sur un loyer payé.
+
+### ④ LA RÈGLE N'EST PAS INVENTÉE, ET LE MÉCANISME N'EST PAS CELUI DU `n°315`
+
+`notifications/repository.js` l.400-404 : « *la notification disparaît quand le problème
+est RÉSOLU […] l'émetteur du fait est celui qui la retire, avec l'id déterministe qu'il
+avait utilisé pour l'envoyer.* » **Famille (iii), le déclencheur manquant, côté sortie.**
+
+Mais là où le `n°315` avait un **geste** qui connaissait le fait (`beenden`, `loeschen`),
+ici c'est un **rendu qui compare une LISTE**. Le retrait est donc un différentiel « ce que
+j'ai posé ⇄ ce que la liste porte encore », et l'outil existait déjà :
+`notificationsRepository#raeumeAuf` (`n°266`), avec sa garde écrite.
+
+### ⑤ LE CORRECTIF — ENTRER PUIS SORTIR, DANS CET ORDRE ET DANS LE MÊME TOUR
+
+1. **Une seule autorité** : les ids du soll sont poussés **DANS** la boucle qui compose le
+   message (`const id = …; zahlungSoll.push(id); lot.push({ id, … })`). Deux listes
+   séparées finiraient par diverger, et c'est cette divergence-là qui laisse une cloche
+   affirmer un fait périmé.
+2. **`sendeAlle` ATTENDU** au lieu de `sende(…).catch(() => {})` : un envoi en
+   fire-and-forget **ne peut pas s'ordonner avant son propre balayage**. (Et il réduit au
+   passage les lectures répétées que le `n°266` avait déjà mesurées coûteuses.)
+3. **Deux balayages SÉPARÉS**, chacun avec sa marque et ses types : `uk-zahlung:` avec
+   `unterkunft_zahlung_faellig` + `…_ueberfaellig`, `uk-vertrag:` avec
+   `unterkunft_vertrag_ablauf` + `unterkunft_kuendigungsfrist`. Un contrat qui s'achève ne
+   dit rien d'un loyer impayé ; un préfixe commun emporterait les deux.
+4. **Le garde du `n°266` est chez l'appelant** : `UnterkunftBereich` passe
+   `geladen = qU.isSuccess && qV.isSuccess && qZa.isSuccess && qR.isSuccess`.
+   **`isSuccess` et non `!isLoading`** : une requête **en erreur** ne charge plus non plus,
+   et n'a aucune donnée — balayer là-dessus effacerait tout. `regeln` en fait partie parce
+   que `vertragWarnTage` décide la fenêtre d'alarme, donc la liste même que le retrait
+   compare. Valeur par défaut `false` : le fail-safe est du côté du silence.
+
+**DECISION** : passer l'émission en lot (`sendeAlle`) au lieu de garder la boucle
+non attendue. **MOTIVE** : `MaterialWaechter` (`n°266`) écrit la même séquence avec le même
+commentaire — « ENTRER puis SORTIR, dans cet ordre et dans le même tour » — et l'ordre est
+la condition du correctif, pas un confort.
+
+### ⑥ RE-MESURE, LE BADGE CITÉ À CHAQUE PAS, SUR `index-DFwMJiC4.js`
+
+| pas | attendu (dérivé avant le geste) | mesuré |
+|---|---|---|
+| rechargement, avant d'ouvrir Unterkunft | **96** — le balayage appartient à l'émetteur, pas au démarrage | **96** |
+| ouverture de l'Übersicht | **90** = −6 non lues périmées (les 4 lues orphelines partent aussi, neutres au badge) | **90** |
+| panneau `Alle` déplié | 183 → **173** · `ZU ERLEDIGEN` 45 → **43** · famille 14 → **4** | idem |
+| orphelins `60bc9282` / `FINALTEST-VERMIETER-02` | **0** | **0** |
+| `⏹ Vertrag beenden` (motif obligatoire tapé) | **92** = +2 annonces de l'ACTE | **92** |
+| retour sur l'Übersicht | **88** = −4, les avis du contrat désormais mort | **88** |
+| famille finale | **0 item** | **0** |
+
+**LE DIFFÉRENTIEL EST DANS LE MÊME ÉCRAN.** Au pas 2, les **quatre** avis du contrat
+`P-L180` — encore `AKTIV` — ont **survécu** au balayage qui emportait les dix autres. Au
+pas 6, les **mêmes quatre** partent, parce que leur fait est mort. Le retrait est
+**conditionnel**, pas aveugle, et ce n'est pas un argument : c'est deux mesures sur les
+mêmes objets à deux instants.
+
+### ⑦ CE QUE LE `n°315` NE POUVAIT PAS FAIRE
+
+Un retrait **au geste** ne balaie rien rétroactivement — c'est tout l'objet de la file
+l.184, et les deux `uk-kap:FINALTEST-UK-02` en sont la preuve vivante. Un balayage par
+**LISTE**, lui, emporte aussi les avis dont l'objet a disparu : les quatre orphelins de
+`FINALTEST-VERMIETER-02` sont partis **sans qu'aucun geste ne les vise**, précisément
+parce qu'un objet supprimé ne peut pas figurer dans le soll. La constatation est **versée
+à la l.184 sans la trancher** : `uk-kap` n'a toujours aucun endroit qui repasse devant
+l'ensemble des maisons, donc aucun porteur naturel pour un soll — et les deux orphelins de
+capacité ont été **re-mesurés présents, avant comme après**.
+
+### ⑧ INVARIANTS
+
+**`MONEY` — rendu au centime, et c'est mesuré, pas supposé** : `MIETE GESAMT / MONAT`
+**2300,00 € → 2301,00 € → 2300,00 €** ; `LEERSTAND` **idem** ; `VERTRÄGE: FRIST IM BLICK`
+**1 → 3 → 1** ; `KOSTET FÜR NICHTS` **(8) → (12) → (8)** ; `KAPAZITÄT GESAMT
+1/14 · 13 frei · 7.14 % genutzt` **immobile du sol à la fin**. Le contrat de décor était à
+**1,00 €** exprès : l'écart est visible et réversible.
+**`SINGLE_SOURCE` renforcé** : le fait « cet avis est-il encore dû ? » avait **un seul**
+lecteur (l'émission) ; il en a maintenant **deux** (émission **et** retrait) qui lisent la
+**même variable dans la même boucle**. Aucun second juge.
+**`MATERIAL` / `TIME` / `IDENTITY` / `STATUS`** : hors champ.
+
+### ⑨ VALIDATION
+
+`npx eslint` sur les 3 fichiers touchés → **fichier de sortie VIDE (0 octet)**.
+`npx vitest run` → **572 fichiers / 8 796 cas**, soit **+1 fichier et +19 cas** — exactement
+le banc neuf, **et pas une régression** (le tick précédent mesurait 571 / 8 777).
+Banc `n316-die-glocke-blieb-nach-der-miete-und-nach-dem-vertrag.test.js`, **trois étages** :
+**UNIT 6** (la marque de l'émetteur : les deux mots d'une même famille voyagent ensemble ;
+un contrat porte deux faits distincts ; le préfixe protège l'envoi manuel ; un soll vide
+emporte tout — dit tout haut pour que personne ne cherche la protection ailleurs que chez
+l'appelant), **ÉCRAN 5** (le dépôt n'a ni jsdom ni testing-library, cf. `n°288`/`n°291` :
+le manque est prouvé sur la SOURCE, et il le **faut**, puisque la règle était déjà juste —
+c'est l'appel qui manquait), **KETTE 8** (les vrais dépôts `unterkunft` jouent `erfassen`
+et `beenden`, le vrai dépôt des notifications encaisse, et `gruppiere`/`zaehleUngelesen`
+rendent le verdict de la cloche ; `NO-REENTRY` et non-contagion compris).
+
+⚠ **UN SOLL DE BANC A ÉTÉ CORRIGÉ, PAS LE CODE.** Deux cas attendaient un compteur à `3`
+et `2` ; ils ont mesuré `4` et `3`. **C'est le banc qui avait tort** : le magasin de démo
+est **seedé** (`demoSeed`, `n°94`), le sol n'est pas zéro. Réécrits en **delta sur un sol
+mesuré** — ce qui est de toute façon l'assertion la plus forte : elle dit ce que **ce
+geste** a fait, pas ce que le décor contenait.
+
+### ⑩ SANTÉ MESURÉE
+
+Console `all` niveau `error` → **0 erreur, 0 avertissement**.
+Réseau : **823 appels** `/rest/v1/` + `/auth/v1/`, **823 × `[200]`, ZÉRO 4xx/5xx**, aucun
+`/storage/`. Cibles sur la fenêtre post-rechargement : `app_state` **184**, `profiles` **2**,
+`app_config` **2**.
+Écritures depuis le rechargement : **8 `PATCH`, zéro `POST`, zéro `PUT`, zéro `DELETE`** —
+`state:notifv2` ×5 (le balayage **n'écrit que s'il retire vraiment** : cinq écritures pour
+trois balayages et deux émissions, pas une par rendu), `state:unterkunft_vertraege` ×1
+(le `beenden`), `state:eventlog` ×1 et `state:eventlog_archiv` ×1 (l'acte tracé).
+
+### ⑪ SOL RENDU, ET CE QUI RESTE
+
+Tous les KPI de l'écran sont **égaux au sol**. Cloche **88** contre **90** au départ, et
+l'écart se reconstitue exactement : **−4** avis périmés qui existaient **avant** ce tick
+(les 2 `P-TEST51-TEILBELEGT` et les 2 `P-TEST49/P-N253`), **+2** `Unterkunft-Vertrag
+beendet` qui **restent** — annonce d'un **ACTE** réellement survenu, sans id déterministe,
+hors de ce mécanisme (même convention qu'au tick l.176) ; tous les avis du décor ont été
+créés puis retirés (net 0), et les 4 orphelins lus sont partis sans toucher le badge.
+**Objets `P-*` laissés, et c'est dit** : le contrat `P-L180-VERMIETER` (`BEENDET`, 1,00 €)
+et son échéance `2026-08` (`BEZAHLT`, Soll = Ist) restent **documentés** — l'application
+interdit de supprimer un Vertrag (« *wird nie gelöscht — er wird beendet und bleibt
+lesbar* »), exactement comme `P-N253-VERMIETER` et `P-N254-VERMIETER` avant eux. Aucun euro
+ouvert, aucune ligne `offen`.
+Captures : `docs/AUTOPILOT/local/l180-{a,b,c,d,e}-*.png`.
+
+### ⑫ INSTRUMENTATION ET PÉRIMÈTRE
+
+Aucun `import('/src/…')`, aucune variable posée sur `window`, aucun `addInitScript`. Les
+`browser_evaluate` sont des **lectures de DOM** ; les seuls écrits sont des attributs
+`data-mk*` de **ciblage**, sans effet sur l'état React ni sur la donnée, effacés au
+rechargement. **Tous les gestes métier sont de vrais clics et de vraies frappes**, et les
+valeurs de formulaire ont été relues à `input.value` / `select.value` avant validation.
+Deux clics de **contrôle d'affichage** (`Alle`, `einzeln zeigen`) ont été déclenchés par
+sélecteur : aucun effet sur la donnée.
+**I18N** : **aucune chaîne d'interface neuve** — le correctif ne fait que **retirer** des
+avis existants ; il n'écrit aucun texte. Rien à traduire.
+**`docs/ANFORDERUNGEN-WORTLAUT.md` : NI LU NI ÉCRIT NI COMMITÉ.** Aucune règle métier
+décidée : ni euro, ni droit, ni rang. `Q10`–`Q13` restent **ouvertes et gelées**.

@@ -2905,3 +2905,57 @@ payé », « le contrat est terminé ») quitte la liste `faelligkeiten`/`vertra
 rendu, pas de geste métier, et l'outil existant (`raeumeAuf`, `n°266`) porte une garde
 explicite (« un soll vide sur une donnée absente ne se distingue pas d'un problème
 résolu ») qui demande sa propre preuve d'écran.
+
+---
+
+### 21.08 · `n°316` — L'ARÊTE DE RETOUR EXISTE ENFIN (RETEST `P2` l.180)
+
+L'arête sans retour décrite juste au-dessus **est fermée**. Topologie mise à jour :
+
+```
+[ écran Verträge & Zahlungen ]
+   ├─ 💶 erfassen  ─────────────→ unterkunftZahlungRepository.erfassen
+   ├─ ⏹ Vertrag beenden ───────→ unterkunftVertragRepository.beenden
+   └─ 📅 Zahlungsplan bis heute → unterkunftZahlungRepository.planErzeugen
+                                          │
+                                          ▼  (invalidiere → useQuery)
+[ UnterkunftUebersicht ]  faelligkeiten  = zahlungen  ⨯ zahlungStatus
+                          vertragsAlarm = vertraege ⨯ (§11.4, kuendigungsDeadline)
+                                          │
+              ┌───────────────────────────┴───────────────────────────┐
+              ▼  ENTRER                                    SORTIR  ▼
+   notificationsRepository.sendeAlle(lot)      notificationsRepository.raeumeAuf
+   ids: uk-zahlung:<drole>:<z.id>                praefix uk-zahlung: / uk-vertrag:
+        uk-vertrag:<drole>:<art>:<v.id>          typen  (2 + 2)
+              │                                  sollIds = LES MÊMES ids
+              └───────────────┬──────────────────────────┘
+                              ▼
+        hinfaelligeMeldungIds → zurueckziehenAlle → state:notifv2
+                              ▼
+        notifications/logic: gruppiere · istOffen · zaehleUngelesen
+                              ▼
+                    NotificationCenter · badge .nbell
+```
+
+**ARÊTES NEUVES, ÉTABLIES PAR LE CODE ET MESURÉES À L'ÉCRAN**
+
+| source | → | cible | établie par |
+|---|---|---|---|
+| `UnterkunftBereich` (`qU/qV/qZa/qR.isSuccess`) | → | `UnterkunftUebersicht` prop `geladen` | le garde du `n°266` vit chez l'appelant |
+| `UnterkunftUebersicht` (effet des rappels) | → | `notificationsRepository#sendeAlle` | remplace `#sende` non attendu — l'ordre est la condition du correctif |
+| `UnterkunftUebersicht` (effet des rappels) | → | `notificationsRepository#raeumeAuf` ×2 | une marque par famille (`uk-zahlung:` / `uk-vertrag:`) |
+| `unterkunftZahlungRepository#erfassen` | → | `zahlungStatus` = `Bezahlt` | → sort de `faelligkeiten` → sort du soll → **retrait** |
+| `unterkunftVertragRepository#beenden` | → | `v.status = "Beendet"` | → sort de `vertragsAlarm` → sort du soll → **retrait** (les **deux** `art`) |
+| `kuendigungsDeadline(v) < heute` | → | `kr < 0` | → sort de `vertragsAlarm` **sans aucun geste** → **retrait au prochain rendu** |
+| objet supprimé (Unterkunft/Vertrag disparus) | → | absence du soll | → **retrait**, ce qu'un retrait AU GESTE (`n°315`) ne sait pas faire |
+
+**NŒUDS IMPACTÉS PAR CE CHANGEMENT, ET CE QU'ILS DEVIENNENT** — `UnterkunftUebersicht.jsx`
+et `UnterkunftBereich.jsx` sont les **seuls** fichiers touchés. Ils ne sont consommés par
+aucune autre vue (`UnterkunftBereich` est monté par `App` seul, `UnterkunftUebersicht` par
+`UnterkunftBereich` seul). Aucune fonction exportée de `logic.js` ou `repository.js` n'est
+modifiée → **aucun PASS n'est marqué `STALE`**, et la traversée d'impact s'arrête ici.
+
+⚠ **ARÊTE VOLONTAIREMENT NON POSÉE** : `uk-kap:*` (famille du `n°315`) et
+`uk-belegt-namenlos:*` restent **hors** de ce balayage. La première est posée par un
+**geste** du repository et n'a aucun endroit qui repasse devant l'ensemble des maisons ;
+la seconde n'a **aucun fait de clôture calculé**. Les deux restent en file `P3`.
