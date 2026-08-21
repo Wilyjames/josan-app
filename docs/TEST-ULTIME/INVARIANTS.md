@@ -3030,3 +3030,37 @@ l'écriture**.
 **`MONEY`** — `Lohn ≈ 256,75 €` sur la semaine, immobile. **`STATUS`** —
 `✓ 1/4 bestätigt` immobile. **`SINGLE_SOURCE`** — inchangé, toujours
 **OUVERT** (`Q15`). **`MATERIAL`** — non touché.
+
+---
+
+## 21.08 (suite 3) — `MONEY` ET `IDENTITY` LEVÉS **DANS LE FICHIER QUI QUITTE L'ENTREPRISE**
+
+Jusqu'ici `MONEY` avait été prouvé **à l'écran**. Ce tick le prouve à
+l'endroit où l'erreur ne se rattrape plus : **les deux exports du
+`Lohn-Monat`**, sous un nom divergent, à quatre temps
+(`A` v290 → `B` v291 → `B″` v291 froid → `A″` v292).
+
+**`MONEY` — TENU AU CENTIME, DANS LES DEUX FICHIERS.** `T4-MA-STORNO` sort
+`4.00` h / `88.00` € au `CSV` **et** au `DATEV`, **identique aux quatre
+temps** ; `Summe 3 · 19:00 · 88,00 €` à l'écran, immobile. Les deux fichiers
+pèsent **383** et **364 octets** aux quatre temps : aucun euro n'apparaît,
+aucun ne disparaît, aucun ne se dédouble.
+
+**`IDENTITY` — LEVÉ SOUS UN QUATRIÈME VISAGE : LA COLONNE `Personalnummer`.**
+La clef d'agrégation est normalisée (`namensSchluessel`), la fiche ne l'est
+pas ; la jonction entre les deux est `maByName` ∘ `gleicherName`. Elle a
+tenu : `3r9br6e` est resté la `Personalnummer` de `T14-MA-B` alors que sa
+fiche portait **9 caractères** et la clef **8**. La retombée `||n` du code
+(`pnr=(ma&&(ma.personalnr||ma.id))||n`) aurait envoyé au Lohnbüro un
+identifiant **fabriqué à partir du nom** — elle n'a pas été atteinte. Même
+jonction, même preuve pour la `Steuerklasse` (`T14-MA-C` → `5`).
+
+**`TIME` — TENU.** `15.00` h pour `T14-MA-B`, `4.00` h pour `T4-MA-STORNO`,
+identiques aux quatre temps, dans les deux fichiers comme à l'écran.
+
+**`STATUS` — TENU.** `Abgerechnet = nein` et `MonatStatus = offen` aux
+quatre temps : le flip du nom n'a pas déplacé la libération du salaire (la
+case est indexée par `id`, pas par nom — `abM[id]`, l.6949).
+
+**`SINGLE_SOURCE`** — inchangé, toujours **OUVERT** (`Q15`).
+**`MATERIAL`** — non touché.

@@ -5341,3 +5341,52 @@ cellule n'en portait pas avant, ma frappe l'y a ajouté — **je ne peux pas le
 prouver après coup**. Les cellules voisines, jamais touchées, portent le leur
 (`3r9br6e`, `edjj4rr`), ce qui plaide fort pour « il y était déjà ». Ce
 n'est pas une preuve, et ce n'est pas présenté comme telle.
+
+
+---
+
+## 21.08 (suite 3) — QUATRE TEMPS, DEUX FICHIERS, ZÉRO OCTET D'ÉCART
+
+**BEFORE (`A`)** — `app:stammdaten` **v290**. `T14-MA-B` id `3r9br6e` =
+`"T14-MA-B"`, **8 caractères** (lu au serveur par `window.storage.get`, et au
+miroir `spiegel:app:stammdaten`). Écran `Lohn-Monat` août 2026 :
+`T14-MA-B 2× OHNE SATZ · 2 · 15:00 · 0,00 €` · `T14-MA-C · 0 · 0:00 · 0,00 €`
+· `T4-MA-STORNO · 1 · 4:00 · 88,00 €` · **`Summe 3 · 19:00 · 88,00 €`**.
+`CSV` **383 o**, `DATEV` **364 o**.
+
+**ACTION** — champ `Name` des `Stammdaten` : `End` puis `Espace`
+(`browser_press_key`), relu à `input.value` = **9 caractères**, `Tab` pour le
+`blur`. Puis, aux temps `B` et `B″`, clic sur `CSV exportieren` et sur
+`DATEV-Export`, l'application allant jusqu'au téléchargement réel.
+
+**AFTER (`B`, chaud)** — `app:stammdaten` **v291**, nom `"T14-MA-B "`
+**9 caractères** au miroir **et au serveur**. Écran **identique au caractère
+près**. `CSV` **383 o**, `DATEV` **364 o**, **contenus identiques à `A`**.
+
+**AFTER (`B″`, froid)** — rechargement complet, build `index-Cbfoui1p.js`
+relu au `script[src]`, profil re-sélectionné. Nom toujours **9 caractères** au
+serveur. Écran identique. `CSV` **383 o**, `DATEV` **364 o**, **identiques**.
+
+**AFTER (`A″`, froid)** — restauration par `Backspace` / `Tab` :
+`app:stammdaten` **v292**, nom **8 caractères** au champ, au miroir **et au
+serveur après rechargement complet**. Écran identique. `CSV` **383 o**,
+`DATEV` **364 o**, **identiques**.
+
+**EXPECTED_CHANGES** — **aucun**. Le correctif `n°321` normalise les deux
+portes de la carte : la ligne ne doit pas se scinder et les colonnes
+résolues par `maByName` ne doivent pas retomber sur le nom.
+
+**UNEXPECTED_CHANGES** — **aucun**, ni à l'écran, ni dans les deux fichiers,
+ni dans le module `ln` (4 428 caractères identiques sous `B` et sous `A″`).
+
+**CONTRÔLE DE NON-MUTISME** — pendant `B`, le `select` `selMa` du **même
+écran** (69 options, bâti sur le même `sd.mitarbeiter`) portait
+`value = "T14-MA-B "`, **9 caractères**. La divergence était donc bien dans
+l'objet que lit l'export. ⚠ La **même** option rendait `text` à **8**
+caractères : `option.text` écrase l'espace finale, `option.value` non.
+
+**RESTAURATION** — faite **dans le même tick**, et **avant toute autre
+mesure** après l'incident de transport (voir `SZENARIEN` § l.195 suite 3 ⑧).
+
+**DÉRIVE HORS CAMPAGNE** — le tick précédent a fermé sur **v287**, celui-ci a
+ouvert sur **v290** : trois écritures hors campagne, **nom non touché**.

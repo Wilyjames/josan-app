@@ -31401,3 +31401,171 @@ points suivants sont intacts :
 
 ⚠ **L'objet `P-RETEST192-SAKRA` reste conservé** : il porte le terrain de ces
 mesures.
+
+---
+
+## RETEST `P1` l.195 (suite 3) — 21.08 · LES DEUX FICHIERS QUI PARTENT AU STEUERBERATER, SOUS UN NOM DIVERGENT
+
+**UNITÉ** : file `RETEST-QUEUE` ligne `P1` l.195, **point ②** — « les exports
+**CSV/DATEV** du `Lohn-Monat` (`App.jsx` : `monthH`, carte `m[e.name]` vs
+`m[ma.name]`) ». **Aucun code modifié. Aucun défaut neuf. `n324` reste libre.**
+
+### ① CE QUI EST MESURÉ, ET POURQUOI CE POINT MÉRITAIT SON `P1`
+
+Le `n°321` a refermé la famille « le nom sert de clef » sur 22 fichiers. Deux
+de ces portes sont **dans la même carte**, à trente lignes d'écart
+(`legacy/App.jsx` l.6859 et l.6889) : la première remplit `m[…]` avec le nom
+de la **CELLULE** du plan, la seconde avec celui des **STAMMDATEN**. Une
+espace de différence entre les deux et le mois se **scindait en deux lignes**.
+
+Ces deux portes ne nourrissent pas seulement l'écran : elles nourrissent
+`csv()` (l.6936) et `datev()` (l.6954), c'est-à-dire **les deux fichiers qui
+quittent l'entreprise** vers le Lohnbüro. Le banc était vert ; ces fichiers
+n'avaient **jamais été ouverts sous un nom divergent**.
+
+### ② LE DIFFÉRENTIEL, À QUATRE TEMPS
+
+| temps | `app:stammdaten` | `T14-MA-B` (id `3r9br6e`) | comment l'app lit |
+|---|---|---|---|
+| `A` | **v290** | `"T14-MA-B"` · **8 car.** | état chaud |
+| `B` | **v291** | `"T14-MA-B "` · **9 car.** | état chaud, après frappe |
+| `B″` | v291 | `"T14-MA-B "` · **9 car.** | **démarrage à froid**, relu au serveur |
+| `A″` | **v292** | `"T14-MA-B"` · **8 car.** | **démarrage à froid**, relu au serveur |
+
+Le geste est celui déjà documenté (`SZENARIEN` § l.190) : `End` puis `Espace`
+dans le champ `Stammdaten`, relu à `input.value` = **9**, `Tab` pour le `blur`,
+puis lecture au miroir `spiegel:app:stammdaten` **et** au serveur par
+`window.storage.get`. Restauration par `Backspace` dans le **même tick**.
+
+### ③ LE CONTRÔLE QUI EMPÊCHE UN DIFFÉRENTIEL MUET, ET IL EST SUR LE MÊME ÉCRAN
+
+`esc(n)` écrit la clef **déjà normalisée** : par construction, un nom divergent
+ne peut PAS se voir dans le fichier. Sans contrôle, « fichier identique »
+serait indiscernable de « le flip n'a jamais atteint ce code ».
+
+Le contrôle est pris sur **le même écran**, dans le même `sd` : l'onglet
+`Mitarbeiter-Verlauf` du `Lohn-Monat` construit son `select` (**69 options**)
+depuis `sd.mitarbeiter`. Pendant `B`, l'option porte
+**`value = "T14-MA-B "` — 9 caractères**. Le `sd` que lit l'export portait donc
+bien le nom divergent.
+
+⚠ **PIÈGE DE MESURE NEUF, ET IL A FAILLI TOUT FAUSSER** : la **même option**
+rend `text = "T14-MA-B"` — **8 caractères**. `innerText` / `option.text`
+**écrase l'espace finale** ; `option.value` la garde. Une sonde qui lisait le
+texte aurait conclu que la frappe n'avait pas pris. C'est la LEÇON
+« innerText ne prouve pas la valeur d'un champ » sous un visage neuf.
+
+### ④ LE VERDICT — QUATRE CAPTURES, DEUX FICHIERS, ZÉRO OCTET D'ÉCART
+
+Les deux boutons ont été cliqués **aux quatre temps**. Contenu capturé à la
+source (`URL.createObjectURL` enveloppé, **restauré dans le même tick**), et
+le navigateur a **réellement téléchargé** les fichiers aux quatre temps.
+
+`Josan_Lohn-Grundlage_2026-08.csv` — **383 octets**, identique aux 4 temps :
+
+```
+Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;Brutto;Abgerechnet;MonatStatus;MonatAbschlussBrutto;MonatAbweichung;MonatAbschlussAuszahlung;MonatAbweichungAuszahlung
+"T14-MA-B";"";2;15.00;0.00;0.00;0.00;0.00;nein;offen;;;;
+"T14-MA-C";"5";0;0.00;0.00;0.00;0.00;0.00;nein;offen;;;;
+"T4-MA-STORNO";"";1;4.00;88.00;0.00;0.00;88.00;nein;offen;;;;
+```
+
+`Josan_DATEV_Lohn-Grundlage_2026-08.csv` — **364 octets**, identique aux 4 temps :
+
+```
+Personalnummer;Name;Steuerklasse;Monat;Lohnart;Bezeichnung;Stunden;Betrag;MonatStatus;MonatAbschlussBrutto;MonatAbweichung;MonatAbschlussAuszahlung;MonatAbweichungAuszahlung
+3r9br6e;T14-MA-B;;2026-08;1000;Grundlohn;15.00;0.00;offen;;;;
+qj97n7h;T14-MA-C;5;2026-08;1000;Grundlohn;0.00;0.00;offen;;;;
+74mhuf0;T4-MA-STORNO;;2026-08;1000;Grundlohn;4.00;88.00;offen;;;;
+```
+
+**UNE SEULE LIGNE PAR HOMME** : la scission que le `n°321` a fermée ne s'ouvre
+pas dans les fichiers. **`3r9br6e` EST RESTÉ LA PERSONALNUMMER** : `maByName`
+(∘ `gleicherName`) a retrouvé l'homme dont la fiche portait 9 caractères
+depuis une clef de 8. Si elle avait échoué, la colonne `Personalnummer`
+serait retombée sur la **chaîne du nom** (`pnr=(ma&&(ma.personalnr||ma.id))||n`)
+et le Lohnbüro aurait reçu un identifiant fabriqué. **La `Steuerklasse` a
+survécu aussi** : `T14-MA-C` sort `5` aux quatre temps, par le même `maByName`.
+
+**`MONEY` AU CENTIME** : `T4-MA-STORNO` = `4.00` h / `88.00` € aux quatre
+temps, au CSV comme au DATEV. **`TIME`** : `15.00` h pour `T14-MA-B`,
+immobile. **`STATUS`** : `Abgerechnet = nein`, `MonatStatus = offen`, immobile.
+
+### ⑤ L'ÉCRAN, AUX QUATRE TEMPS, IDENTIQUE
+
+```
+MITARBEITER   EINSÄTZE  NETTO H  GRUNDLOHN  ZUSCHLÄGE  BRUTTO €
+T14-MA-B 2× OHNE SATZ   2   15:00   0,00 €   –   0,00 €
+T14-MA-C                0    0:00   0,00 €   –   0,00 €
+T4-MA-STORNO            1    4:00  88,00 €   –  88,00 €
+Summe                   3   19:00  88,00 €   –  88,00 €
+```
+
+Capture : `n324-B-lohn-monat-exports-nom-divergent.png` (temps `B″`).
+
+### ⑥ UNE SURFACE DE PLUS, PRISE EN CHEMIN — LE MODULE `ln` RECONNAÎT L'HOMME
+
+`Leistungsnachweise`, `KW 34 · 17.08-23.08.26`, **4 428 caractères**, mesuré
+sous `B` puis **re-mesuré sous `A″`** : **identique au mot près**, 3 mentions.
+
+1. `🗓 21.08.26 · 🛠 P-RETEST192-SAKRA · 📄 ANGEFORDERT · 07:00-15:00 · ⭐ T14-MA-B`, bouton **`⭐ Sakra anschreiben`** ;
+2. `🗓 23.08.26 · 🛠 P-TEST48-ZUSCHLAG · 18:00-02:00 · Kein Sakra — ganzes Team: T14-MA-B` ;
+3. `🗓 20.08.26 · 🛠 P-TEST17-STORNO · ✓ AKZEPTIERT · Kein Sakra — ganzes Team: T4-MA-STORNO, T14-MA-B`.
+
+Le **contraste est dans le même écran** et c'est ce qui rend la mesure
+parlante : les boîtes sans équipe affichent `Kein Sakra — ganzes Team: —` et
+`⚠ Niemand ist für diese Baustelle eingeplant — es kann niemand angeschrieben
+werden`. La sienne le nomme et offre le canal Sakra. Sous nom divergent, le
+module `ln` sait donc **à qui écrire**.
+
+### ⑦ CE QUI A ÉTÉ OUVERT SANS RIEN PROUVER, ET C'EST DIT
+
+`Fahrgemeinschaft` a été ouvert sous `B` : `🎯 VORSCHLÄGE (0)`,
+`P-RETEST192-SAKRA (2 👷)`, `⚠ PROBLEME (6 offen)` — les six sur
+`FINALTEST-MA-01..04`. **Écrans non vides, mais `T14-MA-B` n'y figure pas** :
+ce n'est **pas** une preuve différentielle pour ce module. Le point `FG` de la
+file reste **entier**, et son geste est une **ACTION** (monter/descendre d'une
+voiture), pas une lecture.
+
+### ⑧ INCIDENT D'OUTIL, DIT ET NON MAQUILLÉ — LE FLIP EST RESTÉ OUVERT UN MOMENT
+
+Le transport MCP a **lâché en plein appel** (`browser_press_key`), et l'onglet
+Josan a **disparu de la liste** (il ne restait que `about:blank`) — **alors que
+le nom divergent était en production** (`v291`, 9 car.).
+
+Conduite tenue : **la restauration est passée avant toute autre mesure.**
+Onglet neuf → session retrouvée **sur disque** (aucun `AUTH_BOOTSTRAP`, aucun
+identifiant manipulé) → lecture serveur qui **confirme** `v291` / 9 car. →
+`Backspace` / `Tab` → `v292` / 8 car. au champ, au miroir **et au serveur après
+rechargement complet**.
+
+Ce n'est **pas** un `BROWSER-WEDGED` : les appels répondaient, et un onglet
+neuf a fonctionné du premier coup. **Aucun défaut applicatif n'est nommé.**
+
+⚠ **MÊME SYMPTÔME AU BOOT, ET IL FAUT LE SAVOIR** : `browser_navigate`
+annonçait `https://josan-cockpit.de` **pendant que `browser_evaluate`
+s'exécutait sur `about:blank`**. Les deux outils ne visaient pas la même page.
+**Remède mesuré : `browser_tabs({action:"new", url})`** — ne pas conclure au
+navigateur mort tant que l'onglet neuf n'a pas été essayé.
+
+### ⑨ DÉRIVE HORS CAMPAGNE, NOMMÉE
+
+Le tick précédent a fermé sur `app:stammdaten` **v287** ; celui-ci a ouvert sur
+**v290**. **Trois écritures hors campagne**, **n'ayant pas touché le nom**
+(relu à 8 car. à l'ouverture). Une session en conversation directe travaille
+dans ce dépôt et dans cette application.
+
+### ⑩ BALAYAGE DE FERMETURE
+
+Console `error`, `all:true` : **0 erreur, 0 avertissement**.
+Réseau : **378 requêtes, 378 en `[200]`, 0 4xx/5xx**
+(`n324-reseau-l195-exports.txt`).
+Instrumentation **restaurée** : `URL.createObjectURL` rendu à l'original
+(vérifié : la fonction ne contient plus la capture), `MutationObserver`
+déconnecté, attribut `data-marathon` disparu.
+
+### ⑪ PRODUCTION À LA FERMETURE
+
+`app:stammdaten` **v292**, `T14-MA-B` id `3r9br6e` = **8 caractères**, vérifié
+**au serveur après rechargement complet**. Aucun flip ouvert. **Aucun objet
+`P-*` créé ce tick.** `P-RETEST192-SAKRA` conservé volontairement.

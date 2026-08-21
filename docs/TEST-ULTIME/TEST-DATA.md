@@ -980,3 +980,32 @@ est revenu à 8 caractères **parce que l'application canonise**, pas parce que
 la frappe s'est perdue.
 
 **AUCUN OBJET `P-*` CRÉÉ.** `P-RETEST192-SAKRA` reste conservé.
+
+---
+
+## 21.08 (suite 3) — OBJETS RÉELS DE L'UNITÉ « EXPORTS `CSV` / `DATEV` »
+
+**Corrélation** : aucune chaîne `K` ; unité `RETEST` `P1` l.195, point ②.
+Les objets sont identifiés par leur **id réel**, jamais par leur nom.
+
+| objet | id réel | rôle dans la mesure |
+|---|---|---|
+| `T14-MA-B` | `3r9br6e` | **porteur du flip** — `sprache = de`, `tel = ""`, pas de `Steuerklasse`, pas de `personalnr` |
+| `T14-MA-C` | `qj97n7h` | **témoin `Steuerklasse`** — `steuerklasse = 5`, 0 Einsatz, entre par la porte 2 (catégories) |
+| `T4-MA-STORNO` | `74mhuf0` | **témoin `MONEY`** — `sprache = tr`, `4.00 h` / `88.00 €` en août 2026 |
+| `P-RETEST192-SAKRA` | Schicht du 21.08.26, 07:00-15:00 | terrain `ln` — `T14-MA-B` y est le Sakra |
+| `P-TEST48-ZUSCHLAG` | Schicht du 23.08.26, 18:00-02:00 | `Kein Sakra — ganzes Team: T14-MA-B` |
+| `P-TEST17-STORNO` | Schicht du 20.08.26, `✓ AKZEPTIERT` | `ganzes Team: T4-MA-STORNO, T14-MA-B` |
+
+**Clefs d'état touchées** : `app:stammdaten` **v290 → v291 → v292** (deux
+écritures, aller **et** retour). Lues sans écriture :
+`state:monatsabschluss` (par `vermerkFuerExport`), `app_config.read_from`.
+
+**Artefacts produits, et où ils vivent** :
+`Josan_Lohn-Grundlage_2026-08.csv` (383 o) et
+`Josan_DATEV_Lohn-Grundlage_2026-08.csv` (364 o), téléchargés **quatre fois**
+dans le répertoire de sortie du navigateur dédié. Contenu cité intégralement
+au `SZENARIEN` § l.195 suite 3 ④.
+
+**AUCUN OBJET `P-*` CRÉÉ CE TICK.** `P-RETEST192-SAKRA` reste conservé : il
+porte le terrain de ces mesures.

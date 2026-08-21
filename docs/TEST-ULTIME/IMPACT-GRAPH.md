@@ -3405,3 +3405,46 @@ entrer dans une cellule ; il reste couvert **à l'autre étage** par
 
 **AUCUN CODE MODIFIÉ** : aucune arête invalidée, aucun `PASS` rendu
 `STALE`.
+
+---
+
+## 21.08 (suite 3) — ARÊTES ÉTABLIES : LA CARTE DU MOIS SORT DE L'ENTREPRISE
+
+Arêtes **observées à l'exécution** ce tick (chemin de code lu **et** effet
+mesuré sur l'artefact produit), non inventées :
+
+```
+lib/format.js#namensSchluessel
+   └─> legacy/App.jsx#rows  (porte 1, l.6859 : clef = nom de la CELLULE)
+   └─> legacy/App.jsx#rows  (porte 2, l.6889 : clef = nom des STAMMDATEN)
+          └─> legacy/App.jsx#csv    l.6936 ──> lib/files.js#downloadText ──> Josan_Lohn-Grundlage_<mois>.csv
+          └─> legacy/App.jsx#datev  l.6954 ──> lib/files.js#downloadText ──> Josan_DATEV_Lohn-Grundlage_<mois>.csv
+          └─> legacy/App.jsx (tableau LOHN-GRUNDLAGE, ecran)
+
+lib/lohn.js#maByName ∘ lib/format.js#gleicherName ∘ namensSchluessel
+   └─> colonne Personalnummer   (datev, l.6963 — retombee `||n` NON atteinte)
+   └─> colonne Steuerklasse     (csv l.6948 et datev l.6964)
+   └─> colonne Abgerechnet      (abM[id], l.6949 — indexee par id, PAS par nom)
+
+legacy/App.jsx#vermerkFuerExport ──> sGet(state:monatsabschluss) ──> VERMERK_SPALTEN
+   (memes 5 colonnes dans les DEUX fichiers)
+```
+
+**TYPE D'ARÊTE NEUF — « SORTIE HORS DE L'ENTREPRISE ».** Ces deux nœuds
+terminaux ne sont pas des écrans : ce sont des **fichiers remis à un tiers**
+(le Lohnbüro / le Steuerberater). Une erreur y est **irrattrapable par
+l'application** : personne ne rechargera la page pour la corriger. Toute
+arête qui aboutit à `downloadText` mérite donc d'être rejouée à chaque
+changement d'autorité sur une clef ou sur un montant — c'est la règle que
+cette entrée pose.
+
+**AUTRE ARÊTE CONFIRMÉE À L'ÉCRAN** (mesurée sous `B` et sous `A″`) :
+
+```
+namensSchluessel / gleicherName ──> modules/ln/* ──> ecran Leistungsnachweise
+   (boite P-RETEST192-SAKRA : `⭐ T14-MA-B` + bouton `⭐ Sakra anschreiben`)
+```
+
+**AUCUN CODE MODIFIÉ CE TICK** : aucune arête invalidée, aucun `PASS` rendu
+`STALE`. Les arêtes ci-dessus **existaient** ; elles sont désormais
+**prouvées à l'exécution**, ce qu'elles n'étaient pas.

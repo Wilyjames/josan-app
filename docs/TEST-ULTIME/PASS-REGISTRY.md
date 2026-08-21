@@ -1361,3 +1361,47 @@ différentiel ne peut rien dire sur ce sujet.
 d'arête d'impact nouvelle. Les `PASS` des `n°319`, `n°320`, `n°321`,
 `n°322` restent **`VALID`**, et celui du `n°323` passe de « non pris » à
 **`FRESH`**.
+
+---
+
+## EMPREINTE — RETEST `P1` l.195, POINT ② : EXPORTS `CSV` / `DATEV` DU `Lohn-Monat` SOUS NOM DIVERGENT (21.08)
+
+| champ | valeur |
+|---|---|
+| **unité** | `RETEST` `P1` l.195, point ② — exports `CSV` et `DATEV` du `Lohn-Monat` legacy |
+| **type** | revalidation de surface après le balayage `n°321` (22 fichiers) |
+| **verdict** | **`PASS-JOUÉ`** |
+| **fraîcheur** | **`FRESH`** |
+| **commit de preuve** | `80007143` (HEAD à l'ouverture, code inchangé) · registres du tick courant |
+| **build chargé** | `index-Cbfoui1p.js`, relu au `script[src]` à **trois** rechargements complets |
+| **profil / écran pivot** | `👑 Administrator` → `Lohn-Monat` (onglets `Alle Mitarbeiter` et `Mitarbeiter-Verlauf`) |
+| **faits d'autorité** | `app:stammdaten` **v290 → v291 → v292** · `state:monatsabschluss` (lu par `vermerkFuerExport`) |
+| **nœuds traversés** | `legacy/App.jsx#rows` (portes l.6859 `namensSchluessel(e.name)` et l.6889 `namensSchluessel(ma.name)`) → `csv()` l.6936 → `datev()` l.6954 → `lib/files.js#downloadText` · `lib/lohn.js#maByName` ∘ `lib/format.js#gleicherName` ∘ `namensSchluessel` |
+| **différentiel** | **quatre temps** `A` (8 car., chaud) / `B` (9 car., chaud) / `B″` (9 car., **froid**) / `A″` (8 car., **froid**) |
+| **artefacts mesurés** | `Josan_Lohn-Grundlage_2026-08.csv` **383 o** · `Josan_DATEV_Lohn-Grundlage_2026-08.csv` **364 o** — **identiques à l'octet aux 4 temps** |
+| **valeurs citées** | `3r9br6e` / `qj97n7h` / `74mhuf0` en `Personalnummer` · `Steuerklasse 5` pour `T14-MA-C` · `4.00 h` / `88.00 €` pour `T4-MA-STORNO` · `15.00 h` / `0.00 €` pour `T14-MA-B` · `Summe 3 · 19:00 · 88,00 €` |
+| **contrôle anti-mutisme** | `select` `selMa` du même écran, **69 options**, `value = "T14-MA-B "` (**9 car.**) pendant `B` |
+| **preuve visuelle** | `n324-B-lohn-monat-exports-nom-divergent.png` · réseau `n324-reseau-l195-exports.txt` |
+| **console / réseau** | **0 erreur / 0 avertissement** · **378 requêtes, 378 en `[200]`, 0 4xx/5xx** |
+| **invariants touchés** | `MONEY` · `TIME` · `IDENTITY` · `STATUS` |
+
+### PORTÉE BORNÉE
+
+**COUVERT À L'ÉCRAN** : les deux portes de la carte `rows` (l.6859 et l.6889)
+et les **deux fichiers** qu'elles alimentent, prouvés **aux deux bouts** —
+nom divergent lu en amont dans `sd.mitarbeiter` (attesté par `option.value`),
+fichiers rendus en aval, octet pour octet.
+
+**COUVERT EN PRIME** : le module **`ln`** (`Leistungsnachweise` KW 34),
+mesuré sous `B` et re-mesuré identique sous `A″` — 4 428 caractères,
+`⭐ T14-MA-B` sur `P-RETEST192-SAKRA`.
+
+**NON COUVERT, ET C'EST DIT** : `Fahrgemeinschaft` a été **ouvert** sous `B`
+mais `T14-MA-B` n'y figure pas — **aucune preuve** n'en est tirée. `chat`,
+le **deep-link cloche**, la **langue** et le **téléphone** restent non pris,
+motifs inchangés.
+
+### AUCUN `PASS` ANTÉRIEUR NE DEVIENT `STALE` (2)
+
+**Aucun code n'a été modifié ce tick** : ni banc, ni déploiement, ni arête
+d'impact nouvelle. `n°319` à `n°323` restent **`VALID`** / **`FRESH`**.

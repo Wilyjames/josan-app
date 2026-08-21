@@ -568,3 +568,19 @@ site qu'on refuse de toucher, et le motif est écrit ici.
 
 **AUCUNE CLAUSE NOUVELLE OUVERTE.** `docs/ANFORDERUNGEN-WORTLAUT.md` n'a été
 **ni lu ni écrit** ce tick.
+
+---
+
+## 21.08 (suite 3) — LA `Steuerklasse` DANS LES DEUX FICHIERS, PROUVÉE À L'ÉCRAN
+
+| clause | ce qu'elle commande | TEST / K / AXE | nœud | preuve écran | état | commit |
+|---|---|---|---|---|---|---|
+| **§102** (citée par le code : `legacy/App.jsx` l.6938-6943, audit 06.08 `JOSAN-P1-018`) | la `Steuerklasse` doit sortir **dans l'export DATEV ET dans le CSV mensuel** | RETEST `P1` l.195 point ② | `App.jsx#csv` l.6948 · `App.jsx#datev` l.6964 ∘ `lib/lohn.js#maByName` | **`T14-MA-C` sort `"5"` au CSV et `5` au DATEV, aux QUATRE temps du différentiel** (nom canonique 8 car., nom divergent 9 car., à chaud et à froid). Fichiers cités intégralement au `SZENARIEN` § l.195 suite 3 ④ | **`COVERED`** | `80007143` (code inchangé) · 21.08 |
+| **§241** (cité par le code : `App.jsx` l.6950-6952 et l.6984-6987) | le fichier du **BRUT** porte son propre nom, distinct de celui du module | RETEST `P1` l.195 point ② | `lib/export/brand.js#lohnDateiname` | **`Josan_Lohn-Grundlage_2026-08.csv`** et **`Josan_DATEV_Lohn-Grundlage_2026-08.csv`** — deux noms distincts, **réellement descendus sur disque** par le navigateur aux quatre temps | **`COVERED`** (confirmation, déjà `COVERED` par `n241`) | `80007143` · 21.08 |
+
+⚠ **CE QUI N'EST PAS À MOI, ET QUI NE L'A PAS ÉTÉ.**
+`docs/ANFORDERUNGEN-WORTLAUT.md` n'a été **ni lu ni écrit** ce tick. Les deux
+clauses ci-dessus sont référencées **telles que le code source lui-même les
+cite** dans ses commentaires d'audit ; ce registre note ce que **j'ai mesuré**,
+il n'énonce aucune règle métier. Aucune ligne n'a été ouverte dans
+`FRAGEN-WILFRID.md` : rien n'a manqué de réponse ce tick.
