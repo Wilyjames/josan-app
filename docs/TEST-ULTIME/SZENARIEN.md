@@ -27743,3 +27743,133 @@ l'exiger) ; `n157` ⑧ (décor rendu **fidèle** : un Fehlschlag n'existe que su
 `docs/ANFORDERUNGEN-WORTLAUT.md` (lu, jamais écrit). Deux constats sont **consignés, pas
 tranchés**, et partent à la file : le plafond manquant de `uebergabeBestaetigen`
 (§ file), et le témoin à refaire (⑦).
+
+---
+
+## RETEST `P2` l.170 — « `uebergabeBestaetigen` rembourse lui aussi SANS plafond `draussen` » — ✅ `CLOSED` le 21.08.2026 · défaut **`n°312`** · `PASS-JOUÉ`
+
+**LE TICK PRÉCÉDENT A REFUSÉ DE FERMER CETTE LIGNE, ET IL AVAIT RAISON.** Le correctif
+était écrit, validé au banc (14/14, deux étages, **rouge-avant mesuré 7/14**), déployé en
+production — et la ligne est restée `OPEN`, parce qu'un banc vert est le **ticket
+d'entrée**, jamais le verdict. Ce tick-ci ne corrige rien : il **joue** ce qui manquait,
+et c'est la moitié POSITIVE de la preuve — celle qui ne peut pas mentir.
+
+### ① LE DÉCOR N'EXISTAIT PAS DANS LES DONNÉES : IL A FALLU LE FABRIQUER
+
+Le cas que les deux portes bookaient à tort est étroit : une remise dont une **partie**
+seulement est déjà rentrée. Aucune position de production ne le portait — les deux seules
+positions dehors (`T12-C · 3`, `T12-A · 1`) n'ont aucune Rückgabe partielle. Le décor a
+donc été construit **par le chemin applicatif**, sous le sceau `P-N312-20260821-001` :
+
+| geste | écran | effet mesuré sur `SH2 Scheibe` |
+|---|---|---|
+| Ausgabe **Direkt** de **4** → `T10-BAU-CONFIRM`, Empfänger `Chris Tekoh` + motif d'écart obligatoire | `📦 Artikel ▸ Ausgeben / Zurücknehmen ▸ ➡ Materialausgabe starten` | **37 → 33 im Lager · 4 draußen** |
+| **⇄ Transferieren** vers `P-TEST13-BAU` (+ motif « pas un planifié ») | `📊 Übersicht`, sur la position | écrit une remise **`depot` de 4, `UNTERWEGS`** — **sans photo** ; stock inchangé (**33**) |
+| **↩ Zurücknehmen** de **2** depuis `P-TEST13-BAU` | `📦 Artikel ▸ Ausgeben / Zurücknehmen` | **33 → 35 im Lager · 2 draußen** |
+
+**LE DÉCOR EST LÀ** : une remise de **4** dont **2** sont déjà au Lager. Avant le `n°312`,
+les deux portes rendaient **4**.
+
+⚠ **POURQUOI LE TRANSFERT ET PAS UNE SORTIE `depot` DIRECTE** : en mode `depot`, le
+bouton `✓ Ausgabe verbindlich buchen` **exige une photo** et reste `disabled` — mesuré au
+tick précédent. Le ⇄ Transfert écrit `uebergabeArt: "depot"` par défaut et ne l'exige
+pas : c'est le seul chemin d'écran vers une remise `UNTERWEGS` (chemin déjà établi au
+`n°311`).
+
+### ② PREUVE A — LA CARTE DU SALARIÉ ANNONCE LA PART, PLUS L'ÉCRITURE
+
+Vue empruntée (`👁 Nur-Ansicht`) de **`Chris Tekoh` ▸ onglet `Material`** :
+
+```
+ÜBERGABE AM EINSATZORT BESTÄTIGEN (1)
+📦 SH2 Scheibe · P-TEST13-BAU · 2      ← .ma-mat-qty
+en-tête : 1 offene Positionen · 2 Teile bei dir · 1 Baustellen · 0 in Prüfung
+Nachricht : Transfer T10-BAU-CONFIRM → P-TEST13-BAU — P-N312-20260821-001 …
+```
+
+`MaterialMaBereich.jsx` l.175 rendait `{b.menge}` = **4** ; il rend maintenant
+`{draussen}` = **2**. C'est le nombre que le salarié lit avant de répondre — donc le
+nombre sur lequel il engage sa parole.
+
+**ET LA PORTE RESTE FERMÉE, COMME ANNONCÉ** : les trois issues sont `disabled` —
+`✓ Alles annehmen`, `◐ Nur teilweise …`, `✗ Ablehnen` — plus `↩ Ins Lager zurückbringen`.
+Wortlaut 162 : la vue empruntée est en lecture seule. La `RESERVE` l.172 est donc
+désormais **mesurée sur un décor réel**, plus seulement déduite du `n°310` : la carte
+**rend**, elle rend le **bon nombre**, et le geste reste injouable sans compte
+`mitarbeiter`. Capture : `docs/AUTOPILOT/local/n312-carte-salarie-2-von-4.png`.
+
+### ③ PREUVE B — LA PORTE JOUABLE, EN DIFFÉRENTIEL, DANS LE JOURNAL
+
+**AVANT LE CLIC, UN COMPTAGE QUI EST DÉJÀ UNE PREUVE** : dans les **100** lignes du
+`🕓 Journal`, il n'existait plus **QU'UN SEUL** bouton `⚠ Nicht angekommen` — celui de
+notre remise. Ni l'Ausgabe d'origine `T10-BAU-CONFIRM` (dont la marchandise est
+entièrement partie ailleurs), ni les deux fantômes de la l.168 n'en portent : c'est le
+`n°311` qui tient, re-mesuré gratuitement.
+
+Clic, motif obligatoire saisi, `Fehlschlag melden` :
+
+```
+21.08.2026, 07:55 · ↩ Rückgabe · SH2 Scheibe · 2 · P-TEST13-BAU · Lager
+einsatzbereit · Ausgabe fehlgeschlagen — P-N312-20260821-001 Kampagne :
+Differenzialbeweis der Deckelung (nur 2 von 4 noch draußen)
+FEHLSCHLAG-RÜCKBUCHUNG
+```
+
+**`2`, JAMAIS `4`.** Et l'écart est **NOMMÉ SUR LA LIGNE** — « nur 2 von 4 noch draußen »
+— jamais plafonné en silence. L'Ausgabe, elle, **reste debout**, marquée
+`FEHLGESCHLAGEN`, et perd son bouton : le registre garde la trace, le stock ne rend que
+ce qui était dehors. Capture :
+`docs/AUTOPILOT/local/n312-journal-rueckgabe-2-von-4.png`.
+
+### ④ LE SOL EST RENDU AU CHIFFRE PRÈS — C'EST L'INVARIANT `MATERIAL` QUI JUGE
+
+| mesure | avant le décor | après le Fehlschlag |
+|---|---|---|
+| `SH2 Scheibe` | **37 im Lager** · 0 draußen | **37 im Lager** · 0 draußen |
+| KPI `ARTIKEL DRAUSSEN · BAUSTELLEN · MENGE DRAUSSEN · ÜBERFÄLLIG` | **1 · 2 · 4 · 0** | **1 · 2 · 4 · 0** |
+| `ECHTZEIT-ÜBERSICHT — MATERIAL` | **(30)** | **(30)** |
+| `RÜCKGABEN OFFEN` | **(2)** | **(2)** |
+| `ARTIKEL IM LAGER` | **(17)** | **(17)** |
+| `P-TEST40-Kegel` | **6 im Lager · 4 draußen** (`T12-C · 3`, `T12-A · 1`) | **identique** |
+
+Le chemin du stock : **37 → 33 → 35 → 37**. Sans le `n°312`, la dernière étape aurait
+rendu **4** et le Lager afficherait **39** : deux pièces créées de rien. Et le coût réel
+n'est pas d'affichage — `artikelStand` plafonne chaque Baustelle à `max(0, net)`, donc
+le sur-remboursement **ne se voit pas le jour même** ; le net serait resté à **−2** et
+aurait amputé les sorties suivantes de cette Baustelle (banc ⑭).
+
+### ⑤ SANTÉ, ET CE QUE LE RÉSEAU PROUVE
+
+- console `error` : **0** (1 message au total, 0 avertissement) ;
+- réseau `/rest/v1/` : **952 requêtes, 952 × `[200]`, ZÉRO 4xx/5xx**
+  (`docs/AUTOPILOT/local/n312-ecran-reseau.txt`) ;
+- **4 écritures seulement**, toutes `200`, et elles disent exactement ce que le geste
+  doit faire : `state:material` v161 (le stock + le mouvement + l'audit),
+  `state:eventlog` v816 et `state:eventlog_archiv` v229 (le journal d'événements),
+  `state:notifv2` v938 (la notification). **Rien d'autre n'a été touché** — c'est la
+  mesure qui le dit, pas une affirmation.
+
+### ⑥ CE QUE LE DÉCOR A LAISSÉ — RIEN À NETTOYER
+
+Le décor **se défait tout seul** : la dernière écriture est celle qui rend le sol. Aucun
+objet `P-*` ne survit, seules les lignes de journal restent (elles sont la preuve). Les
+attributs `data-n312*` posés pour viser des boutons sans ambiguïté ne survivent à aucun
+rechargement : aucune variable sur `window`, aucun `addInitScript`, aucun
+`import('/src/…')`.
+
+⚠ **AUCUN COMPTE N'A ÉTÉ ACTIVÉ, DÉSACTIVÉ NI DÉCONNECTÉ.** La vue empruntée est une
+lecture ; la sortie s'est faite par un rechargement de l'application, qui a rendu le
+profil `Administrator`.
+
+### ⑦ UNE OBSERVATION NEUVE, MESURÉE, **NON TRANCHÉE** — ELLE PART À LA FILE (`P3`)
+
+La boîte de confirmation du Fehlschlag annonce `SH2 Scheibe · **4** · P-TEST13-BAU` puis
+« *Das Material wird ins Lager zurückgebucht* » — alors que **2** seront rebookés. Le
+geste est juste, l'annonce est ambiguë. Le nombre exact est **connu avant le clic**
+(`uebergabeUnterwegsMenge`, la même autorité qui fait déjà afficher `2` à la carte du
+salarié). `P3` et non `P1` : **aucun matériel n'est perdu**, les 2 autres étaient déjà
+rentrées, et le stock final est juste. Consigné à la file, **pas corrigé ce tick** — un
+tick, une unité.
+
+**AUCUNE DÉCISION DE MÉTIER PRISE. AUCUNE LIGNE DE CODE ÉCRITE CE TICK.**
+`docs/ANFORDERUNGEN-WORTLAUT.md` : lu, **jamais écrit**.

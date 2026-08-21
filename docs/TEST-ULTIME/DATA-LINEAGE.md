@@ -1375,3 +1375,29 @@ rien à trancher ici.
 — elle **lit** `artikelStand`. Le paramètre optionnel `draussen` est un raccourci de
 calcul pour l'appelant qui tient déjà `artikelStand` (`echtzeitUebersicht`), pas une
 seconde vérité ; son absence fait lire l'autorité sur place.
+
+---
+
+## FAIT — « **combien cette remise-ci a-t-elle ENCORE dehors** » — ✅ AUTORITÉ UNIQUE **VÉRIFIÉE À L'ÉCRAN** (21.08.2026, `n°312`, file l.170)
+
+| | |
+|---|---|
+| **fait** | la part d'une Übergabe qui n'est **pas** encore rentrée au Lager |
+| **source autoritaire** | `material/logic.js#uebergabeUnterwegsMenge(bewegung, bewegungen)` — qui **lit** `#unterwegsAnteile`, qui **lit** `#artikelStand().jeBaustelle` |
+| **écrivains** | `repository.js` : `ausgabeBuchen`, `transferieren`, `rueckgabeBuchen`, `fehlschlagVerbuchen`, `uebergabeBestaetigen` — tous via `state:material` |
+| **déclencheur** | tout mouvement sur l'article/Baustelle (le fait est **dérivé**, jamais stocké) |
+| **consommateurs** | ① `MaterialMaBereich.jsx` l.175 (`.ma-mat-qty`, la carte du salarié) · ② `logic.js#echtzeitUebersicht` (colonne `MENGE` de la ligne `UNTERWEGS`) · ③ `repository.js#fehlschlagVerbuchen` (plafond du remboursement) · ④ `repository.js#uebergabeBestaetigen` (même plafond) · ⑤ `logic.js#uebergabeNochUnterwegs` → `#fehlgeschlageneKandidaten` (la veille des 14 jours) et le bouton `⚠ Nicht angekommen` |
+
+**LA PREUVE QUE C'EST BIEN UNE SEULE AUTORITÉ, ET PAS CINQ CALCULS QUI TOMBENT JUSTE
+AUJOURD'HUI** : sur un décor où la remise vaut **4** et la part dehors **2**, les
+consommateurs ont été lus **dans le même état** et affichent tous **`2`** —
+carte salarié `2`, ligne `ECHTZEIT` `2`, Rückgabe bookée `2`. Le seul endroit où **`4`**
+apparaît encore est **l'identité de l'écriture d'origine** (la ligne d'Ausgabe au
+journal, et l'en-tête de la boîte de confirmation — cf. `P3` neuve à la file), ce qui est
+exact : `alt.menge` **n'est pas** ce fait-ci, c'est un autre fait.
+
+**LE PIÈGE ÉVITÉ, ET IL AVAIT DÉJÀ MORDU** : avant le `n°312`, trois consommateurs
+lisaient `alt.menge` **comme si** c'était la part dehors. Deux vérités pour un seul fait
+métier — et celle qui touchait le stock était la fausse. `uebergabeNochUnterwegs` n'est
+plus qu'une **lecture booléenne** de l'autorité (`… > 0`) : il ne reste **aucun** second
+calcul capable de diverger.

@@ -4752,3 +4752,75 @@ par geste** (Ausgabe, Transfert, Rückgabe), donc **aucun** pour le DIFF 1 —,
 `state:notifv2` × 9 (les avis dus au destinataire, `n°142`), `state:eventlog` × 1 et
 `state:eventlog_archiv` × 1. **Zéro `POST`, zéro `DELETE` de tout le tick** : rien n'a
 été créé ni supprimé en base.
+
+---
+
+## DIFF — `n°312` · le remboursement d'un Fehlschlag sur une remise PARTIELLEMENT rentrée (21.08.2026, corrélation `P-N312-20260821-001`)
+
+**CE QUE CE DIFF PROUVE ET QUE LE BANC NE POUVAIT PAS PROUVER** : que la borne posée dans
+le repository arrive **jusqu'au sol du Lager**, sur un décor fabriqué à l'écran, et qu'elle
+ne déplace rien d'autre.
+
+### BEFORE — sol de production, relevé au boot avant toute écriture
+
+```
+SH2 Scheibe .................... 37 im Lager · 0 draußen   (Bestand gesamt : 37)
+P-TEST40-Kegel ................. 6 im Lager · 4 draußen    (T12-C · 3 ; T12-A · 1)
+KPI ARTIKEL DRAUSSEN / BAUSTELLEN MIT MATERIAL / MENGE DRAUSSEN / ÜBERFÄLLIG
+                                 1 · 2 · 4 · 0
+ECHTZEIT-ÜBERSICHT — MATERIAL .. (30)
+RÜCKGABEN OFFEN ................ (2)
+ARTIKEL IM LAGER ............... (17)
+JOURNAL — MATERIALBEWEGUNGEN ... (100)
+```
+
+### ACTION — trois gestes de décor, puis LE geste mesuré
+
+1. `➡ Materialausgabe starten` — `SH2 Scheibe`, **4**, `T10-BAU-CONFIRM`, Übergabeart
+   **Direkt**, Empfänger `Chris Tekoh`, motif d'écart obligatoire, notiz
+   `P-N312-20260821-001` → **37 → 33 im Lager · 4 draußen** ;
+2. `⇄ Transferieren` → `P-TEST13-BAU`, **4**, `Chris Tekoh`, Grund + motif « pas un
+   planifié » → écrit une remise **`depot` de 4, statut `UNTERWEGS`**, **sans photo** ;
+   stock **inchangé (33)** ; l'ancienne position quitte `T10-BAU-CONFIRM` ;
+3. `↩ Zurücknehmen` — **2** depuis `P-TEST13-BAU` → **33 → 35 im Lager · 2 draußen`.
+   **LE DÉCOR EST POSÉ** : remise de **4**, **2** encore dehors.
+4. **LE GESTE MESURÉ** — `🕓 Journal ▸ ⚠ Nicht angekommen` sur cette remise, motif
+   obligatoire saisi, `Fehlschlag melden`.
+
+### AFTER
+
+```
+SH2 Scheibe .................... 37 im Lager · 0 draußen   ← et NON 39
+P-TEST40-Kegel ................. 6 im Lager · 4 draußen    ← intact, au chiffre près
+KPI ............................ 1 · 2 · 4 · 0             ← identique au BEFORE
+ECHTZEIT-ÜBERSICHT — MATERIAL .. (30)                      ← la ligne UNTERWEGS a disparu
+RÜCKGABEN OFFEN ................ (2)                       ← T12-C · 3 et T12-A · 1
+ARTIKEL IM LAGER ............... (17)
+JOURNAL — MATERIALBEWEGUNGEN ... (101)                     ← +1 : la Rückgabe de 2
+ligne neuve : ↩ Rückgabe · SH2 Scheibe · 2 · P-TEST13-BAU · Lager
+              « Ausgabe fehlgeschlagen — … (nur 2 von 4 noch draußen) »
+              FEHLSCHLAG-RÜCKBUCHUNG
+l'Ausgabe de 4 reste debout, marquée FEHLGESCHLAGEN, sans plus de bouton
+```
+
+### EXPECTED_CHANGES
+
+- une Rückgabe de **2** (la part encore dehors), **jamais 4** ;
+- l'écart **nommé** dans la notiz du mouvement ;
+- `SH2 Scheibe` de retour à **37** exactement ;
+- l'Ausgabe conservée et marquée, son bouton `⚠ Nicht angekommen` retiré ;
+- `JOURNAL` + 1, `ECHTZEIT` − 1 (la position dehors s'éteint).
+
+**Tous observés.**
+
+### UNEXPECTED_CHANGES
+
+**AUCUN.** Et ce n'est pas une affirmation : le réseau du tick sur `/rest/v1/` compte
+**952 requêtes, 952 × `[200]`**, dont **4 écritures seulement** — `state:material` v161,
+`state:eventlog` v816, `state:eventlog_archiv` v229, `state:notifv2` v938. Un
+`PATCH` par magasin concerné, **zéro `POST`, zéro `DELETE`, zéro 4xx/5xx**. Aucun autre
+domaine (Lohn, Plan, LN, Kraftstoff, Verwaltung) n'a reçu la moindre écriture.
+
+⚠ **UN ÉCART D'ANNONCE, PAS D'ÉTAT** : la boîte de confirmation cite `SH2 Scheibe · 4 ·
+P-TEST13-BAU` alors que **2** seront rebookés. L'état final est juste ; c'est le texte
+qui devance mal le geste. Consigné `P3` à la file, non corrigé ce tick.

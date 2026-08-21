@@ -2427,3 +2427,42 @@ questions, deux fonctions, une seule fois chacune).
 sa Rückgabe compensatoire avec `zurueck = gesamt − erhalten`, **sans plafond `draussen`**
 — même mécanisme, autre porte. Plus atteignable depuis l'application (l'écran du salarié
 ne montre plus les remises fantômes), mais la ceinture manque. Ligne `P2` à la file.
+
+---
+
+## `MATERIAL` — ✅ PROUVÉ **À L'ÉCRAN** SUR LE CAS PARTIEL (21.08.2026, `n°312`, file l.170)
+
+**LA LIGNE CI-DESSUS EST DÉSORMAIS FERMÉE, ET PAS SEULEMENT AU BANC.** Le `n°312` a posé
+le plafond sur **les deux** portes (`fehlschlagVerbuchen` **et** `uebergabeBestaetigen`) ;
+ce tick l'a **joué en production** sur la seule des deux qui possède une porte d'écran.
+
+`stock0 + entrées − sorties + retours = stock1`, sur `SH2 Scheibe`, corrélation
+`P-N312-20260821-001` :
+
+```
+37  (sol)
+−4  Ausgabe direkt → T10-BAU-CONFIRM          = 33
+±0  ⇄ Transfert T10-BAU-CONFIRM → P-TEST13-BAU  (remise depot de 4, UNTERWEGS)
++2  Zurücknehmen au comptoir                  = 35     ← 2 encore dehors sur 4
++2  Fehlschlag-Rückbuchung (LE GESTE MESURÉ)  = 37     ← et NON +4 → 39
+```
+
+**LE CHIFFRE QUI JUGE EST LE DERNIER** : `+2`. Avant le `n°312`, cette même porte rendait
+`alt.menge` = **4** et le Lager aurait affiché **39** — deux pièces créées de rien, sur un
+geste que la veille automatique des 14 jours déclenche **SEULE**, signée
+« System (automatisch) », sans personne pour relire.
+
+**ET L'INVARIANT NE SE PAIE PAS EN SILENCE** : l'écart est écrit sur la ligne du journal
+(« nur 2 von 4 noch draußen »). Le REGISTRE garde la parole du salarié, le STOCK ne rend
+que ce qui est dehors — deux questions, deux réponses (doctrine `n°311`).
+
+**NON-RÉGRESSION LATÉRALE, MESURÉE DANS LE MÊME GESTE** : `P-TEST40-Kegel` reste
+**6 im Lager · 4 draußen** (`T12-C · 3`, `T12-A · 1`), KPI global `MENGE DRAUSSEN` de
+retour à **4**, `RÜCKGABEN OFFEN (2)`. Aucun euro, aucune heure, aucune identité touchés.
+
+**`SINGLE_SOURCE` — RENFORCÉ ET VÉRIFIÉ À L'ÉCRAN** : la part encore dehors est calculée
+**une seule fois** (`logic.js#uebergabeUnterwegsMenge`) et lue par **quatre**
+consommateurs qui affichent tous le même `2` — la carte du salarié (`.ma-mat-qty`), la
+ligne `ECHTZEIT`, la porte `fehlschlagVerbuchen` et la porte `uebergabeBestaetigen`.
+`uebergabeNochUnterwegs` n'est plus qu'une lecture booléenne de ce nombre : plus deux
+calculs qui pourraient diverger.

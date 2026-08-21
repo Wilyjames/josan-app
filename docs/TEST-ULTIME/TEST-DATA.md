@@ -629,3 +629,22 @@ et `P-TEST40-Kegel · 3 · T12-C` (le `seit 20.08` dont dépend la sortie de RES
 **27.08 ~12:44**, file l.166 — **toute Ausgabe neuve sur `T12-C` recouvrirait ce `seit`
 et repousserait la date**). Le témoin `T12-B`, lui, **n'en est plus un** : voir la ligne
 `P1` neuve de la file.
+
+---
+
+## Corrélation `P-N312-20260821-001` — décor du différentiel `n°312` (21.08.2026) — **ENTIÈREMENT DÉFAIT, RIEN À NETTOYER**
+
+| objet créé | identité réelle dans l'application | sort |
+|---|---|---|
+| Ausgabe `direkt` | `SH2 Scheibe · 4 · T10-BAU-CONFIRM · Chris Tekoh` · 21.08 07:48 · notiz `P-N312-20260821-001` | **soldée** par le transfert (Rückgabe automatique de 4 vers le Lager, marquée `⇄ TRANSFER`) |
+| Remise `depot` (issue du ⇄ Transfert) | `SH2 Scheibe · 4 · P-TEST13-BAU · Chris Tekoh` · 21.08 07:50 · `UNTERWEGS` | **soldée** par le Fehlschlag — reste debout, marquée `FEHLGESCHLAGEN` |
+| Rückgabe partielle au comptoir | `SH2 Scheibe · 2 · P-TEST13-BAU → Lager` · 07:50 · notiz `… Teil-Rueckgabe am Tresen (2 von 4)` | ligne de journal (preuve) |
+| Rückgabe du Fehlschlag | `SH2 Scheibe · 2 · P-TEST13-BAU → Lager` · 07:55 · `FEHLSCHLAG-RÜCKBUCHUNG` · « nur 2 von 4 noch draußen » | **LA PREUVE** |
+
+**AUCUN OBJET `P-*` À SUPPRIMER** : le décor se défait par sa dernière écriture
+(`SH2 Scheibe` **37 → 33 → 35 → 37`). Seules les **quatre lignes de journal** restent,
+et elles sont la preuve — les effacer effacerait le verdict.
+
+⚠ **BAUSTELLES UTILISÉES, ET POURQUOI CELLES-LÀ** : `T10-BAU-CONFIRM` puis
+`P-TEST13-BAU` — jamais `T12-A`, `T12-B`, `T12-C` (semis protégés, files l.7 / l.11 /
+l.166), jamais `T11-BAU-NACHTRAG` sur cet article (**témoin permanent du `n°311`**).

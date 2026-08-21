@@ -1146,3 +1146,45 @@ avant le 03.09.2026, et il aurait signé de son propre nom.
 que ce qui est dehors) **et** à la porte (`fehlschlagVerbuchen` refuse avec son motif
 nommé). L'écran, lui, ne propose plus le bouton — les trois moitiés de la même règle,
 une seule fonction.
+
+---
+
+## `n°312` — LE CHEMIN « UNE REMISE N'ARRIVE PAS » MESURÉ DE BOUT EN BOUT (21.08.2026, file l.170)
+
+**GESTE D'ÉCRAN → COMMANDE → ÉCRITURE → CONSOMMATEURS**, tout mesuré dans le même clic :
+
+```
+🕓 Journal ▸ ⚠ Nicht angekommen  (MaterialVerfolgung.jsx)
+   └─ boîte « Warum ist die Ausgabe nicht angekommen? » · Grund (Pflicht)
+        └─ repository.js#fehlschlagVerbuchen(id, wer, grund)
+             ├─ logic.js#uebergabeUnterwegsMenge  ← LE PLAFOND (= 2, pas 4)
+             ├─ refus nommé si draussen = 0  (« bereits zurück im Lager »)
+             └─ sSet("state:material")   ─── PATCH v161 [200]
+                  ├─ bewegung marquée fehlgeschlagen (reste debout)
+                  ├─ rueckgabe { menge: 2, notiz: « … (nur 2 von 4 noch draußen) » }
+                  └─ audit { aktion: "ausgabe_fehlgeschlagen" }
+             └─ logEreignis(domaene:"material", aktion:"ausgabe_fehlgeschlagen")
+                  ├─ state:eventlog        ─── PATCH v816 [200]
+                  ├─ state:eventlog_archiv ─── PATCH v229 [200]
+                  └─ state:notifv2         ─── PATCH v938 [200]
+
+CONSOMMATEURS EN AVAL, TOUS RE-LUS À L'ÉCRAN DANS LE MÊME TICK :
+  logic.js#artikelStand        → fiche article : SH2 Scheibe 37 im Lager · 0 draußen
+  logic.js#echtzeitUebersicht  → la ligne UNTERWEGS s'éteint : (31) → (30)
+  KPI Material-QR              → 1 · 2 · 4 · 0   (retour exact au BEFORE)
+  RÜCKGABEN OFFEN              → (2)
+  🕓 Journal                    → (100) → (101), ligne FEHLSCHLAG-RÜCKBUCHUNG
+  MaterialVerfolgung.jsx       → le bouton ⚠ disparaît de cette remise
+```
+
+**AUCUN DÉCLENCHEUR MANQUANT — FAMILLE (iii) ÉCARTÉE PAR LA MESURE** : les quatre
+écritures attendues sont **toutes** parties (`state:material`, les deux journaux
+d'événements, la notification), et **rien d'autre** n'a été écrit de tout le tick — 952
+requêtes `/rest/v1/`, 4 `PATCH`, zéro `POST`, zéro `DELETE`, zéro 4xx/5xx. La règle est
+appelée **au moment où le fait arrive**, et son effet atteint tous ses consommateurs.
+
+⚠ **LE SEUL MAILLON QUI N'EST PAS JOUABLE** : la porte jumelle `uebergabeBestaetigen`
+(`voll` / `teilweise` / `abgelehnt`) porte le même plafond, prouvé au banc aux quatre
+cas, mais son **seul** déclencheur d'écran est la carte du salarié — `disabled` en vue
+empruntée (Wortlaut 162). `RESERVE` l.172, condition de sortie : un compte `mitarbeiter`
+réel. **La carte, elle, a été mesurée** : elle annonce `2`, la part exacte.
