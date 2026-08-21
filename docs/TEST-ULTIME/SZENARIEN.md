@@ -30221,3 +30221,144 @@ levé, avec les quatre outils et leurs délais.
 
 **Ce n'est pas un défaut de l'application, et il n'est pas compté comme tel.**
 Le curseur ne bouge pas, la ligne `P1` reste `OPEN`, aucun `PASS` n'est écrit.
+
+---
+
+## RETEST `P1` l.189 — les 8 surfaces du `n°320` rejouées à l'écran → **6 SURFACES VERTES, ET UN DÉFAUT NEUF : `n°321`**
+
+**21.08.2026 · build `index-Chynl7-H.js` · profil `Administrator` · différentiel
+A → B → A joué en production sur `T14-MA-B` (id `3r9br6e`).** Une seule chose
+changée par l'écran `Stammdaten` : une espace finale au nom canonique
+(`PATCH app_state?key=eq.app%3Astammdaten&version=eq.269 → [200]`). Le plan
+n'a pas bougé d'un caractère. Restauration :
+`PATCH …version=eq.270 → [200]`, **état A retrouvé au caractère près**.
+
+### ① CE QUE LA LIGNE DEMANDAIT, ET CE QUE LE TICK A MESURÉ
+
+Le `n°320` a refermé une famille de 30 sites sur 8 fichiers, mais **un seul
+écran avait été rejoué**. La ligne `P1` exigeait les huit autres, une par une,
+sous un nom divergent. Six sont **vertes**. Deux ont **cédé**, et elles ont
+mis à nu un défaut que le balayage du `n°320` **ne pouvait pas voir**.
+
+### ② LES SIX SURFACES VERTES — B ≡ A, CITÉES
+
+| surface | état A | état B (nom divergent) |
+|---|---|---|
+| **WhatsApp** (`planNachricht.js`) | `2 Einsätze · 15:00 h netto` · Do 20.08 `P-TEST17-STORNO 07:00-15:00` · `👥 Team: T4-MA-STORNO` · So 23.08 `P-TEST48-ZUSCHLAG 18:00-02:00` · `✓ bestätigt` · `0/2 gesendet` `0/2 bestätigt` | **identique, mot pour mot** |
+| **Bestätigungen** (`bestaetigung/*`) | `NICHT BESTÄTIGT (1)` `T14-MA-C 1 offen` · `RÜCKMELDUNGEN (0)` · `PLANUNGS-FÄLLE (1)` `T4-MA-STORNO` | **identique** |
+| **Leistungsnachweise** (`ln/logic.js`, 7 sites) | `5 OHNE LN` · `6 OHNE RE` · `0 ZU PRÜFEN` · `0/6 KOMPLETT` · `Ohne LN (Zeitraum) 4` · `P-TEST48-ZUSCHLAG → ganzes Team: T14-MA-B` · `P-TEST17-STORNO ✓ AKZEPTIERT → ganzes Team: T4-MA-STORNO, T14-MA-B` | **identique** |
+| **Chat** (`chat/logic.js`) | 3 fils : `P-TEST48-ZUSCHLAG AKTIV · Nur du` · `P-TEST17-STORNO ARCHIVIERT · T4-MA-STORNO` · `T14-BAU-PRAESENZ ARCHIVIERT · T14-MA-C, T4-MA-STORNO` | **identique** |
+| **Recherche globale** (`MaSearch.jsx`) | 5 résultats : `👷 T14-MA-B Mitarbeiter` + 4 `📩` (urlaub/krank/urlaub/gespraech) | **identique, même ordre** |
+| **Plan + Anträge du salarié** | `3 Einsätze · 15:00 h` · `NÄCHSTE SCHICHT P-TEST48-ZUSCHLAG So 23.08 18:00-02:00` · `Freie Tage` 4 · `Mit: T4-MA-STORNO` ×2 · 4 Anträge | **identique** — le `n°320` tient |
+
+**`PRÜFASSISTENT · 2026-08` également immobile** : `⚠ 3 SCHWERE PUNKTE OFFEN` ·
+`88,00 €` · `19 h` · `👤 T14-MA-B — 2 PUNKT(E)` · `👤 T4-MA-STORNO — 1 PUNKT(E)`.
+
+### ③ LE DÉFAUT `n°321` — TROIS SYMPTÔMES À L'ÉCRAN
+
+| mesure | ÉTAT A | ÉTAT B (le rouge) |
+|---|---|---|
+| `Stunden ▸ VERLAUF` (bascule `Woche`, identique des deux côtés) | `KW 34 · 2 Einsätze · 15:00 h` | **`0 Einsätze · 0:00 h`** — et **les onze semaines à zéro** |
+| `Stunden ▸ URLAUB` — `Genommen 2026` | `2 Tage` + puce `GEBUCHT 5 · −3 VERDRÄNGT` | **`5 Tage`, puce DISPARUE** |
+| `Lohn-Monat` — ligne `T14-MA-B` | `2× OHNE SATZ` **`🤒 3 KRANK`** **`🏖 2 URLAUB`** | **les deux puces d'absence DISPARUES** |
+
+**CONTRÔLE INTERNE, ET IL EST DÉCISIF** : sur le MÊME tableau, au même instant,
+`T14-MA-C🤒 5 KRANK` **garde sa puce** — son nom n'a pas été touché. Ce n'est
+donc pas l'écran qui tombe, c'est l'homme dont le nom diverge.
+
+**ET CE QUI NE BOUGE PAS, CITÉ AUSSI** : `NETTO-ARBEITSSTUNDEN · August 2026`
+reste `15:00 h · 2 Einsätze` (la l.9344 avait bien été corrigée par le `n°320`),
+et l'argent est immobile au centime — `T4-MA-STORNO 88,00 € · −6,98 € ·
+81,02 €`, `Summe 3 · 19:00 · 88,00 €`. **`MONEY` n'a pas bougé sur ce flip**,
+parce que `T14-MA-B` n'a aucun taux ; le risque monétaire de ce défaut est
+donc **démontré en mécanisme, pas en euros** — voir ⑥.
+
+### ④ LA CAUSE — POURQUOI LE BALAYAGE DU `n°320` NE POUVAIT PAS LES VOIR
+
+Le `n°320` cherchait `e.name === name` et son revers `x.name !== name`. Les
+trois sites tombés **n'ont ni l'une ni l'autre forme**. Ils se répartissent en
+**deux formes structurelles distinctes** :
+
+**FORME (a) — l'égalité entre deux noms, avec un autre appariement de
+variables.** `modules/verwaltung/logic.js` l.549 :
+`if (!a || a.status !== "genehmigt" || a.name !== ma.name) continue;` — le nom
+de l'Antrag (`"T14-MA-B"`, saisi/stocké) contre le nom canonique
+(`"T14-MA-B "`). Aucun `=== name` : la regex du `n°320` passe à côté.
+Conséquence mesurée : `belegteTageAusFakten` rend `{}`, donc
+`verdraengteUrlaubstage` ne trouve rien, donc `Genommen` affiche les **5 jours
+bookés** au lieu des **2 réellement pris**. *Un Krank qui reprend un jour
+d'Urlaub cesse d'être vu* — c'est très exactement le `n°235`, ressuscité par
+un espace.
+
+**FORME (b) — LE NOM COMME CLÉ D'INDEX, et c'est la découverte du tick.**
+`gleicherName` corrige des **comparaisons** ; il est **sans pouvoir sur un
+accès indexé**, où rien n'est comparé du tout :
+
+* `legacy/App.jsx` l.9351 — `computeWeek(w).perMA[name]`. Les clés de `perMA`
+  sont posées par `lib/woche.js` l.351 avec `nm=(e)=>e.name`, c'est-à-dire le
+  nom **BRUT de la cellule de plan** ; la lecture, elle, présente le nom
+  **canonique**. Un espace, et `perMA["T14-MA-B "]` vaut `undefined` → `n:0,
+  net:0` **pour chacune des onze semaines**.
+* `modules/lohn/components/LohnBereich.jsx` l.148 `map.set(ma.name, kats)`
+  contre l.396 `katsJeMa.get(A.name)` — clé **canonique** posée, clé **de
+  cellule** demandée. Un `Map` ne pardonne pas l'espace : les puces
+  `🤒 KRANK` / `🏖 URLAUB` s'éteignent.
+
+**FAMILLE (i) — une porte de trop**, dans les deux formes : la convention de
+l'app existe (`clean`, `gleicherName`, n°276/n°319), et ces portes s'en
+dispensent. La leçon du tick est que **la forme (b) ne se corrige pas en
+remplaçant un opérateur** : il faut **normaliser la clé des DEUX côtés**.
+
+### ⑤ LE RECENSEMENT STRUCTUREL, ÉLARGI — CE QUE LA PROCHAINE PASSE DOIT TRIER
+
+Balayage refait avec un motif **plus large** que celui du `n°320`
+(`\.name (===|!==) <var>(\.name)?` hors bancs) — **26 sites**, dont :
+`modules/lohn/nachweis.js` l.202/485/582/712 · `modules/lohn/logic.js`
+l.334/425 · `modules/lohn/pruefassistent.js` l.44/45 ·
+`modules/lohn/components/LohnabzuegeTab.jsx` l.158/163 ·
+`LohnBereich.jsx` l.524 · `PruefassistentPanel.jsx` l.133 ·
+`modules/bestaetigung/repository.js` l.350 · `rueck.js` l.131 ·
+`UnbestaetigtBoard.jsx` l.327 · `modules/chat/repository.js` l.343 ·
+`modules/ln/anfrageRepository.js` l.97 · `kanal.js` l.144 · `management.js`
+l.391 · `modules/fahrgemeinschaft/repository.js` l.115/131 ·
+`FgVorschlaege.jsx` l.113 · `modules/antraege/components/MaSonstigeAntraege.jsx`
+l.30/95 · `modules/verwaltung/logic.js` l.549.
+Forme (b), clés indexées : `lib/woche.js` l.351/433/505 · `legacy/App.jsx`
+l.2474/4738/6828/6856/9351 · `lib/planungsAssistent.js` l.44/219/223 ·
+`modules/lohn/logic.js` l.239/266 · `modules/einsatzsteuerung/logic.js`
+l.1088/1089.
+
+⚠ **CES SITES NE SE CORRIGENT PAS EN BLOC, ET LE MOTIF EST ÉCRIT** : certains
+comparent deux noms issus de la **même** liste canonique (inoffensif),
+d'autres un nom canonique contre un nom **saisi ou de cellule** (le défaut).
+Les trier demande de lire chaque appelant — c'est ce tri, et non un
+remplacement à la volée, qui a manqué au `n°320`. **Aucun n'est corrigé ce
+tick** : le tick est atomique et la mesure l'a rempli.
+
+### ⑥ CE QUE CE DÉFAUT COÛTERAIT À UN HOMME QUI A UN TAUX
+
+`T14-MA-B` n'ayant **aucun** taux (`2× OHNE SATZ`, `SATZ —`), les trois
+symptômes se lisent en heures et en puces, pas en euros. Mais la ligne du
+`Lohn-Monat` porte, écrit sur l'écran lui-même : « *Bezahlte Abwesenheiten
+(Urlaub, Krank, UP, Feiertag) zählen im Brutto* ». Les puces éteintes sont
+donc **le signal visible d'absences payées** ; et `Genommen` faux est un
+**solde de congés** faux. **Invariants touchés : `TIME` (onze semaines
+d'heures rendues invisibles), `IDENTITY` (le même homme, deux réponses selon
+l'écran), `MONEY` (mécanisme atteint, montant non prouvé faute de taux).**
+La contre-épreuve au centime appartient au flip `T4-MA-STORNO`, qui **n'a pas
+été joué ce tick** — il reste en file.
+
+### ⑦ SANTÉ, RESTAURATION, ET CE QUI N'A PAS ÉTÉ JOUÉ
+
+* **Restauration vérifiée à l'écran** : `T14-MA-B` `2× OHNE SATZ`
+  `🤒 3 KRANK` `🏖 2 URLAUB` · `2` · `15:00` · `Summe 3 · 19:00 · 88,00 € ·
+  −6,98 € · 81,02 €`. Nom relu à `input.value` = `"T14-MA-B"`, **8
+  caractères**. **Aucun objet `P-*` créé, aucun compte touché.**
+* **NON JOUÉ, et c'est dit** : ① le **bulletin de paie PDF** sous nom
+  divergent (`printLohnabrechnung`) — le clic qui a tué le navigateur au tick
+  précédent, écarté ici pour ne pas perdre une mesure déjà acquise ; ② le
+  **flip `T4-MA-STORNO`**, seule porte de l'invariant `MONEY` au centime ;
+  ③ la **vue trimestrielle** et le **deep-link cloche**. Les trois restent en
+  file.
+* **Le `401` du tick précédent** (`…key=eq.plan:week:11.08-17.08.36`) **n'est
+  pas réapparu** de tout ce tick. Toujours non expliqué, toujours non promu.

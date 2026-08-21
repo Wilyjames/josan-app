@@ -3157,3 +3157,35 @@ bulletin de paie, le message WhatsApp, le LN, le chat ou la Bestätigung est
 **élargie et non rétrécie** (`gleicherName` reconnaît tout ce que `===`
 reconnaissait) — aucun `PASS` existant n'est invalidé, mais la ligne `P1`
 neuve de la file les fait rejouer à l'écran.
+
+
+---
+
+## 21.08 — arêtes établies par le rejeu à l'écran des 8 surfaces (`n°321`)
+
+**Arêtes CONFIRMÉES vertes** (le nom divergent traverse et l'écran rend juste) :
+`stammdaten.mitarbeiter[].name` → `gleicherName` → `planNachricht.js` →
+écran **WhatsApp** · → `ln/logic.js` → écran **Leistungsnachweise**
+(`ganzes Team`) · → `chat/logic.js` → **fils de Schicht** · →
+`bestaetigung/*` → **tableau de Bestätigung** · → `MaSearch.jsx` →
+**recherche globale** · → `woche.js#nextShifts`/`isAbsent` → **Plan du
+salarié**. Ces six arêtes sont désormais prouvées **à l'écran**, plus
+seulement au banc.
+
+**Arêtes ROMPUES, et elles ne passent pas par une comparaison** :
+
+* `stammdaten…name` → `App.jsx` l.9351 `computeWeek(w).perMA[name]` →
+  **`Stunden ▸ VERLAUF`**. La clé est posée BRUTE par `lib/woche.js` l.351
+  (`nm=(e)=>e.name`, nom de cellule de plan) et demandée CANONIQUE. Nœud
+  d'index, pas nœud de comparaison.
+* `stammdaten…name` → `verwaltung/logic.js` l.549 (`a.name !== ma.name`) →
+  `belegteTageAusFakten` → `verdraengteUrlaubstage` →
+  **`Stunden ▸ Genommen`**. Rejoint le chemin du `n°235`.
+* `stammdaten…name` → `LohnBereich.jsx` l.148 `map.set(ma.name, kats)` ⇄
+  l.396 `katsJeMa.get(A.name)` → **puces `🤒 KRANK` / `🏖 URLAUB` du
+  `Lohn-Monat`**.
+
+**TOPOLOGIE NOUVELLE, À RETENIR** : le graphe portait jusqu'ici des arêtes
+« un lecteur compare un nom ». Ce tick en ajoute une classe distincte —
+« un lecteur INDEXE par un nom ». Elles se corrigent autrement, et un
+balayage qui ne cherche que des opérateurs ne les voit pas.

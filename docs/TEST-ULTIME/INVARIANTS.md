@@ -2796,3 +2796,35 @@ badge **90** / items **171** / `ZU ERLEDIGEN` **43** / `namenlos` **0**.
   `kraftstoff/hooks.js` et `einsatzsteuerung/logic.js` insensibles).
   Condition de levée : **`Q15`**.
 * `MATERIAL`, `STATUS` : hors champ de ce défaut.
+
+---
+
+## 21.08 — `n°321` : ce que le rejeu à l'écran des 8 surfaces du `n°320` a mesuré
+
+Différentiel A → B → A joué en production sur `T14-MA-B` (id `3r9br6e`), une
+espace finale au nom canonique, restaurée dans le même tick.
+
+* **`IDENTITY`** — **VIOLÉ, ET LA PREUVE EST À L'ÉCRAN.** Le même homme reçoit
+  deux réponses selon l'écran qui l'interroge : son `Lohn-Monat` le reconnaît
+  (`2 Einsätze · 15:00 h`) pendant que son `VERLAUF` hebdomadaire le déclare à
+  **zéro sur onze semaines**, et que ses puces d'absence s'éteignent. Contrôle
+  interne au même instant : `T14-MA-C` garde les siennes.
+* **`TIME`** — **VIOLÉ.** Onze semaines d'heures réelles cessent d'avoir une
+  destination lisible (`KW 34 · 2 Einsätze · 15:00 h` → `0 · 0:00`), alors que
+  le total du mois reste juste. Des heures qui existent au mois et n'existent
+  plus à la semaine : le même fait, deux comptes.
+* **`MONEY`** — **MÉCANISME ATTEINT, MONTANT NON PROUVÉ.** Les puces
+  `🤒 KRANK` / `🏖 URLAUB` éteintes sont, de l'aveu de l'écran lui-même
+  (« *Bezahlte Abwesenheiten … zählen im Brutto* »), le signal d'absences
+  **payées** ; `Genommen 2026` faux est un solde de congés faux. Le montant
+  n'a pas bougé (`0,00 €`) **parce que `T14-MA-B` n'a aucun taux** — et cela
+  est dit, non déguisé. La démonstration au centime attend le flip
+  `T4-MA-STORNO` (ligne `P1` neuve).
+* **`SINGLE_SOURCE`** — **AGGRAVÉ, ET D'UNE FORME NEUVE.** Aux trois
+  définitions de « est-ce le même homme ? » déjà recensées s'ajoute une
+  quatrième voie, qui n'est pas une comparaison du tout : **le nom employé
+  comme clé d'index** (`perMA[name]`, `map.set(ma.name)/get(A.name)`). Là,
+  `gleicherName` est **sans pouvoir** : il n'y a pas d'opérateur à remplacer,
+  il faut normaliser la clé des deux côtés. Condition de levée inchangée :
+  **`Q15`** pour la casse, plus le tri des sites du § l.189 ⑤.
+* `MATERIAL`, `STATUS` : hors champ de ce défaut.
