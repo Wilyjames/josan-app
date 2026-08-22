@@ -31,7 +31,8 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
   const [busy, setBusy] = useState(false);
 
   const ma = maVorgabe || (mitarbeiter || []).find((m) => clean(m.name).toLowerCase() === clean(maName).toLowerCase()) || null;
-  const fs = fuehrerscheinStatus((fp.fuehrerscheine || {})[ma?.id]);
+  const fsAkte = (fp.fuehrerscheine || {})[ma?.id];   // la fiche porte la DATE
+  const fs = fuehrerscheinStatus(fsAkte);             // le statut porte l'ÉTAT
 
   const speichern = async () => {
     setBusy(true);
@@ -75,7 +76,7 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
               return (
                 <div className={"okrow" + (sp ? " warte" : "")} style={{ gridColumn: "1 / -1" }}>
                   🪪 <span>{tt("Führerschein")}: <b>{tt(sp ? sp.grund : fs.label)}</b>
-                    {sp && sp.art === "abgelaufen" && fs.gueltigBis ? ` (${fs.gueltigBis})` : ""}
+                    {sp && sp.art === "abgelaufen" && fsAkte?.gueltigBis ? ` (${fsAkte.gueltigBis})` : ""}
                     {sp && " — " + tt("Übernahme nicht möglich") + " · " + tt(sp.hinweis)}</span></div>
               );
             })()}

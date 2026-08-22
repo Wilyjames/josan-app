@@ -403,15 +403,19 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
   // n°332 : le permis se lit ICI, à l'endroit où l'on remet une voiture —
   // avant le geste, pas après le refus. Celui du conducteur EN PLACE aussi :
   // un permis expire pendant que la voiture est déjà chez lui.
-  const fsVon = (id) => fuehrerscheinStatus((fuehrerscheine || {})[id]);
+  const akteVon = (id) => (fuehrerscheine || {})[id];        // la FICHE (porte la date)
+  const fsVon = (id) => fuehrerscheinStatus(akteVon(id));     // le STATUT (porte l'état)
   const fsAktuell = f.mitarbeiterId ? fsVon(f.mitarbeiterId) : null;
-  /** Refus DIFFÉRENCIÉ, nommant l'homme et l'endroit où compléter. */
+  /** Refus DIFFÉRENCIÉ, nommant l'homme, la date du document et l'endroit où
+   *  compléter. La date vient de la FICHE : le statut ne la porte pas — le
+   *  premier jet lisait `statut.gueltigBis`, et l'écran a rendu le refus SANS
+   *  sa date là où le dépôt la citait. Mesuré à l'écran, corrigé, rejoué. */
   const fsRefus = (mitarbeiterId) => {
     const sp = mitarbeiterId ? fuehrerscheinSperre(fsVon(mitarbeiterId)) : null;
     if (!sp) return false;
     const m = (mitarbeiter || []).find((x) => x.id === mitarbeiterId) || null;
-    const fs = fsVon(mitarbeiterId);
-    const seit = sp.art === "abgelaufen" && fs.gueltigBis ? ` (${fs.gueltigBis})` : "";
+    const akte = akteVon(mitarbeiterId);
+    const seit = sp.art === "abgelaufen" && akte && akte.gueltigBis ? ` (${akte.gueltigBis})` : "";
     toast && toast((m ? m.name + " · " : "") + tt(sp.grund) + seit + " — " + tt(sp.hinweis), "err");
     return true;
   };

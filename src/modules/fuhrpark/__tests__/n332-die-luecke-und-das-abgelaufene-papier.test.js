@@ -144,6 +144,21 @@ describe("n°332 · UNIT — les quatre états du permis, un par un", () => {
     expect(fahrerOptionLabel(MA_NOM, F(null))).toBe(`⛔ ${MA_NOM} — Kein Führerschein erfasst`);
   });
 
+  // LE PIÈGE, MESURÉ À L'ÉCRAN PUIS ÉPINGLÉ ICI. Le premier jet du correctif
+  // composait la date depuis le STATUT ; en production le refus est sorti
+  // SANS sa date, là où le dépôt la citait. Le statut ne porte pas la date :
+  // toute surface qui veut la citer doit lire la FICHE.
+  it("⑧′ le STATUT ne porte pas la date — seule la FICHE la porte", () => {
+    const akte = { nummer: "X", gueltigBis: "2026-07-31" };
+    const st = fuehrerscheinStatus(akte, AUJ);
+    expect(st.gueltigBis, "lire la date ici rend `undefined`").toBeUndefined();
+    expect(st.tage).toBe(-22);
+    expect(fuehrerscheinSperrText(akte, MA_NOM, AUJ)).toContain("(2026-07-31)");
+    // et la fonction refuse de mentir si on lui passe le statut par erreur :
+    // sans `nummer`, un statut ressemble à un dossier vide, jamais à un périmé
+    expect(fuehrerscheinSperrText(st, MA_NOM, AUJ)).toContain("Kein Führerschein erfasst");
+  });
+
   it("⑧ le libellé traduit ses parties FIXES et laisse le nom intact", () => {
     const st = fuehrerscheinStatus(undefined, AUJ);
     const t = (s) => (s === "Kein Führerschein erfasst" ? "Aucun permis enregistré" : s);
