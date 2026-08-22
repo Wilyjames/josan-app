@@ -36562,3 +36562,142 @@ loin autour des identifiants : arrêt ici, `WAIT_AUTH`, **curseur inchangé**.
   déconnexion, et le profil n'a pas pu être remis. À reprendre au prochain tick.
 - **L'autorité de la règle des six langues reste le CONTRAT (§ I18N), PAS le Wortlaut** :
   **aucune** ligne `COVERED` ajoutée. `docs/ANFORDERUNGEN-WORTLAUT.md` **lu seulement**.
+
+---
+
+## RETEST `P0` — n°338 · LA SESSION TOMBAIT, ET L'ÉCRAN SE TAISAIT
+
+**Tick du 22.08 · mode `RETEST` · curseur = la `P0` neuve de la file (l.243) · profil
+`👑 Administrator` · récolte sur `index-Dg6GTNUJ.js`, correctif déployé sur
+`index-adsIxyjg.js` (Version `ca495e97-2f5b-425e-9957-142e00d05514`).**
+
+La ligne de file disait : « la session s'est terminée SANS GESTE, et `AUTH_BOOTSTRAP` ne
+repasse pas ». Elle commandait trois points, dans cet ordre, et interdisait d'improviser
+autour des identifiants. Les voici instruits dans cet ordre.
+
+### ① LE BLOCAGE DE CAMPAGNE N'EXISTE PAS — ET C'EST MESURÉ, PAS ESPÉRÉ
+
+Le serveur navigateur a redémarré au boot de ce tick : un seul onglet, `about:blank`. La page
+était donc **neuve**. Le gestionnaire de mots de passe du profil dédié a rempli les deux
+champs, **un seul clic sur `Anmelden`** a suffi :
+
+    POST /auth/v1/token?grant_type=password    [200]
+    GET  /rest/v1/profiles?...&id=eq.31a7c115  [200]
+
+puis l'application entière s'est montée. **Le formulaire n'a jamais été cassé.**
+
+⚠ **CE QUE JE N'ÉTABLIS PAS.** La page du lot L209 est détruite : la cause de SON mutisme
+n'est plus mesurable, et je ne l'invente pas. Deux candidats restent **nommés sans être
+départagés** : `busy` resté à `true` après une promesse qui ne revient pas (le bouton porte
+`disabled={busy}`, l.318), ou un clic qui n'a pas atteint sa cible. Aucun des deux n'est
+prouvé, aucun n'est écarté.
+
+### ② (a) ET (b) SONT DISPROUVÉS, AU DÉPÔT PUIS À L'ÉCRAN
+
+**(a)** Le bouton EST `type="submit"` (`AuthGate.jsx` l.318), dans un `<form onSubmit={login}>`
+(l.306), et `login` appelle bien `supabase.auth.signInWithPassword`.
+
+**(b)** Les deux champs sont des entrées **contrôlées**. La mesure sur la page neuve compare
+trois sources qui devraient concorder, et elles concordent :
+
+| champ | `input.value.length` | `__reactProps$.value.length` | `_valueTracker` | `:autofill` |
+|---|---|---|---|---|
+| `type=email` | **19** | **19** | **19** | **true** |
+| `type=password` | **12** | **12** | **12** | **true** |
+
+`form.checkValidity()` **true**, bouton **non désarmé**, libellé `Anmelden`, `onSubmit`
+présent. **React voit exactement ce que le DOM porte, y compris pour un remplissage par
+gestionnaire.** Le cas d'usage « coller depuis un coffre » **fonctionne** : ce n'était pas un
+défaut d'application. ⚠ **Aucune valeur n'a été lue** — seulement des longueurs.
+
+### ③ (c) EST VRAI, ET IL DEVIENT LE DÉFAUT n°338
+
+Le jeton d'accès vit **exactement 3600 s**, lu dans le payload du JWT (`exp − iat`) sans jamais
+exposer le jeton : expiration `2026-08-22T13:05:23Z`, mesurée à `12:06:30Z`, soit **3533 s**
+restants. **Un tick de campagne dure 45 à 75 min : l'expiration tombe DANS le tick.**
+
+Quand le renouvellement ne passe pas, la bibliothèque émet `SIGNED_OUT` toute seule. L'écran
+repassait alors par `Willkommen zurück.` — **mot pour mot l'accueil d'une première visite**.
+L'événement portait pourtant le fait : `event` arrivait dans le callback et n'était lu que pour
+`PASSWORD_RECOVERY`. **Famille (ii), une valeur que personne ne lit.**
+
+**LA RÈGLE EST CONDITIONNELLE, ET C'EST TOUT SON CONTENU.** L'annoncer toujours fabriquerait
+deux mensonges symétriques : au visiteur qui n'a jamais eu de session, et à celui qui vient de
+cliquer `Abmelden`. Trois cas, tenus séparément par `lib/profil-laden.js#abmeldungAnzeige`.
+
+**BALAYAGE DE FAMILLE** : il y a **DEUX** `supabase.auth.signOut()` dans cet écran (le bouton
+`Abmelden` l.182, et la sortie du mode recovery l.202). En oublier un aurait fabriqué le
+second mensonge. Les deux arment le drapeau, et le banc l'**exige** (assertion ⑧).
+
+### ④ VERDICT À L'ÉCRAN, LES DEUX SENS
+
+Reproduction fidèle du cas réel : jeton de renouvellement rendu invalide, expiration ramenée
+dans la marge. La production répond pour de vrai — `POST /auth/v1/token?grant_type=refresh_token`
+**`400`**.
+
+- **Départ SUBI** → `Deine Sitzung ist abgelaufen. Bitte melde dich erneut an.`, rendu dans
+  l'encart d'information du formulaire, entre le champ mot de passe et le bouton.
+  Capture **`n338-A-message-expiration-a-l-ecran.png`** (élément seul, voir la leçon ⑦).
+- **Départ VOULU** (`Abmelden` de la barre latérale) → écran de connexion, `Willkommen zurück.`,
+  session retirée, **et pas un mot**. Non-régression du voisin.
+- **Reconnexion** → le message disparaît (`login()` vide `info`), application montée.
+
+### ⑤ LE LEVIER SUSPECT EST BLANCHI, PAR DIFFÉRENTIEL
+
+Le lot L209 avait noté une corrélation temporelle avec la bascule de langue et **avait refusé
+de la nommer comme cause**. Elle est maintenant mesurée :
+
+    A  langue `fr`, session présente                       3464 s restants
+    ACTION  bascule `de` par `select.lang-sel` (PATCH app:ui)
+    B  barre latérale allemande (GESCHÄFTSFÜHRUNG,
+       Zahlen-Cockpit, Alle Aufgaben), session PRÉSENTE     3450 s restants
+       — et pas sur l'écran de connexion
+
+**La bascule de langue ne tue pas la session.** Le refus de nommer était justifié ; il est
+désormais remplacé par une mesure. Et le geste paie du même coup la dette de sol du lot L209.
+
+### ⑥ CE TICK OUVRE UNE `P0` NEUVE, PLUS GRAVE QUE CELLE QU'IL FERME
+
+En prouvant le `n°338`, la perturbation a révélé autre chose : après le `400`, l'application
+**est restée affichée** — cockpit complet, chiffres, barre latérale — en rejouant ses lectures
+en boucle. **192 erreurs de console en une minute, toutes des `401` sur `/rest/v1/app_state`**,
+et **aucun mot à l'écran**. Une personne en pleine saisie verrait un cockpit normal dont plus
+aucune lecture ni écriture n'aboutit. C'est **`n°339`**, versé à la file en `P0`, **non corrigé
+ici** : un tick, un défaut racine.
+
+### ⑦ CE QUE CE TICK N'A PAS FAIT, ET UNE LEÇON D'HYGIÈNE
+
+- **Le délai avant que la session soit retirée n'a PAS été chronométré.** Elle a fini par
+  l'être — c'est ce qui a permis de voir le message — mais je ne maquille pas ce délai en
+  « ça finit par marcher ». Il est nommé dans la ligne `n°339` comme la première chose à
+  mesurer.
+- **Le message n'a pas été rendu dans les cinq autres langues à l'écran.** Les traductions
+  sont posées et **prouvées au banc à travers le vrai `tt`** (assertions ⑫ ⑬), pas jouées
+  écran par écran. Le banc est le ticket d'entrée, pas le verdict : c'est dit, pas déguisé.
+- ⚠ **LEÇON D'HYGIÈNE, NEUVE.** Sur l'écran de connexion, `browser_snapshot` rend la valeur des
+  deux champs **EN CLAIR** dès que le gestionnaire du profil dédié les a remplis. **Ne jamais
+  déverser un instantané d'accessibilité de cet écran dans un registre.** Mesurer par
+  `value.length`, et photographier l'encart d'information **seul** (capture d'élément), jamais
+  le formulaire. Aucun secret n'est passé par un registre, un fichier, une capture ou git.
+
+### ⑧ BANC, VALIDATION, SOL
+
+Banc `src/lib/__tests__/n338-die-abgelaufene-sitzung-schwieg.test.js`, **13 assertions, deux
+étages** : UNIT ①–⑤ (la règle par sa surface exportée, sans DOM ni Supabase) ; KETTE sens 1
+⑥–⑩ (l'écran appelle la règle, arme ses deux drapeaux aux DEUX `signOut()`, pose
+`sitzungWarDa` aux deux entrées, et les drapeaux sont des `ref` — un `state` serait lu en
+retard d'un rendu) ; KETTE sens 2 ⑪–⑬ (la phrase traverse le **vrai** `tt` de la maison
+jusqu'aux cinq langues, **avec leurs signes** — la leçon du `n°337` exigée à la source).
+
+**Rouge-avant MESURÉ** par `git stash` des trois sources : **12 des 13 en échec**. La seule
+verte est ⑪ (l'allemand se rend tel quel), vraie des deux côtés — c'est dit plutôt que caché.
+
+`eslint` **propre** · suite **594 fichiers / 9 116 tests verts** (avant : 593 / 9 103, soit
+**+1 fichier et +13 assertions**, exactement ce banc ; le banc `n165`, qui garde ce même
+fichier, **passe toujours** — son gabarit `{0,60}` a été respecté plutôt que desserré) ·
+`build ✓ built in 2.14s`, **code de sortie lu hors tube** · `deploy ✨ Success`.
+
+**SOL RENDU ET RE-MESURÉ** : session ouverte, langue `de`, profil `👑 Administrator`, chunk
+`index-adsIxyjg.js` relu au `script[src]`. Console `error` **0** · **214 appels `/rest/v1/` et
+`/auth/v1/`, tous `[200]`, zéro 4xx/5xx**. Aucune donnée de production touchée : la seule
+écriture métier du tick est la bascule de langue, qui **rend** le sol au lieu de le déplacer.

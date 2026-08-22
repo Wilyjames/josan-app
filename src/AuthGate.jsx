@@ -1,13 +1,13 @@
 // Écran d'accueil premium (verrou d'app). Demande UNE fois email + mot de passe par appareil.
 // Fond : superbe dégradé animé navy/or (aucune vidéo, aucun poids).
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { supabase } from "./supabase.js";
 import App from "./legacy/App.jsx";
 import { LOGO_GOLD } from "./lib/logo.js";
 import { tt, LANGS, setActiveLang } from "./i18n.js";
 // n°57 — la règle « échec ≠ absence de rôle » vit dans son module, sans import,
 // pour qu'un test la lise sans monter Supabase ni un DOM.
-import { profilLadeErgebnis, authAnzeige, zustandBeiNeuerSitzung } from "./lib/profil-laden.js";
+import { profilLadeErgebnis, authAnzeige, zustandBeiNeuerSitzung, abmeldungAnzeige } from "./lib/profil-laden.js";
 
 // La langue de l'application est rangée dans l'état applicatif, qui n'existe
 // pas encore avant la connexion : cet écran garde donc la sienne à part.
@@ -105,6 +105,33 @@ export default function AuthGate() {
   const [langue, setLangue] = useState(langueInitiale);
   setActiveLang(langue);                                 // avant le rendu, comme dans App
 
+  // ============================================================
+  //  n°338 — LE DÉPART VOULU ET LE DÉPART SUBI NE SE RESSEMBLENT PAS.
+  //
+  //  Le jeton d'accès vit UNE HEURE (mesuré en production : iat → exp
+  //  = 3600 s). Quand son renouvellement ne passe pas, la bibliothèque
+  //  émet `SIGNED_OUT` toute seule : la session tombe SANS QUE PERSONNE
+  //  N'AIT RIEN CLIQUÉ. L'écran repassait alors par sa branche d'accueil,
+  //  « Willkommen zurück. », rigoureusement identique à une première
+  //  visite — donc la personne, en plein travail, se retrouvait devant un
+  //  formulaire de connexion sans un mot d'explication.
+  //
+  //  L'événement portait pourtant le fait : `event` arrivait dans cette
+  //  fonction et n'était lu que pour `PASSWORD_RECOVERY`. Famille (ii),
+  //  une valeur que personne ne lit.
+  //
+  //  Deux drapeaux suffisent, et ils sont des `ref` : ils traversent le
+  //  rendu sans le déclencher, et surtout ils sont lus dans le même tour
+  //  synchrone que l'événement — un état React arriverait trop tard.
+  //    · `abmeldungGewollt` : quelqu'un a cliqué « Abmelden ». On se tait.
+  //    · `sitzungWarDa`     : une session a vraiment vécu dans cette page.
+  //                           Sans lui, un visiteur qui arrive pour la
+  //                           PREMIÈRE fois s'entendrait dire que sa
+  //                           session a expiré — l'inverse du service rendu.
+  // ============================================================
+  const abmeldungGewollt = useRef(false);
+  const sitzungWarDa = useRef(false);
+
   useEffect(() => {
     // Lien d'invitation ou de réinitialisation → écran "définir mon mot de passe"
     // 11.08 — l'oubli de l'erreur de LECTURE a MIGRÉ ici, depuis le corps de
@@ -117,11 +144,24 @@ export default function AuthGate() {
     // l'erreur sans redire « je ne sais pas encore » faisait tomber l'écran
     // sur sa dernière branche — l'accusation. Un profil DÉJÀ lu, lui, reste :
     // on ne démonte pas l'app toutes les heures.
-    supabase.auth.getSession().then(({ data }) => { setZustand(zustandBeiNeuerSitzung); setSession(data.session); });
+    supabase.auth.getSession().then(({ data }) => {
+      setZustand(zustandBeiNeuerSitzung); setSession(data.session);
+      if (data.session) sitzungWarDa.current = true;     // n°338
+    });
     const { data: sub } = supabase.auth.onAuthStateChange((event, s) => {
       setZustand(zustandBeiNeuerSitzung);
       setSession(s);
+      if (s) sitzungWarDa.current = true;                // n°338
       if (event === "PASSWORD_RECOVERY") setRecovery(true);
+      // n°338 — le seul endroit où l'on sait DIRE pourquoi le formulaire
+      // est revenu. On consomme les deux drapeaux (une expiration ne se
+      // raconte qu'une fois) avant de décider de parler.
+      if (event === "SIGNED_OUT") {
+        const sagen = abmeldungAnzeige({ gewollt: abmeldungGewollt.current, sitzungWarDa: sitzungWarDa.current });
+        abmeldungGewollt.current = false;
+        sitzungWarDa.current = false;
+        if (sagen === "abgelaufen") setInfo(tt("Deine Sitzung ist abgelaufen. Bitte melde dich erneut an."));
+      }
     });
     return () => sub.subscription.unsubscribe();
   }, []);
@@ -169,6 +209,7 @@ export default function AuthGate() {
     if (error) setErr(tt("E-Mail oder Passwort falsch."));
   };
   const signOut = async () => {
+    abmeldungGewollt.current = true;   // n°338 — départ VOULU : l'écran n'annonce rien
     setProfile(undefined); setZustand("laedt"); setRecovery(false);
     // Multi-profils : oublier le profil choisi pour que la PAGE DE CHOIX
     // réapparaisse à la prochaine connexion (même onglet). Sans ça, sessionStorage
@@ -199,6 +240,11 @@ export default function AuthGate() {
     // puis l'utilisateur se reconnecte normalement avec son nouveau mot de passe.
     setRecovery(false); setNp("");
     try { window.history.replaceState(null, "", window.location.pathname); } catch {}
+    // n°338 — BALAYAGE DE FAMILLE : ce second départ est voulu lui aussi.
+    // Sans ce drapeau, la personne qui vient de choisir son mot de passe
+    // s'entendrait dire que sa session a expiré — alors qu'elle vient de
+    // réussir quelque chose.
+    abmeldungGewollt.current = true;
     await supabase.auth.signOut();
     setBusy(false);
     setInfo(tt("Passwort gesetzt. Bitte melde dich jetzt mit deinem neuen Passwort an."));

@@ -1845,3 +1845,56 @@ porteur, ni la date d'expiration. L'effet est irréversible pour l'utilisateur
 (l'exemplaire part avec son `deletedAt`) et la question ne dit pas sur quoi
 elle porte. **Famille du `n°328`.** Ligne ouverte en file ; non traitée ce
 tick, qui portait déjà deux défauts sur un autre terrain.
+
+---
+
+## n°338 — L'ÉVÉNEMENT QUI ARRIVAIT ET QUE PERSONNE NE LISAIT
+
+**Chemin établi le 22.08, mesuré en production sur `index-adsIxyjg.js`.**
+
+```
+(aucun geste humain)
+  -> jeton d'acces arrive a expiration (duree mesuree : 3600 s, exp - iat du JWT)
+  -> @supabase/auth-js tente le renouvellement
+       POST /auth/v1/token?grant_type=refresh_token
+  -> le renouvellement ne passe pas          [400 mesure en production]
+  -> _recoverAndRefresh supprime la session
+  -> onAuthStateChange(event = "SIGNED_OUT", session = null)   <-- LE FAIT
+  -> AuthGate : abmeldungAnzeige({gewollt, sitzungWarDa})      <-- LE LECTEUR, NEUF
+  -> setInfo(tt("Deine Sitzung ist abgelaufen. Bitte melde dich erneut an."))
+  -> encart d'information du formulaire de connexion           <-- L'ECRAN
+```
+
+**CE QUI MANQUAIT N'ÉTAIT PAS LE DÉCLENCHEUR.** L'événement partait, arrivait, et
+`AuthGate` le recevait déjà : `event` était le premier paramètre du callback. Il
+n'était lu que pour `PASSWORD_RECOVERY`. **Famille (ii) — une valeur que personne
+ne lit** — et non la famille (iii), qu'on aurait pu croire de loin. La distinction
+compte : aucun câble n'a été posé, un lecteur a été ajouté au bout d'un câble qui
+existait.
+
+**LE CHEMIN JUMEAU, QUI DOIT RESTER MUET.**
+
+```
+clic "Abmelden"  -> signOut()  -> abmeldungGewollt = true
+                              -> supabase.auth.signOut()
+                              -> onAuthStateChange("SIGNED_OUT")
+                              -> abmeldungAnzeige -> "nichts"   <-- silence VOULU
+```
+
+Le même événement, la même fonction, un effet opposé : c'est pourquoi la règle vit
+dans un module lisible sans DOM plutôt que dans le callback. **Deux entrées arment
+ce chemin jumeau** (le bouton `Abmelden`, et la sortie du mode recovery après un
+changement de mot de passe) ; le banc `n338` ⑧ compte les `signOut()` du fichier et
+rougit si un troisième apparaît sans son drapeau.
+
+**LE TROISIÈME CAS, CELUI QU'ON REFUSE DE FABRIQUER.** Un visiteur qui n'a jamais eu
+de session dans cette page ne doit **rien** s'entendre dire. C'est le rôle de
+`sitzungWarDa`, posé aux deux entrées (`getSession().then` et l'événement porteur
+d'une session). Sans lui, réparer un mensonge en aurait créé le symétrique.
+
+**UN CHEMIN VOISIN QUI, LUI, N'A TOUJOURS PAS DE LECTEUR — `n°339`, OUVERT.** Quand le
+renouvellement échoue **sans** que la session soit retirée, les lectures repartent et
+reçoivent des `401` : `window.storage.get` (`supabase.js` l.79) **lève**, et le jet n'a
+**aucun consommateur** qui le porte à l'écran. Mesuré : **192 erreurs de console en une
+minute**, application toujours affichée, pas un mot. Le fait existe, le câble existe,
+le lecteur manque — **même famille (ii), autre bout du même événement**.

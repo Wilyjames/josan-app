@@ -1900,3 +1900,42 @@ la boîte nomme `P-TEST69-VERTRAG · P-TEST69-VERMIETER-2`). Vidage réseau
 - **note de couche** : `i18n.js` recouvre `i18n.auto.js` apres sa l.2117. Une entree de l'auto
   peut etre morte. Mesure du jour : **1 sur les 98 du lot**, **0 sur les 483 candidats restants**
   — desormais garde par l'assertion `⑲`.
+
+---
+
+## RETEST `P0` (l.243) — n°338 · la session tombait, et l'ecran se taisait
+
+- **unite / type** : `RETEST` `P0` de la file, ligne « la session s'est terminee SANS GESTE,
+  et `AUTH_BOOTSTRAP` ne repasse pas » — instruite dans l'ordre commande (a), (b), (c)
+- **verdict** : **PASS-JOUE** · **fraicheur : FRESH**
+- **commit** : ce tick · **build charge en production** : `index-adsIxyjg.js`
+  (Version ID `ca495e97-2f5b-425e-9957-142e00d05514`), relu au `script[src]` apres **deux**
+  rechargements
+- **profil / ecrans** : `👑 Administrator` (role `master`) · ecran de connexion
+  (`Willkommen zurück.`, onglets `Mitarbeiter`/`Disposition`) · selecteur de profil ·
+  barre laterale de l'application · bouton `Abmelden` de la barre laterale
+- **fonctions / noeuds traverses** : `lib/profil-laden.js#abmeldungAnzeige` (**export neuf**) ·
+  `AuthGate.jsx` (`onAuthStateChange`, `signOut`, `setNewPassword`, `login`) ·
+  `i18n.js#tt` · `i18n.auto.js` (`fr` `en` `tr` `pl` `ro`) ·
+  `@supabase/auth-js` 2.110.2 (`_recoverAndRefresh`, `_autoRefreshTokenTick`)
+- **faits d'autorite utilises** : **aucun fait metier** — ni argent, ni heures, ni droits.
+  La duree de vie du jeton (**3600 s**) est lue dans le payload du JWT (`exp − iat`), et
+  c'est un fait d'infrastructure, pas une regle de maison.
+- **empreinte** : `src/AuthGate.jsx` (+52/−3) · `src/lib/profil-laden.js` (+32) ·
+  `src/i18n.auto.js` (+5 entrees) ·
+  `src/lib/__tests__/n338-die-abgelaufene-sitzung-schwieg.test.js` (13 assertions, neuf)
+- **preuve d'ecran** : depart SUBI → message rendu dans l'encart d'information
+  (capture `n338-A-message-expiration-a-l-ecran.png`, **element seul**) ; depart VOULU
+  (`Abmelden`) → ecran de connexion **sans message** ; reconnexion → message efface.
+  Console `error` **0**, **214 appels `/rest/v1/` + `/auth/v1/` tous `[200]`**, zero 4xx/5xx.
+- **rouge-avant** : **12 des 13 assertions en echec** contre les sources remises a `HEAD`
+  (`git stash`). La seule verte, `⑪`, est vraie des deux cotes — dit, pas cache.
+- **STALE_PASSES = AUCUN**, et la raison est **verifiee** : la suite passe de 9 103 a 9 116,
+  soit **exactement** les treize assertions neuves ; aucun banc existant ne citait
+  `abmeldungAnzeige` (export qui n'existait pas), et `n165` — seul autre banc qui lit
+  `AuthGate.jsx` — **passe toujours**, son gabarit `{0,60}` ayant ete respecte plutot que
+  desserre.
+- **note d'hygiene** : sur cet ecran, `browser_snapshot` rend la valeur des deux champs **en
+  clair** des que le gestionnaire du profil dedie les a remplis. Mesurer par `value.length`,
+  photographier l'encart **seul**. Aucun secret n'a transite par un registre, un fichier, une
+  capture ou git.

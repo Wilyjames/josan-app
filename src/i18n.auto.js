@@ -1,6 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Deine Sitzung ist abgelaufen. Bitte melde dich erneut an.": "Ta session a expiré. Merci de te reconnecter.",
     "Schicht(en) nicht bestätigt": "Service(s) non confirmé(s)",
     "Tankbeleg(e) fehlen": "Reçu(s) de carburant manquant(s)",
     "Baustelle(n) ohne LN": "Chantier(s) sans LN",
@@ -4492,6 +4493,7 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Deine Sitzung ist abgelaufen. Bitte melde dich erneut an.": "Your session has expired. Please sign in again.",
     "Schicht(en) nicht bestätigt": "Shift(s) not confirmed",
     "Tankbeleg(e) fehlen": "Fuel receipt(s) missing",
     "Baustelle(n) ohne LN": "Site(s) without LN",
@@ -8983,6 +8985,7 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Deine Sitzung ist abgelaufen. Bitte melde dich erneut an.": "Oturumun sona erdi. Lütfen tekrar giriş yap.",
     "Schicht(en) nicht bestätigt": "Onaylanmayan vardiya(lar)",
     "Tankbeleg(e) fehlen": "Yakıt fişi eksik",
     "Baustelle(n) ohne LN": "LN olmayan şantiye(ler)",
@@ -13474,6 +13477,7 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Deine Sitzung ist abgelaufen. Bitte melde dich erneut an.": "Twoja sesja wygasła. Zaloguj się ponownie.",
     "Schicht(en) nicht bestätigt": "Zmiana(y) niepotwierdzona(e)",
     "Tankbeleg(e) fehlen": "Brak paragonów paliwowych",
     "Baustelle(n) ohne LN": "Budowa(y) bez LN",
@@ -17965,6 +17969,7 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Deine Sitzung ist abgelaufen. Bitte melde dich erneut an.": "Sesiunea ta a expirat. Te rugăm să te conectezi din nou.",
     "Schicht(en) nicht bestätigt": "Tură(e) neconfirmată(e)",
     "Tankbeleg(e) fehlen": "Bon(uri) de carburant lipsă",
     "Baustelle(n) ohne LN": "Șantier(e) fără LN",

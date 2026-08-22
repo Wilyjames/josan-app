@@ -57,6 +57,38 @@ export function zustandBeiNeuerSitzung(zustand) {
   return zustand === "ok" ? "ok" : "laedt";
 }
 
+// ------------------------------------------------------------
+//  TEST/RETEST P0 · DÉFAUT n°338 — LE DÉPART SUBI SE TAISAIT.
+//
+//  Le jeton d'accès vit UNE HEURE (mesuré en production le 22.08 :
+//  iat → exp = 3600 s). Quand son renouvellement échoue, la session
+//  tombe TOUTE SEULE, sans le moindre geste. L'écran repassait alors
+//  par son accueil — « Willkommen zurück. » — mot pour mot celui d'une
+//  première visite : la personne, en pleine saisie, se retrouvait devant
+//  un formulaire de connexion et devait deviner pourquoi.
+//
+//  L'événement portait le fait (`SIGNED_OUT`) et personne ne le lisait :
+//  famille (ii). Mais l'annonce ne peut pas être inconditionnelle, et
+//  c'est TOUT le contenu de cette règle :
+//    · un départ VOULU (bouton « Abmelden », sortie du mode recovery) se
+//      passe d'explication — la personne vient de le demander ;
+//    · un visiteur qui arrive pour la PREMIÈRE fois ne s'est jamais
+//      connecté : lui annoncer une session expirée serait un mensonge,
+//      et le symétrique exact du défaut qu'on répare.
+//
+//  Elle vit ici, sans import, pour la même raison que ses deux voisines :
+//  une règle qu'un test ne peut pas lire est une règle que personne ne
+//  relit.
+// ------------------------------------------------------------
+
+/** Ce que l'écran DIT quand une session se termine.
+ *  @returns {"nichts"|"abgelaufen"} */
+export function abmeldungAnzeige({ gewollt = false, sitzungWarDa = false } = {}) {
+  if (!sitzungWarDa) return "nichts";   // jamais connecté ici : rien à raconter
+  if (gewollt) return "nichts";         // départ demandé : la personne le sait déjà
+  return "abgelaufen";
+}
+
 /** Ce que l'écran doit montrer, à partir du SEUL fait établi.
  *  @returns {"login"|"laedt"|"netz"|"kein_zugang"|"app"} */
 export function authAnzeige({ session = null, zustand = "laedt", profil = null } = {}) {
