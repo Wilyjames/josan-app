@@ -36701,3 +36701,190 @@ fichier, **passe toujours** — son gabarit `{0,60}` a été respecté plutôt q
 `index-adsIxyjg.js` relu au `script[src]`. Console `error` **0** · **214 appels `/rest/v1/` et
 `/auth/v1/`, tous `[200]`, zéro 4xx/5xx**. Aucune donnée de production touchée : la seule
 écriture métier du tick est la bascule de langue, qui **rend** le sol au lieu de le déplacer.
+
+---
+
+## RETEST `P0` — `n°339` : la session mourait, et l'écran promettait le contraire
+
+**Curseur** : `RETEST-QUEUE` l.244, lue verbatim. **Récolte** sur `index-adsIxyjg.js`,
+correctif déployé sur **`index-DzHlXjZb.js`** (Version `3b86c5bb-2349-4511-bd06-882cb0a3e2c9`),
+profil `👑 Administrator`, session `Disposition`. Les trois points ont été instruits **dans
+l'ordre commandé**, et les deux premiers ont retourné le diagnostic.
+
+### ① (a) LE CHRONOMÉTRAGE — mesuré, jamais déduit
+
+Sonde posée **avant** la perturbation (relevé toutes les 100 ms de la clé de session, de
+l'écran et du journal réseau). Perturbation réversible de bord client, **un seul levier** :
+jeton de renouvellement rendu invalide, expiration ramenée à 20 s. Origine du temps = la
+perturbation.
+
+| instant | fait mesuré |
+|---|---|
+| **+9,4 s** | `POST /auth/v1/token` → **`400`**, du **vrai** serveur. La session ne se renouvellera plus, et c'est **établi**. |
+| **+25,2 s** | premier **`401`** sur `/rest/v1/app_state`. |
+| +25,2 → +70,5 s | **232 × `401`** en 46 s. Cockpit complet toujours affiché. |
+| **+70,2 s** | **second** `400` sur `/auth/v1/token`. |
+| **+70,5 s** | la bibliothèque retire la session, l'écran de connexion paraît — **0,3 s après ce second refus**. |
+
+**Qui retire la session, et quand : le SECOND essai de renouvellement, 60,8 s après le
+premier.** Le premier `400` est **avalé** — le compteur automatique réessaie et ne supprime
+rien. L'onglet est resté `visible` tout du long : ce n'est pas un réveil d'onglet.
+**Le délai est donc de 70,5 s, dont 61,1 s APRÈS que le serveur a dit non.**
+
+### ② CE QUE L'ÉCRAN DISAIT PENDANT CE TEMPS — pire que le silence
+
+À +59 s, geste réel d'une personne au travail (bascule de langue par `select.lang-sel`) :
+l'écran **obéit** (barre latérale française), la saisie part dans la file hors ligne
+(`ausstand:schreiben` = `["app:ui"]`), et le bandeau **AFFIRME** :
+
+> « **De nouveau en ligne** · 1 Le changement attend — **rien n'est perdu, ils sont envoyés
+> automatiquement.** · Envoyer maintenant »
+
+Le réseau **est** là ; c'est l'autorisation qui est morte. L'application ne se tait pas :
+elle **rassure**. Une personne en pleine saisie lit un cockpit normal, décide sur le
+**miroir périmé** que `sGet` lui sert, et croit enregistrer.
+
+### ③ (b) LE RECENSEMENT DES ATTRAPEURS — famille (ii), vérifiée et non supposée
+
+`window.storage.get` **jette** (`supabase.js` l.79). Les attrapeurs sont **trois**, tous dans
+`lib/storage.js`, et tous jetaient le fait :
+
+| lieu | ce qu'il faisait du 401 |
+|---|---|
+| `sGet` l.85 | `catch{}` — **sans même recevoir l'objet**. Repli sur le miroir `spiegel:`, exactement comme un tunnel. |
+| `sSet` l.175 | l'erreur est reçue, mais **interrogée sur la seule collision**. Tout le reste s'appelle « hors ligne ». |
+| `ausstandSenden` l.250 | `catch{}` — et **réessaie sans fin**. |
+
+Balayage `401|Unauthorized|PGRST301|jwt expired` sur **tout `src/`** (hors bancs) :
+**AUCUN lecteur**. Sa face visible est la famille (iii) — la règle du `n°338` existait, elle
+était juste, et **rien ne l'appelait quand le fait arrivait**.
+
+### ④ (d) BALAYAGE DE FAMILLE — une deuxième occurrence, MESURÉE À L'ÉCRAN
+
+En me reconnectant, un **`401` sur `/rest/v1/profiles`** (+369,7 s) a produit :
+
+> « 📡 **Keine Verbindung zum Server** — Dein Konto ist in Ordnung, **nur die Verbindung
+> fehlt**. Bitte Internet prüfen und erneut versuchen. »
+
+La connexion était **intacte** (la connexion venait de réussir en `200`). Même faute que les
+`n°57` et `n°165` : *un message affirmatif, et faux*. Ceux-là ont appris à l'app à ne plus
+accuser **le compte** ; personne ne lui avait appris à ne plus accuser **le câble**.
+Troisième occurrence, sans conséquence visible aujourd'hui : `app_config`
+(`backendFlag.js` l.51) ne **destructurait même pas** `error`.
+
+### ⑤ (c) CE QUI N'EST PAS À MOI, ET CE QUI L'EST
+
+**Rien de neuf n'a été décidé sur ce que l'écran doit dire.** L'application l'avait déjà
+tranché au `n°338` : session morte → écran de connexion portant « Deine Sitzung ist
+abgelaufen. Bitte melde dich erneut an. » Cette règle est **consultée**, au même endroit,
+avec les mêmes deux drapeaux (`abmeldungAnzeige`). **Seul le déclencheur est neuf.** Aucun
+seuil n'a été inventé : on n'attend pas « N 401 en M secondes », on agit au **premier**
+refus, parce qu'un `401` n'est pas ambigu. `docs/ANFORDERUNGEN-WORTLAUT.md` : **LU seulement**.
+
+### ⑥ ⚠ DEUX CORRECTIFS PARTIS INERTES, ET JE LES NOMME AU LIEU DE LES CACHER
+
+**Piège 1 — j'ai DÉDUIT une valeur attendue au lieu de la mesurer.** Premier relevé pris avec
+un jeton volontairement **malformé** : `401 {code:"PGRST301", message:"Expected 3 parts in
+JWT; got 1"}`. J'en ai tiré la règle. Or la **vraie** session morte répond tout autre chose —
+`supabase-js` n'envoie plus le jeton **du tout** et retombe sur le rôle `anon` :
+
+> `401 {"code":"42501","message":"permission denied for table app_state",`
+> `"hint":"GRANT SELECT ON public.app_state TO anon;"}`
+
+**Le serveur ne parle jamais de JWT. Il parle de permissions.** Et mon banc excluait
+explicitement `42501`, au motif — juste dans l'abstrait — qu'un refus de droits ne doit pas
+déconnecter. Correctif déployé, **128 × `401` de plus, écran toujours menteur.** Le seul
+discriminant honnête est le **STATUT** : `401` = « je ne sais pas qui tu es » ; `403` = « je
+sais, et non ». Or `postgrest-js` fait `error = JSON.parse(body)` et `supabase.js` jetait
+**le corps seul** — le statut mourait sur cette ligne. Il est désormais rapatrié.
+
+**Piège 2 — `signOut` ne ferme rien, précisément quand il le faudrait.** Mesuré, compteur
+armé **avant** la perturbation : la porte est appelée à **+25,87 s**, sur le **premier** `401`,
+et **rend la main dans la même milliseconde, sans erreur** — session toujours en magasin,
+écran toujours le cockpit. `auth-js` passe par `_useSession`, qui tente d'abord un
+rafraîchissement, et `_signOut` **sort avant `_removeSession()`** quand celui-ci échoue,
+c'est-à-dire exactement dans notre cas. La porte annonce donc désormais le fait elle-même
+(`josan:sitzung-tot`), sans dépendre de `SIGNED_OUT`.
+
+⚠ **Et une faute de MESURE, dite aussi** : au premier essai j'avais armé le compteur de porte
+**après** les premiers `401`. Il affichait `0` alors que la garde une-fois-seulement était
+déjà consommée. J'ai failli en conclure que le correctif ne se déclenchait pas. **Un compteur
+posé trop tard mesure l'absence de sa propre mesure.**
+
+### ⑦ VERDICT À L'ÉCRAN — le sens qui compte
+
+Sonde armée **avant** la perturbation, sur `index-DzHlXjZb.js` :
+
+| instant | avant (`index-adsIxyjg.js`) | après (`index-DzHlXjZb.js`) |
+|---|---|---|
+| refus de renouvellement | `400` à +9,4 s | `400` à +0,2 s |
+| premier `401` | +25,2 s | +29,1 s |
+| **écran de connexion** | **+70,5 s** | **+29,1 s — même fenêtre de 100 ms que le premier `401`** |
+| **message d'expiration** | absent jusque-là | **+29,1 s**, « Ta session a expiré. Merci de te reconnecter. » |
+| **`401` encaissés** | **232 en 46 s** | **40 en 0,5 s**, puis ils **cessent** |
+
+Capture de l'**encart seul** : `n339-A-vert-le-premier-401-rend-la-main-a-l-ecran.jpeg`
+(jamais le formulaire — leçon d'hygiène du `n°338`).
+
+**Sens inverse gardé** : le départ VOULU (`Abmelden`) se tait toujours, et un vrai tunnel
+reste un tunnel (banc ⑫ : personne n'est déconnecté pour un `TypeError: Failed to fetch`).
+
+### ⑧ CE QUE CE TICK NE PRÉTEND PAS AVOIR FAIT
+
+- **Le jeton mort reste en magasin** après le basculement (`signOut` ayant refusé de le
+  retirer). L'écran est juste, la clé est périmée : elle est nettoyée au rechargement suivant
+  (`_recoverAndRefresh`) ou écrasée à la connexion. **Dit, pas maquillé** → `RETEST-QUEUE` `P2`.
+- **Le temps réel** (`supabase.js` `subscribe`) n'a **aucun** lecteur de statut : `.subscribe()`
+  est appelé sans rappel d'état. Même famille, **non corrigée ici** (un tick, un défaut racine)
+  → `RETEST-QUEUE` `P2`.
+- **La file hors ligne n'a pas été touchée** : la saisie reste conservée et repart après
+  reconnexion — **mesuré** (le `app:ui` en attente est bien parti et la barre latérale a rendu
+  le français). Ce que la file **promettait** cesse d'être faux non pas parce qu'on a changé la
+  promesse, mais parce que l'écran ne reste plus une minute à la montrer.
+- **Le message n'a pas été rendu dans les six langues à l'écran** : il est celui du `n°338`,
+  déjà prouvé au banc à travers le vrai `tt`, et rendu ici **en français** à l'écran.
+
+### ⑨ BANC — `src/lib/__tests__/n339-die-tote-sitzung-log-weiter.test.js`, DEUX ÉTAGES
+
+**UNIT** ①–⑧ : la règle par sa surface, sans DOM ni Supabase — la vraie forme du `401`
+reconnue, le statut seul suffisant, **`42501` en `403` refusé et le même corps en `401`
+accepté** (c'est tout le défaut), un tunnel jamais confondu, et la garde **une-fois-seulement**
+éprouvée sur **232** appels, avec son réarmement.
+**KETTE sens 1** ⑨–⑭ : `storage.js` lit le fait sur ses **trois** chemins (lecture, écriture,
+file), avec les vrais voisins ; seule l'E/S est doublée.
+**KETTE sens 2** ⑮–⑲ : les consommateurs réels sont câblés — `supabase.js` porte le statut et
+annonce, `AuthGate.jsx` lit le `401` **avant** d'accuser le câble et consulte la règle du
+`n°338`, `backendFlag.js` reçoit enfin son `error`, et **aucun quatrième attrapeur** ne peut
+apparaître sans lire le fait.
+
+⚠ **Un trou de MON correctif a été trouvé par le banc lui-même** (⑭) : `ausstandSenden`
+appelle `window.storage.set` **sans passer par `sSet`**, donc une file repartie laissait la
+garde armée et **la mort SUIVANTE ne se serait plus dite**. Corrigé avant tout déploiement.
+
+⚠ **La garde du `n°338` n'a pas été desserrée** (leçon payée au tick précédent) : son banc ⑧
+compte les `supabase.auth.signOut()` d'`AuthGate.jsx` et en exige **deux**, chacun armant son
+drapeau. La sortie du `n°339` **ne passe pas par là** — elle passe par `window.storage`. Et le
+banc `n339` ⑰ **ajoute** une garde : aucun `supabase.auth.signOut(` sous **aucune** forme, y
+compris à arguments, ne peut apparaître dans cet écran sans être compté.
+
+**Rouge-avant MESURÉ** par `git stash` des quatre sources câblées (le module de règle étant
+conservé, pour que le rouge désigne le **câblage** et non un import manquant) : **9 des 11
+assertions `KETTE` en échec**. Les deux vertes des deux côtés sont ⑫ (un vrai tunnel reste un
+tunnel) et ⑰ (pas de troisième `signOut`) : ce sont des gardes **anti-régression**, elles ne
+sont pas comptées comme preuve. L'étage `UNIT` est vert des deux côtés **par construction** —
+c'est dit plutôt que caché.
+
+`eslint` **propre** · suite **595 fichiers / 9 139 tests verts** (avant : 594 / 9 116, soit
+**+1 fichier et +23 assertions**, exactement ce banc — aucun banc existant n'a bougé) ·
+`build ✓ built in 4.02s`, **code de sortie lu hors tube** · `deploy ✨ Success`.
+
+**SOL RENDU ET RE-MESURÉ** : session ouverte par le **vrai formulaire**, langue remise à `de`
+(barre latérale `GESCHÄFTSFÜHRUNG` · `Zahlen-Cockpit` · `Alle Aufgaben`), profil
+`👑 Administrator`, file hors ligne **vide**, instrumentation **entièrement disparue** (le
+rechargement l'emporte : `window.__v`/`__porte`/`__n339c` = `undefined`). Console `error`
+**0** — et c'est précisément le canal qui a compté 232 puis 191 `401` pendant ce tick, donc
+son silence vaut mesure. **188** appels `/rest/v1/` et `/auth/v1/`. **ZÉRO objet métier
+touché** : les seules écritures du tick sont deux bascules de langue, dont la dernière **rend**
+le sol. Invariants **STATUS** (un même objet ne peut pas être vivant ici et mort là sans
+transition tracée) et **SINGLE_SOURCE** (le miroir cessait d'être un repli pour devenir une
+source silencieuse).

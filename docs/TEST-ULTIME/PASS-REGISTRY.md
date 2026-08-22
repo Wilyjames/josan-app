@@ -1939,3 +1939,30 @@ la boîte nomme `P-TEST69-VERTRAG · P-TEST69-VERMIETER-2`). Vidage réseau
   clair** des que le gestionnaire du profil dedie les a remplis. Mesurer par `value.length`,
   photographier l'encart **seul**. Aucun secret n'a transite par un registre, un fichier, une
   capture ou git.
+
+---
+
+## `n°339` — RETEST `P0` (22.08) · session morte, ecran menteur
+
+| champ | valeur |
+|---|---|
+| unite | `RETEST-QUEUE` `P0` l.244 — `n°339` |
+| verdict | **PASS-JOUE** |
+| fraicheur | **FRESH** |
+| commit | `25b9a457` |
+| build charge | `index-DzHlXjZb.js` · chunk `storage-DHK8xAv3.js` · Version `3b86c5bb-2349-4511-bd06-882cb0a3e2c9` |
+| profils / ecrans | `👑 Administrator` (session `Disposition`) · cockpit complet · ecran de connexion + son encart d'information |
+| modules traverses | `lib/sitzung-tot.js` (`istSitzungTot`, `sitzungTotMelden`, `sitzungWiederDa`, `sitzungTotSchonGemeldet`) · `lib/storage.js` (`sGet`, `sSet`, `ausstandSenden`) · `supabase.js` (`window.storage.get/set/sitzungBeenden`) · `AuthGate.jsx` (`onAuthStateChange`, chargement du profil) · `data/backendFlag.js` (`ladeKonfig`) |
+| faits d'autorite | statut HTTP `401` vs `403` sur `/rest/v1/` · `abmeldungAnzeige` (regle `n°338`, **inchangee**) |
+| preuve | chronometrie 100 ms avant/apres · capture `n339-A-vert-le-premier-401-rend-la-main-a-l-ecran.jpeg` (encart **seul**) · console `error` **0** au sol rendu |
+| banc | `src/lib/__tests__/n339-die-tote-sitzung-log-weiter.test.js` — **23 assertions, deux etages** ; rouge-avant **9/11 `KETTE`** |
+
+**Empreinte de preuve** : `sitzung-tot.js` (neuf) · `storage.js` `sGet`/`sSet`/`ausstandSenden`
+· `supabase.js` `mitStatus`/`sitzungBeenden` · `AuthGate.jsx` `beiSitzungTot` ·
+`backendFlag.js` `ladeKonfig`. Toute modification de l'un d'eux rend cette preuve **STALE**.
+
+**Aucun `PASS` existant n'a ete rendu `STALE` par ce tick**, et la raison est verifiee : la
+suite passe de **9 116 a 9 139**, soit **exactement** les 23 assertions neuves ; le banc
+`n338`, seul autre banc qui lit `AuthGate.jsx` sur ce terrain, **passe toujours**, sa garde
+« deux `signOut()`, chacun armant son drapeau » ayant ete **respectee** — et non contournee —
+puis **renforcee** par `n339` ⑰.

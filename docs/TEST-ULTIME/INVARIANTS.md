@@ -3614,3 +3614,27 @@ posée au banc.
    `-3768,00 €` de bénéfice, identiques en A et au retour à A.
  - **TIME** — non touché : aucune heure, aucune Schicht n'entre dans ce tick.
  - **MATERIAL** — non touché.
+
+---
+
+## `n°339` (22.08) — invariants touches et reverifies
+
+**STATUS** — *un meme objet ne peut pas etre actif ici et annule la sans transition tracee.*
+La session etait **morte cote serveur** (`400` sur le renouvellement, `401` sur chaque
+lecture) et **vivante a l'ecran** pendant **70,5 s**, dont **61,1 s apres** que le serveur eut
+dit non. La transition existait — elle arrivait simplement bien apres le fait, et sans
+temoin. Elle est desormais tracee au **premier** refus (+29,1 s, meme fenetre de 100 ms).
+**Reverifie a l'ecran apres correctif.**
+
+**SINGLE_SOURCE** — *un fait calcule critique a une autorite prouvee, et les consommateurs
+l'utilisent.* Le miroir `spiegel:` du `localStorage` est un **repli** pour le tunnel, pas une
+source. Sur un `401` il devenait la source **silencieuse** de tout l'ecran : `sGet` rendait
+des valeurs perimees avec l'aplomb d'une donnee fraiche. Le risque n'est pas seulement
+visuel — les repositories travaillent en **lire-modifier-ecrire** (`sSeriell`), donc une
+lecture servie par le miroir suivie d'une ecriture mise en file pouvait **reecrire un etat
+calcule sur des valeurs perimees** apres reconnexion. Le repli demeure (l'ecran ne casse
+pas), mais il ne dure plus qu'une fraction de seconde avant que la main soit rendue.
+
+⚠ **MONEY / MATERIAL / TIME / IDENTITY** : **non touches**. Aucun objet metier n'a ete cree,
+modifie ni supprime pendant ce tick ; les seules ecritures sont deux bascules de langue
+(`app:ui`), dont la derniere **rend** le sol (`de`).

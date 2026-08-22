@@ -4221,3 +4221,26 @@ regardent que la **PRESENCE** de la cle ; le banc `n337` ⑧ est le seul nœud
 qui regarde la **FORME** de la valeur, et il le fait par **plafond**, pas par
 verite. La ligne `P3` neuve du lot L207 (« trois chaines turques que le
 balayage ne voit pas ») documente le trou connu de ce nœud.
+
+---
+
+## `n°339` (22.08) — aretes etablies, citees et non supposees
+
+- `PostgREST 401` → `supabase.js` `window.storage.get/set` (`throw mitStatus(error, status)`)
+  → `lib/storage.js` `sGet`/`sSet`/`ausstandSenden` → `lib/sitzung-tot.js` `istSitzungTot`
+  → `sitzungTotMelden` → `window.storage.sitzungBeenden` → evenement `josan:sitzung-tot`
+  → `AuthGate.jsx` `beiSitzungTot` → `abmeldungAnzeige` (regle `n°338`)
+  → **ecran de connexion + message d'expiration**.
+- `PostgREST 401` sur `/rest/v1/profiles` → `AuthGate.jsx` chargement du profil, **avant**
+  `profilLadeErgebnis` → meme sortie. **Avant le correctif** : → `zustand "fehler"` →
+  `authAnzeige` → `"netz"` → « **Keine Verbindung zum Server** », mesure a l'ecran le 22.08.
+- `PostgREST 401` sur `/rest/v1/app_config` → `backendFlag.js` `ladeKonfig.lesen` → meme
+  sortie. Arete **faible aujourd'hui** : le repli `kv` est la bonne valeur, donc rien ne se
+  voyait — et c'est precisement pourquoi elle vaut d'etre tracee.
+- **Arete INCONNUE, nommee et non refermee** : `supabase.js` `subscribe` → `.subscribe()`
+  **sans rappel de statut** → aucun consommateur. **Constatee au depot, NON jouee a l'ecran**
+  → `RETEST-QUEUE` `P2`.
+
+⚠ **Arete de dependance a retenir pour les futures preuves** : `supabase.js` ne jette plus le
+statut HTTP. Tout consommateur qui lisait uniquement `error.code` raisonnait sur un fait
+amput e — c'est ce qui a rendu le premier correctif inerte.

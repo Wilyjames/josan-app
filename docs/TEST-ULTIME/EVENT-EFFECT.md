@@ -1898,3 +1898,22 @@ reçoivent des `401` : `window.storage.get` (`supabase.js` l.79) **lève**, et l
 **aucun consommateur** qui le porte à l'écran. Mesuré : **192 erreurs de console en une
 minute**, application toujours affichée, pas un mot. Le fait existe, le câble existe,
 le lecteur manque — **même famille (ii), autre bout du même événement**.
+
+---
+
+## `n°339` (22.08) — LE DECLENCHEUR QUI MANQUAIT
+
+| geste / fait | ecriture | declencheur | consommateur | ecran |
+|---|---|---|---|---|
+| la session devient inutilisable *(aucun geste — c'est un fait SUBI)* | — | **AVANT : rien.** Le `401` etait jete par trois `catch` et n'appelait personne. La regle du `n°338` n'etait atteinte qu'a **+70,5 s**, par la bibliotheque, sur son **SECOND** essai de renouvellement. | `abmeldungAnzeige` | ecran de connexion + « Deine Sitzung ist abgelaufen » |
+| idem | — | **APRES : le PREMIER `401` lu.** `istSitzungTot` → `sitzungTotMelden` (**une seule fois**, garde no-reentry) → `sitzungBeenden` → `josan:sitzung-tot`. | idem, **inchangee** | idem, a **+29,1 s** |
+
+**Cas d'ecole de la famille (iii) vue depuis la famille (ii)** : la regle etait juste, elle
+etait atteignable, elle avait meme ete **prouvee a l'ecran la veille** — et rien ne l'appelait
+quand le fait arrivait, parce que le fait etait jete par un `catch` sans nom.
+
+⚠ **Et le declencheur ne suffit pas s'il appelle une porte qui ne s'ouvre pas** : mesure ici,
+`signOut({scope:"local"})` etait bien appele, terminait sans erreur, et **ne fermait rien**
+(`auth-js` sort avant `_removeSession()` quand le rafraichissement echoue). Un declencheur
+cable sur une fonction qui echoue en silence est un declencheur absent — deuxieme correctif
+inerte du meme jour.

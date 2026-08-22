@@ -6123,3 +6123,39 @@ langue), `state:dispoprofiles` ×2 (mes bascules de profil). **Aucune autre
 
 **AUCUN OBJET `P-*` DE CE TICK NE SURVIT** — le document porte son
 `deletedAt`, comme toute suppression de l'application.
+
+---
+
+## `n°339` (22.08) — perturbation reversible de bord client (CHAOS-LIGHT, UN seul levier)
+
+**BEFORE** — session valide (**2 899 s** restants), profil `👑 Administrator`, ecran
+`Datencenter` : `DATENCENTER (6)` · `4 NEU` · `1 IN BEARBEITUNG` · `1 BEARBEITET` ·
+`0 ARCHIVIERT` · `Leistungsnachweise (3)` · `Tankbelege (1)` · `Kraftstoff-Anfragen (1)` ·
+`Krank- & Urlaubsnachweise (1)`.
+
+**ACTION** — jeton de renouvellement remplace par une valeur invalide, expiration ramenee a
+20 s. **Un seul levier.** La production repond **pour de vrai** : `400` sur
+`/auth/v1/token`, puis `401` sur chaque lecture.
+
+**AFTER (avant correctif)** — **les memes chiffres restent affiches pendant 70,5 s** alors
+que **toute** lecture est refusee (**232 × `401`**), et le bandeau **AFFIRME** « De nouveau en
+ligne · rien n'est perdu, ils sont envoyes automatiquement ».
+
+**EXPECTED_CHANGES** — la main rendue a l'ecran des que la session est inutilisable.
+**Obtenu apres correctif** : ecran de connexion + message a **+29,1 s**, `401` **40 en 0,5 s**
+puis ils **cessent**.
+
+**UNEXPECTED_CHANGES** — **aucun objet metier**. Une saisie reelle jouee pendant la panne
+(bascule de langue) est partie dans la file hors ligne et **est bien repartie apres
+reconnexion** — mesure, pas suppose : la barre laterale a rendu le francais et la file s'est
+videe. Ce que la file **promettait** n'etait donc pas faux dans son resultat ; il etait faux
+dans sa **cause** (« De nouveau en ligne ») et dans son **« automatiquement »**, puisque rien
+ne pouvait partir avant qu'un humain se reconnecte.
+
+**RESTAURATION, DANS LE MEME TICK** — reconnexion par le **vrai** formulaire, langue remise a
+`de` (`GESCHÄFTSFÜHRUNG` · `Zahlen-Cockpit` · `Alle Aufgaben`), file hors ligne **vide**,
+instrumentation **entierement disparue** au rechargement (`window.__v` / `__porte` /
+`__n339c` = `undefined`), console `error` **0**, **188** appels `/rest/v1/` et `/auth/v1/`.
+
+⚠ **RESTE, ET CE N'EST PAS DEGUISE** : le jeton mort demeure dans le `localStorage` apres le
+basculement, `signOut` ayant refuse de le retirer → `RETEST-QUEUE` `P2`.
