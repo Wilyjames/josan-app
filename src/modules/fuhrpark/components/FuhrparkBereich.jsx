@@ -46,7 +46,8 @@ import {
   ereignisZeitlage,
   KFZ_KOSTEN_ART, kfzKostenArtLabel, kfzKostenSumme, kfzKostenNachArt, kfzKostenAngereichert,
   fahrtenJeFahrzeug, periodenLabel, periodenKey, zuordnungPeriodeFehler,
-  panneStatusInfo, fuehrerscheinStatus, FS_KLASSEN,
+  panneStatusInfo, fuehrerscheinStatus, fuehrerscheinSperre, fuehrerscheinBestand,
+  fahrerOptionLabel, FS_KLASSEN,
 } from "../logic.js";
 // Konzept Optimierung 08.08 §4.1 — le repérage de ce qui coûte pour rien.
 import { unnoetigeFahrzeuge, fahrzeugEmpfehlung } from "../effizienz.js";
@@ -377,7 +378,7 @@ function FahrzeugVorschlag({ fahrzeuge = [] }) {
   );
 }
 
-function ZuordnungKarte({ f, zuordnungen, mitarbeiter, zuordnen, zuordnenPeriode, periodeBearbeiten, periodeLoeschen, toast, akteur }) {
+function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen, zuordnenPeriode, periodeBearbeiten, periodeLoeschen, toast, akteur }) {
   const [busy, setBusy] = useState(false);
   const [historie, setHistorie] = useState(false);
   // Formulaire « Neue Periode » (saisie rapide von→bis, Wortlaut §126).
@@ -399,8 +400,28 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, zuordnen, zuordnenPeriode
   // (interdiction de rouler). L'affectation VIDE (retrait) reste permise.
   const sperre = fahrzeugNutzungssperre(f);
 
+  // n°332 : le permis se lit ICI, à l'endroit où l'on remet une voiture —
+  // avant le geste, pas après le refus. Celui du conducteur EN PLACE aussi :
+  // un permis expire pendant que la voiture est déjà chez lui.
+  const fsVon = (id) => fuehrerscheinStatus((fuehrerscheine || {})[id]);
+  const fsAktuell = f.mitarbeiterId ? fsVon(f.mitarbeiterId) : null;
+  /** Refus DIFFÉRENCIÉ, nommant l'homme et l'endroit où compléter. */
+  const fsRefus = (mitarbeiterId) => {
+    const sp = mitarbeiterId ? fuehrerscheinSperre(fsVon(mitarbeiterId)) : null;
+    if (!sp) return false;
+    const m = (mitarbeiter || []).find((x) => x.id === mitarbeiterId) || null;
+    const fs = fsVon(mitarbeiterId);
+    const seit = sp.art === "abgelaufen" && fs.gueltigBis ? ` (${fs.gueltigBis})` : "";
+    toast && toast((m ? m.name + " · " : "") + tt(sp.grund) + seit + " — " + tt(sp.hinweis), "err");
+    return true;
+  };
+  const fahrerOptionen = (mitarbeiter || []).map((m) => (
+    <option key={m.id} value={m.id}>{fahrerOptionLabel(m.name, fsVon(m.id), tt)}</option>
+  ));
+
   const tuZuordnen = async (mitarbeiterId) => {
     if (mitarbeiterId && sperre) return toast && toast(tt(sperre), "err");
+    if (fsRefus(mitarbeiterId)) return;
     setBusy(true);
     try {
       const m = (mitarbeiter || []).find((x) => x.id === mitarbeiterId) || null;
@@ -412,6 +433,7 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, zuordnen, zuordnenPeriode
 
   const periodeSpeichern = async () => {
     if (sperre) return toast && toast(tt(sperre), "err");
+    if (fsRefus(pMa)) return;
     const fehler = zuordnungPeriodeFehler({ mitarbeiterId: pMa, von: pVon, bis: pBis || null });
     if (fehler) return toast && toast(tt(fehler), "warn");
     setBusy(true);
@@ -448,6 +470,11 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, zuordnen, zuordnenPeriode
       <div className="kf-item-h">
         <b className="kf-item-t">{f.typ === "bus" ? "🚐" : "🚗"} {f.kennzeichen}{f.name ? " · " + f.name : ""}</b>
         <span className="kf-chip grau">👤 {f.mitarbeiterId ? maName : tt("niemand zugeordnet")}</span>
+        {/* n°332 : l'état du permis du conducteur EN PLACE — la carte le
+            calculait déjà pour personne. Un permis périmé après coup ne
+            défait aucune Zuordnung : au moins il se voit. */}
+        {fsAktuell && <span className={"kf-chip " + fsAktuell.farbe}
+          title={tt("Führerschein")}>🪪 {tt(fsAktuell.label)}</span>}
         <span className="grow" />
         {eintraege.length > 0 &&
           <button className="linkbtn no-print" onClick={() => setHistorie((x) => !x)}>🕓 {tt("Historie")} ({eintraege.length})</button>}
@@ -458,7 +485,7 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, zuordnen, zuordnenPeriode
         <select className="inp" disabled={busy} value={f.mitarbeiterId || ""}
           onChange={(e) => tuZuordnen(e.target.value)}>
           <option value="">{tt("— niemand (Fahrzeug freigeben) —")}</option>
-          {(mitarbeiter || []).map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+          {fahrerOptionen}
         </select>
       </div>
       {/* Saisie rapide d'une PÉRIODE précise (von→bis) — les conducteurs changent vite */}
@@ -469,7 +496,7 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, zuordnen, zuordnenPeriode
               <label className="lbl">{tt("Fahrer für Periode")}</label>
               <select className="inp" disabled={busy} value={pMa} onChange={(e) => setPMa(e.target.value)}>
                 <option value="">{tt("— Mitarbeiter wählen —")}</option>
-                {(mitarbeiter || []).map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+                {fahrerOptionen}
               </select>
               <div className="rowbtns" style={{ marginTop: 4 }}>
                 <label className="lbl">{tt("Von")} <input className="inp" type="date" value={pVon} onChange={(e) => setPVon(e.target.value)} /></label>
@@ -521,6 +548,8 @@ function FuehrerscheinPanel({ fp, mitarbeiter, toast }) {
   const [q, setQ] = useState("");
   const [edit, setEdit] = useState(null); // {maId,nummer,klasse,gueltigBis}
   const liste = (mitarbeiter || []).filter((m) => !q || clean(m.name).toLowerCase().includes(clean(q).toLowerCase()));
+  // n°333 : le compteur parle des HOMMES du tableau, pas des clés du magasin.
+  const bestand = fuehrerscheinBestand(fp.fuehrerscheine, mitarbeiter);
   const speichern = async () => {
     try { await fp.fuehrerscheinSetzen(edit); toast && toast("✓ " + tt("Führerschein gespeichert")); setEdit(null); }
     catch (e) { toast && toast(tt(e.message), "err"); }
@@ -528,9 +557,20 @@ function FuehrerscheinPanel({ fp, mitarbeiter, toast }) {
   return (
     <section className="sec">
       <div className="sec-h"><span className="sec-n">🪪</span>
-        <span className="sec-t">{tt("FÜHRERSCHEIN-DATENBANK")} ({Object.keys(fp.fuehrerscheine || {}).length}/{(mitarbeiter || []).length})</span></div>
+        <span className="sec-t">{tt("FÜHRERSCHEIN-DATENBANK")} ({bestand.erfasst}/{bestand.gesamt})</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Der Führerschein JEDES Mitarbeiters wird hier geprüft und erfasst — ohne gültigen Führerschein keine Fahrzeug-Übernahme (auch nicht per QR).")}</div>
+        {/* n°333 : les quatre états, comptés sur le MÊME ensemble que le
+            tableau — et les entrées qui n'appartiennent à personne se disent
+            au lieu d'être silencieusement retirées du compte. */}
+        <div className="kf-lt-akt" style={{ margin: "6px 0", flexWrap: "wrap", gap: 6 }}>
+          <span className="kf-chip gruen">{bestand.fahrbereit} {tt("fahrbereit")}</span>
+          {bestand.laeuftAb > 0 && <span className="kf-chip orange">{bestand.laeuftAb} {tt("läuft bald ab")}</span>}
+          {bestand.abgelaufen > 0 && <span className="kf-chip rot">{bestand.abgelaufen} {tt("abgelaufen")}</span>}
+          {bestand.fehlt > 0 && <span className="kf-chip grau">{bestand.fehlt} {tt("ohne Führerschein")}</span>}
+          {bestand.verwaist > 0 && <span className="kf-chip orange" title={bestand.verwaisteIds.join(", ")}>
+            {bestand.verwaist} {tt("Einträge ohne Mitarbeiter")}</span>}
+        </div>
         <input className="inp search" style={{ margin: "8px 0" }} placeholder={tt("Mitarbeiter suchen …")} value={q} onChange={(e) => setQ(e.target.value)} />
         {edit && <div className="kf-item blau" style={{ marginBottom: 8 }}>
           <div className="fp-form">
@@ -850,7 +890,7 @@ function ZuordnungTab({ fp, mitarbeiter, toast, akteur }) {
           {fp.fahrzeuge.map((f) => (
             <div key={f.id}>
               <ZuordnungKarte f={f} zuordnungen={fp.zuordnungen}
-                mitarbeiter={mitarbeiter} zuordnen={fp.zuordnen}
+                mitarbeiter={mitarbeiter} fuehrerscheine={fp.fuehrerscheine} zuordnen={fp.zuordnen}
                 zuordnenPeriode={fp.zuordnenPeriode} periodeBearbeiten={fp.periodeBearbeiten}
                 periodeLoeschen={fp.periodeLoeschen} toast={toast} akteur={akteur} />
               <div className="kf-lt-akt no-print" style={{ margin: "4px 0 10px", flexWrap: "wrap", gap: 6 }}>

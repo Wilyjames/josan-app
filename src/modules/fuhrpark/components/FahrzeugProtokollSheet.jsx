@@ -13,7 +13,7 @@ import { saveFile } from "../../../lib/files.js";
 import { fzDeepLink } from "../../../lib/qr.js";
 import { QrCode } from "../../../components/QrCode.jsx";
 import SignaturPad from "../../../components/SignaturPad.jsx";
-import { TANKSTAND, fuehrerscheinStatus, letztesProtokoll } from "../logic.js";
+import { TANKSTAND, fuehrerscheinStatus, fuehrerscheinSperre, letztesProtokoll } from "../logic.js";
 
 export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [], wer, selbst = false, maVorgabe = null, toast, onClose }) {
   const letzte = letztesProtokoll(fp.protokolle, fahrzeug.id);
@@ -66,9 +66,19 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
             {!maVorgabe && <label className="lbl">{tt("Mitarbeiter")} *
               <input className="inp" list="fz-prot-ma" value={maName} onChange={(e) => setMaName(e.target.value)} />
               <datalist id="fz-prot-ma">{(mitarbeiter || []).map((m) => <option key={m.id} value={m.name} />)}</datalist></label>}
-            {art === "uebernahme" && (ma || maName) &&
-              <div className={"okrow" + (fs.fahrbereit ? "" : " warte")} style={{ gridColumn: "1 / -1" }}>
-                🪪 <span>{tt("Führerschein")}: <b>{tt(fs.label)}</b>{!fs.fahrbereit && " — " + tt("Übernahme nicht möglich")}</span></div>}
+            {/* n°332 — BALAYAGE : cette porte disait déjà le permis à l'entrée,
+                mais avec les mêmes mots pour deux faits différents. Le dossier
+                incomplet nomme désormais l'endroit où compléter ; le document
+                périmé nomme sa date. */}
+            {art === "uebernahme" && (ma || maName) && (() => {
+              const sp = fuehrerscheinSperre(fs);
+              return (
+                <div className={"okrow" + (sp ? " warte" : "")} style={{ gridColumn: "1 / -1" }}>
+                  🪪 <span>{tt("Führerschein")}: <b>{tt(sp ? sp.grund : fs.label)}</b>
+                    {sp && sp.art === "abgelaufen" && fs.gueltigBis ? ` (${fs.gueltigBis})` : ""}
+                    {sp && " — " + tt("Übernahme nicht möglich") + " · " + tt(sp.hinweis)}</span></div>
+              );
+            })()}
             <label className="lbl">{tt("Kilometerstand")} *
               <input className="inp" type="number" min="0" inputMode="numeric" value={km} onChange={(e) => setKm(e.target.value)} /></label>
             <label className="lbl">{tt("Tankstand")}

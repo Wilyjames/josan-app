@@ -510,6 +510,73 @@ export function fuehrerscheinStatus(fs, now = new Date()) {
   return { status: "gueltig", label: "gültig", farbe: "gruen", fahrbereit: true };
 }
 
+// ---- DÉFAUT n°332 — « FEHLT » ET « ABGELAUFEN » NE SE VALENT PAS.
+//  Les deux fermaient la porte de la Zuordnung avec LA MÊME phrase
+//  (« Zuordnung gesperrt: <label> — Führerschein zuerst im Fuhrpark
+//  erfassen/prüfen. »), et cette phrase n'arrivait qu'APRÈS le geste.
+//  La doctrine existe déjà dans l'application, écrite et motivée dans
+//  `fahrgemeinschaft/logic.js#fuehrerscheinPruefen` : un permis PÉRIMÉ est
+//  un fait établi sur un document réel, un permis ABSENT est une lacune de
+//  dossier. Le Fuhrpark refuse les deux (décision de Wilfrid du 07.08,
+//  JOSAN-P1-033 — elle n'est PAS touchée ici) : ce qui change, c'est ce
+//  qu'il DIT, et le moment où il le dit.
+//  Une seule source pour toutes les portes : Zuordnung immédiate, Zuordnung
+//  par période, remise des clés, assistant de planification.
+//  `st` est le STATUT rendu par `fuehrerscheinStatus`, pas la fiche.
+export function fuehrerscheinSperre(st) {
+  if (!st || st.fahrbereit) return null;
+  if (st.status === "abgelaufen")
+    return { art: "abgelaufen", grund: "Führerschein abgelaufen",
+      hinweis: "Fahren ist nicht erlaubt — erst den neuen Führerschein eintragen." };
+  return { art: "fehlt", grund: "Kein Führerschein erfasst",
+    hinweis: "Lücke in der Akte — im Fuhrpark unter „Führerscheine“ eintragen, dann erneut zuordnen." };
+}
+
+/** Le motif COMPLET en une ligne allemande : « <Nom> · <motif> (<date>) —
+ *  <où compléter> ». Prend la FICHE (ce que les trois portes du repository
+ *  ont sous la main) et rend `null` quand rien ne s'oppose. */
+export function fuehrerscheinSperrText(fsAkte, name, now = new Date()) {
+  const sp = fuehrerscheinSperre(fuehrerscheinStatus(fsAkte, now));
+  if (!sp) return null;
+  const seit = sp.art === "abgelaufen" && fsAkte && fsAkte.gueltigBis ? ` (${fsAkte.gueltigBis})` : "";
+  return (clean(name) ? clean(name) + " · " : "") + sp.grund + seit + " — " + sp.hinweis;
+}
+
+// ---- DÉFAUT n°333 — LE COMPTEUR COMPTAIT DES CLÉS, PAS DES HOMMES.
+//  L'en-tête annonçait `(Object.keys(fuehrerscheine).length / mitarbeiter.length)`.
+//  Mesuré le 22.08 en production : `(5/69)` au-dessus d'un tableau de 69 lignes
+//  dont 68 disaient « FÜHRERSCHEIN FEHLT ». Sur les cinq clés, QUATRE ne
+//  correspondaient à aucun Mitarbeiter et TROIS ne portaient aucun numéro.
+//  Le fait « cette clé n'appartient à personne » est établi et lu par le
+//  tableau une ligne plus bas ; le titre ne le lisait pas. Le numérateur et
+//  le dénominateur doivent parler du MÊME ensemble : les hommes de la liste.
+export function fuehrerscheinBestand(fuehrerscheine, mitarbeiter, now = new Date()) {
+  const fs = fuehrerscheine || {};
+  const liste = (mitarbeiter || []).filter(Boolean);
+  const ids = new Set(liste.map((m) => m.id));
+  let erfasst = 0, fahrbereit = 0, abgelaufen = 0, laeuftAb = 0;
+  for (const m of liste) {
+    const st = fuehrerscheinStatus(fs[m.id], now);
+    if (st.status === "fehlt") continue;
+    erfasst++;
+    if (st.status === "abgelaufen") abgelaufen++;
+    else { fahrbereit++; if (st.status === "laeuft_ab") laeuftAb++; }
+  }
+  // Jamais effacées en silence : une clé sans homme se DIT (invariant IDENTITY).
+  const verwaisteIds = Object.keys(fs).filter((k) => !ids.has(k));
+  return { gesamt: liste.length, erfasst, fehlt: liste.length - erfasst,
+    fahrbereit, laeuftAb, abgelaufen, verwaist: verwaisteIds.length, verwaisteIds };
+}
+
+/** Libellé d'une option « Fahrer wählen » : le permis se lit AVANT le geste.
+ *  Vert = rien à dire ; les trois autres états se nomment. `t` traduit les
+ *  parties FIXES (le nom et le nombre de jours n'ont pas à l'être). */
+export function fahrerOptionLabel(name, fs, t = (s) => s) {
+  if (!fs || fs.status === "gueltig") return name;
+  if (fs.status === "laeuft_ab") return "⏳ " + name + " — " + t(fs.label);
+  return "⛔ " + name + " — " + t((fuehrerscheinSperre(fs) || {}).grund);
+}
+
 // ============================================================
 //  Wortlaut 23.07 — (2)+(5) ÜBERGABE/RÜCKNAHME-PROTOKOLL (in-App,
 //  signé sur le téléphone, remise/restitution EN ENTREPRISE) +

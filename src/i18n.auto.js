@@ -1,6 +1,13 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Kein Führerschein erfasst": "Aucun permis enregistré",
+    "Fahren ist nicht erlaubt — erst den neuen Führerschein eintragen.": "La conduite n'est pas autorisée — enregistrer d'abord le nouveau permis.",
+    "Lücke in der Akte — im Fuhrpark unter „Führerscheine“ eintragen, dann erneut zuordnen.": "Lacune au dossier — à saisir dans le Parc auto sous « Permis de conduire », puis réattribuer.",
+    "fahrbereit": "aptes à conduire",
+    "läuft bald ab": "expire bientôt",
+    "ohne Führerschein": "sans permis",
+    "Einträge ohne Mitarbeiter": "entrées sans collaborateur",
     "Nie zurückgebuchtes Material, noch „auf Baustelle“ oder „bei Mitarbeiter“ — entweder ist der letzte Stand älter als 7 Tage, oder der Einsatz ist laut Plan vorbei. Jede Zeile nennt ihren Grund.": "Matériel jamais retourné en stock, encore « sur chantier » ou « chez le collaborateur » — soit le dernier état date de plus de 7 jours, soit la mission est terminée selon le planning. Chaque ligne indique son motif.",
     "Nichts überfällig: alles zurück — oder keine 7 Tage draußen und der Einsatz läuft noch.": "Rien en retard : tout est rentré — ou dehors depuis moins de 7 jours et la mission est encore en cours.",
     "letzter Stand älter als 7 Tage": "dernier état de plus de 7 jours",
@@ -4472,6 +4479,13 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Kein Führerschein erfasst": "No driving licence on file",
+    "Fahren ist nicht erlaubt — erst den neuen Führerschein eintragen.": "Driving is not permitted — enter the new licence first.",
+    "Lücke in der Akte — im Fuhrpark unter „Führerscheine“ eintragen, dann erneut zuordnen.": "Gap in the file — enter it under “Driving licences” in the Fleet, then assign again.",
+    "fahrbereit": "cleared to drive",
+    "läuft bald ab": "expiring soon",
+    "ohne Führerschein": "without a licence",
+    "Einträge ohne Mitarbeiter": "entries with no employee",
     "Nie zurückgebuchtes Material, noch „auf Baustelle“ oder „bei Mitarbeiter“ — entweder ist der letzte Stand älter als 7 Tage, oder der Einsatz ist laut Plan vorbei. Jede Zeile nennt ihren Grund.": "Items never booked back, still “on site” or “with employee” — either the last status is older than 7 days, or the assignment is over according to the plan. Each row states its reason.",
     "Nichts überfällig: alles zurück — oder keine 7 Tage draußen und der Einsatz läuft noch.": "Nothing overdue: everything is back — or out for less than 7 days and the assignment is still running.",
     "letzter Stand älter als 7 Tage": "last status older than 7 days",
@@ -8943,6 +8957,13 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Kein Führerschein erfasst": "Kayıtlı ehliyet yok",
+    "Fahren ist nicht erlaubt — erst den neuen Führerschein eintragen.": "Araç kullanmak yasaktır — önce yeni ehliyeti kaydedin.",
+    "Lücke in der Akte — im Fuhrpark unter „Führerscheine“ eintragen, dann erneut zuordnen.": "Dosyada eksik — Araç filosunda „Ehliyetler“ altına girin, sonra yeniden atayın.",
+    "fahrbereit": "sürüşe hazır",
+    "läuft bald ab": "yakında doluyor",
+    "ohne Führerschein": "ehliyetsiz",
+    "Einträge ohne Mitarbeiter": "çalışanı olmayan kayıtlar",
     "Nie zurückgebuchtes Material, noch „auf Baustelle“ oder „bei Mitarbeiter“ — entweder ist der letzte Stand älter als 7 Tage, oder der Einsatz ist laut Plan vorbei. Jede Zeile nennt ihren Grund.": "Hiç geri kaydedilmemiş, hâlâ „şantiyede“ veya „çalışanda“ görünen malzeme — ya son durum 7 günden eski, ya da görev plana göre bitmiş. Her satır kendi gerekçesini yazar.",
     "Nichts überfällig: alles zurück — oder keine 7 Tage draußen und der Einsatz läuft noch.": "Geciken yok: her şey geri geldi — ya da 7 günden az süredir dışarıda ve görev sürüyor.",
     "letzter Stand älter als 7 Tage": "son durum 7 günden eski",
@@ -13414,6 +13435,13 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Kein Führerschein erfasst": "Brak zarejestrowanego prawa jazdy",
+    "Fahren ist nicht erlaubt — erst den neuen Führerschein eintragen.": "Prowadzenie nie jest dozwolone — najpierw wprowadź nowe prawo jazdy.",
+    "Lücke in der Akte — im Fuhrpark unter „Führerscheine“ eintragen, dann erneut zuordnen.": "Luka w aktach — wprowadź w Tabor pod „Prawa jazdy“, a następnie przypisz ponownie.",
+    "fahrbereit": "gotowi do jazdy",
+    "läuft bald ab": "wkrótce wygasa",
+    "ohne Führerschein": "bez prawa jazdy",
+    "Einträge ohne Mitarbeiter": "wpisy bez pracownika",
     "Nie zurückgebuchtes Material, noch „auf Baustelle“ oder „bei Mitarbeiter“ — entweder ist der letzte Stand älter als 7 Tage, oder der Einsatz ist laut Plan vorbei. Jede Zeile nennt ihren Grund.": "Materiał nigdy nie zwrócony, wciąż „na budowie” lub „u pracownika” — albo ostatni stan jest starszy niż 7 dni, albo zlecenie wg planu już się zakończyło. Każdy wiersz podaje swój powód.",
     "Nichts überfällig: alles zurück — oder keine 7 Tage draußen und der Einsatz läuft noch.": "Nic po terminie: wszystko wróciło — albo jest na zewnątrz krócej niż 7 dni, a zlecenie wciąż trwa.",
     "letzter Stand älter als 7 Tage": "ostatni stan starszy niż 7 dni",
@@ -17885,6 +17913,13 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Kein Führerschein erfasst": "Niciun permis înregistrat",
+    "Fahren ist nicht erlaubt — erst den neuen Führerschein eintragen.": "Conducerea nu este permisă — introduceți mai întâi noul permis.",
+    "Lücke in der Akte — im Fuhrpark unter „Führerscheine“ eintragen, dann erneut zuordnen.": "Lipsă în dosar — introduceți în Parc auto la „Permise de conducere“, apoi atribuiți din nou.",
+    "fahrbereit": "apți de condus",
+    "läuft bald ab": "expiră curând",
+    "ohne Führerschein": "fără permis",
+    "Einträge ohne Mitarbeiter": "înregistrări fără angajat",
     "Nie zurückgebuchtes Material, noch „auf Baustelle“ oder „bei Mitarbeiter“ — entweder ist der letzte Stand älter als 7 Tage, oder der Einsatz ist laut Plan vorbei. Jede Zeile nennt ihren Grund.": "Material niciodată returnat, încă „pe șantier” sau „la angajat” — fie ultimul stadiu este mai vechi de 7 zile, fie misiunea s-a încheiat conform planului. Fiecare rând își spune motivul.",
     "Nichts überfällig: alles zurück — oder keine 7 Tage draußen und der Einsatz läuft noch.": "Nimic întârziat: totul s-a întors — sau este afară de mai puțin de 7 zile, iar misiunea încă rulează.",
     "letzter Stand älter als 7 Tage": "ultimul stadiu mai vechi de 7 zile",

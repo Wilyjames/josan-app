@@ -30,7 +30,7 @@ import {
   zuordnungenAktualisiert, fahrzeugeSortiert, listeFuerAnfrage,
   ereignisFehler, kfzKostenFehler,
   zuordnungMitPeriode, zuordnungPeriodeFehler, periodeBearbeiten, periodeLoeschen,
-  protokollFehler, fuehrerscheinStatus, fahrzeugNutzungssperre, PANNE_STATUS,
+  protokollFehler, fuehrerscheinSperrText, fahrzeugNutzungssperre, PANNE_STATUS,
 } from "./logic.js";
 import { notificationsRepository } from "../notifications/repository.js";
 
@@ -164,10 +164,10 @@ const kv = {
     // valable — même verrou que la Zuordnung par période et que la remise
     // des clés. Retirer (neuId null) reste toujours permis.
     if (neuId) {
-      const fs = fuehrerscheinStatus((S.fuehrerscheine || {})[neuId]);
-      if (!fs.fahrbereit)
-        throw new Error("Zuordnung gesperrt: " + fs.label
-          + " — Führerschein zuerst im Fuhrpark erfassen/prüfen.");
+      // n°332 : le refus reste le refus (décision 07.08), mais il NOMME son
+      // sujet et distingue la lacune de dossier du document périmé.
+      const txt = fuehrerscheinSperrText((S.fuehrerscheine || {})[neuId], mitarbeiterName);
+      if (txt) throw new Error(txt);
     }
     const jetzt = new Date().toISOString();
     await sSet(FUHRPARK_KEY, {
@@ -199,10 +199,8 @@ const kv = {
     // même verrou que la remise des clés (`protokollSpeichern`, uebernahme).
     // Retirer une affectation (mitarbeiterId vide) reste toujours permis.
     if (mitarbeiterId) {
-      const fs = fuehrerscheinStatus((S.fuehrerscheine || {})[mitarbeiterId]);
-      if (!fs.fahrbereit)
-        throw new Error("Zuordnung gesperrt: " + fs.label
-          + " — Führerschein zuerst im Fuhrpark erfassen/prüfen.");
+      const txt = fuehrerscheinSperrText((S.fuehrerscheine || {})[mitarbeiterId], mitarbeiterName);
+      if (txt) throw new Error(txt);
     }
     const vonIso = new Date(von).toISOString();
     const bisIso = bis ? new Date(bis).toISOString() : null;
@@ -443,8 +441,8 @@ const kv = {
     if (p.art === "uebernahme") {
       const sperre = fahrzeugNutzungssperre(fz);
       if (sperre) throw new Error(sperre);
-      const fs = fuehrerscheinStatus((S.fuehrerscheine || {})[p.maId]);
-      if (!fs.fahrbereit) throw new Error("Übernahme gesperrt: " + fs.label + " — Führerschein zuerst im Fuhrpark erfassen/prüfen.");
+      const txt = fuehrerscheinSperrText((S.fuehrerscheine || {})[p.maId], p.maName);
+      if (txt) throw new Error(txt);
     }
     const neu = { id: uid(), fahrzeugId: p.fahrzeugId, kennzeichen: fz.kennzeichen,
       maId: p.maId || null, maName: clean(p.maName), art: p.art,

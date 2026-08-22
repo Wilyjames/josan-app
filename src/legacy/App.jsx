@@ -3446,7 +3446,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                   const fs=fuehrerscheinStatus((fpk.fuehrerscheine||{})[m.id]);
                   const ai=autoInfoVon(m.id);
                   return<>
-                    {!fs.fahrbereit&&<span className="wchip red" title={tt(fs.label)}>🪪 {tt("kein Führerschein")}</span>}
+                    {/* n°332 — BALAYAGE : « kein Führerschein » pour un permis
+                        EXPIRÉ était faux — il en a un, il est périmé. Le chip
+                        dit maintenant lequel des deux faits il montre. */}
+                    {!fs.fahrbereit&&<span className="wchip red" title={tt(fs.label)}>🪪 {tt(fs.status==="abgelaufen"?"Führerschein abgelaufen":"kein Führerschein")}</span>}
                     {ai&&ai.art==="firma"&&<span className="wchip green" title={tt("Firmenwagen zugeordnet")}>{ai.label}</span>}
                     {ai&&ai.art==="privat"&&<span className="wchip green" title={tt("hat ein privates Auto")}>{ai.label}</span>}
                     {ai&&ai.art==="keins"&&<span className="wchip amber" title={freieAutos.length?tt("Kein Auto — verfügbar im Fuhrpark:")+" "+freieAutos.map(f=>f.kennzeichen).join(", "):tt("Kein Auto — und kein Fahrzeug frei im Fuhrpark")}>{tt("⚠ kein Auto")}</span>}
