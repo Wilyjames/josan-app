@@ -1828,3 +1828,32 @@ Ce tick la **re-mesure vivante**, à trois lecteurs d'affilée, sur un objet neu
 remboursement, et l'écran nomme l'écart quand il y en a (« ⚠ Nur ein Teil ist
 noch draußen », forme `2/4`, acquis `n°314`). Ici `draussen = gesamt = 2` : pas
 d'écart, donc pas de phrase — vérifié à l'écran, pas déduit.
+
+## TEST 66 — lignée des faits mesurés le 22.08.2026
+
+* fait **« ce que devient une position quand sa Schicht est annulée »** —
+  autorité **`bestandslage.js#stornoKaskade`** (§6.5 du concept) ;
+  écrivain : aucun (fonction **pure**, elle ne persiste rien — c'est
+  précisément pourquoi « aucune consommation » tient) ;
+  déclencheur : le rendu de `App.jsx` l. 6425/6621 à chaque changement de
+  `planVerlauf` ; consommateurs : la bannière, la cascade, et les deux
+  boutons d'action.
+* fait **« un article est-il sous son minimum »** — autorité
+  **`#artikelStand(a, bewegungen).imLager` comparée à `a.mindest`** ;
+  deux consommateurs mesurés d'accord au chiffre près (`#inventarRadar`
+  et `#materialVorschlaege` branche 2). **Pas de seconde autorité** :
+  `#nachbestellRadar(bestand, matmin)` existe encore mais n'est le repli
+  que lorsqu'il n'y a **pas** d'inventaire (`materialKachel` l. 2144) —
+  documenté comme repli, pas comme concurrent.
+* fait **« depuis quand cette position est-elle dehors »** — autorité
+  **`#seitFuerMenge(ausg, menge)`** (la sortie la plus ANCIENNE qui couvre
+  encore ce qui est dehors) ; c'est **la même valeur** que la ligne affiche
+  (`seit 20.08.2026`) et que la règle des 7 jours compare — la règle et la
+  ligne parlent du même jour, vérifié à l'écran sur les trois positions.
+* fait **« quand l'Einsatz est-il fini au plan »** — autorité
+  **`#baustelleEnde(weeks, baustelle)`**, fin du dernier jour renseigné ;
+  consommateurs mesurés : `#offeneRueckgaben.einsatzVorbei`, la branche
+  `ausgeben_geplant` (`ende < now ⇒ continue`), et le texte du Vorschlag,
+  qui **cite la date** — `2026-08-20` lue à l'écran.
+
+---

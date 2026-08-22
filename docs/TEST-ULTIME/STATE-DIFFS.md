@@ -5754,3 +5754,36 @@ semis `P-RETEST-L7-20260822-001` (T12-A · 1 · ZUGEWIESEN) et témoin des 7 jou
 (T12-C · 3 · Alex Nguefack · ZUGEWIESEN) **intacts**.
 **171 appels `/rest/v1/`, tous `GET`, tous `[200]` : zéro écriture pendant la
 vérification.**
+
+## TEST 66 — diffs d'état, 22.08.2026 (`P-K66-20260822-001`)
+
+**BEFORE** — bannière `(3)` / « 2 handeln » · `VORSCHLÄGE` `(0)` ·
+`25 / 4 / 0 / 600,00 €` · `NACHBESTELL-RADAR (0)` · `RÜCKGABE-RADAR (0)` ·
+`ECHTZEIT (30)` · `RÜCKGABEN OFFEN (2)` · `ÜBERFÄLLIG 0` · Verlauf `134`
+(dérivé : `136` mesuré avec mes deux premières positions déjà posées).
+
+**ACTION** — 3 positions de plan posées sur `P-TEST66-STORNO · Mi 26.08.26`,
+Tagesstatus → `Storniert` avec motif ; article `P-TEST66-NACHBESTELL`
+(Bestand 2 → 0 → 5, Mindest 5) ; Ausgabe QR `SH2 Scheibe · 2` →
+`P-TEST17-STORNO` puis Rückgabe ; retrait d'une position par la bannière ;
+suppression de la Baustelle puis de l'article.
+
+**AFTER (état B, avant le sol rendu)** — bannière `(6)` / « 3 handeln » +
+sous-ligne `120,00 €` · `VORSCHLÄGE (0)` puis `(1)` selon le radar armé ·
+`26 / 6 / 1 / 600,00 €` au plus fort · `NACHBESTELL-RADAR (1)` ·
+`RÜCKGABE-RADAR (1)` · `ÜBERFÄLLIG 1`.
+
+**EXPECTED_CHANGES** — tous ceux ci-dessus, chacun tracé à sa cause.
+
+**UNEXPECTED_CHANGES** — **AUCUN**. Les deux objets armés de la campagne
+(`P-RETEST-L7-20260822-001` et le témoin des 7 jours) re-mesurés **intacts** ;
+`LAGERWERT` immobile à `600,00 €` malgré l'annonce des 120,00 € ; console
+`error` `all:true` **0/0** ; **6 994 `/rest/v1/` toutes `[200]`**, zéro
+`POST`/`PUT`/`DELETE` ; verrous sans trou (`plan:week` 16→33,
+`state:material` 182→188).
+
+**RESTAURÉ ET RE-MESURÉ APRÈS RECHARGEMENT COMPLET** — toutes les valeurs
+`BEFORE` retrouvées, `ECHTZEIT (30)`, aucune occurrence de `P-TEST66` ;
+**521 `GET`, zéro écriture** pendant la vérification.
+
+---

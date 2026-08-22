@@ -1240,3 +1240,19 @@ motif est écrit : il aurait déplacé le plancher `MENGE DRAUSSEN` de toute la
 campagne pendant deux semaines et croisé le radar des sept jours que le TEST 66
 doit mesurer. Le sol a été rendu à la place. La condition de sortie de la
 `RESERVE` reste donc une remise réelle, pas un objet de campagne.
+
+## TEST 66 — objets `P-*` du 22.08.2026 (`P-K66-20260822-001`)
+
+| objet | nature | créé | supprimé | trace résiduelle |
+|---|---|---|---|---|
+| `P-TEST66-STORNO` | Baustelle, KW 35, **Mi 26.08.26**, `07:00-15:00`, sans Mitarbeiter | 22.08 ~03:44 | 22.08 ~04:03 (garde forte : mot `LÖSCHEN`) | **aucune** — vérifiée absente après rechargement complet ; la suppression a écrit `state:baustelle_delete_audit` |
+| 3 positions de plan sur cette Baustelle | `P-TEST40-Kegel · 2 · Ausgabe geplant` · `SH2 Scheibe · 1 · auf Baustelle` · `FINALTEST Funkgerät · 1 · Ausgabe geplant` | 22.08 | 1 par `Position entfernen`, 2 avec la Baustelle | **aucune** — le Verlauf repasse de 139 à 136 |
+| `P-TEST66-NACHBESTELL` (`M-F04302`) | article d'inventaire, Sonstiges, Mindest **5**, Bestand 2 → 0 → 5 | 22.08 | 22.08 | **aucune** — `INVENTAR (26)` → `(25)` |
+| Ausgabe QR `SH2 Scheibe · 2` → `P-TEST17-STORNO` (`T14-MA-B`) | mouvement réel, témoin du `RÜCKGABE-RADAR` | 22.08 | rendu au Lager le même jour | ⚠ **PERMANENTE ET VOULUE** : les deux lignes restent au `MATERIAL-VERLAUF` (« … Zeuge fuer den Rueckgabe-Radar » puis « … Boden zurueckgegeben ») — un mouvement ne s'efface jamais |
+
+⚠ **NE RIEN LEUR FAIRE — les deux objets armés, re-mesurés intacts ce tick** :
+① `P-RETEST-L7-20260822-001` = `P-TEST40-Kegel · 1 · T12-A · T4-MA-STORNO`,
+`seit 22.08.2026`, **ne pas rendre avant le 29.08.2026 ~02:53** ;
+② témoin du radar des 7 jours = `P-TEST40-Kegel · 3 · T12-C · Alex Nguefack`,
+dehors depuis le **20.08 12:44**, franchit sept jours le **27.08.2026 12:44** —
+c'est **la condition de sortie de la RESERVE ⑧C du TEST 66**.

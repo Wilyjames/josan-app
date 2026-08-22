@@ -1585,3 +1585,29 @@ deux `state:notifv2` du tick ne sont donc **pas** cette notification-là.
 L'énoncé du TEST 65 **n'exige aucune notification** : ce n'est pas un
 déclencheur manquant au sens de la famille (iii), c'est une question de
 conception. Rendue à Wilfrid, ligne `P3` en `RESERVE`.
+
+## TEST 66 — événement → effet, 22.08.2026
+
+* **geste** : `select.st-sel = Storniert` sur la carte du jour ·
+  **commande** : mise à jour de `b.days[2].status` + motif ·
+  **écriture** : `plan:week:24.08-30.08.26` (v16 → v33) ·
+  **déclencheur** : re-rendu sur `planVerlauf` ·
+  **consommateurs** : `#stornoMaterial` → bannière/cascade ;
+  `#materialVorschlaege` (Bloc 23) → extinction des propositions ;
+  colonne ZEITPUNKT du Verlauf → marque `STORNIERT` ·
+  **écran aval** : les quatre mesurés. **Aucun déclencheur manquant relevé** :
+  chacun des quatre consommateurs a été vu changer d'état dans le même tick.
+* **geste** : `✓ Ausgabe verbindlich buchen` (2 `SH2 Scheibe` → `P-TEST17-STORNO`) ·
+  **écriture** : `state:material` (v182 → …) + `notifv2` + `eventlog` ·
+  **déclencheur** : `bewegungen` change ·
+  **consommateurs** : `#artikelStand` (37→35 sur quatre surfaces),
+  `#offeneRueckgaben` (une ligne de plus, `⏰ ÜBERFÄLLIG`),
+  `#materialVorschlaege` branche 1 (carte rouge avec sa date) ·
+  **effet inverse mesuré** : la Rückgabe éteint les trois d'un coup.
+* **geste** : `Position entfernen` depuis la **bannière** ·
+  **commande** : `updateWeek(v.wi, w => w.blocks[v.bi].mat.splice(v.mi,1))` ·
+  **garde** : `frage(...)` **nommant sa cible** ·
+  **effet** : cascade (6)→(5) **et** disparition de la sous-ligne 120,00 € —
+  l'alerte n'est pas qu'un texte, elle porte le geste qui la fait taire.
+
+---

@@ -3348,3 +3348,37 @@ Prouvé **à l'écran** : après l'écriture, le bouton `⚠ Nicht angekommen` r
 porte du dépôt tient la même garantie de son côté (`if (alt.fehlgeschlagen ||
 alt.storniert) return alt;` — retour sans écriture), mais l'écran ne laisse même
 pas arriver jusque-là.
+
+## TEST 66 — invariants levés le 22.08.2026
+
+* **MATERIAL** — *levé, et c'est le cœur de l'énoncé*. Annuler une Schicht ne
+  bouge **aucune** pièce : `ARTIKEL IM LAGER 25 · AKTUELL DRAUSSEN 4 · UNTER
+  MINDEST 0` identiques avant/après, `P-TEST40-Kegel 10·4·–·6·3` et
+  `SH2 Scheibe 37·–·–·37·6` identiques. Sur le témoin QR du radar de retour,
+  l'équation tient à l'unité : `37 − 2 = 35` puis `35 + 2 = 37`, `Bestand
+  gesamt: 37` **immobile aux deux gestes**.
+* **MONEY** — *levé par la négative, ce qui est la forme forte ici*. L'écran
+  **annonce** 120,00 € « betroffen » et **ne déduit rien** : `LAGERWERT` reste
+  `600,00 €`, l'article reste `5 Stück … 120,00 €`. La phrase le dit
+  elle-même — « **Nichts wird automatisch abgezogen** ». Aucun euro perdu,
+  aucun inventé, aucun compté deux fois.
+* **STATUS** — *levé*. Un jour annulé **marque** ses positions au lieu de les
+  effacer : `Mi 26.08.26` → `Mi 26.08.26` + `STORNIERT`, `MENGE` et `STATUS`
+  de la position **inchangés**. Et la transition est **tracée** : la boîte
+  annonce « Der Grund kommt in den Verlauf und in die Benachrichtigung », le
+  motif est saisi, `state:eventlog` (×7) et `eventlog_archiv` (×5) l'écrivent.
+* **SINGLE_SOURCE** — *levé sur les deux radars*. `#artikelStand` décide
+  l'inventaire, les deux radars, la cascade **et** les KPI ; le
+  `NACHBESTELL-RADAR` et son Vorschlag citent le même `mindest − imLager` ;
+  le `RÜCKGABE-RADAR`, la chip `⏰ ÜBERFÄLLIG`, le KPI et la carte lisent le
+  même `#offeneRueckgaben`.
+* **IDENTITY** — *levé*. Le Storno frappe **la Schicht visée et elle seule** :
+  la bannière monte de **+2 exactement** (les deux positions du jour annulé),
+  les trois positions préexistantes gardent mot pour mot leur suite, et
+  `T19-BAU-URLAUB` (autre Baustelle de la même semaine) n'apparaît nulle part.
+* **TIME** — *hors périmètre et immobile* : la Schicht est montée sans
+  Mitarbeiter, aucune heure n'a de destination à recevoir ; vérifié
+  négativement — aucun `PATCH` sur une clé de paie hors la passe unique de la
+  suppression de Baustelle.
+
+---

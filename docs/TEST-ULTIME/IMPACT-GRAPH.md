@@ -3826,3 +3826,35 @@ lib/roles.js (matrice) ──> prop `admin` de MaterialVerfolgung
 caméra de `MaterialScan`, `uebergabeBestaetigen` (aucune remise confirmée ce
 tick), et le rendu de `⚠ Nur ein Teil ist noch draußen` (`draussen = gesamt`
 sur l'objet semé — déjà couvert par le `n°314`).
+
+## TEST 66 — 22.08.2026 · Schicht annulée et les deux radars (`P-K66-20260822-001`)
+
+**Arêtes établies par mesure d'écran ce tick — aucune inventée.**
+
+* `select.st-sel` (carte du jour, Wochenplan) → `b.days[tag].status = "Storniert"`
+  → `material/logic.js#keinMaterialAusgang` (= `#niemandVorOrt`)
+  → `#stornoMaterial(planVerlauf)`
+  → `bestandslage.js#stornoKaskade`
+  → **écran** `App.jsx` l. 6424-6425 (bannière `🚨 MATERIAL-AUSGANG ANNULLIERT`)
+    **et** l. 6621-6645 (cascade : `folge`, `wchip red|slate`, bouton par `neueLage`).
+  *Mesuré* : (3)/2 → (5)/3 → (6)/3 → (5)/3.
+* `b.days[tag].status` → `lib/woche.js#statusWirkung` → `#materialVorschlaege`
+  branche 3 (`ausgeben_geplant`, Bloc 23 : `!zaehlt ⇒ continue`)
+  → **écran** `MaterialVerfolgung.jsx` l. 733 `MaterialVorschlaege` (onglet `🤖 Vorschläge`).
+  *Mesuré* : **(2) → (0)**. C'est l'arête qui prouve « aucune consommation » côté ACTION.
+* `inventar[].mindest` + `#artikelStand.imLager` → `#materialVorschlaege` branche 2
+  (`nachbestellen`) **et** `#inventarRadar` → **deux écrans** :
+  section `🛒 NACHBESTELL-RADAR` (`Bestand & Radar`) et carte `🛒 Nachbestellen: …`
+  (onglet Vorschläge) + KPI `UNTER MINDEST`. *Mesuré* : les deux citent **le même
+  nombre** (fehlen 3 / Übernehmen · 3, puis 5 / 5) — SINGLE_SOURCE.
+* `bewegungen[].ts` + `#baustelleEnde(weeks, baustelle)` → `#offeneRueckgaben`
+  (`ueberfaellig = einsatzVorbei || zuLangeDraussen`) → `#vorschlagGrundText`
+  → **trois écrans** : section `⚠ RÜCKGABE-RADAR`, chip `⏰ ÜBERFÄLLIG` de
+  `RÜCKGABEN OFFEN`, KPI `ÜBERFÄLLIG`, et la carte `↩ … zurückholen`.
+  *Mesuré* : **(0) → (1)** sur `einsatz`, la date `2026-08-20` = `#baustelleEnde`.
+* `inventar[].preis` × `mengeZahl(v.menge)` → `#stornoKaskade.wertBetroffenCt`
+  → `.warn-gross-sub` (`kostenHinweis`). *Mesuré* : **120,00 €** apparaît avec la
+  position tarifée et **disparaît** avec elle ; `LAGERWERT` **n'est pas** un
+  consommateur de cette valeur (600,00 € immobile) — arête **absente, et c'est juste**.
+
+---
