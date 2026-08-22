@@ -1966,3 +1966,43 @@ suite passe de **9 116 a 9 139**, soit **exactement** les 23 assertions neuves ;
 `n338`, seul autre banc qui lit `AuthGate.jsx` sur ce terrain, **passe toujours**, sa garde
 « deux `signOut()`, chacun armant son drapeau » ayant ete **respectee** — et non contournee —
 puis **renforcee** par `n339` ⑰.
+
+---
+
+## RETEST `P2` l.245 (22.08) · le jeton mort en magasin — **aucun defaut**
+
+| champ | valeur |
+|---|---|
+| unite | `RETEST-QUEUE` `P2` l.245 — « le jeton mort reste en magasin apres que l'ecran a repris la main » |
+| verdict | **PASS-JOUE** — la cle **ne reste pas** : `@supabase/auth-js` la retire lui-meme |
+| fraicheur | **FRESH** |
+| commit | aucun correctif — **AUCUNE LIGNE DE CODE TOUCHEE** ; commit de registres seul |
+| build charge | `index-DzHlXjZb.js` (relu au `script[src]` a chaque chargement) |
+| profils / ecrans | `👑 Administrator` (acces `Disposition`) · choix de profil · cockpit · ecran de connexion · `SYSTEM ▸ System-Health` |
+| modules traverses | `@supabase/auth-js` (battement d'auto-renouvellement, `_recoverAndRefresh`, `_signOut`/`_useSession`) · `supabase.js#sitzungBeenden` · `AuthGate.jsx#beiSitzungTot` + `onAuthStateChange` · `lib/sitzung-tot.js#istSitzungTot` · `diagnose/components/DiagnoseView.jsx#speicherSnapshot` · `diagnose/logic.js#speicherStatistik` · `diagnose/sammler.js#ERLAUBTE_PREFIXE`/`diagnoseDaten` · `legacy/App.jsx` l.6034 (portee du `WERKSRESET`) |
+| faits d'autorite | presence/absence de `localStorage sb-uvtruhrykxkvjutbzkup-auth-token` · statut HTTP de `/auth/v1/token?grant_type=refresh_token` · `abmeldungAnzeige` (regle `n°338`, **inchangee**) |
+| preuve | **3 formes de mort + rechargement + retour**, sonde a **250 ms** armee dans le meme bloc que la perturbation : ① oisive `400` a `32,743 s`, cle absente a `33,521 s`, **0 `401`**, **0 requete** en 63 s ; ② active `400` `5,854 s` → `401` `6,020 s` → **`josan:sitzung-tot` `6,225 s`** → cle absente `6,255 s`, **40 `401` en 1,04 s** ; ③ cle morte **deposee** sur l'ecran de connexion : **1 requete en 54,4 s**, retrait **9,43 s** apres le depot (39 releves avec / 178 sans) ; ④ rechargement : **1** requete non statique, **aucun `/rest/v1/`**, cle retiree ; ⑤ retour par `Anmelden` (onglet `Disposition`, champs mesures par `value.length` `19`/`12`) → cockpit, session neuve `expires_at 1787409144` |
+| preuve (c) | `System-Health` : `💾 Speicher / Quota · 🟢 OK · 903 KB · 18% · Einträge gesamt 114 · app_state-Einträge 2` — nom de la cle, chaine `sb-uvtruhrykxkvjutbzkup` et **fragment du jeton** absents de `innerText` **et** de `innerHTML` |
+| sante | console `error` **0** · **150** requetes `/rest\|auth\|storage/v1/` **toutes `200`**, aucune 4xx/5xx |
+| banc | **aucun** — aucun code n'a change ; un banc sur un comportement de bibliotheque tierce fixerait un delai que nous ne possedons pas |
+
+**DECISION + MOTIF** : on n'ecrit pas dans le magasin de `@supabase/auth-js`. La bibliotheque
+retire la cle au battement suivant (mesure trois fois, plus une fois au chargement), l'ecran
+est deja juste, le reseau deja muet, et le jeton **deja refuse par le serveur** ; un
+`removeItem` de notre main courrait contre le verrou `navigator.locks` que `auth-js` pose sur
+cette meme cle et n'acheterait rien. Ordre de decision §3 : le choix reversible le moins
+destructeur.
+
+**Empreinte de preuve** : `supabase.js#sitzungBeenden` · `AuthGate.jsx#beiSitzungTot` ·
+`lib/sitzung-tot.js` · `diagnose/logic.js#speicherStatistik` ·
+`diagnose/components/DiagnoseView.jsx#speicherSnapshot` · la version de `@supabase/auth-js`
+resolue par `package-lock.json`. **Une montee de version de `auth-js` rend cette preuve
+`STALE`** : c'est elle, et non notre code, qui retire la cle.
+
+⚠ **PORTEE, ET JE NE L'ELARGIS PAS** : mes trois morts sont **fabriquees** (`refresh_token`
+inerte ⇒ `400` dur des le premier essai). La mort **naturelle** mesuree par le `n°339` retire
+la session au **second** essai (+70,5 s), la cle y restant **≈41 s**. **La conclusion vaut
+pour les deux formes ; les delais mesures ici ne valent que pour la forme dure.**
+
+**Aucun `PASS` existant n'a ete rendu `STALE` par ce tick** : aucun fichier de `src/` n'a
+change.

@@ -36888,3 +36888,176 @@ touché** : les seules écritures du tick sont deux bascules de langue, dont la 
 le sol. Invariants **STATUS** (un même objet ne peut pas être vivant ici et mort là sans
 transition tracée) et **SINGLE_SOURCE** (le miroir cessait d'être un repli pour devenir une
 source silencieuse).
+
+
+## RETEST `P2` l.245 — LE JETON MORT EN MAGASIN : LA BIBLIOTHÈQUE LE RETIRE ELLE-MÊME · **CLOSED**, `PASS-JOUE`, **AUCUN DÉFAUT**
+
+**Production, 22.08.2026, chunk `index-DzHlXjZb.js`** (relu au `script[src]` à chaque
+chargement), profil `👑 Administrator`, accès Disposition. La ligne posait **trois**
+questions et **aucune** n'était tranchée : (a) une page laissée ouverte sur l'écran de
+connexion avec la clé morte se comporte-t-elle correctement au retour ; (b) faut-il retirer
+la clé nous-mêmes, sachant que ce serait **écrire dans le magasin d'une bibliothèque
+tierce** ; (c) un autre écran lit-il cette clé.
+
+### ⓪ L'INSTRUMENT AVANT LE GESTE, ET LA SESSION SAUVEGARDÉE AVANT LA PERTURBATION
+
+Piège payé au `n°339` et écrit dans le `RESUME` : *un compteur posé trop tard mesure
+l'absence de sa propre mesure*. La sonde est donc armée **dans le même bloc** que la
+perturbation : `fetch` enveloppé (statut + horodatage relatif de chaque `/auth/v1/` et
+`/rest/v1/`), écouteur de `josan:sitzung-tot`, et un relevé toutes les **250 ms** de trois
+choses à la fois — présence de la clé, sa longueur, et l'écran rendu. La session vivante est
+recopiée dans une clé de travail **avant** toute perturbation, **sans jamais sortir du
+navigateur** : aucun jeton n'est passé dans un contexte, une sortie, un fichier ou git.
+
+La session morte est **fabriquée** ainsi : `refresh_token` remplacé par une chaîne inerte,
+`expires_at` reculé d'une heure. C'est la forme dure — le serveur refuse **dès le premier**
+essai. **Je le dis parce que ce n'est PAS la forme naturelle** (voir ⑤).
+
+### ① FORME OISIVE — page sur le choix de profil, aucun geste
+
+| horodatage relatif | fait mesuré |
+|---|---|
+| `22,587 s` | perturbation écrite (clé `1945` → `1947` octets, relue) |
+| `32,743 s` | **`400`** sur `/auth/v1/token?grant_type=refresh_token` — le battement d'auto-renouvellement |
+| `32,505 s` | dernier relevé **avec** la clé, écran `Profil wählen` |
+| `33,521 s` | premier relevé **sans** la clé, écran `login` |
+
+**`josan:sitzung-tot` n'est PAS parti** (0 événement) : le basculement est venu du canal
+**normal** `SIGNED_OUT`. **ZÉRO `401`.** Et surtout : **0 requête** pendant les **63 s**
+d'observation qui ont suivi. La porte du `n°339` n'a pas eu à servir, parce que rien ne
+lisait.
+
+### ② FORME ACTIVE — cockpit Administrator, lectures en cours
+
+| horodatage relatif | fait mesuré |
+|---|---|
+| `1 ms` | perturbation écrite |
+| `5,854 s` | **`400`** sur `/auth/v1/token` |
+| `6,002 s` | dernier relevé **avec** la clé, écran `cockpit` |
+| `6,020 s` | **premier `401`** sur `/rest/v1/app_state` |
+| `6,225 s` | **`josan:sitzung-tot`** — la porte du `n°339`, **205 ms** après le premier refus |
+| `6,255 s` | clé **absente**, écran `login` |
+| `7,060 s` | dernier `401` — **40 `401` en 1,04 s**, puis silence |
+
+C'est la scène du `n°339` rejouée, et son correctif tient : l'écran reprend la main en
+**235 ms** au lieu de 70 s.
+
+### ③ LA SCÈNE EXACTE DE LA LIGNE — clé morte DÉPOSÉE sur l'écran de connexion
+
+Les deux formes ci-dessus n'exposent pas le cas que la ligne décrit, puisque la clé
+disparaît en même temps que l'écran bascule. La scène est donc **reposée telle quelle** :
+écran de connexion affiché, message `Deine Sitzung ist abgelaufen. Bitte melde dich erneut
+an.` intact, et une clé morte réécrite en magasin à `t = 70,526 s`.
+
+**Résultat, sur 54,4 s d'observation sans le moindre geste : UNE seule requête.**
+
+* `79,959 s` : **`400`** sur `/auth/v1/token?grant_type=refresh_token`, soit **9,43 s** après
+  le dépôt — le battement suivant.
+* clé présente sur **39** relevés (≈ **9,75 s**), puis absente sur **178** relevés
+  (≈ **44,5 s**) : **`@supabase/auth-js` la retire lui-même, sans rechargement.**
+* écran `login` sur **la totalité** des 217 relevés, message inchangé.
+
+**Aucune boucle. Aucun `401`. Aucun `/rest/v1/`.** Une application qui attend, et une
+bibliothèque qui fait le ménage toute seule au battement suivant.
+
+### ④ AU RETOUR — rechargement, puis connexion réelle
+
+**Rechargement avec la clé morte en place** (déposée juste avant) : `_recoverAndRefresh`
+tente **une** fois, **`400`**, et **retire la clé**. Relevé après chargement :
+`clePresente: false`. **Réseau : une seule requête non statique, ce `400` ; PAS UN SEUL
+`/rest/v1/`.** Console : **1 erreur**, exactement ce `400`. L'écran rendu est le formulaire
+de connexion **ordinaire**, **sans** le message d'expiration — et c'est **juste** : au
+chargement l'application n'a jamais su qu'une session existait, c'est la règle du `n°338`
+(`sitzungWarDa` faux), pas un oubli.
+
+**Puis le retour pour de bon**, clé morte reposée une dernière fois : onglet **`Disposition`**
+sélectionné d'abord (`jg-tab on` vérifié après le clic, `Mitarbeiter` éteint), formulaire
+rempli par le gestionnaire du navigateur — **mesuré par `value.length` seulement, `19` et
+`12`, jamais lu** — puis `Anmelden`. **L'application entre dans le cockpit.** Nouvelle
+session écrite : `expires_at = 1787409144` (**+3 592 s**), et le `refresh_token` **n'est plus
+le mien** (contrôlé par préfixe, pas par lecture). La clé morte a été **écrasée**, pas
+contournée.
+
+### ⑤ CE QUE JE NE DÉGUISE PAS : MA SESSION MORTE N'EST PAS LA SIENNE
+
+Mes trois morts sont **fabriquées** : jeton de renouvellement inerte, donc **`400` dur dès le
+premier essai**. La mort **naturelle** mesurée par le `n°339` est plus lente — son relevé,
+mot pour mot : « *`400` du vrai serveur à +9,4 s ; premier `401` à +25,2 s ; second `400` à
++70,2 s et retrait de la session 0,3 s plus tard. Ce qui retire la session est le SECOND essai
+de renouvellement, le premier `400` est avalé* ». **Voilà d'où venait le constat de la
+ligne** : la clé « toujours présente » a été photographiée dans la fenêtre entre le
+basculement (+29,1 s) et le second essai (+70,5 s). Elle y est restée **≈ 41 s**, pas
+indéfiniment. **La conclusion est la même dans les deux formes, et c'est la seule que je
+tire : `auth-js` retire la clé LUI-MÊME, sans rechargement.** Ce qui change est le délai —
+un battement dans la forme dure (9,43 s mesurés), un battement de plus dans la forme
+naturelle. **Je ne transporte pas mes chiffres sur son cas.**
+
+### ⑥ (c) QUI D'AUTRE LIT CETTE CLÉ — UN SEUL ÉCRAN, ET IL N'EN LIT PAS LA VALEUR
+
+Balayage du dépôt sur `auth-token`, `sb-uvtruhrykxkvjutbzkup`, `localStorage.getItem`,
+`localStorage.key`, `Object.keys(localStorage)`. **Un seul lecteur** en dehors de la
+bibliothèque : `DiagnoseView.speicherSnapshot()` (`src/modules/diagnose/components/DiagnoseView.jsx`
+l. 53-69), qui parcourt **toutes** les entrées. Ce qu'il en fait est borné :
+
+* `speicherStatistik(snapshot)` (`diagnose/logic.js` l. 36-47) n'en tire que des **octets** —
+  `total += bytes(k) + bytes(snapshot[k])` ;
+* `diagnoseDaten({ schluessel: Object.keys(snap) })` (l. 218-228) ne reçoit que les **noms**
+  de clés, jamais les valeurs ;
+* `sammler.js` l. 41 déclare `"sb-"` **préfixe attendu**, commentaire à l'appui :
+  « *session Supabase, écrite par la librairie, pas par nous* ».
+
+**PREUVE À L'ÉCRAN** (`SYSTEM ▸ System-Health`) : carte `💾 Speicher / Quota · 🟢 OK ·
+903 KB · 18% · Einträge gesamt 114 · app_state-Einträge 2`. Les **114** entrées comptent bien
+la clé de session, ses 1 945 octets sont dans les 903 KB — et pourtant, mesuré sur la page
+rendue : le **nom** de la clé n'apparaît pas (`false`), la chaîne `sb-uvtruhrykxkvjutbzkup`
+n'apparaît pas (`false`), et un **fragment du jeton lui-même** n'apparaît ni dans
+`document.body.innerText` (`false`) ni dans `document.documentElement.innerHTML` (`false`).
+La Diagnose **pèse** cette clé, elle ne la **montre** pas.
+
+Constat annexe, vérifié et **conforme** : la sortie d'usine (`legacy/App.jsx` l. 6034) efface
+`^(app:|state:|plan:|file:|josan)` — `sb-` **n'y est pas**, donc un `WERKSRESET` ne déconnecte
+personne. C'est voulu.
+
+### ⑦ (b) LA DÉCISION, ET SON MOTIF
+
+**DÉCISION : on n'écrit PAS dans le magasin de `@supabase/auth-js`. Aucune ligne de code
+n'est touchée par ce tick.**
+**MOTIF** : la bibliothèque retire la clé elle-même au battement suivant — **mesuré trois
+fois** (①, ②, ③) plus une fois au chargement (④) — pendant que l'écran est déjà juste et que
+le réseau est déjà muet. Un `localStorage.removeItem` de notre main courrait contre le verrou
+que `auth-js` pose sur cette même clé (`navigator.locks`, `lock:sb-…-auth-token`) et
+n'achèterait rien : ni une seconde de moins d'exposition utile — le jeton est **déjà refusé
+par le serveur** —, ni un écran plus juste. Ordre de décision §3 : **le choix réversible le
+moins destructeur**, et ici le moins destructeur est de ne rien faire.
+
+### ⑧ SANTÉ, ÉCRITURES, SOL RENDU
+
+Rechargement final, session vivante, cockpit `👑 Administrator` : console `error` = **0** ·
+réseau = **150** requêtes `/rest/v1/`, `/auth/v1/`, `/storage/v1/`, **toutes en `200`**,
+**aucune 4xx/5xx** (journal `n340-reseau-final.txt`). **ZÉRO objet métier touché** : aucun
+`Speichern`, aucun `WERKSRESET`, aucun compte réactivé ni désactivé, aucun objet `P-*` créé.
+Les seules écritures du tick sont **cinq perturbations de la clé de session et sa clé de
+sauvegarde**, **toutes annulées dans le même tick** : la sauvegarde est **retirée** et
+vérifiée absente, `localStorage` est revenu à **114** entrées — son compte d'ouverture.
+Instrumentation **entièrement disparue** : `window.__P340` et `__P340B` = `undefined`,
+`window.fetch` de nouveau natif (`[native code]`). Invariants **IDENTITY** (une session morte
+ne peut pas rester une identité vivante quelque part) et **STATUS** (l'objet « session » est
+mort au serveur, mort à l'écran, et mort en magasin au battement suivant).
+
+### ⑨ ⚠ UNE FAUTE D'HYGIÈNE DE MA PART, ET ELLE EST PLUS LARGE QUE LA RÈGLE ÉCRITE
+
+J'ai pris un `browser_snapshot` **sur l'écran de connexion**. Le gestionnaire de mots de
+passe du navigateur y avait pré-rempli les deux champs : **l'identifiant et le mot de passe
+sont sortis en clair** dans la réponse de l'outil. La règle existait déjà (`RESUME` ⑤) et je
+l'ai enfreinte. **Rien n'a été écrit** : la valeur n'est allée dans aucun registre, aucun
+commit, aucune capture, aucun `RESUME`.
+
+**Mais le balayage a montré que la règle telle qu'écrite ne suffit pas.** Cinq fichiers
+d'instantanés contenaient déjà le mot de passe en clair sous
+`%LOCALAPPDATA%\JosanMarathon\browser-output\` — **et trois d'entre eux ne viennent pas de
+moi** (`12-20-27`, `12-59-32`, `13-09-26`, du worker précédent). Ils n'ont pas été produits
+par un `browser_snapshot` : **`browser_navigate` et `browser_click` écrivent un instantané
+sur disque tout seuls**, à chaque appel. Interdire le snapshot ne protège donc rien tant
+qu'un simple clic sur l'écran de connexion dépose le mot de passe dans un fichier.
+**Les cinq fichiers ont été caviardés** (contenu remplacé par la raison). Aucun n'est dans le
+dépôt, donc rien n'a jamais approché git. Balayage du `21.08` : **aucun fichier atteint**.

@@ -1917,3 +1917,40 @@ quand le fait arrivait, parce que le fait etait jete par un `catch` sans nom.
 (`auth-js` sort avant `_removeSession()` quand le rafraichissement echoue). Un declencheur
 cable sur une fonction qui echoue en silence est un declencheur absent — deuxieme correctif
 inerte du meme jour.
+
+---
+
+## Session morte — le chemin COMPLET, mesure le 22.08 (RETEST `P2` l.245)
+
+Le `n°339` a cable le declencheur qui manquait. Ce tick a mesure ce qui se passe **apres**,
+et il faut lire les deux chemins ensemble parce qu'ils ne partent pas du meme endroit.
+
+**Chemin A — personne ne lit (page oisive)**
+
+`battement d'auto-renouvellement de auth-js` → `POST /auth/v1/token?grant_type=refresh_token`
+→ **`400`** → `auth-js` retire la session **lui-meme** → evenement `SIGNED_OUT` →
+`AuthGate#onAuthStateChange` → ecran de connexion.
+**Mesure** : `400` a `32,743 s`, cle presente a `32,505 s`, absente a `33,521 s`.
+**`josan:sitzung-tot` n'est PAS emis** — la porte du `n°339` n'a pas a servir, puisqu'aucun
+`401` n'est produit : rien ne lisait. **0 requete pendant les 63 s suivantes.**
+
+**Chemin B — quelqu'un lit (cockpit ouvert)**
+
+`sGet/sSet` → `401` `42501` → `lib/sitzung-tot.js#istSitzungTot` →
+`window.storage.sitzungBeenden` → `supabase.js#sitzungBeenden` →
+`CustomEvent("josan:sitzung-tot")` → `AuthGate#beiSitzungTot` → ecran de connexion.
+**Mesure** : `400` `5,854 s` → premier `401` `6,020 s` → **evenement `6,225 s`** →
+ecran bascule et cle absente `6,255 s`. **205 ms** entre le premier refus et l'annonce.
+
+**Ce que le chemin A apprend et que le chemin B cachait** : le retrait de la cle n'appartient
+a **aucun** des deux declencheurs de l'application. Il appartient au **battement de
+`auth-js`**, qui s'execute meme quand la page est posee sur l'ecran de connexion sans que
+personne y touche : cle morte deposee a `70,526 s`, retiree a `79,959 s` — **9,43 s**, une
+seule requete en 54,4 s d'observation. Et au chargement suivant, `_recoverAndRefresh` fait le
+meme travail en une requete, **sans toucher `/rest/v1/`**.
+
+⚠ **Consequence pour la chasse au declencheur manquant** : ici il n'en manque aucun, et la
+tentation etait d'en **ajouter** un (retirer la cle nous-memes). Un declencheur ajoute
+par-dessus un effet qui se produit deja n'est pas une securite : c'est un second ecrivain sur
+une cle qui appartient a quelqu'un d'autre, et `auth-js` la protege par `navigator.locks`.
+**Verifier que l'effet manque AVANT de cabler ce qui devrait le produire.**

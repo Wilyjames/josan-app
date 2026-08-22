@@ -6159,3 +6159,39 @@ instrumentation **entierement disparue** au rechargement (`window.__v` / `__port
 
 ⚠ **RESTE, ET CE N'EST PAS DEGUISE** : le jeton mort demeure dans le `localStorage` apres le
 basculement, `signOut` ayant refuse de le retirer → `RETEST-QUEUE` `P2`.
+
+---
+
+## RETEST `P2` l.245 (22.08) — le jeton mort en magasin : BEFORE / ACTION / AFTER
+
+Ce diff **complete et corrige la reserve** ecrite a la fin du bloc `n°339` ci-dessus
+(« le jeton mort demeure dans le `localStorage` apres le basculement »). Il y demeure, oui,
+mais **pas durablement** : la mesure ci-dessous date sa disparition.
+
+**BEFORE** — production, `index-DzHlXjZb.js`, session vivante, profil `👑 Administrator`.
+`localStorage` = **114** entrees, dont `sb-uvtruhrykxkvjutbzkup-auth-token` (**1 945**
+octets, `expires_at 1787407845`). Ecran = `Profil wählen`. Console `error` 0.
+
+**ACTION** — cinq perturbations de la seule cle de session (`refresh_token` remplace par une
+chaine inerte, `expires_at` recule d'une heure), la session vivante ayant ete recopiee **dans
+le navigateur** au prealable. Aucun autre objet touche.
+
+**AFTER / EXPECTED_CHANGES**
+* la cle disparait **d'elle-meme** : `9,43 s` apres depot sur l'ecran de connexion, `1,02 s`
+  apres le `400` en page oisive, `253 ms` apres le premier `401` en page active, et
+  immediatement au chargement suivant ;
+* l'ecran passe au formulaire de connexion, message `Deine Sitzung ist abgelaufen…` quand
+  l'application savait qu'une session existait, **sans** ce message apres un rechargement
+  (regle du `n°338`) ;
+* le reseau se tait : **1** requete en 54,4 s sur l'ecran de connexion, **0** en 63 s en page
+  oisive apres bascule, **aucun `/rest/v1/`** apres un rechargement.
+
+**UNEXPECTED_CHANGES : AUCUN.** Rien d'autre n'a bouge. Verifie au sol rendu : session
+rouverte par le **vrai** formulaire (onglet `Disposition`), cle de sauvegarde **retiree** et
+controlee absente, `localStorage` de nouveau a **114** entrees — le compte d'ouverture —,
+`window.__P340`/`__P340B` `undefined`, `window.fetch` natif, console `error` **0**, **150**
+requetes `/rest\|auth\|storage/v1/` **toutes `200`**. **Zero objet metier touche.**
+
+⚠ **Portee** : morts **fabriquees** (`400` dur au premier essai). La mort **naturelle** du
+`n°339` retire la session au **second** essai, +70,5 s, soit **≈41 s** de survie de la cle.
+Meme conclusion, delais differents — les chiffres ci-dessus ne se transportent pas sur elle.

@@ -3638,3 +3638,27 @@ pas), mais il ne dure plus qu'une fraction de seconde avant que la main soit ren
 ⚠ **MONEY / MATERIAL / TIME / IDENTITY** : **non touches**. Aucun objet metier n'a ete cree,
 modifie ni supprime pendant ce tick ; les seules ecritures sont deux bascules de langue
 (`app:ui`), dont la derniere **rend** le sol (`de`).
+
+---
+
+## RETEST `P2` l.245 (22.08) — `STATUS` et `IDENTITY` sur l'objet « session »
+
+**`STATUS` — PROUVE.** Une session ne peut pas etre morte au serveur et vivante ailleurs sans
+transition tracee. Les trois lieux ont ete releves ensemble, au meme instant, toutes les
+250 ms : le **serveur** (`400` sur `/auth/v1/token`, puis `401 42501` sur `/rest/v1/`),
+l'**ecran** (formulaire de connexion + `Deine Sitzung ist abgelaufen…`) et le **magasin**
+(presence de `sb-…-auth-token`). Ils convergent : `1,02 s` d'ecart en page oisive, `253 ms` en
+page active, `9,43 s` quand la cle est deposee sur l'ecran de connexion deja affiche,
+**immediatement** au chargement suivant. **Aucun etat mixte durable.**
+
+**`IDENTITY` — PROUVE.** Le jeton mort ne fabrique pas une seconde identite : pendant qu'il
+est encore en magasin, **aucune** requete ne part avec lui (1 requete en 54,4 s, et c'est le
+renouvellement qui echoue), **aucun** ecran ne le lit — le seul autre lecteur,
+`DiagnoseView#speicherSnapshot`, n'en tire que des octets et des noms de cles — et la
+connexion suivante l'**ecrase** par une session neuve (`expires_at 1787409144`,
+`refresh_token` different) au lieu de coexister avec lui.
+
+⚠ **MONEY / MATERIAL / TIME / SINGLE_SOURCE** : **non touches**. Aucun objet metier cree,
+modifie ni supprime ; les seules ecritures du tick sont cinq perturbations de la cle de
+session et sa sauvegarde, **toutes annulees dans le meme tick** (`localStorage` revenu a ses
+**114** entrees d'ouverture).
