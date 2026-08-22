@@ -1748,3 +1748,41 @@ Stundensatz hinterlegt », « Keine Unterkunft zugeordnet ». Ce sont des trous 
 **Stammdaten**, pas de semaine — d'où leur identité d'une semaine à l'autre.
 *Conséquence de lignage* : aucun euro d'économie n'est annoncé nulle part, et
 `MONEY` est tenu **par un refus de calculer**, pas par un calcul juste.
+
+---
+
+## TEST 64 (22.08) — « combien est encore dehors » : une seule autorité, quatre lecteurs
+
+**FAIT** : la quantité d'un article encore **dehors** sur une Baustelle donnée.
+
+**SOURCE AUTORITAIRE** : `material/logic.js#artikelStand(artikel, bewegungen)`
+→ `stand.jeBaustelle[<baustelle>]`. C'est elle qui décide, et elle est calculée
+à partir des mouvements, jamais stockée.
+
+**ÉCRIVAINS** : `repository.js#bewegungBuchen` (Ausgabe / Rückgabe) ·
+`#ausgabeStornieren` · `#fehlschlagVerbuchen` · `#uebergabeBestaetigen` ·
+`#transferBuchen`. Tous poussent des **écritures compensatoires séparées** ; un
+retour n'efface jamais la sortie.
+
+**LECTEURS, ET LE POINT QUI COMPTE — ILS LISENT TOUS LA MÊME** :
+
+| lecteur | où | mesuré le 22.08 |
+|---|---|---|
+| la **porte** du Storno | `repository.js` l. 580-584 — plafond `Math.min(zahl(alt.menge), draussen)`, refus `Nichts mehr draußen` si 0 | rendu **1** |
+| l'**annonce** du Storno | `MaterialVerfolgung.jsx` l. 304 → `logic.js#stornoReichweite` | annoncé **1** (« `P-TEST40-Kegel · 1 Stück · T12-A` ») |
+| la **fiche article** | `artikelStand` | `4 draußen` → `3 draußen` |
+| l'**aperçu Echtzeit** + KPI | `logic.js#echtzeitUebersicht` | `MENGE DRAUSSEN 4 → 3` |
+
+**CE QUE LA MESURE ÉTABLIT** : l'annonce et la porte ne sont pas deux calculs
+qui s'accordent par chance — c'est l'acquis du `n°314` (« l'annonce lit
+exactement la même autorité que la porte, calcul pour calcul »), et il est
+**re-vérifié vivant** ici : le nombre annoncé dans la boîte (`1`) est le nombre
+rendu au Lager (`1`) est le nombre retiré à `draußen` (`4 → 3`).
+**Aucune autorité concurrente n'a été trouvée sur ce fait.**
+
+**FAIT VOISIN, AUTORITÉ DISTINCTE, ET IL NE FAUT PAS LES CONFONDRE** : « depuis
+quand est-ce dehors » (`seit`) n'est **pas** dérivé de `artikelStand` mais de
+l'horodatage des Ausgaben (`seitFuerMenge`). C'est pourquoi le Storno + re-semis
+du 22.08 laisse la **quantité** identique (`4 draußen`) tout en déplaçant la
+**date** (`seit 21.08` → `seit 22.08`) : deux faits, deux autorités, et le
+second est celui qui arme la branche `alter` du `n°308`.

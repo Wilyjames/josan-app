@@ -5609,3 +5609,55 @@ d'heure ou de stock n'a été touché, et aucune de leurs clés n'a bougé.
 ```
 
 **Deux lignes portent leur `→`, trois n'en portent pas.** C'est ce contraste, dans le même `title`, qui rend l'omission **lisible** au lieu de la rendre trompeuse : le lecteur voit qu'une solution existe ici et pas là. La ligne `kein Fahrer` n'en portera **jamais** — `fahrerKandidaten` n'est pas passé (arête morte ③).
+
+---
+
+## TEST 64 — ANNULATION D'UNE SORTIE (22.08, profil Materialwirtschaft)
+
+**BEFORE** — `P-TEST40-Kegel` (`M-DAFD86`), profil Materialwirtschaft,
+`index-tdP2rsjq.js` :
+`6 im Lager · 4 draußen` · `Bestand gesamt: 10` · KPI `ARTIKEL DRAUSSEN 1 /
+BAUSTELLEN 2 / MENGE DRAUSSEN 4 / ÜBERFÄLLIG 0` · `ECHTZEIT-ÜBERSICHT (30)` ·
+`JOURNAL — MATERIALBEWEGUNGEN (117)` · `VORSCHLÄGE DES RADARS (0)` ·
+deux positions ouvertes : `T12-A · 1 · seit 21.08.2026 · T4-MA-STORNO` (cible)
+et `T12-C · 3 · seit 20.08.2026 · Alex Nguefack` (témoin).
+
+**ACTION 1** — `✕ Ganze Position stornieren` sur `T12-A`, motif
+`P-K64-20260822-001 Baustelle T12-A storniert - Material nie abgeholt`.
+
+**AFTER 1** :
+`7 im Lager · 3 draußen` · `gesamt 10` · KPI `1 / 1 / 3 / 0` ·
+`ECHTZEIT (29)` · `JOURNAL (118)` · position `T12-C` **identique** ·
+position `T12-A` **absente**.
+
+**EXPECTED_CHANGES** — tous constatés :
+`im Lager +1` · `draußen −1` · `BAUSTELLEN MIT MATERIAL −1` · `ECHTZEIT −1`
+(la ligne `T12-A · 1 · ZUGEWIESEN` sort de la vue live) · `JOURNAL +1` (la
+compensation) · l'Ausgabe d'origine passe à `wchip red :: storniert` au Journal
+et à `storniert` en colonne STATUS du `Verlauf` · la ligne Lager de l'aperçu
+passe de `6 · Ausgabe · 21.08.2026 · IM LAGER` à `7 · Rückgabe · 22.08.2026 ·
+ZURÜCK IM LAGER`.
+
+**UNEXPECTED_CHANGES** — **un seul, et il n'est pas applicatif** : la ligne de
+plan (Mosaik) `P-TEST40-Kegel · 0 · T12-A · 15.02.2027` a changé de porteur et
+de statut, `T4-MA-STORNO / BEI MITARBEITER` → `Lager / IM LAGER`. C'est
+`materialPlanStatus` qui relit l'état réel du magasin pour une cellule de plan à
+menge 0 — **conséquence correcte et attendue** du retour au stock, notée ici
+parce qu'une valeur a bougé sur une ligne que le geste ne visait pas.
+
+**ACTION 2** (réparation de la dette, même tick) — `➡ Materialausgabe starten` :
+`T12-A` / `1` / `direkt` / `T4-MA-STORNO` / `einsatzbereit`, notiz
+`P-RETEST-L7-20260822-001 …`.
+
+**AFTER 2 = ÉTAT A** : `6 im Lager · 4 draußen` · `gesamt 10` ·
+KPI `1 / 2 / 4 / 0` · `ECHTZEIT (30)` · `VORSCHLÄGE (0)` · position `T12-C`
+toujours identique · position `T12-A` de retour, `seit 22.08.2026` (la seule
+valeur qui ne revient pas, et elle est écrite partout).
+
+**ÉCRITURES** — 7 `PATCH`, zéro `POST`/`PUT`/`DELETE`, 2 514 `GET`,
+2 521 × `[200]`, zéro 4xx/5xx :
+`state:dispoprofiles` v3484 (changement de profil) ·
+`state:material` v178 (Storno) · `state:eventlog_archiv` v285 ·
+`state:eventlog` v874 · `state:notifv2` v994 ·
+`state:material` v179 (re-semis) · `state:notifv2` v995.
+Verrou optimiste **sans trou** : `state:material` 178 → 179 → 180.

@@ -537,7 +537,13 @@ transfert · Ausgabe `T8-BAU-KASKADE` 1 par transfert · Rückgabe
 mouvements demeurent au Journal : c'est de l'**historique**, et
 l'historique ne se supprime pas.
 
-**Corrélation `P-RETEST-L7-20260821-002` — ⚠ SEMIS VIVANT, À NE PAS RENDRE
+**Corrélation `P-RETEST-L7-20260821-002` — ⛔ PÉRIMÉE LE 22.08 : CE SEMIS A ÉTÉ
+DÉTRUIT PAR LE STORNO DU TEST 64, PUIS RE-SEMÉ SOUS `P-RETEST-L7-20260822-001`.
+LA DATE DE SORTIE EST LE 29.08.2026, PLUS LE 28.08. Tout ce qui suit décrit le
+semis d'origine et n'est gardé que comme historique — l'entrée qui fait foi est
+en FIN DE FICHIER (« ⚠ `P-RETEST-L7-20260821-002` — DÉTRUIT LE 22.08 »).**
+
+*(historique, état du 21.08)* **⚠ SEMIS VIVANT, À NE PAS RENDRE
 AVANT LE 28.08.2026.**
 Objet : Ausgabe `P-TEST40-Kegel · 1 · T12-A · empfänger T4-MA-STORNO ·
 einsatzbereit`, Notiz `P-RETEST-L7-20260821-002 Saat fuer Zweig alter -
@@ -579,8 +585,10 @@ coup (aucun « Vorschlag übernommen » à la cloche). Réutilisable.
 - **ÉTAT : RETIRÉ.** Supprimé par le `×` de la position (`button.edp-del`), re-mesuré :
   `📦 0 Positionen · KW 33`, `T8-BAU-KASKADE` = « Kein Material erfasst. ». **Rien à nettoyer.**
 - ⚠ **NE PAS CONFONDRE avec `P-TEST40-Kegel · 1 · T12-A`**, qui reste **volontairement dehors**
-  jusqu'à la mesure du **28.08.2026** (RETEST l.7, branche `alter`). Intact et re-vérifié ce
+  jusqu'à la mesure du ~~28.08.2026~~ **29.08.2026** (RETEST l.7, branche `alter`). Intact et re-vérifié ce
   tick : `RÜCKGABEN OFFEN (2)`, `T12-A · 1 draußen · seit 21.08.2026 · T4-MA-STORNO`.
+  ⛔ **22.08 : cette sortie-là a été détruite par le Storno du TEST 64 et RE-SEMÉE le
+  22.08 sous `P-RETEST-L7-20260822-001` — `seit 22.08.2026`, sortie au 29.08.**
 - **Trace de l'écriture** : `plan:week:10.08-16.08.26` v`246 → 251` (5 `PATCH`), contenu final
   identique au contenu initial.
 
@@ -1120,3 +1128,77 @@ repository refuse le doublon de nom, insensible à la casse — `n°70`).
 fermé sur `state:verwaltung` **v142** et `app:stammdaten` **v298** : les quatre
 écritures qui séparent v142 de v146 sont **toutes les miennes**, toutes sur
 l'objet `P-*`, et **aucune dérive hors campagne** n'a été observée.
+
+---
+
+## `P-K64-20260822-001` — TEST 64 (annulation d'une sortie), 22.08.2026
+
+**Objet visé, PRÉEXISTANT** : Ausgabe `P-TEST40-Kegel · 1 · T12-A ·
+empfänger T4-MA-STORNO · einsatzbereit`, posée le **21.08.2026 05:23**, notiz
+`P-RETEST-L7-20260821-002 Saat fuer Zweig alter - NICHT zurueckgeben vor
+28.08.2026`. **Non créée par ce tick.**
+
+**Objets écrits par ce tick — deux mouvements, tous deux au Journal :**
+
+1. `↩ Rückgabe · P-TEST40-Kegel · 1 · T12-A → Lager`, **22.08.2026 02:46**,
+   `quelle: "storno"`, `stornoVon: <id de l'Ausgabe du 21.08>`, notiz
+   « Storno der Ausgabe — **P-K64-20260822-001** Baustelle T12-A storniert -
+   Material nie abgeholt », `wer: wilfried_r@yahoo.fr`. **C'est la
+   compensation du Storno.**
+2. `➡ Ausgabe · P-TEST40-Kegel · 1 · T12-A · T4-MA-STORNO`, **22.08.2026
+   ~02:53**, notiz `P-RETEST-L7-20260822-001 Saat fuer Zweig alter NEU GESETZT
+   - alte Saat vom 21.08 durch TEST 64 storniert - NICHT zurueckgeben vor
+   29.08.2026`. **C'est le RE-SEMIS** (voir ci-dessous).
+
+L'Ausgabe d'origine **reste** au Journal, marquée `storniert` : l'historique ne
+se supprime pas.
+
+**Solde net du tick sur le stock : ZÉRO.** `6 im Lager · 4 draußen` à
+l'ouverture, `6 im Lager · 4 draußen` à la fermeture, `gesamt 10` immobile.
+
+## ⚠ `P-RETEST-L7-20260821-002` — DÉTRUIT LE 22.08, RE-SEMÉ SOUS `P-RETEST-L7-20260822-001`
+
+**Ce qui s'est passé.** Le TEST 64 a choisi comme cible la seule position d'une
+Baustelle à Einsatz ouvert — et c'était **le semis armé de la branche `alter`**
+du `n°308` (file `P2` l.7, Wortlaut 163). Le Storno l'a annulée. **Faute du
+tick, pas découverte.**
+
+**Ce qui a été fait, dans le même tick, par le chemin applicatif réel** : fiche
+article → `➡ Materialausgabe starten` → `T12-A` / `1` / `direkt` /
+`T4-MA-STORNO` / `einsatzbereit`, notiz `P-RETEST-L7-20260822-001 …`. Toast
+**« ✓ Ausgegeben an T12-A · 1 »**. Position re-mesurée :
+`🚧 T12-A · 1 draußen · **seit 22.08.2026** · 👤 noch bei T4-MA-STORNO · 1`.
+
+**CE QUI CHANGE, ET C'EST LA SEULE CHOSE :**
+
+| | avant | après |
+|---|---|---|
+| corrélation | `P-RETEST-L7-20260821-002` | **`P-RETEST-L7-20260822-001`** |
+| posée le | 21.08.2026 05:23 | **22.08.2026 ~02:53** |
+| **date de sortie de la branche `alter`** | **28.08.2026 après 05:23** | **29.08.2026 après ~02:53** |
+
+Tout le reste est identique : même article, même Baustelle (`T12-A`, Einsatz
+**ouvert au 15.02.2027**, donc `einsatzVorbei = false` en permanence), même
+destinataire, même menge, `direkt`. Le SOLL du 29.08 est inchangé mot pour mot :
+`⏰ ÜBERFÄLLIG`, `VORSCHLÄGE DES RADARS (1)`, `detail` = « `1 noch draußen —
+seit über 7 Tagen draußen (Einsatz läuft noch).` », **et AUCUNE notification au
+salarié**.
+
+**LA CIBLE N'EST PAS BRÛLÉE.** `repository.js#ausgabeStornieren` (l. 573-603)
+écrit `bewegungen`, `audit`, `logEreignis` — et **ne touche jamais**
+`vorschlagEntscheiden`. La clé `rueckgabe_faellig|P-TEST40-Kegel|t12-a` n'a donc
+pas été consommée. Vérifié à l'écran **après** le re-semis :
+`VORSCHLÄGE DES RADARS (0)` · « Keine offenen Vorschläge — alles im grünen
+Bereich. »
+
+**NETTOYAGE, APRÈS LA MESURE DU 29.08 — inchangé** : Rückgabe par
+`↩ Zurücknehmen / Details` **de la position `T12-A`**, **JAMAIS** par
+`✓ Rückgabe-Prozess öffnen` de la carte du Vorschlag (voir `Q11`).
+
+**⚠ SECONDE ARME, NATIVE, QUI NE COÛTE RIEN.** La position `T12-C`
+(`P-TEST40-Kegel`, **3** pièces chez **Alex Nguefack**, dehors depuis le
+**20.08.2026 12:44**, Einsatz ouvert au **17.02.2027**) franchit sept jours le
+**27.08.2026 12:44** — **deux jours AVANT** le semis re-posé, et sans qu'aucun
+objet ait été fabriqué. Le worker du 27.08 peut jouer la branche `alter` sur
+elle. ⚠ Ne rien lui faire d'ici là : elle est **aussi** le témoin de la clause
+⑤ du TEST 64 et de la `RETEST-QUEUE` l.7.

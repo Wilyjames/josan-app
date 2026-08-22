@@ -1471,3 +1471,29 @@ tableau ci-dessus ne prouverait que du silence) : `clic 🧠 Assistent` →
 `setFreiOpen` → `kandidatenBefund` → `gesperrt{anzahl, personen, nachCode}` →
 panneau → `⛔ Gesperrt: 69 · Dokument 69 · abwesend 1` + **10 noms motivés** +
 `… 59 weitere`. Le fil du `n°325` **conduit**, du geste jusqu'au texte.
+
+---
+
+## TEST 64 — LE STORNO D'UNE AUSGABE : GESTE → EFFET (22.08, mesuré de bout en bout)
+
+| étage | ce qui se passe | mesuré |
+|---|---|---|
+| geste | `📷 QR-Verfolgung › 📊 Übersicht` → carte de position → `✕ Ganze Position stornieren` | bouton présent **sous Materialwirtschaft** (2×, une par position) ; le Storno **par remise** du Journal, lui, est gardé `admin` → `↩ Storno` = **0** dans ce profil |
+| garde | `MaterialVerfolgung.jsx#ausgabeStornieren` l. 304-309 : `stornoReichweite` **avant** la question — rien à storner ⇒ refus **avant** de faire taper un motif | boîte ouverte, cible nommée : « 1× Ausgabe: • 21.08.2026, 05:23 · 1 · T4-MA-STORNO » |
+| motif | `frage({eingabe:{pflicht:true}})` — le bouton reste fermé tant que le motif est vide **après `trim`** | `""` → `disabled:true` · `"   "` → `disabled:true` · motif → `disabled:false` |
+| cible relue | l. 346 : `stornoReichweite(...).kandidaten` **relu à la seconde du oui**, pas au rendu | 1 cible, 1 appel |
+| commande | `hooks.js#ausgabeStornieren` → `material/repository.js#ausgabeStornieren` l. 573-603 | — |
+| écriture | `bewegungen` : l'Ausgabe passe `storniert:true` + `storniertGrund/Von/Ts` ; une `rueckgabe` neuve est poussée avec `quelle:"storno"` et `stornoVon:<id>` ; `audit` reçoit `ausgabe_storniert` | `state:material` **v178** |
+| événement | `logEreignis({domaene:"material", aktion:"ausgabe_storniert", vorher:"auf Baustelle", nachher:"storniert"})` | `state:eventlog` **v874** + `state:eventlog_archiv` **v285** |
+| notification | dérivée de l'événement | `state:notifv2` **v994** |
+| consommateur 1 | Journal (`tab journal`) | ligne d'origine **présente** + `wchip red :: storniert` ; compensation + `wchip amber :: Storno-Rückbuchung` ; compte **117 → 118** |
+| consommateur 2 | `Verlauf` (`logic.js#materialDokumentVerlauf` l. 205-211, `b.storniert ? "storniert"`) | colonne STATUS = **`storniert`** |
+| consommateur 3 | fiche article (`artikelStand`) | `6 im Lager · 4 draußen` → **`7 · 3`**, `gesamt 10` immobile |
+| consommateur 4 | KPI + `ECHTZEIT-ÜBERSICHT` (`logic.js#echtzeitUebersicht`) | `MENGE DRAUSSEN 4→3`, `BAUSTELLEN 2→1`, `(30)→(29)` |
+| **non-consommateur, et c'est prouvé** | les **Vorschläge** | `ausgabeStornieren` **ne touche jamais** `vorschlagEntscheiden` : la clé `rueckgabe_faellig|<artikel>|<baustelle>` n'est **pas** consommée. Re-mesuré après re-semis : `VORSCHLÄGE DES RADARS (0)`, « Keine offenen Vorschläge ». **C'est la différence exacte avec le piège du `✓ Rückgabe-Prozess öffnen`, qui brûle la cible pour toujours.** |
+
+**CE QUE CE CHEMIN ÉTABLIT POUR LA CHASSE À LA FAMILLE (iii).** Le déclencheur
+existe et il est atteint : le geste d'écran appelle bien l'action métier
+(acquis du `n°147`, re-vérifié — l'audit, le `quelle:"storno"` et le
+`stornoVon` sont tous les trois présents dans la donnée écrite), et **quatre**
+consommateurs distincts rendent l'effet. Aucun maillon muet sur ce chemin.

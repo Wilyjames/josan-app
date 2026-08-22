@@ -3236,3 +3236,41 @@ surfaces, pas quatre.
 **`MONEY` — immobile, et gardé par un refus.** L'optimiseur rend **0 / 23** dans toute la production et n'annonce **aucun** gain : `bewertbarkeit` interdit de comparer des Schichten au coût troué. Un euro imaginaire est un euro inventé ; il n'y en a pas.
 
 **`TIME`, `MATERIAL`** — hors périmètre, **zéro écriture** (3 283 requêtes, **3 283 `GET`**, aucun `PATCH`).
+
+---
+
+## TEST 64 — ANNULATION D'UNE SORTIE (22.08) · invariants touchés
+
+**`MATERIAL` — LEVÉ, ET C'EST L'INVARIANT CENTRAL DU TEST.**
+`stock0 + entrées − sorties + retours = stock1`, vérifié aux deux gestes du
+tick et au total :
+Storno → `6 im Lager + 1 = 7`, `draußen 4 − 1 = 3`, **`gesamt 10` immobile** ;
+re-semis → `7 − 1 = 6`, `draußen 3 + 1 = 4`, **`gesamt 10` immobile**.
+Le matériel n'est ni créé ni détruit par une annulation : il **change de côté**,
+et la compensation est une écriture séparée qui porte son lien
+(`quelle:"storno"`, `stornoVon`).
+
+**`STATUS` — LEVÉ PAR LE FAIT QUE RIEN N'EST EFFACÉ.**
+L'objet ne peut pas être « sorti ici et annulé là » sans transition tracée : la
+transition **est** l'écriture. L'Ausgabe d'origine reste en place, marquée
+`storniert` sur **deux** surfaces (Journal `wchip red`, Verlauf colonne STATUS),
+et la compensation qui la neutralise porte sa date, son motif et son auteur.
+Contre-épreuve de la même clause : les cinq autres Ausgaben ouvertes du même
+article rendent `chips: []` — aucune n'a changé de statut.
+
+**`IDENTITY` — LEVÉ PAR LE CAS QUI POUVAIT LE CONTREDIRE.**
+Deux positions du même article, deux porteurs (`T4-MA-STORNO` et
+`Alex Nguefack`). Le geste a nommé **son** porteur avant d'agir (« 1× Ausgabe:
+• 21.08.2026, 05:23 · 1 · **T4-MA-STORNO** ») et n'a touché que lui ; le témoin
+`T12-C · 3 · Alex Nguefack` est identique avant et après. C'est exactement le
+défaut que le `n°261` avait fermé, re-mesuré vivant.
+
+**`SINGLE_SOURCE` — LEVÉ, ET IL L'EST PAR CONSTRUCTION ICI.**
+Le plafond de la menge rendue est calculé **une fois** (`repository.js` l. 583,
+`Math.min(zahl(alt.menge), draussen)`) et l'écran lit la **même** autorité pour
+son annonce (`stornoReichweite`, l. 304) — acquis du `n°314`, re-vérifié :
+l'annonce « 1 Stück » et la quantité rendue « 1 » sont le même nombre, pas deux
+calculs qui s'accordent.
+
+**`MONEY`, `TIME` — hors périmètre et immobiles.** Aucune ligne de paie, aucune
+heure touchée ; aucun euro n'apparaît sur ce chemin.

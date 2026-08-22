@@ -3726,3 +3726,47 @@ verwaltung#maPlanbar (régime auch_fehlend, 5 Pflicht — décision de Wilfrid)
 **Arête morte ③ — un paramètre que l'appelant n'envoie pas.** `bereitschaft.js` l.102-106 sait écrire `→ möglich: X, Y` à partir de `fahrerKandidaten` ; l'appel `App.jsx` l.3259-3266 **ne le passe pas**. Lu à l'écran : `• kein Fahrer mit einsetzbarem Fahrzeug`, sans `→`. C'est la **4ᵉ occurrence** du défaut que la revue Wortlaut **(128)** avait nommé et fermé **trois** fois (`ersatzKandidaten`, `unterkunftFrei`, `material.problem`).
 
 **Arête vérifiée en passant.** `planungsAssistent#tuerLage` l.312-315 → `geplanteSchicht` (`n°177`) : une Schicht **stornierte** ne rend personne `busy`. C'est cette arête, et elle seule, qui produit `⛔ 69` le mercredi contre `⛔ 67` le jeudi pour **les mêmes deux hommes**.
+
+---
+
+## TEST 64 (22.08) — arêtes établies par la mesure, pas supposées
+
+Chaque arête ci-dessous a été **traversée à l'écran** ce tick ; aucune n'est
+ajoutée « par prudence ».
+
+```
+MaterialVerfolgung.jsx#ausgabeStornieren (l. 296-356, site POSITION, sans garde admin)
+  ├─→ logic.js#stornoReichweite ............... (annonce ET cible, relue au oui)
+  └─→ hooks.js#ausgabeStornieren
+        └─→ repository.js#ausgabeStornieren (l. 573-603)
+              ├─→ artikelStand ............... plafond `Math.min(menge, draussen)`
+              ├─→ bewegungen[] ............... Ausgabe.storniert=true + rueckgabe{quelle:"storno", stornoVon}
+              ├─→ audit[] .................... aktion "ausgabe_storniert"
+              ├─→ sSet(state:material) ....... v178
+              └─→ logEreignis ................ state:eventlog v874 · state:eventlog_archiv v285
+                    └─→ notifv2 v994
+
+consommateurs traversés (4) :
+  bewegungen ─→ Journal (tab journal) ................... chip `wchip red :: storniert` + `Storno-Rückbuchung`
+  bewegungen ─→ logic.js#materialDokumentVerlauf (l.205-211) ─→ Verlauf ... colonne STATUS = `storniert`
+  bewegungen ─→ artikelStand ─→ fiche article ........... `6·4` → `7·3`, gesamt 10
+  bewegungen ─→ logic.js#echtzeitUebersicht ─→ KPI + ECHTZEIT ... `4→3`, `2→1`, `(30)→(29)`
+                                            └─→ materialPlanStatus ... la cellule de plan T12-A repasse `Lager / IM LAGER`
+
+NON-arête, ÉTABLIE PAR LECTURE DU CODE ET VÉRIFIÉE À L'ÉCRAN :
+  ausgabeStornieren  ─✗→  vorschlagEntscheiden
+  (la clé `rueckgabe_faellig|<artikel>|<baustelle>` n'est PAS consommée ;
+   `VORSCHLÄGE DES RADARS (0)` re-mesuré après le re-semis)
+
+ARÊTE DE DROITS, mesurée dans les deux sens :
+  roles.js#istAdmin (= master||chefin, n°304/Wortlaut 161)
+    ─→ MaterialVerfolgung.jsx l. 970 `↩ Storno` (par REMISE) ...... ABSENT sous `material`
+    ─→ MaterialVerfolgung.jsx l. 688 `✕ Ganze Position stornieren` . PRÉSENT sous `material` (aucune garde)
+```
+
+**CE QUE CETTE TOPOLOGIE APPREND POUR LA SUITE.** Le profil
+`Materialwirtschaft` a **une seule** granularité de Storno : la position. Toute
+unité future qui exigerait d'annuler **une remise parmi plusieurs sur la même
+position, dans ce profil** butera sur l'arête de droits ci-dessus — ce n'est pas
+un défaut connu, c'est une contrainte de terrain à connaître avant de promettre
+une preuve.

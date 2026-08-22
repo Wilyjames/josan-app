@@ -1624,3 +1624,35 @@ identiques à celles du tick précédent.
 ### TRAVERSÉE D'IMPACT — CE QUI RESTE VALIDE
 
 Aucune ligne de `src/` applicatif n'a été modifiée : **aucun `PASS` ne devient `STALE`**. Le `n°325` est **renforcé** — son 4ᵉ consommateur est désormais joué. Le `n°177` (« une Schicht annulée ne rend personne occupé ») est **rejoué incidemment** et vérifié par le différentiel 69/67. Le `n°75` est hors chemin, inchangé.
+
+---
+
+## TEST 64 — ANNULATION D'UNE SORTIE (22.08, profil Materialwirtschaft)
+
+| unité | type | verdict | fraîcheur | commit | build | profils | fonctions/nœuds | fingerprint | preuve écran | mesuré le |
+|---|---|---|---|---|---|---|---|---|---|---|
+| TEST 64 · clause ① « motif obligatoire » | TEST | **PASS-JOUE** | `FRESH` | commit de ce tick | `index-tdP2rsjq.js` | **Materialwirtschaft** | `MaterialVerfolgung.jsx#ausgabeStornieren` (l. 296-356) · `frage({eingabe:{pflicht:true}})` · `material/logic.js#stornoReichweite` | position `P-TEST40-Kegel · T12-A · 1 · T4-MA-STORNO`, Ausgabe du 21.08 05:23 | différentiel à l'attribut : `""` → `disabled:true` · `"   "` → `disabled:true` · motif réel → `disabled:false` ; la boîte nomme sa cible (« 1× Ausgabe: • 21.08.2026, 05:23 · 1 · T4-MA-STORNO ») | 2026-08-22 |
+| TEST 64 · clause ② « retour au stock » | TEST | **PASS-JOUE** | `FRESH` | commit de ce tick | `index-tdP2rsjq.js` | **Materialwirtschaft** | `material/repository.js#ausgabeStornieren` (l. 573-603) · `#artikelStand` · `logic.js#echtzeitUebersicht` · `Kpi` | `P-TEST40-Kegel` (`M-DAFD86`), gesamt 10 | fiche `6 im Lager · 4 draußen` → **`7 im Lager · 3 draußen`**, `gesamt 10` immobile ; KPI `MENGE DRAUSSEN` 4→3, `BAUSTELLEN` 2→1 ; `ECHTZEIT (30)→(29)` ; toast `.toast ok` « ✓ Ausgabe storniert — Material zurück im Lager » | 2026-08-22 |
+| TEST 64 · clause ③ « l'Ausgabe reste visible ET marquée » | TEST | **PASS-JOUE** | `FRESH` | commit de ce tick | `index-tdP2rsjq.js` | **Materialwirtschaft** | `repository#ausgabeStornieren` (`storniert:true`) · `logic.js#materialDokumentVerlauf` (l. 205-211) · Journal `MaterialVerfolgung.jsx` tab `journal` | l'Ausgabe du 21.08 05:23 garde son texte de semis | **deux surfaces** — Journal : ligne d'origine présente + `wchip red :: storniert` ; Verlauf : colonne STATUS = **`storniert`** | 2026-08-22 |
+| TEST 64 · clause ④ « date, heure, motif, auteur » | TEST | **PASS-JOUE** | `FRESH` | commit de ce tick | `index-tdP2rsjq.js` | **Materialwirtschaft** | `repository#ausgabeStornieren` → `rueck.notiz` + `wer` + `ts` · `logEreignis` · `zeitLang` | corrélation `P-K64-20260822-001` | `22.08.2026, 02:46` · `↩ Rückgabe · 1 · T12-A → Lager` · « Storno der Ausgabe — P-K64-20260822-001 Baustelle T12-A storniert - Material nie abgeholt » · **erfasst von `wilfried_r@yahoo.fr`** · `wchip amber :: Storno-Rückbuchung` | 2026-08-22 |
+| TEST 64 · clause ⑤ « frappe la sortie visée, pas une autre » | TEST | **PASS-JOUE** | `FRESH` | commit de ce tick | `index-tdP2rsjq.js` | **Materialwirtschaft** | `logic.js#stornoReichweite` (cible relue à la seconde du oui) · `repository#ausgabeStornieren` plafonné à `draußen` | deux positions ouvertes du même article : `T12-A · 1` (cible) et `T12-C · 3` (témoin) | Journal **117 → 118** (+1) · **une seule** ligne datée du 22.08 · balayage des **33** `➡ Ausgabe` du Kegel : **5** `storniert` dont **4 antérieures**, les 5 autres ouvertes en `chips: []` · témoin **identique** `T12-C · 3 draußen · seit 20.08.2026 · Alex Nguefack · 3` | 2026-08-22 |
+
+### TRAVERSÉE D'IMPACT — CE QUI RESTE VALIDE
+
+**Aucun fichier de `src/` n'a été modifié** — applicatif ou banc. Donc **aucun
+`PASS` antérieur ne devient `STALE`**. Renforcés en passant, sans être rejoués
+pour eux-mêmes : le `n°261` (la boîte nomme sa portée, remise par remise — vu
+vivant), le `n°147` (le bouton appelle bien l'action métier : l'audit, le
+`quelle:"storno"` et le `stornoVon` sont tous là), le `n°304` (`istAdmin` garde
+le Storno **par remise** hors du profil Materialwirtschaft, et c'est mesuré :
+`↩ Storno` = 0).
+
+### CE QUE LA PREUVE N'ÉTABLIT PAS
+
+Le Storno joué porte sur une position à **une seule** Ausgabe ouverte. Le cas
+« plusieurs remises ouvertes sur la même position, une seule à annuler » n'est
+**pas** jouable dans le profil que le TEST nomme : la seule porte de ce profil
+est le Storno **par position**, qui les ferme toutes (et le dit avant le geste).
+La granularité par remise existe (`↩ Storno` du Journal) mais est gardée
+`admin`. Ce n'est pas une clause du TEST 64 — l'énoncé demande que l'annulation
+frappe **la sortie visée**, et la sortie visée a été nommée puis frappée seule.
