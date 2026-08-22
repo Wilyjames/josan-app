@@ -36264,3 +36264,145 @@ ce tick.
  - **Le profil est laissé sur `👑 Administrator`** et non remis au sélecteur de
    profils : le bouton `Profil wechseln` n'était pas atteignable sans déplier le
    menu, et rien ne justifiait des clics de plus. Aucun `Abmelden`.
+
+---
+
+## RETEST `P2` (l.237) — **LOT L208 : L'ALLEMAND EST LA CLÉ, DONC UN SEUL BALAYAGE SUFFIT**
+
+**Curseur du 22.08 (4ᵉ tick du jour), mode `RETEST`.** Ligne de file l.237, lue verbatim :
+« LOT 2 de la relecture des signes : 579 candidats restants, dont environ un sur dix est
+CORRECT ». Mesure de départ sur `index-Bw_vlR4p.js` **après** déploiement (mesure initiale sur
+`index-Dup_SAIo.js`), profil `👑 Administrator`, Version ID `5dff1924-8309-4df1-bc6c-ecfce439c510`.
+
+### ① LA MÉTHODE CHANGE, ET C'EST LE CŒUR DU TICK
+
+Le lot 1 avait balayé 79 écrans **quatre fois**, une fois par langue, pour 54 valeurs. Ce lot-ci
+part d'un fait que personne n'avait exploité : **l'application est allemande à la source, donc en
+`de` un écran rend LA CLÉ elle-même**. Un seul balayage dit alors quelles clés une surface peint,
+et les quatre traductions suivent par construction. Le temps épargné a été **remis dans la
+profondeur et dans l'attente** :
+
+- **98 surfaces** au lieu de 79 : les onglets internes des modules denses (`Leistungsnachweise`
+  ×10, `Lohn (automatisch)` ×7, `Material`, `Kraftstoff`, `Datencenter`, `Unterkunft`, `Notation`)
+  **et la VUE COLLABORATEUR**, que le lot 1 n'avait jamais balayée ;
+- **950 ms puis 800 ms, DEUX captures par surface**, là où le lot 1 attendait 320 ms et l'avait
+  payé (leçon `EXTENSION` du lot 1) ;
+- les attributs **`title`, `aria-label`, `placeholder`** lus en plus du texte : une infobulle est
+  rendue elle aussi.
+
+**Rendu : 110 valeurs vues, contre 62 au lot 1 — sur un plafond déjà plus bas.**
+
+### ② CE QUE LA RELECTURE A DONNÉ
+
+Les 110 ont été relues **une par une, à la main**. **99 étaient fausses, 11 étaient JUSTES** :
+cinq déjà pinnées au lot 1, et **six nouvelles** — `tr Gelirler`, `tr Kontrol edilmeli`,
+`fr le clic annule` (un présent, pas un participe : la trappe `nomme → nommé` du `n°337` en
+personne), `tr PERFORMANS KAYITLARI HER HAFTA` et `tr SIFIRLA` (majuscules **exactes** de
+`kayıtları` et `sıfırla`, le `ı` sans point se majuscule en `I`), `pl MOJA HISTORIA`. Elles sont
+**pinnées au banc** (`⑰`) avec l'exigence qu'elles ne portent **aucun** signe.
+
+**Deux jugements dits plutôt que cachés** : `ro « factura »` est **laissé tel quel** dans
+« dovada prestației, factura, bon de combustibil » — « factura » (article défini) et « factură »
+sont deux mots roumains réels, et la phrase commence déjà par une forme définie ; le reste de la
+phrase est corrigé, ce mot non. Même refus qu'au `n°337` : **la méthode détecte, elle ne corrige
+pas**.
+
+**Garde-fou d'écriture** : l'applicateur refuse toute valeur neuve dont le retrait des signes ne
+redonne pas l'ancienne (aux apostrophes près). Une faute de frappe ne pouvait donc pas passer.
+
+### ③ UNE COUCHE QUE PERSONNE N'AVAIT NOMMÉE : `i18n.js` RECOUVRE `i18n.auto.js`
+
+**Trouvé en jouant, pas supposé.** Le banc a rougi sur `fr · Ausfallschichten` : la valeur
+corrigée était `Schichten annulées`, l'écran rend **`Missions annulées`**. `i18n.js` fusionne
+l'auto à sa **l.2117** (`Object.assign(I18N[lang], I18N_AUTO[lang])`) **puis le recouvre** : tout
+bloc écrit après cette ligne gagne. Une entrée de l'auto peut donc être **MORTE**.
+
+Conséquences mesurées, et elles sont bornées : **sur les 98 valeurs du lot, UNE SEULE est
+recouverte** (celle-ci, sortie du lot pour cette raison — le lot ne contient que ce qu'un écran
+rend) ; et **sur les 483 candidats restants, ZÉRO** ne l'est. La digue mesure donc bien la couche
+que l'écran lit — et l'assertion `⑲` l'exige désormais, au lieu de l'espérer.
+
+### ④ VERDICT À L'ÉCRAN, APRÈS DÉPLOIEMENT — **89 / 98**, ET LES NEUF AUTRES SONT NOMMÉES
+
+Quatre balayages de verdict (42 surfaces chacun, `fr` `tr` `pl` `ro`) sur `index-Bw_vlR4p.js`,
+plus quatre sondes ciblées dans la **vue collaborateur** :
+
+| langue | valeurs du lot | **rendues à l'écran** | formes cassées restantes |
+|---|---|---|---|
+| `fr` | 23 | **22** | **0** |
+| `tr` | 27 | **24** | **0** |
+| `pl` | 17 | **16** | **0** |
+| `ro` | 31 | **27** | **0** |
+
+**Zéro forme cassée sur les 42 surfaces, dans les quatre langues.** Valeurs citées, lues au
+caractère près dans la vue collaborateur (lecture seule, **rien écrit au nom du salarié**) :
+`fr` « Le reliquat de l'année précédente expire le 30.03 — chiffre repris de la gestion des
+congés, non recalculé. » · `tr` « Geçen yıldan devir 30.03'te sona erer — izin yönetiminden
+alınır, yeniden hesaplanmaz. » · `pl` « Przeniesienie z zeszłego roku wygasa 30.03 — wartość z
+administracji urlopów, nie przeliczana. » · `ro` « Reportul din anul trecut expiră pe 30.03 —
+preluat din administrarea concediilor, nu recalculat. »
+
+**LES NEUF NON PROUVÉES, ET POURQUOI — aucune n'est passée sous silence :**
+
+1. **`Abfahrtszeit` (`fr` `tr` `ro`)** — la carte de proposition qui porte l'étiquette n'existe
+   pas aujourd'hui : l'écran Fahrgemeinschaft rend **`🎯 PROPUNERI (0) — nimeni în pereche în
+   această zi`**. Même condition de sortie que la l.225 : une journée avec au moins deux
+   salariés à apparier. **RESERVE mesurée**, pas supposée.
+2. **`tr Açık noktalar`, `tr İçin görev yok`, `pl Zmiany odwołane`** — clés peintes lors du
+   balayage `de` de 12h18, absentes des surfaces au moment du verdict : **états qui ne se
+   produisaient plus**. C'est la LEÇON du lot 1 dans l'autre sens — « non vu » ne veut pas dire
+   « non rendu ».
+3. **`ro Excursie specială` et `ro Vacanță aprobată`** — **ARTEFACTS DE MA PROPRE MÉTHODE, et je
+   les nomme comme tels.** La correspondance par CONTENANCE (pour les clés ≥ 12 caractères) les
+   avait « vues » à l'intérieur de textes plus longs : une **phrase allemande entière non
+   traduite** (`💡 Pauschal-Umlage (5.847,13 €) macht 97 % der Kosten aus — Besondere Fahrten
+   prüfen/direkt zuordnen.`) et une **donnée saisie** (`telefonisch gemeldet — erfasst von
+   Administrator · TEST 19 — Urlaub genehmigt`). Une donnée n'est pas de l'interface, et une
+   sous-chaîne n'est pas une étiquette. Les corrections restent justes ; la preuve d'écran, non.
+4. **`ro Apă și telefon încărcat`** — celle-là est un **VRAI défaut, d'une AUTRE racine** :
+   l'écran `Stammdaten` rend en roumain la liste PSA **en allemand** (`… Ausweis /
+   Qualifikationsnachweis Wasser & geladenes Telefon Schutzhelm …`) alors que le dictionnaire
+   porte la traduction. Le site n'appelle pas `tt()`. **Ligne `P3` neuve ouverte** — une seule
+   racine par commit.
+
+### ⑤ LA DIGUE BAISSE ENCORE, ET TOUJOURS EN S'AIGUISANT
+
+Plafond **`579 → 483`** (`fr 83 · tr 144 · pl 111 · ro 145`). **La baisse est de 96 pour 99
+valeurs corrigées** : même mécanisme qu'au lot 1 — rendre leurs signes à 99 valeurs enrichit le
+jumeau accentué de référence, donc le balayage devient **plus sensible**. Ce n'est pas un
+compteur qu'on ajuste.
+
+### ⑥ BANC `n337` — SIX ASSERTIONS NEUVES, ROUGE-AVANT MESURÉ 5 GROUPES SUR 6
+
+`⑭` les 98 valeurs au caractère près contre un SOLL dérivé de la LANGUE · `⑮` les 98 formes lues
+à l'écran bannies des cinq langues · `⑯` dents anti-ASCII · `⑰` les six innocentées, **sans aucun
+signe** · `⑱` **KETTE : treize couples `composant ↔ i18n` dans les deux sens** (Kraftstoff,
+Material, LN, Notation, Fuhrpark, Lohn, Diagnose, Datencenter, Verlauf, Unterkunft, legacy/App,
+BueroTab, Fahrgemeinschaft) · `⑲` la couche que l'écran lit, et la valeur morte nommée.
+**Rouge-avant** par retour du seul `i18n.auto.js` à `HEAD` : **⑧ ⑭ ⑮ ⑱ ⑲ échouent**, `⑯` et `⑰`
+passent — et c'est la preuve qu'elles disent vrai.
+
+`eslint` propre · `vitest` **593 fichiers / 9 097 tests verts** (avant : 9 091 → **+6**, exactement
+les six assertions neuves ; **aucun banc existant ne citait une des 98 valeurs**) · `build ✓ built
+in 3.24s` · `deploy ✨ Success`.
+
+### ⑦ ÉCRITURES, ET JE LES NOMME
+
+**Dix `PATCH app:ui`** (le changement de langue **est** une écriture, celle de la préférence
+d'interface, et c'était le geste même du test) — dernière version lue : **`app:ui` v102**.
+**Zéro objet métier touché** : **300 appels `/rest/v1/` sur le dernier segment, 298 `GET` + 1
+`PATCH`, zéro `POST`, zéro `DELETE`, zéro 4xx/5xx**, console `error` **0**. Sol rendu : langue
+**remise à `de`**, profil `👑 Administrator`, **aucun `Abmelden`**.
+
+### ⑧ CE QUE JE NE REVENDIQUE PAS
+
+- **Les 483 restants ne sont pas 483 défauts** : deux lots ont maintenant chiffré le taux de faux
+  positifs — 6 sur 62 au lot 1, 6 sur 105 jamais jugées ici. C'est un **plafond de surveillance**.
+- **98 surfaces ne sont pas toute l'application** : les boîtes de dialogue et les toasts n'ont
+  **pas** été ouverts (une modale dont le `×` est incliquable attend déjà à la l.164), et les
+  formulaires d'édition (`✎ Bearbeiten`) non plus.
+- **La vue collaborateur a été balayée sur UN salarié** (le premier de la liste), en lecture
+  seule. Son sélecteur de langue est `disabled` — le garde du `n°303` tient, et il oblige à
+  ressortir de la vue pour changer de langue.
+- **L'autorité de la règle des six langues reste le CONTRAT (§ I18N), PAS le Wortlaut** :
+  **aucune** ligne `COVERED` ajoutée.

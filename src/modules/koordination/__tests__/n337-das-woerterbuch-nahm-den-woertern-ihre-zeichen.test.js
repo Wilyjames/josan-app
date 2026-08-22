@@ -311,6 +311,377 @@ const PORTEURS_L207 = [
     "Nur die Auffälligkeiten — was stimmt, steht hier nicht. Nichts wird automatisch geändert: jede Zeile nennt den Mitarbeiter und was zu prüfen ist."],
 ];
 
+// ============================================================
+//  LOT L208 (22.08, retest P2, lot 2) — CE QU'UN ECRAN REND, MESURE EN `de`.
+//
+//  Le lot 1 (L207) avait balaye 79 ecrans QUATRE FOIS, une fois par langue,
+//  et rendu 54 valeurs. Ce lot-ci change de METHODE et le dit : l'application
+//  est allemande a la source, donc en `de` un ecran rend LA CLE ELLE-MEME.
+//  Un seul balayage suffit alors pour savoir quelles cles une surface peint,
+//  et les quatre traductions suivent par construction. Le temps gagne a ete
+//  remis dans la PROFONDEUR et dans l'ATTENTE :
+//    · 98 surfaces au lieu de 79 — les onglets internes des modules denses
+//      (Leistungsnachweise, Lohn automatisch, Material, Kraftstoff,
+//      Datencenter, Unterkunft, Notation) et la VUE COLLABORATEUR, que le
+//      lot 1 n'avait jamais balayee ;
+//    · 950 ms puis 800 ms et DEUX captures par surface, la ou le lot 1
+//      attendait 320 ms et en avait paye le prix (cf. la note EXTENSION) ;
+//    · les attributs `title`, `aria-label` et `placeholder` lus en plus du
+//      texte : une infobulle est rendue elle aussi.
+//  Resultat : 110 valeurs vues contre 62 au lot 1, sur un plafond plus bas.
+//
+//  Ces 110 ont ete relues UNE PAR UNE. 99 etaient fausses et sont corrigees
+//  ici ; 11 etaient JUSTES — cinq deja pinnees au lot 1 (⑫) et SIX nouvelles,
+//  pinnees ci-dessous. Le taux de faux positifs du balayage se confirme :
+//  6 sur 105 valeurs jamais jugees, soit un sur dix-sept ce coup-ci.
+//
+//  DEUX JUGEMENTS QUI SE DISENT PLUTOT QU'ILS NE SE CACHENT :
+//    · `ro` « factura » (Erwartet wird je Baustelle…) est LAISSE tel quel :
+//      « factura » (article defini) et « factură » sont deux mots roumains
+//      reels, et la phrase commence par « dovada prestației », donc la forme
+//      definie se tient. Le reste de la phrase est corrige, ce mot non ;
+//    · `tr` « KAYITLARI » et « SIFIRLA » sont la majuscule EXACTE de
+//      « kayıtları » et « sıfırla » — le ı sans point se majuscule en I.
+//
+//  Le SOLL de chaque valeur vient de la LANGUE, jamais de l'implementation.
+// ============================================================
+// [cle allemande, forme LUE A L'ECRAN le 22.08, orthographe correcte]
+const LOT_L208 = {
+  fr: [
+    ["bisher diesen Monat",
+      "depuis le debut du mois",
+      "depuis le début du mois"],
+    ["teuerstes Fahrzeug",
+      "vehicule le plus cher",
+      "véhicule le plus cher"],
+    ["Hochrechnung aus dem bisherigen Verlauf des Monats — eine Schätzung, keine Rechnung.",
+      "Extrapolation d apres le deroule du mois — une estimation, pas une facture.",
+      "Extrapolation d'après le déroulé du mois — une estimation, pas une facture."],
+    ["Eingereichte LN — nur die Unterschiede",
+      "LN deposes — seulement les differences",
+      "LN déposés — seulement les différences"],
+    ["Gearbeitet, aber von keinem LN gedeckt",
+      "Travaille, mais couvert par aucun LN",
+      "Travaillé, mais couvert par aucun LN"],
+    ["Schuldfrage offen",
+      "Responsabilite a trancher",
+      "Responsabilité à trancher"],
+    ["Schuldfrage entscheiden",
+      "Trancher la responsabilite",
+      "Trancher la responsabilité"],
+    ["Schuldfrage(n) zu entscheiden",
+      "responsabilite(s) a trancher",
+      "responsabilité(s) à trancher"],
+    ["Bewertungsregeln",
+      "Regles de notation",
+      "Règles de notation"],
+    ["Pünktlichkeit (Check-in)",
+      "Ponctualite (check-in)",
+      "Ponctualité (check-in)"],
+    ["Eingereicht",
+      "Deposee",
+      "Déposée"],
+    ["Abfahrtszeit",
+      "Heure de depart",
+      "Heure de départ"],
+    ["Funktions-Zusätze dieses Mitarbeiters einstellen",
+      "Regler les supplements de fonction de ce collaborateur",
+      "Régler les suppléments de fonction de ce collaborateur"],
+    ["hat eigene Zusätze",
+      "a ses propres supplements",
+      "a ses propres suppléments"],
+    ["ZURÜCKSETZEN",
+      "REINITIALISER",
+      "RÉINITIALISER"],
+    ["Nicht mehr in den Stammdaten — die erfassten Stunden bleiben, der Name fehlt.",
+      "Ne figure plus dans les donnees de base — les heures saisies restent, le nom manque.",
+      "Ne figure plus dans les données de base — les heures saisies restent, le nom manque."],
+    ["EINE Quelle: NZ, SZ und FZ sind die Zuschlag-Regeln selbst — sie gelten für den LOHN und den NACHWEIS zugleich. ÜZ gilt nur für den Nachweis (Überzeit folgt dem AZK-Regime). Leeres Feld = Standard der Regel.",
+      "UNE seule source : NZ, SZ et FZ sont les regles de Zuschlag elles-memes — elles valent pour la PAIE et le NACHWEIS a la fois. UZ ne vaut que pour le Nachweis (l'Uberzeit suit le regime AZK). Champ vide = standard de la regle.",
+      "UNE seule source : NZ, SZ et FZ sont les règles de Zuschlag elles-mêmes — elles valent pour la PAIE et le NACHWEIS à la fois. UZ ne vaut que pour le Nachweis (l'Überzeit suit le régime AZK). Champ vide = standard de la règle."],
+    ["Erwartet wird je Baustelle: Leistungsnachweis, Rechnung, Tankbeleg, Foto. Das ist ein sinnvoller Ausgangspunkt — kein Gesetz.",
+      "On attend par chantier : justificatif de prestation, facture, ticket de carburant, photo. C est un point de depart raisonnable — pas une loi.",
+      "On attend par chantier : justificatif de prestation, facture, ticket de carburant, photo. C'est un point de départ raisonnable — pas une loi."],
+    ["Was am Dokument selbst nicht stimmt. Ein gedrehtes Blatt oder eine unsichere Texterkennung bleibt brauchbar — eine fehlende Seite nicht.",
+      "Ce qui ne va pas sur le document lui-meme. Une page tournee ou une reconnaissance de texte incertaine reste exploitable — une page manquante non.",
+      "Ce qui ne va pas sur le document lui-même. Une page tournée ou une reconnaissance de texte incertaine reste exploitable — une page manquante non."],
+    ["Änderungen am Bewertungsschema",
+      "Modifications du bareme",
+      "Modifications du barème"],
+    ["Gilt ab sofort für NEUE Ereignisse — bereits erfasste Bewertungen behalten ihren Wert. Sonst würde jede Änderung die Vergangenheit jedes Mitarbeiters umschreiben.",
+      "Vaut des maintenant pour les NOUVEAUX evenements — les notations deja enregistrees gardent leur valeur. Sinon chaque changement reecrirait le passe de chaque collaborateur.",
+      "Vaut dès maintenant pour les NOUVEAUX événements — les notations déjà enregistrées gardent leur valeur. Sinon chaque changement réécrirait le passé de chaque collaborateur."],
+    ["Was ein Verstoß kostet",
+      "Ce que coute un manquement",
+      "Ce que coûte un manquement"],
+    ["Resturlaub aus dem Vorjahr verfällt am 30.03. — Stand aus der Urlaubs-Verwaltung, nicht neu berechnet.",
+      "Le reliquat de l'annee precedente expire le 30.03 — chiffre repris de la gestion des conges, non recalcule.",
+      "Le reliquat de l'année précédente expire le 30.03 — chiffre repris de la gestion des congés, non recalculé."],
+  ],
+  tr: [
+    ["teuerstes Fahrzeug",
+      "en pahali arac",
+      "en pahalı araç"],
+    ["Hochrechnung aus dem bisherigen Verlauf des Monats — eine Schätzung, keine Rechnung.",
+      "Ayin simdiye kadarki seyrinden tahmin — bir tahmin, fatura degil.",
+      "Ayın şimdiye kadarki seyrinden tahmin — bir tahmin, fatura değil."],
+    ["hochgerechnet auf den Monat",
+      "aya gore tahmin",
+      "aya göre tahmin"],
+    ["Sammel-Rückgabe: Baustelle wählen …",
+      "Toplu iade: santiye secin …",
+      "Toplu iade: şantiye seçin …"],
+    ["Eingereichte LN — nur die Unterschiede",
+      "Gonderilen hizmet belgeleri — yalnizca farklar",
+      "Gönderilen hizmet belgeleri — yalnızca farklar"],
+    ["Gearbeitet, aber von keinem LN gedeckt",
+      "Calisildi ama hicbir belge kapsamiyor",
+      "Çalışıldı ama hiçbir belge kapsamıyor"],
+    ["Nicht alles gleich dringend: was am meisten Geld blockiert, am längsten liegt oder schon abgelehnt wurde, steht oben. Die Reihenfolge nennt ihre Gründe.",
+      "Her sey ayni derecede acil degil: en cok parayi bloke eden, en uzun suredir bekleyen veya zaten reddedilmis olan basa gelir. Sira gerekcelerini soyler.",
+      "Her şey aynı derecede acil değil: en çok parayı bloke eden, en uzun süredir bekleyen veya zaten reddedilmiş olan başa gelir. Sıra gerekçelerini söyler."],
+    ["Eine Schätzung aus den geleisteten Stunden — nie ein gesicherter Erlös. Sie sagt, wo nachzuhaken sich lohnt.",
+      "Calisilan saatlerden bir tahmin — asla garanti gelir degil. Nerede takip etmeye deger oldugunu soyler.",
+      "Çalışılan saatlerden bir tahmin — asla garanti gelir değil. Nerede takip etmeye değer olduğunu söyler."],
+    ["Schuldfrage offen",
+      "Kusur durumu acik",
+      "Kusur durumu açık"],
+    ["Eingereicht",
+      "Gonderildi",
+      "Gönderildi"],
+    ["Abfahrtszeit",
+      "Kalkis saati",
+      "Kalkış saati"],
+    ["Punkte offen",
+      "Acik noktalar",
+      "Açık noktalar"],
+    ["schwere Punkte offen",
+      "acik ciddi nokta",
+      "açık ciddi nokta"],
+    ["Funktions-Zusätze dieses Mitarbeiters einstellen",
+      "Bu calisanin fonksiyon ek odemelerini ayarla",
+      "Bu çalışanın fonksiyon ek ödemelerini ayarla"],
+    ["Zusätze aller Mitarbeiter einstellen",
+      "Her calisanin ek odemesini ayarla",
+      "Her çalışanın ek ödemesini ayarla"],
+    ["Diese Eintragung richtigstellen",
+      "Bu kaydi duzelt",
+      "Bu kaydı düzelt"],
+    ["Technische Befunde lassen sich gefahrlos reparieren. Fachliche NIE automatisch — dahinter steht immer eine Entscheidung, die jemand verantworten muss.",
+      "Teknik bulgular guvenle onarilabilir. Is bulgulari ASLA otomatik degil — her birinin arkasinda birinin ustlenmesi gereken bir karar vardir.",
+      "Teknik bulgular güvenle onarılabilir. İş bulguları ASLA otomatik değil — her birinin arkasında birinin üstlenmesi gereken bir karar vardır."],
+    ["Nicht geprüft (keine Daten geladen)",
+      "Kontrol edilmedi (veri yuklenmedi)",
+      "Kontrol edilmedi (veri yüklenmedi)"],
+    ["Keine Einsätze für",
+      "Icin gorev yok",
+      "İçin görev yok"],
+    ["Nicht mehr in den Stammdaten — die erfassten Stunden bleiben, der Name fehlt.",
+      "Ana verilerde artik yok — kaydedilen saatler kaliyor, isim eksik.",
+      "Ana verilerde artık yok — kaydedilen saatler kalıyor, isim eksik."],
+    ["EINE Quelle: NZ, SZ und FZ sind die Zuschlag-Regeln selbst — sie gelten für den LOHN und den NACHWEIS zugleich. ÜZ gilt nur für den Nachweis (Überzeit folgt dem AZK-Regime). Leeres Feld = Standard der Regel.",
+      "TEK kaynak: NZ, SZ ve FZ zam kurallarinin kendisidir — hem BORDRO hem NACHWEIS icin gecerlidir. UZ yalnizca Nachweis icindir (fazla mesai AZK rejimini izler). Bos alan = kural varsayilani.",
+      "TEK kaynak: NZ, SZ ve FZ zam kurallarının kendisidir — hem BORDRO hem NACHWEIS için geçerlidir. UZ yalnızca Nachweis içindir (fazla mesai AZK rejimini izler). Boş alan = kural varsayılanı."],
+    ["Erwartet wird je Baustelle: Leistungsnachweis, Rechnung, Tankbeleg, Foto. Das ist ein sinnvoller Ausgangspunkt — kein Gesetz.",
+      "Santiye basina beklenen: hizmet belgesi, fatura, yakit fisi, fotograf. Bu makul bir baslangic noktasi — kanun degil.",
+      "Şantiye başına beklenen: hizmet belgesi, fatura, yakıt fişi, fotoğraf. Bu makul bir başlangıç noktası — kanun değil."],
+    ["Was am Dokument selbst nicht stimmt. Ein gedrehtes Blatt oder eine unsichere Texterkennung bleibt brauchbar — eine fehlende Seite nicht.",
+      "Belgenin kendisinde neyin yanlis oldugu. Dondurulmus bir sayfa veya belirsiz metin tanima kullanilabilir kalir — eksik bir sayfa kalmaz.",
+      "Belgenin kendisinde neyin yanlış olduğu. Döndürülmüş bir sayfa veya belirsiz metin tanıma kullanılabilir kalır — eksik bir sayfa kalmaz."],
+    ["nicht verwendbar",
+      "kullanilamaz",
+      "kullanılamaz"],
+    ["Änderungen am Bewertungsschema",
+      "Degerlendirme semasi degisiklikleri",
+      "Değerlendirme şeması değişiklikleri"],
+    ["Gilt ab sofort für NEUE Ereignisse — bereits erfasste Bewertungen behalten ihren Wert. Sonst würde jede Änderung die Vergangenheit jedes Mitarbeiters umschreiben.",
+      "Bundan sonraki YENI olaylar icin gecerlidir — daha once kaydedilen degerlendirmeler degerini korur. Aksi halde her degisiklik her calisanin gecmisini yeniden yazardi.",
+      "Bundan sonraki YENİ olaylar için geçerlidir — daha önce kaydedilen değerlendirmeler değerini korur. Aksi halde her değişiklik her çalışanın geçmişini yeniden yazardı."],
+    ["Resturlaub aus dem Vorjahr verfällt am 30.03. — Stand aus der Urlaubs-Verwaltung, nicht neu berechnet.",
+      "Gecen yildan devir 30.03'te sona erer — izin yonetiminden alinir, yeniden hesaplanmaz.",
+      "Geçen yıldan devir 30.03'te sona erer — izin yönetiminden alınır, yeniden hesaplanmaz."],
+  ],
+  pl: [
+    ["Ausfallschichten",
+      "Zmiany odwolane",
+      "Zmiany odwołane"],
+    ["Eingereichte LN — nur die Unterschiede",
+      "Zlozone potwierdzenia — tylko roznice",
+      "Złożone potwierdzenia — tylko różnice"],
+    ["Gearbeitet, aber von keinem LN gedeckt",
+      "Przepracowane, ale nieobjete zadnym potwierdzeniem",
+      "Przepracowane, ale nieobjęte żadnym potwierdzeniem"],
+    ["Pünktlichkeit (Check-in)",
+      "Punktualnosc (check-in)",
+      "Punktualność (check-in)"],
+    ["Eingereicht",
+      "Zlozony",
+      "Złożony"],
+    ["Welches Fahrzeug für welchen Einsatz?",
+      "Ktory pojazd do ktorego zlecenia?",
+      "Który pojazd do którego zlecenia?"],
+    ["schwere Punkte offen",
+      "powaznych punktow otwartych",
+      "poważnych punktów otwartych"],
+    ["hat eigene Zusätze",
+      "ma wlasne dodatki",
+      "ma własne dodatki"],
+    ["Zusätze aller Mitarbeiter einstellen",
+      "Ustaw dodatki dla kazdego pracownika",
+      "Ustaw dodatki dla każdego pracownika"],
+    ["Technische Befunde lassen sich gefahrlos reparieren. Fachliche NIE automatisch — dahinter steht immer eine Entscheidung, die jemand verantworten muss.",
+      "Ustalenia techniczne mozna bezpiecznie naprawic. Ustalenia merytoryczne NIGDY automatycznie — za kazdym stoi decyzja, za ktora ktos musi odpowiadac.",
+      "Ustalenia techniczne można bezpiecznie naprawić. Ustalenia merytoryczne NIGDY automatycznie — za każdym stoi decyzja, za którą ktoś musi odpowiadać."],
+    ["Nicht mehr in den Stammdaten — die erfassten Stunden bleiben, der Name fehlt.",
+      "Nie ma juz w danych podstawowych — zapisane godziny pozostaja, brakuje nazwiska.",
+      "Nie ma już w danych podstawowych — zapisane godziny pozostają, brakuje nazwiska."],
+    ["EINE Quelle: NZ, SZ und FZ sind die Zuschlag-Regeln selbst — sie gelten für den LOHN und den NACHWEIS zugleich. ÜZ gilt nur für den Nachweis (Überzeit folgt dem AZK-Regime). Leeres Feld = Standard der Regel.",
+      "JEDNO zrodlo: NZ, SZ i FZ to same reguly dodatkow — obowiazuja dla PLAC i NACHWEIS jednoczesnie. UZ dotyczy tylko Nachweis (nadgodziny ida za rezimem AZK). Puste pole = standard reguly.",
+      "JEDNO źródło: NZ, SZ i FZ to same reguły dodatków — obowiązują dla PŁAC i NACHWEIS jednocześnie. UZ dotyczy tylko Nachweis (nadgodziny idą za reżimem AZK). Puste pole = standard reguły."],
+    ["Erwartet wird je Baustelle: Leistungsnachweis, Rechnung, Tankbeleg, Foto. Das ist ein sinnvoller Ausgangspunkt — kein Gesetz.",
+      "Oczekiwane na budowe: potwierdzenie uslugi, faktura, paragon za paliwo, zdjecie. To rozsadny punkt wyjscia — nie prawo.",
+      "Oczekiwane na budowę: potwierdzenie usługi, faktura, paragon za paliwo, zdjęcie. To rozsądny punkt wyjścia — nie prawo."],
+    ["Was am Dokument selbst nicht stimmt. Ein gedrehtes Blatt oder eine unsichere Texterkennung bleibt brauchbar — eine fehlende Seite nicht.",
+      "Co jest nie tak z samym dokumentem. Obrocona strona lub niepewne rozpoznanie tekstu pozostaje uzyteczne — brakujaca strona nie.",
+      "Co jest nie tak z samym dokumentem. Obrócona strona lub niepewne rozpoznanie tekstu pozostaje użyteczne — brakująca strona nie."],
+    ["nicht verwendbar",
+      "nie do uzycia",
+      "nie do użycia"],
+    ["Gilt ab sofort für NEUE Ereignisse — bereits erfasste Bewertungen behalten ihren Wert. Sonst würde jede Änderung die Vergangenheit jedes Mitarbeiters umschreiben.",
+      "Obowiazuje od teraz dla NOWYCH zdarzen — juz zapisane oceny zachowuja swoja wartosc. Inaczej kazda zmiana przepisywalaby przeszlosc kazdego pracownika.",
+      "Obowiązuje od teraz dla NOWYCH zdarzeń — już zapisane oceny zachowują swoją wartość. Inaczej każda zmiana przepisywałaby przeszłość każdego pracownika."],
+    ["Resturlaub aus dem Vorjahr verfällt am 30.03. — Stand aus der Urlaubs-Verwaltung, nicht neu berechnet.",
+      "Przeniesienie z zeszlego roku wygasa 30.03 — wartosc z administracji urlopow, nie przeliczana.",
+      "Przeniesienie z zeszłego roku wygasa 30.03 — wartość z administracji urlopów, nie przeliczana."],
+  ],
+  ro: [
+    ["Mitarbeiter …",
+      "Angajatii...",
+      "Angajații..."],
+    ["Besondere Fahrt",
+      "Excursie speciala",
+      "Excursie specială"],
+    ["· Josan-Bahnbetrieb",
+      "· operatiuni feroviare Josan",
+      "· operațiuni feroviare Josan"],
+    ["Mitarbeiter suchen …",
+      "Caut angajati...",
+      "Caut angajați..."],
+    ["Eingereichte LN — nur die Unterschiede",
+      "Dovezi depuse — doar diferentele",
+      "Dovezi depuse — doar diferențele"],
+    ["Schuldfrage offen",
+      "Vinovatie nedecisa",
+      "Vinovăție nedecisă"],
+    ["Schuldfrage entscheiden",
+      "Decide vinovatia",
+      "Decide vinovăția"],
+    ["Schuldfrage(n) zu entscheiden",
+      "chestiune de vinovatie de decis",
+      "chestiune de vinovăție de decis"],
+    ["🔎 Mitarbeiter suchen …",
+      "🔎 Caut angajati...",
+      "🔎 Caut angajați..."],
+    ["Eingereicht",
+      "Depusa",
+      "Depusă"],
+    ["Urlaub genehmigt",
+      "Vacanta aprobata",
+      "Vacanță aprobată"],
+    ["Miete gesamt / Monat",
+      "Chiria totala/luna",
+      "Chiria totală/lună"],
+    ["Abfahrtszeit",
+      "Ora plecarii",
+      "Ora plecării"],
+    ["Funktions-Zusätze dieses Mitarbeiters einstellen",
+      "Seteaza suplimentele de functie ale acestui angajat",
+      "Setează suplimentele de funcție ale acestui angajat"],
+    ["Zusätze aller Mitarbeiter einstellen",
+      "Seteaza suplimentele pentru fiecare angajat",
+      "Setează suplimentele pentru fiecare angajat"],
+    ["Wasser & geladenes Telefon",
+      "Apa si telefon incarcat",
+      "Apă și telefon încărcat"],
+    ["Diese Eintragung richtigstellen",
+      "Rectifica aceasta inregistrare",
+      "Rectifică această înregistrare"],
+    ["VERLAUF — WER HAT WAS GETAN",
+      "ISTORIE - CINE CE A FACUT",
+      "ISTORIE - CINE CE A FĂCUT"],
+    ["Technische Befunde lassen sich gefahrlos reparieren. Fachliche NIE automatisch — dahinter steht immer eine Entscheidung, die jemand verantworten muss.",
+      "Constatarile tehnice se pot repara in siguranta. Cele de business NICIODATA automat — in spatele fiecareia sta o decizie pe care cineva trebuie sa si-o asume.",
+      "Constatările tehnice se pot repara în siguranță. Cele de business NICIODATĂ automat — în spatele fiecăreia stă o decizie pe care cineva trebuie să și-o asume."],
+    ["Nicht geprüft (keine Daten geladen)",
+      "Neverificat (fara date incarcate)",
+      "Neverificat (fără date încărcate)"],
+    ["AUTOMATISCHE PRÜFUNGEN",
+      "VERIFICARI AUTOMATE",
+      "VERIFICĂRI AUTOMATE"],
+    ["Nicht mehr in den Stammdaten — die erfassten Stunden bleiben, der Name fehlt.",
+      "Nu mai figureaza in datele de baza — orele inregistrate raman, numele lipseste.",
+      "Nu mai figurează în datele de bază — orele înregistrate rămân, numele lipsește."],
+    ["EINE Quelle: NZ, SZ und FZ sind die Zuschlag-Regeln selbst — sie gelten für den LOHN und den NACHWEIS zugleich. ÜZ gilt nur für den Nachweis (Überzeit folgt dem AZK-Regime). Leeres Feld = Standard der Regel.",
+      "O SINGURA sursa: NZ, SZ si FZ sunt chiar regulile de spor — valabile pentru SALARIU si NACHWEIS deopotriva. UZ e doar pentru Nachweis (orele suplimentare urmeaza regimul AZK). Camp gol = standardul regulii.",
+      "O SINGURĂ sursă: NZ, SZ și FZ sunt chiar regulile de spor — valabile pentru SALARIU și NACHWEIS deopotrivă. UZ e doar pentru Nachweis (orele suplimentare urmează regimul AZK). Câmp gol = standardul regulii."],
+    ["Pause (Min.)",
+      "Pauza (min.)",
+      "Pauză (min.)"],
+    ["Rückgabe dort erfassen, wo die Bewegungen gebucht werden",
+      "Inregistrati returul acolo unde se inregistreaza miscarile",
+      "Înregistrați returul acolo unde se înregistrează mișcările"],
+    ["Rückgabe erfassen",
+      "Inregistreaza returul",
+      "Înregistrează returul"],
+    ["Erwartet wird je Baustelle: Leistungsnachweis, Rechnung, Tankbeleg, Foto. Das ist ein sinnvoller Ausgangspunkt — kein Gesetz.",
+      "Se asteapta pe santier: dovada prestatiei, factura, bon de combustibil, fotografie. Este un punct de plecare rezonabil — nu o lege.",
+      "Se așteaptă pe șantier: dovada prestației, factura, bon de combustibil, fotografie. Este un punct de plecare rezonabil — nu o lege."],
+    ["Was am Dokument selbst nicht stimmt. Ein gedrehtes Blatt oder eine unsichere Texterkennung bleibt brauchbar — eine fehlende Seite nicht.",
+      "Ce nu este in regula cu documentul in sine. O pagina rotita sau o recunoastere de text nesigura ramane utilizabila — o pagina lipsa nu.",
+      "Ce nu este în regulă cu documentul în sine. O pagină rotită sau o recunoaștere de text nesigură rămâne utilizabilă — o pagină lipsă nu."],
+    ["Änderungen am Bewertungsschema",
+      "Modificari ale schemei de evaluare",
+      "Modificări ale schemei de evaluare"],
+    ["Gilt ab sofort für NEUE Ereignisse — bereits erfasste Bewertungen behalten ihren Wert. Sonst würde jede Änderung die Vergangenheit jedes Mitarbeiters umschreiben.",
+      "Se aplica de acum pentru evenimentele NOI — evaluarile deja inregistrate isi pastreaza valoarea. Altfel fiecare modificare ar rescrie trecutul fiecarui angajat.",
+      "Se aplică de acum pentru evenimentele NOI — evaluările deja înregistrate își păstrează valoarea. Altfel fiecare modificare ar rescrie trecutul fiecărui angajat."],
+    ["Resturlaub aus dem Vorjahr verfällt am 30.03. — Stand aus der Urlaubs-Verwaltung, nicht neu berechnet.",
+      "Reportul din anul trecut expira pe 30.03 — preluat din administrarea concediilor, nu recalculat.",
+      "Reportul din anul trecut expiră pe 30.03 — preluat din administrarea concediilor, nu recalculat."],
+  ],
+};
+
+// Les six que le balayage signale et que la LANGUE innocente. Aucune ne doit
+// porter le moindre signe : les pinner, c'est interdire qu'un futur
+// re-accentueur automatique vienne les « corriger ».
+const INTACTS_L208 = [
+  ["tr", "Erlöse", "Gelirler"], // deja juste — `gelirler` ne porte aucun signe en turc
+  ["tr", "Zu prüfen", "Kontrol edilmeli"], // deja juste — `kontrol edilmeli` ne porte aucun signe
+  ["fr", "Pflicht — Klick hebt auf", "Obligatoire — le clic annule"], // deja juste — `le clic annule` est un present, pas un participe
+  ["tr", "LEISTUNGSNACHWEISE JE WOCHE", "PERFORMANS KAYITLARI HER HAFTA"], // deja juste — majuscule EXACTE de `kayıtları` : le ı sans point se majuscule en I
+  ["tr", "ZURÜCKSETZEN", "SIFIRLA"], // deja juste — majuscule EXACTE de `sıfırla`
+  ["pl", "MEIN VERLAUF", "MOJA HISTORIA"], // deja juste — `moja historia` ne porte aucun signe en polonais
+];
+
+// Treize couples composant ↔ i18n : la preuve que ces cles traversent un
+// ecran, et qu'elles ne dorment pas dans un dictionnaire. Un seul porteur
+// chacun, verifie au depot.
+const PORTEURS_L208 = [
+  ["src/modules/kraftstoff/components/LeitstandAnfragen.jsx", "teuerstes Fahrzeug"],
+  ["src/modules/material/components/MaterialVerfolgung.jsx", "Sammel-Rückgabe: Baustelle wählen …"],
+  ["src/modules/ln/components/LnPruefPanel.jsx", "Eingereichte LN — nur die Unterschiede"],
+  ["src/modules/notation/components/StellungnahmeBereich.jsx", "Änderungen am Bewertungsschema"],
+  ["src/modules/fuhrpark/components/FuhrparkBereich.jsx", "Welches Fahrzeug für welchen Einsatz?"],
+  ["src/modules/lohn/components/PruefassistentPanel.jsx", "schwere Punkte offen"],
+  ["src/modules/diagnose/components/DiagnoseView.jsx", "Nicht geprüft (keine Daten geladen)"],
+  ["src/modules/datencenter/components/DokumentPruefung.jsx", "nicht verwendbar"],
+  ["src/modules/verlauf/components/VerlaufView.jsx", "Diese Eintragung richtigstellen"],
+  ["src/modules/unterkunft/components/UnterkunftUebersicht.jsx", "Miete gesamt / Monat"],
+  ["src/legacy/App.jsx", "Funktions-Zusätze dieses Mitarbeiters einstellen"],
+  ["src/modules/lohn/components/BueroTab.jsx", "Nicht mehr in den Stammdaten — die erfassten Stunden bleiben, der Name fehlt."],
+  ["src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx", "Abfahrtszeit"],
+];
+
 // Plafond mesure le 22.08 APRES le lot L207 (avant le lot : 123 / 176 / 140 /
 // 192 = 631 ; avant le correctif des six valeurs du n°337 : 637).
 // La baisse n'est pas de 56 mais de 52 : en rendant leurs signes a 56 valeurs
@@ -318,7 +689,12 @@ const PORTEURS_L207 = [
 // PLUS sensible et fait apparaitre quelques candidats de plus. Une digue qui
 // baisse en s'aiguisant, pas un compteur qu'on ajuste.
 // Ce n'est toujours pas un quitus : c'est une digue.
-const PLAFOND = { fr: 107, tr: 169, pl: 127, ro: 176 };
+// Plafond re-mesure le 22.08 APRES le lot L208 : 579 -> 483.
+// La baisse est de 96 pour 99 valeurs corrigees, et c'est le meme mecanisme
+// qu'au lot precedent : rendre leurs signes a 99 valeurs enrichit le jumeau
+// accentue de reference, donc le balayage devient PLUS sensible et voit
+// quelques candidats de plus. Une digue qui baisse en s'aiguisant.
+const PLAFOND = { fr: 83, tr: 144, pl: 111, ro: 145 };
 
 const GF = path.resolve(process.cwd(), "src/modules/koordination/components/GfCockpit.jsx");
 const GF_SOURCE = fs.readFileSync(GF, "utf8");
@@ -452,5 +828,79 @@ describe("n°337 · LOT L207 — les 54 valeurs vues a l'ecran, relues une par u
         expect(ttFor(langue, cle), `${langue} · ${chemin}`).not.toBe(ligne[1]);
       }
     }
+  });
+});
+
+describe("n°337 · LOT L208 — les 110 valeurs vues a l'ecran, relues une par une", () => {
+  it("⑭ les 98 fausses portent desormais leurs signes, au caractere pres", () => {
+    let n = 0;
+    for (const [langue, lignes] of Object.entries(LOT_L208)) {
+      for (const [cle, , juste] of lignes) {
+        expect(ttFor(langue, cle), `${langue} · ${cle.slice(0, 60)}`).toBe(juste);
+        n++;
+      }
+    }
+    expect(n, "le lot mesure a l'ecran compte 98 valeurs a corriger").toBe(98);
+  });
+
+  it("⑮ les 98 formes LUES A L'ECRAN le 22.08 n'existent plus nulle part", () => {
+    const toutes = LANGUES.flatMap((l) => Object.values(auto[l] || {}));
+    for (const lignes of Object.values(LOT_L208)) {
+      for (const [cle, casse] of lignes) {
+        expect(toutes, `${casse} (cle : ${cle.slice(0, 40)})`).not.toContain(casse);
+      }
+    }
+  });
+
+  it("⑯ l'assertion a des dents : chaque valeur corrigee porte bien un signe", () => {
+    for (const [langue, lignes] of Object.entries(LOT_L208)) {
+      for (const [cle, , juste] of lignes) {
+        expect(DIAC.test(juste), `${langue} · ${cle.slice(0, 60)} · ${juste}`).toBe(true);
+      }
+    }
+  });
+
+  it("⑰ et les six que la langue innocente restent INTACTES, sans aucun signe", () => {
+    for (const [langue, cle, valeur] of INTACTS_L208) {
+      expect(ttFor(langue, cle), `${langue} · ${cle}`).toBe(valeur);
+      expect(DIAC.test(valeur), `${valeur} ne doit porter AUCUN signe`).toBe(false);
+    }
+  });
+
+  it("⑱ KETTE : treize composants emettent ces cles, et le dictionnaire repond juste", () => {
+    for (const [chemin, cle] of PORTEURS_L208) {
+      // sens 1 — le module consommateur -> i18n : la cle est bien dans sa source
+      const source = fs.readFileSync(path.resolve(process.cwd(), chemin), "utf8");
+      expect(source.includes(cle), `${chemin} doit emettre ${cle.slice(0, 50)}`).toBe(true);
+      // sens 2 — i18n -> l'ecran : la valeur rendue est celle qui a ete relue,
+      // et la forme cassee a disparu
+      let vue = 0;
+      for (const [langue, lignes] of Object.entries(LOT_L208)) {
+        const ligne = lignes.find(([k]) => k === cle);
+        if (!ligne) continue;
+        expect(ttFor(langue, cle), `${langue} · ${chemin}`).toBe(ligne[2]);
+        expect(ttFor(langue, cle), `${langue} · ${chemin}`).not.toBe(ligne[1]);
+        vue++;
+      }
+      expect(vue, `${chemin} · ${cle.slice(0, 40)} doit avoir au moins une langue au lot`).toBeGreaterThan(0);
+    }
+  });
+  it("⑲ la digue mesure bien la couche que l'ecran LIT — et une valeur morte est nommee", () => {
+    // TROUVE EN JOUANT CE LOT, pas suppose : `i18n.js` fusionne `i18n.auto.js`
+    // a sa l.2117 PUIS le recouvre. Une entree de l'auto peut donc etre MORTE.
+    // Mesure du 22.08 : sur les 98 valeurs corrigees, UNE SEULE est recouverte —
+    // `fr · Ausfallschichten`, dont l'ecran rend « Missions annulées ». Elle est
+    // sortie du lot pour cette raison : le lot ne contient que ce qu'un ecran rend.
+    expect(ttFor("fr", "Ausfallschichten")).toBe("Missions annulées");
+    expect(auto.fr["Ausfallschichten"]).toBe("Schichten annulées");
+    // et la digue, elle, ne compte QUE des valeurs vivantes : si un jour un
+    // candidat etait recouvert, le compte du ⑧ surveillerait une valeur morte.
+    const recouverts = [];
+    for (const l of ["fr", "tr", "pl", "ro"]) {
+      for (const c of candidatsSansSignes(l)) {
+        if (ttFor(l, c.cle) !== c.val) recouverts.push(l + " · " + c.cle.slice(0, 40));
+      }
+    }
+    expect(recouverts, JSON.stringify(recouverts.slice(0, 5))).toEqual([]);
   });
 });

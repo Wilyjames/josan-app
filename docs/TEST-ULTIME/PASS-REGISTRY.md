@@ -1880,3 +1880,23 @@ la boîte nomme `P-TEST69-VERTRAG · P-TEST69-VERMIETER-2`). Vidage réseau
 | RETEST `P2` · lot L207 — les 62 valeurs de dictionnaire LUES A L'ECRAN, relues une par une | RETEST | **PASS-JOUE** | `FRESH` | commit lot L207 | `index-Dup_SAIo.js` (Version `22d292f9-6bab-47e3-b533-cdfd2b0d0936`) | 👑 Administrator (`master`) | `src/i18n.auto.js` (56 valeurs, 4 langues) · `i18n.js#tt`/`#ttFor` · `LnManagementView.jsx` · `DiagnoseView.jsx` · `StellungnahmeBereich.jsx` · `PruefassistentPanel.jsx` · `legacy/App.jsx` · banc `n337` ⑨⑩⑪⑫⑬ | lot constitue par MESURE : 79 ecrans parcourus x 4 langues, texte peint croise avec les 631 candidats ; 54 vues + 8 a la passe de verdict = 62 relues, 56 corrigees, 6 innocentees ; plafond `n337` ⑧ `631 -> 579` | fr 16/16, tr 5/5, pl 11/11, ro 17/17 relues a l'ecran apres deploiement ; **0 forme cassee restante** sur les ecrans parcourus ; `Prüfassistent` dans les 5 langues avec `88,00 €` et `19 h` identiques ; console `error` 0 ; 548 `/rest/v1/` dont 547 `[200]`, 0 4xx/5xx ; 3 `PATCH app:ui` (les changements de langue) | 22.08.2026 |
 
 > **Note de fraicheur, 22.08 (lot L207)** — 56 valeurs de dictionnaire changent de forme. **AUCUNE preuve anterieure ne devient `STALE`**, et la raison se verifie : ces valeurs sont des ETIQUETTES, jamais des faits. Les preuves qui les citaient les citaient en **francais courant** ou en allemand, et ce que chacune prouvait — un compte, un statut, une chaine de modules — est **inchange au caractere pres** dans la cle allemande et dans la logique. Deux verifications faites plutot que supposees : ① `88,00 €` et `19 h` sur l'ecran `Prüfassistent` sont **identiques dans les cinq langues** apres correctif ; ② la suite complete passe de **9 086 a 9 091** tests verts, l'ecart etant **exactement** les cinq assertions neuves du banc `n337` — **aucun banc existant ne citait une des 56 valeurs**.
+
+### RETEST `P2` (l.237) — **LOT L208, relecture des signes, lot 2** — 22.08.2026
+
+- **verdict** : `PASS-JOUE` · **fraicheur** : `FRESH`
+- **commit de preuve** : voir `LAST_COMMIT` du RESUME du 22.08 (4ᵉ tick) · **build charge** :
+  `index-Bw_vlR4p.js` · Version ID `5dff1924-8309-4df1-bc6c-ecfce439c510`
+- **profil / ecrans** : `👑 Administrator` (role `master`) · **98 surfaces** balayees en `de`
+  (dont onglets internes et **vue collaborateur**), **42 surfaces** rejouees dans **quatre**
+  langues pour le verdict, **4 sondes** ciblees dans la vue collaborateur
+- **fonctions / noeuds traverses** : `i18n.js#tt` `#ttFor` · `i18n.auto.js` (`fr` `tr` `pl` `ro`) ·
+  treize composants porteurs (voir `PORTEURS_L208` au banc)
+- **faits d'autorite utilises** : aucun fait metier — **etiquettes seulement**. `88,00 €`, `19 h`
+  et les compteurs ne sont pas touches par ce correctif.
+- **empreinte** : `src/i18n.auto.js` (99 valeurs) ·
+  `src/modules/koordination/__tests__/n337-…test.js` (19 assertions, +6)
+- **STALE_PASSES = AUCUN**, et la raison est **verifiee** : la suite passe de 9 091 a 9 097, soit
+  **exactement** les six assertions neuves — **aucun banc existant ne citait une des 98 valeurs**.
+- **note de couche** : `i18n.js` recouvre `i18n.auto.js` apres sa l.2117. Une entree de l'auto
+  peut etre morte. Mesure du jour : **1 sur les 98 du lot**, **0 sur les 483 candidats restants**
+  — desormais garde par l'assertion `⑲`.
