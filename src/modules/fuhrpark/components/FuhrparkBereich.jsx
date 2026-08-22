@@ -38,9 +38,12 @@ import { prepFile, saveFile, getFile, downloadDataUrl } from "../../../lib/files
 import {
   FAHRZEUG_STATUS, statusInfo, tuevInfo, fahrzeugNutzungssperre, effektiverVerbrauch, historieVon,
   // Inventaire 08.08 : existait, testée, jamais appelée.
-  mitarbeiterFuerFahrzeugAm,
+  // n°330 : la carte lit désormais la période DU CONDUCTEUR COURANT, pas
+  // n'importe laquelle couvrant le jour.
+  laufendePeriodeDesFahrers,
   tuevWartungInfo, wartungFaellig,
   EREIGNIS_TYPEN, ereignisTypLabel, ereignisTypInfo, ereignisseAngereichert, ereignisseKosten,
+  ereignisZeitlage,
   KFZ_KOSTEN_ART, kfzKostenArtLabel, kfzKostenSumme, kfzKostenNachArt, kfzKostenAngereichert,
   fahrtenJeFahrzeug, periodenLabel, periodenKey, zuordnungPeriodeFehler,
   panneStatusInfo, fuehrerscheinStatus, FS_KLASSEN,
@@ -118,7 +121,10 @@ function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zu
   // n'était appelée par personne (inventaire 08.08). La carte disait QUI
   // conduit — jamais depuis quand, alors que la période est historisée juste
   // à côté, dans l'onglet Zuordnung.
-  const periode = mitarbeiterFuerFahrzeugAm(zuordnungen, f.id, heuteIso());
+  // DÉFAUT n°330 : elle prenait N'IMPORTE QUELLE période couvrant le jour —
+  // une période BORNÉE d'un autre homme suffisait à écrire « niemand
+  // zugeordnet · seit 22.08.26 ». Nom et date viennent de la même période.
+  const periode = laufendePeriodeDesFahrers(zuordnungen, f, heuteIso());
 
   return (
     <div className={"kf-item " + st.farbe}>
@@ -710,11 +716,20 @@ function ProtokollTab({ fp, mitarbeiter, toast }) {
         <div className="kf-liste" style={{ marginTop: 10 }}>
           {fp.fahrzeuge.map((f) => {
             const fahrer = f.mitarbeiterId ? maVon(f.mitarbeiterId) : null;
+            // DÉFAUT n°331 : c'est ICI qu'on choisit la voiture dont on remet
+            // les clés — et un TÜV dépassé de 21 jours s'affichait EXACTEMENT
+            // comme un TÜV valable jusqu'en 2027. Le refus existait, mais tout
+            // au bout du couloir : après le kilométrage, le réservoir, l'état,
+            // les deux cases cochées et la signature au doigt. Le motif se dit
+            // à l'entrée, comme il se dit déjà sur la Zuordnung (n°289).
+            const sperre = fahrzeugNutzungssperre(f);
             return (
-              <div key={f.id} className="kf-item">
+              <div key={f.id} className={"kf-item" + (sperre ? " rot" : "")}>
                 <div className="kf-item-h"><b className="kf-item-t">🚗 {f.kennzeichen}{f.name ? ` · ${f.name}` : ""}</b>
+                  {sperre && <span className="kf-chip rot" title={tt(sperre)}>⛔ {tt("TÜV abgelaufen")}</span>}
                   <span className="grow" />
                   {fahrer ? <span className="kf-chip blau">👤 {fahrer.name}</span> : <span className="kf-chip grau">{tt("frei")}</span>}</div>
+                {sperre && <div className="kf-abl">⛔ {tt(sperre)}</div>}
                 <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6, marginTop: 6 }}>
                   <button className="btn-prim fp-einst-btn" onClick={() => setProtFz(f)}>📝 {tt("Protokoll unterschreiben")}</button>
                   <button className="btn-ghost sm" onClick={() => setPostfach({ f, artStart: "uebergabeprotokoll" })}>📥 {tt("Papier-Protokoll hochladen")}</button>
@@ -928,16 +943,23 @@ function WartungTab({ fp }) {
 
       <section className="sec">
         <div className="sec-h"><span className="sec-n">🔧</span>
-          <span className="sec-t">{tt("LETZTE WARTUNGEN & TÜV-EREIGNISSE")} ({wartungen.length})</span></div>
+          {/* n°329 : la boîte s'appelait « LETZTE WARTUNGEN » — ce qui est
+              FAIT — et mettait en tête un entretien daté de 54 jours plus
+              tard. Le titre ne promet plus le passé, et chaque ligne dit
+              laquelle n'a pas encore eu lieu. */}
+          <span className="sec-t">{tt("WARTUNGEN & TÜV-EREIGNISSE")} ({wartungen.length})</span></div>
         <div className="sec-b">
           {!wartungen.length && <div className="hint">{tt("Noch keine Wartungs-/TÜV-Ereignisse erfasst — im Menü „Ereignisse“ hinzufügen.")}</div>}
           <div className="kf-liste">
             {wartungen.map((e) => {
               const info = ereignisTypInfo(e.typ);
+              const zl = ereignisZeitlage(e.datum, now);
               return (
-                <div key={e.id} className="kf-item">
+                <div key={e.id} className={"kf-item" + (zl && zl.kuenftig ? " orange" : "")}>
                   <div className="kf-item-h">
                     <b className="kf-item-t">{info.ic} {tt(ereignisTypLabel(e.typ))} · {e.kennzeichen}</b>
+                    {zl && zl.kuenftig &&
+                      <span className="kf-chip orange">⏳ {tt("geplant")} · {tt("in")} {zl.tage} {tt("Tagen")}</span>}
                     <span className="grow" />
                     <span className="kf-chip grau">📅 {tagLbl(e.datum)}</span>
                     {e.kosten > 0 && <span className="kf-chip blau">{euro(e.kosten)}</span>}
@@ -1084,10 +1106,15 @@ function EreignisseTab({ fp, toast }) {
         <div className="kf-liste">
           {list.map((e) => {
             const info = ereignisTypInfo(e.typ);
+            // BALAYAGE n°329 — même lecteur aveugle : la liste des Ereignisse
+            // range elle aussi le futur et le passé sous le même libellé.
+            const zl = ereignisZeitlage(e.datum);
             return (
               <div key={e.id} className={"kf-item " + info.farbe}>
                 <div className="kf-item-h">
                   <b className="kf-item-t">{info.ic} {tt(ereignisTypLabel(e.typ))} · {e.kennzeichen}{e.fahrzeugName ? " · " + e.fahrzeugName : ""}</b>
+                  {zl && zl.kuenftig &&
+                    <span className="kf-chip orange">⏳ {tt("geplant")} · {tt("in")} {zl.tage} {tt("Tagen")}</span>}
                   <span className="grow" />
                   <span className="kf-chip grau">📅 {tagLbl(e.datum)}</span>
                   {e.kosten > 0 && <span className="kf-chip blau">{euro(e.kosten)}</span>}

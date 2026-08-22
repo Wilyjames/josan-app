@@ -141,6 +141,21 @@ export function mitarbeiterFuerFahrzeugAm(zuordnungen, fahrzeugId, dateIso) {
   return cands[0];
 }
 
+/** DÉFAUT n°330 — la carte disait « personne » ET « depuis le 22.08 ».
+ *  `mitarbeiterFuerFahrzeugAm` rend N'IMPORTE QUELLE période couvrant le jour,
+ *  y compris une période BORNÉE (von→bis) qui, par construction, ne rend
+ *  personne conducteur courant. La carte lisait le NOM dans `f.mitarbeiterId`
+ *  et la DATE dans cette période-là : deux autorités, une seule ligne, et un
+ *  véhicule libre affiché « depuis » une date. Le nom et la date viennent
+ *  désormais de la MÊME période — celle du conducteur courant, ou rien.
+ *  @returns la zuordnung du conducteur courant couvrant `dateIso`, sinon null. */
+export function laufendePeriodeDesFahrers(zuordnungen, fahrzeug, dateIso) {
+  const maId = fahrzeug && fahrzeug.mitarbeiterId;
+  if (!maId) return null;
+  const z = mitarbeiterFuerFahrzeugAm(zuordnungen, fahrzeug.id, dateIso);
+  return z && z.mitarbeiterId === maId ? z : null;
+}
+
 /** Véhicule affecté à un Mitarbeiter à une date donnée (selon les périodes
  *  historisées). @returns fahrzeugId ou null. Base du tracé date-exact. */
 export function fahrzeugFuerMitarbeiterAm(zuordnungen, mitarbeiterId, dateIso) {
@@ -295,6 +310,22 @@ export function ereignisTypInfo(t) {
     case "sonstiges":
     default:        return { farbe: "grau",   ic: "📝" };
   }
+}
+
+/** DÉFAUT n°329 — un entretien daté du 15.10 était rangé EN TÊTE d'une boîte
+ *  intitulée « LETZTE WARTUNGEN », c'est-à-dire de ce qui est FAIT. La date
+ *  était écrite, affichée, et servait même au tri : personne ne la comparait
+ *  à aujourd'hui. Dix lignes plus haut, sur le MÊME écran, `tuevWartungInfo`
+ *  sait pourtant le faire. Même convention de jour que la TÜV-Ampel.
+ *  @returns {kuenftig, tage} ou null si pas de date lisible. */
+export function ereignisZeitlage(datum, now = new Date()) {
+  if (!datum) return null;
+  const d = new Date(datum);
+  if (isNaN(d)) return null;
+  const d0 = new Date(d); d0.setHours(0, 0, 0, 0);
+  const n0 = new Date(now); n0.setHours(0, 0, 0, 0);
+  const tage = Math.round((d0 - n0) / 86400000);
+  return { kuenftig: tage > 0, tage };
 }
 
 export function ereignisFehler(e) {
