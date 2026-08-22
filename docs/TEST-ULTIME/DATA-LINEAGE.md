@@ -1875,3 +1875,37 @@ d'écart, donc pas de phrase — vérifié à l'écran, pas déduit.
 
 **DEUX CALCULS QUI SE RESSEMBLENT ET QUI SONT BIEN DEUX FAITS DIFFÉRENTS — TRANCHÉ, PAS BÉNI.**
 `LEERSTAND (BEZAHLT, UNBEWOHNT)` (montant) et `% leer (heute)` (pourcentage) semblent dire la même vacance et donnent des réponses incompatibles (2900,00 € contre 88,24 % de 2900). **Ce ne sont pas deux calculs du même fait** : le **montant** vient de `#aufteilungJeBaustelle(...).leerstand.betrag` et couvre **LE MOIS** par imputation aux Baustellen (branche `anteil: 1` `logic.js` l. 825 quand aucune `Zuordnung` n'existe) ; le **pourcentage** vient de `#sollIstLeerstand` et décrit **AUJOURD'HUI** par capacité. La séparation est **délibérée et documentée** dans le code (`UnterkunftUebersicht.jsx` l. 99-103 : « deux chiffres d'argent pour la même vacance finiraient par diverger »). **Aucune double autorité, donc — mais un libellé (« UNBEWOHNT ») qui nomme l'occupation au-dessus d'un montant d'imputation.** Cette question de sens appartient à Wilfrid et se rejouera au **TEST 69**, avec des `Zuordnungen` réelles : c'est la seule configuration où les deux fenêtres peuvent être comparées à armes égales.
+---
+
+## TEST 68 — 22.08.2026 · où dort l'homme, et à quel chantier ce lit appartient
+
+**FAIT CRITIQUE : « le logement de X le jour J convient-il à la Baustelle de X
+le jour J ? »**
+
+- **AUTORITÉ UNIQUE** : `unterkunft/logic.js#unterkunftPasstZuBaustelle`
+  (l. 745-750). Règle entière, lue au code puis **vérifiée à l'écran dans les
+  deux sens** : `sienne = unterkunft.baustelle`, `jour = titre du Kasten`,
+  **`if (!sienne || !jour) return true`**, sinon `sienne === jour` (comparaison
+  `clean().toLowerCase()`).
+- **ÉCRIVAINS DU FAIT AMONT** : le module Unterkunft (champ `BAUSTELLE` de la
+  fiche) et la planification (titre du Kasten, par jour).
+- **LECTEUR UNIQUE EN AVAL** : `App.jsx#hausStufeVon` (l. 2287-2290), qui
+  **délègue** — le commentaire l. 2285 le dit : « La règle de comparaison vit
+  dans le module (une seule fois, `unterkunftPasstZuBaustelle`) ; on ne la
+  réécrit pas ici. » **SINGLE_SOURCE tenu, vérifié.**
+- **CONSOMMATEURS D'ÉCRAN MESURÉS CE TICK** : ① la cellule 🏠 de
+  l'Einsatztabelle (`App.jsx` l. 3680-3689) — chip visible, bordure, `title` ;
+  ② la pastille de l'en-tête de colonne 🏠 (l. 3653-3655) ; ③ la bannière
+  `Unterkunft-Fälle` (l. 4322-4334).
+- ⚠ **ASYMÉTRIE MESURÉE, NON RÉSOLUE** : ① consomme les **cinq** valeurs de
+  `maHausStatus` ; ② et ③ n'en consomment que **deux** (`fehlt`, `pruefung`).
+  `andere_baustelle` est donc **visible dans la cellule et invisible dans les
+  deux agrégats**. Ce n'est pas une double autorité (le calcul est unique) :
+  c'est une **couverture partielle en aval**. Ligne `P2` à la file.
+
+**FAIT : « quel logement couvre cet homme ce jour-là »** — `#maUnterkunftAm`,
+inchangé depuis le TEST 67, re-corroboré ici : `P-TEST68-HAUS` couvre le
+2026-08-29 et **lui seul** ; après le SETZEN, c'est `P-TEST68-HAUS2` qui le
+couvre, **au jour près**, et l'ancienne occupation **n'existe plus**.
+
+---

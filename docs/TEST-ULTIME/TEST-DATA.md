@@ -1279,3 +1279,27 @@ c'est **la condition de sortie de la RESERVE ⑧C du TEST 66**.
 **⚠ LES DEUX OBJETS ARMÉS DE LA CAMPAGNE N'ONT PAS ÉTÉ APPROCHÉS** — ils vivent sur `P-TEST40-Kegel` (matériel), et ce tick n'a écrit que dans `state:unterkunft` :
 · `P-RETEST-L7-20260822-001` — **ne pas rendre avant le 29.08.2026 ~02:53** (arme la branche `alter` du `n°308`) ;
 · témoin du radar des 7 jours — `P-TEST40-Kegel · 3 · T12-C · Alex Nguefack`, dehors depuis le 20.08 12:44, **franchit sept jours le 27.08.2026 12:44** (sortie de la `RESERVE ⑧C` du TEST 66).
+
+## TEST 68 — TEST-DATA · corrélation `P-K68-20260822-001`
+
+**OBJETS CRÉÉS PUIS INTÉGRALEMENT SUPPRIMÉS DANS LE MÊME TICK** — vérifié après
+rechargement complet : **`P-TEST68` = 0 occurrence** sur le module Unterkunft,
+sur KW 34 et sur KW 35.
+
+| objet | type | valeurs | sort |
+|---|---|---|---|
+| `P-TEST68-HAUS` | Unterkunft (uuid `ca8ebec0-d973-458a-a394-0f5011218cf6`) | `Teststr. 68, 67059 Ludwigshafen` · **🏗 P-TEST68-A** · 2 Plätze · 100,00 €/Monat · Vertrag `2026-08-01 → 2026-12-31` | **supprimée** (motif obligatoire saisi + mot `LÖSCHEN`) |
+| `P-TEST68-HAUS2` | Unterkunft (uuid `bee0c432-d275-49b5-b229-c4782a6985d2`) | `Zielstr. 68, 67059 Ludwigshafen` · **🏗 P-TEST68-B** · 2 Plätze · 100,00 €/Monat · Vertrag `2026-08-01 → 2026-12-31` | **supprimée** |
+| `P-TEST68-MANN` | occupant à **nom libre** (Wortlaut 45) | occupation `2026-08-29 → 2026-08-29`, déplacée de `HAUS` vers `HAUS2` par le SETZEN | disparu avec les deux maisons |
+| `P-TEST68-A` | Kasten, Sa 29.08.2026, 07:00-15:00 | a porté l'homme à l'état **A** puis à l'état **A′** | **supprimé** (`✓ P-TEST68-A · 1 Kasten vollständig gelöscht`) |
+| `P-TEST68-B` | Kasten, Sa 29.08.2026, 07:00-15:00, **même jour** | a porté l'homme à l'état **B** puis **C** | **supprimé** (`✓ P-TEST68-B · 1 Kasten vollständig gelöscht`) |
+| `P-TEST68-TEMP` | Kasten, Mi 26.08.2026 | **né d'un renommage de sécurité** : créé sous le nom réel `T12-D-APRES`, renommé avant toute suppression (cf. `P1` à la file) | **supprimé** (`✓ P-TEST68-TEMP · 1 Kasten vollständig gelöscht`) |
+
+**OBJETS ARMÉS DE LA CAMPAGNE — NON APPROCHÉS, PAR CONSTRUCTION** : ils vivent
+sur `P-TEST40-Kegel` (matériel) et ce tick n'a écrit que dans `state:unterkunft`
+et `plan:week`. ① `P-RETEST-L7-20260822-001` — **ne pas rendre avant le
+29.08.2026 ~02:53**. ② témoin du radar des 7 jours —
+`P-TEST40-Kegel · 3 · T12-C · Alex Nguefack`, dehors depuis le 20.08 12:44,
+**franchit sept jours le 27.08.2026 12:44**.
+
+---

@@ -5829,3 +5829,47 @@ Pendant tout le balayage de vérification : **277 `GET`, tous `[200]`, ZÉRO éc
 
 ### CE QUI N'A PAS ÉTÉ APPROCHÉ
 Les deux objets armés de la campagne vivent sur `P-TEST40-Kegel` (matériel) : `P-RETEST-L7-20260822-001` (rendre après le **29.08**) et le témoin des sept jours `T12-C · 3 · Alex Nguefack` (**27.08 12:44**). Ce tick n'a touché que `state:unterkunft` — ils sont intacts **par construction**, pas par chance.
+
+## TEST 68 — STATE-DIFF · le déplacement et son retour
+
+**BEFORE (A)** — Kasten `P-TEST68-A`, Sa 29.08 · occupant `P-TEST68-MANN` ·
+logement `P-TEST68-HAUS` (🏗 `P-TEST68-A`) · occupation `29.08 → 29.08`.
+Cellule 🏠 : `select.value = ca8ebec0-…`, `title` **sans `⚠`**, **aucun chip**,
+bordure par défaut.
+
+**ACTION 1** — `edp-del ×` dans le Kasten `P-TEST68-A`, puis `+ Mitarbeiter` et
+saisie du nom dans le Kasten `P-TEST68-B` du **même jour**.
+
+**AFTER (B)** — cellule 🏠 : `select.value` **inchangé** (`ca8ebec0-…`) ;
+`title` **+ `⚠ Unterkunft gehört zu einer anderen Baustelle`** ; chip
+**`⚠ P-TEST68-A`** apparu ; bordure **`rgb(176,137,60)`**.
+
+**EXPECTED_CHANGES** : le signal apparaît, l'affectation ne change pas d'elle-même.
+**UNEXPECTED_CHANGES** : **aucun**. Le module est relu : occupations
+**identiques**, `MIETE GESAMT` **identique**.
+
+**ACTION 2 (C)** — SETZEN `select` 🏠 = `P-TEST68-HAUS2`.
+
+**AFTER (C)** — plan : `select.value = bee0c432-…`, chip **`null`**, bordure
+**`rgb(62,122,76)`**, `title` `… Baustelle: P-TEST68-B` sans `⚠`, toast
+`Unterkunft gesetzt ✓`. Module : `P-TEST68-HAUS` **perd toute ligne
+d'occupant**, `P-TEST68-HAUS2` **gagne** `P-TEST68-MANN · 2026-08-29 →
+2026-08-29`. **EXPECTED_CHANGES** : exactement (45bis). **UNEXPECTED_CHANGES** :
+**aucune** — les quatre occupations réelles des maisons de campagne sont relues
+**date pour date, inchangées**.
+
+**ACTION 3 (A′)** — l'homme est ramené dans le Kasten `P-TEST68-A`.
+
+**AFTER (A′)** — chip **`⚠ P-TEST68-B`** : le signal **change de nom** parce que
+le fait a changé. Bordure ambre à nouveau. *(État transitoire honnêtement
+noté : l'homme était alors dans les deux Kästen — l'application l'a signalé,
+`Doppel: 2×` et `⚠ >10h` sur `Σ 15:00 h/W`.)*
+
+**RESTAURATION** — les deux Kästen et les deux Unterkünfte supprimés ;
+rechargement complet ; `KW 34` identique cellule pour cellule, `KW 35` Mi→So
+vides, `UNTERKÜNFTE (4)`, `1/14 · 13 frei`, `2300,00 €`, `FRIST 1`,
+`OPTIMIERUNG (7)`, `FRISTEN (8)`, `Unterkunft-Fälle 0 · 3× nicht beurteilbar`.
+Console `error` `all:true` **0/0** ; balayage **301 `/rest/v1/`, 301 `GET`,
+301 × `[200]`, zéro écriture**.
+
+---

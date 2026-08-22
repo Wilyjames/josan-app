@@ -3879,3 +3879,24 @@ Chaque arête ci-dessous a été **vue** ce tick, dans les deux états d'un diff
 `state:unterkunft` → **Kosten du Statistiker**. L'en-tête de l'onglet l'**annonce** (« die Mieten steigen automatisch zu den Kosten des Statistikers auf ») et Wortlaut (45) l'exige, mais **rien n'a été mesuré** de ce côté ce tick. L'arête reste **INCONNUE**, à établir au **TEST 69** / Statistiker. Une phrase à l'écran n'est pas une arête.
 
 **ARÊTE INVERSE NON ÉTABLIE.** `colonne 🏠 (SETZEN)` → `state:unterkunft` : les `select` sont **`disabled: true`** sous le profil `🏠 Unterkunft`. Le sens `plan → module` de Wortlaut (45bis) n'est **pas** revendiqué → **TEST 68**.
+
+## TEST 68 — IMPACT-GRAPH · arêtes établies par mesure
+
+| depuis | vers | établie par |
+|---|---|---|
+| `unterkunft/logic.js#unterkunftPasstZuBaustelle` | `App.jsx#hausStufeVon` | lecture de code **et** différentiel d'écran A/B/C/A′ |
+| `App.jsx#hausStufeVon` | cellule 🏠 (chip + bordure + title), `App.jsx` l. 3680-3689 | mesuré aux trois surfaces |
+| `App.jsx#hausStufeVon` | pastille d'en-tête colonne 🏠 (l. 3653-3655) | **arête PARTIELLE** — ne consomme que `"fehlt"` |
+| `App.jsx#hausStufeVon` | bannière `Unterkunft-Fälle` (l. 4322-4334) | **arête PARTIELLE** — ne consomme que `"fehlt"` et `"pruefung"` |
+| `select` 🏠 (SETZEN) | occupations du module Unterkunft | mesuré : `HAUS` perd son occupant, `HAUS2` gagne `29.08 → 29.08` |
+| `einsatzsteuerung/logic.js#zellenEntscheidung` | toute écriture de nom en cellule | mesuré : `T14-MA-x` passe, `T14-MA-B` refusé avec motif |
+| Planungs-Tür (`#tuer`) | **69/69 Mitarbeiter** | mesuré au `title` de l'assistant |
+| `button.wm-del` (`title="Schicht löschen"`) | boîte `Baustelle wirklich vollständig löschen?` **portée = nom de Baustelle** | mesuré : `T12-D-APRES` → **2** Kästen, `P-TEST68-TEMP` → **1** |
+
+**ARÊTE LAISSÉE INCONNUE, PAS SUPPOSÉE** : le module annonce « Die Löschung
+wird im Verlauf protokolliert » et le toast dit « Akt im Verlauf
+dokumentiert. » — **je n'ai pas ouvert le Verlauf pour le vérifier**. L'arête
+`SETZEN / suppression d'Unterkunft → état:eventlog → écran Verlauf` reste
+**INCONNUE**. Une phrase à l'écran n'est pas une preuve.
+
+---

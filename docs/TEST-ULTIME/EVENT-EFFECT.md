@@ -1634,3 +1634,33 @@ conception. Rendue à Wilfrid, ligne `P3` en `RESERVE`.
 · Le **SETZEN manuel** de la colonne 🏠 (Wortlaut 45bis : « choisir un logement **ferme proprement** la période couvrante d'un autre logement ») : les `select` sont **`disabled: true`** sous le profil `🏠 Unterkunft` (« 🔒 Nur Lesen »). Aucune chaîne inverse `plan → module` n'est donc revendiquée. → **TEST 68**.
 · La remontée des **Kosten vers le Statistiker** : l'écran l'**annonce** (« die Mieten steigen automatisch zu den Kosten des Statistikers auf ») mais elle n'a **pas** été mesurée. Une phrase à l'écran n'est pas un déclencheur vu tirer. → **TEST 69**.
 · Le `1 × PATCH state:notifv2` du tick n'est **pas** revendiqué comme notification d'un acte Unterkunft : je ne l'ai pas ouvert, donc je ne dis pas ce qu'il porte.
+
+## TEST 68 — EVENT → EFFECT · le déplacement d'un homme dans le plan
+
+**GESTE D'ÉCRAN** : dans le `Wochenplan`, retirer une ligne d'un Kasten
+(`button.edp-del`) puis saisir le même nom dans une ligne d'un **autre** Kasten
+du **même jour** (`input[list="k2-manames"]`).
+
+**CHAÎNE MESURÉE, MAILLON PAR MAILLON** :
+
+`input.onChange` → `App.jsx#setP` (l. 3072-3109) → `zellenEntscheidung`
+(porte + patch) → `mut(...)` sur `week.blocks[bi].pers[pi].perDay[d]` →
+**re-rendu de la cellule 🏠** → `maUnterkunftAm(unterkuenfte, nmw, dd)` →
+`hausStufeVon(nmw, uh, b.addr, title)` → `unterkunftPasstZuBaustelle` →
+**`stufe`** → ① `span.wchip amber` avec le **nom de la Baustelle du logement**,
+② `style.borderColor`, ③ `title`.
+
+**LE DÉCLENCHEUR EXISTE ET IL EST LE BON — PREUVE PAR LE CHANGEMENT DE NOM.**
+Le chip affiche `⚠ P-TEST68-A` quand l'homme est en B, et **`⚠ P-TEST68-B`**
+quand il est en A avec un logement rattaché à B. Un message figé au moment du
+geste aurait gardé le premier libellé. Le signal est donc **recalculé à chaque
+rendu depuis l'état**, pas émis une fois. C'est le contraire exact de la
+famille (iii) « déclencheur manquant ».
+
+**CHAÎNE INVERSE (plan → module), MESURÉE AUSSI** : `select.onChange` de la
+cellule 🏠 → SETZEN → toast `Unterkunft gesetzt ✓` → **écriture dans le
+module** : l'occupation couvrante de l'ancienne maison est **fermée**, une
+occupation `2026-08-29 → 2026-08-29` est **ouverte** dans la nouvelle. Les deux
+sens de (45bis) sont donc branchés.
+
+---

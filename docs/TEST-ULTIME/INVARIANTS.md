@@ -3400,3 +3400,27 @@ pas arriver jusque-là.
 **MATERIAL — hors périmètre**, décision motivée : ce tick n'a touché aucune pièce, et les deux objets armés de la campagne vivent sur `P-TEST40-Kegel` (matériel) — intacts par construction.
 
 **TRAÇABILITÉ — LEVÉE, ET COMPTÉE.** **6 actes métier → 6 `PATCH state:unterkunft` → 6 `state:eventlog` + 6 `state:eventlog_archiv`.** Une trace par acte, aucune écriture orpheline, aucun acte sans trace. L'écran l'avait annoncé avant de le faire (« Die Löschung wird im Verlauf protokolliert »).
+
+## TEST 68 — INVARIANTS touchés
+
+- **IDENTITY** — ✅ **tenu**. Le même occupant (`P-TEST68-MANN`) garde une
+  identité cohérente entre le plan et le module : le `select` 🏠 porte l'**uuid**
+  du logement (`ca8ebec0-…` puis `bee0c432-…`), jamais un libellé, et le module
+  retrouve l'homme par son nom libre — ce que le Wortlaut (45) prescrit. L'app
+  **dit** d'ailleurs qu'il n'est pas un Mitarbeiter (`1 × Kein Mitarbeiter mit
+  diesem Namen`) : elle ne confond pas les deux registres.
+- **STATUS** — ✅ **tenu**. Le même homme ne peut pas être « logé ici » et
+  « logé là » en silence : le SETZEN **ferme** l'ancienne occupation en ouvrant
+  la nouvelle, et la transition est annoncée comme tracée par la boîte du
+  module. Aucun état double n'a été observé. *(Et quand il a été
+  momentanément planifié dans deux Kästen le même jour, l'application l'a dit :
+  `Doppel: 2×`, `⚠ >10h`.)*
+- **TIME** — ✅ **tenu**. La période ouverte par le SETZEN est
+  `2026-08-29 → 2026-08-29` : **le jour du déplacement, ni plus ni moins**.
+- **MONEY** — **non touché** : `MIETE GESAMT / MONAT` est relu **2300,00 €**
+  avant et après, au centime, une fois le sol rendu.
+- **SINGLE_SOURCE** — ✅ **tenu et vérifié au code** : la comparaison
+  logement ↔ Baustelle n'existe **qu'une fois** (`unterkunftPasstZuBaustelle`) ;
+  `hausStufeVon` la délègue au lieu de la réécrire.
+
+---
