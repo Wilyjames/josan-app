@@ -4174,3 +4174,50 @@ verwaltung/logic.js#laeuftAbListe   (retient status ∈ {laeuft_ab, abgelaufen},
    NAVIGATEUR décide d'après la langue déclarée — casse `text-transform`,
    césure, quotes — est donc rendu sous les règles allemandes dans les six
    langues. Ligne `P3` ouverte.
+
+### Lot L207 (22.08) — les composants qui LISENT le dictionnaire, mesures a l'ecran
+
+Aretes etablies par la **mesure**, pas par le `grep` : chacune a ete vue rendue
+en production, dans au moins une des quatre langues a signes.
+
+```
+src/i18n.auto.js (valeur)  ->  i18n.js#tt / #ttFor  ->  composant  ->  ecran
+
+  "AUTOMATISCHE PRÜFUNGEN"        -> DiagnoseView.jsx          -> Etat du systeme
+  "Nicht geprüft (keine Daten…)"   -> DiagnoseView.jsx          -> Etat du systeme
+  "PRÜFUNG"                        -> (plusieurs)               -> Centre de donnees / Realisation / Etat du systeme
+  "Schicht(en) ohne LN in ANDEREN…"-> LnManagementView.jsx      -> Justificatifs de prestation
+  "Nicht alles gleich dringend…"   -> LnManagementView.jsx      -> Justificatifs de prestation
+  "Eine Schätzung aus den geleist…"-> LnManagementView.jsx      -> Justificatifs de prestation
+  "Einen Vorfall festhalten…"      -> StellungnahmeBereich.jsx  -> Note & reponse
+  "PRÜFASSISTENT"                  -> PruefassistentPanel.jsx   -> Paie automatique
+  "Nur die Auffälligkeiten…"       -> PruefassistentPanel.jsx   -> Paie automatique
+  "Brutto gesamt"                  -> PruefassistentPanel.jsx   -> Paie automatique
+  "Bedarf aus der Historie"        -> legacy/App.jsx            -> Materiel
+  "Was mit jeder Position passiert"-> legacy/App.jsx            -> Materiel
+  "Lage & Analyse"                 -> legacy/App.jsx            -> Materiel
+  "Sammel-Rückgabe: Baustelle…"    -> (materiel QR)             -> Materiel QR
+  "Welches Fahrzeug für welchen…"  -> (fuhrpark)                -> Vehicule <-> collaborateur
+  "gemessen"                       -> (planning)                -> Plan hebdomadaire
+  "Qualität"                       -> (datencenter)             -> Centre de donnees
+  "Kasten/Kästen" · "Diese Eintragung richtigstellen" -> (verlauf) -> Historique
+  "Zusätze" · "Zusätze aller Mitarbeiter einstellen"  -> (lohn)   -> Salaires horaires / Donnees de base
+  "ABWESENHEITEN — WER FEHLT WANN" · "URLAUB (GENEHMIGT)" -> (abwesenheiten) -> Absences
+  "bisher diesen Monat" · "hochgerechnet auf den Monat"   -> (kraftstoff)    -> Carburant
+  "Vergleich mit" -> (statistik) -> Analyse des deficits · "Verteilung" -> Modele de couts
+  "noch keine Position" -> (statistik) -> Affectation des couts
+  "Anhang" -> (todo) -> Toutes les taches · "→ genehmigen" -> (antraege) -> Demandes
+  "Leistungsnachweis" · "Tankbeleg" -> (dateien) -> Boite chantiers
+  "Woche (bearbeiten)" -> (materiel) -> Materiel
+```
+
+**Ce que ces aretes NE disent pas** : elles n'etablissent aucun flux de
+donnees metier. Une valeur de dictionnaire est une etiquette ; changer sa
+forme ne peut pas deplacer un euro, une heure ni un droit. C'est pourquoi
+aucune preuve anterieure n'est marquee `STALE` par ce lot.
+
+**Arete de gardien, a retenir** : `i18n.coverage` et le banc du `n°336` ne
+regardent que la **PRESENCE** de la cle ; le banc `n337` ⑧ est le seul nœud
+qui regarde la **FORME** de la valeur, et il le fait par **plafond**, pas par
+verite. La ligne `P3` neuve du lot L207 (« trois chaines turques que le
+balayage ne voit pas ») documente le trou connu de ce nœud.

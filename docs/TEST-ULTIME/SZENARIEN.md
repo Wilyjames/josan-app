@@ -36069,3 +36069,198 @@ Captures : `l206-A-tr-rot-planlanamayan-calisanlar-sans-diacritiques.jpeg` ·
    Wortlaut.** Aucune ligne `COVERED` ajoutée à `WORTLAUT-COVERAGE`.
  - **Aucun invariant métier touché** : ni euro, ni heure, ni droit, ni statut.
    Le correctif ne change **que des étiquettes d'interface**.
+
+---
+
+# RETEST `P2` — LOT L207 : LA RELECTURE COMMENCE PAR CE QU'UN ÉCRAN REND · 22.08.2026
+
+**Unité de file** : `RETEST-QUEUE.md` l.234 — « 631 valeurs du dictionnaire sont
+candidates à la même perte de signes, et la machine ne sait pas les rendre ».
+Lue VERBATIM, y compris son interdit : **la correction en masse est proscrite**.
+**Verdict : `PASS-JOUÉ` — 56 valeurs corrigées à la main, 6 laissées intactes
+parce que la langue leur donne raison, quatre langues rejouées à l'écran.**
+
+Mesure de départ sur `index-Ck7wLFGv.js`, verdict final sur
+**`index-Dup_SAIo.js`** (Version ID `22d292f9-6bab-47e3-b533-cdfd2b0d0936`),
+profil `👑 Administrator` (rôle `master`, le seul qui ouvre `System-Health`),
+corrélation `P-L207-20260822-001`.
+
+## ① LE LOT N'EST PAS UN DÉCOUPAGE, C'EST UNE MESURE
+
+La file demandait de commencer « par les chaînes qu'un écran rend vraiment ».
+Un `grep` dans les composants n'aurait prouvé que la présence d'un littéral
+dans une source : il dit qu'une clé **peut** être rendue, jamais qu'elle **est**
+rendue. Le lot a donc été constitué à l'écran, en production, langue par
+langue : **79 écrans de la navigation principale** parcourus en `fr`, puis en
+`tr`, en `pl`, en `ro`, le texte réellement peint capturé à chaque étape, et
+croisé avec les 631 candidats du balayage nommé au `n°337`.
+
+**Ce que la mesure a rendu** : `fr` **16** · `tr` **10** · `pl` **11** ·
+`ro` **17** = **54 valeurs vues à l'écran** sur 631 candidates. Le rapport est
+en lui-même un fait : **91 %** des candidats ne sont pas apparus dans ce
+parcours — ce sont des écrans plus profonds, des états qui ne se produisaient
+pas ce jour, ou des chaînes de données de démonstration. Les corriger à
+l'aveugle aurait été exactement ce que la file interdit.
+
+## ② LES 54 RELUES UNE PAR UNE, ET SIX QUI SONT INNOCENTÉES
+
+49 étaient fausses. **Cinq étaient justes**, toutes en turc, et la machine se
+trompait sur les cinq : `Optimize edilebilir`, `Optimize edilmedi`,
+`PLANLAMA VAKALARI`, `Veri merkezi`, `Son teslim tarihleri`. Aucun de ces mots
+ne porte de signe en turc, et `PLANLAMA VAKALARI` est la **majuscule exacte**
+de `planlama vakaları` : la lettre `ı` se majuscule en `I`. Un re-accentueur
+automatique les aurait « corrigés » en mots qui n'existent pas. C'est la
+démonstration, sur pièces, de ce que la file annonçait.
+
+Elles ne sont pas seulement écartées : elles sont **pinnées au banc** (`⑫`),
+avec l'exigence qu'elles ne portent **aucun** signe. Le jour où une machine
+voudra les accentuer, le banc rougira.
+
+## ③ L'EXTENSION, ET LA LEÇON QUI LA JUSTIFIE
+
+Après le premier déploiement, la passe de verdict a fait apparaître sur l'écran
+`Lohn automatisch` un mot cassé que le balayage d'avant n'avait **pas** vu :
+`ASSISTANT DE CONTROLE`. Cause trouvée : le premier balayage attendait **320 ms**
+par écran, et le panneau du `Prüfassistent` se peint plus tard.
+
+**LEÇON, écrite pour le prochain worker : un balayage d'écrans ne prouve jamais
+l'ABSENCE, seulement la PRÉSENCE. « Non vu » ne veut pas dire « non rendu » :
+cela peut vouloir dire « pas encore peint ».** Le même piège aurait pu faire
+écrire « cet écran est propre » à propos d'un écran qui ne s'était pas fini de
+dessiner.
+
+Cet écran a donc été mesuré **dans les quatre langues**, ce qui a livré
+**8 valeurs de plus** dont **7 fausses** (la huitième, `KONTROL ASISTANI`, est
+la majuscule exacte de `kontrol asistanı` : sixième innocentée). Elles remplissent
+le même critère que le reste du lot — lues à l'écran, en production — donc même
+tick, même commit, même relecture à la main. **Total : 62 valeurs relues,
+56 corrigées, 6 laissées intactes.**
+
+## ④ LE VERDICT À L'ÉCRAN, LANGUE PAR LANGUE, VALEUR PAR VALEUR
+
+Rejoué après déploiement, sur le chunk relu au `script[src]`. Pour chaque
+valeur : la forme juste doit **apparaître**, la forme cassée doit **avoir
+disparu** de tous les écrans parcourus.
+
+| langue | vues à l'écran | justes relues à l'écran | formes cassées restantes |
+|---|---|---|---|
+| `fr` | 16 | **16 / 16** | **0** |
+| `tr` | 5 | **5 / 5** | **0** |
+| `pl` | 11 | **11 / 11** | **0** |
+| `ro` | 17 | **17 / 17** | **0** |
+
+Quelques-unes, citées telles qu'elles se lisent maintenant :
+
+ - `fr` · `État du système` : **`CONTRÔLES AUTOMATIQUES`** · **`Non contrôlé
+   (aucune donnée chargée)`** · « Les constats techniques se **réparent** sans
+   risque. Les constats **MÉTIER** jamais automatiquement — **derrière** chacun
+   il y a une **décision** que **quelqu'un** doit assumer. »
+ - `ro` · `Absențe` : **`ABSENȚE - CINE DISPARĂ ȘI CÂND`** et
+   **`VACANȚĂ (APROBAT)`** (capture `l207-A`).
+ - `tr` · `Araç ↔ çalışan` : **`Hangi görev için hangi araç?`** ·
+   `Haftalık plan` : **`ölçüldü`**.
+ - `pl` · `Paliwo` : **`dotąd w tym miesiącu`** · **`prognoza na miesiąc`**.
+
+Et l'écran `Prüfassistent`, les quatre langues côte à côte, **le même argent
+dans les quatre** :
+
+| langue | l'assistant | la phrase | le brut |
+|---|---|---|---|
+| `de` | `PRÜFASSISTENT · 2026-08` | *(référence)* | `88,00 € · Brutto gesamt · 19 h` |
+| `fr` | **`ASSISTANT DE CONTRÔLE`** | « Rien **n'est modifié** automatiquement : … ce **qu'il** faut **vérifier**. » | `88,00 € · Brut total · 19 h` |
+| `tr` | `KONTROL ASISTANI` *(intact)* | « **Yalnızca** sapmalar — **doğru** olan burada yer almaz. **Hiçbir şey** otomatik **değiştirilmez**… » | `88,00 € · **Toplam brüt** · 19 h` |
+| `pl` | `ASYSTENT KONTROLI` | « Tylko **nieprawidłowości** — to, co **się** zgadza… i co **sprawdzić**. » | `88,00 € · **Brutto łącznie** · 19 h` |
+| `ro` | `ASISTENT DE VERIFICARE` | « Nimic nu se **modifică** automat: fiecare **rând numește** angajatul **și** ce trebuie verificat. » | `88,00 € · Brut total · 19 h` |
+
+**`88,00 €` et `19 h` dans les cinq langues, au centime et à l'heure.** Le
+correctif ne touche que des étiquettes ; les nombres le prouvent.
+
+## ⑤ LA DIGUE BAISSE, ET ELLE S'AIGUISE
+
+Plafond du banc `n337` ⑧ : `fr 123 · tr 176 · pl 140 · ro 192` = **631**
+avant, `fr 107 · tr 169 · pl 127 · ro 176` = **579** après.
+
+La baisse est de **52**, pas de 56, et la raison est mécanique : en rendant
+leurs signes à 56 valeurs, on **enrichit le jumeau accentué de référence** dont
+le balayage se sert. Le détecteur devient **plus sensible** et fait apparaître
+quelques candidats qu'il ne voyait pas. Une digue qui baisse **en s'aiguisant**,
+pas un compteur qu'on ajuste pour faire joli.
+
+## ⑥ BANC — DEUX ÉTAGES, ROUGE-AVANT MESURÉ 4/5
+
+Le banc `n337` reçoit un cinquième groupe, `LOT L207` :
+
+ - **UNIT ⑨** — les 56 valeurs corrigées, **au caractère près**, contre un SOLL
+   dérivé de la LANGUE et jamais de l'implémentation.
+ - **UNIT ⑩** — les 56 formes **lues à l'écran le 22.08** n'existent plus nulle
+   part, dans aucune des cinq langues.
+ - **UNIT ⑪** — l'assertion a des dents : chaque valeur corrigée porte bien un
+   signe, sans quoi une réécriture en ASCII passerait ⑨.
+ - **UNIT ⑫** — les six innocentées restent **intactes** et **sans aucun signe**.
+ - **KETTE ⑬** — huit couples `composant ↔ i18n` dans les **deux sens** : la clé
+   allemande est bien dans la source du composant qui la rend
+   (`LnManagementView.jsx`, `DiagnoseView.jsx`, `StellungnahmeBereich.jsx`,
+   `PruefassistentPanel.jsx`, `legacy/App.jsx`), **et** la valeur que `ttFor`
+   renvoie pour cette clé est celle qui a été relue, et n'est plus la cassée.
+
+**ROUGE-AVANT mesuré** par retour du seul `i18n.auto.js` à `HEAD` : **4 des 5
+groupes échouent** (⑧ le plafond, ⑨ les valeurs, ⑩ les formes bannies, ⑬ la
+chaîne). ⑪ et ⑫ passent — **et c'est la preuve qu'elles disent vrai** : le SOLL
+porte ses signes des deux côtés, et les six mots turcs étaient déjà justes avant
+ce tick.
+
+## ⑦ SANTÉ, ÉCRITURES, SOL RENDU
+
+ - `console` niveau `error` après le parcours final : **0**.
+ - `/rest/v1/` : **548 appels, 547 `[200]`**, un `GET` encore en vol au moment
+   de la capture ; **zéro 4xx, zéro 5xx**.
+ - Écritures : **3 `PATCH app:ui`** (v89 → 90 → 91), c'est-à-dire **les trois
+   changements de langue**, qui sont le geste même du test. **Zéro `POST`, zéro
+   `DELETE`, aucun objet métier touché, aucun objet `P-` créé.**
+ - Sol rendu : langue **remise à `de`**, `PRÜFASSISTENT · 2026-08` et
+   `88,00 € · Brutto gesamt · 19 h` **identiques au boot**.
+
+## ⑧ CE QUI A ÉTÉ MESURÉ ET N'EST PAS CORRIGÉ ICI
+
+ - **45 erreurs `console` à la BASCULE du déploiement**, toutes de la même
+   forme : `Failed to load module script … MIME type "text/html"` sur les noms
+   de chunks de l'**ancien** build (`index-CvHcwxID.js` et 44 autres), que le
+   serveur ne sert plus et remplace par `index.html`. **Un seul rechargement
+   les efface** et le nouveau chunk se charge. Ce n'est pas ce tick qui les
+   fabrique — c'est la transition d'un déploiement pour une page déjà ouverte.
+   **Ce n'est pas non plus rien** : un utilisateur qui a la page ouverte pendant
+   un déploiement peut voir un écran mort jusqu'au rechargement. **Ligne `P3`
+   ouverte en file**, avec sa mesure exacte ; pas de correctif improvisé ici.
+ - **Trois chaînes turques cassées lues sur l'écran `Prüfassistent`** et **non
+   traitées** : `⚠ 3 ACIK CIDDI NOKTA` (pour `AÇIK CİDDİ`) et
+   `Bu tutar nasil olusuyor?` (pour `nasıl oluşuyor`), plus `KONTROL ET`. Elles
+   n'ont pas été retenues par le balayage nommé — elles relèvent d'un autre
+   trou du détecteur, pas de ce lot. **Consignées pour le lot suivant.**
+ - **`ro` · `ABSENȚE - CINE DISPARĂ ȘI CÂND`** : les signes sont rendus, et
+   `dispară` est un mot roumain réel. Mais l'allemand dit `WER FEHLT WANN`
+   (« qui manque quand ») et le roumain dit « qui disparaît » : **c'est un choix
+   de traduction discutable, d'une AUTRE racine que la perte de signes**.
+   Rattaché à la ligne `P3` `PLONE` (le mot faux), non tranché ici.
+
+## CE QUE JE N'AI PAS PROUVÉ, ET QUE JE NE REVENDIQUE PAS
+
+ - **Les 579 candidats restants ne sont pas 579 défauts.** Ce tick vient d'en
+   faire la démonstration chiffrée : sur 62 relus, **6 étaient corrects**, soit
+   **près d'un sur dix**. Le nombre reste un **plafond de surveillance**.
+ - **Le parcours n'est pas exhaustif.** 79 écrans de la navigation principale,
+   à un instant donné, dans un état de données donné. Les écrans profonds, les
+   boîtes de dialogue, les toasts et les états rares n'y sont pas. **Et le
+   piège de la peinture (§③) prouve que même un écran atteint peut n'avoir pas
+   tout rendu.**
+ - **La vue collaborateur n'a pas été balayée** : le premier parcours `fr` y est
+   entré par accident (elle est en LECTURE SEULE, rien n'a été écrit au nom du
+   salarié), et les parcours suivants s'arrêtent avant elle. Ses chaînes
+   restent à mesurer.
+ - **L'autorité de la règle des six langues reste le CONTRAT (§ I18N), pas le
+   Wortlaut.** Aucune ligne `COVERED` ajoutée à `WORTLAUT-COVERAGE`.
+ - **Aucun invariant métier touché** : ni euro, ni heure, ni droit, ni statut.
+   `MONEY` et `TIME` sont **cités identiques** dans les cinq langues (§④), ce qui
+   est un constat, pas une preuve de leur intégrité générale.
+ - **Le profil est laissé sur `👑 Administrator`** et non remis au sélecteur de
+   profils : le bouton `Profil wechseln` n'était pas atteignable sans déplier le
+   menu, et rien ne justifiait des clics de plus. Aucun `Abmelden`.
