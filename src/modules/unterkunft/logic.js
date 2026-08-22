@@ -818,11 +818,67 @@ export function aufteilungJeBaustelle({ unterkunft, zuordnungen = [], monat, kos
   vertraege = [], methode = "personen" } = {}) {
   const uid_ = unterkunft && unterkunft.id;
   const betragMonat = kosten != null ? +kosten : sollKostenMonat(unterkunft, vertraege, monat);
+  const kapazitaet = +(unterkunft && unterkunft.plaetze) || 0;
+  const naechteMonat = naechteImMonat(`${monat}-01`, `${monat}-31`, monat) || 0;
+  // La part réellement UTILISÉE du mois, en NUITS-PLACES (AUDIT G05) — une
+  // seule écriture, lue par les deux branches ci-dessous.
+  const quoteVon = (nP) => (kapazitaet > 0 && naechteMonat > 0
+    ? Math.min(1, nP / (kapazitaet * naechteMonat)) : 1);
   const aktive = (zuordnungen || []).filter((z) => z && z.unterkunftId === uid_ && !z.beendet
     && naechteImMonat(z.von, z.bis, monat) > 0);
-  if (!aktive.length)
-    return { betragMonat: R2(betragMonat), teile: [], naechtePlaetze: 0,
-      leerstand: { anteil: 1, betrag: R2(betragMonat) } };
+  if (!aktive.length) {
+    // ============================================================
+    //  22.08 · DÉFAUT n°327 — LA MAISON HABITÉE ÉTAIT DÉCLARÉE VIDE
+    //  EN ARGENT.
+    //
+    //  L'AUDIT G05 a tranché une fois pour toutes qui répond à « combien de
+    //  têtes dorment ici » : les Zuordnungen quand il y en a, les Belegungen
+    //  legacy sinon (`koepfeAm`, `kapazitaetsBilanz` l. 584). Le modèle §13
+    //  des EUROS, lui, n'a jamais reçu ce repli : il ne regardait que les
+    //  Zuordnungen, et rendait donc « 100 % leerstand » pour toute maison
+    //  habitée par le seul modèle historique.
+    //
+    //  MESURÉ À L'ÉCRAN (production, chunk index-Bc7UpOiu.js, 22.08.2026,
+    //  profil 🏠 Unterkunft) — le même écran, à quinze centimètres :
+    //
+    //    KAPAZITÄT GESAMT              « 1/16 · 6.25 % genutzt »
+    //    LEERSTAND (BEZAHLT, UNBEWOHNT) « 2300,00 € »  ← soit 100 % de
+    //    MIETE GESAMT / MONAT           « 2300,00 € »     la location
+    //    …et douze lignes plus bas, sur la maison en cause :
+    //    « P-TEST51-TEILBELEGT: 1/4 belegt — 1000,00 € je Kopf ·
+    //       750,00 €/Monat für 3 leere Plätze »
+    //
+    //  Le panneau chiffrait la vacance à 750,00 € pendant que le KPI la
+    //  chiffrait à 1000,00 € pour la même maison et le même mois. Deux
+    //  chiffres d'argent pour la même vacance : exactement ce que le
+    //  commentaire du KPI (UnterkunftUebersicht l. 99-103) s'interdisait.
+    //
+    //  FAMILLE (ii) — une valeur que personne ne lit : les Belegungen sont
+    //  lues par l'autorité des têtes et ignorées par celle des euros.
+    //  BALAYAGE : `koepfeAm`, `kapazitaetsBilanz`, `auslastungsScore`,
+    //  `verschwendung`, `unterkunftImpakt`, `unterkunftZusammenlegung`
+    //  passent tous par le repli ; `aufteilungJeBaustelle` était le SEUL
+    //  lecteur d'occupation du module à ne pas l'avoir.
+    //
+    //  CE QUI NE BOUGE PAS, ET C'EST VOULU : `teile` reste vide. Seule une
+    //  Zuordnung porte une Baustelle ; une Belegung legacy n'en porte pas,
+    //  et on ne répartit pas un euro sur un chantier qu'aucune donnée ne
+    //  nomme. `statistik/sammler.js` (l. 336-347) ignore d'ailleurs cette
+    //  branche et impute le Soll ENTIER au chantier de la fiche : aucun
+    //  euro ne se déplace dans la Statistik.
+    // ============================================================
+    const naechtePlaetze = ((unterkunft && unterkunft.belegungen) || [])
+      .reduce((s, b) => s + naechteImMonat(b && b.von, b && b.bis, monat), 0);
+    // Personne, nulle part dans le mois : la vacance reste TOTALE, mot pour
+    // mot la réponse d'avant — y compris quand la capacité est inconnue.
+    if (!naechtePlaetze)
+      return { betragMonat: R2(betragMonat), teile: [], naechtePlaetze: 0,
+        leerstand: { anteil: 1, betrag: R2(betragMonat) } };
+    const quote = quoteVon(naechtePlaetze);
+    const nutzbar = R2(betragMonat * quote);
+    return { betragMonat: R2(betragMonat), teile: [], naechtePlaetze,
+      leerstand: { anteil: R2((1 - quote) * 100) / 100, betrag: R2(betragMonat - nutzbar) } };
+  }
   const koepfeVon = (z) => Math.max(+z.tatsaechlich || 0, 0) || Math.max(+z.geplant || 0, 0);
   const gewicht = (z) => {
     if (methode === "manuell") return +z.anteilProzent || 0;
@@ -842,11 +898,8 @@ export function aufteilungJeBaustelle({ unterkunft, zuordnungen = [], monat, kos
   // désormais en NUITS-PLACES : Σ(têtes × nuits) ÷ (capacité × nuits du
   // mois). Le cas plein ne bouge pas (8 × 31 ÷ 10 × 31 = 80 %, l'exemple
   // du concept) ; le trou, lui, se voit enfin.
-  const kapazitaet = +(unterkunft && unterkunft.plaetze) || 0;
-  const naechteMonat = naechteImMonat(`${monat}-01`, `${monat}-31`, monat) || 0;
   const naechtePlaetze = aktive.reduce((s, z) => s + koepfeVon(z) * naechteImMonat(z.von, z.bis, monat), 0);
-  const quote = kapazitaet > 0 && naechteMonat > 0
-    ? Math.min(1, naechtePlaetze / (kapazitaet * naechteMonat)) : 1;
+  const quote = quoteVon(naechtePlaetze);
   const nutzbar = R2(betragMonat * quote);
   const teile = aktive.map((z, i) => ({
     baustelle: z.baustelle, zuordnungId: z.id,
