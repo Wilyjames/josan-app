@@ -950,6 +950,55 @@ export function kuendigungsDeadline(v) {
   return isoDay(d);
 }
 
+// ============================================================
+//  22.08 · DÉFAUT n°328 — LA BOÎTE PROMETTAIT DE NOMMER SA CIBLE ET
+//  RÉCITAIT UN UUID.
+//
+//  MESURÉ À L'ÉCRAN (production, chunk `index-Bc7UpOiu.js`, profil
+//  🏠 Unterkunft, 22.08.2026) en jouant le TEST 69 : la boîte du geste
+//  « ⏹ Vertrag beenden », relue au DOM, dit mot pour mot :
+//
+//      🗑 · Vertrag beenden? · 3a50c3f4-b32e-4989-8c41-c8c22f11fd6d ·
+//      Der Vertrag bleibt dokumentiert — nur die Laufzeit endet. ·
+//      Grund (Pflicht)
+//
+//  Cinq contrats étaient à l'écran, dont trois portant la même mention
+//  « BEENDET · 1,00 €/MONAT » : l'opérateur ne pouvait pas savoir lequel il
+//  arrêtait. Le `n°261` a établi qu'une porte doit NOMMER sa cible ; le
+//  `n°323` qu'elle doit la nommer comme l'écran la nomme.
+//
+//  FAMILLE (ii) — l'identité existait à dix lignes de là, dans l'en-tête de
+//  la carte (`📄 {haus.name} · {v.partner}`), et personne ne la lisait. Le
+//  repli `v.name || v.id` visait un champ `name` qu'un Vertrag N'A PAS : la
+//  branche UUID était donc la SEULE atteignable, à chaque fois, depuis
+//  toujours.
+//
+//  BALAYAGE DE LA FAMILLE, même commit — `text: X.name || X.id` dans le
+//  dépôt : `UnterkunftZuordnungen.jsx` l. 49 souffre du même mal (une
+//  Zuordnung n'a pas de `name` non plus) ; `UnterkunftHaeuser.jsx` l. 367
+//  vise une Unterkunft, qui a bien un `name` — il est CORRECT et n'est pas
+//  touché. Le défaut n'est pas le repli : c'est le repli sur un type qui ne
+//  porte pas le champ.
+//
+//  Aucun mot nouveau n'est introduit : ces libellés ne sont faits que de
+//  données saisies et de séparateurs, donc rien à traduire en six langues.
+// ============================================================
+/** Le nom lisible d'un Vertrag — celui que la carte affiche déjà. */
+export function vertragBezeichnung(v, unterkunft = null) {
+  const haus = clean(unterkunft && unterkunft.name) || clean(v && v.unterkunftId);
+  return [haus, clean(v && v.partner)].filter(Boolean).join(" · ")
+    || String((v && v.id) || "");
+}
+
+/** Le nom lisible d'une Zuordnung — la maison, le chantier, la période. */
+export function zuordnungBezeichnung(z, unterkunft = null) {
+  const haus = clean(unterkunft && unterkunft.name) || clean(z && z.unterkunftId);
+  const von = tag(z && z.von), bis = tag(z && z.bis);
+  const zeit = von ? (bis ? `${von} → ${bis}` : von) : "";
+  return [haus, clean(z && z.baustelle), zeit].filter(Boolean).join(" · ")
+    || String((z && z.id) || "");
+}
+
 // ------------------------------------------------------------
 //  Les gardes de saisie — une liste vide ou une date à l'envers se
 //  refuse à l'entrée, elle ne se découvre pas dans la Statistik.

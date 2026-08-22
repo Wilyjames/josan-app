@@ -13,7 +13,8 @@ import { euro } from "../../../lib/format.js";
 import { monthKey, heuteIso as heute } from "../../../lib/dates.js";
 import { unterkunftVertragRepository, unterkunftZahlungRepository,
   unterkunftRegelnRepository } from "../repository.js";
-import { zahlungStatus, zahlungDifferenz, kuendigungsDeadline, VERTRAG_ZYKLEN } from "../logic.js";
+import { zahlungStatus, zahlungDifferenz, kuendigungsDeadline, vertragBezeichnung,
+  VERTRAG_ZYKLEN } from "../logic.js";
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
@@ -41,7 +42,11 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
     } catch (e) { toast && toast(e.message, "err"); }
   };
   const beenden = async (v) => {
-    const a = await frage({ titel: tt("Vertrag beenden?"), text: v.name || v.id,
+    // n°328 : un Vertrag n'a pas de champ `name` — le repli sur l'identifiant
+    // était donc la seule branche atteignable, et la boîte récitait un UUID.
+    // La carte, elle, sait nommer ce contrat depuis toujours.
+    const a = await frage({ titel: tt("Vertrag beenden?"),
+      text: vertragBezeichnung(v, hausVon(v.unterkunftId)),
       details: tt("Der Vertrag bleibt dokumentiert — nur die Laufzeit endet."),
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true }, okLabel: tt("Beenden") });
     if (!a || !a.ok) return;
@@ -107,7 +112,10 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
             return (
               <div key={v.id} className="uk-karte" style={beendet ? { opacity: 0.65 } : undefined}>
                 <div className="uk-kopf">
-                  <b className="uk-name">📄 {haus ? haus.name : v.unterkunftId}{v.partner ? ` · ${v.partner}` : ""}</b>
+                  {/* n°328 : la carte et la boîte lisent la MÊME autorité —
+                      deux façons de nommer la même chose finissent par
+                      diverger, et c'est alors la porte qui ment. */}
+                  <b className="uk-name">📄 {vertragBezeichnung(v, haus)}</b>
                   <span className={"wchip " + (beendet ? "slate" : "green")}>{tt(v.status || "Aktiv")}</span>
                   <span className="wchip blue">{euro((+v.betrag || 0) + (+v.nebenkosten || 0))}/{tt("Monat")}</span>
                   {deadline && !beendet && <span className={"wchip " + (deadline <= heute() ? "red" : "amber")}

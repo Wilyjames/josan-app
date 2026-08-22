@@ -10,7 +10,8 @@ import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { isoDay, heuteIso, monthKey } from "../../lib/dates.js";
 import { unterkunftFehler, deckt, tagVorher, kapazitaetsBilanz,
-  zuordnungFehler, vertragFehler, zahlungFehler, regelnMitStandard, monateVon } from "./logic.js";
+  zuordnungFehler, vertragFehler, zahlungFehler, regelnMitStandard, monateVon,
+  vertragBezeichnung } from "./logic.js";
 import { notificationsRepository } from "../notifications/repository.js";
 
 export const UNTERKUNFT_KEY = "state:unterkunft";
@@ -592,10 +593,13 @@ const _vertraege = {
     await logEreignis({ domaene: "unterkunft", aktion: "vertrag_beendet", akteur,
       grund: grund || null, ref: id, vorher: v.bis || "offen", nachher: ende });
     invalidiere();
+    // n°328, même famille : l'avis nommait le seul `partner`, et retombait sur
+    // l'UUID quand il est vide — alors que la maison, elle, est toujours là.
+    const haus = (await _roh.liste()).find((x) => x.id === v.unterkunftId);
     for (const drole of UNTERKUNFT_VERTRAG_EMPFAENGER)
       await melde({ an: "dispo:" + drole, typ: "unterkunft_vertrag_beendet", prioritaet: "info",
         titel: "Unterkunft-Vertrag beendet",
-        text: `${v.partner || v.id}: beendet zum ${ende}.`, ziel: { view: "unterkunft" } });
+        text: `${vertragBezeichnung(v, haus)}: beendet zum ${ende}.`, ziel: { view: "unterkunft" } });
     return nv;
   },
 };

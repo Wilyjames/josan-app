@@ -16,7 +16,7 @@ import { frage } from "../../../lib/frage.js";
 import { baustellenAdresse } from "../../../lib/baustellen-adresse.js";
 import { heuteIso as heute } from "../../../lib/dates.js";
 import { bedarfJeBaustelle, kapazitaetsBilanz,
-  zuordnungLage, zuordnungenJeUnterkunft } from "../logic.js";
+  zuordnungLage, zuordnungenJeUnterkunft, zuordnungBezeichnung } from "../logic.js";
 
 const FORM_LEER = { unterkunftId: "", baustelle: "", von: "", bis: "", geplant: "", tatsaechlich: "" };
 
@@ -46,7 +46,11 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
     } catch (e) { toast && toast(e.message, "err"); }
   };
   const beenden = async (z) => {
-    const a = await frage({ titel: tt("Zuordnung beenden?"), text: z.name || z.id,
+    // n°328, balayage de famille : une Zuordnung n'a pas de champ `name` non
+    // plus — la boîte annonçait donc toujours un UUID. Elle nomme maintenant
+    // la maison, le chantier et la période, comme la ligne du tableau.
+    const a = await frage({ titel: tt("Zuordnung beenden?"),
+      text: zuordnungBezeichnung(z, unterkuenfte.find((u) => u.id === z.unterkunftId)),
       eingabe: { label: tt("Grund (optional)"), pflicht: false }, okLabel: tt("Beenden") });
     if (!a || !a.ok) return;
     const grund = a.text;
