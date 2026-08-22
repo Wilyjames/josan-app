@@ -35914,3 +35914,158 @@ le code sont donc désormais **mesurés à l'écran**.
  - **Les autres langues que `fr`** ne sont pas allées à l'écran : les 45
    entrées sont posées et le banc les exige, mais seul le français a été
    **lu en production**. Dit comme tel.
+
+---
+
+# RETEST `P2` — LES QUATRE LANGUES QUI RESTAIENT AU BANC · 22.08.2026
+
+**Unité de file** : `RETEST-QUEUE.md` l.231 — « `n°336` : les 45 entrées ne
+sont LUES qu'en français ; quatre langues restent au banc ». Lue VERBATIM.
+**Verdict : `PASS-JOUÉ`, quatre langues sur quatre — et la file avait raison.**
+
+Corrélation `P-L206-20260822-001`. Profil `💼 Geschäftsführung`, écran
+`Zahlen-Cockpit`, puis `Alle Aufgaben`. Mesure de départ sur
+`index-BindMkpz.js`, verdict final sur **`index-CvHcwxID.js`**
+(Version ID `23604078-c463-4248-a1a8-53952b64ffb9`).
+
+## CE QUE LA FILE DEMANDAIT, ET CE QUE L'ÉCRAN A RENDU
+
+La ligne de file disait exactement pourquoi le banc vert ne suffisait pas :
+« une entrée présente mais mal formée (accents cassés, chaîne vide, mot faux)
+passerait le banc et se verrait à l'écran ». **C'est arrivé, et deux fois.**
+
+| langue | 5 lignes du digest | 2 tuiles | filtre des tâches (8 statuts + 3 priorités) |
+|---|---|---|---|
+| `en` | **propres** | **propres** | **propres** |
+| `pl` | **propres** | **propres** | **propres** |
+| `tr` | ⛔ **`Planlanamayan calisanlar`** ×2 | propres | propres |
+| `ro` | ⛔ **`Angajati neplanificabili`** ×2 | propres | propres |
+
+**LA PREUVE EST SUR LA MÊME PAGE, PAS DANS UN DICTIONNAIRE.** En `tr`, le
+digest écrit `calisanlar` pendant que la tuile `💶 Bordro muhasebesi` écrit
+`• Çalışanlar: 69` **deux tuiles plus bas**. En `ro`, le digest écrit
+`Angajati` pendant que `💶 Contabilitate salarii` écrit `• Angajați: 69`.
+Le même mot, le même écran, deux orthographes — dont une qui n'existe pas.
+
+## DÉFAUT `n°337`, FAMILLE (ii) — CE QUE PERSONNE NE LIT, C'EST LA FORME
+
+`i18n.coverage` vérifie la **présence** de la clé. Le banc du `n°336` aussi, et
+il l'écrit noir sur blanc : « le critère est donc la PRÉSENCE de la clé ». Une
+valeur **présente mais mal écrite** traverse les deux gardiens sans un mot, et
+leur silence se lit comme une approbation. C'est la forme du `n°336` d'un cran
+plus profond : là ce n'était pas la clé qui manquait, **c'est le mot qui était
+faux**.
+
+**ORIGINE, TROUVÉE AU DIFF.** Le lot de **dix** entrées du commit `93d554a4`
+(le `n°334`, la veille). **Six** de ces dix valeurs ont été saisies sans leurs
+diacritiques : la convention des **messages de commit** de la campagne
+(« French WITHOUT accents ») appliquée par erreur au **dictionnaire**, qui est
+de l'interface. Les entrées voisines écrites par les autres ticks (`n°303`,
+`n°305`, `n°309`, `n°314`, `n°317`, `n°325`, `n°326`, `n°329`–`331`,
+`n°332`–`333`, `n°336`) portent **toutes** leurs signes : le lot du `n°334` est
+le seul de la série à les avoir perdus. Les six corrigées :
+
+ - `fr` : `expire ou non controle` → **`expiré ou non contrôlé`**
+ - `tr` : `Calisan planlanamiyor — belge eksik, suresi dolmus veya kontrol edilmemis` → **`Çalışan planlanamıyor — belge eksik, süresi dolmuş veya kontrol edilmemiş`**
+ - `tr` : `Planlanamayan calisanlar` → **`Planlanamayan çalışanlar`**
+ - `pl` : `brak zaswiadczenia, wygaslo` → **`brak zaświadczenia, wygasło`**
+ - `ro` : `dovada lipseste … verificata` → **`dovada lipsește … verificată`**
+ - `ro` : `Angajati neplanificabili` → **`Angajați neplanificabili`**
+
+## BALAYAGE DE FAMILLE — DEUX MÉTHODES ÉCARTÉES, ET DITES COMME TELLES
+
+ 1. **« ce mot existe accentué ailleurs »** → **732 lignes** en `fr`. Écartée :
+    `sur`/`sûr`, `des`/`dès`, `demande`/`demandé` sont **tous** des mots
+    français réels. Un artefact de méthode n'est pas un défaut de l'application.
+ 2. **« la valeur ne porte aucun diacritique »** → **1 093 lignes**. Écartée :
+    une phrase française entière peut légitimement n'en porter aucun.
+ 3. **Méthode retenue** : le mot nu **et** son jumeau accentué vivent dans la
+    **même** langue, **et** le mot nu n'apparaît **jamais** dans une valeur
+    correctement accentuée. → **637 candidats** avant correctif, **631** après :
+    **exactement les six valeurs corrigées**, ce qui prouve du même coup sa
+    sensibilité. Répartition après correctif : `fr` **123** · `tr` **176** ·
+    `pl` **140** · `ro` **192**.
+
+**LES 631 NE SONT PAS CORRIGÉS, ET LA RAISON EST ÉCRITE : LA RE-ACCENTUATION
+AUTOMATIQUE EST FAUSSE.** Le balayage propose lui-même `fata → fața` alors que
+« fata de plan » demande **« față de plan »**, et `nomme → nommé` alors que
+« le journal nomme » est **déjà juste**. Poser 631 corrections à la machine
+fabriquerait des fautes neuves dans quatre langues. Ils sont donc **PINNÉS au
+banc comme plafond** : le banc ne prétend pas qu'ils sont sains, **il interdit
+qu'ils se multiplient**. Ligne `P2` ouverte en file pour leur relecture pièce
+par pièce.
+
+## BANC `n337` — DEUX ÉTAGES, ROUGE-AVANT MESURÉ
+
+`n337-das-woerterbuch-nahm-den-woertern-ihre-zeichen.test.js`, **8 assertions**.
+**UNIT** ①–④ : les deux clés présentes en cinq langues (l'acquis du `n°336`
+tient), chaque valeur **au caractère près** contre un SOLL dérivé de la LANGUE
+et non de l'implémentation, les six formes mesurées en production absentes
+partout, et ④ la contre-épreuve qui empêche qu'un futur « correctif » réécrive
+tout en ASCII. **KETTE** ⑤–⑧, `koordination ↔ i18n` **dans les deux sens** :
+⑤ `eskalationen()` émet **exactement** la clé que le dictionnaire porte, plus
+son compte (`(69)`), forme que `tt` sait couper ; ⑥ retour — ce que le lecteur
+turc et roumain voit sur cette escalade ; ⑦ la ligne du digest passe par la
+**même clé courte**, rendue par `tt(p.text)` (la forme invisible au gardien) ;
+⑧ la digue de famille. **ROUGE-AVANT : 6 échecs / 8**, mesuré par `git stash`
+du seul `i18n.auto.js` — ① et la présence des clés passent, puisque les clés
+existaient : **seules leurs valeurs étaient fausses**.
+
+`eslint` **propre** · suite **593 fichiers / 9 086 tests verts** (avant : 592 /
+9 078, soit **+1 fichier / +8 tests**, exactement ce banc) · `build ✓ built in
+2.41s`, **zéro erreur** · `deploy ✨ Success`.
+
+## VERDICT RE-MESURÉ À L'ÉCRAN, CHUNK `index-CvHcwxID.js`
+
+ - `tr` : `⛔ Bugün ilk: 69 Planlanamayan **çalışanlar**` · `⛔ 69 Planlanamayan
+   çalışanlar` · tuile `💶 Bordro muhasebesi · **Çalışanlar: 69**` — **les deux
+   surfaces écrivent enfin le même mot de la même façon.**
+ - `ro` : `⛔ Prima azi: 69 **Angajați** neplanificabili` · `⛔ 69 Angajați
+   neplanificabili` · tuile `💶 Contabilitate salarii · **Angajați: 69**`.
+ - **Aucun chiffre n'a bougé** : `(4)` lignes, `69`, `4`, `6`, `3`,
+   `3 108,00 €`, `660,00 €`, `⚠ planlanamaz: 69`, `• Belge süresi doluyor /
+   dolmuş: 0` — identiques avant/après.
+ - **Sol rendu** : retour en `de`, `MORGEN-DIGEST (4)` et
+   `⚠ nicht planbar: 69 · • Doku läuft ab / abgelaufen: 0` **identiques au boot**.
+ - Santé : console `error` **0** · **604 appels `/rest/v1/` + `/auth/v1/`, tous
+   `[200]`**, zéro 4xx/5xx, **zéro `POST`/`DELETE`**.
+ - **DEUX ÉCRITURES, ET JE LES NOMME** : `PATCH app:ui` v75→76→77. La file
+   disait « aucune écriture attendue » ; **changer la langue EST une écriture**,
+   celle de la préférence d'interface. Aucun objet métier touché.
+
+Captures : `l206-A-tr-rot-planlanamayan-calisanlar-sans-diacritiques.jpeg` ·
+`l206-B-ro-rot-angajati-sans-diacritiques-face-a-angajati-correct.jpeg` ·
+`l206-C-vert-tr-planlanamayan-calisanlar-avec-ses-signes.jpeg` ·
+`l206-D-vert-ro-angajati-avec-son-t-cedille.jpeg`.
+
+## DEUX AUTRES DÉFAUTS MESURÉS SUR CET ÉCRAN — RAPPORTÉS, NON CORRIGÉS
+
+ - **`<html lang>` ne quitte JAMAIS `"de"`.** Mesuré :
+   `document.documentElement.lang === "de"` en turc, et la puce d'une tâche
+   porte `text-transform: uppercase` avec `textContent = "Önemli"` → l'écran
+   rend **`ÖNEMLI`** au lieu de **`ÖNEMLİ`**, et **`BITTI`** au lieu de
+   **`BİTTİ`**. Le dictionnaire est juste ; c'est le navigateur qui majuscule
+   sous les règles allemandes. **Racine différente** (attribut manquant, pas
+   valeur fausse), donc **défaut à part** : ligne `P3` ouverte, avec son propre
+   balayage à faire sur toutes les surfaces majusculées.
+ - **`PLONE DE BORD PE DEPARTAMENT`** (`ro`, en-tête des tuiles,
+   `i18n.auto.js` l.20338 pour `DASHBOARDS JE ABTEILUNG`). **« Plone » n'est pas
+   un mot roumain** ; le `fr` dit `TABLEAUX DE BORD PAR DÉPARTEMENT`. C'est la
+   troisième catégorie que la file nommait — **le mot faux** — mais d'une autre
+   racine que le `n°337` (traduction corrompue, pas signes retirés). **Non
+   corrigé ce tick** : un commit, une racine ; et « Plone » sent la classe
+   entière de valeurs corrompues qui mérite son propre balayage. Ligne `P3`.
+
+## CE QUE JE N'AI PAS PROUVÉ, ET QUE JE NE REVENDIQUE PAS
+
+ - **Les 631 candidats restants ne sont pas des défauts prouvés.** La méthode
+   retenue garde des faux positifs (`nomme` en `fr` est correct) : ce sont des
+   **candidats mesurés par une méthode nommée**, pas 631 défauts. Deux d'entre
+   eux seulement — ceux du `n°337` — ont été **lus à l'écran**.
+ - **`haupt` reste allemand** (`3 Schichten`, `6 offen`, `4 Positionen`) dans
+   les quatre langues : constat **déjà pinné** par le banc `n°336` ⑧, pas une
+   régression de ce tick.
+ - **L'autorité de la règle des six langues reste le CONTRAT (§ I18N), pas le
+   Wortlaut.** Aucune ligne `COVERED` ajoutée à `WORTLAUT-COVERAGE`.
+ - **Aucun invariant métier touché** : ni euro, ni heure, ni droit, ni statut.
+   Le correctif ne change **que des étiquettes d'interface**.

@@ -4147,3 +4147,30 @@ verwaltung/logic.js#laeuftAbListe   (retient status ∈ {laeuft_ab, abgelaufen},
    dans `I18N` à `i18n.js` l.2117 ; les blocs `Object.assign` **postérieurs**
    de `i18n.js` **écrasent** l'auto. Une clé peut donc exister dans l'auto et
    ne jamais s'afficher.
+
+## `n°337` — 22.08 : la forme des valeurs, et le chemin du suffixe
+
+ - **Arête neuve, PROUVÉE** : `koordination/logic.js#eskalationen` →
+   `i18n.js#tt` → écran. La ligne émise est `« <clé> (<n>) »` (le compte est
+   **interpolé**), et `tt` sait la couper : `s0.match(/^(.*?)(\s*[(（].+[)）])$/)`
+   traduit le **radical** et **rend le suffixe tel quel** (`i18n.js` l.2719).
+   C'est ce qui permet à une escalade comptée d'être traduite alors qu'elle
+   n'est pas une chaîne fixe. ⚠ **`ttFor` NE fait PAS cette coupe** : un banc
+   qui interroge `ttFor` doit passer le radical, pas la ligne rendue.
+ - **Arête neuve** : `i18n.auto.js` → `GfCockpit.jsx#digestPunkte`
+   (`tt(p.text)`) et → `TeamleiterBereich.jsx` l.124 (`tt(e.text)`). **Les deux
+   consommateurs de la même clé courte `Mitarbeiter nicht planbar`** : le
+   digest du GF et l'escalade du Teamleiter. Une valeur fausse se voyait donc
+   sur **deux** écrans, pas un.
+ - **Arête MANQUANTE, mesurée — la cause du `n°337`** : **aucun** lecteur ne
+   vérifie la **FORME** d'une valeur du dictionnaire. `i18n.coverage` et le
+   banc du `n°336` s'arrêtent à la **présence de la clé** (le `n°336` l'écrit :
+   « le critère est donc la PRÉSENCE de la clé »). Entre « la clé existe » et
+   « le mot est juste » il n'y avait rien. Le banc `n337` ⑧ pose la première
+   digue, et elle est un **plafond**, pas un quitus.
+ - **Arête MANQUANTE, mesurée** : le sélecteur de langue → `document.documentElement.lang`
+   **n'existe pas**. `LANG` change, `activeLocale()` existe (`i18n.js` l.2708),
+   et l'attribut `lang` du document reste `"de"` en permanence. Tout ce que le
+   NAVIGATEUR décide d'après la langue déclarée — casse `text-transform`,
+   césure, quotes — est donc rendu sous les règles allemandes dans les six
+   langues. Ligne `P3` ouverte.
