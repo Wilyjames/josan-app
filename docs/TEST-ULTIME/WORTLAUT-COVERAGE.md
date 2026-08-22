@@ -623,3 +623,51 @@ touchée : la correction porte sur ce que l'écran **dit** de la règle, jamais
 sur la règle. `docs/ANFORDERUNGEN-WORTLAUT.md` n'a été **ni lu ni écrit**, et
 aucune ligne n'a été ouverte dans `FRAGEN-WILFRID.md` — ce tick n'a rencontré
 aucune ambiguïté de règle, seulement une règle qui ne se disait pas.
+
+---
+
+## 22.08 — RETEST `P1` l.197 (`n°324`)
+
+**CLAUSE `n°75` (04.08)** — « les Dokumenttypen ne doivent pas être je Funktion ;
+si les Voraussetzungen ne sont pas respectées, ce sont TOUTES les fonctions qui
+sont bloquées ».
+ · TEST(s) : TEST 16 (Dokumente & Scheine) · RETEST `P1` l.197.
+ · Kette(s) : — · Axe(s) : —.
+ · fonctions / nœuds : `verwaltung/logic#istVoraussetzung` · `#maPlanbar` ·
+   `#nichtPlanbar` · `verwaltung/repository#dokumentTypSpeichern` ·
+   `VerwaltungBereich.jsx#pflichtUmschalten` ·
+   `einsatzsteuerung/logic#darfEingeplantWerden` · `#sperrText`.
+ · preuve d'écran : différentiel `A → B → A` du 22.08 — un type déclaré
+   `Pflicht` bloque **pour toutes les fonctions** (aucune fonction n'est citée
+   nulle part dans le motif : le refus dit le **document**, pas le poste), et le
+   retrait libère. `69` dossiers touchés, `T14-MA-B` à cinq motifs au lieu de six
+   parce qu'il possède la pièce.
+ · état : **`COVERED`** — et **renforcée** par ce tick : la clause était devenue
+   inapplicable à deux types par l'effet du `n°324`, elle joue de nouveau.
+ · dernier commit vérifié : celui de ce tick.
+
+**CLAUSE DU 24.07 (régime réglable)** — « on doit pouvoir einstellen la regle par
+rapport au document .. dans les reglages ».
+ · fonctions : `verwaltung/logic#dokumentRegel` · `#DOKUMENT_REGELN` ·
+   `#maPlanbar` (branche `auch_fehlend`).
+ · preuve d'écran : le régime **effectif** est lisible dans le texte du registre
+   lui-même — « PFLICHT = Voraussetzung: **fehlt das Dokument** oder ist es
+   abgelaufen/ungeprüft, ist der Mitarbeiter für ALLE Funktionen gesperrt » —
+   c'est la formulation `auch_fehlend`, et elle correspond à
+   `app:stammdaten.dokumentRegel = "auch_fehlend"` relu au pont. Le motif
+   affiché porte bien `(fehlt)`.
+ · état : **`COVERED`**.
+ · ⚠ **CE QUI N'EST PAS À MOI** : le choix du régime et le choix des cinq
+   `Pflicht` sont des décisions de Wilfrid. Ce tick ne les a **ni jugées ni
+   modifiées** ; il a posé puis retiré un **sixième** type qui lui appartenait.
+
+**CLAUSE `n°70`** — « le registre est frei programmierbar : Typ anlegen,
+umbenennen, löschen ».
+ · preuve d'écran : création (`＋ Typ`), modification (le bouton `Pflicht`
+   réenregistre la fiche) et suppression (`🗑` + confirmation nommée) jouées
+   dans le même tick sur le même objet.
+ · état : **`COVERED`**.
+
+**AUCUNE CLAUSE OUVERTE PAR CE TICK.** `docs/ANFORDERUNGEN-WORTLAUT.md` n'a été
+**ni lu ni écrit**, et **aucune ligne n'a été ouverte dans `FRAGEN-WILFRID.md`** :
+ce tick n'a rencontré aucune ambiguïté de règle.

@@ -5502,3 +5502,78 @@ puis effacement des deux (v237).
 **immobile** aux trois états (le semis n'a pas de taux) ; `Monat & Statistik`
 **inchangé** (le semis n'entre pas dans `wirk.zaehlt`) ; `app:stammdaten`
 **v298 du début à la fin**.
+
+---
+
+## 22.08 — RETEST `P1` l.197 (`n°324`) : LE `Pflicht` D'UN TYPE `P-*`, ALLUMÉ PUIS ÉTEINT
+
+Mutation transversale : une écriture dans le catalogue de la Verwaltung se lit
+immédiatement dans la planification. On la mesure aux deux bouts, et on rentre.
+
+**BEFORE (état A)** — `Administrator ▸ Dokumente & Scheine`, `index-tdP2rsjq.js`.
+
+ · `DOKUMENTTYPEN — REGISTER (6)` :
+   `🔒 Bahnarzt-Untersuchung · MEDIZINISCH · ⚠ Pflicht`
+   `📄 Ausbildungs- & FIT-Zertifikate · PRÜFUNGSNACHWEIS · ⚠ Pflicht`
+   `📄 Aufenthaltstitel · SCHEIN · ⚠ Pflicht`
+   `📄 Arbeitserlaubnis · SCHEIN · ⚠ Pflicht`
+   `📄 Prüfungsschein · SCHEIN · ·`
+   `🔒 Psychologische Untersuchung · MEDIZINISCH · ⚠ Pflicht`
+ · `WER IST NICHT PLANBAR (69)` — **cinq** motifs par homme.
+ · Pont : `state:verwaltung` **v142** · `app:stammdaten` **v298**
+   (`dokumentRegel = "auch_fehlend"`, **69** Mitarbeiter) ·
+   `maDokumente` **17** · `schulungen` **1** · `kostenPositionen` **7** ·
+   `psaArtikel` **0**.
+
+**ACTION** — trois gestes d'écran, aucun appel de fonction depuis la console.
+ ① `＋ Typ` → `P-N324-KETTE-PRUEFTYP` / `Sonstiges` / `Pflicht` **décoché** →
+   `Speichern`. (Valeurs vérifiées au `input.value` et au `select.value` — la
+   leçon « l'`innerText` ne prouve pas la valeur d'un formulaire », tenue.)
+ ② **un clic sur le bouton `·`** de cette ligne — le geste `pflichtUmschalten`.
+ ③ un second clic sur le même bouton, puis `🗑` → `OK, löschen`.
+
+**AFTER (état B, entre ② et ③)**
+
+ · `REGISTER (7)`, ligne `📄 P-N324-KETTE-PRUEFTYP · SONSTIGES · ⚠ Pflicht`.
+ · `WER IST NICHT PLANBAR (69)` — **six** motifs par homme,
+   `· P-N324-KETTE-PRUEFTYP (fehlt)` compté **69 fois**.
+ · Matrice `DOKUMENTTYPEN` : **une colonne de plus**, `P-N324-KETTE-PRUEFTYP`.
+
+**EXPECTED_CHANGES** — et ils sont **tous** arrivés :
+ · la ligne du registre passe `·` → `⚠ Pflicht` (`n°75`) ;
+ · chaque dossier incomplet gagne **un** motif, nommé, marqué `fehlt`
+   (régime `auch_fehlend`, décision du 24.07) ;
+ · la matrice gagne la colonne du type (« jede Spalte der Übersicht kommt von hier ») ;
+ · le compte des bloqués **reste 69** : ils l'étaient déjà, un `Pflicht` de plus
+   n'en bloque pas un de plus.
+
+**UNEXPECTED_CHANGES** — **AUCUN**, et deux vérifications le disent plutôt qu'un
+mot :
+ · `📄 Prüfungsschein` est resté `·` alors que **deux** boutons `·` coexistaient
+   à l'écran — le bon a été cliqué, et c'est vérifié, pas supposé ;
+ · `T14-MA-B` ne porte que **cinq** motifs en état B (il possède un
+   `Bahnarzt-Untersuchung` valable) : la liste est calculée **par personne**, et
+   non collée à tout le monde. Un affichage global aurait produit six partout.
+ · `app:stammdaten` **v298 non touché** — aucune règle de Wilfrid déplacée.
+
+**RETOUR À A, MESURÉ**
+
+ · après ③ : `REGISTER (6)` aux **six types d'origine**, mêmes catégories,
+   mêmes `Pflicht` ; `WER IST NICHT PLANBAR (69)` de nouveau à **cinq** motifs ;
+   `P-N324` : **0** occurrence sur la page ; `P-N324-KETTE-PRUEFTYP (fehlt)` :
+   **0** occurrence.
+ · Pont : `state:verwaltung` **v146** (quatre écritures : créer, allumer,
+   éteindre, supprimer) au **contenu identique** ; `maDokumente` **17**,
+   `schulungen` **1**, `kostenPositionen` **7**, `psaArtikel` **0** — tous
+   inchangés ; `app:stammdaten` **v298**.
+
+**CE QUE LE NUMÉRO DE VERSION DIT, ET QU'ON N'ARRONDIT PAS** : `v142 → v146`.
+Le tick **a écrit quatre fois en production**. Les quatre portent sur le seul
+objet `P-*`, et l'état final est identique à l'état initial **champ par champ**.
+Une version qui bouge sans que rien ne change est le prix normal d'un
+différentiel joué à l'écran ; ce qui ne serait pas normal, c'est de ne pas le
+dire.
+
+**INVARIANTS** : `STATUS` et `IDENTITY` levés (voir `INVARIANTS`). `MONEY`,
+`TIME` et `MATERIAL` **hors périmètre et immobiles** — aucun calcul de montant,
+d'heure ou de stock n'a été touché, et aucune de leurs clés n'a bougé.

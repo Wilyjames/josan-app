@@ -1414,3 +1414,32 @@ compte pour le prochain balayage : chercher « la fonction n'est jamais
 appelée » n'aurait rien trouvé ici. Le motif à chercher est **`.erlaubt` lu
 sans ses `gruende`** — 18 occurrences dans `src/`, dont une seule produisait
 un écran menteur.
+---
+
+## 22.08 — RETEST `P1` l.197 : GESTE → COMMANDE → ÉCRITURE → CONSOMMATEUR → ÉCRAN
+
+**L'ÉVÉNEMENT** : « la Verwaltung déclare qu'un document devient obligatoire ».
+
+ · **geste d'écran** — clic sur le bouton de la colonne
+   `PFLICHT (SPERRT ALLES)`, ligne du type.
+ · **handler** — `VerwaltungBereich.jsx#pflichtUmschalten` (l.268-271) :
+   réenregistre **la fiche entière** avec `pflicht` inversé.
+ · **commande** — `verwaltung/repository.js#dokumentTypSpeichern` : valide
+   (`dokumentTypFehler`) **après** avoir ramené une catégorie illisible sur
+   `sonstiges`, puis écrit.
+ · **écriture** — `state:verwaltung.dokumentTypen[i].pflicht`.
+ · **déclencheur** — aucun événement asynchrone : la lecture est **dérivée**.
+   `queryClient` réinvalide, les consommateurs recalculent au rendu.
+ · **consommateurs** — `logic#maPlanbar` → `#nichtPlanbar` (écran
+   `WER IST NICHT PLANBAR`) ; `logic#istVoraussetzung` (colonnes de la matrice
+   et rendu du bouton) ; `einsatzsteuerung#darfEingeplantWerden` (porte de
+   planification) ; `planungsAssistent#tuerLage` (panneau `🧠`, via le `n°325`).
+ · **écran final mesuré** — les 69 dossiers gagnent puis reperdent leur sixième
+   motif, **dans le même tick**.
+
+**FAMILLE (iii), CHERCHÉE ET NON TROUVÉE ICI** : le déclencheur ne manque pas.
+La bascule est visible **immédiatement** en aval, sans rechargement de page et
+sans second geste — mesuré aux deux sens. Ce qui manquait au `n°324` n'était pas
+un déclencheur, c'était **une porte de trop en amont** (famille (i)) : la
+commande refusait d'écrire, donc l'événement n'existait jamais.
+

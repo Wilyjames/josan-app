@@ -1078,3 +1078,45 @@ des Stammdaten), donc il ne peut pas toucher `MONEY`.
 **AUCUNE DÉRIVE HORS CAMPAGNE** : le tick précédent a fermé sur plan **v231** /
 `app:stammdaten` **v298** ; ce tick a ouvert sur **exactement** ces deux
 valeurs. Les six écritures du plan (v232→v237) sont **toutes les miennes**.
+
+---
+
+## 22.08 — RETEST `P1` l.197 (`n°324`) : UN SEUL OBJET `P-*`, CRÉÉ ET SUPPRIMÉ DANS LE MÊME TICK
+
+**OBJET** : `P-N324-KETTE-PRUEFTYP` — un `Dokumenttyp` du registre de la
+Verwaltung, catégorie `sonstiges`, créé par le formulaire `＋ Typ` de l'écran
+`Dokumente & Scheine`, sous le profil `Administrator`.
+
+**POURQUOI IL A EXISTÉ** : la condition de sortie écrite de la ligne l.197
+demandait « une preuve d'écran sur un type `P-*` jetable ». Il était le seul
+moyen de faire jouer la chaîne `pflichtUmschalten → dokumentTypSpeichern →
+pflicht → maPlanbar/nichtPlanbar` à l'écran **sans toucher un seul des cinq
+`Pflicht` de Wilfrid**, ce que la ligne interdisait explicitement.
+
+**CE QU'IL A FAIT PENDANT SA VIE** : quatre écritures dans `state:verwaltung`
+(**v142 → v146**) — créer, `Pflicht` ON, `Pflicht` OFF, supprimer. Pendant
+l'état ON, il a ajouté un motif à 69 dossiers **déjà bloqués** par les cinq
+`Pflicht` existants : il n'a donc **bloqué personne de nouveau**.
+
+**NETTOYAGE — FAIT, ET VÉRIFIÉ À L'ÉCRAN** : supprimé par le `🗑` de sa ligne,
+via le dialogue `Dokumenttyp löschen? — P-N324-KETTE-PRUEFTYP` → `OK, löschen`.
+Après suppression : `DOKUMENTTYPEN — REGISTER (6)` aux six types d'origine,
+`0` occurrence de `P-N324` sur toute la page, et le contenu de
+`state:verwaltung` identique à l'état d'ouverture champ par champ
+(`maDokumente` **17**, `schulungen` **1**, `kostenPositionen` **7**,
+`psaArtikel` **0**).
+
+**AUCUN AUTRE OBJET `P-*` N'A ÉTÉ CRÉÉ CE TICK**, et aucun objet `P-*` d'un tick
+antérieur n'a été touché.
+
+**CORRÉLATION** : ce tick n'ouvre pas de chaîne `K` ; l'identifiant de
+corrélation est le nom de l'objet lui-même, unique dans le registre (le
+repository refuse le doublon de nom, insensible à la casse — `n°70`).
+
+---
+
+**PRODUCTION À LA FERMETURE DE CE TICK, RELUE AU PONT** : `state:verwaltung`
+**v146** · `app:stammdaten` **v298** (**non touché**). Le tick précédent avait
+fermé sur `state:verwaltung` **v142** et `app:stammdaten` **v298** : les quatre
+écritures qui séparent v142 de v146 sont **toutes les miennes**, toutes sur
+l'objet `P-*`, et **aucune dérive hors campagne** n'a été observée.

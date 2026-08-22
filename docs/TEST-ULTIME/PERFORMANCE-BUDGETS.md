@@ -71,3 +71,26 @@ l'autre suit la machine, pas le dépôt — exactement ce que la clôture de la
 ligne `P3` l.106 avait établi en retirant le seuil des 200 s. **Le seul
 verdict, tenu : `timed out = 0`.** `transform` monte à 58,49 s (contre 30,49),
 sans expiration ni rouge : relevé, sans verdict.
+
+---
+
+## 22.08 — 4ᵉ COURSE COMPLÈTE SOUS LA BORNE `test.maxWorkers: 4` (RETEST `P1` l.197)
+
+La ligne `P3` du `n°285` (« la course rouge du 19.08 ne peut probablement plus se
+produire ») demandait de relever `Duration` et `import` cumulé **à chaque course
+complète des prochains ticks**, même après sa clôture. Relevé de ce tick :
+
+ · `Test Files` **581 passed (581)** · `Tests` **8 960 passed (8 960)**
+ · `Duration` **81,59 s** (`transform` 19,60 s · `import` **156,45 s** ·
+   `tests` 37,77 s · `environment` 83 ms)
+ · `timed out` : **0**
+
+**LECTURE** : quatrième course consécutive **sans une seule expiration**, et
+`import` cumulé **156,45 s** — sous la borne de 200 s posée au `n°285`. La
+condition rouge d'origine (2 465,92 s d'`import` cumulé, deux morts à 32 929 ms
+et 28 359 ms) ne se rapproche pas. Rien à rouvrir.
+
+**CONTEXTE DE MESURE** : même machine, même `vite.config.js`, `npx vitest run`
+sans filtre, sortie redirigée vers un fichier et lue après coup. L'écart avec la
+course du tick précédent (580 fichiers / 8 949 cas) est **exactement** le banc
+neuf de ce tick : `+1` fichier, `+11` cas.

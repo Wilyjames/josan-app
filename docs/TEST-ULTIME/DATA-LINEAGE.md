@@ -1669,3 +1669,44 @@ sur **exactement** les mêmes trois portes.
 69**, et la porte vide la liste de toute façon), donc **rien n'est nommé
 défaut** — mais l'arête est tracée ici pour que le prochain balayage la
 trouve.
+---
+
+## 22.08 — RETEST `P1` l.197 : L'AUTORITÉ DE « CE DOCUMENT EST EXIGÉ »
+
+**FAIT CRITIQUE** : « ce type de document est-il une Voraussetzung ».
+
+ · **SOURCE AUTORITAIRE** : `state:verwaltung.dokumentTypen[].pflicht`. Une
+   seule, et le `n°75` l'a voulue ainsi : plus de `Pflicht` par fonction.
+ · **ÉCRIVAINS** : `verwaltung/repository.js#dokumentTypSpeichern` (le seul —
+   par le formulaire `＋ Typ`/`✎` **et** par le bouton `Pflicht`, qui passe par
+   la même commande) et `#standardTypenSicherstellen` (le semis, qui pose
+   `pflicht: false` — « rien n'est bloqué d'office »).
+ · **LECTEUR UNIQUE DU FAIT** : `verwaltung/logic#istVoraussetzung` — y compris
+   depuis l'écran, qui **délègue** au lieu de recopier (l.36). Aucun second
+   calcul de ce fait n'existe dans `src/`.
+ · **CONSOMMATEURS** : `maPlanbar` → `nichtPlanbar` → écran `WER IST NICHT
+   PLANBAR` ; la matrice `DOKUMENTTYPEN` ; `darfEingeplantWerden` → `sperrText`
+   → toutes les surfaces de refus de la planification.
+ · **`SINGLE_SOURCE` : LEVÉ.** Un seul écrivain, un seul lecteur, et le bouton
+   d'écran qui pourrait le contredire lui délègue. Prouvé à l'écran par
+   l'aller-retour : la bascule change **la même valeur** que celle qui commande
+   le blocage.
+
+**FAIT ADJACENT** : « la catégorie d'un type de document ».
+ · **SOURCE** : `state:verwaltung.dokumentTypen[].kategorie`.
+ · **AUTORITÉ DE VALIDITÉ** : `logic#DOKUMENT_KATEGORIEN`, **miroir de l'enum
+   `public.dokument_kategorie`** — la base est l'autorité de dernier ressort,
+   et le catalogue JS n'en est que la copie. C'est précisément l'endroit où le
+   `n°324` s'est produit : une valeur écrite qui n'existait dans **ni l'un ni
+   l'autre**.
+ · **CONSOMMATEURS** : l'affichage (`kategorieLabel`), le verrou médical
+   (`istMedizinisch` → accès loggé DSGVO), et l'écriture jumelle en base.
+ · ⚠ **CE QUI EN DÉCOULE ET QU'IL FAUT GARDER EN VUE** : une catégorie ramenée
+   sur `sonstiges` **sort du verrou médical**. Sur les fiches réparées le 21.08
+   (`Aufenthaltstitel`, `Arbeitserlaubnis`) c'est sans conséquence — le semis
+   les pose en `schein`, et l'écran les affiche `SCHEIN`. Mais si un jour une
+   fiche `medizinisch` naissait avec une catégorie illisible, la réparation la
+   ferait passer en `sonstiges`, donc **hors du cadenas**. Aucun cas de ce genre
+   n'existe aujourd'hui (six types, zéro hors catalogue) : c'est **écrit comme
+   une conséquence connue**, pas nommé défaut, et rien n'a été changé pour
+   l'arranger.

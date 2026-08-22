@@ -1524,3 +1524,77 @@ vers les quatre bancs qui importent le module.
  · **AUCUN `PASS` n'est marqué `STALE`** : le seul champ dont la valeur change
    est `gesperrt`, qui **n'existait pas** — rien ne pouvait en dépendre.
  · **`n°319` à `n°324` restent `VALID` / `FRESH`.**
+
+---
+
+## RETEST `P1` l.197 — `n°324`, l'étage `KETTE` et la chaîne jouée à l'écran (22.08)
+
+**UNITÉ** : `RETEST-QUEUE` ligne `P1` l.197 — `n°324`, « la catégorie que le
+catalogue ne connaît pas ». **TYPE** : revalidation de preuve (banc incomplet +
+verdict d'écran manquant).
+
+**VERDICT** : `PASS-JOUÉ`. **FRAÎCHEUR** : `FRESH`.
+
+**COMMIT** : celui de ce tick. **BUILD CHARGÉ EN PRODUCTION** :
+`index-tdP2rsjq.js`, relevé au `script[src]` — **inchangé**, puisque **aucun code
+applicatif n'a été touché** : le tick n'ajoute qu'un banc.
+
+**PROFILS ET ÉCRANS PIVOTS** : `Administrator` → `Personal & Kosten ▸ Dokumente
+& Scheine` : section `DOKUMENTTYPEN — REGISTER`, section `WER IST NICHT PLANBAR`,
+matrice `DOKUMENTTYPEN` (Mitarbeiter × type).
+
+**MODULES / NŒUDS TRAVERSÉS** :
+`VerwaltungBereich.jsx#pflichtUmschalten` (l.269) · `#speichern` (l.262) ·
+`#loeschen` (l.273) · `#istVoraussetzungTyp` (l.36) →
+`verwaltung/repository.js#dokumentTypSpeichern` · `#dokumentTypLoeschen` ·
+`#standardTypenSicherstellen` · `#kategorieOderSonstiges` →
+`verwaltung/logic.js#dokumentTypFehler` · `#DOKUMENT_KATEGORIEN` ·
+`#istVoraussetzung` · `#maPlanbar` · `#nichtPlanbar` →
+`einsatzsteuerung/logic.js#darfEingeplantWerden` · `#sperrText`.
+
+**FAITS AUTORITAIRES UTILISÉS** : `state:verwaltung.dokumentTypen[].pflicht`
+(l'autorité du « ce document est exigé ») ; `state:verwaltung.dokumentTypen[].kategorie`
+(miroir de l'enum `public.dokument_kategorie`) ; `app:stammdaten.dokumentRegel`
+(le régime, décision du 24.07).
+
+**EMPREINTES** :
+`src/modules/verwaltung/repository.js` (`dokumentTypSpeichern` l.83-113,
+`standardTypenSicherstellen` l.227-255, `kategorieOderSonstiges` l.45-46) ·
+`src/modules/verwaltung/logic.js` (`DOKUMENT_KATEGORIEN` l.31,
+`istVoraussetzung` l.95-99, `maPlanbar` l.129-166, `nichtPlanbar` l.174-183,
+`dokumentTypFehler` l.287-295) ·
+`src/modules/verwaltung/components/VerwaltungBereich.jsx` (l.36, l.262, l.268-271,
+l.273-279, l.301, l.324-331) ·
+`src/modules/einsatzsteuerung/logic.js` (`darfEingeplantWerden` l.310-361,
+`sperrText` l.375-394) ·
+`supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql` (l.23-30).
+
+**BANC** : `src/modules/verwaltung/__tests__/n324-die-kategorie-die-der-katalog-nicht-kannte.test.js`
+— **11 cas, DEUX ÉTAGES** (`UNIT` 6 · `KETTE` 5). **ROUGE-AVANT : 8 / 11**.
+
+**PREUVE** : différentiel `A → B → A` du 22.08 en production, valeurs citées
+dans `STATE-DIFFS` et `SZENARIEN` § RETEST `P1` l.197.
+
+**CORRÉLATION** : objet `P-*` unique — `P-N324-KETTE-PRUEFTYP`, créé et
+**supprimé dans le même tick** (voir `TEST-DATA`).
+
+### TRAVERSÉE D'IMPACT — CE QUI EST RESTÉ VALIDE, ET POURQUOI
+
+**AUCUN `PASS` N'EST MARQUÉ `STALE`, ET LA RAISON EST STRUCTURELLE** : ce tick
+**n'a modifié aucune ligne de `src/` applicatif**. Le seul fichier neuf est un
+banc, et un banc n'est consommé par personne. Les empreintes ci-dessus sont donc
+identiques à celles du tick précédent.
+
+ · **`n°325`** (l'assistant qui ne nommait pas ses 69 bloqués) : reste `FRESH`.
+   Son terrain — `maPlanbar` sous `auch_fehlend`, cinq `Pflicht`, 69 Mitarbeiter
+   — a été **relu inchangé** à la fermeture de ce tick.
+ · **`n°75`** (Pflicht sperrt alles) : **RENFORCÉ, pas invalidé** — c'est
+   exactement la règle que le différentiel d'écran de ce tick a fait jouer dans
+   les deux sens, sur un sixième type.
+ · **`n°70`** (le registre est frei programmierbar, löschen inclus) : rejoué
+   incidemment à l'écran par le nettoyage du `P-*` — création **et**
+   suppression, avec sa question de confirmation.
+ · **`n°321`**, **`n°320`**, **`n°323`** : hors du chemin traversé, laissés tels
+   quels.
+ · Les **581 fichiers / 8 960 cas** de la course complète sont verts, ce qui
+   couvre la non-régression des `PASS` de banc.

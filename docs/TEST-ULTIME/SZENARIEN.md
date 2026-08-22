@@ -32706,3 +32706,155 @@ aucune ambiguïté de règle, seulement une règle qui ne se disait pas.
 (**7ᵉ fois**) — remède connu, onglet neuf ; les appels répondaient, donc
 **pas** de `BROWSER-WEDGED`. Capture :
 `n325-C-gruen-assistent-nennt-69-gesperrte-und-ihre-gruende.jpeg` (hors dépôt).
+
+---
+
+## RETEST `P1` l.197 — `n°324` : L'ÉTAGE `KETTE` QUI MANQUAIT, ET LA CHAÎNE JOUÉE À L'ÉCRAN SUR UN TYPE `P-*` (22.08)
+
+**CE QUE LA LIGNE DEMANDAIT, MOT POUR MOT.** Sa condition de sortie écrite était
+double : « **l'étage `KETTE` joué au banc PLUS une preuve d'écran sur un type
+`P-*` jetable** ». Les deux sont faits dans ce tick. Ce qu'elle refusait
+explicitement — écrire une catégorie hors catalogue dans le registre de
+production pour fabriquer le différentiel — n'a pas été fait, et reste refusé.
+
+### ① CE QUI MANQUAIT, ET POURQUOI ÇA COMPTAIT
+
+Le correctif du `n°324` était **adopté et en production** depuis `4d2000d4`,
+mais avec son seul étage `UNIT` (2 cas dans `verwaltung/__tests__/repository.test.js`).
+Le contrat est formel : **un banc sans ses deux étages ne ferme rien**. Et le
+manque n'était pas décoratif — le vrai coût du défaut n'a jamais été le message
+d'erreur, c'est que la règle du **`n°75`** (« un Pflicht-Dokument manquant bloque
+le Mitarbeiter pour TOUTES les fonctions ») était devenue **inapplicable** à
+`Aufenthaltstitel` et `Arbeitserlaubnis` : leur bouton `Pflicht` échouait, donc
+`pflicht` restait `false`, donc la porte laissait passer. **Une règle de sécurité
+qu'un bouton casse en silence n'est plus une règle** — et seul un étage `KETTE`
+peut le montrer.
+
+### ② LE BANC — `n324-die-kategorie-die-der-katalog-nicht-kannte.test.js`, 11 CAS, DEUX ÉTAGES
+
+`UNIT` (6 cas) — la surface exportée de `verwaltung/repository` et sa validation :
+le **miroir catalogue ↔ enum SQL** lu sur `20260718400000_p5_…sql` (valeurs
+attendues **relues au fichier**, jamais recopiées) ; le semis ; la fiche
+illisible redevenue modifiable ; le **reste de la fiche intact** (id, nom,
+`warnungTage`, `voraussetzungFuerFunktionen`, et **toujours une seule fiche**) ;
+**les six catégories valables éprouvées une par une** — sans ce cas,
+`kategorieOderSonstiges` pourrait aplatir tout le catalogue sur `sonstiges` et
+le reste du banc resterait vert ; enfin **la porte ne s'est pas ouverte plus
+large que le défaut** (nom vide et doublon toujours refusés).
+
+`KETTE` (5 cas) — les **vrais** modules voisins, dans les deux sens, aucune
+logique métier simulée (seul le stockage est en mémoire, `setDemo(true)`, le
+chemin exact de la recette) :
+
+ · **amont** — l'écran est **CÂBLÉ** : la source de `VerwaltungBereich.jsx` est
+   relue et l'on vérifie que le bouton appelle bien
+   `vw.dokumentTypSpeichern({ ...t, pflicht: !istVoraussetzungTyp(t) })`, et que
+   `istVoraussetzungTyp` **EST** `logic#istVoraussetzung`, pas une copie. Puis le
+   geste **exact** de la l.269, calculé par le VRAI `istVoraussetzung`, joue
+   l'aller-retour `ON` → `OFF` sur la fiche illisible.
+ · **aval** — le type écrit est **relu du registre**, puis rendu à
+   `verwaltung/logic#nichtPlanbar` sous le régime **réel** `auch_fehlend` : le
+   Mitarbeiter bascule bloqué, **motif nommé**, `fehlt: true` ; `Pflicht` retiré,
+   **plus personne n'est bloqué** (différentiel). Puis à
+   `einsatzsteuerung/logic#darfEingeplantWerden` — **troisième module** — qui
+   refuse avec `SPERRE.DOKUMENT`, et à `#sperrText`, le rendu que l'écran appelle
+   réellement : `"Aufenthaltstitel (fehlt)"`. Le dernier cas fait la chaîne
+   **de bout en bout sur les DEUX fiches nées illisibles**, jusqu'au texte
+   `"Arbeitserlaubnis (fehlt), Aufenthaltstitel (fehlt)"`.
+
+### ③ ROUGE-AVANT MESURÉ — **8 ÉCHECS SUR 11**
+
+`repository.js` remisé (copie dans `local/`), la coercition retirée et le semis
+remis à `kategorie: "aufenthalt"` : **8 rouges**, dont **les quatre cas `KETTE`
+qui touchent la fiche illisible** — ils n'atteignent même plus la porte, ils
+meurent sur `Error: Unbekannte Kategorie` à `repository.js:94`. Les **3 verts**
+sont ceux qui devaient l'être : le miroir de l'enum (un garde-fou, pas un
+symptôme), la non-régression des catégories valables, et le câblage d'`App.jsx`
+que le correctif n'a pas touché. Fichier restauré dans le même geste,
+`git diff --stat` **vide** avant de continuer.
+
+### ④ LA PREUVE D'ÉCRAN — DIFFÉRENTIEL `A → B → A` SUR UN OBJET `P-*`
+
+Profil **Administrator**, écran **Personal & Kosten ▸ Dokumente & Scheine**,
+build `index-tdP2rsjq.js` (celui du `HEAD`).
+
+**A — AVANT.** `DOKUMENTTYPEN — REGISTER (6)` :
+`🔒 Bahnarzt-Untersuchung · MEDIZINISCH · ⚠ Pflicht` ;
+`📄 Ausbildungs- & FIT-Zertifikate · PRÜFUNGSNACHWEIS · ⚠ Pflicht` ;
+`📄 Aufenthaltstitel · SCHEIN · ⚠ Pflicht` ; `📄 Arbeitserlaubnis · SCHEIN · ⚠ Pflicht` ;
+`📄 Prüfungsschein · SCHEIN · ·` ; `🔒 Psychologische Untersuchung · MEDIZINISCH · ⚠ Pflicht`.
+Consommateur : `WER IST NICHT PLANBAR (69)`, **cinq motifs** par homme
+(`Bahnarzt-Untersuchung (fehlt) · Ausbildungs- & FIT-Zertifikate (fehlt) ·
+Aufenthaltstitel (fehlt) · Arbeitserlaubnis (fehlt) · Psychologische Untersuchung (fehlt)`).
+⚠ **À relever** : les deux fiches du défaut portent aujourd'hui `SCHEIN` **et**
+`⚠ Pflicht` — c'est-à-dire l'état que le défaut rendait **impossible**.
+
+**ACTION.** `＋ Typ` → `P-N324-KETTE-PRUEFTYP`, catégorie `Sonstiges`, `Pflicht`
+décoché. Valeurs relues **au `input.value` / `select.value`**, pas à l'`innerText`
+(leçon tenue). Enregistré : `REGISTER (7)`, ligne
+`📄 P-N324-KETTE-PRUEFTYP · SONSTIGES · ·`, et
+`WER IST NICHT PLANBAR (69)` **inchangé à cinq motifs** — un type non-Pflicht ne
+change rien en aval, ce qui est le point de départ propre. Puis **un clic sur son
+bouton `·`** : le geste `pflichtUmschalten` lui-même.
+
+**B — APRÈS.** Ligne devenue `📄 P-N324-KETTE-PRUEFTYP · SONSTIGES · ⚠ Pflicht`,
+et `📄 Prüfungsschein` **toujours `·`** — la vérification du vrai bouton cliqué,
+puisque deux boutons `·` coexistaient (`.nth(1)`). En aval :
+`WER IST NICHT PLANBAR (69)` où **chacun des 69** porte un **sixième** motif,
+`· P-N324-KETTE-PRUEFTYP (fehlt)` — **69 occurrences comptées**. Le recensement
+nominatif le confirme **et le nuance** : `T14-MA-B` n'en porte que **cinq**
+(il possède un `Bahnarzt-Untersuchung` valable) — la liste est **par personne**,
+pas une chaîne collée à tout le monde. Second consommateur sur la même page : la
+matrice `DOKUMENTTYPEN` a gagné **une colonne** `P-N324-KETTE-PRUEFTYP`.
+
+**RETOUR À A.** Second clic : ligne revenue à `·`,
+`P-N324-KETTE-PRUEFTYP (fehlt)` compte **0** occurrence, `WER IST NICHT PLANBAR (69)`
+retrouve ses **cinq** motifs. Puis `🗑` → le dialogue nomme bien
+`Dokumenttyp löschen? — P-N324-KETTE-PRUEFTYP` → `OK, löschen` :
+`REGISTER (6)`, **les six types d'origine, mêmes catégories, mêmes `Pflicht`**,
+et **`0`** occurrence de `P-N324` sur toute la page.
+
+**LA CHAÎNE QUE LA FILE NOMMAIT EST DONC JOUÉE À L'ÉCRAN, DANS LES DEUX SENS** :
+`pflichtUmschalten` → `dokumentTypSpeichern` → `pflicht` → `maPlanbar`/`nichtPlanbar`
+→ **planbarkeit du Mitarbeiter**, avec ses valeurs citées à chaque étage et un
+retour à l'état initial prouvé.
+
+### ⑤ CE QUE CE TICK A ÉCRIT EN PRODUCTION, DIT SANS RIEN ARRONDIR
+
+**Quatre écritures**, toutes sur l'objet `P-*` : création, `Pflicht` ON,
+`Pflicht` OFF, suppression. `state:verwaltung` **v142 → v146**. Le **contenu**
+revient identique : six types, mêmes noms, mêmes catégories, mêmes `pflicht` ;
+`maDokumente` **17**, `schulungen` **1**, `kostenPositionen` **7**,
+`psaArtikel` **0** — inchangés. `app:stammdaten` **v298 non touché**,
+`dokumentRegel = "auch_fehlend"`, **69 Mitarbeiter**. **Aucune règle de Wilfrid
+n'a été modifiée** : ses cinq `Pflicht` n'ont pas été touchés, et le régime non
+plus. ⚠ Et le `Pflicht` posé n'a **bloqué personne de nouveau** — les 69 étaient
+déjà bloqués par les cinq autres ; il n'a fait qu'**ajouter un motif** à des
+dossiers déjà fermés. C'est ce qui rendait ce geste jouable sans risque.
+
+### ⑥ CE QUI RESTE `RESERVE`, ET SA CONDITION DE SORTIE
+
+Le différentiel sur **une catégorie hors catalogue** reste **injouable à
+l'écran** : `state:verwaltung` v146 porte **six types, ZÉRO hors catalogue**, et
+le formulaire ne propose que des valeurs valables. Le prouver exigerait
+d'**injecter une donnée corrompue en production** — **refusé**. *Sortie* :
+restauration d'une sauvegarde antérieure au 21.08, ou évolution de l'enum
+`public.dokument_kategorie`. Ce que le banc, lui, couvre entièrement.
+
+⚠ **PART NON VÉRIFIÉE DE CE TICK, DITE PLUTÔT QUE TUE** : le panneau de
+l'assistant de planification (surface du `n°325`) **n'a PAS été rouvert**. Il
+n'est pas atteignable sans sélectionner une Schicht sur le Wochenplan, et ce
+n'était pas la condition de sortie de la ligne. Le consommateur latéral prouvé
+est donc la matrice `DOKUMENTTYPEN` de la même page, pas l'assistant.
+
+### ⑦ BALAYAGE ET PIPELINE
+
+`npx eslint` sur le banc : **propre**. `npx vitest run` : **581 fichiers,
+8 960 tests, tous verts** (avant ce tick : 580 / 8 949 — soit exactement
+`+1 fichier`, `+11 cas`), `timed out` **0**, `Duration` **81,59 s**,
+`import` cumulé **156,45 s**. **Aucun changement de code applicatif, donc aucun
+build et aucun déploiement** : le chunk servi reste `index-tdP2rsjq.js`.
+Console `error` `all:true` : **0 erreur, 0 avertissement**. Réseau :
+**1 985 requêtes non statiques, 1 985 en `[200]`, 0 4xx/5xx**, **toutes** sur
+`/rest/v1/`. Objet `P-*` créé **et supprimé dans le même tick** ; aucune
+instrumentation laissée dans la page.

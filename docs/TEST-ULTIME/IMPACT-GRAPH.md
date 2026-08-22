@@ -3657,3 +3657,46 @@ sans quoi le premier classement réordonnerait le second.
 `.erlaubt` **sans** ses `gruende`. Même forme que le `n°325`, effet d'écran
 différent (elles n'affirment rien de faux). Mises en file `P2`.
 
+
+---
+
+## 22.08 — RETEST `P1` l.197 (`n°324`) : LE `Pflicht` D'UN TYPE, DE LA VERWALTUNG À LA PORTE
+
+**ARÊTES ÉTABLIES CE TICK — chacune citée par le code ou par l'écran, aucune
+inventée « par prudence ».**
+
+ · `VerwaltungBereich.jsx#pflichtUmschalten` (l.269) → `vw.dokumentTypSpeichern`
+   — lu dans la source, et **exercé à l'écran** par le clic sur le bouton
+   `·` / `⚠ Pflicht`.
+ · `VerwaltungBereich.jsx#istVoraussetzungTyp` (l.36) → `verwaltung/logic#istVoraussetzung`
+   — **délégation directe**, pas une copie : `const istVoraussetzungTyp = (t) => istVoraussetzung(t);`.
+   C'est ce qui rend impossible qu'un bouton dise `Pflicht` là où la règle dit
+   le contraire.
+ · `verwaltung/repository.js#dokumentTypSpeichern` → `#kategorieOderSonstiges`
+   → `verwaltung/logic#DOKUMENT_KATEGORIEN` → **enum SQL
+   `public.dokument_kategorie`** (`20260718400000_…sql` l.23-30). Arête
+   **vers la base**, et c'est elle qui fait du catalogue autre chose qu'un
+   libellé d'affichage : une valeur inventée côté JS ferait échouer l'écriture
+   jumelle.
+ · `#dokumentTypSpeichern` → `state:verwaltung.dokumentTypen[].pflicht` →
+   `verwaltung/logic#maPlanbar` → `#nichtPlanbar` → écran
+   `WER IST NICHT PLANBAR` — **prouvée à l'écran dans les deux sens** (5 motifs
+   → 6 motifs → 5 motifs).
+ · `#maPlanbar` → `einsatzsteuerung/logic#darfEingeplantWerden` (l.353) →
+   `#sperrText` — arête déjà connue du `n°325` ; ce tick la traverse **depuis
+   l'autre bout**, en partant de l'écriture du catalogue.
+ · `state:verwaltung.dokumentTypen` → matrice `DOKUMENTTYPEN` (une colonne par
+   type) — **observée** : la colonne apparaît et disparaît avec le type.
+
+**ARÊTE QUI N'A PAS ÉTÉ TRAVERSÉE CE TICK, ET QUI EST DONC ÉCRITE COMME NON
+VÉRIFIÉE** : `#maPlanbar` → `lib/planungsAssistent.js#tuerLage` → panneau
+`🧠 Assistent`. Elle est établie par le `n°325` et n'a pas bougé, mais **le
+panneau n'a pas été rouvert dans ce tick** : il exige de sélectionner une Schicht
+au Wochenplan.
+
+**CONSÉQUENCE POUR LE GRAPHE** : le nœud `dokumentTypen[].pflicht` a désormais
+**quatre** consommateurs prouvés à l'écran (`WER IST NICHT PLANBAR`, la matrice
+`DOKUMENTTYPEN`, le bouton du registre lui-même, et — par le `n°325` — le panneau
+de l'assistant). Une modification de `maPlanbar` ou d'`istVoraussetzung` doit
+donc marquer `STALE` les preuves de ces quatre surfaces.
+

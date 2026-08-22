@@ -3183,3 +3183,43 @@ calcul touché, **aucune écriture** de tout le tick (plan **v237**,
 fermeture).
 **`SINGLE_SOURCE`** : renforcé (voir `IMPACT-GRAPH`, arête `sperrText`).
 
+
+---
+
+## 22.08 — RETEST `P1` l.197 (`n°324`) : `STATUS` ET `IDENTITY` LEVÉS PAR UN ALLER-RETOUR
+
+**`STATUS` — LEVÉ, ET DANS LES DEUX SENS.** L'invariant demande qu'un même objet
+ne puisse pas être actif ici et annulé là sans transition tracée. Le fait en jeu
+est le statut de **planbarkeit** d'un Mitarbeiter, dont la cause est une donnée
+de la Verwaltung. Mesuré à l'écran : un type déclaré `Pflicht` ajoute
+**instantanément** son motif aux 69 dossiers (`· P-N324-KETTE-PRUEFTYP (fehlt)`,
+**69 occurrences**), et le retrait du `Pflicht` le retire **entièrement** (**0**
+occurrence). Aucune trace résiduelle : la transition est complète, réversible,
+et visible sur la surface qui la subit. Le banc prouve la même chose une porte
+plus loin (`darfEingeplantWerden` refuse puis laisse passer).
+
+**`IDENTITY` — LEVÉ, ET PAR LE CAS QUI AURAIT PU LE CONTREDIRE.** L'invariant
+demande qu'un même homme garde une identité cohérente d'un module à l'autre. En
+état B, **68** hommes portent six motifs et **`T14-MA-B` en porte cinq** — parce
+qu'il possède un `Bahnarzt-Untersuchung` valable. La liste est donc calculée
+**par personne**, à partir de son dossier réel, et non collée uniformément. Un
+affichage global aurait donné six partout et l'invariant serait tombé sans
+qu'on le voie. Côté fiche : l'aller-retour conserve `id` (`t-aufenthalt` au
+banc), nom, `warnungTage` et `voraussetzungFuerFunktionen`, et **le registre
+n'a jamais compté deux fiches** — la réparation d'une catégorie illisible ne
+duplique pas l'objet qu'elle répare.
+
+**`SINGLE_SOURCE` — LEVÉ** (détail dans `DATA-LINEAGE`) : « ce document est
+exigé » a **un** écrivain (`dokumentTypSpeichern`) et **un** lecteur
+(`istVoraussetzung`), auquel l'écran **délègue** au lieu de recopier.
+
+**`MONEY`, `TIME`, `MATERIAL` — HORS PÉRIMÈTRE ET IMMOBILES.** Aucun calcul de
+montant, d'heure ou de stock n'a été touché ; aucune de leurs clés n'a bougé
+(`app:stammdaten` **v298** inchangé) ; les seules écritures du tick portent sur
+un objet `P-*` du catalogue, créé et supprimé dans le même tick.
+
+⚠ **CE QUE CE TICK N'A PAS PROUVÉ, ET QUI EST DIT** : le panneau
+`🧠 Assistent` — quatrième consommateur du même fait — **n'a pas été rouvert**.
+Son `PASS` du `n°325` reste valide (rien de ce dont il dépend n'a changé), mais
+il n'a pas été re-mesuré ici, et l'invariant `STATUS` est donc levé sur **trois**
+surfaces, pas quatre.
