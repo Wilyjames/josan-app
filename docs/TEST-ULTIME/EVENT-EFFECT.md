@@ -1497,3 +1497,91 @@ existe et il est atteint : le geste d'écran appelle bien l'action métier
 (acquis du `n°147`, re-vérifié — l'audit, le `quelle:"storno"` et le
 `stornoVon` sont tous les trois présents dans la donnée écrite), et **quatre**
 consommateurs distincts rendent l'effet. Aucun maillon muet sur ce chemin.
+
+---
+
+## TEST 65 — SORTIE JAMAIS ARRIVÉE · 22.08.2026 · geste → commande → écriture → conséquence → écran
+
+Deux chaînes complètes, établies à l'écran sur `index-tdP2rsjq.js`, profil
+Materialwirtschaft, corrélation `P-K65-20260822-001`.
+
+### CHAÎNE 1 — SEMER UNE REMISE DÉPOSÉE
+
+```
+geste     : fiche article SH2 Scheibe › ➡ Materialausgabe starten
+            ÜBERGABEART = depot  →  la garde photo apparaît DANS LE MÊME RENDU
+            (« FOTO DES ABLAGEORTS * », 1 input[type=file], bouton disabled:true)
+            photo attachée → disabled:false
+commande  : materialRepository.ausgabeBuchen({ artikelId, baustelle:"T12-D-APRES",
+            menge:2, uebergabeArt:"depot", empfaenger:"T4-MA-STORNO", fotoId })
+écriture  : POST app_state [201]  → clé neuve file:<id> (le blob de la photo)
+            PATCH state:fileindex v27
+            PATCH state:material  v180
+            PATCH state:notifv2   v996
+conséquence: la remise entre dans l'ensemble « sans réponse ET encore dehors »
+            (uebergabeUnbeantwortet ∧ unterwegsAnteile > 0)
+écrans    : toast .toast ok « ✓ Ausgegeben an T12-D-APRES · 2 »
+            fiche article        35 im Lager · 2 draußen
+            ECHTZEIT-ÜBERSICHT   (30) → (31), ligne « … Ausgabe (Depot) · UNTERWEGS »
+            KPI                  1/2/4/0 → 2/3/6/0
+            JOURNAL              (119) → (120), la ligne porte ⚠ Nicht angekommen
+```
+
+### CHAÎNE 2 — LA DÉCLARER ÉCHOUÉE, PAR UN HUMAIN, SANS ATTENDRE
+
+```
+geste     : 🕓 Journal › ⚠ Nicht angekommen (profil NON-admin)
+            boîte : « Warum ist die Ausgabe nicht angekommen? »
+                    cible NOMMÉE avant le geste : SH2 Scheibe · 2 · T12-D-APRES
+            motif "" → disabled:true · "   " → disabled:true · réel → disabled:false
+commande  : materialRepository.fehlschlagVerbuchen(id, wer, grund)
+écriture  : PATCH state:material        v181  (marquage + compensation)
+            PATCH state:eventlog_archiv v286  ┐ logEreignis
+            PATCH state:eventlog        v875  ┘
+            PATCH state:notifv2         v997
+conséquence: l'Ausgabe quitte l'ensemble des candidats — donc ni le bouton
+            ni la veille des 14 jours ne peuvent la reprendre
+écrans    : toast .toast ok « Fehlschlag gebucht — Material zurück im Lager ✓ »
+            JOURNAL     (120) → (121) — +1 exactement
+                        ligne d'origine : wchip red « fehlgeschlagen »,
+                        title = motif + auteur ; notiz intacte ; 📎 Foto öffnen
+                        compensation    : wchip amber « Fehlschlag-Rückbuchung »,
+                        22.08.2026 03:15 · ↩ Rückgabe · 2 · T12-D-APRES → Lager
+            Verlauf     STATUS « Ausgabe fehlgeschlagen » puis « im Lager »
+            fiche       37 im Lager
+            KPI         2/3/6/0 → 1/2/4/0 · ECHTZEIT (31) → (30)
+            le bouton ⚠ Nicht angekommen retombe à 0  ← la porte se referme
+```
+
+### LE DÉCLENCHEUR AUTOMATIQUE — CÂBLÉ, ET MESURÉ EN TRAIN DE REFUSER
+
+Famille (iii), « le déclencheur manquant », est ici **absente**, et c'est mesuré
+plutôt que supposé :
+
+```
+déclencheur : MaterialVerfolgung.jsx l. 90-98
+              useEffect(…, [bewegungen])  ← réarmé à CHAQUE changement
+sélecteur   : logic.js#fehlgeschlageneKandidaten(bewegungen, new Date(), 14)
+écrivain    : le MÊME que le geste humain — fehlschlagVerbuchen,
+              signé « System (automatisch) »
+présent dans le build servi : oui, offset 1 452 668 de index-tdP2rsjq.js,
+              constante 14 littérale, lu par fetch DEPUIS la page
+mesure en direct : bewegungen a changé 2× ce tick, avec sous les yeux un
+              candidat depot non répondu et réellement dehors — 0 booking.
+              Journal 119 → 120 → 121, JAMAIS 122. Le seuil travaille.
+recensement : 0 ligne sur 121 signée « System (automatisch) » ou « 14 Tagen ».
+              La veille n'a jamais tiré, et c'est correct : aucun candidat n'a
+              survécu 14 jours en étant encore dehors (n°311/n°312 l'empêchent
+              de tirer sur des remises fantômes).
+```
+
+### CE QUI N'ÉMET RIEN, ET QUI EST NOMMÉ PLUTÔT QUE PASSÉ SOUS SILENCE
+
+`fehlschlagVerbuchen` **n'appelle jamais `materialMelden(...)`**. La
+`uebergabeBestaetigen` voisine, elle, émet `materialUebergabeAnnahmeNotif`
+(`n°144`). Conséquence mesurée : cloche du profil **11 avant / 11 après**,
+et ni la remise ni son échec n'apparaissent au centre de notifications. Les
+deux `state:notifv2` du tick ne sont donc **pas** cette notification-là.
+L'énoncé du TEST 65 **n'exige aucune notification** : ce n'est pas un
+déclencheur manquant au sens de la famille (iii), c'est une question de
+conception. Rendue à Wilfrid, ligne `P3` en `RESERVE`.

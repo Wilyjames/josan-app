@@ -5661,3 +5661,96 @@ valeur qui ne revient pas, et elle est écrite partout).
 `state:eventlog` v874 · `state:notifv2` v994 ·
 `state:material` v179 (re-semis) · `state:notifv2` v995.
 Verrou optimiste **sans trou** : `state:material` 178 → 179 → 180.
+
+---
+
+## TEST 65 · 22.08.2026 · `P-K65-20260822-001` — deux mutations, état complet avant/après
+
+Build `index-tdP2rsjq.js`, profil Materialwirtschaft. Article `SH2 Scheibe`
+(`M-CHEIBE`, `Bestand gesamt: 37`).
+
+### MUTATION 1 — SEMER LA REMISE `depot`
+
+**BEFORE**
+
+```
+SH2 Scheibe .................. 37 im Lager · 0 draußen · gesamt 37
+P-TEST40-Kegel ............... 6 im Lager · 4 draußen
+KPI (artikel/baustellen/menge/überfällig) ... 1 / 2 / 4 / 0
+ECHTZEIT-ÜBERSICHT ........... (30)   dont 0 ligne UNTERWEGS
+JOURNAL ...................... (119)
+boutons ⚠ Nicht angekommen ... 0
+cloche (button.nbell) ........ 11
+state:material ............... v180
+```
+
+**ACTION** — `➡ Materialausgabe starten` · T12-D-APRES · 2 · `depot` ·
+T4-MA-STORNO · einsatzbereit · photo de l'Ablageort · notiz `P-K65-20260822-001`.
+
+**AFTER**
+
+```
+SH2 Scheibe .................. 35 im Lager · 2 draußen · gesamt 37
+KPI .......................... 2 / 3 / 6 / 0
+ECHTZEIT-ÜBERSICHT ........... (31)  dont 1 ligne UNTERWEGS (la mienne)
+JOURNAL ...................... (120)
+boutons ⚠ Nicht angekommen ... 1
+```
+
+**EXPECTED_CHANGES** — stock de l'article −2 en Lager / +2 dehors ; une Baustelle
+et un article de plus aux KPI ; une ligne de plus au Journal et à l'ECHTZEIT ;
+le geste `⚠ Nicht angekommen` devient offert.
+
+**UNEXPECTED_CHANGES** — **aucun**, avec deux vérifications explicites :
+`P-TEST40-Kegel` reste `6 im Lager · 4 draußen` (immobile), et `gesamt` de
+`SH2 Scheibe` reste **37**.
+
+**Écritures** : `POST app_state [201]` (clé neuve `file:<id>` — la photo),
+`PATCH state:fileindex v27`, `PATCH state:material v180`,
+`PATCH state:notifv2 v996`.
+
+### MUTATION 2 — DÉCLARER LA REMISE ÉCHOUÉE
+
+**BEFORE** = AFTER de la mutation 1.
+
+**ACTION** — `🕓 Journal › ⚠ Nicht angekommen`, motif
+« P-K65-20260822-001 Lieferung nie am Ablageort angekommen - Baustelle meldet
+leere Ablage ». Deux refus préalables mesurés à l'attribut (`""` et `"   "`,
+bouton `disabled: true`) **sans aucune écriture**.
+
+**AFTER**
+
+```
+SH2 Scheibe .................. 37 im Lager · gesamt 37
+KPI .......................... 1 / 2 / 4 / 0        ← identique à l'état A
+ECHTZEIT-ÜBERSICHT ........... (30)  dont 0 UNTERWEGS ← identique à l'état A
+JOURNAL ...................... (121)                  ← +1 exactement
+boutons ⚠ Nicht angekommen ... 0
+cloche ....................... 11                     ← INCHANGÉE
+state:material ............... v182
+```
+
+**EXPECTED_CHANGES** — +2 au Lager ; l'Ausgabe marquée `fehlgeschlagen` (chip
+rouge + `title` portant motif et auteur) ; une compensation
+`Fehlschlag-Rückbuchung` datée/motivée/signée ; KPI et ECHTZEIT rendus à l'état
+A ; le geste retiré.
+
+**UNEXPECTED_CHANGES** — **aucun sur les surfaces métier**. Une observation
+factuelle, hors clause : **la cloche ne bouge pas** (11 → 11) et le Fehlschlag
+n'apparaît nulle part au centre de notifications, alors que `state:notifv2` a
+bien été patché (v997). Lu au code : `fehlschlagVerbuchen` n'appelle jamais
+`materialMelden(...)` — le patch `notifv2` du tick n'est donc pas la
+notification de l'échec. L'énoncé n'en demande pas ; consigné en file `P3`,
+rendu à Wilfrid, **non tranché**.
+
+**Écritures** : `PATCH state:material v181`, `PATCH state:eventlog_archiv v286`,
+`PATCH state:eventlog v875`, `PATCH state:notifv2 v997`.
+
+### SOL, APRÈS RECHARGEMENT COMPLET DE LA PAGE
+
+`KPI 1/2/4/0` · `ECHTZEIT (30)` · `SH2 Scheibe 37 · ZURÜCK IM LAGER` ·
+`UNTERWEGS 0` · `⚠ Nicht angekommen 0` · `VORSCHLÄGE DES RADARS (0)` ·
+semis `P-RETEST-L7-20260822-001` (T12-A · 1 · ZUGEWIESEN) et témoin des 7 jours
+(T12-C · 3 · Alex Nguefack · ZUGEWIESEN) **intacts**.
+**171 appels `/rest/v1/`, tous `GET`, tous `[200]` : zéro écriture pendant la
+vérification.**

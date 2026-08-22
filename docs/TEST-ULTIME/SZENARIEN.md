@@ -86,7 +86,8 @@ nommés sont corrigés/re-mesurés, les réserves sont écrites avec leur motif.
 | 62 | **CLOS le 21.08** (PASS-JOUÉ, **3 clauses / 3**) — ⚠ **clause ① `STALE` depuis le `n°303` du 21.08 (Wortlaut 162)** : elle avait été jouée par la `Mitarbeiter-Ansicht`, seule porte disponible, et cette vue est devenue **LECTURE SEULE** — re-jeu de la clause ① seule enfilé `P1` à la `RETEST-QUEUE` l.7 ; **les clauses ② et ③ restent `VALID`** (re-mesurées immobiles ce jour : `4 Teile bei dir · T12-C · seit 20.08 08:40`). ⟵ *corps l. 25451. Une remise réelle refusée de bout en bout, sur `index-DOh7t1Rx.js`, profil Administrator + vue `Mitarbeiter-Ansicht › Alex Nguefack`, corrélation `P-K62-20260821-001`. **Aucun objet fabriqué** : la remise `depot` du 20.08 12:44 (T12-C, 2 pièces) attendait réellement ; sa jumelle T12-B a été **gardée intacte comme témoin**.* **① motif obligatoire, en DIFFÉRENTIEL A → B** : motif vide → `toast err` « Grund oben in „Zustand / Besonderheiten“ — Pflicht. » **et `dialogs: []`** — la fenêtre ne s'ouvre PAS (c'est le `n°291`), section toujours (2), et **1 197 appels `/rest/v1/` TOUS `[GET]` : zéro écriture** ; motif renseigné → le `title` de garde **disparaît**, la fenêtre s'ouvre (« Material wirklich KOMPLETT ablehnen? » / **« Ja, komplett ablehnen »**, le `n°145` revérifié), refus abouti. **② retour au stock** : **4 im Lager · 6 draußen → 6 im Lager · 4 draußen**, **gesamt 10 immobile** ; KPI MENGE DRAUSSEN 6→4 ; côté homme ÜBERGABE (2)→(1), **NOCH BEI MIR 6→4**, MEIN VERLAUF 24→25. **③ ce que le Lager lit, sur TROIS surfaces** — *Journal* **85→86** (`↩ Rückgabe · **2** · T12-C · **Lager** · « Annahme abgelehnt — P-K62-20260821-001 … » · erfasst von **Alex Nguefack** `), et l'Ausgabe d'origine porte le chip **`red :: Annahme abgelehnt`** tandis que son `⚠ Nicht angekommen` **disparaît** — le **témoin T12-B, non refusé, garde son chip bleu seul et son bouton** ; *cloche* **83→84**, item `p-wichtig` « Material-Übergabe **abgelehnt** · **2 zurück ins Lager** · Grund: … » (**le `n°144` repayé** : jamais « · 0 · ») ; *Protokoll* « annahme abgelehnt · Ausgabe in Prüfung → **abgelehnt** · 💬 motif · **menge: 2 · erhalten: 0 · abgelehnt: 2** ». **SANTÉ** : console **0/0**, **2 337 `rest/v1` toutes `[200]`**, **exactement 4 `PATCH`** (material, notifv2, eventlog, eventlog_archiv), **zéro POST/PUT/DELETE**, **zéro objet `P-*` créé** | **n291 ✔** *(déjà déployé et re-mesuré le 20.08 ; ce corps prouve qu'il l'était **pour les bonnes raisons**, sur le chunk du jour)* | **AUCUNE RÉSERVE** — toutes les portes du TEST sont jouables sous l'accès qui fonctionne, et toutes sont jouées. **Constat adjacent, non tranché, enfilé `P2`** : le `STANDORT` d'une ligne « Plan (Mosaik) » nomme `T14-MA-B`, qui a **tout rendu**, au lieu d'Alex Nguefack qui détient les 4 — `materialPlanStatus` l. 1049-1051 fait **la lecture trop courte que le `n°258` a réparée une ligne plus haut** (famille (ii)). Non nommé `n<NNN>` : pas encore joué, et pas une clause de ce TEST |
 | 63 | **CLOS le 21.08** (PASS-JOUÉ, **3 clauses / 3**, dont **1 RESERVE motivée**) ⟵ *corps en fin de ledger. Joué à l'écran sur `index-DfxJyufe.js` puis re-mesuré sur `index-DeWboDsX.js`, profil Administrator + `Mitarbeiter-Ansicht › Alex Nguefack` (lecture seule).* **AUCUN OBJET FABRIQUÉ** : la réception partielle **existe réellement en production** — `P-TEST45-partiell`, 14.08.2026, `P-TEST40-Kegel`, **10 sorties → 6 acceptées, 4 refusées**, exactement l'énoncé du TEST. **① LES DEUX QUANTITÉS, SUR CINQ SURFACES** : *Journal du Lager* — l'Ausgabe d'origine garde `10` et porte la chip `wchip amber` **`teilweise erhalten (6)`**, la compensation est `↩ Rückgabe · **4** · T12-C → **Lager** · « Teilannahme — 4 Kegel beschädigt » · erfasst von **Alex Nguefack** ` ; *écran du Mitarbeiter* — `MEIN VERLAUF` porte la paire sur deux lignes consécutives, `➡ mitgenommen · **10** · 10:12` puis `↩ zurückgebracht · **4** · 10:14`, et le résidu **6** vit dans `NOCH BEI MIR` ; *notification* — cloche Dispo/Material, `nc-item **p-wichtig**`, « Material-Übergabe nur teilweise angenommen · Alex Nguefack: P-TEST40-Kegel · **6 angenommen, 4 zurück ins Lager** · T12-C · Zustand: einsatzbereit · Grund: 4 Kegel beschädigt. » — **les deux nombres NOMMÉS dans la même phrase** ; *stock* — la compensation rentre `→ Lager`, `gesamt` de l'article **inchangé** ; *statut de l'écriture d'origine* — elle **reste visible ET marquée**, et son `⚠ Nicht angekommen` a **disparu**. **② LES BORNES, ZÉRO ET TOUT, EN DIFFÉRENTIEL SUR DONNÉES RÉELLES** : `zéro` = l'Ausgabe `2 · T12-C` du 20.08 12:44 porte `wchip red` **`Annahme abgelehnt` SANS nombre** (`mengeErhalten = 0`) et sa compensation rend **2** — le tout, pas une partie ; `tout` = `ECHTZEIT-ÜBERSICHT` distingue `T12-C · 3 · **ZUGEWIESEN**` (accepté en entier) de `T12-B · 2 · **UNTERWEGS**` (jamais répondu), et le `⚠ Nicht angekommen` est porté par **exactement 3 lignes du journal** — les 3 remises encore sans réponse, aucune autre. Les trois issues sont donc lisibles et **distinctes** au Lager. **③ LE GESTE NEUF = RESERVE, MOTIF EXACT** — refaire une réception partielle demande que le SALARIÉ agisse lui-même ; sa seule porte est le bloc Übergabe de `MaterialMaBereich`, en LECTURE SEULE depuis le `n°303`, et les comptes `mitarbeiter` sont désactivés pour la campagne (le contrat interdit d'en réactiver un). **CONDITION DE SORTIE : un compte `mitarbeiter` réel** ; le témoin `T12-B` est **gardé intact** pour ce jour-là. **SANTÉ** : console **0 erreur / 0 avertissement**, **399 `/rest/v1/` toutes `[200]`**, **399 `GET` et ZÉRO écriture** — la vue empruntée n'a rien écrit de tout le balayage. **SOL RENDU** : cloche **84**, `ECHTZEIT (33)`, `RÜCKGABEN OFFEN (2)` identiques ; semis `P-RETEST-L7` et témoin `T12-B` intacts | **n°310 ✔** *(nommé, corrigé, déployé `index-DeWboDsX.js` et **re-mesuré à l'écran dans le même tick**)* | **RESERVE ③** : le geste neuf de réception partielle, injouable sans compte `mitarbeiter` — condition de sortie écrite. **Deux constats adjacents non tranchés, enfilés à la file** : (a) `P2` — deux remises `depot` dont la marchandise **est déjà rentrée au Lager** restent `UNTERWEGS` avec `⚠ Nicht angekommen` (terrain du TEST 65) ; (b) `P3` — l'en-tête `nc-gruppe` d'un item `p-wichtig` se rend en `p-info` |
 | 64 | **CLOS le 22.08** (PASS-JOUÉ, **5 clauses / 5**, **zéro défaut**) ⟵ *corps en fin de ledger. Joué à l'écran sur `index-tdP2rsjq.js`, **profil Materialwirtschaft** — celui que le TEST nomme — corrélation `P-K64-20260822-001`.* **AUCUN OBJET FABRIQUÉ POUR LE GESTE** : la sortie annulée existait réellement (`P-TEST40-Kegel · 1 · T12-A · T4-MA-STORNO`, du 21.08 05:23), et une **seconde** sortie ouverte du même article vivait à côté (`3 · T12-C · Alex Nguefack`, du 20.08) — c'est elle qui rend la clause ⑤ jouable. **① MOTIF OBLIGATOIRE, EN TROIS TEMPS À L'ATTRIBUT** : champ vide → `Stornieren` **`disabled: true`** ; **trois espaces** (`"   "`, relu à `input.value`) → **toujours `disabled: true`** — la garde est un `trim`, pas un `length` ; motif réel → **`disabled: false`**. La boîte NOMME sa cible avant le geste (`n°261`) : « ⚠ Betrifft die GANZE Position — nicht nur eine Übergabe / **1× Ausgabe: • 21.08.2026, 05:23 · 1 · T4-MA-STORNO** / → zurück ins Lager (sofort, ohne Prüfung) ». **② RETOUR AU STOCK** : fiche article **`6 im Lager · 4 draußen` → `7 im Lager · 3 draußen`**, **`Bestand gesamt: 10` INCHANGÉ** ; KPI `MENGE DRAUSSEN` **4 → 3**, `BAUSTELLEN MIT MATERIAL` **2 → 1** ; `ECHTZEIT-ÜBERSICHT` **(30) → (29)** ; toast `.toast ok` capté à la milliseconde : **« ✓ Ausgabe storniert — Material zurück im Lager »**. **③ L'AUSGABE RESTE VISIBLE ET MARQUÉE, SUR DEUX SURFACES** : *Journal* — la ligne d'origine du 21.08 05:23 est **toujours là**, avec son motif de semis intact, et porte `wchip red :: **storniert**` ; *Verlauf* — la même écriture rend `… | 1 | **storniert** | T4-MA-STORNO | …` en colonne STATUS. Rien n'a été supprimé. **④ DATE, HEURE, MOTIF, AUTEUR** — sur les deux surfaces, mot pour mot : `**22.08.2026, 02:46**` · `↩ Rückgabe · 1 · T12-A → **Lager**` · « **Storno der Ausgabe — P-K64-20260822-001 Baustelle T12-A storniert - Material nie abgeholt** » · **erfasst von `wilfried_r@yahoo.fr`** · chip `wchip amber :: Storno-Rückbuchung`. **⑤ L'ANNULATION FRAPPE LA SORTIE VISÉE, PAS UNE AUTRE — PROUVÉ ARITHMÉTIQUEMENT, PAS PAR IMPRESSION** : Journal **117 → 118** (**+1 exactement**), et **une seule** ligne de tout le Journal porte la date du **22.08.2026** — une seconde cible aurait produit une seconde `Storno-Rückbuchung` au même horodatage ; `draußen` **−1 exactement**, la menge de la cible unique ; balayage des **33 lignes `➡ Ausgabe` de `P-TEST40-Kegel`** — **5** portent `storniert`, dont **4 antérieures** (18.08 22:20 · 18.08 21:54 · 14.08 10:59 · 14.08 09:04) et **1 seule est celle de ce tick** ; les cinq autres Ausgaben ouvertes du même article (20.08 15:35, 13:09, 10:41, 08:40, 08:24 — toutes `T12-C`) rendent **`chips: []`** ; et la position témoin est **identique avant et après** : `📦 P-TEST40-Kegel · 🚧 T12-C · **3 draußen · seit 20.08.2026** · 👤 noch bei Alex Nguefack · 3`. **SANTÉ** : console `error` `all:true` **0 erreur / 0 avertissement** · **2 521 `/rest/v1/` toutes `[200]`, zéro 4xx/5xx** · **2 514 `GET` · 7 `PATCH` · ZÉRO `POST`/`PUT`/`DELETE`**, les 7 nommées une par une au corps, verrou optimiste sans trou (`state:material` **178 → 179 → 180**). **SOL RENDU ET RE-MESURÉ** : `6 im Lager · 4 draußen`, KPI `1 / 2 / 4 / 0`, `ECHTZEIT (30)`, `VORSCHLÄGE DES RADARS (0)` — tous identiques à l'état A | *aucun défaut nommé* | ⚠ **UNE DETTE DE CE TICK, AVOUÉE ET PAYÉE DANS LE MÊME GESTE** : la sortie choisie comme cible **était le semis armé `P-RETEST-L7-20260821-002`**, marqué « NICHT zurueckgeben vor 28.08.2026 » — l'arme de la branche `alter` du `n°308`. Le Storno l'a détruite. Elle est **re-semée dans le tick** par le chemin applicatif réel (`✓ Ausgegeben an T12-A · 1`), même article, même Baustelle, même destinataire, sous `P-RETEST-L7-20260822-001` ; **la date de sortie glisse du 28.08 au 29.08.2026 ~02:53**, et la file l.7 est corrigée. Le semis n'est **pas brûlé** : le Storno passe par `ausgabeStornieren` et ne touche jamais `vorschlagEntscheiden` — `VORSCHLÄGE (0)` re-mesuré après re-semis. **Constat adjacent, mesuré puis DÉGONFLÉ PAR SA PROPRE VÉRIFICATION, posé `P3` en `RESERVE`** : le filtre de statut de l'`ECHTZEIT-ÜBERSICHT` rend **0 ligne** sur `storniert` alors que le Journal en tient 5 pour ce seul article. Second passage au code : l'écran **déclare** mêler plan et mouvements, donc un filtre offrant l'**union** des vocabulaires est **juste**, et un mouvement annulé quitte légitimement une vue « où est le matériel MAINTENANT ». **Aucun défaut établi, aucun `n<NNN>` nommé** — et le correctif du premier réflexe (retirer 15 options) aurait été une **régression** : elles servent aux cellules de plan |
-| 65..100 | *non entamés* | — | |
+| 65 | **CLOS le 22.08** (PASS-JOUÉ, **6 clauses / 6**, **zéro défaut**, dont **1 RESERVE motivée**) ⟵ *corps en fin de ledger. Joué à l'écran sur `index-tdP2rsjq.js`, **profil Materialwirtschaft** — celui que la clause ⑤ exige — corrélation `P-K65-20260822-001`.* **OBJET SEMÉ EXPRÈS, ET CHOISI POUR NE RIEN CROISER** : `SH2 Scheibe` (`M-CHEIBE`), `37 im Lager · 0 draußen`, aucun semis ni témoin de campagne dessus ; les objets armés (`P-RETEST-L7-20260822-001` du 29.08 et le témoin des 7 jours `T12-C · 3 · Alex Nguefack` du 27.08) vivent sur `P-TEST40-Kegel` et sont **re-mesurés intacts**. **⑤ PAS RÉSERVÉ À L'ADMIN — PROUVÉ DANS LES DEUX SENS AU MÊME RENDU** : sous Materialwirtschaft, `🔐 Administrator-Werkzeuge` **absent**, `Audit der administrativen Aktionen` **absent**, `🗑` **0**, `↩ Storno` par mouvement **0** — et **`⚠ Nicht angekommen` = 1**, sur la ligne du semis, le geste allant jusqu'au bout. Le chunk servi le confirme : le bouton est sous **`cs(t,d)&&`** (`uebergabeNochUnterwegs` seul, **sans `admin&&`**) quand le Storno deux lignes plus bas est bien `admin&&`. **La question laissée ouverte par le TEST 64 (« 0 boutons sous Materialwirtschaft : absence de lignes ou garde ? ») est RÉPONDUE PAR CONSTRUCTION : absence de lignes éligibles, aucun défaut.** **② MOTIF OBLIGATOIRE, TROIS TEMPS À L'ATTRIBUT** : `""` → `Fehlschlag melden` **`disabled: true`** · **`"   "` (trois espaces, `length: 3`) → toujours `disabled: true`** (la garde est un `trim`) · motif réel (88 car.) → **`disabled: false`** ; et la boîte **nomme sa cible avant le geste** : « Warum ist die Ausgabe nicht angekommen? / **SH2 Scheibe · 2 · T12-D-APRES** ». **① SANS ATTENDRE LE DÉLAI** : remise créée **03:13**, déclarée échouée **03:15** — **deux minutes contre quatorze jours** — par un **humain nommé** (`erfasst von wilfried_r@yahoo.fr`, **pas** `System (automatisch)`) ; toast `.toast ok` « Fehlschlag gebucht — Material zurück im Lager ✓ » capté à la milliseconde ; et **la porte se referme** (`⚠ Nicht angekommen` retombe à **0**). **③ RETOUR AU STOCK** : `37 im Lager · 0 draußen` → `35 · 2` → **`37`** ; KPI `1/2/4/0` → `2/3/6/0` → **`1/2/4/0`** ; `ECHTZEIT` (30)→(31)→**(30)** ; `gesamt` **immobile** aux deux gestes. **④ VISIBLE ET MARQUÉE, SUR DEUX SURFACES** : *Journal* **(120)→(121)**, l'Ausgabe d'origine **toujours là**, notiz intacte, `📎 Foto öffnen` toujours actif, portant `wchip red :: fehlgeschlagen` dont le **`title` contient le motif ET l'auteur** ; la compensation `↩ Rückgabe · 2 · T12-D-APRES → Lager` porte `wchip amber :: Fehlschlag-Rückbuchung` avec **date `22.08.2026` · heure `03:15` · motif verbatim · auteur** ; *Verlauf* rend la même paire, `STATUS = « Ausgabe fehlgeschlagen »` puis `« im Lager »`. **⑥ LA VEILLE DES 14 JOURS** : elle est **dans le build que la page exécute** — chunk lu par `fetch` depuis la page, offset **1 452 668**, verbatim `useEffect(()=>{for(let t of Os(d,new Date,14)) … e.fehlschlagVerbuchen(t.id, "System (automatisch)", "Übergabe seit 14 Tagen nicht bestätigt — automatisch zurück ins Lager")},[d])` — **même écrivain que le geste humain**, constante `14` littérale, réarmée à chaque changement de `bewegungen` ; et **le seuil travaille, mesuré sur mes propres données** : `bewegungen` a changé deux fois sous ses yeux avec un candidat `depot` réel non répondu, et elle n'a **rien** booké (Journal `119→120→121`, **jamais 122**) ; recensement négatif : **0** ligne sur 121 signée `System (automatisch)`. **SANTÉ** : console `error` `all:true` **0/0** · **2 209 `/rest/v1/`**, **2 201 `GET` · 7 `PATCH` · 1 `POST` [201]**, **2 208 × [200] + 1 × [201]**, **zéro 4xx/5xx**, les 8 écritures nommées une par une au corps, verrou optimiste sans trou (`state:material` **180 → 181 → 182**) ; après rechargement **171 `GET`, zéro écriture**. **SOL RENDU ET RE-MESURÉ APRÈS RECHARGEMENT COMPLET** : KPI `1/2/4/0`, `ECHTZEIT (30)`, `SH2 Scheibe 37 · ZURÜCK IM LAGER`, `UNTERWEGS` **0**, `VORSCHLÄGE DES RADARS (0)`, semis et témoin intacts | *aucun défaut nommé* | **RESERVE ⑥ (moitié positive)** : « au quatorzième jour, elle tire toute seule » n'est pas joué à l'écran — les deux seuls chemins sont d'attendre quatorze jours réels, ou de décaler l'horloge de la page, ce qui est **REFUSÉ pour un motif technique** : `fehlschlagVerbuchen` (`repository.js` l. 441) horodate avec `const ts = new Date().toISOString()`, une horloge décalée n'aurait pas simulé la veille mais **écrit une fausse date dans le journal de production**. **CONDITION DE SORTIE** : une remise `depot` réelle sans réponse **et encore dehors** quatorze jours consécutifs, l'écran `📷 QR-Verfolgung` monté une fois le seuil franchi ; le sol a été rendu plutôt que d'armer ce semis, qui aurait déplacé le plancher `MENGE DRAUSSEN` de toute la campagne et croisé le radar des 7 jours du TEST 66 (ligne `P2` à la file). **Constat adjacent mesuré puis rendu à Wilfrid, non tranché, `P3`** : le Fehlschlag **ne notifie personne** (cloche `11` avant / `11` après ; `fehlschlagVerbuchen` n'appelle jamais `materialMelden`, contrairement à `uebergabeBestaetigen`) — l'énoncé n'exige aucune notification, donc **aucune clause en échec et aucun `n<NNN>` nommé**. **Corroboré en passant** : la ligne `P2` l.168 (`CLOSED` par le `n°311`) tient sur le build du jour — **une seule** ligne `UNTERWEGS` sur 31, la mienne, réellement en route |
+| 66..100 | *non entamés* | — | |
 
 **CE QUE CETTE TABLE A TROUVÉ.** La campagne se croyait au TEST 43. Elle est en
 réalité au **TEST 15** : deux TESTs ont été dépassés sans que leur dernière
@@ -33235,3 +33236,378 @@ Cinq clauses sur cinq, jouées à l'écran, dans le profil que l'énoncé nomme,
 chiffres cités. **Zéro défaut.** Une dette contractée et payée dans le même
 tick, écrite en toutes lettres. Un constat adjacent mesuré, expliqué et rendu à
 qui de droit. Le curseur passe au **TEST 65**.
+
+---
+
+# TEST 65 — SORTIE JAMAIS ARRIVÉE · 22.08.2026 · **PASS-JOUÉ, FERMÉ**
+
+**Énoncé, verbatim** (`docs/TEST-ULTIME-COMPLET.md` l. 937-945) :
+
+> Crée une remise déposée qui n'arrive jamais.
+>
+> Vérifie : un humain peut la déclarer échouée sans attendre le délai
+> automatique · motif obligatoire · retour au stock · l'écriture reste visible
+> **et marquée** · le geste n'est pas réservé à l'admin · la veille automatique
+> des 14 jours existe toujours.
+
+**Cadre de la preuve.** Joué en production sur `https://josan-cockpit.de`,
+build `index-tdP2rsjq.js` relevé au `script[src]`, **profil Materialwirtschaft**
+— délibérément, parce que la cinquième clause porte précisément sur le rôle.
+Corrélation `P-K65-20260822-001`. Aucun fichier de `src/` touché : aucun banc,
+aucun eslint, aucun vitest, aucun build, aucun déploiement.
+
+**Objet fabriqué, et pourquoi il fallait le fabriquer.** L'énoncé commence par
+« crée ». La remise a donc été semée par le chemin applicatif réel, sur un
+article **choisi pour ne rien croiser** : `SH2 Scheibe` (`M-CHEIBE`), **37 im
+Lager · 0 draußen**, aucun semis de campagne, aucun témoin armé. Les objets
+armés du dépôt — `P-RETEST-L7-20260822-001` (T12-A, 1 pièce, à ne pas rendre
+avant le 29.08) et la position témoin `T12-C · 3 · Alex Nguefack` du radar des
+sept jours (échéance 27.08 12:44) — vivent sur `P-TEST40-Kegel` et **n'ont pas
+été approchés** ; ils sont re-mesurés intacts à la fin de ce corps.
+
+---
+
+## ÉTAT A — LE SOL, AVANT TOUT GESTE
+
+| mesure | valeur |
+|---|---|
+| `SH2 Scheibe` (fiche article) | **37 im Lager · 0 draußen (auf Baustellen) · Bestand gesamt: 37** |
+| `P-TEST40-Kegel` (fiche article) | `6 im Lager · 4 draußen` |
+| KPI `ARTIKEL DRAUSSEN / BAUSTELLEN MIT MATERIAL / MENGE DRAUSSEN / ÜBERFÄLLIG` | **1 / 2 / 4 / 0** |
+| `ECHTZEIT-ÜBERSICHT — MATERIAL` | **(30)** |
+| `JOURNAL — MATERIALBEWEGUNGEN` | **(119)** |
+| boutons `⚠ Nicht angekommen` au Journal | **0** |
+| lignes `UNTERWEGS` dans l'`ECHTZEIT-ÜBERSICHT` | **0** |
+
+**LA QUESTION LAISSÉE OUVERTE PAR LE TICK PRÉCÉDENT, ET SA RÉPONSE.** Le TEST 64
+avait mesuré ces mêmes **0 boutons `⚠ Nicht angekommen`** sous Materialwirtschaft
+et laissé la question écrite dans `RESUME` : *absence de lignes éligibles, ou
+garde de droits ?* Ce TEST y répond **par construction, pas par lecture** : une
+ligne éligible est créée, et le bouton apparaît **pour le même profil non-admin**
+(clause ⑤ ci-dessous). C'était l'absence de lignes. **Aucun défaut.**
+
+---
+
+## LE SEMIS — UNE REMISE `depot` QUI N'ARRIVERA JAMAIS
+
+Chemin : `Material › 📷 QR-Verfolgung › 📦 Artikel › SH2 Scheibe ›
+Ausgeben / Zurücknehmen › ➡ Materialausgabe starten`.
+
+**La garde de la photo, mesurée en différentiel avant d'être franchie.** Le
+sélecteur `ÜBERGABEART` passé de `Direkt an Mitarbeiter / Baustelle` à
+**`Am Ausgabeort ablegen — spätere Bestätigung`** fait apparaître, dans le même
+rendu, le champ **« FOTO DES ABLAGEORTS \* »** et **un** `input[type=file]`, et
+le bouton `✓ Ausgabe verbindlich buchen` reste **`disabled: true`**. Photo
+attachée (`p-k65-ablageort.png`, 144 octets) → **`disabled: false`**. La porte
+est bien une porte.
+
+Champs relus à `input.value` / `select.value` avant le geste :
+`BAUSTELLE = T12-D-APRES` · `MENGE = 2` · `ÜBERGABEART = depot` ·
+`WER NIMMT ES MIT = T4-MA-STORNO` · `ZUSTAND = einsatzbereit` ·
+`NOTIZ = « P-K65-20260822-001 TEST 65 - Ablage am Ausgabeort, Lieferung kommt nie an »`.
+
+Toast capté à la milliseconde par un observateur armé **avant** le clic, dans un
+appel séparé : **`.toast ok` « ✓ Ausgegeben an T12-D-APRES · 2 »**.
+
+### ÉTAT B — LA REMISE EXISTE, ET ELLE EST EN ROUTE
+
+| mesure | A | B |
+|---|---|---|
+| `SH2 Scheibe` | `37 im Lager · 0 draußen` | **`35 im Lager · 2 draußen`** |
+| KPI | `1 / 2 / 4 / 0` | **`2 / 3 / 6 / 0`** |
+| `ECHTZEIT-ÜBERSICHT` | (30) | **(31)** |
+| `JOURNAL` | (119) | **(120)** |
+| lignes `UNTERWEGS` | 0 | **1** — `📦 SH2 Scheibe · 2 · T4-MA-STORNO · T12-D-APRES · T4-MA-STORNO · Ausgabe (Depot) · 22.08.2026 · UNTERWEGS` |
+
+---
+
+## ⑤ LE GESTE N'EST PAS RÉSERVÉ À L'ADMIN — PROUVÉ DANS LES DEUX SENS, AU MÊME RENDU
+
+**Le profil est bien non-admin, et l'écran le dit lui-même.** Sur la MÊME page,
+au MÊME instant, sous Materialwirtschaft :
+
+| contrôle | rendu |
+|---|---|
+| bloc `🔐 Administrator-Werkzeuge` | **absent** |
+| `Audit der administrativen Aktionen` | **absent** |
+| bouton `🗑` de suppression de ligne (gated `admin`) | **0** |
+| bouton `↩ Storno` par mouvement (gated `admin`) | **0** |
+| **bouton `⚠ Nicht angekommen`** | **1** — sur la ligne du semis |
+
+La ligne, lue en entier : `22.08.2026, 03:13 · ➡ Ausgabe · SH2 Scheibe · 2 ·
+T12-D-APRES · T4-MA-STORNO · einsatzbereit · P-K65-20260822-001 … · erfasst von
+wilfried_r@yahoo.fr · 📎 Foto öffnen · **⚠ Nicht angekommen**`.
+
+**Et le build servi le confirme, sans supposition.** Le chunk que la page exécute
+(`index-tdP2rsjq.js`, 2 018 809 octets, lu par `fetch` depuis la page elle-même)
+porte le bouton sous la garde **`cs(t,d)&&`** — c'est-à-dire
+`uebergabeNochUnterwegs(bewegung, bewegungen)` seul, **sans `admin&&`** :
+
+```
+cs(t,d)&&jsxs(`button`,{className:`linkbtn no-print`,title:g(`Ausgabe als
+fehlgeschlagen melden — das Material kehrt ins Lager zurück, die Buchung bleibt
+sichtbar und markiert`),onClick:async()=>{let n=fs(t,d),a=hs(t.menge);
+if(!(n>0))return i&&i(g(`Das Material dieser Übergabe ist bereits zurück im
+Lager — nichts zurückzubuchen`),`warn`);…
+```
+
+deux lignes plus bas, le Storno, lui, est bien `admin&&` — et rend `0` à
+l'écran. L'arête de droits est donc mesurée **dans les deux sens, sur la même
+liste** : ce n'est pas « rien n'est gated », c'est « le Fehlschlag est du côté
+ouvert et le Storno du côté fermé ». C'est l'acquis du **`n°148`**, revérifié
+vivant sur le chunk du jour.
+
+---
+
+## ② MOTIF OBLIGATOIRE — TROIS TEMPS, LU À L'ATTRIBUT
+
+La boîte s'ouvre et **nomme sa cible avant le geste** :
+
+> **Warum ist die Ausgabe nicht angekommen?**
+> **SH2 Scheibe · 2 · T12-D-APRES**
+> *Das Material wird ins Lager zurückgebucht. Die Ausgabe bleibt stehen, als
+> fehlgeschlagen markiert.*
+> `Grund (Pflicht)` — `Abbrechen` — `Fehlschlag melden`
+
+| état du champ, relu à `input.value` | bouton `Fehlschlag melden` |
+|---|---|
+| `""` (vide) | **`disabled: true`** |
+| **`"   "` — trois espaces, `length: 3`** | **`disabled: true`** — la garde est un `trim`, pas un `length` |
+| motif réel (88 caractères) | **`disabled: false`** |
+
+Le refus est de la **forme forte** : la porte ne s'ouvre pas, donc aucune
+commande ne peut partir. Aucune écriture n'a eu lieu pendant les deux premiers
+états.
+
+*Note de portée mesurée, non supposée* : la boîte n'affiche PAS la phrase
+« ⚠ Nur ein Teil ist noch draußen » — et c'est juste : `draussen = 2` égale
+`gesamt = 2`, la phrase ne parle que du cas dont elle parle (acquis `n°314`).
+
+---
+
+## ① UN HUMAIN LA DÉCLARE ÉCHOUÉE SANS ATTENDRE LE DÉLAI AUTOMATIQUE
+
+Motif saisi : **« P-K65-20260822-001 Lieferung nie am Ablageort angekommen -
+Baustelle meldet leere Ablage »**.
+
+Toast capté à la milliseconde, observateur ré-armé **avant** le clic :
+**`.toast ok` « Fehlschlag gebucht — Material zurück im Lager ✓ »**.
+
+**Le délai, en chiffres** : la remise est créée à **03:13**, déclarée échouée à
+**03:15** — **deux minutes**, quand la veille automatique attend **quatorze
+jours**. Et l'auteur est un **humain nommé** : `erfasst von
+wilfried_r@yahoo.fr`, **pas** `System (automatisch)`. Les deux moitiés de la
+clause sont donc mesurées séparément : *qui* (un humain) et *quand* (sans
+attendre).
+
+**Et la porte se referme derrière le geste** : après l'écriture, les boutons
+`⚠ Nicht angekommen` du Journal retombent à **0** — la remise a reçu sa réponse,
+le geste n'est plus offert. (La porte du dépôt est idempotente de son côté :
+`fehlschlagVerbuchen` rend `alt` sans écrire si `fehlgeschlagen || storniert` —
+mais l'écran, lui, ne propose même plus le geste. NO-REENTRY tenu à l'écran.)
+
+---
+
+## ③ RETOUR AU STOCK — L'INVARIANT `MATERIAL`, AUX DEUX BOUTS
+
+| mesure | A | B (remise en route) | C (fehlschlag) |
+|---|---|---|---|
+| `SH2 Scheibe` | `37 im Lager · 0 draußen` | `35 · 2` | **`37 im Lager`** |
+| `ECHTZEIT` ligne Lager | `37 · IM LAGER` | `35 · IM LAGER` | **`37 · Lager · Rückgabe · 22.08.2026 · ZURÜCK IM LAGER`** |
+| KPI | `1 / 2 / 4 / 0` | `2 / 3 / 6 / 0` | **`1 / 2 / 4 / 0`** |
+| `ECHTZEIT-ÜBERSICHT` | (30) | (31) | **(30)** |
+| lignes `UNTERWEGS` | 0 | 1 | **0** |
+
+**37 → 35 (+2 dehors) → 37 (+0 dehors).** Le `gesamt` de l'article ne bouge à
+aucun des deux gestes : **rien n'est créé, rien n'est perdu**. Et la quantité
+rendue est **2** — la part réellement encore dehors, pas la quantité de
+l'écriture : c'est le plafond du **`n°312`**, ici sans écart parce que les deux
+coïncident.
+
+---
+
+## ④ L'ÉCRITURE RESTE VISIBLE **ET** MARQUÉE — SUR DEUX SURFACES
+
+**Surface 1 — `🕓 Journal`.** Le Journal passe de **(120) à (121)** : **+1
+exactement**, une seule compensation.
+
+*La ligne d'origine est toujours là*, texte intact, photo toujours ouvrable
+(`📎 Foto öffnen`), et elle porte désormais un marqueur lu à l'attribut :
+
+```
+chip  : class="wchip red"  texte "fehlgeschlagen"
+title : "P-K65-20260822-001 Lieferung nie am Ablageort angekommen -
+         Baustelle meldet leere Ablage · wilfried_r@yahoo.fr"
+```
+
+— **le motif ET l'auteur sont portés par le marqueur lui-même**, pas seulement
+par la ligne voisine.
+
+*La compensation*, elle, dit les quatre choses de la clause sur une seule ligne :
+
+```
+22.08.2026, 03:15 · ↩ Rückgabe · SH2 Scheibe · 2 · T12-D-APRES · Lager ·
+einsatzbereit · « Ausgabe fehlgeschlagen — P-K65-20260822-001 Lieferung nie am
+Ablageort angekommen - Baustelle meldet leere Ablage » ·
+erfasst von wilfried_r@yahoo.fr · chip class="wchip amber" « Fehlschlag-Rückbuchung »
+```
+
+**DATE `22.08.2026` · HEURE `03:15` · MOTIF (verbatim) · AUTEUR
+`wilfried_r@yahoo.fr`.**
+
+**Surface 2 — `Verlauf`** (colonnes `QUELLE · ZEITPUNKT · AKTION · BAUSTELLE ·
+MATERIAL · MG. · STATUS · STANDORT · DOKUMENTATION`) :
+
+```
+QR · 22.08.26 03:13 · Ausgabe  · wilfried_r@yahoo.fr · T12-D-APRES · SH2 Scheibe · 2
+   · STATUS = « Ausgabe fehlgeschlagen » · T4-MA-STORNO · notiz intacte + Foto öffnen
+QR · 22.08.26 03:15 · Rückgabe · wilfried_r@yahoo.fr · T12-D-APRES · SH2 Scheibe · 2
+   · STATUS = « im Lager » · Lager · « Ausgabe fehlgeschlagen — P-K65-… »
+```
+
+**Rien n'est supprimé : un statut se marque.** Les deux surfaces le disent avec
+le même mot et le même motif.
+
+---
+
+## ⑥ LA VEILLE AUTOMATIQUE DES 14 JOURS EXISTE TOUJOURS — CE QUI EST PROUVÉ, ET CE QUI NE L'EST PAS
+
+**a) ELLE EST DANS LE BUILD QUE LA PAGE EXÉCUTE.** Le chunk servi
+`index-tdP2rsjq.js` a été lu **depuis la page**, par `fetch` de son propre
+`script[src]`. À l'offset **1 452 668**, verbatim :
+
+```js
+useRef(new Set);useEffect(()=>{
+  for(let t of Os(d,new Date,14))
+    b.current.has(t.id)||(b.current.add(t.id),
+      e.fehlschlagVerbuchen(t.id,`System (automatisch)`,
+        `Übergabe seit 14 Tagen nicht bestätigt — automatisch zurück ins Lager`)
+      .catch(()=>{}))
+},[d]);
+```
+
+La **constante `14`** est littérale ; le sélecteur est
+`fehlgeschlageneKandidaten` ; l'écrivain est **`fehlschlagVerbuchen`, celui-là
+même que le geste humain vient d'exercer à l'écran** ; la signature est
+`System (automatisch)` ; et l'effet est réarmé **`[d]`**, c'est-à-dire à chaque
+changement de `bewegungen`.
+
+**b) LE SEUIL EST APPLIQUÉ, MESURÉ SUR MES PROPRES DONNÉES.** `bewegungen` a
+changé **deux fois** pendant ce tick (03:13 et 03:15), l'effet s'est donc réarmé
+deux fois, avec un candidat `depot` **non répondu et réellement dehors** sous les
+yeux — et il n'a **rien** booké : le Journal fait `119 → 120 → 121`, **jamais
+122**. Le candidat avait deux minutes, pas quatorze jours. C'est le seuil qui
+travaille, en direct, sur un objet réel.
+
+**c) RECENSEMENT NÉGATIF.** Sur les **121** lignes du Journal, **ZÉRO** porte la
+signature `System (automatisch)` ou la phrase `14 Tagen`. La veille n'a jamais
+tiré — et c'est **correct** : aucun candidat n'a jamais survécu quatorze jours
+en étant encore dehors. Le `n°311` et le `n°312` sont précisément ce qui
+l'empêche de tirer sur des remises fantômes.
+
+**d) CE QUI N'EST PAS JOUÉ, ET POURQUOI — `RESERVE`.** La moitié **positive** de
+la clause — « au quatorzième jour, elle tire toute seule » — n'est pas jouée à
+l'écran. Deux chemins seulement y mènent, et aucun n'est acceptable :
+
+1. **attendre quatorze jours réels** — hors d'un tick ;
+2. **décaler l'horloge de la page** — **REFUSÉ, et le motif est technique, pas
+   moral** : `fehlschlagVerbuchen` (`material/repository.js` l. 441) horodate
+   son écriture avec `const ts = new Date().toISOString()`. Une horloge décalée
+   n'aurait pas simulé la veille : elle aurait **écrit une fausse date dans le
+   journal de production**. La campagne ne falsifie pas un enregistrement réel
+   pour rendre une clause verte.
+
+**CONDITION DE SORTIE, écrite** : une remise `depot` réelle laissée sans réponse
+**et encore dehors** pendant quatorze jours consécutifs, l'écran
+`📷 QR-Verfolgung` étant monté au moins une fois passé le seuil. Le sol a été
+rendu ce tick plutôt que d'armer un tel semis, parce qu'un semis de quatorze
+jours aurait déplacé le plancher `MENGE DRAUSSEN` de toute la campagne et croisé
+le radar des sept jours du TEST 66. **Ligne `P2` ouverte à la `RETEST-QUEUE`.**
+
+---
+
+## SANTÉ, ET LES HUIT ÉCRITURES — UNE PAR UNE
+
+Console `error`, `all: true` : **0 erreur / 0 avertissement**.
+`/rest/v1/` avant rechargement : **2 209 appels**, **2 201 `GET` · 7 `PATCH` ·
+1 `POST`**, statuts **2 208 × `[200]` + 1 × `[201]`**, **zéro 4xx/5xx**.
+
+| # | verbe | clé | ce que c'est |
+|---|---|---|---|
+| 1 | `POST` **[201]** | `app_state` (clé neuve) | le blob `file:<id>` — **la photo de l'Ablageort** ; seule clé créée du tick |
+| 2 | `PATCH` | `state:fileindex` **v27** | l'index des fichiers apprend la photo |
+| 3 | `PATCH` | `state:material` **v180** | l'Ausgabe `depot` elle-même |
+| 4 | `PATCH` | `state:notifv2` **v996** | suite de l'Ausgabe |
+| 5 | `PATCH` | `state:material` **v181** | le Fehlschlag : marquage + compensation |
+| 6 | `PATCH` | `state:eventlog_archiv` **v286** | `logEreignis` |
+| 7 | `PATCH` | `state:eventlog` **v875** | `logEreignis` |
+| 8 | `PATCH` | `state:notifv2` **v997** | suite du Fehlschlag |
+
+**Verrou optimiste sans trou** : `state:material` **180 → 181 → 182** (le tick
+précédent avait laissé la clé à 180). **Zéro `PUT`, zéro `DELETE`.**
+
+---
+
+## SOL RENDU, PUIS RE-MESURÉ APRÈS RECHARGEMENT COMPLET
+
+Page rechargée (`https://josan-cockpit.de/`), session retrouvée, même build
+`index-tdP2rsjq.js`, profil Materialwirtschaft conservé :
+
+| mesure | A | après rechargement |
+|---|---|---|
+| KPI | `1 / 2 / 4 / 0` | **`1 / 2 / 4 / 0`** |
+| `ECHTZEIT-ÜBERSICHT` | (30) | **(30)** |
+| `SH2 Scheibe` | `37 · Lager` | **`37 · Lager · ZURÜCK IM LAGER`** |
+| lignes `UNTERWEGS` | 0 | **0** |
+| boutons `⚠ Nicht angekommen` | 0 | **0** |
+| `VORSCHLÄGE DES RADARS` | (0) | **(0)** — « Keine offenen Vorschläge » |
+
+**Les objets armés de la campagne, re-mesurés un par un et INTACTS** :
+`📦 P-TEST40-Kegel · 1 · T4-MA-STORNO · T12-A · ZUGEWIESEN` — le semis
+`P-RETEST-L7-20260822-001`, échéance 29.08 ;
+`📦 P-TEST40-Kegel · 3 · Alex Nguefack · T12-C · ZUGEWIESEN` — le témoin des
+sept jours, échéance 27.08 12:44 ;
+fiche article `P-TEST40-Kegel` : **`6 im Lager · 4 draußen`**, inchangée.
+
+`/rest/v1/` après rechargement : **171 appels, 171 `GET`, tous `[200]` — zéro
+écriture pendant tout le balayage de vérification.**
+
+---
+
+## CE QUE CE TICK CORROBORE SANS L'AVOIR CHERCHÉ
+
+- **La ligne `P2` l.168 (`CLOSED` le 21.08 par le `n°311`) tient sur le build du
+  jour** : sur les 31 lignes de l'`ECHTZEIT-ÜBERSICHT`, **une seule** portait
+  `UNTERWEGS` — la mienne, réellement en route — et **aucune** remise dont la
+  marchandise est rentrée n'affiche plus ce statut ni le bouton. Le constat (a)
+  légué au TEST 65 par le TEST 63 **ne se reproduit pas**.
+- **`n°148`** (le geste n'est pas un outil d'admin), **`n°311`/`n°312`** (le
+  plafond de ce qui est encore dehors), **`n°314`** (l'annonce lit la même
+  autorité que la porte) : tous vus **vivants** en passant, sans être rejoués
+  pour eux-mêmes.
+
+## CE QUI A ÉTÉ MESURÉ, PUIS RENDU À QUI DE DROIT — SANS EN FAIRE UN DÉFAUT
+
+**Le Fehlschlag ne notifie personne, et la cloche de ce profil ne bouge pas.**
+Mesuré : cloche `button.nbell.has` = **11 avant, 11 après** ; le centre de
+notifications ne porte ni la remise ni son échec. **Lu au code avant de conclure
+quoi que ce soit** : `fehlschlagVerbuchen` (`material/repository.js` l. 420-463)
+n'appelle **jamais** `materialMelden(...)` — contrairement à
+`uebergabeBestaetigen`, qui émet `materialUebergabeAnnahmeNotif` (`n°144`) — et
+`logEreignis` (`lib/verlauf.js` l. 99-130) n'écrit que `state:eventlog` et son
+archive. **Les deux `state:notifv2` du tick ne sont donc pas la notification
+attendue.** L'énoncé du TEST 65 **ne demande aucune notification** : ce n'est
+pas une clause en échec, c'est une question de conception qui appartient à
+Wilfrid. **Ligne `P3` en `RESERVE`**, condition de sortie = une phrase de lui.
+Aucun `n<NNN>` nommé, aucune ligne de code touchée.
+
+---
+
+## VERDICT TEST 65 — PASS-JOUÉ, FERMÉ
+
+**Six clauses / six**, jouées à l'écran, **dans le profil que la cinquième
+clause exige**, chiffres cités. **Zéro défaut.** Une `RESERVE` écrite avec son
+motif technique et sa condition de sortie (la moitié positive de la veille des
+14 jours). Une question laissée par le tick précédent **répondue par
+construction**. Un constat adjacent mesuré, expliqué, et rendu à Wilfrid plutôt
+que tranché. Le curseur passe au **TEST 66**.

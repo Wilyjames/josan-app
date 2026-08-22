@@ -688,3 +688,47 @@ ce tick n'a rencontré aucune ambiguïté de règle.
 
 **Aucune clause n'a été écrite, réinterprétée ni « consignée » : le Wortlaut a été LU (l.2058-2067) et rien d'autre.**
 | TEST 64 — « Annule une Materialausgabe, **dans le profil Materialwirtschaft**. Vérifie : motif obligatoire · retour au stock · l'Ausgabe reste **visible ET marquée** · date, heure, motif, auteur · l'annulation frappe la sortie visée, pas une autre » | **spec de campagne l. 927-933** (`docs/TEST-ULTIME-COMPLET.md`) ; ⚠ **aucune clause verbatim du Wortlaut ne porte le Storno d'une Materialausgabe** — recherché et non trouvé (`Materialausgabe`, `stornieren`, `abgeholt` : 0 occurrence utile). La règle applicative citée par le code est le **cahier §8 (Bloc 4.1)** et une note du 23.07 (« chantier storniert ou matériel jamais abgeholt »), toutes deux **internes**. La couverture est donc adossée à la spec, pas au Wortlaut — c'est dit, pas déguisé | TEST 64 | — | — | `MaterialVerfolgung.jsx#ausgabeStornieren` (l. 296-356) · `material/logic.js#stornoReichweite` · `material/repository.js#ausgabeStornieren` (l. 573-603) · `#artikelStand` · `logic.js#materialDokumentVerlauf` (l. 205-211) · `logic.js#echtzeitUebersicht` · `lib/roles.js#istAdmin` (l'arête de droits) | **joué à l'écran le 22.08 sur `index-tdP2rsjq.js`, profil Materialwirtschaft, corrélation `P-K64-20260822-001`** : ① `""`/`"   "` → `Stornieren disabled:true`, motif → `false` ; ② `6 im Lager · 4 draußen` → `7 · 3`, `gesamt 10` immobile, toast « ✓ Ausgabe storniert — Material zurück im Lager » ; ③ **deux surfaces** — Journal `wchip red :: storniert` + Verlauf colonne STATUS `storniert` ; ④ `22.08.2026, 02:46` · motif entier · `erfasst von wilfried_r@yahoo.fr` ; ⑤ Journal **117→118**, **une seule** ligne datée du 22.08, 5 `storniert` sur 33 Ausgaben dont **4 antérieures**, témoin `T12-C · 3 · seit 20.08` **identique** | **COVERED** (5/5, zéro défaut) — ⚠ **borne de portée écrite** : le cas « plusieurs remises ouvertes sur la même position, une seule à annuler » n'est **pas** couvert dans ce profil, sa seule porte étant le Storno par POSITION ; la granularité par remise (`↩ Storno`) est gardée `admin` (`n°304`). Ce n'est pas une clause du TEST 64, c'est une contrainte de terrain, écrite pour qui promettrait cette preuve plus tard | commit de ce tick |
+
+---
+
+## TEST 65 — SORTIE JAMAIS ARRIVÉE · 22.08.2026 · couverture
+
+**Recherche faite dans `docs/ANFORDERUNGEN-WORTLAUT.md`** (lecture seule, jamais
+écrit) pour les mots du sujet : `fehlgeschlagen`, `nicht angekommen`, `Depot`,
+`Ablageort`, `14 Tage`. **Aucune clause de Wilfrid n'adresse nommément la remise
+déposée qui n'arrive pas.** La couverture de ce TEST est donc adossée à la
+**spec de campagne** (`docs/TEST-ULTIME-COMPLET.md` l. 937-945), et ce registre
+le dit au lieu de le déguiser en clause du Wortlaut.
+
+Les clauses de Wilfrid **traversées en passant** et re-confirmées vivantes le
+sont ci-dessous, avec leur commit de vérification.
+
+| clause | TEST | fonction / nœud | preuve écran | dernier commit vérifié |
+|---|---|---|---|---|
+| spec de campagne l. 937-945 — ① un humain peut la déclarer échouée sans attendre le délai automatique | 65 | `MaterialVerfolgung.jsx` l. 931-962 → `repository#fehlschlagVerbuchen` | Ausgabe 03:13, Fehlschlag 03:15, auteur `wilfried_r@yahoo.fr` | **COVERED** — commit de ce tick |
+| spec l. 937-945 — ② motif obligatoire | 65 | `frage({eingabe:{pflicht:true}})` + garde `repository.js` l. 440 | `disabled` : `""` → true · `"   "` → true · réel → false | **COVERED** |
+| spec l. 937-945 — ③ retour au stock | 65 | `#fehlschlagVerbuchen` → `#artikelStand` / `#verfolgungKennzahlen` / `#echtzeitUebersicht` | `37 → 35 → 37`, `gesamt` immobile, KPI et ECHTZEIT rendus | **COVERED** |
+| spec l. 937-945 — ④ l'écriture reste visible **et** marquée | 65 | `MaterialVerfolgung.jsx` l. 867-868 ; `Verlauf` colonne STATUS | deux surfaces, chip `fehlgeschlagen` + `title` (motif + auteur), notiz intacte, photo ouvrable | **COVERED** |
+| spec l. 937-945 — ⑤ le geste n'est pas réservé à l'admin | 65 | garde `uebergabeNochUnterwegs` **seule** ; contraste avec les quatre contrôles `admin &&` du même rendu | sous Materialwirtschaft : Werkzeuge absent · 🗑 0 · ↩ Storno 0 · **⚠ Nicht angekommen 1**, geste abouti | **COVERED** |
+| spec l. 937-945 — ⑥ la veille automatique des 14 jours existe toujours | 65 | `MaterialVerfolgung.jsx` l. 90-98 → `#fehlgeschlageneKandidaten(…, 14)` → `#fehlschlagVerbuchen("System (automatisch)")` | présente **dans le chunk servi** (offset 1 452 668, constante `14` littérale) ; seuil mesuré en train de refuser un candidat de 2 min ; 0 ligne sur 121 signée `System (automatisch)` | **COVERED** pour « existe / câblée / seuil appliqué » · **RESERVE** pour « tire au 14ᵉ jour » |
+| **Wortlaut 124** — le matériel transféré ne rentre pas, il continue | 65 (en passant) | `#artikelStand.jeBaustelle` | non re-joué ce tick — aucun transfert | inchangé (TEST 61) |
+
+### RESERVE — LA MOITIÉ QUI N'EST PAS COUVERTE, ET SON MOTIF
+
+Clause ⑥, moitié positive : « au quatorzième jour, elle tire toute seule ».
+Injouable dans un tick, et **injouable honnêtement par simulation** :
+`fehlschlagVerbuchen` horodate avec `const ts = new Date().toISOString()`
+(`repository.js` l. 441), donc décaler l'horloge de la page n'aurait pas simulé
+la veille — cela aurait **écrit une fausse date dans le journal de production**.
+
+**CONDITION DE SORTIE** : une remise `depot` réelle, sans réponse **et encore
+dehors**, quatorze jours consécutifs, l'écran `📷 QR-Verfolgung` étant monté au
+moins une fois le seuil franchi. Ligne `P2` à la `RETEST-QUEUE`.
+
+### QUESTION NON OUVERTE, ET POURQUOI
+
+Le constat « le Fehlschlag ne notifie personne » n'a **pas** été porté à
+`FRAGEN-WILFRID.md` : il n'a bloqué aucune unité, aucune clause n'en dépend, et
+le Wortlaut ne promet rien à ce sujet. Il va en **file `P3`**, pas en question.
+Le seuil reste celui du contrat : une question se pose quand une unité est
+**arrêtée** faute de règle — ici rien ne l'était.

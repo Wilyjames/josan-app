@@ -1786,3 +1786,45 @@ l'horodatage des Ausgaben (`seitFuerMenge`). C'est pourquoi le Storno + re-semis
 du 22.08 laisse la **quantité** identique (`4 draußen`) tout en déplaçant la
 **date** (`seit 21.08` → `seit 22.08`) : deux faits, deux autorités, et le
 second est celui qui arme la branche `alter` du `n°308`.
+
+---
+
+## TEST 65 · 22.08.2026 — « combien reste-t-il en route sur CETTE remise ? »
+
+**Le fait.** Une quantité, par mouvement : ce que cette remise-ci a encore
+dehors. C'est le fait qui autorise — ou interdit — de rembourser au Lager.
+
+**Autorité unique.** `src/modules/material/logic.js#uebergabeUnterwegsMenge`
+(l. 913-919), qui délègue à `#unterwegsAnteile` (l. 881-904). La règle : les
+remises **sans réponse** de la Baustelle, servies **de la plus récente à la plus
+ancienne**, dans la limite de ce qui est **réellement dehors** selon
+`artikelStand().jeBaustelle`. Une remise qui n'obtient rien n'est plus en route :
+sa marchandise est rentrée.
+
+**Écrivains du fait source.** `materialRepository.ausgabeBuchen` (crée la remise),
+`#uebergabeBestaetigen`, `#rueckgabeBuchen`, `#ausgabeStornieren`,
+`#fehlschlagVerbuchen` (la retirent de l'ensemble, chacun par son champ :
+`empfangBestaetigt`, `annahme`, `storniert`, `fehlgeschlagen`).
+
+**Consommateurs, mesurés d'accord ce tick — trois, pas deux :**
+
+| # | consommateur | ce qu'il en fait | mesuré |
+|---|---|---|---|
+| 1 | `logic.js#uebergabeNochUnterwegs` → `MaterialVerfolgung.jsx` l. 931 | décide d'AFFICHER le bouton `⚠ Nicht angekommen` | 0 bouton avant le semis · **1** après · **0** après le Fehlschlag |
+| 2 | `MaterialVerfolgung.jsx` l. 937 (`uebergabeUnterwegsMenge` relu **à la seconde du clic**) | ANNONCE la quantité dans la boîte | « SH2 Scheibe · **2** · T12-D-APRES » |
+| 3 | `repository.js#fehlschlagVerbuchen` l. 437-439 | PLAFONNE ce qui est remboursé, et refuse si zéro | stock `35 → 37`, soit **+2** exactement |
+| 4 | `logic.js#fehlgeschlageneKandidaten` l. 934-939 | filtre la veille des 14 jours (même question, autre délai) | 0 candidat retenu sur un objet de 2 minutes |
+
+**Pourquoi c'est une ligne de lignage et pas une évidence.** Ces quatre lecteurs
+ont déjà divergé deux fois dans l'histoire du dépôt : le `n°311` (l'écran offrait
+le geste sur des remises dont la marchandise était rentrée — la veille les aurait
+bookées seule le 03/04.09.2026, **+4 pièces créées de rien**) et le `n°312` (la
+porte remboursait `menge` au lieu du plafond — une remise de 4 dont 2 étaient
+rentrées en rendait 4). L'unification est ce qui tient l'invariant `MATERIAL`.
+Ce tick la **re-mesure vivante**, à trois lecteurs d'affilée, sur un objet neuf.
+
+**Aucune autorité concurrente détectée.** La quantité de l'écriture d'origine
+(`b.menge`) existe et est affichée — mais elle n'est jamais l'autorité du
+remboursement, et l'écran nomme l'écart quand il y en a (« ⚠ Nur ein Teil ist
+noch draußen », forme `2/4`, acquis `n°314`). Ici `draussen = gesamt = 2` : pas
+d'écart, donc pas de phrase — vérifié à l'écran, pas déduit.

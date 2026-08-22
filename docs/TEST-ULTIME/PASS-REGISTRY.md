@@ -1656,3 +1656,52 @@ est le Storno **par position**, qui les ferme toutes (et le dit avant le geste).
 La granularité par remise existe (`↩ Storno` du Journal) mais est gardée
 `admin`. Ce n'est pas une clause du TEST 64 — l'énoncé demande que l'annulation
 frappe **la sortie visée**, et la sortie visée a été nommée puis frappée seule.
+
+---
+
+## TEST 65 — SORTIE JAMAIS ARRIVÉE · empreintes de preuve · 22.08.2026
+
+Six clauses, six lignes. Toutes jouées dans le MÊME tick, sur le MÊME build, dans
+le MÊME profil, sur le MÊME objet — la fraîcheur est donc identique et la
+mention est portée une fois pour toutes ci-dessous plutôt que répétée.
+
+**Contexte commun** — `fraîcheur: FRESH` · `commit:` celui de ce tick ·
+`build: index-tdP2rsjq.js` (relevé au `script[src]`, **inchangé et c'est normal :
+aucun fichier de `src/` touché**) · `profil: Materialwirtschaft` ·
+`corrélation: P-K65-20260822-001` · `mesuré le: 2026-08-22`.
+
+| unité | verdict | fonctions / nœuds traversés | faits d'autorité | preuve écran |
+|---|---|---|---|---|
+| TEST 65 · ① un humain la déclare échouée sans attendre le délai | **PASS-JOUE** | `MaterialVerfolgung.jsx` (bouton `⚠ Nicht angekommen`, l. 931-962) → `frage()` → `materialRepository.fehlschlagVerbuchen` (l. 420-463) | horodatage de l'Ausgabe `03:13` vs horodatage du Fehlschlag `03:15` ; `wer = wilfried_r@yahoo.fr` | Journal : les deux lignes, deux minutes d'écart, auteur humain nommé — **pas** `System (automatisch)` |
+| TEST 65 · ② motif obligatoire | **PASS-JOUE** | `frage({eingabe:{pflicht:true}})` ; garde de repli `repository.js` l. 440 (`if (!clean(grund)) throw`) | `input.value` relu aux trois états | `Fehlschlag melden` `disabled` : `""` → `true` · `"   "` → `true` · 88 car. → `false` |
+| TEST 65 · ③ retour au stock | **PASS-JOUE** | `fehlschlagVerbuchen` → mouvement `rueckgabe` `quelle:"fehlschlag"` ; `logic.js#artikelStand`, `#verfolgungKennzahlen`, `#echtzeitUebersicht` | `uebergabeUnterwegsMenge` = **2** (le plafond, `n°312`) | fiche `37 → 35 → 37` ; KPI `1/2/4/0 → 2/3/6/0 → 1/2/4/0` ; `ECHTZEIT (30)→(31)→(30)` ; `gesamt` immobile |
+| TEST 65 · ④ l'écriture reste visible ET marquée | **PASS-JOUE** | `MaterialVerfolgung.jsx` l. 867-868 (`wchip red :: fehlgeschlagen` + `title`, `wchip amber :: Fehlschlag-Rückbuchung`) ; `Verlauf` (colonne STATUS) | `fehlgeschlagenGrund`, `fehlgeschlagenVon`, `fehlgeschlagenTs`, `fehlschlagVon` | **deux surfaces** : Journal (chip + `title` portant motif ET auteur, notiz intacte, `📎 Foto öffnen` toujours actif) et Verlauf (`STATUS = Ausgabe fehlgeschlagen` puis `im Lager`) |
+| TEST 65 · ⑤ le geste n'est pas réservé à l'admin | **PASS-JOUE** | garde du bouton = `uebergabeNochUnterwegs(b, bewegungen)` **seule** (`logic.js` l. 924-926) ; contraste avec les contrôles `admin &&` du même rendu (l. 826, 970, 1011, 1014) | `admin === false` sous Materialwirtschaft | **au même rendu** : `Administrator-Werkzeuge` absent · `🗑` 0 · `↩ Storno` 0 · **`⚠ Nicht angekommen` 1**, et le geste va jusqu'au bout. Confirmé dans le chunk servi : `cs(t,d)&&` sans `admin&&` |
+| TEST 65 · ⑥ la veille automatique des 14 jours existe toujours | **PASS-JOUE** *(moitié « existe / est câblée / seuil appliqué »)* · **RESERVE** *(moitié « tire au 14ᵉ jour »)* | `MaterialVerfolgung.jsx` l. 89-98 (`useEffect` + `useRef` anti-doublon) → `logic.js#fehlgeschlageneKandidaten(bewegungen, now, 14)` → `fehlschlagVerbuchen(…, "System (automatisch)", …)` | constante `14` **littérale dans le chunk servi**, offset 1 452 668 | chunk lu par `fetch` **depuis la page** ; et le seuil mesuré en direct : `bewegungen` changé 2× sous ses yeux avec un candidat réel, **0 booking** (Journal `119→120→121`, jamais 122) ; recensement : **0** ligne sur 121 signée `System (automatisch)` |
+
+### FINGERPRINT — CE QUI INVALIDERAIT CES SIX PREUVES
+
+Un changement dans l'un de ces nœuds rend `STALE` **toutes** les lignes
+ci-dessus, parce que les six passent par la même porte :
+
+- `src/modules/material/repository.js#fehlschlagVerbuchen` (l. 420-463) — l'écrivain unique ;
+- `src/modules/material/logic.js#uebergabeUnbeantwortet` / `#unterwegsAnteile` / `#uebergabeUnterwegsMenge` / `#uebergabeNochUnterwegs` / `#fehlgeschlageneKandidaten` — la règle d'éligibilité et son plafond ;
+- `src/modules/material/components/MaterialVerfolgung.jsx` l. 89-98 (veille) et l. 931-962 (bouton + boîte) ;
+- `src/modules/material/logic.js#artikelStand` / `#verfolgungKennzahlen` / `#echtzeitUebersicht` — les trois lecteurs qui rendent le verdict de la clause ③ ;
+- la matrice de droits qui décide `admin` pour le profil Materialwirtschaft (`src/lib/roles.js`) — clause ⑤ seule.
+
+### CE QUE LA PREUVE N'ÉTABLIT PAS
+
+**La veille ne s'est pas vue tirer.** Elle est prouvée présente, câblée au bon
+écrivain, et prouvée en train d'**appliquer** son seuil (elle a refusé un
+candidat de deux minutes). Elle n'est **pas** prouvée en train de **booker** au
+quatorzième jour : cela demanderait soit quatorze jours réels, soit une horloge
+décalée — et une horloge décalée aurait écrit une **fausse date** dans le journal
+de production (`fehlschlagVerbuchen` fait `const ts = new Date().toISOString()`).
+Condition de sortie écrite au corps du TEST et en file `P2`.
+
+**Le cas « une partie seulement est encore dehors » n'est pas joué ici.** La
+remise semée avait `draussen = gesamt = 2` : le plafond du `n°312` a été
+traversé sans écart, et la phrase d'avertissement « Nur ein Teil ist noch
+draußen » n'avait donc pas à s'afficher (elle ne s'est pas affichée — c'est
+juste, pas un manque). L'écart, lui, est déjà prouvé ailleurs (`n°314`, 21.08).

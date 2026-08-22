@@ -1202,3 +1202,41 @@ Bereich. »
 objet ait été fabriqué. Le worker du 27.08 peut jouer la branche `alter` sur
 elle. ⚠ Ne rien lui faire d'ici là : elle est **aussi** le témoin de la clause
 ⑤ du TEST 64 et de la `RETEST-QUEUE` l.7.
+
+---
+
+## `P-K65-20260822-001` — TEST 65, SORTIE JAMAIS ARRIVÉE · 22.08.2026
+
+Profil Materialwirtschaft, build `index-tdP2rsjq.js`.
+
+### OBJETS CRÉÉS EN PRODUCTION PAR CE TICK
+
+| objet | identité réelle | état final | à nettoyer ? |
+|---|---|---|---|
+| Ausgabe `depot` | `SH2 Scheibe` · **2** · Baustelle `T12-D-APRES` · Empfänger `T4-MA-STORNO` · **22.08.2026 03:13** · notiz `P-K65-20260822-001 TEST 65 - Ablage am Ausgabeort, Lieferung kommt nie an` | **`fehlgeschlagen`** — dénouée dans le même tick | **non** : elle est la preuve de la clause ④ (« reste visible ET marquée ») ; la supprimer effacerait le verdict |
+| Rückgabe compensatoire | `SH2 Scheibe` · **2** · `T12-D-APRES → Lager` · **22.08.2026 03:15** · notiz `Ausgabe fehlgeschlagen — P-K65-20260822-001 …` · `quelle: fehlschlag` · `fehlschlagVon` = l'Ausgabe ci-dessus | définitive | **non**, même motif |
+| Photo de l'Ablageort | clé `file:<id>` (créée par le `POST [201]`), indexée dans `state:fileindex` **v27**, nom local `p-k65-ablageort.png`, **144 octets** | attachée à l'Ausgabe, ouvrable par `📎 Foto öffnen` | **à recenser pour le nettoyage final** — c'est le seul binaire déposé par ce tick ; il vit dans `app_state`, donc il sera repris par le chantier **M-9 (DATEIEN)** de la phase M |
+
+**Aucune Baustelle, aucun Mitarbeiter, aucun article n'a été créé.**
+`T12-D-APRES` et `T4-MA-STORNO` existaient déjà et n'ont pas été modifiés.
+
+### OBJETS DÉLIBÉRÉMENT NON TOUCHÉS — ET RE-MESURÉS INTACTS
+
+| objet armé | pourquoi il ne fallait pas y toucher | mesure finale |
+|---|---|---|
+| `P-RETEST-L7-20260822-001` — `P-TEST40-Kegel` · 1 · `T12-A` · `T4-MA-STORNO`, semé le 22.08 02:52 | arme de la branche `alter` du `n°308` ; **ne pas rendre avant le 29.08.2026 ~02:53** | `📦 P-TEST40-Kegel · 1 · T4-MA-STORNO · T12-A · **ZUGEWIESEN**` — intact |
+| témoin du radar des 7 jours — `P-TEST40-Kegel` · 3 · `T12-C` · Alex Nguefack, dehors depuis le **20.08 12:44** | franchit les sept jours le **27.08.2026 12:44**, **deux jours avant** le semis ci-dessus | `📦 P-TEST40-Kegel · 3 · Alex Nguefack · T12-C · **ZUGEWIESEN**` — intact |
+| témoin `T12-B` du TEST 63 (remise `depot` jamais répondue) | gardé pour le jour où un compte `mitarbeiter` réel existera (RESERVE ③ du TEST 63) | non approché — aucun geste de ce tick ne porte sur `T12-B` |
+
+**C'est précisément pour ne pas répéter la dette du TEST 64** (qui avait storné
+le semis armé sans le voir) que l'article de ce TEST a été choisi **hors** de
+`P-TEST40-Kegel` : `SH2 Scheibe` ne porte ni semis ni témoin.
+
+### RIEN N'EST ARMÉ POUR PLUS TARD PAR CE TICK
+
+La clause ⑥ aurait pu être armée par une remise `depot` laissée sans réponse
+quatorze jours (échéance **05.09.2026**). **Ce semis n'a PAS été posé**, et le
+motif est écrit : il aurait déplacé le plancher `MENGE DRAUSSEN` de toute la
+campagne pendant deux semaines et croisé le radar des sept jours que le TEST 66
+doit mesurer. Le sol a été rendu à la place. La condition de sortie de la
+`RESERVE` reste donc une remise réelle, pas un objet de campagne.

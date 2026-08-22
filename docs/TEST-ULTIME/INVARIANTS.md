@@ -3274,3 +3274,77 @@ calculs qui s'accordent.
 
 **`MONEY`, `TIME` — hors périmètre et immobiles.** Aucune ligne de paie, aucune
 heure touchée ; aucun euro n'apparaît sur ce chemin.
+
+---
+
+## TEST 65 — SORTIE JAMAIS ARRIVÉE · 22.08.2026 · invariants touchés
+
+Build `index-tdP2rsjq.js`, profil Materialwirtschaft, corrélation
+`P-K65-20260822-001`. Article `SH2 Scheibe`, `Bestand gesamt: 37`.
+
+### `MATERIAL` — **LEVÉ, ET C'EST LE CŒUR DU TEST**
+
+`stock0 + entrées − sorties + retours = stock1`, joué en trois temps sur un
+article dont le `gesamt` est connu et fixe :
+
+| temps | im Lager | draußen | somme |
+|---|---|---|---|
+| A — avant tout geste | **37** | 0 | **37** |
+| B — la remise `depot` est en route | **35** | 2 | **37** |
+| C — Fehlschlag déclaré | **37** | 0 | **37** |
+
+`37 − 2 = 35`, puis `35 + 2 = 37`. **Le `gesamt` ne bouge à aucun des deux
+gestes.** Rien n'est créé, rien n'est perdu, et la quantité rendue est **2** —
+la part réellement encore dehors (`uebergabeUnterwegsMenge`, le plafond du
+`n°312`), pas la quantité de l'écriture d'origine. Ici les deux coïncident ; le
+cas où elles divergent est déjà prouvé au `n°314`.
+
+Contrôle latéral : le second article de la campagne, `P-TEST40-Kegel`, est
+**immobile** de bout en bout — `6 im Lager · 4 draußen` avant, pendant et après.
+Aucun euro de matériel n'a migré d'un article à l'autre.
+
+### `STATUS` — **LEVÉ PAR LE FAIT QUE RIEN N'EST EFFACÉ**
+
+La transition `unterwegs → Ausgabe fehlgeschlagen` **est** une écriture, pas une
+disparition : l'Ausgabe d'origine reste dans le Journal avec sa notiz intacte et
+sa photo ouvrable, et porte `wchip red :: fehlgeschlagen` dont le `title`
+transporte le motif **et** l'auteur. Le `Verlauf` rend la même transition en
+colonne `STATUS`. Deux surfaces, un seul mot, un seul motif. Aucun objet ne peut
+donc être « annulé ici et actif là » : les deux lecteurs lisent le même champ.
+
+### `IDENTITY` — **LEVÉ PAR LE CAS QUI POUVAIT LE CONTREDIRE**
+
+Le geste est offert **par mouvement**, pas par position (leçon du `n°147`). Le
+Journal en portait **121** lignes ; exactement **une** a été frappée, et le
+Journal a fait **+1 exactement** (120 → 121) — une seconde cible aurait produit
+une seconde compensation. Le porteur nommé (`T4-MA-STORNO`) et la Baustelle
+nommée (`T12-D-APRES`) sont ceux de la boîte de confirmation, mot pour mot.
+
+### `SINGLE_SOURCE` — **LEVÉ PAR CONSTRUCTION, SUR TROIS LECTEURS**
+
+`uebergabeUnterwegsMenge` est l'autorité unique de « que reste-t-il en route sur
+cette remise ? ». Elle est lue par **trois** consommateurs qui pourraient
+diverger et ne divergent pas :
+
+1. **l'écran** (`uebergabeNochUnterwegs`) décide d'afficher ou non le bouton ;
+2. **la boîte de confirmation** annonce la quantité qui va rentrer ;
+3. **la porte du dépôt** (`repository.js` l. 437-439) plafonne ce qu'elle
+   rembourse et refuse avec son propre mot si le compte est tombé à zéro.
+
+Mesuré ce tick : le bouton s'affiche → la boîte annonce `2` → le stock reçoit
+`2` → le bouton disparaît. Un seul calcul, trois lecteurs, aucun écart.
+
+### `TIME` et `MONEY` — **HORS PÉRIMÈTRE, ET IMMOBILES**
+
+Aucune heure, aucun euro n'est touché par ce TEST. Vérifié négativement : les
+huit écritures du tick portent sur `state:material`, `state:fileindex`,
+`state:notifv2`, `state:eventlog`, `state:eventlog_archiv` et une clé `file:` —
+**aucune** sur `state:lohn`, `state:weeks` ou une clé de paie.
+
+### NO-REENTRY
+
+Prouvé **à l'écran** : après l'écriture, le bouton `⚠ Nicht angekommen` retombe
+à **0** — la commande n'est plus offerte, donc elle ne peut pas être rejouée. La
+porte du dépôt tient la même garantie de son côté (`if (alt.fehlgeschlagen ||
+alt.storniert) return alt;` — retour sans écriture), mais l'écran ne laisse même
+pas arriver jusque-là.

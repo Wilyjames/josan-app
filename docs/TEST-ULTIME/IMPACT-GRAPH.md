@@ -3770,3 +3770,59 @@ unité future qui exigerait d'annuler **une remise parmi plusieurs sur la même
 position, dans ce profil** butera sur l'arête de droits ci-dessus — ce n'est pas
 un défaut connu, c'est une contrainte de terrain à connaître avant de promettre
 une preuve.
+
+---
+
+## TEST 65 · 22.08.2026 — arêtes établies à l'écran (aucune inventée)
+
+Chaque arête ci-dessous a été traversée en production ce tick, ou lue dans le
+chunk que la page exécute. Aucune n'est ajoutée « par prudence ».
+
+```
+material/repository.js#ausgabeBuchen (uebergabeArt:"depot")
+   ├─> state:material (bewegungen[]) ──> logic.js#artikelStand
+   │                                       ├─> fiche article « x im Lager · y draußen »
+   │                                       └─> logic.js#verfolgungKennzahlen ──> KPI 4 tuiles
+   ├─> logic.js#echtzeitUebersicht ──> table ECHTZEIT (statut UNTERWEGS)
+   ├─> lib/files.js#saveFile ──> app_state clé file:<id> [POST 201]
+   │                              └─> state:fileindex ──> bouton « 📎 Foto öffnen » du Journal
+   └─> logic.js#uebergabeUnbeantwortet ∧ #unterwegsAnteile
+          └─> logic.js#uebergabeUnterwegsMenge  ◄── AUTORITÉ UNIQUE
+                 ├─> #uebergabeNochUnterwegs ──> MaterialVerfolgung.jsx l.931
+                 │                                  └─> bouton « ⚠ Nicht angekommen »
+                 │                                       (garde SANS admin — clause ⑤)
+                 ├─> MaterialVerfolgung.jsx l.937 ──> quantité annoncée dans la boîte
+                 ├─> repository.js l.437-439 ──> plafond du remboursement + refus nommé
+                 └─> logic.js#fehlgeschlageneKandidaten(…, 14)
+                        └─> MaterialVerfolgung.jsx l.90-98 (useEffect [bewegungen])
+                               └─> fehlschlagVerbuchen(… "System (automatisch)" …)
+                                    ◄── MÊME ÉCRIVAIN que le geste humain
+
+material/repository.js#fehlschlagVerbuchen
+   ├─> bewegung d'origine : fehlgeschlagen / …Grund / …Von / …Ts
+   │      ├─> MaterialVerfolgung.jsx l.867 ──> wchip red « fehlgeschlagen » + title
+   │      └─> Verlauf (colonne STATUS) ──> « Ausgabe fehlgeschlagen »
+   ├─> mouvement compensatoire quelle:"fehlschlag" / fehlschlagVon
+   │      ├─> MaterialVerfolgung.jsx l.868 ──> wchip amber « Fehlschlag-Rückbuchung »
+   │      ├─> artikelStand ──> retour au stock (+2)
+   │      └─> Verlauf ──> « im Lager »
+   ├─> S.audit (aktion:"ausgabe_fehlgeschlagen") ──> panneau admin SEULEMENT
+   └─> lib/verlauf.js#logEreignis
+          ├─> state:eventlog        [PATCH v875]
+          └─> state:eventlog_archiv [PATCH v286]
+          (et RIEN vers notifications — arête ABSENTE, mesurée, cf. EVENT-EFFECT)
+```
+
+**Arête de droits, mesurée dans les deux sens sur la MÊME liste :**
+
+```
+lib/roles.js (matrice) ──> prop `admin` de MaterialVerfolgung
+   ├─ admin === true  ──> 🔐 Administrator-Werkzeuge · 🗑 · ↩ Storno · Audit
+   └─ admin === false ──> aucun des quatre  MAIS  ⚠ Nicht angekommen PRÉSENT
+      (profil Materialwirtschaft, mesuré : 0 · 0 · 0 · absent, et 1 bouton)
+```
+
+**Nœuds que ce tick n'a PAS traversés, et qui restent inconnus ici :** la branche
+caméra de `MaterialScan`, `uebergabeBestaetigen` (aucune remise confirmée ce
+tick), et le rendu de `⚠ Nur ein Teil ist noch draußen` (`draussen = gesamt`
+sur l'objet semé — déjà couvert par le `n°314`).
