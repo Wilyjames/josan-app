@@ -9,7 +9,7 @@ STATUS=✅ **`RETEST` `P2` « le jeton mort reste en magasin » FERMÉE : `PASS-
   **⑤ (b) DÉCISION + MOTIF.** **On n'écrit PAS dans le magasin de la bibliothèque tierce.** Elle retire la clé elle-même (mesuré 3 fois + au chargement), l'écran est déjà juste, le réseau déjà muet, le jeton **déjà refusé par le serveur** ; un `removeItem` de notre main courrait contre le verrou `navigator.locks` de `auth-js` sur cette même clé et n'achèterait rien. Ordre §3 : le moins destructeur réversible.
 LAST_CLOSED=✅ **`RETEST-QUEUE` `P2` (jeton mort) → `CLOSED`.** Corps complet : `SZENARIEN.md` § RETEST `P2` l.245.
 NEXT_DEFECT=**n340** — **non consommé** : aucun défaut n'est nommé par ce tick.
-LAST_COMMIT=commit de registres seul (aucun `src/` modifié) · LAST_BUILD=**`index-DzHlXjZb.js`**, inchangé, relu au `script[src]` à **chaque** chargement. **Ni `eslint`, ni `vitest`, ni `build`, ni `deploy` : rien à valider, aucune ligne de code n'a changé** — et je ne fabrique pas une suite verte pour décorer un tick de mesure.
+LAST_COMMIT=**`bc715647`** (registres seuls, **poussé** ; aucun fichier de `src/` modifié) · LAST_BUILD=**`index-DzHlXjZb.js`**, inchangé, relu au `script[src]` à **chaque** chargement. **Ni `eslint`, ni `vitest`, ni `build`, ni `deploy` : rien à valider, aucune ligne de code n'a changé** — et je ne fabrique pas une suite verte pour décorer un tick de mesure.
 AUTH_STATE=✅ **AUTHENTIFIÉ**, session rouverte par le **vrai** formulaire (onglet `Disposition`). **AUCUN SECRET n'a été écrit** dans un registre, un commit, une capture, git ou `RESUME` — voir pourtant ⚠ ci-dessous, la faute est ailleurs.
 OPEN_RESERVES=**32 `RESERVE` à la file, INCHANGÉES** — ce tick n'en ouvre aucune.
 REOPENED_CHAINS=aucun · REOPENED_AXES=aucun · REOPENED_TESTS=aucun
