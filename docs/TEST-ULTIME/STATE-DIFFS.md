@@ -5873,3 +5873,28 @@ Console `error` `all:true` **0/0** ; balayage **301 `/rest/v1/`, 301 `GET`,
 301 × `[200]`, zéro écriture**.
 
 ---
+
+---
+
+## 22.08 · RETEST `P1` / défaut `n°326` — la dernière Schicht et la Baustelle entière
+
+### STATE-DIFFS
+
+**BEFORE** — `KW 35` : `T19-BAU-URLAUB` (Mo sans horaire, Di `08:00-16:00`) +
+`P-RETEST-KORB` Do 27.08 + `P-RETEST-KORB` Fr 28.08. `KW 53` :
+`P-TEST22-JAHRESWECHSEL` (Mo, Mi, Fr) + `P-RETEST-KORB` Sa 02.01.27.
+`🕒 0:00 h geplant · Lohn ≈ 0,00 €`.
+
+**ACTION** — un seul clic sur le `×` de la carte du **Do 27.08**, puis `LÖSCHEN`
++ `OK, löschen`.
+
+**AFTER** — `KW 35` : `T19-BAU-URLAUB` seul, Mo + Di, **inchangé**. `KW 53` :
+`P-TEST22-JAHRESWECHSEL` seul, Mo + Mi + Fr, **inchangé**. `P-RETEST-KORB` :
+**0 occurrence**. `🕒 0:00 h geplant · Lohn ≈ 0,00 €`, **inchangé**.
+
+**EXPECTED_CHANGES** — la carte cliquée disparaît.
+**UNEXPECTED_CHANGES** — **DEUX autres Kästen ont disparu, dont un dans une
+semaine que l'écran du geste n'affichait pas.** C'est l'écart qui fonde le
+`n°326`. Aucun autre changement inattendu : les deux Baustellen voisines, les
+compteurs d'heures et de Lohn sont relus identiques après rechargement complet.
+

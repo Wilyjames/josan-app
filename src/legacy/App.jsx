@@ -49,7 +49,7 @@ import { mitarbeiterEntfernen } from "../lib/stammdaten.js";
 // n°173 — « durchgehend » ne se dit que si les jours se suivent vraiment.
 import { tagesSpanne } from "../lib/spanne.js";
 import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFor, safeFor } from "../lib/psa.js";
-import { FUNKTIONEN, STATUS, statusLabel, einsaetzeImZeitraum, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, problemSchichten, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, teamHatSakra, nextShifts, buildICS, weekAuslastung, auslastungStufe, ruheVerstoesse, geplanteSchicht, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, setDurchfuehrung, setBestaetigungsTor } from "../lib/woche.js";
+import { FUNKTIONEN, STATUS, statusLabel, einsaetzeImZeitraum, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, problemSchichten, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, teamHatSakra, nextShifts, buildICS, weekAuslastung, auslastungStufe, ruheVerstoesse, geplanteSchicht, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, istLetzteSchicht, setDurchfuehrung, setBestaetigungsTor } from "../lib/woche.js";
 // n°64 : le Treffpunkt est un champ libre — parfois une adresse, parfois un
 // lien de carte très long. Une seule règle décide ce qui s'affiche et où mène
 // le bouton Route, pour les six écrans qui le montrent.
@@ -1964,6 +1964,9 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
     const names=team.map(t=>t.nm).filter(Boolean);const dd=dayDate(week.monday,d);
     const warn=team.some(t=>t.nm&&((qualis?expiredCerts(qualis,t.nm,dd,t.maId).length:0)||((arbzg&&arbzg[t.nm+"|"+d])||[]).length));
     return{bi,cls:wbStatus(D),status:clean(D.status),title:clean(b.titles[d])||b.titles.find(Boolean)||"—",kunde:clean(D.kunde),anr:clean(D.anr),uhrzeit:clean(D.uhrzeit),warn,
+      // n°326 : la carte lit ce que le geste va lire — le libellé du « × »
+      // ne peut plus promettre une Schicht quand la cascade attend derrière.
+      letzte:istLetzteSchicht(b,d),
       // n°173 : la plage ne se résume pas à son premier et son dernier jour —
       // « durchgehend » ne se dit que si les jours se suivent VRAIMENT.
       team,...(()=>{const s=tagesSpanne(sp);
@@ -2011,7 +2014,9 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
                     cette carte-là qui affiche encore « AUSFALL · UNBEZAHLT ». */}
                 <RichtigstellungMarke bezug={{weekTag:week.tag,bi:c.bi,tag:d}}/>
                 {c.warn&&<span className="wm-warn" title={tt("Hinweis: Zertifikat / Arbeitszeit prüfen")}>⚠</span>}
-                {onDelSchicht&&<button className="wm-del" title={tt("Schicht löschen")} onClick={e=>{e.stopPropagation();onDelSchicht(c.bi,d);}}>{tt("×")}</button>}
+                {onDelSchicht&&<button className={"wm-del"+(c.letzte?" kaskade":"")}
+                  title={c.letzte?tt("Letzte Schicht dieses Kastens — löscht die Baustelle in der ganzen Anwendung"):tt("Schicht löschen")}
+                  onClick={e=>{e.stopPropagation();onDelSchicht(c.bi,d);}}>{tt("×")}</button>}
               </div>
               <div className="wm-meta">{c.uhrzeit&&<b>{c.uhrzeit}</b>}{c.uhrzeit&&(c.kunde||c.anr)&&<i className="wm-dot"/>}{c.kunde&&<span className="wm-kunde">{c.kunde}</span>}{c.anr&&<span className="wm-anr">{c.anr}</span>}</div>
               {c.team.length>0&&<div className="wm-crew">{c.team.map((t,i)=>(
@@ -2684,8 +2689,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const delSchicht=(bi,d)=>{const b=week.blocks[bi];if(!b)return;
     // Si c'est la derniere Schicht, supprimer le Kasten via la cascade globale
     // au lieu d'un splice local qui laisserait Material/Kosten orphelins.
-    const autres=b.days.some((x,i)=>i!==d&&(x.uhrzeit||x.kunde||x.anr));
-    if(!autres){delB(bi);return;}
+    // n°326 : le MEME fait que le libellé du bouton — une seule autorité
+    // (lib/woche.js#istLetzteSchicht), sinon l'étiquette et le geste
+    // divergent, et c'est exactement ce qui s'est produit.
+    if(istLetzteSchicht(b,d)){delB(bi);return;}
     const D=b.days[d]||{};
     const titel=clean(b.titles[d])||clean((b.titles||[]).find(Boolean))||tt("Baustelle");
     const team=b.pers.map(p=>clean(p.perDay[d]&&p.perDay[d].gemeldet)).filter(Boolean);

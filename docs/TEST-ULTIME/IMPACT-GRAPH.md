@@ -3900,3 +3900,44 @@ dokumentiert. » — **je n'ai pas ouvert le Verlauf pour le vérifier**. L'arê
 **INCONNUE**. Une phrase à l'écran n'est pas une preuve.
 
 ---
+
+---
+
+## 22.08 · RETEST `P1` / défaut `n°326` — la dernière Schicht et la Baustelle entière
+
+### IMPACT-GRAPH — arêtes établies par la MESURE, pas par prudence
+
+```
+[geste] button.wm-del (App.jsx l. 2014)
+   -> App.jsx#delSchicht (l. 2684)
+        -> lib/woche.js#istLetzteSchicht          <-- NŒUD NEUF, autorité unique
+             |-- faux --> setLoeschFrage -> boîte « Diese Schicht wirklich löschen? »
+             |             -> delSchichtAusfuehren (l. 2677) -> le JOUR est vidé
+             |                  -> meldeEntfernt (notification au MA confirmé)
+             '-- vrai --> App.jsx#delB (l. 2704)
+                           -> lib/baustelleCascade.js#baustellenLoeschplan (l. 18-42)
+                                -> plan.refs.length  ==> le chiffre « N Baustellenkasten » de la boîte
+                                -> baustelleSidecarsLoeschen -> ~48 PATCH app_state
+                                     -> Material/QR · Rückgaben · LN · Dateien
+                                        · Zuordnungen · Benachrichtigungen
+                           -> updateWeek(...) -> les blocs disparaissent de TOUTES les semaines
+
+[libellé] lib/woche.js#istLetzteSchicht -> card().letzte (App.jsx l. 1966)
+   -> title du button.wm-del   +   classe .kaskade   +   styles.js .wm-del.kaskade
+```
+
+**ARÊTE MESURÉE, NON SUPPOSÉE** : `baustellenLoeschplan` apparie par **nom
+normalisé de Baustelle** (l. 27, `ziele.has(norm(blockTitel(b)))`) sur **toutes
+les semaines** ; `weekTag`/`bi` ne servent que de repli pour un bloc sans titre.
+Preuve écran : un clic en `KW 35` a fait tomber un Kasten de `KW 53`.
+
+**ARÊTE RESTÉE INCONNUE, ET DÉCLARÉE TELLE** : `baustelleSidecarsLoeschen →
+écran Verlauf`. Les 48 `PATCH app_state` sont mesurés ; **je n'ai pas ouvert le
+Verlauf** pour lire l'inscription de l'acte. Non supposée.
+
+**PROOFS RENDUES `STALE` PAR CE CHANGEMENT** : aucune. Les fichiers touchés sont
+`lib/woche.js` (ajout pur, aucune fonction existante modifiée), `App.jsx`
+(libellé + une branche réécrite **à prédicat identique**), `styles.js` (une
+règle CSS neuve), `i18n.auto.js` (une entrée neuve × 5 langues). Aucun consommateur
+existant de `blockHatEinsatz`, `packWeek`, `unpackWeek` n'est touché.
+

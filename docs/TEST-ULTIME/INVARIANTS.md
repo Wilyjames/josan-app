@@ -3424,3 +3424,27 @@ pas arriver jusque-là.
   `hausStufeVon` la délègue au lieu de la réécrire.
 
 ---
+
+---
+
+## 22.08 · RETEST `P1` / défaut `n°326` — la dernière Schicht et la Baustelle entière
+
+### INVARIANTS
+
+* **`SINGLE_SOURCE` — TOUCHÉ, ET C'EST LE CŒUR DU DÉFAUT.** Le fait « ce jour
+  est la dernière Schicht du Kasten » avait **deux** lecteurs et **un seul**
+  calcul : le geste le calculait, le libellé ne le lisait pas. Depuis le
+  `n°326`, une seule autorité (`lib/woche.js#istLetzteSchicht`) alimente les
+  deux consommateurs. Prouvé au banc (⑬ : la charnière isolée) et à l'écran
+  (différentiel A → B → A′).
+* **`STATUS` — TOUCHÉ, ET RESPECTÉ.** Trois Kästen sont passés d'existants à
+  supprimés par une transition **explicite et tracée** (boîte nommée, portée
+  énumérée, mot `LÖSCHEN` exigé, 48 écritures de purge). Aucun objet n'est resté
+  actif d'un côté et supprimé de l'autre : `P-RETEST-KORB` = **0 occurrence**
+  dans les deux semaines après rechargement complet.
+* **`MONEY` — non touché, et vérifié quand même** : `🕒 0:00 h geplant · Lohn ≈
+  0,00 €` en KW 35, identique avant et après. Les Kästen fabriqués ne portaient
+  aucun Mitarbeiter, donc aucune heure et aucun euro.
+* **`IDENTITY` / `TIME` / `MATERIAL`** : hors de portée du geste — aucun
+  Mitarbeiter, aucune position de matériel, aucun horaire réel engagé.
+

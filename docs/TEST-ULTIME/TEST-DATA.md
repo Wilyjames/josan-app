@@ -1303,3 +1303,20 @@ et `plan:week`. ① `P-RETEST-L7-20260822-001` — **ne pas rendre avant le
 **franchit sept jours le 27.08.2026 12:44**.
 
 ---
+
+---
+
+## 22.08 · RETEST `P1` / défaut `n°326` — la dernière Schicht et la Baustelle entière
+
+### TEST-DATA — corrélation `P-RETEST-KORB-20260822-001`
+
+| objet | où | créé | sorti | état final |
+|---|---|---|---|---|
+| `P-RETEST-KORB` (bloc `KW 35`, Do 27.08) | Wochenplan KW 35 | 22.08 | supprimé par la cascade mesurée | **parti** |
+| `P-RETEST-KORB` (bloc `KW 35`, Fr 28.08) | Wochenplan KW 35 | 22.08 | **emporté sans être cliqué** | **parti** |
+| `P-RETEST-KORB` (bloc `KW 53`, Sa 02.01.27) | Wochenplan KW 53 | 22.08 | **emporté sans être cliqué, hors écran** | **parti** |
+| `P-RETEST-KORB2` (bloc `KW 35`, Do 27.08) | Wochenplan KW 35 | 22.08, après déploiement | supprimé par son propre `×` ambre (`1 Baustellenkasten`) | **parti** |
+
+**AUCUN OBJET `P-*` NE RESTE DE CE TICK.** Vérifié après rechargement complet :
+`P-RETEST-KORB` = 0 occurrence en `KW 35` **et** en `KW 53`.
+

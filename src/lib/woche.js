@@ -241,6 +241,40 @@ export function aktiveBaustellenNamen(weeks){
   return [...new Set((weeks||[]).flatMap(w=>(w.blocks||[])
     .filter(blockHatEinsatz).map(b=>clean((b.titles||[]).find(Boolean)))).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
 }
+// ============================================================
+//  22.08 · DEFAUT n°326 — LE BOUTON PROMETTAIT UNE SCHICHT,
+//  LA BOITE ANNONCAIT UNE BAUSTELLE ENTIERE.
+//
+//  Le « × » d'une carte du Wochenplan porte title="Schicht löschen".
+//  Quand ce jour est le DERNIER du Kasten, le geste bascule sur la
+//  cascade globale (App.jsx : delSchicht → delB). Mesure du 22.08 en
+//  production, terrain entierement fabrique : un seul clic a emporte
+//  TROIS Kästen du meme nom, dont un en KW 53 — quatre mois plus loin,
+//  invisible depuis l'ecran ou le geste a eu lieu.
+//
+//  CAUSE, famille (ii) — une valeur que personne ne lit : le fait
+//  « ce jour est la derniere Schicht » EST calcule, au moment du clic,
+//  par delSchicht. Le libelle du bouton, lui, ne le lit jamais : il
+//  annonce toujours le geste etroit, y compris quand l'application
+//  s'apprete a faire le large.
+//
+//  La question est donc posee ICI, une seule fois, et les DEUX
+//  consommateurs la lisent : la branche du geste et le libelle du
+//  bouton. Deux calculs separes du meme fait, c'est exactement ce qui
+//  a produit l'ecart (invariant SINGLE_SOURCE).
+//
+//  Le predicat est celui du geste — `uhrzeit || kunde || anr`, sans
+//  `clean()` — et non celui de blockHatEinsatz. MOTIF : passer par
+//  `clean()` ferait basculer vers la cascade des cas qui, aujourd'hui,
+//  ne vident qu'un jour. On ne change pas l'etendue de l'acte le plus
+//  destructeur de l'application pour corriger une etiquette.
+// ============================================================
+export function istLetzteSchicht(block,tag){
+  const days=(block&&block.days)||[];
+  const d=Number(tag);
+  if(!days.length||!Number.isInteger(d))return false;
+  return !days.some((x,i)=>i!==d&&!!(x&&(x.uhrzeit||x.kunde||x.anr)));
+}
 // ---------- Flatten & Compute (Name = ABGERECHNET ALS ueberall - Ausnahme: Doppelschicht = GEMELDET ALS) ----------
 // CORRECTION 08.08 (500 scenarios, famille 20) : la garde s'arretait a
 // `if(!week)`. Une semaine SANS blocs — donnee legacy, semaine a peine creee,

@@ -34439,3 +34439,151 @@ file : deux** (`P1` la portée de la corbeille de Schicht ; `P2` la bannière
 **Aucune ligne ouverte dans `FRAGEN-WILFRID.md`** : aucune unité ne s'est
 arrêtée faute de règle. **`docs/ANFORDERUNGEN-WORTLAUT.md` : LU seulement**
 (clauses 45 et 45bis, l. 559-588), **jamais écrit**.
+
+---
+
+## RETEST `P1` — LA CORBEILLE PROMETTAIT UNE SCHICHT, ELLE EMPORTAIT UNE BAUSTELLE ENTIÈRE
+
+**22.08 · `CLOSED` · `PASS-JOUE` · défaut `n°326` nommé, corrigé, déployé et rejoué · 2 RESERVE motivées**
+Profil **`🧭 Einsatzleitung`** · build de la mesure **`index-tdP2rsjq.js`** · build du verdict **`index-Bc7UpOiu.js`** · corrélation `P-RETEST-KORB-20260822-001`.
+
+### ⓪ CE QUE LE TEST 68 AVAIT VU, ET CE QU'IL AVAIT REFUSÉ DE CONCLURE
+
+Le tick précédent avait mesuré une boîte qui annonçait `2 Baustellenkasten` là
+où un seul avait été créé, et s'était **arrêté avant le geste** : détruire de la
+donnée réelle pour instruire un soupçon est interdit, et affirmer la destruction
+sans l'avoir mesurée aurait été une supposition. La ligne était donc restée
+`OPEN`, avec sa condition de sortie écrite. **Ce tick l'a jouée.**
+
+### ① LE TERRAIN, ENTIÈREMENT FABRIQUÉ — ET LA GARDE QUI AUTORISE LE GESTE
+
+Trois Kästen `P-RETEST-KORB`, **d'un seul jour chacun**, sur **deux semaines** :
+
+| Kasten | semaine | jour | pourquoi |
+|---|---|---|---|
+| bloc 1 | `KW 35 · 24.08-30.08.26` | **Do 27.08** | la carte que je vais cliquer |
+| bloc 2 | `KW 35` | **Fr 28.08** | jamais touchée, **visible** à l'écran du geste |
+| bloc 1 | `KW 53 · 28.12-03.01.27` | **Sa 02.01.27** | jamais touchée, **invisible** depuis cet écran |
+
+Chacun a été ramené à un seul jour par la **branche étroite** du même bouton :
+créer un Kasten l'ouvre sur le lundi, et le `×` du lundi ouvre alors
+`🗑 Diese Schicht wirklich löschen? · Montag · P-RETEST-KORB · Niemand ist an
+diesem Tag eingeplant. · Die Baustelle selbst bleibt bestehen — nur dieser Tag
+wird geleert.` **Sur un Kasten de deux jours, le libellé du bouton disait donc
+vrai.** C'est la moitié du différentiel, et elle a été jouée trois fois.
+
+**LA GARDE DE SÛRETÉ, ET ELLE EST LA RAISON POUR LAQUELLE LE GESTE A PU ÊTRE
+JOUÉ** : la boîte a annoncé **`3 Baustellenkasten`**, soit **exactement** mes
+trois. Le compte suit le **nom de Baustelle** ; un compte égal au nombre
+d'objets fabriqués prouve qu'**aucune Baustelle réelle ne portait ce nom**.
+Au TEST 68 le compte disait `2` pour un seul objet créé : c'est ce chiffre-là
+qui avait, à juste titre, arrêté le geste.
+
+### ② LE GESTE, ET SA MESURE
+
+Clic sur le `×` de la carte du **Do 27.08**. Le bouton portait
+`title="Schicht löschen"`. La boîte qui s'ouvre :
+
+> `🗑 Baustelle wirklich vollständig löschen? · P-RETEST-KORB · 3 Baustellenkasten ·
+> Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen ·
+> Diese Löschung betrifft die ganze Anwendung und kann nur über ein Backup
+> wiederhergestellt werden. · Zum Bestätigen dieses Wort eingeben: LÖSCHEN`
+
+Mot saisi, `OK, löschen`. **Résultat, relu écran par écran :**
+
+* `KW 35` — la carte du **Fr 28.08**, que je n'avais pas touchée, **a disparu** ;
+* `KW 53` — la carte du **Sa 02.01.27**, à quatre mois de là, **a disparu aussi** ;
+* `T19-BAU-URLAUB` (KW 35, Mo + Di) : **intact** ;
+* `P-TEST22-JAHRESWECHSEL` (KW 53, trois jours) : **intact** ;
+* `P-RETEST-KORB` : **0 occurrence** dans toute la page.
+
+**LA RÉPONSE À LA QUESTION DE LA LIGNE `P1` EST DONC : OUI, L'AUTRE TOMBE.**
+
+### ③ LE DÉFAUT `n°326`, ET CE QU'IL N'EST PAS
+
+**CE QUI N'EST PAS LE DÉFAUT.** La cascade. Le **Wortlaut 40** (réaffirmé le
+04.08) veut qu'une suppression manuelle exclue TOUT, dans toute l'application.
+Et la porte est bonne : elle **nomme sa cible**, **compte ses Kästen**,
+**énumère sa portée**, **avertit de l'irréversibilité** et **exige la saisie du
+mot** — le `n°261` est tenu, et c'est ce qui m'a permis de voir le `3` **avant**
+d'agir.
+
+**LE DÉFAUT — FAMILLE (ii), UNE VALEUR QUE PERSONNE NE LIT.** Le fait « ce jour
+est la dernière Schicht du Kasten » **est** calculé, au moment du clic, par
+`App.jsx#delSchicht` l. 2687. Le **libellé du bouton, lui, ne le lisait jamais**
+(l. 2014, `title` constant). Il promettait donc toujours le geste étroit, y
+compris quand l'application s'apprêtait à faire le large.
+
+**BALAYAGE DE FAMILLE.** Le motif structurel cherché : *une étiquette qui nomme
+un objet plus petit que ce que son geste détruit*. Une seule occurrence de
+l'escalade dans tout le dépôt (la branche « dernier élément » : `App.jsx:2688`,
+unique au `grep`). Deux voisins examinés et **écartés avec leur motif** :
+`delMat` (l. 3125) est un `splice` sans escalade ; la corbeille de l'éditeur de
+Kasten (l. 3166, `title="Löschen"`) **sous-dit** sa portée mais ne **mé-nomme**
+pas sa cible — elle est posée sur l'en-tête du Kasten, pas sur un jour.
+
+**LE CORRECTIF.** La question est posée **une seule fois**
+(`lib/woche.js#istLetzteSchicht`) et **les deux consommateurs la lisent** : la
+branche du geste **et** le libellé du bouton. Deux calculs séparés du même fait,
+c'est précisément ce qui avait produit l'écart — invariant `SINGLE_SOURCE`.
+
+**DÉCISION + MOTIF.** Le prédicat retenu est **celui du geste**
+(`uhrzeit || kunde || anr`, sans `clean()`), **pas** celui de `blockHatEinsatz`.
+**MOTIF** : passer par `clean()` ferait basculer vers la cascade des cas qui,
+aujourd'hui, ne vident qu'un jour. **On ne change pas l'étendue de l'acte le
+plus destructeur de l'application pour corriger une étiquette.**
+
+### ④ LE DIFFÉRENTIEL DU VERDICT, SUR `index-Bc7UpOiu.js`
+
+Trois surfaces relues, pas un survol : la **classe**, la **couleur calculée**
+(`getComputedStyle`) et le **`title`**.
+
+| point | terrain | classe | couleur | libellé |
+|---|---|---|---|---|
+| **A** | `P-RETEST-KORB2`, Do seul porteur d'Einsatz | `wm-del kaskade` | `rgb(240,198,116)` | `Letzte Schicht dieses Kastens — löscht die Baustelle in der ganzen Anwendung` |
+| **B** | *le Fr reçoit un Einsatz* → Do n'est plus le dernier | `wm-del` | `rgb(157,176,196)` | `Schicht löschen` |
+| **A′** | *le Fr est vidé* → Do redevient le dernier | `wm-del kaskade` | `rgb(240,198,116)` | le libellé de cascade |
+
+**Il relit le FAIT, il ne récite pas une forme.** Témoin resté ambre pendant
+tout le différentiel : la carte du Di de `T19-BAU-URLAUB`.
+
+**ET LE LIBELLÉ TIENT SA PROMESSE JUSQU'AU BOUT** : le `×` ambre de
+`P-RETEST-KORB2` a bien ouvert `Baustelle wirklich vollständig löschen? ·
+P-RETEST-KORB2 · 1 Baustellenkasten` — un seul, le mien. Confirmé, ce même
+geste a servi de **nettoyage**.
+
+### ⑤ CE QUE LE CORRECTIF A RÉVÉLÉ, ET QUE JE NE RÉPARE PAS
+
+Dès le premier chargement du nouveau build, **une Baustelle RÉELLE** porte déjà
+une croix ambre : `T19-BAU-URLAUB` affiche **deux** cartes (Mo, Di) et la croix
+du **Di** annonce la cascade. Lecture : le jour **Mo** porte un **titre** mais
+**aucune heure** — la carte du Mo n'affiche pas d'horaire, celle du Di affiche
+`08:00-16:00`. La mosaïque dessine une carte dès qu'il y a un titre
+(`dayActive`, l. 1941) ; le geste, lui, ne lit que `uhrzeit|kunde|anr`.
+
+**Les deux lectures divergent depuis toujours.** Le `n°326` ne les a pas
+alignées : il a rendu la divergence **visible** au lieu de muette. Aligner
+reviendrait à élargir ou rétrécir la cascade — une décision de sens métier.
+**Le geste n'a pas été joué sur cette Baustelle réelle.** Deux lignes `RESERVE`
+portent le reste, et elles disent qui décide.
+
+### ⑥ SOL RENDU, RE-MESURÉ APRÈS RECHARGEMENT COMPLET
+
+`KW 35` **identique au boot, carte pour carte** : `T19-BAU-URLAUB` Mo (sans
+horaire) et Di (`08:00-16:00 · – · (offen) · 100 SI`), `🕒 0:00 h geplant ·
+Lohn ≈ 0,00 €`. `KW 53` **identique** : `P-TEST22-JAHRESWECHSEL` sur Mo 28.12,
+Mi 30.12, Fr 01.01, **trois croix grises** — un Kasten de trois jours n'affiche
+aucune alerte, et c'est le témoin négatif du correctif.
+`P-RETEST-KORB` : **0 occurrence**.
+
+**Console `error`, `all:true` : 0 erreur, 0 avertissement.**
+**Réseau `/rest/v1/` : 1304 requêtes, 1304 × `[200]`, ZÉRO 4xx/5xx.**
+52 écritures, toutes `PATCH app_state`, toutes `[200]` — dont la rafale
+d'environ 48 clés qui **est** la cascade au travail (`baustelleSidecarsLoeschen`
+purgeant les sidecars un par un). Lecture faite **AVANT** le rechargement final :
+la leçon du tick précédent est tenue.
+
+**CE QUI N'EST PAS À MOI** : `docs/ANFORDERUNGEN-WORTLAUT.md` **lu seulement**
+(clause 40), **jamais écrit** ; **aucune ligne ouverte dans `FRAGEN-WILFRID.md`** —
+aucune unité ne s'est arrêtée faute de règle, les deux questions de sens vivent
+en `RESERVE` dans la file, à leur place.

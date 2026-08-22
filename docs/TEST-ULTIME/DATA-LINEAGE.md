@@ -1909,3 +1909,22 @@ inchangé depuis le TEST 67, re-corroboré ici : `P-TEST68-HAUS` couvre le
 couvre, **au jour près**, et l'ancienne occupation **n'existe plus**.
 
 ---
+
+---
+
+## 22.08 · RETEST `P1` / défaut `n°326` — la dernière Schicht et la Baustelle entière
+
+### DATA-LINEAGE
+
+| fait | autorité | écrivains | déclencheur | consommateurs |
+|---|---|---|---|---|
+| **« ce jour est la dernière Schicht du Kasten »** | `lib/woche.js#istLetzteSchicht` *(neuve, 22.08)* | — *(fait dérivé, jamais stocké)* | rendu de la carte **et** clic sur `button.wm-del` | ① `App.jsx#delSchicht` (choix de la branche) ② `card().letzte` → `title` + classe `.kaskade` |
+| **« combien de Kästen porte ce nom de Baustelle »** | `lib/baustelleCascade.js#baustellenLoeschplan` → `plan.refs.length` | — | ouverture de la boîte de cascade | le chiffre `N Baustellenkasten` affiché, **et** la purge des sidecars |
+
+**DOUBLE AUTORITÉ CONNUE, DÉCLARÉE, NON RÉSOLUE** : « ce jour est planifié » a
+**deux** définitions vivantes — `App.jsx#dayActive` l. 1941
+(`uhrzeit|kunde|anr|titles[d]`, qui **dessine** la carte) et le prédicat du
+geste (`uhrzeit|kunde|anr`). Elles ne sont **pas** le même fait aujourd'hui, et
+les rendre identiques changerait l'étendue de la suppression : **c'est une règle
+métier**, laissée à Wilfrid (`RETEST-QUEUE`, ligne `P2` du 22.08).
+

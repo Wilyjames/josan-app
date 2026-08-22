@@ -760,3 +760,15 @@ Le seuil reste celui du contrat : une question se pose quand une unité est
 | **(45bis)** « on peut le **SETZEN** à la main » | **COVERED — dette du TEST 67 payée** | `select` 🏠 `disabled:false` sous `🧭 Einsatzleitung` ; SETZEN joué ; toast `Unterkunft gesetzt ✓` | TEST 68 · 22.08 |
 | **(45bis)** « choisir un logement **ferme proprement la période couvrante d'un autre logement** (l'homme a déménagé, la période s'ajuste) » | **COVERED** | module relu aux `input[type=date]` : `HAUS` perd son occupant, `HAUS2` gagne `2026-08-29 → 2026-08-29` | TEST 68 · 22.08 |
 | **(45bis)** « … **tout est tracé** » | **RESERVE** | l'application **annonce** la trace (« Die Löschung wird im Verlauf protokolliert », toast « Akt im Verlauf dokumentiert. ») mais **le Verlauf n'a pas été ouvert**. Une phrase à l'écran n'est pas une preuve. **CONDITION DE SORTIE** : ouvrir le Verlauf sur un SETZEN et lire la ligne | — |
+
+---
+
+## 22.08 · RETEST `P1` / défaut `n°326` — la dernière Schicht et la Baustelle entière
+
+### WORTLAUT-COVERAGE
+
+| clause | état | TEST/RETEST | fonction/nœud | preuve écran | dernier commit vérifié |
+|---|---|---|---|---|---|
+| **Wortlaut 40** (réaffirmé 04.08) — « suppression manuelle = TOUT est exclu, dans toute l'application » | **COVERED** | RETEST `P1` · 22.08 | `App.jsx#delB` → `baustellenLoeschplan` → `baustelleSidecarsLoeschen` | trois Kästen du même nom tombés sur **deux semaines**, sidecars purgés (~48 `PATCH app_state`, tous `[200]`) | ce tick |
+| **`n°261`** — un acte destructeur nomme sa cible, énumère sa portée et exige un mot | **COVERED** | RETEST `P1` · 22.08 | boîte `Baustelle wirklich vollständig löschen?` | cible `P-RETEST-KORB`, portée énumérée, compte `3`, mot `LÖSCHEN` exigé — **c'est ce qui a permis de voir le chiffre AVANT le geste** | ce tick |
+| **Wortlaut 40** — « la trace de la suppression » | **RESERVE** | RETEST `P1` · 22.08 | `baustelleSidecarsLoeschen` → `logEreignis` | **le Verlauf n'a pas été ouvert.** Les écritures sont mesurées, l'inscription à l'écran ne l'est pas. Une phrase annoncée n'est pas une preuve. | — |

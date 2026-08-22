@@ -403,6 +403,10 @@ td.r,th.r{white-space:nowrap}
 .wm-del{margin-left:2px;background:transparent;border:none;color:#9db0c4;font-size:var(--fs-xl);line-height:1;cursor:pointer;padding:0 2px;opacity:0;flex-shrink:0;transition:opacity .1s}
 .wm-card:hover .wm-del,.wm-card:focus-within .wm-del{opacity:1}
 .wm-del:hover{color:#E3A0A0}
+/* n°326 : la croix qui declenche la cascade ne se peint pas comme celle qui
+   vide un jour. Meme ambre que .wm-warn — le vocabulaire de l'avertissement
+   existe deja dans cette mosaique, on ne lui en invente pas un second. */
+.wm-del.kaskade{color:#F0C674}
 .wm-resize{max-width:980px;margin:8px auto 2px;height:18px;display:flex;align-items:center;justify-content:center;cursor:ns-resize;touch-action:none}
 .wm-resize-grip{width:56px;height:5px;border-radius:3px;background:${C.line};transition:background .12s}
 .wm-resize:hover .wm-resize-grip{background:${C.prim}}

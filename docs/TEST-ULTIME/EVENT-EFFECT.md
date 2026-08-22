@@ -1664,3 +1664,19 @@ occupation `2026-08-29 → 2026-08-29` est **ouverte** dans la nouvelle. Les deu
 sens de (45bis) sont donc branchés.
 
 ---
+
+---
+
+## 22.08 · RETEST `P1` / défaut `n°326` — la dernière Schicht et la Baustelle entière
+
+### EVENT-EFFECT
+
+| geste écran | commande | écriture | déclencheur | conséquence en aval | écran aval |
+|---|---|---|---|---|---|
+| `×` gris d'une carte (Kasten multi-jours) | `delSchicht` → `setLoeschFrage` | aucune tant que non confirmé | `OK, Schicht löschen` | `delSchichtAusfuehren` vide le jour **et** `meldeEntfernt` prévient chaque MA confirmé | la carte disparaît, le Kasten reste |
+| `×` **ambre** d'une carte (dernière Schicht) | `delSchicht` → `delB` | aucune tant que le mot n'est pas saisi | `LÖSCHEN` + `OK, löschen` | `baustellenLoeschplan` puis `baustelleSidecarsLoeschen` : ~48 `PATCH app_state`, tous `[200]` | **tous** les Kästen du même nom disparaissent, dans **toutes** les semaines |
+
+**FAMILLE (iii) — DÉCLENCHEUR MANQUANT : RECHERCHÉE, NON TROUVÉE ICI.** La règle
+était bien appelée au bon moment ; c'est l'**annonce** qui ne consultait pas le
+fait. Famille **(ii)**.
+
