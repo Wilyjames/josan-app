@@ -3382,3 +3382,21 @@ pas arriver jusque-là.
   suppression de Baustelle.
 
 ---
+
+---
+
+## TEST 67 — UNTERKUNFT : CRÉER ET CONFIGURER (22.08.2026)
+
+**MONEY — LEVÉ.** Un loyer de `600,00 €` payé en **deux versements** : `250 + 350 = 600` **au centime**, vérifié sur trois surfaces qui se répondent — la table (`BEZAHLT 250,00 €` puis `600,00 €`), la chip du bandeau (`600,00 € MIETE OFFEN` → **`350,00 €`** → **disparue**), et les deux versements **conservés séparément et datés** (`250,00 € (2026-08-22)`, `350,00 € (2026-08-22)`). Le second versement **s'ajoute** au premier au lieu de l'écraser : aucun euro perdu, aucun inventé, aucun compté deux fois. Au niveau agrégé : `MIETE GESAMT / MONAT` **2300 → 2900 €** à la création (**+600 exactement**) puis **2900 → 2300 €** à la suppression (**−600 exactement**).
+
+**TIME — LEVÉ, ET C'EST L'INVARIANT CENTRAL DE CE TEST.** Une occupation appartient à des **jours**, et la borne est tenue **au jour près, dans les deux sens** : occupation `VON = 20.08` → le **19 reste vide** et le **20 s'allume** ; `VON = 19.08` → le **19 s'allume** ; `VON` restauré → le **19 se rééteint**. Aucun débordement sur le Kasten (qui court pourtant Mi→Do), aucun arrondi à la semaine.
+
+**IDENTITY — LEVÉ.** La cellule du plan porte l'**`uuid`** de la maison (`7421534e-3d40-4b2f-9cb4-6465cdb78a6b`), jamais un libellé ; l'homme est lu à `input[list="k2-manames"].value` **dans sa propre ligne**, jamais déduit de l'ordre des lignes ; et le voisin de Kasten `T14-MA-B` garde ses **deux** maisons distinctes sur les **quatre** états mesurés.
+
+**SINGLE_SOURCE — LEVÉ sur la Belegung, et prouvé par DEUX consommateurs indépendants.** Le module écrit, le plan lit : la colonne 🏠 n'a **aucune valeur propre** — elle retombe à `—` dès la période restaurée, et la maison **quitte la liste d'options** (6 → 5) dès la suppression, sans laisser de référence orpheline. Et la règle de période est tenue par deux lecteurs différents, mesurés **sur données préexistantes sans rien écrire** : le compteur `x/y BELEGT` du module comptait déjà **1/4** pour `TEILBELEGT` (période courante) et **0/4** pour `P-TEST49` (période 2027) et `LEER-OHNE-BAUSTELLE` (période révolue du 19.08) — trois maisons, trois occupants **nommés**, **un seul compté**.
+
+**STATUS — LEVÉ.** `offen → teilweise → bezahlt` est une transition **écrite** : les deux versements datés restent lisibles séparément, rien n'est effacé pour changer d'état.
+
+**MATERIAL — hors périmètre**, décision motivée : ce tick n'a touché aucune pièce, et les deux objets armés de la campagne vivent sur `P-TEST40-Kegel` (matériel) — intacts par construction.
+
+**TRAÇABILITÉ — LEVÉE, ET COMPTÉE.** **6 actes métier → 6 `PATCH state:unterkunft` → 6 `state:eventlog` + 6 `state:eventlog_archiv`.** Une trace par acte, aucune écriture orpheline, aucun acte sans trace. L'écran l'avait annoncé avant de le faire (« Die Löschung wird im Verlauf protokolliert »).

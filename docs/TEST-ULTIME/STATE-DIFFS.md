@@ -5787,3 +5787,45 @@ sous-ligne `120,00 €` · `VORSCHLÄGE (0)` puis `(1)` selon le radar armé ·
 **521 `GET`, zéro écriture** pendant la vérification.
 
 ---
+
+---
+
+## TEST 67 — Unterkunft créée, configurée, puis rendue (22.08.2026)
+
+Corrélation `P-K67-20260822-001` · profil `🏠 Unterkunft` · build `index-tdP2rsjq.js`
+
+### BEFORE (état A, mesuré avant toute écriture)
+· `UNTERKÜNFTE (4)` · `KAPAZITÄT GESAMT 1/14 · 13 frei` · `7.14 % genutzt · 92.86 % leer (heute)`
+· `MIETE GESAMT / MONAT 2300,00 €` · `LEERSTAND 2300,00 €` · `VERTRÄGE: FRIST IM BLICK 1`
+· `OPTIMIERUNG (7)` · `KOSTET FÜR NICHTS · OFFENE MIETEN · FRISTEN (8)`
+· Colonne 🏠, quatre cellules lues à `select.value` : Mi 19.08 `T4-MA-STORNO` = `""` · `T14-MA-B` = `d7428ccb-…` (`P-TEST51-LEER-OHNE-BAUSTELLE`) ; Do 20.08 `T4-MA-STORNO` = `""` · `T14-MA-B` = `23cf259e-…` (`P-TEST51-TEILBELEGT`) · `nOpts = 5`
+
+### ACTION (six actes métier, six écritures)
+① créer `P-TEST67-UNTERKUNFT` (Haus, `Wredestr. 20, 67059 Ludwigshafen`, `P-TEST17-STORNO`, 3 places, 600 €/mois, contrat `2026-08-01 → 2026-09-30`) ② einquartieren `T4-MA-STORNO` `2026-08-20 → 2026-08-23` ③ verser `250,00 €` ④ verser `350,00 €` ⑤ `VON` → `2026-08-19` ⑥ `VON` → `2026-08-20`
+
+### AFTER (état B)
+· `UNTERKÜNFTE (5)` · `KAPAZITÄT GESAMT 2/17 · 15 frei` · `11.76 % genutzt · 88.24 % leer`
+· `MIETE GESAMT / MONAT 2900,00 €` · `VERTRÄGE: FRIST IM BLICK 2` · `OPTIMIERUNG (13)`
+· Carte : `1/3 BELEGT` · `🛏 2 Plätze frei` · `2026-08 · SOLL 600,00 € · BEZAHLT 600,00 € · BEZAHLT`
+· Colonne 🏠 : Do 20.08 `T4-MA-STORNO` = `7421534e-3d40-4b2f-9cb4-6465cdb78a6b` (`P-TEST67-UNTERKUNFT`) · `nOpts = 6`
+
+### EXPECTED_CHANGES — tous survenus, tous chiffrés
+· capacité **+3** et têtes **+1** → `1/14 → 2/17`, et `2/17 = 11.7647 %` arrondi à `11.76 %` : le pourcentage **se recalcule**, il n'est pas copié
+· loyer **+600,00 € exactement** ; `FRIST IM BLICK` **+1** (contrat finissant le 30.09) ; `OPTIMIERUNG` (7)→(13)
+· `250 + 350 = 600` au centime, chip `MIETE OFFEN` **600 → 350 → néant**, deux versements **conservés séparément et datés**
+· colonne 🏠 : **le jour couvert seulement** s'allume ; l'option apparaît dans les quatre `select` (**5 → 6**)
+
+### UNEXPECTED_CHANGES — **AUCUN**, et la vérification est nominative
+· `T14-MA-B`, **même Kasten, mêmes deux jours** : `LEER-OHNE-BAUSTELLE` (Mi) et `TEILBELEGT` (Do) **immobiles sur les quatre états** — mes six écritures ne les ont pas effleurées
+· `🏠 P-TEST49-Unterkunft`, maison où `T4-MA-STORNO` **est réellement inscrit** (2027) : présente dans les options des quatre cellules, **jamais sélectionnée**
+· Mi 19.08 reste `—` en état B alors que le Kasten court **Mi→Do** : aucun débordement de l'occupation sur le Kasten
+· **console `error` `all:true` : 0/0** · **3 283 `/rest/v1/` : 3 263 `GET` · 20 `PATCH` · ZÉRO `POST`/`PUT`/`DELETE`**, **3 283 × `[200]`**, zéro 4xx/5xx
+· les 20 écritures se nomment : **6 `state:unterkunft`** (mes six actes, un pour un), **6 `eventlog` + 6 `eventlog_archiv`**, 1 `notifv2`, 1 `dispoprofiles`
+
+### RESTORE (A′, après suppression **et rechargement complet de la page**)
+`UNTERKÜNFTE (4)` · `1/14 · 13 frei · 7.14 % · 92.86 %` · `MIETE 2300,00 €` · `LEERSTAND 2300,00 €` · `FRIST 1` · `OPTIMIERUNG (7)` · `FRISTEN (8)` · **zéro `P-TEST67` nulle part**
+Colonne 🏠 revenue **cellule par cellule** à l'état A, et **`nOpts` retombé 6 → 5** : aucune référence orpheline.
+Pendant tout le balayage de vérification : **277 `GET`, tous `[200]`, ZÉRO écriture**.
+
+### CE QUI N'A PAS ÉTÉ APPROCHÉ
+Les deux objets armés de la campagne vivent sur `P-TEST40-Kegel` (matériel) : `P-RETEST-L7-20260822-001` (rendre après le **29.08**) et le témoin des sept jours `T12-C · 3 · Alex Nguefack` (**27.08 12:44**). Ce tick n'a touché que `state:unterkunft` — ils sont intacts **par construction**, pas par chance.

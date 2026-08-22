@@ -3858,3 +3858,24 @@ sur l'objet semé — déjà couvert par le `n°314`).
   consommateur de cette valeur (600,00 € immobile) — arête **absente, et c'est juste**.
 
 ---
+
+---
+
+## TEST 67 — arêtes établies par mesure d'écran (22.08.2026)
+
+Chaque arête ci-dessous a été **vue** ce tick, dans les deux états d'un différentiel. Aucune n'est ajoutée « par prudence ».
+
+· `bloc + einquartieren` → `unterkunft/repository.js#belegungSetzen` → `state:unterkunft` → `unterkunft/logic.js#maHausStatus` → **colonne 🏠 du Kasten** (`FUNKTION · GEMELDET ALS · ABGERECHNET ALS · 🏠 · 🚗`) → **TEST 67 ②**, **TEST 68** *(à venir)*
+· `input[type=date]` de la table `WER / VON / BIS` → `#belegungSetzen` → `state:unterkunft` → `#maHausStatus` → colonne 🏠 → **TEST 67 ② (B′)**, **Wortlaut (45) périodes modifiables**
+· `state:unterkunft` → `#maHausStatus` → **compteur `x/y BELEGT (heute)`** de la carte → KPI `KAPAZITÄT GESAMT`, `% genutzt`, `% leer` → **TEST 67 ②**, **TEST 69** *(sous-utilisé)*
+· `#unterkunftAnlegen` → `state:unterkunft` → **`datalist` `uk-baustellen-neu`** *(18 Baustellen réelles)* et **liste d'options du `select` 🏠** *(nOpts 5 ⇄ 6, mesuré dans les deux sens)* → **TEST 67 ①②**
+· `#zahlungErfassen` → `state:unterkunft` → table `MONAT / SOLL / BEZAHLT / STAND` **et** chip `MIETE OFFEN` du bandeau → **TEST 67 ①**, **TEST 69** *(loyer dû / payé / en retard)*
+· `#unterkunftAnlegen` (champ `€/MONAT`) → KPI `MIETE GESAMT / MONAT` *(+600 puis −600, exactement)* → **TEST 67 ①**, **INVARIANT MONEY**
+· `#unterkunftAnlegen` (champ `BIS` du contrat) → KPI `VERTRÄGE: FRIST IM BLICK` *(1 ⇄ 2)* → **TEST 67 ① échéance**, **TEST 69** *(contrat bientôt fini)*
+· `state:unterkunft` → `#unterkunftImpakt` → panneaux `💡 OPTIMIERUNG` *(7 ⇄ 13)* et `⚠ KOSTET FÜR NICHTS · OFFENE MIETEN · FRISTEN` *(8)* → **TEST 69**
+· tout acte du module → `lib/verlauf.js#logEreignis` → `state:eventlog` + `state:eventlog_archiv` *(6 actes → 6 + 6, compté)* → **INVARIANT TRAÇABILITÉ**
+
+**ARÊTE EXPLICITEMENT NON ÉTABLIE — et c'est dit plutôt que supposé.**
+`state:unterkunft` → **Kosten du Statistiker**. L'en-tête de l'onglet l'**annonce** (« die Mieten steigen automatisch zu den Kosten des Statistikers auf ») et Wortlaut (45) l'exige, mais **rien n'a été mesuré** de ce côté ce tick. L'arête reste **INCONNUE**, à établir au **TEST 69** / Statistiker. Une phrase à l'écran n'est pas une arête.
+
+**ARÊTE INVERSE NON ÉTABLIE.** `colonne 🏠 (SETZEN)` → `state:unterkunft` : les `select` sont **`disabled: true`** sous le profil `🏠 Unterkunft`. Le sens `plan → module` de Wortlaut (45bis) n'est **pas** revendiqué → **TEST 68**.

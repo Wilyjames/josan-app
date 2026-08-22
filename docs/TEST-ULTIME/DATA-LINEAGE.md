@@ -1857,3 +1857,21 @@ d'écart, donc pas de phrase — vérifié à l'écran, pas déduit.
   qui **cite la date** — `2026-08-20` lue à l'écran.
 
 ---
+
+---
+
+## TEST 67 — où dort un homme un jour donné (22.08.2026)
+
+**FAIT CRITIQUE : « quelle maison pour cet homme, ce jour-là ? »**
+
+· **AUTORITÉ UNIQUE** : la table des `belegungen` d'une Unterkunft (`state:unterkunft`), chaque ligne portant `{ wer, von, bis }`. C'est le **seul** endroit où le fait est écrit.
+· **ÉCRIVAINS** : `unterkunft/repository.js#belegungSetzen` (bloc `+ einquartieren`, et les deux `input[type=date]` **éditables en place** de la table `WER / VON / BIS` — Wortlaut (45), périodes modifiables après coup).
+· **RÈGLE DE LECTURE** : `unterkunft/logic.js#maHausStatus` — la période **couvrante** du jour demandé.
+· **CONSOMMATEURS MESURÉS CE TICK, ET ILS SONT DEUX, INDÉPENDANTS** :
+  ① la **colonne 🏠 de l'Einsatztabelle** (Kasten déplié, par homme **et** par jour) — rend l'`uuid` de la maison ;
+  ② le **compteur `x/y BELEGT` (heute)** de la carte du module, et à travers lui les KPI `KAPAZITÄT GESAMT`, `%  genutzt`, `% leer`.
+· **PREUVE QUE L'AUTORITÉ EST BIEN UNIQUE** : la colonne 🏠 n'a **aucune valeur propre** — elle suit `VON` au jour près dans les deux sens (20→19→20), retombe à `—` dès la période restaurée, et la maison **disparaît de la liste d'options** (6 → 5) dès la suppression. Aucun cache, aucune copie, aucune référence orpheline.
+· **PREUVE QUE LES DEUX CONSOMMATEURS LISENT LA MÊME RÈGLE — SUR DONNÉES PRÉEXISTANTES, SANS RIEN ÉCRIRE** : trois maisons portaient un occupant **nommé** et une seule le comptait — `P-TEST49-Unterkunft` (occupations `2027-02-01 → 2027-03-31`) **0/4**, `P-TEST51-LEER-OHNE-BAUSTELLE` (`2026-08-19 → 2026-08-19`, révolue) **0/4**, `P-TEST51-TEILBELEGT` (`2026-08-01 → 2026-12-31`) **1/4**.
+
+**DEUX CALCULS QUI SE RESSEMBLENT ET QUI SONT BIEN DEUX FAITS DIFFÉRENTS — TRANCHÉ, PAS BÉNI.**
+`LEERSTAND (BEZAHLT, UNBEWOHNT)` (montant) et `% leer (heute)` (pourcentage) semblent dire la même vacance et donnent des réponses incompatibles (2900,00 € contre 88,24 % de 2900). **Ce ne sont pas deux calculs du même fait** : le **montant** vient de `#aufteilungJeBaustelle(...).leerstand.betrag` et couvre **LE MOIS** par imputation aux Baustellen (branche `anteil: 1` `logic.js` l. 825 quand aucune `Zuordnung` n'existe) ; le **pourcentage** vient de `#sollIstLeerstand` et décrit **AUJOURD'HUI** par capacité. La séparation est **délibérée et documentée** dans le code (`UnterkunftUebersicht.jsx` l. 99-103 : « deux chiffres d'argent pour la même vacance finiraient par diverger »). **Aucune double autorité, donc — mais un libellé (« UNBEWOHNT ») qui nomme l'occupation au-dessus d'un montant d'imputation.** Cette question de sens appartient à Wilfrid et se rejouera au **TEST 69**, avec des `Zuordnungen` réelles : c'est la seule configuration où les deux fenêtres peuvent être comparées à armes égales.

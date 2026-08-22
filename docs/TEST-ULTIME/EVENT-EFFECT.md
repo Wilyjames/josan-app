@@ -1611,3 +1611,26 @@ conception. Rendue à Wilfrid, ligne `P3` en `RESERVE`.
   l'alerte n'est pas qu'un texte, elle porte le geste qui la fait taire.
 
 ---
+
+---
+
+## TEST 67 — Unterkunft : du geste au plan (22.08.2026)
+
+**CHAÎNE ① — einquartieren → la 🏠 du plan.** *(le déclencheur EXISTE et il a été vu tirer)*
+`bloc + einquartieren (module Unterkunft)` → `#belegungSetzen` → `PATCH state:unterkunft` → `#maHausStatus` (période couvrante) → **colonne 🏠 du Kasten déplié**, cellule de l'homme, **du jour couvert seulement**.
+**Mesuré à l'écran** : A `—` / `—` → B `—` (Mi) / `🏠 P-TEST67-UNTERKUNFT` (Do). **Le déclencheur ne dépend d'aucun rafraîchissement manuel** : la valeur est présente au premier rendu du Kasten après navigation.
+
+**CHAÎNE ② — modifier une période → le plan suit, dans les DEUX sens.** *(famille (iii) écartée par différentiel)*
+`input[type=date]` **de la table** `WER / VON / BIS` → `#belegungSetzen` → `PATCH state:unterkunft` → `#maHausStatus` → colonne 🏠.
+**Mesuré** : `VON` 20.08 → **19.08** allume le Mi ; **restauré** à 20.08, le Mi **se rééteint**. Le chemin n'est donc pas « écrit une fois à la création » : il est **relu à chaque rendu**. Et la valeur `2026-08-19` **a survécu à une navigation complète** vers le Wochenplan et retour — c'est une écriture, pas un état React effondré.
+
+**CHAÎNE ③ — supprimer une maison → le plan et sa liste d'options.** *(effet de bord vérifié, pas supposé)*
+`🗑 Löschen` (motif `trim` + mot `LÖSCHEN`) → `PATCH state:unterkunft` → colonne 🏠 : la cellule retombe à `—` **et** le `select` perd son option (**nOpts 6 → 5**). Aucune référence orpheline, aucune cellule pointant vers un objet mort.
+
+**CHAÎNE ④ — chaque acte laisse sa trace.** *(compté, pas supposé)*
+`6 actes métier` → `6 × PATCH state:unterkunft` → **`6 × state:eventlog` + `6 × state:eventlog_archiv`**. Une trace par acte, aucune écriture orpheline, aucun acte sans trace. La boîte de suppression l'annonçait avant de le faire : « **Die Löschung wird im Verlauf protokolliert** ».
+
+**CE QUI N'EST PAS PROUVÉ ICI, ET QUI EST DIT PLUTÔT QUE SUPPOSÉ.**
+· Le **SETZEN manuel** de la colonne 🏠 (Wortlaut 45bis : « choisir un logement **ferme proprement** la période couvrante d'un autre logement ») : les `select` sont **`disabled: true`** sous le profil `🏠 Unterkunft` (« 🔒 Nur Lesen »). Aucune chaîne inverse `plan → module` n'est donc revendiquée. → **TEST 68**.
+· La remontée des **Kosten vers le Statistiker** : l'écran l'**annonce** (« die Mieten steigen automatisch zu den Kosten des Statistikers auf ») mais elle n'a **pas** été mesurée. Une phrase à l'écran n'est pas un déclencheur vu tirer. → **TEST 69**.
+· Le `1 × PATCH state:notifv2` du tick n'est **pas** revendiqué comme notification d'un acte Unterkunft : je ne l'ai pas ouvert, donc je ne dis pas ce qu'il porte.

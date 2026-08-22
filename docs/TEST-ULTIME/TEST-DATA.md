@@ -1256,3 +1256,26 @@ doit mesurer. Le sol a été rendu à la place. La condition de sortie de la
 ② témoin du radar des 7 jours = `P-TEST40-Kegel · 3 · T12-C · Alex Nguefack`,
 dehors depuis le **20.08 12:44**, franchit sept jours le **27.08.2026 12:44** —
 c'est **la condition de sortie de la RESERVE ⑧C du TEST 66**.
+
+---
+
+## TEST 67 — corrélation `P-K67-20260822-001` (22.08.2026)
+
+**OBJET CRÉÉ ET DÉTRUIT DANS LE MÊME TICK — RIEN NE RESTE EN PRODUCTION.**
+
+| Objet | Identité réelle | Cycle de vie |
+|---|---|---|
+| Unterkunft `P-TEST67-UNTERKUNFT` | `uuid = 7421534e-3d40-4b2f-9cb4-6465cdb78a6b` · Haus · `Wredestr. 20, 67059 Ludwigshafen` · Baustelle `P-TEST17-STORNO` · 3 places · 600 €/mois · contrat `2026-08-01 → 2026-09-30` | créée, configurée, **supprimée** (motif : « TEST 67 campagne - objet temporaire, sol rendu ») · **absente après rechargement complet** |
+| Belegung | `T4-MA-STORNO` · `2026-08-20 → 2026-08-23` (puis 19.08, puis 20.08) | partie avec la maison |
+| Zahlungen | `2026-08 : 250,00 €` + `2026-08 : 350,00 €` (tous deux datés `2026-08-22`) | parties avec la maison |
+
+**AUCUN OBJET `P-*` RESTANT À NETTOYER POUR CE TEST.**
+
+**OBJETS RÉELS EMPRUNTÉS, JAMAIS MODIFIÉS** — ils appartiennent à la production et n'ont servi que de **témoins lus** :
+· `T4-MA-STORNO` — planifié Mi 19.08 + Do 20.08 sur `P-TEST17-STORNO` ; son occupation préexistante dans `P-TEST49-Unterkunft` (`2027-02-01 → 2027-03-31`) est **intacte** et a servi de **contrôle négatif** (« pas un logement d'ailleurs »).
+· `T14-MA-B` — ses deux occupations (`P-TEST51-LEER-OHNE-BAUSTELLE` `2026-08-19 → 2026-08-19` et `P-TEST51-TEILBELEGT` `2026-08-01 → 2026-12-31`) sont **intactes** ; elles ont fourni **gratuitement** la preuve la plus forte de la clause ② (un même homme, deux jours consécutifs, deux maisons, chacune couvrant son jour).
+· Les quatre Unterkünfte préexistantes (`P-TEST49`, `P-TEST51-LEER-OHNE-BAUSTELLE`, `P-TEST51-FRIST-NAH`, `P-TEST51-TEILBELEGT`) : **aucune écriture**, re-mesurées identiques après le sol rendu.
+
+**⚠ LES DEUX OBJETS ARMÉS DE LA CAMPAGNE N'ONT PAS ÉTÉ APPROCHÉS** — ils vivent sur `P-TEST40-Kegel` (matériel), et ce tick n'a écrit que dans `state:unterkunft` :
+· `P-RETEST-L7-20260822-001` — **ne pas rendre avant le 29.08.2026 ~02:53** (arme la branche `alter` du `n°308`) ;
+· témoin du radar des 7 jours — `P-TEST40-Kegel · 3 · T12-C · Alex Nguefack`, dehors depuis le 20.08 12:44, **franchit sept jours le 27.08.2026 12:44** (sortie de la `RESERVE ⑧C` du TEST 66).
