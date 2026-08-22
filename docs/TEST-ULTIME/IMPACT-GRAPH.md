@@ -3941,3 +3941,53 @@ Verlauf** pour lire l'inscription de l'acte. Non supposée.
 règle CSS neuve), `i18n.auto.js` (une entrée neuve × 5 langues). Aucun consommateur
 existant de `blockHatEinsatz`, `packWeek`, `unpackWeek` n'est touché.
 
+
+---
+
+## TEST 69 — 22.08 · ARÊTES ÉTABLIES (chacune citée par son chemin de code ou d'écran)
+
+**NŒUD NEUF — `unterkunft/logic.js#aufteilungJeBaustelle` (autorité du Leerstand).**
+- `unterkunft.belegungen` **→** `aufteilungJeBaustelle` — arête **CRÉÉE par le
+  `n°327`** ; avant, elle n'existait pas, et c'était le défaut.
+- `unterkunftZuordnungen` **→** `aufteilungJeBaustelle` — arête préexistante,
+  **prioritaire**, inchangée au centime (banc `n327` ⑧).
+- `aufteilungJeBaustelle` **→** `UnterkunftUebersicht` (l. 76-86) **→** KPI
+  `LEERSTAND (BEZAHLT, UNBEWOHNT)` **et** `kostenProNacht` (dénominateur
+  `naechtePlaetze`). Mesuré à l'écran : `2043,55 €` et `71,88 €/nuit`.
+- `aufteilungJeBaustelle` **→** `statistik/sammler.js#kostenAusUnterkunft`
+  (l. 303) **→** positions `unterkunft:zuordnung:*` et `unterkunft:leerstand:*`
+  **→** écrans du Statisticien. **Arête ACTIVE seulement quand `teile` n'est pas
+  vide** : la branche legacy est court-circuitée (l. 336-347) et impute le Soll
+  entier. Banc ⑩/⑪.
+
+**NŒUD NEUF — `unterkunft/logic.js#vertragBezeichnung` / `#zuordnungBezeichnung`
+(autorité du NOM d'un engagement).**
+- **→** `UnterkunftVertraege.jsx` : **la carte** (l. 114) **et** **la boîte**
+  (`beenden`). Les deux, délibérément.
+- **→** `UnterkunftZuordnungen.jsx#beenden` (la boîte).
+- **→** `unterkunft/repository.js#unterkunftVertragRepository.beenden` **→**
+  `melde(unterkunft_vertrag_beendet)` **→** cloche des droles `unterkunft` et
+  `verwaltung`.
+
+**ARÊTES CONFIRMÉES (déjà connues, revérifiées à l'écran ce tick)**
+- `vertragAktivAm` **→** `monatsKostenAm` **→** `verschwendung` /
+  `unterkunftImpakt` / `kostenJeKopf` / `sollKostenMonat`.
+- `aktivAb` **→** `monatsKostenAm` : c'est **cette** arête qui rend `0` pour
+  `P-TEST49-Unterkunft` (contrat 2027) et empêche l'alerte « ça coûte pour
+  rien » sur un engagement non commencé (`n°150`).
+- `vertragsHinweis` **→** `unterkunftImpakt.auslaufend` **→** `fristenImBlick`
+  **→** KPI `VERTRÄGE: FRIST IM BLICK`. Mesuré : `1` au repos, **`2`** quand un
+  contrat à préavis existe, `1` de nouveau après sa fin.
+- `kuendigungsDeadline` **→** carte du contrat (`✂ kündbar bis`) **→**
+  `vertragsAlarm` **→** panneau `KÜNDIGUNGSFRIST` de l'Übersicht (`(40 Tage)`).
+- `zahlungStatus`/`zahlungDifferenz` **→** table du contrat **→** panneau
+  `OFFENE MIETEN` **→** colonne `MIETE OFFEN` des cartes de maison.
+- `unterkunftRepository.belegen` **→** `koepfeAm` **→** `kapazitaetsBilanz`
+  **→** KPI `KAPAZITÄT` **et** (désormais) `aufteilungJeBaustelle` **→** KPI
+  `LEERSTAND`.
+
+**ARÊTE QUI RESTE INCONNUE — ÉCRITE, PAS SUPPOSÉE.**
+`unterkunftVertragRepository.beenden` **→** `logEreignis(vertrag_beendet)`
+**→ écran `Verlauf`** : l'écriture du journal est prouvée par le code et par le
+banc, **le Verlauf n'a pas été ouvert ce tick**. Même dette qu'aux deux ticks
+précédents ; elle se paie en ouvrant l'écran, pas en la répétant.

@@ -1680,3 +1680,71 @@ sens de (45bis) sont donc branchés.
 était bien appelée au bon moment ; c'est l'**annonce** qui ne consultait pas le
 fait. Famille **(ii)**.
 
+
+---
+
+## TEST 69 — 22.08 · GESTE → COMMANDE → ÉCRITURE → CONSOMMATEUR → ÉCRAN
+
+**① CRÉER UN LOGEMENT.**
+`🏠 Unterkünfte ▸ + Neue Unterkunft ▸ Anlegen` → `unterkunftRepository.anlegen`
+→ garde `unterkunftFehler` (nom obligatoire, places > 0, coût ≥ 0) →
+`PATCH app_state[state:unterkunft]` + `logEreignis(unterkunft/angelegt)` →
+`invalidiere()` → **écran** : la carte apparaît (`UNTERKÜNFTE (4) → (5)`),
+`0/2 BELEGT`, `🛏 2 Plätze frei`, et **aucune** ligne `€/MONAT` tant qu'aucun
+loyer n'est connu. ✔ **mesuré**
+
+**② CRÉER UN CONTRAT.**
+`📄 Verträge & Zahlungen ▸ + Neuer Vertrag ▸ Anlegen` →
+`unterkunftVertragRepository.anlegen` → garde `vertragFehler` (début
+obligatoire, fin ≥ début, montant ≥ 0) → `PATCH app_state[state:unterkunft_vertraege]`
++ `logEreignis(vertrag_angelegt)` → **écran** : la carte du contrat, `AKTIV`,
+`700,00 €/MONAT` (Miete + Nebenkosten), `✂ KÜNDBAR BIS 2026-10-01`, et — **en
+cascade, sans autre geste** — le KPI `MIETE GESAMT` passe de `2300,00 €` à
+`3000,00 €`, le KPI `LEERSTAND` de `2043,55 €` à `2743,55 €`, et le panneau de
+gaspillage gagne `LEER` + `NUTZLOS` sur la maison. ✔ **mesuré**
+
+**③ GÉNÉRER LE PLAN D'ÉCHÉANCES.**
+`📅 Zahlungsplan bis heute` → `unterkunftZahlungRepository.planErzeugen(vertragId,
+monatAktuel)` → ids **déterministes** `uz:<vertragId>:<monat>` → **écran** :
+trois lignes `2026-06/07/08`, `700,00 €`, `ÜBERFÄLLIG`. **NO-REENTRY** : l'id
+déterministe est la garantie que rejouer le geste ne crée pas de doublon —
+propriété **de conception, non rejouée ce tick** (dette honnête, elle vaut un
+clic de plus lors d'un axe). ✔ **mesuré (première émission)**
+
+**④ ENCAISSER.**
+`💶 erfassen` → boîte `frage()` **pré-remplie du RESTE** (`zahlungDifferenz`,
+mesuré `700` puis `400`) → `unterkunftZahlungRepository.erfassen(id, {betrag})`
+→ cumul sur `betragIst` → **écran** : `BEZAHLT` (le bouton `erfassen`
+**disparaît**) ou `TEILBEZAHLT` avec la différence, **et** la ligne correspondante
+apparaît/disparaît dans le panneau `OFFENE MIETEN` de l'Übersicht. ✔ **mesuré**
+
+**⑤ LOGER QUELQU'UN (modèle legacy).**
+`+ einquartieren ▸ Einquartieren` → `unterkunftRepository.belegen` → garde
+« Beginn (von) ist Pflicht » → `PATCH app_state[state:unterkunft]` +
+`logEreignis(belegt)` + **notification au Mitarbeiter** (`n°102`) → **écran** :
+la carte passe `0/2 → 1/2 BELEGT`, `🛏 1 Plätze frei`, le KPI `KAPAZITÄT`
+`1/16 → 2/16` (`6.25 % → 12.5 % genutzt`) **et — c'est le `n°327` — le KPI
+`LEERSTAND` bouge enfin lui aussi** : `2743,55 € → 2630,65 €`. **Avant le
+correctif, ce dernier maillon n'existait pas** : loger un homme ne changeait
+rien à l'argent affiché. ✔ **mesuré dans les deux états**
+
+**⑥ TERMINER UN CONTRAT.**
+`⏹ Vertrag beenden` → boîte `frage()` **qui nomme sa cible** (`n°328`) et
+**exige un motif** (bouton `[disabled]` sans lui) →
+`unterkunftVertragRepository.beenden(id, heute, akteur, grund)` →
+`status: Beendet` + `bis: <jour du geste>` + `logEreignis(vertrag_beendet,
+vorher → nachher, grund)` + **avis** `unterkunft_vertrag_beendet` aux droles
+`unterkunft` et `verwaltung` → **écran** : `BEENDET`, terme coupé, carte
+**conservée**, table des paiements **intacte**, `VERTRÄGE (n)` inchangé, et les
+KPI reviennent à leur valeur d'avant. ✔ **mesuré**
+
+**⑦ SORTIR UNE MAISON DU PARC.**
+`Status setzen ▸ Beendet` → `unterkunftRepository` (statut) → **écran** : la
+maison quitte **les deux** agrégations de l'Übersicht (capacité **et** argent) —
+`KAPAZITÄT 2/16 → 1/14`, `MIETE GESAMT → 2300,00 €`, `LEERSTAND → 2043,55 €` —
+tout en restant lisible dans l'onglet `🏠 Unterkünfte`. C'est le geste de
+retrait **réversible** (un `select`), pas une suppression. ✔ **mesuré**
+
+**AUCUN DÉCLENCHEUR MANQUANT N'A ÉTÉ TROUVÉ SUR CES SEPT CHEMINS** — la famille
+(iii) n'est pas en cause ici. Le `n°327` était bien une famille (ii) : le
+maillon existait, il lisait simplement la mauvaise source.

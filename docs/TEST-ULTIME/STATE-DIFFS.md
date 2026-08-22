@@ -5898,3 +5898,72 @@ semaine que l'écran du geste n'affichait pas.** C'est l'écart qui fonde le
 `n°326`. Aucun autre changement inattendu : les deux Baustellen voisines, les
 compteurs d'heures et de Lohn sont relus identiques après rechargement complet.
 
+
+---
+
+## TEST 69 — 22.08 · DIFFÉRENTIEL DU `n°327`, quatre états sur le même écran
+
+Corrélation `P-K69-20260822-001`. Terrain **entièrement fabriqué** :
+`P-TEST69-VERTRAG`, 2 places, aucun loyer de fiche. **Le SOLL de chaque état a
+été calculé AVANT la mesure**, à partir de la règle du module
+(`leerstand = loyer × (1 − nuits-places ÷ (capacité × nuits du mois))`,
+août = 31 nuits).
+
+### BEFORE (A) — après le correctif, avant tout geste
+```
+KAPAZITÄT GESAMT                 1/16 · 15 frei · 6.25 % genutzt · 93.75 % leer
+MIETE GESAMT / MONAT             2300,00 €   ·  71,88 € pro Mitarbeiter und Nacht
+LEERSTAND (BEZAHLT, UNBEWOHNT)   2043,55 €
+VERTRÄGE: FRIST IM BLICK         1
+```
+`2043,55 = 793,55` (une nuit occupée sur 4 places) `+ 500,00` (jamais occupée)
+`+ 750,00` (un homme tout le mois sur 4 places). `71,88 = 2300 ÷ 32 nuits`.
+
+### ACTION 1 → (B₁) contrat `P-TEST69-VERMIETER-2`, 700 €/mois, maison VIDE
+**ATTENDU** `LEERSTAND = 2043,55 + 700,00 = 2743,55 €`
+```
+MIETE GESAMT / MONAT             3000,00 €   ·  93,75 € pro Mitarbeiter und Nacht
+LEERSTAND (BEZAHLT, UNBEWOHNT)   2743,55 €        ✔ conforme
+KAPAZITÄT GESAMT                 1/16
+```
+`93,75 = 3000 ÷ 32`. **EXPECTED_CHANGES** : +700 au loyer total, +700 au
+Leerstand (personne n'y dort), le €/nuit monte à loyer constant de nuits.
+**UNEXPECTED_CHANGES** : aucun.
+
+### ACTION 2 → (B₂) un homme logé **10 nuits** (22.08 → 31.08) sur 2 places
+**ATTENDU** `part utilisée = 700 × 10/(2×31) = 112,90 €` donc
+`LEERSTAND = 2043,55 + 587,10 = 2630,65 €` et `KAPAZITÄT 2/16`
+```
+KAPAZITÄT GESAMT                 2/16 · 14 frei · 12.5 % genutzt · 87.5 % leer
+MIETE GESAMT / MONAT             3000,00 €   ·  71,43 € pro Mitarbeiter und Nacht
+LEERSTAND (BEZAHLT, UNBEWOHNT)   2630,65 €        ✔ conforme
+```
+`71,43 = 3000 ÷ 42 nuits` (32 + 10). **EXPECTED_CHANGES** : la vacance baisse
+de `112,90 €`, la capacité gagne une tête, le €/nuit baisse.
+**UNEXPECTED_CHANGES** : aucun. **C'EST LA MESURE QUI DÉCIDE** : avant le
+correctif, ce geste ne bougeait **aucun** des deux chiffres d'argent.
+
+### ACTION 3 → (A′) contrat terminé par sa boîte, puis maison mise `Beendet`
+**ATTENDU** retour exact à l'état A, capacité revenue à `1/14` (les 2 places de
+la maison sortent du parc actif)
+```
+KAPAZITÄT GESAMT                 1/14 · 13 frei · 7.14 % genutzt · 92.86 % leer
+MIETE GESAMT / MONAT             2300,00 €   ·  71,88 € pro Mitarbeiter und Nacht
+LEERSTAND (BEZAHLT, UNBEWOHNT)   2043,55 €        ✔ conforme
+VERTRÄGE: FRIST IM BLICK         1               ✔ (était 2 pendant B)
+OPTIMIERUNG                      (7)             ✔ le compte du boot
+```
+**UNEXPECTED_CHANGES** : **deux lignes neuves et VOULUES** au panneau de
+gaspillage — `TEILBEZAHLT · P-TEST69-VERTRAG · 2026-07: 400,00 € offen` et
+`ÜBERFÄLLIG · P-TEST69-VERTRAG · 2026-08: 700,00 € offen`. Ce ne sont pas des
+résidus : ce sont les **dettes du contrat terminé**, et leur présence est la
+preuve de la clause « il se termine et **reste lisible** ». Elles sont
+enregistrées comme objets `P-*` dans `TEST-DATA`.
+
+### DIFFÉRENTIEL DU `n°328`, dans la même corrélation
+**AVANT** (`index-Bc7UpOiu.js`) : `Vertrag beenden? · 3a50c3f4-b32e-4989-8c41-c8c22f11fd6d`
+**APRÈS** (`index-CyWAOw5y.js`) : `Vertrag beenden? · P-TEST69-VERTRAG · P-TEST69-VERMIETER-2`
+**ET LA PROMESSE EST TENUE** : le contrat nommé est passé `BEENDET · 📆
+2026-08-01 → 2026-08-22`, son voisin homonyme de maison
+(`· P-TEST69-VERMIETER`) est resté **intact**, avec ses propres dates et sa
+table de paiements complète. `VERTRÄGE (6)` — **rien de supprimé**.

@@ -772,3 +772,25 @@ Le seuil reste celui du contrat : une question se pose quand une unité est
 | **Wortlaut 40** (réaffirmé 04.08) — « suppression manuelle = TOUT est exclu, dans toute l'application » | **COVERED** | RETEST `P1` · 22.08 | `App.jsx#delB` → `baustellenLoeschplan` → `baustelleSidecarsLoeschen` | trois Kästen du même nom tombés sur **deux semaines**, sidecars purgés (~48 `PATCH app_state`, tous `[200]`) | ce tick |
 | **`n°261`** — un acte destructeur nomme sa cible, énumère sa portée et exige un mot | **COVERED** | RETEST `P1` · 22.08 | boîte `Baustelle wirklich vollständig löschen?` | cible `P-RETEST-KORB`, portée énumérée, compte `3`, mot `LÖSCHEN` exigé — **c'est ce qui a permis de voir le chiffre AVANT le geste** | ce tick |
 | **Wortlaut 40** — « la trace de la suppression » | **RESERVE** | RETEST `P1` · 22.08 | `baustelleSidecarsLoeschen` → `logEreignis` | **le Verlauf n'a pas été ouvert.** Les écritures sont mesurées, l'inscription à l'écran ne l'est pas. Une phrase annoncée n'est pas une preuve. | — |
+
+---
+
+## TEST 69 — 22.08 · CLAUSES COUVERTES
+
+| clause | énoncé (verbatim, abrégé) | TEST | fonction / nœud | preuve écran | état |
+|---|---|---|---|---|---|
+| **Wortlaut 22** (grand scénario n°17, « Unterkunft inutile ») | « besoin Unterkunft diminue / maison sous-occupée ou vide / **alerte** » | TEST 69 ① | `verschwendung` (`leer`, `unterbelegt`, `nutzlos`), `auslastungsScore` | panneau `KOSTET FÜR NICHTS` : `leer — 800,00 €/Monat für niemanden` · `1/4 belegt — 1000,00 € je Kopf · 750,00 €/Monat für 3 leere Plätze` · `nutzlos — leer und ohne aktive Baustelle` | **COVERED** |
+| **Wortlaut 22** (suite) | « **contrat non supprimé** / **coût réel reste visible** » | TEST 69 ⑤ | `unterkunftVertragRepository.beenden` ; **absence** de tout chemin de suppression | **zéro** bouton corbeille sur les 20 boutons de l'onglet ; après le geste : `BEENDET`, `VERTRÄGE (5)` inchangé, table des paiements intacte, dettes toujours au panneau ; **zéro `DELETE`** sur 1876 appels réseau | **COVERED** |
+| **Wortlaut 22** (suite) | « L'Unterkunft suit le planning mais **ne libère pas automatiquement une place** et **la vacance payée doit rester visible** » | TEST 69 ③ | `aufteilungJeBaustelle` → KPI `LEERSTAND` ; `sammler.js` position `leerstand` `wirkung: nicht_umlegen` | KPI `LEERSTAND (BEZAHLT, UNBEWOHNT)` — **et c'est ici que le `n°327` a été trouvé** : il annonçait `2300,00 €` (100 %) au lieu de `2043,55 €`. Corrigé, la vacance est **visible ET juste** | **COVERED** |
+| **Spec de campagne, TEST 69** | « chaque signal **chiffré et exact** » | TEST 69 ① | `verschwendung`, `vertragsHinweis`, `kuendigungsDeadline`, `fristenImBlick` | six signaux, chacun recalculé à la main : `1000÷1`, `1000×3/4`, `22.08→15.09 = 24 j`, `31.10−30 = 01.10`, `22.08→01.10 = 40 j`, seuil `50 %` contre `25 %` | **COVERED** |
+| **Spec de campagne, TEST 69** | « un logement dont le contrat **n'a pas commencé** ne coûte rien aujourd'hui » | TEST 69 ② | `aktivAb` → `monatsKostenAm` (`n°150`) | `P-TEST49-Unterkunft` : fiche `900 €/Monat`, contrat **2027-02-01 → 2027-03-31**, **aucune** ligne `€/MONAT`, **absente** de tous les constats en euros, `MIETE GESAMT 2300,00 €` sans elle | **COVERED** |
+| **Spec de campagne, TEST 69** | « loyer **dû, payé, en retard, préavis** » | TEST 69 ④ | `zahlungStatus`, `zahlungDifferenz`, `planErzeugen`, `erfassen`, `kuendigungsDeadline` | `SOLL 700,00 €` · `BEZAHLT` · `TEILBEZAHLT 400,00 € offen` · `ÜBERFÄLLIG` · `✂ KÜNDBAR BIS 2026-10-01 (Kündigungsfrist: 30 Tage)` | **COVERED** |
+| **`n°261` / `n°323`** (loi de campagne) | une porte **nomme sa cible**, et la nomme **comme l'écran la nomme** | TEST 69 ⑥ | `vertragBezeichnung`, `zuordnungBezeichnung` | boîte relue au DOM : `3a50c3f4-…` **avant**, `P-TEST69-VERTRAG · P-TEST69-VERMIETER-2` **après** — les mêmes mots que la carte | **COVERED** |
+| **« un refus exige son motif »** (décision 09.08) | — | TEST 69 ⑤ | `frage({ eingabe: { pflicht: true } })` | bouton `Beenden` relu **`[disabled]`** tant que `Grund (Pflicht)` est vide | **COVERED** |
+
+**RIEN N'A ÉTÉ ÉCRIT DANS `docs/ANFORDERUNGEN-WORTLAUT.md`.** La clause 22 a été
+**lue** (l. 3212-3232), citée ici, et laissée intacte. **Aucune ligne ouverte
+dans `FRAGEN-WILFRID.md`** : aucune unité de ce test ne s'est arrêtée faute de
+règle — les deux constats de forme (l'icône `🗑`, le « je Kopf » sans tête) sont
+des défauts d'implémentation, pas des questions de sens, et vivent en `RESERVE`
+dans la file, à leur place.

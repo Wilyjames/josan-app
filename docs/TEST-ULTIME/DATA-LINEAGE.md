@@ -1928,3 +1928,64 @@ geste (`uhrzeit|kunde|anr`). Elles ne sont **pas** le même fait aujourd'hui, et
 les rendre identiques changerait l'étendue de la suppression : **c'est une règle
 métier**, laissée à Wilfrid (`RETEST-QUEUE`, ligne `P2` du 22.08).
 
+
+---
+
+## TEST 69 — 22.08 · LES FAITS DE L'UNTERKUNFT ET LEUR AUTORITÉ
+
+**FAIT : « combien de têtes dorment ici ce soir ».**
+Autorité **UNIQUE** depuis l'`AUDIT G05` : `unterkunft/logic.js#koepfeAm` —
+les `zuordnungen` du logement qui couvrent le jour ; **à défaut**, les
+`belegungen` legacy. Écrivains : `unterkunftZuordnungRepository.anlegen/aendern`
+et `unterkunftRepository.belegen/freigeben`. Consommateurs mesurés :
+`kapazitaetsBilanz` (KPI `KAPAZITÄT`), `auslastungAm`, `auslastungsScore`
+(`OPTIMIERUNG`), `verschwendung` (panneau), `belegungsAnzeige` (cartes).
+**⚠ `aufteilungJeBaustelle` était un consommateur qui recalculait le fait pour
+son compte, sans le repli — c'est le `n°327`. Il lit désormais la même règle.**
+
+**FAIT : « ce que cette maison coûte ce mois-ci ».**
+Autorité **UNIQUE** : `monatsKostenAm` / `sollKostenMonat` — le **Vertrag actif**
+fait foi (`vertragAktivAm`, qui exclut `Beendet`) ; sinon la fiche
+(`kostenMonat`), **bornée par la vie de la maison** (`aktivAb`) et par le terme
+(`vertragsEndeAm`). C'est cette borne qui rend **0** pour `P-TEST49-Unterkunft`
+au 22.08.2026 alors que sa fiche porte `900` : son contrat commence en **2027**
+(`n°150`). Consommateurs : `verschwendung`, `unterkunftImpakt` (`MIETE GESAMT`),
+`aufteilungJeBaustelle` (`LEERSTAND`), `kostenAusUnterkunft` (Statistik),
+`kostenJeKopf`, `unterkunftZusammenlegung` (l'`ersparnis` proposée).
+
+**FAIT : « la part du loyer payée pour personne » (Leerstand).**
+Autorité **UNIQUE après le `n°327`** : `aufteilungJeBaustelle` →
+`leerstand.betrag = betragMonat × (1 − nuits-places ÷ (capacité × nuits du
+mois))`. Les nuits-places viennent **de la même règle que les têtes**.
+Consommateurs : le KPI `LEERSTAND (BEZAHLT, UNBEWOHNT)` et, **uniquement quand
+des Zuordnungen existent**, la position `Leerstand` de la Statistik
+(`wirkung: nicht_umlegen`, `baustelle: null`). Le panneau `verschwendung` en
+donne une **vue par maison** (`leerKostenMonat`) : les deux disent maintenant le
+même euro (750,00 € sur `P-TEST51-TEILBELEGT`), et le banc `n327` ④ le garde.
+
+**FAIT : « quand ce contrat finit, et quand il faut le dénoncer ».**
+Autorité **UNIQUE** : `vertragsZeitraum` → `vertragsEndeAm` → `vertragsHinweis`
+(`n°253`/`n°254`), fenêtre lue au **réglage** (`vertragWarnTage`, `n°255`), et
+`kuendigungsDeadline` = `bis − kuendigungsfristTage`. Mesuré : terme
+`2026-09-15` « in 24 Tagen », deadline `2026-10-01` « (40 Tage) ».
+Consommateurs : `verschwendung` (voix des maisons **sans** contrat saisi),
+`vertragsAlarm` (voix de la **collection**), `fristenImBlick` (le KPI, qui
+additionne les deux moitiés sans les compter deux fois, `n°256`), la carte du
+contrat (`✂ kündbar bis …`).
+
+**FAIT : « ce loyer est-il dû, payé, partiel ou en retard ».**
+Autorité **UNIQUE** : `zahlungStatus` — le champ saisi prime **quand c'est une
+décision** (`In Klärung`) ; sinon dérivé de `betragSoll`/`betragIst` puis de
+`faelligAm` contre le jour. `zahlungDifferenz` en est le reste. Écrivains :
+`unterkunftZahlungRepository.planErzeugen` (ids **déterministes**
+`uz:<vertragId>:<monat>`, donc rejouables sans doublon) et `.erfassen`
+(cumul des acomptes). Consommateurs : la table de la carte du contrat, le
+panneau `OFFENE MIETEN` de l'Übersicht, la colonne `MIETE OFFEN` des cartes de
+maison, et la valeur **proposée** par la boîte d'encaissement (le **reste**,
+mesuré à `400`, pas le Soll).
+
+**FAIT : « comment se nomme cet engagement ».**
+Autorité **NEUVE** (`n°328`) : `vertragBezeichnung` / `zuordnungBezeichnung`.
+Consommateurs : la **carte** et la **boîte de confirmation** — délibérément les
+deux, pour qu'aucune porte ne puisse annoncer autre chose que ce que l'écran
+montre —, plus l'**avis** « Unterkunft-Vertrag beendet » du dépôt.

@@ -1747,3 +1747,76 @@ juste, pas un manque). L'écart, lui, est déjà prouvé ailleurs (`n°314`, 21.
 **BANC** : `src/lib/__tests__/n326-die-letzte-schicht-nahm-eine-ganze-baustelle-mit.test.js` — **13 assertions, DEUX ÉTAGES**. `UNIT` ① à ⑧ (le prédicat jour par jour, les trois champs, les gardes, et la divergence avec `dayActive` écrite noir sur blanc). `KETTE` ⑨ amont (`planungRepository.writeWeek` → `readWeek` → `istLetzteSchicht`, l'aller-retour réel `packWeek`/`unpackWeek`) et ⑩-⑬ aval (`istLetzteSchicht` → `baustellenLoeschplan` : `refs.length === 3`, deux semaines, voisins debout, et la charnière isolée). Seul l'I/O est simulé (`MEM`) ; **aucune logique métier voisine n'est mockée**.
 
 **VALIDATION** : `npx eslint` sur les 5 fichiers touchés → propre. `npx vitest run` → **582 fichiers / 8973 tests, tous verts**. `npm run build` → `EXIT=0`, empreinte `Bc7UpOiu`. `npm run deploy` → `EXIT=0`, `index-Bc7UpOiu.js` en ligne, **chunk relu au `script[src]` en production**.
+
+---
+
+## TEST 69 — LOGEMENT INUTILE, VERTRÄGE ET ZAHLUNGEN · `PASS-JOUÉ` · `FRESH`
+
+**UNITÉ** : `TEST 69` (phase P1) · **VERDICT** : `PASS-JOUÉ`, 4 clauses / 4 ·
+**FRAÎCHEUR** : `FRESH` (jouée sur le build déployé pendant ce tick).
+
+**COMMIT** : `n327` puis `n328` (voir `git log`), plus le commit de registres du
+même tick. **BUILD CHARGÉ** : mesure sur `index-Bc7UpOiu.js`, **verdict sur
+`index-CyWAOw5y.js`**, chunk relu au `script[src]` **en production**.
+
+**PROFIL ET ÉCRANS PIVOTS** : `🏠 Unterkunft` — onglets `📊 Übersicht`,
+`🏠 Unterkünfte`, `📄 Verträge & Zahlungen`.
+
+**MODULES / FONCTIONS TRAVERSÉS** :
+`modules/unterkunft/logic.js` → `verschwendung`, `monatsKostenAm`,
+`kostenJeKopf`, `koepfeAm`, `belegungAm`, `auslastungAm`, `kapazitaetsBilanz`,
+`auslastungsScore`, `unterkunftImpakt`, `fristenImBlick`, `vertragsHinweis`,
+`vertragsEndeAm`, `vertragsZeitraum`, `vertragAktivAm`, `sollKostenMonat`,
+`aufteilungJeBaustelle`, `naechteImMonat`, `sollIstLeerstand`,
+`kostenProNacht`, `zahlungStatus`, `zahlungDifferenz`, `kuendigungsDeadline`,
+`unterkunftZusammenlegung`, `zahlungsStand`, **`vertragBezeichnung`** (neuve),
+**`zuordnungBezeichnung`** (neuve).
+`modules/unterkunft/repository.js` → `unterkunftRepository.anlegen/belegen/
+statusSetzen`, `unterkunftVertragRepository.anlegen/beenden`,
+`unterkunftZahlungRepository.planErzeugen/erfassen`.
+`modules/unterkunft/components/` → `UnterkunftUebersicht`, `UnterkunftHaeuser`,
+`UnterkunftVertraege`. `lib/frage.js`. `modules/statistik/sammler.js` →
+`kostenAusUnterkunft` (consommateur, prouvé au banc, non déplacé).
+
+**FAITS AUTORITAIRES UTILISÉS** :
+`MIETE GESAMT / MONAT` = 2300,00 € · `LEERSTAND (BEZAHLT, UNBEWOHNT)` =
+2300,00 € **avant** / **2043,55 € après** · `KAPAZITÄT` 1/14 · `Soll` mensuel
+d'un contrat = Miete + Nebenkosten = 700,00 € · `kündbar bis` = terme − préavis
+= 2026-10-01 · statut d'une Zahlung ∈ {Bezahlt, Teilbezahlt, Überfällig,
+Fällig, Geplant, In Klärung}.
+
+**EMPREINTES SOURCE** (fichiers touchés ce tick) :
+`src/modules/unterkunft/logic.js` · `src/modules/unterkunft/repository.js` ·
+`src/modules/unterkunft/components/UnterkunftVertraege.jsx` ·
+`src/modules/unterkunft/components/UnterkunftZuordnungen.jsx`.
+
+**BANCS** :
+`src/modules/unterkunft/__tests__/n327-die-miete-war-ganz-leer-und-das-bett-belegt.test.js`
+— **11 assertions, DEUX ÉTAGES**. `UNIT` ①-⑧ (le rouge-avant écrit comme règle
+locale, l'autorité des têtes, le 750,00 €, le témoin 100 % vide, la maison
+d'**une seule nuit** à 793,55 €, l'absence de capacité, et la **parité du
+modèle moderne**). `KETTE` ⑨ **amont** (le vrai `unterkunftRepository` loge un
+homme, on relit, le modèle euros le voit) et ⑩-⑪ **aval** (le vrai
+`kostenAusUnterkunft` : aucune position déplacée, MONEY au centime dans les
+deux branches). **Rouge-avant mesuré : 5 échecs / 6 verts.**
+
+`src/modules/unterkunft/__tests__/n328-die-tuer-nannte-eine-uuid.test.js`
+— **9 assertions, DEUX ÉTAGES**. `UNIT` ①-⑤ (la branche UUID était la seule
+atteignable, les replis honnêtes, le témoin `UnterkunftHaeuser` **correct**).
+`KETTE` ⑥ **amont** (`Object.keys` sur les objets **réellement persistés** par
+les deux dépôts) et ⑦-⑨ **aval** (le geste `beenden` arrête bien le contrat que
+le libellé nommait, l'avis de la vraie boîte aux lettres, et les deux portes
+appellent l'**autorité**). **Rouge-avant mesuré : 8 échecs / 1 vert.**
+
+**VALIDATION** : `npx eslint` sur les 5 fichiers touchés → **propre**.
+`npx vitest run` → **584 fichiers / 8993 tests, tous verts**.
+`npm run build` → `BUILD_OK`, empreinte `CyWAOw5y`.
+`npm run deploy` → `DEPLOY_OK`, Version ID `6e4b3d61-0cd6-424d-bb59-b9bb94ee722d`,
+`index-CyWAOw5y.js` **relu au `script[src]` en production**.
+
+**PREUVE ÉCRAN** : captures `n327-A` (rouge, `LEERSTAND 2300,00 €` = `MIETE
+GESAMT`), `n327-B` (le contrat actif et sa table dû/payé/retard/préavis),
+`n327-C` (vert, `2043,55 €` et `71,88 €/nuit`), `n327-D` (vert, différentiel
+`2630,65 €`), `n328-A` (rouge, la boîte récite `3a50c3f4-…`), `n328-B` (vert,
+la boîte nomme `P-TEST69-VERTRAG · P-TEST69-VERMIETER-2`). Vidage réseau
+`n327-reseau-rest.txt` — 1876 lignes, toutes `[200]`.

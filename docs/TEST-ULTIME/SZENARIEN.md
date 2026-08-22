@@ -90,7 +90,8 @@ nommés sont corrigés/re-mesurés, les réserves sont écrites avec leur motif.
 | 66 | **CLOS le 22.08** (PASS-JOUÉ, **8 clauses / 8**, **zéro défaut**, dont **1 RESERVE motivée**) ⟵ *corps en fin de ledger. Joué à l'écran sur `index-tdP2rsjq.js`, profil **Administrator** — le seul qui tienne les deux bouts de l'énoncé (la Planung qui annule, la Materialwirtschaft qui subit) — corrélation `P-K66-20260822-001`.* **OBJETS FABRIQUÉS ET RENDUS DANS LE MÊME TICK, CHOISIS POUR NE RIEN CROISER** : Baustelle `P-TEST66-STORNO` sur un jour **vide et futur** (Mi 26.08.26), article `P-TEST66-NACHBESTELL`, et un témoin QR sur `SH2 Scheibe` — les deux objets armés de la campagne vivent sur `P-TEST40-Kegel` et sont **re-mesurés intacts**. **DÉCISION + MOTIF** : Schicht montée **sans Mitarbeiter** — les cinq contrôles se lisent tous sur `b.mat[]` et `b.days[tag].status`, un homme y aurait ajouté Lohn/Bestätigung/Unterkunft/Fahrgemeinschaft à défaire sans rien prouver de plus. **① ATTRIBUER** : trois positions lues **à l'attribut** (`P-TEST40-Kegel · 2 · Mi · Ausgabe geplant` → `reserviert` ; `SH2 Scheibe · 1 · Mi · auf Baustelle` → `geliefert` ; `FINALTEST Funkgerät · 1 · Mi · Ausgabe geplant`), bannière **INCHANGÉE à (3)** — attribuer n'est pas annuler — et `VORSCHLÄGE DES RADARS` **(2)** : « Im Plan 2 vorgesehen, per QR erst 0 ausgegeben » — le plan compte un **besoin actif**. **LE GESTE** : `select.st-sel = Storniert`, la porte annonce son effet (« **Der Grund kommt in den Verlauf und in die Benachrichtigung** ») ; la cellule rend `P-TEST66-STORNO` **`STORNIERT`** et les trois positions sont **toujours là, valeur pour valeur**. **⑤ L'ALERTE APPELLE À AGIR, ET TRIE** : (3) « 2 brauchen eine Handlung » → **(5) « 3 brauchen eine Handlung »** — **+2 positions, +1 seule action** ; la cascade donne à chacune **sa suite ET son geste** : `RESERVIERUNG AUFGEHOBEN — WIEDER FREI` · `wchip slate` · **`Position entfernen`** (« der Bedarf besteht nicht mehr ») contre `BEREITS VOR ORT — ZURÜCKHOLEN ODER ANDERER BAUSTELLE ZUORDNEN` · `wchip red` · **`Rückgabe erfassen`** ; et **le bouton agit** — cliqué, la boîte **nomme sa cible** (`n°261`) et la cascade retombe **(6) → (5)**. **②③ AUCUNE CONSOMMATION, RIEN COMPTÉ COMME UTILISÉ — SUR TROIS PLANS** : *en pièces*, `25 / 4 / 0 / 600,00 €` et `P-TEST40-Kegel 10·4·6·3`, `SH2 Scheibe 37·–·37·6` **identiques avant et après** ; *en euros*, la phrase est à l'écran mot pour mot — **`120,00 € — Wert des betroffenen Materials … Nichts wird automatisch abgezogen.`**, chiffre **arithmétiquement exact** (seule position tarifée des six) et qui **suit les faits** (position retirée → sous-ligne disparue), pendant que `LAGERWERT` reste **600,00 €** ; *en actions*, `VORSCHLÄGE DES RADARS` **(2) → (0)** « Keine offenen Vorschläge — alles im grünen Bereich », 0 carte : une Schicht annulée n'a plus **aucun** besoin actif. **④ STOCK CORRIGÉ** : la réservation est libérée et nommée (`neueLage = verfuegbar`), la position `geliefert` **ne** l'est **pas** — le stock ne se corrige que là où il n'y avait qu'une promesse. **⑥ HISTORIQUE CONSERVÉ** : `136 Einträge` **avant et après**, mes lignes intactes, seule la cellule `ZEITPUNKT` gagne **`STORNIERT`** ; `MENGE` et `STATUS` **inchangés**. **⑦ RADAR DE RÉAPPROVISIONNEMENT — QUATRE POINTS** : (0) → **(1)** `Verfügbar 2 < Mindest 5 — fehlen 3 Stück` (chip **grau**, `Übernehmen · 3`) → **(1)** `fehlen 5 Stück` (chip **rot**, `Übernehmen · 5`) → **(0)** à `Bestand 5 = Mindest 5` — **la borne est `>=`** (égal au minimum n'est pas en dessous), la priorité suit la gravité, et les deux écrans citent **le même nombre**. **⑧ RADAR DE RETOUR** : le **(0)** initial est **vérifié juste** ligne par ligne (`seit 20.08` = 2 jours, `seit 22.08` = le jour même, aucune `⏰ ÜBERFÄLLIG`) ; puis Ausgabe réelle vers `P-TEST17-STORNO` (plan fini le 20.08) → **(1)** `SH2 Scheibe · 2 draußen … — **Einsatz laut Plan vorbei**`, `RÜCKGABEN OFFEN` (2)→(3) avec **`⏰ ÜBERFÄLLIG` sur ma seule ligne**, KPI `ÜBERFÄLLIG` 0→**1**, Vorschlag **rot** « 2 noch draußen — **Einsatz laut Plan beendet (2026-08-20)** » + `✓ Rückgabe-Prozess öffnen · 2` — **et jamais** « seit über 7 Tagen », alors que la position sort du jour même : contrôle négatif du seuil. **Les deux radars prouvés INDÉPENDANTS par isolation** (37→35 pour un Mindest de 6 : Nachbestell reste (0) quand Rückgabe passe à (1)). **SANTÉ** : console `error` `all:true` **0/0** · **6 994 `/rest/v1/`** = **6 904 `GET` · 90 `PATCH` · ZÉRO `POST`/`PUT`/`DELETE`**, **6 994 × [200]**, zéro 4xx/5xx ; verrous sans trou (`plan:week` **16→33**, `state:material` **182→188**, exactement là où le TEST 65 l'avait laissé). **SOL RENDU ET RE-MESURÉ APRÈS RECHARGEMENT COMPLET** : bannière (3)/2, `25 / 4 / 0 / 600,00 €`, radars **(0)**/**(0)**, `ECHTZEIT (30)`, `RÜCKGABEN OFFEN (2)`, `ÜBERFÄLLIG 0`, Vorschläge sans compteur, **zéro `P-TEST66`** ; **521 `GET`, zéro écriture** pendant la vérification ; et le compte du Verlauf **se boucle** (`tbody tr` = 136 = libellé, soit −3 positions de plan et +2 mouvements QR gardés pour toujours) | *aucun défaut nommé* | **RESERVE ⑧C** : la branche **« dehors depuis plus de 7 jours »** n'est pas jouée — `ausgabeBuchen` (`material/repository.js` **l. 338**) horodate par `new Date().toISOString()` **dans** l'écrivain et le formulaire n'offre **aucun** champ de date ; antidater aurait **écrit une fausse date en production** (même refus, même motif que la veille des 14 jours du TEST 65). **CONDITION DE SORTIE, avec sa date** : le témoin est **déjà armé et intact** — `P-TEST40-Kegel · T12-C · 3 · Alex Nguefack`, dehors depuis le 20.08 12:44, franchit sept jours le **27.08.2026 12:44**. **Deux constats adjacents non tranchés** : (a) `P2` — la boîte de suppression d'un **article d'inventaire** ne nomme **pas sa cible** (« Artikel wirklich aus dem Inventar entfernen? »), là où les trois autres boîtes destructrices du même tick nomment la leur — forme du `n°261` sur une porte qu'il n'avait pas visitée, dans un tableau de **25 corbeilles** ; (b) le motif d'un `Tagesstatus = Storniert` est **`(optional)`** (`Speichern` jamais `disabled`), quand le Storno d'une Ausgabe et le Fehlschlag l'exigent — l'énoncé n'exige rien là-dessus |
 | 67 | **CLOS le 22.08** (PASS-JOUÉ, **2 clauses / 2**, **zéro défaut**, **zéro RESERVE**) ⟵ *corps en fin de ledger. Premier TEST de la section **XI. UNTERKUNFT**. Joué à l'écran sur `index-tdP2rsjq.js`, profil **`🏠 Unterkunft`** — le profil dédié que Wilfrid a créé pour ce module (Wortlaut l. 2403-2420), choisi parce qu'il tient **les deux bouts de l'énoncé sans emprunter aucune autre porte** : le module écrit, le `Wochenplan` lit. Corrélation `P-K67-20260822-001`.* **LA PORTE EST EN LECTURE SEULE ET C'EST LA BONNE** : « 🔒 Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt », `select` de la colonne 🏠 relus **`disabled: true`** — or la clause ② demande de **VÉRIFIER** la colonne, pas de la setzen ; le **SETZEN** de (45bis) n'est **pas revendiqué** et reste au TEST 68. **① LES HUIT CHAMPS, CRÉÉS PUIS RELUS UN PAR UN** — `📍 Wredestr. 20, 67059 Ludwigshafen` · `🏗 P-TEST17-STORNO` (pris dans le `datalist` réel) · `0/3 BELEGT · 🛏 3 Plätze frei` · occupant `T4-MA-STORNO` · période relue aux deux `input[type=date]` `2026-08-20 → 2026-08-23` · `600,00 €/MONAT` · paiement · `📄 Vertrag 2026-08-01 → 2026-09-30`, **échéance confirmée sur une SECONDE surface** (`VERTRÄGE: FRIST IM BLICK` **1 → 2**). Le champ d'occupant s'intitule **« NAME (FREI ODER AUS DER LISTE) »** : Wortlaut (45) « les noms s'écrivent librement » **est à l'écran**. **LE PAIEMENT JOUÉ COMME UNE ÉCHELLE, PAS UN INTERRUPTEUR** : versement **250,00 €** → `SOLL 600,00 € · BEZAHLT 250,00 € · **TEILWEISE**` et la chip passe `600,00 € MIETE OFFEN` → **`350,00 €`** (600 − 250 **au centime**) ; puis **350,00 €** → `BEZAHLT 600,00 € · **BEZAHLT**`, chip **disparue** ; **les deux versements restent lisibles séparément et datés** (`250,00 € (2026-08-22)` + `350,00 € (2026-08-22)`) — le second **s'ajoute**, il n'écrase pas. KPI vérifiés **par le calcul** : `1/14 → 2/17` avec `11.76 % genutzt` (2/17 = 11.7647 %), `MIETE GESAMT` **2300 → 2900 €** (+600 exactement). **② LA COLONNE MAISON — DIFFÉRENTIEL À QUATRE POINTS, MESURÉ À `select.value`** (jamais à l'`innerText`, qui rend **toutes** les options ; et la liaison ligne↔homme est lue à `input[list="k2-manames"].value`, **pas déduite de l'ordre**). La table rend exactement les colonnes de (45bis) : `FUNKTION · GEMELDET ALS · ABGERECHNET ALS · 🏠 · 🚗`. Sujet `T4-MA-STORNO`, planifié **Mi 19.08 + Do 20.08**, dont la **seule** occupation préexistante est en **2027** : il porte donc **nativement** le contrôle négatif de l'énoncé. **A** (avant) Mi `—` / Do `—` → **B** (`VON = 20.08`) Mi **`—`** / Do **`🏠 P-TEST67-UNTERKUNFT`** → **B′** (`VON = 19.08`) Mi **allumé** / Do allumé → **A′** (`VON` restauré) Mi **`—`** / Do allumé. **La borne est au JOUR**, dans les deux sens, et **B′ prouve du même geste la clause (45)** « périodes modifiables après coup » — les `input[type=date]` sont `readOnly:false`, et le `2026-08-19` a **survécu à une navigation complète** : écriture, pas état React effondré. **« PAS UN LOGEMENT D'AILLEURS », PROUVÉ TROIS FOIS DONT DEUX SANS RIEN ÉCRIRE** : ① `🏠 P-TEST49-Unterkunft` (occupations **2027**) est **dans la liste d'options des quatre cellules** et **jamais** sélectionnée — une maison où l'homme est inscrit, mais pas ces jours-là, reste muette ; ② `T14-MA-B`, **même Kasten, mêmes deux jours**, rend `P-TEST51-LEER-OHNE-BAUSTELLE` le **Mi** et `P-TEST51-TEILBELEGT` le **Do**, parce que ses occupations réelles sont `19.08→19.08` et `01.08→31.12` — **un même homme, deux jours consécutifs, deux maisons, chaque fois celle qui couvre ce jour exact** : l'énoncé rendu par la production elle-même, et ces cellules sont **immobiles sur les quatre états** ; ③ l'identité est un **`uuid`** (`7421534e-…`), pas un nom. **CORROBORATION GRATUITE SUR DONNÉES PRÉEXISTANTES** : trois maisons portaient un occupant nommé et **une seule** comptait `1/4` — `P-TEST49` (2027) **0/4**, `LEER-OHNE-BAUSTELLE` (19.08→19.08, révolue) **0/4**, `TEILBELEGT` (01.08→31.12) **1/4** : la règle de période est tenue par **deux consommateurs indépendants**. **SANTÉ** : console `error` `all:true` **0/0** · **3 283 `/rest/v1/`** = **3 263 `GET` · 20 `PATCH` · ZÉRO `POST`/`PUT`/`DELETE`**, **3 283 × [200]**, zéro 4xx/5xx ; **les 20 écritures se comptent** : **6 `state:unterkunft`** = exactement mes six actes métier, **6 `eventlog` + 6 `eventlog_archiv`** (une trace par acte), 1 `notifv2`, 1 `dispoprofiles` — **aucune écriture orpheline, aucun acte sans trace**. **LA BOÎTE DE SUPPRESSION EST UNE PORTE MODÈLE** : elle **nomme sa cible** et annonce sa portée avant le geste (**`n°261` repayé** sur une porte non visitée), elle **exige un motif dont la garde est un `trim`** (vide → `disabled:true` ; **trois espaces + mot `LÖSCHEN` correct → toujours `disabled:true`** ; motif réel → `false`) — **troisième porte** à porter cette garde après TEST 64 et TEST 65 — et elle annonce que **« Verträge & Zahlungen bleiben lesbar — sie sind Buchhaltung »** (à re-mesurer au TEST 69, dont c'est une clause). **Le contraste avec la RESERVE ⓑ du TEST 66 se resserre** : la boîte muette est celle de l'**article d'inventaire**, pas une faiblesse générale. **SOL RENDU ET RE-MESURÉ APRÈS RECHARGEMENT COMPLET** : `1/14 · 13 frei · 7.14 % · 92.86 %`, `2300,00 €`, `2300,00 €`, `FRIST 1`, `OPTIMIERUNG (7)`, `FRISTEN (8)`, `UNTERKÜNFTE (4)`, **zéro `P-TEST67`** ; colonne 🏠 revenue **cellule par cellule**, et le nombre d'options retombé **6 → 5** (aucune référence orpheline) ; **277 `GET`, zéro écriture** pendant toute la vérification | *aucun défaut nommé* | **AUCUNE RESERVE** — toutes les portes de l'énoncé sont jouables sous le profil du module, et toutes sont jouées. **Constat adjacent mesuré, soupçonné, puis DÉGONFLÉ PAR SA PROPRE VÉRIFICATION** : `LEERSTAND (BEZAHLT, UNBEWOHNT)` rend **la totalité du loyer** (2300 puis 2900 €) pendant que le KPI voisin compte 2 têtes logées. Lecture du code **avant de nommer** : `UnterkunftUebersicht.jsx` l. 99-103 porte la décision écrite en toutes lettres — le montant est celui du **MOIS** (`aufteilungJeBaustelle`), `sollIstLeerstand` ne donne **délibérément** que les pourcentages, **d'aujourd'hui**, « pour que deux chiffres d'argent ne divergent pas » ; et l'égalité exacte avec le loyer total est la branche `anteil: 1` (`logic.js` l. 825) faute de `Zuordnung`. **Aucun défaut, aucun `n<NNN>`** ; reste une question de **libellé** (« UNBEWOHNT » au-dessus d'un montant d'imputation) posée à la file sur le terrain du **TEST 69** |
 | 68 | **CLOS le 22.08** (PASS-JOUÉ, **1 clause qui est une DISJONCTION — et les DEUX branches jouées**, **zéro défaut**, dont **1 RESERVE motivée**) ⟵ *corps en fin de ledger. Joué à l'écran sur `index-tdP2rsjq.js`, profil **`🧭 Einsatzleitung`** — le seul dont la portée déclarée tient les deux bouts de la phrase (« Cockpit · **Planung** · Bilanz · **Unterkunft & Fahrgemeinschaft** »), et sous lequel le `select` 🏠 est relu **`disabled: false`** là où le TEST 67 l'avait trouvé `disabled: true` : **la dette du SETZEN (45bis) est payée ici**. Corrélation `P-K68-20260822-001`.* **⓪ LA PRODUCTION PORTAIT DÉJÀ LA MOITIÉ DE L'ÉNONCÉ, GRATUITEMENT** : `T14-MA-B`, **vrai salarié**, planifié Do 20.08 sur `P-TEST17-STORNO` avec un logement rattaché à `T12-D-APRES`, rend au `title` `🏠 P-TEST51-TEILBELEGT · … · Baustelle: T12-D-APRES · … · **⚠ Unterkunft gehört zu einer anderen Baustelle**` — et **la contre-épreuve est un jour plus tôt**, Mi 19.08, où `LEER-OHNE-BAUSTELLE` (`Baustelle: —`) rend **zéro ⚠**, parce que `unterkunftPasstZuBaustelle` (`logic.js` l. 745-750) tolère explicitement l'inconnue. **① LA PORTE REFUSE LE GESTE SUR UN VRAI SALARIÉ, ET NOMME SON MOTIF** — toasts captés par observateur posé **avant** le geste : `⛔ T14-MA-B kann nicht eingeplant werden — **Urlaub genehmigt · 24.08.26 – 28.08.26**, …` (Mi 26.08) puis, hors congé, la **même phrase sans le congé** (Sa 29.08) ; mesuré **à l'attribut** : `T14-MA-x` est accepté, `T14-MA-B` retombe à `"T14-MA-"` sur trois tentatives (caret vérifié à `selectionStart: 7`) — c'est `zellenEntscheidung` l. 3062-3072 qui rend `erlaubt:false`, pas un caractère perdu. **Et la porte est fermée pour TOUT LE MONDE** : `Planungs-Assistent … **69 von der Planungs-Tür gesperrt**` — **69 sur 69**. **② TERRAIN ENTIÈREMENT FABRIQUÉ, PAR LA ROUTE QUE LE WORTLAUT (45) OUVRE** (« les noms s'écrivent librement ») : `P-TEST68-MANN` (nom libre — l'écran l'assume : `Planungsqualität · **1 × Kein Mitarbeiter mit diesem Namen**`), `P-TEST68-HAUS` **🏗 P-TEST68-A**, `P-TEST68-HAUS2` **🏗 P-TEST68-B**, et **deux Kästen le MÊME jour** (Sa 29.08, vide, futur, hors congé) — c'est ce qui rend le mot « déplacer » littéral. **③ DIFFÉRENTIEL À QUATRE POINTS, MESURÉ AU `select`, AU `title`, AU `chip` ET À LA COULEUR CALCULÉE** : **A** (Kasten `P-TEST68-A`) `Baustelle: P-TEST68-A` → **aucun `⚠`, aucun `span.wchip`** ; **B** (déplacé en `P-TEST68-B` : `edp-del ×` puis `+ Mitarbeiter`, **rien d'autre n'a bougé**) → **chip VISIBLE `⚠ P-TEST68-A`** (il **nomme** la Baustelle du logement) **+ bordure `rgb(176,137,60)` + `title` `⚠ Unterkunft gehört zu einer anderen Baustelle`** — **trois surfaces, pas un survol** ; **C** SETZEN 🏠 = `HAUS2` → toast **`Unterkunft gesetzt ✓`**, chip **`null`**, bordure **ambre → vert `rgb(62,122,76)`**, `Baustelle: P-TEST68-B` ; **A′** ramené en `P-TEST68-A` → le chip **change de nom**, **`⚠ P-TEST68-B`** — il **relit le fait**, il ne récite pas le geste. **LES DEUX BRANCHES DE LA DISJONCTION SONT DONC JOUÉES, PAS UNE** : « signale » en B/A′, « met à jour l'affectation » en C — et **(45bis) « ferme proprement la période couvrante d'un autre logement » est vérifié DANS LE MODULE**, occupation par occupation aux `input[type=date]` : `P-TEST68-HAUS` **perd toute ligne d'occupant** (`🛏 2 Plätze frei`, table `WER` absente) pendant que `P-TEST68-HAUS2` **gagne `P-TEST68-MANN · 2026-08-29 → 2026-08-29`**. **④ CE QUI N'A PAS BOUGÉ, ET POURQUOI CE N'EST PAS UN OUBLI** : la bannière `Unterkunft-Fälle` (`0 · 3× nicht beurteilbar`, dont le `title` **nomme les trois** et dit pourquoi) est **immobile** — `App.jsx` l. 4322-4334 ne compte que `stufe==="fehlt"` et `"pruefung"` ; `"andere_baustelle"` n'est ni l'un ni l'autre. Le signal vit **dans la cellule**, à l'endroit du fait. Posé `P2`, **pas nommé défaut** : aucune clause ne l'exige. **⑥ UN GESTE DESTRUCTEUR VISÉ SUR UN OBJET RÉEL, ARRÊTÉ AVANT L'IRRÉVERSIBLE** : le bouton porte `title="Schicht löschen"` mais ouvre `🗑 **Baustelle wirklich vollständig löschen?** · **T12-D-APRES** · **2** · Baustellenkasten · Material/QR · Rückgaben · LN · Dateien · … · **betrifft die ganze Anwendung**`. **Le `2` décide** : mon Kasten neuf était le premier, il y en avait **un second, réel**. **`Abbrechen`**, renommage en `P-TEST68-TEMP` (la boîte annonce alors **`1`**), puis suppression de celui-là. **Aucun `n<NNN>` : la suppression n'a PAS été jouée, délibérément.** File `P1`. Au crédit de la porte : elle nomme sa cible, énumère sa portée, avertit et exige `LÖSCHEN` — c'est ce qui m'a permis de voir le `2` **avant** le geste (`n°261` tenu). **SANTÉ** : console `error` `all:true` **0 erreur / 0 avertissement** ; balayage de vérification **301 `/rest/v1/` · 301 `GET` · 301 × `[200]` · ZÉRO écriture, zéro 4xx/5xx**. **SOL RENDU ET RE-MESURÉ APRÈS RECHARGEMENT COMPLET** : `1/14 · 13 frei · 7.14 % · 92.86 %`, `2300,00 €`, `2300,00 €`, `FRIST 1`, `OPTIMIERUNG (7)`, `FRISTEN (8)`, `UNTERKÜNFTE (4)` et les **quatre occupations réelles relues date pour date** ; `KW 34` **identique au boot, cellule pour cellule** ; `KW 35` Mi→So vides ; **`P-TEST68` = 0 occurrence** partout | *aucun défaut nommé* | **RESERVE (unique) — le déplacement d'un salarié RÉEL est injouable, et le motif est MESURÉ, pas supposé** : `69 von der Planungs-Tür gesperrt`, refus nommant `Ausbildungs- & FIT-Zertifikate (fehlt) · Aufenthaltstitel (fehlt) · Arbeitserlaubnis (fehlt) · Psychologische Untersuchung (fehlt)`. **Ce que la RESERVE ne couvre PAS** — et pourquoi le TEST est `PASS-JOUÉ` et non `RESERVE` : la règle éprouvée ne regarde **ni contrat ni certificats**, elle compare `unterkunft.baustelle` au titre du Kasten pour **quiconque** occupe la ligne, et elle est vérifiée **sur un vrai salarié** au point ⓪. Le nom libre a joué le **mouvement** ; `T14-MA-B` prouve que la **règle** ne lui est pas réservée. **CONDITION DE SORTIE** : qu'un seul Mitarbeiter franchisse la porte (ses quatre justificatifs aux Stammdaten) — le jour où `⛔ <69` s'affiche, ce TEST se rejoue en quatre gestes sans rien fabriquer. ⚠ **UNE DETTE DE MESURE, AVOUÉE** : le compteur réseau est remis à zéro par la navigation et j'ai rechargé **avant** de le lire — **le décompte des écritures du tick est perdu**, et je refuse de le reconstituer de mémoire ; restent la **liste nommée** de mes actes et le sol rendu à l'identique. **Leçon : lire le réseau AVANT le rechargement final.** |
-| 69..100 | *non entamés* | — | |
+| 69 | **CLOS le 22.08** (PASS-JOUÉ, **4 clauses / 4**) ⟵ *corps en fin de ledger. Mesure sur `index-Bc7UpOiu.js`, verdict sur `index-CyWAOw5y.js`, profil **`🏠 Unterkunft`**, corrélation `P-K69-20260822-001`.* **① DÉTECTION, chaque signal recalculé à la main** : `leer — 800,00 €/Monat für niemanden` · `1/4 belegt — 1000,00 € je Kopf · 750,00 €/Monat für 3 leere Plätze` (1000÷1 ✔, 1000×3/4 ✔) · `nutzlos — leer und ohne aktive Baustelle` · `Vertrag endet in 24 Tagen (2026-09-15)` (22.08→15.09 ✔, fenêtre réglée **60** lue à l'écran) · `kündbar bis 2026-10-01 (40 Tage)` (31.10−30 ✔). **② LE CONTRAT PAS COMMENCÉ NE COÛTE RIEN** : `P-TEST49`, fiche `900 €/Monat`, contrat **2027-02-01→2027-03-31** — **aucune** ligne `€/MONAT` sur la carte, **absent** de tous les constats en euros, et `MIETE GESAMT 2300,00 €` = 800+500+1000 **sans elle** (le `n°150` tenu en production). **③ VERTRÄGE & ZAHLUNGEN joué de bout en bout** sur un terrain fabriqué : Soll `700,00 €/MONAT` (600 Miete + 100 NK), préavis `✂ KÜNDBAR BIS 2026-10-01`, plan → 3 échéances `ÜBERFÄLLIG`, puis `BEZAHLT` (700), `TEILBEZAHLT` (300 → différence **400,00 €**), retard maintenu. **RÉSERVE DU TEST 67 LEVÉE** : le champ `BETRAG €` repropose **`400`**, lu à `input.value`, pas le Soll entier. **④ UN CONTRAT NE SE SUPPRIME PAS** : **zéro** bouton corbeille sur les **20** boutons de l'onglet, `Beenden` **`[disabled]`** sans motif, et après le geste `BEENDET · 📆 …→2026-08-22`, `VERTRÄGE (5)` inchangé, table des paiements **intacte**, dettes toujours au panneau. **ZÉRO `DELETE`** sur 1876 appels. **SOL RENDU** : `1/14 · 7.14 % genutzt`, `2300,00 €`, `OPTIMIERUNG (7)` — identique au boot. Console **0**, réseau **1876 × `[200]`**, 15 écritures toutes `PATCH app_state` | **n327 ✔** *(le KPI `LEERSTAND` annonçait **2300,00 €** = 100 % de la location pendant que le KPI voisin comptait une tête et que le panneau chiffrait la même vacance **750,00 €** ; corrigé, déployé, rejoué → **2043,55 €**, différentiel **A→B₁→B₂→A′** avec SOLL prédit avant chaque mesure)* · **n328 ✔** *(la boîte « Vertrag beenden? » nommait `3a50c3f4-…` ; corrigée, elle dit désormais `P-TEST69-VERTRAG · P-TEST69-VERMIETER-2`, les mêmes mots que la carte, et c'est bien ce contrat-là qui s'est arrêté)* | **2 RESERVE** : ⓐ `P3` la boîte porte `🗑` sur des gestes qui ne détruisent rien (`frage()` sert toute l'app) ; ⓑ `P2` « 800,00 € JE KOPF » sur une maison à **0** occupant — un ratio sans dénominateur, famille du `n°97`. **+1 dette écrite** : la boîte `Zuordnung beenden` est corrigée et prouvée **au banc**, **pas rejouée à l'écran** (aucune Zuordnung vivante au parc) |
+| 70..100 | *non entamés* | — | |
 
 **CE QUE CETTE TABLE A TROUVÉ.** La campagne se croyait au TEST 43. Elle est en
 réalité au **TEST 15** : deux TESTs ont été dépassés sans que leur dernière
@@ -34587,3 +34588,258 @@ la leçon du tick précédent est tenue.
 (clause 40), **jamais écrit** ; **aucune ligne ouverte dans `FRAGEN-WILFRID.md`** —
 aucune unité ne s'est arrêtée faute de règle, les deux questions de sens vivent
 en `RESERVE` dans la file, à leur place.
+
+---
+
+# TEST 69 — LOGEMENT INUTILE, VERTRÄGE ET ZAHLUNGEN
+
+**VERDICT : `PASS-JOUÉ` — 4 clauses / 4, jouées à l'écran en production.**
+**DÉFAUTS : `n°327` et `n°328`**, nommés, corrigés, déployés, **rejoués**.
+**RÉSERVES : 2**, écrites avec leur motif et leur condition de sortie.
+
+Énoncé lu **verbatim** (`docs/TEST-ULTIME-COMPLET.md` l. 981-991) : « Teste la
+détection : vide · sous-utilisé · sans chantier · contrat bientôt fini — chaque
+signal chiffré et exact. Un logement dont le contrat **n'a pas commencé** ne
+coûte rien aujourd'hui. Teste l'onglet Verträge & Zahlungen : loyer dû, payé,
+en retard, préavis — et qu'un contrat ne se supprime pas, il se termine et
+reste lisible. »
+
+Wortlaut **lu, jamais écrit** : **clause 22, grand scénario n°17 « Unterkunft
+inutile »** — « besoin Unterkunft diminue / maison sous-occupée ou vide /
+alerte », **mais** « contrat non supprimé / coût réel reste visible ».
+
+**MESURE** : `index-Bc7UpOiu.js` · **VERDICT** : `index-CyWAOw5y.js` · profil
+**`🏠 Unterkunft`** (« Unterkünfte · Belegung & Kapazität · Verträge &
+Zahlungen · Leerstand »), corrélation `P-K69-20260822-001`.
+
+---
+
+## ① LA DÉTECTION — CHAQUE SIGNAL CHIFFRÉ, ET L'ARITHMÉTIQUE REFAITE À LA MAIN
+
+Panneau « KOSTET FÜR NICHTS · OFFENE MIETEN · FRISTEN », relu au DOM :
+
+| signal | ce que l'écran écrit | vérification |
+|---|---|---|
+| **vide** | `P-TEST51-LEER-OHNE-BAUSTELLE: leer — 800,00 €/Monat für niemanden` | 0 tête sur 4 places, loyer 800,00 € ✔ |
+| **vide** | `P-TEST51-FRIST-NAH: leer — 500,00 €/Monat für niemanden` | 0 tête sur 2 places ✔ |
+| **sous-utilisé** | `P-TEST51-TEILBELEGT: 1/4 belegt — 1000,00 € je Kopf · 750,00 €/Monat für 3 leere Plätze` | 1000 ÷ 1 = **1000,00 €** ✔ · 1000 × 3/4 = **750,00 €** ✔ |
+| **sans chantier** | `P-TEST51-LEER-OHNE-BAUSTELLE: nutzlos — leer und ohne aktive Baustelle (800,00 €/Monat)` | fiche sans `Baustelle`, et la maison est vide ✔ |
+| **contrat bientôt fini** | `P-TEST51-FRIST-NAH: Vertrag endet in 24 Tagen (2026-09-15)` | 22.08 → 15.09 = **24 jours** ✔, fenêtre réglée **60** (lue à l'écran, panneau `REGELN`) ✔ |
+| **préavis** | `P-TEST69-VERTRAG — kündbar bis 2026-10-01 (40 Tage)` | 31.10 − 30 j = **01.10** ✔ · 22.08 → 01.10 = **40 jours** ✔ |
+
+Le seuil de sous-occupation est lui aussi **réglé, pas codé** : `📉 Warnung
+unterbelegt unter: 50 %` — et `1/4 = 25 %` tombe bien dessous. Les trois seuils
+du module vivent au même endroit (`⚙ REGELN`) : `Bedarf ab Entfernung: fern`,
+`Warnung unterbelegt unter: 50 %`, `Vertragswarnung Tage vorher: 60`.
+
+**UN SIGNAL N'ÉTAIT PAS EXACT, ET C'EST LE DÉFAUT `n°327`** — voir ③.
+
+## ② LE CONTRAT QUI N'A PAS COMMENCÉ NE COÛTE RIEN — VÉRIFIÉ SUR PIÈCE
+
+`P-TEST49-Unterkunft` porte, dans sa fiche, `kostenMonat: 900` et un contrat
+**`2027-02-01 → 2027-03-31`** (relu à l'état de la page). Au 22.08.2026 :
+
+- sa carte n'affiche **AUCUNE** ligne `€/MONAT` — les quatre autres maisons en
+  ont une ;
+- elle n'apparaît dans **aucun** constat de gaspillage **en euros** (ni `LEER`,
+  ni `NUTZLOS`, ni `MIETE OFFEN`) ;
+- le total `MIETE GESAMT / MONAT` vaut **2300,00 €** = 800 + 500 + 1000 :
+  **les 900,00 € de 2027 n'y sont pas** ;
+- elle apparaît en revanche en `KRITISCH LEER · 4 Plätze, niemand
+  untergebracht` — c'est de la **capacité**, pas de l'argent, et c'est juste.
+
+C'est le **`n°150`** (« une Miete avant le contrat ») tenu **en production**,
+mesuré et non supposé.
+
+## ③ DÉFAUT `n°327` — LA MAISON HABITÉE ÉTAIT DÉCLARÉE VIDE EN ARGENT
+
+**Famille (ii) — une valeur que personne ne lit.**
+
+Sur la MÊME rangée de KPI, au même instant (`index-Bc7UpOiu.js`) :
+
+```
+KAPAZITÄT GESAMT                 1/16 · 15 frei · 6.25 % genutzt · 93.75 % leer
+MIETE GESAMT / MONAT             3000,00 €
+LEERSTAND (BEZAHLT, UNBEWOHNT)   3000,00 €     ← 100 % de la location
+```
+
+…et douze lignes plus bas, sur la maison qui porte justement cette tête :
+`P-TEST51-TEILBELEGT: 1/4 belegt … 750,00 €/Monat für 3 leere Plätze`.
+**Deux chiffres d'argent pour la même vacance, sur le même écran** — 750,00 €
+au panneau, 1000,00 € au KPI. C'est exactement ce que le commentaire du KPI
+(`UnterkunftUebersicht` l. 99-103) déclarait interdit.
+
+**LA CAUSE, MESURÉE.** L'`AUDIT G05` avait tranché qui répond à « combien de
+têtes dorment ici » : les Zuordnungen quand il y en a, les **Belegungen**
+legacy sinon — `koepfeAm` (l. 48-60) et `kapazitaetsBilanz` (l. 584) portent ce
+repli. Le modèle §13 des **euros** ne l'a jamais reçu : `aufteilungJeBaustelle`
+ne regardait que les Zuordnungen. Or le parc n'a **qu'une** Zuordnung, et elle
+est `beendet:true` sur une **autre** maison : le modèle euros voyait donc un
+parc **entièrement vide**, pendant que le modèle têtes comptait un homme.
+
+**LE CORRECTIF — UNE SEULE AUTORITÉ.** `aufteilungJeBaustelle` reçoit le MÊME
+repli, et le calcul des nuits-places est écrit **une seule fois** (`quoteVon`)
+pour les deux branches. **CE QUI NE BOUGE PAS, ET C'EST VOULU** : `teile` reste
+vide — seule une Zuordnung porte une Baustelle, et on ne répartit pas un euro
+sur un chantier qu'aucune donnée ne nomme. `statistik/sammler.js` (l. 336-347)
+ignore d'ailleurs cette branche et impute le Soll **entier** au chantier de la
+fiche : **aucun euro ne se déplace dans la Statistik**, et le banc l'assied
+(assertions ⑩ et ⑪, MONEY vérifié au centime dans les deux sens).
+
+**LE VERDICT, SUR `index-CyWAOw5y.js`** :
+
+```
+MIETE GESAMT / MONAT             2300,00 €   ·  71,88 € pro Mitarbeiter und Nacht
+LEERSTAND (BEZAHLT, UNBEWOHNT)   2043,55 €      (était 2300,00 €)
+```
+
+`2043,55 = 793,55 + 500,00 + 750,00`. Et le KPI dit **enfin le même 750,00 €**
+que le panneau douze lignes plus bas. Le `71,88 €` est **neuf** :
+`kostenProNacht` n'avait **aucun** dénominateur (`naechtePlaetze` valait 0 pour
+tout le parc) et ne s'affichait pas ; `2300 ÷ 32 nuits = 71,875 → 71,88 €` ✔.
+
+**DIFFÉRENTIEL A → B₁ → B₂ → A′**, terrain **entièrement fabriqué**
+(`P-TEST69-VERTRAG`, 2 places) — **le SOLL a été calculé AVANT chaque mesure** :
+
+| état | geste | `MIETE GESAMT` | `LEERSTAND` prédit | `LEERSTAND` lu | `KAPAZITÄT` |
+|---|---|---|---|---|---|
+| **A** | — | 2300,00 € | 2043,55 € | **2043,55 €** ✔ | 1/16 |
+| **B₁** | contrat 700 €/mois sur une maison **vide** | 3000,00 € | 2043,55 + 700 = 2743,55 € | **2743,55 €** ✔ | 1/16 |
+| **B₂** | un homme logé **10 nuits** (22.08→31.08) sur 2 places | 3000,00 € | 2043,55 + 700×(1 − 10/62) = 2630,65 € | **2630,65 €** ✔ | **2/16** |
+| **A′** | contrat terminé, maison mise `Beendet` | 2300,00 € | 2043,55 € | **2043,55 €** ✔ | **1/14** |
+
+Le `pro Mitarbeiter und Nacht` suit la même mécanique : `93,75 €` (3000/32) en
+**B₁**, `71,43 €` (3000/42) en **B₂**, `71,88 €` (2300/32) en **A′**.
+**Le KPI lit le FAIT, il ne récite pas une forme.**
+
+## ④ L'ONGLET VERTRÄGE & ZAHLUNGEN — DÛ, PAYÉ, EN RETARD, PRÉAVIS
+
+Terrain fabriqué : maison `P-TEST69-VERTRAG` (2 places, aucun loyer de fiche),
+contrat `P-TEST69-VERMIETER`, `2026-06-01 → 2026-10-31`, Miete **600**,
+Nebenkosten **100**, Kündigungsfrist **30 Tage**.
+
+- **le dû** : la carte annonce **`700,00 €/MONAT`** — la règle que l'écran
+  s'énonce lui-même (« Sein Betrag (Miete + Nebenkosten) macht das Soll des
+  Monats ») est tenue au centime ;
+- **le préavis** : **`✂ KÜNDBAR BIS 2026-10-01`**, infobulle relue au DOM
+  `Kündigungsfrist: 30 Tage` ;
+- `📅 Zahlungsplan bis heute` → **trois** échéances, `2026-06`, `2026-07`,
+  `2026-08`, **700,00 €** chacune, toutes **`ÜBERFÄLLIG`** (échéance au 1er du
+  mois, on est le 22) ;
+- **le payé** : `2026-06` → 700 € → `SOLL 700,00 € · IST 700,00 € · DIFFERENZ —
+  · BEZAHLT`, et le bouton `💶 erfassen` **disparaît** : il ne reste rien à
+  encaisser ;
+- **le partiel** : `2026-07` → 300 € → `700,00 € · 300,00 € · 400,00 € ·
+  TEILBEZAHLT` ;
+- **le retard tient** : `2026-08` reste `ÜBERFÄLLIG · 700,00 € offen`.
+
+**LA RÉSERVE DU TEST 67 EST LEVÉE.** Elle demandait si le champ `BETRAG €`
+repropose le SOLL entier après un versement partiel. Boîte rouverte sur
+`2026-07` après les 300 € : **`input.value` = `400`** — le RESTE, pas le Soll.
+Lu à la **valeur du champ**, jamais à l'`innerText` (piège de la LEÇON).
+
+## ⑤ UN CONTRAT NE SE SUPPRIME PAS — ET LA PREUVE EST STRUCTURELLE
+
+- **ZÉRO corbeille dans tout l'onglet** : les **20** boutons du `main` ont été
+  relevés au DOM, **aucun** ne porte `🗑` ni « löschen ». La seule sortie d'un
+  contrat est `⏹ Vertrag beenden`. La promesse affichée en tête (« Ein Vertrag
+  wird nie gelöscht — er wird beendet und bleibt lesbar ») n'est pas une phrase :
+  c'est l'état du DOM.
+- **Le motif est obligatoire AVANT le geste** : le bouton `Beenden` est relu
+  **`[disabled]`** tant que `Grund (Pflicht)` est vide.
+- **Après le geste** : `BEENDET`, terme **coupé au jour du geste**
+  (`📆 2026-06-01 → 2026-08-22`), `VERTRÄGE (5)` **inchangé** — rien n'a
+  disparu — et **la table des paiements intacte** : `2026-06 BEZAHLT`,
+  `2026-07 TEILBEZAHLT · 400,00 € offen`, `2026-08 ÜBERFÄLLIG · 700,00 €`.
+- **Les dettes survivent au contrat** : le panneau de l'Übersicht continue
+  d'écrire `TEILBEZAHLT · P-TEST69-VERTRAG · 2026-07: 400,00 € offen` et
+  `ÜBERFÄLLIG · P-TEST69-VERTRAG · 2026-08: 700,00 € offen` **après** la fin du
+  contrat. C'est de la comptabilité, elle ne s'efface pas avec l'engagement.
+- **Aucun `DELETE` au réseau** de tout le tick — vérifié sur les 1876 appels.
+
+C'est le Wortlaut 22 tenu mot pour mot : « contrat non supprimé · coût réel
+reste visible ».
+
+## ⑥ DÉFAUT `n°328` — LA PORTE PROMETTAIT DE NOMMER SA CIBLE ET RÉCITAIT UNE UUID
+
+En jouant ⑤, la boîte de `⏹ Vertrag beenden`, relue au DOM :
+
+```
+🗑 · Vertrag beenden? · 3a50c3f4-b32e-4989-8c41-c8c22f11fd6d ·
+Der Vertrag bleibt dokumentiert — nur die Laufzeit endet. · Grund (Pflicht)
+```
+
+**Cinq contrats à l'écran, dont trois portant la même mention `BEENDET ·
+1,00 €/MONAT`** : rien ne disait lequel allait s'arrêter. Quinze centimètres
+plus haut, la carte du même contrat s'annonçait pourtant
+`📄 P-TEST69-VERTRAG · P-TEST69-VERMIETER`.
+
+**Famille (ii).** `text: v.name || v.id` visait un champ que le type **ne porte
+pas** : le dépôt écrit `{ id, unterkunftId, partner, von, bis, betrag, … }` et
+aucun `name`. **La branche identifiant était donc la SEULE atteignable** — pas
+un cas dégradé, le cas normal, à chaque fois, depuis toujours. Le banc mesure
+`Object.keys(v)` sur l'objet **réellement persisté** par le dépôt : c'est une
+mesure, pas une hypothèse.
+
+**BALAYAGE DE FAMILLE, MÊME COMMIT** — les trois `text: X.name || X.id` du dépôt :
+`UnterkunftVertraege` (Vertrag, sans `name`) **corrigé** ; `UnterkunftZuordnungen`
+(Zuordnung, sans `name`) **corrigé** ; `UnterkunftHaeuser` (Unterkunft, **avec**
+`name`) **laissé tel quel, il est correct** — le défaut n'est pas le repli,
+c'est le repli sur un type qui ne porte pas le champ. **Quatrième occurrence,
+même racine** : l'avis « Unterkunft-Vertrag beendet » nommait le seul `partner`
+et retombait sur l'UUID quand il est vide — mesuré au rouge-avant du banc :
+`604f151d-f1e5-4990-83b0-f89a8cf8448f: beendet zum 2026-08-22.`
+
+**VERDICT REJOUÉ, `index-CyWAOw5y.js`** : la même boîte dit désormais
+`Vertrag beenden? · P-TEST69-VERTRAG · P-TEST69-VERMIETER-2 · Der Vertrag
+bleibt dokumentiert…`, **les mêmes mots que la carte** (une seule autorité, lue
+par les deux). **Et le libellé tient sa promesse** : c'est bien ce contrat-là
+qui est passé `BEENDET · 📆 2026-08-01 → 2026-08-22`, son voisin
+`· P-TEST69-VERMIETER` restant intact avec ses propres dates et sa table de
+paiements. `VERTRÄGE (6)`, rien de supprimé.
+
+## ⑦ SOL RENDU, CONSOLE, RÉSEAU
+
+**A′ mesuré après le dernier geste** : `KAPAZITÄT 1/14 · 13 frei · 7.14 %
+genutzt · 92.86 % leer` — **identique au relevé d'ouverture du tick** ;
+`MIETE GESAMT 2300,00 €` ; `LEERSTAND 2043,55 €` ; `71,88 € pro Mitarbeiter und
+Nacht` ; `VERTRÄGE: FRIST IM BLICK 1` ; `OPTIMIERUNG (7)` — le même compte
+qu'au boot. Le panneau de gaspillage est **mot pour mot** celui du boot, **plus**
+les deux dettes `P-TEST69` qui sont la preuve de ⑤.
+
+**Console** `error`, `all: true` : **0 erreur, 0 avertissement**.
+**Réseau** : **1876 appels `/rest/v1/`**, **1876 × `[200]`**, **zéro 4xx/5xx**,
+dont **15 écritures**, toutes `PATCH app_state` — exactement mes gestes — et
+**zéro `DELETE`**. Lecture réseau faite **avant** tout rechargement final.
+
+## ⑧ LES DEUX RÉSERVES DE CE TEST
+
+**ⓐ `P3` — la boîte porte `🗑` sur des gestes qui ne détruisent rien.** Relevé
+au DOM : `🗑 · Gezahlter Betrag €?` et `🗑 · Vertrag beenden?`. L'icône par
+défaut de `lib/frage.js` annonce une destruction là où le module promet
+exactement l'inverse (« bleibt dokumentiert »). **Non corrigé ce tick** :
+`frage()` sert toute l'application, et changer son pictogramme par défaut
+dépasse le périmètre du TEST 69. **Condition de sortie** : un axe qui relève
+tous les appels de `frage()` et décide de l'icône par acte.
+
+**ⓑ `P2` — « 800,00 € JE KOPF » sur une maison où personne ne dort.** La carte
+de `P-TEST51-LEER-OHNE-BAUSTELLE` affiche `0/4 BELEGT` **et** `800,00 €/MONAT ·
+800,00 € JE KOPF` : `kostenJeKopf` rend le montant **entier** quand le
+dénominateur est nul. Le panneau, lui, dit juste (`leer — 800,00 €/Monat für
+niemanden`). C'est la famille du `n°97` (« on dit ce qu'on compte ») sur un
+ratio **sans dénominateur**. **Non corrigé ce tick** : deux défauts y sont déjà
+nommés et corrigés, et celui-ci mérite son propre rouge-avant et son propre
+balayage (tous les « je Kopf »/« pro Kopf » du dépôt). **Condition de sortie** :
+le nommer `n<NNN>`, balayer les ratios à dénominateur nul, corriger, rejouer.
+
+## ⑨ CE QUE JE N'AI PAS PROUVÉ, ET QUE JE NE REVENDIQUE PAS
+
+- La boîte de `⏹ Zuordnung beenden` a été **corrigée et prouvée au banc**
+  (assertions ④ et ⑨ du `n328`), mais **pas rejouée à l'écran** : aucune
+  Zuordnung vivante n'existe dans le parc (la seule est `beendet:true`), et en
+  fabriquer une pour ce seul libellé sortait du périmètre du TEST 69. **La
+  ligne est en file `P2`**, elle se paie en créant une Zuordnung `P-*` et en
+  ouvrant sa boîte.
+- Le statut `Beendet` posé sur `P-TEST69-VERTRAG` est **réversible** (un
+  `select`), il n'a rien détruit. La maison et ses deux contrats **restent** au
+  dépôt, enregistrés dans `TEST-DATA`.

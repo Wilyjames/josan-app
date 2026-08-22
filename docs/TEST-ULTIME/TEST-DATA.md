@@ -1320,3 +1320,33 @@ et `plan:week`. ① `P-RETEST-L7-20260822-001` — **ne pas rendre avant le
 **AUCUN OBJET `P-*` NE RESTE DE CE TICK.** Vérifié après rechargement complet :
 `P-RETEST-KORB` = 0 occurrence en `KW 35` **et** en `KW 53`.
 
+
+---
+
+## TEST 69 — 22.08 · OBJETS `P-*` CRÉÉS, ET CE QUI RESTE
+
+Corrélation `P-K69-20260822-001`. Le module n'expose **aucun** champ de
+corrélation : la table ci-dessous est la carte des objets **réels**, par leur
+nom, pour qu'un worker suivant ne confonde pas deux objets homonymes.
+
+| objet | identité à l'écran | état à la fin du tick | à nettoyer ? |
+|---|---|---|---|
+| Unterkunft | `P-TEST69-VERTRAG` — 2 places, `P-TEST69-Str. 1, 67059 Ludwigshafen`, aucun loyer de fiche | **`BEENDET`** (statut posé au `select`, geste **réversible**) — hors des deux agrégations de l'Übersicht, toujours lisible dans `🏠 Unterkünfte` | **RESTE** — support des deux contrats et de leurs dettes ; à supprimer seulement quand ces dettes n'ont plus à être lues |
+| Vertrag | `P-TEST69-VERTRAG · P-TEST69-VERMIETER` — 600 + 100 NK, `2026-06-01 → …`, préavis 30 j | **`BEENDET`**, terme coupé au **2026-08-22**, motif « TEST 69 — Vertrag beendet, bleibt lesbar » | **RESTE PAR CONSTRUCTION** — un contrat ne se supprime pas (c'est la clause même du test) |
+| Vertrag | `P-TEST69-VERTRAG · P-TEST69-VERMIETER-2` — 700, `2026-08-01 → …`, préavis 30 j | **`BEENDET`**, terme coupé au **2026-08-22**, motif « n328 — differentiel TEST 69, sol rendu » | **RESTE PAR CONSTRUCTION** |
+| Zahlungen | `uz:<vertragId>:2026-06 / -07 / -08` du premier contrat | `BEZAHLT 700,00 €` · `TEILBEZAHLT 300,00 € / 400,00 € offen` · `ÜBERFÄLLIG 700,00 € offen` | **RESTENT** — ce sont les dettes qui prouvent « reste lisible » ; visibles au panneau `OFFENE MIETEN` |
+| Belegung | `P-TEST69-BEWOHNER`, `2026-08-22 → 2026-08-31` sur `P-TEST69-VERTRAG` | vivante, mais **sans effet** : la maison est `Beendet` et ne coûte plus rien | **RESTE** — la retirer exigerait `freigeben`, qui borne sans effacer ; sans effet mesurable sur aucun KPI |
+
+**AUCUN OBJET RÉEL N'A ÉTÉ TOUCHÉ.** Les quatre maisons préexistantes
+(`P-TEST49-Unterkunft`, `P-TEST51-LEER-OHNE-BAUSTELLE`, `P-TEST51-FRIST-NAH`,
+`P-TEST51-TEILBELEGT`) sont toutes des objets `P-*` de campagne, et **aucune**
+n'a reçu d'écriture : relues carte par carte à la fin du tick, elles portent
+exactement les valeurs du boot.
+
+**LES DEUX OBJETS ARMÉS DES TICKS PRÉCÉDENTS N'ONT PAS ÉTÉ APPROCHÉS** — ils
+vivent sur `P-TEST40-Kegel` (matériel), et ce tick n'a écrit que dans
+`state:unterkunft*`. ① `P-RETEST-L7-20260822-001` — **ne pas rendre avant le
+29.08.2026 ~02:53**. ② témoin du radar des 7 jours — `P-TEST40-Kegel · 3 ·
+T12-C · Alex Nguefack`, dehors depuis le 20.08 12:44, **franchit sept jours le
+27.08.2026 12:44** : ce jour-là la **RESERVE ⑧C du TEST 66** devient jouable
+seule, pour une simple lecture d'écran.

@@ -3448,3 +3448,61 @@ pas arriver jusque-là.
 * **`IDENTITY` / `TIME` / `MATERIAL`** : hors de portée du geste — aucun
   Mitarbeiter, aucune position de matériel, aucun horaire réel engagé.
 
+
+---
+
+## TEST 69 — 22.08 · MONEY et SINGLE_SOURCE, mesurés sur le parc Unterkunft
+
+**`SINGLE_SOURCE` — ÉTAIT ROMPU, EST RÉTABLI.** Le fait critique est
+« **quelle part du loyer du mois est payée pour personne** ». Il avait **deux**
+autorités qui ne se parlaient pas :
+
+- `verschwendung` (le panneau) → `1000 × 3/4 = **750,00 €**` pour
+  `P-TEST51-TEILBELEGT` ;
+- `aufteilungJeBaustelle` (le KPI `LEERSTAND`) → `**1000,00 €**`, la totalité,
+  parce qu'il ignorait les Belegungen que l'autorité des têtes lit depuis
+  l'`AUDIT G05`.
+
+Les deux vivaient **sur le même écran, à douze lignes d'écart**. Le `n°327`
+donne au modèle euros le **même repli** que `koepfeAm`/`kapazitaetsBilanz` :
+les deux répondent désormais `750,00 €`, vérifié à l'écran (`LEERSTAND` passe
+de `2300,00 €` à `2043,55 €`) **et** au banc (assertion ④ du `n327`, qui
+compare les deux sorties sur les mêmes données).
+
+**`MONEY` — AUCUN EURO PERDU, INVENTÉ NI DÉPLACÉ.** Le correctif touche un
+chiffre **d'affichage** de la vacance, pas l'imputation :
+
+- **branche sans Zuordnung** — `statistik/sammler.js` (l. 336-347) n'utilise ni
+  `teile` ni `leerstand` : il impute le **Soll entier** au chantier de la
+  fiche. Banc ⑩ : une seule position, `1000,00 €`, `baustelle: T12-D-APRES`,
+  **aucune** position `Leerstand`, somme entrée = somme sortie ;
+- **branche avec Zuordnung** — inchangée au centime. Banc ⑪ : part
+  `500,00 €` sur le chantier + `Leerstand` `500,00 €` `baustelle: null`
+  `wirkung: nicht_umlegen`, total **1000,00 €** ;
+- à l'écran, `MIETE GESAMT / MONAT` vaut **2300,00 €** avant **et** après le
+  correctif : le total dû n'a pas bougé, seule sa **répartition entre habité et
+  vacant** est devenue vraie.
+
+**`MONEY` — LES DETTES SURVIVENT À L'ENGAGEMENT.** Un contrat terminé garde ses
+échéances : après `⏹ Vertrag beenden`, l'Übersicht écrit toujours
+`TEILBEZAHLT · 2026-07: 400,00 € offen` et `ÜBERFÄLLIG · 2026-08: 700,00 €
+offen`. Aucun euro dû ne s'efface avec le contrat qui l'a créé.
+
+**`IDENTITY` — UNE PORTE QUI NE NOMME PAS SA CIBLE NE PEUT PAS LA GARANTIR.**
+Le `n°328` était une atteinte à cet invariant : cinq contrats à l'écran, trois
+indiscernables, et une boîte qui n'annonçait qu'un UUID. Rétabli et **prouvé
+dans les deux sens** : la boîte nomme `P-TEST69-VERTRAG ·
+P-TEST69-VERMIETER-2`, et c'est **ce contrat-là** qui est passé `BEENDET`
+pendant que son voisin restait `AKTIF`… puis intact.
+
+**`STATUS` — LA FIN D'UN CONTRAT EST UNE TRANSITION TRACÉE, PAS UNE
+DISPARITION.** `Aktiv → Beendet` exige un **motif obligatoire** (bouton
+`Beenden` relu `[disabled]` sans lui), coupe le terme au **jour du geste**
+(`→ 2026-08-22`), laisse l'objet **lisible** et émet un avis. Aucun `DELETE`
+au réseau sur 1876 appels.
+
+**`TIME` — UNE NUIT PAYÉE EST UNE NUIT, PAS UN MOIS.** Le modèle §13 compte en
+**nuits-places** : la maison occupée **une seule nuit** du mois
+(`P-TEST51-LEER-OHNE-BAUSTELLE`, 19.08→19.08) rend `800 × (1 − 1/124) =
+**793,55 €**` de vacance, et non `0` ni `800`. Vérifié au banc (⑥) et à l'écran
+(le total `2043,55 €` ne s'obtient qu'avec ce terme).
