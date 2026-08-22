@@ -2001,3 +2001,14 @@ montre —, plus l'**avis** « Unterkunft-Vertrag beendet » du dépôt.
 | **date d'un Ereignis** | `state:fuhrpark.ereignisse[].datum` | `ereignisSpeichern` | — | `ereignisseAngereichert` (tri) · **`ereignisZeitlage`** (prévu/réalisé) · `kostenAusEreignissen` (Statistiker) · `unnoetigeFahrzeuge` (mois courant) |
 | **coût d'un véhicule sur le mois** | somme `ereignisse[].kosten` + `kfzKosten[].betrag` du mois | `ereignisSpeichern` · `kfzKostenSpeichern` | — | `unnoetigeFahrzeuge` (**467,50 € vérifié = 347,50 + 120,00**) · `kostenAusEreignissen` |
 | **prime d'assurance** | `state:fuhrpark.versicherungen[].beitrag` | `versicherungSpeichern` | — | bandeau `GESAMTE VERSICHERUNGSBEITRÄGE` (**14 491,14 € ↔ 14 579,54 €**, ±88,40 €) |
+
+---
+
+## DATA-LINEAGE — TEST 71
+
+**fait : LE PERMIS D'UN MITARBEITER**
+ - autorité : `state:fuhrpark.fuehrerscheine[maId]` (`{nummer, klasse, gueltigBis, privatAuto, geprueftAm, geprueftVon}`)
+ - écrivain unique : `fuhrparkRepository.fuehrerscheinSetzen(maId, daten)` — **il n'existe aucun effaceur** : une clé posée ne peut plus être retirée par l'application (constat, pas défaut ; c'est ce qui a laissé vivre les quatre orphelines)
+ - interprète unique : `fuhrpark/logic.js#fuehrerscheinStatus(akte, now)` → `{status, label, farbe, fahrbereit, tage}` — **ne porte PAS `gueltigBis`**
+ - consommateurs mesurés : `FuehrerscheinPanel` (tableau + compteur) · `ZuordnungKarte` (chip + options + refus) · `FahrzeugProtokollSheet` (ligne d'entrée + bouton) · `repository` ×3 (les trois portes) · `App.jsx` l.3449 (chip de l'assistant) · `fahrgemeinschaft/logic.js#fahrbereitAm` / `#fuehrerscheinPruefen` — **le seul consommateur qui juge le permis AU JOUR DU TRAJET** et non aujourd'hui (audit G04)
+ - ⚠ **deux règles pour le même fait** : la Fahrgemeinschaft ne refuse que le périmé, le Fuhrpark refuse aussi l'absent. **Divergence NON tranchée** → `FRAGEN-WILFRID` `Q10`.

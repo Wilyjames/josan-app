@@ -1378,3 +1378,33 @@ aktuellen Fahrer nicht »), le dépôt l'a tenu, et `DA-AB 1100` affiche toujour
 (ne pas rendre avant le 29.08 ~02:53) et `P-TEST40-Kegel · 3 · T12-C` (franchit
 sept jours le 27.08 12:44). Ce tick n'a écrit que dans `state:fuhrpark`.
 
+
+---
+
+## `P-K71-20260822-001` — TEST 71 (permis ↔ Zuordnung) · **TOUT RENDU DANS LE MÊME TICK**
+
+| objet | identité réelle | créé | rendu |
+|---|---|---|---|
+| véhicule de campagne | `P-TEST71-FZ · TEST71 Fuehrerschein`, `typ auto`, `status verfuegbar`, **TÜV `2027-06-30`** | 22.08 ~07:48 | **supprimé** 22.08 ~08:26 — `FAHRZEUGE 45 → 44`, `P-TEST71` = **0 occurrence** |
+| 4 périodes de Zuordnung | sur `P-TEST71-FZ`, conducteur `T4-MA-STORNO` (`74mhuf0`) | pendant le tick | **parties avec le véhicule** (cascade prouvée au TEST 70 : `Zuordnungen … werden ebenfalls gelöscht`) |
+| permis modifié (jamais créé) | `fuehrerscheine["74mhuf0"]` — clé **préexistante**, seul son `gueltigBis` a bougé : `2028-12-31` → `2026-09-15` → `2026-07-31` → **`2028-12-31`** | — | **restauré à l'identique**, relu au tableau |
+
+**AUCUNE CLÉ NEUVE AU MAGASIN DES PERMIS — ET C'ÉTAIT LE MOTIF DU CHOIX DES
+SUJETS.** `fuehrerscheinSetzen` n'a **aucun effaceur** dans l'application : une
+clé posée ne peut plus être retirée. Écrire un permis sur `T14-MA-C` pour jouer
+l'état « absent » aurait donc laissé un résidu **définitif** et fait passer le
+compteur de `(1/69)` à `(2/69)`. L'état « absent » a été joué sur `T14-MA-C`
+**sans rien écrire** : le refus de la porte est lui-même la mesure. Le magasin
+porte **exactement les cinq clés** qu'il portait au boot.
+
+**OBJETS ARMÉS D'AUTRES TICKS — NON APPROCHÉS** : `P-RETEST-L7-20260822-001`
+(ne rien rendre avant le **29.08.2026 ~02:53**) · `P-TEST40-Kegel · 3 · T12-C ·
+Alex Nguefack`, dehors depuis le 20.08 12:44, franchit sept jours le
+**27.08.2026 12:44** (RESERVE ⑧C du TEST 66).
+
+**RÉSIDUS PRÉEXISTANTS, NOMMÉS ET LAISSÉS EN PLACE** : les quatre entrées de
+permis sans porteur — `22zxqsj` (`FT-FS-01 · B · 2029-12-31`, résidu FINALTEST)
+et `p-saat-alpha` / `p-saat-bravo` / `p-saat-delta` (résidus de semis `?saat=1`,
+sans numéro). **Le worker n'efface pas de données** ; depuis le `n°333` elles
+sont **visibles et nommées** à l'écran (chip `4 EINTRÄGE OHNE MITARBEITER`,
+`title` = les quatre ids). Leur sort appartient au werksreset ou à Wilfrid.

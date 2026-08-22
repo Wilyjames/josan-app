@@ -1771,3 +1771,24 @@ date future) n'appelle **rien** le jour venu — le seul radar du module lit
 qu'un rappel serait une **règle métier** et que le Wortlaut ne la porte pas.
 Écrit ici pour que le manque soit visible, pas comblé en douce.
 
+
+---
+
+## EVENT-EFFECT — TEST 71
+
+`geste : choisir un homme au <select> « Aktueller Fahrer (sofort) »`
+→ `ZuordnungKarte#tuZuordnen` → **garde d'écran `fsRefus`** (neuve, `n°332`)
+→ `fuhrparkRepository.zuordnen` → **garde de dépôt `fuehrerscheinSperrText`**
+→ `sSet(state:fuhrpark)` → `meldeZuordnung` (cloche au nouveau ET à l'ancien conducteur)
+→ écrans : carte de Zuordnung, `Fahrten je Fahrzeug`, colonne « mit Auto » du Wochenplan, Kraftstoff-Anfrage.
+**Mesuré** : quand la garde lève, **rien n'est écrit** (`Historie` inchangée, `select` revenu à sa valeur d'avant, zéro `PATCH`).
+
+`geste : enregistrer un permis (✎ puis Speichern)`
+→ `FuehrerscheinPanel#speichern` → `fuehrerscheinSetzen` → `sSet(state:fuhrpark)`
+→ **quatre surfaces se remettent à jour dans le même rendu** : ligne du tableau, chips du compteur, chip de la carte du véhicule qu'il conduit, libellé de son option.
+⚠ **DÉCLENCHEUR ABSENT, CONSTATÉ, NON TRANCHÉ** : un permis qui **expire** ne
+déclenche **rien** — aucune notification, aucune revue des Zuordnungen en
+cours, alors que le Wortlaut 23.07 (3) impose des Meldungen étagées **pour le
+TÜV** (2 mois / 1 mois / 1 semaine). Le permis n'a pas d'équivalent écrit.
+**Aucun `n<NNN>` nommé** : aucune clause ne l'exige, et inventer une règle de
+rappel serait décider à la place de Wilfrid. Posé ici comme **fait mesuré**.

@@ -4034,3 +4034,52 @@ précédents ; elle se paie en ouvrant l'écran, pas en la répétant.
 - `fahrzeugNutzungssperre / tuevInfo → Kraftstoff-Anfrage` : établie au code,
   profil non ouvert ce tick.
 
+
+---
+
+## TEST 71 · 22.08 — ARÊTES POSÉES OU CONFIRMÉES (permis ↔ Zuordnung)
+
+Toutes établies par un chemin de code **lu** et un écran **ouvert** ce tick,
+sauf mention contraire.
+
+**NŒUD NEUF — `fuhrpark/logic.js#fuehrerscheinSperre(statut)`** : la seule
+source du motif de refus. Consommateurs, tous joués à l'écran sauf ⓓ :
+ - ⓐ `FuhrparkBereich#ZuordnungKarte#fsRefus` → toast de la carte de Zuordnung
+   (portes « Aktueller Fahrer (sofort) » **et** « Neue Periode (von–bis) »)
+ - ⓑ `FahrzeugProtokollSheet` → ligne `okrow` d'entrée + `disabled` du bouton
+   de signature
+ - ⓒ `fuhrpark/repository.js#fuehrerscheinSperrText` → les **trois** `Error()`
+   (`zuordnen`, `zuordnungPeriodeSpeichern`, `protokollAnlegen`)
+ - ⓓ `fuhrpark/logic.js#fahrerOptionLabel` → libellé des `<option>` des deux
+   `<select>` de conducteur
+
+**NŒUD NEUF — `#fuehrerscheinBestand(magasin, mitarbeiter, now)`** :
+consommateur unique `FuehrerscheinPanel` (en-tête `(x/69)` + ligne de chips).
+**Arête d'identité** posée : `state:fuhrpark.fuehrerscheine[maId]` →
+`stammdaten.mitarbeiter[].id` — c'est **cette** arête que le compteur ne lisait
+pas (`n°333`).
+
+**ARÊTES CONFIRMÉES À L'ÉCRAN**
+ - `fuehrerscheinSetzen → state:fuhrpark → FuehrerscheinPanel + ZuordnungKarte
+   + FahrzeugProtokollSheet` : une écriture, **quatre** surfaces à jour dans le
+   même rendu (mesuré aux trois états).
+ - `fuehrerscheinStatus → ZuordnungKarte (chip du conducteur EN PLACE)` :
+   arête **neuve**, et c'est son absence qui laissait la vraie `DA-AB 1100`
+   muette sur un permis périmé.
+ - `fahrzeuge[].mitarbeiterId → ZuordnungKarte` : **inchangée** — un permis qui
+   expire ne défait aucune Zuordnung (vérifié : les deux voitures gardent leur
+   conducteur).
+
+**ARÊTE INTER-MODULE, LUE ET NON MODIFIÉE**
+ - `fuhrpark/logic.js#fuehrerscheinStatus → fahrgemeinschaft/logic.js#fahrbereitAm
+   → #fuehrerscheinPruefen` : le seul consommateur qui juge le permis **au jour
+   du trajet** (audit G04), et le seul qui **ne refuse pas** l'absent.
+   ⚠ **arête portant une divergence de règle non tranchée** → `Q10`.
+
+**ARÊTES ÉTABLIES AU CODE, PROFIL NON OUVERT CE TICK**
+ - `fuehrerscheinStatus → App.jsx l.3449 (chip de l'assistant de
+   planification)` : corrigée, **non rejouée** (aucun candidat libre à
+   l'écran) — réserve ⓐ du TEST 71.
+ - `fuehrerscheine[].privatAuto → Fahrgemeinschaft (conducteur candidat)` :
+   Wortlaut 23.07 (11) et (113)(a) ; la colonne `AUTO` du tableau est relue
+   `—` pour les 69, aucun `privatAuto` posé en production. Non joué.

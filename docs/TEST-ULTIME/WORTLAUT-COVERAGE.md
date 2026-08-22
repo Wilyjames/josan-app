@@ -809,3 +809,14 @@ le rappel d'un entretien planifié, et les surfaces comptables qui ne signalent
 pas le TÜV expiré — n'ont **pas** été tranchés par moi : le premier est écrit
 comme déclencheur absent dans `EVENT-EFFECT`, le second comme réserve `P3` avec
 son motif. Rien n'a été inventé, ni en silence, ni dans un registre.
+
+---
+
+## WORTLAUT-COVERAGE — TEST 71
+
+| clause | état | preuve |
+|---|---|---|
+| **23.07 (1)** — « FÜHRERSCHEIN-DATENBANK : base qui vérifie le permis de CHAQUE Mitarbeiter (n°, classe, validité) — contrôle avant Zuordnung d'un véhicule » | **COVERED** | TEST 71 ①②③④ · les trois champs relus au tableau et à la fiche ; le contrôle joué à la porte dans les quatre états ; `n°332`, `n°333` |
+| **23.07 (2)** — « le protocole se remplit DANS L'APPLICATION … ohne gültigen Führerschein keine Fahrzeug-Übernahme » | **COVERED (part permis)** | TEST 71 ③ⓐ — la feuille annonce le permis à l'entrée, distinctement pour les deux faits ; le reste du protocole appartient au **TEST 72** |
+| **23.07 (11)** — « le planner doit savoir qui a le Führerschein ou pas » | **RESERVE** | chip corrigé mais **sans porteur à l'écran** (`69 von der Planungs-Tür gesperrt`) — réserve ⓐ, condition de sortie écrite |
+| **23.07 (3)** — Meldungen étagées | **NOT_APPLICABLE ici** | la clause vise le **TÜV**, pas le permis ; jouée au TEST 70. Le permis n'a **aucune** clause de rappel — constat porté à `EVENT-EFFECT`, non tranché |

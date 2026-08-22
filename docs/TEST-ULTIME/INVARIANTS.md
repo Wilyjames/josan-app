@@ -3538,3 +3538,34 @@ ou de rien.
 
 **MATERIAL.** Non touché ce tick.
 
+
+---
+
+## INVARIANTS TOUCHÉS PAR LE TEST 71
+
+**IDENTITY — ÉPROUVÉ, ET UN DÉFAUT NOMMÉ.** Le magasin des permis est indexé
+par `maId` ; **quatre entrées sur cinq pointaient un id que la liste des
+Mitarbeiter ne porte plus** (`22zxqsj`, `p-saat-alpha`, `p-saat-bravo`,
+`p-saat-delta`). Le compteur du panneau les additionnait aux hommes réels et
+annonçait `(5/69)` pour **un** homme couvert. Défaut `n°333`, corrigé : le
+numérateur et le dénominateur parlent désormais du **même ensemble**, et les
+orphelines sont **nommées** au `title` d'un chip au lieu d'être retirées en
+silence. **Aucune donnée effacée.**
+
+**STATUS — ÉPROUVÉ.** Le même permis a porté ses quatre états dans le même
+tick, et **trois surfaces indépendantes** l'ont dit du même mot au même moment :
+le chip du tableau, le chip de la carte de Zuordnung, et le libellé de l'option
+du `<select>`. Contre-épreuve : à l'état `abgelaufen`, la **vraie** voiture
+`DA-AB 1100` porte le même chip rouge que le véhicule de campagne — un homme,
+un état, toutes ses voitures.
+
+**MONEY / MATERIAL / TIME** — non touchés ce tick (aucun euro, aucune pièce,
+aucune heure n'entre dans la chaîne permis ↔ Zuordnung).
+
+**SINGLE_SOURCE — RENFORCÉ.** Les quatre portes qui refusaient chacune avec sa
+propre phrase (`zuordnen`, `zuordnungPeriodeSpeichern`, `protokollAnlegen`, et
+l'écran) lisent maintenant **une seule** fonction, `fuehrerscheinSperre`. ⚠ Et
+le tick a montré que cela ne suffit pas : les surfaces d'écran composaient la
+**date** depuis le **statut**, qui ne la porte pas — une source unique pour le
+*motif* n'empêche pas deux lectures divergentes d'un *champ*. Assertion `⑧′`
+posée au banc.

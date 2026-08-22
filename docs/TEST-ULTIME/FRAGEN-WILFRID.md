@@ -83,3 +83,70 @@ ni par un worker ni à la main.
   *Ce qui est mesuré en production (21.08, chunk `index-DagRsHRv.js`, profil Administrator, lecture seule sur l'état chargé par la page)* — **l'application porte DEUX réponses à cette question, et elles divergent dans un sens connu.** ① `lib/format.js` l.32, `export const gleicherName = (a,b) => clean(a) === clean(b)` : normalise les espaces, **garde la casse** — c'est l'autorité que le `n°319` a nommée, lue par Unterkunft (3 sites), Fahrgemeinschaft (1) et, depuis le `n°320`, `lib/woche.js` (3). ② `modules/kraftstoff/hooks.js` l.195, un homonyme **local, non exporté**, qui ajoute `.toLowerCase()` — lu par `useMeineSchichten` l.248, c'est-à-dire **la liste des Schichten qu'un salarié peut choisir pour sa demande de carburant** (la clause l.10 ci-dessus). Pour ① `Hans Müller` et `hans müller` sont **deux hommes** ; pour ② c'est **le même**. ③ **Et Kraftstoff n'est pas isolé** : `modules/einsatzsteuerung/logic.js` l.46, l'autorité que l'app s'est donnée pour dire **qui occupe une cellule du plan**, normalise elle aussi **en minuscules**. Sur le champ « nom de cellule de plan », c'est donc `gleicherName` qui est **la minorité**. ④ **LA TOLÉRANCE EST INERTE AUJOURD'HUI, ET C'EST MESURÉ, PAS SUPPOSÉ** : recensement exhaustif sur les 11 semaines chargées et les 69 Mitarbeiter des Stammdaten — **6 noms de cellule distincts**, **0** qui diverge d'un nom canonique par la seule casse, **0** qui porte une espace surnuméraire des deux côtés. Personne ne doit sa place à `.toLowerCase()` **ce jour**. ⑤ **Ce qui est déjà tranché et ne t'est PAS redemandé** : l'espace surnuméraire. Le `n°319` puis le `n°320` l'ont traité comme un défaut, pas comme une règle, parce que `einsaetzeImZeitraum` (`woche.js` l.389) répondait **déjà** `clean` sur **cette même donnée** — la convention existait, ces sites ne la lisaient pas. La casse, elle, n'a **aucun** précédent qui la tranche.
   *Ce que la réponse commanderait* — **(a)** un seul homme, casse comprise → `gleicherName` prend le `.toLowerCase()`, les **trois** définitions n'en font plus qu'une, et l'app **cesse de distinguer** deux orthographes d'un même nom partout (Unterkunft, Fahrgemeinschaft, plan, carburant) · **(b)** deux hommes tant que la casse diffère → c'est Kraftstoff et `einsatzsteuerung` qui doivent **perdre** leur `.toLowerCase()` ; ⚠ **la perte serait SILENCIEUSE** : un salarié dont le nom est saisi au plan avec une casse différente ne verrait plus ses Schichten dans le Stepper ①, donc **plus aucune demande de carburant possible**, sans un mot à l'écran · **(c)** ce ne sont pas les mêmes faits → il faut alors dire **pourquoi** le nom d'une cellule de plan se compare autrement selon qu'on demande « où dort-il ? » (Unterkunft) ou « quelles Schichten peut-il choisir ? » (Kraftstoff), et l'écrire.
   *État* — **rien n'a été changé sur ce sujet, aucun `n<NNN>` nommé pour la casse, aucune ligne touchée en dehors des commentaires de gel** (`kraftstoff/hooks.js` porte le motif au-dessus de la définition ; le site **NE BOUGE PAS**). Décider entre (a) et (b), c'est décider **qui a accès à quoi** — cela ne m'appartient pas, et la mesure ④ montre qu'aucune urgence ne force la main : la divergence n'a **aucun** porteur en production aujourd'hui. Sujet **gelé** jusqu'à ta réponse. Récit et différentiel joué à l'écran : `SZENARIEN.md` § RETEST `P2` l.188 (défaut `n°320`).
+
+---
+
+### Q10 — un salarié dont le permis n'est **pas au dossier** : la Zuordnung du Fuhrpark doit-elle **refuser**, ou seulement **le dire** ?
+
+*Ce qui est en conflit* — **① L'ÉNONCÉ DU TEST 71** (`docs/TEST-ULTIME-COMPLET.md`
+l. 1010-1019), verbatim : « Teste le permis dans ses quatre états : absent ·
+valide · bientôt expiré · expiré. Vérifie que **absent et expiré ne sont pas
+traités pareil** : l'expiré est un fait établi **(refus)**, l'absent est une
+lacune de dossier **(dit, avec l'endroit où compléter)**. » La parenthèse
+n'attribue « refus » qu'à l'expiré ; à l'absent elle n'attribue que « dit ».
+**② LA DÉCISION DU 07.08** (JOSAN-P1-033), inscrite dans
+`modules/fuhrpark/repository.js` au-dessus de la garde : « **pas de Zuordnung
+sans permis valable** — même verrou que la Zuordnung par période et que la
+remise des clés. Retirer reste toujours permis », avec la mention « le point
+avait été posé puis retiré, **et lui soumis : il a tranché « oui »** ».
+**③ LE WORTLAUT 23.07 (1)**, qui ne tranche ni l'un ni l'autre : « base qui
+vérifie le permis de CHAQUE Mitarbeiter (n°, classe, validité) — **contrôle
+avant Zuordnung d'un véhicule** » — il exige un contrôle, il ne dit pas ce que
+le contrôle fait d'un dossier **vide**.
+
+*Ce qui est mesuré en production (22.08, `index-Q3qZkP4m.js` puis
+`index-BK0G6dlM.js`, profil `🚐 Fuhrpark`)* — **l'application porte DEUX
+réponses à cette question, et elles divergent.** ① **Le Fuhrpark REFUSE** : les
+trois portes (`zuordnen`, `zuordnungPeriodeSpeichern`, `protokollAnlegen`)
+lèvent sur `!fs.fahrbereit`, et `fuehrerscheinStatus` rend `fahrbereit: false`
+**aussi bien pour l'absent que pour le périmé** — joué à l'écran, `T14-MA-C`
+(aucune entrée au magasin) s'est vu refuser un véhicule au TÜV valable.
+② **La Fahrgemeinschaft NE REFUSE PAS** : `modules/fahrgemeinschaft/logic.js`
+l. 605-624, `fuehrerscheinPruefen` ne lève **que** sur `abgelaufen` et
+**retourne** le statut quand il est `fehlt` — avec le motif écrit au-dessus,
+verbatim : « **abgelaufen** → on SAIT que le permis n'est plus valable : c'est
+un fait, on refuse. **fehlt** → on ne sait RIEN : le dossier est incomplet. On
+le DIT (l'appelant reçoit le statut), **on ne condamne pas** — exactement la
+doctrine du n°149. » Le même commentaire raconte pourquoi : une première
+version refusait tout ce qui n'était pas `fahrbereit`, et comme la table des
+permis était indexée sous d'autres ids, **le geste devenait impossible pour
+tout le monde** — « une règle juste qui interdit tout n'est plus une règle,
+c'est une panne ». ③ **ET L'ÉCHELLE DU CAS EST MESURÉE, PAS SUPPOSÉE** : sur
+les **69** Mitarbeiter, **68 n'ont aucun permis au dossier** et **UN seul** en
+a un (`T4-MA-STORNO`). Sous la règle du Fuhrpark, **68 salariés sur 69 ne
+peuvent recevoir aucune voiture aujourd'hui** — et depuis ce tick l'écran le
+dit franchement : 68 des 70 options du `<select>` portent `⛔ … — Kein
+Führerschein erfasst`.
+
+*Ce que la réponse commanderait* — **(a)** l'absent **refuse** aussi (état
+actuel du Fuhrpark, ta décision du 07.08) → **rien ne bouge dans le Fuhrpark**,
+et c'est la **Fahrgemeinschaft** qui devient l'exception à documenter ou à
+aligner ; l'énoncé du TEST 71 est alors satisfait par ce qui a été livré ce
+tick, c'est-à-dire par ce que la porte **dit** (« lacune de dossier », et
+l'endroit où compléter), pas par ce qu'elle **permet** · **(b)** l'absent est
+seulement **signalé** → la garde `!fs.fahrbereit` des **trois** portes du
+Fuhrpark devient `status === "abgelaufen"`, la carte garde son chip rouge, et
+un homme sans permis au dossier peut recevoir une voiture ; ⚠ **conséquence
+directe** : la remise des clés (`protokollAnlegen`, qui exige déjà état,
+kilométrage, conditions écrites, clause Schäden/Strafen et signature) cesse
+d'être le dernier verrou sur ce point · **(c)** ce ne sont pas les mêmes faits
+selon le module → il faut alors **dire pourquoi** conduire une voiture de
+service et conduire un covoiturage ne demandent pas le même dossier, et
+l'écrire.
+
+*État* — **rien n'a été changé sur ce point.** Le tick a livré **ce qui est
+dit** (motifs distincts, nom de l'homme, date du document, endroit où
+compléter, état lisible **avant** le geste) et **n'a pas touché à qui est
+bloqué** : les trois gardes du Fuhrpark et la garde de la Fahrgemeinschaft sont
+**mot pour mot celles d'avant**. Sujet **gelé** jusqu'à ta réponse. Récit
+complet et différentiel joué à l'écran : `SZENARIEN.md` § **TEST 71** ② et ③.

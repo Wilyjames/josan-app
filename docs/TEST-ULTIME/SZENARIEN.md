@@ -92,7 +92,8 @@ nommés sont corrigés/re-mesurés, les réserves sont écrites avec leur motif.
 | 68 | **CLOS le 22.08** (PASS-JOUÉ, **1 clause qui est une DISJONCTION — et les DEUX branches jouées**, **zéro défaut**, dont **1 RESERVE motivée**) ⟵ *corps en fin de ledger. Joué à l'écran sur `index-tdP2rsjq.js`, profil **`🧭 Einsatzleitung`** — le seul dont la portée déclarée tient les deux bouts de la phrase (« Cockpit · **Planung** · Bilanz · **Unterkunft & Fahrgemeinschaft** »), et sous lequel le `select` 🏠 est relu **`disabled: false`** là où le TEST 67 l'avait trouvé `disabled: true` : **la dette du SETZEN (45bis) est payée ici**. Corrélation `P-K68-20260822-001`.* **⓪ LA PRODUCTION PORTAIT DÉJÀ LA MOITIÉ DE L'ÉNONCÉ, GRATUITEMENT** : `T14-MA-B`, **vrai salarié**, planifié Do 20.08 sur `P-TEST17-STORNO` avec un logement rattaché à `T12-D-APRES`, rend au `title` `🏠 P-TEST51-TEILBELEGT · … · Baustelle: T12-D-APRES · … · **⚠ Unterkunft gehört zu einer anderen Baustelle**` — et **la contre-épreuve est un jour plus tôt**, Mi 19.08, où `LEER-OHNE-BAUSTELLE` (`Baustelle: —`) rend **zéro ⚠**, parce que `unterkunftPasstZuBaustelle` (`logic.js` l. 745-750) tolère explicitement l'inconnue. **① LA PORTE REFUSE LE GESTE SUR UN VRAI SALARIÉ, ET NOMME SON MOTIF** — toasts captés par observateur posé **avant** le geste : `⛔ T14-MA-B kann nicht eingeplant werden — **Urlaub genehmigt · 24.08.26 – 28.08.26**, …` (Mi 26.08) puis, hors congé, la **même phrase sans le congé** (Sa 29.08) ; mesuré **à l'attribut** : `T14-MA-x` est accepté, `T14-MA-B` retombe à `"T14-MA-"` sur trois tentatives (caret vérifié à `selectionStart: 7`) — c'est `zellenEntscheidung` l. 3062-3072 qui rend `erlaubt:false`, pas un caractère perdu. **Et la porte est fermée pour TOUT LE MONDE** : `Planungs-Assistent … **69 von der Planungs-Tür gesperrt**` — **69 sur 69**. **② TERRAIN ENTIÈREMENT FABRIQUÉ, PAR LA ROUTE QUE LE WORTLAUT (45) OUVRE** (« les noms s'écrivent librement ») : `P-TEST68-MANN` (nom libre — l'écran l'assume : `Planungsqualität · **1 × Kein Mitarbeiter mit diesem Namen**`), `P-TEST68-HAUS` **🏗 P-TEST68-A**, `P-TEST68-HAUS2` **🏗 P-TEST68-B**, et **deux Kästen le MÊME jour** (Sa 29.08, vide, futur, hors congé) — c'est ce qui rend le mot « déplacer » littéral. **③ DIFFÉRENTIEL À QUATRE POINTS, MESURÉ AU `select`, AU `title`, AU `chip` ET À LA COULEUR CALCULÉE** : **A** (Kasten `P-TEST68-A`) `Baustelle: P-TEST68-A` → **aucun `⚠`, aucun `span.wchip`** ; **B** (déplacé en `P-TEST68-B` : `edp-del ×` puis `+ Mitarbeiter`, **rien d'autre n'a bougé**) → **chip VISIBLE `⚠ P-TEST68-A`** (il **nomme** la Baustelle du logement) **+ bordure `rgb(176,137,60)` + `title` `⚠ Unterkunft gehört zu einer anderen Baustelle`** — **trois surfaces, pas un survol** ; **C** SETZEN 🏠 = `HAUS2` → toast **`Unterkunft gesetzt ✓`**, chip **`null`**, bordure **ambre → vert `rgb(62,122,76)`**, `Baustelle: P-TEST68-B` ; **A′** ramené en `P-TEST68-A` → le chip **change de nom**, **`⚠ P-TEST68-B`** — il **relit le fait**, il ne récite pas le geste. **LES DEUX BRANCHES DE LA DISJONCTION SONT DONC JOUÉES, PAS UNE** : « signale » en B/A′, « met à jour l'affectation » en C — et **(45bis) « ferme proprement la période couvrante d'un autre logement » est vérifié DANS LE MODULE**, occupation par occupation aux `input[type=date]` : `P-TEST68-HAUS` **perd toute ligne d'occupant** (`🛏 2 Plätze frei`, table `WER` absente) pendant que `P-TEST68-HAUS2` **gagne `P-TEST68-MANN · 2026-08-29 → 2026-08-29`**. **④ CE QUI N'A PAS BOUGÉ, ET POURQUOI CE N'EST PAS UN OUBLI** : la bannière `Unterkunft-Fälle` (`0 · 3× nicht beurteilbar`, dont le `title` **nomme les trois** et dit pourquoi) est **immobile** — `App.jsx` l. 4322-4334 ne compte que `stufe==="fehlt"` et `"pruefung"` ; `"andere_baustelle"` n'est ni l'un ni l'autre. Le signal vit **dans la cellule**, à l'endroit du fait. Posé `P2`, **pas nommé défaut** : aucune clause ne l'exige. **⑥ UN GESTE DESTRUCTEUR VISÉ SUR UN OBJET RÉEL, ARRÊTÉ AVANT L'IRRÉVERSIBLE** : le bouton porte `title="Schicht löschen"` mais ouvre `🗑 **Baustelle wirklich vollständig löschen?** · **T12-D-APRES** · **2** · Baustellenkasten · Material/QR · Rückgaben · LN · Dateien · … · **betrifft die ganze Anwendung**`. **Le `2` décide** : mon Kasten neuf était le premier, il y en avait **un second, réel**. **`Abbrechen`**, renommage en `P-TEST68-TEMP` (la boîte annonce alors **`1`**), puis suppression de celui-là. **Aucun `n<NNN>` : la suppression n'a PAS été jouée, délibérément.** File `P1`. Au crédit de la porte : elle nomme sa cible, énumère sa portée, avertit et exige `LÖSCHEN` — c'est ce qui m'a permis de voir le `2` **avant** le geste (`n°261` tenu). **SANTÉ** : console `error` `all:true` **0 erreur / 0 avertissement** ; balayage de vérification **301 `/rest/v1/` · 301 `GET` · 301 × `[200]` · ZÉRO écriture, zéro 4xx/5xx**. **SOL RENDU ET RE-MESURÉ APRÈS RECHARGEMENT COMPLET** : `1/14 · 13 frei · 7.14 % · 92.86 %`, `2300,00 €`, `2300,00 €`, `FRIST 1`, `OPTIMIERUNG (7)`, `FRISTEN (8)`, `UNTERKÜNFTE (4)` et les **quatre occupations réelles relues date pour date** ; `KW 34` **identique au boot, cellule pour cellule** ; `KW 35` Mi→So vides ; **`P-TEST68` = 0 occurrence** partout | *aucun défaut nommé* | **RESERVE (unique) — le déplacement d'un salarié RÉEL est injouable, et le motif est MESURÉ, pas supposé** : `69 von der Planungs-Tür gesperrt`, refus nommant `Ausbildungs- & FIT-Zertifikate (fehlt) · Aufenthaltstitel (fehlt) · Arbeitserlaubnis (fehlt) · Psychologische Untersuchung (fehlt)`. **Ce que la RESERVE ne couvre PAS** — et pourquoi le TEST est `PASS-JOUÉ` et non `RESERVE` : la règle éprouvée ne regarde **ni contrat ni certificats**, elle compare `unterkunft.baustelle` au titre du Kasten pour **quiconque** occupe la ligne, et elle est vérifiée **sur un vrai salarié** au point ⓪. Le nom libre a joué le **mouvement** ; `T14-MA-B` prouve que la **règle** ne lui est pas réservée. **CONDITION DE SORTIE** : qu'un seul Mitarbeiter franchisse la porte (ses quatre justificatifs aux Stammdaten) — le jour où `⛔ <69` s'affiche, ce TEST se rejoue en quatre gestes sans rien fabriquer. ⚠ **UNE DETTE DE MESURE, AVOUÉE** : le compteur réseau est remis à zéro par la navigation et j'ai rechargé **avant** de le lire — **le décompte des écritures du tick est perdu**, et je refuse de le reconstituer de mémoire ; restent la **liste nommée** de mes actes et le sol rendu à l'identique. **Leçon : lire le réseau AVANT le rechargement final.** |
 | 69 | **CLOS le 22.08** (PASS-JOUÉ, **4 clauses / 4**) ⟵ *corps en fin de ledger. Mesure sur `index-Bc7UpOiu.js`, verdict sur `index-CyWAOw5y.js`, profil **`🏠 Unterkunft`**, corrélation `P-K69-20260822-001`.* **① DÉTECTION, chaque signal recalculé à la main** : `leer — 800,00 €/Monat für niemanden` · `1/4 belegt — 1000,00 € je Kopf · 750,00 €/Monat für 3 leere Plätze` (1000÷1 ✔, 1000×3/4 ✔) · `nutzlos — leer und ohne aktive Baustelle` · `Vertrag endet in 24 Tagen (2026-09-15)` (22.08→15.09 ✔, fenêtre réglée **60** lue à l'écran) · `kündbar bis 2026-10-01 (40 Tage)` (31.10−30 ✔). **② LE CONTRAT PAS COMMENCÉ NE COÛTE RIEN** : `P-TEST49`, fiche `900 €/Monat`, contrat **2027-02-01→2027-03-31** — **aucune** ligne `€/MONAT` sur la carte, **absent** de tous les constats en euros, et `MIETE GESAMT 2300,00 €` = 800+500+1000 **sans elle** (le `n°150` tenu en production). **③ VERTRÄGE & ZAHLUNGEN joué de bout en bout** sur un terrain fabriqué : Soll `700,00 €/MONAT` (600 Miete + 100 NK), préavis `✂ KÜNDBAR BIS 2026-10-01`, plan → 3 échéances `ÜBERFÄLLIG`, puis `BEZAHLT` (700), `TEILBEZAHLT` (300 → différence **400,00 €**), retard maintenu. **RÉSERVE DU TEST 67 LEVÉE** : le champ `BETRAG €` repropose **`400`**, lu à `input.value`, pas le Soll entier. **④ UN CONTRAT NE SE SUPPRIME PAS** : **zéro** bouton corbeille sur les **20** boutons de l'onglet, `Beenden` **`[disabled]`** sans motif, et après le geste `BEENDET · 📆 …→2026-08-22`, `VERTRÄGE (5)` inchangé, table des paiements **intacte**, dettes toujours au panneau. **ZÉRO `DELETE`** sur 1876 appels. **SOL RENDU** : `1/14 · 7.14 % genutzt`, `2300,00 €`, `OPTIMIERUNG (7)` — identique au boot. Console **0**, réseau **1876 × `[200]`**, 15 écritures toutes `PATCH app_state` | **n327 ✔** *(le KPI `LEERSTAND` annonçait **2300,00 €** = 100 % de la location pendant que le KPI voisin comptait une tête et que le panneau chiffrait la même vacance **750,00 €** ; corrigé, déployé, rejoué → **2043,55 €**, différentiel **A→B₁→B₂→A′** avec SOLL prédit avant chaque mesure)* · **n328 ✔** *(la boîte « Vertrag beenden? » nommait `3a50c3f4-…` ; corrigée, elle dit désormais `P-TEST69-VERTRAG · P-TEST69-VERMIETER-2`, les mêmes mots que la carte, et c'est bien ce contrat-là qui s'est arrêté)* | **2 RESERVE** : ⓐ `P3` la boîte porte `🗑` sur des gestes qui ne détruisent rien (`frage()` sert toute l'app) ; ⓑ `P2` « 800,00 € JE KOPF » sur une maison à **0** occupant — un ratio sans dénominateur, famille du `n°97`. **+1 dette écrite** : la boîte `Zuordnung beenden` est corrigée et prouvée **au banc**, **pas rejouée à l'écran** (aucune Zuordnung vivante au parc) |
 | 70 | **CLOS le 22.08** (PASS-JOUÉ, **3 clauses / 3**) — Fahrzeugliste création/modification/statut/suppression **avec cascade annoncée vérifiée collection par collection** (44→45→44, Versicherung 14 491,14 € → 14 579,54 € → **14 491,14 €** au centime, zéro `DELETE`, **une seule** écriture `state:fuhrpark`) ; TÜV & Wartung, **cinq échéances recalculées à la main**, exactes au jour ; « signalé partout où on peut le choisir » joué en **différentiel A→B→correctif** sur six surfaces | n329 ✔, n330 ✔, n331 ✔ | Fahrgemeinschaft (`VORSCHLÄGE (0)`, rien à signaler) ; Kraftstoff-Anfrage (autre profil) ; NO-REENTRY de la suppression ; `protokolle`/`dokumente` hors cascade **constatés au code, non rejoués** ; surfaces comptables laissées **avec motif** |
-| 71..100 | *non entamés* | — | |
+| 71 | **CLOS le 22.08** (PASS-JOUÉ, **4 états / 4**) ⟵ *corps en fin de ledger. Profil `🚐 Fuhrpark`, écran **Auto ↔ Mitarbeiter**, corrélation `P-K71-20260822-001`. Mesure sur `index-Q3qZkP4m.js`, verdict sur `index-BK0G6dlM.js` (Version ID `841ad703-4932-4dd7-b71d-5620a3b5fbd0`).* **LES QUATRE ÉTATS JOUÉS UN PAR UN** sur `P-TEST71-FZ` (TÜV `2027-06-30`, choisi valable pour que la Sperre du `n°289` ne se mêle jamais du verdict) : **absent** (`T14-MA-C`, aucune entrée — joué **sans rien écrire**) → REFUS · **valide** (`2028-12-31`) → PASSE · **bientôt expiré** (`2026-09-15` = **24 jours recalculés à la main** : 9 d'août + 15 de septembre) → **PASSE, prouvé par le geste** (véhicule libéré puis réattribué, `🕓 Historie (4)`) · **expiré** (`2026-07-31`, **−22 jours**) → REFUS. **Le retrait reste toujours permis**, permis périmé compris. **LA CLAUSE CENTRALE, MESURÉE AVANT/APRÈS** : avant, les deux refus étaient **la même phrase à trois mots près** (`Zuordnung gesperrt: Führerschein fehlt / abgelaufen — Führerschein zuerst im Fuhrpark erfassen/prüfen.`), aucun ne nommait l'homme, le périmé ne disait pas depuis quand, et **ZÉRO des 70 options** du `<select>` ne mentionnait le permis ; après, `T14-MA-C · Kein Führerschein erfasst — **Lücke in der Akte — im Fuhrpark unter „Führerscheine“ eintragen**, dann erneut zuordnen.` contre `T4-MA-STORNO · Führerschein abgelaufen **(2026-07-31)** — Fahren ist nicht erlaubt — erst den neuen Führerschein eintragen.`, et **68 des 70 options** portent leur état **avant le geste** (`⛔` / `⏳`), le seul permis valable restant **nu** — **68 = le même nombre que le chip du panneau au-dessus**, deux surfaces indépendantes. ⚠ **LE REFUS DE L'ABSENT N'A PAS ÉTÉ TOUCHÉ** : l'énoncé et la décision de Wilfrid du 07.08 (JOSAN-P1-033) divergent, `FRAGEN-WILFRID` **`Q10`** ouverte, sujet **gelé**. **SANTÉ** : console `error` `all:true` **0/0** · **885 `/rest/v1/`** = **883 `GET` · 2 `PATCH` · ZÉRO `DELETE`/`POST`**, zéro 4xx/5xx, `state:fuhrpark` **194→195→196** sans trou. **SOL RENDU** : permis restauré `P-TEST17-FS-0001 · B · 2028-12-31 · GÜLTIG`, `P-TEST71-FZ` supprimé (`FAHRZEUGE 45→44`, verrou du mot `LÖSCHEN` prouvé à l'attribut), **zéro `P-TEST71`** | **n332 ✔** *(la carte de Zuordnung ne lisait le permis NULLE PART — et un permis expiré laissait l'homme conducteur de DEUX voitures, dont la vraie `DA-AB 1100`, **sans un mot** ; corrigé, les deux cartes portent `🪪 FÜHRERSCHEIN ABGELAUFEN`. **Balayage** : `FahrzeugProtokollSheet` rejoué à l'écran dans les deux cas ; chip de l'assistant de planification corrigé mais **non rejoué** → réserve. ⚠ **L'ÉCRAN A TROUVÉ UN DÉFAUT DANS LE CORRECTIF LUI-MÊME** : le premier déploiement rendait le refus **sans sa date** — le statut ne porte pas `gueltigBis` — corrigé, redéployé, rejoué, assertion `⑧′` posée au banc)* · **n333 ✔** *(`(5/69)` au-dessus d'un tableau qui en montrait UN : quatre clés sur cinq n'appartenaient à personne, trois n'avaient aucun numéro. Devenu `(1/69)` + chips `1 FAHRBEREIT` / `1 LÄUFT BALD AB` / `1 ABGELAUFEN` / `68 OHNE FÜHRERSCHEIN` qui **suivent les quatre états**, et `4 EINTRÄGE OHNE MITARBEITER` dont le `title` **nomme les quatre ids** — dites, jamais effacées. **RESERVE ⓐ du TEST 70 LEVÉE**)* | **2 RESERVE** : ⓐ `P3` le chip `🪪` de l'assistant **n'a aucun porteur** (`69 von der Planungs-Tür gesperrt`, TEST 68) — même condition de sortie que la réserve du TEST 68, et **terrain exact de la ligne `P0` ouverte par Wilfrid** (Wortlaut 165, `580bf423`) ; ⓑ `P3` **sol non re-mesuré après rechargement complet** (navigateur enrayé, drapeau `BROWSER-WEDGED` levé). **+3 non-revendiqués écrits** : NO-REENTRY de la Zuordnung, porte par période non rejouée **après** correctif, QR self-service |
+| 72..100 | *non entamés* | — | |
 
 **CE QUE CETTE TABLE A TROUVÉ.** La campagne se croyait au TEST 43. Elle est en
 réalité au **TEST 15** : deux TESTs ont été dépassés sans que leur dernière
@@ -35100,3 +35101,237 @@ seul geste qui la sort de la circulation. La clause dit « signalé », pas
   partagent `FuhrparkBereich.jsx`, et un découpage en trois commits aurait
   attribué de faux morceaux. Chaque défaut garde **son banc, son en-tête et sa
   ligne de registre**. Écart assumé à la règle « un défaut racine par commit ».
+
+---
+
+## TEST 71 — AUTO ↔ MITARBEITER ET FÜHRERSCHEINE · **CLOS le 22.08** (PASS-JOUÉ, **4 états / 4**)
+
+**ÉNONCÉ, verbatim** (`docs/TEST-ULTIME-COMPLET.md`, section XII, l. 1010-1019) :
+« Attribue un véhicule. Teste le permis dans ses quatre états : absent · valide
+· bientôt expiré · expiré. Vérifie que **absent et expiré ne sont pas traités
+pareil** : l'expiré est un fait établi (refus), l'absent est une lacune de
+dossier (dit, avec l'endroit où compléter). »
+
+**Wortlaut 23.07 (1)** : « FÜHRERSCHEIN-DATENBANK : base qui vérifie le permis
+de CHAQUE Mitarbeiter (n°, classe, validité) — **contrôle avant Zuordnung d'un
+véhicule**. »
+
+Profil **`🚐 Fuhrpark`**, écran **Auto ↔ Mitarbeiter**, corrélation
+`P-K71-20260822-001`. Mesure d'ouverture sur `index-Q3qZkP4m.js`, verdict sur
+`index-BK0G6dlM.js` (Version ID `841ad703-4932-4dd7-b71d-5620a3b5fbd0`).
+
+**TERRAIN FABRIQUÉ ET RENDU DANS LE MÊME TICK** : véhicule `P-TEST71-FZ ·
+TEST71 Fuehrerschein`, **TÜV 2027-06-30** — choisi valable exprès, pour que la
+`fahrzeugNutzungssperre` du `n°289` ne se mêle jamais du verdict (`SPERRE`
+relue absente sur la carte à chaque état). Sujets : **`T4-MA-STORNO`**, seul
+des 69 à porter un permis (`74mhuf0`), dont la fiche a servi d'échelle ; et
+**`T14-MA-C`** (`qj97n7h`), **aucune entrée au magasin** — l'état « absent »
+est donc joué **sans rien écrire**, le refus étant lui-même la mesure.
+
+### ① LES QUATRE ÉTATS, JOUÉS UN PAR UN À LA PORTE « AKTUELLER FAHRER (SOFORT) »
+
+| état | fiche relue au tableau | chip du tableau | à la porte |
+|---|---|---|---|
+| **absent** | `— · — · —` | `FÜHRERSCHEIN FEHLT` (`kf-chip rot`) | **REFUS** |
+| **valide** | `P-TEST17-FS-0001 · B · 2028-12-31` | `GÜLTIG` (`gruen`) | **PASSE** — `✓ Zuordnung gespeichert` |
+| **bientôt expiré** | `… · 2026-09-15` | `LÄUFT IN 24 TAGEN AB` (`orange`) | **PASSE** |
+| **expiré** | `… · 2026-07-31` | `FÜHRERSCHEIN ABGELAUFEN` (`rot`) | **REFUS** |
+
+**LES 24 JOURS SONT RECALCULÉS À LA MAIN** : 22.08 → 15.09 = 9 jours d'août
+(31 − 22) + 15 de septembre = **24**, exact au jour. Et **−22** pour le
+`2026-07-31`. La borne des 60 jours est celle de `fuehrerscheinStatus`.
+
+**LE « BIENTÔT EXPIRÉ » PASSE, ET C'EST PROUVÉ PAR LE GESTE, PAS PAR LE CODE** :
+véhicule **libéré** (`— niemand —`) puis **réattribué** avec le permis à 24
+jours → `✓ Zuordnung gespeichert`, `🕓 Historie (4)`. Sans la libération, le
+dépôt serait sorti par « rien à faire » et n'aurait rien prouvé.
+
+**LE RETRAIT RESTE TOUJOURS PERMIS**, permis périmé compris : `select = ""` →
+`✓ Zuordnung gespeichert`, chip `👤 NIEMAND ZUGEORDNET`. C'est la décision de
+Wilfrid du 07.08 (JOSAN-P1-033), relue à l'écran.
+
+### ② « ABSENT ET EXPIRÉ NE SONT PAS TRAITÉS PAREIL » — LA CLAUSE CENTRALE, MESURÉE AVANT ET APRÈS
+
+**AVANT (`index-Q3qZkP4m.js`)**, les deux toasts, captés par observateur posé
+**avant** le geste :
+
+```
+absent : « Zuordnung gesperrt: Führerschein fehlt — Führerschein zuerst im Fuhrpark erfassen/prüfen. »
+expiré : « Zuordnung gesperrt: Führerschein abgelaufen — Führerschein zuerst im Fuhrpark erfassen/prüfen. »
+```
+
+**La même phrase à trois mots près.** Même préfixe « gesperrt », même queue,
+**aucun des deux ne nomme l'homme**, le périmé **ne dit pas depuis quand**. Et
+le `<select>` offrait ses **70 options** — les 69 salariés plus « niemand » —
+dont **ZÉRO** mentionnait le permis (compté au DOM sur le texte des options).
+La porte se taisait jusqu'à ce que le geste soit fait.
+
+**APRÈS (`index-BK0G6dlM.js`)**, mêmes gestes, mêmes hommes :
+
+```
+absent : « T14-MA-C · Kein Führerschein erfasst — Lücke in der Akte — im Fuhrpark unter „Führerscheine“ eintragen, dann erneut zuordnen. »
+expiré : « T4-MA-STORNO · Führerschein abgelaufen (2026-07-31) — Fahren ist nicht erlaubt — erst den neuen Führerschein eintragen. »
+```
+
+Les deux **nomment l'homme** ; l'absent est **qualifié de lacune de dossier**
+et **nomme l'endroit exact où compléter** (« im Fuhrpark unter „Führerscheine“ »)
+— ce que l'énoncé demande mot pour mot ; le périmé **cite la date** du
+document. Et **68 des 70 options** portent désormais leur état **avant le
+geste** — `⛔ Alain Pierre Nguemnang — Kein Führerschein erfasst`, `⛔ T14-MA-C
+— Kein Führerschein erfasst`, `⏳ T4-MA-STORNO — läuft in 24 Tagen ab`,
+`⛔ T4-MA-STORNO — Führerschein abgelaufen` — pendant que le seul homme au
+permis valable reste **nu** : `T4-MA-STORNO`. **68 marquées + 1 nu + 1 « niemand »
+= 70**, et ce 68 est **le même nombre** que le chip `68 OHNE FÜHRERSCHEIN` du
+panneau au-dessus : deux surfaces indépendantes, un seul compte.
+
+⚠ **CE QUI N'A PAS CHANGÉ, ET POURQUOI JE N'Y AI PAS TOUCHÉ** : **le refus de
+l'absent reste un refus.** L'énoncé se lit aussi « l'absent est **dit**, on ne
+condamne pas » — c'est la doctrine que `fahrgemeinschaft/logic.js#fuehrerscheinPruefen`
+applique déjà, écrite et motivée (« abgelaufen → on SAIT … on refuse ; fehlt →
+on ne sait RIEN … on le DIT, on ne condamne pas »). Mais **Wilfrid a tranché
+l'inverse pour le Fuhrpark** le 07.08 (JOSAN-P1-033, inscrit dans
+`repository.js` : « le point avait été posé puis retiré, et lui soumis : il a
+tranché « oui » »). **Deux modules, deux règles, et l'arbitrage ne m'appartient
+pas** : ligne **`Q10` ouverte à `FRAGEN-WILFRID.md`**, sujet **gelé**, aucune
+ligne de code touchée sur *qui* est bloqué.
+
+### ③ DÉFAUT `n°332` — FAMILLE (ii) : LA CARTE OÙ L'ON REMET UNE VOITURE NE LISAIT LE PERMIS NULLE PART
+
+`fuehrerscheinStatus` est juste, calculée, et **rendue par deux autres surfaces
+du même module** — le tableau `FÜHRERSCHEIN-DATENBANK` et la feuille
+`FahrzeugProtokollSheet`, qui l'annonce dès qu'on nomme l'homme. La carte de
+Zuordnung, l'écran que l'énoncé désigne, ne la lisait **ni dans ses options, ni
+dans son en-tête, ni avant le geste**.
+
+**LE TROU LATÉRAL, MESURÉ** : permis mis à `2026-07-31`, **les deux voitures
+que l'homme conduisait** — `P-TEST71-FZ` **et la vraie `DA-AB 1100 · Opel
+Astra`** — continuaient d'afficher `👤 T4-MA-STORNO` **sans un mot**. Un permis
+qui expire pendant que la voiture est déjà chez lui ne défait aucune Zuordnung
+(c'est voulu) et **ne se voyait nulle part** (ce ne l'était pas). Après :
+**les deux cartes** portent `🪪 FÜHRERSCHEIN ABGELAUFEN` (`kf-chip rot`), et
+la même carte porte `🪪 GÜLTIG` (`gruen`) / `🪪 LÄUFT IN 24 TAGEN AB` (`orange`)
+selon l'état — **différentiel joué sur les trois couleurs**.
+
+**BALAYAGE DE FAMILLE, deux sites, un joué à l'écran, un réservé :**
+
+ - ⓐ **`FahrzeugProtokollSheet`** — disait déjà le permis à l'entrée, mais avec
+   **les mêmes mots pour les deux faits** et **sans dire où compléter**. Rejoué
+   à l'écran, les deux cas : `🪪 Führerschein: Führerschein abgelaufen
+   (2026-07-31) — Übernahme nicht möglich · Fahren ist nicht erlaubt — erst den
+   neuen Führerschein eintragen.` contre `🪪 Führerschein: Kein Führerschein
+   erfasst — Übernahme nicht möglich · Lücke in der Akte — im Fuhrpark unter
+   „Führerscheine“ eintragen, dann erneut zuordnen.` (`okrow warte` aux deux).
+ - ⓑ **assistant de planification** (`App.jsx` l.3449) — le chip disait
+   **`🪪 kein Führerschein` pour un permis SIMPLEMENT PÉRIMÉ** : il en a un, il
+   est périmé. Corrigé (le chip nomme lequel des deux faits il montre),
+   **NON REJOUÉ À L'ÉCRAN** → **RESERVE ⓐ ci-dessous**.
+
+⚠ **ET L'ÉCRAN A TROUVÉ UN DÉFAUT DANS MON PROPRE CORRECTIF.** Au premier
+déploiement (`index-BK8Qxnqg.js`), le refus du périmé est sorti **SANS sa
+date** — `T4-MA-STORNO · Führerschein abgelaufen — Fahren ist nicht erlaubt …` —
+là où le dépôt, lui, la citait. Motif : le **statut** rendu par
+`fuehrerscheinStatus` ne porte pas `gueltigBis` (il porte `tage`), et les deux
+surfaces d'écran la lisaient **sur le statut**, donc `undefined`. Corrigé aux
+deux endroits (la **fiche** pour la date, le **statut** pour l'état), redéployé
+(`index-BK0G6dlM.js`), **rejoué** — la date est à l'écran. Assertion **⑧′**
+posée au banc pour épingler le piège. **Le banc ne pouvait pas le voir : il ne
+couvrait que le message du dépôt. C'est l'écran qui l'a trouvé.**
+
+### ④ DÉFAUT `n°333` — FAMILLE (ii) / IDENTITY : « (5/69) » AU-DESSUS D'UN TABLEAU QUI EN MONTRAIT UN
+
+En-tête `FÜHRERSCHEIN-DATENBANK (5/69)`, sous-titre « Der Führerschein **JEDES**
+Mitarbeiters wird hier geprüft und erfasst », et un tableau de **69 lignes dont
+68 disaient `FÜHRERSCHEIN FEHLT`**. **68 + 1 = 69** : le tableau était cohérent
+avec lui-même ; **c'est l'en-tête qui contredisait son propre corps.**
+
+Le magasin, relu depuis les **props React de la page** (aucun second module
+importé), portait exactement cinq clés :
+
+```
+22zxqsj       · FT-FS-01          · B · 2029-12-31   ← aucun Mitarbeiter
+p-saat-alpha  · (aucun numéro)    · B · (aucune date) ← aucun Mitarbeiter
+p-saat-bravo  · (aucun numéro)    · B · (aucune date) ← aucun Mitarbeiter
+p-saat-delta  · (aucun numéro)    · B · (aucune date) ← aucun Mitarbeiter
+74mhuf0       · P-TEST17-FS-0001  · B · 2028-12-31   ← T4-MA-STORNO
+```
+
+**QUATRE clés sur cinq n'appartenaient à personne**, et **TROIS ne portaient
+aucun numéro** — `fuehrerscheinStatus` les rend « fehlt », ce ne sont même pas
+des permis. Le numérateur comptait des **clés de magasin**, le dénominateur des
+**hommes**. Un Fuhrpark-Manager lisant « 5/69 » croyait cinq de ses hommes
+couverts ; il en avait **UN**.
+
+**APRÈS, à l'écran** : `FÜHRERSCHEIN-DATENBANK (1/69)`, et sous le sous-titre
+une ligne de chips qui **suit les quatre états** — différentiel joué en même
+temps que la clause ① :
+
+| état du permis de `T4-MA-STORNO` | chips du panneau |
+|---|---|
+| `2028-12-31` (valide) | `1 FAHRBEREIT` · `68 OHNE FÜHRERSCHEIN` · `4 EINTRÄGE OHNE MITARBEITER` |
+| `2026-09-15` (24 jours) | `1 FAHRBEREIT` · **`1 LÄUFT BALD AB`** · `68 OHNE …` · `4 …` |
+| `2026-07-31` (périmé) | **`0 FAHRBEREIT`** · **`1 ABGELAUFEN`** · `68 OHNE …` · `4 …` |
+
+Le compteur reste **`(1/69)` aux trois états** : **un permis périmé reste un
+permis au dossier** — il bascule de `fahrbereit` vers `abgelaufen`, jamais vers
+`fehlt`. C'est l'assertion ④ du banc, vérifiée à l'écran.
+
+**LES QUATRE ORPHELINES NE SONT PAS EFFACÉES — ELLES SONT DITES.** Le chip
+`4 EINTRÄGE OHNE MITARBEITER` (`kf-chip orange`) porte au `title` **les quatre
+ids, nommés un par un** : `22zxqsj, p-saat-alpha, p-saat-bravo, p-saat-delta`.
+Remplacer un mensonge par un silence aurait été un second défaut ; et le worker
+ne détruit pas de données. **La RESERVE ⓐ du TEST 70 est donc LEVÉE** : les
+quatre ids orphelins sont retrouvés, nommés, et visibles à l'écran.
+
+### ⑤ SANTÉ, ET SOL RENDU
+
+**Console** `error`, `all:true` : **0 erreur / 0 avertissement**.
+**Réseau `/rest/v1/`** sur la session de re-jeu : **885 appels** = **883 `GET`**
+· **2 `PATCH`** · **ZÉRO `DELETE`** · **ZÉRO `POST`** — **zéro 4xx/5xx**. Les
+deux écritures se nomment : `state:fuhrpark` **version 194 → 195** (restauration
+du permis) puis **195 → 196** (suppression du véhicule), verrou optimiste **sans
+trou**. Une suppression de véhicule ne fait **aucun `DELETE`** : c'est un
+`PATCH` du blob, exactement ce que le TEST 70 avait mesuré.
+
+**SOL RENDU, RELU À L'ÉCRAN** : permis de `T4-MA-STORNO` **restauré à
+l'identique** — `P-TEST17-FS-0001 · B · 2028-12-31 · GÜLTIG` — et panneau
+revenu à `(1/69)` · `1 FAHRBEREIT` · `68 OHNE FÜHRERSCHEIN` · `4 EINTRÄGE OHNE
+MITARBEITER` ; véhicule `P-TEST71-FZ` **supprimé** par la porte à mot de passe
+(boîte relue : `Fahrzeug wirklich löschen? · P-TEST71-FZ · Zuordnungen,
+Ereignisse, Kosten und Versicherungen werden ebenfalls gelöscht. · Zum
+Bestätigen dieses Wort eingeben: LÖSCHEN`, `OK, löschen` **`disabled: true`**
+avant le mot, **`false`** après) → `FUHRPARK — FAHRZEUGE 45 → 44`, `P-TEST71`
+**= 0 occurrence**. Les quatre périodes de Zuordnung fabriquées sont parties
+avec le véhicule (cascade du TEST 70). **Aucun objet `P-*` de ce tick ne
+subsiste.**
+
+⚠ **DETTE DE MESURE, AVOUÉE** : le sol a été rendu et relu **sur la page
+vivante**, **pas après un rechargement complet** — le serveur navigateur s'est
+enrayé juste après (trois expirations consécutives sur trois outils différents,
+drapeau `BROWSER-WEDGED` levé). Ligne **`P3`** ouverte à la `RETEST-QUEUE`.
+
+### ⑥ RÉSERVES (2)
+
+ - ⓐ **`P3` — le chip `🪪` de l'assistant de planification n'est pas joué à
+   l'écran.** Le correctif (le chip cesse de dire « kein Führerschein » pour un
+   permis périmé) est déployé, mais **le chip n'a aucun porteur** : le panneau
+   n'est pas rendu sous `🚐 Fuhrpark` (Wochenplan en lecture seule — vérifié :
+   `0` chip `🪪`, aucun bouton `Assistent`), et sous les profils de planification
+   le TEST 68 a mesuré **`69 von der Planungs-Tür gesperrt`** — la liste des
+   candidats libres est **vide**, donc la ligne qui porte le chip n'existe pas.
+   **CONDITION DE SORTIE** : qu'**un seul** Mitarbeiter franchisse la porte de
+   planification — **la même condition que la réserve unique du TEST 68**, et
+   **exactement le terrain de la ligne `P0` que Wilfrid vient d'ouvrir**
+   (Wortlaut 165, commit `580bf423`, 22.08 08:11).
+ - ⓑ **`P3` — sol non re-mesuré après rechargement complet** (voir ⑤).
+
+### ⑦ CE QUE JE NE REVENDIQUE PAS
+
+ - Le **NO-REENTRY** de la Zuordnung n'est pas joué : le dépôt sort par « rien
+   à faire » quand l'id ne change pas (`if ((f.mitarbeiterId||null) === neuId)
+   return`) — le second geste identique n'a par construction aucun effet, et
+   je n'ai pas monté le différentiel qui le prouverait à l'écran.
+ - La **Zuordnung par période** est prouvée refusée **au banc** (⑬, avec le
+   `Historie` inchangé et zéro écriture) ; à l'écran elle a été jouée **avant**
+   le correctif seulement (même refus indifférencié que la porte immédiate).
+ - Le **QR self-service** (`FahrzeugProtokollSheet` monté depuis un scan) n'est
+   pas joué : même composant, même garde, mais un autre chemin d'entrée.

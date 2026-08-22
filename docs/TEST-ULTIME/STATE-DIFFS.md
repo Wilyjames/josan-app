@@ -6025,3 +6025,30 @@ exactement le contrat supprimé ; aucun euro perdu ailleurs, aucun inventé.
 les 44 autres identités sont intactes. `STATUS` : aucun objet ne reste actif
 d'un côté et supprimé de l'autre **parmi les quatre collections annoncées** —
 la réserve `P2` dit ce qui n'a pas été vérifié (`protokolle`, `dokumente`).
+
+---
+
+## STATE-DIFFS — TEST 71 · `P-K71-20260822-001`
+
+**BEFORE** — `FAHRZEUGE (44)` · `FÜHRERSCHEIN-DATENBANK (5/69)` · magasin des
+permis = 5 clés (4 orphelines) · `T4-MA-STORNO` = `P-TEST17-FS-0001 · B ·
+2028-12-31 · GÜLTIG` · `state:fuhrpark` version **194**.
+
+**ACTION** — création de `P-TEST71-FZ` ; 4 états du permis joués (2 écritures
+de permis + 1 restauration) ; 6 gestes de Zuordnung (3 refusés, 3 aboutis) ;
+suppression de `P-TEST71-FZ`.
+
+**AFTER** — `FAHRZEUGE (44)` · `FÜHRERSCHEIN-DATENBANK (1/69)` (le chiffre a
+changé parce que **le correctif** a changé, pas la donnée : le magasin porte
+toujours ses **5** clés) · `T4-MA-STORNO` = `P-TEST17-FS-0001 · B · 2028-12-31
+· GÜLTIG` · `state:fuhrpark` version **196**.
+
+**EXPECTED_CHANGES** — aucun changement net de données : tout ce qui a été
+fabriqué a été rendu. **CONSTATÉ CONFORME.**
+
+**UNEXPECTED_CHANGES** — **aucun**. Les quatre périodes de Zuordnung
+fabriquées sont parties avec le véhicule (cascade prouvée au TEST 70) ; les
+deux objets armés d'autres ticks (`P-RETEST-L7-20260822-001` du 29.08 et
+`P-TEST40-Kegel · T12-C` du 27.08) **n'ont pas été approchés** ; la vraie
+`DA-AB 1100` a retrouvé son conducteur `T4-MA-STORNO` **inchangé** (elle n'a
+jamais été touchée — seul son **affichage** a gagné le chip du permis).

@@ -1842,3 +1842,26 @@ la boîte nomme `P-TEST69-VERTRAG · P-TEST69-VERMIETER-2`). Vidage réseau
 | rouge-avant | **16 échecs / 12 verts** sur les trois bancs, fix retiré par `git stash` |
 | suite | **587 fichiers / 9021 tests verts** (avant : 584 / 8993) |
 | santé | console `error` `all:true` **0/0** · `/rest/v1/` **zéro 4xx/5xx**, **zéro `DELETE`**, 3 `PATCH` dont **un seul** `state:fuhrpark` |
+
+---
+
+## TEST 71 · 22.08 — `P-K71-20260822-001`
+
+| champ | valeur |
+|---|---|
+| unité | **TEST 71 — AUTO ↔ MITARBEITER ET FÜHRERSCHEINE** |
+| verdict | **PASS-JOUÉ** (4 états / 4) |
+| fraîcheur | **FRESH** |
+| commit | `b1c7c33a` (code + bancs, sur `0c63e572`) puis le commit de registres de ce tick |
+| build servi | mesure `index-Q3qZkP4m.js` → verdict **`index-BK0G6dlM.js`** (Version ID `841ad703-4932-4dd7-b71d-5620a3b5fbd0`), lu au `script[src]` en production |
+| profil / écran | `🚐 Fuhrpark` · **Auto ↔ Mitarbeiter** (panneaux `FÜHRERSCHEIN-DATENBANK` + `ZUORDNUNG — AUTO ↔ MITARBEITER`), feuille `Übergabe / Rückgabe-Protokoll`, `Fahrzeugliste` |
+| corrélation | `P-K71-20260822-001` |
+| objets | `P-TEST71-FZ` (créé puis **supprimé** dans le même tick) · sujets `T4-MA-STORNO` (`74mhuf0`) et `T14-MA-C` (`qj97n7h`) |
+| nœuds traversés | `fuhrpark/logic.js#fuehrerscheinStatus` · `#fuehrerscheinSperre` (neuve) · `#fuehrerscheinSperrText` (neuve) · `#fahrerOptionLabel` (neuve) · `#fuehrerscheinBestand` (neuve) · `repository#zuordnen` · `#zuordnungPeriodeSpeichern` · `#protokollAnlegen` · `#fuehrerscheinSetzen` · `#speichern` · `#loeschen` · `FuhrparkBereich#ZuordnungKarte` · `#FuehrerscheinPanel` · `FahrzeugProtokollSheet` · `App.jsx` l.3449 · `fahrgemeinschaft/logic.js#fuehrerscheinPruefen` (lu, **non modifié**) |
+| faits d'autorité | **le permis d'un Mitarbeiter** (`state:fuhrpark.fuehrerscheine[maId]`) · **le conducteur courant d'un véhicule** (`fahrzeuge[].mitarbeiterId` + période ouverte) |
+| chiffres cités | `(5/69)` → **`(1/69)`** · `68` FEHLT + `1` GÜLTIG = **69** · options marquées **0 → 68** sur 70 · **24 jours** (22.08→15.09) et **−22 jours** (31.07) recalculés à la main · `FAHRZEUGE` **44 → 45 → 44** · `state:fuhrpark` **194 → 195 → 196** |
+| bancs | `n332-die-luecke-und-das-abgelaufene-papier.test.js` (**16 assertions**), `n333-fuenf-scheine-fuer-einen-mann.test.js` (**9**) — **UNIT + KETTE** chacun |
+| rouge-avant | **23 échecs / 2 verts** sur les deux bancs, fix retiré par `git stash` (les seuls verts : les deux cas où le magasin est vide) |
+| suite | **589 fichiers / 9047 tests verts** (avant : 587 / 9021) |
+| santé | console `error` `all:true` **0/0** · `/rest/v1/` **883 `GET` · 2 `PATCH` · zéro `DELETE`/`POST` · zéro 4xx/5xx** |
+| réserves | **2** — chip `🪪` de l'assistant sans porteur (`P3`) · sol non re-mesuré après rechargement complet (`P3`, navigateur enrayé) |
