@@ -1,4 +1,9 @@
 // ---------- Storage (Team via window.storage / Lokal) ----------
+// n°339 (22.08) — les trois SEULS attrapeurs du jet de `window.storage`
+// vivent dans ce fichier, et tous les trois nommaient « hors ligne » ce qui
+// était une session morte. Le fait est désormais LU. La règle de
+// reconnaissance vit à côté, sans import, pour rester relisible.
+import { istSitzungTot, sitzungTotMelden, sitzungWiederDa } from "./sitzung-tot.js";
 // ============================================================
 //  12.08 · DÉFAUT n°98 — L'APP ENTIÈRE ÉTAIT RETOMBÉE SUR LE localStorage.
 //
@@ -79,10 +84,15 @@ export async function sGet(rohKey,fb){const key=echteKey(rohKey);
   if(DEMO)return withFallback(MEM[key],fb);
   if(istTeamModus()){
     try{const r=await window.storage.get(key,true);
+      sitzungWiederDa();       // la lecture est passée : la session est vivante
       versionen.set(key,{da:!!r,v:r&&r.version!=null?r.version:null});
       if(r&&r.value!=null){spiegel(key,r.value);return withFallback(JSON.parse(r.value),fb);}
       return fb;
-    }catch{ // hors ligne / réseau : dernier état connu
+    }catch(e){ // hors ligne / réseau : dernier état connu
+      // n°339 — SAUF quand ce n'est pas le réseau. Un 401 arrivait ici et
+      // repartait sans avoir été lu : l'app servait alors son MIROIR périmé
+      // avec l'aplomb d'une donnée fraîche, et la personne décidait dessus.
+      if(istSitzungTot(e))sitzungTotMelden();
       versionen.delete(key);   // version inconnue → pas de CAS au prochain write
       if(MEM[key]!=null)return MEM[key];
       return spiegelLesen(key,fb);}}
@@ -168,6 +178,7 @@ export async function sSet(rohKey,val){const key=echteKey(rohKey);MEM[key]=val;
   if(istTeamModus()){
     const json=JSON.stringify(val);
     try{const r=await window.storage.set(key,json,versionen.get(key));
+      sitzungWiederDa();       // l'écriture est passée : la session est vivante
       // Notre écriture devient la nouvelle référence : deux écritures de suite
       // dans le même onglet passent sans relire.
       versionen.set(key,{da:true,v:r&&r.version!=null?r.version:null});
@@ -178,11 +189,19 @@ export async function sSet(rohKey,val){const key=echteKey(rohKey);MEM[key]=val;
       // On oublie la version et on remonte — sSeriell rejoue la mutation
       // entière sur l'état frais.
       if(istKollision(e)){versionen.delete(key);throw e;}
+      // n°339 — SESSION MORTE ≠ TUNNEL. La file d'attente ci-dessous promet
+      // « rien n'est perdu, ils sont envoyés automatiquement » : c'est vrai
+      // sous un tunnel, et faux sur un 401 — le réseau est là, il n'y a plus
+      // personne pour signer. Mesuré le 22.08 : le bandeau annonçait « De
+      // nouveau en ligne » pendant que 232 lectures se faisaient refuser.
+      // On garde la saisie (rien ne se perd), mais on cesse de mentir sur la
+      // cause, et l'écran de connexion reprend la main.
+      if(istSitzungTot(e)){sitzungTotMelden();console.warn("[storage] Sitzung abgelaufen — nicht gesendet:",key);}
       // HORS LIGNE (P8) : la saisie n'est PAS perdue. Elle est mise en attente
       // et repartira dès le retour du réseau. Sans cette file, un Mitarbeiter
       // qui note son Tankbeleg dans un tunnel voyait son écran dire « ok » et
       // retrouvait l'écran vide au rechargement. On lui aurait menti.
-      console.warn("[storage] hors ligne — mis en attente:",key);
+      else console.warn("[storage] hors ligne — mis en attente:",key);
       ausstandMerken(key,json);
       spiegel(key,json);   // l'écran garde ce que l'utilisateur vient de saisir
     }
@@ -245,9 +264,19 @@ export async function ausstandSenden(){
   for(const key of keys){
     try{
       await window.storage.set(key,o[key].json,true);
+      sitzungWiederDa();       // ce chemin ne passe PAS par sSet : sans ceci, une
+                               // file repartie laissait le garde armé, et la mort
+                               // SUIVANTE ne se serait plus dite (trouvé au banc).
       ausstandErledigt(key);
       gesendet++;
-    }catch{/* toujours hors ligne : on garde, on réessaiera */}
+    }catch(e){
+      // n°339 — marteler une session morte ne renvoie rien : chaque clé
+      // repartait en 401, en boucle, sans que personne ne le sache. On la
+      // signale UNE fois et on s'arrête ; la file reste entière et repartira
+      // après reconnexion.
+      if(istSitzungTot(e)){sitzungTotMelden();break;}
+      /* toujours hors ligne : on garde, on réessaiera */
+    }
   }
   return{gesendet,offen:Object.keys(ausstandLesen()).length};
 }

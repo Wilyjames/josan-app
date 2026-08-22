@@ -61,22 +61,44 @@ let versionSpalteDa = null;   // null = pas encore su, true/false = constaté
 const OHNE_SPALTE = (e) =>
   !!e && /column .*version.* does not exist|42703/i.test(e.message || e.code || "");
 
+// ------------------------------------------------------------
+//  n°339 — LE STATUT HTTP EST LE FAIT, ET IL ÉTAIT JETÉ ICI.
+//
+//  `postgrest-js` rend `{ data, error, status }` et fait `error =
+//  JSON.parse(body)` : le CORPS seul, sans le statut. Ces fonctions
+//  jetaient `error` — donc le statut mourait sur cette ligne.
+//
+//  Ce que ça coûtait, mesuré en production le 22.08 : sur une session
+//  morte, `supabase-js` retombe sur le rôle `anon`, et le serveur répond
+//    401 {"code":"42501", "message":"permission denied for table app_state",
+//         "hint":"GRANT SELECT ON public.app_state TO anon;"}
+//  Le corps dit « droits insuffisants » — ce qui, pour un compte VIVANT,
+//  arrive en 403 et ne doit surtout PAS déconnecter. Seul le statut sépare
+//  les deux : 401 = « je ne sais pas qui tu es », 403 = « je sais, et non ».
+//  Sans lui, la première mesure a fabriqué un correctif inerte.
+// ------------------------------------------------------------
+const mitStatus = (error, status) => {
+  try { if (error && typeof error === "object" && error.status == null) error.status = status; }
+  catch { /* erreur gelée : tant pis, le code reste */ }
+  return error;
+};
+
 window.storage = {
   // Lire une clé -> { value, version, da } ou null
   async get(key) {
     if (versionSpalteDa !== false) {
-      const { data, error } = await supabase
+      const { data, error, status } = await supabase
         .from("app_state").select("value,version").eq("key", key).maybeSingle();
       if (!error) {
         versionSpalteDa = true;
         return data ? { value: data.value, version: data.version, da: true } : null;
       }
-      if (!OHNE_SPALTE(error)) throw error;
+      if (!OHNE_SPALTE(error)) throw mitStatus(error, status);
       versionSpalteDa = false;      // base pas encore migrée : on continue sans
     }
-    const { data, error } = await supabase
+    const { data, error, status } = await supabase
       .from("app_state").select("value").eq("key", key).maybeSingle();
-    if (error) throw error;
+    if (error) throw mitStatus(error, status);
     return data ? { value: data.value, version: null, da: true } : null;
   },
 
@@ -88,12 +110,12 @@ window.storage = {
     const kannCas = versionSpalteDa === true && erwartung && erwartung.v != null && erwartung.da;
 
     if (kannCas) {
-      const { data, error } = await supabase
+      const { data, error, status } = await supabase
         .from("app_state")
         .update({ value, version: erwartung.v + 1, updated_at: jetzt })
         .eq("key", key).eq("version", erwartung.v)
         .select("version");
-      if (error) { if (!OHNE_SPALTE(error)) throw error; versionSpalteDa = false; }
+      if (error) { if (!OHNE_SPALTE(error)) throw mitStatus(error, status); versionSpalteDa = false; }
       else if (data && data.length) return { version: data[0].version };
       else { const k = new Error("Kollision: " + key); k.kollision = true; throw k; }
     }
@@ -101,20 +123,58 @@ window.storage = {
     // Clé neuve (jamais lue en base) : l'insert échoue si un autre l'a créée
     // entre-temps — c'est exactement la collision qu'on veut voir.
     if (versionSpalteDa === true && erwartung && erwartung.da === false) {
-      const { data, error } = await supabase
+      const { data, error, status } = await supabase
         .from("app_state").insert({ key, value, version: 1, updated_at: jetzt }).select("version");
       if (!error && data && data.length) return { version: data[0].version };
       if (error && /duplicate key|23505/i.test(error.message || error.code || "")) {
         const k = new Error("Kollision: " + key); k.kollision = true; throw k;
       }
-      if (error && !OHNE_SPALTE(error)) throw error;
+      if (error && !OHNE_SPALTE(error)) throw mitStatus(error, status);
       if (error) versionSpalteDa = false;
     }
 
-    const { error } = await supabase
+    const { error, status } = await supabase
       .from("app_state").upsert({ key, value, updated_at: jetzt });
-    if (error) throw error;
+    if (error) throw mitStatus(error, status);
     return { version: null };
+  },
+  // ----------------------------------------------------------
+  //  n°339 — LA PORTE DE SORTIE D'UNE SESSION MORTE.
+  //
+  //  `storage.js` sait reconnaître un 401 (`istSitzungTot`) mais n'a pas le
+  //  droit d'importer ce client : il a payé le n°98 pour avoir dépendu de
+  //  l'ordre d'évaluation des chunks. Le lien passe donc par où passe déjà
+  //  tout le reste — l'objet installé ici, sur `window`.
+  //
+  //  `scope: "local"` : la session est DÉJÀ refusée par le serveur, lui
+  //  redemander de la révoquer ne ferait qu'un 401 de plus. On la retire
+  //  ici, `SIGNED_OUT` part, et l'écran de connexion dit ce qu'il sait dire
+  //  depuis le n°338 : « Deine Sitzung ist abgelaufen. » Aucune règle
+  //  nouvelle — le déclencheur qui manquait, rien d'autre.
+  // ----------------------------------------------------------
+  //  ⚠ ET POURQUOI `signOut` NE SUFFIT PAS — MESURÉ, PAS SUPPOSÉ.
+  //
+  //  Deuxième correctif inerte du même jour : la porte était bien appelée
+  //  (+25,87 s après la perturbation, sur le PREMIER 401), elle rendait la
+  //  main dans la même milliseconde, sans erreur… et la session restait en
+  //  magasin, l'écran restait le cockpit, les 401 continuaient.
+  //
+  //  La raison est dans `auth-js` : `signOut()` passe par `_useSession`,
+  //  qui tente d'abord de rafraîchir. Quand le rafraîchissement est
+  //  impossible — c'est-à-dire EXACTEMENT notre cas — il remonte l'erreur
+  //  et `_signOut` sort AVANT `_removeSession()`. Autrement dit : la seule
+  //  fonction qui sait fermer une session refuse de le faire précisément
+  //  quand la session est morte. Elle ne jette pas, elle ne dit rien.
+  //
+  //  On la tente quand même (elle marche quand la session est vivante),
+  //  puis on ANNONCE le fait à l'écran nous-mêmes, sans dépendre de
+  //  `SIGNED_OUT`. C'est le déclencheur qui manquait — la règle de ce que
+  //  l'écran doit alors dire reste celle du n°338, inchangée.
+  async sitzungBeenden() {
+    try { await supabase.auth.signOut({ scope: "local" }); }
+    catch (e) { console.warn("[auth] Sitzung konnte nicht beendet werden", e); }
+    try { window.dispatchEvent(new CustomEvent("josan:sitzung-tot")); }
+    catch { /* pas de DOM : rien à annoncer */ }
   },
   // Temps réel : appelle onChange() à chaque modification faite par un autre utilisateur
   subscribe(onChange) {

@@ -10,6 +10,7 @@
 //  un rollback d'équipe se propage donc sans action utilisateur.
 // ============================================================
 import { DEMO } from "../lib/storage.js";
+import { istSitzungTot, sitzungTotMelden } from "../lib/sitzung-tot.js";
 
 let konfig = null;
 let geladen = false;
@@ -48,8 +49,13 @@ function ladeKonfig() {
   const lesen = async () => {
     try {
       const supabase = await sb();
-      const { data } = await supabase.from("app_config")
+      const { data, error, status } = await supabase.from("app_config")
         .select("value").eq("key", "read_from").maybeSingle();
+      // n°339 — BALAYAGE DE FAMILLE : `error` n'était même pas destructuré.
+      // Cette lecture repart toutes les 5 minutes ; sur une session morte
+      // elle échouait en silence et l'app se rabattait sur 'kv' — la bonne
+      // valeur aujourd'hui, mais pour la mauvaise raison, et sans témoin.
+      if (istSitzungTot(error, status)) sitzungTotMelden();
       konfig = (data && data.value) || null;
     } catch { /* app_config indisponible : on reste sur 'kv' */ }
   };

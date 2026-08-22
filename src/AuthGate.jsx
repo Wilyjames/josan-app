@@ -8,6 +8,7 @@ import { tt, LANGS, setActiveLang } from "./i18n.js";
 // n°57 — la règle « échec ≠ absence de rôle » vit dans son module, sans import,
 // pour qu'un test la lise sans monter Supabase ni un DOM.
 import { profilLadeErgebnis, authAnzeige, zustandBeiNeuerSitzung, abmeldungAnzeige } from "./lib/profil-laden.js";
+import { istSitzungTot, sitzungTotMelden } from "./lib/sitzung-tot.js";
 
 // La langue de l'application est rangée dans l'état applicatif, qui n'existe
 // pas encore avant la connexion : cet écran garde donc la sienne à part.
@@ -163,7 +164,33 @@ export default function AuthGate() {
         if (sagen === "abgelaufen") setInfo(tt("Deine Sitzung ist abgelaufen. Bitte melde dich erneut an."));
       }
     });
-    return () => sub.subscription.unsubscribe();
+    // ============================================================
+    //  n°339 — LE MÊME DÉPART SUBI, QUAND LA BIBLIOTHÈQUE NE LE DIT PAS.
+    //
+    //  `SIGNED_OUT` ci-dessus est le canal NORMAL. Mesuré le 22.08 : il
+    //  arrive 70,5 s après que la session est devenue inutilisable, et
+    //  pendant ces 70 s l'application reste affichée en refusant chaque
+    //  lecture (232 × 401). C'est le premier lecteur du 401 — `storage.js`
+    //  — qui déclenche ceci, dès le PREMIER refus.
+    //
+    //  La RÈGLE ne change pas d'un mot : c'est la même du n°338, consultée
+    //  au même endroit, avec les mêmes deux drapeaux. Seul le déclencheur
+    //  est neuf. On ne la factorise pas avec la branche `SIGNED_OUT` : sa
+    //  garde compte les appels, et la contourner coûterait plus cher que
+    //  de l'appeler deux fois.
+    // ============================================================
+    const beiSitzungTot = () => {
+      const sagen = abmeldungAnzeige({ gewollt: abmeldungGewollt.current, sitzungWarDa: sitzungWarDa.current });
+      abmeldungGewollt.current = false;
+      sitzungWarDa.current = false;
+      setSession(null); setProfile(null); setZustand("laedt");
+      if (sagen === "abgelaufen") setInfo(tt("Deine Sitzung ist abgelaufen. Bitte melde dich erneut an."));
+    };
+    window.addEventListener("josan:sitzung-tot", beiSitzungTot);
+    return () => {
+      sub.subscription.unsubscribe();
+      window.removeEventListener("josan:sitzung-tot", beiSitzungTot);
+    };
   }, []);
 
   // Charge le profil (rôle) du compte connecté — SEULE source de vérité des droits
@@ -171,8 +198,18 @@ export default function AuthGate() {
     if (!session) return;
     let cancel = false;
     supabase.from("profiles").select("role,drole,mitarbeiter_id,email,aktiv").eq("id", session.user.id).maybeSingle()
-      .then(async ({ data, error }) => {
+      .then(async ({ data, error, status }) => {
         if (cancel) return;
+        // n°339 — BALAYAGE DE FAMILLE, mesuré à l'écran le 22.08 : un 401 sur
+        // `profiles` arrivait ici en simple « error » et l'écran affirmait
+        // « Keine Verbindung zum Server — Dein Konto ist in Ordnung, nur die
+        // Verbindung fehlt », alors que la connexion était intacte et que
+        // c'est la SESSION qui était morte. Même faute que les n°57 et n°165 :
+        // un message affirmatif et faux. Eux ont appris à ne plus accuser le
+        // compte ; personne ne lui avait appris à ne plus accuser le câble.
+        // On ne pose aucun état : `SIGNED_OUT` va suivre et l'écran de
+        // connexion dira l'expiration, comme au n°338.
+        if (istSitzungTot(error, status)) { sitzungTotMelden(); return; }
         const erg = profilLadeErgebnis({ error, data });
         if (erg.zustand !== "ok") {
           // n°165 : le fait établi est REPORTÉ tel quel — jamais réduit à un
