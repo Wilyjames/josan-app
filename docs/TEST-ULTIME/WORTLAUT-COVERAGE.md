@@ -794,3 +794,18 @@ dans `FRAGEN-WILFRID.md`** : aucune unité de ce test ne s'est arrêtée faute d
 règle — les deux constats de forme (l'icône `🗑`, le « je Kopf » sans tête) sont
 des défauts d'implémentation, pas des questions de sens, et vivent en `RESERVE`
 dans la file, à leur place.
+---
+
+## TEST 70 — clauses effectivement lues et prouvées
+
+| clause du Wortlaut | lue | prouvée | où |
+|---|---|---|---|
+| **(23)** « le kraftstoß manager doit avoir completement acces au fuhrparkt en mode lesen uniquement nur » (l. 295-301) | **oui**, verbatim | **NON — hors périmètre du TEST 70.** Le profil `⛽ Kraftstoff` n'a pas été ouvert ; le TEST 70 se joue depuis `🚐 Fuhrpark`. | `RESERVE`, à payer quand un TEST ouvre le profil Kraftstoff |
+| **§126** « le zuordnung des voiture doit etre fait ds une perode precise parceque les conducteurs de voitures changent rapidement » | **oui** (via le commentaire du module et l'écran) | **OUI** — période bornée 22.08 → 24.08 saisie, enregistrée, historisée (`🕓 Historie (1)`), et **`n°330`** corrige justement l'endroit où cette période mentait sur la carte | `COVERED` |
+
+**Aucune ligne ouverte dans `FRAGEN-WILFRID.md`** : aucune unité de ce tick ne
+s'est arrêtée faute de règle. Les deux endroits où le Wortlaut ne dit rien —
+le rappel d'un entretien planifié, et les surfaces comptables qui ne signalent
+pas le TÜV expiré — n'ont **pas** été tranchés par moi : le premier est écrit
+comme déclencheur absent dans `EVENT-EFFECT`, le second comme réserve `P3` avec
+son motif. Rien n'a été inventé, ni en silence, ni dans un registre.

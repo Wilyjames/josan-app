@@ -1350,3 +1350,31 @@ vivent sur `P-TEST40-Kegel` (matériel), et ce tick n'a écrit que dans
 T12-C · Alex Nguefack`, dehors depuis le 20.08 12:44, **franchit sept jours le
 27.08.2026 12:44** : ce jour-là la **RESERVE ⑧C du TEST 66** devient jouable
 seule, pour une simple lecture d'écran.
+
+---
+
+## `P-K70-20260822-001` — TEST 70, Fuhrpark · 22.08.2026
+
+**Tous les objets de cette corrélation ont été SUPPRIMÉS pendant le tick, par
+la cascade du TEST 70 elle-même. Rien ne reste à nettoyer.**
+
+| objet | identifiant réel | créé par | état final |
+|---|---|---|---|
+| véhicule `P-TEST70-FZ` (« P-TEST70 Kampagnenwagen v2 ») | `5f55122e-29ee-405e-be60-6d4469ad8b33` | `＋ Fahrzeug hinzufügen` | **supprimé** (clause ②) |
+| Zuordnung bornée 22.08 → 24.08, conducteur T4-MA-STORNO (`74mhuf0`) | dans `state:fuhrpark.zuordnungen` | `➕ Neue Periode (von–bis)` | **supprimée avec le véhicule** |
+| Ereignis `Wartung` 10.08.26 · 120,00 € | dans `.ereignisse` | `＋ Ereignis` | **supprimé avec le véhicule** |
+| Ereignis `Wartung` 15.10.26 (planifié) | dans `.ereignisse` | `＋ Ereignis` | **supprimé avec le véhicule** |
+| Kfz-Kosten `Reparatur` 347,50 € | dans `.kfzKosten` | `＋ Kfz-Kosten` | **supprimé avec le véhicule** |
+| Versicherung `P-TEST70-VS-0001` · 88,40 € | dans `.versicherungen` | `＋ Versicherung` | **supprimée avec le véhicule** |
+
+**Objets d'autrui touchés, et comment ils ont été rendus** : aucun. La période
+bornée a été choisie **précisément** pour ne pas déplacer le conducteur courant
+de `DA-AB 1100` — l'écran l'annonçait (« Begrenzte Periode — ändert den
+aktuellen Fahrer nicht »), le dépôt l'a tenu, et `DA-AB 1100` affiche toujours
+`👤 T4-MA-STORNO · seit 16.08.26` à la clôture. **Aucun permis n'a été écrit** :
+`FÜHRERSCHEIN-DATENBANK (5/69)` est identique à l'ouverture.
+
+**Objets armés d'autres ticks, NON approchés** : `P-RETEST-L7-20260822-001`
+(ne pas rendre avant le 29.08 ~02:53) et `P-TEST40-Kegel · 3 · T12-C` (franchit
+sept jours le 27.08 12:44). Ce tick n'a écrit que dans `state:fuhrpark`.
+

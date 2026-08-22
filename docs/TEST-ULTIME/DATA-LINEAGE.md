@@ -1989,3 +1989,15 @@ Autorité **NEUVE** (`n°328`) : `vertragBezeichnung` / `zuordnungBezeichnung`.
 Consommateurs : la **carte** et la **boîte de confirmation** — délibérément les
 deux, pour qu'aucune porte ne puisse annoncer autre chose que ce que l'écran
 montre —, plus l'**avis** « Unterkunft-Vertrag beendet » du dépôt.
+---
+
+## TEST 70 — faits critiques
+
+| fait | source d'autorité | écrivains | déclencheur | consommateurs |
+|---|---|---|---|---|
+| **échéance TÜV d'un véhicule** | `state:fuhrpark.fahrzeuge[].tuevBis` | `fuhrparkRepository.speichern` (formulaire véhicule) | — | `tuevInfo` (badge, J-30/J-7) · `tuevWartungInfo`/`wartungFaellig` (radar, J-60/J-30) · `fahrzeugNutzungssperre` (Zuordnung, Übergabe/Rückgabe, protokollAnlegen) · `listeFuerAnfrage` (Kraftstoff) · `fahrzeugEinsatzFehler` (Fahrgemeinschaft) |
+| **conducteur courant d'un véhicule** | `state:fuhrpark.fahrzeuge[].mitarbeiterId` — **une seule autorité** | `zuordnen` · `zuordnungPeriodeSpeichern` (période **ouverte** seulement) · `protokollAnlegen` | `meldeZuordnung` (avis au nouveau et à l'ancien) | `FahrzeugKarte` · `ZuordnungKarte` · `ProtokollTab` |
+| **depuis quand il l'a** | la période **du même homme** couvrant le jour | idem | — | `laufendePeriodeDesFahrers` → `FahrzeugKarte`. **`n°330`** : cette date venait auparavant de `mitarbeiterFuerFahrzeugAm`, une autorité **différente** de celle du nom. Deux sources pour un seul fait : c'est le défaut. |
+| **date d'un Ereignis** | `state:fuhrpark.ereignisse[].datum` | `ereignisSpeichern` | — | `ereignisseAngereichert` (tri) · **`ereignisZeitlage`** (prévu/réalisé) · `kostenAusEreignissen` (Statistiker) · `unnoetigeFahrzeuge` (mois courant) |
+| **coût d'un véhicule sur le mois** | somme `ereignisse[].kosten` + `kfzKosten[].betrag` du mois | `ereignisSpeichern` · `kfzKostenSpeichern` | — | `unnoetigeFahrzeuge` (**467,50 € vérifié = 347,50 + 120,00**) · `kostenAusEreignissen` |
+| **prime d'assurance** | `state:fuhrpark.versicherungen[].beitrag` | `versicherungSpeichern` | — | bandeau `GESAMTE VERSICHERUNGSBEITRÄGE` (**14 491,14 € ↔ 14 579,54 €**, ±88,40 €) |

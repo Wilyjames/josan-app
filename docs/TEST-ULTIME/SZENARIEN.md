@@ -91,7 +91,8 @@ nommés sont corrigés/re-mesurés, les réserves sont écrites avec leur motif.
 | 67 | **CLOS le 22.08** (PASS-JOUÉ, **2 clauses / 2**, **zéro défaut**, **zéro RESERVE**) ⟵ *corps en fin de ledger. Premier TEST de la section **XI. UNTERKUNFT**. Joué à l'écran sur `index-tdP2rsjq.js`, profil **`🏠 Unterkunft`** — le profil dédié que Wilfrid a créé pour ce module (Wortlaut l. 2403-2420), choisi parce qu'il tient **les deux bouts de l'énoncé sans emprunter aucune autre porte** : le module écrit, le `Wochenplan` lit. Corrélation `P-K67-20260822-001`.* **LA PORTE EST EN LECTURE SEULE ET C'EST LA BONNE** : « 🔒 Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt », `select` de la colonne 🏠 relus **`disabled: true`** — or la clause ② demande de **VÉRIFIER** la colonne, pas de la setzen ; le **SETZEN** de (45bis) n'est **pas revendiqué** et reste au TEST 68. **① LES HUIT CHAMPS, CRÉÉS PUIS RELUS UN PAR UN** — `📍 Wredestr. 20, 67059 Ludwigshafen` · `🏗 P-TEST17-STORNO` (pris dans le `datalist` réel) · `0/3 BELEGT · 🛏 3 Plätze frei` · occupant `T4-MA-STORNO` · période relue aux deux `input[type=date]` `2026-08-20 → 2026-08-23` · `600,00 €/MONAT` · paiement · `📄 Vertrag 2026-08-01 → 2026-09-30`, **échéance confirmée sur une SECONDE surface** (`VERTRÄGE: FRIST IM BLICK` **1 → 2**). Le champ d'occupant s'intitule **« NAME (FREI ODER AUS DER LISTE) »** : Wortlaut (45) « les noms s'écrivent librement » **est à l'écran**. **LE PAIEMENT JOUÉ COMME UNE ÉCHELLE, PAS UN INTERRUPTEUR** : versement **250,00 €** → `SOLL 600,00 € · BEZAHLT 250,00 € · **TEILWEISE**` et la chip passe `600,00 € MIETE OFFEN` → **`350,00 €`** (600 − 250 **au centime**) ; puis **350,00 €** → `BEZAHLT 600,00 € · **BEZAHLT**`, chip **disparue** ; **les deux versements restent lisibles séparément et datés** (`250,00 € (2026-08-22)` + `350,00 € (2026-08-22)`) — le second **s'ajoute**, il n'écrase pas. KPI vérifiés **par le calcul** : `1/14 → 2/17` avec `11.76 % genutzt` (2/17 = 11.7647 %), `MIETE GESAMT` **2300 → 2900 €** (+600 exactement). **② LA COLONNE MAISON — DIFFÉRENTIEL À QUATRE POINTS, MESURÉ À `select.value`** (jamais à l'`innerText`, qui rend **toutes** les options ; et la liaison ligne↔homme est lue à `input[list="k2-manames"].value`, **pas déduite de l'ordre**). La table rend exactement les colonnes de (45bis) : `FUNKTION · GEMELDET ALS · ABGERECHNET ALS · 🏠 · 🚗`. Sujet `T4-MA-STORNO`, planifié **Mi 19.08 + Do 20.08**, dont la **seule** occupation préexistante est en **2027** : il porte donc **nativement** le contrôle négatif de l'énoncé. **A** (avant) Mi `—` / Do `—` → **B** (`VON = 20.08`) Mi **`—`** / Do **`🏠 P-TEST67-UNTERKUNFT`** → **B′** (`VON = 19.08`) Mi **allumé** / Do allumé → **A′** (`VON` restauré) Mi **`—`** / Do allumé. **La borne est au JOUR**, dans les deux sens, et **B′ prouve du même geste la clause (45)** « périodes modifiables après coup » — les `input[type=date]` sont `readOnly:false`, et le `2026-08-19` a **survécu à une navigation complète** : écriture, pas état React effondré. **« PAS UN LOGEMENT D'AILLEURS », PROUVÉ TROIS FOIS DONT DEUX SANS RIEN ÉCRIRE** : ① `🏠 P-TEST49-Unterkunft` (occupations **2027**) est **dans la liste d'options des quatre cellules** et **jamais** sélectionnée — une maison où l'homme est inscrit, mais pas ces jours-là, reste muette ; ② `T14-MA-B`, **même Kasten, mêmes deux jours**, rend `P-TEST51-LEER-OHNE-BAUSTELLE` le **Mi** et `P-TEST51-TEILBELEGT` le **Do**, parce que ses occupations réelles sont `19.08→19.08` et `01.08→31.12` — **un même homme, deux jours consécutifs, deux maisons, chaque fois celle qui couvre ce jour exact** : l'énoncé rendu par la production elle-même, et ces cellules sont **immobiles sur les quatre états** ; ③ l'identité est un **`uuid`** (`7421534e-…`), pas un nom. **CORROBORATION GRATUITE SUR DONNÉES PRÉEXISTANTES** : trois maisons portaient un occupant nommé et **une seule** comptait `1/4` — `P-TEST49` (2027) **0/4**, `LEER-OHNE-BAUSTELLE` (19.08→19.08, révolue) **0/4**, `TEILBELEGT` (01.08→31.12) **1/4** : la règle de période est tenue par **deux consommateurs indépendants**. **SANTÉ** : console `error` `all:true` **0/0** · **3 283 `/rest/v1/`** = **3 263 `GET` · 20 `PATCH` · ZÉRO `POST`/`PUT`/`DELETE`**, **3 283 × [200]**, zéro 4xx/5xx ; **les 20 écritures se comptent** : **6 `state:unterkunft`** = exactement mes six actes métier, **6 `eventlog` + 6 `eventlog_archiv`** (une trace par acte), 1 `notifv2`, 1 `dispoprofiles` — **aucune écriture orpheline, aucun acte sans trace**. **LA BOÎTE DE SUPPRESSION EST UNE PORTE MODÈLE** : elle **nomme sa cible** et annonce sa portée avant le geste (**`n°261` repayé** sur une porte non visitée), elle **exige un motif dont la garde est un `trim`** (vide → `disabled:true` ; **trois espaces + mot `LÖSCHEN` correct → toujours `disabled:true`** ; motif réel → `false`) — **troisième porte** à porter cette garde après TEST 64 et TEST 65 — et elle annonce que **« Verträge & Zahlungen bleiben lesbar — sie sind Buchhaltung »** (à re-mesurer au TEST 69, dont c'est une clause). **Le contraste avec la RESERVE ⓑ du TEST 66 se resserre** : la boîte muette est celle de l'**article d'inventaire**, pas une faiblesse générale. **SOL RENDU ET RE-MESURÉ APRÈS RECHARGEMENT COMPLET** : `1/14 · 13 frei · 7.14 % · 92.86 %`, `2300,00 €`, `2300,00 €`, `FRIST 1`, `OPTIMIERUNG (7)`, `FRISTEN (8)`, `UNTERKÜNFTE (4)`, **zéro `P-TEST67`** ; colonne 🏠 revenue **cellule par cellule**, et le nombre d'options retombé **6 → 5** (aucune référence orpheline) ; **277 `GET`, zéro écriture** pendant toute la vérification | *aucun défaut nommé* | **AUCUNE RESERVE** — toutes les portes de l'énoncé sont jouables sous le profil du module, et toutes sont jouées. **Constat adjacent mesuré, soupçonné, puis DÉGONFLÉ PAR SA PROPRE VÉRIFICATION** : `LEERSTAND (BEZAHLT, UNBEWOHNT)` rend **la totalité du loyer** (2300 puis 2900 €) pendant que le KPI voisin compte 2 têtes logées. Lecture du code **avant de nommer** : `UnterkunftUebersicht.jsx` l. 99-103 porte la décision écrite en toutes lettres — le montant est celui du **MOIS** (`aufteilungJeBaustelle`), `sollIstLeerstand` ne donne **délibérément** que les pourcentages, **d'aujourd'hui**, « pour que deux chiffres d'argent ne divergent pas » ; et l'égalité exacte avec le loyer total est la branche `anteil: 1` (`logic.js` l. 825) faute de `Zuordnung`. **Aucun défaut, aucun `n<NNN>`** ; reste une question de **libellé** (« UNBEWOHNT » au-dessus d'un montant d'imputation) posée à la file sur le terrain du **TEST 69** |
 | 68 | **CLOS le 22.08** (PASS-JOUÉ, **1 clause qui est une DISJONCTION — et les DEUX branches jouées**, **zéro défaut**, dont **1 RESERVE motivée**) ⟵ *corps en fin de ledger. Joué à l'écran sur `index-tdP2rsjq.js`, profil **`🧭 Einsatzleitung`** — le seul dont la portée déclarée tient les deux bouts de la phrase (« Cockpit · **Planung** · Bilanz · **Unterkunft & Fahrgemeinschaft** »), et sous lequel le `select` 🏠 est relu **`disabled: false`** là où le TEST 67 l'avait trouvé `disabled: true` : **la dette du SETZEN (45bis) est payée ici**. Corrélation `P-K68-20260822-001`.* **⓪ LA PRODUCTION PORTAIT DÉJÀ LA MOITIÉ DE L'ÉNONCÉ, GRATUITEMENT** : `T14-MA-B`, **vrai salarié**, planifié Do 20.08 sur `P-TEST17-STORNO` avec un logement rattaché à `T12-D-APRES`, rend au `title` `🏠 P-TEST51-TEILBELEGT · … · Baustelle: T12-D-APRES · … · **⚠ Unterkunft gehört zu einer anderen Baustelle**` — et **la contre-épreuve est un jour plus tôt**, Mi 19.08, où `LEER-OHNE-BAUSTELLE` (`Baustelle: —`) rend **zéro ⚠**, parce que `unterkunftPasstZuBaustelle` (`logic.js` l. 745-750) tolère explicitement l'inconnue. **① LA PORTE REFUSE LE GESTE SUR UN VRAI SALARIÉ, ET NOMME SON MOTIF** — toasts captés par observateur posé **avant** le geste : `⛔ T14-MA-B kann nicht eingeplant werden — **Urlaub genehmigt · 24.08.26 – 28.08.26**, …` (Mi 26.08) puis, hors congé, la **même phrase sans le congé** (Sa 29.08) ; mesuré **à l'attribut** : `T14-MA-x` est accepté, `T14-MA-B` retombe à `"T14-MA-"` sur trois tentatives (caret vérifié à `selectionStart: 7`) — c'est `zellenEntscheidung` l. 3062-3072 qui rend `erlaubt:false`, pas un caractère perdu. **Et la porte est fermée pour TOUT LE MONDE** : `Planungs-Assistent … **69 von der Planungs-Tür gesperrt**` — **69 sur 69**. **② TERRAIN ENTIÈREMENT FABRIQUÉ, PAR LA ROUTE QUE LE WORTLAUT (45) OUVRE** (« les noms s'écrivent librement ») : `P-TEST68-MANN` (nom libre — l'écran l'assume : `Planungsqualität · **1 × Kein Mitarbeiter mit diesem Namen**`), `P-TEST68-HAUS` **🏗 P-TEST68-A**, `P-TEST68-HAUS2` **🏗 P-TEST68-B**, et **deux Kästen le MÊME jour** (Sa 29.08, vide, futur, hors congé) — c'est ce qui rend le mot « déplacer » littéral. **③ DIFFÉRENTIEL À QUATRE POINTS, MESURÉ AU `select`, AU `title`, AU `chip` ET À LA COULEUR CALCULÉE** : **A** (Kasten `P-TEST68-A`) `Baustelle: P-TEST68-A` → **aucun `⚠`, aucun `span.wchip`** ; **B** (déplacé en `P-TEST68-B` : `edp-del ×` puis `+ Mitarbeiter`, **rien d'autre n'a bougé**) → **chip VISIBLE `⚠ P-TEST68-A`** (il **nomme** la Baustelle du logement) **+ bordure `rgb(176,137,60)` + `title` `⚠ Unterkunft gehört zu einer anderen Baustelle`** — **trois surfaces, pas un survol** ; **C** SETZEN 🏠 = `HAUS2` → toast **`Unterkunft gesetzt ✓`**, chip **`null`**, bordure **ambre → vert `rgb(62,122,76)`**, `Baustelle: P-TEST68-B` ; **A′** ramené en `P-TEST68-A` → le chip **change de nom**, **`⚠ P-TEST68-B`** — il **relit le fait**, il ne récite pas le geste. **LES DEUX BRANCHES DE LA DISJONCTION SONT DONC JOUÉES, PAS UNE** : « signale » en B/A′, « met à jour l'affectation » en C — et **(45bis) « ferme proprement la période couvrante d'un autre logement » est vérifié DANS LE MODULE**, occupation par occupation aux `input[type=date]` : `P-TEST68-HAUS` **perd toute ligne d'occupant** (`🛏 2 Plätze frei`, table `WER` absente) pendant que `P-TEST68-HAUS2` **gagne `P-TEST68-MANN · 2026-08-29 → 2026-08-29`**. **④ CE QUI N'A PAS BOUGÉ, ET POURQUOI CE N'EST PAS UN OUBLI** : la bannière `Unterkunft-Fälle` (`0 · 3× nicht beurteilbar`, dont le `title` **nomme les trois** et dit pourquoi) est **immobile** — `App.jsx` l. 4322-4334 ne compte que `stufe==="fehlt"` et `"pruefung"` ; `"andere_baustelle"` n'est ni l'un ni l'autre. Le signal vit **dans la cellule**, à l'endroit du fait. Posé `P2`, **pas nommé défaut** : aucune clause ne l'exige. **⑥ UN GESTE DESTRUCTEUR VISÉ SUR UN OBJET RÉEL, ARRÊTÉ AVANT L'IRRÉVERSIBLE** : le bouton porte `title="Schicht löschen"` mais ouvre `🗑 **Baustelle wirklich vollständig löschen?** · **T12-D-APRES** · **2** · Baustellenkasten · Material/QR · Rückgaben · LN · Dateien · … · **betrifft die ganze Anwendung**`. **Le `2` décide** : mon Kasten neuf était le premier, il y en avait **un second, réel**. **`Abbrechen`**, renommage en `P-TEST68-TEMP` (la boîte annonce alors **`1`**), puis suppression de celui-là. **Aucun `n<NNN>` : la suppression n'a PAS été jouée, délibérément.** File `P1`. Au crédit de la porte : elle nomme sa cible, énumère sa portée, avertit et exige `LÖSCHEN` — c'est ce qui m'a permis de voir le `2` **avant** le geste (`n°261` tenu). **SANTÉ** : console `error` `all:true` **0 erreur / 0 avertissement** ; balayage de vérification **301 `/rest/v1/` · 301 `GET` · 301 × `[200]` · ZÉRO écriture, zéro 4xx/5xx**. **SOL RENDU ET RE-MESURÉ APRÈS RECHARGEMENT COMPLET** : `1/14 · 13 frei · 7.14 % · 92.86 %`, `2300,00 €`, `2300,00 €`, `FRIST 1`, `OPTIMIERUNG (7)`, `FRISTEN (8)`, `UNTERKÜNFTE (4)` et les **quatre occupations réelles relues date pour date** ; `KW 34` **identique au boot, cellule pour cellule** ; `KW 35` Mi→So vides ; **`P-TEST68` = 0 occurrence** partout | *aucun défaut nommé* | **RESERVE (unique) — le déplacement d'un salarié RÉEL est injouable, et le motif est MESURÉ, pas supposé** : `69 von der Planungs-Tür gesperrt`, refus nommant `Ausbildungs- & FIT-Zertifikate (fehlt) · Aufenthaltstitel (fehlt) · Arbeitserlaubnis (fehlt) · Psychologische Untersuchung (fehlt)`. **Ce que la RESERVE ne couvre PAS** — et pourquoi le TEST est `PASS-JOUÉ` et non `RESERVE` : la règle éprouvée ne regarde **ni contrat ni certificats**, elle compare `unterkunft.baustelle` au titre du Kasten pour **quiconque** occupe la ligne, et elle est vérifiée **sur un vrai salarié** au point ⓪. Le nom libre a joué le **mouvement** ; `T14-MA-B` prouve que la **règle** ne lui est pas réservée. **CONDITION DE SORTIE** : qu'un seul Mitarbeiter franchisse la porte (ses quatre justificatifs aux Stammdaten) — le jour où `⛔ <69` s'affiche, ce TEST se rejoue en quatre gestes sans rien fabriquer. ⚠ **UNE DETTE DE MESURE, AVOUÉE** : le compteur réseau est remis à zéro par la navigation et j'ai rechargé **avant** de le lire — **le décompte des écritures du tick est perdu**, et je refuse de le reconstituer de mémoire ; restent la **liste nommée** de mes actes et le sol rendu à l'identique. **Leçon : lire le réseau AVANT le rechargement final.** |
 | 69 | **CLOS le 22.08** (PASS-JOUÉ, **4 clauses / 4**) ⟵ *corps en fin de ledger. Mesure sur `index-Bc7UpOiu.js`, verdict sur `index-CyWAOw5y.js`, profil **`🏠 Unterkunft`**, corrélation `P-K69-20260822-001`.* **① DÉTECTION, chaque signal recalculé à la main** : `leer — 800,00 €/Monat für niemanden` · `1/4 belegt — 1000,00 € je Kopf · 750,00 €/Monat für 3 leere Plätze` (1000÷1 ✔, 1000×3/4 ✔) · `nutzlos — leer und ohne aktive Baustelle` · `Vertrag endet in 24 Tagen (2026-09-15)` (22.08→15.09 ✔, fenêtre réglée **60** lue à l'écran) · `kündbar bis 2026-10-01 (40 Tage)` (31.10−30 ✔). **② LE CONTRAT PAS COMMENCÉ NE COÛTE RIEN** : `P-TEST49`, fiche `900 €/Monat`, contrat **2027-02-01→2027-03-31** — **aucune** ligne `€/MONAT` sur la carte, **absent** de tous les constats en euros, et `MIETE GESAMT 2300,00 €` = 800+500+1000 **sans elle** (le `n°150` tenu en production). **③ VERTRÄGE & ZAHLUNGEN joué de bout en bout** sur un terrain fabriqué : Soll `700,00 €/MONAT` (600 Miete + 100 NK), préavis `✂ KÜNDBAR BIS 2026-10-01`, plan → 3 échéances `ÜBERFÄLLIG`, puis `BEZAHLT` (700), `TEILBEZAHLT` (300 → différence **400,00 €**), retard maintenu. **RÉSERVE DU TEST 67 LEVÉE** : le champ `BETRAG €` repropose **`400`**, lu à `input.value`, pas le Soll entier. **④ UN CONTRAT NE SE SUPPRIME PAS** : **zéro** bouton corbeille sur les **20** boutons de l'onglet, `Beenden` **`[disabled]`** sans motif, et après le geste `BEENDET · 📆 …→2026-08-22`, `VERTRÄGE (5)` inchangé, table des paiements **intacte**, dettes toujours au panneau. **ZÉRO `DELETE`** sur 1876 appels. **SOL RENDU** : `1/14 · 7.14 % genutzt`, `2300,00 €`, `OPTIMIERUNG (7)` — identique au boot. Console **0**, réseau **1876 × `[200]`**, 15 écritures toutes `PATCH app_state` | **n327 ✔** *(le KPI `LEERSTAND` annonçait **2300,00 €** = 100 % de la location pendant que le KPI voisin comptait une tête et que le panneau chiffrait la même vacance **750,00 €** ; corrigé, déployé, rejoué → **2043,55 €**, différentiel **A→B₁→B₂→A′** avec SOLL prédit avant chaque mesure)* · **n328 ✔** *(la boîte « Vertrag beenden? » nommait `3a50c3f4-…` ; corrigée, elle dit désormais `P-TEST69-VERTRAG · P-TEST69-VERMIETER-2`, les mêmes mots que la carte, et c'est bien ce contrat-là qui s'est arrêté)* | **2 RESERVE** : ⓐ `P3` la boîte porte `🗑` sur des gestes qui ne détruisent rien (`frage()` sert toute l'app) ; ⓑ `P2` « 800,00 € JE KOPF » sur une maison à **0** occupant — un ratio sans dénominateur, famille du `n°97`. **+1 dette écrite** : la boîte `Zuordnung beenden` est corrigée et prouvée **au banc**, **pas rejouée à l'écran** (aucune Zuordnung vivante au parc) |
-| 70..100 | *non entamés* | — | |
+| 70 | **CLOS le 22.08** (PASS-JOUÉ, **3 clauses / 3**) — Fahrzeugliste création/modification/statut/suppression **avec cascade annoncée vérifiée collection par collection** (44→45→44, Versicherung 14 491,14 € → 14 579,54 € → **14 491,14 €** au centime, zéro `DELETE`, **une seule** écriture `state:fuhrpark`) ; TÜV & Wartung, **cinq échéances recalculées à la main**, exactes au jour ; « signalé partout où on peut le choisir » joué en **différentiel A→B→correctif** sur six surfaces | n329 ✔, n330 ✔, n331 ✔ | Fahrgemeinschaft (`VORSCHLÄGE (0)`, rien à signaler) ; Kraftstoff-Anfrage (autre profil) ; NO-REENTRY de la suppression ; `protokolle`/`dokumente` hors cascade **constatés au code, non rejoués** ; surfaces comptables laissées **avec motif** |
+| 71..100 | *non entamés* | — | |
 
 **CE QUE CETTE TABLE A TROUVÉ.** La campagne se croyait au TEST 43. Elle est en
 réalité au **TEST 15** : deux TESTs ont été dépassés sans que leur dernière
@@ -34843,3 +34844,259 @@ le nommer `n<NNN>`, balayer les ratios à dénominateur nul, corriger, rejouer.
 - Le statut `Beendet` posé sur `P-TEST69-VERTRAG` est **réversible** (un
   `select`), il n'a rien détruit. La maison et ses deux contrats **restent** au
   dépôt, enregistrés dans `TEST-DATA`.
+
+---
+
+# TEST 70 — FLOTTE, TÜV UND WARTUNG · **CLOS le 22.08.2026** (PASS-JOUÉ, 3 clauses / 3)
+
+Énoncé lu verbatim (`docs/TEST-ULTIME-COMPLET.md`, l. 999-1007, section XII) :
+
+> Teste la Fahrzeugliste : création, modification, statut, suppression avec
+> cascade annoncée.
+> Puis TÜV & Wartung : échéances, alertes, entretien planifié et réalisé.
+> Un véhicule au contrôle expiré est signalé **partout où on peut le choisir**.
+
+**Profil** : `🚐 Fuhrpark` — celui que l'énoncé du domaine nomme (« Fahrzeugliste ·
+Zuordnung Auto↔MA · TÜV & Wartung · Ereignisse · Fahrten je Fahrzeug ·
+Kfz-Kosten »), choisi au sélecteur. **Mesure** sur `index-CyWAOw5y.js`,
+**verdict** sur `index-Q3qZkP4m.js` (Version ID `b3f89049-87f2-4a40-a326-8dccf4025fb2`).
+**Corrélation** `P-K70-20260822-001`. **Sujet** `P-TEST70-FZ`, id
+`5f55122e-29ee-405e-be60-6d4469ad8b33`.
+
+## SOL D'OUVERTURE, ET SOL RENDU — identiques
+
+| relevé | à l'ouverture | à la clôture |
+|---|---|---|
+| `FUHRPARK — FAHRZEUGE` | **44** | **44** |
+| TÜV : vert / orange / rouge / sans date | **16 / 0 / 4 / 24** | **16 / 0 / 4 / 24** |
+| les quatre rouges | DA-AB 2070 (22.07.26) · DA-AB 4100 (01.03.26) · DA-ERB 550 (01.02.26) · FINALTEST-FZ-02 (09.08.26) | **les mêmes quatre, mêmes dates** |
+| sections de l'onglet | 2 | **2** (le panneau « UNNÖTIG » né de mon véhicule est reparti avec lui) |
+| `FAHRZEUGVERSICHERUNG` | 32 · **14 491,14 €** | 32 · **14 491,14 €** |
+| `EREIGNISSE` / `KFZ-KOSTEN` | 0 · 0,00 € / 0 · 0,00 € | **0 · 0,00 € / 0 · 0,00 €** |
+
+Console `error`, `all:true` : **0 erreur / 0 avertissement**. Réseau `/rest/v1/` :
+**zéro 4xx/5xx**, **zéro `DELETE`**, et **3 `PATCH` seulement** — `state:notifv2`
+deux fois, `state:fuhrpark` **une seule fois**, celle de la cascade
+(`version=eq.179`, verrou optimiste, `[200]`).
+
+## ① CRÉATION · MODIFICATION · STATUT — PASS-JOUÉ
+
+**Création.** `＋ Fahrzeug hinzufügen` → `Kennzeichen P-TEST70-FZ`,
+`Bezeichnung P-TEST70 Kampagnenwagen`, `TÜV bis 2026-09-11`. Valeurs relues
+**à `input.value`**, jamais à l'`innerText` (le piège du tick précédent).
+Après `Speichern` : **44 → 45**, carte
+`🚗 P-TEST70-FZ · P-TEST70 Kampagnenwagen`, chips `verfügbar [gruen]` +
+`TÜV 11.09.26 · 20 Tage [orange]`. **20 jours recalculés à la main** :
+22.08 → 01.09 = 10, 01.09 → 11.09 = 10. Exact.
+
+**Modification.** `✎ Bearbeiten` : le formulaire revient **pré-rempli** des
+trois valeurs enregistrées. `Bezeichnung → P-TEST70 Kampagnenwagen v2`,
+`Verbrauch → 9.5`. Après : `⛽ 9,5 l/100 km` — **sans** le suffixe
+`(Standard)`, donc la source lue est bien la fiche et non l'Einstellung.
+
+**Statut.** `Status → Werkstatt` : chip `Werkstatt [orange]`, classe de carte
+`kf-item orange`, et le compte reste à **45** (on a modifié, pas dupliqué).
+
+## ② SUPPRESSION AVEC CASCADE ANNONCÉE — PASS-JOUÉ
+
+Quatre dépendances posées sur `P-TEST70-FZ` **par les vraies portes de l'app**,
+avant le geste :
+
+| dépendance | geste | état AVANT |
+|---|---|---|
+| Zuordnung | `➕ Neue Periode (von–bis)` · T4-MA-STORNO · 22.08 → 24.08 | `🕓 Historie (1)` |
+| Ereignis (fait) | Wartung 10.08.26 · **120,00 €** | `EREIGNISSE (2)` · `Kosten gesamt 120,00 €` |
+| Ereignis (prévu) | Wartung 15.10.26 · — | idem |
+| Kfz-Kosten | Reparatur · **347,50 €** | `KFZ-KOSTEN (1)` · `GESAMT 347,50 €` |
+| Versicherung | `P-TEST70-VS-0001` · **88,40 €** | `FAHRZEUGVERSICHERUNG (33)` · `14 579,54 €` |
+
+Le **Soll a été calculé avant le geste** : 44 véhicules, 0 Ereignis, 0 Kfz-Kosten,
+32 Versicherungen à **14 579,54 − 88,40 = 14 491,14 €**.
+
+**LA BOÎTE, relue au DOM, mot pour mot :**
+
+> `🗑 · Fahrzeug wirklich löschen? · P-TEST70-FZ ·`
+> `Zuordnungen, Ereignisse, Kosten und Versicherungen werden ebenfalls gelöscht. ·`
+> `Zum Bestätigen dieses Wort eingeben: LÖSCHEN · Abbrechen · OK, löschen`
+
+Elle **nomme sa cible** (`P-TEST70-FZ` — la leçon du `n°328` tient ici) et
+**annonce sa cascade**, les quatre collections nommées.
+
+**Le verrou du mot, prouvé en différentiel, lu à l'attribut et non au texte :**
+`OK, löschen` est **`[disabled]`** à l'ouverture ; saisie de `LOSCHEN` (sans
+tréma) → **toujours `[disabled]`** ; saisie de `LÖSCHEN` → **`disabled: false`**.
+
+**APRÈS le geste — chaque promesse vérifiée une par une :**
+
+| collection | Soll | mesuré à l'écran |
+|---|---|---|
+| Fahrzeuge | 44 | **`FUHRPARK — FAHRZEUGE (44)`**, zéro carte `P-TEST70` |
+| Zuordnungen | −1 | **`ZUORDNUNG — AUTO ↔ MITARBEITER (44)`**, plus aucune `Historie` orpheline (3 restantes, toutes antérieures) |
+| Ereignisse | 0 · 0,00 € | **`EREIGNISSE (0)`** · `Kosten gesamt: 0,00 €` |
+| Kfz-Kosten | 0 · 0,00 € | **`KFZ-KOSTEN (0)`** · `GESAMT 0,00 €` |
+| Versicherungen | 32 · 14 491,14 € | **`FAHRZEUGVERSICHERUNG (32)`** · **`14 491,14 €`** |
+| TÜV & Wartung | 4 / 20 / 0 | **`TÜV FÄLLIG (4)` · `ALLE TÜV-TERMINE (20)` · `WARTUNGEN (0)`** |
+
+**CE QUI N'A PAS BOUGÉ** (la leçon du `n°326` — la corbeille qui emportait plus
+que promis) : `DA-AB 1100` garde `👤 T4-MA-STORNO · seit 16.08.26`, les 44
+autres véhicules sont intacts, les 32 autres contrats d'assurance aussi, et le
+réseau ne montre **aucun `DELETE`** : **une seule écriture** a fait toute la
+cascade.
+
+## ③ TÜV & WARTUNG : ÉCHÉANCES, ALERTES, ENTRETIEN PLANIFIÉ ET RÉALISÉ
+
+**Échéances — les cinq recalculées à la main, exactes au jour près** (22.08.2026) :
+
+| véhicule | TÜV bis | écran | vérification |
+|---|---|---|---|
+| DA-ERB 550 | 01.02.26 | `202 TAGE ÜBERFÄLLIG` | 28+31+30+31+30+31+21 = **202** |
+| DA-AB 4100 | 01.03.26 | `174 TAGE ÜBERFÄLLIG` | 31+30+31+30+31+21 = **174** |
+| DA-AB 2070 | 22.07.26 | `31 TAGE ÜBERFÄLLIG` | **31** |
+| FINALTEST-FZ-02 | 09.08.26 | `13 TAGE ÜBERFÄLLIG` | **13** |
+| P-TEST70-FZ | 11.09.26 | `TÜV IN 20 TAGEN` | **20** |
+
+**Alertes** : le panneau annonce sa propre échelle (`Erinnerung J-60 / J-30:
+orange ≤ 60 Tage · rot ≤ 30 Tage oder abgelaufen`) et l'applique. La chip de la
+Fahrzeugliste en annonce une autre dans son `title` (`grün > 30 · orange ≤ 30 ·
+rot ≤ 7 oder abgelaufen`) et l'applique aussi : à 20 jours, `P-TEST70-FZ` est
+**orange** sur la liste et **rouge** au radar. **Deux échelles, chacune écrite
+là où elle sert** — l'une est un badge d'exploitation, l'autre un horizon de
+planification. Constat écrit, **pas un défaut**.
+
+**Entretien planifié et réalisé — `n°329`, ci-dessous.**
+
+## ④ « SIGNALÉ PARTOUT OÙ ON PEUT LE CHOISIR » — LE BALAYAGE, SURFACE PAR SURFACE
+
+Différentiel joué sur le même véhicule : **A** TÜV 11.09.26 (valable) → **B**
+TÜV 01.08.26 (expiré depuis **21 jours**, recalculé à la main).
+
+| surface | en A | en B, AVANT correctif | après correctif |
+|---|---|---|---|
+| Fahrzeugliste (carte) | `TÜV 11.09.26 · 20 Tage [orange]` | **`TÜV 01.08.26 · ABGELAUFEN [rot]`** ✅ | inchangé |
+| Auto ↔ Mitarbeiter | rien | **`⛔ TÜV abgelaufen — Fahrzeug darf nicht genutzt/zugeordnet werden (erst neuen TÜV eintragen)`** ✅ | inchangé |
+| TÜV & Wartung | `TÜV IN 20 TAGEN` | **`TÜV ABGELAUFEN · 21 TAGE ÜBERFÄLLIG`** ✅ | inchangé |
+| **Übergabe / Rückgabe je Fahrzeug** | rien | **RIEN — `n°331`** ❌ | **`⛔ TÜV ABGELAUFEN` + le motif entier** ✅ |
+| Fahrzeugpostfach | rien | rien | **laissé tel quel, motivé** (voir ⑧) |
+| Fahrgemeinschaft | `VORSCHLÄGE (0)` | `VORSCHLÄGE (0)` | **RESERVE** — aucun véhicule proposé aujourd'hui, rien à signaler |
+
+## ⑤ DÉFAUT `n°329` — « LETZTE WARTUNGEN » METTAIT EN TÊTE UN ENTRETIEN NON FAIT
+
+Deux Wartungen posées sur le même véhicule, l'une du **10.08.26 · 120,00 €**
+(faite), l'autre du **15.10.26** (prévue). La boîte, relue au DOM :
+
+> `LETZTE WARTUNGEN & TÜV-EREIGNISSE (2)`
+> `🔧 Wartung · P-TEST70-FZ · 📅 15.10.26 · P-TEST70 Wartung GEPLANT …`
+> `🔧 Wartung · P-TEST70-FZ · 📅 10.08.26 · 120,00 € · P-TEST70 Wartung DURCHGEFUEHRT …`
+
+« LETZTE » annonce ce qui est **fait**. En tête siégeait un entretien daté de
+**54 jours plus tard**, même icône, même libellé, même carte — et le tri par
+date décroissante hissait justement le non-fait au-dessus du fait.
+**FAMILLE (ii)** : `e.datum` est écrit, affiché, et sert de clé de tri ; sa
+position par rapport à aujourd'hui n'est lue par personne — alors que
+`tuevWartungInfo`, **dix lignes plus haut sur le même écran**, fait exactement
+cette comparaison.
+**BALAYAGE** : les deux lecteurs aveugles de `e.datum` (`WartungTab` et
+`EreignisseTab`) corrigés dans le même commit. **Non touchés, et pourquoi** :
+`kostenAusEreignissen` (Statistiker) et les Kfz-Kosten datent des **montants**,
+pas des actes ; leur période est décidée par l'écran qui les agrège.
+**REJOUÉ VERT** : titre `WARTUNGEN & TÜV-EREIGNISSE (2)`, la ligne du 15.10
+porte **`⏳ GEPLANT · IN 54 TAGEN`** et la classe `kf-item orange`, celle du
+10.08 n'a rien et reste `kf-item` — **deux classes, deux états**. Même chip sur
+la liste `EREIGNISSE`.
+
+## ⑥ DÉFAUT `n°330` — « PERSONNE » ET « DEPUIS LE 22.08 » SUR LA MÊME LIGNE
+
+Après la période **bornée** 22.08 → 24.08 (dont l'écran promet lui-même
+« Begrenzte Periode — ändert den aktuellen Fahrer nicht. »), la carte disait :
+
+> `🚗 P-TEST70-FZ · … | WERKSTATT | TÜV 11.09.26 · 20 TAGE | ⛽ 9,5 l/100 km |`
+> **`👤 niemand zugeordnet · seit 22.08.26`**
+
+Une voiture libre, **datée**. Et l'homme que la période désigne pour aujourd'hui
+n'est nommé nulle part sur cette carte.
+**FAMILLE (ii)** : le nom venait de `f.mitarbeiterId`, la date de
+`mitarbeiterFuerFahrzeugAm`, qui rend **n'importe quelle** période couvrant le
+jour. Deux autorités, une seule ligne, suffixe concaténé sans condition.
+**PIRE CAS prouvé au banc** (④ du `n330`) : véhicule AVEC conducteur courant +
+période bornée d'un AUTRE homme → le premier était daté avec la période du
+second.
+**REJOUÉ VERT** : `👤 niemand zugeordnet`, plus de date — et la
+**contre-épreuve** décisive : `DA-AB 1100` affiche toujours
+`👤 T4-MA-STORNO · seit 16.08.26`. Le correctif a retiré le mensonge **sans
+retirer la fonction**. Zéro contradiction sur les 45 cartes.
+
+## ⑦ DÉFAUT `n°331` — LA REMISE DES CLÉS SE TAISAIT SUR LE TÜV
+
+Sur `ÜBERGABE / RÜCKGABE JE FAHRZEUG`, l'écran **où l'on choisit la voiture
+dont on remet les clés**, les deux lignes étaient **caractère pour caractère
+identiques** :
+
+> expiré : `🚗 P-TEST70-FZ · … | FREI | 📝 Protokoll unterschreiben | 📥 Papier-Protokoll hochladen | 🖨 Fahrzeug-QR`
+> valide : `🚗 DA-AB 1130 · Ford Focus | FREI | 📝 Protokoll unterschreiben | 📥 Papier-Protokoll hochladen | 🖨 Fahrzeug-QR`
+
+Le refus **existait** — `protokollAnlegen` lève `fahrzeugNutzungssperre` — mais
+tout au bout du couloir : après le choix, le kilométrage, le réservoir, l'état,
+deux cases cochées et la signature au doigt. Et `🖨 Fahrzeug-QR` imprimait une
+étiquette promettant « Scannen: Übernahme / Rückgabe in der App » pour une
+voiture que personne n'a le droit de conduire.
+**FAMILLE (ii)** : la ligne dispose de tout l'objet `f`, `tuevBis` compris ;
+elle n'en lisait que le Kennzeichen. Deux écrans plus loin, le **même motif**
+est affiché à l'entrée depuis le `n°289`.
+**REJOUÉ VERT** : chip `⛔ TÜV ABGELAUFEN` (+ `title` portant le motif entier),
+carte `kf-item rot`, et la ligne de motif complète
+`⛔ TÜV abgelaufen — Fahrzeug darf nicht genutzt/zugeordnet werden (erst neuen
+TÜV eintragen)`. **Le correctif a atteint les quatre véhicules RÉELS du parc**
+(DA-AB 2070, DA-AB 4100, DA-ERB 550, FINALTEST-FZ-02) : `4` cartes rouges sur
+44, exactement les quatre TÜV expirés du sol. **Contre-épreuve** : `DA-AB 1130`
+(TÜV 01.08.27) reste `kf-item`, sans chip. **Les boutons restent actifs** :
+une **Rückgabe** doit rester possible sur une voiture au TÜV expiré — c'est le
+seul geste qui la sort de la circulation. La clause dit « signalé », pas
+« bloqué ». Capture : `n331-vert-uebergabe-quatre-tuev-abgelaufen.jpeg`.
+
+## ⑧ CE QUE J'AI MESURÉ ET DÉLIBÉRÉMENT LAISSÉ — avec le motif
+
+- **Fahrzeugpostfach, Kfz-Kosten, Versicherung, Ereignisse, ADAC** : leurs
+  sélecteurs de véhicule **ne signalent pas** le TÜV expiré (mesuré : la ligne
+  Postfach de `P-TEST70-FZ` expiré était identique à celle de `DA-AB 1130`).
+  **Laissés tels quels** : y choisir un véhicule ne met personne au volant —
+  ce sont des surfaces d'écriture comptable. Le correctif vise là où **choisir
+  c'est utiliser**. La décision est écrite pour être contredite, pas subie.
+- **Übergabe-Protokolle et Fahrzeugpostfach ne sont PAS dans la cascade** : le
+  dépôt (`repository.js` l. 361-367) efface `fahrzeuge`, `zuordnungen`,
+  `ereignisse`, `kfzKosten`, `versicherungen` — **exactement les quatre
+  collections annoncées** — mais laisse `protokolle`, `dokumente` et
+  `fahrzeugAnfragen` attachés à un id mort. **Constat de code, NON rejoué à
+  l'écran** : créer un Protokoll exige une signature au doigt, hors périmètre
+  de ce tick. **En file `P2`.**
+- **`FÜHRERSCHEIN-DATENBANK (5/69)`** annonce **5** permis enregistrés ; le
+  tableau des **69** salariés n'en montre **qu'un** (`T4-MA-STORNO ·
+  P-TEST17-FS-0001 · B · 2028-12-31 · gültig`). **Quatre permis sont donc
+  attachés à des ids que la liste des Mitarbeiter ne porte plus.** Terrain du
+  **TEST 71**, où l'énoncé demande justement les quatre états du permis.
+  **En file `P1`.**
+- **Le refus de Zuordnung sans permis** a été rencontré et **porte son motif** :
+  `Zuordnung gesperrt: Führerschein fehlt — Führerschein zuerst im Fuhrpark
+  erfassen/prüfen.` (toast `err`, capté par un observateur posé AVANT le geste).
+  Les deux portes (`zuordnen` et `zuordnungPeriodeSpeichern`) et celle de la
+  remise des clés portent **le même verrou** — vérifié au code, et la première
+  à l'écran.
+- **La colonne `AUTO` de la Führerschein-DB** affiche `—` pour T4-MA-STORNO
+  alors qu'il conduit `DA-AB 1100` : ce n'est **pas** un défaut, cette colonne
+  dit `privatAuto` (« a une voiture privée »), pas le véhicule de service.
+  Vérifié au code avant d'accuser.
+
+## ⑨ CE QUE JE N'AI PAS PROUVÉ, ET QUE JE NE REVENDIQUE PAS
+
+- La **Fahrgemeinschaft** est une surface de choix réelle et le code y appelle
+  `fahrzeugNutzungssperre` — mais `VORSCHLÄGE (0)` aujourd'hui : **aucun
+  véhicule n'y était offert**, donc rien n'a pu être mesuré. **RESERVE.**
+- La **Kraftstoff-Anfrage** signale le TÜV expiré (deux appels à `tuevInfo`),
+  mais elle vit dans le profil `⛽ Kraftstoff` : **non ouverte ce tick**, le
+  profil du domaine était `🚐 Fuhrpark`. **RESERVE.**
+- Le **NO-REENTRY de la suppression** n'a pas été joué : le véhicule ayant
+  disparu, le second geste n'a plus de cible. La propriété est structurelle
+  (`filter` sur un id absent), **non rejouée**.
+- **Un seul commit de code pour trois racines** : `n329`, `n330` et `n331`
+  partagent `FuhrparkBereich.jsx`, et un découpage en trois commits aurait
+  attribué de faux morceaux. Chaque défaut garde **son banc, son en-tête et sa
+  ligne de registre**. Écart assumé à la règle « un défaut racine par commit ».

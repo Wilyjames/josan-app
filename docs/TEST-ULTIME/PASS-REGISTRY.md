@@ -1820,3 +1820,25 @@ GESAMT`), `n327-B` (le contrat actif et sa table dû/payé/retard/préavis),
 `2630,65 €`), `n328-A` (rouge, la boîte récite `3a50c3f4-…`), `n328-B` (vert,
 la boîte nomme `P-TEST69-VERTRAG · P-TEST69-VERMIETER-2`). Vidage réseau
 `n327-reseau-rest.txt` — 1876 lignes, toutes `[200]`.
+
+---
+
+## TEST 70 — FLOTTE, TÜV UND WARTUNG · 22.08.2026
+
+| champ | valeur |
+|---|---|
+| unité | **TEST 70** (P1) |
+| verdict | **PASS-JOUÉ**, 3 clauses / 3 |
+| fraîcheur | **FRESH** |
+| commit de preuve | `e1581404` (code + bancs) puis le commit de registres du même tick |
+| build chargé en production | **`index-Q3qZkP4m.js`** · Version ID `b3f89049-87f2-4a40-a326-8dccf4025fb2` (mesure faite sur `index-CyWAOw5y.js`) |
+| profil | `🚐 Fuhrpark` (sélecteur de profils, session Disposition) |
+| écrans pivots | Fahrzeugliste · Auto ↔ Mitarbeiter · Übergabe-Protokolle · Fahrzeugpostfach · TÜV & Wartung · Ereignisse · Kfz-Kosten · Versicherung · Fahrgemeinschaft |
+| corrélation | `P-K70-20260822-001` |
+| fonctions traversées | `statusInfo`, `tuevInfo`, `tuevWartungInfo`, `wartungFaellig`, `fahrzeugNutzungssperre`, `effektiverVerbrauch`, `fahrzeugFehler`, `historieVon`, `mitarbeiterFuerFahrzeugAm`, **`laufendePeriodeDesFahrers`** (neuve), **`ereignisZeitlage`** (neuve), `zuordnungMitPeriode`, `zuordnungPeriodeFehler`, `ereignisFehler`, `ereignisseAngereichert`, `ereignisseKosten`, `kfzKostenFehler`, `kfzKostenSumme`, `kfzKostenNachArt`, `kfzKostenAngereichert`, `unnoetigeFahrzeuge`, `fuehrerscheinStatus`, `fuhrparkRepository.{speichern,zuordnen,zuordnungPeriodeSpeichern,ereignisSpeichern,kfzKostenSpeichern,versicherungSpeichern,loeschen,uebersicht}` |
+| faits d'autorité utilisés | `state:fuhrpark.fahrzeuge[].tuevBis` · `.mitarbeiterId` · `.zuordnungen[].{von,bis,mitarbeiterId}` · `.ereignisse[].{datum,kosten}` · `.kfzKosten[].betrag` · `.versicherungen[].beitrag` |
+| empreinte source | `src/modules/fuhrpark/logic.js`, `src/modules/fuhrpark/components/FuhrparkBereich.jsx`, `src/modules/fuhrpark/repository.js`, `src/modules/statistik/sammler.js`, `src/i18n.auto.js` — état du commit `e1581404` |
+| bancs | `n329-die-letzte-wartung-lag-in-der-zukunft.test.js` (10 assertions), `n330-niemand-zugeordnet-seit-dem-22-august.test.js` (9), `n331-die-schluesseluebergabe-schwieg-ueber-den-tuev.test.js` (9) — **UNIT + KETTE** chacun |
+| rouge-avant | **16 échecs / 12 verts** sur les trois bancs, fix retiré par `git stash` |
+| suite | **587 fichiers / 9021 tests verts** (avant : 584 / 8993) |
+| santé | console `error` `all:true` **0/0** · `/rest/v1/` **zéro 4xx/5xx**, **zéro `DELETE`**, 3 `PATCH` dont **un seul** `state:fuhrpark` |

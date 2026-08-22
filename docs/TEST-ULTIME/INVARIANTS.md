@@ -3506,3 +3506,35 @@ au réseau sur 1876 appels.
 (`P-TEST51-LEER-OHNE-BAUSTELLE`, 19.08→19.08) rend `800 × (1 − 1/124) =
 **793,55 €**` de vacance, et non `0` ni `800`. Vérifié au banc (⑥) et à l'écran
 (le total `2043,55 €` ne s'obtient qu'avec ce terme).
+---
+
+## TEST 70 — ce que le tick prouve, et ce qu'il laisse
+
+**MONEY.** Trois montants posés puis repris, sans reste : Versicherung
+`14 491,14 € → 14 579,54 € → 14 491,14 €` (**±88,40 €**, au centime, retour
+exact au sol) ; Kfz-Kosten `0,00 € → 347,50 € → 0,00 €` ; Ereignisse
+`0,00 € → 120,00 € → 0,00 €`. Somme dérivée vérifiée en passant :
+le panneau « UNNÖTIG » annonçait **467,50 €/Monat** = 347,50 + 120,00.
+**Aucun euro perdu, inventé ni compté deux fois.**
+
+**TIME.** Cinq échéances TÜV recalculées à la main et exactes au jour
+(202, 174, 31, 13 jours de retard ; 20 jours d'avance), plus **54 jours**
+pour l'entretien planifié. Deux échelles d'alerte coexistent (J-30/J-7 pour
+le badge, J-60/J-30 pour le radar), **chacune annoncée là où elle sert**.
+
+**IDENTITY.** Deux atteintes mesurées, une corrigée, une mise en file :
+`n°330` — une carte nommait « personne » et datait quelqu'un ; **corrigé** ;
+`FÜHRERSCHEIN-DATENBANK (5/69)` — quatre permis attachés à des ids que la
+liste des Mitarbeiter ne porte plus ; **en file `P1`, terrain du TEST 71**.
+
+**STATUS.** La suppression ne laisse aucun objet actif d'un côté et supprimé
+de l'autre **parmi les quatre collections annoncées** ; pour `protokolle` et
+`dokumente`, la réserve `P2` dit exactement ce qui n'a pas été vérifié.
+
+**SINGLE_SOURCE.** Le `n°330` est un défaut de cette famille, et il est nommé
+comme tel : le **nom** et la **date** du conducteur venaient de deux autorités
+différentes sur une seule ligne. Ils viennent désormais de la même période,
+ou de rien.
+
+**MATERIAL.** Non touché ce tick.
+

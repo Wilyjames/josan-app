@@ -3991,3 +3991,46 @@ existant de `blockHatEinsatz`, `packWeek`, `unpackWeek` n'est touché.
 **→ écran `Verlauf`** : l'écriture du journal est prouvée par le code et par le
 banc, **le Verlauf n'a pas été ouvert ce tick**. Même dette qu'aux deux ticks
 précédents ; elle se paie en ouvrant l'écran, pas en la répétant.
+
+---
+
+## TEST 70 · Fuhrpark — 22.08.2026
+
+**Nœuds neufs**
+
+- `fuhrpark/logic.js::ereignisZeitlage` — lit `ereignis.datum` **contre
+  aujourd'hui**. Consommateurs : `WartungTab` (boîte
+  « WARTUNGEN & TÜV-EREIGNISSE ») et `EreignisseTab` (liste `EREIGNISSE`).
+- `fuhrpark/logic.js::laufendePeriodeDesFahrers` — lit
+  `zuordnungen[]` **et** `fahrzeug.mitarbeiterId`, et n'accorde la date que
+  si les deux désignent le même homme. Consommateur unique : `FahrzeugKarte`
+  (Fahrzeugliste). Remplace l'arête
+  `mitarbeiterFuerFahrzeugAm → FahrzeugKarte`, qui n'existe plus.
+
+**Arêtes établies ou confirmées ce tick (chacune vue à l'écran)**
+
+| écrivain | fait | déclencheur | consommateur | écran |
+|---|---|---|---|---|
+| `fuhrparkRepository.speichern` | `fahrzeuge[].tuevBis` | `Speichern` du formulaire | `tuevInfo` → chip | Fahrzeugliste |
+| idem | idem | idem | `tuevWartungInfo` → `wartungFaellig` | TÜV & Wartung (2 sections) |
+| idem | idem | idem | **`fahrzeugNutzungssperre`** | Auto ↔ Mitarbeiter (`⛔`) **et, depuis le `n°331`, Übergabe / Rückgabe je Fahrzeug** |
+| idem | idem | idem | `protokollAnlegen` (refus `uebernahme`) | modale du protocole |
+| `zuordnungPeriodeSpeichern` | `zuordnungen[]` (période bornée) | `✓ Periode speichern` | `historieVon` → `🕓 Historie (n)` | Auto ↔ Mitarbeiter |
+| idem | idem | idem | **`laufendePeriodeDesFahrers`** → suffixe « seit … » | Fahrzeugliste |
+| `ereignisSpeichern` | `ereignisse[].{datum,kosten}` | `Speichern` du formulaire | `ereignisseAngereichert` + **`ereignisZeitlage`** | Ereignisse **et** TÜV & Wartung |
+| idem | `ereignisse[].kosten` | idem | `unnoetigeFahrzeuge` | panneau « WAS DER FUHRPARK UNNÖTIG KOSTET » |
+| idem | idem | idem | `kostenAusEreignissen` (statistik) | **NON OUVERT ce tick** — arête prouvée au banc (`n329` ⑨⑩), pas à l'écran |
+| `kfzKostenSpeichern` | `kfzKosten[].betrag` | `Speichern` | `kfzKostenSumme` / `kfzKostenNachArt` | Kfz-Kosten (`GESAMT`) |
+| idem | idem | idem | `unnoetigeFahrzeuge` | panneau « UNNÖTIG » (**467,50 € = 347,50 + 120,00**, vérifié) |
+| `versicherungSpeichern` | `versicherungen[].beitrag` | `Speichern` | somme du bandeau | Versicherung (`14 579,54 €`) |
+| **`fuhrparkRepository.loeschen`** | efface 5 collections | `OK, löschen` (mot `LÖSCHEN`) | les six écrans ci-dessus, **tous re-mesurés** | cascade prouvée |
+
+**Arêtes INCONNUES, écrites pour ne pas être oubliées**
+
+- `loeschen → protokolle / dokumente / fahrzeugAnfragen` : **il n'y a pas
+  d'arête**, et c'est le fait constaté (réserve `P2`). Non rejoué à l'écran.
+- `fahrzeugNutzungssperre → Fahrgemeinschaft` : le code l'établit, l'écran ne
+  l'a pas montrée (`VORSCHLÄGE (0)`).
+- `fahrzeugNutzungssperre / tuevInfo → Kraftstoff-Anfrage` : établie au code,
+  profil non ouvert ce tick.
+

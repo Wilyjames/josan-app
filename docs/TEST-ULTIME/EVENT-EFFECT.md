@@ -1748,3 +1748,26 @@ retrait **réversible** (un `select`), pas une suppression. ✔ **mesuré**
 **AUCUN DÉCLENCHEUR MANQUANT N'A ÉTÉ TROUVÉ SUR CES SEPT CHEMINS** — la famille
 (iii) n'est pas en cause ici. Le `n°327` était bien une famille (ii) : le
 maillon existait, il lisait simplement la mauvaise source.
+---
+
+## TEST 70 — 22.08.2026
+
+| geste à l'écran | commande | écriture | déclencheur | consommateur | écran aval | vu ? |
+|---|---|---|---|---|---|---|
+| `＋ Fahrzeug hinzufügen` → `Speichern` | `fuhrparkRepository.speichern` | `state:fuhrpark.fahrzeuge` | — | `tuevInfo`, `statusInfo`, `effektiverVerbrauch` | Fahrzeugliste (44→45) | **oui** |
+| `✎ Bearbeiten` → `Speichern` | idem | idem | — | idem | carte mise à jour, compte inchangé | **oui** |
+| `➕ Neue Periode` → `✓ Periode speichern` | `zuordnungPeriodeSpeichern` | `.zuordnungen` | `meldeZuordnung` (bornée → `alterMaId: null`) | `historieVon` | `🕓 Historie (1)` | **oui** |
+| choix d'un conducteur sans permis | `zuordnen` | **aucune** | — | toast `err` | `Zuordnung gesperrt: Führerschein fehlt — …` | **oui** |
+| `＋ Ereignis` → `Speichern` | `ereignisSpeichern` | `.ereignisse` | — | `ereignisseAngereichert`, **`ereignisZeitlage`**, `unnoetigeFahrzeuge` | Ereignisse, TÜV & Wartung, panneau UNNÖTIG | **oui** |
+| `＋ Kfz-Kosten` → `Speichern` | `kfzKostenSpeichern` | `.kfzKosten` | — | `kfzKostenSumme`, `unnoetigeFahrzeuge` | Kfz-Kosten, panneau UNNÖTIG | **oui** |
+| `＋ Versicherung` → `Speichern` | `versicherungSpeichern` | `.versicherungen` | — | somme du bandeau | Versicherung | **oui** |
+| `🗑 Löschen` → mot `LÖSCHEN` → `OK, löschen` | `loeschen` | **une seule** `PATCH state:fuhrpark` | — | les six écrans | tous re-mesurés | **oui** |
+| TÜV passé à une date expirée | `speichern` | `.fahrzeuge[].tuevBis` | — | `fahrzeugNutzungssperre` | Auto ↔ Mitarbeiter **et** Übergabe/Rückgabe (depuis `n°331`) | **oui** |
+
+**DÉCLENCHEUR ABSENT, nommé** : un entretien **planifié** (`typ: wartung`,
+date future) n'appelle **rien** le jour venu — le seul radar du module lit
+`fahrzeuge[].tuevBis`, jamais `ereignisse[].datum`. Le `n°329` rend l'état
+**lisible** (`⏳ geplant · in N Tagen`) ; il ne crée **pas** de rappel, parce
+qu'un rappel serait une **règle métier** et que le Wortlaut ne la porte pas.
+Écrit ici pour que le manque soit visible, pas comblé en douce.
+

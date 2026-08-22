@@ -5967,3 +5967,61 @@ enregistrées comme objets `P-*` dans `TEST-DATA`.
 2026-08-01 → 2026-08-22`, son voisin homonyme de maison
 (`· P-TEST69-VERMIETER`) est resté **intact**, avec ses propres dates et sa
 table de paiements complète. `VERTRÄGE (6)` — **rien de supprimé**.
+
+---
+
+## TEST 70 · `P-K70-20260822-001` — SUPPRESSION D'UN VÉHICULE AVEC CASCADE ANNONCÉE
+
+**BEFORE** (relevé à l'écran, avant le geste, chaque nombre lu sur sa page)
+
+| écran | valeur |
+|---|---|
+| `FUHRPARK — FAHRZEUGE` | **45** (dont `P-TEST70-FZ`) |
+| `WAS DER FUHRPARK UNNÖTIG KOSTET` | **(1)** — « P-TEST70-FZ: **467,50 €/Monat** ohne gefahrene Kilometer → stilllegen, abgeben oder umsetzen » |
+| `ZUORDNUNG — AUTO ↔ MITARBEITER` | **45** · `P-TEST70-FZ` porte `🕓 Historie (1)` |
+| `EREIGNISSE` | **(2)** · `Kosten gesamt: 120,00 €` |
+| `KFZ-KOSTEN` | **(1)** · `GESAMT 347,50 €` |
+| `FAHRZEUGVERSICHERUNG` | **(33)** · `GESAMTE VERSICHERUNGSBEITRÄGE 14 579,54 €` |
+| `TÜV FÄLLIG / DEMNÄCHST` · `ALLE TÜV-TERMINE` · `WARTUNGEN` | **5** · **21** · **2** |
+| `ÜBERGABE / RÜCKGABE JE FAHRZEUG` | **45** · **5** cartes `rot` |
+
+**ACTION** — `🗑 Löschen` sur `P-TEST70-FZ`, boîte de confirmation à mot
+(`LÖSCHEN`), `OK, löschen`.
+
+**EXPECTED_CHANGES** (Soll calculé AVANT le geste, à partir de l'annonce de la
+boîte : « Zuordnungen, Ereignisse, Kosten und Versicherungen »)
+
+44 véhicules · 44 Zuordnungen · 0 Ereignis à 0,00 € · 0 Kfz-Kosten à 0,00 € ·
+32 Versicherungen à **14 579,54 − 88,40 = 14 491,14 €** · TÜV 4/20/0 ·
+Übergabe 44 avec 4 rouges · le panneau « UNNÖTIG » disparaît avec son unique
+entrée.
+
+**AFTER** (mesuré, un écran après l'autre)
+
+Toutes les valeurs attendues, **sans exception** :
+`FAHRZEUGE (44)` · `ZUORDNUNG (44)` · `EREIGNISSE (0)` + `0,00 €` ·
+`KFZ-KOSTEN (0)` + `GESAMT 0,00 €` · `FAHRZEUGVERSICHERUNG (32)` +
+**`14 491,14 €`** · `TÜV FÄLLIG (4)` · `ALLE TÜV-TERMINE (20)` ·
+`WARTUNGEN & TÜV-EREIGNISSE (0)` · `ÜBERGABE / RÜCKGABE (44)` avec **4** cartes
+rouges · deux sections seulement sur la Fahrzeugliste.
+
+**UNEXPECTED_CHANGES** — **AUCUN.**
+
+Preuves que rien d'autre n'a bougé :
+- `DA-AB 1100` conserve `👤 T4-MA-STORNO · seit 16.08.26` ;
+- la distribution TÜV du parc revient **exactement** au relevé d'ouverture
+  (16 vert / 0 orange / 4 rouge / 24 sans date), **les mêmes quatre rouges,
+  aux mêmes dates** ;
+- `FÜHRERSCHEIN-DATENBANK (5/69)` inchangé — aucun permis écrit de tout le tick ;
+- réseau `/rest/v1/` : **zéro `DELETE`**, **une seule** écriture
+  `PATCH app_state?key=eq.state%3Afuhrpark&version=eq.179` → `[200]`. Toute la
+  cascade tient dans **une** écriture, avec verrou optimiste sur la version.
+  Les deux autres `PATCH` du tick portent sur `state:notifv2` (la cloche).
+- console `error`, `all:true` : **0 erreur / 0 avertissement**.
+
+**INVARIANTS TOUCHÉS** — `MONEY` : 14 579,54 → 14 491,14 = −88,40 €, soit
+exactement le contrat supprimé ; aucun euro perdu ailleurs, aucun inventé.
+`IDENTITY` : le véhicule et tout ce que l'annonce nommait partent ensemble ;
+les 44 autres identités sont intactes. `STATUS` : aucun objet ne reste actif
+d'un côté et supprimé de l'autre **parmi les quatre collections annoncées** —
+la réserve `P2` dit ce qui n'a pas été vérifié (`protokolle`, `dokumente`).
