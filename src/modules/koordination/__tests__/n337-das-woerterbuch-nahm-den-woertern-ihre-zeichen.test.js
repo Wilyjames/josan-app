@@ -682,6 +682,185 @@ const PORTEURS_L208 = [
   ["src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx", "Abfahrtszeit"],
 ];
 
+// ============================================================
+//  LOT L209 (22.08, retest P2) — LES SURFACES QUI RESTENT NE SONT PLUS
+//  DES ECRANS : BOITES DE DIALOGUE, FORMULAIRES, VOLETS REPLIES.
+//
+//  La file l.238 le disait avant la mesure : « les surfaces faciles sont
+//  epuisees ». Ce lot le CHIFFRE. Un balayage complet de la navigation
+//  principale — les 60 entrees de la barre laterale, en `de`, avec deux
+//  captures et 1,6 s d'attente chacune — n'a rendu que SEPT valeurs. Les
+//  autres sont venues d'ailleurs, une porte a la fois : le volet
+//  « Lage & Analyse » du Material (9), la boite « Bewertungsregeln » de la
+//  Notation (7), « Schuldfrage entscheiden » (2), la fiche d'un projet et
+//  sa boite de suppression (4), le formulaire d'un vehicule et sa case
+//  ADAC dont le champ ne parait qu'une fois cochee (2), le centre de
+//  notifications et sa bascule groupe/individuel (7), les volets
+//  « Zusätze » des Stundenlöhne (2), les onglets internes du Lohn (4).
+//
+//  DEUX REGLES DE LECTURE NEUVES, ET ELLES SONT NOMMEES.
+//  · PICTOGRAMME — un bouton rend « ⚠ Verschulden festgestellt » : la
+//    valeur traduite est bien peinte, mais elle partage son nœud de texte
+//    avec l'icone. L'egalite EXACTE de feuille, seule loi du lot L208, ne
+//    la voyait pas. On retire donc le pictogramme de tete, puis on exige
+//    l'egalite exacte. C'est un elargissement etroit et nomme, pas un
+//    retour a la correspondance par contenance qui avait fabrique deux
+//    faux positifs au lot precedent.
+//  · FRAGMENT — la boite de suppression d'un projet rend
+//    « 0 Nachtrag/Nachträge · 0 zugeordnete Baustelle(n) bleiben bestehen
+//    Die Löschung wird im Verlauf protokolliert. » en UN seul nœud : trois
+//    valeurs traduites cousues par du code. Neuf valeurs ne sont visibles
+//    que comme cela. Elles entrent au lot parce que le DEPOT prouve la
+//    couture (`tt("…")` interpole, voir PORTEURS_L209), jamais sur la
+//    seule foi de la sous-chaine.
+//
+//  100 entrees relues UNE PAR UNE : 90 fausses, corrigees ici ; 10 justes,
+//  laissees intactes (INTACTS_L209), dont SIX que le lot L208 ne
+//  connaissait pas.
+//
+//  Le SOLL de chaque valeur vient de la LANGUE, jamais de l'implementation.
+// ============================================================
+// [cle allemande, forme LUE A L'ECRAN le 22.08, orthographe correcte]
+const LOT_L209 = {
+  fr: [
+    ["BESTANDSLAGE", "ETAT DU STOCK", "ÉTAT DU STOCK"],
+    ["Neun echte Zustände statt einer Liste von Statustexten. « Frei » ist, was niemandem versprochen ist — alles andere ist gebunden, auch wenn es im Lager steht.", "Neuf etats reels au lieu d une liste de libelles. « Libre » est ce qui n est promis a personne — tout le reste est engage, meme range au magasin.", "Neuf états réels au lieu d'une liste de libellés. « Libre » est ce qui n'est promis à personne — tout le reste est engagé, même rangé au magasin."],
+    ["Bevor etwas Neues rausgeht: was liegt schon draußen? Beim Team, durch eine Stornierung frei geworden, in Rückgabe, ausgegeben und nachweislich unbenutzt, oder auf einer Baustelle nebenan — in dieser Reihenfolge.", "Avant de sortir du neuf : qu est-ce qui traine deja dehors ? Chez l equipe, libere par une annulation, en retour, sorti et constate non utilise, ou sur un chantier voisin — dans cet ordre.", "Avant de sortir du neuf : qu'est-ce qui traîne déjà dehors ? Chez l'équipe, libéré par une annulation, en retour, sorti et constaté non utilisé, ou sur un chantier voisin — dans cet ordre."],
+    ["WAS DAS MATERIAL UMSONST KOSTET", "CE QUE LE MATERIEL COUTE POUR RIEN", "CE QUE LE MATÉRIEL COÛTE POUR RIEN"],
+    ["Nichts Auffälliges — kein Verlust, nichts Liegengebliebenes.", "Rien d anormal — aucune perte, rien qui traine.", "Rien d'anormal — aucune perte, rien qui traîne."],
+    ["Startwert", "Valeur de depart", "Valeur de départ"],
+    ["Toleranz (Min.)", "Tolerance (min.)", "Tolérance (min.)"],
+    ["leichte Verspätung kostet", "Un retard leger coute", "Un retard léger coûte"],
+    ["starke Verspätung kostet", "Un gros retard coute", "Un gros retard coûte"],
+    ["Ohne Begründung kann kein Verschulden festgestellt werden", "Sans motif, aucune faute ne peut etre retenue", "Sans motif, aucune faute ne peut être retenue"],
+    ["z. B. Testdaten", "p. ex. donnees de test", "p. ex. données de test"],
+    ["Zusätze einklappen", "Replier les supplements", "Replier les suppléments"],
+    ["zugeordnete Baustelle(n) bleiben bestehen", "chantier(s) rattache(s) subsistent", "chantier(s) rattaché(s) subsistent"],
+    ["Zusätze dieses Mitarbeiters (€/h) — leer = Ausgangswert oben", "Supplements de ce collaborateur (€/h) — vide = valeur de depart ci-dessus", "Suppléments de ce collaborateur (€/h) — vide = valeur de départ ci-dessus"],
+    ["Annahme verweigert", "prise en charge refusee", "prise en charge refusée"],
+  ],
+  tr: [
+    ["bisher diesen Monat", "bu ay simdiye kadar", "bu ay şimdiye kadar"],
+    ["Neun echte Zustände statt einer Liste von Statustexten. « Frei » ist, was niemandem versprochen ist — alles andere ist gebunden, auch wenn es im Lager steht.", "Bir durum metni listesi yerine dokuz gercek durum. \"Serbest\" kimseye soz verilmemis olandir — geri kalan her sey, depoda dursa bile, baglidir.", "Bir durum metni listesi yerine dokuz gerçek durum. \"Serbest\" kimseye söz verilmemiş olandır — geri kalan her şey, depoda dursa bile, bağlıdır."],
+    ["frei verfügbar", "serbestce mevcut", "serbestçe mevcut"],
+    ["gebunden", "bagli", "bağlı"],
+    ["VOR DEM NEU-AUSGEBEN", "YENI CIKISTAN ONCE", "YENİ ÇIKIŞTAN ÖNCE"],
+    ["Bevor etwas Neues rausgeht: was liegt schon draußen? Beim Team, durch eine Stornierung frei geworden, in Rückgabe, ausgegeben und nachweislich unbenutzt, oder auf einer Baustelle nebenan — in dieser Reihenfolge.", "Yeni bir sey cikmadan once: disarida zaten ne var? Ekipte, bir iptalle serbest kalan, iadede, cikarilmis ve kullanilmadigi kanitlanmis ya da yakindaki bir santiyede — bu sirayla.", "Yeni bir şey çıkmadan önce: dışarıda zaten ne var? Ekipte, bir iptalle serbest kalan, iadede, çıkarılmış ve kullanılmadığı kanıtlanmış ya da yakındaki bir şantiyede — bu sırayla."],
+    ["Artikel suchen …", "Urun ara …", "Ürün ara …"],
+    ["WAS DAS MATERIAL UMSONST KOSTET", "MALZEMENIN BOSA MAL OLDUGU", "MALZEMENİN BOŞA MAL OLDUĞU"],
+    ["Startwert", "Baslangic degeri", "Başlangıç değeri"],
+    ["pünktlich = Bonus", "zamaninda = bonus", "zamanında = bonus"],
+    ["starke Verspätung kostet", "Buyuk gecikmenin bedeli", "Büyük gecikmenin bedeli"],
+    ["Begründung", "Gerekce", "Gerekçe"],
+    ["Ohne Begründung kann kein Verschulden festgestellt werden", "Gerekce olmadan kusur tespit edilemez", "Gerekçe olmadan kusur tespit edilemez"],
+    ["Ändern", "Degistir", "Değiştir"],
+    ["Durchschnittlicher Stundensatz des Monats (Zuschläge enthalten)", "Ayin ortalama saat ucreti (ek odemeler dahil)", "Ayın ortalama saat ücreti (ek ödemeler dahil)"],
+    ["Projekt wirklich löschen?", "Proje gercekten silinsin mi?", "Proje gerçekten silinsin mi?"],
+    ["Zusätze", "Ek odemeler", "Ek ödemeler"],
+    ["einzeln zeigen", "tek tek goster", "tek tek göster"],
+    ["Dokument ABGELAUFEN", "Belge SURESI DOLDU", "Belge SÜRESİ DOLDU"],
+    ["Die Löschung wird im Verlauf protokolliert.", "Silme islemi gecmise kaydedilir.", "Silme işlemi geçmişe kaydedilir."],
+    ["zugeordnete Baustelle(n) bleiben bestehen", "atanan santiye(ler) kalir", "atanan şantiye(ler) kalır"],
+    ["Schicht(en) ohne LN in ANDEREN Wochen — sie warnen weiter beim Mitarbeiter, auch wenn diese Woche vollständig ist.", "BASKA haftalarda LN'siz vardiya(lar) — bu hafta tamam olsa bile calisani uyarmaya devam ederler.", "BAŞKA haftalarda LN'siz vardiya(lar) — bu hafta tamam olsa bile çalışanı uyarmaya devam ederler."],
+    ["Zusätze dieses Mitarbeiters (€/h) — leer = Ausgangswert oben", "Bu calisanin ek odemeleri (€/s) — bos = yukaridaki baslangic degeri", "Bu çalışanın ek ödemeleri (€/s) — boş = yukarıdaki başlangıç değeri"],
+    ["nicht mehr planbar", "artik planlanamaz", "artık planlanamaz"],
+  ],
+  pl: [
+    ["Bevor etwas Neues rausgeht: was liegt schon draußen? Beim Team, durch eine Stornierung frei geworden, in Rückgabe, ausgegeben und nachweislich unbenutzt, oder auf einer Baustelle nebenan — in dieser Reihenfolge.", "Zanim wyjdzie cos nowego: co juz jest na zewnatrz? U zespolu, zwolnione przez anulowanie, w zwrocie, wydane i potwierdzone jako nieuzyte, lub na sasiedniej budowie — w tej kolejnosci.", "Zanim wyjdzie coś nowego: co już jest na zewnątrz? U zespołu, zwolnione przez anulowanie, w zwrocie, wydane i potwierdzone jako nieużyte, lub na sąsiedniej budowie — w tej kolejności."],
+    ["Artikel suchen …", "Szukaj artykulu …", "Szukaj artykułu …"],
+    ["WAS DAS MATERIAL UMSONST KOSTET", "ILE MATERIAL KOSZTUJE NA DARMO", "ILE MATERIAŁ KOSZTUJE NA DARMO"],
+    ["Startwert", "Wartosc poczatkowa", "Wartość początkowa"],
+    ["Stufe „mittel“ ab", "Poziom \"sredni\" od", "Poziom „średni“ od"],
+    ["leichte Verspätung bis (Min.)", "Lekkie spoznienie do (min.)", "Lekkie spóźnienie do (min.)"],
+    ["leichte Verspätung kostet", "Lekkie spoznienie kosztuje", "Lekkie spóźnienie kosztuje"],
+    ["starke Verspätung kostet", "Duze spoznienie kosztuje", "Duże spóźnienie kosztuje"],
+    ["Ohne Begründung kann kein Verschulden festgestellt werden", "Bez uzasadnienia nie mozna stwierdzic winy", "Bez uzasadnienia nie można stwierdzić winy"],
+    ["Verschulden festgestellt", "Stwierdzono wine", "Stwierdzono winę"],
+    ["Ändern", "Zmien", "Zmień"],
+    ["Durchschnittlicher Stundensatz des Monats (Zuschläge enthalten)", "Sredni stawka godzinowa miesiaca (z dodatkami)", "Średni stawka godzinowa miesiąca (z dodatkami)"],
+    ["Projekt wirklich löschen?", "Naprawde usunac projekt?", "Naprawdę usunąć projekt?"],
+    ["Als Nächstes", "Nastepnie", "Następnie"],
+    ["einzeln zeigen", "pokaz pojedynczo", "pokaż pojedynczo"],
+    ["Dokument ABGELAUFEN", "Dokument WYGASL", "Dokument WYGASŁ"],
+    ["Die Löschung wird im Verlauf protokolliert.", "Usuniecie jest zapisywane w historii.", "Usunięcie jest zapisywane w historii."],
+    ["Marge gesichert", "Marza pewna", "Marża pewna"],
+    ["zugeordnete Baustelle(n) bleiben bestehen", "przypisane budowy pozostaja", "przypisane budowy pozostają"],
+    ["Zusätze dieses Mitarbeiters (€/h) — leer = Ausgangswert oben", "Dodatki tego pracownika (€/h) — puste = wartosc poczatkowa powyzej", "Dodatki tego pracownika (€/h) — puste = wartość początkowa powyżej"],
+    ["nicht mehr planbar", "nie mozna juz planowac", "nie można już planować"],
+  ],
+  ro: [
+    ["Neun echte Zustände statt einer Liste von Statustexten. « Frei » ist, was niemandem versprochen ist — alles andere ist gebunden, auch wenn es im Lager steht.", "Noua stari reale in loc de o lista de etichete. \"Liber\" este ceea ce nu i-a fost promis nimanui — restul este angajat, chiar daca sta in depozit.", "Nouă stări reale în loc de o listă de etichete. \"Liber\" este ceea ce nu i-a fost promis nimănui — restul este angajat, chiar dacă stă în depozit."],
+    ["VOR DEM NEU-AUSGEBEN", "INAINTE DE A ELIBERA NOU", "ÎNAINTE DE A ELIBERA NOU"],
+    ["Bevor etwas Neues rausgeht: was liegt schon draußen? Beim Team, durch eine Stornierung frei geworden, in Rückgabe, ausgegeben und nachweislich unbenutzt, oder auf einer Baustelle nebenan — in dieser Reihenfolge.", "Inainte sa iasa ceva nou: ce se afla deja afara? La echipa, eliberat printr-o anulare, in retur, eliberat si constatat nefolosit, sau pe un santier vecin — in aceasta ordine.", "Înainte să iasă ceva nou: ce se află deja afară? La echipă, eliberat printr-o anulare, în retur, eliberat și constatat nefolosit, sau pe un șantier vecin — în această ordine."],
+    ["Artikel suchen …", "Cauta un articol …", "Caută un articol …"],
+    ["Nichts Auffälliges — kein Verlust, nichts Liegengebliebenes.", "Nimic neobisnuit — nicio pierdere, nimic uitat.", "Nimic neobișnuit — nicio pierdere, nimic uitat."],
+    ["Startwert", "Valoare initiala", "Valoare inițială"],
+    ["Toleranz (Min.)", "Toleranta (min.)", "Toleranță (min.)"],
+    ["leichte Verspätung bis (Min.)", "Intarziere usoara pana la (min.)", "Întârziere ușoară până la (min.)"],
+    ["leichte Verspätung kostet", "O intarziere usoara costa", "O întârziere ușoară costă"],
+    ["starke Verspätung kostet", "O intarziere mare costa", "O întârziere mare costă"],
+    ["Ohne Begründung kann kein Verschulden festgestellt werden", "Fara motiv nu se poate stabili vinovatia", "Fără motiv nu se poate stabili vinovăția"],
+    ["Verschulden festgestellt", "Vinovatie stabilita", "Vinovăție stabilită"],
+    ["kein Verschulden", "Fara vinovatie", "Fără vinovăție"],
+    ["Ändern", "Modifica", "Modifică"],
+    ["Zahlungskonditionen / Notiz", "Conditii de plata/nota", "Condiții de plată/notă"],
+    ["auch freigegebene zeigen", "arata si cele lansate", "arată și cele lansate"],
+    ["weniger", "mai putin", "mai puțin"],
+    ["BAUSTELLEN DES PROJEKTS", "SANTIERUL PROIECTULUI", "ȘANTIERUL PROIECTULUI"],
+    ["Preis €/h", "Pret €/h", "Preț €/h"],
+    ["Projekt wirklich löschen?", "Stergeti proiectul?", "Ștergeți proiectul?"],
+    ["Hat ADAC-Schutz", "Are protectie ADAC", "Are protecție ADAC"],
+    ["ADAC-Nr. (optional)", "ADAC nr. (optional)", "ADAC nr. (opțional)"],
+    ["Mitarbeiter: alle", "Angajati: toata lumea", "Angajați: toată lumea"],
+    ["einzeln zeigen", "afiseaza individual", "afișează individual"],
+    ["gruppieren", "grupeaza", "grupează"],
+    ["Die Löschung wird im Verlauf protokolliert.", "Stergerea este consemnata in jurnal.", "Ștergerea este consemnată în jurnal."],
+    ["Nachtrag/Nachträge", "act(e) aditional(e)", "act(e) adițional(e)"],
+    ["zugeordnete Baustelle(n) bleiben bestehen", "santierele atribuite raman", "șantierele atribuite rămân"],
+    ["Zusätze dieses Mitarbeiters (€/h) — leer = Ausgangswert oben", "Suplimentele acestui angajat (€/h) — gol = valoarea initiala de mai sus", "Suplimentele acestui angajat (€/h) — gol = valoarea inițială de mai sus"],
+    ["Annahme verweigert", "primire refuzata", "primire refuzată"],
+  ],
+};
+
+// Dix valeurs que la langue INNOCENTE : elles ne doivent porter aucun
+// signe. Quatre etaient deja pinnees au lot L208 ; six sont neuves, et
+// quatre d'entre elles disent la meme chose sur le turc — le `ı` sans
+// point se majuscule en `I`, et le `i` de `optimize` ou de `tarihleri`
+// est un `i` ordinaire. Les pinner, c'est interdire qu'un futur
+// re-accentueur automatique vienne les « corriger ».
+const INTACTS_L209 = [
+  ["tr", "Datencenter", "Veri merkezi"], // NEUF — `merkezi` est le turc juste ; `merkezî` est une autre graphie, plus ancienne
+  ["tr", "Optimierbar", "Optimize edilebilir"], // NEUF — le detecteur voit la MAJUSCULE `OPTİMİZE` ailleurs ; `optimize` minuscule est juste
+  ["tr", "Nicht optimiert", "Optimize edilmedi"], // NEUF — meme raison
+  ["tr", "Fristen", "Son teslim tarihleri"], // NEUF — `tarihleri` est juste ; `TARİHLERİ` est sa majuscule
+  ["tr", "PLANUNGS-FÄLLE", "PLANLAMA VAKALARI"], // NEUF — majuscule EXACTE de `vakaları`
+  ["pl", "Infos", "Informacje"], // NEUF — nominatif pluriel sans signe ; `informację` est l'accusatif
+  ["tr", "Erlöse", "Gelirler"], // pinne au lot L208
+  ["tr", "Zu prüfen", "Kontrol edilmeli"], // pinne au lot L208
+  ["fr", "Pflicht — Klick hebt auf", "Obligatoire — le clic annule"], // pinne au lot L208
+  ["tr", "LEISTUNGSNACHWEISE JE WOCHE", "PERFORMANS KAYITLARI HER HAFTA"], // pinne au lot L208
+];
+
+// Treize couples composant ↔ i18n. Ils portent une charge de plus que
+// leurs aines : neuf des valeurs de ce lot ne sont peintes qu'a
+// l'interieur d'une phrase cousue, et c'est LA que le depot prouve la
+// couture qu'un balayage de feuilles ne peut pas prouver seul.
+const PORTEURS_L209 = [
+  ["src/legacy/App.jsx", "Mitarbeiter: alle"],
+  ["src/modules/projekte/components/ProjekteBereich.jsx", "BAUSTELLEN DES PROJEKTS"],
+  ["src/modules/fuhrpark/components/FuhrparkBereich.jsx", "ADAC-Nr. (optional)"],
+  ["src/modules/lohn/components/PruefassistentPanel.jsx", "Durchschnittlicher Stundensatz des Monats (Zuschläge enthalten)"],
+  ["src/modules/ln/components/LnManagementView.jsx", "Schicht(en) ohne LN in ANDEREN Wochen — sie warnen weiter beim Mitarbeiter, auch wenn diese Woche vollständig ist."],
+  ["src/modules/unterkunft/components/UnterkunftHaeuser.jsx", "z. B. Testdaten"],
+  ["src/modules/notifications/components/NotificationCenter.jsx", "Als Nächstes"],
+  ["src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx", "Die Löschung wird im Verlauf protokolliert."],
+  ["src/modules/lohn/components/BueroTab.jsx", "Zahlungskonditionen / Notiz"],
+  ["src/modules/verwaltung/components/VerwaltungBereich.jsx", "nicht mehr planbar"],
+  ["src/modules/lohn/components/KlaerungTab.jsx", "auch freigegebene zeigen"],
+  ["src/modules/notation/components/StellungnahmeBereich.jsx", "Startwert"],
+  ["src/modules/material/components/MaterialLage.jsx", "BESTANDSLAGE"],
+];
+
 // Plafond mesure le 22.08 APRES le lot L207 (avant le lot : 123 / 176 / 140 /
 // 192 = 631 ; avant le correctif des six valeurs du n°337 : 637).
 // La baisse n'est pas de 56 mais de 52 : en rendant leurs signes a 56 valeurs
@@ -694,7 +873,13 @@ const PORTEURS_L208 = [
 // qu'au lot precedent : rendre leurs signes a 99 valeurs enrichit le jumeau
 // accentue de reference, donc le balayage devient PLUS sensible et voit
 // quelques candidats de plus. Une digue qui baisse en s'aiguisant.
-const PLAFOND = { fr: 83, tr: 144, pl: 111, ro: 145 };
+// Plafond re-mesure le 22.08 APRES le lot L209 : 483 -> 397.
+// La baisse est de 86 pour 90 valeurs corrigees. L'ecart n'est pas une
+// erreur de compte : rendre leurs signes a 90 valeurs enrichit le jumeau
+// accentue de reference, donc le balayage devient PLUS sensible et voit
+// quatre candidats qu'il ne voyait pas. Troisieme lot, troisieme fois que
+// la digue baisse en s'aiguisant.
+const PLAFOND = { fr: 70, tr: 122, pl: 90, ro: 115 };
 
 const GF = path.resolve(process.cwd(), "src/modules/koordination/components/GfCockpit.jsx");
 const GF_SOURCE = fs.readFileSync(GF, "utf8");
@@ -902,5 +1087,117 @@ describe("n°337 · LOT L208 — les 110 valeurs vues a l'ecran, relues une par 
       }
     }
     expect(recouverts, JSON.stringify(recouverts.slice(0, 5))).toEqual([]);
+  });
+});
+
+describe("n°337 · LOT L209 — les 100 valeurs vues dans les boites et les formulaires", () => {
+  it("⑳ les 90 fausses portent desormais leurs signes, au caractere pres", () => {
+    let n = 0;
+    for (const [langue, lignes] of Object.entries(LOT_L209)) {
+      for (const [cle, , juste] of lignes) {
+        expect(ttFor(langue, cle), `${langue} · ${cle.slice(0, 60)}`).toBe(juste);
+        n++;
+      }
+    }
+    expect(n, "le lot mesure a l'ecran compte 90 valeurs a corriger").toBe(90);
+  });
+
+  it("㉑ les 90 formes LUES A L'ECRAN le 22.08 n'existent plus nulle part", () => {
+    // COLLISION MESUREE, PAS UNE EXCEPTION DE CONFORT — trouvee par cette
+    // assertion meme, en rouge, au premier passage du lot. Le francais casse
+    // « Tolerance (min.) » s'ecrit EXACTEMENT comme l'anglais JUSTE de la meme
+    // cle. Les deux lots precedents ne l'avaient jamais rencontree parce
+    // qu'aucune de leurs formes cassees n'etait un mot anglais valide.
+    // On ne desarme donc pas l'assertion : on la nomme, et l'anglais reste
+    // verifie a sa valeur exacte juste en dessous.
+    const COLLISIONS = [["en", "Toleranz (Min.)", "Tolerance (min.)"]];
+    for (const [langue, cle, valeur] of COLLISIONS) {
+      expect(auto[langue][cle], `${langue} · ${cle} doit rester l'anglais juste`).toBe(valeur);
+    }
+    const tolere = new Set(COLLISIONS.map(([l, c]) => l + " " + c));
+    const toutes = LANGUES.flatMap((l) =>
+      Object.entries(auto[l] || {})
+        .filter(([c]) => !tolere.has(l + " " + c))
+        .map(([, v]) => v));
+    for (const lignes of Object.values(LOT_L209)) {
+      for (const [cle, casse] of lignes) {
+        expect(toutes, `${casse} (cle : ${cle.slice(0, 40)})`).not.toContain(casse);
+      }
+    }
+  });
+
+  it("㉒ l'assertion a des dents : chaque valeur corrigee porte bien un signe", () => {
+    for (const [langue, lignes] of Object.entries(LOT_L209)) {
+      for (const [cle, , juste] of lignes) {
+        expect(DIAC.test(juste), `${langue} · ${cle.slice(0, 60)} · ${juste}`).toBe(true);
+      }
+    }
+  });
+
+  it("㉓ et les dix que la langue innocente restent INTACTES, sans aucun signe", () => {
+    for (const [langue, cle, valeur] of INTACTS_L209) {
+      expect(ttFor(langue, cle), `${langue} · ${cle}`).toBe(valeur);
+      expect(DIAC.test(valeur), `${valeur} ne doit porter AUCUN signe`).toBe(false);
+    }
+    // et le detecteur les voit TOUJOURS : ce sont bien des innocentes pinnees,
+    // pas des valeurs sorties du balayage par un effet de bord du correctif.
+    const encore = new Set();
+    for (const l of ["fr", "tr", "pl", "ro"]) {
+      for (const c of candidatsSansSignes(l)) encore.add(l + "\u0000" + c.cle);
+    }
+    for (const [langue, cle] of INTACTS_L209) {
+      expect(encore.has(langue + "\u0000" + cle), `${langue} · ${cle} doit rester un candidat`).toBe(true);
+    }
+  });
+
+  it("㉔ KETTE : treize composants emettent ces cles, et le dictionnaire repond juste", () => {
+    for (const [chemin, cle] of PORTEURS_L209) {
+      // sens 1 — le module consommateur -> i18n : la cle est bien dans sa source
+      const source = fs.readFileSync(path.resolve(process.cwd(), chemin), "utf8");
+      expect(source.includes(cle), `${chemin} doit emettre ${cle.slice(0, 50)}`).toBe(true);
+      // sens 2 — i18n -> l'ecran : la valeur rendue est celle qui a ete relue,
+      // et la forme cassee a disparu
+      let vue = 0;
+      for (const [langue, lignes] of Object.entries(LOT_L209)) {
+        const ligne = lignes.find(([k]) => k === cle);
+        if (!ligne) continue;
+        expect(ttFor(langue, cle), `${langue} · ${chemin}`).toBe(ligne[2]);
+        expect(ttFor(langue, cle), `${langue} · ${chemin}`).not.toBe(ligne[1]);
+        vue++;
+      }
+      expect(vue, `${chemin} · ${cle.slice(0, 40)} doit avoir au moins une langue au lot`).toBeGreaterThan(0);
+    }
+  });
+
+  it("㉕ les neuf valeurs COUSUES sont bien cousues par du code, pas devinees", () => {
+    // La regle FRAGMENT n'a le droit d'exister que parce que le depot montre
+    // la couture. Neuf valeurs de ce lot ne sont peintes qu'a l'interieur
+    // d'une phrase construite : on exige ici que leur cle soit reellement
+    // emise par un composant, sans quoi la sous-chaine ne prouverait rien.
+    const COUSUES = [
+      "Die Löschung wird im Verlauf protokolliert.",
+      "Marge gesichert",
+      "Nachtrag/Nachträge",
+      "zugeordnete Baustelle(n) bleiben bestehen",
+      "Schicht(en) ohne LN in ANDEREN Wochen — sie warnen weiter beim Mitarbeiter, auch wenn diese Woche vollständig ist.",
+      "PLANUNGS-FÄLLE",
+      "Zusätze dieses Mitarbeiters (€/h) — leer = Ausgangswert oben",
+      "nicht mehr planbar",
+      "Annahme verweigert",
+    ];
+    const racine = path.resolve(process.cwd(), "src");
+    const fichiers = [];
+    (function marche(d) {
+      for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+        const p = path.join(d, e.name);
+        if (e.isDirectory()) { if (!/__tests__/.test(p)) marche(p); }
+        else if (/\.jsx?$/.test(e.name) && !/i18n\.auto\.js$/.test(e.name)) fichiers.push(p);
+      }
+    })(racine);
+    const sources = fichiers.map((f) => fs.readFileSync(f, "utf8"));
+    for (const cle of COUSUES) {
+      expect(sources.some((s) => s.includes(cle)), `${cle.slice(0, 50)} doit etre emise par un composant`).toBe(true);
+    }
+    expect(COUSUES.length, "neuf valeurs ne sont visibles que cousues").toBe(9);
   });
 });

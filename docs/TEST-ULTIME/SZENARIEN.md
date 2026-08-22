@@ -36406,3 +36406,159 @@ d'interface, et c'était le geste même du test) — dernière version lue : **`
   ressortir de la vue pour changer de langue.
 - **L'autorité de la règle des six langues reste le CONTRAT (§ I18N), PAS le Wortlaut** :
   **aucune** ligne `COVERED` ajoutée.
+
+---
+
+## RETEST `P2` (l.238) — **LOT L209 : LES SURFACES QUI RESTENT NE SONT PLUS DES ÉCRANS**
+
+**Curseur du 22.08 (5ᵉ tick du jour), mode `RETEST`.** Ligne de file l.238, lue verbatim :
+« LOT 3 de la relecture des signes : 483 candidats restants, et les surfaces qui restent ne
+sont plus des écrans ». Récolte sur `index-Bw_vlR4p.js`, profil `👑 Administrator`.
+Correctif déployé sur **`index-Dg6GTNUJ.js`** (Version ID `cfad183c-ae4d-4309-b5d2-01681c926f70`).
+
+⚠ **CE TICK NE FERME PAS SA LIGNE, ET LE MOTIF EST ÉCRIT AU §⑦ : le verdict à l'écran dans les
+quatre langues n'a PAS été obtenu.** La session s'est terminée avant, et la reconnexion a
+échoué. Tout le reste — récolte, relecture, correctif, banc, déploiement — est acquis et prouvé.
+
+### ① LA LIGNE DE FILE AVAIT RAISON, ET CE TICK LE CHIFFRE
+
+La l.238 annonçait « les surfaces faciles sont épuisées ». Ce n'était pas une intuition à
+vérifier, c'était une prédiction, et elle est **mesurée** : un balayage complet de la
+navigation principale — **les 60 entrées de la barre latérale**, en `de`, deux captures et
+1,6 s d'attente chacune — a rendu **SEPT** valeurs. Sept, là où le lot 1 en tirait 54 et le
+lot 2 110. La navigation principale est close.
+
+Les 50 autres sont venues d'ailleurs, **une porte à la fois** : le volet `📉 Lage & Analyse`
+du Material (**9**), la boîte `⚙ Bewertungsregeln` de la Notation (**7**), `⚖ Schuldfrage
+entscheiden` (**2**), la fiche d'un projet et sa boîte de suppression (**4**), le formulaire
+d'un véhicule (**2**, dont une qui n'apparaît **qu'une fois la case ADAC cochée**), le centre
+de notifications et sa bascule groupé/individuel (**7**), les volets `± Zusätze` des
+Stundenlöhne (**2**), les onglets internes du Lohn (**4**), le filtre du Wochenplan (**1**).
+
+### ② DEUX RÈGLES DE LECTURE NEUVES, ET ELLES SONT NOMMÉES
+
+Le lot L208 n'avait qu'une loi : **égalité EXACTE d'une feuille**. Elle était juste, et elle
+était **aveugle sur deux familles entières**. Les deux élargissements sont étroits, nommés, et
+aucun n'est un retour à la correspondance par contenance qui avait fabriqué deux faux positifs
+au lot précédent.
+
+- **PICTOGRAMME.** Un bouton rend `⚠ Verschulden festgestellt` : la valeur traduite est bien
+  peinte, mais elle **partage son nœud de texte avec l'icône**. On retire le pictogramme de
+  tête, puis on exige l'égalité exacte. Gain immédiat et vérifié : `Verschulden festgestellt`
+  et `kein Verschulden`, invisibles une minute plus tôt sur l'écran même qui les affichait.
+  **Contre-épreuve honnête** : ré-appliquée à toute la navigation principale, cette règle n'a
+  rien rendu de plus. Elle ouvre des boutons, pas des écrans.
+- **FRAGMENT.** La boîte de suppression d'un projet rend, en **UN seul nœud** :
+  `0 Nachtrag/Nachträge · 0 zugeordnete Baustelle(n) bleiben bestehen Die Löschung wird im
+  Verlauf protokolliert.` — **trois valeurs traduites cousues par du code**. **Neuf** valeurs du
+  lot ne sont visibles que comme cela. Elles n'entrent au lot que parce que le **dépôt prouve la
+  couture** (`tt("…")` interpolé, assertion `㉕`), jamais sur la seule foi de la sous-chaîne.
+  ⚠ **Cette règle a coûté son premier faux positif dans la minute** : elle a « vu » `pruefung`
+  à l'intérieur d'un bloc `<style>`. `STYLE`, `SCRIPT`, `NOSCRIPT` sont exclus depuis, et le
+  faux positif est retiré à la main. Une règle plus large se paie ; celle-ci s'est payée tout
+  de suite et devant témoin.
+
+### ③ CE QUE LA RELECTURE A DONNÉ — **100 ENTRÉES, 90 FAUSSES, 10 JUSTES**
+
+**57 clés allemandes** vues à l'écran = **100 entrées** de dictionnaire (une clé pèse 1 à 4
+langues). Relues **une par une** : **90 corrigées**, **10 innocentées**.
+
+Les dix innocentes, dont **six neuves**, et quatre d'entre elles disent la **même chose sur le
+turc** : `tr Optimize edilebilir` · `tr Optimize edilmedi` · `tr Son teslim tarihleri` ·
+`tr PLANLAMA VAKALARI` — le détecteur voit ailleurs la **majuscule** (`OPTİMİZE`, `TARİHLERİ`,
+`vakaları`) et croit le minuscule mutilé. Le `ı` sans point se majuscule en `I`, le `i` de
+`optimize` est un `i` ordinaire. Les deux autres : `tr Veri merkezi` (`merkezî` est une autre
+graphie, plus ancienne) et `pl Informacje` (nominatif pluriel ; `informację` est l'accusatif).
+
+**Deux jugements dits plutôt que cachés.** Deux valeurs sont **fausses au-delà de leurs signes**,
+et ce tick **ne les corrige que sur les signes** : `pl Średni stawka godzinowa miesiąca`
+(l'accord veut `Średnia`) et `ro ȘANTIERUL PROIECTULUI` (l'allemand `BAUSTELLEN` est un
+**pluriel**). **Racine différente** — traduction fautive, pas signes perdus : c'est exactement
+la famille que la ligne `P3` l.236 (`PLONE DE BORD`) a ouverte, et une racine par commit.
+Les deux y sont versées.
+
+### ④ LA DIGUE BAISSE, ET POUR LA TROISIÈME FOIS EN S'AIGUISANT
+
+`fr 83 → 70` · `tr 144 → 122` · `pl 111 → 90` · `ro 145 → 115` = **483 → 397**.
+La baisse est de **86 pour 90 valeurs corrigées**, et l'écart n'est pas une erreur de compte :
+rendre leurs signes à 90 valeurs **enrichit le jumeau accentué de référence**, donc le balayage
+devient plus sensible et voit **quatre** candidats qu'il ne voyait pas. Troisième lot, troisième
+fois que ce mécanisme se produit, et il est désormais **attendu** plutôt que constaté.
+
+Vérification faite : sur les 100 entrées du lot, les **10 innocentes sont TOUJOURS candidates**
+(assertion `㉓`) — elles sont pinnées, pas sorties du balayage par un effet de bord.
+
+### ⑤ BANC `n337` — SIX ASSERTIONS NEUVES, ET UNE QUI A ROUGI POUR UNE BONNE RAISON
+
+`⑳` les 90 corrigées · `㉑` les 90 formes cassées ont disparu · `㉒` chaque correction porte un
+signe · `㉓` les 10 innocentes intactes **et toujours candidates** · `㉔` KETTE, treize composants
+émettent ces clés · `㉕` les neuf valeurs **cousues** le sont bien par du code.
+
+**`㉑` A ÉCHOUÉ AU PREMIER PASSAGE, ET C'ÉTAIT UNE VRAIE TROUVAILLE.** Le français cassé
+`Tolerance (min.)` s'écrit **exactement** comme l'anglais **JUSTE** de la même clé. Les deux lots
+précédents ne l'avaient jamais rencontrée parce qu'aucune de leurs formes cassées n'était un mot
+anglais valide. L'assertion **n'a pas été désarmée** : la collision est **nommée** en dur, et
+l'anglais reste vérifié à sa valeur exacte juste au-dessus.
+
+**Rouge-avant mesuré**, dictionnaire remis à `HEAD` : `⑧` `⑳` `㉑` `㉔` **rouges**, 21 vertes.
+(`㉒` `㉓` `㉕` restent vertes par construction : elles portent sur la table du lot, sur des
+valeurs inchangées, et sur le dépôt.)
+
+`eslint` **propre** · `vitest` **593 fichiers / 9 103 tests verts** — avant : 9 097, soit
+**exactement +6**, ce qui prouve qu'**aucun banc existant ne citait une des 90 valeurs** :
+aucune adaptation, aucune n'a été touchée à l'aveugle. `build ✓ built in 2.82s`
+(`Service Worker étampé : build Dg6GTNUJ`) · `deploy ✨ Success`.
+
+### ⑥ DEUX CONSTATS DE MÉTHODE, POUR LES LOTS SUIVANTS
+
+- **Les autres profils ne sont PAS un gisement.** La l.238 les mettait en (c). Mesuré : passage
+  en `✅ LN-Management`, ses **douze** écrans balayés, dont `Mein Konto` et `Showroom` qu'aucun
+  lot n'avait vus — **zéro** valeur. Les profils partagent les **mêmes composants** ; ce qui
+  change est le droit d'entrée, pas le texte. **Le (c) de la ligne peut être retiré des lots à
+  venir**, et c'est une mesure, pas une opinion.
+- **Les gisements restants sont nommés au dépôt.** Croisement des 397 candidats avec les
+  sources : `legacy/App.jsx` **50**, `MaterialVerfolgung.jsx` **15**, `ProjekteBereich.jsx`
+  **15**, `FuhrparkBereich.jsx` **14**, `StellungnahmeBereich.jsx` **9**, `DiagnoseView.jsx`
+  **8**, `PruefassistentPanel.jsx` **8**, `DurchfuehrungBoard.jsx` **7**, `MaterialLage.jsx`
+  **7**. Et **5 clés n'ont AUCUN site dans `src/`** — dont
+  `Ausgangswerte der Vorlage: ÜZ 25 % …` : entrées probablement **mortes**, l'allemand du JSX
+  ayant changé depuis. À trancher au lot suivant, pas à supposer ici.
+
+### ⑦ CE QUE CE TICK N'A PAS FAIT, ET C'EST DE MON FAIT
+
+**LE VERDICT À L'ÉCRAN DANS LES QUATRE LANGUES N'A PAS EU LIEU.** L'instrument de verdict était
+posé, le déploiement relu **deux fois** (`index-Dg6GTNUJ.js` confirmé au `script[src]`), le
+français basculé et la barre latérale rendue en français (`DIRECTION · Tableau chiffré ·
+Toutes les tâches`). **Entre cette mesure et l'appel suivant, l'application est revenue à son
+écran de connexion**, sans qu'aucun geste de navigation ne soit passé entre les deux.
+
+**CE QUE JE NE SAIS PAS, ET QUE JE NE DÉGUISE PAS EN CAUSE** : la dernière écriture tentée était
+la préférence de langue (`PATCH app:ui`, une écriture déjà documentée au tick précédent), mais
+**je n'ai pas établi de lien** entre elle et la déconnexion. Le journal réseau ne montre
+**aucune** requête d'authentification, la console **aucune** erreur.
+
+**RECONNEXION TENTÉE, PUIS ARRÊTÉE.** `AUTH_BOOTSTRAP` joué selon le contrat : domaine
+`josan-cockpit.de` vérifié, **onglet `Disposition` sélectionné en premier**, formulaire unique et
+non ambigu, identifiants pris par le coffre DPAPI et **presse-papiers vidé immédiatement après
+chaque collage** (deux fois `JOSAN_CLIPBOARD_CLEARED`). Les deux champs se remplissent
+(38 et 12 caractères, **jamais lus**), l'onglet reste `Disposition`, **aucun message d'erreur** —
+et **aucune requête d'authentification ne part**. Trois soumissions essayées : clic sur
+`Anmelden`, `Entrée` dans le champ mot de passe, puis clic sur le bouton **dans le `form`**
+après avoir fait ré-observer les champs par React (setter natif + `input`/`change`, sans jamais
+lire les valeurs). **Aucune ne déclenche d'appel réseau.** Le contrat interdit d'improviser plus
+loin autour des identifiants : arrêt ici, `WAIT_AUTH`, **curseur inchangé**.
+
+⚠ **AUCUN SECRET** n'est passé par le contexte, la sortie, un fichier, un registre ou git.
+
+### ⑧ CE QUE JE NE REVENDIQUE PAS
+
+- **Les 90 corrections sont prouvées AU BANC et DÉPLOYÉES, pas rendues à l'écran.** C'est la loi
+  de la campagne : un banc vert est le ticket d'entrée, jamais le verdict. **La ligne l.238 reste
+  donc `OPEN`**, et sa dette est nommée : rejouer le tour du §① en `fr`, `tr`, `pl`, `ro` sur
+  `index-Dg6GTNUJ.js`.
+- **397 candidats ne sont pas 397 défauts** : trois lots ont chiffré le faux positif — 6/62,
+  6/105, 10/100. C'est un **plafond de surveillance**.
+- **Le sol n'est pas rendu** : la langue d'interface est restée sur `fr` au moment de la
+  déconnexion, et le profil n'a pas pu être remis. À reprendre au prochain tick.
+- **L'autorité de la règle des six langues reste le CONTRAT (§ I18N), PAS le Wortlaut** :
+  **aucune** ligne `COVERED` ajoutée. `docs/ANFORDERUNGEN-WORTLAUT.md` **lu seulement**.
