@@ -3700,3 +3700,29 @@ au Wochenplan.
 de l'assistant). Une modification de `maPlanbar` ou d'`istVoraussetzung` doit
 donc marquer `STALE` les preuves de ces quatre surfaces.
 
+
+
+## 22.08 — RETEST `P2` l.201 : LES QUATRE CONSOMMATEURS DE LA PORTE, ET LES DEUX QUI N'Y VONT PAS
+
+**Arêtes confirmées à l'écran** (les trois premières étaient déjà posées par le `n°325`, la quatrième est **neuve**) :
+
+```
+verwaltung#maPlanbar (régime auch_fehlend, 5 Pflicht — décision de Wilfrid)
+  -> einsatzsteuerung#darfEingeplantWerden  {erlaubt, gruende}
+       -> planungsAssistent#tuerLage        {frei, abgewiesen{name,gruende}}
+            -> #kandidatenBefund            {kandidaten, gesperrt{anzahl,personen,nachCode,ohneGrund}}
+                 -> App.jsx l.3320  bouton   « 🧠 Assistent: 0 · ⛔ 69 »        [JOUÉ 22.08]
+                 -> App.jsx l.3346  panneau  « ⛔ Gesperrt: 69 · Dokument 69 · abwesend 1 » + 10 noms + « … 59 weitere »   [JOUÉ 22.08, 4e surface]
+                 -> App.jsx l.4181  optimiseur .kandidaten                       [JAMAIS APPELÉ — voir arête morte ①]
+       -> App.jsx l.3252 ersatz (tuer(m,dd,"").erlaubt)
+            -> bereitschaft#schichtBereitschaft  ersatzKandidaten
+                 -> pastille « ⚙ 60% · KRITISCH » title « • <noms>: <motifs> »   [JOUÉ 22.08 — SANS « → Ersatz verfügbar », liste vide]
+```
+
+**Arête morte ① — l'optimiseur n'atteint pas la porte.** `App.jsx` l.4178 `for(const sch of o.bewertbar)` : `o.bewertbar` est **vide sur les onze semaines** (`0 / 23`), donc l.4181 `befundFor(...).kandidaten` **n'est jamais évalué en production**. L'arête `optimierung -> porte` existe au code et **n'existe pas à l'exécution**. Elle ne sera vivante que si une Schicht devient `bewertbar` (Kostenmodell + Entfernung + Stundensatz + Unterkunft).
+
+**Arête morte ② — la pastille disparaît avant d'appeler le module.** `App.jsx` l.3209 `if(!leute.length)return null;` coupe **avant** `schichtBereitschaft`. La branche `personal` de `bereitschaft.js` l.46-50 (« niemand eingeplant » + `verfügbar: A, B, C`) n'a **aucun** chemin d'écran. Mesuré : `T18-BAU-KRANK` **Dienstag** et **Samstag**, Schicht réelle avec horaire, **zéro nom** → `.wchip ⚙` absent, `chips: []`.
+
+**Arête morte ③ — un paramètre que l'appelant n'envoie pas.** `bereitschaft.js` l.102-106 sait écrire `→ möglich: X, Y` à partir de `fahrerKandidaten` ; l'appel `App.jsx` l.3259-3266 **ne le passe pas**. Lu à l'écran : `• kein Fahrer mit einsetzbarem Fahrzeug`, sans `→`. C'est la **4ᵉ occurrence** du défaut que la revue Wortlaut **(128)** avait nommé et fermé **trois** fois (`ersatzKandidaten`, `unterkunftFrei`, `material.problem`).
+
+**Arête vérifiée en passant.** `planungsAssistent#tuerLage` l.312-315 → `geplanteSchicht` (`n°177`) : une Schicht **stornierte** ne rend personne `busy`. C'est cette arête, et elle seule, qui produit `⛔ 69` le mercredi contre `⛔ 67` le jeudi pour **les mêmes deux hommes**.

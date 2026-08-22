@@ -32858,3 +32858,121 @@ Console `error` `all:true` : **0 erreur, 0 avertissement**. Réseau :
 **1 985 requêtes non statiques, 1 985 en `[200]`, 0 4xx/5xx**, **toutes** sur
 `/rest/v1/`. Objet `P-*` créé **et supprimé dans le même tick** ; aucune
 instrumentation laissée dans la page.
+
+
+---
+
+## RETEST `P2` l.201 — LES DEUX SITES ÉCARTÉS DU `n°325` : MESURÉS, ET LA PEUR INFIRMÉE (22.08)
+
+La ligne demandait une chose précise, et rien de plus : « ouvrir le panneau de
+préparation d'une Schicht et le bandeau `Optimierbar` **à l'écran** sur KW 34,
+relever **ce qu'ils disent quand la porte a tout bloqué**, puis décider si le
+motif doit y monter (et si oui, par où) ». Les deux sont ouverts, relevés, et la
+décision est prise. Elle est **de ne rien écrire**, et voici pourquoi.
+
+### ① LE PANNEAU DE PRÉPARATION — IL NE MENT PAS, ET SON VOISIN PARLE DÉJÀ
+
+Kasten `P-TEST17-STORNO`, **Mittwoch 19.08**. La pastille rend
+`⚙ 60% · KRITISCH`. Son `title` est relu **à l'attribut**, jamais à
+l'`innerText` :
+
+```
+• T4-MA-STORNO: Bahnarzt-Untersuchung (fehlt), Ausbildungs- & FIT-Zertifikate (fehlt), Aufenthaltstitel (fehlt), Arbeitserlaubnis (fehlt), Psychologische Untersuchung (fehlt) · T14-MA-B: Ausbildungs- & FIT-Zertifikate (fehlt), Aufenthaltstitel (fehlt), Arbeitserlaubnis (fehlt), Psychologische Untersuchung (fehlt)
+• T4-MA-STORNO: Schuldfrage offen: … → Schuldfrage in Notation & Stellungnahme entscheiden
+• kein Fahrer mit einsetzbarem Fahrzeug
+• 0 ohne Unterkunft, 1 Adresse prüfen → 12 freie Plätze in aktiven Unterkünften
+• 1 Material-Position(en) mit Problem
+```
+
+**Le motif de chaque homme planifié y est en entier**, mot pour mot celui de
+`sperrText` — la même phrase que celle qu'oppose l'écriture. Ce qui manque est
+la seule ligne `→ Ersatz verfügbar: …`, et **son absence se lit** : deux autres
+contrôles du même `title` portent leur `→`. Le bandeau **n'affirme jamais**
+« kein Ersatz » ; il ne propose pas, ce qui n'est pas la phrase du `n°325`
+(« niemand frei », affirmation fausse en creux).
+
+Et la mesure qui tranche vraiment : **sur la même ligne d'en-tête**, à un élément
+de distance, le correctif du `n°325` écrit déjà `🧠 Assistent: 0 · ⛔ 69`.
+L'angle mort redouté quand la file a été écrite **n'existe pas** — le compte est
+là, au même endroit, au même instant, et le panneau donne les motifs.
+
+**DÉCISION : le motif ne monte pas dans la Bereitschaft.** Deux écrivains pour
+un fait sur une seule ligne d'écran, c'est `SINGLE_SOURCE` qui tombe. La
+« seconde racine » que la file redoutait n'a pas lieu d'être : le contrat de
+`schichtBereitschaft` n'est pas touché.
+
+### ② L'OPTIMISEUR — IL N'ATTEINT JAMAIS LA PORTE, ET C'EST MESURÉ SUR ONZE SEMAINES
+
+| semaine | `Optimierbar` |
+|---|---|
+| KW 32 · 03.08-09.08.26 | **0 / 2** |
+| KW 33 · 10.08-16.08.26 | **0 / 4** |
+| KW 34 · 17.08-23.08.26 | **0 / 7** |
+| KW 35 · 24.08-30.08.26 | **0 / 1** |
+| KW 53 · 28.12-03.01.27 | **0 / 2** |
+| KW 07 · 15.02-21.02.27 | **0 / 4** |
+| KW 09 · 01.03-07.03.27 | **0 / 1** |
+| KW 10 · 08.03-14.03.27 | **0 / 1** |
+| KW 33 · 2028 / 2036 / 2076 | **bandeau absent** (aucune Schicht chiffrée) |
+
+**0 évaluable sur 23** dans toute la production. `o.bewertbar` vide partout, donc
+la boucle `App.jsx` l.4178 ne tourne jamais : **`befundFor` l.4181 n'est appelé
+nulle part**, l.4182 est injoignable, et `kein günstigerer Vorschlag gefunden`
+(l.4281, gardé par `o.bewertbar.length>0`) **ne peut pas s'afficher**. Ce que le
+bandeau dit à la place est exact et **nommé** : `7× FAHRZEUGANTEIL` (« Kein
+Kostenmodell für diese Funktion »), `7× KRAFTSTOFF` (« Entfernung nicht
+berechnet »), `4× LOHN + ZUSCHLÄGE` (« Kein Stundensatz hinterlegt »),
+`3× UNTERKUNFT` (« Keine Unterkunft zugeordnet »).
+
+**Son silence ne vient donc pas de la porte.** Il vient de `bewertbarkeit`, et il
+porte ses quatre causes à l'écran. **DÉCISION : rien à corriger, et surtout rien
+à écrire à l'aveugle** — coder pour un écran que personne ne peut atteindre est
+exactement ce que cette campagne refuse. La part injouable part en `RESERVE`
+avec sa condition de sortie chiffrée.
+
+### ③ LE DIFFÉRENTIEL QUE PERSONNE N'AVAIT DEMANDÉ — 69 CONTRE 67
+
+`Mittwoch` rend `⛔ 69`, `Donnerstag` rend `⛔ 67`, **avec les mêmes deux
+hommes planifiés les deux jours**. Vérifié au code plutôt que supposé :
+`tuerLage` l.312-315 applique le `n°177` — « une Schicht ANNULÉE ne rend plus
+personne occupé ». Le mercredi la Schicht est **STORNIERT** : les deux hommes ne
+sont pas `busy`, ils repassent devant la porte, elle les refuse, ils comptent.
+Le jeudi elle est active : ils sont `busy` et sortent **avant** la porte.
+`69 − 2 = 67`. Deux nombres différents pour une seule règle, et l'écart **est**
+la règle.
+
+### ④ LA DETTE DU TICK PRÉCÉDENT EST PAYÉE — LA 4ᵉ SURFACE DU `n°325`
+
+Le `RESUME` du 22.08 l'écrivait : « le panneau `🧠 Assistent` **n'a PAS été
+rouvert** … `STATUS` est donc levé sur trois surfaces, pas quatre. » Il est
+rouvert ici, sur `Mittwoch` : `niemand frei`, puis
+`⛔ Gesperrt: 69 · Dokument 69 · abwesend 1`, puis **dix hommes nommés avec
+leur motif**, le **cas rare en tête** —
+`T14-MA-C · KRANK · 17.08.26 – 21.08.26, BAHNARZT-UNTERSUCHUNG (FEHLT), …` —
+exactement l'ordre que la décision d'affichage du `n°325` visait, puis
+`… 59 weitere`. Panneau **refermé dans le même geste**. `STATUS` est levé sur
+les **quatre** consommateurs.
+
+### ⑤ CE QUE LE TICK A TROUVÉ EN CHEMIN, ET N'A PAS RÉPARÉ
+
+Deux autres `loesung` du §3.1 sont mortes, **même famille (ii)** que le
+`n°325` : ⓐ `fahrerKandidaten` n'est **jamais passé** par `App.jsx`
+l.3259-3266, donc `• kein Fahrer mit einsetzbarem Fahrzeug` ne portera **jamais**
+son `→ möglich: …` ; ⓑ `App.jsx` l.3209 `if(!leute.length)return null;` fait
+**disparaître la pastille entière** quand personne n'est nommé, donc la branche
+« niemand eingeplant » de `bereitschaft.js` l.46-50 n'a aucun chemin d'écran.
+Différentiel joué : `T18-BAU-KRANK` **Dienstag** (08:00-16:00, trois lignes
+`(offen)`, zéro nom) et **Samstag** → `.wchip ⚙` **absent**, `chips: []`. **La
+Schicht la moins prête de la semaine est la seule sans indicateur.** Ni l'une ni
+l'autre n'est corrigée : le correctif serait **invérifiable** tant que la porte
+écarte les 69 — c'est écrit dans la file, avec sa sortie.
+
+### ⑥ CE QUE CE TICK A ÉCRIT EN PRODUCTION
+
+**Rien**, et ce n'est pas déduit des seules versions. Réseau : **3 283 requêtes
+non statiques, 3 283 `GET`, 0 `POST`/`PATCH`/`PUT`/`DELETE`, 3 283 × `[200]`**,
+toutes sur `/rest/v1/`. `app:stammdaten` **v298** et `state:verwaltung` **v146**
+à l'ouverture comme à la fermeture. Console `error` `all:true` : **0 erreur,
+0 avertissement**. **Aucun objet `P-*` créé**, aucune instrumentation laissée
+dans la page. Aucun fichier de `src/` touché, donc **aucun build et aucun
+déploiement** : le chunk servi reste `index-tdP2rsjq.js`.

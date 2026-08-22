@@ -5577,3 +5577,35 @@ dire.
 **INVARIANTS** : `STATUS` et `IDENTITY` levés (voir `INVARIANTS`). `MONEY`,
 `TIME` et `MATERIAL` **hors périmètre et immobiles** — aucun calcul de montant,
 d'heure ou de stock n'a été touché, et aucune de leurs clés n'a bougé.
+
+
+## 22.08 — RETEST `P2` l.201 : UN TICK QUI N'ÉCRIT RIEN, ET QUI LE PROUVE AU RÉSEAU
+
+**BEFORE** — `app:stammdaten` **v298** · `state:verwaltung` **v146** (relus au pont `window.storage.get`, profil Administrator, avant tout geste).
+**ACTION** — sélection du profil, ouverture du `Wochenplan`, **onze** semaines parcourues au sélecteur réel, deux Kästen ouverts (`P-TEST17-STORNO`, `T18-BAU-KRANK`), panneau `🧠 Assistent` du mercredi **ouvert puis refermé dans le même geste**.
+**AFTER** — `app:stammdaten` **v298** · `state:verwaltung` **v146**. **Identiques.**
+**EXPECTED_CHANGES** — aucun : la ligne l.201 demandait une **mesure**, pas une mutation.
+**UNEXPECTED_CHANGES** — **aucun**, et ce n'est pas déduit des versions seules : le vidage réseau du tick porte **3 283 requêtes non statiques**, dont **3 283 `GET`** et **0** `POST`/`PATCH`/`PUT`/`DELETE`. Une version inchangée peut cacher une écriture idempotente ; **zéro verbe d'écriture** ne le peut pas.
+
+### DIFF A/B — LA PASTILLE DE PRÉPARATION, PRÉSENTE PUIS ABSENTE (même semaine, même écran, même instant)
+
+| | Kasten · jour | hommes nommés | `.wchip ⚙` | ce que dit l'en-tête |
+|---|---|---|---|---|
+| **A** | `P-TEST17-STORNO` · **Mittwoch 19.08** | 2 (`T4-MA-STORNO`, `T14-MA-B`) | **présent** — `⚙ 60% · KRITISCH` | `⚙ 60% · KRITISCH` · `✔ NICHT ABSCHLIESSBAR` · `👥 Team vom Vortag` · `🧠 Assistent: 0 · ⛔ 69` |
+| **A′** | `P-TEST17-STORNO` · **Donnerstag 20.08** | les **mêmes** 2 | **présent** — `⚙ 64% · KRITISCH` | … · `🧠 Assistent: 0 · ⛔ 67` |
+| **B** | `T18-BAU-KRANK` · **Dienstag 18.08** (08:00-16:00, 3 lignes `(offen)`) | **0** | **ABSENT** (`chips: []`) | `👥 Team vom Vortag` · `🧠 Assistent: 0 · ⛔ 69` |
+| **B′** | `T18-BAU-KRANK` · **Samstag 22.08** (07:00-15:00) | **0** | **ABSENT** | `👥 Team vom Vortag` · `🧠 Assistent: 0 · ⛔ 69` |
+
+**Ce que le différentiel montre** : la Schicht la **moins** prête de la semaine est la **seule** sans indicateur de préparation. La garde `App.jsx` l.3209 coupe avant le calcul, alors que `bereitschaft.js` l.46-50 avait écrit le contrôle « niemand eingeplant » **exprès pour ce cas**. Consigné en `RESERVE` (ligne neuve de la file), **non corrigé** : le correctif serait invérifiable tant que la porte écarte les 69.
+
+### TITLE RELU À L'ATTRIBUT — `⚙ 60% · KRITISCH`, MERCREDI
+
+```
+• T4-MA-STORNO: Bahnarzt-Untersuchung (fehlt), Ausbildungs- & FIT-Zertifikate (fehlt), Aufenthaltstitel (fehlt), Arbeitserlaubnis (fehlt), Psychologische Untersuchung (fehlt) · T14-MA-B: Ausbildungs- & FIT-Zertifikate (fehlt), Aufenthaltstitel (fehlt), Arbeitserlaubnis (fehlt), Psychologische Untersuchung (fehlt)
+• T4-MA-STORNO: Schuldfrage offen: P-TEST31 Schuldfrage-Probe (P-TEST31-BAUSTELLE) · T4-MA-STORNO: Schuldfrage offen: P-TEST31 Vorfall (Test): genannt, nicht verurteilt (P-TEST31-NOMMER) → Schuldfrage in Notation & Stellungnahme entscheiden
+• kein Fahrer mit einsetzbarem Fahrzeug
+• 0 ohne Unterkunft, 1 Adresse prüfen → 12 freie Plätze in aktiven Unterkünften
+• 1 Material-Position(en) mit Problem
+```
+
+**Deux lignes portent leur `→`, trois n'en portent pas.** C'est ce contraste, dans le même `title`, qui rend l'omission **lisible** au lieu de la rendre trompeuse : le lecteur voit qu'une solution existe ici et pas là. La ligne `kein Fahrer` n'en portera **jamais** — `fahrerKandidaten` n'est pas passé (arête morte ③).

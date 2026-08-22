@@ -1598,3 +1598,29 @@ identiques à celles du tick précédent.
    quels.
  · Les **581 fichiers / 8 960 cas** de la course complète sont verts, ce qui
    couvre la non-régression des `PASS` de banc.
+
+
+## RETEST `P2` l.201 — la famille `n°325`, mesurée à l'écran et **infirmée par son voisin** (22.08)
+
+| champ | valeur |
+|---|---|
+| unité | `RETEST-QUEUE` ligne **P2 l.201** — les deux sites écartés du correctif `n°325` |
+| verdict | **PASS-JOUÉ** pour la moitié jouable · **RESERVE** pour la moitié injouable, avec sa sortie exacte |
+| fraîcheur | **FRESH** |
+| commit de preuve | le commit de ce tick (précédent : `6cb3cf6d`) |
+| build chargé | `index-tdP2rsjq.js`, relevé au `script[src]` — **inchangé, et c'est normal : aucune ligne de `src/` applicatif touchée, donc aucun build, aucun déploiement** |
+| profil · écrans | **Administrator** · `Wochenplan` KW 34 → matrice `wm-grid` → Kasten `P-TEST17-STORNO` (Mittwoch, Donnerstag) et `T18-BAU-KRANK` (Dienstag, Samstag) · bandeau `Optimierbar` sur **les onze semaines** |
+| nœuds traversés | `legacy/App.jsx` l.3209 (garde de la pastille) · l.3252-3256 (`ersatz`) · l.3259-3266 (l'appel) · l.3320 (le bouton `🧠`) · l.3346-3367 (le panneau) · l.4153-4218 (l'optimiseur) · l.4281 · `lib/bereitschaft.js#schichtBereitschaft` · `lib/planungsAssistent.js#tuerLage` l.305-346 · `#kandidatenBefund` l.381 · `lib/einsatzsteuerung#darfEingeplantWerden` · `#sperrText` |
+| faits d'autorité | « cet homme peut-il être planifié ce jour-là ? » (**une** porte, `darfEingeplantWerden`) · « quel est le motif du refus ? » (**un** texte, `sperrText`) · « cette Schicht est-elle prête ? » (**un** calcul, `schichtBereitschaft`) · « ce coût est-il comparable ? » (**un** juge, `bewertbarkeit`) |
+| écritures | **AUCUNE.** 3 283 requêtes non statiques, **3 283 `GET`**, **0** `POST`/`PATCH`/`PUT`/`DELETE`, **3 283 × `[200]`**, toutes sur `/rest/v1/`. `app:stammdaten` **v298** · `state:verwaltung` **v146**, relus identiques à l'ouverture et à la fermeture |
+| console | `error` `all:true` — **0 erreur / 0 avertissement** |
+
+### CE QUE LA PREUVE ÉTABLIT, ET CE QU'ELLE N'ÉTABLIT PAS
+
+**Établi.** ① La pastille `⚙` **n'affirme rien de faux** : elle donne le motif complet de chaque homme planifié et **omet** seulement l'offre `→ Ersatz verfügbar` ; l'omission est lisible parce que deux autres contrôles du même `title` portent leur `→`. ② Sur la **même ligne d'en-tête**, `🧠 Assistent: 0 · ⛔ 69` porte déjà le compte et renvoie aux motifs : **l'information n'est pas absente de l'écran**. ③ Le bandeau `Optimierbar` ne consulte **jamais** la porte : **0 évaluable sur 23** dans toute la production. ④ Le panneau du `n°325` — **4ᵉ consommateur**, celui que le tick précédent avait déclaré non rejoué — est rouvert et vert : `⛔ Gesperrt: 69 · Dokument 69 · abwesend 1`, dix noms motivés, le cas rare (`T14-MA-C · KRANK · 17.08.26 – 21.08.26`) **en tête**, `… 59 weitere`.
+
+**Non établi, et dit.** Aucune branche `loesung` de `schichtBereitschaft` n'a pu être **vue peuplée** : la porte écarte les 69, donc `ersatzKandidaten` est vide partout. Ce qui est prouvé, c'est que **son absence ne ment pas** — pas que sa présence s'afficherait correctement. Cette moitié est en `RESERVE` avec sa sortie exacte (qu'un seul homme passe la porte).
+
+### TRAVERSÉE D'IMPACT — CE QUI RESTE VALIDE
+
+Aucune ligne de `src/` applicatif n'a été modifiée : **aucun `PASS` ne devient `STALE`**. Le `n°325` est **renforcé** — son 4ᵉ consommateur est désormais joué. Le `n°177` (« une Schicht annulée ne rend personne occupé ») est **rejoué incidemment** et vérifié par le différentiel 69/67. Le `n°75` est hors chemin, inchangé.

@@ -3223,3 +3223,16 @@ un objet `P-*` du catalogue, créé et supprimé dans le même tick.
 Son `PASS` du `n°325` reste valide (rien de ce dont il dépend n'a changé), mais
 il n'a pas été re-mesuré ici, et l'invariant `STATUS` est donc levé sur **trois**
 surfaces, pas quatre.
+
+
+## 22.08 — RETEST `P2` l.201 : `STATUS` LEVÉ SUR LA **QUATRIÈME** SURFACE, `SINGLE_SOURCE` LEVÉ PAR UN REFUS
+
+**`STATUS` — la dette du tick précédent est payée.** Le `RESUME` du 22.08 l'écrivait noir sur blanc : « le panneau `🧠 Assistent` **n'a PAS été rouvert** … `STATUS` est donc levé sur **trois** surfaces, pas quatre. » Il est rouvert ici, sur `P-TEST17-STORNO` / **Mittwoch 19.08**, et il porte exactement ce que la porte a dit : `niemand frei`, puis `⛔ Gesperrt: 69 · Dokument 69 · abwesend 1`, puis **dix hommes nommés avec leur motif**, `… 59 weitere`. Le même homme ne peut pas être « libre » ici et « bloqué » là : les quatre surfaces (bouton, panneau, `nichtFrei`, matrice des types) donnent le **même** état pour le **même** homme au **même** instant. **LEVÉ, sur quatre.**
+
+**`IDENTITY` — éprouvé par le cas qui pouvait le contredire.** `Mittwoch` rend `⛔ 69`, `Donnerstag` rend `⛔ 67`, **les mêmes deux hommes planifiés les deux jours**. Un écart non expliqué aurait été une identité qui bouge d'un jour à l'autre. Vérifié au code plutôt que supposé : `tuerLage` l.312-315 applique le `n°177` — une Schicht **stornierte** ne rend personne `busy`. Le mercredi (Schicht annulée) les deux hommes repassent devant la porte et comptent parmi les refusés ; le jeudi ils sont `busy` et sortent avant elle. `69 − 2 = 67`. **LEVÉ, et la différence EST la règle.**
+
+**`SINGLE_SOURCE` — levé par une décision de NE PAS écrire.** « Cette Schicht est-elle prête ? » a **un** calcul (`schichtBereitschaft`) ; « pourquoi cet homme est-il écarté ? » a **une** porte (`darfEingeplantWerden`) et **un** texte (`sperrText`). Faire monter le motif de la porte dans la pastille aurait donné **deux écrivains pour un fait, sur une seule ligne d'écran** — le voisin `⛔ 69` le dit déjà. Le refus de corriger **est** la tenue de l'invariant, pas son contournement.
+
+**`MONEY` — immobile, et gardé par un refus.** L'optimiseur rend **0 / 23** dans toute la production et n'annonce **aucun** gain : `bewertbarkeit` interdit de comparer des Schichten au coût troué. Un euro imaginaire est un euro inventé ; il n'y en a pas.
+
+**`TIME`, `MATERIAL`** — hors périmètre, **zéro écriture** (3 283 requêtes, **3 283 `GET`**, aucun `PATCH`).

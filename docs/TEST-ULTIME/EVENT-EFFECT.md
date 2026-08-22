@@ -1443,3 +1443,31 @@ sans second geste — mesuré aux deux sens. Ce qui manquait au `n°324` n'étai
 un déclencheur, c'était **une porte de trop en amont** (famille (i)) : la
 commande refusait d'écrire, donc l'événement n'existait jamais.
 
+
+
+## 22.08 — RETEST `P2` l.201 : TROIS CHEMINS ÉCRITS, TESTÉS, ET QUE RIEN N'ATTEINT
+
+L'audit de la famille (iii) cherche d'ordinaire un **déclencheur manquant**. Ce
+tick en a trouvé une variante voisine, trois fois : le déclencheur existe, le
+consommateur existe, et **c'est la garde de l'appelant** qui coupe le fil avant
+qu'il ne serve.
+
+| # | geste d'écran | chaîne écrite | où le fil est coupé | ce que l'écran montre à la place |
+|---|---|---|---|---|
+| ① | ouvrir un Kasten sur un jour **sans personne nommée** | `k2-dayh` → `schichtBereitschaft` → contrôle `personal` « niemand eingeplant » (`blockierend`) + `loesung` « verfügbar: A, B, C » | `App.jsx` **l.3209** `if(!leute.length)return null;` — **avant** l'appel | **rien** : la pastille `⚙` n'existe pas. Mesuré sur `T18-BAU-KRANK` **Dienstag** et **Samstag** (`chips: []`) |
+| ② | même Kasten, jour **avec** personnes, aucun conducteur | `schichtBereitschaft` → contrôle `fahrer` → `loesung` « möglich: X, Y » depuis `fahrerKandidaten` (`bereitschaft.js` l.102-106) | `App.jsx` **l.3259-3266** : le paramètre **n'est pas passé**, défaut `[]` | `• kein Fahrer mit einsetzbarem Fahrzeug`, **sans** son `→` |
+| ③ | afficher le bandeau `Optimierbar` | `optimierbareSchichten` → `for(const sch of o.bewertbar)` → `befundFor` l.4181 → `.kandidaten` → proposition `💡` | `App.jsx` **l.4178** : `o.bewertbar` est **vide sur les onze semaines** (`0 / 23`) | `0 / 7` + les **quatre causes nommées** (`FAHRZEUGANTEIL`, `KRAFTSTOFF`, `LOHN + ZUSCHLÄGE`, `UNTERKUNFT`) |
+
+**La différence qui compte, et qui décide de la suite.** ③ **n'est pas un
+défaut** : le bandeau **dit** pourquoi il ne propose rien, cause par cause — un
+optimiseur muet et un optimiseur qui n'a rien trouvé s'écrivent autrement, et
+c'est écrit. ① et ② **sont** des défauts de forme (ii), consignés en file avec
+leur motif de non-réparation : leur correctif serait **invérifiable à l'écran**
+tant que la porte écarte les 69, et la campagne ne déploie pas ce qu'elle ne
+peut pas mesurer.
+
+**Chaîne confirmée vivante dans le même tick** (contre-épreuve, sans quoi le
+tableau ci-dessus ne prouverait que du silence) : `clic 🧠 Assistent` →
+`setFreiOpen` → `kandidatenBefund` → `gesperrt{anzahl, personen, nachCode}` →
+panneau → `⛔ Gesperrt: 69 · Dokument 69 · abwesend 1` + **10 noms motivés** +
+`… 59 weitere`. Le fil du `n°325` **conduit**, du geste jusqu'au texte.

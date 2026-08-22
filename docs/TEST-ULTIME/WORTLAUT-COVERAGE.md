@@ -671,3 +671,19 @@ umbenennen, löschen ».
 **AUCUNE CLAUSE OUVERTE PAR CE TICK.** `docs/ANFORDERUNGEN-WORTLAUT.md` n'a été
 **ni lu ni écrit**, et **aucune ligne n'a été ouverte dans `FRAGEN-WILFRID.md`** :
 ce tick n'a rencontré aucune ambiguïté de règle.
+
+
+## 22.08 — RETEST `P2` l.201 : §3.1 BEREITSCHAFT, DEUX PROMESSES TENUES, DEUX ENCORE MUETTES
+
+**Clause — Wortlaut (128), verbatim** : « §3.1 BEREITSCHAFT — le module promet des SOLUTIONS (« Ersatz verfügbar », « X freie Plätze »). Aucune ne lui était transmise : `ersatzKandidaten`, `unterkunftFrei` n'étaient jamais passés et `material.problem` était figé à `0`. »
+
+| ce que la clause nomme | état mesuré le 22.08 à l'écran | verdict |
+|---|---|---|
+| « X freie Plätze » (`unterkunftFrei`) | **VU** — `• 0 ohne Unterkunft, 1 Adresse prüfen → 12 freie Plätze in aktiven Unterkünften` (mercredi), `→ 13` (jeudi) | **COVERED** |
+| `material.problem` non figé | **VU** — `• 1 Material-Position(en) mit Problem` (mercredi), et la ligne **disparaît** le jeudi : le détecteur se déclenche pour de vrai | **COVERED** |
+| « Ersatz verfügbar » (`ersatzKandidaten`) | **câblé** (`App.jsx` l.3264) mais **jamais peuplé** : la porte écarte les **69**, donc la liste est vide et la ligne ne s'écrit pas. L'écran ne dit rien de faux pour autant | **RESERVE** — *sortie* : qu'**un** homme passe la porte |
+| la 4ᵉ solution du même module, `fahrerKandidaten` (`bereitschaft.js` l.102-106) | **JAMAIS PASSÉE** par `App.jsx` l.3259-3266. Lu à l'écran : `• kein Fahrer mit einsetzbarem Fahrzeug`, **sans** `→ möglich: …`. La revue (128) disait « le MÊME défaut cinq fois » ; elle en a fermé **trois** | **RESERVE** — consignée, **non réparée**, motif écrit dans la file |
+
+**Clause — Konzept Optimierung §3.1, telle que le module la cite** : « L'Einsatzplanung ne doit pas uniquement montrer qui travaille. Elle doit montrer si la Schicht est réellement PRÊTE. » → **COVERED en partie, et la part manquante est nommée** : la pastille existe et classe (`⚙ 60% · KRITISCH`, `⚙ 64% · KRITISCH`), mais elle **n'existe pas du tout** quand personne n'est nommé (`App.jsx` l.3209), c'est-à-dire au moment où la Schicht est le moins prête. **RESERVE**, mesurée, en file.
+
+**Aucune clause n'a été écrite, réinterprétée ni « consignée » : le Wortlaut a été LU (l.2058-2067) et rien d'autre.**

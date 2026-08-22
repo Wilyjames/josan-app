@@ -1710,3 +1710,41 @@ trouve.
    n'existe aujourd'hui (six types, zéro hors catalogue) : c'est **écrit comme
    une conséquence connue**, pas nommé défaut, et rien n'a été changé pour
    l'arranger.
+
+
+## 22.08 — RETEST `P2` l.201 : « CETTE SCHICHT EST-ELLE PRÊTE ? » ET « POURQUOI CET HOMME EST-IL ÉCARTÉ ? »
+
+**Fait critique A — « cet homme peut-il être planifié ce jour-là ? »**
+*Autorité* : `einsatzsteuerung#darfEingeplantWerden`, qui rend `{erlaubt, gruende}`.
+*Écrivains du fait amont* : `verwaltung` (les cinq `Pflicht` et le régime
+`auch_fehlend` — **décision de Wilfrid**), `abwesenheiten`, `schulungen`.
+*Passerelle unique* : `planungsAssistent#tuerLage` (depuis le `n°325`), qui
+interroge la porte **une seule fois** et rend les deux moitiés.
+*Consommateurs mesurés à l'écran le 22.08* : ① le bouton `🧠 Assistent: 0 · ⛔ 69`
+· ② le panneau `⛔ Gesperrt: 69 · Dokument 69 · abwesend 1` · ③ le bloc
+`🔒 Nicht verfügbar` (qui garde ce que la porte **ne** dit pas : « schon
+eingeplant ») · ④ la pastille `⚙` via `personen[].nichtPlanbar` = `sperrText`
+du même `gruende`. **Quatre consommateurs, un seul texte de refus.**
+*Consommateur écrit mais jamais atteint* : `App.jsx` l.4181 (l'optimiseur).
+**`SINGLE_SOURCE` tenu.**
+
+**Fait critique B — « cette Schicht est-elle prête ? »**
+*Autorité* : `bereitschaft.js#schichtBereitschaft` — **un seul calcul**, rendant
+`{prozent, stufe, offen, checks, blockiert}`.
+*Consommateur* : **un seul**, la pastille du `k2-dayh`. Mesuré : `⚙ 60% · KRITISCH`
+(mercredi), `⚙ 64% · KRITISCH` (jeudi).
+⚠ *Ce que le lignage révèle et que la valeur seule cachait* : le fait **n'est pas
+calculé du tout** quand personne n'est nommé (`App.jsx` l.3209). Il n'y a donc
+pas deux autorités qui se contredisent — il y a une autorité **muette** au moment
+où sa réponse compterait le plus. Ce n'est pas un conflit de lignage, c'est un
+**trou** de lignage, et il est consigné comme tel.
+
+**Fait critique C — « ce coût est-il comparable ? »**
+*Autorité* : `optimierung#bewertbarkeit`, via `optimierbareSchichten`.
+*Valeur mesurée* : **0 comparable sur 23 Schichten**, sur les **onze** semaines de
+la production. *Quatre causes*, nommées à l'écran par `reparaturenListe` :
+« Kein Kostenmodell für diese Funktion », « Entfernung nicht berechnet », « Kein
+Stundensatz hinterlegt », « Keine Unterkunft zugeordnet ». Ce sont des trous de
+**Stammdaten**, pas de semaine — d'où leur identité d'une semaine à l'autre.
+*Conséquence de lignage* : aucun euro d'économie n'est annoncé nulle part, et
+`MONEY` est tenu **par un refus de calculer**, pas par un calcul juste.
