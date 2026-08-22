@@ -3630,3 +3630,47 @@ réversible par une seule phrase de Wilfrid, qui remplacerait celle-ci.)
    matériel qu'aucun geste ne peut rendre) — c'est du bruit au sens du
    §39. Seule (c) ne tait rien ET n'invente rien : chaque texte d'écran
    dit exactement ce que SA liste montre — la clause même de 160.]
+
+« il ya egalement le probleme avec les documents pflicht..et voir comment ca
+bloque le planning..qui doit etre tester » · « laisse seulement au systeme..il
+doit refaire les test par rapport et voir si tout fonctionne et tout est ok »
+(22.08.2026)
+
+[→ (165) LES DOCUMENTS PFLICHT ET LEUR BLOCAGE DU PLANNING : CHAÎNE À
+   ÉPROUVER DE BOUT EN BOUT. Sujet nommé par Wilfrid le 22.08. Ce n'est
+   PAS une règle neuve : c'est l'ordre de PROUVER que la règle existante
+   fonctionne, et de mesurer ce qu'elle produit réellement.
+
+   CE QUI EST DÉJÀ MESURÉ AU 22.08 (relevé lecture seule en production,
+   à donner au chantier comme point de départ, pas comme verdict) :
+   · le régime d'exploitation est le STRICT — `app:stammdaten`
+     `dokumentRegel = "auch_fehlend"` : un document exigé et JAMAIS
+     déposé bloque, au même titre qu'un document périmé ;
+   · CINQ types sont Pflicht : Arbeitserlaubnis, Aufenthaltstitel,
+     Ausbildungs- & FIT-Zertifikate, Bahnarzt-Untersuchung,
+     Psychologische Untersuchung ;
+   · 69 salariés, et DEUX documents vivants en tout — les deux au même
+     homme, du même type (un périmé le 30.06.2025, un valable jusqu'au
+     01.08.2028) ; 15 autres sont supprimés ;
+   · conséquence déjà lue à l'écran par la campagne :
+     `WER IST NICHT PLANBAR (69)`, cinq motifs par homme ;
+   · la porte est la MÊME pour l'écran et pour l'écriture
+     (`darfEingeplantWerden`) : un refus n'écrit rien, il affiche
+     « ⛔ … kann nicht eingeplant werden » ;
+   · elle juge les documents à la DATE DE LA SCHICHT, pas à aujourd'hui ;
+   · un document ne compte que s'il est valable ET contrôlé (geprüft) :
+     déposé mais non contrôlé, il bloque encore ;
+   · un nom libre qui ne désigne aucun salarié enregistré PASSE la porte
+     entièrement (`unbekannt: true`).
+
+   CE QUE LE SYSTÈME DOIT FAIRE : rejouer la chaîne entière à l'écran,
+   dans les deux sens (bloqué → débloqué → bloqué), sur des objets `P-*`
+   jetables, et dire si tout fonctionne.
+
+   ⚠ CE QU'IL NE DOIT PAS FAIRE, ET C'EST LA DOCTRINE EXISTANTE, PAS UNE
+   RÈGLE NEUVE : le régime `auch_fehlend`, la liste des types Pflicht et
+   les documents réels des 69 salariés sont des données d'EXPLOITATION,
+   à Wilfrid. Le système les MESURE et les RAPPORTE ; il ne les bascule
+   jamais en production pour « réparer » un blocage, ni pour fabriquer
+   une preuve. S'il conclut que le blocage total est un défaut plutôt
+   qu'un effet voulu du réglage, il l'écrit et POSE LA QUESTION.]
