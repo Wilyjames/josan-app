@@ -35335,3 +35335,243 @@ drapeau `BROWSER-WEDGED` levé). Ligne **`P3`** ouverte à la `RETEST-QUEUE`.
    le correctif seulement (même refus indifférencié que la porte immédiate).
  - Le **QR self-service** (`FahrzeugProtokollSheet` monté depuis un scan) n'est
    pas joué : même composant, même garde, mais un autre chemin d'entrée.
+
+
+---
+
+## RETEST P0 · WORTLAUT 165 — DOCUMENTS PFLICHT → PLANNING, LA CHAÎNE ÉPROUVÉE À L'ÉCRAN DE BOUT EN BOUT
+
+**Sujet nommé par Wilfrid le 22.08** (« il ya egalement le probleme avec les
+documents pflicht..et voir comment ca bloque le planning..qui doit etre
+tester »). Joué le 22.08.2026, profil **Administrator**, mesure sur
+`index-BK0G6dlM.js`, verdict du correctif sur `index-f4r_ElUu.js`
+(Version ID `b8acd893-b972-421d-b99e-da3cd7e188eb`), corrélation
+`P-L204-20260822-001`. **Six clauses / six.** **Un défaut nommé, `n°334`.**
+**Aucune réserve.**
+
+### LE RELEVÉ DE DÉPART, VÉRIFIÉ À L'ÉCRAN ET NON RECOPIÉ
+
+Wilfrid l'écrit lui-même : son relevé SQL est un point de départ. Il a donc
+été **re-mesuré**, et il est exact sur les quatre points.
+
+ - **Régime strict** — `Stammdaten ▸ 📋 NACHWEISE — SPERRREGEL FÜR DIE
+   PLANUNG` : lu **à `input.checked`**, pas au texte. Le radio
+   `name="dokregel"` est sur **`FEHLENDE UND ABGELAUFENE NACHWEISE
+   SPERREN`** (`checked: true`) ; l'autre est `false`. **Rien n'a été
+   basculé** — ni ce réglage, ni la liste des types, ni un document réel.
+ - **Cinq types Pflicht sur six** — `DOKUMENTTYPEN — REGISTER (6)` :
+   Bahnarzt-Untersuchung (MEDIZINISCH) · Ausbildungs- & FIT-Zertifikate
+   (PRÜFUNGSNACHWEIS) · Aufenthaltstitel (SCHEIN) · Arbeitserlaubnis (SCHEIN)
+   · Psychologische Untersuchung (MEDIZINISCH) portent **`⚠ Pflicht`** ;
+   **Prüfungsschein** porte **`·`** — il n'est pas Voraussetzung.
+ - **`WER IST NICHT PLANBAR (69)`**, et le détail dit mieux que le compte :
+   **68 hommes portent CINQ motifs**, **un seul en porte QUATRE** —
+   `T14-MA-B`, dont le renouvellement Bahnarzt (`✓ 01.08.28`) satisfait
+   son type. **Le `n°180` tient** : l'exemplaire périmé du 30.06.2025 ne
+   figure ni dans les motifs, ni dans `⏳ LÄUFT DEMNÄCHST AB (0)`.
+ - **Deux documents vivants en tout** — la grille
+   `ÜBERSICHT — ALLE MITARBEITER × DOKUMENTTYPEN` rend **69 lignes × 6
+   colonnes**, **toutes à `—`** sauf une seule cellule : `T14-MA-B` ·
+   `🔒 BAHNARZT-UNTERSUCHUNG` · `✓ 01.08.28`.
+
+### ① LE REFUS EST À L'ÉCRITURE, ET IL N'ÉCRIT RIEN
+
+Cellule `GEMELDET ALS` du Wochenplan, **KW 34 · Samstag 22.08 (HEUTE)**,
+Baustelle `T18-BAU-KRANK`, poste `100 SI`. Nom posé : **`Alex Nguefack`**,
+salarié réel. Toast capté à la milliseconde par observateur de mutations
+(`class="toast err"`), verbatim :
+
+> **⛔ Alex Nguefack kann nicht eingeplant werden — Bahnarzt-Untersuchung
+> (fehlt), Ausbildungs- & FIT-Zertifikate (fehlt), Aufenthaltstitel (fehlt),
+> Arbeitserlaubnis (fehlt), Psychologische Untersuchung (fehlt)**
+
+**Le refus nomme l'homme ET ses cinq motifs, un par un.** La cellule est relue
+à `input.value` : **`""`** — le nom n'a pas pris. **Le geste a été répété
+TROIS fois** ; réseau avant/après : **950 `GET` + 1 `PATCH`** puis
+**1 813 `GET` + LE MÊME unique `PATCH`** (requête n° 224,
+`state:dispoprofiles`, écrite au montage de la Disposition bien avant le
+geste). **Zéro écriture nouvelle. Zéro `POST`. Aucun `plan:week:*` touché.**
+Console `error` **0**, réseau **0** 4xx/5xx.
+
+### ② LE DÉBLOCAGE, ET LA PORTE « VALABLE **ET** CONTRÔLÉ » — A → B → A′ → A
+
+Sujet : **`T14-MA-C`**, objet de campagne, sans aucun document au dossier.
+Cinq documents `P-L204-DOK` déposés par le formulaire réel (type ·
+ausgestellt am 22.08.2026 · Ablaufdatum 31.12.2028 · Notiz), un par type
+Pflicht.
+
+ - **B1 — cinq pièces VALABLES, aucune contrôlée : il reste bloqué.**
+   Chaque fiche rend `⚠ VORAUSSETZUNG · GÜLTIG · ⚠ NOCH NICHT KONTROLLIERT`.
+   `WER IST NICHT PLANBAR` **reste (69)**, et ses motifs **changent de mot** :
+   les cinq `(fehlt)` deviennent cinq **`(noch nicht kontrolliert)`**.
+   Sa ligne de grille passe à `✓ 31.12.28` × 4 + `—` (Prüfungsschein) +
+   `✓ 31.12.28`. **Le dépôt est vu ; il ne suffit pas.** *(Mesuré après
+   rechargement complet de la page : la valeur vient du serveur.)*
+ - **B2 — contrôle, un par un, et le compte descend d'un cran par type.**
+   Premier `✓ geprüft` sur `Arbeitserlaubnis` → la fiche porte
+   **`✓ GEPRÜFT · WILFRIED_R@YAHOO.FR · 22.08.2026, 09:11`** (le contrôleur
+   et sa date, exigés par le Bloc 9) et **le motif correspondant disparaît de
+   la liste** (5 → 4). Après les cinq :
+   **`WER IST NICHT PLANBAR (69) → (68)`**, `T14-MA-C` **absent** de la
+   liste, sa ligne de grille **sans `GESPERRT`**.
+ - **La même bascule est lue sur une seconde surface, sans y toucher** :
+   `Wochenplan ▸ Planungsqualität` passe de
+   `5 × Ausbildungs- & FIT · 5 × Aufenthaltstitel · 5 × Arbeitserlaubnis ·
+   5 × Psychologische · 4 × Bahnarzt` à **`4 · 4 · 4 · 4 · 3`**.
+ - **B3 — la cellule accepte.** MÊME cellule, MÊME geste, MÊME session :
+   `T14-MA-C` **entre**, relu à `input.value`, **aucun toast**. L'écriture
+   est prouvée au réseau : `PATCH …app_state?key=eq.plan%3Aweek%3A17.08-23.08.26
+   &version=eq.237` **`[200]`**, plus `state:notifv2` (la notification
+   d'affectation). `🕒 45:00 h → 52:30 h · Lohn ≈ 256,75 € → 369,25 €`.
+ - **A′ — on retire le contrôle, il rebloque.** `? unklar` sur
+   `Arbeitserlaubnis` ouvre une boîte qui **exige son motif**
+   (« Motiv (Pflicht) », bouton `Markieren`) — la doctrine du 09.08
+   appliquée à l'acte de la Verwaltung elle-même. Après :
+   **`(68) → (69)`**, motif **unique** `Arbeitserlaubnis (unklar)`, fiche
+   `⚠ UNKLAR · WILFRIED_R@YAHOO.FR · 22.08.2026, 09:24` + `🔎 <motif>`,
+   **et la cellule de la grille affiche toujours `✓ 31.12.28`** — la pièce
+   est valable, c'est le contrôle qui manque. Nouveau geste sur la 2ᵉ cellule
+   du même jour : **⛔ T14-MA-C kann nicht eingeplant werden —
+   Arbeitserlaubnis (unklar)**, cellule vide.
+ - **Constat mesuré, non transformé en défaut** : la cellule **déjà écrite**
+   garde son homme quand il rebloque. La porte juge **à l'écriture**, elle ne
+   défait pas le passé — c'est exactement ce que le Wortlaut décrit, et aucune
+   clause n'exige l'inverse.
+
+### ③ LA DATE JUGÉE EST CELLE DE LA SCHICHT, PAS CELLE DU JOUR — TROIS POINTS
+
+Aujourd'hui = **22.08.2026**. `Arbeitserlaubnis` de `T14-MA-C` réglée à
+**24.08.2026** (les quatre autres restent 31.12.2028, toutes `geprüft`).
+
+| Schicht | attendu | mesuré |
+|---|---|---|
+| **Sa 22.08** (KW 34, `T18-BAU-KRANK`) | passe | **accepté**, écrit |
+| **Di 25.08** (KW 35, `T19-BAU-URLAUB`) | refusé | **⛔ T14-MA-C kann nicht eingeplant werden — Arbeitserlaubnis (abgelaufen)** |
+
+Et la **borne** est jouée séparément : avec `ablaufAm = 25.08`, la Schicht du
+**25.08** est **ACCEPTÉE** (il reste zéro jour, la pièce vaut encore) ; le seul
+recul d'**un jour** la fait basculer au refus. Pendant tout ce temps la
+**Verwaltung**, qui juge à AUJOURD'HUI, le laisse **hors** de la liste
+(`(68)`) et l'annonce en `⏳ LÄUFT DEMNÄCHST AB (1) · Arbeitserlaubnis ·
+LÄUFT AB · 3 TAGE · 👤 T14-MA-C · 📅 bis 25.08.26` puis `2 TAGE · bis
+24.08.26`. **Les deux écrans ne se contredisent pas : ils ne répondent pas à
+la même question**, et chacun dit laquelle.
+
+### ④ L'ASSISTANT ET LA PORTE DISENT LA MÊME CHOSE
+
+Chip du Baukasten, **au jour près** : `Dienstag 18.08 → 🧠 Assistent: 0 ·
+⛔ 69` · `Samstag 22.08 → 🧠 Assistent: 1 · ⛔ 68`. Le panneau déplié donne
+le détail et **nomme chaque écarté avec son motif** :
+
+ - **Di 18.08** : `⛔ Gesperrt: 69 · Dokument 68 · abwesend 1`, et le 69ᵉ est
+   `T14-MA-C · KRANK · 17.08.26 – 21.08.26`. **L'écart d'un point entre les
+   deux jours n'est pas une incohérence : c'est une maladie qui finit le
+   21.08.**
+ - **Sa 22.08** : `⛔ Gesperrt: 68 · Dokument 68`, chaque homme suivi de
+   `BAHNARZT-UNTERSUCHUNG (FEHLT), …` — les cinq motifs en toutes lettres
+   (le `n°325` tient).
+ - **Le lien positif est prouvé, pas supposé** : le **seul** candidat que
+   l'assistant proposait ce jour-là (`Assistent: 1`) est celui que
+   `setP` a **accepté** au geste suivant. Après l'écriture le chip devient
+   `Assistent: 0 · ⛔ 68` et l'homme réapparaît dans le panneau sous
+   **`SCHON EINGEPLANT`** — un motif distinct, pas un blocage silencieux.
+
+### ⑤ LE TROU DU NOM LIBRE — MESURÉ, CHIFFRÉ, RAPPORTÉ, **NON TRANCHÉ**
+
+`P-L204-KEIN-MITARBEITER` posé dans une cellule : **accepté, écrit, sans un
+mot**. Ni toast, ni chip, ni ligne dans `Planungsqualität`.
+`darfEingeplantWerden` rend pourtant `{erlaubt:true, gruende:[],
+**unbekannt:true**}` — **le drapeau existe et aucune surface ne le lit**.
+
+**Ce que la production en contient, balayage des ONZE semaines du plan** (69
+noms connus lus dans `datalist#k2-manames`, tous les `gemeldet` comparés) :
+**deux occurrences, un seul objet, et c'est un objet de campagne** —
+`P-TEST13-MA` en `KW 09 · 01.03-07.03.27` et `KW 10 · 08.03-14.03.27`.
+**Aucun nom libre réel dans le plan de production.** Le semis a été retiré.
+
+**Rien n'est décidé** : faut-il nommer l'inconnu à l'écran, le compter dans la
+qualité de planification, ou le refuser ? C'est une règle métier.
+**`Q12` ouverte dans `FRAGEN-WILFRID.md`, sujet gelé, aucune ligne de code
+touchée.**
+
+### ⑥ LES CINQ SURFACES — QUATRE D'ACCORD, UNE QUI MENTAIT : **DÉFAUT `n°334`**
+
+| surface | ce qu'elle rendait le 22.08 | verdict |
+|---|---|---|
+| Verwaltung ▸ Dokumente & Scheine | `WER IST NICHT PLANBAR (69)` + motifs par type | ✅ |
+| GF ▸ Zahlen-Cockpit | `⛔ 69 Mitarbeiter nicht planbar` · `⚠ nicht planbar: 69` | ✅ |
+| Lohn (automatisch) | `🔒 Lohn-Freigabe gesperrt (Dokumente fehlen/abgelaufen/nicht kontrolliert): …` | ✅ |
+| Planning (`setP`) | `⛔ <nom> kann nicht eingeplant werden — <motifs>` | ✅ |
+| **Teamleiter ▸ Koordination** | **`📄 69 Dokument(e) abgelaufen → nicht planbar`** | ❌ **`n°334`** |
+
+**Deux mensonges dans une ligne.** Le **nombre** n'est pas un nombre de
+documents : `TeamleiterBereich` passe `npl.length`, la longueur de la liste
+rendue par `nichtPlanbar` — des **MITARBEITER** (le GF-Cockpit affiche le
+même 69 sous son vrai nom). Le **motif** est faux : sous `auch_fehlend`,
+**68 des 69 n'ont AUCUN document**, le 69ᵉ en a un valable dont le contrôle a
+été retiré — **pas un seul document périmé dans toute la maison**. Un
+Teamleiter partait chercher des papiers expirés qui n'existent pas.
+**Famille (ii)** — une valeur lue sous un nom qui n'est pas le sien, même
+forme que le `n°309` et le `n°333`.
+
+**Correctif.** `eskalationen` reçoit **`maNichtPlanbar`** (le fait porte son
+nom) et rend
+`⛔ Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht
+kontrolliert (69)` : les **trois** causes de la maison, dans l'ordre où la
+Verwaltung les écrit, et le compte **en fin de ligne entre parenthèses** —
+forme que `tt` sait traduire. `GfCockpit` et `TeamleiterBereich` portent
+désormais **le même nom pour le même fait** (SINGLE_SOURCE). **Rien d'autre
+n'a bougé** : les six escalades sœurs sont ré-assertées mot pour mot au banc.
+
+**Re-mesuré en production sur `index-f4r_ElUu.js`** :
+`ESKALATIONEN & RADAR (2)` → `✅ 1 LN abgelehnt — Eskalation (Sakra
+nachfassen)` **inchangée** + `⛔ Mitarbeiter nicht planbar — Nachweis fehlt,
+abgelaufen oder nicht kontrolliert (69)`. **Cas voisin qui passait avant** :
+GF-Cockpit toujours `⛔ 69 Mitarbeiter nicht planbar`. **I18n prouvée à
+l'écran** : en `fr`, `⛔ Collaborateur non planifiable — justificatif
+manquant, expire ou non controle (69)` — la ligne devient lisible dans les
+**six** langues, ce qu'aucune de ses six sœurs n'est. Langue rendue à `de`.
+
+**Banc** `n334-die-eskalation-zaehlte-maenner-und-meldete-papiere.test.js`,
+**12 assertions, DEUX ÉTAGES** (UNIT ①–⑥ ; KETTE ⑦–⑫ traversant
+`verwaltung/logic.js` ↔ `koordination/logic.js` ↔
+`einsatzsteuerung/logic.js` dans les deux sens). **Rouge-avant MESURÉ** :
+**9 échecs / 3 verts** par `git stash` des quatre fichiers.
+`eslint` **propre** · suite **590 fichiers / 9 059 tests verts**
+(avant : 589 / 9 047) · `build ✓ built in 10.91s` · `deploy ✨ Success`.
+**Deux bancs adaptés** (`koordination/logic.test.js`,
+`szenario.27b-P11-gf.test.js`) : la clé change, l'assertion reste.
+**Un faux rouge débusqué et corrigé sans affaiblir la garde** : le banc
+`interaktion.planbar-regel` compte les arguments de tout `nichtPlanbar(`
+trouvé **dans la source**, commentaires compris — ma prose en contenait un.
+La phrase a été réécrite ; le garde-fou reste entier.
+
+### SANTÉ ET SOL RENDU
+
+Console `error` **0** à chaque relevé. Réseau final **580 `GET` + 2
+`PATCH`**, **zéro 4xx/5xx** ; les deux `PATCH` sont `app:ui` v60→61 — le
+sélecteur de langue que j'ai basculé puis rendu.
+
+**Tout est rendu, et re-mesuré après rechargement complet** :
+`WER IST NICHT PLANBAR (69)` · `T14-MA-C` avec ses **cinq `(fehlt)`** ·
+sa ligne de grille **toute à `—`** · `⏳ LÄUFT DEMNÄCHST AB (0)` ·
+plan KW 34 **`🕒 45:00 h · Lohn ≈ 256,75 €`** · cellules du Samstag vides.
+Les cinq documents `P-L204-DOK` ont été supprimés par le chemin applicatif
+(boîte « Dokument wirklich entfernen? » → `OK, löschen`), un par un, compteur
+`5 → 0`. **Aucun objet `P-*` ne survit à ce tick.**
+
+### ⚠ CE QUE JE N'AI PAS PROUVÉ, ET QUE JE NE REVENDIQUE PAS
+
+ - Le **QR self-service** et le **1-Klick / Team vom Vortag** ne sont pas
+   joués : ils passent par le même `zellenEntscheidung`, mais par un autre
+   chemin d'entrée. Seule la cellule est jouée à l'écran.
+ - Le régime **`nur_abgelaufen`** n'est pas joué à l'écran (bascule
+   interdite : donnée d'exploitation). Il est prouvé au banc seulement.
+ - Le **toast du refus n'a pas de capture** : il vit ~3 s et la photo est
+   arrivée après. Sa preuve est le nœud DOM `class="toast err"` capté par
+   observateur, cité verbatim ci-dessus — plus précis qu'une image.
+ - **Artefact d'automatisation, pas défaut applicatif** : l'onglet partagé du
+   navigateur a été **perdu cinq fois** en début de tick (retour à
+   `about:blank`) tant que j'ouvrais un **onglet neuf**. En **naviguant
+   l'onglet 0** au lieu d'en créer un, la session a tenu tout le reste du tick.
+   **C'est la sortie du piège documenté ; à réutiliser.**

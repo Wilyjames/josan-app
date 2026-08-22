@@ -1,6 +1,8 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht kontrolliert": "Collaborateur non planifiable — justificatif manquant, expire ou non controle",
+    "Mitarbeiter nicht planbar": "Collaborateurs non planifiables",
     "Kein Führerschein erfasst": "Aucun permis enregistré",
     "Fahren ist nicht erlaubt — erst den neuen Führerschein eintragen.": "La conduite n'est pas autorisée — enregistrer d'abord le nouveau permis.",
     "Lücke in der Akte — im Fuhrpark unter „Führerscheine“ eintragen, dann erneut zuordnen.": "Lacune au dossier — à saisir dans le Parc auto sous « Permis de conduire », puis réattribuer.",
@@ -4479,6 +4481,8 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht kontrolliert": "Employee cannot be scheduled — certificate missing, expired or unchecked",
+    "Mitarbeiter nicht planbar": "Employees not schedulable",
     "Kein Führerschein erfasst": "No driving licence on file",
     "Fahren ist nicht erlaubt — erst den neuen Führerschein eintragen.": "Driving is not permitted — enter the new licence first.",
     "Lücke in der Akte — im Fuhrpark unter „Führerscheine“ eintragen, dann erneut zuordnen.": "Gap in the file — enter it under “Driving licences” in the Fleet, then assign again.",
@@ -8957,6 +8961,8 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht kontrolliert": "Calisan planlanamiyor — belge eksik, suresi dolmus veya kontrol edilmemis",
+    "Mitarbeiter nicht planbar": "Planlanamayan calisanlar",
     "Kein Führerschein erfasst": "Kayıtlı ehliyet yok",
     "Fahren ist nicht erlaubt — erst den neuen Führerschein eintragen.": "Araç kullanmak yasaktır — önce yeni ehliyeti kaydedin.",
     "Lücke in der Akte — im Fuhrpark unter „Führerscheine“ eintragen, dann erneut zuordnen.": "Dosyada eksik — Araç filosunda „Ehliyetler“ altına girin, sonra yeniden atayın.",
@@ -13435,6 +13441,8 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht kontrolliert": "Pracownik nie do zaplanowania — brak zaswiadczenia, wygaslo lub niesprawdzone",
+    "Mitarbeiter nicht planbar": "Pracownicy nie do zaplanowania",
     "Kein Führerschein erfasst": "Brak zarejestrowanego prawa jazdy",
     "Fahren ist nicht erlaubt — erst den neuen Führerschein eintragen.": "Prowadzenie nie jest dozwolone — najpierw wprowadź nowe prawo jazdy.",
     "Lücke in der Akte — im Fuhrpark unter „Führerscheine“ eintragen, dann erneut zuordnen.": "Luka w aktach — wprowadź w Tabor pod „Prawa jazdy“, a następnie przypisz ponownie.",
@@ -17913,6 +17921,8 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht kontrolliert": "Angajat neplanificabil — dovada lipseste, a expirat sau nu este verificata",
+    "Mitarbeiter nicht planbar": "Angajati neplanificabili",
     "Kein Führerschein erfasst": "Niciun permis înregistrat",
     "Fahren ist nicht erlaubt — erst den neuen Führerschein eintragen.": "Conducerea nu este permisă — introduceți mai întâi noul permis.",
     "Lücke in der Akte — im Fuhrpark unter „Führerscheine“ eintragen, dann erneut zuordnen.": "Lipsă în dosar — introduceți în Parc auto la „Permise de conducere“, apoi atribuiți din nou.",

@@ -150,3 +150,34 @@ compléter, état lisible **avant** le geste) et **n'a pas touché à qui est
 bloqué** : les trois gardes du Fuhrpark et la garde de la Fahrgemeinschaft sont
 **mot pour mot celles d'avant**. Sujet **gelé** jusqu'à ta réponse. Récit
 complet et différentiel joué à l'écran : `SZENARIEN.md` § **TEST 71** ② et ③.
+
+## Q12 — UN NOM QUI NE DÉSIGNE PERSONNE PASSE LA PORTE DU PLANNING SANS UN MOT
+
+**Ce que le Wortlaut dit, verbatim** (165, 22.08) : « un nom libre qui ne
+désigne aucun salarié enregistré PASSE la porte entièrement
+(`unbekannt: true`) ». Le texte **constate** ; il ne dit pas si c'est voulu.
+La ligne `P0` de la file demandait de « le mesurer à l'écran, dire si le plan
+de production en contient, **ne rien décider** ».
+
+**Ce qui est mesuré en production le 22.08**, profil Administrator :
+
+ - `P-L204-KEIN-MITARBEITER` posé dans une cellule du Wochenplan : **accepté
+   et écrit**. Aucun toast, aucun chip, **aucune ligne dans
+   `Planungsqualität`** — l'écran ne signale rien du tout.
+ - `darfEingeplantWerden` rend bien `{erlaubt:true, gruende:[],
+   unbekannt:true}` : **le drapeau existe, et aucune surface ne le lit.**
+ - **Ce que le plan réel contient**, balayage des **onze** semaines contre les
+   **69** noms de `datalist#k2-manames` : **deux occurrences d'un seul objet,
+   et c'est un objet de campagne** — `P-TEST13-MA` en `KW 09` et `KW 10`
+   de 2027. **Aucun nom libre réel.**
+
+**Ce que la réponse commanderait, et pourquoi je ne choisis pas** :
+
+ - **(a)** laisser tel quel — la saisie libre est une commodité assumée ;
+ - **(b)** le **dire** sans bloquer — un chip `⚠ unbekannter Name` sur la
+   cellule et une ligne dans `Planungsqualität` ;
+ - **(c)** le **refuser** — la porte exige un salarié enregistré.
+
+Les trois sont défendables et n'ont pas les mêmes conséquences sur le Lohn,
+les Bestätigungen et les Nachweise, qui travaillent tous par nom.
+**Sujet gelé : aucune ligne de code touchée sur ce point.**

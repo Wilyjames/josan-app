@@ -6052,3 +6052,25 @@ deux objets armés d'autres ticks (`P-RETEST-L7-20260822-001` du 29.08 et
 `P-TEST40-Kegel · T12-C` du 27.08) **n'ont pas été approchés** ; la vraie
 `DA-AB 1100` a retrouvé son conducteur `T4-MA-STORNO` **inchangé** (elle n'a
 jamais été touchée — seul son **affichage** a gagné le chip du permis).
+
+### RETEST `P0` · A → B → A′ → A sur `T14-MA-C` — 22.08.2026
+
+| | A (boot) | B1 (5 déposés) | B2 (5 contrôlés) | A′ (1 `unklar`) | A (sol rendu) |
+|---|---|---|---|---|---|
+| `WER IST NICHT PLANBAR` | **69** | **69** | **68** | **69** | **69** |
+| motifs de `T14-MA-C` | 5 × `(fehlt)` | 5 × `(noch nicht kontrolliert)` | — *(absent)* | 1 × `Arbeitserlaubnis (unklar)` | 5 × `(fehlt)` |
+| sa ligne de grille | 6 × `—` | `✓ 31.12.28` ×4 + `—` + `✓` | idem, **sans `GESPERRT`** | idem, **avec `GESPERRT`** | 6 × `—` |
+| `LÄUFT DEMNÄCHST AB` | **0** | 0 | 0 → **1** *(pièce au 24/25.08)* | 0 | **0** |
+| `Planungsqualität` KW 34 | `5·5·5·5·4` | — | **`4·4·4·4·3`** | — | `5·5·5·5·4` |
+| plan KW 34 | `45:00 h · 256,75 €` | — | **`52:30 h · 369,25 €`** | — | **`45:00 h · 256,75 €`** |
+| chip assistant Sa 22.08 | `0 · ⛔ 69` | — | **`1 · ⛔ 68`** puis `0 · ⛔ 68` | `0 · ⛔ 68` | `0 · ⛔ 69` |
+
+**CHANGEMENTS ATTENDUS** : tous ceux ci-dessus, chacun causé par un geste
+nommé. **CHANGEMENTS INATTENDUS : aucun.**
+
+**Écarts assumés, comptables et non métier** : `state:verwaltung` 153 → 161
+(9 actes) puis les suppressions ; `plan:week:17.08-23.08.26` v237 → suivantes,
+**contenu identique au boot** ; `app:ui` v60 → 61 (sélecteur de langue,
+rendu à `de`) ; les cinq documents supprimés laissent leur `deletedAt`,
+comme les quinze suppressions antérieures de production — c'est ainsi que
+l'app supprime.

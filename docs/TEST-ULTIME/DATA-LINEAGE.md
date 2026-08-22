@@ -2012,3 +2012,27 @@ montre —, plus l'**avis** « Unterkunft-Vertrag beendet » du dépôt.
  - interprète unique : `fuhrpark/logic.js#fuehrerscheinStatus(akte, now)` → `{status, label, farbe, fahrbereit, tage}` — **ne porte PAS `gueltigBis`**
  - consommateurs mesurés : `FuehrerscheinPanel` (tableau + compteur) · `ZuordnungKarte` (chip + options + refus) · `FahrzeugProtokollSheet` (ligne d'entrée + bouton) · `repository` ×3 (les trois portes) · `App.jsx` l.3449 (chip de l'assistant) · `fahrgemeinschaft/logic.js#fahrbereitAm` / `#fuehrerscheinPruefen` — **le seul consommateur qui juge le permis AU JOUR DU TRAJET** et non aujourd'hui (audit G04)
  - ⚠ **deux règles pour le même fait** : la Fahrgemeinschaft ne refuse que le périmé, le Fuhrpark refuse aussi l'absent. **Divergence NON tranchée** → `FRAGEN-WILFRID` `Q10`.
+
+### Fait critique · « MITARBEITER NICHT PLANBAR » — 22.08.2026 (RETEST `P0`)
+
+ - **Autorité** : `verwaltung/logic.js#maPlanbar` (par TYPE, pas par
+   document) et son enveloppe `#nichtPlanbar`. Une seule règle, un seul
+   réglage (`#dokumentRegel`).
+ - **Écrivains** : le formulaire du `Unterlagenkasten` (dépôt / édition /
+   suppression) et les trois boutons de contrôle
+   (`✓ geprüft` · `? unklar` · `✕ ungültig`, ce dernier non joué). Chaque
+   acte écrit `state:verwaltung` + `state:eventlog` + `state:eventlog_archiv`
+   — mesuré : **9 versions consécutives 153 → 161**, verrou optimiste sans
+   trou.
+ - **Déclencheur** : aucun. Le fait est **recalculé à chaque rendu** par les
+   consommateurs — c'est pourquoi il ne peut pas diverger d'un écran à
+   l'autre, et pourquoi le `n°334` était un défaut de **nom**, jamais de
+   **valeur**.
+ - **Consommateurs prouvés à l'écran** : Verwaltung (liste + grille +
+   `LÄUFT DEMNÄCHST AB`), GF-Cockpit (tuile + digest), Teamleiter
+   (escalade), Lohn (blocage de la libération), Wochenplan
+   (`Planungsqualität`), assistant de planification (chip + panneau), porte
+   d'écriture `setP`.
+ - **Double autorité ? NON** — vérifié : `diagnose/logic.js` compte des
+   documents `status === "abgelaufen"`, pas des hommes. Deux faits
+   différents qui portaient le même nom ; le `n°334` a séparé les noms.

@@ -4083,3 +4083,28 @@ pas (`n°333`).
  - `fuehrerscheine[].privatAuto → Fahrgemeinschaft (conducteur candidat)` :
    Wortlaut 23.07 (11) et (113)(a) ; la colonne `AUTO` du tableau est relue
    `—` pour les 69, aucun `privatAuto` posé en production. Non joué.
+
+### Fait « un homme est planifiable » (RETEST `P0`, Wortlaut 165) — 22.08.2026
+
+Arêtes **établies par lecture de code ET mesure d'écran**, pas supposées :
+
+ - `app:stammdaten.dokumentRegel` → `verwaltung/logic.js#dokumentRegel` →
+   `#maPlanbar` — l'unique règle ; **écran Stammdaten**, radio `dokregel`.
+ - `ma_dokumente` + `dokumentTypen` → `#istVoraussetzung` + `#dokumentPruefung`
+   → `#maPlanbar` → `#nichtPlanbar` → **écran `Dokumente & Scheine`**
+   (`WER IST NICHT PLANBAR (n)`, grille MA × types, `LÄUFT DEMNÄCHST AB`).
+ - `#maPlanbar` → `einsatzsteuerung/logic.js#darfEingeplantWerden` (appel, pas
+   copie — le commentaire du code l'exige) → `#sperrText` → `#zellenRefusText`
+   → `legacy/App.jsx#setP` (l. 3107-3110) → **toast `⛔ … kann nicht
+   eingeplant werden`** et **retour avant `mut()`** : le refus n'écrit rien.
+ - `#darfEingeplantWerden` → `lib/planungsAssistent.js` (l. 335) → chip
+   **`🧠 Assistent: n · ⛔ m`** et panneau des écartés avec motifs.
+ - `#nichtPlanbar` → `TeamleiterBereich.jsx#useKennzahlen` →
+   `koordination/logic.js#eskalationen` → **ligne d'escalade du Teamleiter**
+   *(arête corrigée par le `n°334` : la clé porte enfin le nom du fait)*.
+ - `#nichtPlanbar` → `GfCockpit.jsx#useGfZahlen` → `digest.maNichtPlanbar` +
+   `kacheln.verwaltung.nichtPlanbar` → **Zahlen-Cockpit**.
+ - `#maPlanbar` → porte du **Lohn** → `🔒 Lohn-Freigabe gesperrt (…)`.
+ - **Arête ABSENTE, mesurée** : `darfEingeplantWerden` rend `unbekannt:true`
+   pour un nom libre — **aucun consommateur**. Nœud terminal sans lecteur
+   (`Q12`).

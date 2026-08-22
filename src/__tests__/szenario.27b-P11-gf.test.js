@@ -177,7 +177,8 @@ describe("C · « …et même des Mitarbeiter » — le dashboard MA", () => {
 // ============================================================
 describe("D · escalades & Überwachung générale", () => {
   it("D1 · les ROUGES passent toujours devant les oranges", () => {
-    const E = eskalationen({ lnAbgelehnt2x: [{ id: 1 }], bestaetigungOffen: 3, dokAbgelaufen: 1, kraftstoffOffen: 2 });
+    // n°334 : `maNichtPlanbar` — le fait compté est un nombre d'hommes.
+    const E = eskalationen({ lnAbgelehnt2x: [{ id: 1 }], bestaetigungOffen: 3, maNichtPlanbar: 1, kraftstoffOffen: 2 });
     const letzterRot = E.map((e) => e.schwere).lastIndexOf("rot");
     const ersterOrange = E.map((e) => e.schwere).indexOf("orange");
     expect(ersterOrange).toBeGreaterThan(letzterRot);

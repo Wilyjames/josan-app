@@ -1792,3 +1792,28 @@ cours, alors que le Wortlaut 23.07 (3) impose des Meldungen étagées **pour le
 TÜV** (2 mois / 1 mois / 1 semaine). Le permis n'a pas d'équivalent écrit.
 **Aucun `n<NNN>` nommé** : aucune clause ne l'exige, et inventer une règle de
 rappel serait décider à la place de Wilfrid. Posé ici comme **fait mesuré**.
+
+### Geste → effet · POSER UN NOM DANS UNE CELLULE DU PLAN — 22.08.2026
+
+`input.k2-in.cell[list=k2-manames]` (`onChange`) → `legacy/App.jsx#setP`
+(l. 3107) → `einsatzsteuerung/logic.js#zellenEntscheidung` →
+`namensPatch` (résout l'identité) → `personDerZelle` → `tuer(ma, funktion)`
+= `#darfEingeplantWerden` (documents jugés **à la date de la Schicht**) →
+**si refus** : `#zellenRefusText` → `toast(txt,"err")` puis **`return` —
+l'écriture n'a pas lieu** (prouvé au réseau : trois refus, zéro `PATCH`) ;
+**si accord** : `meldeEntfernt` / `schichtZuweisungNotif` →
+`mut()` → `PATCH plan:week:<semaine>` + `PATCH state:notifv2`.
+
+**Déclencheur vérifié présent** : la porte est appelée **à chaque frappe**
+(`onChange` par caractère), donc jamais contournable par un chemin qui
+« oublierait » de vérifier. Corollaire mesuré, à connaître : une saisie
+**lettre par lettre** ferait passer chaque préfixe comme **nom inconnu** ; la
+preuve du tick a donc été faite au geste de la liste déroulante (une seule
+notification de valeur complète), qui est le geste réel de l'écran.
+
+### Déclencheur ABSENT, constaté, **non tranché**
+
+Un nom libre accepté ne déclenche **rien** : ni chip, ni ligne dans
+`Planungsqualität`, ni notification. `unbekannt:true` existe et **aucun
+consommateur ne le lit**. Aucun `n<NNN>` nommé : décider qu'un inconnu doit
+être signalé ou refusé serait écrire une règle métier. → `Q12`.

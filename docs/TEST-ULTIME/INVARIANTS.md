@@ -3569,3 +3569,26 @@ le tick a montré que cela ne suffit pas : les surfaces d'écran composaient la
 **date** depuis le **statut**, qui ne la porte pas — une source unique pour le
 *motif* n'empêche pas deux lectures divergentes d'un *champ*. Assertion `⑧′`
 posée au banc.
+
+### RETEST `P0` (Wortlaut 165) — 22.08.2026
+
+ - **STATUS** ✅ — un même homme ne peut pas être « planifiable » ici et
+   « gesperrt » là **le même jour** : `(69)` en Verwaltung = `69` au
+   GF-Cockpit = `68 Dokument + 1 abwesend` chez l'assistant = refus de
+   `setP`. La seule surface divergente était un **libellé**, pas un état
+   (`n°334`). Les transitions sont tracées : dépôt → `(noch nicht
+   kontrolliert)` → contrôle → hors liste → retrait du contrôle →
+   `(unklar)`, chacune horodatée et signée à l'écran.
+ - **IDENTITY** ✅ — `T14-MA-C` garde une identité unique de la fiche
+   Verwaltung à la cellule du plan, à l'assistant et à la notification
+   d'affectation. Le `namensPatch` du `n°323` n'a pas eu à intervenir : le
+   nom posé est canonique.
+ - **SINGLE_SOURCE** ✅ *(rétabli par le `n°334`)* — le fait « nombre d'hommes
+   non planifiables » a **une** autorité (`nichtPlanbar`) et, désormais, **un**
+   nom (`maNichtPlanbar`) chez ses deux consommateurs. Le `dokAbgelaufen` du
+   module `diagnose` reste distinct **et l'est vraiment** : il compte des
+   documents dont `status === "abgelaufen"` — autre fait, autre source,
+   documenté comme tel.
+ - **TIME** — non touché : aucune heure n'a changé de destination. Le plan de
+   KW 34 est rendu au chiffre près (`45:00 h`).
+ - **MONEY** — non touché : `Lohn ≈ 256,75 €` avant et après.

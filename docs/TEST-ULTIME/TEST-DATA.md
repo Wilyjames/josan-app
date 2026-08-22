@@ -1408,3 +1408,23 @@ et `p-saat-alpha` / `p-saat-bravo` / `p-saat-delta` (résidus de semis `?saat=1`
 sans numéro). **Le worker n'efface pas de données** ; depuis le `n°333` elles
 sont **visibles et nommées** à l'écran (chip `4 EINTRÄGE OHNE MITARBEITER`,
 `title` = les quatre ids). Leur sort appartient au werksreset ou à Wilfrid.
+
+### Corrélation `P-L204-20260822-001` — RETEST `P0` (Wortlaut 165)
+
+| objet | où | état final |
+|---|---|---|
+| 5 documents `P-L204-DOK` sur `T14-MA-C` (un par type Pflicht) | Verwaltung ▸ Unterlagenkasten | **SUPPRIMÉS** par le chemin applicatif, compteur `5 → 0`, vérifié à l'écran |
+| `T14-MA-C` dans la cellule Sa 22.08 · `T18-BAU-KRANK` · `100 SI` | `plan:week:17.08-23.08.26` | **RETIRÉ**, cellule à `(offen)`, semaine à `45:00 h · 256,75 €` |
+| `T14-MA-C` dans la cellule Di 25.08 · `T19-BAU-URLAUB` | `plan:week:24.08-30.08.26` | **RETIRÉ** dans le tick |
+| `P-L204-KEIN-MITARBEITER` (nom libre, clause ⑤) | même cellule Sa 22.08 | **RETIRÉ** |
+| motif « P-L204 Kampagnenprobe … » sur le `? unklar` | `state:verwaltung` | parti avec le document supprimé |
+
+**Aucun objet `P-*` de ce tick ne survit.** Les objets armés d'autres ticks
+(`P-RETEST-L7-20260822-001` du 29.08 ; le témoin `T12-C · 3 ·
+Alex Nguefack` du 27.08) **n'ont pas été touchés** : ce tick n'a rien fait
+au magasin.
+
+**Nom libre trouvé en production (relevé de la clause ⑤, onze semaines)** :
+`P-TEST13-MA`, présent en `KW 09 · 01.03-07.03.27` et
+`KW 10 · 08.03-14.03.27` — objet de campagne d'un tick antérieur, **pas** un
+salarié. Aucun autre nom hors des 69.

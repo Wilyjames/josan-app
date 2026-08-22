@@ -115,7 +115,9 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter })
       kennzahlen, kacheln, stundenJeName,
       digest: {
         unbestaetigt: ub.badge || 0, belegeFehlen, dokAb: dokAb.length,
-        dokAbgelaufen: npl.length, baustellenMinus: minus, baustellenOhneErloes: ohneErloes, lnOffen: lnBil.ohneLn,
+        // n°334 : un seul nom pour ce fait, dans les DEUX cockpits — c'est
+        // le nombre d'hommes que la porte du planning refuse, pas de papiers.
+        maNichtPlanbar: npl.length, baustellenMinus: minus, baustellenOhneErloes: ohneErloes, lnOffen: lnBil.ohneLn,
         matUeberfaellig,
       },
     };
@@ -191,7 +193,7 @@ function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzerVorname
     { n: dg.unbestaetigt, ic: "🕒", text: "Schicht(en) nicht bestätigt", ziel: "unbest" },
     { n: dg.belegeFehlen, ic: "🧾", text: "Tankbeleg(e) fehlen", ziel: "fuel" },
     { n: dg.dokAb, ic: "📄", text: "Dokument(e) laufen bald ab", ziel: "dokumente" },
-    { n: dg.dokAbgelaufen, ic: "⛔", text: "Mitarbeiter nicht planbar", ziel: "dokumente" },
+    { n: dg.maNichtPlanbar, ic: "⛔", text: "Mitarbeiter nicht planbar", ziel: "dokumente" },
     { n: dg.lnOffen, ic: "✅", text: "Baustelle(n) ohne LN", ziel: "ln" },
     { n: dg.baustellenMinus, ic: "📉", text: "Baustelle(n) im Minus", ziel: "finanzen" },
     // n°46 : chercher une facture n'est pas analyser un déficit — deux lignes,

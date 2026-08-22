@@ -485,8 +485,40 @@ export function mitarbeiterDashboard({ mitarbeiter = [], stundenJeName = new Map
 //     que tout läuft reibungslos » ; escalades LN (2× rejeté) & Bestätigungen
 //     en retard (déjà signalées ailleurs, ici agrégées pour la coordination).
 // ============================================================
+// ============================================================
+//  TEST RETEST P0 (Wortlaut 165) · DÉFAUT n°334 — L'ESCALADE COMPTAIT DES
+//  HOMMES ET ANNONÇAIT DES PAPIERS PÉRIMÉS.
+//
+//  Mesuré en production le 22.08, écran Teamleiter ▸ Koordination :
+//
+//      📄 69 Dokument(e) abgelaufen → nicht planbar
+//
+//  Deux mensonges dans une seule ligne.
+//   · Le NOMBRE n'est pas un nombre de documents : `TeamleiterBereich`
+//     passe `npl.length`, c'est-à-dire la longueur de la liste rendue par
+//     `nichtPlanbar` — une liste de MITARBEITER. Le même 69 s'affiche au
+//     GF-Cockpit sous son vrai nom (« Mitarbeiter nicht planbar »).
+//   · Le MOTIF est faux. Le régime d'exploitation est `auch_fehlend` :
+//     des 69 bloqués, 68 n'ont AUCUN document au dossier (« fehlt ») et
+//     le dernier n'en a qu'un, valable, dont le contrôle a été retiré.
+//     Pas un seul document périmé dans toute la maison — l'écran
+//     Verwaltung, la porte du planning (`darfEingeplantWerden`) et la
+//     ligne du Lohn disent tous « fehlt / nicht kontrolliert ».
+//     Le Teamleiter, lui, part chercher des papiers expirés qui
+//     n'existent pas.
+//
+//  FAMILLE (ii) — une valeur qu'on lit sous un nom qui n'est pas le sien.
+//  Même forme que le n°309 (une tuile qui comptait autre chose que son
+//  titre) et le n°333 (un titre qui contredisait son propre corps).
+//
+//  Le paramètre porte désormais le nom du fait qu'il transporte, et le
+//  texte nomme les TROIS causes possibles, dans l'ordre où la Verwaltung
+//  les écrit. Le compte passe entre parenthèses À LA FIN : `tt` sait
+//  traduire « TITEL (3) » en gardant le nombre — la ligne devient donc
+//  lisible dans les six langues, ce qu'aucune de ses six sœurs n'est.
+// ============================================================
 export function eskalationen({ lnAbgelehnt2x = [], bestaetigungOffen = 0, belegeFehlen = 0,
-  dokAbgelaufen = 0, kraftstoffOffen = 0, todosUeberfaellig = 0, problemSchichten = [] } = {}) {
+  maNichtPlanbar = 0, kraftstoffOffen = 0, todosUeberfaellig = 0, problemSchichten = [] } = {}) {
   const E = [];
   const push = (schwere, ic, text, ziel) => E.push({ schwere, ic, text, ziel });
   // Test final 09.08 · S-075 : une Schicht en « Problem » est une escalade —
@@ -503,8 +535,10 @@ export function eskalationen({ lnAbgelehnt2x = [], bestaetigungOffen = 0, belege
     push("orange", "⛽", `${kraftstoffOffen} Kraftstoff-Anfrage(n) offen`, "fuel");
   if (num(belegeFehlen) > 0)
     push("orange", "🧾", `${belegeFehlen} Tankbeleg(e) fehlen`, "fuel");
-  if (num(dokAbgelaufen) > 0)
-    push("rot", "📄", `${dokAbgelaufen} Dokument(e) abgelaufen → nicht planbar`, "dokumente");
+  if (num(maNichtPlanbar) > 0)
+    push("rot", "⛔",
+      `Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht kontrolliert (${maNichtPlanbar})`,
+      "dokumente");
   if (num(todosUeberfaellig) > 0)
     push("rot", "⏰", `${todosUeberfaellig} Aufgabe(n) überfällig`, "todosall");
   const rang = { rot: 2, orange: 1 };

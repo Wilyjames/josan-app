@@ -267,7 +267,9 @@ describe("eskalationen", () => {
   it("agrège & trie par sévérité (rot avant orange)", () => {
     const E = eskalationen({
       lnAbgelehnt2x: [{ id: 1 }], bestaetigungOffen: 3, belegeFehlen: 2,
-      dokAbgelaufen: 1, kraftstoffOffen: 4, todosUeberfaellig: 2,
+      // n°334 : la clé porte le nom du fait — des MITARBEITER non planifiables,
+      // pas des documents périmés.
+      maNichtPlanbar: 1, kraftstoffOffen: 4, todosUeberfaellig: 2,
     });
     expect(E.length).toBe(6);
     expect(E[0].schwere).toBe("rot");

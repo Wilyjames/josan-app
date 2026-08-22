@@ -60,7 +60,9 @@ function useKennzahlen({ ko, week, lnState, mitarbeiter, einstellungen }) {
     const todosUeberfaellig = (ko.todos || []).filter((t) => istUeberfaellig(t)).length;
     return {
       kraftstoffOffen, belegeFehlen,
-      dokAbgelaufen: npl.length,
+      // n°334 : le fait transporté est un nombre d'HOMMES bloqués, pas de
+      // papiers périmés — `npl` est la liste rendue par `nichtPlanbar`.
+      maNichtPlanbar: npl.length,
       lnOffen: lnBil.ohneLn, lnAbgelehnt,
       todosUeberfaellig,
       // S-075 : les Schichten marquées « Problem » de la semaine affichée.
@@ -78,7 +80,7 @@ function KoordCockpit({ ko, kz, istErreichbar, goto }) {
   const tz = todoZusammenfassung(ko.todos);
   const esk = eskalationen({
     lnAbgelehnt2x: kz.lnAbgelehnt, bestaetigungOffen: 0,
-    belegeFehlen: kz.belegeFehlen, dokAbgelaufen: kz.dokAbgelaufen,
+    belegeFehlen: kz.belegeFehlen, maNichtPlanbar: kz.maNichtPlanbar,
     kraftstoffOffen: kz.kraftstoffOffen, todosUeberfaellig: kz.todosUeberfaellig,
     problemSchichten: kz.problemSchichten,
   });
