@@ -1817,3 +1817,31 @@ Un nom libre accepté ne déclenche **rien** : ni chip, ni ligne dans
 `Planungsqualität`, ni notification. `unbekannt:true` existe et **aucun
 consommateur ne le lit**. Aucun `n<NNN>` nommé : décider qu'un inconnu doit
 être signalé ou refusé serait écrire une règle métier. → `Q12`.
+
+## RETEST `P2` (22.08) — DÉPÔT D'UN DOCUMENT → LES QUATRE ÉCRANS
+
+```text
+geste   : Dokumente & Scheine ▸ Unterlagenkasten ▸ ＋ Dokument hinzufügen ▸ Speichern
+commande: verwaltung — enregistrement d'un maDokument (typId, ablaufAm, notiz)
+écriture: PATCH state:verwaltung 170 → 171 [200]
+          + state:eventlog 937, state:eventlog_archiv 341, state:notifv2 1034
+effets  : ① Verwaltung  LÄUFT DEMNÄCHST AB (0) → (1), la ligne nomme son statut
+          ② Diagnose    Abgelaufene Dokumente 0 → 1, en-tête « + 1 kritisch »
+          ③ GF tuile    Doku läuft ab 0 → 1
+          ④ GF digest   MORGEN-DIGEST (4) → (5), une ligne de plus
+          ⑤ notification `dokument_ablauf` priorité `hoch` (car abgelaufen)
+retour  : 🗑 → OK, löschen ⇒ PATCH state:verwaltung 171 → 172 [200] ; les cinq
+          effets reviennent à leur valeur de départ.
+```
+
+**AUCUN DÉCLENCHEUR MANQUANT SUR CE CHEMIN.** Les quatre écrans réagissent au
+même dépôt, dans le même rendu, sans rechargement. Le défaut du tick n'était
+pas un déclencheur absent : c'était **le mot** que le quatrième écran
+employait pour dire l'effet.
+
+**UNE PORTE QUI NE NOMME PAS SA CIBLE, MESURÉE ET NON POURSUIVIE.** La boîte
+de suppression dit `🗑 Dokument wirklich entfernen?` — ni le type, ni le
+porteur, ni la date d'expiration. L'effet est irréversible pour l'utilisateur
+(l'exemplaire part avec son `deletedAt`) et la question ne dit pas sur quoi
+elle porte. **Famille du `n°328`.** Ligne ouverte en file ; non traitée ce
+tick, qui portait déjà deux défauts sur un autre terrain.

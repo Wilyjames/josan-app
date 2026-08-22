@@ -192,7 +192,12 @@ function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzerVorname
   const digestPunkte = [
     { n: dg.unbestaetigt, ic: "🕒", text: "Schicht(en) nicht bestätigt", ziel: "unbest" },
     { n: dg.belegeFehlen, ic: "🧾", text: "Tankbeleg(e) fehlen", ziel: "fuel" },
-    { n: dg.dokAb, ic: "📄", text: "Dokument(e) laufen bald ab", ziel: "dokumente" },
+    // n°335 : `dokAb` est la LONGUEUR de `laeuftAbListe`, qui retient
+    // `status === "laeuft_ab"` ET `status === "abgelaufen"`. Un papier perime
+    // depuis 21 jours etait donc annonce au patron comme « laufen bald ab »,
+    // alors que l'ecran Diagnose, sur la MEME liste, le compte en
+    // « Abgelaufene Dokumente » et le classe KRITISCH. La ligne nomme les deux.
+    { n: dg.dokAb, ic: "📄", text: "Dokument(e) laufen ab oder sind abgelaufen", ziel: "dokumente" },
     { n: dg.maNichtPlanbar, ic: "⛔", text: "Mitarbeiter nicht planbar", ziel: "dokumente" },
     { n: dg.lnOffen, ic: "✅", text: "Baustelle(n) ohne LN", ziel: "ln" },
     { n: dg.baustellenMinus, ic: "📉", text: "Baustelle(n) im Minus", ziel: "finanzen" },

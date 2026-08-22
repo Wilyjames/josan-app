@@ -1428,3 +1428,22 @@ au magasin.
 `P-TEST13-MA`, présent en `KW 09 · 01.03-07.03.27` et
 `KW 10 · 08.03-14.03.27` — objet de campagne d'un tick antérieur, **pas** un
 salarié. Aucun autre nom hors des 69.
+
+
+## CORRÉLATION `P-L205-20260822-001` — RETEST `P2`, `n°335`, `n°336`
+
+| objet | où | identité réelle | état à la clôture |
+|---|---|---|---|
+| document `P-L205-DOK-ABGELAUFEN` | `state:verwaltung` · `maDokumente` | porteur `T14-MA-C` (id `qj97n7h`) · type `Prüfungsschein` (id `d59c5b45-1cf3-4a93-a100-c93ebdf8fa5c`, **non-Pflicht**) · ausgestellt `2025-08-01` · Ablauf `2026-08-01` | **SUPPRIMÉ** par la porte de l'application (`🗑 → OK, löschen`), `state:verwaltung` `171 → 172`. Porte son `deletedAt`, comme les quinze suppressions antérieures de production. |
+
+**Aucun autre objet créé.** Aucun type de document créé (le `Prüfungsschein`
+existait, il fait partie des six du `REGISTER`). Aucun Mitarbeiter créé.
+`WER IST NICHT PLANBAR (69)` identique avant et après — le choix d'un type
+**non-Pflicht** garantissait que la mesure n'entraîne pas la porte du
+planning, et c'est vérifié à l'écran, pas supposé.
+
+**Réglages touchés puis rendus** : langue de l'interface `de → fr → de`
+(quatre bascules, `app:ui` `62 → 65`) ; profil `Geschäftsführung ↔
+Administrator` (`state:dispoprofiles` `3491 → 3492`). Aucun réglage
+d'exploitation (régime `dokumentRegel`, liste des types, Pflicht) n'a été
+touché.

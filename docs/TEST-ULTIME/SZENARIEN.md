@@ -35575,3 +35575,342 @@ Les cinq documents `P-L204-DOK` ont été supprimés par le chemin applicatif
    `about:blank`) tant que j'ouvrais un **onglet neuf**. En **naviguant
    l'onglet 0** au lieu d'en créer un, la session a tenu tout le reste du tick.
    **C'est la sortie du piège documenté ; à réutiliser.**
+
+---
+
+## RETEST P2 · APRÈS `n°334` — LES DEUX COCKPITS QUI PORTENT « NICHT PLANBAR » · **CLOS le 22.08** (PASS-JOUÉ, **3 points / 3**)
+
+Ligne ouverte par le tick du `n°334` pour son minimum de revalidation. Jouée
+le 22.08.2026, profils **💼 Geschäftsführung** puis **👑 Administrator**,
+mesure sur `index-f4r_ElUu.js`, verdict des correctifs sur
+`index-Dsy2lSYh.js` (Version ID `c8c0a90b-e148-4a50-932f-263ad478920b`),
+corrélation `P-L205-20260822-001`. **Deux défauts nommés, `n°335` et
+`n°336`.** **Aucune réserve.**
+
+### (a) LE DIGEST MATINAL DE LA LEITUNG LIT BIEN `digest.maNichtPlanbar`
+
+Le `n°334` a renommé la clé dans les DEUX cockpits. Si le producteur et le
+lecteur avaient divergé d'un caractère, la ligne aurait **disparu en
+silence** : `digestPunkte` filtre sur `p.n > 0`, et `undefined > 0` est faux.
+Mesuré, écran `Zahlen-Cockpit` :
+
+```text
+MORGEN-DIGEST (4)
+Guten Morgen · Samstag, 22. August
+⛔ Heute zuerst: 69 Mitarbeiter nicht planbar
+🕒 4 Schicht(en) nicht bestätigt
+⛔ 69 Mitarbeiter nicht planbar
+✅ 6 Baustelle(n) ohne LN
+🧾 3 Baustelle(n) ohne erfassten Erlös (Rechnung fehlt)
+```
+
+**La preuve est discriminante, et elle l'est deux fois.** Le compte de
+l'en-tête est **`(4)`** : la ligne compte pour un, elle n'est donc pas
+tombée. Et la ligne de priorité `Heute zuerst` est calculée à part
+(`digestPunkte.slice().sort((a,b) => b.n - a.n)[0]`, `GfCockpit.jsx` l.240) :
+elle nomme le **69**, donc la VALEUR circule, pas seulement la ligne. Si la
+clé avait été cassée, l'en-tête aurait dit `(3)` et la priorité serait allée
+à `6 Baustelle(n) ohne LN`.
+
+**Troisième surface d'accord sur le même écran** : la tuile
+`🗂️ Verwaltung ⚠ nicht planbar: 69`, qui passe par un autre chemin
+(`abteilungsKacheln`, `GfCockpit.jsx` l.107). Et **quatrième**, l'écran
+`Koordination` atteint depuis le profil GF :
+
+```text
+ESKALATIONEN & RADAR (2)
+✅ 1 LN abgelehnt — Eskalation (Sakra nachfassen)
+⛔ Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht kontrolliert (69)
+```
+
+### (b) `dokAbgelaufen` DE L'ÉCRAN DIAGNOSE COMPTE ENCORE CE QU'IL ANNONCE — PROUVÉ PAR DIFFÉRENTIEL, PAS PAR UN ZÉRO AU REPOS
+
+`DiagnoseView.jsx` l.174 garde un `dokAbgelaufen` **volontairement non
+touché** par le `n°334` : même mot, autre fait — de VRAIS documents périmés.
+Un `0` immobile ne prouve rien : une carte câblée sur une constante afficherait
+`0` elle aussi. La condition a donc été **basculée**.
+
+**ÉTAT A** — `System-Health / Diagnose`, profil Administrator :
+
+```text
+WARNUNGEN ALLER BEREICHE
+0  Fehlende Belege (Kraftstoff)
+0  Dokumente/Scheine laufen ab
+0  Abgelaufene Dokumente
+6  Leistungsnachweise offen
+4  Schichten nicht bestätigt
+1  Anträge offen
+🔴 Kritische Punkte vorhanden — 2 Fehler · 11 Warnungen · Speicher 18%
+```
+
+Concordant sur deux autres surfaces : Verwaltung `⏳ LÄUFT DEMNÄCHST AB (0)`
+(« Kein Dokument in der Warnfenster-Zone (J-30/J-7) ») et GF
+`🗂️ Verwaltung • Doku läuft ab: 0` — c'est-à-dire `laeuftAbListe` VIDE, donc
+`dokAblauf` et `dokAbgelaufen` tous deux à zéro par construction.
+
+**ACTION** — dépôt d'UNE pièce de campagne, chemin applicatif réel
+(`Dokumente & Scheine ▸ Unterlagenkasten ▸ ＋ Dokument hinzufügen`) sur le
+Mitarbeiter de campagne `T14-MA-C` (`🧩 Funktionen: keine`, dossier vide) :
+type **`Prüfungsschein`** — **le seul des six qui n'est PAS `⚠ Pflicht`**, ce
+qui isole la mesure — délivré le `01.08.25`, expirant le **`01.08.26`**,
+notice `P-L205-DOK-ABGELAUFEN`. Une seule écriture au réseau :
+`PATCH state:verwaltung version=eq.171 [200]`, plus l'`eventlog` et le
+`notifv2` de sa trace.
+
+**ÉTAT B** — les trois surfaces bougent, chacune dans SON vocabulaire :
+
+```text
+Verwaltung  ⏳ LÄUFT DEMNÄCHST AB (1)
+            📄 Prüfungsschein · ABGELAUFEN · 21 TAGE ÜBERFÄLLIG
+            👤 T14-MA-C · 📅 bis 01.08.26
+Diagnose    Dokumente/Scheine laufen ab : 0
+            Abgelaufene Dokumente       : 1
+            🔴 2 Fehler · 1 kritisch · 11 Warnungen · Speicher 18%
+```
+
+**La carte compte exactement ce qu'elle annonce** : `0 → 1` sur
+`Abgelaufene Dokumente`, et **`0` reste `0`** sur « laufen ab » — la
+séparation des deux statuts est réelle, pas décorative. Le segment
+**`· 1 kritisch ·`** apparaît dans l'en-tête, et les `11 Warnungen` ne
+bougent pas : le critique se compte à part, sans être compté deux fois — la
+règle du `n°172` tient.
+
+**RETOUR À A** — suppression par la porte de l'application (boîte
+`🗑 Dokument wirklich entfernen? → OK, löschen`), une seule écriture
+`PATCH state:verwaltung version=eq.172 [200]` : Verwaltung
+`LÄUFT DEMNÄCHST AB (0)`, `T14-MA-C · Noch keine Dokumente`, Diagnose
+`Abgelaufene Dokumente 0` et l'en-tête revenu à `2 Fehler · 11 Warnungen`.
+`WER IST NICHT PLANBAR (69)` **n'a pas bougé d'une unité de bout en bout** —
+l'isolement par le type non-Pflicht a tenu.
+
+### (c) LES ESCALADES SŒURS RESTENT INTRADUISIBLES — CONSTAT MESURÉ, PAS DÉFAUT
+
+Écran `Koordination` basculé en **`fr`** au sélecteur d'en-tête. Le cadre est
+bien français (`ESCALADES ET RADAR (2)`, `Ouvrir`), ce qui rend la mesure
+sans ambiguïté :
+
+```text
+✅ 1 LN abgelehnt — Eskalation (Sakra nachfassen)                                     ← ALLEMAND
+⛔ Collaborateur non planifiable — justificatif manquant, expire ou non controle (69)  ← traduit
+```
+
+La ligne du `n°334` traduit **et garde son compte** ; sa sœur reste
+allemande. La cause est structurelle : `eskalationen` construit six phrases
+**interpolées** (`` `${n} LN abgelehnt — …` ``), et `tt` ne sait pas
+remplacer un nombre à l'intérieur d'une clé. **Une seule des six est rendue
+aujourd'hui** (les cinq autres ont un compteur à zéro) ; les cinq restantes
+sont donc nommées **par lecture de la source**, pas revendiquées comme
+mesurées. **Aucune ligne de code touchée sur ce point** — le corriger
+demanderait de refondre la forme des six, ce que la file n'a pas demandé.
+
+---
+
+## DÉFAUT `n°335` — LE COCKPIT DU PATRON ANNONÇAIT « BALD AB » UN PAPIER PÉRIMÉ DEPUIS TROIS SEMAINES
+
+Trouvé **pendant** le différentiel du point (b), sur l'écran même que le
+point (a) devait vérifier. À l'état B, les trois lecteurs de la MÊME liste
+ne disaient pas la même chose :
+
+| écran | ce qu'il montre | honnête ? |
+|---|---|---|
+| Verwaltung | `LÄUFT DEMNÄCHST AB (1)` + `ABGELAUFEN · 21 TAGE ÜBERFÄLLIG` | oui — chaque ligne porte son statut |
+| Diagnose | `laufen ab : 0` · `Abgelaufene : 1` · `1 kritisch` | oui — et plus fin |
+| **GF-Cockpit** | **`📄 1 Dokument(e) laufen bald ab`** et **`⚠ Doku läuft ab: 1`** | **non — compte NU, aucun recours** |
+
+`dokAb` est la **longueur** de `laeuftAbListe`, dont l'en-tête de fonction
+dit lui-même « documents `laeuft_ab` (+ `abgelaufen`) ». Le GF est le
+**seul** des trois à n'afficher qu'un nombre sans le détail : le lecteur n'a
+aucun moyen de voir que le « bientôt » est un « depuis trois semaines ». Et
+il le rétrécit **dans le sens qui rassure** — la Diagnose, sur la même
+donnée, crie `KRITISCH`.
+
+**FAMILLE (ii)** — une valeur lue sous un nom qui n'est pas le sien. Même
+forme que le `n°334`, sur le **même composant**, à un tick d'intervalle.
+
+**CORRECTIF** — les deux étiquettes nomment les deux états, forme du
+`n°334` (chaîne statique, compte hors de la chaîne, donc traduisible) :
+
+ - `koordination/logic.js` l.403 : `Doku läuft ab` → **`Doku läuft ab / abgelaufen`**
+ - `GfCockpit.jsx` l.195 : `Dokument(e) laufen bald ab` → **`Dokument(e) laufen ab oder sind abgelaufen`**
+
+**DÉCISION — la clé `dokLaeuftAb` N'EST PAS renommée.** *Motif* : contrairement
+au `n°334`, elle est aussi la clé d'un `kennzahlen` de **Bericht persisté**
+(`koordination/repository.js` l.340), et `GfCockpit.jsx` l.372 **imprime la
+clé brute à l'écran** (`Object.entries(b.kennzahlen)`). La renommer
+orphelinerait les rapports déjà enregistrés en production pour un gain
+cosmétique. Le défaut est ce que l'humain **lit**.
+
+**BALAYAGE DE FAMILLE — les cinq lecteurs de `laeuftAbListe`, un par un.**
+`DiagnoseView` sépare les deux statuts. `TodoEcke` + `todo/logic.js` l.238
+titrent `Dokument abgelaufen` vs `Dokument läuft ab`. `VerwaltungBereich`
+l.74-81 envoie la notification en priorité **`hoch`** si périmé, `wichtig`
+sinon. **Trois surfaces déjà justes, aucune à corriger.** La quatrième, la
+liste de la Verwaltung, porte un **titre large** — mais chaque ligne nomme
+son propre statut une ligne plus bas, mesuré ce jour. **Laissée telle
+quelle, et dit** : renommer une section que Wilfrid connaît par son nom
+n'est pas une décision d'implémentation.
+
+**VERDICT À L'ÉCRAN, `index-Dsy2lSYh.js`, sur la MÊME pièce, les mêmes 21 jours :**
+
+```text
+MORGEN-DIGEST (5)
+📄 1 Dokument(e) laufen ab oder sind abgelaufen
+🗂️ Verwaltung  ⚠ Doku läuft ab / abgelaufen: 1
+```
+
+et au retour à l'état A, `MORGEN-DIGEST (4)` sans la ligne, tuile
+`• Doku läuft ab / abgelaufen: 0`, alarme éteinte.
+
+---
+
+## DÉFAUT `n°336` — LE DIGEST DE LA DIRECTION PARLE ALLEMAND EN FRANÇAIS, ET LE GARDIEN NE POUVAIT PAS LE VOIR
+
+Écran `Zahlen-Cockpit` basculé en **`fr`**. Le cadre est traduit — `RÉSUMÉ DU
+MATIN`, `Bonjour`, `Premier aujourd'hui`, `Ouvrir` — et **deux des quatre
+lignes rendues ce jour restent allemandes** :
+
+```text
+RÉSUMÉ DU MATIN (4)
+⛔ Premier aujourd'hui: 69 Collaborateurs non planifiables      ← traduit
+🕒 4 Schicht(en) nicht bestätigt                                ← ALLEMAND
+⛔ 69 Collaborateurs non planifiables                            ← traduit
+✅ 6 Baustelle(n) ohne LN                                        ← ALLEMAND
+🧾 3 Chantier(s) sans recette enregistrée (facture manquante)     ← traduit
+🗂️ Verwaltung  ⚠ nicht planbar: 69      ← ALLEMAND
+⛽ Carburant   • offene Anfragen: 0      ← ALLEMAND
+```
+
+**Relevé mécanique** : sur les **huit** lignes possibles du digest, **six**
+n'ont **aucune** entrée dans les cinq langues ; seules `Mitarbeiter nicht
+planbar` (posée la veille par le `n°334`) et `Baustelle(n) ohne erfassten
+Erlös (Rechnung fehlt)` en ont. Plus **quatre** libellés de
+`koordination/logic.js`.
+
+**PRÉCISION APPORTÉE EN COURS DE TICK, PARCE QUE LA PREMIÈRE MESURE ÉTAIT
+TROP COURTE.** La maison a **DEUX** dictionnaires : `i18n.auto.js` (généré)
+et `i18n.js` (écrit à la main), et le second est appliqué **APRÈS** le merge
+du premier (`i18n.js` l.2117), donc il **gagne**. Ma première sonde ne lisait
+que `i18n.auto.js`. Re-mesuré sur les deux : **huit des neuf clés n'avaient
+d'entrée nulle part** ; la neuvième, `in Bearbeitung`, était traduite **en
+français seulement** (`i18n.js` l.2236, « en cours de traitement ») et
+manquait en `en`, `tr`, `pl`, `ro`.
+
+**ET LÀ, UN GARDIEN DE LA MAISON M'A REPRIS — ET IL AVAIT RAISON.** Ma
+première réaction a été de **retirer** l'entrée française en double (« en
+cours » contre « en cours de traitement »). La suite est passée au rouge sur
+`i18n.doublons.test.js` : « **les cinq langues portent le MÊME jeu de
+clés** ». Retirer une clé d'une seule langue casse cette symétrie, qui est
+elle-même le garde-fou d'un défaut réel du 11.08 (cent clés dupliquées, dont
+cinquante-six mortes à l'affichage). L'entrée française est donc **remise, au
+mot de la maison** — « en cours de traitement », identique à `i18n.js` : le
+jeu de clés reste symétrique et il n'existe **qu'une seule** formulation
+française. **45 entrées.** Le tick a été corrigé par un banc, et c'est écrit
+plutôt que lissé.
+
+**LA CAUSE N'EST PAS UN OUBLI, C'EST LE GARDIEN.** Le banc
+`src/__tests__/i18n.coverage.test.js` promet, pour chacune des cinq langues,
+que « chaque clé d'interface possède une traduction ». **Il est vert.** Il ne
+voit pourtant aucune de ces chaînes, pour deux raisons structurelles :
+
+ - il ne lit que les fichiers **`.jsx`** (`fichiersJsx`) — or les quatre
+   libellés de tuile vivent dans `koordination/logic.js`, un **`.js`** ;
+ - il ne retient que **`tt("littéral")`** (visiteur `CallExpression`,
+   `arguments[0].type === "StringLiteral"`) — or le cockpit range ses chaînes
+   dans un tableau puis rend **`tt(p.text)`** et **`tt(m.label)`** : des
+   **variables**, invisibles à son AST.
+
+**FAMILLE (ii)** — une valeur que personne ne lit. Les chaînes SONT des
+chaînes d'interface ; le seul lecteur chargé de les vérifier ne peut pas les
+atteindre, et son silence se lit comme une approbation.
+
+**CORRECTIF** — neuf clés × cinq langues = **45 entrées**, vocabulaire aligné
+sur celui déjà en place (`Schicht → service`, `Baustelle → chantier`,
+`Tankbeleg → reçu de carburant`, `überfällig → en retard`, `LN` gardé tel
+quel dans les six langues). Et le trou est fermé **autrement** que par une
+relecture de source : le banc `n°336` **appelle** les fonctions exportées sur
+leur **domaine entier** (`TODO_STATUS`, `TODO_PRIO`, `TODO_QUELLE`,
+`ZIEL_STATUS`, les huit tuiles) et exige une traduction pour chaque libellé
+qu'elles peuvent émettre. Aucune analyse syntaxique, aucun faux positif, et
+il reste vrai quand le code évolue.
+
+**UN FAUX ROUGE DÉBUSQUÉ, ET LE BANC CORRIGÉ, PAS AFFAIBLI.** La première
+écriture testait « traduit » par « la chaîne diffère ». Le banc est passé au
+rouge sur la priorité **`Info`** — qui s'écrit « Info » en `fr`, `en`, `pl` et
+`ro`. Le dictionnaire **porte** la clé ; sa valeur est simplement identique.
+Le critère est devenu la **présence de la clé** (celui de `i18n.coverage`),
+avec le repli « traduction réellement différente » pour les chaînes rangées à
+la main dans `i18n.js`. **Un artefact de méthode n'est pas un défaut de
+l'application.**
+
+**VERDICT À L'ÉCRAN, `index-Dsy2lSYh.js`, en `fr` :**
+
+```text
+RÉSUMÉ DU MATIN (5)
+⛔ Premier aujourd'hui: 69 Collaborateurs non planifiables
+🕒 4 Service(s) non confirmé(s)
+📄 1 Document(s) arrivant à expiration ou déjà périmé(s)
+⛔ 69 Collaborateurs non planifiables
+✅ 6 Chantier(s) sans LN
+🧾 3 Chantier(s) sans recette enregistrée (facture manquante)
+🗂️ Administration  ⚠ non planifiable: 69 · ⚠ Document expirant / périmé: 1
+⛽ Carburant       • demandes ouvertes: 0
+```
+
+**Balayage mécanique du reste d'allemand sur toute la page** : il en reste
+**un seul**, `Schichten`, et il a son motif écrit (ci-dessous). L'écran est
+passé de **six** fragments allemands à **un**.
+
+**ET DEUX CLÉS DE PLUS PROUVÉES À L'ÉCRAN, SANS RIEN FABRIQUER.** Le filtre
+de `Toutes les tâches` (`TeamleiterBereich.jsx` l.383) rend les **huit**
+`TODO_STATUS` en permanence, quel que soit l'état des données. Lu en `fr` :
+
+```text
+tous statuts · en attente · attribué · en cours de traitement · bloqué ·
+fait · contrôlé · annulé · rejeté
+```
+
+`bloqué` est l'entrée neuve de ce tick ; `en cours de traitement` est celle
+de la maison, **inchangée** — les deux libellés que je n'avais lus que dans
+le code sont donc désormais **mesurés à l'écran**.
+
+---
+
+## CE QUE J'AI MESURÉ ET DÉLIBÉRÉMENT LAISSÉ — avec le motif
+
+ - **`haupt` des tuiles (`3 Schichten`)** — double empêchement, mesuré :
+   la chaîne est **interpolée** (`` `${num(ez.schichten)} Schichten` ``,
+   `koordination/logic.js` l.367) **et** le composant la rend **sans `tt`**
+   (`{c.haupt}`, `GfCockpit.jsx` l.282). Même limite structurelle que les six
+   escalades sœurs. Le banc `n°336` ⑧ **constate** les deux faits pour que la
+   régression soit visible le jour où quelqu'un croira l'avoir traduite.
+ - **Le titre `LÄUFT DEMNÄCHST AB` de la Verwaltung** — plus large que ce
+   qu'il annonce, comme le GF ; mais chaque ligne porte son propre statut
+   juste dessous, ce qui a été **mesuré ce jour**. Renommer une section que
+   Wilfrid connaît par son nom n'est pas à moi.
+ - **184 chaînes `label|text|titel` sans traduction complète** dans tout
+   `src/modules` + `src/lib`, comptées par balayage grossier. **La plupart
+   sont des données de démonstration** (`repository.js` : messages de chat,
+   rapports témoins) qui ne sont pas de l'interface. Élargir le gardien à
+   l'aveugle fabriquerait des faux défauts en masse. **Ce tick ferme les DEUX
+   structures prouvées à l'écran et laisse le reste OUVERT en file** — le
+   chiffre est écrit pour que personne ne croie le sujet clos.
+ - **La boîte de suppression d'un document ne nomme pas sa cible** :
+   `🗑 Dokument wirklich entfernen?` — ni le type, ni le porteur, ni la date.
+   Observation faite au retour à l'état A, **famille du `n°328`**. Non
+   poursuivie ce tick : elle demande son propre balayage de famille. Ligne
+   ouverte en file.
+
+## CE QUE JE N'AI PAS PROUVÉ, ET QUE JE NE REVENDIQUE PAS
+
+ - **Les cinq escalades sœurs non rendues** (compteurs à zéro aujourd'hui)
+   sont nommées **par la source**, pas mesurées à l'écran. Une seule l'a été.
+ - **Le régime `nur_abgelaufen`** n'entre pas dans ce tick.
+ - **L'autorité de la règle des six langues est le CONTRAT de campagne
+   (§ I18N), pas le Wortlaut.** Le passage le plus proche
+   (`ANFORDERUNGEN-WORTLAUT.md` l.2998, « motif visible dans sa langue »)
+   concerne **l'écran de refus du Sakra**, pas le digest de la Leitung : il
+   est **cité, non revendiqué**. Aucune ligne `COVERED` n'est ajoutée à
+   `WORTLAUT-COVERAGE` pour le `n°336`.
+ - **Les autres langues que `fr`** ne sont pas allées à l'écran : les 45
+   entrées sont posées et le banc les exige, mais seul le français a été
+   **lu en production**. Dit comme tel.

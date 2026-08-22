@@ -4108,3 +4108,42 @@ Arêtes **établies par lecture de code ET mesure d'écran**, pas supposées :
  - **Arête ABSENTE, mesurée** : `darfEingeplantWerden` rend `unbekannt:true`
    pour un nom libre — **aucun consommateur**. Nœud terminal sans lecteur
    (`Q12`).
+
+## RETEST `P2` (22.08) — `laeuftAbListe`, UNE LISTE POUR CINQ LECTEURS
+
+```text
+verwaltung/logic.js#laeuftAbListe   (retient status ∈ {laeuft_ab, abgelaufen},
+                                     un exemplaire par personne|type, le plus loin)
+   ├─→ DiagnoseView.jsx l.173/174 ──→ diagnose/logic.js#anomalienKarten
+   │      ├─ "Dokumente/Scheine laufen ab"  (status ≠ abgelaufen)      → WARN
+   │      └─ "Abgelaufene Dokumente"        (status = abgelaufen)      → KRITISCH
+   ├─→ TodoEcke.jsx l.90 ──→ todo/logic.js l.238
+   │      "Dokument abgelaufen" | "Dokument läuft ab"                  → honnete
+   ├─→ VerwaltungBereich.jsx l.72 (notifications)
+   │      prioritaet "hoch" si abgelaufen, sinon "wichtig"             → honnete
+   ├─→ VerwaltungBereich.jsx l.87 (liste a l ecran)
+   │      titre large, mais chaque ligne porte son statut              → mesure
+   └─→ GfCockpit.jsx l.94 `dokAb` ──→ digest l.195 ET tuile (logic.js l.403)
+          compte NU, sans detail                                       → `n°335`
+```
+
+ - **Arête neuve** : `koordination/logic.js#abteilungsKacheln` → **un seul**
+   consommateur, `GfCockpit.jsx` l.103. Vérifié par balayage : aucune autre
+   surface ne rend ces tuiles.
+ - **Arête neuve** : `koordination/logic.js#statusInfo` →
+   `TeamleiterBereich.jsx` l.212 / 265 / **383** (le filtre rend les huit
+   `TODO_STATUS` en permanence — porte d'observation sans fabrication de
+   données). ⚠ `statusInfo` est un nom porté par **quatre modules
+   différents** (`koordination`, `fuhrpark`, `antraege`, `kraftstoff`) : le
+   banc `n°336` ne couvre que celui de `koordination`.
+ - **Arête MANQUANTE, mesurée** : `GfCockpit.jsx` l.282 rend `{c.haupt}`
+   **sans passer par `tt`** — le chiffre principal des huit tuiles n'a
+   aucun chemin vers le dictionnaire.
+ - **Arête MANQUANTE, mesurée** : `src/__tests__/i18n.coverage.test.js`
+   → **ne rejoint pas** `koordination/logic.js` (fichier `.js`) ni les
+   chaînes rendues par `tt(variable)`. Le gardien et les libellés du cockpit
+   ne se rencontrent nulle part. C'est la cause du `n°336`.
+ - **Deux dictionnaires, un ordre** : `i18n.auto.js` (généré) est fusionné
+   dans `I18N` à `i18n.js` l.2117 ; les blocs `Object.assign` **postérieurs**
+   de `i18n.js` **écrasent** l'auto. Une clé peut donc exister dans l'auto et
+   ne jamais s'afficher.

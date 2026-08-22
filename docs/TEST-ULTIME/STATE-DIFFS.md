@@ -6074,3 +6074,52 @@ nommé. **CHANGEMENTS INATTENDUS : aucun.**
 rendu à `de`) ; les cinq documents supprimés laissent leur `deletedAt`,
 comme les quinze suppressions antérieures de production — c'est ainsi que
 l'app supprime.
+
+---
+
+## RETEST `P2` (22.08) — DIFFÉRENTIEL `Abgelaufene Dokumente`, CORRÉLATION `P-L205-20260822-001`
+
+**BEFORE (A)** — `index-f4r_ElUu.js`, profil Administrator.
+
+| surface | valeur |
+|---|---|
+| Diagnose · `Dokumente/Scheine laufen ab` | `0` |
+| Diagnose · `Abgelaufene Dokumente` | `0` |
+| Diagnose · en-tête | `2 Fehler · 11 Warnungen · Speicher 18%` |
+| Verwaltung · `LÄUFT DEMNÄCHST AB` | `(0)` |
+| Verwaltung · `WER IST NICHT PLANBAR` | `(69)` |
+| GF · tuile Verwaltung | `• Doku läuft ab: 0` |
+| GF · `MORGEN-DIGEST` | `(4)` |
+| `state:verwaltung` | version `170` |
+
+**ACTION** — `Dokumente & Scheine ▸ Unterlagenkasten (T14-MA-C) ▸ ＋ Dokument
+hinzufügen` : type `Prüfungsschein` (non-Pflicht), ausgestellt `01.08.25`,
+Ablauf `01.08.26`, Notiz `P-L205-DOK-ABGELAUFEN`.
+
+**AFTER (B)**
+
+| surface | valeur | attendu ? |
+|---|---|---|
+| Diagnose · `laufen ab` | `0` | **oui — le périmé n'est pas « bientôt »** |
+| Diagnose · `Abgelaufene Dokumente` | `1` | oui |
+| Diagnose · en-tête | `2 Fehler · **1 kritisch** · 11 Warnungen` | oui — `n°172` |
+| Verwaltung · `LÄUFT DEMNÄCHST AB` | `(1)` + `ABGELAUFEN · 21 TAGE ÜBERFÄLLIG` | oui |
+| Verwaltung · `NICHT PLANBAR` | `(69)` | oui — type non-Pflicht, isolement tenu |
+| GF · tuile | `⚠ Doku läuft ab: 1` | **NON — `n°335`** |
+| GF · digest | `📄 1 Dokument(e) laufen bald ab` | **NON — `n°335`** |
+| `state:verwaltung` | `171` | oui |
+
+**CHANGEMENTS INATTENDUS** — **aucun sur les valeurs**. Les deux lignes
+marquées NON ne sont pas un changement d'état : ce sont **deux étiquettes qui
+ne nomment pas le fait qu'elles portent**, découvertes par ce différentiel et
+nommées `n°335`.
+
+**RETOUR À A** — suppression par `🗑 → OK, löschen` : **toutes** les valeurs
+du tableau A reviennent identiques, `state:verwaltung` `171 → 172`. Réseau du
+tick : `PATCH state:verwaltung` ×2 (`171`, `172`), `state:eventlog` ×2,
+`state:eventlog_archiv` ×2, `state:notifv2` ×1, `app:ui` ×4 (mes bascules de
+langue), `state:dispoprofiles` ×2 (mes bascules de profil). **Aucune autre
+écriture. 1 899 puis 957 requêtes, TOUTES en `200`.**
+
+**AUCUN OBJET `P-*` DE CE TICK NE SURVIT** — le document porte son
+`deletedAt`, comme toute suppression de l'application.

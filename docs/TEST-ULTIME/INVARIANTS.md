@@ -3592,3 +3592,25 @@ posée au banc.
  - **TIME** — non touché : aucune heure n'a changé de destination. Le plan de
    KW 34 est rendu au chiffre près (`45:00 h`).
  - **MONEY** — non touché : `Lohn ≈ 256,75 €` avant et après.
+
+## RETEST `P2` · `n°335` · `n°336` (22.08)
+
+ - **STATUS** — éprouvé, et c'est l'invariant du tick. Un document a **un**
+   statut (`gueltig` · `laeuft_ab` · `abgelaufen` · `unbefristet`,
+   `verwaltung/logic.js#dokumentStatus`). Le même document ne peut pas être
+   « périmé » sur un écran et « bientôt périmé » sur un autre : c'était le
+   `n°335`. Après correctif, les cinq lecteurs de `laeuftAbListe` disent tous
+   la même chose, chacun dans sa granularité — Diagnose sépare, la Verwaltung
+   détaille ligne à ligne, le GF annonce l'union **et le dit**.
+ - **SINGLE_SOURCE** — tenu et renforcé : `laeuftAbListe` reste l'unique
+   autorité du fait « document en fin de vie ». Aucun écran ne recalcule la
+   règle ; le `n°335` n'était pas un second calcul, c'était un mauvais nom
+   sur le résultat du seul calcul. Vérifié par balayage des cinq
+   consommateurs.
+ - **IDENTITY** — non touché : `WER IST NICHT PLANBAR (69)` immobile de bout
+   en bout du différentiel ; le porteur du document de campagne
+   (`T14-MA-C`) est nommé pareil sur les trois écrans.
+ - **MONEY** — non touché : `3108,00 €` de Verwaltung, `660,00 €` de Lohn,
+   `-3768,00 €` de bénéfice, identiques en A et au retour à A.
+ - **TIME** — non touché : aucune heure, aucune Schicht n'entre dans ce tick.
+ - **MATERIAL** — non touché.

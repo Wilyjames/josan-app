@@ -400,7 +400,12 @@ export function abteilungsKacheln(d = {}) {
     haupt: euro(num(vw.kosten)),
     metriken: [
       { label: "nicht planbar", wert: num(vw.nichtPlanbar), alarm: num(vw.nichtPlanbar) > 0 },
-      { label: "Doku läuft ab", wert: num(vw.dokLaeuftAb), alarm: num(vw.dokLaeuftAb) > 0 },
+      // n°335 : ce compte est celui de `laeuftAbListe`, dont l'en-tete de la
+      // fonction dit lui-meme « documents laeuft_ab (+ abgelaufen) ». Il
+      // contient donc les papiers DEJA PERIMES, que l'ecran Diagnose classe
+      // KRITISCH. L'etiquette nomme les DEUX etats, comme la ligne du n°334
+      // nomme ses trois causes.
+      { label: "Doku läuft ab / abgelaufen", wert: num(vw.dokLaeuftAb), alarm: num(vw.dokLaeuftAb) > 0 },
     ],
     farbe: chip(num(vw.nichtPlanbar) + num(vw.dokLaeuftAb)),
   });

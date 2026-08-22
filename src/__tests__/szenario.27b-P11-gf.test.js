@@ -252,7 +252,10 @@ describe("E · les Kacheln en détail — toutes les données remontent", () => 
   it("E4 · Verwaltung : coûts + nicht planbar + docs qui expirent", () => {
     const k = abteilungsKacheln({ verwaltung: { kosten: 300, nichtPlanbar: 1, dokLaeuftAb: 4 } })
       .find((x) => x.rolle === "verwaltung");
-    expect(k.metriken.find((m) => m.label === "Doku läuft ab").wert).toBe(4);
+    // n°335 : l'etiquette nomme desormais les DEUX etats que le compte
+    // transporte — `laeuftAbListe` rend `laeuft_ab` ET `abgelaufen`. La cle
+    // change, l'assertion reste : c'est bien 4 que la tuile doit afficher.
+    expect(k.metriken.find((m) => m.label === "Doku läuft ab / abgelaufen").wert).toBe(4);
     expect(k.farbe).toBe("rot");
   });
   it("E5 · Lohn : somme + effectif + Netto-Stunden — jamais d'alarme inventée", () => {

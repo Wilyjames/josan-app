@@ -2036,3 +2036,47 @@ montre —, plus l'**avis** « Unterkunft-Vertrag beendet » du dépôt.
  - **Double autorité ? NON** — vérifié : `diagnose/logic.js` compte des
    documents `status === "abgelaufen"`, pas des hommes. Deux faits
    différents qui portaient le même nom ; le `n°334` a séparé les noms.
+
+## FAIT — « DOCUMENT EN FIN DE VIE » (RETEST `P2`, 22.08)
+
+ - **Autorité unique** : `verwaltung/logic.js#laeuftAbListe(maDokumente,
+   dokumentTypen, mitarbeiter, now)`. Retient **un exemplaire par
+   `personne|type`** — celui dont la couverture va le plus loin (`n°180`) —
+   puis ne garde que `status ∈ {laeuft_ab, abgelaufen}`.
+ - **Écrivain** : le dépôt d'un document (`Dokumente & Scheine ▸
+   Unterlagenkasten ▸ ＋ Dokument hinzufügen`) → `state:verwaltung`.
+ - **Déclencheur** : rendu de chaque écran consommateur (aucun événement
+   asynchrone) + la notification `dokument_ablauf` de `VerwaltungBereich.jsx`
+   l.75.
+ - **Consommateurs, et ce que chacun montre** :
+   `DiagnoseView` → **deux** compteurs séparés (`laufen ab` / `abgelaufen`,
+   ce dernier `KRITISCH`) · `TodoEcke`/`todo` → deux titres · `VerwaltungBereich`
+   → une liste détaillée + deux priorités de notification · `GfCockpit` →
+   **un** compte, l'union — désormais nommée comme telle (`n°335`).
+ - **Double autorité ? NON** — mesuré par différentiel : les quatre surfaces
+   bougent ensemble à partir d'UN seul dépôt (`0 → 1`), et reviennent
+   ensemble. Le GF n'a jamais recalculé la règle : il lit `dokAb =
+   laeuftAbListe(...).length`. Le défaut était **le nom du résultat**, pas un
+   second calcul.
+ - **À NE PAS CONFONDRE** : `dokLaeuftAb` est aussi une clé de `kennzahlen`
+   dans un **Bericht persisté** (`koordination/repository.js` l.340),
+   imprimée **telle quelle** à l'écran (`GfCockpit.jsx` l.372). Même mot,
+   autre porteur, autre cycle de vie — raison écrite pour laquelle la clé
+   n'a pas été renommée.
+
+## FAIT — « LIBELLÉ D'INTERFACE » (RETEST `P2`, 22.08)
+
+ - **Deux autorités, et un ordre qui décide** : `i18n.auto.js` (généré par
+   `scripts/complete-i18n.cjs`) est fusionné dans `I18N` à `i18n.js` l.2117 ;
+   les blocs `Object.assign` **postérieurs** de `i18n.js` **écrasent** l'auto.
+   Une entrée de l'auto peut donc exister et ne jamais s'afficher — mesuré ce
+   jour sur `in Bearbeitung` (`i18n.js` l.2236 gagne).
+ - **Contrainte structurelle mesurée** : `i18n.doublons.test.js` exige que
+   **les cinq langues portent le même jeu de clés**. On n'ajoute ni ne retire
+   jamais une clé dans une seule langue.
+ - **Lecteur** : `tt(str)` / `ttFor(lang, str)`. `tt` sait aussi traduire
+   `TITEL (3)` en gardant le nombre, et `A · B` en traduisant les deux
+   morceaux — d'où la forme adoptée par le `n°334` puis le `n°335`.
+ - **Gardien** : `src/__tests__/i18n.coverage.test.js` — **n'atteint que**
+   les `tt("littéral")` des fichiers `.jsx`. Ni les `.js`, ni les
+   `tt(variable)`. Trou nommé et mesuré par le `n°336`.
