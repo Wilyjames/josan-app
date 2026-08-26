@@ -9544,7 +9544,10 @@ test retirés (223).
 
 ---
 
-# S-013 · LE SAKRA TOMBE MALADE — DÉFAUT n°108
+# S-013 · LE SAKRA TOMBE MALADE — DÉFAUT n°341
+<!-- renuméroté le 26.08 : ce défaut portait le n°108, qui désignait aussi
+     « le refus partiel » du Kraftstoff (S-053). Le plus récent bouge
+     (git : 13.08 00:46 contre 12.08 22:14). Rien d'autre n'a changé. -->
 
 **SOLL :** l'équipe **perd** son Sakra → alerte « Sakra-fähig » sur les
 candidats.
@@ -9560,7 +9563,7 @@ La pastille existe, et sa condition est juste :
 avec l'infobulle « Dem Team fehlt ein Sakra — dieser Kandidat kann es
 stellen ». **Tout le scénario tient donc à `hatSakra`.**
 
-## DÉFAUT n°108 — le Sakra malade comptait encore
+## DÉFAUT n°341 — le Sakra malade comptait encore
 
 ```js
 const hatSakra = team.some(p => isSakraFn(p.perDay[d].funktion));
@@ -9587,7 +9590,7 @@ consulte les absences. La personne **effective** d'une ligne est
 convention que `weekEinsaetze` : **un Ersatz déjà saisi rend son Sakra à
 l'équipe, sans rien réclamer.**
 
-Banc : 9 mesures (`n108-sakra-krank.test.js`), dont ③ l'Ersatz qui rend le
+Banc : 9 mesures (`n341-sakra-krank.test.js`), dont ③ l'Ersatz qui rend le
 poste, ④ le remplaçant lui aussi absent, ⑦ deux Sakras dont un malade, et
 ⑨ « sans absences connues, la fonction fait foi » — aucune régression sur le
 cas courant. **6089/6089**, lint 0. Déployé (`B3s5cozJ`).

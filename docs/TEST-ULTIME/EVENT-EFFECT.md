@@ -1349,7 +1349,7 @@ calendrier de son téléphone).
 `Anträge ▸ Urlaub/Krank genehmigt` → `buildAbsences` (clé `absKey`) →
 `isAbsent` → ① cartes `ABWESEND`/`KRANK` du `Plan` · ② `Freie Tage` (l.9090)
 · ③ l'avertissement « X ist krankgemeldet — aber eingeplant » ·
-④ `teamHatSakra` (n°108).
+④ `teamHatSakra` (n°341, numéroté n°108 jusqu'au 26.08).
 
 **Ce que le n°320 établit** : la jonction entre les deux chemins est un
 **appariement de noms**, et il était fait à l'octet près à **30 endroits**.

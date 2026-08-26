@@ -579,7 +579,7 @@ export function ruheVerstoesse(data,fromD,toD){
 //
 //  Deux conséquences, toutes deux de sécurité : l'avertissement rouge
 //  « X ist krankgemeldet — aber eingeplant » ne se déclenche pas, et un Sakra
-//  malade continue de compter comme présent (le n°108 avait branché la
+//  malade continue de compter comme présent (le n°341 avait branché la
 //  question ; c'est la CLÉ qui la faisait mentir).
 //
 //  La clé prend donc la normalisation que le module s'est déjà donnée —
@@ -595,7 +595,10 @@ export function buildAbsences(antraege){const map=new Map();
 export const isAbsent=(abs,name,date)=>date?abs.get(absKey(name,date)):null;
 
 // ============================================================
-//  12.08 · DÉFAUT n°108 — LE SAKRA MALADE COMPTAIT ENCORE.
+//  13.08 · DÉFAUT n°341 — LE SAKRA MALADE COMPTAIT ENCORE.
+//  (numéroté n°108 jusqu'au 26.08 : ce numéro portait DEUX défauts, et le
+//   plus récent — celui-ci, `10c4b992` 13.08 00:46 — a bougé. Le n°108
+//   reste au refus partiel du Kraftstoff, `a7f9f664` 12.08 22:14.)
 //
 //  S-013 : « le Sakra tombe malade — l'équipe PERD son Sakra → alerte
 //  Sakra-fähig sur les candidats ».

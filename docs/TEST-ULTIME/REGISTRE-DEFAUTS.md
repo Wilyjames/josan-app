@@ -4,7 +4,9 @@ Un defaut = un banc invariant `n<NNN>-<slug>.test.js`. Le slug EST le resume du
 defaut. Detail, cause, balayage et re-mesure : `docs/TEST-ULTIME/SZENARIEN.md`
 (ledger A). La serie ne redemarre jamais.
 
-133 bancs sur disque.
+169 rangees ici, pour 252 bancs `n<NNN>-*.test.js` mesures sur disque le
+26.08 (l en-tete annoncait 133, comptage perime : corrige par la mesure, pas
+par la memoire). L ecart est celui que decrit l avertissement plus bas.
 
 | n | defaut (slug du banc) |
 |---|---|
@@ -39,7 +41,6 @@ defaut. Detail, cause, balayage et re-mesure : `docs/TEST-ULTIME/SZENARIEN.md`
 | n106 | ueberplant |
 | n107 | fiche und matrix |
 | n108 | der teilweise abschlag |
-| n108 | sakra krank |
 | n109 | der dritte aufseher |
 | n110 | arbitrage kennt die zusage |
 | n111 | ein tag zaehlt einmal |
@@ -186,6 +187,7 @@ defaut. Detail, cause, balayage et re-mesure : `docs/TEST-ULTIME/SZENARIEN.md`
 > relire chaque recit fabriquerait des resumes, ce que la campagne interdit).
 
 | n285 | der pool den niemand begrenzte (RETEST P3 l.106, clos — famille (ii) : 16 CPU pour 7,21 Go, le plafond memoire n etait lu par personne ; `test.maxWorkers: 4`, banc deux etages 7/7, aucun code de production touche) |
+| n341 | sakra krank (RETEST P2 l.8, clos le 26.08 — RENUMEROTE : le numero 108 portait DEUX defauts sans rapport, celui-ci `10c4b992` 13.08 00:46 et « der teilweise abschlag » `a7f9f664` 12.08 22:14. Regle du `155` et du `n340` : le plus recent bouge, date par git et non deduit du texte. Le defaut, son correctif et ses attendus sont INCHANGES — seule l etiquette bouge) |
 
 ## Retractes (I14 — erreurs de MESURE, pas de l app)
 

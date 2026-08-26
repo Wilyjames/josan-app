@@ -3132,7 +3132,8 @@ supplémentaires. Arêtes établies **par lecture du code et rejeu à l'écran**
   `buildICS` l.9083 → **écran `Plan` du MA** (rejoué)
 * `gleicherName` → `woche.js#absKey` → `buildAbsences` / `isAbsent` →
   cartes `ABWESEND`/`KRANK`, `Freie Tage`, avertissement « krankgemeldet »,
-  `teamHatSakra` (`n°108`) → **écran `Plan` du MA** (rejoué)
+  `teamHatSakra` (`n°341`, numéroté `n°108` jusqu'au 26.08) → **écran `Plan`
+  du MA** (rejoué)
 * `gleicherName` → `App.jsx#MaPlan` l.8943 → compteur, cartes, `Freie Tage`
   (rejoué — **c'est ce site que l'écran a dénoncé après le 1er correctif**)
 * `gleicherName` → `lohn.js#maByName` → `lohn.js` l.246 (**matricule DATEV**)
@@ -4277,6 +4278,21 @@ NŒUD SANS GARDE, MESURÉ CE TICK (balayage de famille)
   kraftstoff), 54 citations. -> RETEST-QUEUE P2 (26.08).
   n111 n'est PAS une collision : un defaut, deux moities assumees.
   Table d'index des verdicts (SZENARIEN l.23-96) : 71 TESTs, zero doublon.
+
+RESOLU LE 26.08 (tick RETEST P2 l.8) — la mesure ci-dessus reste telle quelle,
+  c'est ce qui etait vrai a sa date ; voici ce qui a change depuis.
+  S-013 lib -> n341 (banc n341-sakra-krank.test.js). S-053 kraftstoff GARDE
+  n108. Qui bouge : le plus recent, date par git (10c4b992 13.08 00:46 contre
+  a7f9f664 12.08 22:14) — la file annoncait « tous deux du 12.08 », git dit
+  autrement, et c'est git qui tranche.
+  UN TROISIEME PORTEUR, que la file n'avait pas vu : la clause (108) du
+  Wortlaut — « PROJEKTE & NACHTRAGE » (ANFORDERUNGEN-WORTLAUT l.1558) — que
+  ~25 sites de src/ et docs/ citent « n°108 » en toute justesse. INTACTE : la
+  numerotation du Wortlaut appartient a Wilfrid, le worker la lit sans jamais
+  l'ecrire. La serie n<NNN> et le registre du Wortlaut restent donc deux
+  espaces de noms qui se recouvrent — fait mesure, aucune regle inventee.
+  81 occurrences mesurees (75 sites) et non 54 : le compte de la file
+  excluait les citations du Wortlaut.
 ```
 
 ⚠ **AUCUN nœud d'application n'est touché** : les seuls fichiers de `src/`

@@ -3357,7 +3357,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             const saetze=frei.map(n=>kandidatSatz(n)).filter(s=>s>0);const minSatz=saetze.length?Math.min(...saetze):0;
             const nc={nah:C.green,mittel:C.amber,fern:C.slate};const nl={nah:tt("nah"),mittel:tt("mittel"),fern:tt("fern")};
             const team=b.pers.filter(p=>{const pd=p.perDay[d];return clean(pd.gemeldet)||clean(pd.abgerechnet)||clean(pd.funktion);});
-            // n°108 : un Sakra malade ne tient plus le poste — `teamHatSakra`
+            // n°341 : un Sakra malade ne tient plus le poste — `teamHatSakra`
             // consulte les absences, que cette fonction connaît déjà (`abs`).
             const hatSakra=teamHatSakra(team,d,{abs,datum:dd});
             const autos=team.filter(p=>isX(p.perDay[d].auto)).length;

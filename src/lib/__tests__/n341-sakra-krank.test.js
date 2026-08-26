@@ -1,5 +1,6 @@
 // ============================================================
-//  12.08 · DÉFAUT n°108 — LE SAKRA MALADE COMPTAIT ENCORE.
+//  13.08 · DÉFAUT n°341 — LE SAKRA MALADE COMPTAIT ENCORE.
+//  (numéroté n°108 jusqu'au 26.08 — voir la note de renumérotation en bas)
 //
 //  S-013 : « le Sakra tombe malade — l'équipe PERD son Sakra → alerte
 //  Sakra-fähig sur les candidats ».
@@ -22,6 +23,34 @@
 //  Une conséquence en cascade : l'équipe part sans Sakra, donc **sans
 //  responsable du Leistungsnachweis** — et c'est le circuit LN entier qui
 //  s'ouvre sur un trou, silencieusement.
+//
+//  ------------------------------------------------------------
+//  RENUMÉROTATION DU 26.08 — POURQUOI CE DÉFAUT A CHANGÉ DE NUMÉRO
+//  ------------------------------------------------------------
+//  Le numéro 108 désignait DEUX défauts sans rapport : celui-ci (S-013,
+//  `lib`) et « le refus total s'explique, le refus partiel non » (S-053,
+//  `kraftstoff`). Le système de fichiers garantit l'unicité du NOM, jamais
+//  celle du NUMÉRO — et c'est le NUMÉRO que citent les ledgers.
+//
+//  QUI BOUGE : le plus récent, jamais le plus ancien — la règle déjà
+//  appliquée au `155` du Wortlaut et au `n°340`. DATÉ PAR GIT, pas déduit
+//  du texte :
+//   · S-053 kraftstoff  a7f9f664  12.08.2026 22:14:39  → GARDE n°108
+//   · S-013 sakra (ici) 10c4b992  13.08.2026 00:46:41  → DEVIENT n°341
+//  (la file annonçait « tous deux du 12.08 » ; git dit 13.08 00:46 pour
+//  celui-ci — c'est la mesure qui tranche, pas le récit.)
+//
+//  POURQUOI 341 ET PAS UN TROU DE LA SÉRIE : la série compte 88 trous de
+//  fichiers de banc, mais 75 d'entre eux sont DÉJÀ cités comme `n°X` dans
+//  les ledgers — un défaut peut avoir été nommé sans jamais recevoir de
+//  banc. Un trou n'est donc pas un numéro libre : le reprendre
+//  fabriquerait la collision même qu'on répare. 341 = `1 + max`, la seule
+//  valeur mesurée libre.
+//
+//  CE QUI N'A PAS BOUGÉ : la règle, le correctif, les attendus. Seule
+//  l'étiquette change. Un TROISIÈME porteur du numéro 108 a été mesuré et
+//  laissé INTACT : la clause (108) du Wortlaut — « PROJEKTE & NACHTRÄGE »
+//  — dont la numérotation appartient à Wilfrid et se lit en lecture seule.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { teamHatSakra, buildAbsences } from "../woche.js";
@@ -48,7 +77,7 @@ const TEAM = [
 const absences = (eintraege) =>
   buildAbsences((eintraege || []).map((a) => ({ status: "genehmigt", ...a })));
 
-describe("n°108 · un Sakra malade ne tient plus le poste", () => {
+describe("n°341 · un Sakra malade ne tient plus le poste", () => {
   it("① équipe normale : le Sakra est là", () => {
     expect(teamHatSakra(TEAM, JOUR, { abs: absences([]), datum: DATUM })).toBe(true);
   });
@@ -109,7 +138,7 @@ describe("n°108 · un Sakra malade ne tient plus le poste", () => {
 //  Porter le justificatif ≠ tenir le poste. Ce banc fixe la frontière pour
 //  qu'un futur refactor la heurte au lieu de l'effacer.
 // ============================================================
-describe("n°108 bis · un BÜP porte le LN, il ne tient pas le poste", () => {
+describe("n°341 bis · un BÜP porte le LN, il ne tient pas le poste", () => {
   it("⑩ une équipe de BÜP seuls n'a PAS de Sakra", () => {
     const team = [zeile("325 BÜP", "Bruno Büp"), zeile("350 HBÜP", "Hilde Hbüp")];
     expect(teamHatSakra(team, JOUR, { abs: absences([]), datum: DATUM })).toBe(false);

@@ -289,15 +289,18 @@ describe("n°340 · KETTE — la porte du commit appelle la règle, et son verdi
       .map(([n]) => n)
       .sort((a, b) => a - b);
 
-    // 108 — DEUX DÉFAUTS DIFFÉRENTS sous un seul numéro : « le Sakra malade
-    //       comptait encore » (S-013, lib) et « le refus partiel ne s'explique
-    //       pas » (S-053, kraftstoff), tous deux du 12.08. Collision RÉELLE.
-    //       Renumérotation enfilée à la RETEST-QUEUE : elle touche des
-    //       citations datées dans tout le ledger, elle ne se bâcle pas ici.
+    // 108 — RÉPARÉ le 26.08 (RETEST-QUEUE `P2` l.8) : ce numéro portait DEUX
+    //       défauts sans rapport. Le plus récent a bougé — « le Sakra malade
+    //       comptait encore » (S-013, lib, `10c4b992` 13.08 00:46) est
+    //       devenu le `n°341` ; « le refus partiel ne s'explique pas »
+    //       (S-053, kraftstoff, `a7f9f664` 12.08 22:14) garde le 108. Le
+    //       pin se resserre donc ici : sans ce resserrement, le garde
+    //       continuerait de tolérer ce qui vient d'être réparé, et une
+    //       rechute sur 108 passerait inaperçue.
     // 111 — PAS une collision : UN défaut, deux moitiés assumées
     //       (« n°111 » et « n°111, SECONDE MOITIÉ »). L'identité est unique,
     //       le banc est en deux fichiers. Il reste listé pour que personne
     //       ne le « corrige » en croyant à un doublon.
-    expect(doppelt, "collision NEUVE dans la serie n<NNN>").toEqual([108, 111]);
+    expect(doppelt, "collision NEUVE dans la serie n<NNN>").toEqual([111]);
   }, 60000);
 });

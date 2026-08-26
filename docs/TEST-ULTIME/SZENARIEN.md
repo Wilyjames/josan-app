@@ -37399,3 +37399,124 @@ production, zéro objet métier touché, zéro geste à l'écran. Le seul contac
 avec la production est le rattachement du navigateur au boot (session déjà
 vivante, sélecteur de profil rendu, aucun `AUTH_BOOTSTRAP`, aucun secret
 approché).
+
+---
+
+## RETEST `P2` (26.08) — `n108` DÉSIGNAIT DEUX DÉFAUTS ; IL EN DÉSIGNAIT TROIS
+
+**Unité** : `RETEST-QUEUE` `P2` l.8, lue verbatim. **Verdict** : `CLOSED`.
+**Aucun écran n'est en cause** — comme au `n°340`, le défaut vit dans les
+registres de la campagne et sa preuve est au dépôt. Je ne l'appelle donc **pas**
+`PASS-JOUÉ` : une mesure de dépôt ne se déguise pas en verdict d'écran.
+
+### ① CE QUE LA FILE DEMANDAIT, ET CE QUE LA MESURE A TROUVÉ EN PLUS
+
+La file disait : `n108` porte **deux** défauts sans rapport, **54 citations** ne
+disent pas lequel. La mesure confirme les deux défauts — et découvre un
+**troisième porteur du même numéro**, que la file n'avait pas vu :
+
+| porteur | ce que `n°108` y désigne | sort |
+|---|---|---|
+| `src/lib/__tests__/n108-sakra-krank.test.js` | défaut S-013, « le Sakra malade comptait encore » | **devient `n°341`** |
+| `src/modules/kraftstoff/__tests__/n108-der-teilweise-abschlag.test.js` | défaut S-053, « le refus partiel ne s'explique pas » | **garde `n°108`** |
+| clause **(108)** du Wortlaut, l.1558 — « PROJEKTE & NACHTRÄGE » | une EXIGENCE de Wilfrid, pas un défaut | **INTACTE, pas touchée** |
+
+Le troisième change le compte : **81 occurrences mesurées sur 75 sites**, et non
+54. L'écart est exactement les citations de la clause du Wortlaut — ~25 sites de
+`src/` et `docs/` (le module `projekte` entier, `roles.js`, `i18n.js`,
+`styles.js`, `StatistikBereich.jsx`, les bancs `n162`/`n260`/`szenario200.06`,
+`INVARIANTS` l.487, `PASS-REGISTRY` l.152, `WORTLAUT-COVERAGE` l.90,
+`AUDIT-TRACEABILITY` l.142, `INTERAKTIONEN-TIEFE`, `200-SZENARIEN`).
+
+**DÉCISION — la clause du Wortlaut ne bouge pas. MOTIF** : la numérotation du
+Wortlaut appartient à Wilfrid ; le worker la **lit** et ne l'écrit jamais. Ces
+citations désignent **juste** dans leur propre registre. La conséquence, écrite
+plutôt que tue : la série `n<NNN>` et le registre du Wortlaut sont **deux
+espaces de noms qui se recouvrent**, et cela reste vrai pour tout numéro
+≤ 340. **Fait mesuré, aucune règle inventée pour le couvrir.**
+
+### ② QUI BOUGE — DATÉ PAR GIT, JAMAIS DÉDUIT DU TEXTE
+
+| défaut | fichier | commit d'ajout | date |
+|---|---|---|---|
+| S-053 kraftstoff | `n108-der-teilweise-abschlag.test.js` | `a7f9f664` | **12.08.2026 22:14:39** |
+| S-013 lib (Sakra) | `n108-sakra-krank.test.js` | `10c4b992` | **13.08.2026 00:46:41** |
+
+**La plus récente bouge, jamais la plus ancienne** — règle du `155` et du
+`n°340`. Le Sakra bouge. ⚠ **La file annonçait « tous deux du 12.08 » ; git dit
+13.08 00:46 pour le second.** C'est la mesure qui tranche, pas le récit — la
+leçon même qui a fait tenir le `n°340`. `git log -S` sur le libellé du défaut
+rend le **même** commit que l'ajout du fichier : la première apparition du
+défaut dans le dépôt et son banc sont nés ensemble.
+
+### ③ POURQUOI `341` ET PAS UN TROU DE LA SÉRIE — MESURÉ, PAS SUPPOSÉ
+
+La série compte **88 trous** de fichiers de banc entre `n1` et `n340`. Tentation
+écartée par la mesure : **75 de ces 88 numéros sont DÉJÀ cités comme `n°X`**
+dans `TEST-FINAL/RESULTATS.md`, `SZENARIEN.md` et `REGISTRE-DEFAUTS.md` — un
+défaut a pu être nommé sans jamais recevoir de banc. **Un trou de fichiers n'est
+donc pas un numéro libre**, et le reprendre fabriquerait la collision même qu'on
+répare. `341 = 1 + max`, la définition du contrat, est la seule valeur mesurée
+libre. Vérifié : `n341` n'apparaissait **nulle part** dans `src/` avant ce tick.
+
+### ④ LES CITATIONS, CLASSÉES PAR SUJET — JAMAIS PAR NUMÉRO
+
+Chacune lue dans son contexte avant d'être touchée. **9 sites déplacés** vers
+`n°341` : le banc lui-même (en-tête + les deux `describe`), `lib/woche.js`
+(l.582 et l'en-tête du correctif), `legacy/App.jsx` l.3360 (`teamHatSakra`), le
+banc `n320` l.49, `EVENT-EFFECT` l.1352, `IMPACT-GRAPH` l.3135,
+`REGISTRE-DEFAUTS`, `TEST-FINAL/RESULTATS` (titre S-013, titre du défaut, et la
+citation du fichier de banc).
+
+**Aucun** site du Kraftstoff n'est touché : les six lignes d'`ABDECKUNG`
+(l.59/60/63/66/67/68), `repository.js` l.475, le banc `n109` l.85 et les cinq
+entrées de `TEST-FINAL` gardent leur `n°108`, qui désigne toujours juste.
+
+**CE QUE J'AI REFUSÉ DE RÉÉCRIRE**, même forme qu'au `n°340` : la capsule
+`IMPACT-GRAPH` l.4274 (« MESURÉ CE TICK ») et le récit du `n°340` disent ce qui
+était vrai **à leur date**. Les réécrire falsifierait une histoire datée. La
+résolution y est **ajoutée en dessous, datée**, jamais substituée au-dessus.
+
+### ⑤ LE GARDE SE RESSERRE — SANS QUOI IL TOLÉRERAIT CE QU'ON VIENT DE RÉPARER
+
+Banc `n340` ⑮ : `toEqual([108, 111])` → **`toEqual([111])`**. Le pin épingle
+l'état mesuré au lieu d'exiger zéro (exiger zéro rougirait pour `n111`, qui
+n'est **pas** une collision : un défaut, deux moitiés assumées). Resserré, il
+interdit la récidive sur `108` **et** toute collision neuve.
+
+### ⑥ CE QUI N'A PAS CHANGÉ — ET LA PREUVE QUE LE BUNDLE NE BOUGE PAS
+
+**Le défaut, son correctif et ses attendus sont intacts** : seule l'étiquette
+bouge. Suite **596 fichiers / 9 155 tests verts** — strictement le compte du
+tick précédent : la renumérotation n'ajoute ni ne retire une mesure. `eslint`
+propre sur les cinq fichiers touchés.
+
+⚠ **DEUX FICHIERS DU BUNDLE SONT TOUCHÉS CE TICK** (`lib/woche.js`,
+`legacy/App.jsx`) — en **commentaire seulement**. Je ne l'ai pas supposé sans
+conséquence : `npm run build` a été lancé, et il **réémet `index-DzHlXjZb.js`**,
+le chunk que la production sert déjà. Bundle identique → **aucun déploiement**,
+et c'est **mesuré**, pas déduit d'un « ce ne sont que des commentaires ».
+
+### ⑦ CONSTAT ANNEXE, ÉCRIT PLUTÔT QUE TU
+
+`REGISTRE-DEFAUTS.md` annonçait « 133 bancs sur disque » : **mesure du 26.08 =
+169 rangées pour 252 bancs**. L'en-tête est corrigé **par la mesure**. Le fond
+de l'écart (la liste s'arrête à `n252`) était **déjà** consigné l.180-186 — je
+ne rouvre donc pas de ligne pour un trou déjà nommé, et je ne backfille pas
+trente récits que je n'ai pas relus.
+
+### ⑧ CE QUI N'EST PAS À MOI
+
+**Aucune règle métier écrite, aucun gel levé, aucune question tranchée.**
+`docs/ANFORDERUNGEN-WORTLAUT.md` : **lu** (clause 108, l.1558, pour identifier
+le troisième porteur), **jamais écrit, jamais commité**. Les questions ouvertes
+`Q1`..`Q17` restent gelées, sans une virgule de changement.
+
+### ⑨ INVARIANTS
+
+**Aucun** invariant métier engagé : `MONEY`, `MATERIAL`, `TIME`, `IDENTITY`,
+`STATUS`, `SINGLE_SOURCE` intacts par construction — zéro écriture en
+production, zéro objet métier touché, zéro geste à l'écran. Seul contact avec la
+production : le rattachement du navigateur au boot (session déjà vivante,
+sélecteur de profil rendu, `input[type=password]` **0**, aucun `AUTH_BOOTSTRAP`,
+aucun secret approché).

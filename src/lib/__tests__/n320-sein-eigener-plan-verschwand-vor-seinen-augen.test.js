@@ -46,7 +46,7 @@
 //     Stammdaten). Trois saisies libres pour un seul homme. Conséquences de
 //     sécurité : l'avertissement « X ist krankgemeldet — aber eingeplant »
 //     ne se déclenche pas, et un Sakra malade recompte comme présent — le
-//     n°108 avait branché la question, c'est la CLÉ qui la faisait mentir.
+//     n°341 avait branché la question, c'est la CLÉ qui la faisait mentir.
 //
 //  FAMILLE (i) — une porte de trop : la comparaison est plus stricte que le
 //  fait ne l'exige. Et la convention EXISTAIT : `einsaetzeImZeitraum`
