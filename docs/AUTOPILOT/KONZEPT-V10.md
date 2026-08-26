@@ -537,3 +537,48 @@ actes déterminés s'accomplissent seuls, signés et réversibles. Et au
 sommet demeure un seul rôle, intact et enfin dégagé de tout le reste :
 écrire la loi, juger les exceptions, décider avec des chiffres. C'est le
 métier de Wilfrid ; tout le reste est le métier de la machine.
+
+## 18. ANNEXE : L'HÉRITAGE DES TROIS SÉRIES DE LA V6
+
+Question de Wilfrid, 28.08 : la v6 avait trois séries (les TESTs 1 à 100,
+les transversaux, puis les axes) ; la v10 les reprend elle ?
+
+Réponse en deux temps. Premièrement, la v6 finit ses trois séries elle
+même : les TESTs 72 à 100 (dont les transversaux, TESTs 95 à 100 :
+propositions, démo, concurrence, intégrité et cascades, sécurité et
+mobile, Werksreset final), puis les quinze axes de profondeur, chacun
+joué jusqu'à « sec », deux balayages consécutifs sans défaut neuf. La
+construction de la v10 ne les interrompt pas et ne s'y substitue pas.
+
+Deuxièmement, la v10 ne rejoue pas ces séries : elle les ABSORBE. Chaque
+série cesse d'être un événement pour devenir un organe permanent. Les
+cent tests deviennent des sondes SCHIRM montant la garde à la Porte : un
+test clos une fois reste prouvé à chaque déploiement. Les transversaux
+deviennent des gardes : la concurrence (TEST 97) vit à la Sentinelle,
+l'intégrité et les migrations (TEST 98) à la Porte et au banc miroir, la
+sécurité et le mobile (TEST 99) à l'Œil, et le Werksreset (TEST 100)
+reste un exercice de campagne, rejoué à la fin de chaque phase de
+construction. Et les quinze axes se retrouvent un à un dans les organes,
+la question de chacun restant armée pour toujours :
+
+| axe v6 | où il vit dans la v10 |
+|---|---|
+| A1 DROITS | la couverture générée de la Loi vivante, et la Sentinelle (ce que le réseau accepte contre ce que l'écran cache) |
+| A2 LE CHIFFRE | le lignage à l'écran : chaque chiffre porte son pourquoi |
+| A3 CYCLE DE VIE | la machine à années et les bancs génératifs |
+| A4 DÉCLENCHEUR | le balayage de la famille (iii), vivant depuis le 27.08 |
+| A5 LES BORDS | les bancs génératifs : les bords se fabriquent en masse |
+| A6 RÉPÉTITION | les sondes SCHIRM de gestes, et l'oracle des écritures inattendues |
+| A7 LA PANNE | la Sentinelle, et le paquet mobile de l'Œil (hors ligne) |
+| A8 LA LANGUE | les lois des langues de l'Œil, première sonde verte en production le 27.08 |
+| A9 L'ÉCRAN | la matrice de rendu de l'Œil, vivante depuis le 27.08 |
+| A10 ORPHELINS | le Confronteur et les balayages de cascades |
+| A11 L'ARGENT | le banc génératif de la paie, vivant depuis le 27.08, et l'invariant MONEY à la Sentinelle |
+| A12 LE TEMPS | la machine à années et le Vigile |
+| A13 LA TRACE | l'Exécuteur borné et la Sentinelle : chaque acte signé |
+| A14 LE POIDS | les mesures de charge du Greffier et de l'Œil |
+| A15 LE WORTLAUT | la Loi vivante : la couverture clause par clause, générée et non plus tenue à la main |
+
+La différence tient en une phrase : la v6 rendait chaque axe SEC une
+fois ; la v10 fait de « sec » un ÉTAT, vérifié en permanence, et tout
+défaut qui voudrait y renaître se heurte à la preuve qui monte la garde.
