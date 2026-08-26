@@ -56,6 +56,20 @@ touchent à la migration Phase M et peuvent être des infrastructures
 dormantes légitimes). Le triage ira à la file en RESERVE, condition de
 sortie : la clôture des cent tests, pour ne pas retarder la campagne.
 
+### Pièce 3 : le banc génératif de la paie. VIVANTE, preuve faite.
+
+Fichier : src/__tests__/v10.generativ.lohn.test.js. Ce qu'elle fait :
+120 mois de paie fabriqués en masse, reproductibles (graine fixe), contre
+quatre invariants de doctrine : P1 l'accord au centime entre la somme des
+lignes DATEV et le brutto de chaque homme (doctrine du n°230 et du TEST
+48) ; P2 jamais de montant ni d'heure négatifs ; P3 IDENTITY, désactiver
+n'importe quelle règle ne renumérote aucune autre (Wortlaut 159,
+généralisation du n°292) ; P4 le déterminisme du calcul. Preuve de vie et
+de non vacuité, mesurée le 27.08 : 299 hommes générés, 842 lignes DATEV
+dont 543 lignes de Zuschlag, quatre propriétés vertes en une seconde et
+demie. Le banc entre dans la suite ordinaire : chaque worker de la
+campagne le rejoue désormais à chaque tick sans le savoir.
+
 ### Prochaines pièces de la phase A, dans l'ordre
 
 Premièrement, le banc génératif de la paie : des milliers de mois
