@@ -70,11 +70,37 @@ dont 543 lignes de Zuschlag, quatre propriétés vertes en une seconde et
 demie. Le banc entre dans la suite ordinaire : chaque worker de la
 campagne le rejoue désormais à chaque tick sans le savoir.
 
+### Pièce 4 : le cadre SCHIRM. VIVANT, preuve faite en production.
+
+Fichiers : scripts/v10/schirm/schirm.mjs (le runner et le contrat),
+scripts/v10/schirm/proben/ (les sondes), scripts/v10/gemeinsam.mjs (les
+pièces communes aux outils). Le contrat d'une sonde tient en une page en
+tête du runner : un nom, ce qu'elle exige (écran public ou session), son
+origine (le défaut ou la loi d'où vient le SOLL), et un geste qui lit
+l'écran et consigne assertions et mesures. Une sonde ne sème rien et ne
+détruit rien ; les preuves à semis restent aux workers. Doctrine du
+verdict écrite dans le runner : un lauf local est un TICKET, seul un lauf
+sur josan-cockpit.de vaut preuve de production ; les sondes de session ne
+tournent qu'avec le profil propre de la V10, jamais celui de la campagne,
+et sont SAUTÉES avec motif sinon (jamais de faux vert).
+
+Première sonde : anmeldung-sprachen, la garde de l'entrée de la maison.
+Les six langues offertes avec leurs signes, le passage au français et au
+turc change réellement l'écran, aucune clé brute du dictionnaire, le turc
+porte ses signes hors du nom de la langue, le retour à l'allemand rend
+l'écran de départ caractère pour caractère, zéro erreur console. Preuve
+de vie le 27.08 : 15 assertions sur 15, vertes en LOCAL puis en
+PRODUKTION (lecture seule de l'écran public). Le précédent qu'elle garde :
+les diacritiques payées par la campagne et le mélange de langues des
+n335 et n336.
+
+La migration des preuves de campagne vers SCHIRM peut commencer : elle
+appartient aux workers (ils connaissent leurs preuves), sonde par sonde,
+après la clôture des cent tests.
+
 ### Prochaines pièces de la phase A, dans l'ordre
 
-Premièrement, le cadre SCHIRM : la forme
-des scripts d'écran rejouables et un premier exemplaire, pour que la
-migration des preuves de campagne puisse commencer. Deuxièmement, les
+Premièrement, les
 balayages des familles (i) et (iii). Le routeur de modèles attend la fin
 des cent tests, par prudence envers le superviseur qui tourne.
 
