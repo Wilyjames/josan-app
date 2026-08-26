@@ -37898,3 +37898,232 @@ page vivante ne pouvait pas dire.
   effacer serait une **règle d'affaires**, elle appartient à Wilfrid. Aucune
   ligne neuve n'est ouverte : le fait est déjà porté par la puce à l'écran.
 - **Aucun défaut trouvé.** `n343` n'est **pas** consommé.
+
+
+---
+
+## RETEST `P1` — LA PORTE DU PLANNING EXIGE UN SALARIÉ ENREGISTRÉ (Wortlaut 171, Q17 = (c)) — **CLOSED, `PASS-JOUÉ`, DÉFAUT `n°343`**
+
+**Unité prise VERBATIM en file, désignée par son TITRE.** Clause lue en
+lecture seule dans `docs/ANFORDERUNGEN-WORTLAUT.md` l.3740-3751 :
+« *un nom qui ne désigne aucun salarié enregistré NE PASSE PLUS la porte du
+planning — la cellule refuse, avec son motif, comme elle refuse déjà un
+document manquant. Le drapeau `unbekannt:true` que personne ne lisait devient
+un REFUS. Motif de fond : le Lohn, les Bestätigungen et les Nachweise
+travaillent tous par nom — un nom sans dossier est une paie sans personne.* »
+
+### ① LE ROUGE-AVANT EST UNE ÉCRITURE RÉELLE EN PRODUCTION, PAS UNE LECTURE
+
+Chunk `index-D_D51S9V.js`, profil **Administrator**, `KW 09 · 01.03-07.03.27`,
+Kasten `P-TEST13-BAU`, lundi 01.03. Le nom **entièrement inventé**
+`P-N343-ERFUNDEN` — qui ne figure dans **aucun** des **69** Mitarbeiter des
+Stammdaten — a été **accepté sans un mot** : zéro toast, la cellule le garde,
+et le réseau montre
+`PATCH .../app_state?key=eq.plan%3Aweek%3A01.03-07.03.27&version=eq.10 => 200`.
+L'écriture n'est pas restée dans React : **elle est allée en base**.
+
+**FAMILLE (ii) — une valeur que personne ne lit.** Le défaut n'était pas
+l'ignorance : `darfEingeplantWerden` **savait** et le **disait**, en rendant
+`{erlaubt: true, gruende: [], unbekannt: true}` depuis U0.2. Aucun des écrans
+qui écrivent une cellule ne regardait ce drapeau. Le `Befund` le comptait bien
+— l'écran affichait `1 × Kein Mitarbeiter mit diesem Namen` sous
+`Planungsqualität` — mais un niveau **D** n'arrête rien, et ce panneau est
+lui-même « *Aktualisiert beim Schließen* ».
+
+### ② LE NETTOYAGE PRÉALABLE, ET CE QUE LE BALAYAGE A TROUVÉ EN PLUS
+
+La mesure du 22.08 comptait **2** occurrences (`P-TEST13-MA` en `KW 09` et
+`KW 10`). **Le balayage exhaustif de ce tick en trouve QUATRE** : chaque
+occurrence porte **deux** champs de nom, et le second n'avait jamais été
+nommé — `abgerechnet = P-TEST13-ABR`. C'est lui, d'ailleurs, que
+`personDerZelle` rendait (`abgerechnet` prime sur `gemeldet`), donc c'est de
+**lui** que parlait le `1 ×` de l'écran, pendant que `P-TEST13-MA` restait
+masqué derrière.
+
+Balayage sur les **11 semaines** du plan (mêmes 11 que les onglets de
+l'écran), **224 cellules**, **28 champs nommés** avant nettoyage :
+
+| semaine | champ | nom | id | résolu ? |
+|---|---|---|---|---|
+| `01.03-07.03.27` | `gemeldet` | `P-TEST13-MA` | *(vide)* | **non** |
+| `01.03-07.03.27` | `abgerechnet` | `P-TEST13-ABR` | *(vide)* | **non** |
+| `08.03-14.03.27` | `gemeldet` | `P-TEST13-MA` | *(vide)* | **non** |
+| `08.03-14.03.27` | `abgerechnet` | `P-TEST13-ABR` | *(vide)* | **non** |
+
+**Aucun autre.** Zéro nom d'un vrai salarié n'est concerné — la porte peut se
+fermer sans orpheliner une seule cellule réelle.
+
+Nettoyage joué **par le chemin de l'application** (les quatre champs vidés au
+clavier, aucune suppression de Baustelle, aucun `splice`) :
+
+| semaine | AVANT | APRÈS |
+|---|---|---|
+| `KW 09` | `✓ 0/1 bestätigt · 0:00 h` · `🕒 7:30 h geplant · Lohn ≈ 0,00 €` · `Planungsqualität : 1 × Kein Mitarbeiter mit diesem Namen` | `✓ 0/0 bestätigt · 0:00 h` · `🕒 0:00 h geplant · Lohn ≈ 0,00 €` · **panneau `Planungsqualität` disparu** |
+| `KW 10` | `✓ 0/1 bestätigt · 0:00 h` · `🕒 7:30 h geplant · Lohn ≈ 0,00 €` · `Planungsqualität : 1 × Kein Mitarbeiter mit diesem Namen` | `✓ 0/0 bestätigt · 0:00 h` · `🕒 0:00 h geplant · Lohn ≈ 0,00 €` |
+
+**Invariant MONEY : `Lohn ≈ 0,00 €` AVANT et APRÈS, au centime.** Les 7:30 h
+retirées n'appartenaient à personne — aucun des 69 ne les portait, par
+définition du défaut. Aucune notification n'est partie : `meldeEntfernt` sort
+tôt sur une cellule jamais confirmée, et `maByName` ne résout pas le nom.
+
+Écritures du nettoyage, toutes `200` :
+`PATCH plan:week:01.03-07.03.27 version=eq.11` · `PATCH plan:week:08.03-14.03.27 version=eq.25`.
+
+### ③ CE QUE LE CODE FAIT MAINTENANT, ET OÙ LA RÈGLE VIT
+
+Une seule règle, un seul endroit : **la porte**. `darfEingeplantWerden` reçoit
+désormais le **nom** dans son `schicht` (`{datum, funktion, name}`) et le juge
+**à côté** de `ma`, jamais à sa place.
+
+**POURQUOI À CÔTÉ ET NON À LA PLACE.** `personDerZelle` rend la personne
+**EFFECTIVE** de la cellule, et `abgerechnet` prime sur `gemeldet`. Se
+contenter de `!ma` aurait laissé un fantôme entrer dans `gemeldet` **dès que
+`abgerechnet` porte quelqu'un de réel** — une porte de service ouverte sous la
+porte qu'on venait de fermer. Le banc le verrouille (⑤).
+
+**DÉCISION DÉCLARÉE, avec son motif.** Le verrou ne s'arme que si l'effectif
+est là pour être consulté (`roster.length > 0`). `maSuchen` sur un contexte
+sans Stammdaten ne trouve personne : **tous** les noms deviendraient inconnus
+et un contexte pas encore chargé bloquerait l'écran de planification entier.
+Entre « laisser passer parce qu'on ne sait pas » et « tout refuser parce qu'on
+ne sait pas », le second casse l'app pour une raison qui n'est pas métier.
+
+**Aucun libellé neuf.** « *Kein Mitarbeiter mit diesem Namen* » existe depuis
+U0.1 et les **cinq** autres langues la traduisent déjà (`i18n.auto.js` l.272,
+4764, 9256, 13748, 18240), de même que « *kann nicht eingeplant werden* »
+(l.900, 5407, 9883, 14391, 18866). L'obligation i18n est donc satisfaite
+**sans ajouter une seule chaîne**.
+
+### ④ BALAYAGE DE FAMILLE — LES QUATRE PORTES QUI ÉCRIVENT UN NOM AU PLAN
+
+| porte | chemin | verdict |
+|---|---|---|
+| **cellule** (`setP`) | `zellenEntscheidung` → `tuer(ma, funktion, name)` | **CORRIGÉE** — le nom écrit part avec la personne résolue |
+| **Team vom Vortag** | `lib/vortag.js#teamVomVortagAnwenden` → `tuerFuerName` | **CORRIGÉE** — écrit par `mut`, hors de `setP` : c'est une porte à part entière |
+| **assistant / 1-Klick einplanen** | `lib/planungsAssistent.js#tuerLage` | **CORRIGÉE** — un nom sans dossier n'est plus **proposé** ; l'écran cesse de proposer ce que l'écriture refuse (JOSAN-P1-022 retournée) |
+| **Schichttausch** | `modules/antraege/logic.js#tauschImPlan` | **SÛRE PAR CONSTRUCTION — vérifié, pas supposé** : `App.jsx` l.1451-1452 résout `ma` dans `data.stammdaten.mitarbeiter` et **lève** si absent (« *Der Kollege steht nicht in den Stammdaten* »). Le nom écrit vient donc toujours d'un objet Mitarbeiter |
+
+⚠ **UNE CINQUIÈME PORTE, LAISSÉE OUVERTE À DESSEIN, ET LE MOTIF.**
+`lib/excel.js` (import de classeur) et `data/repositories/planung.js`
+reconstruisent des semaines **entières** depuis un fichier ou une table. Ce
+n'est pas « planifier quelqu'un », c'est **restaurer de l'historique** — et la
+clause 171 ⑤ dit précisément qu'une cellule historique *s'affiche*. Y appliquer
+le refus ferait **disparaître en silence** des noms d'un fichier que
+l'utilisateur a choisi de charger : on remplacerait un trou par une perte de
+données. **Ligne `P3` ouverte** pour que la décision ne se perde pas.
+
+### ⑤ LE VERDICT À L'ÉCRAN — PRODUCTION, CHUNK NEUF
+
+Déployé : `index-YOTPyCnD.js` (avant : `index-D_D51S9V.js`), Version ID
+`f3baff49-d486-434f-af96-f798d7bd9503`. **Chunk vérifié chargé** par
+`script[src]` **et** par `performance.getEntriesByType('resource')` — pas par
+les métadonnées du service worker.
+
+**LE CAS EXACT QUI ÉCHOUAIT, REJOUÉ :** même cellule, même geste, même nom.
+
+> `⛔ P-N343-ERFUNDEN kann nicht eingeplant werden — Kein Mitarbeiter mit diesem Namen`
+
+**cellule VIDE**, `input.value === ""`. **Geste répété** (deuxième fois) :
+même refus, toujours vide.
+
+**DIFFÉRENTIEL, MÊME CHAMP, MÊME CELLULE, MÊME SECONDE** — un salarié
+**enregistré**, `T14-MA-B` :
+
+> `⛔ T14-MA-B kann nicht eingeplant werden — Ausbildungs- & FIT-Zertifikate (fehlt), Aufenthaltstitel (fehlt), Arbeitserlaubnis (fehlt), Psychologische Untersuchung (fehlt)`
+
+**C'est LA preuve que le verrou neuf n'a pas avalé les anciens** : un homme
+enregistré est jugé sur **son dossier**, avec ses quatre documents nommés ; un
+nom sans dossier est refusé **pour n'en avoir aucun**. Deux motifs distincts,
+deux causes distinctes.
+
+**PREUVE PAR L'ABSENCE D'ÉCRITURE.** `browser_network_requests` filtré sur
+`plan%3Aweek%3A01` : **8 `GET`, 0 `PATCH`** sur les trois gestes refusés — la
+version de `plan:week:01.03-07.03.27` **n'a pas bougé** (restée à 12).
+
+**CONTRE-ÉPREUVE QUE LA CELLULE N'EST PAS GELÉE** (clause 171 ⑤ : elle
+s'affiche, elle ne se **re**-écrit pas) : le champ **`Funktion`** de la même
+cellule accepte `150 SA → 100 SI → 150 SA`, **sans un toast**, et les deux
+écritures atterrissent : `PATCH … version=eq.12 => 200` puis
+`version=eq.13 => 200`. **Seuls les champs de NOM sont gardés.** État rendu :
+`150 SA`, comme au début.
+
+**SOL RENDU.** Console `browser_console_messages` depuis le rechargement
+post-déploiement : **0 erreur, 0 avertissement**. Réseau : **1 637** requêtes
+non statiques, **1 636** sur `/rest/v1`, **zéro 4xx, zéro 5xx**.
+
+**TÉMOIN FINAL** — le balayage rejoué après tout : **11 semaines, 224
+cellules, 24 champs nommés, `0` nom non résolu.**
+
+### ⑥ LA CONTRE-ÉPREUVE « NOM ENREGISTRÉ → ACCEPTÉ », JOUÉE POUR DE BON
+
+⚠ **JE ME SUIS D'ABORD TROMPÉ, ET JE LE DIS.** J'avais écrit dans ce même
+registre que la branche « accepté » était injouable parce qu'une ligne `P0`
+« *DOCUMENTS PFLICHT → PLANNING* » restait ouverte. **Elle est `CLOSED`**
+(file l.19, six clauses / six, défaut `n°334`). Le fait réel est plus simple
+et n'est pas un défaut : **les 69 sont bloqués par des documents Pflicht
+manquants**, ce qui est un **état d'exploitation**. Et cet état-là se lève par
+un chemin que la campagne connaît déjà — celui du 22.08 : un **décor `P-*` sur
+un Mitarbeiter DE CAMPAGNE**, réversible, sans toucher ni le régime
+`dokumentRegel`, ni la liste des types, ni le dossier d'un salarié réel.
+
+**LE CYCLE A → B → A′, JOUÉ ENTIÈREMENT.**
+
+| ⓐ ÉTAT A | `WER IST NICHT PLANBAR (69)` · `T14-MA-B` **GESPERRT** — `Ausbildungs- & FIT-Zertifikate (fehlt) · Aufenthaltstitel (fehlt) · Arbeitserlaubnis (fehlt) · Psychologische Untersuchung (fehlt)` (son `Bahnarzt-Untersuchung` du `01.08.26 → 01.08.28` est déjà `✓ GEPRÜFT` : le `n°180` tient) |
+|---|---|
+| ⓑ DÉCOR | **4** documents créés (`27.08.26 → 31.12.28`, notiz `P-N343-DOK`). **Le compteur ne bouge pas : encore `(69)`** — les motifs passent de `(fehlt)` à `(noch nicht kontrolliert)`. Le contrôle est une **deuxième** condition, et l'écran le prouve |
+| ⓒ CONTRÔLE | les **4** `✓ geprüft` (horodatés `WILFRIED_R@YAHOO.FR · 27.08.2026, 00:51-00:52`) font tomber les motifs **un par un**, puis **`(69) → (68)`** ; la grille rend `T14-MA-B : ✓ 01.08.28 · ✓ 31.12.28 · ✓ 31.12.28 · ✓ 31.12.28 · — · ✓ 31.12.28` |
+| ⓓ **ÉTAT B — LA PORTE OUVRE** | même cellule, même champ, même geste : `T14-MA-B` → **ACCEPTÉ**. `input.value = "T14-MA-B"`, **AUCUN toast**, en-tête `✓ 0/0 → 0/1 bestätigt` et `🕒 0:00 h → 7:30 h geplant`, écriture `PATCH plan:week:01.03-07.03.27 version=eq.14 => 200`. L'assistant du même jour est passé de `🧠 Assistent: 0 · ⛔ 69` à **`🧠 Assistent: 1 · ⛔ 68`** — **la même porte**, vue depuis l'écran de proposition |
+| ⓔ **ÉTAT A′ — TOUT RENDU** | cellule vidée (`0/0 bestätigt · 0:00 h geplant`) ; les **4** documents supprimés un par un (modale `Dokument wirklich entfernen?` → `OK, löschen`) ; `P-N343-DOK` : **0 occurrence** ; dossier de `T14-MA-B` revenu à ses **2** Bahnarzt-Untersuchung d'origine ; `WER IST NICHT PLANBAR` **de retour à (69)** avec **les quatre mêmes motifs `(fehlt)`** |
+
+**LE DIFFÉRENTIEL EST DONC COMPLET, SUR LA MÊME CELLULE ET LE MÊME CHAMP :**
+
+| nom saisi | désigne quelqu'un ? | planbar ? | verdict à l'écran | écriture |
+|---|---|---|---|---|
+| `P-N343-ERFUNDEN` | **non** | — | ⛔ « *Kein Mitarbeiter mit diesem Namen* » | **0 `PATCH`** |
+| `T14-MA-B` (état A) | oui | **non** — 4 documents | ⛔ les **quatre documents nommés** | **0 `PATCH`** |
+| `T14-MA-B` (état B) | oui | **oui** | **ACCEPTÉ, aucun toast** | `PATCH v14 => 200` |
+
+**Les trois lignes viennent du même code, du même écran, de la même minute.**
+Le verrou neuf refuse ce qu'il doit refuser, **sans avaler** les quatre anciens
+verrous, **et sans fermer** la porte à qui a le droit de passer.
+
+⚠ **CE QUI RESTE VRAI ET QUI N'EST PAS UNE RÉSERVE.** Le `nichtPlanbar` que
+j'ai câblé sur la mosaïque est, **dès aujourd'hui, inatteignable en
+production** — il ne s'allume que sur une cellule **historique** au nom sans
+dossier, or il n'en reste **aucune** (②) et la porte empêche d'en créer. Il
+reste comme filet pour les données **restaurées** par la cinquième porte (④).
+Je le dis plutôt que de laisser croire qu'il a été vu à l'écran.
+
+### ⑦ LE BANC `n°343` — DEUX ÉTAGES, ROUGE-AVANT MESURÉ
+
+`src/modules/einsatzsteuerung/__tests__/n343-die-tuer-liess-einen-namen-ohne-akte-durch.test.js`
+
+**ROUGE AVANT : 7 échecs / 3 verts.** Les trois verts sont les garde-fous qui
+ne devaient **pas** bouger (cellule vide, nom enregistré, effacement) — un
+banc dont tout échoue ne prouve pas qu'il vise juste.
+
+**UNIT ①..⑥** — la règle par la surface exportée : le refus et son motif ; la
+cellule vide qui n'est pas un refus ; le nom enregistré qui passe ;
+`zellenEntscheidung` qui n'écrit rien et ne notifie personne ; le nom **écrit**
+jugé derrière un `abgerechnet` réel ; l'effacement toujours possible.
+
+**KETTE ⑦..⑩** — les **vrais** modules voisins, dans les **deux** sens :
+⑦ `lib/vortag.js#teamVomVortagAnwenden` → la porte (l'écarté est nommé, et le
+fantôme n'est **pas** dans le plan du lendemain) ; ⑧ `lib/planungsAssistent.js#tuerLage`
+→ la porte (il n'est plus proposé) ; ⑨ la porte → `sperrText`/`zellenRefusText`
+(la phrase des six écrans, et sa traduction par `tt`) ; ⑩ la porte →
+`lib/woche.js#weekEinsaetze` — **le motif de fond de la clause, prouvé bout à
+bout** : l'heure refusée ne paraît **jamais** dans ce que le Lohn compte
+(`[]`), tandis que la contre-épreuve du même geste avec Anna Weber rend
+**1 Einsatz, `net = 450` minutes = 7:30 h**, exactement l'affichage de l'écran.
+
+**APRÈS : 10/10.** Suite complète : **598 fichiers, 9 181 tests, tous verts**.
+`eslint` sur les quatre fichiers touchés : **0 erreur**.
+
+### ⑧ CE QUE JE N'AI PAS ÉCRIT
+
+`docs/ANFORDERUNGEN-WORTLAUT.md` : **LU seulement**, l.3740-3751. Aucune règle
+d'affaires n'entre dans un registre. La question de savoir si un nom **libre**
+devrait pouvoir exister ailleurs (import, restauration) n'est **pas tranchée
+par moi** : elle est **inscrite en file**, avec le fait mesuré et les branches,
+sans recommandation.

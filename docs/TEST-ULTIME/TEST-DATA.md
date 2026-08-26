@@ -1447,3 +1447,32 @@ planning, et c'est vérifié à l'écran, pas supposé.
 Administrator` (`state:dispoprofiles` `3491 → 3492`). Aucun réglage
 d'exploitation (régime `dokumentRegel`, liste des types, Pflicht) n'a été
 touché.
+
+
+### `n°343` (27.08) — objets de campagne du tick
+
+| objet | où | état à la fin |
+|---|---|---|
+| `P-N343-ERFUNDEN` | `KW 09 · 01.03-07.03.27`, `P-TEST13-BAU`, cellule lundi `gemeldet` | **N'EXISTE PLUS.** Écrit **une seule fois**, avant correction, comme rouge-avant (`PATCH version=eq.10 => 200`) ; **effacé** dans le même tick. Les **quatre** tentatives suivantes, après correction, n'ont **rien** écrit (0 `PATCH`, version figée) |
+| `P-TEST13-MA` (`gemeldet`) | `KW 09` **et** `KW 10` de 2027 | **NETTOYÉ** — c'est l'acte que la clause 171 demandait avant de fermer la porte |
+| `P-TEST13-ABR` (`abgerechnet`) | `KW 09` **et** `KW 10` de 2027 | **NETTOYÉ** — jamais nommé par la mesure du 22.08, trouvé par le balayage de ce tick |
+| `P-TEST13-BAU` (Baustelle) | `KW 09`, `KW 10` | **CONSERVÉE** — objet `P-*` préexistant, porteur de l'historique matériel des `n°260`/`n°288`/`n°311`/`n°312`/`n°314`. La supprimer aurait effacé bien plus que ce tick |
+| `T14-MA-B` (Mitarbeiter de campagne) | différentiel du refus | **INCHANGÉ** — nom saisi, geste **refusé** par ses documents, donc rien d'écrit et **aucune** notification envoyée |
+
+**Réglages touchés puis rendus** : `Funktion` de la cellule témoin
+`150 SA → 100 SI → 150 SA` (deux `PATCH`, état d'origine rendu). **Aucun**
+réglage d'exploitation (régime `dokumentRegel`, liste des types Pflicht,
+documents d'un salarié, comptes) n'a été approché.
+
+**Instrumentation** : un `MutationObserver` **passif** sur `.toasts`, pour
+capturer des toasts qui vivent deux secondes — la capture d'écran ne les
+attrape pas (`TimeoutError: element is not visible`, LEÇON déjà écrite).
+**Retiré dans le même tick**, vérifié (`sondeEncoreLa: false`).
+
+**Décor de la contre-épreuve (`n°343`, 27.08)** — **CRÉÉ ET RENDU DANS LE
+MÊME TICK** : **4** documents `P-N343-DOK` sur `T14-MA-B` (Mitarbeiter **de
+campagne**), `ausgestellt 27.08.26` / `bis 31.12.28`, marqués `✓ geprüft`,
+puis **supprimés un par un**. Vérifié à l'écran : `P-N343-DOK` → **0
+occurrence**, dossier revenu à ses **2** documents d'origine,
+`WER IST NICHT PLANBAR` **(68) → (69)** avec les **quatre mêmes motifs**.
+**Aucun document d'un salarié RÉEL n'a été créé, modifié ni contrôlé.**

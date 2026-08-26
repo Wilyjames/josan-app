@@ -3704,3 +3704,46 @@ requete du tick n'a pu la changer**. Et les **4 entrees de permis orphelines**
 restent orphelines : la puce les **nomme**, ce qui est la regle du `n°333` ;
 decider s'il faut les effacer serait une **regle d'affaires**, elle appartient
 a Wilfrid.
+
+
+### `n°343` (27.08) — IDENTITY et MONEY, mesures citees
+
+**IDENTITY.** Avant : le plan pouvait porter un nom que **rien** ne rattachait
+a une personne, et le systeme en fabriquait un « travailleur » sans dossier.
+Mesure du tick : **4** champs dans cette situation sur **28** champs nommes
+(11 semaines, 224 cellules). Apres nettoyage et fermeture de la porte :
+**11 semaines / 224 cellules / 24 champs nommes / `0` non resolu**, et la
+porte empeche d'en creer un nouveau — verifie a l'ecran par trois gestes
+refuses et **zero `PATCH`**.
+
+**MONEY.** `Lohn ≈ 0,00 €` **avant et apres** le nettoyage, sur `KW 09` comme
+sur `KW 10`. Les 7:30 h retirees de chaque semaine n'etaient portees par
+**aucun** des 69 salaries — c'est la definition meme du defaut. **Aucun euro
+d'aucune personne reelle n'a bouge.** Le banc `n343` ⑩ prouve la regle en
+amont de l'argent : une cellule refusee ne produit **aucun** Einsatz
+(`weekEinsaetze` rend `[]`), donc rien a payer au nom de personne ; la
+contre-epreuve rend **1 Einsatz, `net = 450` min**.
+
+**TIME.** Les 15:00 h totales retirees (2 × 7:30) ne sont **pas** perdues pour
+quelqu'un : elles n'avaient pas de destinataire. Elles ne sont **pas** non plus
+recomptees ailleurs — le balayage final ne trouve aucun champ nomme neuf.
+
+**STATUS.** Les deux cellules etaient `0/1 bestätigt` ; elles sont `0/0`. Aucune
+transition de confirmation n'a ete franchie : `meldeEntfernt` sort avant toute
+notification sur une cellule jamais confirmee — verifie au code (l.2994) et
+par l'absence de toute ecriture `state:notif*` au reseau.
+
+**SINGLE_SOURCE.** La regle « ce nom designe-t-il quelqu'un ? » vit desormais a
+**un seul endroit**, `darfEingeplantWerden`. Les trois autres portes du plan
+l'APPELLENT ; la quatrieme (`tauschImPlan`) est sure par construction ; la
+cinquieme (import) est nommee en file plutot que dupliquee.
+
+**`n°343` — contre-epreuve, et ce qu'elle ajoute aux invariants.** La porte
+OUVRE : `T14-MA-B` debloque a ete **accepte** et ses `7:30 h` sont apparues
+au plan (`0:00 h -> 7:30 h geplant`), puis **retirees** avec lui
+(`-> 0:00 h`). **TIME** : l'heure suit la personne, dans les deux sens, sans
+residu. **MONEY** : `Lohn ≈ 0,00 €` du debut a la fin — ce Mitarbeiter de
+campagne n'a pas de tarif, donc aucun euro n'a ete cree ni detruit.
+**IDENTITY** : le compteur `NICHT PLANBAR` est revenu a **69** avec les
+**quatre memes motifs** sur le meme homme — l'etat d'exploitation de Wilfrid
+est rendu a l'identique.

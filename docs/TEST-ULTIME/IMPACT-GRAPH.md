@@ -4333,3 +4333,48 @@ preuves du `n°338` et du `n°339` — sont **inchangees au caractere pres**, et
 suite complete (597 fichiers / 9 171 tests) est verte. Le seul comportement
 modifie ailleurs est le retrait effectif d'un canal Broadcast, dont le retest
 minimal est **inscrit en file `P3`** plutot que revendique ici.
+
+
+### `n°343` (27.08) — LE NOM VOYAGE JUSQU'À LA PORTE
+
+Arêtes **établies par le code lu et par l'écran**, pas ajoutées « au cas où ».
+
+    geste : saisie d'un nom dans une cellule du Wochenplan
+      -> App.jsx#setP
+      -> einsatzsteuerung/logic#zellenEntscheidung   (nameNu = nom RESOLU par namensPatch)
+      -> App.jsx#tuer(ma, dd, funktion, NAME)        <-- l'arete NEUVE : le nom
+      -> einsatzsteuerung/logic#darfEingeplantWerden (SPERRE.UNBEKANNT)
+      -> zellenRefusText -> sperrText -> toast de l'ecran
+
+    geste : « Team vom Vortag »
+      -> App.jsx#teamVomVortag -> lib/vortag#teamVomVortagAnwenden
+      -> darfName -> App.jsx#tuerFuerName(name,…)    <-- l'arete NEUVE
+      -> darfEingeplantWerden -> abgelehnt[] -> sperrText -> toast
+
+    ecran : panneau de l'assistant / « 1-Klick einplanen »
+      -> lib/planungsAssistent#tuerLage(namen)
+      -> darfEingeplantWerden({… name: n})           <-- l'arete NEUVE
+      -> abgewiesen[] -> l'ecran ne PROPOSE plus le nom sans dossier
+
+    ecran : mosaique du jour (Schicht-Bereitschaft)
+      -> App.jsx personen[].nichtPlanbar
+      -> tuer(…, abgerechnet || gemeldet)            <-- l'arete NEUVE
+      -> sperrText  (filet pour une cellule HISTORIQUE ; 0 porteur en prod)
+
+    aval, invariant MONEY/TIME :
+      cellule refusee -> RIEN d'ecrit -> lib/woche#weekEinsaetze ne voit rien
+      -> lohn / Bestaetigungen / Nachweise ne comptent rien au nom de personne
+
+**Arête VÉRIFIÉE ABSENTE** (mesurée, pas supposée) :
+`modules/antraege/logic#tauschImPlan` n'a **pas** besoin de la porte — son
+`name` vient d'un objet `Mitarbeiter` résolu dans `App.jsx` l.1451-1452, qui
+**lève** si le collègue n'est pas aux Stammdaten.
+
+**Arête LAISSÉE OUVERTE, à dessein** : `lib/excel.js` l.43 et
+`data/repositories/planung.js` l.238 écrivent `gemeldet`/`abgerechnet` **sans**
+passer par la porte — restauration d'historique, ligne `P3` ouverte.
+
+**Preuves rendues STALE par ce changement : AUCUNE.** Les fonctions touchées
+gardent leur comportement pour tout appelant qui ne passe **pas** de `name` —
+la suite complète (598 fichiers / 9 181 tests) est verte sans une seule
+retouche de banc existant, y compris `u0-2-eine-tuer` F6 et `n189`.

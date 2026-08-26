@@ -6242,3 +6242,119 @@ Tick de PRESENTATION. Console `error` **0**, **4 141** requetes API **toutes `20
 - EXPECTED_CHANGES : `app:ui.lang` `de → fr → de` ; l'etat du canal `SUBSCRIBED → refuse → SUBSCRIBED`
 - UNEXPECTED_CHANGES : **aucun.** `browser_network_requests` : 962 requetes `/rest/v1`+`/auth/v1`+`/storage/v1`, **0 × 4xx/5xx**. Aucun objet metier cree, aucun `P-*` laisse en production, aucun compte touche.
 - SOL RENDU : `app:ui.lang = "de"`, verifie a l'ecran dans les DEUX onglets ; onglet instrumente **ferme** (l'`addInitScript` et le patch de `WebSocket` partent avec lui)
+
+
+### `n°343` — BEFORE / ACTION / AFTER (27.08, plan `KW 09` et `KW 10` de 2027)
+
+**BEFORE 1 (rouge-avant, chunk `index-D_D51S9V.js`)**
+`KW 09` · Kasten `P-TEST13-BAU` · lundi : `gemeldet = P-TEST13-MA`,
+`abgerechnet = P-TEST13-ABR`, `funktion = 150 SA`, `07:00-15:00`.
+En-tete : `✓ 0/1 bestätigt · 0:00 h` · `🕒 7:30 h geplant · Lohn ≈ 0,00 €`.
+`Planungsqualität : 1 × Kein Mitarbeiter mit diesem Namen`.
+`plan:week:01.03-07.03.27` **version 10**.
+
+**ACTION 1** — saisie du nom invente `P-N343-ERFUNDEN` dans `gemeldet`.
+
+**AFTER 1** — **ACCEPTE**, zero toast, cellule = `P-N343-ERFUNDEN`,
+`PATCH …&version=eq.10&select=version => 200`. **C'EST LE DEFAUT.**
+
+**ACTION 2** — nettoyage des **quatre** champs de nom (KW 09 et KW 10), au
+clavier, par le chemin de l'application.
+
+**AFTER 2** — `KW 09` : `✓ 0/0 bestätigt · 0:00 h` · `🕒 0:00 h geplant ·
+Lohn ≈ 0,00 €`, panneau `Planungsqualität` **disparu** ; `KW 10` : idem.
+`PATCH version=eq.11` (KW 09) et `version=eq.25` (KW 10), tous deux `200`.
+
+**ACTION 3** — deploiement `index-YOTPyCnD.js`, rechargement, **meme geste**
+qu'en ACTION 1, **deux fois**, puis avec le salarie enregistre `T14-MA-B`.
+
+**AFTER 3** — trois refus, trois motifs :
+`⛔ P-N343-ERFUNDEN … — Kein Mitarbeiter mit diesem Namen` (×2) et
+`⛔ T14-MA-B … — Ausbildungs- & FIT-Zertifikate (fehlt), Aufenthaltstitel
+(fehlt), Arbeitserlaubnis (fehlt), Psychologische Untersuchung (fehlt)`.
+Cellule **vide** apres chacun. `plan:week:01.03-07.03.27` : **8 `GET`,
+0 `PATCH`** — version figee a **12**.
+
+**ACTION 4** — `Funktion` de la meme cellule : `150 SA → 100 SI → 150 SA`.
+
+**AFTER 4** — accepte deux fois, sans toast :
+`PATCH …version=eq.12 => 200` puis `version=eq.13 => 200`. La cellule n'est
+donc **pas gelee** : seuls les champs de NOM sont gardes.
+
+**EXPECTED_CHANGES** — les 4 noms libres disparaissent ; `7:30 h → 0:00 h` sur
+chaque semaine ; `0/1 → 0/0 bestätigt` ; le panneau `Planungsqualität`
+s'eteint ; la version de `plan:week` bouge **uniquement** sur les ecritures
+autorisees.
+
+**UNEXPECTED_CHANGES** — **aucun.** `Lohn ≈ 0,00 €` inchange au centime sur les
+deux semaines. Console **0 erreur / 0 avertissement** depuis le rechargement.
+Reseau **1 637** requetes non statiques, **1 636** `/rest/v1`, **0 × 4xx/5xx**.
+Aucun compte touche, aucun compte reactive, aucune Baustelle supprimee, aucun
+reglage d'exploitation (regime `dokumentRegel`, types Pflicht, documents d'un
+salarie) modifie.
+
+**SOL RENDU** — `funktion = 150 SA` (etat d'origine), Kasten referme, sonde
+DOM (`MutationObserver` passif sur `.toasts`) **retiree dans le meme tick**
+(`disconnect()` + `delete`, verifie : `sondeEncoreLa: false`). Balayage temoin
+final : **0 nom non resolu sur 11 semaines**.
+
+
+### `n°343` — BEFORE / ACTION / AFTER (27.08, contre-epreuve A -> B -> A')
+
+**BEFORE A** — `Dokumente & Scheine` : `WER IST NICHT PLANBAR (69)`.
+`T14-MA-B` **GESPERRT**, quatre motifs `(fehlt)` ; son dossier porte **2**
+documents (`Bahnarzt-Untersuchung` 15.01.24 -> 30.06.25 **abgelaufen**, et
+01.08.26 -> 01.08.28 **gueltig**, tous deux `✓ GEPRÜFT` d'origine).
+
+**ACTION B1** — creation de **4** documents (`Ausbildungs- & FIT-Zertifikate`,
+`Aufenthaltstitel`, `Arbeitserlaubnis`, `Psychologische Untersuchung`),
+`ausgestellt 27.08.26`, `bis 31.12.28`, notiz `P-N343-DOK`.
+
+**AFTER B1** — compteur **inchange a (69)** ; les quatre motifs passent de
+`(fehlt)` a **`(noch nicht kontrolliert)`**. *Le controle est une DEUXIEME
+condition, et l'ecran le montre.*
+
+**ACTION B2** — les **4** `✓ geprüft`.
+
+**AFTER B2** — les motifs tombent **un par un**, puis **(69) -> (68)** ;
+`T14-MA-B` **quitte** la liste des bloques ; grille
+`✓ 01.08.28 · ✓ 31.12.28 · ✓ 31.12.28 · ✓ 31.12.28 · — · ✓ 31.12.28`.
+
+**ACTION B3** — Wochenplan `KW 09`, **la meme cellule**, **le meme champ** :
+saisie de `T14-MA-B`.
+
+**AFTER B3** — **ACCEPTE**. `input.value = "T14-MA-B"`, **0 toast**,
+`✓ 0/0 -> 0/1 bestätigt`, `🕒 0:00 h -> 7:30 h geplant`, `Lohn ≈ 0,00 €`
+(le tarif de ce Mitarbeiter de campagne est nul, coherent avec les mesures
+anterieures), `PATCH plan:week:01.03-07.03.27 version=eq.14 => 200`.
+Assistant du meme jour : `🧠 Assistent: 0 · ⛔ 69` -> **`1 · ⛔ 68`**.
+
+**ACTION A'** — restitution : cellule videe ; les **4** documents supprimes un
+par un (modale `Dokument wirklich entfernen?` -> `OK, löschen`).
+
+**AFTER A'** — `✓ 0/0 bestätigt · 0:00 h geplant` ; `P-N343-DOK` : **0
+occurrence** ; dossier de `T14-MA-B` revenu a ses **2** documents d'origine,
+**identiques** (memes dates, memes horodatages de controle) ;
+`WER IST NICHT PLANBAR` **(69)**, `T14-MA-B` **GESPERRT** avec **les quatre
+memes motifs `(fehlt)`**.
+
+**EXPECTED_CHANGES** — le compteur descend puis remonte ; la cellule accepte
+puis se vide ; la version de `plan:week` avance d'un cran par ecriture
+autorisee.
+
+**UNEXPECTED_CHANGES** — **aucun.** Reseau final **6 310** requetes non
+statiques, **6 309** `/rest/v1`, **0 × 4xx/5xx**. Aucun reglage d'exploitation
+approche (regime `dokumentRegel`, liste des types Pflicht, dossier d'un
+salarie **reel**) ; aucun compte touche ni reactive.
+
+⚠ **OBSERVATION, NON RETENUE COMME DEFAUT** : la console porte **une** erreur,
+`[realtime] app_state_rt : Kanal abgewiesen (CHANNEL_ERROR) — socket closed:
+1006`. C'est l'app qui **rapporte elle-meme** (correctif `n°342`) une coupure
+websocket et bascule sur le filet de 15 s. Elle est apparue **avant** le
+deploiement de ce tick, accompagnee d'un `ERR_NAME_NOT_RESOLVED` — une panne
+reseau de la machine d'automatisation. **Les donnees ont continue de passer** :
+6 309 requetes `/rest/v1` toutes `200`. Aucune ligne de code reseau n'a ete
+touchee par le `n°343`. Rapporte ici plutot que transforme en defaut.
+
+**SOL RENDU** — sonde DOM retiree, marqueurs `data-n343*` retires
+(`tagsRestants: 0`).
