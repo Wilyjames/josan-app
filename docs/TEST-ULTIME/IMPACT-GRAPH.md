@@ -4074,7 +4074,8 @@ pas (`n°333`).
  - `fuhrpark/logic.js#fuehrerscheinStatus → fahrgemeinschaft/logic.js#fahrbereitAm
    → #fuehrerscheinPruefen` : le seul consommateur qui juge le permis **au jour
    du trajet** (audit G04), et le seul qui **ne refuse pas** l'absent.
-   ⚠ **arête portant une divergence de règle non tranchée** → `Q10`.
+   ⚠ **arête portant une divergence de règle non tranchée** → `Q16`
+   *(numérotée `Q10` jusqu'au 26.08, `n°340`)*.
 
 **ARÊTES ÉTABLIES AU CODE, PROFIL NON OUVERT CE TICK**
  - `fuehrerscheinStatus → App.jsx l.3449 (chip de l'assistant de
@@ -4107,7 +4108,7 @@ Arêtes **établies par lecture de code ET mesure d'écran**, pas supposées :
  - `#maPlanbar` → porte du **Lohn** → `🔒 Lohn-Freigabe gesperrt (…)`.
  - **Arête ABSENTE, mesurée** : `darfEingeplantWerden` rend `unbekannt:true`
    pour un nom libre — **aucun consommateur**. Nœud terminal sans lecteur
-   (`Q12`).
+   (`Q17`, numérotée `Q12` jusqu'au 26.08, `n°340`).
 
 ## RETEST `P2` (22.08) — `laeuftAbListe`, UNE LISTE POUR CINQ LECTEURS
 
@@ -4244,3 +4245,40 @@ balayage ne voit pas ») documente le trou connu de ce nœud.
 ⚠ **Arete de dependance a retenir pour les futures preuves** : `supabase.js` ne jette plus le
 statut HTTP. Tout consommateur qui lisait uniquement `error.code` raisonnait sur un fait
 amput e — c'est ce qui a rendu le premier correctif inerte.
+
+## RETEST `P1` (26.08) — `n°340`, LE GARDE DU REGISTRE DES QUESTIONS
+
+```text
+NŒUD NEUF
+  scripts/fragen-register.mjs#pruefeFragen
+    <- APPELÉ PAR scripts/githooks/pre-commit  (a l'INSTANT de l'ecriture,
+       via core.hooksPath = scripts/githooks ; juge la version INDEXEE)
+    <- APPELÉ PAR src/__tests__/szenario.28-rezeptur.test.js § 1.5
+       (second filet, au bout de la suite)
+    <- APPELÉ PAR src/__tests__/n340-zwei-fragen-eine-nummer.test.js
+  ==> LIT docs/TEST-ULTIME/FRAGEN-WILFRID.md (table + titres + puces)
+
+ARÊTE ÉTABLIE, ET C'EST ELLE LE DÉFAUT
+  Avant le 26.08 cette arête N'EXISTAIT PAS : la meme regle vivait deja dans
+  scripts/wortlaut-registre.mjs (n°298) et n'etait cablee QUE sur le Wortlaut.
+  Famille (iii) : regle juste, lue, mais rien ne l'appelle sur ce registre-ci
+  quand le fait arrive. UN GARDE ARME SUR UN REGISTRE N'EST PAS ARME SUR LES
+  REGISTRES.
+
+ARÊTE PARTAGÉE, VÉRIFIÉE INTACTE
+  scripts/githooks/pre-commit -> scripts/wortlaut-registre.mjs
+  Le crochet porte desormais DEUX registres par une fonction commune. Le n°298
+  est un acquis paye : banc n340 ⑬ l'epingle mot pour mot, et les 14 tests du
+  n298 sont restes verts.
+
+NŒUD SANS GARDE, MESURÉ CE TICK (balayage de famille)
+  la serie n<NNN> elle-meme : le systeme de fichiers garantit l'unicite du NOM,
+  jamais celle du NUMERO. n108 = DEUX defauts differents (S-013 lib / S-053
+  kraftstoff), 54 citations. -> RETEST-QUEUE P2 (26.08).
+  n111 n'est PAS une collision : un defaut, deux moities assumees.
+  Table d'index des verdicts (SZENARIEN l.23-96) : 71 TESTs, zero doublon.
+```
+
+⚠ **AUCUN nœud d'application n'est touché** : les seuls fichiers de `src/`
+modifiés sont sous `__tests__/`. **Aucune preuve `PASS-JOUÉ` ne devient
+`STALE`** — vérifiable en une ligne (`git status -- src/`).

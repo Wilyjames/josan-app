@@ -1,11 +1,19 @@
 #!/bin/sh
 # ============================================================
 #  DEFAUT n298 — LE DECLENCHEUR MANQUANT DU REGISTRE DU WORTLAUT
+#  DEFAUT n340 — LE MEME MANQUE, SUR LE REGISTRE DES QUESTIONS
 #
 #  La regle d'unicite des numeros `[-> (n)` existait et etait juste ;
 #  elle n'etait appelee qu'au bout de la suite complete, donc des HEURES
 #  apres l'ecriture, et elle bloquait alors tous les deploiements.
 #  Ce crochet l'appelle a l'instant ou le fait devient durable : le commit.
+#
+#  n340 (26.08) : la meme regle n'avait JAMAIS ete appelee sur
+#  `docs/TEST-ULTIME/FRAGEN-WILFRID.md`, qui numerote pourtant lui aussi —
+#  et dont les numeros sont ce que Wilfrid CITE quand il tranche. Deux
+#  `Q10` et deux `Q12` s'y sont installes. Meme famille (iii) : la regle
+#  est ecrite, elle est correcte, rien ne l'appelle quand le fait arrive.
+#  Un garde arme sur UN registre n'est pas arme sur LES registres.
 #
 #  POURQUOI ICI ET PAS AILLEURS (decision tracee, cf. SZENARIEN n298) :
 #   - `.git/hooks` n'est pas versionne  -> ce dossier l'est, et
@@ -14,51 +22,72 @@
 #     git voit TOUS les auteurs, y compris un editeur de texte ;
 #   - la porte du deploiement est trop tard : c'est elle que le doublon bloque.
 #
-#  IL NE PEUT PAS ARRETER LE MARATHON : il ne s'execute que si le Wortlaut
-#  est INDEXE (la campagne ne l'indexe jamais, le document est en lecture
-#  seule pour elle) et il sort 0 des que quelque chose d'autre qu'un doublon
-#  cloche. Un garde qui bloque pour une raison d'outillage apprend a etre
-#  contourne.
+#  IL NE PEUT PAS ARRETER LE MARATHON : chaque garde ne s'execute que si SON
+#  fichier est INDEXE, et il sort 0 des que quelque chose d'autre qu'un
+#  doublon cloche. Un garde qui bloque pour une raison d'outillage apprend a
+#  etre contourne.
 # ============================================================
 
-WORTLAUT="docs/ANFORDERUNGEN-WORTLAUT.md"
+# Un registre = un fichier, son verificateur, et le mot qui le nomme.
+#   $1 chemin du registre (relatif a la racine)
+#   $2 nom du script verificateur dans scripts/
+#   $3 libelle affiche a l'humain
+#   $4 la phrase qui dit A QUI appartient la numerotation de ce registre
+# Sort 1 SEULEMENT sur un doublon avere. Tout le reste : 0.
+pruefe_registre() {
+  REG="$1"
+  SKRIPT="$2"
+  NAME="$3"
+  EIGNER="$4"
 
-# 1. Rien a faire si le Wortlaut n'est pas dans ce commit.
-if ! git diff --cached --name-only --diff-filter=ACMR -- "$WORTLAUT" | grep -q .; then
-  exit 0
-fi
+  # 1. Rien a faire si ce registre n'est pas dans ce commit.
+  if ! git diff --cached --name-only --diff-filter=ACMR -- "$REG" | grep -q .; then
+    return 0
+  fi
 
-TOP=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
-PRUEFER="$TOP/scripts/wortlaut-registre.mjs"
+  TOP=$(git rev-parse --show-toplevel 2>/dev/null) || return 0
+  PRUEFER="$TOP/scripts/$SKRIPT"
 
-# 2. Portes ouvertes : outillage absent = avertissement VISIBLE, jamais un blocage.
-if [ ! -f "$PRUEFER" ]; then
-  echo "wortlaut-registre : $PRUEFER introuvable — garde INACTIF sur ce commit." >&2
-  exit 0
-fi
-if ! command -v node >/dev/null 2>&1; then
-  echo "wortlaut-registre : node absent du PATH — garde INACTIF sur ce commit." >&2
-  exit 0
-fi
+  # 2. Portes ouvertes : outillage absent = avertissement VISIBLE, jamais un blocage.
+  if [ ! -f "$PRUEFER" ]; then
+    echo "${SKRIPT%.mjs} : $PRUEFER introuvable — garde INACTIF sur ce commit." >&2
+    return 0
+  fi
+  if ! command -v node >/dev/null 2>&1; then
+    echo "${SKRIPT%.mjs} : node absent du PATH — garde INACTIF sur ce commit." >&2
+    return 0
+  fi
 
-# 3. On juge la version INDEXEE, pas celle de l'arbre de travail : c'est
-#    elle qui va entrer dans l'histoire.
-git show ":$WORTLAUT" | node "$PRUEFER" - >/dev/null
-CODE=$?
+  # 3. On juge la version INDEXEE, pas celle de l'arbre de travail : c'est
+  #    elle qui va entrer dans l'histoire.
+  git show ":$REG" | node "$PRUEFER" - >/dev/null
+  CODE=$?
 
-if [ "$CODE" -ne 1 ]; then
-  exit 0
-fi
+  if [ "$CODE" -ne 1 ]; then
+    return 0
+  fi
 
-echo "" >&2
-echo "------------------------------------------------------------" >&2
-echo " COMMIT REFUSE — le registre du Wortlaut porte un doublon" >&2
-echo "------------------------------------------------------------" >&2
-echo " Le detail est au-dessus : le numero, et les lignes ou il apparait." >&2
-echo " Ce garde ne propose aucun numero de remplacement : le Wortlaut est" >&2
-echo " le document de Wilfrid, lui seul le numerote." >&2
-echo " La meme regle est appliquee par la suite de tests (recette 28, 1.4)," >&2
-echo " donc passer outre (git commit --no-verify) ne supprime pas le" >&2
-echo " probleme : il ressort au prochain deploiement." >&2
-echo "------------------------------------------------------------" >&2
-exit 1
+  echo "" >&2
+  echo "------------------------------------------------------------" >&2
+  echo " COMMIT REFUSE — $NAME porte un doublon" >&2
+  echo "------------------------------------------------------------" >&2
+  echo " Le detail est au-dessus : le numero, et les lignes ou il apparait." >&2
+  echo " Ce garde ne propose aucun numero de remplacement : $EIGNER" >&2
+  echo " La meme regle est appliquee par la suite de tests (recette 28)," >&2
+  echo " donc passer outre (git commit --no-verify) ne supprime pas le" >&2
+  echo " probleme : il ressort au prochain deploiement." >&2
+  echo "------------------------------------------------------------" >&2
+  return 1
+}
+
+# --- Registre du Wortlaut (n298) — le document de Wilfrid, lui seul le numerote.
+pruefe_registre "docs/ANFORDERUNGEN-WORTLAUT.md" "wortlaut-registre.mjs" \
+  "le registre du Wortlaut" \
+  "le Wortlaut est le document de Wilfrid, lui seul le numerote." || exit 1
+
+# --- Registre des questions (n340) — les numeros que Wilfrid cite pour trancher.
+pruefe_registre "docs/TEST-ULTIME/FRAGEN-WILFRID.md" "fragen-register.mjs" \
+  "le registre des questions" \
+  "la plus RECENTE bouge, jamais la plus ancienne, et ses citations la suivent." || exit 1
+
+exit 0

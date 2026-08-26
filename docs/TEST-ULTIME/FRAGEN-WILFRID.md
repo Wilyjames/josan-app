@@ -20,6 +20,17 @@ en production**, et les **actions opposées** que la réponse commanderait.
 Jamais de recommandation, jamais de branche préférée — c'est précisément
 l'arbitrage qui n'appartient pas au système.
 
+**LE NUMÉRO EST CE QUE WILFRID CITE QUAND IL TRANCHE — donc il est unique.**
+Trois formes d'écriture coexistent ici et ont toujours coexisté : la **ligne
+de tableau** (`| Q1 | …`), la **puce** (`- **Q10 — …`) et le **titre**
+(`### Q16 — …`). Un lecteur qui n'en regarde qu'une croit un numéro libre
+alors qu'il est pris : c'est ainsi que `Q10` et `Q12` ont été attribués deux
+fois (défaut `n°340`, 26.08). Le garde `scripts/fragen-register.mjs` lit **les
+trois formes**, exige l'unicité, et il est appelé **à l'instant de
+l'écriture** par le crochet de commit — pas seulement au bout de la suite.
+Si deux numéros se percutent malgré tout : **la plus récente bouge, jamais la
+plus ancienne**, et toutes ses citations la suivent.
+
 | # | sujet | clauses en conflit (verbatim) | mesuré en production | ce que la réponse commande | état | tranché le |
 |---|---|---|---|---|---|---|
 | Q1 | Überzeit — compteur ou majoration ? | « les heres supplementaire vont tjrs au compteur » (19.08) · n°46 : deux régimes coexistent, `AZK` (au compteur) et `Zuschlag` (payées avec majoration, sans aller au compte) | régime `ÜZ ausbezahlt` employé et porté jusqu'aux portes d'export depuis le n°229 (17.08) | **(a)** le régime `Zuschlag` disparaît → le n°229 doit être RÉTRACTÉ comme le n°223 · **(b)** le régime reste mais n'est réglé chez personne → aucun code ne bouge, seulement vérifier en production qu'aucun Mitarbeiter n'y est réglé | **TRANCHÉ → (a)** · Wortlaut 154 : « les heures supplementaire vont au compteur » · « et sont considerer le moi d apres ». Le régime `Zuschlag` N'EXISTE PLUS ; le report au mois suivant fait partie de la règle. Ligne P0 ouverte à la RETEST-QUEUE. **EXÉCUTÉ le 20.08 — défaut `n°282`.** | 19.08 |
@@ -86,7 +97,14 @@ ni par un worker ni à la main.
 
 ---
 
-### Q10 — un salarié dont le permis n'est **pas au dossier** : la Zuordnung du Fuhrpark doit-elle **refuser**, ou seulement **le dire** ?
+### Q16 — un salarié dont le permis n'est **pas au dossier** : la Zuordnung du Fuhrpark doit-elle **refuser**, ou seulement **le dire** ?
+
+> ⚠ *Cette question a porté le numéro `Q10` du 22.08 au 26.08. Elle en portait
+> un déjà pris : `Q10` désigne, depuis le 21.08 05:03, « la TROISIÈME cloche
+> Rückgabe fällig doit-elle suivre l'union ? ». La plus récente bouge, jamais
+> la plus ancienne — c'est la règle appliquée au numéro `155` du Wortlaut.
+> **Rien d'autre n'a changé : ni le texte, ni les branches, ni l'état.**
+> (défaut `n°340`)*
 
 *Ce qui est en conflit* — **① L'ÉNONCÉ DU TEST 71** (`docs/TEST-ULTIME-COMPLET.md`
 l. 1010-1019), verbatim : « Teste le permis dans ses quatre états : absent ·
@@ -151,7 +169,14 @@ bloqué** : les trois gardes du Fuhrpark et la garde de la Fahrgemeinschaft sont
 **mot pour mot celles d'avant**. Sujet **gelé** jusqu'à ta réponse. Récit
 complet et différentiel joué à l'écran : `SZENARIEN.md` § **TEST 71** ② et ③.
 
-## Q12 — UN NOM QUI NE DÉSIGNE PERSONNE PASSE LA PORTE DU PLANNING SANS UN MOT
+## Q17 — UN NOM QUI NE DÉSIGNE PERSONNE PASSE LA PORTE DU PLANNING SANS UN MOT
+
+> ⚠ *Cette question a porté le numéro `Q12` du 22.08 au 26.08. Elle en portait
+> un déjà pris : `Q12` désigne, depuis le 21.08 08:18, « un groupe replié
+> doit-il porter la couleur de son item le plus urgent ? ». La plus récente
+> bouge, jamais la plus ancienne — c'est la règle appliquée au numéro `155`
+> du Wortlaut. **Rien d'autre n'a changé : ni le texte, ni les branches, ni
+> l'état.** (défaut `n°340`)*
 
 **Ce que le Wortlaut dit, verbatim** (165, 22.08) : « un nom libre qui ne
 désigne aucun salarié enregistré PASSE la porte entièrement

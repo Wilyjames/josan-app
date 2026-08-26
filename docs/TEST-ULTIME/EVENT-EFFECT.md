@@ -1816,7 +1816,8 @@ notification de valeur complète), qui est le geste réel de l'écran.
 Un nom libre accepté ne déclenche **rien** : ni chip, ni ligne dans
 `Planungsqualität`, ni notification. `unbekannt:true` existe et **aucun
 consommateur ne le lit**. Aucun `n<NNN>` nommé : décider qu'un inconnu doit
-être signalé ou refusé serait écrire une règle métier. → `Q12`.
+être signalé ou refusé serait écrire une règle métier. → `Q17`
+*(numérotée `Q12` jusqu'au 26.08, `n°340`)*.
 
 ## RETEST `P2` (22.08) — DÉPÔT D'UN DOCUMENT → LES QUATRE ÉCRANS
 

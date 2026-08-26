@@ -2011,7 +2011,7 @@ montre —, plus l'**avis** « Unterkunft-Vertrag beendet » du dépôt.
  - écrivain unique : `fuhrparkRepository.fuehrerscheinSetzen(maId, daten)` — **il n'existe aucun effaceur** : une clé posée ne peut plus être retirée par l'application (constat, pas défaut ; c'est ce qui a laissé vivre les quatre orphelines)
  - interprète unique : `fuhrpark/logic.js#fuehrerscheinStatus(akte, now)` → `{status, label, farbe, fahrbereit, tage}` — **ne porte PAS `gueltigBis`**
  - consommateurs mesurés : `FuehrerscheinPanel` (tableau + compteur) · `ZuordnungKarte` (chip + options + refus) · `FahrzeugProtokollSheet` (ligne d'entrée + bouton) · `repository` ×3 (les trois portes) · `App.jsx` l.3449 (chip de l'assistant) · `fahrgemeinschaft/logic.js#fahrbereitAm` / `#fuehrerscheinPruefen` — **le seul consommateur qui juge le permis AU JOUR DU TRAJET** et non aujourd'hui (audit G04)
- - ⚠ **deux règles pour le même fait** : la Fahrgemeinschaft ne refuse que le périmé, le Fuhrpark refuse aussi l'absent. **Divergence NON tranchée** → `FRAGEN-WILFRID` `Q10`.
+ - ⚠ **deux règles pour le même fait** : la Fahrgemeinschaft ne refuse que le périmé, le Fuhrpark refuse aussi l'absent. **Divergence NON tranchée** → `FRAGEN-WILFRID` `Q16` *(numérotée `Q10` jusqu'au 26.08, `n°340`)*.
 
 ### Fait critique · « MITARBEITER NICHT PLANBAR » — 22.08.2026 (RETEST `P0`)
 

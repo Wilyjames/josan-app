@@ -27,10 +27,12 @@ import { wendeStatusAn } from "../modules/notifications/logic.js";
 import { lnRepository } from "../modules/ln/repository.js";
 import { verwaltungRepository } from "../modules/verwaltung/repository.js";
 import { pruefeRegister, formatiereBefund } from "../../scripts/wortlaut-registre.mjs";
+import { pruefeFragen, formatiereFragenBefund } from "../../scripts/fragen-register.mjs";
 
 const lies = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
 const SUIVI = lies("../../docs/josan-implementation-progress.md");
 const WORTLAUT = lies("../../docs/ANFORDERUNGEN-WORTLAUT.md");
+const FRAGEN = lies("../../docs/TEST-ULTIME/FRAGEN-WILFRID.md");
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
@@ -72,6 +74,19 @@ describe("1 · l'état de la mission, bloc par bloc", () => {
     // Les blocs d'interprétation anciens numérotent leurs SOUS-points (1)(2)(3)
     // — seuls les numéros de registre (≥ 10) doivent être uniques.
     expect(befund.doublons, formatiereBefund(befund)).toEqual([]);
+  });
+
+  // n°340 : le MÊME manque, un registre plus loin. La règle d'unicité était
+  // armée sur le Wortlaut et sur lui seul — deux `Q10` et deux `Q12` se sont
+  // installés dans le registre des questions, celui dont Wilfrid CITE les
+  // numéros quand il tranche. Même doctrine qu'au § 1.4 : la règle vit dans
+  // scripts/fragen-register.mjs, que le crochet de commit appelle À L'INSTANT
+  // de l'écriture ; cette recette est le second filet, et elle lit la MÊME
+  // implémentation pour que les appelants ne divergent jamais.
+  it("1.5 · le registre des questions est complet et sans double", () => {
+    const befund = pruefeFragen(FRAGEN);
+    expect(befund.gesamt).toBeGreaterThanOrEqual(15);
+    expect(befund.doublons, formatiereFragenBefund(befund)).toEqual([]);
   });
 });
 

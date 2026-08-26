@@ -40,8 +40,9 @@
 //  […] on ne condamne pas ». Le Fuhrpark, lui, refuse LES DEUX, et cela ne
 //  change pas : décision de Wilfrid du 07.08 (JOSAN-P1-033), inscrite dans
 //  `repository.js`. Ce qui change est ce que la porte DIT, et QUAND.
-//  La divergence entre les deux modules est portée à `FRAGEN-WILFRID.md` Q10
-//  et n'est tranchée par personne d'autre que lui.
+//  La divergence entre les deux modules est portée à `FRAGEN-WILFRID.md` Q16
+//  (numérotée Q10 jusqu'au 26.08 — collision, defaut n°340) et n'est tranchée
+//  par personne d'autre que lui.
 //
 //  ATTENDUS : dérivés de l'énoncé du TEST 71 et du Wortlaut 23.07 (1)
 //  (« contrôle avant Zuordnung d'un véhicule »), jamais recopiés de
@@ -259,7 +260,7 @@ describe("n°332 · KETTE — de l'écran de Zuordnung aux modules qui lisent le
       .toBe("abgelaufen");
   });
 
-  it("⑯ AVAL · ET LA DIVERGENCE EST NOMMÉE, PAS TRANCHÉE (Q10)", async () => {
+  it("⑯ AVAL · ET LA DIVERGENCE EST NOMMÉE, PAS TRANCHÉE (Q16)", async () => {
     const S = await fuhrparkRepository.uebersicht();      // aucun permis posé
     // Fahrgemeinschaft : le dossier vide ne condamne pas — elle RETOURNE le statut
     const st = fuehrerscheinPruefen(MA_ID, { [MA_ID]: null }, "2026-08-24");
