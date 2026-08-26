@@ -235,7 +235,16 @@ export const SPERRE = {
   ABWESEND: "abwesend",
   SCHULUNG: "schulung",
   NICHT_VERFUEGBAR: "nicht_verfuegbar",
+  // n°343 · Wortlaut (171) : « un nom qui ne designe aucun salarie enregistre
+  // NE PASSE PLUS la porte du planning ». Cinquieme verrou, et le seul qui ne
+  // juge pas la personne : il juge le fait qu'il n'y en ait pas.
+  UNBEKANNT: "unbekannt",
 };
+
+// Le motif du cinquieme verrou. La chaine EXISTE DEJA — `personDerZelle` la
+// rend depuis U0.1 et les cinq langues la traduisent (i18n.auto.js) : aucun
+// libelle neuf n'entre par cette correction.
+export const UNBEKANNT_TEXT = "Kein Mitarbeiter mit diesem Namen";
 
 const imZeitraum = (iso, von, bis) => !!iso && !!von && iso >= String(von).slice(0, 10)
   && iso <= String(bis || von).slice(0, 10);
@@ -308,15 +317,42 @@ export function schulungAm(quelle, ma, iso) {
  *  `schicht` : { datum, funktion } · `kontext` : tout ce qui est nécessaire,
  *  passé en argument, jamais capturé. */
 export function darfEingeplantWerden(ma, schicht, kontext) {
-  const { datum = null, funktion = null } = schicht || {};
+  const { datum = null, funktion = null, name = "" } = schicht || {};
   const k = kontext || {};
   const iso = isoVon(datum);
   const gruende = [];
 
-  // Un nom qui ne désigne personne : la porte ne peut RIEN vérifier — ni
-  // documents, ni congés. Elle laisse passer (l'app accepte les noms libres)
-  // mais elle le DIT, pour que le Befund de E1 puisse le compter.
-  if (!ma) return { erlaubt: true, gruende: [], unbekannt: true };
+  // ------------------------------------------------------------
+  //  n°343 · WORTLAUT (171) — LE NOM DOIT DÉSIGNER QUELQU'UN.
+  //
+  //  Ce qu'il y avait : `if (!ma) return {erlaubt:true, gruende:[],
+  //  unbekannt:true}`. La porte SAVAIT, la porte le DISAIT — et aucun des six
+  //  écrans qui écrivent une cellule ne lisait ce drapeau. Famille (ii), une
+  //  valeur que personne ne lit. Wilfrid, Q17 branche (c) : elle devient un
+  //  REFUS.
+  //
+  //  LE NOM EST JUGÉ À CÔTÉ DE `ma`, PAS À SA PLACE. `personDerZelle` rend la
+  //  personne EFFECTIVE de la cellule (`abgerechnet` prime sur `gemeldet`) :
+  //  se contenter de `!ma` laisserait un fantôme entrer dans `gemeldet` dès
+  //  que `abgerechnet` porte quelqu'un de réel.
+  //
+  //  ET POURQUOI UN EFFECTIF VIDE NE FERME RIEN. `maSuchen` sur un contexte
+  //  sans Stammdaten ne trouve personne — donc TOUS les noms deviendraient
+  //  inconnus, et un contexte pas encore chargé bloquerait le plan entier.
+  //  DÉCISION : le verrou ne s'arme que quand l'effectif est là pour être
+  //  consulté. MOTIF : entre « laisser passer parce qu'on ne sait pas » et
+  //  « tout refuser parce qu'on ne sait pas », le second casse l'écran de
+  //  planification en entier, et pour une raison qui n'est pas métier.
+  // ------------------------------------------------------------
+  const roster = ((k.stammdaten || {}).mitarbeiter) || [];
+  const nameRoh = clean(name);
+  const unbekannt = !!nameRoh && roster.length > 0 && !maSuchen(k.stammdaten, nameRoh).length;
+  if (unbekannt) gruende.push({ code: SPERRE.UNBEKANNT, text: UNBEKANNT_TEXT });
+
+  // Sans personne résolue, la porte ne peut RIEN vérifier d'autre — ni
+  // documents, ni congés. Elle rend ce qu'elle a, et garde le drapeau que le
+  // Befund de E1 lit depuis U0.2.
+  if (!ma) return { erlaubt: gruende.length === 0, gruende, unbekannt: true };
 
   const abw = abwesenheitAm(k, ma, iso);
   if (abw) {
@@ -357,6 +393,9 @@ export function darfEingeplantWerden(ma, schicht, kontext) {
     }
   }
 
+  // Le drapeau voyage aussi quand une personne EST résolue : c'est le cas du
+  // nom écrit dans `gemeldet` pendant que `abgerechnet` porte quelqu'un.
+  if (unbekannt) return { erlaubt: false, gruende, unbekannt: true };
   return { erlaubt: gruende.length === 0, gruende };
 }
 
@@ -3065,7 +3104,12 @@ export function zellenEntscheidung({
     // homonyme et juge les documents de quelqu un d autre.
     const zelleNeu = { ...(zelle || {}), ...patch };
     const ma = personDerZelle(stammdaten, zelleNeu).ma;
-    const urteil = tuer(ma, funktion) || {};
+    // n°343 : le NOM ÉCRIT part avec la personne résolue. Sans lui, la porte
+    // ne pourrait juger que `!ma` — et `personDerZelle` rendant la personne
+    // EFFECTIVE (`abgerechnet` d'abord), un fantôme posé dans `gemeldet`
+    // passerait derrière quelqu'un de réel. Le 3ᵉ argument est optionnel :
+    // un appelant qui ne le donne pas retrouve exactement l'ancienne porte.
+    const urteil = tuer(ma, funktion, clean(nameNu)) || {};
     if (urteil.erlaubt === false) {
       return { erlaubt: false, patch: null, grund: "tuer",
         gruende: urteil.gruende || [], entfernt: "", zugewiesen: "", name: clean(nameNu) };

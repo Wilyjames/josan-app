@@ -2556,8 +2556,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const tuerKontext=planKontext;
   // La porte, figee sur ce contexte. `ma` est la personne RESOLUE (U0.1) :
   // deux homonymes ont chacun SES documents et SES formations.
-  const tuer=(ma,dd,funktion)=>darfEingeplantWerden(ma,{datum:dd,funktion},tuerKontext);
-  const tuerFuerName=(name,dd,funktion)=>tuer(personDerZelle(data.stammdaten,{gemeldet:name}).ma,dd,funktion);
+  // n°343 · Wortlaut (171) : le NOM voyage jusqu'a la porte. `ma` seul ne
+  // suffit pas — `personDerZelle` rend la personne EFFECTIVE, donc un nom sans
+  // dossier pose dans `gemeldet` passait derriere un `abgerechnet` bien reel.
+  const tuer=(ma,dd,funktion,name)=>darfEingeplantWerden(ma,{datum:dd,funktion,name},tuerKontext);
+  const tuerFuerName=(name,dd,funktion)=>tuer(personDerZelle(data.stammdaten,{gemeldet:name}).ma,dd,funktion,name);
   const assistCtx=(dd)=>({stammdaten:data.stammdaten,sd:data.stammdaten,noten,
     monatsMinuten:monthH,wochenMinuten:weekH,qualis,arbzg,namen:maNames,abwesenheiten:abs,
     verfuegbar:(n)=>verfAmTag(n,dd),
@@ -3105,7 +3108,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       }
     }
     const e=zellenEntscheidung({zelle,feld:f,wert:v,stammdaten:data.stammdaten,
-      tuer:(ma,funktion)=>tuer(ma,dayDate(week.monday,d),funktion),
+      tuer:(ma,funktion,name)=>tuer(ma,dayDate(week.monday,d),funktion,name),
       funktion:zelle.funktion,nurLesen});
     if(!e.erlaubt){const txt=zellenRefusText(e,tt,dateLabel);if(txt)toast(txt,"err");return;}
     if(e.entfernt)meldeEntfernt(bi,pi,d,e.entfernt);
@@ -3220,7 +3223,12 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                   bestaetigt:best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`)==="gruen",
                   // U0.2 : le motif vient de la porte — donc exactement celui
                   // que l'ecriture opposerait, mot pour mot.
-                  nichtPlanbar:(()=>{const u=tuer(personDerZelle(data.stammdaten,pd).ma,dd,pd.funktion);
+                  // n°343 : le nom effectif de la cellule part avec elle — une
+                  // cellule HISTORIQUE au nom sans dossier se NOMME ici plutot
+                  // que de passer pour saine (Wortlaut 171 ⑤ : elle s'affiche,
+                  // elle ne se re-ecrit pas).
+                  nichtPlanbar:(()=>{const u=tuer(personDerZelle(data.stammdaten,pd).ma,dd,pd.funktion,
+                    clean(pd.abgerechnet)||clean(pd.gemeldet));
                     return u.erlaubt?null:sperrText(u.gruende,tt,dateLabel);})(),
                   abwesend:dd?isAbsent(abs,nmw,dd):null,
                   warnung:dd&&expiredCerts(qualis,nmw,dd,clean(pd.maId)||clean(pd.abMaId)).length?tt("Zert. abgelaufen"):null,

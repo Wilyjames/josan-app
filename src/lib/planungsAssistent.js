@@ -332,7 +332,11 @@ export function tuerLage(week, tag, ctx = {}, { funktion = null } = {}) {
     if (busy.has(n)) continue;
     if (tuerKontext) {
       const ma = (sd.mitarbeiter || []).find((m) => m && clean(m.name) === clean(n));
-      const r = darfEingeplantWerden(ma, { datum, funktion }, tuerKontext) || {};
+      // n°343 · Wortlaut (171) : le nom part AVEC la personne. Un nom que
+      // `namen` apporte et que l'effectif ne porte pas etait propose en
+      // « 1-Klick einplanen » — l'ecran proposait donc ce que l'ecriture
+      // allait refuser, JOSAN-P1-022 exactement retournee.
+      const r = darfEingeplantWerden(ma, { datum, funktion, name: n }, tuerKontext) || {};
       if (r.erlaubt) frei.push(n);
       else abgewiesen.push({ name: n, gruende: r.gruende || [] });
       continue;
