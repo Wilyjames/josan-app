@@ -9,7 +9,7 @@ orphelin : la complétude se conquiert, elle ne s'affirme pas.
 | G1 · TESTs du ledger A | 100 | 100 | 0 | VERT |
 | G4 · entrées du Wortlaut | 159 | 159 | 0 | VERT |
 | G6 · défauts n155..n<NNN> | 188 | 188 | 0 | VERT |
-| G7 · fins ouvertes (RESERVE) | 31 | 31 | 0 | VERT |
+| G7 · fins ouvertes (RESERVE) | 33 | 33 | 0 | VERT |
 
 G2 et G3 se vérifient dossier par dossier (formulaire) ; G5 par les
 balayages, quand la répartition aura commencé.

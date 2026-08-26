@@ -52,9 +52,20 @@ const defekte = [...new Set([...ledger.matchAll(/n°?(\d{3})\b/g)].map((m) => +m
 // G7 : les fins ouvertes (lignes RESERVE de la file, identifiées par leur
 // numéro de ligne du jour — la table les revendique par ce nom, et la
 // rédaction des dossiers les recopiera verbatim avec leur condition).
+// La CELLULE d'état fait foi, pas une chaîne au hasard : le statut est la
+// 6e colonne, et il peut être paramétré (`RESERVE(compte)`, `RESERVE(r)`).
+// Leçon du 28.08 : trois lignes RESERVE(compte), dont la P0 de la
+// fermeture de paie, échappaient au filtre `| \`RESERVE\` |` nu. Les
+// sous-réserves nichées dans des lignes CLOSED (ex. la RESERVE(r) du
+// n°292) ne s'énumèrent pas ici : leurs dossiers de Reviere les portent.
+// (Découper par | est un piège : des cellules portent des | littéraux et
+// décalent les colonnes. On tient les DEUX formes exactes du statut : nue
+// en cellule propre, ou paramétrée en tête de cellule.)
 const file = lire("docs/TEST-ULTIME/RETEST-QUEUE.md").split("\n");
 const reserven = [];
-file.forEach((l, i) => { if (l.includes("| `RESERVE` |")) reserven.push(`l.${i + 1}`); });
+file.forEach((l, i) => {
+  if (/\| `RESERVE` \|/.test(l) || /\| `RESERVE\([a-z0-9]+\)`/.test(l)) reserven.push(`l.${i + 1}`);
+});
 
 const gardes = [
   { nom: "G1 · TESTs du ledger A", total: tests.map(String), table: zt("tests") },
