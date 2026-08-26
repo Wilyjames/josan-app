@@ -1,0 +1,136 @@
+# V10 · LE REGISTRE DES REVIERE : LE TEST UNIQUE
+
+Fondé le 28.08.2026 sur trois phrases de Wilfrid, verbatim :
+« je veux que la v10 reprend tout a zero » ·
+« oui la v10 doit optimiser tout les 3 test en 1 seul..donc a partir des
+100 text , les traverseau et les axes creer..un test qui englobe tout
+les question , tout les tests , scenariaux , tranversales et Axes en
+meme temps » ·
+« la v10 ne doit oublier ou ignorer aucun aspect..tout doit etre pris
+en compte.. ».
+
+Ce registre est la forme du test unique : l'application découpée en
+Reviere, chaque Revier portant UN dossier qui joue EN MÊME TEMPS le
+scénario métier (l'héritier des cent tests), les quinze questions des
+axes (la batterie), et les transversaux du lieu. Le concept fait foi :
+docs/AUTOPILOT/KONZEPT-V10.md, chapitre 18.
+
+
+## 1. LA LOI DE COMPLÉTUDE
+
+La troisième phrase de Wilfrid est la loi du registre : la fusion de
+trois séries en une seule doit être prouvée SANS PERTE, par énumération
+mécanique, jamais par bonne intention. Six gardes, tous exécutables,
+tous rouges tant qu'un trou existe :
+
+G1, les cent tests : chaque TEST 1..100 du ledger A est revendiqué par
+au moins un Revier, dans une table TEST vers Revier tenue au registre.
+Un test orphelin met le registre en rouge.
+
+G2, les quinze axes : le formulaire de dossier impose quinze rubriques,
+une par axe. Une rubrique ne peut être que JOUÉE (avec sa preuve) ou
+SANS OBJET (avec son motif écrit). Un dossier à quatorze rubriques
+n'est pas jouable.
+
+G3, les transversaux : la concurrence (TEST 97), l'intégrité et les
+cascades (TEST 98) et la répétition et la panne appartiennent au
+TRANSVERSAL DU LIEU de chaque dossier ; les propositions (TEST 95) à
+chaque Revier dont les écrans proposent ; la sécurité et le mobile
+(TEST 99) à la batterie de chaque Revier ; le Demo-Modus (TEST 96) et
+le Werksreset (TEST 100) forment deux Reviere propres, parce qu'ils
+sont globaux par nature.
+
+G4, le Wortlaut : chaque clause de docs/ANFORDERUNGEN-WORTLAUT.md est
+revendiquée par au moins un Revier (la couverture générée de la Loi
+vivante). Le registre n'est pas fini quand le dernier Revier est sec :
+il est fini quand la couverture ne montre plus aucun trou. Une entrée
+nouvelle du Wortlaut sans Revier preneur met le registre en rouge.
+
+G5, la surface du code : chaque dossier de module de src, chaque clé
+state, chaque entrée de menu, chaque porte d'export (PDF, CSV, DATEV,
+Excel), chaque producteur de notification est revendiqué par au moins
+un Revier. Les balayages énumèrent ; ce que personne ne revendique met
+le registre en rouge.
+
+G6, le casier des défauts : chacun des défauts n155..n<NNN> de la
+campagne v6 est affecté au Revier qui hérite de sa garde ; sa preuve de
+régression (sonde SCHIRM ou banc) vit dans ce Revier et monte la garde
+à la Porte. Aucun défaut payé n'est oublié, aucun ne peut revenir sans
+déclencher l'alarme de son Revier.
+
+
+## 2. LE FORMULAIRE D'UN DOSSIER
+
+Chaque Revier reçoit un dossier unique, en quatre parties :
+
+Première partie, l'ÉTAT CIVIL : le territoire (écrans, modules, clés
+state, portes d'export), les clauses du Wortlaut revendiquées, les
+TESTs du ledger A repris, les défauts n<NNN> dont il hérite la garde.
+
+Deuxième partie, la BATTERIE, quinze rubriques, une par axe : A1 les
+droits du lieu (chaque profil, quatre verbes, écran ET réseau) ; A2 un
+chiffre du lieu suivi de bout en bout ; A3 le cycle de vie de ses
+objets ; A4 ses promesses et leurs déclencheurs (balayage iii) ; A5 ses
+bords (bancs génératifs) ; A6 sa répétition ; A7 sa panne ; A8 ses six
+langues ; A9 ses écrans (matrice de l'Œil) ; A10 ses orphelins et
+cascades ; A11 son argent ; A12 son temps ; A13 sa trace ; A14 son
+poids ; A15 ses clauses du Wortlaut, une par une. Ce que les organes
+savent jouer se joue en machine ; le reste se joue à l'écran.
+
+Troisième partie, le SCÉNARIO : le métier du Revier joué en production,
+en sondes SCHIRM rejouables, différentiels et sol rendu, chiffres lus.
+
+Quatrième partie, le VERDICT : un Revier est SEC quand la batterie est
+verte, le scénario prouvé, les transversaux joués, et que deux passages
+consécutifs n'ont plus rien trouvé de neuf. Sec est un ÉTAT : la
+batterie du Revier reste armée à la Porte après la clôture.
+
+
+## 3. LE REGISTRE, DANS L'ORDRE DU DANGER
+
+L'argent d'abord, puis les droits, puis les flux, puis les surfaces.
+Le découpage revendique l'application entière ; le garde G5 prouve
+qu'aucun recoin n'est laissé sans preneur.
+
+| Revier | territoire | cœur du territoire |
+|---|---|---|
+| R1 | Lohn-Monat et DATEV | modules/lohn, lib/lohn, exports DATEV et CSV, state:lohn, Lohnarten, Zuschläge |
+| R2 | Nachweis et Stundenzettel | modules/ln (Leistungsnachweis), nachweis, PDF et CSV, Büro séparé (n°143) |
+| R3 | Abzüge et avances | Kraftstoff (remboursements), Vorschuss, state:fuelreq, state:antraege, Lohnart 2000 |
+| R4 | Urlaub, Krank et compteurs | abwesenheit, AZK, Überzeit au compteur, Verfall 30.03, urlaubKonto |
+| R5 | Abschluss et clôtures | abschluss, monatsabschluss, lohnabschluss, bueroabschluss, fenêtres bloquées |
+| R6 | Rôles et droits | lib/roles, profils Dispo, compte Mitarbeiter, viewAs lecture seule (Wortlaut 162), Sakra |
+| R7 | Documents Pflicht et planbarkeit | verwaltung, dokumentTypen, maPlanbar, la porte du planning (Wortlaut 165, 171) |
+| R8 | Wochenplan et porte d'écriture | state:wa, setP, zellenEntscheidung, assistant de planification, noms résolus |
+| R9 | Bestätigung et présence | bestaetigung, Anwesenheit, procuration l.167, UnbestaetigtBoard |
+| R10 | Durchführung et Ist-Zeiten | durchfuehrung, state:ist, state:durchfuehrung, journées annulées |
+| R11 | Matériel et Lager | material, inventaire QR, radar (Wortlaut 160), Vorschläge (166), relances (163, 172) |
+| R12 | Fuhrpark | fuhrpark, permis (Wortlaut 170), TÜV et échelles, protocoles, QR véhicule |
+| R13 | Unterkunft | unterkunft, occupations, coûts, cloche sans compte (Wortlaut 168) |
+| R14 | Fahrgemeinschaft | fahrgemeinschaft, conducteur avec permis (170), coûts partagés |
+| R15 | Kraftstoff, le flux | kraftstoff côté Mitarbeiter et Dispo, Stepper, tankbelegzuordnung |
+| R16 | Chat, Brett et messages | chat, anschlaege, state:msgs, state:brett, gelesen und verstanden, IDENTITY |
+| R17 | Notifications et cloche | notifications, priorités (Wortlaut 173), groupes (167), push et son miroir serveur |
+| R18 | Anträge et échanges | antraege, Schichttausch, sonstige, propositions refusables avec motif |
+| R19 | Recettes et statistique | rechnreg, rechnungzuordnung, une facture un chantier (Wortlaut 155), statistiques |
+| R20 | Coordination et optimisation | koordination, einsatzsteuerung, propositions jamais décisions, notation (Schuldfrage) |
+| R21 | Dateien et Postfach | dateien, BaustellenPostfach, fileindex, pièces et photos |
+| R22 | Datencenter et Stammdaten | datencenter, app:stammdaten, mitarbeiter, funktionen, Verlauf qui a fait quoi |
+| R23 | Anmeldung et sessions | AuthGate, six langues, session morte (n°338, n°339), mots de passe, profils |
+| R24 | La coquille mobile | PWA, Service Worker, hors ligne, TWA Android, caméra QR, clavier |
+| R25 | Demo-Modus | le monde parallèle entier, son étanchéité (TEST 96, Wortlaut 42) |
+| R26 | Werksreset et survie | ce qui se paramètre reste, ce qui se saisit part, les blobs avant les index (TEST 100) |
+
+Un territoire découvert sans preneur pendant la campagne rejoint le
+registre comme Revier neuf ou comme extension d'un Revier existant, et
+le garde G5 le prouve.
+
+
+## 4. L'OUVERTURE DE LA CAMPAGNE ZÉRO
+
+La série unique s'ouvre quand la Porte et le Greffier (phase B) existent,
+la batterie de la phase A étant déjà vivante. La v6 termine d'ici là sa
+file et la clôture de son ledger des cent tests ; sa phase des axes est
+annulée, remplacée par ce registre. La série des défauts n<NNN> continue
+sans repartir de zéro. Ordre de jeu : R1 en premier, puis l'ordre du
+registre, un Revier à la fois, un seul processus, aucun sous agent.

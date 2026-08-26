@@ -128,3 +128,25 @@ Sentinelle).
 Les cinq décisions de doctrine du concept (chapitre 15), et un geste :
 la connexion unique du profil de l'Œil, le jour où la matrice s'étendra
 aux écrans authentifiés.
+
+
+## 28.08.2026 : LA SÉRIE UNIQUE EST DÉCIDÉE ET SON REGISTRE EXISTE
+
+Trois phrases de Wilfrid, transcrites verbatim au chapitre 18 du concept
+et en tête du registre : tout à zéro ; les trois séries en une seule ;
+rien d'oublié, rien d'ignoré. Le chapitre 18 du concept a été réécrit en
+conséquence (la simple absorption des séries est remplacée par la
+CAMPAGNE ZÉRO), et le registre des Reviere est né :
+docs/AUTOPILOT/V10/REVIERE.md. Vingt six Reviere dans l'ordre du danger,
+l'argent en premier ; un formulaire de dossier en quatre parties
+(état civil, batterie des quinze axes, scénario, verdict) ; et la loi de
+complétude en SIX GARDES exécutables, qui prouvent par énumération que
+la fusion ne perd rien : les cent tests, les quinze axes, les six
+transversaux, chaque clause du Wortlaut, chaque recoin du code, et
+chaque défaut n<NNN> déjà payé. La phase des axes de la v6 est annulée ;
+sa file et la clôture de son ledger restent à finir proprement. La
+Campagne Zéro s'ouvrira quand la Porte et le Greffier existeront.
+
+Prochaine pièce de construction : les six gardes du registre, en code
+(le Greffier naissant), pour que la loi de complétude soit mesurable
+avant le premier dossier joué.

@@ -538,47 +538,117 @@ sommet demeure un seul rôle, intact et enfin dégagé de tout le reste :
 écrire la loi, juger les exceptions, décider avec des chiffres. C'est le
 métier de Wilfrid ; tout le reste est le métier de la machine.
 
-## 18. ANNEXE : L'HÉRITAGE DES TROIS SÉRIES DE LA V6
+## 18. LA SÉRIE UNIQUE : TOUT À ZÉRO (DÉCISION DU 28.08)
 
-Question de Wilfrid, 28.08 : la v6 avait trois séries (les TESTs 1 à 100,
-les transversaux, puis les axes) ; la v10 les reprend elle ?
+Wilfrid, le 28.08.2026, verbatim : « je veux que la v10 reprend tout a
+zero » puis « ou idealement optimes les 3 test en 1 seul », et sa
+confirmation dictée dans la foulée : « oui la v10 doit optimiser tout
+les 3 test en 1 seul..donc a partir des 100 text , les traverseau et
+les axes creer..un test qui englobe tout les question , tout les tests ,
+scenariaux , tranversales et Axes en meme temps », et la loi qu'il y
+attache : « la v10 ne doit oublier ou ignorer aucun aspect..tout doit
+etre pris en compte.. ». Cette
+décision gouverne le présent chapitre et remplace la réponse
+d'inventaire qui occupait d'abord cette annexe : la v10 n'hérite pas des
+verdicts de la v6, elle REJOUE TOUT, et les trois séries de la v6 (les
+cent tests, les transversaux, les quinze axes) fusionnent en UNE SEULE.
 
-Réponse en deux temps. Premièrement, la v6 finit ses trois séries elle
-même : les TESTs 72 à 100 (dont les transversaux, TESTs 95 à 100 :
-propositions, démo, concurrence, intégrité et cascades, sécurité et
-mobile, Werksreset final), puis les quinze axes de profondeur, chacun
-joué jusqu'à « sec », deux balayages consécutifs sans défaut neuf. La
-construction de la v10 ne les interrompt pas et ne s'y substitue pas.
+### 18.1 Pourquoi tout à zéro est le bon choix
 
-Deuxièmement, la v10 ne rejoue pas ces séries : elle les ABSORBE. Chaque
-série cesse d'être un événement pour devenir un organe permanent. Les
-cent tests deviennent des sondes SCHIRM montant la garde à la Porte : un
-test clos une fois reste prouvé à chaque déploiement. Les transversaux
-deviennent des gardes : la concurrence (TEST 97) vit à la Sentinelle,
-l'intégrité et les migrations (TEST 98) à la Porte et au banc miroir, la
-sécurité et le mobile (TEST 99) à l'Œil, et le Werksreset (TEST 100)
-reste un exercice de campagne, rejoué à la fin de chaque phase de
-construction. Et les quinze axes se retrouvent un à un dans les organes,
-la question de chacun restant armée pour toujours :
+Les verdicts de la v6 sont des récits : vrais le jour où ils ont été
+joués, sur le build de ce jour là. Deux cents corrections et vingt
+décisions plus tard, une part inconnue est périmée sans le savoir. La v6
+ne pouvait pas se payer le luxe de tout rejouer ; la v10 le peut, parce
+que sa batterie est du code local à zéro token et que le magistrat ne
+paie que le jugement. Repartir de zéro n'est donc pas un gaspillage :
+c'est la première fois que c'est ABORDABLE.
 
-| axe v6 | où il vit dans la v10 |
+### 18.2 La forme unique : les REVIERE
+
+La série unique découpe l'application en territoires, les Reviere
+(R1..Rn, l'ordre du danger : l'argent d'abord, puis les droits, puis le
+reste). Un Revier est un morceau de métier qui se joue d'un seul tenant :
+l'Anmeldung, le Wochenplan, la Bestätigung, le Lohn-Monat, l'export
+DATEV, les documents Pflicht, le Material-QR, le radar, le Fuhrpark,
+l'Unterkunft, le Kraftstoff, les notifications, les rôles, la
+statistique, l'Abschluss, le Werksreset, et ainsi de suite jusqu'à
+couvrir l'application entière, écrans, portes et clés comprises.
+
+Chaque Revier reçoit exactement UN dossier, en trois couches jouées
+ensemble, et c'est là que les trois séries fusionnent :
+
+Première couche, la BATTERIE : les quinze questions des anciens axes,
+posées par les organes, automatiquement, au Revier entier. L'Œil joue sa
+matrice (largeurs, thèmes, six langues) sur les écrans du Revier ; les
+bancs génératifs fabriquent ses bords et sa masse ; le balayage (iii)
+cherche ses promesses sans mécanisme ; le balayage (ii) ses valeurs sans
+lecteur ; la Sentinelle et l'oracle réseau comptent ses écritures ; la
+couverture générée dit quelles clauses du Wortlaut le Revier doit tenir.
+La batterie est du code : elle coûte zéro token et se rejoue à volonté.
+
+Deuxième couche, le SCÉNARIO : le métier du Revier joué à l'écran de
+production, chiffres lus, différentiels A vers B vers A, sol rendu.
+C'est l'héritier direct des cent tests, mais écrit en sondes SCHIRM :
+joué une fois par le magistrat, rejouable ensuite pour toujours.
+
+Troisième couche, le TRANSVERSAL DU LIEU : la concurrence sur les clés
+du Revier (deux sessions, le pas de deux du n°307), l'intégrité de ses
+cascades et suppressions, sa panne (hors ligne, 401, clé vide), sa
+répétition (double clic, F5). Les anciens tests 95 à 100 cessent d'être
+un chapitre final : chaque Revier subit SES transversaux, chez lui.
+
+### 18.3 Le verdict d'un Revier, et l'état SEC
+
+Un Revier est SEC quand : sa batterie est verte ; son scénario est
+prouvé en production ; ses transversaux sont joués ; et deux passages
+consécutifs n'ont plus produit de défaut neuf. La différence avec la v6
+tient en une phrase : la v6 rendait un axe sec UNE FOIS ; dans la v10,
+la batterie du Revier reste armée à la Porte, et sec devient un ÉTAT,
+revérifié à chaque déploiement. Un Revier qui retombe malade le dit tout
+seul.
+
+### 18.4 Le passage de la v6 à la série unique
+
+La v6 termine proprement ce qui est entamé : la file de ses corrections
+et la clôture de son ledger des cent tests, pour que rien ne reste à
+moitié écrit. Sa phase 2 (les quinze axes joués comme série séparée) est
+ANNULÉE : la série unique la remplace et la dépasse, puisque chaque
+Revier porte les quinze questions dans sa batterie. La série unique
+s'ouvre quand ses outils minimaux existent (la batterie de la phase A
+est déjà vivante ; il lui faut encore la Porte et le Greffier de la
+phase B), et elle devient alors LE registre de vérité : la CAMPAGNE
+ZÉRO, R1 en premier, la série des défauts n<NNN> continuant sans
+repartir de zéro. Les organes du monde et de l'avenir (Confronteur,
+Vigile, Juge, Exécuteur) se construisent ensuite, pendant que la série
+unique tourne.
+
+### 18.5 Où vivent les quinze questions, pour mémoire
+
+| axe v6 | où il vit désormais |
 |---|---|
-| A1 DROITS | la couverture générée de la Loi vivante, et la Sentinelle (ce que le réseau accepte contre ce que l'écran cache) |
-| A2 LE CHIFFRE | le lignage à l'écran : chaque chiffre porte son pourquoi |
-| A3 CYCLE DE VIE | la machine à années et les bancs génératifs |
-| A4 DÉCLENCHEUR | le balayage de la famille (iii), vivant depuis le 27.08 |
-| A5 LES BORDS | les bancs génératifs : les bords se fabriquent en masse |
-| A6 RÉPÉTITION | les sondes SCHIRM de gestes, et l'oracle des écritures inattendues |
-| A7 LA PANNE | la Sentinelle, et le paquet mobile de l'Œil (hors ligne) |
-| A8 LA LANGUE | les lois des langues de l'Œil, première sonde verte en production le 27.08 |
-| A9 L'ÉCRAN | la matrice de rendu de l'Œil, vivante depuis le 27.08 |
-| A10 ORPHELINS | le Confronteur et les balayages de cascades |
-| A11 L'ARGENT | le banc génératif de la paie, vivant depuis le 27.08, et l'invariant MONEY à la Sentinelle |
-| A12 LE TEMPS | la machine à années et le Vigile |
-| A13 LA TRACE | l'Exécuteur borné et la Sentinelle : chaque acte signé |
-| A14 LE POIDS | les mesures de charge du Greffier et de l'Œil |
-| A15 LE WORTLAUT | la Loi vivante : la couverture clause par clause, générée et non plus tenue à la main |
+| A1 DROITS | la batterie de chaque Revier (matrice des profils du lieu) et la couverture générée |
+| A2 LE CHIFFRE | le lignage à l'écran, vérifié au scénario de chaque Revier |
+| A3 CYCLE DE VIE | la machine à années, jouée sur les objets du Revier |
+| A4 DÉCLENCHEUR | le balayage (iii), membre de la batterie, vivant depuis le 27.08 |
+| A5 LES BORDS | les bancs génératifs, membres de la batterie |
+| A6 RÉPÉTITION | le transversal du lieu, dans chaque dossier |
+| A7 LA PANNE | le transversal du lieu, dans chaque dossier |
+| A8 LA LANGUE | l'Œil, membre de la batterie, première sonde verte le 27.08 |
+| A9 L'ÉCRAN | l'Œil, membre de la batterie, vivant depuis le 27.08 |
+| A10 ORPHELINS | le transversal du lieu (cascades), puis le Confronteur |
+| A11 L'ARGENT | le banc génératif de la paie, vivant depuis le 27.08, et l'invariant MONEY |
+| A12 LE TEMPS | la machine à années et, plus tard, le Vigile |
+| A13 LA TRACE | le scénario de chaque Revier exige la trace de chaque acte |
+| A14 LE POIDS | les mesures de charge de la batterie |
+| A15 LE WORTLAUT | la couverture générée : chaque Revier connaît ses clauses, et la somme des Reviere doit couvrir le Wortlaut entier, clause par clause |
 
-La différence tient en une phrase : la v6 rendait chaque axe SEC une
-fois ; la v10 fait de « sec » un ÉTAT, vérifié en permanence, et tout
-défaut qui voudrait y renaître se heurte à la preuve qui monte la garde.
+La dernière ligne porte la garantie de complétude : la série unique
+n'est pas finie quand le dernier Revier est sec, elle est finie quand la
+couverture du Wortlaut, clause par clause, ne montre plus aucun trou.
+
+Le registre des Reviere lui même, avec sa loi de complétude en six
+gardes exécutables (les cent tests revendiqués un à un, les quinze
+rubriques obligatoires de chaque dossier, les transversaux logés, le
+Wortlaut couvert clause par clause, la surface du code énumérée, et le
+casier des défauts n<NNN> hérité Revier par Revier), vit dans
+docs/AUTOPILOT/V10/REVIERE.md.
