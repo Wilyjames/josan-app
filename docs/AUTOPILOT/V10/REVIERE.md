@@ -20,12 +20,15 @@ docs/AUTOPILOT/KONZEPT-V10.md, chapitre 18.
 
 La troisième phrase de Wilfrid est la loi du registre : la fusion de
 trois séries en une seule doit être prouvée SANS PERTE, par énumération
-mécanique, jamais par bonne intention. Six gardes, tous exécutables,
+mécanique, jamais par bonne intention. Sept gardes, tous exécutables,
 tous rouges tant qu'un trou existe :
 
-G1, les cent tests : chaque TEST 1..100 du ledger A est revendiqué par
-au moins un Revier, dans une table TEST vers Revier tenue au registre.
-Un test orphelin met le registre en rouge.
+G1, les cent tests, AU NIVEAU DE LA CLAUSE : chaque clause de chaque
+TEST 1..100 est revendiquée nommément par un Revier, dans une table de
+répartition tenue au registre (un test peut se répartir sur plusieurs
+Reviere, une clause jamais sur zéro). Une clause orpheline met le
+registre en rouge, et le texte source reste l'autorité verbatim (loi
+anti-simplification, 1bis).
 
 G2, les quinze axes : le formulaire de dossier impose quinze rubriques,
 une par axe. Une rubrique ne peut être que JOUÉE (avec sa preuve) ou
@@ -57,6 +60,41 @@ campagne v6 est affecté au Revier qui hérite de sa garde ; sa preuve de
 régression (sonde SCHIRM ou banc) vit dans ce Revier et monte la garde
 à la Porte. Aucun défaut payé n'est oublié, aucun ne peut revenir sans
 déclencher l'alarme de son Revier.
+
+G7, les fins ouvertes de la v6, ajouté le 28.08 (le trou que la
+question de Wilfrid a découvert) : tout ce que la v6 laisse EN VOL est
+hérité nommément, pas seulement ses verdicts clos. Chaque RESERVE de la
+RETEST-QUEUE (elles sont plus de trente), chaque ligne d'ABDECKUNG,
+chaque STALE-PASS du PASS-REGISTRY et chaque condition de sortie datée
+(l'exemple vivant : la position vieillie du 28.08, arme de deux preuves)
+est affectée au Revier qui la reprend, avec sa condition de sortie
+recopiée verbatim. Une fin ouverte sans preneur met le registre en
+rouge.
+
+
+## 1bis. LA LOI ANTI-SIMPLIFICATION
+
+Ajoutée le 28.08 après la question de Wilfrid : « tu n as pas simplifier
+les scenarios? je ne veux pas de simplification..tu es sure que ta
+fusion n a rien gater? ». La règle, absolue :
+
+La fusion réorganise OÙ les choses se jouent, jamais CE QUI est exigé.
+docs/TEST-ULTIME-COMPLET.md reste l'autorité VERBATIM des exigences :
+aucun dossier de Revier ne résume, ne paraphrase ni ne réécrit un
+énoncé ; il CITE ses clauses sources mot pour mot et les joue clause
+par clause, exactement comme la v6 jouait les siennes. Le garde G1 est
+donc porté au niveau de la CLAUSE, pas du test : un test dont les
+clauses se répartissent sur plusieurs Reviere est permis, mais chaque
+clause est revendiquée nommément, et une clause orpheline met le
+registre en rouge. La même règle vaut pour les quinze axes : le texte
+de chaque axe (sa question falsifiable, ses populations, ses exemples)
+est cité, pas résumé, dans la rubrique qui le joue.
+
+S'y ajoute LA RÉOUVERTURE CROISÉE, qui préserve la boucle des axes de
+la v6 (« une correction sur A11 rouvre souvent A2 ») : toute correction
+dans un Revier propage, par le graphe d'impact, la réouverture des
+rubriques touchées des AUTRES Reviere, y compris déjà secs. Sec n'est
+pas un acquis, c'est un état recalculé.
 
 
 ## 2. LE FORMULAIRE D'UN DOSSIER

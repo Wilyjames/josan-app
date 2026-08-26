@@ -150,3 +150,28 @@ Campagne Zéro s'ouvrira quand la Porte et le Greffier existeront.
 Prochaine pièce de construction : les six gardes du registre, en code
 (le Greffier naissant), pour que la loi de complétude soit mesurable
 avant le premier dossier joué.
+
+
+## 28.08.2026, suite : LA QUESTION DE WILFRID TROUVE DEUX TROUS, ET LE
+## GARDE DE COMPLÉTUDE NAÎT ROUGE
+
+Wilfrid demande : « tu es sure que u na rien oublir? et que tu n as pas
+simplifier les scenarios? je ne veux pas de simplification..u es sure
+que ta fusion n a rien gater? ». La réponse honnête était non, pas
+encore prouvable, et sa méfiance a découvert deux vrais trous, réparés
+dans le registre : premièrement la LOI ANTI-SIMPLIFICATION (1bis)
+manquait, elle est écrite : la fusion réorganise où les choses se
+jouent, jamais ce qui est exigé ; les dossiers citent les clauses
+sources verbatim et le garde G1 passe au niveau de la CLAUSE ; la
+réouverture croisée préserve la boucle des axes. Deuxièmement le garde
+G7 manquait : les fins ouvertes de la v6 (les RESERVE, les lignes
+d'ABDECKUNG, les STALE-PASS, les conditions de sortie datées) sont
+héritées nommément, pas seulement les verdicts clos.
+
+Et la complétude est devenue MESURABLE : le garde
+scripts/v10/gardes/vollstaendigkeit.mjs énumère et compare à la table
+de répartition (ZUTEILUNG.json). Premier lauf, ROUGE assumé, les vrais
+chiffres du travail restant : 100 tests, 159 entrées du Wortlaut, 188
+défauts n155 et au delà, 31 fins ouvertes, soit 478 éléments à
+revendiquer un par un avant que le registre ait le droit de se dire
+complet. Le garde restera rouge jusque là, et c'est sa fonction.
