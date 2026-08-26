@@ -1,3 +1,31 @@
+# ⛔ CAMPAGNE V6 ARRÊTÉE LE 28.08.2026 — DÉCISION DE WILFRID
+
+Verbatim : « la v6 s arrete des maintenant..on fini de construire
+completement la v10 et elle commence.. » puis « a) toutes les corection
+a faire a la v6 seront faites dabord a la v10 avant le debut des test.. ».
+
+L'arrêt est exécuté : fichier STOP posé (docs/AUTOPILOT/local/STOP),
+processus abattus (superviseur, worker 88 en plein tick, serveur
+navigateur, port 8931 fermé), la tâche planifiée « Josan Marathon v6 »
+subsiste faute de droits admin mais chaque déclenchement lit STOP et se
+couche aussitôt ; sa suppression est un geste admin de Wilfrid, sans
+urgence.
+
+HÉRITAGE : tout ce qui est en vol passe à la v10 (docs/AUTOPILOT/V10/
+REVIERE.md, gardes G6 et G7 ; répartition dans ZUTEILUNG.json). Le
+worker 88, tué en plein chantier Q13 (« hoch » = devoir d'un wichtig),
+laisse dans l'arbre des modifications NI COMMITÉES NI JETÉES
+(notifications/logic.js, push.js, supabase/functions/push-dispatch entre
+autres) : matière d'ADOPTION pour la pré-phase corrections de la v10,
+qui doit finir TOUTES les corrections de la file avant d'ouvrir la
+Campagne Zéro. Aucun registre n'est supprimé : ils sont les sources des
+gardes de complétude.
+
+Ce fichier cesse d'être une capsule vivante ; il est l'acte de clôture
+posé au-dessus de la dernière capsule, conservée telle quelle ci-dessous.
+
+---
+
 PROTOCOL=v6
 PHASE=**MODE `RETEST`.** File recomptée À LA COLONNE D'ÉTAT après clôture : **21 lignes `OPEN`** — **0 `P0`, 0 `P1`, 4 `P2`, 17 `P3`**. La seule `P1` du tick précédent est **FERMÉE** ; +3 lignes neuves (une corrigée en cours de tick, voir ⑦).
 CURSOR=⭐ **`RETEST-QUEUE`, la première `P2` `OPEN` : « `hoch` porte le devoir d'un `wichtig`, chez les QUATRE consommateurs (Q13 tranchée = (a), Wortlaut 173) ».** **DÉSIGNÉE PAR SON TITRE, JAMAIS PAR SON NUMÉRO DE LIGNE.** §8 : plus aucune `P0` ni `P1` ne la précède.
