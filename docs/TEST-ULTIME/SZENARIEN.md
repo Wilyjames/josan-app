@@ -37752,3 +37752,149 @@ pas été coupé par le correctif.
   entièrement en français, `document.documentElement.lang` reste `de`).
   C'est la ligne `P3` **déjà ouverte** de la `RETEST-QUEUE` — **aucun numéro
   neuf, aucune ligne neuve** : un trou déjà nommé ne se renomme pas.
+
+---
+
+## RETEST `P3` (l.229) — LE SOL DU TEST 71 APRÈS UN RECHARGEMENT COMPLET · **CLOSED**, `PASS-JOUÉ`, **AUCUN DÉFAUT, AUCUNE LIGNE DE CODE TOUCHÉE**
+
+**Production, 27.08.2026, `https://josan-cockpit.de`**, session survivante au
+rattachement (sélecteur de profil rendu, `input[type=password]` = **0**, aucun
+`AUTH_BOOTSTRAP`), profil **`🚐 Fuhrpark`**.
+
+La ligne ne posait **pas** une question métier neuve : le sol du TEST 71 avait
+déjà été rendu et relu **sur la page vivante** au tick des `n°332`/`n°333`. Ce
+qui manquait était précisément ce qu'une page vivante ne peut pas prouver —
+**qu'un état React tenu en mémoire ne se faisait pas passer pour un fait
+persisté.** Le serveur navigateur s'était enrayé juste après la lecture du
+réseau, et la relecture après rechargement n'avait jamais eu lieu.
+
+### ⓪ LE RECHARGEMENT EST RÉEL, ET IL N'EST PAS DE MA FABRICATION
+
+Le serveur MCP a redémarré entre les deux ticks : au rattachement, **un seul
+onglet, `about:blank`**. Il n'y avait donc aucun état React à conserver — la
+page a été construite de zéro par `browser_navigate` sur
+`https://josan-cockpit.de`, puis le profil `Fuhrpark` choisi au sélecteur.
+**Tout ce qui est lu ci-dessous vient du magasin, relu par le réseau, et de
+rien d'autre.**
+
+### ① `FÜHRERSCHEIN-DATENBANK (1/69)` ET SES ÉTATS — IDENTIQUES
+
+| fait attendu (tick `n°332`/`n°333`) | fait mesuré après rechargement | verdict |
+|---|---|---|
+| en-tête `(1/69)` | `FÜHRERSCHEIN-DATENBANK (1/69)` | **=** |
+| `1 FAHRBEREIT` | `1 FAHRBEREIT` (`kf-chip gruen`) | **=** |
+| `68 OHNE FÜHRERSCHEIN` | `68 OHNE FÜHRERSCHEIN` (`kf-chip grau`) | **=** |
+| `4 EINTRÄGE OHNE MITARBEITER` | `4 EINTRÄGE OHNE MITARBEITER` (`kf-chip orange`) | **=** |
+
+Les quatre **valeurs** de la ligne se retrouvent au caractère près. **Précision
+qui corrige la ligne, sans rien changer au verdict** : elles se rendent en
+**trois** puces, pas quatre — `fahrbereit` est inconditionnelle et les quatre
+autres ne s'affichent qu'au-dessus de zéro (`FuhrparkBereich.jsx` l.570-577).
+`laeuftAb` et `abgelaufen` valent **0**, donc leurs puces n'existent pas. La
+ligne comptait l'en-tête avec les puces. **Ce n'est pas un défaut : c'est la
+règle du `n°333`, qui veut que les états se comptent sur le MÊME ensemble que
+le tableau.**
+
+Somme vérifiée : `1 fahrbereit + 68 ohne = 69`, et le tableau rend
+**exactement 69 lignes**. Le `title` de la puce orange **nomme** ses quatre
+orphelins au lieu de les retrancher en silence : `22zxqsj`, `p-saat-alpha`,
+`p-saat-bravo`, `p-saat-delta`.
+
+Preuve d'écran : `l212-A-fuehrerschein-1-sur-69-et-ses-chips-apres-rechargement.jpeg`.
+
+### ② LA LIGNE `T4-MA-STORNO` — LE PERMIS RESTAURÉ A SURVÉCU AU RECHARGEMENT
+
+Balayage des **69** lignes du tableau : **une seule** porte un numéro de permis,
+et c'est la bonne.
+
+`T4-MA-STORNO` · `P-TEST17-FS-0001` · `B` · `2028-12-31` · **`GÜLTIG`** (puce
+verte) · colonne `Auto` = `—`.
+
+**Le `—` de la colonne `Auto` n'est pas une contradiction** : cette colonne dit
+`privatAuto` (« a une voiture PRIVÉE »), pas le véhicule d'entreprise. La
+Fahrzeugliste montre au même instant `DA-AB 1100 · Opel Astra` avec
+`👤 T4-MA-STORNO · seit 16.08.26` — les deux lectures parlent de deux faits
+différents et ne se contredisent pas.
+
+Preuve d'écran : `l212-B-t4-ma-storno-p-test17-fs-0001-b-2028-12-31-gueltig.jpeg`.
+
+### ③ `FAHRZEUGE (44)`, ET `P-TEST71` INTROUVABLE — Y COMPRIS PAR LA RECHERCHE DE L'APPLICATION
+
+Le compte **44** est relu sur **six** surfaces indépendantes du Fuhrpark, toutes
+d'accord :
+
+| surface | rendu mesuré | `TEST71` |
+|---|---|---|
+| `Fahrzeugliste` | `FUHRPARK — FAHRZEUGE (44)`, 44 cartes | 0 |
+| `Auto ↔ Mitarbeiter` | `ZUORDNUNG — AUTO ↔ MITARBEITER (44)`, 44 cartes | 0 |
+| `Übergabe-Protokolle` | `ÜBERGABE / RÜCKGABE JE FAHRZEUG (44)` | 0 |
+| `Fahrzeugpostfach` | `FAHRZEUGPOSTFACH — JE FAHRZEUG (44)` | 0 |
+| `ADAC` | `ADAC-SCHUTZ — ÜBERSICHT (0/44)` | 0 |
+| `Fahrten je Fahrzeug` | 44 blocs nommés, de `DA-AB 1070` à `DA-AB 9977` | 0 |
+
+Surfaces voisines balayées au passage, aucune trace non plus :
+`TÜV FÄLLIG / DEMNÄCHST (4)` · `ALLE TÜV-TERMINE (20)` ·
+`WARTUNGEN & TÜV-EREIGNISSE (0)` · `EREIGNISSE (0)` · `KFZ-KOSTEN (0)` ·
+`FAHRZEUGVERSICHERUNG (32)`.
+
+**Et la preuve la plus forte vient de l'application elle-même**, par sa propre
+recherche globale (`🔎 Suche in der ganzen App`) — **différentiel joué sur le
+même champ, au même geste** :
+
+| saisie | réponse de l'application |
+|---|---|
+| `P-TEST71` | **« Nichts gefunden. »** |
+| `T4-MA-STORNO` | `👷 Mitarbeiter` · `📦 P-TEST40-Kegel · M-DAFD86 · 6 im Lager · T12-A, T12-C` · `📩 krank` · `📩 urlaub` |
+
+Le vide n'est donc **pas** une recherche cassée : le même instrument, au même
+moment, trouve quatre choses pour un témoin vivant et **rien** pour le véhicule
+supprimé. La modale a été refermée par `Escape` ; **aucune écriture**.
+
+Preuve d'écran : `l212-C-fuhrpark-fahrzeuge-44-p-test71-absent.jpeg`.
+
+### ④ INVARIANT `IDENTITY` — CE QUE CE TICK PROUVE VRAIMENT
+
+Le fait « `T4-MA-STORNO` porte le permis `P-TEST17-FS-0001` » et le fait
+« `P-TEST71-FZ` n'existe plus » **traversent un rechargement complet du
+navigateur, un processus navigateur neuf et une session Claude neuve**, et
+reviennent identiques. Ils sont donc **persistés dans `state:fuhrpark`**, pas
+tenus par un composant. C'est exactement ce que la ligne réclamait et que la
+page vivante ne pouvait pas dire.
+
+### ⑤ SANTÉ, ÉCRITURES, SOL RENDU
+
+* **Console** (`browser_console_messages`, `all: true`) : **0 erreur, 0
+  avertissement** au niveau `error` **et** au niveau `warning`.
+* **Réseau** (`l212-net-sol-rendu.txt`) : **1 327** requêtes non statiques,
+  dont **1 325** sur `/rest/v1` et 2 sur `/auth/v1` — **toutes `200`**,
+  **zéro `4xx`, zéro `5xx`**.
+* **Écritures : exactement DEUX sur tout le tick, et aucune sur le terrain
+  mesuré.**
+  * `PATCH /rest/v1/app_state?key=eq.state%3Adispoprofiles&version=eq.3497` —
+    **UNE seule**, et c'est le comportement que le correctif du `n°307`
+    prescrit : *un vrai changement de profil = exactement 1*. J'ai changé de
+    profil une fois (sélecteur → `Fuhrpark`). **Ce n'est ni un fait sur un
+    salarié, ni une régression** : c'est le visiteur sous son propre nom, ce
+    que le Wortlaut 162 ② préserve.
+  * `POST /auth/v1/token?grant_type=refresh_token` — renouvellement de session
+    de la bibliothèque, aucun fait métier.
+* **`state:fuhrpark` : 15 `GET`, `0` `PATCH`, `0` `POST`, `0` `DELETE`.** La
+  ligne disait « aucune écriture attendue » ; la mesure le confirme au verbe
+  près. La version **196** ne peut donc pas avoir bougé — je ne l'ai pas relue
+  et je ne prétends pas l'avoir fait, je constate qu'aucune requête n'a pu la
+  changer.
+* **Aucun objet `P-*` créé, aucun compte touché, aucun compte réactivé.** Les
+  deux filtres saisis (recherche globale, champ `Mitarbeiter suchen …`) sont des
+  états locaux de composant : tous deux **remis à vide** dans le même tick.
+
+### ⑥ CE QUE JE N'AI PAS PROUVÉ, ET QUE JE NE REVENDIQUE PAS
+
+- **Je n'ai pas relu la version `196` de `state:fuhrpark`.** Lire le corps de la
+  clé aurait demandé de tirer le blob entier ; l'absence d'écriture est la
+  preuve utile, et elle est mesurée. Je le dis plutôt que de recopier `196`
+  comme s'il avait été vu.
+- **Les 4 entrées de permis orphelines ne sont pas traitées ici.** Elles sont
+  *nommées* par la puce, ce qui est la règle du `n°333` ; savoir s'il faut les
+  effacer serait une **règle d'affaires**, elle appartient à Wilfrid. Aucune
+  ligne neuve n'est ouverte : le fait est déjà porté par la puce à l'écran.
+- **Aucun défaut trouvé.** `n343` n'est **pas** consommé.

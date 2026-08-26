@@ -3681,3 +3681,26 @@ compare a **aucun budget** — `PERFORMANCE-BUDGETS.md` n'en porte pas pour la
 propagation entre navigateurs, et je n'en invente pas un en chemin. Les deux
 chiffres (**273 ms** / **7 672 ms**) sont deposes comme **mesures**, pas comme
 seuils.
+
+---
+
+## 27.08 — RETEST `P3`, LE SOL DU TEST 71 APRES UN RECHARGEMENT COMPLET
+
+Le tick n'a **rien ecrit** sur le terrain mesure. Ce qu'il prouve est d'une
+autre nature que d'habitude : non pas qu'un calcul est juste, mais qu'un fait
+lu a l'ecran **survit a la disparition de la memoire qui le portait**.
+
+| invariant | ce qui a ete mesure | etat |
+|---|---|---|
+| `IDENTITY` | « `T4-MA-STORNO` porte le permis `P-TEST17-FS-0001` » et « `P-TEST71-FZ` n'existe plus » traversent un **processus navigateur neuf**, un **rechargement complet** et une **session Claude neuve**, et reviennent **identiques**. Ils sont donc persistes dans `state:fuhrpark`, pas tenus par un composant. Le meme homme est le meme homme sur les six surfaces du Fuhrpark, et le vehicule supprime est absent des six. | **tenu, et c'est le fait central du tick** |
+| `STATUS` | `GÜLTIG` (puce verte) pour le seul permis enregistre ; `44` vehicules annonces **par six compteurs independants** qui ne se contredisent pas (`Fahrzeugliste`, `Zuordnung`, `Übergabe-Protokolle`, `Fahrzeugpostfach`, `ADAC 0/44`, `Fahrten je Fahrzeug`) | **tenu** |
+| `SINGLE_SOURCE` | la recherche globale de l'application, **autorite independante** des ecrans du Fuhrpark, rend le meme verdict qu'eux : rien pour `P-TEST71`, quatre resultats pour un temoin vivant. Deux chemins de lecture, une seule verite. | **tenu** |
+| `MONEY` / `TIME` / `MATERIAL` | **zero ecriture metier** : `state:fuhrpark` = 15 `GET`, 0 `PATCH`/`POST`/`DELETE`. Les deux seules ecritures du tick sont le `PATCH state:dispoprofiles` (v. 3497) que le correctif du `n°307` prescrit pour un vrai changement de profil, et un `POST /auth/v1/token` de renouvellement de session. | **intacts, par mesure et non par construction** |
+
+⚠ **Ce que je ne revendique pas.** Je **n'ai pas relu** la version `196` de
+`state:fuhrpark` : lire le corps de la cle aurait demande de tirer le blob
+entier. Ce que j'affirme est plus etroit et entierement mesure — **aucune
+requete du tick n'a pu la changer**. Et les **4 entrees de permis orphelines**
+restent orphelines : la puce les **nomme**, ce qui est la regle du `n°333` ;
+decider s'il faut les effacer serait une **regle d'affaires**, elle appartient
+a Wilfrid.
