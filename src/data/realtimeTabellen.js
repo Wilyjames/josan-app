@@ -10,6 +10,9 @@
 //  lecture KV ces invalidations sont inoffensives (refetch local).
 // ============================================================
 import { queryClient } from "./queryClient.js";
+// n°342 (balayage de famille) — le `catch` ci-dessous n'attrape qu'un jet
+// SYNCHRONE ; le refus du canal arrive après, et seul le statut le porte.
+import { kanalStatusLeser } from "../lib/kanalstatus.js";
 
 const KARTE = {
   notifications: ["notifications"],
@@ -38,7 +41,7 @@ export function starteTabellenRealtime(supabase) {
         } catch { /* un abonné ne doit jamais interrompre le canal */ }
       });
     }
-    kanal.subscribe();
+    kanal.subscribe(kanalStatusLeser("tabellen_rt"));
   } catch (e) {
     console.warn("[realtime v2] Abo fehlgeschlagen", e);
   }

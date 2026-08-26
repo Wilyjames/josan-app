@@ -8,6 +8,8 @@
 // ============================================================
 import { DEMO } from "../lib/storage.js";
 import { queryClient } from "./queryClient.js";
+// n°342 (balayage de famille) — même abonnement, même statut jeté.
+import { kanalStatusLeser, kanalAbsichtlichSchliessen } from "../lib/kanalstatus.js";
 
 export const DEBOUNCE_MS = 500;
 
@@ -43,7 +45,9 @@ export function subscribeBroadcast(topic, queryKeys, { debounceMs = DEBOUNCE_MS 
         }, debounceMs)
       );
     });
-    channel.subscribe();
+    // n°342 : le `.catch` ci-dessous n'attrape que l'échec de l'IMPORT. Le
+    // refus du canal, lui, arrive plus tard et par un autre chemin — le statut.
+    channel.subscribe(kanalStatusLeser(topic));
   }).catch((e) => console.error("[broadcast] Abonnement fehlgeschlagen:", topic, e));
 
   return () => {
@@ -51,8 +55,26 @@ export function subscribeBroadcast(topic, queryKeys, { debounceMs = DEBOUNCE_MS 
     clearTimeout(timers.get(topic));
     timers.delete(topic);
     if (channel) {
-      import("../supabase.js").then(({ supabase }) => supabase.removeChannel(channel)).catch(() => {});
+      // ------------------------------------------------------------
+      //  n°342, BALAYAGE DE FAMILLE — CE CANAL N'ÉTAIT JAMAIS RETIRÉ.
+      //
+      //  Trouvé par le banc du n°342, sur la ligne même qu'il corrigeait.
+      //  `channel = null` s'exécutait AVANT que l'import paresseux ne
+      //  résolve : la fonction recevait donc `null`, `removeChannel(null)`
+      //  jetait, et le `.catch(() => {})` mangeait le cri. Chaque
+      //  changement de conversation, chaque démontage React laissait un
+      //  topic joint sur le socket — pour toujours.
+      //
+      //  MÊME FAMILLE (ii) : une valeur que personne ne lit. Ce n'est pas
+      //  le `null` qui a rendu le défaut invisible pendant des mois, c'est
+      //  le catch vide. Il ne se tait plus.
+      // ------------------------------------------------------------
+      const zu = channel;                  // capturé AVANT d'être effacé
       channel = null;
+      kanalAbsichtlichSchliessen(topic);   // ce `CLOSED`-ci vient de nous
+      import("../supabase.js")
+        .then(({ supabase }) => supabase.removeChannel(zu))
+        .catch((e) => console.warn("[broadcast] Kanal nicht entfernt:", topic, e));
     }
   };
 }

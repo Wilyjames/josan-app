@@ -1,6 +1,9 @@
 // Client Supabase + "mode Team" + temps réel.
 // L'app stocke ses données dans app_state (clé -> valeur), centralisé et partagé.
 import { createClient } from "@supabase/supabase-js";
+// n°342 — le statut du canal temps réel, lu au lieu d'être jeté. Module-feuille
+// sans aucun import : rien à craindre de l'ordre d'évaluation des chunks (n°98).
+import { kanalStatusLeser, kanalAbsichtlichSchliessen } from "./lib/kanalstatus.js";
 
 // Configuration par variables d'environnement (`.env` local, cuites au `npm run build`).
 // Valeurs par défaut = clé PUBLIABLE Supabase (conçue pour être exposée côté
@@ -177,6 +180,17 @@ window.storage = {
     catch { /* pas de DOM : rien à annoncer */ }
   },
   // Temps réel : appelle onChange() à chaque modification faite par un autre utilisateur
+  // ----------------------------------------------------------
+  //  n°342 — `.subscribe()` REND UN STATUT, ET IL PARTAIT À LA POUBELLE.
+  //
+  //  Mesuré en production le 26.08, deux onglets : un `phx_join` refusé
+  //  (`phx_reply {"status":"error"}`, trois fois de suite) laisse le socket
+  //  OUVERT, les heartbeats répondant « ok », l'écran intact et la console
+  //  VIDE. Les données continuaient d'arriver — par le filet des 15 s, à
+  //  +7,7 s au lieu de +0,3 s — donc rien n'était perdu, et RIEN ne disait
+  //  que le temps réel était mort. On lit le statut, on ne change rien
+  //  d'autre : ni le filet, ni le débounce, ni la relance de Phoenix.
+  // ----------------------------------------------------------
   subscribe(onChange) {
     const channel = supabase
       .channel("app_state_rt")
@@ -193,8 +207,10 @@ window.storage = {
           } catch { /* un abonné ne doit jamais interrompre le canal temps réel */ }
         }
       )
-      .subscribe();
+      .subscribe(kanalStatusLeser("app_state_rt"));
     return () => {
+      // Le `CLOSED` qui suit vient de NOUS : il est attendu, il ne s'annonce pas.
+      kanalAbsichtlichSchliessen("app_state_rt");
       supabase.removeChannel(channel);
     };
   },
