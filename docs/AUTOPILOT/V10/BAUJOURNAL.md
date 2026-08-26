@@ -72,12 +72,9 @@ campagne le rejoue désormais à chaque tick sans le savoir.
 
 ### Prochaines pièces de la phase A, dans l'ordre
 
-Premièrement, le banc génératif de la paie : des milliers de mois
-aléatoires et reproductibles contre les invariants d'argent (accord au
-centime des surfaces, jamais de négatif, Überzeit transférée sans perte,
-numéros de Lohnart immobiles). Deuxièmement, le cadre SCHIRM : la forme
+Premièrement, le cadre SCHIRM : la forme
 des scripts d'écran rejouables et un premier exemplaire, pour que la
-migration des preuves de campagne puisse commencer. Troisièmement, les
+migration des preuves de campagne puisse commencer. Deuxièmement, les
 balayages des familles (i) et (iii). Le routeur de modèles attend la fin
 des cent tests, par prudence envers le superviseur qui tourne.
 
