@@ -98,11 +98,30 @@ La migration des preuves de campagne vers SCHIRM peut commencer : elle
 appartient aux workers (ils connaissent leurs preuves), sonde par sonde,
 après la clôture des cent tests.
 
+### Pièce 5 : les balayages des familles (i) et (iii). VIVANTS.
+
+Fichiers : scripts/v10/balayage/familie-i.mjs et familie-iii.mjs. La
+famille (i) se traque par sa forme la plus dangereuse, l'écriture née
+d'un montage : tout bloc useEffect ou setInterval qui contient une
+écriture de base (sSet, spiegelSchreiben, insert, upsert, update, rpc,
+et le .delete() sans argument qui signe supabase). Premier lauf : cinq
+candidats, dont QUATRE faux positifs instructifs (des searchParams.delete
+de nettoyage d'URL) retirés de la chasse en affinant le marqueur ; reste
+UN candidat, le chargeur de démarrage (App.jsx l.519). La famille (iii)
+se traque par la promesse chiffrée sans mécanisme : un nombre suivi d'une
+unité de temps dans un texte d'écran, introuvable dans le code du fichier
+et du dossier, chaînes retirées. Premier lauf : TROIS candidats dont un
+aiguisé (« TÜV läuft in 3 Wochen ab » quand l'échelle décidée est
+60/30/7 jours et qu'aucun 21 ne vit au code), plus 145 textes
+« automatisch » inventoriés sans verdict comme terrain de chasse. Ligne
+de triage déposée à la file en RESERVE, le cas TÜV libérable avant.
+
 ### Prochaines pièces de la phase A, dans l'ordre
 
-Premièrement, les
-balayages des familles (i) et (iii). Le routeur de modèles attend la fin
-des cent tests, par prudence envers le superviseur qui tourne.
+La phase A a livré ses cinq pièces. Reste, hors phase A : le routeur de
+modèles, qui attend la clôture des cent tests par prudence envers le
+superviseur qui tourne ; puis la phase B (la Porte, le Greffier, la
+Sentinelle).
 
 ### Ce qui revient à Wilfrid, sans urgence
 
