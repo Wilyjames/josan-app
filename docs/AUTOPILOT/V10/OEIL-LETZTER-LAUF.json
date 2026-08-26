@@ -1,0 +1,163 @@
+{
+  "joue_le": "2026-08-26T22:34:15.919Z",
+  "base": "http://localhost:4173",
+  "cellules": [
+    {
+      "cle": "anmeldung.handy.hell",
+      "verdicts": {
+        "L1": true,
+        "L2": false,
+        "L3": true,
+        "L4": true
+      },
+      "pixels": "REFERENCE_POSEE",
+      "empreinte": "caefb28c62e319ae",
+      "details": {
+        "L2_fautifs": [
+          {
+            "balise": "select",
+            "texte": "Deutsch\nFrançais\nEnglish\nTürkçe\nPolski\nR",
+            "px": 31
+          },
+          {
+            "balise": "button",
+            "texte": "Mitarbeiter",
+            "px": 36
+          },
+          {
+            "balise": "button",
+            "texte": "Disposition",
+            "px": 36
+          },
+          {
+            "balise": "button",
+            "texte": "👁",
+            "px": 25
+          },
+          {
+            "balise": "button",
+            "texte": "Passwort vergessen?",
+            "px": 17
+          }
+        ],
+        "L2_nombre": 5,
+        "L3_fautifs": [],
+        "L4_erreurs": []
+      }
+    },
+    {
+      "cle": "anmeldung.handy.dunkel",
+      "verdicts": {
+        "L1": true,
+        "L2": false,
+        "L3": true,
+        "L4": true
+      },
+      "pixels": "REFERENCE_POSEE",
+      "empreinte": "4e3fb02cf9be434c",
+      "details": {
+        "L2_fautifs": [
+          {
+            "balise": "select",
+            "texte": "Deutsch\nFrançais\nEnglish\nTürkçe\nPolski\nR",
+            "px": 31
+          },
+          {
+            "balise": "button",
+            "texte": "Mitarbeiter",
+            "px": 36
+          },
+          {
+            "balise": "button",
+            "texte": "Disposition",
+            "px": 36
+          },
+          {
+            "balise": "button",
+            "texte": "👁",
+            "px": 25
+          },
+          {
+            "balise": "button",
+            "texte": "Passwort vergessen?",
+            "px": 17
+          }
+        ],
+        "L2_nombre": 5,
+        "L3_fautifs": [],
+        "L4_erreurs": []
+      }
+    },
+    {
+      "cle": "anmeldung.tablette.hell",
+      "verdicts": {
+        "L1": true,
+        "L2": true,
+        "L3": true,
+        "L4": true
+      },
+      "pixels": "REFERENCE_POSEE",
+      "empreinte": "e2450ad92b1229b3",
+      "details": {
+        "L2_fautifs": [],
+        "L2_nombre": 0,
+        "L3_fautifs": [],
+        "L4_erreurs": []
+      }
+    },
+    {
+      "cle": "anmeldung.tablette.dunkel",
+      "verdicts": {
+        "L1": true,
+        "L2": true,
+        "L3": true,
+        "L4": true
+      },
+      "pixels": "REFERENCE_POSEE",
+      "empreinte": "5513a793057adfe6",
+      "details": {
+        "L2_fautifs": [],
+        "L2_nombre": 0,
+        "L3_fautifs": [],
+        "L4_erreurs": []
+      }
+    },
+    {
+      "cle": "anmeldung.arbeitsplatz.hell",
+      "verdicts": {
+        "L1": true,
+        "L2": true,
+        "L3": true,
+        "L4": false
+      },
+      "pixels": "REFERENCE_POSEE",
+      "empreinte": "b11309c96a685bdc",
+      "details": {
+        "L2_fautifs": [],
+        "L2_nombre": 0,
+        "L3_fautifs": [],
+        "L4_erreurs": [
+          "Failed to load resource: the server responded with a status of 404 ()"
+        ]
+      }
+    },
+    {
+      "cle": "anmeldung.arbeitsplatz.dunkel",
+      "verdicts": {
+        "L1": true,
+        "L2": true,
+        "L3": true,
+        "L4": true
+      },
+      "pixels": "REFERENCE_POSEE",
+      "empreinte": "9703cef906aafe51",
+      "details": {
+        "L2_fautifs": [],
+        "L2_nombre": 0,
+        "L3_fautifs": [],
+        "L4_erreurs": []
+      }
+    }
+  ],
+  "verdict": "ROUGE"
+}

@@ -1,0 +1,74 @@
+# V10 · JOURNAL DE CONSTRUCTION
+
+Le concept fait foi : docs/AUTOPILOT/KONZEPT-V10.md. Ce journal tient la
+chronique de ce qui est construit, éprouvé, et de ce qui reste. Une pièce
+n'est déclarée vivante qu'avec sa preuve, jamais sur sa bonne mine.
+
+
+## 27.08.2026 : OUVERTURE DU CHANTIER, PHASE A
+
+Wilfrid a dit « construit ». La phase A du concept (le Patrimoine et
+l'Œil) est ouverte. Règles de coexistence avec la campagne v6, qui joue
+encore ses tests : la construction ne touche aucun fichier que les
+workers écrivent (registres, file, ledger restent à eux, sauf dépôt de
+lignes par la session en conversation, comme pour les décisions) ; elle
+ne touche pas au code de l'application (les défauts trouvés vont à la
+file, le système les corrige) ; elle ne touche pas au superviseur tant
+que les cent tests ne sont pas clos (le routeur attendra) ; et l'Œil a
+son propre navigateur et son propre serveur local, jamais ceux de la
+campagne.
+
+### Pièce 1 : l'Œil, version 1. VIVANTE, preuve faite.
+
+Fichiers : scripts/v10/oeil/oeil.mjs et ecrans.json. Ce qu'elle fait :
+matrice de rendu sur le build local (vite preview, port 4173, navigateur
+puppeteer-core sur le Chrome du poste, profil éphémère), trois largeurs
+(handy 375, tablette 768, arbeitsplatz 1440) fois deux thèmes (hell,
+dunkel), quatre lois mesurées par cellule : L1 jamais de défilement
+horizontal, L2 la loi du pouce (44 px) sur mobile, L3 tout élément large
+défile dans un cadre, L4 zéro erreur console. Captures hors dépôt
+(LOCALAPPDATA JosanV10), le dépôt ne porte que le manifeste d'empreintes
+(OEIL-MANIFEST.json) et le rapport du dernier lauf (OEIL-LETZTER-LAUF.json).
+
+Preuve de vie : premier lauf le 27.08 sur l'écran public Anmeldung,
+référence posée, et DEUX trouvailles réelles dès le premier regard.
+Première : cinq cibles sous la loi du pouce sur mobile, dont l'œil du mot
+de passe à 25 px et « Passwort vergessen ? » à 17 px. Deuxième : un 404
+non identifié au chargement, vu une fois sur six cellules. Les deux sont
+déposées à la RETEST-QUEUE (ligne P3), le système les instruira : la
+construction ne corrige pas l'app elle même.
+
+Limite assumée de la version 1 : seul l'écran public est couvert. Les
+écrans authentifiés exigeront une session dans le profil propre de l'Œil
+(LOCALAPPDATA JosanV10, distinct de celui de la campagne) ; ce sera une
+connexion unique, faite par Wilfrid, jamais par le système. La dimension
+des langues s'ajoutera avec les écrans authentifiés.
+
+### Pièce 2 : le balayage de la famille (ii), version 1. VIVANTE.
+
+Fichier : scripts/v10/balayage/familie-ii.mjs. Ce qu'elle fait : recense
+les exports de src que personne en production n'importe ni n'utilise.
+Premier lauf : 1956 exports examinés, 380 candidats sans lecteur de
+production. Rapport : BALAYAGE-FAMILIE-II.md, avec son avertissement en
+tête (candidats, pas condamnés ; l'entrée 158 du Wortlaut rappelle qu'un
+code d'apparence morte peut être VOULU ; les fichiers de src/data
+touchent à la migration Phase M et peuvent être des infrastructures
+dormantes légitimes). Le triage ira à la file en RESERVE, condition de
+sortie : la clôture des cent tests, pour ne pas retarder la campagne.
+
+### Prochaines pièces de la phase A, dans l'ordre
+
+Premièrement, le banc génératif de la paie : des milliers de mois
+aléatoires et reproductibles contre les invariants d'argent (accord au
+centime des surfaces, jamais de négatif, Überzeit transférée sans perte,
+numéros de Lohnart immobiles). Deuxièmement, le cadre SCHIRM : la forme
+des scripts d'écran rejouables et un premier exemplaire, pour que la
+migration des preuves de campagne puisse commencer. Troisièmement, les
+balayages des familles (i) et (iii). Le routeur de modèles attend la fin
+des cent tests, par prudence envers le superviseur qui tourne.
+
+### Ce qui revient à Wilfrid, sans urgence
+
+Les cinq décisions de doctrine du concept (chapitre 15), et un geste :
+la connexion unique du profil de l'Œil, le jour où la matrice s'étendra
+aux écrans authentifiés.
