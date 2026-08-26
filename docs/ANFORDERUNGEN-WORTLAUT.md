@@ -3674,3 +3674,78 @@ doit refaire les test par rapport et voir si tout fonctionne et tout est ok »
    jamais en production pour « réparer » un blocage, ni pour fabriquer
    une preuve. S'il conclut que le blocage total est un défaut plutôt
    qu'un effet voulu du réglage, il l'écrit et POSE LA QUESTION.]
+
+« q10 je ne comprend pas de quoi tu parle..explique mieux  Q11) b  q12) a) c)
+q13)je ne comprend pas..explique q14)b q15)a Q16)a q17)c » (26.08.2026 —
+Wilfrid tranche SIX questions d'un coup ; Q10 et Q13 restent OUVERTES, il
+demande une meilleure explication avant de répondre. Les six entrées qui
+suivent transcrivent chacune sa lettre.)
+
+[→ (166) UN VORSCHLAG DE RETOUR ACCEPTÉ NE FAIT PAS TAIRE L'AVENIR.
+   Réponse de Wilfrid à Q11 : branche (b).
+
+   LA RÈGLE : la clé d'un Vorschlag `rueckgabe_faellig` porte le FAIT,
+   pas seulement la paire article × Baustelle. Une NOUVELLE sortie du
+   même article sur le même chantier reproduit un NOUVEAU Vorschlag.
+   Un REFUS continue de faire taire le cas courant (le texte de l'écran
+   « abgelehnte Vorschläge kommen nicht wieder » reste vrai pour la
+   même occurrence) — mais ni un refus ni une acceptation ne valent
+   pour l'éternité de la paire.]
+
+[→ (167) UN GROUPE REPLIÉ PORTE LA COULEUR DE SON ITEM LE PLUS URGENT,
+   ET LE SCORE ENTEND LA PRIORITÉ DÉCLARÉE. Réponse de Wilfrid à Q12 :
+   branches (a) ET (c) combinées.
+
+   LA RÈGLE : ① l'en-tête d'un groupe replié de la cloche hérite du
+   MAXIMUM déclaré de ses items (kritisch > wichtig > info) — un groupe
+   qui contient une escalade critique est rouge AVANT d'être déplié ;
+   ② le score dynamique qui classe les groupes ENTEND la priorité
+   déclarée : un `wichtig` déclaré ne peut jamais peser comme un
+   `info`. « On résume, on ne cache pas » (§11.1) vaut aussi pour la
+   couleur.]
+
+[→ (168) LA CLOCHE « BELEGUNG OHNE MITARBEITER-KONTO » SONNE TANT QUE
+   L'OCCUPATION EXISTE. Réponse de Wilfrid à Q14 : branche (b).
+
+   LA RÈGLE : le problème est réglé quand L'OCCUPATION DISPARAÎT
+   (maison supprimée, journée retirée) — pas quand le séjour se
+   termine, pas quand quelqu'un a été prévenu autrement. Une occupation
+   vivante sans compte Mitarbeiter sonne pour toujours : c'est le but.
+   Seuls les gestes qui retirent l'occupation retirent la cloche.]
+
+[→ (169) « HANS MÜLLER » ET « hans müller » SONT LE MÊME HOMME.
+   Réponse de Wilfrid à Q15 : branche (a).
+
+   LA RÈGLE : la casse ne distingue JAMAIS deux personnes. L'autorité
+   unique `gleicherName` (lib/format.js) ignore la casse, et les
+   définitions locales divergentes disparaissent — Unterkunft,
+   Fahrgemeinschaft, plan, Kraftstoff, tous comparent les noms par la
+   MÊME fonction. Mesure du 21.08 : aucune paire réelle ne diverge en
+   production aujourd'hui — le moment sûr pour unifier, c'est
+   maintenant.]
+
+[→ (170) PAS DE ZUORDNUNG SANS PERMIS AU DOSSIER — L'ABSENT REFUSE
+   COMME LE PÉRIMÉ. Réponse de Wilfrid à Q16 : branche (a), qui
+   CONFIRME sa décision du 07.08 (JOSAN-P1-033 : « pas de Zuordnung
+   sans permis valable »).
+
+   LA RÈGLE : un salarié dont le permis n'est PAS au dossier ne reçoit
+   pas de véhicule — les trois portes du Fuhrpark refusent, comme
+   aujourd'hui, et la porte DIT la lacune avec l'endroit où compléter.
+   La parenthèse de l'énoncé du TEST 71 (« absent = dit, pas refus »)
+   était une glose de campagne, pas une phrase de Wilfrid : elle est
+   caduque. La Fahrgemeinschaft, seule exception mesurée, s'ALIGNE :
+   personne ne conduit pour l'entreprise sans permis au dossier.]
+
+[→ (171) LA PORTE DU PLANNING EXIGE UN SALARIÉ ENREGISTRÉ.
+   Réponse de Wilfrid à Q17 : branche (c).
+
+   LA RÈGLE : un nom qui ne désigne aucun salarié enregistré NE PASSE
+   PLUS la porte du planning — la cellule refuse, avec son motif, comme
+   elle refuse déjà un document manquant. Le drapeau `unbekannt:true`
+   que personne ne lisait devient un REFUS. Motif de fond : le Lohn,
+   les Bestätigungen et les Nachweise travaillent tous par nom — un nom
+   sans dossier est une paie sans personne.
+   Mesure du 22.08 : le plan réel ne contient AUCUN nom libre
+   (seulement l'objet de campagne `P-TEST13-MA`, KW 09-10/2027, à
+   nettoyer par la campagne avant que la porte ne se ferme).]
