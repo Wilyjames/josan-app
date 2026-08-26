@@ -4298,3 +4298,38 @@ RESOLU LE 26.08 (tick RETEST P2 l.8) — la mesure ci-dessus reste telle quelle,
 ⚠ **AUCUN nœud d'application n'est touché** : les seuls fichiers de `src/`
 modifiés sont sous `__tests__/`. **Aucune preuve `PASS-JOUÉ` ne devient
 `STALE`** — vérifiable en une ligne (`git status -- src/`).
+
+
+## `n°342` (26.08) — le TROISIEME chemin de donnees, et ce qui en depend
+
+### Noeuds
+
+| node_id | type | module/fait | source | etat |
+|---|---|---|---|---|
+| `kanalstatus.kanalStatusLeser` | fonction | `src/lib/kanalstatus.js` — lit le statut rendu par `.subscribe()` | export lu dans le code, **joue en production le 26.08** (ligne de console citee) | ACTIF |
+| `kanalstatus.kanalZustand` | fonction | idem — registre lisible de l'etat des canaux | export lu dans le code, banc `n342` | ACTIF |
+| `kanalstatus.kanalAbsichtlichSchliessen` | fonction | idem — « cette fermeture vient de nous » | export lu, banc `n342` Ⓓ | ACTIF |
+| `rt.app_state_rt` | fait | l'etat du canal temps reel du KV partage | `src/supabase.js` l.196 (`subscribe`), l.198-201 (retrait) | ACTIF |
+| `rt.broadcast_topic` | fait | l'etat d'un topic Broadcast prive (`plan:`, `chat:`, `user:`…) | `src/data/broadcast.js` l.50 | ACTIF |
+| `rt.tabellen_rt` | fait | l'etat du canal postgres_changes sur les TABLES | `src/data/realtimeTabellen.js` l.41 | **DORMANT** (`v2:write_to` ≠ `"tables"`) |
+
+### Aretes — chacune citee par son chemin de code ou d'ecran
+
+| de | vers | etabli par |
+|---|---|---|
+| `supabase.js#storage.subscribe` | `kanalstatus.kanalStatusLeser` | `src/supabase.js` l.196, **verifie a l'ecran** (la ligne de console porte le nom `app_state_rt`) |
+| `data/broadcast.js#subscribeBroadcast` | `kanalstatus.kanalStatusLeser` | `src/data/broadcast.js` l.50, banc `n342` Ⓒ sur le VRAI module |
+| `data/realtimeTabellen.js#starteTabellenRealtime` | `kanalstatus.kanalStatusLeser` | `src/data/realtimeTabellen.js` l.41, banc `n342` Ⓐ sur le VRAI module |
+| `rt.app_state_rt` | `App.jsx` l.704 `planifie` → l.702 debounce 180 ms → `refresh` → `queryClient.invalidateQueries()` | **mesure differentielle 26.08** : trame `postgres_changes` sur `app:ui` → ecran du deuxieme onglet **+273 ms** |
+| `App.jsx` l.703 (filet 15 s) | `refresh` | **mesure differentielle 26.08** : canal refuse → l'ecran suit quand meme, **+7 672 ms** |
+| `data/broadcast.js#subscribeBroadcast` (retrait) | `supabase.removeChannel` | **arete REPAREE ce tick** — elle etait COUPEE : `channel = null` avant la resolution de l'import, `removeChannel(null)` jetait, `catch` vide |
+| `rt.broadcast_topic` | `modules/chat/hooks.js` l.32 · `modules/notifications/hooks.js` l.27 · `modules/ln/hooks.js` l.795 · `modules/anschlaege/hooks.js` l.27 | imports lus dans le code — **non joues a l'ecran ce tick**, file `P3` neuve |
+
+### Preuves rendues `STALE` par ce changement
+
+**AUCUNE.** `src/supabase.js` est touche, mais **seulement** sur `subscribe` et
+ses imports : `get`, `set` et `sitzungBeenden` — les fonctions que portent les
+preuves du `n°338` et du `n°339` — sont **inchangees au caractere pres**, et la
+suite complete (597 fichiers / 9 171 tests) est verte. Le seul comportement
+modifie ailleurs est le retrait effectif d'un canal Broadcast, dont le retest
+minimal est **inscrit en file `P3`** plutot que revendique ici.

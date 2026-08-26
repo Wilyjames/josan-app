@@ -3662,3 +3662,22 @@ connexion suivante l'**ecrase** par une session neuve (`expires_at 1787409144`,
 modifie ni supprime ; les seules ecritures du tick sont cinq perturbations de la cle de
 session et sa sauvegarde, **toutes annulees dans le meme tick** (`localStorage` revenu a ses
 **114** entrees d'ouverture).
+
+
+## RETEST `P2` (26.08) · `n°342` — ce que le canal refuse ne coute PAS
+
+La ligne de file craignait que « deux navigateurs cessent de se synchroniser ».
+**La mesure dit non**, et c'est mesure aux deux bouts, pas deduit :
+
+| invariant | ce qui a ete mesure | etat |
+|---|---|---|
+| `TIME` / `MONEY` / `MATERIAL` | **aucune ecriture metier de tout le tick** — le seul fait ecrit est `app:ui` (la langue), stimulus du differentiel, **restaure a `de`** et verifie a l'ecran dans les deux onglets | **intacts, par construction ET par mesure** |
+| `IDENTITY` | la valeur ecrite par l'onglet A est arrivee **identique** a l'onglet B dans les DEUX etats (canal vivant `fr`, canal refuse `de`) — jamais un autre objet, jamais une autre valeur | **tenu** |
+| `STATUS` | l'etat du canal a desormais **une** autorite lisible (`kanalstatus`), la ou il n'en avait aucune ; les transitions `SUBSCRIBED → CHANNEL_ERROR → SUBSCRIBED` sont tracees et **dites une fois** | **ameliore, prouve a l'ecran** |
+| `SINGLE_SOURCE` | « ce canal est-il vivant ? » n'avait **aucun** moteur ; il en a **un**, lu par les trois abonnements. Le socket ouvert et les heartbeats « ok » ne sont **pas** des reponses a cette question — c'est exactement ce que la perturbation 2 a demontre | **pose** |
+
+⚠ **Ce que je ne revendique pas** : le retard de 15 s en mode degrade n'est
+compare a **aucun budget** — `PERFORMANCE-BUDGETS.md` n'en porte pas pour la
+propagation entre navigateurs, et je n'en invente pas un en chemin. Les deux
+chiffres (**273 ms** / **7 672 ms**) sont deposes comme **mesures**, pas comme
+seuils.

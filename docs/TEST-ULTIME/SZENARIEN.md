@@ -37520,3 +37520,235 @@ production, zéro objet métier touché, zéro geste à l'écran. Seul contact a
 production : le rattachement du navigateur au boot (session déjà vivante,
 sélecteur de profil rendu, `input[type=password]` **0**, aucun `AUTH_BOOTSTRAP`,
 aucun secret approché).
+
+---
+
+## RETEST `P2` (26.08) — DÉFAUT `n°342` : UN CANAL REFUSÉ RESSEMBLE TRAIT POUR TRAIT À UN CANAL VIVANT
+
+**Unité** : `RETEST-QUEUE` `P2` l.248, lue verbatim — « le canal temps reel n'a
+AUCUN lecteur d'etat : `.subscribe()` est appele sans rappel ». **Verdict** :
+`CLOSED`, **`PASS-JOUÉ`**, **défaut `n°342` nommé, corrigé, déployé et
+re-mesuré à l'écran**. Build de la mesure : `index-DzHlXjZb.js` (avant),
+`index-D_D51S9V.js` + `kanalstatus-DnI9P-sA.js` (après). Profil
+« 👑 Administrator », **deux onglets**, production `josan-cockpit.de`.
+
+La file disait ce défaut **constaté au dépôt et jamais joué à l'écran**. Ce tick
+l'a joué. Et la mesure ne confirme pas la peur que la ligne portait : elle en
+désigne une autre, plus étroite et plus sûre.
+
+### ① LE DIFFÉRENTIEL, ÉTAT PAR ÉTAT — CE QUE LA LIGNE DEMANDAIT DE MESURER
+
+Deux onglets sur la même production, sonde de bord client posée sur
+`WebSocket` (observation seule) et **une perturbation à la fois**, chacune
+restaurée dans ce tick.
+
+| | ÉTAT A — canal vivant | ÉTAT B — canal refusé |
+|---|---|---|
+| trame `postgres_changes` sur `app:ui` | **+8 966 ms** du repère | **jamais** |
+| l'écran du lecteur suit | **+9 239 ms** — soit **273 ms** après la trame | **+7 672 ms** après le geste, par le filet des 15 s |
+| `socket.readyState` | `1` (ouvert) | **`1` (ouvert)** |
+| `heartbeat` | « ok » | **« ok »** |
+| `browser_console_messages` (warning + error) | 0 | **0** |
+| l'écran dit quelque chose | rien à dire | **rien dit** |
+
+**PERTURBATION 1 — le socket est coupé** (`close(3001)`). Phoenix rouvre tout
+seul **1 173 ms** plus tard, rejoint, « Subscribed to PostgreSQL » revient,
+l'écran reste muet. **Rien de perdu, et rien à dire : c'est correct.**
+
+**PERTURBATION 2 — le jeton porté par le `phx_join` est rendu invalide**, le cas
+« session morte » que la ligne nommait. Le serveur répond
+`phx_reply {"status":"error"}` — **trois fois**, à +12,4 s, +32,6 s, +46,6 s, la
+relance de Phoenix refusée à chaque tour.
+
+**RESTAURATION — le jeton redevient valide, RIEN d'autre n'est touché** : le
+canal se rejoint seul **8,9 s** plus tard.
+
+### ② CE QUE LA MESURE ÉTABLIT, ET CE QU'ELLE REFUSE D'AFFIRMER
+
+La ligne demandait : « deux navigateurs cessent-ils de se synchroniser en
+silence ? » **NON.** Ils tombent de **0,3 s à 7,7 s** et se rétablissent seuls.
+« Le filet 15 s masque-t-il le trou ? » **OUI, entièrement, pour les données.**
+
+**Aucun euro, aucune heure, aucun statut n'est perdu** : `MONEY`, `TIME`,
+`MATERIAL`, `IDENTITY`, `STATUS`, `SINGLE_SOURCE` **intacts**, et c'est mesuré,
+pas supposé — la valeur écrite par l'onglet A est bien arrivée à l'onglet B dans
+les deux états.
+
+Le défaut n'est donc **pas** « les données ne passent plus ». Il est celui-ci, et
+il est plus étroit : **rien, nulle part, ne permet de distinguer un canal vivant
+d'un canal refusé.** Le socket ouvert dit oui, les heartbeats disent oui, l'écran
+dit oui — et le seul fait qui dit non est le **statut** que `supabase-js` tend en
+paramètre de `.subscribe()`. **FAMILLE (ii), une valeur que personne ne lit** —
+la même que le `n°339`, sur le troisième chemin de données de l'application.
+
+⚠ **Et la conséquence qui touche la campagne elle-même** : `browser_console_messages`
+au niveau error est la preuve n°3 du contrat. Un canal mort n'y écrivait **rien**.
+Chaque tick futur aurait signé « console : zéro erreur » sur une application dont
+le temps réel était mort.
+
+### ③ BALAYAGE DE FAMILLE — TROIS SITES, PAS UN
+
+`grep` du motif structurel (`.subscribe(` sans lecteur) sur tout `src/` :
+
+| site | rôle | corrigé |
+|---|---|---|
+| `src/supabase.js` l.196 | canal `app_state_rt` — **celui qui a été mesuré** | ✅ |
+| `src/data/broadcast.js` l.46 | topics `plan:`, `chat:`, `user:`, LN, Anschläge | ✅ |
+| `src/data/realtimeTabellen.js` l.41 | canal `tabellen_rt` (phase M, dormant) | ✅ |
+
+`push.js` l.111 (`PushManager.subscribe`) est une **autre** API : elle rend une
+promesse, dont le rejet est déjà lu. **Pas de la famille, pas touchée.**
+
+### ④ CE QUE LE BANC A TROUVÉ EN CHEMIN, ET QUI N'ÉTAIT PAS CHERCHÉ
+
+L'étage `KETTE` a fait tourner le **VRAI** `subscribeBroadcast`, et son
+assertion de désabonnement est tombée **rouge** :
+
+```js
+if (channel) {
+  import("../supabase.js").then(({ supabase }) => supabase.removeChannel(channel)).catch(() => {});
+  channel = null;            // <- s'execute AVANT que l'import ne resolve
+}
+```
+
+`channel = null` s'exécute **avant** que l'import paresseux ne résolve : la
+fonction recevait donc `null`, `removeChannel(null)` jetait, et le
+**`.catch(() => {})` mangeait le cri**. Conséquence, à quatre consommateurs
+réels (`notifications`, `chat`, `ln`, `anschlaege`) : **chaque changement de
+conversation, chaque démontage React laissait un topic joint sur le socket, pour
+toujours.**
+
+**MÊME FAMILLE (ii)**, donc corrigé dans le même commit, comme le contrat
+l'ordonne : ce n'est pas le `null` qui a caché ce défaut pendant des mois, c'est
+le **catch vide**. La référence est capturée avant d'être effacée, et le catch
+ne se tait plus. Garde `Ⓕ` ajouté au banc : plus un seul `catch` vide sur le
+chemin temps réel.
+
+### ⑤ CE QUE LE CORRECTIF N'INVENTE PAS — ET C'EST LE POINT DÉLICAT
+
+Le module `src/lib/kanalstatus.js` **ne met RIEN à l'écran de qui que ce soit**.
+Un bandeau « hors ligne », une pastille, un message : ce serait une **règle
+d'affaires**, et les règles d'affaires appartiennent à Wilfrid. Le banc le
+**vérifie** (assertion ⑩ : ni `document.`, ni `dispatchEvent`, ni le moindre
+`import`).
+
+Ne sont pas touchés non plus : le filet des 15 s (`App.jsx` l.703), le débounce
+de 180 ms (l.702), la relance de Phoenix. Le vocabulaire est celui de la
+bibliothèque — `SUBSCRIBED`, `CHANNEL_ERROR`, `TIMED_OUT`, `CLOSED` — **aucun
+seuil, aucun délai, aucune moyenne inventés en chemin.**
+
+**DÉCISION** : lire le statut et le rendre lisible (console pour le diagnostic,
+registre pour les bancs), rien de plus. **MOTIF** : la mesure a montré qu'il
+manquait un **lecteur**, pas un bandeau ; et le `n°339` a déjà prouvé, dans ce
+même fichier, ce que coûte un statut jeté à la poubelle.
+
+**DÉCISION** : `CHANNEL_ERROR`/`TIMED_OUT` au niveau **error**, `CLOSED` subi au
+niveau **warning**, fermeture voulue par l'application **muette**. **MOTIF** :
+sans le drapeau `kanalAbsichtlichSchliessen`, chaque démontage React écrirait une
+alerte, et la console deviendrait le bruit qui cache le vrai défaut.
+
+**DÉCISION** : un statut qui se répète **ne se redit pas** — le registre compte
+(`wiederholungen`), la console ne reparle qu'au changement. **MOTIF** : mesuré,
+Phoenix rejoue le `phx_join` refusé toutes les dix à vingt secondes,
+indéfiniment ; une ligne par tour, ce serait le défaut des 232 déconnexions du
+`n°339` retourné.
+
+**AUCUNE chaîne d'interface nouvelle** → **aucune obligation i18n** : le message
+ne sort jamais de la console.
+
+### ⑥ BANC — DEUX ÉTAGES, 16/16
+
+`src/lib/__tests__/n342-der-abgewiesene-kanal.test.js`
+
+- **UNIT** ①–⑩ : refus dit une fois au niveau error · **trois refus = une seule
+  ligne, `wiederholungen = 2`** (valeur tirée du relevé de production, pas d'un
+  seuil choisi) · `TIMED_OUT` est un refus · le **premier** `SUBSCRIBED` ne dit
+  rien · le **retour** se dit · fermeture voulue muette **et drapeau consommé** ·
+  statut inconnu jamais pris pour normal · registre incorruptible par son
+  lecteur · deux canaux indépendants · **le module ne touche aucun écran**.
+- **KETTE** Ⓐ–Ⓕ, les DEUX sens, avec les VRAIS voisins :
+  **Ⓐ amont** — le vrai `starteTabellenRealtime` passe un lecteur, le refus
+  arrive au registre avec son motif ;
+  **Ⓑ aval** — le canal invalide toujours le **VRAI** `queryClient`
+  (`{ queryKey: ["notifications"] }`) : le correctif n'a rien coupé ;
+  **Ⓒ amont** — le vrai `subscribeBroadcast` nomme son lecteur par son topic ;
+  **Ⓓ aval** — son désabonnement rend le `CLOSED` muet **et retire vraiment le
+  canal** (l'assertion qui a trouvé ④) ;
+  **Ⓔ/Ⓕ balayage** — aucun des trois sites n'appelle plus `.subscribe()` à vide,
+  et plus un seul `catch` vide sur le chemin temps réel.
+
+Seule l'E/S est doublée : le client Supabase. `realtimeTabellen.js`,
+`broadcast.js` et `queryClient` sont les **vrais** modules.
+
+⚠ **Le garde qui se déclenchait sur sa propre explication** : le balayage Ⓔ
+lisait aussi les commentaires, et les commentaires de ce correctif **citent**
+l'appel fautif. Un garde qui s'alarme de son propre exposé ne garde rien : il ne
+lit plus que le code.
+
+### ⑦ LE VERDICT À L'ÉCRAN, APRÈS DÉPLOIEMENT
+
+`eslint` propre · suite **597 fichiers / 9 171 tests verts** (596 / 9 155 avant :
++1 fichier, +16 tests, exactement ce banc) · `npm run build` vert →
+`index-D_D51S9V.js` · `npm run deploy` → version
+`b5ce0f3e-0153-4827-bc5c-0b9482403733`.
+
+**Chunk vérifié chargé** : `index-D_D51S9V.js` (et non la métadonnée du service
+worker). Puis, **le cas exact qui avait échoué, rejoué** :
+
+```
+[ERROR] [realtime] app_state_rt : Kanal abgewiesen (CHANNEL_ERROR)
+        — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz  socket closed: 3003
+        @ https://josan-cockpit.de/assets/kanalstatus-DnI9P-sA.js
+```
+
+**Avant : 0 message pour trois refus. Après : 1 message pour QUATRE refus** —
+la garde « dit une fois » tient sous la vraie boucle de relance de Phoenix
+(35 s d'attente supplémentaires, trois refus de plus, **toujours une seule
+ligne**). Puis, jeton rendu valide :
+
+```
+[LOG]   [realtime] app_state_rt : wieder verbunden
+```
+
+**Le voisin qui passait avant, rejoué sur le nouveau build** : onglet écrivain
+de → fr → de, **horodatage pris dans le même appel que le geste** ; l'écran du
+lecteur suit à **+980 ms**, trame `postgres_changes` reçue. Le temps réel n'a
+pas été coupé par le correctif.
+
+### ⑧ SANTÉ, ÉCRITURES, RESTAURATION
+
+- `browser_network_requests` : **962 requêtes** `/rest/v1` + `/auth/v1` +
+  `/storage/v1`, **0 × 4xx/5xx**.
+- Console de l'onglet **non instrumenté**, nouveau build : **0 erreur,
+  0 avertissement** — le correctif n'ajoute aucun bruit en marche normale.
+- **Écritures en production** : la seule est `app:ui` (la langue), utilisée comme
+  stimulus du différentiel — **restaurée à `de`**, sa valeur de départ, et
+  vérifiée à l'écran dans les deux onglets. **Aucun objet métier créé, aucun
+  `P-*` laissé derrière.**
+- **Instrumentation retirée dans le même tick** : l'onglet sondé a été **fermé**,
+  ce qui emporte avec lui l'`addInitScript` et le patch de `WebSocket`. L'onglet
+  restant n'a **jamais** été instrumenté.
+- Aucun compte réactivé, aucune déconnexion, aucun secret approché
+  (`input[type=password]` **0** au rattachement).
+
+### ⑨ CE QUE JE N'AI PAS PROUVÉ, ET QUE JE NE REVENDIQUE PAS
+
+- Le canal `tabellen_rt` (`realtimeTabellen.js`) est **dormant** en production
+  (`v2:write_to` ≠ `"tables"`). Son correctif est prouvé au banc avec le vrai
+  module, **pas à l'écran** — il le sera à la phase M, quand la bascule
+  l'allumera.
+- Les topics `broadcast` (`chat:`, `user:`, LN, Anschläge) n'ont pas été
+  perturbés un par un à l'écran : le lecteur y est prouvé par le banc sur le
+  **vrai** `subscribeBroadcast`, et le site est identique aux deux autres.
+- **La question « faut-il DIRE à l'utilisateur que le temps réel est tombé ? »
+  n'est pas tranchée ici, et ne doit pas l'être par moi.** Elle n'est pas non
+  plus ouverte à `FRAGEN-WILFRID` : rien n'est bloqué, rien n'est perdu, aucune
+  clause du Wortlaut n'est contredite — le filet des 15 s tient. Fabriquer une
+  question sur un fait qui ne gêne rien serait inventer du travail à Wilfrid.
+
+### ⑩ CE QUI A ÉTÉ MESURÉ ET N'EST PAS CORRIGÉ ICI
+
+- **`<html lang>` ne quitte jamais `"de"`** : re-constaté ce tick (l'écran passe
+  entièrement en français, `document.documentElement.lang` reste `de`).
+  C'est la ligne `P3` **déjà ouverte** de la `RETEST-QUEUE` — **aucun numéro
+  neuf, aucune ligne neuve** : un trou déjà nommé ne se renomme pas.

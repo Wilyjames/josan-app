@@ -6225,3 +6225,20 @@ un defaut.
 
 **INVARIANTS** — `MONEY`, `MATERIAL`, `TIME`, `IDENTITY`, `STATUS` : **aucun engage**.
 Tick de PRESENTATION. Console `error` **0**, **4 141** requetes API **toutes `200`**.
+
+### `P-RT-n342-20260826-001` · differentiel du canal temps reel · 26.08.2026
+- UNITE : `RETEST-QUEUE` `P2` — « le canal temps reel n'a AUCUN lecteur d'etat »
+- PROFIL : Administrator, **deux onglets** de la meme production
+- OBJET : cle `app:ui` du magasin partage (la langue), utilisee comme stimulus
+- BEFORE : `app:ui.lang = "de"` ; canal `realtime:app_state_rt` **SUBSCRIBED** (`phx_reply status:"ok"`, « Subscribed to PostgreSQL ») ; console 0 erreur
+- ACTION 1 : onglet A passe la langue `de → fr` par le controle reel
+- AFTER 1 : trame `postgres_changes` (`table:"app_state"`, `key:"app:ui"`) ; ecran de l'onglet B en francais **+273 ms** apres la trame
+- ACTION 2 : perturbation reversible sur l'onglet B seulement — jeton du `phx_join` rendu invalide, puis socket coupe pour forcer le rejoin
+- AFTER 2 : `phx_reply {"status":"error"}` **×3** ; `socket.readyState = 1` ; heartbeats « ok » ; **console 0 message** ; ecran intact
+- ACTION 3 : onglet A repasse `fr → de` (c'est aussi la restauration)
+- AFTER 3 : onglet B suit quand meme, **+7 672 ms** — le filet des 15 s
+- ACTION 4 : restauration du jeton, **rien d'autre**
+- AFTER 4 : rejoint seul **+8,9 s**, « Subscribed to PostgreSQL »
+- EXPECTED_CHANGES : `app:ui.lang` `de → fr → de` ; l'etat du canal `SUBSCRIBED → refuse → SUBSCRIBED`
+- UNEXPECTED_CHANGES : **aucun.** `browser_network_requests` : 962 requetes `/rest/v1`+`/auth/v1`+`/storage/v1`, **0 × 4xx/5xx**. Aucun objet metier cree, aucun `P-*` laisse en production, aucun compte touche.
+- SOL RENDU : `app:ui.lang = "de"`, verifie a l'ecran dans les DEUX onglets ; onglet instrumente **ferme** (l'`addInitScript` et le patch de `WebSocket` partent avec lui)
