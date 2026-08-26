@@ -3749,3 +3749,38 @@ suivent transcrivent chacune sa lettre.)
    Mesure du 22.08 : le plan réel ne contient AUCUN nom libre
    (seulement l'objet de campagne `P-TEST13-MA`, KW 09-10/2027, à
    nettoyer par la campagne avant que la porte ne se ferme).]
+
+« q10a  q13 )a » (27.08.2026 — Wilfrid tranche les deux dernières questions
+ouvertes, après ré-explication.)
+
+[→ (172) LA CLOCHE DE LA DISPOSITION SUIT L'UNION, ET SON TEXTE NOMME
+   LE MOTIF. Réponse de Wilfrid à Q10 : branche (a).
+
+   LA RÈGLE : la troisième voie de `rueckgabe_faellig` — la notification
+   adressée à la Disposition (`dispo:material`) — sonne pour la MÊME
+   population que le Vorschlag (l'union du Wortlaut 160) : Einsatz fini
+   OU dehors depuis plus de 7 jours jamais rendu. Son texte NOMME le
+   motif exact du cas (« Einsatz beendet, Material noch draußen » OU
+   « seit über 7 Tagen draußen, Einsatz läuft noch ») — l'ancien texte
+   unique deviendrait faux pour le second cas.
+   INCHANGÉ : la notification au Mitarbeiter reste sur la fin d'Einsatz
+   (Wortlaut 163 ①) — sonner chez la Dispo n'est pas accuser un homme.
+   §39 tient : UNE cloche par occurrence, pas une par condition.]
+
+[→ (173) LE MOT `hoch` PORTE LE DEVOIR D'UN `wichtig`.
+   Réponse de Wilfrid à Q13 : branche (a).
+
+   LA RÈGLE : partout où la cloche et ses suites jugent une priorité,
+   `hoch` est entendu comme `wichtig` — le devoir de traitement
+   (`istOffen` : entre dans « Zu erledigen »), le classement (`hoch`
+   se range comme `wichtig`, plus jamais après `info`), et l'urgence
+   du push (celle d'un `wichtig`, pas `low`), côté client ET côté
+   serveur (push-dispatch).
+   CONSÉQUENCES VOULUES, mesurées d'avance : les « Dokument
+   ABGELAUFEN » non lus entrent dans « Zu erledigen » ; l'échelle TÜV
+   retrouve trois barreaux distincts (60 j : rien · 30 j : à traiter ·
+   7 j : critique) ; le badge ne bouge pas.
+   INCHANGÉ : les producteurs continuent d'écrire `hoch` (le mot a
+   maintenant un sens) ; `normal` reste sans devoir (cohérent sur ses
+   trois consommateurs, aucun défaut mesuré) ; `warnung` n'est pas
+   décidé ici.]
