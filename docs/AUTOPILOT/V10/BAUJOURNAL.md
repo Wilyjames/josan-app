@@ -205,3 +205,22 @@ La suite, dans l'ordre : la RÉDACTION des dossiers de Reviere (citations
 verbatim, loi anti-simplification), la Porte et le Greffier (phase B),
 la PRÉ-PHASE CORRECTIONS (finir toutes les corrections héritées de la
 v6, décision a de Wilfrid), puis l'ouverture de la Campagne Zéro par R1.
+
+
+## 28.08.2026, soir : LES 26 DOSSIERS EXISTENT, R1 EST LE MODÈLE
+
+Le générateur a produit les vingt six squelettes plus le dossier des
+preneurs spéciaux : chaque état civil est COMPLET et mécanique, hérité
+de la table de répartition, avec les lignes sources exactes du corpus
+pour chaque test repris. Les registres de la v6 sont déclarés archives
+figées ; le texte se lit verbatim à la source au moment de jouer, jamais
+copié, pour ne pas créer de seconde autorité.
+
+R1 (Lohn-Monat et DATEV) est rédigé fin et sert de modèle : l ordre de
+jeu du socle vers la porte de sortie, les étalons vivants de la campagne
+comme SOLL (81,02 EUR ; 189,85 et non 189,84 ; les 165,00 et 120,00 EUR
+du férié ; les cinq portes, cinq noms), la batterie des quinze rubriques
+remplie pour ce territoire, le transversal du lieu avec ses clés, et les
+frontières nommées avec la règle : une frontière se prouve des deux
+côtés. Restent : la rédaction fine de R2 à R26 sur ce modèle, puis la
+Porte et le Greffier, puis la pré-phase corrections, puis R1 se joue.
