@@ -164,6 +164,29 @@ registre comme Revier neuf ou comme extension d'un Revier existant, et
 le garde G5 le prouve.
 
 
+## 3bis. LA RÉPARTITION EST FAITE, ET SES CONVENTIONS
+
+Le 28.08, la table de répartition (ZUTEILUNG.json) a été remplie en
+entier : les 100 tests un par un à la main, les 159 entrées du Wortlaut,
+les 188 défauts payés, les 31 fins ouvertes ; le garde de complétude est
+passé au VERT (478 revendiqués sur 478). Trois preneurs spéciaux
+existent à côté des 26 Reviere : METHODE-v10 (les entrées et défauts qui
+gouvernent la méthode de test elle même, hérités par la doctrine du
+concept, 32 éléments) ; OEIL (les lois de surface globales, typographie
+et signes, 6 éléments) ; G3-tous-les-Reviere (les exigences
+transversales par nature, portées par le transversal du lieu de CHAQUE
+dossier, 5 éléments). Le territoire de R26 s'étend au Speicher, au
+backup et au System-Health (TESTs 11 et 12), qui n'avaient pas de
+preneur nommé.
+
+Honnêteté de la couche : la répartition est un CLASSEMENT, pas encore la
+preuve. Une poignée d'affectations a été jugée sur le contexte du ledger
+plutôt que sur un titre net ; la RÉDACTION des dossiers re-vérifie
+chaque héritage contre le ledger, et un élément mal classé est re-routé
+à ce moment là, registre à l'appui. Le garde reste l'autorité : toute
+correction de routage se fait dans la table, jamais en silence.
+
+
 ## 4. L'OUVERTURE DE LA CAMPAGNE ZÉRO
 
 La série unique s'ouvre quand la Porte et le Greffier (phase B) existent,

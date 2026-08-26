@@ -175,3 +175,33 @@ chiffres du travail restant : 100 tests, 159 entrées du Wortlaut, 188
 défauts n155 et au delà, 31 fins ouvertes, soit 478 éléments à
 revendiquer un par un avant que le registre ait le droit de se dire
 complet. Le garde restera rouge jusque là, et c'est sa fonction.
+
+
+## 28.08.2026, fin de journée : LA V6 EST ARRÊTÉE, ET LA RÉPARTITION EST
+## VERTE
+
+Décision de Wilfrid, verbatim : « la v6 s arrete des maintenant..on fini
+de construire completement la v10 et elle commence.. » puis « a) toutes
+les corection a faire a la v6 seront faites dabord a la v10 avant le
+debut des test.. ». L'arrêt est exécuté et prouvé : STOP posé (le
+superviseur le respecte par construction), processus abattus, port 8931
+fermé, aucun processus v6 survivant ; la tâche planifiée subsiste faute
+de droits admin et se couche sur STOP à chaque déclenchement ; sa
+suppression est un geste admin de Wilfrid, sans urgence. Le worker 88,
+tué en plein chantier Q13, laisse ses modifications dans l'arbre :
+matière d'adoption pour la pré-phase corrections. Acte de clôture en
+tête de RESUME.md.
+
+Puis « fait le contenu now » : la table de répartition a été remplie en
+entier, les 100 tests à la main, le reste par règles puis par jugement,
+les quinze derniers défauts relus au ledger. Le garde de complétude est
+VERT : 478 sur 478. Conventions scellées au registre (3bis) : trois
+preneurs spéciaux (METHODE-v10, OEIL, G3-tous-les-Reviere), R26 étendu
+au Speicher et au backup, et la règle d'honnêteté : la répartition est
+un classement, la rédaction des dossiers re-vérifie chaque héritage
+contre le ledger et re-route par la table, jamais en silence.
+
+La suite, dans l'ordre : la RÉDACTION des dossiers de Reviere (citations
+verbatim, loi anti-simplification), la Porte et le Greffier (phase B),
+la PRÉ-PHASE CORRECTIONS (finir toutes les corrections héritées de la
+v6, décision a de Wilfrid), puis l'ouverture de la Campagne Zéro par R1.
