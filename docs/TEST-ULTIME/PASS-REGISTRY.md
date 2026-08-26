@@ -2006,3 +2006,29 @@ pour les deux formes ; les delais mesures ici ne valent que pour la forme dure.*
 
 **Aucun `PASS` existant n'a ete rendu `STALE` par ce tick** : aucun fichier de `src/` n'a
 change.
+
+---
+
+## RETEST `P2` l.238 — LE VERDICT D ECRAN DU LOT L209, DANS LES QUATRE LANGUES · 26.08
+
+| champ | valeur |
+|---|---|
+| unite | `RETEST-QUEUE` `P2` — « LOT 3 de la relecture des signes » : la partie restee due, **le verdict d ecran en `fr`/`tr`/`pl`/`ro`** |
+| verdict | **PASS-JOUE** — **ROUGE 0** dans les quatre langues : `fr` **15/15** · `ro` **30/30** · `tr` **23/24** · `pl` **20/21** (table du lot = 90 valeurs, **88 vues justes**, 2 hors d atteinte pour une raison structurelle nommee) |
+| fraicheur | **FRESH** |
+| commit | aucun correctif — **AUCUNE LIGNE DE CODE TOUCHEE** ; commit de registres seul |
+| build charge | `index-DzHlXjZb.js` — relu au `script[src]` **a chaque** recolte, et **identique** a celui de la recolte adoptee du 22.08 |
+| profils / ecrans | `👑 Administrator` · **seize surfaces** : `01` Material-Lage · `02` Bewertungsregeln · `03` Schuldfrage · `04` Projekt loeschen · `05` Stundenloehne/Zusaetze · `06` Benachrichtigungen (**les six adoptees**) · `07` fiche ADAC en edition · `08` Pruefassistent deplie · `09` Lohn ▸ Buero · `10` Lohn ▸ Klaerung · `11` Wochenplan ▸ filtres · `12` cloche ▸ bascule · `13` Unterkunft ▸ maisons · `14` Material-QR ▸ retour groupe · `15` Kraftstoff · `16` Leistungsnachweise (**les dix mesurees ici**) |
+| modules traverses | `i18n.js#tt`/`setActiveLang` · `i18n.auto.js` (4 langues a signes) · `FuhrparkBereich` (bloc ADAC) · `PruefassistentPanel` · `BueroTab` · `KlaerungTab` · `legacy/App.jsx` (barre de filtres du Wochenplan) · `NotificationCenter` (`nc-modus`) · `UnterkunftHaeuser` · `MaterialVerfolgung` (Sammel-Rueckgabe) · `LeitstandAnfragen` · `LnManagementView` |
+| faits d autorite | la table `LOT_L209` du banc `n337` (lue au banc, **jamais retranscrite a la main**) et les valeurs du dictionnaire deploye |
+| preuve | **etalon allemand 47/47** cles du lot atteintes, puis les valeurs lues telles quelles : `ro` `Are protecție ADAC` · `ADAC nr. (opțional)` · `mai puțin` · `Condiții de plată/notă` · `arată și cele lansate` · `Angajați: toată lumea` · `grupează` · `Modifică` · `primire refuzată` ; `tr` `Ayın ortalama saat ücreti (ek ödemeler dahil)` · `Değiştir` · `bu ay şimdiye kadar` · `BAŞKA haftalarda LN'siz vardiya(lar) …` ; `pl` `Zmień` · `Średni stawka godzinowa miesiąca (z dodatkami)` ; `fr` `prise en charge refusée` |
+| differentiel | la bascule de la cloche jouee **dans les deux sens et rendue**, trois fois : `einzeln zeigen`⇄`gruppieren` (de), `afișează individual`⇄`grupează` (ro), `tek tek göster`⇄`gruplandir` (tr) |
+| sante | console `error` **0** · **4 141** requetes `/rest|auth|storage/v1/` **toutes `200`**, zero 4xx/5xx |
+| ecritures | **9**, toutes nommees : 5 × `app:ui` (v140→144, les bascules de langue, **la derniere rendant l allemand**) · 4 × `state:notifv2` (re-emissions idempotentes — compteur **104** identique en de/ro/tr, « a traiter » **13** de bout en bout) |
+| sol rendu | langue `de` (`select.mbt-lang` relu a `.value`, `<html lang=de>`) · bascule de cloche revenue · `select` Sammel relu **vide** · profil conserve · **aucun objet `P-`**, **aucun compte reactive** |
+| banc | **aucun** — aucun code n a change ; le banc `n337` qui porte la table du lot est deja vert (25 assertions) et ce tick ne le touche pas |
+
+**FINGERPRINT** : `src/i18n.auto.js` et `src/i18n.js` inchanges depuis le commit du lot L209
+(`5f954829`), lui-meme ancetre de `HEAD` ; le chunk servi porte encore les corrections de
+L209 puisque `n338` et `n339` sont partis apres lui. **Cette preuve devient `STALE` des que**
+`src/i18n.auto.js`, `src/i18n.js#tt` ou l un des onze composants ci-dessus change.

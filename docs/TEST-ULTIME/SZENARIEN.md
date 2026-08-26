@@ -37061,3 +37061,186 @@ sur disque tout seuls**, à chaque appel. Interdire le snapshot ne protège donc
 qu'un simple clic sur l'écran de connexion dépose le mot de passe dans un fichier.
 **Les cinq fichiers ont été caviardés** (contenu remplacé par la raison). Aucun n'est dans le
 dépôt, donc rien n'a jamais approché git. Balayage du `21.08` : **aucun fichier atteint**.
+
+---
+
+## RETEST `P2` (l.238) — **LOT L209, LE VERDICT D'ÉCRAN : LES QUATRE LANGUES RENDENT LEURS SIGNES** · **CLOSED**, `PASS-JOUÉ`, **AUCUN DÉFAUT, AUCUNE LIGNE DE CODE TOUCHÉE**
+
+Ce tick ne corrige rien : il **mesure**. La ligne l.238 restait `OPEN` pour une seule
+raison, écrite noir sur blanc par le tick du lot L209 : « le verdict d'ecran en
+`fr`/`tr`/`pl`/`ro` n'a PAS eu lieu ». Il a eu lieu ici, en production, sur
+`index-DzHlXjZb.js` (chunk relu au `script[src]` à **chaque** récolte), profil
+**👑 Administrator**, session réattachée au navigateur continu.
+
+### ① CE QUE J'ADOPTE, ET CE QUE JE MESURE MOI-MÊME
+
+Le tick précédent est mort en cours de route (dernier commit `1e2afddb` à **15:43**,
+récoltes écrites de **15:50 à 16:09**). Il laissait sur le disque **30 feuilles de
+récolte** — cinq langues × six surfaces `01-material-lage` … `06-benachrichtigungen` —
+**sur le MÊME chunk que celui d'aujourd'hui**, `index-DzHlXjZb.js`. Règle d'adoption :
+je les **reprends**, je ne les rejoue pas, et **je dis qu'elles ne sont pas de moi**.
+Elles rendaient déjà : `fr` 14 · `pl` 18 · `ro` 21 · `tr` 19, **ROUGE 0**.
+
+Ce que j'ai mesuré moi-même, c'est **tout le reste** : **dix surfaces neuves**
+(`07` … `16`), en allemand d'abord puis dans les quatre langues.
+
+### ② LES DIX SURFACES NEUVES, ET LA POIGNÉE QUI LES OUVRE DANS N'IMPORTE QUELLE LANGUE
+
+Le lot L208 avait établi qu'un balayage en allemand coûte quatre fois moins cher, la clé
+étant le texte. Il manquait le pendant pour le VERDICT : **une poignée qui ne dépend pas
+de la langue**, sans quoi chaque tournée se rejoue à l'aveugle. Les voici, mesurées :
+
+| # | surface | poignée indépendante de la langue |
+|---|---|---|
+| `07` | fiche véhicule ADAC en édition | `nav[37]` puis le bouton `main` dont le texte commence par `✎` |
+| `08` | Lohn, Prüfassistent déplié | `nav[49]` puis `.kf-item-h button.linkbtn` |
+| `09` | Lohn, onglet Büro | `.seg2 button` **index 3** |
+| `10` | Lohn, onglet Klärung | `.seg2 button` **index 5** |
+| `11` | Wochenplan, panneau de filtres ouvert | `nav[13]` puis `button.fsearch-fbtn` |
+| `12` | cloche, bascule en mode individuel | `button.nbell` puis `button.nc-modus` |
+| `13` | Unterkunft, onglet des maisons | `nav[30]` puis le bouton portant `🏠` |
+| `14` | Material-QR, retour groupé sur une Baustelle | `nav[20]` puis le `select` qui porte l'option de valeur `T12-C` |
+| `15` | Kraftstoff, Leitstand | `nav[18]` |
+| `16` | Leistungsnachweise | `nav[21]` |
+
+**L'INDEX DE NAVIGATION EST STABLE, LE TEXTE NE L'EST PAS** : l'ordre des entrées du
+`aside.side` ne bouge pas d'une langue à l'autre, et **chaque geste rend le libellé qu'il
+vient de cliquer** — c'est ainsi que la tournée se prouve elle-même. `nav[13]` :
+`Wochenplan` → `Plan săptămânal` → `Haftalık plan`. `nav[49]` : `Lohn (automatisch)` →
+`Salarizare automată` → `Otomatik bordro` → `Płace automatyczne`. `nav[20]` :
+`Material-QR` → `Materiale QR` → `Malzeme QR` → `Matériel QR`. `nav[30]` : `Unterkunft` →
+`Cazare` → `Konaklama` → `Zakwaterowanie` → `Logement`.
+
+### ③ L'ÉTALON ALLEMAND D'ABORD — **47 / 47**
+
+Une clé absente d'une langue peut vouloir dire deux choses : la traduction manque, ou
+**l'écran n'a pas été atteint**. Les confondre serait une fausse mesure. L'allemand
+tranche, puisqu'il rend la clé elle-même : sur les seize surfaces, **les 47 clés
+allemandes du lot L209 sont atteintes, 47 sur 47**. Les douze qui manquaient à la récolte
+adoptée sont désormais toutes portées par une surface nommée — `Hat ADAC-Schutz` et
+`ADAC-Nr. (optional)` en `07`, `Durchschnittlicher Stundensatz des Monats (Zuschläge
+enthalten)` et `weniger` en `08`, `Zahlungskonditionen / Notiz` en `09`, `auch
+freigegebene zeigen` en `10`, `Mitarbeiter: alle` en `11`, `gruppieren` en `12`,
+`Ändern` en `13`, `Annahme verweigert` en `14`, `bisher diesen Monat` en `15`,
+`Schicht(en) ohne LN in ANDEREN Wochen …` en `16`.
+
+⚠ **UN PIÈGE DE RÉCOLTE PAYÉ ICI, PAS DEVINÉ.** Ma première moisson lisait les
+ÉLÉMENTS sans enfant. Trois clés sont ressorties « absentes » alors qu'elles étaient à
+l'écran : `ADAC-Nr. (optional)`, `Zahlungskonditionen / Notiz`, `auch freigegebene
+zeigen`. Toutes trois vivent en **nœud de texte direct d'un `<label>` qui contient un
+`<input>`** — le `<label>` a un enfant, donc l'élément n'était jamais une feuille, et son
+texte disparaissait. Corrigé par un `TreeWalker` sur les nœuds de texte. **Une récolte qui
+rate un mot fabrique un faux « non traduit ».**
+
+### ④ LE VERDICT, LANGUE PAR LANGUE — **ROUGE 0 PARTOUT**
+
+| langue | table du lot | VERT | **ROUGE** | douteux | non atteint |
+|---|---|---|---|---|---|
+| `fr` | 15 | **15** | **0** | 0 | **0** |
+| `ro` | 30 | **30** | **0** | 0 | **0** |
+| `tr` | 24 | **23** | **0** | 0 | 1 |
+| `pl` | 21 | **20** | **0** | 0 | 1 |
+
+**Aucune forme cassée n'est apparue à l'écran, dans aucune langue, sur aucune des seize
+surfaces.** Les 90 valeurs de la table sont **88 vues justes** et **2 hors d'atteinte**
+(la même clé, § ⑤).
+
+Quelques valeurs citées telles qu'elles se lisent, puisqu'un tableau ne prouve rien tout
+seul — `ro` : `Are protecție ADAC` · `ADAC nr. (opțional)` · `mai puțin` · `Condiții de
+plată/notă` · `arată și cele lansate` · `Angajați: toată lumea` · `grupează` ·
+`Modifică` · `primire refuzată`. `tr` : `Ayın ortalama saat ücreti (ek ödemeler dahil)` ·
+`Değiştir` · `bu ay şimdiye kadar` · `BAŞKA haftalarda LN'siz vardiya(lar) — bu hafta
+tamam olsa bile çalışanı uyarmaya devam ederler.` `pl` : `Zmień` · `Średni stawka
+godzinowa miesiąca (z dodatkami)`. `fr` : `prise en charge refusée`.
+
+Le différentiel de la bascule de la cloche est joué dans les deux sens et rendu :
+`einzeln zeigen` → `gruppieren` → `einzeln zeigen` en allemand, `afișează individual` →
+`grupează` → `afișează individual` en roumain, `tek tek göster` → `gruplandir` → `tek tek
+göster` en turc. **Le même interrupteur, les deux faces, et l'état d'entrée rendu.**
+
+### ⑤ LES DEUX SEULES VALEURS NON ATTEINTES, ET POURQUOI JE NE LES DÉGUISE PAS
+
+`nicht mehr planbar`, en `tr` et en `pl`. **Ce n'est pas une traduction manquante** : le
+dictionnaire porte `artık planlanamaz` et `nie można już planować`. C'est que **la clé n'a
+qu'un seul site dans tout le dépôt**, `verwaltung/components/VerwaltungBereich.jsx` l.79,
+et que ce site n'est **pas un libellé d'écran** : c'est un morceau d'un texte de
+notification **composé à l'émission**, puis rangé tel quel.
+
+La preuve est dans la récolte adoptée, et elle est la même dans les cinq langues :
+
+```text
+T14-MA-C · Prüfungsschein — seit 2026-08-01 abgelaufen — nicht mehr planbar
+```
+
+Cette ligne se lit **en allemand** sur l'écran `fr`, sur l'écran `tr`, sur l'écran `pl` et
+sur l'écran `ro`, pendant que le TITRE de la même notification, lui, se traduit
+(`Dokument ABGELAUFEN` → `Belge SÜRESİ DOLDU` → `Dokument WYGASŁ`). Le titre est une clé
+entière ; le texte est une phrase cousue autour de données. `tt` ne sait pas rendre une
+phrase qu'il n'a jamais vue.
+
+**C'est le même constat que celui du `n°334`** sur les escalades sœurs (« la cause est
+structurelle : six phrases interpolées »), mesuré cette fois sur un second producteur
+indépendant. Deux occurrences, donc **une famille**, et elle prend sa ligne à la file
+(`P3`). **Je n'ai pas provoqué la ré-émission en turc pour « atteindre » la valeur** :
+elle serait partie dans `state:notifv2`, registre partagé, et le lecteur allemand aurait
+hérité d'une phrase turque. La mesure ne vaut pas qu'on abîme la production.
+
+### ⑥ LA MOISSON DU PROCHAIN LOT — QUATRE ENTRÉES CASSÉES, VUES À L'ÉCRAN
+
+La tournée traverse des surfaces que les balayages du dépôt n'avaient pas encore lues.
+Quatre valeurs y sont sorties sans leurs signes, **et je les ai vérifiées au
+dictionnaire** :
+
+| langue | clé allemande | rendu à l'écran | forme attendue |
+|---|---|---|---|
+| `tr` | `gruppieren` | `gruplandir` | `gruplandır` |
+| `tr` | `Wie kommt der Betrag zustande?` | `Bu tutar nasil olusuyor?` | `Bu tutar nasıl oluşuyor?` |
+| `tr` | `Zusätze einklappen` | `Ek odemeleri kapat` | `Ek ödemeleri kapat` |
+| `ro` | `Wie kommt der Betrag zustande?` | `Cum se compune aceasta suma?` | `Cum se compune această sumă?` |
+
+**Elles ne sont PAS corrigées ici** : ce tick est un tick de mesure, la correction en
+masse reste interdite et le lot suivant les prendra à la main. Elles valent mieux qu'un
+candidat de dépôt : **elles sont vues sur un écran**.
+
+### ⑦ SANTÉ, ÉCRITURES, SOL RENDU
+
+**Console `error` : 0.** **4 141 requêtes** `/rest|auth|storage/v1/` — **toutes `[200]`**,
+**zéro 4xx, zéro 5xx**, toutes origines confondues.
+
+**Neuf écritures, et je les nomme une par une.** **Cinq** `app:ui` (versions **140 → 144**)
+= les cinq bascules de langue `de → ro → tr → pl → fr → de`, la dernière **rendant
+l'allemand**. **Quatre** `state:notifv2` (versions **1058 → 1061**) = les ré-émissions
+idempotentes des mêmes notifications à chaque remontage d'écran ; **elles n'ont rien
+ajouté** : le compteur se lit **104** dans la passe `de`, **104** dans la passe `ro`,
+**104** dans la passe `tr`, et « à traiter » reste **13** de bout en bout.
+
+**Sol rendu, vérifié après coup** : langue d'interface `de` (`select.mbt-lang` relu à
+`.value`, `<html lang="de">`), bascule de la cloche revenue à `einzeln zeigen`, le
+`select` de la Sammel-Rückgabe relu **vide**, panneau de la cloche fermé, profil
+**Administrator** conservé, **aucun `Abmelden`**, **aucun objet `P-` créé**, **aucun
+compte réactivé**. Capture `l210-A-sol-rendu-allemand-cockpit.jpeg`.
+
+### ⑧ CE QUE JE NE REVENDIQUE PAS
+
+**Les gestes de la tournée passent par `browser_evaluate`** — `element.click()` et, pour
+les deux `select`, l'affectation suivie d'un événement `change`. Ce sont de vrais
+événements du DOM sur la vraie application, et **chaque geste rend le libellé de ce qu'il
+a touché**, dans la langue du moment : c'est la seule raison pour laquelle je les tiens
+pour joués. **Mais un clic en JavaScript ignore un recouvrement qu'un doigt, lui,
+heurterait.** Le piège s'est présenté dans ce tick même : le panneau de la cloche était
+resté ouvert après la reconnaissance et couvrait les écrans. Il est **fermé avant** les
+récoltes `07` … `11` (`clochefermee=true` au journal des gestes), et **volontairement
+ouvert** pour la seule surface `12`. **Ce que je ne prouve donc pas ici** : qu'aucun autre
+recouvrement ne gêne un doigt sur ces dix surfaces. Ce tick prouve **ce que les six langues
+écrivent**, pas l'ergonomie du clic.
+
+Les 397 candidats restants du plafond ne sont **pas** touchés par ce verdict : ce sont
+d'autres valeurs, sur d'autres surfaces, et elles attendent le lot 4.
+
+### ⑨ INVARIANTS
+
+**Aucun** invariant métier engagé : **PRÉSENTATION seulement**. `MONEY`, `MATERIAL`,
+`TIME`, `IDENTITY`, `STATUS` intacts par construction — aucune écriture métier, le
+`select` de la Sammel-Rückgabe n'a jamais été **bouclé** (aucun `buchen`), la fiche
+véhicule ouverte en édition n'a jamais été **enregistrée**, et le compteur de
+notifications est identique de bout en bout.

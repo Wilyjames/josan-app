@@ -6195,3 +6195,33 @@ requetes `/rest\|auth\|storage/v1/` **toutes `200`**. **Zero objet metier touche
 ⚠ **Portee** : morts **fabriquees** (`400` dur au premier essai). La mort **naturelle** du
 `n°339` retire la session au **second** essai, +70,5 s, soit **≈41 s** de survie de la cle.
 Meme conclusion, delais differents — les chiffres ci-dessus ne se transportent pas sur elle.
+
+---
+
+## VERDICT L210 (26.08) — NEUF ECRITURES POUR UNE TOURNEE DE MESURE, ET LE SOL RENDU
+
+**AVANT** — profil `👑 Administrator`, langue d interface `de`, `app:ui` **version 140**,
+`state:notifv2` **version 1058**, cloche : **104** notifications, « a traiter » **13**,
+bascule en mode groupe (`einzeln zeigen` propose).
+
+**ACTION** — cinq bascules de langue au selecteur d en-tete (`de → ro → tr → pl → fr → de`)
+et seize surfaces ouvertes dans les langues concernees ; aucune action metier : aucun
+`Speichern`, aucun `buchen`, aucune fiche enregistree.
+
+**APRES** — `app:ui` **version 144**, langue `de` **rendue** ; `state:notifv2` **version 1061** ;
+cloche **104**, « a traiter » **13**, bascule revenue a `einzeln zeigen`.
+
+**CHANGEMENTS ATTENDUS** — `app:ui.lang` cinq fois (c est le geste meme du verdict), et il
+revient a sa valeur d entree.
+
+**CHANGEMENTS INATTENDUS — AUCUN, MAIS QUATRE ECRITURES QUE JE N AI PAS DEMANDEES ET QUE JE
+NOMME** : `state:notifv2` a ete PATCHe **quatre fois** sans que je touche a une notification.
+Ce sont les re-emissions des effets d ecran (`sende()` a id deterministe) au remontage des
+vues apres chaque bascule. **Elles n ajoutent rien** : le compteur se lit **104** dans la
+passe `de`, **104** dans la passe `ro`, **104** dans la passe `tr`, et « a traiter » reste
+**13** de bout en bout. Une version de KV qui monte sans que le fait change reste une
+ecriture ; elle est ici **idempotente en valeur**, et c est pour cela qu elle ne devient pas
+un defaut.
+
+**INVARIANTS** — `MONEY`, `MATERIAL`, `TIME`, `IDENTITY`, `STATUS` : **aucun engage**.
+Tick de PRESENTATION. Console `error` **0**, **4 141** requetes API **toutes `200`**.
