@@ -1283,3 +1283,73 @@ porte devait fermer, il n'y a aucun regret à avoir. Mais un instrument
 qui vit du dehors **meurt avec la porte qu'il surveille**, et il faut le
 savoir avant de fermer : ce qu'on veut continuer de mesurer se mesure
 d'abord, ou se remesure ensuite par un autre chemin.
+
+---
+
+## 27.08.2026 · Reprendre le geste d'un mort sans reprendre sa parole (R01 · PRÉALABLE Wortlaut 174+175)
+
+Sixième tick du jour sur R01, et le premier qui trouve un arbre partagé
+avec un OUVRIER MORT plutôt qu'avec Wilfrid. Avant tout geste, l'adoption
+(§1 du contrat) : `git status` rendait 368 chemins, mais aucun dans
+`src/`, `lib/`, `modules/` ni `scripts/` — rien à quoi une correction de
+code aurait pu rester accrochée à mi-chemin. Le seul reste attribuable au
+moteur vivait hors dépôt : `scripts/v10/tmp/*.mjs` (gitignore, un petit
+outillage Puppeteer fait à la main) et des captures `v10-r01-J` à `Q` non
+committées, datées de 14h31 à 14h47 — après la compilation du dossier,
+avant toute écriture au registre ou au BAUJOURNAL. Un tick était mort en
+plein PRÉALABLE, la session tout juste obtenue (le blocage Q19 du
+KAMPAGNE-STAND était déjà stale : le profil portait un jeton vivant).
+
+**Le principe tenu : reprendre le geste, jamais la parole.** Les noms de
+fichiers (« semis-namen », « sitzung-vivante », « formulaire-document »)
+racontaient une histoire plausible ; ils n'ont servi qu'à orienter, jamais
+à conclure. Chaque affirmation a été re-mesurée à l'écran avant d'être
+tenue pour vraie — la leçon de [[verification-navigateur-piege]] vaut
+aussi pour un mort : surtout pour un mort, qui ne peut plus être
+interrogé.
+
+Ce que la remesure a trouvé, et qui aurait pu passer pour acquis :
+
+- Les 6 Mitarbeiter-test `P-R01-VOLLZEIT/TEILZEIT80/TZ80-OHNE-Z/GERING36/
+  WERKSTUDENT/BUERO` existaient bien, un Vertragsart et un Grundlohn
+  distincts chacun (Wortlaut 37) — **sauf BUERO, à 2 €/h.** Une saisie
+  commencée et jamais terminée (la suite logique de 15/16/17/18/19 est
+  20, pas 2) : un mort ne tape pas le dernier chiffre. Un test de paie
+  joué sur ce nombre aurait produit un montant absurde, et rien dans
+  l'écran ne l'aurait signalé comme une erreur DE TEST plutôt qu'un vrai
+  défaut de l'application — corrigé en 20, revérifié après un
+  rechargement complet (pas depuis le DOM déjà en main : la leçon du
+  n°327bis, un formulaire encore ouvert ment sur ce qui est écrit).
+- Sur les 5 documents PFLICHT exigés par MA (le régime actif est
+  `auch_fehlend` : un type manquant bloque autant qu'un type périmé —
+  d'où le titre `l204 …-fuenf-pflicht` laissé par une autre branche), un
+  seul MA sur six en avait un seul sur cinq, et non contrôlé de surcroît
+  (`NOCH NICHT KONTROLLIERT`) : la planification l'aurait quand même
+  refusé. Les 29 documents manquants ont été posés, validés (2026→2031)
+  et **contrôlés** un par un — `dokumentPruefung` n'admet que
+  `geprueft`, ni `unklar` ni `ungueltig` ne satisfont la Voraussetzung.
+- Un doublon est apparu en cours de route : le Bahnarzt-Untersuchung du
+  mort (non contrôlé) est resté à côté de celui posé par ce tick (valide
+  et contrôlé) sur P-R01-VOLLZEIT. `maPlanbar` retient l'exemplaire qui
+  SATISFAIT quand il existe (audit du 24.07, déjà en dur dans
+  `verwaltung/logic.js`) — le doublon ne bloquait donc rien. Il a quand
+  même été supprimé : un dossier qui porte deux réponses à la même
+  question pour le même homme n'est pas un dossier propre, même quand
+  l'app sait laquelle croire.
+
+**CE QUI N'A PAS ÉTÉ FAIT, ET POURQUOI CE N'EST PAS UNE DETTE CACHÉE :**
+aucun TEST du scénario (43 à 53) n'a été joué, aucune rubrique de la
+batterie (A2 à A15) — le PRÉALABLE devait être fini et vérifié en premier
+(dépendance R7 : « un Mitarbeiter P-* JOUABLE, sinon la porte du planning
+refuse »), et il ne l'était pas. KAMPAGNE-STAND le dit sans détour : R01
+reste « À REJOUER DEPUIS ZÉRO » pour tout le reste. Rien n'a été codé,
+rien n'a été déployé, la Porte n'a pas eu à s'ouvrir — un tick de mesure
+qui pose des données de test n'est pas un tick qui corrige une règle.
+
+**LA LEÇON : un arbre sale par un mort n'est pas forcément un arbre sale
+par du CODE.** Le contrat (§1) parle de finir ou d'annuler « ce qui est
+attribuable au moteur » — ici, la matière était de la DONNÉE de test dans
+la base de production, invisible à `git status`, et seule une remesure à
+l'écran pouvait dire ce qui restait à faire. Un `git status` propre ne
+prouve pas un monde propre quand le geste du tick précédent vivait dans
+Supabase et pas dans le dépôt.
