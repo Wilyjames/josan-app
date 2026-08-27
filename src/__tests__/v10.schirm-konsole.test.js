@@ -58,11 +58,23 @@ describe("n°365 · le SCHIRM sépare le refus attendu de l'erreur vraie", () =>
     expect(r.absorbiert).toHaveLength(2);
   });
 
-  it("au-delà du plafond, les lignes en trop rougissent", () => {
+  // ANCIENNE LOI, RÉÉCRITE AVEC SON HISTOIRE (n°380, 28.08).
+  // Elle disait : « au-delà du plafond, les lignes en trop rougissent »,
+  // et elle les attendait dans `erreurs` — le sac du bruit que personne
+  // n'a déclaré. Le rouge est CONSERVÉ, il n'a jamais été en cause. Ce
+  // qui était faux, c'est le SAC : une ligne qui matche le motif déclaré
+  // dit que l'instrument compte trop bas, pas que la production a cassé.
+  // Confondues, elles faisaient rougir la sonde netzwerk-ohne-sitzung
+  // sans qu'une seule assertion ne rate, et le couloir A déposait
+  // « ROUGE », fehl: [] (K-0042).
+  it("au-delà du plafond, les lignes en trop rougissent — mais comme DÉPASSEMENT, pas comme bruit inconnu", () => {
     const lignes = [REFUS, REFUS, REFUS, REFUS];
     const r = konsoleSortieren(lignes, erwartung({ hoechstens: 2 }));
     expect(r.absorbiert).toHaveLength(2);
-    expect(r.erreurs).toEqual([REFUS, REFUS]);
+    expect(r.ueberzaehlig, "les deux en trop sont comptées à part").toHaveLength(2);
+    expect(r.ueberzaehlig[0].zeile).toBe(REFUS);
+    expect(r.ueberzaehlig[0].plafond, "et le plafond franchi est nommé").toBe(2);
+    expect(r.erreurs, "elles ne sont plus confondues avec le bruit jamais déclaré").toEqual([]);
   });
 
   it("une déclaration SANS motif n'absorbe rien : le silence ne se rachète pas", () => {

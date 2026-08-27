@@ -2334,3 +2334,22 @@ ET LA MÉTHODE, CETTE FOIS, NE MOURRA PAS AVEC SON TICK. Le tick précédent ava
 CE QUI RESTE OUVERT, ET QUI N'EST PAS CE DÉFAUT. La rotation du `refresh_token` entre instances n'est pas supprimée : elle est contournable, à condition de mesurer dans la fenêtre où l'on s'est connecté. Aucune sonde ne garde encore cette discipline — un script qui relance un navigateur par geste rejouera le dé comme avant.
 
 RESTE À JOUER POUR R01 : A1 (branche authentifiée), le sous-bord 401 de A7, A8 à A12 et A14-A15, le transversal du lieu, puis deux passages sans défaut neuf avant que R01 puisse prétendre à SEC.
+
+
+## 28.08 nuit (tick de JUGEMENT) — K-0042 clos : la sonde n'avait pas menti, c'est le constat qui ne savait pas dire pourquoi il était rouge
+
+LE DOSSIER, EN UNE LIGNE : « la sonde netzwerk-ohne-sitzung est ROUGE en production », et `fehl: []`. Un constat rouge qui ne nomme aucune assertion ratée. Rejouée en production, la sonde est verte, 19/19. La tentation était donc d'écrire « le fait ne tient plus » et de clore. C'eût été rendre le dossier sans l'avoir ouvert : un fait qui disparaît sans qu'on sache pourquoi il était là reviendra sans qu'on sache pourquoi il revient.
+
+CE QUE `fehl: []` DISAIT, POUR QUI LE LIT. Une sonde ne peut rougir que par deux chemins : une assertion ratée, ou la console. `fehl` ne recopiait que le premier. Un constat rouge SANS assertion ratée désigne donc le second, sans ambiguïté. Le champ vide n'était pas une absence d'information : c'était l'information, à condition de savoir que le couloir A ne recopie qu'une moitié de ce qu'il voit.
+
+ET LA SONDE VIVAIT EXACTEMENT SUR SON BORD. `hoechstens: 167`, pour 167 lignes mesurées. Pas 168, pas 200 : le chiffre de la mesure du jour, recopié dans le plafond. Or ce nombre suit le schéma — 62 tables interrogées, sept fonctions, quatre portes Edge —, et chaque table ajoutée en production ajoute son refus. La sonde était armée pour rougir au prochain élargissement du schéma, et rien dans son rapport n'aurait dit pourquoi.
+
+LA LEÇON, QUI N'EST PAS CELLE QU'ON CROIT. On aurait pu relever le plafond et passer. Le vrai défaut était ailleurs : `konsoleSortieren` jetait le DÉPASSEMENT du plafond dans le même sac que le bruit jamais déclaré. Ces deux lignes se ressemblent et disent le contraire. Une ligne que personne n'a déclarée est un fait sur la PRODUCTION : un mur est tombé. Une ligne déclarée mais en trop est un fait sur l'INSTRUMENT : le plafond est trop bas. Confondues, elles faisaient rougir une sonde dont le métier est de PROUVER des refus, pour avoir prouvé un refus de trop. Un instrument qui pénalise sa propre mesure ne mesure plus rien.
+
+LE ROUGE N'A JAMAIS ÉTÉ EN CAUSE, ET N'A PAS BOUGÉ. Le dépassement rougit toujours, le bruit inconnu rougit toujours. Ce qui change est le SAC, donc la phrase : la sonde dit désormais « le plafond des refus déclarés est franchi : N lignes visées pour un hoechstens de M », et cette phrase est une ASSERTION, donc elle entre dans `fehl`, donc le constat déposé la porte. C'est en réparant la cause qu'on a réparé le symptôme, et non l'inverse.
+
+UN ORGANE QUI DÉPOSE UN FAIT DOIT DÉPOSER CE QUI PERMET DE LE JUGER. C'est la leçon large, et elle dépasse la console. Le couloir A avait sous les yeux `console_erreurs`, `console_absorbiert`, le verdict, les assertions — et il n'en transmettait qu'une colonne. Le tick suivant a dépensé son dossier à redécouvrir ce que l'organe voyait déjà. Un constat coûte une invocation entière au moteur : il doit arriver avec de quoi être jugé, ou il fait travailler la série pour rien. `fehl` agrège désormais les trois causes, et un motif de repli chiffré lui interdit de naître vide.
+
+CE QUE CE TICK NE PROUVE PAS, ET QUI DOIT ÊTRE DIT. L'instant du 27.08 à 22h08 n'est pas rejouable : je n'ai pas vu la 168e ligne. Ce qui est établi, c'est le MÉCANISME — reproduit au banc, rouge avant, vert après — et le fait qu'il était ARMÉ en production, la sonde mesurant exactement son plafond. Écrire « c'était cela » sans l'avoir vu serait la même faute que celle qu'on corrige ici : affirmer plus que ce que la mesure porte.
+
+RESTE À JOUER POUR R01 : A1 (branche authentifiée), le sous-bord 401 de A7, A8 à A12 et A14-A15, le transversal du lieu, puis deux passages sans défaut neuf avant que R01 puisse prétendre à SEC. Ce tick en a trouvé deux (n°380, n°381) : le compteur des passages propres repart de zéro.

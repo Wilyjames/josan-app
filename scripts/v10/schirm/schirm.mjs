@@ -164,12 +164,25 @@ try {
     const tri = konsoleSortieren(ligne.console_erreurs, probe.konsoleErwartet);
     ligne.console_erreurs = tri.erreurs;
     if (tri.absorbiert.length) ligne.console_absorbiert = tri.absorbiert;
+    // n°380 : le DEPASSEMENT du plafond rougit — mais sous son propre nom,
+    // et par une ASSERTION, jamais par une erreur console anonyme. Une
+    // sonde rouge doit toujours pouvoir dire pourquoi : c'est l'assertion
+    // que le couloir A recopiera dans son constat (K-0042, `fehl: []`).
+    if (tri.ueberzaehlig && tri.ueberzaehlig.length) {
+      ligne.console_ueberzaehlig = tri.ueberzaehlig;
+      o.ok(false, `le plafond des refus declares est franchi : ${tri.absorbiert.length + tri.ueberzaehlig.length}`
+        + ` lignes visees pour un hoechstens de ${tri.ueberzaehlig[0].plafond}`
+        + ` — la sonde mesure PLUS de refus qu'elle n'en declare, releve son plafond (lu: ${tri.ueberzaehlig[0].zeile})`);
+    }
+    // Les lignes que PERSONNE n'a declarees restent ce qu'elles ont
+    // toujours ete : un fait sur la production, et un rouge sec.
     if (ligne.console_erreurs.length) { ligne.verdict = "ROUGE"; }
     if (ligne.verdict === "ROUGE") rapport.verdict = "ROUGE";
     const ratees = ligne.assertions.filter((a) => !a.ok).length;
     console.log(`  ${ligne.verdict === "ROUGE" ? "ROUGE" : "vert "} ${probe.nom}  ${ligne.assertions.length - ratees}/${ligne.assertions.length} assertions`
       + (ligne.console_erreurs.length ? ` · ${ligne.console_erreurs.length} erreurs console` : "")
-      + (tri.absorbiert.length ? ` · ${tri.absorbiert.length} refus attendus absorbes` : ""));
+      + (tri.absorbiert.length ? ` · ${tri.absorbiert.length} refus attendus absorbes` : "")
+      + (ligne.console_ueberzaehlig ? ` · ${ligne.console_ueberzaehlig.length} refus AU-DELA du plafond` : ""));
     for (const a of ligne.assertions) if (!a.ok) console.log(`        NON: ${a.phrase}`);
     rapport.sondes.push(ligne);
   }

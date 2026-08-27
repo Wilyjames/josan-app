@@ -294,7 +294,14 @@ export const probe = {
   konsoleErwartet: {
     muster: [/Failed to load resource.*status of 4(00|01|03|22)/],
     warum: "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait",
-    hoechstens: 167,
+    // n°380 (28.08) : le plafond valait 167 pour 167 lignes mesurées — la
+    // sonde vivait SUR son bord. Or ce nombre suit le SCHEMA (62 tables
+    // interrogées, sept fonctions, quatre portes Edge) : une table de plus
+    // en production, et la sonde rougissait sans qu'aucune assertion ne
+    // rate. Un plafond se pose AU-DESSUS de la croissance prévisible, pas
+    // sur la mesure du jour ; et depuis le n°380 son franchissement se
+    // nomme au lieu de se déguiser en bruit inconnu.
+    hoechstens: 260,
   },
   joue: async (page, o) => {
     await page.goto(o.base + "/", { waitUntil: "domcontentloaded" });

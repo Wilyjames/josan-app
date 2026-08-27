@@ -80,12 +80,29 @@ async function couloirA() {
       for (const s of (rapport && rapport.sondes) || []) {
         if (s.verdict === "VERT" || s.verdict === "UEBERSPRUNGEN") continue;
         rouges += 1;
+        // n°381 (28.08) — UN CONSTAT DOIT SAVOIR DIRE POURQUOI IL EST
+        // ROUGE. `fehl` ne se recopiait que des ASSERTIONS ratees. Or une
+        // sonde rougit aussi par la CONSOLE (n°365) : elle deposait alors
+        // un constat parfaitement muet sur sa propre cause, et le moteur
+        // recevait « la sonde X est ROUGE », fehl: [] — inexploitable.
+        // C'est exactement K-0042. Les trois causes possibles entrent donc
+        // toutes les trois dans le constat, et le constat ne peut plus
+        // naitre vide.
+        const fehl = [
+          ...(s.assertions || []).filter((a) => !a.ok).map((a) => a.phrase),
+          ...(s.console_ueberzaehlig || []).map((u) => `refus declare AU-DELA du plafond (${u.plafond}) : ${u.zeile}`),
+          ...(s.console_erreurs || []).map((z) => `erreur console jamais declaree : ${z}`),
+        ].slice(0, 5);
+        if (!fehl.length) fehl.push(`verdict ROUGE sans cause nommee au rapport de SCHIRM `
+          + `— sonde ${s.nom}, ${(s.assertions || []).length} assertion(s) toutes vertes, `
+          + `console: ${(s.console_erreurs || []).length} erreur(s), `
+          + `${(s.console_absorbiert || []).length} refus absorbe(s)`);
         try {
           lege("A", {
             schluessel: `schirm|${s.nom}`,
             was: `la sonde ${s.nom} est ${s.verdict} en production`,
             origine: s.origine || "",
-            fehl: (s.assertions || []).filter((a) => !a.ok).map((a) => a.phrase).slice(0, 5),
+            fehl,
           });
         } catch (e) { log(`A: depot impossible — ${e.message}`); }
       }

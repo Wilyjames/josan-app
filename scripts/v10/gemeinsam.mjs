@@ -327,9 +327,21 @@ export async function speicherSchluessel(page) {
 //  avant, et rien n'est jeté : les lignes absorbées restent au rapport
 //  avec leur motif.
 //
+//  n°380 (28.08) — UN REFUS DE TROP N'EST PAS UN BRUIT INCONNU. Le
+//  dépassement du plafond tombait dans `erreurs`, c'est-à-dire dans le
+//  même sac que la ligne que personne n'a déclarée. Or les deux
+//  disent des choses opposées : une ligne non visée est un fait sur la
+//  PRODUCTION (un mur est tombé) ; une ligne visée mais en trop est un
+//  fait sur l'INSTRUMENT (le plafond est trop bas). Les confondre fait
+//  rougir une sonde de mesure de refus parce qu'elle a mesuré un refus
+//  de trop — et, les assertions restant toutes vertes, le constat
+//  déposé ne peut nommer aucune cause (K-0042 : `fehl: []`).
+//  Le plafond n'est donc pas desserré d'un pouce : il compte toujours,
+//  il rougit toujours. Il dit seulement DE QUOI il parle.
+//
 //  @param {string[]} zeilen   les erreurs de console relevées, en ordre
 //  @param {{muster?:Array<string|RegExp>, warum?:string, hoechstens?:number}|null} erwartung
-//  @returns {{erreurs:string[], absorbiert:Array<{zeile:string, warum:string}>}}
+//  @returns {{erreurs:string[], absorbiert:Array<{zeile:string, warum:string}>, ueberzaehlig:Array<{zeile:string, plafond:number, warum:string}>}}
 // ============================================================
 export function konsoleSortieren(zeilen, erwartung) {
   const lignes = Array.isArray(zeilen) ? zeilen : [];
@@ -338,14 +350,16 @@ export function konsoleSortieren(zeilen, erwartung) {
   const warum = erwartung && typeof erwartung.warum === "string" ? erwartung.warum.trim() : "";
   const plafond = erwartung && typeof erwartung.hoechstens === "number" ? erwartung.hoechstens : 0;
   // Une déclaration incomplète n'est pas une déclaration : elle absorbe zéro.
-  if (!motifs.length || !warum || !(plafond > 0)) return { erreurs: lignes.slice(), absorbiert: [] };
+  if (!motifs.length || !warum || !(plafond > 0)) return { erreurs: lignes.slice(), absorbiert: [], ueberzaehlig: [] };
 
   const erreurs = [];
   const absorbiert = [];
+  const ueberzaehlig = [];
   for (const zeile of lignes) {
     const vise = motifs.some((m) => (m instanceof RegExp ? m.test(zeile) : String(zeile).includes(m)));
-    if (vise && absorbiert.length < plafond) absorbiert.push({ zeile, warum });
-    else erreurs.push(zeile);
+    if (!vise) { erreurs.push(zeile); continue; }          // jamais déclarée : la production parle
+    if (absorbiert.length < plafond) absorbiert.push({ zeile, warum });
+    else ueberzaehlig.push({ zeile, plafond, warum });      // déclarée mais en trop : l'instrument parle
   }
-  return { erreurs, absorbiert };
+  return { erreurs, absorbiert, ueberzaehlig };
 }
