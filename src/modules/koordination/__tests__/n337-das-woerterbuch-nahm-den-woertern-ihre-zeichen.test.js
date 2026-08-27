@@ -940,7 +940,10 @@ const PORTEURS_L209 = [
 // le vocabulaire MAISON, present dans la cle allemande elle-meme.
 // AUCUN de ces 24 n'etait visible du detecteur a jumeaux : la sonde des
 // phrases longues est une seconde methode complementaire, pas un doublon.
-const PLAFOND = { fr: 4, tr: 15, pl: 5, ro: 3 };
+// n°355 (27.08) : tr 15 -> 16 — le nouveau titre « Vardiya YAPILMADI
+// olarak kaydedildi » porte la majuscule EXACTE de « yapılmadı » (ı -> I,
+// comme SIFIRLA) ; le detecteur la flague, la langue l'innocente. Assume.
+const PLAFOND = { fr: 4, tr: 16, pl: 5, ro: 3 };
 
 const GF = path.resolve(process.cwd(), "src/modules/koordination/components/GfCockpit.jsx");
 const GF_SOURCE = fs.readFileSync(GF, "utf8");
