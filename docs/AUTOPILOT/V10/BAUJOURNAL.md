@@ -2132,3 +2132,37 @@ notations décimales vers la même forme, sans perte ni multiplication.
 AUCUN DÉFAUT TROUVÉ sur ce bord — A5 ne garde donc plus qu'un seul bord
 ouvert : « mois à un seul jour » (tenté au tick précédent, reste
 bloqué faute d'un Einsatz réel confirmé sur un mois neuf).
+
+## 27.08 soir — le profil actif est un état client, pas seulement un jeton
+
+Tick suivant, R01 A5 : le dernier bord ouvert (« mois à un seul jour »)
+a été fermé, mais deux leçons ont été payées en route.
+
+PREMIÈRE : « Lohnkosten-Gesamt = 0,00 € » ne prouve PAS un mois vide
+pour un Mitarbeiter. P-R01-GERING36 affichait ce total à 0,00 € pour
+août 2026 avant toute action de ce tick — et pourtant, une fois le
+tableau journalier lu en détail (après y avoir ajouté un Einsatz), il
+est apparu qu'un jour UP confirmé (19.08, hérité de TEST45) était déjà
+là et n'était simplement pas reflété dans une lecture prématurée du
+total seul. Le mois portait DEUX jours, pas zéro. Même famille de leçon
+que le badge `wchip` (TEST 46) et l'en-tête `TAG` en majuscules (bord
+« mois vide ») : lire le rendu ENTIER, jamais un seul agrégat qui
+suppose l'absence de ce qu'il ne montre pas encore. Compte corrigé
+d'usage : P-R01-WERKSTUDENT, vérifié AVANT sur le tableau journalier
+lui-même (« Kein Eintrag in diesem Monat »), pas seulement sur le total.
+
+DEUXIÈME, PLUS GÉNÉRALE : le profil actif (Einsatzleitung,
+Geschäftsführung, ...) est un état CLIENT (persisté côté navigateur),
+distinct du jeton de session (Wortlaut 181). Un rechargement de page
+peut soit garder le dernier profil choisi, soit retomber sur l'écran
+« Profil wählen » — et si aucun choix n'est refait après un tel reset,
+un profil PRÉCÉDENT (hérité d'un tick antérieur, potentiellement plus
+large) reste actif silencieusement. Mesuré ce tick : le module Lohn
+(automatisch) vu depuis Einsatzleitung n'expose QUE l'onglet Büro
+(aucun Nachweis par Mitarbeiter) — une vérification qui semblait
+fonctionner tôt dans ce tick le faisait en héritant d'un profil
+Geschäftsführung resté actif depuis un tick précédent, pas parce
+qu'Einsatzleitung donnerait cet accès. Toute sonde SCHIRM future qui a
+besoin du Nachweis complet doit CHOISIR EXPLICITEMENT le profil
+« Geschäftsführung » (accès complet), jamais supposer le profil hérité
+de la session précédente.
