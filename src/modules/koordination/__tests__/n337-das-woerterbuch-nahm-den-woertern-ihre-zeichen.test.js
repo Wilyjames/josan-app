@@ -922,7 +922,25 @@ const PORTEURS_L209 = [
 // -> İ), voir la note au-dessus d'INTACTS_L207. Le LOT 4 est SOLDE : le
 // plafond restant (4+16+5+3 = 28) n'est plus une file de travail mais la
 // liste fermee des faux positifs assumes du detecteur.
-const PLAFOND = { fr: 4, tr: 16, pl: 5, ro: 3 };
+// n°351 (27.08) — LE TROU DU DETECTEUR MESURE (file v6 l.255) : la seconde
+// methode NOMMEE est la SONDE DES PHRASES LONGUES — une valeur tr de 25
+// lettres ou plus sans AUCUN signe est statistiquement suspecte (le turc
+// en porte presque a chaque mot). Elle a rendu 29 candidats, relus un par
+// un : 2 vrais evades (« şu süreye » — le mot nu « su », l'eau, refermait
+// la porte du jumeau ; « kaydedildiği » — aucun jumeau exact au depot),
+// 27 assumes. Leur correction a fait apparaitre 2 retardataires (Atama
+// sonlandırılsın mı?, İadeyi kaydet) — cinquieme aiguisage. tr passe a 15.
+// La meme sonde jouee en pl (221 relus : 8 vraies + 1 retardataire —
+// znikną, Objęte, rozstrzygnięcia, zleceń, wcześniejszego, poszło,
+// Dziewięć/stanów... — et une valeur ANGLAISE dans la table polonaise,
+// rendue au polonais) et en ro (142 relus : 13 vraies — î manquants,
+// CLARIFICĂRI, BAZĂ, PLĂȚI, șantier... — plus le fantome « CHISIUNI »
+// -> CHITANȚE et le mepris « formule moleculare » -> « formule de sumă »,
+// avec sa soeur polonaise). « PAIE » dans la table ro est reste : c'est
+// le vocabulaire MAISON, present dans la cle allemande elle-meme.
+// AUCUN de ces 24 n'etait visible du detecteur a jumeaux : la sonde des
+// phrases longues est une seconde methode complementaire, pas un doublon.
+const PLAFOND = { fr: 4, tr: 15, pl: 5, ro: 3 };
 
 const GF = path.resolve(process.cwd(), "src/modules/koordination/components/GfCockpit.jsx");
 const GF_SOURCE = fs.readFileSync(GF, "utf8");
