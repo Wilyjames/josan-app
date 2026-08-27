@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-08-27T16:39:53.677Z",
+  "joue_le": "2026-08-27T17:11:48.418Z",
   "base": "https://josan-cockpit.de",
   "mode": "PRODUKTION",
   "sondes": [
@@ -147,6 +147,15 @@
     {
       "nom": "lohn-absenzen-kategorien",
       "origine": "R01 · TEST 45 (UP, KRANK, URLAUB, FEIERTAG)",
+      "verdict": "UEBERSPRUNGEN",
+      "assertions": [],
+      "mesures": {},
+      "console_erreurs": [],
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+    },
+    {
+      "nom": "lohn-ausfallschicht",
+      "origine": "R01 · TEST 49 (AUSFALLSCHICHT DANS LE LOHN)",
       "verdict": "UEBERSPRUNGEN",
       "assertions": [],
       "mesures": {},

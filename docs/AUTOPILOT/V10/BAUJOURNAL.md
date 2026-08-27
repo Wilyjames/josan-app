@@ -1686,3 +1686,41 @@ ou elles ne montraient que `id, am, art, defekt`. Le faux souvenir est
 mort, la memoire vraie est intacte, et rejouee exactement comme le
 Greffier la sert, la clef de n374 rend le vide, qui etait la verite :
 n374 etait un fait neuf.
+
+## 27.08.2026 · L'absence d'une ligne peut etre la preuve, pas le trou (R01 · TEST 49)
+
+TEST 49 (AUSFALLSCHICHT DANS LE LOHN) exigeait de verifier le paye ET le
+non paye. Le cas paye se prouve par une ligne qui apparait. Le cas non
+paye, lui, se prouve par une ligne qui n'apparait PAS -- et une sonde
+qui chercherait une ligne "Ausfallschicht unbezahlt, satz=--, summe=--"
+comme TEST 45 l'avait fait pour Krank/Urlaub aurait ROUGI a jamais,
+parce que le code ne produit aucune ligne du tout pour ce statut :
+`src/modules/lohn/nachweis.js` l.211 sort le jour de la boucle des que
+`!e.wirk.zaehlt` (storniert, geloescht, non confirme -- Ausfallschicht
+unbezahlt est dans ce lot), et l'ecran le dit lui-meme en toutes
+lettres (NachweisTab.jsx l.222, hint permanent sous le Stundenzettel) :
+"Storniert, geloescht oder nicht bestaetigt: erscheint hier nie." La
+sonde ecrite ce tick (lohn-ausfallschicht.schirm.mjs) affirme donc
+l'ABSENCE de ligne comme assertion positive, avec sa source citee en
+commentaire -- sinon un futur worker, lisant un "rouge" sur une ligne
+qui ne vient jamais, pourrait la prendre pour un defaut et vouloir
+l'ecrire.
+
+LE PIEGE OUTIL DE CE TICK, PAYE EN CHERCHANT COMMENT SUPPRIMER UN
+BROUILLON : le Wochenplan (Einsatzleitung > Wochenplan) attache CINQ
+"Baustellenkasten" (un par jour ou la Baustelle est ouverte) a UNE
+seule Baustelle. Le bouton "×" visible sur CHAQUE carte-jour ouvre une
+confirmation ("Baustelle wirklich vollstaendig loeschen ?", saisie du
+mot LOESCHEN) qui supprime la Baustelle ENTIERE, sur ses cinq kasten a
+la fois, "dans la ganze Anwendung" -- jamais seulement le jour clique.
+Le titre du bouton le dit ("Letzte Schicht dieses Kastens -- loescht
+die Baustelle in der ganzen Anwendung") mais le mot "Kastens" (au jour)
+trompe : ce n'est pas le Kasten qui part, c'est tout. Trois cartes de
+brouillon (tatonnements avant que le statut Ausfallschicht soit pose
+sur le bon jour) sont donc restees dans le Wochenplan de production --
+vides ou dupliquees, aucun Mitarbeiter reel touche, aucun euro en jeu
+-- plutot que de risquer d'emporter les deux cartes VALIDES du semis
+avec elles. Un futur tick qui voudrait nettoyer le Wochenplan doit
+savoir cela AVANT de cliquer un "×" : verifier qu'il ne reste plus rien
+a garder sur AUCUN jour de cette Baustelle, ou creer une Baustelle
+neuve par cas de test au lieu de reutiliser un nom deja pose.
