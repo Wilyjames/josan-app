@@ -17,6 +17,30 @@ import { montagVonWeekTag } from "../../lib/dates.js";
 
 export const PRIO_RANG = { kritisch: 0, wichtig: 1, info: 2 };
 
+// ------------------------------------------------------------
+//  n°344 — LE MOT `hoch` PORTE LE DEVOIR D'UN `wichtig` (Wortlaut 173,
+//  réponse de Wilfrid à Q13 : branche (a)).
+//
+//  Mesuré à l'écran le 27.08 sur `index-YOTPyCnD.js`, cloche de
+//  l'Administrator, période « Alle » : CINQ « Dokument ABGELAUFEN »
+//  NON LUS étaient rangés dans « Infos » avec la classe `erledigt`,
+//  pendant que leurs cadets « Dokument läuft ab » — écrits `wichtig`
+//  PAR LA MÊME LIGNE DE CODE (`VerwaltungBereich` l.76) — formaient un
+//  groupe de six dans « Zu erledigen ». Le plus grave ne demandait rien.
+//
+//  Le n°313 avait donné à `hoch` son HABIT (`prioKlasse` → `p-wichtig`)
+//  et disait, à raison, qu'un habit n'est pas un rang : le DEVOIR est
+//  resté ouvert jusqu'à ce que Wilfrid le tranche. C'est fait.
+//
+//  On traduit à la LECTURE, pas à la source : les producteurs continuent
+//  d'écrire `hoch` (Wortlaut 173, « INCHANGÉ ») et le mot a désormais un
+//  sens partout où la cloche juge. `normal` et `warnung` ne sont pas
+//  touchés — ils ne sont pas décidés ici.
+// ------------------------------------------------------------
+export function prioNorm(p) {
+  return p === "hoch" ? "wichtig" : p;
+}
+
 /** Routage strict par profil (Wortlaut 17.07, commit 4a23046) :
  *  une notification d'un domaine (Tankbelege→kraftstoff, LN→lnb,
  *  Lohn→lohn, …) porte `an:'dispo:<drole>'` et n'est délivrée QU'À
@@ -120,8 +144,9 @@ export function sicheresZiel(n, who) {
  *  wichtig tant que non lue. Les 'info' ne bloquent jamais. */
 export function istOffen(n) {
   if (!n) return false;
-  if (n.prioritaet === "kritisch") return !n.bestaetigt_am;
-  if (n.prioritaet === "wichtig") return !n.gelesen_am;
+  const p = prioNorm(n.prioritaet); // n°344 : `hoch` est entendu comme `wichtig`
+  if (p === "kritisch") return !n.bestaetigt_am;
+  if (p === "wichtig") return !n.gelesen_am;
   return false;
 }
 
@@ -132,7 +157,8 @@ export function vergleicheZuErledigen(a, b) {
   if (da && db && da !== db) return da < db ? -1 : 1;
   if (da && !db) return -1;
   if (!da && db) return 1;
-  const pa = PRIO_RANG[a.prioritaet] ?? 9, pb = PRIO_RANG[b.prioritaet] ?? 9;
+  // n°344 : `hoch` se range comme `wichtig`, plus jamais après `info`.
+  const pa = PRIO_RANG[prioNorm(a.prioritaet)] ?? 9, pb = PRIO_RANG[prioNorm(b.prioritaet)] ?? 9;
   if (pa !== pb) return pa - pb;
   return String(b.created_at || "").localeCompare(String(a.created_at || ""));
 }

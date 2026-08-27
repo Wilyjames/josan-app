@@ -226,23 +226,32 @@ describe("n°313 · KETTE aval — ce que la feuille de style et les autres lect
     expect(motsReels.map(prioKlasse).filter((c) => !HABILLEES.includes(c))).toEqual([]);
   });
 
-  it("⑱ L'AUTRE LECTEUR NE BOUGE PAS — `istOffen` lit le champ STOCKÉ, et il est intact", () => {
-    // C'est le motif de la décision : normaliser à la SOURCE aurait fait
-    // basculer ces notifications de « Infos » vers « Zu erledigen ».
+  it("⑱ L'AUTRE LECTEUR A ÉTÉ DÉCIDÉ — `hoch` porte désormais le devoir d'un `wichtig`", () => {
+    // HISTOIRE DE CE CAS, ET POURQUOI IL A CHANGÉ DE SENS.
+    // Le 21.08, le n°313 réparait l'HABIT et disait, à raison, qu'un habit
+    // n'est pas un rang : il refusait de normaliser à la source parce que
+    // cela aurait fait basculer ces avis de « Infos » vers « Zu erledigen »
+    // SANS décision. Ce cas gardait donc la mesure d'alors : `istOffen` ne
+    // bougeait pas, et la question partait en file (Q13).
+    // Le 27.08, Wilfrid a tranché — Wortlaut 173, branche (a) : « partout où
+    // la cloche et ses suites jugent une priorité, `hoch` est entendu comme
+    // `wichtig` ». Le n°344 l'exécute. Le cas garde son objet (l'AUTRE
+    // lecteur), il porte maintenant la règle décidée.
     const dok = { id: "n313-dok", prioritaet: "hoch", titel: "Dokument ABGELAUFEN",
       created_at: "2026-08-20T09:00:00Z" };
     const tuev = { id: "n313-tuev", prioritaet: "normal", titel: "TÜV-Termin planen",
       created_at: "2026-08-20T09:00:00Z" };
     const echt = { id: "n313-echt", prioritaet: "wichtig", titel: "Dokument läuft ab",
       created_at: "2026-08-20T09:00:00Z" };
-    expect(istOffen(dok)).toBe(false);
-    expect(istOffen(tuev)).toBe(false);
+    expect(istOffen(dok)).toBe(true);    // n°344 — le périmé demande enfin un geste
+    expect(istOffen(tuev)).toBe(false);  // `normal` n'est PAS décidé : il ne bouge pas
     expect(istOffen(echt)).toBe(true);
     const { zuErledigen, infos } = gruppiere([dok, tuev, echt]);
-    expect(zuErledigen.map((n) => n.id)).toEqual(["n313-echt"]);
-    expect(infos.map((n) => n.id).sort()).toEqual(["n313-dok", "n313-tuev"]);
-    // Mesuré à l'écran le 21.08, et c'est ce que ce cas épingle : les 4 `p-hoch`
-    // et les 4 `p-normal` portaient TOUS la classe `erledigt` (opacité 0.6).
-    // Le bord est réparé ici ; ce lecteur-là est porté à la file, pas décidé.
+    expect(zuErledigen.map((n) => n.id).sort()).toEqual(["n313-dok", "n313-echt"]);
+    expect(infos.map((n) => n.id)).toEqual(["n313-tuev"]);
+    // L'HABIT, LUI, EST INCHANGÉ — c'est ce que ce banc-ci garde : la classe
+    // d'un `hoch` reste `p-wichtig`, et celle d'un `normal` reste `p-info`.
+    expect(prioKlasse(dok.prioritaet)).toBe("wichtig");
+    expect(prioKlasse(tuev.prioritaet)).toBe("info");
   });
 });

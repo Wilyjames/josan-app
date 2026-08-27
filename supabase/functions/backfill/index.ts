@@ -535,7 +535,11 @@ Deno.serve(async (req) => {
           const { data: nid, error } = await admin.rpc("notification_upsert", {
             p_empfaenger: p.id,
             p_typ: clean(n.typ).slice(0, 60) || "nachricht",
-            p_prioritaet: imEnum(n.prioritaet, ["info", "wichtig", "kritisch"], "info"),
+            // n°344 (Wortlaut 173) — 2ᵉ porte de la famille : sans cette
+            // traduction, une reprise du KV rangerait tous les `hoch` en
+            // `info` et l'historique perdrait leur devoir en silence.
+            p_prioritaet: imEnum(clean(n.prioritaet) === "hoch" ? "wichtig" : n.prioritaet,
+              ["info", "wichtig", "kritisch"], "info"),
             p_titel: clean(n.titel).slice(0, 200),
             p_text: clean(n.text).slice(0, 600) || null,
             p_ziel: n.ziel && typeof n.ziel === "object" ? n.ziel : null,

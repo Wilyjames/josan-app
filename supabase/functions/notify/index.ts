@@ -25,6 +25,13 @@ const json = (obj: unknown, status = 200) =>
 
 const clean = (s: unknown) => String(s ?? "").trim();
 const PRIOS = ["info", "wichtig", "kritisch"];
+// n°344 (Wortlaut 173), BALAYAGE DE FAMILLE — la porte de la table était le
+// site le plus grave : l'enum `notification_prioritaet` ne connaît que trois
+// mots, donc un `hoch` émis par l'app tombait ici sur le repli `"info"` et
+// l'avis perdait son devoir AVANT même d'atteindre push-dispatch. On traduit
+// au SEUIL (`hoch` → `wichtig`), jamais chez l'émetteur : les producteurs
+// continuent d'écrire `hoch` (Wortlaut 173, « INCHANGÉ »).
+const prioNorm = (p: string) => (p === "hoch" ? "wichtig" : p);
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
@@ -69,7 +76,8 @@ Deno.serve(async (req) => {
       const { error } = await admin.rpc("notification_upsert", {
         p_empfaenger: p.id,
         p_typ: clean(b?.typ).slice(0, 60) || "nachricht",
-        p_prioritaet: PRIOS.includes(clean(b?.prioritaet)) ? clean(b?.prioritaet) : "info",
+        p_prioritaet: PRIOS.includes(prioNorm(clean(b?.prioritaet)))
+          ? prioNorm(clean(b?.prioritaet)) : "info",
         p_titel: titel,
         p_text: clean(b?.text).slice(0, 600) || null,
         p_ziel: b?.ziel && typeof b.ziel === "object" ? b.ziel : null,

@@ -33,7 +33,7 @@ type NotifRow = {
   id: string;
   empfaenger_id: string;
   typ: string;
-  prioritaet: "info" | "wichtig" | "kritisch";
+  prioritaet: string; // n°344 : l'app en écrit sept, l'enum n'en garde que trois
   titel: string;
   text: string | null;
 };
@@ -58,9 +58,17 @@ export function bauePushPayload(n: NotifRow) {
   };
 }
 
+// n°344 (Wortlaut 173) : `hoch` est entendu comme `wichtig` — côté client ET
+// côté serveur. Miroir EXACT de prioNorm() dans src/modules/notifications/
+// logic.js : le téléphone et l'écran doivent classer le même avis pareil.
+export function prioNorm(prioritaet: string): string {
+  return prioritaet === "hoch" ? "wichtig" : prioritaet;
+}
+
 export function pushUrgency(prioritaet: string): "high" | "normal" | "low" {
-  if (prioritaet === "kritisch") return "high";
-  if (prioritaet === "wichtig") return "normal";
+  const p = prioNorm(prioritaet);
+  if (p === "kritisch") return "high";
+  if (p === "wichtig") return "normal";
   return "low";
 }
 

@@ -17,6 +17,7 @@
 // ============================================================
 import { DEMO } from "../../lib/storage.js";
 import { notificationsRepository } from "./repository.js";
+import { prioNorm } from "./logic.js";
 
 export const DEMO_ENDPOINT = "demo:push";
 
@@ -48,10 +49,14 @@ export function bauePushPayload(n) {
   };
 }
 
-/** Urgency Web Push selon la priorité (§5) — miroir de l'Edge Function. */
+/** Urgency Web Push selon la priorité (§5) — miroir de l'Edge Function.
+ *  n°344 (Wortlaut 173) : `hoch` reçoit l'urgence d'un `wichtig`, jamais
+ *  `low` — la table de lecture est celle de la cloche (`prioNorm`), pour
+ *  que le téléphone et l'écran ne classent pas le même avis autrement. */
 export function pushUrgency(prioritaet) {
-  if (prioritaet === "kritisch") return "high";
-  if (prioritaet === "wichtig") return "normal";
+  const p = prioNorm(prioritaet);
+  if (p === "kritisch") return "high";
+  if (p === "wichtig") return "normal";
   return "low";
 }
 
