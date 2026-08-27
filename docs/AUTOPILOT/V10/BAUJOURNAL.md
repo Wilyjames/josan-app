@@ -292,3 +292,73 @@ organes au digest : complétude VERTE, Porte VERTE.
 Prochain tick : la PRÉ-PHASE commence, adoption du worker 88 en
 premier : examiner ses 6 fichiers, finir le chantier hoch (Wortlaut
 173), banc, PORTE, déploiement, verdict d'écran en production.
+
+## 27.08.2026 : LA PRE-PHASE CORRECTIONS EST VIDEE, ET L'ETAT REEL DE LA
+## CONSTRUCTION EST NOMME
+
+Decision (a) de Wilfrid executee jusqu'au bout : toutes les corrections
+heritees de la v6 sont finies avant que la Campagne Zero ne commence. Les
+vingt et une lignes de la file gelee portent chacune leur etat, et
+dix-neuf defauts ont ete corriges, chacun par la Porte et deploye en
+production.
+
+Ce qui a ete paye, par famille. Les traductions d'abord : le n348 rend
+l'attribut de langue au document (le navigateur applique les regles de
+casse de la langue DECLAREE, le turc rendait ONEMLI sans son point) ; le
+n349 tue le mot fantome roumain ; le n350 solde le LOT 4 de la relecture
+des signes, trois cent quatre-vingt-deux valeurs relues une par une,
+jamais en masse, vingt-huit faux positifs nommes et assumes, et un pin du
+lot 1 retourne (la majuscule turque du i pointe est un İ) ; le n351
+mesure le trou du detecteur et lui donne une seconde methode nommee, la
+sonde des phrases longues, qui attrape vingt-quatre valeurs que les
+jumeaux ne voyaient pas, dont une valeur anglaise dans la table
+polonaise ; le n352 fait passer la liste PSA par le dictionnaire ; les
+n354, n355 et n356 ecrivent trois cent quarante valeurs pour les libelles
+que le gardien de couverture ne voit pas, sans elargir le gardien, chaque
+domaine recevant son propre banc.
+
+Les trois regles que Wilfrid a tranchees ensuite. Le n357 fait suivre a
+la cloche de la Disposition la meme union que le Vorschlag et lui fait
+nommer son motif exact, le canal de l'homme restant intact. Le n358 fait
+entendre au score la priorite declaree, si bien que l'en-tete d'un groupe
+replie porte enfin la couleur du pire. Le n359 ne fait taire la cloche
+d'une occupation sans compte que lorsque l'occupation disparait, jamais
+lorsque le sejour se termine.
+
+Le reste enfin : le n360 fait nommer sa cible a chacune des cinq boites
+de confirmation aveugles de la Verwaltung, avec un filet qui rougit si
+une sixieme arrive muette ; le n361 fait survivre une page ouverte a la
+bascule d'un deploiement, un seul rechargement, jamais deux dans la meme
+minute ; le n362 fait passer les cinq cibles de l'ecran de connexion sous
+la loi du pouce et arme l'Oeil pour nommer le 404 fantome le jour ou il
+se remontre.
+
+Trois lignes ne sont pas des corrections et sont consignees comme telles.
+Le mecanisme de traduction des phrases construites et le format stocke des
+notifications sont une seule et meme decision de doctrine, posee a Wilfrid
+avec ses deux cent quarante-cinq gabarits recenses et ses branches, sans
+qu'une seule ligne de code soit ecrite. La cinquieme porte du plan attend
+son choix entre trois branches, et ecrire le rapport d'import serait deja
+en choisir une. La preuve d'un salarie reel redevenu planbar est un etat
+d'exploitation, pas un defaut.
+
+L'ETAT REEL DE LA CONSTRUCTION, PUISQUE LA QUESTION EST POSEE. Sur les
+neuf organes du concept, quatre existent et trois seulement sont entiers.
+Le Patrimoine vit mais son routeur de modeles n'existe pas et trois
+familles de defauts sur six ont leur balayage. L'Oeil vit, prouve stable,
+mais il ne couvre qu'UN ecran, l'Anmeldung publique : les ecrans
+authentifies attendent la connexion unique de Wilfrid, et avec eux les
+lois des langues, les lois du design et le paquet mobile, qui ne sont pas
+construits. La Porte est entiere. Le Greffier tient le digest et les
+files, mais il n'instruit pas encore les dossiers ni ne propage les
+consequences d'une decision. La Sentinelle, la Loi vivante, le
+Confronteur, le Vigile, le Juge et l'Executeur ne sont pas construits :
+ce sont les phases C et D, et le concept veut que chacun naisse avec son
+banc a deux etages et sa preuve d'ecran.
+
+Ce qui est construit est exactement ce que le concept exige pour que la
+Campagne Zero s'ouvre : la Porte et le Greffier existent, les vingt-six
+dossiers sont rediges, le garde de complétude est vert a 478 sur 478, et
+la pre-phase est vide. Aucun Revier n'a encore ete joue. Le seul vrai
+blocage est la connexion unique de Wilfrid au profil de l'Oeil, sans
+laquelle aucun verdict d'ecran authentifie n'existe.
