@@ -59,7 +59,23 @@ import { fileURLToPath } from "node:url";
       urteileFaellig: [],   // les urteils echus arrivent par les constats du couloir C
       revier: stand.revier || null,
     });
-    if (wahl.typ === "nichts") { console.log(JSON.stringify({ typ: "nichts" })); process.exit(0); }
+    if (wahl.typ === "nichts") {
+      // Wortlaut 183 : quand les Reviere sont finis et AVANT le reset
+      // final, l'epreuve des migrations se sert D'ELLE-MEME — toutes
+      // les migrations, effectives et bien configurees, eprouvees a
+      // l'application sur le browser, valeurs de la console comparees,
+      // toutes les comparaisons possibles. SEC a deux passages, comme
+      // un Revier ; le reset final attend ce SEC.
+      if (stand.schlussphase_migrationen !== "SEC") {
+        console.log(JSON.stringify({
+          typ: "endpruefung", id: "MIGRATIONS",
+          dossier: "docs/AUTOPILOT/V10/DOSSIERS/MIGRATIONS-ENDPRUEFUNG.md",
+        }));
+        process.exit(0);
+      }
+      console.log(JSON.stringify({ typ: "nichts" }));
+      process.exit(0);
+    }
     if (wahl.typ === "revier") {
       const r = instruisDossier(wahl.eintrag);
       console.log(JSON.stringify({ typ: "revier", revier: wahl.eintrag, dossier: r.fichier }));

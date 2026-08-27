@@ -123,6 +123,11 @@ MOTEUR_STATUS: OK rien a signaler` }).klasse).toBe("OK");
     expect(workerWahl("konstat", { fehlerVorher: 1 }).charge).toBe("max");
     expect(workerWahl("urteil", { dossierText: "la serrure de la paie (lohn)" }).charge).toBe("max");
     expect(workerWahl("konstat", { dossierText: "une migration destructive" }).charge).toBe("max");
+    // Wortlaut 183 : l'epreuve finale des migrations est un travail de
+    // JUGE a pleine charge — son dossier nomme les migrations, donc le
+    // declencheur max de la 178 s'applique de lui-meme.
+    expect(workerWahl("endpruefung", { dossierText: "eprouver toutes les migrations du depot" }))
+      .toMatchObject({ modell: "claude-opus-5", charge: "max" });
     // la mesure ne s'escalade pas au premier echec (elle ne juge pas)...
     expect(workerWahl("revier", { fehlerVorher: 1 }).charge).toBe("mittel");
     // ...mais DEUX echecs de suite rendent la main au juge a pleine
@@ -361,6 +366,19 @@ describe("v10 · moteur KETTE — l'instruction sert le deja-vu (n372)", () => {
     const greffier = SRC("scripts/v10/greffier/greffier.mjs");
     expect(greffier, "le dossier appelle le deja-vu").toContain("vorbefund");
     expect(greffier, "et le nomme au worker").toContain("CAMPAGNES ANTERIEURES");
+  });
+
+  it("⑲bis l'epreuve finale des migrations se sert d'elle-meme (Wortlaut 183)", () => {
+    const greffier = SRC("scripts/v10/greffier/greffier.mjs");
+    // Quand les Reviere sont finis, « nichts » ne vient qu'APRES le SEC
+    // de la phase migrations — sans ce banc, la campagne pourrait se
+    // clore et le reset final partir sans que les fondations aient ete
+    // re-mesurees, et personne ne le verrait.
+    expect(greffier, "la phase est servie avant le nichts").toContain('"endpruefung"');
+    expect(greffier, "son verrou est le SEC du STAND").toContain('schlussphase_migrationen !== "SEC"');
+    expect(greffier, "son dossier existe et est nomme").toContain("MIGRATIONS-ENDPRUEFUNG.md");
+    expect(existsSync(join(RACINE, "docs/AUTOPILOT/V10/DOSSIERS/MIGRATIONS-ENDPRUEFUNG.md")),
+      "le dossier de la phase vit dans le depot").toBe(true);
   });
 });
 

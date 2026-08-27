@@ -3957,3 +3957,38 @@ ouvertes, après ré-explication.)
    de se résoudre elle-même. Ce qui ne se répare pas seul (écran cassé,
    build rouge, coffre lui-même en échec) reste un blocage qui pose son
    drapeau et attend Wilfrid, comme avant.]
+
+« a la fin de la campagne avant le reset final tu dois tester toutes les migrations..si elles sont vraiment effectives et bien configurees tester avec l application sur le browser..avec les valeurs de la consolescomparer ..bref toutes les comparaisons possible. » (27.08.2026, soir)
+
+[→ (183) L'ÉPREUVE FINALE DES MIGRATIONS, AVANT LE RESET FINAL.
+   Quand les 26 Reviere sont SEC et AVANT le nettoyage final des semis
+   de campagne, une phase dédiée éprouve TOUTES les migrations du dépôt
+   (supabase/migrations/, 46 fichiers au 27.08 et celles nées depuis) :
+
+   ① APPLIQUÉE : chaque migration figure dans schema_migrations de la
+      base de production — aucune n'a été sautée ni laissée en chemin.
+   ② EFFECTIVE : l'objet que chaque migration promet existe et est
+      configuré tel quel dans la base RÉELLE — tables, colonnes,
+      contraintes, GRANTs, RLS et policies, fonctions et leurs droits.
+      Le SQL du dépôt est la promesse ; la base est le fait ; les deux
+      se COMPARENT, jamais l'un ne se déduit de l'autre.
+   ③ À L'ÉCRAN : l'application, jouée au browser en production sur les
+      surfaces que chaque migration touche, se comporte selon la
+      promesse — le n°177 en grand : ce qui devait perdre a perdu, ce
+      qui devait garder a gardé, lu à l'écran.
+   ④ LA CONSOLE COMPARÉE : la console du browser reste muette d'erreurs
+      neuves, ET les valeurs qu'elle permet de lire (l'état que
+      l'application charge réellement) se comparent aux valeurs de la
+      base — le même chiffre des deux côtés, jamais deux vérités.
+   ⑤ TOUTES LES COMPARAISONS POSSIBLES : dépôt ↔ base ↔ écran ↔
+      console ↔ réseau, croisées dans tous les sens qui ont un sens ;
+      un écart quelconque est un constat n<NNN>, jugé avant de
+      poursuivre.
+
+   La phase est SEC après DEUX passages sans écart neuf, comme un
+   Revier. Le reset final (le nettoyage des P-* et des semis, le sol
+   rendu de toute la campagne) N'A PAS LIEU tant que cette phase n'est
+   pas SEC : on ne rend pas le sol d'une maison dont les fondations
+   n'ont pas été re-mesurées. Le dossier de la phase :
+   docs/AUTOPILOT/V10/DOSSIERS/MIGRATIONS-ENDPRUEFUNG.md ; le Greffier
+   la sert de lui-même quand les Reviere sont finis.]
