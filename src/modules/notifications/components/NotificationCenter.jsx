@@ -28,7 +28,13 @@ const alsMeldung = (n) => ({
   baustelle: (n.ziel && n.ziel.baustelle) || "",
   maName: (n.ziel && n.ziel.maName) || "",
   faelligAm: n.deadline, createdAt: n.created_at,
-  blockiert: n.prioritaet === "kritisch",
+  // n°358 (Wortlaut 167) — le mot DÉCLARÉ voyage jusqu'au score. Avant, il
+  // était jeté ici et seul un proxy `blockiert: prioritaet === "kritisch"`
+  // en survivait (25 points, sous hochAb, avec le motif INVENTÉ « blockiert
+  // einen Vorgang ») : un kritisch déclaré pesait moins qu'un vrai wichtig.
+  // Le proxy meurt — `blockiert` redevient le champ des appelants qui SAVENT
+  // qu'un processus est bloqué ; le déclaré porte ses propres points.
+  prioritaet: n.prioritaet,
   ziel: n.ziel,
 });
 // Petit glyphe par nature d'action (nav volontairement sobre : le libellé porte le sens).

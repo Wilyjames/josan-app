@@ -138,6 +138,11 @@ export const PRIO_REGELN_STANDARD = {
   ueberfaelligPunkte: 20, faelligBaldPunkte: 10,
   proWocheAlter: 4, alterMax: 20,
   hochAb: 40, kritischAb: 70,
+  // n°358 (Wortlaut 167) — le DÉCLARÉ pèse : les planchers atteignent seuls
+  // leur étage (40 = hochAb, 70 = kritischAb). Un « wichtig » déclaré ne
+  // pèse jamais comme un « info », et un « kritisch » déclaré rend son
+  // groupe rouge même replié. Réglable comme le reste du barème.
+  deklariertWichtigPunkte: 40, deklariertKritischPunkte: 70,
 };
 export const prioRegelnMitStandard = (r) => ({ ...PRIO_REGELN_STANDARD, ...(r || {}) });
 
@@ -179,6 +184,30 @@ export function meldungPrioritaet(meldung = {}, { heute = new Date() } = {}, reg
       gruende.push(`${tage} Tage alt`);
     }
   }
+
+  // ------------------------------------------------------------
+  //  n°358 — LE SCORE ENTEND LE DÉCLARÉ (Wortlaut 167, décision de
+  //  Wilfrid du 26.08 : « q12) a) c) »).
+  //
+  //  MESURÉ le 21.08 (concordance 0/12) : les six critères dynamiques
+  //  ignoraient le mot que l'ÉMETTEUR avait déclaré — un « kritisch »
+  //  écrit par la règle métier pesait ZÉRO ici, et le groupe « LN 2×
+  //  abgelehnt — Eskalation » se rendait replié comme une info.
+  //
+  //  Le mot passe par `prioKlasse` — la table de l'affichage (n°313),
+  //  qui range `hoch` avec `wichtig` (Wortlaut 173 / n°344 : hoch porte
+  //  le devoir d'un wichtig). Les planchers atteignent SEULS leur étage
+  //  (40 = hochAb, 70 = kritischAb) : l'en-tête d'un groupe replié
+  //  hérite ainsi du MAXIMUM déclaré de ses items par la mécanique
+  //  existante (`spitze` prend le plus haut score) — Wortlaut 167 (a) —
+  //  et le classement l'entend — (c). Les critères s'ADDITIONNENT : un
+  //  wichtig déclaré qui vieillit peut devenir kritisch, jamais l'inverse.
+  //  La raison est nommée : une priorité qu'on ne peut pas expliquer ne
+  //  se conteste pas.
+  // ------------------------------------------------------------
+  const dekl = prioKlasse(m.prioritaet);
+  if (dekl === "kritisch") { punkte += R.deklariertKritischPunkte; gruende.push("kritisch deklariert"); }
+  else if (dekl === "wichtig") { punkte += R.deklariertWichtigPunkte; gruende.push("wichtig deklariert"); }
 
   punkte = R2(punkte);
   const stufe = punkte >= R.kritischAb ? "kritisch" : punkte >= R.hochAb ? "hoch"

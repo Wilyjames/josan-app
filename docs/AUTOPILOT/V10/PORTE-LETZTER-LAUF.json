@@ -1,20 +1,20 @@
 {
-  "joue_le": "2026-08-27T03:58:25.982Z",
+  "joue_le": "2026-08-27T04:06:47.053Z",
   "mode": "DEPLOY",
   "etapes": [
     {
       "nom": "P1 eslint (code livré)",
       "ok": true,
       "exit": 0,
-      "duree_s": 56,
+      "duree_s": 54,
       "queue": "[BABEL] Note: The code generator has deoptimised the styling of C:\\Users\\wilfr\\josan-app\\src\\legacy\\App.jsx as it exceeds the max of 500KB."
     },
     {
       "nom": "P2 vitest (suite complète)",
       "ok": true,
       "exit": 0,
-      "duree_s": 95,
-      "queue": " RUN  v4.1.10 C:/Users/wilfr/josan-app\n Test Files  609 passed (609)\n      Tests  9246 passed (9246)\n   Start at  05:59:23\n   Duration  92.93s (transform 17.57s, setup 0ms, import 165.50s, tests 46.04s, environment 93ms)"
+      "duree_s": 96,
+      "queue": " RUN  v4.1.10 C:/Users/wilfr/josan-app\n Test Files  610 passed (610)\n      Tests  9255 passed (9255)\n   Start at  06:07:42\n   Duration  94.19s (transform 16.95s, setup 0ms, import 168.16s, tests 45.42s, environment 93ms)"
     },
     {
       "nom": "P3 build",
@@ -27,7 +27,7 @@
       "nom": "P4 l'Œil (matrice vs référentiel)",
       "ok": true,
       "exit": 0,
-      "duree_s": 14,
+      "duree_s": 15,
       "queue": "OEIL: serveur deja a l'ecoute, il est reutilise.\n  vert  anmeldung.handy.hell  L1:ok L2:ok (5 herites en file) L3:ok L4:ok pixels:IDENTIQUES\n  vert  anmeldung.handy.dunkel  L1:ok L2:ok (5 herites en file) L3:ok L4:ok pixels:IDENTIQUES\n  vert  anmeldung.tablette.hell  L1:ok L2:ok L3:ok L4:ok pixels:IDENTIQUES\n  vert  anmeldung.tablette.dunkel  L1:ok L2:ok L3:ok L4:ok pixels:IDENTIQUES\n  vert  anmeldung.arbeitsplatz.hell  L1:ok L2:ok L3:ok L4:ok pixels:IDENTIQUES\n  vert  anmeldung.arbeitsplatz.dunkel  L1:ok L2:ok L3:ok L4:ok pixels:IDENTIQUES\nOEIL: VERT. Rapport: docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json"
     },
     {
@@ -48,14 +48,14 @@
       "nom": "P6b wrangler deploy",
       "ok": true,
       "exit": 0,
-      "duree_s": 26,
-      "queue": "Uploaded 30 of 30 assets\n✨ Success! Uploaded 30 files (62 already uploaded) (3.50 sec)\nTotal Upload: 0.35 KiB / gzip: 0.26 KiB\nUploaded josan-app (13.19 sec)\nDeployed josan-app triggers (6.90 sec)\n  josan-cockpit.de (custom domain)\n  www.josan-cockpit.de (custom domain)\nCurrent Version ID: 9bcbc0d6-c1c5-4745-b39a-3344e8433076"
+      "duree_s": 30,
+      "queue": "Uploaded 30 of 30 assets\n✨ Success! Uploaded 30 files (62 already uploaded) (4.10 sec)\nTotal Upload: 0.35 KiB / gzip: 0.26 KiB\nUploaded josan-app (13.72 sec)\nDeployed josan-app triggers (8.24 sec)\n  josan-cockpit.de (custom domain)\n  www.josan-cockpit.de (custom domain)\nCurrent Version ID: 603f2b30-2be8-4780-b48b-05620c6ce8b2"
     },
     {
       "nom": "P7 SCHIRM (verdict production)",
       "ok": true,
       "exit": 0,
-      "duree_s": 6,
+      "duree_s": 5,
       "queue": "  vert  anmeldung-sprachen  15/15 assertions\nSCHIRM: VERT (PRODUKTION). Rapport: docs/AUTOPILOT/V10/SCHIRM-LETZTER-LAUF.json"
     }
   ],
