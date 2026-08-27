@@ -14,7 +14,7 @@
 import puppeteer from "puppeteer-core";
 import { join } from "node:path";
 import { mkdirSync } from "node:fs";
-import { chromePfad } from "../gemeinsam.mjs";
+import { chromePfad, sitzungImSpeicher, speicherSchluessel } from "../gemeinsam.mjs";
 
 const PROFIL = join(process.env.LOCALAPPDATA, "JosanV10", "profil");
 mkdirSync(PROFIL, { recursive: true });
@@ -27,7 +27,30 @@ const nav = await puppeteer.launch({
 });
 const [page] = await nav.pages();
 await page.goto("https://josan-cockpit.de/", { waitUntil: "domcontentloaded" });
+
+// ============================================================
+//  n°364 · LA FENÊTRE VÉRIFIE SON PROPRE RÉSULTAT.
+//
+//  Elle annonçait « la session vit dans le profil V10 » à toute
+//  fermeture, connexion faite ou non — et sortait 0. Le tick du 27.08 a
+//  payé le prix : la campagne entière attendait un geste dont personne
+//  ne savait dire s'il avait eu lieu. On relève donc la session pendant
+//  que la fenêtre vit (elle ne peut plus se lire une fois fermée), et la
+//  dernière lecture connue devient le verdict, avec son code de sortie.
+// ============================================================
+let derniereLecture = false;
+const battement = setInterval(async () => {
+  try { derniereLecture = sitzungImSpeicher(await speicherSchluessel(page)); }
+  catch { /* page en cours de navigation ou déjà fermée */ }
+}, 2000);
+
 nav.on("disconnected", () => {
-  console.log("Fenêtre fermée : la session vit dans le profil V10.");
-  process.exit(0);
+  clearInterval(battement);
+  if (derniereLecture) {
+    console.log("VERT · session née : le profil V10 porte un jeton, les sondes « sitzung » peuvent tourner.");
+    process.exit(0);
+  }
+  console.log("ROUGE · AUCUNE session dans le profil V10 : la fenêtre a été fermée sans connexion aboutie.");
+  console.log("        Le profil existe mais ne vaut rien pour le moteur — relance cette même commande.");
+  process.exit(1);
 });

@@ -1,4 +1,11 @@
 {
  "revier": "R01",
- "vorbereitung": "Wortlaut 174+175 : l effectif de test P-* se cree UNE FOIS (tous ceux qu il faut, documents valides, planifiables) et reste pour toute la campagne"
+ "vorbereitung": "Wortlaut 174+175 : l effectif de test P-* se cree UNE FOIS (tous ceux qu il faut, documents valides, planifiables) et reste pour toute la campagne",
+ "blockade": {
+  "seit": "2026-08-27",
+  "was": "aucune session dans le profil V10 (%LOCALAPPDATA%\\JosanV10\\profil) : les ecrans authentifies restent injouables, R01 comme tous les autres Reviere",
+  "nicht_die_ursache": "le formulaire de connexion, lui, PART : mesure en production le 27.08, frappe et collage, POST /auth/v1/token puis 400 puis « E-Mail oder Passwort falsch. ». Le P0 du lot L209 est clos au registre (K-0002) — ne pas re-instruire cette piste.",
+  "geste_qui_debloque": "node scripts/v10/oeil/fenetre-anmeldung.mjs — se connecter une fois, fermer la fenetre. Depuis le n°364 elle repond VERT (session nee) ou ROUGE (aucune session), avec son code de sortie.",
+  "offene_frage": "Q19 — le coffre DPAPI de la v6 contre la doctrine v10 : qui entre les identifiants ? Le worker ne la tranche pas."
+ }
 }

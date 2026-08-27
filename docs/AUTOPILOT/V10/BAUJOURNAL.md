@@ -738,3 +738,88 @@ l'aveu date de ce qui manque a chacune.
 R01 N'A DONC PAS AVANCE, et le registre ne dit pas le contraire : aucune
 rubrique n'est declaree jouee, aucun verdict n'est ecrit sur une preuve
 de machine. Le tick sort sur BLOCKED, avec son motif.
+
+
+## 27.08.2026, 09h41 : LE BLOCAGE TENAIT SUR UN FAIT QUE PERSONNE
+## N'AVAIT RE-MESURE
+
+Deuxieme tick de la Campagne Zero, meme dossier R01. Le profil de la V10
+n'existait toujours pas : le geste unique n'avait pas ete fait entre les
+deux ticks, et R01 restait injouable a l'ecran authentifie. Un tick qui
+se contente de redire cela tourne en rond, et le contrat l'interdit. Je
+suis donc alle voir POURQUOI personne ne peut plus ouvrir de session.
+
+CE QUE J'AI TROUVE DANS L'HERITAGE. Le ledger du lot L209 (22.08) porte
+un P0 declare BLOCAGE DE CAMPAGNE : « TROIS soumissions, AUCUNE ne
+declenche le moindre appel reseau ». Le worker de l'epoque avait joue le
+geste avec le coffre DPAPI, colle les identifiants, et le formulaire
+n'etait jamais parti. Il avait laisse trois choses a instruire, dans
+l'ordre, sans rien improviser sur les identifiants : (a) le bouton
+est-il bien type submit dans ce form, (b) le composant garde-t-il les
+identifiants dans un etat React que le collage ne nourrit pas, (c) la
+deconnexion silencieuse a-t-elle son mot a l'ecran.
+
+CE QUE J'AI MESURE, ET LA MANIERE. Les trois branches se prouvent SANS
+un seul identifiant reel : une adresse en .invalid et un mot de passe
+faux repondent a la question « le formulaire part-il ». Trois mesures en
+production, sur josan-cockpit.de :
+
+  A, la FRAPPE : le POST /auth/v1/token?grant_type=password s'en va, 400
+     revient, l'ecran ecrit « E-Mail oder Passwort falsch. »
+  B, le COLLAGE (Input.insertText, exactement ce que produit un Ctrl+V ou
+     un gestionnaire de mots de passe) : le meme POST, le meme message.
+  C, le RE-RENDU, et c'est la mesure qui tranche (b) sans envoyer quoi
+     que ce soit : la valeur collee SURVIT au changement d'onglet, 24 et
+     14 signes avant comme apres, ZERO appel d'authentification. Un input
+     controle dont l'etat serait reste vide se reviderait a cet instant.
+
+Le P0 ne se reproduit plus, sur les trois branches ((c) avait deja son
+mot depuis les n°338 et n°339). Il est clos au registre, K-0002, avec
+ses captures. La consequence est grande : plus RIEN ne separe la
+Campagne Zero de son ecran authentifie, sinon le secret lui-meme.
+
+LA LECON PAYEE, ET ELLE EST DE LA FAMILLE DU FAIT PERIME. Un blocage
+herite se cite, il ne se re-mesure pas — et pendant cinq jours il a tenu
+lieu de verite. Le prix est double : le worker du 22.08 a conclu a
+l'impossible sur un instrument, et les deux ticks du 27.08 ont demarre
+en croyant la porte murée alors qu'elle etait ouverte. Un fait qui BLOQUE
+une campagne merite d'etre re-mesure au premier tick qui le rencontre,
+avant d'en tirer la moindre conclusion. Une sonde SCHIRM rejouable garde
+desormais ce fait (anmeldung-formular, 10 assertions, en production) — et
+elle ne SOUMET rien : une tentative de connexion a chaque ronde userait
+le quota d'authentification du vrai domaine et pourrait fermer la porte
+a Wilfrid lui-meme.
+
+n°364 : UN PROFIL PRESENT N'EST PAS UNE SESSION VIVANTE. Deux portes
+payaient la meme confusion. La fenetre du geste unique annoncait « la
+session vit dans le profil V10 » a toute fermeture et sortait 0, que
+Wilfrid se soit connecte ou non : la campagne attendait un geste dont
+personne ne savait dire s'il avait eu lieu. Et le SCHIRM ne testait que
+la PRESENCE de --profil : une sonde « sitzung » se serait jouee devant
+l'ecran d'accueil et aurait rougi a faux — le tick precedent avait deja
+paye ce prix en effacant a la main le profil vide qu'il venait de creer.
+Corrige par un seul fait, lisible : sitzungImSpeicher(cles) vit dans
+gemeinsam.mjs et rend vrai si une cle sb-<ref>-auth-token porte un
+access_token non vide ; vide, illisible ou absente, c'est une absence de
+session. La fenetre releve la session PENDANT qu'elle vit (elle ne peut
+plus se lire une fois fermee) et sort VERT ou ROUGE avec son code ; le
+SCHIRM lit la session une fois au lancement, et un profil sans session
+fait SAUTER les sondes « sitzung » AVEC LEUR MOTIF. Rouge-avant mesure :
+7 assertions sur 7 en echec. Vert apres : 7 sur 7, puis 9341 sur 9341 au
+banc complet, et a l'ecran « profil : session ABSENTE » sur un profil
+vide, aussitot rendu.
+
+Q19 EST POSEE, ET ELLE N'EST PAS TRANCHEE. Puisque le formulaire part,
+la seule chose qui manque est le secret. Deux textes de Wilfrid disent
+deux choses : le code de la V10 ecrit « Le systeme n'entre JAMAIS
+d'identifiants », la liste blanche du superviseur de la v6 autorise
+nommement le worker a appeler le coffre DPAPI, et ce coffre est toujours
+la, intact. Ce n'est pas au worker de choisir : trois branches, leurs
+prix, et l'aveu date pour celle qui ne se chiffre pas encore. Garde
+verte, 2 questions, 0 faute.
+
+R01 N'A TOUJOURS PAS AVANCE, et le registre ne dit pas le contraire :
+aucune rubrique de la batterie n'est declaree jouee. Mais le tick ne sort
+plus sur le meme motif que le precedent : la porte du Lohn n'est plus
+muree, elle attend une cle, et la question de savoir qui la tourne est
+posee par ecrit.

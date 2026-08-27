@@ -33,7 +33,7 @@ import { readdirSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import puppeteer from "puppeteer-core";
-import { chromePfad, serveurLocal } from "../gemeinsam.mjs";
+import { chromePfad, serveurLocal, sitzungImSpeicher, speicherSchluessel } from "../gemeinsam.mjs";
 
 const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
@@ -61,14 +61,37 @@ try {
     args: ["--no-first-run", "--disable-extensions", "--hide-scrollbars"],
   });
 
+  // ============================================================
+  //  n°364 · UN PROFIL N'EST PAS UNE SESSION. La garde ci-dessous ne
+  //  lisait que la PRÉSENCE de --profil : un dossier de profil créé puis
+  //  jamais connecté laissait les sondes « sitzung » se jouer sans
+  //  authentification, et rougir à faux devant l'écran d'accueil. On lit
+  //  donc la session UNE fois, ici, et son absence devient un SAUT AVEC
+  //  MOTIF — un refus exige son motif.
+  // ============================================================
+  let sitzungLebt = false;
+  if (PROFIL) {
+    const sonde = await navigateur.newPage();
+    try {
+      await sonde.goto(BASE, { waitUntil: "domcontentloaded" });
+      await new Promise((r) => setTimeout(r, 1200));
+      sitzungLebt = sitzungImSpeicher(await speicherSchluessel(sonde));
+    } catch { sitzungLebt = false; }
+    await sonde.close();
+    rapport.sitzung = sitzungLebt ? "VIVANTE" : "ABSENTE";
+    console.log(`  profil : session ${sitzungLebt ? "VIVANTE" : "ABSENTE"}`);
+  }
+
   for (const f of fichiers) {
     if (FILTRE && !f.includes(FILTRE)) continue;
     const { probe } = await import(pathToFileURL(join(dossierProben, f)).href);
     const ligne = { nom: probe.nom, origine: probe.origine || "", verdict: "VERT", assertions: [], mesures: {}, console_erreurs: [] };
 
-    if (probe.braucht === "sitzung" && !PROFIL) {
+    if (probe.braucht === "sitzung" && (!PROFIL || !sitzungLebt)) {
       ligne.verdict = "UEBERSPRUNGEN";
-      ligne.motif = "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)";
+      ligne.motif = PROFIL
+        ? "sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire"
+        : "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)";
       rapport.sondes.push(ligne);
       console.log(`  saut  ${probe.nom}  (${ligne.motif})`);
       continue;
