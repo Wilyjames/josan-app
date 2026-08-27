@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-08-27T11:44:14.063Z",
+  "joue_le": "2026-08-27T12:06:49.028Z",
   "base": "https://josan-cockpit.de",
   "mode": "PRODUKTION",
   "sondes": [
@@ -272,12 +272,20 @@
     },
     {
       "nom": "netzwerk-ohne-sitzung",
-      "origine": "R01 · A1 (les droits du lieu), branche anonyme élargie · n°366 (clos), n°367 (clos)",
+      "origine": "R01 · A1 (les droits du lieu), branche anonyme élargie · n°366 (clos), n°367 (clos), n°369 (ouvert)",
       "verdict": "VERT",
       "assertions": [
         {
           "ok": true,
           "phrase": "l'adresse du projet et la clé publiable sont lues dans le bundle servi"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune carte des sources n'est servie avec le bundle (lu: <!DOCTYPE html>\n<html lang=\"de\">\n<head>\n)"
+        },
+        {
+          "ok": true,
+          "phrase": "le code servi ne porte aucun secret hors la clé publiable (trouvé: aucun)"
         },
         {
           "ok": true,
@@ -329,6 +337,14 @@
         },
         {
           "ok": true,
+          "phrase": "la connexion ANONYME (compte sans courriel) est refusée (lu: 422 anonymous_provider_disabled)"
+        },
+        {
+          "ok": true,
+          "phrase": "aucun fournisseur externe n'ouvre un second chemin de compte (lu: aucun)"
+        },
+        {
+          "ok": true,
           "phrase": "l'INSERT anonyme n'a fait naître AUCUNE ligne (né: 0)"
         },
         {
@@ -339,6 +355,10 @@
       "mesures": {
         "bundle": "index-B3A6mjuF.js",
         "projet": "https://uvtruhrykxkvjutbzkup.supabase.co",
+        "statik_chunks": 56,
+        "statik_octets": 4934583,
+        "statik_carte_des_sources": "200 pas une carte",
+        "statik_secrets_dans_le_bundle": "aucun",
         "tables_interrogees": 62,
         "tables_qui_rendent_des_lignes": "aucune",
         "app_state_lecture": "401/42501",
@@ -359,6 +379,14 @@
         "edge_backfill": 401,
         "edge_konfig": 401,
         "edge_notify": 401,
+        "anmeldung_settings_statut": 200,
+        "anmeldung_anonyme": "422 anonymous_provider_disabled",
+        "anmeldung_fournisseurs_externes": "aucun",
+        "n369_inscription_par_courriel": "ACTIVE",
+        "n369_disable_signup": "false",
+        "n369_confirmation_du_courriel": "EXIGEE",
+        "n369_etat": "OUVERT — inscription libre par courriel avec la clé publiable du bundle (confirmation exigée)",
+        "n369_non_joue": "l'inscription par courriel : la jouer, c'est la faire aboutir (compte réel + courriel réel)",
         "insert_lignes_creees": "aucune",
         "app_state_insert": "401/42501/GRANT",
         "n366_insert_arrete_par_grant": "agg_kosten_baustelle,agg_kraftstoff,agg_ma_stunden,ansprechpartner,app_config,app_state,baustellen,checkins,dateien,dokument_typen,erinnerungen,event_idempotenz,event_log,fahrzeug_anfragen,fahrzeug_dokumente,fahrzeug_ereignisse,fahrzeug_kosten,fahrzeug_protokolle,fahrzeug_zuordnungen,fahrzeuge,fuehrerscheine,geo_cache,konversation_teilnehmer,konversationen,kosten_positionen,kosten_zuordnungen,kraftstoff_anfragen,kraftstoff_transaktionen,kraftstoff_umwege,ln_ablehnungen,ln_ablehnungsgruende,ln_baustellen,ln_schichten,ma_bewertung_ereignisse,ma_dokumente,ma_konten,ma_konto_bewegungen,material_bestand,material_bewegungen,material_katalog,mitarbeiter,nachrichten,notifications,plan_spalten_rechte,presence,profiles,push_subscriptions,rechnung_zuordnungen,rechnungen,role_permissions,schichten,schulungen,sonstige_antraege,stellungnahme_verursacher,stellungnahmen,tankbelege,todos,urlaub_konto,whatsapp_rueckmeldungen,zuweisungen",
@@ -1035,6 +1063,10 @@
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 422 ()",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         }
       ]

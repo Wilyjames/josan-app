@@ -1214,3 +1214,72 @@ sonde `braucht: "sitzung"` lancée sur un jeton mort répondrait 401
 partout et rougirait en accusant l'APPLICATION. **Un faux défaut
 fabriqué par l'outil de mesure coûte plus cher qu'un vrai défaut**, parce
 qu'on le cherche là où il n'est pas.
+
+---
+
+## 27.08.2026 · Fermer la porte ferme le judas (R01 · A1 · n°369, n°370)
+
+Cinquième tick du jour sur R01, et le premier où la branche anonyme
+n'avait plus rien à mordre : n°366 et n°367 sont clos et appliqués,
+`anon` n'a plus un privilège de table ni un droit d'exécuter une
+fonction. La session, elle, manque toujours (Q19). Un tick qui n'a ni
+défaut à poursuivre ni écran pour juger est exactement celui qui tourne
+en rond, et j'ai commencé par chercher où la branche n'était PAS allée.
+
+Deux endroits, et aucun dans la base. **L'hébergeur** d'abord :
+josan-cockpit.de est un Worker de fichiers statiques, il n'a pas de
+route à lui, donc pas de second couloir vers les données ; ce qu'il
+donne, c'est le code, et le code servi ne porte ni carte des sources ni
+secret hors la clé publiable. Vert, et mesuré sur les 56 morceaux du
+bundle — pas sur `dist/`, parce que le dépôt ne prouve pas la
+production. Un détail y est instructif : le `.map` demandé répond **200**
+et ce 200 ne veut rien dire, c'est l'`index.html` du repli SPA. Sur une
+SPA, un code de statut ne prouve jamais l'existence d'un fichier ; seul
+le corps le fait.
+
+**La porte d'inscription** ensuite, et c'est le n°369. Les deux défauts
+précédents avaient fermé ce que `anon` PEUT faire. Aucun n'avait posé la
+question d'avant : **qui devient `authenticated`**. Tout le modèle du
+dépôt tient sur une phrase qui n'est écrite nulle part — que ce rôle est
+celui des gens que l'entreprise a invités. La migration du 13.08 le
+suppose noir sur blanc quand elle laisse `state:verwaltung`,
+`state:antraege` et le plan lisibles « comme avant » à toute session
+connectée : elle pesait le risque **pour des collègues**. Or le réglage
+de la production dit `disable_signup: false`, et la clé qui ouvre cette
+porte est celle que le bundle sert à chaque visiteur. L'app, elle,
+n'appelle `signUp` nulle part : ses comptes naissent d'une invitation
+`admin-accounts`, que ce réglage ne concerne pas. **La porte ouverte ne
+sert donc personne, et elle change la population que les policies
+désignent.** Une hypothèse tacite finit toujours par être fausse le jour
+où personne ne la relit.
+
+Et chemin faisant, le n°370, qui est le plus laid des deux. La migration
+du 13.08 s'appelle « LA PAIE CESSE D'ÊTRE LISIBLE PAR TOUTE SESSION » et
+elle tient parole **sur ce qu'elle nomme** : huit clés, et derrière elles
+`authorize('lohn.select')`. Mais les montants ne vivent pas dans ces
+huit-là. Le Grundlohn individuel, les taux par fonction, les règles de
+majoration et leurs numéros de Lohnart vivent dans `app:stammdaten`, que
+la serrure n'attrape pas — donc lisible **et modifiable** par toute
+session connectée. La règle est juste, elle est écrite, elle est
+appliquée, et elle ne s'applique pas là où le fait se produit :
+troisième forme de défaut, celle qui ne se voit dans aucune relecture du
+code de la règle. **Une serrure qui nomme ses clés une par une protège
+exactement ce qu'elle nomme, et le jour où la matière déménage, personne
+ne le lui dit.**
+
+Je ne l'ai pas corrigé, et le motif est celui que le 13.08 avait déjà
+écrit pour lui-même : on ne troque pas une faille contre une panne.
+Fermer `app:stammdaten` couperait la liste des Mitarbeiter, les adresses
+de chantier et la PSA à presque tout le monde ; sortir les montants du
+blob est un chantier de modèle de données. Ce n'est pas un geste de tick.
+
+**LA LEÇON PAYÉE, ET ELLE EST INATTENDUE : fermer la porte a fermé le
+judas.** Jusqu'à midi, la sonde anonyme appelait
+`app_state_lesbar('state:lohn')` par la route RPC et lisait la serrure du
+Lohn **du dehors**, sans session. Depuis que le n°367 est clos, plus
+aucune fonction du schéma ne répond à un inconnu — et le n°370, que cet
+appel aurait mesuré en une seconde, ne se prouve plus sans session. La
+porte devait fermer, il n'y a aucun regret à avoir. Mais un instrument
+qui vit du dehors **meurt avec la porte qu'il surveille**, et il faut le
+savoir avant de fermer : ce qu'on veut continuer de mesurer se mesure
+d'abord, ou se remesure ensuite par un autre chemin.

@@ -103,6 +103,28 @@
 //      passé, et une valeur ne peut pas porter un verdict quand son
 //      absence est indiscernable d'un zéro.
 //
+//  CE QU'ELLE TROUVE MAINTENANT — n°369, ET IL EST OUVERT. Les deux
+//  défauts ci-dessus ont fermé ce que `anon` pouvait faire. Ils ne
+//  disent rien de la question d'avant : QUI DEVIENT `authenticated` ?
+//  Tout le modèle du dépôt tient sur une phrase jamais écrite — que ce
+//  rôle est celui des gens que l'entreprise a invités. La migration du
+//  13.08 le suppose noir sur blanc quand elle laisse `state:verwaltung`,
+//  `state:antraege` et le plan lisibles « comme avant » à toute session
+//  connectée : elle pesait le risque pour des collègues, pas pour un
+//  inconnu. Or le réglage de la production, LU DANS LA PRODUCTION, dit
+//  `disable_signup: false` : l'inscription par courriel est ouverte, et
+//  la clé qui l'ouvre est celle que le bundle sert à chaque visiteur.
+//  L'app, elle, n'appelle `signUp` nulle part — le seul chemin de compte
+//  qu'elle connaisse est l'invitation par `admin-accounts` (service_role,
+//  `inviteUserByEmail`). Cette porte-là ne sert donc personne, et elle
+//  ouvre sur la salle que le 13.08 a délibérément laissée sans serrure.
+//  Ce que la sonde NE joue PAS, et son motif : l'inscription elle-même.
+//  Elle ferait naître un compte réel dans l'auth de la production et
+//  partir un courriel — le corps vide, qui rend l'INSERT inoffensif, ne
+//  peut rien ici (sans courriel, GoTrue lit la demande comme une
+//  connexion ANONYME et répond sur une AUTRE porte, ce qui est mesuré
+//  à part). Le réglage se lit donc là où GoTrue le publie lui-même.
+//
 //  Aucun identifiant n'entre ici : la sonde est anonyme, c'est le sujet.
 // ============================================================
 
@@ -233,7 +255,7 @@ const REFUSE = (s) => s === 401 || s === 403;
 export const probe = {
   nom: "netzwerk-ohne-sitzung",
   braucht: "oeffentlich",
-  origine: "R01 · A1 (les droits du lieu), branche anonyme élargie · n°366 (clos), n°367 (clos)",
+  origine: "R01 · A1 (les droits du lieu), branche anonyme élargie · n°366 (clos), n°367 (clos), n°369 (ouvert)",
   // Chaque refus HTTP fait écrire au navigateur une ligne rouge. Elles
   // sont la preuve, pas l'incident (doctrine n°365). Le compte exact, et
   // il se tient poste par poste — un plafond qu'on arrondit ne garde
@@ -263,10 +285,16 @@ export const probe = {
   //  faute qu'un plafond doit éviter. On ne le rallonge pas d'une marge
   //  de confort : on le recompte poste par poste, et 62+22+60+11+4+1+6
   //  fait 166. Une renonciation sans compte n'est plus une renonciation.
+  //    1 · LE POSTE NEUF (n°369) : la demande de connexion ANONYME, au
+  //        corps vide, sur /auth/v1/signup. Elle repart en 422, et 422
+  //        est ici une bonne nouvelle — c'est la porte des comptes sans
+  //        courriel qui se ferme. La lecture de /auth/v1/settings, elle,
+  //        répond 200 et n'écrit aucune ligne rouge.
+  //   ── 167 depuis le 27.08.
   konsoleErwartet: {
-    muster: [/Failed to load resource.*status of 4(00|01|03)/],
+    muster: [/Failed to load resource.*status of 4(00|01|03|22)/],
     warum: "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait",
-    hoechstens: 166,
+    hoechstens: 167,
   },
   joue: async (page, o) => {
     await page.goto(o.base + "/", { waitUntil: "domcontentloaded" });
@@ -291,6 +319,55 @@ export const probe = {
     if (!acces || !acces.url || !acces.cle) return;
     o.mesure("bundle", acces.bundle);
     o.mesure("projet", acces.url);
+
+    // ---------- CE QUE L'HÉBERGEUR SERT À UN INCONNU ----------
+    // La porte de la base est mesurée plus bas ; celle-ci est la porte
+    // d'à côté, et personne ne l'avait ouverte : josan-cockpit.de est un
+    // Worker de fichiers statiques (wrangler.jsonc, `assets`) — il n'a
+    // aucune route à lui, donc aucun second couloir vers les données.
+    // Reste ce qu'il DONNE : le code. Deux choses n'ont rien à y faire —
+    // la carte des sources (`.map`, qui rendrait tout le code lisible en
+    // clair) et tout secret autre que la clé publiable, qui est publique
+    // par contrat. Mesuré sur le bundle que le navigateur vient
+    // d'exécuter, pas sur `dist/` : le dépôt ne prouve pas la production.
+    const statik = await page.evaluate(async () => {
+      // TOUS les morceaux, pas seulement les `<script src>`. Le bundle
+      // est découpé : un seul script d'entrée, et cinquante-cinq autres
+      // fichiers annoncés en `modulepreload`. Ne lire que le premier,
+      // c'est conclure « aucun secret » sur 2 Mo d'un code qui en fait 5.
+      const srcs = [...new Set([
+        ...[...document.querySelectorAll("script[src]")].map((s) => s.src),
+        ...[...document.querySelectorAll('link[rel="modulepreload"][href]')].map((l) => l.href),
+      ])].filter((u) => /\/assets\/.*\.js$/.test(u));
+      let code = "";
+      for (const u of srcs) { try { code += await (await fetch(u)).text(); } catch { /* servi ou pas : la suite le dira */ } }
+      const index = srcs.find((u) => /\/assets\/index-.*\.js$/.test(u));
+      let carte = null;
+      if (index) {
+        try {
+          const rep = await fetch(index + ".map");
+          const t = await rep.text();
+          // Une SPA renvoie son index.html sur toute route inconnue : un
+          // 200 ne prouve donc RIEN. Seul un corps de sourcemap le fait.
+          carte = { statut: rep.status, estUneCarte: /^\s*\{\s*"version"\s*:\s*3/.test(t), debut: t.slice(0, 40) };
+        } catch (e) { carte = { statut: "bloque", estUneCarte: false, debut: String(e).slice(0, 40) }; }
+      }
+      const secrets = [];
+      if (/service_role/.test(code)) secrets.push("service_role");
+      if (/\bsbp_[A-Za-z0-9]{20,}/.test(code)) secrets.push("jeton_management");
+      // Un JWT complet : c'est sous cette forme que voyage une clé de
+      // service. La clé publiable, elle, n'est pas un JWT.
+      if (/eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{10,}/.test(code)) secrets.push("jwt");
+      return { chunks: srcs.length, octets: code.length, carte, secrets, renvoiSpa: !!(carte && !carte.estUneCarte && carte.statut === 200) };
+    });
+    o.mesure("statik_chunks", statik.chunks);
+    o.mesure("statik_octets", statik.octets);
+    o.mesure("statik_carte_des_sources", statik.carte ? `${statik.carte.statut} ${statik.carte.estUneCarte ? "SOURCEMAP" : "pas une carte"}` : "non joue");
+    o.mesure("statik_secrets_dans_le_bundle", statik.secrets.join(",") || "aucun");
+    o.ok(!!statik.carte && !statik.carte.estUneCarte,
+      `aucune carte des sources n'est servie avec le bundle (lu: ${statik.carte && statik.carte.debut})`);
+    o.ok(statik.secrets.length === 0,
+      `le code servi ne porte aucun secret hors la clé publiable (trouvé: ${statik.secrets.join(",") || "aucun"})`);
 
     const r = await page.evaluate(async (url, cle, tables, matiere, portes, uuidNul, insertTout, fonctions) => {
       const h = { apikey: cle, Authorization: "Bearer " + cle, "Content-Type": "application/json" };
@@ -419,6 +496,32 @@ export const probe = {
           out.edge.push({ f, statut: rep.status });
         } catch (e) { out.edge.push({ f, statut: "bloque", detail: String(e).slice(0, 60) }); }
       }
+
+      // ---------- LA PORTE D'INSCRIPTION, ET QUI DEVIENT `authenticated` ----------
+      // `/auth/v1/settings` est publique par construction : GoTrue y
+      // publie SA PROPRE configuration. Ce n'est donc pas une déduction
+      // du dépôt, c'est la lecture du réglage de la production, faite
+      // par la page de la production avec la clé de la page.
+      try {
+        const rep = await fetch(`${url}/auth/v1/settings`, { headers: { apikey: cle } });
+        const t = await rep.text();
+        let j = null; try { j = JSON.parse(t); } catch { /* non-JSON : la mesure le dira */ }
+        out.anmeldung = { statut: rep.status, reglage: j, brut: t.slice(0, 80) };
+      } catch (e) { out.anmeldung = { statut: "bloque", reglage: null, brut: String(e).slice(0, 80) }; }
+
+      // LE CORPS VIDE, ENCORE — et il ne mesure PAS la même porte, ce qui
+      // est justement l'utile. Sans courriel ni téléphone, GoTrue lit la
+      // demande comme une connexion ANONYME : aucun compte ne peut naître
+      // d'un tel appel, et sa réponse dit si cette porte-là est fermée.
+      // L'inscription par courriel, elle, ne se joue pas du dehors : la
+      // jouer, c'est la faire aboutir.
+      try {
+        const rep = await fetch(`${url}/auth/v1/signup`, { method: "POST", headers: h, body: "{}" });
+        const t = await rep.text();
+        let j = null; try { j = JSON.parse(t); } catch { /* la mesure garde le brut */ }
+        out.anmeldung_anonym = { statut: rep.status, code: (j && (j.error_code || j.code)) || null, brut: t.slice(0, 100) };
+      } catch (e) { out.anmeldung_anonym = { statut: "bloque", code: null, brut: String(e).slice(0, 80) }; }
+
       return out;
     }, acces.url, acces.cle, TABLES, MATIERE_DU_LOHN, PORTES_EDGE, UUID_NUL, INSERT_TOUT, FONCTIONS_LISIBLES);
 
@@ -497,6 +600,44 @@ export const probe = {
       o.ok(REFUSE(e.statut) || e.statut === "bloque",
         `la porte Edge ${e.f} se ferme sans jeton (lu: ${e.statut})`);
     }
+
+    // ---------- n°369 · QUI DEVIENT `authenticated` ? ----------
+    // Les deux défauts clos ont fermé ce que `anon` PEUT faire. Celui-ci
+    // porte sur la question d'avant : de quelle population parle-t-on
+    // quand on écrit `to authenticated` dans une policy. Deux assertions
+    // vertes, qui tiennent d'elles-mêmes, et une mesure qui dit l'état.
+    const reg = (r.anmeldung && r.anmeldung.reglage) || null;
+    const anonyme = r.anmeldung_anonym || {};
+    o.mesure("anmeldung_settings_statut", r.anmeldung ? r.anmeldung.statut : null);
+    o.mesure("anmeldung_anonyme", `${anonyme.statut} ${anonyme.code || ""}`.trim());
+    // Une porte qui reste fermée : les comptes SANS courriel.
+    o.ok(!!reg && reg.external && reg.external.anonymous_users === false && anonyme.statut !== 200,
+      `la connexion ANONYME (compte sans courriel) est refusée (lu: ${anonyme.statut} ${anonyme.code || ""})`);
+    // Et une autre : aucun fournisseur externe n'ouvre un second chemin.
+    const externes = reg && reg.external
+      ? Object.entries(reg.external).filter(([n, v]) => v === true && n !== "email").map(([n]) => n)
+      : ["indeterminé"];
+    o.mesure("anmeldung_fournisseurs_externes", externes.join(",") || "aucun");
+    o.ok(externes.length === 0,
+      `aucun fournisseur externe n'ouvre un second chemin de compte (lu: ${externes.join(",") || "aucun"})`);
+
+    // LA DETTE, MESURÉE ET JAMAIS TUE — même doctrine que n°366 et n°367 :
+    // pas d'assertion sur un défaut ouvert dont la correction ne s'écrit
+    // pas dans ce dépôt (le réglage d'inscription vit dans la console du
+    // projet, pas dans une migration). `n369_etat` le dira de lui-même le
+    // jour où la porte se ferme.
+    o.mesure("n369_inscription_par_courriel", reg ? (reg.external && reg.external.email === true ? "ACTIVE" : "inactive") : "indeterminé");
+    o.mesure("n369_disable_signup", reg ? String(reg.disable_signup) : "indeterminé");
+    o.mesure("n369_confirmation_du_courriel", reg ? (reg.mailer_autoconfirm === false ? "EXIGEE" : "PAS EXIGEE") : "indeterminé");
+    o.mesure("n369_etat", !reg ? "INDETERMINE — le réglage n'a pas pu être lu"
+      : reg.disable_signup === true
+        ? "CLOS — le projet refuse l'inscription ; le seul chemin de compte reste l'invitation admin-accounts"
+        : `OUVERT — inscription libre par courriel avec la clé publiable du bundle (confirmation ${reg.mailer_autoconfirm === false ? "exigée" : "NON exigée"})`);
+    // CE QUI N'EST PAS JOUÉ, ET SON MOTIF : l'inscription elle-même. Elle
+    // ferait naître un compte réel dans l'auth de la production et partir
+    // un courriel. Ce que la sonde ne mesure donc pas — ce qu'un inconnu
+    // LIT une fois entré — attend la session (Q19).
+    o.mesure("n369_non_joue", "l'inscription par courriel : la jouer, c'est la faire aboutir (compte réel + courriel réel)");
 
     // ---------- L'INSERT : LA SEULE ASSERTION QUI COMPTE ICI ----------
     // Elle ne porte pas sur la serrure, elle porte sur le FAIT : aucune
