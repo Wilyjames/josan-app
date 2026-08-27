@@ -19,11 +19,12 @@ LES SEPT GESTES DU TICK :
    (josan-cockpit.de, profil v10). Chiffres lus, differentiel A vers B
    vers A, sol rendu (semis P-* seulement, JAMAIS le regime ni les
    documents reels des 69). Un banc n'est pas un navigateur.
-   PREALABLE (Wortlaut 174) : un scenario qui doit PLANIFIER quelqu'un
-   commence par semer un Mitarbeiter-test P-* et lui donner des
-   documents Pflicht VALIDES par les ecrans de la Verwaltung, pour
-   qu'il soit planifiable ; il porte ensuite toute la chaine, et le
-   sol est rendu a la fin.
+   PREALABLE (Wortlaut 174 et 175) : les Mitarbeiter-test P-* se
+   creent UNE FOIS pour toute la campagne — tous ceux qu'il faudra,
+   chacun avec ses documents Pflicht VALIDES poses par les ecrans de
+   la Verwaltung, donc planifiables. Verifie d'abord ceux qui existent,
+   ne cree que les manquants, et ils RESTENT (pas d'effacement par
+   tick). Le sol rendu vaut pour tout le reste des semis.
 3. CONSTATER : chaque defaut neuf recoit son numero n<NNN> (la serie
    continue, jamais de zero). Un constat sans preuve d'ecran n'est pas
    un constat.

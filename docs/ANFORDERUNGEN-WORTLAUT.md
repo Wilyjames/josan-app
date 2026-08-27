@@ -3800,3 +3800,16 @@ ouvertes, après ré-explication.)
    à la direction). Le même Mitarbeiter-test sert de véhicule aux
    verdicts d'écran de toute la chaîne : planification, Bestätigung,
    heures, Lohn, Nachweis.]
+
+[→ (175) LES MITARBEITER-TEST SE CRÉENT UNE FOIS, POUR TOUTE LA CAMPAGNE.
+   Décision de Wilfrid, 27.08.2026, verbatim : « il doit faie une fois
+   pour tout les mitarbeiter test dont il aura besoin ».
+   LA RÈGLE, qui précise la 174 : le worker crée EN UNE FOIS tous les
+   Mitarbeiter-test dont la campagne aura besoin (noms `P-*`, jamais
+   confondables avec les 69 réels), chacun avec ses documents Pflicht
+   VALIDES posés par les écrans de la Verwaltung — et ils RESTENT
+   pour toute la campagne : pas de semis-effacement à chaque scénario.
+   Avant d'en créer, il vérifie ceux qui existent déjà et ne crée que
+   les manquants. Le sol rendu continue de valoir pour tout le RESTE
+   des semis (chantiers, plans, matériels de test) ; l'effectif de
+   test, lui, ne se rend qu'à la fin de la campagne ou au Werksreset.]
