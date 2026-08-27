@@ -1402,3 +1402,49 @@ n'est né de TEST 43.** Le mécanisme `rateFor`/`zusatzFuer`
 nommée dans le `title`, portée strictement individuelle. Un tick qui ne
 trouve rien à corriger n'est pas un tick perdu — le contrat (§4)
 l'interdit même de corriger sans motif.
+
+
+---
+
+## 27.08.2026 · Un banc vert peut prouver un accident, pas un fait (R01 · TEST 46)
+
+Huitième tick du jour sur R01, TEST 46 (VERTRAGSART ET LOHNSTEUER) joué
+et VERT en production sur les comptes P-R01-*, avec la sonde SCHIRM
+nouvelle `lohn-vertragsart-steuerklasse`. Deux défauts de la SONDE
+elle-même — jamais de l'application — ont été trouvés et corrigés avant
+la clôture, et les deux méritent d'être écrits.
+
+**LE PREMIER : un nom se compare après avoir retiré TOUT ce qui n'est
+pas le nom.** La cellule qui porte le nom d'un Mitarbeiter, dans la
+section STUNDENLÖHNE, porte aussi son bouton « ± Zusätze » et, s'il a un
+Funktionszusatz propre, un badge « ±N » (`span.wchip`) — les TROIS dans
+la MÊME cellule. La sonde ne retirait que le texte du bouton ; sur
+P-R01-VOLLZEIT (qui porte ce badge depuis TEST 43), le nom lu devenait
+« P-R01-VOLLZEIT±1 », introuvable par égalité stricte contre le semis.
+Corrigé : les deux suffixes se retirent avant toute comparaison.
+
+**LE SECOND, PLUS SÉRIEUX : un index de colonne fixe a rendu une preuve
+d'invariance FAUSSE PAR ACCIDENT.** La clause « l'effet sur le net »
+(Wortlaut 102 : la Lohnsteuerklasse voyage vers DATEV, elle n'entre dans
+aucun calcul de l'app) devait être prouvée en lisant le Lohnkosten-Gesamt
+avant et après un changement de classe. La première version de la sonde
+lisait `tr.querySelectorAll("td")[1]` pour CETTE ligne — correct pour
+« Sollstunden (Vertrag) » (deux cellules : libellé, valeur), FAUX pour
+« Lohnkosten-Gesamt » (quatre cellules : libellé, vide, vide, valeur).
+La sonde lisait donc une cellule TOUJOURS vide, comparait `"" === ""`,
+et rendait VERT — un banc qui ne mesurait rien, exactement le piège que
+le contrat nomme (« un banc n'est pas un navigateur »). Corrigé : la
+valeur est TOUJOURS la DERNIÈRE cellule de la ligne, jamais un index
+fixe. Rejoué trois fois de suite en production après correction : VERT,
+VERT, VERT, avec cette fois un vrai montant lu (« 0,00 € », le compte
+P-R01-VOLLZEIT n'ayant aucune heure semée — la preuve d'invariance reste
+donc faible, elle montre l'absence de variation sur un montant nul,
+pas sur un montant réel).
+
+**LA RETENUE POUR LA SÉRIE : une assertion d'égalité entre deux lectures
+d'écran doit toujours se demander ce qui arriverait si LES DEUX lectures
+étaient accidentellement vides, ou accidentellement identiques pour une
+mauvaise raison.** Un `o.ok(a === b, ...)` vert ne prouve l'intention
+que si `a` et `b` sont eux-mêmes prouvés non triviaux — ici, en relisant
+la mesure brute (`o.mesure`) avant de conclure, pas en faisant confiance
+au verdict seul.
