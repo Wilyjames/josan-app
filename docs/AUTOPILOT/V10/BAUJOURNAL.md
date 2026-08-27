@@ -1724,3 +1724,75 @@ avec elles. Un futur tick qui voudrait nettoyer le Wochenplan doit
 savoir cela AVANT de cliquer un "×" : verifier qu'il ne reste plus rien
 a garder sur AUCUN jour de cette Baustelle, ou creer une Baustelle
 neuve par cas de test au lieu de reutiliser un nom deja pose.
+
+---
+
+## 27.08 soir -- TEST 51 (KLAERUNG) joue et vert : deux libelles identiques,
+deux ecrans differents
+
+R01, apres TEST 49. L'ordre du scenario (section II du dossier) place
+TEST 51 avant TEST 50 -- suivi tel quel.
+
+LE PIEGE OUTIL DE CE TICK, TROUVE AVANT D'ECRIRE LA MOINDRE ASSERTION :
+le libelle "Lohn-Monat" existe DEUX FOIS dans l'app, sur deux ecrans
+sans aucun rapport. Le menu lateral (VERWALTUNG) porte une entree
+"Lohn-Monat" qui ouvre `LohnMonatView` (vue legacy, `src/legacy/App.jsx`,
+view="lohnmonat"). Le module `modules/lohn/LohnBereich.jsx` (ecran
+"Lohn (automatisch)") porte SON PROPRE onglet-segment appele lui aussi
+"Lohn-Monat" (`.plan-toolbar .seg2 button`, seg==="monat"), et c'est
+CELUI-LA que TEST 51 doit lire (le bandeau "Lohn-Freigabe wartet auf
+Klaerung" y vit, cf n236). Un premier jet de la sonde cliquait le
+libelle par texte global (klickText, exact) : sur deux elements a
+egalite de longueur de texte, l'un ou l'autre peut gagner le tri, et le
+premier lauf a bien clique le MAUVAIS "Lohn-Monat" -- la sonde a quitte
+LohnBereich sans le savoir, et la suite (chercher l'onglet "Klaerung")
+a echoue en silence, atterrissant sur un TROISIEME ecran (Stundenloehne,
+"LOHN-GRUNDLAGE ... ALLE MITARBEITER") sans qu'aucun clic explicite n'y
+mene -- la navigation globale par texte, une fois deroutee, ne se
+rattrape plus d'elle-meme. CORRIGE : les clics d'onglet-segment de
+cette sonde sont desormais scopes a `.plan-toolbar .seg2 button` avec
+egalite EXACTE du texte, jamais une recherche globale sur la page des
+que deux ecrans peuvent partager un mot. LA LECON, plus large que cette
+sonde : `klickText` sur un libelle court (un mot, deux mots) doit
+d'abord etre verifie unique sur toute la page avant d'etre fait
+confiance -- un menu lateral et un onglet de contenu partagent souvent
+le meme mot, et rien dans l'app ne les distingue autrement que leur
+position dans le DOM.
+
+DEUXIEME PIEGE, PLUS PETIT, MEME FAMILLE : le chip de statut (`.wchip`,
+`STATUS_FARBE`) porte `text-transform:uppercase` (styles.js l.209) --
+purement visuel. `innerText` rend le texte TEL QU'AFFICHE (majuscules),
+`textContent` rend la valeur RAW que le code compare ("Klaerung
+erforderlich", pas "KLAERUNG ERFORDERLICH"). Un premier jet comparait
+`innerText` aux constantes de `LOHN_KLAERUNG_STATUS` (klaerung.js) et
+rougissait sur les cinq etapes du circuit, chacune a raison dans les
+deux sens : le texte AFFICHE ne correspond jamais a la valeur de
+donnee des qu'une regle CSS transforme la casse. Corrige : les lectures
+de statut lisent `textContent`.
+
+LE CIRCUIT COMPLET JOUE ET VERT (sonde SCHIRM nouvelle et committee,
+scripts/v10/schirm/proben/lohn-klaerung.schirm.mjs, 31 assertions au
+premier lauf, rejouee deux fois de suite sur son chemin de rejeu -- 7/7,
+7/7) : un Fall pose sur P-R01-VOLLZEIT (marqueur unique dans le champ
+Schicht, "P-R01-TEST51-KLAERUNG", pretexte l'Ausfallschicht bezahlt du
+26.08 deja semee par TEST 49) traverse Klaerung erforderlich -> Frage
+gesendet -> (ecran DURCHFUEHRUNG, section "KLAERUNGEN DES LOHNBUEROS",
+reponse de l'Einsatzleitung -- frontiere reellement traversee, Wortlaut
+176) -> Antwort erhalten -> geklaert -> fuer Lohn freigegeben. A chaque
+etape avant la derniere, le bandeau rouge du Lohn-Monat cite ce cas
+precis avec son statut exact -- n236 (clos en campagne v6) tient a
+l'ecran de bout en bout, y compris que "geklaert" seul NE libere PAS
+la paie. AUCUN DEFAUT TROUVE.
+
+REJEU IDEMPOTENT, DOCTRINE TEST 43 APPLIQUEE ICI POUR LA PREMIERE FOIS
+SUR UNE ACTION D'ECRITURE (pas seulement une lecture) : aucune API de
+suppression n'existe pour un Fall de Klaerung (klaerung.js n'expose
+que anlegen/fragen/antworten/geklaert/freigeben), et n'a pas a en
+creer une -- la trace d'un cas est permanente, comme celle d'un mois
+clos. La sonde LIT donc l'etat du marqueur AVANT de poser un Fall : si
+le cas existe deja et porte "fuer Lohn freigegeben" (pose par un lauf
+anterieur), elle saute tout le circuit et verifie seulement l'etat
+terminal (trace complete encore lisible, bandeau silencieux) -- sans
+quoi chaque rejeu aurait empile un second cas identique sous le meme
+marqueur, et la lecture par "includes(marqueur)" serait devenue
+ambigue entre plusieurs cartes.

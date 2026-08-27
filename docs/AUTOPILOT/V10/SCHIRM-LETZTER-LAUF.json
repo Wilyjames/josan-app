@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-08-27T17:11:48.418Z",
+  "joue_le": "2026-08-27T17:33:05.541Z",
   "base": "https://josan-cockpit.de",
   "mode": "PRODUKTION",
   "sondes": [
@@ -183,6 +183,15 @@
     {
       "nom": "lohn-grundlohn-berechnung",
       "origine": "R01 · TEST 43 (GRUNDLOHN ET FUNKTIONSZUSATZ), socle du scénario",
+      "verdict": "UEBERSPRUNGEN",
+      "assertions": [],
+      "mesures": {},
+      "console_erreurs": [],
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+    },
+    {
+      "nom": "lohn-klaerung",
+      "origine": "R01 · TEST 51 (KLÄRUNG)",
       "verdict": "UEBERSPRUNGEN",
       "assertions": [],
       "mesures": {},
