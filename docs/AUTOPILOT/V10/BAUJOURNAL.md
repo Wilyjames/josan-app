@@ -1448,3 +1448,61 @@ mauvaise raison.** Un `o.ok(a === b, ...)` vert ne prouve l'intention
 que si `a` et `b` sont eux-mêmes prouvés non triviaux — ici, en relisant
 la mesure brute (`o.mesure`) avant de conclure, pas en faisant confiance
 au verdict seul.
+
+---
+
+## 27.08.2026 · Trois pièges d'écran, un vrai défaut (R01 · TEST 45)
+
+Neuvième tick du jour sur R01, TEST 45 (UP, KRANK, URLAUB, FEIERTAG) joué
+en production avec la sonde SCHIRM nouvelle `lohn-absenzen-kategorien`.
+13/14 assertions vertes, deux fois de suite — et la 14e rouge est un vrai
+fait de production (n371 : la grille Urlaub × Vertragsart est décochée
+sur les six contrats non-Vollzeit, écrit au registre K-0023), pas un
+défaut de sonde. Trois pièges d'écran ont coûté du temps avant d'y
+arriver, et ils méritent d'être écrits pour le prochain worker.
+
+**LE PREMIER : « Profil wählen » n'a AUCUNE mémoire, et rien ne le dit à
+l'écran.** Chaque chargement de page (même dans le même profil Chrome
+persistant, même jeton encore vivant) rend d'abord une grille de tuiles
+(Administrator, Statistiker, Lohnbuchhaltung, Geschäftsführung, …) —
+JAMAIS le dernier choix retenu. Les sondes TEST 43/46 le traversaient
+sans le nommer : leur premier geste (`klickText(page, "Lohn")`) ne
+cliquait PAS un item de nav « Lohn (…) » comme leurs commentaires le
+laissaient croire, mais la tuile « Lohnbuchhaltung » elle-même — la
+seule tuile dont le texte contient « Lohn ». Une sonde qui saute cette
+étape (mon premier jet) atterrit sur la grille de tuiles et cherche en
+vain une section qui n'existe pas encore : ROUGE, avec un message
+d'échec qui accuse l'écran suivant au lieu de nommer celui qui manque.
+
+**LE DEUXIÈME : le CSS transforme le texte, et `innerText` le rapporte
+transformé.** Le nom d'un Mitarbeiter dans le tableau Lohn-Monat
+s'affiche en minuscules (`p-r01-vollzeit`), le chip « Abw. bez. » en
+MAJUSCULES (`ABW. BEZ.`) — deux `text-transform` CSS différents sur la
+même page. `element.innerText` (contrairement à `textContent`) reflète
+le rendu, pas le DOM source : une comparaison de chaîne sensible à la
+casse contre le texte « logique » attendu rate systématiquement. Déjà
+payé une fois au TEST 46 (le badge `±N` collé au nom) sous une autre
+forme ; ici sous une troisième. Retenue élargie : toute lecture de texte
+d'écran qui compare à une chaîne connue à l'avance doit être insensible
+à la casse par défaut, sauf preuve que le texte comparé est un
+identifiant technique (jamais transformé).
+
+**LE TROISIÈME, LE PLUS COÛTEUX EN TEMPS : un écran de liste peut être
+INCOMPLET par défaut, sans aucun signe qui le dise.** Le Lohn-Monat
+(module `Lohn (automatisch)`) ne rend que ~7 lignes sans filtre — les
+Mitarbeiter avec activité récente, vraisemblablement — et un compte
+P-R01-* qui n'a QUE des catégories (aucun Einsatz) reste invisible tant
+que la recherche (`input.search`) ne le nomme pas explicitly. Aucun
+« … et N autres » ne le signale. Une sonde qui lit `table.tbl tbody tr`
+sans avoir d'abord tapé le nom dans la recherche conclut à tort que le
+Mitarbeiter « n'apparaît pas » — alors qu'il apparaît, juste hors de la
+page rendue par défaut. Corrigé : la sonde tape le nom dans
+`input.search` et attend que la ligne paraisse avant de conclure.
+
+**LA RETENUE POUR LA SÉRIE, COMPOSÉE DES TROIS : un écran qui a déjà été
+prouvé une fois par une sonde plus ancienne n'est pas pour autant COMPRIS
+— seulement ATTEINT. Écrire une sonde NEUVE sur un écran déjà visité
+exige de relire ce que la sonde précédente faisait vraiment (pas ce que
+son commentaire prétendait faire), et de vérifier chaque hypothèse
+d'affichage (mémoire, casse, pagination) plutôt que de les hériter par
+confiance.**
