@@ -511,3 +511,41 @@ questions chiffrees), puis la phase D (Confronteur, Vigile, Juge,
 Executeur borne), chaque organe avec son banc avant d'etre declare
 vivant.
 
+## 27.08.2026, suite : LA PHASE C EST COMPLETE — LA LOI VIVANTE
+
+Piece C1, le Wortlaut compile. VIVANT, banc au vert. La couverture est
+un CALCUL (scripts/v10/loi/wortlaut-abdeckung.mjs -> WORTLAUT-ABDECKUNG.md) :
+163 entrees marquees, chacune liee a ses preuves par trois sources (le
+code livre qui la cite, le Revier qui la revendique, les dossiers).
+Premiere compilation : TROIS regles sans preuve (5, 8, 9 — des
+fonctions construites que personne ne cite par ces petits numeros : la
+premiere dette de la Campagne Zero, nommee), les numeros ambigus
+d'avant la numerotation continue en section dediee (la lecon G4 :
+cinq blocs portent le (1), leur preuve se lie par le titre, les compter
+en dette serait faux), et UN module sans loi : abschluss, qu'aucune
+citation du Wortlaut ne touche — le code sans loi, nomme.
+
+Piece C2, le lignage des chiffres : ETAT DES LIEUX, pas de construction
+neuve, et c'est motive. Le registre DATA-LINEAGE de la campagne est
+riche et prouve (plus de vingt faits d'argent avec autorite unique,
+ecrivains, consommateurs et preuves d'ecran — les n230, n231, n240 y
+sont soldes) ; des surfaces exemplaires existent deja (la provenance du
+taux au title, les lignes depliees de geldLinie, l'abschlussVermerk
+dans chaque fichier exporte). La GENERALISATION « sur tout montant, un
+geste deplie sa genealogie » est du travail de Campagne, Revier par
+Revier : la batterie du chapitre 18 la porte, et inventer un widget
+global sans decision de design serait une porte de trop.
+
+Piece C3, les questions chiffrees. VIVANT, banc au vert. Le format et
+son GARDE (scripts/v10/loi/frage.mjs) : une question nait par --neu
+avec ses clauses lues verbatim a la source ; --pruefe refuse la
+question nue — membre manquant, preference glissee, branche unique,
+clause infidele a la source, prix absent sans aveu date. Le prix se
+mesure (banc, simulation de l'Einsatzsteuerung — la machine existe,
+simulationAnlegen, listes d'actions a peremption —, differentiel
+d'ecran) ; le garde ne verifie pas la verite du chiffre, il verifie
+qu'aucune question ne part nue.
+
+Reste : la phase D — le Confronteur, le Vigile, le Juge, l'Executeur
+borne, dans cet ordre.
+

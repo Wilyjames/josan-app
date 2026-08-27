@@ -1,0 +1,87 @@
+// ============================================================
+//  V10 · PHASE C — LA LOI VIVANTE, SOUS BANC (concept 7.1 et 7.3).
+//
+//  C1, le Wortlaut compile : la couverture est un CALCUL — le compte
+//  des entrees colle a la source, les numeros ambigus d'avant la
+//  numerotation continue (lecon G4) ont leur section et ne comptent
+//  jamais en dette, une entree connue retrouve son code.
+//  C3, les questions chiffrees : le garde refuse la question nue —
+//  membres manquants, preference, branche unique, clause infidele.
+// ============================================================
+import { describe, it, expect, afterAll } from "vitest";
+import { readFileSync, writeFileSync, rmSync, mkdirSync, existsSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { wortlautEintraege, zitateImCode, kompiliere }
+  from "../../scripts/v10/loi/wortlaut-abdeckung.mjs";
+import { pruefeFragen } from "../../scripts/v10/loi/frage.mjs";
+
+const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+const FRAGEN = join(RACINE, "docs", "AUTOPILOT", "V10", "FRAGEN");
+const BANC_FRAGE = join(FRAGEN, "QBANC.md");
+
+afterAll(() => { try { rmSync(BANC_FRAGE, { force: true }); } catch { } });
+
+describe("v10 · C1 — la couverture est un calcul, pas un registre a la main", () => {
+  it("① le compte des entrees colle a la source, marque par marque", () => {
+    const eintraege = wortlautEintraege();
+    const source = readFileSync(join(RACINE, "docs", "ANFORDERUNGEN-WORTLAUT.md"), "utf8");
+    const marques = (source.match(/\[→ \(\d+\)/g) || []).length;
+    expect(eintraege.length).toBe(marques);
+    expect(eintraege.length).toBeGreaterThanOrEqual(163);
+  });
+
+  it("② une entree connue retrouve le code qui la porte", () => {
+    const code = zitateImCode();
+    expect([...(code.get(172) || [])].some((f) => f.includes("material"))).toBe(true);
+    expect([...(code.get(168) || [])].some((f) => f.includes("unterkunft"))).toBe(true);
+  });
+
+  it("③ la compilation ecrit le document, nomme la dette et les ambigus separement", () => {
+    const r = kompiliere();
+    const doc = readFileSync(join(RACINE, "docs", "AUTOPILOT", "V10", "WORTLAUT-ABDECKUNG.md"), "utf8");
+    expect(doc).toContain("## Les regles sans preuve");
+    expect(doc).toContain("## Les numeros ambigus par construction (lecon G4)");
+    expect(doc).toContain("## Le code sans loi");
+    // La dette est petite et NOMMEE — jamais un compte muet.
+    expect(r.ohneBeweis).toBeLessThan(10);
+  });
+});
+
+describe("v10 · C3 — le garde des questions chiffrees", () => {
+  it("④ une question nue est refusee : membres, branches, preference, clause infidele", () => {
+    mkdirSync(FRAGEN, { recursive: true });
+    writeFileSync(BANC_FRAGE, `# QBANC — banc
+
+ETAT : OUVERTE
+
+## Les clauses, verbatim
+
+[→ (172) UN TEXTE QUI N'EST PAS CELUI DE LA SOURCE
+
+## La mesure
+
+rien
+
+## Les branches
+
+(a) seule branche — et je recommande celle-ci.
+
+## Le prix de chaque branche
+
+(le silence)
+`, "utf8");
+    const r = pruefeFragen();
+    const miennes = r.fautes.filter((f) => f.startsWith("QBANC.md"));
+    expect(miennes.some((f) => f.includes("preference"))).toBe(true);
+    expect(miennes.some((f) => f.includes("moins de deux branches"))).toBe(true);
+    expect(miennes.some((f) => f.includes("ne correspond pas mot pour mot"))).toBe(true);
+    expect(miennes.some((f) => f.includes("prix"))).toBe(true);
+  });
+
+  it("⑤ sans dossier de questions, le garde rend zero faute — jamais une invention", () => {
+    rmSync(BANC_FRAGE, { force: true });
+    const r = pruefeFragen();
+    expect(r.fautes.filter((f) => f.startsWith("QBANC"))).toHaveLength(0);
+  });
+});

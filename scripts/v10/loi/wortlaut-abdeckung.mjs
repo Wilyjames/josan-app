@@ -1,0 +1,159 @@
+// ============================================================
+//  V10 · LE WORTLAUT COMPILE (concept 7.1) — la couverture CALCULEE.
+//
+//  « Chaque entree du Wortlaut est liee mecaniquement a ses preuves.
+//  La couverture cesse d'etre un registre tenu a la main : elle est
+//  calculee. Une regle sans preuve est visible immediatement ; un code
+//  qu'aucune regle ne couvre aussi. »
+//
+//  Zero token, zero jugement : le programme ENUMERE. Trois sources de
+//  preuve par entree [→ (n) du Wortlaut :
+//   · les bancs et le code livre qui citent « Wortlaut n » (git grep src) ;
+//   · le Revier qui revendique l'entree a la table de repartition ;
+//   · les dossiers de Reviere qui la citent.
+//  Et l'autre sens : les modules de src/modules qu'AUCUNE citation du
+//  Wortlaut ne touche — le code sans loi, nomme, jamais tu.
+//
+//  Usage : node scripts/v10/loi/wortlaut-abdeckung.mjs
+//  Sortie : docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md
+// ============================================================
+
+import { readFileSync, writeFileSync, readdirSync } from "node:fs";
+import { execSync } from "node:child_process";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ici = dirname(fileURLToPath(import.meta.url));
+const repo = join(ici, "..", "..", "..");
+const lire = (p) => readFileSync(join(repo, p), "utf8");
+
+// ---- les entrees du Wortlaut, par leurs marques ----
+export function wortlautEintraege() {
+  const s = lire("docs/ANFORDERUNGEN-WORTLAUT.md");
+  const aus = [];
+  const re = /\[→ \((\d+)\)\s*([^\n]{0,90})/g;
+  let m;
+  while ((m = re.exec(s))) aus.push({ n: +m[1], titel: m[2].replace(/\s+/g, " ").trim() });
+  return aus.sort((a, b) => a.n - b.n);
+}
+
+// ---- les citations « Wortlaut n » dans le code livre, en UNE passe ----
+export function zitateImCode() {
+  let brut = "";
+  try {
+    brut = execSync('git grep -o -E "Wortlaut (n[°o] ?)?[0-9]{1,3}" -- src', { cwd: repo, encoding: "utf8" });
+  } catch { /* zero */ }
+  const je = new Map();
+  for (const ligne of brut.split("\n").filter(Boolean)) {
+    const [datei, fund] = [ligne.slice(0, ligne.indexOf(":")), ligne.slice(ligne.indexOf(":") + 1)];
+    const n = +(fund.match(/(\d+)/) || [])[1];
+    if (!n) continue;
+    if (!je.has(n)) je.set(n, new Set());
+    je.get(n).add(datei);
+  }
+  return je;
+}
+
+// ---- les citations dans les dossiers de Reviere ----
+export function zitateInDossiers() {
+  const dd = join(repo, "docs", "AUTOPILOT", "V10", "DOSSIERS");
+  const je = new Map();
+  for (const f of readdirSync(dd)) {
+    if (!f.endsWith(".md")) continue;
+    const t = readFileSync(join(dd, f), "utf8");
+    for (const m of t.matchAll(/Wortlaut\s+(?:n[°o]\s*)?(\d{1,3})/g)) {
+      const n = +m[1];
+      if (!je.has(n)) je.set(n, new Set());
+      je.get(n).add(f.replace(".md", ""));
+    }
+  }
+  return je;
+}
+
+// ---- le code sans loi : les modules qu'aucune citation ne touche ----
+export function moduleOhneGesetz() {
+  const racine = join(repo, "src", "modules");
+  const aus = [];
+  for (const mod of readdirSync(racine, { withFileTypes: true })) {
+    if (!mod.isDirectory()) continue;
+    let brut = "";
+    try {
+      brut = execSync(`git grep -l "Wortlaut" -- "src/modules/${mod.name}"`, { cwd: repo, encoding: "utf8" });
+    } catch { /* zero */ }
+    if (!brut.trim()) aus.push(mod.name);
+  }
+  return aus;
+}
+
+export function kompiliere() {
+  const eintraege = wortlautEintraege();
+  const code = zitateImCode();
+  const dossiers = zitateInDossiers();
+  const zuteilung = JSON.parse(lire("docs/AUTOPILOT/V10/ZUTEILUNG.json")).wortlaut || {};
+
+  // LES NUMEROS AMBIGUS PAR CONSTRUCTION (lecon du garde G4, 28.08) :
+  // avant la numerotation continue, plusieurs blocs portaient le meme
+  // petit numero (cinq blocs disent « (1) »). Une citation « Wortlaut 1 »
+  // ne designerait RIEN d'unique : ces entrees ne se couvrent pas par le
+  // numero mais par leur TITRE, dans les dossiers de Reviere. Les compter
+  // en dette serait faux ; les taire le serait aussi : section dediee.
+  const parNummer = new Map();
+  for (const e of eintraege) parNummer.set(e.n, (parNummer.get(e.n) || 0) + 1);
+  const zeilen = [];
+  const ohneBeweis = [];
+  const mehrdeutig = [];
+  for (const e of eintraege) {
+    if (parNummer.get(e.n) > 1) { mehrdeutig.push(e); continue; }
+    const c = code.get(e.n) || new Set();
+    const d = dossiers.get(e.n) || new Set();
+    const r = zuteilung[String(e.n)] || "";
+    const beweise = c.size + d.size;
+    if (!beweise && !r) ohneBeweis.push(e);
+    zeilen.push(`| ${e.n} | ${e.titel.replace(/\|/g, "/")} | ${r || "—"} | ${c.size} | ${d.size ? [...d].join(" ") : "—"} |`);
+  }
+
+  const nackt = moduleOhneGesetz();
+  const doc = `# WORTLAUT-ABDECKUNG — la couverture CALCULEE (concept 7.1)
+
+Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
+main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
+Compile le ${new Date().toISOString().slice(0, 16).replace("T", " ")}.
+
+## Le compte
+
+${eintraege.length} entrees marquees dans le Wortlaut, dont ${mehrdeutig.length} aux numeros
+ambigus d'avant la numerotation continue (section dediee). Sur les
+autres, ${eintraege.length - mehrdeutig.length - ohneBeweis.length} portent au moins une preuve (citation au code
+livre, Revier a la table, dossier) ; ${ohneBeweis.length} n'en portent AUCUNE : la
+premiere dette de la Campagne Zero, listee ci-dessous.
+
+## Les regles sans preuve
+
+${ohneBeweis.length ? ohneBeweis.map((e) => `${e.n} : ${e.titel}`).join("\n") : "(aucune)"}
+
+## Les numeros ambigus par construction (lecon G4)
+
+Leur preuve se lie par le TITRE dans les dossiers, jamais par le numero.
+
+${mehrdeutig.map((e) => `(${e.n}) ${e.titel}`).join("\n")}
+
+## Le code sans loi
+
+Modules de src/modules sans UNE citation du Wortlaut :
+${nackt.length ? nackt.join(", ") : "(aucun)"}
+
+## La table, entree par entree
+
+| n | titre (tronque) | Revier | fichiers de code | dossiers |
+|---|---|---|---|---|
+${zeilen.join("\n")}
+`;
+  writeFileSync(join(repo, "docs", "AUTOPILOT", "V10", "WORTLAUT-ABDECKUNG.md"), doc, "utf8");
+  return { eintraege: eintraege.length, ohneBeweis: ohneBeweis.length, moduleOhneGesetz: nackt };
+}
+
+if (process.argv[1] && process.argv[1].endsWith("wortlaut-abdeckung.mjs")) {
+  const r = kompiliere();
+  console.log(`ABDECKUNG: ${r.eintraege} entrees, ${r.ohneBeweis} sans preuve, `
+    + `${r.moduleOhneGesetz.length} module(s) sans loi (${r.moduleOhneGesetz.join(", ") || "aucun"}).`);
+}
