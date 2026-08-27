@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-08-27T21:57:45.488Z",
+  "joue_le": "2026-08-27T22:53:31.413Z",
   "base": "https://josan-cockpit.de",
   "mode": "PRODUKTION",
   "sondes": [
@@ -321,7 +321,7 @@
       "mesures": {
         "chemin_servi": "/lohn",
         "montants_a_l_ecran": 0,
-        "bundle": "index-DDUfK5Tr.js",
+        "bundle": "index-Dg2RPJzZ.js",
         "projet": "https://uvtruhrykxkvjutbzkup.supabase.co",
         "lecture_state_lohn": 401,
         "lecture_state_lohnabschluss": 401,
@@ -506,10 +506,10 @@
         }
       ],
       "mesures": {
-        "bundle": "index-DDUfK5Tr.js",
+        "bundle": "index-Dg2RPJzZ.js",
         "projet": "https://uvtruhrykxkvjutbzkup.supabase.co",
         "statik_chunks": 56,
-        "statik_octets": 4934773,
+        "statik_octets": 4935439,
         "statik_carte_des_sources": "200 pas une carte",
         "statik_secrets_dans_le_bundle": "aucun",
         "tables_interrogees": 62,

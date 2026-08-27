@@ -91,6 +91,36 @@ function ladeCsv(name, text) {
   URL.revokeObjectURL(url);
 }
 
+// ============================================================
+//  28.08 · DEFAUT n°378 (R01 · A13, LA TRACE) — UN EXPORT NE LAISSAIT NI
+//  QUI NI QUAND.
+//
+//  Le Wortlaut de A13 promet la meme chose aux deux gestes : « chaque
+//  reglage de paie change avec temoin ; CHAQUE EXPORT LAISSE QUI ET
+//  QUAND ». Le premier tenait depuis le n°226 (`spur()` / `journal()`,
+//  plus bas) ; le second, jamais : les portes d'export de ce fichier
+//  fabriquaient le fichier et s'arretaient la. Mesure en production
+//  (K-0039) : apres un clic sur le CSV du Lohn-Monat, AUCUNE des 146
+//  entrees du domaine « lohn » ne portait un export. Or c'est
+//  precisement le geste qui fait SORTIR la paie de l'app — vers le
+//  Steuerberater —, celui qu'un litige ou un audit interroge en premier.
+//
+//  UNE SEULE PORTE, comme `ladeCsv` juste au-dessus : les sept boutons
+//  d'export du module passent par ici, donc aucun ne peut redevenir muet
+//  en silence. Le temoin s'ecrit APRES la fabrication reussie du fichier
+//  (un export qui echoue n'a rien fait sortir), et il ne peut jamais
+//  retenir un fichier : le `catch` est vide, le journal n'est pas une
+//  porte (meme doctrine que `journal()`, n°226).
+//
+//  `ref` et non `details` (lecon n°129/n°136 : `ref` est le seul champ
+//  que l'afficheur rend) : le mois ou la periode, le fichier, et ce qui
+//  est parti — sans quoi la ligne dirait « un export » sans dire lequel.
+// ============================================================
+function exportSpur(art, ref) {
+  try { logEreignis({ domaene: "lohn", aktion: `export ${art}`, ref }); }
+  catch { /* le journal ne retient jamais un fichier deja parti */ }
+}
+
 // PeriodSwitch commun (Tag/Woche/Monat/Jahr + navigation) — PLAN-V2 §1.6.
 function verschiebe(anker, periode, richtung) {
   const d = new Date(anker);
@@ -267,7 +297,12 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // Abzüge et l'AUSZAHLUNG). Le nom produit est celui d'avant — c'est le
   // fichier de référence du Steuerberater ; c'est l'écran du BRUT qui a pris
   // un nom à lui, pas celui-ci.
-  const csv = () => { ladeCsv(lohnDateiname("Lohn", "monat", mk), csvMonat(resA, sd, abschlussSatz)); toast && toast(tt("Lohn-CSV exportiert")); };
+  const csv = () => {
+    const datei = lohnDateiname("Lohn", "monat", mk);
+    ladeCsv(datei, csvMonat(resA, sd, abschlussSatz));
+    exportSpur("csv", { modul: "Lohn-Monat", monat: mk, datei, mitarbeiter: resA.rows.length });
+    toast && toast(tt("Lohn-CSV exportiert"));
+  };
   const datev = () => {
     // V10 · SENTINELLE S3 (concept 6.3) — la paie au centime, en vivant :
     // au moment où le fichier du Steuerberater se fabrique, la somme des
@@ -281,7 +316,11 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
         meldeLohnDivergenz({ name: A.name, monat: mk, brutto: A.brutto,
           summeZeilen: jeMann[A.name] || 0, quelle: "csvDatev" });
     } catch { /* témoin */ }
-    ladeCsv(lohnDateiname("DATEV_Lohn", "monat", mk), csvDatev(resA, sd, abschlussSatz)); toast && toast(tt("DATEV-Export erstellt")); };
+    const datei = lohnDateiname("DATEV_Lohn", "monat", mk);
+    ladeCsv(datei, csvDatev(resA, sd, abschlussSatz));
+    exportSpur("datev", { modul: "Lohn-Monat", monat: mk, datei, mitarbeiter: resA.rows.length });
+    toast && toast(tt("DATEV-Export erstellt"));
+  };
 
   // --- Modèle commun PDF + Excel premium (gabarit navy/or, §11/§24) ---
   // n°113 : le gabarit porte les deux montants. Il est commun au PDF et à
@@ -321,6 +360,8 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
         ],
       });
       await erzeugePremiumPdf(dok);
+      exportSpur("pdf", { modul: "Lohn-Monat", monat: mk, datei: dateiName("Lohn", "pdf", mk),
+        mitarbeiter: resA.rows.length });
       toast && toast(tt("PDF exportiert"));
     } catch { toast && toast(tt("Export fehlgeschlagen")); }
   };
@@ -340,6 +381,8 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
             -resA.summe.abzuege, resA.summe.auszahlung],
         }],
       });
+      exportSpur("excel", { modul: "Lohn-Monat", monat: mk, datei: dateiName("Lohn", "xlsx", mk),
+        mitarbeiter: resA.rows.length });
       toast && toast(tt("Excel exportiert"));
     } catch { toast && toast(tt("Export fehlgeschlagen")); }
   };
@@ -596,7 +639,14 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
     [einsaetze, sd, konfig, ist, name, statusMap]
   );
 
-  const csv = () => { ladeCsv(`Josan_Verlauf_${name}_${periode}.csv`, csvVerlauf(verlauf)); toast && toast(tt("Verlauf-CSV exportiert")); };
+  const csv = () => {
+    const datei = `Josan_Verlauf_${name}_${periode}.csv`;
+    ladeCsv(datei, csvVerlauf(verlauf));
+    // n°378 : le meme temoin qu'au Lohn-Monat. Ce fichier-ci nomme UN homme :
+    // `ref` le porte, sinon la ligne ne dirait pas de qui la paie est sortie.
+    exportSpur("csv", { modul: "Mitarbeiter-Verlauf", mitarbeiter: name, zeitraum: periodenKey(anker, periode) });
+    toast && toast(tt("Verlauf-CSV exportiert"));
+  };
   // Bloc 29 (Wortlaut 50) : « ce PDF doit utiliser CE template » — le
   // téléchargement du Lohn d'un Mitarbeiter rend la Vorlage stricte
   // (Vorlage_Nachweis_leer.pdf), UNE page par mois tenu, chaîne AZK incluse.
@@ -633,6 +683,10 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
       const ns = nachweisReihe({ name, sd, einsaetze, kategorienVon, merk, maId: ma.id, monate, ist, bueroSoll });
       const { nachweisVerlaufPdfErzeugen } = await import("../nachweisPdf.js");
       await nachweisVerlaufPdfErzeugen(ns);
+      // n°378 : le document officiel remis a l'homme — il laisse QUI l'a
+      // edite, QUAND, pour QUI, et sur QUELS mois il porte.
+      exportSpur("pdf", { modul: "Nachweis-Vorlage", mitarbeiter: name,
+        monate: monate.join(", "), seiten: ns.length });
       toast && toast(tt("PDF (Vorlage) exportiert"));
     } catch (e) { toast && toast(tt((e && e.message) || "Export fehlgeschlagen"), "err"); }
   };
@@ -641,6 +695,8 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
     try {
       const dok = mitarbeiterVerlaufDokument({ name, periode, verlauf, detail: alleDetails, konfig });
       await erzeugePremiumPdf(dok);
+      exportSpur("pdf", { modul: "Mitarbeiter-Verlauf (Uebersicht)", mitarbeiter: name,
+        zeitraum: periodenKey(anker, periode) });
       toast && toast(tt("PDF exportiert"));
     } catch { toast && toast(tt("Export fehlgeschlagen")); }
   };

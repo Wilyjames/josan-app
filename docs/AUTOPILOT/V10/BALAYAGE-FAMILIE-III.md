@@ -139,10 +139,10 @@ déclencheur manquant.
 | src/modules/ln/components/RechnungAbgleich.jsx | 296 | Aus dem Rechnungsausgang automatisch erkannt (A-Nr. / Kunde). Bestätigen setzt die Rechnungs-Nr. am Kasten und |
 | src/modules/ln/components/RechnungAbgleich.jsx | 348 | Kein automatisches 1:1 möglich (stornierte Rechnung, Sammelrechnung über mehrere Baustellen, Gutschrift oder m |
 | src/modules/ln/components/RechnungAbgleich.jsx | 400 | Für diese Baustellen liegt (noch) keine Rechnung im Ausgang. Sobald sie erscheint, wird sie hier automatisch v |
-| src/modules/lohn/components/LohnBereich.jsx | 307 | LOHN-MONAT — AUTOMATISCH |
-| src/modules/lohn/components/LohnBereich.jsx | 356 | LOHN-MONAT — AUTOMATISCH |
-| src/modules/lohn/components/LohnBereich.jsx | 955 | AUTOMATISCHER LOHN — REGELN |
-| src/modules/lohn/components/LohnBereich.jsx | 986 | Std. = Standardsatz. Leere Funktions-Felder nutzen den Standardsatz. Grundlage des automatischen Lohns. |
+| src/modules/lohn/components/LohnBereich.jsx | 346 | LOHN-MONAT — AUTOMATISCH |
+| src/modules/lohn/components/LohnBereich.jsx | 399 | LOHN-MONAT — AUTOMATISCH |
+| src/modules/lohn/components/LohnBereich.jsx | 1011 | AUTOMATISCHER LOHN — REGELN |
+| src/modules/lohn/components/LohnBereich.jsx | 1042 | Std. = Standardsatz. Leere Funktions-Felder nutzen den Standardsatz. Grundlage des automatischen Lohns. |
 | src/modules/lohn/components/NachweisTab.jsx | 145 | AZK Vormonat ${ma.name} · ${monat} wieder automatisch (Kette) |
 | src/modules/lohn/components/NachweisTab.jsx | 234 | Kette automatisch: das NEU des Vormonats fließt hierher; eine Hand-Eingabe hat Vorrang; Feld leeren = zurück z |
 | src/modules/lohn/components/NachweisTab.jsx | 241 | automatisch |

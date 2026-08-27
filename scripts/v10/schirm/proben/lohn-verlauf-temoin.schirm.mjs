@@ -12,12 +12,14 @@
 //     Verlauf « grundlohn geaendert » avec vorher/nachher/mitarbeiter/
 //     acteur — puis le SOL RENDU laisse lui-même une seconde entrée.
 //
-//  2. UN EXPORT NE LAISSE RIEN (négatif, lecture + un export réel mais
-//     inoffensif — un export est une LECTURE en mémoire, doctrine A7) —
-//     `csv()`/`datev()`/`pdf()`/`excel()` de LOHN-MONAT — AUTOMATISCH
-//     (LohnBereich.jsx) n'appellent JAMAIS `logEreignis` : le Verlauf
-//     ne gagne aucune ligne après un export, alors que le Wortlaut de
-//     A13 promet « qui et quand ».
+//  2. UN EXPORT LAISSE QUI ET QUAND (positif depuis n°378 ; l'assertion
+//     était écrite à l'envers, verte sur le vide, jusqu'au 28.08 — cf.
+//     K-0039). Geste : un export réel mais inoffensif (un export est une
+//     LECTURE en mémoire, doctrine A7) sur LOHN-MONAT — AUTOMATISCH,
+//     puis relecture du Verlauf filtré sur le domaine « lohn ». Le
+//     Wortlaut de A13 promet « qui et quand » pour un export au même
+//     titre que pour un réglage : la sonde l'EXIGE désormais, et rougit
+//     tant qu'aucune entrée d'export ne porte l'acteur.
 //
 //  3. LA GRILLE ABSENZEN & LOHN N'A JAMAIS DE TÉMOIN (négatif, LECTURE
 //     SEULE — cette grille gouverne la paie de Mitarbeiter RÉELS,
@@ -254,7 +256,7 @@ export const probe = {
     }
 
     // ============================================================
-    //  2. UN EXPORT NE LAISSE RIEN — CSV du module Lohn-Monat
+    //  2. UN EXPORT LAISSE QUI ET QUAND — CSV du module Lohn-Monat
     // ============================================================
     const dossierDl = mkdtempSync(join(tmpdir(), "v10-a13-"));
     try {
@@ -284,9 +286,20 @@ export const probe = {
           await o.attendre(900);
           const apresExport = await liesEntrees(page);
           o.mesure("a13_verlauf_domaine_lohn_apres_export", apresExport);
-          const exportTrace = (apresExport || []).find((e) => /export|csv|datev/i.test(e.aktion));
-          o.ok(!exportTrace,
-            `AUCUNE entrée Verlauf, sur TOUT l'historique du domaine « lohn » (${(apresExport || []).length} entrées lues), ne porte un export CSV/DATEV — l'export ne laisse ni QUI ni QUAND, contrairement à la promesse de A13 — échantillon: ${JSON.stringify((apresExport || []).slice(0, 3))}`);
+          const exportTrace = (apresExport || []).find((e) => /export/i.test(e.aktion) && /csv/i.test(e.aktion));
+          o.ok(!!exportTrace,
+            `n°378 : le clic sur CSV laisse une entrée Verlauf « export csv » dans le domaine « lohn » (${(apresExport || []).length} entrées lues) — échantillon: ${JSON.stringify((apresExport || []).slice(0, 3))}`);
+          // « qui et quand », les deux mots du Wortlaut : l'entrée nomme un
+          // acteur réel (jamais « System ») et porte son horodatage.
+          if (exportTrace) {
+            o.mesure("a13_export_trace", exportTrace);
+            o.ok(/👤/.test(exportTrace.meta) && !/👤\s*System/i.test(exportTrace.meta),
+              `l'entrée d'export nomme QUI — lu: ${JSON.stringify(exportTrace.meta)}`);
+            o.ok(!!(exportTrace.zeit || "").trim(),
+              `l'entrée d'export porte QUAND — lu: ${JSON.stringify(exportTrace.zeit)}`);
+            o.ok(/2026-/.test(exportTrace.bezug || "") || /2026-/.test(exportTrace.meta || ""),
+              `l'entrée d'export dit QUEL MOIS est parti — lu: ${JSON.stringify(exportTrace.bezug)}`);
+          }
         }
       }
     } finally {
