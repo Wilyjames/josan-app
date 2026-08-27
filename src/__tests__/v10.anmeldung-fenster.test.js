@@ -60,3 +60,60 @@ describe("n°364 · la fenêtre sait dire si une session est née", () => {
     expect(sitzungImSpeicher([{ cle: "sb-x-auth-token", wert: null }])).toBe(false);
   });
 });
+
+// ============================================================
+//  V10 · n°368 — « VIVANTE » ÉTAIT UN MOT SANS SUJET ET SANS DATE.
+//
+//  Le n°364 avait appris qu'un profil n'est pas une session. Le tick du
+//  27.08 (clôture du n°367) a payé la marche suivante : à 13h27 le
+//  SCHIRM a écrit « profil : session VIVANTE » sur le profil de la
+//  campagne, et à 13h34 le MÊME instrument, sur le MÊME profil, écrivait
+//  « ABSENTE » — le stockage local était vide sur le disque. Le worker
+//  qui a lu le rapport en a conclu que la blocade Q19 était levée, et a
+//  dépensé sa mesure pour rien.
+//
+//  Le rapport ne pouvait pas trancher, et c'est ÇA le défaut : il notait
+//  l'état (« VIVANTE ») sans jamais noter DE QUOI il parlait — quel
+//  profil il avait lu, ni jusqu'à QUAND ce jeton valait quelque chose.
+//  Et la règle elle-même ne lisait que la PRÉSENCE d'un `access_token`
+//  non vide : un jeton mort depuis trois jours, sans `refresh_token`
+//  pour le relever, était compté comme une session vivante.
+//
+//  LA MARCHE : un jeton PÉRIMÉ et IRRÉCUPÉRABLE (aucun `refresh_token`)
+//  n'est pas une session — il ne peut plus en redevenir une. Un jeton
+//  périmé qui porte SON `refresh_token`, lui, en reste une : la
+//  bibliothèque le relève toute seule au premier appel. La distinction
+//  est le sujet du banc.
+// ============================================================
+const AUTREFOIS = Math.floor(Date.UTC(2020, 0, 1) / 1000);
+const PLUS_TARD = Math.floor(Date.UTC(2999, 0, 1) / 1000);
+
+const jetonDate = (expires_at, refresh_token) => JSON.stringify({
+  access_token: "ey.un.jeton", token_type: "bearer", expires_at, refresh_token,
+});
+
+describe("n°368 · un jeton mort n'est pas une session", () => {
+  it("jeton PÉRIMÉ et SANS refresh_token : PAS de session", () => {
+    expect(sitzungImSpeicher([
+      { cle: "sb-uvtruhrykxkvjutbzkup-auth-token", wert: jetonDate(AUTREFOIS, undefined) },
+    ])).toBe(false);
+  });
+
+  it("jeton PÉRIMÉ mais AVEC son refresh_token : session (la bibliothèque le relève)", () => {
+    expect(sitzungImSpeicher([
+      { cle: "sb-uvtruhrykxkvjutbzkup-auth-token", wert: jetonDate(AUTREFOIS, "r.frais") },
+    ])).toBe(true);
+  });
+
+  it("jeton encore valide : session, refresh_token ou pas", () => {
+    expect(sitzungImSpeicher([
+      { cle: "sb-uvtruhrykxkvjutbzkup-auth-token", wert: jetonDate(PLUS_TARD, undefined) },
+    ])).toBe(true);
+  });
+
+  it("aucune date d'expiration : on ne condamne pas ce qu'on ne sait pas lire", () => {
+    expect(sitzungImSpeicher([
+      { cle: "sb-uvtruhrykxkvjutbzkup-auth-token", wert: jeton("ey.sans.date") },
+    ])).toBe(true);
+  });
+});

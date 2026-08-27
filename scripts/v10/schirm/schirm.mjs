@@ -33,7 +33,7 @@ import { readdirSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import puppeteer from "puppeteer-core";
-import { chromePfad, serveurLocal, sitzungImSpeicher, speicherSchluessel, konsoleSortieren } from "../gemeinsam.mjs";
+import { chromePfad, serveurLocal, sitzungBefund, speicherSchluessel, konsoleSortieren } from "../gemeinsam.mjs";
 
 const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
@@ -71,15 +71,28 @@ try {
   // ============================================================
   let sitzungLebt = false;
   if (PROFIL) {
+    // n°368 : le rapport nommait l'état sans jamais nommer son sujet.
+    // Il porte desormais le PROFIL lu, l'échéance du jeton et le motif :
+    // « VIVANTE » et « ABSENTE » écrits le même jour sur deux lignes ne
+    // laissent plus le lecteur deviner s'il s'agit du même profil.
+    let befund = { lebt: false, motif: "profil illisible (la page n'a pas repondu)" };
     const sonde = await navigateur.newPage();
     try {
       await sonde.goto(BASE, { waitUntil: "domcontentloaded" });
       await new Promise((r) => setTimeout(r, 1200));
-      sitzungLebt = sitzungImSpeicher(await speicherSchluessel(sonde));
-    } catch { sitzungLebt = false; }
+      befund = sitzungBefund(await speicherSchluessel(sonde));
+    } catch (e) {
+      befund = { lebt: false, motif: `profil illisible : ${String(e).slice(0, 120)}` };
+    }
     await sonde.close();
+    sitzungLebt = !!befund.lebt;
     rapport.sitzung = sitzungLebt ? "VIVANTE" : "ABSENTE";
-    console.log(`  profil : session ${sitzungLebt ? "VIVANTE" : "ABSENTE"}`);
+    rapport.profil = PROFIL;
+    rapport.sitzung_befund = befund;
+    console.log(`  profil : ${PROFIL}`);
+    console.log(`  profil : session ${sitzungLebt ? "VIVANTE" : "ABSENTE"}`
+      + (befund.echeance ? ` (jeton jusqu'au ${befund.echeance})` : "")
+      + ` — ${befund.motif}`);
   }
 
   for (const f of fichiers) {

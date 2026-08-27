@@ -55,15 +55,65 @@ export async function serveurLocal(repo, base) {
 //  `cles` est une liste de { cle, wert } relevée dans la page.
 // ============================================================
 export function sitzungImSpeicher(cles) {
+  return !!sitzungBefund(cles).lebt;
+}
+
+// ============================================================
+//  n°368 · « VIVANTE » ÉTAIT UN MOT SANS SUJET ET SANS DATE.
+//
+//  Le n°364 lisait la PRÉSENCE d'un `access_token`, et s'arrêtait là.
+//  Un jeton périmé depuis trois jours passait donc pour une session.
+//  Le tick du 27.08 (clôture du n°367) a payé la marche : à 13h27
+//  l'instrument écrivait « profil : session VIVANTE » sur le profil de
+//  la campagne, à 13h34 « ABSENTE » sur le MÊME profil, et le rapport
+//  ne portait NI le profil lu NI la date du jeton — rien qui permette
+//  de trancher entre « il a expiré » et « ce n'était pas ce profil-là ».
+//  Le worker suivant y a lu que la blocade Q19 était levée, et a dépensé
+//  sa mesure pour rien.
+//
+//  LA RÈGLE, ET SA RETENUE. Un jeton périmé SANS `refresh_token` ne peut
+//  plus redevenir une session : c'est une absence, et elle se dit. Un
+//  jeton périmé QUI PORTE son `refresh_token` en reste une : la
+//  bibliothèque le relève d'elle-même au premier appel, et le condamner
+//  ferait rougir à faux un profil parfaitement utilisable. Un jeton SANS
+//  date d'expiration n'est pas condamné non plus : on ne condamne pas ce
+//  qu'on ne sait pas lire.
+//
+//  Le BEFUND (le constat) porte les faits que le rapport doit citer : la
+//  clé lue, l'échéance en clair, et s'il reste de quoi la relever. Un
+//  mot comme « VIVANTE » ne se réécrit plus sans son sujet ni sa date.
+// ============================================================
+export function sitzungBefund(cles, jetztMs = Date.now()) {
   for (const { cle, wert } of cles || []) {
     if (!cle || !/^sb-.+-auth-token$/.test(cle) || typeof wert !== "string") continue;
-    try {
-      const o = JSON.parse(wert);
-      const jeton = o && (o.access_token || (o.currentSession && o.currentSession.access_token));
-      if (typeof jeton === "string" && jeton.length > 0) return true;
-    } catch { /* contenu illisible : ce n'est pas une session */ }
+    let o;
+    try { o = JSON.parse(wert); } catch { continue; }
+    const s = (o && o.currentSession) || o;
+    const jeton = s && s.access_token;
+    if (typeof jeton !== "string" || jeton.length === 0) continue;
+
+    const echeanceS = Number(s.expires_at);
+    const lisible = Number.isFinite(echeanceS) && echeanceS > 0;
+    const echeance = lisible ? new Date(echeanceS * 1000).toISOString() : null;
+    const perime = lisible && echeanceS * 1000 <= jetztMs;
+    const relevable = typeof s.refresh_token === "string" && s.refresh_token.length > 0;
+
+    return {
+      lebt: !perime || relevable,
+      cle,
+      echeance,
+      perime,
+      relevable,
+      motif: !lisible ? "jeton sans date d'expiration : non condamne, faute de savoir la lire"
+        : !perime ? "jeton encore valide"
+          : relevable ? "jeton perime, mais son refresh_token permet de le relever"
+            : "jeton perime et AUCUN refresh_token : il ne peut plus redevenir une session",
+    };
   }
-  return false;
+  return {
+    lebt: false, cle: null, echeance: null, perime: false, relevable: false,
+    motif: "aucune cle sb-<ref>-auth-token portant un access_token non vide",
+  };
 }
 
 /** Relève les clés du stockage local d'une page, pour `sitzungImSpeicher`. */

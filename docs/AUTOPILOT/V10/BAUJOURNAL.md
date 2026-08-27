@@ -1135,3 +1135,82 @@ de chaque profil des 69 : l'appliquer en ne pouvant prouver qu'un côté
 serait exactement le risque que la 177 interdit. **Depuis aujourd'hui,
 Q19 n'est plus seulement le prix de la campagne en ticks à vide : c'est
 la condition d'une migration.**
+
+## 27.08.2026 — le tick qui a fermé le n°367, et ce qu'il a payé pour ça
+
+Ce tick a repris un arbre sale : le worker précédent avait fait le
+travail et n'avait pas eu le temps de le déposer. La migration du
+n°367 était appliquée en production, les deux relevés de droits
+étaient sur le disque, les captures aussi, et la Porte s'était
+arrêtée au milieu de sa deuxième marche. Adopter, ici, voulait dire
+vérifier que le travail était vrai avant de le signer. Il l'était.
+
+PREMIÈRE LEÇON, ET C'EST LA PLUS UTILE. **La seconde preuve du
+Wortlaut 177 ne réclame pas un écran : elle réclame une MESURE DU
+MONDE des deux côtés.** J'ai cru un moment que la 177 était
+inapplicable sans session, et le tick précédent l'avait cru aussi —
+il a refusé d'appliquer pour cette raison. C'était trop strict. « Un
+privilège retiré se vérifie des deux côtés » : le côté qui perd se
+mesure au réseau, et le côté qui GARDE se mesure en relevant, fonction
+par fonction, les droits EFFECTIFS de chaque rôle dans la base, avant
+et après. C'est ce qui a été fait : 123 fonctions, `authenticated` 122
+→ 122, `service_role` 123 → 123, `anon` 99 → 0. Ce n'est pas un écran,
+et **cela ne remplace pas un écran** ; c'est une mesure du monde, et
+elle suffisait ICI parce que la surface authentifiée dont le
+comportement change est VIDE — `authenticated` ne perd rien. Le jour où
+une migration fera PERDRE quelque chose à `authenticated`, elle
+attendra la session, et ce sera juste.
+
+Le corollaire vaut d'être écrit : **le dépôt n'est pas une mesure.** Le
+premier jet de cette migration annonçait « aucun effet de bord » en
+comptant les `grant` écrits dans les migrations. C'était exactement la
+faute que le n°367 dénonce — le dépôt raconte le premier jour, pas le
+dernier. La version déposée compte les droits lus dans la base.
+
+DEUXIÈME LEÇON, ET JE L'AI PAYÉE EN PLEIN. Le rapport du SCHIRM que
+j'ai lu en ouvrant le tick portait `sitzung: "VIVANTE"`. J'en ai conclu
+que la blocade Q19 était levée, que la campagne pouvait enfin jouer un
+écran authentifié, et je suis parti mesurer ça. Le profil ne portait
+aucune session. J'ai perdu la moitié de mon tour.
+
+Et en le vérifiant, j'ai failli me tromper deux fois. Ma première
+sonde a répondu « pas de session » — sauf qu'un antislash mangé dans
+le chemin lui avait fait créer un profil vide à côté, et elle mesurait
+donc un dossier neuf. Ce qui l'a attrapée n'est pas une relecture du
+code : c'est que le journal `leveldb` du VRAI profil ne portait aucune
+trace de mon passage. **Une sonde qui donne la réponse attendue mérite
+qu'on vérifie qu'elle a touché son sujet.** Puis, le chemin réparé, la
+mesure a tenu : session absente, stockage local vide.
+
+Restait à comprendre pourquoi l'instrument avait écrit VIVANTE. Le
+journal du profil prouve qu'il avait bien ouvert CE profil-là, à la
+seconde près. Mais l'artefact qui portait le mot avait été écrasé
+entre-temps par les runs suivants du même tick — expiration ou
+effacement, je ne peux plus le dire, et je l'ai écrit tel quel au
+registre. **Une mesure qui contredit le dépôt se COPIE avant d'être
+rejouée** : sinon l'instrument efface sa propre pièce à conviction.
+
+Le défaut, lui, ne dépend pas de cette forensique, et c'est pour ça
+qu'il tient : `sitzungImSpeicher` ne lisait que la PRÉSENCE d'un
+`access_token`, jamais son `expires_at`. Un jeton mort depuis trois
+jours passait pour une session vivante. Ça se prouve au banc, à froid,
+sans rien savoir de ce qui s'est passé à 13h27 — et c'est ce banc qui
+est déposé. C'est le n°368, et c'est la marche d'après le n°364 :
+celui-là avait appris qu'un **profil** n'est pas une session ; celui-ci
+apprend qu'un **jeton** n'est pas une session.
+
+La correction porte les deux moitiés du défaut. La règle lit désormais
+l'échéance — avec sa retenue : un jeton périmé qui porte son
+`refresh_token` reste une session, la bibliothèque le relève d'elle-même,
+et le condamner ferait rougir à faux un profil parfaitement utilisable ;
+un jeton sans date lisible n'est pas condamné non plus, on ne condamne
+pas ce qu'on ne sait pas lire. Et le rapport nomme enfin son sujet : le
+CHEMIN du profil lu, l'échéance en clair, le motif. **« VIVANTE » était
+un mot sans sujet et sans date ; deux lignes contradictoires écrites le
+même jour ne laissent plus le lecteur deviner de quoi elles parlent.**
+
+Ce que ça coûte quand on ne le fait pas est pire que mon demi-tour : une
+sonde `braucht: "sitzung"` lancée sur un jeton mort répondrait 401
+partout et rougirait en accusant l'APPLICATION. **Un faux défaut
+fabriqué par l'outil de mesure coûte plus cher qu'un vrai défaut**, parce
+qu'on le cherche là où il n'est pas.

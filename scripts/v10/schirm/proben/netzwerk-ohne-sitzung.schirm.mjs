@@ -27,17 +27,24 @@
 //  reste MESURÉ à chaque ronde et jamais gravé : `n366_etat` le dira de
 //  lui-même le jour où quelqu'un rouvrira la porte.
 //
-//  CE QU'ELLE A TROUVÉ ENSUITE, ET QUI EST OUVERT — n°367. La porte des
-//  tables s'est fermée ; celle des FONCTIONS ne s'est pas fermée avec
-//  elle, et ce n'est pas un oubli : `create function` accorde `execute`
-//  à PUBLIC, `anon` est membre de PUBLIC, et un `revoke … from anon` ne
-//  retire pas ce qu'un rôle tient par héritage. La clause 4 de la
-//  migration ci-dessus croyait le faire ; elle n'a rien retiré. Mesuré
-//  ici, sans session : six fonctions du schéma répondent — dont
-//  `ln_anfordern`, `security definer`, dont le corps fait `insert into
-//  leistungsnachweise`. Elle n'a pas refusé l'inconnu : elle a
-//  travaillé, et n'a rendu la main que parce que la sonde lui a donné
-//  l'UUID nul exprès.
+//  CE QU'ELLE A TROUVÉ ENSUITE — n°367, ET IL EST CLOS DEPUIS LE 27.08.
+//  La porte des tables s'était fermée ; celle des FONCTIONS ne s'était
+//  pas fermée avec elle, et ce n'était pas un oubli : `create function`
+//  accorde `execute` à PUBLIC, `anon` est membre de PUBLIC, et un
+//  `revoke … from anon` ne retire pas ce qu'un rôle tient par héritage.
+//  La clause 4 de la migration ci-dessus croyait le faire ; elle n'a
+//  rien retiré. Mesuré ici, sans session, à 09h38 : six fonctions du
+//  schéma répondaient — dont `ln_anfordern`, `security definer`, dont le
+//  corps fait `insert into leistungsnachweise`. Elle n'avait pas refusé
+//  l'inconnu : elle avait travaillé, et n'avait rendu la main que parce
+//  que la sonde lui avait donné l'UUID nul exprès.
+//  La migration `20260827140000_anon_execute_widerrufen.sql` a été
+//  appliquée à 12h10, et la sonde a mesuré la différence sur le même
+//  instrument et la même page : les six fonctions repartent en 401,
+//  code 42501, `permission denied for function` — `ln_anfordern`
+//  comprise, qui ne trouve plus le Schicht parce qu'elle n'entre plus
+//  du tout. Le verdict reste MESURÉ à chaque ronde et jamais gravé :
+//  `n367_etat` le dira de lui-même le jour où quelqu'un rouvrira.
 //
 //  L'INSERT, LUI, SE JOUE DÉSORMAIS — ET VOICI POURQUOI IL EST SÛR.
 //  Le tick précédent l'avait remis à plus tard, faute d'un filtre capable
@@ -226,7 +233,7 @@ const REFUSE = (s) => s === 401 || s === 403;
 export const probe = {
   nom: "netzwerk-ohne-sitzung",
   braucht: "oeffentlich",
-  origine: "R01 · A1 (les droits du lieu), branche anonyme élargie · n°366 (clos), n°367 (ouvert)",
+  origine: "R01 · A1 (les droits du lieu), branche anonyme élargie · n°366 (clos), n°367 (clos)",
   // Chaque refus HTTP fait écrire au navigateur une ligne rouge. Elles
   // sont la preuve, pas l'incident (doctrine n°365). Le compte exact, et
   // il se tient poste par poste — un plafond qu'on arrondit ne garde
@@ -241,16 +248,25 @@ export const probe = {
   //        ayant retenu la ligne. Il est donc attendu, pas toléré
   //   11 · la passe `count=planned` sur les onze tables de la matière
   //    4 · les quatre portes Edge à gardien JWT
-  //    1 · `ln_anfordern`, qui répond 400 avec SON message à elle
-  //   ── 160, mesurés le 27.08
-  //  ET CINQ DE PLUS LE JOUR OÙ LE n°367 SE FERMERA : les cinq fonctions
-  //  qui répondent aujourd'hui 200 repartiront en 401. Le plafond les
-  //  compte d'avance — sinon la sonde rougirait le jour de la bonne
-  //  nouvelle, ce qui est exactement la faute qu'un plafond doit éviter.
+  //    1 · l'appel RPC AUTONOME de `eigene_mitarbeiter_id`, celui qui
+  //        demande si anon peut exécuter quoi que ce soit. Il répondait
+  //        200 tant que le n°367 était ouvert, donc SANS ligne rouge ;
+  //        depuis qu'il est clos, il repart en 401 et en écrit une
+  //    6 · les six fonctions de la passe des fonctions, toutes en 401
+  //        `permission denied for function` depuis le 27.08
+  //   ── 166, mesurés le 27.08 APRÈS la fermeture du n°367
+  //  LE PLAFOND PRÉCÉDENT DISAIT 165, ET IL AVAIT TORT D'UNE LIGNE : il
+  //  avait prévu les cinq fonctions qui passeraient de 200 à 401, et
+  //  oublié que l'appel RPC autonome ci-dessus est un SEPTIÈME appel de
+  //  fonction, compté à part parce qu'il vit dans sa propre passe. La
+  //  sonde a donc rougi le jour de la bonne nouvelle — exactement la
+  //  faute qu'un plafond doit éviter. On ne le rallonge pas d'une marge
+  //  de confort : on le recompte poste par poste, et 62+22+60+11+4+1+6
+  //  fait 166. Une renonciation sans compte n'est plus une renonciation.
   konsoleErwartet: {
     muster: [/Failed to load resource.*status of 4(00|01|03)/],
     warum: "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait",
-    hoechstens: 165,
+    hoechstens: 166,
   },
   joue: async (page, o) => {
     await page.goto(o.base + "/", { waitUntil: "domcontentloaded" });
@@ -453,14 +469,19 @@ export const probe = {
     o.ok(ecrivante.statut !== 200,
       `ln_anfordern (security definer, elle écrit) n'aboutit pas pour un inconnu (lu: ${ecrivante.statut})`);
 
-    // ---------- n°367 · LA PORTE DES FONCTIONS EST RESTÉE OUVERTE ----------
+    // ---------- n°367 · LA PORTE DES FONCTIONS, FERMÉE LE 27.08 ----------
     // Le privilège d'EXÉCUTER n'a pas la même origine que celui de LIRE
     // une table. `create function` accorde `execute` à PUBLIC — et `anon`
     // est membre de PUBLIC. Un `revoke … from anon` ne retire donc RIEN :
     // il faut nommer PUBLIC. Le dépôt le savait pour vingt-quatre
     // fonctions, nommées une par une ; les cent autres ne l'ont jamais eu.
-    // Mesuré, jamais asserté, même doctrine que le n°366 : la correction
-    // est une migration que le moteur écrit et que Wilfrid applique.
+    // Mesuré, jamais asserté, même doctrine que le n°366 — et la mesure
+    // vaut dans les deux sens : elle a dit OUVERT tant qu'il l'était, et
+    // elle dit CLOS depuis que la migration est passée. Ce qu'elle ne
+    // dira jamais toute seule, c'est ce que `authenticated` a GARDÉ :
+    // cela ne se lit pas sans session, et se mesure dans la base
+    // (scripts/v10/rechte/funktionsrechte.ps1 — 122 droits effectifs
+    // avant, 122 après, pas une fonction perdue).
     const refusee = (x) => /permission denied/i.test(x.message || "") || x.statut === 404;
     const ouvertes367 = r.fonctions.filter((x) => !refusee(x)).map((x) => x.f);
     o.mesure("n367_fonctions_eprouvees", r.fonctions.length);

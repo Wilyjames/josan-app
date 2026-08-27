@@ -63,61 +63,140 @@
 --  Ces deux dernieres sont donc constatees AU DEPOT et pas au reseau, et
 --  leur motif est ecrit ici pour qu'il ne se perde pas.
 --
---  EFFET DE BORD ATTENDU : aucun. Verifie fonction par fonction avant
---  d'ecrire ce fichier : 79 des 80 fonctions appelables du schema portent
---  deja leur `grant execute … to authenticated, service_role` nominatif.
---  La 80e est `rolle_v2(text)`, que le client n'appelle jamais en RPC (elle
---  ne sert qu'a l'interieur du hook de jeton et d'un trigger, qui s'executent
---  sous leur proprietaire) — la clause 2 lui pose quand meme son grant
---  nominatif, pour qu'aucune fonction du schema ne dependent plus de PUBLIC.
+--  EFFET DE BORD : MESURE DANS LE MONDE, ET NON PLUS DEDUIT DU DEPOT.
+--  Le premier jet de ce fichier annoncait << aucun effet de bord >> en
+--  s'appuyant sur ce que les migrations ECRIVENT : 79 fonctions sur 80
+--  y portent un `grant … to authenticated, service_role`, et la 80e
+--  serait `rolle_v2(text)`. C'etait la faute meme que le n°367
+--  denonce — le depot raconte le premier jour, pas le dernier. Le tick
+--  du 27.08 a donc interroge la BASE DE PRODUCTION avant d'ecrire un
+--  seul octet (scripts/v10/rechte/funktionsrechte.ps1, en lecture
+--  seule ; releve docs/AUTOPILOT/V10/FUNKTIONSRECHTE-AVANT.json) :
 --
---  QUI L APPLIQUE, ET POURQUOI PAS CE TICK CI. Depuis le Wortlaut 177
---  (27.08, 11h41), c est le MOTEUR qui applique ses migrations : etat AVANT
---  mesure et ecrit au navigateur, application par la voie de la maison
---  (migration-supabase.ps1, sept portes), puis DEUX preuves -- la console de
---  production muette, et l application jouee a l ecran sur les surfaces
---  touchees. Ce tick a fait tout ce qu il pouvait faire : l etat AVANT est
---  mesure et ecrit (n367_etat = OUVERT, les six fonctions nommees avec leur
---  reponse), et le banc a blanc est VERT (MIGRATION_STATUS=DRYRUN_PRET, 1
---  migration en attente, photo 75 tables / 4867 lignes).
---  IL NE L A PAS APPLIQUEE, ET LE MOTIF EST LA 177 ELLE MEME : << un
---  privilege retire se verifie des DEUX cotes >>. Ce que anon PERD se mesure
---  sans session ; ce que authenticated GARDE se joue a l ecran de
---  l application, et le profil V10 ne porte aucun jeton (Q19). Or ce fichier
---  touche l EXECUTE de TOUTES les fonctions du schema, donc chaque ecran de
---  chaque profil des 69. L appliquer en ne pouvant prouver qu un cote serait
---  exactement le risque que la 177 a ete ecrite pour interdire.
---  LE TICK QUI AURA UNE SESSION L APPLIQUE ET LA CLOT EN QUELQUES MINUTES.
+--    123 fonctions dans le schema public ; PUBLIC en execute 99.
+--    Pour CHACUNE, le droit EFFECTIF de chaque role, et son droit
+--    NOMINAL lu dans `proacl`. La difference est exactement ce que le
+--    `revoke … from public` emportera :
+--      authenticated  122 effectifs / 122 nominaux → PERD 0
+--      service_role   123 effectifs / 123 nominaux → PERD 0
+--      anon            99 effectifs /   0 nominaux → PERD 99  (le but)
+--      supabase_auth_admin 100 effectifs / 1 nominal → perd 99, et
+--        n'en a besoin d'AUCUNE (voir plus bas).
+--    `rolle_v2(text)`, la << 80e >>, porte deja ses deux grants
+--    nominatifs dans le monde : la clause 1 ci-dessous ne fait donc
+--    rien. Elle reste, en ceinture, et ce commentaire dit qu'elle est
+--    sans effet plutot que de laisser croire qu'elle repare quelque
+--    chose.
+--
+--  LA PASSE DES ROLES, PARCE QU'UNE BASE SUPABASE N'EN PORTE PAS QUATRE.
+--  Nommer d'avance les roles a verifier, c'est parier. Les treize roles
+--  non-`pg_` de la base ont donc ete balayes : douze non-superutilisateurs
+--  perdraient les 99 fonctions (anon, authenticator, dashboard_user,
+--  pgbouncer, cli_login_postgres, supabase_auth_admin, supabase_etl_admin,
+--  supabase_privileged_role, supabase_read_only_user,
+--  supabase_realtime_admin, supabase_replication_admin,
+--  supabase_storage_admin). Aucun n'en execute une seule, et le motif
+--  est mesure pour les deux seuls qui auraient pu :
+--    · `authenticator` — c'est le role par lequel PostgREST se connecte
+--      avant de prendre celui du porteur du jeton. Il n'appellerait une
+--      fonction du schema que par un crochet `pgrst.db_pre_request` ;
+--      `pg_roles.rolconfig` a ete lu : il n'en porte AUCUN.
+--    · `supabase_auth_admin` — c'est lui qui execute le hook de jeton, et
+--      le hook n'est PAS `security definer` : son corps tourne avec les
+--      droits de ce role. Le corps DEPLOYE a ete lu dans `pg_proc.prosrc`
+--      (jamais dans le depot) : il ne fait qu'un `select rolle from
+--      public.profiles`, et n'appelle aucune fonction du schema. Son
+--      `execute` sur `custom_access_token_hook(jsonb)` est NOMINAL depuis
+--      le p9f : il survit au revoke. La connexion des 69 ne tient donc a
+--      rien de ce que cette migration retire.
+--
+--  LE PIEGE QUE LA MESURE A DECOUVERT, ET QUE LA CLAUSE 2 DESAMORCE.
+--  Le depot porte DEUX corps de hook. Celui du p9g (24.07) appelle
+--  `public.rolle_v2(t.x)` pour deplier les droles ; celui du p9p, plus
+--  tardif, l'a repris et ne l'appelle plus — et c'est le p9p qui est
+--  deploye. La production tient donc, aujourd'hui, par le fait qu'une
+--  migration de repli a simplifie le hook. Le jour ou quelqu'un
+--  restaurerait le corps du p9g APRES ce revoke, `supabase_auth_admin`
+--  se verrait refuser `rolle_v2` et PLUS AUCUN compte non-Mitarbeiter ne
+--  pourrait se connecter. La clause 2 lui pose donc son grant nominatif :
+--  elle ne lui accorde rien qu'il n'ait deja (il le tient de PUBLIC a la
+--  seconde ou ces lignes s'executent), et elle retire ce piege de
+--  l'avenir.
+--
+--  QUI L APPLIQUE. Le Wortlaut 177 (27.08, 11h41) : c'est le MOTEUR.
+--  Etat AVANT mesure et ecrit au navigateur (n367_etat = OUVERT, les six
+--  fonctions nommees avec leur reponse) ET dans la base
+--  (FUNKTIONSRECHTE-AVANT.json). Application par la voie de la maison.
+--  Puis les deux preuves, des DEUX cotes :
+--    · CE QUI DOIT PERDRE A PERDU : la sonde `netzwerk-ohne-sitzung`
+--      rejouee en production, sans session, sur la meme page et le meme
+--      instrument. Les six fonctions doivent repasser en refus.
+--    · CE QUI DOIT GARDER A GARDE : le compte des droits EFFECTIFS de
+--      `authenticated` et `service_role`, relu apres coup, doit etre
+--      IDENTIQUE (122 et 123). C'est la mesure du monde, pas une lecture
+--      de fichier — et la seule assertion possible sans session, la Q19
+--      restant ouverte et le profil V10 ne portant aucun jeton.
+--  RESERVE, NOMMEE : aucun ecran AUTHENTIFIE n'a pu etre joue ce tick.
+--  Ce que cela laisse ou non de trou est mesure, pas suppose : la
+--  surface authentifiee dont le comportement CHANGE est vide, parce que
+--  `authenticated` ne perd aucune des 122 fonctions qu'il execute. Ce
+--  qui change est la surface ANONYME, et elle, se joue a l'ecran.
 -- ============================================================================
 
--- 1) La 80e fonction recoit son grant nominatif AVANT qu'on retire PUBLIC :
---    dans cet ordre, aucune seconde ne passe sans droit.
+-- 1) CEINTURE, ET LE COMMENTAIRE DIT QU'ELLE NE SERRE RIEN. La mesure du
+--    monde (voir l'en-tete) rend `rolle_v2(text)` deja nominative pour
+--    `authenticated` et `service_role`. Cette ligne est donc sans effet
+--    aujourd'hui ; elle reste parce qu'elle ne coute rien et qu'elle
+--    tiendrait si un jour la fonction etait recreee sans ses grants.
 grant execute on function public.rolle_v2(text) to authenticated, service_role;
 
--- 2) Retirer a PUBLIC — donc a `anon`, et a tout role futur qui en herite —
+-- 2) LE PIEGE DE DEMAIN, DESAMORCE AVANT D'ETRE POSE. Le hook de jeton
+--    n'est pas `security definer` : il s'execute avec les droits de
+--    `supabase_auth_admin`. Le corps DEPLOYE (celui du p9p) n'appelle
+--    aucune fonction du schema, et la connexion des 69 ne tient donc a
+--    rien de ce que la clause 3 retire — cela a ete lu dans
+--    `pg_proc.prosrc`, pas dans le depot. Mais le depot porte AUSSI le
+--    corps du p9g, qui appelle `public.rolle_v2(t.x)` : le jour ou il
+--    reviendrait, apres le revoke, plus aucun compte non-Mitarbeiter ne
+--    pourrait se connecter. On pose donc le grant nominatif MAINTENANT.
+--    Il n'accorde rien de neuf : a la seconde ou cette ligne s'execute,
+--    le role tient deja ce droit de PUBLIC.
+--    Le `do` et son exception sont l'idiome de la maison (p9f, p9g) :
+--    sur le Postgres en memoire du banc, `supabase_auth_admin` n'existe
+--    pas, et son absence ne doit pas faire rougir la migration.
+do $$
+begin
+  grant execute on function public.rolle_v2(text) to supabase_auth_admin;
+exception when undefined_object then null;
+end $$;
+
+-- 3) Retirer a PUBLIC — donc a `anon`, et a tout role futur qui en herite —
 --    le droit d'executer quoi que ce soit dans le schema public. C'est la
 --    clause que le 20260827120000 avait ecrite contre `anon` seul, et qui
 --    pour cette raison n'avait rien retire.
 revoke execute on all functions in schema public from public;
 revoke execute on all functions in schema public from anon;
 
--- 3) LA LIGNE QUI PROTEGE L'AVENIR, et c'est la meme lecon qu'au n°366 :
+-- 4) LA LIGNE QUI PROTEGE L'AVENIR, et c'est la meme lecon qu'au n°366 :
 --    sans elle, la PROCHAINE fonction creee dans public rouvrirait le trou
 --    toute seule, en silence, par le simple defaut de `create function`.
+--    SON PRIX, NOMME : une fonction creee plus tard sans `grant execute …
+--    to authenticated` sera morte pour le client. C'est un echec BRUYANT,
+--    a l'ecran, et c'est exactement ce qu'on prefere a une porte ouverte
+--    en silence.
 alter default privileges in schema public revoke execute on functions from public;
 alter default privileges in schema public revoke execute on functions from anon;
 
---    RESERVE HONNETE, NOMMEE PARCE QU'ELLE N'A PAS PU ETRE MESUREE DU
---    DEHORS : deux fonctions n'ont leur grant nominatif que pour
---    `authenticated` — `app_state_ist_lohn(text)` et `app_state_lesbar(text)`,
---    les deux portes que la policy de lecture du Lohn consulte. Pour
---    `service_role`, qui contourne la RLS et ne les evalue donc jamais, elles
---    ne devraient pas manquer ; la clause ci-dessous le pose quand meme, pour
---    que la question ne se repose plus.
+-- 5) Les deux portes que la policy de lecture du Lohn consulte,
+--    `app_state_ist_lohn(text)` et `app_state_lesbar(text)`, portent deja
+--    leurs deux grants nominatifs dans le monde (mesure : service_role
+--    detient 123 droits nominatifs sur 123 fonctions). Ces deux lignes
+--    sont donc, elles aussi, sans effet — et elles restent pour que la
+--    question ne se repose plus a la lecture du fichier.
 grant execute on function public.app_state_ist_lohn(text) to service_role;
 grant execute on function public.app_state_lesbar(text)  to service_role;
 
--- 4) `authenticated` et `service_role` ne sont pas touches : leurs droits
---    sont nominatifs depuis le premier jour, et c'est la RLS qui fait
---    autorite pour eux. Cette migration ne parle que de ce que PUBLIC
---    donnait sans que personne ne l'ait accorde.
+-- 6) `authenticated` et `service_role` ne sont pas touches, et ce n'est
+--    plus une croyance : 122 droits effectifs sur 122 nominaux pour l'un,
+--    123 sur 123 pour l'autre. Cette migration ne parle que de ce que
+--    PUBLIC donnait sans que personne ne l'ait accorde.
