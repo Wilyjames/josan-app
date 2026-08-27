@@ -1,6 +1,6 @@
 {
-  "joue_le": "2026-08-27T00:36:38.448Z",
-  "mode": "CONTROLE",
+  "joue_le": "2026-08-27T00:44:43.282Z",
+  "mode": "DEPLOY",
   "etapes": [
     {
       "nom": "P1 eslint (code livré)",
@@ -14,7 +14,7 @@
       "ok": true,
       "exit": 0,
       "duree_s": 96,
-      "queue": " RUN  v4.1.10 C:/Users/wilfr/josan-app\n Test Files  600 passed (600)\n      Tests  9200 passed (9200)\n   Start at  02:37:36\n   Duration  93.97s (transform 22.16s, setup 0ms, import 166.40s, tests 46.08s, environment 97ms)"
+      "queue": " RUN  v4.1.10 C:/Users/wilfr/josan-app\n Test Files  600 passed (600)\n      Tests  9200 passed (9200)\n   Start at  02:45:41\n   Duration  94.25s (transform 17.47s, setup 0ms, import 167.67s, tests 45.06s, environment 96ms)"
     },
     {
       "nom": "P3 build",
@@ -36,6 +36,27 @@
       "exit": 0,
       "duree_s": 5,
       "queue": "  vert  anmeldung-sprachen  15/15 assertions\nSCHIRM: VERT (LOKAL). Rapport: docs/AUTOPILOT/V10/SCHIRM-LETZTER-LAUF.json"
+    },
+    {
+      "nom": "P6a deploy-guard",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 0,
+      "queue": "✓ Build vérifié : il parle à uvtruhrykxkvjutbzkup.supabase.co — cohérent avec « produktion » (josan-app)."
+    },
+    {
+      "nom": "P6b wrangler deploy",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 30,
+      "queue": "🌀 Starting asset upload...\nNo updated asset files to upload. Proceeding with deployment...\nTotal Upload: 0.35 KiB / gzip: 0.26 KiB\nUploaded josan-app (8.76 sec)\nDeployed josan-app triggers (6.95 sec)\n  josan-cockpit.de (custom domain)\n  www.josan-cockpit.de (custom domain)\nCurrent Version ID: 25313bb8-87d9-4d6f-bb1d-6f2cdaf32ec2"
+    },
+    {
+      "nom": "P7 SCHIRM (verdict production)",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 5,
+      "queue": "  vert  anmeldung-sprachen  15/15 assertions\nSCHIRM: VERT (PRODUKTION). Rapport: docs/AUTOPILOT/V10/SCHIRM-LETZTER-LAUF.json"
     }
   ],
   "verdict": "VERTE"
