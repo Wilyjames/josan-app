@@ -169,6 +169,18 @@ registre comme Revier neuf ou comme extension d'un Revier existant, et
 le garde G5 le prouve.
 
 
+## 3ter. LE TRANSVERSAL DE BOUT EN BOUT (Wortlaut 176, 27.08)
+
+Décision de Wilfrid, verbatim dans l'entrée 176 : le transversal
+POUSSE le scénario plus loin — à travers TOUS les modules que ses
+effets touchent, jusqu'à la fin de la chaîne. Concrètement, dans
+chaque dossier : la section « transversal du lieu » gagne la POURSUITE
+DE CHAÎNE — après le scénario, le worker suit chaque nombre et chaque
+événement produits dans les modules voisins, écran par écran, jusqu'au
+bout (paie → Nachweis → AZK → clôture → statistique → notifications →
+Verlauf, pour R1). Une frontière nommée est une frontière TRAVERSÉE ;
+un module oublié dans la poursuite est un trou de test, à constater.
+
 ## 3bis. LA RÉPARTITION EST FAITE, ET SES CONVENTIONS
 
 Le 28.08, la table de répartition (ZUTEILUNG.json) a été remplie en

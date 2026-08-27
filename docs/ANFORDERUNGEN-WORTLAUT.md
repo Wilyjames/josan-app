@@ -3815,3 +3815,21 @@ ouvertes, après ré-explication.)
    les manquants. Le sol rendu continue de valoir pour tout le RESTE
    des semis (chantiers, plans, matériels de test) ; l'effectif de
    test, lui, ne se rend qu'à la fin de la campagne ou au Werksreset.]
+
+[→ (176) LE TRANSVERSAL POUSSE LE SCÉNARIO JUSQU'AU BOUT DE SES IMPACTS.
+   Décision de Wilfrid, 27.08.2026, verbatim : « la tranversalite doit
+   pouvoir pousser le scenario plus loin ,surtout sur tt les modules
+   qui sont impacter par tout le scenarion jusquala fin.. ».
+   LA RÈGLE : le transversal d'un Revier ne s'arrête JAMAIS à ses
+   propres clés. Chaque scénario joué est POUSSÉ à travers TOUS les
+   modules que ses effets touchent, jusqu'à la fin de la chaîne — et
+   le verdict se lit à l'écran de CHAQUE module traversé. Une
+   frontière ne se nomme plus seulement : elle se TRAVERSE. Exemple
+   fondateur, R1 : une heure jouée au Lohn se poursuit jusque dans le
+   Nachweis, l'AZK, le Monatsabschluss, la Statistik (Rentabilität),
+   les notifications et le Verlauf — le même fait, dit pareil à chaque
+   étape, au centime. La liste des modules impactés vient du scénario
+   lui-même (on suit où coulent les nombres et les événements), jamais
+   d'une supposition ; un module oublié dans la poursuite est un trou
+   de test, à constater. C'est l'esprit des chaînes U-xxx du test
+   final : jamais de découpage par module.]

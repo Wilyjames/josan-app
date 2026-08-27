@@ -25,6 +25,10 @@ LES SEPT GESTES DU TICK :
    la Verwaltung, donc planifiables. Verifie d'abord ceux qui existent,
    ne cree que les manquants, et ils RESTENT (pas d'effacement par
    tick). Le sol rendu vaut pour tout le reste des semis.
+   POURSUITE (Wortlaut 176) : le scenario se POUSSE ensuite a travers
+   TOUS les modules que ses effets touchent, jusqu'au bout de la
+   chaine — le meme fait, lu a l'ecran de chaque module traverse.
+   Une frontiere se traverse, jamais seulement se nomme.
 3. CONSTATER : chaque defaut neuf recoit son numero n<NNN> (la serie
    continue, jamais de zero). Un constat sans preuve d'ecran n'est pas
    un constat.
