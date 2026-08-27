@@ -62,6 +62,14 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
   });
 }
 
+// V10 · LA SENTINELLE S'ARME AU DÉMARRAGE (concept 6.3) : la fenêtre de
+// chargement s'ouvre, l'observateur d'écritures s'inscrit au crochet du
+// storage. Témoin partout (prod ET démo), jamais acteur, jamais bloquant.
+import { setzeSchreibBeobachter } from "./lib/storage.js";
+import { beobachteSchreiben, bewaffneLadewache } from "./lib/sentinelle.js";
+bewaffneLadewache();
+setzeSchreibBeobachter(beobachteSchreiben);
+
 // n°361 (l.254) — un onglet resté ouvert pendant un déploiement demande des
 // chunks qui n'existent plus (mesuré le 22.08 : 45 erreurs, écran mort
 // jusqu'au F5 de l'utilisateur). `vite:preloadError` est le fait exact ;

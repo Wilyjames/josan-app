@@ -13,6 +13,7 @@
 //  notes, charge, disponibilités) sont passées en argument au lieu d'être
 //  capturées par la fermeture du composant.
 // ============================================================
+import { meldePlanbarkeit } from "./sentinelle.js";
 import { slug, clean, namensSchluessel } from "./format.js";
 import { isoDay, dayDate } from "./dates.js";
 import { maByName, rateFor } from "./lohn.js";
@@ -426,6 +427,13 @@ export function kandidatenBefund(week, tag, ctx = {}, { funktion = null, adresse
       return (gruppe[sa] - gruppe[sb]) || (sa < sb ? -1 : sa > sb ? 1 : 0) || (a.i - b.i);
     })
     .map((x) => x.p);
+  // V10 · SENTINELLE S2 (concept 6.3) — le cas fondateur : un réglage
+  // strict et deux documents au coffre ont bloqué les 69 d'un coup,
+  // découvert des semaines trop tard. L'autorité que TOUS les écrans
+  // consultent est ici : si la porte écarte tout le monde, le témoin
+  // le constate au journal (jamais un blocage, jamais une correction).
+  meldePlanbarkeit({ gesperrt: lage.abgewiesen.length,
+    gesamt: lage.frei.length + lage.abgewiesen.length, quelle: "kandidatenBefund" });
   return {
     kandidaten: mitFilter,
     gefiltert: ohneFilter.length - mitFilter.length,

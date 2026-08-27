@@ -64,6 +64,11 @@ export const ZUSATZ_BACKUP_KEYS = [
   // Konzept Statistik 07.08 : décisions suivies (§K) et seuils réglables (§H).
   "state:statistik_entscheidungen", "state:statistik_wirtschaftregeln",
   "state:projekte", "state:nachtraege", "state:kundenkataloge",
+  // V10 · le journal de la Sentinelle (concept 6.3) : des CONSTATS, pas
+  // des réglages — la sauvegarde l'emporte (l'histoire fait partie de la
+  // photo), le reset le garde hors de STATE_KEYS comme les autres
+  // journaux : ce qu'un reset détruit ne change pas ici.
+  "state:sentinelle",
 ];
 
 /** Tout ce qu'une photo du KV doit emporter. */

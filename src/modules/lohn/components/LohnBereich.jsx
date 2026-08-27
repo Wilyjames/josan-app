@@ -15,6 +15,7 @@
 //  et que buildGeld) ; les conditions vivent dans stammdaten (édition via
 //  setStammdaten) — app = source unique. N'altère pas le Lohn v1.
 // ============================================================
+import { meldeLohnDivergenz } from "../../../lib/sentinelle.js";
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -59,7 +60,7 @@ import { MonatsAbschluss, abschlussPruefung, abschlussRepository } from "../../a
 import {
   PERIODEN, periodeLabel, periodenKey, periodenTitel,
   berechneLohnMonat, maVerlauf, maMonatDetail, monateVerfuegbar,
-  statusMapAlle, csvMonat, csvDatev, csvVerlauf, normLohnKonfig,
+  statusMapAlle, csvMonat, csvDatev, csvVerlauf, normLohnKonfig, datevZeilen,
   abzuegeJeMitarbeiter, mitAbzuegen, lohnZeitraum,
 } from "../logic.js";
 // §8.2 — le Prüfassistent alimente AUSSI le contrôle de clôture (08.08).
@@ -267,7 +268,20 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // fichier de référence du Steuerberater ; c'est l'écran du BRUT qui a pris
   // un nom à lui, pas celui-ci.
   const csv = () => { ladeCsv(lohnDateiname("Lohn", "monat", mk), csvMonat(resA, sd, abschlussSatz)); toast && toast(tt("Lohn-CSV exportiert")); };
-  const datev = () => { ladeCsv(lohnDateiname("DATEV_Lohn", "monat", mk), csvDatev(resA, sd, abschlussSatz)); toast && toast(tt("DATEV-Export erstellt")); };
+  const datev = () => {
+    // V10 · SENTINELLE S3 (concept 6.3) — la paie au centime, en vivant :
+    // au moment où le fichier du Steuerberater se fabrique, la somme des
+    // lignes de chaque homme est confrontée à son Brutto (doctrine du
+    // n°230 / TEST 48). Divergence → constat au journal ; l'export part
+    // quand même (le témoin n'est pas une porte).
+    try {
+      const jeMann = {};
+      for (const z of datevZeilen(resA, sd)) jeMann[z.name] = (jeMann[z.name] || 0) + z.betrag;
+      for (const A of resA.rows)
+        meldeLohnDivergenz({ name: A.name, monat: mk, brutto: A.brutto,
+          summeZeilen: jeMann[A.name] || 0, quelle: "csvDatev" });
+    } catch { /* témoin */ }
+    ladeCsv(lohnDateiname("DATEV_Lohn", "monat", mk), csvDatev(resA, sd, abschlussSatz)); toast && toast(tt("DATEV-Export erstellt")); };
 
   // --- Modèle commun PDF + Excel premium (gabarit navy/or, §11/§24) ---
   // n°113 : le gabarit porte les deux montants. Il est commun au PDF et à

@@ -1,20 +1,20 @@
 {
-  "joue_le": "2026-08-27T05:06:23.946Z",
+  "joue_le": "2026-08-27T05:27:30.034Z",
   "mode": "DEPLOY",
   "etapes": [
     {
       "nom": "P1 eslint (code livré)",
       "ok": true,
       "exit": 0,
-      "duree_s": 68,
+      "duree_s": 71,
       "queue": "[BABEL] Note: The code generator has deoptimised the styling of C:\\Users\\wilfr\\josan-app\\src\\legacy\\App.jsx as it exceeds the max of 500KB."
     },
     {
       "nom": "P2 vitest (suite complète)",
       "ok": true,
       "exit": 0,
-      "duree_s": 109,
-      "queue": " RUN  v4.1.10 C:/Users/wilfr/josan-app\n Test Files  614 passed (614)\n      Tests  9282 passed (9282)\n   Start at  07:07:34\n   Duration  106.08s (transform 26.54s, setup 0ms, import 195.30s, tests 47.41s, environment 103ms)"
+      "duree_s": 114,
+      "queue": " RUN  v4.1.10 C:/Users/wilfr/josan-app\n Test Files  616 passed (616)\n      Tests  9299 passed (9299)\n   Start at  07:28:43\n   Duration  111.45s (transform 23.53s, setup 0ms, import 199.71s, tests 54.22s, environment 110ms)"
     },
     {
       "nom": "P3 build",
@@ -27,7 +27,7 @@
       "nom": "P4 l'Œil (matrice vs référentiel)",
       "ok": true,
       "exit": 0,
-      "duree_s": 16,
+      "duree_s": 17,
       "queue": "OEIL: serveur deja a l'ecoute, il est reutilise.\n  vert  anmeldung.handy.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.handy.dunkel  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.tablette.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.tablette.dunkel  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.arbeitsplatz.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.arbeitsplatz.dunkel  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\nOEIL: VERT. Rapport: docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json"
     },
     {
@@ -48,8 +48,8 @@
       "nom": "P6b wrangler deploy",
       "ok": true,
       "exit": 0,
-      "duree_s": 27,
-      "queue": "🌀 Starting asset upload...\nNo updated asset files to upload. Proceeding with deployment...\nTotal Upload: 0.35 KiB / gzip: 0.26 KiB\nUploaded josan-app (9.97 sec)\nDeployed josan-app triggers (7.05 sec)\n  josan-cockpit.de (custom domain)\n  www.josan-cockpit.de (custom domain)\nCurrent Version ID: 04b403e8-055e-43ec-95ba-a861918852d0"
+      "duree_s": 31,
+      "queue": "Uploaded 39 of 39 assets\n✨ Success! Uploaded 39 files (53 already uploaded) (5.62 sec)\nTotal Upload: 0.35 KiB / gzip: 0.26 KiB\nUploaded josan-app (16.43 sec)\nDeployed josan-app triggers (6.90 sec)\n  josan-cockpit.de (custom domain)\n  www.josan-cockpit.de (custom domain)\nCurrent Version ID: cc13716c-5757-4863-9179-ae8291faafae"
     },
     {
       "nom": "P7 SCHIRM (verdict production)",

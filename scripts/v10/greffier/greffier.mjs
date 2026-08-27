@@ -15,6 +15,33 @@ import { execSync } from "node:child_process";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
+// ---- Greffier v2 : l'aiguillage des gestes d'instruction ----
+//   --dossier R01        compile le dossier instruit d'un Revier
+//   --entscheidung 172   dresse la liste de rejeu d'une decision
+// Sans drapeau, le geste historique : digest + pre-phase.
+{
+  const argv = process.argv.slice(2);
+  const val = (nom) => { const i = argv.indexOf(nom); return i >= 0 ? argv[i + 1] : null; };
+  const dossierArg = val("--dossier");
+  const entschArg = val("--entscheidung");
+  if (dossierArg || entschArg) {
+    const { instruisDossier, propageEntscheidung } = await import("./instruktion.mjs");
+    if (dossierArg) {
+      const r = instruisDossier(dossierArg);
+      console.log(`GREFFIER: dossier instruit → ${r.fichier} (${r.clauses} clauses verbatim).`);
+    }
+    if (entschArg) {
+      const r = propageEntscheidung(entschArg);
+      console.log(`GREFFIER: decision ${r.entscheidung} — Revier ${r.revier || "?"} · `
+        + `${r.dossiers_a_rejouer.length} dossier(s) : ${r.dossiers_a_rejouer.join(", ") || "aucun"} · `
+        + `${r.bancs_et_code.length} fichier(s) de code livre.`);
+      console.log(`  clause : ${r.clause}`);
+      for (const f of r.bancs_et_code) console.log(`  code : ${f}`);
+    }
+    process.exit(0);
+  }
+}
+
 const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
 const lire = (p) => readFileSync(join(repo, p), "utf8");

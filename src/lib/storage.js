@@ -172,7 +172,15 @@ export function antwortAnwenden(rohKey,gestartetAm){
   return !seitherGeschrieben(rohKey,gestartetAm);
 }
 
+// n°V10-B4 — LE POINT D'ACCROCHE DE LA SENTINELLE (concept 6.3). Le
+// storage n'importe JAMAIS la Sentinelle (cycle) : il expose ce crochet,
+// elle s'y inscrit au démarrage. Un observateur qui casse ne casse pas
+// l'écriture : l'appel est sous try vide, le témoin n'est pas un acteur.
+let schreibBeobachter = null;
+export function setzeSchreibBeobachter(fn){ schreibBeobachter = typeof fn === "function" ? fn : null; }
+
 export async function sSet(rohKey,val){const key=echteKey(rohKey);MEM[key]=val;
+  try{ if(schreibBeobachter) schreibBeobachter(rohKey); }catch{ /* témoin */ }
   LETZTE_LOKALE_SCHREIBUNG[key]=Date.now();
   if(DEMO){meldeSchreiben(key);return;}
   if(istTeamModus()){

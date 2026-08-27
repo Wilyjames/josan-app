@@ -466,3 +466,48 @@ propre : elles naitront des organes de la phase D et vivront dans leurs
 registres. Prochaine piece : le Greffier v2 (phase B), puis la
 Sentinelle.
 
+## 27.08.2026, suite : LA PHASE B EST COMPLETE — GREFFIER V2 ET SENTINELLE
+
+Piece B3, le Greffier v2. VIVANT, banc 9/9. Trois capacites neuves.
+Les registres de la phase D existent (register.mjs) : derives,
+Voraussicht, jugements — JSONL append only, id monotone attribue par le
+registre seul (jamais par l'appelant), doublon de fait ouvert refuse, la
+cloture cite le fait qu'elle clot, et le banc d'unicite rejouable a
+froid — la lecon des collisions, apprise deux fois par la campagne,
+gravee dans l'ecriture elle-meme. Le banc ecrit dans un bac a sable :
+les registres reels ne recoivent jamais une entree d'essai.
+L'instruction des dossiers (instruktion.mjs, greffier --dossier R01) :
+le dossier du Revier verbatim, ses revendications de la table, les
+clauses du Wortlaut LUES A LA SOURCE au moment de la compilation
+(jamais une seconde autorite), les faits ouverts des registres, l'etat
+des organes — un seul fichier, pret : le magistrat ne cherche plus, il
+recoit. La propagation d'une decision (--entscheidung 172) dresse la
+liste de rejeu : le Revier qui revendique la clause, les dossiers qui la
+citent, le code livre qui la porte (sept fichiers retrouves pour la 172
+au premier essai) — la liste est DRESSEE, jamais executee.
+
+Piece B4, la Sentinelle. VIVANTE, banc 8/8, deployee. Trois postes de
+garde dans l'app : S1 l'ecriture nee du chargement (le crochet du
+storage — il n'importe jamais le temoin, le temoin s'y inscrit — et la
+fenetre qui se ferme au premier geste de l'utilisateur ou a huit
+secondes) ; S2 le reglage qui prive tout le monde, poste dans
+kandidatenBefund, l'autorite unique que tous les ecrans consultent (le
+cas fondateur : 69 bloques d'un coup, decouvert des semaines trop
+tard) ; S3 la paie au centime, postee a la fabrication du fichier
+DATEV (doctrine du n230). Journal state:sentinelle borne a 200,
+dedoublonne par session, entre dans la portee de la SAUVEGARDE (le
+garde du backup l'a exige au premier rouge — un journal fait partie de
+la photo) et hors de la portee du reset comme les autres journaux.
+
+LE BANC A PAYE A LA NAISSANCE : deux constats tires coup sur coup
+faisaient une course lecture-ecriture sur le meme document — le second
+effacait le premier. Le journal est desormais SERIALISE (une chaine de
+promesses : chaque ecriture lit l'etat laisse par la precedente). Le
+temoin qui perd des constats sous la charge aurait ete pire qu'aucun
+temoin : le banc l'a refuse avant le premier jour.
+
+Reste du chantier : la phase C (le Wortlaut compile, le lignage, les
+questions chiffrees), puis la phase D (Confronteur, Vigile, Juge,
+Executeur borne), chaque organe avec son banc avant d'etre declare
+vivant.
+
