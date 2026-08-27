@@ -4,7 +4,7 @@
 #  Usage : powershell -File scripts/v10/moteur/status-moteur.ps1
 # ============================================================
 param([string]$Repo = "C:\Users\wilfr\josan-app")
-$Maison = Join-Path $env:LOCALAPPDATA "JosanV10"
+$Maison = Join-Path $env:USERPROFILE "JosanV10"
 
 Write-Host "=== JOSAN MOTEUR V10 - ETAT ==="
 Write-Host ("STOP : " + $(if (Test-Path (Join-Path $Maison "STOP")) { "POSE (tout est couche)" } else { "absent (le moteur a le droit de vivre)" }))

@@ -7,7 +7,7 @@
 #  AVANT le premier lancement, deux prealables, dits clairement :
 #   1. le profil v10 du navigateur : node scripts/v10/oeil/fenetre-anmeldung.mjs
 #      (Wilfrid entre ses identifiants lui-meme, une fois) ;
-#   2. retirer le STOP s'il existe : %LOCALAPPDATA%\JosanV10\STOP.
+#   2. retirer le STOP s'il existe : %USERPROFILE%\JosanV10\STOP.
 #
 #  Usage (PowerShell, de preference en admin pour la tache) :
 #    powershell -File scripts/v10/moteur/install-moteur.ps1

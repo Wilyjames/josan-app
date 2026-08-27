@@ -10,7 +10,7 @@
 #    powershell -File scripts/v10/moteur/stop-moteur.ps1 -Reprendre (relance)
 # ============================================================
 param([switch]$Hart, [switch]$Reprendre)
-$Maison = Join-Path $env:LOCALAPPDATA "JosanV10"
+$Maison = Join-Path $env:USERPROFILE "JosanV10"
 $Stop = Join-Path $Maison "STOP"
 
 if ($Reprendre) {

@@ -1,26 +1,30 @@
 {
  "revier": "R01",
+ "remise_a_zero": {
+  "quand": "2026-08-27",
+  "ordre_verbatim": "tu va tt corriger prufen q uil ya po d erreur et recommncer tt a zero",
+  "pourquoi": "la virtualisation MSIX faisait vivre DEUX mondes : les gestes poses depuis l app Claude (STOP, session du profil, verrous) atterrissaient dans Packages\\Claude_*\\LocalCache et restaient invisibles au moteur reel. Corrige : la maison du moteur vit desormais sous %USERPROFILE%\\JosanV10, un seul monde, prouve par banc bidirectionnel le 27.08.",
+  "ce_qui_est_conserve": "les registres (l histoire ne se remet jamais a zero, la serie n continue), les DOSSIERS/, le Wortlaut, les correctifs de code deja deployes (n366, n367, n368 restent appliques et prouves). L ancienne maison AppData est archivee dans %USERPROFILE%\\JosanV10\\archiv-maison-appdata (404 fichiers).",
+  "ce_qui_repart_de_zero": "tous les Reviere R01 a R26, chaque couche (batterie, scenario, transversal), les references de l Oeil, le profil du navigateur (neuf, vide), les boites de sortie."
+ },
  "vorbereitung": "Wortlaut 174+175 : l effectif de test P-* se cree UNE FOIS (tous ceux qu il faut, documents valides, planifiables) et reste pour toute la campagne",
  "blockade": {
   "seit": "2026-08-27",
-  "was": "aucune SESSION dans le profil V10 (%LOCALAPPDATA%\\JosanV10\\profil) : le profil existe, il est vide de jeton. Les ecrans AUTHENTIFIES restent injouables, R01 comme tous les autres Reviere.",
-  "nicht_die_ursache": "le formulaire de connexion, lui, PART : mesure en production le 27.08, frappe et collage, POST /auth/v1/token puis 400 puis « E-Mail oder Passwort falsch. ». Le P0 du lot L209 est clos au registre (K-0002) — ne pas re-instruire cette piste.",
-  "geste_qui_debloque": "node scripts/v10/oeil/fenetre-anmeldung.mjs — se connecter une fois, fermer la fenetre. Depuis le n°364 elle repond VERT (session nee) ou ROUGE (aucune session), avec son code de sortie.",
+  "was": "aucune SESSION dans le profil V10 (%USERPROFILE%\\JosanV10\\profil) : profil neuf, ne apres le demenagement de la maison, vide de tout jeton. Les ecrans AUTHENTIFIES restent injouables tant que la connexion n a pas eu lieu.",
+  "geste_qui_debloque": "node scripts/v10/oeil/fenetre-anmeldung.mjs — Wilfrid se connecte une fois, ferme la fenetre. Depuis le n364 elle repond VERT (session nee) ou ROUGE (aucune session). Depuis le demenagement du 27.08, la session nait dans le monde que le moteur reel LIT — l invisibilite d avant venait de la virtualisation MSIX, pas du geste.",
   "offene_frage": "Q19 — le coffre DPAPI de la v6 contre la doctrine v10 : qui entre les identifiants ? Le worker ne la tranche pas.",
-  "re_mesure": "2026-08-27 (cinquieme tick du jour) : session RE-MESUREE avec l instrument corrige au n368, qui nomme desormais son sujet. Verdict : { lebt: false, cle: null, motif: \"aucune cle sb-<ref>-auth-token portant un access_token non vide\" }. La blocade tient, Q19 reste sans reponse.",
-  "ce_qui_se_joue_quand_meme": "ce qui ne demande AUCUN identifiant. La branche anonyme de R01/A1 est desormais EPUISEE : la base (62 tables, RPC, portes Edge, les quatre verbes, les fonctions du schema -- n366 et n367, clos et appliques), PUIS les deux surfaces qu elle n avait jamais touchees, jouees le 27.08 au cinquieme tick. (1) L HEBERGEUR : josan-cockpit.de est un Worker de fichiers statiques, il n a aucune route a lui ; les 56 morceaux du bundle servi (4 934 583 octets) ne portent AUCUNE carte des sources et AUCUN secret hors la cle publiable. VERT. (2) LA PORTE D INSCRIPTION : disable_signup = false sur le projet de production, fournisseur email actif, alors que l app n appelle signUp nulle part et cree ses comptes par invitation admin-accounts. C est le defaut n369, OUVERT, et sa correction vit dans la console du projet -- elle touche aux droits, le moteur ne la pose pas. Chemin faisant, n370 : la serrure de la paie du 13.08 nomme huit cles, et les taux horaires vivent dans une neuvieme (app:stammdaten), que la policy laisse lisible ET modifiable a toute session. Depose sans preuve d ecran, avec son motif.",
-  "ce_qui_a_change_au_milieu_du_tick": "Wortlaut 177 (27.08, 11h41) : le moteur APPLIQUE lui meme ses migrations, apres avoir mesure et ECRIT l'etat AVANT, et il les prouve par la console et par l'application jouee a l'ecran. PREMIERE APPLICATION SOUS CETTE LOI : le n367, ce jour. Et elle a montre ce que la 177 exige vraiment quand la campagne est sans session : sa seconde preuve (celui qui devait garder a garde) ne se joue pas toujours a l'ecran authentifie, mais elle se MESURE quand meme -- ici en relevant, fonction par fonction, les droits EFFECTIFS de chaque role dans la base avant et apres. Ce n'est pas un ecran, et cela ne remplace pas un ecran ; c'est une mesure du monde, et elle etait suffisante pour ce cas precis parce que la surface authentifiee dont le comportement change est VIDE (authenticated ne perd rien). Un cas ou authenticated PERDRAIT quelque chose exigerait la session, et attendrait."
+  "ce_qui_se_joue_quand_meme": "tout ce qui ne demande aucun identifiant : la branche anonyme de chaque Revier, les sondes reseau, l hebergeur, la base par ses portes publiques."
  },
  "revier_stand": {
-  "R01": "EN COURS. Joue et vert : A1 branche anonyme, EPUISEE -- ecran, base entiere (62 tables, RPC, portes Edge, quatre verbes, fonctions du schema) et hebergeur statique (bundle servi : aucune carte des sources, aucun secret). n366 et n367 CLOS, appliques et mesures clos en production, des deux cotes. OUVERTS cote Wilfrid : n369 (l inscription libre sur le projet de production -- reglage de console, pas migration) et n370 (app:stammdaten hors de la serrure de la paie -- chantier de modele de donnees, pas geste de tick). Non joue : A2 a A15, les neuf TESTs du scenario, et les branches AUTHENTIFIEES de A1 (session requise, Q19). Verdict detaille : docs/AUTOPILOT/V10/DOSSIERS/R01.md, section V."
+  "R01": "A REJOUER DEPUIS ZERO — ordre de Wilfrid du 27.08. Rien n est acquis pour la campagne relancee : batterie A1 a A15, scenario, transversal, tout se rejoue. L historique de la premiere passe (branche anonyme epuisee, n366/n367 clos et appliques) vit au registre et dans DOSSIERS/R01.md, section V — il ne se rejoue pas au registre, il se re-PROUVE a l ecran."
  },
  "offene_korrekturen": [
   {
    "defekt": "n369",
-   "wo": "console du projet Supabase (Authentication > Sign In / Providers > Email) -- PAS une migration : ce reglage ne vit pas dans le depot",
+   "wo": "console du projet Supabase (Authentication > Sign In / Providers > Email) — PAS une migration : ce reglage ne vit pas dans le depot",
    "geste": "desactiver << Allow new users to sign up >>, cad disable_signup = true",
    "warum_nicht_der_motor": "il touche aux DROITS, et il ne s ecrit pas en SQL. Le moteur mesure, il ne pose pas.",
-   "kontrolle_danach": "DES DEUX COTES, comme le Wortlaut 177 l exige. (a) Celui qui devait perdre : GET /auth/v1/settings rend disable_signup = true (sonde netzwerk-ohne-sitzung, mesure n369_etat, elle le dira d elle meme). (b) Celui qui devait garder : une invitation par la porte Edge admin-accounts cree toujours un compte -- l API admin n est pas soumise a ce reglage, mais cela se VERIFIE, cela ne se suppose pas."
+   "kontrolle_danach": "DES DEUX COTES, comme le Wortlaut 177 l exige. (a) Celui qui devait perdre : GET /auth/v1/settings rend disable_signup = true (sonde netzwerk-ohne-sitzung, mesure n369_etat, elle le dira d elle-meme). (b) Celui qui devait garder : une invitation par la porte Edge admin-accounts cree toujours un compte — l API admin n est pas soumise a ce reglage, mais cela se VERIFIE, cela ne se suppose pas."
   },
   {
    "defekt": "n370",
@@ -28,24 +32,6 @@
    "geste": "AUCUN geste simple. Ajouter app:stammdaten a la serrure fermerait la liste des Mitarbeiter, les adresses de chantier, les fonctions et la PSA a tous ceux qui n ont pas lohn.select. Sortir loehne, zuschlaege et funktionsZusaetze du blob est un chantier de modele de donnees.",
    "warum_nicht_der_motor": "le 13.08 avait deja nomme la regle qui s applique ici : << on ne troque pas une faille contre une panne >>. Le choix entre les deux branches revient a Wilfrid.",
    "kontrolle_danach": "a l ecran, des deux cotes : un profil sans lohn.select ne lit plus les taux, et un profil lohn/geschaeftsfuehrung/administrator continue de les lire ET de les regler. Session requise (Q19)."
-  }
- ],
- "erledigte_korrekturen": [
-  {
-   "defekt": "n366",
-   "datei": "supabase/migrations/20260827120000_anon_grants_widerrufen.sql",
-   "appliquee_le": "2026-08-27 (voie migration-supabase : 7 portes, banc a blanc vert, photo 75 tables / 4867 lignes, aucune ligne perdue)",
-   "kontrolle_ecran": "anon ferme (netzwerk-ohne-sitzung, PRODUKTION : n366_etat = CLOS, zero table lisible, aucune ecriture executee, les 60 INSERT au corps vide refuses au GRANT ; 160 refus absorbes contre 18 avant). authenticated INTACT (session vivante, profil Administrator, zero erreur 4xx/5xx sur /rest/v1/). Capture v10-r01-F. Registre : K-0010.",
-   "was_offen_blieb": "sa clause 4, qui visait le droit d EXECUTER les fonctions : elle nommait anon et non PUBLIC, donc elle n a rien retire. C est le defaut n367."
-  },
-  {
-   "defekt": "n367",
-   "datei": "supabase/migrations/20260827140000_anon_execute_widerrufen.sql",
-   "appliquee_le": "2026-08-27 PAR LE MOTEUR (premiere application sous le Wortlaut 177) : banc a blanc VERT d'abord, puis migration-supabase.ps1. Registre : K-0016.",
-   "kontrolle_reseau": "anon ferme (netzwerk-ohne-sitzung, PRODUKTION : n367_etat = CLOS, les SIX fonctions eprouvees en 401 code 42501 << permission denied for function >>, ln_anfordern comprise -- son refus tombe desormais au privilege, avant la premiere ligne de son corps). Capture v10-r01-G.",
-   "kontrolle_base": "releve fonction par fonction sur les 123 fonctions du schema, AVANT (FUNKTIONSRECHTE-AVANT.json) et APRES (FUNKTIONSRECHTE.json) : anon 99 droits d'execute effectifs -> 0 ; authenticated 122 -> 122 (zero perdu) ; service_role 123 -> 123 (zero perdu) ; supabase_auth_admin 100 -> exactement 2, le hook de jeton et rolle_v2, les deux dont il a besoin.",
-   "kontrolle_ecran": "le chemin de l'Anmeldung fonctionne toujours de bout en bout apres le revoke : un identifiant faux rend << E-Mail oder Passwort falsch. >> et non une erreur de privilege (capture v10-r01-H-...-refus) ; le lien profond vers le Lohn sans session renvoie a l'Anmeldung comme avant (capture v10-r01-H-...-lohn-lien-profond).",
-   "was_offen_blieb": "AUCUN ecran AUTHENTIFIE n'a pu etre joue (Q19) ; le trou est borne et mesure plutot que suppose -- la surface authentifiee dont le comportement change est vide. Et ceci, qui n'est PAS regle par le revoke : ln_anfordern, erinnerungen_verarbeiten et rechnung_vorschlag_generieren n'ont toujours pas de authorize(...) dans leur corps, la ou 25 de leurs 28 soeurs en ont un. Hors de portee d'anon ne veut pas dire correct. Regle de fond : elle ne se tranche pas au tick. ET CECI, decouvert au tick suivant : la cloture de n367 a ferme le JUDAS en meme temps que la porte. Jusqu au 27.08 a midi la sonde anonyme lisait app_state_lesbar(\"state:lohn\") par la route RPC ; depuis, plus aucune fonction du schema ne repond a un inconnu, et le defaut n370 ne peut plus se mesurer sans session. Ce n est pas un regret -- la porte devait fermer -- mais une lecon : un instrument qui vit du dehors meurt avec la porte qu il surveille."
   }
  ]
 }

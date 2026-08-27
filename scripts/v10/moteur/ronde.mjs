@@ -18,7 +18,7 @@
 //  production.
 //
 //  La ronde MESURE et CONSTATE ; elle ne corrige rien, ne decide rien,
-//  ne deploie rien. Le fichier STOP (LOCALAPPDATA JosanV10) la couche
+//  ne deploie rien. Le fichier STOP (USERPROFILE JosanV10) la couche
 //  proprement ; la tache planifiee la releve. Chaque tour est
 //  journalise : un moteur qui ne dit pas ce qu'il fait n'est pas un
 //  moteur, c'est un fantome.
@@ -28,6 +28,7 @@ import { spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { homedir } from "node:os";
 import process from "node:process";
 import { lege, einlesen } from "./ausgang.mjs";
 import { pruefe, nimm, gib } from "./schleuse.mjs";
@@ -35,7 +36,7 @@ import { buildKennungAusIndex, RONDE_A_TAKT_MIN, RONDE_C_TAKT_MIN, PORTE_TAKT_MI
 
 const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
-const MAISON = join(process.env.LOCALAPPDATA || ".", "JosanV10");
+const MAISON = join(homedir(), "JosanV10");
 const STOP = join(MAISON, "STOP");
 const JOURNAL = join(MAISON, "ronde.log");
 const HERZSCHLAG = join(MAISON, "ronde.herzschlag");

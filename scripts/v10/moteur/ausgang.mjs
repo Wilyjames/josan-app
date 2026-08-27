@@ -16,10 +16,11 @@
 
 import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync, renameSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
+import { homedir } from "node:os";
 import { schreibeEintrag } from "../greffier/register.mjs";
 
 const MAISON = process.env.JOSAN_V10_AUSGANG_DIR
-  || join(process.env.LOCALAPPDATA || ".", "JosanV10", "ausgang");
+  || join(homedir(), "JosanV10", "ausgang");
 
 export const COULOIRS = ["A", "B", "C"];
 

@@ -13,11 +13,15 @@
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
+import { homedir } from "node:os";
 import process from "node:process";
 import { schleuseVerdikt, SCHLEUSE_D_MAX_MIN, SCHLEUSE_MESS_MAX_MIN } from "./logik.mjs";
 
+// USERPROFILE, jamais AppData : la virtualisation MSIX (27.08) — un
+// verrou ecrit depuis l'app Claude n'atterrissait pas dans le monde
+// que la serie reelle lit.
 const MAISON = process.env.JOSAN_V10_SCHLEUSE_DIR
-  || join(process.env.LOCALAPPDATA || ".", "JosanV10", "schleuse");
+  || join(homedir(), "JosanV10", "schleuse");
 
 const REGELN = {
   D: { datei: "D.lock", maxMin: SCHLEUSE_D_MAX_MIN },

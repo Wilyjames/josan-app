@@ -14,9 +14,13 @@
 import puppeteer from "puppeteer-core";
 import { join } from "node:path";
 import { mkdirSync } from "node:fs";
+import { homedir } from "node:os";
 import { chromePfad, sitzungImSpeicher, speicherSchluessel } from "../gemeinsam.mjs";
 
-const PROFIL = join(process.env.LOCALAPPDATA, "JosanV10", "profil");
+// USERPROFILE, jamais AppData : une session nee ici doit etre VISIBLE
+// du moteur reel — la virtualisation MSIX (27.08) envoyait le profil
+// d'une fenetre lancee depuis l'app Claude dans un monde parallele.
+const PROFIL = join(homedir(), "JosanV10", "profil");
 mkdirSync(PROFIL, { recursive: true });
 
 console.log("FENÊTRE V10 : connecte-toi une fois, puis ferme la fenêtre.");

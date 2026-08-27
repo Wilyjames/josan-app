@@ -25,7 +25,13 @@ $ErrorActionPreference = "Continue"
 # avalee — mesure a la deuxieme minute de vie du moteur : « Rien a
 # juger » alors que R01 attendait. Le depot est le sol, on s'y place.
 Set-Location $Repo
-$Maison = Join-Path $env:LOCALAPPDATA "JosanV10"
+# La maison vit sous USERPROFILE, JAMAIS sous AppData\Local : la
+# virtualisation MSIX redirige les ecritures AppData d'un processus de
+# l'app Claude vers Packages\Claude_*\LocalCache — deux mondes, mesure
+# du 27.08 : un STOP pose depuis l'app restait invisible a la serie
+# reelle, et une session de navigateur nee d'une fenetre lancee depuis
+# l'app restait invisible au worker reel. USERPROFILE n'est pas redirige.
+$Maison = Join-Path $env:USERPROFILE "JosanV10"
 $Stop = Join-Path $Maison "STOP"
 $Journal = Join-Path $Maison "serie.log"
 $Herz = Join-Path $Maison "serie.herzschlag"

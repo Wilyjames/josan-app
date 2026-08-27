@@ -29,7 +29,7 @@
 //       sans compositing), jamais passé sous silence.
 //
 //  Le RÉFÉRENTIEL : les captures vivent hors du dépôt
-//  (%LOCALAPPDATA%\JosanV10\referenz), le dépôt ne porte que le manifeste
+//  (%USERPROFILE%\JosanV10\referenz), le dépôt ne porte que le manifeste
 //  d'empreintes (docs/AUTOPILOT/V10/OEIL-MANIFEST.json). Un écart
 //  d'empreinte = à juger : voulu (re-approuver) ou subi (défaut).
 // ============================================================
@@ -39,6 +39,7 @@ import { spawn } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync, existsSync, rmSync, copyFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { homedir } from "node:os";
 import puppeteer from "puppeteer-core";
 
 const ici = dirname(fileURLToPath(import.meta.url));
@@ -61,7 +62,7 @@ const CHROME = [
 ].find((p) => existsSync(p));
 if (!CHROME) { console.error("OEIL: aucun navigateur trouve (Chrome/Edge)."); process.exit(2); }
 
-const MAISON = join(process.env.LOCALAPPDATA || join(process.env.HOME || ".", ".josan"), "JosanV10");
+const MAISON = join(homedir(), "JosanV10");
 const REFERENZ = join(MAISON, "referenz");
 const AKTUELL = join(MAISON, "aktuell");
 const MANIFEST = join(repo, "docs", "AUTOPILOT", "V10", "OEIL-MANIFEST.json");
