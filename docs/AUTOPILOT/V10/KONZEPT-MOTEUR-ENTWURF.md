@@ -54,6 +54,37 @@ constate, elle instruit. C'est elle qui garantit le « jamais d'arret » :
 quand les tokens manquent, LES TESTS CONTINUENT, parce que tester
 l'ecran ne coute rien.
 
+### 2.1bis Les couloirs : le parallele du zero token, et ses trois goulets
+
+Question de Wilfrid du 27.08 : « ce qui se fait a zero token peu il se
+faire en parallelle egalement 24h sur 24? ». Reponse : OUI, en
+couloirs. La regle « jamais de parallele » protege la Nutzung : elle
+vaut pour les workers Claude, pas pour les programmes locaux. La ronde
+tourne donc en TROIS COULOIRS paralleles, chacun seriel a l'interieur :
+
+Couloir A, les sondes SCHIRM en LECTURE sur la production, leur
+navigateur, en continu. Couloir B, l'Oeil et le volet mobile, son
+navigateur propre et son serveur local, en continu. Couloir C, le
+calcul pur : Vigile, Confronteur, Juge, balayages, couverture du
+Wortlaut, la suite de tests, lecteurs du depot et d'instantanes.
+
+TROIS GOULETS RESTENT SERIELS, et c'est mesure, pas suppose.
+Premierement les ecritures de registres : la bibliotheque numerote en
+relisant le fichier, deux ecrivains paralleles feraient la collision
+d'ids apprise deux fois ; les couloirs ne touchent JAMAIS les
+registres, chacun depose dans sa boite de sortie et le Greffier, seul
+ecrivain, ingere en serie. Deuxiemement la Porte, le build, le deploy
+et les commits : exclusifs par nature, et la Porte suspend brievement
+les couloirs de mesure quand elle deploie, sinon ils mesureraient un
+build en train de changer. Troisiemement les scenarios qui ECRIVENT a
+l'ecran (semis P-*) : un seul a la fois, deux ecrivains sur la
+production c'est le pas de deux du n307 qu'on teste, jamais qu'on
+s'inflige.
+
+La limite honnete : une seule machine. Les couloirs ont un plafond de
+ressources (trois navigateurs plus la suite plus un build se bornent),
+et ce plafond se regle, il ne se devine pas.
+
 ### 2.2 La SERIE, les workers de jugement, seriels
 
 Des qu'un dossier instruit attend et que la fenetre d'usage le permet,
