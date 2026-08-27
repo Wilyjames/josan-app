@@ -8,11 +8,9 @@ VERTE (DEPLOY, 2026-08-27 00:44) · Œil VERT · SCHIRM VERT (PRODUKTION).
 DOSSIERS : 26/26 rédigés.
 
 PRÉ-PHASE CORRECTIONS : 21 lignes ouvertes héritées de la v6
-(détail : VORPHASE.md), plus l'ADOPTION du worker 88 : 3 fichiers
+(détail : VORPHASE.md), plus l'ADOPTION du worker 88 : 1 fichiers
 modifiés non commités dans l'arbre :
-  docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json
-  docs/AUTOPILOT/V10/PORTE-LETZTER-LAUF.json
-  docs/AUTOPILOT/V10/SCHIRM-LETZTER-LAUF.json
+  scripts/v10/greffier/greffier.mjs
 
 FICHIERS DE WILFRID, jamais touchés par le chantier : .claude/launch.json,
 package.json, package-lock.json, capacitor.config.json, la Stellungnahme.

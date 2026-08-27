@@ -34,8 +34,12 @@ file.forEach((l, i) => {
 ouvertes.sort((a, b) => (RANG[a.prio] ?? 9) - (RANG[b.prio] ?? 9) || a.ligne - b.ligne);
 
 // ---- l'arbre : l'adoption du worker 88 ----
+// Les modifiés ET les fichiers neufs de src/supabase/scripts : le banc du
+// worker 88 était un fichier neuf non suivi, l'angle mort est corrigé.
 const statut = execSync("git status --short", { cwd: repo, encoding: "utf8" })
-  .split("\n").filter((l) => /^ ?M /.test(l)).map((l) => l.trim().slice(2));
+  .split("\n")
+  .filter((l) => /^ ?M /.test(l) || (/^\?\? (src|supabase|scripts)\//.test(l)))
+  .map((l) => l.replace(/^ ?(M|\?\?) +/, "").trim());
 const PROTEGES = [".claude/launch.json", "package.json", "package-lock.json"];
 const adoption = statut.filter((f) => !PROTEGES.includes(f));
 
@@ -56,6 +60,7 @@ try {
 } catch { gardes = "ROUGE"; }
 
 // ---- VORPHASE.md ----
+const stand = lireJson("docs/AUTOPILOT/V10/VORPHASE-STAND.json") || {};
 let v = `# V10 · LA PRÉ-PHASE CORRECTIONS (générée le ${jour})
 
 Décision de Wilfrid (28.08, verbatim) : « a) toutes les corection a
@@ -70,7 +75,10 @@ modifiés non commités listés au digest).
 | # | file l. | priorité | titre |
 |---|---|---|---|
 `;
-ouvertes.forEach((o, i) => { v += `| ${i + 1} | l.${o.ligne} | ${o.prio} | ${o.titre.replace(/\|/g, "\\|")} |\n`; });
+ouvertes.forEach((o, i) => {
+  const et = stand[`l.${o.ligne}`];
+  v += `| ${i + 1} | l.${o.ligne} | ${o.prio} | ${o.titre.replace(/\|/g, "\\|")}${et ? ` — **ÉTAT V10 : ${String(et).replace(/\|/g, "\\|")}**` : ""} |\n`;
+});
 v += `\n${ouvertes.length} lignes ouvertes héritées. La pré-phase est FINIE quand
 cette table est vide et que chaque clôture porte son verdict d'écran.\n`;
 writeFileSync(join(repo, "docs", "AUTOPILOT", "V10", "VORPHASE.md"), v);

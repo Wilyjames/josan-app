@@ -11,7 +11,7 @@ modifiés non commités listés au digest).
 
 | # | file l. | priorité | titre |
 |---|---|---|---|
-| 1 | l.10 | P2 | NEUVE — `hoch` porte le devoir d'un `wichtig`, chez les QUATRE consommateurs (Q13 tranchée = (a), Wortlaut 173) |
+| 1 | l.10 | P2 | NEUVE — `hoch` porte le devoir d'un `wichtig`, chez les QUATRE consommateurs (Q13 tranchée = (a), Wortlaut 173) — **ÉTAT V10 : DEPLOYE le 29.08 (n344, commit 5594dc30, adoption worker 88) : app par la PORTE (8 marches vertes) + push-dispatch, notify, backfill vers la production ; RESTE le verdict d ecran (cloche authentifiee), en attente de la session du profil v10** |
 | 2 | l.13 | P2 | NEUVE — la casse ne distingue jamais deux hommes : `gleicherName` redevient l'autorité UNIQUE (Q15 tranchée = (a), Wortlaut 169) |
 | 3 | l.14 | P2 | NEUVE — la clé du Vorschlag `rueckgabe_faellig` porte le FAIT, pas la paire à vie (Q11 tranchée = (b), Wortlaut 166) |
 | 4 | l.15 | P2 | NEUVE — la Fahrgemeinschaft s'aligne : personne ne conduit sans permis au dossier (Q16 tranchée = (a), Wortlaut 170) |
