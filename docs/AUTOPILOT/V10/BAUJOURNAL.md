@@ -2078,3 +2078,57 @@ temps de jouer avant l'expiration du jeton de session (Wortlaut 181).
 « Casse des décimales à la saisie des taux » reste également ouvert,
 inchangé depuis le tick précédent (contrainte du navigateur sur un
 input type=number, à rejouer avec un intercepteur dédié).
+
+
+## 27.08.2026 (soir, tick suivant, MESURE) : « casse des décimales »
+fermé — le vrai bord était dans la sonde, pas dans l'app
+
+Avant tout geste d'écran, ce tick a trouvé le profil V10 avec une
+session VIVANTE (`node scripts/v10/oeil/sitzung-coffre.mjs` → « VERT ·
+session déjà vivante, rien à faire », jeton valable jusqu'à
+2026-08-27T20:43:44Z) : le coffre du n°181 n'a même pas eu besoin de se
+coller lui-même les identifiants, le geste de vérification suffisait.
+
+Sonde neuve et committée :
+scripts/v10/schirm/proben/lohn-bord-taux-virgule.schirm.mjs. Elle fait
+ce que la note du tick précédent demandait explicitement : taper au
+CLAVIER (`page.type`, événements réels filtrés par le navigateur comme
+le serait la frappe d'un salarié) au lieu de poser une valeur par
+setter JS — seule façon de savoir ce que devient une virgule tapée dans
+un `input[type=number]`.
+
+PREMIER LAUF, ROUGE — ET C'ÉTAIT LA SONDE, PAS L'APP. Le geste de
+vidage du champ était « triple-clic puis Backspace ». Sur ce champ
+contrôlé React, l'écart asynchrone entre le clic et la frappe suivante
+laisse parfois le re-rendu perdre la sélection avant que Backspace
+n'agisse : le témoin qui tapait « 12.5 » après une virgule déjà posée a
+vu sa frappe se CONCATÉNER à l'ancienne valeur au lieu de la remplacer
+(« 1212.55 » lu à l'écran). Un ROUGE qui ressemblait à un bord réel de
+casse décimale, et qui n'en était pas un — MÊME FAMILLE DE LEÇON que le
+badge `wchip` (TEST 46) et l'en-tête `TAG` en majuscules (bord « mois à
+un seul jour ») : un geste de sonde qui suppose l'état d'un champ
+contrôlé au lieu de le vérifier avant d'agir dessus. Corrigé en vidant
+par Ctrl+A puis Delete juste avant de taper, jamais par un simple
+Backspace après un clic.
+
+DEUXIÈME LECON, PLUS PETITE : une assertion comparait la valeur après
+frappe à la valeur AVANT frappe (« la cellule a changé ») — vraie la
+première fois (champ vide → "12.5"), fausse et ROUGE au rejeu suivant
+dès que le champ portait déjà "12.5" d'un lauf précédent et que la
+frappe reproduisait la même valeur (idempotence, pas un défaut).
+EXACTEMENT la leçon déjà payée deux fois par TEST 43 et redocumentée
+ici une troisième fois : une sonde REJOUABLE ne compare jamais un état
+à un instant zéro qui ne revient plus, elle affirme directement ce que
+l'écran doit montrer. Assertion retirée, remplacée par une comparaison
+directe à la valeur attendue.
+
+APRÈS CES DEUX CORRECTIONS : rejouée deux fois de suite en PRODUKTION,
+VERT, VERT (8/8 les deux fois). LE FAIT PROUVÉ, ENFIN PROPRE : taper
+« 12,5 » (virgule) au clavier donne « 12.5 » à l'écran — jamais « 125 »
+(la crainte du bord : une virgule avalée par le filtre natif du
+navigateur, cent fois le taux voulu, silencieusement) ; taper « 12.5 »
+(point, témoin) donne aussi « 12.5 ». L'app normalise les deux
+notations décimales vers la même forme, sans perte ni multiplication.
+AUCUN DÉFAUT TROUVÉ sur ce bord — A5 ne garde donc plus qu'un seul bord
+ouvert : « mois à un seul jour » (tenté au tick précédent, reste
+bloqué faute d'un Einsatz réel confirmé sur un mois neuf).

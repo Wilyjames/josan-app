@@ -1,10 +1,10 @@
 {
-  "joue_le": "2026-08-27T19:36:59.545Z",
+  "joue_le": "2026-08-27T19:46:19.250Z",
   "base": "https://josan-cockpit.de",
   "mode": "PRODUKTION",
   "sondes": [
     {
-      "nom": "lohn-bord-mois-un-jour",
+      "nom": "lohn-bord-taux-virgule",
       "origine": "R01 · A5 (LES BORDS)",
       "verdict": "VERT",
       "assertions": [
@@ -14,222 +14,67 @@
         },
         {
           "ok": true,
-          "phrase": "l'onglet Nachweis (Lohn automatisch) se rend"
+          "phrase": "la section STUNDENLÖHNE JE MITARBEITER & FUNKTION est rendue"
         },
         {
           "ok": true,
-          "phrase": "P-R01-TZ80-OHNE-Z porte au moins un mois futur avec données (lu: [\"2027-02\",\"2027-01\",\"2026-12\"])"
+          "phrase": "P-R01-GERING36 porte une ligne dans le tableau"
         },
         {
           "ok": true,
-          "phrase": "le sélecteur de mois accepte 2027-02 (option présente et sélectionnable)"
+          "phrase": "le code 150 existe dans l'en-tête"
         },
         {
           "ok": true,
-          "phrase": "le sélecteur de mois accepte 2027-01 (option présente et sélectionnable)"
+          "phrase": "la cellule cible est repérée pour la frappe clavier"
         },
         {
           "ok": true,
-          "phrase": "le sélecteur de mois accepte 2026-12 (option présente et sélectionnable)"
+          "phrase": "LE BORD : taper « 12,5 » (virgule) ne doit PAS se figer en « 125 » (100x le taux voulu, silencieux) — lu valeur=\"12.5\""
         },
         {
           "ok": true,
-          "phrase": "2027-02 (listé par le sélecteur, jamais confirmé) : zéro ligne journalière — pas le bord cherché, mais mesuré tel quel (lu: 0)"
+          "phrase": "la cellule porte bien \"12.5\" après la frappe (idempotent d'un lauf à l'autre, lu=\"12.5\")"
         },
         {
           "ok": true,
-          "phrase": "2027-02 : Lohnkosten-Gesamt = 0,00 € sans NaN ni undefined (lu gesamt=\"0,00 €\")"
-        },
-        {
-          "ok": true,
-          "phrase": "2027-01 (listé par le sélecteur, jamais confirmé) : zéro ligne journalière — pas le bord cherché, mais mesuré tel quel (lu: 0)"
-        },
-        {
-          "ok": true,
-          "phrase": "2027-01 : Lohnkosten-Gesamt = 0,00 € sans NaN ni undefined (lu gesamt=\"0,00 €\")"
-        },
-        {
-          "ok": true,
-          "phrase": "2026-12 (listé par le sélecteur, jamais confirmé) : zéro ligne journalière — pas le bord cherché, mais mesuré tel quel (lu: 0)"
-        },
-        {
-          "ok": true,
-          "phrase": "2026-12 : Lohnkosten-Gesamt = 0,00 € sans NaN ni undefined (lu gesamt=\"0,00 €\")"
-        },
-        {
-          "ok": true,
-          "phrase": "après les trois mois brouillon, le sélecteur revient sans erreur au mois courant (2026-08)"
-        },
-        {
-          "ok": true,
-          "phrase": "le mois courant relu est bien 2026-08 (lu: 2026-08)"
+          "phrase": "TÉMOIN : taper « 12.5 » (point) donne bien \"12.5\" à l'écran — lu valeur=\"12.5\""
         }
       ],
       "mesures": {
-        "mois_un_jour_options": [
-          "2027-02",
-          "2027-01",
-          "2026-12",
-          "2026-08"
-        ],
-        "mois_un_jour_par_mois": {
-          "2027-02": {
-            "gesamt": "0,00 €",
-            "journalierNbLignes": 0,
-            "toutesTables": [
-              [
-                "100 SI",
-                "150 SA",
-                "175 SA W",
-                "200 ARB",
-                "225 ARB W",
-                "250 BE",
-                "275 MO LF",
-                "300 SAS",
-                "325 BÜP",
-                "350 HBÜP",
-                "375 HIB",
-                "400 ATWS B",
-                "425 WS HFE",
-                "UP",
-                "KRANK",
-                "URLAUB",
-                "FEIERTAG",
-                "BÜRO"
-              ],
-              [
-                "TAG",
-                "DATUM",
-                "ALS",
-                "VON",
-                "BIS",
-                "PAUSE",
-                "STD.",
-                "ÜZ",
-                "NZ",
-                "SZ",
-                "FZ",
-                "BAUSTELLE",
-                "VMA"
-              ],
-              [
-                "FUNKTION",
-                "TOTAL (H)",
-                "MENGE (€)",
-                "SUMME"
-              ],
-              []
-            ]
-          },
-          "2027-01": {
-            "gesamt": "0,00 €",
-            "journalierNbLignes": 0,
-            "toutesTables": [
-              [
-                "100 SI",
-                "150 SA",
-                "175 SA W",
-                "200 ARB",
-                "225 ARB W",
-                "250 BE",
-                "275 MO LF",
-                "300 SAS",
-                "325 BÜP",
-                "350 HBÜP",
-                "375 HIB",
-                "400 ATWS B",
-                "425 WS HFE",
-                "UP",
-                "KRANK",
-                "URLAUB",
-                "FEIERTAG",
-                "BÜRO"
-              ],
-              [
-                "TAG",
-                "DATUM",
-                "ALS",
-                "VON",
-                "BIS",
-                "PAUSE",
-                "STD.",
-                "ÜZ",
-                "NZ",
-                "SZ",
-                "FZ",
-                "BAUSTELLE",
-                "VMA"
-              ],
-              [
-                "FUNKTION",
-                "TOTAL (H)",
-                "MENGE (€)",
-                "SUMME"
-              ],
-              []
-            ]
-          },
-          "2026-12": {
-            "gesamt": "0,00 €",
-            "journalierNbLignes": 0,
-            "toutesTables": [
-              [
-                "100 SI",
-                "150 SA",
-                "175 SA W",
-                "200 ARB",
-                "225 ARB W",
-                "250 BE",
-                "275 MO LF",
-                "300 SAS",
-                "325 BÜP",
-                "350 HBÜP",
-                "375 HIB",
-                "400 ATWS B",
-                "425 WS HFE",
-                "UP",
-                "KRANK",
-                "URLAUB",
-                "FEIERTAG",
-                "BÜRO"
-              ],
-              [
-                "TAG",
-                "DATUM",
-                "ALS",
-                "VON",
-                "BIS",
-                "PAUSE",
-                "STD.",
-                "ÜZ",
-                "NZ",
-                "SZ",
-                "FZ",
-                "BAUSTELLE",
-                "VMA"
-              ],
-              [
-                "FUNKTION",
-                "TOTAL (H)",
-                "MENGE (€)",
-                "SUMME"
-              ],
-              []
-            ]
-          }
+        "taux_virgule_avant": {
+          "idx": 1,
+          "std": "18",
+          "valeur": "12.5",
+          "placeholder": "·",
+          "title": "150 SA"
         },
-        "mois_un_jour_trouve": false
+        "taux_virgule_apres_saisie_virgule": {
+          "idx": 1,
+          "std": "18",
+          "valeur": "12.5",
+          "placeholder": "·",
+          "title": "150 SA"
+        },
+        "taux_virgule_valeur_reelle": "12.5",
+        "taux_point_apres_saisie": {
+          "idx": 1,
+          "std": "18",
+          "valeur": "12.5",
+          "placeholder": "·",
+          "title": "150 SA"
+        }
       },
       "console_erreurs": []
     }
   ],
   "verdict": "VERT",
   "sitzung": "VIVANTE",
-  "profil": "C:\\Users\\wilfr/JosanV10/profil",
+  "profil": "C:/Users/wilfr/JosanV10/profil",
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
-    "echeance": "2026-08-27T19:45:33.000Z",
+    "echeance": "2026-08-27T20:43:44.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
