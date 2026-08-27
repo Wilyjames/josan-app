@@ -20340,7 +20340,7 @@ export default {
     "Heute zuerst": "Prima azi",
     "Alles im grünen Bereich — nichts Dringendes.": "Totul este bine - nimic urgent.",
     "Nichts Dringendes — ruhiger Start.": "Nimic urgent - începe liniștit.",
-    "DASHBOARDS JE ABTEILUNG": "PLONE DE BORD PE DEPARTAMENT",
+    "DASHBOARDS JE ABTEILUNG": "TABLOURI DE BORD PE DEPARTAMENT",
     "MITARBEITER-DASHBOARD": "TABLA DE BORD ANGAJAT",
     "Netto-Arbeitsstunden je Mitarbeiter (aus dem Einsatzplan) und Leistungsnote — nur für die Direktion sichtbar, nie für den Mitarbeiter.": "Orele de lucru nete per angajat (din planul de implementare) și gradul de performanță - vizibile numai pentru conducere, niciodată pentru angajat.",
     "Noch keine Einsatzdaten.": "Nu există date operaționale încă.",

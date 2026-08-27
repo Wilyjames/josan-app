@@ -2725,4 +2725,18 @@ function tt(str){
   return s0;}
 
 export { LANG, LANGS, tt, ttFor, activeLocale };
-export function setActiveLang(l){ LANG = l || "de"; }
+// ------------------------------------------------------------
+//  n°348 — <html lang> SUIT LA LANGUE ACTIVE (file v6 l.248).
+//  Mesuré le 22.08 : sélecteur sur Türkçe, `documentElement.lang` resté
+//  "de" — et le navigateur applique les règles de casse de la langue
+//  DÉCLARÉE : l'écran rendait « ÖNEMLI » au lieu de « ÖNEMLİ » (en turc,
+//  le i majuscule est İ). La valeur du dictionnaire était juste ; c'est
+//  l'attribut qui manquait. Un seul point de passage : les trois
+//  appelants (AuthGate ×2, App l.996) passent tous par ici, et le
+//  premier rendu aussi (AuthGate appelle avant de rendre).
+// ------------------------------------------------------------
+export function setActiveLang(l){
+  LANG = l || "de";
+  try { if (typeof document !== "undefined" && document.documentElement)
+    document.documentElement.lang = LOCALES[LANG] || LOCALES.de; } catch { /* hors DOM */ }
+}

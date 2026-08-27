@@ -1,33 +1,33 @@
 {
-  "joue_le": "2026-08-27T02:06:55.732Z",
+  "joue_le": "2026-08-27T02:27:48.371Z",
   "mode": "DEPLOY",
   "etapes": [
     {
       "nom": "P1 eslint (code livré)",
       "ok": true,
       "exit": 0,
-      "duree_s": 55,
+      "duree_s": 67,
       "queue": "[BABEL] Note: The code generator has deoptimised the styling of C:\\Users\\wilfr\\josan-app\\src\\legacy\\App.jsx as it exceeds the max of 500KB."
     },
     {
       "nom": "P2 vitest (suite complète)",
       "ok": true,
       "exit": 0,
-      "duree_s": 96,
-      "queue": " RUN  v4.1.10 C:/Users/wilfr/josan-app\n Test Files  603 passed (603)\n      Tests  9222 passed (9222)\n   Start at  04:07:52\n   Duration  93.93s (transform 16.91s, setup 0ms, import 165.96s, tests 45.23s, environment 96ms)"
+      "duree_s": 95,
+      "queue": " RUN  v4.1.10 C:/Users/wilfr/josan-app\n Test Files  604 passed (604)\n      Tests  9226 passed (9226)\n   Start at  04:28:57\n   Duration  93.44s (transform 16.36s, setup 0ms, import 164.88s, tests 46.31s, environment 95ms)"
     },
     {
       "nom": "P3 build",
       "ok": true,
       "exit": 0,
-      "duree_s": 3,
-      "queue": "\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/anschlaege/components/SchwarzesBrett.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/anschlaege/index.js, dynamic import will not move module into another chunk.\n\u001b[39m\n\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/anschlaege/components/MaAnschlaege.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/anschlaege/index.js, dynamic import will not move module into another chunk.\n\u001b[39m\n\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/material/components/MaterialVerfolgung.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/material/index.js, dynamic import will not move module into another chunk.\n\u001b[39m\n\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/material/components/MaterialMaBereich.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/material/index.js, dynamic import will not move module into another chunk.\n\u001b[39m"
+      "duree_s": 5,
+      "queue": "\u001b[33m\u001b[33m[PLUGIN_TIMINGS] \u001b[0mYour build spent significant time in plugins. Here is a breakdown:\n  - vite:asset (20%)\n  - vite:css-post (19%)\n  - vite:build-import-analysis (18%)\n  - vite:worker (15%)\n  - vite:terser (15%)\nSee https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.\n\u001b[39m"
     },
     {
       "nom": "P4 l'Œil (matrice vs référentiel)",
       "ok": true,
       "exit": 0,
-      "duree_s": 15,
+      "duree_s": 17,
       "queue": "OEIL: serveur deja a l'ecoute, il est reutilise.\n  vert  anmeldung.handy.hell  L1:ok L2:ok (5 herites en file) L3:ok L4:ok pixels:IDENTIQUES\n  vert  anmeldung.handy.dunkel  L1:ok L2:ok (5 herites en file) L3:ok L4:ok pixels:IDENTIQUES\n  vert  anmeldung.tablette.hell  L1:ok L2:ok L3:ok L4:ok pixels:IDENTIQUES\n  vert  anmeldung.tablette.dunkel  L1:ok L2:ok L3:ok L4:ok pixels:IDENTIQUES\n  vert  anmeldung.arbeitsplatz.hell  L1:ok L2:ok L3:ok L4:ok pixels:IDENTIQUES\n  vert  anmeldung.arbeitsplatz.dunkel  L1:ok L2:ok L3:ok L4:ok pixels:IDENTIQUES\nOEIL: VERT. Rapport: docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json"
     },
     {
@@ -48,8 +48,8 @@
       "nom": "P6b wrangler deploy",
       "ok": true,
       "exit": 0,
-      "duree_s": 27,
-      "queue": "Uploaded 30 of 30 assets\n✨ Success! Uploaded 30 files (62 already uploaded) (4.21 sec)\nTotal Upload: 0.35 KiB / gzip: 0.26 KiB\nUploaded josan-app (14.09 sec)\nDeployed josan-app triggers (6.78 sec)\n  josan-cockpit.de (custom domain)\n  www.josan-cockpit.de (custom domain)\nCurrent Version ID: f7a88efd-3e67-4778-ba07-fdd386305b05"
+      "duree_s": 37,
+      "queue": "Uploaded 56 of 56 assets\n✨ Success! Uploaded 56 files (36 already uploaded) (4.98 sec)\nTotal Upload: 0.35 KiB / gzip: 0.26 KiB\nUploaded josan-app (14.36 sec)\nDeployed josan-app triggers (6.62 sec)\n  josan-cockpit.de (custom domain)\n  www.josan-cockpit.de (custom domain)\nCurrent Version ID: 611d9978-4790-4aa0-bb24-102da81a7e87"
     },
     {
       "nom": "P7 SCHIRM (verdict production)",

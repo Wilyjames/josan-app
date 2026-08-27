@@ -1,4 +1,4 @@
-# V10 · LA PRÉ-PHASE CORRECTIONS (générée le 2026-08-27 02:17)
+# V10 · LA PRÉ-PHASE CORRECTIONS (générée le 2026-08-27 02:32)
 
 Décision de Wilfrid (28.08, verbatim) : « a) toutes les corection a
 faire a la v6 seront faites dabord a la v10 avant le debut des test.. ».
@@ -21,8 +21,8 @@ modifiés non commités listés au digest).
 | 8 | l.17 | P3 | NEUVE — la cloche « Belegung ohne Mitarbeiter-Konto » ne se tait que quand l'occupation disparaît (Q14 tranchée = (b), Wortlaut 168) |
 | 9 | l.245 | P3 | NEUVE — le gardien `i18n.coverage` reste aveugle a tout `tt(variable)` et a tous les `.js` : 184 chaines candidates non lues |
 | 10 | l.246 | P3 | NEUVE — la boite de suppression d un document ne nomme pas sa cible |
-| 11 | l.248 | P3 | NEUVE — `<html lang>` ne quitte jamais `"de"` : le turc majuscule sous les regles allemandes |
-| 12 | l.249 | P3 | NEUVE — `PLONE DE BORD PE DEPARTAMENT` : un mot qui n existe pas en roumain |
+| 11 | l.248 | P3 | NEUVE — `<html lang>` ne quitte jamais `"de"` : le turc majuscule sous les regles allemandes — **ÉTAT V10 : DEPLOYE le 27.08 (n348) : <html lang> suit la langue active — setActiveLang, seul point de passage des trois appelants (AuthGate x2, App l.996), ecrit document.documentElement.lang = locale BCP 47 (de-DE, fr-FR, en-GB, tr-TR, pl-PL, ro-RO), garde try/catch hors DOM ; cause mesuree le 22.08 : lang reste 'de' sous Turkce, le navigateur casse ONEMLI au lieu de ONEMLI avec point (les regles de casse suivent la langue DECLAREE). Banc n348 4/4 (stub de document, la suite tourne en node), rouge-avant 3/4 ; suite 9226/9226 ; PORTE 8 marches vertes, deploye. RESTE le verdict d ecran (session v10 : selecteur sur Turkce puis lire l attribut et la puce Onemli).** |
+| 12 | l.249 | P3 | NEUVE — `PLONE DE BORD PE DEPARTAMENT` : un mot qui n existe pas en roumain — **ÉTAT V10 : DEPLOYE le 27.08 (n349) : le mot fantome roumain — 'PLONE DE BORD PE DEPARTAMENT' corrige en 'TABLOURI DE BORD PE DEPARTAMENT' dans i18n.auto.js (1 occurrence, 0 restante). BALAYAGE DE FAMILLE mesure et rendu : l heuristique mecanique (tokens uniques du dictionnaire entier, absents de leur cle allemande) rend 7771 candidats — trop bruyante pour separer un mot fantome d un mot rare legitime sans lexique par langue ; la famille appartient a l instrument des LOTs de relecture des signes (l.260, 397 candidats deja en file), qui porte EXACTEMENT ce travail : relecture par lots avec jugement linguistique. Aucun deuxieme 'Plone' evident dans l echantillon trie (les 40 premiers candidats sont des mots reels). RESTE : la famille se solde a l.260, et le verdict d ecran du tableau roumain (session v10).** |
 | 13 | l.252 | P3 | NEUVE — sous `ro`, l'ecran `Stammdaten` rend la liste PSA EN ALLEMAND alors que le dictionnaire la traduit |
 | 14 | l.253 | P3 | NEUVE — une phrase entiere du conseil `Defizit-Analyse` n'est traduite dans aucune langue |
 | 15 | l.254 | P3 | NEUVE — a la bascule d un deploiement, une page deja ouverte charge des chunks qui n existent plus |
