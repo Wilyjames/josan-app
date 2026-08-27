@@ -184,6 +184,18 @@ describe("v10 · moteur KETTE — les pieces sont reellement cablees", () => {
     expect(porte, "P7 joue avec le profil V10").toContain('"--profil", PROFIL_V10');
   });
 
+  it("⑪bis une sonde « oeffentlich » ne partage jamais le navigateur du profil (n376)", () => {
+    const schirm = SRC("scripts/v10/schirm/schirm.mjs");
+    // n376 : brancher --profil sur P7 (n180) a fait heriter une sonde
+    // anonyme de la session du profil — mesure en production, Porte
+    // rouge. Sans ce banc, un refactor pourrait faire disparaitre le
+    // contexte isole en silence et personne ne le verrait avant le
+    // prochain deploiement.
+    expect(schirm, "un contexte isole existe pour les sondes oeffentlich")
+      .toContain('probe.braucht === "oeffentlich" ? await navigateur.createBrowserContext() : null');
+    expect(schirm, "le contexte isole est ferme apres usage").toContain("if (contexteIsole) await contexteIsole.close()");
+  });
+
   it("⑫ la ronde respecte la fenetre avant chaque outil qui lit le sol", () => {
     const ronde = SRC("scripts/v10/moteur/ronde.mjs");
     expect(ronde).toContain("await messfensterFrei()");

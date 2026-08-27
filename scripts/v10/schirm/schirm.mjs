@@ -110,7 +110,20 @@ try {
       continue;
     }
 
-    const page = await navigateur.newPage();
+    // n°376 (27.08 soir, Q20 branche b) : « oeffentlich » veut dire ce
+    // qu'un VISITEUR ANONYME voit — jamais un onglet de plus dans le
+    // navigateur du profil. Tant que --profil restait absent des courses
+    // de production, les deux se confondaient (aucune session nulle
+    // part). Le brancher pour P7 (n°180) a fait mentir lohn-ohne-sitzung
+    // en direct : sa page HERITAIT la session du profil (meme navigateur,
+    // memes cookies), et « sans session, le lien profond rend le
+    // formulaire » devenait faux — mesure en production, PORTE ROUGE.
+    // Chaque sonde « oeffentlich » recoit donc son propre contexte
+    // isole, sans aucun cookie du profil, quelle que soit la sonde et
+    // quel que soit --profil ; « sitzung » seule partage le navigateur
+    // du profil, qui est tout son sens.
+    const contexteIsole = probe.braucht === "oeffentlich" ? await navigateur.createBrowserContext() : null;
+    const page = contexteIsole ? await contexteIsole.newPage() : await navigateur.newPage();
     page.on("console", (m) => { if (m.type() === "error") ligne.console_erreurs.push(m.text().slice(0, 200)); });
     page.on("pageerror", (e) => ligne.console_erreurs.push(String(e).slice(0, 200)));
     await page.setViewport({ width: 1280, height: 900 });
@@ -128,6 +141,7 @@ try {
       ligne.assertions.push({ ok: false, phrase: `exception: ${String(e).slice(0, 200)}` });
     }
     await page.close();
+    if (contexteIsole) await contexteIsole.close();
     // n°365 : une sonde qui PROUVE un refus provoque elle-meme des lignes
     // rouges (« 401 »). Elle peut les declarer — avec leur motif et leur
     // plafond — et elles restent alors AU RAPPORT, absorbees, jamais jetees.
