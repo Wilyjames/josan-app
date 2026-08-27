@@ -117,6 +117,152 @@ export function sitzungBefund(cles, jetztMs = Date.now()) {
 }
 
 // ============================================================
+//  n°379 · UN JETON LISIBLE N'EST PAS UNE SESSION OUVERTE.
+//
+//  Trois fois la même question, trois fois la même réponse. Le n°364
+//  lisait la PRÉSENCE du jeton et s'arrêtait là ; le n°368 y a ajouté
+//  sa DATE et son `refresh_token` ; et le 28.08 le moteur s'est encore
+//  trouvé devant un écran qui montrait le formulaire de connexion
+//  pendant que son garde écrivait « session VIVANTE » — le coffre
+//  (Wortlaut 181, Q19) s'arrêtait sur ce mot, fermait sa fenêtre et ne
+//  collait jamais les identifiants. La porte de reconnexion automatique
+//  du moteur était donc bloquée par le garde qui devait la commander.
+//
+//  LE FAIT. Le jeton SURVIT à la session : il reste sur le disque du
+//  profil quand l'application, elle, ne peut plus s'en servir — jeton
+//  révoqué côté serveur, `refresh_token` déjà consommé par une autre
+//  instance, compte fermé. Aucune lecture du stockage, si serrée
+//  soit-elle, ne peut le savoir : le disque dit ce qu'il PORTE, l'app
+//  seule dit ce qu'elle PEUT.
+//
+//  LA RÈGLE. `sitzungBefund` garde son emploi — nommer le jeton, sa
+//  date, sa relevabilité, tout ce que le n°368 exige d'un rapport — et
+//  ne décide plus si une session vit. C'est l'ÉCRAN qui tranche, et
+//  seulement une fois POSÉ.
+//
+//  POURQUOI « POSÉ » N'EST PAS « CHARGÉ ». L'app rend « Lädt … » tant
+//  que la bibliothèque n'a pas répondu, puis le FORMULAIRE dès qu'elle
+//  répond « pas de session » — et si un relèvement tardif aboutit, elle
+//  bascule sur l'app. Mesure du 28.08 : la même instance lue à 5 s
+//  disait « connecté », à 25 s « formulaire ». Un formulaire vu UNE
+//  fois ne prouve donc rien : il doit TENIR (`haltenMs`). Une barre
+//  latérale, elle, prouve à l'instant même — l'app ne se rend pas sans
+//  session.
+// ============================================================
+
+/** Lecture BRUTE de l'écran, faite dans la page. Aucun jugement ici :
+ *  seulement ce qui est rendu, pour que `schirmDeutung` — pure, donc
+ *  tenue par un banc sans navigateur — puisse le nommer. */
+export async function schirmLesen(page) {
+  return page.evaluate(() => {
+    const txt = (document.body && document.body.innerText) || "";
+    const formulare = [...document.querySelectorAll("form")];
+    return {
+      // `nav.side-nav` : la coquille de l'app authentifiée (App.jsx).
+      seitenleiste: !!document.querySelector("nav.side-nav"),
+      // `.pw-h1` : l'écran « Profil wählen » — une session VIT, la porte
+      // du profil reste à traverser (choix rangé en sessionStorage).
+      profilwahl: !!document.querySelector(".pw-h1"),
+      // Le formulaire de connexion (AuthGate) : e-mail ET mot de passe
+      // dans le MÊME <form>. L'écran PIN des Mitarbeiter porte lui aussi
+      // un `type=password`, sans e-mail : il ne compte pas.
+      anmeldeformular: formulare.some((f) => f.querySelector("input[type=email]") && f.querySelector("input[type=password]")),
+      neuesPasswort: formulare.some((f) => f.querySelector('input[autocomplete="new-password"]')),
+      keinZugang: /Konto noch nicht freigeschaltet/.test(txt),
+      keinNetz: /Keine Verbindung zum Server/.test(txt),
+      titel: txt.split("\n").map((s) => s.trim()).filter(Boolean).slice(0, 3).join(" · ").slice(0, 160),
+    };
+  });
+}
+
+/** PURE — nomme l'état de l'écran à partir de la lecture brute.
+ *  L'ordre est un ordre de PREUVE : ce qui ne peut se rendre sans
+ *  session passe avant ce qui peut se rendre sans elle. */
+export function schirmDeutung(vue) {
+  const v = vue || {};
+  if (v.profilwahl) return "profilwahl";
+  if (v.seitenleiste) return "angemeldet";
+  if (v.keinZugang) return "kein_zugang";
+  if (v.keinNetz) return "kein_netz";
+  if (v.neuesPasswort) return "neues_passwort";
+  if (v.anmeldeformular) return "anmeldeformular";
+  return "unentschieden";
+}
+
+/** PURE — ce qu'un état d'écran dit d'une session, et pourquoi.
+ *  `gesetzt` : l'écran a fini de décider (on peut agir).
+ *  `lebt`    : l'app TRAVAILLE — jamais « le disque porte un jeton ». */
+export function schirmUrteil(zustand) {
+  switch (zustand) {
+    case "angemeldet":
+      return { gesetzt: true, lebt: true, grund: "la barre laterale est rendue : l'app ne se rend pas sans session" };
+    case "profilwahl":
+      return { gesetzt: true, lebt: true, grund: "l'ecran « Profil wählen » est rendu : la session vit, le profil reste a choisir" };
+    case "anmeldeformular":
+      return { gesetzt: true, lebt: false, grund: "le formulaire de connexion TIENT : l'app n'a aucune session, quoi que porte le jeton du disque" };
+    case "neues_passwort":
+      return { gesetzt: true, lebt: false, grund: "l'ecran « Neues Passwort » est rendu : la page vient d'un lien de recuperation, pas d'une session de travail" };
+    case "kein_zugang":
+      return { gesetzt: true, lebt: false, grund: "« Konto noch nicht freigeschaltet » : le compte est connecte mais SANS role — se reconnecter n'y changera rien" };
+    case "kein_netz":
+      return { gesetzt: true, lebt: false, grund: "« Keine Verbindung zum Server » : l'ecran de travail est hors d'atteinte, la session n'y est pour rien" };
+    default:
+      return { gesetzt: false, lebt: false, grund: "l'ecran n'a pas fini de se poser" };
+  }
+}
+
+/** LE GARDE. Interroge l'ÉCRAN jusqu'à ce qu'il soit POSÉ, et rend le
+ *  constat avec ce qu'il a vu et le temps qu'il a mis.
+ *  @param page             la page DÉJÀ portée sur l'app
+ *  @param opts.sekunden    combien de temps au plus (l'app décide en ~15 s)
+ *  @param opts.haltenMs    combien de temps le formulaire doit TENIR
+ *  @param opts.aufProfilwahl (facultatif) traverser la porte du profil —
+ *                          A5 : une porte se traverse, elle ne se contourne pas
+ */
+export async function sitzungAmSchirm(page, opts = {}) {
+  const sekunden = opts.sekunden || 40;
+  const haltenMs = opts.haltenMs === undefined ? 8000 : opts.haltenMs;
+  const takt = opts.takt || 1000;
+  const aufProfilwahl = typeof opts.aufProfilwahl === "function" ? opts.aufProfilwahl : null;
+
+  const depart = Date.now();
+  const seit = () => Math.round((Date.now() - depart) / 100) / 10;
+  let formularSeit = null;
+  let vue = null;
+  let zustand = "unentschieden";
+  let profilwahlDurchschritten = false;
+
+  while (Date.now() - depart < sekunden * 1000) {
+    try { vue = await schirmLesen(page); } catch { /* re-rendu ou navigation en cours */ }
+    zustand = schirmDeutung(vue);
+
+    if (zustand === "profilwahl" && aufProfilwahl && !profilwahlDurchschritten) {
+      profilwahlDurchschritten = true;
+      await aufProfilwahl(page);
+      await warten(2500);
+      formularSeit = null;
+      continue;
+    }
+    if (zustand === "anmeldeformular") {
+      // Le trou du 28.08 : le formulaire est rendu pendant que le
+      // relèvement du jeton est en vol. On ne le croit qu'une fois tenu.
+      if (formularSeit === null) formularSeit = Date.now();
+      if (Date.now() - formularSeit < haltenMs) { await warten(takt); continue; }
+    } else {
+      formularSeit = null;
+    }
+    const urteil = schirmUrteil(zustand);
+    if (urteil.gesetzt) return { ...urteil, zustand, sekunden: seit(), gesehen: vue, profilwahlDurchschritten };
+    await warten(takt);
+  }
+
+  return {
+    gesetzt: false, lebt: false, zustand, sekunden: seit(), gesehen: vue, profilwahlDurchschritten,
+    grund: `l'ecran n'a pas fini de se poser en ${sekunden} s (dernier etat lu : ${zustand})`,
+  };
+}
+
+// ============================================================
 //  NAVIGUER PAR LE TEXTE — pour les sondes SCHIRM « sitzung ».
 //
 //  L'app n'a pas de route par écran (`view` est un état React, pas une

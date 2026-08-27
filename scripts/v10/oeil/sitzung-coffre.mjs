@@ -9,6 +9,21 @@
 //  profil V10 sans session, il ne se contente plus d'attendre : il
 //  tente ce coffre avant de poser le drapeau.
 //
+//  n°379 — CE QUE CE SCRIPT DEMANDAIT, ET A QUI. Il lisait le JETON
+//  DANS LE STOCKAGE, et s'arretait sur ce seul mot : « session deja
+//  vivante, rien a faire ». Mesure du 28.08, meme profil, meme minute :
+//  le stockage disait vivant, une fenetre reelle montrait le formulaire
+//  de connexion, lu quatre fois de 3 s a 25 s. Le jeton survit a la
+//  session. La seule porte automatique de reconnexion du moteur etait
+//  donc bloquee par le garde qui devait la commander — et la serie
+//  (scripts/v10/moteur/serie.ps1, Wortlaut 182) posait le drapeau et
+//  attendait un homme pour rien.
+//
+//  Le garde interroge desormais l'ECRAN POSE (gemeinsam.mjs,
+//  `sitzungAmSchirm`), et le geste vit dans anmeldung-im-fenster.mjs —
+//  reutilisable par un script de mesure qui veut se connecter DANS la
+//  fenetre ou il mesure, sans recopier le coffre.
+//
 //  LES GARDES, identiques a scripts/marathon/josan-secret-clipboard.ps1
 //  (L209, campagne v6, jamais mis en defaut) :
 //    · le secret ne quitte JAMAIS ce script vers un contexte, une
@@ -23,49 +38,17 @@
 //           1 + "ROUGE ..." sinon, avec le motif, jamais le secret.
 // ============================================================
 import puppeteer from "puppeteer-core";
-import { join, dirname } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 import { mkdirSync } from "node:fs";
 import { homedir } from "node:os";
-import { execFileSync } from "node:child_process";
-import { chromePfad, sitzungImSpeicher, speicherSchluessel } from "../gemeinsam.mjs";
+import { chromePfad } from "../gemeinsam.mjs";
+import { anmeldenImFenster } from "./anmeldung-im-fenster.mjs";
 
-const ici = dirname(fileURLToPath(import.meta.url));
-const repo = join(ici, "..", "..", "..");
 const args = process.argv.slice(2);
 const lireArg = (n, d) => { const i = args.indexOf(n); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
 
 const PROFIL = lireArg("--profil", join(homedir(), "JosanV10", "profil"));
 mkdirSync(PROFIL, { recursive: true });
-
-const COFFRE_SCRIPT = join(repo, "scripts", "marathon", "josan-secret-clipboard.ps1");
-
-/** Pose le champ demande au presse-papiers. N'imprime et ne rend
- *  JAMAIS le secret — seul JOSAN_CLIPBOARD_READY sort du process, le
- *  meme contrat que le script v6. */
-function poseAuPressePapiers(champ) {
-  const out = execFileSync("powershell.exe", [
-    "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", COFFRE_SCRIPT,
-    "-Field", champ, "-AutoClearSeconds", "20",
-  ], { encoding: "utf8" });
-  if (!/JOSAN_CLIPBOARD_READY/.test(out)) throw new Error("le coffre n'a pas repondu READY");
-}
-
-/** Second filet, en plus de l'auto-clear differe du coffre : on vide
- *  nous-memes des que le collage est fait. */
-async function videPressePapiersMaintenant(page) {
-  try { await page.evaluate(async () => { try { await navigator.clipboard.writeText(""); } catch { } }); }
-  catch { /* page en cours de navigation */ }
-}
-
-async function colleEtVide(page, selecteur, champ) {
-  await page.focus(selecteur);
-  poseAuPressePapiers(champ);
-  await page.keyboard.down("Control");
-  await page.keyboard.press("KeyV");
-  await page.keyboard.up("Control");
-  await videPressePapiersMaintenant(page);
-}
 
 // headless:false, JAMAIS "new" — mesure du 27.08 : le Chrome headless
 // de cet environnement n'a AUCUN acces au presse-papiers Windows reel
@@ -83,54 +66,17 @@ try {
   await page.goto("https://josan-cockpit.de/", { waitUntil: "domcontentloaded" });
   await page.bringToFront();
 
-  const dejaVivante = sitzungImSpeicher(await speicherSchluessel(page));
-  if (dejaVivante) {
-    console.log("VERT · session deja vivante, rien a faire.");
-    await nav.close();
-    process.exit(0);
-  }
+  const r = await anmeldenImFenster(page);
 
-  const forme = await page.evaluate(() => ({
-    mails: document.querySelectorAll("input[type=email]").length,
-    pws: document.querySelectorAll("input[type=password]").length,
-  }));
-  if (forme.mails !== 1 || forme.pws !== 1) {
-    console.log(`ROUGE · le formulaire de connexion n'est pas celui attendu (mails=${forme.mails} pws=${forme.pws}).`);
-    await nav.close();
-    process.exit(1);
-  }
+  // Le mot rendu porte toujours CE QUE L'ECRAN A MONTRE et en combien
+  // de temps : n°368 — « vivante » ne se reecrit plus sans son sujet.
+  const ou = `ecran « ${r.zustand} » apres ${r.sekunden} s`;
+  if (r.lebt && r.geste === "schon_offen") console.log(`VERT · session deja vivante — ${ou} : ${r.grund}`);
+  else if (r.lebt) console.log(`VERT · session nee par le coffre — ${ou}.`);
+  else console.log(`ROUGE · ${r.grund} (${ou}).`);
 
-  try {
-    await colleEtVide(page, "input[type=email]", "Username");
-    await colleEtVide(page, "input[type=password]", "Password");
-  } catch (e) {
-    await videPressePapiersMaintenant(page);
-    console.log(`ROUGE · le coffre n'a pas pu etre lu : ${(e && e.message) || e}`);
-    await nav.close();
-    process.exit(1);
-  }
-
-  const bouton = await page.evaluate(() => {
-    const b = document.querySelector("form button[type=submit]");
-    if (b) b.click();
-    return !!b;
-  });
-  if (!bouton) {
-    console.log("ROUGE · aucun bouton de soumission trouve.");
-    await nav.close();
-    process.exit(1);
-  }
-
-  let vivante = false;
-  for (let i = 0; i < 15 && !vivante; i++) {
-    await new Promise((r) => setTimeout(r, 1000));
-    try { vivante = sitzungImSpeicher(await speicherSchluessel(page)); } catch { /* re-rendu en cours */ }
-  }
-
-  if (vivante) { console.log("VERT · session nee par le coffre."); await nav.close(); process.exit(0); }
-  console.log("ROUGE · le coffre a colle les identifiants, aucune session n'est nee (identifiants perimes ?).");
   await nav.close();
-  process.exit(1);
+  process.exit(r.lebt ? 0 : 1);
 } catch (e) {
   console.log(`ROUGE · erreur inattendue : ${(e && e.message) || e}`);
   try { await nav.close(); } catch { /* deja fermee */ }

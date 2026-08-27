@@ -302,10 +302,20 @@ describe("v10 · moteur KETTE — les pieces sont reellement cablees", () => {
 
   it("⑯bis le coffre (Wortlaut 181, Q19b) porte ses gardes par leur nom", () => {
     const coffre = SRC("scripts/v10/oeil/sitzung-coffre.mjs");
+    // n°379 : le GESTE (coller, soumettre, redemander a l'ecran) a quitte
+    // la ligne de commande pour son propre module — un script de mesure
+    // qui veut se connecter DANS la fenetre ou il mesure ne recopie plus
+    // le coffre (le tick n378 l'avait fait, et deux copies d'un meme
+    // secret finissent par diverger). Les gardes le suivent : elles se
+    // lisent desormais la, et ce banc les y lit.
+    const geste = SRC("scripts/v10/oeil/anmeldung-im-fenster.mjs");
     // Le secret ne sort jamais de PowerShell vers Node : seul le
     // signal JOSAN_CLIPBOARD_READY traverse, jamais la valeur elle-meme.
-    expect(coffre, "le meme script v6, jamais un autre").toContain("josan-secret-clipboard.ps1");
-    expect(coffre, "le signal atteste, jamais le secret").toContain("JOSAN_CLIPBOARD_READY");
+    expect(geste, "le meme script v6, jamais un autre").toContain("josan-secret-clipboard.ps1");
+    expect(geste, "le signal atteste, jamais le secret").toContain("JOSAN_CLIPBOARD_READY");
+    // Le module du geste n'imprime RIEN : il rend un constat, et c'est la
+    // ligne de commande qui parle. Un secret ne traverse pas une sortie.
+    expect(geste.match(/console\.log\(/g), "le geste ne parle pas, il rend").toBe(null);
     // Ce script n'imprime jamais rien d'autre que VERT ou ROUGE.
     expect(coffre.match(/console\.log\(/g)?.length, "chaque sortie est VERT ou ROUGE").toBeGreaterThan(0);
     for (const ligne of coffre.split("\n").filter((l) => l.includes("console.log("))) {
@@ -313,12 +323,18 @@ describe("v10 · moteur KETTE — les pieces sont reellement cablees", () => {
     }
     // Le presse-papiers est vide APRES chaque collage, en plus de
     // l'auto-clear differe du coffre lui-meme (le second filet, n181).
-    expect(coffre, "le presse-papiers est vide apres chaque collage").toContain("videPressePapiersMaintenant");
+    expect(geste, "le presse-papiers est vide apres chaque collage").toContain("videPressePapiersMaintenant");
     // n181 : headless "new" n'a pas acces au presse-papiers Windows reel
     // dans cet environnement (mesure du 27.08) — seule une fenetre visible
     // recoit le Ctrl+V. Sans ce banc, un retour a "new" romprait le coffre
     // en silence (le script sortirait ROUGE sans dire pourquoi).
     expect(coffre, "jamais headless:\"new\" — le Ctrl+V n'y colle rien").toContain("headless: false");
+    // n°379 — ET IL NE DEMANDE PLUS SON AVIS AU DISQUE. Le jeton survit a
+    // la session : le coffre disait « VERT · session deja vivante » devant
+    // un formulaire de connexion, et ne collait jamais rien. La porte de
+    // reconnexion automatique du moteur (Q19) etait bloquee par son garde.
+    expect(coffre + geste, "le jeton du disque ne commande plus le coffre").not.toMatch(/sitzungImSpeicher|sitzungBefund/);
+    expect(geste, "c'est l'ecran POSE qui tranche").toContain("sitzungAmSchirm");
   });
 });
 

@@ -33,7 +33,7 @@ import { readdirSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import puppeteer from "puppeteer-core";
-import { chromePfad, serveurLocal, sitzungBefund, speicherSchluessel, konsoleSortieren } from "../gemeinsam.mjs";
+import { chromePfad, serveurLocal, sitzungAmSchirm, sitzungBefund, speicherSchluessel, konsoleSortieren } from "../gemeinsam.mjs";
 
 const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
@@ -68,31 +68,46 @@ try {
   //  authentification, et rougir à faux devant l'écran d'accueil. On lit
   //  donc la session UNE fois, ici, et son absence devient un SAUT AVEC
   //  MOTIF — un refus exige son motif.
+  //
+  //  n°379 · ET ON LA LIT À L'ÉCRAN, PAS DANS LE STOCKAGE. Le 28.08, ce
+  //  rapport portait « profil : session VIVANTE (jeton jusqu'au …) »
+  //  pendant que le lauf rougissait sur « le rôle Administrator est
+  //  actif » et « la section STUNDENLÖHNE JE MITARBEITER se rend » —
+  //  deux assertions qui ne peuvent être vraies hors session. Le jeton
+  //  du disque survit à la session ; seule l'app peut dire si elle
+  //  travaille. La page de garde est ouverte DANS LE MÊME NAVIGATEUR
+  //  que les sondes : ce qu'elle mesure est ce qu'elles rencontreront.
+  //  Le constat du JETON reste au rapport — le n°368 exige un sujet et
+  //  une date — mais il ne décide plus rien.
   // ============================================================
   let sitzungLebt = false;
   if (PROFIL) {
-    // n°368 : le rapport nommait l'état sans jamais nommer son sujet.
-    // Il porte desormais le PROFIL lu, l'échéance du jeton et le motif :
-    // « VIVANTE » et « ABSENTE » écrits le même jour sur deux lignes ne
-    // laissent plus le lecteur deviner s'il s'agit du même profil.
-    let befund = { lebt: false, motif: "profil illisible (la page n'a pas repondu)" };
+    let schirm = { lebt: false, zustand: "unlesbar", grund: "profil illisible (la page n'a pas repondu)", sekunden: 0 };
+    let befund = { lebt: false, motif: "jeton non relu (la page n'a pas repondu)" };
     const sonde = await navigateur.newPage();
     try {
       await sonde.goto(BASE, { waitUntil: "domcontentloaded" });
+      // Le JETON se lit d'abord, a la seconde ou l'ancien garde le lisait :
+      // sinon l'app, qui jette la cle des que son relevement echoue, ferait
+      // disparaitre du rapport la contradiction meme que le n°379 nomme.
       await new Promise((r) => setTimeout(r, 1200));
       befund = sitzungBefund(await speicherSchluessel(sonde));
+      schirm = await sitzungAmSchirm(sonde);
     } catch (e) {
-      befund = { lebt: false, motif: `profil illisible : ${String(e).slice(0, 120)}` };
+      schirm = { lebt: false, zustand: "unlesbar", grund: `profil illisible : ${String(e).slice(0, 120)}`, sekunden: 0 };
     }
     await sonde.close();
-    sitzungLebt = !!befund.lebt;
+    sitzungLebt = !!schirm.lebt;
     rapport.sitzung = sitzungLebt ? "VIVANTE" : "ABSENTE";
     rapport.profil = PROFIL;
-    rapport.sitzung_befund = befund;
+    rapport.sitzung_schirm = schirm;
+    rapport.sitzung_befund = befund;   // le JETON : nommé, jamais décisif (n°379)
     console.log(`  profil : ${PROFIL}`);
-    console.log(`  profil : session ${sitzungLebt ? "VIVANTE" : "ABSENTE"}`
-      + (befund.echeance ? ` (jeton jusqu'au ${befund.echeance})` : "")
-      + ` — ${befund.motif}`);
+    console.log(`  profil : session ${sitzungLebt ? "VIVANTE" : "ABSENTE"} a l'ECRAN`
+      + ` (etat « ${schirm.zustand} » apres ${schirm.sekunden} s) — ${schirm.grund}`);
+    console.log(`  profil : le jeton du disque dit « ${befund.lebt ? "vivant" : "absent"} »`
+      + (befund.echeance ? ` (jusqu'au ${befund.echeance})` : "")
+      + ` — ${befund.motif} [n°379 : il ne decide rien]`);
   }
 
   for (const f of fichiers) {
