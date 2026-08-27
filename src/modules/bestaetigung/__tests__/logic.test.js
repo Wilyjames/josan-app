@@ -37,7 +37,7 @@ describe("clés & fingerprint (version KV)", () => {
     const e = eVon(w, "Anna", 0);
     expect(e.id).toBe(`${w.tag}_0_0_0`);
     expect(sKey(e)).toBe("b0:t0:p0");
-    expect(wKey(w.tag, "Anna")).toBe(`${w.tag}_Anna`);
+    expect(wKey(w.tag, "Anna"), "n°345 (Wortlaut 169) : la part nom est abaissée").toBe(`${w.tag}_anna`);
   });
   it("le fingerprint couvre date, heure, lieu ET fonction — stable si rien ne change", () => {
     const w = mkWeek();
@@ -93,12 +93,12 @@ describe("rétrocompat — l'ancien format state:conf reste lisible", () => {
   });
   it("une entrée v1 seule rend TOUS les Einsätze du MA verts, sans détection de changement (comportement v1 exact)", () => {
     const w = mkWeek();
-    const map = wochenStatus(w, { [`${w.tag}_Anna`]: "2026-07-16T10:00:00Z" }, {});
+    const map = wochenStatus(w, { [wKey(w.tag, "Anna")]: "2026-07-16T10:00:00Z" }, {});
     expect(map.get(`${w.tag}_0_0_0`).st).toBe("bestaetigt");
     expect(map.get(`${w.tag}_0_1_0`).st).toBe("bestaetigt");
     // même après modification du plan : pas de snapshot v1 → pas de « geändert »
     w.blocks[0].days[0].uhrzeit = "09:00-17:00";
-    const map2 = wochenStatus(w, { [`${w.tag}_Anna`]: "2026-07-16T10:00:00Z" }, {});
+    const map2 = wochenStatus(w, { [wKey(w.tag, "Anna")]: "2026-07-16T10:00:00Z" }, {});
     expect(map2.get(`${w.tag}_0_0_0`).st).toBe("bestaetigt");
   });
 });
@@ -198,10 +198,10 @@ describe("projections & bilans", () => {
 
   it("legacyProjektion : entrée state:conf ⟺ TOUTES les Schichten vertes", () => {
     const w = mkWeek();
-    const c2 = { [`${w.tag}_Anna`]: conf2Fuer(w, "Anna", "bestaetigt") };
+    const c2 = { [wKey(w.tag, "Anna")]: conf2Fuer(w, "Anna", "bestaetigt") };
     expect(legacyProjektion(w, "Anna", wochenStatus(w, {}, c2))).toBe(true);
     // une des deux repasse pendeln → plus de projection
-    c2[`${w.tag}_Anna`].schichten["b0:t1:p0"] = { st: "pendeln", ts: "2026-07-16T13:00:00Z" };
+    c2[wKey(w.tag, "Anna")].schichten["b0:t1:p0"] = { st: "pendeln", ts: "2026-07-16T13:00:00Z" };
     expect(legacyProjektion(w, "Anna", wochenStatus(w, {}, c2))).toBe(false);
   });
   it("les Einsätze storniert sont hors périmètre (pas de Bestätigung, pas de projection)", () => {
@@ -212,7 +212,7 @@ describe("projections & bilans", () => {
   });
   it("offene/geaenderte/abgelehnte listent par statut", () => {
     const w = mkWeek();
-    const c2 = { [`${w.tag}_Anna`]: conf2Fuer(w, "Anna", "bestaetigt") };
+    const c2 = { [wKey(w.tag, "Anna")]: conf2Fuer(w, "Anna", "bestaetigt") };
     w.blocks[0].days[0].uhrzeit = "09:00-17:00"; // Anna tag 0 → geaendert
     const map = wochenStatus(w, {}, c2);
     expect(geaenderteVon(w, "Anna", map).map((e) => e.tag)).toEqual([0]);
@@ -221,7 +221,7 @@ describe("projections & bilans", () => {
   });
   it("wochenBilanz : les heures bestätigt ne comptent QUE le vert (computeWeek/Lohn inchangés à côté)", () => {
     const w = mkWeek();
-    const c2 = { [`${w.tag}_Anna`]: conf2Fuer(w, "Anna", "bestaetigt") };
+    const c2 = { [wKey(w.tag, "Anna")]: conf2Fuer(w, "Anna", "bestaetigt") };
     const b = wochenBilanz(w, wochenStatus(w, {}, c2));
     // Anna verte sur ses 2 Einsätze ; Ben offen → ses minutes ne comptent pas
     const erwartet = netMinutes("07:00", "19:00") + netMinutes("07:00", "17:00");

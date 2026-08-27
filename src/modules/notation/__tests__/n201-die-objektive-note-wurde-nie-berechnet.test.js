@@ -22,6 +22,7 @@
 //  chemin retenu CALCULE depuis les quotas vivants : aucun barème, aucune
 //  écriture, rien de posé sur personne.
 // ============================================================
+import { wKey } from "../../bestaetigung/logic.js"; // n°345
 import { describe, it, expect } from "vitest";
 import { antwortQuote, objektiveNoteAusQuoten, AUTO_QUELLEN } from "../logic.js";
 // Les VRAIS voisins — pas des doublures. C'est entre eux que vivait le défaut.
@@ -100,7 +101,7 @@ function mkWeek() {
 
 // Le magasin de réponses, écrit comme l'app l'écrit : conf2[weekTag_name].
 const conf2Mit = (week, name, parSchicht) => ({
-  [`${week.tag}_${name}`]: {
+  [wKey(week.tag, name)]: { // n°345
     ts: new Date(2026, 6, 14).toISOString(),
     schichten: Object.fromEntries(Object.entries(parSchicht)
       .map(([k, st]) => [k, { st, ts: new Date(2026, 6, 14).toISOString(), quelle: "app" }])),

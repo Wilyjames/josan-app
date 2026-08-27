@@ -1,4 +1,4 @@
-# V10 · LA PRÉ-PHASE CORRECTIONS (générée le 2026-08-27 00:54)
+# V10 · LA PRÉ-PHASE CORRECTIONS (générée le 2026-08-27 01:43)
 
 Décision de Wilfrid (28.08, verbatim) : « a) toutes les corection a
 faire a la v6 seront faites dabord a la v10 avant le debut des test.. ».
@@ -12,7 +12,7 @@ modifiés non commités listés au digest).
 | # | file l. | priorité | titre |
 |---|---|---|---|
 | 1 | l.10 | P2 | NEUVE — `hoch` porte le devoir d'un `wichtig`, chez les QUATRE consommateurs (Q13 tranchée = (a), Wortlaut 173) — **ÉTAT V10 : DEPLOYE le 29.08 (n344, commit 5594dc30, adoption worker 88) : app par la PORTE (8 marches vertes) + push-dispatch, notify, backfill vers la production ; RESTE le verdict d ecran (cloche authentifiee), en attente de la session du profil v10** |
-| 2 | l.13 | P2 | NEUVE — la casse ne distingue jamais deux hommes : `gleicherName` redevient l'autorité UNIQUE (Q15 tranchée = (a), Wortlaut 169) — **ÉTAT V10 : CONDITION D ENTREE PROUVEE le 29.08 (sonde SQL production, lecture seule) : ZERO paire reelle divergente par la casse parmi les 69 fiches, ZERO nom du plan divergeant d une fiche. DECOUVERTE DE CADRAGE : namensSchluessel est une cle PERSISTEE (state:conf porte des cles en casse d origine) : l unification exige le rattrapage par identite des lectures a cle-nom, sous la loi du n321 (les deux visages ne divergent jamais). Chantier complet au prochain tick.** |
+| 2 | l.13 | P2 | NEUVE — la casse ne distingue jamais deux hommes : `gleicherName` redevient l'autorité UNIQUE (Q15 tranchée = (a), Wortlaut 169) — **ÉTAT V10 : DEPLOYE le 29.08 (n345) : la casse ne distingue plus deux hommes (Wortlaut 169). L autorite namensSchluessel abaisse, gleicherName/wKey/dwKey suivent d un geste ; les 4 cartes persistees (conf, conf2, wa, durchfuehrung) rattrapees au chargement ; le jumeau local du Kraftstoff et la copie de l einsatzsteuerung ont disparu ; 8 fabricants bruts de App.jsx rallies a wKey (le banc n345 en a attrape 3 que la premiere passe avait manques) ; la fuite d affichage de ruheVerstoesse reparee (le nom rendu est celui de l Einsatz) ; un site d indexation de plus decouvert et deja conforme (bilanz). Banc n345 11/11, rouge-avant 9/11 ; ~30 bancs alignes sur la loi (fixtures par le fabricant, gels d ancienne loi reecrits avec leur histoire) ; suite 9211/9211 ; PORTE 8 marches vertes, deploye. RESTE le verdict d ecran (session v10).** |
 | 3 | l.14 | P2 | NEUVE — la clé du Vorschlag `rueckgabe_faellig` porte le FAIT, pas la paire à vie (Q11 tranchée = (b), Wortlaut 166) |
 | 4 | l.15 | P2 | NEUVE — la Fahrgemeinschaft s'aligne : personne ne conduit sans permis au dossier (Q16 tranchée = (a), Wortlaut 170) |
 | 5 | l.8 | P3 | NEUVE — L'ŒIL (V10), premier regard : l'Anmeldung au téléphone porte CINQ cibles sous la loi du pouce, et un 404 fantôme |

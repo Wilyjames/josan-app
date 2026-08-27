@@ -183,10 +183,13 @@ describe("n°320 · UNIT — le plan du salarié ne dépend plus d'une espace", 
     expect(s, "le sens de la divergence ne change pas la réponse").toHaveLength(3);
   });
 
-  it("⑤ LA LIMITE, ASSERTÉE : la CASSE reste distincte — `Q15` n'est pas tranchée", () => {
+  it("⑤ L'ANCIENNE LIMITE EST TOMBÉE : la casse ne sépare plus (n°345, Wortlaut 169)", () => {
+    // Ce cas assertait la limite « Q15 n'est pas tranchée ». Elle l'est,
+    // le 26.08, branche (a) : le salarié retrouve ses Schichten quelle
+    // que soit la casse saisie.
     expect(nextShifts(mkData(), "t14-ma-b", MONTAG_FRUEH),
-      "élargir à la casse inventerait une règle métier").toHaveLength(0);
-    expect(gleicherName("Hans Müller", "hans müller")).toBe(false);
+      "la casse ne cache plus son plan").toHaveLength(3);
+    expect(gleicherName("Hans Müller", "hans müller"), "169 : même homme").toBe(true);
     expect(gleicherName("Hans  Müller", " Hans Müller ")).toBe(true);
   });
 
@@ -203,9 +206,9 @@ describe("n°320 · UNIT — le plan du salarié ne dépend plus d'une espace", 
       .toContain("P-TEST48-ZUSCHLAG");
     expect((ics.match(/BEGIN:VEVENT/g) || []).length,
       "trois Schichten, trois événements").toBe(3);
-    // Contre-épreuve : sous l'ancienne comparaison, ce fichier serait vide.
-    const leer = buildICS("t14-ma-b", mkData(), {});
-    expect((leer.match(/BEGIN:VEVENT/g) || []).length).toBe(0);
+    // n°345 : la casse ne vide plus le calendrier — même fichier, même homme.
+    const gleich = buildICS("t14-ma-b", mkData(), {});
+    expect((gleich.match(/BEGIN:VEVENT/g) || []).length, "169 : mêmes trois événements").toBe(3);
   });
 
   it("⑧ `einsaetzeImZeitraum` répondait DÉJÀ juste — aucune régression sur lui", () => {
@@ -348,7 +351,9 @@ describe("n°320 · SOURCE — plus d'égalité stricte, et les définitions LOC
     const alle = [...WOCHE_CODE.matchAll(/(?:const|let|function)\s+gleicherName\s*[=(]/g)];
     expect(alle, "aucune définition locale dans woche.js — il lit l'autorité").toHaveLength(0);
     const lokal = [...nurCode(HOOKS).matchAll(/const\s+gleicherName\s*=/g)];
-    expect(lokal, "kraftstoff en garde UNE, connue et gelée").toHaveLength(1);
+    // n°345 : le gel Q15 est levé, la définition locale a disparu — le
+    // module lit l'autorité, et ce recensement doit rester à ZÉRO.
+    expect(lokal, "plus aucune définition locale : l'autorité est seule").toHaveLength(0);
   });
 
   it("㉒ LA FAMILLE, REFERMÉE SUR SES DIX-NEUF SITES — c'est L'ÉCRAN qui l'a élargie", () => {
@@ -385,13 +390,12 @@ describe("n°320 · SOURCE — plus d'égalité stricte, et les définitions LOC
     }
   });
 
-  it("㉓ le site de Kraftstoff est GELÉ sur `Q15`, et le gel est écrit là où il vit", () => {
-    // Il n'est pas oublié : il diverge, on sait pourquoi, et le motif est
-    // dans le fichier même. Si quelqu'un l'aligne sans réponse de Wilfrid,
-    // ce banc tombe.
-    expect(HOOKS, "la divergence connue : la casse").toMatch(/toLowerCase/);
-    expect(HOOKS, "le gel doit nommer sa question").toMatch(/Q15/);
+  it("㉓ le gel Q15 est LEVÉ, et le fichier porte la décision (n°345, Wortlaut 169)", () => {
+    // L'ancien cas gardait le gel. La décision l'a levé : le fichier doit
+    // nommer la loi qui l'a remplacé, et importer l'autorité.
+    expect(HOOKS, "la décision est écrite là où vivait le gel").toMatch(/Wortlaut 169|n°345/);
+    expect(HOOKS, "le module lit l'autorité").toMatch(/import \{[^}]*gleicherName[^}]*\} from "\.\.\/\.\.\/lib\/format\.js"/);
     const FRAGEN = readFileSync(new URL("../../../docs/TEST-ULTIME/FRAGEN-WILFRID.md", import.meta.url), "utf8");
-    expect(FRAGEN, "…et la question doit exister, ouverte, chez Wilfrid").toMatch(/\*\*Q15 —/);
+    expect(FRAGEN, "…et la question est TRANCHÉE chez Wilfrid").toMatch(/q15\)a|Wortlaut 169/);
   });
 });

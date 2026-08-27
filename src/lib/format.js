@@ -51,8 +51,41 @@ export const clean=(x)=>String(x??"").replace(/\s+/g," ").trim();
 //  plus : ni casse, ni accents, ni surnom) : on n'invente aucune règle
 //  métier, on la rend lisible par les deux moitiés de l'application.
 // ============================================================
-export const namensSchluessel=(x)=>clean(x);
+// ------------------------------------------------------------
+//  n°345 — LA CASSE NE DISTINGUE PLUS DEUX HOMMES (Wortlaut 169,
+//  décision de Wilfrid du 26.08 : « Hans Müller » et « hans müller »
+//  sont le MÊME homme, partout).
+//
+//  Sonde de production du 29.08, AVANT d'écrire : ZÉRO paire réelle ne
+//  diverge par la casse parmi les 69 fiches, ZÉRO nom du plan ne
+//  diverge d'une fiche — le moment sûr pour unifier, c'est maintenant.
+//
+//  Le changement vit ICI et nulle part ailleurs : `namensSchluessel`
+//  DÉFINIT `gleicherName` (loi du n°321) et `wKey` (les cartes
+//  persistées state:conf / state:conf2 / state:wa) — les deux visages
+//  et les clés suivent d'un seul geste. Les clés DÉJÀ écrites en casse
+//  d'origine sont rattrapées par `schluesselKarteNormalisieren` au
+//  chargement, une fois, avec ré-écriture tracée.
+// ------------------------------------------------------------
+export const namensSchluessel=(x)=>clean(x).toLowerCase();
 export const gleicherName=(a,b)=>namensSchluessel(a)===namensSchluessel(b);
+/** Rattrape une carte persistée à clés `${tag}_${nom}` écrites avant le
+ *  n°345 : la part nom passe par l'autorité. Rend la même carte si rien
+ *  ne change (les lecteurs peuvent tester l'identité). En cas de
+ *  collision (deux vieilles clés, un même homme), la valeur la plus
+ *  récente au sens lexicographique gagne — sans paire réelle divergente
+ *  en production (sonde du 29.08), ce cas est théorique. */
+export const schluesselKarteNormalisieren=(karte)=>{
+  if(!karte||typeof karte!=="object")return karte;
+  let geaendert=false;const neu={};
+  for(const k of Object.keys(karte)){
+    const i=k.indexOf("_");
+    const nk=i<0?k:`${k.slice(0,i)}_${namensSchluessel(k.slice(i+1))}`;
+    if(nk!==k)geaendert=true;
+    if(!(nk in neu)||String(karte[k])>String(neu[nk]))neu[nk]=karte[k];
+  }
+  return geaendert?neu:karte;
+};
 export const isX=(x)=>["x","X","1","ja","JA","Ja","✓"].includes(clean(x));
 export const euro=(n)=>`${Number(n||0).toFixed(2).replace(".",",")} €`;
 // ============================================================

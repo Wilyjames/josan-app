@@ -10,6 +10,7 @@
 //  chaîne AZK, le Nachweis, l'Unterkunft, les statistiques, la trace
 //  universelle — et à la fin, les deux interrupteurs du master.
 // ============================================================
+import { wKey } from "../modules/bestaetigung/logic.js"; // n°345
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { MEM, setDemo, sSet, sGet, setGlobalDemo } from "../lib/storage.js";
 import {
@@ -73,7 +74,7 @@ describe("17A — du catalogue codé à la paie, porte comprise", () => {
     // ③ Anna confirme (version courante) — Bernd non.
     const eAnna = vorher.find((e) => e.name === "Anna Muster");
     const snap = schnappschuss(eAnna, w.monday);
-    setBestaetigungsTor({ conf: {}, conf2: { [`${TAG}_Anna Muster`]: { ts: "x", schichten: {
+    setBestaetigungsTor({ conf: {}, conf2: { [wKey(TAG, "Anna Muster")]: { ts: "x", schichten: {
       [`b0:t6:p0`]: { st: "bestaetigt", ts: "x", v: fingerprint(snap), snap } } } } });
     const eins = weekEinsaetze(w);
     expect(eins.find((e) => e.name === "Anna Muster").wirk.zaehlt, "Anna compte").toBe(true);

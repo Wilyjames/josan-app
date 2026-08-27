@@ -14,7 +14,7 @@ const einsatz = (o = {}) => ({ block: 0, tag: 0, pi: 0, name: "Anna", von: "07:0
 describe("clés — mêmes que la Bestätigung (même objet référencé)", () => {
   it("dsKey / dwKey", () => {
     expect(dsKey({ block: 2, tag: 3, pi: 1 })).toBe("b2:t3:p1");
-    expect(dwKey("20.07-26.07", "Anna")).toBe("20.07-26.07_Anna");
+    expect(dwKey("20.07-26.07", "Anna"), "n°345 (Wortlaut 169)").toBe("20.07-26.07_anna");
   });
 });
 
@@ -42,7 +42,7 @@ describe("istFaellig — on ne constate rien avant la fin de la Schicht", () => 
 });
 
 describe("statusVon / eintragVon", () => {
-  const state = { "T_Anna": { schichten: { "b0:t0:p0": { st: "nicht_durchgefuehrt", grundId: "krank" } } } };
+  const state = { "T_anna": { schichten: { "b0:t0:p0": { st: "nicht_durchgefuehrt", grundId: "krank" } } } };
 
   it("sans constat → 'offen' (jamais supposé fait)", () => {
     expect(statusVon({}, "T", "Anna", "b0:t0:p0")).toBe("offen");
@@ -73,14 +73,14 @@ describe("arbeitsliste — ce que l'Einsatzplaner doit traiter", () => {
   });
 
   it("le constat est PAR MITARBEITER, pas par chantier", () => {
-    const state = { "T_Anna": { schichten: { "b0:t0:p0": { st: "durchgefuehrt" } } } };
+    const state = { "T_anna": { schichten: { "b0:t0:p0": { st: "durchgefuehrt" } } } };
     const l = arbeitsliste(week, state, new Date("2026-07-20T18:00:00"), E);
     expect(l.find((z) => z.name === "Anna").status).toBe("durchgefuehrt");
     expect(l.find((z) => z.name === "Bernd").status).toBe("offen"); // même Schicht !
   });
 
   it("les non-constatées passent en tête", () => {
-    const state = { "T_Anna": { schichten: { "b0:t0:p0": { st: "durchgefuehrt" } } } };
+    const state = { "T_anna": { schichten: { "b0:t0:p0": { st: "durchgefuehrt" } } } };
     const l = arbeitsliste(week, state, new Date("2026-07-20T18:00:00"), E);
     expect(l[0].name).toBe("Bernd");
   });

@@ -25,6 +25,7 @@
 //   · les notifications n'arrivent qu'aux bons profils ·
 //   · les coûts prévisionnels rattachés à la bonne Baustelle, sans doublon.
 // ============================================================
+import { wKey } from "../modules/bestaetigung/logic.js"; // n°345
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { MEM, setDemo } from "../lib/storage.js";
 import { setBestaetigungsTor } from "../lib/woche.js";
@@ -88,7 +89,7 @@ describe("S001 · nouvelle Baustelle, 8 Mitarbeiter, 2 véhicules, Unterkunft", 
   it("SOLL : confirmée, la MÊME Schicht devient payable — et rien d'autre ne bouge", async () => {
     const w = bauWoche({ leute: equipe });
     const conf2 = Object.fromEntries(["Anna", "Bertan", "Carlos"].map((n, i) =>
-      [`KW33_${n}`, { schichten: { [`b0:t0:p${i}`]: { st: "bestaetigt",
+      [wKey("KW33", n), { schichten: { [`b0:t0:p${i}`]: { st: "bestaetigt",
         ts: "2026-08-09T10:00:00Z", v: null, snap: null } } }]));
     await prufe("S001-bis", w, {
       einsatzplanung: { anzahl: 3, unbestaetigt: 0 },

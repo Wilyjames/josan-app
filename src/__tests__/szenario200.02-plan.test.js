@@ -6,6 +6,7 @@
 //  le carburant, la rentabilité — n'est qu'une lecture de ce qui est écrit
 //  ici. Un statut mal interprété à cet étage se propage partout.
 // ============================================================
+import { namensSchluessel } from "../lib/format.js"; // n°345
 import { describe, it, expect } from "vitest";
 import { weekEinsaetze, computeWeek, allEinsaetze, einsaetzeImZeitraum, emptyBlock, aktiveBaustellenNamen, packWeek, unpackWeek } from "../lib/woche.js";
 import { statusWirkung } from "../lib/lohn.js";
@@ -97,13 +98,13 @@ describe("② la planification et ses verrous", () => {
 
   it("051 · le décompte par Mitarbeiter additionne ses minutes", () => {
     const c = computeWeek(woche([kasten({ tage: [0, 1, 2] })]));
-    expect(c.perMA["Daniel Hebinger"].count).toBe(3);
-    expect(c.perMA["Daniel Hebinger"].net).toBe(1440);
+    expect(c.perMA[namensSchluessel("Daniel Hebinger")].count).toBe(3); // n°345
+    expect(c.perMA[namensSchluessel("Daniel Hebinger")].net).toBe(1440);
   });
 
   it("052 · deux personnes sur le même jour comptent séparément", () => {
     const c = computeWeek(woche([kasten({ leute: ["Daniel Hebinger", "Teddy Noumsi"] })]));
-    expect(Object.keys(c.perMA).sort()).toEqual(["Daniel Hebinger", "Teddy Noumsi"]);
+    expect(Object.keys(c.perMA).sort()).toEqual([namensSchluessel("Daniel Hebinger"), namensSchluessel("Teddy Noumsi")]); // n°345 : les cles sont internes et abaissees
   });
 
   it("053 · le décompte par FONCTION suit le catalogue, pas le texte libre", () => {

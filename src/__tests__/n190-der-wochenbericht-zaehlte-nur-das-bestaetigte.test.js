@@ -61,6 +61,7 @@
 //  leur question n'est pas la même : « qu'annonce-t-on à l'équipe » peut
 //  légitimement se limiter au confirmé. Non joués à l'écran, donc non touchés.
 // ============================================================
+import { namensSchluessel } from "../lib/format.js"; // n°345 : les clés perMA sont abaissées
 import { describe, it, expect } from "vitest";
 import { computeWeek, emptyBlock, weekEinsaetze, geplanteSchicht,
   setBestaetigungsTor, BESTAETIGUNG_PFLICHT_AB } from "../lib/woche.js";
@@ -124,14 +125,14 @@ describe("n°190 · UNIT — ce qui compte et ce qui est prévu", () => {
     expect(s.schichten).toBe(3);
     expect(s.maCount).toBe(3);
     expect(Object.keys(s.perMA).sort())
-      .toEqual(["T14-MA-B", "T14-MA-C", "T4-MA-STORNO"]);
+      .toEqual(["T14-MA-B", "T14-MA-C", "T4-MA-STORNO"].map(namensSchluessel).sort()); // n°345
   });
 
   it("④ ⭐ et le mercredi ANNULÉ reste dehors — on n'a pas trop ouvert", () => {
     // Le Wortlaut du 04.08 exclut storniert/gelöscht : c'est la SEULE exclusion
     // qu'il autorise, et elle doit survivre au correctif.
     const s = mitTor(() => geplant(kw34()));
-    expect(s.perMA["T4-MA-STORNO"].count,
+    expect(s.perMA[namensSchluessel("T4-MA-STORNO")].count,
       "il est planifié mercredi ET jeudi ; seul le jeudi compte").toBe(1);
   });
 
@@ -205,7 +206,7 @@ describe("n°190 · KETTE — les compteurs et les listes voient enfin la même 
     expect(mitTor(() => noms((e) => e.wirk.zaehlt)),
       "mesuré : « Übersicht · 1 MA », colonne KW34 vide").toEqual([]);
     expect(mitTor(() => noms(geplanteSchicht)))
-      .toEqual(["T14-MA-B", "T14-MA-C", "T4-MA-STORNO"]);
+      .toEqual(["T14-MA-B", "T14-MA-C", "T4-MA-STORNO"]); // noms d'AFFICHAGE : casse d'origine, à dessein (n°345)
   });
 
   it("⑫ ⭐ les deux écrans demandent bien la base « geplant » dans le source", () => {

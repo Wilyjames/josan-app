@@ -125,9 +125,14 @@ describe("rateFor / maByName / lohnVoll", () => {
     expect(rateFor(sd2, "m1", "150 SA")).toBe(18);
     expect(rateFor(sd, "inconnu", "100 SI")).toBe(0);
   });
-  it("maByName : correspondance EXACTE sur le nom", () => {
+  it("maByName : la casse ne separe plus — n°345, Wortlaut 169", () => {
+    // Ce cas gardait la correspondance EXACTE. Wilfrid a tranche Q15 le
+    // 26.08 : « Hans Müller » et « hans müller » sont le MEME homme. La
+    // recherche par nom suit l autorite ; un nom reellement different
+    // reste introuvable.
     expect(maByName(sd, "Max Muster")?.id).toBe("m1");
-    expect(maByName(sd, "max muster")).toBeUndefined();
+    expect(maByName(sd, "max muster")?.id, "la casse ne separe plus").toBe("m1");
+    expect(maByName(sd, "Max Musterman")).toBeUndefined();
   });
   it("lohnVoll normal : 450 min × 21 €/h = 157,50 €, pas de Zuschlag en semaine", () => {
     const L = lohnVoll(sd, e1, new Date(2026, 6, 15), null);

@@ -557,10 +557,13 @@ export function ruheVerstoesse(data,fromD,toD){
     // n°321 : le repos se juge PAR PERSONNE — un homme écrit de deux façons
     // formerait deux groupes, et la nuit qui les sépare cesserait d'être vue.
     const k=namensSchluessel(e.name);(byName[k]=byName[k]||[]).push({s,en,e});});
-  Object.entries(byName).forEach(([n,list])=>{list.sort((x,y)=>x.s-y.s);
+  // n°345 : la clé (`namensSchluessel`) est INTERNE — ce qui sort porte le
+  // nom d'ORIGINE de l'Einsatz, jamais la clé abaissée. Les lecteurs qui
+  // regroupent re-passent par l'autorité de leur côté.
+  Object.values(byName).forEach((list)=>{list.sort((x,y)=>x.s-y.s);
     for(let i=1;i<list.length;i++){const gap=(list[i].s-list[i-1].en)/36e5;
       if(gap>=0&&gap<11&&(!fromD||list[i].s>=fromD)&&(!toD||list[i].s<=toD))
-        out.push({name:n,gap,vonE:list[i-1].e,zuE:list[i].e});}});
+        out.push({name:list[i].e.name,gap,vonE:list[i-1].e,zuE:list[i].e});}});
   return out;}
 
 // ---------- Abwesenheiten (Urlaub + Krankmeldung, genehmigt) ----------

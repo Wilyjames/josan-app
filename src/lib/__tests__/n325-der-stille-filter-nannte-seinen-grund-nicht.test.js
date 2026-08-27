@@ -46,6 +46,7 @@
 //     refus sont les fonctions de production, importees telles quelles.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { namensSchluessel } from "../format.js"; // n°345 : les cartes d heures sont a cle abaissee
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -187,7 +188,7 @@ describe("UNIT · la porte repond, et sa reponse ne se jette plus sur le pas", (
     // pas avoir change de resultat. Le tri se fait desormais sur une COPIE,
     // parce que la liste des libres est partagee par les deux classements du
     // Befund — sans la copie, le premier tri reordonnerait le second.
-    const ctx = { ...CTX, monatsMinuten: { "Mesut Akbas": 4000 }, wochenMinuten: {} };
+    const ctx = { ...CTX, monatsMinuten: { [namensSchluessel("Mesut Akbas")]: 4000 }, wochenMinuten: {} }; // n°345
     const noms = freieKandidaten(semaine(), 0, ctx, {});
     expect(noms).toHaveLength(3);
     expect(noms[noms.length - 1], "celui qui a le plus d'heures passe dernier").toBe("Mesut Akbas");

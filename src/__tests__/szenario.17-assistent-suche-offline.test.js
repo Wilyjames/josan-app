@@ -17,6 +17,7 @@
 //  planungsAssistent.js, lib/globalSuche.js) sans changer une virgule de leur
 //  logique — c'est la condition pour pouvoir enfin les mettre à l'épreuve.
 // ============================================================
+import { namensSchluessel } from "../lib/format.js"; // n°345
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { MEM, setDemo } from "../lib/storage.js";
 import { notificationsRepository, _resetDemo } from "../modules/notifications/repository.js";
@@ -127,7 +128,7 @@ describe("17A — l'assistant du Einsatzleiter : qui propose-t-il, et pourquoi",
 
     // ⑤ la CHARGE : celui qui a déjà beaucoup travaillé recule — mais jamais
     //    au-delà d'un plafond, sinon on ne le proposerait plus JAMAIS.
-    const viel = { sd, noten: sd.noten, wochenMinuten: { [BERND.name]: 100000 }, verfuegbar: () => "" };
+    const viel = { sd, noten: sd.noten, wochenMinuten: { [namensSchluessel(BERND.name)]: 100000 }, verfuegbar: () => "" };
     const ohne = { sd, noten: sd.noten, verfuegbar: () => "" };
     const abzug = kandidatScore(BERND.name, ohne, {}) - kandidatScore(BERND.name, viel, {});
     expect(abzug, "⑤ la pénalité de charge est plafonnée").toBeLessThanOrEqual(-GEWICHT.wochenLastMax);
@@ -202,8 +203,8 @@ describe("17A — l'assistant du Einsatzleiter : qui propose-t-il, et pourquoi",
     ] };
 
     const warn = arbzgMap(week);
-    expect(warn[ANNA.name + "|0"] || [], "① plus de 10 h le même jour est signalé").toContain(">10h");
-    expect(warn[ANNA.name + "|1"] || [], "② moins de 11 h entre 23:00 et 06:00 aussi").toContain("<11h Ruhe");
+    expect(warn[namensSchluessel(ANNA.name) + "|0"] || [], "① plus de 10 h le même jour est signalé").toContain(">10h");
+    expect(warn[namensSchluessel(ANNA.name) + "|1"] || [], "② moins de 11 h entre 23:00 et 06:00 aussi").toContain("<11h Ruhe");
 
     // ③ et l'assistant en tient compte dans son classement
     const sd = macheSd();

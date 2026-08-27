@@ -12,6 +12,7 @@
 //  · « Après la fin de la Schicht, le Mitarbeiter ne peut plus la confirmer
 //      lui-même. Seul l'Einsatzleiter peut confirmer rétroactivement. »
 // ============================================================
+import { wKey } from "../logic.js"; // n°345 : le fabricant, pas un littéral
 import { describe, it, expect, afterEach } from "vitest";
 import {
   emptyBlock, weekEinsaetze, computeWeek, setBestaetigungsTor,
@@ -40,7 +41,7 @@ function ohneTor(week) {
 }
 function conf2Fuer(week, e, status = "bestaetigt") {
   const snap = schnappschuss(e, week.monday);
-  return { [`${week.tag}_${e.name}`]: { ts: "2026-08-05T08:00:00Z", schichten: {
+  return { [wKey(week.tag, e.name)]: { ts: "2026-08-05T08:00:00Z", schichten: {
     [sKey(e)]: { st: status, ts: "2026-08-05T08:00:00Z", quelle: "app", v: fingerprint(snap), snap } } } };
 }
 
@@ -116,7 +117,7 @@ describe("La porte : sans confirmation, rien ne remonte", () => {
     const e0 = ohneTor(w);
     const conf2 = conf2Fuer(w, e0);
     // le v1 arrive APRÈS la décision qu'il projette — c'est le cas normal
-    const conf = { [`${w.tag}_${e0.name}`]: "2026-08-05T08:00:00.500Z|app" };
+    const conf = { [wKey(w.tag, e0.name)]: "2026-08-05T08:00:00.500Z|app" };
     w.blocks[0].days[0].uhrzeit = "12:00-20:00";
     setBestaetigungsTor({ conf, conf2 });
     const e = weekEinsaetze(w)[0];
@@ -128,7 +129,7 @@ describe("La porte : sans confirmation, rien ne remonte", () => {
     const w = mkWeek(MONTAG_NEU, "10.08-16.08");
     const e0 = ohneTor(w);
     const conf2 = conf2Fuer(w, e0, "abgelehnt");
-    const conf = { [`${w.tag}_${e0.name}`]: "2026-08-06T09:00:00Z|whatsapp" };
+    const conf = { [wKey(w.tag, e0.name)]: "2026-08-06T09:00:00Z|whatsapp" };
     setBestaetigungsTor({ conf, conf2 });
     expect(weekEinsaetze(w)[0].wirk.zaehlt,
       "refus le 05, confirmation WhatsApp le 06 : c'est la dernière qui vaut").toBe(true);
@@ -153,7 +154,7 @@ describe("La porte : sans confirmation, rien ne remonte", () => {
 describe("La vieille confirmation ne couvre jamais l'avenir", () => {
   it("une entrée v1 « semaine entière » SANS tri-état couvre sa semaine (données historiques)", () => {
     const w = mkWeek(MONTAG_NEU, "10.08-16.08");
-    setBestaetigungsTor({ conf: { [`${w.tag}_Max Muster`]: "2026-08-05T08:00:00Z" }, conf2: {} });
+    setBestaetigungsTor({ conf: { [wKey(w.tag, "Max Muster")]: "2026-08-05T08:00:00Z" }, conf2: {} });
     expect(weekEinsaetze(w)[0].wirk.zaehlt).toBe(true);
   });
 
@@ -163,12 +164,12 @@ describe("La vieille confirmation ne couvre jamais l'avenir", () => {
     // Le planificateur ajoute une DEUXIÈME journée après la confirmation.
     w.blocks[0].days[2] = { ...w.blocks[0].days[2], uhrzeit: "07:00-15:00", kunde: "DB Netz", anr: "A-1" };
     w.blocks[0].pers[0].perDay[2] = { funktion: "100 SI", gemeldet: "Max Muster", abgerechnet: "", auto: "" };
-    setBestaetigungsTor({ conf: { [`${w.tag}_Max Muster`]: "2026-08-05T08:00:00Z" }, conf2 });
+    setBestaetigungsTor({ conf: { [wKey(w.tag, "Max Muster")]: "2026-08-05T08:00:00Z" }, conf2 });
     const eins = weekEinsaetze(w);
     expect(eins.find((e) => e.tag === 0).wirk.zaehlt, "① la confirmée compte").toBe(true);
     expect(eins.find((e) => e.tag === 2).wirk.zaehlt, "② l'ajoutée ne compte PAS").toBe(false);
     // …et côté liste de Bestätigung, elle est OFFEN, à confirmer séparément.
-    const map = wochenStatus(w, { [`${w.tag}_Max Muster`]: "2026-08-05T08:00:00Z" }, conf2);
+    const map = wochenStatus(w, { [wKey(w.tag, "Max Muster")]: "2026-08-05T08:00:00Z" }, conf2);
     expect(map.get(eins.find((e) => e.tag === 2).id).st).toBe("offen");
   });
 

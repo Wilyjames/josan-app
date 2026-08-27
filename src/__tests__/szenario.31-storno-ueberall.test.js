@@ -8,6 +8,7 @@
 //  « lorsque un schicht est ausfallschicht, la planification de la sortie
 //   du materiel doit etre annulée »
 // ============================================================
+import { namensSchluessel } from "../lib/format.js"; // n°345
 import { describe, it, expect } from "vitest";
 import { weekEinsaetze, computeWeek, blockDays } from "../lib/woche.js";
 import { postfachBaustellen } from "../modules/dateien/logic.js";
@@ -48,12 +49,12 @@ describe("les heures : storniert ET Ausfall unbezahlt ne comptent nulle part", (
   it("Wochenbilanz : le jour storniert ne compte ni en Schichten ni en heures", () => {
     const S = computeWeek(woche());
     expect(S.schichten).toBe(1);              // seul le lundi
-    expect(S.perMA.Anna.count).toBe(1);
+    expect(S.perMA[namensSchluessel("Anna")].count).toBe(1);
   });
   it("Ausfallschicht UNBEZAHLT : mêmes conséquences que storniert", () => {
     const S = computeWeek(woche("Ausfallschicht unbezahlt"));
     expect(S.schichten).toBe(1);
-    expect(S.perMA.Anna.count).toBe(1);
+    expect(S.perMA[namensSchluessel("Anna")].count).toBe(1);
   });
   it("Ausfallschicht BEZAHLT : elle est payée, donc elle compte", () => {
     const S = computeWeek(woche("Ausfallschicht bezahlt"));

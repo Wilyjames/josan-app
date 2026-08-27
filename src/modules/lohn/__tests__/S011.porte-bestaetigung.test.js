@@ -10,6 +10,7 @@
 //  la logique est saine et le défaut est dans le câblage de l'écran ; s'il
 //  échoue, il tient le coupable.
 // ============================================================
+import { wKey } from "../../bestaetigung/logic.js"; // n°345
 import { describe, it, expect } from "vitest";
 import { berechneLohnMonat, statusMapAlle } from "../logic.js";
 import { emptyBlock } from "../../../lib/woche.js";
@@ -43,10 +44,10 @@ describe("S011 — la porte de confirmation commande la paie", () => {
     const data = { weeks: [woche()], stammdaten: SD };
     const einsaetze = allEinsaetze(data).map((e) => ({ ...e, date: new Date(2026, 7, 3) }));
     const conf2 = {
-      [`${TAG}_Anna`]: { schichten: { "b0:t0:p0": { st: "bestaetigt", ts: TS } } },
-      [`${TAG}_Bruno`]: { schichten: { "b0:t0:p1": { st: "bestaetigt", ts: TS } } },
+      [wKey(TAG, "Anna")]: { schichten: { "b0:t0:p0": { st: "bestaetigt", ts: TS } } },
+      [wKey(TAG, "Bruno")]: { schichten: { "b0:t0:p1": { st: "bestaetigt", ts: TS } } },
       // Carla : AUCUNE entrée
-      [`${TAG}_Dora`]: { schichten: { "b0:t0:p3": { st: "bestaetigt", ts: TS } } },
+      [wKey(TAG, "Dora")]: { schichten: { "b0:t0:p3": { st: "bestaetigt", ts: TS } } },
     };
     const statusMap = statusMapAlle(data, {}, conf2);
     const res = berechneLohnMonat({ einsaetze, sd: SD, konfig: {}, ist: {}, monat: "2026-08", statusMap });
@@ -60,7 +61,7 @@ describe("S011 — la porte de confirmation commande la paie", () => {
     const data = { weeks: [woche()], stammdaten: SD };
     const einsaetze = allEinsaetze(data).map((e) => ({ ...e, date: new Date(2026, 7, 3) }));
     const conf2 = {
-      [`${TAG}_Carla`]: { schichten: { "b0:t0:p2": { st: "abgelehnt", ts: TS, grund: "kann nicht" } } },
+      [wKey(TAG, "Carla")]: { schichten: { "b0:t0:p2": { st: "abgelehnt", ts: TS, grund: "kann nicht" } } },
     };
     const statusMap = statusMapAlle(data, {}, conf2);
     const res = berechneLohnMonat({ einsaetze, sd: SD, konfig: {}, ist: {}, monat: "2026-08", statusMap });

@@ -22,6 +22,7 @@
 //   · pas de double notification ni de destinataire erroné ·
 //   · une modification non autorisée est bloquée RÉELLEMENT, pas masquée.
 // ============================================================
+import { wKey } from "../modules/bestaetigung/logic.js"; // n°345
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { MEM, setDemo, sGet } from "../lib/storage.js";
 import { setBestaetigungsTor, weekEinsaetze, BESTAETIGUNG_PFLICHT_AB } from "../lib/woche.js";
@@ -55,8 +56,8 @@ const bestaetigt = (avant, namen = ["Anna"]) => {
   const conf2 = {};
   es.forEach((e) => {
     if (!namen.includes(e.name)) return;
-    conf2[`KW33_${e.name}`] = conf2[`KW33_${e.name}`] || { schichten: {} };
-    conf2[`KW33_${e.name}`].schichten[sKey(e)] = { st: "bestaetigt",
+    conf2[wKey("KW33", e.name)] = conf2[wKey("KW33", e.name)] || { schichten: {} }; // n°345
+    conf2[wKey("KW33", e.name)].schichten[sKey(e)] = { st: "bestaetigt",
       ts: "2026-08-09T10:00:00Z", v: fingerprintVon(e, avant.monday),
       snap: schnappschuss(e, avant.monday) };
   });

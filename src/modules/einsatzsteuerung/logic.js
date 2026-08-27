@@ -35,7 +35,7 @@ import { zuverlaessigkeitWert } from "../notation/logic.js";
 import { GEWICHT, SCHEIN_GEWICHT, qualifikationFuer } from "../../lib/planungsAssistent.js";
 import { maByName, rateFor } from "../../lib/lohn.js";
 import { naehe, NAEHE_BONUS } from "../../lib/geo.js";
-import { slug, namensSchluessel } from "../../lib/format.js";
+import { slug, namensSchluessel, gleicherName } from "../../lib/format.js";
 
 // Deux champs portent un nom, donc deux portent un identifiant. La
 // convention de `weekEinsaetze` est reprise telle quelle : `abgerechnet`
@@ -3121,7 +3121,7 @@ export function zellenEntscheidung({
   let entfernt = "", zugewiesen = "";
   if (!nurLesen && f === "gemeldet") {
     const alt = clean((zelle || {}).gemeldet);
-    if (alt && alt.toLowerCase() !== clean(nameNu).toLowerCase()) entfernt = alt;
+    if (alt && !gleicherName(alt, nameNu)) entfernt = alt; // n°345 : l'autorité, pas une copie
     zugewiesen = clean(patch.maId) || clean(idFuerName(stammdaten, clean(nameNu)));
   }
   return { erlaubt: true, patch, grund: "", gruende: [],

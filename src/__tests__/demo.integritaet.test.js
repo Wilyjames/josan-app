@@ -13,6 +13,7 @@
 //  vérifie qu'elle se tient : pas de référence orpheline, pas d'écran vide
 //  chez un profil, pas de notification adressée à personne.
 // ============================================================
+import { namensSchluessel } from "../lib/format.js"; // n°345
 import { describe, it, expect, beforeAll } from "vitest";
 import { MEM, setDemo, sGet } from "../lib/storage.js";
 import { demoData } from "../lib/demoData.js";
@@ -330,10 +331,12 @@ describe("Démo E — la semaine que la démo ouvre est la plus riche", () => {
       .toBeGreaterThan(1);
 
     // ③ chaque réponse concerne un Einsatz réel de CETTE semaine
-    const namenDerWoche = new Set(weekEinsaetze(w).map((e) => e.name));
+    // n°345 : les clés portent la part nom ABAISSÉE — la comparaison se
+    // fait par l'autorité des deux côtés, jamais à l'octet.
+    const namenDerWoche = new Set(weekEinsaetze(w).map((e) => namensSchluessel(e.name)));
     const fremde = Object.keys(d2.conf2 || {})
       .map((k) => k.split("_").slice(1).join("_"))
-      .filter((n) => n && !namenDerWoche.has(n));
+      .filter((n) => n && !namenDerWoche.has(namensSchluessel(n)));
     expect(fremde, "③ pas de réponse d'un absent de la semaine").toEqual([]);
   });
 });

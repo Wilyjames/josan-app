@@ -11,6 +11,7 @@
 //  Baustellenkasten, le dossier du chantier, les notifications ciblées,
 //  l'horizon illimité (ladeplan) et la cascade Baustelle (n°77).
 // ============================================================
+import { namensSchluessel } from "../lib/format.js"; // n°345
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo, sGet, sSet } from "../lib/storage.js";
 import { notificationsRepository, _resetDemo } from "../modules/notifications/repository.js";
@@ -361,7 +362,7 @@ describe("C · Team vom Vortag & assistant de planification", () => {
   it("C6 · la CHARGE compte aussi les Schichten pas encore confirmées (pas de surplanification)", () => {
     const week = macheWoche();
     const last = weekAuslastung(week);
-    expect(last[ANNA.name], "5 jours × 8h à confirmer pèsent déjà").toBeGreaterThan(0);
+    expect(last[namensSchluessel(ANNA.name)], "5 jours × 8h à confirmer pèsent déjà").toBeGreaterThan(0); // n°345
     expect(AUSLASTUNG_SEUIL_H).toBe(48); // référence ArbZG §3
   });
   it("C7 · absences : seul un Antrag GENEHMIGT bloque le jour", () => {

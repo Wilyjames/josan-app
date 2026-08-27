@@ -11,7 +11,7 @@ import { queryClient } from "../../data/queryClient.js";
 import { planungRepository } from "../../data/repositories/planung.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { dayDate } from "../../lib/dates.js";
-import { clean } from "../../lib/format.js";
+import { clean, gleicherName } from "../../lib/format.js";
 import { kraftstoffRepository } from "./repository.js";
 import { schichtWaehlbar } from "./logic.js";
 // Bloc 17 : « une Tank-Anfrage ne peut être créée que pour une Schicht
@@ -165,36 +165,13 @@ export function zielAdresseVon(week, e, sd) {
 /** Schichten à venir du MA (J-1 inclus), chargées via le repository planung —
  *  le Stepper ① ne dépend pas de l'état legacy. `sd` sert au repli d'adresse. */
 // ============================================================
-//  21.08 · GELÉ SUR `Q15` — NE PAS ALIGNER SANS RÉPONSE DE WILFRID.
-//
-//  Cette définition LOCALE répond à la même question que
-//  `lib/format.js#gleicherName` (n°319) — « ce nom désigne-t-il le même
-//  homme ? » — sur le même fait : nom de la cellule du plan ⇄ nom canonique
-//  des Stammdaten. Elle diverge dans un sens connu : elle ajoute
-//  `toLowerCase()`. « Hans Müller » et « hans müller » sont donc le MÊME
-//  homme ici, et DEUX hommes pour l'autorité.
-//
-//  Mesuré le 21.08 sur les données de production (11 semaines, 26 cellules
-//  nommées) : AUCUNE cellule ne diverge par la casse, aucune par l'espace.
-//  La tolérance est donc INERTE aujourd'hui — personne ne la doit.
-//
-//  Et pourtant elle ne se retire pas d'un trait de plume, pour deux raisons
-//  qui vont en sens contraire :
-//    · la retirer ôterait un filet dont la perte est SILENCIEUSE — le
-//      salarié ne verrait plus ses Schichten dans le Stepper ①, donc plus
-//      de demande de carburant ;
-//    · `modules/einsatzsteuerung/logic.js` l. 46 — l'autorité que l'app
-//      s'est donnée pour dire QUI occupe une cellule du plan — normalise
-//      elle aussi en minuscules. Ce module-ci est donc d'accord avec elle,
-//      et c'est `gleicherName` qui est la minorité pour CE champ.
-//
-//  Les deux directions touchent « qui a droit à quoi ». La décision
-//  appartient à Wilfrid : `docs/TEST-ULTIME/FRAGEN-WILFRID.md` § Q15.
-//  Jusque-là, ce site NE BOUGE PAS.
+//  n°345 (Wortlaut 169, décision de Wilfrid du 26.08) — LE GEL Q15 EST
+//  LEVÉ : « Hans Müller » et « hans müller » sont le MÊME homme, PARTOUT.
+//  La définition locale qui anticipait la bonne réponse disparaît ; ce
+//  module lit l'autorité unique `lib/format.js#gleicherName`, désormais
+//  insensible à la casse. Le filet que ce fichier gardait (le salarié
+//  qui perdrait ses Schichten au Stepper) est devenu la loi commune.
 // ============================================================
-const gleicherName = (a, b) =>
-  String(a || "").trim().toLowerCase().replace(/\s+/g, " ")
-  === String(b || "").trim().toLowerCase().replace(/\s+/g, " ");
 
 export function useMeineSchichten(name, sd) {
   const q = useQuery({

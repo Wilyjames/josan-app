@@ -128,13 +128,14 @@ describe("n°319 · UNIT — une seule réponse à « est-ce le même homme ? »
     }
   });
 
-  it("② LA SÉMANTIQUE N'A PAS ÉTÉ ÉLARGIE — `clean` des deux côtés, rien de plus", () => {
+  it("② LA SÉMANTIQUE, ÉLARGIE PAR DÉCISION — espaces ET casse (n°345, Wortlaut 169)", () => {
     // Ce que la convention du module dit déjà : les espaces ne comptent pas.
     expect(gleicherName("Daniel  Hebinger", "Daniel Hebinger")).toBe(true);
     expect(gleicherName("\tDaniel Hebinger\n", "Daniel Hebinger")).toBe(true);
-    // Ce qu'elle ne dit PAS, et qu'on n'invente donc pas : la casse est un
-    // AUTRE nom tant que le métier n'a pas tranché.
-    expect(gleicherName("daniel hebinger", "Daniel Hebinger")).toBe(false);
+    // n°345 (Wortlaut 169, décision de Wilfrid du 26.08, Q15 branche a) :
+    // le métier A tranché — la casse ne sépare plus. Ni surnom ni autre
+    // homme, toujours pas.
+    expect(gleicherName("daniel hebinger", "Daniel Hebinger"), "169 : même homme").toBe(true);
     expect(gleicherName("D. Hebinger", "Daniel Hebinger")).toBe(false);
     expect(gleicherName("Teddy Noumsi", "Daniel Hebinger")).toBe(false);
   });
@@ -203,10 +204,10 @@ describe("n°319 · ÉCRAN — la famille est refermée, site par site", () => {
     // que `gleicherName` ne peut rien pour les sites qui INDEXENT par un nom
     // (`perMA[name]`, `map.set(ma.name,…)`) : la règle sort donc sous un
     // second visage, `namensSchluessel`, et `gleicherName` en DÉRIVE — c'est
-    // ce lien qui interdit désormais aux deux de diverger. Sémantique
-    // strictement inchangée : `namensSchluessel` EST `clean`, et la ligne
-    // ci-dessous le vérifie.
-    expect(FORMAT).toContain("export const namensSchluessel=(x)=>clean(x);");
+    // ce lien qui interdit désormais aux deux de diverger. Depuis le n°345
+    // (Wortlaut 169), la sémantique est `clean` PLUS l'abaissement de casse,
+    // et la ligne ci-dessous épingle la NOUVELLE définition.
+    expect(FORMAT).toContain("export const namensSchluessel=(x)=>clean(x).toLowerCase();");
     expect(FORMAT).toContain("export const gleicherName=(a,b)=>namensSchluessel(a)===namensSchluessel(b);");
     expect(FORMAT.match(/export const gleicherName/g)).toHaveLength(1);
     expect(FORMAT.match(/export const namensSchluessel/g)).toHaveLength(1);

@@ -40,6 +40,7 @@
 //  `busy` marquait « déjà planifié » quelqu'un dont la seule Schicht du jour
 //  était annulée. Un motif faux, sur une personne libre.
 // ============================================================
+import { namensSchluessel } from "../lib/format.js"; // n°345
 import { describe, it, expect } from "vitest";
 import { emptyBlock, weekEinsaetze, geplanteSchicht, ruheVerstoesse } from "../lib/woche.js";
 import { arbzgMap, freieKandidaten } from "../lib/planungsAssistent.js";
@@ -63,7 +64,7 @@ function woche(samstagStatus) {
   return { tag: TAG, monday: MONTAG.toISOString(), blocks: [b] };
 }
 
-const SONNTAG = `${NAME}|6`;
+const SONNTAG = `${namensSchluessel(NAME)}|6`; // n°345 : la clé est abaissée
 
 // ------------------------------------------------------------
 //  ÉTAGE 1 — UNIT : la règle de tri, seule.
@@ -134,9 +135,9 @@ describe("n°177 · KETTE — l'écran de saisie et le radar disent enfin pareil
     b.pers = [{ perDay: PERDAY() }];
     b.pers[0].perDay[2] = { funktion: "100 SI", gemeldet: NAME, abgerechnet: "", auto: "" };
     const w = { tag: TAG, monday: MONTAG.toISOString(), blocks: [b] };
-    expect(arbzgMap(w)[`${NAME}|2`], "une journée de 14 h qui n'a pas eu lieu").toBeUndefined();
+    expect(arbzgMap(w)[`${namensSchluessel(NAME)}|2`], "une journée de 14 h qui n'a pas eu lieu").toBeUndefined();
     b.days[2].status = "";
-    expect(arbzgMap(w)[`${NAME}|2`], "mais une vraie journée de 14 h, oui").toContain(">10h");
+    expect(arbzgMap(w)[`${namensSchluessel(NAME)}|2`], "mais une vraie journée de 14 h, oui").toContain(">10h");
   });
 });
 

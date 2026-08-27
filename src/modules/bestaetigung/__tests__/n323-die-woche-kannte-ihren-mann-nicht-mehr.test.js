@@ -121,6 +121,7 @@ import {
 } from "../../../lib/woche.js";
 import { namensSchluessel } from "../../../lib/format.js";
 import { wKey, sKey, wochenStatus, neueSeitBestaetigung } from "../logic.js";
+import { schluesselKarteNormalisieren } from "../../../lib/format.js"; // n°345
 // Le VRAI module voisin — étage KETTE. Aucun n'est simulé.
 import { dwKey, dsKey, statusVon as durchStatusVon } from "../../durchfuehrung/logic.js";
 
@@ -165,7 +166,7 @@ const eVon = (week, tag) => weekEinsaetze(week).find((e) => e.tag === tag);
 function mkConf2(week) {
   const jeudi = eVon(week, DO);
   return {
-    [`${TAG}_${ZELLE}`]: {
+    [wKey(TAG, ZELLE)]: { // n°345 : le fabricant, pas un littéral
       ts: GEDECKT_AM,
       gedeckt: { am: GEDECKT_AM, schluessel: [sKey(jeudi)] },
       schichten: { [sKey(jeudi)]: { st: "bestaetigt", ts: GEDECKT_AM, quelle: "app" } },
@@ -193,36 +194,42 @@ describe("n°323 · UNIT ① — le défaut, reproduit puis éteint", () => {
     const w = mkWoche();
     const conf2 = mkConf2(w);
     expect(Object.keys(conf2), "la clé est POSÉE avec le nom de la cellule")
-      .toEqual([`${TAG}_${ZELLE}`]);
+      .toEqual([wKey(TAG, ZELLE)]); // n°345 (Wortlaut 169) : la clé est abaissée
     expect(conf2[altKey(TAG, KANON)],
       "…et DEMANDÉE avec celui des Stammdaten : introuvable").toBeUndefined();
   });
 
   it("LE CORRECTIF : `wKey` pose et demande sous une seule autorité", () => {
     expect(wKey(TAG, KANON), "l'espace finale ne fabrique plus une seconde clé")
-      .toBe(`${TAG}_${ZELLE}`);
+      .toBe(wKey(TAG, ZELLE));
     expect(wKey(TAG, ZELLE)).toBe(wKey(TAG, KANON));
   });
 
-  it("les clés DÉJÀ en production sont rendues OCTET POUR OCTET — rien à migrer", () => {
-    // Les cinq clés relevées dans `state:conf2` version 43, le 21.08.
+  it("les clés DÉJÀ en production sont RATTRAPÉES au chargement — n°345, plus « octet pour octet »", () => {
+    // Ce cas gardait « rien à migrer ». Le Wortlaut 169 a changé la loi :
+    // la part nom des clés est abaissée, et les clés écrites AVANT sont
+    // rattrapées par `schluesselKarteNormalisieren` au chargement des
+    // cartes (state:conf, state:conf2, state:wa, state:durchfuehrung).
     const enProd = [
       "10.08-16.08.26_T4-MA-STORNO", "15.02-21.02.27_T4-MA-STORNO",
       "17.08-23.08.26_T4-MA-STORNO", "17.08-23.08.26_T14-MA-B",
       "28.12-03.01.27_T4-MA-STORNO",
     ];
+    const carte = Object.fromEntries(enProd.map((k, i2) => [k, `v${i2}`]));
+    const neu = schluesselKarteNormalisieren(carte);
     for (const k of enProd) {
       const i = k.indexOf("_");
-      expect(wKey(k.slice(0, i), k.slice(i + 1)), `clé de production intacte : ${k}`).toBe(k);
+      const nk = wKey(k.slice(0, i), k.slice(i + 1));
+      expect(nk, `la clé rattrapée est celle du fabricant : ${k}`).toBe(k.slice(0, i) + "_" + k.slice(i + 1).toLowerCase());
+      expect(neu[nk], `la valeur suit la clé : ${k}`).toBe(carte[k]);
     }
   });
 
   it("la sémantique reste `clean` — ni casse, ni accents, ni surnom", () => {
-    expect(wKey(TAG, " T14-MA-B"), "espace de tête").toBe(`${TAG}_${ZELLE}`);
-    expect(wKey(TAG, "T14  MA-B"), "espaces doublés à l'intérieur").toBe(`${TAG}_T14 MA-B`);
-    expect(wKey(TAG, "t14-ma-b"), "la CASSE reste deux hommes différents")
-      .not.toBe(`${TAG}_${ZELLE}`);
-    expect(wKey(TAG, "T14"), "un préfixe n'est pas un surnom").not.toBe(`${TAG}_${ZELLE}`);
+    expect(wKey(TAG, " T14-MA-B"), "espace de tête").toBe(wKey(TAG, ZELLE));
+    expect(wKey(TAG, "T14  MA-B"), "espaces doublés à l'intérieur").toBe(`${TAG}_t14 ma-b`); // n°345
+    expect(wKey(TAG, "t14-ma-b"), "n°345 : la casse ne sépare PLUS — même homme, même clé").toBe(wKey(TAG, ZELLE));
+    expect(wKey(TAG, "T14"), "un préfixe n'est pas un surnom").not.toBe(wKey(TAG, ZELLE));
   });
 });
 
@@ -258,7 +265,7 @@ describe("n°323 · UNIT ② — le bandeau du §3.4, sous nom divergent", () =>
     const w = mkWoche();
     const conf2 = mkConf2(w);
     const vendredi = eVon(w, FR);
-    conf2[`${TAG}_${ZELLE}`].schichten[sKey(vendredi)] =
+    conf2[wKey(TAG, ZELLE)].schichten[sKey(vendredi)] =
       { st: "bestaetigt", ts: NACH_DER_DECKUNG, quelle: "app" };
     const map = wochenStatus(w, {}, conf2);
     expect(neueSeitBestaetigung(w, KANON, conf2, map).neue,
@@ -404,10 +411,12 @@ describe("n°323 · SONDE — plus une seule clé `<semaine>_<personne>` brute",
     expect(brutesDe(WOCHE)).toEqual([]);
   });
 
-  it("`legacy/App.jsx` — les TROIS fabricants de la clé de semaine", () => {
-    // l. 4897 (Disposition, écran WhatsApp) · l. 9016 (projection du salarié)
-    // · l. 9098 (préfixe local, trouvé PAR CETTE SONDE et corrigé avec).
-    expect(App_conf(), "les trois passent par l'autorité unique").toHaveLength(3);
+  it("`legacy/App.jsx` — plus AUCUN gabarit inline : `wKey` est l'unique fabricant", () => {
+    // n°345 (Wortlaut 169) : les trois gabarits inline de ce cas sont devenus
+    // des appels a `wKey` — et TOUS les autres sites de conf/wa avec eux.
+    expect(App_conf(), "plus aucun gabarit inline de clé de semaine").toHaveLength(0);
+    expect(APP.match(/wKey\(week\.tag,\s*(?:name|n|cur)\)/g) || [],
+      "le fabricant unique est appelé partout").not.toHaveLength(0);
     expect(brutesDe(APP), "aucune clé de personne brute ne subsiste").toEqual([]);
   });
 
@@ -431,9 +440,12 @@ describe("n°323 · SONDE — plus une seule clé `<semaine>_<personne>` brute",
 //  L'AUTORITÉ ELLE-MÊME — une seule, et elle ne bouge pas
 // ============================================================
 describe("n°323 · l'autorité", () => {
-  it("`namensSchluessel` est bien `clean`, et rien d'autre", () => {
-    expect(namensSchluessel(KANON)).toBe(ZELLE);
-    expect(namensSchluessel("  T14   MA-B  ")).toBe("T14 MA-B");
+  it("`namensSchluessel` : `clean` PLUS l'abaissement de casse — n°345, Wortlaut 169", () => {
+    // Ce cas gardait « clean, et rien d'autre ». Le 26.08, Wilfrid a tranché
+    // Q15 (« q15)a ») : la casse ne distingue jamais deux hommes. L'autorité
+    // abaisse désormais, et ce cas garde la NOUVELLE loi.
+    expect(namensSchluessel(KANON)).toBe(ZELLE.toLowerCase());
+    expect(namensSchluessel("  T14   MA-B  ")).toBe("t14 ma-b");
     expect(namensSchluessel("t14-ma-b")).toBe("t14-ma-b");
     expect(namensSchluessel(null)).toBe("");
   });

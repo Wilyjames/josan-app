@@ -14,6 +14,7 @@
 //  En annexe (§Z), l'autre moitié de la question : une donnée dégradée ne
 //  doit éteindre aucun écran.
 // ============================================================
+import { wKey } from "../modules/bestaetigung/logic.js"; // n°345
 import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, vi } from "vitest";
 import { MEM, setDemo, sGet } from "../lib/storage.js";
 import { weekEinsaetze, packWeek, unpackWeek, blockHatEinsatz, emptyBlock,
@@ -174,7 +175,7 @@ describe("ACTE 1 · non confirmé — chaque module fait ce qu'il doit", () => {
   it("une fois CONFIRMÉE, tout revient d'un coup — et rien ne reste en arrière", () => {
     const w = woche();
     const e0 = weekEinsaetze(w)[0];
-    const conf2 = { [`KW33_Anna`]: { schichten: { [sKey(e0)]: { st: "bestaetigt",
+    const conf2 = { [wKey("KW33", "Anna")]: { schichten: { [sKey(e0)]: { st: "bestaetigt",
       ts: "2026-08-09T10:00:00Z", v: fingerprintVon(e0, MONTAG) } } } };
     setBestaetigungsTor({ conf: {}, conf2, ab: BESTAETIGUNG_PFLICHT_AB });
     const e = weekEinsaetze(w);
@@ -195,7 +196,7 @@ describe("ACTE 2 · la Schicht change après coup — la confirmation doit se re
   const confirmerPuisChanger = (changement) => {
     const avant = woche();
     const e0 = weekEinsaetze(avant)[0];
-    const conf2 = { [`KW33_Anna`]: { schichten: { [sKey(e0)]: { st: "bestaetigt",
+    const conf2 = { [wKey("KW33", "Anna")]: { schichten: { [sKey(e0)]: { st: "bestaetigt",
       ts: "2026-08-09T10:00:00Z", v: fingerprintVon(e0, MONTAG),
       snap: { d: "2026-08-10", u: "07:00-16:00", b: "Kaiserslautern Hbf", t: "",
         f: "150 SA" } } } } };

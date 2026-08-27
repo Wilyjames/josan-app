@@ -7,6 +7,7 @@
 //  profils et Mitarbeiter en même temps, les circuits de bout en bout,
 //  chaque histoire traverse AU MOINS deux modules.
 // ============================================================
+import { namensSchluessel } from "../lib/format.js"; // n°345
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo } from "../lib/storage.js";
 import { notificationsRepository, _resetDemo } from "../modules/notifications/repository.js";
@@ -167,7 +168,7 @@ describe("A · le matin de la Disposition", () => {
   it("A9 · 7h45 : la charge de la semaine se lit AVANT de sur-planifier", () => {
     const week = macheWoche();
     const last = weekAuslastung(week);
-    expect(last[ANNA.name]).toBeGreaterThan(0);
+    expect(last[namensSchluessel(ANNA.name)]).toBeGreaterThan(0); // n°345
   });
   it("A10 · 7h55 : chaque changement de statut du matin est déjà au Verlauf", async () => {
     setVerlaufAkteur({ name: "Einsatzleitung", rolle: "einsatzleiter" });

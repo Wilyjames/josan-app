@@ -332,11 +332,14 @@ describe("n°321 · UNIT ⑥⑦ — le Lohn-Monat : UNE ligne, et l'argent au ce
     expect(autre.rows[0].katBetrag).toBe(880);
   });
 
-  it("⑬ LA LIMITE, ASSERTÉE : la CASSE reste distincte — `Q15` n'est pas tranchée", () => {
-    expect(namensSchluessel("t14-ma-b")).not.toBe(namensSchluessel(KANON));
+  it("⑬ L'ANCIENNE LIMITE EST TOMBÉE : une casse, UN homme, UNE ligne de paie (n°345, Wortlaut 169)", () => {
+    // Ce cas assertait « la casse reste distincte ». Wilfrid a tranché le
+    // 26.08 (Q15, branche a) : les deux écritures fusionnent en UNE ligne,
+    // et l'argent ne se coupe plus en deux.
+    expect(namensSchluessel("t14-ma-b"), "169 : même clé").toBe(namensSchluessel(KANON));
     const res = berechneLohnMonat({ einsaetze: einsaetzeMitDatum("t14-ma-b"), sd: SD,
       konfig: {}, monat: MONAT, kategorienJeMa: new Map([[SD.mitarbeiter[0].name, kats]]) });
-    expect(res.rows, "élargir à la casse inventerait une règle métier").toHaveLength(2);
+    expect(res.rows, "un seul homme, une seule ligne").toHaveLength(1);
   });
 });
 

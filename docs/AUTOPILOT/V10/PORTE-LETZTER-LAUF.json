@@ -1,12 +1,12 @@
 {
-  "joue_le": "2026-08-27T00:44:43.282Z",
+  "joue_le": "2026-08-27T01:39:52.853Z",
   "mode": "DEPLOY",
   "etapes": [
     {
       "nom": "P1 eslint (code livré)",
       "ok": true,
       "exit": 0,
-      "duree_s": 56,
+      "duree_s": 54,
       "queue": "[BABEL] Note: The code generator has deoptimised the styling of C:\\Users\\wilfr\\josan-app\\src\\legacy\\App.jsx as it exceeds the max of 500KB."
     },
     {
@@ -14,7 +14,7 @@
       "ok": true,
       "exit": 0,
       "duree_s": 96,
-      "queue": " RUN  v4.1.10 C:/Users/wilfr/josan-app\n Test Files  600 passed (600)\n      Tests  9200 passed (9200)\n   Start at  02:45:41\n   Duration  94.25s (transform 17.47s, setup 0ms, import 167.67s, tests 45.06s, environment 96ms)"
+      "queue": " RUN  v4.1.10 C:/Users/wilfr/josan-app\n Test Files  601 passed (601)\n      Tests  9211 passed (9211)\n   Start at  03:40:49\n   Duration  93.63s (transform 17.12s, setup 0ms, import 166.50s, tests 44.27s, environment 95ms)"
     },
     {
       "nom": "P3 build",
@@ -48,8 +48,8 @@
       "nom": "P6b wrangler deploy",
       "ok": true,
       "exit": 0,
-      "duree_s": 30,
-      "queue": "🌀 Starting asset upload...\nNo updated asset files to upload. Proceeding with deployment...\nTotal Upload: 0.35 KiB / gzip: 0.26 KiB\nUploaded josan-app (8.76 sec)\nDeployed josan-app triggers (6.95 sec)\n  josan-cockpit.de (custom domain)\n  www.josan-cockpit.de (custom domain)\nCurrent Version ID: 25313bb8-87d9-4d6f-bb1d-6f2cdaf32ec2"
+      "duree_s": 27,
+      "queue": "Uploaded 52 of 52 assets\n✨ Success! Uploaded 52 files (40 already uploaded) (3.79 sec)\nTotal Upload: 0.35 KiB / gzip: 0.26 KiB\nUploaded josan-app (13.71 sec)\nDeployed josan-app triggers (6.70 sec)\n  josan-cockpit.de (custom domain)\n  www.josan-cockpit.de (custom domain)\nCurrent Version ID: c28569a4-1c88-4dbb-9e0b-4fcce08c96f2"
     },
     {
       "nom": "P7 SCHIRM (verdict production)",

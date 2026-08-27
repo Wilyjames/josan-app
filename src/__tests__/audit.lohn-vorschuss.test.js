@@ -12,6 +12,7 @@
 //  Chacune a déjà produit un défaut majeur pendant ce test final (n°26, n°30) ;
 //  ce banc les tient ensemble.
 // ============================================================
+import { dwKey } from "../modules/durchfuehrung/logic.js"; // n°345 : le fabricant officiel, pas un littéral
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo } from "../lib/storage.js";
 import { emptyBlock, allEinsaetze, setDurchfuehrung, setBestaetigungsTor } from "../lib/woche.js";
@@ -72,7 +73,7 @@ describe("S-101 → S-103 · confirmée ET réalisée, sinon rien", () => {
   });
 
   it("③ confirmée mais NON réalisée : elle ne compte pas non plus", () => {
-    setDurchfuehrung({ [`${TAG}_${MA.name}`]: { schichten: { "b0:t0:p0": { st: "nicht_durchgefuehrt" } } } });
+    setDurchfuehrung({ [dwKey(TAG, MA.name)]: { schichten: { "b0:t0:p0": { st: "nicht_durchgefuehrt" } } } });
     const E = eins(woche());
     const r = berechneLohnMonat({ einsaetze: E, sd, konfig: {}, monat: MONAT,
       statusMap: tousConfirmes(E) });
@@ -81,7 +82,7 @@ describe("S-101 → S-103 · confirmée ET réalisée, sinon rien", () => {
 
   it("④ les deux règles sont INDÉPENDANTES — il faut les deux", () => {
     // Réalisée mais jamais confirmée : toujours rien.
-    setDurchfuehrung({ [`${TAG}_${MA.name}`]: { schichten: { "b0:t0:p0": { st: "durchgefuehrt" } } } });
+    setDurchfuehrung({ [dwKey(TAG, MA.name)]: { schichten: { "b0:t0:p0": { st: "durchgefuehrt" } } } });
     const E = eins(woche());
     expect(berechneLohnMonat({ einsaetze: E, sd, konfig: {}, monat: MONAT,
       statusMap: new Map() }).rows).toHaveLength(0);
@@ -239,7 +240,7 @@ describe("S-109 / S-110 · une correction se nomme et se motive", () => {
       statusMap: tousConfirmes(E) });
     expect(avant.summe.brutto).toBe(150);
 
-    setDurchfuehrung({ [`${TAG}_${MA.name}`]: { schichten: { "b0:t0:p0": { st: "nicht_durchgefuehrt" } } } });
+    setDurchfuehrung({ [dwKey(TAG, MA.name)]: { schichten: { "b0:t0:p0": { st: "nicht_durchgefuehrt" } } } });
     const E2 = eins(woche());
     const apres = berechneLohnMonat({ einsaetze: E2, sd, konfig: {}, monat: MONAT,
       statusMap: tousConfirmes(E2) });
@@ -265,7 +266,7 @@ describe("S-109 / S-110 · une correction se nomme et se motive", () => {
 // ============================================================
 describe("Fonction dormante · la règle ① se déclenche enfin", () => {
   const zeilesDe = (statutConstat) => {
-    if (statutConstat) setDurchfuehrung({ [`${TAG}_${MA.name}`]: {
+    if (statutConstat) setDurchfuehrung({ [dwKey(TAG, MA.name)]: {
       schichten: { "b0:t0:p0": { st: statutConstat } } } });
     const E = eins(woche());
     const r = berechneLohnMonat({ einsaetze: E, sd, konfig: {}, monat: MONAT,

@@ -21,6 +21,7 @@
 //  cinq enregistrements lancés en même temps, UN SEUL survivait, dans neuf
 //  domaines sur dix. Rien ne plantait — la donnée manquait, simplement.
 // ============================================================
+import { wKey } from "../modules/bestaetigung/logic.js"; // n°345
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo, sGet } from "../lib/storage.js";
 import { _resetDemo } from "../modules/notifications/repository.js";
@@ -243,7 +244,7 @@ describe("16B — le même objet touché par deux personnes en même temps", () 
         snap: schnappschuss(E.find((x) => x.tag === 1), week.monday), quelle: "app", alleSchichten: [] }),
     ]);
     const d2 = await bestaetigungRepository.list(TAG);
-    const wk = d2.conf2[`${TAG}_${ANNA.name}`];
+    const wk = d2.conf2[wKey(TAG, ANNA.name)];
     expect(Object.keys(wk.schichten), "④ les DEUX réponses sont enregistrées").toHaveLength(2);
   });
 

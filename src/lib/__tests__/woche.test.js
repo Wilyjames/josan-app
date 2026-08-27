@@ -1,6 +1,7 @@
 // Tests de CARACTÉRISATION : comportement ACTUEL de src/lib/woche.js
 // (sérialisation semaine, flatten des Einsätze, agrégats, Ruhezeit-Radar, absences).
 import { describe, it, expect } from "vitest";
+import { namensSchluessel } from "../format.js"; // n°345 : les cartes par personne sont a cle abaissee
 import { funktionsCode } from "../funktionen.js";
 import {
   FUNKTIONEN, STATUS, emptyBlock, packWeek, unpackWeek,
@@ -114,7 +115,7 @@ describe("computeWeek — agrégats de la semaine", () => {
     expect(c.oRE).toBe(1);  // RE non coché
     expect(c.kritisch).toBe(0);
     expect(c.doppel).toEqual([]);
-    expect(c.perMA["Max Muster"].net).toBe(450);
+    expect(c.perMA[namensSchluessel("Max Muster")].net).toBe(450); // n°345 (Wortlaut 169)
     expect(c.perFn["150 SA"].count).toBe(1);
   });
   it("Doppelschicht : détectée sur le GEMELDET, même jour", () => {
@@ -188,9 +189,9 @@ describe("buildAbsences / isAbsent — seuls urlaub/krank GENEHMIGT comptent", (
 describe("weekAuslastung — Netto-Minuten je Mitarbeiter de la semaine affichée", () => {
   it("somme les Einsätze zählend, convention Abgerechnet-first", () => {
     const a = weekAuslastung(mkWeek());
-    expect(a["Max Muster"]).toBe(450);
-    expect(a["Ole Ersatz"]).toBe(450); // abgerechnet prime sur gemeldet
-    expect(a["Eva Beispiel"]).toBeUndefined();
+    expect(a[namensSchluessel("Max Muster")]).toBe(450); // n°345
+    expect(a[namensSchluessel("Ole Ersatz")]).toBe(450); // abgerechnet prime sur gemeldet · n°345
+    expect(a[namensSchluessel("Eva Beispiel")]).toBeUndefined();
   });
   it("Storniert / Ausfall unbezahlt ne comptent pas", () => {
     const w = mkWeek();
@@ -201,7 +202,7 @@ describe("weekAuslastung — Netto-Minuten je Mitarbeiter de la semaine affiché
     const w = mkWeek();
     w.blocks[0].days[1] = { ...w.blocks[0].days[1], uhrzeit: "07:00 - 15:00", kunde: "DB Netz" };
     w.blocks[0].pers[0].perDay[1] = { funktion: "100 SI", gemeldet: "Max Muster", abgerechnet: "", auto: "" };
-    expect(weekAuslastung(w)["Max Muster"]).toBe(900);
+    expect(weekAuslastung(w)[namensSchluessel("Max Muster")]).toBe(900); // n°345
   });
 });
 

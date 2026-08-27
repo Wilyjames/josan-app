@@ -21,6 +21,7 @@
 //  d'étiquette. D'où le troisième état : `null` = on ne sait pas, on n'écrit
 //  rien.
 // ============================================================
+import { wKey } from "../modules/bestaetigung/logic.js"; // n°345
 import { describe, it, expect, beforeEach } from "vitest";
 import { einsaetzeImZeitraum, setBestaetigungsTor, unpackWeek } from "../lib/woche.js";
 
@@ -46,7 +47,7 @@ const daten = (w) => ({ weeks: [w], stammdaten: { mitarbeiter: [] } });
 const tor = (conf2) => setBestaetigungsTor({ ab: "2026-08-01", conf: {}, conf2 });
 
 const bestaetigt = {
-  [`${TAG}_FINALTEST-MA-04`]: {
+  [wKey(TAG, "FINALTEST-MA-04")]: {
     schichten: { "b0:t0:p0": { st: "bestaetigt", ts: "2026-08-09T10:00:00.000Z", v: null, snap: null } },
   },
 };

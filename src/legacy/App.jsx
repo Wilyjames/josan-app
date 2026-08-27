@@ -13,7 +13,7 @@ import { setVerlaufAkteur, logEreignis, verlaufAkteur } from "../lib/verlauf.js"
 import { schichtStatusSpur } from "../lib/planspur.js";
 import { wochenFenster, inBloecken, ordneNachIndex } from "../lib/ladeplan.js";
 import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";
-import { emLow, tsLabel, clean, gleicherName, namensSchluessel, isX, euro, parseHM, fmtH, initials, normTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
+import { emLow, tsLabel, clean, gleicherName, namensSchluessel, schluesselKarteNormalisieren, isX, euro, parseHM, fmtH, initials, normTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
 import { planNachricht, planNachrichtenAlle, findetStatt } from "../lib/planNachricht.js";
 import { urlaubsAnspruchStandard } from "../lib/vertrag.js";
 import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, urlaubAnspruchAnzeige, urlaubRestAnzeige, uebertragGueltig, belegteTageAusFakten, urlaubGenommenEffektiv } from "../modules/verwaltung/logic.js";
@@ -63,7 +63,7 @@ import { KRANK_IM_URLAUB_EMPFAENGER, urlaubstageImKrank, antragStatusMeldung } f
 import AbwesenheitWaechter from "../modules/abwesenheit/components/AbwesenheitWaechter.jsx";
 import { stornoNotifikationen, materialGeplantNotif, stornoMeldungFaellig, stornoAufgehoben, hinfaelligeStornoNotifs, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif, schichtProblemNotif, veralteteSchichtNotifs, DISPO_BOXEN_BEI_STORNO } from "../modules/notifications/ereignisse.js";
 import { sicheresZiel } from "../modules/notifications/logic.js";
-import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository, sKey as bstKey, schnappschuss as bstSchnappschuss, alleSchichtenVon as bstAlleSchichten, selbstAntwortErlaubt, wochenBilanz } from "../modules/bestaetigung/index.js";
+import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository, sKey as bstKey, wKey, schnappschuss as bstSchnappschuss, alleSchichtenVon as bstAlleSchichten, selbstAntwortErlaubt, wochenBilanz } from "../modules/bestaetigung/index.js";
 import { rueckRepository } from "../modules/bestaetigung/repository.js";
 import { MitAutoRecap, useLeitstand, useLeitstandBadge, seedeDemoKraftstoff, wocheDynamisch, besondereFahrten, schichtTag, FUELREQ_KEY, kraftstoffProBaustelle, baustellenkaesten, pauschalKraftstoff, fuelPrognose, KraftstoffWaechter, belegFehlt, schichtKoordinaten } from "../modules/kraftstoff/index.js";
 // n°110 : le gros Warnung du Mitarbeiters — SES LN manquants (Sakra/BÜP).
@@ -382,6 +382,15 @@ export default function App({account,onSignOut}={}){
   const[antraege,setAntraegeS]=useState([]);
   const[hinweise,setHinweiseS]=useState({});
   const[conf,setConfS]=useState({});
+  // n°345 (Wortlaut 169) : les cartes persistees a cle-nom (state:conf,
+  // state:conf2, state:wa) rattrapent leurs vieilles cles en casse
+  // d'origine AU CHARGEMENT, une fois, avec re-ecriture. Le fait qui
+  // justifie cette ecriture de montage n'est pas le montage : c'est la
+  // presence d'une cle d'avant la loi, et elle disparait en s'ecrivant.
+  const confGeladen=(v)=>{const n=schluesselKarteNormalisieren(v);if(n!==v)sSet("state:conf",n);setConfS(n);return n;};
+  const waGeladen=(v)=>{const n=schluesselKarteNormalisieren(v);if(n!==v)sSet("state:wa",n);setWaStateS(n);return n;};
+  const conf2Geladen=(v)=>{const n=schluesselKarteNormalisieren(v);if(n!==v)sSet("state:conf2",n);return n;};
+  const dfGeladen=(v)=>{const n=schluesselKarteNormalisieren(v);if(n!==v)sSet("state:durchfuehrung",n);setDurchfuehrung(n);return n;};
   const[waState,setWaStateS]=useState({});
   const[msgs,setMsgsS]=useState([]);
   const[lohn,setLohnS]=useState([]);
@@ -543,13 +552,12 @@ export default function App({account,onSignOut}={}){
     const t=weekIndexForDate({weeks},today0());if(t>=0)setWi(t);
     setAntraegeS(await sGet("state:antraege",[]));
     setHinweiseS(await sGet("state:hinweise",{}));
-    {const c1=await sGet("state:conf",{}),c2=await sGet("state:conf2",{});
-      setConfS(c1);
+    {const c1=confGeladen(await sGet("state:conf",{})),c2=conf2Geladen(await sGet("state:conf2",{}));
       // Porte de confirmation (cahier §2) : sans elle branchée, une Schicht
       // non confirmée compterait comme avant — la brancher AVANT le premier
       // rendu des totaux.
       setBestaetigungsTor({conf:c1,conf2:c2});}
-    setWaStateS(await sGet("state:wa",{}));
+    waGeladen(await sGet("state:wa",{}));
     setMsgsS(await sGet("state:msgs",[]));
     setLohnS(await sGet("state:lohn",[]));
     setFinS(normFin(await sGet("state:finanzen",null)));
@@ -570,7 +578,7 @@ export default function App({account,onSignOut}={}){
     setDispoProfilesS(await sGet("state:dispoprofiles",{}));
     setDispoMsgsS(await sGet("state:dispomsgs",[]));
     setShowroomS(await sGet("state:showroom",[]));
-    setDurchfuehrung(await sGet("state:durchfuehrung",{})); // constat post-Schicht → Lohn/Statistik
+    dfGeladen(await sGet("state:durchfuehrung",{})); // constat post-Schicht → Lohn/Statistik · n°345 : rattrapage des clés
     // n°233 : la case « Ausfall (bezahlt): Zuschläge einrechnen » vit dans son
     // sidecar, et le module Lohn ne se monte qu'en visitant son écran. Sans ce
     // chargement au démarrage, le Nachweis, le DATEV et le bandeau de coût du
@@ -673,11 +681,12 @@ export default function App({account,onSignOut}={}){
         (async()=>{if(tout||key==="app:demoglobal"){
           try{const gf=await globalDemoStatus();
             setGlobalDemo(!!gf.aktiv);setDemoGlobalS(!!gf.aktiv);}catch{/* réseau */}}})(),
-        lade("state:conf",setConfS,{}),lade("state:wa",setWaStateS,{}),
+        lade("state:conf",confGeladen,{}),lade("state:wa",waGeladen,{}),
         // La porte de confirmation relit ses deux cartes à chaque cycle —
         // une confirmation donnée sur un autre appareil doit compter ICI.
         (async()=>{if(tout||key==="state:conf"||key==="state:conf2"){
-          const[c1,c2]=await Promise.all([sGet("state:conf",{}),sGet("state:conf2",{})]);
+          const[c1r,c2r]=await Promise.all([sGet("state:conf",{}),sGet("state:conf2",{})]);
+          const c1=schluesselKarteNormalisieren(c1r),c2=conf2Geladen(c2r);
           setBestaetigungsTor({conf:c1,conf2:c2});}})(),
         lade("state:msgs",setMsgsS,[]),lade("state:lohn",setLohnS,[]),
         lade("state:finanzen",setFinS,null,normFin),lade("state:fuelwk",setFuelwkS,{}),
@@ -691,7 +700,7 @@ export default function App({account,onSignOut}={}){
         // Le constat de Durchführung change la PAIE : il doit être relu comme
         // le reste, sinon un « nicht durchgeführt » saisi ailleurs resterait
         // invisible dans les calculs de ce navigateur.
-        lade("state:durchfuehrung",setDurchfuehrung,{}),
+        lade("state:durchfuehrung",dfGeladen,{}),
         lade("app:ui",setUiS,{theme:"hell",fs:"normal",lang:"de"},x=>{applyUi(x);return x;}),
       ]);
       // Tous les repositories (Material, Fuhrpark, Kraftstoff, Verwaltung,
@@ -1886,7 +1895,7 @@ function Cockpit({data,antraege,msgs,goto,qualis,drole,waState,fin,fuelwk,abschl
       </Sec>
     </div>
     {week&&S&&["master","chefin","einsatzleiter"].includes(drole||"")&&(()=>{
-      const sent=withE.length>0&&withE.every(n=>(waState||{})[`${week.tag}_${n}`]);
+      const sent=withE.length>0&&withE.every(n=>(waState||{})[wKey(week.tag,n)]);
       const ok={gesendet:sent,bestaetigt:withE.length>0&&confN===withE.length,ln:S.oLN===0,re:S.oRE===0};
       const ab=!!(abschluss&&abschluss[week.tag]&&abschluss[week.tag].abgerechnet);
       const Chip=({on,l})=><span className="wchip" style={on?{background:"#E9F3EA",color:C.green}:{background:C.amberSoft,color:C.amber}}>{on?"✓":"·"} {l}</span>;
@@ -1973,7 +1982,7 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
         return{multi:s.mehrtaegig,from:s.von,to:s.bis,tage:s.anzahl,durchgehend:s.durchgehend};})(),
       names:names.length,
       confd:bestVon?team.filter(t=>t.nm&&t.farbe==="gruen").length
-        :names.filter(n=>conf&&conf[`${week.tag}_${n}`]).length,
+        :names.filter(n=>conf&&conf[wKey(week.tag,n)]).length,
       ln:isX(D.ln),re:isX(D.re),lo:isX(D.lo)};};
   const grid=days.map(({d})=>{const list=[];(week.blocks||[]).forEach((b,bi)=>{if(dayActive(b,d)&&matchCard(b,d))list.push(card(b,bi,d));});return list;});
   const totalMatch=grid.reduce((s,l)=>s+l.length,0);
@@ -4958,7 +4967,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
   // n°323 : le pendant DISPO de la clé `state:conf`. `names` vient du plan,
   // donc déjà `clean` — rien ne change aujourd'hui ; mais la clé cesse d'avoir
   // deux fabricants, et c'est l'entrée que le salarié relit l. 9016.
-  const toggleConf=async(name)=>{const key=`${week.tag}_${namensSchluessel(name)}`;
+  const toggleConf=async(name)=>{const key=wKey(week.tag,name);
     if(conf[key]){const n={...conf};delete n[key];
       await bestaetigungRepository.zuruecknehmen(week.tag,name); // P2 : le tri-état repart à « offen »
       setConf(n);toast(`Bestätigung von ${name} zurückgenommen`);}
@@ -4984,7 +4993,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
         text:planNachricht(n,week,eins,wi,hinweise,data.stammdaten),ts:now,rd:true,rm:false});});
     setMsgs([...(msgs||[]),...add]);
     toast(`Plan an ${add.length} Mitarbeiter gesendet (In-App-Mitteilung)`);};
-  const unbest=names.filter(n=>!conf[`${week.tag}_${n}`]);
+  const unbest=names.filter(n=>!conf[wKey(week.tag,n)]);
   const nachfass=async()=>{if(!unbest.length)return;
     if(!await frage({titel:tt("Unbestätigte erinnern?"),gefahr:false,
       text:`${unbest.length} ${tt("Mitarbeiter erhalten eine Erinnerung per App-Mitteilung.")}`,
@@ -4996,14 +5005,14 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
     setMsgs([...(msgs||[]),...add]);toast(`Erinnerung an ${add.length} MA gesendet`);};
   const cur=names.includes(selName)?selName:(names[0]||"");
   const curMsg=cur?planNachricht(cur,week,eins,wi,hinweise,data.stammdaten):"";
-  const curTel=telOf(cur);const curKey=`${week.tag}_${cur}`;
+  const curTel=telOf(cur);const curKey=wKey(week.tag,cur); // n°345 : le fabricant unique
   const curSent=!!waState[curKey];const curOk=!!conf[curKey];
   // n°270 : le compteur de l ecran doit dire le MEME nombre que l apercu du
   // message qu il affiche a cote — sinon la meme page annonce « 2 Einsatze »
   // au-dessus d un texte qui en annonce 1 et un Ausfall.
   const curCount=eins.filter(e=>e.name===cur&&findetStatt(e)).length;
-  const nSent=names.filter(n=>waState[`${week.tag}_${n}`]).length;
-  const nOk=names.filter(n=>conf[`${week.tag}_${n}`]).length;
+  const nSent=names.filter(n=>waState[wKey(week.tag,n)]).length;
+  const nOk=names.filter(n=>conf[wKey(week.tag,n)]).length;
   return(<div className="wax">
     <div className="wax-bar no-print">
       {darfConf&&<button className="btn-dark" onClick={sendAll}>📨 <span>{tt("Plan an alle senden")}</span></button>}
@@ -5016,7 +5025,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
     </div>
     {names.length?<div className="wax-grid">
       <div className="wax-list">
-        {names.map(n=>{const sent=!!waState[`${week.tag}_${n}`];const ok=!!conf[`${week.tag}_${n}`];const cnt=eins.filter(e=>e.name===n&&findetStatt(e)).length;
+        {names.map(n=>{const sent=!!waState[wKey(week.tag,n)];const ok=!!conf[wKey(week.tag,n)];const cnt=eins.filter(e=>e.name===n&&findetStatt(e)).length;
           return(<button key={n} className={"wax-row"+(n===cur?" on":"")} onClick={()=>setSelName(n)}>
             <span className={"wax-dot"+(ok?" ok":sent?" sent":"")}/>
             <span className="wax-rn">{n}</span>
@@ -9082,7 +9091,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
     // (écran WhatsApp de la Disposition). Une espace de différence et ce
     // n'étaient plus la même entrée : la Disposition cochait « bestätigt » et
     // le salarié en déposait une SECONDE, fantôme, à côté.
-    const k=`${week.tag}_${namensSchluessel(name)}`;
+    const k=wKey(week.tag,name);
     if(alleGruen&&!conf[k])setConf({...conf,[k]:new Date().toISOString()});
     else if(!alleGruen&&conf[k]){const n={...conf};delete n[k];setConf(n);}
   }});
@@ -9159,7 +9168,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
   // n°323 : la sonde du banc a trouvé ce troisième fabricant de la même clé.
   // Il ne sert aujourd'hui qu'à préfixer un identifiant local (l. 9186), mais
   // une clé de personne ne se fabrique plus qu'à un seul endroit.
-  const key=week?`${week.tag}_${namensSchluessel(name)}`:"";
+  const key=week?wKey(week.tag,name):"";
   const total=eins.filter(e=>e.wirk.zaehlt).reduce((s,e)=>s+e.net,0);
   const upcoming=useMemo(()=>nextShifts(data,name),[data,name]);
   const next=upcoming[0];const now=new Date();
