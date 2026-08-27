@@ -224,3 +224,23 @@ remplie pour ce territoire, le transversal du lieu avec ses clés, et les
 frontières nommées avec la règle : une frontière se prouve des deux
 côtés. Restent : la rédaction fine de R2 à R26 sur ce modèle, puis la
 Porte et le Greffier, puis la pré-phase corrections, puis R1 se joue.
+
+
+## 28.08.2026, nuit : LES VINGT SIX DOSSIERS SONT REDIGES
+
+La redaction fine est COMPLETE : les vingt six Reviere portent chacun
+leur scenario ordonne avec les etalons vivants de la campagne, leur
+batterie des quinze rubriques remplie territoire par territoire (trois
+rubriques SANS OBJET avec motif ecrit, la premiere au chat, les autres
+a la coquille et a l Anmeldung : le formulaire l exige et le permet),
+leur transversal du lieu avec ses cles exactes, et leurs frontieres
+nommees des deux cotes. Dix-sept elements mal classes ont ete trouves
+par la relecture au fil des passes et re-routes par la table, garde
+toujours vert (478 revendiques). Les registres v6 restent archives
+figees ; les dossiers pointent, le texte se lit verbatim a la source.
+
+La suite de la construction, dans l ordre : la Porte (le deploiement
+qui rejoue le patrimoine), le Greffier (le digest et les files), puis
+la PRE-PHASE CORRECTIONS (les lignes OPEN de la file gelee, decision a
+de Wilfrid : toutes les corrections de la v6 finies par la v10 avant
+la Campagne Zero, l adoption du worker 88 en premier), puis R1 se joue.
