@@ -1897,3 +1897,44 @@ financiere et de droits, interdite au moteur par le contrat).
 R01 EST DESORMAIS COMPLET SUR LE SCENARIO : les neuf TESTs (43, 44, 45,
 46, 48, 49, 50, 51, 53) sont tous joues et verts. Reste la BATTERIE
 (A2-A15) et le TRANSVERSAL DU LIEU avant que R01 puisse pretendre a SEC.
+
+============================================================
+27.08 SOIR -- BATTERIE A2 (UN CHIFFRE SUIVI DE BOUT EN BOUT), R01 --
+UN DEFAUT NEUF (n377), ET UNE LECON SUR CE QUE "SUMME" VEUT DIRE.
+============================================================
+
+LE DEFAUT : L'ECRAN LEGACY AFFICHE UNE CLEF, PAS UN NOM. Le tableau
+LOHN-GRUNDLAGE (src/legacy/App.jsx) construit sa carte par Mitarbeiter
+avec `const nK=namensSchluessel(e.name); m[nK]=...` (l.6929, repete
+l.6959 pour les categories payees), puis l'affiche telle quelle au
+rendu : `Object.entries(rows).map(([n,v])=>...<td>{n}...)` (l.7139) --
+c'est `n`, LA CLEF, qui atterrit dans la cellule, jamais le nom reel des
+Stammdaten. `namensSchluessel = clean(x).toLowerCase()` (lib/format.js
+l.70) a ete pensee par le n321 comme une clef de COMPARAISON insensible
+a la casse -- personne n'a remarque qu'elle servait AUSSI d'affichage.
+Mesure a l'ecran : T4-MA-STORNO (le temoin de A2) porte "T4-MA-STORNO"
+sur le module Lohn-Monat et le Mitarbeiter-Verlauf (qui lisent A.name
+des Stammdaten), et "t4-ma-storno" sur ce seul ecran legacy -- meme
+session, meme minute, memes chiffres (88,00 EUR partout). Le dump de la
+colonne entiere du mois d'aout confirme que c'est SYSTEMATIQUE : les 7
+lignes sont toutes en minuscules. Deja depose au registre : n377 (K-0037).
+Ce tick n'a RIEN corrige (mandat de mesure) -- affichage seul, aucun euro
+ni droit deplace.
+
+LA LECON, PAYEE EN ECRIVANT LA SONDE, N'EST PAS UN DEFAUT : la ligne
+"Summe" du Mitarbeiter-Verlauf n'est PAS le mois courant. `maVerlauf`
+(src/modules/lohn/logic.js l.340-410) groupe TOUS les Einsaetze du
+Mitarbeiter par mois -- l'anker et le PeriodSwitch (les boutons Tag /
+Woche / Monat / Jahr, ‹ › Heute) n'entrent dans AUCUN parametre de cette
+fonction. "Summe" est donc un TOTAL A VIE (mesure sur T4-MA-STORNO :
+583,00 EUR / -6,98 EUR / 576,02 EUR sur 5 mois d'historique), pas le
+mois affiche par l'anker -- coherent avec le legacy "Wochen-Verlauf ...
+Alle Wochen, in denen der Mitarbeiter gearbeitet hat" (meme famille
+d'ecran, meme intention : un historique complet, pas une fenetre). Toute
+sonde future qui veut lire "l'etalon du mois M" sur le Mitarbeiter-Verlauf
+doit chercher SA PROPRE LIGNE (le libelle de periode, ex. "August 2026"),
+jamais la ligne "Summe".
+
+SCENARIO : la BATTERIE A2 est JOUEE, 24/25 assertions vertes en
+PRODUKTION (la 25e est ROUGE PAR CONCEPTION -- elle PORTE la preuve du
+n377). Detail complet dans KAMPAGNE-STAND.json (revier_stand.R01).
