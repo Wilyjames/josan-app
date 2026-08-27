@@ -1,3 +1,4 @@
 {
- "l.10": "DEPLOYE le 29.08 (n344, commit 5594dc30, adoption worker 88) : app par la PORTE (8 marches vertes) + push-dispatch, notify, backfill vers la production ; RESTE le verdict d ecran (cloche authentifiee), en attente de la session du profil v10"
+ "l.10": "DEPLOYE le 29.08 (n344, commit 5594dc30, adoption worker 88) : app par la PORTE (8 marches vertes) + push-dispatch, notify, backfill vers la production ; RESTE le verdict d ecran (cloche authentifiee), en attente de la session du profil v10",
+ "l.13": "CONDITION D ENTREE PROUVEE le 29.08 (sonde SQL production, lecture seule) : ZERO paire reelle divergente par la casse parmi les 69 fiches, ZERO nom du plan divergeant d une fiche. DECOUVERTE DE CADRAGE : namensSchluessel est une cle PERSISTEE (state:conf porte des cles en casse d origine) : l unification exige le rattrapage par identite des lectures a cle-nom, sous la loi du n321 (les deux visages ne divergent jamais). Chantier complet au prochain tick."
 }
