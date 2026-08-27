@@ -157,7 +157,12 @@ while ($true) {
   if ($d.code -ne 0) { Log "Ecluse D occupee ($($d.out)) - attente 60 s."; Start-Sleep -Seconds 60; continue }
 
   try {
-    Log "TICK: $($arbeit.typ) $($arbeit.id) - dossier $($arbeit.dossier) - worker opus lance."
+    # Le calibrage (Wortlaut 178) : le modele suit la nature du travail,
+    # la charge suit la difficulte du cas. La verite vit dans logik.mjs.
+    $wahl = MoteurCli "worker-wahl" @([string]$arbeit.typ, [string]$arbeit.dossier, [string]$fehlerFolge) $null
+    $modell = "claude-opus-5"; $budget = 32000; $charge = "hoch"
+    try { $w = $wahl.out | ConvertFrom-Json; if ($w.modell) { $modell = $w.modell; $budget = $w.budget; $charge = $w.charge } } catch { }
+    Log "TICK: $($arbeit.typ) $($arbeit.id) - dossier $($arbeit.dossier) - worker $modell charge $charge (budget $budget)."
     $contrat = Get-Content (Join-Path $Repo "docs\AUTOPILOT\V10\PROMPT-MOTEUR.md") -Raw
     $dossierText = Get-Content (Join-Path $Repo ($arbeit.dossier -replace "/", "\")) -Raw
     $prompt = $contrat + "`n`n==== TON DOSSIER ====`n`n" + $dossierText
@@ -166,7 +171,7 @@ while ($true) {
     # lecon 3 : processus separe, timeout dur, sortie journalisee.
     $pTmp = Join-Path $Maison "prompt.tmp"
     Set-Content -Path $pTmp -Value $prompt -Encoding utf8
-    $psi = "Get-Content '$pTmp' -Raw | & '$cli' -p --model claude-opus-5 --dangerously-skip-permissions *>> '$ausLog'"
+    $psi = "`$env:MAX_THINKING_TOKENS='$budget'; Get-Content '$pTmp' -Raw | & '$cli' -p --model $modell --dangerously-skip-permissions *>> '$ausLog'"
     $proc = Start-Process -FilePath "powershell" -ArgumentList "-NoProfile", "-Command", $psi `
       -WorkingDirectory $Repo -WindowStyle Hidden -PassThru
     # TROU 2 : on n attend PAS 75 min en aveugle. On surveille le STOP

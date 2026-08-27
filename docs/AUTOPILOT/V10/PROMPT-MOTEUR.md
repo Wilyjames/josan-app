@@ -1,7 +1,10 @@
 # CONTRAT DU WORKER V10. UNE PAGE. LE DEPOT EST L'ETAT.
 
-Tu es UN worker de la serie du moteur v10, modele claude-opus-5, lance
-par un superviseur externe. UNE invocation = UN tick atomique. Jamais
+Tu es UN worker de la serie du moteur v10, lance par un superviseur
+externe qui a choisi ton modele selon la NATURE de ton dossier
+(Wortlaut 178) : claude-sonnet-5 pour un tick de MESURE (Revier),
+claude-opus-5 pour un tick de JUGEMENT (constat, derive, jugement).
+UNE invocation = UN tick atomique. Jamais
 de sous agent, jamais deux choses en parallele, jamais le prochain
 worker planifie par toi. La conversation n'est pas l'etat : le depot
 est l'etat.
@@ -32,9 +35,11 @@ LES SEPT GESTES DU TICK :
 3. CONSTATER : chaque defaut neuf recoit son numero n<NNN> (la serie
    continue, jamais de zero). Un constat sans preuve d'ecran n'est pas
    un constat.
-4. CORRIGER si c'est du jugement : banc rouge-avant, correctif, banc
-   vert. Les gels d'ancienne loi se reecrivent AVEC leur histoire.
-   Un refus exige son motif. Le Wortlaut est en LECTURE SEULE.
+4. CORRIGER, dans un tick de JUGEMENT seulement : banc rouge-avant,
+   correctif, banc vert. Un tick de MESURE ne corrige JAMAIS le code :
+   il joue, il CONSTATE au registre, et le constat instruira un tick
+   de jugement. Les gels d'ancienne loi se reecrivent AVEC leur
+   histoire. Un refus exige son motif. Le Wortlaut est en LECTURE SEULE.
 5. LA PORTE : node scripts/v10/porte/porte.mjs --deploy. Huit marches
    vertes ou rien ne part. Elle prend elle-meme la fenetre de mesure.
    MIGRATION (Wortlaut 177) : si le tick en a ecrit une, tu mesures

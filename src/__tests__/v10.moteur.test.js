@@ -27,7 +27,7 @@ process.env.JOSAN_V10_AUSGANG_DIR = bacAus;
 const {
   schleuseVerdikt, buildKennungAusIndex, deuteLimit, warteBisMs,
   naechsteArbeit, klassifiziereSortie, wartezeitNachFehler,
-  WORKER_MODELL, SCHLEUSE_D_MAX_MIN,
+  WORKER_MODELL, SCHLEUSE_D_MAX_MIN, workerWahl, CHARGE_BUDGET,
 } = await import("../../scripts/v10/moteur/logik.mjs");
 const { nimm, gib, pruefe } = await import("../../scripts/v10/moteur/schleuse.mjs");
 const { lege, einlesen } = await import("../../scripts/v10/moteur/ausgang.mjs");
@@ -112,8 +112,25 @@ MOTEUR_STATUS: OK rien a signaler` }).klasse).toBe("OK");
     expect(wartezeitNachFehler(9), "le plafond : un echec repete se regarde, ne se martele pas").toBe(45 * 60000);
   });
 
-  it("⑦ la decision « tout avec opus » est gravee", () => {
+  it("⑦ le calibrage (Wortlaut 178) : le modele suit la nature, la charge la difficulte", () => {
+    // Le juge n'a pas change — la 178 fait evoluer « tout avec opus »
+    // sans le renier : Opus reste le SEUL juge, la mesure ne juge pas.
     expect(WORKER_MODELL).toBe("claude-opus-5");
+    expect(workerWahl("revier", {})).toMatchObject({ modell: "claude-sonnet-5", charge: "mittel", misst: true });
+    expect(workerWahl("konstat", {})).toMatchObject({ modell: "claude-opus-5", charge: "hoch", misst: false });
+    expect(workerWahl("derive", { dossierText: "un bouton mal aligne" }).charge).toBe("hoch");
+    // max sur declencheurs, jamais a l'humeur : l'echec, ou le domaine.
+    expect(workerWahl("konstat", { fehlerVorher: 1 }).charge).toBe("max");
+    expect(workerWahl("urteil", { dossierText: "la serrure de la paie (lohn)" }).charge).toBe("max");
+    expect(workerWahl("konstat", { dossierText: "une migration destructive" }).charge).toBe("max");
+    // la mesure ne s'escalade pas au premier echec (elle ne juge pas)...
+    expect(workerWahl("revier", { fehlerVorher: 1 }).charge).toBe("mittel");
+    // ...mais DEUX echecs de suite rendent la main au juge a pleine
+    // charge, quel que soit le travail — le filet contre la boucle au rabais.
+    expect(workerWahl("revier", { fehlerVorher: 2 })).toMatchObject({ modell: "claude-opus-5", charge: "max" });
+    // les budgets sont ordonnes et nommes.
+    expect(CHARGE_BUDGET.max).toBeGreaterThan(CHARGE_BUDGET.hoch);
+    expect(CHARGE_BUDGET.hoch).toBeGreaterThan(CHARGE_BUDGET.mittel);
   });
 });
 
@@ -187,6 +204,11 @@ describe("v10 · moteur KETTE — les pieces sont reellement cablees", () => {
     // sans cette branche, la regle serait juste et personne ne l'appellerait.
     expect(serie, "la serie traite la classe BLOCKED").toContain('"BLOCKED" {');
     expect(serie, "le motif du blocage part sur le drapeau").toContain("$klasse.grund");
+    // Wortlaut 178 : la serie DEMANDE le calibrage avant chaque tick et
+    // le transmet au CLI — modele choisi, charge en MAX_THINKING_TOKENS.
+    expect(serie, "le calibrage est demande a logik").toContain('"worker-wahl"');
+    expect(serie, "la charge part au CLI").toContain("MAX_THINKING_TOKENS");
+    expect(serie, "le modele choisi part au CLI").toContain("--model $modell");
   });
 
   it("⑭ l'installation est le geste de Wilfrid, la tache est IgnoreNew", () => {
@@ -212,6 +234,11 @@ describe("v10 · moteur KETTE — les pieces sont reellement cablees", () => {
     expect(contrat, "la loi 177 : appliquer soi-meme").toContain("migration-supabase.ps1");
     expect(contrat, "la loi 177 : l'etat AVANT d'abord").toContain("l'etat AVANT");
     expect(contrat, "la loi 177 : a blanc d'abord").toContain("-DryRun");
+    // Wortlaut 178 : les deux natures sont nommees, et la mesure ne
+    // corrige JAMAIS — sans cette ligne, un Sonnet zele ecrirait du code.
+    expect(contrat, "la 178 : les deux natures").toContain("claude-sonnet-5");
+    expect(contrat.replace(/\s+/g, " "), "la 178 : la mesure ne corrige jamais")
+      .toContain("Un tick de MESURE ne corrige JAMAIS le code");
   });
 
   it("⑯ le registre des constats existe, quatrieme registre du Greffier", () => {

@@ -3862,3 +3862,32 @@ ouvertes, après ré-explication.)
    Sans ces deux preuves, la migration n'est pas appliquée : elle est
    seulement partie. Une migration DESTRUCTIVE garde sa règle propre :
    le marqueur explicite ne se pose jamais par le worker.]
+[→ (178) LE CALIBRAGE DU MOTEUR : LE MODÈLE SUIT LA NATURE, LA CHARGE
+   SUIT LA DIFFICULTÉ. Décision de Wilfrid, 27.08.2026 au soir, née de
+   son souci de budget, verbatim : « ok pour faire tt ces test
+   proprement il fautquel model selon toi et quel niveauu de modell
+   sachant quil ya po assez de token », puis, après avoir éprouvé la
+   proposition sous tous ses angles — « sonnet 5 ne peut il pas faire
+   d erreur? », « mais la je consommerais tjrs plus de token », « et a
+   quel charge devrais on mettre opus? a max? », « et sonnet 5 a
+   max? » — la ratification : « ok calibre ca ». Le réglage ratifié :
+   MESURER (jouer un Revier, lire l'écran, constater) se fait avec
+   claude-sonnet-5 à charge moyenne ; JUGER (diagnostiquer, corriger,
+   migrer) se fait avec claude-opus-5 à charge haute ; la charge max ne
+   se donne jamais à l'humeur, elle a ses déclencheurs : un échec vient
+   d'avoir lieu (le cas s'est prouvé dur), ou le dossier touche
+   l'argent, les droits, la notation ou une migration ; et après DEUX
+   échecs de suite, quel que soit le travail, le juge à pleine charge
+   reprend la main. Un tick de MESURE ne corrige JAMAIS le code : il
+   constate, et le constat instruit un tick de jugement. Les deux
+   curseurs sont indépendants et l'un ne compense jamais l'autre :
+   jamais un petit modèle surgonflé pour faire semblant de juger,
+   jamais un gros modèle en surrégime pour lire des compteurs. Cette
+   entrée fait évoluer la décision du matin « tout doit fonctionner
+   avec opus ... sans multiagent » : Opus reste le SEUL juge, et
+   toujours sans agent ; la mesure, elle, ne juge pas. Les garde-fous
+   qui rattrapent une erreur de mesure restent entiers : un constat
+   sans preuve d'écran n'est pas un constat, le correcteur re-prouve à
+   l'écran avant de toucher (banc rouge-avant), la Porte à huit
+   marches, la ronde qui rejoue tout pour toujours, et SEC à deux
+   passages.]

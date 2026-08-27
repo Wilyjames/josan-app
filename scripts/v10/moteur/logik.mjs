@@ -15,7 +15,43 @@
 //  fois, jamais d'agent.
 // ============================================================
 
-export const WORKER_MODELL = "claude-opus-5";
+// ---- Le calibrage (Wortlaut 178, decision du 27.08 au soir) ----
+//  Le MODELE suit la NATURE du travail, la CHARGE suit la DIFFICULTE
+//  du cas, et l'un ne compense jamais l'autre. Verbatim de Wilfrid :
+//  « ok calibre ca », apres l'echange complet sur le budget. Cette
+//  decision fait EVOLUER « tout doit fonctionner avec opus » du matin :
+//  Opus reste le SEUL juge ; la mesure, elle, ne juge pas.
+export const MODELL_MESSEN = "claude-sonnet-5";   // jouer, lire, constater
+export const MODELL_URTEIL = "claude-opus-5";     // diagnostiquer, corriger
+export const WORKER_MODELL = MODELL_URTEIL;       // le juge historique (lecteurs existants)
+export const CHARGE_BUDGET = { mittel: 10000, hoch: 32000, max: 60000 }; // MAX_THINKING_TOKENS
+
+//  La charge max ne se donne jamais a l'humeur : trois declencheurs.
+//  Les marques couvrent l'argent, les droits, la notation, la migration
+//  (heuristique de texte du dossier instruit ; un cas dur non marque
+//  reste a « hoch » — c'est toujours Opus, jamais un rabais).
+const MAX_MARKEN = /migration|lohn|paie|salaire|gehalt|datev|azk|rechte|droits|rollen|\brole\b|notation|abrechnung/i;
+
+export function brauchtMax({ dossierText = "", fehlerVorher = 0 } = {}) {
+  if (fehlerVorher >= 1) return { max: true, grund: "l'echec precedent prouve le cas dur" };
+  if (MAX_MARKEN.test(dossierText)) return { max: true, grund: "argent, droits, notation ou migration dans le dossier" };
+  return { max: false };
+}
+
+/** Le choix du worker pour un travail donne. Pur : tout est fourni. */
+export function workerWahl(typ, { dossierText = "", fehlerVorher = 0 } = {}) {
+  // Filet : DEUX echecs de suite, quel que soit le travail, le juge a
+  // pleine charge reprend la main — un moteur qui echoue en boucle au
+  // rabais economise des tokens en brulant des jours.
+  if (fehlerVorher >= 2)
+    return { modell: MODELL_URTEIL, charge: "max", budget: CHARGE_BUDGET.max, misst: false, grund: "deux echecs de suite, le juge reprend la main" };
+  if (typ === "revier")
+    return { modell: MODELL_MESSEN, charge: "mittel", budget: CHARGE_BUDGET.mittel, misst: true };
+  const esc = brauchtMax({ dossierText, fehlerVorher });
+  const charge = esc.max ? "max" : "hoch";
+  return { modell: MODELL_URTEIL, charge, budget: CHARGE_BUDGET[charge], misst: false, grund: esc.grund };
+}
+
 export const WORKER_TIMEOUT_MIN = 75;          // la lecon v6 : au-dela, abattu et adopte
 export const PORTE_TAKT_MIN = 120;             // decision 2 : la Porte toutes les deux heures
 export const RONDE_A_TAKT_MIN = 10;            // les sondes de production, en continu
