@@ -620,6 +620,24 @@ export function fuehrerscheinPruefen(fahrerId, fuehrerscheine, datumIso) {
   //                exactement la doctrine du n°149.
   if (st && st.status === "abgelaufen")
     throw new Error(`Kein Fahrer mit abgelaufenem Führerschein — ${st.label}`);
+  // ------------------------------------------------------------
+  //  n°347 — L'ABSENT REFUSE COMME LE PÉRIMÉ (Wortlaut 170, décision de
+  //  Wilfrid du 26.08 : « Q16)a », qui CONFIRME sa décision du 07.08,
+  //  JOSAN-P1-033 : « pas de Zuordnung sans permis valable »).
+  //
+  //  La doctrine d'avant (« fehlt : on le DIT, on ne condamne pas ») est
+  //  remplacée par la loi tranchée : personne ne conduit pour l'entreprise
+  //  sans permis AU DOSSIER. Le refus nomme la lacune ET l'endroit où
+  //  compléter — un refus exige son motif. Le piège historique (la table
+  //  indexée autrement → tout le monde « fehlt » → panne) est mort : le
+  //  choix du Fahrer porte `m.id` et la table est indexée par `maId`
+  //  (mesuré le 29.08 avant de fermer la porte). Les deux sites de
+  //  PROPOSITION (l'analyse et les candidats) excluaient déjà l'absent
+  //  par `fahrbereit` : cette porte de CRÉATION était le seul trou.
+  // ------------------------------------------------------------
+  if (st && !st.fahrbereit)
+    throw new Error(`Kein Fahrer ohne Führerschein im Dossier — ${st.label}. `
+      + "Im Fuhrpark ▸ Führerschein-Datenbank hinterlegen (Wortlaut 170).");
   return st;
 }
 

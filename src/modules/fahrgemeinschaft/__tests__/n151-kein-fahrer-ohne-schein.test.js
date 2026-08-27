@@ -84,17 +84,18 @@ describe("n°151 · « abgelaufen » et « fehlt » ne se valent pas", () => {
       .toThrow(/Kein Fahrer mit abgelaufenem Führerschein — Führerschein abgelaufen/);
   });
 
-  it("② permis ABSENT : PAS refusé — mais le statut remonte pour être dit", () => {
-    // Première version de ce correctif : tout ce qui n'était pas
-    // `fahrbereit` était refusé. Mesuré aussitôt en production — la liste
-    // des Fahrer est indexée par slug (`alex-nguefack`) alors que la table
-    // des permis ne portait qu'une entrée sous un autre id : le geste
-    // devenait IMPOSSIBLE pour tout le monde. Une règle juste qui interdit
-    // tout n'est plus une règle, c'est une panne.
-    expect(() => fuehrerscheinPruefen("ma-storno", SANS, JOUR)).not.toThrow();
-    const st = fuehrerscheinPruefen("ma-storno", SANS, JOUR);
-    expect(st.status, "le fait est rendu, pas tu").toBe("fehlt");
-    expect(st.fahrbereit).toBe(false);
+  it("② permis ABSENT : REFUSÉ comme le périmé — n°347, Wortlaut 170", () => {
+    // L'HISTOIRE DE CE CAS, EN TROIS TEMPS. ① Première version : tout
+    // refusé — et la table mal indexée rendait le geste impossible pour
+    // tous (une règle juste qui interdit tout est une panne). ② La
+    // doctrine d'attente : « fehlt : on le dit, on ne condamne pas »,
+    // gardée ici jusqu'à la décision. ③ Wilfrid a tranché le 26.08
+    // (« Q16)a », Wortlaut 170) : l'absent refuse comme le périmé — et le
+    // piège des identifiants est mort (le choix du Fahrer porte m.id, la
+    // table est indexée par maId). Ce cas garde la LOI, et le motif
+    // nomme la lacune ET l'endroit où compléter.
+    expect(() => fuehrerscheinPruefen("ma-storno", SANS, JOUR))
+      .toThrow(/ohne Führerschein im Dossier.*Fuhrpark.*Wortlaut 170/s);
   });
 
   it("③ permis qui EXPIRE bientôt : autorisé — la nuance est gardée", () => {

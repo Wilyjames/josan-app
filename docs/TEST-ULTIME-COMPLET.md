@@ -1018,6 +1018,12 @@ Vérifie que **absent et expiré ne sont pas traités pareil** : l'expiré est u
 fait établi (refus), l'absent est une lacune de dossier (dit, avec l'endroit
 où compléter).
 
+> GLOSE CADUQUE (28.08.2026) : la parenthese « absent = dit, pas refus »
+> etait une glose de campagne, pas une phrase de Wilfrid. Sa decision du
+> 26.08 (« Q16)a », Wortlaut 170) confirme celle du 07.08 : L ABSENT
+> REFUSE COMME LE PERIME, au Fuhrpark ET a la Fahrgemeinschaft, la porte
+> nommant la lacune et l endroit ou completer. Executee au n°347.
+
 ---
 
 # TEST 72 — ÜBERGABE-PROTOKOLLE

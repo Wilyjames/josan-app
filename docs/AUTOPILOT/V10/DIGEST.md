@@ -1,22 +1,24 @@
-# V10 · DIGEST (généré le 2026-08-27 01:56)
+# V10 · DIGEST (généré le 2026-08-27 02:17)
 
 L'état du chantier en une page, calculé, jamais tenu à la main.
 
 ÉTAT DES ORGANES : complétude VERTE (gardes G1/G4/G6/G7) · Porte
-VERTE (DEPLOY, 2026-08-27 01:52) · Œil VERT · SCHIRM VERT (PRODUKTION).
+VERTE (DEPLOY, 2026-08-27 02:06) · Œil VERT · SCHIRM VERT (PRODUKTION).
 
 DOSSIERS : 26/26 rédigés.
 
 PRÉ-PHASE CORRECTIONS : 21 lignes ouvertes héritées de la v6
-(détail : VORPHASE.md), plus l'ADOPTION du worker 88 : 7 fichiers
+(détail : VORPHASE.md), plus l'ADOPTION du worker 88 : 9 fichiers
 modifiés non commités dans l'arbre :
   docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json
   docs/AUTOPILOT/V10/PORTE-LETZTER-LAUF.json
   docs/AUTOPILOT/V10/SCHIRM-LETZTER-LAUF.json
   docs/AUTOPILOT/V10/VORPHASE-STAND.json
-  src/modules/material/__tests__/n308-die-mahnung-der-disposition-folgt-dem-radar.test.js
-  src/modules/material/logic.js
-  src/modules/material/__tests__/n346-der-schluessel-traegt-die-tatsache.test.js
+  docs/TEST-ULTIME-COMPLET.md
+  src/modules/fahrgemeinschaft/__tests__/n151-kein-fahrer-ohne-schein.test.js
+  src/modules/fahrgemeinschaft/logic.js
+  src/modules/fuhrpark/__tests__/n332-die-luecke-und-das-abgelaufene-papier.test.js
+  src/modules/fahrgemeinschaft/__tests__/n347-der-fehlende-schein-verweigert-wie-der-abgelaufene.test.js
 
 FICHIERS DE WILFRID, jamais touchés par le chantier : .claude/launch.json,
 package.json, package-lock.json, capacitor.config.json, la Stellungnahme.

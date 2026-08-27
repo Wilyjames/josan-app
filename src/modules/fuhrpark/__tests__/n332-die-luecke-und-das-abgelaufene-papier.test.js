@@ -260,11 +260,13 @@ describe("n°332 · KETTE — de l'écran de Zuordnung aux modules qui lisent le
       .toBe("abgelaufen");
   });
 
-  it("⑯ AVAL · ET LA DIVERGENCE EST NOMMÉE, PAS TRANCHÉE (Q16)", async () => {
+  it("⑯ AVAL · LA DIVERGENCE EST TRANCHÉE : les DEUX portes refusent l'absent (n°347, Wortlaut 170)", async () => {
     const S = await fuhrparkRepository.uebersicht();      // aucun permis posé
-    // Fahrgemeinschaft : le dossier vide ne condamne pas — elle RETOURNE le statut
-    const st = fuehrerscheinPruefen(MA_ID, { [MA_ID]: null }, "2026-08-24");
-    expect(st.status).toBe("fehlt");
+    // Fahrgemeinschaft : depuis la décision du 26.08 (« Q16)a »), le
+    // dossier vide REFUSE ici aussi — la divergence que ce cas nommait
+    // est morte, et les deux portes parlent d'une seule voix.
+    expect(() => fuehrerscheinPruefen(MA_ID, { [MA_ID]: null }, "2026-08-24"))
+      .toThrow(/ohne Führerschein im Dossier/);
     // Fuhrpark : le même dossier vide FERME la porte (décision 07.08)
     const fz = await fuhrparkRepository.speichern({ kennzeichen: "P-TEST71-FZ2", typ: "auto",
       status: "verfuegbar", tuevBis: "2027-06-30" });
