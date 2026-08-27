@@ -1,0 +1,177 @@
+# ============================================================
+#  V10 - LA SERIE : le superviseur seriel du moteur (KONZEPT-MOTEUR,
+#  fige le 27.08). UN worker claude-opus-5 a la fois, sur dossier
+#  instruit, jamais d'agent. Il veille aussi sur la RONDE (le processus
+#  ronde.mjs) : morte, il la releve.
+#
+#  Les onze lecons de la v6, heritees par leur NOM (le corps est neuf) :
+#  1 resurrection par tache planifiee (install-moteur.ps1, IgnoreNew) ;
+#  2 le fichier STOP respecte partout ; 3 worker en processus separe,
+#  timeout dur, adoption par le suivant ; 4 arbre sale adopte (le
+#  contrat du worker le porte) ; 5 limite d'usage LUE, attente exacte ;
+#  6 jeton mort = drapeau sur le Bureau, reprise seule ; 7 CLI re-resolu
+#  a chaque tick (MSIX d'abord) ; 8 machine tenue eveillee ; 9 la ronde
+#  survit et s'adopte par PID ; 10 echecs classes, attente croissante ;
+#  11 journal du superviseur, chaque decision ecrite.
+#
+#  Ce script ne s'installe pas lui-meme : install-moteur.ps1 est le
+#  geste de Wilfrid.
+# ============================================================
+param([string]$Repo = "C:\Users\wilfr\josan-app")
+
+$ErrorActionPreference = "Continue"
+$Maison = Join-Path $env:LOCALAPPDATA "JosanV10"
+$Stop = Join-Path $Maison "STOP"
+$Journal = Join-Path $Maison "serie.log"
+$Herz = Join-Path $Maison "serie.herzschlag"
+$RondePid = Join-Path $Maison "ronde.pid"
+$Drapeau = Join-Path ([Environment]::GetFolderPath("Desktop")) "JOSAN-MOTEUR-BESOIN-DE-TOI.txt"
+New-Item -ItemType Directory -Force $Maison | Out-Null
+
+function Log($was) {
+  $z = "{0} {1}" -f (Get-Date -Format "yyyy-MM-dd HH:mm:ss"), $was
+  Write-Host $z
+  Add-Content -Path $Journal -Value $z -Encoding utf8
+}
+
+# --- lecon 8 : la machine ne dort pas tant que le moteur vit ---
+Add-Type -Name Wach -Namespace Josan -MemberDefinition `
+  '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint esFlags);'
+function Wachhalten { [Josan.Wach]::SetThreadExecutionState(0x80000001) | Out-Null }
+
+# --- lecon 7 : le CLI re-resolu a CHAQUE tick, MSIX d'abord ---
+function ClaudeCli {
+  $msix = Get-ChildItem "$env:LOCALAPPDATA\Packages\Claude_*\LocalCache\local\AnthropicClaude\app-*\claude.exe" `
+    -ErrorAction SilentlyContinue | Sort-Object FullName -Descending | Select-Object -First 1
+  if ($msix) { return $msix.FullName }
+  $npm = Join-Path $env:APPDATA "npm\claude.cmd"
+  if (Test-Path $npm) { return $npm }
+  $cmd = Get-Command claude -ErrorAction SilentlyContinue
+  if ($cmd) { return $cmd.Source }
+  return $null
+}
+
+# --- lecon 9 : la ronde survit ; morte, on la releve, par PID ---
+function RondeSichern {
+  $lebt = $false
+  if (Test-Path $RondePid) {
+    $rpid = Get-Content $RondePid -ErrorAction SilentlyContinue
+    if ($rpid) {
+      $p = Get-Process -Id $rpid -ErrorAction SilentlyContinue
+      if ($p -and $p.ProcessName -match "node") { $lebt = $true }
+    }
+  }
+  if (-not $lebt) {
+    Log "RONDE morte ou absente - relevee."
+    $p = Start-Process -FilePath "node" -ArgumentList "scripts/v10/moteur/ronde.mjs" `
+      -WorkingDirectory $Repo -WindowStyle Hidden -PassThru
+    Set-Content -Path $RondePid -Value $p.Id -Encoding ascii
+  }
+}
+
+function MoteurCli([string]$geste, [string[]]$args2, [string]$stdinText) {
+  $tous = @("scripts/v10/moteur/moteur-cli.mjs", $geste) + $args2
+  if ($null -ne $stdinText) {
+    $tmp = Join-Path $Maison "cli-stdin.tmp"
+    Set-Content -Path $tmp -Value $stdinText -Encoding utf8
+    $out = Get-Content $tmp -Raw | & node @tous
+  } else {
+    $out = & node @tous
+  }
+  return @{ code = $LASTEXITCODE; out = ($out | Out-String).Trim() }
+}
+
+Log "SERIE: demarrage (pid $PID). STOP: $Stop"
+$fehlerFolge = 0
+
+while ($true) {
+  Wachhalten
+  Set-Content -Path $Herz -Value (Get-Date -Format o) -Encoding ascii
+
+  # lecon 2 : STOP couche tout, proprement.
+  if (Test-Path $Stop) { Log "STOP present - la serie se couche. (La ronde se couche seule.)"; break }
+
+  RondeSichern
+
+  # lecon 6 : sans CLI, drapeau et attente - jamais une mort muette.
+  $cli = ClaudeCli
+  if (-not $cli) {
+    Set-Content $Drapeau "Le CLI Claude est introuvable. Ouvre l'app Claude ou reinstalle, le moteur reprend seul." -Encoding utf8
+    Log "JETON/CLI introuvable - drapeau pose, nouvel essai dans 5 min."
+    Start-Sleep -Seconds 300; continue
+  }
+
+  # Le prochain travail, choisi et instruit par le Greffier.
+  $wahl = (& node "scripts/v10/greffier/greffier.mjs" "--naechste" 2>$null | Select-Object -Last 1)
+  $arbeit = $null
+  try { $arbeit = $wahl | ConvertFrom-Json } catch { }
+  if (-not $arbeit -or $arbeit.typ -eq "nichts") {
+    Log "Rien a juger - la ronde continue seule. Sommeil 5 min."
+    Start-Sleep -Seconds 300; continue
+  }
+
+  # Couloir D : le tick entier du worker passe l'ecluse.
+  $d = MoteurCli "schleuse-nimm" @("D", "serie") $null
+  if ($d.code -ne 0) { Log "Ecluse D occupee ($($d.out)) - attente 60 s."; Start-Sleep -Seconds 60; continue }
+
+  try {
+    Log "TICK: $($arbeit.typ) $($arbeit.id) - dossier $($arbeit.dossier) - worker opus lance."
+    $contrat = Get-Content (Join-Path $Repo "docs\AUTOPILOT\V10\PROMPT-MOTEUR.md") -Raw
+    $dossierText = Get-Content (Join-Path $Repo ($arbeit.dossier -replace "/", "\")) -Raw
+    $prompt = $contrat + "`n`n==== TON DOSSIER ====`n`n" + $dossierText
+    $ausLog = Join-Path $Maison ("worker-{0}.log" -f (Get-Date -Format "yyyyMMdd-HHmmss"))
+
+    # lecon 3 : processus separe, timeout dur, sortie journalisee.
+    $pTmp = Join-Path $Maison "prompt.tmp"
+    Set-Content -Path $pTmp -Value $prompt -Encoding utf8
+    $psi = "Get-Content '$pTmp' -Raw | & '$cli' -p --model claude-opus-5 --dangerously-skip-permissions *>> '$ausLog'"
+    $proc = Start-Process -FilePath "powershell" -ArgumentList "-NoProfile", "-Command", $psi `
+      -WorkingDirectory $Repo -WindowStyle Hidden -PassThru
+    $fertig = $proc.WaitForExit(75 * 60 * 1000)
+    if (-not $fertig) {
+      Log "TIMEOUT 75 min - worker abattu, le suivant ADOPTE (lecon 3/4)."
+      & taskkill /PID $proc.Id /T /F 2>$null | Out-Null
+    }
+
+    $ausgabe = ""
+    if (Test-Path $ausLog) { $ausgabe = (Get-Content $ausLog -Raw -ErrorAction SilentlyContinue | Select-Object -Last 1) }
+    $tail = ""
+    if (Test-Path $ausLog) { $tail = ((Get-Content $ausLog -Tail 60 -ErrorAction SilentlyContinue) -join "`n") }
+    $kl = MoteurCli "klassifiziere" @([string]$proc.ExitCode) $tail
+    $klasse = $null
+    try { $klasse = ($kl.out | ConvertFrom-Json) } catch { }
+    $nom = if ($klasse) { $klasse.klasse } else { "FEHLER" }
+    Log "TICK fini: classe $nom (exit $($proc.ExitCode)). Journal du worker: $ausLog"
+
+    # lecon 10 : chaque classe a sa suite, jamais une retentative aveugle.
+    switch ($nom) {
+      "OK"    { $fehlerFolge = 0 }
+      "LIMIT" {
+        # lecon 5 : la limite est LUE, l'attente est exacte, la ronde continue.
+        $ms = 3600000
+        if ($klasse.wiederUm) {
+          $w = MoteurCli "warte-ms" @([string]$klasse.wiederUm.stunde, [string]$klasse.wiederUm.minute) $null
+          if ($w.out -match "^\d+$") { $ms = [int64]$w.out }
+        }
+        Log ("LIMITE d'usage - la serie attend {0} min, la ronde continue." -f [math]::Round($ms / 60000))
+        Start-Sleep -Milliseconds $ms
+      }
+      "JETON" {
+        Set-Content $Drapeau "Le jeton Claude est mort. Refais claude auth login, le moteur reprend seul." -Encoding utf8
+        Log "JETON mort - drapeau pose (lecon 6). Essai dans 5 min."
+        Start-Sleep -Seconds 300
+      }
+      default {
+        $fehlerFolge += 1
+        $w = MoteurCli "fehler-warte-ms" @([string]$fehlerFolge) $null
+        $ms = if ($w.out -match "^\d+$") { [int64]$w.out } else { 300000 }
+        Log ("ECHEC #{0} - attente {1} min (paliers 5/15/45)." -f $fehlerFolge, [math]::Round($ms / 60000))
+        Start-Sleep -Milliseconds $ms
+      }
+    }
+  }
+  finally {
+    MoteurCli "schleuse-gib" @("D", "serie") $null | Out-Null
+  }
+}
+Log "SERIE: extinction propre."

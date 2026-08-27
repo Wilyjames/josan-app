@@ -33,6 +33,10 @@ export const REGISTER = {
   deriven: { datei: "DERIVEN.jsonl", praefix: "D" },      // famille (iv) : le livre ment sur le monde
   voraussicht: { datei: "VORAUSSICHT.jsonl", praefix: "V" }, // famille (v) : le futur casse une promesse
   urteile: { datei: "URTEILE.jsonl", praefix: "U" },      // famille (vi) : la regle rate sa prediction
+  // Le moteur (KONZEPT-MOTEUR, fige 27.08) : les CONSTATS de la ronde —
+  // ce que les couloirs A/B/C ont vu et que la serie doit juger. Meme
+  // discipline : append only, schluessel dedouble, le Greffier seul ecrit.
+  konstate: { datei: "KONSTATE.jsonl", praefix: "K" },
 };
 
 const chemin = (nom) => {

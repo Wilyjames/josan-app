@@ -1,0 +1,208 @@
+// ============================================================
+//  V10 · LA RONDE — les trois couloirs paralleles, 24h/24, zero token
+//  (KONZEPT-MOTEUR, fige le 27.08 : « les test doivent se faire 24h/24
+//  ne doivent jamais s aretter »).
+//
+//  UN processus, quatre boucles entrelacees :
+//   Couloir A : les sondes SCHIRM sur la PRODUCTION, toutes les 10 min.
+//   Couloir B : l'Oeil et le volet mobile, a CHAQUE BUILD NEUF.
+//   Couloir C : le calcul pur (balayages, couverture, docket du Juge,
+//               Vigile et Confronteur quand un instantane existe),
+//               toutes les 30 min.
+//   Couloir D (l'ecluse) : toutes les 5 min, si la voie est libre, le
+//               Greffier ingere les boites de sortie et rafraichit le
+//               digest — SEUL ecrivain des registres.
+//  La Porte rejoue le patrimoine toutes les 2 heures (decision 2 de
+//  Wilfrid) ; elle prend elle-meme la fenetre de mesure, et chaque
+//  couloir la respecte avant de lancer un outil qui lit le build ou la
+//  production.
+//
+//  La ronde MESURE et CONSTATE ; elle ne corrige rien, ne decide rien,
+//  ne deploie rien. Le fichier STOP (LOCALAPPDATA JosanV10) la couche
+//  proprement ; la tache planifiee la releve. Chaque tour est
+//  journalise : un moteur qui ne dit pas ce qu'il fait n'est pas un
+//  moteur, c'est un fantome.
+// ============================================================
+
+import { spawnSync } from "node:child_process";
+import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import process from "node:process";
+import { lege, einlesen } from "./ausgang.mjs";
+import { pruefe, nimm, gib } from "./schleuse.mjs";
+import { buildKennungAusIndex, RONDE_A_TAKT_MIN, RONDE_C_TAKT_MIN, PORTE_TAKT_MIN } from "./logik.mjs";
+
+const ici = dirname(fileURLToPath(import.meta.url));
+const repo = join(ici, "..", "..", "..");
+const MAISON = join(process.env.LOCALAPPDATA || ".", "JosanV10");
+const STOP = join(MAISON, "STOP");
+const JOURNAL = join(MAISON, "ronde.log");
+const HERZSCHLAG = join(MAISON, "ronde.herzschlag");
+mkdirSync(MAISON, { recursive: true });
+
+const log = (was) => {
+  const zeile = `${new Date().toISOString().slice(0, 19)} ${was}`;
+  console.log(zeile);
+  try { appendFileSync(JOURNAL, zeile + "\n", "utf8"); } catch { /* journal best effort */ }
+};
+
+const stopGesetzt = () => existsSync(STOP);
+
+function werkzeug(nom, args, timeoutMin = 20) {
+  const r = spawnSync("node", args, {
+    cwd: repo, shell: false, encoding: "utf8",
+    timeout: timeoutMin * 60000, maxBuffer: 64 * 1024 * 1024,
+  });
+  return { ok: r.status === 0, code: r.status, ausgabe: ((r.stdout || "") + (r.stderr || "")).slice(-4000) };
+}
+
+const liesJson = (p) => { try { return JSON.parse(readFileSync(join(repo, p), "utf8")); } catch { return null; } };
+
+/** Attendre la fenetre de mesure : si la Porte build ou deploie, le
+ *  couloir patiente au lieu de mesurer un sol qui bouge. */
+async function messfensterFrei() {
+  for (; ;) {
+    if (stopGesetzt()) return false;
+    if (pruefe("MESS").frei) return true;
+    await new Promise((r) => setTimeout(r, 10000));
+  }
+}
+
+// ---------- Couloir A : les sondes de production ----------
+async function couloirA() {
+  while (!stopGesetzt()) {
+    if (await messfensterFrei()) {
+      const r = werkzeug("schirm", ["scripts/v10/schirm/schirm.mjs", "--produktion"]);
+      const rapport = liesJson("docs/AUTOPILOT/V10/SCHIRM-LETZTER-LAUF.json");
+      let rouges = 0;
+      for (const s of (rapport && rapport.sondes) || []) {
+        if (s.verdict === "VERT" || s.verdict === "UEBERSPRUNGEN") continue;
+        rouges += 1;
+        try {
+          lege("A", {
+            schluessel: `schirm|${s.nom}`,
+            was: `la sonde ${s.nom} est ${s.verdict} en production`,
+            origine: s.origine || "",
+            fehl: (s.assertions || []).filter((a) => !a.ok).map((a) => a.phrase).slice(0, 5),
+          });
+        } catch (e) { log(`A: depot impossible — ${e.message}`); }
+      }
+      log(`A: sondes production ${r.ok ? "vertes" : "ROUGES"} (${rouges} constat(s) depose(s))`);
+    }
+    await schlafen(RONDE_A_TAKT_MIN * 60000);
+  }
+}
+
+// ---------- Couloir B : l'Oeil a chaque build neuf ----------
+let dernierBuild = null;
+async function couloirB() {
+  while (!stopGesetzt()) {
+    const index = join(repo, "dist", "index.html");
+    const kennung = existsSync(index) ? buildKennungAusIndex(readFileSync(index, "utf8")) : null;
+    if (kennung && kennung !== dernierBuild && await messfensterFrei()) {
+      log(`B: build neuf (${kennung}) — l'Oeil regarde`);
+      const oeil = werkzeug("oeil", ["scripts/v10/oeil/oeil.mjs", "--serveur"], 10);
+      const mobil = werkzeug("mobil", ["scripts/v10/oeil/mobil.mjs"], 10);
+      dernierBuild = kennung;
+      const rapport = liesJson("docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json");
+      for (const c of (rapport && rapport.cellules) || []) {
+        const v = c.verdicts || {};
+        const rouges = Object.entries(v).filter(([k, ok]) => /^L\d$/.test(k) && ok === false).map(([k]) => k);
+        if (c.pixels === "ECART") rouges.push("pixels");
+        for (const loi of rouges) {
+          try {
+            lege("B", { schluessel: `oeil|${c.cle}|${loi}`, was: `l'Oeil voit ${loi} rouge sur ${c.cle} (build ${kennung})` });
+          } catch (e) { log(`B: depot impossible — ${e.message}`); }
+        }
+      }
+      log(`B: Oeil ${oeil.ok ? "vert" : "ROUGE"} · mobile ${mobil.ok ? "vert" : "ROUGE"}`);
+    }
+    await schlafen(60000);
+  }
+}
+
+// ---------- Couloir C : le calcul pur ----------
+async function couloirC() {
+  while (!stopGesetzt()) {
+    const schnapp = join(MAISON, "schnappschuss.json");
+    const outils = [
+      ["balayage (i)", ["scripts/v10/balayage/familie-i.mjs"]],
+      ["balayage (ii)", ["scripts/v10/balayage/familie-ii.mjs"]],
+      ["balayage (iii)", ["scripts/v10/balayage/familie-iii.mjs"]],
+      ["couverture", ["scripts/v10/loi/wortlaut-abdeckung.mjs"]],
+      ["docket", ["scripts/v10/richter/richter.mjs"]],
+    ];
+    if (existsSync(schnapp)) {
+      outils.push(["vigile", ["scripts/v10/vigile/vigile.mjs", "--schnappschuss", schnapp]]);
+      outils.push(["confronteur", ["scripts/v10/confronteur/confronteur.mjs", "--schnappschuss", schnapp]]);
+    } else {
+      log("C: pas d'instantane (schnappschuss.json) — Vigile et Confronteur sautes, avec motif");
+    }
+    for (const [nom, args] of outils) {
+      if (stopGesetzt()) break;
+      const r = werkzeug(nom, args, 15);
+      if (!r.ok) {
+        log(`C: ${nom} ROUGE (exit ${r.code})`);
+        try { lege("C", { schluessel: `outil|${nom}`, was: `l'outil ${nom} sort rouge (exit ${r.code})`, queue: r.ausgabe.slice(-600) }); }
+        catch (e) { log(`C: depot impossible — ${e.message}`); }
+      }
+    }
+    // Le docket du Juge : chaque prediction echue devient un constat.
+    const richter = werkzeug("docket", ["scripts/v10/richter/richter.mjs"]);
+    for (const ligne of richter.ausgabe.split("\n").filter((l) => l.includes("a juger :"))) {
+      const m = ligne.match(/\((\d+)\).*echue le (\d{4}-\d{2}-\d{2})/);
+      if (m) try { lege("C", { schluessel: `urteil|${m[1]}|${m[2]}`, was: ligne.trim() }); } catch { /* deja depose */ }
+    }
+    log("C: tour de calcul fini");
+    await schlafen(RONDE_C_TAKT_MIN * 60000);
+  }
+}
+
+// ---------- Couloir D : l'ingestion du Greffier ----------
+async function couloirD() {
+  while (!stopGesetzt()) {
+    const d = nimm("D", "ronde-einlesen");
+    if (d.genommen) {
+      try {
+        const r = einlesen();
+        if (r.gelesen) {
+          werkzeug("greffier", ["scripts/v10/greffier/greffier.mjs"], 5);
+          log(`D: ingere ${r.versetzt} constat(s) neuf(s), ${r.doppelt} deja connus`);
+        }
+      } finally { gib("D", "ronde-einlesen"); }
+    } else if (d.wer && d.wer !== "ronde-einlesen") {
+      log(`D: voie occupee par ${d.wer} (${d.alterMin} min) — l'ingestion attend`);
+    }
+    await schlafen(5 * 60000);
+  }
+}
+
+// ---------- La Porte, toutes les deux heures ----------
+async function porteTakt() {
+  while (!stopGesetzt()) {
+    await schlafen(PORTE_TAKT_MIN * 60000);
+    if (stopGesetzt()) break;
+    log("PORTE: rejeu du patrimoine (cadence 2 h)");
+    const r = werkzeug("porte", ["scripts/v10/porte/porte.mjs"], 30);
+    if (!r.ok) {
+      log(`PORTE: ROUGE (exit ${r.code}) — constat depose`);
+      try { lege("C", { schluessel: `porte|${new Date().toISOString().slice(0, 10)}`, was: "la Porte est ROUGE au rejeu de cadence", queue: r.ausgabe.slice(-600) }); }
+      catch { /* deja depose aujourd'hui */ }
+    } else log("PORTE: verte");
+  }
+}
+
+// ---------- le sommeil interruptible et le coeur ----------
+async function schlafen(ms) {
+  const bis = Date.now() + ms;
+  while (Date.now() < bis) {
+    if (stopGesetzt()) return;
+    try { writeFileSync(HERZSCHLAG, new Date().toISOString(), "utf8"); } catch { /* rien */ }
+    await new Promise((r) => setTimeout(r, Math.min(15000, bis - Date.now())));
+  }
+}
+
+log(`RONDE: demarrage (pid ${process.pid}) — couloirs A/B/C/D + Porte 2 h. STOP: ${STOP}`);
+await Promise.all([couloirA(), couloirB(), couloirC(), couloirD(), porteTakt()]);
+log("RONDE: STOP vu — extinction propre.");

@@ -1,0 +1,114 @@
+// ============================================================
+//  V10 · LE MOTEUR, LES DECISIONS PURES (KONZEPT-MOTEUR, fige 27.08).
+//
+//  Tout ce que le moteur DECIDE vit ici, pur et testable a froid :
+//  l'ecluse du couloir D et sa petite soeur de mesure, la detection
+//  d'un build neuf, la lecture de la limite d'usage, l'ordre de
+//  relevee de la serie, la classification d'une sortie de worker et
+//  l'attente qui en decoule. Les horloges, fichiers et processus
+//  restent chez les appelants : une decision qui lit l'heure elle-meme
+//  ne se teste pas.
+//
+//  Decisions de Wilfrid portees ici, verbatim « 1 neuf 2oui 3 le
+//  neccessaire » et « tout doit fonctionner avec opus ... sans
+//  multiagent » : le worker est TOUJOURS claude-opus-5, un seul a la
+//  fois, jamais d'agent.
+// ============================================================
+
+export const WORKER_MODELL = "claude-opus-5";
+export const WORKER_TIMEOUT_MIN = 75;          // la lecon v6 : au-dela, abattu et adopte
+export const PORTE_TAKT_MIN = 120;             // decision 2 : la Porte toutes les deux heures
+export const RONDE_A_TAKT_MIN = 10;            // les sondes de production, en continu
+export const RONDE_C_TAKT_MIN = 30;            // le calcul pur
+
+// ---- L'ECLUSE (couloir D) et la fenetre de mesure ----
+//  Deux verrous, deux durees :
+//   · SCHLEUSE_D : la voie unique du changement (registres, scenarios
+//     d'ecran, le tick entier d'un worker). Detenue longtemps.
+//   · SCHLEUSE_MESS : la fenetre build/deploy seulement — les couloirs
+//     de mesure ne s'arretent que pendant qu'un build change sous eux.
+//  Un verrou est un fichier { wer, pid, seit }. Le verdict est pur.
+export const SCHLEUSE_D_MAX_MIN = 90;          // un worker (75) + marge : au-dela, VERWAIST
+export const SCHLEUSE_MESS_MAX_MIN = 15;       // un build+deploy tient en minutes, jamais plus
+
+export function schleuseVerdikt(inhalt, jetztMs, maxAlterMin) {
+  if (!inhalt) return { frei: true };
+  const seit = Date.parse(inhalt.seit || "");
+  if (!Number.isFinite(seit)) return { frei: true, verwaist: true, grund: "verrou illisible" };
+  const alterMin = (jetztMs - seit) / 60000;
+  if (alterMin > maxAlterMin)
+    return { frei: true, verwaist: true, grund: `verrou de ${inhalt.wer || "?"} age de ${Math.round(alterMin)} min (max ${maxAlterMin})` };
+  return { frei: false, wer: inhalt.wer || "?", alterMin: Math.round(alterMin) };
+}
+
+// ---- Le build neuf (couloir B : l'Oeil a chaque build neuf) ----
+//  L'identite d'un build est le nom hache de son entree — le meme que
+//  le Service Worker porte (sw-version.mjs) : deux compilations
+//  identiques donnent la meme identite, on ne re-mesure pas pour rien.
+export function buildKennungAusIndex(indexHtml) {
+  const m = String(indexHtml || "").match(/\/assets\/index-([A-Za-z0-9_-]+)\.js/);
+  return m ? m[1] : null;
+}
+
+// ---- La limite d'usage, LUE (lecon v6 n°5) ----
+//  Le CLI annonce la limite en anglais, sous plusieurs formes mesurees
+//  pendant la campagne. On extrait l'heure de reprise quand elle est
+//  dite ; sans heure, l'appelant attend par paliers.
+export function deuteLimit(text) {
+  const t = String(text || "");
+  if (!/usage limit|rate limit|limit reached|out of.*(credits|usage)|hit your limit/i.test(t))
+    return { limit: false };
+  // « resets at 5pm », « resets at 17:00 », « try again at 5:30 PM »
+  const m = t.match(/(?:resets?|try again|available)\s+(?:at|after)\s+(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/i);
+  if (!m) return { limit: true, wiederUm: null };
+  let h = +m[1];
+  const min = +(m[2] || 0);
+  const ampm = (m[3] || "").toLowerCase();
+  if (ampm === "pm" && h < 12) h += 12;
+  if (ampm === "am" && h === 12) h = 0;
+  return { limit: true, wiederUm: { stunde: h, minute: min } };
+}
+
+/** Combien attendre jusqu'a { stunde, minute } (heure LOCALE), depuis
+ *  jetzt. Si l'heure est passee, c'est demain. Pur : jetzt est fourni. */
+export function warteBisMs(wiederUm, jetzt) {
+  if (!wiederUm) return null;
+  const ziel = new Date(jetzt);
+  ziel.setHours(wiederUm.stunde, wiederUm.minute, 0, 0);
+  if (ziel <= jetzt) ziel.setDate(ziel.getDate() + 1);
+  return ziel - jetzt;
+}
+
+// ---- L'ordre de relevee de la serie (concept v10, chapitre 11) ----
+//  Les constats de la ronde et de la Sentinelle, puis les derives du
+//  Confronteur, puis les jugements echus, puis les questions en
+//  souffrance ne se relevent pas (elles sont a Wilfrid), puis le
+//  Revier courant de la Campagne Zero.
+export function naechsteArbeit({ konstate = [], deriven = [], urteileFaellig = [], revier = null } = {}) {
+  if (konstate.length) return { typ: "konstat", eintrag: konstate[0] };
+  if (deriven.length) return { typ: "derive", eintrag: deriven[0] };
+  if (urteileFaellig.length) return { typ: "urteil", eintrag: urteileFaellig[0] };
+  if (revier) return { typ: "revier", eintrag: revier };
+  return { typ: "nichts" };
+}
+
+// ---- La sortie d'un worker, classee (lecon v6 n°10) ----
+//  Jamais une retentative aveugle : chaque sortie est classee, et
+//  l'attente decoule de la classe. L'attente d'echec CROIT (5/15/45),
+//  puis plafonne — un echec repete est un fait a regarder, pas a marteler.
+export const FEHLER_STUFEN_MIN = [5, 15, 45];
+
+export function klassifiziereSortie({ code, ausgabe = "", stopGesetzt = false }) {
+  if (stopGesetzt) return { klasse: "STOP" };
+  const lim = deuteLimit(ausgabe);
+  if (lim.limit) return { klasse: "LIMIT", wiederUm: lim.wiederUm };
+  if (/AUTOPILOT_STATUS.*OK|MOTEUR_STATUS.*OK/i.test(ausgabe) || code === 0) return { klasse: "OK" };
+  if (/invalid api key|not logged in|authentication|token expired/i.test(ausgabe))
+    return { klasse: "JETON", grund: "le jeton CLI est mort — drapeau sur le Bureau, reprise a la reconnexion" };
+  return { klasse: "FEHLER" };
+}
+
+export function wartezeitNachFehler(anzahlFehlerInFolge) {
+  const i = Math.min(Math.max(anzahlFehlerInFolge, 1) - 1, FEHLER_STUFEN_MIN.length - 1);
+  return FEHLER_STUFEN_MIN[i] * 60000;
+}

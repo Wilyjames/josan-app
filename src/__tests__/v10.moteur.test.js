@@ -1,0 +1,188 @@
+// ============================================================
+//  V10 · LE MOTEUR, SOUS BANC (KONZEPT-MOTEUR, fige le 27.08).
+//
+//  UNIT : les decisions pures de logik.mjs — l'ecluse et ses verdicts,
+//  le build neuf, la limite d'usage LUE, l'ordre de relevee, la classe
+//  d'une sortie et l'attente croissante. Puis l'ecluse en fichiers
+//  (bac a sable) et les boites de sortie avec leur ingestion
+//  dedoublee. KETTE : la Porte prend la fenetre de mesure ; la serie
+//  porte ses onze lecons par leur nom ; le contrat du worker tient en
+//  une page et interdit ce que le concept interdit.
+// ============================================================
+import { describe, it, expect, beforeEach } from "vitest";
+import { mkdtempSync, rmSync, readFileSync, writeFileSync, existsSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import process from "node:process";
+
+const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+const bacReg = mkdtempSync(join(tmpdir(), "josan-v10-moteur-reg-"));
+const bacSch = mkdtempSync(join(tmpdir(), "josan-v10-moteur-sch-"));
+const bacAus = mkdtempSync(join(tmpdir(), "josan-v10-moteur-aus-"));
+process.env.JOSAN_V10_REGISTER_DIR = bacReg;
+process.env.JOSAN_V10_SCHLEUSE_DIR = bacSch;
+process.env.JOSAN_V10_AUSGANG_DIR = bacAus;
+
+const {
+  schleuseVerdikt, buildKennungAusIndex, deuteLimit, warteBisMs,
+  naechsteArbeit, klassifiziereSortie, wartezeitNachFehler,
+  WORKER_MODELL, SCHLEUSE_D_MAX_MIN,
+} = await import("../../scripts/v10/moteur/logik.mjs");
+const { nimm, gib, pruefe } = await import("../../scripts/v10/moteur/schleuse.mjs");
+const { lege, einlesen } = await import("../../scripts/v10/moteur/ausgang.mjs");
+const { liesRegister, schreibeEintrag, REGISTER } = await import("../../scripts/v10/greffier/register.mjs");
+
+beforeEach(() => {
+  for (const { datei } of Object.values(REGISTER))
+    try { rmSync(join(bacReg, datei), { force: true }); } catch { }
+  for (const f of ["D.lock", "MESS.lock"])
+    try { rmSync(join(bacSch, f), { force: true }); } catch { }
+  for (const c of ["A", "B", "C"])
+    try { rmSync(join(bacAus, `${c}.jsonl`), { force: true }); } catch { }
+});
+
+describe("v10 · moteur UNIT — les decisions pures", () => {
+  it("① l'ecluse : libre, tenue, orpheline — et l'illisible avoue", () => {
+    const jetzt = Date.parse("2026-08-27T12:00:00Z");
+    expect(schleuseVerdikt(null, jetzt, 90).frei).toBe(true);
+    const tenu = schleuseVerdikt({ wer: "serie", seit: "2026-08-27T11:30:00Z" }, jetzt, 90);
+    expect(tenu.frei).toBe(false);
+    expect(tenu.alterMin).toBe(30);
+    const mort = schleuseVerdikt({ wer: "serie", seit: "2026-08-27T09:00:00Z" }, jetzt, 90);
+    expect(mort.frei).toBe(true);
+    expect(mort.verwaist, "un moteur mort ne condamne pas la maison — la regle du 24h/24").toBe(true);
+    expect(schleuseVerdikt({ seit: "illisible" }, jetzt, 90).verwaist).toBe(true);
+  });
+
+  it("② le build neuf se reconnait a son empreinte d'entree", () => {
+    expect(buildKennungAusIndex('<script src="/assets/index-Ck7wLFGv.js">')).toBe("Ck7wLFGv");
+    expect(buildKennungAusIndex("<html>rien</html>")).toBeNull();
+  });
+
+  it("③ la limite d'usage est LUE, avec ou sans heure de reprise", () => {
+    expect(deuteLimit("tout va bien").limit).toBe(false);
+    const a = deuteLimit("You have reached your usage limit. Your limit resets at 5pm.");
+    expect(a.limit).toBe(true);
+    expect(a.wiederUm).toEqual({ stunde: 17, minute: 0 });
+    const b = deuteLimit("Rate limit reached. Please try again at 5:30 AM");
+    expect(b.wiederUm).toEqual({ stunde: 5, minute: 30 });
+    expect(deuteLimit("usage limit exceeded, come back later").wiederUm).toBeNull();
+  });
+
+  it("④ l'attente jusqu'a l'heure de reprise : passee, c'est demain", () => {
+    const jetzt = new Date("2026-08-27T16:00:00");
+    expect(warteBisMs({ stunde: 17, minute: 0 }, jetzt)).toBe(3600000);
+    expect(warteBisMs({ stunde: 15, minute: 0 }, jetzt)).toBe(23 * 3600000);
+  });
+
+  it("⑤ l'ordre de relevee est celui du concept : constats, derives, jugements, Revier", () => {
+    const k = { id: "K-0001" }, d = { id: "D-0001" }, u = { id: "U-0001" };
+    expect(naechsteArbeit({ konstate: [k], deriven: [d], urteileFaellig: [u], revier: "R01" }).typ).toBe("konstat");
+    expect(naechsteArbeit({ deriven: [d], urteileFaellig: [u], revier: "R01" }).typ).toBe("derive");
+    expect(naechsteArbeit({ urteileFaellig: [u], revier: "R01" }).typ).toBe("urteil");
+    expect(naechsteArbeit({ revier: "R01" })).toEqual({ typ: "revier", eintrag: "R01" });
+    expect(naechsteArbeit({}).typ).toBe("nichts");
+  });
+
+  it("⑥ la sortie d'un worker est classee, jamais devinee — et l'attente croit puis plafonne", () => {
+    expect(klassifiziereSortie({ code: 0, ausgabe: "MOTEUR_STATUS: OK n363 corrige" }).klasse).toBe("OK");
+    expect(klassifiziereSortie({ code: 1, ausgabe: "x", stopGesetzt: true }).klasse).toBe("STOP");
+    expect(klassifiziereSortie({ code: 1, ausgabe: "usage limit reached, resets at 9pm" }).klasse).toBe("LIMIT");
+    expect(klassifiziereSortie({ code: 1, ausgabe: "Error: not logged in" }).klasse).toBe("JETON");
+    expect(klassifiziereSortie({ code: 1, ausgabe: "boum" }).klasse).toBe("FEHLER");
+    expect(wartezeitNachFehler(1)).toBe(5 * 60000);
+    expect(wartezeitNachFehler(2)).toBe(15 * 60000);
+    expect(wartezeitNachFehler(3)).toBe(45 * 60000);
+    expect(wartezeitNachFehler(9), "le plafond : un echec repete se regarde, ne se martele pas").toBe(45 * 60000);
+  });
+
+  it("⑦ la decision « tout avec opus » est gravee", () => {
+    expect(WORKER_MODELL).toBe("claude-opus-5");
+  });
+});
+
+describe("v10 · moteur UNIT — l'ecluse en fichiers, les boites, l'ingestion", () => {
+  it("⑧ prendre, refuser le second, rendre — et le mauvais rendeur est refuse", () => {
+    expect(nimm("D", "serie").genommen).toBe(true);
+    expect(nimm("D", "autre").genommen).toBe(false);
+    expect(gib("D", "personne-d-autre"), "le vol de verrou est un defaut").toBe(false);
+    expect(gib("D", "serie")).toBe(true);
+    expect(pruefe("D").frei).toBe(true);
+  });
+
+  it("⑨ un verrou orphelin se reprend EN LE DISANT", () => {
+    const vieux = new Date(Date.now() - (SCHLEUSE_D_MAX_MIN + 5) * 60000).toISOString();
+    writeFileSync(join(bacSch, "D.lock"), JSON.stringify({ wer: "mort", pid: 1, seit: vieux }), "utf8");
+    const r = nimm("D", "serie");
+    expect(r.genommen).toBe(true);
+    expect(r.verwaist).toBe(true);
+    gib("D", "serie");
+  });
+
+  it("⑩ un constat sans clef est refuse ; l'ingestion verse, dedouble, et vide les boites", () => {
+    expect(() => lege("A", { was: "sans clef" })).toThrow(/schluessel/);
+    lege("A", { schluessel: "schirm|anmeldung-sprachen", was: "sonde rouge" });
+    lege("B", { schluessel: "oeil|anmeldung.handy.hell|L2", was: "cible sous 44px" });
+    lege("A", { schluessel: "schirm|anmeldung-sprachen", was: "revu au tour suivant" });
+    const r = einlesen();
+    expect(r.gelesen).toBe(3);
+    expect(r.versetzt, "deux faits distincts").toBe(2);
+    expect(r.doppelt, "le meme fait revu ne double pas (§39)").toBe(1);
+    expect(existsSync(join(bacAus, "A.jsonl")), "la boite est videe").toBe(false);
+    const reg = liesRegister("konstate");
+    expect(reg.map((e) => e.id)).toEqual(["K-0001", "K-0002"]);
+    // Et un fait CLOS peut renaitre : la cloture puis un nouveau depot.
+    schreibeEintrag("konstate", { schluessel: "schirm|anmeldung-sprachen", art: "clot", was: "juge et corrige" });
+    lege("A", { schluessel: "schirm|anmeldung-sprachen", was: "retombe malade" });
+    expect(einlesen().versetzt).toBe(1);
+  });
+});
+
+describe("v10 · moteur KETTE — les pieces sont reellement cablees", () => {
+  const SRC = (p) => readFileSync(join(RACINE, p), "utf8");
+
+  it("⑪ la Porte prend la fenetre de mesure pour toute sa course", () => {
+    const porte = SRC("scripts/v10/porte/porte.mjs");
+    expect(porte).toContain('nimmWennFrei("MESS", "porte")');
+    expect(porte).toContain('gib("MESS", "porte")');
+  });
+
+  it("⑫ la ronde respecte la fenetre avant chaque outil qui lit le sol", () => {
+    const ronde = SRC("scripts/v10/moteur/ronde.mjs");
+    expect(ronde).toContain("await messfensterFrei()");
+    expect(ronde).toContain('nimm("D", "ronde-einlesen")');
+    expect(ronde, "la ronde ne deploie jamais").not.toContain("--deploy");
+  });
+
+  it("⑬ la serie porte ses lecons par leur nom : STOP, timeout, opus, ecluse, drapeau", () => {
+    const serie = SRC("scripts/v10/moteur/serie.ps1");
+    expect(serie).toContain('Join-Path $Maison "STOP"');
+    expect(serie).toContain("75 * 60 * 1000");
+    expect(serie).toContain("claude-opus-5");
+    expect(serie).toContain('"schleuse-nimm" @("D", "serie")');
+    expect(serie).toContain("JOSAN-MOTEUR-BESOIN-DE-TOI");
+    expect(serie).toContain("SetThreadExecutionState");
+  });
+
+  it("⑭ l'installation est le geste de Wilfrid, la tache est IgnoreNew", () => {
+    const inst = SRC("scripts/v10/moteur/install-moteur.ps1");
+    expect(inst).toContain("IgnoreNew");
+    expect(inst).toContain("fenetre-anmeldung");
+  });
+
+  it("⑮ le contrat du worker : une page, l'ecran au centre, les interdits graves", () => {
+    const contrat = SRC("docs/AUTOPILOT/V10/PROMPT-MOTEUR.md");
+    expect(contrat.length, "une page, pas un roman de 52 Ko").toBeLessThan(5000);
+    expect(contrat).toContain("MOTEUR_STATUS");
+    // Le retour a la ligne ne compte pas : on lit les mots, pas la mise en page.
+    expect(contrat.replace(/\s+/g, " ")).toContain("Jamais de sous agent");
+    expect(contrat).toContain("claude-opus-5");
+    expect(contrat).toContain("Un banc n'est pas un navigateur");
+    expect(contrat).toContain("LECTURE SEULE");
+  });
+
+  it("⑯ le registre des constats existe, quatrieme registre du Greffier", () => {
+    expect(REGISTER.konstate).toEqual({ datei: "KONSTATE.jsonl", praefix: "K" });
+  });
+});

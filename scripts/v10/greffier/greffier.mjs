@@ -18,6 +18,9 @@ import { fileURLToPath } from "node:url";
 // ---- Greffier v2 : l'aiguillage des gestes d'instruction ----
 //   --dossier R01        compile le dossier instruit d'un Revier
 //   --entscheidung 172   dresse la liste de rejeu d'une decision
+//   --naechste           choisit le PROCHAIN travail de la serie
+//                        (ordre du concept ch.11) et l'instruit ; rend
+//                        UNE ligne JSON pour le superviseur.
 // Sans drapeau, le geste historique : digest + pre-phase.
 {
   const argv = process.argv.slice(2);
@@ -38,6 +41,54 @@ import { fileURLToPath } from "node:url";
       console.log(`  clause : ${r.clause}`);
       for (const f of r.bancs_et_code) console.log(`  code : ${f}`);
     }
+    process.exit(0);
+  }
+  if (argv.includes("--naechste")) {
+    const { offeneEintraege } = await import("./register.mjs");
+    const { naechsteArbeit } = await import("../moteur/logik.mjs");
+    const { instruisDossier } = await import("./instruktion.mjs");
+    const { readFileSync: rf, writeFileSync: wf, existsSync: ex, mkdirSync: mk } = await import("node:fs");
+    const { join: j, dirname: dn } = await import("node:path");
+    const { fileURLToPath: fu } = await import("node:url");
+    const repo2 = j(dn(fu(import.meta.url)), "..", "..", "..");
+    const standDatei = j(repo2, "docs", "AUTOPILOT", "V10", "KAMPAGNE-STAND.json");
+    const stand = ex(standDatei) ? JSON.parse(rf(standDatei, "utf8")) : { revier: "R01" };
+    const wahl = naechsteArbeit({
+      konstate: offeneEintraege("konstate"),
+      deriven: offeneEintraege("deriven"),
+      urteileFaellig: [],   // les urteils echus arrivent par les constats du couloir C
+      revier: stand.revier || null,
+    });
+    if (wahl.typ === "nichts") { console.log(JSON.stringify({ typ: "nichts" })); process.exit(0); }
+    if (wahl.typ === "revier") {
+      const r = instruisDossier(wahl.eintrag);
+      console.log(JSON.stringify({ typ: "revier", revier: wahl.eintrag, dossier: r.fichier }));
+      process.exit(0);
+    }
+    // Un constat ou une derive : le dossier instruit est compile ici —
+    // l'entree, les clauses citees lues verbatim, le contrat.
+    const { clauseVerbatim } = await import("./instruktion.mjs");
+    const e = wahl.eintrag;
+    const clauses = [...String(JSON.stringify(e)).matchAll(/Wortlaut\s+(\d{1,3})/g)]
+      .map((m) => clauseVerbatim(+m[1])).filter(Boolean);
+    const teile = [
+      `# DOSSIER INSTRUIT · ${wahl.typ.toUpperCase()} ${e.id} — compile le ${new Date().toISOString().slice(0, 16).replace("T", " ")}`,
+      "",
+      "L'entree du registre, verbatim :",
+      "",
+      "    " + JSON.stringify(e),
+      "",
+      clauses.length ? "Les clauses citees, verbatim :\n\n" + clauses.join("\n\n") : "(aucune clause citee par l'entree)",
+      "",
+      "Le contrat du worker : docs/AUTOPILOT/V10/PROMPT-MOTEUR.md.",
+      "A la cloture : une entree de cloture (art clot) au registre qui a",
+      "porte ce fait, citant le schluessel " + JSON.stringify(e.schluessel || "") + ".",
+      "",
+    ];
+    const sortie2 = j(repo2, "docs", "AUTOPILOT", "V10", "INSTRUIT");
+    mk(sortie2, { recursive: true });
+    wf(j(sortie2, "ARBEIT.md"), teile.join("\n"), "utf8");
+    console.log(JSON.stringify({ typ: wahl.typ, id: e.id, schluessel: e.schluessel || null, dossier: "docs/AUTOPILOT/V10/INSTRUIT/ARBEIT.md" }));
     process.exit(0);
   }
 }

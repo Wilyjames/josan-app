@@ -616,3 +616,63 @@ d'essai, approbation du referentiel de l'Oeil) et les deux decisions
 posees en route (mecanisme des phrases construites l.253/l.261, import
 de classeur l.264) — toutes sans urgence, toutes chez Wilfrid.
 
+## 27.08.2026, nuit avancee : LE MOTEUR EST CONSTRUIT, ET IL ATTEND LE
+## GESTE DE WILFRID
+
+Le concept a ete fige avec les decisions de Wilfrid (« 1 neuf 2oui 3 le
+neccessaire », « tout doit fonctionner avec opus ... sans multiagent »,
+« les test doivent se faire 24h/24 ne doivent jamais s aretter ») et le
+moteur est construit piece par piece, banc 16/16, Porte verte, deploye.
+
+Les pieces, et ou elles vivent (scripts/v10/moteur/) :
+
+logik.mjs, les decisions pures : les verdicts d'ecluse (libre, tenue,
+orpheline — un moteur mort ne condamne pas la maison, la regle du
+24h/24), l'empreinte de build, la limite d'usage LUE avec son heure de
+reprise, l'ordre de relevee du concept, la classification des sorties
+de worker et l'attente croissante 5/15/45 qui plafonne. La decision
+« tout avec opus » y est gravee : WORKER_MODELL = claude-opus-5.
+
+schleuse.mjs, l'ecluse en fichiers : deux verrous (D pour le tick
+entier, MESS pour la fenetre build/deploy), la reprise d'un verrou
+orphelin EN LE DISANT, et une lecon payee au banc a la naissance : le
+PID n'est jamais une preuve de propriete, seul le NOM rend le verrou —
+deux roles du meme processus ne se volent pas l'ecluse.
+
+ausgang.mjs, les boites de sortie : les couloirs ne touchent JAMAIS les
+registres ; chacun append dans sa boite, le Greffier seul ingere
+(rename atomique, dedoublonnage par schluessel via le registre des
+constats — quatrieme registre, prefixe K, ne ce jour).
+
+ronde.mjs, les quatre boucles entrelacees : couloir A les sondes de
+production toutes les 10 min, couloir B l'Oeil et le mobile a chaque
+build neuf, couloir C le calcul pur toutes les 30 min (Vigile et
+Confronteur sautes AVEC MOTIF tant que l'instantane n'existe pas),
+couloir D l'ingestion toutes les 5 min, et la Porte toutes les 2 heures
+(decision 2). Chaque couloir attend la fenetre de mesure avant de
+lancer un outil qui lit le sol ; la Porte prend desormais elle-meme
+SCHLEUSE_MESS pour toute sa course (cablee dans porte.mjs).
+
+serie.ps1, le superviseur seriel : les onze lecons de la v6 par leur
+NOM, corps neuf — STOP, ronde relevee par PID, CLI re-resolu MSIX
+d'abord, worker opus en processus separe avec timeout 75 min et
+adoption, sortie classee par le pont moteur-cli.mjs (aucune logique
+recopiee en PowerShell : la verite vit dans logik.mjs, testee), limite
+attendue exactement pendant que la ronde continue, drapeau sur le
+Bureau quand il faut Wilfrid, machine tenue eveillee, journal.
+
+greffier --naechste : le choix du prochain travail (constats, derives,
+jugements, puis le Revier courant de KAMPAGNE-STAND.json, R01 par
+defaut) et son instruction automatique. Preuve de vie : registres
+vides, il rend le Revier R01 instruit.
+
+PROMPT-MOTEUR.md, le contrat du worker : UNE page (le banc borne a
+5000 caracteres, contre les 52 Ko de la v6), les sept gestes, l'ecran
+au centre, les interdits graves, MOTEUR_STATUS en sortie.
+
+install-moteur.ps1, status-moteur.ps1, stop-moteur.ps1 : les gestes
+d'exploitation. L'installation N'EST PAS FAITE : elle est le geste de
+Wilfrid, avec ses deux prealables dits dans le script meme — le profil
+v10 du navigateur (fenetre-anmeldung.mjs, ses identifiants a lui,
+une fois) et le retrait du STOP.
+

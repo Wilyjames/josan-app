@@ -55,6 +55,21 @@ function etape(nom, commande, args, options = {}) {
 
 console.log(`PORTE V10 — ${rapport.mode} — ${rapport.joue_le}`);
 
+// KONZEPT-MOTEUR (fige 27.08), couloir D : la Porte est la SEULE voie
+// build/deploy — elle prend la fenetre de mesure (SCHLEUSE_MESS) pour
+// toute sa course, et les couloirs A/B/C du moteur se suspendent
+// pendant qu'un build change sous eux. Sans moteur en marche, le
+// verrou est libre et ne coute rien. Un verrou orphelin se reprend en
+// le disant (la regle du 24h/24 : un moteur mort ne condamne rien).
+const { nimmWennFrei, gib } = await import("../moteur/schleuse.mjs");
+const mess = await nimmWennFrei("MESS", "porte");
+if (!mess.genommen) {
+  console.error("PORTE: la fenetre de mesure ne s'est pas liberee — abandon propre.");
+  process.exit(3);
+}
+if (mess.verwaist) console.log(`  (verrou orphelin repris : ${mess.grund})`);
+process.on("exit", () => { try { gib("MESS", "porte"); } catch { /* rien */ } });
+
 const suite = [
   // Le périmètre du lint est le code LIVRÉ (src, scripts, fonctions
   // serveur) : les brouillons d'archive de la campagne v6 sous
