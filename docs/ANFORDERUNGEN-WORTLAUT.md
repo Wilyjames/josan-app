@@ -3891,3 +3891,69 @@ ouvertes, après ré-explication.)
    l'écran avant de toucher (banc rouge-avant), la Porte à huit
    marches, la ronde qui rejoue tout pour toujours, et SEC à deux
    passages.]
+
+« n371 non le urlaub n est que pour les vertrag vollzeit pour les mitarbeiter du baustelle comme ceux du bureau. » (27.08.2026, soir)
+
+[→ (179) URLAUB ET KRANKSCHREIBUNG COTE BÜRO : LA MÊME RÈGLE QUE LA
+   BAUSTELLE, SANS EXCEPTION. Referme la réserve que le n°153 avait
+   explicitement laissée ouverte, mot pour mot : « Ce qu'elle ne dit PAS,
+   et qu'il ne faut donc pas supposer : le régime de l'Urlaub et du Krank
+   côté BÜRO. Il reste sur son défaut actuel tant que Wilfrid ne le
+   tranche pas. »
+
+   La réponse : SEUL le contrat Vollzeit ouvre droit à l'Urlaub payé et
+   au Krank payé, et cela vaut IDENTIQUEMENT pour un Mitarbeiter du
+   Büro et pour un Mitarbeiter de la Baustelle. Contrairement au
+   Feiertag (n°152, où le Büro fait EXCEPTION et reste payé qu'il y ait
+   eu Einsatz ou non — n°143, Büro = paie séparée), l'Urlaub et le
+   Krank ne portent AUCUNE exception de côté : c'est le contrat
+   (Vertragsart), jamais le lieu (Büro ou Baustelle), qui décide.
+
+   CE QUI ÉTAIT EN QUESTION (n°371, constaté le 27.08 par le moteur) :
+   la grille ABSENZEN & LOHN de production porte la case Urlaub
+   décochée sur les sept Vertragsarten non-Vollzeit — geringfuegig_36,
+   geringfuegig_40, teilzeit_80, teilzeit_80_oz, teilzeit_100,
+   teilzeit_100_oz, werkstudent_80 — quel que soit le côté (Büro ou
+   Baustelle) auquel le Mitarbeiter est affecté. CETTE ENTRÉE CONFIRME :
+   l'état de production est JUSTE, il n'y a RIEN À CHANGER dans la
+   grille ni dans son mécanisme. Le n°179 clôt donc le n°371 au même
+   titre que le n°153 avait clos le n°226 : un fait constaté à l'écran,
+   confirmé conforme, aucune écriture requise.]
+
+« Q20b q19 le moteur doit se connecter seul q18 ) insiter dessus et arranger l erreur avant de continuer » (27.08.2026, soir — trois décisions dans le même message)
+
+[→ (180) Q20 TRANCHÉE, BRANCHE (b) : LA PORTE JOUE AUSSI LES ÉCRANS
+   AUTHENTIFIÉS. La marche P7 (SCHIRM production) appelle désormais
+   SCHIRM avec --profil sur le profil V10. Rendu possible par le n°179 :
+   la sonde de la paie qui portait l'écart n°371 en assertion rouge
+   voulue porte désormais le SOLL correct et repasse au vert d'elle-même
+   — brancher --profil ne ferme donc plus la Porte. La Porte continue de
+   NOMMER ce qu'elle ne mesure pas (n°373) pour toute sonde restée
+   « oeffentlich » ou dont le profil serait absent.]
+
+[→ (181) Q19 TRANCHÉE, BRANCHE (b) : LE MOTEUR SE CONNECTE SEUL. Le
+   coffre DPAPI de la v6 (scripts/marathon/josan-secret-clipboard.ps1,
+   setup-josan-credentials.ps1) est reporté dans la V10 avec ses mêmes
+   gardes : la valeur ne quitte jamais le presse-papiers vers un
+   contexte, une sortie, un fichier, un registre ou git ; le
+   presse-papiers est vidé immédiatement après chaque collage ; le
+   script ne dit jamais autre chose que VERT ou ROUGE, avec le motif
+   d'un ROUGE mais jamais le secret. La doctrine du n°364 ne change pas
+   pour Wilfrid — la fenêtre reste disponible et reste son geste s'il
+   préfère l'ouvrir lui-même — mais le moteur, quand il trouve le profil
+   V10 sans session, n'attend plus un homme : il tente le coffre avant
+   de poser le drapeau.]
+
+[→ (182) Q18 TRANCHÉE, AU-DELÀ DES DEUX BRANCHES PROPOSÉES : LA SÉRIE
+   INSISTE, ET ELLE ARRANGE L'ERREUR AVANT DE CONTINUER. Ni la branche
+   (a) de Q18 (insister passivement, attendre le geste de Wilfrid) ni la
+   branche (b) (passer au Revier suivant) : Wilfrid choisit un troisième
+   chemin, que le n°181 rend possible. Un Revier bloqué reste le travail
+   courant (l'ordre du registre tient, aucun Revier n'est déclaré avancé
+   sur une preuve de machine) ET, quand le blocage est une session
+   morte, la série tente ELLE-MÊME de la réparer par le coffre (n°181)
+   avant de reposer le drapeau et d'attendre. L'insistance n'est donc
+   plus seulement une attente : c'est une attente qui a d'abord essayé
+   de se résoudre elle-même. Ce qui ne se répare pas seul (écran cassé,
+   build rouge, coffre lui-même en échec) reste un blocage qui pose son
+   drapeau et attend Wilfrid, comme avant.]

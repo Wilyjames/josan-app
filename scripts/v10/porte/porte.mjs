@@ -27,6 +27,7 @@ import { spawnSync } from "node:child_process";
 import { writeFileSync, readFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { homedir } from "node:os";
 
 const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
@@ -75,22 +76,21 @@ process.on("exit", () => { try { gib("MESS", "porte"); } catch { /* rien */ } })
 //  n373 (27.08) — « VERDICT PRODUCTION » ETAIT UN MOT PLUS GRAND QUE
 //  SA MESURE (la famille du n368 : un mot sans son sujet).
 //
-//  La Porte appelle SCHIRM sans --profil. Or une sonde `braucht:
+//  La Porte appelait SCHIRM sans --profil. Or une sonde `braucht:
 //  "sitzung"` sans profil ne rougit pas : elle est SAUTEE, avec son
 //  motif, et le rapport reste VERT. Au 27.08, quatre des huit sondes
 //  sont des sondes d'ecran authentifie — Nachweis, Lohn-Monat,
-//  Stundenloehne, Konditionen : TOUTE la paie. Elles n'ont jamais garde
-//  une seule livraison, et la marche s'appelait pourtant « verdict
-//  production ». Trois ticks du jour ont commite leur sonde en croyant
-//  armer la Porte.
+//  Stundenloehne, Konditionen : TOUTE la paie. Ce correctif NOMME (la
+//  marche dit ce qu'elle a joue et ce qu'elle a saute) — geste
+//  toujours actif pour toute sonde qui resterait sautee.
 //
-//  Ce que ce correctif fait : il NOMME. La marche dit ce qu'elle a
-//  joue et ce qu'elle a saute, le rapport le porte, et personne ne lit
-//  plus « vert » pour « tout est mesure ». Ce qu'il ne fait PAS :
-//  brancher --profil. Le faire aujourd'hui ferait rougir la Porte sur
-//  n371 — un ecart DEPOSE, reserve a la decision de Wilfrid — et une
-//  question de doctrine se pose, elle ne se tranche pas : Q20.
+//  Wortlaut 180 (Q20, branche b, 27.08 soir) — LE PROFIL EST BRANCHE.
+//  Rendu possible par le Wortlaut 179 : la sonde qui portait n371 en
+//  assertion rouge VOULUE porte desormais le SOLL correct (Urlaub non
+//  paye hors Vollzeit EST la regle, Buero compris) et repasse au vert
+//  d'elle-meme. Brancher --profil ne ferme donc plus la Porte sur rien.
 // ============================================================
+const PROFIL_V10 = join(homedir(), "JosanV10", "profil");
 function schirmBefund(marche) {
   let r;
   try { r = JSON.parse(readFileSync(join(repo, "docs", "AUTOPILOT", "V10", "SCHIRM-LETZTER-LAUF.json"), "utf8")); }
@@ -128,7 +128,7 @@ for (const s of suite) { if (!s()) { vert = false; break; } }
 if (vert && DEPLOY) {
   vert = etape("P6a deploy-guard", "node", ["scripts/deploy-guard.mjs", "produktion"])
       && etape("P6b wrangler deploy", "npx", ["wrangler", "deploy"])
-      && (() => { const ok = etape("P7 SCHIRM (production — surfaces JOUEES seulement, voir le detail)", "node", ["scripts/v10/schirm/schirm.mjs", "--produktion"]); schirmBefund("P7"); return ok; })();
+      && (() => { const ok = etape("P7 SCHIRM (production, ecrans authentifies compris — voir le detail)", "node", ["scripts/v10/schirm/schirm.mjs", "--produktion", "--profil", PROFIL_V10]); schirmBefund("P7"); return ok; })();
   if (!vert) rapport.verdict = "ROUGE";
 }
 

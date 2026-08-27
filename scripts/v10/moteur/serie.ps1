@@ -89,6 +89,25 @@ function RondeSichern {
   }
 }
 
+# --- Wortlaut 182 (Q18, 27.08 soir) : LA SERIE INSISTE, ET ELLE ARRANGE
+#     L'ERREUR AVANT DE CONTINUER. Rendu possible par le Wortlaut 181
+#     (Q19, le moteur se connecte seul) : quand le profil V10 n'a plus
+#     de session, la serie ne pose plus SEULEMENT le drapeau et
+#     n'attend plus SEULEMENT Wilfrid - elle tente d'abord le coffre.
+#     Rend { vivante, reparee } - reparee = une session MORTE vient
+#     d'etre reconstruite (donc la retentative peut sauter l'attente) ;
+#     une session DEJA vivante (reparee=false) ne le peut pas, sinon un
+#     BLOCKED sans rapport avec la session tournerait sans jamais
+#     attendre, sous pretexte que le mot "session" apparait dans son
+#     motif.
+function SitzungSichern {
+  $r = & node "scripts/v10/oeil/sitzung-coffre.mjs" 2>&1
+  $vivante = $LASTEXITCODE -eq 0
+  $reparee = $vivante -and ($r -match "nee par le coffre")
+  if ($vivante) { Log "SITZUNG: $r" } else { Log "SITZUNG: $r (le coffre n'a pas suffi)" }
+  return @{ vivante = $vivante; reparee = $reparee }
+}
+
 function MoteurCli([string]$geste, [string[]]$args2, [string]$stdinText) {
   $tous = @("scripts/v10/moteur/moteur-cli.mjs", $geste) + $args2
   if ($null -ne $stdinText) {
@@ -224,6 +243,18 @@ while ($true) {
         # s'arrete pas pour un blocage, il se signale.
         $motif = "sans motif"
         if ($klasse.grund) { $motif = $klasse.grund }
+        # Wortlaut 182 (Q18) : AVANT de se contenter d'attendre, la serie
+        # ARRANGE L'ERREUR quand elle le peut. Un blocage de session se
+        # repare par le coffre (Wortlaut 181) ; ce qui ne se repare pas
+        # seul garde le comportement d'avant, inchange.
+        if ($motif -match "session|authentifi|connexion|anmeld|profil V10") {
+          Log "BLOQUE (motif de session) : tentative du coffre avant d'attendre."
+          $sit = SitzungSichern
+          if ($sit.reparee) {
+            Log "SITZUNG reparee par le coffre - retentative immediate, pas d'attente."
+            continue
+          }
+        }
         Set-Content $Drapeau "Le moteur est BLOQUE et a besoin de toi.`r`n`r`nMotif : $motif`r`n`r`nJournal du worker : $ausLog" -Encoding utf8
         $fehlerFolge += 1
         $w = MoteurCli "fehler-warte-ms" @([string]$fehlerFolge) $null

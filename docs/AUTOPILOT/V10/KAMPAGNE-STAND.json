@@ -33,36 +33,21 @@
       "geste": "AUCUN geste simple. Ajouter app:stammdaten a la serrure fermerait la liste des Mitarbeiter, les adresses de chantier, les fonctions et la PSA a tous ceux qui n ont pas lohn.select. Sortir loehne, zuschlaege et funktionsZusaetze du blob est un chantier de modele de donnees.",
       "warum_nicht_der_motor": "le 13.08 avait deja nomme la regle qui s applique ici : << on ne troque pas une faille contre une panne >>. Le choix entre les deux branches revient a Wilfrid.",
       "kontrolle_danach": "a l ecran, des deux cotes : un profil sans lohn.select ne lit plus les taux, et un profil lohn/geschaeftsfuehrung/administrator continue de les lire ET de les regler. Session requise (Q19)."
-    },
-    {
-      "defekt": "n371",
-      "wo": "ecran Lohn (automatisch) > Konditionen, panneau ABSENZEN & LOHN — WANN WIRD BEZAHLT? (JE VERTRAGSART). Une DONNEE (sd.absenzRegeln), pas du code. SEPT contrats, pas six : geringfuegig_36, geringfuegig_40, teilzeit_80, teilzeit_80_oz, teilzeit_100, teilzeit_100_oz, werkstudent_80.",
-      "geste": "si la deviation n est PAS voulue : « Standard » (ou re-cocher Urlaub) sur chacune des SEPT lignes — un clic par ligne, et desormais trace au Verlauf. Si elle EST voulue : rien a faire, mais le Wortlaut doit alors le dire noir sur blanc, sinon chaque campagne la reprendra pour un defaut (elle l a deja ete deux fois : le 17.08 par TEST 45/46, le 27.08 par K-0023).",
-      "warum_nicht_der_motor": "cette grille gouverne la paie de Mitarbeiter REELS sous contrat non-Vollzeit — la modifier, c est toucher l argent, et la question << est-ce voulu >> est une regle de fond. Les deux sont des interdits definitifs du contrat moteur (§ LES INTERDITS).",
-      "kontrolle_danach": "a l ecran, des deux cotes. (a) Celui qui devait changer : la ligne quitte son badge ABWEICHEND (ou le garde, si la correction est un reglage explicite plutot qu un retour au standard), et un Urlaub genehmigt sur un Mitarbeiter non-Vollzeit se lit PAYE au Nachweis (satz et summe non vides). (b) Celui qui devait rester : Krank reste NON PAYE hors Vollzeit (standard n64) et PAYE en Vollzeit — sinon la correction a debordé. Rejouable : node scripts/v10/schirm/schirm.mjs --produktion --filtre lohn-absenzen --profil %USERPROFILE%JosanV10profil (assertion P-R01-TEILZEIT80/Urlaub). Etat de reference archive avant decision : docs/AUTOPILOT/V10/SCHIRM-N371-DRITTER-REJEU.json — Vollzeit Krank 16 h a 15,00 EUR = 240,00 EUR, Teilzeit80 Krank 8 h non paye, Teilzeit80 Urlaub 16 h non paye.",
-      "ce_que_le_tick_du_27_08_a_etabli": {
-        "ce_n_est_pas_neuf": "la campagne du 17.08 l avait deja constate et LAISSE EN RESERVE, en six endroits de docs/TEST-ULTIME/ (TEST-DATA.md:17, DATA-LINEAGE.md:20, WORTLAUT-COVERAGE.md:21, INVARIANTS.md:9, EVENT-EFFECT.md:14, SZENARIEN.md:70 et 11935-11937 et 12064). Le moteur ne l a pas su : l instruction ne servait pas la memoire des campagnes d avant (n372, corrige).",
-        "depuis_quand": "entre le 08.08.2026 a 14h20 UTC et le 17.08.2026. Preuve du plancher : la sauvegarde de la sortie d usine (backup:werksreset:latest, erstelltAm 2026-08-08T14:20:53.431Z) porte app:stammdaten avec 19 champs et absenzRegeln n en fait PAS partie. Preuve du plafond : le 17.08, TEST 46 lit la grille cellule par cellule et la nomme « surcharge REELLE stockee ».",
-        "qui": "INCONNAISSABLE PAR CONSTRUCTION, et la fenetre ne se rouvrira pas. Le temoin de cet ecran n existe que depuis le commit edc722ce du 17.08 a 12:23 CEST (defaut n226) : les sept clics tombent entierement dans son angle mort. Verlauf lu a l ecran, toutes periodes, archive incluse (500 vives + 455 archivees, du 08.08 14:21 a ce jour), recherche « absenz » = DEUX entrees seulement, toutes deux du 17.08 a 12:15 sur Vollzeit 168 h / Krank (les gestes du banc de n226). Aucune ne nomme Urlaub ni un contrat non-Vollzeit.",
-        "comment": "SEPT CLICS HUMAINS DANS L ECRAN, pas un script. Le miroir ne stocke que { urlaub: false } et rien d autre sur chaque contrat — une seule clef par ligne, exactement ce que produit un clic unique (setAbsenzRegel n ecrit qu une clef). Le motif a cinq colonnes lu a l ecran est l affichage RESOLU, pas le contenu stocke.",
-        "combien_ca_coute_aujourdhui": "ZERO EURO, A UNE SEULE PERSONNE. Sur les 75 Mitarbeiter lus a l ecran des Stundenloehne, 67 ne portent AUCUNE Vertragsart (la grille ne les gouverne pas : clef absente = standard = Urlaub paye). Huit en portent une : six comptes de test P-R01-*, un vieux compte de test T4-MA-STORNO, et UN SEUL salarie reel — Alain Pierre Nguemnang, Teilzeit 80 h ohne Zuschlaege. Aucun des 13 Antraege de la production (dont 5 Urlaub) n est a son nom. Ecran URLAUB-VERWALTUNG : Anspruch 12, genommen 0, Uebertrag 0, Rest 12.",
-        "donc": "ce n est pas une hemorragie, c est une arme chargee de douze jours sur une seule tete. La decision n est pas urgente a l heure pres, mais elle doit tomber AVANT le premier jour d Urlaub que cette personne prendra."
-      }
-    },
-    {
-      "defekt": "Q20",
-      "wo": "docs/AUTOPILOT/V10/FRAGEN/Q20.md — la doctrine de la Porte, pas une mesure",
-      "geste": "choisir entre (a) la Porte reste sur les surfaces publiques, (b) elle joue aussi les ecrans authentifies, (c) elle les joue et un ecart DEPOSE s absorbe comme les refus de console du n365.",
-      "warum_nicht_der_motor": "le choix fixe ce qu une livraison doit PROUVER avant de partir. Et la branche (b), aujourd hui, fermerait la Porte tant que n371 n est pas tranche — le moteur trancherait alors une question d argent par ricochet.",
-      "kontrolle_danach": "selon la branche. Dans tous les cas : la Porte doit continuer de NOMMER ce qu elle ne mesure pas (n373, deja corrige et sous banc).",
-      "depend_de": "n371 d abord, Q20 ensuite : si n371 est tranche, la sonde repasse au vert d elle-meme et la branche (b) devient gratuite."
     }
   ],
+  "decisions_de_wilfrid_27_08_soir": {
+    "quand": "2026-08-27, apres le rapport de campagne du soir",
+    "n371": {
+      "verdict": "CLOS. Verbatim : « n371 non le urlaub n est que pour les vertrag vollzeit pour les mitarbeiter du baustelle comme ceux du bureau. » L etat de production (Urlaub decoche sur les sept contrats non-Vollzeit, Buero compris) est CONFIRME JUSTE, rien a changer dans la grille. Wortlaut 179 (referme la reserve du n153 sur le regime Buero). La sonde lohn-absenzen-kategorien.schirm.mjs, qui portait cet ecart en assertion rouge VOULUE, porte desormais le SOLL correct."
+    },
+    "Q20": { "verdict": "TRANCHEE, branche (b). Wortlaut 180. La Porte joue --profil sur P7." },
+    "Q19": { "verdict": "TRANCHEE, branche (b). Wortlaut 181. Le moteur tente le coffre DPAPI avant de poser le drapeau ; la fenetre manuelle reste disponible." },
+    "Q18": { "verdict": "TRANCHEE, troisieme chemin. Wortlaut 182. La serie insiste sur le Revier bloque ET tente de reparer une session morte par le coffre avant d attendre." }
+  },
   "porte_stand": {
-    "depuis": "2026-08-27 (soir)",
-    "etat": "ROUGE, P2 vitest — src/__tests__/v10.moteur.test.js marche 18, sans rapport avec R01/TEST48",
-    "motif": "collision auto-referentielle : le temoin negatif de vorbefund (n372/K-0026) cite sa propre clef-exemple dans le champ beweis de K-0026, donc le registre se matche desormais lui-meme (n374, K-0031)",
-    "ce_qui_nest_pas_bloque": "les sondes SCHIRM mesurent la production DEPLOYEE directement — aucun tick de mesure sans code applicatif a livrer n a besoin de la Porte pour etre commite",
-    "attend": "un tick de jugement (n374)"
+    "depuis": "2026-08-27 21h02 UTC (adopte par Claude, tick abattu par STOP en plein travail)",
+    "etat": "VERTE — n374 juge (K-0034) et n375 corrige (K-0033), les deux dans le meme tick",
+    "motif_resolu": "l exigence du banc etait fausse (attendre le vide sur un registre append-only qui finit par citer son propre temoin), pas vorbefund ; corrige : la marche exige desormais la citation, jamais la coincidence, et un defaut plus grave (n375, faux souvenirs par mots epars) a ete trouve et corrige au passage",
+    "derniere_course_reelle": "27.08 15:53 UTC, huit marches, deploiement effectue (P6b wrangler 37s, P7 SCHIRM production 34s)"
   }
 }

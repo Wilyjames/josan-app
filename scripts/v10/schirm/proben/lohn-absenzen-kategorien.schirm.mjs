@@ -5,18 +5,22 @@
 //  ORIGINE : docs/TEST-ULTIME-COMPLET.md l.763-768 — « Teste ces quatre
 //  natures de journée : calcul individuel et cumul du mois. » Wortlaut
 //  104 (grille Absenz × Vertragsart : Krank payé UNIQUEMENT en Vollzeit
-//  par défaut ; Urlaub/Feiertag/UP payés pour tous), Wortlaut 152 (le
-//  Feiertag n'existe QUE si un Einsatz réel a eu lieu ce jour-là côté
-//  chantier — RIEN sinon — ou si le côté Büro a un jour validé ce mois),
-//  Wortlaut 63 (les statuts remontent AUSSI dans le Lohn, pas seulement
-//  le Nachweis — même moteur, kategorienLohn, deux portes).
+//  par défaut — défaut d'origine, RECTIFIÉ pour Urlaub par le n°153/179
+//  ci-dessous), Wortlaut 152 (le Feiertag n'existe QUE si un Einsatz réel
+//  a eu lieu ce jour-là côté chantier — RIEN sinon — ou si le côté Büro a
+//  un jour validé ce mois), Wortlaut 153 (19.08 — Urlaub et Krank : SEUL
+//  le contrat Vollzeit y a droit, côté Baustelle), Wortlaut 179 (27.08 —
+//  la même règle vaut aussi côté Büro, sans exception : n°153 avait
+//  explicitement laissé ce régime en réserve, n°179 la referme), Wortlaut
+//  63 (les statuts remontent AUSSI dans le Lohn, pas seulement le
+//  Nachweis — même moteur, kategorienLohn, deux portes).
 //
 //  SEMIS (posé par ce tick, hors de cette sonde — doctrine « les sondes
 //  qui exigent un semis appartiennent à la campagne » — REJOUÉ, jamais
 //  recréé, ici) :
 //    · P-R01-VOLLZEIT  · Krank 2026-08-10→11 (2 j)   — standard : PAYÉ
 //    · P-R01-TEILZEIT80· Krank 2026-08-12   (1 j)    — standard : PAS payé
-//    · P-R01-TEILZEIT80· Urlaub 2026-08-17→18 (2 j)  — payé pour tous
+//    · P-R01-TEILZEIT80· Urlaub 2026-08-17→18 (2 j)  — standard : PAS payé (n°153/179)
 //    · P-R01-GERING36  · UP (Schulung) 2026-08-19    — payé pour tous
 //    · P-R01-BUERO     · Büro-Tag validé 2026-12-21 (6h) — ouvre le
 //      Feiertag du 25.12 (déjà configuré dans sd.zuschlaege.feiertage,
@@ -184,18 +188,20 @@ export const probe = {
     o.ok(krankTZ && krankTZ.satz === "—" && krankTZ.summe === "—",
       `P-R01-TEILZEIT80 (non-Vollzeit) : Krank NON PAYÉ (standard n°64/104) — lu satz=${krankTZ && krankTZ.satz}, summe=${krankTZ && krankTZ.summe}`);
 
-    // n°XXX (27.08, R01 TEST45) : cette assertion teste le STANDARD écrit
-    // du Wortlaut 64/104 (« Urlaub … payé pour tous ») — PAS l'état actuel
-    // de la grille ABSENZEN & LOHN. Si elle rougit, ce n'est pas un défaut
-    // de sonde : la grille de production porte AUJOURD'HUI une case
-    // « Urlaub » décochée sur LES SIX contrats non-Vollzeit (constat écrit
-    // au registre), qui contredit le standard documenté. Ne JAMAIS
-    // remplacer ce SOLL par l'IST pour faire rougir → vert : le rôle de
-    // cette sonde est de dire l'écart, pas de le taire.
+    // n°371/153/179 (27.08 soir) : le SOLL de cette assertion a changé de
+    // sens. K-0023 l'avait écrite contre le défaut d'origine du n°104
+    // (« Urlaub payé pour tous »), qui datait d'avant le n°153 (19.08) —
+    // lequel réservait EXPLICITEMENT le régime du Büro. Wilfrid a tranché
+    // ce soir, verbatim : « le urlaub n'est que pour les vertrag vollzeit
+    // pour les mitarbeiter du baustelle comme ceux du bureau » (n°179).
+    // L'état de production (Urlaub décoché sur les sept contrats
+    // non-Vollzeit) N'EST PAS un écart plus : c'est la règle. La sonde
+    // affirme donc désormais NON PAYÉ, même mécanique que Krank ci-dessus.
     const urlaubTZ = await lireKategorieZeile(page, "Urlaub");
     o.mesure("urlaub_teilzeit80_2026_08", urlaubTZ);
-    o.ok(urlaubTZ && urlaubTZ.existe && urlaubTZ.satz !== "—" && urlaubTZ.summe !== "—",
-      `P-R01-TEILZEIT80 : Urlaub PAYÉ malgré le contrat non-Vollzeit (standard écrit n°64/104 : Urlaub payé pour tous) — lu ${JSON.stringify(urlaubTZ)}`);
+    o.ok(urlaubTZ && urlaubTZ.existe, "P-R01-TEILZEIT80 porte une ligne Urlaub en 2026-08 (documentée même si non payée — n°153/179)");
+    o.ok(urlaubTZ && urlaubTZ.satz === "—" && urlaubTZ.summe === "—",
+      `P-R01-TEILZEIT80 (non-Vollzeit) : Urlaub NON PAYÉ (standard n°153/179) — lu satz=${urlaubTZ && urlaubTZ.satz}, summe=${urlaubTZ && urlaubTZ.summe}`);
 
     // ---------- 3. P-R01-GERING36 · UP PAYÉ ----------
     await waehleMitarbeiter(page, "P-R01-GERING36");

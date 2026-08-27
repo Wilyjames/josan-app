@@ -178,6 +178,10 @@ describe("v10 · moteur KETTE — les pieces sont reellement cablees", () => {
     const porte = SRC("scripts/v10/porte/porte.mjs");
     expect(porte).toContain('nimmWennFrei("MESS", "porte")');
     expect(porte).toContain('gib("MESS", "porte")');
+    // Wortlaut 180 (Q20b, 27.08 soir) : P7 joue desormais les ecrans
+    // authentifies — sans ce banc, un P7 qui perdrait --profil
+    // redeviendrait muet sur toute la paie sans que rien ne rougisse.
+    expect(porte, "P7 joue avec le profil V10").toContain('"--profil", PROFIL_V10');
   });
 
   it("⑫ la ronde respecte la fenetre avant chaque outil qui lit le sol", () => {
@@ -209,6 +213,11 @@ describe("v10 · moteur KETTE — les pieces sont reellement cablees", () => {
     expect(serie, "le calibrage est demande a logik").toContain('"worker-wahl"');
     expect(serie, "la charge part au CLI").toContain("MAX_THINKING_TOKENS");
     expect(serie, "le modele choisi part au CLI").toContain("--model $modell");
+    // Wortlaut 182 (Q18, 27.08 soir) : la serie ARRANGE l'erreur de
+    // session avant d'attendre — jamais pour un BLOCKED sans rapport
+    // (seule une session REPAREE, pas deja vivante, saute l'attente).
+    expect(serie, "le coffre est tente sur un motif de session").toContain("sitzung-coffre.mjs");
+    expect(serie, "seule une session reellement reparee saute l'attente").toContain("$sit.reparee");
   });
 
   it("⑭ l'installation est le geste de Wilfrid, la tache est IgnoreNew", () => {
@@ -243,6 +252,27 @@ describe("v10 · moteur KETTE — les pieces sont reellement cablees", () => {
 
   it("⑯ le registre des constats existe, quatrieme registre du Greffier", () => {
     expect(REGISTER.konstate).toEqual({ datei: "KONSTATE.jsonl", praefix: "K" });
+  });
+
+  it("⑯bis le coffre (Wortlaut 181, Q19b) porte ses gardes par leur nom", () => {
+    const coffre = SRC("scripts/v10/oeil/sitzung-coffre.mjs");
+    // Le secret ne sort jamais de PowerShell vers Node : seul le
+    // signal JOSAN_CLIPBOARD_READY traverse, jamais la valeur elle-meme.
+    expect(coffre, "le meme script v6, jamais un autre").toContain("josan-secret-clipboard.ps1");
+    expect(coffre, "le signal atteste, jamais le secret").toContain("JOSAN_CLIPBOARD_READY");
+    // Ce script n'imprime jamais rien d'autre que VERT ou ROUGE.
+    expect(coffre.match(/console\.log\(/g)?.length, "chaque sortie est VERT ou ROUGE").toBeGreaterThan(0);
+    for (const ligne of coffre.split("\n").filter((l) => l.includes("console.log("))) {
+      expect(ligne, `chaque ligne imprimee commence par VERT/ROUGE : ${ligne.trim()}`).toMatch(/console\.log\([`"](VERT|ROUGE)/);
+    }
+    // Le presse-papiers est vide APRES chaque collage, en plus de
+    // l'auto-clear differe du coffre lui-meme (le second filet, n181).
+    expect(coffre, "le presse-papiers est vide apres chaque collage").toContain("videPressePapiersMaintenant");
+    // n181 : headless "new" n'a pas acces au presse-papiers Windows reel
+    // dans cet environnement (mesure du 27.08) — seule une fenetre visible
+    // recoit le Ctrl+V. Sans ce banc, un retour a "new" romprait le coffre
+    // en silence (le script sortirait ROUGE sans dire pourquoi).
+    expect(coffre, "jamais headless:\"new\" — le Ctrl+V n'y colle rien").toContain("headless: false");
   });
 });
 
