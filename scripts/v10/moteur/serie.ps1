@@ -42,7 +42,12 @@ function Log($was) {
 # --- lecon 8 : la machine ne dort pas tant que le moteur vit ---
 Add-Type -Name Wach -Namespace Josan -MemberDefinition `
   '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint esFlags);'
-function Wachhalten { [Josan.Wach]::SetThreadExecutionState(0x80000001) | Out-Null }
+# 0x80000001 (ES_CONTINUOUS | ES_SYSTEM_REQUIRED) depasse Int32 en PS 5.1 :
+# le litteral doit etre UInt32 explicite, sinon SetThreadExecutionState
+# plante a CHAQUE tour de boucle et la serie meurt/renait sans fin
+# (mesure du 27.08 12:44 : le vrai coupable des fenetres et de la double
+# Nutzung, pas le mutex).
+function Wachhalten { [Josan.Wach]::SetThreadExecutionState([uint32]2147483649) | Out-Null }
 
 # --- lecon 7 : le CLI re-resolu a CHAQUE tick, MSIX d'abord ---
 # Chemin REEL mesure le 27.08 au premier demarrage (le premier motif
