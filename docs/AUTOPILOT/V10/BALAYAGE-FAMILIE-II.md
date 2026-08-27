@@ -1,8 +1,8 @@
 # BALAYAGE FAMILLE (ii) : LES EXPORTS SANS LECTEUR DE PRODUCTION
 
-Généré le 2026-08-26 par scripts/v10/balayage/familie-ii.mjs (V10, l'organe des
-balayages). 1956 exports examinés dans 291
-fichiers de production ; 380 candidats sans aucun lecteur de
+Généré le 2026-08-27 par scripts/v10/balayage/familie-ii.mjs (V10, l'organe des
+balayages). 1973 exports examinés dans 293
+fichiers de production ; 388 candidats sans aucun lecteur de
 production hors de leur propre fichier.
 
 AVERTISSEMENT, à relire avant toute action : ceci est une liste de
@@ -32,11 +32,11 @@ suppression sans motif écrit.
 | weekToRows | src/data/repositories/planung.js | 1 |
 | schichtOrt | src/data/schichtTor.js | 1 |
 | aufgabeBereit | src/lib/aktionen.js | 1 |
-| aufgabePrioritaet | src/lib/aktionen.js | 1 |
+| aufgabePrioritaet | src/lib/aktionen.js | 2 |
 | meldungNochGueltig | src/lib/aktionen.js | 0 |
-| meldungPrioritaet | src/lib/aktionen.js | 1 |
+| meldungPrioritaet | src/lib/aktionen.js | 2 |
 | PRIO_KLASSEN | src/lib/aktionen.js | 1 |
-| PRIO_REGELN_STANDARD | src/lib/aktionen.js | 0 |
+| PRIO_REGELN_STANDARD | src/lib/aktionen.js | 1 |
 | PRIO_STUFEN | src/lib/aktionen.js | 1 |
 | prioRegelnMitStandard | src/lib/aktionen.js | 0 |
 | ADMIN_RESET_AUDIT_KEY | src/lib/backup.js | 0 |
@@ -92,6 +92,8 @@ suppression sans motif écrit.
 | normPausen | src/lib/lohn.js | 1 |
 | PAUSE_DEF | src/lib/lohn.js | 2 |
 | pauseMinFor | src/lib/lohn.js | 1 |
+| NEULADUNG_SPERRE_MS | src/lib/neuladung.js | 1 |
+| sollNeuLaden | src/lib/neuladung.js | 1 |
 | PLAN_TRENNER | src/lib/planNachricht.js | 3 |
 | planEmpfaenger | src/lib/planNachricht.js | 6 |
 | FUNKTION_SCHEIN | src/lib/planungsAssistent.js | 1 |
@@ -101,6 +103,13 @@ suppression sans motif écrit.
 | SCHREIB_BEREICHE | src/lib/roles.js | 9 |
 | schreibRechteFehler | src/lib/roles.js | 4 |
 | schreibRollen | src/lib/roles.js | 9 |
+| istLadeSchreiben | src/lib/sentinelle.js | 1 |
+| konstatiere | src/lib/sentinelle.js | 1 |
+| LADEFENSTER_MS | src/lib/sentinelle.js | 1 |
+| liesKonstate | src/lib/sentinelle.js | 1 |
+| pruefeLohnCent | src/lib/sentinelle.js | 1 |
+| pruefePlanbarkeit | src/lib/sentinelle.js | 1 |
+| SENTINELLE_KEY | src/lib/sentinelle.js | 1 |
 | sitzungTotSchonGemeldet | src/lib/sitzung-tot.js | 0 |
 | KUNDEN_STANDARD | src/lib/stammdaten.js | 1 |
 | verwaisteLohnsaetze | src/lib/stammdaten.js | 1 |
@@ -262,7 +271,7 @@ suppression sans motif écrit.
 | saatAlleLeute | src/modules/einsatzsteuerung/saat.js | 0 |
 | saatDistanzen | src/modules/einsatzsteuerung/saat.js | 0 |
 | amTagDatum | src/modules/fahrgemeinschaft/logic.js | 0 |
-| fahrbereitAm | src/modules/fahrgemeinschaft/logic.js | 2 |
+| fahrbereitAm | src/modules/fahrgemeinschaft/logic.js | 3 |
 | fahrgemeinschaftEmpfehlung | src/modules/fahrgemeinschaft/logic.js | 2 |
 | FAHRT_GESPERRTE_STATUS | src/modules/fahrgemeinschaft/logic.js | 1 |
 | SITZE_STANDARD | src/modules/fahrgemeinschaft/logic.js | 2 |
@@ -276,7 +285,7 @@ suppression sans motif écrit.
 | EFFIZIENZ_WORT | src/modules/fuhrpark/effizienz.js | 1 |
 | effizienzRegelnMitStandard | src/modules/fuhrpark/effizienz.js | 1 |
 | PROTOKOLL_ART | src/modules/fuhrpark/logic.js | 0 |
-| TUEV_STUFEN | src/modules/fuhrpark/logic.js | 0 |
+| TUEV_STUFEN | src/modules/fuhrpark/logic.js | 1 |
 | zielAdresseVon | src/modules/kraftstoff/hooks.js | 0 |
 | adresseGenau | src/modules/kraftstoff/logic.js | 3 |
 | belegverlustErlaubt | src/modules/kraftstoff/logic.js | 1 |
@@ -305,7 +314,6 @@ suppression sans motif écrit.
 | lnRelevant | src/modules/ln/logic.js | 3 |
 | quelleVon | src/modules/ln/logic.js | 2 |
 | PRUEF_GEWICHT | src/modules/ln/pruefscore.js | 0 |
-| RECHNUNG_VERLAUF | src/modules/ln/rechnung.js | 0 |
 | BUERO_ABSCHLUSS_KEY | src/modules/lohn/buero.js | 0 |
 | BUERO_KEY | src/modules/lohn/buero.js | 2 |
 | BUERO_KONFIG_KEY | src/modules/lohn/buero.js | 0 |
@@ -334,7 +342,7 @@ suppression sans motif écrit.
 | baustelleStorniertNotif | src/modules/notifications/ereignisse.js | 4 |
 | MATERIAL_GEPLANT_PRAEFIX | src/modules/notifications/ereignisse.js | 1 |
 | materialRueckgabeFaelligNotif | src/modules/notifications/ereignisse.js | 1 |
-| rueckgabeFaelligBasis | src/modules/notifications/ereignisse.js | 2 |
+| rueckgabeFaelligBasis | src/modules/notifications/ereignisse.js | 3 |
 | STORNO_STATUS | src/modules/notifications/ereignisse.js | 2 |
 | stornoLabel | src/modules/notifications/ereignisse.js | 1 |
 | UEBERNOMMEN_PRAEFIX | src/modules/notifications/ereignisse.js | 1 |
@@ -342,15 +350,15 @@ suppression sans motif écrit.
 | AKTION_KINDS | src/modules/notifications/logic.js | 3 |
 | FRIST_TYPEN | src/modules/notifications/logic.js | 1 |
 | istDispoZiel | src/modules/notifications/logic.js | 1 |
-| PRIO_RANG | src/modules/notifications/logic.js | 1 |
-| vergleicheZuErledigen | src/modules/notifications/logic.js | 4 |
+| PRIO_RANG | src/modules/notifications/logic.js | 2 |
+| vergleicheZuErledigen | src/modules/notifications/logic.js | 5 |
 | zielErreichbar | src/modules/notifications/logic.js | 6 |
 | bauePushPayload | src/modules/notifications/push.js | 2 |
 | DEMO_ENDPOINT | src/modules/notifications/push.js | 1 |
-| pushUrgency | src/modules/notifications/push.js | 2 |
+| pushUrgency | src/modules/notifications/push.js | 3 |
 | urlBase64ToUint8Array | src/modules/notifications/push.js | 2 |
 | _kvBackend | src/modules/notifications/repository.js | 1 |
-| _resetDemo | src/modules/notifications/repository.js | 108 |
+| _resetDemo | src/modules/notifications/repository.js | 109 |
 | demoSeed | src/modules/notifications/repository.js | 2 |
 | KV_NOTIF_V2_KEY | src/modules/notifications/repository.js | 6 |
 | KV_STATUS_KEY | src/modules/notifications/repository.js | 5 |
@@ -388,7 +396,7 @@ suppression sans motif écrit.
 | koepfeAm | src/modules/unterkunft/logic.js | 2 |
 | VERTRAG_WARNUNG_TAGE | src/modules/unterkunft/logic.js | 4 |
 | WARN_AUSLASTUNG | src/modules/unterkunft/logic.js | 1 |
-| UNTERKUNFT_BELEGUNG_EMPFAENGER | src/modules/unterkunft/repository.js | 2 |
+| UNTERKUNFT_BELEGUNG_EMPFAENGER | src/modules/unterkunft/repository.js | 3 |
 | UNTERKUNFT_ZUORDNUNG_EMPFAENGER | src/modules/unterkunft/repository.js | 1 |
 | DOKUMENT_REGEL_STANDARD | src/modules/verwaltung/logic.js | 2 |
 | gebuchteUrlaubstage | src/modules/verwaltung/logic.js | 1 |

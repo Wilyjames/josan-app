@@ -1,6 +1,6 @@
 # BALAYAGE FAMILLE (iii) : LES PROMESSES CHIFFRÉES SANS MÉCANISME
 
-Généré le 2026-08-26 par scripts/v10/balayage/familie-iii.mjs. 290
+Généré le 2026-08-27 par scripts/v10/balayage/familie-iii.mjs. 292
 fichiers de production ; 3 promesses dont le nombre ne vit
 ni dans le code du fichier ni dans celui de son dossier (chaînes et
 commentaires retirés) ; 145 textes « automatisch » en annexe.
@@ -77,29 +77,29 @@ déclencheur manquant.
 | src/i18n.js | 2114 | Lohn (automatisch) |
 | src/i18n.js | 2218 | Automatisch |
 | src/i18n.js | 2291 | Leert alle operativen Tabellen, Protokolle, Verläufe und Benachrichtigungen. Einsatzplanung, Stammdaten, Einst |
-| src/legacy/App.jsx | 1210 | Lohn (automatisch) |
-| src/legacy/App.jsx | 1851 | 🎂 Heute hat ${m.name} Geburtstag (${age}) — die App gratuliert automatisch in seiner Sprache. |
-| src/legacy/App.jsx | 1894 | Automatisch geprüft: Plan gesendet · von allen bestätigt · LN & RE vollständig. Manuell: abgerechnet. |
-| src/legacy/App.jsx | 3832 | Automatisch |
-| src/legacy/App.jsx | 4775 | Strecke(n) nicht automatisch ermittelbar — Baustellen-Adresse prüfen oder km manuell eintragen (Automatik benö |
-| src/legacy/App.jsx | 4926 | Wochen älter als 8 Wochen — automatisch archiviert, vollständig konsultierbar, nichts geht verloren |
-| src/legacy/App.jsx | 5325 | Bestätigte Krankmeldungen und genehmigte Urlaube fließen automatisch in die Planung ein: Abwesende werden bei  |
-| src/legacy/App.jsx | 5893 | Upload durch den Sakra der Schicht (ohne Sakra: das ganze Team). „Geprüft“ setzt automatisch den LN-Haken des  |
-| src/legacy/App.jsx | 6469 | Automatisch |
-| src/legacy/App.jsx | 7655 | Alles beginnt bei der Baustelle — je Baustelle laufen ⬇ Einnahmen und ⬆ Ausgaben (Stundenlohn der Beteiligten  |
-| src/legacy/App.jsx | 7743 | 1 · Automatisch: |
-| src/legacy/App.jsx | 7827 | Vorjahresdaten erscheinen automatisch, wenn das Register 2025-Rechnungen enthält. |
-| src/legacy/App.jsx | 7843 | Selbstkosten €/h = (Lohn + Kraftstoff + Pauschalen + Ausgaben) ÷ Stunden — automatisch. Ziel = Selbstkosten +  |
-| src/legacy/App.jsx | 7862 | Automatisch formuliert aus den Zahlen — kopieren, drucken oder an die Chefin senden. |
-| src/legacy/App.jsx | 7872 | Nur eine Hilfe, keine Ansicht: Diese Datenbank zeigt nichts von selbst an. Sie antwortet ausschließlich, wenn  |
-| src/legacy/App.jsx | 7876 | Die Beträge werden dann nicht mehr automatisch geliefert. |
-| src/legacy/App.jsx | 7880 | Ausbildung, PSA/Kleidung, Verpflegung, Fahrzeug (Leasing/Versicherung/Steuer), … als Pauschale. Umlage automat |
-| src/legacy/App.jsx | 8518 | Sehtest, Tauglichkeit, ärztliche Atteste / Krankenhaus-Zertifikate, Schulungen … Mit Ablaufdatum pflegen — 30  |
-| src/legacy/App.jsx | 9063 | Ist-Zeit gespeichert (automatisch bestätigt) |
-| src/legacy/App.jsx | 9441 | Der LN gilt für alle deine Einsatztage auf dieser Baustelle im Zeitraum. Nach Prüfung durch das LN-Management  |
-| src/legacy/App.jsx | 9880 | Mit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt. |
-| src/legacy/App.jsx | 10073 | Geht direkt an die Disposition. Nach Bestätigung wirst du im Plan automatisch als abwesend geführt. Die AU kan |
-| src/lib/backup.js | 232 | Kein automatisches Reset-Backup vorhanden |
+| src/legacy/App.jsx | 1219 | Lohn (automatisch) |
+| src/legacy/App.jsx | 1860 | 🎂 Heute hat ${m.name} Geburtstag (${age}) — die App gratuliert automatisch in seiner Sprache. |
+| src/legacy/App.jsx | 1903 | Automatisch geprüft: Plan gesendet · von allen bestätigt · LN & RE vollständig. Manuell: abgerechnet. |
+| src/legacy/App.jsx | 3841 | Automatisch |
+| src/legacy/App.jsx | 4784 | Strecke(n) nicht automatisch ermittelbar — Baustellen-Adresse prüfen oder km manuell eintragen (Automatik benö |
+| src/legacy/App.jsx | 4935 | Wochen älter als 8 Wochen — automatisch archiviert, vollständig konsultierbar, nichts geht verloren |
+| src/legacy/App.jsx | 5334 | Bestätigte Krankmeldungen und genehmigte Urlaube fließen automatisch in die Planung ein: Abwesende werden bei  |
+| src/legacy/App.jsx | 5902 | Upload durch den Sakra der Schicht (ohne Sakra: das ganze Team). „Geprüft“ setzt automatisch den LN-Haken des  |
+| src/legacy/App.jsx | 6478 | Automatisch |
+| src/legacy/App.jsx | 7664 | Alles beginnt bei der Baustelle — je Baustelle laufen ⬇ Einnahmen und ⬆ Ausgaben (Stundenlohn der Beteiligten  |
+| src/legacy/App.jsx | 7752 | 1 · Automatisch: |
+| src/legacy/App.jsx | 7836 | Vorjahresdaten erscheinen automatisch, wenn das Register 2025-Rechnungen enthält. |
+| src/legacy/App.jsx | 7852 | Selbstkosten €/h = (Lohn + Kraftstoff + Pauschalen + Ausgaben) ÷ Stunden — automatisch. Ziel = Selbstkosten +  |
+| src/legacy/App.jsx | 7871 | Automatisch formuliert aus den Zahlen — kopieren, drucken oder an die Chefin senden. |
+| src/legacy/App.jsx | 7881 | Nur eine Hilfe, keine Ansicht: Diese Datenbank zeigt nichts von selbst an. Sie antwortet ausschließlich, wenn  |
+| src/legacy/App.jsx | 7885 | Die Beträge werden dann nicht mehr automatisch geliefert. |
+| src/legacy/App.jsx | 7889 | Ausbildung, PSA/Kleidung, Verpflegung, Fahrzeug (Leasing/Versicherung/Steuer), … als Pauschale. Umlage automat |
+| src/legacy/App.jsx | 8527 | Sehtest, Tauglichkeit, ärztliche Atteste / Krankenhaus-Zertifikate, Schulungen … Mit Ablaufdatum pflegen — 30  |
+| src/legacy/App.jsx | 9081 | Ist-Zeit gespeichert (automatisch bestätigt) |
+| src/legacy/App.jsx | 9459 | Der LN gilt für alle deine Einsatztage auf dieser Baustelle im Zeitraum. Nach Prüfung durch das LN-Management  |
+| src/legacy/App.jsx | 9898 | Mit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt. |
+| src/legacy/App.jsx | 10091 | Geht direkt an die Disposition. Nach Bestätigung wirst du im Plan automatisch als abwesend geführt. Die AU kan |
+| src/lib/backup.js | 237 | Kein automatisches Reset-Backup vorhanden |
 | src/lib/diagnose.js | 140 | prüfen und bewusst entfernen — nie automatisch löschen |
 | src/lib/export/brand.js | 58 | Josan-Bahnbetrieb · Einsatzplanung — automatisch erzeugt aus dem Josan-Cockpit |
 | src/modules/chat/components/MaChatSchichten.jsx | 82 | Du bist derzeit auf keinem Schicht eingeplant — sobald du im Plan stehst, öffnet sich hier automatisch der Cha |
@@ -139,10 +139,10 @@ déclencheur manquant.
 | src/modules/ln/components/RechnungAbgleich.jsx | 296 | Aus dem Rechnungsausgang automatisch erkannt (A-Nr. / Kunde). Bestätigen setzt die Rechnungs-Nr. am Kasten und |
 | src/modules/ln/components/RechnungAbgleich.jsx | 348 | Kein automatisches 1:1 möglich (stornierte Rechnung, Sammelrechnung über mehrere Baustellen, Gutschrift oder m |
 | src/modules/ln/components/RechnungAbgleich.jsx | 400 | Für diese Baustellen liegt (noch) keine Rechnung im Ausgang. Sobald sie erscheint, wird sie hier automatisch v |
-| src/modules/lohn/components/LohnBereich.jsx | 293 | LOHN-MONAT — AUTOMATISCH |
-| src/modules/lohn/components/LohnBereich.jsx | 342 | LOHN-MONAT — AUTOMATISCH |
-| src/modules/lohn/components/LohnBereich.jsx | 941 | AUTOMATISCHER LOHN — REGELN |
-| src/modules/lohn/components/LohnBereich.jsx | 972 | Std. = Standardsatz. Leere Funktions-Felder nutzen den Standardsatz. Grundlage des automatischen Lohns. |
+| src/modules/lohn/components/LohnBereich.jsx | 307 | LOHN-MONAT — AUTOMATISCH |
+| src/modules/lohn/components/LohnBereich.jsx | 356 | LOHN-MONAT — AUTOMATISCH |
+| src/modules/lohn/components/LohnBereich.jsx | 955 | AUTOMATISCHER LOHN — REGELN |
+| src/modules/lohn/components/LohnBereich.jsx | 986 | Std. = Standardsatz. Leere Funktions-Felder nutzen den Standardsatz. Grundlage des automatischen Lohns. |
 | src/modules/lohn/components/NachweisTab.jsx | 145 | AZK Vormonat ${ma.name} · ${monat} wieder automatisch (Kette) |
 | src/modules/lohn/components/NachweisTab.jsx | 234 | Kette automatisch: das NEU des Vormonats fließt hierher; eine Hand-Eingabe hat Vorrang; Feld leeren = zurück z |
 | src/modules/lohn/components/NachweisTab.jsx | 241 | automatisch |
@@ -166,6 +166,6 @@ déclencheur manquant.
 | src/modules/unterkunft/components/UnterkunftHaeuser.jsx | 232 | Adresse, Baustelle, Entfernung, Plätze, Kosten, Vertragszeitraum — wer wann dort schläft (Perioden frei einste |
 | src/modules/unterkunft/components/UnterkunftHaeuser.jsx | 345 | Entfernung zur Baustelle automatisch berechnen |
 | src/modules/unterkunft/components/UnterkunftHaeuser.jsx | 354 | Status setzen — Voll wird auch automatisch erkannt |
-| src/modules/verwaltung/components/VerwaltungBereich.jsx | 707 | Wird beim Mitarbeiter angezeigt. Anspruch-Standard: Vollzeit 24 · Teilzeit 12 Tage (aus dem Vertrag, von Hand  |
-| src/modules/verwaltung/components/VerwaltungBereich.jsx | 898 | Diese Kosten fließen automatisch in die Statistik (Statistiker) — pro Baustelle oder pauschal verteilt. Leasin |
+| src/modules/verwaltung/components/VerwaltungBereich.jsx | 716 | Wird beim Mitarbeiter angezeigt. Anspruch-Standard: Vollzeit 24 · Teilzeit 12 Tage (aus dem Vertrag, von Hand  |
+| src/modules/verwaltung/components/VerwaltungBereich.jsx | 911 | Diese Kosten fließen automatisch in die Statistik (Statistiker) — pro Baustelle oder pauschal verteilt. Leasin |
 | src/modules/verwaltung/repository.js | 456 | Restanspruch des Vorjahres verfällt am 30.03 (automatisch) |
