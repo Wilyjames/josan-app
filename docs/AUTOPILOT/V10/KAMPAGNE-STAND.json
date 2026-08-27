@@ -13,13 +13,13 @@
  "revier_stand": {
   "R01": "EN COURS. Joue et vert : A1 branche anonyme, ecran ET reseau entier (62 tables, RPC, portes Edge, les quatre verbes dont l INSERT). Un defaut ouvert cote WILFRID : n366, correction ecrite non appliquee (voir offene_korrekturen) ; l instruction du moteur, elle, est CLOSE (K-0010). Non joue : A2 a A15, les neuf TESTs du scenario, et les branches AUTHENTIFIEES de A1 (session requise). Verdict detaille : docs/AUTOPILOT/V10/DOSSIERS/R01.md, section V."
  },
- "offene_korrekturen": [
+ "offene_korrekturen": [],
+ "erledigte_korrekturen": [
   {
    "defekt": "n366",
    "datei": "supabase/migrations/20260827120000_anon_grants_widerrufen.sql",
-   "geste": "l appliquer au tableau de bord Supabase (le moteur ecrit les migrations, il ne les applique pas)",
-   "kontrolle": "node scripts/v10/schirm/schirm.mjs --produktion --filtre netzwerk ; la mesure n366_etat doit passer de OUVERT a CLOS. Etat au 27.08 : OUVERT -- anon garde SELECT sur 61 tables, UPDATE/DELETE s execute sur 10, et INSERT franchit le GRANT sur 9 (arrete par la RLS seule).",
-   "dringlichkeit": "la RLS est la SEULE serrure vivante : mesure le 27.08, c est elle et non le GRANT qui arrete l INSERT anonyme sur les neuf tables de l argent. Une policy en using(true), ou une table neuve sans enable row level security, et il n y a plus rien derriere."
+   "appliquee_le": "2026-08-27 (par Wilfrid, voie migration-supabase : 7 portes, banc a blanc vert, photo 75 tables/4867 lignes, aucune ligne perdue)",
+   "kontrolle_ecran": "anon ferme (netzwerk-ohne-sitzung 11/11, 159 refus absorbes contre 18 avant) ; authenticated INTACT (session vivante, profil Administrator, zero erreur 4xx/5xx sur /rest/v1/). La seconde serrure retablie sur 63 tables + GRANT par defaut revoques pour l avenir."
   }
  ]
 }
