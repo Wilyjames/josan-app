@@ -1,4 +1,4 @@
-# V10 · LA PRÉ-PHASE CORRECTIONS (générée le 2026-08-27 02:32)
+# V10 · LA PRÉ-PHASE CORRECTIONS (générée le 2026-08-27 02:54)
 
 Décision de Wilfrid (28.08, verbatim) : « a) toutes les corection a
 faire a la v6 seront faites dabord a la v10 avant le debut des test.. ».
@@ -27,7 +27,7 @@ modifiés non commités listés au digest).
 | 14 | l.253 | P3 | NEUVE — une phrase entiere du conseil `Defizit-Analyse` n'est traduite dans aucune langue |
 | 15 | l.254 | P3 | NEUVE — a la bascule d un deploiement, une page deja ouverte charge des chunks qui n existent plus |
 | 16 | l.255 | P3 | NEUVE — trois chaines turques cassees que le balayage nomme NE VOIT PAS : le detecteur a un trou |
-| 17 | l.260 | P3 | NEUVE — LOT 4 de la relecture des signes : 397 candidats au plafond, et QUATRE entrees vues CASSEES A L ECRAN |
+| 17 | l.260 | P3 | NEUVE — LOT 4 de la relecture des signes : 397 candidats au plafond, et QUATRE entrees vues CASSEES A L ECRAN — **ÉTAT V10 : SOLDE le 27.08 (n350, LOT 4 = dernier lot) : les 397 candidats relus A LA MAIN, valeur par valeur, jamais en masse — fr 70 (66 corriges, 4 assumes : verbes et nom justes sans signe, confirmes par les cles allemandes), pl 90 (90 corriges dont 2 retardataires devenus visibles quand le jumeau s est enrichi ; 5 assumes : imperatifs Odpowiedz, MOJA HISTORIA, Informacje — seul le NOM « Antwort an » recoit Odpowiedź), ro 115 (115 corriges ; 3 assumes), tr 121 (107 corriges ; le reste = majuscules exactes ı->I et mots legitimes). Les 4 valeurs vues cassees a l ecran le 26.08 corrigees en ouverture ; une seule etait un candidat du depot — les 3 autres CONFIRMENT le trou du detecteur (l.255). UN PIN DU LOT 1 RETOURNE : KONTROL ASISTANI etait un mal-jugement (i pointe se majuscule en İ) -> KONTROL ASİSTANI, note posee sur INTACTS_L207. Le plafond de la digue ⑧ n est plus une file : {fr 4, tr 16, pl 5, ro 3} = liste fermee des faux positifs assumes. Deux bancs gelaient des formes de naissance (n139 ⑯, n138 ⑤) : alignes sur la langue avec leur histoire. Suite 9226/9226 ; PORTE 8 marches vertes, deploye. RESTE le verdict d ecran (session v10 : les surfaces tr/ro/pl du verdict L210 relues avec les signes).** |
 | 18 | l.261 | P3 | NEUVE — UN TEXTE DE NOTIFICATION COMPOSE A L EMISSION NE SE TRADUIT JAMAIS : deuxieme occurrence mesuree, donc une famille |
 | 19 | l.263 | P3 | NEUVE — le retrait de canal repare (`n°342` ④) n'a PAS ete rejoue a l'ecran sur les QUATRE consommateurs de `broadcast.js` |
 | 20 | l.264 | P3 | NEUVE — la CINQUIÈME porte du plan (import de classeur / restauration) reste ouverte aux noms libres, ET C'EST UNE DÉCISION |

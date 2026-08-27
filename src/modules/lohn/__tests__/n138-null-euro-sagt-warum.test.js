@@ -64,9 +64,12 @@ describe("n°138 · le Stundenzettel dit pourquoi il vaut zéro", () => {
   });
 
   it("⑤ la phrase part avec ses cinq traductions (I6)", () => {
-    for (const t of ["Aucun taux horaire enregistre", "No hourly rate on file",
-      "Kayitli saat ucreti yok", "Brak zapisanej stawki godzinowej",
-      "Niciun tarif orar inregistrat"])
+    // Quatre des cinq formes attendues ici sont nees sans leurs signes ;
+    // le LOT 4 (27.08, file v6 l.260) les leur a rendus. Le banc suit la
+    // langue, pas l'etat de naissance.
+    for (const t of ["Aucun taux horaire enregistré", "No hourly rate on file",
+      "Kayıtlı saat ücreti yok", "Brak zapisanej stawki godzinowej",
+      "Niciun tarif orar înregistrat"])
       expect(I18N, t).toContain(t);
   });
 });

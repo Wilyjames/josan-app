@@ -113,7 +113,10 @@ describe("n°139 · la garde « ouvrir avant de décider » couvre TOUS les docu
 });
 
 describe("n°139 · les chaînes neuves partent traduites (I6)", () => {
+  // Les formes tr/pl/ro attendues ici sont nees SANS leurs signes ; le
+  // LOT 4 de la relecture des signes (27.08, file v6 l.260) les leur a
+  // rendus. Le banc suit la langue, pas l'etat de naissance.
   for (const t of ["Joindre un autre document", "Attach another document",
-    "Baska bir belge ekle", "Dolacz kolejny dokument", "Ataseaza inca un document"])
+    "Başka bir belge ekle", "Dołącz kolejny dokument", "Atașează încă un document"])
     it(`⑯ « ${t} »`, () => { expect(I18N).toContain(t); });
 });

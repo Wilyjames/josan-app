@@ -282,17 +282,25 @@ const LOT_L207 = {
 // jamais l'ABSENCE, seulement la PRESENCE. « Non vu » ne veut pas dire « non
 // rendu » : cela peut vouloir dire « pas encore peint ».
 
-// LES CINQ QUE LE BALAYAGE SIGNALE ET QUE LA LANGUE INNOCENTE. Aucun de ces
+// LES MOTS QUE LE BALAYAGE SIGNALE ET QUE LA LANGUE INNOCENTE. Aucun de ces
 // mots ne porte de signe en turc : « SIFIRLA » est la majuscule exacte de
 // « sıfırla », « VAKALARI » celle de « vakaları ». Les pinner ici, c'est
 // interdire qu'un futur re-accentueur automatique vienne les « corriger ».
+//
+// UN PIN RETOURNE AU LOT 4 (27.08) : « KONTROL ASISTANI » figurait ici —
+// c'etait un MAL-JUGEMENT du lot 1, qui a sur-generalise la regle du ı.
+// La regle turque complete a deux faces : ı sans point se majuscule en I
+// (sıfırla -> SIFIRLA, juste), mais i AVEC point se majuscule en İ —
+// et « asistanı » porte un i pointe : sa majuscule exacte est « ASİSTANI ».
+// La valeur du dictionnaire est corrigee au lot 4 (KONTROL ASİSTANI) ; le
+// pin est retire pour que ⑫ ne defende plus une erreur. Le SOLL vient de
+// la LANGUE — et cette fois c'est le pin lui-meme qui etait contre elle.
 const INTACTS_L207 = [
   ["Optimierbar", "Optimize edilebilir"],
   ["Nicht optimiert", "Optimize edilmedi"],
   ["PLANUNGS-FÄLLE", "PLANLAMA VAKALARI"],
   ["Datencenter", "Veri merkezi"],
   ["Fristen", "Son teslim tarihleri"],
-  ["PRÜFASSISTENT", "KONTROL ASISTANI"],
 ];
 
 // Les composants qui emettent, en clair, les cles du lot : la preuve que ces
@@ -879,7 +887,42 @@ const PORTEURS_L209 = [
 // accentue de reference, donc le balayage devient PLUS sensible et voit
 // quatre candidats qu'il ne voyait pas. Troisieme lot, troisieme fois que
 // la digue baisse en s'aiguisant.
-const PLAFOND = { fr: 70, tr: 122, pl: 90, ro: 115 };
+// Plafond re-mesure le 27.08 a l'OUVERTURE du lot 4 : 397 -> 396.
+// Les QUATRE valeurs vues cassees a l'ecran le 26.08 (verdict L210) sont
+// corrigees une par une — et UNE SEULE etait un candidat du depot
+// (tr « gruplandir »). Les trois autres (« nasil olusuyor », « Ek odemeleri »,
+// ro « aceasta suma ») echappaient au balayage : la mesure CONFIRME le trou
+// du detecteur consigne en file (l.255) — un mot nu legitime quelque part
+// referme la porte sur toute la famille. Le trou se joue a sa propre ligne.
+// LOT 4, tranche FRANCAISE (27.08) : 70 -> 4. Les 70 candidats fr relus UN
+// PAR UN, 66 corriges valeur entiere par valeur entiere (jamais en masse).
+// Les 4 qui restent ne sont PAS des oublis : ils sont RELUS ET ASSUMES —
+// « s'effectue » (verbe, cle « geschieht »), « documente l'acceptation »
+// (verbe, cle « dokumentiert »), « le clic annule » (verbe, cle « hebt
+// auf »), « Pertes et casse » (nom, cle « Schäden »). Le detecteur les
+// flaggera toujours (jumeaux accentues ailleurs) ; la relecture tranche.
+// Piege evite au passage : « Economie € » existe DEUX fois — fr (cassee,
+// corrigee) et ro (JUSTE telle quelle, « economie » roumain sans signe).
+// LOT 4, tranche POLONAISE (27.08) : 90 -> 5. 90 corrections une par une
+// (dont 2 retardataires devenus visibles quand le jumeau accentue s'est
+// enrichi — quatrieme fois que la digue baisse en s'aiguisant). Les 5 qui
+// restent sont RELUS ET ASSUMES : « Odpowiedz na wniosek » / « Odpowiedz i
+// zamknij » / « Odpowiedz » (imperatifs — les cles « beantworten » /
+// « Antworten » sont des verbes ; seul « Antwort an », NOM, a recu son
+// « Odpowiedź »), « MOJA HISTORIA » et « Informacje » (justes sans signe).
+// LOT 4, tranches ROUMAINE ET TURQUE (27.08) : ro 115 -> 3, tr 121 -> 16.
+// ro : 115 corrections une par une ; les 3 restants sont RELUS ET ASSUMES
+// (« Cont de carburant ajustat », « Multi-profil », « Harta din centrul de
+// date » — roumain juste sans signe). tr : 107 corrections une par une ;
+// les restants sont des majuscules deja exactes (SIFIRLA, KAYITLARI,
+// VAKALARI, KAPATIN : ı -> I) et des mots turcs legitimes sans signe
+// (Optimize edilebilir, Gelirler, ihlal, incelemede, LN iste...) —
+// « sitede » (vor Ort) est discutable au SENS, pas aux signes. Et UN pin
+// du lot 1 est retourne : KONTROL ASISTANI devait etre ASİSTANI (i pointe
+// -> İ), voir la note au-dessus d'INTACTS_L207. Le LOT 4 est SOLDE : le
+// plafond restant (4+16+5+3 = 28) n'est plus une file de travail mais la
+// liste fermee des faux positifs assumes du detecteur.
+const PLAFOND = { fr: 4, tr: 16, pl: 5, ro: 3 };
 
 const GF = path.resolve(process.cwd(), "src/modules/koordination/components/GfCockpit.jsx");
 const GF_SOURCE = fs.readFileSync(GF, "utf8");
