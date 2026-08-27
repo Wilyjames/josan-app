@@ -1,6 +1,17 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // n°356 (27.08) — gardes-fous, statuts et motifs (tranches 3+4 de l.245).
+    "abgelehnt — Ersatz nötig": "refusé — remplaçant nécessaire",
+    "noch nicht bestätigt": "pas encore confirmé",
+    "bitte kurz bestätigen": "merci de confirmer rapidement",
+    "vom Lohn abgezogen": "déduit du salaire",
+    "wartet auf die Zusage des Kollegen": "attend l'accord du collègue",
+    "vom Mitarbeiter gemeldet": "signalé par le Mitarbeiter",
+    "Restanspruch des Vorjahres verfällt am 30.03 (automatisch)": "Le reliquat de l'année précédente expire le 30.03 (automatique)",
+    "nahe Region": "région proche",
+    "gleicher Ort": "même lieu",
+    "fachliche Korrektur — braucht eine verantwortliche Freigabe": "correction métier — exige une validation responsable",
     // n°355 (27.08) — titres des notifications réelles (tranche 2 de
     // l.245) : NotificationCenter rend tt(n.titel)/tt(n.text).
     "Schichttausch — deine Zusage fehlt": "Échange de Schicht — ta confirmation manque",
@@ -4555,6 +4566,17 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    // n°356 (27.08) — gardes-fous, statuts et motifs (tranches 3+4 de l.245).
+    "abgelehnt — Ersatz nötig": "declined — replacement needed",
+    "noch nicht bestätigt": "not yet confirmed",
+    "bitte kurz bestätigen": "please confirm briefly",
+    "vom Lohn abgezogen": "deducted from wages",
+    "wartet auf die Zusage des Kollegen": "waiting for the colleague's agreement",
+    "vom Mitarbeiter gemeldet": "reported by the employee",
+    "Restanspruch des Vorjahres verfällt am 30.03 (automatisch)": "Previous year's remaining entitlement expires on 30.03 (automatic)",
+    "nahe Region": "nearby region",
+    "gleicher Ort": "same place",
+    "fachliche Korrektur — braucht eine verantwortliche Freigabe": "technical correction — needs a responsible approval",
     // n°355 (27.08) — titres des notifications réelles (tranche 2 de
     // l.245) : NotificationCenter rend tt(n.titel)/tt(n.text).
     "Schichttausch — deine Zusage fehlt": "Shift swap — your agreement is missing",
@@ -9109,6 +9131,17 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    // n°356 (27.08) — gardes-fous, statuts et motifs (tranches 3+4 de l.245).
+    "abgelehnt — Ersatz nötig": "reddedildi — yedek gerekli",
+    "noch nicht bestätigt": "henüz onaylanmadı",
+    "bitte kurz bestätigen": "lütfen kısaca onayla",
+    "vom Lohn abgezogen": "maaştan düşüldü",
+    "wartet auf die Zusage des Kollegen": "meslektaşın onayını bekliyor",
+    "vom Mitarbeiter gemeldet": "çalışan tarafından bildirildi",
+    "Restanspruch des Vorjahres verfällt am 30.03 (automatisch)": "Önceki yılın kalan hakkı 30.03'te sona erer (otomatik)",
+    "nahe Region": "yakın bölge",
+    "gleicher Ort": "aynı yer",
+    "fachliche Korrektur — braucht eine verantwortliche Freigabe": "uzmanlık düzeltmesi — sorumlu onayı gerekir",
     // n°355 (27.08) — titres des notifications réelles (tranche 2 de
     // l.245) : NotificationCenter rend tt(n.titel)/tt(n.text).
     "Schichttausch — deine Zusage fehlt": "Vardiya değişimi — onayın eksik",
@@ -13663,6 +13696,17 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    // n°356 (27.08) — gardes-fous, statuts et motifs (tranches 3+4 de l.245).
+    "abgelehnt — Ersatz nötig": "odrzucono — potrzebne zastępstwo",
+    "noch nicht bestätigt": "jeszcze niepotwierdzone",
+    "bitte kurz bestätigen": "proszę krótko potwierdzić",
+    "vom Lohn abgezogen": "potrącone z wynagrodzenia",
+    "wartet auf die Zusage des Kollegen": "czeka na zgodę kolegi",
+    "vom Mitarbeiter gemeldet": "zgłoszone przez pracownika",
+    "Restanspruch des Vorjahres verfällt am 30.03 (automatisch)": "Pozostały urlop z poprzedniego roku przepada 30.03 (automatycznie)",
+    "nahe Region": "bliski region",
+    "gleicher Ort": "to samo miejsce",
+    "fachliche Korrektur — braucht eine verantwortliche Freigabe": "korekta merytoryczna — wymaga odpowiedzialnego zatwierdzenia",
     // n°355 (27.08) — titres des notifications réelles (tranche 2 de
     // l.245) : NotificationCenter rend tt(n.titel)/tt(n.text).
     "Schichttausch — deine Zusage fehlt": "Zamiana zmiany — brakuje twojej zgody",
@@ -18217,6 +18261,17 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    // n°356 (27.08) — gardes-fous, statuts et motifs (tranches 3+4 de l.245).
+    "abgelehnt — Ersatz nötig": "respins — este nevoie de înlocuitor",
+    "noch nicht bestätigt": "încă neconfirmat",
+    "bitte kurz bestätigen": "te rugăm să confirmi pe scurt",
+    "vom Lohn abgezogen": "reținut din salariu",
+    "wartet auf die Zusage des Kollegen": "așteaptă acordul colegului",
+    "vom Mitarbeiter gemeldet": "semnalat de angajat",
+    "Restanspruch des Vorjahres verfällt am 30.03 (automatisch)": "Dreptul rămas din anul precedent expiră la 30.03 (automat)",
+    "nahe Region": "regiune apropiată",
+    "gleicher Ort": "același loc",
+    "fachliche Korrektur — braucht eine verantwortliche Freigabe": "corecție de specialitate — necesită o aprobare responsabilă",
     // n°355 (27.08) — titres des notifications réelles (tranche 2 de
     // l.245) : NotificationCenter rend tt(n.titel)/tt(n.text).
     "Schichttausch — deine Zusage fehlt": "Schimb de tură — lipsește acordul tău",
