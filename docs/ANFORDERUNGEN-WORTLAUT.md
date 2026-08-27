@@ -3803,7 +3803,9 @@ ouvertes, après ré-explication.)
 
 [→ (175) LES MITARBEITER-TEST SE CRÉENT UNE FOIS, POUR TOUTE LA CAMPAGNE.
    Décision de Wilfrid, 27.08.2026, verbatim : « il doit faie une fois
-   pour tout les mitarbeiter test dont il aura besoin ».
+   pour tout les mitarbeiter test dont il aura besoin », précisée dans
+   la même heure : « il doit le faire une fois pour tout les
+   mitarbeiter dont il aura besoin jusqua la fin des tests ».
    LA RÈGLE, qui précise la 174 : le worker crée EN UNE FOIS tous les
    Mitarbeiter-test dont la campagne aura besoin (noms `P-*`, jamais
    confondables avec les 69 réels), chacun avec ses documents Pflicht
