@@ -131,6 +131,12 @@ async function couloirC() {
       ["balayage (i)", ["scripts/v10/balayage/familie-i.mjs"]],
       ["balayage (ii)", ["scripts/v10/balayage/familie-ii.mjs"]],
       ["balayage (iii)", ["scripts/v10/balayage/familie-iii.mjs"]],
+      // Wortlaut 184, etage 1 : la derive des migrations surveillee en
+      // continu — liste depot<->base et empreinte des droits effectifs
+      // (GRANTs, RLS, policies, fonctions). Rouge = constat depose,
+      // dedup par le Greffier (§39) ; la lecon n371 en mecanisme,
+      // plus jamais neuf jours d'angle mort sur un reglage change.
+      ["garde-migrations", ["scripts/v10/balayage/migrations-wache.mjs"]],
       ["couverture", ["scripts/v10/loi/wortlaut-abdeckung.mjs"]],
       ["docket", ["scripts/v10/richter/richter.mjs"]],
     ];

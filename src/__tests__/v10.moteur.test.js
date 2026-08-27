@@ -206,6 +206,30 @@ describe("v10 · moteur KETTE — les pieces sont reellement cablees", () => {
     expect(ronde).toContain("await messfensterFrei()");
     expect(ronde).toContain('nimm("D", "ronde-einlesen")');
     expect(ronde, "la ronde ne deploie jamais").not.toContain("--deploy");
+    // Wortlaut 184, etage 1 : la garde des migrations tourne au couloir
+    // C — sans ce banc, la retirer de la liste des outils serait
+    // invisible et la derive retrouverait son angle mort de neuf jours.
+    expect(ronde, "la garde des migrations est dans la ronde").toContain("migrations-wache.mjs");
+  });
+
+  it("⑫bis la garde des migrations : ses verdicts purs (Wortlaut 184)", async () => {
+    const { vergleicheListen, wacheVerdikt } = await import("../../scripts/v10/balayage/migrations-wache.mjs");
+    const l = vergleicheListen(["a", "b", "c"], ["a", "b", "x"]);
+    expect(l.fehltInBasis).toEqual(["c"]);
+    expect(l.fremdInBasis).toEqual(["x"]);
+    const propre = { fehltInBasis: [], fremdInBasis: [] };
+    // sans reference : elle nait
+    expect(wacheVerdikt({ referenz: null, listen: propre, abdruck: "h1", depotListe: ["a"] }).verdikt).toBe("REFERENZ_NEU");
+    // meme empreinte, listes propres : vert
+    expect(wacheVerdikt({ referenz: { abdruck: "h1", migrationen: ["a"] }, listen: propre, abdruck: "h1", depotListe: ["a"] }).verdikt).toBe("GRUEN");
+    // empreinte changee AVEC migration nouvelle : evolution legitime, re-pose
+    expect(wacheVerdikt({ referenz: { abdruck: "h1", migrationen: ["a"] }, listen: propre, abdruck: "h2", depotListe: ["a", "b"] }).verdikt).toBe("REFERENZ_EVOLUTION");
+    // empreinte changee SANS migration nouvelle : DERIVE — le coeur de la garde
+    const derive = wacheVerdikt({ referenz: { abdruck: "h1", migrationen: ["a"] }, listen: propre, abdruck: "h2", depotListe: ["a"] });
+    expect(derive.verdikt).toBe("ROT");
+    expect(derive.gruende.join(" ")).toContain("DERIVE");
+    // une migration jamais appliquee rougit meme a empreinte stable
+    expect(wacheVerdikt({ referenz: { abdruck: "h1", migrationen: ["a"] }, listen: { fehltInBasis: ["b"], fremdInBasis: [] }, abdruck: "h1", depotListe: ["a", "b"] }).verdikt).toBe("ROT");
   });
 
   it("⑬ la serie porte ses lecons par leur nom : STOP, timeout, opus, ecluse, drapeau", () => {

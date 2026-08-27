@@ -2,13 +2,13 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-08-27 20:00.
+Compile le 2026-08-27 20:22.
 
 ## Le compte
 
-173 entrees marquees dans le Wortlaut, dont 5 aux numeros
+174 entrees marquees dans le Wortlaut, dont 5 aux numeros
 ambigus d'avant la numerotation continue (section dediee). Sur les
-autres, 165 portent au moins une preuve (citation au code
+autres, 166 portent au moins une preuve (citation au code
 livre, Revier a la table, dossier) ; 3 n'en portent AUCUNE : la
 premiere dette de la Campagne Zero, listee ci-dessous.
 
@@ -205,3 +205,4 @@ abschluss
 | 181 | Q19 TRANCHÉE, BRANCHE (b) : LE MOTEUR SE CONNECTE SEUL. Le | METHODE-v10 | 1 | — |
 | 182 | Q18 TRANCHÉE, AU-DELÀ DES DEUX BRANCHES PROPOSÉES : LA SÉRIE | METHODE-v10 | 1 | — |
 | 183 | L'ÉPREUVE FINALE DES MIGRATIONS, AVANT LE RESET FINAL. | METHODE-v10 | 1 | MIGRATIONS-ENDPRUEFUNG |
+| 184 | LA VÉRIFICATION DES MIGRATIONS VIT À TROIS ÉTAGES. Précise | METHODE-v10 | 1 | — |

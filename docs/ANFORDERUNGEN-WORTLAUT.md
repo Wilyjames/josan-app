@@ -3992,3 +3992,37 @@ ouvertes, après ré-explication.)
    n'ont pas été re-mesurées. Le dossier de la phase :
    docs/AUTOPILOT/V10/DOSSIERS/MIGRATIONS-ENDPRUEFUNG.md ; le Greffier
    la sert de lui-même quand les Reviere sont finis.]
+
+« bon je demande ton avis quand selon toi c est mieux de faire cette verification? ca doit etre eparpillé tout le long des tests? ou tu vorschlagen quoi? » puis, sur la proposition des trois étages : « ok va y selon ton vorschlag » (27.08.2026, soir)
+
+[→ (184) LA VÉRIFICATION DES MIGRATIONS VIT À TROIS ÉTAGES. Précise
+   le n°183 : ni tout à la fin (un défaut de fondation trouvé tard,
+   une fenêtre d'incertitude énorme — la leçon n371), ni éparpillé
+   sans liste (personne ne prouve la complétude). Les trois étages,
+   chacun faisant ce que l'autre ne sait pas faire :
+
+   ① LA DÉRIVE, EN CONTINU, À ZÉRO TOKEN — la garde des migrations
+      (scripts/v10/balayage/migrations-wache.mjs), au couloir C de la
+      ronde, toutes les 30 minutes : la liste dépôt ↔ base (une
+      migration écrite jamais appliquée, une migration en base
+      inconnue du dépôt), et l'EMPREINTE des droits effectifs (GRANTs
+      par rôle, RLS, policies avec leurs expressions, droits
+      d'exécution des fonctions) comparée à la référence versionnée
+      (MIGRATIONS-REFERENZ.json). Une empreinte qui change PARCE
+      QU'une migration nouvelle du dépôt est arrivée est une évolution
+      légitime — la référence se re-pose d'elle-même, en le disant.
+      Une empreinte qui change SANS migration nouvelle est une DÉRIVE
+      (réglage de console, droit rouvert à la main) : constat déposé
+      en minutes, jugé par la série. Plus jamais neuf jours d'angle
+      mort.
+   ② LE TERRITOIRE — chaque Revier éprouve à l'écran les migrations
+      de son territoire, en passant (c'est ainsi que n366 et n367
+      sont sortis) ; rien de neuf à câbler, c'est la campagne même.
+   ③ L'ÉPREUVE FINALE — le n°183, inchangé : la complétude, migration
+      par migration, toutes les comparaisons, avant le reset final.
+      Elle reste due même avec ① et ② : eux trouvent tôt, elle seule
+      dit « complet ».
+
+   Référence posée le 27.08 au soir : 46 migrations, toutes appliquées
+   en base, aucune étrangère, empreinte des droits stable sur deux
+   passages.]
