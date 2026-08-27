@@ -45,12 +45,12 @@ const CSS = `
 .jg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 /* Onglets Disposition / Mitarbeiter (choix cosmetique — les droits viennent du compte) */
 .jg-tabs{display:flex;gap:6px;margin-bottom:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:4px}
-.jg-tab{flex:1;padding:10px 8px;border:none;border-radius:9px;background:transparent;color:#B9C4D2;font-weight:800;font-size:var(--fs-md);cursor:pointer;font-family:inherit;transition:all .15s}
+.jg-tab{flex:1;min-height:44px;padding:10px 8px;border:none;border-radius:9px;background:transparent;color:#B9C4D2;font-weight:800;font-size:var(--fs-md);cursor:pointer;font-family:inherit;transition:all .15s}
 .jg-tab.on{background:linear-gradient(135deg,#D4BC85,#B99A56);color:#12253D;box-shadow:0 6px 16px rgba(185,154,86,.3)}
-.jg-link{display:block;width:100%;background:none;border:none;color:#AEB9C6;font-size:var(--fs-sm);font-weight:700;text-decoration:underline;cursor:pointer;font-family:inherit;margin-top:12px}
+.jg-link{display:block;width:100%;min-height:44px;padding:8px 0;background:none;border:none;color:#AEB9C6;font-size:var(--fs-sm);font-weight:700;text-decoration:underline;cursor:pointer;font-family:inherit;margin-top:4px}
 .jg-link:hover{color:#fff}
 .jg-mobile-credit{display:none}
-.jg-lang{position:absolute;top:14px;right:14px;z-index:3;padding:6px 10px;border-radius:10px;
+.jg-lang{position:absolute;top:14px;right:14px;z-index:3;min-height:44px;padding:6px 10px;border-radius:10px;
   border:1px solid rgba(255,255,255,.18);background:rgba(10,21,35,.55);color:#D9E1EA;
   font-family:inherit;font-size:var(--fs-sm);font-weight:700;cursor:pointer;backdrop-filter:blur(6px)}
 .jg-lang:focus{outline:none;border-color:#B99A56}
@@ -421,7 +421,13 @@ const inp = {
   fontFamily: "inherit", background: "rgba(255,255,255,.09)", color: "#fff",
 };
 
-const eyeBtn = { position: "absolute", right: 8, top: "50%", transform: "translateY(-50%)", background: "none", border: "none", cursor: "pointer", fontSize: "var(--fs-xl)", opacity: .75, padding: 4, lineHeight: 1 };
+// n°362 (file v6 l.8 ①, loi du pouce) — l'œil du mot de passe mesurait 25 px :
+// injouable avec des gants de chantier, sur le PREMIER écran que voient les 69.
+// La cible passe à 44×44 (le glyphe ne grossit pas, la surface tape-able si).
+const eyeBtn = { position: "absolute", right: 2, top: "50%", transform: "translateY(-50%)",
+  background: "none", border: "none", cursor: "pointer", fontSize: "var(--fs-xl)", opacity: .75,
+  minWidth: 44, minHeight: 44, padding: 0, lineHeight: 1,
+  display: "flex", alignItems: "center", justifyContent: "center" };
 const formStyle = {
   width: "100%", maxWidth: 380, boxSizing: "border-box", background: "rgba(255,255,255,.07)",
   backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)",

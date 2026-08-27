@@ -167,6 +167,23 @@ async function jouer() {
           if (/fonts\.googleapis\.com|fonts\.gstatic\.com/.test(t + " " + ou)) return;
           erreursConsole.push((t + (ou ? ` [${ou.slice(0, 80)}]` : "")).slice(0, 240));
         });
+        // l.8 ② — LE 404 FANTÔME : un « Failed to load resource » console ne
+        // porte pas toujours son URL. On consigne donc les réponses HTTP >= 400
+        // du serveur LOCAL (l'app mesurée, jamais les origines externes), avec
+        // leur URL — INFORMATIF : le champ `http` du rapport nomme le coupable,
+        // le verdict L4 ne change pas tant que la ressource n'est pas identifiée
+        // (le 404 est apparu 1 fois sur 6 cellules — un flaky qui bloquerait la
+        // Porte avant d'être nommé serait pire que le trou).
+        const httpFehler = [];
+        page.on("response", (res) => {
+          try {
+            const st = res.status();
+            if (st < 400) return;
+            const u = res.url();
+            if (!u.startsWith(BASE)) return;
+            httpFehler.push(`HTTP ${st} ${u.slice(0, 160)}`);
+          } catch { /* réponse déjà détruite */ }
+        });
         page.on("pageerror", (e) => erreursConsole.push(String(e).slice(0, 200)));
         await page.emulateMediaFeatures([{ name: "prefers-color-scheme", value: theme === "dunkel" ? "dark" : "light" }]);
         await page.setViewport({ width: l.largeur, height: l.hauteur, isMobile: l.mobile, hasTouch: l.mobile, deviceScaleFactor: 1 });
@@ -238,6 +255,8 @@ async function jouer() {
           details: {
             L2_fautifs: lois.L2.fautifs.slice(0, 15), L2_nombre: lois.L2.fautifs.length,
             L3_fautifs: lois.L3.fautifs.slice(0, 10), L4_erreurs: L4.erreurs,
+            // l.8 ② — informatif : nomme le 404 fantôme quand il se montre.
+            http: httpFehler.slice(0, 8),
           },
         });
         const etat = rouge ? "ROUGE" : "vert";

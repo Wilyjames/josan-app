@@ -29,6 +29,21 @@ verite reste l'ecran — la session v10 tranchera site par site.
 phrase du Defizit-Analyse tombent toutes dans le meme mur : `tt` ne sait pas
 remplacer un nombre.** Le decoupage ne les sauvera pas proprement.
 
+## La seconde face de la meme question : les notifications rangees (l.261)
+
+La ligne l.261 de la file porte la MEME racine, mesuree a l ecran le 26.08
+dans les cinq langues : une notification composee A L EMISSION
+(`VerwaltungBereich.jsx` l.79 coud la phrase autour des donnees, `sende` la
+range telle quelle) ne se traduit plus jamais — le lecteur turc lit
+l allemand, et si l emetteur avait ete en turc, le lecteur allemand aurait
+herite du turc. Six escalades interpolees de `koordination` pareil (n°334).
+
+**La meme decision tranche les deux faces** : une notification rangee en
+CLE + DONNEES (traduite au rendu, juste pour chaque lecteur) est le
+pendant stocke de la cle a trous. La file l.261 l ecrit noir sur blanc :
+« la reponse change le format stocke de TOUTES les notifications — donc
+question a Wilfrid avant toute ligne de code. » Aucune ligne n est ecrite.
+
 ## La question posee a Wilfrid (sans urgence)
 
 Introduire la cle a trous est une regle de MAISON (elle engage le format du

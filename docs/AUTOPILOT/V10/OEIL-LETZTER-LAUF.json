@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-08-27T04:35:22.426Z",
+  "joue_le": "2026-08-27T04:45:02.478Z",
   "base": "http://localhost:4173",
   "cellules": [
     {
@@ -7,44 +7,19 @@
       "verdicts": {
         "L1": true,
         "L2": true,
-        "L2_herites": 5,
+        "L2_herites": 0,
         "L3": true,
         "L3_herites": 0,
         "L4": true
       },
       "pixels": "IDENTIQUES",
-      "empreinte": "a4d3785af36df516",
+      "empreinte": "77b74f1a2c4e1057",
       "details": {
-        "L2_fautifs": [
-          {
-            "balise": "select",
-            "texte": "Deutsch\nFrançais\nEnglish\nTürkçe\nPolski\nR",
-            "px": 32
-          },
-          {
-            "balise": "button",
-            "texte": "Mitarbeiter",
-            "px": 37
-          },
-          {
-            "balise": "button",
-            "texte": "Disposition",
-            "px": 37
-          },
-          {
-            "balise": "button",
-            "texte": "👁",
-            "px": 25
-          },
-          {
-            "balise": "button",
-            "texte": "Passwort vergessen?",
-            "px": 18
-          }
-        ],
-        "L2_nombre": 5,
+        "L2_fautifs": [],
+        "L2_nombre": 0,
         "L3_fautifs": [],
-        "L4_erreurs": []
+        "L4_erreurs": [],
+        "http": []
       }
     },
     {
@@ -52,44 +27,19 @@
       "verdicts": {
         "L1": true,
         "L2": true,
-        "L2_herites": 5,
+        "L2_herites": 0,
         "L3": true,
         "L3_herites": 0,
         "L4": true
       },
       "pixels": "IDENTIQUES",
-      "empreinte": "a4d3785af36df516",
+      "empreinte": "77b74f1a2c4e1057",
       "details": {
-        "L2_fautifs": [
-          {
-            "balise": "select",
-            "texte": "Deutsch\nFrançais\nEnglish\nTürkçe\nPolski\nR",
-            "px": 32
-          },
-          {
-            "balise": "button",
-            "texte": "Mitarbeiter",
-            "px": 37
-          },
-          {
-            "balise": "button",
-            "texte": "Disposition",
-            "px": 37
-          },
-          {
-            "balise": "button",
-            "texte": "👁",
-            "px": 25
-          },
-          {
-            "balise": "button",
-            "texte": "Passwort vergessen?",
-            "px": 18
-          }
-        ],
-        "L2_nombre": 5,
+        "L2_fautifs": [],
+        "L2_nombre": 0,
         "L3_fautifs": [],
-        "L4_erreurs": []
+        "L4_erreurs": [],
+        "http": []
       }
     },
     {
@@ -103,12 +53,13 @@
         "L4": true
       },
       "pixels": "IDENTIQUES",
-      "empreinte": "ecfe6c114b5272bf",
+      "empreinte": "9746d45cbc4c53c2",
       "details": {
         "L2_fautifs": [],
         "L2_nombre": 0,
         "L3_fautifs": [],
-        "L4_erreurs": []
+        "L4_erreurs": [],
+        "http": []
       }
     },
     {
@@ -122,12 +73,13 @@
         "L4": true
       },
       "pixels": "IDENTIQUES",
-      "empreinte": "ecfe6c114b5272bf",
+      "empreinte": "9746d45cbc4c53c2",
       "details": {
         "L2_fautifs": [],
         "L2_nombre": 0,
         "L3_fautifs": [],
-        "L4_erreurs": []
+        "L4_erreurs": [],
+        "http": []
       }
     },
     {
@@ -141,12 +93,13 @@
         "L4": true
       },
       "pixels": "IDENTIQUES",
-      "empreinte": "84fbd63ef7b3a358",
+      "empreinte": "3687937198fa4522",
       "details": {
         "L2_fautifs": [],
         "L2_nombre": 0,
         "L3_fautifs": [],
-        "L4_erreurs": []
+        "L4_erreurs": [],
+        "http": []
       }
     },
     {
@@ -160,12 +113,13 @@
         "L4": true
       },
       "pixels": "IDENTIQUES",
-      "empreinte": "84fbd63ef7b3a358",
+      "empreinte": "3687937198fa4522",
       "details": {
         "L2_fautifs": [],
         "L2_nombre": 0,
         "L3_fautifs": [],
-        "L4_erreurs": []
+        "L4_erreurs": [],
+        "http": []
       }
     }
   ],
