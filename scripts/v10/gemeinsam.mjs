@@ -116,6 +116,38 @@ export function sitzungBefund(cles, jetztMs = Date.now()) {
   };
 }
 
+// ============================================================
+//  NAVIGUER PAR LE TEXTE — pour les sondes SCHIRM « sitzung ».
+//
+//  L'app n'a pas de route par écran (`view` est un état React, pas une
+//  URL) et ne porte aucun `data-testid`. La seule prise stable est le
+//  TEXTE affiché — et le profil V10 tourne en allemand, la langue dans
+//  laquelle le code écrit ses libellés (`tt("Stundenlöhne")` etc.), donc
+//  cliquer le texte allemand est fiable tant que le profil ne change pas
+//  de langue. `klickText` clique le plus PETIT élément cliquable dont le
+//  texte correspond, pour éviter d'attraper un conteneur entier.
+// ============================================================
+export const warten = (ms) => new Promise((r) => setTimeout(r, ms));
+
+export async function klickText(page, txt, { genau = false, tag = null, nth = 0 } = {}) {
+  const ok = await page.evaluate((txt, genau, tag, nth) => {
+    const sel = tag || "button, a, [role=button], [role=tab], li, div[onclick], summary, label";
+    const els = [...document.querySelectorAll(sel)].filter((e) => {
+      const t = (e.innerText || e.textContent || "").trim();
+      if (!t) return false;
+      return genau ? t === txt : t.includes(txt);
+    });
+    els.sort((a, b) => (a.innerText || "").length - (b.innerText || "").length);
+    const e = els[nth];
+    if (!e) return false;
+    e.scrollIntoView({ block: "center" });
+    e.click();
+    return true;
+  }, txt, genau, tag, nth);
+  if (ok) await new Promise((r) => setTimeout(r, 800));
+  return ok;
+}
+
 /** Relève les clés du stockage local d'une page, pour `sitzungImSpeicher`. */
 export async function speicherSchluessel(page) {
   return page.evaluate(() => {

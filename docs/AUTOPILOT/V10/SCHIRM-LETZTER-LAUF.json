@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-08-27T13:01:17.228Z",
+  "joue_le": "2026-08-27T13:29:48.989Z",
   "base": "https://josan-cockpit.de",
   "mode": "PRODUKTION",
   "sondes": [
@@ -143,6 +143,24 @@
         }
       },
       "console_erreurs": []
+    },
+    {
+      "nom": "lohn-funktionszusatz-je-mann",
+      "origine": "R01 · TEST 43 (GRUNDLOHN ET FUNKTIONSZUSATZ) · Wortlaut 122",
+      "verdict": "UEBERSPRUNGEN",
+      "assertions": [],
+      "mesures": {},
+      "console_erreurs": [],
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+    },
+    {
+      "nom": "lohn-grundlohn-berechnung",
+      "origine": "R01 · TEST 43 (GRUNDLOHN ET FUNKTIONSZUSATZ), socle du scénario",
+      "verdict": "UEBERSPRUNGEN",
+      "assertions": [],
+      "mesures": {},
+      "console_erreurs": [],
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
     },
     {
       "nom": "lohn-ohne-sitzung",

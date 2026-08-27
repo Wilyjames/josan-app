@@ -1353,3 +1353,52 @@ la base de production, invisible à `git status`, et seule une remesure à
 l'écran pouvait dire ce qui restait à faire. Un `git status` propre ne
 prouve pas un monde propre quand le geste du tick précédent vivait dans
 Supabase et pas dans le dépôt.
+
+---
+
+## 27.08.2026 · Une sonde n'est rejouable que si elle sait déjà ce qu'elle va trouver (R01 · TEST 43)
+
+Septième tick du jour sur R01, le premier qui joue un TEST du scénario
+plutôt que le PRÉALABLE. La session vivante trouvée par le tick
+précédent a permis d'écrire deux sondes SCHIRM nouvelles
+(`lohn-grundlohn-berechnung`, `lohn-funktionszusatz-je-mann`) et de
+jouer TEST 43 (GRUNDLOHN ET FUNKTIONSZUSATZ) en production, sur les
+comptes P-R01-* : les trois clauses du test (« le calcul, l'héritage
+d'un taux, et que la provenance est visible — hérité ou saisi ») sont
+VERTES, sans aucun défaut trouvé.
+
+**LA LEÇON, PAYÉE DEUX FOIS DANS LE MÊME TICK.** Une sonde SCHIRM écrite
+pour un semis suppose souvent un monde vierge (« avant : rien n'est
+saisi »). Mais le semis, par doctrine (Wortlaut 174+175), NE S'EFFACE
+JAMAIS d'un lauf à l'autre. La première version des deux sondes posait
+un Funktionszusatz puis affirmait, dans la MÊME phrase, que rien n'était
+saisi AVANT — vrai au premier passage, faux et ROUGE au second : la
+sonde accusait l'application d'un défaut qu'elle avait elle-même causé
+en existant. Corrigé : chaque sonde lit d'abord l'état réel, POSE
+seulement s'il manque encore, et fait porter ses assertions sur le
+MÉCANISME (le calcul tient, quelle que soit la valeur déjà là) plutôt
+que sur un instant zéro qui ne revient jamais. Rejoué deux fois de
+suite après correction : VERT, VERT — la doctrine « SCHIRM = preuve
+REJOUABLE » (schirm.mjs, en-tête) ne se déclare pas, elle se PROUVE en
+rejouant.
+
+**LA SECONDE LEÇON, PLUS PETITE MAIS RÉELLE : un `--profil` contamine
+TOUTES les sondes du lauf, pas seulement celles qui le demandent.**
+`lohn-ohne-sitzung` (`braucht: "oeffentlich"`) suppose un navigateur
+sans session. Lancée dans le même lauf que les deux sondes `sitzung`
+(même `userDataDir`, donc même profil, donc la session VIVANTE de
+Wilfrid), elle a rougi : le lien profond `/lohn` rendait l'écran de
+paie au lieu du formulaire de connexion — pas un défaut de l'app, un
+défaut du LAUF. Reproduit sans `--profil` : `lohn-ohne-sitzung` et
+`netzwerk-ohne-sitzung` restent vertes, comme avant. RETENUE POUR LA
+SÉRIE : les sondes `oeffentlich` et les sondes `sitzung` d'un même
+Revier ne se jouent PAS dans le même lauf dès que `--profil` porte une
+session vivante — deux commandes, pas une.
+
+**CE QUI RESTE VRAI, ET QUI VAUT LA PEINE D'ÊTRE ÉCRIT : aucun défaut
+n'est né de TEST 43.** Le mécanisme `rateFor`/`zusatzFuer`
+(`src/lib/lohn.js` l.345-378) fait exactement ce que le Wortlaut 37 et
+122 promettent, à l'écran, en production : héritage visible, provenance
+nommée dans le `title`, portée strictement individuelle. Un tick qui ne
+trouve rien à corriger n'est pas un tick perdu — le contrat (§4)
+l'interdit même de corriger sans motif.
