@@ -40,9 +40,13 @@ Add-Type -Name Wach -Namespace Josan -MemberDefinition `
 function Wachhalten { [Josan.Wach]::SetThreadExecutionState(0x80000001) | Out-Null }
 
 # --- lecon 7 : le CLI re-resolu a CHAQUE tick, MSIX d'abord ---
+# Chemin REEL mesure le 27.08 au premier demarrage (le premier motif
+# visait un sous-dossier qui n'existe pas — panne payee en une minute
+# de vie du moteur) : LocalCache\Roaming\Claude\claude-code\<version>\claude.exe.
+# La version la plus recente gagne, par date d'ecriture.
 function ClaudeCli {
-  $msix = Get-ChildItem "$env:LOCALAPPDATA\Packages\Claude_*\LocalCache\local\AnthropicClaude\app-*\claude.exe" `
-    -ErrorAction SilentlyContinue | Sort-Object FullName -Descending | Select-Object -First 1
+  $msix = Get-ChildItem "$env:LOCALAPPDATA\Packages\Claude_*\LocalCache\Roaming\Claude\claude-code\*\claude.exe" `
+    -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1
   if ($msix) { return $msix.FullName }
   $npm = Join-Path $env:APPDATA "npm\claude.cmd"
   if (Test-Path $npm) { return $npm }
