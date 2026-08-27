@@ -173,7 +173,11 @@ describe("v10 · moteur KETTE — les pieces sont reellement cablees", () => {
   it("⑬ la serie porte ses lecons par leur nom : STOP, timeout, opus, ecluse, drapeau", () => {
     const serie = SRC("scripts/v10/moteur/serie.ps1");
     expect(serie).toContain('Join-Path $Maison "STOP"');
-    expect(serie).toContain("75 * 60 * 1000");
+    // n363bis (27.08) : le timeout dur de 75 min existe toujours, mais sous
+    // forme de fenetre surveillee (AddMinutes(75)) et non d'un WaitForExit
+    // aveugle — c'est le correctif du trou #2 : le STOP pose PENDANT un tick
+    // abat le worker sans attendre 75 min. La borne de 75 min reste.
+    expect(serie).toContain("AddMinutes(75)");
     expect(serie).toContain("claude-opus-5");
     expect(serie).toContain('"schleuse-nimm" @("D", "serie")');
     expect(serie).toContain("JOSAN-MOTEUR-BESOIN-DE-TOI");
