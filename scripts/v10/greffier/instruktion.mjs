@@ -50,9 +50,10 @@ export function clauseVerbatim(nummer) {
 //  Comment on cherche : la CLEF METIER (schluessel) est le nom du fait.
 //  On la reduit a ses mots distinctifs, plies sans accent et tronques a
 //  cinq lettres — « decochee » retrouve « decoche », « contrats »
-//  retrouve « contrat ». Une ligne qui porte au moins trois de ces mots
-//  est servie avec son fichier et son numero. Rien n'est juge ici : le
-//  worker lit, cite, et decide ce qui a CHANGE depuis.
+//  retrouve « contrat ». Une ligne qui porte une MAJORITE de ces mots
+//  SERRES ENSEMBLE (n375) est servie avec son fichier, son numero et le
+//  passage qui a repondu. Rien n'est juge ici : le worker lit, cite, et
+//  decide ce qui a CHANGE depuis.
 // ============================================================
 const PLIE = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const STOPP = new Set(["la", "le", "les", "des", "de", "du", "un", "une", "et", "est", "sur",
@@ -76,12 +77,41 @@ const MEMOIRES = [
   "docs/AUTOPILOT/V10/REGISTER/URTEILE.jsonl",
 ];
 
+/** LA DENSITE, PAS LE SEMIS (n375, 27.08) — un registre JSONL porte une
+ *  entree ENTIERE sur UNE ligne : deux, trois mille caracteres. Compter
+ *  les radicaux n'importe ou dans une telle ligne, c'est faire de toute
+ *  entree longue un aimant : trois mots epars sur trois mille suffisent.
+ *  On ne compte donc que les radicaux qui se TIENNENT ENSEMBLE — dans
+ *  une meme fenetre de FENETRE caracteres, la longueur d'une phrase qui
+ *  enonce un fait. On rend aussi l'endroit, pour montrer le passage au
+ *  lieu du debut de la ligne. */
+const FENETRE = 400;
+
+function densite(plie, mots) {
+  const pos = [];
+  for (const m of mots) {
+    for (let i = plie.indexOf(m); i !== -1; i = plie.indexOf(m, i + 1)) pos.push({ m, i });
+  }
+  if (!pos.length) return { score: 0, ou: -1 };
+  pos.sort((a, b) => a.i - b.i);
+  let score = 0, ou = -1;
+  for (let d = 0; d < pos.length; d++) {
+    const fin = pos[d].i + FENETRE;
+    const dedans = new Set();
+    for (let f = d; f < pos.length && pos[f].i < fin; f++) dedans.add(pos[f].m);
+    if (dedans.size > score) { score = dedans.size; ou = pos[d].i; }
+  }
+  return { score, ou };
+}
+
 export function vorbefund(schluessel, { max = 10, ausser = null } = {}) {
   const mots = [...new Set(PLIE(schluessel).split(/[^a-z0-9]+/g)
     .filter((m) => m.length >= 4 && !STOPP.has(m))
     .map((m) => m.slice(0, 5)))];
   if (mots.length < 2) return [];
-  const seuil = Math.min(3, mots.length);
+  // Une MAJORITE des mots du fait, jamais un forfait de trois : sur une
+  // clef de six mots, trois coincidences ne sont pas un souvenir.
+  const seuil = Math.max(3, Math.ceil(mots.length * 0.6));
   const trouve = [];
   for (const datei of MEMOIRES) {
     let brut;
@@ -89,8 +119,12 @@ export function vorbefund(schluessel, { max = 10, ausser = null } = {}) {
     brut.split(/\r?\n/).forEach((ligne, i) => {
       if (ausser && ligne.includes(ausser)) return;   // jamais l'entree elle-meme
       const plie = PLIE(ligne);
-      const score = mots.filter((m) => plie.includes(m)).length;
-      if (score >= seuil) trouve.push({ datei, zeile: i + 1, score, text: ligne.trim().slice(0, 240) });
+      const { score, ou } = densite(plie, mots);
+      if (score < seuil) return;
+      // Le passage QUI a repondu, pas la tete de la ligne (n375).
+      const debut = Math.max(0, ou - 60);
+      const text = (debut ? "…" : "") + ligne.slice(debut, debut + 300).trim() + (ligne.length > debut + 300 ? "…" : "");
+      trouve.push({ datei, zeile: i + 1, score, text });
     });
   }
   return trouve.sort((a, b) => b.score - a.score || a.datei.localeCompare(b.datei)).slice(0, max);

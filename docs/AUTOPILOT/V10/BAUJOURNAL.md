@@ -1629,3 +1629,60 @@ discipline etablie et repetee, pas une premiere. Ce tick l'a suivie a
 l'identique : pose, mesure (18/18 assertions vertes, deux lauf
 consecutifs identiques), restaure, revérifié — sol rendu au sens strict,
 jamais un euro deplace sur un salarie reel entre les deux lectures.
+
+
+## 27.08 (soir), n374 et n375 — un temoin que le systeme peut ecrire est un compte a rebours
+
+Le constat K-0031 nommait une Porte rouge : la marche qui exigeait
+`vorbefund('n999|le-tracteur-violet-...')` egale `[]`, un temoin
+negatif choisi pour n'avoir aucun rapport avec aucun fait reel. Il en
+avait un desormais : K-0026, l'entree qui RACONTE le correctif qui a
+introduit cette marche, cite la clef mot pour mot pour prouver que le
+vieux comportement etait correct. Puis K-0031 l'a citee encore. La
+mesure de ce tick a trouve DEUX lignes la ou K-0031 en avait trouve
+une : la contamination avancait d'un cran a chaque recit.
+
+LA RETENUE, plus large que ce moteur : un banc qui prend pour temoin
+une valeur que le systeme sous mesure peut ECRIRE n'est pas un banc,
+c'est un compte a rebours. Un registre est append-only, donc tout
+temoin negatif ECRIT cesse un jour d'etre negatif, et rien ne l'y
+ramenera jamais. Deplacer le temoin n'aurait fait que remonter la meme
+horloge : la marche exige donc desormais la seule chose qui reste vraie
+pour toujours, que ce qui revient sur une clef sans fait CITE cette
+clef, jamais ne la rencontre par hasard. Et la ou une clef temoin doit
+encore etre vide, elle est ASSEMBLEE a l'execution depuis une liste de
+candidates dont le banc ecarte d'abord celles qu'une memoire citerait
+deja : la lecon appliquee a sa propre mesure.
+
+CE QUE LE ROUGE CACHAIT, et qui valait plus cher que lui. En cherchant
+pourquoi `vorbefund` repondait, j'ai mesure l'instrument sur des clefs
+de controle. Il bavardait. Il comptait un radical n'importe ou dans la
+LIGNE, et une ligne de registre JSONL est une entree ENTIERE, deux a
+trois mille caracteres ; le seuil etait un forfait de trois radicaux
+quelle que soit la longueur de la clef. Toute entree longue etait donc
+un aimant. Une clef de facturation inventee pour l'essai, nommant un
+fait qu'aucune campagne n'a jamais constate, ramenait SIX souvenirs,
+tous au score 3 exactement. Et la preuve etait dans MON PROPRE
+DOSSIER : la section CAMPAGNES ANTERIEURES m'a servi K-0017 (n368, un
+mot sans sujet ni date) comme ce que les campagnes disent deja de n374.
+Deux faits sans le moindre rapport, apparies par trois mots epars,
+servis a un worker comme sa memoire.
+
+C'etait l'inverse exact de ce que n372 avait construit. n372 voulait
+empecher un worker d'ecrire qu'aucun registre anterieur ne mentionne un
+fait deja connu ; l'instrument lui servait des rapprochements qui
+n'existaient pas, et illisibles avec ca, puisque l'extrait affiche
+etait toujours les 240 premiers caracteres de la ligne, donc la tete du
+JSON, jamais le passage qui avait repondu. Corrige en trois gestes : la
+densite plutot que le semis (les radicaux ne comptent que s'ils se
+tiennent dans une meme fenetre de 400 caracteres, la longueur d'une
+phrase qui enonce un fait), le seuil en majorite plutot qu'en forfait,
+et l'extrait centre sur l'appariement.
+
+LA VERIFICATION EN SENS INVERSE, celle qui separe un correctif d'un
+baillon : la clef de n371 rend TOUJOURS ses 10 lignes, en tete quatre
+entrees au score 6, et elles montrent desormais le passage apparie la
+ou elles ne montraient que `id, am, art, defekt`. Le faux souvenir est
+mort, la memoire vraie est intacte, et rejouee exactement comme le
+Greffier la sert, la clef de n374 rend le vide, qui etait la verite :
+n374 etait un fait neuf.

@@ -269,9 +269,50 @@ describe("v10 · moteur KETTE — l'instruction sert le deja-vu (n372)", () => {
     expect(trouve.map((h) => h.datei).join(" ")).toContain("docs/TEST-ULTIME/");
   });
 
-  it("⑱ une clef qui ne parle de rien ne ramene rien (le deja-vu ne bavarde pas)", async () => {
+  // 27.08 · n374 — LE TEMOIN NEGATIF S'EST AUTO-DETRUIT. La marche
+  // exigeait `[]` sur une clef inventee, ecrite ici en toutes lettres. Puis
+  // le correctif qui l'a introduite a ete RACONTE au registre (K-0026),
+  // et K-0031 l'a raconte encore : la clef inventee est devenue une chaine
+  // REELLEMENT presente dans la memoire. Le deja-vu ne s'est pas trompe —
+  // il a dit vrai. C'est l'exigence qui etait fausse : un registre est
+  // append-only, donc tout temoin negatif ECRIT cesse un jour d'etre
+  // negatif, et rien ne l'y ramenera jamais. On n'exige donc plus le vide ;
+  // on exige la SEULE chose qui reste vraie pour toujours : ce qui revient
+  // sur une clef sans fait doit CITER cette clef, jamais la rencontrer par
+  // hasard.
+  it("⑱ une clef qui ne parle de rien ne ramene que ceux qui la CITENT (le deja-vu ne bavarde pas)", async () => {
     const { vorbefund } = await import("../../scripts/v10/greffier/instruktion.mjs");
-    expect(vorbefund("n999|le-tracteur-violet-refuse-les-asperges-lunaires")).toEqual([]);
+    const clef = "n999|le-tracteur-violet-refuse-les-asperges-lunaires";
+    const nu = clef.split("|")[1];
+    for (const h of vorbefund(clef)) {
+      expect(`${h.datei}:${h.zeile} — ${h.text}`, "une coincidence n'est pas un souvenir")
+        .toContain(nu);
+    }
+  });
+
+  // n375 — LA MESURE QUI SURVIT A SON PROPRE RECIT : la clef temoin est
+  // ASSEMBLEE ici, jamais ecrite d'un seul tenant, et le banc verifie
+  // d'abord qu'aucune memoire ne la porte deja. Si un jour une entree la
+  // citait, le banc prend la candidate suivante au lieu de rougir a tort.
+  it("⑱bis un fait plausible mais jamais constate ne ramene RIEN (le seuil est une majorite, pas un forfait de trois)", async () => {
+    const { vorbefund } = await import("../../scripts/v10/greffier/instruktion.mjs");
+    const CANDIDATES = [
+      ["facture", "arrive", "avant", "livraison", "carburant"],
+      ["remorque", "bleue", "perd", "plaque", "autoroute"],
+      ["chauffeur", "signe", "bordereau", "deux", "fois", "mardi"],
+      ["palette", "manquante", "retrouvee", "quai", "voisin"],
+    ];
+    const memoires = [
+      "docs/TEST-ULTIME/TEST-DATA.md", "docs/TEST-ULTIME/RETEST-QUEUE.md",
+      "docs/AUTOPILOT/V10/BAUJOURNAL.md",
+      "docs/AUTOPILOT/V10/REGISTER/KONSTATE.jsonl",
+      "docs/AUTOPILOT/V10/REGISTER/DERIVEN.jsonl",
+      "docs/AUTOPILOT/V10/REGISTER/URTEILE.jsonl",
+    ].map((f) => { try { return SRC(f).toLowerCase(); } catch { return ""; } }).join(" ");
+
+    const propre = CANDIDATES.map((mots) => mots.join("-")).find((c) => !memoires.includes(c));
+    expect(propre, "toutes les clefs temoins ont fini citees : en ajouter une neuve a CANDIDATES").toBeTruthy();
+    expect(vorbefund(`n999|la-${propre}`), `la clef temoin etait « ${propre} »`).toEqual([]);
   });
 
   it("⑲ le Greffier le SERT au worker — sans quoi la regle serait juste et personne ne l'appellerait", () => {
