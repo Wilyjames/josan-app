@@ -1,9 +1,9 @@
-# V10 · DIGEST (généré le 2026-08-27 04:19)
+# V10 · DIGEST (généré le 2026-08-27 04:27)
 
 L'état du chantier en une page, calculé, jamais tenu à la main.
 
 ÉTAT DES ORGANES : complétude VERTE (gardes G1/G4/G6/G7) · Porte
-VERTE (DEPLOY, 2026-08-27 04:15) · Œil VERT · SCHIRM VERT (PRODUKTION).
+VERTE (DEPLOY, 2026-08-27 04:23) · Œil VERT · SCHIRM VERT (PRODUKTION).
 
 DOSSIERS : 26/26 rédigés.
 
@@ -14,8 +14,8 @@ modifiés non commités dans l'arbre :
   docs/AUTOPILOT/V10/PORTE-LETZTER-LAUF.json
   docs/AUTOPILOT/V10/SCHIRM-LETZTER-LAUF.json
   docs/AUTOPILOT/V10/VORPHASE-STAND.json
-  src/modules/unterkunft/repository.js
-  src/modules/unterkunft/__tests__/n359-die-glocke-schweigt-erst-wenn-die-belegung-geht.test.js
+  src/modules/verwaltung/components/VerwaltungBereich.jsx
+  src/modules/verwaltung/__tests__/n360-die-frage-nennt-ihr-ziel.test.js
 
 FICHIERS DE WILFRID, jamais touchés par le chantier : .claude/launch.json,
 package.json, package-lock.json, capacitor.config.json, la Stellungnahme.

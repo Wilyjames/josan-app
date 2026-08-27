@@ -362,7 +362,12 @@ function MaDokumente({ vw, maId, mitarbeiter, toast }) {
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
   const loeschen = async (id) => {
-    if (!await frage({ titel: tt("Dokument wirklich entfernen?") })) return;
+    // n°360 (famille n°328/n°326, file v6 l.246) : la question DIT sur quoi
+    // elle porte — type, porteur, échéance — au lieu d'un retrait aveugle.
+    const d = docs.find((x) => x.id === id) || {};
+    if (!await frage({ titel: tt("Dokument wirklich entfernen?"),
+      text: [d.typName, ma.name, d.ablaufAm ? `${tt("bis")} ${tag(d.ablaufAm)}` : ""]
+        .filter(Boolean).join(" · ") })) return;
     await vw.dokumentLoeschen(id);
     toast && toast(tt("Dokument entfernt"));
   };
@@ -500,7 +505,11 @@ function SchulungenTab({ vw, mitarbeiter, toast }) {
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
   const loeschen = async (id) => {
-    if (!await frage({ titel: tt("Schulung wirklich entfernen?") })) return;
+    // n°360 : la cible est nommée (thème · qui) — jamais un retrait muet.
+    // `list` (enrichie) et non vw.schulungen : `maName` naît à l'enrichissement.
+    const sch = (list || []).find((x) => x.id === id) || {};
+    if (!await frage({ titel: tt("Schulung wirklich entfernen?"),
+      text: [sch.thema, sch.maName || tt("alle")].filter(Boolean).join(" · ") })) return;
     await vw.schulungLoeschen(id);
     toast && toast(tt("Schulung entfernt"));
   };
@@ -879,7 +888,11 @@ function KostenTab({ vw, mitarbeiter, toast, baustellen = [] }) {
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
   const loeschen = async (id) => {
-    if (!await frage({ titel: tt("Kostenposition wirklich entfernen?") })) return;
+    // n°360 : la cible est nommée (désignation · montant · date).
+    const kp = (vw.kostenPositionen || []).find((x) => x.id === id) || {};
+    if (!await frage({ titel: tt("Kostenposition wirklich entfernen?"),
+      text: [kp.bezeichnung, kp.betrag != null ? euro(kp.betrag) : "", tag(kp.datum)]
+        .filter(Boolean).join(" · ") })) return;
     await vw.kostenLoeschen(id);
     toast && toast(tt("Kostenposition entfernt"));
   };
@@ -1151,7 +1164,11 @@ function PsaKleidungTab({ vw, toast }) {
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
   const artLoeschen = async (id) => {
-    if (!await frage({ titel: tt("PSA-Artikel wirklich entfernen?") })) return;
+    // n°360 : la cible est nommée (article · taille · stock restant).
+    const art = (artikel || []).find((x) => x.id === id) || {};
+    if (!await frage({ titel: tt("PSA-Artikel wirklich entfernen?"),
+      text: [art.name, art.groesse, art.bestand != null ? `${art.bestand} ${art.einheit || ""}`.trim() : ""]
+        .filter(Boolean).join(" · ") })) return;
     await vw.psaArtikelLoeschen(id); toast && toast(tt("PSA-Artikel entfernt"));
   };
   const bestSpeichern = async () => {
@@ -1166,7 +1183,11 @@ function PsaKleidungTab({ vw, toast }) {
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
   const bestLoeschen = async (id) => {
-    if (!await frage({ titel: tt("Bestellung wirklich entfernen?") })) return;
+    // n°360 : la cible est nommée (article · quantité · fournisseur).
+    const bst = (bestellungen || []).find((x) => x.id === id) || {};
+    if (!await frage({ titel: tt("Bestellung wirklich entfernen?"),
+      text: [bst.artikelName, bst.menge ? "×" + bst.menge : "", bst.lieferant]
+        .filter(Boolean).join(" · ") })) return;
     await vw.psaBestellungLoeschen(id); toast && toast(tt("Bestellung entfernt"));
   };
 
