@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-08-27T04:06:47.053Z",
+  "joue_le": "2026-08-27T04:15:50.382Z",
   "mode": "DEPLOY",
   "etapes": [
     {
@@ -13,8 +13,8 @@
       "nom": "P2 vitest (suite complète)",
       "ok": true,
       "exit": 0,
-      "duree_s": 96,
-      "queue": " RUN  v4.1.10 C:/Users/wilfr/josan-app\n Test Files  610 passed (610)\n      Tests  9255 passed (9255)\n   Start at  06:07:42\n   Duration  94.19s (transform 16.95s, setup 0ms, import 168.16s, tests 45.42s, environment 93ms)"
+      "duree_s": 95,
+      "queue": " RUN  v4.1.10 C:/Users/wilfr/josan-app\n Test Files  611 passed (611)\n      Tests  9262 passed (9262)\n   Start at  06:16:45\n   Duration  93.20s (transform 17.60s, setup 0ms, import 166.88s, tests 44.98s, environment 91ms)"
     },
     {
       "nom": "P3 build",
@@ -27,7 +27,7 @@
       "nom": "P4 l'Œil (matrice vs référentiel)",
       "ok": true,
       "exit": 0,
-      "duree_s": 15,
+      "duree_s": 14,
       "queue": "OEIL: serveur deja a l'ecoute, il est reutilise.\n  vert  anmeldung.handy.hell  L1:ok L2:ok (5 herites en file) L3:ok L4:ok pixels:IDENTIQUES\n  vert  anmeldung.handy.dunkel  L1:ok L2:ok (5 herites en file) L3:ok L4:ok pixels:IDENTIQUES\n  vert  anmeldung.tablette.hell  L1:ok L2:ok L3:ok L4:ok pixels:IDENTIQUES\n  vert  anmeldung.tablette.dunkel  L1:ok L2:ok L3:ok L4:ok pixels:IDENTIQUES\n  vert  anmeldung.arbeitsplatz.hell  L1:ok L2:ok L3:ok L4:ok pixels:IDENTIQUES\n  vert  anmeldung.arbeitsplatz.dunkel  L1:ok L2:ok L3:ok L4:ok pixels:IDENTIQUES\nOEIL: VERT. Rapport: docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json"
     },
     {
@@ -48,8 +48,8 @@
       "nom": "P6b wrangler deploy",
       "ok": true,
       "exit": 0,
-      "duree_s": 30,
-      "queue": "Uploaded 30 of 30 assets\n✨ Success! Uploaded 30 files (62 already uploaded) (4.10 sec)\nTotal Upload: 0.35 KiB / gzip: 0.26 KiB\nUploaded josan-app (13.72 sec)\nDeployed josan-app triggers (8.24 sec)\n  josan-cockpit.de (custom domain)\n  www.josan-cockpit.de (custom domain)\nCurrent Version ID: 603f2b30-2be8-4780-b48b-05620c6ce8b2"
+      "duree_s": 26,
+      "queue": "Uploaded 30 of 30 assets\n✨ Success! Uploaded 30 files (62 already uploaded) (3.55 sec)\nTotal Upload: 0.35 KiB / gzip: 0.26 KiB\nUploaded josan-app (12.94 sec)\nDeployed josan-app triggers (6.55 sec)\n  josan-cockpit.de (custom domain)\n  www.josan-cockpit.de (custom domain)\nCurrent Version ID: 94405aee-8ef4-44fe-ae20-9612574d226c"
     },
     {
       "nom": "P7 SCHIRM (verdict production)",

@@ -162,6 +162,10 @@ const _roh = {
     // Les deux `uk-kap` de production le prouvent : elles nomment encore
     // `FINALTEST-UK-02`, supprimée par cet écran-ci le 13.08.
     await zieheKapazitaetZurueck(id);
+    // n°359 (Wortlaut 168) : la maison partie, ses occupations disparaissent
+    // — et c'est le SEUL genre de geste qui fait taire « Belegung ohne
+    // Mitarbeiter-Konto ». La cloche suit l'occupation, pas le séjour.
+    await zieheBelegungOhneKontoZurueck((u.belegungen || []).map((b) => b.id));
     return true;
   },
 
@@ -209,19 +213,20 @@ const _roh = {
         text: `${wo} — ${zeitraum}.`,
         ziel: { view: "unterkunft" } });
     } else {
-      for (const drole of UNTERKUNFT_BELEGUNG_EMPFAENGER)
-        await melde({ id: `uk-belegt-namenlos:${drole}:${b.id}`, an: "dispo:" + drole,
-          typ: "unterkunft_belegung_ohne_konto", prioritaet: "info",
-          titel: "Belegung ohne Mitarbeiter-Konto",
-          text: `${b.name || "—"}: ${wo} — ${zeitraum}. Diese Person wurde NICHT benachrichtigt.`,
-          ziel: { view: "unterkunft" } });
+      // n°359 : l'annonce vit dans la fabrique partagée — tagSetzen émet
+      // le même fait par la même porte (Wortlaut 168).
+      await meldeBelegungOhneKonto(u, b);
     }
     invalidiere();
     return b;
   },
 
   /** EINSTELLEN une période (Wortlaut 45) : von/bis/nom modifiables après
-   *  coup — ancien → nouveau tracés. */
+   *  coup — ancien → nouveau tracés.
+   *  n°359 (Wortlaut 168, « q14)b ») : ce geste ne retire JAMAIS la cloche
+   *  « Belegung ohne Mitarbeiter-Konto » — clore ou déplacer un séjour ne
+   *  fait pas disparaître l'occupation, et la personne n'a toujours pas
+   *  été prévenue. Seuls `loeschen` et le `tagSetzen` qui vide retirent. */
   async belegungAendern(id, belegungId, patch, akteur) {
     const alt = await _roh.liste();
     const u = alt.find((x) => x.id === id);
@@ -248,6 +253,12 @@ const _roh = {
     const wer = (b) => (maId && b.maId === maId) || (name && gleicherName(b.name, name));
     const alt = await _roh.liste();
     const aktionen = [];
+    // n°359 (Wortlaut 168) : ce geste est la SEULE autre porte qui fasse
+    // disparaître une occupation — on note lesquelles partent entières
+    // (leur cloche « ohne Konto » part avec) et lesquelles NAISSENT sans
+    // compte (leur cloche sonne, par la même fabrique que `belegen`).
+    const wegBelegungen = [];
+    const neuOhneKonto = [];
     const neu = alt.map((u) => {
       let belegungen = u.belegungen || [];
       // dans les AUTRES maisons : la journée s'en va — période d'un jour
@@ -259,7 +270,7 @@ const _roh = {
             // couvrait à partir de ce jour : le séjour recommence demain ? Non —
             // le jour part ; s'il restait des jours après, la période repart au lendemain.
             aktionen.push({ aktion: "tag_entfernt", haus: u.name, vorher: `${b.von}→${b.bis || "offen"}` });
-            if (!b.bis || b.bis === datum) return [];
+            if (!b.bis || b.bis === datum) { wegBelegungen.push(b.id); return []; }
             const morgen = new Date(datum + "T12:00:00"); morgen.setDate(morgen.getDate() + 1);
             return [{ ...b, von: morgen.toISOString().slice(0, 10) }];
           }
@@ -269,12 +280,16 @@ const _roh = {
       }
       // dans la maison CIBLE : une journée, si rien ne couvre déjà.
       if (u.id === unterkunftId && !belegungen.some((b) => wer(b) && deckt(b, datum))) {
-        belegungen = [...belegungen, { id: rid(), maId, name: name || "", von: datum, bis: datum }];
+        const nb = { id: rid(), maId, name: name || "", von: datum, bis: datum };
+        belegungen = [...belegungen, nb];
         aktionen.push({ aktion: "tag_gesetzt", haus: u.name });
+        if (!maId) neuOhneKonto.push({ u, b: nb });
       }
       return belegungen === u.belegungen ? u : { ...u, belegungen };
     });
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: neu });
+    await zieheBelegungOhneKontoZurueck(wegBelegungen);
+    for (const { u, b } of neuOhneKonto) await meldeBelegungOhneKonto(u, b);
     await logEreignis({ domaene: "unterkunft",
       aktion: unterkunftId ? "tag_gesetzt" : "tag_entfernt", akteur,
       ref: unterkunftId, details: { wer: name || maId, datum, schritte: aktionen } });
@@ -313,6 +328,10 @@ const _roh = {
   },
 
   /** Clore une occupation (départ) — la période reste, bornée, pour l'histoire. */
+  /** n°359 (Wortlaut 168) : la fin de séjour ne retire PAS la cloche
+   *  « Belegung ohne Mitarbeiter-Konto » — l'occupation reste au registre,
+   *  la cloche aussi. Une occupation vivante sans compte sonne pour
+   *  toujours : c'est le but. */
   async freigeben(id, belegungId, bis, akteur) {
     const alt = await _roh.liste();
     const u = alt.find((x) => x.id === id);
@@ -422,6 +441,43 @@ async function melde(n) {
  *  emporte la maison. Annoncer là où on n'annonçait pas serait un
  *  changement de comportement, pas une réparation.
  *  ============================================================ */
+
+/** ============================================================
+ *  n°359 — LA CLOCHE « BELEGUNG OHNE MITARBEITER-KONTO » NE SE TAIT QUE
+ *  QUAND L'OCCUPATION DISPARAÎT (Wortlaut 168, décision de Wilfrid du
+ *  26.08, verbatim « q14)b »).
+ *
+ *  SEULS les gestes qui RETIRENT l'occupation retirent la cloche :
+ *  `loeschen` (la maison part, ses occupations avec) et `tagSetzen`
+ *  quand il vide une période entière. `freigeben` et `belegungAendern`
+ *  (fin de séjour) ne la retirent PAS — une occupation vivante sans
+ *  compte sonne pour toujours, c'est le but : la personne n'a jamais
+ *  été prévenue, et clore le séjour ne l'a pas prévenue davantage.
+ *  « A un compte » se juge par `gleicherName`, insensible à la casse
+ *  (Wortlaut 169). §39 : la cloche est actionnable — son texte dit
+ *  QUOI compléter et OÙ.
+ *  ============================================================ */
+async function zieheBelegungOhneKontoZurueck(belegungIds = []) {
+  for (const bid of (belegungIds || []).filter(Boolean))
+    for (const drole of UNTERKUNFT_BELEGUNG_EMPFAENGER)
+      try { await notificationsRepository.zurueckziehen(`uk-belegt-namenlos:${drole}:${bid}`); }
+      catch (e) { console.warn("[unterkunft] Belegung-ohne-Konto zurückziehen", e); }
+}
+
+/** L'annonce du même fait — partagée par `belegen` et `tagSetzen` (n°359 :
+ *  une journée posée sans compte est une Belegung ohne Konto comme une
+ *  autre ; l'émission divergeait entre les deux portes). Id déterministe
+ *  par destinataire ET par Belegung : rejouer remplace, ne s'empile pas. */
+async function meldeBelegungOhneKonto(u, b) {
+  const wo = [u.name, clean(u.adresse)].filter(Boolean).join(" · ");
+  const zeitraum = `${b.von} → ${b.bis || "offen"}`;
+  for (const drole of UNTERKUNFT_BELEGUNG_EMPFAENGER)
+    await melde({ id: `uk-belegt-namenlos:${drole}:${b.id}`, an: "dispo:" + drole,
+      typ: "unterkunft_belegung_ohne_konto", prioritaet: "info",
+      titel: "Belegung ohne Mitarbeiter-Konto",
+      text: `${b.name || "—"}: ${wo} — ${zeitraum}. Diese Person wurde NICHT benachrichtigt.`,
+      ziel: { view: "unterkunft" } });
+}
 
 /** Le pendant de l'annonce : la même cloche, retirée. L'id est déterministe
  *  par maison ET par destinataire, donc ce qui a été posé se retrouve sans
