@@ -165,6 +165,21 @@ while ($true) {
         Log ("LIMITE d'usage - la serie attend {0} min, la ronde continue." -f [math]::Round($ms / 60000))
         Start-Sleep -Milliseconds $ms
       }
+      "BLOCKED" {
+        # n363 : le worker s'est declare BLOQUE. Ce n'est pas un echec du
+        # moteur, c'est un fait qui demande WILFRID : le drapeau porte le
+        # MOTIF, jamais un message general. L'attente croit comme apres un
+        # echec (5/15/45) et la ronde continue seule - le 24 h/24 ne
+        # s'arrete pas pour un blocage, il se signale.
+        $motif = "sans motif"
+        if ($klasse.grund) { $motif = $klasse.grund }
+        Set-Content $Drapeau "Le moteur est BLOQUE et a besoin de toi.`r`n`r`nMotif : $motif`r`n`r`nJournal du worker : $ausLog" -Encoding utf8
+        $fehlerFolge += 1
+        $w = MoteurCli "fehler-warte-ms" @([string]$fehlerFolge) $null
+        $ms = if ($w.out -match "^\d+$") { [int64]$w.out } else { 300000 }
+        Log ("BLOQUE : {0} - drapeau pose, attente {1} min." -f $motif, [math]::Round($ms / 60000))
+        Start-Sleep -Milliseconds $ms
+      }
       "JETON" {
         Set-Content $Drapeau "Le jeton Claude est mort. Refais claude auth login, le moteur reprend seul." -Encoding utf8
         Log "JETON mort - drapeau pose (lecon 6). Essai dans 5 min."

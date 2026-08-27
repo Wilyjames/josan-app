@@ -676,3 +676,65 @@ Wilfrid, avec ses deux prealables dits dans le script meme — le profil
 v10 du navigateur (fenetre-anmeldung.mjs, ses identifiants a lui,
 une fois) et le retrait du STOP.
 
+
+
+## 27.08.2026, matin : PREMIER TICK DE LA CAMPAGNE ZERO — LE MOTEUR
+## TOURNE, ET IL EST AVEUGLE
+
+Le superviseur a lance son premier worker a 09h00 avec le dossier R01
+(Lohn-Monat et DATEV). Le tick n'a pas rendu de verdict de Revier : il a
+trouve deux choses avant, et toutes deux comptent plus que le dossier.
+
+LE BLOCAGE, mesure a l'ecran et non deduit. Le contrat met l'ecran de
+production au centre : « le verdict est l'ecran du navigateur en
+production (josan-cockpit.de, profil v10) ». J'ai ouvert ce profil, en
+production, a 09h05. Le dossier du profil N'EXISTAIT PAS
+(PROFIL_EXISTE_AVANT = false), la page a rendu « JOSAN Cockpit —
+Einsatzplanung », l'ecran d'Anmeldung, un champ de mot de passe, et pas
+un mot du Lohn. Capture v10-r01-profil-sans-session.jpeg. Le profil vide
+que la mesure a cree a ete efface aussitot : un profil present mais sans
+session ferait tourner les sondes « sitzung » sans authentification et
+rougir a faux, la ou l'absence les fait sauter proprement avec motif.
+
+La consequence n'est pas locale a R01 : TOUS les Reviere ont leur verdict
+a l'ecran authentifie. La Campagne Zero entiere attend le geste unique de
+Wilfrid, celui que install-moteur.ps1 nomme deja parmi ses prealables :
+node scripts/v10/oeil/fenetre-anmeldung.mjs, se connecter une fois,
+fermer la fenetre. Le moteur, lui, tourne : la ronde a fait ses couloirs
+et la Porte est verte. Il tourne a vide.
+
+n363, ET C'EST LA LECON PAYEE : LE MOTEUR NE SAVAIT PAS LIRE LE MOT
+« BLOQUE ». Le contrat impose au worker de sortir sur exactement une
+ligne, MOTEUR_STATUS: OK ... ou MOTEUR_STATUS: BLOCKED <motif>. La
+classification (logik.mjs) ne lisait que le mot OK, et retombait sinon
+sur le code de sortie : « ... || code === 0 ». Or un worker bloque sort
+PROPREMENT, code 0. Sa declaration de blocage etait donc classee OK, la
+serie remettait le compteur d'echecs a zero, reprenait le meme dossier
+bloque, et relancait un worker aussitot. Le moteur aurait tourne en rond
+24 h/24 sur un blocage qu'il s'annoncait a lui-meme, sans jamais poser le
+drapeau qui appelle Wilfrid. La famille est celle du declencheur
+manquant, prise par l'autre bout : le mot etait ecrit, personne ne le
+lisait.
+
+Corrige en deux etages, rouge-avant sur chacun. UNIT : deuteStatusZeile
+lit la DERNIERE ligne qui COMMENCE par le statut (le contrat lui-meme
+cite « ou MOTEUR_STATUS: BLOCKED <motif> » et un worker peut le reciter :
+seul un debut de ligne compte), rend le motif tel qu'il est ecrit, et
+« sans motif » quand il est nu ; klassifiziereSortie lit ce statut AVANT
+le code de sortie. KETTE : la serie a desormais sa branche BLOCKED, qui
+pose le drapeau du Bureau AVEC LE MOTIF et le journal du worker, fait
+croitre l'attente sur les paliers existants 5/15/45 sans en inventer un
+nouveau, et laisse la ronde continuer seule. Banc v10.moteur 16/16, avec
+le rouge-avant mesure sur les deux etages.
+
+CE QUI N'A PAS ETE TRANCHE. Quand un Revier ne peut pas etre juge a
+l'ecran, la serie doit-elle insister sur lui ou passer au suivant en
+nommant ce qu'elle laisse ? C'est une question de doctrine, elle ne se
+tranche pas dans un tick : Q18 est posee, chiffree, garde vert
+(FRAGEN: 1 question, 0 faute). Le prix est mesure en ticks pour la
+branche (a) et en couverture de rubriques pour la branche (b), avec
+l'aveu date de ce qui manque a chacune.
+
+R01 N'A DONC PAS AVANCE, et le registre ne dit pas le contraire : aucune
+rubrique n'est declaree jouee, aucun verdict n'est ecrit sur une preuve
+de machine. Le tick sort sur BLOCKED, avec son motif.

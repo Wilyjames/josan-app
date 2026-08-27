@@ -88,6 +88,21 @@ describe("v10 · moteur UNIT — les decisions pures", () => {
   it("⑥ la sortie d'un worker est classee, jamais devinee — et l'attente croit puis plafonne", () => {
     expect(klassifiziereSortie({ code: 0, ausgabe: "MOTEUR_STATUS: OK n363 corrige" }).klasse).toBe("OK");
     expect(klassifiziereSortie({ code: 1, ausgabe: "x", stopGesetzt: true }).klasse).toBe("STOP");
+    // n363 : le worker qui se declare BLOQUE sort PROPREMENT (code 0). Sans
+    // cette lecture, le code 0 seul disait « OK », la serie remettait le meme
+    // dossier bloque au worker suivant, et le moteur tournait en rond 24 h/24.
+    const b = klassifiziereSortie({ code: 0, ausgabe: `je sors.
+MOTEUR_STATUS: BLOCKED pas de session v10, aucun ecran authentifie` });
+    expect(b.klasse).toBe("BLOCKED");
+    expect(b.grund).toBe("pas de session v10, aucun ecran authentifie");
+    // le motif est OBLIGATOIRE dans le fait, jamais invente : un status nu
+    // reste BLOQUE, et le drapeau le dira sans motif plutot que de mentir.
+    expect(klassifiziereSortie({ code: 0, ausgabe: "MOTEUR_STATUS: BLOCKED" }).grund).toBe("sans motif");
+    // le CONTRAT lui-meme cite la ligne (« ou MOTEUR_STATUS: BLOCKED <motif> »)
+    // et le worker peut la reciter : seule une ligne qui COMMENCE par le
+    // status compte, et c'est la DERNIERE qui fait foi.
+    expect(klassifiziereSortie({ code: 0, ausgabe: `   ou MOTEUR_STATUS: BLOCKED <motif>
+MOTEUR_STATUS: OK rien a signaler` }).klasse).toBe("OK");
     expect(klassifiziereSortie({ code: 1, ausgabe: "usage limit reached, resets at 9pm" }).klasse).toBe("LIMIT");
     expect(klassifiziereSortie({ code: 1, ausgabe: "Error: not logged in" }).klasse).toBe("JETON");
     expect(klassifiziereSortie({ code: 1, ausgabe: "boum" }).klasse).toBe("FEHLER");
@@ -163,6 +178,11 @@ describe("v10 · moteur KETTE — les pieces sont reellement cablees", () => {
     expect(serie).toContain('"schleuse-nimm" @("D", "serie")');
     expect(serie).toContain("JOSAN-MOTEUR-BESOIN-DE-TOI");
     expect(serie).toContain("SetThreadExecutionState");
+    // n363 : la classe BLOCKED existe dans logik.mjs — elle doit avoir son
+    // DECLENCHEUR ici. Un worker bloque pose le drapeau AVEC SON MOTIF ;
+    // sans cette branche, la regle serait juste et personne ne l'appellerait.
+    expect(serie, "la serie traite la classe BLOCKED").toContain('"BLOCKED" {');
+    expect(serie, "le motif du blocage part sur le drapeau").toContain("$klasse.grund");
   });
 
   it("⑭ l'installation est le geste de Wilfrid, la tache est IgnoreNew", () => {

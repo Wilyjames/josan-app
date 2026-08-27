@@ -98,11 +98,31 @@ export function naechsteArbeit({ konstate = [], deriven = [], urteileFaellig = [
 //  puis plafonne — un echec repete est un fait a regarder, pas a marteler.
 export const FEHLER_STUFEN_MIN = [5, 15, 45];
 
+// Lit la ligne de statut du worker : la DERNIERE ligne qui commence par
+// AUTOPILOT_STATUS ou MOTEUR_STATUS. Rend { status, grund } — le motif tel
+// qu'il est ecrit, jamais invente : un statut nu rend « sans motif ».
+export function deuteStatusZeile(ausgabe = "") {
+  const rx = /^\s*(?:AUTOPILOT|MOTEUR)_STATUS[^\S\r\n]*:?[^\S\r\n]*(OK|BLOCKED)\b(.*)$/gim;
+  let trouve = null, m;
+  while ((m = rx.exec(ausgabe))) trouve = m;
+  if (!trouve) return { status: null, grund: "" };
+  return { status: trouve[1].toUpperCase(), grund: (trouve[2] || "").trim() || "sans motif" };
+}
+
 export function klassifiziereSortie({ code, ausgabe = "", stopGesetzt = false }) {
   if (stopGesetzt) return { klasse: "STOP" };
   const lim = deuteLimit(ausgabe);
   if (lim.limit) return { klasse: "LIMIT", wiederUm: lim.wiederUm };
-  if (/AUTOPILOT_STATUS.*OK|MOTEUR_STATUS.*OK/i.test(ausgabe) || code === 0) return { klasse: "OK" };
+  // n363 : la LIGNE DE STATUT est lue avant le code de sortie. Un worker
+  // bloque sort proprement (code 0) : sans cette lecture, le code 0 seul
+  // disait « OK », la serie remettait le meme dossier bloque au worker
+  // suivant, et le moteur tournait en rond 24 h/24 sans que rien n'avance.
+  // Seule une ligne qui COMMENCE par le statut compte (le contrat lui-meme
+  // cite « ou MOTEUR_STATUS: BLOCKED <motif> », un worker peut le reciter),
+  // et c'est la DERNIERE qui fait foi.
+  const statut = deuteStatusZeile(ausgabe);
+  if (statut.status === "BLOCKED") return { klasse: "BLOCKED", grund: statut.grund };
+  if (statut.status === "OK" || code === 0) return { klasse: "OK" };
   if (/invalid api key|not logged in|authentication|token expired/i.test(ausgabe))
     return { klasse: "JETON", grund: "le jeton CLI est mort — drapeau sur le Bureau, reprise a la reconnexion" };
   return { klasse: "FEHLER" };
