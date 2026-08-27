@@ -2201,3 +2201,65 @@ LECON, MEME FAMILLE QUE TEST 48 : une sonde qui ECRIT un champ REEL
 (pas un compte a jeter) doit toujours se demander ce qu elle laisse
 derriere elle, meme quand son propre banc est vert -- le defaut ne
 vivait pas dans son verdict, il vivait dans son voisinage.
+
+## 27.08 soir -- A6 (LA REPETITION) fermee : le double clic et le F5 ne
+## cassent rien
+
+Tick suivant, R01, apres l adoption d une session encore vivante (jeton
+verifie a 22:47:43Z). La batterie A2 et A5 etaient closes ; A6 (LA
+REPETITION) restait entierement a jouer, definition verbatim du Revier :
+<< Double clic sur l export (un seul fichier), F5 en pleine Klaerung
+(aucune perte, aucune double ecriture), double clic sur la cloture. >>
+
+Sonde neuve et committee : scripts/v10/schirm/proben/lohn-repetition.schirm.mjs.
+Rejouee deux fois de suite en PRODUKTION : VERT 22/22 puis VERT 10/10 (le
+second lauf prend le chemin court << deja terminal >>, meme doctrine que
+TEST43 et TEST51 -- une sonde REJOUABLE lit l etat avant de poser un
+nouveau semis, jamais ne le recree en aveugle).
+
+TROIS BORDS, TROIS TRAITEMENTS.
+
+UN, LE DOUBLE CLIC SUR L EXPORT. Le geste est un VRAI double clic -- deux
+.click() synchrones dans le meme appel page.evaluate, sans await entre
+les deux, pour eviter qu un clic isole suivi d une attente ne passe pour
+un double clic. Sur le bouton CSV du module Lohn-Monat : deux toasts
+<< Lohn-CSV exportiert >>, aucune erreur, et surtout le recapitulatif du
+mois (ligne Summe, 9 colonnes) est rigoureusement IDENTIQUE avant et
+apres, au centime (1135,02 EUR d Auszahlung des deux cotes). Un export
+est une LECTURE : un double export ne peut rien ecrire deux fois si l
+app est correcte, et c est exactement ce qui a ete mesure.
+
+DEUX, LE F5 EN PLEINE KLAERUNG -- le bord le plus expose de la batterie,
+celui qui aurait pu perdre une saisie ou en dupliquer une. Un second
+Fall de Klaerung a ete pose (marqueur P-R01-A6-KLAERUNG-F5, distinct de
+celui de TEST51 pour ne jamais toucher sa carte, sur P-R01-TEILZEIT80),
+mene jusqu au statut << Frage gesendet >>, PUIS un rechargement franc de
+la page (page.reload -- l equivalent programmatique d un F5). Mesure
+apres coup : AUCUNE PERTE (la carte porte encore << Frage gesendet >> et
+la question elle-meme, pas retombee a << Klaerung erforderlich >>, pas
+avancee toute seule) et AUCUNE DOUBLE ECRITURE (une seule carte porte ce
+marqueur -- compte verifie par selecteur, pas suppose). Le cas a ensuite
+ete referme jusqu a << fuer Lohn freigegeben >> avant la fin du lauf,
+meme discipline que TEST51 : rien laisse en suspens sur un compte
+P-R01-*.
+
+TROIS, LE DOUBLE CLIC SUR LA CLOTURE -- JAMAIS EXERCE EN REEL, et ce n
+est pas un oubli. Fermer le mois en cours est une action financiere qui
+touche la paie de tous les Mitarbeiter reels : exactement l un des deux
+interdits definitifs du contrat du worker (<< jamais l argent... touches
+>>). La cloture comme DROIT (fenetres, qui peut, la reouverture avec sa
+trace) appartient a la frontiere R5, deja nommee par TEST53 pour la meme
+raison -- ce dossier ne fait que LIRE ce que R5 etablit. La sonde s est
+donc bornee a verifier, en LECTURE SEULE, que le panneau MONATSABSCHLUSS
+ne porte QU UN SEUL bouton de cloture (aucun doublon de RENDU, ce qui
+aurait ete, lui, un fait mesurable sans jamais cliquer dessus) -- un seul
+<< Trotzdem schliessen >> trouve.
+
+AUCUN DEFAUT TROUVE sur les trois bords. A6 EST DONC FERMEE.
+
+RESTE A JOUER POUR R01 : A1 (branche authentifiee, structurellement
+bloquee -- droleListe() replie sur un seul role faute de
+profiles.droles multiples, en ajouter releverait des DROITS, interdit
+au moteur), A3-A4 (deja lus, rien a corriger), A7 a A15, le transversal
+du lieu, puis deux passages sans defaut neuf avant que R01 puisse
+pretendre a SEC.

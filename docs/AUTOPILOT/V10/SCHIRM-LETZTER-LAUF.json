@@ -1,11 +1,11 @@
 {
-  "joue_le": "2026-08-27T20:40:46.165Z",
+  "joue_le": "2026-08-27T20:48:34.288Z",
   "base": "https://josan-cockpit.de",
   "mode": "PRODUKTION",
   "sondes": [
     {
-      "nom": "lohn-funktionen-katalog",
-      "origine": "R01 · TEST 44 (CODES DES FONCTIONS)",
+      "nom": "lohn-repetition",
+      "origine": "R01 · A6 (LA REPETITION)",
       "verdict": "VERT",
       "assertions": [
         {
@@ -14,507 +14,104 @@
         },
         {
           "ok": true,
-          "phrase": "la section STUNDENLÖHNE JE MITARBEITER & FUNKTION est rendue"
+          "phrase": "l'écran « Lohn (automatisch) » se rend"
         },
         {
           "ok": true,
-          "phrase": "FUNKTIONSZUSATZ : les 13 codes+kuerzel, dans l'ordre, correspondent au catalogue source (lu: [{\"code\":\"100\",\"kuerzel\":\"SI\",\"title\":\"100 SI\"},{\"code\":\"150\",\"kuerzel\":\"SA\",\"title\":\"150 SA\"},{\"code\":\"175\",\"kuerzel\":\"SA W\",\"title\":\"175 SA W\"},{\"code\":\"200\",\"kuerzel\":\"ARB\",\"title\":\"200 ARB\"},{\"code\":\"225\",\"kuerzel\":\"ARB W\",\"title\":\"225 ARB W\"},{\"code\":\"250\",\"kuerzel\":\"BE\",\"title\":\"250 BE\"},{\"code\":\"275\",\"kuerzel\":\"MO LF\",\"title\":\"275 MO LF\"},{\"code\":\"300\",\"kuerzel\":\"SAS\",\"title\":\"300 SAS\"},{\"code\":\"325\",\"kuerzel\":\"BÜP\",\"title\":\"325 BÜP\"},{\"code\":\"350\",\"kuerzel\":\"HBÜP\",\"title\":\"350 HBÜP\"},{\"code\":\"375\",\"kuerzel\":\"HIB\",\"title\":\"375 HIB\"},{\"code\":\"400\",\"kuerzel\":\"ATWS B\",\"title\":\"400 ATWS B\"},{\"code\":\"425\",\"kuerzel\":\"WS HFE\",\"title\":\"425 WS HFE\"}])"
+          "phrase": "le récapitulatif du mois se lit avant le double clic"
         },
         {
           "ok": true,
-          "phrase": "STUNDENLÖHNE JE MITARBEITER : les 13 codes+kuerzel, dans l'ordre, correspondent au catalogue source (lu: [{\"code\":\"100\",\"kuerzel\":\"SI\",\"title\":\"100 SI\"},{\"code\":\"150\",\"kuerzel\":\"SA\",\"title\":\"150 SA\"},{\"code\":\"175\",\"kuerzel\":\"SA W\",\"title\":\"175 SA W\"},{\"code\":\"200\",\"kuerzel\":\"ARB\",\"title\":\"200 ARB\"},{\"code\":\"225\",\"kuerzel\":\"ARB W\",\"title\":\"225 ARB W\"},{\"code\":\"250\",\"kuerzel\":\"BE\",\"title\":\"250 BE\"},{\"code\":\"275\",\"kuerzel\":\"MO LF\",\"title\":\"275 MO LF\"},{\"code\":\"300\",\"kuerzel\":\"SAS\",\"title\":\"300 SAS\"},{\"code\":\"325\",\"kuerzel\":\"BÜP\",\"title\":\"325 BÜP\"},{\"code\":\"350\",\"kuerzel\":\"HBÜP\",\"title\":\"350 HBÜP\"},{\"code\":\"375\",\"kuerzel\":\"HIB\",\"title\":\"375 HIB\"},{\"code\":\"400\",\"kuerzel\":\"ATWS B\",\"title\":\"400 ATWS B\"},{\"code\":\"425\",\"kuerzel\":\"WS HFE\",\"title\":\"425 WS HFE\"}])"
+          "phrase": "le bouton « CSV » se double-clique (deux .click() synchrones, sans attente entre les deux)"
         },
         {
           "ok": true,
-          "phrase": "SON TARIF : les 13 cellules AUSGANGSWERT se lisent, chacune vide ou numérique (lu: [{\"valeur\":\"\",\"placeholder\":\"0\"},{\"valeur\":\"\",\"placeholder\":\"0\"},{\"valeur\":\"\",\"placeholder\":\"0\"},{\"valeur\":\"\",\"placeholder\":\"0\"},{\"valeur\":\"\",\"placeholder\":\"0\"},{\"valeur\":\"\",\"placeholder\":\"0\"},{\"valeur\":\"\",\"placeholder\":\"0\"},{\"valeur\":\"\",\"placeholder\":\"0\"},{\"valeur\":\"\",\"placeholder\":\"0\"},{\"valeur\":\"\",\"placeholder\":\"0\"},{\"valeur\":\"\",\"placeholder\":\"0\"},{\"valeur\":\"\",\"placeholder\":\"0\"},{\"valeur\":\"\",\"placeholder\":\"0\"}])"
+          "phrase": "aucun des toasts affichés après le double clic n'est une erreur — lu [{\"texte\":\"Lohn-CSV exportiert\",\"type\":\"toast ok\"},{\"texte\":\"Lohn-CSV exportiert\",\"type\":\"toast ok\"}]"
         },
         {
           "ok": true,
-          "phrase": "P-R01-GERING36 : les 13 cellules de fonction existent (lu: 0 manquante(s))"
+          "phrase": "un export est une LECTURE : le récapitulatif du mois est IDENTIQUE avant et après le double clic — lu avant=[\"Summe\",\"8\",\"56:30\",\"598,00 €\",\"–\",\"1142,00 €\",\"−6,98 €\",\"1135,02 €\",\"\"] après=[\"Summe\",\"8\",\"56:30\",\"598,00 €\",\"–\",\"1142,00 €\",\"−6,98 €\",\"1135,02 €\",\"\"]"
         },
         {
           "ok": true,
-          "phrase": "P-R01-GERING36 : aucun taux explicite sur aucun des 13 codes (témoin d'héritage pur, lu: [\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"])"
+          "phrase": "l'onglet Klärung se rend, avant de poser le cas de ce bord"
         },
         {
           "ok": true,
-          "phrase": "SON EFFET SUR LA PAIE, pour les 13 codes : Grundlohn ± Zusatz = placeholder, cohérent partout (échecs: [])"
+          "phrase": "rejeu : le cas du marqueur P-R01-A6-KLAERUNG-F5 est déjà terminal (posé par un lauf antérieur) — le bord F5 n'est pas rejoué, seul l'état final est revérifié"
         },
         {
           "ok": true,
-          "phrase": "l'onglet Nachweis (Lohn automatisch) se rend"
+          "phrase": "une SEULE carte porte ce marqueur, même après plusieurs lauf de cette sonde (aucune double écriture accumulée) — lu 1"
         },
         {
           "ok": true,
-          "phrase": "SON LIBELLÉ : le damier du Nachweis (P-R01-VOLLZEIT) porte le NOM COMPLET des 13 fonctions, dans l'ordre (lu: [{\"code\":\"100\",\"kuerzel\":\"SI\",\"name\":\"Sicherungsposten\"},{\"code\":\"150\",\"kuerzel\":\"SA\",\"name\":\"Sakra\"},{\"code\":\"175\",\"kuerzel\":\"SA W\",\"name\":\"Sakra Weiche\"},{\"code\":\"200\",\"kuerzel\":\"ARB\",\"name\":\"Arbeiter\"},{\"code\":\"225\",\"kuerzel\":\"ARB W\",\"name\":\"Arbeiter Weiche\"},{\"code\":\"250\",\"kuerzel\":\"BE\",\"name\":\"Bahnerder\"},{\"code\":\"275\",\"kuerzel\":\"MO LF\",\"name\":\"Monteur / Lokführer\"},{\"code\":\"300\",\"kuerzel\":\"SAS\",\"name\":\"Sakra Selbstsicherung\"},{\"code\":\"325\",\"kuerzel\":\"BÜP\",\"name\":\"Bahnübergangsposten\"},{\"code\":\"350\",\"kuerzel\":\"HBÜP\",\"name\":\"Hilfs-Bahnübergangsposten\"},{\"code\":\"375\",\"kuerzel\":\"HIB\",\"name\":\"Hilfsbediener\"},{\"code\":\"400\",\"kuerzel\":\"ATWS B\",\"name\":\"ATWS-Bediener\"},{\"code\":\"425\",\"kuerzel\":\"WS HFE\",\"name\":\"Weichenschließer / HFE\"}])"
+          "phrase": "le panneau MONATSABSCHLUSS ne porte QU'UN SEUL bouton de clôture (aucun doublon de rendu) — jamais cliqué par cette sonde, action financière réelle hors périmètre R01 (même doctrine que TEST 53) — lu boutons=[\"10 offen →\",\"14 offen →\",\"🔒 Trotzdem schließen\"]"
         }
       ],
       "mesures": {
-        "header_funktionszusatz": [
+        "recap_avant_double_export": {
+          "monat": "August 2026",
+          "tds": [
+            "Summe",
+            "8",
+            "56:30",
+            "598,00 €",
+            "–",
+            "1142,00 €",
+            "−6,98 €",
+            "1135,02 €",
+            ""
+          ]
+        },
+        "toasts_apres_double_export": [
           {
-            "code": "100",
-            "kuerzel": "SI",
-            "title": "100 SI"
+            "texte": "Lohn-CSV exportiert",
+            "type": "toast ok"
           },
           {
-            "code": "150",
-            "kuerzel": "SA",
-            "title": "150 SA"
-          },
-          {
-            "code": "175",
-            "kuerzel": "SA W",
-            "title": "175 SA W"
-          },
-          {
-            "code": "200",
-            "kuerzel": "ARB",
-            "title": "200 ARB"
-          },
-          {
-            "code": "225",
-            "kuerzel": "ARB W",
-            "title": "225 ARB W"
-          },
-          {
-            "code": "250",
-            "kuerzel": "BE",
-            "title": "250 BE"
-          },
-          {
-            "code": "275",
-            "kuerzel": "MO LF",
-            "title": "275 MO LF"
-          },
-          {
-            "code": "300",
-            "kuerzel": "SAS",
-            "title": "300 SAS"
-          },
-          {
-            "code": "325",
-            "kuerzel": "BÜP",
-            "title": "325 BÜP"
-          },
-          {
-            "code": "350",
-            "kuerzel": "HBÜP",
-            "title": "350 HBÜP"
-          },
-          {
-            "code": "375",
-            "kuerzel": "HIB",
-            "title": "375 HIB"
-          },
-          {
-            "code": "400",
-            "kuerzel": "ATWS B",
-            "title": "400 ATWS B"
-          },
-          {
-            "code": "425",
-            "kuerzel": "WS HFE",
-            "title": "425 WS HFE"
+            "texte": "Lohn-CSV exportiert",
+            "type": "toast ok"
           }
         ],
-        "header_stundenloehne": [
-          {
-            "code": "100",
-            "kuerzel": "SI",
-            "title": "100 SI"
-          },
-          {
-            "code": "150",
-            "kuerzel": "SA",
-            "title": "150 SA"
-          },
-          {
-            "code": "175",
-            "kuerzel": "SA W",
-            "title": "175 SA W"
-          },
-          {
-            "code": "200",
-            "kuerzel": "ARB",
-            "title": "200 ARB"
-          },
-          {
-            "code": "225",
-            "kuerzel": "ARB W",
-            "title": "225 ARB W"
-          },
-          {
-            "code": "250",
-            "kuerzel": "BE",
-            "title": "250 BE"
-          },
-          {
-            "code": "275",
-            "kuerzel": "MO LF",
-            "title": "275 MO LF"
-          },
-          {
-            "code": "300",
-            "kuerzel": "SAS",
-            "title": "300 SAS"
-          },
-          {
-            "code": "325",
-            "kuerzel": "BÜP",
-            "title": "325 BÜP"
-          },
-          {
-            "code": "350",
-            "kuerzel": "HBÜP",
-            "title": "350 HBÜP"
-          },
-          {
-            "code": "375",
-            "kuerzel": "HIB",
-            "title": "375 HIB"
-          },
-          {
-            "code": "400",
-            "kuerzel": "ATWS B",
-            "title": "400 ATWS B"
-          },
-          {
-            "code": "425",
-            "kuerzel": "WS HFE",
-            "title": "425 WS HFE"
-          }
-        ],
-        "ausgangswerte_13_codes": [
-          {
-            "valeur": "",
-            "placeholder": "0"
-          },
-          {
-            "valeur": "",
-            "placeholder": "0"
-          },
-          {
-            "valeur": "",
-            "placeholder": "0"
-          },
-          {
-            "valeur": "",
-            "placeholder": "0"
-          },
-          {
-            "valeur": "",
-            "placeholder": "0"
-          },
-          {
-            "valeur": "",
-            "placeholder": "0"
-          },
-          {
-            "valeur": "",
-            "placeholder": "0"
-          },
-          {
-            "valeur": "",
-            "placeholder": "0"
-          },
-          {
-            "valeur": "",
-            "placeholder": "0"
-          },
-          {
-            "valeur": "",
-            "placeholder": "0"
-          },
-          {
-            "valeur": "",
-            "placeholder": "0"
-          },
-          {
-            "valeur": "",
-            "placeholder": "0"
-          },
-          {
-            "valeur": "",
-            "placeholder": "0"
-          }
-        ],
-        "effet_paie_13_codes_temoin": [
-          {
-            "code": "100",
-            "std": "18",
-            "valeur": "",
-            "placeholder": "18",
-            "title": "18 € + 0 € = 18 €/h"
-          },
-          {
-            "code": "150",
-            "std": "18",
-            "valeur": "",
-            "placeholder": "18",
-            "title": "18 € + 0 € = 18 €/h"
-          },
-          {
-            "code": "175",
-            "std": "18",
-            "valeur": "",
-            "placeholder": "18",
-            "title": "18 € + 0 € = 18 €/h"
-          },
-          {
-            "code": "200",
-            "std": "18",
-            "valeur": "",
-            "placeholder": "18",
-            "title": "18 € + 0 € = 18 €/h"
-          },
-          {
-            "code": "225",
-            "std": "18",
-            "valeur": "",
-            "placeholder": "18",
-            "title": "18 € + 0 € = 18 €/h"
-          },
-          {
-            "code": "250",
-            "std": "18",
-            "valeur": "",
-            "placeholder": "18",
-            "title": "18 € + 0 € = 18 €/h"
-          },
-          {
-            "code": "275",
-            "std": "18",
-            "valeur": "",
-            "placeholder": "18",
-            "title": "18 € + 0 € = 18 €/h"
-          },
-          {
-            "code": "300",
-            "std": "18",
-            "valeur": "",
-            "placeholder": "18",
-            "title": "18 € + 0 € = 18 €/h"
-          },
-          {
-            "code": "325",
-            "std": "18",
-            "valeur": "",
-            "placeholder": "18",
-            "title": "18 € + 0 € = 18 €/h"
-          },
-          {
-            "code": "350",
-            "std": "18",
-            "valeur": "",
-            "placeholder": "18",
-            "title": "18 € + 0 € = 18 €/h"
-          },
-          {
-            "code": "375",
-            "std": "18",
-            "valeur": "",
-            "placeholder": "18",
-            "title": "18 € + 0 € = 18 €/h"
-          },
-          {
-            "code": "400",
-            "std": "18",
-            "valeur": "",
-            "placeholder": "18",
-            "title": "18 € + 0 € = 18 €/h"
-          },
-          {
-            "code": "425",
-            "std": "18",
-            "valeur": "",
-            "placeholder": "18",
-            "title": "18 € + 0 € = 18 €/h"
-          }
-        ],
-        "coherence_calcul_13_codes": [
-          {
-            "code": "100",
-            "ok": true,
-            "base": 18,
-            "zu": 0,
-            "total": 18,
-            "placeholder": "18"
-          },
-          {
-            "code": "150",
-            "ok": true,
-            "base": 18,
-            "zu": 0,
-            "total": 18,
-            "placeholder": "18"
-          },
-          {
-            "code": "175",
-            "ok": true,
-            "base": 18,
-            "zu": 0,
-            "total": 18,
-            "placeholder": "18"
-          },
-          {
-            "code": "200",
-            "ok": true,
-            "base": 18,
-            "zu": 0,
-            "total": 18,
-            "placeholder": "18"
-          },
-          {
-            "code": "225",
-            "ok": true,
-            "base": 18,
-            "zu": 0,
-            "total": 18,
-            "placeholder": "18"
-          },
-          {
-            "code": "250",
-            "ok": true,
-            "base": 18,
-            "zu": 0,
-            "total": 18,
-            "placeholder": "18"
-          },
-          {
-            "code": "275",
-            "ok": true,
-            "base": 18,
-            "zu": 0,
-            "total": 18,
-            "placeholder": "18"
-          },
-          {
-            "code": "300",
-            "ok": true,
-            "base": 18,
-            "zu": 0,
-            "total": 18,
-            "placeholder": "18"
-          },
-          {
-            "code": "325",
-            "ok": true,
-            "base": 18,
-            "zu": 0,
-            "total": 18,
-            "placeholder": "18"
-          },
-          {
-            "code": "350",
-            "ok": true,
-            "base": 18,
-            "zu": 0,
-            "total": 18,
-            "placeholder": "18"
-          },
-          {
-            "code": "375",
-            "ok": true,
-            "base": 18,
-            "zu": 0,
-            "total": 18,
-            "placeholder": "18"
-          },
-          {
-            "code": "400",
-            "ok": true,
-            "base": 18,
-            "zu": 0,
-            "total": 18,
-            "placeholder": "18"
-          },
-          {
-            "code": "425",
-            "ok": true,
-            "base": 18,
-            "zu": 0,
-            "total": 18,
-            "placeholder": "18"
-          }
-        ],
-        "damier_nachweis_13_codes": [
-          {
-            "code": "100",
-            "kuerzel": "SI",
-            "name": "Sicherungsposten"
-          },
-          {
-            "code": "150",
-            "kuerzel": "SA",
-            "name": "Sakra"
-          },
-          {
-            "code": "175",
-            "kuerzel": "SA W",
-            "name": "Sakra Weiche"
-          },
-          {
-            "code": "200",
-            "kuerzel": "ARB",
-            "name": "Arbeiter"
-          },
-          {
-            "code": "225",
-            "kuerzel": "ARB W",
-            "name": "Arbeiter Weiche"
-          },
-          {
-            "code": "250",
-            "kuerzel": "BE",
-            "name": "Bahnerder"
-          },
-          {
-            "code": "275",
-            "kuerzel": "MO LF",
-            "name": "Monteur / Lokführer"
-          },
-          {
-            "code": "300",
-            "kuerzel": "SAS",
-            "name": "Sakra Selbstsicherung"
-          },
-          {
-            "code": "325",
-            "kuerzel": "BÜP",
-            "name": "Bahnübergangsposten"
-          },
-          {
-            "code": "350",
-            "kuerzel": "HBÜP",
-            "name": "Hilfs-Bahnübergangsposten"
-          },
-          {
-            "code": "375",
-            "kuerzel": "HIB",
-            "name": "Hilfsbediener"
-          },
-          {
-            "code": "400",
-            "kuerzel": "ATWS B",
-            "name": "ATWS-Bediener"
-          },
-          {
-            "code": "425",
-            "kuerzel": "WS HFE",
-            "name": "Weichenschließer / HFE"
-          }
-        ]
+        "recap_apres_double_export": {
+          "monat": "August 2026",
+          "tds": [
+            "Summe",
+            "8",
+            "56:30",
+            "598,00 €",
+            "–",
+            "1142,00 €",
+            "−6,98 €",
+            "1135,02 €",
+            ""
+          ]
+        },
+        "f5_dejavu_terminal": {
+          "status": "für Lohn freigegeben",
+          "frage": "❓ F5 pendant Klärung (A6) : la question tient-elle après un rechargement franc ?",
+          "antwort": "💬 Ja, rien perdu — carte relue identique après F5, prise en compte par l'Einsatzleitung. — Lohnbuchhaltung, 27.08.2026, 22:48",
+          "entscheidung": "✔ Confirmé par Einsatzleitung après reload — aucune perte, aucune double écriture. — Lohnbüro, 27.08.2026, 22:48"
+        },
+        "abschluss_boutons": {
+          "boutons": [
+            "10 offen →",
+            "14 offen →",
+            "🔒 Trotzdem schließen"
+          ]
+        }
       },
       "console_erreurs": []
     }
   ],
   "verdict": "VERT",
   "sitzung": "VIVANTE",
-  "profil": "C:/Users/wilfr/JosanV10/profil",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil",
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
-    "echeance": "2026-08-27T20:43:44.000Z",
+    "echeance": "2026-08-27T21:47:43.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
