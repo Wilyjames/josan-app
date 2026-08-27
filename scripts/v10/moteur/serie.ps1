@@ -90,11 +90,28 @@ function MoteurCli([string]$geste, [string[]]$args2, [string]$stdinText) {
   return @{ code = $LASTEXITCODE; out = ($out | Out-String).Trim() }
 }
 
+# TROU 3 (mesure du 27.08 12:34 : DEUX series vivantes a la fois, la
+# Nutzung bruleee en double). La tache est IgnoreNew, mais quand la
+# premiere serie dort dans un WaitForExit de 75 min, Windows ne la voit
+# pas "en cours" au sens de l instance, et un declenchement manuel + un
+# declenchement planifie ont pu naitre ensemble. Un MUTEX nomme tranche :
+# une seule serie vit, jamais deux. Celle qui arrive en second se couche.
+$mutexNeu = $false
+$mutex = New-Object System.Threading.Mutex($true, "Global\JosanMoteurV10Serie", [ref]$mutexNeu)
+if (-not $mutexNeu) {
+  Log "SERIE: une autre serie vit deja (mutex tenu) - ce demarrage se couche."
+  exit 0
+}
+
 Log "SERIE: demarrage (pid $PID). STOP: $Stop"
+# TROU 1 (meme mesure) : le STOP DOIT etre lu AVANT de reprendre le verrou
+# et de lancer quoi que ce soit. Sans cela, une serie relevee juste apres
+# un STOP lancait un tick de 33 min avant de revoir la condition.
+if (Test-Path $Stop) { Log "STOP present au demarrage - la serie se couche sans rien lancer."; $mutex.ReleaseMutex(); exit 0 }
 # Lecon payee a la premiere heure de vie : une serie abattue en plein tick
 # laisse SON verrou D derriere elle, et la suivante attendait 90 minutes
-# le verdict d'orphelin. Or la tache est IgnoreNew : il n'existe JAMAIS
-# deux series - celle qui demarre reprend donc le verrou a son propre nom.
+# le verdict d'orphelin. Le mutex garantit l unicite : reprendre le verrou
+# a son propre nom est donc sur.
 MoteurCli "schleuse-gib" @("D", "serie") $null | Out-Null
 $fehlerFolge = 0
 
@@ -141,11 +158,24 @@ while ($true) {
     $psi = "Get-Content '$pTmp' -Raw | & '$cli' -p --model claude-opus-5 --dangerously-skip-permissions *>> '$ausLog'"
     $proc = Start-Process -FilePath "powershell" -ArgumentList "-NoProfile", "-Command", $psi `
       -WorkingDirectory $Repo -WindowStyle Hidden -PassThru
-    $fertig = $proc.WaitForExit(75 * 60 * 1000)
-    if (-not $fertig) {
-      Log "TIMEOUT 75 min - worker abattu, le suivant ADOPTE (lecon 3/4)."
+    # TROU 2 : on n attend PAS 75 min en aveugle. On surveille le STOP
+    # toutes les 5 s - pose pendant un tick, il abat le worker en cours
+    # (le STOP couche TOUT, y compris ce qui tourne, pas seulement la
+    # prochaine iteration). Le timeout dur de 75 min reste la borne.
+    $limite = (Get-Date).AddMinutes(75)
+    $stopVu = $false
+    while (-not $proc.HasExited) {
+      if (Test-Path $Stop) { $stopVu = $true; break }
+      if ((Get-Date) -gt $limite) { break }
+      Set-Content -Path $Herz -Value (Get-Date -Format o) -Encoding ascii
+      Start-Sleep -Seconds 5
+    }
+    if (-not $proc.HasExited) {
+      $motif = if ($stopVu) { "STOP pose pendant le tick" } else { "TIMEOUT 75 min" }
+      Log "$motif - worker abattu."
       & taskkill /PID $proc.Id /T /F 2>$null | Out-Null
     }
+    if ($stopVu) { MoteurCli "schleuse-gib" @("D", "serie") $null | Out-Null; Log "STOP - la serie se couche."; $mutex.ReleaseMutex(); exit 0 }
 
     $ausgabe = ""
     if (Test-Path $ausLog) { $ausgabe = (Get-Content $ausLog -Raw -ErrorAction SilentlyContinue | Select-Object -Last 1) }
@@ -203,4 +233,5 @@ while ($true) {
     MoteurCli "schleuse-gib" @("D", "serie") $null | Out-Null
   }
 }
+if ($mutex) { try { $mutex.ReleaseMutex() } catch {} }
 Log "SERIE: extinction propre."
