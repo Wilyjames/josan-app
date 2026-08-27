@@ -1,16 +1,21 @@
-# V10 · DIGEST (généré le 2026-08-27 03:18)
+# V10 · DIGEST (généré le 2026-08-27 03:30)
 
 L'état du chantier en une page, calculé, jamais tenu à la main.
 
 ÉTAT DES ORGANES : complétude VERTE (gardes G1/G4/G6/G7) · Porte
-VERTE (DEPLOY, 2026-08-27 03:13) · Œil VERT · SCHIRM VERT (PRODUKTION).
+VERTE (DEPLOY, 2026-08-27 03:27) · Œil VERT · SCHIRM VERT (PRODUKTION).
 
 DOSSIERS : 26/26 rédigés.
 
 PRÉ-PHASE CORRECTIONS : 21 lignes ouvertes héritées de la v6
-(détail : VORPHASE.md), plus l'ADOPTION du worker 88 : 1 fichiers
+(détail : VORPHASE.md), plus l'ADOPTION du worker 88 : 6 fichiers
 modifiés non commités dans l'arbre :
+  docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json
+  docs/AUTOPILOT/V10/PORTE-LETZTER-LAUF.json
+  docs/AUTOPILOT/V10/SCHIRM-LETZTER-LAUF.json
   docs/AUTOPILOT/V10/VORPHASE-STAND.json
+  src/i18n.auto.js
+  src/modules/ln/__tests__/n354-der-verlauf-sprach-nur-deutsch.test.js
 
 FICHIERS DE WILFRID, jamais touchés par le chantier : .claude/launch.json,
 package.json, package-lock.json, capacitor.config.json, la Stellungnahme.
