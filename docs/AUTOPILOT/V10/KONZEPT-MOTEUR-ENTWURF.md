@@ -1,7 +1,19 @@
-# KONZEPT DU MOTEUR D'EXECUTION V10. ENTWURF DU 27.08.2026.
+# KONZEPT DU MOTEUR D'EXECUTION V10. FIGE LE 27.08.2026.
 
-ETAT : BROUILLON, a elaborer AVEC Wilfrid. Rien de ce document n'est
-lance. Le STOP de la v6 reste pose. Ordre fondateur, verbatim :
+ETAT : FIGE. Elabore avec Wilfrid le 27.08 ; ses trois dernieres
+decisions, verbatim : « 1 neuf   2oui 3 le neccessaire ». C'est a dire :
+1. la session du navigateur des sondes est un PROFIL V10 NEUF, pose par
+   la fenetre de connexion (fenetre-anmeldung.mjs), jamais la session
+   du marathon ;
+2. la cadence proposee est ADOPTEE : les trois couloirs actifs en
+   permanence, la Porte toutes les deux heures, l'Oeil a chaque build
+   neuf ;
+3. le budget de la serie est LE NECESSAIRE : pas de plafond artificiel,
+   la limite d'usage LUE est la seule borne, et la serie reste un
+   worker a la fois.
+La construction du moteur suit ce document. Son INSTALLATION et son
+premier demarrage restent un geste de Wilfrid. Le STOP de la v6 reste
+pose jusqu'a ce geste. Ordre fondateur, verbatim :
 « le syteme d execution des test doit etre update et doit etre construit
 par rapport a l architecture de la v10..donc construit dabord totalement
 la v10 ..son moteur d execution on va elaborer le concept ensemble »,
