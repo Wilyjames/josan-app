@@ -1506,3 +1506,95 @@ exige de relire ce que la sonde précédente faisait vraiment (pas ce que
 son commentaire prétendait faire), et de vérifier chaque hypothèse
 d'affichage (mémoire, casse, pagination) plutôt que de les hériter par
 confiance.**
+
+---
+
+## 27.08.2026 · Le fait qu'on redécouvre, et la porte qui promet plus qu'elle ne mesure (jugement de K-0023)
+
+Tick de jugement sur n371 (la case Urlaub décochée sur les contrats
+non-Vollzeit). Trois choses ont été apprises, et deux ont été payées.
+
+**LA PREMIÈRE, ET LA PLUS CHÈRE : le fait n'était pas neuf.** K-0023
+écrivait « aucun registre antérieur ne mentionne un réglage volontaire
+de la grille Urlaub ». C'est faux : la campagne du 17.08 l'avait
+constaté, mesuré cellule par cellule, et **laissé en réserve pour
+Wilfrid**, en six endroits de `docs/TEST-ULTIME/` — jusqu'à la phrase
+« RÉSERVE (donnée, pas code) … Décision métier à Wilfrid : voulues (les
+garder) ou accidentelles ». Un tick de mesure et un tick de jugement
+ont été dépensés à redécouvrir une porte déjà ouverte, et un numéro de
+défaut a été consommé pour rien.
+
+La faute n'est pas au worker de mesure : **le contrat lui interdit de
+fouiller** (« Tu ne fouilles pas les registres : tu reçois »). Il a
+obéi. C'est l'INSTRUCTION qui taisait — elle servait l'entrée, les
+clauses et l'état des organes, jamais la mémoire des campagnes d'avant,
+alors que le Greffier lit déjà `RETEST-QUEUE.md` pour sa pré-phase.
+Corrigé sous n372 : le dossier porte désormais une section « CE QUE LES
+CAMPAGNES ANTÉRIEURES DISENT DÉJÀ DE CE FAIT », et la première ligne
+qu'elle sert pour n371 est précisément celle qui aurait arrêté K-0023.
+
+**LA RETENUE : quand un contrat interdit de chercher, il oblige à
+servir.** Toute règle qui dit au worker « tu reçois » crée, en face,
+une dette de l'instruction. Le jour où une source de vérité est ajoutée
+au dépôt sans être ajoutée au dossier, le worker devient
+structurellement ignorant — et il l'est poliment, en obéissant.
+
+**LA DEUXIÈME : « verdict production » ne mesurait pas la paie.** La
+Porte appelle SCHIRM sans `--profil`. Une sonde `braucht: "sitzung"`
+n'y rougit donc pas : elle est SAUTÉE, avec son motif, et le rapport
+reste VERT. Quatre des huit sondes sont aujourd'hui des sondes d'écran
+authentifié, et ce sont exactement celles de la paie. Elles n'ont jamais
+gardé une seule livraison. **Trois ticks du jour ont commité leur sonde
+en croyant armer la Porte.** Corrigé sous n373 — mais seulement la
+moitié : la marche NOMME désormais les quatre sondes qu'elle saute, et
+le rapport le porte. Brancher le profil, lui, fermerait la Porte sur
+n371, un écart déposé et réservé à Wilfrid ; c'est une question de
+doctrine, elle se pose (Q20) et ne se tranche pas.
+
+**LA RETENUE : un banc qui SAUTE est plus dangereux qu'un banc qui
+MANQUE.** Un banc absent se voit ; un banc sauté se lit « vert ». La
+règle qui en sort : toute marche qui peut sauter une preuve doit dire à
+voix haute ce qu'elle n'a pas mesuré, sinon son verdict est un mot plus
+grand que sa mesure — la famille du n368, revenue par une autre porte.
+Ironie utile : le premier jet de ce correctif imprimait quatre
+« undefined » (le champ se nomme `nom`, pas `sonde`). Un correctif sur
+les mots sans sujet qui, lui-même, ne nommait personne. Le banc le
+retient maintenant par une assertion.
+
+**LA TROISIÈME : une portée se compte avant de s'alarmer.** K-0023
+écrivait, à juste titre en règle, que « chaque salarié réel sous contrat
+non-Vollzeit ne reçoit AUCUN argent pour ses jours d'Urlaub ». Compté à
+l'écran : sur 75 Mitarbeiter, **67 ne portent aucune Vertragsart** — la
+grille ne les gouverne pas. Des huit qui en portent une, six sont des
+comptes de test P-R01-*, un est un vieux compte de test, et **un seul
+est un salarié réel**. Il n'a pris aucun jour, et son écran Urlaub dit
+Anspruch 12, genommen 0, Rest 12. La déviation ne retient donc aucun
+euro à personne aujourd'hui : c'est une arme chargée de douze jours sur
+une seule tête, pas une hémorragie. La règle et son sujet sont deux
+faits, et le second change la décision : Wilfrid peut trancher
+calmement, mais avant le premier jour que cette personne prendra.
+
+**LA RETENUE : la datation d'un fait sans auteur se trouve dans les
+sauvegardes, pas dans le journal.** Le 17.08 avait conclu « antérieures
+à la trace, auteur inconnaissable » et s'était arrêté là. La sauvegarde
+de la sortie d'usine (`backup:werksreset:latest`, 08.08 à 14:20:53 UTC)
+porte `app:stammdaten` avec dix-neuf champs, et `absenzRegeln` n'en fait
+pas partie : le plancher est là, net. Le plafond est la lecture du
+17.08. La fenêtre se ferme des deux côtés, et elle tombe entièrement
+dans l'angle mort du n226 — le témoin de cet écran n'existe que depuis
+le commit du 17.08 à 12:23. L'auteur n'est pas seulement inconnu : il
+est inconnaissable par construction, et cela se DÉMONTRE au lieu de se
+supposer.
+
+**LES CAPTURES DE CE TICK** (les jpeg ne sont jamais versionnes, ils
+vivent a la racine du depot) : `v10-n371-A-grille-sept-contrats-urlaub-
+decoche.jpeg` (les sept lignes ABWEICHEND face a Vollzeit au standard) ·
+`v10-n371-B-verlauf-absenz-deux-entrees-du-17-08.jpeg` (« absenz »,
+toutes periodes, archive incluse : 2 entrees, toutes deux sur Vollzeit /
+Krank) · `v10-n371-C-verlauf-urlaub-aucune-trace.jpeg` (« urlaub » : 29
+entrees, aucune regle d'absence) · `v10-n371-D-un-seul-reel-porte-un-
+contrat-non-vollzeit.jpeg` (les 75 Mitarbeiter et leur Vertragsart) ·
+`v10-n371-E-urlaubsanspruch-du-seul-reel-non-vollzeit.jpeg` (Anspruch
+12, genommen 0, Rest 12). L'etat chiffre de la sonde avant toute
+decision est archive, lui, dans le depot :
+`docs/AUTOPILOT/V10/SCHIRM-N371-DRITTER-REJEU.json`.

@@ -12,7 +12,8 @@
 //   P4  l'Œil : la matrice contre le référentiel, lois L1..L4 ;
 //   P5  SCHIRM en local : le ticket ;
 //   P6  SEULEMENT avec --deploy : deploy-guard puis wrangler deploy ;
-//   P7  après un déploiement : SCHIRM --produktion, le verdict.
+//   P7  après un déploiement : SCHIRM --produktion — sur les surfaces
+//       qu'il JOUE réellement, et il dit lesquelles il saute (n373).
 //
 //  Sans --deploy, la Porte s'arrête après P5 : « VERTE, prêt à
 //  déployer ». Elle n'invente aucun droit : elle exécute la discipline
@@ -23,7 +24,7 @@
 //    node scripts/v10/porte/porte.mjs --deploy    (contrôle puis envoi)
 // ============================================================
 import { spawnSync } from "node:child_process";
-import { writeFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, readFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -70,6 +71,46 @@ if (!mess.genommen) {
 if (mess.verwaist) console.log(`  (verrou orphelin repris : ${mess.grund})`);
 process.on("exit", () => { try { gib("MESS", "porte"); } catch { /* rien */ } });
 
+// ============================================================
+//  n373 (27.08) — « VERDICT PRODUCTION » ETAIT UN MOT PLUS GRAND QUE
+//  SA MESURE (la famille du n368 : un mot sans son sujet).
+//
+//  La Porte appelle SCHIRM sans --profil. Or une sonde `braucht:
+//  "sitzung"` sans profil ne rougit pas : elle est SAUTEE, avec son
+//  motif, et le rapport reste VERT. Au 27.08, quatre des huit sondes
+//  sont des sondes d'ecran authentifie — Nachweis, Lohn-Monat,
+//  Stundenloehne, Konditionen : TOUTE la paie. Elles n'ont jamais garde
+//  une seule livraison, et la marche s'appelait pourtant « verdict
+//  production ». Trois ticks du jour ont commite leur sonde en croyant
+//  armer la Porte.
+//
+//  Ce que ce correctif fait : il NOMME. La marche dit ce qu'elle a
+//  joue et ce qu'elle a saute, le rapport le porte, et personne ne lit
+//  plus « vert » pour « tout est mesure ». Ce qu'il ne fait PAS :
+//  brancher --profil. Le faire aujourd'hui ferait rougir la Porte sur
+//  n371 — un ecart DEPOSE, reserve a la decision de Wilfrid — et une
+//  question de doctrine se pose, elle ne se tranche pas : Q20.
+// ============================================================
+function schirmBefund(marche) {
+  let r;
+  try { r = JSON.parse(readFileSync(join(repo, "docs", "AUTOPILOT", "V10", "SCHIRM-LETZTER-LAUF.json"), "utf8")); }
+  catch { return; }
+  const saut = (r.sondes || []).filter((s) => s.verdict === "UEBERSPRUNGEN");
+  const joue = (r.sondes || []).length - saut.length;
+  const compte = { marche, mode: r.mode, gespielt: joue, uebersprungen: saut.map((s) => ({ sonde: s.nom, motif: s.motif })) };
+  rapport.schirm_befund = [...(rapport.schirm_befund || []), compte];
+  if (saut.length) {
+    console.log(`     ↳ ${joue} sonde(s) jouee(s), ${saut.length} SAUTEE(S) — cette marche ne mesure PAS :`);
+    // La sonde porte son nom sous `nom` (schirm.mjs) : `sonde` n'existe
+    // que dans le releve remonte au rapport ci-dessus. Le premier jet
+    // imprimait quatre « undefined » — un correctif sur les mots sans
+    // sujet qui, lui-meme, ne nommait personne.
+    for (const s of saut) console.log(`        · ${s.nom} — ${s.motif}`);
+  } else {
+    console.log(`     ↳ ${joue} sonde(s) jouee(s), aucune sautee.`);
+  }
+}
+
 const suite = [
   // Le périmètre du lint est le code LIVRÉ (src, scripts, fonctions
   // serveur) : les brouillons d'archive de la campagne v6 sous
@@ -79,7 +120,7 @@ const suite = [
   () => etape("P2 vitest (suite complète)", "npx", ["vitest", "run"]),
   () => etape("P3 build", "npm", ["run", "build"]),
   () => etape("P4 l'Œil (matrice vs référentiel)", "node", ["scripts/v10/oeil/oeil.mjs", "--serveur"]),
-  () => etape("P5 SCHIRM (ticket local)", "node", ["scripts/v10/schirm/schirm.mjs", "--serveur"]),
+  () => { const ok = etape("P5 SCHIRM (ticket local)", "node", ["scripts/v10/schirm/schirm.mjs", "--serveur"]); schirmBefund("P5"); return ok; },
 ];
 let vert = true;
 for (const s of suite) { if (!s()) { vert = false; break; } }
@@ -87,7 +128,7 @@ for (const s of suite) { if (!s()) { vert = false; break; } }
 if (vert && DEPLOY) {
   vert = etape("P6a deploy-guard", "node", ["scripts/deploy-guard.mjs", "produktion"])
       && etape("P6b wrangler deploy", "npx", ["wrangler", "deploy"])
-      && etape("P7 SCHIRM (verdict production)", "node", ["scripts/v10/schirm/schirm.mjs", "--produktion"]);
+      && (() => { const ok = etape("P7 SCHIRM (production — surfaces JOUEES seulement, voir le detail)", "node", ["scripts/v10/schirm/schirm.mjs", "--produktion"]); schirmBefund("P7"); return ok; })();
   if (!vert) rapport.verdict = "ROUGE";
 }
 

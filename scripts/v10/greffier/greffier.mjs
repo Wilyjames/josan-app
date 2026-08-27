@@ -67,10 +67,15 @@ import { fileURLToPath } from "node:url";
     }
     // Un constat ou une derive : le dossier instruit est compile ici —
     // l'entree, les clauses citees lues verbatim, le contrat.
-    const { clauseVerbatim } = await import("./instruktion.mjs");
+    const { clauseVerbatim, vorbefund } = await import("./instruktion.mjs");
     const e = wahl.eintrag;
     const clauses = [...String(JSON.stringify(e)).matchAll(/Wortlaut\s+(\d{1,3})/g)]
       .map((m) => clauseVerbatim(+m[1])).filter(Boolean);
+    // n372 : le worker ne fouille pas, il RECOIT — y compris la memoire
+    // des campagnes d'avant. Sans cette section, K-0023 a pu ecrire
+    // « aucun registre anterieur ne mentionne » sur un fait que le
+    // 17.08 avait deja constate six fois.
+    const deja = vorbefund(e.schluessel || "", { ausser: e.id });
     const teile = [
       `# DOSSIER INSTRUIT · ${wahl.typ.toUpperCase()} ${e.id} — compile le ${new Date().toISOString().slice(0, 16).replace("T", " ")}`,
       "",
@@ -79,6 +84,16 @@ import { fileURLToPath } from "node:url";
       "    " + JSON.stringify(e),
       "",
       clauses.length ? "Les clauses citees, verbatim :\n\n" + clauses.join("\n\n") : "(aucune clause citee par l'entree)",
+      "",
+      deja.length
+        ? "CE QUE LES CAMPAGNES ANTERIEURES DISENT DEJA DE CE FAIT (n372) :\n\n"
+          + deja.map((h) => `    ${h.datei}:${h.zeile} — ${h.text}`).join("\n")
+          + "\n\nUn fait deja constate ne se re-declare pas : il se CITE, et le tick\n"
+          + "juge ce qui a CHANGE depuis. Ces lignes sont servies, jamais jugees ;\n"
+          + "va les lire a la source avant d'ecrire qu'un fait est neuf."
+        : "CE QUE LES CAMPAGNES ANTERIEURES DISENT DEJA DE CE FAIT (n372) :\n\n"
+          + "    (rien retrouve par la clef metier — ce qui n'est pas une preuve\n"
+          + "     d'absence : la clef peut nommer le fait autrement qu'eux.)",
       "",
       "Le contrat du worker : docs/AUTOPILOT/V10/PROMPT-MOTEUR.md.",
       "A la cloture : une entree de cloture (art clot) au registre qui a",

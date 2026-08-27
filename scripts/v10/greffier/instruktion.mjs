@@ -33,6 +33,69 @@ export function clauseVerbatim(nummer) {
   return eintragVerbatim(lire("docs/ANFORDERUNGEN-WORTLAUT.md"), nummer);
 }
 
+// ============================================================
+//  LE DEJA-VU (n372, 27.08) — CE QUE LES CAMPAGNES D'AVANT ONT DEJA
+//  ECRIT DU MEME FAIT.
+//
+//  Le contrat interdit au worker de fouiller : « Tu ne fouilles pas les
+//  registres : tu recois. » L'instruction lui servait l'entree, les
+//  clauses et l'etat des organes — jamais la memoire des campagnes
+//  precedentes. Le prix a ete paye le 27.08 : le constat K-0023 a
+//  depense le numero n371 et ecrit « aucun registre anterieur ne
+//  mentionne » sur un fait que docs/TEST-ULTIME/ portait depuis le
+//  17.08 en toutes lettres (TEST-DATA, DATA-LINEAGE, WORTLAUT-COVERAGE,
+//  SZENARIEN, INVARIANTS, EVENT-EFFECT), avec la meme conclusion et la
+//  meme reserve. Le worker avait obei ; c'est l'instruction qui taisait.
+//
+//  Comment on cherche : la CLEF METIER (schluessel) est le nom du fait.
+//  On la reduit a ses mots distinctifs, plies sans accent et tronques a
+//  cinq lettres — « decochee » retrouve « decoche », « contrats »
+//  retrouve « contrat ». Une ligne qui porte au moins trois de ces mots
+//  est servie avec son fichier et son numero. Rien n'est juge ici : le
+//  worker lit, cite, et decide ce qui a CHANGE depuis.
+// ============================================================
+const PLIE = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const STOPP = new Set(["la", "le", "les", "des", "de", "du", "un", "une", "et", "est", "sur",
+  "tous", "toutes", "dans", "pour", "par", "aux", "avec", "qui", "que", "quoi", "son", "sa",
+  "ses", "pas", "plus", "cette", "ce", "sans", "non", "sont", "leur", "elle", "mais", "encore",
+  "deja", "meme", "tout", "toute", "chaque", "etait", "avait"]);
+
+/** Les OU l'on se souvient : les registres de la campagne d'avant, ceux
+ *  de la V10, et le journal des lecons. Jamais le code, jamais le
+ *  Wortlaut (qui est la loi, pas un souvenir). */
+const MEMOIRES = [
+  "docs/TEST-ULTIME/TEST-DATA.md", "docs/TEST-ULTIME/DATA-LINEAGE.md",
+  "docs/TEST-ULTIME/WORTLAUT-COVERAGE.md", "docs/TEST-ULTIME/INVARIANTS.md",
+  "docs/TEST-ULTIME/EVENT-EFFECT.md", "docs/TEST-ULTIME/SZENARIEN.md",
+  "docs/TEST-ULTIME/ABDECKUNG.md", "docs/TEST-ULTIME/PASS-REGISTRY.md",
+  "docs/TEST-ULTIME/RETEST-QUEUE.md",
+  "docs/AUTOPILOT/V10/BAUJOURNAL.md",
+  "docs/AUTOPILOT/V10/REGISTER/KONSTATE.jsonl",
+  "docs/AUTOPILOT/V10/REGISTER/DERIVEN.jsonl",
+  "docs/AUTOPILOT/V10/REGISTER/VORAUSSICHT.jsonl",
+  "docs/AUTOPILOT/V10/REGISTER/URTEILE.jsonl",
+];
+
+export function vorbefund(schluessel, { max = 10, ausser = null } = {}) {
+  const mots = [...new Set(PLIE(schluessel).split(/[^a-z0-9]+/g)
+    .filter((m) => m.length >= 4 && !STOPP.has(m))
+    .map((m) => m.slice(0, 5)))];
+  if (mots.length < 2) return [];
+  const seuil = Math.min(3, mots.length);
+  const trouve = [];
+  for (const datei of MEMOIRES) {
+    let brut;
+    try { brut = lire(datei); } catch { continue; }
+    brut.split(/\r?\n/).forEach((ligne, i) => {
+      if (ausser && ligne.includes(ausser)) return;   // jamais l'entree elle-meme
+      const plie = PLIE(ligne);
+      const score = mots.filter((m) => plie.includes(m)).length;
+      if (score >= seuil) trouve.push({ datei, zeile: i + 1, score, text: ligne.trim().slice(0, 240) });
+    });
+  }
+  return trouve.sort((a, b) => b.score - a.score || a.datei.localeCompare(b.datei)).slice(0, max);
+}
+
 // ---- la table de repartition, inversee par Revier ----
 function revendicationsDe(revier) {
   const z = JSON.parse(lire("docs/AUTOPILOT/V10/ZUTEILUNG.json"));

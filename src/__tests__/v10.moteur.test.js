@@ -245,3 +245,76 @@ describe("v10 · moteur KETTE — les pieces sont reellement cablees", () => {
     expect(REGISTER.konstate).toEqual({ datei: "KONSTATE.jsonl", praefix: "K" });
   });
 });
+
+// ============================================================
+//  27.08 · n372 — L'INSTRUCTION CACHAIT CE QUI ETAIT DEJA ECRIT.
+//
+//  Le contrat interdit au worker de fouiller (« Tu ne fouilles pas les
+//  registres : tu recois »). Le dossier lui sert l'entree, les clauses
+//  et l'etat des organes — mais RIEN de ce que les campagnes d'avant
+//  ont deja constate du meme fait. Prix mesure le 27.08 : K-0023 a
+//  depense le numero n371 et ecrit « aucun registre anterieur ne
+//  mentionne » sur un fait que docs/TEST-ULTIME/ portait depuis le
+//  17.08, en toutes lettres, avec la MEME conclusion et la MEME
+//  reserve. La faute n'est pas au worker : il a obei. Elle est a
+//  l'instruction, qui ne servait pas le deja-vu.
+// ============================================================
+describe("v10 · moteur KETTE — l'instruction sert le deja-vu (n372)", () => {
+  const SRC = (p) => readFileSync(join(RACINE, p), "utf8");
+
+  it("⑰ un fait deja constate par la campagne d'avant se retrouve par sa clef", async () => {
+    const { vorbefund } = await import("../../scripts/v10/greffier/instruktion.mjs");
+    const trouve = vorbefund("n371|la-grille-urlaub-est-decochee-sur-tous-les-contrats-non-vollzeit");
+    expect(trouve.length, "le 17.08 l'avait ecrit noir sur blanc").toBeGreaterThan(0);
+    expect(trouve.map((h) => h.datei).join(" ")).toContain("docs/TEST-ULTIME/");
+  });
+
+  it("⑱ une clef qui ne parle de rien ne ramene rien (le deja-vu ne bavarde pas)", async () => {
+    const { vorbefund } = await import("../../scripts/v10/greffier/instruktion.mjs");
+    expect(vorbefund("n999|le-tracteur-violet-refuse-les-asperges-lunaires")).toEqual([]);
+  });
+
+  it("⑲ le Greffier le SERT au worker — sans quoi la regle serait juste et personne ne l'appellerait", () => {
+    const greffier = SRC("scripts/v10/greffier/greffier.mjs");
+    expect(greffier, "le dossier appelle le deja-vu").toContain("vorbefund");
+    expect(greffier, "et le nomme au worker").toContain("CAMPAGNES ANTERIEURES");
+  });
+});
+
+// ============================================================
+//  27.08 · n373 — « VERDICT PRODUCTION » ETAIT UN MOT PLUS GRAND QUE
+//  SA MESURE. La Porte appelle SCHIRM sans --profil : les sondes
+//  d'ecran authentifie (toute la paie) sont SAUTEES, pas rouges, et la
+//  marche s'appelait « verdict production ». Le correctif ne branche
+//  pas le profil (ce serait trancher n371, reserve a Wilfrid : Q20) —
+//  il NOMME ce que la marche ne mesure pas.
+// ============================================================
+describe("v10 · moteur KETTE — la Porte nomme ce qu'elle ne mesure pas (n373)", () => {
+  const SRC = (p) => readFileSync(join(RACINE, p), "utf8");
+
+  it("⑳ la Porte compte les sondes SAUTEES et les porte a son rapport", () => {
+    const porte = SRC("scripts/v10/porte/porte.mjs");
+    expect(porte, "le releve existe").toContain("function schirmBefund");
+    expect(porte, "il lit le rapport de SCHIRM").toContain("SCHIRM-LETZTER-LAUF.json");
+    expect(porte, "il reconnait le saut").toContain("UEBERSPRUNGEN");
+    expect(porte, "le rapport de la Porte le porte").toContain("schirm_befund");
+    expect(porte, "les deux marches SCHIRM le declenchent").toContain('schirmBefund("P5")');
+    expect(porte, "les deux marches SCHIRM le declenchent").toContain('schirmBefund("P7")');
+    // Le premier jet imprimait « undefined » : la sonde porte son nom sous
+    // `nom`. Un releve qui ne nomme personne ne corrige pas un mot sans sujet.
+    expect(porte, "la sonde sautee est NOMMEE").toContain("${s.nom}");
+    expect(porte, "aucun champ fantome dans la ligne imprimee").not.toContain("${s.sonde}");
+  });
+
+  it("㉑ aucune marche ne promet plus un « verdict production » nu", () => {
+    const porte = SRC("scripts/v10/porte/porte.mjs");
+    expect(porte, "le mot trop grand a disparu de la marche").not.toContain("P7 SCHIRM (verdict production)");
+  });
+
+  it("㉒ la question de doctrine est POSEE, pas tranchee : Q20 existe et reste ouverte", () => {
+    const q20 = SRC("docs/AUTOPILOT/V10/FRAGEN/Q20.md");
+    expect(q20).toContain("ETAT : OUVERTE");
+    expect(q20, "elle nomme la marche en cause").toContain("--profil");
+    expect(q20, "elle nomme l'ecart reserve").toContain("n371");
+  });
+});
