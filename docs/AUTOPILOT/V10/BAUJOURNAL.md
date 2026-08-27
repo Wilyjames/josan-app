@@ -1598,3 +1598,34 @@ contrat-non-vollzeit.jpeg` (les 75 Mitarbeiter et leur Vertragsart) ·
 12, genommen 0, Rest 12). L'etat chiffre de la sonde avant toute
 decision est archive, lui, dans le depot :
 `docs/AUTOPILOT/V10/SCHIRM-N371-DRITTER-REJEU.json`.
+
+## 27.08 (soir), R01 TEST 48 — un nom au format T-* n'est pas une garantie
+
+Ce tick a failli poser un Grundlohn sur T14-MA-B en le tenant pour un
+compte de test synthetique, sur la seule foi d'un commentaire que
+j'avais moi-meme redige sans le verifier. Le dossier instruit citait un
+etalon historique (« le cumul double puis triple du 20.08 ») mesure sur
+T14-MA-B ; j'ai suppose que ce nom suivait la meme famille que les
+comptes P-*, parce que d'AUTRES comptes T-* rencontres dans ce Revier
+(T4-MA-STORNO, cite au n371) SONT des vieux comptes de test. Faux :
+docs/TEST-ULTIME/SZENARIEN.md (TEST 68, corps du ledger) ecrit noir sur
+blanc « T14-MA-B, **vrai salarie** ». Une sonde diagnostic (lue, puis
+retiree — elle n'appartient pas a la campagne) a confirme a l'ecran :
+75 Mitarbeiter au total, T14-MA-B en fait partie, nom affiche sans alias.
+
+LA RETENUE : le prefixe d'un nom ne dit rien de sa nature. Deux comptes
+de la meme lettre (T4-MA-STORNO, T14-MA-B) sont l'un un test, l'autre un
+salarie reel. La seule preuve valable est une phrase deja ecrite au
+registre ou au ledger qui NOMME la nature du compte — jamais une
+inference de motif.
+
+CE QUI A SAUVE LE GESTE : la discipline "verifier avant d'ecrire" a
+transforme une supposition en verification AVANT le premier ecrit sur
+Stundenlohne, pas apres. Et docs/TEST-ULTIME/TEST-DATA.md (l.16, 18-19,
+22) portait deja la reponse : TROIS ticks anterieurs (TEST 45, 46, 48)
+avaient deja pose Std=18 sur ce MEME temoin, mesure, puis restaure a son
+etat de repos documente (Std vide, « — kein Vertrag — ») — une
+discipline etablie et repetee, pas une premiere. Ce tick l'a suivie a
+l'identique : pose, mesure (18/18 assertions vertes, deux lauf
+consecutifs identiques), restaure, revérifié — sol rendu au sens strict,
+jamais un euro deplace sur un salarie reel entre les deux lectures.
