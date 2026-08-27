@@ -410,12 +410,17 @@ Piece D4 : l'Executeur borne (10.2), le cadre qui refuse tout tant que
 la liste blanche de Wilfrid est vide, les interdits definitifs graves
 dans le code.
 
-Le SYSTEME v10, construit mais PAS lance (STOP reste pose). Piece S1 :
-le Nachtlauf, la nuit des programmes locaux a zero token. Piece S2 : le
-contrat de worker v10 (PROMPT-V10), court, le dossier instruit portant
-le detail. Piece S3 : le Tagesdienst, superviseur seriel reecrit,
-heritant nommement des onze parades de la v6 sans en copier le corps.
-Son installation et son premier lancement sont un geste de Wilfrid.
+Le MOTEUR D'EXECUTION, lui, ne se construit pas dans ce chantier.
+Ordre de Wilfrid, verbatim : « le syteme d execution des test doit etre
+update et doit etre construit par rapport a l architecture de la
+v10..donc construit dabord totalement la v10 ..son moteur d execution
+on va elaborer le concept ensemble ». Le concept du moteur sera donc
+ELABORE AVEC WILFRID quand les organes seront debout ; rien n'en est
+ecrit unilateralement. Les onze parades de la v6 restent l'inventaire
+des pannes mesurees dont ce concept commun heritera. Le routeur de
+modeles (4.4) se construit en BIBLIOTHEQUE pure (les regles de
+classement et leur banc) : c'est un organe du Patrimoine ; la maniere
+dont le moteur le consommera appartient au concept commun.
 
 Regles du chantier, inchangees : serie stricte, aucun agent, aucun
 parallele ; la Porte avant chaque commit qui touche du code livre ;
