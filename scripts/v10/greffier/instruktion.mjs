@@ -21,19 +21,16 @@ import { execSync } from "node:child_process";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { offeneEintraege, REGISTER } from "./register.mjs";
+import { eintragVerbatim } from "../../wortlaut-registre.mjs";
 
 const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
 const lire = (p) => readFileSync(join(repo, p), "utf8");
 
-// ---- le Wortlaut, lu verbatim par ses marques [→ (n) ----
+// ---- le Wortlaut, lu verbatim — par l'AUTORITE du registre (n298 ⑭ :
+// le motif ne vit que dans wortlaut-registre.mjs, jamais recopie) ----
 export function clauseVerbatim(nummer) {
-  const s = lire("docs/ANFORDERUNGEN-WORTLAUT.md");
-  const marque = `[→ (${nummer})`;
-  const i = s.indexOf(marque);
-  if (i < 0) return null;
-  const j = s.indexOf("[→ (", i + marque.length);
-  return s.slice(i, j < 0 ? Math.min(s.length, i + 6000) : j).trimEnd();
+  return eintragVerbatim(lire("docs/ANFORDERUNGEN-WORTLAUT.md"), nummer);
 }
 
 // ---- la table de repartition, inversee par Revier ----

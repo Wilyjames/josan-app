@@ -549,3 +549,70 @@ qu'aucune question ne part nue.
 Reste : la phase D — le Confronteur, le Vigile, le Juge, l'Executeur
 borne, dans cet ordre.
 
+## 27.08.2026, nuit : LA PHASE D EST COMPLETE — LES NEUF ORGANES SONT
+## DEBOUT
+
+Piece D1, le Confronteur (concept 8). VIVANT, banc au vert. Le
+Beweisalter du materiel (l'age de la derniere vue d'une position encore
+dehors — rentree, elle disparait du compte) et des vehicules (l'age du
+dernier protocole). La tournee ne demande que le vieux, adressee au bon
+role, et se tait sur ce qui est deja au registre (§39). La confrontation
+echouee inscrit la QUATRIEME famille au registre des derives — nommee,
+chiffree, datee, JAMAIS corrigee : le banc prouve sur la source qu'aucune
+fonction d'ecriture du livre n'existe. Les frequences (30 j materiel,
+90 j vehicule) sont une PROPOSITION datee — la decision appartient a la
+direction. Runner : BEWEISRUNDE.md depuis un instantane.
+
+Piece D2, le Vigile (concept 9). VIVANT, banc au vert. Les murs dates
+avec leur homme et leur GESTE, calcules par les VRAIS moteurs importes
+(dokumenteVon de la Verwaltung, tuevInfo du Fuhrpark — jamais une
+copie) : documents Pflicht (le cas fondateur des 69 bloques), echelons
+TÜV, Verfall du 30.03 (Wortlaut 144). La Morgenlage par le journal de
+Voraussicht : nouveau dit, deja-dit tu, regle CLOS en le disant. Le banc
+prouve que le Vigile n'importe ni storage ni repository : prevenir n'est
+pas decider. La capacite, l'Überzeit, l'argent et le materiel sont les
+prochains echelons, nommes dans le contrat. Piege paye : ma fixture
+posait istVoraussetzung sur le type au lieu de pflicht — la regle
+canonique (istVoraussetzung lit typ.pflicht) me l'a refuse, comme elle
+avait refuse l'ecran du n075.
+
+Piece D3, le Juge des regles (concept 10.1). VIVANT, banc au vert. Le
+format d'annexe (PROGNOSE / BIS / MESSGERAET), le docket ne des annexes
+echues sans jugement (aucune n'existe encore, le docket nait vide et
+c'est dit), le verdict au registre des jugements (gehalten, uebertroffen,
+verfehlt) — et « verfehlt » devient une QUESTION, jamais un amendement :
+le banc prouve sur la source qu'aucun chemin d'ecriture n'existe chez le
+Juge, et qu'on ne juge pas une regle fantome.
+
+Piece D4, l'Executeur borne (concept 10.2). VIVANT, banc au vert. La
+liste blanche NAIT VIDE (WEISSLISTE.json — elle appartient a Wilfrid,
+entree par entree) et vide, l'Executeur refuse TOUT : c'est sa preuve de
+vie. Les cinq interdits definitifs sont graves et prouves : argent,
+droits, discipline et notation, Wortlaut, reglages d'exploitation — un
+interdit refuse MEME si la liste le portait, la doctrine prime. Sans
+regle qui fonde, sans chemin de retour, l'acte est refuse ; l'ambigu
+REMONTE a un humain. Le chemin heureux existe pour le jour ou Wilfrid
+listera.
+
+LE BANC N298 A PAYE UNE TROISIEME FOIS : mes trois organes neufs avaient
+RECOPIE le motif du registre du Wortlaut au lieu d'importer l'autorite.
+L'autorite (wortlaut-registre.mjs) s'est etendue de deux primitives
+(eintragMarken, eintragVerbatim) et les organes importent — le motif ne
+vit qu'a un endroit, et meme les bancs le comptent par l'autorite.
+
+LES NEUF ORGANES SONT DEBOUT : Patrimoine, Oeil (six lois, volet
+mobile), Porte, Greffier (registres, instruction, propagation),
+Sentinelle (trois postes en vivant), Loi vivante (couverture calculee,
+lignage etat des lieux, questions chiffrees), Confronteur, Vigile, Juge
+et Executeur borne. La suite : 9318 tests sur 618 fichiers, la Porte
+verte, tout deploye.
+
+CE QUI ATTEND, ET QUI : la connexion unique de Wilfrid (les ecrans
+authentifies de l'Oeil, les verdicts d'ecran de la pre-phase) ; le
+CONCEPT DU MOTEUR D'EXECUTION, a elaborer ENSEMBLE (son ordre du
+27.08) ; les decisions de doctrine du chapitre 15 (liste blanche,
+frequences de la Beweisrunde, horizon de la Morgenlage, environnement
+d'essai, approbation du referentiel de l'Oeil) et les deux decisions
+posees en route (mecanisme des phrases construites l.253/l.261, import
+de classeur l.264) — toutes sans urgence, toutes chez Wilfrid.
+

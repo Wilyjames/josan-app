@@ -9,12 +9,13 @@
 //  membres manquants, preference, branche unique, clause infidele.
 // ============================================================
 import { describe, it, expect, afterAll } from "vitest";
-import { readFileSync, writeFileSync, rmSync, mkdirSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, rmSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { wortlautEintraege, zitateImCode, kompiliere }
   from "../../scripts/v10/loi/wortlaut-abdeckung.mjs";
 import { pruefeFragen } from "../../scripts/v10/loi/frage.mjs";
+import { eintragMarken } from "../../scripts/wortlaut-registre.mjs";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const FRAGEN = join(RACINE, "docs", "AUTOPILOT", "V10", "FRAGEN");
@@ -25,9 +26,10 @@ afterAll(() => { try { rmSync(BANC_FRAGE, { force: true }); } catch { } });
 describe("v10 · C1 — la couverture est un calcul, pas un registre a la main", () => {
   it("① le compte des entrees colle a la source, marque par marque", () => {
     const eintraege = wortlautEintraege();
+    // Le compte de reference vient de l'AUTORITE du registre (n298 ⑭ :
+    // le motif ne se recopie jamais, meme pas dans un banc).
     const source = readFileSync(join(RACINE, "docs", "ANFORDERUNGEN-WORTLAUT.md"), "utf8");
-    const marques = (source.match(/\[→ \(\d+\)/g) || []).length;
-    expect(eintraege.length).toBe(marques);
+    expect(eintraege.length).toBe(eintragMarken(source).length);
     expect(eintraege.length).toBeGreaterThanOrEqual(163);
   });
 

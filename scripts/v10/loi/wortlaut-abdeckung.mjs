@@ -22,19 +22,17 @@ import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { execSync } from "node:child_process";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { eintragMarken } from "../../wortlaut-registre.mjs";
 
 const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
 const lire = (p) => readFileSync(join(repo, p), "utf8");
 
-// ---- les entrees du Wortlaut, par leurs marques ----
+// ---- les entrees du Wortlaut — par l'AUTORITE du registre (n298 ⑭) ----
 export function wortlautEintraege() {
-  const s = lire("docs/ANFORDERUNGEN-WORTLAUT.md");
-  const aus = [];
-  const re = /\[→ \((\d+)\)\s*([^\n]{0,90})/g;
-  let m;
-  while ((m = re.exec(s))) aus.push({ n: +m[1], titel: m[2].replace(/\s+/g, " ").trim() });
-  return aus.sort((a, b) => a.n - b.n);
+  return eintragMarken(lire("docs/ANFORDERUNGEN-WORTLAUT.md"))
+    .map((m) => ({ n: m.nummer, titel: m.kopf.slice(m.kopf.indexOf(")") + 1).trim() }))
+    .sort((a, b) => a.n - b.n);
 }
 
 // ---- les citations « Wortlaut n » dans le code livre, en UNE passe ----

@@ -25,6 +25,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { clauseVerbatim } from "../greffier/instruktion.mjs";
+import { eintragMarken } from "../../wortlaut-registre.mjs";
 
 const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
@@ -92,12 +93,13 @@ export function pruefeFragen() {
     if (VERBOTEN.test(t)) fautes.push(`${f} : porte une preference — le protocole l'interdit`);
     const branches = (t.match(/^\((\w)\)/gm) || []).length;
     if (branches < 2) fautes.push(`${f} : moins de deux branches`);
-    // Chaque clause citee doit etre VERBATIM : son debut doit exister tel
-    // quel dans la source (le Wortlaut fait foi, jamais une copie infidele).
-    for (const m of t.matchAll(/\[→ \((\d+)\)[^\n]*/g)) {
-      const source = clauseVerbatim(+m[1]);
-      if (!source || !source.startsWith(m[0].slice(0, Math.min(60, m[0].length))))
-        fautes.push(`${f} : la clause (${m[1]}) ne correspond pas mot pour mot a la source`);
+    // Chaque clause citee doit etre VERBATIM : sa tete doit exister telle
+    // quelle dans la source (le Wortlaut fait foi, jamais une copie
+    // infidele). Les marques viennent de l'AUTORITE du registre (n298 ⑭).
+    for (const m of eintragMarken(t)) {
+      const source = clauseVerbatim(m.nummer);
+      if (!source || !source.startsWith(m.kopf.slice(0, Math.min(60, m.kopf.length))))
+        fautes.push(`${f} : la clause (${m.nummer}) ne correspond pas mot pour mot a la source`);
     }
     // Le prix : chaque branche en porte un — un chiffre, ou l'aveu
     // « A MESURER » avec son motif. Jamais le silence.

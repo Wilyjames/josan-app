@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-08-27 05:36.
+Compile le 2026-08-27 05:56.
 
 ## Le compte
 
@@ -14,19 +14,19 @@ premiere dette de la Campagne Zero, listee ci-dessous.
 
 ## Les regles sans preuve
 
-5 : FAHRZEUG-QR SELF-SERVICE : le Mitarbeiter peut PRENDRE la voiture quand le Fuhrpark-Manage
-8 : KRAFTSTOFF-RÜCKZAHLUNG : le carburant DÉJÀ ENVOYÉ à un Mitarbeiter doit être REMBOURSÉ par
-9 : TOUT le paquet Fuhrpark en MENUS PRINCIPAUX du tiroir (pas enfoui dans une vue) : Übergabe
+5 : FAHRZEUG-QR SELF-SERVICE : le Mitarbeiter peut PRENDRE la voiture quand le Fuhrpark-Manager n'est PAS là — par QR
+8 : KRAFTSTOFF-RÜCKZAHLUNG : le carburant DÉJÀ ENVOYÉ à un Mitarbeiter doit être REMBOURSÉ par lui quand (a) son Schi
+9 : TOUT le paquet Fuhrpark en MENUS PRINCIPAUX du tiroir (pas enfoui dans une vue) : Übergabe-Protokolle, Fahrzeugpo
 
 ## Les numeros ambigus par construction (lecon G4)
 
 Leur preuve se lie par le TITRE dans les dossiers, jamais par le numero.
 
-(1) À LA FIN (P8) : REDESIGNER la barre de menu et la barre de navigation de TOUS les profils
-(1) ASSISTANT DE PLANIFICATION : à la planification, l'app propose au Einsatzleiter un VORSCHL
-(1) AGRANDIR un peu le logo (sidebar). (2) Le wordmark « JOSAN Cockpit » mieux designé, IDÉALE
-(1) LOGO EN BLANC : mettre les DESSINS et ÉCRITURES du logo en BLANC (au lieu d'or) — dans l'é
-(1) FÜHRERSCHEIN-DATENBANK : base qui vérifie le permis de CHAQUE Mitarbeiter (n°, classe, val
+(1) À LA FIN (P8) : REDESIGNER la barre de menu et la barre de navigation de TOUS les profils — rendu chic et raffiné
+(1) ASSISTANT DE PLANIFICATION : à la planification, l'app propose au Einsatzleiter un VORSCHLAG de candidats pour un
+(1) AGRANDIR un peu le logo (sidebar). (2) Le wordmark « JOSAN Cockpit » mieux designé, IDÉALEMENT SANS UMBRUCH (pas
+(1) LOGO EN BLANC : mettre les DESSINS et ÉCRITURES du logo en BLANC (au lieu d'or) — dans l'écran de CHARGEMENT (gel
+(1) FÜHRERSCHEIN-DATENBANK : base qui vérifie le permis de CHAQUE Mitarbeiter (n°, classe, validité) — contrôle avant
 
 ## Le code sans loi
 
@@ -37,12 +37,12 @@ abschluss
 
 | n | titre (tronque) | Revier | fichiers de code | dossiers |
 |---|---|---|---|---|
-| 5 | FAHRZEUG-QR SELF-SERVICE : le Mitarbeiter peut PRENDRE la voiture quand le Fuhrpark-Manage | — | 0 | — |
-| 6 | UPLOAD ÜBERGABEPROTOKOLL À LA ZUORDNUNG : à l'endroit où l'on ASSIGNE les voitures aux Mit | — | 7 | — |
-| 8 | KRAFTSTOFF-RÜCKZAHLUNG : le carburant DÉJÀ ENVOYÉ à un Mitarbeiter doit être REMBOURSÉ par | — | 0 | — |
-| 9 | TOUT le paquet Fuhrpark en MENUS PRINCIPAUX du tiroir (pas enfoui dans une vue) : Übergabe | — | 0 | — |
-| 11 | PLANNER ↔ FUHRPARK : l'EINSATZLEITUNG a ACCÈS au Fuhrpark (Übersicht des voitures). En pla | R12 | 0 | — |
-| 12 | PIED DU TIROIR MOBILE À ALLÉGER : depuis l'ajout de « Profil wechseln », le bas du tiroir | R24 | 0 | — |
+| 5 | FAHRZEUG-QR SELF-SERVICE : le Mitarbeiter peut PRENDRE la voiture quand le Fuhrpark-Manager n'est PAS là — par QR | — | 0 | — |
+| 6 | UPLOAD ÜBERGABEPROTOKOLL À LA ZUORDNUNG : à l'endroit où l'on ASSIGNE les voitures aux Mitarbeiter, pouvoir UPLOA | — | 7 | — |
+| 8 | KRAFTSTOFF-RÜCKZAHLUNG : le carburant DÉJÀ ENVOYÉ à un Mitarbeiter doit être REMBOURSÉ par lui quand (a) son Schi | — | 0 | — |
+| 9 | TOUT le paquet Fuhrpark en MENUS PRINCIPAUX du tiroir (pas enfoui dans une vue) : Übergabe-Protokolle, Fahrzeugpo | — | 0 | — |
+| 11 | PLANNER ↔ FUHRPARK : l'EINSATZLEITUNG a ACCÈS au Fuhrpark (Übersicht des voitures). En planifiant, le planner VO | R12 | 0 | — |
+| 12 | PIED DU TIROIR MOBILE À ALLÉGER : depuis l'ajout de « Profil wechseln », le bas du tiroir est moche et surchargé | R24 | 0 | — |
 | 14 | BAUSTELLENBOX SANS LN — TROIS voies, toutes depuis la box : | R2 | 0 | — |
 | 16 | RELIER le Datencenter et la réclamation de LN AU CÔTÉ MITARBEITER et | R2 | 0 | — |
 | 17 | PROPAGATION UNIVERSELLE : dès qu'un LN OU une RECHNUNG est zugeordnet, | R2 | 21 | — |

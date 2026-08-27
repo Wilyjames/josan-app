@@ -29,6 +29,38 @@ export const REGISTRE_AB = 10;
 
 const MOTIF = /\[→ \((\d+)\)/g;
 
+// ============================================================
+//  V10 (27.08) — LES PRIMITIVES DE LECTURE, ICI ET NULLE PART AILLEURS.
+//  Le banc n298 ⑭ compte les porteurs du motif : trois organes de la
+//  phase C/D (abdeckung, richter, frage) l'avaient RECOPIE — la faute
+//  exacte que ce fichier existe pour empecher. Ils importent desormais
+//  ces primitives ; le motif ne vit qu'ici.
+// ============================================================
+
+/** Toutes les marques d'un texte : numero, position, tete de ligne. */
+export function eintragMarken(text) {
+  const aus = [];
+  for (const m of String(text ?? "").matchAll(MOTIF))
+    aus.push({
+      nummer: +m[1], index: m.index,
+      kopf: String(text).slice(m.index, m.index + 120).split("\n")[0],
+    });
+  return aus;
+}
+
+/** La tranche VERBATIM d'une entree : de sa marque a la marque suivante
+ *  (ou 6000 caracteres pour la derniere). Les numeros dupliques d'avant
+ *  la numerotation continue rendent la PREMIERE occurrence — l'appelant
+ *  qui traite l'ambigu (abdeckung) le sait et les ecarte lui-meme. */
+export function eintragVerbatim(text, nummer) {
+  const marken = eintragMarken(text);
+  const i = marken.findIndex((m) => m.nummer === +nummer);
+  if (i < 0) return null;
+  const von = marken[i].index;
+  const bis = i + 1 < marken.length ? marken[i + 1].index : Math.min(String(text).length, von + 6000);
+  return String(text).slice(von, bis).trimEnd();
+}
+
 /**
  * Lit le registre d'un Wortlaut et dit s'il porte un doublon.
  * @param {string} text contenu de docs/ANFORDERUNGEN-WORTLAUT.md
