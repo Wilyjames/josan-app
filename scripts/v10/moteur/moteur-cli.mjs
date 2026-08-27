@@ -12,11 +12,14 @@
 //    fehler-warte-ms <n>              ms d'attente apres n echecs de suite
 //    worker-wahl <typ> <dossier> <n>  modele + charge pour ce travail
 //                                     (Wortlaut 178), en JSON
+//    einlesen                         verse les boites A/B/C au registre
+//                                     sous l'ecluse D (voir ci-dessous)
 // ============================================================
 
 import process from "node:process";
 import { readFileSync } from "node:fs";
 import { nimm, gib } from "./schleuse.mjs";
+import { einlesen } from "./ausgang.mjs";
 import { klassifiziereSortie, warteBisMs, wartezeitNachFehler, workerWahl } from "./logik.mjs";
 
 const [geste, ...rest] = process.argv.slice(2);
@@ -46,6 +49,23 @@ if (geste === "schleuse-nimm") {
   let dossierText = "";
   try { dossierText = readFileSync(rest[1] || "", "utf8"); } catch { }
   console.log(JSON.stringify(workerWahl(rest[0] || "revier", { dossierText, fehlerVorher: +(rest[2] || 0) })));
+} else if (geste === "einlesen") {
+  // LA FAMINE DE L'ECLUSE (audit du 27.08 soir) : la serie enchaine les
+  // ticks et tient D en continu ; le couloir D de la ronde, qui poll
+  // toutes les 5 minutes, ne trouvait JAMAIS la voie libre — mesure :
+  // des heures de « l'ingestion attend », zero versement. Un constat
+  // depose par une sonde serait reste dans sa boite indefiniment, et la
+  // serie, qui lit le REGISTRE, ne l'aurait jamais vu. La serie ingere
+  // donc ELLE-MEME au debut de chaque iteration, sous l'ecluse D — les
+  // faits des couloirs arrivent au registre AVANT le choix du prochain
+  // travail, donc en tete de file. Le couloir D reste le filet quand la
+  // serie dort. D occupe = saut silencieux (quelqu'un d'autre ecrit).
+  const d = nimm("D", "serie-einlesen");
+  if (!d.genommen) { console.log(JSON.stringify({ uebersprungen: true, wer: d.wer })); process.exit(0); }
+  try {
+    const r = einlesen();
+    console.log(JSON.stringify(r));
+  } finally { gib("D", "serie-einlesen"); }
 } else {
   console.error("moteur-cli: geste inconnu — schleuse-nimm|schleuse-gib|klassifiziere|warte-ms|fehler-warte-ms|worker-wahl");
   process.exit(2);

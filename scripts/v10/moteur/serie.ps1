@@ -154,6 +154,13 @@ while ($true) {
 
   RondeSichern
 
+  # La famine de l'ecluse (27.08 soir) : la serie ingere elle-meme les
+  # boites des couloirs avant de choisir son travail — sans cela, une
+  # serie qui enchaine les ticks affame l'ingestion de la ronde et un
+  # constat de sonde n'atteint jamais le registre.
+  $ein = MoteurCli "einlesen" @() $null
+  try { $einR = $ein.out | ConvertFrom-Json; if ($einR.versetzt -gt 0) { Log "INGESTION: $($einR.versetzt) fait(s) verses au registre, $($einR.doppelt) doublon(s) absorbes." } } catch { }
+
   # lecon 6 : sans CLI, drapeau et attente - jamais une mort muette.
   $cli = ClaudeCli
   if (-not $cli) {

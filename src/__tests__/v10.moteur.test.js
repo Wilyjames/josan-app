@@ -259,6 +259,11 @@ describe("v10 · moteur KETTE — les pieces sont reellement cablees", () => {
     // (seule une session REPAREE, pas deja vivante, saute l'attente).
     expect(serie, "le coffre est tente sur un motif de session").toContain("sitzung-coffre.mjs");
     expect(serie, "seule une session reellement reparee saute l'attente").toContain("$sit.reparee");
+    // La famine de l'ecluse (27.08 soir) : une serie qui enchaine les
+    // ticks tient D en continu et l'ingestion de la ronde n'a jamais de
+    // fenetre — mesure : des heures d'attente, zero versement. La serie
+    // ingere donc elle-meme au top de chaque iteration.
+    expect(serie, "la serie ingere les boites avant de choisir").toContain('MoteurCli "einlesen"');
   });
 
   it("⑭ l'installation est le geste de Wilfrid, la tache est IgnoreNew", () => {
