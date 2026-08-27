@@ -8531,10 +8531,19 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
       sub="Eine Angabe pro Zeile. Links: Kleidung & Ausrüstung (PSA) · Rechts: Sicherheits-Hinweise. Leer lassen = Standardliste. Erscheint beim Mitarbeiter im Plan, in der Nächste-Schicht-Karte und im Kalender-Wecker — je nach Funktion.">
       {FUNKTIONEN.map(f=>{const c=(sd.psa||{})[f]||{};
         const set=(key,txt)=>setStammdaten({...sd,psa:{...(sd.psa||{}),[f]:{...c,[key]:txt.split("\n").map(x=>x.trim()).filter(Boolean)}}});
+        // n°352 — la liste PSA se rendait EN ALLEMAND sous ro (mesure du
+        // 22.08, file v6 l.252) : le placeholder concatene les CONSTANTES
+        // sans tt(), alors que le dictionnaire porte leurs six traductions.
+        // Racine differente du n°337 : la valeur est juste, le site ne la
+        // demandait pas. La defaultValue reste NUE : c'est la SAISIE de
+        // l'utilisateur, pas une constante. Balayage de famille du 27.08 :
+        // seuls ces deux sites concatenent des constantes sans tt (les
+        // en-tetes FUNKTIONEN sont des Fachbegriffe, l'export DATEV est
+        // allemand par contrat).
         return(<div key={f} className="psa-row"><div className="psa-fn">{f}{isSakraFn(f)?" ⭐":""}</div>
-          <textarea className="inp ta" rows={3} placeholder={(PSA[f]||PSA_BASE).join("\n")}
+          <textarea className="inp ta" rows={3} placeholder={(PSA[f]||PSA_BASE).map(tt).join("\n")}
             defaultValue={(c.k||[]).join("\n")} onBlur={e=>set("k",e.target.value)}/>
-          <textarea className="inp ta" rows={3} placeholder={(SAFE[f]||SAFE_BASE).slice(0,4).join("\n")}
+          <textarea className="inp ta" rows={3} placeholder={(SAFE[f]||SAFE_BASE).slice(0,4).map(tt).join("\n")}
             defaultValue={(c.s||[]).join("\n")} onBlur={e=>set("s",e.target.value)}/>
         </div>);})}
     </Sec>
