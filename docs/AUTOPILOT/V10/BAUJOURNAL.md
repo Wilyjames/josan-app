@@ -1851,3 +1851,49 @@ confirme stellvertretend ; jour Buero P-R01-BUERO, Di 25.08.2026, 5h ;
 Urlaub P-R01-BUERO, Mi 26.08.2026 (genehmigt par Geschaeftsfuhrung). Le
 jour Buero du 21.12.2026 (TEST 45) n'est pas touche : deux mois distincts,
 memes semis vivants tous les deux.
+
+============================================================
+27.08 SOIR -- TEST 53 (LOHN-MONAT, MONATSABSCHLUSS ET DATEV), R01 --
+DEUX LECONS PAYEES EN ECRIVANT LA SONDE, AUCUNE N'EST UN DEFAUT DE L'APP.
+============================================================
+
+LA PREMIERE : LES TOASTS S'EMPILENT. `toast()` (App.jsx l.417-419) pousse
+chaque message dans un TABLEAU (`setToasts(t=>[...t,{id,msg,type}])`) et
+chacun vit 2600 ms avant de se retirer lui-meme -- rien n'efface le
+precedent quand un nouveau arrive. Deux clics d'export rapproches (CSV
+puis DATEV, moins de 2600 ms d'ecart) laissent donc DEUX `.toast` en
+meme temps dans le DOM. La premiere version de la sonde lisait
+`document.querySelector(".toast")` -- le PREMIER du DOM, donc le plus
+VIEUX -- et rougissait en lisant "Lohn-CSV exportiert" juste apres avoir
+clique DATEV. Corrige : lire le DERNIER (`[...document.querySelectorAll
+(".toast")].pop()`), puisque chaque nouveau toast est ajoute en FIN de
+tableau. Toute sonde future qui enchaine deux actions "toast" rapprochees
+doit lire le dernier, jamais le premier.
+
+LA SECONDE : UN RECHARGEMENT FRANC RETOMBE SUR LE CHOIX DE PROFIL, PAS
+SUR LA BARRE LATERALE. `page.goto(base)` depuis zero (sans navigation
+prealable dans le meme lauf) rend l'ecran "Team-Modus" (les boutons de
+role -- Administrator, Lohnbuchhaltung, Geschaeftsfuhrung, etc.), et
+`.side-nav` n'existe pas encore. Les sondes qui naviguent DEPUIS un etat
+deja avance (klickText(page,"Lohn") puis "Lohn (automatisch)" exact)
+marchaient sans le savoir parce que leur PREMIER clic sur "Lohn" tombait
+en realite sur le bouton de role "Lohnbuchhaltung" (seul candidat
+contenant "Lohn" sur cet ecran, klickText prend le plus court). Toute
+sonde qui fait un `page.goto` FRANC en cours de route (pas seulement au
+tout debut) doit d'abord verifier `!document.querySelector(".side-nav")`
+et reprendre un role avant de chercher un item de menu.
+
+SCENARIO : TEST 53 JOUE et VERT, 21/21 assertions, rejoue deux fois de
+suite en PRODUKTION. AUCUN DEFAUT TROUVE -- detail complet dans
+KAMPAGNE-STAND.json (revier_stand.R01) et dans le commit. Point notable,
+pas un defaut : aucun mois n'est encore CLOTURE en production (six mois
+parcourus en arriere depuis aout 2026, tous "offen") -- la clause
+"verrouillage apres cloture / reouverture avec sa trace" de TEST 53 n'a
+donc pas pu se PROUVER A L'ECRAN sur un vrai mois clos ; elle reste du
+ressort de la frontiere R5 (la cloture comme droit), que R01 ne fait que
+LIRE, jamais qu'exercer (fermer ou rouvrir un mois reel est une action
+financiere et de droits, interdite au moteur par le contrat).
+
+R01 EST DESORMAIS COMPLET SUR LE SCENARIO : les neuf TESTs (43, 44, 45,
+46, 48, 49, 50, 51, 53) sont tous joues et verts. Reste la BATTERIE
+(A2-A15) et le TRANSVERSAL DU LIEU avant que R01 puisse pretendre a SEC.

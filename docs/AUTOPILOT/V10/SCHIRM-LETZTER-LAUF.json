@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-08-27T18:05:06.419Z",
+  "joue_le": "2026-08-27T18:26:30.351Z",
   "base": "https://josan-cockpit.de",
   "mode": "PRODUKTION",
   "sondes": [
@@ -201,6 +201,15 @@
     {
       "nom": "lohn-klaerung",
       "origine": "R01 · TEST 51 (KLÄRUNG)",
+      "verdict": "UEBERSPRUNGEN",
+      "assertions": [],
+      "mesures": {},
+      "console_erreurs": [],
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+    },
+    {
+      "nom": "lohn-monatsabschluss-datev",
+      "origine": "R01 · TEST 53 (LOHN-MONAT, MONATSABSCHLUSS ET DATEV)",
       "verdict": "UEBERSPRUNGEN",
       "assertions": [],
       "mesures": {},
