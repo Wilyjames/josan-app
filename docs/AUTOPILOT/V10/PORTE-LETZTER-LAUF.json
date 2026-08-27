@@ -1,0 +1,42 @@
+{
+  "joue_le": "2026-08-27T00:36:38.448Z",
+  "mode": "CONTROLE",
+  "etapes": [
+    {
+      "nom": "P1 eslint (code livré)",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 56,
+      "queue": "[BABEL] Note: The code generator has deoptimised the styling of C:\\Users\\wilfr\\josan-app\\src\\legacy\\App.jsx as it exceeds the max of 500KB."
+    },
+    {
+      "nom": "P2 vitest (suite complète)",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 96,
+      "queue": " RUN  v4.1.10 C:/Users/wilfr/josan-app\n Test Files  600 passed (600)\n      Tests  9200 passed (9200)\n   Start at  02:37:36\n   Duration  93.97s (transform 22.16s, setup 0ms, import 166.40s, tests 46.08s, environment 97ms)"
+    },
+    {
+      "nom": "P3 build",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 3,
+      "queue": "\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/anschlaege/components/SchwarzesBrett.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/anschlaege/index.js, dynamic import will not move module into another chunk.\n\u001b[39m\n\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/anschlaege/components/MaAnschlaege.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/anschlaege/index.js, dynamic import will not move module into another chunk.\n\u001b[39m\n\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/material/components/MaterialVerfolgung.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/material/index.js, dynamic import will not move module into another chunk.\n\u001b[39m\n\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/material/components/MaterialMaBereich.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/material/index.js, dynamic import will not move module into another chunk.\n\u001b[39m"
+    },
+    {
+      "nom": "P4 l'Œil (matrice vs référentiel)",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 15,
+      "queue": "OEIL: serveur deja a l'ecoute, il est reutilise.\n  vert  anmeldung.handy.hell  L1:ok L2:ok (5 herites en file) L3:ok L4:ok pixels:IDENTIQUES\n  vert  anmeldung.handy.dunkel  L1:ok L2:ok (5 herites en file) L3:ok L4:ok pixels:IDENTIQUES\n  vert  anmeldung.tablette.hell  L1:ok L2:ok L3:ok L4:ok pixels:IDENTIQUES\n  vert  anmeldung.tablette.dunkel  L1:ok L2:ok L3:ok L4:ok pixels:IDENTIQUES\n  vert  anmeldung.arbeitsplatz.hell  L1:ok L2:ok L3:ok L4:ok pixels:IDENTIQUES\n  vert  anmeldung.arbeitsplatz.dunkel  L1:ok L2:ok L3:ok L4:ok pixels:IDENTIQUES\nOEIL: VERT. Rapport: docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json"
+    },
+    {
+      "nom": "P5 SCHIRM (ticket local)",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 5,
+      "queue": "  vert  anmeldung-sprachen  15/15 assertions\nSCHIRM: VERT (LOKAL). Rapport: docs/AUTOPILOT/V10/SCHIRM-LETZTER-LAUF.json"
+    }
+  ],
+  "verdict": "VERTE"
+}

@@ -25,6 +25,9 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+// Le motif du registre n'est écrit qu'à UN endroit (invariant du n°298,
+// banc ⑭) : on IMPORTE l'autorité, on ne recopie pas sa regex.
+import { pruefeRegister } from "../../wortlaut-registre.mjs";
 
 const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
@@ -39,10 +42,9 @@ const corpus = lire("docs/TEST-ULTIME-COMPLET.md");
 const tests = [...new Set([...corpus.matchAll(/^# TEST (\d+) —/gm)].map((m) => m[1]))]
   .map(Number).sort((a, b) => a - b);
 
-// G4 : les entrées numérotées du Wortlaut
-const wortlaut = lire("docs/ANFORDERUNGEN-WORTLAUT.md");
-const entrees = [...new Set([...wortlaut.matchAll(/\[→ \((\d+)\)/g)].map((m) => m[1]))]
-  .map(Number).sort((a, b) => a - b);
+// G4 : les entrées numérotées du Wortlaut, par l'autorité unique
+const entrees = [...new Set(pruefeRegister(lire("docs/ANFORDERUNGEN-WORTLAUT.md")).registre)]
+  .sort((a, b) => a - b);
 
 // G6 : les défauts nommés au ledger (n155 et au delà)
 const ledger = lire("docs/TEST-ULTIME/SZENARIEN.md");

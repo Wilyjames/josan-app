@@ -244,3 +244,35 @@ qui rejoue le patrimoine), le Greffier (le digest et les files), puis
 la PRE-PHASE CORRECTIONS (les lignes OPEN de la file gelee, decision a
 de Wilfrid : toutes les corrections de la v6 finies par la v10 avant
 la Campagne Zero, l adoption du worker 88 en premier), puis R1 se joue.
+
+
+## 28.08.2026, tard : LA PORTE EST VIVANTE ET VERTE, ET L'INSTRUMENT A
+## APPRIS TROIS LEÇONS
+
+La Porte (scripts/v10/porte/porte.mjs) rejoue le patrimoine entier en
+cinq étapes sérielles et s'arrête au premier rouge : lint du code livré,
+suite complète, build au code de sortie lu, matrice de l'Œil, SCHIRM
+local ; avec --deploy s'ajoutent le deploy-guard, wrangler, et le
+verdict SCHIRM de production. Premier lauf complet : VERTE en trois
+minutes environ.
+
+Sa mise au monde a payé quatre leçons, toutes gravées dans le code :
+première, le périmètre du lint est le code livré, les brouillons
+d'archive de la campagne ne gardent pas la Porte ; deuxième, le banc
+n298 a refusé mon garde de complétude qui recopiait le motif du
+registre, et il avait raison : le garde IMPORTE désormais l'autorité
+unique, et la vérification a révélé que les numéros sous 10 sont
+ambigus par construction (cinq blocs portent le (1)) : la règle G4 est
+réécrite, les clés ambiguës retirées de la table ; troisième,
+l'instrument de l'Œil mesurait du bruit : la police Inter en course
+depuis Google Fonts (jusqu'à 51 % de pixels d'écart) puis le fond
+VIDÉO de l'Anmeldung (rail-bg.mp4, chaque capture une image du film) :
+l'instrument bloque désormais les polices externes, fige toute vidéo à
+l'image zéro, et il est prouvé STABLE sur trois laufs ; quatrième, la
+base des défauts connus : un défaut de loi hérité (les cinq cibles sous
+44 px, en file de pré-phase) ne bloque pas la Porte, sinon elle
+bloquerait le déploiement qui le corrige : elle ne rougit que sur du
+NEUF, et la base fond à chaque correction.
+
+Reste de la phase B : le Greffier. Puis la pré-phase corrections, puis
+la Campagne Zéro.

@@ -1,7 +1,7 @@
 {
-  "joue_le": "2026-08-26T22:51:16.699Z",
-  "base": "https://josan-cockpit.de",
-  "mode": "PRODUKTION",
+  "joue_le": "2026-08-27T00:39:28.204Z",
+  "base": "http://localhost:4173",
+  "mode": "LOKAL",
   "sondes": [
     {
       "nom": "anmeldung-sprachen",

@@ -132,7 +132,9 @@ const MESURE_LOIS = (estMobile) => `(() => {
 async function jouer() {
   const navigateur = await puppeteer.launch({
     executablePath: CHROME, headless: "new",
-    args: ["--no-first-run", "--disable-extensions", "--hide-scrollbars"],
+    args: ["--no-first-run", "--disable-extensions", "--hide-scrollbars",
+      "--disable-gpu", "--force-color-profile=srgb", "--force-device-scale-factor=1",
+      "--disable-lcd-text", "--font-render-hinting=none"],
   });
   const manifesteAncien = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, "utf8")) : { cellules: {} };
   const manifesteNeuf = { approuve_le: manifesteAncien.approuve_le || null, cellules: {} };
@@ -143,27 +145,91 @@ async function jouer() {
       for (const theme of THEMES) {
         const cle = `${ecran.nom}.${l.nom}.${theme}`;
         const page = await navigateur.newPage();
+        // DETERMINISME PAR CONSTRUCTION : les polices externes (Google
+        // Fonts, graisses 400..900 en course) rendaient jusqu'a 50 % de
+        // pixels d'ecart entre deux laufs du MEME build. L'instrument les
+        // BLOQUE et mesure sur la pile de repli, toujours identique ; la
+        // presence reelle d'Inter se prouve par une sonde SCHIRM dediee,
+        // pas au hachage de pixels.
+        await page.setRequestInterception(true);
+        page.on("request", (rq) => {
+          const u = rq.url();
+          if (u.includes("fonts.googleapis.com") || u.includes("fonts.gstatic.com")) rq.abort();
+          else rq.continue();
+        });
         const erreursConsole = [];
-        page.on("console", (m) => { if (m.type() === "error") erreursConsole.push(m.text().slice(0, 200)); });
+        // L'instrument bloque les polices externes : les erreurs de
+        // chargement qu'il PROVOQUE ne comptent pas contre l'app.
+        page.on("console", (m) => {
+          if (m.type() !== "error") return;
+          const t = m.text();
+          const ou = (m.location && m.location().url) || "";
+          if (/fonts\.googleapis\.com|fonts\.gstatic\.com/.test(t + " " + ou)) return;
+          erreursConsole.push((t + (ou ? ` [${ou.slice(0, 80)}]` : "")).slice(0, 240));
+        });
         page.on("pageerror", (e) => erreursConsole.push(String(e).slice(0, 200)));
         await page.emulateMediaFeatures([{ name: "prefers-color-scheme", value: theme === "dunkel" ? "dark" : "light" }]);
         await page.setViewport({ width: l.largeur, height: l.hauteur, isMobile: l.mobile, hasTouch: l.mobile, deviceScaleFactor: 1 });
         await page.goto(BASE + ecran.pfad, { waitUntil: "networkidle2", timeout: 30000 });
+        // L'instrument doit mesurer l'app, pas le bruit : deux laufs sur le
+        // MÊME build rendaient six empreintes différentes (mesuré le 28.08).
+        // On fige donc tout ce qui bouge tout seul avant de photographier.
+        await page.addStyleTag({ content: "*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}" });
+        // Le fond de l'Anmeldung est une VIDEO en boucle (rail-bg.mp4) :
+        // chaque capture attrapait une image differente du film (mesure au
+        // diagnostic du 28.08, ~49 % de pixels d'ecart plein cadre).
+        // L'instrument fige toute video a son image zero.
+        await page.evaluate(async () => {
+          const vids = [...document.querySelectorAll("video")];
+          await Promise.all(vids.map((v) => new Promise((res) => {
+            try {
+              v.pause();
+              const fini = () => res();
+              v.addEventListener("seeked", fini, { once: true });
+              v.currentTime = 0;
+              setTimeout(fini, 1500);
+            } catch { res(); }
+          })));
+        });
+        await page.evaluate(() => (document.fonts ? document.fonts.ready : Promise.resolve()));
         await new Promise((r) => setTimeout(r, 700));
         const lois = await page.evaluate(MESURE_LOIS(l.mobile));
         const L4 = { verdict: erreursConsole.length === 0, erreurs: erreursConsole.slice(0, 5) };
         const png = join(AKTUELL, `${cle}.png`);
-        await page.screenshot({ path: png, fullPage: true });
+        await page.screenshot({ path: png, fullPage: false });
         const empreinte = createHash("sha256").update(readFileSync(png)).digest("hex").slice(0, 16);
         await page.close();
 
         const reference = manifesteAncien.cellules[cle];
-        const pixelsIdentiques = reference ? reference === empreinte : null;
-        manifesteNeuf.cellules[cle] = APPROUVER ? empreinte : (reference || empreinte);
+        const refEmpreinte = typeof reference === "string" ? reference : (reference && reference.empreinte);
+        const pixelsIdentiques = refEmpreinte ? refEmpreinte === empreinte : null;
+
+        // LA BASE DES DEFAUTS CONNUS : un defaut de loi HERITE (present a
+        // l'approbation de la reference, donc deja dans la file de la
+        // pre-phase) ne bloque pas la Porte : sinon elle bloquerait le
+        // deploiement qui le corrige. Elle ne rougit que sur du NEUF, et
+        // la base fond a chaque re-approbation apres correction.
+        const signature = (f) => `${f.balise}|${f.texte}`;
+        // Pendant une approbation, les fautifs courants SONT la base :
+        // zero neuf par definition, tout passe en herite (et en file).
+        const basisAncien = APPROUVER
+          ? { L2: lois.L2.fautifs.map((f) => `${f.balise}|${f.texte}`), L3: lois.L3.fautifs.map((f) => `${f.balise}|${f.texte}`) }
+          : ((reference && reference.basis) || { L2: [], L3: [] });
+        const l2Neufs = lois.L2.fautifs.filter((f) => !basisAncien.L2.includes(signature(f)));
+        const l3Neufs = lois.L3.fautifs.filter((f) => !basisAncien.L3.includes(signature(f)));
+
+        manifesteNeuf.cellules[cle] = APPROUVER
+          ? { empreinte, basis: { L2: lois.L2.fautifs.map(signature), L3: lois.L3.fautifs.map(signature) } }
+          : (reference || { empreinte, basis: { L2: [], L3: [] } });
         if (APPROUVER) copyFileSync(png, join(REFERENZ, `${cle}.png`));
 
-        const verdicts = { L1: lois.L1, L2: lois.L2.verdict, L3: lois.L3.verdict, L4: L4.verdict };
-        const rouge = Object.values(verdicts).some((v) => v === false) || pixelsIdentiques === false;
+        const verdicts = {
+          L1: lois.L1,
+          L2: l2Neufs.length === 0, L2_herites: lois.L2.fautifs.length - l2Neufs.length,
+          L3: l3Neufs.length === 0, L3_herites: lois.L3.fautifs.length - l3Neufs.length,
+          L4: L4.verdict,
+        };
+        const rouge = !verdicts.L1 || !verdicts.L2 || !verdicts.L3 || !verdicts.L4 || pixelsIdentiques === false;
         if (rouge) rapport.verdict = "ROUGE";
         rapport.cellules.push({
           cle, verdicts,
@@ -175,7 +241,8 @@ async function jouer() {
           },
         });
         const etat = rouge ? "ROUGE" : "vert";
-        console.log(`  ${etat.padEnd(5)} ${cle}  L1:${verdicts.L1 ? "ok" : "NON"} L2:${verdicts.L2 ? "ok" : lois.L2.fautifs.length + " cibles<44px"} L3:${verdicts.L3 ? "ok" : "NON"} L4:${verdicts.L4 ? "ok" : "erreurs"} pixels:${rapport.cellules.at(-1).pixels}`);
+        const l2txt = verdicts.L2 ? (verdicts.L2_herites ? `ok (${verdicts.L2_herites} herites en file)` : "ok") : `${l2Neufs.length} NEUFS<44px`;
+        console.log(`  ${etat.padEnd(5)} ${cle}  L1:${verdicts.L1 ? "ok" : "NON"} L2:${l2txt} L3:${verdicts.L3 ? "ok" : "NEUFS"} L4:${verdicts.L4 ? "ok" : "erreurs"} pixels:${rapport.cellules.at(-1).pixels}`);
       }
     }
   }

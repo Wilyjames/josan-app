@@ -1,33 +1,35 @@
 {
-  "joue_le": "2026-08-26T22:34:15.919Z",
+  "joue_le": "2026-08-27T00:39:14.125Z",
   "base": "http://localhost:4173",
   "cellules": [
     {
       "cle": "anmeldung.handy.hell",
       "verdicts": {
         "L1": true,
-        "L2": false,
+        "L2": true,
+        "L2_herites": 5,
         "L3": true,
+        "L3_herites": 0,
         "L4": true
       },
-      "pixels": "REFERENCE_POSEE",
-      "empreinte": "caefb28c62e319ae",
+      "pixels": "IDENTIQUES",
+      "empreinte": "a4d3785af36df516",
       "details": {
         "L2_fautifs": [
           {
             "balise": "select",
             "texte": "Deutsch\nFrançais\nEnglish\nTürkçe\nPolski\nR",
-            "px": 31
+            "px": 32
           },
           {
             "balise": "button",
             "texte": "Mitarbeiter",
-            "px": 36
+            "px": 37
           },
           {
             "balise": "button",
             "texte": "Disposition",
-            "px": 36
+            "px": 37
           },
           {
             "balise": "button",
@@ -37,7 +39,7 @@
           {
             "balise": "button",
             "texte": "Passwort vergessen?",
-            "px": 17
+            "px": 18
           }
         ],
         "L2_nombre": 5,
@@ -49,28 +51,30 @@
       "cle": "anmeldung.handy.dunkel",
       "verdicts": {
         "L1": true,
-        "L2": false,
+        "L2": true,
+        "L2_herites": 5,
         "L3": true,
+        "L3_herites": 0,
         "L4": true
       },
-      "pixels": "REFERENCE_POSEE",
-      "empreinte": "4e3fb02cf9be434c",
+      "pixels": "IDENTIQUES",
+      "empreinte": "a4d3785af36df516",
       "details": {
         "L2_fautifs": [
           {
             "balise": "select",
             "texte": "Deutsch\nFrançais\nEnglish\nTürkçe\nPolski\nR",
-            "px": 31
+            "px": 32
           },
           {
             "balise": "button",
             "texte": "Mitarbeiter",
-            "px": 36
+            "px": 37
           },
           {
             "balise": "button",
             "texte": "Disposition",
-            "px": 36
+            "px": 37
           },
           {
             "balise": "button",
@@ -80,7 +84,7 @@
           {
             "balise": "button",
             "texte": "Passwort vergessen?",
-            "px": 17
+            "px": 18
           }
         ],
         "L2_nombre": 5,
@@ -93,11 +97,13 @@
       "verdicts": {
         "L1": true,
         "L2": true,
+        "L2_herites": 0,
         "L3": true,
+        "L3_herites": 0,
         "L4": true
       },
-      "pixels": "REFERENCE_POSEE",
-      "empreinte": "e2450ad92b1229b3",
+      "pixels": "IDENTIQUES",
+      "empreinte": "ecfe6c114b5272bf",
       "details": {
         "L2_fautifs": [],
         "L2_nombre": 0,
@@ -110,11 +116,13 @@
       "verdicts": {
         "L1": true,
         "L2": true,
+        "L2_herites": 0,
         "L3": true,
+        "L3_herites": 0,
         "L4": true
       },
-      "pixels": "REFERENCE_POSEE",
-      "empreinte": "5513a793057adfe6",
+      "pixels": "IDENTIQUES",
+      "empreinte": "ecfe6c114b5272bf",
       "details": {
         "L2_fautifs": [],
         "L2_nombre": 0,
@@ -127,18 +135,18 @@
       "verdicts": {
         "L1": true,
         "L2": true,
+        "L2_herites": 0,
         "L3": true,
-        "L4": false
+        "L3_herites": 0,
+        "L4": true
       },
-      "pixels": "REFERENCE_POSEE",
-      "empreinte": "b11309c96a685bdc",
+      "pixels": "IDENTIQUES",
+      "empreinte": "84fbd63ef7b3a358",
       "details": {
         "L2_fautifs": [],
         "L2_nombre": 0,
         "L3_fautifs": [],
-        "L4_erreurs": [
-          "Failed to load resource: the server responded with a status of 404 ()"
-        ]
+        "L4_erreurs": []
       }
     },
     {
@@ -146,11 +154,13 @@
       "verdicts": {
         "L1": true,
         "L2": true,
+        "L2_herites": 0,
         "L3": true,
+        "L3_herites": 0,
         "L4": true
       },
-      "pixels": "REFERENCE_POSEE",
-      "empreinte": "9703cef906aafe51",
+      "pixels": "IDENTIQUES",
+      "empreinte": "84fbd63ef7b3a358",
       "details": {
         "L2_fautifs": [],
         "L2_nombre": 0,
@@ -159,5 +169,5 @@
       }
     }
   ],
-  "verdict": "ROUGE"
+  "verdict": "VERT"
 }

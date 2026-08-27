@@ -43,9 +43,14 @@ chaque Revier dont les écrans proposent ; la sécurité et le mobile
 le Werksreset (TEST 100) forment deux Reviere propres, parce qu'ils
 sont globaux par nature.
 
-G4, le Wortlaut : chaque clause de docs/ANFORDERUNGEN-WORTLAUT.md est
-revendiquée par au moins un Revier (la couverture générée de la Loi
-vivante). Le registre n'est pas fini quand le dernier Revier est sec :
+G4, le Wortlaut : chaque entrée du REGISTRE (les numéros à partir de
+10, énumérés par l'autorité unique scripts/wortlaut-registre.mjs, jamais
+par une regex recopiée : l'invariant du n°298) est revendiquée par au
+moins un Revier. Les blocs anciens à sous-numéros (1) à (9) sont
+AMBIGUS par construction (cinq blocs portent le (1)) : ils ne se
+revendiquent pas par clé de numéro, ils sont couverts par la lecture
+clause par clause (rubrique A15) et par la couverture générée de la Loi
+vivante. Le registre n'est pas fini quand le dernier Revier est sec :
 il est fini quand la couverture ne montre plus aucun trou. Une entrée
 nouvelle du Wortlaut sans Revier preneur met le registre en rouge.
 

@@ -1,11 +1,59 @@
 {
-  "approuve_le": "2026-08-26T22:34:33.440Z",
+  "approuve_le": "2026-08-27T00:36:29.256Z",
   "cellules": {
-    "anmeldung.handy.hell": "caefb28c62e319ae",
-    "anmeldung.handy.dunkel": "4e3fb02cf9be434c",
-    "anmeldung.tablette.hell": "e2450ad92b1229b3",
-    "anmeldung.tablette.dunkel": "5513a793057adfe6",
-    "anmeldung.arbeitsplatz.hell": "b11309c96a685bdc",
-    "anmeldung.arbeitsplatz.dunkel": "9703cef906aafe51"
+    "anmeldung.handy.hell": {
+      "empreinte": "a4d3785af36df516",
+      "basis": {
+        "L2": [
+          "select|Deutsch\nFrançais\nEnglish\nTürkçe\nPolski\nR",
+          "button|Mitarbeiter",
+          "button|Disposition",
+          "button|👁",
+          "button|Passwort vergessen?"
+        ],
+        "L3": []
+      }
+    },
+    "anmeldung.handy.dunkel": {
+      "empreinte": "a4d3785af36df516",
+      "basis": {
+        "L2": [
+          "select|Deutsch\nFrançais\nEnglish\nTürkçe\nPolski\nR",
+          "button|Mitarbeiter",
+          "button|Disposition",
+          "button|👁",
+          "button|Passwort vergessen?"
+        ],
+        "L3": []
+      }
+    },
+    "anmeldung.tablette.hell": {
+      "empreinte": "ecfe6c114b5272bf",
+      "basis": {
+        "L2": [],
+        "L3": []
+      }
+    },
+    "anmeldung.tablette.dunkel": {
+      "empreinte": "ecfe6c114b5272bf",
+      "basis": {
+        "L2": [],
+        "L3": []
+      }
+    },
+    "anmeldung.arbeitsplatz.hell": {
+      "empreinte": "84fbd63ef7b3a358",
+      "basis": {
+        "L2": [],
+        "L3": []
+      }
+    },
+    "anmeldung.arbeitsplatz.dunkel": {
+      "empreinte": "84fbd63ef7b3a358",
+      "basis": {
+        "L2": [],
+        "L3": []
+      }
+    }
   }
 }

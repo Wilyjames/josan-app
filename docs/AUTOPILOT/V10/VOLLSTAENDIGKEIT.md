@@ -7,7 +7,7 @@ orphelin : la complétude se conquiert, elle ne s'affirme pas.
 | garde | à revendiquer | revendiqués | orphelins | verdict |
 |---|---|---|---|---|
 | G1 · TESTs du ledger A | 100 | 100 | 0 | VERT |
-| G4 · entrées du Wortlaut | 159 | 159 | 0 | VERT |
+| G4 · entrées du Wortlaut | 154 | 154 | 0 | VERT |
 | G6 · défauts n155..n<NNN> | 188 | 188 | 0 | VERT |
 | G7 · fins ouvertes (RESERVE) | 33 | 33 | 0 | VERT |
 
