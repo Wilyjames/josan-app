@@ -1,0 +1,123 @@
+-- ============================================================================
+--  n°367 — LA PORTE DES TABLES S'EST FERMEE, CELLE DES FONCTIONS EST RESTEE
+--  OUVERTE. ET CE N'EST PAS UN OUBLI : C'EST LE MEME PIEGE, UN CRAN PLUS BAS.
+--
+--  CE QUI VIENT DE SE PASSER, MESURE EN PRODUCTION LE 27.08 SANS AUCUN
+--  IDENTIFIANT (sonde `netzwerk-ohne-sitzung`, capture
+--  v10-r01-F-n367-la-porte-des-fonctions-est-restee-ouverte.jpeg) :
+--    · 09h20 : les 61 tables repondaient HTTP 200 a un anonyme (n°366).
+--    · 09h27 : elles repondent toutes 401 / 42501. La migration
+--      20260827120000_anon_grants_widerrufen.sql a ete appliquee, et elle a
+--      tenu parole : lecture, INSERT, PATCH et DELETE sont refuses AU GRANT
+--      sur les 62 tables. Le n°366 est CLOS.
+--    · au meme instant, la clause 4 de cette meme migration, celle qui
+--      disait retirer a `anon` le droit d'EXECUTER les fonctions du schema,
+--      n'a rien retire du tout. Mesure, six fonctions appelees sans session :
+--        rpc/rolle_v2          → HTTP 200  "administrator"
+--        rpc/jwt_rolle         → HTTP 200  null
+--        rpc/eigene_mitarbeiter_id → HTTP 200  null
+--        rpc/authorize         → HTTP 200  false
+--        rpc/app_state_lesbar  → HTTP 200  false
+--        rpc/ln_anfordern      → HTTP 400  P0001 « Schicht … nicht gefunden »
+--
+--  LA DERNIERE LIGNE EST LA PLUS GRAVE, ET IL FAUT LA LIRE LENTEMENT.
+--  `ln_anfordern` est `security definer` et elle ECRIT : son corps fait
+--  `insert into public.leistungsnachweise`. Un inconnu, muni de la seule cle
+--  publiable que tout navigateur telecharge, est ENTRE DEDANS. Elle ne l'a
+--  pas refuse : elle a commence son travail, cherche le Schicht demande, ne
+--  l'a pas trouve — parce que la sonde lui a donne l'UUID nul, exprès — et
+--  a leve SON PROPRE message. Avec l'identifiant d'un Schicht reel, la ligne
+--  serait nee, ecrite par le proprietaire de la fonction, PAR-DESSUS la RLS.
+--
+--  POURQUOI LA CLAUSE 4 N'A RIEN FAIT. Un privilege de table et un privilege
+--  d'execution ne viennent pas de la meme main :
+--    · une table neuve n'accorde rien a PUBLIC — d'ou l'efficacite du
+--      `revoke … from anon` sur les tables ;
+--    · une FONCTION neuve accorde `execute` a PUBLIC, c'est le defaut de
+--      `create function` en PostgreSQL. Et `anon` est membre de PUBLIC.
+--  Retirer un droit a `anon` quand il le tient de PUBLIC ne retire rien : le
+--  role garde par heritage ce qu'on vient de lui oter en propre. Il faut
+--  nommer PUBLIC, ou ne rien nommer du tout.
+--
+--  LE DEPOT LE SAVAIT — POUR VINGT-QUATRE FONCTIONS. Les migrations de la v2
+--  portent 24 lignes `revoke execute on function public.X(…) from public;`,
+--  ecrites une par une, a la main, au fil des blocs P2 a P9. Elles sont la
+--  preuve que le piege etait connu ; elles sont aussi la raison pour laquelle
+--  il a survecu : cent fonctions sur cent vingt-quatre ne l'ont jamais eue,
+--  et rien dans le depot ne rendait l'oubli visible. Meme forme que le n°366 :
+--  ce n'est pas ce que les migrations ECRIVENT qui manque, c'est ce qu'elles
+--  ne DEFONT pas.
+--
+--  CE QUI TIENT ENCORE AUJOURD'HUI, ET QU'ON NE DOIT PAS PRENDRE POUR UNE
+--  SERRURE. Vingt-cinq des vingt-huit fonctions `security definer` qui
+--  ecrivent et que PostgREST peut appeler ouvrent leur corps par un
+--  `authorize(…)` qui repond NON sans session. C'est la TROISIEME serrure,
+--  et c'est la derniere : elle est ecrite a la main, fonction par fonction.
+--  Les trois qui ne l'ont pas, verifiees une par une :
+--    · ln_anfordern(uuid, text)             → mesuree ci-dessus, elle entre
+--    · erinnerungen_verarbeiten()           → SANS argument : elle parcourt
+--      les rappels dus et NOTIFIE des gens reels. Jamais appelee par le
+--      moteur : aucune valeur ne peut la rendre inoffensive.
+--    · rechnung_vorschlag_generieren(uuid, text) → SANS argument obligatoire :
+--      elle fabrique des affectations de factures. Jamais appelee non plus.
+--  Ces deux dernieres sont donc constatees AU DEPOT et pas au reseau, et
+--  leur motif est ecrit ici pour qu'il ne se perde pas.
+--
+--  EFFET DE BORD ATTENDU : aucun. Verifie fonction par fonction avant
+--  d'ecrire ce fichier : 79 des 80 fonctions appelables du schema portent
+--  deja leur `grant execute … to authenticated, service_role` nominatif.
+--  La 80e est `rolle_v2(text)`, que le client n'appelle jamais en RPC (elle
+--  ne sert qu'a l'interieur du hook de jeton et d'un trigger, qui s'executent
+--  sous leur proprietaire) — la clause 2 lui pose quand meme son grant
+--  nominatif, pour qu'aucune fonction du schema ne dependent plus de PUBLIC.
+--
+--  QUI L APPLIQUE, ET POURQUOI PAS CE TICK CI. Depuis le Wortlaut 177
+--  (27.08, 11h41), c est le MOTEUR qui applique ses migrations : etat AVANT
+--  mesure et ecrit au navigateur, application par la voie de la maison
+--  (migration-supabase.ps1, sept portes), puis DEUX preuves -- la console de
+--  production muette, et l application jouee a l ecran sur les surfaces
+--  touchees. Ce tick a fait tout ce qu il pouvait faire : l etat AVANT est
+--  mesure et ecrit (n367_etat = OUVERT, les six fonctions nommees avec leur
+--  reponse), et le banc a blanc est VERT (MIGRATION_STATUS=DRYRUN_PRET, 1
+--  migration en attente, photo 75 tables / 4867 lignes).
+--  IL NE L A PAS APPLIQUEE, ET LE MOTIF EST LA 177 ELLE MEME : << un
+--  privilege retire se verifie des DEUX cotes >>. Ce que anon PERD se mesure
+--  sans session ; ce que authenticated GARDE se joue a l ecran de
+--  l application, et le profil V10 ne porte aucun jeton (Q19). Or ce fichier
+--  touche l EXECUTE de TOUTES les fonctions du schema, donc chaque ecran de
+--  chaque profil des 69. L appliquer en ne pouvant prouver qu un cote serait
+--  exactement le risque que la 177 a ete ecrite pour interdire.
+--  LE TICK QUI AURA UNE SESSION L APPLIQUE ET LA CLOT EN QUELQUES MINUTES.
+-- ============================================================================
+
+-- 1) La 80e fonction recoit son grant nominatif AVANT qu'on retire PUBLIC :
+--    dans cet ordre, aucune seconde ne passe sans droit.
+grant execute on function public.rolle_v2(text) to authenticated, service_role;
+
+-- 2) Retirer a PUBLIC — donc a `anon`, et a tout role futur qui en herite —
+--    le droit d'executer quoi que ce soit dans le schema public. C'est la
+--    clause que le 20260827120000 avait ecrite contre `anon` seul, et qui
+--    pour cette raison n'avait rien retire.
+revoke execute on all functions in schema public from public;
+revoke execute on all functions in schema public from anon;
+
+-- 3) LA LIGNE QUI PROTEGE L'AVENIR, et c'est la meme lecon qu'au n°366 :
+--    sans elle, la PROCHAINE fonction creee dans public rouvrirait le trou
+--    toute seule, en silence, par le simple defaut de `create function`.
+alter default privileges in schema public revoke execute on functions from public;
+alter default privileges in schema public revoke execute on functions from anon;
+
+--    RESERVE HONNETE, NOMMEE PARCE QU'ELLE N'A PAS PU ETRE MESUREE DU
+--    DEHORS : deux fonctions n'ont leur grant nominatif que pour
+--    `authenticated` — `app_state_ist_lohn(text)` et `app_state_lesbar(text)`,
+--    les deux portes que la policy de lecture du Lohn consulte. Pour
+--    `service_role`, qui contourne la RLS et ne les evalue donc jamais, elles
+--    ne devraient pas manquer ; la clause ci-dessous le pose quand meme, pour
+--    que la question ne se repose plus.
+grant execute on function public.app_state_ist_lohn(text) to service_role;
+grant execute on function public.app_state_lesbar(text)  to service_role;
+
+-- 4) `authenticated` et `service_role` ne sont pas touches : leurs droits
+--    sont nominatifs depuis le premier jour, et c'est la RLS qui fait
+--    autorite pour eux. Cette migration ne parle que de ce que PUBLIC
+--    donnait sans que personne ne l'ait accorde.

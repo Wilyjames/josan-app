@@ -2,13 +2,13 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-08-27 09:32.
+Compile le 2026-08-27 09:42.
 
 ## Le compte
 
-166 entrees marquees dans le Wortlaut, dont 5 aux numeros
+167 entrees marquees dans le Wortlaut, dont 5 aux numeros
 ambigus d'avant la numerotation continue (section dediee). Sur les
-autres, 158 portent au moins une preuve (citation au code
+autres, 159 portent au moins une preuve (citation au code
 livre, Revier a la table, dossier) ; 3 n'en portent AUCUNE : la
 premiere dette de la Campagne Zero, listee ci-dessous.
 
@@ -198,3 +198,4 @@ abschluss
 | 174 | LA CAMPAGNE COMMENCE PAR UN MITARBEITER-TEST PLANIFIABLE. | METHODE-v10 | 0 | — |
 | 175 | LES MITARBEITER-TEST SE CRÉENT UNE FOIS, POUR TOUTE LA CAMPAGNE. | METHODE-v10 | 0 | — |
 | 176 | LE TRANSVERSAL POUSSE LE SCÉNARIO JUSQU'AU BOUT DE SES IMPACTS. | METHODE-v10 | 0 | — |
+| 177 | LE MOTEUR APPLIQUE LES MIGRATIONS, ET LES ÉPROUVE À L'ÉCRAN. | METHODE-v10 | 0 | — |

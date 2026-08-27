@@ -16,14 +16,28 @@
 //  route RPC, et les portes Edge — et non le seul couloir où la réponse
 //  était déjà connue.
 //
-//  CE QU'ELLE A TROUVÉ, ET QUI VIT AU DÉFAUT n°366 : `app_state` répond
-//  401 (42501, refus au GRANT) ; les autres répondent 200, et le PATCH
-//  comme le DELETE y répondent 204 — le verbe a été EXÉCUTÉ, il n'a
-//  touché aucune ligne parce que le filtre ne pouvait en désigner
-//  aucune. `anon` détient donc bien les privilèges SELECT, UPDATE et
-//  DELETE sur ces tables. Aucune donnée ne sort aujourd'hui : la
-//  lecture rend zéro ligne partout. Mais la ceinture est là, et les
-//  bretelles n'existent que sur une table sur soixante-trois.
+//  CE QU'ELLE A TROUVÉ — n°366, ET IL EST CLOS DEPUIS LE 27.08. Elle a
+//  d'abord mesuré que `app_state` refusait au GRANT (401/42501) pendant
+//  que les 61 autres tables répondaient 200, PATCH et DELETE compris.
+//  La migration `20260827120000_anon_grants_widerrufen.sql` a été
+//  appliquée entre 09h20 et 09h27, et la sonde a mesuré la différence
+//  sur le même instrument, le même jour : plus une table lisible, plus
+//  un verbe exécuté, et les soixante INSERT au corps vide refusés par
+//  « permission denied for table ». La ceinture est posée. Le verdict
+//  reste MESURÉ à chaque ronde et jamais gravé : `n366_etat` le dira de
+//  lui-même le jour où quelqu'un rouvrira la porte.
+//
+//  CE QU'ELLE A TROUVÉ ENSUITE, ET QUI EST OUVERT — n°367. La porte des
+//  tables s'est fermée ; celle des FONCTIONS ne s'est pas fermée avec
+//  elle, et ce n'est pas un oubli : `create function` accorde `execute`
+//  à PUBLIC, `anon` est membre de PUBLIC, et un `revoke … from anon` ne
+//  retire pas ce qu'un rôle tient par héritage. La clause 4 de la
+//  migration ci-dessus croyait le faire ; elle n'a rien retiré. Mesuré
+//  ici, sans session : six fonctions du schéma répondent — dont
+//  `ln_anfordern`, `security definer`, dont le corps fait `insert into
+//  leistungsnachweise`. Elle n'a pas refusé l'inconnu : elle a
+//  travaillé, et n'a rendu la main que parce que la sonde lui a donné
+//  l'UUID nul exprès.
 //
 //  L'INSERT, LUI, SE JOUE DÉSORMAIS — ET VOICI POURQUOI IL EST SÛR.
 //  Le tick précédent l'avait remis à plus tard, faute d'un filtre capable
@@ -85,6 +99,8 @@
 //  Aucun identifiant n'entre ici : la sonde est anonyme, c'est le sujet.
 // ============================================================
 
+import { filetsDuDepot } from "../../balayage/filet-not-null.mjs";
+
 /** Les tables du schéma public, telles que les migrations les créent.
  *  La liste est celle du DÉPÔT, pas celle que l'app utilise : une table
  *  que le client ne touche jamais reste une porte ouverte sur le réseau. */
@@ -133,6 +149,73 @@ const MATIERE_DU_LOHN = [
 ];
 const UUID_NUL = "00000000-0000-0000-0000-000000000000";
 
+/** LE FILET DE CHAQUE TABLE, RELU AU DÉPÔT À CHAQUE RONDE.
+ *  `filetsDuDepot()` rejoue les 45 migrations dans l'ordre, ALTER
+ *  compris, et rend pour chaque table ses colonnes `not null` SANS
+ *  `default`. On ne recopie donc plus la liste à la main : le jour où
+ *  une migration relâche une colonne, la sonde le sait sans qu'on
+ *  l'édite — et elle cesse d'elle-même de jouer l'INSERT sur la table
+ *  qui vient de perdre son filet. C'est la leçon de `leistungsnachweise`
+ *  transformée en mécanisme.
+ *
+ *  POURQUOI TOUTES LES TABLES, ET PLUS SEULEMENT CELLES DU LOHN. La
+ *  ronde précédente a mesuré que sur les neuf tables de l'argent, c'est
+ *  la RLS — et elle SEULE — qui arrête l'INSERT anonyme. Une serrure
+ *  unique ne se vérifie pas sur un échantillon : il suffit d'UNE table
+ *  sans `enable row level security`, ou d'UNE policy en `using (true)`,
+ *  et il n'y a plus rien derrière. La question se pose donc à toute la
+ *  surface, ou elle ne se pose pas. */
+const FILETS = filetsDuDepot();
+const INSERT_TOUT = TABLES.map((t) => ({ t, filet: (FILETS[t] || [])[0] || null }));
+
+/** LES FONCTIONS DU SCHÉMA, ÉPROUVÉES SANS SESSION.
+ *  CRITÈRE D'ADMISSION, ET IL EST STRICT : on n'appelle QUE des fonctions
+ *  dont le corps, lu au dépôt, est un SELECT pur — aucun insert, update,
+ *  delete, aucun appel qui en contienne. Le schéma en porte cent vingt et
+ *  beaucoup ÉCRIVENT (`ln_einreichen`, `schicht_bestaetigen`,
+ *  `kraftstoff_anfrage_einreichen`, …) : celles-là ne se mesurent pas du
+ *  dehors, on ne les appelle jamais pour voir. Les cinq retenues :
+ *    · eigene_mitarbeiter_id()      security definer, `select … where
+ *                                   p.id = auth.uid()` — l'identité
+ *    · jwt_rolle()                  lit la revendication du jeton
+ *    · rolle_v2(text)               immutable, un simple `case`
+ *    · authorize(text)              security definer, lit role_permissions
+ *                                   PAR-DESSUS la RLS — la porte des droits
+ *    · app_state_lesbar(text)       security definer — LA PORTE DE LECTURE
+ *                                   DU LOHN elle-même (R01), celle que la
+ *                                   policy `app_state_lesen` consulte
+ *  Ce que la passe cherche est double : ce que ces portes RÉPONDENT à un
+ *  inconnu (assertions), et si elles lui répondent TOUT COURT (mesure). */
+const FONCTIONS_LISIBLES = [
+  { f: "eigene_mitarbeiter_id", corps: {} },
+  { f: "jwt_rolle", corps: {} },
+  { f: "rolle_v2", corps: { p_v1: "master" } },
+  { f: "authorize", corps: { p_permission: "lohn.select" } },
+  { f: "app_state_lesbar", corps: { p_key: "state:lohn" } },
+  // LA SIXIÈME N'EST PAS EN LECTURE, ET C'EST LE POINT. `ln_anfordern`
+  // est `security definer` et ELLE ÉCRIT (`insert into
+  // leistungsnachweise`). On l'appelle quand même, et sans rien écrire :
+  // son premier geste est de chercher le Schicht, et sur l'UUID nul elle
+  // lève « Schicht … nicht gefunden » AVANT la moindre écriture. Même
+  // instrument que l'INSERT au corps vide — une demande qui ne peut pas
+  // aboutir — et même discriminant : si le privilège manquait, Postgres
+  // répondrait « permission denied for function », jamais son message à
+  // elle. C'est la porte d'écriture prise sur le fait, sans un octet.
+  { f: "ln_anfordern", corps: { p_schicht_id: "00000000-0000-0000-0000-000000000000" } },
+];
+
+/** CE QU'ON N'APPELLE PAS, ET POURQUOI — un refus exige son motif.
+ *  `erinnerungen_verarbeiten()` et `rechnung_vorschlag_generieren()` sont
+ *  `security definer`, sans un seul argument obligatoire, sans aucun
+ *  contrôle de droit dans leur corps, et elles ÉCRIVENT dès la première
+ *  ligne : la première parcourt les rappels dus et NOTIFIE des gens
+ *  réels, la seconde fabrique des propositions d'affectation de factures.
+ *  Aucune valeur d'argument ne peut les rendre inoffensives — les
+ *  appeler, c'est les exécuter. Elles restent donc mesurées AU DÉPÔT
+ *  (aucune ligne `revoke … from public` ne les nomme) et jamais au
+ *  réseau. Le mécanisme, lui, est prouvé par les six ci-dessus. */
+const FONCTIONS_NON_JOUEES = ["erinnerungen_verarbeiten", "rechnung_vorschlag_generieren"];
+
 /** Les portes Edge qui tiennent leur gardien AVANT de lire le moindre
  *  corps de requête : `if (!jwt) return 401`. Les appeler sans en-tête
  *  d'autorisation est donc un geste prouvé sans effet. */
@@ -143,25 +226,31 @@ const REFUSE = (s) => s === 401 || s === 403;
 export const probe = {
   nom: "netzwerk-ohne-sitzung",
   braucht: "oeffentlich",
-  origine: "R01 · A1 (les droits du lieu), branche anonyme élargie · n°366",
+  origine: "R01 · A1 (les droits du lieu), branche anonyme élargie · n°366 (clos), n°367 (ouvert)",
   // Chaque refus HTTP fait écrire au navigateur une ligne rouge. Elles
   // sont la preuve, pas l'incident (doctrine n°365). Le compte exact, et
   // il se tient poste par poste — un plafond qu'on arrondit ne garde
   // plus rien :
-  //    3 · app_state en SELECT, PATCH et DELETE (le témoin durci)
+  //   62 · la lecture des 62 tables du schéma — toutes refusées au GRANT
+  //        depuis que le n°366 est clos
+  //   22 · le PATCH et le DELETE des onze tables de la matière du Lohn
+  //   60 · les soixante INSERT au corps vide (62 tables moins les deux
+  //        sans filet). Ils repartent soit en 401 (une serrure a tenu),
+  //        soit en 400 — et le 400 serait alors la mesure la plus grave
+  //        de la sonde : les DEUX serrures ouvertes, la contrainte seule
+  //        ayant retenu la ligne. Il est donc attendu, pas toléré
+  //   11 · la passe `count=planned` sur les onze tables de la matière
   //    4 · les quatre portes Edge à gardien JWT
-  //   10 · les dix INSERT au corps vide, qui repartent soit en 401 (une
-  //        serrure a tenu), soit en 400 (les deux se sont ouvertes et
-  //        seule la contrainte `not null` a retenu la ligne) ; les deux
-  //        sont des mesures, et le 400 est la plus grave : il est donc
-  //        attendu, pas toléré
-  //    1 · app_state une fois de plus, dans la passe `count=planned` —
-  //        elle relit les onze tables, et lui seul y refuse
-  //   ── 18
+  //    1 · `ln_anfordern`, qui répond 400 avec SON message à elle
+  //   ── 160, mesurés le 27.08
+  //  ET CINQ DE PLUS LE JOUR OÙ LE n°367 SE FERMERA : les cinq fonctions
+  //  qui répondent aujourd'hui 200 repartiront en 401. Le plafond les
+  //  compte d'avance — sinon la sonde rougirait le jour de la bonne
+  //  nouvelle, ce qui est exactement la faute qu'un plafond doit éviter.
   konsoleErwartet: {
     muster: [/Failed to load resource.*status of 4(00|01|03)/],
-    warum: "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait",
-    hoechstens: 18,
+    warum: "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait",
+    hoechstens: 165,
   },
   joue: async (page, o) => {
     await page.goto(o.base + "/", { waitUntil: "domcontentloaded" });
@@ -187,7 +276,7 @@ export const probe = {
     o.mesure("bundle", acces.bundle);
     o.mesure("projet", acces.url);
 
-    const r = await page.evaluate(async (url, cle, tables, matiere, portes, uuidNul) => {
+    const r = await page.evaluate(async (url, cle, tables, matiere, portes, uuidNul, insertTout, fonctions) => {
       const h = { apikey: cle, Authorization: "Bearer " + cle, "Content-Type": "application/json" };
       const lis = async (rep) => {
         const t = await rep.text();
@@ -202,9 +291,9 @@ export const probe = {
         // demande : « 0-0/1234 » ou « */1234 ». C'est la seule chose de
         // cette réponse que la RLS ne filtre pas.
         const plage = rep.headers.get("content-range");
-        return { statut: rep.status, code, message, lignes, corps, plage };
+        return { statut: rep.status, code, message, lignes, corps, plage, brut: t.slice(0, 80) };
       };
-      const out = { lectures: [], ecritures: [], insertions: [], plan: [], rpc: null, edge: [] };
+      const out = { lectures: [], ecritures: [], insertions: [], plan: [], rpc: null, edge: [], fonctions: [] };
 
       for (const t of tables) {
         try { out.lectures.push({ t, ...(await lis(await fetch(`${url}/rest/v1/${t}?select=*&limit=1`, { headers: h }))) }); }
@@ -232,7 +321,7 @@ export const probe = {
       // APRÈS le contrôle du privilège et APRÈS celui de la RLS, et le
       // message du refus nomme la serrure qui a tenu : c'est tout ce
       // qu'on est venu chercher.
-      for (const m of matiere) {
+      for (const m of insertTout) {
         // Sans filet nommé, on ne joue pas : la sonde ne parie jamais sur
         // la forme d'une table qu'elle n'a pas prouvée.
         if (!m.filet) { out.insertions.push({ t: m.t, statut: "non joue", serrure: "NON JOUE (aucun filet not null)" }); continue; }
@@ -288,6 +377,23 @@ export const probe = {
         out.rpc = { statut: rep.status, corps: (await rep.text()).slice(0, 40) };
       } catch (e) { out.rpc = { statut: "bloque", corps: String(e).slice(0, 60) }; }
 
+      // ---------- LA PORTE DES FONCTIONS, QUE LE GRANT DES TABLES NE FERME PAS ----------
+      // Un privilège de table et un privilège d'exécution ne se retirent
+      // pas du même geste, et ils ne viennent pas de la même main.
+      for (const fn of fonctions) {
+        const l = { f: fn.f };
+        try {
+          const rep = await fetch(`${url}/rest/v1/rpc/${fn.f}`,
+            { method: "POST", headers: h, body: JSON.stringify(fn.corps) });
+          const v = await lis(rep);
+          l.statut = v.statut;
+          l.code = v.code;
+          l.message = (v.message || "").slice(0, 120);
+          l.rendu = v.brut;
+        } catch (e) { l.statut = "bloque"; l.message = String(e).slice(0, 80); }
+        out.fonctions.push(l);
+      }
+
       // Les portes Edge, SANS en-tête d'autorisation : leur gardien
       // répond avant toute lecture de corps.
       for (const f of portes) {
@@ -298,7 +404,7 @@ export const probe = {
         } catch (e) { out.edge.push({ f, statut: "bloque", detail: String(e).slice(0, 60) }); }
       }
       return out;
-    }, acces.url, acces.cle, TABLES, MATIERE_DU_LOHN, PORTES_EDGE, UUID_NUL);
+    }, acces.url, acces.cle, TABLES, MATIERE_DU_LOHN, PORTES_EDGE, UUID_NUL, INSERT_TOUT, FONCTIONS_LISIBLES);
 
     // ---------- CE QUI PROTÈGE L'ARGENT AUJOURD'HUI ----------
     // La seule chose qui compte pour les 69 : aucune LIGNE ne sort.
@@ -323,6 +429,46 @@ export const probe = {
     o.mesure("rpc_eigene_mitarbeiter_id", r.rpc ? `${r.rpc.statut} ${r.rpc.corps}` : null);
     o.ok(!!r.rpc && (REFUSE(r.rpc.statut) || r.rpc.corps === "null"),
       `la route RPC ne rend aucune identité à un anonyme (lu: ${r.rpc && r.rpc.statut} ${r.rpc && r.rpc.corps})`);
+
+    // ---------- CE QUE LES PORTES DE DROIT RÉPONDENT À UN INCONNU ----------
+    // Trois assertions, et elles portent sur la RÉPONSE, pas sur le droit
+    // d'appeler : quoi qu'il arrive au privilège d'exécution, aucune de
+    // ces portes ne doit dire « oui » à quelqu'un qui n'a pas de session.
+    const fn = (n) => r.fonctions.find((x) => x.f === n) || {};
+    for (const x of r.fonctions) o.mesure("fonction_" + x.f, `${x.statut} ${x.rendu || x.code || ""}`.trim());
+    const identite = fn("eigene_mitarbeiter_id");
+    o.ok(identite.statut !== 200 || identite.rendu === "null",
+      `eigene_mitarbeiter_id ne rend aucune identité à un inconnu (lu: ${identite.statut} ${identite.rendu})`);
+    const droit = fn("authorize");
+    o.ok(droit.statut !== 200 || droit.rendu === "false",
+      `authorize('lohn.select') répond NON à un inconnu (lu: ${droit.statut} ${droit.rendu})`);
+    const porteLohn = fn("app_state_lesbar");
+    o.ok(porteLohn.statut !== 200 || porteLohn.rendu === "false",
+      `app_state_lesbar('state:lohn') — la porte de lecture du Lohn — répond NON à un inconnu (lu: ${porteLohn.statut} ${porteLohn.rendu})`);
+
+    // La porte d'ÉCRITURE : elle doit avoir refusé, et le motif du refus
+    // dit laquelle des deux serrures a tenu. Aucune ligne ne peut être
+    // née — l'assertion porte sur le fait, la mesure sur la serrure.
+    const ecrivante = fn("ln_anfordern");
+    o.ok(ecrivante.statut !== 200,
+      `ln_anfordern (security definer, elle écrit) n'aboutit pas pour un inconnu (lu: ${ecrivante.statut})`);
+
+    // ---------- n°367 · LA PORTE DES FONCTIONS EST RESTÉE OUVERTE ----------
+    // Le privilège d'EXÉCUTER n'a pas la même origine que celui de LIRE
+    // une table. `create function` accorde `execute` à PUBLIC — et `anon`
+    // est membre de PUBLIC. Un `revoke … from anon` ne retire donc RIEN :
+    // il faut nommer PUBLIC. Le dépôt le savait pour vingt-quatre
+    // fonctions, nommées une par une ; les cent autres ne l'ont jamais eu.
+    // Mesuré, jamais asserté, même doctrine que le n°366 : la correction
+    // est une migration que le moteur écrit et que Wilfrid applique.
+    const refusee = (x) => /permission denied/i.test(x.message || "") || x.statut === 404;
+    const ouvertes367 = r.fonctions.filter((x) => !refusee(x)).map((x) => x.f);
+    o.mesure("n367_fonctions_eprouvees", r.fonctions.length);
+    o.mesure("n367_execute_ouvert_a_anon", ouvertes367.join(",") || "aucune");
+    o.mesure("n367_ln_anfordern_motif_du_refus", ecrivante.message || ecrivante.code || "");
+    o.mesure("n367_etat", ouvertes367.length === 0
+      ? "CLOS — anon n'exécute plus aucune fonction du schéma"
+      : `OUVERT — anon exécute encore ${ouvertes367.length} fonction(s) sur ${r.fonctions.length} éprouvées, dont une qui écrit`);
 
     // Les portes Edge, sans jeton, doivent toutes se fermer.
     for (const e of r.edge) {

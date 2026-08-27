@@ -1099,11 +1099,39 @@ se dépose. Ce n'est pas une astuce, c'est une méthode : **pour éprouver
 une porte d'écriture sans écrire, ne cherche pas à bloquer la porte —
 donne-lui une demande qui ne peut pas aboutir, et lis QUI la refuse.**
 
-TROISIÈME, PLUS PETITE ET PLUS GÊNANTE. `KAMPAGNE-STAND.json` et le
-dossier R01 citaient tous les deux une entrée `K-0010` du registre. Elle
-n'existait pas : le registre s'arrêtait à `K-0009`. Le tick précédent
-avait fait son travail et l'avait raconté, mais il ne l'avait pas déposé.
-Le registre fait foi ; une citation n'est pas une preuve d'existence. Le
-banc d'unicité du Greffier attrape les doublons et les sauts en arrière,
-il ne peut rien contre une entrée qui n'a jamais été écrite — seule la
-relecture du registre par le tick suivant l'attrape.
+TROISIÈME, ET C'EST LA PLUS DÉSAGRÉABLE, PARCE QUE JE L'AI ÉCRITE
+FAUSSE AVANT DE LA COMPRENDRE. En cours de tick, j'ai lu le registre et
+constaté qu'il s'arrêtait à `K-0009`, alors que `KAMPAGNE-STAND.json` et
+le dossier R01 citaient tous deux un `K-0010`. J'en ai conclu, et écrit
+noir sur blanc dans une entrée du registre, que le tick précédent avait
+raconté son travail sans le déposer. C'était faux. L'entrée avait bien
+été écrite, à 09h19:50 ; un autre worker, travaillant dans le MÊME arbre
+pendant que je tournais, l'a retirée par le commit `d42bc587`. J'ai lu
+juste, et conclu faux — parce que ce que j'avais lu avait cessé d'être
+vrai entre la lecture et la phrase.
+
+Deux choses en sortent. **Un registre append only peut être amputé par un
+commit, et le banc d'unicité ne peut rien voir** : il attrape les
+doublons et les sauts en arrière, jamais une ligne retirée proprement par
+le milieu. Seule la relecture par le tick suivant l'attrape — et elle a
+failli conclure l'inverse de la vérité. Et surtout : **dans un arbre
+partagé, ce qu'on raconte d'un FICHIER se date comme une mesure, jamais
+ne s'affirme comme un fait.** Une entrée fausse ne se réécrit pas non
+plus : append only veut dire append only, la correction est une entrée
+qui cite la précédente (`K-0012`, close par `K-0014`).
+
+QUATRIÈME, ET ELLE CHANGE LA FIN DU TICK. Le Wortlaut 177 est entré au
+dépôt à 11h41, pendant que ce tick tournait : le moteur applique
+désormais lui-même les migrations, après avoir mesuré et ÉCRIT l'état
+AVANT au navigateur, et il les prouve par la console de production et par
+l'application jouée à l'écran. J'ai donc fait tout ce que la 177 demande
+et que je pouvais faire — l'état AVANT est mesuré et écrit, le banc à
+blanc est vert — et je n'ai PAS appliqué. Le motif est la 177 elle-même :
+« un privilège retiré se vérifie des DEUX côtés ». Ce que `anon` perd se
+mesure sans session ; ce que `authenticated` GARDE se joue à l'écran de
+l'application, et le profil V10 ne porte aucun jeton. Cette migration
+touche l'`execute` de toutes les fonctions du schéma, donc chaque écran
+de chaque profil des 69 : l'appliquer en ne pouvant prouver qu'un côté
+serait exactement le risque que la 177 interdit. **Depuis aujourd'hui,
+Q19 n'est plus seulement le prix de la campagne en ticks à vide : c'est
+la condition d'une migration.**
