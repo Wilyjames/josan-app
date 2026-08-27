@@ -37,6 +37,16 @@ LES SEPT GESTES DU TICK :
    Un refus exige son motif. Le Wortlaut est en LECTURE SEULE.
 5. LA PORTE : node scripts/v10/porte/porte.mjs --deploy. Huit marches
    vertes ou rien ne part. Elle prend elle-meme la fenetre de mesure.
+   MIGRATION (Wortlaut 177) : si le tick en a ecrit une, tu mesures
+   D'ABORD l'etat AVANT au navigateur (l'ecran, la console, le
+   terminal du navigateur) et tu l'ECRIS ; sans lui, « ca marche » ne
+   veut rien dire. Puis tu l'APPLIQUES toi-meme — powershell -File
+   scripts/marathon/migration-supabase.ps1 (a blanc d'abord : -DryRun). Puis tu la PROUVES, et le SQL ne prouve
+   rien : la CONSOLE du navigateur sur la production reste muette, et
+   l'APPLICATION est jouee a l'ecran sur les surfaces touchees. Un
+   privilege retire se verifie des DEUX cotes : celui qui devait perdre
+   a perdu, celui qui devait garder a garde. Une migration destructive
+   garde sa regle : le marqueur ne se pose jamais par toi.
 6. ECRIRE : la cloture au registre qui portait ton fait (une entree
    art clot citant le schluessel, via scripts/v10/greffier/register.mjs,
    sous l'ecluse D que le superviseur detient pour toi) ; l'etat du

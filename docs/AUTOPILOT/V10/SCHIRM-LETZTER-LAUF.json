@@ -1,11 +1,11 @@
 {
-  "joue_le": "2026-08-27T09:28:59.730Z",
+  "joue_le": "2026-08-27T09:39:01.804Z",
   "base": "https://josan-cockpit.de",
   "mode": "PRODUKTION",
   "sondes": [
     {
       "nom": "netzwerk-ohne-sitzung",
-      "origine": "R01 · A1 (les droits du lieu), branche anonyme élargie · n°366",
+      "origine": "R01 · A1 (les droits du lieu), branche anonyme élargie · n°366 (clos), n°367 (ouvert)",
       "verdict": "VERT",
       "assertions": [
         {
@@ -27,6 +27,22 @@
         {
           "ok": true,
           "phrase": "la route RPC ne rend aucune identité à un anonyme (lu: 200 null)"
+        },
+        {
+          "ok": true,
+          "phrase": "eigene_mitarbeiter_id ne rend aucune identité à un inconnu (lu: 200 null)"
+        },
+        {
+          "ok": true,
+          "phrase": "authorize('lohn.select') répond NON à un inconnu (lu: 200 false)"
+        },
+        {
+          "ok": true,
+          "phrase": "app_state_lesbar('state:lohn') — la porte de lecture du Lohn — répond NON à un inconnu (lu: 200 false)"
+        },
+        {
+          "ok": true,
+          "phrase": "ln_anfordern (security definer, elle écrit) n'aboutit pas pour un inconnu (lu: 400)"
         },
         {
           "ok": true,
@@ -62,6 +78,16 @@
         "app_state_patch": 401,
         "app_state_suppression": 401,
         "rpc_eigene_mitarbeiter_id": "200 null",
+        "fonction_eigene_mitarbeiter_id": "200 null",
+        "fonction_jwt_rolle": "200 null",
+        "fonction_rolle_v2": "200 \"administrator\"",
+        "fonction_authorize": "200 false",
+        "fonction_app_state_lesbar": "200 false",
+        "fonction_ln_anfordern": "400 {\"code\":\"P0001\",\"details\":null,\"hint\":null,\"message\":\"Schicht 00000000-0000-0000",
+        "n367_fonctions_eprouvees": 6,
+        "n367_execute_ouvert_a_anon": "eigene_mitarbeiter_id,jwt_rolle,rolle_v2,authorize,app_state_lesbar,ln_anfordern",
+        "n367_ln_anfordern_motif_du_refus": "Schicht 00000000-0000-0000-0000-000000000000 nicht gefunden",
+        "n367_etat": "OUVERT — anon exécute encore 6 fonction(s) sur 6 éprouvées, dont une qui écrit",
         "edge_admin_accounts": 401,
         "edge_backfill": 401,
         "edge_konfig": 401,
@@ -82,643 +108,646 @@
       "console_absorbiert": [
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
+          "zeile": "Failed to load resource: the server responded with a status of 400 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         }
       ]
     }
   ],
-  "verdict": "VERT",
-  "sitzung": "VIVANTE"
+  "verdict": "VERT"
 }

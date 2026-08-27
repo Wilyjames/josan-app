@@ -7,19 +7,28 @@
   "nicht_die_ursache": "le formulaire de connexion, lui, PART : mesure en production le 27.08, frappe et collage, POST /auth/v1/token puis 400 puis « E-Mail oder Passwort falsch. ». Le P0 du lot L209 est clos au registre (K-0002) — ne pas re-instruire cette piste.",
   "geste_qui_debloque": "node scripts/v10/oeil/fenetre-anmeldung.mjs — se connecter une fois, fermer la fenetre. Depuis le n°364 elle repond VERT (session nee) ou ROUGE (aucune session), avec son code de sortie.",
   "offene_frage": "Q19 — le coffre DPAPI de la v6 contre la doctrine v10 : qui entre les identifiants ? Le worker ne la tranche pas.",
-  "re_mesure": "2026-08-27 (tick suivant) : RE-MESUREE, pas citee. SCHIRM --produktion --profil imprime toujours << profil : session ABSENTE >>. Le profil existe, il ne porte aucun jeton. Q19 reste sans reponse.",
-  "ce_qui_se_joue_quand_meme": "ce qui ne demande AUCUN identifiant. La branche anonyme de R01/A1 a ete jouee sur TOUTE la porte du reseau -- 62 tables, la route RPC, les portes Edge, et les QUATRE verbes. Elle a trouve n366 (K-0009), puis l a instruit jusqu au bout (K-0010) : l INSERT anonyme, longtemps juge immesurable, se mesure au CORPS VIDE sur toute table portant une colonne not null sans default -- la ligne meurt sur la contrainte, apres le privilege et apres la RLS. Lecon pour les prochains ticks : quand le motif d un refus nomme UN mecanisme, chercher si un AUTRE donne la meme garantie avant d accepter le refus ; et une branche verte sur le couloir ou vivent les cles du dossier n est pas verte sur le territoire."
+  "re_mesure": "2026-08-27 (troisieme tick du jour) : RE-MESUREE, pas citee. SCHIRM --produktion --profil %LOCALAPPDATA%\\JosanV10\\profil imprime toujours << profil : session ABSENTE >>. Le profil existe (26 Mo), il ne porte aucun jeton. Q19 reste sans reponse.",
+  "ce_qui_se_joue_quand_meme": "ce qui ne demande AUCUN identifiant. La branche anonyme de R01/A1 a ete jouee sur TOUTE la porte du reseau -- 62 tables, la route RPC, les portes Edge, les quatre verbes, et desormais les FONCTIONS. Elle a trouve n366 (K-0009), et ce defaut est CLOS : la migration a ete appliquee par Wilfrid entre 09h20 et 09h27 le 27.08, et le moteur a mesure la difference avant/apres sur le meme instrument (K-0010). La poursuite a immediatement trouve n367 (K-0011) : la porte des TABLES s est fermee, celle des FONCTIONS non -- create function accorde execute a PUBLIC, anon en est membre, et le revoke qui nommait anon n a rien retire. Lecon pour les prochains ticks : un droit retire a un role ne l est pas s il le tient par heritage ; et quand une correction est appliquee, la RE-MESURER avant de la croire, y compris dans ses clauses qui ne se voient pas."
  },
  "revier_stand": {
-  "R01": "EN COURS. Joue et vert : A1 branche anonyme, ecran ET reseau entier (62 tables, RPC, portes Edge, les quatre verbes dont l INSERT). Un defaut ouvert cote WILFRID : n366, correction ecrite non appliquee (voir offene_korrekturen) ; l instruction du moteur, elle, est CLOSE (K-0010). Non joue : A2 a A15, les neuf TESTs du scenario, et les branches AUTHENTIFIEES de A1 (session requise). Verdict detaille : docs/AUTOPILOT/V10/DOSSIERS/R01.md, section V."
+  "R01": "EN COURS. Joue et vert : A1 branche anonyme, ecran ET reseau entier (62 tables, RPC, portes Edge, les quatre verbes dont l INSERT sur les 60 tables a filet, et les fonctions du schema). n366 CLOS et mesure clos en production. Un defaut ouvert cote WILFRID : n367, correction ecrite non appliquee (voir offene_korrekturen). Non joue : A2 a A15, les neuf TESTs du scenario, et les branches AUTHENTIFIEES de A1 (session requise). Verdict detaille : docs/AUTOPILOT/V10/DOSSIERS/R01.md, section V."
  },
- "offene_korrekturen": [],
+ "offene_korrekturen": [
+  {
+   "defekt": "n367",
+   "datei": "supabase/migrations/20260827140000_anon_execute_widerrufen.sql",
+   "geste": "l appliquer au tableau de bord Supabase (le moteur ecrit les migrations, il ne les applique pas)",
+   "kontrolle": "node scripts/v10/schirm/schirm.mjs --produktion --filtre netzwerk ; la mesure n367_etat doit passer de OUVERT a CLOS, et les cinq fonctions qui repondent 200 doivent repartir en 401. Etat au 27.08 : OUVERT -- anon execute encore les 6 fonctions eprouvees, dont ln_anfordern qui est security definer et qui ecrit.",
+   "dringlichkeit": "ln_anfordern a ete ENTREE par un anonyme en production : elle n a rendu la main que parce que la sonde lui a donne un UUID de Schicht inexistant, expres. Avec un identifiant reel, la ligne serait nee par-dessus la RLS. Deux autres fonctions sans argument obligatoire et sans controle de droit attendent derriere : erinnerungen_verarbeiten (elle notifie des gens reels) et rechnung_vorschlag_generieren."
+  }
+ ],
  "erledigte_korrekturen": [
   {
    "defekt": "n366",
    "datei": "supabase/migrations/20260827120000_anon_grants_widerrufen.sql",
-   "appliquee_le": "2026-08-27 (par Wilfrid, voie migration-supabase : 7 portes, banc a blanc vert, photo 75 tables/4867 lignes, aucune ligne perdue)",
-   "kontrolle_ecran": "anon ferme (netzwerk-ohne-sitzung 11/11, 159 refus absorbes contre 18 avant) ; authenticated INTACT (session vivante, profil Administrator, zero erreur 4xx/5xx sur /rest/v1/). La seconde serrure retablie sur 63 tables + GRANT par defaut revoques pour l avenir."
+   "angewendet_am": "2026-08-27 (entre 09h20 et 09h27, par Wilfrid)",
+   "gemessen": "sonde netzwerk-ohne-sitzung, PRODUKTION : n366_etat = CLOS, zero table lisible, aucune ecriture executee, les 60 INSERT au corps vide refuses au GRANT. Capture v10-r01-F. Registre : K-0010.",
+   "was_offen_blieb": "sa clause 4, qui visait le droit d EXECUTER les fonctions : elle nommait anon et non PUBLIC, donc elle n a rien retire. C est le defaut n367."
   }
  ]
 }

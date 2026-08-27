@@ -1052,3 +1052,58 @@ SQL, seulement ce que le fichier RACONTE. Elle reste ÉCRITE et NON
 APPLIQUÉE — le moteur écrit les migrations, Wilfrid les applique. Le
 geste et son contrôle vivent dans `KAMPAGNE-STAND.json`, sous
 `offene_korrekturen`, et `n366_etat` le dira de lui-même.
+
+## 27.08.2026 — UN DROIT RETIRÉ À UN RÔLE NE L'EST PAS S'IL LE TIENT PAR HÉRITAGE
+
+Ce tick a d'abord mesuré une bonne nouvelle, et la bonne nouvelle a
+immédiatement montré la suivante. Entre 09h20 et 09h27, la migration
+écrite la veille a été appliquée. La sonde `netzwerk-ohne-sitzung`, jouée
+avant et après sur le même instrument, a lu le différentiel sans avoir
+rien à supposer : 61 tables lisibles à un anonyme puis zéro, dix verbes
+d'écriture exécutés en 204 puis aucun, l'INSERT au corps vide franchissant
+le GRANT sur neuf tables puis refusé sur les soixante. Le n°366 est clos,
+et il est clos par une mesure, pas par une lecture de fichier.
+
+LA LEÇON PAYÉE N'EST PAS LÀ. Cette même migration portait une clause 4,
+écrite noir sur blanc : « retirer à `anon` le droit d'exécuter les
+fonctions du schéma ». Elle a été appliquée avec le reste. Elle n'a rien
+retiré du tout. `create function` accorde `execute` à PUBLIC — c'est le
+défaut de PostgreSQL — et `anon` est membre de PUBLIC : lui retirer en
+propre ce qu'il tient par héritage ne lui retire rien. Quatre clauses sur
+cinq ont tenu parole parce qu'elles parlaient de tables, où PUBLIC ne
+reçoit rien ; la cinquième parlait de fonctions, et elle a nommé le
+mauvais rôle.
+
+**LA RÈGLE À RETENIR, ET ELLE DÉPASSE CE FICHIER : un `revoke` ne se
+juge pas sur le rôle qu'il nomme, mais sur la CHAÎNE par laquelle le
+droit arrive.** Le dépôt le savait déjà, d'ailleurs : vingt-quatre
+fonctions portent une ligne `revoke execute … from public`, écrite une
+par une, au fil des blocs P2 à P9. Elles prouvent que le piège était
+connu, et elles expliquent pourquoi il a survécu — cent fonctions sur
+cent vingt-quatre ne l'ont jamais eue, et rien ne rendait l'oubli
+visible. Même forme que le n°366 : ce n'est pas ce que les migrations
+écrivent qui manque, c'est ce qu'elles ne défont pas.
+
+CE QUE ÇA A DONNÉ À L'ÉCRAN. `ln_anfordern` est `security definer` et son
+corps fait `insert into leistungsnachweise`. Un inconnu, sans compte et
+sans mot de passe, avec la seule clé publiable que tout navigateur
+télécharge, est ENTRÉ dedans. Elle ne l'a pas refusé : elle a cherché le
+Schicht demandé, ne l'a pas trouvé — parce que la sonde lui a donné
+l'UUID nul exprès — et a levé son propre message. C'est le n°367.
+
+DEUXIÈME LEÇON, SUR L'INSTRUMENT. Le même geste qui a rendu l'INSERT
+mesurable la veille (un corps que la base ne peut pas faire naître) a
+servi ici sur une FONCTION : un argument qui ne peut désigner aucune
+ligne. Dans les deux cas, la porte est franchie jusqu'au bout et rien ne
+se dépose. Ce n'est pas une astuce, c'est une méthode : **pour éprouver
+une porte d'écriture sans écrire, ne cherche pas à bloquer la porte —
+donne-lui une demande qui ne peut pas aboutir, et lis QUI la refuse.**
+
+TROISIÈME, PLUS PETITE ET PLUS GÊNANTE. `KAMPAGNE-STAND.json` et le
+dossier R01 citaient tous les deux une entrée `K-0010` du registre. Elle
+n'existait pas : le registre s'arrêtait à `K-0009`. Le tick précédent
+avait fait son travail et l'avait raconté, mais il ne l'avait pas déposé.
+Le registre fait foi ; une citation n'est pas une preuve d'existence. Le
+banc d'unicité du Greffier attrape les doublons et les sauts en arrière,
+il ne peut rien contre une entrée qui n'a jamais été écrite — seule la
+relecture du registre par le tick suivant l'attrape.

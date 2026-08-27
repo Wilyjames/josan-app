@@ -3833,3 +3833,32 @@ ouvertes, après ré-explication.)
    d'une supposition ; un module oublié dans la poursuite est un trou
    de test, à constater. C'est l'esprit des chaînes U-xxx du test
    final : jamais de découpage par module.]
+[→ (177) LE MOTEUR APPLIQUE LES MIGRATIONS, ET LES ÉPROUVE À L'ÉCRAN.
+   Décision de Wilfrid, 27.08.2026, verbatim : « il doit appliquer les
+   migration mais les tester sur la console du browser et dans l
+   application », précisée dans la même heure : « avant de faire la
+   migration il doit tester et verifier tout sur le browser et la
+   console , le terminal du browser ».
+   LA RÈGLE, qui remplace « le moteur écrit les migrations, il ne les
+   applique pas » : le worker APPLIQUE lui-même la migration qu'il a
+   écrite, par le mécanisme éprouvé de la maison (sept portes : jeton,
+   bonne base lue dans .env, banc à blanc, marqueur exigé pour tout
+   geste destructif, photo des lignes AVANT, un seul appel enveloppé
+   dans BEGIN/COMMIT, photo APRÈS).
+   MAIS D'ABORD, AVANT DE FAIRE LA MIGRATION : il TESTE ET VÉRIFIE
+   TOUT au navigateur — l'écran, la console, et le terminal du
+   navigateur — et il ÉCRIT cet état AVANT. Sans lui, « ça marche »
+   ne veut rien dire : on ne saurait pas si la migration a réparé,
+   cassé, ou rien changé. C'est le différentiel de la maison appliqué
+   à la base : état AVANT, migration, état APRÈS, comparaison.
+   Puis il la PROUVE, et la preuve
+   n'est pas le SQL : ① la CONSOLE DU NAVIGATEUR sur la production,
+   qui doit rester muette (aucune erreur neuve PAR RAPPORT À L'ÉTAT
+   AVANT) ; ② l'APPLICATION
+   elle-même, jouée à l'écran sur les surfaces que la migration touche
+   — ce qui marchait avant marche encore, et ce que la migration
+   promettait est vrai. Un privilège retiré se vérifie des DEUX côtés :
+   celui qui devait perdre a perdu, celui qui devait garder a gardé.
+   Sans ces deux preuves, la migration n'est pas appliquée : elle est
+   seulement partie. Une migration DESTRUCTIVE garde sa règle propre :
+   le marqueur explicite ne se pose jamais par le worker.]
