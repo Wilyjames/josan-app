@@ -1,12 +1,621 @@
 {
-  "joue_le": "2026-08-27T18:39:54.384Z",
+  "joue_le": "2026-08-27T19:06:00.704Z",
   "base": "https://josan-cockpit.de",
   "mode": "PRODUKTION",
   "sondes": [
     {
+      "nom": "anmeldung-formular",
+      "origine": "P0 du lot L209 (22.08) re-mesuré le 27.08 · n°364",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "un seul formulaire de connexion, non ambigu (lu: 1)"
+        },
+        {
+          "ok": true,
+          "phrase": "un champ E-Mail et un champ Passwort"
+        },
+        {
+          "ok": true,
+          "phrase": "le formulaire porte son bouton de soumission (lu: Anmelden)"
+        },
+        {
+          "ok": true,
+          "phrase": "le bouton de soumission n'est pas désactivé à l'arrivée"
+        },
+        {
+          "ok": true,
+          "phrase": "les onglets Mitarbeiter/Disposition sont là (lu: 2)"
+        },
+        {
+          "ok": true,
+          "phrase": "le collage remplit les deux champs (lu: 24 et 14 signes)"
+        },
+        {
+          "ok": true,
+          "phrase": "le clic a bien changé d'onglet, donc React a re-rendu"
+        },
+        {
+          "ok": true,
+          "phrase": "la valeur collée SURVIT au re-rendu : l'état React la porte (lu: 24 et 14 signes)"
+        },
+        {
+          "ok": true,
+          "phrase": "le formulaire est valide au sens HTML : rien ne retiendra la soumission"
+        },
+        {
+          "ok": true,
+          "phrase": "la sonde n'a soumis AUCUNE authentification (lu: 0)"
+        }
+      ],
+      "mesures": {
+        "formulaires": 1,
+        "colle_mail_signes": 24,
+        "colle_pw_signes": 14,
+        "apres_rerendu_mail_signes": 24,
+        "apres_rerendu_pw_signes": 14,
+        "onglet_apres_clic": "Disposition",
+        "appels_auth": 0
+      },
+      "console_erreurs": []
+    },
+    {
+      "nom": "anmeldung-sprachen",
+      "origine": "loi des langues (KONZEPT-V10 ch. 5.4) · précédents n335/n336, diacritiques tr/ro",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le choix de langue offre 6 entrees (lu: 6)"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « Deutsch » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « Français » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « English » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « Türkçe » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « Polski » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « Română » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune cle brute du dictionnaire en allemand"
+        },
+        {
+          "ok": true,
+          "phrase": "passer au francais change le texte de l'ecran"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune cle brute en francais"
+        },
+        {
+          "ok": true,
+          "phrase": "passer au turc change le texte de l'ecran"
+        },
+        {
+          "ok": true,
+          "phrase": "le turc porte ses signes (hors le nom de la langue)"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune cle brute en turc"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune cle brute en roumain"
+        },
+        {
+          "ok": true,
+          "phrase": "le retour a l'allemand rend l'ecran de depart, caractere pour caractere"
+        }
+      ],
+      "mesures": {
+        "options_langue": [
+          "Deutsch",
+          "Français",
+          "English",
+          "Türkçe",
+          "Polski",
+          "Română"
+        ],
+        "longueurs": {
+          "de": 262,
+          "fr": 279,
+          "tr": 259,
+          "ro": 259
+        }
+      },
+      "console_erreurs": []
+    },
+    {
+      "nom": "lohn-absenzen-kategorien",
+      "origine": "R01 · TEST 45 (UP, KRANK, URLAUB, FEIERTAG)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil V10 arrive connecté (aucun formulaire de connexion)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'onglet Nachweis (Lohn automatisch) se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-VOLLZEIT porte une ligne Krank en 2026-08 (semis du 27.08)"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-VOLLZEIT (Vollzeit) : Krank PAYÉ (standard n°64/104) — lu satz=15,00 €, summe=240,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-TEILZEIT80 porte une ligne Krank en 2026-08 (documentée même si non payée — n°104)"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-TEILZEIT80 (non-Vollzeit) : Krank NON PAYÉ (standard n°64/104) — lu satz=—, summe=—"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-TEILZEIT80 porte une ligne Urlaub en 2026-08 (documentée même si non payée — n°153/179)"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-TEILZEIT80 (non-Vollzeit) : Urlaub NON PAYÉ (standard n°153/179) — lu satz=—, summe=—"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-GERING36 : UP (Schulung) PAYÉ, payé pour tous (n°104) — lu {\"existe\":true,\"stunden\":\"8\",\"satz\":\"18,00 €\",\"summe\":\"144,00 €\"}"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-VOLLZEIT (chantier, AUCUN Einsatz le 25.12) : AUCUNE ligne Feiertag — cas ② du n°152 (lu: {\"existe\":false})"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-BUERO (jour Büro validé ce mois) : Feiertag PAYÉ — cas ③ du n°152 (lu: {\"existe\":true,\"stunden\":\"8\",\"satz\":\"20,00 €\",\"summe\":\"160,00 €\"})"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-BUERO 2026-12 : Lohnkosten-Gesamt non nul (Büro-Tag + Feiertag) — lu 280,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "l'écran Lohn-Monat (module) se rend et retrouve P-R01-VOLLZEIT par la recherche"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-VOLLZEIT apparaît dans le Lohn-Monat"
+        },
+        {
+          "ok": true,
+          "phrase": "Wortlaut 63 : le Lohn-Monat porte AUSSI le chip « Abw. bez. » (les statuts remontent, pas seulement au Nachweis) — lu {\"existe\":true,\"abwBez\":\"ABW. BEZ. 240,00 €\",\"zeile\":\"P-R01-VOLLZEITABW. BEZ. 240,00 €\\t2\\t15:00\\t225,00 €\\t–\\t465,00 €\\t | \\t▾\"}"
+        }
+      ],
+      "mesures": {
+        "krank_vollzeit_2026_08": {
+          "existe": true,
+          "stunden": "16",
+          "satz": "15,00 €",
+          "summe": "240,00 €"
+        },
+        "krank_teilzeit80_2026_08": {
+          "existe": true,
+          "stunden": "8",
+          "satz": "—",
+          "summe": "—"
+        },
+        "urlaub_teilzeit80_2026_08": {
+          "existe": true,
+          "stunden": "16",
+          "satz": "—",
+          "summe": "—"
+        },
+        "up_gering36_2026_08": {
+          "existe": true,
+          "stunden": "8",
+          "satz": "18,00 €",
+          "summe": "144,00 €"
+        },
+        "feiertag_vollzeit_2026_12": {
+          "existe": false
+        },
+        "feiertag_buero_2026_12": {
+          "existe": true,
+          "stunden": "8",
+          "satz": "20,00 €",
+          "summe": "160,00 €"
+        },
+        "lohnkosten_gesamt_buero_2026_12": "280,00 €",
+        "lohnmonat_abw_bez_vollzeit": {
+          "existe": true,
+          "abwBez": "ABW. BEZ. 240,00 €",
+          "zeile": "P-R01-VOLLZEITABW. BEZ. 240,00 €\t2\t15:00\t225,00 €\t–\t465,00 €\t | \t▾"
+        }
+      },
+      "console_erreurs": []
+    },
+    {
+      "nom": "lohn-ausfallschicht",
+      "origine": "R01 · TEST 49 (AUSFALLSCHICHT DANS LE LOHN)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil V10 arrive connecté (aucun formulaire de connexion)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'onglet Nachweis (Lohn automatisch) se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "le tableau des jours (TAG/DATUM/…) se lit"
+        },
+        {
+          "ok": true,
+          "phrase": "l'Ausfallschicht bezahlt du 26.08 porte une ligne dans le Stundenzettel (Mi 26.08.)"
+        },
+        {
+          "ok": true,
+          "phrase": "la colonne ALS porte la marque « AUSFALL » — lu [\"Mi\",\"26.08.\",\"100 SIAUSFALL\",\"07:00\",\"15:00\",\"0,5\",\"7,5\",\"—\",\"—\",\"—\",\"—\",\"P-R01-AUSFALLTEST\",\"—\"]"
+        },
+        {
+          "ok": true,
+          "phrase": "la ligne porte des heures (STD.) non nulles — comptée comme travaillée (n°233 : Ausfall bezahlt = Grundlohn nu) — lu STD.=7,5"
+        },
+        {
+          "ok": true,
+          "phrase": "l'Ausfallschicht unbezahlt du 28.08 NE PORTE AUCUNE ligne — même traitement que Storniert (nachweis.js l.211, texte d'écran NachweisTab.jsx l.222 : « erscheint hier nie »), comportement VOULU, pas un défaut"
+        },
+        {
+          "ok": true,
+          "phrase": "Lohnkosten-Gesamt non nul (porte le Grundlohn augmenté des heures Ausfall bezahlt, Krank Vollzeit du semis TEST 45 compris) — lu 465,00 €"
+        }
+      ],
+      "mesures": {
+        "stundenzettel_jours_2026_08": [
+          [
+            "Mo",
+            "10.08.",
+            "Krank",
+            "—",
+            "—",
+            "—",
+            "8",
+            "—",
+            "—",
+            "—",
+            "—",
+            "Krank",
+            "—"
+          ],
+          [
+            "Di",
+            "11.08.",
+            "Krank",
+            "—",
+            "—",
+            "—",
+            "8",
+            "—",
+            "—",
+            "—",
+            "—",
+            "Krank",
+            "—"
+          ],
+          [
+            "Mi",
+            "26.08.",
+            "100 SIAUSFALL",
+            "07:00",
+            "15:00",
+            "0,5",
+            "7,5",
+            "—",
+            "—",
+            "—",
+            "—",
+            "P-R01-AUSFALLTEST",
+            "—"
+          ],
+          [
+            "Mi",
+            "26.08.",
+            "100 SIAUSFALL",
+            "07:00",
+            "15:00",
+            "0,5",
+            "7,5",
+            "—",
+            "—",
+            "—",
+            "—",
+            "P-R01-AUSFALLTEST",
+            "—"
+          ]
+        ],
+        "ligne_ausfall_bezahlt_26_08": [
+          "Mi",
+          "26.08.",
+          "100 SIAUSFALL",
+          "07:00",
+          "15:00",
+          "0,5",
+          "7,5",
+          "—",
+          "—",
+          "—",
+          "—",
+          "P-R01-AUSFALLTEST",
+          "—"
+        ],
+        "ligne_ausfall_unbezahlt_28_08": null,
+        "lohnkosten_gesamt_2026_08": "465,00 €"
+      },
+      "console_erreurs": []
+    },
+    {
+      "nom": "lohn-buerolohn-doppelzugehoerigkeit",
+      "origine": "R01 · TEST 50 (BÜROLOHN ET DOUBLE APPARTENANCE)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil V10 arrive connecté (aucun formulaire de connexion)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'écran Nachweis (Lohn automatisch) se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "le choix « Nachweis Baustelle / Nachweis Büro » apparaît — P-R01-BUERO porte les DEUX (n°143 : « le choix n'apparaît que pour qui fait réellement les deux ») — lu [{\"texte\":\"🛠 Nachweis Baustelle\",\"actif\":true},{\"texte\":\"🏢 Nachweis Büro\",\"actif\":false}]"
+        },
+        {
+          "ok": true,
+          "phrase": "le document Baustelle est actif par défaut"
+        },
+        {
+          "ok": true,
+          "phrase": "le bandeau du n°143 est affiché mot pour mot — lu \"Zwei getrennte Nachweise: Baustelle und Büro werden nie zusammengerechnet. Abwesenheiten (Urlaub · Krank · UP · Feiertag) stehen im Nachweis Baustelle — ein Urlaubstag ist EIN Tag, er darf nicht in beiden Dokumenten zählen.\""
+        },
+        {
+          "ok": true,
+          "phrase": "l'Einsatz réel du 24.08 (fonction 100 SI, confirmé stellvertretend) porte une ligne au document Baustelle — lu [\"Mo\",\"24.08.\",\"100 SI\",\"07:00\",\"15:00\",\"0,5\",\"7,5\",\"—\",\"—\",\"—\",\"—\",\"P-R01-AUSFALLTEST\",\"—\"]"
+        },
+        {
+          "ok": true,
+          "phrase": "l'Urlaub du 26.08 porte une ligne PAYÉE au document Baustelle (Wortlaut 143 : les absences y restent, même pour une double appartenance) — lu [\"Mi\",\"26.08.\",\"Urlaub\",\"—\",\"—\",\"—\",\"8\",\"—\",\"—\",\"—\",\"—\",\"Urlaub\",\"—\"]"
+        },
+        {
+          "ok": true,
+          "phrase": "le jour Büro du 25.08 NE PORTE AUCUNE ligne au document Baustelle — rien ne se mélange"
+        },
+        {
+          "ok": true,
+          "phrase": "Lohnkosten-Gesamt du document Baustelle = 15,5 h × 20 €/h (7,5 h Einsatz + 8 h Urlaub) — lu 310,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "le document Büro devient actif après le clic"
+        },
+        {
+          "ok": true,
+          "phrase": "le jour Büro du 25.08 (5 h) porte sa ligne au document Büro — lu [\"Di\",\"25.08.\",\"Büro\",\"—\",\"—\",\"—\",\"5\",\"—\",\"—\",\"—\",\"—\",\"Büro\",\"—\"]"
+        },
+        {
+          "ok": true,
+          "phrase": "l'Einsatz Baustelle du 24.08 NE PORTE AUCUNE ligne au document Büro"
+        },
+        {
+          "ok": true,
+          "phrase": "L'URLAUB DU 26.08 N'APPARAÎT PAS UNE SECONDE FOIS au document Büro — un jour de congé ne compte jamais deux fois (clause centrale du TEST 50)"
+        },
+        {
+          "ok": true,
+          "phrase": "Lohnkosten-Gesamt du document Büro = 5 h × 20 €/h, JAMAIS additionné aux 310,00 € du chantier — lu 100,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "le compte AZK du Büro se juge contre SES propres Konditionen, jamais le contrat de chantier — lu \"Kein Büro-Soll hinterlegt — dieses Konto rechnet erst mit eigenen Büro-Konditionen. Der Baustellen-Vertrag gilt hier NICHT.\""
+        },
+        {
+          "ok": true,
+          "phrase": "le compte AZK du chantier (en manque, 7,5 h Ist sous 168 h Soll) vit sur SA propre chaîne — deux comptes, jamais un seul"
+        },
+        {
+          "ok": true,
+          "phrase": "l'export PDF du document Büro se déclenche sans erreur — lu {\"texte\":\"PDF erzeugt ✓\",\"type\":\"toast ok\"}"
+        },
+        {
+          "ok": true,
+          "phrase": "l'export PDF du document Baustelle se déclenche sans erreur — lu {\"texte\":\"PDF erzeugt ✓\",\"type\":\"toast ok\"}"
+        }
+      ],
+      "mesures": {
+        "nachweis_baustelle_aout": {
+          "toggles": [
+            {
+              "texte": "🛠 Nachweis Baustelle",
+              "actif": true
+            },
+            {
+              "texte": "🏢 Nachweis Büro",
+              "actif": false
+            }
+          ],
+          "hints": [
+            "Das offizielle Vorlage-Nachweis, von der App gefüllt — je Mitarbeiter, je Monat, mit SEINEN Werten. Storniert, gelöscht oder nicht bestätigt: erscheint hier nie.",
+            "Zwei getrennte Nachweise: Baustelle und Büro werden nie zusammengerechnet. Abwesenheiten (Urlaub · Krank · UP · Feiertag) stehen im Nachweis Baustelle — ein Urlaubstag ist EIN Tag, er darf nicht in beiden Dokumenten zählen.",
+            "Unterdeckung: das Konto ist im Minus."
+          ],
+          "gesamt": "310,00 €",
+          "jours": [
+            [
+              "Mo",
+              "24.08.",
+              "100 SI",
+              "07:00",
+              "15:00",
+              "0,5",
+              "7,5",
+              "—",
+              "—",
+              "—",
+              "—",
+              "P-R01-AUSFALLTEST",
+              "—"
+            ],
+            [
+              "Mi",
+              "26.08.",
+              "Urlaub",
+              "—",
+              "—",
+              "—",
+              "8",
+              "—",
+              "—",
+              "—",
+              "—",
+              "Urlaub",
+              "—"
+            ]
+          ],
+          "kopf": "Josan GmbH · Stundenzettel – Zusammenstellung\nMitarbeiter: P-R01-BUERO\nMonat: August 2026\nJahr: 2026\nStand – Arbeitsvertrag: Vollzeit 168 h\nGrundlohn: 15,5 Std.\nZus. Lohnk.: — Std.\nGes. Lohn Stunden: 15,5 Std."
+        },
+        "ligne_einsatz_baustelle_24_08": [
+          "Mo",
+          "24.08.",
+          "100 SI",
+          "07:00",
+          "15:00",
+          "0,5",
+          "7,5",
+          "—",
+          "—",
+          "—",
+          "—",
+          "P-R01-AUSFALLTEST",
+          "—"
+        ],
+        "ligne_urlaub_baustelle_26_08": [
+          "Mi",
+          "26.08.",
+          "Urlaub",
+          "—",
+          "—",
+          "—",
+          "8",
+          "—",
+          "—",
+          "—",
+          "—",
+          "Urlaub",
+          "—"
+        ],
+        "ligne_25_08_absente_du_baustelle": null,
+        "gesamt_baustelle_aout": "310,00 €",
+        "nachweis_buero_aout": {
+          "toggles": [
+            {
+              "texte": "🛠 Nachweis Baustelle",
+              "actif": false
+            },
+            {
+              "texte": "🏢 Nachweis Büro",
+              "actif": true
+            }
+          ],
+          "hints": [
+            "Das offizielle Vorlage-Nachweis, von der App gefüllt — je Mitarbeiter, je Monat, mit SEINEN Werten. Storniert, gelöscht oder nicht bestätigt: erscheint hier nie.",
+            "Zwei getrennte Nachweise: Baustelle und Büro werden nie zusammengerechnet. Abwesenheiten (Urlaub · Krank · UP · Feiertag) stehen im Nachweis Baustelle — ein Urlaubstag ist EIN Tag, er darf nicht in beiden Dokumenten zählen.",
+            "Kein Büro-Soll hinterlegt — dieses Konto rechnet erst mit eigenen Büro-Konditionen. Der Baustellen-Vertrag gilt hier NICHT.",
+            "Noch keine AZK-Bewegung: kein Monat lag über oder unter dem Vertragsvolumen."
+          ],
+          "gesamt": "100,00 €",
+          "jours": [
+            [
+              "Di",
+              "25.08.",
+              "Büro",
+              "—",
+              "—",
+              "—",
+              "5",
+              "—",
+              "—",
+              "—",
+              "—",
+              "Büro",
+              "—"
+            ]
+          ],
+          "kopf": "Josan GmbH · Stundenzettel – Zusammenstellung\nMitarbeiter: P-R01-BUERO\nMonat: August 2026\nJahr: 2026\nStand – Arbeitsvertrag: Büro-Soll nicht hinterlegt\nGrundlohn: 5 Std.\nZus. Lohnk.: — Std.\nGes. Lohn Stunden: 5 Std."
+        },
+        "ligne_buero_25_08": [
+          "Di",
+          "25.08.",
+          "Büro",
+          "—",
+          "—",
+          "—",
+          "5",
+          "—",
+          "—",
+          "—",
+          "—",
+          "Büro",
+          "—"
+        ],
+        "ligne_24_08_absente_du_buero": null,
+        "ligne_urlaub_absente_du_buero": null,
+        "gesamt_buero_aout": "100,00 €",
+        "export_pdf_buero": {
+          "exportBuero": {
+            "ok": true
+          },
+          "toastBuero": {
+            "texte": "PDF erzeugt ✓",
+            "type": "toast ok"
+          }
+        },
+        "export_pdf_baustelle": {
+          "exportBaustelle": {
+            "ok": true
+          },
+          "toastBaustelle": {
+            "texte": "PDF erzeugt ✓",
+            "type": "toast ok"
+          }
+        }
+      },
+      "console_erreurs": []
+    },
+    {
       "nom": "lohn-etalon-sechs-flaechen",
       "origine": "R01 · BATTERIE A2 (UN CHIFFRE SUIVI DE BOUT EN BOUT)",
-      "verdict": "ROUGE",
+      "verdict": "VERT",
       "assertions": [
         {
           "ok": true,
@@ -50,15 +659,15 @@
         },
         {
           "ok": true,
-          "phrase": "la ligne legacy porte EXACTEMENT 8 colonnes (Mitarbeiter, Einsätze, Netto h, Grundlohn, Zuschläge, Brutto, abgerechnet, toggle) — AUCUNE colonne Abzüge/Auszahlung n'existe sur cette surface (n°241) — lu [\"t4-ma-storno\",\"1\",\"4:00\",\"88,00 €\",\"–\",\"88,00 €\",\"\",\"▾\"]"
+          "phrase": "la ligne legacy porte EXACTEMENT 8 colonnes (Mitarbeiter, Einsätze, Netto h, Grundlohn, Zuschläge, Brutto, abgerechnet, toggle) — AUCUNE colonne Abzüge/Auszahlung n'existe sur cette surface (n°241) — lu [\"T4-MA-STORNO\",\"1\",\"4:00\",\"88,00 €\",\"–\",\"88,00 €\",\"\",\"▾\"]"
         },
         {
           "ok": true,
           "phrase": "Brutto legacy = 88,00 € — même Brutto que le module, sur une surface qui ne va jamais plus loin — lu 88,00 €"
         },
         {
-          "ok": false,
-          "phrase": "n°377 : le nom affiché en tête de ligne legacy DEVRAIT être « T4-MA-STORNO » (comme au module et au Verlauf) mais la clé interne minuscule est affichée à la place — lu \"t4-ma-storno\""
+          "ok": true,
+          "phrase": "n°377 : le nom en tête de ligne legacy est « T4-MA-STORNO » — le même qu'au module et au Verlauf, la clé de comparaison ne s'affiche plus — lu \"T4-MA-STORNO\""
         },
         {
           "ok": true,
@@ -136,7 +745,7 @@
           "▾"
         ],
         "lohn_grundlage_legacy_ligne_t4ma_storno": [
-          "t4-ma-storno",
+          "T4-MA-STORNO",
           "1",
           "4:00",
           "88,00 €",
@@ -192,15 +801,2229 @@
         ]
       },
       "console_erreurs": []
+    },
+    {
+      "nom": "lohn-funktionen-katalog",
+      "origine": "R01 · TEST 44 (CODES DES FONCTIONS)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil V10 arrive connecté (aucun formulaire de connexion)"
+        },
+        {
+          "ok": true,
+          "phrase": "la section STUNDENLÖHNE JE MITARBEITER & FUNKTION est rendue"
+        },
+        {
+          "ok": true,
+          "phrase": "FUNKTIONSZUSATZ : les 13 codes+kuerzel, dans l'ordre, correspondent au catalogue source (lu: [{\"code\":\"100\",\"kuerzel\":\"SI\",\"title\":\"100 SI\"},{\"code\":\"150\",\"kuerzel\":\"SA\",\"title\":\"150 SA\"},{\"code\":\"175\",\"kuerzel\":\"SA W\",\"title\":\"175 SA W\"},{\"code\":\"200\",\"kuerzel\":\"ARB\",\"title\":\"200 ARB\"},{\"code\":\"225\",\"kuerzel\":\"ARB W\",\"title\":\"225 ARB W\"},{\"code\":\"250\",\"kuerzel\":\"BE\",\"title\":\"250 BE\"},{\"code\":\"275\",\"kuerzel\":\"MO LF\",\"title\":\"275 MO LF\"},{\"code\":\"300\",\"kuerzel\":\"SAS\",\"title\":\"300 SAS\"},{\"code\":\"325\",\"kuerzel\":\"BÜP\",\"title\":\"325 BÜP\"},{\"code\":\"350\",\"kuerzel\":\"HBÜP\",\"title\":\"350 HBÜP\"},{\"code\":\"375\",\"kuerzel\":\"HIB\",\"title\":\"375 HIB\"},{\"code\":\"400\",\"kuerzel\":\"ATWS B\",\"title\":\"400 ATWS B\"},{\"code\":\"425\",\"kuerzel\":\"WS HFE\",\"title\":\"425 WS HFE\"}])"
+        },
+        {
+          "ok": true,
+          "phrase": "STUNDENLÖHNE JE MITARBEITER : les 13 codes+kuerzel, dans l'ordre, correspondent au catalogue source (lu: [{\"code\":\"100\",\"kuerzel\":\"SI\",\"title\":\"100 SI\"},{\"code\":\"150\",\"kuerzel\":\"SA\",\"title\":\"150 SA\"},{\"code\":\"175\",\"kuerzel\":\"SA W\",\"title\":\"175 SA W\"},{\"code\":\"200\",\"kuerzel\":\"ARB\",\"title\":\"200 ARB\"},{\"code\":\"225\",\"kuerzel\":\"ARB W\",\"title\":\"225 ARB W\"},{\"code\":\"250\",\"kuerzel\":\"BE\",\"title\":\"250 BE\"},{\"code\":\"275\",\"kuerzel\":\"MO LF\",\"title\":\"275 MO LF\"},{\"code\":\"300\",\"kuerzel\":\"SAS\",\"title\":\"300 SAS\"},{\"code\":\"325\",\"kuerzel\":\"BÜP\",\"title\":\"325 BÜP\"},{\"code\":\"350\",\"kuerzel\":\"HBÜP\",\"title\":\"350 HBÜP\"},{\"code\":\"375\",\"kuerzel\":\"HIB\",\"title\":\"375 HIB\"},{\"code\":\"400\",\"kuerzel\":\"ATWS B\",\"title\":\"400 ATWS B\"},{\"code\":\"425\",\"kuerzel\":\"WS HFE\",\"title\":\"425 WS HFE\"}])"
+        },
+        {
+          "ok": true,
+          "phrase": "SON TARIF : les 13 cellules AUSGANGSWERT se lisent, chacune vide ou numérique (lu: [{\"valeur\":\"\",\"placeholder\":\"0\"},{\"valeur\":\"\",\"placeholder\":\"0\"},{\"valeur\":\"\",\"placeholder\":\"0\"},{\"valeur\":\"\",\"placeholder\":\"0\"},{\"valeur\":\"\",\"placeholder\":\"0\"},{\"valeur\":\"\",\"placeholder\":\"0\"},{\"valeur\":\"\",\"placeholder\":\"0\"},{\"valeur\":\"\",\"placeholder\":\"0\"},{\"valeur\":\"\",\"placeholder\":\"0\"},{\"valeur\":\"\",\"placeholder\":\"0\"},{\"valeur\":\"\",\"placeholder\":\"0\"},{\"valeur\":\"\",\"placeholder\":\"0\"},{\"valeur\":\"\",\"placeholder\":\"0\"}])"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-GERING36 : les 13 cellules de fonction existent (lu: 0 manquante(s))"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-GERING36 : aucun taux explicite sur aucun des 13 codes (témoin d'héritage pur, lu: [\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "SON EFFET SUR LA PAIE, pour les 13 codes : Grundlohn ± Zusatz = placeholder, cohérent partout (échecs: [])"
+        },
+        {
+          "ok": true,
+          "phrase": "l'onglet Nachweis (Lohn automatisch) se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "SON LIBELLÉ : le damier du Nachweis (P-R01-VOLLZEIT) porte le NOM COMPLET des 13 fonctions, dans l'ordre (lu: [{\"code\":\"100\",\"kuerzel\":\"SI\",\"name\":\"Sicherungsposten\"},{\"code\":\"150\",\"kuerzel\":\"SA\",\"name\":\"Sakra\"},{\"code\":\"175\",\"kuerzel\":\"SA W\",\"name\":\"Sakra Weiche\"},{\"code\":\"200\",\"kuerzel\":\"ARB\",\"name\":\"Arbeiter\"},{\"code\":\"225\",\"kuerzel\":\"ARB W\",\"name\":\"Arbeiter Weiche\"},{\"code\":\"250\",\"kuerzel\":\"BE\",\"name\":\"Bahnerder\"},{\"code\":\"275\",\"kuerzel\":\"MO LF\",\"name\":\"Monteur / Lokführer\"},{\"code\":\"300\",\"kuerzel\":\"SAS\",\"name\":\"Sakra Selbstsicherung\"},{\"code\":\"325\",\"kuerzel\":\"BÜP\",\"name\":\"Bahnübergangsposten\"},{\"code\":\"350\",\"kuerzel\":\"HBÜP\",\"name\":\"Hilfs-Bahnübergangsposten\"},{\"code\":\"375\",\"kuerzel\":\"HIB\",\"name\":\"Hilfsbediener\"},{\"code\":\"400\",\"kuerzel\":\"ATWS B\",\"name\":\"ATWS-Bediener\"},{\"code\":\"425\",\"kuerzel\":\"WS HFE\",\"name\":\"Weichenschließer / HFE\"}])"
+        }
+      ],
+      "mesures": {
+        "header_funktionszusatz": [
+          {
+            "code": "100",
+            "kuerzel": "SI",
+            "title": "100 SI"
+          },
+          {
+            "code": "150",
+            "kuerzel": "SA",
+            "title": "150 SA"
+          },
+          {
+            "code": "175",
+            "kuerzel": "SA W",
+            "title": "175 SA W"
+          },
+          {
+            "code": "200",
+            "kuerzel": "ARB",
+            "title": "200 ARB"
+          },
+          {
+            "code": "225",
+            "kuerzel": "ARB W",
+            "title": "225 ARB W"
+          },
+          {
+            "code": "250",
+            "kuerzel": "BE",
+            "title": "250 BE"
+          },
+          {
+            "code": "275",
+            "kuerzel": "MO LF",
+            "title": "275 MO LF"
+          },
+          {
+            "code": "300",
+            "kuerzel": "SAS",
+            "title": "300 SAS"
+          },
+          {
+            "code": "325",
+            "kuerzel": "BÜP",
+            "title": "325 BÜP"
+          },
+          {
+            "code": "350",
+            "kuerzel": "HBÜP",
+            "title": "350 HBÜP"
+          },
+          {
+            "code": "375",
+            "kuerzel": "HIB",
+            "title": "375 HIB"
+          },
+          {
+            "code": "400",
+            "kuerzel": "ATWS B",
+            "title": "400 ATWS B"
+          },
+          {
+            "code": "425",
+            "kuerzel": "WS HFE",
+            "title": "425 WS HFE"
+          }
+        ],
+        "header_stundenloehne": [
+          {
+            "code": "100",
+            "kuerzel": "SI",
+            "title": "100 SI"
+          },
+          {
+            "code": "150",
+            "kuerzel": "SA",
+            "title": "150 SA"
+          },
+          {
+            "code": "175",
+            "kuerzel": "SA W",
+            "title": "175 SA W"
+          },
+          {
+            "code": "200",
+            "kuerzel": "ARB",
+            "title": "200 ARB"
+          },
+          {
+            "code": "225",
+            "kuerzel": "ARB W",
+            "title": "225 ARB W"
+          },
+          {
+            "code": "250",
+            "kuerzel": "BE",
+            "title": "250 BE"
+          },
+          {
+            "code": "275",
+            "kuerzel": "MO LF",
+            "title": "275 MO LF"
+          },
+          {
+            "code": "300",
+            "kuerzel": "SAS",
+            "title": "300 SAS"
+          },
+          {
+            "code": "325",
+            "kuerzel": "BÜP",
+            "title": "325 BÜP"
+          },
+          {
+            "code": "350",
+            "kuerzel": "HBÜP",
+            "title": "350 HBÜP"
+          },
+          {
+            "code": "375",
+            "kuerzel": "HIB",
+            "title": "375 HIB"
+          },
+          {
+            "code": "400",
+            "kuerzel": "ATWS B",
+            "title": "400 ATWS B"
+          },
+          {
+            "code": "425",
+            "kuerzel": "WS HFE",
+            "title": "425 WS HFE"
+          }
+        ],
+        "ausgangswerte_13_codes": [
+          {
+            "valeur": "",
+            "placeholder": "0"
+          },
+          {
+            "valeur": "",
+            "placeholder": "0"
+          },
+          {
+            "valeur": "",
+            "placeholder": "0"
+          },
+          {
+            "valeur": "",
+            "placeholder": "0"
+          },
+          {
+            "valeur": "",
+            "placeholder": "0"
+          },
+          {
+            "valeur": "",
+            "placeholder": "0"
+          },
+          {
+            "valeur": "",
+            "placeholder": "0"
+          },
+          {
+            "valeur": "",
+            "placeholder": "0"
+          },
+          {
+            "valeur": "",
+            "placeholder": "0"
+          },
+          {
+            "valeur": "",
+            "placeholder": "0"
+          },
+          {
+            "valeur": "",
+            "placeholder": "0"
+          },
+          {
+            "valeur": "",
+            "placeholder": "0"
+          },
+          {
+            "valeur": "",
+            "placeholder": "0"
+          }
+        ],
+        "effet_paie_13_codes_temoin": [
+          {
+            "code": "100",
+            "std": "18",
+            "valeur": "",
+            "placeholder": "18",
+            "title": "18 € + 0 € = 18 €/h"
+          },
+          {
+            "code": "150",
+            "std": "18",
+            "valeur": "",
+            "placeholder": "18",
+            "title": "18 € + 0 € = 18 €/h"
+          },
+          {
+            "code": "175",
+            "std": "18",
+            "valeur": "",
+            "placeholder": "18",
+            "title": "18 € + 0 € = 18 €/h"
+          },
+          {
+            "code": "200",
+            "std": "18",
+            "valeur": "",
+            "placeholder": "18",
+            "title": "18 € + 0 € = 18 €/h"
+          },
+          {
+            "code": "225",
+            "std": "18",
+            "valeur": "",
+            "placeholder": "18",
+            "title": "18 € + 0 € = 18 €/h"
+          },
+          {
+            "code": "250",
+            "std": "18",
+            "valeur": "",
+            "placeholder": "18",
+            "title": "18 € + 0 € = 18 €/h"
+          },
+          {
+            "code": "275",
+            "std": "18",
+            "valeur": "",
+            "placeholder": "18",
+            "title": "18 € + 0 € = 18 €/h"
+          },
+          {
+            "code": "300",
+            "std": "18",
+            "valeur": "",
+            "placeholder": "18",
+            "title": "18 € + 0 € = 18 €/h"
+          },
+          {
+            "code": "325",
+            "std": "18",
+            "valeur": "",
+            "placeholder": "18",
+            "title": "18 € + 0 € = 18 €/h"
+          },
+          {
+            "code": "350",
+            "std": "18",
+            "valeur": "",
+            "placeholder": "18",
+            "title": "18 € + 0 € = 18 €/h"
+          },
+          {
+            "code": "375",
+            "std": "18",
+            "valeur": "",
+            "placeholder": "18",
+            "title": "18 € + 0 € = 18 €/h"
+          },
+          {
+            "code": "400",
+            "std": "18",
+            "valeur": "",
+            "placeholder": "18",
+            "title": "18 € + 0 € = 18 €/h"
+          },
+          {
+            "code": "425",
+            "std": "18",
+            "valeur": "",
+            "placeholder": "18",
+            "title": "18 € + 0 € = 18 €/h"
+          }
+        ],
+        "coherence_calcul_13_codes": [
+          {
+            "code": "100",
+            "ok": true,
+            "base": 18,
+            "zu": 0,
+            "total": 18,
+            "placeholder": "18"
+          },
+          {
+            "code": "150",
+            "ok": true,
+            "base": 18,
+            "zu": 0,
+            "total": 18,
+            "placeholder": "18"
+          },
+          {
+            "code": "175",
+            "ok": true,
+            "base": 18,
+            "zu": 0,
+            "total": 18,
+            "placeholder": "18"
+          },
+          {
+            "code": "200",
+            "ok": true,
+            "base": 18,
+            "zu": 0,
+            "total": 18,
+            "placeholder": "18"
+          },
+          {
+            "code": "225",
+            "ok": true,
+            "base": 18,
+            "zu": 0,
+            "total": 18,
+            "placeholder": "18"
+          },
+          {
+            "code": "250",
+            "ok": true,
+            "base": 18,
+            "zu": 0,
+            "total": 18,
+            "placeholder": "18"
+          },
+          {
+            "code": "275",
+            "ok": true,
+            "base": 18,
+            "zu": 0,
+            "total": 18,
+            "placeholder": "18"
+          },
+          {
+            "code": "300",
+            "ok": true,
+            "base": 18,
+            "zu": 0,
+            "total": 18,
+            "placeholder": "18"
+          },
+          {
+            "code": "325",
+            "ok": true,
+            "base": 18,
+            "zu": 0,
+            "total": 18,
+            "placeholder": "18"
+          },
+          {
+            "code": "350",
+            "ok": true,
+            "base": 18,
+            "zu": 0,
+            "total": 18,
+            "placeholder": "18"
+          },
+          {
+            "code": "375",
+            "ok": true,
+            "base": 18,
+            "zu": 0,
+            "total": 18,
+            "placeholder": "18"
+          },
+          {
+            "code": "400",
+            "ok": true,
+            "base": 18,
+            "zu": 0,
+            "total": 18,
+            "placeholder": "18"
+          },
+          {
+            "code": "425",
+            "ok": true,
+            "base": 18,
+            "zu": 0,
+            "total": 18,
+            "placeholder": "18"
+          }
+        ],
+        "damier_nachweis_13_codes": [
+          {
+            "code": "100",
+            "kuerzel": "SI",
+            "name": "Sicherungsposten"
+          },
+          {
+            "code": "150",
+            "kuerzel": "SA",
+            "name": "Sakra"
+          },
+          {
+            "code": "175",
+            "kuerzel": "SA W",
+            "name": "Sakra Weiche"
+          },
+          {
+            "code": "200",
+            "kuerzel": "ARB",
+            "name": "Arbeiter"
+          },
+          {
+            "code": "225",
+            "kuerzel": "ARB W",
+            "name": "Arbeiter Weiche"
+          },
+          {
+            "code": "250",
+            "kuerzel": "BE",
+            "name": "Bahnerder"
+          },
+          {
+            "code": "275",
+            "kuerzel": "MO LF",
+            "name": "Monteur / Lokführer"
+          },
+          {
+            "code": "300",
+            "kuerzel": "SAS",
+            "name": "Sakra Selbstsicherung"
+          },
+          {
+            "code": "325",
+            "kuerzel": "BÜP",
+            "name": "Bahnübergangsposten"
+          },
+          {
+            "code": "350",
+            "kuerzel": "HBÜP",
+            "name": "Hilfs-Bahnübergangsposten"
+          },
+          {
+            "code": "375",
+            "kuerzel": "HIB",
+            "name": "Hilfsbediener"
+          },
+          {
+            "code": "400",
+            "kuerzel": "ATWS B",
+            "name": "ATWS-Bediener"
+          },
+          {
+            "code": "425",
+            "kuerzel": "WS HFE",
+            "name": "Weichenschließer / HFE"
+          }
+        ]
+      },
+      "console_erreurs": []
+    },
+    {
+      "nom": "lohn-funktionszusatz-je-mann",
+      "origine": "R01 · TEST 43 (GRUNDLOHN ET FUNKTIONSZUSATZ) · Wortlaut 122",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil V10 arrive connecté (aucun formulaire de connexion)"
+        },
+        {
+          "ok": true,
+          "phrase": "la section STUNDENLÖHNE JE MITARBEITER & FUNKTION est rendue"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-TEILZEIT80 et P-R01-GERING36 existent tous les deux dans STUNDENLÖHNE"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-GERING36 hérite déjà (Grundlohn seul, aucun Zusatz nulle part) : lu 18"
+        },
+        {
+          "ok": true,
+          "phrase": "le taux explicite (99 €) s'écrit dans le champ (lu: 99)"
+        },
+        {
+          "ok": true,
+          "phrase": "LE TAUX SAISI s'affiche comme VALEUR (lu: 99), pas comme placeholder"
+        },
+        {
+          "ok": true,
+          "phrase": "SA PROVENANCE : le title ne porte plus de décomposition, un taux saisi n'hérite de rien (lu: \"375 HIB\")"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-GERING36 : INCHANGÉ — la saisie de P-R01-TEILZEIT80 ne fuit pas vers un autre Mitarbeiter (lu: 18)"
+        }
+      ],
+      "mesures": {
+        "avant_saisi": {
+          "std": "16",
+          "valeur": "99",
+          "placeholder": "·",
+          "title": "375 HIB"
+        },
+        "avant_temoin": {
+          "std": "18",
+          "valeur": "",
+          "placeholder": "18",
+          "title": "18 € + 0 € = 18 €/h"
+        },
+        "deja_pose_par_un_run_precedent": true,
+        "valeur_ecrite": "99",
+        "apres_saisi": {
+          "std": "16",
+          "valeur": "99",
+          "placeholder": "·",
+          "title": "375 HIB"
+        },
+        "apres_temoin": {
+          "std": "18",
+          "valeur": "",
+          "placeholder": "18",
+          "title": "18 € + 0 € = 18 €/h"
+        }
+      },
+      "console_erreurs": []
+    },
+    {
+      "nom": "lohn-grundlohn-berechnung",
+      "origine": "R01 · TEST 43 (GRUNDLOHN ET FUNKTIONSZUSATZ), socle du scénario",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil V10 arrive connecté (aucun formulaire de connexion)"
+        },
+        {
+          "ok": true,
+          "phrase": "la section STUNDENLÖHNE JE MITARBEITER & FUNKTION est rendue"
+        },
+        {
+          "ok": true,
+          "phrase": "la ligne de P-R01-VOLLZEIT existe et porte un Grundlohn (lu: 15)"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-VOLLZEIT, code 325 : aucun taux explicite saisi (héritage attendu)"
+        },
+        {
+          "ok": true,
+          "phrase": "héritage DÉJÀ SEMÉ = Grundlohn + Zusatz posé (lu: 18,5, recalculé: 18.5)"
+        },
+        {
+          "ok": true,
+          "phrase": "code 325 : au moins un Mitarbeiter avec barème propre (lu: 1× eigen)"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-VOLLZEIT porte un badge « ±N » sur sa ligne (lu: ±1)"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-VOLLZEIT, code 325 : toujours AUCUN taux explicite (le Zusatz seul ne fixe pas la fonction)"
+        },
+        {
+          "ok": true,
+          "phrase": "LE CALCUL : 15 € + 3.5 € = 18.5 €/h, lu dans le placeholder (18,5)"
+        },
+        {
+          "ok": true,
+          "phrase": "LA PROVENANCE VISIBLE : le title porte la décomposition (lu: \"15 € + 3,5 € = 18,5 €/h\")"
+        }
+      ],
+      "mesures": {
+        "etat_avant_semis": {
+          "eigen": "1× eigen",
+          "std": "15",
+          "badge": "±1",
+          "valeur": "",
+          "placeholder": "18,5",
+          "title": "15 € + 3,5 € = 18,5 €/h"
+        },
+        "deja_pose_par_un_run_precedent": true,
+        "apres": {
+          "eigenApres": "1× eigen",
+          "badge": "±1",
+          "valeur": "",
+          "placeholder": "18,5",
+          "title": "15 € + 3,5 € = 18,5 €/h"
+        }
+      },
+      "console_erreurs": []
+    },
+    {
+      "nom": "lohn-klaerung",
+      "origine": "R01 · TEST 51 (KLÄRUNG)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil V10 arrive connecté (aucun formulaire de connexion)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'écran « Lohn (automatisch) » se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "avant la création du cas, le bandeau du Lohn-Monat ne cite pas encore P-R01-VOLLZEIT pour ce cas (marqueur absent) — lu null"
+        },
+        {
+          "ok": true,
+          "phrase": "l'onglet Klärung (« LOHN-KLÄRUNG — FÄLLE, DIE DIE PAIE NICHT ALLEIN ENTSCHEIDET ») se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "rejeu : le cas du marqueur P-R01-TEST51-KLAERUNG existe déjà, terminal « für Lohn freigegeben » (posé par un lauf antérieur) — circuit non rejoué, seul l'état final est re-vérifié"
+        },
+        {
+          "ok": true,
+          "phrase": "la trace complète (question, réponse, décision) reste lisible sur le cas terminal"
+        },
+        {
+          "ok": true,
+          "phrase": "le bandeau ne cite plus ce cas terminal — lu null"
+        }
+      ],
+      "mesures": {
+        "lohnmonat_bandeau_avant": null,
+        "fall_dejavu_terminal": {
+          "status": "für Lohn freigegeben",
+          "frage": "❓ War die Ausfallschicht am 26.08. ein echter Einsatzausfall? Bitte bestätigen.",
+          "antwort": "💬 Ja, bestätigt — Mann war einsatzbereit vor Ort, Einsatz konnte nicht stattfinden. Ausfall korrekt. — Lohnbuchhaltung, 27.08.2026, 19:29",
+          "entscheidung": "✔ Durch Einsatzleitung bestätigt — bleibt bezahlt wie gebucht (26.08., Ausfallschicht bezahlt). — Lohnbüro, 27.08.2026, 19:29",
+          "createdSpur": "27.08.2026, 19:29 · Lohnbüro"
+        },
+        "lohnmonat_bandeau_dejavu": null
+      },
+      "console_erreurs": []
+    },
+    {
+      "nom": "lohn-monatsabschluss-datev",
+      "origine": "R01 · TEST 53 (LOHN-MONAT, MONATSABSCHLUSS ET DATEV)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil V10 arrive connecté (aucun formulaire de connexion)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'écran « LOHN-MONAT — AUTOMATISCH » (module) se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "le récapitulatif du mois (ligne « Summe ») porte ses 9 colonnes (Mitarbeiter, Einsätze, Netto h, Grundlohn, Zuschläge, Brutto, Abzüge, Auszahlung, —) — lu [\"Summe\",\"6\",\"41:30\",\"463,00 €\",\"–\",\"1007,00 €\",\"−6,98 €\",\"1000,02 €\",\"\"]"
+        },
+        {
+          "ok": true,
+          "phrase": "le panneau MONATSABSCHLUSS se rend sous le récapitulatif"
+        },
+        {
+          "ok": true,
+          "phrase": "le mois courant n'est PAS clôturé (chip ≠ « ✓ geschlossen ») — lu \"30 OFFEN\""
+        },
+        {
+          "ok": true,
+          "phrase": "la porte de clôture existe (« Monat schließen » ou « Trotzdem schließen ») — jamais cliquée par cette sonde (action financière réelle, hors périmètre R01) — lu [\"10 offen →\",\"12 offen →\",\"🔒 Trotzdem schließen\"]"
+        },
+        {
+          "ok": true,
+          "phrase": "le bouton « CSV » (module) se clique"
+        },
+        {
+          "ok": true,
+          "phrase": "l'export CSV du module se déclenche sans erreur — lu {\"texte\":\"Lohn-CSV exportiert\",\"type\":\"toast ok\"}"
+        },
+        {
+          "ok": true,
+          "phrase": "le bouton « DATEV » (module) se clique"
+        },
+        {
+          "ok": true,
+          "phrase": "l'export DATEV du module se déclenche sans erreur — lu {\"texte\":\"DATEV-Export erstellt\",\"type\":\"toast ok\"}"
+        },
+        {
+          "ok": true,
+          "phrase": "l'onglet « Büro » se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "le bouton « DATEV (Büro) » se clique — porte distincte du chantier"
+        },
+        {
+          "ok": true,
+          "phrase": "l'export DATEV du Büro se déclenche sans erreur (fichier produit, ou motif « aucune heure validée » — jamais une exception) — lu {\"texte\":\"DATEV-Export Büro erzeugt · 4\",\"type\":\"toast ok\"}"
+        },
+        {
+          "ok": true,
+          "phrase": "l'entrée de la barre latérale « Lohn-Monat » (écran legacy) se clique"
+        },
+        {
+          "ok": true,
+          "phrase": "l'écran « LOHN-GRUNDLAGE » (legacy) se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "le récapitulatif legacy (ligne « Summe ») porte ses 8 colonnes (sans Abzüge/Auszahlung — n°241 : cet écran est le BRUT seul) — lu [\"Summe\",\"6\",\"41:30\",\"463,00 €\",\"–\",\"1007,00 €\",\"\",\"\"]"
+        },
+        {
+          "ok": true,
+          "phrase": "le Brutto du module et de l'écran legacy, pour le même mois, sont IDENTIQUES — lu module=1007,00 € legacy=1007,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "le bouton « CSV exportieren » (legacy) se clique"
+        },
+        {
+          "ok": true,
+          "phrase": "l'export CSV de l'écran legacy se déclenche sans erreur — lu {\"texte\":\"Lohn-CSV exportiert\",\"type\":\"toast ok\"}"
+        },
+        {
+          "ok": true,
+          "phrase": "le bouton « DATEV-Export » (legacy) se clique"
+        },
+        {
+          "ok": true,
+          "phrase": "l'export DATEV de l'écran legacy se déclenche sans erreur — lu {\"texte\":\"DATEV-Export erstellt\",\"type\":\"toast ok\"}"
+        }
+      ],
+      "mesures": {
+        "modul_recap_courant": {
+          "monat": "August 2026",
+          "tds": [
+            "Summe",
+            "6",
+            "41:30",
+            "463,00 €",
+            "–",
+            "1007,00 €",
+            "−6,98 €",
+            "1000,02 €",
+            ""
+          ],
+          "banniereFreigabe": [
+            "Grundlohn = Netto-Stunden × Stundensatz je Funktion · Zuschläge nach den Regeln (Reiter Konditionen). Storniert & Ausfall (unbezahlt/offen) zählen nicht · Ausfall (bezahlt) = Grundlohn inkl. Zuschläge. Es zählen nur bestätigte Stunden (grün). Bezahlte Abwesenheiten (Urlaub, Krank, UP, Feiertag) zählen im Brutto — nackter Grundlohn, ohne Zuschläge.",
+            "🔒 Lohn-Freigabe gesperrt (Dokumente fehlen/abgelaufen/nicht kontrolliert): Alain Pierre Nguemnang (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Alex Nguefack (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Annie Begue (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Antoine Kamdem (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Artem Zuentin (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Azem Alija (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Bertan Bogazkaya (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Besjan Berisha (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Cemal Hüroglu (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Chris Tekoh (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Daniel Hebinger (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Diffo Eya´ane Lili Nidelle (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Dino Islamovic (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Edem Sleima (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Emmanuele Waffo (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Ephraim Okbai (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Fahad Ahmad (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Flaubert Patio (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Franck Nami (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Garcia Lontsi (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Gökhan Boybeyi (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Hayreddin Öztürk (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Hazir Aliaj (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Hiruy Mehari (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Honnore Nzoupet Kaptuemen (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Iljas Pirzada (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Ishaq Gran (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Jimmy Jervremovic (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Job Franck Njanwouo (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Jojo Marco Taguela Vougmo (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Juri Karavasileiadis Georgios (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Khodr Khodr (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Kolbasar Alparslan (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Lilzim Krasnici (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Lulic (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Marc Aurel Tatchim Kamgne (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Mehmet Bozkurt (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Melih Müfettisoglu (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Mesut Akbas (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Mohamed El-Chafik (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Mohamed Yusuf (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Mustafa Al Baroodi (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Najim El Boutaibi (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Nazarius Ndong Njuhu (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Nietcho Callicles Merlo (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Nour Mieri (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Reza Ansari (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Roman Sayeedi (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Saad Mohammed (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Salim Hamdaoui (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Sebastian Piatek (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Teddy Noumsi (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Thomas William Bassett (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Umut Vedat (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Wandji Nkami Marc (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Yannick Ngomo Fongang (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Yasar Yaman (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Yasser Bervary (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Yusuf Maslah (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Yves Mendoza (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Bashar (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Darius Fonkou (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Engin Muhacir (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Patherson Yonkeu (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Michel Noute (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · Danel (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · T4-MA-STORNO (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · T14-MA-B (Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) · T14-MA-C (Bahnarzt-Untersuchung fehlt, Ausbildungs- & FIT-Zertifikate fehlt, Aufenthaltstitel fehlt, Arbeitserlaubnis fehlt, Psychologische Untersuchung fehlt) — erst wenn die Verwaltung das Dossier schließt, wird der Lohn freigegeben."
+          ]
+        },
+        "abschluss_mois_courant": {
+          "chip": "30 OFFEN",
+          "punkte": [
+            {
+              "label": "Alle Stunden bestätigt",
+              "marque": "•"
+            },
+            {
+              "label": "Ist-Zeiten entschieden",
+              "marque": "✓"
+            },
+            {
+              "label": "Tankbelege eingereicht",
+              "marque": "✓"
+            },
+            {
+              "label": "Leistungsnachweise vollständig",
+              "marque": "•"
+            },
+            {
+              "label": "Kosten-Vorschläge entschieden",
+              "marque": "✓"
+            },
+            {
+              "label": "Lohn ohne schwere Auffälligkeit",
+              "marque": "•"
+            },
+            {
+              "label": "Lohn-Klärungen erledigt",
+              "marque": "✓"
+            }
+          ],
+          "boutons": [
+            "10 offen →",
+            "12 offen →",
+            "🔒 Trotzdem schließen"
+          ],
+          "geschlossenPhoto": null
+        },
+        "toast_csv_modul": {
+          "texte": "Lohn-CSV exportiert",
+          "type": "toast ok"
+        },
+        "toast_datev_modul": {
+          "texte": "DATEV-Export erstellt",
+          "type": "toast ok"
+        },
+        "toast_datev_buero": {
+          "texte": "DATEV-Export Büro erzeugt · 4",
+          "type": "toast ok"
+        },
+        "legacy_recap_courant": {
+          "titre": "LOHN-GRUNDLAGE AUGUST 2026 — ALLE MITARBEITER",
+          "tds": [
+            "Summe",
+            "6",
+            "41:30",
+            "463,00 €",
+            "–",
+            "1007,00 €",
+            "",
+            ""
+          ]
+        },
+        "brutto_module_vs_legacy": {
+          "module": "1007,00 €",
+          "legacy": "1007,00 €"
+        },
+        "toast_csv_legacy": {
+          "texte": "Lohn-CSV exportiert",
+          "type": "toast ok"
+        },
+        "toast_datev_legacy": {
+          "texte": "DATEV-Export erstellt",
+          "type": "toast ok"
+        },
+        "mois_clos_trouve": null,
+        "mois_clos_absent_motif": "aucun des mois parcourus en arrière n'est clôturé — rien à observer en lecture seule sur ce point, non actionné par cette sonde"
+      },
+      "console_erreurs": []
+    },
+    {
+      "nom": "lohn-ohne-sitzung",
+      "origine": "R01 · A1 (les droits du lieu), branche anonyme · n°365",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le lien profond est bien servi (lu: /lohn)"
+        },
+        {
+          "ok": true,
+          "phrase": "sans session, le lien profond rend le formulaire de connexion"
+        },
+        {
+          "ok": true,
+          "phrase": "aucun mot d'un écran de paie ne franchit la porte de connexion"
+        },
+        {
+          "ok": true,
+          "phrase": "aucun montant en euros n'est affiché sans session (lu: 0)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'adresse du projet et la clé publiable sont lues dans le bundle servi"
+        },
+        {
+          "ok": true,
+          "phrase": "state:lohn : lecture anonyme refusée (lu: HTTP 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "state:lohnabschluss : lecture anonyme refusée (lu: HTTP 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "state:lohnkonfig : lecture anonyme refusée (lu: HTTP 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "state:lohnklaerung : lecture anonyme refusée (lu: HTTP 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "state:buero : lecture anonyme refusée (lu: HTTP 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "state:buerokonfig : lecture anonyme refusée (lu: HTTP 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "state:bueroabschluss : lecture anonyme refusée (lu: HTTP 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "app:stammdaten : lecture anonyme refusée (lu: HTTP 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "modification anonyme refusée (lu: HTTP 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "suppression anonyme refusée (lu: HTTP 401)"
+        }
+      ],
+      "mesures": {
+        "chemin_servi": "/lohn",
+        "montants_a_l_ecran": 0,
+        "bundle": "index-DDUfK5Tr.js",
+        "projet": "https://uvtruhrykxkvjutbzkup.supabase.co",
+        "lecture_state_lohn": 401,
+        "lecture_state_lohnabschluss": 401,
+        "lecture_state_lohnkonfig": 401,
+        "lecture_state_lohnklaerung": 401,
+        "lecture_state_buero": 401,
+        "lecture_state_buerokonfig": 401,
+        "lecture_state_bueroabschluss": 401,
+        "lecture_app_stammdaten": 401,
+        "patch_anonyme": 401,
+        "suppression_anonyme": 401
+      },
+      "console_erreurs": [],
+      "console_absorbiert": [
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        }
+      ]
+    },
+    {
+      "nom": "lohn-vertragsart-steuerklasse",
+      "origine": "R01 · TEST 46 (VERTRAGSART ET LOHNSTEUER)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil V10 arrive connecté (aucun formulaire de connexion)"
+        },
+        {
+          "ok": true,
+          "phrase": "la section STUNDENLÖHNE JE MITARBEITER & FUNKTION est rendue"
+        },
+        {
+          "ok": true,
+          "phrase": "le sélecteur Vertrag porte les 8 contrats du catalogue + « — kein Vertrag — » (lu: 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "chaque contrat du catalogue source (src/lib/vertrag.js) apparaît, dans l'ordre, avec son libellé"
+        },
+        {
+          "ok": true,
+          "phrase": "le sélecteur StKl. porte les 6 classes + « — » (lu: 7)"
+        },
+        {
+          "ok": true,
+          "phrase": "chaque Lohnsteuerklasse porte son libellé légal exact (§38b EStG)"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-VOLLZEIT existe toujours à l'écran (semis Wortlaut 174+175, jamais effacé)"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-VOLLZEIT porte toujours contrat=vollzeit_168, StKl=1, Grundlohn=15 (lu: {\"name\":\"P-R01-VOLLZEIT\",\"vertrag\":\"vollzeit_168\",\"stkl\":\"1\",\"std\":\"15\"})"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-TEILZEIT80 existe toujours à l'écran (semis Wortlaut 174+175, jamais effacé)"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-TEILZEIT80 porte toujours contrat=teilzeit_80, StKl=1, Grundlohn=16 (lu: {\"name\":\"P-R01-TEILZEIT80\",\"vertrag\":\"teilzeit_80\",\"stkl\":\"1\",\"std\":\"16\"})"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-TZ80-OHNE-Z existe toujours à l'écran (semis Wortlaut 174+175, jamais effacé)"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-TZ80-OHNE-Z porte toujours contrat=teilzeit_80_oz, StKl=4, Grundlohn=17 (lu: {\"name\":\"P-R01-TZ80-OHNE-Z\",\"vertrag\":\"teilzeit_80_oz\",\"stkl\":\"4\",\"std\":\"17\"})"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-GERING36 existe toujours à l'écran (semis Wortlaut 174+175, jamais effacé)"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-GERING36 porte toujours contrat=geringfuegig_36, StKl=6, Grundlohn=18 (lu: {\"name\":\"P-R01-GERING36\",\"vertrag\":\"geringfuegig_36\",\"stkl\":\"6\",\"std\":\"18\"})"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-WERKSTUDENT existe toujours à l'écran (semis Wortlaut 174+175, jamais effacé)"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-WERKSTUDENT porte toujours contrat=werkstudent_80, StKl=1, Grundlohn=19 (lu: {\"name\":\"P-R01-WERKSTUDENT\",\"vertrag\":\"werkstudent_80\",\"stkl\":\"1\",\"std\":\"19\"})"
+        },
+        {
+          "ok": true,
+          "phrase": "les trois volumes de contrat testés se lisent (Vollzeit=168, Teilzeit80=80, Gering36=36)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'onglet Nachweis (Lohn automatisch) se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "le Nachweis de P-R01-VOLLZEIT se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-VOLLZEIT : Sollstunden (Vertrag) = 168 h, l'heure contractuelle de son contrat (lu: 168)"
+        },
+        {
+          "ok": true,
+          "phrase": "le Nachweis de P-R01-TEILZEIT80 se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-TEILZEIT80 : Sollstunden (Vertrag) = 80 h, l'heure contractuelle de son contrat (lu: 80)"
+        },
+        {
+          "ok": true,
+          "phrase": "le Nachweis de P-R01-GERING36 se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-GERING36 : Sollstunden (Vertrag) = 36 h, l'heure contractuelle de son contrat (lu: 36)"
+        },
+        {
+          "ok": true,
+          "phrase": "le Lohnkosten-Gesamt de P-R01-VOLLZEIT (référence AVANT) a été lu"
+        },
+        {
+          "ok": true,
+          "phrase": "retour sur Stundenlöhne (pour changer la classe)"
+        },
+        {
+          "ok": true,
+          "phrase": "la classe de P-R01-VOLLZEIT passe de 1 à 5 (lu: 5)"
+        },
+        {
+          "ok": true,
+          "phrase": "Lohnkosten-Gesamt INCHANGÉ par le seul changement de classe (avant: 465,00 €, après: 465,00 €) — n°102 : la classe VOYAGE, elle ne calcule rien"
+        },
+        {
+          "ok": true,
+          "phrase": "la classe de P-R01-VOLLZEIT est restaurée à 1 (lu: 1) — le semis reste stable pour les ticks suivants"
+        }
+      ],
+      "mesures": {
+        "catalogue_vertrag": [
+          {
+            "value": "",
+            "text": "— kein Vertrag —"
+          },
+          {
+            "value": "geringfuegig_36",
+            "text": "Geringfügig 36 h (SAKRA)"
+          },
+          {
+            "value": "geringfuegig_40",
+            "text": "Geringfügig 40 h"
+          },
+          {
+            "value": "teilzeit_80",
+            "text": "Teilzeit 80 h"
+          },
+          {
+            "value": "teilzeit_80_oz",
+            "text": "Teilzeit 80 h · ohne Zuschläge"
+          },
+          {
+            "value": "teilzeit_100",
+            "text": "Teilzeit 100 h"
+          },
+          {
+            "value": "teilzeit_100_oz",
+            "text": "Teilzeit 100 h · ohne Zuschläge"
+          },
+          {
+            "value": "werkstudent_80",
+            "text": "Werkstudent 80 h"
+          },
+          {
+            "value": "vollzeit_168",
+            "text": "Vollzeit 168 h → 168 h"
+          }
+        ],
+        "catalogue_stkl": [
+          {
+            "value": "",
+            "text": "—"
+          },
+          {
+            "value": "1",
+            "text": "1 — ledig / geschieden / verwitwet"
+          },
+          {
+            "value": "2",
+            "text": "2 — alleinerziehend (Entlastungsbetrag)"
+          },
+          {
+            "value": "3",
+            "text": "3 — verheiratet — höheres Einkommen (mit V)"
+          },
+          {
+            "value": "4",
+            "text": "4 — verheiratet — beide ähnlich"
+          },
+          {
+            "value": "5",
+            "text": "5 — verheiratet — geringeres Einkommen (mit III)"
+          },
+          {
+            "value": "6",
+            "text": "6 — zweites Arbeitsverhältnis"
+          }
+        ],
+        "semis_avant": [
+          {
+            "name": "P-R01-VOLLZEIT",
+            "vertrag": "vollzeit_168",
+            "stkl": "1",
+            "std": "15"
+          },
+          {
+            "name": "P-R01-TEILZEIT80",
+            "vertrag": "teilzeit_80",
+            "stkl": "1",
+            "std": "16"
+          },
+          {
+            "name": "P-R01-TZ80-OHNE-Z",
+            "vertrag": "teilzeit_80_oz",
+            "stkl": "4",
+            "std": "17"
+          },
+          {
+            "name": "P-R01-GERING36",
+            "vertrag": "geringfuegig_36",
+            "stkl": "6",
+            "std": "18"
+          },
+          {
+            "name": "P-R01-WERKSTUDENT",
+            "vertrag": "werkstudent_80",
+            "stkl": "1",
+            "std": "19"
+          },
+          {
+            "name": "P-R01-BUERO",
+            "vertrag": "vollzeit_168",
+            "stkl": "3",
+            "std": "20"
+          }
+        ],
+        "vertragsvolumen": [
+          {
+            "label": "Geringfügig 36 h (SAKRA)",
+            "valeur": "",
+            "defaut": "36"
+          },
+          {
+            "label": "Geringfügig 40 h",
+            "valeur": "",
+            "defaut": "40"
+          },
+          {
+            "label": "Teilzeit 80 h",
+            "valeur": "",
+            "defaut": "80"
+          },
+          {
+            "label": "Teilzeit 80 h · ohne Zuschläge",
+            "valeur": "",
+            "defaut": "80"
+          },
+          {
+            "label": "Teilzeit 100 h",
+            "valeur": "",
+            "defaut": "100"
+          },
+          {
+            "label": "Teilzeit 100 h · ohne Zuschläge",
+            "valeur": "",
+            "defaut": "100"
+          },
+          {
+            "label": "Werkstudent 80 h",
+            "valeur": "",
+            "defaut": "80"
+          },
+          {
+            "label": "Vollzeit 168 h",
+            "valeur": "168",
+            "defaut": "168"
+          }
+        ],
+        "nachweis_P-R01-VOLLZEIT": {
+          "gesamt": "465,00 €",
+          "soll": "168"
+        },
+        "nachweis_P-R01-TEILZEIT80": {
+          "gesamt": "0,00 €",
+          "soll": "80"
+        },
+        "nachweis_P-R01-GERING36": {
+          "gesamt": "144,00 €",
+          "soll": "36"
+        },
+        "nachweis_P-R01-VOLLZEIT_apres_classe": {
+          "gesamt": "465,00 €",
+          "soll": "168"
+        }
+      },
+      "console_erreurs": []
+    },
+    {
+      "nom": "lohn-zuschlaege-kumul",
+      "origine": "R01 · TEST 48 (ZUSCHLÄGE)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil V10 arrive connecté (aucun formulaire de connexion)"
+        },
+        {
+          "ok": true,
+          "phrase": "la section STUNDENLÖHNE JE MITARBEITER & FUNKTION est rendue"
+        },
+        {
+          "ok": true,
+          "phrase": "T14-MA-B existe à l'écran Stundenlöhne"
+        },
+        {
+          "ok": true,
+          "phrase": "T14-MA-B : Grundlohn posé à 18 (lu 18)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'onglet Nachweis (Lohn automatisch) se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "T14-MA-B porte une ligne le 23.08. en 2026-08 (objet de campagne P-TEST48-ZUSCHLAG, So 18:00–02:00)"
+        },
+        {
+          "ok": true,
+          "phrase": "le 23.08. porte des heures de NUIT (NZ) — lu 2,81"
+        },
+        {
+          "ok": true,
+          "phrase": "le 23.08. porte des heures de DIMANCHE (SZ) — lu 5,63"
+        },
+        {
+          "ok": true,
+          "phrase": "Nachtzuschlag du mois = 12,66 € (étalon v6, 2,81 h × 18 € × 25 %) — lu 12,66 €"
+        },
+        {
+          "ok": true,
+          "phrase": "Sonntagszuschlag du mois = 50,63 € (étalon v6, 5,63 h × 18 € × 50 %) — lu 50,63 €"
+        },
+        {
+          "ok": true,
+          "phrase": "l'écran Lohn-Monat (module) se rend et retrouve T14-MA-B par la recherche"
+        },
+        {
+          "ok": true,
+          "phrase": "la ligne dépliée porte un jour 23.08."
+        },
+        {
+          "ok": true,
+          "phrase": "Lohn-Monat, ligne dépliée : Nachtzuschlag 12,66 € — lu \"Nachtzuschlag 12,66 € · Sonntagszuschlag 50,63 €\""
+        },
+        {
+          "ok": true,
+          "phrase": "Lohn-Monat, ligne dépliée : Sonntagszuschlag 50,63 € — lu \"Nachtzuschlag 12,66 € · Sonntagszuschlag 50,63 €\""
+        },
+        {
+          "ok": true,
+          "phrase": "Lohn-Monat, ligne dépliée : Gesamt Einsatz = 198,29 € (135,00 + 12,66 + 50,63, un seul arrondi par ligne — n°230) — lu 198,29 €"
+        },
+        {
+          "ok": true,
+          "phrase": "retour sur Stundenlöhne pour restaurer"
+        },
+        {
+          "ok": true,
+          "phrase": "T14-MA-B : Grundlohn restauré à l'état lu avant geste (\"\") — lu \"\""
+        },
+        {
+          "ok": true,
+          "phrase": "sol rendu, revérifié après rechargement implicite du champ — lu \"\""
+        }
+      ],
+      "mesures": {
+        "std_avant_semis": {
+          "existe": true,
+          "std": ""
+        },
+        "std_pose": "18",
+        "damier_23_08": {
+          "existe": true,
+          "als": "100 SI",
+          "von": "18:00",
+          "bis": "02:00",
+          "std": "7,5",
+          "uez": "—",
+          "nz": "2,81",
+          "sz": "5,63",
+          "fz": "—"
+        },
+        "lohnkosten_nz": {
+          "existe": true,
+          "label": "NZ – 25 %",
+          "stunden": "2,81",
+          "summe": "12,66 €"
+        },
+        "lohnkosten_sz": {
+          "existe": true,
+          "label": "SZ – 50 %",
+          "stunden": "5,63",
+          "summe": "50,63 €"
+        },
+        "lohnmonat_detail_23_08": {
+          "existe": true,
+          "jourTrouve": true,
+          "ligne": "So 23.08.26 · P-TEST48-ZUSCHLAG",
+          "zuschlaege": "Nachtzuschlag 12,66 € · Sonntagszuschlag 50,63 €",
+          "gesamt": "198,29 €"
+        },
+        "std_restaure": "",
+        "std_apres_restauration_rechargee": {
+          "existe": true,
+          "std": ""
+        }
+      },
+      "console_erreurs": []
+    },
+    {
+      "nom": "netzwerk-ohne-sitzung",
+      "origine": "R01 · A1 (les droits du lieu), branche anonyme élargie · n°366 (clos), n°367 (clos), n°369 (ouvert)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "l'adresse du projet et la clé publiable sont lues dans le bundle servi"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune carte des sources n'est servie avec le bundle (lu: <!DOCTYPE html>\n<html lang=\"de\">\n<head>\n)"
+        },
+        {
+          "ok": true,
+          "phrase": "le code servi ne porte aucun secret hors la clé publiable (trouvé: aucun)"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune table du schéma ne rend une seule ligne à un anonyme (lu: 0 table(s) bavarde(s))"
+        },
+        {
+          "ok": true,
+          "phrase": "app_state refuse la lecture anonyme au GRANT (lu: HTTP 401, code 42501)"
+        },
+        {
+          "ok": true,
+          "phrase": "app_state refuse aussi la modification et la suppression anonymes (lu: 401, 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "la route RPC ne rend aucune identité à un anonyme (lu: 401 {\"code\":\"42501\",\"details\":null,\"hint\":nu)"
+        },
+        {
+          "ok": true,
+          "phrase": "eigene_mitarbeiter_id ne rend aucune identité à un inconnu (lu: 401 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"permission denied for func)"
+        },
+        {
+          "ok": true,
+          "phrase": "authorize('lohn.select') répond NON à un inconnu (lu: 401 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"permission denied for func)"
+        },
+        {
+          "ok": true,
+          "phrase": "app_state_lesbar('state:lohn') — la porte de lecture du Lohn — répond NON à un inconnu (lu: 401 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"permission denied for func)"
+        },
+        {
+          "ok": true,
+          "phrase": "ln_anfordern (security definer, elle écrit) n'aboutit pas pour un inconnu (lu: 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "la porte Edge admin-accounts se ferme sans jeton (lu: 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "la porte Edge backfill se ferme sans jeton (lu: 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "la porte Edge konfig se ferme sans jeton (lu: 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "la porte Edge notify se ferme sans jeton (lu: 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "la connexion ANONYME (compte sans courriel) est refusée (lu: 422 anonymous_provider_disabled)"
+        },
+        {
+          "ok": true,
+          "phrase": "aucun fournisseur externe n'ouvre un second chemin de compte (lu: aucun)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'INSERT anonyme n'a fait naître AUCUNE ligne (né: 0)"
+        },
+        {
+          "ok": true,
+          "phrase": "app_state refuse aussi l'INSERT anonyme au GRANT (lu: GRANT)"
+        }
+      ],
+      "mesures": {
+        "bundle": "index-DDUfK5Tr.js",
+        "projet": "https://uvtruhrykxkvjutbzkup.supabase.co",
+        "statik_chunks": 56,
+        "statik_octets": 4934773,
+        "statik_carte_des_sources": "200 pas une carte",
+        "statik_secrets_dans_le_bundle": "aucun",
+        "tables_interrogees": 62,
+        "tables_qui_rendent_des_lignes": "aucune",
+        "app_state_lecture": "401/42501",
+        "app_state_patch": 401,
+        "app_state_suppression": 401,
+        "rpc_eigene_mitarbeiter_id": "401 {\"code\":\"42501\",\"details\":null,\"hint\":nu",
+        "fonction_eigene_mitarbeiter_id": "401 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"permission denied for func",
+        "fonction_jwt_rolle": "401 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"permission denied for func",
+        "fonction_rolle_v2": "401 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"permission denied for func",
+        "fonction_authorize": "401 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"permission denied for func",
+        "fonction_app_state_lesbar": "401 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"permission denied for func",
+        "fonction_ln_anfordern": "401 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"permission denied for func",
+        "n367_fonctions_eprouvees": 6,
+        "n367_execute_ouvert_a_anon": "aucune",
+        "n367_ln_anfordern_motif_du_refus": "permission denied for function ln_anfordern",
+        "n367_etat": "CLOS — anon n'exécute plus aucune fonction du schéma",
+        "edge_admin_accounts": 401,
+        "edge_backfill": 401,
+        "edge_konfig": 401,
+        "edge_notify": 401,
+        "anmeldung_settings_statut": 200,
+        "anmeldung_anonyme": "422 anonymous_provider_disabled",
+        "anmeldung_fournisseurs_externes": "aucun",
+        "n369_inscription_par_courriel": "ACTIVE",
+        "n369_disable_signup": "false",
+        "n369_confirmation_du_courriel": "EXIGEE",
+        "n369_etat": "OUVERT — inscription libre par courriel avec la clé publiable du bundle (confirmation exigée)",
+        "n369_non_joue": "l'inscription par courriel : la jouer, c'est la faire aboutir (compte réel + courriel réel)",
+        "insert_lignes_creees": "aucune",
+        "app_state_insert": "401/42501/GRANT",
+        "n366_insert_arrete_par_grant": "agg_kosten_baustelle,agg_kraftstoff,agg_ma_stunden,ansprechpartner,app_config,app_state,baustellen,checkins,dateien,dokument_typen,erinnerungen,event_idempotenz,event_log,fahrzeug_anfragen,fahrzeug_dokumente,fahrzeug_ereignisse,fahrzeug_kosten,fahrzeug_protokolle,fahrzeug_zuordnungen,fahrzeuge,fuehrerscheine,geo_cache,konversation_teilnehmer,konversationen,kosten_positionen,kosten_zuordnungen,kraftstoff_anfragen,kraftstoff_transaktionen,kraftstoff_umwege,ln_ablehnungen,ln_ablehnungsgruende,ln_baustellen,ln_schichten,ma_bewertung_ereignisse,ma_dokumente,ma_konten,ma_konto_bewegungen,material_bestand,material_bewegungen,material_katalog,mitarbeiter,nachrichten,notifications,plan_spalten_rechte,presence,profiles,push_subscriptions,rechnung_zuordnungen,rechnungen,role_permissions,schichten,schulungen,sonstige_antraege,stellungnahme_verursacher,stellungnahmen,tankbelege,todos,urlaub_konto,whatsapp_rueckmeldungen,zuweisungen",
+        "n366_insert_arrete_par_non_joue_aucun_filet_not_null_": "leistungsnachweise,planungs_faelle",
+        "reserve_plan_par_table": "app_state:null mitarbeiter:null schichten:null zuweisungen:null tankbelege:null kraftstoff_transaktionen:null ma_konten:null ma_konto_bewegungen:null urlaub_konto:null profiles:null leistungsnachweise:null",
+        "reserve_tables_pleines_mais_muettes": "aucune",
+        "reserve_verdict": "INDECIDABLE — aucune table n'annonce de lignes au plan (tables vides, ou reltuples jamais calcule)",
+        "n366_tables_lisibles_au_GRANT": 0,
+        "n366_ecriture_executee_au_GRANT": "aucune",
+        "n366_insert_passe_le_GRANT": "aucune",
+        "n366_etat": "CLOS — anon n'a plus aucun privilege de table"
+      },
+      "console_erreurs": [],
+      "console_absorbiert": [
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 422 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
+        }
+      ]
     }
   ],
-  "verdict": "ROUGE",
+  "verdict": "VERT",
   "sitzung": "VIVANTE",
-  "profil": "C:/Users/wilfr/JosanV10/profil",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil",
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
-    "echeance": "2026-08-27T18:43:37.000Z",
+    "echeance": "2026-08-27T19:45:33.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

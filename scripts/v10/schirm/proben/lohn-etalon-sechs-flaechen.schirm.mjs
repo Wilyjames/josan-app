@@ -285,11 +285,13 @@ export const probe = {
         `la ligne legacy porte EXACTEMENT 8 colonnes (Mitarbeiter, Einsätze, Netto h, Grundlohn, Zuschläge, Brutto, abgerechnet, toggle) — AUCUNE colonne Abzüge/Auszahlung n'existe sur cette surface (n°241) — lu ${JSON.stringify(ligneLegacy)}`);
       o.ok(Array.isArray(ligneLegacy) && ligneLegacy[5] === "88,00 €",
         `Brutto legacy = 88,00 € — même Brutto que le module, sur une surface qui ne va jamais plus loin — lu ${ligneLegacy && ligneLegacy[5]}`);
-      // n°377 : le nom AFFICHÉ sur cette surface est la clé de comparaison
-      // (namensSchluessel, minuscules) et non le nom réel des Stammdaten —
-      // cette assertion échoue VOLONTAIREMENT pour porter la preuve d'écran.
+      // n°377, CORRIGÉ ET CLOS (K-0038) : cette surface affichait la clé de
+      // comparaison (namensSchluessel, minuscules) au lieu du nom réel des
+      // Stammdaten. L'assertion, écrite rouge par le tick de mesure pour
+      // PORTER la preuve d'écran, porte désormais le SOLL : le nom, ici,
+      // est celui que montrent le module et le Verlauf, au caractère près.
       o.ok(Array.isArray(ligneLegacy) && ligneLegacy[0].startsWith("T4-MA-STORNO"),
-        `n°377 : le nom affiché en tête de ligne legacy DEVRAIT être « T4-MA-STORNO » (comme au module et au Verlauf) mais la clé interne minuscule est affichée à la place — lu ${JSON.stringify(ligneLegacy && ligneLegacy[0])}`);
+        `n°377 : le nom en tête de ligne legacy est « T4-MA-STORNO » — le même qu'au module et au Verlauf, la clé de comparaison ne s'affiche plus — lu ${JSON.stringify(ligneLegacy && ligneLegacy[0])}`);
     }
 
     // ---------- SURFACE 4 : Mitarbeiter-Verlauf (chaîne complète) ----------

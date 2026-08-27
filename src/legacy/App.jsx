@@ -6920,14 +6920,48 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
   const passtMa=(n)=>!qMa||String(n||"").toLowerCase().includes(qMa.toLowerCase());
   const mi=months.indexOf(mk);
   const list=all.filter(e=>monthKey(e.date)===mk&&(!nurOk||e.status==="Erfolgreich"||e.status==="Ausfallschicht bezahlt"));
+  // ============================================================
+  //  27.08 · DÉFAUT n°377 — CET ÉCRAN AFFICHAIT LA CLÉ, PAS LE NOM.
+  //
+  //  Mesuré en production sur T4-MA-STORNO, même session, même minute :
+  //
+  //      module LOHN-MONAT   « T4-MA-STORNO »  1 · 4:00 · 88,00 €
+  //      écran LOHN-GRUNDLAGE « t4-ma-storno »  1 · 4:00 · 88,00 €
+  //
+  //  Mêmes chiffres, casse divergente — et les SEPT lignes du mois
+  //  d'août étaient dans ce cas, donc les 69 Mitarbeiter réels aussi.
+  //
+  //  CAUSE, famille (i) — une valeur détournée de son office : le n°321
+  //  a donné à cette carte une clé de COMPARAISON (`namensSchluessel`,
+  //  minuscule, pour que deux écritures d'un même homme se rejoignent).
+  //  Le rendu, le CSV et le DATEV lisaient ensuite cette CLÉ comme si
+  //  elle était le nom. La clé reste ce qu'elle est (loi du n°321, on
+  //  n'y touche pas) ; l'agrégat porte désormais, à côté d'elle, le NOM
+  //  À MONTRER — celui des Stammdaten quand l'homme y figure, celui de
+  //  la cellule sinon. Même source que le module (`A.name`) et le
+  //  Verlauf, qui eux affichaient juste.
+  //
+  //  Les identifiants techniques, eux, continuent de naître de la CLÉ
+  //  (`abM[id]`, `pnr` de repli) : les déplacer aurait changé la clef de
+  //  la case « abgerechnet » déjà posée — une libération de salaire ne
+  //  se déplace pas pour un défaut d'affichage.
+  // ============================================================
+  const stammName=useMemo(()=>{const k={};
+    for(const ma of sd.mitarbeiter||[])if(ma&&ma.name)k[namensSchluessel(ma.name)]=ma.name;
+    return k;},[sd]);
   const rows=useMemo(()=>{const m={};
+    // n°377 : une seule porte d'entrée dans la carte, et elle inscrit le
+    // nom à montrer en même temps que la clé qui l'indexe.
+    const eintrag=(nK,roh)=>{const A=m[nK]=m[nK]||{nom:stammName[nK]||clean(roh)||nK,count:0,net:0,grund:0,zu:0,brutto:0,noRate:0,rows:[],zuschlaege:{}};
+      if(!A.nom||A.nom===nK)A.nom=stammName[nK]||clean(roh)||nK;
+      return A;};
     list.forEach(e=>{const L=lohnVoll(sd,e,e.date,ist&&ist[e.id]);
       // n°321 : le jumeau legacy du défaut mesuré au module. Cette carte est
       // remplie ICI avec le nom de la CELLULE et, vingt lignes plus bas, avec
       // celui des STAMMDATEN (`m[ma.name]`) : une espace de différence, et les
       // absences PAYÉES du mois atterrissaient sur une seconde ligne.
       const nK=namensSchluessel(e.name);
-      const A=m[nK]=m[nK]||{count:0,net:0,grund:0,zu:0,brutto:0,noRate:0,rows:[],zuschlaege:{}};
+      const A=eintrag(nK,e.name);
       // n°195 : les heures affichees doivent etre CELLES QUI SONT PAYEES.
       // `L.net` = les minutes que `lohnVoll` a effectivement retenues (le REEL
       // quand une Ist-Zeit existe, le plan sinon) ; `e.net` est toujours le
@@ -6957,7 +6991,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
       if(!kl.stunden&&!Object.keys(kl.je).length)continue;
       // n°321 : la SECONDE porte de la même carte — même autorité sur la clé.
       const nK=namensSchluessel(ma.name);
-      const A=m[nK]=m[nK]||{count:0,net:0,grund:0,zu:0,brutto:0,noRate:0,rows:[],zuschlaege:{}};
+      const A=eintrag(nK,ma.name);
       A.katStunden=kl.stunden;A.katBetrag=kl.betrag;A.katJe=kl.je;}
     // n282 : le bloc UZ du n229 est RETIRE de cet ecran aussi. Wilfrid,
     // 19.08 (Wortlaut 154) : « les heures supplementaire vont au compteur » ·
@@ -6977,7 +7011,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
       A.grund=geldLinie(A.grund);
       A.zu=geldLinie(Object.values(A.zuschlaege||{}).reduce((s,z)=>s+z.eur,0));
       A.brutto=geldLinie(A.grund+A.zu+(A.katBetrag||0));}
-    return m;},[list,sd,ist,antraege,vwLohn,mk,all]);
+    return m;},[list,sd,ist,antraege,vwLohn,mk,all,stammName]);
   const tot=Object.values(rows).reduce((s,v)=>({net:s.net+v.net,grund:s.grund+v.grund,zu:s.zu+v.zu,brutto:s.brutto+v.brutto,count:s.count+v.count}),{net:0,grund:0,zu:0,brutto:0,count:0});
   const abM=lohnAb[mk]||{};
   const toggleAb=(name)=>{const id=maByName(sd,name)?.id||name;
@@ -6994,7 +7028,10 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
       const gesperrt=m&&nichtPlanbar([m],vwLohn.maDokumente||[],vwLohn.dokumentTypen||[],vwLohn.maFunktionen||{},new Date(),sd)
         .find(x=>!x.planbar);
       if(gesperrt){
-        toast(`⛔ ${name} — ${tt("Lohn gesperrt, bis die Verwaltung das Dossier schließt")}: ${gesperrt.gruende.map(g=>g.typName).join(", ")}`,"err");
+        // n°377 : ce refus est nommé à l'homme — il portait la clé
+        // minuscule, comme la ligne au-dessus de lui. `m` EST la fiche
+        // Stammdaten trouvée deux lignes plus haut : son nom fait foi.
+        toast(`⛔ ${m.name||name} — ${tt("Lohn gesperrt, bis die Verwaltung das Dossier schließt")}: ${gesperrt.gruende.map(g=>g.typName).join(", ")}`,"err");
         return;}}
     setLohnAb({...lohnAb,[mk]:{...abM,[id]:abM[id]?null:new Date().toISOString()}});};
   // n°231 : l'etat de cloture du mois, lu au moment d'ecrire le fichier. Ce
@@ -7014,9 +7051,12 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
     // n°224 : même colonne AbwesenheitBezahlt que le CSV du module — sans elle,
     // Grundlohn + Zuschlaege n'expliquait plus le Brutto.
     let out="Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;Brutto;Abgerechnet;"+VERMERK_SPALTEN+"\n";
-    Object.entries(rows).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([n,v])=>{
+    // n°377 : le fichier du Steuerberater portait la CLÉ minuscule dans sa
+    // colonne « Mitarbeiter ». Il porte le NOM ; l'`id` de la case
+    // « abgerechnet » continue de naître de la clé, inchangé.
+    Object.entries(rows).sort((a,b)=>a[1].nom.localeCompare(b[1].nom)).forEach(([n,v])=>{
       const ma=maByName(sd,n);const id=(ma&&ma.id)||n;
-      out+=[esc(n),esc((ma&&ma.steuerklasse)||""),v.count,(v.net/60).toFixed(2),v.grund.toFixed(2),v.zu.toFixed(2),(v.katBetrag||0).toFixed(2),v.brutto.toFixed(2),abM[id]?"ja":"nein",vm].join(";")+"\n";});
+      out+=[esc(v.nom),esc((ma&&ma.steuerklasse)||""),v.count,(v.net/60).toFixed(2),v.grund.toFixed(2),v.zu.toFixed(2),(v.katBetrag||0).toFixed(2),v.brutto.toFixed(2),abM[id]?"ja":"nein",vm].join(";")+"\n";});
     // n°241 : cet ecran est LOHN-GRUNDLAGE — le brut seul. Son fichier le dit
     // maintenant dans son NOM (`Josan_Lohn-Grundlage_<mois>.csv`) : il ecrivait
     // le meme nom que le CSV du module, qui porte les Abzuege et l AUSZAHLUNG.
@@ -7029,7 +7069,10 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
     const laFor=(zv,zn)=>(zv&&zv.lohnart!=null?zv.lohnart:(lohnartFuerZuschlagName(sd,zn)??ZUSCHLAG_LOHNART_BASIS));
     // JOSAN-P1-018 : même colonne, même place que `csvDatev` du module.
     let out="Personalnummer;Name;Steuerklasse;Monat;Lohnart;Bezeichnung;Stunden;Betrag;"+VERMERK_SPALTEN+"\n";
-    Object.entries(rows).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([n,v])=>{
+    // n°377 : idem ici — la colonne « Name » du DATEV disait la clé. La
+    // « Personalnummer » garde son repli sur la clé (un identifiant ne
+    // change pas de valeur parce qu'un affichage etait faux).
+    Object.entries(rows).sort((a,b)=>a[1].nom.localeCompare(b[1].nom)).forEach(([n,v])=>{
       const ma=maByName(sd,n);const pnr=(ma&&(ma.personalnr||ma.id))||n;
       const stkl=esc((ma&&ma.steuerklasse)||"");let hSum=0;
       // n°195 : le DATEV part au Lohnbuero. Sa colonne « Stunden » additionnait
@@ -7041,16 +7084,16 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
       // sinon la somme de ses lignes ne redonne pas le Brutto de la colonne
       // voisine, et le Steuerberater arbitre un centime tout seul.
       const zAgg=v.zuschlaege||{};
-      out+=[esc(pnr),esc(n),stkl,mk,1000,"Grundlohn",(hSum/60).toFixed(2),v.grund.toFixed(2),vm].join(";")+"\n";
+      out+=[esc(pnr),esc(v.nom),stkl,mk,1000,"Grundlohn",(hSum/60).toFixed(2),v.grund.toFixed(2),vm].join(";")+"\n";
       // n°224 : les catégories payées sortent AUSSI par cette porte — mêmes
       // Lohnarten stables (1001..1004) que le DATEV du module, pas de ligne à 0 €.
       Object.entries(v.katJe||{}).forEach(([kid,k])=>{
         if(!KATEGORIE_LOHNART[kid]||!(k&&k.summe>0))return;
-        out+=[esc(pnr),esc(n),stkl,mk,KATEGORIE_LOHNART[kid],esc(k.kuerzel),k.stunden.toFixed(2),k.summe.toFixed(2),vm].join(";")+"\n";});
+        out+=[esc(pnr),esc(v.nom),stkl,mk,KATEGORIE_LOHNART[kid],esc(k.kuerzel),k.stunden.toFixed(2),k.summe.toFixed(2),vm].join(";")+"\n";});
       // n229 : l'UZ mensuel (regime « ausbezahlt ») sort par la meme porte, sous
       // sa Lohnart — comme chaque autre Zuschlag-Art. n°230 : il EST desormais
       // une entree de `v.zuschlaege`, donc cette boucle l ecrit, une fois.
-      Object.entries(zAgg).forEach(([zn,zv])=>{out+=[esc(pnr),esc(n),stkl,mk,laFor(zv,zn),esc(zn),zv.h.toFixed(2),zv.eur.toFixed(2),vm].join(";")+"\n";});});
+      Object.entries(zAgg).forEach(([zn,zv])=>{out+=[esc(pnr),esc(v.nom),stkl,mk,laFor(zv,zn),esc(zn),zv.h.toFixed(2),zv.eur.toFixed(2),vm].join(";")+"\n";});});
     // n°241 : le DATEV du BRUT porte desormais son propre nom. Il n a pas de
     // ligne `Lohnart 2000` (les retenues) : sous le nom du fichier de
     // reference, le Steuerberater ne pouvait pas savoir lequel des deux il
@@ -7136,11 +7179,15 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
       sub="Kalendermonat · Grundlohn = Netto-Stunden × Stundenlohn je Funktion · Zuschläge nach den Regeln (Tab oben). Storniert & Ausfall (unbezahlt/offen) zählen nicht · Ausfall (bezahlt) = Grundlohn ohne Zuschläge. Zeile anklicken = alle Einsätze.">
       <div className="table-scroll"><table className="tbl">
         <thead><tr><th>{tt("Mitarbeiter")}</th><th className="r">{tt("Einsätze")}</th><th className="r">{tt("Netto h")}</th><th className="r">{tt("Grundlohn")}</th><th className="r">{tt("Zuschläge")}</th><th className="r">{tt("Brutto €")}</th><th>{tt("abgerechnet")}</th><th/></tr></thead>
-        <tbody>{Object.entries(rows).filter(([n])=>passtMa(n)).sort((a,b)=>a[0].localeCompare(b[0])).map(([n,v])=>{
+        {/* n°377 : la cellule montre le NOM (`v.nom`), plus la clé de
+            comparaison qui l'indexe ; la recherche cherche ce que l'oeil
+            lit, et le tri suit l'ordre affiché. La clé `n` reste ce qui
+            identifie la ligne (React, `open`, `abM`). */}
+        <tbody>{Object.entries(rows).filter(([,v])=>passtMa(v.nom)).sort((a,b)=>a[1].nom.localeCompare(b[1].nom)).map(([n,v])=>{
           const id=maByName(sd,n)?.id||n;
           return(<React.Fragment key={n}>
           <tr className="lm-row" onClick={()=>setOpen({...open,[n]:!open[n]})}>
-            <td className="b">{n}{v.noRate>0&&<span className="wchip amber" style={{marginLeft:8}}>{v.noRate}{tt("× ohne Satz")}</span>}
+            <td className="b">{v.nom}{v.noRate>0&&<span className="wchip amber" style={{marginLeft:8}}>{v.noRate}{tt("× ohne Satz")}</span>}
               {/* n°224 : l'argent des absences payées est nommé — il explique
                   l'écart entre Grundlohn et Brutto de la même ligne. */}
               {v.katBetrag>0&&<span className="wchip" style={{marginLeft:6}}>{tt("Abw. bez.")} {euro(v.katBetrag)}</span>}</td>

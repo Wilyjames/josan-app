@@ -1938,3 +1938,59 @@ jamais la ligne "Summe".
 SCENARIO : la BATTERIE A2 est JOUEE, 24/25 assertions vertes en
 PRODUKTION (la 25e est ROUGE PAR CONCEPTION -- elle PORTE la preuve du
 n377). Detail complet dans KAMPAGNE-STAND.json (revier_stand.R01).
+
+============================================================
+27.08 SOIR -- n377 JUGE ET CORRIGE : LA LECON EST SUR LA PORTEE,
+PAS SUR LE CORRECTIF.
+============================================================
+
+LE CORRECTIF TIENT EN UNE PHRASE et n'a rien appris a personne : la
+carte `rows` de l'ecran legacy LOHN-GRUNDLAGE porte desormais, A COTE
+de sa clef d'index, le NOM A MONTRER (`A.nom` : celui des Stammdaten
+quand l'homme y figure, celui de la cellule sinon), inscrit par une
+porte unique (`eintrag(nK, roh)`) qui sert les DEUX sites de
+remplissage. `namensSchluessel` n'a pas ete touchee : elle reste la
+clef de COMPARAISON du n321, et c'est elle qui indexe encore la ligne.
+Rouge-avant puis vert, les deux EN PRODUCTION, meme sonde et meme
+temoin : 24/25 avant, 25/25 apres, la marche P7 de la Porte servant
+elle-meme de banc vert. Le nom a change, pas un centime : 88,00 EUR des
+deux cotes, avant comme apres.
+
+LA LECON, ELLE, EST AILLEURS : UNE PORTEE N'EST LARGE QUE DES SURFACES
+QU'ON A MARCHEES. Le constat K-0037 avait ecrit, en majuscules,
+"AFFICHAGE SEUL" et "n'affecte QUE l'ecran legacy". C'etait vrai de
+l'argent -- aucun calcul, aucun euro, aucun droit n'a jamais bouge --
+et faux du perimetre. La meme clef minuscule partait AUSSI :
+  · dans la colonne "Mitarbeiter" du CSV de cet ecran,
+  · dans la colonne "Name" de son DATEV,
+    -- les DEUX fichiers que la Lohnbuchhaltung envoie au Steuerberater,
+  · et dans le motif du refus de liberation de salaire ("Lohn gesperrt,
+    bis die Verwaltung das Dossier schliesst"), qui nommait l'homme par
+    sa clef alors que sa fiche Stammdaten etait en main deux lignes plus
+    haut.
+Le constat avait REGARDE l'ecran et DEDUIT le reste. Quatre lignes de
+`grep` sur le nom de la variable auraient donne les trois autres
+surfaces : le mot "seul" dans une portee doit se gagner par un balayage
+des CONSOMMATEURS de la valeur fautive, jamais par l'impression que le
+defaut est petit. Un defaut d'affichage qui atteint le fichier du
+Steuerberater n'est plus tout a fait un defaut d'affichage.
+
+CE QUE JE N'AI PAS DEPLACE, ET C'EST LE VRAI JUGEMENT DU TICK : les
+identifiants TECHNIQUES continuent de naitre de la CLEF -- `abM[id]`
+(la case "abgerechnet", qui EST la liberation du salaire) et le repli
+de `pnr` au DATEV. Les faire naitre du nom aurait ete plus "propre" et
+aurait change la clef d'une liberation de salaire DEJA POSEE pour un
+Mitarbeiter absent des Stammdaten : une case cochee serait redevenue
+vierge, en silence, a la faveur d'un correctif d'affichage. Un defaut
+d'affichage ne deplace pas de l'argent, meme pour faire joli.
+
+LA FRONTIERE A ETE TRAVERSEE, PAS SEULEMENT NOMMEE (Wortlaut 176) : les
+deux fichiers ont ete produits EN PRODUCTION apres correctif, par un
+clic sur les boutons de l'ecran, telechargement intercepte en lecture
+seule (CDP Page.setDownloadBehavior), et leur colonne de nom relue --
+sept noms reels dans le CSV, sept dans le DATEV. Reserve dite telle
+quelle plutot que maquillee : l'etat AVANT de ces deux fichiers est
+etabli par LECTURE DU CODE (`esc(n)`, ou `n` est la clef), pas par une
+mesure d'ecran ; le defaut etait deja corrige quand la frontiere a ete
+franchie. Ce n'est donc pas un differentiel des deux cotes, et ce tick
+ne le presentera pas comme tel.
