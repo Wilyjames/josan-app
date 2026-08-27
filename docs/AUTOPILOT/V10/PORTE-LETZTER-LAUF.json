@@ -1,62 +1,41 @@
 {
-  "joue_le": "2026-08-27T07:55:45.500Z",
-  "mode": "DEPLOY",
+  "joue_le": "2026-08-27T08:15:41.335Z",
+  "mode": "CONTROLE",
   "etapes": [
     {
       "nom": "P1 eslint (code livré)",
       "ok": true,
       "exit": 0,
-      "duree_s": 70,
+      "duree_s": 82,
       "queue": "[BABEL] Note: The code generator has deoptimised the styling of C:\\Users\\wilfr\\josan-app\\src\\legacy\\App.jsx as it exceeds the max of 500KB."
     },
     {
       "nom": "P2 vitest (suite complète)",
       "ok": true,
       "exit": 0,
-      "duree_s": 112,
-      "queue": " RUN  v4.1.10 C:/Users/wilfr/josan-app\n Test Files  620 passed (620)\n      Tests  9341 passed (9341)\n   Start at  09:56:58\n   Duration  108.88s (transform 29.93s, setup 0ms, import 212.58s, tests 56.10s, environment 99ms)"
+      "duree_s": 150,
+      "queue": " RUN  v4.1.10 C:/Users/wilfr/josan-app\n Test Files  621 passed (621)\n      Tests  9352 passed (9352)\n   Start at  10:17:05\n   Duration  146.72s (transform 33.49s, setup 0ms, import 328.68s, tests 62.90s, environment 103ms)"
     },
     {
       "nom": "P3 build",
       "ok": true,
       "exit": 0,
-      "duree_s": 8,
-      "queue": "\u001b[33m\u001b[33m[PLUGIN_TIMINGS] \u001b[0mYour build spent significant time in plugins. Here is a breakdown:\n  - vite:build-import-analysis (18%)\n  - vite:css-post (18%)\n  - vite:asset (16%)\n  - vite:terser (16%)\n  - rolldown:vite-resolve (14%)\nSee https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.\n\u001b[39m"
+      "duree_s": 5,
+      "queue": "\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/anschlaege/components/SchwarzesBrett.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/anschlaege/index.js, dynamic import will not move module into another chunk.\n\u001b[39m\n\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/anschlaege/components/MaAnschlaege.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/anschlaege/index.js, dynamic import will not move module into another chunk.\n\u001b[39m\n\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/material/components/MaterialVerfolgung.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/material/index.js, dynamic import will not move module into another chunk.\n\u001b[39m\n\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/material/components/MaterialMaBereich.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/material/index.js, dynamic import will not move module into another chunk.\n\u001b[39m"
     },
     {
       "nom": "P4 l'Œil (matrice vs référentiel)",
       "ok": true,
       "exit": 0,
-      "duree_s": 16,
+      "duree_s": 18,
       "queue": "OEIL: serveur deja a l'ecoute, il est reutilise.\n  vert  anmeldung.handy.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.handy.dunkel  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.tablette.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.tablette.dunkel  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.arbeitsplatz.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.arbeitsplatz.dunkel  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\nOEIL: VERT. Rapport: docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json"
     },
     {
       "nom": "P5 SCHIRM (ticket local)",
       "ok": true,
       "exit": 0,
-      "duree_s": 8,
-      "queue": "  vert  anmeldung-formular  10/10 assertions\n  vert  anmeldung-sprachen  15/15 assertions\nSCHIRM: VERT (LOKAL). Rapport: docs/AUTOPILOT/V10/SCHIRM-LETZTER-LAUF.json"
-    },
-    {
-      "nom": "P6a deploy-guard",
-      "ok": true,
-      "exit": 0,
-      "duree_s": 0,
-      "queue": "✓ Build vérifié : il parle à uvtruhrykxkvjutbzkup.supabase.co — cohérent avec « produktion » (josan-app)."
-    },
-    {
-      "nom": "P6b wrangler deploy",
-      "ok": true,
-      "exit": 0,
-      "duree_s": 35,
-      "queue": "🌀 Starting asset upload...\nNo updated asset files to upload. Proceeding with deployment...\nTotal Upload: 0.35 KiB / gzip: 0.26 KiB\nUploaded josan-app (8.86 sec)\nDeployed josan-app triggers (7.98 sec)\n  josan-cockpit.de (custom domain)\n  www.josan-cockpit.de (custom domain)\nCurrent Version ID: 8fe6a097-5ddb-4ddb-ab4e-fa1f4cdf9902"
-    },
-    {
-      "nom": "P7 SCHIRM (verdict production)",
-      "ok": true,
-      "exit": 0,
-      "duree_s": 10,
-      "queue": "  vert  anmeldung-formular  10/10 assertions\n  vert  anmeldung-sprachen  15/15 assertions\nSCHIRM: VERT (PRODUKTION). Rapport: docs/AUTOPILOT/V10/SCHIRM-LETZTER-LAUF.json"
+      "duree_s": 21,
+      "queue": "  vert  anmeldung-formular  10/10 assertions\n  vert  anmeldung-sprachen  15/15 assertions\n  vert  lohn-ohne-sitzung  15/15 assertions · 10 refus attendus absorbes\nSCHIRM: VERT (LOKAL). Rapport: docs/AUTOPILOT/V10/SCHIRM-LETZTER-LAUF.json"
     }
   ],
   "verdict": "VERTE"

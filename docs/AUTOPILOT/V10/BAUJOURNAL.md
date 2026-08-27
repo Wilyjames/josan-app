@@ -823,3 +823,85 @@ aucune rubrique de la batterie n'est declaree jouee. Mais le tick ne sort
 plus sur le meme motif que le precedent : la porte du Lohn n'est plus
 muree, elle attend une cle, et la question de savoir qui la tourne est
 posee par ecrit.
+
+
+## 27.08.2026 · R01 — CE QUI SE JOUE SANS LA CLÉ
+
+LE BLOCAGE, RE-MESURÉ ET NON CITÉ. C'est la leçon d'hier, appliquée le
+lendemain : un fait qui bloque une campagne se re-mesure au premier tick
+qui le rencontre. Mesure de 10:12 — le profil V10 EXISTE maintenant, créé
+à 09:48, et il ne porte AUCUNE session : « profil : session ABSENTE ».
+Quelqu'un a donc ouvert la fenêtre du geste unique et l'a refermée sans
+connexion aboutie. Le n°364 avait raison d'avance : un profil présent
+n'est pas une session. Q19 reste sans réponse, les écrans authentifiés
+restent fermés.
+
+MAIS DEUX TICKS AVAIENT DÉJÀ SORTI SUR CE MOTIF, ET UN TROISIÈME AURAIT
+ÉTÉ UN CERCLE. La question à se poser devant une porte fermée n'est pas
+« puis-je entrer ? » mais « qu'est-ce qui se joue dehors ? ». La batterie
+du R01 répondait, à sa toute première rubrique : A1 exige les droits du
+lieu « à l'écran ET AU RÉSEAU », et sa branche ANONYME ne demande ni
+compte, ni mot de passe, ni rôle. C'est aussi la plus grave des branches :
+personne n'a besoin d'un secret pour l'exploiter.
+
+A1 · BRANCHE ANONYME : JOUÉE, VERTE, EN PRODUCTION. Des deux côtés de la
+même porte. À l'écran, le lien profond /lohn sans session rend le
+formulaire de connexion et rien d'autre — zéro mot d'écran de paie, zéro
+montant en euros. Au réseau, sur le projet que le bundle servi désigne
+lui-même (l'adresse et la clé publiable sont RELEVÉES DANS LA PAGE, jamais
+écrites dans la sonde : on interroge ainsi le projet auquel l'application
+parle vraiment), les huit clés de l'argent du Revier répondent HTTP 401,
+« permission denied for table app_state ». Et anon est refusé aussi en
+INSERT, en PATCH et en DELETE : le refus est au niveau du GRANT, avant
+même la RLS. Rien n'a été approché de l'argent des 69 — le PATCH et le
+DELETE portaient un filtre qui ne peut désigner aucune ligne réelle, et
+l'INSERT visait une clé P-*.
+
+n°365 : UNE SONDE QUI PROUVE UN REFUS NE POUVAIT PAS ÊTRE VERTE. Le
+premier lauf de cette sonde a rendu, en production, 15 assertions sur 15
+VERTES et un verdict ROUGE. Motif : le SCHIRM rougit sur toute erreur de
+console, et le navigateur écrit « Failed to load resource… 401 » une fois
+par refus. Les dix lignes rouges ÉTAIENT la preuve. Toute la famille des
+sondes de sécurité était donc injouable au SCHIRM, et personne ne l'avait
+su parce que personne n'avait encore écrit de sonde qui mesure un refus.
+
+LE REMÈDE NE POUVAIT PAS ÊTRE « IGNORER LA CONSOLE » — ce serait crever
+l'œil pour ne plus voir la poussière. Une sonde DÉCLARE désormais ce
+qu'elle provoque, et sa déclaration coûte trois choses, faute de quoi elle
+n'absorbe RIEN : `muster` (ce qu'elle attend, nommé), `warum` (en quoi
+cette ligne est une preuve et non un incident, écrit au rapport) et
+`hoechstens` (combien au plus). Le plafond n'est pas une formalité : une
+renonciation sans plafond finit par avaler la onzième ligne, celle qui
+dirait qu'un mur est tombé. Et rien n'est jeté — les lignes absorbées
+restent au rapport sous `console_absorbiert`, avec leur motif. Un
+garde-fou qui efface sa raison d'être est un garde-fou qui cache un
+manque. Rouge-avant mesuré : 11 assertions sur 11 en échec. Vert après :
+11 sur 11, puis 9352 sur 9352 au banc complet, et à l'écran « 15/15
+assertions · 10 refus attendus absorbés », SCHIRM VERT en production.
+
+CE QUI N'EST PAS PARTI, ET POURQUOI JE LE DIS. Aucune ligne de
+l'application n'a changé ce tick : le correctif vit dans le cadre
+(scripts/v10) et dans un banc. Il n'y avait donc rien à déployer, et la
+Porte a tourné en CONTRÔLE — cinq marches vertes, eslint, 9352 tests, le
+build, l'Œil, le ticket local. Le verdict de production, lui, ne vient pas
+d'un banc : il vient du SCHIRM joué sur josan-cockpit.de, bundle
+index-B3A6mjuF.js, celui qui sert en ce moment. Le n°284 avait payé le
+prix inverse (un tick qui déploie sans le dire) ; le prix de celui-ci
+serait de laisser croire qu'un envoi a eu lieu.
+
+CE QUI RESTE, ET IL RESTE PRESQUE TOUT. Les rubriques A2 à A15, les neuf
+TESTs du scénario, et les branches AUTHENTIFIÉES de A1 (qui ouvre, qui
+lit, qui écrit, qui clôture ; la Lohn-Freigabe verrouillée) attendent une
+session. Elles attendent donc Q19.
+
+ET PENDANT CE TICK, WILFRID A ÉCRIT AU WORTLAUT. L'entrée 176 est
+apparue dans l'arbre partagé : « le transversal pousse le scénario
+jusqu'au bout de ses impacts ». Elle vise nommément le R1 — une heure
+jouée au Lohn doit se poursuivre jusque dans le Nachweis, l'AZK, le
+Monatsabschluss, la Statistik, les notifications et le Verlauf, le même
+fait dit pareil à chaque étape, au centime. Elle ne porte encore AUCUN
+Revier à la table de répartition (la couverture la compte parmi les six
+orphelines). Elle change la forme du scénario de ce dossier, et elle
+n'est pas à moi de router : elle est signalée ici pour que le prochain
+dossier instruit la porte.
+

@@ -79,3 +79,45 @@ export async function speicherSchluessel(page) {
     return out;
   });
 }
+
+// ============================================================
+//  n°365 · UNE SONDE QUI PROUVE UN REFUS DOIT POUVOIR ÊTRE VERTE.
+//
+//  Le SCHIRM rougit sur toute erreur de console, et il a raison. Mais la
+//  rubrique A1 du R01 exige de mesurer un REFUS : la table de l'argent
+//  répond 401 à un appelant anonyme, et le navigateur inscrit une ligne
+//  rouge par refus. La sonde `lohn-ohne-sitzung` a rendu, en production,
+//  15 assertions sur 15 vertes ET un verdict ROUGE — les dix lignes
+//  rouges ÉTAIENT sa preuve.
+//
+//  On ne répare pas cela en fermant l'œil. Une sonde DÉCLARE ce qu'elle
+//  provoque, et sa déclaration coûte trois choses, sans quoi elle
+//  n'absorbe RIEN : `muster` (ce qu'elle attend, nommé), `warum` (en
+//  quoi cette ligne est une preuve, écrit au rapport) et `hoechstens`
+//  (combien au plus — une renonciation sans plafond finirait par avaler
+//  la ligne qui dit qu'un mur est tombé). Tout le reste rougit comme
+//  avant, et rien n'est jeté : les lignes absorbées restent au rapport
+//  avec leur motif.
+//
+//  @param {string[]} zeilen   les erreurs de console relevées, en ordre
+//  @param {{muster?:Array<string|RegExp>, warum?:string, hoechstens?:number}|null} erwartung
+//  @returns {{erreurs:string[], absorbiert:Array<{zeile:string, warum:string}>}}
+// ============================================================
+export function konsoleSortieren(zeilen, erwartung) {
+  const lignes = Array.isArray(zeilen) ? zeilen : [];
+  const motifs = (erwartung && Array.isArray(erwartung.muster) ? erwartung.muster : [])
+    .filter((m) => m instanceof RegExp || (typeof m === "string" && m.length > 0));
+  const warum = erwartung && typeof erwartung.warum === "string" ? erwartung.warum.trim() : "";
+  const plafond = erwartung && typeof erwartung.hoechstens === "number" ? erwartung.hoechstens : 0;
+  // Une déclaration incomplète n'est pas une déclaration : elle absorbe zéro.
+  if (!motifs.length || !warum || !(plafond > 0)) return { erreurs: lignes.slice(), absorbiert: [] };
+
+  const erreurs = [];
+  const absorbiert = [];
+  for (const zeile of lignes) {
+    const vise = motifs.some((m) => (m instanceof RegExp ? m.test(zeile) : String(zeile).includes(m)));
+    if (vise && absorbiert.length < plafond) absorbiert.push({ zeile, warum });
+    else erreurs.push(zeile);
+  }
+  return { erreurs, absorbiert };
+}

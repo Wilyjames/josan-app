@@ -33,7 +33,7 @@ import { readdirSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import puppeteer from "puppeteer-core";
-import { chromePfad, serveurLocal, sitzungImSpeicher, speicherSchluessel } from "../gemeinsam.mjs";
+import { chromePfad, serveurLocal, sitzungImSpeicher, speicherSchluessel, konsoleSortieren } from "../gemeinsam.mjs";
 
 const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
@@ -115,10 +115,19 @@ try {
       ligne.assertions.push({ ok: false, phrase: `exception: ${String(e).slice(0, 200)}` });
     }
     await page.close();
+    // n°365 : une sonde qui PROUVE un refus provoque elle-meme des lignes
+    // rouges (« 401 »). Elle peut les declarer — avec leur motif et leur
+    // plafond — et elles restent alors AU RAPPORT, absorbees, jamais jetees.
+    // Tout ce qui n'est pas declare rougit exactement comme avant.
+    const tri = konsoleSortieren(ligne.console_erreurs, probe.konsoleErwartet);
+    ligne.console_erreurs = tri.erreurs;
+    if (tri.absorbiert.length) ligne.console_absorbiert = tri.absorbiert;
     if (ligne.console_erreurs.length) { ligne.verdict = "ROUGE"; }
     if (ligne.verdict === "ROUGE") rapport.verdict = "ROUGE";
     const ratees = ligne.assertions.filter((a) => !a.ok).length;
-    console.log(`  ${ligne.verdict === "ROUGE" ? "ROUGE" : "vert "} ${probe.nom}  ${ligne.assertions.length - ratees}/${ligne.assertions.length} assertions` + (ligne.console_erreurs.length ? ` · ${ligne.console_erreurs.length} erreurs console` : ""));
+    console.log(`  ${ligne.verdict === "ROUGE" ? "ROUGE" : "vert "} ${probe.nom}  ${ligne.assertions.length - ratees}/${ligne.assertions.length} assertions`
+      + (ligne.console_erreurs.length ? ` · ${ligne.console_erreurs.length} erreurs console` : "")
+      + (tri.absorbiert.length ? ` · ${tri.absorbiert.length} refus attendus absorbes` : ""));
     for (const a of ligne.assertions) if (!a.ok) console.log(`        NON: ${a.phrase}`);
     rapport.sondes.push(ligne);
   }

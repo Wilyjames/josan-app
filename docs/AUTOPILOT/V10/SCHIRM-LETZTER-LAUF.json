@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-08-27T08:04:11.453Z",
+  "joue_le": "2026-08-27T08:23:15.934Z",
   "base": "https://josan-cockpit.de",
   "mode": "PRODUKTION",
   "sondes": [
@@ -143,6 +143,132 @@
         }
       },
       "console_erreurs": []
+    },
+    {
+      "nom": "lohn-ohne-sitzung",
+      "origine": "R01 · A1 (les droits du lieu), branche anonyme · n°365",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le lien profond est bien servi (lu: /lohn)"
+        },
+        {
+          "ok": true,
+          "phrase": "sans session, le lien profond rend le formulaire de connexion"
+        },
+        {
+          "ok": true,
+          "phrase": "aucun mot d'un écran de paie ne franchit la porte de connexion"
+        },
+        {
+          "ok": true,
+          "phrase": "aucun montant en euros n'est affiché sans session (lu: 0)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'adresse du projet et la clé publiable sont lues dans le bundle servi"
+        },
+        {
+          "ok": true,
+          "phrase": "state:lohn : lecture anonyme refusée (lu: HTTP 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "state:lohnabschluss : lecture anonyme refusée (lu: HTTP 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "state:lohnkonfig : lecture anonyme refusée (lu: HTTP 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "state:lohnklaerung : lecture anonyme refusée (lu: HTTP 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "state:buero : lecture anonyme refusée (lu: HTTP 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "state:buerokonfig : lecture anonyme refusée (lu: HTTP 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "state:bueroabschluss : lecture anonyme refusée (lu: HTTP 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "app:stammdaten : lecture anonyme refusée (lu: HTTP 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "modification anonyme refusée (lu: HTTP 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "suppression anonyme refusée (lu: HTTP 401)"
+        }
+      ],
+      "mesures": {
+        "chemin_servi": "/lohn",
+        "montants_a_l_ecran": 0,
+        "bundle": "index-B3A6mjuF.js",
+        "projet": "https://uvtruhrykxkvjutbzkup.supabase.co",
+        "lecture_state_lohn": 401,
+        "lecture_state_lohnabschluss": 401,
+        "lecture_state_lohnkonfig": 401,
+        "lecture_state_lohnklaerung": 401,
+        "lecture_state_buero": 401,
+        "lecture_state_buerokonfig": 401,
+        "lecture_state_bueroabschluss": 401,
+        "lecture_app_stammdaten": 401,
+        "patch_anonyme": 401,
+        "suppression_anonyme": 401
+      },
+      "console_erreurs": [],
+      "console_absorbiert": [
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        }
+      ]
     }
   ],
   "verdict": "VERT"

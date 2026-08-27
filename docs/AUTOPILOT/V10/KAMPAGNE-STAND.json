@@ -3,9 +3,14 @@
  "vorbereitung": "Wortlaut 174+175 : l effectif de test P-* se cree UNE FOIS (tous ceux qu il faut, documents valides, planifiables) et reste pour toute la campagne",
  "blockade": {
   "seit": "2026-08-27",
-  "was": "aucune session dans le profil V10 (%LOCALAPPDATA%\\JosanV10\\profil) : les ecrans authentifies restent injouables, R01 comme tous les autres Reviere",
+  "was": "aucune SESSION dans le profil V10 (%LOCALAPPDATA%\\JosanV10\\profil) : le profil existe, il est vide de jeton. Les ecrans AUTHENTIFIES restent injouables, R01 comme tous les autres Reviere.",
   "nicht_die_ursache": "le formulaire de connexion, lui, PART : mesure en production le 27.08, frappe et collage, POST /auth/v1/token puis 400 puis « E-Mail oder Passwort falsch. ». Le P0 du lot L209 est clos au registre (K-0002) — ne pas re-instruire cette piste.",
   "geste_qui_debloque": "node scripts/v10/oeil/fenetre-anmeldung.mjs — se connecter une fois, fermer la fenetre. Depuis le n°364 elle repond VERT (session nee) ou ROUGE (aucune session), avec son code de sortie.",
-  "offene_frage": "Q19 — le coffre DPAPI de la v6 contre la doctrine v10 : qui entre les identifiants ? Le worker ne la tranche pas."
+  "offene_frage": "Q19 — le coffre DPAPI de la v6 contre la doctrine v10 : qui entre les identifiants ? Le worker ne la tranche pas.",
+  "re_mesure": "2026-08-27 10:12 : RE-MESUREE, pas citee. Le profil V10 EXISTE desormais (cree a 09:48) et il ne porte AUCUNE session : SCHIRM --produktion --profil imprime « profil : session ABSENTE ». Quelqu un a donc ouvert la fenetre du geste unique et l a fermee sans connexion aboutie. Un profil present n est pas une session (n°364).",
+  "ce_qui_se_joue_quand_meme": "ce qui ne demande AUCUN identifiant. R01/A1 branche anonyme a ete joue et rendu vert le 27.08 (K-0007, K-0008) : l ecran refuse le lien profond /lohn et la table app_state refuse a anon la lecture, l INSERT, le PATCH et le DELETE. Avant de sortir sur le blocage, un tick cherche ce qui se joue sans la cle."
+ },
+ "revier_stand": {
+  "R01": "EN COURS. Joue et vert : A1 branche anonyme. Non joue : A2 a A15, les neuf TESTs du scenario, et les branches authentifiees de A1 (session requise). Verdict detaille : docs/AUTOPILOT/V10/DOSSIERS/R01.md, section V."
  }
 }

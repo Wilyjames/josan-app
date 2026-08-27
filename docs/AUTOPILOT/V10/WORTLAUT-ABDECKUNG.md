@@ -2,14 +2,14 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-08-27 07:57.
+Compile le 2026-08-27 08:22.
 
 ## Le compte
 
-165 entrees marquees dans le Wortlaut, dont 5 aux numeros
+166 entrees marquees dans le Wortlaut, dont 5 aux numeros
 ambigus d'avant la numerotation continue (section dediee). Sur les
 autres, 155 portent au moins une preuve (citation au code
-livre, Revier a la table, dossier) ; 5 n'en portent AUCUNE : la
+livre, Revier a la table, dossier) ; 6 n'en portent AUCUNE : la
 premiere dette de la Campagne Zero, listee ci-dessous.
 
 ## Les regles sans preuve
@@ -19,6 +19,7 @@ premiere dette de la Campagne Zero, listee ci-dessous.
 9 : TOUT le paquet Fuhrpark en MENUS PRINCIPAUX du tiroir (pas enfoui dans une vue) : Übergabe-Protokolle, Fahrzeugpo
 174 : LA CAMPAGNE COMMENCE PAR UN MITARBEITER-TEST PLANIFIABLE.
 175 : LES MITARBEITER-TEST SE CRÉENT UNE FOIS, POUR TOUTE LA CAMPAGNE.
+176 : LE TRANSVERSAL POUSSE LE SCÉNARIO JUSQU'AU BOUT DE SES IMPACTS.
 
 ## Les numeros ambigus par construction (lecon G4)
 
@@ -199,3 +200,4 @@ abschluss
 | 173 | LE MOT `hoch` PORTE LE DEVOIR D'UN `wichtig`. | R17 | 6 | R17 |
 | 174 | LA CAMPAGNE COMMENCE PAR UN MITARBEITER-TEST PLANIFIABLE. | — | 0 | — |
 | 175 | LES MITARBEITER-TEST SE CRÉENT UNE FOIS, POUR TOUTE LA CAMPAGNE. | — | 0 | — |
+| 176 | LE TRANSVERSAL POUSSE LE SCÉNARIO JUSQU'AU BOUT DE SES IMPACTS. | — | 0 | — |
