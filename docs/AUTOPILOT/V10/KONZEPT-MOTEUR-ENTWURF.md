@@ -80,7 +80,15 @@ navigateur propre et son serveur local, en continu. Couloir C, le
 calcul pur : Vigile, Confronteur, Juge, balayages, couverture du
 Wortlaut, la suite de tests, lecteurs du depot et d'instantanes.
 
-TROIS GOULETS RESTENT SERIELS, et c'est mesure, pas suppose.
+LE COULOIR D, LA VOIE UNIQUE DU CHANGEMENT (nomme le 27.08 sur la
+question de Wilfrid). Les couloirs A, B et C REGARDENT et ne modifient
+rien : ils peuvent tourner ensemble. Tout ce qui ECRIT passe par une
+seule ecluse, un par un, dans l'ordre : les ecritures de registres, les
+scenarios qui ecrivent a l'ecran, la Porte, et le worker de la serie
+pendant tout son tick (il ecrit du code, commite, deploie : il est un
+passager du couloir D). Les inspecteurs n'attendent jamais l'ecluse
+pour inspecter ; l'ecluse ne laisse jamais passer deux barques a la
+fois. Le detail des trois goulets, mesure et pas suppose :
 Premierement les ecritures de registres : la bibliotheque numerote en
 relisant le fichier, deux ecrivains paralleles feraient la collision
 d'ids apprise deux fois ; les couloirs ne touchent JAMAIS les
