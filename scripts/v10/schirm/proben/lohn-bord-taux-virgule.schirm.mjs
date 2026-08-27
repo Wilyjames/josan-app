@@ -155,5 +155,26 @@ export const probe = {
       `TÉMOIN : taper « 12.5 » (point) donne bien "12.5" à l'écran — lu valeur="${apresPoint.valeur}"`);
 
     await page.screenshot({ path: "v10-r01-a5-taux-point.jpeg", type: "jpeg", quality: 70 });
+
+    // SOL RENDU (doctrine du semis, Wortlaut 174+175) : cette sonde ÉCRIT
+    // sur un champ réel (pas un instant zéro qui ne revient plus) — elle
+    // doit donc le rendre vide en repartant, comme TEST 48 restaure le
+    // Grundlohn qu'il déplace. Sans ce geste, la valeur "12.5" laissée ici
+    // contredit le statut de P-R01-GERING36 comme « témoin sans aucun
+    // barème propre » que TEST 43/44 établissent et réutilisent (constaté
+    // le 27.08 soir : lohn-funktionen-katalog est passé rouge à cause de
+    // ce résidu, corrigé hors sonde puis réparé ici à la source).
+    await page.click(selecteur);
+    await page.keyboard.down("Control");
+    await page.keyboard.press("KeyA");
+    await page.keyboard.up("Control");
+    await page.keyboard.press("Delete");
+    await o.attendre(300);
+    await page.evaluate((sel) => document.querySelector(sel).blur(), selecteur);
+    await o.attendre(2000);
+    const apresRestauration = await lireCellule(page, MA, CODE);
+    o.mesure("taux_apres_restauration", apresRestauration);
+    o.ok(apresRestauration.valeur === "",
+      `SOL RENDU : la cellule est revenue à l'héritage pur (vide) après le test — lu valeur="${apresRestauration.valeur}"`);
   },
 };

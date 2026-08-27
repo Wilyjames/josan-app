@@ -2166,3 +2166,38 @@ qu'Einsatzleitung donnerait cet accès. Toute sonde SCHIRM future qui a
 besoin du Nachweis complet doit CHOISIR EXPLICITEMENT le profil
 « Geschäftsführung » (accès complet), jamais supposer le profil hérité
 de la session précédente.
+
+## 27.08 soir -- une sonde qui ecrit un champ reel doit le rendre en repartant
+
+Tick suivant, R01, reprise avant A6 (LA REPETITION). Un lauf de
+controle (lohn-funktionen-katalog, TEST 44, ferme VERT la veille) a
+ete rejoue par prudence avant d ouvrir un nouveau bord de la batterie,
+et il est tombe ROUGE : P-R01-GERING36 portait un taux explicite
+"12.5" sur le code 150, alors que ce compte sert de TEMOIN SANS AUCUN
+BAREME PROPRE a deux sondes (TEST 43 et TEST 44).
+
+CAUSE : la sonde A5 lohn-bord-taux-virgule.schirm.mjs (le bord "casse
+des decimales") tape reellement "12,5" puis "12.5" au clavier dans ce
+meme champ pour prouver que la virgule ne se perd pas -- et blur() sur
+un champ controle sauvegarde la saisie. La sonde s arretait la, sans
+jamais vider le champ : chaque rejeu laissait "12.5" en place, une
+contamination silencieuse d un temoin partage entre sondes.
+
+CE N EST PAS UN DEFAUT DE L APP : aucun Mitarbeiter reel touche,
+aucun euro deplace -- une regle du semis (discipline "sol rendu",
+Wortlaut 174+175, deja appliquee par TEST 48 qui restaure le
+Grundlohn qu il deplace) qui n avait pas ete tenue par cette sonde-la.
+
+CORRIGE EN DEUX TEMPS : (1) le champ a ete vide a la main
+(scripts/v10/tmp/r01-a5-taux-virgule-restaurer.mjs, gitignore, usage
+unique), lohn-funktionen-katalog rejoue et revert a VERT (10/10).
+(2) la sonde fautive elle-meme a ete corrigee : elle vide desormais le
+champ APRES son second temps (le temoin au point), et affirme le sol
+rendu par une assertion "valeur === """. Rejouee deux fois de suite en
+PRODUKTION apres correction : VERT, VERT (9/9 les deux fois) ; puis
+lohn-funktionen-katalog re-verifie une derniere fois : VERT (10/10).
+
+LECON, MEME FAMILLE QUE TEST 48 : une sonde qui ECRIT un champ REEL
+(pas un compte a jeter) doit toujours se demander ce qu elle laisse
+derriere elle, meme quand son propre banc est vert -- le defaut ne
+vivait pas dans son verdict, il vivait dans son voisinage.
