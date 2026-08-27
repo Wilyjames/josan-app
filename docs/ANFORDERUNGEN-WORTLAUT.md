@@ -3784,3 +3784,19 @@ ouvertes, après ré-explication.)
    maintenant un sens) ; `normal` reste sans devoir (cohérent sur ses
    trois consommateurs, aucun défaut mesuré) ; `warnung` n'est pas
    décidé ici.]
+
+
+[→ (174) LA CAMPAGNE COMMENCE PAR UN MITARBEITER-TEST PLANIFIABLE.
+   Décision de Wilfrid, 27.08.2026, verbatim : « pour faire les test il
+   ya falloir dabord commencer par donner des document valide au
+   mitarbeiter test..pour qu il soit planifiable.. ».
+   LA RÈGLE : avant de jouer un scénario de Revier qui exige de
+   planifier quelqu'un, le worker SÈME un Mitarbeiter de test (`P-*`,
+   discipline du semis : fabriqué pour jouer une unité, effacé après,
+   sol rendu) et lui donne des documents Pflicht VALIDES par les
+   écrans de la Verwaltung — pour qu'il soit PLANIFIABLE et que la
+   porte du planning (Wortlaut 165) l'accepte. Les 69 salariés réels
+   et leurs documents ne sont JAMAIS touchés (état d'exploitation,
+   à la direction). Le même Mitarbeiter-test sert de véhicule aux
+   verdicts d'écran de toute la chaîne : planification, Bestätigung,
+   heures, Lohn, Nachweis.]
