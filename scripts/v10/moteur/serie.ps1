@@ -20,6 +20,11 @@
 param([string]$Repo = "C:\Users\wilfr\josan-app")
 
 $ErrorActionPreference = "Continue"
+# La tache planifiee lance ce script depuis system32 : TOUT chemin
+# relatif (node scripts/...) tomberait dans le vide, et l'erreur serait
+# avalee — mesure a la deuxieme minute de vie du moteur : « Rien a
+# juger » alors que R01 attendait. Le depot est le sol, on s'y place.
+Set-Location $Repo
 $Maison = Join-Path $env:LOCALAPPDATA "JosanV10"
 $Stop = Join-Path $Maison "STOP"
 $Journal = Join-Path $Maison "serie.log"
