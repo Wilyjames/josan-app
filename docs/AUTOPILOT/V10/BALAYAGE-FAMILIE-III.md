@@ -86,19 +86,19 @@ déclencheur manquant.
 | src/legacy/App.jsx | 5334 | Bestätigte Krankmeldungen und genehmigte Urlaube fließen automatisch in die Planung ein: Abwesende werden bei  |
 | src/legacy/App.jsx | 5902 | Upload durch den Sakra der Schicht (ohne Sakra: das ganze Team). „Geprüft“ setzt automatisch den LN-Haken des  |
 | src/legacy/App.jsx | 6478 | Automatisch |
-| src/legacy/App.jsx | 7664 | Alles beginnt bei der Baustelle — je Baustelle laufen ⬇ Einnahmen und ⬆ Ausgaben (Stundenlohn der Beteiligten  |
-| src/legacy/App.jsx | 7752 | 1 · Automatisch: |
-| src/legacy/App.jsx | 7836 | Vorjahresdaten erscheinen automatisch, wenn das Register 2025-Rechnungen enthält. |
-| src/legacy/App.jsx | 7852 | Selbstkosten €/h = (Lohn + Kraftstoff + Pauschalen + Ausgaben) ÷ Stunden — automatisch. Ziel = Selbstkosten +  |
-| src/legacy/App.jsx | 7871 | Automatisch formuliert aus den Zahlen — kopieren, drucken oder an die Chefin senden. |
-| src/legacy/App.jsx | 7881 | Nur eine Hilfe, keine Ansicht: Diese Datenbank zeigt nichts von selbst an. Sie antwortet ausschließlich, wenn  |
-| src/legacy/App.jsx | 7885 | Die Beträge werden dann nicht mehr automatisch geliefert. |
-| src/legacy/App.jsx | 7889 | Ausbildung, PSA/Kleidung, Verpflegung, Fahrzeug (Leasing/Versicherung/Steuer), … als Pauschale. Umlage automat |
-| src/legacy/App.jsx | 8527 | Sehtest, Tauglichkeit, ärztliche Atteste / Krankenhaus-Zertifikate, Schulungen … Mit Ablaufdatum pflegen — 30  |
-| src/legacy/App.jsx | 9081 | Ist-Zeit gespeichert (automatisch bestätigt) |
-| src/legacy/App.jsx | 9459 | Der LN gilt für alle deine Einsatztage auf dieser Baustelle im Zeitraum. Nach Prüfung durch das LN-Management  |
-| src/legacy/App.jsx | 9898 | Mit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt. |
-| src/legacy/App.jsx | 10091 | Geht direkt an die Disposition. Nach Bestätigung wirst du im Plan automatisch als abwesend geführt. Die AU kan |
+| src/legacy/App.jsx | 7711 | Alles beginnt bei der Baustelle — je Baustelle laufen ⬇ Einnahmen und ⬆ Ausgaben (Stundenlohn der Beteiligten  |
+| src/legacy/App.jsx | 7799 | 1 · Automatisch: |
+| src/legacy/App.jsx | 7883 | Vorjahresdaten erscheinen automatisch, wenn das Register 2025-Rechnungen enthält. |
+| src/legacy/App.jsx | 7899 | Selbstkosten €/h = (Lohn + Kraftstoff + Pauschalen + Ausgaben) ÷ Stunden — automatisch. Ziel = Selbstkosten +  |
+| src/legacy/App.jsx | 7918 | Automatisch formuliert aus den Zahlen — kopieren, drucken oder an die Chefin senden. |
+| src/legacy/App.jsx | 7928 | Nur eine Hilfe, keine Ansicht: Diese Datenbank zeigt nichts von selbst an. Sie antwortet ausschließlich, wenn  |
+| src/legacy/App.jsx | 7932 | Die Beträge werden dann nicht mehr automatisch geliefert. |
+| src/legacy/App.jsx | 7936 | Ausbildung, PSA/Kleidung, Verpflegung, Fahrzeug (Leasing/Versicherung/Steuer), … als Pauschale. Umlage automat |
+| src/legacy/App.jsx | 8574 | Sehtest, Tauglichkeit, ärztliche Atteste / Krankenhaus-Zertifikate, Schulungen … Mit Ablaufdatum pflegen — 30  |
+| src/legacy/App.jsx | 9128 | Ist-Zeit gespeichert (automatisch bestätigt) |
+| src/legacy/App.jsx | 9506 | Der LN gilt für alle deine Einsatztage auf dieser Baustelle im Zeitraum. Nach Prüfung durch das LN-Management  |
+| src/legacy/App.jsx | 9945 | Mit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt. |
+| src/legacy/App.jsx | 10138 | Geht direkt an die Disposition. Nach Bestätigung wirst du im Plan automatisch als abwesend geführt. Die AU kan |
 | src/lib/backup.js | 237 | Kein automatisches Reset-Backup vorhanden |
 | src/lib/diagnose.js | 140 | prüfen und bewusst entfernen — nie automatisch löschen |
 | src/lib/export/brand.js | 58 | Josan-Bahnbetrieb · Einsatzplanung — automatisch erzeugt aus dem Josan-Cockpit |

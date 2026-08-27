@@ -1994,3 +1994,40 @@ etabli par LECTURE DU CODE (`esc(n)`, ou `n` est la clef), pas par une
 mesure d'ecran ; le defaut etait deja corrige quand la frontiere a ete
 franchie. Ce n'est donc pas un differentiel des deux cotes, et ce tick
 ne le presentera pas comme tel.
+
+---
+
+## 27.08 soir (suite) — A5 (LES BORDS), R01 : un « mois vide » suppose, jamais lu
+
+Rubrique A5 exigeait, entre autres bords écran : mois vide, taux à
+zéro. Sonde neuve et committée
+(scripts/v10/schirm/proben/lohn-bord-mois-vide-taux-null.schirm.mjs),
+deux comptes P-R01-* seulement, aucun Mitarbeiter réel touché.
+
+TAUX EXPLICITE = 0 (P-R01-WERKSTUDENT, code 100 SI, jamais touché
+avant) : PROUVÉ du premier coup. src/lib/lohn.js#rateFor teste
+« l[fn]!=null && l[fn]!=="" » — "0" est une chaîne non vide, donc une
+VALEUR, pas une absence. Écrit à l'écran, relu : la cellule garde "0",
+le placeholder reste « · » (le signe de « rien à hériter, une valeur
+existe »), jamais un retour silencieux au Grundlohn hérité (19 €/h).
+
+MOIS VIDE : la première version de la sonde SUPPOSAIT que
+P-R01-TZ80-OHNE-Z n'avait jamais rien reçu (aucun semis documenté à son
+nom dans TEST 45/48/49/50/51) et affirmait « le sélecteur de mois ne
+porte QU'UNE option ». ROUGE au premier lauf : le compte porte des
+Einsätze sur TROIS mois FUTURS (2026-12, 2027-01, 2027-02), d'origine
+antérieure à ce tick et non documentée — probablement les tâtonnements
+du worker qui a posé les six comptes P-R01-* avant le début officiel de
+la campagne (KAMPAGNE-STAND.json note déjà ce genre de trace ailleurs).
+Aucun interdit touché (un compte P-R01-* est un semis par définition,
+jamais un Mitarbeiter réel) — mais l'AFFIRMATION était fausse, faite
+sur une hypothèse jamais lue.
+
+LA LEÇON, ENCORE UNE FOIS LA MÊME : un semis qui RESTE (Wortlaut
+174+175) n'est visible qu'à qui le LIT avant d'écrire une assertion sur
+lui — même quand ce semis n'est cité nulle part. La sonde corrigée
+n'affirme plus « aucune donnée nulle part » mais lit le mois COURANT
+(2026-08, celui où aucune campagne n'a jamais rien semé sur ce compte)
+et prouve seulement CE bord-là : Lohnkosten-Gesamt = 0,00 €, aucune
+ligne NaN/undefined. Rejouée deux fois de suite en PRODUKTION après
+correction : VERT, VERT (9/9 les deux fois).
