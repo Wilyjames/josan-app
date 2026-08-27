@@ -1,11 +1,11 @@
 {
-  "joue_le": "2026-08-27T20:48:34.288Z",
+  "joue_le": "2026-08-27T21:16:00.873Z",
   "base": "https://josan-cockpit.de",
   "mode": "PRODUKTION",
   "sondes": [
     {
-      "nom": "lohn-repetition",
-      "origine": "R01 · A6 (LA REPETITION)",
+      "nom": "lohn-panne",
+      "origine": "R01 · A7 (LA PANNE)",
       "verdict": "VERT",
       "assertions": [
         {
@@ -14,100 +14,113 @@
         },
         {
           "ok": true,
-          "phrase": "l'écran « Lohn (automatisch) » se rend"
+          "phrase": "l'écran Lohn-Monat (automatisch) se rend"
         },
         {
           "ok": true,
-          "phrase": "le récapitulatif du mois se lit avant le double clic"
+          "phrase": "le bouton CSV se clique alors que la page est HORS LIGNE (setOfflineMode)"
         },
         {
           "ok": true,
-          "phrase": "le bouton « CSV » se double-clique (deux .click() synchrones, sans attente entre les deux)"
+          "phrase": "l'export CSV réussit malgré la coupure totale — un export est une LECTURE en mémoire (Blob local), aucun réseau requis — lu [{\"texte\":\"Lohn-CSV exportiert\",\"type\":\"toast ok\"}]"
         },
         {
           "ok": true,
-          "phrase": "aucun des toasts affichés après le double clic n'est une erreur — lu [{\"texte\":\"Lohn-CSV exportiert\",\"type\":\"toast ok\"},{\"texte\":\"Lohn-CSV exportiert\",\"type\":\"toast ok\"}]"
+          "phrase": "le récapitulatif du mois est IDENTIQUE avant/après l'export hors ligne (un export n'écrit jamais)"
         },
         {
           "ok": true,
-          "phrase": "un export est une LECTURE : le récapitulatif du mois est IDENTIQUE avant et après le double clic — lu avant=[\"Summe\",\"8\",\"56:30\",\"598,00 €\",\"–\",\"1142,00 €\",\"−6,98 €\",\"1135,02 €\",\"\"] après=[\"Summe\",\"8\",\"56:30\",\"598,00 €\",\"–\",\"1142,00 €\",\"−6,98 €\",\"1135,02 €\",\"\"]"
+          "phrase": "la section STUNDENLÖHNE JE MITARBEITER se rend, avant la coupure"
         },
         {
           "ok": true,
-          "phrase": "l'onglet Klärung se rend, avant de poser le cas de ce bord"
+          "phrase": "P-R01-TZ80-OHNE-Z existe et porte un Grundlohn dans STUNDENLÖHNE (lu: 17)"
         },
         {
           "ok": true,
-          "phrase": "rejeu : le cas du marqueur P-R01-A6-KLAERUNG-F5 est déjà terminal (posé par un lauf antérieur) — le bord F5 n'est pas rejoué, seul l'état final est revérifié"
+          "phrase": "le champ accepte la frappe pendant la coupure (lu: 18)"
         },
         {
           "ok": true,
-          "phrase": "une SEULE carte porte ce marqueur, même après plusieurs lauf de cette sonde (aucune double écriture accumulée) — lu 1"
+          "phrase": "le bandeau dit HONNÊTEMENT la coupure pendant l'écriture (« Kein Netz ») — lu: \"Kein Netz\\n1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet.\""
         },
         {
           "ok": true,
-          "phrase": "le panneau MONATSABSCHLUSS ne porte QU'UN SEUL bouton de clôture (aucun doublon de rendu) — jamais cliqué par cette sonde, action financière réelle hors périmètre R01 (même doctrine que TEST 53) — lu boutons=[\"10 offen →\",\"14 offen →\",\"🔒 Trotzdem schließen\"]"
+          "phrase": "UNE SEULE saisie en attente (une entrée par clé, jamais un journal) — lu: \"Kein Netz\\n1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet.\""
+        },
+        {
+          "ok": true,
+          "phrase": "le bandeau ne porte plus AUCUNE saisie en attente après le retour de réseau (envoi automatique) — lu: null"
+        },
+        {
+          "ok": true,
+          "phrase": "après reload franc : STUNDENLÖHNE se retrouve (la session tient au rechargement)"
+        },
+        {
+          "ok": true,
+          "phrase": "RETOUR DE RÉSEAU SANS DOUBLE COMPTE : le serveur porte EXACTEMENT 18 après reload franc (ni perdu à 17, ni doublé/concaténé) — lu: 18"
+        },
+        {
+          "ok": true,
+          "phrase": "sol rendu : P-R01-TZ80-OHNE-Z reprend son Grundlohn d'avant la sonde (lu: 17)"
         }
       ],
       "mesures": {
-        "recap_avant_double_export": {
-          "monat": "August 2026",
-          "tds": [
-            "Summe",
-            "8",
-            "56:30",
-            "598,00 €",
-            "–",
-            "1142,00 €",
-            "−6,98 €",
-            "1135,02 €",
-            ""
-          ]
-        },
-        "toasts_apres_double_export": [
-          {
-            "texte": "Lohn-CSV exportiert",
-            "type": "toast ok"
-          },
+        "a7_recap_avant_coupure": [
+          "Summe",
+          "8",
+          "56:30",
+          "598,00 €",
+          "–",
+          "1142,00 €",
+          "−6,98 €",
+          "1135,02 €",
+          ""
+        ],
+        "a7_toasts_export_hors_ligne": [
           {
             "texte": "Lohn-CSV exportiert",
             "type": "toast ok"
           }
         ],
-        "recap_apres_double_export": {
-          "monat": "August 2026",
-          "tds": [
-            "Summe",
-            "8",
-            "56:30",
-            "598,00 €",
-            "–",
-            "1142,00 €",
-            "−6,98 €",
-            "1135,02 €",
-            ""
-          ]
-        },
-        "f5_dejavu_terminal": {
-          "status": "für Lohn freigegeben",
-          "frage": "❓ F5 pendant Klärung (A6) : la question tient-elle après un rechargement franc ?",
-          "antwort": "💬 Ja, rien perdu — carte relue identique après F5, prise en compte par l'Einsatzleitung. — Lohnbuchhaltung, 27.08.2026, 22:48",
-          "entscheidung": "✔ Confirmé par Einsatzleitung après reload — aucune perte, aucune double écriture. — Lohnbüro, 27.08.2026, 22:48"
-        },
-        "abschluss_boutons": {
-          "boutons": [
-            "10 offen →",
-            "14 offen →",
-            "🔒 Trotzdem schließen"
-          ]
-        }
+        "a7_recap_apres_export_hors_ligne": [
+          "Summe",
+          "8",
+          "56:30",
+          "598,00 €",
+          "–",
+          "1142,00 €",
+          "−6,98 €",
+          "1135,02 €",
+          ""
+        ],
+        "a7_grundlohn_avant": "17",
+        "a7_grundlohn_ecrit_hors_ligne": "18",
+        "a7_bandeau_hors_ligne": "Kein Netz\n1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet.",
+        "a7_bandeau_apres_retour": null,
+        "a7_grundlohn_apres_retour_et_reload": "18",
+        "a7_grundlohn_restaure": "17"
       },
-      "console_erreurs": []
+      "console_erreurs": [],
+      "console_absorbiert": [
+        {
+          "zeile": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+          "warum": "A7 provoque elle-même une coupure réseau réelle : les lignes de console qu'elle écrit (échec réseau, mise en file) SONT la preuve du bord, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+          "warum": "A7 provoque elle-même une coupure réseau réelle : les lignes de console qu'elle écrit (échec réseau, mise en file) SONT la preuve du bord, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+          "warum": "A7 provoque elle-même une coupure réseau réelle : les lignes de console qu'elle écrit (échec réseau, mise en file) SONT la preuve du bord, pas un incident"
+        }
+      ]
     }
   ],
   "verdict": "VERT",
   "sitzung": "VIVANTE",
-  "profil": "C:\\Users\\wilfr\\JosanV10\\profil",
+  "profil": "C:\\Users\\wilfr/JosanV10/profil",
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
