@@ -276,3 +276,19 @@ NEUF, et la base fond à chaque correction.
 
 Reste de la phase B : le Greffier. Puis la pré-phase corrections, puis
 la Campagne Zéro.
+
+
+## 29.08.2026, petit matin : LE GREFFIER V1, ET LA PRÉ-PHASE INVENTORIÉE
+
+Le Greffier (scripts/v10/greffier/greffier.mjs) compile le DIGEST (l'état
+du chantier en une page calculée : organes, dossiers, pré-phase,
+fichiers de Wilfrid, ordre du chantier) et la VORPHASE (l'inventaire
+mécanique des lignes OPEN de la file v6 gelée). Premier lauf : 21
+lignes héritées, 4 P2 et 17 P3 : la P1 de la porte du planning avait
+été payée par la v6 avant l'arrêt (n343). L'adoption du worker 88
+porte 6 fichiers modifiés non commités (le chantier hoch, Q13). Les
+organes au digest : complétude VERTE, Porte VERTE.
+
+Prochain tick : la PRÉ-PHASE commence, adoption du worker 88 en
+premier : examiner ses 6 fichiers, finir le chantier hoch (Wortlaut
+173), banc, PORTE, déploiement, verdict d'écran en production.

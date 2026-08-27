@@ -1,0 +1,106 @@
+// ============================================================
+//  V10 · LE GREFFIER, version 1 (KONZEPT-V10.md, chapitre 6.2).
+//  Le programme local qui INSTRUIT : il compile le digest d'orientation
+//  (l'état du système en une page calculée, plus jamais dix minutes de
+//  relecture de registres) et l'inventaire de la PRÉ-PHASE CORRECTIONS
+//  (les lignes OPEN de la file v6 gelée : la décision a de Wilfrid, le
+//  28.08 : toutes les corrections finies avant la Campagne Zéro).
+//
+//  Zéro token, zéro jugement : le Greffier mesure et classe, le
+//  magistrat juge. Usage : node scripts/v10/greffier/greffier.mjs
+//  Sorties : docs/AUTOPILOT/V10/DIGEST.md et VORPHASE.md
+// ============================================================
+import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
+import { execSync } from "node:child_process";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ici = dirname(fileURLToPath(import.meta.url));
+const repo = join(ici, "..", "..", "..");
+const lire = (p) => readFileSync(join(repo, p), "utf8");
+const jour = new Date().toISOString().slice(0, 16).replace("T", " ");
+
+// ---- la pré-phase : les lignes OPEN de la file gelée ----
+const file = lire("docs/TEST-ULTIME/RETEST-QUEUE.md").split("\n");
+const RANG = { P0: 0, P1: 1, P2: 2, P3: 3 };
+const ouvertes = [];
+file.forEach((l, i) => {
+  if (!/\| `OPEN` \|/.test(l)) return;
+  const cel = l.split("|");
+  const prio = (cel[1] || "").replace(/\*/g, "").trim();
+  const titre = (cel[2] || "").replace(/\*/g, "").trim().slice(0, 140);
+  ouvertes.push({ ligne: i + 1, prio, titre });
+});
+ouvertes.sort((a, b) => (RANG[a.prio] ?? 9) - (RANG[b.prio] ?? 9) || a.ligne - b.ligne);
+
+// ---- l'arbre : l'adoption du worker 88 ----
+const statut = execSync("git status --short", { cwd: repo, encoding: "utf8" })
+  .split("\n").filter((l) => /^ ?M /.test(l)).map((l) => l.trim().slice(2));
+const PROTEGES = [".claude/launch.json", "package.json", "package-lock.json"];
+const adoption = statut.filter((f) => !PROTEGES.includes(f));
+
+// ---- les dossiers ----
+const dossiers = readdirSync(join(repo, "docs", "AUTOPILOT", "V10", "DOSSIERS"))
+  .filter((f) => /^R\d+\.md$/.test(f));
+const rediges = dossiers.filter((f) => lire(`docs/AUTOPILOT/V10/DOSSIERS/${f}`).includes("ETAT : REDIGE")).length;
+
+// ---- les gardes et la Porte : derniers rapports ----
+const lireJson = (p) => (existsSync(join(repo, p)) ? JSON.parse(lire(p)) : null);
+const porte = lireJson("docs/AUTOPILOT/V10/PORTE-LETZTER-LAUF.json");
+const oeil = lireJson("docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json");
+const schirm = lireJson("docs/AUTOPILOT/V10/SCHIRM-LETZTER-LAUF.json");
+let gardes = "INCONNU";
+try {
+  execSync("node scripts/v10/gardes/vollstaendigkeit.mjs", { cwd: repo, encoding: "utf8", stdio: "pipe" });
+  gardes = "VERTE";
+} catch { gardes = "ROUGE"; }
+
+// ---- VORPHASE.md ----
+let v = `# V10 · LA PRÉ-PHASE CORRECTIONS (générée le ${jour})
+
+Décision de Wilfrid (28.08, verbatim) : « a) toutes les corection a
+faire a la v6 seront faites dabord a la v10 avant le debut des test.. ».
+Cet inventaire est MÉCANIQUE : les lignes OPEN de la file v6 gelée,
+dans l'ordre du danger. Chaque ligne se travaille sous la discipline
+héritée : mesure, correctif, banc rouge-avant, PORTE, verdict d'écran
+en production, sol rendu. La première tâche n'est pas une ligne : c'est
+l'ADOPTION du travail du worker 88, tué en plein chantier (fichiers
+modifiés non commités listés au digest).
+
+| # | file l. | priorité | titre |
+|---|---|---|---|
+`;
+ouvertes.forEach((o, i) => { v += `| ${i + 1} | l.${o.ligne} | ${o.prio} | ${o.titre.replace(/\|/g, "\\|")} |\n`; });
+v += `\n${ouvertes.length} lignes ouvertes héritées. La pré-phase est FINIE quand
+cette table est vide et que chaque clôture porte son verdict d'écran.\n`;
+writeFileSync(join(repo, "docs", "AUTOPILOT", "V10", "VORPHASE.md"), v);
+
+// ---- DIGEST.md ----
+let d = `# V10 · DIGEST (généré le ${jour})
+
+L'état du chantier en une page, calculé, jamais tenu à la main.
+
+ÉTAT DES ORGANES : complétude ${gardes} (gardes G1/G4/G6/G7) · Porte
+${porte ? porte.verdict + " (" + porte.mode + ", " + porte.joue_le.slice(0, 16).replace("T", " ") + ")" : "jamais jouée"} · Œil ${oeil ? oeil.verdict : "?"} · SCHIRM ${schirm ? schirm.verdict + " (" + schirm.mode + ")" : "?"}.
+
+DOSSIERS : ${rediges}/${dossiers.length} rédigés.
+
+PRÉ-PHASE CORRECTIONS : ${ouvertes.length} lignes ouvertes héritées de la v6
+(détail : VORPHASE.md), plus l'ADOPTION du worker 88 : ${adoption.length} fichiers
+modifiés non commités dans l'arbre :
+${adoption.map((f) => "  " + f).join("\n") || "  (arbre propre)"}
+
+FICHIERS DE WILFRID, jamais touchés par le chantier : .claude/launch.json,
+package.json, package-lock.json, capacitor.config.json, la Stellungnahme.
+
+L'ORDRE DU CHANTIER : ① le Greffier (cette page) · ② la pré-phase
+corrections, adoption du worker 88 en premier, chaque clôture par la
+Porte · ③ la Campagne Zéro s'ouvre par R1 quand la pré-phase est vide.
+
+LES CINQ DÉCISIONS DE DOCTRINE de Wilfrid (concept, ch. 15) restent
+ouvertes, sans urgence : liste blanche de l'Exécuteur, fréquences de la
+Beweisrunde, horizon de la Morgenlage, environnement d'essai jetable,
+approbation du référentiel de l'Œil (posée le 28.08, à confirmer).
+`;
+writeFileSync(join(repo, "docs", "AUTOPILOT", "V10", "DIGEST.md"), d);
+console.log(`GREFFIER: digest et pré-phase générés. Organes: complétude ${gardes}, Porte ${porte ? porte.verdict : "?"}. Pré-phase: ${ouvertes.length} lignes + adoption (${adoption.length} fichiers).`);
