@@ -1752,6 +1752,9 @@ export function materialVorschlaege(inventar = [], bewegungen = [], weeks = [], 
   //    SEUL — « un automate n'accuse pas un homme sur une heuristique ».
   //    Décider d'écrire à l'homme pour le cas des 7 jours reste un geste
   //    humain, par les canaux existants (Wortlaut 163 ③).
+  //    n°357 (Wortlaut 172, « q10a ») : la cloche de la DISPOSITION, elle,
+  //    suit désormais la même union que ce Vorschlag et nomme son motif —
+  //    seule la porte du canal homme est restée sur `einsatzVorbei`.
   for (const o of offeneRueckgaben(inventar, bewegungen, weeks, now, rueckgaben)) {
     if (!o.ueberfaellig) continue;
     const faellig = Math.round((o.menge - (o.inPruefung || 0)) * 100) / 100;

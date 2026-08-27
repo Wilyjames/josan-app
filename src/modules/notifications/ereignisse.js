@@ -517,12 +517,20 @@ export function materialRueckgabeFaelligNotif(maId, { artikel, menge, baustelle 
   };
 }
 
-/** La clé DÉTERMINISTE d'une position (article × Baustelle) — UNE seule
- *  autorité : le producteur compose ses ids avec, et la sentinelle retire avec
- *  la même l'ancienne notification globale `…:ma` héritée d'avant le n°265.
- *  Deux endroits qui fabriquent la même clé finissent par diverger. */
+/** La clé DÉTERMINISTE d'une position — UNE seule autorité : le producteur
+ *  compose ses ids avec, et la sentinelle retire avec la même l'ancienne
+ *  notification globale `…:ma` héritée d'avant le n°265. Deux endroits qui
+ *  fabriquent la même clé finissent par diverger.
+ *
+ *  n°357 (Wortlaut 172 ④) — LA CLÉ PORTE LE FAIT, pas la paire à vie : le
+ *  jour de `seit` entre dans la base, cohérent avec la clé du Vorschlag
+ *  (Wortlaut 166 / n°346). Rendu puis re-sorti → nouveau `seit` → nouvelle
+ *  occurrence → nouvelle cloche ; l'ancienne, absente du soll, est retirée
+ *  par la sentinelle (même préfixe, §11.1). Les ids d'avant (sans segment
+ *  de fait) portent le préfixe : ils sortent au premier balayage. */
 export function rueckgabeFaelligBasis(o = {}) {
-  return `material-rg-faellig:${o.artikelId}:${String(o.baustelle || "").toLowerCase().replace(/\s+/g, "-")}`;
+  const seitTag = String(o.seit || "").slice(0, 10) || "ohne-datum";
+  return `material-rg-faellig:${o.artikelId}:${String(o.baustelle || "").toLowerCase().replace(/\s+/g, "-")}:${seitTag}`;
 }
 
 /** PRODUCTEUR « Rückgabe fällig » (pure) : à partir des offeneRueckgaben
@@ -558,27 +566,50 @@ export function rueckgabeFaelligBasis(o = {}) {
 export function rueckgabeFaelligNotifikationen(offen = [], traegerVon = () => []) {
   const out = [];
   for (const o of offen) {
-    // DÉCISION (Wortlaut 160, 21.08) : la relance lit `einsatzVorbei`, PAS
-    // l'union `ueberfaellig` que le radar affiche depuis le n°305. MOTIF :
-    // écrire à un homme « bitte zurückbringen » est un acte, pas un affichage
-    // — le Wortlaut 160 dit ce que le RADAR MONTRE et ne touche pas à qui est
-    // relancé. Étendre la relance au seul critère d'ancienneté est une règle
-    // de métier : elle appartient à Wilfrid (Q8, FRAGEN-WILFRID), et tant
-    // qu'elle n'est pas tranchée cette porte ne bouge pas d'un pouce.
-    if (!o || !o.einsatzVorbei) continue;
+    // ------------------------------------------------------------
+    //  n°357 — LA CLOCHE DE LA DISPOSITION SUIT L'UNION ET NOMME SON
+    //  MOTIF (Wortlaut 172, décision de Wilfrid du 27.08 : « q10a »).
+    //
+    //  L'HISTOIRE DE CETTE PORTE, EN TROIS TEMPS. ① Wortlaut 160 (21.08) :
+    //  le RADAR montre l'union (Einsatz fini OU > 7 jours dehors), mais la
+    //  relance restait sur `einsatzVorbei` seul — étendre était une règle
+    //  de métier, gardée pour Wilfrid (Q8 puis Q10). ② Conséquence
+    //  mesurée : un cône oublié trente jours sur un chantier qui tourne
+    //  était ÜBERFÄLLIG à l'écran et la Dispo n'entendait RIEN. ③ Wilfrid
+    //  a tranché (« q10a », Wortlaut 172) : la cloche de la DISPOSITION
+    //  lit la même population que le Vorschlag — l'union — et son texte
+    //  nomme le motif EXACT du cas ; l'ancien texte unique aurait menti
+    //  pour le cas des 7 jours.
+    //
+    //  LE CANAL HOMME NE BOUGE PAS (Wortlaut 163 ①, pins du n°305) :
+    //  « bitte zurückbringen » reste réservé au cas « Einsatz fini » —
+    //  un automate n'accuse pas un homme sur une heuristique ; écrire à
+    //  l'homme pour les 7 jours reste un geste humain (Wortlaut 163 ③).
+    //
+    //  §39, UNE cloche par occurrence : un matériel qui remplit les DEUX
+    //  conditions ne sonne qu'une fois, au motif le plus fort (Einsatz
+    //  fini). La clé porte le FAIT (jour de `seit`, cohérente avec la clé
+    //  du Vorschlag, Wortlaut 166 / n°346) : une nouvelle sortie fait une
+    //  nouvelle occurrence, et la sentinelle retire l'ancienne (§11.1).
+    // ------------------------------------------------------------
+    if (!o || !o.ueberfaellig) continue;
     const faellig = Math.round(((o.menge || 0) - (o.inPruefung || 0)) * 100) / 100;
     if (faellig <= 0) continue; // tout est déjà en Prüfung
     const basis = rueckgabeFaelligBasis(o);
-    for (const t of (traegerVon(o) || []).filter((x) => x && x.id && (x.menge || 0) > 0))
-      out.push({ id: basis + ":ma:" + t.id,
-        ...materialRueckgabeFaelligNotif(t.id, { artikel: o.name, menge: t.menge, baustelle: o.baustelle }) });
+    if (o.einsatzVorbei)
+      for (const t of (traegerVon(o) || []).filter((x) => x && x.id && (x.menge || 0) > 0))
+        out.push({ id: basis + ":ma:" + t.id,
+          ...materialRueckgabeFaelligNotif(t.id, { artikel: o.name, menge: t.menge, baustelle: o.baustelle }) });
+    const motiv = o.einsatzVorbei
+      ? "Einsatz beendet, Material noch draußen"
+      : "seit über 7 Tagen draußen (Einsatz läuft noch)";
     out.push({
       id: basis + ":dispo",
       an: "dispo:material",
       typ: "material_rueckgabe_faellig",
       prioritaet: "wichtig",
       titel: "Material-Rückgabe fällig",
-      text: `${o.name || "Material"} · ${faellig} · ${o.baustelle || "—"} — Einsatz beendet, Material noch draußen. Zurückholen oder Träger anschreiben.`,
+      text: `${o.name || "Material"} · ${faellig} · ${o.baustelle || "—"} — ${motiv}. Zurückholen oder Träger anschreiben.`,
       ziel: { view: "matverfolgung" },
     });
   }

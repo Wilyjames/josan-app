@@ -108,10 +108,16 @@ const soll = (bewegungen, weeks = WEEKS, mitarbeiter = []) =>
     traegerVon(bewegungen, mitarbeiter));
 
 const marke = { praefix: RUECKGABE_FAELLIG_PRAEFIX, typen: [TYP] };
-const BASIS = rueckgabeFaelligBasis({ artikelId: A, baustelle: BAU });
+// n°357 (Wortlaut 172 ④ / 166) : la base porte désormais le FAIT — le jour
+// de `seit` (ici, la sortie du 19.08). Les assertions par id suivent la loi.
+const BASIS = rueckgabeFaelligBasis({ artikelId: A, baustelle: BAU, seit: "2026-08-19T01:11:00Z" });
+// La forme d'AVANT le n°357, figée en LITTÉRAL : l'histoire ne change pas —
+// c'est la forme que la production portait réellement à la mesure du 19.08.
+const ALT_BASIS = "material-rg-faellig:a-funk:t10-bau-confirm";
 
 /** Ce que la production portait au moment de la mesure : les trois relances
- *  du n°265, écrites quand les 3 pièces étaient encore dehors. */
+ *  du n°265, écrites quand les 3 pièces étaient encore dehors (ids réécrits
+ *  sous la clé du fait par le n°357 — la mécanique de sortie est la même). */
 const POSEE = [
   { id: `${BASIS}:ma:${ID_B}`, an: "ma:" + ID_B, typ: TYP, titel: "Material-Rückgabe fällig",
     text: "FINALTEST Funkgerät · 2 · T10-BAU-CONFIRM — bitte ins Lager zurückbringen." },
@@ -167,12 +173,22 @@ describe("n266 UNIT — ce que la règle n'émettrait plus, elle le retire", () 
     expect(hinfaelligeMeldungIds(POSEE, s.map((n) => n.id), marke).length).toBe(3);
   });
 
-  it("⑥ l'ancien id global `…:ma` d'avant le n°265 part avec le reste", () => {
-    const alt = [...POSEE, { id: `${BASIS}:ma`, an: "ma:" + ID_C, typ: TYP,
-      text: "FINALTEST Funkgerät · 3 · T10-BAU-CONFIRM — bitte ins Lager zurückbringen." }];
-    const weg = hinfaelligeMeldungIds(alt, soll([AUS_B, AUS_C]).map((n) => n.id), marke);
-    expect(weg, "il n'appartient à personne, donc il n'est jamais dans le soll")
-      .toEqual([`${BASIS}:ma`]);
+  it("⑥ les ids d'AVANT — le global `…:ma` du n°265 ET la forme sans fait du n°357 — partent avec le reste", () => {
+    // n°357 : les relances écrites avant la clé du fait portent le préfixe
+    // mais jamais le segment de `seit` — elles sortent au premier balayage,
+    // REMPLACÉES dans le même lot par les émissions à la clé nouvelle
+    // (la sentinelle émet d'abord, balaie ensuite — MaterialWaechter).
+    const alt = [...POSEE,
+      { id: `${ALT_BASIS}:ma`, an: "ma:" + ID_C, typ: TYP,
+        text: "FINALTEST Funkgerät · 3 · T10-BAU-CONFIRM — bitte ins Lager zurückbringen." },
+      { id: `${ALT_BASIS}:ma:${ID_B}`, an: "ma:" + ID_B, typ: TYP, text: "forme d'avant le n°357" },
+      { id: `${ALT_BASIS}:dispo`, an: "dispo:material", typ: TYP, text: "forme d'avant le n°357" }];
+    const s = soll([AUS_B, AUS_C]);
+    const weg = hinfaelligeMeldungIds(alt, s.map((n) => n.id), marke);
+    expect(new Set(weg), "aucun id d'avant n'est dans le soll — tous sortent")
+      .toEqual(new Set([`${ALT_BASIS}:ma`, `${ALT_BASIS}:ma:${ID_B}`, `${ALT_BASIS}:dispo`]));
+    expect(s.some((n) => n.id === `${BASIS}:ma:${ID_B}`),
+      "et la relance à la clé du fait le remplace dans le même lot").toBe(true);
   });
 
   it("⑦ on ne retire QUE ce qu'on a écrit — la marque de l'émetteur fait foi", () => {

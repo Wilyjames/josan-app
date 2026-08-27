@@ -215,13 +215,14 @@ describe("n305 SOURCE · les textes d'écran nomment les DEUX conditions", () =>
 
   it("⑬ le CANAL HOMME reste pinné sur `einsatzVorbei` (Wortlaut 163 ①)", () => {
     // Q8 EST TRANCHÉE (Wortlaut 163, 21.08) : le pin du VORSCHLAG saute — il
-    // lit maintenant l'union, et c'est le n°308 qui le prouve. Le pin du
-    // CANAL HOMME, lui, RESTE une assertion : « JAMAIS de relance automatique
-    // à un homme pour du matériel dehors depuis plus de 7 jours sur un
-    // Einsatz encore ouvert ». Sans ce garde, un prochain passage étendrait
-    // la sommation à 65 salariés sans que personne ne l'ait dit.
-    expect(EREIGNISSE).toContain("if (!o || !o.einsatzVorbei) continue;");
-    expect(EREIGNISSE).not.toContain("if (!o || !o.ueberfaellig) continue;");
+    // lit maintenant l'union, et c'est le n°308 qui le prouve. Puis Q10
+    // (« q10a », 27.08, Wortlaut 172 / n°357) : la PORTE de l'émetteur suit
+    // l'union pour la cloche DISPO — mais le pin du CANAL HOMME, lui, RESTE :
+    // « JAMAIS de relance automatique à un homme pour du matériel dehors
+    // depuis plus de 7 jours sur un Einsatz encore ouvert ». La sommation vit
+    // désormais derrière `if (o.einsatzVorbei)`, et c'est elle qu'on pinne.
+    expect(EREIGNISSE).toContain("if (!o || !o.ueberfaellig) continue;");
+    expect(EREIGNISSE).toMatch(/if \(o\.einsatzVorbei\)[\s\S]{0,10}for \(const t of/);
   });
 });
 
@@ -260,8 +261,14 @@ describe("n305 KETTE · du plan et du magasin jusqu'aux écrans et à la cloche"
     expect(vor[0].detail).not.toContain("beendet");   // plus jamais un motif faux
     const offen = offeneRueckgaben([artikel], vieux, planBis("T12-C", "2027-02-15"), NOW);
     expect(offen[0].ueberfaellig).toBe(true);          // l'écran la montre…
-    expect(rueckgabeFaelligNotifikationen(offen,
-      () => [{ id: "ma-alex", name: "Alex Nguefack", menge: 3 }])).toHaveLength(0); // …la cloche se tait
+    const notifs = rueckgabeFaelligNotifikationen(offen,
+      () => [{ id: "ma-alex", name: "Alex Nguefack", menge: 3 }]);
+    // …l'HOMME se tait toujours — et depuis le n°357 (« q10a », Wortlaut
+    // 172) la DISPO entend ce cas, au motif exact des 7 jours.
+    expect(notifs.filter((n) => String(n.an).startsWith("ma:"))).toHaveLength(0);
+    const dispo = notifs.filter((n) => String(n.an) === "dispo:material");
+    expect(dispo).toHaveLength(1);
+    expect(dispo[0].text).toContain("seit über 7 Tagen draußen (Einsatz läuft noch)");
   });
 
   it("⑰ AVAL : la relance part TOUJOURS quand l'Einsatz est fini (rien n'est perdu)", () => {

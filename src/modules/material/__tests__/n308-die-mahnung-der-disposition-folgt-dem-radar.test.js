@@ -225,12 +225,21 @@ describe("n308 KETTE · du plan et du magasin jusqu'à la Disposition, et le sil
     expect(vor[0].menge).toBe(offen[0].menge);
   });
 
-  it("⑬ AVAL · AUTRE MODULE : sur l'ancienneté seule, l'homme n'est PAS sommé", () => {
-    // Wortlaut 163 ① — le cœur de la décision de Wilfrid. La Disposition
-    // voit, l'homme ne reçoit rien : ni sa cloche, ni celle du magasin.
+  it("⑬ AVAL · AUTRE MODULE : sur l'ancienneté seule, l'homme n'est PAS sommé — mais la Dispo ENTEND (n°357)", () => {
+    // L'HISTOIRE EN DEUX TEMPS. ① Wortlaut 163 ① (21.08) : la Disposition
+    // voit au radar, PERSONNE ne reçoit de cloche — étendre était une règle
+    // de métier gardée pour Wilfrid. ② Wilfrid a tranché le 27.08
+    // (« q10a », Wortlaut 172) : la CLOCHE DE LA DISPO suit l'union et
+    // nomme son motif exact ; le canal HOMME, lui, ne bouge toujours pas.
     const offen = offeneRueckgaben([artikel], vieux, OFFEN, NOW);
-    expect(relancen(vieux, OFFEN)).toHaveLength(1);                 // la Dispo parle
-    expect(rueckgabeFaelligNotifikationen(offen, traeger)).toHaveLength(0); // le canal se tait
+    expect(relancen(vieux, OFFEN)).toHaveLength(1);                 // la Dispo parle (Vorschlag)
+    const notifs = rueckgabeFaelligNotifikationen(offen, traeger);
+    expect(notifs.filter((n) => String(n.an).startsWith("ma:")),
+      "l'homme n'est jamais sommé sur une heuristique").toHaveLength(0);
+    const dispo = notifs.filter((n) => String(n.an) === "dispo:material");
+    expect(dispo, "la cloche Dispo NEUVE du Wortlaut 172").toHaveLength(1);
+    expect(dispo[0].text).toContain("seit über 7 Tagen draußen (Einsatz läuft noch)");
+    expect(dispo[0].text).not.toContain("Einsatz beendet");
   });
 
   it("⑭ AVAL · AUTRE MODULE : Einsatz FINI → les DEUX partent, comme avant", () => {
@@ -258,9 +267,11 @@ describe("n308 KETTE · du plan et du magasin jusqu'à la Disposition, et le sil
   });
 
   it("⑰ LE PIN DU CANAL HOMME EST ÉCRIT DANS L'AUTRE MODULE, et il y reste", () => {
+    // n°357 : la PORTE de l'émetteur suit l'union (Wortlaut 172) — mais la
+    // sommation de l'HOMME reste derrière `einsatzVorbei` (Wortlaut 163 ①).
     // Sans ce garde, un prochain passage étendrait la sommation automatique
     // à 65 salariés sans que personne ne l'ait décidé (§39, pas de bruit).
-    expect(EREIGNISSE).toContain("if (!o || !o.einsatzVorbei) continue;");
-    expect(EREIGNISSE).not.toContain("if (!o || !o.ueberfaellig) continue;");
+    expect(EREIGNISSE).toContain("if (!o || !o.ueberfaellig) continue;");
+    expect(EREIGNISSE).toMatch(/if \(o\.einsatzVorbei\)\s*\n\s*for \(const t of/);
   });
 });

@@ -242,10 +242,16 @@ describe("n309 KETTE · la tuile de la direction et le radar du magasin", () => 
     const traeger = (o) => traegerAnteile(BEWEGUNGEN, { artikelId: o.artikelId, baustelle: o.baustelle });
     const notifs = rueckgabeFaelligNotifikationen(qrListe().filter((o) => o.ueberfaellig), traeger);
     // Le matériel du plan n'a ni `artikelId`, ni porteur, ni geste de retour :
-    // aucune relance ne peut le nommer. Et la seule position QR en retard l'est
-    // par l'ANCIENNETÉ, sur un Einsatz encore ouvert → Wortlaut 163 ① : muet.
+    // aucune relance ne peut le nommer. La seule position QR en retard l'est
+    // par l'ANCIENNETÉ, sur un Einsatz encore ouvert : l'HOMME reste muet
+    // (Wortlaut 163 ①) — mais depuis le n°357 (« q10a », Wortlaut 172) la
+    // DISPO entend ce cas-là, au motif exact des 7 jours.
     expect(JSON.stringify(notifs)).not.toContain("P-N309-PLANRADAR");
-    expect(notifs).toHaveLength(0);
+    expect(notifs.filter((n) => String(n.an).startsWith("ma:")),
+      "aucun homme n'est sommé sur l'ancienneté").toHaveLength(0);
+    const dispo = notifs.filter((n) => String(n.an) === "dispo:material");
+    expect(dispo).toHaveLength(1);
+    expect(dispo[0].text).toContain("seit über 7 Tagen draußen (Einsatz läuft noch)");
   });
 
   it("⑫ GARDE DE SOURCE croisée : un seul fichier peut encore afficher ce nom", () => {
