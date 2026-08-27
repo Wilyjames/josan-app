@@ -1762,8 +1762,34 @@ export function materialVorschlaege(inventar = [], bewegungen = [], weeks = [], 
     // décision écrite au journal garde ainsi un nom, et c'est un vrai.
     const { traeger, ohneTraeger } = positionsTraeger(bewegungen,
       { artikelId: o.artikelId, baustelle: o.baustelle, menge: faellig });
+    // ------------------------------------------------------------
+    //  n°346 — LA CLÉ PORTE LE FAIT, PAS LA PAIRE À VIE (Wortlaut 166,
+    //  décision de Wilfrid du 26.08 : « Q11) b »).
+    //
+    //  Mesuré le 21.08 : un Vorschlag ACCEPTÉ la veille faisait taire pour
+    //  toujours la paire article×Baustelle — la marchandise re-sortie le
+    //  lendemain était ÜBERFÄLLIG au radar et « VORSCHLÄGE (0) ». La clé
+    //  n'avait aucune composante de temps.
+    //
+    //  Le FAIT = l'occurrence, identifiée par le JOUR de `seit` (la date de
+    //  ce qui est ENCORE dehors, doctrine du n°290). Entièrement rendu puis
+    //  re-sorti → nouveau `seit` → nouvelle clé → le Vorschlag REVIENT.
+    //  Un refus (ou une acceptation) ne couvre que SON occurrence.
+    //  Propriété assumée, dans le sens sûr : un retour PARTIEL peut décaler
+    //  `seit` (le plus vieux encore dehors change) — la décision cesse alors
+    //  de couvrir et la Dispo re-décide pour ce qui RESTE ; on ne fait
+    //  jamais taire trop.
+    //
+    //  LES DÉCISIONS D'AVANT (clé sans segment de fait) ne migrent pas en
+    //  base : elles couvrent l'occurrence COURANTE si et seulement si elles
+    //  ont été prises PENDANT elle (`ts >= seit`) — jamais une future.
+    // ------------------------------------------------------------
+    const seitTag = String(o.seit || "").slice(0, 10) || "ohne-datum";
+    const altSchluessel = `rueckgabe_faellig|${o.artikelId}|${normName(o.baustelle)}`;
+    const alt = entscheidungen[altSchluessel];
+    if (alt && String(alt.ts || "") >= String(o.seit || "")) continue;
     push({
-      key: `rueckgabe_faellig|${o.artikelId}|${normName(o.baustelle)}`,
+      key: `${altSchluessel}|${seitTag}`,
       typ: "rueckgabe_faellig", prioritaet: "hoch",
       artikelId: o.artikelId, artikelName: o.name, baustelle: o.baustelle, menge: faellig,
       traeger, ohneTraeger, empfaenger: traeger.length ? traeger[0].name : "",

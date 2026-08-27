@@ -161,13 +161,28 @@ describe("n308 UNIT · le motif exact, jamais une phrase fausse", () => {
       .filter((v) => v.typ === "rueckgabe_faellig")).toHaveLength(0);
   });
 
-  it("⑨ la CLÉ n'a pas changé : un refus déjà écrit tait toujours la relance", () => {
+  it("⑨ la CLÉ porte le FAIT (n°346, Wortlaut 166) — un refus couvre SON occurrence, jamais l'avenir", () => {
+    // Ce cas gelait la clé « en attendant Q11 ». Wilfrid a tranché le 26.08
+    // (« Q11) b ») : la clé gagne le jour de `seit`, et une décision d'avant
+    // (clé sans fait) ne couvre l'occurrence courante que si son `ts` tombe
+    // PENDANT elle.
     const bew = draussenSeit("T12-C", vorTagen(30));
-    const key = `rueckgabe_faellig|${artikel.id}|t12-c`;
-    expect(relancen(bew, OFFEN)[0].key).toBe(key);
+    const altKey = `rueckgabe_faellig|${artikel.id}|t12-c`;
+    const [v] = relancen(bew, OFFEN);
+    expect(v.key.startsWith(altKey + "|"), "le fait est dans la clé").toBe(true);
+    // un refus écrit sur la NOUVELLE clé tait l'occurrence
     expect(materialVorschlaege([artikel], bew, OFFEN,
-      { now: NOW, entscheidungen: { [key]: { status: "abgelehnt" } } })
-      .filter((v) => v.typ === "rueckgabe_faellig")).toHaveLength(0);
+      { now: NOW, entscheidungen: { [v.key]: { status: "abgelehnt", ts: NOW.toISOString() } } })
+      .filter((x) => x.typ === "rueckgabe_faellig")).toHaveLength(0);
+    // un refus D'AVANT (clé sans fait), pris PENDANT l'occurrence : il couvre
+    expect(materialVorschlaege([artikel], bew, OFFEN,
+      { now: NOW, entscheidungen: { [altKey]: { status: "abgelehnt", ts: NOW.toISOString() } } })
+      .filter((x) => x.typ === "rueckgabe_faellig")).toHaveLength(0);
+    // le MÊME refus d'avant, pris AVANT cette occurrence (marchandise
+    // re-sortie depuis) : il ne fait plus taire — c'est le défaut du 21.08
+    expect(materialVorschlaege([artikel], bew, OFFEN,
+      { now: NOW, entscheidungen: { [altKey]: { status: "abgelehnt", ts: vorTagen(60) } } })
+      .filter((x) => x.typ === "rueckgabe_faellig")).toHaveLength(1);
   });
 
   it("⑩ UNE SEULE autorité pour le motif : la relance LIT `grund`, ne le refait pas", () => {
