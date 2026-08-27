@@ -6,7 +6,8 @@ lance. Le STOP de la v6 reste pose. Ordre fondateur, verbatim :
 par rapport a l architecture de la v10..donc construit dabord totalement
 la v10 ..son moteur d execution on va elaborer le concept ensemble »,
 puis « noublie pas que tout les tests doivent se jouer sur l ecran dans
-le browser ».
+le browser », puis « les test doivent se faire 24h/24 ne doivent jamais
+s aretter » (decision du 27.08, DECIDEE, plus une question ouverte).
 
 
 ## 1. LA LOI DU VERDICT
@@ -22,42 +23,52 @@ prendra jamais un banc, une projection, une matrice ou un miroir pour
 un verdict.
 
 
-## 2. DEUX TEMPS, DEUX MOTEURS
+## 2. LE CYCLE CONTINU : DEUX RYTHMES ENTRELACES, JAMAIS D'ARRET
 
-### 2.1 Le Nachtlauf, la nuit des programmes locaux, a zero token
+Decision de Wilfrid, verbatim : « les test doivent se faire 24h/24 ne
+doivent jamais s aretter ». Le moteur tourne donc en continu, ressuscite
+par la tache planifiee s'il meurt, et seul le fichier STOP le couche.
+Deux rythmes s'entrelacent dans la meme boucle serielle :
 
-Chaque nuit, sans un token, dans cet ordre :
+### 2.1 La RONDE, permanente, a zero token
 
-1. La Porte rejoue le patrimoine entier (lint, suite, build, Oeil,
-   SCHIRM local et production).
-2. L'Oeil joue sa matrice complete et son volet mobile.
-3. Les balayages des familles courent sur le code du jour.
-4. Le Vigile projette l'avenir et ecrit la Morgenlage.
-5. Le Confronteur calcule les ages de preuve et dresse la tournee.
-6. Le Juge releve les predictions echues et ouvre les dossiers de
-   rejugement.
-7. Le Greffier compile le digest, met la couverture du Wortlaut a jour,
-   et INSTRUIT les dossiers du jour : pour chaque entree de la file du
-   matin, un dossier pret, avec les clauses verbatim, les faits ouverts
-   des registres, l'etat des organes.
+Elle tourne sans interruption, meme quand la fenetre d'usage est vide,
+meme la nuit, meme un dimanche. Un tour de ronde :
 
-Au matin, la file du jour existe, priorisee, instruite. Personne n'a
-cherche, personne n'a paye.
+1. La flotte des sondes SCHIRM joue A L'ECRAN de production, sonde
+   apres sonde : chaque Revier deja joue par le magistrat est devenu
+   rejouable pour toujours (concept 18.2), et la ronde le rejoue.
+   L'ecran est donc teste EN CONTINU, dans le navigateur, sans un
+   token. Un ecart devient un constat, mis en file pour la serie.
+2. L'Oeil joue sa matrice et son volet mobile sur le build courant.
+3. La Porte rejoue le patrimoine (suite, build, lint) a cadence
+   espacee, pour que la machine ne chauffe pas pour rien.
+4. Le Vigile projette et tient la Morgenlage ; le Confronteur met les
+   ages de preuve a jour et dresse la tournee ; le Juge releve les
+   predictions echues ; les balayages courent sur le code du jour.
+5. Le Greffier compile le digest et INSTRUIT les dossiers que la serie
+   jouera : file a jour, dossiers prets, en permanence.
 
-### 2.2 Le Tagesdienst, le superviseur seriel
+La ronde ne decide rien et ne corrige rien : elle mesure, elle
+constate, elle instruit. C'est elle qui garantit le « jamais d'arret » :
+quand les tokens manquent, LES TESTS CONTINUENT, parce que tester
+l'ecran ne coute rien.
 
-Le jour, une boucle serielle, un seul travail a la fois, jamais deux,
-jamais de sous agent :
+### 2.2 La SERIE, les workers de jugement, seriels
 
-1. Relever, dans l'ordre du concept v10 (chapitre 11) : les constats de
-   la Sentinelle, puis les derives du Confronteur, puis les dossiers du
-   Juge, puis la file ordinaire, puis le Revier courant de la Campagne
-   Zero (R1 vers R26, l'ordre du danger).
-2. Passer l'entree au ROUTEUR. Le mecanique part aux programmes locaux
-   et ne coute rien. Seul le JUGEMENT lance un worker.
-3. Lancer alors UN worker Claude, en processus separe, avec le dossier
-   instruit pour tout bagage.
+Des qu'un dossier instruit attend et que la fenetre d'usage le permet,
+le superviseur lance UN worker Claude, en processus separe, jamais
+deux, jamais de sous agent. L'ordre de relevee (chapitre 11 du concept
+v10) : les constats de la Sentinelle et de la ronde, puis les derives
+du Confronteur, puis les dossiers du Juge, puis la file ordinaire, puis
+le Revier courant de la Campagne Zero (R1 vers R26, l'ordre du danger).
+Le routeur fait le tri avant chaque depense : le mecanique reste a la
+ronde, seul le jugement paie.
 
+Quand la limite d'usage tombe, elle est LUE, l'heure de reprise est
+LUE, la serie attend exactement jusqu'a la fenetre suivante, et la
+ronde, elle, ne s'arrete pas : c'est l'acquis du 26.08, cinq heures
+quarante sept d'attente sans rien perdre, porte au continu.
 
 ## 3. LE TICK D'UN WORKER : SEPT GESTES, L'ECRAN AU CENTRE
 
@@ -68,8 +79,8 @@ jamais de sous agent :
 2. JOUER A L'ECRAN : ouvrir le navigateur de production avec la session
    du profil v10, jouer la couche scenario du Revier : lire les
    chiffres reellement rendus, semer P-* quand une unite l'exige,
-   rendre le sol apres. La batterie (bancs, matrices) a deja tourne la
-   nuit : le worker ne la rejoue pas, il la lit.
+   rendre le sol apres. La batterie (bancs, matrices) a deja tourne a
+   la ronde : le worker ne la rejoue pas, il la lit.
 3. CONSTATER : chaque defaut neuf recoit son numero n<NNN>, la serie
    continue sans repartir de zero. Un constat sans preuve d'ecran n'est
    pas un constat.
@@ -131,7 +142,8 @@ superviseur est reecrit autour du Greffier et du routeur.
 ## 6. L'ECONOMIE
 
 La v6 payait ses workers pour quatre cinquiemes de mecanique. Ici la
-mecanique est nocturne et locale ; le token n'achete que du jugement,
+mecanique vit a la ronde, permanente et locale ; le token n'achete que
+du jugement,
 sur dossier prepare, un seul a la fois. Le routeur fait monter le doute
 au modele lourd et jamais l'inverse : sous payer un jugement coute un
 defaut, sur payer une mecanique coute des tokens, et le premier prix
@@ -141,7 +153,11 @@ est le seul interdit.
 ## 7. CE QUI APPARTIENT A WILFRID DANS CE CONCEPT
 
 1. La session du navigateur : celle du marathon, ou un profil v10 neuf.
-2. La cadence et la fenetre du Nachtlauf.
+2. TRANCHE le 27.08 : le moteur tourne 24 h sur 24 et ne s'arrete
+   jamais (verbatim en tete). Reste a regler la CADENCE INTERNE de la
+   ronde : l'espacement des tours de Porte et d'Oeil (proposition : la
+   flotte SCHIRM en continu, la Porte toutes les deux heures, l'Oeil a
+   chaque build neuf).
 3. Le budget de workers par jour, et la fenetre d'usage.
 4. L'ordre exact des priorites du matin, si celui du chapitre 11 doit
    changer.
