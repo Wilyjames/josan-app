@@ -91,6 +91,11 @@ function MoteurCli([string]$geste, [string[]]$args2, [string]$stdinText) {
 }
 
 Log "SERIE: demarrage (pid $PID). STOP: $Stop"
+# Lecon payee a la premiere heure de vie : une serie abattue en plein tick
+# laisse SON verrou D derriere elle, et la suivante attendait 90 minutes
+# le verdict d'orphelin. Or la tache est IgnoreNew : il n'existe JAMAIS
+# deux series - celle qui demarre reprend donc le verrou a son propre nom.
+MoteurCli "schleuse-gib" @("D", "serie") $null | Out-Null
 $fehlerFolge = 0
 
 while ($true) {
