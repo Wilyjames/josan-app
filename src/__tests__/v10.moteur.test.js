@@ -204,6 +204,14 @@ describe("v10 · moteur KETTE — les pieces sont reellement cablees", () => {
     expect(contrat).toContain("claude-opus-5");
     expect(contrat).toContain("Un banc n'est pas un navigateur");
     expect(contrat).toContain("LECTURE SEULE");
+    // Wortlaut 177 : la migration s'APPLIQUE par le worker (a blanc
+    // d'abord), l'etat AVANT se mesure au navigateur et s'ECRIT, la
+    // preuve vit a la console et a l'ecran de production. Le contrat
+    // porte la loi ; sans ce banc, une reecriture du contrat pourrait
+    // la faire tomber sans que rien ne rougisse.
+    expect(contrat, "la loi 177 : appliquer soi-meme").toContain("migration-supabase.ps1");
+    expect(contrat, "la loi 177 : l'etat AVANT d'abord").toContain("l'etat AVANT");
+    expect(contrat, "la loi 177 : a blanc d'abord").toContain("-DryRun");
   });
 
   it("⑯ le registre des constats existe, quatrieme registre du Greffier", () => {
