@@ -7,10 +7,18 @@
   "nicht_die_ursache": "le formulaire de connexion, lui, PART : mesure en production le 27.08, frappe et collage, POST /auth/v1/token puis 400 puis « E-Mail oder Passwort falsch. ». Le P0 du lot L209 est clos au registre (K-0002) — ne pas re-instruire cette piste.",
   "geste_qui_debloque": "node scripts/v10/oeil/fenetre-anmeldung.mjs — se connecter une fois, fermer la fenetre. Depuis le n°364 elle repond VERT (session nee) ou ROUGE (aucune session), avec son code de sortie.",
   "offene_frage": "Q19 — le coffre DPAPI de la v6 contre la doctrine v10 : qui entre les identifiants ? Le worker ne la tranche pas.",
-  "re_mesure": "2026-08-27 10:12 : RE-MESUREE, pas citee. Le profil V10 EXISTE desormais (cree a 09:48) et il ne porte AUCUNE session : SCHIRM --produktion --profil imprime « profil : session ABSENTE ». Quelqu un a donc ouvert la fenetre du geste unique et l a fermee sans connexion aboutie. Un profil present n est pas une session (n°364).",
-  "ce_qui_se_joue_quand_meme": "ce qui ne demande AUCUN identifiant. R01/A1 branche anonyme a ete joue et rendu vert le 27.08 (K-0007, K-0008) : l ecran refuse le lien profond /lohn et la table app_state refuse a anon la lecture, l INSERT, le PATCH et le DELETE. Avant de sortir sur le blocage, un tick cherche ce qui se joue sans la cle."
+  "re_mesure": "2026-08-27 (tick suivant) : RE-MESUREE, pas citee. SCHIRM --produktion --profil imprime toujours << profil : session ABSENTE >>. Le profil existe, il ne porte aucun jeton. Q19 reste sans reponse.",
+  "ce_qui_se_joue_quand_meme": "ce qui ne demande AUCUN identifiant. La branche anonyme de R01/A1 avait ete rendue verte sur app_state (K-0007, K-0008) ; elle a ete ELARGIE a toute la porte du reseau -- 62 tables, la route RPC, les portes Edge -- et elle a trouve le defaut n366 (K-0009) : anon garde les GRANT herites sur 61 tables, UPDATE et DELETE s y EXECUTENT. Lecon pour les prochains ticks : une branche declaree verte sur le couloir ou vivent les cles du dossier n est pas verte sur le territoire ; c est en sortant du couloir qu on trouve."
  },
  "revier_stand": {
-  "R01": "EN COURS. Joue et vert : A1 branche anonyme. Non joue : A2 a A15, les neuf TESTs du scenario, et les branches authentifiees de A1 (session requise). Verdict detaille : docs/AUTOPILOT/V10/DOSSIERS/R01.md, section V."
- }
+  "R01": "EN COURS. Joue et vert : A1 branche anonyme, ecran ET reseau entier (62 tables, RPC, portes Edge). Un defaut ouvert : n366, correction ecrite non appliquee (migration, tableau de bord). Non joue : A2 a A15, les neuf TESTs du scenario, et les branches AUTHENTIFIEES de A1 (session requise). Verdict detaille : docs/AUTOPILOT/V10/DOSSIERS/R01.md, section V."
+ },
+ "offene_korrekturen": [
+  {
+   "defekt": "n366",
+   "datei": "supabase/migrations/20260827120000_anon_grants_widerrufen.sql",
+   "geste": "l appliquer au tableau de bord Supabase (le moteur ecrit les migrations, il ne les applique pas)",
+   "kontrolle": "node scripts/v10/schirm/schirm.mjs --produktion --filtre netzwerk ; la mesure n366_etat doit passer de OUVERT a CLOS"
+  }
+ ]
 }

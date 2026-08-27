@@ -905,3 +905,78 @@ orphelines). Elle change la forme du scénario de ce dossier, et elle
 n'est pas à moi de router : elle est signalée ici pour que le prochain
 dossier instruit la porte.
 
+
+## 27.08.2026 · R01 — UNE BRANCHE VERTE SUR UN COULOIR, ET LE
+## TERRITOIRE AUTOUR QUI NE L'ÉTAIT PAS
+
+LA LEÇON, ET ELLE SE PAIE UNE FOIS. Le tick précédent avait joué la
+branche anonyme de A1 et l'avait rendue verte, avec raison : les huit
+clés de l'argent du Revier répondent 401, refus au GRANT, avant même la
+RLS. Le verdict était juste. Il était juste d'UNE table — parce que les
+huit clés vivent toutes dans `app_state`, et que `app_state` est la
+seule table que la migration du 07.08 a durcie. La rubrique A1 ne parle
+pourtant pas d'une clé : elle parle des DROITS DU LIEU. Et le lieu du
+Lohn ne tient pas dans `app_state` : les heures sont dans `schichten`,
+les hommes dans `mitarbeiter`, les coupures dans
+`kraftstoff_transaktionen`, les rôles dans `profiles`.
+
+En sortant du couloir où le dossier range ses clés, la même mesure, le
+même jour, le même instrument, a rendu autre chose : les 61 autres
+tables répondent 200. Et surtout — c'est là que le fait se retourne —
+le PATCH et le DELETE répondent **204**. Il a fallu s'arrêter sur ce
+nombre. 204 n'est pas un refus poli : c'est « exécuté, zéro ligne
+touchée ». Le filtre de la sonde ne pouvait désigner aucune ligne
+réelle, mais le VERBE est passé. `anon` détient bien SELECT, UPDATE et
+DELETE sur l'argent du Revier.
+
+CE QUI A RENDU LA MESURE CONCLUANTE, ET CE QUI L'AVAIT D'ABORD RATÉE.
+Le premier essai testait les verbes avec une colonne volontairement
+introuvable, pour être sûr de ne rien écrire. Il a rendu 400 partout —
+y compris sur `app_state`, dont on SAIT qu'elle refuse au GRANT. Le
+test ne discriminait rien : PostgREST résout la colonne avant de
+regarder le privilège. C'est le témoin de contrôle qui l'a dit, pas le
+raisonnement. La version qui conclut garde une colonne RÉELLE et une
+valeur impossible : le privilège peut alors parler, et zéro ligne peut
+être touchée. `app_state` répond 42501 là où les autres répondent 204,
+dans la même requête, au même moment — la différence ne peut plus être
+attribuée qu'au droit.
+
+LE DÉFAUT N'EST PAS UNE FUITE, ET LE DIRE AUTREMENT SERAIT MENTIR.
+Aucune donnée ne sort : les 61 tables rendent zéro ligne. Ce qui manque
+est la SECONDE serrure — celle que le projet s'était donnée pour
+doctrine et qu'il a écrite deux fois, verbatim : « anon : aucun accès
+aux tables v2 ». Les deux migrations tiennent parole dans ce qu'elles
+ÉCRIVENT ; leurs `grant` ne nomment jamais `anon`. Le trou est dans ce
+qu'elles ne DÉFONT pas : les GRANT par défaut de Supabase, que seule la
+migration du 07.08 avait vus — et retirés, pour une table. Famille
+(iv), le livre ment sur le monde ; et il ment d'autant plus tranquille-
+ment que la phrase qui ment est une phrase VRAIE ailleurs.
+
+CE QUE JE N'AI PAS JOUÉ, AVEC SON MOTIF. L'INSERT anonyme : c'est le
+seul verbe qu'aucun filtre ne rend inoffensif — il écrit ou il refuse.
+Le mesurer sur les tables vivantes des 69 reviendrait à déposer soi-même
+la ligne qu'on dénonce. Il attend la clé et un semis P-*. Et
+`push-dispatch` : seule porte Edge sans JWT, son mode d'échec n'est pas
+un code de statut mais un envoi Web Push sur les téléphones réels des
+69 ; le code DÉPLOYÉ n'est pas lisible d'ici, donc le mesurer se ferait
+sur eux. Les quatre autres portes Edge, elles, ont été mesurées : 401
+sans jeton, toutes.
+
+UNE RÉSERVE QUI RESTE OUVERTE, ET QU'IL NE FAUT PAS CONCLURE. « Zéro
+ligne rendue » ne distingue pas « la policy refuse » de « la table est
+vide ». Les tables v2 PEUVENT être vides tant que la production lit
+encore le KV (`app_config.read_from`). Si elles le sont, alors la RLS
+n'a jamais été éprouvée sur des données réelles, et le jour de la
+bascule elle deviendra la serrure unique — avec les GRANT grands
+ouverts derrière. La distinction exige une session. Elle est nommée
+pour ne pas être conclue à faux.
+
+LA SONDE NE ROUGIT PAS, ET C'EST UN CHOIX QUI SE JUSTIFIE. La
+correction est une migration ; le moteur écrit les migrations, il ne
+les applique pas. Une assertion rouge aurait fermé la Porte à tous les
+ticks suivants sur un défaut qu'aucun d'eux ne peut clore — « ne jamais
+tourner en rond ». Mais taire le manque derrière un vert serait le
+garde-fou qui cache le manque. La sonde MESURE donc la dette en clair,
+à chaque ronde, sous trois noms qui commencent par `n366_`, et
+`n366_etat` dira de lui-même le jour où elle est éteinte. Rien n'est
+asserté qui soit faux ; rien n'est caché qui soit vrai.
