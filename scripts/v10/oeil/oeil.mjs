@@ -20,7 +20,13 @@
 //       dans sa plus petite dimension (loi du pouce) ;
 //   L3  tout élément plus large que son cadre défile dans un ancêtre
 //       à overflow ; le corps de page, lui, ne défile jamais (voir L1) ;
-//   L4  zéro erreur console au rendu.
+//   L4  zéro erreur console au rendu ;
+//   L5  la palette (concept 5.3) : aucune couleur rendue qui n'existe
+//       dans AUCUNE source de style de l'app — l'état inventé localement ;
+//   L6  le contraste (concept 5.3) : le texte se lit au soleil — 4.5:1,
+//       3:1 pour le grand texte (WCAG), dans les deux thèmes. Le texte
+//       posé sur image ou vidéo est compté à part (mesure impossible
+//       sans compositing), jamais passé sous silence.
 //
 //  Le RÉFÉRENTIEL : les captures vivent hors du dépôt
 //  (%LOCALAPPDATA%\JosanV10\referenz), le dépôt ne porte que le manifeste
@@ -63,6 +69,38 @@ const RAPPORT = join(repo, "docs", "AUTOPILOT", "V10", "OEIL-LETZTER-LAUF.json")
 for (const d of [REFERENZ, AKTUELL, dirname(MANIFEST)]) mkdirSync(d, { recursive: true });
 
 const ECRANS = JSON.parse(readFileSync(join(ici, "ecrans.json"), "utf8"));
+
+// ---------- L5 : la palette, extraite des sources de style ----------
+// La palette n'est pas un idéal décrété : c'est l'ensemble des couleurs
+// que l'app SE DONNE dans ses sources (styles.js, AuthGate, index.html).
+// La loi attrape ce qui apparaît à l'écran sans exister dans AUCUNE
+// source : un état de bouton inventé localement, une couleur du
+// navigateur jamais choisie. Les dégradés (backgroundImage) ne sont pas
+// mesurés en v1, et c'est dit.
+function paletteDesSources() {
+  const sources = ["src/styles.js", "src/AuthGate.jsx", "index.html"];
+  const triples = new Set();
+  const hex = (h) => {
+    if (h.length === 4) h = "#" + [...h.slice(1)].map((c) => c + c).join("");
+    const n = parseInt(h.slice(1), 16);
+    triples.add(`${(n >> 16) & 255},${(n >> 8) & 255},${n & 255}`);
+  };
+  for (const p of sources) {
+    const chemin = join(repo, p);
+    if (!existsSync(chemin)) continue;
+    const s = readFileSync(chemin, "utf8");
+    for (const m of s.match(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g) || []) hex(m.toLowerCase());
+    for (const m of s.match(/rgba?\(\s*\d+\s*,\s*\d+\s*,\s*\d+/g) || []) {
+      const [r, g, b] = m.match(/\d+/g);
+      triples.add(`${r},${g},${b}`);
+    }
+  }
+  // Les ancres du navigateur que personne ne déclare mais que tout style
+  // hérite : le blanc, le noir, le transparent composé.
+  triples.add("255,255,255"); triples.add("0,0,0");
+  return triples;
+}
+const PALETTE = paletteDesSources();
 const LARGEURS = [
   { nom: "handy", largeur: 375, hauteur: 812, mobile: true },
   { nom: "tablette", largeur: 768, hauteur: 1024, mobile: false },
@@ -125,7 +163,75 @@ const MESURE_LOIS = (estMobile) => `(() => {
     if (!cadre) L3.fautifs.push({ balise: e.tagName.toLowerCase(), classe: String(e.className).slice(0, 60) });
   }
   L3.verdict = L3.fautifs.length === 0;
-  return { L1, L2, L3 };
+
+  // L5 — les couleurs RENDUES, avec un exemple porteur par couleur.
+  const analyse = (txt) => {
+    const m = String(txt).match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)(?:,\\s*([0-9.]+))?\\)/);
+    if (!m) return null;
+    const a = m[4] === undefined ? 1 : parseFloat(m[4]);
+    return { r: +m[1], g: +m[2], b: +m[3], a };
+  };
+  const couleurs = new Map();
+  const tous = visibles("*").slice(0, 2500);
+  for (const e of tous) {
+    const s = getComputedStyle(e);
+    for (const prop of ["color", "backgroundColor", "borderTopColor", "borderBottomColor", "borderLeftColor", "borderRightColor"]) {
+      const c = analyse(s[prop]);
+      if (!c || c.a < 0.02) continue;
+      const cle = c.r + "," + c.g + "," + c.b;
+      if (!couleurs.has(cle)) couleurs.set(cle, {
+        balise: e.tagName.toLowerCase(),
+        classe: String(e.className).slice(0, 40), prop,
+      });
+    }
+  }
+  const L5 = [...couleurs.entries()].map(([triple, ex]) => ({ triple, ...ex }));
+
+  // L6 — le contraste du texte contre son fond OPAQUE le plus proche.
+  // Sur image ou vidéo, la mesure est impossible sans compositing : ces
+  // textes sont COMPTÉS (sansFond), jamais tus.
+  const lum = (r, g, b) => {
+    const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  };
+  const fondDe = (e) => {
+    let a = e;
+    while (a && a !== document.documentElement) {
+      const c = analyse(getComputedStyle(a).backgroundColor);
+      if (c && c.a >= 0.99) return c;
+      const st = getComputedStyle(a);
+      if (st.backgroundImage && st.backgroundImage !== "none") return null;
+      a = a.parentElement;
+    }
+    return null;
+  };
+  let L6 = { fautifs: [], sansFond: 0 };
+  for (const e of tous) {
+    const texteRes = [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join("").trim();
+    if (!texteRes) continue;
+    // Un emoji est un glyphe COULEUR : la propriété color ne le teint pas,
+    // le contraste ne s'y mesure pas (calibrage du 27.08 : l'œil 👁 rendait
+    // un ratio de 1.14 qui n'existait pas). Sans lettre ni chiffre, on passe.
+    if (!/[A-Za-z0-9\\u00C0-\\u024F\\u0400-\\u04FF]/.test(texteRes)) continue;
+    const s = getComputedStyle(e);
+    const fg = analyse(s.color);
+    if (!fg || fg.a < 0.05) continue;
+    const bg = fondDe(e);
+    if (!bg) { L6.sansFond += 1; continue; }
+    // texte semi-transparent : composé sur son fond avant la mesure.
+    const r = fg.r * fg.a + bg.r * (1 - fg.a), g = fg.g * fg.a + bg.g * (1 - fg.a), b = fg.b * fg.a + bg.b * (1 - fg.a);
+    const l1 = lum(r, g, b), l2 = lum(bg.r, bg.g, bg.b);
+    const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    const px = parseFloat(s.fontSize) || 16;
+    const gras = parseInt(s.fontWeight, 10) >= 700;
+    const seuil = px >= 24 || (px >= 18.66 && gras) ? 3.0 : 4.5;
+    if (ratio < seuil) L6.fautifs.push({
+      balise: e.tagName.toLowerCase(),
+      texte: (e.innerText || "").trim().slice(0, 40),
+      ratio: Math.round(ratio * 100) / 100, seuil,
+    });
+  }
+  return { L1, L2, L3, L5, L6 };
 })()`;
 
 // ---------- la matrice ----------
@@ -227,17 +333,27 @@ async function jouer() {
         // deploiement qui le corrige. Elle ne rougit que sur du NEUF, et
         // la base fond a chaque re-approbation apres correction.
         const signature = (f) => `${f.balise}|${f.texte}`;
+        // L5 : la couleur elle-meme est la signature. L6 : l'element et
+        // son texte (le ratio bouge au pixel pres, jamais l'identite).
+        const sigL5 = (f) => f.triple;
+        const sigL6 = (f) => `${f.balise}|${f.texte}`;
+        const horsPalette = lois.L5.filter((f) => !PALETTE.has(f.triple));
         // Pendant une approbation, les fautifs courants SONT la base :
         // zero neuf par definition, tout passe en herite (et en file).
         const basisAncien = APPROUVER
-          ? { L2: lois.L2.fautifs.map((f) => `${f.balise}|${f.texte}`), L3: lois.L3.fautifs.map((f) => `${f.balise}|${f.texte}`) }
-          : ((reference && reference.basis) || { L2: [], L3: [] });
+          ? { L2: lois.L2.fautifs.map(signature), L3: lois.L3.fautifs.map(signature),
+              L5: horsPalette.map(sigL5), L6: lois.L6.fautifs.map(sigL6) }
+          : ((reference && reference.basis) || {});
+        for (const k of ["L2", "L3", "L5", "L6"]) if (!basisAncien[k]) basisAncien[k] = [];
         const l2Neufs = lois.L2.fautifs.filter((f) => !basisAncien.L2.includes(signature(f)));
         const l3Neufs = lois.L3.fautifs.filter((f) => !basisAncien.L3.includes(signature(f)));
+        const l5Neufs = horsPalette.filter((f) => !basisAncien.L5.includes(sigL5(f)));
+        const l6Neufs = lois.L6.fautifs.filter((f) => !basisAncien.L6.includes(sigL6(f)));
 
         manifesteNeuf.cellules[cle] = APPROUVER
-          ? { empreinte, basis: { L2: lois.L2.fautifs.map(signature), L3: lois.L3.fautifs.map(signature) } }
-          : (reference || { empreinte, basis: { L2: [], L3: [] } });
+          ? { empreinte, basis: { L2: lois.L2.fautifs.map(signature), L3: lois.L3.fautifs.map(signature),
+              L5: horsPalette.map(sigL5), L6: lois.L6.fautifs.map(sigL6) } }
+          : (reference || { empreinte, basis: { L2: [], L3: [], L5: [], L6: [] } });
         if (APPROUVER) copyFileSync(png, join(REFERENZ, `${cle}.png`));
 
         const verdicts = {
@@ -245,8 +361,11 @@ async function jouer() {
           L2: l2Neufs.length === 0, L2_herites: lois.L2.fautifs.length - l2Neufs.length,
           L3: l3Neufs.length === 0, L3_herites: lois.L3.fautifs.length - l3Neufs.length,
           L4: L4.verdict,
+          L5: l5Neufs.length === 0, L5_herites: horsPalette.length - l5Neufs.length,
+          L6: l6Neufs.length === 0, L6_herites: lois.L6.fautifs.length - l6Neufs.length,
         };
-        const rouge = !verdicts.L1 || !verdicts.L2 || !verdicts.L3 || !verdicts.L4 || pixelsIdentiques === false;
+        const rouge = !verdicts.L1 || !verdicts.L2 || !verdicts.L3 || !verdicts.L4
+          || !verdicts.L5 || !verdicts.L6 || pixelsIdentiques === false;
         if (rouge) rapport.verdict = "ROUGE";
         rapport.cellules.push({
           cle, verdicts,
@@ -255,13 +374,18 @@ async function jouer() {
           details: {
             L2_fautifs: lois.L2.fautifs.slice(0, 15), L2_nombre: lois.L2.fautifs.length,
             L3_fautifs: lois.L3.fautifs.slice(0, 10), L4_erreurs: L4.erreurs,
+            L5_hors_palette: horsPalette.slice(0, 12), L5_nombre: horsPalette.length,
+            L6_fautifs: lois.L6.fautifs.slice(0, 12), L6_nombre: lois.L6.fautifs.length,
+            L6_sans_fond: lois.L6.sansFond,
             // l.8 ② — informatif : nomme le 404 fantôme quand il se montre.
             http: httpFehler.slice(0, 8),
           },
         });
         const etat = rouge ? "ROUGE" : "vert";
         const l2txt = verdicts.L2 ? (verdicts.L2_herites ? `ok (${verdicts.L2_herites} herites en file)` : "ok") : `${l2Neufs.length} NEUFS<44px`;
-        console.log(`  ${etat.padEnd(5)} ${cle}  L1:${verdicts.L1 ? "ok" : "NON"} L2:${l2txt} L3:${verdicts.L3 ? "ok" : "NEUFS"} L4:${verdicts.L4 ? "ok" : "erreurs"} pixels:${rapport.cellules.at(-1).pixels}`);
+        const l5txt = verdicts.L5 ? (verdicts.L5_herites ? `ok (${verdicts.L5_herites} herites)` : "ok") : `${l5Neufs.length} NEUFS`;
+        const l6txt = verdicts.L6 ? (verdicts.L6_herites ? `ok (${verdicts.L6_herites} herites)` : "ok") : `${l6Neufs.length} NEUFS`;
+        console.log(`  ${etat.padEnd(5)} ${cle}  L1:${verdicts.L1 ? "ok" : "NON"} L2:${l2txt} L3:${verdicts.L3 ? "ok" : "NEUFS"} L4:${verdicts.L4 ? "ok" : "erreurs"} L5:${l5txt} L6:${l6txt} pixels:${rapport.cellules.at(-1).pixels}`);
       }
     }
   }

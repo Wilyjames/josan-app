@@ -427,3 +427,42 @@ parallele ; la Porte avant chaque commit qui touche du code livre ;
 le Wortlaut en lecture seule ; les documents rediges sans tirets ;
 les decisions de doctrine (chapitre 15) restent posees sans urgence.
 
+## 27.08.2026, suite : LA PHASE A EST COMPLETE — ROUTEUR, LOIS DU DESIGN,
+## VOLET MOBILE
+
+Piece A6, le routeur de modeles. VIVANT, banc 7/7. Bibliotheque pure
+(scripts/v10/routeur/routeur.mjs) : trois routes, la carte des outils
+locaux qui fait foi (le banc prouve fichier par fichier qu'aucune route
+ne mene au vide), et la regle du doute gravee : un art inconnu MONTE au
+modele lourd, jamais ne descend — sous-payer un jugement coute un
+defaut, c'est le seul interdit. Le routeur ne lance rien : la maniere
+dont le moteur le consommera appartient au concept commun avec Wilfrid.
+
+Piece A7, les lois du design a l'Oeil (concept 5.3). VIVANTES, stables.
+L5, la palette : l'app se donne 427 couleurs dans ses sources (styles,
+AuthGate, index) ; la loi attrape ce qui apparait a l'ecran sans exister
+dans AUCUNE source — l'etat invente localement. Mesure : ZERO couleur
+hors palette sur les six cellules, l'app est disciplinee. L6, le
+contraste : 4.5 pour 1 (3 pour 1 en grand texte), le texte sur image ou
+video compte a part (sansFond, jamais tu). Calibrage paye : l'emoji de
+l'oeil du mot de passe rendait un ratio de 1.14 qui n'existait pas — un
+glyphe couleur ignore la propriete color, l'instrument passe desormais
+tout texte sans lettre ni chiffre. VERT stable sur deux laufs, integre a
+la Porte (P4) qui a redéploye derriere.
+
+Piece A8, le volet mobile (concept 5.5), version 1. VIVANT, vert du
+premier coup : M1 le Service Worker s'enregistre, devient actif et
+repond son empreinte de build sur son canal de diagnostic (C-76hXOC) ;
+M2 la coquille demarre HORS LIGNE depuis le cache KERN ; M3 le retour en
+ligne recharge du frais ; M4 la taille du paquet est consignee comme
+etalon : 10,9 Mo dont 8,8 de code et 2,1 de medias — le budget dur
+viendra d'une decision, jamais d'une invention. Ce que la v1 ne prouve
+pas est ecrit dans le rapport : les gestes vitaux attendent la session
+du profil v10, le clavier virtuel et la camera n'existent qu'a
+l'appareil reel.
+
+Les familles (iv), (v), (vi) du chapitre 12 n'ont pas de balayage
+propre : elles naitront des organes de la phase D et vivront dans leurs
+registres. Prochaine piece : le Greffier v2 (phase B), puis la
+Sentinelle.
+
