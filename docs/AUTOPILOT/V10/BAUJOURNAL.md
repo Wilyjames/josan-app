@@ -1796,3 +1796,58 @@ terminal (trace complete encore lisible, bandeau silencieux) -- sans
 quoi chaque rejeu aurait empile un second cas identique sous le meme
 marqueur, et la lecture par "includes(marqueur)" serait devenue
 ambigue entre plusieurs cartes.
+
+---
+
+## 27.08 (soir), R01 TEST 50 -- une Schicht normale n'est pas un Ausfall :
+elle attend sa confirmation avant d'entrer dans la paie
+
+TEST 50 (BUEROLOHN ET DOUBLE APPARTENANCE) joue et vert, 18/18, trois fois
+de suite. Le semis a coute plus cher que prevu, et la raison merite d'etre
+ecrite pour le prochain worker qui posera un Einsatz de test.
+
+LE PIEGE : poser un Einsatz Baustelle "normal" (pas un Ausfallschicht) sur
+le Wochenplan, puis aller lire le Nachweis -- la ligne n'y est PAS. Le hint
+d'ecran le dit pourtant en toutes lettres ("Storniert, geloescht oder nicht
+bestaetigt: erscheint hier nie", deja cite par TEST 49) mais TEST 49 ne l'a
+jamais traverse : ses DEUX Einsatze etaient des Ausfallschicht (bezahlt et
+unbezahlt), decides unilateralement par l'Einsatzleitung, et statusWirkung
+(lib/lohn.js) leur donne zaehlt/lohn sans jamais consulter une confirmation.
+Une Schicht ORDINAIRE, elle, reste un PLAN tant que personne n'a confirme
+qu'elle a eu lieu -- la paie ne lit que l'IST, jamais le PLAN seul. Un
+Mitarbeiter de test P-* n'a personne pour se connecter et repondre "j'y
+etais" : la confirmation doit se faire STELLVERTRETEND, par l'Einsatzleitung
+(roles.js: bestaetigung standard = master/chefin/einsatzleiter), via
+Bestaetigungen -> "Rueckmeldung erfassen" (motif obligatoire des que la
+Schicht est passee) -> "Validieren & uebernehmen" (deux etapes : la
+Rueckmeldung d'abord "en attente de validation", puis la validation qui la
+fait vraiment compter). Sans ce detour, une sonde qui pose un Einsatz de
+test et va aussitot lire le Nachweis conclura a tort que l'Einsatz "n'a pas
+ete pris en compte" -- ce n'est pas un defaut de l'app, c'est le circuit
+Plan/Ist qui fonctionne comme prevu et qu'aucun test anterieur de ce Revier
+n'avait encore traverse.
+
+LA RETENUE POUR LA SERIE : Ausfallschicht (bezahlt/unbezahlt) court-circuite
+la Bestaetigung par nature (une decision de gestion, pas un fait a
+confirmer) ; toute AUTRE Schicht semee pour un test ne compte dans la paie
+qu'apres son aller-retour par Bestaetigungen -- a prevoir DANS le budget du
+semis, pas comme un depannage decouvert en cours de route.
+
+LE REUS DU SLOT PLUTOT QUE LA CREATION : la Baustelle P-R01-AUSFALLTEST
+(TEST 49) portait encore, sur le Wochenplan de production, une carte de
+brouillon "(offen)" du lundi 24.08 -- un slot "100 SI" ouvert mais sans
+Mitarbeiter, laisse par les tatonnements de TEST 49 et note a l'epoque
+comme "non supprimee, prudence" (le seul bouton de suppression trouve
+efface la Baustelle ENTIERE sur ses cinq jours). Plutot que de creer une
+troisieme Baustelle P-R01-*, ce tick a REMPLI ce slot existant (nom
+P-R01-BUERO, statut laisse a "-- Status --" = compte normalement, cf
+statusWirkung) : une des trois cartes de brouillon signalees le 27.08
+apres-midi est donc refermee, sans avoir jamais touche le bouton de
+suppression risque.
+
+SEMIS RESTANT (P-R01-*, aucun Mitarbeiter reel, aucune Baustelle reelle) :
+Einsatz P-R01-BUERO, Mo 24.08.2026 07:00-15:00, 100 SI, P-R01-AUSFALLTEST,
+confirme stellvertretend ; jour Buero P-R01-BUERO, Di 25.08.2026, 5h ;
+Urlaub P-R01-BUERO, Mi 26.08.2026 (genehmigt par Geschaeftsfuhrung). Le
+jour Buero du 21.12.2026 (TEST 45) n'est pas touche : deux mois distincts,
+memes semis vivants tous les deux.

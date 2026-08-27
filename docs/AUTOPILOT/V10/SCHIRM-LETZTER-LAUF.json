@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-08-27T17:33:05.541Z",
+  "joue_le": "2026-08-27T18:05:06.419Z",
   "base": "https://josan-cockpit.de",
   "mode": "PRODUKTION",
   "sondes": [
@@ -156,6 +156,15 @@
     {
       "nom": "lohn-ausfallschicht",
       "origine": "R01 · TEST 49 (AUSFALLSCHICHT DANS LE LOHN)",
+      "verdict": "UEBERSPRUNGEN",
+      "assertions": [],
+      "mesures": {},
+      "console_erreurs": [],
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+    },
+    {
+      "nom": "lohn-buerolohn-doppelzugehoerigkeit",
+      "origine": "R01 · TEST 50 (BÜROLOHN ET DOUBLE APPARTENANCE)",
       "verdict": "UEBERSPRUNGEN",
       "assertions": [],
       "mesures": {},
