@@ -1,10 +1,10 @@
 {
-  "joue_le": "2026-08-27T19:21:53.660Z",
+  "joue_le": "2026-08-27T19:36:59.545Z",
   "base": "https://josan-cockpit.de",
   "mode": "PRODUKTION",
   "sondes": [
     {
-      "nom": "lohn-bord-mois-vide-taux-null",
+      "nom": "lohn-bord-mois-un-jour",
       "origine": "R01 · A5 (LES BORDS)",
       "verdict": "VERT",
       "assertions": [
@@ -18,67 +18,207 @@
         },
         {
           "ok": true,
-          "phrase": "P-R01-TZ80-OHNE-Z : le mois courant du Nachweis est bien 2026-08 (lu: 2026-08)"
+          "phrase": "P-R01-TZ80-OHNE-Z porte au moins un mois futur avec données (lu: [\"2027-02\",\"2027-01\",\"2026-12\"])"
         },
         {
           "ok": true,
-          "phrase": "P-R01-TZ80-OHNE-Z, mois vide : le panneau Lohnkosten se rend et Lohnkosten-Gesamt = 0,00 € — lu \"0,00 €\""
+          "phrase": "le sélecteur de mois accepte 2027-02 (option présente et sélectionnable)"
         },
         {
           "ok": true,
-          "phrase": "aucune ligne du panneau Lohnkosten ne porte NaN ni undefined"
+          "phrase": "le sélecteur de mois accepte 2027-01 (option présente et sélectionnable)"
         },
         {
           "ok": true,
-          "phrase": "la section STUNDENLÖHNE JE MITARBEITER & FUNKTION est rendue"
+          "phrase": "le sélecteur de mois accepte 2026-12 (option présente et sélectionnable)"
         },
         {
           "ok": true,
-          "phrase": "le code 100 existe dans l'en-tête"
+          "phrase": "2027-02 (listé par le sélecteur, jamais confirmé) : zéro ligne journalière — pas le bord cherché, mais mesuré tel quel (lu: 0)"
         },
         {
           "ok": true,
-          "phrase": "LE BORD : « 0 » reste « 0 » à l'écran après écriture/rechargement du calcul — PAS un retour au placeholder hérité (lu valeur=\"0\", placeholder=\"·\")"
+          "phrase": "2027-02 : Lohnkosten-Gesamt = 0,00 € sans NaN ni undefined (lu gesamt=\"0,00 €\")"
         },
         {
           "ok": true,
-          "phrase": "le placeholder n'a pas remplacé la valeur écrite (lu placeholder=\"·\")"
+          "phrase": "2027-01 (listé par le sélecteur, jamais confirmé) : zéro ligne journalière — pas le bord cherché, mais mesuré tel quel (lu: 0)"
+        },
+        {
+          "ok": true,
+          "phrase": "2027-01 : Lohnkosten-Gesamt = 0,00 € sans NaN ni undefined (lu gesamt=\"0,00 €\")"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-12 (listé par le sélecteur, jamais confirmé) : zéro ligne journalière — pas le bord cherché, mais mesuré tel quel (lu: 0)"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-12 : Lohnkosten-Gesamt = 0,00 € sans NaN ni undefined (lu gesamt=\"0,00 €\")"
+        },
+        {
+          "ok": true,
+          "phrase": "après les trois mois brouillon, le sélecteur revient sans erreur au mois courant (2026-08)"
+        },
+        {
+          "ok": true,
+          "phrase": "le mois courant relu est bien 2026-08 (lu: 2026-08)"
         }
       ],
       "mesures": {
-        "mois_vide_etat": {
-          "monatCourant": "2026-08",
-          "options": [
-            "2027-02",
-            "2027-01",
-            "2026-12",
-            "2026-08"
-          ],
-          "gesamt": "0,00 €",
-          "lignes": [
-            "Grundlohn",
-            "UEZ – 25 %",
-            "NZ – 25 %",
-            "SZ – 50 %",
-            "FZ – 125 %",
-            "Lohnkosten-Std. + Zulagen",
-            "Lohnkosten-VMA",
-            "Lohnkosten-Gesamt"
-          ]
+        "mois_un_jour_options": [
+          "2027-02",
+          "2027-01",
+          "2026-12",
+          "2026-08"
+        ],
+        "mois_un_jour_par_mois": {
+          "2027-02": {
+            "gesamt": "0,00 €",
+            "journalierNbLignes": 0,
+            "toutesTables": [
+              [
+                "100 SI",
+                "150 SA",
+                "175 SA W",
+                "200 ARB",
+                "225 ARB W",
+                "250 BE",
+                "275 MO LF",
+                "300 SAS",
+                "325 BÜP",
+                "350 HBÜP",
+                "375 HIB",
+                "400 ATWS B",
+                "425 WS HFE",
+                "UP",
+                "KRANK",
+                "URLAUB",
+                "FEIERTAG",
+                "BÜRO"
+              ],
+              [
+                "TAG",
+                "DATUM",
+                "ALS",
+                "VON",
+                "BIS",
+                "PAUSE",
+                "STD.",
+                "ÜZ",
+                "NZ",
+                "SZ",
+                "FZ",
+                "BAUSTELLE",
+                "VMA"
+              ],
+              [
+                "FUNKTION",
+                "TOTAL (H)",
+                "MENGE (€)",
+                "SUMME"
+              ],
+              []
+            ]
+          },
+          "2027-01": {
+            "gesamt": "0,00 €",
+            "journalierNbLignes": 0,
+            "toutesTables": [
+              [
+                "100 SI",
+                "150 SA",
+                "175 SA W",
+                "200 ARB",
+                "225 ARB W",
+                "250 BE",
+                "275 MO LF",
+                "300 SAS",
+                "325 BÜP",
+                "350 HBÜP",
+                "375 HIB",
+                "400 ATWS B",
+                "425 WS HFE",
+                "UP",
+                "KRANK",
+                "URLAUB",
+                "FEIERTAG",
+                "BÜRO"
+              ],
+              [
+                "TAG",
+                "DATUM",
+                "ALS",
+                "VON",
+                "BIS",
+                "PAUSE",
+                "STD.",
+                "ÜZ",
+                "NZ",
+                "SZ",
+                "FZ",
+                "BAUSTELLE",
+                "VMA"
+              ],
+              [
+                "FUNKTION",
+                "TOTAL (H)",
+                "MENGE (€)",
+                "SUMME"
+              ],
+              []
+            ]
+          },
+          "2026-12": {
+            "gesamt": "0,00 €",
+            "journalierNbLignes": 0,
+            "toutesTables": [
+              [
+                "100 SI",
+                "150 SA",
+                "175 SA W",
+                "200 ARB",
+                "225 ARB W",
+                "250 BE",
+                "275 MO LF",
+                "300 SAS",
+                "325 BÜP",
+                "350 HBÜP",
+                "375 HIB",
+                "400 ATWS B",
+                "425 WS HFE",
+                "UP",
+                "KRANK",
+                "URLAUB",
+                "FEIERTAG",
+                "BÜRO"
+              ],
+              [
+                "TAG",
+                "DATUM",
+                "ALS",
+                "VON",
+                "BIS",
+                "PAUSE",
+                "STD.",
+                "ÜZ",
+                "NZ",
+                "SZ",
+                "FZ",
+                "BAUSTELLE",
+                "VMA"
+              ],
+              [
+                "FUNKTION",
+                "TOTAL (H)",
+                "MENGE (€)",
+                "SUMME"
+              ],
+              []
+            ]
+          }
         },
-        "taux_zero_avant": {
-          "idx": 0,
-          "std": "19",
-          "valeur": "0",
-          "placeholder": "·"
-        },
-        "taux_zero_deja_pose": true,
-        "taux_zero_apres": {
-          "idx": 0,
-          "std": "19",
-          "valeur": "0",
-          "placeholder": "·"
-        }
+        "mois_un_jour_trouve": false
       },
       "console_erreurs": []
     }

@@ -2031,3 +2031,50 @@ n'affirme plus « aucune donnée nulle part » mais lit le mois COURANT
 et prouve seulement CE bord-là : Lohnkosten-Gesamt = 0,00 €, aucune
 ligne NaN/undefined. Rejouée deux fois de suite en PRODUKTION après
 correction : VERT, VERT (9/9 les deux fois).
+
+## 27.08 soir (suite) — A5 (LES BORDS), R01 : le sélecteur de mois ment sur ce qu'il liste, deux fois la même leçon
+
+Tentative sur le dernier bord ouvert d'A5, « mois à un seul jour ».
+Hypothèse de départ : les trois mois futurs non documentés sur
+P-R01-TZ80-OHNE-Z (2026-12, 2027-01, 2027-02, déjà repérés par la sonde
+précédente comme « origine antérieure, non documentée ») contiendraient
+peut-être, par hasard, un mois avec une seule journée — ce qui aurait
+fermé le bord par LECTURE, sans rien semer de neuf.
+
+Sonde neuve et committée
+(scripts/v10/schirm/proben/lohn-bord-mois-un-jour.schirm.mjs). Premier
+lauf : ROUGE, `journalierNbLignes: null` sur les trois mois — le
+sélecteur de la table journalière (repéré par l'en-tête « Tag ») ne
+trouvait rien. Cause : le CSS applique `text-transform:uppercase` aux
+`thead th`, et `innerText` reflète le RENDU (« TAG »), pas le texte
+source JSX (« Tag ») — comparaison corrigée en insensible à la casse.
+MÊME FAMILLE DE LEÇON que le badge `wchip` du TEST 46 (l'écran affiche
+autre chose que ce que le code source écrit littéralement) : lire le
+DOM rendu, jamais le texte qu'on suppose y être.
+
+Une fois le sélecteur corrigé, le VRAI fait est apparu, et il renversait
+l'hypothèse : les trois mois portent bien une entrée dans le
+SÉLECTEUR de mois (qui lit le Wochenplan), mais ZÉRO ligne dans le
+tableau JOURNALIER du Nachweis (qui n'affiche que le confirmé — TEST 49,
+« nicht bestätigt: erscheint hier nie ») — Lohnkosten-Gesamt = 0,00 €
+sur les trois, indiscernable d'un mois vide. Ce sont très probablement
+des Einsätze brouillon (offen) jamais confirmés, posés avant le début
+officiel de la campagne. AUCUN DÉFAUT : c'est exactement le comportement
+que TEST 49 a déjà prouvé et clos — mais ce n'est pas non plus le bord
+« mois à un seul jour ».
+
+LA SONDE A ÉTÉ RÉÉCRITE POUR DIRE CE QUI EST VRAI, PAS CE QUI ÉTAIT
+SUPPOSÉ : elle prouve désormais que ces trois mois « listés mais jamais
+confirmés » se rendent sans casse (pas de NaN, pas de ligne fantôme,
+0,00 € comme un mois vide) et que le sélecteur reste fonctionnel après
+les avoir traversés. Rejouée deux fois de suite en PRODUKTION : VERT,
+VERT (14/14 les deux fois).
+
+LE BORD « MOIS À UN SEUL JOUR » RESTE OUVERT : aucun compte P-R01-*
+n'en porte un aujourd'hui. Le fermer exige de semer un Einsatz réel puis
+de le CONFIRMER (Bestätigungen → Rückmeldung erfassen, comme TEST 50)
+sur un mois neuf — un geste à plusieurs écrans que ce tick n'a pas eu le
+temps de jouer avant l'expiration du jeton de session (Wortlaut 181).
+« Casse des décimales à la saisie des taux » reste également ouvert,
+inchangé depuis le tick précédent (contrainte du navigateur sur un
+input type=number, à rejouer avec un intercepteur dédié).
