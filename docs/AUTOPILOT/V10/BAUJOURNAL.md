@@ -362,3 +362,63 @@ dossiers sont rediges, le garde de complétude est vert a 478 sur 478, et
 la pre-phase est vide. Aucun Revier n'a encore ete joue. Le seul vrai
 blocage est la connexion unique de Wilfrid au profil de l'Oeil, sans
 laquelle aucun verdict d'ecran authentifie n'existe.
+
+## 27.08.2026 : LE CHANTIER DE LA CONSTRUCTION TOTALE EST OUVERT, ORDONNE
+
+Deux ordres de Wilfrid, verbatim : « les tests doivent se faire dans le
+system pas ici » puis « non attention construit dabord totalement la v10
+totalement » et « tu ne dois pas copier completement le system de la
+v6...meme le system de la v6 doit etre update ». Lecture executoire : la
+Campagne Zero ne se joue pas dans cette conversation ; elle attendra que
+les NEUF organes existent ET que le systeme d'execution v10 soit
+construit, ce systeme etant une RECONSTRUCTION, pas une copie : les onze
+pannes mesurees de la v6 restent des acquis, l'architecture change (le
+Greffier instruit a zero token, le routeur classe avant de payer, le
+worker recoit un dossier prepare, la nuit appartient aux programmes
+locaux).
+
+L'ordre du chantier, du concept vers le code, chaque piece avec son banc
+et sa preuve avant d'etre declaree vivante :
+
+Phase A, reste. Piece A6 : le routeur de modeles (4.4). Piece A7 : les
+lois du design a l'Oeil (5.3, palette extraite et verifiee par cellule).
+Piece A8 : le paquet mobile v1 (5.5, profil mobile emule sur l'ecran
+public ; l'appareil reel est un jalon). Les familles (iv), (v), (vi) du
+chapitre 12 n'ont pas de balayage propre : elles NAISSENT des organes
+(Confronteur, Vigile, Juge) et vivent dans leurs registres.
+
+Phase B, reste. Piece B3 : le Greffier v2 (6.2) : les quatre registres
+nouveaux (derives, journal de Voraussicht, livre des jugements, le
+referentiel de l'Oeil existant deja en manifeste), l'instruction des
+dossiers de Reviere, la propagation des consequences d'une decision par
+le graphe d'impact. Piece B4 : la Sentinelle (6.3) : les invariants en
+vivant dans l'app, journal de constats append only, temoin jamais acteur.
+
+Phase C. Piece C1 : le Wortlaut compile (7.1), la couverture calculee
+regle par regle, generee et committee. Piece C2 : le lignage des chiffres
+(7.2), a l'etat des lieux d'abord : ce que la campagne a deja pose, puis
+la surface exemplaire. Piece C3 : les questions chiffrees (7.3), le
+format et le harnais de simulation.
+
+Phase D, dans l'ordre du concept. Piece D1 : le Confronteur (8), le
+Beweisalter calcule, la tournee, le registre des derives ; les frequences
+de la Beweisrunde appartiennent a Wilfrid (15). Piece D2 : le Vigile (9),
+le futur joue sur le vrai moteur, la Morgenlage ; horizon et
+destinataires appartiennent a Wilfrid (15). Piece D3 : le Juge (10.1),
+le proces des decisions, le livre des jugements ; jamais d'amendement.
+Piece D4 : l'Executeur borne (10.2), le cadre qui refuse tout tant que
+la liste blanche de Wilfrid est vide, les interdits definitifs graves
+dans le code.
+
+Le SYSTEME v10, construit mais PAS lance (STOP reste pose). Piece S1 :
+le Nachtlauf, la nuit des programmes locaux a zero token. Piece S2 : le
+contrat de worker v10 (PROMPT-V10), court, le dossier instruit portant
+le detail. Piece S3 : le Tagesdienst, superviseur seriel reecrit,
+heritant nommement des onze parades de la v6 sans en copier le corps.
+Son installation et son premier lancement sont un geste de Wilfrid.
+
+Regles du chantier, inchangees : serie stricte, aucun agent, aucun
+parallele ; la Porte avant chaque commit qui touche du code livre ;
+le Wortlaut en lecture seule ; les documents rediges sans tirets ;
+les decisions de doctrine (chapitre 15) restent posees sans urgence.
+
