@@ -1,8 +1,275 @@
 {
-  "joue_le": "2026-08-27T08:37:17.672Z",
+  "joue_le": "2026-08-27T09:09:56.432Z",
   "base": "https://josan-cockpit.de",
   "mode": "PRODUKTION",
   "sondes": [
+    {
+      "nom": "anmeldung-formular",
+      "origine": "P0 du lot L209 (22.08) re-mesuré le 27.08 · n°364",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "un seul formulaire de connexion, non ambigu (lu: 1)"
+        },
+        {
+          "ok": true,
+          "phrase": "un champ E-Mail et un champ Passwort"
+        },
+        {
+          "ok": true,
+          "phrase": "le formulaire porte son bouton de soumission (lu: Anmelden)"
+        },
+        {
+          "ok": true,
+          "phrase": "le bouton de soumission n'est pas désactivé à l'arrivée"
+        },
+        {
+          "ok": true,
+          "phrase": "les onglets Mitarbeiter/Disposition sont là (lu: 2)"
+        },
+        {
+          "ok": true,
+          "phrase": "le collage remplit les deux champs (lu: 24 et 14 signes)"
+        },
+        {
+          "ok": true,
+          "phrase": "le clic a bien changé d'onglet, donc React a re-rendu"
+        },
+        {
+          "ok": true,
+          "phrase": "la valeur collée SURVIT au re-rendu : l'état React la porte (lu: 24 et 14 signes)"
+        },
+        {
+          "ok": true,
+          "phrase": "le formulaire est valide au sens HTML : rien ne retiendra la soumission"
+        },
+        {
+          "ok": true,
+          "phrase": "la sonde n'a soumis AUCUNE authentification (lu: 0)"
+        }
+      ],
+      "mesures": {
+        "formulaires": 1,
+        "colle_mail_signes": 24,
+        "colle_pw_signes": 14,
+        "apres_rerendu_mail_signes": 24,
+        "apres_rerendu_pw_signes": 14,
+        "onglet_apres_clic": "Disposition",
+        "appels_auth": 0
+      },
+      "console_erreurs": []
+    },
+    {
+      "nom": "anmeldung-sprachen",
+      "origine": "loi des langues (KONZEPT-V10 ch. 5.4) · précédents n335/n336, diacritiques tr/ro",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le choix de langue offre 6 entrees (lu: 6)"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « Deutsch » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « Français » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « English » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « Türkçe » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « Polski » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « Română » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune cle brute du dictionnaire en allemand"
+        },
+        {
+          "ok": true,
+          "phrase": "passer au francais change le texte de l'ecran"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune cle brute en francais"
+        },
+        {
+          "ok": true,
+          "phrase": "passer au turc change le texte de l'ecran"
+        },
+        {
+          "ok": true,
+          "phrase": "le turc porte ses signes (hors le nom de la langue)"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune cle brute en turc"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune cle brute en roumain"
+        },
+        {
+          "ok": true,
+          "phrase": "le retour a l'allemand rend l'ecran de depart, caractere pour caractere"
+        }
+      ],
+      "mesures": {
+        "options_langue": [
+          "Deutsch",
+          "Français",
+          "English",
+          "Türkçe",
+          "Polski",
+          "Română"
+        ],
+        "longueurs": {
+          "de": 262,
+          "fr": 279,
+          "tr": 259,
+          "ro": 259
+        }
+      },
+      "console_erreurs": []
+    },
+    {
+      "nom": "lohn-ohne-sitzung",
+      "origine": "R01 · A1 (les droits du lieu), branche anonyme · n°365",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le lien profond est bien servi (lu: /lohn)"
+        },
+        {
+          "ok": true,
+          "phrase": "sans session, le lien profond rend le formulaire de connexion"
+        },
+        {
+          "ok": true,
+          "phrase": "aucun mot d'un écran de paie ne franchit la porte de connexion"
+        },
+        {
+          "ok": true,
+          "phrase": "aucun montant en euros n'est affiché sans session (lu: 0)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'adresse du projet et la clé publiable sont lues dans le bundle servi"
+        },
+        {
+          "ok": true,
+          "phrase": "state:lohn : lecture anonyme refusée (lu: HTTP 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "state:lohnabschluss : lecture anonyme refusée (lu: HTTP 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "state:lohnkonfig : lecture anonyme refusée (lu: HTTP 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "state:lohnklaerung : lecture anonyme refusée (lu: HTTP 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "state:buero : lecture anonyme refusée (lu: HTTP 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "state:buerokonfig : lecture anonyme refusée (lu: HTTP 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "state:bueroabschluss : lecture anonyme refusée (lu: HTTP 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "app:stammdaten : lecture anonyme refusée (lu: HTTP 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "modification anonyme refusée (lu: HTTP 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "suppression anonyme refusée (lu: HTTP 401)"
+        }
+      ],
+      "mesures": {
+        "chemin_servi": "/lohn",
+        "montants_a_l_ecran": 0,
+        "bundle": "index-B3A6mjuF.js",
+        "projet": "https://uvtruhrykxkvjutbzkup.supabase.co",
+        "lecture_state_lohn": 401,
+        "lecture_state_lohnabschluss": 401,
+        "lecture_state_lohnkonfig": 401,
+        "lecture_state_lohnklaerung": 401,
+        "lecture_state_buero": 401,
+        "lecture_state_buerokonfig": 401,
+        "lecture_state_bueroabschluss": 401,
+        "lecture_app_stammdaten": 401,
+        "patch_anonyme": 401,
+        "suppression_anonyme": 401
+      },
+      "console_erreurs": [],
+      "console_absorbiert": [
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        }
+      ]
+    },
     {
       "nom": "netzwerk-ohne-sitzung",
       "origine": "R01 · A1 (les droits du lieu), branche anonyme élargie · n°366",
@@ -43,6 +310,14 @@
         {
           "ok": true,
           "phrase": "la porte Edge notify se ferme sans jeton (lu: 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'INSERT anonyme n'a fait naître AUCUNE ligne (né: 0)"
+        },
+        {
+          "ok": true,
+          "phrase": "app_state refuse aussi l'INSERT anonyme au GRANT (lu: GRANT)"
         }
       ],
       "mesures": {
@@ -58,39 +333,92 @@
         "edge_backfill": 401,
         "edge_konfig": 401,
         "edge_notify": 401,
+        "insert_lignes_creees": "aucune",
+        "app_state_insert": "401/42501/GRANT",
+        "n366_insert_arrete_par_grant": "app_state",
+        "n366_insert_arrete_par_rls": "mitarbeiter,schichten,zuweisungen,tankbelege,kraftstoff_transaktionen,ma_konten,ma_konto_bewegungen,urlaub_konto,profiles",
+        "n366_insert_arrete_par_non_joue_aucun_filet_not_null_": "leistungsnachweise",
+        "reserve_plan_par_table": "app_state:null mitarbeiter:0 schichten:0 zuweisungen:0 tankbelege:0 kraftstoff_transaktionen:0 ma_konten:0 ma_konto_bewegungen:0 urlaub_konto:0 profiles:1 leistungsnachweise:0",
+        "reserve_tables_pleines_mais_muettes": "profiles(~1)",
+        "reserve_verdict": "LA RLS TIENT EN LECTURE sur 1 table(s) : elles portent des lignes au plan et n'en rendent aucune",
         "n366_tables_lisibles_au_GRANT": 61,
-        "n366_ecriture_executee_au_GRANT": "mitarbeiter,schichten,zuweisungen,leistungsnachweise,tankbelege,kraftstoff_transaktionen,ma_konten,ma_konto_bewegungen,urlaub_konto,profiles",
-        "n366_etat": "OUVERT — anon garde SELECT sur 61 tables, et UPDATE/DELETE s execute sur 10"
+        "n366_ecriture_executee_au_GRANT": "mitarbeiter,schichten,zuweisungen,tankbelege,kraftstoff_transaktionen,ma_konten,ma_konto_bewegungen,urlaub_konto,profiles,leistungsnachweise",
+        "n366_insert_passe_le_GRANT": "mitarbeiter,schichten,zuweisungen,tankbelege,kraftstoff_transaktionen,ma_konten,ma_konto_bewegungen,urlaub_konto,profiles",
+        "n366_etat": "OUVERT — anon garde SELECT sur 61 tables, UPDATE/DELETE s execute sur 10, et INSERT franchit le GRANT sur 9"
       },
       "console_erreurs": [],
       "console_absorbiert": [
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, pas un incident"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, pas un incident"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, pas un incident"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, pas un incident"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, pas un incident"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, pas un incident"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
         },
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 ()",
-          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, pas un incident"
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est le défaut n°366 pris sur le fait"
         }
       ]
     }

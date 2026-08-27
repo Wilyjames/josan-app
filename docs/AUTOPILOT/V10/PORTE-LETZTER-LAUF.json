@@ -1,20 +1,20 @@
 {
-  "joue_le": "2026-08-27T08:15:41.335Z",
-  "mode": "CONTROLE",
+  "joue_le": "2026-08-27T08:53:11.067Z",
+  "mode": "DEPLOY",
   "etapes": [
     {
       "nom": "P1 eslint (code livré)",
       "ok": true,
       "exit": 0,
-      "duree_s": 82,
+      "duree_s": 144,
       "queue": "[BABEL] Note: The code generator has deoptimised the styling of C:\\Users\\wilfr\\josan-app\\src\\legacy\\App.jsx as it exceeds the max of 500KB."
     },
     {
       "nom": "P2 vitest (suite complète)",
       "ok": true,
       "exit": 0,
-      "duree_s": 150,
-      "queue": " RUN  v4.1.10 C:/Users/wilfr/josan-app\n Test Files  621 passed (621)\n      Tests  9352 passed (9352)\n   Start at  10:17:05\n   Duration  146.72s (transform 33.49s, setup 0ms, import 328.68s, tests 62.90s, environment 103ms)"
+      "duree_s": 201,
+      "queue": " RUN  v4.1.10 C:/Users/wilfr/josan-app\n Test Files  621 passed (621)\n      Tests  9352 passed (9352)\n   Start at  11:04:30\n   Duration  181.12s (transform 66.02s, setup 0ms, import 424.39s, tests 90.80s, environment 108ms)"
     },
     {
       "nom": "P3 build",
@@ -34,8 +34,29 @@
       "nom": "P5 SCHIRM (ticket local)",
       "ok": true,
       "exit": 0,
-      "duree_s": 21,
-      "queue": "  vert  anmeldung-formular  10/10 assertions\n  vert  anmeldung-sprachen  15/15 assertions\n  vert  lohn-ohne-sitzung  15/15 assertions · 10 refus attendus absorbes\nSCHIRM: VERT (LOKAL). Rapport: docs/AUTOPILOT/V10/SCHIRM-LETZTER-LAUF.json"
+      "duree_s": 25,
+      "queue": "  vert  anmeldung-formular  10/10 assertions\n  vert  anmeldung-sprachen  15/15 assertions\n  vert  lohn-ohne-sitzung  15/15 assertions · 10 refus attendus absorbes\n  vert  netzwerk-ohne-sitzung  11/11 assertions · 18 refus attendus absorbes\nSCHIRM: VERT (LOKAL). Rapport: docs/AUTOPILOT/V10/SCHIRM-LETZTER-LAUF.json"
+    },
+    {
+      "nom": "P6a deploy-guard",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 0,
+      "queue": "✓ Build vérifié : il parle à uvtruhrykxkvjutbzkup.supabase.co — cohérent avec « produktion » (josan-app)."
+    },
+    {
+      "nom": "P6b wrangler deploy",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 61,
+      "queue": "No updated asset files to upload. Proceeding with deployment...\nTotal Upload: 0.35 KiB / gzip: 0.26 KiB\nUploaded josan-app (9.68 sec)\nDeployed josan-app triggers (6.96 sec)\n  josan-cockpit.de (custom domain)\n  www.josan-cockpit.de (custom domain)\nCurrent Version ID: 25e6ed8b-35d3-4829-94af-6209f812e1b3\nnpm warn exec The following package was not found and will be installed: wrangler@4.127.0"
+    },
+    {
+      "nom": "P7 SCHIRM (verdict production)",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 27,
+      "queue": "  vert  anmeldung-formular  10/10 assertions\n  vert  anmeldung-sprachen  15/15 assertions\n  vert  lohn-ohne-sitzung  15/15 assertions · 10 refus attendus absorbes\n  vert  netzwerk-ohne-sitzung  11/11 assertions · 18 refus attendus absorbes\nSCHIRM: VERT (PRODUKTION). Rapport: docs/AUTOPILOT/V10/SCHIRM-LETZTER-LAUF.json"
     }
   ],
   "verdict": "VERTE"

@@ -29,6 +29,30 @@
 --      filtre de la sonde ne pouvait désigner aucune ligne réelle — mais le
 --      verbe, lui, est passé. Le privilège est bien là.
 --
+--  CE QU'UN SECOND TICK DU 27.08 A AJOUTÉ, ET QUI CHANGE L'ANATOMIE DU
+--  DÉFAUT SANS CHANGER UNE LIGNE DE CE FICHIER. Le premier tick avait laissé
+--  l'INSERT de côté, faute de pouvoir le rendre inoffensif. Il a été joué
+--  depuis, au corps VIDE, sur les dix tables de la matière du Lohn qui
+--  portent une colonne `not null` sans `default` — la ligne ne peut alors
+--  pas naître, elle meurt sur la contrainte, et la contrainte est vérifiée
+--  APRÈS le privilège et APRÈS la RLS. Aucune ligne n'est née (assertion).
+--  Ce que Postgres a répondu, en nommant lui-même la serrure qui a tenu :
+--    · app_state → « permission denied for table » : le GRANT. Comme prévu.
+--    · les NEUF autres (mitarbeiter, schichten, zuweisungen, tankbelege,
+--      kraftstoff_transaktionen, ma_konten, ma_konto_bewegungen,
+--      urlaub_konto, profiles) → « new row violates row-level security
+--      policy » : le GRANT s'est OUVERT, et c'est la RLS qui a arrêté la
+--      ligne.
+--  Deux conséquences, et il faut les tenir ensemble. La première aggrave :
+--  `anon` détient les QUATRE verbes, INSERT compris, pas seulement les trois
+--  qu'un filtre pouvait rendre muets. La seconde rassure, et c'est la
+--  réponse à la réserve que le premier tick avait nommée sans pouvoir la
+--  trancher (« zéro ligne ne distingue pas la policy du vide ») : la RLS est
+--  VIVANTE en production, prise en flagrant délit de refus, et elle tient
+--  seule. En lecture, même réponse par un autre chemin : `profiles` annonce
+--  une ligne au planificateur (`count=planned`, que la RLS ne filtre pas) et
+--  n'en rend aucune. Elle est pleine et muette — donc barrée, pas vide.
+--
 --  CE QUE CETTE MIGRATION NE CHANGE PAS, ET C'EST VOULU : aucune donnée ne
 --  sortait. Les 61 tables rendent zéro ligne à `anon`. Cette migration ne
 --  répare donc pas une fuite — elle rétablit la SECONDE serrure que le projet

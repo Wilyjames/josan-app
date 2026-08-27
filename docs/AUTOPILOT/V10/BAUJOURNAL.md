@@ -980,3 +980,75 @@ garde-fou qui cache le manque. La sonde MESURE donc la dette en clair,
 à chaque ronde, sous trois noms qui commencent par `n366_`, et
 `n366_etat` dira de lui-même le jour où elle est éteinte. Rien n'est
 asserté qui soit faux ; rien n'est caché qui soit vrai.
+
+
+## 27.08.2026 · R01 — LE VERBE QU'ON DISAIT IMPOSSIBLE À MESURER, ET LE
+## FILET QUI N'EXISTAIT PLUS
+
+LE REFUS PRÉCÉDENT ÉTAIT BIEN MOTIVÉ, ET IL ÉTAIT TROP LARGE. Le tick
+d'avant avait écarté l'INSERT anonyme avec une phrase juste : « c'est le
+seul verbe qu'aucun filtre ne rend inoffensif — il écrit ou il refuse ».
+Vraie d'un filtre. Fausse du CORPS de la requête. Un POST au corps vide
+(`{}`) demande à Postgres de fabriquer la ligne de toutes pièces, et une
+table qui porte une colonne `not null` sans `default` ne le peut pas :
+la ligne meurt sur la contrainte, et la contrainte est vérifiée APRÈS le
+privilège et APRÈS la RLS. Le verbe est donc éprouvé jusqu'au bout sans
+qu'un octet ne se dépose. LA LEÇON N'EST PAS SUR L'INSERT : quand le
+motif d'un refus nomme UN mécanisme (« le filtre »), il faut chercher si
+un AUTRE mécanisme donne la même garantie avant d'accepter le refus. Un
+motif bien écrit peut fermer une porte plus grande que nécessaire, et il
+la ferme d'autant plus solidement qu'il est convaincant.
+
+LE FILET SE PROUVE AU DÉPÔT ; IL NE SE LIT PAS DANS LE `CREATE TABLE`.
+J'avais lu les onze DDL une par une et compté onze filets. Avant de
+toucher la production, j'ai refait le compte PAR SCRIPT, sur toutes les
+migrations à la fois, parce que c'était le seul geste irréversible du
+tick. Le script a trouvé ce que la lecture avait manqué : DEUX migrations
+ultérieures (`p4korr_ln_zeitraum`, `ln_rechnung_zeitraum`) ont relâché
+`leistungsnachweise.baustelle_id` ET `leistungsnachweise.schicht_id`. Il
+ne restait dans cette table AUCUNE colonne `not null` sans `default` :
+mon INSERT « inoffensif » y aurait créé une ligne réelle, en production,
+dans la matière du Lohn. Un `create table` raconte le premier jour, pas
+le dernier. La table est désormais EXCLUE de la sonde, avec son motif
+écrit là où il se lit, et chaque filet est NOMMÉ colonne par colonne
+dans la liste plutôt que supposé.
+
+POSTGRES NOMME LUI-MÊME LA SERRURE QUI A TENU, ET C'EST CE QUI TRANCHE.
+Le code 42501 est ambigu : il couvre « permission denied for table » et
+« new row violates row-level security policy ». C'est le MESSAGE qui
+sépare les deux, et il est dans le corps de la réponse. Mesuré en
+production : `app_state` répond GRANT ; les neuf autres répondent RLS.
+Autrement dit le GRANT s'ouvre, et c'est la RLS qui arrête la ligne.
+
+CE QUE CELA CORRIGE DANS L'ANATOMIE DU n°366, ET QUI EST PLUS GRAVE QUE
+CE QU'ON CROYAIT. Le défaut avait été écrit comme « la SECONDE serrure
+manque » — la ceinture sans les bretelles. La mesure dit l'inverse : ce
+sont les BRETELLES qui tiennent seules, et la ceinture qui manque. Le
+projet n'a pas une serrure et demie, il en a exactement UNE, et c'est
+celle qu'il appelait son recours. Le jour où une policy s'écrira
+`using (true)`, ou bien le jour où une table naîtra sans que
+`enable row level security` la suive, il n'y aura plus rien derrière.
+La gravité ne change pas de rang, elle change de raison — et une
+correction se juge sur la raison.
+
+LA RÉSERVE EST TRANCHÉE, ET PAR L'AUTRE BOUT. « Zéro ligne rendue » ne
+distinguait pas « la policy refuse » de « la table est vide ». Deux
+chemins l'ont réglé sans session. En ÉCRITURE, le refus RLS ci-dessus
+est un flagrant délit d'existence : une policy qui refuse est une policy
+vivante. En LECTURE, `Prefer: count=planned` rend l'estimation du
+planificateur, tirée de `pg_class.reltuples` — la population PHYSIQUE,
+que la RLS ne filtre pas. `profiles` annonce une ligne au plan et n'en
+rend aucune : elle est PLEINE et MUETTE, donc barrée. Les autres tables
+annoncent zéro, ce qui reste compatible avec « v2 encore vide, la
+production lit le KV ». La mesure est donc consignée sans assertion :
+`reltuples` vaut -1 tant qu'aucun ANALYZE n'est passé, et une valeur ne
+peut pas porter un verdict quand son absence est indiscernable d'un
+zéro.
+
+CE QUI RESTE, ET CE QUI NE M'APPARTIENT PAS. La migration
+`20260827120000_anon_grants_widerrufen.sql` couvre déjà l'INSERT (son
+`revoke all` le contient) : la découverte n'a pas changé une ligne de
+SQL, seulement ce que le fichier RACONTE. Elle reste ÉCRITE et NON
+APPLIQUÉE — le moteur écrit les migrations, Wilfrid les applique. Le
+geste et son contrôle vivent dans `KAMPAGNE-STAND.json`, sous
+`offene_korrekturen`, et `n366_etat` le dira de lui-même.
