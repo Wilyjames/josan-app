@@ -904,3 +904,41 @@ describe("v10 · une collision n'est pas un defaut (28.08)", () => {
     expect(contrat, "et le contrat dit au worker ou les ecrire").toContain("scripts/v10/tmp/");
   });
 });
+
+describe("v10 · aucune mesure ne s'ignore (29.08)", () => {
+  it("㊽ une mise de cote murit et revient SEULE, par paliers croissants", async () => {
+    const { reifeZurWiederaufnahme, REIFE_STUFEN_MIN } = await import("../../scripts/v10/moteur/logik.mjs");
+    const t = Date.parse("2026-08-29T12:00:00Z");
+    const il_y_a = (min) => new Date(t - min * 60000).toISOString();
+    // Jeune : elle attend. Le premier palier est court — une cause
+    // passagere (machine chargee, session tombee) disparait vite.
+    expect(reifeZurWiederaufnahme({ am: il_y_a(10) }, t).reif).toBe(false);
+    expect(reifeZurWiederaufnahme({ am: il_y_a(31) }, t).reif).toBe(true);
+    // Les reprises deja faites espacent la suivante : un fait qui resiste
+    // coute un tick par demi-journee, jamais douze par jour.
+    expect(reifeZurWiederaufnahme({ am: il_y_a(45), schonWiederaufgenommen: 1 }, t).reif).toBe(false);
+    expect(reifeZurWiederaufnahme({ am: il_y_a(61), schonWiederaufgenommen: 1 }, t).reif).toBe(true);
+    expect(reifeZurWiederaufnahme({ am: il_y_a(200), schonWiederaufgenommen: 9 }, t).reif).toBe(false);
+    expect(reifeZurWiederaufnahme({ am: il_y_a(241), schonWiederaufgenommen: 9 }, t).reif).toBe(true);
+    expect(REIFE_STUFEN_MIN).toEqual([30, 60, 120, 240]);
+    // Une date illisible ne fait pas OUBLIER un fait : on lui redonne
+    // sa chance plutot que de le perdre — c'est tout le principe.
+    const cassee = reifeZurWiederaufnahme({ am: "pas une date" }, t);
+    expect(cassee.reif).toBe(true);
+    expect(cassee.grund).toContain("plutot que d'oublier");
+  });
+
+  it("㊾ la serie reprend d'elle-meme, sous l'ecluse, a chaque tour", () => {
+    const s = readFileSync(join(RACINE, "scripts/v10/moteur/serie.ps1"), "utf8");
+    const cli = readFileSync(join(RACINE, "scripts/v10/moteur/moteur-cli.mjs"), "utf8");
+    // Sans ce declencheur, la regle serait juste et personne ne
+    // l'appellerait : cinq mises de cote attendaient, dont une depuis
+    // 4 h 30, avec une condition que nul ne relisait.
+    expect(cli).toContain('geste === "wiederaufnahmen"');
+    expect(s, "la serie l'appelle a chaque tour").toContain('MoteurCli "wiederaufnahmen"');
+    expect(cli, "l'ecriture au registre passe par l'ecluse").toMatch(/nimm\("D", "serie-wiederaufnahme"\)/);
+    // On ne LIT pas la condition (elle est en francais) : on la redonne
+    // au worker, qui la re-mesure lui-meme.
+    expect(cli).toMatch(/n'est pas lue par la machine mais REDONNEE au worker/);
+  });
+});

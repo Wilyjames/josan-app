@@ -292,3 +292,41 @@ export function poolPlan({
   for (const r of wahl.gewaehlt) starten.push({ typ: "revier", revier: r });
   return { nWorker, platz: nWorker - laufende.length, starten, abgelehnt: wahl.abgelehnt };
 }
+
+// ============================================================
+//  LA REPRISE AUTOMATIQUE (29.08) — AUCUNE MESURE NE S'IGNORE.
+//
+//  Ordre de Wilfrid, verbatim : « est ce que les mesures rater st
+//  recorriger? ocune mesures ne doit etre ignorer ». Mesure qui l'a
+//  motive : CINQ mises de cote en attente, dont une depuis 4 h 30, et
+//  AUCUN mecanisme pour les reprendre — les seuls appels a
+//  `wiederaufnahme` etaient des scripts jetables ecrits a la main.
+//  Une mise de cote portait pourtant sa condition (« des que la charge
+//  machine redescend », « des que la session est vivante ») : juste,
+//  mais personne ne la relisait. Une condition que nul ne verifie est
+//  un oubli avec du vocabulaire.
+//
+//  LA REGLE : toute mise de cote est TEMPORAIRE. Elle revient d'elle-
+//  meme dans la file quand elle a mûri. On ne LIT pas sa condition (elle
+//  est en francais, pas en code) : on redonne sa chance au fait, et le
+//  worker qui le reprend re-mesure lui-meme si la cause a disparu.
+//
+//  LES PALIERS, pour ne pas marteler : la premiere reprise vient vite
+//  (une cause passagere disparait vite), les suivantes s'espacent. Un
+//  fait repris cinq fois sans succes se represente toutes les quatre
+//  heures, pas toutes les demi-heures — il coute alors un tick par
+//  demi-journee, jamais douze.
+// ============================================================
+export const REIFE_STUFEN_MIN = [30, 60, 120, 240];
+
+/** Une mise de cote est-elle mûre ? Pur : l'heure et le compte des
+ *  reprises deja faites sont fournis par l'appelant. */
+export function reifeZurWiederaufnahme({ am, schonWiederaufgenommen = 0 }, jetztMs = Date.now()) {
+  const seit = Date.parse(am || "");
+  if (!Number.isFinite(seit)) return { reif: true, grund: "date de mise de cote illisible — on redonne sa chance plutot que d'oublier" };
+  const i = Math.min(schonWiederaufgenommen, REIFE_STUFEN_MIN.length - 1);
+  const seuil = REIFE_STUFEN_MIN[i];
+  const alterMin = Math.round((jetztMs - seit) / 60000);
+  if (alterMin < seuil) return { reif: false, alterMin, seuil };
+  return { reif: true, alterMin, seuil, grund: `mise de cote depuis ${alterMin} min (palier ${seuil} min, ${schonWiederaufgenommen} reprise(s) avant)` };
+}

@@ -89,6 +89,32 @@ if (geste === "schleuse-pruefe") {
     kandidatenReviere: kandidaten,
   });
   console.log(JSON.stringify(plan));
+} else if (geste === "wiederaufnahmen") {
+  // AUCUNE MESURE NE S'IGNORE (29.08). Toute mise de cote est TEMPORAIRE :
+  // arrivee a maturite, elle revient d'elle-meme dans la file. On ne lit
+  // pas sa condition (elle est en francais) — on lui redonne sa chance,
+  // et le worker qui la reprend re-mesure lui-meme si la cause a disparu.
+  const { reifeZurWiederaufnahme } = await import("./logik.mjs");
+  const { liesRegister, schreibeEintrag, zurueckgestellteEintraege } = await import("../greffier/register.mjs");
+  const tout = liesRegister("konstate");
+  const d = nimm("D", "serie-wiederaufnahme");
+  if (!d.genommen) { console.log(JSON.stringify({ uebersprungen: true, wer: d.wer })); process.exit(0); }
+  const repris = [];
+  try {
+    for (const e of zurueckgestellteEintraege("konstate")) {
+      const deja = tout.filter((x) => x.schluessel === e.schluessel && x.art === "wiederaufnahme").length;
+      const v = reifeZurWiederaufnahme({ am: e.am, schonWiederaufgenommen: deja });
+      if (!v.reif) continue;
+      schreibeEintrag("konstate", {
+        art: "wiederaufnahme", schluessel: e.schluessel, defekt: e.defekt || "",
+        was: `REPRISE AUTOMATIQUE — ${v.grund}. Aucune mesure ne s'ignore : la mise de cote etait temporaire, `
+          + `sa condition ("${(e.was_weiter || "").slice(0, 120)}") n'est pas lue par la machine mais REDONNEE au worker, `
+          + `qui la re-mesure lui-meme. Si la cause tient encore, il remettra ce fait de cote et le palier suivant s'espacera.`,
+      });
+      repris.push(e.schluessel);
+    }
+    console.log(JSON.stringify({ repris: repris.length, schluessel: repris }));
+  } finally { gib("D", "serie-wiederaufnahme"); }
 } else if (geste === "beiseite") {
   // Wortlaut 186 : un dossier qu'un tick n'a pas pu mener au bout sort
   // de la file AVEC SON MOTIF, et la serie prend le suivant dans la

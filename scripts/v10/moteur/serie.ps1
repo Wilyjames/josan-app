@@ -312,6 +312,13 @@ while ($true) {
   $ein = MoteurCli "einlesen" @() $null
   try { $einR = $ein.out | ConvertFrom-Json; if ($einR.versetzt -gt 0) { Log "INGESTION: $($einR.versetzt) fait(s) verses au registre, $($einR.doppelt) doublon(s) absorbes." } } catch { }
 
+  # AUCUNE MESURE NE S'IGNORE (29.08, ordre de Wilfrid). Les mises de
+  # cote murissent et reviennent SEULES dans la file : sans ce geste,
+  # elles y restaient pour toujours (cinq en attente, dont une depuis
+  # 4 h 30, avec une condition de reprise que personne ne relisait).
+  $wa = MoteurCli "wiederaufnahmen" @() $null
+  try { $waR = $wa.out | ConvertFrom-Json; if ($waR.repris -gt 0) { Log "REPRISE: $($waR.repris) mesure(s) mise(s) de cote remise(s) dans la file - aucune mesure ne s'ignore." } } catch { }
+
   # lecon 6 : sans CLI, drapeau et attente - jamais une mort muette.
   $cli = ClaudeCli
   if (-not $cli) {
