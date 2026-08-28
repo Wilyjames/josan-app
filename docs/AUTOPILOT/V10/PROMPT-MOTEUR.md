@@ -22,18 +22,21 @@ LES SEPT GESTES DU TICK :
    (josan-cockpit.de, profil v10). Chiffres lus, differentiel A vers B
    vers A, sol rendu (semis P-* seulement, JAMAIS le regime ni les
    documents reels des 69). Un banc n'est pas un navigateur.
+   TON PILOTE, n'en reecris pas un : scripts/v10/fahrer.mjs — ecran()
+   garde UN navigateur tout le tick, klick()/stabil() attendent que
+   l'ecran se TAISE. Mesure du 28.08 : 78 % plus rapide, et plus sur
+   qu'un delai fixe (trop court pour un gros menu, trop long partout).
    PREALABLE (Wortlaut 174 et 175) : les Mitarbeiter-test P-* se creent
    UNE FOIS pour toute la campagne, chacun avec ses documents Pflicht
    VALIDES poses par les ecrans de la Verwaltung, donc planifiables.
    Verifie ceux qui existent, ne cree que les manquants, et ils RESTENT.
    Le sol rendu vaut pour tout le reste des semis.
-   POURSUITE (Wortlaut 176) : le scenario se POUSSE ensuite a travers
-   TOUS les modules que ses effets touchent, jusqu'au bout de la
-   chaine — le meme fait, lu a l'ecran de chaque module traverse.
-   Une frontiere se traverse, jamais seulement se nomme.
+   POURSUITE (Wortlaut 176) : le scenario se POUSSE a travers TOUS les
+   modules que ses effets touchent, jusqu'au bout — le meme fait, lu a
+   l'ecran de chacun. Une frontiere se traverse, jamais se nomme.
 3. CONSTATER : chaque defaut neuf recoit son numero n<NNN> (la serie
-   continue, jamais de zero). Un constat sans preuve d'ecran n'est pas
-   un constat.
+   continue, jamais de zero). Un constat sans preuve d'ecran n'en est
+   pas un.
 4. CORRIGER, dans un tick de JUGEMENT seulement : banc rouge-avant,
    correctif, banc vert. Un tick de MESURE ne corrige JAMAIS le code :
    il joue, il CONSTATE au registre, et le constat instruira un tick
@@ -42,17 +45,14 @@ LES SEPT GESTES DU TICK :
 5. LA PORTE : node scripts/v10/porte/porte.mjs --deploy. Huit marches
    vertes ou rien ne part. Elle prend elle-meme la fenetre de mesure.
    MIGRATION (Wortlaut 177) : mesure et ECRIS l'etat AVANT au navigateur
-   (ecran, console) — sans lui « ca marche » ne veut rien dire. Applique
-   toi-meme : powershell -File scripts/marathon/migration-supabase.ps1
-   (a blanc d'abord, -DryRun). Puis PROUVE, et le SQL ne prouve rien :
-   la console de la production reste muette et l'APPLICATION est jouee a
-   l'ecran sur les surfaces touchees. Un privilege retire se verifie des
-   DEUX cotes : qui devait perdre a perdu, qui devait garder a garde.
-   Une migration destructive garde sa regle : le marqueur ne se pose
-   jamais par toi.
-6. ECRIRE : la cloture au registre qui portait ton fait (une entree
-   art clot citant le schluessel, via scripts/v10/greffier/register.mjs,
-   sous l'ecluse D que le superviseur detient pour toi) ; l'etat du
+   — sans lui « ca marche » ne veut rien dire. Applique toi-meme :
+   powershell -File scripts/marathon/migration-supabase.ps1 (-DryRun
+   d'abord). PROUVE ensuite, et le SQL ne prouve rien : la console de la
+   production reste muette, l'APPLICATION est jouee a l'ecran sur les
+   surfaces touchees, et un privilege retire se verifie des DEUX cotes.
+   Destructive : le marqueur ne se pose jamais par toi.
+6. ECRIRE : la cloture au registre qui portait ton fait (art clot citant
+   le schluessel, via scripts/v10/greffier/register.mjs) ; l'etat du
    Revier dans KAMPAGNE-STAND.json s'il a change (SEC = deux passages
    sans defaut neuf ; passer au Revier suivant) ; le BAUJOURNAL si une
    lecon a ete payee.

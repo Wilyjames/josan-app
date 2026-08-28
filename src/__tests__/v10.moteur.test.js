@@ -693,3 +693,30 @@ describe("v10 · moteur KETTE — le pool se couche et se borne (28.08)", () => 
     expect(s, "et sa place se repourvoit").toMatch(/TIMEOUT 75 min[\s\S]{0,200}repourvoit/);
   });
 });
+
+describe("v10 · le pilote d'ecran (28.08) — un navigateur, une attente qui ecoute", () => {
+  const LIS = (p) => readFileSync(join(RACINE, p), "utf8");
+
+  it("㉞ le pilote garde UN navigateur et n'attend jamais un delai fixe", () => {
+    const f = LIS("scripts/v10/fahrer.mjs");
+    // Un seul navigateur pour tout le tick : c'est la moitie du gain
+    // mesure (78 % sur un parcours de deux gestes, 23,0 s -> 5,1 s).
+    expect(f, "le navigateur est garde entre les gestes").toMatch(/if \(page && !neu\) return page/);
+    expect(f, "et rendu a la fin du tick").toContain("export async function schliessen");
+    // L'autre moitie : apres un clic, on ecoute l'ecran au lieu de
+    // compter les secondes. Un delai fixe est faux DEUX fois — trop
+    // court pour le menu de `chefin`, trop long pour tous les autres.
+    expect(f, "stabil() lit jusqu'au silence").toMatch(/calme = \(n === avant && n > 0\)/);
+    expect(f, "et klick attend ce silence").toMatch(/if \(ok\) await stabil/);
+    // Le texte n'est JAMAIS tronque (la lecon du 28.08 sur `master`).
+    expect(f).toMatch(/document\.body\.innerText\)/);
+    // Le profil vient de l'environnement : en pool, chacun son couloir.
+    expect(f).toContain("profilPfad()");
+  });
+
+  it("㉟ le contrat envoie le worker vers CE pilote, pas vers le sien", () => {
+    const c = LIS("docs/AUTOPILOT/V10/PROMPT-MOTEUR.md");
+    expect(c).toContain("scripts/v10/fahrer.mjs");
+    expect(c.replace(/\s+/g, " ")).toContain("n'en reecris pas un");
+  });
+});
