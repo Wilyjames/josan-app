@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-08-28T01:30:33.505Z",
+  "joue_le": "2026-08-28T02:09:01.308Z",
   "base": "https://josan-cockpit.de",
   "mode": "PRODUKTION",
   "sondes": [
@@ -364,43 +364,43 @@
       "console_erreurs": [],
       "console_absorbiert": [
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value&key=eq.state%3Alohn",
           "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value&key=eq.state%3Alohnabschluss",
           "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value&key=eq.state%3Alohnkonfig",
           "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value&key=eq.state%3Alohnklaerung",
           "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value&key=eq.state%3Abuero",
           "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value&key=eq.state%3Abuerokonfig",
           "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value&key=eq.state%3Abueroabschluss",
           "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value&key=eq.app%3Astammdaten",
           "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?key=eq.p-sonde:existiert-nicht",
           "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?key=eq.p-sonde:existiert-nicht",
           "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
         }
       ]
@@ -582,671 +582,671 @@
       "console_erreurs": [],
       "console_absorbiert": [
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/agg_kosten_baustelle?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/agg_kraftstoff?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/agg_ma_stunden?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ansprechpartner?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_config?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/baustellen?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/checkins?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/dateien?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/dokument_typen?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/erinnerungen?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/event_idempotenz?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/event_log?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeug_anfragen?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeug_dokumente?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeug_ereignisse?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeug_kosten?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeug_protokolle?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeug_zuordnungen?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeuge?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fuehrerscheine?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/geo_cache?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/konversation_teilnehmer?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/konversationen?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/kosten_positionen?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/kosten_zuordnungen?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/kraftstoff_anfragen?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/kraftstoff_transaktionen?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/kraftstoff_umwege?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/leistungsnachweise?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ln_ablehnungen?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ln_ablehnungsgruende?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ln_baustellen?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ln_schichten?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_bewertung_ereignisse?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_dokumente?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_konten?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_konto_bewegungen?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/material_bestand?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/material_bewegungen?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/material_katalog?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/mitarbeiter?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/nachrichten?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/notifications?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/plan_spalten_rechte?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/planungs_faelle?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/presence?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/profiles?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/push_subscriptions?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rechnung_zuordnungen?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rechnungen?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/role_permissions?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/schichten?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/schulungen?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/sonstige_antraege?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/stellungnahme_verursacher?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/stellungnahmen?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/tankbelege?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/todos?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/urlaub_konto?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/whatsapp_rueckmeldungen?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/zuweisungen?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?key=eq.p-sonde%3Aexistiert-nicht",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?key=eq.p-sonde%3Aexistiert-nicht",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/mitarbeiter?id=eq.00000000-0000-0000-0000-000000000000",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/mitarbeiter?id=eq.00000000-0000-0000-0000-000000000000",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/schichten?id=eq.00000000-0000-0000-0000-000000000000",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/schichten?id=eq.00000000-0000-0000-0000-000000000000",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/zuweisungen?id=eq.00000000-0000-0000-0000-000000000000",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/zuweisungen?id=eq.00000000-0000-0000-0000-000000000000",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/tankbelege?id=eq.00000000-0000-0000-0000-000000000000",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/tankbelege?id=eq.00000000-0000-0000-0000-000000000000",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/kraftstoff_transaktionen?id=eq.00000000-0000-0000-0000-000000000000",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/kraftstoff_transaktionen?id=eq.00000000-0000-0000-0000-000000000000",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_konten?id=eq.00000000-0000-0000-0000-000000000000",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_konten?id=eq.00000000-0000-0000-0000-000000000000",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_konto_bewegungen?id=eq.00000000-0000-0000-0000-000000000000",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_konto_bewegungen?id=eq.00000000-0000-0000-0000-000000000000",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/urlaub_konto?id=eq.00000000-0000-0000-0000-000000000000",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/urlaub_konto?id=eq.00000000-0000-0000-0000-000000000000",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/profiles?id=eq.00000000-0000-0000-0000-000000000000",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/profiles?id=eq.00000000-0000-0000-0000-000000000000",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/leistungsnachweise?id=eq.00000000-0000-0000-0000-000000000000",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/leistungsnachweise?id=eq.00000000-0000-0000-0000-000000000000",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/agg_kosten_baustelle",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/agg_kraftstoff",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/agg_ma_stunden",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ansprechpartner",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_config",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/baustellen",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/checkins",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/dateien",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/dokument_typen",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/erinnerungen",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/event_idempotenz",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/event_log",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeug_anfragen",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeug_dokumente",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeug_ereignisse",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeug_kosten",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeug_protokolle",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeug_zuordnungen",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeuge",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fuehrerscheine",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/geo_cache",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/konversation_teilnehmer",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/konversationen",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/kosten_positionen",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/kosten_zuordnungen",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/kraftstoff_anfragen",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/kraftstoff_transaktionen",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/kraftstoff_umwege",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ln_ablehnungen",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ln_ablehnungsgruende",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ln_baustellen",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ln_schichten",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_bewertung_ereignisse",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_dokumente",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_konten",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_konto_bewegungen",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/material_bestand",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/material_bewegungen",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/material_katalog",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/mitarbeiter",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/nachrichten",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/notifications",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/plan_spalten_rechte",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/presence",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/profiles",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/push_subscriptions",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rechnung_zuordnungen",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rechnungen",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/role_permissions",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/schichten",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/schulungen",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/sonstige_antraege",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/stellungnahme_verursacher",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/stellungnahmen",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/tankbelege",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/todos",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/urlaub_konto",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/whatsapp_rueckmeldungen",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/zuweisungen",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/mitarbeiter?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/schichten?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/zuweisungen?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/tankbelege?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/kraftstoff_transaktionen?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_konten?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_konto_bewegungen?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/urlaub_konto?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/profiles?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/leistungsnachweise?select=*&limit=1",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rpc/eigene_mitarbeiter_id",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rpc/eigene_mitarbeiter_id",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rpc/jwt_rolle",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rpc/rolle_v2",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rpc/authorize",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rpc/app_state_lesbar",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rpc/ln_anfordern",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/functions/v1/admin-accounts",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/functions/v1/backfill",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/functions/v1/konfig",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 401 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/functions/v1/notify",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         },
         {
-          "zeile": "Failed to load resource: the server responded with a status of 422 ()",
+          "zeile": "Failed to load resource: the server responded with a status of 422 () @ https://uvtruhrykxkvjutbzkup.supabase.co/auth/v1/signup",
           "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait"
         }
       ]

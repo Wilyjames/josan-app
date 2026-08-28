@@ -1,0 +1,40 @@
+{
+  "cache": "VIDE",
+  "console_erreurs_total": 2,
+  "console_par_phase": {
+    "hors-ligne-1": 2
+  },
+  "console_lignes": [
+    {
+      "phase": "hors-ligne-1",
+      "texte": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aeventlog"
+    },
+    {
+      "phase": "hors-ligne-1",
+      "texte": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aeventlog"
+    }
+  ],
+  "requetes_tombees_total": 2,
+  "tombees_par_phase": {
+    "hors-ligne-1": 2
+  },
+  "tombees_par_type": {
+    "fetch": 2
+  },
+  "tombees": [
+    {
+      "phase": "hors-ligne-1",
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aeventlog",
+      "typ": "fetch",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "phase": "hors-ligne-1",
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aeventlog",
+      "typ": "fetch",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    }
+  ]
+}

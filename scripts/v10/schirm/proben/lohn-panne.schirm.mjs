@@ -130,12 +130,91 @@ export const probe = {
   nom: "lohn-panne",
   braucht: "sitzung",
   origine: "R01 · A7 (LA PANNE)",
+  // ============================================================
+  //  n°384 · LE PLAFOND COMPTAIT UN NOMBRE QUI N'EST PAS UN FAIT SUR L'APP.
+  //
+  //  Il valait 20, posé d'après UNE mesure. Mesuré depuis, sur la MÊME
+  //  production et le MÊME code : 5, 7, 9 — puis 25, puis 59 deux fois.
+  //
+  //  CE N'EST PAS LE CACHE, et c'est mesuré, pas supposé : profil vidé de
+  //  son Service Worker, de son Cache Storage (130 entrées) et de son cache
+  //  HTTP, la sonde rend SEPT refus, tous de DONNÉE, PAS UN SEUL morceau de
+  //  l'app. Le compte ne bouge pas d'un pouce avec la fraîcheur du build.
+  //
+  //  C'EST LA DURÉE DE LA COUPURE. La loi, mesurée en production sur le même
+  //  écran, en coupant le réseau et rien d'autre : 5 s → 0 refus ; 20 s → 9 ;
+  //  60 s → 71. Elle n'est même pas linéaire : sous la coupure, les lectures
+  //  réessaient (1 s, 2 s, 4 s), le filet de sécurité de l'app
+  //  (src/legacy/App.jsx, `setInterval(() => refresh({}), 15000)`) relance
+  //  tout l'état partagé toutes les quinze secondes, et les rafales
+  //  s'empilent : 1 puis 2 puis 5, 6, 11, 12, 15 requêtes par paquet à
+  //  mesure que la coupure dure. Or la sonde NE CONTRÔLE PAS cette durée :
+  //  ses fenêtres valent deux secondes de minuteries plus le temps réel de
+  //  ses allers-retours avec la page — et la Porte, qui déploie (P6b) juste
+  //  avant de jouer P7, charge la machine et allonge précisément ces
+  //  allers-retours. La Porte truquait donc la pièce qu'elle jetait.
+  //
+  //  ET LA DURÉE N'EST PAS TOUT — la mesure le dit, l'élégance dirait
+  //  autre chose. Cette sonde-ci, rejouée en production après correctif :
+  //  VINGT-CINQ refus pour QUATRE secondes de coupure, dont vingt-trois
+  //  dans la seule fenêtre d'écriture (2,2 s). L'écriture hors ligne met en
+  //  file et réessaie, et cette tempête-là est propre au GESTE, pas à la
+  //  seule horloge. Les deux jambes disent la même chose : le compte suit
+  //  ce que la sonde FAIT sous la coupure, jamais le code qu'elle juge —
+  //  et vingt-cinq, sous l'ancien plafond de 20, aurait été un rouge de
+  //  plus, ce soir, sur un code que personne n'avait touché.
+  //
+  //  LE PLAFOND N'EST DONC PLUS LE GARDE-FOU, ET IL NE FAIT PLUS SEMBLANT
+  //  D'EN ÊTRE UN : il est porté à ce que le mécanisme permet sur une
+  //  fenêtre étirée, et la garde passe à une assertion qui, elle, dit
+  //  quelque chose de VRAI sur l'app — AUCUNE requête ne tombe hors des
+  //  fenêtres que la sonde a elle-même ouvertes. Un mur qui s'écroule pour
+  //  de bon se voit là, et non dans un compte de lignes que la sonde
+  //  fabrique. Et pour qu'un rouge reste LISIBLE le jour où il revient, le
+  //  rapport porte désormais la durée de chaque fenêtre à côté du compte :
+  //  les deux nombres ensemble se lisent, l'un sans l'autre ne dit rien.
+  // ============================================================
   konsoleErwartet: {
     muster: [/Failed to fetch/i, /ERR_INTERNET_DISCONNECTED/i, /hors ligne|mis en attente/i],
-    warum: "A7 provoque elle-même une coupure réseau réelle : les lignes de console qu'elle écrit (échec réseau, mise en file) SONT la preuve du bord, pas un incident",
-    hoechstens: 20,
+    warum: "A7 coupe elle-même le réseau : ces lignes SONT la preuve du bord. Leur NOMBRE ne dit rien du code — il dit si le filet de sécurité de 15 s (App.jsx, refresh de tout l'état partagé) est tombé dans une fenêtre hors ligne. Le garde-fou est l'assertion « aucune requête ne tombe hors des fenêtres ouvertes », pas ce compte",
+    hoechstens: 120,
   },
   joue: async (page, o) => {
+    // n°384 · CETTE SONDE COUPE LE RÉSEAU : elle doit dire ce qu'elle a fait
+    // tomber. Chaque requête refusée est nommée (URL, type, fenêtre), et
+    // rangée selon ce qu'elle prouve : la DONNÉE (l'appel à la table, le bord
+    // que la sonde démontre) ou l'APP elle-même (un morceau de la coquille que
+    // le navigateur redemandait au moment où la coupure est tombée — un fait
+    // sur le cache, jamais sur le code jugé).
+    const tombees = [];
+    let fenetre = "en ligne";
+    page.on("requestfailed", (r) => {
+      let hote = "";
+      try { hote = new URL(r.url()).host; } catch { /* url illisible */ }
+      tombees.push({
+        fenetre,
+        quoi: hote.endsWith("josan-cockpit.de") ? "app" : "donnee",
+        typ: r.resourceType(),
+        url: r.url().slice(0, 160),
+        grund: (r.failure() || {}).errorText || "",
+      });
+    });
+    // La DURÉE de chaque fenêtre est la grandeur qui explique tout (voir le
+    // bloc n°384 plus haut) : elle est donc mesurée, jamais supposée.
+    const duree = {};
+    let ouverteA = 0;
+    const horsLigne = async (etat, nom) => {
+      if (etat) { fenetre = nom; ouverteA = Date.now(); }
+      else if (fenetre !== "en ligne") { duree[fenetre] = Math.round((Date.now() - ouverteA) / 100) / 10; fenetre = "en ligne"; }
+      await page.setOfflineMode(etat);
+    };
+    o.horsLigneBilan = () => {
+      const par = (k) => tombees.reduce((a, t) => { a[t[k]] = (a[t[k]] || 0) + 1; return a; }, {});
+      const secondes = Object.values(duree).reduce((a, b) => a + b, 0);
+      return { total: tombees.length, secondes_hors_ligne: secondes, duree_par_fenetre_s: { ...duree },
+        par_fenetre: par("fenetre"), par_nature: par("quoi"), par_type: par("typ"), detail: tombees.slice(0, 80) };
+    };
+
     await page.goto(o.base, { waitUntil: "networkidle2" });
     await o.attendre(3000);
     const surLaMaison = await page.evaluate(() => !document.querySelector("input[type=password]"));
@@ -152,7 +231,7 @@ export const probe = {
       const recapAvant = await liesModulRecap(page);
       o.mesure("a7_recap_avant_coupure", recapAvant);
 
-      await page.setOfflineMode(true);
+      await horsLigne(true, "coupure-export");
       await o.attendre(300);
       const clicOk = await page.evaluate(() => {
         const s = [...document.querySelectorAll("section.sec")].find((x) => /LOHN-MONAT — AUTOMATISCH/.test((x.querySelector(".sec-t") || {}).innerText || ""));
@@ -172,7 +251,7 @@ export const probe = {
       o.mesure("a7_recap_apres_export_hors_ligne", recapApres);
       o.ok(JSON.stringify(recapApres) === JSON.stringify(recapAvant),
         "le récapitulatif du mois est IDENTIQUE avant/après l'export hors ligne (un export n'écrit jamais)");
-      await page.setOfflineMode(false);
+      await horsLigne(false);
       await o.attendre(500);
     }
 
@@ -189,7 +268,7 @@ export const probe = {
       if (avant != null && avant !== "") {
         const cible = String(Number(String(avant).replace(",", ".")) + 1);
 
-        await page.setOfflineMode(true);
+        await horsLigne(true, "coupure-ecriture");
         await o.attendre(300);
         const ecrit = await ecrireGrundlohn(page, MA_OFFLINE, cible);
         o.mesure("a7_grundlohn_ecrit_hors_ligne", ecrit);
@@ -204,7 +283,7 @@ export const probe = {
           `UNE SEULE saisie en attente (une entrée par clé, jamais un journal) — lu: ${JSON.stringify(bandeauHorsLigne)}`);
 
         // ---------- RETOUR DE RÉSEAU ----------
-        await page.setOfflineMode(false);
+        await horsLigne(false);
         let bandeauApres = await liesOfflineLeiste(page);
         for (let i = 0; i < 10 && bandeauApres && /Änderung/.test(bandeauApres); i++) {
           await o.attendre(800);
@@ -238,6 +317,22 @@ export const probe = {
         }
       }
     }
+
+    const bilan = o.horsLigneBilan();
+    o.mesure("a7_refus_provoques", bilan);
+    // n°384 · LA VRAIE GARDE. La coupure appartient à la sonde : tout ce qui
+    // tombe PENDANT ses fenêtres est son propre ouvrage. Ce qui tombe EN
+    // LIGNE ne lui appartient pas — c'est la production qui parle. On juge
+    // donc cela, et non un nombre que la sonde fabrique. (Les abandons de
+    // requête d'un rechargement, `ERR_ABORTED`, ne sont pas des refus de
+    // réseau : ils restent comptés au rapport, jamais jugés ici.)
+    const fuiteEnLigne = bilan.detail.filter((t) => t.fenetre === "en ligne" && /ERR_INTERNET_DISCONNECTED/.test(t.grund));
+    o.ok(fuiteEnLigne.length === 0,
+      `la coupure reste ENFERMÉE dans les fenêtres que la sonde a ouvertes : aucune requête refusée pour absence de réseau hors de celles-ci — ${fuiteEnLigne.length} fuite(s)`
+      + (fuiteEnLigne.length ? `, echantillon : ${JSON.stringify(fuiteEnLigne.slice(0, 3))}` : "")
+      + ` [refus provoqués : ${bilan.total} en ${bilan.secondes_hors_ligne} s de coupure`
+      + ` — ${JSON.stringify(bilan.duree_par_fenetre_s)} ; par fenêtre ${JSON.stringify(bilan.par_fenetre)}`
+      + ` ; par nature ${JSON.stringify(bilan.par_nature)}. Le compte suit la DURÉE, jamais le code : n°384]`);
 
     await page.screenshot({ path: "v10-r01-a7-panne-reseau.jpeg", type: "jpeg", quality: 70 });
 

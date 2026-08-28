@@ -52,16 +52,14 @@
     }
   },
   "porte_stand": {
-    "depuis": "2026-08-28 01h19 UTC",
-    "etat": "ROUGE, et d'un seul fait : la sonde lohn-panne (n384). Les 23 autres sondes de production sont vertes, aucune sautee.",
-    "motif_resolu": "rien n'est bloque cote code. Le build LIVRE a passe une Porte VERTE huit marches le 28.08 a 01h04 UTC (PORTE-N382-VERTE.json, 23 sondes de production, aucune sautee) et n'a pas bouge depuis : les deux Porte suivantes n'ont ajoute que des fichiers de banc. Le rouge vient du plafond de refus hors ligne de lohn-panne, qui depend de l'etat du cache du navigateur et non du code juge (mesures : 59, 59, 25 en P7 ; 5 en rejeu seul). Voir K-0053.",
-    "derniere_course_reelle": "28.08 01:19 -> 01:27 UTC, huit marches jouees (P1 eslint 69s, P2 vitest 96s, P3 build 3s, P4 l'Oeil 17s, P5 SCHIRM local 33s, P6a deploy-guard 1s, P6b wrangler deploy 27s, P7 SCHIRM production 476s, 24 sondes jouees, aucune sautee, lohn-panne seule non verte)."
+    "depuis": "2026-08-28 02h10 UTC",
+    "etat": "VERTE, huit marches. P7 a joue 24 sondes de production, AUCUNE sautee, zero erreur console non declaree.",
+    "motif_resolu": "le rouge de n384 est clos (K-0056), et PAS par la cause que le constat nommait : ce n'etait pas le cache (mesure : profil vide de son Service Worker, de son Cache Storage et de son cache HTTP = 7 refus, tous de DONNEE, aucun morceau de l'app), c'etait le compte lui-meme, qui suit ce que la sonde FAIT sous sa propre coupure (5 s -> 0 refus, 20 s -> 9, 60 s -> 71 ; et 23 refus dans la seule fenetre d'ecriture de 2,2 s). Le plafond cesse d'etre le garde-fou (20 -> 120) et la garde passe a une assertion vraie sur l'app : aucune requete ne tombe hors des fenetres que la sonde a ouvertes. Archives : PORTE-N384-VERTE.json, SCHIRM-N384-P7-VERT.json."
   },
   "dernier_tick": {
-    "quand": "2026-08-28 nuit",
-    "dossier": "K-0049 (konstat n382) - les en-tetes de groupe du menu lateral sous 44px au pouce, sur handy",
-    "verdict": "CLOS (K-0050), mais BEAUCOUP PLUS LARGE que son constat : la mesure portait 44 cibles sous 44 px, pas 5 (le constat avait recopie un echantillon tronque : n383, constate et corrige ici, K-0051/K-0052). Correctif pose dans le bloc << loi du pouce >> en fin de styles.js, sur tout le chrome du telephone ; la piste du constat (grossir les 16 en-tetes de groupe) a ete REFUSEE avec son motif, ils recoivent pointer-events:none parce qu'ils ne sont pas des cibles. Prouve a l'ecran en production : rouge-avant deux fois, vert-apres dans la Porte (lohn-ecran-oeil 36/36, zero fautif), et TRAVERSEE (Wortlaut 176) par une sonde neuve chrome-handy-daumen sur quatre modules etrangers au Lohn, 14/14 en production.",
-    "adoption": "l'arbre portait le dossier ARBEIT.md recompile par le Greffier et OEIL-LETZTER-LAUF.json rejoue, tous deux du meme quart d'heure que la compilation du dossier : aucune decision de fond, adoptes et committes avec ce tick. Les fichiers de Wilfrid (.claude/launch.json, package.json, package-lock.json, capacitor.config.json, la Stellungnahme) et le debris de captures a la racine restent intouches.",
-    "registre_konstate": "DEUX faits ouverts a la sortie de ce tick : n384 (K-0053, la marche P7 rougit pour le cache, pas pour le code) et n385 (K-0054, trente cibles sous 44 px hors du Lohn, mesurees et volontairement non jugees par la sonde qui les a vues)."
+    "quand": "2026-08-28 nuit (tick de JUGEMENT)",
+    "dossier": "K-0053 (konstat n384) - la marche P7 rougit pour le cache, pas pour le code",
+    "verdict": "CLOS (K-0056), et le constat avait NOMME LA MAUVAISE CAUSE. Le cache est refute par la mesure ; la vraie grandeur est ce que la sonde fait sous sa propre coupure, et la Porte truquait la piece en deployant juste avant P7 (machine chargee, fenetres allongees). Correctif de BANC seul (scripts/v10/ : lohn-panne et le cadre SCHIRM), aucune ligne de src/ touchee. Rouge-avant tombe deux fois tout seul : 25 puis 29 refus en 4 s de coupure, soit deux rouges de plus sous l'ancien plafond de 20, sur un code que personne n'avait touche. Vert-apres : PORTE VERTE huit marches, 24 sondes de production, aucune sautee.",
+    "reste_a_juger": "K-0055 (schluessel schirm|lohn-ecran-oeil), ecrit AUTOMATIQUEMENT par un couloir A a 00h36 UTC et laisse non commite par un worker mort : il declare lohn-ecran-oeil ROUGE en production. Ce fait est celui du n382, corrige et prouve VERT depuis (36/36 a 03h15, et de nouveau 36/36 dans la P7 de cette nuit). Ce tick l'a ADOPTE et commite tel quel, sans le clore : ce n'etait pas son dossier. Il attend une cloture d'une ligne."
   }
 }

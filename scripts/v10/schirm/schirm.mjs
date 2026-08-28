@@ -139,7 +139,19 @@ try {
     // du profil, qui est tout son sens.
     const contexteIsole = probe.braucht === "oeffentlich" ? await navigateur.createBrowserContext() : null;
     const page = contexteIsole ? await contexteIsole.newPage() : await navigateur.newPage();
-    page.on("console", (m) => { if (m.type() === "error") ligne.console_erreurs.push(m.text().slice(0, 200)); });
+    // n°384 : une ligne de console qui ne dit pas DE QUOI elle parle ne se
+    // trie pas. « Failed to load resource: net::ERR_INTERNET_DISCONNECTED »
+    // est le MÊME texte pour un morceau de l'app et pour un appel à la table
+    // de l'argent — deux faits sans rapport. Chrome porte l'URL dans la
+    // LOCALISATION du message, jamais dans son texte : on la recopie ici, une
+    // fois pour toutes les sondes, et le tri (comme le rapport) peut enfin
+    // nommer ce qui est tombé. Les `muster` déjà écrits ne sont pas ancrés en
+    // fin de chaîne : ils continuent de viser ce qu'ils visaient.
+    page.on("console", (m) => {
+      if (m.type() !== "error") return;
+      const ort = (m.location() || {}).url || "";
+      ligne.console_erreurs.push(m.text().slice(0, 200) + (ort ? ` @ ${ort.slice(0, 200)}` : ""));
+    });
     page.on("pageerror", (e) => ligne.console_erreurs.push(String(e).slice(0, 200)));
     await page.setViewport({ width: 1280, height: 900 });
 
