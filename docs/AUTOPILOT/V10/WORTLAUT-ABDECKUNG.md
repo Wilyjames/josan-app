@@ -2,14 +2,14 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-08-28 04:56.
+Compile le 2026-08-28 05:24.
 
 ## Le compte
 
-174 entrees marquees dans le Wortlaut, dont 5 aux numeros
+175 entrees marquees dans le Wortlaut, dont 5 aux numeros
 ambigus d'avant la numerotation continue (section dediee). Sur les
 autres, 166 portent au moins une preuve (citation au code
-livre, Revier a la table, dossier) ; 3 n'en portent AUCUNE : la
+livre, Revier a la table, dossier) ; 4 n'en portent AUCUNE : la
 premiere dette de la Campagne Zero, listee ci-dessous.
 
 ## Les regles sans preuve
@@ -17,6 +17,7 @@ premiere dette de la Campagne Zero, listee ci-dessous.
 5 : FAHRZEUG-QR SELF-SERVICE : le Mitarbeiter peut PRENDRE la voiture quand le Fuhrpark-Manager n'est PAS là — par QR
 8 : KRAFTSTOFF-RÜCKZAHLUNG : le carburant DÉJÀ ENVOYÉ à un Mitarbeiter doit être REMBOURSÉ par lui quand (a) son Schi
 9 : TOUT le paquet Fuhrpark en MENUS PRINCIPAUX du tiroir (pas enfoui dans une vue) : Übergabe-Protokolle, Fahrzeugpo
+185 : LA LOI DU POUCE ET LES TABLEAUX DE SAISIE : LA CELLULE N'EST PAS
 
 ## Les numeros ambigus par construction (lecon G4)
 
@@ -198,11 +199,12 @@ abschluss
 | 174 | LA CAMPAGNE COMMENCE PAR UN MITARBEITER-TEST PLANIFIABLE. | METHODE-v10 | 0 | R01 |
 | 175 | LES MITARBEITER-TEST SE CRÉENT UNE FOIS, POUR TOUTE LA CAMPAGNE. | METHODE-v10 | 0 | — |
 | 176 | LE TRANSVERSAL POUSSE LE SCÉNARIO JUSQU'AU BOUT DE SES IMPACTS. | METHODE-v10 | 0 | — |
-| 177 | LE MOTEUR APPLIQUE LES MIGRATIONS, ET LES ÉPROUVE À L'ÉCRAN. | METHODE-v10 | 1 | — |
-| 178 | LE CALIBRAGE DU MOTEUR : LE MODÈLE SUIT LA NATURE, LA CHARGE | METHODE-v10 | 1 | — |
+| 177 | LE MOTEUR APPLIQUE LES MIGRATIONS, ET LES ÉPROUVE À L'ÉCRAN. | METHODE-v10 | 1 | N370-SERRURE-DER-LOEHNE |
+| 178 | LE CALIBRAGE DU MOTEUR : LE MODÈLE SUIT LA NATURE, LA CHARGE | METHODE-v10 | 1 | N370-SERRURE-DER-LOEHNE |
 | 179 | URLAUB ET KRANKSCHREIBUNG COTE BÜRO : LA MÊME RÈGLE QUE LA | R01 | 0 | — |
 | 180 | Q20 TRANCHÉE, BRANCHE (b) : LA PORTE JOUE AUSSI LES ÉCRANS | METHODE-v10 | 1 | — |
 | 181 | Q19 TRANCHÉE, BRANCHE (b) : LE MOTEUR SE CONNECTE SEUL. Le | METHODE-v10 | 2 | — |
 | 182 | Q18 TRANCHÉE, AU-DELÀ DES DEUX BRANCHES PROPOSÉES : LA SÉRIE | METHODE-v10 | 1 | — |
 | 183 | L'ÉPREUVE FINALE DES MIGRATIONS, AVANT LE RESET FINAL. | METHODE-v10 | 1 | MIGRATIONS-ENDPRUEFUNG |
 | 184 | LA VÉRIFICATION DES MIGRATIONS VIT À TROIS ÉTAGES. Précise | METHODE-v10 | 1 | — |
+| 185 | LA LOI DU POUCE ET LES TABLEAUX DE SAISIE : LA CELLULE N'EST PAS | — | 0 | — |

@@ -4026,3 +4026,49 @@ ouvertes, après ré-explication.)
    Référence posée le 27.08 au soir : 46 migrations, toutes appliquées
    en base, aucune étrangère, empreinte des droits stable sur deux
    passages.]
+
+« n369 fai le toi mm 2) fai le toi mm 3) fais ce que tu trouves mieux » (28.08.2026)
+
+[→ (185) LA LOI DU POUCE ET LES TABLEAUX DE SAISIE : LA CELLULE N'EST PAS
+   UN BOUTON. Réponse à Q21, que Wilfrid a déléguée (« fais ce que tu
+   trouves mieux »). Elle tranche les 1751 cibles sous 44 px du n°386, et
+   elle le fait par une DISTINCTION, pas par une dispense.
+
+   LA RÈGLE. La loi du pouce (44 px, WCAG 2.5.5 niveau AAA) s'applique
+   PLEINEMENT à tout ce qui COMMANDE : boutons, onglets, croix de
+   fermeture, entrées de menu, liens — partout, à toutes les largeurs.
+   Elle NE s'applique PAS aux CELLULES D'UN TABLEAU DE SAISIE DENSE, et
+   seulement si les trois conditions tiennent ENSEMBLE :
+     (a) le tableau défile dans son PROPRE cadre, sans faire déborder le
+         corps de la page (la loi L1 reste due, et elle est mesurée) ;
+     (b) chaque cellule tient au moins le seuil AA — 24 px (WCAG 2.5.8,
+         Target Size Minimum, qui prévoit lui-même ses exceptions) ;
+     (c) l'écran reste CONSULTABLE au doigt : on peut lire, faire défiler
+         et atteindre chaque ligne sans zoom.
+
+   POURQUOI, ET CE QUE CELA COÛTERAIT DE FAIRE AUTREMENT. Grossir 1746
+   cellules à 44 px allongerait le tableau de moitié sans le rendre
+   utilisable : huit colonnes n'entrent pas dans 375 px, quelle que soit
+   leur hauteur. Saisir soixante-quinze salaires est un travail de
+   bureau ; l'exiger au pouce serait se donner raison sur le papier en
+   dégradant l'écran pour de vrai.
+
+   CE QUE LA RÈGLE FAIT SORTIR — et c'est là qu'elle sert. Appliquée aux
+   mesures du 28.08, elle acquitte 1671 cellules (31 à 35 px, toutes
+   au-dessus de 24) ET ELLE CONDAMNE SOIXANTE-QUINZE CIBLES QUE PERSONNE
+   N'AVAIT ISOLÉES : `button.edp-del`, la croix qui RETIRE UNE LIGNE,
+   mesure 25 × 21 px. Elle échoue au seuil AA, et ce n'est pas une
+   cellule de saisie — c'est une commande, et une commande DESTRUCTRICE,
+   la plus dangereuse à toucher par erreur dans un tableau dense. Elle
+   relève donc de la règle pleine : à corriger, et en premier.
+
+   CE QUI RESTE DÛ MALGRÉ L'EXCEPTION : un écran de saisie qui n'est pas
+   utilisable au pouce doit rester CONSULTABLE au pouce (condition c).
+   L'exception dispense de la taille des cellules, jamais de la
+   lisibilité ni de l'atteignabilité — si un jour la mesure montre qu'on
+   ne peut plus lire une ligne ni la faire défiler à 375 px, l'exception
+   tombe et la question se rouvre.
+
+   Q22 (la case de 13 × 13 px enveloppée dans son label) reste ouverte :
+   elle pose une autre question — ce que le doigt VISE plutôt que ce que
+   la sonde MESURE — et se tranchera pour toutes les cases à la fois.]

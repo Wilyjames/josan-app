@@ -22,25 +22,27 @@
   },
   "offene_korrekturen": [
     {
-      "defekt": "n369",
-      "wo": "console du projet Supabase (Authentication > Sign In / Providers > Email) — PAS une migration : ce reglage ne vit pas dans le depot",
-      "geste": "desactiver << Allow new users to sign up >>, cad disable_signup = true",
-      "warum_nicht_der_motor": "il touche aux DROITS, et il ne s ecrit pas en SQL. Le moteur mesure, il ne pose pas.",
-      "kontrolle_danach": "DES DEUX COTES, comme le Wortlaut 177 l exige. (a) Celui qui devait perdre : GET /auth/v1/settings rend disable_signup = true (sonde netzwerk-ohne-sitzung, mesure n369_etat, elle le dira d elle-meme). (b) Celui qui devait garder : une invitation par la porte Edge admin-accounts cree toujours un compte — l API admin n est pas soumise a ce reglage, mais cela se VERIFIE, cela ne se suppose pas."
-    },
-    {
       "defekt": "n370",
       "wo": "supabase/migrations/20260813120000_app_state_lohn_rollen.sql (app_state_ist_lohn) ET le modele de donnees de app:stammdaten",
       "geste": "AUCUN geste simple. Ajouter app:stammdaten a la serrure fermerait la liste des Mitarbeiter, les adresses de chantier, les fonctions et la PSA a tous ceux qui n ont pas lohn.select. Sortir loehne, zuschlaege et funktionsZusaetze du blob est un chantier de modele de donnees.",
       "warum_nicht_der_motor": "le 13.08 avait deja nomme la regle qui s applique ici : << on ne troque pas une faille contre une panne >>. Le choix entre les deux branches revient a Wilfrid.",
-      "kontrolle_danach": "a l ecran, des deux cotes : un profil sans lohn.select ne lit plus les taux, et un profil lohn/geschaeftsfuehrung/administrator continue de les lire ET de les regler. Session requise (Q19)."
+      "kontrolle_danach": "a l ecran, des deux cotes : un profil sans lohn.select ne lit plus les taux, et un profil lohn/geschaeftsfuehrung/administrator continue de les lire ET de les regler. Session requise (Q19).",
+      "instruit_le": "2026-08-28 par Claude, ordre de Wilfrid (fai le toi mm)",
+      "dossier": "docs/AUTOPILOT/V10/DOSSIERS/N370-SERRURE-DER-LOEHNE.md — PRET A JOUER, tick de jugement (le mot lohn declenche la charge max du Wortlaut 178).",
+      "voie_trouvee": "la serrure couvre state:lohn% par un LIKE : une cle state:lohnsaetze est protegee LE JOUR OU ELLE NAIT, sans toucher ni la migration ni la policy. Les 109 usages de sd.loehne ne changent PAS — seuls SEPT points de passage (5 lectures via normSd, 3 ecritures) sont a toucher.",
+      "fait_re_mesure": "p-rolle-verwaltung (sans lohn.select) lit bien les 12 taux, les majorations — et AUSSI dispoPin et chefTel, que le constat ne nommait pas.",
+      "warum_nicht_jetzt": "sept points de passage sur le chemin de la paie, un miroir, une sauvegarde et une cascade qui reecrit le blob entier : chacun peut faire disparaitre un taux en silence. La faille exige d etre CONNECTE ; une paie sans taux se voit le jour du virement. Le chantier est chiffre et reversible geste par geste — il lui faut un tick entier."
     },
     {
       "defekt": "n386",
       "wo": "l ecran Stammdaten rendu a 375 px (le tableau MITARBEITER de src/legacy/App.jsx) ; la loi du pouce vit dans le bloc @media(max-width:640px) de src/styles.js",
       "geste": "AUCUN geste simple, et surtout pas un min-height. 1746 des 1748 cibles restantes sont les cellules d un tableau de saisie de 75 lignes : les grossir ne rendrait pas l ecran utilisable au pouce, seulement plus long a faire defiler. Les quatre branches sont ecrites en Q21 (rien ne change et l exception s ecrit dans la loi ; une liste de fiches sous 640 px ; consultation seule sous 640 px ; exception nommee pour les cellules de tableau). Les deux cases natives restantes attendent Q22.",
       "warum_nicht_der_motor": "cela decide de ce que l app MONTRE de son fichier du personnel sur un telephone, et, pour une branche, retire une fonction a un profil. C est la forme d un ecran metier, pas une mesure. Q22, elle, decide de ce que la LOI mesure sur toute l app : une regle de mesure changee en cours de campagne fait bouger des chiffres sans qu une ligne d app ait change.",
-      "kontrolle_danach": "a l ecran, en production, profil V10 a 375 px : la sonde chrome-handy-daumen rend stammdaten_handy.balayage_nb et sa coupure tabelle_nb / ausser_tabelle_nb a chaque lauf, avec le detail par gabarit. Le jour ou la branche choisie sera posee, ce compte le dira. Il vaut 1748 / 1746 / 2 le 28.08 a 03h52 UTC."
+      "kontrolle_danach": "a l ecran, en production, profil V10 a 375 px : la sonde chrome-handy-daumen rend stammdaten_handy.balayage_nb et sa coupure tabelle_nb / ausser_tabelle_nb a chaque lauf, avec le detail par gabarit. Le jour ou la branche choisie sera posee, ce compte le dira. Il vaut 1748 / 1746 / 2 le 28.08 a 03h52 UTC.",
+      "tranche_le": "2026-08-28 par Claude, delegation de Wilfrid (fais ce que tu trouves mieux)",
+      "entscheidung": "Wortlaut 185 : la cellule n est pas un bouton. La loi du pouce vaut pleinement pour tout ce qui COMMANDE ; elle ne vaut pas pour les cellules d un tableau de saisie dense, sous trois conditions (defilement dans son propre cadre, seuil AA de 24 px par cellule, ecran consultable au doigt). Q21 est CLOSE.",
+      "reste_a_faire": "UN correctif, isole par la regle elle-meme : button.edp-del (la croix qui retire une ligne) mesure 25x21 px — sous le seuil AA, et ce n est pas une cellule mais une commande DESTRUCTRICE. 75 occurrences, un seul selecteur CSS dans src/styles.js. A jouer par un tick, avec preuve a l ecran a 375 px et la Porte.",
+      "q22": "reste ouverte, question distincte (la case de 13x13 px enveloppee dans son label : ce que le doigt vise plutot que ce que la sonde mesure)."
     }
   ],
   "decisions_de_wilfrid_27_08_soir": {
@@ -80,5 +82,15 @@
     "outils": "scripts/v10/oeil/rollen-konten.mjs (creer/verifier, --pruefen pour lire sans agir) et scripts/v10/oeil/rollen-probe.mjs (la preuve a l ecran).",
     "fuer_den_tick": "A1 branche authentifiee n est PLUS bloquee. Le tick qui la jouera dispose des cinq roles : a lui la matrice complete — qui ouvre le Lohn, qui LIT, qui ECRIT, qui CLOTURE, a l ecran ET au reseau (une ecriture refusee par l ecran mais acceptee par la base est un defaut de securite), plus la Lohn-Freigabe verrouillee et qui peut la lever.",
     "am_ende": "ces comptes partent au reset final, comme les P-R01-*."
-  }
+  },
+  "erledigt_von_claude": [
+    {
+      "defekt": "n369",
+      "quand": "2026-08-28",
+      "ordre_verbatim": "n369 fai le toi mm",
+      "was": "disable_signup = true pose sur le projet de production par l API de gestion.",
+      "beweis": "des deux cotes, registre K-0061 : signup anonyme 500 (accepte, echec SMTP) vers 422 Signups not allowed ; rollen-probe VERT 5/5 apres ; porte admin HTTP 200 (compte ne puis supprime). Aucun mail reel envoye.",
+      "kontrolle_permanente": "la sonde netzwerk-ohne-sitzung porte la mesure n369_etat et le dira d elle-meme si le reglage se rouvrait."
+    }
+  ]
 }

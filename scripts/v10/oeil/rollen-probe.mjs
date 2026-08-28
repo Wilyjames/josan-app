@@ -74,22 +74,40 @@ try {
         const msg = await page.evaluate(() => (document.body.innerText.match(/E-Mail oder Passwort falsch|[A-ZÄÖÜ][^\n]{5,80}/) || [""])[0]);
         verdict = "ROUGE"; detail = `la connexion n'aboutit pas — ecran : « ${msg.slice(0, 60)} »`;
       } else {
-        // Ce que le menu OFFRE réellement (les clefs de vue rendues).
-        await new Promise((s) => setTimeout(s, 2500));
+        // ATTENDRE QUE L'ÉCRAN SE TAISE, jamais un délai fixe (28.08) :
+        // le premier jet lisait à 2,5 s et criait une régression sur
+        // `chefin` — dont le menu (400 lignes) met ~10 s à se rendre. Un
+        // délai fixe mesure un écran à moitié né. On lit donc jusqu'à ce
+        // que deux lectures consécutives donnent la même longueur.
+        let stable = 0, avant = -1;
+        for (let i = 0; i < 30 && stable < 2; i++) {
+          await new Promise((s) => setTimeout(s, 1000));
+          const n = await page.evaluate(() => document.body.innerText.length);
+          stable = n === avant ? stable + 1 : 0;
+          avant = n;
+        }
         const offert = await page.evaluate(() => {
           const clefs = new Set();
           for (const el of document.querySelectorAll("[data-view], [data-v], button, a, li")) {
             const v = el.getAttribute("data-view") || el.getAttribute("data-v");
             if (v) clefs.add(v);
           }
-          return { clefs: [...clefs], texte: document.body.innerText.slice(0, 4000) };
+          // JAMAIS de troncature (28.08) : le premier jet lisait les 4000
+          // premiers signes, et le menu de `master` — qui voit TOUT — pousse
+          // les libelles de paie au-dela. La sonde criait alors une
+          // regression qui n'existait pas, sur les deux roles les plus
+          // charges. Un echantillon pris pour le tout, la famille du n382.
+          return { clefs: [...clefs], texte: document.body.innerText };
         });
         const soll = DISPO_ALLOW[r.drole] || [];
         const paieSoll = VUES_PAIE.filter((v) => soll.includes(v));
         // Deux lectures indépendantes : les clefs de vue si l'app les
         // expose, sinon les libellés du menu (l'écran, toujours l'écran).
         const paieVu = VUES_PAIE.filter((v) => offert.clefs.includes(v));
-        const libelles = /Lohn|Stundenl|Nachweis/i.test(offert.texte);
+        // Les libelles EXACTS du menu (DISPO_LABEL cote app), pas un
+        // « Lohn » qui attraperait « Lohnbuchhaltung » dans un titre de
+        // profil ou le nom du role affiche en tete.
+        const libelles = /Lohn \(automatisch\)|Lohnabrechnungen|Lohn-Monat|Stundenl(ö|oe)hne/i.test(offert.texte);
         const attenduVisible = paieSoll.length > 0;
         const ok = offert.clefs.length ? (paieVu.length > 0) === attenduVisible : libelles === attenduVisible;
         verdict = ok ? "vert " : "ROUGE";
