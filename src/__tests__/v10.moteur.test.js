@@ -856,3 +856,20 @@ describe("v10 · la Porte mesure ce qui a CHANGE (28.08)", () => {
     expect(p).toMatch(/uiBeruehrt = geaendert\.alles \|\| geaendert\.dateien\.some\(\(f\) => f\.startsWith\("src\/"\)\)/);
   });
 });
+
+describe("v10 · la fenetre de mesure vaut AUSSI pour le pool (28.08, voie a)", () => {
+  it("㊺ aucun mesureur ne se lance pendant qu'une Porte mesure", () => {
+    const s = readFileSync(join(RACINE, "scripts/v10/moteur/serie.ps1"), "utf8");
+    const cli = readFileSync(join(RACINE, "scripts/v10/moteur/moteur-cli.mjs"), "utf8");
+    // La Porte prend MESS depuis toujours, mais seule la RONDE la
+    // respectait : les mesureurs ecrivaient par-dessus. Mesure du 28.08 :
+    // vitest ROUGE sur un test qu'un AUTRE worker ecrivait, vert deux
+    // minutes plus tard sans qu'une ligne ait bouge.
+    expect(cli, "on peut LIRE une ecluse sans la prendre").toContain('geste === "schleuse-pruefe"');
+    expect(s, "le pool consulte la fenetre avant de lancer").toContain('MoteurCli "schleuse-pruefe" @("MESS")');
+    expect(s, "et s'abstient quand elle est prise").toMatch(/if \(-not \$libre\)[\s\S]{0,160}return/);
+    // La limite est ECRITE, pas cachee : les mesureurs deja en route
+    // continuent d'ecrire. Reduire la fenetre n'est pas la fermer.
+    expect(s, "la limite est nommee dans le code").toMatch(/DEJA en route continuent d'ecrire/);
+  });
+});

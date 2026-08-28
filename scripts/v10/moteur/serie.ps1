@@ -236,6 +236,22 @@ function PoolLebende {
 
 function PoolPflegen {
   if (Test-Path $Stop) { return }
+  # LA FENETRE DE MESURE VAUT AUSSI POUR LE POOL (28.08 22h, voie (a)).
+  # La Porte prend l'ecluse MESS pendant toute sa course — mais seule la
+  # RONDE la respectait ; les mesureurs, eux, ecrivaient par-dessus.
+  # Mesure : la Porte a rendu vitest ROUGE sur un test qu'un autre worker
+  # ETAIT EN TRAIN D'ECRIRE, et la meme suite passait verte deux minutes
+  # plus tard sans qu'une ligne ait ete corrigee. Un worker peut donc
+  # voir rouge a cause du travail d'un autre et perdre un deploiement
+  # legitime. On ne LANCE donc plus de mesureur pendant qu'une Porte
+  # mesure. Limite honnete, ecrite ici et pas cachee : les mesureurs
+  # DEJA en route continuent d'ecrire — ceci reduit la fenetre de
+  # collision, il ne la ferme pas. La fermer demanderait un arbre par
+  # worker (voie (b)), qui se decidera sur la mesure de ce qui reste.
+  $m = MoteurCli "schleuse-pruefe" @("MESS") $null
+  $libre = $true
+  try { $libre = ($m.out | ConvertFrom-Json).frei } catch { }
+  if (-not $libre) { Log "POOL: une Porte mesure (fenetre MESS prise) - aucun mesureur lance, l'arbre reste immobile."; return }
   $vivants = PoolLebende
   # La serie EST le correcteur : elle s'annonce au plan comme tel quand
   # elle tient un tick, sinon le plan lui rendrait un second correcteur.

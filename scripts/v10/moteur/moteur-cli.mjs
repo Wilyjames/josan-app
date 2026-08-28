@@ -32,7 +32,12 @@ async function stdinLesen() {
   return Buffer.concat(morceaux).toString("utf8");
 }
 
-if (geste === "schleuse-nimm") {
+if (geste === "schleuse-pruefe") {
+  // LIRE une ecluse sans la prendre — le pool doit savoir si une Porte
+  // mesure, sans lui voler sa fenetre au passage (Wortlaut 187, voie a).
+  const { pruefe } = await import("./schleuse.mjs");
+  console.log(JSON.stringify(pruefe(rest[0] || "MESS")));
+} else if (geste === "schleuse-nimm") {
   const r = nimm(rest[0], rest[1] || "serie");
   console.log(JSON.stringify(r));
   process.exit(r.genommen ? 0 : 1);
