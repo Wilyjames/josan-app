@@ -3234,3 +3234,46 @@ A8 (six langues), A9 (Œil, téléphone), A11 (KostenTab Zuordnung/
 Verteilung à l'écran), A13 (trace), A14 (poids 69×5) ; TEST 39 : A5
 (bords Schulung — Mitarbeiter vide = groupe, Bis avant Von) et A11/A13
 (Kosten Schulung visibles au KostenTab, trace de création/suppression).
+
+## R11 (28.08 matin, tick de MESURE, sonnet) — le calendrier avait fait le geste tout seul, il ne restait qu'à lire l'écran
+
+ADOPTION d'abord : une sonde R12 (cascade orphelins) achevée par un
+worker mort traînait non committée, avec ses trois captures et le
+correctif de son script (attente 2,5 s + lecture DOM au lieu de 0,5 s).
+Rien à elle n'appartenait à R11 — commitée telle quelle, sans y toucher.
+
+LA LEÇON, RÉUTILISABLE PAR N'IMPORTE QUEL TICK : `RETEST-QUEUE.md` porte
+des lignes `RESERVE` avec une **CONDITION DE SORTIE datée** — pas « à
+refaire un jour », une **date et une heure précises**, écrites parce
+qu'un tick antérieur avait DÉJÀ armé un témoin réel et attendait
+seulement que le calendrier de production le fasse mûrir. Trois lignes
+(l.180, l.221, la branche `alter` de l.21) portaient toutes la même
+échéance — **27.08.2026 12:44** — sur le même témoin natif
+(`P-TEST40-Kegel · T12-C`, 3 pièces chez Alex Nguefack, dehors depuis
+le 20.08). Ce tick tombait le 28.08 : l'échéance était déjà passée.
+**Chercher ces dates avant de chercher du travail neuf coûte une
+lecture de fichier et rapporte une preuve d'écran gratuite** — aucun
+geste métier, aucune fabrication, juste attendre que le temps réel ait
+fait son office puis regarder.
+
+MESURÉ, EN LECTURE SEULE : `Material ▸ Bestand & Radar` (App.jsx,
+`seg==="bestand"`) et `Material ▸ QR-Verfolgung` (MaterialVerfolgung.jsx,
+`seg==="verfolgung"`) sont **deux composants distincts** qui lisent
+tous deux `offeneRueckgaben` — le premier porte la section
+`RÜCKGABE-RADAR`, le second seul porte l'onglet `🤖 Vorschläge` (le
+Vorschlag `rueckgabe_faellig` côté Disposition). Un tick qui cherche
+« le radar » sur le mauvais des deux perd du temps à chercher un onglet
+qui n'y est pas — piège qu'une sonde a payé une fois avant de trouver
+le bon écran (garder le nom `MaterialVerfolgung.jsx` en tête : c'est
+lui qui porte « QR-Verfolgung », pas « Bestand & Radar »).
+
+RÉSULTAT : `RÜCKGABE-RADAR (1)` motif « letzter Stand älter als 7 Tage »,
+`VORSCHLÄGE DES RADARS (1)` détail EXACT « seit über 7 Tagen draußen
+(Einsatz läuft noch) », jamais « beendet » ; contre-épreuve homme
+(Wortlaut 163) tenue — la Mitarbeiter-Ansicht d'Alex Nguefack, cloche
+ouverte, ne porte aucune mention neuve. Les DEUX branches du Vorschlag
+(`einsatz` prouvée le 22.08, `alter` prouvée ce jour) sont maintenant
+vertes à l'écran sur données réelles. Konstat `K-0070`, RETEST-QUEUE.md
+l.21/l.180/l.221 mis à jour, `KAMPAGNE-STAND.json` R11 réécrit (la
+première main du matin même contenait déjà un faux négatif sur le
+préalable — `K-0068` — corrigé dans la même mise à jour).
