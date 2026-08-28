@@ -3679,3 +3679,59 @@ toujours son propre tick.
 
 Registre : K-0103. Aucun défaut neuf. Aucune ligne d'application
 touchée par ce tick.
+
+
+## 28.08.2026 : ADOPTION (quatre ticks morts) PUIS R01, A1 — LA MATRICE DES RÔLES ACHEVÉE (K-0107)
+
+Arbre trouvé sale à l'ouverture de ce tick R01 : quatre paquets de
+mesures déjà conclues au registre mais jamais suivies de leur commit
+— R07-A3 (K-0101, cycle de vie d'un document), R08 TEST 13×24 (K-0102,
+semaine à cheval sur le Nouvel An), R11 A5 (K-0100, défaut n394 nommé),
+et une série de captures/rapports n370 (URTEIL-A, urteil, urteil2,
+MONAT-LOHN) sans AUCUN konstat écrit — ce dernier paquet est une
+investigation JUGEMENT restée sans conclusion, donc adoptée comme
+PREUVE BRUTE seulement, pas comme un verdict. Tout committé en un seul
+geste ADOPTION, à l'écart des fichiers de Wilfrid (`.claude/launch.json`,
+`package.json`, `package-lock.json`, `capacitor.config.json`,
+la Stellungnahme) et des fichiers en cours d'écriture par un AUTRE
+worker vivant pendant ce même tick (`INSTRUIT/R07.md`, `INSTRUIT/R11.md`,
+un nouveau `r12-l238-kraftstoff-tuev-probe.mjs`) — ceux-là restent à
+leur propre auteur.
+
+Puis le tick R01 lui-même : K-0099 avait joué la moitié ÉCRITURE/CLÔTURE
+d'A1 sur DEUX rôles (`lohn` ECRIT+CLÔTURE, `einsatzleiter` LECTURE-SEULE).
+La sonde `lohn-a1-schreibrecht-cloture-rollen.schirm.mjs` a été ÉTENDUE
+(pas réécrite) à `master` et `chefin` (même attendu ECRIT+CLÔTURE que
+`lohn` — `DISPO_ALLOW` les nomme aux mêmes vues) et à `verwaltung`
+(attendu neuf, AUCUNE-VUE : `DISPO_ALLOW.verwaltung` ne porte NI
+`lohnauto` NI `loehne` NI `lohnmonat` NI `lohn` — à distinguer du cas
+LECTURE-SEULE d'`einsatzleiter`, qui reçoit au moins `lohnauto`. Une
+sonde qui aurait réutilisé la branche LECTURE-SEULE pour `verwaltung`
+aurait échoué au premier clic — recherché exprès une vue absente n'est
+PAS une erreur de sonde ici, c'est le résultat attendu).
+
+MÊME PRUDENCE que K-0099, explicitement reconduite : aucune mutation de
+donnée de paie n'a été tentée — le Grundlohn des semis `P-R01-*` restait,
+au moment de ce tick, cité dans les preuves n370 tout juste adoptées
+(sans conclusion), et éditer un taux aurait risqué de percuter une
+mesure en cours ailleurs. La sonde ne lit que `readOnly`/`disabled`/la
+présence des commandes.
+
+RÉSULTAT, cinq rôles, trois lauf consécutifs en PRODUCTION : VERT,
+VERT, VERT, sans un seul écart. `lohn`, `master`, `chefin` rendent
+Stundenlöhne à 1071/1071 inputs éditables sur 78 lignes et Lohn-Monat
+à 9/9 cases `abgerechnet` cliquables (DATEV-Export + CSV présents) ;
+`einsatzleiter` ne reçoit que `lohnauto`, sans une seule saisie ;
+`verwaltung` ne reçoit AUCUNE des quatre vues de paie, et le mot
+« Lohn » n'apparaît nulle part dans le corps de sa page.
+
+A1 EST DÉSORMAIS COMPLÈTE côté MATRICE DES RÔLES (lecture + écriture/
+clôture, les cinq rôles). AUCUN DÉFAUT NEUF CONSTATÉ. Registre : K-0107.
+
+CE QUI RESTE OUVERT DANS A1, NOMMÉMENT : la Lohn-Freigabe verrouillée
+(bandeau documents/Klärung, indépendant du rôle — jamais mesurée) ; le
+volet RÉSEAU (une écriture refusée par l'écran mais acceptée par la
+base — attend son propre tick, même prudence que TEST 43/n370, jamais
+un PATCH brut sur le blob des 69 salariés réels). A3 à A15 et le reste
+du transversal du lieu (hors concurrence Konditionen, déjà K-0091)
+restent non joués pour R01.
