@@ -4465,3 +4465,31 @@ pas forcement une source plus fraiche que le registre qu'il est cense
 resumer. Correction de fond (mettre a jour DOSSIERS/R01.md lui-meme)
 laissee au tick qui a la main sur le Greffier — hors mandat d'un tick
 de MESURE sur R01.
+
+## 29.08 (Berlin, sonnet) — R01, une clef mise de cote ne se re-mesure pas au registre, seulement au journal
+
+Reprise du dernier bord ouvert d'A12 (Schicht a cheval sur minuit),
+deja mis de cote le 28.08 (K-0174 konstat, K-0175 zurueckgestellt) pour
+saturation machine. Discipline suivie a la lettre : mesurer AVANT de
+tenter (lecon deja payee par K-0126), pas re-tenter a l'aveugle.
+
+Deux lectures Get-CimInstance Win32_OperatingSystem prises a la suite,
+plus l'echec par timeout de sitzung-diagnose.mjs lui-meme (30000 ms
+depasses des la premiere navigation), ont confirme une charge EGALE OU
+PIRE qu'a la derniere tentative (115 a 221 Mo de RAM libre sur 7,4 Go,
+contre 137 Mo qui avait deja bloque K-0174). Aucun geste Puppeteer n'a
+ete tente au-dela de ce diagnostic : ouvrir un browserContext dans ces
+conditions n'aurait fait qu'ajouter de la contention au travail
+legitime d'autres workers, pour reproduire un resultat deja etabli.
+
+LA LECON : la bibliotheque du Greffier (register.mjs) refuse a raison
+tout nouveau `konstat` sur une clef deja `zurueckgestellt` — ce n'est
+pas un obstacle a contourner, c'est le mecanisme qui empeche un fait
+mis de cote de se faire reconstater en boucle a chaque tick qui le
+retrouve inchange. Quand rien n'a change depuis la derniere mise de
+cote, le bon geste n'est PAS d'ecrire une nouvelle entree au registre
+(le confirmerait a tort comme un fait NEUF) mais de PROLONGER le recit
+au KAMPAGNE-STAND.json (revier_stand.R01) et ICI, pour que le prochain
+tick sache que la fenetre n'est toujours pas ouverte sans avoir a
+refaire la mesure depuis zero. Le registre garde les faits ; le journal
+garde l'histoire de leur attente.
