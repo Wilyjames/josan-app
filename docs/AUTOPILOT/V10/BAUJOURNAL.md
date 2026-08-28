@@ -3340,3 +3340,43 @@ départager sur ce terrain — aucune ligne du Kasten ne porte de
 Funktion ouverte, aucun des six P-* n'a de qualification enregistrée.
 RETEST-QUEUE.md ligne ajoutée (RESERVE), `KAMPAGNE-STAND.json` R08
 complété, konstat `K-0076`.
+
+## 28.08 matin (tick de MESURE) — R07 : la frontière de la Schulung franchie, et le prix caché d'un « + Mitarbeiter »
+
+R07 (Documents Pflicht et Planbarkeit), tick MESURE du 28.08 (deuxième
+main du dossier, suite à `c988f2c0`) : LA FRONTIÈRE NOMMÉE PAR LE TICK
+PRÉCÉDENT — prouver le refus RÉEL d'une Zuweisung pendant une Schulung,
+restée injouable faute de Baustelle — a été franchie. `P-R08-BAUSTELLE`
+(persistante depuis le tick R08 du matin) a donné sa date exacte
+(2026-08-29, Samstag) par lecture de `.wm-range` + `.wm-n` ; une
+Schulung `von=bis=2026-08-29` a été créée sur `P-R01-VOLLZEIT` ; la
+tentative de Zuweisung CE MÊME jour a été REFUSÉE, toast exact
+« P-R01-VOLLZEIT kann nicht eingeplant werden — in Schulung
+(R07 — TEST verrou planning Schulung) · 29.08.26 », champ revenu vide
+(l'écriture n'a jamais atteint le state). TEST 39 A12 est VERT.
+
+LA LEÇON DE SONDE, PAYÉE PUIS CORRIGÉE DANS LE MÊME TICK : cliquer
+« + Mitarbeiter » pour faire apparaître le champ `k2-manames` ne
+navigue pas — il ÉCRIT. `addP` (App.jsx l.3015-3016) pousse une ligne
+avec une Funktion déjà choisie (`FUNKTIONEN[0]`, ici « 100 SI ») et le
+commentaire du 06.08 la dit « inerte tant qu'aucun nom n'est saisi ».
+Elle ne l'est pas à l'écran : la carte du mosaïque Wochenplan a montré
+un poste ouvert visible (« (offen) · 100 SI ») AVANT tout Speichern et
+AVANT tout nom. Ce tick a supprimé la ligne (`.edp-del`, App.jsx
+l.3791) et reverifié la carte identique à l'avant — aucun résidu
+laissé sur `P-R08-BAUSTELLE`, territoire d'un autre dossier. LA RÈGLE
+POUR LA SUITE : toute sonde qui utilise « + Mitarbeiter » sur un objet
+partagé DOIT supprimer la ligne si aucun nom n'a été posé, et
+RE-VÉRIFIER la carte au mosaïque avant de conclure — ne jamais supposer
+qu'une ligne vide « disparaît d'elle-même » (ce qu'une note antérieure,
+K-0073/R08, avait cru observer).
+
+RE-VÉRIFICATION D'UN HÉRITAGE DU DOSSIER : le texte de l'entrée 165
+(mesure du 22.08) dit qu'un nom inconnu « passe la porte entièrement ».
+Le code actuel (`darfEingeplantWerden`, commentaire n°343 · Wortlaut
+171 · Wilfrid Q17 branche (c)) REFUSE désormais un nom inconnu — déjà
+reconfirmé à l'écran aujourd'hui par R08 (K-0073). Le dossier R07 cite
+sa mesure du 22.08 comme point de départ, pas comme verdict ; ce tick
+note l'écart pour le prochain jugement du Wortlaut, sans y toucher
+(lecture seule). Aucun défaut nouveau. Konstat `K-0079`,
+`KAMPAGNE-STAND.json` R07 complété.
