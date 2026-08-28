@@ -356,11 +356,21 @@ const kv = {
     return neu;
   },
 
+  // n390 (28.08) — DAS AUTO GING, DIE PAPIERE BLIEBEN. La cascade filtrait
+  // zuordnungen/ereignisse/kfzKosten/versicherungen et oubliait les DEUX
+  // collections qui portent elles aussi un fahrzeugId reel : le
+  // Fahrzeugpostfach (dokumente) et les protocoles Ubergabe/Rucknahme.
+  // Un vehicule supprime laissait donc ses papiers dans state:fuhrpark,
+  // rattaches a un fahrzeugId que plus aucune voiture ne portait.
+  // fahrzeugAnfragen n'est PAS concerne : une Anfrage est la demande d'un
+  // Mitarbeiter ({id, maId, maName, grund, status}), sans fahrzeugId.
   async loeschen(id) {
     const S=norm(await sGet(FUHRPARK_KEY,null));
     await sSet(FUHRPARK_KEY,{...S,fahrzeuge:S.fahrzeuge.filter((f)=>f.id!==id),
       zuordnungen:S.zuordnungen.filter((z)=>z.fahrzeugId!==id),ereignisse:S.ereignisse.filter((e)=>e.fahrzeugId!==id),
-      kfzKosten:S.kfzKosten.filter((k)=>k.fahrzeugId!==id),versicherungen:(S.versicherungen||[]).filter((v)=>v.fahrzeugId!==id)});
+      kfzKosten:S.kfzKosten.filter((k)=>k.fahrzeugId!==id),versicherungen:(S.versicherungen||[]).filter((v)=>v.fahrzeugId!==id),
+      dokumente:(S.dokumente||[]).filter((d)=>d.fahrzeugId!==id),
+      protokolle:(S.protokolle||[]).filter((p)=>p.fahrzeugId!==id)});
     return {id};
   },
 
