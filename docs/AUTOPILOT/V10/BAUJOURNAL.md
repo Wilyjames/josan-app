@@ -2776,3 +2776,37 @@ pas seulement une fois au début du tick — car un autre worker peut
 `R01.md`, `serrure-app-state-lesen.ps1`, `serie.ps1` et
 `v10.moteur.test.js` ont tous changé sous ce tick sans qu'il y touche :
 aucun n'a été committé par lui, chacun laissé au worker qui le porte.
+
+
+UN REFUS PARTAGÉ PAR TROIS PORTES N'A BESOIN D'ÊTRE PROUVÉ À L'ÉCRAN
+QU'UNE FOIS, SI LE CODE MONTRE QU'ELLES PARTAGENT LE MÊME GESTE.
+Tick R12 (MESURE, 28.08). Le Wortlaut 170 (pas de Zuordnung sans permis
+au dossier) tient sur trois portes du Fuhrpark : Zuordnung SOFORT
+(`repository.js#zuordnen`), Zuordnung par période
+(`zuordnungPeriodeSpeichern`) et le protocole de prise en main
+(`protokollAnlegen`, art `uebernahme`, y compris le QR self-service).
+Jouée à l'écran en production sur la première (sélection de « Daniel
+Hebinger », sans permis, comme conducteur immédiat du véhicule libre
+DA-AB 1350) : refus exact, toast nommant l'homme, la lacune et
+l'endroit où la combler, aucune écriture laissée. Les deux autres
+portes n'ont pas été rejouées séparément — mais leur code appelle la
+MÊME fonction (`fsRefus` dans `FuhrparkBereich.jsx`, partagée mot pour
+mot entre `tuZuordnen` et `periodeSpeichern` ; `fuehrerscheinSperrText`
+appelée aux trois mêmes lignes du repository). Une preuve d'écran sur
+UNE porte, plus une lecture de code qui montre que les deux autres
+appellent LA MÊME fonction (pas une fonction pareille, la même), vaut
+mieux qu'aucune preuve — mais reste moins qu'une preuve d'écran par
+porte. Le dossier R12 le nomme explicitement comme reste : ne pas
+confondre « code partagé donc prouvé » avec « rejoué et prouvé » —
+seul le second ferme un TEST.
+
+MÊME TICK : une ligne RESERVE peut mourir de la clôture d'un défaut
+qu'elle ne cite pas. `RETEST-QUEUE.md` l.235 attendait le TEST 71 pour
+retrouver quatre ids de permis orphelins et rendre le compteur de la
+`FÜHRERSCHEIN-DATENBANK` cohérent. Le défaut n333, fermé entre-temps
+pour une autre raison (l'en-tête comptait des clés, pas des hommes),
+corrigeait EXACTEMENT ce calcul sans que la ligne l.235 le sache. Rejouée
+aujourd'hui, elle est verte — non parce que ce tick a rien corrigé, mais
+parce qu'un autre correctif, écrit pour un autre motif, a absorbé son
+terrain. Une ligne RESERVE ne se rejoue pas seulement pour elle-même :
+elle se rejoue aussi contre ce que d'autres tickets ont fermé depuis.
