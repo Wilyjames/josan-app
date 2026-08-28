@@ -2760,3 +2760,19 @@ seules celles qui ont rougi ce matin ont été instruites. Le motif est
 nommé au registre pour qu'il se cherche, et l'outil de la réparation est
 commun, donc disponible à toutes.
 
+
+UN ARBRE PARTAGÉ L'EST ENTRE WORKERS AUSSI, PAS SEULEMENT AVEC WILFRID.
+Tick R11 (MESURE, 28.08 matin) : après avoir reverté à HEAD le code
+non commité d'un n370 jugé dead-worker (App.jsx, backup.js,
+baustelleCascade.js, src/lib/lohnsaetze.js), `src/lib/lohnsaetze.js`
+est RÉAPPARU seul sur le disque six minutes plus tard, avec une taille
+différente (7259 puis 7381 signes) — sans qu'aucune commande de ce
+tick ne l'ait recréé. Un autre worker (Wortlaut 187, six en parallèle)
+reprenait le MÊME dossier n370 au MÊME instant, dans le MÊME
+worktree. Leçon : avant de committer un fichier partagé, relire
+`git diff` entre l'INDEX (ce qu'on a staged) et l'arbre de travail —
+pas seulement une fois au début du tick — car un autre worker peut
+écrire entre deux gestes du même tick, pas seulement entre deux ticks.
+`R01.md`, `serrure-app-state-lesen.ps1`, `serie.ps1` et
+`v10.moteur.test.js` ont tous changé sous ce tick sans qu'il y touche :
+aucun n'a été committé par lui, chacun laissé au worker qui le porte.
