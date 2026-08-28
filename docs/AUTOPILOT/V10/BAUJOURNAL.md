@@ -3842,3 +3842,113 @@ partagee (KV, blob, table a fort rayon d'action) : chercher si la
 policy protege un PREFIXE ou un MOTIF plutot qu'une ligne nommee — si
 oui, fabriquer une instance jetable du meme motif plutot que de risquer
 la ligne reelle. Konstat K-0122.
+
+## 28.08 (soir) — un lancement de navigateur qui ment sur sa cause
+
+R01, A7, le sous-bord 401 (K-0126). Deux tentatives anterieures avaient
+echoue a REPRODUIRE le fait (401 fabrique cote client, jeton d'auth
+jamais reellement touche). Cette fois la technique etait la bonne :
+reecrire l'en-tete Authorization de la SEULE requete d'ecriture avant
+qu'elle parte, laisser le VRAI serveur repondre. Le lancement du
+navigateur jetable a echoue deux fois avec le message « already running »
+— une phrase qui ACCUSE un profil deja ouvert. Le vrai motif etait
+ailleurs : 0,18 Go de RAM libre, 17+ processus chrome.exe deja vivants
+sur une machine partagee par plusieurs ticks concurrents. puppeteer-core
+retombe sur ce message des qu'un lancement echoue pour QUELQUE raison que
+ce soit sur Windows (BrowserLauncher.js : tout echec de connexion, si un
+fichier `lockfile` existe dans le dossier — et Chrome l'ecrit des qu'il
+demarre, meme s'il ne finit jamais de se connecter). LECON : un message
+d'erreur outillé peut nommer une cause plausible et fausse ; avant de la
+croire, mesurer ce qu'elle suppose (ici : y a-t-il vraiment un autre
+Chrome sur CE dossier ?) plutot que de la prendre pour le fait. Meme
+famille que le n°384 (le plafond qui comptait autre chose que le code) et
+K-0118 (le delai fixe qui ment plus souvent qu'un poll stable) : la
+mesure suit ce qui se passe REELLEMENT sur la machine, jamais le premier
+mot que l'outil prononce. Deuxieme point, plus petit : copier un profil
+Chrome avec `cpSync` recopie aussi les fichiers `Singleton*` s'ils
+existent — a effacer dans la copie avant le premier lancement, sinon
+Chrome refuse de demarrer meme sur un dossier flambant neuf.
+
+
+UNE ATTENTE DE SILENCE RESEAU EST UN DELAI FIXE DEGUISE. Tick K-0071
+(JUGEMENT, 28.08). La sonde `lohn-wortlaut35-psa-code` portait le
+konstat depuis le matin : « ROUGE en production ». Sa cause declaree
+(une ligne console du canal temps reel jamais declaree) etait ETEINTE
+depuis n395, qui a deplace la declaration au cadre pour les vingt-neuf
+sondes authentifiees. La sonde rougissait pourtant ENCORE, et pour
+autre chose : rejouee quatre fois dans les conditions normales de la
+campagne (un mesureur R07 vivant en parallele, Wortlaut 187), elle a
+rendu DEUX ROUGES sur QUATRE, 0/1 assertion, sur un « Navigation
+timeout of 30000 ms exceeded » etranger au Wortlaut 35 qu'elle juge.
+
+Le coupable etait la premiere ligne du geste : `page.goto(base,
+{waitUntil: "networkidle2"})`. Mesure avant correctif, meme couloir,
+meme production, trois passages : le meme ecran coute 0,9 / 0,9 /
+3,8 s en `domcontentloaded` et 11,4 / 18,2 / 21,2 s en `networkidle2`.
+La raison se lit dans le journal des connexions : le demarrage tire une
+RAFALE d'une trentaine de lectures `/rest/v1/app_state`, une requete
+par clef, et le filet des 15 s pose par n342 REJOUE cette rafale sans
+fin. `networkidle2` exige 500 ms a deux connexions ou moins : il ne
+demande donc pas « la page est-elle chargee », il demande a viser un
+creux ENTRE deux battements de coeur de l'app, sous un plafond DUR de
+30 s et sans reprise. A six mesureurs en parallele, 21 s franchit 30 s.
+
+LA LECON, et elle est plus large que cette sonde. n387 avait deja pose
+la loi le matin meme, « on attend un fait, jamais une duree », et
+l'avait appliquee a tous les CLICS de ce fichier. Le defaut a
+simplement recule d'un cran, dans la navigation, ou personne ne l'a
+cherche : une condition d'attente qui depend de l'app pour se TAIRE est
+un delai fixe deguise en fait, parce que le silence qu'elle attend
+n'est pas un etat de la page, c'est une coincidence entre son horloge
+et celle du reseau. Le vrai fait, ici, c'est que l'app a TRANCHE entre
+ses trois issues : le menu lateral, la porte « Profil wahlen », ou le
+formulaire de connexion. C'est ce que le pilote officiel de la maison
+(`scripts/v10/fahrer.mjs`) fait deja depuis le 28.08, et la sonde ne
+l'avait pas suivi. Corrige ainsi : `domcontentloaded` puis `wartenAuf`
+sur ce fait, et le `attendre(3000)` qui suivait est parti avec lui,
+dernier delai fixe du fichier. La garde compte : l'assertion suivante
+affirme une ABSENCE (aucun formulaire de connexion), et une absence lue
+trop tot est un FAUX VERT, donc l'attente precede l'assertion au lieu
+de la remplacer. Cinq rejeux apres : VERT 6/6 les cinq fois, 26 a 65 s.
+
+CE QUI RESTE, ET QUI N'EST PAS MESURE : vingt-huit des trente-quatre
+sondes de `scripts/v10/schirm/proben/` naviguent encore par le MEME
+instrument, et vingt-neuf de ces appels ne posent aucun timeout
+explicite, donc heritent du plafond dur de 30 s. Elles
+sont structurellement exposees au meme faux rouge, et n387 nommait deja
+`rollen-probe` et `lohn-verlauf-temoin` a cote de celle-ci. Ce tick n'a
+mesure et corrige QUE la sienne : etendre le geste aux vingt-huit
+autres sans les avoir mesurees echangerait une preuve contre une
+croyance, et un faux vert coute plus cher qu'un faux rouge. Le fait est
+au registre, nomme, pour le tick qui voudra le jouer en batterie.
+Konstat K-0071 clos par K-0127, defaut n396.
+
+
+ET UN PLAFOND D'AGE N'EST PAS UNE PREUVE DE VIE. Meme tick, constate en
+l'executant. La Porte lancee a 16:53 a pris la fenetre de mesure en
+annoncant « verrou orphelin repris : verrou de porte age de 86 min
+(max 15) ». Dix-neuf minutes plus tard, une SECONDE Porte, lancee par un
+worker parallele, a pris le MEME verrou en me declarant orphelin a mon
+tour : mon age depassait le plafond de quinze minutes. A 17h22 les deux
+processus etaient VIVANTS, chacun tenant pour acquise une fenetre de
+mesure exclusive. La cause se lit en deux lignes : `schleuseVerdikt`
+(moteur/logik.mjs) tranche la vie d'un verrou par son AGE seul, alors
+que le fichier de verrou PORTE le pid de son detenteur et que personne
+ne le lui demande. Le plafond vaut quinze minutes sous un commentaire
+qui dit son hypothese a voix haute, « un build+deploy tient en minutes,
+jamais plus » — hypothese morte avec le Wortlaut 187 : la SEULE marche
+P1 de cette Porte a tourne plus de trente-cinq minutes sous trois
+mesureurs concurrents. Le plafond est devenu plus court que la premiere
+marche de ce qu'il protege : il ne detecte plus les Portes mortes, il en
+fabrique. C'est la famille de « un port ouvert ne prouve pas un
+navigateur vivant » : on juge la vie par un signe indirect quand la
+preuve directe est ecrite dans le fichier meme. Aggrave, sans que ce
+soit un defaut, par une decision deliberee et documentee : la relache se
+fait par NOM et non par processus (banc ⑧). Deux Portes portent le meme
+nom, donc l'une peut rendre le verrou de l'autre — ce tick l'a fait par
+megarde en nettoyant apres avoir arrete la sienne, l'a vu, et a reecrit
+le fichier a l'identique octet pour octet dans la minute. Rien n'est
+corrige ici : changer une constante de concurrence pendant que six
+workers mesurent n'est pas un geste qu'un tick pose seul, et la valeur
+juste est un arbitrage, pas une evidence. Konstat K-0128, defaut n397,
+deux questions posees en FRAGEN.
