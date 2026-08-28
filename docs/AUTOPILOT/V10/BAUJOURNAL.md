@@ -3820,3 +3820,25 @@ onBlur plutot que onChange : ne jamais se fier a un "blur" dispatche
 seul — c'est "focusout" qui porte React, et sans focus() prealable le
 "focusout" seul est lui aussi arbitraire (pas d'element source
 coherent). Konstat K-0121.
+
+
+TESTER UN REFUS D'ECRITURE SANS JAMAIS TOUCHER LA DONNEE REELLE — LA
+CLEF SOEUR. Tick R01/A1 (MESURE, 28.08). K-0120 laissait le volet
+RESEAU d'A1 ouvert avec un interdit explicite : « jamais un PATCH brut
+sur le blob des 69 salaries reels » (state:lohn). Le geste evident
+(ecrire sur state:lohn avec un role restreint, verifier le refus) etait
+donc ferme d'avance — et un round-trip valeur-identique aurait quand
+meme exige de LIRE le blob reel au prealable, ce qu'un role restreint
+ne peut deja pas faire. LA SOLUTION : la policy ne protege pas une
+CLEF, elle protege un MOTIF (`app_state_ist_lohn`, `key like
+'state:lohn%'`). Une clef TOUTE NEUVE qui porte le meme prefixe
+(`state:lohn-r01-a1-netzwerk-probe`) est classee PAIE par la meme regle,
+sans jamais avoir porte une seule donnee reelle — elle n'existe pas
+avant le premier INSERT de la sonde, et service_role l'efface a la
+fin (aucune policy DELETE cote client, donc aucun risque d'effacement
+accidentel d'autre chose). LA LECON, generalisable a toute sonde v10
+future qui doit prouver un refus reseau sur une ressource protegee et
+partagee (KV, blob, table a fort rayon d'action) : chercher si la
+policy protege un PREFIXE ou un MOTIF plutot qu'une ligne nommee — si
+oui, fabriquer une instance jetable du meme motif plutot que de risquer
+la ligne reelle. Konstat K-0122.
